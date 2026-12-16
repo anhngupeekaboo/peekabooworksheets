@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KET C · Day 21 · Teacher Lesson – Ready for A2 Key (Test 4 &amp; Test 1) · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd43b;--y2:#ffe68a;--y3:#fff4c2;--y4:#fffbea;--deep:#7a4f00;--ink:#3a3245;--mute:#716a80;--pink:#ffe1ea;--pink2:#ff9fbd;--rose:#d94d7c;--mint:#dcf6ea;--mint2:#7fd6b0;--sky:#e1f0ff;--sky2:#7dbbf2;--lav:#efeaff;--ok:#1d8f4f;--okbg:#e2f6e9;--bad:#d23d5c;--badbg:#ffe8ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;color:var(--ink);font:600 17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#fff0a8 0,#fff8dc 260px,#fffdf7 100%);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
+.top{max-width:1100px;margin:0 auto;padding:22px 18px 8px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--y2);border-radius:999px;padding:5px 14px;font:800 13px/1 "Baloo 2",sans-serif;letter-spacing:.6px;color:var(--deep)}
+h1{font:800 clamp(26px,4vw,40px)/1.1 "Baloo 2",sans-serif;margin:10px 0 4px}
+.sub{margin:0;color:var(--mute);font-weight:600}
+.mascot{font-size:64px;line-height:1}
+nav.tabs{position:sticky;top:0;z-index:30;background:rgba(255,251,234,.95);backdrop-filter:blur(6px);border-bottom:2px solid var(--y2)}
+nav.tabs .in{max-width:1100px;margin:0 auto;padding:8px 14px;display:flex;gap:8px;overflow-x:auto}
+nav.tabs button{flex:0 0 auto;border:2px solid var(--y2);background:#fff;border-radius:999px;padding:8px 16px;font:800 15px/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+nav.tabs button.on{background:var(--y);border-color:#f2b705}
+.sub2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.sub2 button{border:2px dashed var(--y2);background:var(--y4);border-radius:12px;padding:6px 12px;font:800 14px/1.2 Nunito,sans-serif}
+.sub2 button.on{background:var(--y3);border-style:solid;border-color:#f2b705}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:2px solid var(--y2);border-radius:22px;padding:20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(201,150,0,.10)}
+.card h2{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card h3{font:800 19px/1.25 "Baloo 2",sans-serif;margin:16px 0 8px}
+.tag{background:var(--y);border-radius:10px;padding:2px 10px;font-size:15px}
+.rub{background:var(--y4);border:2px dashed var(--y2);border-radius:14px;padding:10px 14px;margin:0 0 14px;color:#5a4b2a}
+.rub p{margin:4px 0}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+/* vocab */
+.fc{display:grid;grid-template-columns:1fr;gap:12px;justify-items:center}
+.fcard{width:min(640px,100%);background:linear-gradient(160deg,#fff 0,#fff8d6 100%);border:3px solid var(--y);border-radius:26px;padding:26px 24px;text-align:center;position:relative;min-height:300px}
+.fcard .num{position:absolute;left:16px;top:12px;font:800 14px "Baloo 2";color:var(--mute)}
+.fcard .w{font:800 clamp(34px,6vw,52px)/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+.fcard .meta{color:var(--mute);margin:4px 0 12px}
+.fcard .df{font-size:20px;margin:6px 0}
+.fcard .vi{display:inline-block;background:var(--pink);border-radius:12px;padding:4px 14px;font-weight:800;color:#8a2347;margin:6px 0}
+.fcard .ex{font-style:italic;color:#4a4160;margin-top:10px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{text-decoration:none;color:var(--ink);display:inline-block;border:2px solid var(--y2);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
+.btn.p{background:var(--y);border-color:#f2b705}
+.btn.g{background:var(--mint);border-color:var(--mint2)}
+.btn:disabled{opacity:.45;cursor:default}
+.snd{border:0;background:var(--sky);border-radius:999px;width:38px;height:38px;font-size:18px;flex:0 0 auto}
+.snd.big{width:auto;height:auto;padding:6px 14px;font-size:15px;font-weight:800}
+.snd.play{background:var(--y)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+.tbl th{background:var(--y3);text-align:left;padding:8px;font:800 15px "Baloo 2"}
+.tbl td{border-top:1px solid #f3e7b8;padding:8px;vertical-align:top}
+.tbl tr.cur td{background:#fffbe3}
+.tw{overflow-x:auto}
+.sw{display:flex;align-items:center;gap:8px;font-weight:800}
+/* MCQ */
+.q{border:2px solid #f1e6bd;border-radius:18px;padding:14px;margin:0 0 14px;background:#fff}
+.q .qt{font-weight:800;margin:0 0 8px}
+.qn{display:inline-block;min-width:30px;height:30px;border-radius:50%;background:var(--y);text-align:center;line-height:30px;font:800 15px/30px "Baloo 2";margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid #eee2b8;background:var(--y4);border-radius:14px;padding:9px 12px;width:100%}
+.opt b.l{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--y2);text-align:center;line-height:24px}
+.opt:hover:not(:disabled){border-color:#f2b705}
+.opt.sel{border-color:var(--sky2);background:var(--sky)}
+.opt.ok{border-color:var(--mint2);background:var(--okbg)}
+.opt.ok b.l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{border-color:var(--pink2);background:var(--badbg)}
+.opt.no b.l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:10px;border-radius:14px;padding:10px 14px;background:var(--lav)}
+.fb.on{display:block}
+.fb .res{font-weight:900}
+.fb .res.ok{color:var(--ok)}.fb .res.no{color:var(--bad)}
+.score{display:inline-flex;gap:6px;align-items:center;background:var(--mint);border:2px solid var(--mint2);border-radius:999px;padding:4px 14px;font-weight:900}
+/* reading */
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.rq img{width:100%;max-width:460px;border-radius:12px;border:1px solid #eee;background:#fff;display:block;margin:0 auto}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--y2);background:#fff;font:800 16px "Baloo 2"}
+.dots button.on{background:var(--y);border-color:#f2b705}
+.dots button.ok{background:var(--okbg);border-color:var(--mint2)}
+.dots button.no{background:var(--badbg);border-color:var(--pink2)}
+.para{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.para th,.para td{border:1px solid #e6dcf5;padding:6px 8px;text-align:left}
+.para th{background:#f3eeff}
+/* pictures */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{border:2px solid #f1e6bd;border-radius:18px;padding:12px;background:#fff}
+.pcard img{width:100%;height:170px;object-fit:contain;display:block;margin:0 0 8px}
+.pcard .lab{font:800 14px "Baloo 2";color:var(--mute)}
+.lpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lpic{border:3px solid #eee2b8;border-radius:16px;background:#fff;padding:8px;text-align:center}
+.lpic img{width:100%;height:150px;object-fit:contain;display:block}
+.lpic b{display:block;font:800 18px "Baloo 2"}
+.lpic.sel{border-color:var(--sky2);background:var(--sky)}
+.lpic.ok{border-color:var(--ok);background:var(--okbg)}
+.lpic.no{border-color:var(--bad);background:var(--badbg)}
+.lpic:disabled{cursor:default}
+audio{width:100%;max-width:520px;height:40px;margin:4px 0 10px}
+.tr{background:#fffdf3;border:2px solid var(--y2);border-radius:14px;padding:10px 14px;margin-top:10px}
+.tr p{margin:4px 0}
+.tr .sp{display:inline-block;min-width:22px;font-weight:900;color:var(--deep)}
+mark.k{background:#ffe066;padding:0 3px;border-radius:4px;font-weight:800}
+mark.x{background:#ffd9e4;color:#a1284f;padding:0 3px;border-radius:4px;text-decoration:line-through;text-decoration-thickness:1px}
+.legend{font-size:14px;color:var(--mute)}
+/* dictation */
+.dline{margin:6px 0;line-height:2.2}
+.dline .sp{font-weight:900;color:var(--deep);margin-right:6px}
+.gap{width:120px;border:0;border-bottom:2.5px solid #d8b83a;background:#fffbe6;border-radius:6px 6px 0 0;padding:2px 6px;font:800 17px Nunito,sans-serif;color:#2b4fa0;text-align:center}
+.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.fix{font-size:14px;color:var(--ok);font-weight:900;margin-left:4px}
+.task{background:#fff;border:2px solid #c9dcf3;border-radius:14px;padding:14px 18px}
+.task h4{margin:0 0 4px;font:800 18px "Baloo 2";color:#4a79b8}
+.task ul{margin:4px 0 8px}
+.emailbox{border:2px solid #c9dcf3;border-radius:10px;margin-top:10px;overflow:hidden}
+.emailbox .hd{background:#c9dcf3;color:#fff;font-weight:900;padding:2px 10px}
+.emailbox .row{display:flex;gap:10px;padding:6px 10px;align-items:center}
+.emailbox .row span{display:inline-block;width:52px;font-weight:900}
+.emailbox .row i{flex:1;border:1.5px solid #888;height:24px;border-radius:3px}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}
+@media (max-width:760px){.rq{grid-template-columns:1fr}.lpic img{height:100px}.mascot{display:none}body{font-size:16px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div><span class="brand">🐰 PEEKABOO · KET C · DAY 21 · TEACHER LESSON</span><h1>Reading Part 1 · Listening Part 1 · Writing Part 6</h1><p class="sub">Nguồn: <b>Ready for A2 Key for Schools</b> – Test 4 (Reading Part 1 tr. 68–69, Listening Part 1 tr. 78–79, Track 16) · Test 1 (Writing Part 6, tr. 16)</p></div><div class="mascot" aria-hidden="true">🐣</div></header>
+<nav class="tabs" aria-label="Các phần bài học"><div class="in">
+<button class="on" data-t="vocab">1 · Vocabulary</button>
+<button data-t="reading">2 · Reading Part 1</button>
+<button data-t="listening">3 · Listening Part 1</button>
+<button data-t="writing">4 · Writing Part 6</button>
+</div></nav>
+<main>
+<section class="panel on" id="vocab">
+<div class="card"><h2><span class="tag">1</span> Vocabulary – 20 từ trong Test 4</h2>
+<div class="rub"><p>🔊 Giọng đọc <b>en-US-JennyNeural</b>, tốc độ bình thường. Khi chuyển thẻ (nút <b>Tiếp →</b> hoặc phím ←/→), máy <b>tự động đọc từ + định nghĩa</b>. Nút <b>▶ Phát tự động</b> đọc lần lượt cả 20 từ.</p><p>Lưu ý: trình duyệt chỉ cho phát âm thanh sau lần bấm đầu tiên trên trang.</p></div>
+<div class="fc"><div class="fcard" id="fc" aria-live="polite"></div>
+<div class="ctrls"><button class="btn" id="vprev">← Trước</button><button class="snd big" id="vw">🔊 Từ</button><button class="snd big" id="vd">📖 Định nghĩa</button><button class="snd big" id="ve">💬 Ví dụ</button><button class="btn p" id="vnext">Tiếp →</button></div>
+<div class="ctrls"><label class="sw"><input type="checkbox" id="vauto" checked> Tự động phát khi chuyển thẻ</label><button class="btn g" id="vall">▶ Phát tự động cả 20 từ</button></div></div>
+<h3>Bảng từ vựng</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Word</th><th>IPA</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Audio</th></tr></thead><tbody id="vt"></tbody></table></div>
+</div></section>
+
+<section class="panel" id="reading">
+<div class="card"><h2><span class="tag">2</span> Reading Part 1 · Questions 1 – 6 <span class="score">Điểm: <span id="rscore">0 / 6</span></span></h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p>Làm từng câu. Sau khi chọn, hệ thống hiện <b>đáp án đúng</b>, <b>giải thích</b> và bảng <b>synonym / paraphrase</b> giữa bài đọc và đáp án.</p></div>
+<div class="dots" id="rdots"></div><div id="rbox"></div>
+<p class="src">Ready for A2 Key for Schools · Test 4 · Paper 1 Reading and Writing · pp. 68–69</p>
+</div></section>
+
+<section class="panel" id="listening">
+<div class="card"><h2><span class="tag">3</span> Listening Part 1 · Questions 1 – 5</h2>
+<div class="sub2"><button class="on" data-s="lpA">3.1 Pre · Nhận diện tranh</button><button data-s="lpB">3.2 Pre · Phân tích câu hỏi &amp; thì</button><button data-s="lpC">3.3 Listening (đề gốc)</button><button data-s="lpD">3.4 Post · Dictation</button></div>
+
+<div class="subp" id="lpA">
+<div class="rub"><p>👀 15 tranh của đề được tách riêng. Chọn câu mô tả đúng nội dung từng tranh để chuẩn bị từ vựng trước khi nghe.</p></div>
+<p><span class="score">Điểm: <span id="picscore">0 / 15</span></span></p>
+<div class="pgrid" id="picq"></div>
+</div>
+
+<div class="subp" id="lpB" style="display:none">
+<div class="rub"><p>🧠 Phân tích 5 câu hỏi: xác định <b>thì</b> (hiện tại – quá khứ – tương lai), <b>từ khóa</b> cần nghe và <b>bẫy</b> thường gặp. 15 câu trắc nghiệm.</p></div>
+<p><span class="score">Điểm: <span id="anascore">0 / 15</span></span></p>
+<div id="anaq"></div>
+</div>
+
+<div class="subp" id="lpC" style="display:none">
+<div class="rub"><p><b>For each question, choose the correct picture.</b> (Track 16)</p><p>🎧 Mỗi câu có audio riêng (gồm phần nghe 2 lần như đề gốc) đặt <b>trước</b> câu hỏi. Chọn tranh A, B hoặc C rồi bấm <b>Submit</b> để xem đáp án và đoạn transcript.</p></div>
+<details style="margin:0 0 12px"><summary style="cursor:pointer;font-weight:800">🎵 Audio đầy đủ Track 16 (cả Part 1)</summary><audio controls preload="none" src="audio/full.mp3"></audio></details>
+<div id="lq"></div>
+<div class="ctrls" style="justify-content:flex-start"><button class="btn p" id="lsub">📤 Submit</button><button class="btn" id="lreset">↺ Làm lại</button><span class="score">Điểm: <span id="lscore">– / 5</span></span><span id="lwarn" style="color:var(--bad);font-weight:800"></span></div>
+<p class="legend" id="lleg" style="display:none">Chú thích transcript: <mark class="k">thông tin cần nghe (đáp án)</mark> · <mark class="x">thông tin gây nhiễu (distractor)</mark></p>
+<p class="src">Ready for A2 Key for Schools · Test 4 · Paper 2 Listening · pp. 78–79</p>
+</div>
+
+<div class="subp" id="lpD" style="display:none">
+<div class="rub"><p>✍️ Nghe lại từng đoạn và điền từ còn thiếu. 5 đoạn × 5 chỗ trống = <b>25 chỗ trống</b>. Bấm <b>Kiểm tra</b> để chấm, <b>Hiện đáp án</b> để xem từ đúng.</p></div>
+<p><span class="score">Tổng: <span id="dscore">0 / 25</span></span></p>
+<div id="dict"></div>
+<div class="ctrls" style="justify-content:flex-start"><button class="btn p" id="dall">✔ Kiểm tra tất cả</button><button class="btn" id="dreset">↺ Xóa và làm lại</button></div>
+</div>
+</div></section>
+
+<section class="panel" id="writing">
+<div class="card"><h2><span class="tag">4</span> Writing Part 6 · Question 31 (Test 1) <span class="score">Điểm: <span id="wscore">0 / 15</span></span></h2>
+<div class="task"><h4>Writing – Part 6 · Question 31</h4><p>You want to invite your new classmate Shane to a birthday party next week.<br>Write an email to Shane.</p><p>Say:</p><ul><li>when the party is</li><li>where the party is</li><li>what food or drink he can bring</li></ul><p>Write <b>25 words</b> or more.</p>
+<div class="emailbox"><div class="hd">EMAIL</div><div class="row"><span>From:</span><i></i></div><div class="row"><span>To:</span><i></i></div></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 1 · Paper 1 Reading and Writing · p. 16</p>
+<div class="rub" style="margin-top:14px"><p>🧩 Read the task and answer 15 questions before you write: <b>A</b> – understanding the task · <b>B</b> – answering each point · <b>C</b> – email layout. (Giải thích đáp án bằng tiếng Việt.)</p></div>
+<div id="wq"></div>
+</div></section>
+<div class="card"><h2><span class="tag">📄</span> Handout (DOCX · A4)</h2><div class="ctrls" style="justify-content:flex-start"><a class="btn" href="handouts/KET-C-Day21_Handout-1_Writing-Part6_Test1.docx" download>1 · Writing Part 6 – Test 1</a><a class="btn" href="handouts/KET-C-Day21_Handout-2_Test4_Reading-Listening-Part1.docx" download>2 · Test 4 – Reading &amp; Listening Part 1</a><a class="btn" href="handouts/KET-C-Day21_Handout-3_Dictation_Test4.docx" download>3 · Dictation – Test 4</a></div></div>
+<p class="foot">🐰 PEEKABOO ENGLISH CENTER · KET C · Day 21</p>
+</main>
+<script>
+const D={"vocab": [{"w": "scarf", "p": "noun", "ipa": "/skɑːf/", "df": "a long piece of cloth that you wear around your neck to keep warm", "vi": "khăn quàng cổ", "ex": "Did I leave a scarf at your house yesterday?"}, {"w": "borrow", "p": "verb", "ipa": "/ˈbɒrəʊ/", "df": "to take something from another person and give it back later", "vi": "mượn", "ex": "Tracy must return the scarf she borrowed."}, {"w": "belong to", "p": "phrasal verb", "ipa": "/bɪˈlɒŋ tə/", "df": "to be owned by somebody", "vi": "thuộc về (của ai)", "ex": "It belongs to my friend and I need to give it back."}, {"w": "give back", "p": "phrasal verb", "ipa": "/ɡɪv ˈbæk/", "df": "to return something to the person who owns it", "vi": "trả lại", "ex": "I need to give it back."}, {"w": "competition", "p": "noun", "ipa": "/ˌkɒmpəˈtɪʃn/", "df": "an event in which people try to win something", "vi": "cuộc thi", "ex": "I hope I win the competition today."}, {"w": "prize", "p": "noun", "ipa": "/praɪz/", "df": "something that you get when you win a competition", "vi": "giải thưởng", "ex": "I'll share the prize with you!"}, {"w": "share", "p": "verb", "ipa": "/ʃeə(r)/", "df": "to give part of something to another person, or to use it together", "vi": "chia sẻ, chia cho", "ex": "I'll share the prize with you!"}, {"w": "delay", "p": "noun", "ipa": "/dɪˈleɪ/", "df": "a time when something happens later than it should", "vi": "sự chậm trễ, sự trễ chuyến", "ex": "There are a lot of train delays this morning."}, {"w": "website", "p": "noun", "ipa": "/ˈwebsaɪt/", "df": "a place on the Internet with pages of information about a school, a company or a person", "vi": "trang web", "ex": "The school website isn't working."}, {"w": "repair", "p": "verb", "ipa": "/rɪˈpeə(r)/", "df": "to make something that is broken work again", "vi": "sửa chữa", "ex": "Don't call the school until the website is repaired."}, {"w": "information", "p": "noun", "ipa": "/ˌɪnfəˈmeɪʃn/", "df": "facts or details about something", "vi": "thông tin", "ex": "Please call the office if you need information."}, {"w": "correct change", "p": "noun", "ipa": "/kəˌrekt ˈtʃeɪndʒ/", "df": "the exact amount of money you need, so nobody has to give you money back", "vi": "tiền lẻ đúng số", "ex": "Please have correct change before you get on."}, {"w": "get on", "p": "phrasal verb", "ipa": "/ɡet ˈɒn/", "df": "to go onto a bus, a train or a plane", "vi": "lên (xe buýt, tàu)", "ex": "Please have correct change before you get on."}, {"w": "practice", "p": "noun", "ipa": "/ˈpræktɪs/", "df": "a time when you train to get better at a sport or skill", "vi": "buổi tập luyện", "ex": "We can still get to basketball practice."}, {"w": "striped", "p": "adjective", "ipa": "/straɪpt/", "df": "with long thin lines of different colours", "vi": "có sọc", "ex": "Do you have these striped trainers in size 38?"}, {"w": "trainers", "p": "noun", "ipa": "/ˈtreɪnəz/", "df": "shoes that you wear for sport or with casual clothes", "vi": "giày thể thao", "ex": "Which trainers will the girl buy?"}, {"w": "try on", "p": "phrasal verb", "ipa": "/traɪ ˈɒn/", "df": "to put on clothes or shoes to see if they fit or look good", "vi": "mặc thử, đi thử", "ex": "I've already tried those on."}, {"w": "beard", "p": "noun", "ipa": "/bɪəd/", "df": "hair that grows on a man's chin and face", "vi": "râu (quai nón)", "ex": "He's not very tall, and he's got a beard."}, {"w": "celebrate", "p": "verb", "ipa": "/ˈselɪbreɪt/", "df": "to do something enjoyable because it is a special day", "vi": "tổ chức, ăn mừng", "ex": "My parents took us to a restaurant to celebrate my brother's birthday."}, {"w": "instead", "p": "adverb", "ipa": "/ɪnˈsted/", "df": "in the place of somebody or something else", "vi": "thay vào đó", "ex": "So we went on Thursday instead."}], "reading": [{"n": 1, "img": "r1", "stem": "", "opts": ["Tracy must return the scarf she borrowed.", "Tracy left her scarf in Jeminah's garden.", "Jeminah should give her scarf to Tracy's friend."], "ans": 0, "why": "Tracy hỏi có để quên chiếc khăn ở nhà Jeminah không, vì khăn <b>là của bạn cô ấy</b> (tức Tracy đã mượn) và cô ấy <b>cần trả lại</b>. → Tracy phải trả lại chiếc khăn đã mượn.", "wrong": ["", "B sai: tin nhắn nói <i>at your house</i>, không nhắc tới <i>garden</i>; và khăn không phải của Tracy.", "C sai: người cần trả khăn là <b>Tracy</b>, không phải Jeminah; khăn cũng không phải của Jeminah."], "para": [["It belongs to my friend", "the scarf she borrowed"], ["I need to give it back", "must return"]]}, {"n": 2, "img": "r2", "stem": "", "opts": ["Xavier wants to enter a cake competition.", "Xavier is going to make a cake with Brenda.", "Brenda wants to win a prize for the cake."], "ans": 2, "why": "Brenda viết: <i>I hope I win the competition today. I'll share the prize with you!</i> → Brenda muốn thắng giải với chiếc bánh.", "wrong": ["A sai: người tham gia cuộc thi là <b>Brenda</b>, Xavier chỉ giúp làm bánh.", "B sai: họ đã làm bánh <b>hôm qua</b> (<i>yesterday</i>), không phải sẽ làm.", ""], "para": [["I hope I win the competition", "wants to win a prize"], ["Thanks for helping me to make the cake yesterday", "(đã làm rồi – bẫy thì quá khứ/tương lai)"]]}, {"n": 3, "img": "r3", "stem": "The notice tells students that", "opts": ["they can get an old toy from the school office.", "They can give their old toys to somebody else.", "The school office doesn't want any more old toys."], "ans": 1, "why": "Thông báo: <i>Bring them to the school office. Other children may enjoy them!</i> → học sinh có thể <b>đem đồ chơi cũ cho người khác</b>.", "wrong": ["A sai: học sinh <b>mang đồ chơi đến</b> văn phòng, không phải lấy đồ chơi.", "", "C sai: ngược nghĩa – văn phòng đang <b>nhận</b> đồ chơi cũ."], "para": [["Bring them to the school office", "give their old toys"], ["Other children may enjoy them", "to somebody else"], ["old toys you don't want any more", "their old toys"]]}, {"n": 4, "img": "r4", "stem": "", "opts": ["Lisa should go to school with her father today.", "Lisa's father usually takes her to school by car when it rains.", "Lisa's father likes driving in the rain."], "ans": 0, "why": "Mẹ viết: <i>Dad said he's happy to drive you to school</i> (vì tàu trễ và trời mưa) → hôm nay Lisa nên đi học cùng bố.", "wrong": ["", "B sai: không có thông tin bố <b>thường xuyên</b> (<i>usually</i>) chở Lisa khi trời mưa – chỉ là <b>sáng nay</b>.", "C sai: <i>happy to drive you</i> = sẵn lòng chở con, không phải <b>thích lái xe dưới mưa</b>."], "para": [["Dad said he's happy to drive you to school", "go to school with her father"], ["this morning", "today"]]}, {"n": 5, "img": "r5", "stem": "", "opts": ["Don't call the school until the website is repaired.", "You may not find any online information about the school today.", "You can't surf the Internet at school at the moment."], "ans": 1, "why": "<i>The school website isn't working</i> → hôm nay bạn có thể không tìm được thông tin về trường trên mạng.", "wrong": ["A sai: ngược nghĩa – thông báo bảo hãy <b>gọi cho văn phòng</b> nếu cần thông tin.", "", "C sai: chỉ <b>website của trường</b> bị lỗi, không phải không lướt Internet được ở trường."], "para": [["The school website isn't working", "may not find any online information"], ["call the office if you need information", "(cách lấy thông tin khác – loại A)"]]}, {"n": 6, "img": "r6", "stem": "Where is this sign?", "opts": ["in a shop", "at a bus stop", "at an airport"], "ans": 1, "why": "<i>Please have correct change before you get on</i> → chuẩn bị đúng tiền lẻ <b>trước khi lên xe</b> → biển ở <b>trạm xe buýt</b>.", "wrong": ["A sai: ở cửa hàng không có hành động <i>get on</i> (lên xe).", "", "C sai: ở sân bay không trả tiền lẻ khi lên máy bay."], "para": [["get on", "lên xe buýt → at a bus stop"], ["correct change", "trả tiền vé bằng tiền lẻ đúng số"]]}], "lq": [{"n": 1, "q": "What time are the two friends going to meet?", "ans": 2, "tense": "Future (are going to)", "lines": [["A", "Clare, shall we meet at {x:quarter to six} like yesterday?"], ["B", "Sorry, Caleb. I need to finish my Maths homework."], ["A", "OK, so can we meet at the bus station at {k:twenty past six}?"], ["B", "{k:Yes, OK.} We can still get to basketball practice before it begins at {x:quarter past seven}."]], "note": "Có 3 giờ được nhắc: <b>quarter to six</b> (giờ hẹn hôm qua – Clare bận), <b>twenty past six</b> (được đồng ý: <i>Yes, OK</i>) và <b>quarter past seven</b> (giờ bắt đầu tập bóng rổ). → Đáp án <b>C</b>."}, {"n": 2, "q": "Which trainers will the girl buy?", "ans": 0, "tense": "Future (will)", "lines": [["A", "Excuse me, do you have these {x:striped trainers} in size 38?"], ["B", "No, sorry but we've got these white ones in your size."], ["A", "I've already tried those on. Do you have them in another colour?"], ["B", "Sure, how about {x:black ones}?"], ["A", "I don't like black very much. {k:I'll take the white ones.}"]], "note": "Cô gái hỏi giày <b>sọc</b> (không có size), không thích màu <b>đen</b>, cuối cùng nói <i>I'll take the white ones</i>. → Đáp án <b>A</b>."}, {"n": 3, "q": "Who is George's uncle?", "ans": 1, "tense": "Present (is)", "lines": [["A", "Hey this man really looks like you. Is he your uncle Dave?"], ["B", "Oh, no… {k:my uncle doesn't wear glasses.} That's my father's best friend."], ["A", "What does your uncle look like?"], ["B", "He's not very tall, and {k:he's got a beard.} He looks like my father a lot."]], "note": "<i>doesn't wear glasses</i> → loại A và C (đeo kính); <i>he's got a beard</i> → chọn <b>B</b>."}, {"n": 4, "q": "What did the girl do on Tuesday?", "ans": 0, "tense": "Past (did)", "lines": [["A", "So how was your week Sally?"], ["B", "Most days I had to {x:study for my Spanish exam} on Friday. On Thursday evening, however, my parents took us to a {x:restaurant} to celebrate my brother's birthday."], ["A", "But wasn't his birthday on {k:Tuesday}?"], ["B", "Yes, it was, but {k:I had a singing class}, so we went on Thursday instead."]], "note": "Thứ Ba là sinh nhật em trai, nhưng cô ấy <b>có lớp hát</b> nên cả nhà đi nhà hàng vào <b>thứ Năm</b>; học bài thi là các ngày khác. → Đáp án <b>A</b>."}, {"n": 5, "q": "Which photo does the boy like most?", "ans": 1, "tense": "Present (does … like)", "lines": [["A", "Are these the photos you took in Australia? I really like this one of the {x:koalas}."], ["B", "Yes, but {k:my favourite is this one I took from the bridge over the river. The birds flying over it} were amazing!"], ["A", "I can imagine. Australia must be such a great country to visit."]], "note": "Bạn gái thích ảnh <b>koala</b>, nhưng cậu bé nói <i>but my favourite is…</i> ảnh chụp <b>từ trên cầu</b>, có <b>chim bay qua sông</b>. Ảnh A có cây cầu – là bẫy. → Đáp án <b>B</b>."}], "pic": [{"img": "l1a", "q": "Clock A: the long hand points to 6. What does this mean?", "o": ["It's … o'clock.", "It's half past …", "It's quarter past …"], "a": 1}, {"img": "l1b", "q": "What time is it on clock B?", "o": ["quarter past six", "quarter to six", "twenty past six"], "a": 1}, {"img": "l1c", "q": "What time is it on clock C?", "o": ["twenty past six", "quarter to seven", "half past four"], "a": 0}, {"img": "l2a", "q": "Which trainers are these?", "o": ["black trainers", "striped trainers", "white trainers"], "a": 2}, {"img": "l2b", "q": "Which trainers are these?", "o": ["black trainers", "white trainers", "striped trainers"], "a": 0}, {"img": "l2c", "q": "Which trainers are these?", "o": ["white trainers", "striped trainers", "black trainers"], "a": 1}, {"img": "l3a", "q": "Which sentence describes this man?", "o": ["He's got a beard but no glasses.", "He wears glasses but he hasn't got a beard.", "He's got glasses and a beard."], "a": 1}, {"img": "l3b", "q": "Which sentence describes this man?", "o": ["He's got a beard but he doesn't wear glasses.", "He wears glasses but he hasn't got a beard.", "He's got glasses and a beard."], "a": 0}, {"img": "l3c", "q": "Which sentence describes this man?", "o": ["He's got a beard but no glasses.", "He wears glasses but he hasn't got a beard.", "He's got glasses and a beard."], "a": 2}, {"img": "l4a", "q": "What is the girl doing?", "o": ["She's having a singing class.", "She's studying for an exam.", "She's eating in a restaurant."], "a": 0}, {"img": "l4b", "q": "Where are the people?", "o": ["at a singing class", "at a restaurant", "in a classroom"], "a": 1}, {"img": "l4c", "q": "What is the girl doing?", "o": ["She's singing.", "She's having dinner with her family.", "She's studying at her desk."], "a": 2}, {"img": "l5a", "q": "What is in this photo?", "o": ["a bridge over a river", "birds flying over a river", "a koala in a tree"], "a": 0}, {"img": "l5b", "q": "What is in this photo?", "o": ["a koala in a tree", "birds flying over a river", "a bridge in a forest"], "a": 1}, {"img": "l5c", "q": "What is in this photo?", "o": ["birds in the sky", "a bridge over a river", "a koala in a tree"], "a": 2}], "ana": [{"q": "Question 1: <i>What time <b>are</b> the two friends <b>going to</b> meet?</i> – Câu hỏi ở thì nào?", "o": ["Present simple", "Past simple", "Future (be going to)"], "a": 2, "ex": "<b>are going to + V</b> = kế hoạch tương lai → nghe giờ hai bạn <b>sẽ</b> gặp (giờ được đồng ý cuối cùng)."}, {"q": "Question 1: Trong bài có thể nghe nhiều giờ khác nhau. Em cần chọn giờ nào?", "o": ["Giờ được nghe đầu tiên", "Giờ cả hai bạn đồng ý gặp", "Giờ bắt đầu buổi tập"], "a": 1, "ex": "Bẫy thường gặp: giờ hẹn <b>hôm qua</b>, giờ <b>bắt đầu tập</b>… Chỉ chọn giờ được xác nhận (<i>Yes, OK</i>)."}, {"q": "Question 2: <i>Which trainers <b>will</b> the girl buy?</i> – Từ nào cho biết thì tương lai?", "o": ["which", "will", "buy"], "a": 1, "ex": "<b>will + V</b> = tương lai → nghe quyết định cuối cùng: <i>I'll take…</i>"}, {"q": "Question 2: Câu nào trong bài nghe thường cho biết <b>quyết định cuối cùng</b> khi mua đồ?", "o": ["Do you have them in another colour?", "How about black ones?", "I'll take the white ones."], "a": 2, "ex": "<i>I'll take…</i> = Tôi sẽ lấy/mua… → đây là quyết định cuối cùng."}, {"q": "Question 3: <i>Who <b>is</b> George's uncle?</i> – Câu hỏi ở thì nào và cần nghe thông tin gì?", "o": ["Present – ngoại hình (kính, râu)", "Past – việc chú đã làm", "Future – nơi chú sẽ đến"], "a": 0, "ex": "<b>is</b> = hiện tại; 3 tranh khác nhau về <b>kính</b> và <b>râu</b> → nghe mô tả ngoại hình."}, {"q": "Question 3: Nghe <i>My uncle <b>doesn't wear glasses</b></i>. Em loại được tranh nào?", "o": ["Chỉ tranh B", "Tranh A và C", "Không loại được tranh nào"], "a": 1, "ex": "Tranh A và C đều đeo kính → loại; còn lại B (có râu, không kính)."}, {"q": "Question 4: <i>What <b>did</b> the girl do on Tuesday?</i> – Câu hỏi ở thì nào?", "o": ["Present simple", "Past simple", "Future (will)"], "a": 1, "ex": "<b>did + V</b> = quá khứ đơn → nghe việc cô gái <b>đã làm</b> vào thứ Ba."}, {"q": "Question 4: Bài nghe nhắc tới Friday, Thursday và Tuesday. Em cần tập trung vào ngày nào?", "o": ["Friday", "Thursday", "Tuesday"], "a": 2, "ex": "Từ khóa trong câu hỏi là <b>Tuesday</b>. Các ngày khác là thông tin gây nhiễu."}, {"q": "Question 5: <i>Which photo does the boy <b>like most</b>?</i> – Từ nào trong bài nghe có nghĩa giống <b>like most</b>?", "o": ["amazing", "favourite", "really like"], "a": 1, "ex": "<b>my favourite</b> = cái tôi thích nhất. <i>I really like</i> là câu của bạn gái (bẫy)."}, {"q": "Question 5: Bạn gái nói thích ảnh koala. Cậu bé đáp <i>Yes, <b>but</b> my favourite is…</i> Từ <b>but</b> báo hiệu điều gì?", "o": ["Cậu bé đồng ý hoàn toàn", "Một ý khác/đối lập sắp được nói", "Câu chuyện kết thúc"], "a": 1, "ex": "<b>but, however, actually</b> thường báo hiệu thông tin <b>đối lập/đính chính</b> → đáp án thường nằm sau những từ này."}, {"q": "Dấu hiệu nào cho biết câu hỏi ở <b>thì tương lai</b>?", "o": ["did / was / were", "will / be going to", "do / does / is"], "a": 1, "ex": "Tương lai: <b>will, be going to, shall</b>; trạng từ: <i>tomorrow, next week, tonight</i>."}, {"q": "Dấu hiệu nào cho biết câu hỏi ở <b>thì quá khứ</b>?", "o": ["did, was, were, V-ed; yesterday, last week", "do, does, every day", "will, tomorrow, next week"], "a": 0, "ex": "Quá khứ: <b>did, was/were, V-ed/V2</b>; <i>yesterday, last…, … ago</i>."}, {"q": "Dấu hiệu nào cho biết câu hỏi ở <b>thì hiện tại</b>?", "o": ["will / shall", "did / was", "is / are / do / does"], "a": 2, "ex": "Hiện tại: <b>is/are, do/does</b>, <i>usually, every day, now</i>."}, {"q": "Câu hỏi ở hiện tại hoặc tương lai, nhưng người nói nhắc tới chuyện <b>hôm qua</b>. Em nên làm gì?", "o": ["Chọn ngay thông tin về hôm qua", "Cẩn thận – đó có thể là bẫy về thì", "Bỏ qua cả câu"], "a": 1, "ex": "Bẫy về thì: thông tin quá khứ (<i>like yesterday</i>) thường là đáp án <b>sai</b> cho câu hỏi tương lai."}, {"q": "Chiến thuật đúng nhất cho Listening Part 1 là gì?", "o": ["Chọn tranh có từ khóa nghe thấy đầu tiên", "Đọc câu hỏi, nhìn 3 tranh, đoán từ cần nghe và chờ thông tin được xác nhận cuối cùng", "Chỉ nghe lần 2"], "a": 1, "ex": "Đọc câu hỏi + nhìn tranh → xác định thì & từ khóa → không chọn vội; nghe lần 2 để kiểm tra."}], "dict": [[["A", "Clare, shall we meet at [quarter] to six like yesterday?"], ["B", "Sorry, Caleb. I need to [finish] my Maths homework."], ["A", "OK, so can we meet at the bus [station] at [twenty] past six?"], ["B", "Yes, OK. We can still get to basketball [practice] before it begins at quarter past seven."]], [["A", "Excuse me, do you have these [striped] trainers in size 38?"], ["B", "No, sorry but we've got these [white] ones in your size."], ["A", "I've already [tried] those on. Do you have them in another [colour]?"], ["B", "Sure, how about black ones?"], ["A", "I don't like black very much. I'll [take] the white ones."]], [["A", "Hey this man really [looks] like you. Is he your uncle Dave?"], ["B", "Oh, no… my uncle doesn't wear [glasses]. That's my father's best [friend]."], ["A", "What does your uncle look like?"], ["B", "He's not very [tall], and he's got a [beard]. He looks like my father a lot."]], [["A", "So how was your week Sally?"], ["B", "Most days I had to [study] for my Spanish exam on Friday. On Thursday evening, however, my parents took us to a [restaurant] to celebrate my brother's [birthday]."], ["A", "But wasn't his birthday on Tuesday?"], ["B", "Yes, it was, but I had a [singing] class, so we went on Thursday [instead]."]], [["A", "Are these the [photos] you took in Australia? I really like this one of the [koalas]."], ["B", "Yes, but my [favourite] is this one I took from the [bridge] over the river. The [birds] flying over it were amazing!"], ["A", "I can imagine. Australia must be such a great country to visit."]]], "alt": {"colour": ["color"], "favourite": ["favorite"], "photos": ["photographs"]}, "wtask": {"intro": ["You want to invite your new classmate Shane to a birthday party next week.", "Write an email to Shane."], "points": ["when the party is", "where the party is", "what food or drink he can bring"], "words": 25}, "wmcq": [{"g": "A · Understanding the task", "q": "What do you need to write?", "o": ["A story", "An email", "A postcard from holiday"], "a": 1, "ex": "Đề: <i>Write an <b>email</b> to Shane.</i>"}, {"g": "A · Understanding the task", "q": "Who are you writing to?", "o": ["Your teacher", "Your new classmate Shane", "Shane's parents"], "a": 1, "ex": "<i>your new classmate Shane</i> → bạn cùng lớp mới → giọng văn thân mật."}, {"g": "A · Understanding the task", "q": "What is the main purpose of the email?", "o": ["To invite Shane to a birthday party", "To say thank you for a present", "To ask Shane for help with homework"], "a": 0, "ex": "<i>You want to <b>invite</b> … to a birthday party.</i>"}, {"g": "A · Understanding the task", "q": "How many points (bullet points) must you include in your email?", "o": ["2", "3", "4"], "a": 1, "ex": "3 ý: <b>when</b> – <b>where</b> – <b>what food or drink</b>. Thiếu 1 ý sẽ bị trừ điểm Content."}, {"g": "A · Understanding the task", "q": "How many words must you write?", "o": ["25 words or more", "35 words or more", "100 words or more"], "a": 0, "ex": "<i>Write <b>25 words</b> or more.</i> (Part 7 mới là 35 từ.)"}, {"g": "A · Understanding the task", "q": "When is the party?", "o": ["Yesterday", "Next week", "Last weekend"], "a": 1, "ex": "<i>a birthday party <b>next week</b></i> → dùng thì tương lai / hiện tại tiếp diễn chỉ kế hoạch."}, {"g": "B · Answering each point", "q": "Which sentence best answers the point <b>when the party is</b>?", "o": ["The party was great last Saturday.", "It's next Saturday at 4 p.m.", "I like parties very much."], "a": 1, "ex": "Nêu rõ <b>ngày + giờ</b> trong tương lai. Câu A sai thì (quá khứ)."}, {"g": "B · Answering each point", "q": "Which sentence best answers the point <b>where the party is</b>?", "o": ["It's at my house, 25 Green Street.", "I'm going to wear a new dress.", "My party is very fun."], "a": 0, "ex": "Nêu <b>địa điểm</b> cụ thể (nhà, địa chỉ, nhà hàng, công viên…)."}, {"g": "B · Answering each point", "q": "Which sentence best answers the point <b>what food or drink he can bring</b>?", "o": ["Don't bring anything to the party.", "Could you bring some orange juice or crisps?", "I ate pizza yesterday."], "a": 1, "ex": "Đề hỏi Shane <b>có thể mang gì</b> → gợi ý đồ ăn/đồ uống cụ thể."}, {"g": "B · Answering each point", "q": "Which sentence is the best way to <b>invite</b> Shane?", "o": ["Would you like to come to my birthday party?", "You must come to my party.", "Why didn't you come to my party?"], "a": 0, "ex": "<b>Would you like to …?</b> là cách mời lịch sự, tự nhiên."}, {"g": "B · Answering each point", "q": "The party is next week. Which sentence uses the correct tense?", "o": ["My party was on Friday.", "My party is going to be on Friday.", "My party has been on Friday."], "a": 1, "ex": "Sự kiện tương lai → <b>is going to be / will be / is on</b> + ngày."}, {"g": "C · Email layout", "q": "Which is the best way to start an email to a classmate?", "o": ["Dear Sir or Madam,", "Hi Shane,", "To whom it may concern,"], "a": 1, "ex": "Email thân mật cho bạn → <b>Hi / Hello / Dear + tên</b>."}, {"g": "C · Email layout", "q": "Which is the best way to end the email?", "o": ["See you soon!", "Yours faithfully,", "The end."], "a": 0, "ex": "Kết thân mật: <i>See you soon! / Write back soon! / Best wishes,</i> + tên em."}, {"g": "C · Email layout", "q": "What is the correct order of an email?", "o": ["Ending → Main message → Greeting", "Greeting → Main message (3 points) → Ending + your name", "Main message → Greeting → Your name"], "a": 1, "ex": "<b>Chào</b> → <b>Nội dung</b> (mời + 3 ý) → <b>Kết + ký tên</b>."}, {"g": "C · Email layout", "q": "Which email answers <b>all three points</b> and has <b>25 words or more</b>?", "o": ["Hi Shane, come to my party. Bye!", "Hi Shane, would you like to come to my birthday party? It's next Saturday at 4 p.m. at my house. Could you bring some juice? See you soon! Lan", "Hi Shane, my party is next Saturday at my house. I'm very happy. See you! Lan"], "a": 1, "ex": "Email B có đủ <b>when</b> (next Saturday at 4 p.m.), <b>where</b> (at my house), <b>what to bring</b> (some juice), có chào và kết, đủ từ."}]};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const L='ABC';
+let cur=null;
+function play(src,btn){ if(cur){cur.pause();} cur=new Audio(src); if(btn){btn.classList.add('play'); cur.onended=()=>btn.classList.remove('play');} return cur.play().catch(()=>{}); }
+function playSeq(list){ return new Promise(res=>{ let i=0; const nx=()=>{ if(i>=list.length) return res(); if(cur) cur.pause(); cur=new Audio(list[i++]); cur.onended=()=>setTimeout(nx,350); cur.play().catch(()=>res()); }; nx(); }); }
+// tabs
+$$('nav.tabs button').forEach(b=>b.onclick=()=>{ $$('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t)); if(cur) cur.pause(); $$('audio').forEach(a=>a.pause()); window.scrollTo({top:0}); history.replaceState(null,'','#'+b.dataset.t); });
+$$('.sub2').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>{ $$('button',g).forEach(x=>x.classList.toggle('on',x===b)); $$('.subp',g.parentNode).forEach(p=>p.style.display=p.id===b.dataset.s?'block':'none'); $$('audio').forEach(a=>a.pause()); }));
+const h=location.hash.slice(1); if(h){const b=$(`nav.tabs button[data-t="${h}"]`); if(b) b.click();}
+// ---------- VOCAB
+const V=D.vocab; let vi=0; const n2=i=>String(i+1).padStart(2,'0');
+function showV(auto){ const v=V[vi];
+ $('#fc').innerHTML=`<div class="num">${vi+1} / ${V.length}</div><div class="w">${v.w}</div><div class="meta">${v.p} · ${v.ipa}</div><div class="df">${v.df}</div><div class="vi">${v.vi}</div><div class="ex">“${v.ex}”</div>`;
+ $$('#vt tr').forEach((r,i)=>r.classList.toggle('cur',i===vi)); $('#vprev').disabled=vi===0; $('#vnext').disabled=vi===V.length-1;
+ if(auto && $('#vauto').checked) playSeq(['vocab/w'+n2(vi)+'.mp3','vocab/d'+n2(vi)+'.mp3']); }
+$('#vt').innerHTML=V.map((v,i)=>`<tr><td>${i+1}</td><td><b>${v.w}</b><br><small>${v.p}</small></td><td>${v.ipa}</td><td>${v.df}</td><td>${v.vi}</td><td><button class="snd" aria-label="Nghe từ" data-a="vocab/w${n2(i)}.mp3">🔊</button> <button class="snd" aria-label="Nghe định nghĩa" data-a="vocab/d${n2(i)}.mp3">📖</button> <button class="snd" aria-label="Nghe ví dụ" data-a="vocab/e${n2(i)}.mp3">💬</button></td></tr>`).join('');
+$$('#vt .snd').forEach(b=>b.onclick=()=>play(b.dataset.a,b));
+$('#vprev').onclick=()=>{vi--;showV(true)}; $('#vnext').onclick=()=>{vi++;showV(true)};
+$('#vw').onclick=e=>play('vocab/w'+n2(vi)+'.mp3',e.currentTarget); $('#vd').onclick=e=>play('vocab/d'+n2(vi)+'.mp3',e.currentTarget); $('#ve').onclick=e=>play('vocab/e'+n2(vi)+'.mp3',e.currentTarget);
+let running=false;
+$('#vall').onclick=async e=>{ if(running){running=false; if(cur)cur.pause(); e.target.textContent='▶ Phát tự động cả 20 từ'; return;} running=true; e.target.textContent='⏸ Dừng'; for(;vi<V.length&&running;vi++){ showV(false); await playSeq(['vocab/w'+n2(vi)+'.mp3','vocab/d'+n2(vi)+'.mp3','vocab/w'+n2(vi)+'.mp3']); await new Promise(r=>setTimeout(r,600)); } if(vi>=V.length) vi=V.length-1; running=false; e.target.textContent='▶ Phát tự động cả 20 từ'; showV(false); };
+showV(false);
+document.addEventListener('keydown',e=>{ if(!$('#vocab').classList.contains('on')||e.target.tagName==='INPUT') return; if(e.key==='ArrowRight'&&vi<V.length-1){vi++;showV(true)} if(e.key==='ArrowLeft'&&vi>0){vi--;showV(true)} });
+// generic MCQ list
+function mcq(host,items,opts={}){ let sc=0,done=0; const tot=items.length; const sEl=opts.score;
+ host.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}">${it.group?`<div class="src">${it.group}</div>`:''}${it.img?`<img src="img/${it.img}.jpg" alt="Picture ${it.img}" style="max-width:260px;width:100%;display:block;margin:0 auto 8px">`:''}<p class="qt"><span class="qn">${i+1}</span>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+ $$('.q',host).forEach(q=>{ const it=items[q.dataset.i]; $$('.opt',q).forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; $$('.opt',q).forEach((x,k)=>{x.disabled=true; if(k===it.a)x.classList.add('ok'); else if(k===j)x.classList.add('no');}); const ok=j===it.a; if(ok)sc++; done++; const fb=$('.fb',q); fb.innerHTML=`<span class="res ${ok?'ok':'no'}">${ok?'✔ Chính xác!':'✘ Chưa đúng.'}</span> Đáp án: <b>${L[it.a]}</b>${it.ex?' – '+it.ex:''}`; fb.classList.add('on'); if(sEl) sEl.textContent=`${sc} / ${tot}`; }); }); }
+// ---------- READING
+const R=D.reading; let ri=0; const rs=R.map(()=>null);
+function showR(){ const r=R[ri];
+ $('#rdots').innerHTML=R.map((x,i)=>`<button class="${i===ri?'on':''} ${rs[i]===null?'':(rs[i]===R[i].ans?'ok':'no')}" data-i="${i}">${x.n}</button>`).join('');
+ $$('#rdots button').forEach(b=>b.onclick=()=>{ri=+b.dataset.i;showR()});
+ const ans=rs[ri];
+ $('#rbox').innerHTML=`<div class="rq"><div><p class="qt"><span class="qn">${r.n}</span></p><img src="img/${r.img}.jpg" alt="Question ${r.n} text"></div><div>${r.stem?`<p class="qt">${r.stem}</p>`:''}<div class="opts">${r.opts.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div></div><div class="ctrls" style="margin-top:14px"><button class="btn" id="rp" ${ri===0?'disabled':''}>← Câu trước</button><button class="btn p" id="rn" ${ri===R.length-1?'disabled':''}>Câu tiếp →</button></div>`;
+ $('#rp').onclick=()=>{ri--;showR()}; $('#rn').onclick=()=>{ri++;showR()};
+ const opts=$$('#rbox .opt');
+ const reveal=j=>{ opts.forEach((x,k)=>{x.disabled=true; if(k===r.ans)x.classList.add('ok'); else if(k===j)x.classList.add('no');});
+   const ok=j===r.ans; const fb=$('#rbox .fb');
+   fb.innerHTML=`<p class="res ${ok?'ok':'no'}">${ok?'✔ Chính xác!':'✘ Chưa đúng.'} Đáp án đúng: ${L[r.ans]}</p><p>💡 <b>Giải thích:</b> ${r.why}</p>${r.wrong.filter(Boolean).map(w=>`<p>• ${w}</p>`).join('')}<table class="para"><tr><th>Trong bài (text)</th><th>Trong đáp án / ý nghĩa (synonym · paraphrase)</th></tr>${r.para.map(p=>`<tr><td><mark class="k">${p[0]}</mark></td><td>${p[1]}</td></tr>`).join('')}</table>`; fb.classList.add('on'); };
+ opts.forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; rs[ri]=j; reveal(j); const s=rs.filter((x,i)=>x===R[i].ans).length; $('#rscore').textContent=`${s} / ${R.length}`; $$('#rdots button')[ri].classList.add(j===r.ans?'ok':'no'); });
+ if(ans!==null) reveal(ans);
+}
+showR();
+// ---------- PRE-LISTENING
+mcq($('#picq'),D.pic.map(p=>({img:p.img,q:`<span class="lab">Question ${p.img[1]} · Picture ${p.img[2].toUpperCase()}</span><br>${p.q}`,o:p.o,a:p.a})),{score:$('#picscore')});
+mcq($('#anaq'),D.ana.map(a=>({q:a.q,o:a.o,a:a.a,ex:a.ex})),{score:$('#anascore')});
+// ---------- LISTENING
+const LQ=D.lq; const la=LQ.map(()=>null);
+$('#lq').innerHTML=LQ.map((q,i)=>`<div class="q" data-i="${i}"><audio controls preload="none" src="audio/s0${q.n}.mp3"></audio><p class="qt"><span class="qn">${q.n}</span>${q.q}</p><div class="lpics">${L.split('').map((c,j)=>`<button class="lpic" data-j="${j}"><img src="img/l${q.n}${c.toLowerCase()}.jpg" alt="Picture ${c}"><b>${c}</b></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$$('#lq .q').forEach(q=>{ const i=+q.dataset.i; $$('.lpic',q).forEach(b=>b.onclick=()=>{ if(la.submitted) return; la[i]=+b.dataset.j; $$('.lpic',q).forEach(x=>x.classList.toggle('sel',x===b)); }); });
+const fmt=s=>s.replace(/\{k:([^}]*)\}/g,'<mark class="k">$1</mark>').replace(/\{x:([^}]*)\}/g,'<mark class="x">$1</mark>');
+$('#lsub').onclick=()=>{ const miss=la.filter(x=>x===null).length; if(miss && !la.warned){ la.warned=true; $('#lwarn').textContent=`⚠ Còn ${miss} câu chưa chọn. Bấm Submit lần nữa nếu vẫn muốn nộp.`; return;} $('#lwarn').textContent=''; la.submitted=true; let sc=0;
+ $$('#lq .q').forEach(q=>{ const i=+q.dataset.i, it=LQ[i], j=la[i]; if(j===it.ans) sc++;
+  $$('.lpic',q).forEach((x,k)=>{x.disabled=true; x.classList.remove('sel'); if(k===it.ans)x.classList.add('ok'); else if(k===j)x.classList.add('no');});
+  const fb=$('.fb',q); fb.innerHTML=`<p class="res ${j===it.ans?'ok':'no'}">${j===it.ans?'✔ Chính xác!':(j===null?'⚠ Chưa chọn.':'✘ Chưa đúng.')} Đáp án đúng: ${L[it.ans]}</p><p>${it.note}</p><div class="tr">${it.lines.map(l=>`<p><span class="sp">${l[0]}</span> ${fmt(l[1])}</p>`).join('')}</div>`; fb.classList.add('on'); });
+ $('#lscore').textContent=`${sc} / ${LQ.length}`; $('#lsub').disabled=true; $('#lleg').style.display='block'; };
+$('#lreset').onclick=()=>{ la.fill(null); la.submitted=false; la.warned=false; $('#lwarn').textContent=''; $$('#lq .lpic').forEach(x=>{x.disabled=false;x.className='lpic'}); $$('#lq .fb').forEach(f=>{f.classList.remove('on');f.innerHTML=''}); $('#lsub').disabled=false; $('#lscore').textContent='– / 5'; $('#lleg').style.display='none'; };
+// ---------- DICTATION
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,'').trim();
+let gid=0;
+$('#dict').innerHTML=D.dict.map((part,p)=>`<div class="q" data-p="${p}"><p class="qt"><span class="qn">${p+1}</span>Question ${p+1} · ${LQ[p].q}</p><audio controls preload="none" src="audio/s0${p+1}.mp3"></audio>${part.map(l=>`<div class="dline"><span class="sp">${l[0]}</span>${l[1].replace(/\[([^\]]+)\]/g,(m,w)=>`<input class="gap" data-a="${w}" data-g="${++gid}" aria-label="Chỗ trống ${gid}" autocomplete="off" spellcheck="false" placeholder="(${gid})">`)}</div>`).join('')}<div class="ctrls" style="justify-content:flex-start;margin-top:8px"><button class="btn p dchk">✔ Kiểm tra đoạn ${p+1}</button><button class="btn dshow">👀 Hiện đáp án</button><span class="score dsc" style="display:none"></span></div></div>`).join('');
+const chk=(inp,show)=>{ const a=inp.dataset.a, ok=[a,...(D.alt[a]||[])].map(norm).includes(norm(inp.value)); inp.classList.remove('ok','no'); inp.classList.add(ok?'ok':'no'); const nx=inp.nextElementSibling; if(nx&&nx.classList.contains('fix')) nx.remove(); if(!ok&&show) inp.insertAdjacentHTML('afterend',`<span class="fix">→ ${a}</span>`); return ok; };
+$$('#dict .q').forEach(q=>{ $('.dchk',q).onclick=()=>{ const g=$$('.gap',q); const s=g.filter(x=>chk(x,false)).length; const el=$('.dsc',q); el.style.display='inline-flex'; el.textContent=`${s} / ${g.length}`; upd(); }; $('.dshow',q).onclick=()=>{ const g=$$('.gap',q); const s=g.filter(x=>chk(x,true)).length; const el=$('.dsc',q); el.style.display='inline-flex'; el.textContent=`${s} / ${g.length}`; upd(); }; });
+function upd(){ const g=$$('#dict .gap'); $('#dscore').textContent=`${g.filter(x=>x.classList.contains('ok')).length} / ${g.length}`; }
+$('#dall').onclick=()=>{ $$('#dict .q').forEach(q=>$('.dchk',q).click()); };
+$('#dreset').onclick=()=>{ $$('#dict .gap').forEach(x=>{x.value='';x.classList.remove('ok','no')}); $$('#dict .fix').forEach(x=>x.remove()); $$('#dict .dsc').forEach(x=>x.style.display='none'); upd(); };
+// ---------- WRITING
+mcq($('#wq'),D.wmcq.map(w=>({group:w.g,q:w.q,o:w.o,a:w.a,ex:w.ex})),{score:$('#wscore')});
+</script>
+</body></html>
