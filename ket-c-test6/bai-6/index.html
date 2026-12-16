@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 6 – Dictation Listening Part 1 · KET C Test 6 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET C · READY FOR A2 KEY · TEST 6</span><h1>Bài 6 · Post-listening – Dictation</h1><p class="sub">Transcript gốc Listening Part 1 · Test 6 (Track 26) · 5 đoạn × 5 chỗ trống = 25 chỗ trống</p></div><div class="mascot" aria-hidden="true">✍️</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Dictation</span> Listening Part 1 – Test 6</h2>
+<div class="rub"><p>🎧 Mỗi đoạn là 1 hội thoại của Part 1 (Question 1–5). Bấm ▶ để nghe, nghe nhiều lần tùy ý, rồi điền <b>mỗi chỗ trống 1 từ</b>.</p>
+<ul><li><b>Lần 1:</b> không gợi ý – tự nghe và viết.</li><li><b>Lần 2:</b> chỗ sai được xóa và có <b>gợi ý chữ cái đầu</b>.</li><li><b>Lần 3:</b> hiển thị đáp án đúng.</li></ul></div>
+<div class="ctrl" style="margin-bottom:12px"><label>Cả bài:</label><audio class="fullaudio" controls preload="none" src="../bai-5/audio/full.mp3"></audio>
+<label for="rate">Tốc độ đoạn:</label><select id="rate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></div>
+<div class="lv" id="lv" style="margin-bottom:12px"><span class="on">Lần 1 · Không gợi ý</span><span>Lần 2 · Chữ cái đầu</span><span>Lần 3 · Đáp án</span></div>
+<div id="dict"></div>
+<div id="fm"></div>
+</section>
+<nav class="nav"><a href="../bai-5/">← Bài 5 · Listening Part 1</a><a href="../">Danh sách bài →</a></nav>
+</main></div>
+<script>
+const S=[
+{audio:'audio/s1.mp3',lines:[['A','Shall we send Amy a [[postcard]]? I really like this one with the [[river]].'],['B','But we\'re staying next to a [[lake]], not a river!'],['A','Hmm, there aren\'t any postcards with the lake. How about this one with the [[mountains]]?'],['B','No, that looks too [[boring]]. Let\'s send her the first one you liked.']]},
+{audio:'audio/s2.mp3',lines:[['A','Are you going to tennis [[practice]], Sue?'],['B','Yes, Dad, but I need to go to the [[library]] first. I have to [[return]] a couple of books.'],['A','Oh, could you get me the [[newspaper]] then?'],['B','OK, I\'ll get it on my way [[back]] from tennis.']]},
+{audio:'audio/s3.mp3',lines:[['A','Hi, Joanna, are you going to the art class at [[half]] past two tomorrow?'],['B','Yes, but it starts [[later]] this week. The teacher won\'t be back from the school [[trip]] until a [[quarter]] past two.'],['A','Oh yes, now I remember. Then I\'ll see you there at quarter past [[three|3]], right?'],['B','OK, see you there.']]},
+{audio:'audio/s4.mp3',lines:[['A','How was your [[holiday]], Cathy?'],['B','Brilliant! I [[skied]] the whole time and my brother went [[snowboarding]].'],['A','But your brother is only 5 years old!'],['B','Well, my mother was with him. She usually prefers [[relaxing]] in the sun while we ski, but this time she [[taught]] him to snowboard.']]},
+{audio:'audio/s5.mp3',lines:[['A','Sorry I\'m [[late]], Mum...'],['B','What happened? Was there a problem with your new [[scooter]]?'],['A','I didn\'t take the scooter today. Unfortunately, I [[missed]] the bus back home, so Adam\'s father gave me a [[lift]].'],['B','Oh, he drives so [[slowly]]! That\'s why it took you so long.']]}];
+PK.dictation(document.getElementById('dict'),S);
+</script>
+</body>
+</html>

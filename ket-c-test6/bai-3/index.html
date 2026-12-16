@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 3 – Post-reading Part 1 · KET C Test 6 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET C · READY FOR A2 KEY · TEST 6</span><h1>Bài 3 · Post-reading Part 1 – Same meaning</h1><p class="sub">15 câu luyện nhận diện nghĩa tương đương (paraphrase) từ 6 thông báo của Reading Part 1</p></div><div class="mascot" aria-hidden="true">🔁</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">15 câu</span> Choose the answer with the same meaning</h2>
+<div class="rub"><p>👉 Mỗi câu trích một cụm từ / câu trong đề <b>Reading Part 1 – Test 6</b>. Chọn đáp án có <b>nghĩa giống nhất</b>. Đây chính là kỹ năng cần có để làm Part 1: đề <b>không lặp lại từ</b> mà dùng từ đồng nghĩa hoặc cách nói khác.</p></div>
+<div class="qs" id="qs"></div>
+</section>
+<nav class="nav"><a href="../bai-2/">← Bài 2 · Reading Part 1</a><a href="../bai-4/">Bài 4 · Pre-listening →</a></nav>
+</main></div>
+<script>
+const S=(n,t)=>'<span class="pill" style="font-size:12.5px;padding:1px 8px">Text '+n+'</span> '+t;
+const D=[
+{q:S(1,'<b>"Become a member"</b> of the Teen Ski Club means…'),opts:['join the club','visit the club','leave the club'],a:0,ex:'<b>become a member</b> = trở thành thành viên = <b>join</b> (tham gia) câu lạc bộ.'},
+{q:S(1,'<b>"get a month for free"</b> means…'),opts:["you don't pay for one month","you pay for one month","you win a prize every month"],a:0,ex:'<b>for free</b> = miễn phí = không phải trả tiền (<b>don\'t pay</b>).'},
+{q:S(1,'<b>"this Saturday or Sunday"</b> means…'),opts:['on a school day','at the weekend','every day this month'],a:1,ex:'Saturday + Sunday = <b>the weekend</b> (cuối tuần).'},
+{q:S(2,'<b>"the traffic is really bad"</b> means…'),opts:['Mum\'s car is broken','there are a lot of cars on the road','the road is closed'],a:1,ex:'<b>traffic is bad</b> = có quá nhiều xe trên đường, đường bị kẹt.'},
+{q:S(2,'<b>"I hope to get to the cinema in five minutes"</b> means Alison…'),opts:['is already at the cinema','thinks she may arrive in five minutes','will watch the film for five minutes'],a:1,ex:'<b>hope to get to</b> = hy vọng sẽ đến (<b>arrive</b>), chưa chắc chắn → "may arrive".'},
+{q:S(3,'<b>"Don\'t forget"</b> means…'),opts:['Remember','Don\'t worry','Don\'t go'],a:0,ex:'<b>don\'t forget</b> (đừng quên) = <b>remember</b> (nhớ nhé).'},
+{q:S(3,'<b>"Finish your French homework"</b> means…'),opts:['Start your French homework','Complete your French homework','Find your French homework'],a:1,ex:'<b>finish</b> = làm xong = <b>complete</b>.'},
+{q:S(3,'<b>"I\'ll check it when I get back"</b> means Dad will…'),opts:['do the homework for Andrea','look at the homework after he comes home','take the homework to school'],a:1,ex:'<b>check</b> = xem lại / kiểm tra; <b>when I get back</b> = khi bố <b>comes home</b>.'},
+{q:S(4,'<b>"The hockey coach is off sick today"</b> means the coach…'),opts:['is ill and not at work today','is late today','is on holiday today'],a:0,ex:'<b>off sick</b> = nghỉ vì bị ốm (<b>ill</b>).'},
+{q:S(4,'<b>"Next practice at 4.30 p.m. as usual"</b> means the practice is…'),opts:['at a new time','earlier than normal','at the normal time'],a:2,ex:'<b>as usual</b> = như thường lệ = <b>at the normal time</b>.'},
+{q:S(5,'<b>"I\'m having a great time on holiday"</b> means Nathan…'),opts:['is enjoying his holiday','is bored on holiday','wants to go on holiday'],a:0,ex:'<b>have a great time</b> = rất vui = <b>enjoy</b>.'},
+{q:S(5,'<b>"I miss home a bit"</b> means Nathan…'),opts:['can\'t find his way home','feels a little sad because he is not at home','wants to stay in Spain for ever'],a:1,ex:'<b>miss home</b> = nhớ nhà (buồn vì xa nhà); <b>a bit</b> = <b>a little</b>.'},
+{q:S(5,'<b>"really sunny here, and not cold and foggy"</b> means the weather in Spain is…'),opts:['warm and clear','wet and windy','cold and cloudy'],a:0,ex:'<b>sunny, not cold</b> = <b>warm</b>; <b>not foggy</b> = trời trong (<b>clear</b>).'},
+{q:S(6,'<b>"Ball games not allowed"</b> means…'),opts:['you must bring a ball','you can\'t play football here','ball games are free'],a:1,ex:'<b>not allowed</b> = không được phép = <b>can\'t</b>. Football là một trò chơi dùng bóng (ball game).'},
+{q:S(6,'<b>"Park closes at 6.40 p.m."</b> means…'),opts:['you must leave the park before twenty to seven','the park opens at twenty to seven','you can stay in the park until twenty past six only'],a:0,ex:'<b>closes at 6.40</b> → phải rời công viên trước <b>twenty to seven</b> (7 giờ kém 20). 6.20 = twenty past six là sai giờ.'}
+];
+const box=document.getElementById('qs');
+const items=PK.textMCQ(box,D.map(d=>Object.assign(d,{one:true})));
+PK.quiz(box.parentElement.querySelector('.qs').parentElement,items);
+</script>
+</body>
+</html>

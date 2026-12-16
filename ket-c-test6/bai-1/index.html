@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 – Vocabulary · KET C Test 6 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET C · READY FOR A2 KEY · TEST 6</span><h1>Bài 1 · Vocabulary – 25 từ quan trọng</h1><p class="sub">Từ vựng lấy từ Reading Part 1 (R1–R6) và Listening Part 1 (L1–L5) của Test 6 · Giọng đọc en-US Jenny</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<main class="wrap">
+
+<section class="card">
+<h2><span class="tag">Phần 1</span> Bảng từ vựng</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> (hoặc nút loa) để nghe phát âm, bấm 💬 để nghe câu trong đề. Nhãn <b>R1–R6 / L1–L5</b> cho biết từ xuất hiện ở câu nào: R = Reading Part 1, L = Listening Part 1.</p>
+<p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
+<table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 6</th></tr></thead><tbody id="vt"></tbody></table>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
+<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự động đọc từ. Bấm vào thẻ để lật xem nghĩa. Dùng nút ← → hoặc phím mũi tên trên bàn phím.</p></div>
+<div class="fc">
+<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
+<div class="fcbar"><button class="btn ghost" type="button" id="fprev">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext">→</button></div>
+<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
+</div>
+</section>
+
+<section class="card" id="mcard">
+<h2><span class="tag">Phần 3</span> Matching – Word ↔ Definition</h2>
+<div class="rub"><p>👉 Bấm vào một <b>từ</b> ở cột trái rồi bấm vào <b>định nghĩa</b> đúng ở cột phải. 5 vòng, mỗi vòng 5 từ. Bấm Submit để xem kết quả và nghĩa tiếng Việt.</p></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="rounds"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 4</span> Listen &amp; Choose – Nghe và chọn từ</h2>
+<div class="rub"><p>🎧 Bấm ▶ để nghe từ, sau đó chọn từ đúng. 10 câu chọn ngẫu nhiên – bấm <b>Làm lại</b> để có bộ câu mới.</p></div>
+<div class="qs" id="lq"></div>
+</section>
+
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 · Reading Part 1 →</a></nav>
+</main></div>
+<script>
+const V=[["member", "noun", "a person who belongs to a club or group", "thành viên, hội viên", "Become a member this Saturday or Sunday.", "R1"], ["free", "adjective", "costing no money", "miễn phí", "...and get a month for free!", "R1"], ["special offer", "noun", "a lower price or extra thing you can get for a short time", "ưu đãi đặc biệt, khuyến mãi", "There's a special offer at the weekend.", "R1"], ["traffic", "noun", "the cars, buses and other vehicles on a road", "giao thông, xe cộ trên đường", "The traffic is really bad.", "R2"], ["cinema", "noun", "a place where you go to watch films", "rạp chiếu phim", "I hope to get to the cinema in five minutes.", "R2"], ["forget", "verb", "to not remember something", "quên", "Andrea, don't forget, I'm at the dentist this afternoon.", "R3"], ["dentist", "noun", "a person whose job is to look after people's teeth", "nha sĩ", "I'm at the dentist this afternoon.", "R3"], ["check", "verb", "to look at something to see if it is correct", "kiểm tra", "Finish your French homework and I'll check it when I get back.", "R3"], ["coach", "noun", "a person who trains a sports player or team", "huấn luyện viên", "The hockey coach is off sick today.", "R4"], ["off sick", "phrase", "not at work or school because you are ill", "nghỉ ốm", "The hockey coach is off sick today.", "R4"], ["practice", "noun", "a time when you train to get better at a sport or skill", "buổi tập luyện", "Next practice at 4.30 p.m. as usual next Thursday.", "R4"], ["as usual", "phrase", "in the same way or at the same time as normal", "như thường lệ", "Next practice at 4.30 p.m. as usual.", "R4"], ["miss", "verb", "to feel sad because someone or something is not with you", "nhớ (ai/cái gì)", "I miss home a bit.", "R5"], ["foggy", "adjective", "with thick cloud near the ground, so it is hard to see", "có sương mù", "...really sunny here, and not cold and foggy!", "R5"], ["allowed", "adjective", "if something is allowed, you can do it because a rule says it is OK", "được phép", "Ball games not allowed.", "R6"], ["path", "noun", "a narrow way for people to walk or cycle on", "lối đi, đường mòn", "Bicycles on paths only.", "R6"], ["postcard", "noun", "a card with a picture on one side that you send without an envelope", "bưu thiếp", "Shall we send Amy a postcard?", "L1"], ["lake", "noun", "a large area of water with land all around it", "hồ", "We're staying next to a lake, not a river!", "L1"], ["boring", "adjective", "not interesting", "nhàm chán", "No, that looks too boring.", "L1"], ["return", "verb", "to give or take something back", "trả lại", "I have to return a couple of books.", "L2"], ["newspaper", "noun", "large folded sheets of paper with news and stories, printed every day or week", "tờ báo", "Could you get me the newspaper then?", "L2"], ["school trip", "noun", "a visit to a place with your class and teachers", "chuyến đi dã ngoại của trường", "The teacher won't be back from the school trip until a quarter past two.", "L3"], ["snowboard", "verb", "to move down snowy mountains standing on one wide board", "trượt ván tuyết", "This time she taught him to snowboard.", "L4"], ["scooter", "noun", "a small vehicle with two wheels that you stand on and push with one foot", "xe trượt scooter", "Was there a problem with your new scooter?", "L5"], ["give someone a lift", "phrase", "to take someone somewhere in your car", "cho ai đi nhờ xe", "Adam's father gave me a lift.", "L5"]];
+const h=PK.h,au=i=>'audio/w'+String(i+1).padStart(2,'0')+'.mp3',ae=i=>'audio/e'+String(i+1).padStart(2,'0')+'.mp3';
+/* table */
+const vt=document.getElementById('vt');
+V.forEach((v,i)=>vt.append(h('tr',{},
+ h('td',{class:'n'},i+1),
+ h('td',{class:'w'},h('button',{class:'say',type:'button','aria-label':'Nghe '+v[0],onclick:()=>PK.play(au(i))},'🔊'),h('span',{style:'cursor:pointer',onclick:()=>PK.play(au(i))},v[0])),
+ h('td',{class:'pos'},v[1]),h('td',{},v[2]),h('td',{class:'vi'},v[3]),
+ h('td',{},h('button',{class:'say',type:'button','aria-label':'Nghe câu ví dụ',onclick:()=>PK.play(ae(i))},'💬'),h('i',{},v[4]),' ',h('span',{class:'pill',style:'font-size:12px;padding:1px 8px'},v[5])))));
+/* play all */
+let chain=null;const pa=document.getElementById('playall');
+pa.onclick=()=>{if(chain!==null){chain=null;PK.player.pause();pa.textContent='▶ Tự động đọc cả 25 từ';return}
+ chain=0;pa.textContent='⏸ Dừng';const rows=[...vt.children];
+ const next=()=>{if(chain===null)return;if(chain>=V.length){chain=null;pa.textContent='▶ Tự động đọc cả 25 từ';rows.forEach(r=>r.style.outline='');return}
+  rows.forEach(r=>r.style.outline='');rows[chain].style.outline='3px solid #5fd3a9';rows[chain].scrollIntoView({block:'nearest',behavior:'smooth'});
+  PK.player.onended=()=>{PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(au(chain))};
+ next()};
+/* flashcards */
+let order=V.map((_,i)=>i),fi=0,flipped=false;
+const fc=document.getElementById('fcard'),fcnt=document.getElementById('fcnt'),fauto=document.getElementById('fauto');
+const draw=(speak)=>{const i=order[fi],v=V[i];fc.innerHTML='';
+ if(!flipped)fc.append(h('div',{class:'fw'},v[0]),h('div',{class:'fp'},v[1]),h('div',{class:'flip'},'Bấm để lật 🔄'));
+ else fc.append(h('div',{class:'fw',style:'font-size:28px'},v[0]),h('div',{class:'fd'},v[2]),h('div',{class:'fv'},v[3]),h('div',{class:'fe'},'“'+v[4]+'”'),h('div',{class:'flip'},'Bấm để lật lại 🔄'));
+ fcnt.textContent=(fi+1)+' / '+V.length;if(speak&&fauto.checked)PK.play(au(i))};
+const go=d=>{fi=(fi+d+V.length)%V.length;flipped=false;draw(true)};
+fc.onclick=()=>{flipped=!flipped;draw(false)};fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.click()}};
+document.getElementById('fprev').onclick=()=>go(-1);document.getElementById('fnext').onclick=()=>go(1);
+document.getElementById('fsay').onclick=()=>PK.play(au(order[fi]));
+document.getElementById('fshuf').onclick=()=>{order=PK.shuffle(order);fi=0;flipped=false;draw(true)};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,button'))return;const r=fc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+draw(false);
+/* matching: 5 rounds x 5 */
+const tabs=document.getElementById('tabs'),rounds=document.getElementById('rounds');
+const R=[0,1,2,3,4].map(r=>[0,1,2,3,4].map(k=>r*5+k));
+const panes=R.map((ids,r)=>{
+ const pane=h('div',{hidden:r>0});const L='ABCDE';
+ const defs=PK.shuffle(ids,r*97+13);
+ const words=ids.map(i=>h('button',{class:'mi word',type:'button'},h('span',{class:'lt'},'?'),h('span',{},V[i][0]),h('span',{class:'pb',style:'display:none'})));
+ const dbtn=defs.map((i,k)=>h('button',{class:'mi',type:'button'},h('span',{class:'lt'},L[k]),h('span',{},V[i][2],h('span',{class:'cor',hidden:true},'→ '+V[i][0]+' · '+V[i][3]))));
+ const mt=h('div',{class:'mt'},h('div',{class:'mcol'},words),h('div',{class:'mcol'},dbtn));pane.append(mt);
+ let sel=null;const pick=ids.map(()=>-1);
+ words.forEach((w,k)=>w.onclick=()=>{if(w.disabled)return;words.forEach(x=>x.classList.remove('sel'));sel=k;w.classList.add('sel');PK.play(au(ids[k]))});
+ dbtn.forEach((d,j)=>d.onclick=()=>{if(sel===null||d.disabled)return;const prev=pick.indexOf(j);if(prev>=0){pick[prev]=-1;words[prev].querySelector('.lt').textContent='?'}
+  pick[sel]=j;words[sel].querySelector('.lt').textContent=L[j];words[sel].classList.remove('sel');sel=null});
+ const items=ids.map((id,k)=>({el:words[k],answered:()=>pick[k]>=0,correct:()=>defs[pick[k]]===id,
+  lock:b=>{words[k].disabled=b;dbtn.forEach(d=>d.disabled=b)},
+  reveal:ok=>{words[k].classList.add(ok?'ok':'bad');const pb=words[k].querySelector('.pb');pb.style.display='grid';pb.style.background=ok?'var(--ok)':'var(--bad)';pb.textContent=ok?'✓':'✗';dbtn.forEach(d=>d.querySelector('.cor').hidden=false)},
+  reset:()=>{pick[k]=-1;words[k].className='mi word';words[k].querySelector('.lt').textContent='?';words[k].querySelector('.pb').style.display='none';dbtn.forEach(d=>d.querySelector('.cor').hidden=true)}}));
+ PK.quiz(pane,items,{submit:'✔ Submit vòng '+(r+1)});
+ rounds.append(pane);return pane});
+const tb=R.map((_,r)=>h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(r===0),onclick:()=>{panes.forEach((p,i)=>p.hidden=i!==r);tb.forEach((t,i)=>t.setAttribute('aria-selected',String(i===r)))}},'Vòng '+(r+1)));
+tabs.append(...tb);
+/* listen & choose */
+const lq=document.getElementById('lq');let lqItems=[];
+const buildLQ=()=>{lq.innerHTML='';const pickIds=PK.shuffle(V.map((_,i)=>i)).slice(0,10);
+ lqItems=pickIds.map((id,k)=>{const others=PK.shuffle(V.map((_,i)=>i).filter(i=>i!==id)).slice(0,2);const opts=PK.shuffle([id,...others]);const a=opts.indexOf(id);
+  const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});
+  const btns=opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABC'[j]),h('span',{},V[o][0])));
+  const el=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},k+1),h('button',{class:'play',type:'button','aria-label':'Nghe',style:'width:44px;height:44px',onclick:()=>PK.play(au(id))},'▶'),h('div',{},'Nghe và chọn từ bạn nghe được.'),mark),h('div',{class:'opts'},btns),fb);
+  lq.append(el);return PK.choice(el,btns,a,fb,'<span class="k">'+V[id][0]+'</span> – '+V[id][3]+' · <i>'+V[id][2]+'</i>',mark)});
+};
+buildLQ();
+const lqMount=h('div',{});lq.after(lqMount);
+const proxy=[...Array(10)].map((_,k)=>({get el(){return lqItems[k].el},answered:()=>lqItems[k].answered(),correct:()=>lqItems[k].correct(),lock:b=>lqItems[k].lock(b),reveal:o=>lqItems[k].reveal(o),reset:()=>lqItems[k].reset()}));
+let first=true;PK.quiz(lqMount,proxy.map((p,k)=>Object.assign(p,{reset:()=>{if(k===0&&!first)buildLQ();first=false;lqItems[k].reset()}})));
+</script>
+</body>
+</html>
