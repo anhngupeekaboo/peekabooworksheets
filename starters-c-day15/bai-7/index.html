@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 7 – Dictation Listening Part 4 · Starters Day 15 · Peekaboo</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y1:#fff3b0;--y2:#ffd84d;--y3:#f5b800;--yb:#fffbea;--navy:#33479e;--navy2:#24357e;--or:#f7941d;--pink:#ffd6e4;--pink2:#ff9bbb;--rose:#e2557f;--mint:#d4f5e6;--mint2:#8fdcc2;--lav:#e7e2fb;--sky:#dcefff;--ink:#2d2a3e;--ok:#1f9a55;--okbg:#e1f7ea;--bad:#d9405e;--badbg:#ffe6ec;--z:1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:linear-gradient(180deg,#ffe680 0,#fff4c4 260px,#fffdf5 620px,#fff 100%);color:var(--ink);font:700 18px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.page{zoom:var(--z)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:4px solid #6bb8ff;outline-offset:2px}
+.top{padding:12px max(3vw,12px) 4px}
+.hd{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.logo{height:clamp(34px,5vw,48px);width:auto;display:block;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 var(--y3)}
+.tt{min-width:0}
+.crumb{font:800 14px/1.2 Nunito,sans-serif;color:#9a6a00;letter-spacing:.3px}
+.crumb a{color:#9a6a00}
+h1{font:800 clamp(24px,4vw,38px)/1.1 "Baloo 2",sans-serif;margin:2px 0 0;color:var(--navy);text-wrap:balance}
+.sub{margin:2px 0 0;font-size:16px;color:#8a5a14}
+.bunny{width:clamp(56px,9vw,92px);height:auto}
+.wrap{padding:6px max(3vw,10px) 100px}
+.card{max-width:1100px;margin:0 auto 16px;background:#fff;border-radius:26px;padding:clamp(14px,2.4vw,26px);box-shadow:0 5px 0 var(--y2),0 10px 30px rgba(190,140,0,.10)}
+h2{font:800 23px/1.25 "Baloo 2",sans-serif;color:var(--navy);margin:0 0 10px}
+.rub{background:var(--yb);border:3px dashed var(--y2);border-radius:20px;padding:10px 16px;margin:0}
+.rub p{margin:0 0 4px}.rub p:last-child{margin:0}
+.btn{border:0;border-radius:999px;padding:10px 22px;min-height:48px;font:800 19px/1.2 "Baloo 2",sans-serif;background:var(--rose);color:#fff;box-shadow:0 4px 0 #b23d62;transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b23d62}
+.btn.navy{background:var(--navy);box-shadow:0 4px 0 #1c2a66}
+.btn.gold{background:var(--y3);color:#4a3200;box-shadow:0 4px 0 #b88a00}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:0 4px 0 var(--y2);border:2px solid var(--y2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.snd{border:0;background:var(--pink);color:#a8305a;border-radius:999px;min-width:44px;min-height:44px;padding:4px 14px;font-size:18px;line-height:1;flex:none;font-weight:800}
+.snd.on{background:var(--rose);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:16px;padding:10px 18px;max-width:90vw;z-index:60;display:none;text-align:center;font-size:17px}
+.hidden{display:none!important}
+.zoom{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(150,110,0,.25);border:2px solid var(--y2)}
+.zoom button{border:0;background:var(--y1);color:var(--navy);border-radius:999px;min-width:40px;height:40px;font:800 18px/1 "Baloo 2",sans-serif}
+.zoom span{min-width:50px;text-align:center;font-weight:800;font-size:14px;color:var(--navy);cursor:pointer}
+.foot{max-width:1100px;margin:6px auto 0;text-align:center;color:#9a8a6a;font-size:14px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.big{width:clamp(110px,18vw,140px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#ffe0e8 0);display:grid;place-items:center}
+.big div{width:76%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:800 clamp(26px,5vw,36px)/1 "Baloo 2",sans-serif;color:var(--navy)}
+.big small{display:block;font:700 13px/1.2 Nunito,sans-serif;color:#557}
+.stars{font-size:34px;color:var(--y3);letter-spacing:4px;line-height:1}
+.big-msg{font:800 24px/1.3 "Baloo 2",sans-serif;color:var(--rose);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:4px 14px;font-weight:800;font-size:16px}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.n{background:var(--y1);color:#7a5200}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(max-width:700px){
+ body{font-size:17px}
+ .hd{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l b" "t t";row-gap:4px}
+ .hd>a{grid-area:l;justify-self:start}.hd .logo{height:36px;padding:4px 10px}
+ .hd>.tt{grid-area:t}.hd>.bunny{grid-area:b;width:50px}
+ .score{grid-template-columns:1fr;justify-items:center;text-align:center}.chips{justify-content:center}
+ .zoom{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.task.noimg{grid-template-columns:1fr}
+.tl{display:inline-block;background:var(--navy);color:#fff;font:800 20px "Baloo 2",sans-serif;padding:2px 16px;border-radius:12px}
+.tq{font:800 20px/1.35 "Baloo 2",sans-serif;color:#7a5200;margin:8px 0}
+.zimg{display:block;width:100%;border-radius:18px;border:4px solid var(--y1);cursor:zoom-in;background:#fff}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--y1);border-radius:18px;padding:8px 12px;margin:10px 0}
+.player audio{flex:1 1 240px;min-width:200px;height:42px}
+.player .lab{font-weight:800;color:#7a5200}
+.rate{border:2px solid var(--y3);background:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px;color:#7a5200;min-height:36px}
+.rate.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg{border:4px solid #fbefc4}
+.sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.sn{background:var(--rose);color:#fff;border-radius:14px;padding:2px 14px;font:800 20px/1.4 "Baloo 2",sans-serif}
+.sn.ex{background:#8a7bd1}
+.sq{font:800 20px/1.3 "Baloo 2",sans-serif;color:var(--navy)}
+.qline{background:var(--sky);border-radius:14px;padding:6px 12px;color:#26408a;font-weight:800;margin:4px 0 6px}
+.abc{display:block;width:100%;max-width:640px;border-radius:14px;border:3px solid #eee;margin:6px 0;cursor:zoom-in}
+.dlg{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ln{max-width:92%;border-radius:20px;padding:8px 14px;font-size:clamp(18px,2.2vw,21px);line-height:1.9}
+.ln.a{align-self:flex-start;background:#fff7d6;border:2px solid #f6df8c;border-bottom-left-radius:6px}
+.ln.b{align-self:flex-end;background:#eef1ff;border:2px solid #cdd5ff;border-bottom-right-radius:6px}
+.ln .who{font-size:19px;margin-right:4px}
+.gap{display:inline-flex;align-items:center;gap:4px;min-width:5.6em;justify-content:center;border-bottom:3px solid var(--navy);background:#fff;border-radius:10px 10px 0 0;padding:0 8px;font-weight:800;color:#1b4fa0;line-height:1.5;vertical-align:baseline}
+.gap .no{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font:800 13px/1 Nunito,sans-serif}
+.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.gap.shown{border-color:var(--y3);background:var(--y1);color:#7a5200}
+.gap s{opacity:.7;margin-right:4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px;line-height:1.3}
+.opts .on{font:800 14px/1 Nunito,sans-serif;color:#fff;background:var(--navy);border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center}
+.opt{border:3px solid #f3dd8a;background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:17px;color:var(--ink);min-height:40px}
+.opt b{color:var(--rose);margin-right:6px}
+.opt[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.opt[aria-pressed=true] b{color:var(--y2)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.miss .gap{box-shadow:0 0 0 3px #f0b429}
+.key{margin-top:10px;background:var(--okbg);border-radius:14px;padding:8px 12px;color:#14653c;font-weight:800}
+.sbar{position:sticky;bottom:0;z-index:20;max-width:1100px;margin:0 auto;background:rgba(255,255,255,.96);border-top:4px solid var(--y2);border-radius:22px 22px 0 0;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 -6px 20px rgba(160,120,0,.12)}
+.sbar .msg{flex:1 1 240px;font-weight:800;color:#7a5200}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;background:#f3efe2;color:#998}
+.steps span.on{background:var(--pink);color:#a8305a}.steps span.done{background:var(--okbg);color:var(--ok)}
+.res{border:4px solid var(--y2)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(30,25,10,.82);display:grid;place-items:center;padding:14px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:14px;background:#fff}
+.zoom{bottom:92px}
+@media(max-width:700px){.sbar{padding:8px 10px;gap:6px}.sbar .steps{display:none}.sbar .msg{flex:1 1 0;font-size:14px}.sbar .btn{min-height:42px;font-size:17px;padding:8px 16px}}
+@media(max-width:800px){.task{grid-template-columns:1fr}.ln{max-width:100%}.opt{font-size:16px;padding:3px 11px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="hd">
+<a href="../"><img class="logo" src="../assets/logo.png" alt="Peekaboo English Center"></a>
+<div class="tt"><div class="crumb"><a href="../">GRF Starters C · Day 15 · Mock Test 6</a> · Bài 7</div>
+<h1>Bài 7 – Listening Dictation · Part 4</h1><p class="sub">Mock Test 6 · Nghe và tô màu (5 câu). · 18 chỗ trống trắc nghiệm</p></div>
+<svg class="bunny" viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="42" cy="32" rx="12" ry="30" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><ellipse cx="42" cy="34" rx="5" ry="20" fill="#ffd6e4"/><ellipse cx="78" cy="32" rx="12" ry="30" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><ellipse cx="78" cy="34" rx="5" ry="20" fill="#ffd6e4"/><ellipse cx="60" cy="88" rx="44" ry="38" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><circle cx="45" cy="82" r="5" fill="#2d2a3e"/><circle cx="75" cy="82" r="5" fill="#2d2a3e"/><circle cx="47" cy="80" r="1.6" fill="#fff"/><circle cx="77" cy="80" r="1.6" fill="#fff"/><ellipse cx="60" cy="94" rx="5" ry="3.5" fill="#e2557f"/><path d="M52 102 q8 7 16 0" fill="none" stroke="#2d2a3e" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="98" r="7" fill="#ffd6e4"/><circle cx="86" cy="98" r="7" fill="#ffd6e4"/><path d="M18 74 q-6 -22 14 -30" fill="none" stroke="#33479e" stroke-width="6" stroke-linecap="round"/><path d="M102 74 q6 -22 -14 -30" fill="none" stroke="#33479e" stroke-width="6" stroke-linecap="round"/><rect x="8" y="70" width="16" height="24" rx="7" fill="#ffd84d" stroke="#2d2a3e" stroke-width="3"/><rect x="96" y="70" width="16" height="24" rx="7" fill="#ffd84d" stroke="#2d2a3e" stroke-width="3"/></svg>
+</div></header>
+<main class="wrap">
+<section class="card"><div class="task"><div>
+<span class="tl">Listening Part 4</span><p class="tq">Listen and colour. There is one example.</p>
+<div class="rub"><p>📝 <b>Cách làm:</b> Nghe từng đoạn audio (đặt ngay trên đoạn hội thoại). Mỗi đoạn có <b>3 chỗ trống</b> – chọn từ đúng <b>A, B hoặc C</b> ở dưới chỗ trống.</p>
+<p>✅ Lần 1: làm hết 18 chỗ trống rồi bấm <b>Nộp bài</b>. Lần 2: sửa câu sai. Lần 3: xem đáp án + đáp án đề Mock Test 6.</p><p>🎯 Dạng bài đề thi: Nghe và tô màu (5 câu).</p></div>
+<div class="player"><span class="lab">🔊 Cả Part 4 (bản gốc)</span><audio controls preload="none" src="../assets/listening/p4-full.mp3"></audio></div>
+<p style="margin:6px 0 0;font-size:15px;color:#7a6a48">Tên: <input id="name" style="border:3px solid var(--y2);border-radius:12px;padding:6px 10px;font:inherit;font-size:16px;max-width:240px" placeholder="Tên của em"></p>
+</div><div><img class="zimg" src="../assets/img/p4-picture.jpg" alt="Tranh Listening Part 4"><p style="text-align:center;margin:4px 0 0;font-size:14px;color:#9a8a6a">👆 Chạm để phóng to tranh</p></div></div></section><section class="card seg" id="s0"><div class="sh"><span class="sn ex">⭐ Example</span></div>
+<div class="player"><span class="lab">🎧 Đoạn Example</span><audio controls preload="none" src="../assets/listening/p4-ex.mp3"></audio><button class="rate" type="button" data-r="0.8">🐢 0.8×</button></div>
+<div class="dlg"><div class="ln a"><span class="who" aria-hidden="true">🙂</span>Look at this <span class="gap" id="g1"><span class="no">1</span><span class="gw">…</span></span> and her two children. Can I colour their cakes?<div class="opts" role="group" aria-label="Chỗ trống 1"><span class="on">1</span><button class="opt" type="button" data-k="1" data-w="father" aria-pressed="false"><b>A</b>father</button><button class="opt" type="button" data-k="1" data-w="mother" aria-pressed="false"><b>B</b>mother</button><button class="opt" type="button" data-k="1" data-w="teacher" aria-pressed="false"><b>C</b>teacher</button></div></div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Yes, let&#x27;s start with that one. The one in the boy&#x27;s <span class="gap" id="g2"><span class="no">2</span><span class="gw">…</span></span>?<div class="opts" role="group" aria-label="Chỗ trống 2"><span class="on">2</span><button class="opt" type="button" data-k="2" data-w="mouth" aria-pressed="false"><b>A</b>mouth</button><button class="opt" type="button" data-k="2" data-w="bag" aria-pressed="false"><b>B</b>bag</button><button class="opt" type="button" data-k="2" data-w="hand" aria-pressed="false"><b>C</b>hand</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>Yes, the one in the boy&#x27;s hand.</div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Colour it <span class="gap" id="g3"><span class="no">3</span><span class="gw">…</span></span>, please.<div class="opts" role="group" aria-label="Chỗ trống 3"><span class="on">3</span><button class="opt" type="button" data-k="3" data-w="yellow" aria-pressed="false"><b>A</b>yellow</button><button class="opt" type="button" data-k="3" data-w="pink" aria-pressed="false"><b>B</b>pink</button><button class="opt" type="button" data-k="3" data-w="orange" aria-pressed="false"><b>C</b>orange</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>Right.</div></div><div class="key hidden" data-key>🎯 Đáp án đề: Bánh trong tay cậu bé → màu vàng (ví dụ).</div></section>
+<section class="card seg" id="s1"><div class="sh"><span class="sn">Question 1</span></div>
+<div class="player"><span class="lab">🎧 Đoạn 1</span><audio controls preload="none" src="../assets/listening/p4-q1.mp3"></audio><button class="rate" type="button" data-r="0.8">🐢 0.8×</button></div>
+<div class="dlg"><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Can you colour the cake next to the <span class="gap" id="g4"><span class="no">4</span><span class="gw">…</span></span> now?<div class="opts" role="group" aria-label="Chỗ trống 4"><span class="on">4</span><button class="opt" type="button" data-k="4" data-w="apple" aria-pressed="false"><b>A</b>apple</button><button class="opt" type="button" data-k="4" data-w="egg" aria-pressed="false"><b>B</b>egg</button><button class="opt" type="button" data-k="4" data-w="orange" aria-pressed="false"><b>C</b>orange</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>The cake next to the apple? What colour?</div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Colour it <span class="gap" id="g5"><span class="no">5</span><span class="gw">…</span></span>.<div class="opts" role="group" aria-label="Chỗ trống 5"><span class="on">5</span><button class="opt" type="button" data-k="5" data-w="black" aria-pressed="false"><b>A</b>black</button><button class="opt" type="button" data-k="5" data-w="blue" aria-pressed="false"><b>B</b>blue</button><button class="opt" type="button" data-k="5" data-w="brown" aria-pressed="false"><b>C</b>brown</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>OK. <span class="gap" id="g6"><span class="no">6</span><span class="gw">…</span></span>.<div class="opts" role="group" aria-label="Chỗ trống 6"><span class="on">6</span><button class="opt" type="button" data-k="6" data-w="Here" aria-pressed="false"><b>A</b>Here</button><button class="opt" type="button" data-k="6" data-w="There" aria-pressed="false"><b>B</b>There</button><button class="opt" type="button" data-k="6" data-w="Where" aria-pressed="false"><b>C</b>Where</button></div></div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Thank you.</div></div><div class="key hidden" data-key>🎯 Đáp án đề: Bánh cạnh quả táo → màu xanh dương (blue).</div></section>
+<section class="card seg" id="s2"><div class="sh"><span class="sn">Question 2</span></div>
+<div class="player"><span class="lab">🎧 Đoạn 2</span><audio controls preload="none" src="../assets/listening/p4-q2.mp3"></audio><button class="rate" type="button" data-r="0.8">🐢 0.8×</button></div>
+<div class="dlg"><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Can you see the cake on the <span class="gap" id="g7"><span class="no">7</span><span class="gw">…</span></span>?<div class="opts" role="group" aria-label="Chỗ trống 7"><span class="on">7</span><button class="opt" type="button" data-k="7" data-w="poster" aria-pressed="false"><b>A</b>poster</button><button class="opt" type="button" data-k="7" data-w="table" aria-pressed="false"><b>B</b>table</button><button class="opt" type="button" data-k="7" data-w="plate" aria-pressed="false"><b>C</b>plate</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>On the poster on the <span class="gap" id="g8"><span class="no">8</span><span class="gw">…</span></span>?<div class="opts" role="group" aria-label="Chỗ trống 8"><span class="on">8</span><button class="opt" type="button" data-k="8" data-w="door" aria-pressed="false"><b>A</b>door</button><button class="opt" type="button" data-k="8" data-w="wall" aria-pressed="false"><b>B</b>wall</button><button class="opt" type="button" data-k="8" data-w="window" aria-pressed="false"><b>C</b>window</button></div></div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Yes, I can.</div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>Good. Colour that cake <span class="gap" id="g9"><span class="no">9</span><span class="gw">…</span></span>, please.<div class="opts" role="group" aria-label="Chỗ trống 9"><span class="on">9</span><button class="opt" type="button" data-k="9" data-w="purple" aria-pressed="false"><b>A</b>purple</button><button class="opt" type="button" data-k="9" data-w="pink" aria-pressed="false"><b>B</b>pink</button><button class="opt" type="button" data-k="9" data-w="grey" aria-pressed="false"><b>C</b>grey</button></div></div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>OK.</div></div><div class="key hidden" data-key>🎯 Đáp án đề: Bánh trên tấm áp phích → màu tím (purple).</div></section>
+<section class="card seg" id="s3"><div class="sh"><span class="sn">Question 3</span></div>
+<div class="player"><span class="lab">🎧 Đoạn 3</span><audio controls preload="none" src="../assets/listening/p4-q3.mp3"></audio><button class="rate" type="button" data-r="0.8">🐢 0.8×</button></div>
+<div class="dlg"><div class="ln a"><span class="who" aria-hidden="true">🙂</span>What now? Can I colour the <span class="gap" id="g10"><span class="no">10</span><span class="gw">…</span></span> cake?<div class="opts" role="group" aria-label="Chỗ trống 10"><span class="on">10</span><button class="opt" type="button" data-k="10" data-w="boy&#x27;s" aria-pressed="false"><b>A</b>boy&#x27;s</button><button class="opt" type="button" data-k="10" data-w="girl&#x27;s" aria-pressed="false"><b>B</b>girl&#x27;s</button><button class="opt" type="button" data-k="10" data-w="bird&#x27;s" aria-pressed="false"><b>C</b>bird&#x27;s</button></div></div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Yes, let&#x27;s colour that one <span class="gap" id="g11"><span class="no">11</span><span class="gw">…</span></span>.<div class="opts" role="group" aria-label="Chỗ trống 11"><span class="on">11</span><button class="opt" type="button" data-k="11" data-w="red" aria-pressed="false"><b>A</b>red</button><button class="opt" type="button" data-k="11" data-w="white" aria-pressed="false"><b>B</b>white</button><button class="opt" type="button" data-k="11" data-w="green" aria-pressed="false"><b>C</b>green</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>Fantastic! Can the <span class="gap" id="g12"><span class="no">12</span><span class="gw">…</span></span> see that bird?<div class="opts" role="group" aria-label="Chỗ trống 12"><span class="on">12</span><button class="opt" type="button" data-k="12" data-w="baby" aria-pressed="false"><b>A</b>baby</button><button class="opt" type="button" data-k="12" data-w="teacher" aria-pressed="false"><b>B</b>teacher</button><button class="opt" type="button" data-k="12" data-w="family" aria-pressed="false"><b>C</b>family</button></div></div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>No!</div></div><div class="key hidden" data-key>🎯 Đáp án đề: Bánh của chú chim → màu đỏ (red).</div></section>
+<section class="card seg" id="s4"><div class="sh"><span class="sn">Question 4</span></div>
+<div class="player"><span class="lab">🎧 Đoạn 4</span><audio controls preload="none" src="../assets/listening/p4-q4.mp3"></audio><button class="rate" type="button" data-r="0.8">🐢 0.8×</button></div>
+<div class="dlg"><div class="ln b"><span class="who" aria-hidden="true">🧒</span>And now the cake <span class="gap" id="g13"><span class="no">13</span><span class="gw">…</span></span> the <span class="gap" id="g14"><span class="no">14</span><span class="gw">…</span></span>. Let&#x27;s colour that one too.<div class="opts" role="group" aria-label="Chỗ trống 13"><span class="on">13</span><button class="opt" type="button" data-k="13" data-w="under" aria-pressed="false"><b>A</b>under</button><button class="opt" type="button" data-k="13" data-w="behind" aria-pressed="false"><b>B</b>behind</button><button class="opt" type="button" data-k="13" data-w="between" aria-pressed="false"><b>C</b>between</button></div><div class="opts" role="group" aria-label="Chỗ trống 14"><span class="on">14</span><button class="opt" type="button" data-k="14" data-w="apples" aria-pressed="false"><b>A</b>apples</button><button class="opt" type="button" data-k="14" data-w="spoons" aria-pressed="false"><b>B</b>spoons</button><button class="opt" type="button" data-k="14" data-w="eggs" aria-pressed="false"><b>C</b>eggs</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>OK. What colour?</div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Let&#x27;s make that one <span class="gap" id="g15"><span class="no">15</span><span class="gw">…</span></span>.<div class="opts" role="group" aria-label="Chỗ trống 15"><span class="on">15</span><button class="opt" type="button" data-k="15" data-w="blue" aria-pressed="false"><b>A</b>blue</button><button class="opt" type="button" data-k="15" data-w="grey" aria-pressed="false"><b>B</b>grey</button><button class="opt" type="button" data-k="15" data-w="green" aria-pressed="false"><b>C</b>green</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>The cake between the eggs? OK. There.</div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Well done.</div></div><div class="key hidden" data-key>🎯 Đáp án đề: Bánh ở giữa hai hộp trứng → màu xanh lá (green).</div></section>
+<section class="card seg" id="s5"><div class="sh"><span class="sn">Question 5</span></div>
+<div class="player"><span class="lab">🎧 Đoạn 5</span><audio controls preload="none" src="../assets/listening/p4-q5.mp3"></audio><button class="rate" type="button" data-r="0.8">🐢 0.8×</button></div>
+<div class="dlg"><div class="ln a"><span class="who" aria-hidden="true">🙂</span>Can I colour the cake on the mother&#x27;s <span class="gap" id="g16"><span class="no">16</span><span class="gw">…</span></span> now?<div class="opts" role="group" aria-label="Chỗ trống 16"><span class="on">16</span><button class="opt" type="button" data-k="16" data-w="skirt" aria-pressed="false"><b>A</b>skirt</button><button class="opt" type="button" data-k="16" data-w="hat" aria-pressed="false"><b>B</b>hat</button><button class="opt" type="button" data-k="16" data-w="T-shirt" aria-pressed="false"><b>C</b>T-shirt</button></div></div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>The one on the mother&#x27;s T-shirt? OK.</div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>Great! Can I colour that cake <span class="gap" id="g17"><span class="no">17</span><span class="gw">…</span></span>?<div class="opts" role="group" aria-label="Chỗ trống 17"><span class="on">17</span><button class="opt" type="button" data-k="17" data-w="brown" aria-pressed="false"><b>A</b>brown</button><button class="opt" type="button" data-k="17" data-w="orange" aria-pressed="false"><b>B</b>orange</button><button class="opt" type="button" data-k="17" data-w="yellow" aria-pressed="false"><b>C</b>yellow</button></div></div><div class="ln b"><span class="who" aria-hidden="true">🧒</span>Yes, you can. It&#x27;s a great <span class="gap" id="g18"><span class="no">18</span><span class="gw">…</span></span>.<div class="opts" role="group" aria-label="Chỗ trống 18"><span class="on">18</span><button class="opt" type="button" data-k="18" data-w="picture" aria-pressed="false"><b>A</b>picture</button><button class="opt" type="button" data-k="18" data-w="poster" aria-pressed="false"><b>B</b>poster</button><button class="opt" type="button" data-k="18" data-w="game" aria-pressed="false"><b>C</b>game</button></div></div><div class="ln a"><span class="who" aria-hidden="true">🙂</span>It&#x27;s a very good picture now.</div></div><div class="key hidden" data-key>🎯 Đáp án đề: Bánh trên áo phông của mẹ → màu cam (orange).</div></section>
+<section class="card res hidden" id="res"></section>
+<div class="sbar"><div class="steps" id="steps"><span>Lần 1</span><span>Lần 2</span><span>Đáp án</span></div><span class="msg" id="msg"></span><button class="btn" id="sub" type="button">Nộp bài ✔</button></div>
+<p class="foot">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge Pre A1 Starters · Mock Test 6</p>
+</main>
+</div>
+<div class="zoom" aria-label="Phóng to / thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">A−</button><span id="zv" role="button" title="Về 100%">100%</span><button id="zin" type="button" aria-label="Phóng to">A+</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const confetti=()=>{const c=document.createElement('div');c.className='confetti';const col=['#ffd84d','#ff9bbb','#8fdcc2','#33479e','#f7941d','#b9a7ff'];for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=col[i%col.length];p.style.animationDelay=Math.random()*.6+'s';p.style.animationDuration=1.2+Math.random()*1.2+'s';c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3200)};
+const AC=window.AudioContext||window.webkitAudioContext;let actx=null;
+const beep=ok=>{try{actx=actx||new AC();const t=actx.currentTime;const notes=ok?[660,880,1175]:[300,220];notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.1);g.gain.exponentialRampToValueAtTime(ok?.18:.08,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.1+.18);o.connect(g);g.connect(actx.destination);o.start(t+i*.1);o.stop(t+i*.1+.2)})}catch(e){}};
+(function(){
+ const ZS=[.6,.7,.8,.9,1,1.1,1.25,1.4,1.6];let zi=4;
+ const fit=()=>{if(innerWidth>=1000&&innerHeight<760)return 3;return 4};
+ try{const s=localStorage.getItem('pk-zoom');if(s!==null&&ZS.includes(+s))zi=ZS.indexOf(+s);else zi=fit()}catch(e){zi=fit()}
+ const ap=(save)=>{document.documentElement.style.setProperty('--z',ZS[zi]);$('zv').textContent=Math.round(ZS[zi]*100)+'%';if(save)try{localStorage.setItem('pk-zoom',ZS[zi])}catch(e){}};
+ $('zin').onclick=()=>{if(zi<ZS.length-1){zi++;ap(1)}};
+ $('zout').onclick=()=>{if(zi>0){zi--;ap(1)}};
+ $('zv').onclick=()=>{zi=4;ap(1)};
+ ap(0);
+})();
+
+const D=[{"k": 1, "ans": "mother", "opts": ["father", "mother", "teacher"]}, {"k": 2, "ans": "hand", "opts": ["mouth", "bag", "hand"]}, {"k": 3, "ans": "yellow", "opts": ["yellow", "pink", "orange"]}, {"k": 4, "ans": "apple", "opts": ["apple", "egg", "orange"]}, {"k": 5, "ans": "blue", "opts": ["black", "blue", "brown"]}, {"k": 6, "ans": "There", "opts": ["Here", "There", "Where"]}, {"k": 7, "ans": "poster", "opts": ["poster", "table", "plate"]}, {"k": 8, "ans": "wall", "opts": ["door", "wall", "window"]}, {"k": 9, "ans": "purple", "opts": ["purple", "pink", "grey"]}, {"k": 10, "ans": "bird's", "opts": ["boy's", "girl's", "bird's"]}, {"k": 11, "ans": "red", "opts": ["red", "white", "green"]}, {"k": 12, "ans": "family", "opts": ["baby", "teacher", "family"]}, {"k": 13, "ans": "between", "opts": ["under", "behind", "between"]}, {"k": 14, "ans": "eggs", "opts": ["apples", "spoons", "eggs"]}, {"k": 15, "ans": "green", "opts": ["blue", "grey", "green"]}, {"k": 16, "ans": "T-shirt", "opts": ["skirt", "hat", "T-shirt"]}, {"k": 17, "ans": "orange", "opts": ["brown", "orange", "yellow"]}, {"k": 18, "ans": "picture", "opts": ["picture", "poster", "game"]}];const N=D.length;
+
+const S={step:1,pick:{},ok:{},scores:[],done:false};
+try{const n=$('name');n.value=localStorage.getItem('pk-name')||'';n.oninput=()=>{try{localStorage.setItem('pk-name',n.value)}catch(e){}}}catch(e){}
+const gap=k=>$('g'+k),btns=k=>document.querySelectorAll(`.opt[data-k="${k}"]`);
+function paint(k){const g=gap(k),w=g.querySelector('.gw');w.textContent=S.pick[k]||'…';btns(k).forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.pick[k]))}
+function count(){const n=Object.keys(S.pick).length;if(S.step===1)$('msg').textContent=`Đã chọn ${n} / ${N} chỗ trống.`}
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled&&!S.done){const k=+b.dataset.k;if(S.ok[k])return;S.pick[k]=b.dataset.w;gap(k).classList.remove('bad');gap(k).closest('.ln').classList.remove('miss');paint(k);count();return}
+ const r=e.target.closest('.rate');if(r){const a=r.parentElement.querySelector('audio');const on=!r.classList.contains('on');r.classList.toggle('on',on);a.playbackRate=on?.8:1;a.defaultPlaybackRate=a.playbackRate;return}
+ const im=e.target.closest('.zimg,.abc');if(im){const l=document.createElement('div');l.className='lb';l.innerHTML=`<img src="${im.src}" alt="">`;l.onclick=()=>l.remove();document.body.appendChild(l)}});
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause()})));
+const steps=()=>{document.querySelectorAll('#steps span').forEach((s,i)=>{s.className=i+1<S.step||S.done&&i+1<=S.step?'done':i+1===S.step?'on':''})};
+function mark(k,r){const g=gap(k);g.classList.remove('ok','bad');g.classList.add(r?'ok':'bad');btns(k).forEach(b=>{b.disabled=r;b.classList.remove('wrong');if(!r&&b.dataset.w===S.pick[k])b.classList.add('wrong')})}
+$('sub').onclick=()=>{if(S.done)return;if(S.step===3){reveal();return}
+ const open=D.filter(d=>!S.ok[d.k]);const empty=open.filter(d=>!S.pick[d.k]);
+ if(empty.length){empty.forEach(d=>gap(d.k).closest('.ln').classList.add('miss'));gap(empty[0].k).scrollIntoView({behavior:'smooth',block:'center'});toast(`Em còn ${empty.length} chỗ trống chưa chọn nhé!`);return}
+ open.forEach(d=>{const r=S.pick[d.k]===d.ans;S.ok[d.k]=r;mark(d.k,r)});
+ const n=D.filter(d=>S.ok[d.k]).length;S.scores.push(n);
+ if(n===N){reveal();return}
+ if(S.step===1){S.step=2;steps();$('msg').innerHTML=`Lần 1: đúng <b>${n}/${N}</b>. Nghe lại và sửa <b>${N-n}</b> chỗ màu hồng rồi nộp lần 2.`;$('sub').textContent='Nộp bài lần 2 ✔';beep(0);
+  open.filter(d=>!S.ok[d.k]).forEach(d=>{delete S.pick[d.k]});setTimeout(()=>{open.filter(d=>!S.ok[d.k]).forEach(d=>{paint(d.k);btns(d.k).forEach(b=>b.classList.remove('wrong'))})},1200);
+  const f=D.find(d=>!S.ok[d.k]);gap(f.k).scrollIntoView({behavior:'smooth',block:'center'});toast(`Lần 1: đúng ${n}/${N}. Em sửa câu sai nhé!`)}
+ else{S.step=3;steps();$('msg').innerHTML=`Lần 1: ${S.scores[0]}/${N} · Lần 2: <b>${n}/${N}</b>. Bấm để xem đáp án.`;$('sub').textContent='Xem đáp án 📘';$('sub').classList.add('gold');D.forEach(d=>btns(d.k).forEach(b=>b.disabled=true))}};
+function reveal(){S.done=true;steps();$('sub').classList.add('hidden');
+ D.forEach(d=>{const g=gap(d.k);btns(d.k).forEach(b=>{b.disabled=true;b.classList.remove('wrong');if(b.dataset.w===d.ans)b.classList.add('right');else if(b.dataset.w===S.pick[d.k]&&!S.ok[d.k])b.classList.add('wrong')});
+  if(!S.ok[d.k]){g.classList.remove('bad');g.classList.add('shown');g.querySelector('.gw').innerHTML=(S.pick[d.k]?`<s>${esc(S.pick[d.k])}</s>`:'')+esc(d.ans)}});
+ document.querySelectorAll('[data-key]').forEach(k=>k.classList.remove('hidden'));
+ const n=D.filter(d=>S.ok[d.k]).length,p=Math.round(n/N*100),st=p>=90?3:p>=60?2:p>=30?1:0;const nm=$('name').value.trim();
+ if(p>=80){confetti();beep(1)}
+ $('res').innerHTML=`<h2>🏆 Kết quả</h2><div class="score"><div class="big" style="--p:${p}"><div>${n}/${N}<small>đúng</small></div></div><div><p class="big-msg">${nm?esc(nm)+' ơi, ':''}${p===100?'Xuất sắc! Đúng hết! 🌟':p>=80?'Giỏi lắm! 👏':p>=50?'Cố gắng tốt! 💪':'Em nghe lại và xem đáp án nhé! 🎧'}</p><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="chips"><span class="chip n">Lần 1: ${S.scores[0]}/${N}</span>${S.scores[1]!==undefined?`<span class="chip ok">Lần 2: ${S.scores[1]}/${N}</span>`:''}</div><p style="margin:4px 0 10px">Chỗ trống màu vàng là đáp án đúng. Dưới mỗi đoạn có 🎯 đáp án đề Mock Test 6.</p><button class="btn ghost" type="button" onclick="location.reload()">↺ Làm lại từ đầu</button></div></div>`;
+ $('res').classList.remove('hidden');$('msg').innerHTML=`✅ Kết quả: <b>${n}/${N}</b>`;$('res').scrollIntoView({behavior:'smooth',block:'center'})}
+steps();count();
+
+}
+</script>
+</body>
+</html>
