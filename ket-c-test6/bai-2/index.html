@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 – Reading Part 1 · KET C Test 6 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET C · READY FOR A2 KEY · TEST 6</span><h1>Bài 2 · Reading – Part 1</h1><p class="sub">Paper 1 Reading and Writing · Test 6 · trang 108–109 · Questions 1–6</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Reading – Part 1</span> Questions 1 – 6</h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p style="font-size:15px;color:var(--mute)">Làm cả 6 câu rồi bấm <b>Submit</b>. Sau khi nộp bài, đáp án đúng, giải thích và bảng <b>paraphrase</b> (từ trong đề ↔ từ trong đáp án) sẽ hiện ra.</p></div>
+<div id="qs"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Vocabulary</a><a href="../bai-3/">Bài 3 · Post-reading →</a></nav>
+</main></div>
+<script>
+const h=PK.h;
+const Q=[
+{img:'r1.jpg',alt:'TEEN SKI CLUB. Become a member this Saturday or Sunday and get a month for free!',stem:'',
+ opts:["You won't pay anything if you join for one month.","You will pay more to join the club after Saturday.","There's a special offer at the weekend."],a:2,
+ ex:'Thông báo nói: nếu đăng ký làm thành viên <b>thứ Bảy hoặc Chủ nhật này</b> thì được <b>tặng 1 tháng miễn phí</b> → đó là một ưu đãi đặc biệt vào cuối tuần.',
+ para:[['this Saturday or Sunday','at the weekend'],['get a month for free','a special offer']],
+ trap:'<b>A</b> sai: không phải "tham gia 1 tháng thì không phải trả tiền" – được miễn phí 1 tháng chỉ khi đăng ký vào cuối tuần này. <b>B</b> sai: thông báo không nói giá sẽ tăng, và ưu đãi kéo dài đến cả Chủ nhật.'},
+{img:'r2.jpg',alt:"Cora, I'm still in Mum's car because the traffic is really bad. I hope to get to the cinema in five minutes. Alison",stem:'',
+ opts:['Alison might be late for the film.','Alison will meet Cora in 5 minutes.','Alison is late because her mum is driving.'],a:0,
+ ex:'Alison vẫn đang ở trong xe vì <b>kẹt xe</b> và chỉ <b>"hope"</b> (hy vọng) đến rạp trong 5 phút → chưa chắc kịp, có thể bị trễ phim.',
+ para:[['I hope to get to the cinema…','might (có thể – không chắc chắn)'],["I'm still in Mum's car / the traffic is really bad",'be late']],
+ trap:'<b>B</b> sai: "will meet" là chắc chắn, còn Alison chỉ "hope" (hy vọng). <b>C</b> sai: Alison trễ vì <b>traffic</b> (kẹt xe), không phải vì mẹ lái xe.'},
+{img:'r3.jpg',alt:"Andrea, don't forget, I'm at the dentist this afternoon. Finish your French homework and I'll check it when I get back. Dad",stem:'What should Andrea do?',
+ opts:['do her French homework before her father comes home','check if she has some French homework','remember her father\'s dentist appointment'],a:0,
+ ex:'Bố dặn: <b>"Finish your French homework"</b> và bố sẽ kiểm tra <b>"when I get back"</b> → Andrea phải làm xong bài tập tiếng Pháp <b>trước khi bố về</b>.',
+ para:[['Finish your French homework','do her French homework'],['when I get back','before her father comes home']],
+ trap:'<b>B</b> sai: người <b>check</b> là bố ("I\'ll check it"), không phải Andrea. <b>C</b> sai: "don\'t forget, I\'m at the dentist" chỉ để báo bố vắng nhà; việc Andrea cần làm là bài tập.'},
+{img:'r4.jpg',alt:'The hockey coach is off sick today. Next practice at 4.30 p.m. as usual next Thursday.',stem:'',
+ opts:['The next hockey practice will be at a different time.','The coach is not available next Thursday.',"There's no hockey practice until next Thursday."],a:2,
+ ex:'Hôm nay huấn luyện viên <b>nghỉ ốm</b>, buổi tập tiếp theo là <b>thứ Năm tuần sau</b> → từ giờ đến thứ Năm tuần sau không có buổi tập nào.',
+ para:[['Next practice … next Thursday',"no hockey practice until next Thursday"],['as usual','(the same time – không đổi giờ)']],
+ trap:'<b>A</b> sai: "4.30 p.m. <b>as usual</b>" = vẫn giờ cũ. <b>B</b> sai: huấn luyện viên nghỉ ốm <b>today</b> (hôm nay), không phải thứ Năm tuần sau.'},
+{img:'r5.jpg',alt:"Dear Grace, I'm having a great time on holiday in Spain. I miss home a bit, but at least it's really sunny here, and not cold and foggy! Nathan",stem:'',
+ opts:["Nathan's hometown has better weather than Spain.","The weather's good where Nathan is.",'Nathan is missing the cold and foggy weather.'],a:1,
+ ex:'Nathan đang ở Tây Ban Nha và viết <b>"it\'s really sunny here"</b> → thời tiết nơi Nathan đang ở rất đẹp.',
+ para:[["it's really sunny here","The weather's good"],['here (in Spain)','where Nathan is']],
+ trap:'<b>A</b> sai: ở quê thì "cold and foggy", Tây Ban Nha mới có thời tiết tốt hơn. <b>C</b> sai: Nathan "miss <b>home</b>" (nhớ nhà) chứ không nhớ thời tiết lạnh và sương mù – bạn ấy vui vì ở đây không lạnh.'},
+{img:'r6.jpg',alt:'Lakeside Park. Ball games not allowed. Bicycles on paths only. Park closes at 6.40 p.m.',stem:'In this park you can',
+ opts:['play volleyball.','stay until twenty to seven.','cycle on the grass.'],a:1,
+ ex:'Biển báo ghi <b>"Park closes at 6.40 p.m."</b> → bạn có thể ở lại công viên đến 6 giờ 40 = <b>twenty to seven</b> (7 giờ kém 20).',
+ para:[['closes at 6.40 p.m.','stay until twenty to seven'],['6.40','twenty to seven']],
+ trap:'<b>A</b> sai: volleyball là trò chơi dùng bóng → "Ball games <b>not allowed</b>". <b>C</b> sai: "Bicycles on <b>paths only</b>" → chỉ được đạp xe trên lối đi, không được đi trên cỏ.'}
+];
+const box=document.getElementById('qs');
+const items=Q.map((d,k)=>{
+ const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});
+ const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABC'[j]),h('span',{},o)));
+ const right=h('div',{},d.stem?h('p',{class:'stem'},d.stem):null,h('div',{class:'opts'},btns));
+ const el=h('div',{class:'rp'},h('div',{class:'pic'},h('span',{class:'qn big'},k+1),h('img',{src:'../assets/img/'+d.img,alt:d.alt})),right,h('div',{style:'grid-column:1/-1;display:flex;justify-content:flex-end'},mark),fb);
+ box.append(el);
+ const tbl='<table class="para"><tr><th>Trong đề (notice)</th><th>Trong đáp án đúng</th></tr>'+d.para.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>').join('')+'</table>';
+ return PK.choice(el,btns,d.a,fb,'<span class="k">Đáp án đúng: '+'ABC'[d.a]+'. '+d.opts[d.a]+'</span><br>'+d.ex+'<br><b>🔁 Synonym / Paraphrase:</b>'+tbl+'<span>❌ '+d.trap+'</span>',mark);
+});
+PK.quiz(box,items);
+</script>
+</body>
+</html>
