@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 – Vocabulary · PEEKABOO Compact KET Unit 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Unit 3 · Day 17–18</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · COMPACT KET (A2) · UNIT 3 · DAY 17–18</span><h1>Bài 1 · Vocabulary – Food &amp; drink</h1><p class="sub">Student's Book trang 20–21 · Bảng từ vựng + Matching Word – Definition</p></div><div class="mascot" aria-hidden="true">🍳</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Bảng từ vựng – Student's Book trang 20–21</h2>
+<div class="rub"><p>📖 30 từ trong <b>Unit 3 – Eating in, eating out</b>: Food &amp; drink (Grammar &amp; Vocabulary, trang 20) và Listening Part 2 (trang 21). Bấm 🔊 để nghe phát âm.</p></div>
+<table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>IPA</th><th>English definition</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody id="vt"></tbody></table>
+</section>
+<section class="card" id="mcard">
+<h2><span class="tag">Phần 2</span> Matching – Word ↔ Definition</h2>
+<div class="rub"><p>👉 Bấm vào một <b>từ</b> ở cột trái, rồi bấm vào <b>định nghĩa</b> đúng ở cột phải. Muốn đổi thì bấm lại từ đó và chọn định nghĩa khác.</p><p>Có 3 vòng, mỗi vòng 10 từ. Mỗi vòng: <b>First Attempt</b> (chấm điểm, chưa hiện đáp án) → <b>Retry</b> (chỉ làm lại câu sai) → <b>Final Review</b> (xem đáp án + nghĩa tiếng Việt).</p></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="rounds"></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 · Have to – Trắc nghiệm →</a></nav>
+</main></div>
+<script>
+const V=[
+// group, word, pos, ipa, definition, vietnamese
+['g','Food & drink – trang 20 (Exercise 1–2)'],
+['bread','noun','/bred/','a basic food made from flour and water and baked in an oven; you often cut it into slices','bánh mì'],
+['burger','noun','/ˈbɜːɡə(r)/','meat in a flat round shape, cooked and eaten between two pieces of round bread','bánh hăm-bơ-gơ'],
+['cheese','noun','/tʃiːz/','a white or yellow food made from milk','phô mai'],
+['chicken','noun','/ˈtʃɪkɪn/','the meat of a farm bird that people often cook and eat','thịt gà'],
+['egg','noun','/eɡ/','an oval thing with a hard shell from a hen; you can fry or boil it','quả trứng'],
+['fish','noun','/fɪʃ/','an animal that lives and swims in water; we also eat its meat','cá'],
+['jam','noun','/dʒæm/','a sweet food made from fruit and sugar that you put on bread','mứt'],
+['juice','noun','/dʒuːs/','a drink made from fruit, for example oranges or apples','nước ép trái cây'],
+['meat','noun','/miːt/','the parts of an animal that people cook and eat','thịt'],
+['milk','noun','/mɪlk/','a white drink that comes from cows','sữa'],
+['omelette','noun','/ˈɒmlət/','a dish made of eggs mixed together and cooked in a pan','trứng tráng, ốp-lết'],
+['onion','noun','/ˈʌnjən/','a round vegetable with a strong smell; it can make you cry when you cut it','hành tây'],
+['potato','noun','/pəˈteɪtəʊ/','a vegetable that grows under the ground; we use it to make chips','khoai tây'],
+['rice','noun','/raɪs/','small white or brown grains that you cook in water; people in Asia eat it every day','gạo, cơm'],
+['salad','noun','/ˈsæləd/','a mix of cold vegetables, for example lettuce and tomatoes','rau trộn, món sa-lát'],
+['soup','noun','/suːp/','a hot liquid food made by cooking meat or vegetables in water','súp, canh'],
+['vegetables','noun','/ˈvedʒtəblz/','plants such as carrots, beans or cabbage that we eat','rau củ'],
+['g','This week we meet Josh – trang 20 (Exercise 3–5)'],
+['fast food','noun','/ˌfɑːst ˈfuːd/','hot food like burgers and pizza that is made and served very quickly','đồ ăn nhanh'],
+['canteen','noun','/kænˈtiːn/','a kind of restaurant in a school or an office','căng tin'],
+['tuck shop','noun','/ˈtʌk ʃɒp/','a small shop in a school that sells food and drinks','quầy bán đồ ăn trong trường'],
+['collect','verb','/kəˈlekt/','to go to a place and get something, then bring it back','đi lấy, nhận về'],
+['wash up','phrasal verb','/ˌwɒʃ ˈʌp/','to wash the plates, cups, knives and forks after a meal','rửa bát đĩa'],
+['plate','noun','/pleɪt/','a flat round dish that you put food on','cái đĩa'],
+['fork','noun','/fɔːk/','a thing with three or four points that you use to pick up food','cái nĩa'],
+['wake up','phrasal verb','/ˌweɪk ˈʌp/','to stop sleeping','thức dậy'],
+['tidy','verb','/ˈtaɪdi/','to make a place nice by putting things back where they should be','dọn dẹp, sắp xếp gọn gàng'],
+['g','Listening Part 2 – trang 21'],
+['menu','noun','/ˈmenjuː/','a list of the food and drinks you can order in a café or restaurant','thực đơn'],
+['fried','adjective','/fraɪd/','cooked in hot oil','chiên, rán'],
+['slice','noun','/slaɪs/','a thin flat piece that you cut from something bigger, for example bread','lát (bánh mì, bánh…)'],
+['hot chocolate','noun','/ˌhɒt ˈtʃɒklət/','a hot drink made with chocolate and milk','sô-cô-la nóng'],
+];
+const W=V.filter(r=>r[0]!=='g');
+const tb=document.getElementById('vt');let n=0;
+V.forEach(r=>{if(r[0]==='g'){tb.append(PK.h('tr',{class:'grp'},PK.h('td',{class:'g',colspan:6},'📌 '+r[1])));return}
+ n++;const b=PK.h('button',{class:'say',type:'button','aria-label':'Nghe '+r[0],onclick:()=>PK.say(r[0])},'🔊');
+ tb.append(PK.h('tr',{},PK.h('td',{class:'n'},n),PK.h('td',{class:'w'},b,r[0]),PK.h('td',{class:'pos'},r[1]),PK.h('td',{class:'ipa'},r[2]),PK.h('td',{},r[3]),PK.h('td',{class:'vi'},r[4])))});
+/* ---------- matching ---------- */
+const ROUNDS=[
+ ['bread','cheese','jam','juice','milk','onion','rice','soup','canteen','menu'],
+ ['burger','chicken','egg','fish','potato','salad','fast food','tuck shop','plate','slice'],
+ ['meat','omelette','vegetables','collect','wash up','fork','wake up','tidy','fried','hot chocolate']];
+const byW=Object.fromEntries(W.map(r=>[r[0],r]));
+const COLORS=['#e05a86','#f0a500','#25a375','#4c9be8','#8a63d2','#e8743b','#13a3a3','#b5527a','#5b8c2a','#c0392b'];
+const tabs=document.getElementById('tabs'),rw=document.getElementById('rounds');
+const panes=[];
+ROUNDS.forEach((words,ri)=>{
+ const tab=PK.h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(ri===0)},'Vòng '+(ri+1)+' · 10 từ');
+ tab.onclick=()=>{[...tabs.children].forEach((t,i)=>t.setAttribute('aria-selected',String(i===ri)));panes.forEach((p,i)=>p.hidden=i!==ri)};
+ tabs.append(tab);
+ const pane=PK.h('div',{role:'tabpanel'});pane.hidden=ri!==0;panes.push(pane);rw.append(pane);
+ const defs=PK.shuffle(words,97+ri*31);           // shuffled definitions
+ const LET='ABCDEFGHIJ';
+ const left=PK.h('div',{class:'mcol'}),right=PK.h('div',{class:'mcol'});
+ pane.append(PK.h('div',{class:'mt'},left,right));
+ let active=null;const pairs={};             // word -> def word
+ const defBtns={};
+ defs.forEach((dw,j)=>{const b=PK.h('button',{class:'mi',type:'button'},PK.h('span',{class:'lt'},LET[j]),PK.h('span',{},byW[dw][3]));defBtns[dw]=b;right.append(b);
+  b.onclick=()=>{if(!active||b.disabled)return;const w=active.w;
+   for(const k in pairs)if(pairs[k]===dw&&k!==w){delete pairs[k];items.find(i=>i.w===k).paint()} // free def if used
+   pairs[w]=dw;active.paint();active.btn.classList.remove('sel');active=null;paintDefs()}});
+ function paintDefs(){defs.forEach(dw=>{const b=defBtns[dw];const owner=Object.keys(pairs).find(k=>pairs[k]===dw);let pb=b.querySelector('.pb');if(owner){const idx=words.indexOf(owner);if(!pb){pb=PK.h('span',{class:'pb'});b.append(pb)}pb.style.background=COLORS[idx];pb.textContent=idx+1}else if(pb)pb.remove()})}
+ const items=words.map((w,i)=>{
+  const pb=PK.h('span',{class:'pb'});const cor=PK.h('span',{class:'cor',hidden:true});
+  const btn=PK.h('button',{class:'mi word',type:'button'},PK.h('span',{class:'lt',style:'background:'+COLORS[i]+';color:#fff'},i+1),PK.h('span',{},w,cor),pb);
+  left.append(btn);
+  const it={w,btn,ok:false,locked:false,
+   paint(){const d=pairs[w];pb.textContent=d?LET[defs.indexOf(d)]:'';pb.style.background=d?COLORS[i]:'transparent'},
+   answered:()=>!!pairs[w],correct:()=>pairs[w]===w,focus:()=>btn.focus(),
+   mark(ok){btn.classList.toggle('ok',ok);btn.classList.toggle('bad',!ok);const d=pairs[w];if(d){defBtns[d].classList.toggle('ok',ok);defBtns[d].classList.toggle('bad',!ok)}},
+   lock(b){it.locked=b;btn.disabled=b;const d=pairs[w];if(d)defBtns[d].disabled=b;if(!b)defs.forEach(dw=>{if(!Object.keys(pairs).some(k=>pairs[k]===dw&&items.find(x=>x.w===k).locked))defBtns[dw].disabled=false})},
+   retry(){const d=pairs[w];if(d){defBtns[d].classList.remove('bad');defBtns[d].disabled=false}delete pairs[w];btn.classList.remove('bad');it.paint();paintDefs()},
+   reveal(){const d=pairs[w];cor.hidden=false;cor.textContent=(it.ok?'✔ ':'✔ đúng là '+LET[defs.indexOf(w)]+' · ')+byW[w][4];if(d&&d!==w){defBtns[d].classList.add('bad')}defBtns[w].classList.add('ok')},
+   reset(){delete pairs[w];it.ok=false;it.locked=false;btn.disabled=false;btn.className='mi word';cor.hidden=true;it.paint();Object.values(defBtns).forEach(b=>{b.disabled=false;b.className='mi'});paintDefs()}};
+  btn.onclick=()=>{if(it.locked)return;if(active)active.btn.classList.remove('sel');if(active===it){active=null;return}active=it;btn.classList.add('sel')};
+  return it;});
+ const fm=PK.h('div');pane.append(fm);
+ PK.flow(fm,items,{unit:'từ'});
+});
+</script>
+</body></html>
