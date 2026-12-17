@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 – Post-reading · PET C Day 15 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 15</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 15 · READING PART 4</span><h1>Bài 5 · Post-reading – Hiểu từng đoạn</h1><p class="sub">3 đoạn × 5 câu hỏi · chọn A, B hoặc C</p></div><div class="mascot" aria-hidden="true">🌊</div></div></header>
+<main class="wrap">
+<div class="card" style="padding:12px 18px"><div class="rub" style="margin:0"><p>👉 Đọc đoạn văn rồi trả lời 5 câu hỏi bên dưới. Làm lần lượt Đoạn 1, 2, 3.</p>
+<p>📝 <b>First Attempt</b>: biết điểm và câu đúng/sai, chưa hiện đáp án. 🔁 <b>Retry</b>: chỉ làm lại câu sai. 👀 <b>Final Review</b>: đáp án, câu trích trong bài và giải thích tiếng Việt.</p></div></div>
+<div id="secs"></div>
+<nav class="nav"><a href="../bai-4/">← Bài 4 · Reading Part 4</a><a href="../">Danh sách bài 🏠</a></nav>
+</main></div>
+<script>
+const h=PK.h;
+const S=[
+{t:'Đoạn 1',p:["It's difficult to believe that after people have worked hard to fight pollution and take action on the environment for years, we still have a long way to go before we succeed.","Oceanographers have discovered a huge 'plastic soup' made from rubbish floating in the Pacific Ocean. This island of rubbish has been growing slowly for over 60 years and is now so big that it goes from California to Hawaii and nearly to Japan. It contains everything you could imagine, from plastic bags to children's toys and even plastic swimming pools!"],
+q:[
+{q:'What does the writer say about the fight against pollution?',opts:['It has only just started.','People have worked hard for years, but there is still a lot to do.','The problem has already been solved.'],a:1,ex:'“…people have worked hard to fight pollution… for years, we <b>still have a long way to go</b>” → đã cố gắng nhiều năm nhưng vẫn còn nhiều việc phải làm.'},
+{q:"Who discovered the 'plastic soup'?",opts:['fishermen','tourists','oceanographers'],a:2,ex:"“<b>Oceanographers</b> have discovered a huge 'plastic soup'…” → các nhà hải dương học phát hiện ra."},
+{q:'Where is the plastic soup?',opts:['in the Atlantic Ocean','in the Pacific Ocean','only near the coast of Japan'],a:1,ex:'“…rubbish floating in the <b>Pacific Ocean</b>.” Đảo rác kéo dài từ California đến Hawaii và <i>gần tới</i> Nhật Bản, không chỉ ở bờ biển Nhật.'},
+{q:'How long has the plastic soup been growing?',opts:['for about 6 years','for about 16 years','for over 60 years'],a:2,ex:'“This island of rubbish has been growing slowly <b>for over 60 years</b>” → hơn 60 năm.'},
+{q:'Which of these is NOT mentioned as part of the rubbish?',opts:['plastic bags','glass bottles','plastic swimming pools'],a:1,ex:"“…from <b>plastic bags</b> to children's toys and even <b>plastic swimming pools</b>!” → bài không nhắc đến chai thủy tinh (glass bottles)."}]},
+{t:'Đoạn 2',p:["The 'Great Garbage Patch', as it's sometimes called, causes lots of problems. One of these is the chemicals it produces in the sea. These chemicals and small pieces of plastic are now appearing in fish, and obviously, this means the plastic-filled fish could get onto our dinner plates!"],
+q:[
+{q:"What is 'the Great Garbage Patch'?",opts:['another name for the plastic soup','a beach in Hawaii','a rubbish dump in California'],a:0,ex:"“The 'Great Garbage Patch', <b>as it's sometimes called</b>…” → đây là tên gọi khác của plastic soup."},
+{q:'According to the writer, the plastic soup causes…',opts:['only one problem.','lots of problems.','no serious problems.'],a:1,ex:'“…<b>causes lots of problems</b>. One of these is…” → gây ra nhiều vấn đề, hóa chất chỉ là một trong số đó.'},
+{q:'What does the plastic produce in the sea?',opts:['chemicals','fuel','oil'],a:0,ex:'“One of these is the <b>chemicals it produces</b> in the sea.” → nhựa tạo ra hóa chất.'},
+{q:'What is now appearing in fish?',opts:['plastic bags and toys','chemicals and small pieces of plastic','bigger fish'],a:1,ex:'“These <b>chemicals and small pieces of plastic</b> are now appearing in fish.”'},
+{q:'Why should people be worried?',opts:['Fish may disappear from the ocean.','Fish with plastic in them could end up on our plates.','People can no longer swim in the sea.'],a:1,ex:'“…this means the <b>plastic-filled fish could get onto our dinner plates</b>!” → cá nhiễm nhựa có thể đến bàn ăn của chúng ta.'}]},
+{t:'Đoạn 3',p:["It's not all bad news though. A conservation group is investigating if the 100 million tons of waste can be turned into fuel and used positively at the moment. Let's hope that we can take action against the 'plastic soup' before it gets any bigger!"],
+q:[
+{q:'How does the writer feel in this paragraph?',opts:['hopeful','angry','bored'],a:0,ex:"“<b>It's not all bad news</b> though… <b>Let's hope</b>…” → tác giả thấy có hy vọng."},
+{q:'Who is investigating the rubbish?',opts:['a conservation group','the government','a group of fishermen'],a:0,ex:'“<b>A conservation group</b> is investigating…” → một tổ chức bảo tồn thiên nhiên.'},
+{q:'How much waste is in the plastic soup?',opts:['100 tons','100 million tons','1 million tons'],a:1,ex:'“…the <b>100 million tons</b> of waste…” → 100 triệu tấn.'},
+{q:'What might the waste be turned into?',opts:['new toys','fuel','swimming pools'],a:1,ex:'“…can be <b>turned into fuel</b>…” → có thể biến thành nhiên liệu.'},
+{q:'What does the writer hope?',opts:['that people will stop using plastic','that we can deal with the plastic soup before it grows','that fish will be safe to eat again'],a:1,ex:"“Let's hope that we can <b>take action against</b> the 'plastic soup' <b>before it gets any bigger</b>!” → xử lý trước khi nó lớn hơn."}]}];
+const secs=document.getElementById('secs');let no=1;
+S.forEach((s,si)=>{
+ const sec=h('section',{class:'card'},h('h2',{},h('span',{class:'tag'},s.t),'Đọc và trả lời 5 câu hỏi'));
+ sec.append(h('div',{class:'ptxt'},...s.p.map(t=>h('p',{},t))));
+ const qs=h('div',{class:'qs'});sec.append(qs);secs.append(sec);
+ const items=PK.mcq(qs,s.q,no);no+=5;
+ qs.querySelectorAll('.opts').forEach(o=>o.classList.add('three'));
+ PK.flow(sec,items,{unit:'câu'});
+});
+</script>
+</body>
+</html>

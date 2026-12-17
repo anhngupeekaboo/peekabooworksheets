@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 – Flashcards · PET C Day 15 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+<script src="../assets/vocab.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 15</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 15 · READING PART 4</span><h1>Bài 1 · Flashcards – 20 từ/cụm</h1><p class="sub">Từ vựng trong bài đọc "plastic soup" · giọng đọc en-US Jenny</p></div><div class="mascot" aria-hidden="true">🐳</div></div></header>
+<main class="wrap">
+
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
+<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b> rồi đọc <b>định nghĩa</b>. Bấm vào thẻ để lật xem nghĩa tiếng Việt và câu trong bài đọc. Dùng nút ← → hoặc phím mũi tên.</p></div>
+<div class="fc">
+<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
+<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
+<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
+<div class="dots" id="dots"></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng</h2>
+<div class="rub"><p>🔊 Bấm vào loa để nghe từ, bấm 📖 để nghe định nghĩa, bấm 💬 để nghe câu trong bài đọc.</p>
+<p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 20 từ</button></p></div>
+<table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Type</th><th>IPA</th><th>English definition</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody id="vt"></tbody></table>
+</section>
+
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 · Matching →</a></nav>
+</main></div>
+<script>
+const V=window.VOCAB,h=PK.h,A=(k,i)=>'../assets/audio/'+k+String(i+1).padStart(2,'0')+'.mp3';
+/* play word, then definition */
+let seq=0;
+const sayWD=(i)=>{const my=++seq;PK.player.onended=()=>{if(my!==seq)return;PK.player.onended=null;setTimeout(()=>{if(my===seq)PK.play(A('d',i))},450)};PK.play(A('w',i))};
+const say1=(k,i)=>{seq++;PK.player.onended=null;PK.play(A(k,i))};
+/* flashcards */
+let order=V.map((_,i)=>i),fi=0,flipped=false;const seen=new Set();
+const fc=document.getElementById('fcard'),fcnt=document.getElementById('fcnt'),fauto=document.getElementById('fauto'),dots=document.getElementById('dots');
+const dbtn=V.map((_,k)=>h('button',{type:'button','aria-label':'Thẻ '+(k+1),onclick:()=>{fi=k;flipped=false;draw(true)}},k+1));dots.append(...dbtn);
+const draw=(speak)=>{const i=order[fi],v=V[i];fc.innerHTML='';fc.classList.toggle('back',flipped);seen.add(fi);
+ if(!flipped)fc.append(h('div',{class:'fw'},v[0]),h('div',{class:'fp'},v[1]),h('div',{class:'fi'},v[2]),h('div',{class:'fd'},v[3]),h('div',{class:'flip'},'Bấm để lật 🔄'));
+ else fc.append(h('div',{class:'fw',style:'font-size:30px'},v[0]),h('div',{class:'fv'},v[4]),h('div',{class:'fd'},v[3]),h('div',{class:'fe'},'📖 “'+v[5]+'”'),h('div',{class:'flip'},'Bấm để lật lại 🔄'));
+ fcnt.textContent=(fi+1)+' / '+V.length;dbtn.forEach((b,k)=>{b.classList.toggle('cur',k===fi);b.classList.toggle('seen',seen.has(k)&&k!==fi)});
+ if(speak&&fauto.checked)sayWD(i)};
+const go=d=>{fi=(fi+d+V.length)%V.length;flipped=false;draw(true)};
+fc.onclick=()=>{flipped=!flipped;draw(false)};fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.click()}};
+document.getElementById('fprev').onclick=()=>go(-1);document.getElementById('fnext').onclick=()=>go(1);
+document.getElementById('fsay').onclick=()=>sayWD(order[fi]);
+document.getElementById('fshuf').onclick=()=>{order=PK.shuffle(order);fi=0;flipped=false;seen.clear();draw(true)};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,button,select'))return;const r=fc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+draw(false);
+/* first user tap anywhere plays the current card (browsers block autoplay before a tap) */
+/* try autoplay on load; if the browser blocks it, play on the first tap that is not a control */
+PK.player.src=A('w',order[0]);PK.player.play().then(()=>{PK.player.pause();sayWD(order[fi])}).catch(()=>{
+ document.addEventListener('pointerdown',e=>{if(fauto.checked&&!e.target.closest('button,input,label,a,#fcard'))sayWD(order[fi])},{once:true,capture:true})});
+/* table */
+const vt=document.getElementById('vt');
+V.forEach((v,i)=>vt.append(h('tr',{},
+ h('td',{class:'n'},i+1),
+ h('td',{class:'w'},h('button',{class:'say',type:'button','aria-label':'Nghe '+v[0],onclick:()=>say1('w',i)},'🔊'),v[0]),
+ h('td',{class:'pos'},v[1]),h('td',{class:'ipa'},v[2]),
+ h('td',{},h('button',{class:'say',type:'button','aria-label':'Nghe định nghĩa',onclick:()=>say1('d',i)},'📖'),v[3],h('div',{style:'margin-top:4px;color:#7a7088;font-size:14.5px'},h('button',{class:'say',type:'button','aria-label':'Nghe câu trong bài',style:'width:28px;height:28px;font-size:12px',onclick:()=>say1('e',i)},'💬'),h('i',{},v[5]))),
+ h('td',{class:'vi'},v[4]))));
+/* play all */
+let chain=null;const pa=document.getElementById('playall');
+pa.onclick=()=>{if(chain!==null){chain=null;seq++;PK.player.pause();pa.textContent='▶ Tự động đọc cả 20 từ';[...vt.children].forEach(r=>r.style.outline='');return}
+ chain=0;pa.textContent='⏸ Dừng';const rows=[...vt.children];
+ const next=()=>{if(chain===null)return;rows.forEach(r=>r.style.outline='');if(chain>=V.length){chain=null;pa.textContent='▶ Tự động đọc cả 20 từ';return}
+  rows[chain].style.outline='3px solid #ffd84d';rows[chain].scrollIntoView({block:'nearest',behavior:'smooth'});
+  const my=++seq;PK.player.onended=()=>{if(my!==seq)return;PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(A('w',chain))};
+ next()};
+</script>
+</body>
+</html>

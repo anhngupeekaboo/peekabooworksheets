@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 – Matching · PET C Day 15 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+<script src="../assets/vocab.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 15</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 15 · READING PART 4</span><h1>Bài 2 · Matching – Từ ↔ Định nghĩa</h1><p class="sub">20 từ của Bài 1 · 2 vòng, mỗi vòng 10 cặp</p></div><div class="mascot" aria-hidden="true">🧩</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Matching</span> Nối từ với định nghĩa đúng</h2>
+<div class="rub"><p>👉 Bấm vào một <b>từ</b> ở cột trái (nghe phát âm), rồi bấm vào <b>định nghĩa</b> đúng ở cột phải. Chữ cái của định nghĩa sẽ hiện bên cạnh từ.</p>
+<p>📝 <b>First Attempt</b>: nộp bài để biết điểm và câu nào đúng/sai (chưa hiện đáp án). 🔁 <b>Retry</b>: chỉ nối lại những từ sai. 👀 <b>Final Review</b>: xem đáp án và nghĩa tiếng Việt.</p></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="rounds"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Flashcards</a><a href="../bai-3/">Bài 3 · Fill in the blank →</a></nav>
+</main></div>
+<script>
+const V=window.VOCAB,h=PK.h,au=i=>'../assets/audio/w'+String(i+1).padStart(2,'0')+'.mp3';
+const LET='ABCDEFGHIJ';
+const R=[0,1].map(r=>[...Array(10)].map((_,k)=>r*10+k));
+const tabs=document.getElementById('tabs'),rounds=document.getElementById('rounds');
+const panes=R.map((ids,r)=>{
+ const pane=h('div',{hidden:r>0});
+ const defs=PK.shuffle(ids,r*131+29);
+ const words=ids.map(i=>h('button',{class:'mi word',type:'button'},h('span',{class:'lt'},'?'),h('span',{},V[i][0]),h('span',{class:'pb',style:'display:none'})));
+ const dbtn=defs.map((i,k)=>h('button',{class:'mi',type:'button'},h('span',{class:'lt'},LET[k]),h('span',{},V[i][3],h('span',{class:'cor',hidden:true},'= '+V[i][0]+' · '+V[i][4]))));
+ pane.append(h('div',{class:'mt'},h('div',{class:'mcol'},words),h('div',{class:'mcol'},dbtn)));
+ let sel=null;const pick=ids.map(()=>-1);const lk=ids.map(()=>false);let items;
+ const sync=()=>{const allLocked=lk.every(Boolean);dbtn.forEach((d,j)=>{const owner=pick.indexOf(j);d.disabled=allLocked||(owner>=0&&lk[owner]);d.classList.toggle('sel',false)})};
+ const setLt=k=>{words[k].querySelector('.lt').textContent=pick[k]>=0?LET[pick[k]]:'?'};
+ words.forEach((w,k)=>w.onclick=()=>{if(lk[k])return;words.forEach(x=>x.classList.remove('sel'));sel=k;w.classList.add('sel');PK.play(au(ids[k]))});
+ dbtn.forEach((d,j)=>d.onclick=()=>{if(sel===null||d.disabled)return;const prev=pick.indexOf(j);if(prev>=0&&!lk[prev]){pick[prev]=-1;setLt(prev)}
+  pick[sel]=j;setLt(sel);words[sel].classList.remove('sel');
+  const nx=ids.findIndex((_,k)=>!lk[k]&&pick[k]<0);sel=null;if(nx>=0){sel=nx;words[nx].classList.add('sel')}});
+ items=ids.map((id,k)=>{const w=words[k],pb=w.querySelector('.pb');return {ok:false,locked:false,
+  answered:()=>pick[k]>=0,correct:()=>pick[k]>=0&&defs[pick[k]]===id,focus:()=>w.focus(),
+  mark:ok=>{w.classList.toggle('ok',ok);w.classList.toggle('bad',!ok);pb.style.display='grid';pb.style.background=ok?'var(--ok)':'var(--bad)';pb.textContent=ok?'✓':'✗'},
+  lock:function(b){this.locked=b;lk[k]=b;w.disabled=b;if(b){w.classList.remove('sel');if(sel===k)sel=null}sync()},
+  retry:()=>{pick[k]=-1;setLt(k);w.classList.remove('bad');pb.style.display='none';sync()},
+  reveal:()=>{const right=defs.indexOf(id);if(pick[k]!==right){w.classList.remove('bad');w.classList.add('bad');pb.style.display='grid';pb.style.background='var(--ok)';pb.textContent=LET[right]}dbtn.forEach(d=>d.querySelector('.cor').hidden=false)},
+  reset:function(){pick[k]=-1;this.ok=false;this.locked=false;lk[k]=false;w.disabled=false;w.className='mi word';setLt(k);pb.style.display='none';dbtn.forEach(d=>d.querySelector('.cor').hidden=true);sel=null;sync()}}});
+ PK.flow(pane,items,{unit:'cặp'});
+ rounds.append(pane);return pane});
+const tb=R.map((_,r)=>h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(r===0),onclick:()=>{panes.forEach((p,i)=>p.hidden=i!==r);tb.forEach((t,i)=>t.setAttribute('aria-selected',String(i===r)))}},'Vòng '+(r+1)+' · từ '+(r*10+1)+'–'+(r*10+10)));
+tabs.append(...tb);
+</script>
+</body>
+</html>
