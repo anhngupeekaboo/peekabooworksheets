@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 · Pre-listening 2 – Vocabulary · PET C Day 16 · Test 1 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day16.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day16.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 16 · Test 1</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 16 · TEACHER LESSON · TEST 1</span><h1>Bài 5 · Pre-listening 2 – Vocabulary</h1><p class="sub">Ready for B1 Preliminary for Schools · Test 1 · Listening Part 1 · 25 từ cấp độ PET · giọng đọc en-US Jenny</p></div><div class="mascot" aria-hidden="true">🎧</div></div></header>
+<main class="wrap">
+<div class="gv"><b>👩‍🏫 Hướng dẫn giáo viên</b><p>Dạy nhanh 25 từ có trong bài nghe. Cho HS đoán từ sẽ xuất hiện ở câu hỏi nào (nhãn L1–L7).</p></div>
+<section class="card">
+<h2><span class="tag">Phần 1</span> Bảng từ vựng – 25 từ</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, bấm 💬 để nghe câu trong bài nghe. Nhãn <b>L1–L7</b> cho biết từ xuất hiện ở câu hỏi nào.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 1</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
+<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu trong đề. Dùng nút ← → hoặc phím mũi tên.</p></div>
+<div class="fc">
+<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
+<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
+<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
+</div>
+</section>
+<nav class="nav"><a href="../bai-4/">← Bài 4 · Pre-listening 1</a><a href="../bai-6/">Bài 6 · Listening Part 1 →</a></nav>
+</main></div>
+<script>
+const V=[["exhibition", "noun", "an event where people go to look at paintings or other things", "triển lãm", "How was the exhibition yesterday?", "L1"], ["toothache", "noun", "a pain in one of your teeth", "đau răng", "I woke up with an awful toothache.", "L1"], ["pick someone up", "phrasal verb", "to go somewhere in a car to collect someone", "đón ai", "I asked him if he could pick me up from home.", "L1"], ["traffic jam", "noun", "a long line of cars that cannot move", "tắc đường, kẹt xe", "There was a huge traffic jam.", "L1"], ["parking space", "noun", "a place where you can leave a car", "chỗ đỗ xe", "There was no parking space.", "L1"], ["cancel", "verb", "to decide that something will not happen", "hủy", "The train was cancelled.", "L2"], ["strike", "noun", "a time when workers stop working to protest", "cuộc đình công", "There must be a strike then.", "L2"], ["announcement", "noun", "something that someone says officially to give information", "thông báo", "I heard an announcement.", "L2"], ["block", "verb", "to stop something from moving through", "chắn, chặn", "Something was blocking the railway line.", "L2"], ["timetable", "noun", "a list of times when lessons or trains happen", "thời khóa biểu, lịch trình", "There's a little change in our timetable next week.", "L3"], ["instead of", "phrase", "in the place of", "thay vì", "Instead of beginning at three forty…", "L3"], ["book", "verb", "to arrange to have something, like a ticket or a room", "đặt (vé, phòng)", "Have your parents booked your flight?", "L4"], ["set off", "phrasal verb", "to start a journey", "khởi hành", "We've decided to set off in February.", "L4"], ["can't stand", "phrase", "to hate something very much", "không chịu nổi", "My parents can't stand crowded beaches.", "L4"], ["crowded", "adjective", "full of people", "đông đúc", "My parents can't stand crowded beaches.", "L4"], ["shelf", "noun", "a flat board on a wall where you put things", "cái kệ, giá", "You put them on the shelf beside the door.", "L5"], ["blonde", "adjective", "having pale yellow hair", "(tóc) vàng", "Who's the blonde woman over there?", "L6"], ["moustache", "noun", "hair that grows above a man's top lip", "ria mép", "The one with a moustache.", "L6"], ["bald", "adjective", "having little or no hair on your head", "hói", "The bald man! He is quite old.", "L6"], ["curly", "adjective", "with lots of curves, not straight", "xoăn", "The History teacher has curly hair.", "L6"], ["make up your mind", "phrase", "to decide", "quyết định", "I can't make up my mind.", "L7"], ["magnificent", "adjective", "very beautiful or impressive", "tuyệt đẹp, tráng lệ", "The trees around us are magnificent!", "L7"], ["view", "noun", "what you can see from a place", "quang cảnh, tầm nhìn", "You didn't take any picture of the view from the tower.", "L7"], ["it's a pity", "phrase", "it is sad or disappointing", "thật tiếc là", "It's a pity you didn't take any picture.", "L7"], ["favourite", "adjective", "liked more than all the others", "yêu thích nhất", "That was my favourite part of the school trip!", "L7"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PK.flashcards(V,'audio/');
+</script>
+</body>
+</html>

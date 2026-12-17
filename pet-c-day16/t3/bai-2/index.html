@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 · Reading Part 1 · PET C Day 16 · Test 3 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day16.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day16.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 16 · Test 3</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 16 · HOMEWORK WORKSHEETS · TEST 3</span><h1>Bài 2 · Reading Part 1</h1><p class="sub">Ready for B1 Preliminary for Schools · Test 3 · Paper 1 Reading · Part 1 · Questions 1–5 · tr. 44–45</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Reading – Part 1</span> Questions 1 – 5</h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p style="font-size:15px;color:var(--mute)">Làm cả 5 câu rồi bấm <b>Submit</b>. Sau khi nộp bài, đáp án đúng, giải thích và bảng <b>paraphrase</b> (từ trong đề ↔ từ trong đáp án) sẽ hiện ra.</p></div>
+<div id="qs"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Pre-reading</a><a href="../bai-3/">Bài 3 · Post-reading →</a></nav>
+</main></div>
+<script>
+const h=PK.h;
+const Q=[{"img": "../img/r1.jpg", "alt": "DO NOT LEAVE WITHOUT ASKING THE TUTOR", "stem": "", "opts": ["Speak to the tutor before leaving.", "The tutor will leave with you.", "The tutor asks to be left alone."], "a": 0, "ex": "<b>Do not leave without asking the tutor</b> = không được rời đi nếu chưa hỏi gia sư → phải <b>nói với gia sư trước khi đi</b>.", "para": [["do not leave without asking", "speak to … before leaving"]], "trap": "<b>B</b> sai: gia sư không rời đi cùng bạn – chỉ là bạn phải <b>xin phép</b>. <b>C</b> sai: \"left alone\" (để yên một mình) không liên quan; \"leave\" trong đề là <b>rời đi</b>."}, {"img": "../img/r2.jpg", "alt": "PLEASE WAIT HERE TO BE SEATED", "stem": "", "opts": ["You may sit here while you wait.", "The waiter will take you to your place.", "The waiter will move the seats."], "a": 1, "ex": "<b>Wait here to be seated</b> = đứng chờ ở đây để <b>được xếp chỗ ngồi</b> → nhân viên phục vụ sẽ <b>đưa bạn đến bàn</b>.", "para": [["to be seated", "the waiter will take you to your place"]], "trap": "<b>A</b> sai: bạn đứng <b>chờ</b> ở đây, chưa được ngồi – \"seated\" là được <b>dẫn tới chỗ ngồi</b>. <b>C</b> sai: không ai di chuyển ghế."}, {"img": "../img/r3.jpg", "alt": "Jane called. Said she would call again after 7 this evening.", "stem": "", "opts": ["You should call Jane after 7 p.m.", "Jane promised to call this evening.", "Jane will telephone around 6 p.m."], "a": 1, "ex": "<b>Said she would call again</b> = Jane nói <b>sẽ gọi lại</b> sau 7 giờ tối nay → Jane đã <b>hứa sẽ gọi</b> tối nay.", "para": [["said she would call again", "Jane promised to call"], ["after 7 this evening", "this evening"]], "trap": "<b>A</b> sai: người gọi lại là <b>Jane</b>, không phải bạn. <b>C</b> sai: Jane gọi <b>sau 7 giờ</b> (after 7), không phải khoảng 6 giờ."}, {"img": "../img/r4.jpg", "alt": "Hi Mike! I think I left my scarf at your place yesterday. Could you bring it to school tomorrow? It's cold, so I need it!", "stem": "", "opts": ["Mike should use the scarf since it's cold.", "Mike should bring the scarf with him.", "Mike can keep the scarf for tonight."], "a": 1, "ex": "<b>Could you bring it to school tomorrow?</b> → người viết nhờ Mike <b>mang khăn theo</b> đến trường.", "para": [["could you bring it to school?", "Mike should bring the scarf with him"]], "trap": "<b>A</b> sai: trời lạnh nên <b>người viết</b> cần khăn (\"I need it\"), không phải Mike dùng. <b>C</b> sai: người viết muốn lấy lại khăn, không cho Mike giữ."}, {"img": "../img/r5.jpg", "alt": "MAY CONTAIN MILK PRODUCTS AND NUTS", "stem": "", "opts": ["Nuts are present in this food.", "There are no nuts in this food.", "It is possible to find nuts in this food."], "a": 2, "ex": "<b>may contain</b> = <i>có thể có</i> → <b>có khả năng</b> trong món ăn có hạt (nuts) – không chắc chắn.", "para": [["may contain", "it is possible to find"]], "trap": "<b>A</b> sai: \"are present\" = <b>chắc chắn có</b>, còn \"may\" chỉ là <b>có thể</b>. <b>B</b> sai: nhãn cảnh báo có thể có hạt, không nói \"không có\"."}];
+const box=document.getElementById('qs');
+const items=Q.map((d,k)=>{
+ const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});
+ const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABC'[j]),h('span',{},o)));
+ const right=h('div',{},d.stem?h('p',{class:'stem'},d.stem):null,h('div',{class:'opts'},btns));
+ const el=h('div',{class:'rp'},h('div',{class:'pic'},h('span',{class:'qn big'},k+1),h('img',{src:d.img,alt:d.alt})),right,h('div',{style:'grid-column:1/-1;display:flex;justify-content:flex-end'},mark),fb);
+ box.append(el);
+ const tbl='<table class="para"><tr><th>Trong đề (notice)</th><th>Trong đáp án đúng</th></tr>'+d.para.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>').join('')+'</table>';
+ return PK.choice(el,btns,d.a,fb,'<span class="k">Đáp án đúng: '+'ABC'[d.a]+'. '+d.opts[d.a]+'</span><br>'+d.ex+'<br><b>🔁 Synonym / Paraphrase:</b>'+tbl+'<span>❌ '+d.trap+'</span>',mark);
+});
+PK.quiz(box,items);
+</script>
+</body>
+</html>
