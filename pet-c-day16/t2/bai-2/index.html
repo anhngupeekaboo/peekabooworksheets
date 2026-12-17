@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 · Reading Part 1 · PET C Day 16 · Test 2 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day16.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day16.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 16 · Test 2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 16 · HANDOUT · TEST 2</span><h1>Bài 2 · Reading Part 1</h1><p class="sub">Ready for B1 Preliminary for Schools · Test 2 · Paper 1 Reading · Part 1 · Questions 1–5 · tr. 24–25</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Reading – Part 1</span> Questions 1 – 5</h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p style="font-size:15px;color:var(--mute)">Làm cả 5 câu rồi bấm <b>Submit</b>. Sau khi nộp bài, đáp án đúng, giải thích và bảng <b>paraphrase</b> (từ trong đề ↔ từ trong đáp án) sẽ hiện ra.</p></div>
+<div id="qs"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Pre-reading</a><a href="../bai-3/">Bài 3 · Post-reading →</a></nav>
+</main></div>
+<script>
+const h=PK.h;
+const Q=[{"img": "../img/r1.jpg", "alt": "Sam, I've run out of eggs and need you to buy a dozen. Could you get them by 6 this evening? Thanks, Mum.", "stem": "", "opts": ["Sam has to buy eggs for a dozen guests as soon as he can.", "There are no eggs left so Sam has to get some.", "Sam's mother wants him to buy 6 eggs."], "a": 1, "ex": "<b>I've run out of eggs</b> = mẹ đã <b>hết trứng</b> → không còn quả trứng nào, Sam phải đi mua.", "para": [["I've run out of eggs", "there are no eggs left"], ["buy a dozen", "get some (eggs)"]], "trap": "<b>A</b> sai: <b>a dozen</b> = 12 <b>quả trứng</b>, không phải 12 vị khách; và mẹ cần trước <b>6 giờ tối</b>, không phải \"càng sớm càng tốt\". <b>C</b> sai: <b>6</b> là giờ (by 6 this evening), không phải 6 quả trứng."}, {"img": "../img/r2.jpg", "alt": "The Kebab Kingdom – £3 minimum charge per person between midday and 2 unless you have a reservation", "stem": "", "opts": ["Eating at the Kebab Kingdom only costs £3 at lunchtime.", "You can have lunch for less than £3 if you have a reservation.", "People who have booked in advance don't have any extra charge to pay."], "a": 2, "ex": "Từ 12 giờ trưa đến 2 giờ, mỗi người phải trả <b>tối thiểu £3</b> – <b>trừ khi đã đặt bàn</b> → ai đặt trước thì <b>không phải trả khoản phí tối thiểu đó</b>.", "para": [["unless you have a reservation", "people who have booked in advance"], ["£3 minimum charge", "(don't have any) extra charge to pay"]], "trap": "<b>A</b> sai: <b>minimum</b> = <i>tối thiểu</i> (ít nhất £3), không phải \"chỉ tốn £3\". <b>B</b> sai: thông báo không nói ăn trưa <b>rẻ hơn £3</b> khi đặt bàn."}, {"img": "../img/r3.jpg", "alt": "EMAIL To: Brenda From: Pete – Hi Brenda, I've booked the theatre tickets for tomorrow's show online. Please, pick them up on your way home. Pete", "stem": "What does Pete want Brenda to do?", "opts": ["Reserve two tickets for tomorrow's show.", "Collect the theatre tickets.", "Pick him up to go to the theatre together."], "a": 1, "ex": "<b>pick them up</b> (them = the tickets) = <b>đi lấy vé</b> → Pete muốn Brenda <b>nhận vé</b> trên đường về.", "para": [["pick them (the tickets) up", "collect the theatre tickets"], ["on your way home", "(on the way back)"]], "trap": "<b>A</b> sai: Pete <b>đã đặt vé rồi</b> (\"I've booked\"). <b>C</b> sai: \"pick <b>them</b> up\" là lấy <b>vé</b>, không phải \"pick <b>him</b> up\" (đón Pete)."}, {"img": "../img/r4.jpg", "alt": "Due to building work the canteen will be closed until further notice", "stem": "", "opts": ["Only building workers can eat at the canteen now.", "The canteen is closed when staff are working.", "You will be informed when the canteen is open."], "a": 2, "ex": "<b>until further notice</b> = <i>cho đến khi có thông báo mới</i> → bạn <b>sẽ được báo</b> khi căng-tin mở lại.", "para": [["until further notice", "you will be informed when … is open"], ["due to building work", "(because of building work)"]], "trap": "<b>A</b> sai: căng-tin <b>đóng cửa</b>, không phải chỉ dành cho thợ xây. <b>B</b> sai: đóng cửa vì <b>công trình xây dựng</b>, không phải \"khi nhân viên làm việc\"."}, {"img": "../img/r5.jpg", "alt": "THE EPIC GAME STORE – SAVE YOUR RECEIPT! NO REFUNDS OR EXCHANGES WITHOUT ONE", "stem": "", "opts": ["You can't return any item unless you have a receipt.", "Keep your receipt if you want to get a discount.", "The shop won't give you a receipt if you exchange items."], "a": 0, "ex": "<b>No refunds or exchanges without one</b> (one = a receipt) → không có hóa đơn thì <b>không được trả lại hay đổi hàng</b>.", "para": [["no refunds or exchanges without one", "you can't return any item unless you have a receipt"], ["save your receipt", "keep your receipt"]], "trap": "<b>B</b> sai: giữ hóa đơn để <b>đổi/trả hàng</b>, không phải để được <b>giảm giá</b>. <b>C</b> sai: thông báo không nói cửa hàng từ chối đưa hóa đơn."}];
+const box=document.getElementById('qs');
+const items=Q.map((d,k)=>{
+ const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});
+ const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABC'[j]),h('span',{},o)));
+ const right=h('div',{},d.stem?h('p',{class:'stem'},d.stem):null,h('div',{class:'opts'},btns));
+ const el=h('div',{class:'rp'},h('div',{class:'pic'},h('span',{class:'qn big'},k+1),h('img',{src:d.img,alt:d.alt})),right,h('div',{style:'grid-column:1/-1;display:flex;justify-content:flex-end'},mark),fb);
+ box.append(el);
+ const tbl='<table class="para"><tr><th>Trong đề (notice)</th><th>Trong đáp án đúng</th></tr>'+d.para.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>').join('')+'</table>';
+ return PK.choice(el,btns,d.a,fb,'<span class="k">Đáp án đúng: '+'ABC'[d.a]+'. '+d.opts[d.a]+'</span><br>'+d.ex+'<br><b>🔁 Synonym / Paraphrase:</b>'+tbl+'<span>❌ '+d.trap+'</span>',mark);
+});
+PK.quiz(box,items);
+</script>
+</body>
+</html>
