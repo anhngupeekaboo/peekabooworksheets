@@ -6,9 +6,9 @@
 <title>Bài 2 – Matching · PET C Day 15 · PEEKABOO</title>
 <link rel="icon" href="../assets/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/peek.css?v=2">
-<script src="../assets/peek.js?v=2"></script>
-<script src="../assets/vocab.js?v=2"></script>
+<link rel="stylesheet" href="../assets/peek.css?v=3">
+<script src="../assets/peek.js?v=3"></script>
+<script src="../assets/vocab.js?v=3"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 15</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -33,7 +33,7 @@ const panes=R.map((ids,r)=>{
  const pane=h('div',{hidden:r>0});
  const defs=PK.shuffle(ids,r*131+29);
  const words=ids.map(i=>h('button',{class:'mi word',type:'button'},h('span',{class:'lt'},'?'),h('span',{},V[i][0]),h('span',{class:'pb',style:'display:none'})));
- const dbtn=defs.map((i,k)=>h('button',{class:'mi',type:'button'},h('span',{class:'lt'},LET[k]),h('span',{},V[i][3],h('span',{class:'cor',hidden:true},'= '+V[i][0]+' · '+V[i][4]))));
+ const dbtn=defs.map((i,k)=>h('button',{class:'mi',type:'button'},h('span',{class:'lt'},LET[k]),h('span',{},V[i][3],h('span',{class:'cor',hidden:true,'data-i':i}))));
  pane.append(h('div',{class:'mt'},h('div',{class:'mcol'},words),h('div',{class:'mcol'},dbtn)));
  let sel=null;const pick=ids.map(()=>-1);const lk=ids.map(()=>false);let items;
  const sync=()=>{const allLocked=lk.every(Boolean);dbtn.forEach((d,j)=>{const owner=pick.indexOf(j);d.disabled=allLocked||(owner>=0&&lk[owner]);d.classList.toggle('sel',false)})};
@@ -47,8 +47,8 @@ const panes=R.map((ids,r)=>{
   mark:ok=>{w.classList.toggle('ok',ok);w.classList.toggle('bad',!ok);pb.style.display='grid';pb.style.background=ok?'var(--ok)':'var(--bad)';pb.textContent=ok?'✓':'✗'},
   lock:function(b){this.locked=b;lk[k]=b;w.disabled=b;if(b){w.classList.remove('sel');if(sel===k)sel=null}sync()},
   retry:()=>{pick[k]=-1;setLt(k);w.classList.remove('bad');pb.style.display='none';sync()},
-  reveal:()=>{const right=defs.indexOf(id);if(pick[k]!==right){w.classList.remove('bad');w.classList.add('bad');pb.style.display='grid';pb.style.background='var(--ok)';pb.textContent=LET[right]}dbtn.forEach(d=>d.querySelector('.cor').hidden=false)},
-  reset:function(){pick[k]=-1;this.ok=false;this.locked=false;lk[k]=false;w.disabled=false;w.className='mi word';setLt(k);pb.style.display='none';dbtn.forEach(d=>d.querySelector('.cor').hidden=true);sel=null;sync()}}});
+  reveal:()=>{const right=defs.indexOf(id);if(pick[k]!==right){w.classList.remove('bad');w.classList.add('bad');pb.style.display='grid';pb.style.background='var(--ok)';pb.textContent=LET[right]}dbtn.forEach(d=>{const c=d.querySelector('.cor');const i=+c.dataset.i;c.textContent='= '+V[i][0]+' · '+V[i][4];c.hidden=false})},
+  reset:function(){pick[k]=-1;this.ok=false;this.locked=false;lk[k]=false;w.disabled=false;w.className='mi word';setLt(k);pb.style.display='none';dbtn.forEach(d=>{const c=d.querySelector('.cor');c.hidden=true;c.textContent=''});sel=null;sync()}}});
  PK.flow(pane,items,{unit:'cặp'});
  rounds.append(pane);return pane});
 const tb=R.map((_,r)=>h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(r===0),onclick:()=>{panes.forEach((p,i)=>p.hidden=i!==r);tb.forEach((t,i)=>t.setAttribute('aria-selected',String(i===r)))}},'Vòng '+(r+1)+' · từ '+(r*10+1)+'–'+(r*10+10)));

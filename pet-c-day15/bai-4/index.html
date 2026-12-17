@@ -6,8 +6,8 @@
 <title>Bài 4 – Reading Part 4 · PET C Day 15 · PEEKABOO</title>
 <link rel="icon" href="../assets/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/peek.css?v=2">
-<script src="../assets/peek.js?v=2"></script>
+<link rel="stylesheet" href="../assets/peek.css?v=3">
+<script src="../assets/peek.js?v=3"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 15</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -51,13 +51,13 @@ pass.querySelectorAll('.slot').forEach(sl=>{const n=sl.dataset.n;
  sl.append(h('span',{class:'gn'},n),sel,mk);sl.after(fill);sels[n]={sel,fill,mk}});
 const exp=document.getElementById('exp');
 const items=Object.keys(KEY).map(n=>{const {sel,fill,mk}=sels[n];
- const fb=h('div',{class:'fb',html:'<span class="k">'+n+' → '+KEY[n]+'</span> <i>'+OPT[KEY[n]]+'</i><br>'+EX[n]});exp.append(fb);
+ const fb=h('div',{class:'fb'});exp.append(fb);
  return {ok:false,locked:false,answered:()=>sel.value!=='',correct:()=>sel.value===KEY[n],focus:()=>sel.focus(),
   mark:ok=>{sel.className=ok?'ok':'bad';mk.className='mark '+(ok?'ok':'bad');mk.textContent=ok?'✓':'✗'},
   lock:function(b){this.locked=b;sel.disabled=b},
   retry:()=>{sel.value='';sel.className='';mk.textContent=''},
-  reveal:()=>{if(sel.value!==KEY[n]){sel.value=KEY[n];sel.className='ok';mk.className='mark bad';mk.textContent='✗ → '+KEY[n]}fill.textContent=' '+OPT[KEY[n]]+' ';fill.hidden=false;exp.hidden=false},
-  reset:function(){this.ok=false;this.locked=false;sel.disabled=false;sel.value='';sel.className='';mk.textContent='';fill.hidden=true;exp.hidden=true}}});
+  reveal:()=>{if(sel.value!==KEY[n]){sel.value=KEY[n];sel.className='ok';mk.className='mark bad';mk.textContent='✗ → '+KEY[n]}fill.textContent=' '+OPT[KEY[n]]+' ';fill.hidden=false;fb.innerHTML='<span class="k">'+n+' → '+KEY[n]+'</span> <i>'+OPT[KEY[n]]+'</i><br>'+EX[n];exp.hidden=false},
+  reset:function(){this.ok=false;this.locked=false;sel.disabled=false;sel.value='';sel.className='';mk.textContent='';fill.hidden=true;fill.textContent='';fb.innerHTML='';exp.hidden=true}}});
 PK.flow(document.getElementById('sec'),items,{unit:'chỗ trống'});
 </script>
 </body>
