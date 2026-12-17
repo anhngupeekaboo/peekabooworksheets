@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4 – Reading Part 4 · PET C Day 15 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 15</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 15 · READING PART 4</span><h1>Bài 4 · Reading Part 4</h1><p class="sub">Gapped text · chọn câu A–D điền vào 4 chỗ trống</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card" id="sec">
+<h2><span class="tag">Reading – Part 4</span> The 'plastic soup'</h2>
+<div class="rub"><p><b>Four phrases/sentences have been removed from the text below. Choose the correct answer to complete the text. Write only the letter A–D in each blank.</b></p>
+<p style="font-size:15px;color:var(--mute)">Chọn chữ cái ở mỗi ô (mỗi chữ dùng 1 lần). 📝 First Attempt: biết đúng/sai, chưa hiện đáp án · 🔁 Retry: chỉ làm lại ô sai · 👀 Final Review: đáp án và giải thích lí do.</p></div>
+<div class="optbox" id="opts"></div>
+<div class="passage" id="pass">
+<p>It's difficult to believe [[1.1]], we still have a long way to go before we succeed.</p>
+<p>Oceanographers have discovered a huge 'plastic soup' made from rubbish floating in the Pacific Ocean. This island of rubbish has been growing slowly for over 60 years and is now so big that it goes from California to Hawaii and nearly to Japan. [[1.2]]</p>
+<p>[[1.3]] One of these is the chemicals it produces in the sea. These chemicals and small pieces of plastic are now appearing in fish, and obviously, this means the plastic-filled fish could get onto our dinner plates!</p>
+<p>It's not all bad news though. A conservation group is investigating if the 100 million tons of waste can be turned into fuel and used positively at the moment. Let's hope [[1.4]]!</p>
+</div>
+<div class="exp" id="exp" hidden></div>
+</section>
+<nav class="nav"><a href="../bai-3/">← Bài 3 · Fill in the blank</a><a href="../bai-5/">Bài 5 · Post-reading →</a></nav>
+</main></div>
+<script>
+const h=PK.h;
+const OPT={A:"that we can take action against the 'plastic soup' before it gets any bigger",
+B:"It contains everything you could imagine, from plastic bags to children's toys and even plastic swimming pools!",
+C:"that after people have worked hard to fight pollution and take action on the environment for years",
+D:"The 'Great Garbage Patch', as it's sometimes called, causes lots of problems."};
+const KEY={'1.1':'C','1.2':'B','1.3':'D','1.4':'A'};
+const EX={
+'1.1':'Sau <i>It\'s difficult to believe</i> cần một mệnh đề bắt đầu bằng <b>that</b> → chỉ A hoặc C hợp ngữ pháp. C hợp nghĩa: "mọi người đã cố gắng chống ô nhiễm <b>nhiều năm</b>" đối lập với "chúng ta <b>vẫn</b> còn một chặng đường dài" (<i>still have a long way to go</i>). A không hợp vì nói về "plastic soup" khi bài chưa giới thiệu nó.',
+'1.2':'Câu trước mô tả "this island of rubbish". <b>It</b> trong B thay cho đống rác đó, và B liệt kê những thứ có trong đó (túi nhựa, đồ chơi, bể bơi nhựa) → nối tiếp tự nhiên, kết thúc đoạn mô tả.',
+'1.3':'Ô đứng đầu đoạn mới nên cần một câu chủ đề. D nói "gây ra <b>nhiều vấn đề</b>" (<i>causes lots of problems</i>), và câu sau mở đầu bằng "<b>One of these</b> is the chemicals…" → <i>these</i> = <i>problems</i>. "Great Garbage Patch" là tên gọi khác của plastic soup.',
+'1.4':'<i>Let\'s hope</i> + mệnh đề <b>that</b>. Đoạn cuối mang tin tốt (<i>not all bad news</i>), A thể hiện hy vọng xử lý plastic soup "trước khi nó <b>lớn hơn nữa</b>" (<i>before it gets any bigger</i>), khớp với ý "has been growing" ở đoạn 2.'};
+document.getElementById('opts').append(...Object.entries(OPT).map(([k,v])=>h('div',{},h('b',{},k),h('span',{},v))));
+const pass=document.getElementById('pass');
+const sels={};
+pass.querySelectorAll('p').forEach(p=>{p.innerHTML=p.innerHTML.replace(/\[\[(1\.\d)\]\]/g,(_,n)=>'<span class="slot" data-n="'+n+'"></span>')});
+pass.querySelectorAll('.slot').forEach(sl=>{const n=sl.dataset.n;
+ const sel=h('select',{'aria-label':'Chỗ trống '+n},h('option',{value:''},'—'),...'ABCD'.split('').map(l=>h('option',{value:l},l)));
+ const fill=h('span',{class:'fill',hidden:true});const mk=h('span',{class:'mark'});
+ sl.append(h('span',{class:'gn'},n),sel,mk);sl.after(fill);sels[n]={sel,fill,mk}});
+const exp=document.getElementById('exp');
+const items=Object.keys(KEY).map(n=>{const {sel,fill,mk}=sels[n];
+ const fb=h('div',{class:'fb',html:'<span class="k">'+n+' → '+KEY[n]+'</span> <i>'+OPT[KEY[n]]+'</i><br>'+EX[n]});exp.append(fb);
+ return {ok:false,locked:false,answered:()=>sel.value!=='',correct:()=>sel.value===KEY[n],focus:()=>sel.focus(),
+  mark:ok=>{sel.className=ok?'ok':'bad';mk.className='mark '+(ok?'ok':'bad');mk.textContent=ok?'✓':'✗'},
+  lock:function(b){this.locked=b;sel.disabled=b},
+  retry:()=>{sel.value='';sel.className='';mk.textContent=''},
+  reveal:()=>{if(sel.value!==KEY[n]){sel.value=KEY[n];sel.className='ok';mk.className='mark bad';mk.textContent='✗ → '+KEY[n]}fill.textContent=' '+OPT[KEY[n]]+' ';fill.hidden=false;exp.hidden=false},
+  reset:function(){this.ok=false;this.locked=false;sel.disabled=false;sel.value='';sel.className='';mk.textContent='';fill.hidden=true;exp.hidden=true}}});
+PK.flow(document.getElementById('sec'),items,{unit:'chỗ trống'});
+</script>
+</body>
+</html>
