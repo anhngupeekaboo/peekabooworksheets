@@ -45,3 +45,5 @@ td.wf.empty{color:#bbb;text-align:center}
 .flab{font-weight:800;color:#33479e;min-width:11em;display:inline-block}
 .formcard{background:#fffdf4;border:3px solid #fbe9b0;border-radius:18px;padding:12px 14px}
 .formcard h3{margin:0 0 8px;font:800 20px/1.2 "Baloo 2",sans-serif;color:#33479e;text-align:center}
+.tbl.fam .wtag{display:inline-block;font-size:12px;font-weight:800;padding:0 6px;border-radius:8px;background:#fff;color:#33479e;border:1px solid #b9c6ef;vertical-align:1px}
+@media (max-width:760px){.tbl.fam td.wf.empty{display:none}}

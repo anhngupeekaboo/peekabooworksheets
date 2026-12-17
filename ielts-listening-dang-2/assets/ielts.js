@@ -84,6 +84,7 @@ const stop=()=>{tok++;PK.player.onended=null;PK.player.pause()};
 const COLS=[['n','Noun','danh từ'],['v','Verb','động từ'],['a','Adjective','tính từ'],['r','Adverb','trạng từ']];
 const POS={n:'n',v:'v',adj:'a',adv:'r'};
 /* V rows: [word,pos,level,def,vi,example,syn,{n:[w,vi],v:..,a:..,r:..}] */
+const TAG={n:'(n)',v:'(v)',a:'(adj)',r:'(adv)'};
 IE.familyTable=(tbody,V,dir,btn)=>{
  const aw=i=>dir+'w'+pad(i)+'.mp3',ad=i=>dir+'d'+pad(i)+'.mp3',ae=i=>dir+'e'+pad(i)+'.mp3',af=w=>dir+'f-'+slug(w)+'.mp3';
  const say=(src)=>{stop();PK.play(src)};
@@ -96,7 +97,7 @@ IE.familyTable=(tbody,V,dir,btn)=>{
    h('td',{},h('button',{class:'say',type:'button','aria-label':'Nghe định nghĩa',onclick:()=>say(ad(i))},'📖'),' '+v[3],h('div',{class:'vi'},'🇻🇳 '+v[4])),
    h('td',{},h('button',{class:'say',type:'button','aria-label':'Nghe câu ví dụ',onclick:()=>say(ae(i))},'💬'),' ',h('i',{},v[5]),h('div',{class:'syn'},'= '+v[6])),
    ...COLS.map(c=>{const x=f[c[0]];if(!x)return h('td',{class:'wf wf-'+c[0]+' empty'},'–');
-     return h('td',{class:'wf wf-'+c[0]+(c[0]===main?' main':'')},h('button',{class:'say sm',type:'button','aria-label':'Nghe '+x[0],onclick:()=>say(af(x[0]))},'🔊'),h('b',{},x[0]),h('div',{class:'wvi'},'('+x[1]+')'))}),
+     return h('td',{class:'wf wf-'+c[0]+(c[0]===main?' main':'')},h('button',{class:'say sm',type:'button','aria-label':'Nghe '+x[0],onclick:()=>say(af(x[0]))},'🔊'),h('b',{},x[0]),' ',h('span',{class:'wtag'},TAG[c[0]]),h('div',{class:'wvi'},'('+x[1]+')'))}),
    h('td',{class:'rowplay'},h('button',{class:'btn ghost sm',type:'button','aria-label':'Đọc cả hàng',onclick:()=>{stop();chain([aw(i),ad(i)].concat(rowSrc(i)))}},'▶ Hàng')));
   tbody.append(tr);return tr});
  if(!btn)return;
