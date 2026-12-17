@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 6 · Post-listening Part 2 – Dictation · Flyers C · Day 6 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 6 · READING PART 3 + LISTENING PART 2</span><h1>Bài 6 · Post-listening Part 2 – Dictation</h1><p class="sub">Nghe chép chính tả · 4 đoạn · 16 chỗ trống · audio trước mỗi đoạn</p></div><div class="mascot" aria-hidden="true">✍️</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Dictation</span> Listening Part 2 – Hadley</h2>
+<div class="rub"><p>🎧 Bài nghe được chia thành <b>4 đoạn</b>, audio đặt ngay trước mỗi đoạn. Bấm ▶ để nghe (nghe lại bao nhiêu lần cũng được), rồi điền <b>từ em nghe được</b> vào chỗ trống.</p>
+<ul><li><b>First Attempt:</b> không gợi ý – hiện điểm và chỗ đúng/sai, chưa hiện đáp án.</li><li><b>Retry:</b> chỉ làm lại chỗ sai, có <b>gợi ý chữ cái đầu</b>.</li><li><b>Final Review:</b> hiện đáp án đúng.</li></ul></div>
+<div class="ctrl" style="margin:12px 0"><label>Cả bài:</label><audio class="fullaudio" controls preload="none" src="../bai-5/audio/full.mp3"></audio>
+<label for="rate">Tốc độ đoạn:</label><select id="rate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></div>
+<div class="lv" id="lv" style="margin-bottom:12px"><span class="on">First Attempt · Không gợi ý</span><span>Retry · Chữ cái đầu</span><span>Final Review · Đáp án</span></div>
+<div id="dict"></div>
+<div id="fm"></div>
+</section>
+<nav class="nav"><a href="../bai-5/">← Bài 5 · Listening Part 2</a><a href="../">Danh sách bài →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+const S=[{"audio": "audio/s1.mp3", "lines": [["Liz", "So what is there to do in Hadley, Tina?"], ["Tina", "Well, we’ve got a [[castle]] from the 13th century."], ["Liz", "Hmm. I’m not too [[interested]] in ruins. But I love swimming."], ["Tina", "Me too. I went to the new pool in the [[sports centre|sports center|sport centre|sport center]] last week. It’s really [[big]]."]]}, {"audio": "audio/s2.mp3", "lines": [["Liz", "Sounds great. Do you have a movie [[theatre|theater]] here?"], ["Tina", "Yes. And there’s a good [[film]] on this week. It’s called The Tale of Despereaux. Have you [[seen]] it?"], ["Liz", "No. What’s it called again? The Tale of …"], ["Tina", "Despereaux. That’s D-E-S-P-E-R-E-A-U-X. I haven’t seen it either. [[Shall]] we go?"], ["Liz", "Sure."]]}, {"audio": "audio/s3.mp3", "lines": [["Tina", "During the week is [[best]]. Tickets are only £4.50 then. On Saturdays and Sundays, they’re £7.50."], ["Liz", "OK! Is there a [[skatepark|skate park]]?"], ["Tina", "Yes, it’s across the road from the [[library]], by the [[river]], but I’ve never been there."]]}, {"audio": "audio/s4.mp3", "lines": [["Liz", "Great. Oh, I nearly [[forgot]] – I’ve just written a [[postcard|post card]] to my mom and dad but I haven’t mailed it yet."], ["Tina", "You’ll have to [[hurry]]. The post office shuts at half-past five and it’s quarter past five already."], ["Liz", "Sounds like I don’t have time – I’ll go [[tomorrow]]."]]}];
+PK.dictation(document.getElementById('dict'),S);
+</script>
+</body>
+</html>
