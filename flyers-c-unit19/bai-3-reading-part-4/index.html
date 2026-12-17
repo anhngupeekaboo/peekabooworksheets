@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 19 Bài 3 · Flyers Reading Part 4</title>
+<link rel="stylesheet" href="../assets/u19.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="logo" aria-hidden="true">🐰</div>
+  <div style="flex:1">
+    <div class="brand">PEEKABOO ENGLISH CENTER · CAMBRIDGE FLYERS · UNIT 19: SCHOOL CAN BE FUN!</div>
+    <h1>Bài 3 · Reading & Writing Part 4</h1>
+    <div class="sub">The Flipped Classroom: chọn 1 trong 3 từ cho mỗi chỗ trống</div>
+    <label class="name">👧 Tên học sinh: <input id="stname" type="text" autocomplete="off" placeholder="Nhập tên của con"></label>
+  </div>
+  <div class="zoom" id="zoom" aria-label="Cỡ chữ"></div>
+</header>
+<a class="back" href="../">⬅ Tất cả bài Unit 19</a>
+<nav class="tabs" id="tabs" aria-label="Chọn phần"></nav>
+<section id="theory" class="hidden"></section>
+<section id="practice"></section>
+<p class="foot">🐰 PEEKABOO ENGLISH CENTER · Không cần đăng nhập</p>
+</div>
+<div class="bar" id="bar"></div>
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="../assets/u19.js"></script>
+<script>
+P.quiz({
+  sections: [
+  { type: "p4", title: "Reading and Writing · Part 4",
+    instr: "Read the text. Choose the right words and write them on the lines. There is one example.",
+    instrVn: "Đọc bài. Với mỗi chỗ trống 1–10, chọn 1 trong 3 từ ở bên dưới. Từ con chọn sẽ hiện vào bài. Có một ví dụ (số 0).",
+    example: "and", exOptions: ["and","but","or"],
+    text: `<h3>The Flipped Classroom</h3><p>In a normal classroom, the teacher stands at the front of the room [[ex]] gives a lesson. In a flipped classroom, everything is the other way around. Students [[b3q1]] to watch videos at home before the lesson. Then they do exercises and projects in class [[b3q2]] their teacher.</p>
+<p>Penny is a teacher. She says the flipped classroom is hard work [[b3q3]] she has to make a video for every topic. "It takes a really long time, [[b3q4]] I can help students one-to-one in class."</p>
+<p>Caitlin, a student, loves it. "I can watch the videos as many times [[b3q5]] I like. I [[b3q6]] have to ask the teacher to stop the lesson."</p>
+<p>Dylan tried it for one term. "Some students didn't watch [[b3q7]] videos, so they couldn't do the work. We all got terrible marks. I usually pass every test, but I failed [[b3q8]] one!"</p>
+<p>[[b3q9]] your school have flipped classrooms? Write and tell us [[b3q10]] you think!</p>`,
+    questions: [
+      { id: "b3q1", n: 1, options: ["has","have","having"], answer: 1,
+        explain: "Chủ ngữ <b>Students</b> là số nhiều nên dùng <b>have to</b> + động từ nguyên mẫu (watch). <b>has</b> chỉ dùng với he/she/it; <b>having</b> không đứng sau chủ ngữ như vậy." },
+      { id: "b3q2", n: 2, options: ["with","by","of"], answer: 0,
+        explain: "<i>do exercises in class <b>with</b> their teacher</i> = làm bài tập trên lớp <b>cùng với</b> giáo viên. <b>with</b> = cùng với ai đó." },
+      { id: "b3q3", n: 3, options: ["because","so","but"], answer: 0,
+        explain: "Vế sau (cô phải làm video cho mọi bài) là <b>lý do</b> khiến việc này vất vả, nên dùng <b>because</b> (bởi vì). <b>so</b> chỉ kết quả, <b>but</b> chỉ ý trái ngược." },
+      { id: "b3q4", n: 4, options: ["and","but","or"], answer: 1,
+        explain: "Hai ý <b>trái ngược</b>: mất rất nhiều thời gian (xấu) <b>nhưng</b> cô có thể giúp từng học sinh (tốt). Ý trái ngược dùng <b>but</b>." },
+      { id: "b3q5", n: 5, options: ["as","than","like"], answer: 0,
+        explain: "Cụm cố định <b>as many times as I like</b> = bao nhiêu lần tùy thích. Cấu trúc <b>as … as</b> luôn đi thành cặp. <b>than</b> dùng trong so sánh hơn (bigger than)." },
+      { id: "b3q6", n: 6, options: ["doesn't","don't","isn't"], answer: 1,
+        explain: "Chủ ngữ <b>I</b> nên phủ định là <b>don't have to</b> (không cần). <b>doesn't</b> chỉ dùng với he/she/it, và không bao giờ nói “isn't have to”." },
+      { id: "b3q7", n: 7, options: ["a","the","this"], answer: 1,
+        explain: "<i>didn't watch <b>the</b> videos</i> = không xem <b>những video đó</b> (video mà giáo viên đã làm, cả người nói và người nghe đều biết). <b>a</b> không đi với danh từ số nhiều (videos). <b>this</b> chỉ đi với danh từ số ít (this video), số nhiều phải là these." },
+      { id: "b3q8", n: 8, options: ["that","those","these"], answer: 0,
+        explain: "<b>one</b> là số ít nên dùng <b>that one</b> (bài kiểm tra đó). <b>those/these</b> đi với danh từ số nhiều." },
+      { id: "b3q9", n: 9, options: ["Do","Does","Is"], answer: 1,
+        explain: "Chủ ngữ <b>your school</b> là số ít (= it), động từ chính là <b>have</b>, nên câu hỏi dùng <b>Does</b>: <i>Does your school have …?</i>" },
+      { id: "b3q10", n: 10, options: ["what","when","where"], answer: 0,
+        explain: "<i>tell us <b>what</b> you think</i> = cho chúng tôi biết <b>con nghĩ gì</b>. Ta hỏi về ý kiến (cái gì), không hỏi thời gian (when) hay nơi chốn (where)." }
+    ] }
+  ]
+});
+
+</script>
+
+</body>
+</html>

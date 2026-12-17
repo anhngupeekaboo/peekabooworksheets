@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 19 Bài 2 · Flyers Reading Part 3</title>
+<link rel="stylesheet" href="../assets/u19.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="logo" aria-hidden="true">🐰</div>
+  <div style="flex:1">
+    <div class="brand">PEEKABOO ENGLISH CENTER · CAMBRIDGE FLYERS · UNIT 19: SCHOOL CAN BE FUN!</div>
+    <h1>Bài 2 · Reading & Writing Part 3</h1>
+    <div class="sub">Đọc truyện, chọn từ trong khung điền vào chỗ trống, rồi chọn tên hay nhất</div>
+    <label class="name">👧 Tên học sinh: <input id="stname" type="text" autocomplete="off" placeholder="Nhập tên của con"></label>
+  </div>
+  <div class="zoom" id="zoom" aria-label="Cỡ chữ"></div>
+</header>
+<a class="back" href="../">⬅ Tất cả bài Unit 19</a>
+<nav class="tabs" id="tabs" aria-label="Chọn phần"></nav>
+<section id="theory" class="hidden"></section>
+<section id="practice"></section>
+<p class="foot">🐰 PEEKABOO ENGLISH CENTER · Không cần đăng nhập</p>
+</div>
+<div class="bar" id="bar"></div>
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="../assets/u19.js"></script>
+<script>
+P.quiz({
+  sections: [
+  { type: "p3", title: "Reading and Writing · Part 3",
+    instr: "Read the story. Choose a word from the box. Write the correct word next to numbers 1–5. There is one example.",
+    instrVn: "Đọc câu chuyện. Chọn một từ trong khung và viết vào chỗ trống 1–5. Chạm vào chỗ trống rồi chạm từ, hoặc tự gõ. Có một ví dụ (số 0).",
+    wordbox: ["journey","farm","uniform","notes","canoeing","show","pack","museum","fire","aquarium"],
+    example: "journey",
+    text: `<h3>Emma's trip to Tall Trees</h3><p>Last July, Mr Peters took Year 6 on a school trip to Tall Trees Activity Centre. Everyone had to be at school at seven o'clock because the [[ex]] was very long. The children didn't have to wear their [[b2q1]] on the bus, so Emma wore her favourite jeans.</p>
+<p>On the first day, they went [[b2q2]] on the lake. Emma fell into the water! "Don't worry," said Mr Peters. "You had to [[b2q3]] some warm clothes, remember?"</p>
+<p>In the evening, they cooked sausages on a [[b2q4]] and sang songs around it. On the last day, they had to get up early to visit an [[b2q5]], where they saw sharks and a big octopus. Emma took lots of photos. It was the best trip ever!</p>`,
+    questions: [
+      { id: "b2q1", n: 1, accept: ["uniform"],
+        explain: "<i>The children didn't have to wear their <b>uniform</b> on the bus</i> = Các bạn không cần mặc đồng phục trên xe buýt. Sau <b>their</b> cần một danh từ, và vế sau “so Emma wore her favourite jeans” (nên Emma mặc quần jeans yêu thích) cho thấy đó là quần áo bắt buộc ở trường." },
+      { id: "b2q2", n: 2, accept: ["canoeing"],
+        explain: "<i>they went <b>canoeing</b> on the lake</i> = họ đi chèo xuồng trên hồ. Cấu trúc <b>go + V-ing</b> chỉ hoạt động (go swimming, go canoeing). Câu sau “Emma fell into the water” khớp với hoạt động dưới nước." },
+      { id: "b2q3", n: 3, accept: ["pack"],
+        explain: "<i>You had to <b>pack</b> some warm clothes</i> = Con phải xếp sẵn quần áo ấm rồi mà. Sau <b>had to</b> luôn là <b>động từ nguyên mẫu</b>, và trong khung chỉ có <b>pack</b> là động từ." },
+      { id: "b2q4", n: 4, accept: ["fire"],
+        explain: "<i>they cooked sausages on a <b>fire</b> and sang songs around it</i> = họ nướng xúc xích trên lửa trại và hát quanh đống lửa. Cụm “cooking on a fire” là một hoạt động trong bài. Bẫy: <b>farm</b> sai vì không thể “hát quanh” nông trại (around it)." },
+      { id: "b2q5", n: 5, accept: ["aquarium"],
+        explain: "<i>visit an <b>aquarium</b>, where they saw sharks and a big octopus</i> = thăm thủy cung, nơi họ thấy cá mập và bạch tuộc. Mạo từ <b>an</b> đứng trước từ bắt đầu bằng nguyên âm (a-quarium). Bẫy: <b>museum</b> đi với “a”, và bảo tàng không có cá mập." }
+    ] },
+  { type: "tick", title: "Question 6",
+    instr: "Now choose the best name for the story. Tick one box.",
+    instrVn: "Chọn tên hay nhất cho câu chuyện. Đánh dấu một ô.",
+    questions: [
+      { id: "b2q6", n: 6, prompt: "The best name for the story is …",
+        options: ["A trip Emma will never forget","Emma's first day at a new school","Mr Peters loses his phone"], answer: 0,
+        explain: "Cả câu chuyện kể về chuyến dã ngoại của Emma ở Tall Trees, và câu cuối “It was the best trip ever!” (Đó là chuyến đi tuyệt nhất) cho thấy Emma sẽ nhớ mãi. Bài không nói về ngày đầu ở trường mới, và thầy Peters không làm mất điện thoại." }
+    ] }
+  ]
+});
+
+</script>
+
+</body>
+</html>
