@@ -24,7 +24,7 @@ IE.fill=(box,fm,F)=>{
   const inp=gap(Math.max(7,f[1].length*0.7+2),'Câu '+(k+1));
   const fb=h('div',{class:'fb',hidden:true,html:'<span class="k">Đáp án: '+f[1]+'</span><br>'+f[2]});
   box.append(h('div',{class:'q'},h('div',{class:'row'},h('span',{class:'qn'},k+1),h('span',{},a),inp,h('span',{},b)),fb));
-  return PK.gapItem(inp,{a:[f[1]],ex:1},{fb});
+  return PK.gapItem(inp,{a:[f[1]].concat(f[3]||[]),ex:1},{fb});
  });
  PK.flow(fm,items);
 };
