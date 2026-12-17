@@ -262,3 +262,4 @@ h2 .tag{color:#fff;background:var(--rose)}
 .ptxt p{margin:0 0 8px}.ptxt p:last-child{margin:0}
 .q .opts{grid-template-columns:1fr}
 @media (min-width:900px){.q .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.exp[hidden],.fill[hidden],.bank[hidden],.optbox[hidden]{display:none!important}
