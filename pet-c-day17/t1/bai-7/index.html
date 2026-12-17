@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 7 · Post-listening – Dictation · PET C Day 17 · Test 1 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day17.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day17.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 17 · Test 1</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 17 · TEACHER LESSON · TEST 1</span><h1>Bài 7 · Post-listening – Dictation</h1><p class="sub">Ready for B1 Preliminary for Schools · Test 1 · Transcript Listening Part 2 · 6 đoạn · 25 chỗ trống</p></div><div class="mascot" aria-hidden="true">✍️</div></div></header>
+<main class="wrap">
+<div class="gv"><b>👩‍🏫 Hướng dẫn giáo viên</b><p>Nghe lại từng đoạn và điền từ. Có thể in bản Dictation (trang Handout) cho HS viết tay. Sau Lần 3, cho HS nghe lại cả bài một lần nữa.</p></div>
+<section class="card">
+<h2><span class="tag">Dictation</span> Listening Part 2 – Test 1</h2>
+<div class="rub"><p>🎧 Mỗi đoạn là 1 hội thoại của Part 2 (Question 8–13), audio đặt ngay trước đoạn. Bấm ▶ để nghe (nghe lại bao nhiêu lần cũng được), rồi điền <b>mỗi chỗ trống 1 từ</b>.</p>
+<ul><li><b>Lần 1:</b> không gợi ý – tự nghe và viết.</li><li><b>Lần 2:</b> chỗ sai được xóa và có <b>gợi ý chữ cái đầu</b>.</li><li><b>Lần 3:</b> hiển thị đáp án đúng.</li></ul></div>
+<div class="ctrl" style="margin-bottom:12px"><label>Cả bài:</label><audio class="fullaudio" controls preload="none" src="../bai-6/audio/full.mp3"></audio>
+<label for="rate">Tốc độ đoạn:</label><select id="rate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></div>
+<div class="lv" id="lv" style="margin-bottom:12px"><span class="on">Lần 1 · Không gợi ý</span><span>Lần 2 · Chữ cái đầu</span><span>Lần 3 · Đáp án</span></div>
+<div id="dict"></div>
+<div id="fm"></div>
+</section>
+<nav class="nav"><a href="../bai-6/">← Bài 6 · Listening Part 2</a><a href="../">Danh sách bài →</a></nav>
+</main></div>
+<script>
+const S=[{"audio": "audio/s1.mp3", "lines": [["Girl", "So when do you usually help your parents with the housework?"], ["Boy", "Mostly at weekends, because I have to go to school on the other days."], ["Girl", "And what do you do first?"], ["Boy", "I usually start [[tidying]] my bedroom and my sister's room: she's too young, I don't [[mind]] helping her; I also have to clean the windows once a month: I can't [[stand]] doing it because it always rains [[afterwards]]."], ["Girl", "What about doing the washing up? I hate doing that!"], ["Boy", "Do you? I don't. It's something I actually enjoy doing because I can listen to music and sing to myself in the kitchen while nobody's listening!"]]}, {"audio": "audio/s2.mp3", "lines": [["Boy", "That was a great concert, wasn't it?"], ["Girl", "I think it was OK. The guy on the guitar was a bit [[disappointing]], wasn't he?"], ["Boy", "No way. The music was perfect! And certainly not what I expected from this new [[band]]. The only thing I was [[annoyed]] about is that it was too loud, as usual. I mean, I couldn't even understand the words..."], ["Girl", "Well, I guess I've never been to a pop music concert where the sound was too low. I wonder why they never check the sound walking around the room when it's [[crowded]] with screaming fans... It's a pity as the singer was quite good, though I could hardly hear her voice."], ["Boy", "Yeah, though I liked the way she sang."]]}, {"audio": "audio/s3.mp3", "lines": [["Girl 1", "Have you tried the Zumba course? The [[instructor]] is so much fun and high energy. I've done three classes since we [[joined]] last week and I can't wait for the fourth this afternoon."], ["Girl 2", "I don't know, I've never tried Zumba before... I prefer training with [[weights]]."], ["Girl 1", "But we still have two weeks to try all the courses for [[free]]: remember they told us we can do all the courses on [[offer]] for three weeks. If I were you I'd try all of them. You can use the weight room when you want, anyway."], ["Girl 2", "Yeah, you're right. Ok, I'll try it out today then. I hope it doesn't matter if I missed the first week..."]]}, {"audio": "audio/s4.mp3", "lines": [["Girl", "Dad, can you [[pick]] me up from school this afternoon? I forgot I need to be home by five thirty before my [[piano]] lesson starts."], ["Dad", "Mmm, why didn't you tell me yesterday, Tanya? I have a few [[appointments]] at work so I need to cancel them."], ["Girl", "Sorry, Dad. I asked Mum too, but she's going to the [[dentist]] at a quarter to four so she wouldn't have enough time to get to school at half past four."], ["Dad", "Ok, don't worry. I'll be there when you leave school then. And please, don't be late! I need to get back to work by five."]]}, {"audio": "audio/s5.mp3", "lines": [["Lucy", "I'm not sure I've ever seen this one, when I first came to Paris with my parents last year."], ["Carl", "It doesn't surprise me: there are 37 [[bridges]] across the river Seine! The French teacher said it was built in nineteen hundred and it's listed as a historic [[monument]]."], ["Lucy", "It [[reminds]] me of the one we went over near Notre Dame Cathedral. It looks exactly the same, don't you think so?"], ["Carl", "Yeah, but it's much [[smaller]]."], ["Lucy", "Let's ask the teachers if we can go across it and take a picture: I think we can see the Eiffel Tower from there."]]}, {"audio": "audio/s6.mp3", "lines": [["Ms Crane", "Is everything clear, guys?"], ["Boy", "Excuse me, Ms Crane, what's the word [[count]]?"], ["Ms Crane", "You can use about two hundred words in 4 or 5 [[paragraphs]], including the [[conclusion]]. And don't forget to introduce the subject to make your point clearer in the next parts."], ["Boy", "Does it need to be [[formal]] language? I mean, we are going to write our opinion on today's rap music after all..."], ["Ms Crane", "Well, no, as long as you don't use slang ... and don't forget: I want you to send them in via email by Thursday. And please, do NOT focus on a concert you've been to saying what you liked about it: that's not what I want."]]}];
+PK.dictation(document.getElementById('dict'),S);
+</script>
+</body>
+</html>
