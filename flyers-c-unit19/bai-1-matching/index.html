@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 19 Bài 1 · Matching</title>
+<link rel="stylesheet" href="../assets/u19.css">
+<style>
+.gboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.6rem;margin-top:.8rem}
+.gcol{display:flex;flex-direction:column;gap:.5rem}
+.gtile{appearance:none;font:inherit;font-weight:800;border:.15rem solid var(--y);background:#fff;color:var(--ink);border-radius:.9rem;padding:.6rem .6rem;min-height:3.4rem;cursor:pointer;text-align:left}
+.gcol.r .gtile{border-color:var(--pink);font-weight:600;font-size:.95rem}
+.gtile.sel{background:var(--y);border-color:var(--y-d)}
+.gcol.r .gtile.sel{background:var(--pink);border-color:var(--pink-d)}
+.gtile.done{background:#dff7ea;border-color:var(--ok);color:#167a54;opacity:.7}
+.gtile.bad{background:#ffe3ea;border-color:var(--bad)}
+@media(prefers-reduced-motion:no-preference){.gtile.bad{animation:shake .3s}@keyframes shake{25%{transform:translateX(-.25rem)}75%{transform:translateX(.25rem)}}}
+.bar{display:none}
+.prog{height:.7rem;background:#f5ecd0;border-radius:999px;overflow:hidden;margin-top:.5rem}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--y),var(--pink-d))}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="logo" aria-hidden="true">🐰</div>
+  <div style="flex:1">
+    <div class="brand">PEEKABOO ENGLISH CENTER · CAMBRIDGE FLYERS · UNIT 19: SCHOOL CAN BE FUN!</div>
+    <h1>Bài 1 · Matching flashcards</h1>
+    <div class="sub">Ghép 20 từ với nghĩa tiếng Việt và English definition</div>
+    <label class="name">👧 Tên học sinh: <input id="stname" type="text" autocomplete="off" placeholder="Nhập tên của con"></label>
+  </div>
+  <div class="zoom" id="zoom" aria-label="Cỡ chữ"></div>
+</header>
+<a class="back" href="../">⬅ Tất cả bài Unit 19</a>
+<nav class="tabs" id="tabs" aria-label="Chọn vòng"><button type="button" class="on" data-r="0">🇻🇳 Vòng 1 · Từ ↔ Nghĩa Việt</button><button type="button" data-r="1">📖 Vòng 2 · Từ ↔ English definition</button></nav>
+<section id="game"></section>
+
+<p class="foot">🐰 PEEKABOO ENGLISH CENTER · Không cần đăng nhập</p>
+</div>
+<div class="bar" id="bar"></div>
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="../assets/u19.js"></script>
+<script>
+const W = [
+["canoeing","n","going on water in a small, narrow boat that you move with a paddle","chèo xuồng ca-nô","🛶"],
+["sailing","n","travelling on water in a boat with sails","đi thuyền buồm","⛵"],
+["cooking on a fire","phr","making food over a fire outside","nấu ăn trên lửa trại","🔥"],
+["dancing at a disco","phr","dancing to music at a party with lots of lights","nhảy ở tiệc disco","🪩"],
+["going on a nature walk","phr","walking outside to look at plants and animals","đi bộ khám phá thiên nhiên","🌿"],
+["going round a museum","phr","walking through a museum to look at old and interesting things","đi tham quan bảo tàng","🏛️"],
+["going to an amusement park","phr","visiting a place with rides like roller coasters","đi công viên giải trí","🎢"],
+["visiting a farm","phr","going to see the animals and plants on a farm","thăm nông trại","🐐"],
+["visiting an aquarium","phr","going to see fish and sea animals in big glass tanks","thăm thủy cung","🐠"],
+["watching a show","phr","looking at actors, singers or dancers on a stage","xem biểu diễn","🎭"],
+["activity centre","n","a place where children go to do sports and outdoor activities","trung tâm hoạt động ngoại khóa","🏕️"],
+["journey","n","travelling from one place to another","chuyến đi, hành trình","🚌"],
+["pack","v","to put things into a bag before you go on a trip","xếp đồ (vào túi, vali)","🎒"],
+["uniform","n","the special clothes that all students at a school wear","đồng phục","👔"],
+["take notes","phr","to write down important information while you listen","ghi chép","📝"],
+["do an exercise","phr","to answer the questions in a piece of school work","làm bài tập","✏️"],
+["do a project","phr","to do a long piece of school work about one topic","làm dự án","📊"],
+["pass a test","phr","to get a good enough mark in a test","qua (đỗ) bài kiểm tra","✅"],
+["fail a test","phr","to not get a good enough mark in a test","trượt bài kiểm tra","❌"],
+["study from a textbook","phr","to learn by reading a school book","học từ sách giáo khoa","📘"]
+]
+;
+const { $, esc } = P;
+const SET = 5, NSETS = Math.ceil(W.length / SET);
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pad = i => String(i + 1).padStart(2, "0");
+let aud = new Audio();
+const play = i => { aud.pause(); aud = new Audio(`../audio/w${pad(i)}.mp3`); aud.play().catch(() => {}); };
+let R, G;
+function newRound(r){ R = r; G = { order: shuf(W.map((w, i) => i)), set: 0, miss: 0, done: new Set(), sel: null, bad: null, t0: Date.now() }; prepSet(); render(); }
+function prepSet(){ const ids = G.order.slice(G.set * SET, G.set * SET + SET); G.L = shuf(ids); G.Rr = shuf(ids); G.sel = null; }
+const rightText = i => R === 0 ? W[i][3] : W[i][2].charAt(0).toUpperCase() + W[i][2].slice(1);
+function render(){
+  const setDone = G.L.every(i => G.done.has(i));
+  const total = G.done.size, all = total === W.length;
+  const tile = (side, i) => { const d = G.done.has(i), s = G.sel && G.sel.side === side && G.sel.i === i, b = G.bad && G.bad[side] === i;
+    return `<button type="button" class="gtile${d ? " done" : ""}${s ? " sel" : ""}${b ? " bad" : ""}" data-side="${side}" data-i="${i}" ${d ? "disabled" : ""}>${side === "l" ? W[i][4] + " " + esc(W[i][0]) : esc(rightText(i))}</button>`; };
+  let fin = "";
+  if (all) { const sec = Math.round((Date.now() - G.t0) / 1000), st = G.miss === 0 ? 3 : G.miss <= 4 ? 2 : 1;
+    fin = `<div class="banner ok"><div class="big">${"🌟".repeat(st)} Hoàn thành vòng ${R + 1}!</div>Ghép đúng 20/20 từ · sai ${G.miss} lần · ${sec} giây.${R === 0 ? " Sang <b>Vòng 2</b> để ghép với English definition nhé!" : " Con đã học xong 20 từ Unit 19 🎉"}</div>
+    <div class="row" style="margin-top:.8rem"><button class="btn ghost" data-a="again">🔁 Chơi lại vòng này</button>${R === 0 ? `<button class="btn pink" data-a="r2">➡ Vòng 2</button>` : ""}</div>`; }
+  else if (setDone) fin = `<div class="banner ok"><b>Giỏi quá!</b> Xong nhóm ${G.set + 1}/${NSETS}.</div><div class="row" style="margin-top:.8rem"><button class="btn pink" data-a="next">➡ Nhóm tiếp theo</button></div>`;
+  $("game").innerHTML = `<div class="card"><h2>${R === 0 ? "🇻🇳 Vòng 1 · Ghép từ với nghĩa tiếng Việt" : "📖 Vòng 2 · Ghép từ với English definition"}</h2>
+   <p class="vn">Chạm một từ bên trái, rồi chạm ${R === 0 ? "nghĩa tiếng Việt" : "định nghĩa tiếng Anh"} đúng bên phải. Ghép đúng sẽ nghe đọc từ.</p>
+   <div class="row"><span class="num" style="min-width:5rem">Nhóm ${G.set + 1}/${NSETS}</span><span class="num" style="min-width:5rem;background:var(--mint-d)">Đúng ${total}/20</span><span class="num" style="min-width:4rem;background:var(--pink-d)">Sai ${G.miss}</span></div>
+   <div class="prog"><i style="width:${total / W.length * 100}%"></i></div>
+   <div class="gboard"><div class="gcol">${G.L.map(i => tile("l", i)).join("")}</div><div class="gcol r">${G.Rr.map(i => tile("r", i)).join("")}</div></div>${fin}</div>`;
+}
+$("game").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.a === "next") { G.set++; prepSet(); return render(); }
+  if (b.dataset.a === "again") return newRound(R);
+  if (b.dataset.a === "r2") return pickTab(1);
+  const side = b.dataset.side, i = +b.dataset.i; if (!side) return;
+  G.bad = null;
+  if (!G.sel || G.sel.side === side) { G.sel = { side, i }; if (side === "l") play(i); return render(); }
+  const l = side === "l" ? i : G.sel.i, r = side === "r" ? i : G.sel.i;
+  if (l === r) { G.done.add(l); play(l); } else { G.miss++; G.bad = { l, r }; }
+  G.sel = null; render();
+});
+function pickTab(r){ $("tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.r === r)); newRound(r); window.scrollTo({ top: 0 }); }
+$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) pickTab(+b.dataset.r); };
+newRound(0);
+
+</script>
+
+</body>
+</html>
