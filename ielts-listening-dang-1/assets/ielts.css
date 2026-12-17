@@ -21,3 +21,8 @@
 .dhl{background:#fff1a8;border-radius:4px}
 .tblwrap .tbl th{position:static}
 .tqs .row{display:block;line-height:2.1}.tqs .row>*{vertical-align:middle;margin-right:4px}.tqs .qn{display:inline-grid}
+.tbl td.fam{font-size:14.5px;color:#33479e;font-weight:700;min-width:9em}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.steps a{background:#33479e;color:#fff;text-decoration:none;font:800 15px Nunito,sans-serif;border-radius:999px;padding:6px 14px}
+.stepH{font:800 26px/1.2 "Baloo 2",sans-serif;color:#33479e;margin:26px 0 10px;padding:10px 16px;background:#ffe680;border-radius:16px;scroll-margin-top:60px}
+.stepN{display:inline-block;background:#e05a86;color:#fff;border-radius:999px;padding:2px 12px;font-size:18px;margin-right:6px;vertical-align:middle}

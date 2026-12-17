@@ -59,7 +59,7 @@ IE.track=(box,fm,t,k)=>{
 IE.clipMCQ=(box,fm,Q)=>{
  let items=[];
  Q.forEach((d,k)=>{
-  if(d[1])box.append(h('h3',{class:'grp'},'Đoạn '+d[0]+' · '+d[1]));
+  if(d[1])box.append(h('h3',{class:'grp'},(d[0]?'Đoạn '+d[0]+' · ':'')+d[1]));
   const qh='<button class="clip" type="button" data-src="audio/'+d[2]+'.mp3" aria-label="Nghe đoạn câu '+(k+1)+'">▶ Nghe</button> '+d[3];
   items=items.concat(PK.mcq(box,[{q:qh,opts:d[4],a:d[5],ex:d[6]}],k+1));
  });
