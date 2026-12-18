@@ -90,11 +90,10 @@ R.lines=async(p,c)=>{
 
 R.form=async(p,c)=>{
  const items=[];
- const g=h('div',{class:'two'});c.append(g);
- g.append(h('div',{class:'pic'},await img(p.img)));
- const f=h('div',{class:'form'});g.append(f);
- f.append(h('h3',{class:'fh'},p.heading));
- (p.examples||[p.example]).forEach(e=>f.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'lab'},e.label),h('b',{class:'exa'},e.answer)))));
+ let g=c;if(p.img){g=h('div',{class:'two'});c.append(g);g.append(h('div',{class:'pic'},await img(p.img)))}
+ const f=h('div',{class:'form'+(p.img?'':' notes')});g.append(f);
+ if(p.heading)f.append(h('h3',{class:'fh'},p.heading));
+ (p.examples||(p.example?[p.example]:[])).forEach(e=>f.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'lab'},e.label),h('b',{class:'exa'},e.answer)))));
  p.items.forEach(q=>{const row=h('div',{class:'row'},qn(q.no),h('span',{class:'lab'},q.label));const box=h('div',{class:'qa'},row);f.append(box);
   const fl=h('span',{class:'fl'});if(q.before)fl.append(q.before+' ');row.append(fl);const x=field(fl,q.answer,Math.max(7,q.answer[0].length*0.7+3));if(q.after)fl.append(' '+q.after);
   const it=wrap(box,x,q.answer[0],q.ex);it.no=q.no;it.ckHost=row;items.push(it)});
@@ -128,7 +127,7 @@ R.pics=async(p,c)=>{
   const pk=picker(bar,['A','B','C'],{cls:'abc3'});
   const it=wrap(box,{answered:pk.answered,correct:()=>pk.get()===q.answer,lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.answer),hideKey:pk.hideKey,focus:pk.focus},q.answer+' – '+q.opts['ABC'.indexOf(q.answer)],q.ex);
   it.no=q.no;it.ckHost=head;items.push(it)};
- await one(Object.assign({no:0},p.example),true);
+ if(p.example)await one(Object.assign({no:0},p.example),true);
  for(const q of p.items)await one(q,false);
  return items};
 
@@ -323,7 +322,7 @@ function passage(c,text,p,items,mode){
  const host=h('div',{class:'psg'+(p.diary?' diary':'')});c.append(host);
  const fbl=h('div',{class:'fbl'});
  const otab=h('div',{class:'otabs'});
- if(p.example.opts){const r=h('div',{class:'orow ex0'},h('b',{class:'exl'},'Example'));const ch=h('div',{class:'ch otab'});p.example.opts.forEach((o,i)=>ch.append(h('span',{class:'otx'+(o===p.example.answer?' on':'')},h('i',{},'ABC'[i]),' '+o)));r.append(ch);otab.append(r)}
+ if(p.example&&p.example.opts){const r=h('div',{class:'orow ex0'},h('b',{class:'exl'},'Example'));const ch=h('div',{class:'ch otab'});p.example.opts.forEach((o,i)=>ch.append(h('span',{class:'otx'+(o===p.example.answer?' on':'')},h('i',{},'ABC'[i]),' '+o)));r.append(ch);otab.append(r)}
  text.split('\n').forEach(par=>{
   const P=h('p',{});host.append(P);
   par.split(/(\{\{\d+\}\})/).forEach(tok=>{
@@ -364,7 +363,7 @@ R.story=async(p,c)=>{
 R.cloze=async(p,c)=>{
  const items=[];
  if(p.heading)c.append(h('h3',{class:'fh'},p.heading));
- c.append(h('div',{class:'pic mid'},await img(p.img)));
+ if(p.img)c.append(h('div',{class:'pic mid'},await img(p.img)));
  passage(c,p.text,p,items);
  items.sort((a,b)=>a.no-b.no);return items};
 /* R5 explanation: word type → locate in the story (word mapping) → answer */
@@ -391,16 +390,53 @@ R.sentences=async(p,c)=>{
   const it=wrap(box,x,q.answer.join(' / '),r5an(q,q.answer[0]));it.no=q.no;it.ckHost=row;items.push(it)});
  return items};
 R.write=async(p,c)=>{
- const g=h('div',{class:'p7'});c.append(g);
- for(const [i,s] of p.imgs.entries())g.append(h('figure',{},await img(s,'','Picture '+(i+1)),h('figcaption',{},String(i+1))));
- const tips=h('ul',{class:'tips'});p.tips.forEach(t=>tips.append(h('li',{html:t})));
- const ta=h('textarea',{placeholder:'Write your story here… (20 words or more)'});const wc=h('span',{class:'wc'},'0 words');
- ta.oninput=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(n>=20?' ✔':'');wc.classList.toggle('okc',n>=20)};
- const model=h('div',{class:'model',hidden:true});model.innerHTML='<b>✨ Model answers</b>'+p.models.map((m,i)=>'<p><b>'+(i+1)+'.</b> '+esc(m)+'</p>').join('');
+ const MIN=p.min||20;
+ if(p.prompt){const pr=h('div',{class:'wprompt'});pr.innerHTML=p.prompt;c.append(pr)}
+ if(p.imgs){const g=h('div',{class:'p7'});c.append(g);
+  for(const [i,s] of p.imgs.entries())g.append(h('figure',{},await img(s,'','Picture '+(i+1)),h('figcaption',{},String(i+1))))}
+ const tips=h('ul',{class:'tips'});(p.tips||[]).forEach(t=>tips.append(h('li',{html:t})));
+ const ta=h('textarea',{placeholder:'Write your '+(p.what||'story')+' here… ('+MIN+' words or more)'});const wc=h('span',{class:'wc'},'0 words');
+ ta.oninput=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(n>=MIN?' ✔':'');wc.classList.toggle('okc',n>=MIN)};
+ const model=h('div',{class:'model',hidden:true});model.innerHTML='<b>✨ Model answers</b>'+p.models.map((m,i)=>'<p><b>'+(i+1)+'.</b> '+esc(m).replace(/\n/g,'<br>')+'</p>').join('');
  const bt=h('button',{type:'button',class:'btn ghost'},'✨ Show model answers');bt.onclick=()=>{model.hidden=!model.hidden;bt.textContent=model.hidden?'✨ Show model answers':'🙈 Hide model answers'};
  c.append(h('div',{class:'wr'},ta,h('div',{class:'row sp'},wc,bt)),h('details',{class:'tipbox'},h('summary',{},'💡 Writing tips'),tips),model);
  c.revealHook=()=>{model.hidden=false;bt.textContent='🙈 Hide model answers'};c.resetHook=()=>{ta.value='';ta.oninput();model.hidden=true;bt.textContent='✨ Show model answers'};
  return []};
+
+/* KET/PET: multiple choice – optional long text, three short texts (A/B/C), a notice picture or a context line per question */
+R.mcq=async(p,c)=>{
+ const items=[];
+ if(p.texts){if(p.heading)c.append(h('h3',{class:'fh'},p.heading));if(p.img)c.append(h('div',{class:'pic r2img'},await img(p.img)));const g=h('div',{class:'txts'});c.append(g);
+  for(const t of p.texts){const d=h('div',{class:'txt'},h('h4',{},h('span',{class:'tl'},t.L),' '+t.title));if(t.img)d.append(await img(t.img,'txim',t.title));t.text.split('\n').forEach(x=>d.append(h('p',{},x)));g.append(d)}}
+ if(p.text){const st=h('div',{class:'psg rd'});if(p.heading)st.append(h('h3',{class:'fh'},p.heading));if(p.img)st.append(await img(p.img,'rdimg'));
+  p.text.split('\n').forEach(x=>st.append(h('p',{html:x})));c.append(st)}
+ const list=h('div',{class:'mcqs'+(p.items.some(q=>q.img)?' ntcs':'')});c.append(list);
+ for(const q of p.items){
+  const box=h('div',{class:'qa mcq'});list.append(box);
+  const head=h('div',{class:'row'},qn(q.no));box.append(head);
+  const tx=h('div',{class:'qtx'});head.append(tx);if(q.ctx)tx.append(h('div',{class:'ctx'},q.ctx));if(q.q)tx.append(h('b',{class:'qtext'},q.q));
+  let host=box;if(q.img){host=h('div',{class:'ntc'});box.append(host);host.append(h('div',{class:'nimg'},await img(q.img,'',q.q||'Notice '+q.no)))}
+  const opts=p.texts?p.texts.map(t=>t.title):q.opts;const vals=opts.map((o,i)=>LET[i]);
+  const pk=picker(host,opts.map((o,i)=>'<b>'+LET[i]+'</b> '+esc(o)),{cls:p.texts?'t3p':'col',values:vals});
+  const it=wrap(box,{answered:pk.answered,correct:()=>pk.get()===q.answer,lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.answer),hideKey:pk.hideKey,focus:pk.focus},q.answer+' – '+esc(opts[LET.indexOf(q.answer)]),q.ex);
+  it.no=q.no;it.ckHost=head;items.push(it)}
+ return items};
+/* KET L5: match each person to an option A–H (one example) */
+R.pmatch=async(p,c)=>{
+ const items=[];const T=Object.fromEntries(p.options);
+ const g=h('div',{class:'two pm2'});c.append(g);
+ const list=h('div',{class:'form'});g.append(list);
+ const ob=h('div',{class:'optbox'});g.append(ob);
+ if(p.heading)ob.append(h('h4',{},p.heading));
+ p.options.forEach(([L,t])=>ob.append(h('div',{class:L===p.example.answer?'used':''},h('b',{},L+' '),t)));
+ if(p.listHead)list.append(h('h4',{},p.listHead));
+ list.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('b',{class:'nm'},p.example.name),h('span',{class:'exbox'},p.example.answer))));
+ const letters=p.options.map(o=>o[0]).filter(L=>L!==p.example.answer);
+ p.items.forEach(q=>{const head=h('div',{class:'row'},qn(q.no),h('b',{class:'nm'},q.name));const box=h('div',{class:'qa'},head);list.append(box);
+  const pk=picker(head,letters,{cls:'lt'});
+  const it=wrap(box,{answered:pk.answered,correct:()=>pk.get()===q.answer,lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.answer),hideKey:pk.hideKey,focus:pk.focus},q.answer+' – '+esc(T[q.answer]),q.ex);
+  it.no=q.no;it.ckHost=head;items.push(it)});
+ return items};
 
 /* ---------------- countdown timer ---------------- */
 let actx;const beep=()=>{try{actx=actx||new AudioContext();[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.2,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}};
@@ -444,7 +480,7 @@ async function partCard(p,mode,mount){
  const card=h('section',{class:'card part',id:'part-'+p.code});mount.append(card);
  const tm=timer(p.time);
  const head=h('div',{class:'phead'},h('h2',{},h('span',{class:'tag'+(p.paper==='Listening'?' lis':'')},p.paper+' · '+p.name),h('span',{class:'pscore'})),tm.el);
- card.append(head,rub(p.rubric));head.prepend(h('img',{src:OPT.assets+'mascot/'+(p.paper==='Listening'?'music':({R1:'glasses',R2:'wink',R3:'cute',R4:'thinking',R5:'surprised',R6:'fighting',R7:'idea'}[p.code]||'stars'))+'.png',class:'pm',alt:''}));
+ card.append(head,rub(p.rubric));if(p.intro)card.append(h('p',{class:'intro'},p.intro));head.prepend(h('img',{src:OPT.assets+'mascot/'+(p.paper==='Listening'?'music':({R1:'glasses',R2:'wink',R3:'cute',R4:'thinking',R5:'surprised',R6:'fighting',R7:'idea'}[p.code]||'stars'))+'.png',class:'pm',alt:''}));
  let au=null;
  if(p.audio){au=h('audio',{controls:true,preload:'none'});au.src=await url(p.audio);card.append(h('div',{class:'aud'},h('span',{},'🎧'),au))}
  const body=h('div',{class:'pbody t-'+p.type});card.append(body);
@@ -488,7 +524,7 @@ const stopClip=()=>{CP.pause();if(CB){CB.classList.remove('on');CB.textContent=C
 function clipBtn(src,t,cls){const b=h('button',{type:'button',class:'clip '+(cls||'')},t);b.dataset.t=t;
  b.onclick=async()=>{if(CB===b){stopClip();return}stopClip();CP.src=await url(src);CP.play().catch(()=>PK.toast('Could not play the audio'));CB=b;b.classList.add('on');b.textContent='⏸ Stop'};return b}
 function endCard(app,ctxs,all,partScore,pres){
-  const end=h('section',{class:'card endc'+(pres?' part':'')},h('h2',{},'🏁 Submit – '+PNAME[PAPER]),PAPER==='R'?h('p',{class:'wc'},'Part 7 (writing) is not marked automatically – tap “Show model answers” to compare.'):null);app.append(end);
+  const end=h('section',{class:'card endc'+(pres?' part':'')},h('h2',{},'🏁 Submit – '+PNAME[PAPER]),PAPER==='R'?h('p',{class:'wc'},T.parts.filter(p=>p.code[0]==='R'&&p.type==='write').map(p=>p.name).join(' and ')+' (writing) '+(T.parts.filter(p=>p.code[0]==='R'&&p.type==='write').length>1?'are':'is')+' not marked automatically – tap “Show model answers” to compare.'):null);app.append(end);
   const sum=h('div',{class:'sumtbl'});end.append(sum);
   const fm=h('div',{});end.append(fm);
   const prog=h('div',{class:'prog',hidden:!!pres});document.body.append(prog);
