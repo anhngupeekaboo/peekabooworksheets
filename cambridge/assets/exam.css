@@ -107,3 +107,6 @@
 .czw.ex{text-decoration:line-through;color:#999}
 .cloze+.qa,.czfb{margin-top:10px}
 .story{border:2px solid var(--y2);border-radius:14px;padding:12px 14px;background:#fff;font-size:16.5px;line-height:1.65;margin-top:10px}
+.czin{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.czin small{font-size:11px;background:var(--deep,#2a6fdb);color:#fff;border-radius:8px;padding:0 5px}
+.czin input.gap{font-size:16px}

@@ -174,7 +174,11 @@ function clozePart(part,panel,items){
  body.innerHTML=part.text.replace(/\[\[(\d+)\]\]/g,(m,n)=>'<span class="czslot" data-n="'+n+'"></span>');
  body.querySelectorAll('.czslot').forEach(sl=>{
   const q=byNo[+sl.dataset.n];if(!q)return;
-  if(q.example){sl.replaceWith(h('span',{class:'czex'},q.answer));return}
+  if(q.example){sl.replaceWith(h('span',{class:'czex'},[].concat(q.answer)[0]));return}
+  if(part.open){const acc=[].concat(q.answer);const inp=PK.mkGap(7);inp.setAttribute('aria-label','Câu '+q.no);
+   const wrap=h('span',{class:'czin'},h('small',{},String(q.no)),inp);sl.replaceWith(wrap);
+   const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+acc.join(' / ')+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
+   const it=PK.gapItem(inp,{a:acc,ex:q.why||' '},{fb});const rs=it.reset;it.reset=()=>{rs();fb.hidden=true};items.push(it);return}
   const ch=(q.options||part.bank).map((w,i)=>['ABCDEFGHIJ'[i],w]);let sel=null;
   const btn=h('button',{type:'button',class:'czbtn'},h('small',{},String(q.no)),h('span',{class:'gv'},'chọn ▾'));sl.replaceWith(btn);
   const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+q.answer+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
