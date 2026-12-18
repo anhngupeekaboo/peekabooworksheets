@@ -73,3 +73,19 @@
  .dopts{max-height:none}}
 @media (max-width:700px){.dl{flex-wrap:wrap;gap:2px 6px}.dl>.qa{flex-basis:100%}
  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.chip{flex:none}}
+
+/* Listening Part 1 lines */
+.pages.lines{position:static!important;max-height:none!important;overflow:visible}
+.lsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ll{stroke:#2a6fdb;stroke-width:3;stroke-linecap:round}
+.ll.ok{stroke:#1e9e57}.ll.bad{stroke:#d64545;stroke-dasharray:6 4}.ll.key{stroke:#1e9e57;stroke-dasharray:2 5;stroke-width:3.5}
+.ldot{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:3px solid #fff;background:var(--rose);box-shadow:0 1px 4px rgba(0,0,0,.4);padding:0;cursor:pointer}
+.pg.picking .ldot{animation:lp 1s infinite}
+@keyframes lp{50%{transform:translate(-50%,-50%) scale(1.25)}}
+.lname{position:absolute;transform:translate(-50%,-50%);padding:3px 10px;border-radius:14px;border:2px solid var(--deep,#2a6fdb);background:#fff;color:var(--deep,#2a6fdb);font:800 14px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.lname.on{background:#2a6fdb;color:#fff}
+.lname.ex{opacity:.55;cursor:default}
+.lname.ok{border-color:#1e9e57;color:#1e9e57}.lname.bad{border-color:#d64545;color:#d64545}
+.lname:disabled:not(.ex){cursor:default}
+.lhint{margin-top:6px}
+@media(max-width:700px){.lname{font-size:12px;padding:2px 7px}.ldot{width:22px;height:22px}}
