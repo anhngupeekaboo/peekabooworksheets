@@ -314,7 +314,7 @@ EX.app=async(opt)=>{
   root.append(h('section',{class:'card'},h('h2',{},h('span',{class:'tag'},index.level),' ',index.title||'Chọn đề'),
    h('p',{class:'sub'},index.note||'Chọn một đề để luyện từng part hoặc thi thử cả đề.'),
    ...[...new Set(index.tests.map(t=>t.group||''))].flatMap(g=>[g?h('h3',{class:'grp'},g):'',
-    h('div',{class:'grid'},...index.tests.filter(t=>(t.group||'')===g).map(t=>h('a',{class:'tile'+(t.ready?'':' off')+(t.id[0]==='s'&&t.group?' mock':''),href:'#/t/'+t.id},t.title,h('small',{},t.ready?(t.sub||'Sẵn sàng'):'Đang soạn'))))].filter(Boolean))));
+    h('div',{class:'grid'},...index.tests.filter(t=>(t.group||'')===g).map(t=>h('a',{class:'tile'+(t.ready?'':' off')+(/^[sp]\d/.test(t.id)&&t.group?' mock':''),href:'#/t/'+t.id},t.title,h('small',{},t.ready?(t.sub||'Sẵn sàng'):'Đang soạn'))))].filter(Boolean))));
   if(!V.plain)root.append(h('p',{style:'text-align:center'},h('button',{class:'btn ghost',type:'button',onclick:()=>{V.lock();location.hash='';showLock()}},'🔒 Khoá lại')))}
  const flat=test=>test.papers.flatMap(p=>p.parts.map(x=>Object.assign({paperName:p.name,paper:p.code},x)));
  function testHome(test){
