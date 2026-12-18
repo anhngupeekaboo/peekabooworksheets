@@ -30,7 +30,8 @@ img{max-width:100%;display:block}
 .grow img{max-height:100%;width:auto;object-fit:contain}
 .frame{border:2.5px solid var(--y2);border-radius:14px;overflow:hidden;background:#fff}
 .dots{display:inline-block;border-bottom:1.6px dotted #555;min-width:120px;height:1.1em;vertical-align:baseline}
-.dots.s{min-width:84px}.dots.l{min-width:190px}
+.dots.s{min-width:84px}.dots.l{min-width:190px}.dots.w{min-width:560px}
+.abc .ab{margin:0}.abc .row{display:flex;gap:6px}.aos{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 0 64px}.ao{min-width:30%}
 .ex{color:var(--deep);font-family:"Baloo 2";font-weight:800;border-bottom:1.6px dotted #555;padding:0 10px}
 .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--y);color:var(--ink);font:900 10pt Nunito;margin-right:5px;vertical-align:1px;padding:0 4px}
 .n.e{background:#e6e0cf;color:#777}
@@ -124,42 +125,54 @@ def gaps(t, ex):
 def exam():
     b = []
     from PIL import Image
-    # L1
-    p = P['L1']
+    for p in T['parts']:
+        b.append(EX[p['type']](p))
+    return doc(''.join(b))
+
+
+def x_lines(p):
+    from PIL import Image
     w, h = Image.open(TD + '/' + p['img']).size
     s = ''.join(f'<span class="nm" style="left:{n["p"][0]}%;top:{n["p"][1]}%">{n["t"]}</span>' for n in p['names'])
     pos = {m['id']: m['p'] for m in p['people']}
     a = [n['p'] for n in p['names'] if n['t'] == p['example']['name']][0]; c = pos[p['example']['person']]
     svg = (f'<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="{a[0]}" y1="{a[1] + 1.5}" x2="{c[0]}" y2="{c[1]}" '
            'stroke="#444" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>')
-    b.append(page(p, f'<div class="grow"><div class="l1" style="--ar:{w}/{h}"><img src="{IMG}{p["img"]}">{svg}{s}</div></div>', who=True))
-    # L2
-    p = P['L2']
+    return (page(p, f'<div class="grow"><div class="l1" style="--ar:{w}/{h}"><img src="{IMG}{p["img"]}">{svg}{s}</div></div>', who=True))
+
+
+def x_form(p):
     rows = f'<div class="row"><span class="n e">0</span><span class="lab">{e(p["example"]["label"])}</span><span class="ex">{p["example"]["answer"]}</span></div>'
     rows += ''.join(f'<div class="row"><span class="n">{q["no"]}</span><span class="lab">{e(q["label"])}</span>{e(q["before"])} {dots()} {e(q["after"])}</div>' for q in p['items'])
-    b.append(page(p, f'<div class="grow" style="flex:0 0 40%"><img class="frame" src="{IMG}{p["img"]}"></div>'
+    return (page(p, f'<div class="grow" style="flex:0 0 40%"><img class="frame" src="{IMG}{p["img"]}"></div>'
                      f'<div class="title" style="text-decoration:underline">{e(p["heading"])}</div><div class="form" style="font-size:14pt;padding:0 30px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{rows}</div>'))
-    # L3
-    p = P['L3']
+
+
+def x_match(p):
     og = ''.join(f'<div class="ofig"><img src="{IMG}{o["img"]}">{o["L"]}</div>' for o in p['options'])
     pp = ''.join(f'<div><img src="{IMG}{x["img"]}"><b>{x["name"]}</b><span class="box">{p["example"]["answer"] if x["name"] == p["example"]["name"] else ""}</span></div>' for x in p['people'])
-    b.append(page(p, f'<div class="g4" style="gap:12px">{og}</div><div class="ppl" style="flex:1;align-content:space-evenly">{pp}</div>'))
-    # L4
-    p = P['L4']; qs = [dict(p['example'], no=0)] + p['items']
+    return (page(p, f'<div class="g4" style="gap:12px">{og}</div><div class="ppl" style="flex:1;align-content:space-evenly">{pp}</div>'))
+
+
+def x_pics(p):
+    qs = [dict(p['example'], no=0)] + p['items']
     cells = ''.join(f'<div><div class="q"><span class="n{" e" if q["no"] == 0 else ""}">{q["no"]}</span>{e(q["q"])}</div><div class="im"><img src="{IMG}{q["img"]}"></div><div class="abc">'
                     + ''.join(f'<span>{L} <span class="box">{"✓" if q["no"] == 0 and L == q["answer"] else ""}</span></span>' for L in "ABC") + '</div></div>' for q in qs)
-    b.append(page(p, f'<div class="l4">{cells}</div>'))
-    # L5
-    p = P['L5']
-    b.append(page(p, f'<div class="grow"><img class="frame" src="{IMG}{p["img"]}"></div>'))
-    # R1
-    p = P['R1']
+    return (page(p, f'<div class="l4">{cells}</div>'))
+
+
+def x_colour(p):
+    return page(p, f'<div class="grow"><img class="frame" src="{IMG}{p["img"]}"></div>')
+
+
+def x_defs(p):
     wb = ''.join(f'<span class="{"u" if w == p["example"]["answer"] else ""}">{w}</span>' for w in p['words'])
     rows = f'<div class="row"><span class="n e">0</span><span class="t">{e(p["example"]["text"])}</span> <span class="ex">{p["example"]["answer"]}</span></div>'
     rows += ''.join(f'<div class="row"><span class="n">{q["no"]}</span><span class="t">{e(q["text"])}</span> {dots("dots l")}</div>' for q in p['items'])
-    b.append(page(p, f'<div class="wb" style="font-size:12.5pt">{wb}</div><div class="defs" style="font-size:13.5pt;flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{rows}</div>'))
-    # R2
-    p = P['R2']
+    return (page(p, f'<div class="wb" style="font-size:12.5pt">{wb}</div><div class="defs" style="font-size:13.5pt;flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{rows}</div>'))
+
+
+def x_dialogue(p):
     ops = ''.join(f'<div><b>{L}</b>{e(t)}{" <i>(Example)</i>" if L == p["example"]["answer"] else ""}</div>' for L, t in p['options'])
     dl = (f'<div class="row"><span class="n e">0</span><b>{p["A"]}:</b><span>{e(p["example"]["q"])}</span></div>'
           f'<div class="row"><span></span><b>{p["B"]}:</b><span><span class="ex">{p["example"]["answer"]}</span></span></div>')
@@ -167,37 +180,71 @@ def exam():
                   f'<div class="row"><span></span><b>{q.get("aby", p["B"])}:</b><span>{dots()}</span></div>'
                   + (f'<div class="row"><span></span><b>{q.get("qby", p["A"])}:</b><span>{e(q["after"])}</span></div>' if q.get("after") else '')
                   for q in p['items'])
-    b.append(page(p, f'<div class="g2"><img class="frame" src="{IMG}{p["img"]}"><div class="opts">{ops}</div></div><div class="dlg" style="font-size:13.5pt;padding:0 20px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{dl}</div>'))
-    # R3
-    p = P['R3']
+    return (page(p, f'<div class="g2"><img class="frame" src="{IMG}{p["img"]}"><div class="opts">{ops}</div></div><div class="dlg" style="font-size:13.5pt;padding:0 20px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{dl}</div>'))
+
+
+def x_story(p):
     wb = ''.join(f'<span class="{"u" if w == p["exWord"] else ""}">{w}</span>' for w in p['box'])
     q6 = p['q6']
     q6h = f'<div><b>(6) {e(q6["q"])}</b>' + ''.join(f'<div style="display:flex;justify-content:space-between;max-width:440px;margin:3px 0 3px 20px">{e(o)} <span class="box"></span></div>' for o in q6['opts']) + '</div>'
-    b.append(page(p, f'<div class="grow" style="flex:0 1 24%;min-height:90px"><img class="frame" src="{IMG}{p["img"]}"></div><div class="wb">{wb}</div>'
+    return (page(p, f'<div class="grow" style="flex:0 1 24%;min-height:90px"><img class="frame" src="{IMG}{p["img"]}"></div><div class="wb">{wb}</div>'
                      f'<div class="psg" style="font-size:11pt;line-height:1.95">{gaps(p["text"], p["example"]["answer"])}</div>{q6h}'))
-    # R4
-    p = P['R4']
+
+
+def x_cloze(p):
+    if not p['items'][0].get('opts'): return x_diary(p)
     tab = ('<div class="ctab"><b>Example</b>' + ''.join(f'<span>{o}</span>' for o in p['example']['opts'])
            + ''.join(f'<b>{q["no"]}</b>' + ''.join(f'<span>{o}</span>' for o in q['opts']) for q in p['items']) + '</div>')
-    b.append(page(p, f'<div class="title" style="text-decoration:underline">{p["heading"]}</div><div class="grow" style="flex:0 1 22%;min-height:90px"><img class="frame" src="{IMG}{p["img"]}"></div>'
+    return (page(p, f'<div class="title" style="text-decoration:underline">{p.get("heading","")}</div><div class="grow" style="flex:0 1 22%;min-height:90px"><img class="frame" src="{IMG}{p["img"]}"></div>'
                      f'<div class="psg" style="font-size:11.3pt">{gaps(p["text"], p["example"]["answer"])}</div>{tab}'))
-    # R5
-    p = P['R5']
+
+
+def x_sentences(p):
     st = ''.join(f'<p>{e(x)}</p>' for x in p['story'].split('\n'))
     fs5 = max(9.0, min(10.8, 10.8 * 1250 / max(1, len(p['story']))))  # long stories get smaller text so the page never overflows
     ex = ''.join(f'<div class="row"><span class="n e">0</span>{e(x["before"])} <span class="ex">{x["answer"]}</span> {e(x["after"])}</div>' for x in p['examples'])
     qs = ''.join(f'<div class="row"><span class="n">{q["no"]}</span>{e(q["before"])} {dots("dots l")} {e(q["after"])}</div>' for q in p['items'])
-    b.append(page(p, f'<div class="small" style="font-size:{fs5:.1f}pt;line-height:{1.5 if fs5>=10.8 else 1.4}"><div style="float:left;width:36%;margin:0 12px 4px 0"><div class="title" style="text-decoration:underline">{p["heading"]}</div>'
+    return (page(p, f'<div class="small" style="font-size:{fs5:.1f}pt;line-height:{1.5 if fs5>=10.8 else 1.4}"><div style="float:left;width:36%;margin:0 12px 4px 0"><div class="title" style="text-decoration:underline">{p["heading"]}</div>'
                      f'<img class="frame" src="{IMG}{p["img"]}" style="width:100%"></div>{st}</div><div style="clear:both;font-size:{min(10.8, fs5 + 0.6):.1f}pt"><b>Examples</b>{ex}<b>Questions</b>{qs}</div>'))
-    # R6
-    p = P['R6']
-    b.append(page(p, f'<div class="grow" style="flex:0 1 38%;min-height:120px"><img class="frame" src="{IMG}{p["img"]}"></div>'
+
+
+def x_diary(p):
+    return (page(p, f'<div class="grow" style="flex:0 1 38%;min-height:120px"><img class="frame" src="{IMG}{p["img"]}"></div>'
                      f'<div class="psg" style="font-size:13pt;line-height:2.3;border:2.5px solid var(--y2);border-radius:14px;padding:8px 16px;background:repeating-linear-gradient(#fff 0 39px,#fff5cc 39px 41px)">{gaps(p["text"], p["example"]["answer"])}</div>'))
-    # R7
-    p = P['R7']
+
+
+def x_write(p):
     pics = ''.join(f'<img src="{IMG}{i}">' for i in p['imgs'])
-    b.append(page(p, f'<div class="p7">{pics}</div><div class="lines">' + '<div></div>' * 8 + '</div>'))
-    return doc(''.join(b))
+    return page(p, f'<div class="p7">{pics}</div><div class="lines">' + '<div></div>' * 8 + '</div>')
+
+
+def x_abc(p):
+    def turn(who, txt, n=''):
+        return f'<div class="row"><span class="n{" e" if n == "0" else ""}">{n}</span><b>{who}:</b><span>{txt}</span></div>' if n != '' else f'<div class="row"><span></span><b>{who}:</b><span>{txt}</span></div>'
+
+    def opts(q, ex=False):
+        return ''.join(f'<div class="ao">{L} {e(o)}' + (' <span class="ex">✓</span>' if ex and L == q['answer'] else '') + '</div>' for L, o in zip('ABC', q['opts']))
+    ex = p['example']
+    dl = '<div class="ab"><b>Example</b>' + turn(ex.get('qby', p['A']), e(ex['q']), '0') + turn(ex.get('aby', p['B']), '') + f'<div class="aos">{opts(ex, True)}</div></div>'
+    dl += '<b>Questions</b>' + ''.join('<div class="ab">' + turn(q.get('qby', p['A']), e(q['q']), str(q['no'])) + turn(q.get('aby', p['B']), '') + f'<div class="aos">{opts(q)}</div></div>' for q in p['items'])
+    return page(p, f'<div class="grow" style="flex:0 1 26%;min-height:100px"><img class="frame" src="{IMG}{p["img"]}"></div><div class="dlg abc" style="font-size:10.8pt;padding:0 16px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{dl}</div>')
+
+
+def x_lookwrite(p):
+    ex = ''.join(f'<div class="row"><span class="n e">0</span>{e(x.get("q") or x["before"])} <span class="ex">{x["answer"]}</span> {e(x.get("after", ""))}</div>' for x in p['examples'])
+    heads = {'complete': 'Complete the sentences.', 'question': 'Answer the questions.', 'free': 'Now write two sentences about the picture.'}
+    qs = ''; last = ''
+    for q in p['items']:
+        k = q.get('kind', 'complete')
+        if k != last: qs += f'<b>{heads[k]}</b>'; last = k
+        if k == 'complete': qs += f'<div class="row"><span class="n">{q["no"]}</span>{e(q["before"])} {dots("dots l")} {e(q.get("after", ""))}</div>'
+        elif k == 'question': qs += f'<div class="row"><span class="n">{q["no"]}</span>{e(q["q"])}</div><div class="row"><span></span>{dots("dots w")}</div>'
+        else: qs += f'<div class="row"><span class="n">{q["no"]}</span>{dots("dots w")}</div>'
+    return page(p, f'<div class="grow" style="flex:0 1 48%;min-height:160px"><img class="frame" src="{IMG}{p["img"]}"></div>'
+                   f'<div style="font-size:12pt;line-height:1.7"><b>Examples</b>{ex}{qs}</div>')
+
+
+EX = {k[2:]: v for k, v in globals().items() if k.startswith('x_')}
 
 
 def key():
@@ -214,19 +261,24 @@ def key():
                     + re.sub(r'\[\[(\d+):([^\]]+)\]\]', r'<mark><sup>\1</sup>\2</mark>', e(t)) + '</p>' for sp, t in p['script'])
         return f'<div style="font:800 11pt \'Baloo 2\';color:#4a3200;margin-top:6px">📜 Audio script</div><div class="scr">{s}</div>'
     b.append('<span class="sec">🎧 LISTENING</span>')
-    kfs = {'L1': lambda q: q['key'], 'L2': lambda q: q['answer'][0], 'L3': lambda q: q['name'] + ' – ' + q['answer'],
-           'L4': lambda q: q['answer'], 'L5': lambda q: q['key']}
-    for c in ['L1', 'L2', 'L3', 'L4', 'L5']:
-        b.append(tbl(P[c], kfs[c], P[c].get('extra', '')) + script(P[c]) + '</div>')
+    kfs = {'lines': lambda q: q['key'], 'form': lambda q: q['answer'][0], 'match': lambda q: q['name'] + ' – ' + q['answer'],
+           'pics': lambda q: q['answer'], 'colour': lambda q: q['key']}
+    LP = [p for p in T['parts'] if p['paper'] == 'Listening']; RP = [p for p in T['parts'] if p['paper'] != 'Listening']
+    for p in LP:
+        b.append(tbl(p, kfs[p['type']], p.get('extra', '')) + script(p) + '</div>')
     b.append('<span class="sec">📖 READING &amp; WRITING</span>')
-    for c in ['R1', 'R2', 'R3', 'R4', 'R5', 'R6']:
-        def kf(q, c=c):
-            if 'opts' in q and c == 'R3': return q['opts'][q['answer']]
+    for p in RP:
+        if p['type'] == 'write':
+            b.append(f'<div class="part"><div class="ph"><b class="pn">Reading &amp; Writing · {p["name"]}</b></div><p>Model answers (marked on content for all 3 pictures, 20+ words, grammar and vocabulary):</p>'
+                     + ''.join(f'<p>✨ {e(m)}</p>' for m in p['models']) + '<ul>' + ''.join(f'<li>{t}</li>' for t in p['tips']) + '</ul></div>')
+            continue
+
+        def kf(q, p=p):
+            if p['type'] == 'story' and 'opts' in q: return q['opts'][q['answer']]
+            if p['type'] == 'abc': return q['answer'] + ' – ' + e(q['opts']['ABC'.index(q['answer'])])
+            if q.get('kind') == 'free': return '<i>Free answer, e.g.</i><br>' + '<br>'.join(e(m) for m in q['models'])
             a = q['answer']; return ' / '.join(a) if isinstance(a, list) else a
-        b.append(tbl(P[c], kf, P[c].get('extra', '')) + '</div>')
-    p = P['R7']
-    b.append('<div class="part"><div class="ph"><b class="pn">Reading &amp; Writing · Part 7</b></div><p>Model answers (marked on content for all 3 pictures, 20+ words, grammar and vocabulary):</p>'
-             + ''.join(f'<p>✨ {e(m)}</p>' for m in p['models']) + '<ul>' + ''.join(f'<li>{t}</li>' for t in p['tips']) + '</ul></div>')
+        b.append(tbl(p, kf, p.get('extra', '')) + '</div>')
     return doc(''.join(b))
 
 
@@ -241,8 +293,8 @@ def vocab():
 
 def dictation():
     b = ['<div class="dct">' + top('Dictation · listen and fill in the missing words (max 15 gaps per part)', 'music')]; keys = []
-    for c in ['L1', 'L2', 'L3', 'L4', 'L5']:
-        p = P[c]; words = list(X['dict'][c]); n = 0; out = []; k = []
+    for p in [p for p in T['parts'] if p['paper'] == 'Listening']:
+        c = p['code']; words = list(X['dict'][c]); n = 0; out = []; k = []
         for sp, t in p['script']:
             t = re.sub(r'\[\[\d+:([^\]]+)\]\]', r'\1', t)
             if not sp:

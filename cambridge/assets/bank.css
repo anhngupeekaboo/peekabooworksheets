@@ -249,3 +249,4 @@ body.pres .psg{font-size:21px}
 .hero .modes.two2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){.hero .modes.two2{grid-template-columns:1fr}}
 .pn.fin{background:var(--rose);color:#fff;border-color:var(--rose)}
+.gap.lw{width:min(620px,78vw);text-align:left}.qa .model{margin:8px 0 0 42px;font-size:16px}
