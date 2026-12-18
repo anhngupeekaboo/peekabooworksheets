@@ -191,13 +191,13 @@ def exam():
 
 
 def key():
-    b = [top('Đáp án · Giải thích · Audio script', 'glasses')]
+    b = [top('Answer key · Explanations · Audio script', 'glasses')]
     rows = lambda items, kf: ''.join(f'<tr><td class="c">{q["no"]}</td><td class="k">{kf(q)}</td><td>{q.get("ex", "")}</td></tr>' for q in items)
 
     def tbl(p, kf, extra=''):
         items = p['items'] + ([p['q6']] if p.get('q6') else [])
         return (f'<div class="part free"><div class="ph"><b class="pn">{p["paper"]} · {p["name"]}</b><span class="q">{p.get("src", "")}</span></div>'
-                f'<table><tr><th>Câu</th><th>Đáp án</th><th>Giải thích</th></tr>{rows(items, kf)}</table>' + (f'<p class="note">{extra}</p>' if extra else ''))
+                f'<table><tr><th>No.</th><th>Answer</th><th>Explanation</th></tr>{rows(items, kf)}</table>' + (f'<p class="note">{extra}</p>' if extra else ''))
 
     def script(p):
         s = ''.join(f'<p class="{"" if sp else "nar"}">' + (f'<b>{e(sp)}:</b> ' if sp else '')
@@ -215,7 +215,7 @@ def key():
             a = q['answer']; return ' / '.join(a) if isinstance(a, list) else a
         b.append(tbl(P[c], kf, P[c].get('extra', '')) + '</div>')
     p = P['R7']
-    b.append('<div class="part"><div class="ph"><b class="pn">Reading &amp; Writing · Part 7</b></div><p>Bài mẫu (chấm theo nội dung đủ 3 tranh, ≥ 20 từ, ngữ pháp và từ vựng):</p>'
+    b.append('<div class="part"><div class="ph"><b class="pn">Reading &amp; Writing · Part 7</b></div><p>Model answers (marked on content for all 3 pictures, 20+ words, grammar and vocabulary):</p>'
              + ''.join(f'<p>✨ {e(m)}</p>' for m in p['models']) + '<ul>' + ''.join(f'<li>{t}</li>' for t in p['tips']) + '</ul></div>')
     return doc(''.join(b))
 
@@ -224,13 +224,13 @@ def vocab():
     rows = ''.join(f'<tr><td class="c">{i + 1}</td><td><b style="color:#4a3200;font-size:11.5pt">{w}</b> <i style="color:#998">({t})</i><br><span style="color:#776">{ipa}</span></td>'
                    f'<td><b>{vi}</b></td><td><i>{e(ex)}</i></td><td style="color:#998">{src}</td><td style="width:90px;border-bottom:1px dotted #999"></td></tr>'
                    for i, (w, t, ipa, vi, ex, src) in enumerate(X['vocab']))
-    return doc(top(f'Từ vựng trọng tâm · {len(X["vocab"])} từ trích từ Listening &amp; Reading', 'idea')
-               + f'<table><tr><th>#</th><th>Từ · IPA</th><th>Nghĩa</th><th>Ví dụ trong đề</th><th>Part</th><th>Tự viết lại</th></tr>{rows}</table>'
-               '<p class="note">n = danh từ · v = động từ · adj = tính từ</p>')
+    return doc(top(f'Key vocabulary · {len(X["vocab"])} words from Listening &amp; Reading', 'idea')
+               + f'<table><tr><th>#</th><th>Word · IPA</th><th>Meaning</th><th>Example from the test</th><th>Part</th><th>Write it again</th></tr>{rows}</table>'
+               '<p class="note">n = noun · v = verb · adj = adjective</p>')
 
 
 def dictation():
-    b = [top('Dictation · nghe và điền từ còn thiếu (mỗi part tối đa 15 chỗ trống)', 'music')]; keys = []
+    b = [top('Dictation · listen and fill in the missing words (max 15 gaps per part)', 'music')]; keys = []
     for c in ['L1', 'L2', 'L3', 'L4', 'L5']:
         p = P[c]; words = list(X['dict'][c]); n = 0; out = []; k = []
         for sp, t in p['script']:
@@ -246,8 +246,8 @@ def dictation():
             out.append(f'<p><b>{e(sp)}:</b> ' + re.sub(r"[A-Za-z][A-Za-z'-]*", rep, t) + '</p>')
         assert not words, (c, words)
         keys.append((c, k))
-        b.append(f'<div class="part free"><div class="ph"><b class="pn">Listening · {p["name"]}</b><span class="q">{len(k)} chỗ trống</span></div><div class="psg" style="line-height:2.0">{"".join(out)}</div></div>')
-    b.append('<div class="part" style="break-before:page"><b class="pn" style="font:800 13pt \'Baloo 2\';color:#4a3200">✅ Đáp án Dictation</b>'
+        b.append(f'<div class="part free"><div class="ph"><b class="pn">Listening · {p["name"]}</b><span class="q">{len(k)} gaps</span></div><div class="psg" style="line-height:2.0">{"".join(out)}</div></div>')
+    b.append('<div class="part" style="break-before:page"><b class="pn" style="font:800 13pt \'Baloo 2\';color:#4a3200">✅ Dictation answers</b>'
              + ''.join(f'<p><b>{c}:</b> ' + ' · '.join(f'({i + 1}) {w}' for i, w in enumerate(k)) + '</p>' for c, k in keys) + '</div>')
     return doc(''.join(b))
 

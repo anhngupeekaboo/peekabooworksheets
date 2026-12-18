@@ -30,26 +30,26 @@ PK.flow=(mount,items,opt={})=>{
  const msg=h('p',{class:'msg'});
  const bar=h('div',{class:'sbar'},h('div',{},stageEl,scores),h('div',{class:'btns'},bCheck,bRetry,bFinal,bReset),msg);
  mount.append(bar);
- let stage='first',retries=0;const N=items.length;
+ let stage='first',retries=0;const N=items.length;const E=L.lang==='en';
  const setStage=(s,t)=>{stage=s;stageEl.textContent=t;opt.onStage&&opt.onStage(s)};
  const pill=(t,sc)=>scores.append(h('span',{class:'pill'},t+': ',h('b',{},sc+'/'+N)));
- const start=()=>{scores.innerHTML='';msg.textContent='';retries=0;items.forEach(i=>i.reset());setStage('first','📝 Lần 1 · '+L.first+' – làm tất cả các '+L.unit);bCheck.textContent=L.check;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;bReset.hidden=true};
+ const start=()=>{scores.innerHTML='';msg.textContent='';retries=0;items.forEach(i=>i.reset());setStage('first',E?'📝 Attempt 1 · '+L.first+' – answer all '+L.unit:'📝 Lần 1 · '+L.first+' – làm tất cả các '+L.unit);bCheck.textContent=L.check;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;bReset.hidden=true};
  bCheck.onclick=()=>{
   const open=items.filter(i=>!i.locked);
   const blank=open.filter(i=>!i.answered()).length;
-  if(blank&&!L.allowBlank){PK.toast('Bạn còn '+blank+' '+L.unit+' chưa làm nhé!');const f=open.find(i=>!i.answered());f&&f.focus&&f.focus();return}
+  if(blank&&!L.allowBlank){PK.toast(E?blank+' '+L.unit+' not answered yet!':'Bạn còn '+blank+' '+L.unit+' chưa làm nhé!');const f=open.find(i=>!i.answered());f&&f.focus&&f.focus();return}
   open.forEach(i=>{i.ok=i.correct();i.mark(i.ok);i.lock(true)});
   const sc=items.filter(i=>i.ok).length;
   pill(stage==='first'?L.first:L.retry,sc);bCheck.hidden=true;
-  if(sc===N){msg.textContent='🎉 Tuyệt vời! Đúng hết '+N+'/'+N+'. Bấm Final Review để xem lại đáp án và giải thích.';bRetry.hidden=true;bFinal.hidden=false}
+  if(sc===N){msg.textContent=E?'🎉 Excellent! '+N+'/'+N+' correct. Tap “Show answers” to review the explanations.':'🎉 Tuyệt vời! Đúng hết '+N+'/'+N+'. Bấm Final Review để xem lại đáp án và giải thích.';bRetry.hidden=true;bFinal.hidden=false}
   else{const w=N-sc;
-   if(stage==='first'){msg.textContent='Bạn đúng '+sc+'/'+N+'. Có '+w+' '+L.unit+' sai (đánh dấu ✗). Đáp án chưa được hiện – hãy bấm Retry để làm lại chỉ những '+L.unit+' sai.';bRetry.hidden=false;bFinal.hidden=false}
-   else{msg.textContent='Sau Retry: đúng '+sc+'/'+N+'. Bấm Final Review để xem đáp án đúng và giải thích.';bRetry.hidden=true;bFinal.hidden=false}}
+   if(stage==='first'){msg.textContent=E?'You got '+sc+'/'+N+'. '+w+' '+L.unit+' wrong (marked ✗). Answers are still hidden – tap “Redo wrong answers” to try them again.':'Bạn đúng '+sc+'/'+N+'. Có '+w+' '+L.unit+' sai (đánh dấu ✗). Đáp án chưa được hiện – hãy bấm Retry để làm lại chỉ những '+L.unit+' sai.';bRetry.hidden=false;bFinal.hidden=false}
+   else{msg.textContent=E?'After redoing: '+sc+'/'+N+' correct. Tap “Show answers” to see the right answers and explanations.':'Sau Retry: đúng '+sc+'/'+N+'. Bấm Final Review để xem đáp án đúng và giải thích.';bRetry.hidden=true;bFinal.hidden=false}}
   opt.onCheck&&opt.onCheck(stage,sc);
   bar.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
- bRetry.onclick=()=>{retries++;const wrong=items.filter(i=>!i.ok);wrong.forEach(i=>{i.lock(false);i.retry()});setStage('retry','🔁 Lần 2 · '+L.retry+' – chỉ làm lại '+wrong.length+' '+L.unit+' sai');bCheck.textContent=L.recheck;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;msg.textContent='';const f=wrong[0];f&&f.focus&&f.focus()};
- bFinal.onclick=()=>{items.forEach(i=>{i.lock(true);i.reveal()});setStage('final','👀 Lần 3 · '+L.final+' – đáp án & giải thích');bRetry.hidden=true;bFinal.hidden=true;bCheck.hidden=true;bReset.hidden=false;msg.textContent='Đáp án đúng đã hiện màu xanh. Đọc phần giải thích để hiểu vì sao nhé!'};
+ bRetry.onclick=()=>{retries++;const wrong=items.filter(i=>!i.ok);wrong.forEach(i=>{i.lock(false);i.retry()});setStage('retry',E?'🔁 Attempt 2 · '+L.retry+' – only the '+wrong.length+' wrong '+L.unit:'🔁 Lần 2 · '+L.retry+' – chỉ làm lại '+wrong.length+' '+L.unit+' sai');bCheck.textContent=L.recheck;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;msg.textContent='';const f=wrong[0];f&&f.focus&&f.focus()};
+ bFinal.onclick=()=>{items.forEach(i=>{i.lock(true);i.reveal()});setStage('final',E?'👀 Attempt 3 · '+L.final+' – answers & explanations':'👀 Lần 3 · '+L.final+' – đáp án & giải thích');bRetry.hidden=true;bFinal.hidden=true;bCheck.hidden=true;bReset.hidden=false;msg.textContent=E?'Correct answers are shown in green. Read the explanations to see why!':'Đáp án đúng đã hiện màu xanh. Đọc phần giải thích để hiểu vì sao nhé!'};
  bReset.onclick=()=>{start();mount.parentElement.scrollIntoView({behavior:'smooth'})};
  start();
  return {start};
