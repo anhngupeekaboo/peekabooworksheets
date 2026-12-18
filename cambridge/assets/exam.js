@@ -127,6 +127,41 @@ function predictRow(q){
  Object.entries(QT).forEach(([k,v])=>{const c=h('button',{type:'button',class:'chip'},v.split(' (')[0]);
   c.onclick=()=>{if(k===q.qt){chips.querySelectorAll('.chip').forEach(x=>{if(x!==c)x.remove()});c.disabled=true;c.classList.add('right');res.innerHTML='👍 Đúng! '+(q.need?'Câu trả lời cần: <b>'+q.need+'</b>':'')}else{c.classList.add('wrong');c.disabled=true}};chips.append(c)});
  wrap.append(chips,res);return wrap}
+/* ---------- Listening Part 1: draw lines name → person ---------- */
+function linesPart(part,pg,items,mode){
+ const NS='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('class','lsvg');pg.append(svg);
+ pg.querySelectorAll('.mk').forEach(m=>m.remove());
+ const pos=Object.fromEntries((part.markers||[]).map(m=>[m.label,m]));
+ const ex=part.items.find(q=>q.example);
+ const dots={};let active=null;
+ const line=(a,b,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);l.setAttribute('class',cls);l.setAttribute('vector-effect','non-scaling-stroke');svg.append(l);return l};
+ const ctl={};
+ (part.markers||[]).forEach(m=>{if(ex&&m.label===ex.answer)return;
+  const d=h('button',{type:'button',class:'ldot','aria-label':'Người '+m.label,style:'left:'+m.x+'%;top:'+m.y+'%'});
+  d.onclick=()=>{if(!active)return PK.toast('Chạm vào một tên trước nhé!');active.pick(m.label)};dots[m.label]=d;pg.append(d)});
+ const setActive=c=>{active=c;Object.values(ctl).forEach(x=>x.btn.classList.toggle('on',x===c));pg.classList.toggle('picking',!!c)};
+ (part.names||[]).forEach(n=>{
+  const q=part.items.find(i=>i.text===n.t);
+  const btn=h('button',{type:'button',class:'lname',style:'left:'+n.x+'%;top:'+n.y+'%'},n.t);pg.append(btn);
+  if(q&&q.example){btn.disabled=true;btn.classList.add('ex');return}
+  let sel=null,ln=null,kl=null;
+  const c={btn,locked:false,
+   draw:cls=>{ln&&ln.remove();ln=sel?line(n,pos[sel],'ll '+(cls||'')):null},
+   pick:L=>{Object.values(ctl).forEach(o=>{if(o!==c&&o.sel()===L&&!o.locked)o.clear()});sel=L;c.draw();setActive(null)},
+   clear:()=>{sel=null;c.draw()},sel:()=>sel};
+  ctl[n.t]=c;
+  btn.onclick=()=>{if(c.locked)return;setActive(c)};
+  if(!q){btn.classList.add('xtra');return}
+  const it={ok:false,locked:false,el:btn,
+   answered:()=>sel!=null,correct:()=>sel===q.answer,focus:()=>{btn.scrollIntoView({block:'center'});setActive(c)},
+   mark:ok=>{btn.classList.toggle('ok',ok);btn.classList.toggle('bad',!ok);c.draw(ok?'ok':'bad')},
+   lock:b=>{it.locked=c.locked=b;if(b&&active===c)setActive(null)},
+   retry:()=>{btn.classList.remove('bad');c.clear()},
+   reveal:()=>{kl&&kl.remove();if(!it.ok)kl=line(n,pos[q.answer],'ll key')},
+   reset:()=>{it.ok=false;it.locked=c.locked=false;btn.classList.remove('ok','bad');kl&&kl.remove();kl=null;c.clear()}};
+  items.push(it)});
+}
 /* ---------------- part renderer ---------------- */
 // returns {items, el, manual}
 EX.renderPart=async(V,part,mount,mode)=>{
@@ -145,9 +180,11 @@ EX.renderPart=async(V,part,mount,mode)=>{
   pages.append(pg)}
  if(!(part.images||[]).length){pages.remove();sheet.style.gridTemplateColumns='1fr'}
  const items=[];let manual=null;
+ if(part.names&&pages.firstChild){linesPart(part,pages.firstChild,items,mode);sheet.style.gridTemplateColumns='1fr';pages.classList.add('lines');panel.remove();
+  rub.append(h('div',{class:'wc lhint'},'👉 Chạm vào một tên, rồi chạm vào chấm tròn trên người đúng để nối. Muốn đổi thì chạm lại tên đó.'))}
  const head=(q,label)=>{const box=h('div',{class:'qa'+(q.example?' ex0':'')});const row=h('div',{class:'row'},h('span',{class:'qn',style:q.example?'background:#bbb':''},q.example?'0':String(q.no)));
   if(label){const l=h('span',{class:'lab'});l.innerHTML=label;row.append(l)}box.append(row);panel.append(box);return box};
- for(const q of part.items||[]){
+ for(const q of (part.names?[]:part.items||[])){
   if(part.type==='choice'){
    const box=head(q,q.text);
    if(q.example){box.append(h('div',{},'Ví dụ: ',h('b',{},q.answer)));continue}
