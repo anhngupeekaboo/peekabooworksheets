@@ -5,7 +5,7 @@ const [H,O]=process.argv.slice(2);
 for(const n of ['exam','key','vocab','dictation']){
  await p.goto('file://'+require('path').resolve(H)+'/'+n+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
  await p.emulateMedia({media:'print'});
- const over=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map((x,i)=>x.scrollHeight>x.clientHeight+2?('page '+(i+1)+' overflow '+(x.scrollHeight-x.clientHeight)):null).filter(Boolean));if(over.length)console.log(n,over.join('; '));
+ const over=await p.evaluate(()=>[...document.querySelectorAll('.pg,.pg .body')].map((x,i)=>x.scrollHeight>x.clientHeight+2?('page '+(i+1)+' overflow '+(x.scrollHeight-x.clientHeight)):null).filter(Boolean));if(over.length)console.log(n,over.join('; '));
  await p.pdf({path:O+'/'+n+'.pdf',format:'A4',printBackground:true,displayHeaderFooter:true,
   margin:{top:'16mm',bottom:'14mm',left:'11mm',right:'11mm'},
   headerTemplate:'<div style="width:100%;font:700 8px Arial;color:#b07a00;text-align:center;letter-spacing:1px">ANHNGUPEEKABOO.COM – 0888545159</div>',
