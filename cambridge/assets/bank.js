@@ -278,7 +278,7 @@ async function partCard(p,mode,mount){
  const card=h('section',{class:'card part',id:'part-'+p.code});mount.append(card);
  const tm=timer(p.time);
  const head=h('div',{class:'phead'},h('h2',{},h('span',{class:'tag'+(p.paper==='Listening'?' lis':'')},p.paper+' · '+p.name),h('span',{class:'pscore'})),tm.el);
- card.append(head,rub(p.rubric));
+ card.append(head,rub(p.rubric));head.prepend(h('img',{src:OPT.assets+'mascot/'+(p.paper==='Listening'?'headphones':({R1:'glasses',R2:'happy',R3:'glasses',R4:'magnifier',R5:'hat',R6:'laugh',R7:'shy'}[p.code]||'happy'))+'.png',class:'pm',alt:''}));
  let au=null;
  if(p.audio){au=h('audio',{controls:true,preload:'none'});au.src=await url(p.audio);card.append(h('div',{class:'aud'},h('span',{},'🎧'),au))}
  const body=h('div',{class:'pbody t-'+p.type});card.append(body);
@@ -299,7 +299,7 @@ async function downloads(){
  return d}
 async function home(app){
  app.append(h('section',{class:'card hero'},
-  h('h2',{},'🐰 '+T.title),
+  h('h2',{},h('img',{src:OPT.assets+'mascot/happy.png',class:'mh',alt:''}),T.title),
   h('p',{class:'sub'},T.subtitle||''),
   h('div',{class:'modes'},
    h('a',{class:'mode',href:'#/present'},h('i',{},'🎬'),h('b',{},'Trình chiếu'),h('small',{},'Giáo viên chiếu từng part, mở audio, đồng hồ đếm ngược. Không cần làm vẫn qua part tiếp được.')),
@@ -381,7 +381,7 @@ function lockView(app,done){
  const b=h('button',{class:'btn',type:'button'},'🔓 Mở đề');
  const go=async()=>{err.textContent='Đang mở…';try{await V.unlock(inp.value);done()}catch(e){err.textContent='Sai mật khẩu, thử lại nhé!'}};
  b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
- app.append(h('section',{class:'card lock'},h('div',{class:'shield'},'🐰🔒'),h('h2',{style:'justify-content:center'},OPT.title||'Ngân hàng đề Peekaboo'),h('p',{},'Nhập mật khẩu lớp học để mở đề.'),inp,b,err));inp.focus()}
+ app.append(h('section',{class:'card lock'},h('img',{src:OPT.assets+'mascot/glasses.png',class:'lockm',alt:''}),h('h2',{style:'justify-content:center'},OPT.title||'Ngân hàng đề Peekaboo'),h('p',{},'Nhập mật khẩu lớp học để mở đề.'),inp,b,err));inp.focus()}
 async function route(){
  const app=$('#app');B.cleanup&&B.cleanup();B.cleanup=null;app.innerHTML='';
  const r=(location.hash.replace(/^#\/?/,'')||'').split('/')[0];
@@ -391,7 +391,7 @@ async function route(){
   else await home(app)}
  catch(e){console.error(e);app.append(h('section',{class:'card'},'Không tải được đề: '+e.message))}}
 B.app=async(opt)=>{
- OPT=opt;BASE=opt.test+'/';V=new EX.Vault(opt.vault);
+ OPT=opt;OPT.assets=opt.assets||'../../../assets/';BASE=opt.test+'/';V=new EX.Vault(opt.vault);
  const app=$('#app');
  const start=async()=>{T=await V.json(BASE+'test.json');document.title=T.title+' · PEEKABOO';const t=$('#ttl');if(t)t.textContent=T.title;window.addEventListener('hashchange',route);route()};
  try{if(await V.init())start();else{app.innerHTML='';lockView(app,start)}}
