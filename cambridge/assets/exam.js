@@ -95,6 +95,38 @@ function swatchItem(box,colours,answer){
   reset:()=>{sel=null;btns.forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false');x.style.outline=''})}};
  return it}
 
+
+/* ---------- bottom-sheet choice (A–H with full text) ---------- */
+const QT={yesno:'Yes/No',who:'Who (người)',what:'What (vật / việc)',where:'Where (nơi chốn)',when:'When / What time (thời gian)',which:'Which (cái nào)',why:'Why (lý do)',how:'How… (cách / bao lâu / bao nhiêu)',or:'Chọn A hay B (or)',offer:'Mời / Đề nghị / Rủ',statement:'Câu kể / cảm thán'};
+let SH=null;
+function openSheet(title,choices,cur,onPick){
+ if(!SH){SH=h('div',{class:'bsheet',hidden:true});SH.onclick=e=>{if(e.target===SH)SH.hidden=true};document.body.append(SH)}
+ SH.innerHTML='';const pane=h('div',{class:'bpane'});
+ pane.append(h('div',{class:'bhead'},h('b',{},title),h('button',{type:'button',class:'bx','aria-label':'Đóng',onclick:()=>SH.hidden=true},'✕')));
+ choices.forEach(([L,t])=>pane.append(h('button',{type:'button',class:'bopt'+(L===cur?' on':''),onclick:()=>{SH.hidden=true;onPick(L)}},h('b',{},L),h('span',{},t))));
+ SH.append(pane);SH.hidden=false;pane.querySelector('.bopt')&&pane.querySelector('.bopt').focus()}
+function sheetItem(box,choices,answer,opt={}){
+ const txt=Object.fromEntries(choices);let sel=null;
+ const btn=h('button',{type:'button',class:'gapbtn'},h('span',{class:'qn'},String(opt.no||'')),h('span',{class:'gv'},'Chọn A–H ▾'));
+ const row=h('div',{class:'row'},btn,opt.after?h('span',{class:'tx'},opt.after):null);
+ const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<span class="k">Đáp án: '+answer+'</span> – '+(opt.keyText||'')+(opt.ex?'<br>'+opt.ex:'');
+ box.append(row,fb);
+ const show=()=>{btn.querySelector('.gv').innerHTML=sel?'<b>'+sel+'</b> '+txt[sel]:'Chọn A–H ▾';btn.classList.toggle('set',!!sel)};
+ btn.onclick=()=>{if(btn.disabled)return;openSheet('Câu '+opt.no+': chọn câu trả lời',choices,sel,L=>{sel=L;show()})};
+ const it={ok:false,locked:false,el:box,
+  answered:()=>sel!=null,correct:()=>sel===answer,focus:()=>btn.focus(),
+  mark:ok=>{box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok)},
+  lock:b=>{it.locked=b;btn.disabled=b},
+  retry:()=>{box.classList.remove('bad');sel=null;show()},
+  reveal:()=>{btn.classList.toggle('right',sel===answer);btn.classList.toggle('wrong',sel!==answer);fb.hidden=false},
+  reset:()=>{it.ok=false;sel=null;show();box.classList.remove('ok','bad');btn.disabled=false;btn.classList.remove('right','wrong');fb.hidden=true}};
+ return it}
+function predictRow(q){
+ const wrap=h('div',{class:'pred'},h('span',{class:'wc'},'💡 Gợi ý: câu ngay trước chỗ trống là dạng câu hỏi gì? Chọn đúng dạng để biết đáp án cần gì.'));
+ const chips=h('div',{class:'chips'});const res=h('div',{class:'wc pres'});
+ Object.entries(QT).forEach(([k,v])=>{const c=h('button',{type:'button',class:'chip'},v.split(' (')[0]);
+  c.onclick=()=>{if(k===q.qt){chips.querySelectorAll('.chip').forEach(x=>{if(x!==c)x.remove()});c.disabled=true;c.classList.add('right');res.innerHTML='👍 Đúng! '+(q.need?'Câu trả lời cần: <b>'+q.need+'</b>':'')}else{c.classList.add('wrong');c.disabled=true}};chips.append(c)});
+ wrap.append(chips,res);return wrap}
 /* ---------------- part renderer ---------------- */
 // returns {items, el, manual}
 EX.renderPart=async(V,part,mount,mode)=>{
@@ -137,7 +169,7 @@ EX.renderPart=async(V,part,mount,mode)=>{
    else{actBox.append(h('div',{class:'row'},h('span',{class:'wc'},'Viết chữ gì? '),h('span',{class:'slot'})));
     const inp=PK.mkGap(8);actBox.querySelector('.slot').replaceWith(inp);const g=PK.gapItem(inp,{a:q.write,ex:' '},{});g.fbEl=null;sub.push(g)}
    items.push(combo(box,sub,q.keyText,q.ex))}
-  else if(part.type==='dialogue'){ /* q:{s,t}|{s,ex}|{s,no,answer,after,vi} */
+  else if(part.type==='dialogue'){ /* q:{s,t}|{s,ex}|{s,no,answer,after,vi,qt,need,why} */
    if(!panel.dataset.opts){panel.dataset.opts=1;sheet.style.gridTemplateColumns='1fr';
     const ol=h('div',{class:'dopts'});(part.options||[]).forEach(([L,t])=>ol.append(h('div',{class:'dopt'+(L===part.example?' used':'')},h('b',{},L),' ',t)));
     sheet.before(ol)}
@@ -145,10 +177,19 @@ EX.renderPart=async(V,part,mount,mode)=>{
    const line=h('div',{class:'dl'},h('span',{class:'sp'},q.s+':'));panel.append(line);
    if(q.t!=null){line.append(h('span',{class:'tx'},q.t));continue}
    if(q.ex){line.classList.add('ex0');line.append(h('span',{class:'tx'},h('b',{class:'dex'},q.ex),' '+(opt[q.ex]||''),h('small',{class:'wc'},' (ví dụ)')));continue}
-   const box=h('div',{class:'qa'},h('div',{class:'row'},h('span',{class:'qn'},String(q.no)),q.after?h('span',{class:'tx'},'… '+q.after):null));
-   line.append(box);
-   const labels=(part.options||[]).map(o=>o[0]).filter(L=>L!==part.example);
-   items.push(choiceItem(box,labels,q.answer,{ex:q.vi?'🇻🇳 '+q.vi:'',keyText:opt[q.answer]}))}
+   const box=h('div',{class:'qa'});line.append(box);
+   const hint=h('div',{hidden:true});box.append(hint);
+   const choices=(part.options||[]).filter(o=>o[0]!==part.example);
+   let fbx='';
+   if(q.qt)fbx+='🔎 <b>Dạng câu hỏi:</b> '+QT[q.qt]+(q.need?' → '+q.need:'')+'<br>';
+   if(q.why)fbx+='✅ '+q.why+'<br>';
+   if(q.vi)fbx+='🇻🇳 '+q.vi;
+   const si=sheetItem(box,choices,q.answer,{no:q.no,after:q.after,ex:fbx,keyText:opt[q.answer]});
+   if(q.qt){const r0=si.retry,z0=si.reset,rv=si.reveal;
+    si.retry=()=>{r0();hint.innerHTML='';hint.append(predictRow(q));hint.hidden=false};
+    si.reset=()=>{z0();hint.hidden=true;hint.innerHTML=''};
+    si.reveal=()=>{rv();hint.hidden=true}}
+   items.push(si)}
   else if(part.type==='write'){
    const box=h('div',{class:'qa wr'});panel.append(box);
    const ta=h('textarea',{placeholder:'Viết bài ở đây…'});const wc=h('div',{class:'wc'},'0 từ');
