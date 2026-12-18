@@ -163,8 +163,10 @@ def exam():
     ops = ''.join(f'<div><b>{L}</b>{e(t)}{" <i>(Example)</i>" if L == p["example"]["answer"] else ""}</div>' for L, t in p['options'])
     dl = (f'<div class="row"><span class="n e">0</span><b>{p["A"]}:</b><span>{e(p["example"]["q"])}</span></div>'
           f'<div class="row"><span></span><b>{p["B"]}:</b><span><span class="ex">{p["example"]["answer"]}</span></span></div>')
-    dl += ''.join(f'<div class="row" style="margin-top:6px"><span class="n">{q["no"]}</span><b>{p["A"]}:</b><span>{e(q["q"])}</span></div>'
-                  f'<div class="row"><span></span><b>{p["B"]}:</b><span>{dots()}</span></div>' for q in p['items'])
+    dl += ''.join(f'<div class="row" style="margin-top:6px"><span class="n">{q["no"]}</span><b>{q.get("qby", p["A"])}:</b><span>{e(q["q"])}</span></div>'
+                  f'<div class="row"><span></span><b>{q.get("aby", p["B"])}:</b><span>{dots()}</span></div>'
+                  + (f'<div class="row"><span></span><b>{q.get("qby", p["A"])}:</b><span>{e(q["after"])}</span></div>' if q.get("after") else '')
+                  for q in p['items'])
     b.append(page(p, f'<div class="g2"><img class="frame" src="{IMG}{p["img"]}"><div class="opts">{ops}</div></div><div class="dlg" style="font-size:13.5pt;padding:0 20px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{dl}</div>'))
     # R3
     p = P['R3']
