@@ -48,10 +48,10 @@ img{max-width:100%;display:block}
 .ppl{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
 .ppl div{display:flex;align-items:center;gap:12px;background:var(--y4);border-radius:12px;padding:6px 10px}
 .ppl img{width:150px;height:96px;object-fit:cover;border-radius:8px}.ppl b{flex:1;font-size:16pt;font-family:'Baloo 2'}.ppl .box{width:36px;height:36px;font-size:18pt;line-height:32px}
-.l4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:8px 16px;flex:1;min-height:0}
-.l4>div{display:flex;flex-direction:column;min-height:0;background:var(--y4);border-radius:12px;padding:5px 8px}
+.l4{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;flex:1;min-height:0;align-content:space-evenly}
+.l4>div{display:flex;flex-direction:column;background:var(--y4);border-radius:12px;padding:8px 10px}
 .l4 .q{font-weight:800;font-size:10.5pt;min-height:2.7em}
-.l4 .im{flex:1;min-height:0;display:flex;justify-content:center}.l4 .im img{max-height:100%;width:auto;border-radius:6px}
+.l4 .im img{width:100%;height:auto;border-radius:6px}
 .l4 .abc{display:flex;justify-content:space-around;font:800 12pt "Baloo 2";margin-top:3px}
 .wb{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:center;background:var(--y3);border:2px solid var(--y2);border-radius:14px;padding:6px 10px;font-weight:800;color:var(--ink)}
 .wb .u{text-decoration:line-through;opacity:.5}
