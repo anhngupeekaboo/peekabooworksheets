@@ -238,6 +238,49 @@ R.dialogue=async(p,c)=>{
  dc=dragChips(c,chips,slots);
  return items};
 
+/* Movers R2: each answer has its own three options A/B/C */
+R.abc=async(p,c)=>{
+ const items=[];
+ const g=h('div',{class:'two'});c.append(g);
+ g.append(h('div',{class:'pic'},await img(p.img)));
+ const conv=h('div',{class:'conv'});g.append(conv);
+ const say=(who,txt,cls)=>h('div',{class:'bsay '+cls},h('span',{class:'av'},who[0]),h('div',{},h('small',{},who),h('div',{class:'bub'},txt)));
+ const side=w=>w===p.A?'a':'b';
+ const ex=p.example,exb=h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('b',{},'Example')));conv.append(exb);
+ exb.append(say(ex.qby||p.A,ex.q,side(ex.qby||p.A)));
+ const exo=h('div',{class:'ch col'});ex.opts.forEach((o,i)=>exo.append(h('button',{type:'button',disabled:true,'aria-pressed':String('ABC'[i]===ex.answer),html:'<b>'+'ABC'[i]+'</b> '+esc(o)})));
+ exb.append(say(ex.aby||p.B,'',side(ex.aby||p.B)),exo);
+ p.items.forEach(q=>{
+  const box=h('div',{class:'qa'});conv.append(box);
+  const head=h('div',{class:'row'},qn(q.no));box.append(head);
+  const qb=q.qby||p.A,ab=q.aby||p.B;
+  box.append(say(qb,q.q,side(qb)),say(ab,h('span',{class:'wc'},'Choose A, B or C:'),side(ab)));
+  const pk=picker(box,q.opts.map((o,i)=>'<b>'+'ABC'[i]+'</b> '+esc(o)),{cls:'col',values:['A','B','C']});
+  const it=wrap(box,{answered:pk.answered,correct:()=>pk.get()===q.answer,lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.answer),hideKey:pk.hideKey,focus:pk.focus},q.answer+' – '+esc(q.opts['ABC'.indexOf(q.answer)]),q.ex);
+  it.no=q.no;it.ckHost=head;items.push(it)});
+ return items};
+/* Movers R6: look at the picture – complete sentences, answer questions, write your own sentences */
+R.lookwrite=async(p,c)=>{
+ const items=[];
+ c.append(h('div',{class:'pic mid'},await img(p.img)));
+ c.append(h('h4',{},'Examples'));
+ p.examples.forEach(e=>c.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'fl'},(e.q?e.q+' ':e.before+' '),h('b',{class:'exa'},e.answer),e.after?' '+e.after:'')))));
+ const heads={complete:'Complete the sentences.',question:'Answer the questions.',free:'Now write two sentences about the picture.'};let last='';
+ const frees=[];
+ p.items.forEach(q=>{
+  const k=q.kind||'complete';if(k!==last){c.append(h('h4',{},heads[k]));last=k}
+  const row=h('div',{class:'row'},qn(q.no));const box=h('div',{class:'qa'},row);c.append(box);
+  if(k==='free'){
+   const ta=h('input',{type:'text',class:'gap lw',placeholder:'Write a sentence about the picture…',autocomplete:'off',spellcheck:'false'});row.append(ta);
+   const md=h('div',{class:'model',hidden:true});md.innerHTML='✨ Examples: '+q.models.map(esc).join(' · ')+(q.ex?'<div class="why">'+q.ex+'</div>':'');box.append(md);frees.push([ta,md]);return}
+  const s=h('span',{class:'fl'},(k==='question'?q.q:q.before)+' ');row.append(s);
+  if(k==='question'){s.append(h('br'))}
+  const x=field(s,q.answer,Math.max(10,q.answer[0].length*0.7+3));if(q.after)s.append(' '+q.after);
+  const it=wrap(box,x,q.answer.join(' / '),q.ex);it.no=q.no;it.ckHost=row;items.push(it)});
+ if(frees.length){c.revealHook=()=>frees.forEach(([,m])=>m.hidden=false);c.resetHook=()=>frees.forEach(([t,m])=>{t.value='';m.hidden=true});
+  const bt=h('button',{type:'button',class:'btn ghost'},'✨ Show example sentences');bt.onclick=()=>frees.forEach(([,m])=>m.hidden=!m.hidden);c.append(bt)}
+ return items};
+
 /* passage with {{n}} gaps: inline inputs or inline option pickers */
 function passage(c,text,p,items,mode){
  const host=h('div',{class:'psg'+(p.diary?' diary':'')});c.append(host);
