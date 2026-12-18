@@ -8,7 +8,7 @@ SRC_DIR holds index.json, one JSON per test and the media files they name
 plaintext never has to be committed. The password is read from the
 PEEKABOO_VAULT_PW environment variable when --password is not given.
 """
-import argparse, base64, hashlib, json, os, shutil, sys
+import argparse, base64, hashlib, hmac, json, os, shutil, sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -34,21 +34,41 @@ def main():
     if not pw:
         sys.exit('password required (--password or PEEKABOO_VAULT_PW)')
     vdir = out / 'v'
-    if vdir.exists():
-        shutil.rmtree(vdir)
-    vdir.mkdir(parents=True)
-    salt = os.urandom(16)
-    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(pw.strip().encode())
+    vdir.mkdir(parents=True, exist_ok=True)
+    # Reuse the existing salt when the password matches, so unchanged files keep
+    # byte-identical ciphertext and the git history does not grow on every build.
+    salt = key = None
+    old = out / 'vault.json'
+    if old.exists():
+        try:
+            m = json.loads(old.read_text()); s0 = base64.b64decode(m['salt'])
+            k0 = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=s0, iterations=ITER).derive(pw.strip().encode())
+            c = base64.b64decode(m['check'])
+            if AESGCM(k0).decrypt(c[:12], c[12:], None) == b'peekaboo-ok':
+                salt, key = s0, k0
+        except Exception:
+            pass
+    if salt is None:
+        salt = os.urandom(16)
+        key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(pw.strip().encode())
     g = AESGCM(key)
-    enc = lambda data: (lambda iv: iv + g.encrypt(iv, data, None))(os.urandom(12))
+    # deterministic nonce = HMAC(key, name + content): unique per distinct plaintext
+    nonce = lambda tag, data: hmac.new(key, tag.encode() + b'\0' + data, hashlib.sha256).digest()[:12]
+    enc = lambda tag, data: (lambda iv: iv + g.encrypt(iv, data, None))(nonce(tag, data))
     mapping = {}
     for p in files:
         name = p.relative_to(src).as_posix()
         fid = hashlib.sha256((a.vault_id + '/' + name).encode() + salt).hexdigest()[:20]
-        (vdir / (fid + '.bin')).write_bytes(enc(p.read_bytes()))
+        f = vdir / (fid + '.bin'); data = enc(name, p.read_bytes())
+        if not f.exists() or f.read_bytes() != data:
+            f.write_bytes(data)
         mapping[name] = fid
+    keep = {v + '.bin' for v in mapping.values()}
+    for f in vdir.iterdir():
+        if f.name not in keep:
+            f.unlink()
     meta = {'id': a.vault_id, 'iter': ITER, 'salt': base64.b64encode(salt).decode(),
-            'check': base64.b64encode(enc(b'peekaboo-ok')).decode(), 'files': mapping}
+            'check': base64.b64encode(enc('check', b'peekaboo-ok')).decode(), 'files': mapping}
     (out / 'vault.json').write_text(json.dumps(meta))
     print(f'encrypted {len(files)} files -> {vdir}')
 
