@@ -130,3 +130,34 @@ IE.bookMCQ=(box,fm,T)=>{let items=[];
  T.qs.forEach((d,k)=>{items=items.concat(PK.mcq(box,[{q:d[0],opts:d[1],a:d[2],ex:d[3]}],T.start+k))});
  PK.flow(fm,items)};
 })();
+/* ===== Choose TWO letters (one block, scored as 2 items: each correct letter = 1 point) ===== */
+(function(){
+const PK=window.PK,h=PK.h,IE=window.IE;
+IE.pickTwo=(box,d,label)=>{
+ const mark=h('span',{class:'mark'});const fb=h('div',{class:'fb',hidden:true});
+ const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABCDE'[j]),h('span',{},o)));
+ const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn',style:'min-width:auto;padding:0 8px'},label),h('div',{html:d.q+' <b style="color:#c0392b">(chọn 2 đáp án)</b>'}),mark),h('div',{class:'opts'},btns),fb);
+ box.append(q);
+ let sel=[];const keep=new Set();
+ const paint=()=>btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(sel.includes(i))));
+ btns.forEach((b,j)=>b.addEventListener('click',()=>{if(items[0].locked&&items[1].locked)return;if(keep.has(j))return;
+  if(sel.includes(j))sel=sel.filter(x=>x!==j);else{sel.push(j);while(sel.length>2){const k=sel.findIndex(x=>!keep.has(x));sel.splice(k,1)}}paint()}));
+ const st=[null,null];
+ const upd=()=>{if(st[0]===null||st[1]===null)return;const n=(st[0]?1:0)+(st[1]?1:0);q.classList.toggle('ok',n===2);q.classList.toggle('bad',n<2);mark.className='mark '+(n===2?'ok':'bad');mark.textContent=n===2?'✓ Đúng 2/2':'✗ Đúng '+n+'/2'};
+ const items=[0,1].map(k=>{const it={ok:false,locked:false,
+  answered:()=>sel.length===2,correct:()=>sel.includes(d.a[k]),focus:()=>btns[0].focus(),
+  mark:(ok)=>{st[k]=ok;upd()},
+  lock:(b)=>{it.locked=b;if(b&&it.ok)keep.add(d.a[k]);const all=items.every(x=>x.locked);btns.forEach(x=>x.disabled=all);q.classList.toggle('lock',all&&items.every(x=>x.ok))},
+  retry:()=>{sel=sel.filter(x=>keep.has(x));st[k]=null;q.classList.remove('bad');mark.textContent='';paint()},
+  reveal:()=>{q.classList.add('final');btns.forEach((x,j)=>{x.classList.toggle('right',d.a.includes(j));x.classList.toggle('wrong',sel.includes(j)&&!d.a.includes(j))});fb.hidden=false;fb.innerHTML='<span class="k">Đáp án: '+d.a.map(i=>'ABCDE'[i]+'. '+d.opts[i]).join(' &nbsp;·&nbsp; ')+' (thứ tự nào cũng đúng)</span><br>'+d.ex},
+  reset:()=>{sel=[];keep.clear();st[0]=st[1]=null;it.ok=false;it.locked=false;q.className='q';mark.textContent='';fb.hidden=true;btns.forEach(x=>{x.disabled=false;x.classList.remove('right','wrong')});paint()}};return it});
+ return items;
+};
+IE.bookMCQ=(box,fm,T)=>{let items=[];let n=T.start;
+ T.qs.forEach(d=>{
+  if(d.h)box.append(h('h3',{class:'grp',html:d.h}));
+  if(d.two){items=items.concat(IE.pickTwo(box,{q:d.q,opts:d.opts,a:d.a,ex:d.ex},n+'–'+(n+1)));n+=2}
+  else if(Array.isArray(d)){items=items.concat(PK.mcq(box,[{q:d[0],opts:d[1],a:d[2],ex:d[3]}],n));n+=1}
+ });
+ PK.flow(fm,items)};
+})();
