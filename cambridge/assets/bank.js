@@ -298,14 +298,19 @@ async function downloads(){
  L.forEach(([k,t])=>{if(!T.files[k])return;const b=h('button',{type:'button',class:'dlb'},t);
   b.onclick=async()=>{b.disabled=true;try{const u=await url(T.files[k]);const a=h('a',{href:u,download:T.slug+'-'+k+'.pdf'});document.body.append(a);a.click();a.remove()}catch(e){PK.toast('Không tải được file')}b.disabled=false};d.append(b)});
  return d}
+const PAPERS=[['L','🎧 Listening','music'],['R','📖 Reading & Writing','glasses']];
+const PNAME={L:'🎧 Listening',R:'📖 Reading & Writing'};
+let PAPER='L';const parts=()=>T.parts.filter(p=>p.code[0]===PAPER);
+function paperSwitch(mode){const d=h('div',{class:'psw'});PAPERS.forEach(([P,n])=>d.append(h('a',{href:'#/'+mode+'/'+P,class:P===PAPER?'on':''},n)));return d}
 async function home(app){
  app.append(h('section',{class:'card hero'},
   h('h2',{},h('img',{src:OPT.assets+'mascot/stars.png',class:'mh',alt:''}),T.title),
   h('p',{class:'sub'},T.subtitle||''),
-  h('div',{class:'modes'},
-   h('a',{class:'mode',href:'#/present'},h('img',{src:OPT.assets+'mascot/cool.png',class:'mi',alt:''}),h('b',{},'Trình chiếu'),h('small',{},'Giáo viên chiếu từng part, mở audio, đồng hồ đếm ngược. Không cần làm vẫn qua part tiếp được.')),
-   h('a',{class:'mode',href:'#/k1'},h('img',{src:OPT.assets+'mascot/idea.png',class:'mi',alt:''}),h('b',{},'Kiểu 1 · Từng câu'),h('small',{},'Làm câu nào bấm Kiểm tra câu đó, xem giải thích ngay.')),
-   h('a',{class:'mode',href:'#/k2'},h('img',{src:OPT.assets+'mascot/fighting.png',class:'mi',alt:''}),h('b',{},'Kiểu 2 · Cả bài'),h('small',{},'Làm hết → Nộp bài → làm lại câu sai → Nộp lại → xem giải thích chi tiết.'))),
+  ...PAPERS.map(([P,name,mas,note])=>h('div',{class:'paper '+P},h('h3',{},h('img',{src:OPT.assets+'mascot/'+mas+'.png',class:'mh',alt:''}),name,h('small',{},' · '+T.parts.filter(p=>p.code[0]===P).length+' part')),
+   h('div',{class:'modes'},
+   h('a',{class:'mode',href:'#/present/'+P},h('img',{src:OPT.assets+'mascot/cool.png',class:'mi',alt:''}),h('b',{},'Trình chiếu'),h('small',{},'Giáo viên chiếu từng part'+(P==='L'?', mở audio':'')+', đồng hồ đếm ngược. Không cần làm vẫn qua part tiếp được.')),
+   h('a',{class:'mode',href:'#/k1/'+P},h('img',{src:OPT.assets+'mascot/idea.png',class:'mi',alt:''}),h('b',{},'Kiểu 1 · Từng câu'),h('small',{},(P==='L'?'Mỗi câu có audio riêng. ':'')+'Làm câu nào bấm Kiểm tra câu đó, xem giải thích ngay.')),
+   h('a',{class:'mode',href:'#/k2/'+P},h('img',{src:OPT.assets+'mascot/fighting.png',class:'mi',alt:''}),h('b',{},'Kiểu 2 · Cả bài'),h('small',{},'Làm hết → Nộp bài → làm lại câu sai → Nộp lại → xem giải thích chi tiết.'))))),
   h('h3',{},'⬇️ Tải tài liệu'),await downloads(),
   h('p',{class:'wc'},'Gồm '+T.parts.length+' phần: '+T.parts.map(p=>p.code).join(' · ')+'.')));
 }
@@ -313,17 +318,24 @@ function partNav(ctxs,onGo){
  const n=h('nav',{class:'pnav'});
  ctxs.forEach((c,i)=>{const a=h('button',{type:'button',class:'pn'+(c.p.paper==='Listening'?' lis':'')},c.p.code);a.onclick=()=>onGo(i);n.append(a)});
  return n}
+const CP=new Audio();let CB=null;
+const stopClip=()=>{CP.pause();if(CB){CB.classList.remove('on');CB.textContent=CB.dataset.t}CB=null};CP.addEventListener('ended',stopClip);
+function clipBtn(src,t,cls){const b=h('button',{type:'button',class:'clip '+(cls||'')},t);b.dataset.t=t;
+ b.onclick=async()=>{if(CB===b){stopClip();return}stopClip();CP.src=await url(src);CP.play().catch(()=>PK.toast('Không phát được audio'));CB=b;b.classList.add('on');b.textContent='⏸ Dừng'};return b}
 async function practice(app,mode){
- app.append(h('div',{class:'mbar'},crumb(),h('span',{class:'mname'},MODES[mode]),await downloads()));
+ app.append(h('div',{class:'mbar'},crumb(),h('span',{class:'mname'},MODES[mode]),paperSwitch(mode),await downloads()));
  const nav=h('div',{});app.append(nav);
  const mount=h('div',{});app.append(mount);
- const ctxs=[];for(const p of T.parts)ctxs.push(await partCard(p,mode,mount));
+ const ctxs=[];for(const p of parts())ctxs.push(await partCard(p,mode,mount));
  nav.append(partNav(ctxs,i=>ctxs[i].card.scrollIntoView({behavior:'smooth',block:'start'})));
  const all=[];ctxs.forEach(c=>c.items.forEach(it=>{it.ctx=c;all.push(it)}));
  const partScore=c=>{if(!c.items.length)return;c.card.querySelector('.pscore').innerHTML='<b>'+c.items.filter(i=>i.ok).length+'/'+c.items.length+'</b>'};
  if(mode==='k1'){
   ctxs.forEach(c=>{
-   c.items.forEach(it=>{const b=h('button',{type:'button',class:'ck'},'Kiểm tra');it.ck=b;(it.ckHost||it.el).append(b);
+   if(c.p.clips){const ex=c.p.clips['0'];if(ex)c.body.before(clipBtn(ex,'🎧 Nghe ví dụ','big'));}
+   c.items.forEach(it=>{const b=h('button',{type:'button',class:'ck'},'Kiểm tra');it.ck=b;
+    if(c.p.clips&&c.p.clips[it.no])it.el.prepend(clipBtn(c.p.clips[it.no],'🎧 Nghe câu '+it.no,'top'));
+    (it.ckHost||it.el).append(b);
     b.onclick=()=>{if(!it.answered()){PK.toast('Bạn chưa trả lời câu này nhé!');return}
      it.ok=it.correct();it.mark(it.ok);it.lock(true);it.reveal();b.hidden=true;partScore(c);
      if(c.items.every(i=>i.locked))c.showScript()}});
@@ -333,11 +345,11 @@ async function practice(app,mode){
    if(c.scr){const sb=h('button',{type:'button',class:'btn ghost sm'},'📜 Xem script');sb.onclick=()=>{if(!c.items.every(i=>i.locked)&&!confirm('Xem script trước khi làm xong part này?'))return;c.scr.hidden=!c.scr.hidden};c.tools.append(sb)}
   })}
  else{
-  const end=h('section',{class:'card endc'},h('h2',{},'🏁 Nộp bài'),h('p',{class:'wc'},'Part 7 (viết) không chấm tự động – bấm “Xem bài mẫu” để so sánh.'));app.append(end);
+  const end=h('section',{class:'card endc'},h('h2',{},'🏁 Nộp bài '+PNAME[PAPER]),PAPER==='R'?h('p',{class:'wc'},'Part 7 (viết) không chấm tự động – bấm “Xem bài mẫu” để so sánh.'):null);app.append(end);
   const sum=h('div',{class:'sumtbl'});end.append(sum);
   const fm=h('div',{});end.append(fm);
   const prog=h('div',{class:'prog'});document.body.append(prog);
-  const upd=()=>{const d=all.filter(i=>i.answered()).length;prog.innerHTML='Đã làm <b>'+d+'/'+all.length+'</b> <a href="#/k2" class="go">Nộp bài ↓</a>';prog.querySelector('a').onclick=e=>{e.preventDefault();end.scrollIntoView({behavior:'smooth'})}};
+  const upd=()=>{const d=all.filter(i=>i.answered()).length;prog.innerHTML='Đã làm <b>'+d+'/'+all.length+'</b> <a href="#" class="go">Nộp bài ↓</a>';prog.querySelector('a').onclick=e=>{e.preventDefault();end.scrollIntoView({behavior:'smooth'})}};
   app.addEventListener('click',()=>setTimeout(upd,0));app.addEventListener('input',upd);upd();
   B.cleanup=()=>prog.remove();
   PK.flow(fm,all,{allowBlank:true,unit:'câu',first:'Làm bài',retry:'Làm lại câu sai',final:'Xem đáp án',
@@ -353,14 +365,14 @@ async function present(app){
  document.body.classList.add('pres');
  const top=h('div',{class:'ptop'});app.append(top);
  const stage=h('div',{class:'pstage'});app.append(stage);
- const ctxs=[];for(const p of T.parts){const c=await partCard(p,'present',stage);c.card.hidden=true;ctxs.push(c)}
+ const ctxs=[];for(const p of parts()){const c=await partCard(p,'present',stage);c.card.hidden=true;ctxs.push(c)}
  let cur=0;
  const lbl=h('b',{class:'plbl'});
  const prev=h('button',{type:'button',class:'btn ghost'},'◀ Trước');const next=h('button',{type:'button',class:'btn'},'Tiếp ▶');
  const ans=h('button',{type:'button',class:'btn gold'},'👀 Đáp án');const scr=h('button',{type:'button',class:'btn ghost'},'📜 Script');
  const fs=h('button',{type:'button',class:'btn ghost',title:'Toàn màn hình'},'⛶');
  const nav=partNav(ctxs,i=>go(i));
- top.append(h('div',{class:'prow'},h('a',{class:'btn ghost',href:'#/'},'🏠'),nav,h('span',{class:'sp'}),ans,scr,fs,prev,next));
+ top.append(h('div',{class:'prow'},h('a',{class:'btn ghost',href:'#/'},'🏠'),paperSwitch('present'),nav,h('span',{class:'sp'}),ans,scr,fs,prev,next));
  const go=i=>{const c0=ctxs[cur];c0.tm.stop();c0.au&&c0.au.pause();
   cur=Math.max(0,Math.min(ctxs.length-1,i));ctxs.forEach((c,k)=>c.card.hidden=k!==cur);
   nav.querySelectorAll('.pn').forEach((b,k)=>b.classList.toggle('on',k===cur));
@@ -385,7 +397,7 @@ function lockView(app,done){
  app.append(h('section',{class:'card lock'},h('img',{src:OPT.assets+'mascot/wink.png',class:'lockm',alt:''}),h('h2',{style:'justify-content:center'},OPT.title||'Ngân hàng đề Peekaboo'),h('p',{},'Nhập mật khẩu lớp học để mở đề.'),inp,b,err));inp.focus()}
 async function route(){
  const app=$('#app');B.cleanup&&B.cleanup();B.cleanup=null;app.innerHTML='';
- const r=(location.hash.replace(/^#\/?/,'')||'').split('/')[0];
+ const hp=(location.hash.replace(/^#\/?/,'')||'').split('/');const r=hp[0];PAPER=hp[1]==='R'?'R':'L';stopClip();
  try{
   if(r==='present')await present(app);
   else if(r==='k1'||r==='k2')await practice(app,r);
