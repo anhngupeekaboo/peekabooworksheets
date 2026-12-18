@@ -213,7 +213,7 @@ R.dialogue=async(p,c)=>{
  const left=h('div',{});g.append(left);
  left.append(h('div',{class:'pic'},await img(p.img)));
  const T=Object.fromEntries(p.options);
- const ob=h('div',{class:'optbox dd'});left.append(h('p',{class:'wc'},'👉 Drag an answer (A–H) into '+p.B+'\'s box. Or tap an answer, then tap the box.'),ob);
+ const ob=h('div',{class:'optbox dd'});const mixed=p.items.some(q=>q.aby);left.append(h('p',{class:'wc'},'👉 Drag an answer (A–H) into '+(mixed?'the empty box':p.B+'\'s box')+'. Or tap an answer, then tap the box.'),ob);
  const chips=[];
  p.options.forEach(([L,t])=>{if(L===p.example.answer){ob.append(h('div',{class:'dchip used ex'},h('b',{},L),h('span',{},t+' (Example)')));return}
   const ch=h('div',{class:'dchip',role:'button',tabindex:'0'},h('b',{},L),h('span',{},t));ch.dataset.v=L;chips.push(ch);ob.append(ch)});
@@ -224,8 +224,10 @@ R.dialogue=async(p,c)=>{
  p.items.forEach(q=>{
   const box=h('div',{class:'qa'});conv.append(box);
   const head=h('div',{class:'row'},qn(q.no));box.append(head);
-  box.append(say(p.A,q.q,'a'));
-  const ans=h('div',{class:'bub drop'});box.append(say(p.B,ans,'b'));
+  const qb=q.qby||p.A,ab=q.aby||p.B;  // some conversations swap who asks and who answers
+  box.append(say(qb,q.q,qb===p.A?'a':'b'));
+  const ans=h('div',{class:'bub drop'});box.append(say(ab,ans,ab===p.B?'b':'a'));
+  if(q.after)box.append(say(qb,q.after,qb===p.A?'a':'b'));
   let sel=null,locked=false;
   const show=()=>{ans.innerHTML=sel?'<b class="exa">'+sel+'</b> '+esc(T[sel]):'<span class="wc">⬇ Drop the answer here</span>';ans.classList.toggle('full',!!sel)};show();
   const slot={el:ans,get:()=>sel,drop:v=>{if(locked)return;slots.forEach(z=>{if(z!==slot&&z.get()===v)z.take()});sel=v;show();dc.refresh()},take:()=>{if(!locked){sel=null;show()}}};slots.push(slot);
