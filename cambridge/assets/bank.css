@@ -250,3 +250,17 @@ body.pres .psg{font-size:21px}
 @media(max-width:700px){.hero .modes.two2{grid-template-columns:1fr}}
 .pn.fin{background:var(--rose);color:#fff;border-color:var(--rose)}
 .gap.lw{width:min(620px,78vw);text-align:left}.qa .model{margin:8px 0 0 42px;font-size:16px}
+/* Starters: tick/cross, yes/no, spelling, picture word box */
+.txg,.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.txc,.spc{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.txc .row,.spc .row{align-self:stretch}
+.txc>img,.spc>img{max-height:170px;width:auto;max-width:100%;border-radius:12px;border:2px solid var(--y2)}
+.txs{font-weight:800;font-size:17px}
+.ch.txp button{min-width:58px;height:46px;font-size:24px}
+.ch.yn{margin-left:auto}.ch.yn button{min-width:58px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tile{width:38px;height:40px;border-radius:10px;border:2px solid var(--y2);background:var(--y4);font:800 20px "Baloo 2",sans-serif;color:#4a3200;cursor:pointer}
+.tile.used{opacity:.3}.tile.undo{background:#fff;font-size:16px}.tile:disabled{cursor:default}
+.spw{font-size:18px}
+.wbank.pbox .wchip{display:flex;flex-direction:column;align-items:center;border-radius:14px;padding:4px 8px}
+.wbank.pbox .wchip img{height:62px;width:auto;border-radius:8px;margin-bottom:2px}
