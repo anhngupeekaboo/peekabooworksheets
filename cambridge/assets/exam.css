@@ -1,0 +1,54 @@
+/* Peekaboo Cambridge exam engine – layout on top of peek.css */
+.lock{max-width:460px;margin:40px auto;text-align:center}
+.lock input{width:100%;font:800 20px Nunito,sans-serif;padding:12px 14px;border:3px solid var(--y);border-radius:14px;text-align:center;margin:12px 0}
+.lock .err{color:var(--bad);min-height:1.4em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.tile{display:block;background:#fff;border:3px solid var(--y2);border-radius:18px;padding:14px;text-align:center;color:var(--ink);text-decoration:none;font-weight:900;font-size:19px}
+.tile small{display:block;font-weight:600;font-size:14px;color:var(--mute)}
+.tile:hover{border-color:var(--pink2)}
+.tile.off{opacity:.45;pointer-events:none}
+.plist{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.plist a{background:#fff;border:2px solid var(--sky2);border-radius:12px;padding:6px 12px;color:var(--deep);text-decoration:none;font-weight:800}
+.plist a:hover{background:var(--sky)}
+.sheet{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+@media (max-width:900px){.sheet{grid-template-columns:1fr}}
+.pages{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;border:2px solid var(--y2);border-radius:14px;background:#fff}
+@media (max-width:900px){.pages{position:static;max-height:none}}
+.pg{position:relative}
+.pg img{display:block;width:100%;height:auto}
+.mk{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--rose);color:#fff;font:900 15px/26px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.mk.ex{background:#999}
+.apanel{display:flex;flex-direction:column;gap:10px}
+.qa{background:#fff;border:2px solid #eee;border-radius:14px;padding:10px 12px}
+.qa.ok{border-color:var(--mint2);background:var(--okbg)}
+.qa.bad{border-color:var(--pink2);background:var(--badbg)}
+.qa.ex0{opacity:.75;background:#fafafa}
+.qa .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.qa .lab{font-weight:800}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{min-width:42px;height:40px;padding:0 10px;border-radius:10px;border:2px solid var(--sky2);background:#fff;font-weight:900}
+.ch button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.ch button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.ch button:disabled{cursor:default}
+.ch.words button{height:auto;padding:6px 12px}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #ccc}
+.sw[aria-pressed=true]{outline:3px solid var(--deep);outline-offset:2px}
+.qa .fb{margin-top:6px}
+.wr textarea{width:100%;min-height:150px;font:600 17px/1.5 Nunito,sans-serif;border:2px solid var(--y);border-radius:12px;padding:10px}
+.wc{color:var(--mute);font-size:14px}
+.model{background:var(--y4);border:2px dashed var(--y);border-radius:12px;padding:10px;margin-top:8px}
+.timer{position:sticky;top:52px;z-index:5;background:var(--deep);color:#fff;border-radius:12px;padding:8px 14px;font-weight:900;display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.timer.low{background:var(--bad)}
+.res{width:100%;border-collapse:collapse;margin-top:10px}
+.res td,.res th{border-bottom:1px solid #eee;padding:6px 8px;text-align:left}
+.shield{font-size:22px;letter-spacing:2px}
+.crumb{font-size:15px;margin:0 0 6px}
+.crumb a{color:var(--deep)}
+.dopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin-top:10px;background:var(--y4);border:2px solid var(--y2);border-radius:14px;padding:10px}
+.dopt{font-weight:700}.dopt b{display:inline-block;min-width:24px;height:24px;border-radius:7px;background:var(--deep);color:#fff;text-align:center;line-height:24px}
+.dopt.used{opacity:.5;text-decoration:line-through}
+.dl{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.dl{flex-wrap:nowrap}.dl .sp{font-weight:900;color:var(--deep);min-width:64px;flex:none;padding-top:6px}@media(max-width:520px){.dl .sp{min-width:0}.dl{gap:6px}}
+.dl .tx{padding-top:6px;font-weight:600;flex:1 1 0;min-width:0}.dl>.qa{flex:1 1 0;min-width:0}
+.dl.ex0{opacity:.75}.dex{background:#999;color:#fff;border-radius:6px;padding:0 6px}

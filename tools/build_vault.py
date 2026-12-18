@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Encrypt a Peekaboo exam-bank source folder for the public GitHub site.
+
+usage: build_vault.py SRC_DIR OUT_DIR VAULT_ID [--password PW | --plain]
+
+SRC_DIR holds index.json, one JSON per test and the media files they name
+(jpg/png/mp3...). Only the encrypted copies go to OUT_DIR/v/*.bin, so the
+plaintext never has to be committed. The password is read from the
+PEEKABOO_VAULT_PW environment variable when --password is not given.
+"""
+import argparse, base64, hashlib, json, os, shutil, sys
+from pathlib import Path
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives import hashes
+
+ITER = 200_000
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('src'); ap.add_argument('out'); ap.add_argument('vault_id')
+    ap.add_argument('--password'); ap.add_argument('--plain', action='store_true')
+    a = ap.parse_args()
+    src, out = Path(a.src), Path(a.out)
+    files = sorted(p for p in src.rglob('*') if p.is_file() and not p.name.startswith('.'))
+    if a.plain:
+        out.mkdir(parents=True, exist_ok=True)
+        for p in files:
+            d = out / p.relative_to(src); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, d)
+        (out / 'vault.json').write_text(json.dumps({'id': a.vault_id, 'plain': True}))
+        return
+    pw = a.password or os.environ.get('PEEKABOO_VAULT_PW')
+    if not pw:
+        sys.exit('password required (--password or PEEKABOO_VAULT_PW)')
+    vdir = out / 'v'
+    if vdir.exists():
+        shutil.rmtree(vdir)
+    vdir.mkdir(parents=True)
+    salt = os.urandom(16)
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(pw.strip().encode())
+    g = AESGCM(key)
+    enc = lambda data: (lambda iv: iv + g.encrypt(iv, data, None))(os.urandom(12))
+    mapping = {}
+    for p in files:
+        name = p.relative_to(src).as_posix()
+        fid = hashlib.sha256((a.vault_id + '/' + name).encode() + salt).hexdigest()[:20]
+        (vdir / (fid + '.bin')).write_bytes(enc(p.read_bytes()))
+        mapping[name] = fid
+    meta = {'id': a.vault_id, 'iter': ITER, 'salt': base64.b64encode(salt).decode(),
+            'check': base64.b64encode(enc(b'peekaboo-ok')).decode(), 'files': mapping}
+    (out / 'vault.json').write_text(json.dumps(meta))
+    print(f'encrypted {len(files)} files -> {vdir}')
+
+
+if __name__ == '__main__':
+    main()
