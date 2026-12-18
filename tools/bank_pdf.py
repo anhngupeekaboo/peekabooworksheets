@@ -171,13 +171,13 @@ def exam():
     wb = ''.join(f'<span class="{"u" if w == p["exWord"] else ""}">{w}</span>' for w in p['box'])
     q6 = p['q6']
     q6h = f'<div><b>(6) {e(q6["q"])}</b>' + ''.join(f'<div style="display:flex;justify-content:space-between;max-width:440px;margin:3px 0 3px 20px">{e(o)} <span class="box"></span></div>' for o in q6['opts']) + '</div>'
-    b.append(page(p, f'<div class="grow" style="flex:0 0 24%"><img class="frame" src="{IMG}{p["img"]}"></div><div class="wb">{wb}</div>'
+    b.append(page(p, f'<div class="grow" style="flex:0 1 24%;min-height:90px"><img class="frame" src="{IMG}{p["img"]}"></div><div class="wb">{wb}</div>'
                      f'<div class="psg" style="font-size:11pt;line-height:1.95">{gaps(p["text"], p["example"]["answer"])}</div>{q6h}'))
     # R4
     p = P['R4']
     tab = ('<div class="ctab"><b>Example</b>' + ''.join(f'<span>{o}</span>' for o in p['example']['opts'])
            + ''.join(f'<b>{q["no"]}</b>' + ''.join(f'<span>{o}</span>' for o in q['opts']) for q in p['items']) + '</div>')
-    b.append(page(p, f'<div class="title" style="text-decoration:underline">{p["heading"]}</div><div class="grow" style="flex:0 0 22%"><img class="frame" src="{IMG}{p["img"]}"></div>'
+    b.append(page(p, f'<div class="title" style="text-decoration:underline">{p["heading"]}</div><div class="grow" style="flex:0 1 22%;min-height:90px"><img class="frame" src="{IMG}{p["img"]}"></div>'
                      f'<div class="psg" style="font-size:11.3pt">{gaps(p["text"], p["example"]["answer"])}</div>{tab}'))
     # R5
     p = P['R5']
@@ -188,7 +188,7 @@ def exam():
                      f'<img class="frame" src="{IMG}{p["img"]}"></div><div class="small">{st}</div></div><div style="font-size:10.8pt"><b>Examples</b>{ex}<b>Questions</b>{qs}</div>'))
     # R6
     p = P['R6']
-    b.append(page(p, f'<div class="grow" style="flex:0 0 38%"><img class="frame" src="{IMG}{p["img"]}"></div>'
+    b.append(page(p, f'<div class="grow" style="flex:0 1 38%;min-height:120px"><img class="frame" src="{IMG}{p["img"]}"></div>'
                      f'<div class="psg" style="font-size:13pt;line-height:2.3;border:2.5px solid var(--y2);border-radius:14px;padding:8px 16px;background:repeating-linear-gradient(#fff 0 39px,#fff5cc 39px 41px)">{gaps(p["text"], p["example"]["answer"])}</div>'))
     # R7
     p = P['R7']
