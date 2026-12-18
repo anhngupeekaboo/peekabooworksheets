@@ -52,3 +52,5 @@ td.wf.empty{color:#bbb;text-align:center}
 .lbox .lbt{font-weight:800;color:#33479e;margin-bottom:2px}
 .lbox .lbi{display:flex;gap:10px;align-items:baseline}.lbox .lbi b{min-width:18px;color:#33479e}
 .mi{flex:1;min-width:140px;font-weight:700}
+
+.lmap{text-align:center}.mapimg{max-width:100%;height:auto;border-radius:10px;border:1px solid #eadfc4;background:#fff}
