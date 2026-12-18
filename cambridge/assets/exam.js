@@ -165,6 +165,8 @@ function linesPart(part,pg,items,mode){
 /* ---------- cloze: passage with inline choice gaps (R&W Part 4) ---------- */
 function clozePart(part,panel,items){
  const box=h('div',{class:'cloze'});panel.append(box);
+ if(part.bank){const ex=part.items.find(q=>q.example);const bk=h('div',{class:'czbank'});
+  if(ex)bk.append(h('span',{class:'czw ex'},ex.answer));part.bank.forEach(w=>bk.append(h('span',{class:'czw'},w)));box.before(bk)}
  if(part.heading)box.append(h('h3',{class:'czh'},part.heading));
  const body=h('div',{class:'czt'});box.append(body);
  const byNo=Object.fromEntries(part.items.map(q=>[q.no,q]));
@@ -173,7 +175,7 @@ function clozePart(part,panel,items){
  body.querySelectorAll('.czslot').forEach(sl=>{
   const q=byNo[+sl.dataset.n];if(!q)return;
   if(q.example){sl.replaceWith(h('span',{class:'czex'},q.answer));return}
-  const ch=q.options.map((w,i)=>['ABC'[i],w]);let sel=null;
+  const ch=(q.options||part.bank).map((w,i)=>['ABCDEFGHIJ'[i],w]);let sel=null;
   const btn=h('button',{type:'button',class:'czbtn'},h('small',{},String(q.no)),h('span',{class:'gv'},'chọn ▾'));sl.replaceWith(btn);
   const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+q.answer+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
   const show=()=>{btn.querySelector('.gv').textContent=sel||'chọn ▾';btn.classList.toggle('set',!!sel)};
@@ -186,6 +188,9 @@ function clozePart(part,panel,items){
    reveal:()=>{fb.hidden=false;if(!it.ok){btn.querySelector('.gv').innerHTML=(sel?'<s>'+sel+'</s> ':'')+'<b>'+q.answer+'</b>'}},
    reset:()=>{it.ok=false;sel=null;show();btn.disabled=false;btn.classList.remove('ok','bad');fb.hidden=true}};
   items.push(it)});
+ if(part.titleQ){const t=part.titleQ;const tb=h('div',{class:'qa'});
+  tb.append(h('div',{class:'row'},h('span',{class:'qn'},String(t.no||6)),h('span',{class:'lab'},'Now choose the best name for this story.')));
+  panel.insertBefore(tb,fbs);items.push(choiceItem(tb,t.options,t.answer,{ex:t.why}))}
 }
 /* ---------------- part renderer ---------------- */
 // returns {items, el, manual}

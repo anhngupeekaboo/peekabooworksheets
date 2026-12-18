@@ -102,3 +102,7 @@
 .czbtn.bad{border-color:#d64545;color:#d64545}.czbtn.bad small{background:#d64545}
 .czbtn s{color:#d64545}.czbtn b{color:#1e9e57}
 .czfb{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.czbank{display:flex;flex-wrap:wrap;gap:6px 8px;border:2px solid var(--y2);border-radius:12px;padding:8px 10px;margin-bottom:8px;background:#fffdf4}
+.czw{padding:2px 10px;border-radius:10px;background:#fff;border:1px solid #ddd;font-weight:700}
+.czw.ex{text-decoration:line-through;color:#999}
+.cloze+.qa,.czfb{margin-top:10px}
