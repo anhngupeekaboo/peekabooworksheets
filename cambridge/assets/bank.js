@@ -444,7 +444,7 @@ async function practice(app,mode){
    const rs=h('button',{type:'button',class:'btn ghost sm'},'⟲ Redo this part');
    rs.onclick=()=>{c.items.forEach(i=>i.reset());c.card.querySelector('.pscore').innerHTML='';if(c.scr)c.scr.hidden=true;c.body.resetHook&&c.body.resetHook()};
    c.tools.append(rs);
-   if(c.scr){const sb=h('button',{type:'button',class:'btn ghost sm'},'📜 Xem script');sb.onclick=()=>{if(!c.items.every(i=>i.locked)&&!confirm('See the script before finishing this part?'))return;c.scr.hidden=!c.scr.hidden};c.tools.append(sb)}
+   if(c.scr){const sb=h('button',{type:'button',class:'btn ghost sm'},'📜 Show script');sb.onclick=()=>{if(!c.items.every(i=>i.locked)&&!confirm('See the script before finishing this part?'))return;c.scr.hidden=!c.scr.hidden};c.tools.append(sb)}
   })}
  endCard(app,ctxs,all,partScore);
 }

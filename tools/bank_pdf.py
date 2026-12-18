@@ -83,6 +83,13 @@ td.c{text-align:center;font-weight:900;color:var(--ink);width:36px}td.k{font-wei
 .scr{font-size:10pt;line-height:1.4;columns:2;column-gap:18px}.scr p{margin:0 0 2px;break-inside:avoid}.scr .nar{color:#998;font-style:italic}
 mark{background:#ffe58a;padding:0 1px}mark sup{color:#b07a00;font-weight:900;font-size:7pt}
 .note{font-size:10pt;color:#776}
+/* compact: vocab = 1 sheet (2 sides), dictation = 2 sheets (4 sides) */
+.voc table{font-size:9.6pt;margin:2px 0}.voc th{font-size:9.6pt;padding:3px 5px}.voc td{padding:2.5px 5px;line-height:1.3}
+.voc td.w b{font-size:10.5pt;color:#4a3200}
+.dct .part{padding:5px 10px;margin:5px 0}.dct .ph{margin-bottom:1px}
+.dct .psg{font-size:9.8pt;line-height:1.95;columns:2;column-gap:16px;column-rule:1px dashed #ecd9a0}.dct .psg p{margin:0 0 1px;break-inside:avoid}
+.dct .dots.s{min-width:62px}
+.dct .ans{font-size:9.6pt;line-height:1.5}.dct .ans p{margin:0 0 2px}
 '''
 
 
@@ -221,21 +228,23 @@ def key():
 
 
 def vocab():
-    rows = ''.join(f'<tr><td class="c">{i + 1}</td><td><b style="color:#4a3200;font-size:11.5pt">{w}</b> <i style="color:#998">({t})</i><br><span style="color:#776">{ipa}</span></td>'
-                   f'<td><b>{vi}</b></td><td><i>{e(ex)}</i></td><td style="color:#998">{src}</td><td style="width:90px;border-bottom:1px dotted #999"></td></tr>'
+    rows = ''.join(f'<tr><td class="c">{i + 1}</td><td class="w"><b>{w}</b> <i style="color:#998">({t})</i> <span style="color:#776">{ipa}</span></td>'
+                   f'<td><b>{vi}</b></td><td><i>{e(ex)}</i></td><td style="color:#998">{src}</td><td style="width:80px;border-bottom:1px dotted #999"></td></tr>'
                    for i, (w, t, ipa, vi, ex, src) in enumerate(X['vocab']))
-    return doc(top(f'Key vocabulary · {len(X["vocab"])} words from Listening &amp; Reading', 'idea')
+    return doc('<div class="voc">' + top(f'Key vocabulary · {len(X["vocab"])} words from Listening &amp; Reading', 'idea')
                + f'<table><tr><th>#</th><th>Word · IPA</th><th>Meaning</th><th>Example from the test</th><th>Part</th><th>Write it again</th></tr>{rows}</table>'
-               '<p class="note">n = noun · v = verb · adj = adjective</p>')
+               '<p class="note">n = noun · v = verb · adj = adjective</p></div>')
 
 
 def dictation():
-    b = [top('Dictation · listen and fill in the missing words (max 15 gaps per part)', 'music')]; keys = []
+    b = ['<div class="dct">' + top('Dictation · listen and fill in the missing words (max 15 gaps per part)', 'music')]; keys = []
     for c in ['L1', 'L2', 'L3', 'L4', 'L5']:
         p = P[c]; words = list(X['dict'][c]); n = 0; out = []; k = []
         for sp, t in p['script']:
             t = re.sub(r'\[\[\d+:([^\]]+)\]\]', r'\1', t)
-            if not sp: out.append(f'<p class="nar" style="color:#998;font-style:italic">{e(t)}</p>'); continue
+            if not sp:
+                if not re.match(r'(Now listen|Can you see)', t): out.append(f'<p class="nar" style="color:#998;font-style:italic">{e(t)}</p>')
+                continue
 
             def rep(m):
                 nonlocal n
@@ -246,9 +255,9 @@ def dictation():
             out.append(f'<p><b>{e(sp)}:</b> ' + re.sub(r"[A-Za-z][A-Za-z'-]*", rep, t) + '</p>')
         assert not words, (c, words)
         keys.append((c, k))
-        b.append(f'<div class="part free"><div class="ph"><b class="pn">Listening · {p["name"]}</b><span class="q">{len(k)} gaps</span></div><div class="psg" style="line-height:2.0">{"".join(out)}</div></div>')
-    b.append('<div class="part" style="break-before:page"><b class="pn" style="font:800 13pt \'Baloo 2\';color:#4a3200">✅ Dictation answers</b>'
-             + ''.join(f'<p><b>{c}:</b> ' + ' · '.join(f'({i + 1}) {w}' for i, w in enumerate(k)) + '</p>' for c, k in keys) + '</div>')
+        b.append(f'<div class="part free"><div class="ph"><b class="pn">Listening · {p["name"]}</b><span class="q">{len(k)} gaps</span></div><div class="psg">{"".join(out)}</div></div>')
+    b.append('<div class="part ans" style="break-inside:avoid"><b class="pn" style="font:800 12pt \'Baloo 2\';color:#4a3200">✅ Dictation answers</b>'
+             + ''.join(f'<p><b>{c}:</b> ' + ' · '.join(f'({i + 1}) {w}' for i, w in enumerate(k)) + '</p>' for c, k in keys) + '</div></div>')
     return doc(''.join(b))
 
 
