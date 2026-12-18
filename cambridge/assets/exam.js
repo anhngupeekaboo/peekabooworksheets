@@ -158,10 +158,13 @@ EX.renderPart=async(V,part,mount,mode)=>{
    box.append(ta,wc,h('div',{class:'btns',style:'margin-top:8px'},bt),model);
    manual={ta,show:()=>{model.hidden=false}}}
  }
- if(mode==='practice'&&items.length){const fm=h('div',{style:'margin-top:14px'});card.append(fm);PK.flow(fm,items,{allowBlank:false})}
- if(part.transcript){const t=h('div',{class:'tscript',hidden:true});t.innerHTML='<h3 style="margin:0 0 6px;color:var(--deep)">📜 Transcript</h3>'+part.transcript;card.append(t);
-  const tb=h('button',{class:'btn ghost',type:'button'},'📜 Xem transcript');tb.onclick=()=>{t.hidden=!t.hidden};card.append(h('div',{class:'btns',style:'margin-top:10px'},tb))}
- return {items,manual,card};
+ let tbar=null;
+ if(part.transcript){const t=h('div',{class:'tscript',hidden:true});t.innerHTML='<h3 style="margin:0 0 6px;color:var(--deep)">📜 Transcript</h3>'+part.transcript;
+  const tb=h('button',{class:'btn ghost',type:'button'},'📜 Xem transcript');tb.onclick=()=>{t.hidden=!t.hidden};tbar=h('div',{class:'btns',style:'margin-top:10px',hidden:true},tb);tbar._t=t}
+ const showT=()=>{if(tbar){tbar.hidden=false}};
+ if(mode==='practice'&&items.length){const fm=h('div',{style:'margin-top:14px'});card.append(fm);PK.flow(fm,items,{allowBlank:false,onStage:s=>{if(tbar){tbar.hidden=s!=='final';if(s!=='final')tbar._t.hidden=true}}})}
+ if(tbar){card.append(tbar,tbar._t);if(!items.length)showT()}
+ return {items,manual,card,showT};
 };
 
 /* ---------------- shields (ước lượng) ---------------- */
@@ -232,7 +235,7 @@ EX.app=async(opt)=>{
    const grade=()=>{if(done)return;done=true;clearInterval(iv);sub.remove();
     let tot=0,n=0;const rows=[];
     rendered.forEach(r=>{let s=0;r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
-     r.manual&&r.manual.show();tot+=s;n+=r.items.length;
+     r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Giáo viên chấm')))});
     const sh=EX.shields(tot,n);
     box.append(h('h2',{},'🎉 Kết quả: '+tot+'/'+n),h('p',{class:'shield'},'🛡️'.repeat(sh)+'▫️'.repeat(5-sh),' ',h('small',{},'(ước lượng '+sh+'/5 khiên)')),
