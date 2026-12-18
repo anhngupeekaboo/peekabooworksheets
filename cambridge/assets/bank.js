@@ -94,7 +94,7 @@ R.form=async(p,c)=>{
  g.append(h('div',{class:'pic'},await img(p.img)));
  const f=h('div',{class:'form'});g.append(f);
  f.append(h('h3',{class:'fh'},p.heading));
- const ex=h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'lab'},p.example.label),h('b',{class:'exa'},p.example.answer)));f.append(ex);
+ (p.examples||[p.example]).forEach(e=>f.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'lab'},e.label),h('b',{class:'exa'},e.answer)))));
  p.items.forEach(q=>{const row=h('div',{class:'row'},qn(q.no),h('span',{class:'lab'},q.label));const box=h('div',{class:'qa'},row);f.append(box);
   const fl=h('span',{class:'fl'});if(q.before)fl.append(q.before+' ');row.append(fl);const x=field(fl,q.answer,Math.max(7,q.answer[0].length*0.7+3));if(q.after)fl.append(' '+q.after);
   const it=wrap(box,x,q.answer[0],q.ex);it.no=q.no;it.ckHost=row;items.push(it)});
@@ -261,26 +261,63 @@ R.abc=async(p,c)=>{
  return items};
 /* Movers R6: look at the picture – complete sentences, answer questions, write your own sentences */
 R.lookwrite=async(p,c)=>{
- const items=[];
+ const items=[];const imgs={};for(const q of p.items)if(q.img&&!imgs[q.img])imgs[q.img]=await img(q.img);
  c.append(h('div',{class:'pic mid'},await img(p.img)));
  c.append(h('h4',{},'Examples'));
- p.examples.forEach(e=>c.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'fl'},(e.q?e.q+' ':e.before+' '),h('b',{class:'exa'},e.answer),e.after?' '+e.after:'')))));
- const heads={complete:'Complete the sentences.',question:'Answer the questions.',free:'Now write two sentences about the picture.'};let last='';
+ p.examples.forEach(e=>c.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'fl'},(e.q?e.q+' ':e.before+' '),e.pre?h('span',{style:'flex-basis:100%;height:0'}):'',e.pre?e.pre+' ':'',h('b',{class:'exa'},e.answer),e.after?' '+e.after:'')))));
+ const heads={complete:'Complete the sentences.',question:'Answer the questions.',free:'Now write two sentences about the picture.'};let last='',lastImg=p.img;
  const frees=[];
  p.items.forEach(q=>{
-  const k=q.kind||'complete';if(k!==last){c.append(h('h4',{},heads[k]));last=k}
+  const k=q.kind||'complete';if(k!==last){c.append(h('h4',{},p.qhead||heads[k]));last=k}
+  if(q.img&&q.img!==lastImg){c.append(h('div',{class:'pic mid'},imgs[q.img]));lastImg=q.img}
   const row=h('div',{class:'row'},qn(q.no));const box=h('div',{class:'qa'},row);c.append(box);
   if(k==='free'){
    const ta=h('input',{type:'text',class:'gap lw',placeholder:'Write a sentence about the picture…',autocomplete:'off',spellcheck:'false'});row.append(ta);
    const md=h('div',{class:'model',hidden:true});md.innerHTML='✨ Examples: '+q.models.map(esc).join(' · ')+(q.ex?'<div class="why">'+q.ex+'</div>':'');box.append(md);frees.push([ta,md]);return}
   const s=h('span',{class:'fl'},(k==='question'?q.q:q.before)+' ');row.append(s);
-  if(k==='question'){s.append(h('br'))}
+  if(k==='question'){s.append(q.pre?h('span',{style:'flex-basis:100%;height:0'}):h('br'));if(q.pre)s.append(q.pre+' ')}
   const x=field(s,q.answer,Math.max(10,q.answer[0].length*0.7+3));if(q.after)s.append(' '+q.after);
   const it=wrap(box,x,q.answer.join(' / '),q.ex);it.no=q.no;it.ckHost=row;items.push(it)});
  if(frees.length){c.revealHook=()=>frees.forEach(([,m])=>m.hidden=false);c.resetHook=()=>frees.forEach(([t,m])=>{t.value='';m.hidden=true});
   const bt=h('button',{type:'button',class:'btn ghost'},'✨ Show example sentences');bt.onclick=()=>frees.forEach(([,m])=>m.hidden=!m.hidden);c.append(bt)}
  return items};
 
+
+/* Starters R1: look and read, tick or cross */
+const TX={tick:'✓',cross:'✗'};
+R.tickx=async(p,c)=>{
+ const items=[];const g=h('div',{class:'txg'});c.append(g);
+ for(const e of p.examples){g.append(h('div',{class:'qa ex0 txc'},h('div',{class:'row'},qn(0,1),h('b',{},'Example')),await img(e.img,'',e.text),h('div',{class:'txs'},e.text),h('div',{class:'ch txp'},...['tick','cross'].map(v=>h('button',{type:'button',disabled:true,'aria-pressed':String(v===e.answer)},TX[v])))))}
+ for(const q of p.items){
+  const head=h('div',{class:'row'},qn(q.no));const box=h('div',{class:'qa txc'},head,await img(q.img,'',q.text),h('div',{class:'txs'},q.text));g.append(box);
+  const pk=picker(box,['✓','✗'],{cls:'txp',values:['tick','cross']});
+  const it=wrap(box,{answered:pk.answered,correct:()=>pk.get()===q.answer,lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.answer),hideKey:pk.hideKey,focus:pk.focus},TX[q.answer]+(q.key?' – '+esc(q.key):''),q.ex);
+  it.no=q.no;it.ckHost=head;items.push(it)}
+ return items};
+/* Starters R2: look at the picture, write yes or no */
+R.yesno=async(p,c)=>{
+ const items=[];
+ c.append(h('div',{class:'pic mid'},await img(p.img)));
+ c.append(h('h4',{},'Examples'));
+ p.examples.forEach(e=>c.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'fl'},e.text),h('b',{class:'exa'},e.answer)))));
+ c.append(h('h4',{},'Questions'));
+ p.items.forEach(q=>{const row=h('div',{class:'row'},qn(q.no),h('span',{class:'fl'},q.text));const box=h('div',{class:'qa'},row);c.append(box);
+  const pk=picker(row,['yes','no'],{cls:'yn'});
+  const it=wrap(box,{answered:pk.answered,correct:()=>pk.get()===q.answer,lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.answer),hideKey:pk.hideKey,focus:pk.focus},q.answer,q.ex);
+  it.no=q.no;it.ckHost=row;items.push(it)});
+ return items};
+/* Starters R3: look at the picture and the letters, write the word */
+R.spell=async(p,c)=>{
+ const items=[];const g=h('div',{class:'spg'});c.append(g);
+ const tiles=(w,host,inp)=>{const t=h('div',{class:'tiles'});w.split('').forEach(L=>{const b=h('button',{type:'button',class:'tile'},L);if(inp)b.onclick=()=>{if(inp.disabled||b.classList.contains('used'))return;inp.value+=L;b.classList.add('used');inp.focus()};else b.disabled=true;t.append(b)});
+  if(inp){const u=h('button',{type:'button',class:'tile undo',title:'Start again'},'↺');u.onclick=()=>{if(inp.disabled)return;inp.value='';t.querySelectorAll('.tile').forEach(x=>x.classList.remove('used'))};t.append(u)}host.append(t);return t};
+ const e=p.example;const eb=h('div',{class:'qa ex0 spc'},h('div',{class:'row'},qn(0,1),h('b',{},'Example')),await img(e.img,'',e.answer));tiles(e.letters,eb);eb.append(h('div',{class:'spw'},h('b',{class:'exa'},e.answer)));g.append(eb);
+ for(const q of p.items){
+  const head=h('div',{class:'row'},qn(q.no));const box=h('div',{class:'qa spc'},head,await img(q.img,'',''));g.append(box);
+  const wl=h('div',{class:'spw'});const x=field(wl,q.answer,Math.max(7,q.answer[0].length*0.9+3));const t=tiles(q.letters,box,x.inp);box.append(wl);
+  const cl=x.clear;x.clear=()=>{cl();t.querySelectorAll('.tile').forEach(b=>b.classList.remove('used'))};
+  const it=wrap(box,x,q.answer[0],q.ex);it.no=q.no;it.ckHost=head;items.push(it)}
+ return items};
 /* passage with {{n}} gaps: inline inputs or inline option pickers */
 function passage(c,text,p,items,mode){
  const host=h('div',{class:'psg'+(p.diary?' diary':'')});c.append(host);
@@ -313,12 +350,12 @@ function passage(c,text,p,items,mode){
    items.push(it)})});
  c.append(fbl);if(otab.querySelector('.orow:not(.ex0)'))c.append(otab);return host}
 R.story=async(p,c)=>{
- const items=[];
+ const items=[];if(p.heading)c.append(h('h3',{class:'fh'},p.heading));
  c.append(h('div',{class:'pic mid'},await img(p.img)));
- const bx=h('div',{class:'wbank box'},h('b',{class:'bl'},'Example'));c.append(bx);
- p.box.forEach(w=>{const b=h('button',{type:'button',class:'wchip'+(w===p.exWord?' used':'')},w);b.onclick=()=>{const i=B.lastInput;if(i&&!i.disabled&&c.contains(i)){i.value=w;i.focus()}else PK.toast('Tap a gap first, then choose a word!')};bx.append(b)});
+ const bx=h('div',{class:'wbank box'+(p.boxImgs?' pbox':'')},h('b',{class:'bl'},'Example'));c.append(bx);
+ for(const [k,w] of p.box.entries()){const b=h('button',{type:'button',class:'wchip'+(w===p.exWord?' used':'')},w);if(p.boxImgs)b.prepend(await img(p.boxImgs[k],'',w));b.onclick=()=>{const i=B.lastInput;if(i&&!i.disabled&&c.contains(i)){i.value=w;i.focus()}else PK.toast('Tap a gap first, then choose a word!')};bx.append(b)}
  passage(c,p.text,p,items);
- const q=p.q6;const box=h('div',{class:'qa'});c.append(box);
+ const q=p.q6;if(!q)return items;const box=h('div',{class:'qa'});c.append(box);
  const head=h('div',{class:'row'},qn(q.no),h('b',{},q.q));box.append(head);
  const pk=picker(box,q.opts,{cls:'col',values:q.opts});
  const it=wrap(box,{answered:pk.answered,correct:()=>pk.get()===q.opts[q.answer],lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.opts[q.answer]),hideKey:pk.hideKey,focus:pk.focus},q.opts[q.answer],q.ex);
