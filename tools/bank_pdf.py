@@ -9,7 +9,7 @@ MAS = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 
 P = {p['code']: p for p in T['parts']}
 e = html.escape
 NQ = {p['code']: len(p.get('items', [])) + (1 if p.get('q6') else 0) for p in T['parts']}
-MASCOT = {'L': 'headphones', 'R1': 'glasses', 'R2': 'happy', 'R3': 'glasses', 'R4': 'magnifier', 'R5': 'hat', 'R6': 'laugh', 'R7': 'shy'}
+MASCOT = {'L': 'music', 'R1': 'glasses', 'R2': 'wink', 'R3': 'cute', 'R4': 'thinking', 'R5': 'surprised', 'R6': 'fighting', 'R7': 'idea'}
 
 CSS = '''@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap');
 *{box-sizing:border-box}body{margin:0;font:600 11.5pt/1.45 Nunito,sans-serif;color:#3a3245}
@@ -90,7 +90,7 @@ def doc(body):
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 
 
-def top(sub, mascot='happy'):
+def top(sub, mascot='stars'):
     return (f'<div class="top"><img src="{MAS}{mascot}.png"><div><h1>{e(T["title"])}</h1><div class="s">{sub}</div></div>'
             '<div class="nm">Name: ......................................<br>Class: .............. Score: ...... / ......</div></div>')
 
@@ -99,7 +99,7 @@ def dots(c='dots'): return f'<span class="{c}"></span>'
 
 
 def page(p, body, who=False):
-    m = MASCOT.get(p['code'], MASCOT.get(p['code'][0], 'happy'))
+    m = MASCOT.get(p['code'], MASCOT.get(p['code'][0], 'stars'))
     nq = NQ[p['code']]
     chip = (f'{nq} questions · ' if nq else '') + f'⏱ {p["time"]} min'
     w = ('<div class="who"><span>Name: ......................................................</span>'
@@ -224,13 +224,13 @@ def vocab():
     rows = ''.join(f'<tr><td class="c">{i + 1}</td><td><b style="color:#4a3200;font-size:11.5pt">{w}</b> <i style="color:#998">({t})</i><br><span style="color:#776">{ipa}</span></td>'
                    f'<td><b>{vi}</b></td><td><i>{e(ex)}</i></td><td style="color:#998">{src}</td><td style="width:90px;border-bottom:1px dotted #999"></td></tr>'
                    for i, (w, t, ipa, vi, ex, src) in enumerate(X['vocab']))
-    return doc(top(f'Từ vựng trọng tâm · {len(X["vocab"])} từ trích từ Listening &amp; Reading', 'magnifier')
+    return doc(top(f'Từ vựng trọng tâm · {len(X["vocab"])} từ trích từ Listening &amp; Reading', 'idea')
                + f'<table><tr><th>#</th><th>Từ · IPA</th><th>Nghĩa</th><th>Ví dụ trong đề</th><th>Part</th><th>Tự viết lại</th></tr>{rows}</table>'
                '<p class="note">n = danh từ · v = động từ · adj = tính từ</p>')
 
 
 def dictation():
-    b = [top('Dictation · nghe và điền từ còn thiếu (mỗi part tối đa 15 chỗ trống)', 'headphones')]; keys = []
+    b = [top('Dictation · nghe và điền từ còn thiếu (mỗi part tối đa 15 chỗ trống)', 'music')]; keys = []
     for c in ['L1', 'L2', 'L3', 'L4', 'L5']:
         p = P[c]; words = list(X['dict'][c]); n = 0; out = []; k = []
         for sp, t in p['script']:

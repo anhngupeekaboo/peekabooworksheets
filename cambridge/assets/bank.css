@@ -156,3 +156,6 @@ body.pres .tmr{font-size:24px}body.pres .tmr .tdisp{font-size:30px;min-width:80p
 body.pres .psg{font-size:21px}
 :fullscreen body,:fullscreen{background:#fffdf5}
 .ll.exl{stroke:#888;stroke-width:3}
+.mi{height:64px;width:auto;display:block;margin-bottom:4px}
+.fb{position:relative}.fbm{float:right;height:54px;width:auto;margin:-4px -4px 0 8px}
+.sumhd{display:flex;align-items:center;gap:12px;font:800 22px 'Baloo 2',sans-serif;color:#4a3200;margin:6px 0}.sumhd img{height:80px}.sumhd b{color:var(--rose);font-size:30px}

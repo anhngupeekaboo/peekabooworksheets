@@ -17,13 +17,14 @@ const VI_COL={red:'đỏ',blue:'xanh dương',green:'xanh lá',yellow:'vàng',or
 function wrap(box,core,keyHTML,exHTML,fbHost){
  const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<span class="k">✔ Đáp án: '+keyHTML+'</span>'+(exHTML?'<div class="why">'+exHTML+'</div>':'');
  (fbHost||box).append(fb);
+ const fbm=h('img',{class:'fbm',alt:'',hidden:true});fb.prepend(fbm);
  const it={ok:false,locked:false,el:box,fb,
   answered:core.answered,correct:core.correct,focus:()=>{box.scrollIntoView({behavior:'smooth',block:'center'});core.focus&&core.focus()},
-  mark:ok=>{box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok);core.markUI&&core.markUI(ok)},
+  mark:ok=>{box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok);core.markUI&&core.markUI(ok);fbm.src=OPT.assets+'mascot/'+(ok?'cheer':'thinking')+'.png';fbm.hidden=false},
   lock:b=>{it.locked=b;core.lock(b)},
   retry:()=>{box.classList.remove('bad');core.clear()},
   reveal:()=>{core.showKey();fb.hidden=false},
-  reset:()=>{it.ok=false;it.locked=false;core.lock(false);core.clear();core.hideKey&&core.hideKey();box.classList.remove('ok','bad','shown');fb.hidden=true;if(it.ck)it.ck.hidden=false}};
+  reset:()=>{it.ok=false;it.locked=false;core.lock(false);core.clear();core.hideKey&&core.hideKey();box.classList.remove('ok','bad','shown');fb.hidden=true;fbm.hidden=true;if(it.ck)it.ck.hidden=false}};
  return it}
 /* choice buttons */
 function picker(host,labels,opt={}){
@@ -278,7 +279,7 @@ async function partCard(p,mode,mount){
  const card=h('section',{class:'card part',id:'part-'+p.code});mount.append(card);
  const tm=timer(p.time);
  const head=h('div',{class:'phead'},h('h2',{},h('span',{class:'tag'+(p.paper==='Listening'?' lis':'')},p.paper+' · '+p.name),h('span',{class:'pscore'})),tm.el);
- card.append(head,rub(p.rubric));head.prepend(h('img',{src:OPT.assets+'mascot/'+(p.paper==='Listening'?'headphones':({R1:'glasses',R2:'happy',R3:'glasses',R4:'magnifier',R5:'hat',R6:'laugh',R7:'shy'}[p.code]||'happy'))+'.png',class:'pm',alt:''}));
+ card.append(head,rub(p.rubric));head.prepend(h('img',{src:OPT.assets+'mascot/'+(p.paper==='Listening'?'music':({R1:'glasses',R2:'wink',R3:'cute',R4:'thinking',R5:'surprised',R6:'fighting',R7:'idea'}[p.code]||'stars'))+'.png',class:'pm',alt:''}));
  let au=null;
  if(p.audio){au=h('audio',{controls:true,preload:'none'});au.src=await url(p.audio);card.append(h('div',{class:'aud'},h('span',{},'🎧'),au))}
  const body=h('div',{class:'pbody t-'+p.type});card.append(body);
@@ -299,12 +300,12 @@ async function downloads(){
  return d}
 async function home(app){
  app.append(h('section',{class:'card hero'},
-  h('h2',{},h('img',{src:OPT.assets+'mascot/happy.png',class:'mh',alt:''}),T.title),
+  h('h2',{},h('img',{src:OPT.assets+'mascot/stars.png',class:'mh',alt:''}),T.title),
   h('p',{class:'sub'},T.subtitle||''),
   h('div',{class:'modes'},
-   h('a',{class:'mode',href:'#/present'},h('i',{},'🎬'),h('b',{},'Trình chiếu'),h('small',{},'Giáo viên chiếu từng part, mở audio, đồng hồ đếm ngược. Không cần làm vẫn qua part tiếp được.')),
-   h('a',{class:'mode',href:'#/k1'},h('i',{},'✍️'),h('b',{},'Kiểu 1 · Từng câu'),h('small',{},'Làm câu nào bấm Kiểm tra câu đó, xem giải thích ngay.')),
-   h('a',{class:'mode',href:'#/k2'},h('i',{},'📝'),h('b',{},'Kiểu 2 · Cả bài'),h('small',{},'Làm hết → Nộp bài → làm lại câu sai → Nộp lại → xem giải thích chi tiết.'))),
+   h('a',{class:'mode',href:'#/present'},h('img',{src:OPT.assets+'mascot/cool.png',class:'mi',alt:''}),h('b',{},'Trình chiếu'),h('small',{},'Giáo viên chiếu từng part, mở audio, đồng hồ đếm ngược. Không cần làm vẫn qua part tiếp được.')),
+   h('a',{class:'mode',href:'#/k1'},h('img',{src:OPT.assets+'mascot/idea.png',class:'mi',alt:''}),h('b',{},'Kiểu 1 · Từng câu'),h('small',{},'Làm câu nào bấm Kiểm tra câu đó, xem giải thích ngay.')),
+   h('a',{class:'mode',href:'#/k2'},h('img',{src:OPT.assets+'mascot/fighting.png',class:'mi',alt:''}),h('b',{},'Kiểu 2 · Cả bài'),h('small',{},'Làm hết → Nộp bài → làm lại câu sai → Nộp lại → xem giải thích chi tiết.'))),
   h('h3',{},'⬇️ Tải tài liệu'),await downloads(),
   h('p',{class:'wc'},'Gồm '+T.parts.length+' phần: '+T.parts.map(p=>p.code).join(' · ')+'.')));
 }
@@ -342,7 +343,7 @@ async function practice(app,mode){
   PK.flow(fm,all,{allowBlank:true,unit:'câu',first:'Làm bài',retry:'Làm lại câu sai',final:'Xem đáp án',
    check:'✔ Nộp bài',recheck:'✔ Nộp lại',retryBtn:'↻ Làm lại câu sai',finalBtn:'👀 Xem đáp án & giải thích',reset:'⟲ Làm lại từ đầu',
    onCheck:()=>{ctxs.forEach(partScore);
-    sum.innerHTML='<table class="res"><tr><th>Phần</th><th>Đúng</th></tr>'+ctxs.filter(c=>c.items.length).map(c=>'<tr><td>'+c.p.paper+' '+c.p.name+'</td><td><b>'+c.items.filter(i=>i.ok).length+'/'+c.items.length+'</b></td></tr>').join('')+'</table>';upd()},
+    const tot=all.filter(i=>i.ok).length,pc=tot/all.length;sum.innerHTML='<div class="sumhd"><img src="'+OPT.assets+'mascot/'+(pc>=.8?'cheer':pc>=.5?'wink':'fighting')+'.png"><b>'+tot+'/'+all.length+'</b> '+(pc>=.8?'Tuyệt vời!':pc>=.5?'Khá lắm, cố thêm chút nữa nhé!':'Cố lên, làm lại câu sai nào!')+'</div><table class="res"><tr><th>Phần</th><th>Đúng</th></tr>'+ctxs.filter(c=>c.items.length).map(c=>'<tr><td>'+c.p.paper+' '+c.p.name+'</td><td><b>'+c.items.filter(i=>i.ok).length+'/'+c.items.length+'</b></td></tr>').join('')+'</table>';upd()},
    onStage:s=>{if(s==='final'){ctxs.forEach(c=>{c.showScript();c.body.revealHook&&c.body.revealHook()})}
     if(s==='first'){ctxs.forEach(c=>{if(c.scr)c.scr.hidden=true;c.card.querySelector('.pscore').innerHTML='';c.body.resetHook&&c.body.resetHook()});sum.innerHTML=''}}});
   const fb=fm.querySelector('.sbar .btns');const bc=fb&&fb.firstChild;
@@ -381,7 +382,7 @@ function lockView(app,done){
  const b=h('button',{class:'btn',type:'button'},'🔓 Mở đề');
  const go=async()=>{err.textContent='Đang mở…';try{await V.unlock(inp.value);done()}catch(e){err.textContent='Sai mật khẩu, thử lại nhé!'}};
  b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
- app.append(h('section',{class:'card lock'},h('img',{src:OPT.assets+'mascot/glasses.png',class:'lockm',alt:''}),h('h2',{style:'justify-content:center'},OPT.title||'Ngân hàng đề Peekaboo'),h('p',{},'Nhập mật khẩu lớp học để mở đề.'),inp,b,err));inp.focus()}
+ app.append(h('section',{class:'card lock'},h('img',{src:OPT.assets+'mascot/wink.png',class:'lockm',alt:''}),h('h2',{style:'justify-content:center'},OPT.title||'Ngân hàng đề Peekaboo'),h('p',{},'Nhập mật khẩu lớp học để mở đề.'),inp,b,err));inp.focus()}
 async function route(){
  const app=$('#app');B.cleanup&&B.cleanup();B.cleanup=null;app.innerHTML='';
  const r=(location.hash.replace(/^#\/?/,'')||'').split('/')[0];
