@@ -182,10 +182,11 @@ def exam():
     # R5
     p = P['R5']
     st = ''.join(f'<p>{e(x)}</p>' for x in p['story'].split('\n'))
+    fs5 = max(9.0, min(10.8, 10.8 * 1250 / max(1, len(p['story']))))  # long stories get smaller text so the page never overflows
     ex = ''.join(f'<div class="row"><span class="n e">0</span>{e(x["before"])} <span class="ex">{x["answer"]}</span> {e(x["after"])}</div>' for x in p['examples'])
     qs = ''.join(f'<div class="row"><span class="n">{q["no"]}</span>{e(q["before"])} {dots("dots l")} {e(q["after"])}</div>' for q in p['items'])
-    b.append(page(p, f'<div class="g2" style="grid-template-columns:38% 1fr;align-items:start"><div><div class="title" style="text-decoration:underline">{p["heading"]}</div>'
-                     f'<img class="frame" src="{IMG}{p["img"]}"></div><div class="small">{st}</div></div><div style="font-size:10.8pt"><b>Examples</b>{ex}<b>Questions</b>{qs}</div>'))
+    b.append(page(p, f'<div class="small" style="font-size:{fs5:.1f}pt;line-height:{1.5 if fs5>=10.8 else 1.4}"><div style="float:left;width:36%;margin:0 12px 4px 0"><div class="title" style="text-decoration:underline">{p["heading"]}</div>'
+                     f'<img class="frame" src="{IMG}{p["img"]}" style="width:100%"></div>{st}</div><div style="clear:both;font-size:{min(10.8, fs5 + 0.6):.1f}pt"><b>Examples</b>{ex}<b>Questions</b>{qs}</div>'))
     # R6
     p = P['R6']
     b.append(page(p, f'<div class="grow" style="flex:0 1 38%;min-height:120px"><img class="frame" src="{IMG}{p["img"]}"></div>'
