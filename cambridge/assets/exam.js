@@ -162,6 +162,40 @@ function linesPart(part,pg,items,mode){
    reset:()=>{it.ok=false;it.locked=c.locked=false;btn.classList.remove('ok','bad');kl&&kl.remove();kl=null;c.clear()}};
   items.push(it)});
 }
+/* ---------- cloze: passage with inline choice gaps (R&W Part 4) ---------- */
+function clozePart(part,panel,items){
+ const box=h('div',{class:'cloze'});panel.append(box);
+ if(part.bank){const ex=part.items.find(q=>q.example);const bk=h('div',{class:'czbank'});
+  if(ex)bk.append(h('span',{class:'czw ex'},ex.answer));part.bank.forEach(w=>bk.append(h('span',{class:'czw'},w)));box.before(bk)}
+ if(part.heading)box.append(h('h3',{class:'czh'},part.heading));
+ const body=h('div',{class:'czt'});box.append(body);
+ const byNo=Object.fromEntries(part.items.map(q=>[q.no,q]));
+ const fbs=h('div',{class:'czfb'});panel.append(fbs);
+ body.innerHTML=part.text.replace(/\[\[(\d+)\]\]/g,(m,n)=>'<span class="czslot" data-n="'+n+'"></span>');
+ body.querySelectorAll('.czslot').forEach(sl=>{
+  const q=byNo[+sl.dataset.n];if(!q)return;
+  if(q.example){sl.replaceWith(h('span',{class:'czex'},[].concat(q.answer)[0]));return}
+  if(part.open){const acc=[].concat(q.answer);const inp=PK.mkGap(7);inp.setAttribute('aria-label','Câu '+q.no);
+   const wrap=h('span',{class:'czin'},h('small',{},String(q.no)),inp);sl.replaceWith(wrap);
+   const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+acc.join(' / ')+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
+   const it=PK.gapItem(inp,{a:acc,ex:q.why||' '},{fb});const rs=it.reset;it.reset=()=>{rs();fb.hidden=true};items.push(it);return}
+  const ch=(q.options||part.bank).map((w,i)=>['ABCDEFGHIJ'[i],w]);let sel=null;
+  const btn=h('button',{type:'button',class:'czbtn'},h('small',{},String(q.no)),h('span',{class:'gv'},'chọn ▾'));sl.replaceWith(btn);
+  const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+q.answer+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
+  const show=()=>{btn.querySelector('.gv').textContent=sel||'chọn ▾';btn.classList.toggle('set',!!sel)};
+  btn.onclick=()=>{if(btn.disabled)return;openSheet('Câu '+q.no+': chọn từ đúng',ch,ch.find(c=>c[1]===sel)?.[0],L=>{sel=ch.find(c=>c[0]===L)[1];show()})};
+  const it={ok:false,locked:false,el:btn,
+   answered:()=>sel!=null,correct:()=>sel===q.answer,focus:()=>btn.focus(),
+   mark:ok=>{btn.classList.toggle('ok',ok);btn.classList.toggle('bad',!ok)},
+   lock:b=>{it.locked=b;btn.disabled=b},
+   retry:()=>{btn.classList.remove('bad');sel=null;show()},
+   reveal:()=>{fb.hidden=false;if(!it.ok){btn.querySelector('.gv').innerHTML=(sel?'<s>'+sel+'</s> ':'')+'<b>'+q.answer+'</b>'}},
+   reset:()=>{it.ok=false;sel=null;show();btn.disabled=false;btn.classList.remove('ok','bad');fb.hidden=true}};
+  items.push(it)});
+ if(part.titleQ){const t=part.titleQ;const tb=h('div',{class:'qa'});
+  tb.append(h('div',{class:'row'},h('span',{class:'qn'},String(t.no||6)),h('span',{class:'lab'},'Now choose the best name for this story.')));
+  panel.insertBefore(tb,fbs);items.push(choiceItem(tb,t.options,t.answer,{ex:t.why}))}
+}
 /* ---------------- part renderer ---------------- */
 // returns {items, el, manual}
 EX.renderPart=async(V,part,mount,mode)=>{
@@ -171,6 +205,7 @@ EX.renderPart=async(V,part,mount,mode)=>{
  if(part.audio){const au=h('audio',{controls:true,preload:'metadata'});au.src=await V.url(part.audio);
   rub.append(h('div',{class:'aud',style:'margin-top:8px'},h('span',{},'🎧 Audio:'),au));
   if(mode==='exam')au.controlsList='nodownload noplaybackrate'}
+ if(part.story){const st=h('div',{class:'story'});st.innerHTML=(part.storyTitle?'<h3 class="czh">'+part.storyTitle+'</h3>':'')+part.story;card.append(st)}
  const sheet=h('div',{class:'sheet'});card.append(sheet);
  const pages=h('div',{class:'pages'});const panel=h('div',{class:'apanel'});
  sheet.append(pages,panel);
@@ -184,9 +219,11 @@ EX.renderPart=async(V,part,mount,mode)=>{
   rub.append(h('div',{class:'wc lhint'},'👉 Chạm vào một tên, rồi chạm vào chấm tròn trên người đúng để nối. Muốn đổi thì chạm lại tên đó.'))}
  const head=(q,label)=>{const box=h('div',{class:'qa'+(q.example?' ex0':'')});const row=h('div',{class:'row'},h('span',{class:'qn',style:q.example?'background:#bbb':''},q.example?'0':String(q.no)));
   if(label){const l=h('span',{class:'lab'});l.innerHTML=label;row.append(l)}box.append(row);panel.append(box);return box};
- for(const q of (part.names?[]:part.items||[])){
+ if(part.type==='cloze'){sheet.style.gridTemplateColumns='1fr';clozePart(part,panel,items)}
+ for(const q of (part.names||part.type==='cloze'?[]:part.items||[])){
   if(part.type==='choice'){
    const box=head(q,q.text);
+   if(q.img){const im=h('img',{class:'qimg',alt:'Tranh câu '+q.no+': A, B, C',loading:'lazy'});im.src=await V.url(q.img);box.append(im)}
    if(q.example){box.append(h('div',{},'Ví dụ: ',h('b',{},q.answer)));continue}
    items.push(choiceItem(box,q.options||part.options,q.answer,{ex:q.ex,words:part.words,keyText:q.keyText}))}
   else if(part.type==='gap'){

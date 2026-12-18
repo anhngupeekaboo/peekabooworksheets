@@ -89,3 +89,26 @@
 .lname:disabled:not(.ex){cursor:default}
 .lhint{margin-top:6px}
 @media(max-width:700px){.lname{font-size:12px;padding:2px 7px}.ldot{width:22px;height:22px}}
+
+/* cloze (R&W Part 4) */
+.cloze{border:2px solid var(--y2);border-radius:14px;padding:12px 14px;background:#fff}
+.czh{margin:0 0 6px;text-align:center;color:var(--deep)}
+.czt{font-size:17px;line-height:2.1}
+.czex{font-weight:800;text-decoration:underline;color:#777}
+.czbtn{display:inline-flex;gap:4px;align-items:center;border:2px dashed var(--deep,#2a6fdb);background:#f4f8ff;border-radius:10px;padding:0 8px;font:700 16px Nunito,sans-serif;color:var(--deep,#2a6fdb);line-height:1.6;cursor:pointer;vertical-align:baseline}
+.czbtn small{font-size:11px;background:var(--deep,#2a6fdb);color:#fff;border-radius:8px;padding:0 5px}
+.czbtn.set{border-style:solid;background:#fff}
+.czbtn.ok{border-color:#1e9e57;color:#1e9e57}.czbtn.ok small{background:#1e9e57}
+.czbtn.bad{border-color:#d64545;color:#d64545}.czbtn.bad small{background:#d64545}
+.czbtn s{color:#d64545}.czbtn b{color:#1e9e57}
+.czfb{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.czbank{display:flex;flex-wrap:wrap;gap:6px 8px;border:2px solid var(--y2);border-radius:12px;padding:8px 10px;margin-bottom:8px;background:#fffdf4}
+.czw{padding:2px 10px;border-radius:10px;background:#fff;border:1px solid #ddd;font-weight:700}
+.czw.ex{text-decoration:line-through;color:#999}
+.cloze+.qa,.czfb{margin-top:10px}
+.story{border:2px solid var(--y2);border-radius:14px;padding:12px 14px;background:#fff;font-size:16.5px;line-height:1.65;margin-top:10px}
+.czin{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.czin small{font-size:11px;background:var(--deep,#2a6fdb);color:#fff;border-radius:8px;padding:0 5px}
+.czin input.gap{font-size:16px}
+
+.qimg{display:block;width:100%;max-width:620px;border-radius:10px;border:1px solid #e6e1f0;margin:8px 0 6px;background:#fff}
