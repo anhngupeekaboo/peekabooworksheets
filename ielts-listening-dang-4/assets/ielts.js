@@ -170,11 +170,12 @@ IE.bookPart=(box,fm,T)=>{let items=[];let n=T.start;
   if(d.h){box.append(h('h3',{class:'grp',html:d.h}));return}
   if(d.note){box.append(h('div',{class:'bnote',html:d.note}));return}
   if(d.box){ /* matching block */
-   const L=d.box.map((_,j)=>'ABCDEFGH'[j]);
-   box.append(h('div',{class:'lbox'},h('div',{class:'lbt',html:d.title||'Options'}),...d.box.map((t,j)=>h('div',{class:'lbi'},h('b',{},L[j]),h('span',{html:t})))));
+   const L=d.box.map((_,j)=>'ABCDEFGHIJKLMN'[j]);
+   if(d.map)box.append(h('div',{class:'lbox lmap'},h('div',{class:'lbt',html:d.title||'Map'}),h('img',{src:d.map,alt:d.title||'Map',class:'mapimg'})));
+   else box.append(h('div',{class:'lbox'},h('div',{class:'lbt',html:d.title||'Options'}),...d.box.map((t,j)=>h('div',{class:'lbi'},h('b',{},L[j]),h('span',{html:t})))));
    d.items.forEach(it=>{
     const sel=h('select',{class:'wsel','aria-label':'Câu '+n},h('option',{value:''},'—'),...L.map(x=>h('option',{value:x},x)));
-    const fb=h('div',{class:'fb',hidden:true,html:'<span class="k">Đáp án: '+L[it[1]]+' – '+d.box[it[1]]+'</span><br>'+it[2]});
+    const fb=h('div',{class:'fb',hidden:true,html:'<span class="k">Đáp án: '+L[it[1]]+(d.box[it[1]]?' – '+d.box[it[1]]:'')+'</span><br>'+it[2]});
     box.append(h('div',{class:'q'},h('div',{class:'row mrow'},h('span',{class:'qn'},n),h('span',{class:'mi',html:it[0]}),sel),fb));
     items.push(PK.selGap(sel,{a:L[it[1]]},fb));n++});
    return}

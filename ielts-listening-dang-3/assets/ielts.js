@@ -161,3 +161,32 @@ IE.bookMCQ=(box,fm,T)=>{let items=[];let n=T.start;
  });
  PK.flow(fm,items)};
 })();
+/* ===== Dạng 4: full Part = MCQ + matching (letter box) + note completion ===== */
+(function(){
+const PK=window.PK,h=PK.h,IE=window.IE;
+const C=s=>PK.norm(s).replace(/[^a-z0-9']/g,'');
+IE.bookPart=(box,fm,T)=>{let items=[];let n=T.start;
+ T.qs.forEach(d=>{
+  if(d.h){box.append(h('h3',{class:'grp',html:d.h}));return}
+  if(d.note){box.append(h('div',{class:'bnote',html:d.note}));return}
+  if(d.box){ /* matching block */
+   const L=d.box.map((_,j)=>'ABCDEFGHIJKLMN'[j]);
+   if(d.map)box.append(h('div',{class:'lbox lmap'},h('div',{class:'lbt',html:d.title||'Map'}),h('img',{src:d.map,alt:d.title||'Map',class:'mapimg'})));
+   else box.append(h('div',{class:'lbox'},h('div',{class:'lbt',html:d.title||'Options'}),...d.box.map((t,j)=>h('div',{class:'lbi'},h('b',{},L[j]),h('span',{html:t})))));
+   d.items.forEach(it=>{
+    const sel=h('select',{class:'wsel','aria-label':'Câu '+n},h('option',{value:''},'—'),...L.map(x=>h('option',{value:x},x)));
+    const fb=h('div',{class:'fb',hidden:true,html:'<span class="k">Đáp án: '+L[it[1]]+(d.box[it[1]]?' – '+d.box[it[1]]:'')+'</span><br>'+it[2]});
+    box.append(h('div',{class:'q'},h('div',{class:'row mrow'},h('span',{class:'qn'},n),h('span',{class:'mi',html:it[0]}),sel),fb));
+    items.push(PK.selGap(sel,{a:L[it[1]]},fb));n++});
+   return}
+  if(d.gap){ /* note completion: d.gap = 'text ___ text', d.a = [answers], d.ex */
+   const [a,b]=d.gap.split('___');
+   const inp=PK.mkGap(Math.max(7,d.a[0].length*0.7+2));inp.setAttribute('aria-label','Câu '+n);
+   const fb=h('div',{class:'fb',hidden:true,html:'<span class="k">Đáp án: '+d.a.join(' / ')+'</span><br>'+d.ex});
+   box.append(h('div',{class:'q'},h('div',{class:'row'},h('span',{class:'qn'},n),h('span',{html:a}),inp,h('span',{html:b||''})),fb));
+   const it=PK.gapItem(inp,{a:d.a,ex:1},{fb});it.correct=()=>{const x=C(inp.value);return x!==''&&d.a.some(y=>C(y)===x)};items.push(it);n++;return}
+  if(d.two){items=items.concat(IE.pickTwo(box,{q:d.q,opts:d.opts,a:d.a,ex:d.ex},n+'–'+(n+1)));n+=2;return}
+  if(Array.isArray(d)){items=items.concat(PK.mcq(box,[{q:d[0],opts:d[1],a:d[2],ex:d[3]}],n));n+=1}
+ });
+ PK.flow(fm,items)};
+})();
