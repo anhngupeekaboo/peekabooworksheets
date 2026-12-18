@@ -223,6 +223,7 @@ EX.renderPart=async(V,part,mount,mode)=>{
  for(const q of (part.names||part.type==='cloze'?[]:part.items||[])){
   if(part.type==='choice'){
    const box=head(q,q.text);
+   if(q.img){const im=h('img',{class:'qimg',alt:'Tranh câu '+q.no+': A, B, C',loading:'lazy'});im.src=await V.url(q.img);box.append(im)}
    if(q.example){box.append(h('div',{},'Ví dụ: ',h('b',{},q.answer)));continue}
    items.push(choiceItem(box,q.options||part.options,q.answer,{ex:q.ex,words:part.words,keyText:q.keyText}))}
   else if(part.type==='gap'){
