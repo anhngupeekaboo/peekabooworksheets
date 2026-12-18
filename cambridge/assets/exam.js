@@ -201,6 +201,7 @@ EX.renderPart=async(V,part,mount,mode)=>{
  if(part.audio){const au=h('audio',{controls:true,preload:'metadata'});au.src=await V.url(part.audio);
   rub.append(h('div',{class:'aud',style:'margin-top:8px'},h('span',{},'🎧 Audio:'),au));
   if(mode==='exam')au.controlsList='nodownload noplaybackrate'}
+ if(part.story){const st=h('div',{class:'story'});st.innerHTML=(part.storyTitle?'<h3 class="czh">'+part.storyTitle+'</h3>':'')+part.story;card.append(st)}
  const sheet=h('div',{class:'sheet'});card.append(sheet);
  const pages=h('div',{class:'pages'});const panel=h('div',{class:'apanel'});
  sheet.append(pages,panel);
