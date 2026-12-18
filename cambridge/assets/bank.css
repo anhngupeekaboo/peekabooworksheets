@@ -159,3 +159,15 @@ body.pres .psg{font-size:21px}
 .mi{height:64px;width:auto;display:block;margin-bottom:4px}
 .fb{position:relative}.fbm{float:right;height:54px;width:auto;margin:-4px -4px 0 8px}
 .sumhd{display:flex;align-items:center;gap:12px;font:800 22px 'Baloo 2',sans-serif;color:#4a3200;margin:6px 0}.sumhd img{height:80px}.sumhd b{color:var(--rose);font-size:30px}
+.paper{background:#fffdf3;border:2px solid var(--y2);border-radius:20px;padding:10px 14px;margin:12px 0}
+.paper h3{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:22px}.paper h3 small{font:700 14px Nunito,sans-serif;color:var(--mute)}
+.paper .mh{height:44px}
+.paper .modes{margin:6px 0 4px}
+.psw{display:inline-flex;background:#fff;border:2px solid var(--y2);border-radius:999px;padding:3px;gap:3px}
+.psw a{text-decoration:none;color:#4a3200;font:800 15px Nunito,sans-serif;padding:5px 14px;border-radius:999px}
+.psw a.on{background:var(--y);}
+.clip{border:2px solid var(--sky2);background:#fff;color:var(--deep);border-radius:999px;padding:3px 12px;font:800 14px Nunito,sans-serif;margin-left:auto}
+.clip+.ck{margin-left:6px}
+.clip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.clip.big{display:inline-block;margin:0 0 10px;padding:7px 18px;font-size:16px}
+.clip.top{display:inline-block;margin:0 0 6px}
