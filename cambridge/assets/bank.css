@@ -285,3 +285,8 @@ body.pres .psg{font-size:21px}
 .wprompt p{margin:0 0 6px}
 .pic.r2img{text-align:center;margin-bottom:10px}.pic.r2img img{max-height:220px;width:auto;margin:0 auto;border-radius:12px}
 .ch.t3p{flex-wrap:wrap;gap:6px}.ch.t3p button{height:auto;padding:7px 12px;font-weight:700}
+
+/* PET: sentence bank (Reading Part 4) and people photos (Reading Part 2) */
+.sbank{background:#fffbea;border:2px solid #f1e3b4;border-radius:16px;padding:10px 14px;margin:12px 0;font-size:16px;line-height:1.5}
+.sbank p{margin:0 0 6px}.sbank b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--y);margin-right:6px}
+.qface{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none;margin-right:4px}
