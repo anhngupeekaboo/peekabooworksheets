@@ -89,9 +89,9 @@ function swatchItem(box,colours,answer){
  const btns=colours.map(c=>{const b=h('button',{type:'button',class:'sw',title:c,'aria-label':c,'aria-pressed':'false',style:'background:'+(COLOURS[c]||c)});
   b.onclick=()=>{if(b.disabled)return;sel=c;btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};return b});
  wrap.append(...btns);box.append(wrap);
- const it={answered:()=>sel!=null,correct:()=>sel===answer,focus:()=>btns[0].focus(),
+ const it={answered:()=>sel!=null,correct:()=>Array.isArray(answer)?answer.includes(sel):sel===answer,focus:()=>btns[0].focus(),
   lock:b=>btns.forEach(x=>x.disabled=b),retry:()=>{sel=null;btns.forEach(x=>x.setAttribute('aria-pressed','false'))},
-  reveal:()=>btns.forEach(x=>{x.style.outline=x.title===answer?'4px solid var(--ok)':'';}),
+  reveal:()=>btns.forEach(x=>{x.style.outline=(Array.isArray(answer)?answer.includes(x.title):x.title===answer)?'4px solid var(--ok)':'';}),
   reset:()=>{sel=null;btns.forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false');x.style.outline=''})}};
  return it}
 
