@@ -92,6 +92,7 @@ img{max-width:100%;display:block}
 .cov .mt{background:var(--ink);color:var(--y);border-radius:16px;padding:6px 18px;font:800 22pt/1.1 "Baloo 2";text-align:center}.cov .mt small{display:block;font:800 9pt Nunito;letter-spacing:2px;color:#fff5cc}
 .cov .facts{display:flex;gap:10px}.cov .facts div{flex:1;background:var(--y4);border:2px solid var(--y2);border-radius:14px;padding:8px 12px;font:800 11pt Nunito;color:var(--ink)}.cov .facts span{display:block;font:700 9pt Nunito;color:#998;letter-spacing:1px}
 .cov .box{border:2px dashed var(--y2);border-radius:16px;padding:8px 16px;font-size:10.8pt;width:auto;height:auto;display:block;text-align:left;font-family:Nunito;color:inherit}.cov .box h3{font:800 11.5pt Nunito;color:var(--ink);margin:0 0 3px;letter-spacing:1px}.cov .box p{margin:2px 0}
+.cov h1{font-size:40pt}.cov .score{width:100%;border-collapse:separate;border-spacing:0 6px;font-family:Nunito}.cov .score th{font:800 9pt Nunito;color:#998;letter-spacing:1px;text-align:left;padding:0 14px}.cov .score th:last-child{text-align:center}.cov .score td{background:var(--y4);border:2px solid var(--y2);border-width:2px 0;padding:8px 14px;font-size:13pt;color:var(--ink)}.cov .score td:first-child{border-left-width:2px;border-radius:14px 0 0 14px}.cov .score td:last-child{border-right-width:2px;border-radius:0 14px 14px 0}.cov .score td small{display:block;font:700 9.5pt Nunito;color:#998}.cov .score .sc{width:52mm;text-align:center;font:800 18pt "Baloo 2";white-space:nowrap}.cov .score .sc span{display:inline-block;width:22mm;border-bottom:2.5px solid var(--ink);margin-right:6px;height:1em}.cov .score .tot td{background:var(--y);border-color:var(--y)}
 .cov .mas{position:absolute;right:4mm;bottom:2mm;height:62mm;opacity:.95}
 /* key / vocab / dictation */
 .top{display:flex;align-items:center;gap:12px;background:var(--y);border-radius:18px;padding:6px 16px 6px 8px;margin-bottom:8px}
@@ -169,29 +170,31 @@ YLE_TIME = {'Starters': {'Listening': 'about 20 minutes', 'Reading & Writing': '
             'Flyers': {'Listening': 'about 25 minutes', 'Reading & Writing': '40 minutes'}}
 
 
-def cover(paper):
+def cover():
     lv = T['title'].split(' ·')[0].strip()
     mt = re.search(r'(\d+)\s*$', T['title']); mt = mt.group(1) if mt else ''
-    ps = [p for p in T['parts'] if p['paper'] == paper]
-    nq = sum(NQ[p['code']] or (1 if p['type'] == 'write' else 0) for p in ps)
-    if lv in PAPER_INFO:
-        tm, ins, inf = PAPER_INFO[lv][paper]
-    else:
-        tm = YLE_TIME.get(lv, {}).get(paper, f'{sum(int(p["time"]) for p in ps)} minutes')
-        ins = ['Do not open this question paper until you are told to do so.', '<b>Write your name and class on this question paper.</b>',
-               ('Listen carefully to the instructions for each part.' if paper == 'Listening' else 'Read the instructions for each part carefully.'),
-               'Answer all the questions.', 'You will need a pen or pencil' + (' and some coloured pencils.' if paper == 'Listening' else '.')]
-        inf = (['You will hear each piece <b>twice</b>.'] if paper == 'Listening' else []) + [f'There are {len(ps)} parts and {nq} questions.']
-    name = 'Reading and Writing' if paper.startswith('Reading') else paper
-    mas = 'music' if paper == 'Listening' else 'glasses'
+    papers = []
+    for p in T['parts']:
+        if p['paper'] not in papers: papers.append(p['paper'])
+    rows, tot = [], 0
+    for paper in papers:
+        ps = [p for p in T['parts'] if p['paper'] == paper]
+        nq = sum(NQ[p['code']] or (1 if p['type'] == 'write' else 0) for p in ps); tot += nq
+        tm = PAPER_INFO[lv][paper][0] if lv in PAPER_INFO else YLE_TIME.get(lv, {}).get(paper, f'{sum(int(p["time"]) for p in ps)} minutes')
+        rows.append(('Reading and Writing' if paper.startswith('Reading') else paper, tm, len(ps), nq))
+    ins = ['Do not open this question paper until you are told to do so.', '<b>Write your name and class on this question paper.</b>',
+           'Read or listen to the instructions for each part carefully.', 'Answer all the questions.',
+           'Listening: you will hear each piece <b>twice</b>.']
+    if lv in PAPER_INFO: ins.append('Write your answers on the answer sheet. Parts 6 and 7: write in pen or pencil.')
+    else: ins.append('You will need a pen or pencil and some coloured pencils.')
     li = lambda xs: ''.join(f'<p>\u2022 {x}</p>' for x in xs)
+    tr = ''.join(f'<tr><td><b>{n}</b><small>{t} \u00b7 {k} parts</small></td><td class="sc"><span></span>/ {q}</td></tr>' for n, t, k, q in rows)
     return (f'<section class="cov"><div class="band"><img src="{MAS}cheer.png"><div><small>PEEKABOO ENGLISH CENTER</small><b>Cambridge English Mock Tests</b></div></div>'
             '<div class="cand"><div>Candidate name</div><div>Class</div><div>Date</div></div>'
-            f'<div class="hero"><div><div class="lvl">{LEVEL.get(lv, lv)}</div><h1>{name}</h1></div><div class="mt"><small>MOCK TEST</small>{mt}</div></div>'
-            f'<div class="facts"><div><span>TIME</span>{tm}</div><div><span>QUESTIONS</span>{nq} questions · {len(ps)} parts</div></div>'
-            f'<div class="box"><h3>INSTRUCTIONS TO CANDIDATES</h3>{li(ins)}</div>'
-            f'<div class="box" style="margin-right:60mm"><h3>INFORMATION FOR CANDIDATES</h3>{li(inf)}<p style="margin-top:6px;color:#998">Good luck! \u2728</p></div>'
-            f'<img class="mas" src="{MAS}{mas}.png"></section>')
+            f'<div class="hero"><div><div class="lvl">Cambridge English</div><h1>{LEVEL.get(lv, lv)}</h1></div><div class="mt"><small>MOCK TEST</small>{mt}</div></div>'
+            f'<table class="score"><tr><th>PAPER</th><th>SCORE</th></tr>{tr}<tr class="tot"><td><b>TOTAL</b><small>{tot} questions</small></td><td class="sc"><span></span>/ {tot}</td></tr></table>'
+            f'<div class="box" style="margin-right:58mm"><h3>INSTRUCTIONS TO CANDIDATES</h3>{li(ins)}<p style="margin-top:6px;color:#998">Good luck! \u2728</p></div>'
+            f'<img class="mas" src="{MAS}glasses.png"></section>')
 
 
 DUAL = {'KET': [('R4', 'R5'), ('R6', 'R7')]}
@@ -201,10 +204,8 @@ def exam():
     b = []
     lv = T['title'].split(' ·')[0].strip()
     pairs = {a: c for a, c in DUAL.get(lv, [])}; seconds = set(pairs.values())
-    seen = set()
+    seen = set(); b.append(cover())
     for p in T['parts']:
-        if p['paper'] not in seen:
-            seen.add(p['paper']); b.append(cover(p['paper']))
         if p['code'] in seen: continue
         if p['code'] in pairs and pairs[p['code']] in P:
             q = P[pairs[p['code']]]
