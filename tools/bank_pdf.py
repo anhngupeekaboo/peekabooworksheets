@@ -173,7 +173,7 @@ def cover(paper):
     lv = T['title'].split(' ·')[0].strip()
     mt = re.search(r'(\d+)\s*$', T['title']); mt = mt.group(1) if mt else ''
     ps = [p for p in T['parts'] if p['paper'] == paper]
-    nq = sum(NQ[p['code']] for p in ps)
+    nq = sum(NQ[p['code']] or (1 if p['type'] == 'write' else 0) for p in ps)
     if lv in PAPER_INFO:
         tm, ins, inf = PAPER_INFO[lv][paper]
     else:
