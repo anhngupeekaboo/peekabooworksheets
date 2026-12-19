@@ -193,7 +193,7 @@ def cover():
             '<div class="cand"><div>Candidate name</div><div>Class</div><div>Date</div></div>'
             f'<div class="hero"><div><div class="lvl">Cambridge English</div><h1>{LEVEL.get(lv, lv)}</h1></div><div class="mt"><small>MOCK TEST</small>{mt}</div></div>'
             f'<table class="score"><tr><th>PAPER</th><th>SCORE</th></tr>{tr}<tr class="tot"><td><b>TOTAL</b><small>{tot} questions</small></td><td class="sc"><span></span>/ {tot}</td></tr></table>'
-            f'<div class="box" style="margin-right:58mm"><h3>INSTRUCTIONS TO CANDIDATES</h3>{li(ins)}<p style="margin-top:6px;color:#998">Good luck! \u2728</p></div>'
+            f'<div class="box" style="margin-right:58mm"><h3>INSTRUCTIONS TO CANDIDATES</h3>{li(ins)}<p style="margin-top:6px;color:#998">Good luck!</p></div>'
             f'<img class="mas" src="{MAS}glasses.png"></section>')
 
 
