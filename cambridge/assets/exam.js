@@ -357,9 +357,15 @@ EX.print=async(V,part,kind,level)=>{
  const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';window.removeEventListener('afterprint',done)};
  window.addEventListener('afterprint',done);
  window.print()};
+const TK='pk-teacher';const TH='aa3cd0a3477fc783b729ce8e8bde23c4eafb3b7f1e48f6f8a972e7527016fa8b';
+EX.keyGate=async()=>{if(sessionStorage.getItem(TK)===TH)return true;
+ const pw=window.prompt('Nhập mật khẩu giáo viên để in đáp án:');if(pw==null)return false;
+ const d=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw.trim())))).map(b=>b.toString(16).padStart(2,'0')).join('');
+ if(d===TH){sessionStorage.setItem(TK,TH);return true}PK.toast?PK.toast('Sai mật khẩu giáo viên'):alert('Sai mật khẩu giáo viên');return false};
+EX.printKey=async(V,part,level)=>{if(await EX.keyGate())EX.print(V,part,'key',level)};
 EX.printBar=(V,part,level)=>{
  const b1=h('button',{class:'btn ghost',type:'button'},'🖨 In đề');const b2=h('button',{class:'btn ghost',type:'button'},'🖨 In đáp án');
- b1.onclick=()=>EX.print(V,part,'ws',level);b2.onclick=()=>EX.print(V,part,'key',level);
+ b1.onclick=()=>EX.print(V,part,'ws',level);b2.onclick=()=>EX.printKey(V,part,level);
  return h('div',{class:'btns pbar'},b1,b2)};
 
 /* ---------------- shields (ước lượng) ---------------- */
@@ -406,7 +412,7 @@ EX.app=async(opt)=>{
    const pp=p.parts.map(x=>Object.assign({paperName:p.name},x));
    if(!test.practiceOnly){const pb=h('div',{class:'btns pbar'});
     const b1=h('button',{class:'btn ghost',type:'button'},'🖨 In cả '+p.name);b1.onclick=()=>EX.print(V,pp,'ws',index.level+' · '+test.title);
-    const b2=h('button',{class:'btn ghost',type:'button'},'🖨 In đáp án '+p.name);b2.onclick=()=>EX.print(V,pp,'key',index.level+' · '+test.title);
+    const b2=h('button',{class:'btn ghost',type:'button'},'🖨 In đáp án '+p.name);b2.onclick=()=>EX.printKey(V,pp,index.level+' · '+test.title);
     pb.append(b1,b2);c.append(pb)}
    if(!test.practiceOnly)c.append(h('p',{},h('a',{class:'btn gold',href:'#/t/'+test.id+'/full/'+p.code,style:'text-decoration:none;display:inline-block'},'⏱ Thi thử cả '+p.name)))})}
  async function practicePart(test,code){
