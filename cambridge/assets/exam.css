@@ -114,3 +114,28 @@
 .qimg{display:block;width:100%;max-width:620px;border-radius:10px;border:1px solid #e6e1f0;margin:8px 0 6px;background:#fff}
 .grp{margin:18px 0 8px;color:var(--deep);font-size:1.05rem}
 .tile.mock{background:linear-gradient(135deg,#fff7d6,#ffe9a8)}
+/* ---- print mode ---- */
+#printArea{display:none}
+.pbar{margin:8px 0 4px;flex-wrap:wrap}
+@media print{
+ body.printing>*:not(#printArea){display:none!important}
+ body.printing #printArea{display:block}
+ #printArea{font:12.5pt/1.5 Nunito,Arial,sans-serif;color:#000}
+ #printArea .pbrk{break-before:page}
+ #printArea .ph{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:4px;margin-bottom:8px;font-size:10.5pt}
+ #printArea h2{font-size:15pt;margin:4px 0 6px}#printArea h3{font-size:13pt;margin:8px 0 4px}
+ #printArea .prub{margin:4px 0 8px}
+ #printArea .pimg{max-width:100%;max-height:120mm;display:block;margin:6px auto}
+ #printArea .pqimg{max-width:70%;max-height:45mm}
+ #printArea .pfig{position:relative;display:block;margin:6px auto;width:fit-content}
+ #printArea .pmk,#printArea .pnm{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #000;border-radius:50%;min-width:1.5em;text-align:center;font-weight:800;font-size:10pt}
+ #printArea .pnm{border-radius:6px;padding:0 4px}
+ #printArea .pl{display:inline-block;min-width:32mm;border-bottom:1px dotted #000;height:1em}
+ #printArea .pl.wide{display:block;width:100%;height:9mm}
+ #printArea .pbank{border:1.5px solid #000;border-radius:8px;padding:6px 10px;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+ #printArea .pdopts{border:1.5px solid #000;border-radius:8px;padding:6px 10px;margin:6px 0;columns:2}
+ #printArea ol{display:block!important;columns:auto!important;list-style:none;padding:0;margin:6px 0}#printArea ol li{display:block!important;margin:6px 0;break-inside:avoid;width:auto!important}
+ #printArea .pkey li{margin:4px 0}#printArea .pk{font-weight:800;text-decoration:underline}
+ #printArea .ptr{font-size:11pt}
+ #printArea .popts td{padding:2px 12px 2px 0}
+}
