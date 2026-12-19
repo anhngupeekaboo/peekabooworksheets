@@ -6,7 +6,7 @@ const OPT={format:'A4',printBackground:true,displayHeaderFooter:true,
   headerTemplate:'<div style="width:100%;font:700 8px Arial;color:#b07a00;text-align:center;letter-spacing:1px">ANHNGUPEEKABOO.COM – 0888545159</div>',
   footerTemplate:'<div style="width:100%;font:600 8px Arial;color:#999;display:flex;justify-content:space-between;padding:0 11mm"><span>Compiled &amp; Designed by Peekaboo English Center</span><span><span class="pageNumber"></span>/<span class="totalPages"></span></span></div>'};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:711,height:1000}});  // A4 width minus margins, so overflow checks match the PDF
-for(const n of ['exam','key','vocab','dictation']){
+for(const n of (process.env.ONLY||'exam,key,vocab,dictation').split(',')){
  await p.goto('file://'+require('path').resolve(H)+'/'+n+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
  await p.emulateMedia({media:'print'});
  const over=await p.evaluate(()=>[...document.querySelectorAll('.pg,.pg .body')].map((x,i)=>x.scrollHeight>x.clientHeight+2?('page '+(i+1)+' overflow '+(x.scrollHeight-x.clientHeight)):null).filter(Boolean));const cut=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map((pg,i)=>{const B=pg.getBoundingClientRect().bottom;const m=Math.max(...[...pg.querySelectorAll('*')].map(x=>x.getBoundingClientRect().bottom));return m>B+2?('page '+(i+1)+' cut '+Math.round(m-B)+'px'):null}).filter(Boolean));over.push(...cut);

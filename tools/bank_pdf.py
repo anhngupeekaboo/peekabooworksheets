@@ -76,6 +76,23 @@ img{max-width:100%;display:block}
 .p7{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.p7 img{border-radius:10px;width:100%}
 .title{text-align:center;font:800 14pt "Baloo 2";color:var(--ink)}
 .small{font-size:10.8pt;line-height:1.5}.small p{margin:0 0 4px}
+/* two parts on one sheet (KET R4+R5, R6+R7) */
+.pg.dual{gap:5mm}.hp{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.hp .hdr img.m{height:40px}.hp .hdr .t b{font-size:16pt}.hp .rub{padding:3px 10px;margin:0 0 5px}
+.hp .psg{font-size:10pt!important;line-height:1.62!important}.hp .psg p{margin:0 0 2px}.hp .ctab{font-size:9.6pt;padding:3px 10px;gap:0 10px}.hp .title{font-size:12.5pt}
+.pg.dual.r45 .hp:first-child{flex:0 0 auto}.pg.dual.r45 .hp:first-child .body{flex:none}
+.hp .lines div{height:24px}.hp .p7 img{max-height:44mm;width:auto;margin:0 auto}.hp .wp{font-size:10.4pt;padding:4px 10px}.hp .wp p{margin:0 0 2px}.hp .wp ul{margin:2px 0}
+/* cover page */
+.cov{height:266mm;break-after:page;display:flex;flex-direction:column;gap:5mm;position:relative}
+.cov .band{display:flex;align-items:center;gap:14px;background:var(--y);border-radius:22px;padding:10px 18px}
+.cov .band img{height:74px}.cov .band b{font:800 22pt/1 "Baloo 2";color:var(--ink);display:block}.cov .band small{font:800 10pt Nunito;color:#7a5a00;letter-spacing:2px}
+.cov .cand{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:10px}.cov .cand div{border:2.5px solid var(--y2);border-radius:14px;padding:6px 12px;font:800 9.5pt Nunito;color:#7a5a00;height:58px}
+.cov .hero{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:4px solid var(--y);padding:4mm 0 3mm}
+.cov .lvl{font:800 15pt "Baloo 2";color:#7a5a00}.cov h1{font:800 50pt/1 "Baloo 2";color:var(--ink);margin:2mm 0 0}
+.cov .mt{background:var(--ink);color:var(--y);border-radius:16px;padding:6px 18px;font:800 22pt/1.1 "Baloo 2";text-align:center}.cov .mt small{display:block;font:800 9pt Nunito;letter-spacing:2px;color:#fff5cc}
+.cov .facts{display:flex;gap:10px}.cov .facts div{flex:1;background:var(--y4);border:2px solid var(--y2);border-radius:14px;padding:8px 12px;font:800 11pt Nunito;color:var(--ink)}.cov .facts span{display:block;font:700 9pt Nunito;color:#998;letter-spacing:1px}
+.cov .box{border:2px dashed var(--y2);border-radius:16px;padding:8px 16px;font-size:10.8pt;width:auto;height:auto;display:block;text-align:left;font-family:Nunito;color:inherit}.cov .box h3{font:800 11.5pt Nunito;color:var(--ink);margin:0 0 3px;letter-spacing:1px}.cov .box p{margin:2px 0}
+.cov .mas{position:absolute;right:4mm;bottom:2mm;height:62mm;opacity:.95}
 /* key / vocab / dictation */
 .top{display:flex;align-items:center;gap:12px;background:var(--y);border-radius:18px;padding:6px 16px 6px 8px;margin-bottom:8px}
 .top img{height:58px}.top h1{font:800 20pt/1 "Baloo 2";color:var(--ink);margin:0}.top .s{font-weight:800;color:#7a5a00}
@@ -116,6 +133,9 @@ def top(sub, mascot='stars'):
 def dots(c='dots'): return f'<span class="{c}"></span>'
 
 
+HALF = [False]
+
+
 def page(p, body, who=False, flow=False):
     m = MASCOT.get(p['code'], MASCOT.get(p['code'][0], 'stars'))
     nq = NQ[p['code']]
@@ -123,8 +143,10 @@ def page(p, body, who=False, flow=False):
     w = ('<div class="who"><span>Name: ......................................................</span>'
          '<span>Class: ..................</span><span>Score: ........ / ........</span></div>') if who else ''
     intro = f'<div class="intro">{e(p["intro"])}</div>' if p.get('intro') else ''
-    return (f'<section class="pg{" flow" if flow else ""}"><div class="hdr"><img class="m" src="{MAS}{m}.png"><div class="t"><small>{e(T["title"].upper())} · {p["paper"].upper()}</small>'
-            f'<b>{p["name"]}</b></div><span class="chip">{chip}</span></div>{w}<div class="rub">{e(p["rubric"])}</div>{intro}<div class="body">{body}</div></section>')
+    tag = 'div class="hp"' if HALF[0] else f'section class="pg{" flow" if flow else ""}"'
+    end = 'div' if HALF[0] else 'section'
+    return (f'<{tag}><div class="hdr"><img class="m" src="{MAS}{m}.png"><div class="t"><small>{e(T["title"].upper())} · {p["paper"].upper()}</small>'
+            f'<b>{p["name"]}</b></div><span class="chip">{chip}</span></div>{w}<div class="rub">{e(p["rubric"])}</div>{intro}<div class="body">{body}</div></{end}>')
 
 
 def gaps(t, ex):
@@ -133,10 +155,63 @@ def gaps(t, ex):
     return ''.join(f'<p>{x}</p>' for x in t.split('\n'))
 
 
+LEVEL = {'KET': 'A2 Key for Schools', 'PET': 'B1 Preliminary for Schools', 'Starters': 'Pre A1 Starters', 'Movers': 'A1 Movers', 'Flyers': 'A2 Flyers'}
+PAPER_INFO = {  # (time, instructions, information)
+    'KET': {'Listening': ('approximately 35 minutes (including 6 minutes\u2019 transfer time)',
+                          ['Do not open this question paper until you are told to do so.', '<b>Write your name and class on this question paper.</b>', 'Listen to the instructions for each part of the paper carefully.', 'Answer all the questions.', 'While you are listening, write your answers on the question paper.', 'You will have 6 minutes at the end of the test to copy your answers onto the answer sheet. Use a pencil.'],
+                          ['You will hear each piece <b>twice</b>.', 'There are 5 parts to the test.']),
+            'Reading & Writing': ('1 hour',
+                          ['Do not open this question paper until you are told to do so.', '<b>Write your name and class on this question paper.</b>', 'Read the instructions for each part of the paper carefully.', 'Answer all the questions.', 'Write your answers on the answer sheet. Use a pencil.', 'You <b>must</b> complete the answer sheet within the time limit.'],
+                          ['There are 7 parts to the test.', 'Parts 6 and 7: write your answers in pen or pencil.'])},
+}
+YLE_TIME = {'Starters': {'Listening': 'about 20 minutes', 'Reading & Writing': '20 minutes'},
+            'Movers': {'Listening': 'about 25 minutes', 'Reading & Writing': '30 minutes'},
+            'Flyers': {'Listening': 'about 25 minutes', 'Reading & Writing': '40 minutes'}}
+
+
+def cover(paper):
+    lv = T['title'].split(' ·')[0].strip()
+    mt = re.search(r'(\d+)\s*$', T['title']); mt = mt.group(1) if mt else ''
+    ps = [p for p in T['parts'] if p['paper'] == paper]
+    nq = sum(NQ[p['code']] for p in ps)
+    if lv in PAPER_INFO:
+        tm, ins, inf = PAPER_INFO[lv][paper]
+    else:
+        tm = YLE_TIME.get(lv, {}).get(paper, f'{sum(int(p["time"]) for p in ps)} minutes')
+        ins = ['Do not open this question paper until you are told to do so.', '<b>Write your name and class on this question paper.</b>',
+               ('Listen carefully to the instructions for each part.' if paper == 'Listening' else 'Read the instructions for each part carefully.'),
+               'Answer all the questions.', 'You will need a pen or pencil' + (' and some coloured pencils.' if paper == 'Listening' else '.')]
+        inf = (['You will hear each piece <b>twice</b>.'] if paper == 'Listening' else []) + [f'There are {len(ps)} parts and {nq} questions.']
+    name = 'Reading and Writing' if paper.startswith('Reading') else paper
+    mas = 'music' if paper == 'Listening' else 'glasses'
+    li = lambda xs: ''.join(f'<p>\u2022 {x}</p>' for x in xs)
+    return (f'<section class="cov"><div class="band"><img src="{MAS}cheer.png"><div><small>PEEKABOO ENGLISH CENTER</small><b>Cambridge English Mock Tests</b></div></div>'
+            '<div class="cand"><div>Candidate name</div><div>Class</div><div>Date</div></div>'
+            f'<div class="hero"><div><div class="lvl">{LEVEL.get(lv, lv)}</div><h1>{name}</h1></div><div class="mt"><small>MOCK TEST</small>{mt}</div></div>'
+            f'<div class="facts"><div><span>TIME</span>{tm}</div><div><span>QUESTIONS</span>{nq} questions · {len(ps)} parts</div></div>'
+            f'<div class="box"><h3>INSTRUCTIONS TO CANDIDATES</h3>{li(ins)}</div>'
+            f'<div class="box" style="margin-right:60mm"><h3>INFORMATION FOR CANDIDATES</h3>{li(inf)}<p style="margin-top:6px;color:#998">Good luck! \u2728</p></div>'
+            f'<img class="mas" src="{MAS}{mas}.png"></section>')
+
+
+DUAL = {'KET': [('R4', 'R5'), ('R6', 'R7')]}
+
+
 def exam():
     b = []
-    from PIL import Image
+    lv = T['title'].split(' ·')[0].strip()
+    pairs = {a: c for a, c in DUAL.get(lv, [])}; seconds = set(pairs.values())
+    seen = set()
     for p in T['parts']:
+        if p['paper'] not in seen:
+            seen.add(p['paper']); b.append(cover(p['paper']))
+        if p['code'] in seen: continue
+        if p['code'] in pairs and pairs[p['code']] in P:
+            q = P[pairs[p['code']]]
+            HALF[0] = True
+            try: b.append(f'<section class="pg dual{" r45" if p["code"] == "R4" else ""}">' + EX[p['type']](p) + EX[q['type']](q) + '</section>')
+            finally: HALF[0] = False
+            seen.add(q['code']); continue
         b.append(EX[p['type']](p))
     return doc(''.join(b))
 
@@ -246,7 +321,7 @@ def x_diary(p):
 def x_write(p):
     pics = f'<div class="p7">' + ''.join(f'<img src="{IMG}{i}">' for i in p['imgs']) + '</div>' if p.get('imgs') else ''
     pr = f'<div class="wp">{p["prompt"]}</div>' if p.get('prompt') else ''
-    return page(p, pr + pics + f'<div class="note" style="text-align:right">Write {p.get("min", 20)} words or more.</div><div class="lines">' + '<div></div>' * (10 if p.get('min', 20) > 20 else 8) + '</div>')
+    return page(p, pr + pics + f'<div class="note" style="text-align:right">Write {p.get("min", 20)} words or more.</div><div class="lines">' + '<div></div>' * ((6 if p['imgs'] else 7) if HALF[0] and p.get('imgs') is not None else (7 if HALF[0] else (10 if p.get('min', 20) > 20 else 8))) + '</div>')
 
 
 def x_mcq(p):
