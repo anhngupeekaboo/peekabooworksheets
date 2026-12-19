@@ -309,7 +309,7 @@ EX.printHTML=async(V,part,kind,level)=>{
    const by=Object.fromEntries(items.map(q=>[q.no,q]));
    o+='<div class="ptext">'+part.text.replace(/\[\[(\d+)\]\]/g,(m,n)=>{const q=by[+n];if(!q)return LINE;return q.example?'<u><i>'+esc([].concat(q.answer)[0])+'</i></u>':'<b>('+n+')</b> '+LINE})+'</div>';
    const opts=items.filter(q=>q.options&&!q.example);
-   if(opts.length)o+='<table class="popts">'+opts.map(q=>'<tr><td><b>'+q.no+'</b></td>'+q.options.map((w,i)=>'<td>'+'ABC'[i]+' '+esc(w)+'</td>').join('')+'</tr>').join('')+'</table>';
+   if(opts.length)o+='<table class="popts">'+opts.map(q=>'<tr><td><b>'+q.no+'</b></td>'+q.options.map((w,i)=>'<td>'+'ABCDEFGH'[i]+' '+esc(w)+'</td>').join('')+'</tr>').join('')+'</table>';
    if(part.titleQ)o+='<p><b>'+(part.titleQ.no||6)+'</b> Now choose the best name for the story. Tick one box.</p><p>'+part.titleQ.options.map(t=>'☐ '+esc(t)).join('<br>')+'</p>';
   }else if(part.type==='dialogue'){
    o+='<div class="pdopts">'+(part.options||[]).map(([L,t])=>'<div><b>'+L+'</b> '+esc(t)+(L===part.example?' <i>(example)</i>':'')+'</div>').join('')+'</div><div class="pdlg">';
@@ -326,7 +326,7 @@ EX.printHTML=async(V,part,kind,level)=>{
      if(q.img)o+='<br><img class="pqimg" src="'+await V.url(q.img)+'">';
      const op=q.options||part.options;
      if(op&&op.every(x=>/^[A-H]$/.test(x)))o+=' → '+(q.example?'':LINE);
-     else if(op&&!q.img)o+='<br>'+op.map((t,i)=>'☐ '+'ABC'[i]+' '+esc(t)).join(' &nbsp; ');
+     else if(op&&!q.img)o+='<br>'+op.map((t,i)=>'☐ '+'ABCDEFGH'[i]+' '+esc(t)).join(' &nbsp; ');
      else if(q.img)o+='<br>☐ A &nbsp; ☐ B &nbsp; ☐ C';
      if(q.example)o+=' <i>(example: '+esc(q.answer)+')</i>';o+='</li>'}
     else if(part.type==='colour'&&(q.text||q.example))o+='<li><b>'+n+'</b> '+(q.text||'')+(q.example?' <i>(example: '+esc(q.keyText)+')</i>':'')+'</li>';
