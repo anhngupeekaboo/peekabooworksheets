@@ -9,7 +9,7 @@ MAS = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 
 P = {p['code']: p for p in T['parts']}
 e = html.escape
 NQ = {p['code']: len(p.get('items', [])) + (1 if p.get('q6') else 0) for p in T['parts']}
-MASCOT = {'L': 'music', 'R1': 'glasses', 'R2': 'wink', 'R3': 'cute', 'R4': 'thinking', 'R5': 'surprised', 'R6': 'fighting', 'R7': 'idea'}
+MASCOT = {'L': 'music', 'R1': 'glasses', 'R2': 'wink', 'R3': 'cute', 'R4': 'thinking', 'R5': 'surprised', 'R6': 'fighting', 'R7': 'idea', 'R8': 'cool'}
 
 CSS = '''@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap');
 *{box-sizing:border-box}body{margin:0;font:600 11.5pt/1.45 Nunito,sans-serif;color:#3a3245}
@@ -27,6 +27,9 @@ img{max-width:100%;display:block}
 .r2q{display:grid;grid-template-columns:28px 1fr repeat(3,90px);gap:2px 6px;align-items:center;font-size:10.5pt}.r2q span.c{text-align:center}
 .rdx{font-size:10.6pt;line-height:1.5}.rdx p{margin:0 0 5px}.rdx img.fr{float:right;width:34%;margin:0 0 6px 10px;border-radius:10px}
 .pmx{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:12pt}.pmx .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #eee;margin:0}.pmx .row b{flex:1}
+.r2pl{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-evenly}.r2pp{display:flex;align-items:center;gap:12px;font-size:11.3pt;border-bottom:1px dashed #eee;padding-bottom:6px}.r2pp img{width:86px;height:96px;object-fit:cover;border-radius:10px;flex:none}.r2pp>div{flex:1}.r2pp .box{width:34px;height:34px;flex:none}
+.t8{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:11.4pt;line-height:1.5;flex:1;align-content:start}.t8>div{border:2px solid var(--y2);border-radius:12px;padding:5px 10px}.t8 h4{margin:0 0 2px;font:800 11.5pt 'Baloo 2';color:var(--ink)}.t8 p{margin:0}
+.sbk{margin-top:8px;background:var(--y4);border:2px solid var(--y2);border-radius:12px;padding:6px 12px;font-size:10.6pt}.sbk p{margin:2px 0}.sbk b{display:inline-block;width:22px;color:var(--ink)}
 .wp{background:var(--y4);border:2px solid var(--y2);border-radius:12px;padding:6px 12px;font-size:11pt}.wp p{margin:0 0 4px}
 .hdr{display:flex;align-items:center;gap:10px;background:var(--y);border-radius:18px;padding:5px 14px 5px 8px;margin-bottom:6px;flex:none}
 .hdr img.m{height:52px;width:auto}
@@ -165,6 +168,7 @@ PAPER_INFO = {  # (time, instructions, information)
                           ['Do not open this question paper until you are told to do so.', '<b>Write your name and class on this question paper.</b>', 'Read the instructions for each part of the paper carefully.', 'Answer all the questions.', 'Write your answers on the answer sheet. Use a pencil.', 'You <b>must</b> complete the answer sheet within the time limit.'],
                           ['There are 7 parts to the test.', 'Parts 6 and 7: write your answers in pen or pencil.'])},
 }
+PAPER_INFO['PET'] = {'Listening': ('approximately 30 minutes (plus 6 minutes\u2019 transfer time)',), 'Reading': ('45 minutes',), 'Writing': ('45 minutes',)}
 YLE_TIME = {'Starters': {'Listening': 'about 20 minutes', 'Reading & Writing': '20 minutes'},
             'Movers': {'Listening': 'about 25 minutes', 'Reading & Writing': '30 minutes'},
             'Flyers': {'Listening': 'about 25 minutes', 'Reading & Writing': '40 minutes'}}
@@ -181,11 +185,12 @@ def cover():
         ps = [p for p in T['parts'] if p['paper'] == paper]
         nq = sum(NQ[p['code']] or (1 if p['type'] == 'write' else 0) for p in ps); tot += nq
         tm = PAPER_INFO[lv][paper][0] if lv in PAPER_INFO else YLE_TIME.get(lv, {}).get(paper, f'{sum(int(p["time"]) for p in ps)} minutes')
-        rows.append(('Reading and Writing' if paper.startswith('Reading') else paper, tm, len(ps), nq))
+        rows.append(('Reading and Writing' if paper == 'Reading & Writing' else paper, tm, len(ps), nq))
     ins = ['Do not open this question paper until you are told to do so.', '<b>Write your name and class on this question paper.</b>',
            'Read or listen to the instructions for each part carefully.', 'Answer all the questions.',
            'Listening: you will hear each piece <b>twice</b>.']
-    if lv in PAPER_INFO: ins.append('Write your answers on the answer sheet. Parts 6 and 7: write in pen or pencil.')
+    if lv == 'PET': ins.append('Write your answers on the answer sheet. Writing: write in pen or pencil, about 100 words for each answer.')
+    elif lv in PAPER_INFO: ins.append('Write your answers on the answer sheet. Parts 6 and 7: write in pen or pencil.')
     else: ins.append('You will need a pen or pencil and some coloured pencils.')
     li = lambda xs: ''.join(f'<p>\u2022 {x}</p>' for x in xs)
     tr = ''.join(f'<tr><td><b>{n}</b><small>{t} \u00b7 {k} parts</small></td><td class="sc"><span></span>/ {q}</td></tr>' for n, t, k, q in rows)
@@ -250,6 +255,12 @@ def x_pics(p):
                        f'<div style="flex:1;min-height:0;display:flex;justify-content:center;padding:3px 0"><img src="{IMG}{q["img"]}" style="height:126px;width:auto;max-width:100%;object-fit:contain"></div>'
                        '<div style="display:flex;justify-content:center;gap:120px;font:800 10pt Nunito">' + ''.join(f'<span>{L} <span class="box" style="width:18px;height:18px"></span></span>' for L in 'ABC') + '</div></div>' for q in qs)
         return page(p, f'<div style="flex:1;display:flex;flex-direction:column;gap:6px">{rows}</div>')
+    if not p.get('example') and len(qs) == 7:  # PET: 4 + 3 strips over two pages
+        def strips(qq): return ''.join(f'<div style="flex:1;min-height:0;display:flex;flex-direction:column"><div style="font-weight:800;font-size:11.5pt"><span class="n">{q["no"]}</span>{e(q["q"])}</div>'
+                       f'<div style="flex:1;min-height:0;display:flex;justify-content:center;padding:3px 0"><img src="{IMG}{q["img"]}" style="height:150px;width:auto;max-width:100%;object-fit:contain"></div>'
+                       '<div style="display:flex;justify-content:center;gap:130px;font:800 10pt Nunito">' + ''.join(f'<span>{L} <span class="box" style="width:18px;height:18px"></span></span>' for L in 'ABC') + '</div></div>' for q in qq)
+        return (page(p, f'<div style="flex:1;display:flex;flex-direction:column;gap:6px">{strips(qs[:4])}</div>')
+                + page(p, f'<div style="flex:0 0 75%;display:flex;flex-direction:column;gap:6px">{strips(qs[4:])}</div>'))
     cells = ''.join(f'<div><div class="q"><span class="n{" e" if q["no"] == 0 else ""}">{q["no"]}</span>{e(q["q"])}</div><div class="im"><img src="{IMG}{q["img"]}"></div><div class="abc">'
                     + ''.join(f'<span>{L} <span class="box">{"✓" if q["no"] == 0 and L == q["answer"] else ""}</span></span>' for L in "ABC") + '</div></div>' for q in qs)
     return (page(p, f'<div class="l4">{cells}</div>'))
@@ -292,12 +303,16 @@ def x_story(p):
 
 
 def x_cloze(p):
+    if p.get('bank'):  # PET R4: gapped text + sentences A–H
+        bk = ''.join(f'<p><b>{L}</b>{e(t)}</p>' for L, t in p['bank'])
+        return page(p, f'<div class="title">{e(p.get("heading", ""))}</div><div class="psg" style="font-size:10.6pt;line-height:1.75">{gaps(p["text"], "")}</div><div class="sbk">{bk}</div>')
     if not p['items'][0].get('opts'):
-        if not p.get('img'): return page(p, f'<div class="title">{e(p.get("heading", ""))}</div><div class="psg" style="font-size:12.5pt;line-height:2.2;border:2.5px solid var(--y2);border-radius:14px;padding:8px 16px">{gaps(p["text"], p["example"]["answer"])}</div>')
+        if not p.get('img'): return page(p, f'<div class="title">{e(p.get("heading", ""))}</div><div class="psg" style="font-size:12.5pt;line-height:2.2;border:2.5px solid var(--y2);border-radius:14px;padding:8px 16px">{gaps(p["text"], p.get("example", {}).get("answer", ""))}</div>')
         return x_diary(p)
     if not p.get('img'):
-        tab = ('<div class="ctab">' + (('<b>Example</b>' + ''.join(f'<span>{L} {o}</span>' for L, o in zip('ABC', p['example']['opts']))) if p.get('example', {}).get('opts') else '')
-               + ''.join(f'<b>{q["no"]}</b>' + ''.join(f'<span>{L} {o}</span>' for L, o in zip('ABC', q['opts'])) for q in p['items']) + '</div>')
+        no = len(p['items'][0]['opts'])
+        tab = (f'<div class="ctab" style="grid-template-columns:70px repeat({no},1fr)">' + (('<b>Example</b>' + ''.join(f'<span>{L} {o}</span>' for L, o in zip('ABCD', p['example']['opts']))) if p.get('example', {}).get('opts') else '')
+               + ''.join(f'<b>{q["no"]}</b>' + ''.join(f'<span>{L} {o}</span>' for L, o in zip('ABCD', q['opts'])) for q in p['items']) + '</div>')
         return page(p, f'<div class="title">{e(p.get("heading", ""))}</div><div class="psg" style="font-size:11.5pt;line-height:2.1">{gaps(p["text"], p.get("example", {}).get("answer", ""))}</div>{tab}')
     tab = ('<div class="ctab"><b>Example</b>' + ''.join(f'<span>{o}</span>' for o in p['example']['opts'])
            + ''.join(f'<b>{q["no"]}</b>' + ''.join(f'<span>{o}</span>' for o in q['opts']) for q in p['items']) + '</div>')
@@ -322,6 +337,8 @@ def x_diary(p):
 def x_write(p):
     pics = f'<div class="p7">' + ''.join(f'<img src="{IMG}{i}">' for i in p['imgs']) + '</div>' if p.get('imgs') else ''
     pr = f'<div class="wp">{p["prompt"]}</div>' if p.get('prompt') else ''
+    if p.get('min', 20) >= 80:
+        return page(p, pr + f'<div class="note" style="text-align:right">Write about {p["min"]} words.</div><div class="lines" style="flex:1;display:flex;flex-direction:column;justify-content:space-between">' + '<div></div>' * p.get('lines', 14) + '</div>')
     return page(p, pr + pics + f'<div class="note" style="text-align:right">Write {p.get("min", 20)} words or more.</div><div class="lines">' + '<div></div>' * ((6 if p['imgs'] else 7) if HALF[0] and p.get('imgs') is not None else (7 if HALF[0] else (10 if p.get('min', 20) > 20 else 8))) + '</div>')
 
 
@@ -330,9 +347,15 @@ def x_mcq(p):
     opts = lambda q: ''.join(f'<div class="o"><b>{L[i]}</b>{e(o)}</div>' for i, o in enumerate(q['opts']))
     if any(q.get('img') for q in p['items']):
         cells = ''.join(f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;border-bottom:1px dashed #eee;padding:3px 0">'
-                        f'<div style="height:100%;min-height:0;display:flex;gap:4px"><span class="n">{q["no"]}</span><img src="{IMG}{q["img"]}" style="max-height:132px;width:auto;max-width:88%;object-fit:contain;border-radius:6px;margin:auto"></div>'
+                        f'<div style="height:100%;min-height:0;display:flex;gap:4px"><span class="n">{q["no"]}</span><img src="{IMG}{q["img"]}" style="max-height:{180 if len(p['items']) <= 5 else 132}px;width:auto;max-width:88%;object-fit:contain;border-radius:6px;margin:auto"></div>'
                         f'<div style="font-size:10.6pt"><b>{e(q.get("q", ""))}</b><div class="mq" style="margin:2px 0">{opts(q)}</div></div></div>' for q in p['items'])
         return page(p, f'<div style="flex:1;display:flex;flex-direction:column">{cells}</div>')
+    if p.get('texts') and len(p['texts']) > 3:
+        ppl = ''.join(f'<div class="r2pp"><span class="n">{q["no"]}</span>' + (f'<img src="{IMG}{q["face"]}">' if q.get('face') else '') + f'<div>{e(q["q"])}</div><span class="box"></span></div>' for q in p['items'])
+        t8 = ''.join(f'<div><h4>{t["L"]} &nbsp;{e(t["title"])}</h4>' + ''.join(f'<p>{e(x)}</p>' for x in t['text'].split('\n')) + '</div>' for t in p['texts'])
+        intro = ''.join(f'<p style="margin:0 0 2px">{e(x)}</p>' for x in p.get('lead', '').split('\n') if x)
+        return (page(p, f'<div style="font-size:11pt;margin-bottom:6px">{intro}</div><div class="r2pl">{ppl}</div>')
+                + f'<section class="pg"><div class="title">{e(p.get("heading", ""))}</div><div class="t8">{t8}</div></section>')
     if p.get('texts'):
         t3 = ''.join(f'<div><h4>{t["L"]} &nbsp;{e(t["title"])}</h4>' + (f'<img src="{IMG}{t["img"]}">' if t.get('img') else '') + ''.join(f'<p>{e(x)}</p>' for x in t['text'].split('\n')) + '</div>' for t in p['texts'])
         hd = '<span></span><span></span>' + ''.join(f'<span class="c"><b>{t["L"]}</b> {e(t["title"])}</span>' for t in p['texts'])
@@ -438,7 +461,7 @@ def key():
     b.append('<span class="sec">🎧 LISTENING</span>')
     kfs = {'lines': lambda q: q['key'], 'form': lambda q: q['answer'][0], 'match': lambda q: q['name'] + ' – ' + q['answer'],
            'pics': lambda q: q['answer'] + (' – ' + e(q['opts']['ABC'.index(q['answer'])]) if q.get('opts') else ''), 'colour': lambda q: q['key'],
-           'mcq': lambda q: q['answer'] + ' – ' + e(q['opts']['ABC'.index(q['answer'])]),
+           'mcq': lambda q: q['answer'] + ' – ' + e(q['opts']['ABCD'.index(q['answer'])]),
            'pmatch': lambda q, p=None: q['name'] + ' – ' + q['answer']}
     LP = [p for p in T['parts'] if p['paper'] == 'Listening']; RP = [p for p in T['parts'] if p['paper'] != 'Listening']
     for p in LP:
@@ -456,6 +479,7 @@ def key():
             if p['type'] == 'mcq':
                 o = [t['title'] for t in p['texts']] if p.get('texts') else q['opts']
                 return q['answer'] + ' – ' + e(o['ABCDEFGH'.index(q['answer'])])
+            if p.get('bank'): return q['answer'] + ' – ' + e(dict(p['bank'])[q['answer']])
             if p['type'] == 'abc': return q['answer'] + ' – ' + e(q['opts']['ABC'.index(q['answer'])])
             if p['type'] == 'tickx': return {'tick': '✓', 'cross': '✗'}[q['answer']] + (' – ' + e(q['key']) if q.get('key') else '')
             if q.get('kind') == 'free': return '<i>Free answer, e.g.</i><br>' + '<br>'.join(e(m) for m in q['models'])

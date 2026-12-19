@@ -322,7 +322,7 @@ function passage(c,text,p,items,mode){
  const host=h('div',{class:'psg'+(p.diary?' diary':'')});c.append(host);
  const fbl=h('div',{class:'fbl'});
  const otab=h('div',{class:'otabs'});
- if(p.example&&p.example.opts){const r=h('div',{class:'orow ex0'},h('b',{class:'exl'},'Example'));const ch=h('div',{class:'ch otab'});p.example.opts.forEach((o,i)=>ch.append(h('span',{class:'otx'+(o===p.example.answer?' on':'')},h('i',{},'ABC'[i]),' '+o)));r.append(ch);otab.append(r)}
+ if(p.example&&p.example.opts){const r=h('div',{class:'orow ex0'},h('b',{class:'exl'},'Example'));const ch=h('div',{class:'ch otab'});p.example.opts.forEach((o,i)=>ch.append(h('span',{class:'otx'+(o===p.example.answer?' on':'')},h('i',{},LET[i]),' '+o)));r.append(ch);otab.append(r)}
  text.split('\n').forEach(par=>{
   const P=h('p',{});host.append(P);
   par.split(/(\{\{\d+\}\})/).forEach(tok=>{
@@ -335,7 +335,8 @@ function passage(c,text,p,items,mode){
    if(q.opts){/* exam layout: blank in the text, options in a table under the passage */
     const blank=h('span',{class:'gb'},'');span.append(blank);
     const row=h('div',{class:'orow'},qn(n));otab.append(row);
-    const pk=picker(row,q.opts.map((o,i)=>'<i>'+'ABC'[i]+'</i> '+o),{cls:'otab',values:q.opts,onPick:v=>{blank.textContent=v;blank.classList.add('full')}});
+    const pk=p.bank?picker(row,q.opts,{cls:'otab',values:q.opts,onPick:v=>{blank.textContent=v;blank.classList.add('full')}})
+     :picker(row,q.opts.map((o,i)=>'<i>'+LET[i]+'</i> '+o),{cls:'otab',values:q.opts,onPick:v=>{blank.textContent=v;blank.classList.add('full')}});
     const clr=pk.clear;pk.clear=()=>{clr();blank.textContent='';blank.classList.remove('full')};
     span.onclick=()=>row.scrollIntoView({behavior:'smooth',block:'center'});
     core={answered:pk.answered,correct:()=>pk.get()===q.answer,lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.answer),hideKey:pk.hideKey,focus:pk.focus,
@@ -364,6 +365,9 @@ R.cloze=async(p,c)=>{
  const items=[];
  if(p.heading)c.append(h('h3',{class:'fh'},p.heading));
  if(p.img)c.append(h('div',{class:'pic mid'},await img(p.img)));
+ /* PET R4: gapped text, the missing sentences A–H in a box (3 extra); each gap picks a letter */
+ if(p.bank){p.items.forEach(q=>{q.opts=p.bank.map(b=>b[0])});const bx=h('div',{class:'sbank'});p.bank.forEach(([L,t])=>bx.append(h('p',{},h('b',{},L),' '+t)));
+  passage(c,p.text,p,items);c.insertBefore(bx,c.querySelector('.otabs')||null);items.sort((a,b)=>a.no-b.no);return items}
  passage(c,p.text,p,items);
  items.sort((a,b)=>a.no-b.no);return items};
 /* R5 explanation: word type → locate in the story (word mapping) → answer */
@@ -406,15 +410,17 @@ R.write=async(p,c)=>{
 /* KET/PET: multiple choice – optional long text, three short texts (A/B/C), a notice picture or a context line per question */
 R.mcq=async(p,c)=>{
  const items=[];
+ if(p.lead)p.lead.split('\n').forEach(x=>c.append(h('p',{class:'intro'},x)));const mark0=c.lastChild;
  if(p.texts){if(p.heading)c.append(h('h3',{class:'fh'},p.heading));if(p.img)c.append(h('div',{class:'pic r2img'},await img(p.img)));const g=h('div',{class:'txts'});c.append(g);
   for(const t of p.texts){const d=h('div',{class:'txt'},h('h4',{},h('span',{class:'tl'},t.L),' '+t.title));if(t.img)d.append(await img(t.img,'txim',t.title));t.text.split('\n').forEach(x=>d.append(h('p',{},x)));g.append(d)}}
  if(p.text){const st=h('div',{class:'psg rd'});if(p.heading)st.append(h('h3',{class:'fh'},p.heading));if(p.img)st.append(await img(p.img,'rdimg'));
   p.text.split('\n').forEach(x=>st.append(h('p',{html:x})));c.append(st)}
  const list=h('div',{class:'mcqs'+(p.items.some(q=>q.img)?' ntcs':'')});c.append(list);
+ if(p.lead&&p.texts)c.insertBefore(list,mark0?mark0.nextSibling:c.firstChild);/* PET R2: people first, then the eight texts */
  for(const q of p.items){
   const box=h('div',{class:'qa mcq'});list.append(box);
   const head=h('div',{class:'row'},qn(q.no));box.append(head);
-  const tx=h('div',{class:'qtx'});head.append(tx);if(q.ctx)tx.append(h('div',{class:'ctx'},q.ctx));if(q.q)tx.append(h('b',{class:'qtext'},q.q));
+  const tx=h('div',{class:'qtx'});if(q.face)head.append(await img(q.face,'qface',q.name||''));head.append(tx);if(q.ctx)tx.append(h('div',{class:'ctx'},q.ctx));if(q.q)tx.append(h('b',{class:'qtext'},q.q));
   let host=box;if(q.img){host=h('div',{class:'ntc'});box.append(host);host.append(h('div',{class:'nimg'},await img(q.img,'',q.q||'Notice '+q.no)))}
   const opts=p.texts?p.texts.map(t=>t.title):q.opts;const vals=opts.map((o,i)=>LET[i]);
   const pk=picker(host,opts.map((o,i)=>'<b>'+LET[i]+'</b> '+esc(o)),{cls:p.texts?'t3p':'col',values:vals});
