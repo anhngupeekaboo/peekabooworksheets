@@ -6,7 +6,7 @@
 .pbar .phint{color:var(--mute,#7a7088);font-size:14px}
 .pbtn{margin-left:auto;border:2px solid var(--y2,#ffe58a);background:#fff;color:var(--deep,#33479e);border-radius:999px;padding:4px 12px;font:800 14px/1.2 Nunito,sans-serif;white-space:nowrap}
 .stepH{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.phead,.pfill,.pbank,.pkeybox{display:none}
+.phead,.pfill,.pbank,.pkeybox,.pfam{display:none}
 @media print{
  @page{size:A4;margin:9mm 9mm 10mm}
  html,body{background:#fff!important}
@@ -24,8 +24,18 @@
  .tbl.fam td.wf{min-width:0!important}
  td.wf.main{outline:1.5px solid #33479e!important;outline-offset:-1.5px!important}
  table.tbl td.wf b{font-size:8.2pt!important}
+ table.tbl.fam th.wf-n,table.tbl.fam th.wf-v,table.tbl.fam th.wf-a,table.tbl.fam th.wf-r,table.tbl.fam td.wf{display:none!important}
+ table.tbl.fam .pfam{display:table-cell!important}
+ table.tbl.fam th:nth-child(1){width:2.5%}table.tbl.fam th:nth-child(2){width:12%}table.tbl.fam th:nth-child(3){width:25%}table.tbl.fam th:nth-child(4){width:24%}
+ table.tbl.fam td.pfam{font-size:7.6pt!important}
+ .pf{display:block}.pf b{color:#33479e}.pf i{font-style:normal;color:#e05a86;font-size:6.8pt}.pf.main b{text-decoration:underline;text-decoration-color:#ffd84d;text-decoration-thickness:2px}
  table.tbl .wtag{font-size:6.4pt!important;padding:0 2px!important}
- table.tbl th:nth-child(1){width:3%}table.tbl th:nth-child(2){width:13%}table.tbl th:nth-child(3){width:19%}table.tbl th:nth-child(4){width:17%}
+ table.tbl.fam .wvi{display:inline!important;margin-left:2px!important}table.tbl.fam .wvi::before{content:" "}
+ table.tbl.fam td.w .pl2{display:inline!important;margin-left:3px}
+ table.tbl.fam td.w .pill{display:none!important}
+ table.tbl.fam .vi{display:inline!important;margin-left:3px!important}
+ table.tbl.fam .syn{display:inline!important;margin-left:3px!important}
+ table.tbl.fam td{line-height:1.18!important}
  .wrap{max-width:none!important;padding:0!important;margin:0!important}
  .zbar,.sbar,.nav,header.top,.gv,.steps,.pbar,.pbtn,.rub ul,.rub button,#playall,.aud,audio,.ctrl,.lv,[id^="fm"],#fm,.fb,.mark,.say,.rowplay,.clip,.seg .play,.ans,.hint,.flowbar,.toast,.dpop,#dpop,.tdict,.pk-hide{display:none!important}
  body[data-print] details[data-ps="t"],details[data-ps="t"]{display:none!important}
@@ -75,7 +85,9 @@
  #qs{display:block!important;columns:2;column-gap:14px}
  #qs .q,#qs h3.grp{break-inside:avoid}
  #qs .opts{display:block!important;margin-left:1.9em!important}#qs .opt{display:flex!important}
- .mt{display:block!important;columns:2;column-gap:14px}.mt .q{break-inside:avoid}
+ [data-ps="1"] .fl input.gap{width:6.5em!important}
+ .rub{font-size:8pt!important;line-height:1.25!important}
+ .mt,[data-ps="1"] .fl{display:block!important;columns:2;column-gap:16px}.mt .q,.fl .q{break-inside:avoid}
  /* vocabulary table */
  .tblwrap{overflow:visible!important;border:0!important;margin:0!important}
  table.tbl{font-size:7.6pt!important;line-height:1.22!important;width:100%!important;border-collapse:collapse!important}

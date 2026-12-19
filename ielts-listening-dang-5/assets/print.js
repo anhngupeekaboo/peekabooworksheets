@@ -27,6 +27,13 @@ function setup(){
  const brand=top&&top.querySelector('.brand')?top.querySelector('.brand').textContent.replace('🐰','').trim():'PEEKABOO';
  ph.innerHTML='<div class="ph-top"><img src="../assets/logo-icon.png" alt=""><div class="ph-t"><div class="ph-brand">'+brand+'</div><div class="ph-title">'+(top&&top.querySelector('h1')?top.querySelector('h1').innerHTML:document.title)+'</div></div><div class="ph-part"></div></div><div class="ph-info"><span>Name: <i></i></span><span>Class: <i></i></span><span>Date: <i></i></span><span>Score: <i></i></span></div>';
  main.prepend(ph);
+ /* word-family table: one compact 'Word family' cell for paper */
+ main.querySelectorAll('table.tbl.fam').forEach(t=>{const hr=t.querySelector('thead tr');if(!hr||hr.querySelector('.pfam'))return;
+  const th=document.createElement('th');th.className='pfam';th.textContent='Word family · Họ từ';hr.insertBefore(th,hr.lastElementChild);
+  t.querySelectorAll('tbody tr').forEach(tr=>{const td=document.createElement('td');td.className='pfam';
+   tr.querySelectorAll('td.wf:not(.empty)').forEach(c=>{const w=c.querySelector('b'),tg=c.querySelector('.wtag'),vi=c.querySelector('.wvi');if(!w)return;
+    const sp=el('span','pf'+(c.classList.contains('main')?' main':''),'<b>'+w.textContent+'</b> <i>'+(tg?tg.textContent:'')+'</i> '+(vi?vi.textContent:''));td.append(sp)});
+   const last=tr.querySelector('td.rowplay');tr.insertBefore(td,last||null)})});
  /* selects → blank line; word options shown once per card */
  main.querySelectorAll('select').forEach(s=>{if(s.id==='rate')return;const opts=[...s.options].map(o=>o.value).filter(Boolean);const letters=opts.every(o=>o.length<=2);
   const f=el('span','pfill'+(letters?' sm':''));s.after(f);
