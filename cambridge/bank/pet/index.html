@@ -16,7 +16,7 @@
 <main class="wrap"><section class="card"><h2>📚 Choose a Mock Test</h2><div class="grid" id="g"></div></section>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">Compiled &amp; Designed by PEEKABOO ENGLISH CENTER</p></main></div>
 <script>
-const READY=['de-01','de-02','de-03','de-04','de-05','de-06','de-07','de-08','de-09'];const g=document.getElementById('g');
+const READY=['de-01','de-02','de-03','de-04','de-05','de-06','de-07','de-08','de-09','de-10'];const g=document.getElementById('g');
 for(let i=1;i<=6;i++){const id='de-'+String(i).padStart(2,'0');const on=READY.includes(id);
  const a=document.createElement('a');a.className='tile'+(on?'':' off');a.href=on?id+'/':'#';a.innerHTML='Mock Test '+i+'<small>'+(on?'Open →':'Coming soon')+'</small>';g.append(a)}
 </script>
