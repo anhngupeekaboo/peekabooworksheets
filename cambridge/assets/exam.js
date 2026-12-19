@@ -401,7 +401,7 @@ EX.app=async(opt)=>{
    h('p',{class:'sub'},index.note||'Chọn một đề để luyện từng part hoặc thi thử cả đề.'),
    ...[...new Set(index.tests.map(t=>t.group||''))].flatMap(g=>[g?h('h3',{class:'grp'},g):'',
     h('div',{class:'grid'},...index.tests.filter(t=>(t.group||'')===g).map(t=>h('a',{class:'tile'+(t.ready?'':' off')+(/^[sp]\d/.test(t.id)&&t.group?' mock':''),href:'#/t/'+t.id},t.title,h('small',{},t.ready?(t.sub||'Sẵn sàng'):'Đang soạn'))))].filter(Boolean))));
-  if(!V.plain)root.append(h('p',{style:'text-align:center'},h('button',{class:'btn ghost',type:'button',onclick:()=>{V.lock();location.hash='';showLock()}},'🔒 Khoá lại')))}
+  if(!V.plain&&!opt.pw)root.append(h('p',{style:'text-align:center'},h('button',{class:'btn ghost',type:'button',onclick:()=>{V.lock();location.hash='';showLock()}},'🔒 Khoá lại')))}
  const flat=test=>test.papers.flatMap(p=>p.parts.map(x=>Object.assign({paperName:p.name,paper:p.code},x)));
  function testHome(test){
   const c=h('section',{class:'card'});root.append(crumb(link('🏠 '+index.level,'#/'),test.title),c);
@@ -453,6 +453,7 @@ EX.app=async(opt)=>{
    sub.onclick=()=>{const blank=rendered.reduce((a,r)=>a+r.items.filter(i=>!i.answered()).length,0);
     if(blank&&!confirm('Còn '+blank+' câu chưa làm. Vẫn nộp bài?'))return;grade()}}}
  window.addEventListener('hashchange',route);
+ if(!ok){const k=new URLSearchParams(location.search).get('k')||opt.pw;if(k){try{await V.unlock(k);ok=true}catch(e){}}}
  ok?route():showLock();
 };
 })();
