@@ -293,7 +293,7 @@ EX.printHTML=async(V,part,kind,level)=>{
  let o='<div class="ph"><div><b>PEEKABOO ENGLISH</b> · '+esc(level||'')+'</div><div>Name: ____________________ &nbsp; Date: __________</div></div>';
  o+='<h2>'+esc((part.paperName?part.paperName+' · ':'')+(part.name||''))+(part.title?' – '+part.title:'')+(key?' <small>(ANSWER KEY)</small>':'')+'</h2>';
  if(!key){
-  o+='<div class="prub">'+rubEN(part.rubric)+'</div>';
+  o+='<div class="prub">'+(part.type==='write'?String(part.rubric||'').replace(/(<br>\s*)?💡[\s\S]*$/,''):rubEN(part.rubric))+'</div>';
   if(part.audio)o+='<p class="pnote">🎧 Listen to the recording.</p>';
   if(part.story)o+='<div class="pstory">'+(part.storyTitle?'<h3>'+part.storyTitle+'</h3>':'')+part.story+'</div>';
   if((part.images||[]).length){
@@ -316,7 +316,8 @@ EX.printHTML=async(V,part,kind,level)=>{
    for(const q of items){if(q.t!=null)o+='<p><b>'+esc(q.s)+':</b> '+esc(q.t)+'</p>';else if(q.ex)o+='<p><b>'+esc(q.s)+':</b> <u><i>'+q.ex+'</i></u></p>';else o+='<p><b>'+esc(q.s)+':</b> <b>'+q.no+'</b> ☐</p>'}
    o+='</div>';
   }else if(part.type==='write'){
-   o+='<div class="pwrite">'+'<div class="pl wide"></div>'.repeat(7)+'</div>';
+   const wq=items[0]||{};const nl=Math.max(8,Math.ceil((wq.min||25)/9)+5);
+   o+='<div class="pwrite">'+(wq.no?'<div class="pwq"><b>'+wq.no+'</b></div>':'')+'<div class="pl wide"></div>'.repeat(nl)+'</div>';
   }else if(!part.names){
    o+='<ol class="pq">';
    for(const q of items){
