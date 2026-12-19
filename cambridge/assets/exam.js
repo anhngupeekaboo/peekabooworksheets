@@ -282,6 +282,86 @@ EX.renderPart=async(V,part,mount,mode)=>{
  return {items,manual,card,showT};
 };
 
+/* ---------------- print mode (worksheet / answer key) ---------------- */
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const ans=a=>[].concat(a).join(' / ');
+const LINE='<span class="pl"></span>';
+const rubEN=r=>{r=r||'';const m=r.match(/^\s*<b>[\s\S]*?<\/b>/);return m?m[0]:r.replace(/<br>💡[\s\S]*$/,'')};
+async function pImgs(V,part,srcs){let o='';for(const s of srcs){o+='<img class="pimg" src="'+await V.url(s)+'">'}return o}
+EX.printHTML=async(V,part,kind,level)=>{
+ const key=kind==='key';const items=part.items||[];
+ let o='<div class="ph"><div><b>PEEKABOO ENGLISH</b> · '+esc(level||'')+'</div><div>Name: ____________________ &nbsp; Date: __________</div></div>';
+ o+='<h2>'+esc((part.paperName?part.paperName+' · ':'')+(part.name||''))+(part.title?' – '+part.title:'')+(key?' <small>(ANSWER KEY)</small>':'')+'</h2>';
+ if(!key){
+  o+='<div class="prub">'+rubEN(part.rubric)+'</div>';
+  if(part.audio)o+='<p class="pnote">🎧 Listen to the recording.</p>';
+  if(part.story)o+='<div class="pstory">'+(part.storyTitle?'<h3>'+part.storyTitle+'</h3>':'')+part.story+'</div>';
+  if((part.images||[]).length){
+   if(part.markers||part.names){for(const [i,s2] of part.images.entries()){o+='<div class="pfig"><img class="pimg" src="'+await V.url(s2)+'">';
+     if(i===0)(part.names||[]).forEach(n=>{o+='<span class="pnm" style="left:'+n.x+'%;top:'+n.y+'%">'+esc(n.t)+'</span>'});
+     (part.markers||[]).filter(m=>(m.img||0)===i).forEach(m=>{o+='<span class="pmk" style="left:'+m.x+'%;top:'+m.y+'%">'+esc(m.label)+'</span>'});o+='</div>'}}
+   else o+=await pImgs(V,part,part.images)}
+  if(part.names)o+='<ol class="pq">'+items.map(q=>'<li><b>'+esc(q.text)+'</b> → '+(q.example?'<u><i>'+esc(q.answer)+'</i></u> (example)':LINE)+'</li>').join('')+'</ol>';
+  if(part.type==='cloze'){
+   const ex=items.find(q=>q.example);
+   if(part.bank)o+='<div class="pbank">'+(ex?'<s>'+esc(ans(ex.answer))+'</s>':'')+part.bank.map(w=>'<span>'+esc(w)+'</span>').join('')+'</div>';
+   if(part.heading)o+='<h3>'+part.heading+'</h3>';
+   const by=Object.fromEntries(items.map(q=>[q.no,q]));
+   o+='<div class="ptext">'+part.text.replace(/\[\[(\d+)\]\]/g,(m,n)=>{const q=by[+n];if(!q)return LINE;return q.example?'<u><i>'+esc([].concat(q.answer)[0])+'</i></u>':'<b>('+n+')</b> '+LINE})+'</div>';
+   const opts=items.filter(q=>q.options&&!q.example);
+   if(opts.length)o+='<table class="popts">'+opts.map(q=>'<tr><td><b>'+q.no+'</b></td>'+q.options.map((w,i)=>'<td>'+'ABC'[i]+' '+esc(w)+'</td>').join('')+'</tr>').join('')+'</table>';
+   if(part.titleQ)o+='<p><b>'+(part.titleQ.no||6)+'</b> Now choose the best name for the story. Tick one box.</p><p>'+part.titleQ.options.map(t=>'☐ '+esc(t)).join('<br>')+'</p>';
+  }else if(part.type==='dialogue'){
+   o+='<div class="pdopts">'+(part.options||[]).map(([L,t])=>'<div><b>'+L+'</b> '+esc(t)+(L===part.example?' <i>(example)</i>':'')+'</div>').join('')+'</div><div class="pdlg">';
+   for(const q of items){if(q.t!=null)o+='<p><b>'+esc(q.s)+':</b> '+esc(q.t)+'</p>';else if(q.ex)o+='<p><b>'+esc(q.s)+':</b> <u><i>'+q.ex+'</i></u></p>';else o+='<p><b>'+esc(q.s)+':</b> <b>'+q.no+'</b> ☐</p>'}
+   o+='</div>';
+  }else if(part.type==='write'){
+   o+='<div class="pwrite">'+'<div class="pl wide"></div>'.repeat(7)+'</div>';
+  }else if(!part.names){
+   o+='<ol class="pq">';
+   for(const q of items){
+    const n=q.example?'0':q.no;
+    if(part.type==='gap')o+='<li><b>'+n+'</b> '+(q.before||'')+' '+(q.example?'<u><i>'+esc([].concat(q.answer)[0])+'</i></u>':LINE)+' '+(q.after||'')+'</li>';
+    else if(part.type==='choice'){o+='<li><b>'+n+'</b> '+(q.text||'');
+     if(q.img)o+='<br><img class="pqimg" src="'+await V.url(q.img)+'">';
+     const op=q.options||part.options;
+     if(op&&op.every(x=>/^[A-H]$/.test(x)))o+=' → '+(q.example?'':LINE);
+     else if(op&&!q.img)o+='<br>'+op.map((t,i)=>'☐ '+'ABC'[i]+' '+esc(t)).join(' &nbsp; ');
+     else if(q.img)o+='<br>☐ A &nbsp; ☐ B &nbsp; ☐ C';
+     if(q.example)o+=' <i>(example: '+esc(q.answer)+')</i>';o+='</li>'}
+    else if(part.type==='colour'&&(q.text||q.example))o+='<li><b>'+n+'</b> '+(q.text||'')+(q.example?' <i>(example: '+esc(q.keyText)+')</i>':'')+'</li>';
+   }
+   o+='</ol>';
+  }
+ }else{
+  o+='<ol class="pkey">';
+  if(part.names)for(const q of items){if(!q.example)o+='<li><b>'+esc(q.text||q.no)+'</b> → <span class="pk">'+esc(q.answer)+'</span>'+(q.ex?' – '+q.ex:'')+'</li>'}
+  else for(const q of items){
+   if(q.example||q.t!=null||q.ex&&part.type==='dialogue')continue;
+   let a=part.type==='colour'?q.keyText:part.type==='dialogue'?q.answer+' – '+esc((Object.fromEntries(part.options||[]))[q.answer]||''):part.type==='write'?'':esc(ans(q.answer));
+   const why=q.why||q.ex||'';
+   if(part.type==='write')o+='<li><b>Model answer:</b> '+(q.model||'')+'</li>';
+   else o+='<li><b>'+q.no+'</b> <span class="pk">'+a+'</span>'+(why&&why.trim()?' – '+why:'')+'</li>'}
+  if(part.titleQ)o+='<li><b>'+(part.titleQ.no||6)+'</b> <span class="pk">'+esc(part.titleQ.answer)+'</span>'+(part.titleQ.why?' – '+part.titleQ.why:'')+'</li>';
+  o+='</ol>';
+  if(part.transcript)o+='<h3>Transcript</h3><div class="ptr">'+part.transcript+'</div>';
+ }
+ return o};
+EX.print=async(V,part,kind,level)=>{
+ let pa=document.getElementById('printArea');if(!pa){pa=h('div',{id:'printArea'});document.body.append(pa)}
+ const list=[].concat(part);let html='';
+ for(const [i,x] of list.entries())html+='<section class="psec'+(i?' pbrk':'')+'">'+await EX.printHTML(V,x,kind,level)+'</section>';
+ pa.innerHTML=html;
+ await Promise.all([...pa.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+ document.body.classList.add('printing');
+ const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';window.removeEventListener('afterprint',done)};
+ window.addEventListener('afterprint',done);
+ window.print()};
+EX.printBar=(V,part,level)=>{
+ const b1=h('button',{class:'btn ghost',type:'button'},'🖨 In đề');const b2=h('button',{class:'btn ghost',type:'button'},'🖨 In đáp án');
+ b1.onclick=()=>EX.print(V,part,'ws',level);b2.onclick=()=>EX.print(V,part,'key',level);
+ return h('div',{class:'btns pbar'},b1,b2)};
+
 /* ---------------- shields (ước lượng) ---------------- */
 EX.shields=(sc,total)=>{const p=sc/total;return p>=.85?5:p>=.7?4:p>=.55?3:p>=.4?2:1};
 
@@ -323,11 +403,17 @@ EX.app=async(opt)=>{
   test.papers.forEach(p=>{
    c.append(h('h3',{},p.name+(p.minutes?' · '+p.minutes+' phút':'')));if(test.note)c.append(h('p',{class:'sub'},test.note));
    c.append(h('div',{class:'plist'},...p.parts.map(x=>link(x.name,'#/t/'+test.id+'/p/'+x.code))));
+   const pp=p.parts.map(x=>Object.assign({paperName:p.name},x));
+   if(!test.practiceOnly){const pb=h('div',{class:'btns pbar'});
+    const b1=h('button',{class:'btn ghost',type:'button'},'🖨 In cả '+p.name);b1.onclick=()=>EX.print(V,pp,'ws',index.level+' · '+test.title);
+    const b2=h('button',{class:'btn ghost',type:'button'},'🖨 In đáp án '+p.name);b2.onclick=()=>EX.print(V,pp,'key',index.level+' · '+test.title);
+    pb.append(b1,b2);c.append(pb)}
    if(!test.practiceOnly)c.append(h('p',{},h('a',{class:'btn gold',href:'#/t/'+test.id+'/full/'+p.code,style:'text-decoration:none;display:inline-block'},'⏱ Thi thử cả '+p.name)))})}
  async function practicePart(test,code){
   const all=flat(test);const i=all.findIndex(x=>x.code===code);const part=all[i];if(!part)return testHome(test);
   root.append(crumb(link('🏠 '+index.level,'#/'),link(test.title,'#/t/'+test.id),part.paperName+' '+part.name));
-  await EX.renderPart(V,part,root,'practice');
+  const r=await EX.renderPart(V,part,root,'practice');
+  r.card.querySelector('.rub').after(EX.printBar(V,part,index.level));
   const nav=h('nav',{class:'nav'});
   if(all[i-1])nav.append(link('← '+all[i-1].paperName+' '+all[i-1].name,'#/t/'+test.id+'/p/'+all[i-1].code));
   if(all[i+1])nav.append(link(all[i+1].paperName+' '+all[i+1].name+' →','#/t/'+test.id+'/p/'+all[i+1].code));
