@@ -347,7 +347,7 @@ def x_mcq(p):
     opts = lambda q: ''.join(f'<div class="o"><b>{L[i]}</b>{e(o)}</div>' for i, o in enumerate(q['opts']))
     if any(q.get('img') for q in p['items']):
         cells = ''.join(f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;border-bottom:1px dashed #eee;padding:3px 0">'
-                        f'<div style="height:100%;min-height:0;display:flex;gap:4px"><span class="n">{q["no"]}</span><img src="{IMG}{q["img"]}" style="max-height:{180 if len(p['items']) <= 5 else 132}px;width:auto;max-width:88%;object-fit:contain;border-radius:6px;margin:auto"></div>'
+                        f'<div style="height:100%;min-height:0;display:flex;gap:4px"><span class="n">{q["no"]}</span><img src="{IMG}{q["img"]}" style="max-height:{140 if len(p['items']) <= 5 else 132}px;width:auto;max-width:88%;object-fit:contain;border-radius:6px;margin:auto"></div>'
                         f'<div style="font-size:10.6pt"><b>{e(q.get("q", ""))}</b><div class="mq" style="margin:2px 0">{opts(q)}</div></div></div>' for q in p['items'])
         return page(p, f'<div style="flex:1;display:flex;flex-direction:column">{cells}</div>')
     if p.get('texts') and len(p['texts']) > 3:
