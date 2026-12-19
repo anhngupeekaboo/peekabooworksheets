@@ -1,0 +1,55 @@
+/* ondoc.css – styles for ondoc.js (làm bài trực tiếp trên đề) */
+.od .pages{position:static!important;max-height:none!important;overflow:visible}
+.odpos{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.odfb{display:grid;gap:6px;margin-top:10px}
+.odfb .fb:not([hidden]){display:block}
+/* L1: name tags cover the printed names */
+.od-lines .lname{font:900 clamp(13px,2.2vw,20px) Nunito,sans-serif;padding:.35em .9em;min-width:4.6em;border-width:3px;background:#fff;box-shadow:0 0 0 5px #fff,0 2px 8px rgba(0,0,0,.25)}
+.od-lines .lname.on{background:#2a6fdb}
+.od-lines .lname.ex{opacity:1;background:#eee;color:#888;border-color:#aaa}
+/* tick boxes on the page (L3, R&W 1) */
+.od .odbtn{width:clamp(30px,5.2%,46px);height:auto;aspect-ratio:1;min-width:0;padding:0;margin:0;border:3px solid #2a6fdb;border-radius:8px;background:#fff;color:transparent;font:900 22px/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.od .odbtn::after{content:'';color:#2a6fdb}
+.od .odbtn[aria-pressed=true]{background:#e8f0ff}
+.od .odbtn[aria-pressed=true]::after{content:'✓'}
+.od .odbtn[data-l="✗"][aria-pressed=true]::after{content:'✗'}
+.od .odbtn[data-l="✓"],.od .odbtn[data-l="✗"]{color:#9ab}
+.od .odbtn[data-l="✓"]::after,.od .odbtn[data-l="✗"]::after{content:none}
+.od .odbtn[data-l="✓"][aria-pressed=true],.od .odbtn[data-l="✗"][aria-pressed=true]{color:#fff;background:#2a6fdb}
+.od .odbtn.ok{border-color:#1e9e57;box-shadow:0 0 0 4px rgba(30,158,87,.35)}
+.od .odbtn.bad{border-color:#d64545;box-shadow:0 0 0 4px rgba(214,69,69,.35)}
+.od .odbtn.right{border-color:#1e9e57;background:#d9f7e3}
+.od .odbtn.right::after{content:'✓';color:#1e9e57}
+.od .odbtn.right[data-l="✓"],.od .odbtn.right[data-l="✗"]{color:#1e9e57;background:#d9f7e3}
+.od .odbtn.wrong{border-color:#d64545}
+.od .odbtn:disabled{cursor:default}
+/* writing on the dashes (R&W 3) */
+.odin{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.odin small{font:900 11px Nunito,sans-serif;background:#2a6fdb;color:#fff;border-radius:8px;padding:1px 5px}
+.odin input.gap{font-size:clamp(14px,2.2vw,20px);background:#fffbe6;border-width:0 0 3px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.odin.ok input{border-color:#1e9e57}.odin.bad input{border-color:#d64545}
+/* questions under their picture (R&W 5) */
+.odstack{border:none!important;background:none!important}
+.odstack .pg{border:2px solid var(--y2,#ffe08a);border-radius:14px;overflow:hidden;background:#fff}
+.odgrp{margin:8px 0 18px;display:grid;gap:8px}
+.odgrp:empty{display:none}
+/* R&W 4: passage first, large print */
+.od-cloze .cloze{margin:10px 0 14px}
+.od-cloze .czt{font-size:clamp(18px,2.4vw,23px);line-height:2.2;color:#222}
+.od-cloze .czh{font-size:clamp(20px,2.6vw,26px)}
+.od-cloze .odtopic{max-width:340px;margin:4px auto 10px}
+.od-cloze .czbank{font-size:15px}
+/* L4: paint on the picture */
+.odpal{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;position:sticky;top:56px;z-index:5;background:#fff;border:2px solid var(--y2,#ffe08a);border-radius:12px;padding:8px 10px}
+.odsw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #bbb;cursor:pointer;padding:0;font-size:18px}
+.odsw.er{background:#fff}
+.odsw[aria-pressed=true]{box-shadow:0 0 0 3px #2a6fdb;transform:scale(1.12)}
+.odink{color:#2a6fdb}
+.od-paint .pg{cursor:crosshair}
+.odspot{width:clamp(26px,6%,52px);aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:.82;mix-blend-mode:multiply}
+.odspot.on{box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.odspot.ok{outline:4px solid #1e9e57;outline-offset:3px}
+.odspot.bad{outline:4px dashed #d64545;outline-offset:3px}
+.odspot.key{opacity:1;mix-blend-mode:normal}
+.odspot.key::after{content:attr(data-n);position:absolute;right:-14px;top:-14px;background:#2a6fdb;color:#fff;font:900 13px/22px Nunito,sans-serif;width:22px;height:22px;border-radius:50%;text-align:center}
+@media(max-width:700px){.odpal{top:46px}.odsw{width:30px;height:30px}}
