@@ -83,6 +83,13 @@ IR.reading=(box,fm,Q,start=1)=>{
  });
  PK.flow(fm,items);
 };
+/* post reading: translation toggles */
+IR.post=(box,all)=>{if(!box)return;
+ const set=(c,on)=>{const v=c.querySelector('.pc-vi'),b=c.querySelector('.pc-tg');v.hidden=!on;b.textContent=on?'🙈 Ẩn bản dịch':'🇻🇳 Xem bản dịch';c.classList.toggle('open',on)};
+ const cs=[...box.querySelectorAll('.pchunk')];
+ cs.forEach(c=>c.querySelector('.pc-tg').onclick=()=>set(c,c.querySelector('.pc-vi').hidden));
+ if(all){let on=false;all.onclick=()=>{on=!on;cs.forEach(c=>set(c,on));all.textContent=on?'🙈 Ẩn tất cả bản dịch':'🇻🇳 Hiện tất cả bản dịch'}}
+};
 /* passage: highlight toggle for paragraphs (tap a paragraph label) */
 document.addEventListener('click',e=>{const b=e.target.closest('.pl-lab');if(!b)return;b.parentElement.classList.toggle('hl')});
 })();

@@ -6,7 +6,7 @@ const g0=PK.gapItem;PK.gapItem=function(inp,g,o){try{inp.dataset.ans=(g.a||[])[0
 if(PK.selGap){const s0=PK.selGap;PK.selGap=function(sel,g,fb){try{sel.dataset.ans=g.a}catch(e){}return s0.apply(this,arguments)}}
 const m0=PK.mcq;PK.mcq=function(c,data){const r=m0.apply(this,arguments);try{const qs=[...c.querySelectorAll(':scope > .q')].slice(-data.length);qs.forEach((q,k)=>{q.dataset.ans='ABCDE'[data[k].a]})}catch(e){}return r};
 if(IE&&IE.pickTwo){const p0=IE.pickTwo;IE.pickTwo=function(box,d){const r=p0.apply(this,arguments);try{const q=box.lastElementChild;q.dataset.ans=d.a.map(i=>'ABCDE'[i]).join(' & ')}catch(e){}return r}}
-const NAMES={'1':'Bước 1 · Từ vựng','2':'Bước 2 · Bài tập từ vựng','3':'Bước 3 · Reading'};
+const NAMES={'1':'Bước 1 · Từ vựng','2':'Bước 2 · Bài tập từ vựng','3':'Bước 3 · Reading','4':'Bước 4 · Post Reading'};
 const el=(t,c,html)=>{const e=document.createElement(t);if(c)e.className=c;if(html!=null)e.innerHTML=html;return e};
 let keyBox=null;
 function setup(){
@@ -14,11 +14,12 @@ function setup(){
  let cur='0';
  [...main.children].forEach(x=>{if(/^b[1-4]$/.test(x.id))cur=x.id.slice(1);if(x.tagName==='DETAILS'){x.dataset.ps='t';return}x.dataset.ps=cur});
  /* per-step buttons */
- ['1','2','3'].forEach(n=>{const h=document.querySelector('#b'+n+' .stepH');if(!h)return;
+ const NS=document.getElementById('b4')?['1','2','3','4']:['1','2','3'];
+ NS.forEach(n=>{const h=document.querySelector('#b'+n+' .stepH');if(!h)return;
   const b=el('button','pbtn','🖨 In phần này');b.type='button';b.title='In riêng '+NAMES[n];b.onclick=()=>go(n);h.append(b)});
  /* top bar */
  const bar=el('div','pbar');bar.dataset.ps='0';
- bar.innerHTML='<button type="button" class="pall">🖨 In cả bài (3 phần)</button><label class="pkey"><input type="checkbox" id="pkeyck"> Kèm đáp án (trang cuối)</label><span class="phint">Mỗi bước có nút 🖨 In phần này ở tiêu đề.</span>';
+ bar.innerHTML='<button type="button" class="pall">🖨 In cả bài ('+NS.length+' phần)</button><label class="pkey"><input type="checkbox" id="pkeyck"> Kèm đáp án (trang cuối)</label><span class="phint">Mỗi bước có nút 🖨 In phần này ở tiêu đề.</span>';
  bar.querySelector('.pall').onclick=()=>go('all');
  const st=main.querySelector('.steps');(st||main.firstElementChild).after(bar);
  /* print header (shown only on paper) */
@@ -45,7 +46,7 @@ function buildKey(mode){
  if(!document.getElementById('pkeyck')||!document.getElementById('pkeyck').checked)return;
  const main=document.querySelector('main.wrap');keyBox=el('section','pkeybox');keyBox.dataset.ps='k';
  keyBox.append(el('h2','',"🔑 Đáp án"+(mode==='all'?'':' · '+NAMES[mode])));
- const steps=mode==='all'?['1','2','3']:[mode];
+ const steps=mode==='all'?(document.getElementById('b4')?['1','2','3','4']:['1','2','3']):[mode];
  steps.forEach(n=>{main.querySelectorAll('[data-ps="'+n+'"]').forEach(card=>{if(!card.matches('section,.card'))return;
   const items=[...card.querySelectorAll('[data-ans]')];if(!items.length)return;
   const t=card.querySelector('h2');const blk=el('div','pk-blk');
@@ -57,7 +58,7 @@ function buildKey(mode){
 }
 function go(mode){
  document.body.dataset.print=mode;
- const p=document.querySelector('#phead .ph-part');if(p)p.textContent=mode==='all'?'Worksheet · 3 bước':NAMES[mode];
+ const p=document.querySelector('#phead .ph-part');if(p)p.textContent=mode==='all'?'Worksheet · '+(document.getElementById('b4')?4:3)+' bước':NAMES[mode];
  buildKey(mode);
  setTimeout(()=>window.print(),60);
 }
