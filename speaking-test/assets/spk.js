@@ -79,6 +79,7 @@
 
   SPK = window.SPK = {};
   SPK.run = function (L) {
+    if (/[?&]book\b/.test(location.search)) document.documentElement.classList.add('book');
     var KEY = 'peekaboo-spk-' + L.id;
     var st;
     try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }

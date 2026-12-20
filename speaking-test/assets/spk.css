@@ -195,3 +195,20 @@ textarea{width:100%;min-height:110px;border:2px solid var(--y2);border-radius:14
  .note::placeholder,textarea::placeholder{color:transparent}
  textarea{resize:none}
 }
+
+/* ---------- PRINT (?book): teacher booklet = script + pictures, no marking ---------- */
+@media print{
+ html.book .script,html.book .picbox,html.book .wbox{display:block!important}
+ html.book .pics{display:grid!important;grid-template-columns:1fr;gap:6mm}
+ html.book .rub,html.book #overall,html.book #suggest,html.book .info,html.book .legend,html.book .hint,html.book .pic::after{display:none!important}
+ html.book .wrap>.card.avoid:first-child{display:none!important}
+ html.book .part{break-before:page;break-inside:auto;border:0}
+ html.book #p1{break-before:auto}
+ html.book .cols{display:block}
+ html.book .script{margin-bottom:5mm;break-inside:avoid;border:1.5px dashed #e9d68c}
+ html.book .picbox{padding:0}
+ html.book .pic{box-shadow:none;border:1.5px solid #e9d68c;break-inside:avoid}
+ html.book .pic img{max-height:170mm;width:auto;max-width:100%;margin:0 auto}
+ html.book .pic span{position:static;display:block;border-radius:0;background:#33479e!important}
+ html.book .wbox{break-inside:avoid}
+}
