@@ -115,3 +115,72 @@ async function paint(V,part,mount,mode){
  return {items,manual:null,card,showT:()=>{if(tb)tb.hidden=false}};
 }
 })();
+/* ===== Starters spec ("Cách xử lí từng dạng bài"):
+   Retry hints on wrong items only · auto explanations when Lần 1 is all correct ·
+   Final Review opens the transcript with the answer lines highlighted and a replay button per question ·
+   L2 audio per question · RW4 tap a word then tap the gap, shuffled bank · RW2 picture stays in view ===== */
+(()=>{
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k.startsWith('on'))e[k]=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}e.append(...c.flat().filter(x=>x!=null));return e};
+const F0=PK.flow;
+PK.flow=(mount,items,opt={})=>{
+ const o2=Object.assign({},opt,{
+  onStage:s=>{opt.onStage&&opt.onStage(s);mount.dispatchEvent(new CustomEvent('pkstage',{detail:s,bubbles:true}))},
+  onCheck:(st,sc)=>{opt.onCheck&&opt.onCheck(st,sc);
+   if(st==='first'&&sc===items.length){const b=mount.querySelector('.sbar .btns');const f=b&&b.children[2];if(f)setTimeout(()=>{f.click();PK.toast&&PK.toast('🎉 Đúng hết ngay lần đầu! Đọc giải thích bên dưới nhé.')},400)}}});
+ return F0(mount,items,o2)};
+const R1=EX.renderPart;
+EX.renderPart=async(V,part,mount,mode)=>{
+ const r=await R1(V,part,mount,mode);
+ try{spec(part,r,mode)}catch(e){console.error('starters spec',e)}
+ return r};
+function qOf(part,r){
+ const all=part.items||[],qs=all.filter(q=>!q.example);
+ if(part.type==='cloze'){const ord=[...String(part.text||'').matchAll(/\[\[(\d+)\]\]/g)].map(m=>+m[1]);
+  const by=Object.fromEntries(all.map(q=>[q.no,q]));const seq=ord.map(n=>by[n]).filter(q=>q&&!q.example);
+  return r.items.map((it,k)=>seq[k]||null)}
+ if(part.names)return r.items.map(it=>all.find(q=>q.text===(it.el&&it.el.textContent))||null);
+ return r.items.map((it,k)=>it.q||qs[k]||null)}
+function spec(part,r,mode){
+ const card=r.card;if(!card)return;card.classList.add('st');
+ const qmap=qOf(part,r);
+ const au=card.querySelector('.aud audio');let stopAt=null;
+ const play=(s,e)=>{if(!au)return;au.pause();au.currentTime=s;stopAt=e;au.play().catch(()=>{})};
+ if(au)au.addEventListener('timeupdate',()=>{if(stopAt!=null&&au.currentTime>=stopAt){au.pause();stopAt=null}});
+ if(au)au.addEventListener('seeking',()=>{if(stopAt!=null&&Math.abs(au.currentTime-stopAt)>40)stopAt=null});
+ const segs=part.segs||{};
+ const kind=part.kind;
+ /* L2: a play button for each question (and for the examples) */
+ if(kind==='L2'&&au&&mode==='practice'){
+  const rows=[...card.querySelectorAll('.apanel .qa')];let exDone=false;
+  rows.forEach(b=>{const ex=b.classList.contains('ex0');const n=ex?'0':(b.querySelector('.qn')||{}).textContent;const sg=segs[n];if(!sg)return;
+   if(ex&&exDone)return;if(ex)exDone=true;
+   const bt=h('button',{type:'button',class:'odplay',title:ex?'Nghe đoạn ví dụ':'Nghe đoạn câu '+n,onclick:()=>play(sg[0],sg[1])},'▶ '+(ex?'Ví dụ':'Câu '+n));
+   b.querySelector('.row').prepend(bt)})}
+ /* RW4: shuffled bank, tap a word then tap a gap */
+ if(card.classList.contains('od-cloze')){
+  const bank=card.querySelector('.czbank');
+  if(bank){const ch=[...bank.querySelectorAll('.czw:not(.ex)')];PK.shuffle(ch).forEach(c=>bank.append(c));
+   let pick=null;const gaps=[...card.querySelectorAll('.czbtn')];
+   const used=()=>{const u=gaps.map(g=>g.querySelector('.gv').textContent.trim());ch.forEach(c=>c.classList.toggle('used',u.includes(c.textContent)))};
+   ch.forEach(c=>{c.setAttribute('role','button');c.tabIndex=0;c.onclick=()=>{if(gaps.every(g=>g.disabled))return;pick=pick===c?null:c;ch.forEach(x=>x.classList.toggle('pick',x===pick))}});
+   gaps.forEach(g=>g.addEventListener('click',()=>{const sh=document.querySelector('.bsheet:not([hidden])');
+    if(pick&&sh&&!g.disabled){const o=[...sh.querySelectorAll('.bopt')].find(b=>b.querySelector('span').textContent===pick.textContent);if(o)o.click();pick.classList.remove('pick');pick=null}
+    setTimeout(used,0)}));
+   document.addEventListener('click',()=>setTimeout(used,0),true);
+   card.querySelector('.rub').append(h('div',{class:'wc lhint'},'👉 Chạm vào một từ trong khung, rồi chạm vào chỗ trống để điền. (Hoặc chạm vào chỗ trống để chọn từ trong danh sách.)'))}}
+ /* transcript: replay per question + highlighted answer lines */
+ const ts=card.querySelector('.tscript');
+ if(ts&&au){ts.querySelectorAll('i').forEach(i=>{const m=i.textContent.trim().match(/^(\d+)|^Example/i);if(!m)return;const n=m[1]||'0';const sg=segs[n];if(!sg)return;
+   i.before(h('button',{type:'button',class:'odplay',title:'Nghe lại đoạn này',onclick:()=>play(sg[0],sg[1])},'🔁 Nghe lại '+(n==='0'?'ví dụ':'câu '+n)),' ')});
+  if(!ts.querySelector('i')&&segs['0']){}
+  ts.querySelectorAll('mark.tq').forEach(m=>{const sg=segs[m.dataset.q];if(sg){m.title='Bấm để nghe lại đoạn câu '+m.dataset.q;m.onclick=()=>play(sg[0],sg[1])}})}
+ /* retry hints */
+ const hb=h('div',{class:'odhint',hidden:true});
+ const sheet=card.querySelector('.sheet');(card.querySelector('.odpal')||sheet||card.querySelector('.rub')).before(hb);
+ card.addEventListener('pkstage',e=>{const s=e.detail;
+  if(s==='retry'){hb.innerHTML='';const wr=r.items.map((it,k)=>[it,qmap[k]]).filter(([it,q])=>!it.ok&&q&&q.hint);
+   if(wr.length){hb.append(h('b',{},'💡 Gợi ý cho các câu sai:'));const ul=h('ul');wr.forEach(([it,q])=>{const li=h('li');li.innerHTML='<b>Câu '+q.no+':</b> '+q.hint;ul.append(li)});hb.append(ul);hb.hidden=false}}
+  else hb.hidden=true;
+  if(s==='final'&&ts){ts.hidden=false;const tb=ts.previousElementSibling;if(tb)tb.hidden=false}});
+}
+})();
