@@ -14,61 +14,52 @@
 <script>
 var I = '../img/pet/';
 SPK.run({
-  id: 'pet', name: 'B1 Preliminary (PET)', mascot: 'idea',
+  id: 'pet', name: 'B1 Preliminary (PET)', mascot: 'idea', form: 'pet',
   sub: 'Kiểm tra đầu vào 1–1 · khoảng 10–12 phút · theo B1 Preliminary for Schools Speaking Sample Test 1',
-  crit: 'pet',
-  intro: ['H|Trước khi bắt đầu', 'D|Thi 1–1: ở Part 3 GV đóng vai bạn cùng thi, gợi ý ngắn để HS nói nhiều. Chấm Good / OK / Not yet ngay trong lúc hỏi.'],
+  intro: ['H|Trước khi bắt đầu', 'D|Thi 1–1: ở Phần 3 GV đóng vai bạn cùng thi, gợi ý ngắn để HS nói nhiều. Chấm Good / OK / Not yet ngay trong lúc hỏi.'],
   parts: [
     {
-      id: 'p1', title: 'General questions', vi: 'Part 1 · thông tin cá nhân & câu hỏi chung', time: '2–3 phút', rowHead: 'Question',
-      script: [
-        'Q|What’s your name? How old are you?',
-        'Q|Where do you live?||Do you live in (town / city)?',
-        'Q|Who do you live with?||Do you live with your family?',
-        'H|Phase 2 · chọn 2–3 câu',
-        'Q|Tell us about your journey to school in the morning.||How do you travel to school?',
-        'Q|How often do you watch sport on TV? (Why?)||Do you watch sport on TV every day?',
-        'Q|What are you going to do this evening?||Are you going to do homework this evening?',
-        'Q|What is your favourite free-time activity? (Why?)||Do you like playing video games?',
-        'Q|Which people do you most enjoy visiting? (Why?)||Do you enjoy visiting your friends?',
-        'Q|What do you like taking photographs of?||Do you like taking photographs?',
-        'Q|Tell us about your school.||Do you like your school?'
-      ],
-      rows: ['Answers with details and reasons, not just Yes/No']
+      id: 'p1', title: 'General Questions', vi: 'Thông tin cá nhân & câu hỏi chung', time: '2–3 phút',
+      qt: { head: 'Question', rows: [
+        ['What’s your name? How old are you?', 'What’s your name? How old are you?', ''],
+        ['Where do you live? Who do you live with?', 'Where do you live? Who do you live with?', 'Do you live with your family?'],
+        ['Tell us about your journey to school', 'Tell us about your journey to school in the morning.', 'How do you travel to school?'],
+        ['What are you going to do this evening?', 'What are you going to do this evening?', 'Are you going to do homework?'],
+        ['What is your favourite free-time activity? Why?', 'What is your favourite free-time activity? Why?', 'Do you like playing video games?'],
+        ['Tell us about your school', 'Tell us about your school.', 'Do you like your school? Why?']
+      ] }
     },
     {
-      id: 'p2', title: 'Describe a photo', vi: 'Part 2 · tả ảnh khoảng 1 phút', time: '2 phút', rowHead: 'Skill',
-      script: [
-        'S|Now I’d like you to talk on your own about something. I’m going to give you a photograph and I’d like you to talk about it.',
-        'S|Here is your photograph. It shows **a family spending time together**. Please tell us what you can see in the photograph.',
-        'D|Để HS nói khoảng 1 phút. Có thể dùng thêm ảnh 1B “people studying together in class”.',
-        'Q|Gợi ý nếu HS dừng:||Talk about the people. · Talk about the place. · Talk about other things in the photograph.'
-      ],
-      pics: [[I + '1a.jpg', '1A · Spending time with family'], [I + '1b.jpg', '1B · Studying together in class']],
-      rows: ['Talks for about 1 minute about people, place, activities', 'Paraphrases missing words (It’s a thing you use to…)']
+      id: 'p2', title: 'Describe a Photo', vi: 'Tả ảnh khoảng 1 phút', time: '2 phút',
+      qt: { head: 'Skill', intro: ['S|Now I’d like you to talk on your own about something. Here is your photograph. It shows **a family spending time together**. Please tell us what you can see in the photograph.', 'D|Để HS nói khoảng 1 phút. Có thể dùng thêm ảnh 1B “people studying together in class”.'], rows: [
+        ['Describes the people', 'Talk about the people.', 'Who are they? What are they wearing?'],
+        ['Describes the place', 'Talk about the place.', 'Where are they? Inside or outside?'],
+        ['Describes activities and other things', 'Talk about other things in the photograph.', 'What are they doing?'],
+        ['Paraphrases missing words', 'Nghe HS diễn đạt từ không biết: “It’s a thing you use to…”', ''],
+        ['Speaks for about 1 minute without stopping', 'GV bấm giờ khoảng 1 phút', 'Anything else?']
+      ] },
+      pics: [['../img/pet/1a.jpg', 'Describe a Photo · 1A'], ['../img/pet/1b.jpg', 'Describe a Photo · 1B']]
     },
     {
-      id: 'p3', title: 'Collaborative task', vi: 'Part 3 · thảo luận chọn phương án', time: '2–3 phút', rowHead: 'Skill',
-      script: [
-        'S|Now, in this part of the test you’re going to talk about something together. I’m going to describe a situation to you.',
-        'S|A teacher wants to organise **a fun activity** to do with her class on **the last day of school** before the summer holidays. Here are some things the class could do.',
-        'S|Talk together about the different things the class could do, and say which would be the most fun. All right? Now, talk together.',
-        'D|GV đóng vai bạn: “What about a picnic? I think it’s a good idea because…”. Hỏi lại “Do you agree?” “What do you think?”'
-      ],
-      pics: [[I + 'part3.jpg', 'Fun activity for the last day of school']],
-      rows: ['Makes suggestions, gives reasons, agrees / disagrees politely', 'Reaches a decision together']
+      id: 'p3', title: 'Collaborative Task', vi: 'Thảo luận chọn phương án · GV đóng vai bạn', time: '2–3 phút',
+      qt: { head: 'Skill', intro: ['S|A teacher wants to organise **a fun activity** to do with her class on **the last day of school** before the summer holidays. Here are some things the class could do. Talk together about the different things the class could do, and say which would be the most fun.'], rows: [
+        ['Makes suggestions', 'Now, talk together.', 'What about a picnic?'],
+        ['Gives reasons for each idea', 'Why do you think so?', 'Is it fun? Is it cheap?'],
+        ['Agrees / disagrees politely', 'I think a picnic is a good idea because… Do you agree?', 'Yes, I agree / I’m not sure…'],
+        ['Asks for the partner’s opinion', 'GV chờ HS hỏi lại: What do you think?', 'And you?'],
+        ['Reaches a decision together', 'So, which would be the most fun?', 'Shall we choose …?']
+      ] },
+      pics: [['../img/pet/part3.jpg', 'Collaborative Task']]
     },
     {
-      id: 'p4', title: 'Discussion', vi: 'Part 4 · câu hỏi mở rộng theo chủ đề Part 3', time: '2–3 phút', rowHead: 'Question',
-      script: [
-        'Q|Do you sometimes do fun things on the last day of school before a holiday? (What do you do?)',
-        'Q|Do you prefer to have days out with your classmates or with your family? (Why?)',
-        'Q|What do you enjoy doing during the school holidays? (Why?)',
-        'Q|Where would you really like to go on holiday in the future? (Why?)',
-        'Q|Which do you think is more interesting: a holiday in a city or a holiday by the sea? (Why?)||How / what about you? · Do you agree? · What do you think?',
-        'S|Thank you. That is the end of the test.'
-      ],
-      rows: ['Gives opinions with reasons and examples, using a range of tenses']
+      id: 'p4', title: 'Discussion', vi: 'Câu hỏi mở rộng theo chủ đề Phần 3', time: '2–3 phút',
+      qt: { head: 'Question', rows: [
+        ['Fun things on the last day of school?', 'Do you sometimes do fun things on the last day of school before a holiday? What do you do?', ''],
+        ['Days out with classmates or family? Why?', 'Do you prefer to have days out with your classmates or with your family? Why?', 'Why?'],
+        ['What do you enjoy doing in the school holidays?', 'What do you enjoy doing during the school holidays? Why?', ''],
+        ['Where would you like to go on holiday? Why?', 'Where would you really like to go on holiday in the future? Why?', ''],
+        ['Holiday in a city or by the sea? Why?', 'Which is more interesting: a holiday in a city or a holiday by the sea? Why?', 'What about you? Do you agree?']
+      ], after: ['S|Thank you. That is the end of the test.'] }
     }
   ]
 });

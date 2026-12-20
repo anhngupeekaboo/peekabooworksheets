@@ -13,61 +13,47 @@
 <body>
 <script>
 SPK.run({
-  id: 'ket', name: 'A2 Key (KET)', mascot: 'glasses',
+  id: 'ket', name: 'A2 Key (KET)', mascot: 'glasses', form: 'ket',
   sub: 'Kiểm tra đầu vào 1–1 · khoảng 8–10 phút · theo A2 Key for Schools Speaking (GV đóng vai bạn thi cùng)',
-  crit: 'ket',
-  intro: ['H|Trước khi bắt đầu', 'D|Thi 1–1: GV vừa hỏi vừa đóng vai bạn cùng thi ở Part 3. Cho HS thêm thời gian suy nghĩ khi cần. Chấm Good / OK / Not yet ngay trong lúc hỏi.'],
+  intro: ['H|Trước khi bắt đầu', 'D|Thi 1–1: GV vừa hỏi vừa đóng vai bạn cùng thi ở Phần 3. Cho HS thêm thời gian suy nghĩ khi cần. Chấm Good / OK / Not yet ngay trong lúc hỏi.'],
   parts: [
     {
-      id: 'p1', title: 'Personal information', vi: 'Part 1 · Phase 1 · chào hỏi, thông tin cá nhân', time: '1 phút', rowHead: 'Question',
-      script: [
-        'S|Good morning / afternoon. I’m … .',
-        'Q|What’s your name?',
-        'Q|How old are you?',
-        'Q|Where do you live?||Do you live in (district / town)?',
-        'S|Thank you.'
-      ],
-      rows: ['Answers name, age, where he/she lives correctly']
+      id: 'p1', title: 'Personal Information', vi: 'Chào hỏi · thông tin cá nhân', time: '1 phút',
+      qt: { head: 'Question', intro: ['S|Good morning / afternoon. I’m … .'], rows: [
+        ['What’s your name?', 'What’s your name?', 'Can you spell it?'],
+        ['How old are you?', 'How old are you?', 'Are you 11? 12?'],
+        ['Where do you live?', 'Where do you live?', 'Do you live in (district / town)?']
+      ] }
     },
     {
-      id: 'p2', title: 'Everyday questions', vi: 'Part 1 · Phase 2 · trường học, nhà, câu trả lời dài', time: '2–3 phút', rowHead: 'Question',
-      script: [
-        'S|Now, let’s talk about **school**.',
-        'Q|What subject do you like best?||Do you like maths?',
-        'Q|What time do you finish school?||Do you finish school at 4 o’clock?',
-        'Q|What do you eat after school?||Do you eat snacks after school?',
-        'Q|**Extended:** Please tell me something about the homework you have to do.||Do you get a lot of homework? Did you do any homework yesterday? Do you like homework? Why / why not?',
-        'S|Now, let’s talk about **home**.',
-        'Q|Who do you live with?||Do you live with your family?',
-        'Q|What’s your favourite room in your house?||Do you like your bedroom?',
-        'Q|**Extended:** Now, please tell me what you like doing at home.||Do you like cooking? Do you play computer games? Did you stay at home last weekend?'
-      ],
-      rows: ['Answers questions about school and home', 'Extended response (Tell me about…): 3+ sentences']
+      id: 'p2', title: 'Everyday Questions (School & Home)', vi: 'Trường học · nhà · câu trả lời dài', time: '2–3 phút',
+      qt: { head: 'Question', intro: ['S|Now, let’s talk about **school**.'], rows: [
+        ['What subject do you like best?', 'What subject do you like best?', 'Do you like maths?'],
+        ['What time do you finish school?', 'What time do you finish school?', 'Do you finish school at 4 o’clock?'],
+        ['What do you eat after school?', 'What do you eat after school?', 'Do you eat snacks after school?'],
+        ['Tell me about your homework (extended answer)', 'Please tell me something about the homework you have to do.', 'Do you get a lot of homework? Did you do any yesterday? Do you like it? Why?'],
+        ['Who do you live with?', 'Now, let’s talk about home. Who do you live with?', 'Do you live with your family?'],
+        ['What’s your favourite room in your house?', 'What’s your favourite room in your house?', 'Do you like your bedroom?'],
+        ['Tell me what you like doing at home (extended answer)', 'Now, please tell me what you like doing at home.', 'Do you like cooking? Do you play computer games?']
+      ] }
     },
     {
-      id: 'p3', title: 'Discussion: hobbies', vi: 'Part 2 · Phase 1 · thảo luận theo tranh', time: '3–4 phút', rowHead: 'Skill',
-      script: [
-        'S|Now, in this part of the test we are going to talk together.',
-        'S|Here are some pictures that show **different hobbies**. Do you like these different hobbies? Say why or why not.',
-        'D|Mở tranh. Cho HS nói ít nhất 1 phút. GV đóng vai bạn: “I like playing football because it’s fun. What about you?”',
-        'Q|Do you think playing computer games is boring?||Why? / Why not?',
-        'Q|Do you think playing an instrument is difficult?||What do you think?',
-        'Q|Do you think playing football is fun?',
-        'Q|Do you think reading is interesting?',
-        'Q|Do you think painting / drawing is easy?',
-        'Q|So, which of these hobbies do you like best?'
-      ],
-      pics: [['../img/ket/hobbies.jpg', 'Do you like these different hobbies?']],
-      rows: ['Says likes / dislikes with reasons', 'Interacts: asks back (What about you?), agrees, disagrees']
+      id: 'p3', title: 'Discussion: Hobbies', vi: 'Thảo luận theo tranh · GV đóng vai bạn', time: '3–4 phút',
+      qt: { head: 'Skill', intro: ['S|Now, in this part of the test we are going to talk together. Here are some pictures that show **different hobbies**. Do you like these different hobbies? Say why or why not.', 'D|Mở tranh Discussion: Hobbies. Cho HS nói ít nhất 1 phút. GV đóng vai bạn: “I like playing football because it’s fun. What about you?”'], rows: [
+        ['Says likes / dislikes about each hobby', 'Do you think playing computer games is boring? Is reading interesting?', 'Do you like …?'],
+        ['Gives reasons (because…)', 'Why? / Why not?', 'Is it fun? Is it difficult?'],
+        ['Asks back (What about you?)', 'GV nêu ý kiến rồi chờ HS hỏi lại', 'And you? What do you think?'],
+        ['Agrees / disagrees with the partner', 'I think playing an instrument is difficult. Do you agree?', 'Yes, I agree / No, I don’t…'],
+        ['Chooses a favourite hobby and explains', 'So, which of these hobbies do you like best?', 'Do you like painting best?']
+      ] },
+      pics: [['../img/ket/hobbies.jpg', 'Discussion: Hobbies']]
     },
     {
-      id: 'p4', title: 'Personal opinions', vi: 'Part 2 · Phase 2 · câu hỏi mở rộng', time: '1–2 phút', rowHead: 'Question',
-      script: [
-        'Q|Do you prefer to spend your free time alone or with other people? (Why?)',
-        'Q|Which is more fun, playing sports or watching sports? (Why?)',
-        'S|Thank you. That is the end of the test.'
-      ],
-      rows: ['Chooses and explains a preference (Which do you prefer…? Why?)']
+      id: 'p4', title: 'Personal Opinions', vi: 'Câu hỏi mở rộng', time: '1–2 phút',
+      qt: { head: 'Question', rows: [
+        ['Free time alone or with other people? Why?', 'Do you prefer to spend your free time alone or with other people? Why?', 'Do you like playing with friends?'],
+        ['Playing sports or watching sports? Why?', 'Which is more fun, playing sports or watching sports? Why?', 'Do you like playing football?']
+      ], after: ['S|Thank you. That is the end of the test.'] }
     }
   ]
 });

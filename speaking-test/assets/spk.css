@@ -387,3 +387,12 @@ textarea{width:100%;min-height:110px;border:2px solid var(--y2);border-radius:14
  html.book-pics .part:not(:has(.pic:not(.t))) .ph{display:flex!important;background:var(--y3)!important;border-radius:8px;padding:1.5mm 4mm!important}
 }
 @media print{html.fit .fsec,html.fit .fsec .pb,html.fit .fsec .rub{break-inside:avoid!important;page-break-inside:avoid!important}}
+/* questions bold & dark for readability */
+.qt td.qq{font-weight:900;color:#1b2a6e}
+.qt td.tp{font-weight:700;color:#33479e}
+@media print{
+ html.book-script .qt td.qq{font-weight:900!important;color:#111c55!important}
+ html.book-script .qt td.tp{font-weight:700}
+ html.book-script .qt td.bk{color:#9b2550}
+}
+.qt.q2 td.bk{width:38%}

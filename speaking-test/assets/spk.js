@@ -100,6 +100,20 @@
 
   // Original Peekaboo scoring forms (same layout as the centre's paper form)
   var FORMS = {
+    ket: { title: 'A2 KEY (KET) – SPEAKING PLACEMENT TEST', sub: 'A2 Key for Schools · Đánh giá giao tiếp hằng ngày', split: true,
+      ovr: ['Grammar & Vocabulary', 'Pronunciation', 'Interactive Communication', 'Global Achievement'], sec: [
+      ['Personal Information', 'Question', ['What’s your name?', 'How old are you?', 'Where do you live?']],
+      ['Everyday Questions (School & Home)', 'Question', ['What subject do you like best?', 'What time do you finish school?', 'What do you eat after school?', 'Tell me about your homework (extended answer)', 'Who do you live with?', 'What’s your favourite room in your house?', 'Tell me what you like doing at home (extended answer)']],
+      ['Discussion: Hobbies', 'Skill', ['Says likes / dislikes about each hobby', 'Gives reasons (because…)', 'Asks back (What about you?)', 'Agrees / disagrees with the partner', 'Chooses a favourite hobby and explains']],
+      ['Personal Opinions', 'Question', ['Free time alone or with other people? Why?', 'Playing sports or watching sports? Why?']]
+    ] },
+    pet: { title: 'B1 PRELIMINARY (PET) – SPEAKING PLACEMENT TEST', sub: 'B1 Preliminary for Schools · Đánh giá diễn đạt độc lập', split: true,
+      ovr: ['Grammar & Vocabulary', 'Discourse Management', 'Pronunciation', 'Interactive Communication', 'Global Achievement'], sec: [
+      ['General Questions', 'Question', ['What’s your name? How old are you?', 'Where do you live? Who do you live with?', 'Tell us about your journey to school', 'What are you going to do this evening?', 'What is your favourite free-time activity? Why?', 'Tell us about your school']],
+      ['Describe a Photo', 'Skill', ['Describes the people', 'Describes the place', 'Describes activities and other things', 'Paraphrases missing words', 'Speaks for about 1 minute without stopping']],
+      ['Collaborative Task', 'Skill', ['Makes suggestions', 'Gives reasons for each idea', 'Agrees / disagrees politely', 'Asks for the partner’s opinion', 'Reaches a decision together']],
+      ['Discussion', 'Question', ['Fun things on the last day of school?', 'Days out with classmates or family? Why?', 'What do you enjoy doing in the school holidays?', 'Where would you like to go on holiday? Why?', 'Holiday in a city or by the sea? Why?']]
+    ] },
     starters: { title: 'STARTERS – Speaking Assessment (Placement Test)', sub: 'Pre A1 · Đánh giá nền tảng giao tiếp', sec: [
       ['Personal Information', 'Question', ['What is your name?', 'How old are you?', 'Where do you live?', 'What class are you in?']],
       ['Basic Vocabulary', 'Topic', ['Colors', 'Shapes', 'Animals', 'Food', 'Clothes', 'Vehicles', 'Sports', 'Family', 'Body parts', 'Parts of house', 'School things', 'Furniture', 'Toys']],
@@ -163,8 +177,8 @@
       }
       var w = p.widget && WIDGETS[p.widget] ? '<div class="wbox" data-widget="' + p.widget + '">' + WIDGETS[p.widget]().html() + '</div>' : '';
       if (qt) script = true;
-      var left = script ? '<div class="box script">' + (qt ? scriptHtml(qt.intro) + '<table class="qt"><thead><tr><th>' + (qt.head || 'Topic') + '</th><th>Question</th><th>If no answer</th></tr></thead><tbody>' + qt.rows.map(function (r) {
-        return '<tr><td class="tp">' + rich(r[0]) + '</td><td class="qq">' + rich(r[1]) + '</td><td class="bk">' + rich(r[2] || '') + '</td></tr>';
+      var left = script ? '<div class="box script">' + (qt ? scriptHtml(qt.intro) + '<table class="qt' + (qt.head === 'Question' ? ' q2' : '') + '"><thead><tr>' + (qt.head === 'Question' ? '' : '<th>' + (qt.head || 'Topic') + '</th>') + '<th>Question</th><th>If no answer</th></tr></thead><tbody>' + qt.rows.map(function (r) {
+        return '<tr>' + (qt.head === 'Question' ? '' : '<td class="tp">' + rich(r[0]) + '</td>') + '<td class="qq">' + rich(r[1]) + '</td><td class="bk">' + rich(r[2] || '') + '</td></tr>';
       }).join('') + '</tbody></table>' + scriptHtml(qt.after) : scriptHtml(script)) + '</div>' : '';
       var right = picHtml || w ? picHtml + (picHtml ? '' : w) : '';
       return '<section class="card part' + (F && !bm ? ' noprint' : '') + '" id="' + p.id + '"><div class="ph"><div class="no">' + n + '</div><div><h2>' + esc(p.title) + '</h2><div class="vi">' + esc(p.vi || '') + '</div></div>' + (p.time ? '<div class="time">⏱ ' + esc(p.time) + '</div>' : '') + '</div>' +
@@ -203,7 +217,7 @@
         return '<section class="card part avoid fsec"><div class="ph"><div class="no">' + (si + 1) + '</div><div><h2>' + esc(sec[0]) + '</h2></div></div><div class="pb">' +
           rubric({ id: 'f' + si, rows: sec[2] }, sec[1]) + '</div></section>';
       }).join('');
-      var ov = OVR.map(function (c, i) {
+      var ov = (F.ovr || OVR).map(function (c, i) {
         var id = 'ov-' + i;
         return '<tr><td class="it">' + c + '</td>' + [1, 2, 3, 4, 5].map(function (v) {
           return '<td class="c"><button type="button" class="mk" data-sc="' + id + '" data-v="' + v + '" aria-pressed="' + (st.sc[id] === v) + '" aria-label="' + c + ': ' + v + '">' + v + '</button></td>';
