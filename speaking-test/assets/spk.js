@@ -9,7 +9,30 @@
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
 
   var MARKS = [['y', 'Good', 'Correct & fast · Đúng & nhanh'], ['m', 'OK', 'Slow / need help · Chậm, cần gợi ý'], ['n', 'Not yet', 'Incorrect / no answer · Sai hoặc không trả lời']];
-  var SCALE = ['Very limited', 'Limited', 'Average', 'Good', 'Excellent'];
+  var CRIT = {
+    yle: [
+      ['Vocabulary & Grammar', 'Chỉ nói từ rời, nhiều lỗi', 'Câu ngắn, đủ từ cho phần lớn câu hỏi', 'Từ vựng phong phú, câu đúng, có từ nối'],
+      ['Pronunciation', 'Khó nghe, hay thiếu âm', 'Phần lớn nghe hiểu được', 'Rõ, dễ nghe, ngữ điệu tự nhiên'],
+      ['Interaction', 'Cần gợi ý nhiều, hay im lặng', 'Trả lời được nhưng cần gợi ý', 'Phản hồi nhanh, gần như không cần gợi ý']
+    ],
+    ket: [
+      ['Grammar & Vocabulary', 'Chỉ nói từ và cụm từ rời', 'Kiểm soát đủ cấu trúc đơn giản', 'Cấu trúc đơn giản chính xác, từ vựng đủ cho tình huống hằng ngày'],
+      ['Pronunciation', 'Thường khó hiểu', 'Phần lớn hiểu được, phát âm còn hạn chế', 'Hiểu được, kiểm soát tốt âm và trọng âm'],
+      ['Interactive Communication', 'Rất khó duy trì hội thoại, cần gợi ý nhiều', 'Duy trì được hội thoại đơn giản nhưng cần gợi ý', 'Duy trì hội thoại, rất ít cần gợi ý'],
+      ['Global Achievement', 'Khó truyền đạt ý cơ bản', 'Truyền đạt ý cơ bản trong tình huống quen thuộc', 'Xử lý tình huống hằng ngày, nói được câu dài']
+    ],
+    pet: [
+      ['Grammar & Vocabulary', 'Cấu trúc đơn giản đủ dùng, từ vựng hạn chế', 'Cấu trúc đơn giản chính xác, từ vựng đủ cho tình huống hằng ngày', 'Thử dùng cấu trúc phức, đủ từ để nêu quan điểm'],
+      ['Discourse Management', 'Cụm từ ngắn, hay ngập ngừng, lặp ý', 'Nói dài hơn cụm từ, dùng từ nối cơ bản', 'Nói đoạn dài, ít lặp, dùng nhiều từ nối'],
+      ['Pronunciation', 'Phần lớn hiểu được, kiểm soát âm hạn chế', 'Phần lớn hiểu được, kiểm soát âm khá', 'Rõ ràng, trọng âm và ngữ điệu phù hợp'],
+      ['Interactive Communication', 'Duy trì trao đổi đơn giản, cần gợi ý', 'Bắt đầu và phản hồi phù hợp, ít cần gợi ý', 'Phát triển hội thoại, đi đến kết luận gần như không cần hỗ trợ'],
+      ['Global Achievement', 'Truyền đạt ý cơ bản, câu rất ngắn', 'Xử lý tình huống hằng ngày, câu dài hơn', 'Xử lý chủ đề quen thuộc, nói đoạn mạch lạc']
+    ]
+  };
+  var COMMENTS = {
+    good: [['Phát âm', ['Phát âm rõ, dễ nghe', 'Ngữ điệu tự nhiên']], ['Từ vựng', ['Vốn từ tốt so với cấp độ', 'Dùng từ đúng ngữ cảnh']], ['Câu', ['Nói thành câu đầy đủ', 'Dùng đúng thì']], ['Tương tác', ['Hiểu nhanh câu hỏi', 'Tự tin, chủ động', 'Biết hỏi lại khi chưa hiểu']]],
+    need: [['Phát âm', ['Hay thiếu âm cuối', 'Nhầm một số âm (th, s, z)', 'Nói nhỏ, chưa rõ']], ['Từ vựng', ['Vốn từ còn ít']], ['Câu', ['Trả lời 1 từ, chưa thành câu', 'Nhầm thì hiện tại / quá khứ', 'Thiếu động từ to be']], ['Tương tác', ['Cần gợi ý nhiều', 'Còn ngại, ít nói', 'Chưa biết giải thích lý do']]]
+  };
 
   function scriptHtml(lines) {
     var h = '';
@@ -67,10 +90,7 @@
         html: function () {
           var c = [[3, 0], [7, 30], [9, 15], [4, 45]].map(function (t) { return clockSvg(t[0], t[1]); }).join('');
           var v = ['go', 'eat', 'see', 'have', 'buy', 'swim', 'take', 'make'].map(function (x) { return '<span class="tile w p">' + x + ' → ?</span>'; }).join('');
-          var m = ['5.000 đ', '20.000 đ', '50.000 đ', '100.000 đ'].map(function (x) { return '<span class="note-money">' + x + '</span>'; }).join('') +
-            ['$10', '$2.50'].map(function (x) { return '<span class="note-money usd">' + x + '</span>'; }).join('');
           return '<div class="lbl">🕒 What time is it?</div><div class="clocks">' + c + '</div>' +
-            '<div class="lbl" style="margin-top:10px">💰 How much is it?</div><div class="money">' + m + '</div>' +
             '<div class="lbl" style="margin-top:10px">🔁 Past simple: go → went …</div><div class="tiles">' + v + '</div>';
         }
       };
@@ -84,7 +104,7 @@
     var KEY = 'peekaboo-spk-' + L.id;
     var st;
     try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
-    st.info = st.info || {}; st.mk = st.mk || {}; st.nt = st.nt || {}; st.sc = st.sc || {}; st.lv = st.lv || ''; st.sg = st.sg || '';
+    st.info = st.info || {}; st.mk = st.mk || {}; st.nt = st.nt || {}; st.sc = st.sc || {}; st.cm = st.cm || []; st.sg = st.sg || '';
     st.test = st.test || 1;
     if (!L.tests || st.test > L.tests) st.test = 1;
     var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -93,13 +113,14 @@
 
     function rubric(part) {
       var rows = part.rows.map(function (r, i) {
-        var id = part.id + '-' + i;
+        var id = part.id + '-' + i, ph = 'Ghi chú…';
+        if (Array.isArray(r)) { ph = r[1]; r = r[0]; }
         var cells = MARKS.map(function (m) {
           return '<td class="c"><button type="button" class="mk ' + m[0] + '" data-mk="' + id + '" data-v="' + m[0] + '" aria-pressed="' + (st.mk[id] === m[0]) + '" title="' + m[2] + '" aria-label="' + esc(r) + ': ' + m[2] + '">' + m[1] + '</button></td>';
         }).join('');
-        return '<tr><td class="it">' + rich(esc(r)) + '</td>' + cells + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" placeholder="Ghi chú…" aria-label="Ghi chú: ' + esc(r) + '"></td></tr>';
+        return '<tr><td class="it">' + rich(esc(r)) + '</td>' + cells + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" placeholder="' + esc(ph) + '" aria-label="Ghi chú: ' + esc(r) + '"></td></tr>';
       }).join('');
-      return '<table class="rub"><thead><tr><th>' + esc(part.rowHead || 'Skill') + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      return '<table class="rub"><thead><tr><th>' + 'Học sinh làm được…' + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     function partHtml(p, n) {
@@ -119,20 +140,34 @@
     }
 
     function overall() {
-      var crit = L.overall || ['Pronunciation', 'Vocabulary', 'Grammar', 'Fluency'];
+      var crit = CRIT[L.crit || 'yle'];
       var rows = crit.map(function (c, i) {
         var id = 'ov-' + i;
-        return '<tr><td class="it">' + esc(c) + '</td><td><div class="sc">' + [1, 2, 3, 4, 5].map(function (v) {
-          return '<button type="button" class="mk" data-sc="' + id + '" data-v="' + v + '" aria-pressed="' + (st.sc[id] === v) + '" title="' + SCALE[v - 1] + '" aria-label="' + esc(c) + ': ' + v + ' – ' + SCALE[v - 1] + '">' + v + '</button>';
-        }).join('') + '</div></td><td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" placeholder="Ghi chú…" aria-label="Ghi chú: ' + esc(c) + '"></td></tr>';
+        return '<tr><td class="it">' + esc(c[0]) + '<div class="desc"><span><b>1</b> ' + esc(c[1]) + '</span><span><b>3</b> ' + esc(c[2]) + '</span><span><b>5</b> ' + esc(c[3]) + '</span></div></td><td><div class="sc">' + [1, 2, 3, 4, 5].map(function (v) {
+          return '<button type="button" class="mk" data-sc="' + id + '" data-v="' + v + '" aria-pressed="' + (st.sc[id] === v) + '" aria-label="' + esc(c[0]) + ': ' + v + '">' + v + '</button>';
+        }).join('') + '</div></td></tr>';
       }).join('');
-      var n = (L.parts || []).length + 1;
-      return '<section class="card part avoid" id="overall"><div class="ph"><div class="no">★</div><div><h2>Overall assessment</h2><div class="vi">Đánh giá chung · 1 Very limited · 2 Limited · 3 Average · 4 Good · 5 Excellent</div></div></div><div class="pb">' +
-        '<table class="rub"><thead><tr><th>Criteria</th><th style="text-align:center">1 – 5</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-        '<div class="total" id="tot">Tổng điểm: <b>0</b> / ' + (crit.length * 5) + '</div></div></section>' +
-        '<section class="card part avoid" id="suggest"><div class="ph"><div class="no">🎯</div><div><h2>Level suggestion</h2><div class="vi">Đề xuất lớp / trình độ phù hợp</div></div></div><div class="pb">' +
-        '<div class="chips">' + (L.levels || []).map(function (x) { return '<button type="button" class="chip" data-lv="' + esc(x) + '" aria-pressed="' + (st.lv === x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
-        '<textarea id="sg" placeholder="Nhận xét điểm mạnh, điểm cần cải thiện và lớp đề xuất…" aria-label="Nhận xét và đề xuất">' + esc(st.sg) + '</textarea></div></section>';
+      var chips = function (k, arr) {
+        return arr.map(function (g) {
+          return '<div class="cgrp"><span class="cg">' + esc(g[0]) + '</span>' + g[1].map(function (x) {
+            return '<button type="button" class="chip ' + k + '" data-cm="' + esc(x) + '" aria-pressed="' + (st.cm.indexOf(x) > -1) + '">' + esc(x) + '</button>';
+          }).join('') + '</div>';
+        }).join('');
+      };
+      return '<section class="card part avoid" id="overall"><div class="ph"><div class="no">B</div><div><h2>Cambridge criteria</h2><div class="vi">Tiêu chí chấm Speaking của Cambridge · chấm 1–5 cho cả bài · 1 thấp nhất, 5 cao nhất</div></div></div><div class="pb">' +
+        '<table class="rub crit"><thead><tr><th>Criteria · mô tả mức 1 / 3 / 5</th><th style="text-align:center">1 – 5</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+        '<section class="card part avoid" id="suggest"><div class="ph"><div class="no">C</div><div><h2>Comments &amp; level suggestion</h2><div class="vi">Bấm chọn nhận xét có sẵn · ghi đề xuất lớp</div></div></div><div class="pb">' +
+        '<div class="noprint"><div class="lbl">👍 Điểm mạnh</div>' + chips('good', COMMENTS.good) + '<div class="lbl" style="margin-top:10px">🎯 Cần cải thiện</div>' + chips('need', COMMENTS.need) + '</div>' +
+        '<div class="cmout" id="cmout"></div>' +
+        '<label class="lbl" for="sg" style="margin-top:12px">📝 Ghi chú thêm & đề xuất lớp</label><textarea id="sg" aria-label="Ghi chú thêm và đề xuất lớp">' + esc(st.sg) + '</textarea></div></section>';
+    }
+
+    function cmText() {
+      var pickd = function (arr) { var o = []; arr.forEach(function (g) { g[1].forEach(function (x) { if (st.cm.indexOf(x) > -1) o.push(x.charAt(0).toLowerCase() + x.slice(1)); }); }); return o; };
+      var g = pickd(COMMENTS.good), n = pickd(COMMENTS.need), t = '';
+      if (g.length) t += '<p><b>Điểm mạnh:</b> ' + esc(g.join('; ')) + '.</p>';
+      if (n.length) t += '<p><b>Cần cải thiện:</b> ' + esc(n.join('; ')) + '.</p>';
+      var el = $('#cmout'); if (el) { el.innerHTML = t; el.hidden = !t; }
     }
 
     function legend(cls) {
@@ -151,7 +186,7 @@
         '<h1>' + esc(L.name) + ' Speaking Test' + (L.tests ? ' <span class="ponly" style="display:inline;font-size:.6em;color:#e05a86" id="ptest">· Đề ' + st.test + '</span>' : '') + '</h1><p class="sub">' + esc(L.sub || '') + '</p></div>' +
         '<img class="mascot" src="../../cambridge/assets/mascot/' + (L.mascot || 'cheer') + '.png" alt=""></div></header>' +
         '<main class="wrap"><section class="card avoid"><div class="info">' +
-        [['name', 'Student’s name · Họ tên'], ['age', 'Age · Tuổi'], ['date', 'Date · Ngày'], ['by', 'Examiner · Giáo viên']].map(function (f) {
+        [['name', 'Student’s name · Họ tên'], ['age', 'Age · Tuổi'], ['cls', 'Lớp ở trường'], ['phone', 'SĐT phụ huynh'], ['hist', 'Đã học tiếng Anh bao lâu, ở đâu'], ['date', 'Date · Ngày'], ['by', 'Examiner · Giáo viên']].map(function (f) {
           return '<label>' + f[1] + '<input data-info="' + f[0] + '" value="' + esc(st.info[f[0]] || '') + '"' + (f[0] === 'date' ? ' type="date"' : '') + '></label>';
         }).join('') + '</div>' + legend() + '</section>' +
         (L.intro ? '<section class="card noprint"><div class="box script">' + scriptHtml(L.intro) + '</div></section>' : '') +
@@ -159,13 +194,7 @@
         '<p class="foot">PEEKABOO ENGLISH CENTER · 0888 545 159 · Speaking Test đầu vào ' + esc(L.name) + '</p></main>' +
         '<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tranh phóng to"><div class="bar"><button type="button" id="lbp" aria-label="Tranh trước">‹</button><button type="button" id="lbn" aria-label="Tranh sau">›</button><div class="t" id="lbt"></div><button type="button" id="lbf">⛶ Toàn màn hình</button><button type="button" id="lbx" aria-label="Đóng">✕</button></div><div class="stage"><img id="lbi" alt=""></div></div>';
       if (!st.info.date) { var d = new Date(); st.info.date = d.toISOString().slice(0, 10); $('[data-info=date]').value = st.info.date; }
-      tot();
-    }
-
-    function tot() {
-      var crit = L.overall || ['Pronunciation', 'Vocabulary', 'Grammar', 'Fluency'], s = 0;
-      crit.forEach(function (_, i) { s += st.sc['ov-' + i] || 0; });
-      var el = $('#tot b'); if (el) el.textContent = s;
+      cmText();
     }
 
     // lightbox
@@ -192,11 +221,11 @@
         var sid = t.getAttribute('data-sc'), sv = +t.getAttribute('data-v');
         st.sc[sid] = st.sc[sid] === sv ? 0 : sv;
         $$('[data-sc="' + sid + '"]').forEach(function (b) { b.setAttribute('aria-pressed', st.sc[sid] === +b.getAttribute('data-v')); });
-        tot(); save();
-      } else if (t.hasAttribute('data-lv')) {
-        var lv = t.getAttribute('data-lv'); st.lv = st.lv === lv ? '' : lv;
-        $$('[data-lv]').forEach(function (b) { b.setAttribute('aria-pressed', st.lv === b.getAttribute('data-lv')); });
         save();
+      } else if (t.hasAttribute('data-cm')) {
+        var cm = t.getAttribute('data-cm'), k = st.cm.indexOf(cm);
+        if (k > -1) st.cm.splice(k, 1); else st.cm.push(cm);
+        t.setAttribute('aria-pressed', k < 0); cmText(); save();
       } else if (t.hasAttribute('data-test')) {
         st.test = +t.getAttribute('data-test'); save(); var y = window.scrollY; render(); window.scrollTo(0, y);
       } else if (t.hasAttribute('data-pic')) openLb(t);
@@ -207,7 +236,7 @@
       else if (t.id === 'lbf') { if (document.fullscreenElement) document.exitFullscreen(); else $('#lb').requestFullscreen && $('#lb').requestFullscreen(); }
       else if (t.id === 'prt') window.print();
       else if (t.id === 'newst') {
-        if (confirm('Xoá toàn bộ kết quả đang chấm để bắt đầu học sinh mới?')) { st = { info: {}, mk: {}, nt: {}, sc: {}, lv: '', sg: '', test: st.test }; save(); render(); window.scrollTo(0, 0); }
+        if (confirm('Xoá toàn bộ kết quả đang chấm để bắt đầu học sinh mới?')) { st = { info: {}, mk: {}, nt: {}, sc: {}, cm: [], sg: '', test: st.test }; save(); render(); window.scrollTo(0, 0); }
       }
     });
     document.addEventListener('input', function (e) {

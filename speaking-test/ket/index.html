@@ -15,8 +15,7 @@
 SPK.run({
   id: 'ket', name: 'A2 Key (KET)', mascot: 'glasses',
   sub: 'Kiểm tra đầu vào 1–1 · khoảng 8–10 phút · theo A2 Key for Schools Speaking (GV đóng vai bạn thi cùng)',
-  overall: ['Pronunciation', 'Vocabulary', 'Grammar', 'Fluency', 'Interaction'],
-  levels: ['Flyers', 'KET (lớp nền)', 'KET', 'Lên PET'],
+  crit: 'ket',
   intro: ['H|Trước khi bắt đầu', 'D|Thi 1–1: GV vừa hỏi vừa đóng vai bạn cùng thi ở Part 3. Cho HS thêm thời gian suy nghĩ khi cần. Chấm Good / OK / Not yet ngay trong lúc hỏi.'],
   parts: [
     {
@@ -28,7 +27,7 @@ SPK.run({
         'Q|Where do you live?||Do you live in (district / town)?',
         'S|Thank you.'
       ],
-      rows: ['What’s your name?', 'How old are you?', 'Where do you live?']
+      rows: ['Trả lời tên, tuổi, nơi ở bằng câu đúng']
     },
     {
       id: 'p2', title: 'Everyday questions', vi: 'Part 1 · Phase 2 · trường học, nhà, câu trả lời dài', time: '2–3 phút', rowHead: 'Question',
@@ -43,7 +42,7 @@ SPK.run({
         'Q|What’s your favourite room in your house?||Do you like your bedroom?',
         'Q|**Extended:** Now, please tell me what you like doing at home.||Do you like cooking? Do you play computer games? Did you stay at home last weekend?'
       ],
-      rows: ['School: subject / time / after school', 'Extended: homework (3+ sentences)', 'Home: who / favourite room', 'Extended: things I like doing at home (3+ sentences)', 'Uses correct tenses (present / past)']
+      rows: ['Trả lời câu hỏi về trường học, nhà ở', 'Câu trả lời dài (Tell me about…): nói được 3 câu trở lên']
     },
     {
       id: 'p3', title: 'Discussion: hobbies', vi: 'Part 2 · Phase 1 · thảo luận theo tranh', time: '3–4 phút', rowHead: 'Skill',
@@ -59,7 +58,7 @@ SPK.run({
         'Q|So, which of these hobbies do you like best?'
       ],
       pics: [['../img/ket/hobbies.jpg', 'Do you like these different hobbies?']],
-      rows: ['Says likes / dislikes about each picture', 'Gives reasons (because…)', 'Interacts: asks “What about you?”, agrees / disagrees', 'Answers the follow-up questions', 'Chooses a favourite & explains']
+      rows: ['Nói thích / không thích từng hoạt động và đưa lý do', 'Tương tác: hỏi lại (What about you?), đồng ý, không đồng ý']
     },
     {
       id: 'p4', title: 'Personal opinions', vi: 'Part 2 · Phase 2 · câu hỏi mở rộng', time: '1–2 phút', rowHead: 'Question',
@@ -68,7 +67,7 @@ SPK.run({
         'Q|Which is more fun, playing sports or watching sports? (Why?)',
         'S|Thank you. That is the end of the test.'
       ],
-      rows: ['Alone or with other people? + reason', 'Playing or watching sports? + reason']
+      rows: ['Chọn và giải thích lựa chọn (Which do you prefer…? Why?)']
     }
   ]
 });

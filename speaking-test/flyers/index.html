@@ -22,23 +22,22 @@ var P1 = {
     'Q|What do you like doing in your free time?||Do you like playing football?',
     'Q|What is your favourite food / subject?||Do you like pizza / English?'
   ],
-  rows: ['What is your name?', 'How old are you?', 'Where do you live?', 'When is your birthday?', 'What do you like doing in your free time?', 'What is your favourite food / subject?']
+  rows: ['Trả lời câu hỏi mở, có thêm chi tiết hoặc lý do', 'Dùng đúng thì khi nói về quá khứ / tương lai']
 };
-var P2rows = ['Use “There is / There are” correctly', 'Use present continuous (is/are + V-ing)', 'Use describing structures (The boy who is… / The girl has…)', 'Compare using “but”', 'Speak in full sentences'];
-var P4rows = ['Describe sequence (first, then, after that, finally)', 'Use correct tense (present / past / continuous)', 'Use linking words (and, then, after that…)', 'Logical story', 'Speak in full sentences'];
+var P2rows = ['Nghe câu của giáo viên và phản hồi đúng điểm khác (6 điểm)', 'Phản hồi bằng câu đầy đủ, đúng ngữ pháp'];
+var P4rows = ['Kể nối tiếp tranh 2–5 có mạch truyện', 'Dùng thì quá khứ và từ nối (then, after that, finally)'];
 var P5 = {
-  id: 'p5', title: 'Language use (grammar + function)', vi: 'Ngữ pháp & chức năng ngôn ngữ', time: '2–3 phút', rowHead: 'Skill',
+  id: 'p5', title: 'Time & verbs (Peekaboo)', vi: 'Phần Peekaboo bổ sung · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
   script: [
     'Q|**Present simple:** What do you do after school?||Do you play games after school?',
     'Q|**Past simple:** What did you do last weekend?||Did you go to the park?',
     'Q|**Future:** What are you going to do this summer?||Are you going to visit your grandma?',
     'Q|**Present continuous:** (chỉ tranh) What is the boy doing?||Is he running?',
     'Q|**Verb transformation:** go → ? eat → ? see → ? (khung hồng)',
-    'Q|**Tell the time:** What time is it? (đồng hồ)||Is it three o’clock?',
-    'Q|**Read money:** How much is it? (tờ tiền)||Is it ten thousand dong?'
+    'Q|**Tell the time:** What time is it? (đồng hồ)||Is it three o’clock?'
   ],
   widget: 'lang',
-  rows: ['Present simple (I play / I like…)', 'Past simple (went / ate…)', 'Future (going to…)', 'Present continuous (-ing)', 'Verb transformation (go → went)', 'Tell the time (It’s 3 o’clock / half past…)', 'Read money (five thousand dong / ten dollars)']
+  rows: ['Nói giờ (It’s a quarter past nine)', 'Chia quá khứ động từ thường gặp (go → went)', 'Nói kế hoạch với going to']
 };
 var I = '../img/flyers/';
 function tbl(title, rows) {
@@ -87,7 +86,6 @@ var tp = function (t, f) { return I + 't' + t + '-' + f + '.jpg'; };
 SPK.run({
   id: 'flyers', name: 'A2 Flyers', tests: 3, mascot: 'stars',
   sub: 'Kiểm tra đầu vào 1–1 · khoảng 9–10 phút · chọn Đề 1, 2 hoặc 3 ở thanh trên cùng',
-  levels: ['Movers', 'Flyers (lớp nền)', 'Flyers', 'Lên KET'],
   intro: ['H|Trước khi bắt đầu', 'D|Chọn đề ở thanh trên cùng. Bấm vào tranh để phóng to cho học sinh. Tranh có 🔒 là bản của giáo viên. Chấm ngay Good / OK / Not yet ở mỗi dòng, kết quả tự lưu trên máy này.'],
   parts: [
     P1,
@@ -102,7 +100,7 @@ SPK.run({
       id: 'p3', title: 'Information exchange', vi: 'Hỏi – đáp trao đổi thông tin', time: '2–3 phút', rowHead: 'Skill',
       script: { 1: ieScript(1), 2: ieScript(2), 3: ieScript(3) },
       pics: { 1: [[tp(1, 'ie-candidate'), 'Candidate’s copy']], 2: [[tp(2, 'ie-candidate'), 'Candidate’s copy']], 3: [[tp(3, 'ie-candidate'), 'Candidate’s copy']] },
-      rows: ['Understand the questions', 'Answer with correct information', 'Make questions correctly (What / Where / How many…)', 'Use correct word order (Is it…? / Does she…?)', 'Speak in full sentences']
+      rows: ['Trả lời đúng thông tin trên thẻ', 'Tự đặt câu hỏi đúng (What / Where / How many / Is it…?)']
     },
     {
       id: 'p4', title: 'Picture story', vi: 'Kể chuyện theo tranh', time: '2–3 phút', rowHead: 'Skill',
