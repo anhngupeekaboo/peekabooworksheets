@@ -79,5 +79,6 @@ pa.onclick=()=>{if(chain!==null){chain=null;seq++;PK.player.pause();pa.textConte
   const my=++seq;PK.player.onended=()=>{if(my!==seq)return;PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(A('w',chain))};
  next()};
 </script>
+<script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>

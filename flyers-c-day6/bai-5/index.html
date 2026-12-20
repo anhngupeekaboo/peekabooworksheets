@@ -37,5 +37,6 @@ const items=qs.map((q,i)=>PK.gapItem(q.querySelector('input'),A[i],{fb:q.querySe
 items.forEach((it,i)=>{const r=it.reveal;it.reveal=()=>{r();qs[i].querySelector('.fb').hidden=false};const z=it.reset;it.reset=()=>{z();qs[i].querySelector('.fb').hidden=true}});
 PK.flow(document.getElementById('fm'),items,{onStage:s=>{document.getElementById('tscript').hidden=(s!=='final')}});
 </script>
+<script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>

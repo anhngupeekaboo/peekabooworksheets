@@ -60,5 +60,6 @@ const items=Object.keys(KEY).map(n=>{const {sel,fill,mk}=sels[n];
   reset:function(){this.ok=false;this.locked=false;sel.disabled=false;sel.value='';sel.className='';mk.textContent='';fill.hidden=true;fill.textContent='';fb.innerHTML='';exp.hidden=true}}});
 PK.flow(document.getElementById('sec'),items,{unit:'chỗ trống'});
 </script>
+<script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>

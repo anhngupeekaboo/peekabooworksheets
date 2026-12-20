@@ -291,5 +291,6 @@ document.querySelectorAll('.pg').forEach(g=>{const go=()=>{const q=document.quer
 Quiz({root:$('quiz'),items:ITEMS,onChange:upd,handlers:{mark:(it,r)=>{const g=pgs(it.id);g.classList.remove('ok','bad');g.classList.add(r?'ok':'bad')},reveal:(it,ok)=>{const g=pgs(it.id);const b=document.querySelector(`.opt[data-item="${it.id}"][aria-pressed=true]`);g.textContent=it.opts[it.ans];g.classList.remove('bad');g.classList.add(ok?'ok':'shown');return ''}}});
 }
 </script>
+<script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>
