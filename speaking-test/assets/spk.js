@@ -97,11 +97,30 @@
     }
   };
 
+
+  // Original Peekaboo scoring forms (same layout as the centre's paper form)
+  var FORMS = {
+    starters: { title: 'STARTERS SPEAKING TEST FORM', sec: [
+      ['PART 1: PERSONAL INFORMATION', 'Question', ['What is your name?', 'How old are you?', 'Where do you live?', 'What class are you in?']],
+      ['PART 2: BASIC VOCABULARY', 'Topic', ['Colors', 'Shapes', 'Animals', 'Food', 'Clothes', 'Vehicles', 'Sports', 'Family', 'Body parts', 'Parts of house', 'School things', 'Furniture', 'Toys']],
+      ['LANGUAGE USE', 'Topic', ['WH questions (What / Where / How many)', 'Yes/No questions (Do / Can / Is)', 'Prepositions (on / under / next to / in front of / behind / between)', 'Present continuous (-ing)', 'There is / There are', 'Possessive (my / his / her / ’s)']],
+      ['PART 3: LETTERS/NUMBERS & SPELLING', 'Task', ['Spell your name', 'Teacher spells → student writes', 'Teacher points → student reads letters', 'Teacher points → student reads words/sentences']]
+    ] },
+    mf: { title: 'MOVERS - FLYERS SPEAKING TEST FORM', sec: [
+      ['PART 1: PERSONAL INFORMATION', 'Question', ['What is your name?', 'How old are you?', 'Where do you live?', 'When is your birthday?', 'What do you like doing in your free time?', 'What is your favourite food / subject?']],
+      ['PART 2: COMPARE TWO PICTURES', 'Skill', ['Use “There is / There are” correctly', 'Use present continuous (is/are + V-ing)', 'Use describing structures (The boy who is… / The girl has…)', 'Compare using “but”', 'Speak in full sentences'], 'Description & Comparison'],
+      ['PART 3: ODD ONE OUT', 'Skill', ['Understand the task', 'Choose correct picture', 'Use “because” correctly', 'Give clear reason', 'Follow model sentence (if given)']],
+      ['PART 4: PICTURE STORY', 'Skill', ['Describe sequence (first, then, after that, finally)', 'Use correct tense (present / past / continuous)', 'Use linking words (and, then, after that…)', 'Logical story', 'Speak in full sentences']],
+      ['PART 5: LANGUAGE USE (GRAMMAR + FUNCTION)', 'Skill', ['Present simple (I play / I like…)', 'Past simple (went / ate…)', 'Future (going to…)', 'Present continuous (-ing)', 'Verb transformation (go → went)', 'Tell the time (It’s 3 o’clock / half past…)', 'Read money (five thousand dong / ten dollars)']]
+    ] }
+  };
+  var OVR = ['Pronunciation', 'Vocabulary', 'Grammar', 'Fluency'];
+  var BANDS = ['Very limited', 'Limited', 'Average', 'Good', 'Excellent'];
   SPK = window.SPK = {};
   SPK.run = function (L) {
     var bm = /[?&]book=(script|pics)/.exec(location.search);
     if (bm) document.documentElement.classList.add('book', 'book-' + bm[1]);
-    var KEY = 'peekaboo-spk-' + L.id;
+    var KEY = 'peekaboo-spk-' + L.id, F = L.form && FORMS[L.form];
     var st;
     try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
     st.info = st.info || {}; st.mk = st.mk || {}; st.nt = st.nt || {}; st.sc = st.sc || {}; st.cm = st.cm || []; st.sg = st.sg || '';
@@ -111,7 +130,7 @@
 
     var pick = function (v) { return (v && !Array.isArray(v) && typeof v === 'object' && !v.html && (v[1] || v[2] || v[3])) ? (v[st.test] || []) : v; };
 
-    function rubric(part) {
+    function rubric(part, head) {
       var rows = part.rows.map(function (r, i) {
         var id = part.id + '-' + i, ph = 'Ghi chú…';
         if (Array.isArray(r)) { ph = r[1]; r = r[0]; }
@@ -120,7 +139,7 @@
         }).join('');
         return '<tr><td class="it">' + rich(esc(r)) + '</td>' + cells + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" placeholder="' + esc(ph) + '" aria-label="Ghi chú: ' + esc(r) + '"></td></tr>';
       }).join('');
-      return '<table class="rub"><thead><tr><th>' + 'The student…' + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      return '<table class="rub"><thead><tr><th>' + (head || 'The student…') + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     function partHtml(p, n) {
@@ -135,11 +154,12 @@
       var w = p.widget && WIDGETS[p.widget] ? '<div class="wbox" data-widget="' + p.widget + '">' + WIDGETS[p.widget]().html() + '</div>' : '';
       var left = script ? '<div class="box script">' + scriptHtml(script) + '</div>' : '';
       var right = picHtml || w ? picHtml + (picHtml ? '' : w) : '';
-      return '<section class="card part" id="' + p.id + '"><div class="ph"><div class="no">' + n + '</div><div><h2>' + esc(p.title) + '</h2><div class="vi">' + esc(p.vi || '') + '</div></div>' + (p.time ? '<div class="time">⏱ ' + esc(p.time) + '</div>' : '') + '</div>' +
-        '<div class="pb">' + ((left || right) ? '<div class="cols' + (left && right ? '' : ' one') + '">' + left + right + '</div>' : '') + (picHtml && w ? w : '') + (p.rows ? rubric(p) : '') + '</div></section>';
+      return '<section class="card part' + (F ? ' noprint' : '') + '" id="' + p.id + '"><div class="ph"><div class="no">' + n + '</div><div><h2>' + esc(p.title) + '</h2><div class="vi">' + esc(p.vi || '') + '</div></div>' + (p.time ? '<div class="time">⏱ ' + esc(p.time) + '</div>' : '') + '</div>' +
+        '<div class="pb">' + ((left || right) ? '<div class="cols' + (left && right ? '' : ' one') + '">' + left + right + '</div>' : '') + (picHtml && w ? w : '') + (p.rows && !F ? rubric(p) : '') + '</div></section>';
     }
 
     function overall() {
+      if (F) return formHtml();
       var crit = CRIT[L.crit || 'yle'];
       var rows = crit.map(function (c, i) {
         var id = 'ov-' + i;
@@ -165,6 +185,22 @@
         '<label class="rec">Recommended class · Lớp đề xuất<input data-info="rec" value="' + esc(st.info.rec || '') + '"></label></div></section>';
     }
 
+    function formHtml() {
+      var secs = F.sec.map(function (sec, si) {
+        return '<section class="card part avoid fsec"><div class="ph"><div><h2>' + esc(sec[0]) + '</h2>' + (sec[3] ? '<div class="vi">' + esc(sec[3]) + '</div>' : '') + '</div></div><div class="pb">' +
+          rubric({ id: 'f' + si, rows: sec[2] }, sec[1]) + '</div></section>';
+      }).join('');
+      var ov = OVR.map(function (c, i) {
+        var id = 'ov-' + i;
+        return '<tr><td class="it">' + c + '</td>' + [1, 2, 3, 4, 5].map(function (v) {
+          return '<td class="c"><button type="button" class="mk" data-sc="' + id + '" data-v="' + v + '" aria-pressed="' + (st.sc[id] === v) + '" aria-label="' + c + ': ' + v + '">' + v + '</button></td>';
+        }).join('') + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" aria-label="Note: ' + c + '"></td></tr>';
+      }).join('');
+      return secs + '<section class="card part avoid fsec" id="overall"><div class="ph"><div><h2>' + (F.sec.length + 1 === 5 ? 'PART 4: ' : '') + 'OVERALL ASSESSMENT</h2></div></div><div class="pb">' +
+        '<table class="rub ovt"><thead><tr><th>Criteria</th>' + BANDS.map(function (b, i) { return '<th class="c">' + (i + 1) + '<small>' + b + '</small></th>'; }).join('') + '<th>Note</th></tr></thead><tbody>' + ov + '</tbody></table></div></section>' +
+        '<section class="card part avoid fsec" id="suggest"><div class="ph"><div><h2>LEVEL SUGGESTION</h2></div></div><div class="pb"><textarea id="sg" aria-label="Level suggestion">' + esc(st.sg) + '</textarea></div></section>' +
+        legend('fnote');
+    }
     function total() { var t = 0; for (var k in st.sc) t += +st.sc[k] || 0; return t || '___'; }
     function cmText() {
       var pickd = function (arr) { var o = []; arr.forEach(function (g) { g[1].forEach(function (x) { if (st.cm.indexOf(x) > -1) o.push(x.charAt(0).toLowerCase() + x.slice(1)); }); }); return o; };
@@ -176,7 +212,7 @@
     }
 
     function legend(cls) {
-      return '<div class="legend ' + (cls || '') + '"><span><b style="background:var(--ok)">Good</b>Correct &amp; fast</span><span><b style="background:#f5b800">OK</b>Slow / Need help</span><span><b style="background:var(--bad)">Not yet</b>Incorrect / No answer</span></div>';
+      return '<div class="legend ' + (cls || '') + '">' + (cls === 'fnote' ? '<i>Note:</i>' : '') + '<span><b style="background:var(--ok)">Good</b>Correct &amp; fast</span><span><b style="background:#f5b800">OK</b>Slow / Need help</span><span><b style="background:var(--bad)">Not yet</b>Incorrect / No answer</span></div>';
     }
 
     function render() {
@@ -188,17 +224,17 @@
         '<div class="grp"><button type="button" class="pillbtn" id="newst">✨ Học sinh mới</button><button type="button" class="pillbtn rose" id="prt">🖨️ In phiếu kết quả</button></div></div>' +
         '<header class="top"><div class="hd"><div><div class="ponly" style="font:800 11pt/1.3 \'Baloo 2\',sans-serif;color:#e05a86">TRUNG TÂM NGOẠI NGỮ PEEKABOO · 0888 545 159</div>' +
         '<span class="brand noprint"><img src="../../cambridge/assets/logo-icon.png" alt="">PEEKABOO · SPEAKING TEST ĐẦU VÀO</span>' +
-        '<h1>' + esc(L.name) + ' Speaking Test' + (L.tests ? ' <span class="ponly" style="display:inline;font-size:.6em;color:#e05a86" id="ptest">· Đề ' + st.test + '</span>' : '') + '</h1><p class="sub">' + esc(L.sub || '') + '</p></div>' +
+        '<h1>' + (F ? '<span class="ponly" style="display:inline">' + esc(F.title) + '</span><span class="noprint" style="display:inline">' + esc(L.name) + ' Speaking Test</span>' : esc(L.name) + ' Speaking Test') + (L.tests ? ' <span class="ponly" style="display:inline;font-size:.6em;color:#e05a86" id="ptest">· Đề ' + st.test + '</span>' : '') + '</h1><p class="sub' + (F ? ' noprint' : '') + '">' + esc(L.sub || '') + '</p></div>' +
         '<img class="mascot" src="../../cambridge/assets/mascot/' + (L.mascot || 'cheer') + '.png" alt=""></div></header>' +
         '<main class="wrap"><section class="card avoid"><div class="info">' +
-        [['name', 'Student’s name · Họ tên'], ['age', 'Age · Tuổi'], ['cls', 'School class · Lớp'], ['phone', 'Parent’s phone · SĐT PH'], ['hist', 'English learning history · Đã học bao lâu, ở đâu'], ['date', 'Date · Ngày'], ['by', 'Examiner · Giáo viên']].map(function (f) {
+        (F ? [['name', 'Student’s Name'], ['age', 'Age']] : [['name', 'Student’s name · Họ tên'], ['age', 'Age · Tuổi'], ['cls', 'School class · Lớp'], ['phone', 'Parent’s phone · SĐT PH'], ['hist', 'English learning history · Đã học bao lâu, ở đâu'], ['date', 'Date · Ngày'], ['by', 'Examiner · Giáo viên']]).map(function (f) {
           return '<label>' + f[1] + '<input data-info="' + f[0] + '" value="' + esc(st.info[f[0]] || '') + '"' + (f[0] === 'date' ? ' placeholder="dd/mm/yyyy"' : '') + '></label>';
-        }).join('') + '</div>' + legend() + '</section>' +
+        }).join('') + '</div>' + (F ? '' : legend()) + '</section>' +
         (L.intro ? '<section class="card noprint"><div class="box script">' + scriptHtml(L.intro) + '</div></section>' : '') +
         L.parts.map(function (p, i) { return partHtml(p, i + 1); }).join('') + overall() +
         '<p class="foot">PEEKABOO ENGLISH CENTER · 0888 545 159 · Speaking Test đầu vào ' + esc(L.name) + '</p></main>' +
         '<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tranh phóng to"><div class="bar"><button type="button" id="lbp" aria-label="Tranh trước">‹</button><button type="button" id="lbn" aria-label="Tranh sau">›</button><div class="t" id="lbt"></div><button type="button" id="lbf">⛶ Toàn màn hình</button><button type="button" id="lbx" aria-label="Đóng">✕</button></div><div class="stage"><img id="lbi" alt=""></div></div>';
-      if (!st.info.date) { var d = new Date(); st.info.date = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); $('[data-info=date]').value = st.info.date; }
+      if (!F && !st.info.date) { var d = new Date(); st.info.date = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); $('[data-info=date]').value = st.info.date; }
       cmText();
     }
 

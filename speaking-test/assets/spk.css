@@ -288,3 +288,20 @@ textarea{width:100%;min-height:110px;border:2px solid var(--y2);border-radius:14
  html.book-pics .part:has(.wbox):not(:has(.pic:not(.t))) .pb{padding-top:10mm}
 }
 @media print{.mk.y,.mk.m,.mk.n{white-space:nowrap;min-width:46px}.rub th.c{width:54px;white-space:nowrap}}
+
+/* original Peekaboo form layout */
+.fsec .ph h2{letter-spacing:.3px}
+.ovt th.c{width:72px;text-align:center;line-height:1.1}
+.ovt th small{display:block;font:700 11px/1.15 Nunito,sans-serif;opacity:.85;white-space:nowrap}
+.ovt td.c{text-align:center}
+.ovt .mk[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.legend.fnote{margin:6px 2px 14px}
+.legend.fnote i{font-style:normal;font-weight:900;color:var(--deep);align-self:center}
+@media print{
+ .ovt th.c{width:56px}
+ .ovt th small{font-size:7pt}
+ .ovt .mk{width:20px;height:20px}
+ #suggest #sg{min-height:100px}
+ .legend.fnote{display:flex!important;margin:4px 0 0}
+ .fsec .ph{padding:4px 10px}
+}
