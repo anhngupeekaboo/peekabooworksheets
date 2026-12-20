@@ -11,22 +11,22 @@
   var MARKS = [['y', 'Good', 'Correct & fast · Đúng & nhanh'], ['m', 'OK', 'Slow / need help · Chậm, cần gợi ý'], ['n', 'Not yet', 'Incorrect / no answer · Sai hoặc không trả lời']];
   var CRIT = {
     yle: [
-      ['Vocabulary & Grammar', 'Chỉ nói từ rời, nhiều lỗi', 'Câu ngắn, đủ từ cho phần lớn câu hỏi', 'Từ vựng phong phú, câu đúng, có từ nối'],
-      ['Pronunciation', 'Khó nghe, hay thiếu âm', 'Phần lớn nghe hiểu được', 'Rõ, dễ nghe, ngữ điệu tự nhiên'],
-      ['Interaction', 'Cần gợi ý nhiều, hay im lặng', 'Trả lời được nhưng cần gợi ý', 'Phản hồi nhanh, gần như không cần gợi ý']
+      ['Vocabulary & Grammar', 'Isolated words, many errors', 'Short sentences, enough words for most questions', 'Good range of words, accurate sentences, uses linkers'],
+      ['Pronunciation', 'Hard to understand, drops sounds', 'Mostly intelligible', 'Clear, easy to follow, natural intonation'],
+      ['Interaction', 'Needs a lot of support, often silent', 'Responds but needs prompting', 'Responds promptly with almost no support']
     ],
     ket: [
-      ['Grammar & Vocabulary', 'Chỉ nói từ và cụm từ rời', 'Kiểm soát đủ cấu trúc đơn giản', 'Cấu trúc đơn giản chính xác, từ vựng đủ cho tình huống hằng ngày'],
-      ['Pronunciation', 'Thường khó hiểu', 'Phần lớn hiểu được, phát âm còn hạn chế', 'Hiểu được, kiểm soát tốt âm và trọng âm'],
-      ['Interactive Communication', 'Rất khó duy trì hội thoại, cần gợi ý nhiều', 'Duy trì được hội thoại đơn giản nhưng cần gợi ý', 'Duy trì hội thoại, rất ít cần gợi ý'],
-      ['Global Achievement', 'Khó truyền đạt ý cơ bản', 'Truyền đạt ý cơ bản trong tình huống quen thuộc', 'Xử lý tình huống hằng ngày, nói được câu dài']
+      ['Grammar & Vocabulary', 'Isolated words and phrases', 'Sufficient control of simple forms', 'Good control of simple forms, range of everyday vocabulary'],
+      ['Pronunciation', 'Often unintelligible', 'Mostly intelligible, limited control', 'Mostly intelligible, some control of sounds and stress'],
+      ['Interactive Communication', 'Great difficulty maintaining exchanges', 'Maintains simple exchanges with prompting', 'Maintains simple exchanges, very little prompting'],
+      ['Global Achievement', 'Difficulty conveying basic meaning', 'Conveys basic meaning in familiar situations', 'Handles everyday situations, longer utterances']
     ],
     pet: [
-      ['Grammar & Vocabulary', 'Cấu trúc đơn giản đủ dùng, từ vựng hạn chế', 'Cấu trúc đơn giản chính xác, từ vựng đủ cho tình huống hằng ngày', 'Thử dùng cấu trúc phức, đủ từ để nêu quan điểm'],
-      ['Discourse Management', 'Cụm từ ngắn, hay ngập ngừng, lặp ý', 'Nói dài hơn cụm từ, dùng từ nối cơ bản', 'Nói đoạn dài, ít lặp, dùng nhiều từ nối'],
-      ['Pronunciation', 'Phần lớn hiểu được, kiểm soát âm hạn chế', 'Phần lớn hiểu được, kiểm soát âm khá', 'Rõ ràng, trọng âm và ngữ điệu phù hợp'],
-      ['Interactive Communication', 'Duy trì trao đổi đơn giản, cần gợi ý', 'Bắt đầu và phản hồi phù hợp, ít cần gợi ý', 'Phát triển hội thoại, đi đến kết luận gần như không cần hỗ trợ'],
-      ['Global Achievement', 'Truyền đạt ý cơ bản, câu rất ngắn', 'Xử lý tình huống hằng ngày, câu dài hơn', 'Xử lý chủ đề quen thuộc, nói đoạn mạch lạc']
+      ['Grammar & Vocabulary', 'Sufficient control of simple forms, limited vocabulary', 'Good control of simple forms, everyday vocabulary', 'Attempts complex forms, vocabulary to give views'],
+      ['Discourse Management', 'Short phrases, frequent hesitation, repetition', 'Beyond short phrases, basic linkers', 'Extended stretches, little repetition, range of linkers'],
+      ['Pronunciation', 'Mostly intelligible, limited control', 'Mostly intelligible, some control', 'Intelligible, appropriate stress and intonation'],
+      ['Interactive Communication', 'Maintains simple exchanges, needs prompting', 'Initiates and responds, little prompting', 'Develops the interaction, reaches an outcome with little support'],
+      ['Global Achievement', 'Basic meaning, very short utterances', 'Handles everyday situations, longer utterances', 'Handles familiar topics, organised extended speech']
     ]
   };
   var COMMENTS = {
@@ -120,7 +120,7 @@
         }).join('');
         return '<tr><td class="it">' + rich(esc(r)) + '</td>' + cells + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" placeholder="' + esc(ph) + '" aria-label="Ghi chú: ' + esc(r) + '"></td></tr>';
       }).join('');
-      return '<table class="rub"><thead><tr><th>' + 'Học sinh làm được…' + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      return '<table class="rub"><thead><tr><th>' + 'Can-do' + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     function partHtml(p, n) {
@@ -154,12 +154,12 @@
           }).join('') + '</div>';
         }).join('');
       };
-      return '<section class="card part avoid" id="overall"><div class="ph"><div class="no">B</div><div><h2>Cambridge criteria</h2><div class="vi">Tiêu chí chấm Speaking của Cambridge · chấm 1–5 cho cả bài · 1 thấp nhất, 5 cao nhất</div></div></div><div class="pb">' +
-        '<table class="rub crit"><thead><tr><th>Criteria · mô tả mức 1 / 3 / 5</th><th style="text-align:center">1 – 5</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
-        '<section class="card part avoid" id="suggest"><div class="ph"><div class="no">C</div><div><h2>Comments &amp; level suggestion</h2><div class="vi">Bấm chọn nhận xét có sẵn · ghi đề xuất lớp</div></div></div><div class="pb">' +
+      return '<section class="card part avoid" id="overall"><div class="ph"><div class="no">B</div><div><h2>Cambridge criteria</h2><div class="vi">Score the whole test 1–5 · 1 lowest, 5 highest</div></div></div><div class="pb">' +
+        '<table class="rub crit"><thead><tr><th>Criteria · band 1 / 3 / 5</th><th style="text-align:center">1 – 5</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+        '<section class="card part avoid" id="suggest"><div class="ph"><div class="no">C</div><div><h2>Comments &amp; level suggestion</h2><div class="vi">Nhận xét · đề xuất lớp</div></div></div><div class="pb">' +
         '<div class="noprint"><div class="lbl">👍 Điểm mạnh</div>' + chips('good', COMMENTS.good) + '<div class="lbl" style="margin-top:10px">🎯 Cần cải thiện</div>' + chips('need', COMMENTS.need) + '</div>' +
         '<div class="cmout" id="cmout"></div>' +
-        '<label class="lbl" for="sg" style="margin-top:12px">📝 Ghi chú thêm & đề xuất lớp</label><textarea id="sg" aria-label="Ghi chú thêm và đề xuất lớp">' + esc(st.sg) + '</textarea></div></section>';
+        '<label class="lbl" for="sg" style="margin-top:12px">📝 Notes & level suggestion</label><textarea id="sg" aria-label="Ghi chú thêm và đề xuất lớp">' + esc(st.sg) + '</textarea></div></section>';
     }
 
     function cmText() {
@@ -186,7 +186,7 @@
         '<h1>' + esc(L.name) + ' Speaking Test' + (L.tests ? ' <span class="ponly" style="display:inline;font-size:.6em;color:#e05a86" id="ptest">· Đề ' + st.test + '</span>' : '') + '</h1><p class="sub">' + esc(L.sub || '') + '</p></div>' +
         '<img class="mascot" src="../../cambridge/assets/mascot/' + (L.mascot || 'cheer') + '.png" alt=""></div></header>' +
         '<main class="wrap"><section class="card avoid"><div class="info">' +
-        [['name', 'Student’s name · Họ tên'], ['age', 'Age · Tuổi'], ['cls', 'Lớp ở trường'], ['phone', 'SĐT phụ huynh'], ['hist', 'Đã học tiếng Anh bao lâu, ở đâu'], ['date', 'Date · Ngày'], ['by', 'Examiner · Giáo viên']].map(function (f) {
+        [['name', 'Student’s name · Họ tên'], ['age', 'Age · Tuổi'], ['cls', 'School class · Lớp'], ['phone', 'Parent’s phone · SĐT PH'], ['hist', 'English learning history · Đã học bao lâu, ở đâu'], ['date', 'Date · Ngày'], ['by', 'Examiner · Giáo viên']].map(function (f) {
           return '<label>' + f[1] + '<input data-info="' + f[0] + '" value="' + esc(st.info[f[0]] || '') + '"' + (f[0] === 'date' ? ' type="date"' : '') + '></label>';
         }).join('') + '</div>' + legend() + '</section>' +
         (L.intro ? '<section class="card noprint"><div class="box script">' + scriptHtml(L.intro) + '</div></section>' : '') +

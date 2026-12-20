@@ -22,12 +22,12 @@ var P1 = {
     'Q|What do you like doing in your free time?||Do you like playing football?',
     'Q|What is your favourite food / subject?||Do you like pizza / English?'
   ],
-  rows: ['Trả lời câu hỏi mở, có thêm chi tiết hoặc lý do', 'Dùng đúng thì khi nói về quá khứ / tương lai']
+  rows: ['Answers open questions with details or reasons', 'Uses correct tenses for past / future']
 };
-var P2rows = ['Nghe câu của giáo viên và phản hồi đúng điểm khác (6 điểm)', 'Phản hồi bằng câu đầy đủ, đúng ngữ pháp'];
-var P4rows = ['Kể nối tiếp tranh 2–5 có mạch truyện', 'Dùng thì quá khứ và từ nối (then, after that, finally)'];
+var P2rows = ['Responds to the teacher’s statements with the right difference (6)', 'Responds in full, accurate sentences'];
+var P4rows = ['Tells the story for pictures 2–5 with a clear sequence', 'Uses past tense and linking words (then, after that, finally)'];
 var P5 = {
-  id: 'p5', title: 'Time & verbs (Peekaboo)', vi: 'Phần Peekaboo bổ sung · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
+  id: 'p5', title: 'Time & verbs', vi: 'Phần Peekaboo bổ sung · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
   script: [
     'Q|**Present simple:** What do you do after school?||Do you play games after school?',
     'Q|**Past simple:** What did you do last weekend?||Did you go to the park?',
@@ -37,7 +37,7 @@ var P5 = {
     'Q|**Tell the time:** What time is it? (đồng hồ)||Is it three o’clock?'
   ],
   widget: 'lang',
-  rows: ['Nói giờ (It’s a quarter past nine)', 'Chia quá khứ động từ thường gặp (go → went)', 'Nói kế hoạch với going to']
+  rows: ['Tells the time (It’s a quarter past nine)', 'Gives past forms of common verbs (go → went)', 'Talks about plans with going to']
 };
 var I = '../img/flyers/';
 function tbl(title, rows) {
@@ -100,7 +100,7 @@ SPK.run({
       id: 'p3', title: 'Information exchange', vi: 'Hỏi – đáp trao đổi thông tin', time: '2–3 phút', rowHead: 'Skill',
       script: { 1: ieScript(1), 2: ieScript(2), 3: ieScript(3) },
       pics: { 1: [[tp(1, 'ie-candidate'), 'Candidate’s copy']], 2: [[tp(2, 'ie-candidate'), 'Candidate’s copy']], 3: [[tp(3, 'ie-candidate'), 'Candidate’s copy']] },
-      rows: ['Trả lời đúng thông tin trên thẻ', 'Tự đặt câu hỏi đúng (What / Where / How many / Is it…?)']
+      rows: ['Answers with the correct information', 'Asks questions correctly (What / Where / How many / Is it…?)']
     },
     {
       id: 'p4', title: 'Picture story', vi: 'Kể chuyện theo tranh', time: '2–3 phút', rowHead: 'Skill',

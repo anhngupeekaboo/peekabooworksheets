@@ -22,12 +22,12 @@ var P1 = {
     'Q|What do you like doing in your free time?||Do you like playing football?',
     'Q|What is your favourite food / subject?||Do you like pizza / English?'
   ],
-  rows: ['Trả lời câu hỏi Wh- về bản thân bằng câu đầy đủ', 'Nói thêm chi tiết khi được hỏi (Why? / Tell me about…)']
+  rows: ['Answers Wh- questions about himself/herself in full sentences', 'Adds details when asked (Why? / Tell me about…)']
 };
-var P2rows = ['Tìm được 4 điểm khác giữa 2 tranh', 'Nói thành câu: In my picture…, but in your picture… (there is, is + V-ing)'];
-var P4rows = ['Tả được từng tranh bằng 1–2 câu, đúng thứ tự', 'Dùng thì hiện tại tiếp diễn và từ nối (and, then)'];
+var P2rows = ['Finds 4 differences between the pictures', 'Uses full sentences: In my picture…, but in your picture… (there is, is + V-ing)'];
+var P4rows = ['Describes each picture in 1–2 sentences, in order', 'Uses present continuous and linking words (and, then)'];
 var P5 = {
-  id: 'p5', title: 'Time & verbs (Peekaboo)', vi: 'Phần Peekaboo bổ sung · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
+  id: 'p5', title: 'Time & verbs', vi: 'Phần Peekaboo bổ sung · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
   script: [
     'Q|**Present simple:** What do you do after school?||Do you play games after school?',
     'Q|**Past simple:** What did you do last weekend?||Did you go to the park?',
@@ -37,7 +37,7 @@ var P5 = {
     'Q|**Tell the time:** What time is it? (đồng hồ)||Is it three o’clock?'
   ],
   widget: 'lang',
-  rows: ['Nói giờ (It’s three o’clock / half past seven)', 'Chia quá khứ động từ thường gặp (go → went)']
+  rows: ['Tells the time (It’s three o’clock / half past seven)', 'Gives past forms of common verbs (go → went)']
 };
 var I = '../img/movers/';
 var story = { 1: 'Fred’s always dirty', 2: 'Jane finds the cow', 3: 'Lily loses her mouse' };
@@ -80,7 +80,7 @@ SPK.run({
         'D|Chấp nhận mọi lý do hợp lý. Câu mẫu: “The … is different because …”.'
       ],
       pics: { 1: [[I + 't1-odd.jpg', 'Odd one out']], 2: [[I + 't2-odd.jpg', 'Odd one out']], 3: [[I + 't3-odd.jpg', 'Odd one out']] },
-      rows: ['Chọn đúng hình khác loại', 'Giải thích bằng because + lý do rõ']
+      rows: ['Chooses the odd one out', 'Explains with because + a clear reason']
     },
     {
       id: 'p4', title: 'Picture story', vi: 'Kể chuyện theo tranh', time: '2–3 phút', rowHead: 'Skill',
