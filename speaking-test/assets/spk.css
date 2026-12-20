@@ -259,3 +259,32 @@ textarea{width:100%;min-height:110px;border:2px solid var(--y2);border-radius:14
  .cmout{border:0;padding:0 4px;font-size:10.5pt;background:none}
  .cmout:empty,.cmout[hidden]{display:block!important;min-height:16mm;background:repeating-linear-gradient(#fff 0 24px,#d9c98d 24px 25px)}
 }
+
+/* clearer form */
+.crit tr.tot td{font:900 16px/1.3 'Baloo 2',sans-serif;color:var(--deep);background:var(--y4)}
+.plines{display:none}
+.plines[hidden]{display:none!important}
+.rec{display:block;margin-top:12px;font:800 14px/1.3 Nunito,sans-serif;color:var(--deep)}
+.rec input{display:block;width:100%;margin-top:4px;font:800 18px/1.3 'Baloo 2',sans-serif}
+@media print{
+ .mk[aria-pressed=false]{color:#b9ae8c}
+ .plines{display:block}
+ .plines div{display:flex;gap:6px;align-items:flex-end;height:24px;border-bottom:1px solid #d9c98d;font-size:10.5pt}
+ .plines div+div{margin-top:4px}
+ .cmout:empty,.cmout[hidden]{display:none!important}
+ #sg{min-height:50px}
+ .rec{font-size:10.5pt;margin-top:6px}
+ .rec input{border:0;border-bottom:1.5px solid #c8b878;border-radius:0;padding:2px;font-size:13pt;background:transparent}
+ .info input::placeholder{color:transparent}
+ .crit tr.tot td{font-size:11pt;padding:3px 8px}
+}
+/* student pictures: full page */
+@media print{
+ html.book-pics .ph,html.book-pics .pic span{display:none!important}
+ html.book-pics .pb{padding:0}
+ html.book-pics .card,html.book-pics .part{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+ html.book-pics .pic{display:block!important;width:100%;background:none;padding:0;margin:0;border:0;box-shadow:none}
+ html.book-pics .pic img{display:block;width:100%;height:183mm;max-height:none;max-width:none;object-fit:contain}
+ html.book-pics .part:has(.wbox):not(:has(.pic:not(.t))) .pb{padding-top:10mm}
+}
+@media print{.mk.y,.mk.m,.mk.n{white-space:nowrap;min-width:46px}.rub th.c{width:54px;white-space:nowrap}}

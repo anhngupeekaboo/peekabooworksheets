@@ -120,20 +120,20 @@
         }).join('');
         return '<tr><td class="it">' + rich(esc(r)) + '</td>' + cells + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" placeholder="' + esc(ph) + '" aria-label="Ghi chú: ' + esc(r) + '"></td></tr>';
       }).join('');
-      return '<table class="rub"><thead><tr><th>' + 'Can-do' + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      return '<table class="rub"><thead><tr><th>' + 'The student…' + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     function partHtml(p, n) {
       var script = pick(p.script), pics = pick(p.pics) || [], tpics = pick(p.teacherPics) || [];
       var picHtml = '';
       if (pics.length || tpics.length) {
-        picHtml = '<div class="box picbox"><div class="lbl">👀 Tranh cho học sinh</div><div class="pics' + (pics.length + tpics.length === 1 ? ' big' : '') + '">' +
+        picHtml = '<div class="box picbox"><div class="pics' + (pics.length + tpics.length === 1 ? ' big' : '') + '">' +
           pics.map(function (x) { return '<button type="button" class="pic" data-pic="' + esc(x[0]) + '" data-cap="' + esc(x[1]) + '"><img loading="lazy" src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '"><span>' + esc(x[1]) + '</span></button>'; }).join('') +
           tpics.map(function (x) { return '<button type="button" class="pic t" data-pic="' + esc(x[0]) + '" data-cap="' + esc(x[1]) + '"><img loading="lazy" src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '"><span>🔒 ' + esc(x[1]) + '</span></button>'; }).join('') +
           '</div><p class="hint">Bấm vào tranh để phóng to toàn màn hình cho học sinh xem.</p></div>';
       }
       var w = p.widget && WIDGETS[p.widget] ? '<div class="wbox" data-widget="' + p.widget + '">' + WIDGETS[p.widget]().html() + '</div>' : '';
-      var left = script ? '<div class="box script"><div class="lbl">🧑‍🏫 Kịch bản giáo viên</div>' + scriptHtml(script) + '</div>' : '';
+      var left = script ? '<div class="box script">' + scriptHtml(script) + '</div>' : '';
       var right = picHtml || w ? picHtml + (picHtml ? '' : w) : '';
       return '<section class="card part" id="' + p.id + '"><div class="ph"><div class="no">' + n + '</div><div><h2>' + esc(p.title) + '</h2><div class="vi">' + esc(p.vi || '') + '</div></div>' + (p.time ? '<div class="time">⏱ ' + esc(p.time) + '</div>' : '') + '</div>' +
         '<div class="pb">' + ((left || right) ? '<div class="cols' + (left && right ? '' : ' one') + '">' + left + right + '</div>' : '') + (picHtml && w ? w : '') + (p.rows ? rubric(p) : '') + '</div></section>';
@@ -154,20 +154,25 @@
           }).join('') + '</div>';
         }).join('');
       };
-      return '<section class="card part avoid" id="overall"><div class="ph"><div class="no">B</div><div><h2>Cambridge criteria</h2><div class="vi">Score the whole test 1–5 · 1 lowest, 5 highest</div></div></div><div class="pb">' +
-        '<table class="rub crit"><thead><tr><th>Criteria · band 1 / 3 / 5</th><th style="text-align:center">1 – 5</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
-        '<section class="card part avoid" id="suggest"><div class="ph"><div class="no">C</div><div><h2>Comments &amp; level suggestion</h2><div class="vi">Nhận xét · đề xuất lớp</div></div></div><div class="pb">' +
+      return '<section class="card part avoid" id="overall"><div class="ph"><div class="no">★</div><div><h2>Overall score</h2><div class="vi">After the test, circle one score for each skill: 1 = weak · 3 = OK · 5 = very good</div></div></div><div class="pb">' +
+        '<table class="rub crit"><thead><tr><th>Skill · what 1, 3 and 5 look like</th><th style="text-align:center">Score</th></tr></thead><tbody>' + rows +
+        '<tr class="tot"><td class="it">Total</td><td style="text-align:center"><b id="total">' + total() + '</b> / ' + crit.length * 5 + '</td></tr></tbody></table></div></section>' +
+        '<section class="card part avoid" id="suggest"><div class="ph"><div class="no">✎</div><div><h2>Teacher’s comments</h2><div class="vi">Strengths · needs to improve · recommended class</div></div></div><div class="pb">' +
         '<div class="noprint"><div class="lbl">👍 Điểm mạnh</div>' + chips('good', COMMENTS.good) + '<div class="lbl" style="margin-top:10px">🎯 Cần cải thiện</div>' + chips('need', COMMENTS.need) + '</div>' +
         '<div class="cmout" id="cmout"></div>' +
-        '<label class="lbl" for="sg" style="margin-top:12px">📝 Notes & level suggestion</label><textarea id="sg" aria-label="Ghi chú thêm và đề xuất lớp">' + esc(st.sg) + '</textarea></div></section>';
+        '<div class="plines"><div><b>Strengths:</b><span></span></div><div><b>Needs to improve:</b><span></span></div></div>' +
+        '<label class="lbl" for="sg" style="margin-top:12px">📝 Other notes</label><textarea id="sg" aria-label="Ghi chú thêm">' + esc(st.sg) + '</textarea>' +
+        '<label class="rec">Recommended class · Lớp đề xuất<input data-info="rec" value="' + esc(st.info.rec || '') + '"></label></div></section>';
     }
 
+    function total() { var t = 0; for (var k in st.sc) t += +st.sc[k] || 0; return t || '___'; }
     function cmText() {
       var pickd = function (arr) { var o = []; arr.forEach(function (g) { g[1].forEach(function (x) { if (st.cm.indexOf(x) > -1) o.push(x.charAt(0).toLowerCase() + x.slice(1)); }); }); return o; };
       var g = pickd(COMMENTS.good), n = pickd(COMMENTS.need), t = '';
       if (g.length) t += '<p><b>Điểm mạnh:</b> ' + esc(g.join('; ')) + '.</p>';
       if (n.length) t += '<p><b>Cần cải thiện:</b> ' + esc(n.join('; ')) + '.</p>';
       var el = $('#cmout'); if (el) { el.innerHTML = t; el.hidden = !t; }
+      var pl = $('.plines'); if (pl) pl.hidden = !!t;
     }
 
     function legend(cls) {
@@ -187,13 +192,13 @@
         '<img class="mascot" src="../../cambridge/assets/mascot/' + (L.mascot || 'cheer') + '.png" alt=""></div></header>' +
         '<main class="wrap"><section class="card avoid"><div class="info">' +
         [['name', 'Student’s name · Họ tên'], ['age', 'Age · Tuổi'], ['cls', 'School class · Lớp'], ['phone', 'Parent’s phone · SĐT PH'], ['hist', 'English learning history · Đã học bao lâu, ở đâu'], ['date', 'Date · Ngày'], ['by', 'Examiner · Giáo viên']].map(function (f) {
-          return '<label>' + f[1] + '<input data-info="' + f[0] + '" value="' + esc(st.info[f[0]] || '') + '"' + (f[0] === 'date' ? ' type="date"' : '') + '></label>';
+          return '<label>' + f[1] + '<input data-info="' + f[0] + '" value="' + esc(st.info[f[0]] || '') + '"' + (f[0] === 'date' ? ' placeholder="dd/mm/yyyy"' : '') + '></label>';
         }).join('') + '</div>' + legend() + '</section>' +
         (L.intro ? '<section class="card noprint"><div class="box script">' + scriptHtml(L.intro) + '</div></section>' : '') +
         L.parts.map(function (p, i) { return partHtml(p, i + 1); }).join('') + overall() +
         '<p class="foot">PEEKABOO ENGLISH CENTER · 0888 545 159 · Speaking Test đầu vào ' + esc(L.name) + '</p></main>' +
         '<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tranh phóng to"><div class="bar"><button type="button" id="lbp" aria-label="Tranh trước">‹</button><button type="button" id="lbn" aria-label="Tranh sau">›</button><div class="t" id="lbt"></div><button type="button" id="lbf">⛶ Toàn màn hình</button><button type="button" id="lbx" aria-label="Đóng">✕</button></div><div class="stage"><img id="lbi" alt=""></div></div>';
-      if (!st.info.date) { var d = new Date(); st.info.date = d.toISOString().slice(0, 10); $('[data-info=date]').value = st.info.date; }
+      if (!st.info.date) { var d = new Date(); st.info.date = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); $('[data-info=date]').value = st.info.date; }
       cmText();
     }
 
@@ -221,7 +226,7 @@
         var sid = t.getAttribute('data-sc'), sv = +t.getAttribute('data-v');
         st.sc[sid] = st.sc[sid] === sv ? 0 : sv;
         $$('[data-sc="' + sid + '"]').forEach(function (b) { b.setAttribute('aria-pressed', st.sc[sid] === +b.getAttribute('data-v')); });
-        save();
+        $('#total').textContent = total(); save();
       } else if (t.hasAttribute('data-cm')) {
         var cm = t.getAttribute('data-cm'), k = st.cm.indexOf(cm);
         if (k > -1) st.cm.splice(k, 1); else st.cm.push(cm);
