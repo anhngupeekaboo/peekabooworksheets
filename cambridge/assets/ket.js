@@ -4,7 +4,8 @@
      KR3 – 2 columns on a computer: text left, questions right
    and, once the answers are shown (Final Review, or after submitting a mock test):
      part.vocab   – "Từ vựng hữu ích trong bài" (word, Vietnamese meaning, 🔊)
-     KL1 item.aud – "Nghe lại câu N": the part of the recording for that question */
+     KL1 item.aud    – "Nghe lại câu N": the part of the recording for that question
+     KL2–5 item.aud  – "Nghe lại đoạn có đáp án": a short clip around the words that give the answer */
 (()=>{
 const h=PK.h;
 const R0=EX.renderPart;
@@ -15,7 +16,7 @@ EX.renderPart=async(V,part,mount,mode)=>{
  try{
   if(ui==='KR2')texts(card,true);
   if(ui==='KR3')texts(card,false);
-  if(ui==='KL1')await clips(V,part,r,card);
+  if(/^KL/.test(ui))await clips(V,part,r,card);
   if((part.vocab||[]).length>=4)vocab(part,r,card);
  }catch(e){console.error('ket',ui,e)}
  return r};
@@ -23,14 +24,17 @@ EX.renderPart=async(V,part,mount,mode)=>{
 function onReveal(r,show,hide){(r.items||[]).forEach(it=>{const rv=it.reveal,rs=it.reset;
  it.reveal=(...a)=>{rv.apply(it,a);show()};it.reset=(...a)=>{rs.apply(it,a);hide()}})}
 
-/* ---------- Listening Part 1: listen again to one question ---------- */
+/* ---------- Listening: listen again to the part of the recording for one question ---------- */
 async function clips(V,part,r,card){
- const qs=(part.items||[]).filter(q=>!q.example);if(!qs.every(q=>q.aud))return;
- const boxes=[...card.querySelectorAll('.apanel .qa:not(.ex0)')];if(boxes.length!==qs.length||r.items.length!==qs.length)return;
+ const qs=(part.items||[]).filter(q=>!q.example);if(!qs.some(q=>q.aud)||r.items.length!==qs.length)return;
+ const boxes=[...card.querySelectorAll('.qa:not(.ex0)')];
+ const L1=part.ui==='KL1';
  for(const [i,q] of qs.entries()){
+  if(!q.aud)continue;
+  const box=boxes.find(b=>{const n=b.querySelector('.qn');return n&&n.textContent.trim()===String(q.no)});if(!box)continue;
   const au=h('audio',{controls:true,preload:'none'});au.src=await V.url(q.aud);
-  const el=h('div',{class:'kclip',hidden:true},h('span',{},'🎧 Nghe lại câu '+q.no),au);
-  boxes[i].append(el);
+  const el=h('div',{class:'kclip',hidden:true},h('span',{},L1?'🎧 Nghe lại câu '+q.no:'🎧 Nghe lại đoạn có đáp án'),au);
+  box.append(el);
   au.addEventListener('play',()=>card.querySelectorAll('audio').forEach(x=>{if(x!==au)x.pause()}));
   const it=r.items[i],rv=it.reveal,rs=it.reset;
   it.reveal=(...a)=>{rv.apply(it,a);el.hidden=false};it.reset=(...a)=>{rs.apply(it,a);el.hidden=true;au.pause()}}
