@@ -12,14 +12,21 @@ let keyBox=null;
 function setup(){
  const main=document.querySelector('main.wrap');if(!main||!document.getElementById('b1'))return;
  let cur='0';
- [...main.children].forEach(x=>{if(/^b[1-4]$/.test(x.id))cur=x.id.slice(1);if(x.tagName==='DETAILS'){x.dataset.ps='t';return}x.dataset.ps=cur});
+ [...main.children].forEach(x=>{if(/^b[1-4]$/.test(x.id))cur=x.id.slice(1);if(x.tagName==='DETAILS'||x.id==='trbox'){x.dataset.ps='t';return}x.dataset.ps=cur});
  /* per-step buttons */
  ['1','2','3','4'].forEach(n=>{const h=document.querySelector('#b'+n+' .stepH');if(!h)return;
   const b=el('button','pbtn','🖨 In phần này');b.type='button';b.title='In riêng '+NAMES[n];b.onclick=()=>go(n);h.append(b)});
  /* top bar */
  const bar=el('div','pbar');bar.dataset.ps='0';
- bar.innerHTML='<button type="button" class="pall">🖨 In cả bài (4 phần)</button><label class="pkey"><input type="checkbox" id="pkeyck"> Kèm đáp án &amp; transcript (trang cuối)</label><span class="phint">Mỗi bước có nút 🖨 In phần này ở tiêu đề.</span>';
+ bar.innerHTML='<button type="button" class="pall">🖨 In cả bài (4 phần)</button><label class="pkey"><input type="checkbox" id="pkeyck"> Kèm đáp án &amp; transcript (giáo viên, cần mật khẩu)</label><span class="phint">Mỗi bước có nút 🖨 In phần này ở tiêu đề.</span>';
  bar.querySelector('.pall').onclick=()=>go('all');
+ const ck=bar.querySelector('#pkeyck');
+ ck.addEventListener('change',()=>{if(!ck.checked||teacherOK())return;ck.checked=false;
+  if(bar.querySelector('.pkpw'))return;
+  const r=el('div','pkpw','🔐 Mật khẩu giáo viên: <input type="password" inputmode="numeric" autocomplete="off" aria-label="Mật khẩu giáo viên"> <button type="button">Mở</button> <span class="err" hidden>Sai mật khẩu</span>');
+  bar.append(r);const inp=r.querySelector('input'),er=r.querySelector('.err');inp.focus();
+  const ok=async()=>{if(await checkPw(inp.value)){try{sessionStorage.setItem('pkT','1')}catch(e){}r.remove();ck.checked=true}else{er.hidden=false;inp.select()}};
+  r.querySelector('button').onclick=ok;inp.addEventListener('keydown',e=>{if(e.key==='Enter')ok()})});
  const st=main.querySelector('.steps');(st||main.firstElementChild).after(bar);
  /* print header (shown only on paper) */
  const top=document.querySelector('header.top');
@@ -39,10 +46,13 @@ function setup(){
   const f=el('span','pfill'+(letters?' sm':''));s.after(f);
   const card=s.closest('.card');if(!letters&&card&&!card.querySelector('.pbank')){const bk=el('div','pbank','<b>Options:</b> '+opts.map(o=>'<span>'+o+'</span>').join(''));const box=s.closest('.mt,.qs,.fl')||s.closest('.q');box.before(bk)}});
 }
+const HASH='c6e27e992fb3aeea4ae8a4963e3bc929c22768f2d89c9da4131f75186ca37175';
+function teacherOK(){try{return sessionStorage.getItem('pkT')==='1'}catch(e){return false}}
+async function checkPw(v){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pk-ielts:'+String(v).trim()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===HASH}catch(e){return false}}
 function label(x){const p=x.previousElementSibling;if(p&&p.classList.contains('gn'))return p.textContent;const q=x.closest('.q,.tcell,.seg');const n=q&&q.querySelector('.qn');return n?n.textContent:''}
 function buildKey(mode){
  if(keyBox)keyBox.remove();keyBox=null;
- if(!document.getElementById('pkeyck')||!document.getElementById('pkeyck').checked)return;
+ if(!document.getElementById('pkeyck')||!document.getElementById('pkeyck').checked||!teacherOK())return;
  const main=document.querySelector('main.wrap');keyBox=el('section','pkeybox');keyBox.dataset.ps='k';
  keyBox.append(el('h2','',"🔑 Đáp án"+(mode==='all'?'':' · '+NAMES[mode])));
  const steps=mode==='all'?['1','2','3','4']:[mode];
@@ -52,7 +62,8 @@ function buildKey(mode){
   blk.append(el('div','pk-t',t?t.textContent.replace(/🖨.*$/,''):''));
   const ol=el('div','pk-l');items.forEach(x=>{const s=el('span','',(label(x)?'<b>'+label(x)+'.</b> ':'')+x.dataset.ans);ol.append(s)});blk.append(ol);keyBox.append(blk)})});
  const tr=main.querySelector('details[data-ps="t"]');
- if(tr&&(mode==='all'||mode==='2')){const c=tr.cloneNode(true);c.open=true;const w=el('div','pk-tr');w.append(el('div','pk-t','📜 Transcript'));const body=c.querySelector('div');if(body)w.append(body);keyBox.append(w)}
+ if(mode==='all'||mode==='2'){let body=null;if(window.PKX&&PKX.trHtml){body=el('div','',PKX.trHtml)}else if(tr){const c=tr.cloneNode(true);body=c.querySelector('div')}
+  if(body){const w=el('div','pk-tr');w.append(el('div','pk-t','📜 Transcript'));w.append(body);keyBox.append(w)}}
  main.append(keyBox);
 }
 function go(mode){
