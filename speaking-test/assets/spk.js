@@ -107,19 +107,21 @@
       ['Letters, Numbers & Spelling', 'Task', ['Spell your name', 'Teacher spells → student writes', 'Teacher points → student reads letters', 'Teacher points → student reads words/sentences']],
       ['Listening & Speaking Skills Assessment', 'Skill', ['Understands the teacher’s instructions (Point to… / Show me…)', 'Answers without the teacher repeating the question', 'Answers with words or short sentences', 'Speaks clearly, easy to understand', 'Confident and willing to speak']]
     ] },
-    movers: { title: 'MOVERS – Speaking Assessment', sub: 'A1 · Đánh giá giao tiếp cơ bản và kể chuyện', sec: [
-      ['Personal Information & Picture Differences', 'Skill', ['Answers name / age questions', 'Finds the differences between the two pictures', 'Uses “There is / There are” correctly', 'Uses present continuous (is/are + V-ing)', 'Compares using “but” (In my picture…, but in your picture…)']],
+    movers: { title: 'MOVERS – SPEAKING PLACEMENT TEST', sub: 'A1 · Đánh giá giao tiếp cơ bản và kể chuyện', split: true, sec: [
+      ['Foundation Vocabulary (Starters Review)', 'Topic', ['People & Body', 'Animals & Nature', 'Food & Drinks', 'Home & Daily Life', 'School & Toys', 'Colors, Shapes & Activities']],
+      ['Personal Information', 'Question', ['What is your name? How old are you?', 'Where do you live?', 'When is your birthday?', 'What do you like doing in your free time?', 'What is your favourite food / subject?', 'What did you do last weekend?']],
+      ['Picture Differences', 'Skill', ['Finds the differences between the two pictures', 'Uses “There is / There are” correctly', 'Uses present continuous (is/are + V-ing)', 'Compares using “but” (In my picture…, but in your picture…)']],
       ['Picture Story', 'Skill', ['Follows the pictures in order', 'Describes each picture (present continuous)', 'Uses linking words (and, then)', 'Logical story', 'Speaks in full sentences']],
       ['Odd One Out', 'Skill', ['Understand the task', 'Choose correct picture', 'Use “because” correctly', 'Give clear reason', 'Follow model sentence (if given)']],
-      ['Personal Questions', 'Question', ['Where do you live?', 'When is your birthday?', 'What do you like doing in your free time?', 'What is your favourite food / subject?', 'What did you do last weekend?']],
-      ['Language Use', 'Skill', ['Present simple (I play / I like…)', 'Present continuous (-ing)', 'Past simple (went / ate…)', 'Verb transformation (go → went)', 'Comparatives (bigger / better than…)', 'Tell the time (It’s 3 o’clock / half past…)', 'Read money (five thousand dong / ten dollars)']]
+      ['Language Use (Grammar & Functions)', 'Skill', ['Present simple (I play / I like…)', 'Present continuous (-ing)', 'Past simple (went / ate…)', 'Verb transformation (go → went)', 'Comparatives (bigger / better than…)', 'Tell the time (It’s 3 o’clock / half past…)', 'Read money (five thousand dong / ten dollars)']]
     ] },
-    flyers: { title: 'FLYERS – Speaking Assessment', sub: 'A2 · Đánh giá khả năng giao tiếp và diễn đạt độc lập', sec: [
-      ['Personal Information & Picture Differences', 'Skill', ['Answers name / age questions', 'Understands the teacher’s sentences about the picture', 'Says the correct difference', 'Uses describing structures (The man who is… / The girl has…)', 'Speaks in full, accurate sentences']],
+    flyers: { title: 'FLYERS – SPEAKING PLACEMENT TEST', sub: 'A2 · Đánh giá khả năng giao tiếp và diễn đạt độc lập', split: true, sec: [
+      ['Foundation Vocabulary (Starters Review)', 'Topic', ['People & Body', 'Animals & Nature', 'Food & Drinks', 'Home & Daily Life', 'School & Toys', 'Colors, Shapes & Activities']],
+      ['Personal Information', 'Question', ['What is your name? How old are you?', 'Tell me about your school / your family', 'What did you do last holiday?', 'What are you going to do next weekend?', 'Gives reasons and details (because…)']],
+      ['Picture Differences', 'Skill', ['Understands the teacher’s sentences about the picture', 'Says the correct difference', 'Uses describing structures (The man who is… / The girl has…)', 'Speaks in full, accurate sentences']],
       ['Information Exchange', 'Skill', ['Answers with the correct information', 'Asks questions correctly (What / Where / How many / Is it…?)', 'Makes questions from prompts', 'Understands and responds without help']],
       ['Picture Story', 'Skill', ['Describe sequence (first, then, after that, finally)', 'Use correct tense (past simple / past continuous)', 'Use linking words (and, then, after that…)', 'Logical story', 'Speak in full sentences']],
-      ['Personal Questions', 'Question', ['Tell me about your school / your family', 'What did you do last holiday?', 'What are you going to do next weekend?', 'Gives reasons and details (because…)']],
-      ['Language Use', 'Skill', ['Present simple & present continuous', 'Past simple & past continuous (was / were + V-ing)', 'Future (going to / will)', 'Present perfect (Have you ever…?)', 'Verb transformation (go → went)', 'Tell the time (quarter past / quarter to…)', 'Read money (five thousand dong / ten dollars)']]
+      ['Language Use (Grammar & Functions)', 'Skill', ['Present simple & present continuous', 'Past simple & past continuous (was / were + V-ing)', 'Future (going to / will)', 'Present perfect (Have you ever…?)', 'Verb transformation (go → went)', 'Tell the time (quarter past / quarter to…)', 'Read money (five thousand dong / ten dollars)']]
     ] }
   };
   var OVR = ['Pronunciation', 'Vocabulary', 'Grammar', 'Fluency'];
@@ -204,9 +206,9 @@
           return '<td class="c"><button type="button" class="mk" data-sc="' + id + '" data-v="' + v + '" aria-pressed="' + (st.sc[id] === v) + '" aria-label="' + c + ': ' + v + '">' + v + '</button></td>';
         }).join('') + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" aria-label="Note: ' + c + '"></td></tr>';
       }).join('');
-      return secs + '<section class="card part avoid fsec" id="overall"><div class="ph"><div class="no">' + (F.sec.length + 1) + '</div><div><h2>Overall Assessment &amp; Level Suggestion</h2></div></div><div class="pb">' +
+      return secs + '<section class="card part avoid fsec" id="overall"><div class="ph"><div class="no">' + (F.sec.length + 1) + '</div><div><h2>Overall Assessment' + (F.split ? '' : ' &amp; Level Suggestion') + '</h2></div></div><div class="pb">' +
         '<table class="rub ovt"><thead><tr><th>Criteria</th>' + BANDS.map(function (b, i) { return '<th class="c">' + (i + 1) + '<small>' + b + '</small></th>'; }).join('') + '<th>Note</th></tr></thead><tbody>' + ov + '</tbody></table>' +
-        '<label class="lbl" for="sg" style="margin-top:10px">Level suggestion</label><textarea id="sg" aria-label="Level suggestion">' + esc(st.sg) + '</textarea></div></section>' +
+        (F.split ? '</div></section><section class="card part avoid fsec" id="levelsg"><div class="ph"><div class="no">' + (F.sec.length + 2) + '</div><div><h2>Level Suggestion</h2></div></div><div class="pb">' : '<label class="lbl" for="sg" style="margin-top:10px">Level suggestion</label>') + '<textarea id="sg" aria-label="Level suggestion">' + esc(st.sg) + '</textarea></div></section>' +
         legend('fnote');
     }
     function total() { var t = 0; for (var k in st.sc) t += +st.sc[k] || 0; return t || '___'; }

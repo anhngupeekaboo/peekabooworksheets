@@ -12,9 +12,26 @@
 </head>
 <body>
 <script>
-var P4q = {
-  id: 'pq', title: 'Personal questions', vi: 'Hỏi đáp về bản thân', time: '1–2 phút',
+var S0 = '../img/starters/';
+var PFV = {
+  id: 'pfv', title: 'Foundation vocabulary (Starters review)', vi: 'Ôn nền chủ đề Starters · chỉ tranh hỏi nhanh', time: '1–2 phút',
   script: [
+    'D|Mở tranh Starters (Zoo, At home, At the beach). Mỗi nhóm hỏi 1–2 câu, HS trả lời nhanh.',
+    'Q|**People & Body:** Who is she? What does he look like?||Is she the mother? Has he got short hair?',
+    'Q|**Animals & Nature:** What animal is this? Where does it live?||Is it a lion? Does it live in the water?',
+    'Q|**Food & Drinks:** What do you usually eat for breakfast?||Do you eat bread? Do you drink milk?',
+    'Q|**Home & Daily Life:** What’s in your bedroom?||Is there a bed? A lamp?',
+    'Q|**School & Toys:** What do you have in your school bag?||Have you got a ruler? A pencil?',
+    'Q|**Colors, Shapes & Activities:** What sport do you like? What shape is it?||Do you like football? Is it a circle?',
+    'D|Từ 3 nhóm Not yet trở lên → nên xếp lớp Starters / ôn lại nền.'
+  ],
+  pics: [[S0 + 'zoo.jpg', 'At the zoo'], [S0 + 'home.jpg', 'At home'], [S0 + 'beach.jpg', 'At the beach']]
+};
+var P4q = {
+  id: 'pq', title: 'Personal information', vi: 'Làm quen · hỏi đáp về bản thân', time: '2 phút',
+  script: [
+    'S|Hello! My name is … . What’s your name?',
+    'Q|How old are you?||Are you 8? 9?',
     'S|Now let’s talk about you.',
     'Q|Where do you live?||Do you live in (district)?',
     'Q|When is your birthday?||Is it in May?',
@@ -26,7 +43,7 @@ var P4q = {
 var P2rows = ['Finds 4 differences between the pictures', 'Uses full sentences: In my picture…, but in your picture… (there is, is + V-ing)'];
 var P4rows = ['Describes each picture in 1–2 sentences, in order', 'Uses present continuous and linking words (and, then)'];
 var P5 = {
-  id: 'p5', title: 'Language use', vi: 'Ngữ pháp & chức năng · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
+  id: 'p5', title: 'Language use (grammar & functions)', vi: 'Ngữ pháp & chức năng · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
   script: [
     'Q|**Present simple:** What do you do after school?||Do you play games after school?',
     'Q|**Comparatives:** Which is bigger, an elephant or a cat?||Is a cat bigger than an elephant?',
@@ -54,13 +71,11 @@ SPK.run({
   sub: 'Kiểm tra đầu vào 1–1 · khoảng 8–10 phút · chọn Đề 1, 2 hoặc 3 ở thanh trên cùng',
   intro: ['H|Trước khi bắt đầu', 'D|Chọn đề ở thanh trên cùng. Bấm vào tranh để phóng to cho học sinh. Chấm ngay Good / OK / Not yet ở mỗi dòng, kết quả tự lưu trên máy này. Bấm “In phiếu kết quả” để in hoặc lưu PDF.'],
   parts: [
+    PFV,
+    P4q,
     {
-      id: 'p1', title: 'Personal information & picture differences', vi: 'Chào hỏi · tìm điểm khác nhau giữa hai tranh', time: '2–3 phút', rowHead: 'Skill',
+      id: 'p1', title: 'Picture differences', vi: 'Tìm điểm khác nhau giữa hai tranh', time: '2–3 phút', rowHead: 'Skill',
       script: [
-        'H|Personal information',
-        'S|Hello! My name is … . What’s your name?',
-        'Q|How old are you?||Are you 8? 9?',
-        'H|Picture differences',
         'S|Here are two pictures. My picture is different from your picture.',
         'S|Look at my picture: there is … . In your picture there is … .',
         'S|Now you tell me about the differences.',
@@ -90,7 +105,6 @@ SPK.run({
       pics: { 1: [[I + 't1-odd.jpg', 'Odd one out']], 2: [[I + 't2-odd.jpg', 'Odd one out']], 3: [[I + 't3-odd.jpg', 'Odd one out']] },
       rows: ['Chooses the odd one out', 'Explains with because + a clear reason']
     },
-    P4q,
     P5
   ]
 });

@@ -12,9 +12,26 @@
 </head>
 <body>
 <script>
-var P4q = {
-  id: 'pq', title: 'Personal questions', vi: 'Hỏi đáp về bản thân', time: '1–2 phút',
+var S0 = '../img/starters/';
+var PFV = {
+  id: 'pfv', title: 'Foundation vocabulary (Starters review)', vi: 'Ôn nền chủ đề Starters · chỉ tranh hỏi nhanh', time: '1–2 phút',
   script: [
+    'D|Mở tranh Starters (Zoo, At home, At the beach). Mỗi nhóm hỏi 1–2 câu, HS trả lời nhanh.',
+    'Q|**People & Body:** Who is she? What does he look like?||Is she the mother? Has he got short hair?',
+    'Q|**Animals & Nature:** What animal is this? Where does it live?||Is it a lion? Does it live in the water?',
+    'Q|**Food & Drinks:** What do you usually eat for breakfast?||Do you eat bread? Do you drink milk?',
+    'Q|**Home & Daily Life:** What’s in your bedroom?||Is there a bed? A lamp?',
+    'Q|**School & Toys:** What do you have in your school bag?||Have you got a ruler? A pencil?',
+    'Q|**Colors, Shapes & Activities:** What sport do you like? What shape is it?||Do you like football? Is it a circle?',
+    'D|Từ 3 nhóm Not yet trở lên → nên xếp lớp Starters / ôn lại nền.'
+  ],
+  pics: [[S0 + 'zoo.jpg', 'At the zoo'], [S0 + 'home.jpg', 'At home'], [S0 + 'beach.jpg', 'At the beach']]
+};
+var P4q = {
+  id: 'pq', title: 'Personal information', vi: 'Làm quen · hỏi đáp về bản thân', time: '2 phút',
+  script: [
+    'S|Hello! My name is … . What’s your name?',
+    'Q|How old are you?||Are you 9? 10?',
     'S|Now let’s talk about you.',
     'Q|Tell me about your school.||How many students are there in your class? Who is your teacher?',
     'Q|Tell me about your family.||Have you got any brothers or sisters?',
@@ -26,7 +43,7 @@ var P4q = {
 var P2rows = ['Responds to the teacher’s statements with the right difference (6)', 'Responds in full, accurate sentences'];
 var P4rows = ['Tells the story for pictures 2–5 with a clear sequence', 'Uses past tense and linking words (then, after that, finally)'];
 var P5 = {
-  id: 'p5', title: 'Language use', vi: 'Ngữ pháp & chức năng · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
+  id: 'p5', title: 'Language use (grammar & functions)', vi: 'Ngữ pháp & chức năng · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
   script: [
     'Q|**Present simple:** What do you do after school?||Do you play games after school?',
     'Q|**Past continuous / Present perfect:** What were you doing at 8 o’clock last night? Have you ever been to the beach?||Were you watching TV?',
@@ -66,7 +83,7 @@ function ieScript(t) {
       'D|Nếu HS không đặt được câu hỏi, gợi ý từ để hỏi: What…? / How many…? / Is it…?']);
 }
 function fdScript() {
-  return ['H|Personal information', 'S|Hello! My name is … . What’s your name?', 'Q|How old are you?||Are you 9? 10?', 'H|Picture differences', 'S|Here are two pictures. They are nearly the same, but some things are different.',
+  return ['S|Here are two pictures. They are nearly the same, but some things are different.',
     'S|For example, in my picture … . In your picture … .',
     'S|Now you tell me about the differences.',
     'Q|What’s different here?||Look at the … . What colour is it in your picture?',
@@ -87,8 +104,10 @@ SPK.run({
   sub: 'Kiểm tra đầu vào 1–1 · khoảng 9–10 phút · chọn Đề 1, 2 hoặc 3 ở thanh trên cùng',
   intro: ['H|Trước khi bắt đầu', 'D|Chọn đề ở thanh trên cùng. Bấm vào tranh để phóng to cho học sinh. Tranh có 🔒 là bản của giáo viên. Chấm ngay Good / OK / Not yet ở mỗi dòng, kết quả tự lưu trên máy này.'],
   parts: [
+    PFV,
+    P4q,
     {
-      id: 'p1', title: 'Personal information & picture differences', vi: 'Chào hỏi · tìm điểm khác nhau giữa hai tranh', time: '2–3 phút', rowHead: 'Skill',
+      id: 'p1', title: 'Picture differences', vi: 'Tìm điểm khác nhau giữa hai tranh', time: '2–3 phút', rowHead: 'Skill',
       script: fdScript(),
       pics: { 1: [[tp(1, 'fd-candidate'), 'Candidate’s copy']], 2: [[tp(2, 'fd-candidate'), 'Candidate’s copy']], 3: [[tp(3, 'fd-candidate'), 'Candidate’s copy']] },
       teacherPics: { 1: [[tp(1, 'fd-examiner'), 'Examiner’s copy']], 2: [[tp(2, 'fd-examiner'), 'Examiner’s copy']], 3: [[tp(3, 'fd-examiner'), 'Examiner’s copy']] },
@@ -106,7 +125,6 @@ SPK.run({
       pics: { 1: [[tp(1, 'story'), 'Picture story']], 2: [[tp(2, 'story'), 'Picture story']], 3: [[tp(3, 'story'), 'Picture story']] },
       rows: P4rows
     },
-    P4q,
     P5
   ]
 });
