@@ -8,7 +8,7 @@
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
 
-  var MARKS = [['y', '✔', 'Đúng & nhanh'], ['m', '~', 'Chậm / cần gợi ý'], ['n', '✘', 'Sai / không trả lời']];
+  var MARKS = [['y', 'Good', 'Correct & fast · Đúng & nhanh'], ['m', 'OK', 'Slow / need help · Chậm, cần gợi ý'], ['n', 'Not yet', 'Incorrect / no answer · Sai hoặc không trả lời']];
   var SCALE = ['Very limited', 'Limited', 'Average', 'Good', 'Excellent'];
 
   function scriptHtml(lines) {
@@ -58,7 +58,7 @@
             '<div class="lbl">🔢 Số 1–20</div><div class="tiles">' + n + '</div>' +
             '<div class="lbl">📖 Từ (HS đọc)</div><div class="tiles">' + w + '</div>' +
             '<div class="lbl">📝 Câu (HS đọc)</div>' + s +
-            '<div class="lbl" style="margin-top:10px">✍️ GV đánh vần → HS viết ra giấy</div><div class="sent" style="border-color:var(--pink2)">' + sp + '</div>';
+            '<div class="tonly"><div class="lbl" style="margin-top:10px">✍️ GV đánh vần → HS viết ra giấy</div><div class="sent" style="border-color:var(--pink2)">' + sp + '</div></div>';
         }
       };
     },
@@ -79,7 +79,8 @@
 
   SPK = window.SPK = {};
   SPK.run = function (L) {
-    if (/[?&]book\b/.test(location.search)) document.documentElement.classList.add('book');
+    var bm = /[?&]book=(script|pics)/.exec(location.search);
+    if (bm) document.documentElement.classList.add('book', 'book-' + bm[1]);
     var KEY = 'peekaboo-spk-' + L.id;
     var st;
     try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
@@ -98,7 +99,7 @@
         }).join('');
         return '<tr><td class="it">' + rich(esc(r)) + '</td>' + cells + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" placeholder="Ghi chú…" aria-label="Ghi chú: ' + esc(r) + '"></td></tr>';
       }).join('');
-      return '<table class="rub"><thead><tr><th>' + esc(part.rowHead || 'Skill') + '</th><th class="c">✔</th><th class="c">~</th><th class="c">✘</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      return '<table class="rub"><thead><tr><th>' + esc(part.rowHead || 'Skill') + '</th><th class="c">Good</th><th class="c">OK</th><th class="c">Not yet</th><th>Note</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     function partHtml(p, n) {
@@ -135,7 +136,7 @@
     }
 
     function legend(cls) {
-      return '<div class="legend ' + (cls || '') + '"><span><b style="background:var(--ok)">✔</b>Correct &amp; Fast</span><span><b style="background:#f5b800">~</b>Slow / Need help</span><span><b style="background:var(--bad)">✘</b>Incorrect / No answer</span></div>';
+      return '<div class="legend ' + (cls || '') + '"><span><b style="background:var(--ok)">Good</b>Correct &amp; fast</span><span><b style="background:#f5b800">OK</b>Slow / Need help</span><span><b style="background:var(--bad)">Not yet</b>Incorrect / No answer</span></div>';
     }
 
     function render() {
