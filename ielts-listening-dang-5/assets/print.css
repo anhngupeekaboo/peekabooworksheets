@@ -119,3 +119,15 @@
  .pk-tr{margin-top:6px;font-size:8.4pt;line-height:1.35;text-align:justify}
  .pk-tr p{margin:0 0 3px}
 }
+/* locked transcript */
+#trbox .trmsg{margin:6px 0 0;padding:8px 12px;border-radius:12px;background:#fff5cc;color:#6b5a1e;font-weight:700}
+#trbox .trbody{margin-top:10px;line-height:1.75}
+mark.qa{background:#ffe66b;border-radius:4px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.qa b.qn2{display:inline-block;background:#33479e;color:#fff;border-radius:999px;font-size:.8em;padding:0 6px;margin-right:3px}
+.trplay{border:2px solid #ffd84d;background:#fff;border-radius:999px;padding:0 7px;margin:0 3px;font-size:.9em;line-height:1.4;vertical-align:baseline}
+.trplay.on{background:#33479e;color:#fff;border-color:#33479e}
+.pkpw{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pkpw input{border:2px solid var(--y2,#ffe58a);border-radius:10px;padding:5px 10px;font:700 15px Nunito,sans-serif;width:150px}
+.pkpw button{border:0;border-radius:999px;padding:6px 12px;background:#e05a86;color:#fff;font:800 14px Nunito,sans-serif}
+.pkpw .err{color:#d9405e;font-weight:800}
+@media print{#trbox{display:none!important}.trplay{display:none!important}mark.qa{background:#fff1a8!important}}
