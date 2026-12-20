@@ -12,25 +12,24 @@
 </head>
 <body>
 <script>
-var P1 = {
-  id: 'p1', title: 'Personal information', vi: 'Làm quen · thông tin cá nhân', time: '1–2 phút', rowHead: 'Question',
+var P4q = {
+  id: 'pq', title: 'Personal questions', vi: 'Hỏi đáp về bản thân', time: '1–2 phút',
   script: [
-    'S|Hello! My name is … . What’s your name?',
-    'Q|How old are you?||Are you 8? 9?',
+    'S|Now let’s talk about you.',
     'Q|Where do you live?||Do you live in (district)?',
     'Q|When is your birthday?||Is it in May?',
     'Q|What do you like doing in your free time?||Do you like playing football?',
-    'Q|What is your favourite food / subject?||Do you like pizza / English?'
-  ],
-  rows: ['Answers Wh- questions about himself/herself in full sentences', 'Adds details when asked (Why? / Tell me about…)']
+    'Q|What is your favourite food / subject?||Do you like pizza / English?',
+    'Q|What did you do last weekend?||Did you go to the park?'
+  ]
 };
 var P2rows = ['Finds 4 differences between the pictures', 'Uses full sentences: In my picture…, but in your picture… (there is, is + V-ing)'];
 var P4rows = ['Describes each picture in 1–2 sentences, in order', 'Uses present continuous and linking words (and, then)'];
 var P5 = {
-  id: 'p5', title: 'Time & verbs', vi: 'Phần Peekaboo bổ sung · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
+  id: 'p5', title: 'Language use', vi: 'Ngữ pháp & chức năng · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
   script: [
     'Q|**Present simple:** What do you do after school?||Do you play games after school?',
-    'Q|**Past simple:** What did you do last weekend?||Did you go to the park?',
+    'Q|**Comparatives:** Which is bigger, an elephant or a cat?||Is a cat bigger than an elephant?',
     'Q|**Future:** What are you going to do this summer?||Are you going to visit your grandma?',
     'Q|**Present continuous:** (chỉ tranh) What is the boy doing?||Is he running?',
     'Q|**Verb transformation:** go → ? eat → ? see → ? (khung hồng)',
@@ -51,14 +50,17 @@ function storyScript(t) {
     'Q|Picture 4: What happened at the end?||Is he/she happy?'];
 }
 SPK.run({
-  id: 'movers', name: 'A1 Movers', tests: 3, mascot: 'fighting', form: 'mf',
+  id: 'movers', name: 'A1 Movers', tests: 3, mascot: 'fighting', form: 'movers',
   sub: 'Kiểm tra đầu vào 1–1 · khoảng 8–10 phút · chọn Đề 1, 2 hoặc 3 ở thanh trên cùng',
   intro: ['H|Trước khi bắt đầu', 'D|Chọn đề ở thanh trên cùng. Bấm vào tranh để phóng to cho học sinh. Chấm ngay Good / OK / Not yet ở mỗi dòng, kết quả tự lưu trên máy này. Bấm “In phiếu kết quả” để in hoặc lưu PDF.'],
   parts: [
-    P1,
     {
-      id: 'p2', title: 'Compare two pictures', vi: 'Find the differences · tả & so sánh hai tranh', time: '2 phút', rowHead: 'Skill',
+      id: 'p1', title: 'Personal information & picture differences', vi: 'Chào hỏi · tìm điểm khác nhau giữa hai tranh', time: '2–3 phút', rowHead: 'Skill',
       script: [
+        'H|Personal information',
+        'S|Hello! My name is … . What’s your name?',
+        'Q|How old are you?||Are you 8? 9?',
+        'H|Picture differences',
         'S|Here are two pictures. My picture is different from your picture.',
         'S|Look at my picture: there is … . In your picture there is … .',
         'S|Now you tell me about the differences.',
@@ -68,6 +70,12 @@ SPK.run({
       ],
       pics: { 1: [[I + 't1-fd.jpg', 'Find the differences']], 2: [[I + 't2-fd.jpg', 'Find the differences']], 3: [[I + 't3-fd.jpg', 'Find the differences']] },
       rows: P2rows
+    },
+    {
+      id: 'p2', title: 'Picture story', vi: 'Kể chuyện theo tranh', time: '2–3 phút', rowHead: 'Skill',
+      script: { 1: storyScript(1), 2: storyScript(2), 3: storyScript(3) },
+      pics: { 1: [[I + 't1-story.jpg', story[1]]], 2: [[I + 't2-story.jpg', story[2]]], 3: [[I + 't3-story.jpg', story[3]]] },
+      rows: P4rows
     },
     {
       id: 'p3', title: 'Odd one out', vi: 'Tìm hình khác loại & giải thích', time: '2 phút', rowHead: 'Skill',
@@ -82,12 +90,7 @@ SPK.run({
       pics: { 1: [[I + 't1-odd.jpg', 'Odd one out']], 2: [[I + 't2-odd.jpg', 'Odd one out']], 3: [[I + 't3-odd.jpg', 'Odd one out']] },
       rows: ['Chooses the odd one out', 'Explains with because + a clear reason']
     },
-    {
-      id: 'p4', title: 'Picture story', vi: 'Kể chuyện theo tranh', time: '2–3 phút', rowHead: 'Skill',
-      script: { 1: storyScript(1), 2: storyScript(2), 3: storyScript(3) },
-      pics: { 1: [[I + 't1-story.jpg', story[1]]], 2: [[I + 't2-story.jpg', story[2]]], 3: [[I + 't3-story.jpg', story[3]]] },
-      rows: P4rows
-    },
+    P4q,
     P5
   ]
 });

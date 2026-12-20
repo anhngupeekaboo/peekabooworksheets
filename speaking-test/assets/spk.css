@@ -301,7 +301,51 @@ textarea{width:100%;min-height:110px;border:2px solid var(--y2);border-radius:14
  .ovt th.c{width:56px}
  .ovt th small{font-size:7pt}
  .ovt .mk{width:20px;height:20px}
- #suggest #sg{min-height:100px}
+ #overall #sg{min-height:90px}
  .legend.fnote{display:flex!important;margin:4px 0 0}
  .fsec .ph{padding:4px 10px}
+}
+@media print{html.book .fsec,html.book .legend.fnote{display:none!important}}
+@media print{
+ .fsec .rub{table-layout:fixed;width:100%}
+ .fsec .rub th:first-child{width:44%}
+ .fsec .rub th.c{width:52px}
+ .fsec .rub td{padding:0 6px;line-height:1.25;font-size:9.5pt}
+ .fsec .mk{height:15px}
+ .fsec .note{font-size:9pt}
+ .fsec .ph{padding:3px 10px}
+ .fsec .ph h2{font-size:12pt}
+ .fsec .ph .no{width:22px;height:22px;font-size:11pt}
+ .fsec .pb{padding:2px 6px 4px}
+ .fsec.card{margin-bottom:5px}
+ .ovt th.c{width:52px!important}
+}
+/* book-script: compact, one page per test */
+@media print{
+ html.book-script body{font-size:8.6pt;line-height:1.28}
+ html.book-script .top{padding:0 0 1.5mm;border-bottom:1.5px solid #e9d68c;margin-bottom:2mm}
+ html.book-script h1{font-size:13pt;margin:0}
+ html.book-script .sub,html.book-script .ponly[style*="11pt"]{display:none!important}
+ html.book-script .wrap{column-count:2;column-gap:5mm;column-rule:1px dashed #e9d68c}
+ html.book-script .part{break-before:auto!important;break-inside:auto;margin:0 0 2mm!important;border:0!important;padding:0!important;background:none!important}
+ html.book-script .ph{padding:1mm 2mm!important;border-radius:6px;break-after:avoid}
+ html.book-script .ph .no{width:16px;height:16px;font-size:9pt;border-radius:5px}
+ html.book-script .ph h2{font-size:9.5pt}
+ html.book-script .ph .vi{display:none}
+ html.book-script .pb{padding:1mm 0 0!important}
+ html.book-script .script{border:0!important;background:none!important;padding:0!important;margin:0!important;break-inside:auto}
+ html.book-script .script .h{font-size:9pt;margin:1.5mm 0 .5mm}
+ html.book-script .script .s,html.book-script .script .d,html.book-script .script p{margin:.6mm 0;font-size:8.4pt}
+ html.book-script .script .s::before{font-size:8pt}
+ html.book-script .script .q{display:block;padding:.6mm 0;border-bottom:1px dotted #f0d98a}
+ html.book-script .script .q .bk{font-size:8pt;display:inline;margin-left:4px}
+ html.book-script .script .q .qq{display:inline}
+ html.book-script .script .a{margin:.6mm 0;padding:.6mm 2mm;font-size:8pt;border-radius:5px}
+ html.book-script .mini{font-size:7.8pt}
+ html.book-script .mini td,html.book-script .mini th{padding:0 2mm}
+ html.book-script .picbox{margin-top:1mm}
+ html.book-script .pic.t{box-shadow:none;border:1px solid #e9d68c}
+ html.book-script .pic.t img{max-height:62mm;width:auto;max-width:100%}
+ html.book-script .pic.t span{font-size:7.5pt;padding:.5mm 2mm}
+ html.book-script .tonly{font-size:8pt}
 }

@@ -100,18 +100,26 @@
 
   // Original Peekaboo scoring forms (same layout as the centre's paper form)
   var FORMS = {
-    starters: { title: 'STARTERS SPEAKING TEST FORM', sec: [
-      ['PART 1: PERSONAL INFORMATION', 'Question', ['What is your name?', 'How old are you?', 'Where do you live?', 'What class are you in?']],
-      ['PART 2: BASIC VOCABULARY', 'Topic', ['Colors', 'Shapes', 'Animals', 'Food', 'Clothes', 'Vehicles', 'Sports', 'Family', 'Body parts', 'Parts of house', 'School things', 'Furniture', 'Toys']],
-      ['LANGUAGE USE', 'Topic', ['WH questions (What / Where / How many)', 'Yes/No questions (Do / Can / Is)', 'Prepositions (on / under / next to / in front of / behind / between)', 'Present continuous (-ing)', 'There is / There are', 'Possessive (my / his / her / ’s)']],
-      ['PART 3: LETTERS/NUMBERS & SPELLING', 'Task', ['Spell your name', 'Teacher spells → student writes', 'Teacher points → student reads letters', 'Teacher points → student reads words/sentences']]
+    starters: { title: 'STARTERS – Speaking Assessment (Placement Test)', sub: 'Pre A1 · Đánh giá nền tảng giao tiếp', sec: [
+      ['Personal Information', 'Question', ['What is your name?', 'How old are you?', 'Where do you live?', 'What class are you in?']],
+      ['Basic Vocabulary', 'Topic', ['Colors', 'Shapes', 'Animals', 'Food', 'Clothes', 'Vehicles', 'Sports', 'Family', 'Body parts', 'Parts of house', 'School things', 'Furniture', 'Toys']],
+      ['Language Use', 'Topic', ['WH questions (What / Where / How many)', 'Yes/No questions (Do / Can / Is)', 'Prepositions (on / under / next to / in front of / behind / between)', 'Present continuous (-ing)', 'There is / There are', 'Possessive (my / his / her / ’s)']],
+      ['Letters, Numbers & Spelling', 'Task', ['Spell your name', 'Teacher spells → student writes', 'Teacher points → student reads letters', 'Teacher points → student reads words/sentences']],
+      ['Listening & Speaking Skills Assessment', 'Skill', ['Understands the teacher’s instructions (Point to… / Show me…)', 'Answers without the teacher repeating the question', 'Answers with words or short sentences', 'Speaks clearly, easy to understand', 'Confident and willing to speak']]
     ] },
-    mf: { title: 'MOVERS - FLYERS SPEAKING TEST FORM', sec: [
-      ['PART 1: PERSONAL INFORMATION', 'Question', ['What is your name?', 'How old are you?', 'Where do you live?', 'When is your birthday?', 'What do you like doing in your free time?', 'What is your favourite food / subject?']],
-      ['PART 2: COMPARE TWO PICTURES', 'Skill', ['Use “There is / There are” correctly', 'Use present continuous (is/are + V-ing)', 'Use describing structures (The boy who is… / The girl has…)', 'Compare using “but”', 'Speak in full sentences'], 'Description & Comparison'],
-      ['PART 3: ODD ONE OUT', 'Skill', ['Understand the task', 'Choose correct picture', 'Use “because” correctly', 'Give clear reason', 'Follow model sentence (if given)']],
-      ['PART 4: PICTURE STORY', 'Skill', ['Describe sequence (first, then, after that, finally)', 'Use correct tense (present / past / continuous)', 'Use linking words (and, then, after that…)', 'Logical story', 'Speak in full sentences']],
-      ['PART 5: LANGUAGE USE (GRAMMAR + FUNCTION)', 'Skill', ['Present simple (I play / I like…)', 'Past simple (went / ate…)', 'Future (going to…)', 'Present continuous (-ing)', 'Verb transformation (go → went)', 'Tell the time (It’s 3 o’clock / half past…)', 'Read money (five thousand dong / ten dollars)']]
+    movers: { title: 'MOVERS – Speaking Assessment', sub: 'A1 · Đánh giá giao tiếp cơ bản và kể chuyện', sec: [
+      ['Personal Information & Picture Differences', 'Skill', ['Answers name / age questions', 'Finds the differences between the two pictures', 'Uses “There is / There are” correctly', 'Uses present continuous (is/are + V-ing)', 'Compares using “but” (In my picture…, but in your picture…)']],
+      ['Picture Story', 'Skill', ['Follows the pictures in order', 'Describes each picture (present continuous)', 'Uses linking words (and, then)', 'Logical story', 'Speaks in full sentences']],
+      ['Odd One Out', 'Skill', ['Understand the task', 'Choose correct picture', 'Use “because” correctly', 'Give clear reason', 'Follow model sentence (if given)']],
+      ['Personal Questions', 'Question', ['Where do you live?', 'When is your birthday?', 'What do you like doing in your free time?', 'What is your favourite food / subject?', 'What did you do last weekend?']],
+      ['Language Use', 'Skill', ['Present simple (I play / I like…)', 'Present continuous (-ing)', 'Past simple (went / ate…)', 'Verb transformation (go → went)', 'Comparatives (bigger / better than…)', 'Tell the time (It’s 3 o’clock / half past…)', 'Read money (five thousand dong / ten dollars)']]
+    ] },
+    flyers: { title: 'FLYERS – Speaking Assessment', sub: 'A2 · Đánh giá khả năng giao tiếp và diễn đạt độc lập', sec: [
+      ['Personal Information & Picture Differences', 'Skill', ['Answers name / age questions', 'Understands the teacher’s sentences about the picture', 'Says the correct difference', 'Uses describing structures (The man who is… / The girl has…)', 'Speaks in full, accurate sentences']],
+      ['Information Exchange', 'Skill', ['Answers with the correct information', 'Asks questions correctly (What / Where / How many / Is it…?)', 'Makes questions from prompts', 'Understands and responds without help']],
+      ['Picture Story', 'Skill', ['Describe sequence (first, then, after that, finally)', 'Use correct tense (past simple / past continuous)', 'Use linking words (and, then, after that…)', 'Logical story', 'Speak in full sentences']],
+      ['Personal Questions', 'Question', ['Tell me about your school / your family', 'What did you do last holiday?', 'What are you going to do next weekend?', 'Gives reasons and details (because…)']],
+      ['Language Use', 'Skill', ['Present simple & present continuous', 'Past simple & past continuous (was / were + V-ing)', 'Future (going to / will)', 'Present perfect (Have you ever…?)', 'Verb transformation (go → went)', 'Tell the time (quarter past / quarter to…)', 'Read money (five thousand dong / ten dollars)']]
     ] }
   };
   var OVR = ['Pronunciation', 'Vocabulary', 'Grammar', 'Fluency'];
@@ -154,7 +162,7 @@
       var w = p.widget && WIDGETS[p.widget] ? '<div class="wbox" data-widget="' + p.widget + '">' + WIDGETS[p.widget]().html() + '</div>' : '';
       var left = script ? '<div class="box script">' + scriptHtml(script) + '</div>' : '';
       var right = picHtml || w ? picHtml + (picHtml ? '' : w) : '';
-      return '<section class="card part' + (F ? ' noprint' : '') + '" id="' + p.id + '"><div class="ph"><div class="no">' + n + '</div><div><h2>' + esc(p.title) + '</h2><div class="vi">' + esc(p.vi || '') + '</div></div>' + (p.time ? '<div class="time">⏱ ' + esc(p.time) + '</div>' : '') + '</div>' +
+      return '<section class="card part' + (F && !bm ? ' noprint' : '') + '" id="' + p.id + '"><div class="ph"><div class="no">' + n + '</div><div><h2>' + esc(p.title) + '</h2><div class="vi">' + esc(p.vi || '') + '</div></div>' + (p.time ? '<div class="time">⏱ ' + esc(p.time) + '</div>' : '') + '</div>' +
         '<div class="pb">' + ((left || right) ? '<div class="cols' + (left && right ? '' : ' one') + '">' + left + right + '</div>' : '') + (picHtml && w ? w : '') + (p.rows && !F ? rubric(p) : '') + '</div></section>';
     }
 
@@ -187,7 +195,7 @@
 
     function formHtml() {
       var secs = F.sec.map(function (sec, si) {
-        return '<section class="card part avoid fsec"><div class="ph"><div><h2>' + esc(sec[0]) + '</h2>' + (sec[3] ? '<div class="vi">' + esc(sec[3]) + '</div>' : '') + '</div></div><div class="pb">' +
+        return '<section class="card part avoid fsec"><div class="ph"><div class="no">' + (si + 1) + '</div><div><h2>' + esc(sec[0]) + '</h2></div></div><div class="pb">' +
           rubric({ id: 'f' + si, rows: sec[2] }, sec[1]) + '</div></section>';
       }).join('');
       var ov = OVR.map(function (c, i) {
@@ -196,9 +204,9 @@
           return '<td class="c"><button type="button" class="mk" data-sc="' + id + '" data-v="' + v + '" aria-pressed="' + (st.sc[id] === v) + '" aria-label="' + c + ': ' + v + '">' + v + '</button></td>';
         }).join('') + '<td><input class="note" data-nt="' + id + '" value="' + esc(st.nt[id] || '') + '" aria-label="Note: ' + c + '"></td></tr>';
       }).join('');
-      return secs + '<section class="card part avoid fsec" id="overall"><div class="ph"><div><h2>' + (F.sec.length + 1 === 5 ? 'PART 4: ' : '') + 'OVERALL ASSESSMENT</h2></div></div><div class="pb">' +
-        '<table class="rub ovt"><thead><tr><th>Criteria</th>' + BANDS.map(function (b, i) { return '<th class="c">' + (i + 1) + '<small>' + b + '</small></th>'; }).join('') + '<th>Note</th></tr></thead><tbody>' + ov + '</tbody></table></div></section>' +
-        '<section class="card part avoid fsec" id="suggest"><div class="ph"><div><h2>LEVEL SUGGESTION</h2></div></div><div class="pb"><textarea id="sg" aria-label="Level suggestion">' + esc(st.sg) + '</textarea></div></section>' +
+      return secs + '<section class="card part avoid fsec" id="overall"><div class="ph"><div class="no">' + (F.sec.length + 1) + '</div><div><h2>Overall Assessment &amp; Level Suggestion</h2></div></div><div class="pb">' +
+        '<table class="rub ovt"><thead><tr><th>Criteria</th>' + BANDS.map(function (b, i) { return '<th class="c">' + (i + 1) + '<small>' + b + '</small></th>'; }).join('') + '<th>Note</th></tr></thead><tbody>' + ov + '</tbody></table>' +
+        '<label class="lbl" for="sg" style="margin-top:10px">Level suggestion</label><textarea id="sg" aria-label="Level suggestion">' + esc(st.sg) + '</textarea></div></section>' +
         legend('fnote');
     }
     function total() { var t = 0; for (var k in st.sc) t += +st.sc[k] || 0; return t || '___'; }
@@ -224,7 +232,7 @@
         '<div class="grp"><button type="button" class="pillbtn" id="newst">✨ Học sinh mới</button><button type="button" class="pillbtn rose" id="prt">🖨️ In phiếu kết quả</button></div></div>' +
         '<header class="top"><div class="hd"><div><div class="ponly" style="font:800 11pt/1.3 \'Baloo 2\',sans-serif;color:#e05a86">TRUNG TÂM NGOẠI NGỮ PEEKABOO · 0888 545 159</div>' +
         '<span class="brand noprint"><img src="../../cambridge/assets/logo-icon.png" alt="">PEEKABOO · SPEAKING TEST ĐẦU VÀO</span>' +
-        '<h1>' + (F ? '<span class="ponly" style="display:inline">' + esc(F.title) + '</span><span class="noprint" style="display:inline">' + esc(L.name) + ' Speaking Test</span>' : esc(L.name) + ' Speaking Test') + (L.tests ? ' <span class="ponly" style="display:inline;font-size:.6em;color:#e05a86" id="ptest">· Đề ' + st.test + '</span>' : '') + '</h1><p class="sub' + (F ? ' noprint' : '') + '">' + esc(L.sub || '') + '</p></div>' +
+        '<h1>' + (F ? '<span class="ponly" style="display:inline">' + esc(F.title) + '</span><span class="noprint" style="display:inline">' + esc(L.name) + ' Speaking Test</span>' : esc(L.name) + ' Speaking Test') + (L.tests ? ' <span class="ponly" style="display:inline;font-size:.6em;color:#e05a86" id="ptest">· Đề ' + st.test + '</span>' : '') + '</h1>' + (F ? '<p class="sub ponly">' + esc(F.sub) + '</p>' : '') + '<p class="sub' + (F ? ' noprint' : '') + '">' + esc(L.sub || '') + '</p></div>' +
         '<img class="mascot" src="../../cambridge/assets/mascot/' + (L.mascot || 'cheer') + '.png" alt=""></div></header>' +
         '<main class="wrap"><section class="card avoid"><div class="info">' +
         (F ? [['name', 'Student’s Name'], ['age', 'Age']] : [['name', 'Student’s name · Họ tên'], ['age', 'Age · Tuổi'], ['cls', 'School class · Lớp'], ['phone', 'Parent’s phone · SĐT PH'], ['hist', 'English learning history · Đã học bao lâu, ở đâu'], ['date', 'Date · Ngày'], ['by', 'Examiner · Giáo viên']]).map(function (f) {

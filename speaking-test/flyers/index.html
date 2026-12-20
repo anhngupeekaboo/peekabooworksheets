@@ -12,25 +12,24 @@
 </head>
 <body>
 <script>
-var P1 = {
-  id: 'p1', title: 'Personal information', vi: 'Làm quen · thông tin cá nhân', time: '1–2 phút', rowHead: 'Question',
+var P4q = {
+  id: 'pq', title: 'Personal questions', vi: 'Hỏi đáp về bản thân', time: '1–2 phút',
   script: [
-    'S|Hello! My name is … . What’s your name?',
-    'Q|How old are you?||Are you 8? 9?',
-    'Q|Where do you live?||Do you live in (district)?',
-    'Q|When is your birthday?||Is it in May?',
-    'Q|What do you like doing in your free time?||Do you like playing football?',
-    'Q|What is your favourite food / subject?||Do you like pizza / English?'
-  ],
-  rows: ['Answers open questions with details or reasons', 'Uses correct tenses for past / future']
+    'S|Now let’s talk about you.',
+    'Q|Tell me about your school.||How many students are there in your class? Who is your teacher?',
+    'Q|Tell me about your family.||Have you got any brothers or sisters?',
+    'Q|What did you do last holiday?||Where did you go? Who did you go with?',
+    'Q|What are you going to do next weekend?||Are you going to visit your grandparents?',
+    'Q|Why? (khuyến khích HS giải thích)||Because …'
+  ]
 };
 var P2rows = ['Responds to the teacher’s statements with the right difference (6)', 'Responds in full, accurate sentences'];
 var P4rows = ['Tells the story for pictures 2–5 with a clear sequence', 'Uses past tense and linking words (then, after that, finally)'];
 var P5 = {
-  id: 'p5', title: 'Time & verbs', vi: 'Phần Peekaboo bổ sung · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
+  id: 'p5', title: 'Language use', vi: 'Ngữ pháp & chức năng · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
   script: [
     'Q|**Present simple:** What do you do after school?||Do you play games after school?',
-    'Q|**Past simple:** What did you do last weekend?||Did you go to the park?',
+    'Q|**Past continuous / Present perfect:** What were you doing at 8 o’clock last night? Have you ever been to the beach?||Were you watching TV?',
     'Q|**Future:** What are you going to do this summer?||Are you going to visit your grandma?',
     'Q|**Present continuous:** (chỉ tranh) What is the boy doing?||Is he running?',
     'Q|**Verb transformation:** go → ? eat → ? see → ? (khung hồng)',
@@ -67,7 +66,7 @@ function ieScript(t) {
       'D|Nếu HS không đặt được câu hỏi, gợi ý từ để hỏi: What…? / How many…? / Is it…?']);
 }
 function fdScript() {
-  return ['S|Here are two pictures. They are nearly the same, but some things are different.',
+  return ['H|Personal information', 'S|Hello! My name is … . What’s your name?', 'Q|How old are you?||Are you 9? 10?', 'H|Picture differences', 'S|Here are two pictures. They are nearly the same, but some things are different.',
     'S|For example, in my picture … . In your picture … .',
     'S|Now you tell me about the differences.',
     'Q|What’s different here?||Look at the … . What colour is it in your picture?',
@@ -84,30 +83,30 @@ function stScript() {
 }
 var tp = function (t, f) { return I + 't' + t + '-' + f + '.jpg'; };
 SPK.run({
-  id: 'flyers', name: 'A2 Flyers', tests: 3, mascot: 'stars', form: 'mf',
+  id: 'flyers', name: 'A2 Flyers', tests: 3, mascot: 'stars', form: 'flyers',
   sub: 'Kiểm tra đầu vào 1–1 · khoảng 9–10 phút · chọn Đề 1, 2 hoặc 3 ở thanh trên cùng',
   intro: ['H|Trước khi bắt đầu', 'D|Chọn đề ở thanh trên cùng. Bấm vào tranh để phóng to cho học sinh. Tranh có 🔒 là bản của giáo viên. Chấm ngay Good / OK / Not yet ở mỗi dòng, kết quả tự lưu trên máy này.'],
   parts: [
-    P1,
     {
-      id: 'p2', title: 'Compare two pictures', vi: 'Find the differences · tả & so sánh hai tranh', time: '2 phút', rowHead: 'Skill',
+      id: 'p1', title: 'Personal information & picture differences', vi: 'Chào hỏi · tìm điểm khác nhau giữa hai tranh', time: '2–3 phút', rowHead: 'Skill',
       script: fdScript(),
       pics: { 1: [[tp(1, 'fd-candidate'), 'Candidate’s copy']], 2: [[tp(2, 'fd-candidate'), 'Candidate’s copy']], 3: [[tp(3, 'fd-candidate'), 'Candidate’s copy']] },
       teacherPics: { 1: [[tp(1, 'fd-examiner'), 'Examiner’s copy']], 2: [[tp(2, 'fd-examiner'), 'Examiner’s copy']], 3: [[tp(3, 'fd-examiner'), 'Examiner’s copy']] },
       rows: P2rows
     },
     {
-      id: 'p3', title: 'Information exchange', vi: 'Hỏi – đáp trao đổi thông tin', time: '2–3 phút', rowHead: 'Skill',
+      id: 'p2', title: 'Information exchange', vi: 'Hỏi – đáp trao đổi thông tin', time: '2–3 phút', rowHead: 'Skill',
       script: { 1: ieScript(1), 2: ieScript(2), 3: ieScript(3) },
       pics: { 1: [[tp(1, 'ie-candidate'), 'Candidate’s copy']], 2: [[tp(2, 'ie-candidate'), 'Candidate’s copy']], 3: [[tp(3, 'ie-candidate'), 'Candidate’s copy']] },
       rows: ['Answers with the correct information', 'Asks questions correctly (What / Where / How many / Is it…?)']
     },
     {
-      id: 'p4', title: 'Picture story', vi: 'Kể chuyện theo tranh', time: '2–3 phút', rowHead: 'Skill',
+      id: 'p3', title: 'Picture story', vi: 'Kể chuyện theo tranh', time: '2–3 phút', rowHead: 'Skill',
       script: stScript(),
       pics: { 1: [[tp(1, 'story'), 'Picture story']], 2: [[tp(2, 'story'), 'Picture story']], 3: [[tp(3, 'story'), 'Picture story']] },
       rows: P4rows
     },
+    P4q,
     P5
   ]
 });
