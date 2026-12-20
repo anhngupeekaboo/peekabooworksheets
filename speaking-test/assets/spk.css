@@ -396,3 +396,29 @@ textarea{width:100%;min-height:110px;border:2px solid var(--y2);border-radius:14
  html.book-script .qt td.bk{color:#9b2550}
 }
 .qt.q2 td.bk{width:38%}
+/* question sheet: plain black, one accent, only questions bold */
+@media print{
+ html.book-script body{color:#111}
+ html.book-script .ph{background:none!important;border:0!important;border-bottom:1.5px solid #111!important;border-radius:0!important;padding:0 0 .6mm!important;margin-top:1.5mm}
+ html.book-script .ph .no{background:#111!important;color:#fff!important;box-shadow:none!important}
+ html.book-script .ph h2{color:#111!important}
+ html.book-script h1{color:#111!important}
+ html.book-script .script .s,html.book-script .script .d,html.book-script .script p,html.book-script .script .h{color:#222!important;font-weight:400!important;font-style:normal!important}
+ html.book-script .script .s b,html.book-script .script .d b{font-weight:600}
+ html.book-script .script .s::before{content:none}
+ html.book-script .script .d{font-style:italic!important;color:#555!important}
+ html.book-script .script .a{background:none!important;color:#222!important;padding:0!important;font-weight:400}
+ html.book-script .script .a b{color:#111!important}
+ html.book-script .qt{background:none}
+ html.book-script .qt th{background:none!important;color:#111!important;border-bottom:1.2px solid #111;font-weight:700!important;padding-left:1mm}
+ html.book-script .qt td{border-bottom:.6px solid #bbb!important;padding-left:1mm}
+ html.book-script .qt td.tp{font-weight:400!important;color:#111!important}
+ html.book-script .qt td.tp i{color:#666!important;font-weight:400!important}
+ html.book-script .qt td.qq{font-weight:700!important;color:#000!important}
+ html.book-script .qt td.qq b,html.book-script .qt td.bk b{font-weight:inherit}
+ html.book-script .qt td.bk{color:#555!important;font-weight:400!important}
+ html.book-script .mini th{background:none!important;color:#111!important;border-bottom:1px solid #111}
+ html.book-script .mini td{color:#111!important}
+ html.book-script .wrap{column-rule:1px solid #ddd}
+ html.book-script .pic.t span{background:#111!important}
+}
