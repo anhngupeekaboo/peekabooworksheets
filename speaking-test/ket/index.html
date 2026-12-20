@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 Key (KET) · Speaking Test đầu vào · PEEKABOO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../cambridge/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/spk.css?v=1">
+<script src="../assets/spk.js?v=1"></script>
+</head>
+<body>
+<script>
+SPK.run({
+  id: 'ket', name: 'A2 Key (KET)', mascot: 'glasses',
+  sub: 'Kiểm tra đầu vào 1–1 · khoảng 8–10 phút · theo A2 Key for Schools Speaking (GV đóng vai bạn thi cùng)',
+  overall: ['Pronunciation', 'Vocabulary', 'Grammar', 'Fluency', 'Interaction'],
+  levels: ['Flyers', 'KET (lớp nền)', 'KET', 'Lên PET'],
+  intro: ['H|Trước khi bắt đầu', 'D|Thi 1–1: GV vừa hỏi vừa đóng vai bạn cùng thi ở Part 3. Cho HS thêm thời gian suy nghĩ khi cần. Chấm ✔ ~ ✘ ngay trong lúc hỏi.'],
+  parts: [
+    {
+      id: 'p1', title: 'Personal information', vi: 'Part 1 · Phase 1 · chào hỏi, thông tin cá nhân', time: '1 phút', rowHead: 'Question',
+      script: [
+        'S|Good morning / afternoon. I’m … .',
+        'Q|What’s your name?',
+        'Q|How old are you?',
+        'Q|Where do you live?||Do you live in (district / town)?',
+        'S|Thank you.'
+      ],
+      rows: ['What’s your name?', 'How old are you?', 'Where do you live?']
+    },
+    {
+      id: 'p2', title: 'Everyday questions', vi: 'Part 1 · Phase 2 · trường học, nhà, câu trả lời dài', time: '2–3 phút', rowHead: 'Question',
+      script: [
+        'S|Now, let’s talk about **school**.',
+        'Q|What subject do you like best?||Do you like maths?',
+        'Q|What time do you finish school?||Do you finish school at 4 o’clock?',
+        'Q|What do you eat after school?||Do you eat snacks after school?',
+        'Q|**Extended:** Please tell me something about the homework you have to do.||Do you get a lot of homework? Did you do any homework yesterday? Do you like homework? Why / why not?',
+        'S|Now, let’s talk about **home**.',
+        'Q|Who do you live with?||Do you live with your family?',
+        'Q|What’s your favourite room in your house?||Do you like your bedroom?',
+        'Q|**Extended:** Now, please tell me what you like doing at home.||Do you like cooking? Do you play computer games? Did you stay at home last weekend?'
+      ],
+      rows: ['School: subject / time / after school', 'Extended: homework (3+ sentences)', 'Home: who / favourite room', 'Extended: things I like doing at home (3+ sentences)', 'Uses correct tenses (present / past)']
+    },
+    {
+      id: 'p3', title: 'Discussion: hobbies', vi: 'Part 2 · Phase 1 · thảo luận theo tranh', time: '3–4 phút', rowHead: 'Skill',
+      script: [
+        'S|Now, in this part of the test we are going to talk together.',
+        'S|Here are some pictures that show **different hobbies**. Do you like these different hobbies? Say why or why not.',
+        'D|Mở tranh. Cho HS nói ít nhất 1 phút. GV đóng vai bạn: “I like playing football because it’s fun. What about you?”',
+        'Q|Do you think playing computer games is boring?||Why? / Why not?',
+        'Q|Do you think playing an instrument is difficult?||What do you think?',
+        'Q|Do you think playing football is fun?',
+        'Q|Do you think reading is interesting?',
+        'Q|Do you think painting / drawing is easy?',
+        'Q|So, which of these hobbies do you like best?'
+      ],
+      pics: [['../img/ket/hobbies.jpg', 'Do you like these different hobbies?']],
+      rows: ['Says likes / dislikes about each picture', 'Gives reasons (because…)', 'Interacts: asks “What about you?”, agrees / disagrees', 'Answers the follow-up questions', 'Chooses a favourite & explains']
+    },
+    {
+      id: 'p4', title: 'Personal opinions', vi: 'Part 2 · Phase 2 · câu hỏi mở rộng', time: '1–2 phút', rowHead: 'Question',
+      script: [
+        'Q|Do you prefer to spend your free time alone or with other people? (Why?)',
+        'Q|Which is more fun, playing sports or watching sports? (Why?)',
+        'S|Thank you. That is the end of the test.'
+      ],
+      rows: ['Alone or with other people? + reason', 'Playing or watching sports? + reason']
+    }
+  ]
+});
+</script>
+</body>
+</html>

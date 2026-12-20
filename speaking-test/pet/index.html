@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 Preliminary (PET) · Speaking Test đầu vào · PEEKABOO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../cambridge/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/spk.css?v=1">
+<script src="../assets/spk.js?v=1"></script>
+</head>
+<body>
+<script>
+var I = '../img/pet/';
+SPK.run({
+  id: 'pet', name: 'B1 Preliminary (PET)', mascot: 'idea',
+  sub: 'Kiểm tra đầu vào 1–1 · khoảng 10–12 phút · theo B1 Preliminary for Schools Speaking Sample Test 1',
+  overall: ['Pronunciation', 'Vocabulary', 'Grammar', 'Fluency (discourse)', 'Interaction'],
+  levels: ['KET', 'PET (lớp nền)', 'PET', 'Lên FCE'],
+  intro: ['H|Trước khi bắt đầu', 'D|Thi 1–1: ở Part 3 GV đóng vai bạn cùng thi, gợi ý ngắn để HS nói nhiều. Chấm ✔ ~ ✘ ngay trong lúc hỏi.'],
+  parts: [
+    {
+      id: 'p1', title: 'General questions', vi: 'Part 1 · thông tin cá nhân & câu hỏi chung', time: '2–3 phút', rowHead: 'Question',
+      script: [
+        'Q|What’s your name? How old are you?',
+        'Q|Where do you live?||Do you live in (town / city)?',
+        'Q|Who do you live with?||Do you live with your family?',
+        'H|Phase 2 · chọn 2–3 câu',
+        'Q|Tell us about your journey to school in the morning.||How do you travel to school?',
+        'Q|How often do you watch sport on TV? (Why?)||Do you watch sport on TV every day?',
+        'Q|What are you going to do this evening?||Are you going to do homework this evening?',
+        'Q|What is your favourite free-time activity? (Why?)||Do you like playing video games?',
+        'Q|Which people do you most enjoy visiting? (Why?)||Do you enjoy visiting your friends?',
+        'Q|What do you like taking photographs of?||Do you like taking photographs?',
+        'Q|Tell us about your school.||Do you like your school?'
+      ],
+      rows: ['Name, age, where you live, who you live with', 'Answers Phase 2 questions with details', 'Gives reasons (Why?) without being asked']
+    },
+    {
+      id: 'p2', title: 'Describe a photo', vi: 'Part 2 · tả ảnh khoảng 1 phút', time: '2 phút', rowHead: 'Skill',
+      script: [
+        'S|Now I’d like you to talk on your own about something. I’m going to give you a photograph and I’d like you to talk about it.',
+        'S|Here is your photograph. It shows **a family spending time together**. Please tell us what you can see in the photograph.',
+        'D|Để HS nói khoảng 1 phút. Có thể dùng thêm ảnh 1B “people studying together in class”.',
+        'Q|Gợi ý nếu HS dừng:||Talk about the people. · Talk about the place. · Talk about other things in the photograph.'
+      ],
+      pics: [[I + '1a.jpg', '1A · Spending time with family'], [I + '1b.jpg', '1B · Studying together in class']],
+      rows: ['Describes people (who, clothes, what they are doing)', 'Describes the place & other things', 'Uses present continuous & “there is / are”', 'Paraphrases when missing a word (“a thing you use to…”)', 'Keeps talking for about 1 minute']
+    },
+    {
+      id: 'p3', title: 'Collaborative task', vi: 'Part 3 · thảo luận chọn phương án', time: '2–3 phút', rowHead: 'Skill',
+      script: [
+        'S|Now, in this part of the test you’re going to talk about something together. I’m going to describe a situation to you.',
+        'S|A teacher wants to organise **a fun activity** to do with her class on **the last day of school** before the summer holidays. Here are some things the class could do.',
+        'S|Talk together about the different things the class could do, and say which would be the most fun. All right? Now, talk together.',
+        'D|GV đóng vai bạn: “What about a picnic? I think it’s a good idea because…”. Hỏi lại “Do you agree?” “What do you think?”'
+      ],
+      pics: [[I + 'part3.jpg', 'Fun activity for the last day of school']],
+      rows: ['Makes suggestions (What about…? / Why don’t they…?)', 'Gives opinions with reasons', 'Agrees / disagrees politely', 'Responds to partner & asks for opinions', 'Reaches a decision (the most fun)']
+    },
+    {
+      id: 'p4', title: 'Discussion', vi: 'Part 4 · câu hỏi mở rộng theo chủ đề Part 3', time: '2–3 phút', rowHead: 'Question',
+      script: [
+        'Q|Do you sometimes do fun things on the last day of school before a holiday? (What do you do?)',
+        'Q|Do you prefer to have days out with your classmates or with your family? (Why?)',
+        'Q|What do you enjoy doing during the school holidays? (Why?)',
+        'Q|Where would you really like to go on holiday in the future? (Why?)',
+        'Q|Which do you think is more interesting: a holiday in a city or a holiday by the sea? (Why?)||How / what about you? · Do you agree? · What do you think?',
+        'S|Thank you. That is the end of the test.'
+      ],
+      rows: ['Gives opinions & preferences', 'Supports answers with reasons / examples', 'Extends answers (2–3 sentences)', 'Uses a range of tenses (past, future, would like)']
+    }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre A1 Starters · Speaking Test đầu vào · PEEKABOO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../cambridge/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/spk.css?v=1">
+<script src="../assets/spk.js?v=1"></script>
+</head>
+<body>
+<script>
+var I = '../img/starters/';
+SPK.run({
+  id: 'starters', name: 'Pre A1 Starters', mascot: 'cute',
+  sub: 'Kiểm tra đầu vào 1–1 · khoảng 8–10 phút · tranh từ Pre A1 Starters Wordlist Picture Book',
+  levels: ['Pre-Starters', 'Starters (lớp nền)', 'Starters', 'Lên Movers'],
+  intro: [
+    'H|Trước khi bắt đầu',
+    'D|Ngồi cạnh học sinh, mở tranh trên máy tính / TV. Chấm ngay khi học sinh trả lời: bấm ✔ ~ ✘ ở mỗi dòng, ghi chú nếu cần. Kết quả tự lưu trên máy này.',
+    'D|Nếu học sinh im lặng: gợi ý bằng câu hỏi Yes/No hoặc chỉ tay vào tranh, rồi chấm "~".'
+  ],
+  parts: [
+    {
+      id: 'p1', title: 'Personal information', vi: 'Làm quen · hỏi thông tin cá nhân', time: '1–2 phút', rowHead: 'Question',
+      script: [
+        'S|Hello! My name is … . Come and sit down, please.',
+        'Q|What is your name?||Are you …?',
+        'Q|How old are you?||Are you 6? 7?',
+        'Q|Where do you live?||Do you live in (district)?',
+        'Q|What class are you in?||Are you in class 1? 2?'
+      ],
+      pics: [[I + 'body.jpg', 'My body']],
+      rows: ['What is your name?', 'How old are you?', 'Where do you live?', 'What class are you in?']
+    },
+    {
+      id: 'p2', title: 'Basic vocabulary', vi: 'Từ vựng cơ bản · GV chỉ vào tranh, HS gọi tên', time: '3–4 phút', rowHead: 'Topic',
+      script: [
+        'D|Chọn 3–4 tranh. Chỉ vào đồ vật / con vật và hỏi. Mỗi chủ đề hỏi 2–3 từ.',
+        'H|Câu hỏi mẫu',
+        'Q|What’s this? What are these?||Is this a cat or a dog?',
+        'Q|What colour is the …?||Is it red?',
+        'Q|How many … can you see?||Are there 3 …?',
+        'Q|Point to the circle / square / triangle.',
+        'H|Let’s talk! (theo từng tranh)',
+        'Q|**Zoo:** Where’s the yellow snake? Which goat has yellow eyes?||Have you got a favourite animal?',
+        'Q|**Clothes shop:** How many hats do you see?||What’s your favourite colour?',
+        'Q|**Birthday:** Whose birthday is it? How old is he?||What do you do on your birthday?',
+        'Q|**Food:** What do these people like eating?||What’s your favourite food?',
+        'Q|**Home:** Where are the children watching TV?||Do you live in a house or a flat?',
+        'Q|**School:** Look at the woman in the blue skirt. Is she writing?||Do you like to spell?',
+        'Q|**Beach:** What colour is the boy’s camera?||Which game do you like?',
+        'Q|**Street:** What’s in front of the fruit shop?||Point to the car in front of the bus.'
+      ],
+      pics: [[I + 'zoo.jpg', 'At the zoo'], [I + 'clothes.jpg', 'At the clothes shop'], [I + 'birthday.jpg', 'My friend’s birthday'], [I + 'food.jpg', 'My favourite food'], [I + 'home.jpg', 'At home'], [I + 'school.jpg', 'At school'], [I + 'beach.jpg', 'At the beach'], [I + 'street.jpg', 'My street'], [I + 'body.jpg', 'My body']],
+      rows: ['Colours', 'Shapes', 'Animals', 'Food', 'Clothes', 'Vehicles', 'Sports', 'Family', 'Body parts', 'Parts of house', 'School things', 'Furniture', 'Toys']
+    },
+    {
+      id: 'p3', title: 'Language use', vi: 'Dùng câu · hỏi trên tranh', time: '2 phút', rowHead: 'Structure',
+      script: [
+        'Q|**WH questions:** What is the boy doing? Where is the cat? How many apples?',
+        'Q|**Yes/No:** Do you like bananas? Can you swim? Is the dog big?',
+        'Q|**Prepositions:** Where is Monkey? (tranh Monkey)||Is he in the box? On the box?',
+        'A|Đáp án tranh Monkey: <b>2</b> next to · <b>3</b> behind · <b>4</b> in front of · <b>5</b> on · <b>6</b> in · <b>7</b> under',
+        'Q|**Present continuous:** What is the girl doing?||Is she eating?',
+        'Q|**There is / There are:** Tell me about this picture.||There are …',
+        'Q|**Possessive:** Whose bag is this? Is this your pen?||It’s the boy’s bag.'
+      ],
+      pics: [[I + 'monkey.jpg', 'Where is Monkey?'], [I + 'home.jpg', 'At home'], [I + 'beach.jpg', 'At the beach']],
+      rows: ['WH questions (What / Where / How many)', 'Yes/No questions (Do / Can / Is)', 'Prepositions (on / under / next to / in front of / behind / between)', 'Present continuous (-ing)', 'There is / There are', 'Possessive (my / his / her / ’s)']
+    },
+    {
+      id: 'p4', title: 'Letters, numbers & spelling', vi: 'Chữ cái · số · đánh vần · đọc', time: '2 phút', rowHead: 'Task',
+      script: [
+        'Q|Can you spell your name?||Is it S-A-M?',
+        'S|Listen and write. (GV đánh vần từ ở khung hồng, HS viết ra giấy)',
+        'S|What letter is this? (GV chỉ vào chữ cái)',
+        'S|Can you read this word? Can you read this sentence?'
+      ],
+      widget: 'letters',
+      rows: ['Spell your name', 'Teacher spells → student writes', 'Teacher points → student reads letters', 'Teacher points → student reads words / sentences']
+    }
+  ]
+});
+</script>
+</body>
+</html>
