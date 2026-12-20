@@ -54,5 +54,6 @@ const panes=R.map((ids,r)=>{
 const tb=R.map((_,r)=>h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(r===0),onclick:()=>{panes.forEach((p,i)=>p.hidden=i!==r);tb.forEach((t,i)=>t.setAttribute('aria-selected',String(i===r)))}},'Vòng '+(r+1)+' · từ '+(r*10+1)+'–'+(r*10+10)));
 tabs.append(...tb);
 </script>
+<script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>

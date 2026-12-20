@@ -1,0 +1,765 @@
+# Nghĩa thường dùng cho học sinh (Cambridge Starters–PET). Dòng: word|nghĩa
+a|một
+about|về; khoảng
+above|ở trên
+across|băng qua, ngang qua
+actor|diễn viên (nam)
+actress|diễn viên (nữ)
+address|địa chỉ
+afraid|sợ
+after|sau, sau khi
+afternoon|buổi chiều
+again|lại, lần nữa
+age|tuổi
+ago|cách đây
+agree|đồng ý
+air|không khí
+airport|sân bay
+all|tất cả
+along|dọc theo
+already|đã, rồi
+also|cũng
+always|luôn luôn
+amazing|tuyệt vời
+ambulance|xe cứu thương
+an|một
+and|và
+angry|tức giận
+animal|động vật, con vật
+another|khác, một cái nữa
+answer|câu trả lời; trả lời
+ant|con kiến
+any|bất kỳ; nào
+anything|bất cứ thứ gì
+apple|quả táo
+arm|cánh tay
+armchair|ghế bành
+around|xung quanh
+arrive|đến nơi
+art|mỹ thuật, nghệ thuật
+ask|hỏi; yêu cầu
+asleep|đang ngủ
+at|ở, tại; lúc
+aunt|cô, dì, bác gái
+autumn|mùa thu
+away|đi xa, xa
+baby|em bé
+back|lưng; phía sau; trở lại
+bad|xấu, tệ
+bag|cái túi, cặp
+ball|quả bóng
+balloon|bóng bay
+banana|quả chuối
+band|ban nhạc
+bank|ngân hàng; bờ sông
+bath|bồn tắm; tắm
+bathroom|phòng tắm
+be|thì, là, ở
+beach|bãi biển
+bean|hạt đậu
+bear|con gấu
+beard|râu (cằm)
+beautiful|đẹp
+because|bởi vì
+bed|cái giường
+bedroom|phòng ngủ
+bee|con ong
+before|trước, trước khi
+begin|bắt đầu
+behind|phía sau
+believe|tin, tin tưởng
+below|bên dưới
+belt|thắt lưng
+best|tốt nhất
+better|tốt hơn
+between|ở giữa
+bicycle|xe đạp
+big|to, lớn
+bike|xe đạp
+bird|con chim
+birthday|sinh nhật
+biscuit|bánh quy
+bit|một chút
+black|màu đen
+blanket|cái chăn
+blond|vàng hoe (tóc)
+blonde|vàng hoe (tóc)
+blue|màu xanh dương
+board|cái bảng
+boat|con thuyền
+body|cơ thể
+book|quyển sách; đặt (vé, phòng)
+bookshop|hiệu sách
+boot|giày ủng
+bored|chán
+boring|nhàm chán
+born|được sinh ra
+borrow|mượn
+both|cả hai
+bottle|cái chai
+bottom|đáy, phía dưới
+bowl|cái bát
+box|cái hộp
+boy|cậu bé, con trai
+bread|bánh mì
+break|làm vỡ; giờ nghỉ
+breakfast|bữa sáng
+bridge|cây cầu
+bright|sáng; thông minh
+bring|mang đến
+brother|anh trai, em trai
+brown|màu nâu
+brush|bàn chải; chải
+build|xây dựng
+building|tòa nhà
+bus|xe buýt
+busy|bận rộn
+but|nhưng
+butter|bơ
+butterfly|con bướm
+buy|mua
+by|bởi, bằng; cạnh
+cake|bánh ngọt
+call|gọi; gọi điện
+camel|con lạc đà
+camera|máy ảnh
+camp|cắm trại; trại
+can|có thể; cái lon
+candy|kẹo
+cap|mũ lưỡi trai
+car|xe ô tô
+card|tấm thiệp, thẻ
+care|chăm sóc; quan tâm
+careful|cẩn thận
+carefully|một cách cẩn thận
+carrot|củ cà rốt
+carry|mang, xách
+cat|con mèo
+catch|bắt, chụp
+cave|hang động
+centre|trung tâm
+center|trung tâm
+chair|cái ghế
+change|thay đổi
+cheap|rẻ
+cheese|phô mai
+chicken|con gà; thịt gà
+child|đứa trẻ
+chips|khoai tây chiên
+chocolate|sô-cô-la
+choose|chọn
+cinema|rạp chiếu phim
+circle|hình tròn; khoanh tròn
+city|thành phố
+class|lớp học
+classroom|phòng học
+clean|sạch; lau dọn
+clever|thông minh
+climb|leo, trèo
+clock|đồng hồ (treo tường)
+close|đóng; gần
+clothes|quần áo
+cloud|đám mây
+cloudy|nhiều mây
+clown|chú hề
+coat|áo khoác
+coffee|cà phê
+cold|lạnh; bệnh cảm lạnh
+colour|màu sắc; tô màu
+color|màu sắc; tô màu
+come|đến
+comic|truyện tranh
+computer|máy tính
+cook|nấu ăn; đầu bếp
+cookie|bánh quy
+cool|mát; tuyệt
+correct|đúng; sửa
+cough|ho
+could|có thể (quá khứ của can)
+country|đất nước; nông thôn
+cousin|anh chị em họ
+cow|con bò
+crocodile|con cá sấu
+cross|gạch chéo; băng qua
+cry|khóc
+cup|cái cốc, tách
+cupboard|tủ chén, tủ đựng đồ
+curly|xoăn
+cut|cắt
+dad|bố
+dance|nhảy, múa
+dangerous|nguy hiểm
+dark|tối
+daughter|con gái
+day|ngày
+dear|thân mến
+decide|quyết định
+delicious|ngon
+dentist|nha sĩ
+desk|bàn học
+different|khác nhau
+difficult|khó
+dinner|bữa tối
+dirty|bẩn
+do|làm
+doctor|bác sĩ
+dog|con chó
+doll|búp bê
+dolphin|cá heo
+door|cửa ra vào
+down|xuống
+draw|vẽ
+drawing|bức vẽ
+dream|giấc mơ; mơ
+dress|váy liền
+drink|uống; đồ uống
+drive|lái xe
+driver|tài xế
+dry|khô
+duck|con vịt
+during|trong suốt
+each|mỗi
+ear|tai
+early|sớm
+earth|trái đất
+easy|dễ
+eat|ăn
+egg|quả trứng
+elephant|con voi
+email|thư điện tử
+empty|trống rỗng
+end|kết thúc; phần cuối
+engineer|kỹ sư
+enjoy|thích, tận hưởng
+enough|đủ
+evening|buổi tối
+every|mỗi, mọi
+everyone|mọi người
+everything|mọi thứ
+exam|kỳ thi
+example|ví dụ
+excited|hào hứng
+exciting|thú vị, hấp dẫn
+expensive|đắt
+explain|giải thích
+eye|mắt
+face|khuôn mặt
+fall|ngã, rơi; mùa thu (Mỹ)
+family|gia đình
+famous|nổi tiếng
+far|xa
+farm|nông trại
+farmer|nông dân
+fast|nhanh
+fat|béo
+father|bố
+favourite|yêu thích nhất
+favorite|yêu thích nhất
+feel|cảm thấy
+festival|lễ hội
+few|một vài
+field|cánh đồng
+film|bộ phim
+find|tìm thấy
+fine|khỏe; ổn; tiền phạt
+finish|hoàn thành, kết thúc
+fire|lửa; đám cháy
+first|thứ nhất, đầu tiên
+fish|con cá; câu cá
+fix|sửa chữa
+flag|lá cờ
+floor|sàn nhà; tầng
+flower|bông hoa
+fly|bay; con ruồi
+fog|sương mù
+follow|đi theo
+food|thức ăn
+foot|bàn chân
+football|bóng đá
+for|cho, dành cho
+forest|khu rừng
+forget|quên
+fork|cái nĩa
+free|miễn phí; rảnh
+fridge|tủ lạnh
+friend|bạn bè
+friendly|thân thiện
+frog|con ếch
+from|từ
+front|phía trước
+fruit|trái cây
+full|đầy; no
+fun|vui
+funny|buồn cười, hài hước
+game|trò chơi
+garden|khu vườn
+get|lấy, nhận được; trở nên
+giraffe|hươu cao cổ
+girl|cô bé, con gái
+give|đưa, cho
+glass|cái cốc thủy tinh; kính
+glasses|kính mắt
+go|đi
+goat|con dê
+good|tốt, giỏi
+grandfather|ông
+grandmother|bà
+grape|quả nho
+grass|cỏ
+great|tuyệt vời
+green|màu xanh lá
+grey|màu xám
+gray|màu xám
+ground|mặt đất
+group|nhóm
+grow|lớn lên; trồng
+guitar|đàn ghi-ta
+hair|tóc
+half|một nửa
+hand|bàn tay
+happen|xảy ra
+happy|vui vẻ, hạnh phúc
+hard|cứng; chăm chỉ; khó
+hat|cái mũ
+have|có
+he|anh ấy, cậu ấy
+head|cái đầu
+headache|đau đầu
+healthy|khỏe mạnh
+hear|nghe thấy
+heavy|nặng
+help|giúp đỡ
+her|cô ấy; của cô ấy
+here|ở đây
+hide|trốn; giấu
+high|cao
+hill|ngọn đồi
+him|anh ấy, cậu ấy
+hippo|con hà mã
+his|của anh ấy
+hobby|sở thích
+hockey|khúc côn cầu
+hold|cầm, giữ
+holiday|kỳ nghỉ
+home|nhà
+homework|bài tập về nhà
+hop|nhảy lò cò
+horse|con ngựa
+hospital|bệnh viện
+hot|nóng
+hotel|khách sạn
+hour|giờ, tiếng
+house|ngôi nhà
+how|như thế nào
+hungry|đói
+hurt|làm đau; bị đau
+husband|chồng
+ice|băng, đá
+idea|ý tưởng
+ill|ốm
+important|quan trọng
+in|trong, ở trong
+inside|bên trong
+interesting|thú vị
+invite|mời
+island|hòn đảo
+it|nó
+jacket|áo khoác
+jeans|quần bò
+job|công việc
+join|tham gia
+juice|nước ép
+jump|nhảy
+jungle|rừng nhiệt đới
+just|chỉ; vừa mới
+keep|giữ
+key|chìa khóa
+kick|đá
+kind|tốt bụng; loại
+king|vua
+kitchen|nhà bếp
+kite|cái diều
+kitten|mèo con
+knee|đầu gối
+knife|con dao
+know|biết
+lake|cái hồ
+lamp|cái đèn
+language|ngôn ngữ
+large|lớn
+last|cuối cùng; trước (last week = tuần trước)
+late|muộn, trễ
+later|sau đó
+laugh|cười
+lazy|lười
+learn|học
+leave|rời đi; để lại
+left|bên trái
+leg|chân
+lemon|quả chanh
+lesson|bài học
+letter|lá thư; chữ cái
+library|thư viện
+lie|nằm; nói dối
+life|cuộc sống
+light|ánh sáng; nhẹ
+like|thích; giống như
+lion|sư tử
+listen|nghe
+little|nhỏ; một chút
+live|sống
+lizard|con thằn lằn
+long|dài
+look|nhìn
+lose|mất; thua
+lot|nhiều (a lot of)
+loud|to, ồn
+love|yêu
+lovely|đáng yêu, đẹp
+lunch|bữa trưa
+make|làm, tạo ra
+man|người đàn ông
+many|nhiều
+map|bản đồ
+market|chợ
+match|trận đấu; nối, ghép
+maybe|có lẽ
+me|tôi (tân ngữ)
+meal|bữa ăn
+mean|có nghĩa là
+meat|thịt
+medicine|thuốc
+meet|gặp
+milk|sữa
+minute|phút
+mirror|cái gương
+miss|nhớ; lỡ
+mistake|lỗi sai
+money|tiền
+monkey|con khỉ
+month|tháng
+moon|mặt trăng
+more|nhiều hơn
+morning|buổi sáng
+most|nhiều nhất
+mother|mẹ
+motorbike|xe máy
+mountain|ngọn núi
+mouse|con chuột
+mouth|cái miệng
+move|di chuyển
+movie|bộ phim
+much|nhiều
+mum|mẹ
+museum|bảo tàng
+music|âm nhạc
+must|phải
+my|của tôi
+name|tên
+near|gần
+neck|cổ
+need|cần
+never|không bao giờ
+new|mới
+news|tin tức
+next|tiếp theo; bên cạnh
+nice|đẹp, tốt, dễ chịu
+night|ban đêm
+no|không
+noise|tiếng ồn
+nose|cái mũi
+not|không
+nothing|không có gì
+now|bây giờ
+number|con số
+nurse|y tá
+of|của
+off|tắt; rời khỏi
+often|thường xuyên
+old|cũ; già
+on|trên; bật
+only|chỉ
+open|mở
+or|hoặc
+orange|quả cam; màu cam
+other|khác
+our|của chúng tôi
+out|ra ngoài
+outside|bên ngoài
+over|qua; trên; kết thúc
+own|riêng, của chính mình
+page|trang
+paint|sơn; vẽ (màu nước)
+painting|bức tranh
+pair|đôi, cặp
+paper|giấy
+parent|bố hoặc mẹ
+park|công viên; đỗ xe
+party|bữa tiệc
+pass|đi qua; đưa; thi đỗ
+pen|bút mực
+pencil|bút chì
+people|mọi người
+person|người
+pet|thú cưng
+phone|điện thoại
+photo|bức ảnh
+piano|đàn piano
+picnic|dã ngoại
+picture|bức tranh, bức ảnh
+piece|mẩu, miếng
+pink|màu hồng
+pirate|cướp biển
+place|nơi, địa điểm
+plane|máy bay
+plant|cây; trồng cây
+plate|cái đĩa
+play|chơi; vở kịch
+playground|sân chơi
+please|làm ơn
+pocket|túi áo, túi quần
+point|chỉ vào; điểm
+police|cảnh sát
+poor|nghèo; tội nghiệp
+potato|củ khoai tây
+prefer|thích hơn
+present|món quà; hiện tại; có mặt
+pretty|xinh đẹp; khá
+prize|giải thưởng
+problem|vấn đề
+pupil|học sinh
+puppy|chó con
+purple|màu tím
+put|đặt, để
+question|câu hỏi
+quick|nhanh
+quickly|nhanh chóng
+quiet|yên tĩnh
+rabbit|con thỏ
+rain|mưa
+rainbow|cầu vồng
+read|đọc
+ready|sẵn sàng
+really|thật sự
+red|màu đỏ
+remember|nhớ
+rest|nghỉ ngơi
+restaurant|nhà hàng
+rice|cơm, gạo
+rich|giàu
+ride|cưỡi, đạp (xe)
+right|đúng; bên phải
+ring|chiếc nhẫn; reo, gọi điện
+river|dòng sông
+road|con đường
+robot|người máy
+rock|hòn đá
+room|căn phòng
+round|tròn
+rule|quy tắc
+ruler|thước kẻ
+run|chạy
+sad|buồn
+safe|an toàn
+salad|rau trộn, salad
+same|giống nhau
+sand|cát
+sandwich|bánh mì kẹp
+say|nói
+scarf|khăn quàng cổ
+school|trường học
+score|điểm số; ghi điểm
+sea|biển
+season|mùa
+seat|chỗ ngồi
+second|thứ hai; giây
+see|nhìn thấy
+sell|bán
+send|gửi
+sentence|câu
+shape|hình dạng
+share|chia sẻ
+she|cô ấy
+sheep|con cừu
+shell|vỏ sò
+ship|con tàu
+shirt|áo sơ mi
+shoe|chiếc giày
+shop|cửa hàng; mua sắm
+short|ngắn; thấp
+shout|hét lên
+show|cho xem; chương trình
+shower|vòi sen; tắm vòi sen
+sick|ốm
+sing|hát
+singer|ca sĩ
+sister|chị gái, em gái
+sit|ngồi
+size|kích cỡ
+skate|trượt băng, trượt patin
+skirt|chân váy
+sky|bầu trời
+sleep|ngủ
+slow|chậm
+small|nhỏ
+smile|mỉm cười
+snake|con rắn
+snow|tuyết
+so|vì vậy; rất
+soap|xà phòng
+sock|chiếc tất
+sofa|ghế sô-pha
+some|một vài, một ít
+something|cái gì đó
+sometimes|thỉnh thoảng
+son|con trai
+song|bài hát
+soon|sớm, chẳng bao lâu
+sorry|xin lỗi
+soup|súp, canh
+speak|nói
+spell|đánh vần
+spider|con nhện
+sport|thể thao
+spring|mùa xuân
+square|hình vuông; quảng trường
+stairs|cầu thang
+star|ngôi sao
+start|bắt đầu
+station|nhà ga
+stay|ở lại
+stop|dừng lại
+story|câu chuyện
+street|đường phố
+strong|khỏe, mạnh
+student|học sinh, sinh viên
+study|học
+subject|môn học
+summer|mùa hè
+sun|mặt trời
+sunny|có nắng
+supermarket|siêu thị
+sure|chắc chắn
+surprise|sự ngạc nhiên
+sweater|áo len
+sweet|ngọt; kẹo
+swim|bơi
+table|cái bàn
+tail|cái đuôi
+take|lấy; mang đi
+talk|nói chuyện
+tall|cao
+taxi|xe taxi
+tea|trà
+teach|dạy
+teacher|giáo viên
+team|đội
+teeth|răng (số nhiều)
+tell|kể, bảo
+tennis|quần vợt
+tent|cái lều
+test|bài kiểm tra; kiểm tra
+than|hơn
+thank|cảm ơn
+that|đó, kia; rằng
+the|(mạo từ) cái, con…
+their|của họ
+them|họ, chúng (tân ngữ)
+then|sau đó
+there|ở đó
+they|họ, chúng
+thin|gầy; mỏng
+thing|đồ vật, thứ
+think|nghĩ
+thirsty|khát
+this|này, đây
+throw|ném
+ticket|vé
+tidy|gọn gàng; dọn dẹp
+tiger|con hổ
+time|thời gian; lần
+tired|mệt
+to|đến; để
+today|hôm nay
+together|cùng nhau
+toilet|nhà vệ sinh
+tomato|quả cà chua
+tomorrow|ngày mai
+tonight|tối nay
+too|cũng; quá
+tooth|cái răng
+toothache|đau răng
+top|đỉnh, phía trên
+towel|khăn tắm
+town|thị trấn
+toy|đồ chơi
+train|tàu hỏa
+travel|du lịch, đi lại
+tree|cái cây
+trousers|quần dài
+true|đúng, thật
+try|cố gắng; thử
+turn|rẽ; lượt
+umbrella|cái ô
+uncle|chú, bác, cậu
+under|ở dưới
+understand|hiểu
+up|lên
+us|chúng tôi (tân ngữ)
+use|sử dụng
+usually|thường thường
+vegetable|rau củ
+very|rất
+village|ngôi làng
+visit|thăm
+wait|chờ đợi
+wake|thức dậy
+walk|đi bộ
+wall|bức tường
+want|muốn
+warm|ấm áp
+wash|rửa, giặt
+watch|xem; đồng hồ đeo tay
+water|nước
+wave|vẫy tay; con sóng
+way|con đường; cách
+we|chúng tôi, chúng ta
+wear|mặc, đội, đeo
+weather|thời tiết
+week|tuần
+weekend|cuối tuần
+well|tốt, giỏi; à
+wet|ướt
+whale|cá voi
+what|cái gì
+when|khi nào
+where|ở đâu
+which|cái nào
+white|màu trắng
+who|ai
+why|tại sao
+wife|vợ
+win|thắng
+wind|gió
+window|cửa sổ
+windy|nhiều gió
+winter|mùa đông
+with|với
+without|không có
+woman|người phụ nữ
+wonderful|tuyệt vời
+word|từ
+work|làm việc; công việc
+world|thế giới
+worried|lo lắng
+write|viết
+wrong|sai
+year|năm
+yellow|màu vàng
+yes|có, vâng
+yesterday|hôm qua
+young|trẻ
+you|bạn
+your|của bạn
+zoo|sở thú
+I|tôi

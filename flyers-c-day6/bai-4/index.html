@@ -34,5 +34,6 @@ const items=[...document.querySelectorAll('select.wsel')].map((s,i)=>{const fb=P
 const extra=PK.h('div',{class:'fb',hidden:true,html:'<span class="k">2 từ thừa:</span> <b>one</b> và <b>but</b>. Trong bài đã có sẵn “<i>one</i> of the most popular places” và “… <i>but</i> it isn’t the most expensive” – nhưng không có chỗ trống nào cần hai từ này.'});exl.append(extra);
 PK.flow(document.getElementById('fm'),items,{unit:'chỗ trống',onStage:s=>{extra.hidden=(s!=='final')}});
 </script>
+<script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>
