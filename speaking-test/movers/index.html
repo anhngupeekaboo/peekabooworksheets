@@ -14,57 +14,52 @@
 <script>
 var S0 = '../img/starters/';
 var PFV = {
-  id: 'pfv', title: 'Foundation vocabulary (Starters review)', vi: 'Ôn nền chủ đề Starters · chỉ tranh hỏi nhanh', time: '1–2 phút',
-  script: [
-    'D|Mở tranh Starters (Zoo, At home, At the beach). Mỗi nhóm hỏi 1–2 câu, HS trả lời nhanh.',
-    'Q|**People & Body:** Who is she? What does he look like?||Is she the mother? Has he got short hair?',
-    'Q|**Animals & Nature:** What animal is this? Where does it live?||Is it a lion? Does it live in the water?',
-    'Q|**Food & Drinks:** What do you usually eat for breakfast?||Do you eat bread? Do you drink milk?',
-    'Q|**Home & Daily Life:** What’s in your bedroom?||Is there a bed? A lamp?',
-    'Q|**School & Toys:** What do you have in your school bag?||Have you got a ruler? A pencil?',
-    'Q|**Colors, Shapes & Activities:** What sport do you like? What shape is it?||Do you like football? Is it a circle?',
-    'D|Từ 3 nhóm Not yet trở lên → nên xếp lớp Starters / ôn lại nền.'
-  ],
-  pics: [[S0 + 'zoo.jpg', 'At the zoo'], [S0 + 'home.jpg', 'At home'], [S0 + 'beach.jpg', 'At the beach']]
+  id: 'pfv', title: 'Foundation Vocabulary (Starters Review)', vi: 'Ôn nền chủ đề Starters', time: '1–2 phút',
+  qt: { intro: ['D|Mở tranh ghi ở cột Topic. Mỗi nhóm hỏi 1–2 câu. Từ 3 nhóm Not yet trở lên → nên xếp lớp Starters / ôn lại nền.'], rows: [
+    ['People & Body <i>(tranh People & Body)</i>', 'Who is she? What does he look like?', 'Is she the grandmother? Has he got short hair?'],
+    ['Animals & Nature <i>(tranh Animals & Nature)</i>', 'What animal is this? Where does it live?', 'Is it a lion? Does it live in the water?'],
+    ['Food & Drinks', 'What do you usually eat for breakfast?', 'Do you eat bread? Do you drink milk?'],
+    ['Home & Daily Life <i>(tranh Home & Daily Life)</i>', 'What’s in your bedroom?', 'Is there a bed? A lamp?'],
+    ['School & Toys', 'What do you have in your school bag?', 'Have you got a ruler? A pencil?'],
+    ['Colors, Shapes & Activities <i>(tranh Colors, Shapes & Activities)</i>', 'What sport do you like? What shape is it?', 'Do you like football? Is it a circle?']
+  ] },
+  pics: [[S0 + 'birthday.jpg', 'People & Body'], [S0 + 'zoo.jpg', 'Animals & Nature'], [S0 + 'home.jpg', 'Home & Daily Life'], [S0 + 'beach.jpg', 'Colors, Shapes & Activities']]
 };
-var P4q = {
-  id: 'pq', title: 'Personal information', vi: 'Làm quen · hỏi đáp về bản thân', time: '2 phút',
-  script: [
-    'S|Hello! My name is … . What’s your name?',
-    'Q|How old are you?||Are you 8? 9?',
-    'S|Now let’s talk about you.',
-    'Q|Where do you live?||Do you live in (district)?',
-    'Q|When is your birthday?||Is it in May?',
-    'Q|What do you like doing in your free time?||Do you like playing football?',
-    'Q|What is your favourite food / subject?||Do you like pizza / English?',
-    'Q|What did you do last weekend?||Did you go to the park?'
-  ]
+var PPI = {
+  id: 'ppi', title: 'Personal Information', vi: 'Làm quen · hỏi đáp về bản thân', time: '2 phút',
+  qt: { head: 'Question', intro: ['S|Hello! My name is … . Now let’s talk about you.'], rows: [
+    ['What is your name? How old are you?', 'What’s your name? How old are you?', 'Are you 8? 9?'],
+    ['Where do you live?', 'Where do you live?', 'Do you live in (district)?'],
+    ['When is your birthday?', 'When is your birthday?', 'Is it in May?'],
+    ['What do you like doing in your free time?', 'What do you like doing in your free time?', 'Do you like playing football?'],
+    ['What is your favourite food / subject?', 'What is your favourite food / subject?', 'Do you like pizza / English?'],
+    ['What did you do last weekend?', 'What did you do last weekend?', 'Did you go to the park?']
+  ] }
 };
-var P2rows = ['Finds 4 differences between the pictures', 'Uses full sentences: In my picture…, but in your picture… (there is, is + V-ing)'];
-var P4rows = ['Describes each picture in 1–2 sentences, in order', 'Uses present continuous and linking words (and, then)'];
-var P5 = {
-  id: 'p5', title: 'Language use (grammar & functions)', vi: 'Ngữ pháp & chức năng · giờ, động từ quá khứ', time: '2–3 phút', rowHead: 'Skill',
-  script: [
-    'Q|**Present simple:** What do you do after school?||Do you play games after school?',
-    'Q|**Comparatives:** Which is bigger, an elephant or a cat?||Is a cat bigger than an elephant?',
-    'Q|**Future:** What are you going to do this summer?||Are you going to visit your grandma?',
-    'Q|**Present continuous:** (chỉ tranh) What is the boy doing?||Is he running?',
-    'Q|**Verb transformation:** go → ? eat → ? see → ? (khung hồng)',
-    'Q|**Tell the time:** What time is it? (đồng hồ)||Is it three o’clock?'
-  ],
-  widget: 'lang',
-  rows: ['Tells the time (It’s three o’clock / half past seven)', 'Gives past forms of common verbs (go → went)']
+var PLU = {
+  id: 'plu', title: 'Language Use (Grammar & Functions)', vi: 'Ngữ pháp & chức năng', time: '2–3 phút',
+  qt: { head: 'Skill', intro: ['D|Dùng trang <b>Language Use</b> (đồng hồ · động từ) trong file tranh.'], rows: [
+    ['Present simple (I play / I like…)', 'What do you do after school?', 'Do you play games after school?'],
+    ['Present continuous (-ing)', 'What is the boy doing? (chỉ tranh Picture Story)', 'Is he running?'],
+    ['Past simple (went / ate…)', 'What did you have for dinner yesterday?', 'Did you eat rice?'],
+    ['Verb transformation (go → went)', 'go → ? eat → ? see → ? (ô động từ)', 'go … went?'],
+    ['Comparatives (bigger / better than…)', 'Which is bigger, an elephant or a cat?', 'Is a cat bigger than an elephant?'],
+    ['Tell the time (It’s 3 o’clock / half past…)', 'What time is it? (chỉ đồng hồ)', 'Is it three o’clock?'],
+    ['Read money (five thousand dong / ten dollars)', 'How much is this? (đưa tờ tiền thật)', 'Is it five thousand dong?']
+  ] },
+  widget: 'lang'
 };
 var I = '../img/movers/';
 var story = { 1: 'Fred’s always dirty', 2: 'Jane finds the cow', 3: 'Lily loses her mouse' };
 var start = { 1: 'Fred is playing football with his friends. He’s very dirty.', 2: 'Jane’s family can’t find their cow. Jane says, “I’m going to look for it.”', 3: 'Lily is playing in the garden with her mouse.' };
-function storyScript(t) {
-  return ['S|Now look at these pictures. They tell a story. It’s called “**' + story[t] + '**”. Just look at the pictures first.',
-    'D|Cho HS nhìn 5–10 giây.',
-    'S|' + start[t] + ' Now you tell the story.',
-    'Q|Picture 2: What’s happening now?||What is he/she doing?',
-    'Q|Picture 3: And then?||Where is he/she?',
-    'Q|Picture 4: What happened at the end?||Is he/she happy?'];
+function storyQt(t) {
+  return { intro: ['S|Now look at these pictures. They tell a story. It’s called “**' + story[t] + '**”. Just look at the pictures first.', 'S|' + start[t] + ' Now you tell the story.'], rows: [
+    ['Follows the pictures in order', 'Picture 2: What’s happening now?', 'What is he/she doing?'],
+    ['Describes each picture (present continuous)', 'Picture 3: And then? What is he/she doing?', 'Is he/she …-ing?'],
+    ['Uses linking words (and, then)', 'What happens after that?', 'And then …?'],
+    ['Logical story', 'Picture 4: What happened at the end?', 'Is he/she happy?'],
+    ['Speaks in full sentences', 'Khuyến khích nói cả câu: He is … / Then she …', '']
+  ], head: 'Skill' };
 }
 SPK.run({
   id: 'movers', name: 'A1 Movers', tests: 3, mascot: 'fighting', form: 'movers',
@@ -72,40 +67,34 @@ SPK.run({
   intro: ['H|Trước khi bắt đầu', 'D|Chọn đề ở thanh trên cùng. Bấm vào tranh để phóng to cho học sinh. Chấm ngay Good / OK / Not yet ở mỗi dòng, kết quả tự lưu trên máy này. Bấm “In phiếu kết quả” để in hoặc lưu PDF.'],
   parts: [
     PFV,
-    P4q,
+    PPI,
     {
-      id: 'p1', title: 'Picture differences', vi: 'Tìm điểm khác nhau giữa hai tranh', time: '2–3 phút', rowHead: 'Skill',
-      script: [
-        'S|Here are two pictures. My picture is different from your picture.',
-        'S|Look at my picture: there is … . In your picture there is … .',
-        'S|Now you tell me about the differences.',
-        'Q|What can you see in this picture?||Is there a …? What is he/she doing?',
-        'Q|What’s different here?||In my picture the … is red. And in your picture?',
-        'D|Cần 4–5 điểm khác nhau. Khuyến khích dùng “but”: In picture A …, but in picture B … .'
-      ],
-      pics: { 1: [[I + 't1-fd.jpg', 'Find the differences']], 2: [[I + 't2-fd.jpg', 'Find the differences']], 3: [[I + 't3-fd.jpg', 'Find the differences']] },
-      rows: P2rows
+      id: 'p1', title: 'Picture Differences', vi: 'Tìm điểm khác nhau giữa hai tranh', time: '2–3 phút',
+      qt: { head: 'Skill', intro: ['S|Here are two pictures. My picture is different from your picture. Look at my picture: there is … . In your picture there is … .'], rows: [
+        ['Finds the differences between the two pictures', 'Now you tell me about the differences.', 'Look at the … . What’s different?'],
+        ['Uses “There is / There are” correctly', 'What can you see in this picture?', 'Is there a …?'],
+        ['Uses present continuous (is/are + V-ing)', 'What is he/she doing in your picture?', 'Is he running?'],
+        ['Compares using “but” (In my picture…, but in your picture…)', 'What’s different here?', 'In my picture the … is red. And in your picture?']
+      ], after: ['D|Cần 4–5 điểm khác nhau.'] },
+      pics: { 1: [[I + 't1-fd.jpg', 'Picture Differences']], 2: [[I + 't2-fd.jpg', 'Picture Differences']], 3: [[I + 't3-fd.jpg', 'Picture Differences']] }
     },
     {
-      id: 'p2', title: 'Picture story', vi: 'Kể chuyện theo tranh', time: '2–3 phút', rowHead: 'Skill',
-      script: { 1: storyScript(1), 2: storyScript(2), 3: storyScript(3) },
-      pics: { 1: [[I + 't1-story.jpg', story[1]]], 2: [[I + 't2-story.jpg', story[2]]], 3: [[I + 't3-story.jpg', story[3]]] },
-      rows: P4rows
+      id: 'p2', title: 'Picture Story', vi: 'Kể chuyện theo tranh', time: '2–3 phút',
+      qt: { 1: storyQt(1), 2: storyQt(2), 3: storyQt(3) },
+      pics: { 1: [[I + 't1-story.jpg', 'Picture Story · ' + story[1]]], 2: [[I + 't2-story.jpg', 'Picture Story · ' + story[2]]], 3: [[I + 't3-story.jpg', 'Picture Story · ' + story[3]]] }
     },
     {
-      id: 'p3', title: 'Odd one out', vi: 'Tìm hình khác loại & giải thích', time: '2 phút', rowHead: 'Skill',
-      script: [
-        'S|Now look at these pictures. One is different. (chỉ hàng 1)',
-        'S|A lemon, a pineapple and an orange are fruit. A book isn’t fruit. The **book** is different.',
-        'S|Now you tell me. Which one is different? Why?',
-        'Q|Hàng 2, 3, 4: Which one is different?||Is it the …?',
-        'Q|Why?||Because …',
-        'D|Chấp nhận mọi lý do hợp lý. Câu mẫu: “The … is different because …”.'
-      ],
-      pics: { 1: [[I + 't1-odd.jpg', 'Odd one out']], 2: [[I + 't2-odd.jpg', 'Odd one out']], 3: [[I + 't3-odd.jpg', 'Odd one out']] },
-      rows: ['Chooses the odd one out', 'Explains with because + a clear reason']
+      id: 'p3', title: 'Odd One Out', vi: 'Tìm hình khác loại & giải thích', time: '2 phút',
+      qt: { head: 'Skill', intro: ['S|Now look at these pictures. One is different. (GV làm mẫu hàng 1: … are …, the … is different.)'], rows: [
+        ['Understand the task', 'Now you tell me. Look at row 2.', 'Chỉ lại hàng mẫu'],
+        ['Choose correct picture', 'Which one is different?', 'Is it the …?'],
+        ['Use “because” correctly', 'Why?', 'Because …'],
+        ['Give clear reason', 'Hàng 3, 4: Which one is different? Why?', 'Is it a fruit / an animal?'],
+        ['Follow model sentence (if given)', 'Câu mẫu: “The … is different because …”', '']
+      ] },
+      pics: { 1: [[I + 't1-odd.jpg', 'Odd One Out']], 2: [[I + 't2-odd.jpg', 'Odd One Out']], 3: [[I + 't3-odd.jpg', 'Odd One Out']] }
     },
-    P5
+    PLU
   ]
 });
 </script>

@@ -153,16 +153,19 @@
     }
 
     function partHtml(p, n) {
-      var script = pick(p.script), pics = pick(p.pics) || [], tpics = pick(p.teacherPics) || [];
+      var qt = pick(p.qt), script = qt ? null : pick(p.script), pics = pick(p.pics) || [], tpics = pick(p.teacherPics) || [];
       var picHtml = '';
       if (pics.length || tpics.length) {
         picHtml = '<div class="box picbox"><div class="pics' + (pics.length + tpics.length === 1 ? ' big' : '') + '">' +
-          pics.map(function (x) { return '<button type="button" class="pic" data-pic="' + esc(x[0]) + '" data-cap="' + esc(x[1]) + '"><img loading="lazy" src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '"><span>' + esc(x[1]) + '</span></button>'; }).join('') +
+          pics.map(function (x) { return '<button type="button" class="pic" data-pic="' + esc(x[0]) + '" data-cap="' + esc(x[1]) + '"><img loading="lazy" src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '"><span>Part ' + n + ' · ' + esc(x[1]) + '</span></button>'; }).join('') +
           tpics.map(function (x) { return '<button type="button" class="pic t" data-pic="' + esc(x[0]) + '" data-cap="' + esc(x[1]) + '"><img loading="lazy" src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '"><span>🔒 ' + esc(x[1]) + '</span></button>'; }).join('') +
           '</div><p class="hint">Bấm vào tranh để phóng to toàn màn hình cho học sinh xem.</p></div>';
       }
       var w = p.widget && WIDGETS[p.widget] ? '<div class="wbox" data-widget="' + p.widget + '">' + WIDGETS[p.widget]().html() + '</div>' : '';
-      var left = script ? '<div class="box script">' + scriptHtml(script) + '</div>' : '';
+      if (qt) script = true;
+      var left = script ? '<div class="box script">' + (qt ? scriptHtml(qt.intro) + '<table class="qt"><thead><tr><th>' + (qt.head || 'Topic') + '</th><th>Question</th><th>If no answer</th></tr></thead><tbody>' + qt.rows.map(function (r) {
+        return '<tr><td class="tp">' + rich(r[0]) + '</td><td class="qq">' + rich(r[1]) + '</td><td class="bk">' + rich(r[2] || '') + '</td></tr>';
+      }).join('') + '</tbody></table>' + scriptHtml(qt.after) : scriptHtml(script)) + '</div>' : '';
       var right = picHtml || w ? picHtml + (picHtml ? '' : w) : '';
       return '<section class="card part' + (F && !bm ? ' noprint' : '') + '" id="' + p.id + '"><div class="ph"><div class="no">' + n + '</div><div><h2>' + esc(p.title) + '</h2><div class="vi">' + esc(p.vi || '') + '</div></div>' + (p.time ? '<div class="time">⏱ ' + esc(p.time) + '</div>' : '') + '</div>' +
         '<div class="pb">' + ((left || right) ? '<div class="cols' + (left && right ? '' : ' one') + '">' + left + right + '</div>' : '') + (picHtml && w ? w : '') + (p.rows && !F ? rubric(p) : '') + '</div></section>';

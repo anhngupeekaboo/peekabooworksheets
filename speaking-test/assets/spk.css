@@ -359,3 +359,31 @@ textarea{width:100%;min-height:110px;border:2px solid var(--y2);border-radius:14
  html.fit #sg{height:var(--sgh,90px)!important;min-height:0!important}
  html.book-script.fit .wrap{zoom:var(--z,1)}
 }
+/* question table: topic -> question */
+.qt{width:100%;border-collapse:collapse;margin:6px 0;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.qt th{background:var(--deep);color:#fff;text-align:left;padding:6px 10px;font:800 13px/1.2 Nunito,sans-serif}
+.qt td{padding:6px 10px;border-bottom:1.5px dotted #f0d98a;vertical-align:top}
+.qt td.tp{font-weight:800;color:var(--deep);width:30%}
+.qt td.tp i{display:block;font-weight:600;font-size:.85em;color:var(--mute)}
+.qt td.qq{font-weight:800;color:#2c3c86}
+.qt td.bk{color:#a8305a;width:27%}
+@media print{
+ html.book-script .qt{font-size:8.2pt;margin:.8mm 0;border-radius:0}
+ html.book-script .qt th{padding:.6mm 1.5mm;font-size:7.6pt}
+ html.book-script .qt td{padding:.5mm 1.5mm;border-bottom:1px dotted #e6cf7a}
+ html.book-script .qt tr{break-inside:avoid}
+}
+/* blank tick slots (no faded text) */
+@media print{
+ .mk[aria-pressed=false]{border:0!important;background:none!important;color:transparent!important;font-size:0!important;position:relative}
+ .mk[aria-pressed=false]::after{content:"……";font-size:10pt;color:#333;letter-spacing:1px}
+ html.fit .fsec{break-inside:avoid}
+}
+/* student pictures: title on top of each page */
+@media print{
+ html.book-pics .pic{display:flex!important;flex-direction:column-reverse}
+ html.book-pics .pic span{display:block!important;position:static;text-align:center;font:800 15pt/1.2 'Baloo 2',sans-serif;color:var(--deep);background:var(--y3)!important;border-radius:8px;padding:1.5mm 0;margin-bottom:2mm}
+ html.book-pics .pic img{height:170mm}
+ html.book-pics .part:not(:has(.pic:not(.t))) .ph{display:flex!important;background:var(--y3)!important;border-radius:8px;padding:1.5mm 4mm!important}
+}
+@media print{html.fit .fsec,html.fit .fsec .pb,html.fit .fsec .rub{break-inside:avoid!important;page-break-inside:avoid!important}}
