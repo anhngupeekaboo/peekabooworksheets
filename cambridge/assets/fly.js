@@ -181,6 +181,9 @@ async function paint(V,part,mount,mode){
  const sheet=card.querySelector('.sheet');const panel=card.querySelector('.apanel');panel&&panel.remove();sheet.style.gridTemplateColumns='1fr';
  const pgs=[...card.querySelectorAll('.pg')];
  const ts=card.querySelector('.tscript');const tb=ts&&ts.previousElementSibling;if(tb){tb.hidden=true;ts.hidden=true}
+ {const au=card.querySelector('audio');const cl=au&&tb?(part.items||[]).filter(q=>!q.example&&q.clip):[];
+  if(cl.length){const cb=h('div',{class:'clips'},h('b',{},'🎧 Nghe lại đoạn có đáp án:'));
+   cl.forEach(q=>{const lb=q.text||q.object||'';cb.append(h('button',{type:'button',class:'btn ghost clip',onclick:()=>EX.playClip(au,q.clip)},'🔊 Câu '+q.no+(lb&&lb.length<=24?' · '+lb:'')))});tb.append(cb)}}
  const ex=part.items.find(q=>q.example);const qs=part.items.filter(q=>!q.example);
  const pts=o=>(part.objs[o]||[]).map(p=>p.length===2?[0,p[0],p[1]]:p);
  // palette
