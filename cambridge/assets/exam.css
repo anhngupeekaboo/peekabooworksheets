@@ -143,3 +143,8 @@
  #printArea .ptr{font-size:11pt}
  #printArea .popts td{padding:2px 12px 2px 0}
 }
+
+/* listen again: one button per answer, plays only that stretch of the audio */
+.clips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-top:6px}
+.clips>b{color:var(--deep);margin-right:4px}
+.clips .clip{padding:6px 10px;font-size:.92em}
