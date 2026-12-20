@@ -1,0 +1,11 @@
+/* pet.css – PET add-on styles (loaded only by cambridge/pet/index.html) */
+/* evidence sentence: invisible until Final Review */
+.pet mark.ev{background:none;color:inherit}
+.pet.pet-rv mark.ev{background:#fff176;border-radius:3px;box-shadow:0 0 0 1px #f4d03f}
+.pet.pet-rv mark.ev[data-first]::before{content:attr(data-q);display:inline-block;font-size:11px;font-weight:900;background:#f0b400;color:#fff;border-radius:8px;padding:0 5px;margin-right:3px;vertical-align:1px}
+.pet .tscript .pseg{display:none}
+.pet.pet-rv .tscript .pseg{display:inline-block}
+.pseg{border:2px solid var(--deep,#2d4da3);background:#fff;color:var(--deep,#2d4da3);border-radius:14px;padding:0 10px;font-weight:900;font-size:13px;cursor:pointer;margin-right:4px;line-height:1.7}
+.pseg.on{background:var(--deep,#2d4da3);color:#fff}
+.pfb{margin-top:6px}
+.pvoc{margin-top:6px;padding:6px 9px;border-radius:9px;background:#f3f8ff;border:1px solid #cfe0ff;font-size:15px}
