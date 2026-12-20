@@ -1,6 +1,4 @@
 /* ket.css – KET add-on styles */
-.khints{margin-top:12px;border:2px dashed #f0c24b;background:#fffbea;border-radius:12px;padding:10px 14px}
-.khints ul{margin:6px 0 0;padding-left:18px}.khints li{margin:4px 0;line-height:1.5}
 /* Reading Part 3: 2 columns */
 @media (min-width:900px){
  .k2col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -19,28 +17,13 @@
  .ktab.on{background:#f0c24b;color:#3b2a00}
  .kstory3 .k3{display:block}.kstory3 .ktx{display:none;border:0;padding:0}.kstory3 .ktx.on{display:block}
 }
-/* Dictation */
-.kdict{margin-top:14px;border:2px solid #cfe3ff;background:#f6faff;border-radius:14px;padding:12px 14px}
-.kdict h3{margin:0 0 4px}
-.kdaud{position:sticky;top:46px;z-index:3;background:#f6faff;padding:6px 0}.kdaud audio{width:100%}
-.kbank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;padding:8px;border:2px dashed #9cc3f5;border-radius:12px;background:#fff}
-.kchip{padding:4px 10px;border-radius:999px;background:#e8f1ff;border:1px solid #9cc3f5;cursor:grab;font-weight:700;user-select:none}
-.kchip.used{opacity:.35;text-decoration:line-through}
-.kdtext{line-height:2.1;font-size:16.5px}.kdtext input.kcur{outline:3px solid #f0c24b}
-/* Vocabulary */
-.kvwrap{margin:10px 0}.kvbtn{background:#eaf7ee!important;border:2px solid #7cc79a!important;color:#1f5a36!important;box-shadow:0 3px 0 #7cc79a!important}
-.kvocab{margin-top:8px;border:2px solid #7cc79a;background:#f6fcf8;border-radius:14px;padding:10px 14px}
-.kvtabs{display:flex;gap:6px;margin:6px 0 10px}.kvtabs .ktab{flex:0 1 auto;padding:6px 14px;border:2px solid #f0c24b;background:#fff;border-radius:10px;font:inherit;font-weight:800;cursor:pointer}.kvtabs .ktab.on{background:#f0c24b;color:#3b2a00}
-.kflash{max-width:460px;margin:0 auto}
-.kfcard{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;border-radius:16px;background:#fff;border:2px solid #7cc79a;box-shadow:0 3px 0 #b9e2c8;cursor:pointer;padding:16px;user-select:none}
-.kfcard.back{background:#fffbea;border-color:#f0c24b;box-shadow:0 3px 0 #f3dd9b}
-.kfw{font-size:30px;font-weight:800}.kfvi{font-size:20px;font-weight:700}.kfex{font-style:italic;color:#555}.kftip{font-size:12px;color:#888}
-.kfnav{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px}.kfcnt{min-width:60px;text-align:center;font-weight:700}
-.kflist{margin-top:10px}.kflist li{margin:3px 0}
-.kmgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:8px 0}
-.kmcol{display:flex;flex-direction:column;gap:6px}
-.kmi{font:inherit;text-align:left;padding:8px 10px;border-radius:10px;border:2px solid #cfd8e3;background:#fff;cursor:pointer;font-weight:700}
-.kmi.kmvi{font-weight:500}.kmi.on{border-color:#f0c24b;background:#fffbea}
-.kmi.ok{border-color:#7cc79a;background:#eaf7ee;color:#2e6b45;cursor:default}
-.kmi.bad{border-color:#e57373;background:#fdecec}
-@media print{.khints,.kdict,.kvwrap{display:none}}
+/* L1 per-question clips */
+.kclip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border-radius:12px;background:#f6faff;border:1px solid #cfe3ff;font-weight:700}
+.kclip[hidden],.kvocab[hidden]{display:none}
+.kclip audio{flex:1;min-width:220px;height:36px}
+/* Useful vocabulary (with the answers) */
+.kvocab{margin-top:12px;border:2px solid #7cc79a;background:#f6fcf8;border-radius:12px;padding:10px 14px}
+.kvlist{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 16px}
+.kvlist li{line-height:1.5}.kvex{font-style:italic;color:#666;font-size:14px;margin-left:30px}
+.kvsay{border:0;background:none;cursor:pointer;font-size:16px;padding:0 6px 0 0}
+@media print{.kclip,.kvocab{display:none}}
