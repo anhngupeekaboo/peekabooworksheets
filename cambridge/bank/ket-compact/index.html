@@ -17,8 +17,8 @@
 <main class="wrap"><section class="card"><h2>📚 Chọn đề</h2><div class="grid" id="g"></div></section>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">Compiled &amp; Designed by PEEKABOO ENGLISH CENTER</p></main></div>
 <script>
-const TESTS=[['a-d21','KET A · Day 21','Unit 3 · R4 · L2 · W7'],['a-d28','KET A · Day 28','Unit 4 · R1 · L1 · W6'],['b-d7','KET B · Day 7','Unit 5 · R2 · L2 · W6'],['b-d14','KET B · Day 14','Unit 6 · R3 · R5 · L5'],['b-d21','KET B · Day 21','Unit 7 · R1 · L2 · W6'],['b-d28','KET B · Day 28','Unit 8 · R4 · L5 · W7']];
-const READY=['a-d21','a-d28','b-d7','b-d14','b-d21','b-d28'];const g=document.getElementById('g');
+const TESTS=[['a-d21','KET A · Day 21','Unit 3 · R4 · L2 · W7'],['a-d28','KET A · Day 28','Unit 4 · R1 · L1 · W6'],['b-d7','KET B · Day 7','Unit 5 · R2 · L2 · W6'],['b-d14','KET B · Day 14','Unit 6 · R3 · R5 · L5'],['b-d21','KET B · Day 21','Unit 7 · R1 · L2 · W6'],['b-d28','KET B · Day 28','Unit 8 · R4 · L5 · W7'],['c-d7','KET C · Day 7','Unit 9 · R3 · L4 · W6'],['c-d14','KET C · Day 14','Unit 10 · R1 · L1 · W7'],['c-d21','KET C · Day 21','Unit 11 · R2 · R4 · L3'],['c-d28','KET C · Day 28','Unit 12 · R5 · L5 · W6']];
+const READY=['a-d21','a-d28','b-d7','b-d14','b-d21','b-d28','c-d7'];const g=document.getElementById('g');
 for(const [id,n,s] of TESTS){const on=READY.includes(id);const a=document.createElement('a');a.className='tile'+(on?'':' off');a.href=on?id+'/':'#';a.innerHTML=n+'<small>'+s+(on?' · Open →':' · Coming soon')+'</small>';g.append(a)}
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
