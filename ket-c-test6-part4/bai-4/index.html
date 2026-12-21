@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4 · Post-reading Part 4 – Đọc hiểu từng đoạn · TEST 6 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+<style>
+.txt{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;background:#fff;border:2px solid var(--mint);border-radius:18px;padding:14px;margin:0 0 14px}
+.txt img{width:120px;height:120px;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 3px 0 var(--y)}
+.txt h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:var(--rose);letter-spacing:.5px;font-size:22px}
+.txt p{margin:0;line-height:1.65}
+.txt .lt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff6c7;border:2px solid #f2cf3d;font-weight:900;margin-right:6px;font-size:15px;color:#7a5b00}
+@media (max-width:560px){.txt{grid-template-columns:1fr}.txt img{width:100%;height:220px;object-position:center 25%}}
+.ev{border-radius:6px;transition:background .3s}
+body.fin .ev{background:#fff3b0;box-shadow:0 0 0 2px #fff3b0}
+body.fin .ev::before{content:"Q" attr(data-q);display:inline-block;background:var(--rose);color:#fff;border-radius:8px;font-size:12px;font-weight:900;padding:0 6px;margin-right:4px;vertical-align:1px}
+.title-r{font-family:"Baloo 2",sans-serif;color:#4a78c8;text-align:center;font-size:22px;letter-spacing:1px;margin:4px 0 14px}
+
+.ptx{background:#fff;border:2px solid var(--mint);border-radius:18px;padding:14px 18px;margin:0 0 14px;font-family:Georgia,serif;font-size:17px;line-height:1.65}</style></head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 6 · Part 4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET C · READY FOR A2 KEY · TEST 6</span><h1>Bài 4 · Post-reading Part 4 – Đọc hiểu từng đoạn</h1><p class="sub">Leonardo da Vinci – 3 đoạn, 15 câu trắc nghiệm hiểu nội dung</p></div><div class="mascot" aria-hidden="true">🔍</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">3 đoạn · 15 câu</span> Đọc hiểu từng đoạn</h2>
+<div class="rub"><p>👉 Bài đọc <b>Leonardo da Vinci</b> (đã điền đủ đáp án, <b>in đậm</b>) được tách thành 3 đoạn. Đọc kỹ từng đoạn rồi trả lời các câu hỏi về nội dung của đoạn đó. Mỗi đoạn chấm riêng.</p><ul><li><b>Lần 1 – First Attempt:</b> làm tất cả rồi nộp → biết điểm và câu nào đúng ✓ / sai ✗ (chưa hiện đáp án).</li><li><b>Lần 2 – Retry:</b> chỉ làm lại những câu sai.</li><li><b>Lần 3 – Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+</section>
+<section class="card">
+<h2><span class="tag">Đoạn 1</span> Who was Leonardo?</h2>
+<div class="ptx">Leonardo da Vinci was an Italian artist born in the 15th century. He is most famous <b>for</b> his paintings. However, we don't know <b>much</b> about his life. People think that Leonardo was one of the most intelligent <b>people</b> of all time because he was interested in so many different things and he wanted to understand everything <b>about</b> nature.</div>
+<div class="qs" id="qs0"></div>
+<div id="fm0"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Đoạn 2</span> His life</h2>
+<div class="ptx">Leonardo was born in a small town near Florence, where he studied art. He spent most of his life working for rich Italians. In the last years of his life, he lived in a beautiful home which the King of France gave <b>him</b>.</div>
+<div class="qs" id="qs1"></div>
+<div id="fm1"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Đoạn 3</span> His work and ideas</h2>
+<div class="ptx">His best-known paintings are <i>Mona Lisa</i> and <i>The Last Supper</i>, but he was also an engineer and an inventor. He had ideas for a flying machine, a robot and a telephone but most of them were <b>never</b> made.</div>
+<div class="qs" id="qs2"></div>
+<div id="fm2"></div>
+</section>
+
+<nav class="nav"><a href="../bai-3/">← Bài 3 · Reading Part 4</a><a href="../bai-5/">Bài 5 · Listening Part 4 →</a></nav>
+</main></div>
+<script>
+const P=[[{"q": "Where was Leonardo from?", "opts": ["France", "Italy", "Spain"], "a": 1, "ex": "<i>Leonardo da Vinci was an <b>Italian</b> artist</i>."}, {"q": "When was he born?", "opts": ["in the 15th century", "in the 5th century", "in the 20th century"], "a": 0, "ex": "<i>born in <b>the 15th century</b></i>."}, {"q": "What is he most famous for?", "opts": ["his books", "his paintings", "his robots"], "a": 1, "ex": "<i>He is most famous for <b>his paintings</b>.</i>"}, {"q": "Do we know a lot about his life?", "opts": ["Yes, everything.", "No, not much.", "The text doesn't say."], "a": 1, "ex": "<i>we <b>don't know much</b> about his life.</i>"}, {"q": "Why do people think he was very intelligent?", "opts": ["He was interested in many different things.", "He went to a famous university.", "He was very rich."], "a": 0, "ex": "<i>because he was <b>interested in so many different things</b></i>."}], [{"q": "Where was he born?", "opts": ["in Florence", "in a small town near Florence", "in Paris"], "a": 1, "ex": "<i>born in <b>a small town near Florence</b></i> – không phải ở chính Florence."}, {"q": "What did he study there?", "opts": ["art", "science", "music"], "a": 0, "ex": "<i>where he studied <b>art</b>.</i>"}, {"q": "Who did he work for most of his life?", "opts": ["the King of France", "rich Italians", "his family"], "a": 1, "ex": "<i>working for <b>rich Italians</b></i>. Vua Pháp chỉ <b>tặng nhà</b> vào cuối đời."}, {"q": "Where did he live in the last years of his life?", "opts": ["in a beautiful home from the King of France", "in a small town near Florence", "in a castle in Italy"], "a": 0, "ex": "<i>he lived in a beautiful home which <b>the King of France</b> gave him.</i>"}], [{"q": "Which is one of his best-known paintings?", "opts": ["Mona Lisa", "The Starry Night", "Sunflowers"], "a": 0, "ex": "<i>His best-known paintings are <b>Mona Lisa</b> and The Last Supper</i>."}, {"q": "Apart from an artist, what else was he?", "opts": ["a teacher and a doctor", "an engineer and an inventor", "a king and a soldier"], "a": 1, "ex": "<i>he was also <b>an engineer and an inventor</b></i>."}, {"q": "Which idea did he NOT have, according to the text?", "opts": ["a flying machine", "a robot", "a car"], "a": 2, "ex": "Bài chỉ nói <i>a flying machine, a robot and a telephone</i> – không có <b>car</b>."}, {"q": "What happened to most of his ideas?", "opts": ["They were made.", "They were never made.", "They were sold."], "a": 1, "ex": "<i>most of them were <b>never</b> made.</i>"}, {"q": "Which word best describes Leonardo?", "opts": ["lazy", "clever", "unknown"], "a": 1, "ex": "Ông là <i>one of the most intelligent people</i> → <b>clever</b>."}, {"q": "What is the text mainly about?", "opts": ["the life and work of Leonardo da Vinci", "how to paint like Leonardo", "the history of Florence"], "a": 0, "ex": "Bài kể về <b>cuộc đời và sự nghiệp</b> của Leonardo."}]];
+P.forEach((D,i)=>PK.flow(document.getElementById('fm'+i),PK.mcq(document.getElementById('qs'+i),D,1),{}));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
