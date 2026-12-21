@@ -33,14 +33,13 @@ def badge(d, cx, cy, ok):
 # tranh ghép: việc không làm được (✗, mờ) | việc làm được (✓)
 for a in A:
     S = 760; c = Image.new('RGB', (2 * S + 120, S), (255, 255, 255))
-    left = Image.open(os.path.join(HI, f'v-{CANT[a]}.png')).convert('RGB').resize((S, S), Image.LANCZOS)
-    left = Image.blend(left, Image.new('RGB', left.size, (255, 255, 255)), 0.35)
+    left = Image.open(os.path.join(HI, f'x-{a}.png')).convert('RGB').resize((S, S), Image.LANCZOS)
     c.paste(left, (0, 0)); c.paste(Image.open(os.path.join(HI, f'a-{a}.png')).convert('RGB').resize((S, S), Image.LANCZOS), (S + 120, 0))
     d = ImageDraw.Draw(c); badge(d, S - 80, 90, False); badge(d, 2 * S + 40, 90, True)
     d.line([(S + 60, 60), (S + 60, S - 60)], fill=(255, 210, 227), width=8)
     c.save(os.path.join(PW, f'pv-{a}.png')); small(os.path.join(PW, f'pv-{a}.png'), os.path.join(IMG, f'pv-{a}.png'), (760, 360))
 
-poster_png("CAN / CAN'T", [(f'{a} – {CAN[a]}', os.path.join(HI, f'a-{a}.png')) for a in A], os.path.join(PW, 'poster.png'), bg='#ffe3a6', big=True)
+poster_png("CAN / CAN'T", [(f"can't {CANT[a]} · can {CAN[a]}", os.path.join(PW, f'pv-{a}.png')) for a in A], os.path.join(PW, 'poster.png'), bg='#ffe3a6', big=True, ratio=2)
 Image.open(os.path.join(PW, 'poster.png')).convert('RGB').save(os.path.join(OUT, 'poster.jpg'), quality=88)
 small(os.path.join(PW, 'poster.png'), os.path.join(IMG, 'poster.png'), (960, 650))
 
