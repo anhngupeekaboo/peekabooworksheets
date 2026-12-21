@@ -17,7 +17,8 @@
   if (window.__pkAssign) return; window.__pkAssign = 1;
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? me.replace(/[^\/]*$/, '') : '';
-  var DEFAULT_ENDPOINT = (window.PKA_ENDPOINT || '');
+  /* Peekaboo center sheet "KẾT QUẢ BÀI GIAO"; a teacher can switch to their own in the dialog */
+  var DEFAULT_ENDPOINT = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   var OK_URL = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
   var LS = window.localStorage, SS = window.sessionStorage;
   function get(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
@@ -271,6 +272,7 @@
         done(true);
       }, function () { done(false); });
     };
+    if (cur && !LS.getItem('pka-sheet')) test(cur, function () {});
     m.q('.pka-test').onclick = function () {
       var u = m.q('#pka-u').value.trim(), err = m.q('.pka-err'), b = this;
       if (!OK_URL.test(u)) { err.textContent = 'Link phải có dạng https://script.google.com/macros/s/…/exec'; return; }
