@@ -66,8 +66,8 @@ body{-webkit-user-select:none;user-select:none}
       if (c.plan) links.push(el('a', { href: c.plan, target: '_blank', rel: 'noopener' }, ['📘 Lesson plan ' + c.level]));
       if (c.ws) links.push(el('a', { href: c.ws, target: '_blank', rel: 'noopener' }, ['✏️ Bài tập online']));
       if (!links.length) links.push(el('span', { class: 'no' }, ['Chưa có lesson plan cho cấp ' + c.level]));
-      links.push(c.fb ? el('a', { href: c.fb, target: '_blank', rel: 'noopener' }, ['📝 Phiếu nhận xét'])
-                      : el('span', { class: 'no' }, ['Chưa có phiếu nhận xét lớp ' + c.lop]));
+      links.push(el('a', { href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['📝 Viết phiếu nhận xét']));
+      if (c.fb) links.push(el('a', { href: c.fb, target: '_blank', rel: 'noopener' }, ['📂 Phiếu cũ (Drive)']));
       g.append(el('div', { class: 'cc' }, [el('h3', {}, [c.lop]),
         el('p', {}, [(c.days ? 'Lịch: ' + c.days + ' · ' : '') + (c.buoi ? 'đã học ' + c.buoi + ' buổi' : '')])].concat(ended(c), links)));
     });

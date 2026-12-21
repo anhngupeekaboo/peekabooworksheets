@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phiếu nhận xét · Cổng giáo viên Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../superkids/assets/sk.css"><link rel="stylesheet" href="../superkids/assets/hub.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:18px;align-items:start}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 0 #ffd2e3;margin-bottom:14px}
+.card h2{margin:0 0 10px;color:var(--navy);font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>label{flex:1 1 160px}
+label{display:block;font-size:15px;color:#7a5a72;margin-top:8px}
+input,select,textarea{width:100%;box-sizing:border-box;font:16px/1.45 Nunito,system-ui,sans-serif;padding:8px 10px;border:2px solid #cfe9e0;border-radius:12px;background:#fff;color:#33264a}
+textarea{min-height:70px;resize:vertical}
+.stu{border:2px dashed #ffd2e3;border-radius:18px;padding:10px 12px;margin:10px 0}
+.stu.on{border-color:#ff7fae;background:#fff9fb}
+.stu h3{margin:0;display:flex;gap:8px;align-items:center;color:var(--navy);font-size:19px;cursor:pointer}
+.stu h3 .x{margin-left:auto;font-size:14px;color:#c0392b;background:none;border:0;cursor:pointer}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.wk input{font-size:14px}
+.muted{color:#8a7a92;font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.btn.sm{padding:6px 12px;font-size:15px}
+.prev{position:sticky;top:10px}
+.prev canvas{width:100%;border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.12);margin-bottom:10px;background:#fff}
+#st{min-height:22px;font-size:15px}
+.ok{color:#2e8b57}.bad{color:#c0392b}
+details summary{cursor:pointer;color:var(--navy);font-size:17px}
+</style></head><body>
+<div class="top"><img class="lg" src="../superkids/assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr"><a href="./">Cổng giáo viên</a></div><h1 id="ttl">Phiếu nhận xét</h1></div></div>
+<div class="main">
+ <div class="bar">
+  <label style="margin:0">Tháng <select id="thang" style="width:auto"></select></label>
+  <button class="btn sm" id="save">💾 Lưu phiếu</button>
+  <span id="st" class="muted">Đang tải…</span>
+ </div>
+ <div class="wrap">
+  <div id="form"></div>
+  <div class="prev card">
+   <h2>Xem trước</h2>
+   <div class="bar"><select id="who"></select></div>
+   <div class="bar"><button class="btn sm" id="pdf1">⬇ PDF bé này</button><button class="btn sm" id="pdfall">⬇ PDF cả lớp</button></div>
+   <div id="cv"></div>
+  </div>
+ </div>
+</div>
+<script type="module" src="pnx/app.js"></script>
+</body></html>
