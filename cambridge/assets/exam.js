@@ -461,6 +461,7 @@ EX.app=async(opt)=>{
      r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Giáo viên chấm')))});
     const sh=EX.shields(tot,n);
+    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n}}))}catch(e){}
     box.append(h('h2',{},'🎉 Kết quả: '+tot+'/'+n),h('p',{class:'shield'},'🛡️'.repeat(sh)+'▫️'.repeat(5-sh),' ',h('small',{},'(ước lượng '+sh+'/5 khiên)')),
      h('table',{class:'res'},h('tr',{},h('th',{},'Part'),h('th',{},'Điểm')),...rows),
      h('p',{},'Câu đúng tô xanh, câu sai tô hồng kèm đáp án. Muốn luyện lại part nào thì vào ',link(test.title,'#/t/'+test.id),'.'));
