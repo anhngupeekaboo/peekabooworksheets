@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 0 – Flashcards · Movers B1 Day 9 · Post-test Reading Mock Test 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mint:#fff0b3;--mint2:#f5c842;--mint3:#fff8de;--deep:#a35f00;--pink:#ffd9e4;--pink2:#ff9bb8;--rose:#e0567f;--lav:#e8e3fb;--peach:#ffe9d6;--sky:#dcefff;--ink:#263840;--ok:#1f9a55;--okbg:#e2f7ea;--bad:#d9405e;--badbg:#ffe6ec;--sun:#fff4c9;--blue:#4c9be8;--z:1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:linear-gradient(180deg,#ffe88c 0,#fff6d6 340px,#fffdf6 100%);color:var(--ink);font:600 17px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.page{zoom:var(--z)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:4px solid #6bb8ff;outline-offset:2px}
+.top{padding:16px max(3vw,12px) 6px}
+.hd{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.brand{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 16px 4px 6px;font:800 15px/1.2 "Baloo 2",sans-serif;color:var(--rose);box-shadow:0 3px 0 var(--mint2)}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-style:normal;font-size:14px}
+h1{font:800 clamp(26px,4.6vw,40px)/1.08 "Baloo 2",sans-serif;margin:10px 0 2px;color:#7a4500;text-wrap:balance}
+.sub{margin:0;font-size:16px;color:#8a5a14}
+.bunny{width:clamp(70px,12vw,110px);height:auto}
+.wrap{padding:0 max(3vw,10px) 90px}
+.card{max-width:1080px;margin:0 auto 16px;background:#fff;border-radius:24px;padding:clamp(14px,2.6vw,26px);box-shadow:0 5px 0 var(--mint2)}
+h2{font:800 22px/1.25 "Baloo 2",sans-serif;color:var(--deep);margin:0 0 10px}
+h3{font:800 19px/1.3 "Baloo 2",sans-serif;color:var(--deep);margin:0 0 8px}
+.rub{background:var(--mint3);border-radius:18px;padding:12px 16px;margin:0}
+.rub p{margin:0 0 4px}.rub p:last-child{margin:0}
+.rub ol,.rub ul{margin:4px 0 0;padding-left:22px}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.who label{font-weight:800;color:var(--deep)}
+.who input{flex:1 1 200px;max-width:360px;border:3px solid var(--mint2);border-radius:14px;padding:8px 12px;font:inherit;font-size:16px;min-height:44px}
+.btn{border:0;border-radius:999px;padding:10px 22px;min-height:46px;font:800 18px/1.2 "Baloo 2",sans-serif;background:var(--rose);color:#fff;box-shadow:0 4px 0 #b23d62}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b23d62}
+.btn.alt{background:var(--deep);box-shadow:0 4px 0 #6e3f00}
+.btn.gold{background:#f0a500;box-shadow:0 4px 0 #b57c00}
+.btn.ghost{background:#fff;color:var(--deep);box-shadow:0 4px 0 var(--mint2);border:2px solid var(--mint2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.snd{border:0;background:var(--pink);color:#a8305a;border-radius:999px;min-width:42px;min-height:42px;padding:4px 12px;font-size:17px;line-height:1;flex:none;font-weight:800}
+.snd.on{background:var(--rose);color:#fff}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#263840;color:#fff;border-radius:16px;padding:10px 18px;max-width:90vw;z-index:30;display:none;text-align:center}
+.q{border:3px solid #fbedc4;border-radius:18px;padding:10px 12px;margin:0}
+.q.ok{border-color:#a9e2c0;background:#f4fcf7}
+.q.bad{border-color:var(--pink2);background:#fff6f9}
+.q.miss{border-color:#f0b429;background:#fffbea}
+.qt{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}
+.qn{flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:999px;background:var(--deep);color:#fff;display:grid;place-items:center;font:800 15px/1 "Baloo 2",sans-serif}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.col{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;width:100%;min-height:44px;background:var(--mint3);border:3px solid transparent;border-radius:14px;padding:6px 10px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--mint2);display:grid;place-items:center;font-family:"Baloo 2",sans-serif}
+.opt:hover:not(:disabled){border-color:var(--mint2)}
+.opt[aria-pressed=true]{background:#e4f1ff;border-color:var(--blue)}
+.opt[aria-pressed=true] b{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;background:#fff;border-radius:12px;padding:8px 12px;border:2px dashed var(--mint2);font-size:15.5px;line-height:1.5}
+.fb:empty{display:none}
+.fb .k{font-weight:800}.fb .k.ok{color:var(--ok)}.fb .k.bad{color:var(--bad)}
+.gap{display:inline-block;vertical-align:baseline;border:0;border-bottom:3px solid var(--mint2);background:#fffdf3;border-radius:8px 8px 0 0;padding:1px 8px;font:800 17px/1.4 Nunito,sans-serif;color:#1b4fa0;width:9.5em;max-width:60vw;text-align:center;min-height:34px}
+.gap:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.gap.shown{border-color:#f0b429;background:var(--sun);color:#8a5a00}
+.gn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font:800 14px/1 "Baloo 2",sans-serif;margin-right:3px;vertical-align:middle}
+.ex{color:var(--blue);font-weight:800;font-style:italic;border-bottom:3px dotted var(--blue);padding:0 8px}
+.sbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.85),#fff 30%);padding:10px 0 4px;z-index:5}
+.sbar .msg{flex:1 1 220px;font-weight:800;color:#8a5a00}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.steps span{border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;background:#f6f0e0;color:#8f8266}
+.steps span.on{background:var(--pink);color:#a8305a}
+.steps span.done{background:var(--okbg);color:var(--ok)}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.big{width:clamp(110px,20vw,140px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#ffe0e8 0);display:grid;place-items:center}
+.big div{width:76%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:800 clamp(26px,5vw,36px)/1 "Baloo 2",sans-serif;color:var(--deep)}
+.big small{display:block;font:700 13px/1.2 Nunito,sans-serif;color:#557}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:4px 14px;font-weight:800}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.n{background:var(--mint3);color:var(--deep)}
+.big-msg{font:800 22px/1.3 "Baloo 2",sans-serif;color:var(--rose);margin:0}
+.res{border:3px solid var(--mint2);border-radius:20px;padding:14px;margin-top:14px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--mint3);border-radius:18px;padding:12px}
+.wchip{border:3px solid var(--mint2);background:#fff;border-radius:14px;padding:4px 14px;font-weight:800;color:#7a4500;min-height:40px}
+.wchip:hover{background:#fff6d8}
+.wchip.used{opacity:.45}
+.wchip.exw{text-decoration:line-through;color:#8aa;border-style:dashed}
+.passage{font-size:18px;line-height:2.05}
+.passage p{margin:0 0 10px}
+.ptitle{font:800 24px/1.2 "Baloo 2",sans-serif;text-align:center;color:#7a4500;margin:0 0 8px}
+table.th{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px}
+.th th{background:var(--deep);color:#fff;text-align:left;padding:9px 10px;font-weight:800}
+.th th:first-child{border-radius:14px 0 0 0}.th th:last-child{border-radius:0 14px 0 0}
+.th td{padding:9px 10px;vertical-align:top;border-bottom:2px solid #fbedc4}
+.th tr:nth-child(even) td{background:#fffbec}
+.th td:first-child{font-weight:800;color:var(--deep)}
+.th code{font-family:inherit;background:var(--lav);color:#4b3a9a;border-radius:8px;padding:1px 6px;font-weight:800;white-space:normal}
+.th .e{color:#1b4fa0}
+.th .e b{color:var(--rose)}
+.hidden{display:none!important}
+.zoom{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(190,140,0,.25);border:2px solid var(--mint2)}
+.zoom button{border:0;background:var(--mint3);color:var(--deep);border-radius:999px;min-width:38px;height:38px;font:800 18px/1 "Baloo 2",sans-serif}
+.zoom span{min-width:48px;text-align:center;font-weight:800;font-size:14px;color:var(--deep)}
+@media(max-width:700px){
+ body{font-size:16px}
+ .opts{grid-template-columns:1fr}
+ .th,.th thead,.th tbody,.th tr,.th td{display:block}
+ .th thead{display:none}
+ .th tr{margin-bottom:12px;border:3px solid #fbedc4;border-radius:16px;overflow:hidden}
+ .th td{border:0;padding:6px 12px}
+ .th td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--rose);font-weight:800}
+ .score{grid-template-columns:1fr;justify-items:center;text-align:center}.chips{justify-content:center}
+ .passage{font-size:17px;line-height:2}
+ .gap{width:8em}
+ .zoom{top:8px;bottom:auto;right:8px;padding:3px}.zoom button{min-width:32px;height:32px;font-size:15px}.zoom span{min-width:40px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+.fcwrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}
+.flip{width:min(640px,100%);height:clamp(230px,36vh,300px);perspective:1400px;cursor:pointer;border:0;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.back .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 22px;text-align:center}
+.front{background:linear-gradient(160deg,#fff 0,#fff8de 100%);border:4px solid var(--mint2);box-shadow:0 6px 0 var(--mint2)}
+.backf{background:linear-gradient(160deg,#fff 0,#fff0f5 100%);border:4px solid var(--pink2);box-shadow:0 6px 0 var(--pink2);transform:rotateY(180deg)}
+.fw{font:800 clamp(40px,8vw,64px)/1.05 "Baloo 2",sans-serif;color:#7a4500}
+.fp{font-size:15px;color:#8a6;font-style:italic;margin-top:4px}
+.fd{font:800 clamp(19px,2.8vw,24px)/1.35 Nunito,sans-serif;color:#263840}
+.fv{margin-top:10px;font:800 clamp(20px,3vw,26px)/1.3 "Baloo 2",sans-serif;color:var(--rose)}
+.fe{margin-top:8px;font-size:15.5px;color:#1b4fa0;font-style:italic}
+.hint{font-size:14px;color:#8f8266;margin-top:12px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.cnt{font:800 20px/1 "Baloo 2",sans-serif;color:var(--deep);min-width:70px;text-align:center}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--mint2);background:#fff;font:800 12px/1 Nunito,sans-serif;color:var(--deep)}
+.dots button.cur{background:var(--deep);color:#fff;border-color:var(--deep)}
+.dots button.seen{background:var(--mint)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.li{display:flex;gap:10px;align-items:flex-start;border:3px solid #fbedc4;border-radius:16px;padding:10px 12px}
+.li .t{font:800 19px/1.2 "Baloo 2",sans-serif;color:#7a4500}
+.li .s{font-size:14.5px;line-height:1.45}
+.li .v{color:var(--rose);font-weight:800;font-size:14.5px}
+
+.flip{height:clamp(300px,46vh,380px)}
+.fip{font:700 clamp(18px,2.6vw,22px)/1.3 Nunito,sans-serif;color:#4b3a9a;margin-top:6px}
+.fpos{display:inline-block;margin-top:8px;background:var(--lav);color:#4b3a9a;border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px}
+.backin{display:grid;grid-template-columns:clamp(110px,24%,170px) minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:left}
+.pic{aspect-ratio:4/3;border-radius:18px;background:#fff;border:3px solid var(--pink);display:grid;place-items:center;overflow:hidden}
+.pic svg{width:100%;height:100%;display:block}
+.pic .emo{font-size:clamp(46px,8vw,76px);line-height:1;white-space:nowrap}
+.li .pic{width:64px;flex:none;border-width:2px;border-radius:12px}
+.li .pic .emo{font-size:36px}
+.li .ip{color:#4b3a9a;font-size:14px;font-weight:700}
+.backin{grid-template-columns:clamp(150px,40%,260px) minmax(0,1fr)}
+@media(max-width:700px){.backin{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.backin .pic{width:150px}.flip{height:clamp(340px,58vh,420px)}.face{padding:14px}}
+
+@media(max-width:700px){.zoom{top:auto;bottom:86px;right:8px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="hd">
+<div><span class="brand"><i>🐰</i>Peekaboo Movers B1 · Day 9 · Mock Test 5 · Bài 0</span>
+<h1>Bài 0 – Flashcards</h1>
+<p class="sub">20 từ vựng Movers · thẻ 2 mặt · phiên âm · hình · audio giọng Mỹ</p></div>
+<svg class="bunny" viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="42" cy="32" rx="12" ry="30" fill="#fff" stroke="#263840" stroke-width="3"/><ellipse cx="42" cy="34" rx="5" ry="20" fill="#ffd9e4"/><ellipse cx="78" cy="32" rx="12" ry="30" fill="#fff" stroke="#263840" stroke-width="3"/><ellipse cx="78" cy="34" rx="5" ry="20" fill="#ffd9e4"/><ellipse cx="60" cy="88" rx="44" ry="38" fill="#fff" stroke="#263840" stroke-width="3"/><circle cx="45" cy="82" r="5" fill="#263840"/><circle cx="75" cy="82" r="5" fill="#263840"/><circle cx="47" cy="80" r="1.6" fill="#fff"/><circle cx="77" cy="80" r="1.6" fill="#fff"/><ellipse cx="60" cy="94" rx="5" ry="3.5" fill="#ff8fb1"/><path d="M53 101q7 6 14 0" fill="none" stroke="#263840" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="98" r="7" fill="#ffd9e4"/><circle cx="86" cy="98" r="7" fill="#ffd9e4"/></svg>
+</div></header>
+<main class="wrap">
+<div class="card" style="padding:12px 16px"><div class="rub"><p>20 từ Movers trong bài đọc <b>Mock Test 5 – Reading &amp; Writing</b> (nhà cửa · thể thao · sinh nhật · con dơi · câu chuyện chiếc khăn). 👉 Chạm thẻ để <b>lật</b> · 🔊 nghe <b>từ / định nghĩa / ví dụ</b> giọng Mỹ · phím ← → chuyển thẻ, phím cách lật thẻ.</p></div></div><section class="card"><div class="fcwrap"> <button class="flip" id="flip" type="button" aria-label="Lật thẻ"><div class="in"> <div class="face front"><div class="fw" id="fw"></div><div class="fip" id="fip"></div><div class="fpos" id="fp"></div><div class="hint">Chạm để lật thẻ ↻</div></div> <div class="face backf"><div class="backin"><div class="pic" id="pic"></div><div><div class="fd" id="fd"></div><div class="fv" id="fv"></div><div class="fe" id="fe"></div></div></div></div> </div></button> <div class="ctrl"><button class="snd" id="sw" type="button">🔊 Từ</button><button class="snd" id="sd" type="button">🔊 Định nghĩa</button><button class="snd" id="se" type="button">🔊 Ví dụ</button><button class="snd" id="sb" type="button">🔊 Cả thẻ</button></div> <div class="ctrl"><button class="btn alt" id="prev" type="button" aria-label="Thẻ trước">◀</button><span class="cnt" id="cnt"></span><button class="btn alt" id="next" type="button" aria-label="Thẻ sau">▶</button><button class="btn ghost" id="shuf" type="button">🔀 Trộn thẻ</button><button class="btn ghost" id="auto" type="button">🔁 Tự lật</button></div> <div class="dots" id="dots"></div> </div></section><section class="card"><h2>📋 Danh sách 20 từ</h2><div class="list" id="list"></div></section>
+</main>
+</div>
+<div class="zoom" aria-label="Phóng to / thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">A−</button><span id="zv" role="button" title="Về 100%">100%</span><button id="zin" type="button" aria-label="Phóng to">A+</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2800)};
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[–—]/g,'-').replace(/[.,!?;:"()]/g,' ').replace(/\s+/g,' ').trim();
+(function(){
+ const ZS=[.7,.8,.9,1,1.1,1.25,1.4,1.6];let zi=3;
+ try{const s=+localStorage.getItem('pk-zoom');if(ZS.includes(s))zi=ZS.indexOf(s)}catch(e){}
+ const ap=()=>{document.documentElement.style.setProperty('--z',ZS[zi]);$('zv').textContent=Math.round(ZS[zi]*100)+'%';try{localStorage.setItem('pk-zoom',ZS[zi])}catch(e){}};
+ $('zin').onclick=()=>{if(zi<ZS.length-1){zi++;ap()}};
+ $('zout').onclick=()=>{if(zi>0){zi--;ap()}};
+ $('zv').onclick=()=>{zi=3;ap()};
+ ap();
+ const n=$('name');if(n){try{n.value=localStorage.getItem('pk-name')||''}catch(e){};n.addEventListener('input',()=>{try{localStorage.setItem('pk-name',n.value)}catch(e){}})}
+})();
+/* Quiz engine. Step 1: submit all. Step 2: redo only wrong items. Step 3: show answers + Vietnamese explanations. Score after every submit. */
+function Quiz(o){
+ const root=o.root,items=o.items,N=items.length;
+ const S={step:1,ok:{},scores:[],done:false};
+ const el=id=>root.querySelector(`[data-q="${id}"]`);
+ const H=o.handlers||{};
+ const get=it=>{if(H.get)return H.get(it);if(it.type==='mcq'){const p=root.querySelector(`.opt[data-item="${it.id}"][aria-pressed=true]`);return p?+p.dataset.j:null}const i=root.querySelector(`input[data-item="${it.id}"]`);return i.value.trim()||null};
+ const right=it=>{const v=get(it);if(it.type==='text'){const n=norm(v);return it.ans.some(a=>norm(a)===n)}return v===it.ans};
+ const lockItem=it=>{if(H.lock)return H.lock(it);if(it.type==='mcq')root.querySelectorAll(`.opt[data-item="${it.id}"]`).forEach(b=>b.disabled=true);else root.querySelector(`input[data-item="${it.id}"]`).disabled=true};
+ const mark=(it,r)=>{const q=el(it.id);const inp=root.querySelector(`input[data-item="${it.id}"]`);if(q){q.classList.remove('ok','bad','miss');q.classList.add(r?'ok':'bad')}if(inp){inp.classList.remove('ok','bad');inp.classList.add(r?'ok':'bad')}H.mark&&H.mark(it,r)};
+ root.addEventListener('click',e=>{const b=e.target.closest('.opt[data-item]');if(!b||b.disabled||S.done)return;root.querySelectorAll(`.opt[data-item="${b.dataset.item}"]`).forEach(x=>{x.setAttribute('aria-pressed',x===b?'true':'false');x.classList.remove('wrong')});const q=el(b.dataset.item);q&&q.classList.remove('bad','miss');o.onChange&&o.onChange(b.dataset.item)});
+ root.addEventListener('input',e=>{const i=e.target.closest('input[data-item]');if(!i)return;i.classList.remove('bad','ok');const q=el(i.dataset.item);q&&q.classList.remove('bad','miss');o.onChange&&o.onChange(i.dataset.item)});
+ const msg=root.querySelector('.qmsg'),btn=root.querySelector('.qsubmit'),res=root.querySelector('.qres'),steps=root.querySelector('.steps');
+ const setMsg=t=>{msg.innerHTML=t};
+ const setSteps=()=>{if(!steps)return;const sp=steps.querySelectorAll('span');sp.forEach((s,k)=>{s.className=k+1<S.step||S.done&&k+1<=S.step?'done':k+1===S.step?'on':''})};
+ setMsg(`Lần 1: làm hết ${N} câu rồi bấm <b>Nộp bài</b>.`);setSteps();
+ const active=()=>items.filter(it=>!S.ok[it.id]);
+ btn.addEventListener('click',()=>{
+  if(S.done)return;
+  if(S.step===3){reveal();return}
+  const list=active();
+  const empty=list.filter(it=>get(it)===null);
+  if(empty.length){empty.forEach(it=>{const q=el(it.id);q&&q.classList.add('miss')});const f=el(empty[0].id);f&&f.scrollIntoView({behavior:'smooth',block:'center'});toast('Em còn '+empty.length+' câu chưa làm nhé!');return}
+  list.forEach(it=>{const r=right(it);S.ok[it.id]=r;mark(it,r);if(r)lockItem(it)});
+  const n=items.filter(it=>S.ok[it.id]).length;S.scores.push(n);
+  const nm=S.step;
+  if(n===N){S.step=nm;reveal();return}
+  if(nm===1){
+   S.step=2;setSteps();
+   setMsg(`📝 Lần 1: đúng <b>${n}/${N}</b>. Lần 2: chỉ sửa <b>${N-n}</b> câu sai (màu hồng) rồi bấm Nộp bài lần 2.`);
+   btn.textContent='Nộp bài lần 2 ✔';
+   const f=el(active()[0].id);f&&f.scrollIntoView({behavior:'smooth',block:'center'});
+   toast(`Lần 1: đúng ${n}/${N}. Em sửa câu sai nhé!`);
+  }else{
+   S.step=3;setSteps();items.forEach(lockItem);
+   setMsg(`📝 Lần 1: ${S.scores[0]}/${N} · Lần 2: <b>${n}/${N}</b>. Bấm nút để xem đáp án và giải thích.`);
+   btn.textContent='Lần 3: Xem đáp án & giải thích 📘';btn.classList.add('gold');
+   toast(`Lần 2: đúng ${n}/${N}.`);
+  }
+  o.onScore&&o.onScore(n);
+ });
+ function reveal(){
+  S.done=true;setSteps();btn.classList.add('hidden');
+  items.forEach(it=>{lockItem(it);const ok=S.ok[it.id];const fb=root.querySelector(`[data-fb="${it.id}"]`);
+   let yours='';
+   if(it.type==='mcq'){root.querySelectorAll(`.opt[data-item="${it.id}"]`).forEach(b=>{b.classList.remove('wrong');if(+b.dataset.j===it.ans)b.classList.add('right');else if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong')})}
+   else if(it.type==='text'&&!ok){const i=root.querySelector(`input[data-item="${it.id}"]`);yours=i.value;i.value=it.show;i.classList.remove('bad');i.classList.add('shown')}
+   if(H.reveal)yours=H.reveal(it,ok)||yours;
+   if(fb)fb.innerHTML=(ok?`<span class="k ok">✔ Đúng.</span> `:`<span class="k bad">✘ Chưa đúng${yours?` (em chọn: “${esc(yours)}”)`:''}.</span> Đáp án: <b>${esc(it.show)}</b>. `)+'<br>💡 '+(it.why||'');
+  });
+  const n=items.filter(it=>S.ok[it.id]).length,p=Math.round(n/N*100);
+  const nm=($('name')||{}).value||'';
+  const praise=p===100?'Xuất sắc! 🌟':p>=80?'Giỏi lắm! 👏':p>=50?'Cố gắng tốt! 💪':'Em đọc kỹ giải thích nhé! 📘';
+  res.innerHTML=`<div class="score"><div class="big" style="--p:${p}"><div>${n}/${N}<small>câu đúng</small></div></div><div><p class="big-msg">${nm?esc(nm)+' ơi, ':''}${praise}</p><div class="chips"><span class="chip n">Lần 1: ${S.scores[0]}/${N}</span>${S.scores.length>1?`<span class="chip ok">Lần 2: ${S.scores[1]}/${N}</span>`:''}${N-n?`<span class="chip bad">Còn sai: ${N-n}</span>`:''}</div><p style="margin:4px 0 10px">Xem đáp án và giải thích tiếng Việt dưới mỗi câu.</p><button class="btn ghost qreset" type="button">↺ Làm lại từ đầu</button></div></div>`;
+  res.classList.remove('hidden');
+  res.querySelector('.qreset').addEventListener('click',()=>o.reset?o.reset():location.reload());
+  setMsg(`✅ Kết quả: <b>${n}/${N}</b> câu đúng.`);
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+  o.onFinish&&o.onFinish(n);
+ }
+ return S;
+}
+
+const showPane=id=>{const t=document.getElementById(id);if(!t)return;const g=t.dataset.g;document.querySelectorAll(`.pane[data-g="${g}"]`).forEach(p=>p.classList.toggle('hidden',p!==t));document.querySelectorAll(`.ptabs button[data-p][data-g="${g}"]`).forEach(b=>b.classList.toggle('on',b.dataset.p===id))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;showPane(b.dataset.p);if(b.dataset.top){const n=document.querySelector('.ptabs');n&&window.scrollTo({top:n.getBoundingClientRect().top+scrollY-4,behavior:'smooth'})}});
+{const _si=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){let p=this.closest('.pane');while(p){if(p.classList.contains('hidden'))showPane(p.id);p=p.parentElement&&p.parentElement.closest('.pane')}return _si.apply(this,a)}}
+const CARDS=[{"w": "basement", "p": "noun", "ipa": "/ˈbeɪsmənt/", "img": "<span class=\"emo\">🏚️<\/span>", "d": "A room under a house, below the ground.", "vi": "tầng hầm", "e": "This room is under the house.", "a": "audio/w01.mp3", "ad": "audio/d01.mp3", "ae": "audio/e01.mp3"}, {"w": "shower", "p": "noun", "ipa": "/ˈʃaʊər/", "img": "<span class=\"emo\">🚿<\/span>", "d": "You stand under this to wash your body with water.", "vi": "vòi hoa sen", "e": "I have a shower every morning.", "a": "audio/w02.mp3", "ad": "audio/d02.mp3", "ae": "audio/e02.mp3"}, {"w": "sports centre", "p": "noun", "ipa": "/ˈspɔːts ˌsentər/", "img": "<span class=\"emo\">🏟️<\/span>", "d": "A building where people go to play sports and swim.", "vi": "trung tâm thể thao", "e": "Do you like going to the sports centre?", "a": "audio/w03.mp3", "ad": "audio/d03.mp3", "ae": "audio/e03.mp3"}, {"w": "hockey", "p": "noun", "ipa": "/ˈhɒki/", "img": "<span class=\"emo\">🏑<\/span>", "d": "A sport. Players hit a small ball with long sticks.", "vi": "khúc côn cầu", "e": "I'm better at hockey.", "a": "audio/w04.mp3", "ad": "audio/d04.mp3", "ae": "audio/e04.mp3"}, {"w": "swimsuit", "p": "noun", "ipa": "/ˈswɪmsuːt/", "img": "<span class=\"emo\">👙<\/span>", "d": "Clothes that you wear when you go swimming.", "vi": "đồ bơi", "e": "It's not my swimsuit.", "a": "audio/w05.mp3", "ad": "audio/d05.mp3", "ae": "audio/e05.mp3"}, {"w": "present", "p": "noun", "ipa": "/ˈpreznt/", "img": "<span class=\"emo\">🎁<\/span>", "d": "A thing that you give to someone on their birthday.", "vi": "món quà", "e": "They wanted to buy a birthday present for Mum.", "a": "audio/w06.mp3", "ad": "audio/d06.mp3", "ae": "audio/e06.mp3"}, {"w": "cook", "p": "verb", "ipa": "/kʊk/", "img": "<span class=\"emo\">👨‍🍳<\/span>", "d": "To make food hot so you can eat it.", "vi": "nấu ăn", "e": "I need to go home to cook dinner.", "a": "audio/w07.mp3", "ad": "audio/d07.mp3", "ae": "audio/e07.mp3"}, {"w": "bottle", "p": "noun", "ipa": "/ˈbɒtl/", "img": "<span class=\"emo\">🍾<\/span>", "d": "A tall thing made of glass or plastic for water or juice.", "vi": "cái chai", "e": "I went to get a bottle of water.", "a": "audio/w08.mp3", "ad": "audio/d08.mp3", "ae": "audio/e08.mp3"}, {"w": "terrible", "p": "adjective", "ipa": "/ˈterəbl/", "img": "<span class=\"emo\">😫<\/span>", "d": "Very, very bad.", "vi": "tồi tệ", "e": "This is terrible!", "a": "audio/w09.mp3", "ad": "audio/d09.mp3", "ae": "audio/e09.mp3"}, {"w": "laugh", "p": "verb", "ipa": "/lɑːf/", "img": "<span class=\"emo\">😂<\/span>", "d": "To make a happy sound when something is funny.", "vi": "cười", "e": "Lily and Dad laughed.", "a": "audio/w10.mp3", "ad": "audio/d10.mp3", "ae": "audio/e10.mp3"}, {"w": "bat", "p": "noun", "ipa": "/bæt/", "img": "<span class=\"emo\">🦇<\/span>", "d": "A small animal that flies at night.", "vi": "con dơi", "e": "Bats sleep in the day.", "a": "audio/w11.mp3", "ad": "audio/d11.mp3", "ae": "audio/e11.mp3"}, {"w": "jungle", "p": "noun", "ipa": "/ˈdʒʌŋɡl/", "img": "<span class=\"emo\">🌴<\/span>", "d": "A hot forest with lots of tall trees and plants.", "vi": "rừng rậm", "e": "Some bats live in jungles.", "a": "audio/w12.mp3", "ad": "audio/d12.mp3", "ae": "audio/e12.mp3"}, {"w": "juice", "p": "noun", "ipa": "/dʒuːs/", "img": "<span class=\"emo\">🧃<\/span>", "d": "A drink made from fruit.", "vi": "nước ép", "e": "Big bats drink juice that they find in flowers.", "a": "audio/w13.mp3", "ad": "audio/d13.mp3", "ae": "audio/e13.mp3"}, {"w": "mouse (mice)", "p": "noun", "ipa": "/maʊs/ – /maɪs/", "img": "<span class=\"emo\">🐭<\/span>", "d": "A very small animal with a long tail.", "vi": "con chuột", "e": "Small bats sometimes eat mice.", "a": "audio/w14.mp3", "ad": "audio/d14.mp3", "ae": "audio/e14.mp3"}, {"w": "countryside", "p": "noun", "ipa": "/ˈkʌntrisaɪd/", "img": "<span class=\"emo\">🌄<\/span>", "d": "The land outside towns and cities, with fields and farms.", "vi": "vùng nông thôn", "e": "Julia's home was in the countryside.", "a": "audio/w15.mp3", "ad": "audio/d15.mp3", "ae": "audio/e15.mp3"}, {"w": "rabbit", "p": "noun", "ipa": "/ˈræbɪt/", "img": "<span class=\"emo\">🐇<\/span>", "d": "A small animal with long ears. It hops.", "vi": "con thỏ", "e": "They saw a white rabbit.", "a": "audio/w16.mp3", "ad": "audio/d16.mp3", "ae": "audio/e16.mp3"}, {"w": "scarf", "p": "noun", "ipa": "/skɑːf/", "img": "<span class=\"emo\">🧣<\/span>", "d": "A long piece of clothing you wear round your neck.", "vi": "khăn quàng", "e": "It was a beautiful white scarf!", "a": "audio/w17.mp3", "ad": "audio/d17.mp3", "ae": "audio/e17.mp3"}, {"w": "neck", "p": "noun", "ipa": "/nek/", "img": "<span class=\"emo\">🦒<\/span>", "d": "The part of your body between your head and your shoulders.", "vi": "cổ", "e": "Julia put the scarf round her neck.", "a": "audio/w18.mp3", "ad": "audio/d18.mp3", "ae": "audio/e18.mp3"}, {"w": "surprised", "p": "adjective", "ipa": "/səˈpraɪzd/", "img": "<span class=\"emo\">😲<\/span>", "d": "How you feel when something happens that you didn't think would happen.", "vi": "ngạc nhiên", "e": "Aunt Lily looked very surprised.", "a": "audio/w19.mp3", "ad": "audio/d19.mp3", "ae": "audio/e19.mp3"}, {"w": "umbrella", "p": "noun", "ipa": "/ʌmˈbrelə/", "img": "<span class=\"emo\">☂️<\/span>", "d": "You hold this over your head when it rains.", "vi": "cái ô", "e": "The two umbrellas are very wet.", "a": "audio/w20.mp3", "ad": "audio/d20.mp3", "ae": "audio/e20.mp3"}];
+let order=CARDS.map((_,i)=>i),cur=0,seen=new Set(),autoT=null;
+const au=new Audio();
+const play=(src,btn)=>new Promise(res=>{document.querySelectorAll('.snd.on').forEach(b=>b.classList.remove('on'));au.pause();au.src=src;btn&&btn.classList.add('on');au.onended=()=>{btn&&btn.classList.remove('on');res()};au.onerror=()=>{btn&&btn.classList.remove('on');toast('Không phát được âm thanh');res()};au.play().catch(()=>{btn&&btn.classList.remove('on');res()})});
+function show(){const c=CARDS[order[cur]];$('flip').classList.remove('back');$('fw').textContent=c.w;$('fip').textContent=c.ipa;$('fp').textContent=c.p;$('pic').innerHTML=c.img;$('fd').textContent=c.d;$('fv').textContent='🇻🇳 '+c.vi;$('fe').textContent='e.g. '+c.e;$('cnt').textContent=(cur+1)+' / '+CARDS.length;seen.add(order[cur]);
+ $('dots').innerHTML=order.map((k,i)=>`<button type="button" data-i="${i}" class="${i===cur?'cur':seen.has(k)?'seen':''}" aria-label="Thẻ ${i+1}">${i+1}</button>`).join('')}
+$('flip').onclick=()=>$('flip').classList.toggle('back');
+$('prev').onclick=()=>{cur=(cur-1+CARDS.length)%CARDS.length;show()};
+$('next').onclick=()=>{cur=(cur+1)%CARDS.length;show()};
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;show()}};
+$('shuf').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}cur=0;show();toast('Đã trộn thẻ!')};
+$('sw').onclick=()=>{$('flip').classList.remove('back');play(CARDS[order[cur]].a,$('sw'))};
+$('sd').onclick=()=>{$('flip').classList.add('back');play(CARDS[order[cur]].ad,$('sd'))};
+$('se').onclick=()=>{$('flip').classList.add('back');play(CARDS[order[cur]].ae,$('se'))};
+$('sb').onclick=async()=>{const c=CARDS[order[cur]];$('flip').classList.remove('back');await play(c.a,$('sb'));$('flip').classList.add('back');await play(c.ad,$('sb'));await play(c.ae,$('sb'))};
+$('auto').onclick=async()=>{if(autoT){autoT=null;$('auto').textContent='🔁 Tự lật';au.pause();return}autoT=1;$('auto').textContent='⏸ Dừng';
+ while(autoT){const c=CARDS[order[cur]];$('flip').classList.remove('back');await play(c.a,$('sw'));if(!autoT)break;await new Promise(r=>setTimeout(r,900));if(!autoT)break;$('flip').classList.add('back');await play(c.ad,$('sd'));if(!autoT)break;await play(c.ae,$('se'));if(!autoT)break;await new Promise(r=>setTimeout(r,1500));if(!autoT)break;cur=(cur+1)%CARDS.length;show()}};
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '){e.preventDefault();$('flip').click()}});
+$('list').innerHTML=CARDS.map((c,i)=>`<div class="li"><div class="pic">${c.img}</div><div><div class="t">${i+1}. ${esc(c.w)} <button class="snd" type="button" data-a="${i}" style="min-width:30px;min-height:30px;font-size:13px;padding:2px 8px" aria-label="Nghe ${esc(c.w)}">🔊</button></div><div class="ip">${esc(c.ipa)} · ${esc(c.p)}</div><div class="s">${esc(c.d)} <button class="snd" type="button" data-d="${i}" style="min-width:30px;min-height:30px;font-size:13px;padding:2px 8px" aria-label="Nghe định nghĩa">🔊</button></div><div class="v">${esc(c.vi)}</div></div></div>`).join('');
+$('list').onclick=e=>{const b=e.target.closest('.snd');if(!b)return;if(b.dataset.a!==undefined)play(CARDS[+b.dataset.a].a,b);else play(CARDS[+b.dataset.d].ad,b)};
+show();
+
+}
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
