@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 – Listening Part 2 – The science club · PEEKABOO Compact KET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css"><link rel="stylesheet" href="../assets/extra.css">
+<script src="../assets/peek.js"></script></head><body>
+<div class="zbar"><a class="home" href="../">🏠 GRF KET B1 · Day 3–4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page"><header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>GRF KET B1 · DAY 3–4</span><h1>Bài 5 · Listening Part 2 – The science club</h1><p class="sub">6 chỗ trống · nghe 2 lần</p></div><div class="mascot" aria-hidden="true">👂</div></div></header><main class="wrap"><section class="card"><h2><span class="tag">Listening Part 2</span> Listen and complete the notes</h2><div class="rub"><p>👉 Đọc form trước, đoán loại thông tin cần điền (ngày, giờ, số, tên). Tên riêng sẽ được <b>đánh vần</b>.</p></div><div class="psg"><p style="text-align:center"><audio controls preload="none" src="audio/listen.mp3" style="width:100%;max-width:520px"></audio><br><small>🎧 Nghe 2 lần. Viết 1 từ / số / ngày / giờ.</small></p><b>AFTER-SCHOOL CLUB</b>
+Club: Science club</div><div class="qs" id="qs"></div><div id="fm"></div></section>
+<script>window.HINT=true;function gapQ(box,G){return G.map((g,i)=>{
+ const mark=PK.h('span',{class:'mark'});const fb=PK.h('div',{class:'fb',hidden:true,html:'<span class="k">Đáp án: '+g[2][0]+'</span><br>'+(g[3]||'')});
+ const inp=PK.mkGap(Math.max(6,g[2][0].length*0.62+2));
+ const line=PK.h('div',{style:'line-height:2.3',html:''});line.append(...PK.h('span',{html:g[0]}).childNodes);line.append(inp);line.append(...PK.h('span',{html:g[1]}).childNodes);
+ const q=PK.h('div',{class:'q'},PK.h('div',{class:'qt'},PK.h('span',{class:'qn'},g[4]||i+1),line,mark),fb);box.append(q);
+ const it=PK.gapItem(inp,{a:g[2]},{fb,hintOnRetry:!!window.HINT});const m0=it.mark,r0=it.retry,rs0=it.reset,lk0=it.lock;
+ it.mark=ok=>{m0(ok);q.classList.toggle('ok',ok);q.classList.toggle('bad',!ok);mark.className='mark '+(ok?'ok':'bad');mark.textContent=ok?'✓ Đúng':'✗ Sai'};
+ it.retry=()=>{r0();q.classList.remove('bad');mark.textContent=''};it.lock=b=>{lk0(b);q.classList.toggle('lock',b&&it.ok)};
+ it.reset=()=>{rs0();q.className='q';mark.textContent=''};const rv=it.reveal;it.reveal=()=>{rv();q.classList.add('final')};return it})}const G=[["First meeting: Wednesday ", " January", ["14th", "14", "fourteenth", "14 th"], "Nghe: “Wednesday the <b>fourteenth</b> of January”.", 1], ["Room: the ", " room", ["chemistry"], "Bẫy: “not in the library” → <b>chemistry</b> room.", 2], ["Starts at: ", " p.m.", ["3.15", "3:15", "quarter past three", "3 15"], "“starts at <b>quarter past three</b>” = 3.15. (4.30 là giờ kết thúc.)", 3], ["Bring: a ", "", ["notebook"], "“bring a <b>notebook</b>”. Không cần ruler.", 4], ["Cost per week: £", "", ["2.50", "2,50", "2.5"], "“two pounds fifty” = <b>£2.50</b>.", 5], ["Teacher's name: Mrs ", "", ["Parkes"], "Tên được đánh vần: <b>P-A-R-K-E-S</b>.", 6]];const items=gapQ(document.getElementById('qs'),G);PK.flow(document.getElementById('fm'),items);</script><nav class="nav"><a href="../bai-4/">← Bài 4</a><a href="../">Danh sách bài →</a></nav></main></div><script src="../../lookup/lookup.js" defer></script>
+</body></html>
