@@ -1,0 +1,218 @@
+{
+ "slug": "superkids-a",
+ "book": "SUPERKIDS A",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "SHAPES",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "ALL ABOUT ME",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "ALPHABET",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "fix": {},
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "Shapes",
+   "guid": "e879d283e85840a8b52def8d862f7481",
+   "emoji": "🔺"
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "Triangle and rectangle",
+   "guid": "0db348dc474d46138312b48f90442640",
+   "emoji": "🍕"
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "Oval, circle and square",
+   "guid": "ea467610cfdf4a0489a2c5bcf23d1f43",
+   "emoji": "🥚"
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "This is a heart. I can see a strawberry",
+   "guids": [
+    "4d3434daa6524a0293339aa9eca1ad81",
+    "1ab80426310a416eacbd5ac9371e5a43"
+   ],
+   "emoji": "❤️",
+   "pres": true
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "School things, toys, animals, colors, food",
+   "guid": "0e689ed99e4a40bbb639ea8c5584dd9f",
+   "emoji": "🎒"
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "I have a pencil. I have two books",
+   "guid": "be88498b8878446ca2cf43bfb6529b7f",
+   "emoji": "✏️"
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "I like many animals",
+   "guid": "0d2034704c2d46d7bedb9ca7c6833716",
+   "emoji": "🐘"
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "All about me",
+   "guid": "20f85752cf644a90bbee4655013272b8",
+   "emoji": "🎤",
+   "pres": true
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "Alphabet A – L",
+   "guid": "8bd678f7ae3a47589d5ebaf9a9fbbf7c",
+   "emoji": "🔤",
+   "join": true
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "Alphabet M – Z",
+   "guid": "18660e42888b4f369331cafda4b5659c",
+   "emoji": "🔠",
+   "join": true
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "Alphabet A – Z",
+   "guid": "987114ab0f0f44dc88469d27019c5a20",
+   "emoji": "🅰️",
+   "join": true
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "Spelling",
+   "guid": "4672845c860a4162b9e5547dfb30417c",
+   "emoji": "🎤",
+   "pres": true,
+   "extra": [
+    {
+     "word": "cat",
+     "like": "C – cat"
+    },
+    {
+     "word": "egg",
+     "like": "E – egg"
+    },
+    {
+     "word": "hat",
+     "like": "H – hat"
+    },
+    {
+     "word": "box",
+     "like": "X – box"
+    },
+    {
+     "word": "mom",
+     "like": "M – mom"
+    },
+    {
+     "word": "lion",
+     "like": "L – lion"
+    },
+    {
+     "word": "kite",
+     "like": "K – kite"
+    },
+    {
+     "word": "nose",
+     "like": "N – nose"
+    }
+   ]
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hello everyone!",
+   "My name is Sofia, and I'm six years old.",
+   "Today, I'll talk about shapes.",
+   "This is a rectangle. It's blue. I can see a robot, a door, a pencil case, a book, a desk, and a bag.",
+   "This is a triangle. It's green. I can see a pizza and a sandwich.",
+   "This is a square. It's red. I can see a window and a chair.",
+   "This is a circle. It's yellow. I can see an apple, a ball, and a hamburger.",
+   "This is an oval. It's green. I can see a balloon and two eggs.",
+   "This is a diamond. It's red. I can see a kite.",
+   "This is a star. It's yellow. I can see a starfish.",
+   "This is a heart. It's red. I can see a strawberry.",
+   "My favourite shape is a heart.",
+   "Thank you for listening to me. Goodbye!"
+  ],
+  "2": [
+   "Hello everyone, my name is Sarah.",
+   "I'm five years old.",
+   "Today, I'll talk all about me.",
+   "This is my bag. I have a pencil, two books, a notebook, two crayons, a pen, a ruler, and a pencil case.",
+   "My favorite school thing is a pencil because I can draw pictures.",
+   "This is my toy box. I have a robot, a teddy bear, a car, a ball, a balloon, and a kite.",
+   "My favorite toy is a teddy bear because I can hug it.",
+   "I like many animals. I like elephants, monkeys, birds, butterflies, bears, crocodiles, and lions.",
+   "My favorite animal is a butterfly because it's beautiful.",
+   "I like many colors. I like blue, yellow, orange, red, and pink.",
+   "My favorite color is blue. I have a blue pen, a blue robot, and a blue car.",
+   "I like many kinds of food, like pizza, chicken, burgers, eggs, and apples.",
+   "My favorite food is pizza because it's yummy.",
+   "Thank you for listening!"
+  ],
+  "3": [
+   "Hello everyone, my name is Rosy.",
+   "I am five years old.",
+   "Today, I will talk about the alphabet.",
+   "A – apple – A, A, A.",
+   "B – bat – B, B, B.",
+   "C – cat – C, C, C.",
+   "D – dog – D, D, D.",
+   "E – egg – E, E, E.",
+   "F – fish – F, F, F.",
+   "G – girl – G, G, G.",
+   "H – hat – H, H, H.",
+   "I – ill – I, I, I.",
+   "J – juice – J, J, J.",
+   "K – kite – K, K, K.",
+   "L – lion – L, L, L.",
+   "M – mom – M, M, M.",
+   "N – nose – N, N, N.",
+   "O – octopus – O, O, O.",
+   "P – pen – P, P, P.",
+   "Q – queen – Q, Q, Q.",
+   "R – rainbow – R, R, R.",
+   "S – strawberry – S, S, S.",
+   "T – turtle – T, T, T.",
+   "U – umbrella – U, U, U.",
+   "V – violin – V, V, V.",
+   "W – wall – W, W, W.",
+   "X – box – X, X, X.",
+   "Y – yo-yo – Y, Y, Y.",
+   "Z – zebra – Z, Z, Z.",
+   "My name is Rosy. R – O – S – Y.",
+   "Thank you for listening!"
+  ]
+ }
+}

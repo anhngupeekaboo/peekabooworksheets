@@ -50,5 +50,83 @@
    "grammar": "What is it?\n+ It's a robot.\nWhat color is it?\n+ It's grey.\nHow many robots do you have?\n+ I have seven robots.\nWhat can you do?\n+ I can control the robot.",
    "presentation": "Hello everyone!\nMy name is Sarah. I'm five years old.\nToday, I'll talk about my toys.\nIt's a dinosaur. It's blue. I can play with the dinosaur.\nIt's a car. It's blue. I can drive the car.\nIt's a balloon. It's red. I can blow up the balloon.\nIt's a train. I can control the train.\nIt's a teddy bear. It's brown. I can hug the teddy bear.\nIt's a robot. It's grey. I can control the robot.\nIt's a ball. I can bounce the ball.\nIt's a kite. I can fly the kite.\nIt's a doll. I can hug the doll.\nIt's a plane. I can control the plane.\nIt's a puppet. I can control the puppet.\nThank you for listening!"
   }
+ ],
+ "SMARTKIDS B": [
+  {
+   "topic": "FAMILY",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\ngrandpa\ngrandma\ndad\nmom\nbrother\nsister\nbaby brother\nuncle\naunt\nDAY 3-4\nThis is my grandpa\nThis is my grandma\nThis is my dad\nThis is my mom\nThis is my brother\nThis is my sister\nThis is my baby brother\nThis is my uncle\nThis is my aunt\nDAY 5-6\ntall\nshort\nold\nyoung\nbig\nsmall\nbeautiful\nhandsome\nThis is a man. He is old\nThis is a woman. She is old\nDAY 7-8\nMy grandpa is old\nMy grandma is old\nMy dad is tall\nMy mom is short\nMy brother is handsome\nMy sister is beautiful\nMy baby brother is young",
+   "grammar": "Who is this?\n+ This is my grandpa.\nWhat does he look like?\n+ He is old.\nHow many people are there in your family?\n+ There are four.\nWho are they?\n+ My dad, my mom, my baby brother and me.",
+   "presentation": "Hello everyone! My name is Sarah.\nI am five years old.\nToday, I will talk about my family tree.\nThere are seven people in my family.\nThis is my grandpa. My grandpa is old.\nThis is my grandma. My grandma is old.\nThis is my dad. My dad is tall.\nThis is my mom. My mom is short.\nThis is my brother. My brother is handsome.\nThis is my sister. My sister is beautiful.\nThis is my baby brother. My baby brother is young.\nThank you for listening. Goodbye!"
+  },
+  {
+   "topic": "FEELINGS",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nhappy\nsad\nhungry\nthirsty\nhot\ncold\nangry\ngreat\nDAY 11-12\nI am happy\nI am sad\nI am hungry\nI am thirsty\nI am hot\nI am cold\nI am angry\nI am great\nDAY 13-14\nAnna is sad\nMy sister is angry\nTom is hungry\nMy brother is cold\nMy cat is hot\nMy friends are thirsty\nMy family is happy\nDAY 15-16\nI am great\nShe is sad\nShe is angry\nHe is hungry\nHe is cold\nIt is hot\nThey are thirsty\nWe are happy",
+   "grammar": "How are you?\n+ I am happy.\nI am / You are / We are / They are\nHe is / She is / It is\nThis is Anna. She is sad.\nThese are my friends. They are thirsty.",
+   "presentation": "Hello everyone!\nToday, I feel great.\nI want to talk about feelings.\nThis is Anna. She is sad.\nThis is my sister. She is angry.\nThis is Tom. He is hungry.\nThis is my brother. He is cold.\nThis is my cat. It is hot.\nThese are my friends. They are thirsty.\nThis is my family. We are happy.\nThank you for listening!"
+  },
+  {
+   "topic": "ANIMALS",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\ncrocodile\nhippo\nbird\nbear\ntiger\nlion\nkangaroo\npanda\nDAY 19-20\ndog\ncat\nbutterfly\nfish\nhorse\nelephant\nDAY 21-22\ncrawl\nrun\nfly\nroar\njump\nclimb\nswim\nstomp\nDAY 23-24\ncrocodile\nhippo\nbird\nbear\ntiger\nlion\nkangaroo\npanda\ndog\ncat",
+   "grammar": "What animal is it?\n+ It is a hippo.\nWhat can the hippo do?\n+ The hippo can run.\nCan you run like a hippo?\n+ Yes, I can. / No, I can't.",
+   "presentation": "Hello everyone! My name is Sarah.\nI am five years old.\nToday, I will talk about animals.\nIt's a lion. The lion can run and roar.\nIt's a panda. The panda can climb.\nIt's a tiger. The tiger can run and roar.\nIt's a butterfly. The butterfly can fly.\nIt's an elephant. The elephant can stomp.\nIt's a fish. The fish can swim.\nIt's a cat. The cat can climb.\nIt's a kangaroo. The kangaroo can jump.\nIt's a dog. The dog can run.\nIt's a bear. The bear can run.\nIt's a hippo. The hippo can run.\nIt's a crocodile. The crocodile can crawl.\nIt's a bird. The bird can fly.\nThank you for listening. Goodbye!"
+  }
+ ],
+ "SMARTKIDS C": [
+  {
+   "topic": "JOBS",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nwaiters\npupils\nbuilders\nvets\nteachers\nDAY 3-4\nThey bring food and drinks\nThey go to school\nThey read and write\nThey build houses\nThey help animals\nThey teach ABC and numbers\nDAY 5-6\nThey are waiters\nThey are pupils\nThey are builders\nThey are vets\nThey are teachers\nDAY 7-8\nwaiters\npupils\nbuilders\nvets\nteachers",
+   "grammar": "Who are they?\n+ They are waiters.\nWhat do they do?\n+ They bring food and drinks.",
+   "presentation": "Hello everyone!\nToday, I will tell you about jobs.\nThey are waiters. They bring food and drinks.\nThey are pupils. They go to school. They read and write.\nThey are builders. They build houses.\nThey are vets. They help animals.\nThey are teachers. They teach us ABC and numbers.\nThank you for listening!"
+  },
+  {
+   "topic": "CLOTHES",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\njumper\nshirt\njacket\nhat\nbelt\nsock\nI put on my hat\nI take off my jacket\nI put on my shoes\nI take off my hat\nDAY 11-12\nThe jumper is red\nThe shirt is blue\nThe jacket is brown\nThe hat is yellow\nThe belt is black\nThe socks are white\nDAY 13-14\nI have got a jumper. It's red\nI have got a shirt. It's blue\nI have got a jacket. It's brown\nI have got a hat. It's yellow\nI have got a belt. It's black\nI have got socks. They are white\nDAY 15-16\nMy jumper is red\nMy shirt is blue\nMy jacket is brown\nMy hat is yellow\nMy belt is black\nMy socks are white",
+   "grammar": "What color is the hat?\n+ It's yellow.\nI have got a jumper. It's red.\nI put on my hat. / I take off my jacket.",
+   "presentation": "Hello everyone! My name is Sarah.\nI am five years old.\nToday, I will talk about my clothes.\nI have got a jumper. It's red.\nI have got a shirt. It's blue.\nI have got a jacket. It's brown.\nI have got a hat. It's yellow.\nI have got a belt. It's black.\nI have got socks. They are white.\nI put on my hat. I take off my jacket.\nThank you for listening!"
+  },
+  {
+   "topic": "FOOD AND DRINK",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nraisins\nplum\ncrisps\ncake\nmilkshake\nyogurt\nmango\napple\nDAY 19-20\nI like raisins\nI don't like plum\nI like crisps\nI like cake\nI like milkshake\nI don't like yogurt\nI like mango\nI like apple\nDAY 21-22\nDo you like mango?\nDo you like cake?\nDo you like plums?\nDo you like crisps?\nDo you like yogurt?\nDo you like raisins?\nDo you like milkshake?\nDo you like apples?\nDAY 23-24\nThis is a raisin\nThis is a plum\nThese are crisps\nThis is a cake\nThis is milkshake\nThis is yogurt\nThis is a mango\nThis is an apple",
+   "grammar": "Do you like mango?\n+ Yes, I do. / No, I don't.\nI like cake. / I don't like plums.\nWhat food do you like?",
+   "presentation": "Hello everyone!\nMy name is Kelly. I am five years old.\nToday, I will talk about food and drinks.\nThis is a raisin. I like raisins.\nThis is a plum. I don't like plums.\nThese are crisps. I like crisps.\nThis is a cake. I like cakes.\nThis is milkshake. I like milkshake.\nThis is yogurt. I don't like yogurt.\nThis is a mango. I like mangoes.\nThis is an apple. I like apples.\nWhat food do you like?\nThank you for listening!"
+  }
+ ],
+ "SUPERKIDS A": [
+  {
+   "topic": "SHAPES",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\ncircle\ntriangle\nrectangle\nsquare\noval\nstar\ndiamond\nheart\nDAY 3-4\npizza\nsandwich\nrobot\ndoor\npencil case\nbook\ndesk\nbag\nDAY 5-6\negg\nballoon\napple\nball\nhamburger\nwindow\nchair\nDAY 7-8\nheart\nstar\ndiamond\npizza\nsandwich\nrobot\ndoor\npencil case\nbook\ndesk",
+   "grammar": "What shape is it?\n+ It's a circle.\nWhat color is it?\n+ It's yellow.\nWhat can you see?\n+ I can see an apple, a ball and a hamburger.",
+   "presentation": "Hello everyone!\nMy name is Sofia, and I'm six years old.\nToday, I'll talk about shapes.\nThis is a rectangle. It's blue. I can see a robot, a door, a pencil case, a book, a desk, and a bag.\nThis is a triangle. It's green. I can see a pizza and a sandwich.\nThis is a square. It's red. I can see a window and a chair.\nThis is a circle. It's yellow. I can see an apple, a ball, and a hamburger.\nThis is an oval. It's green. I can see a balloon and two eggs.\nThis is a diamond. It's red. I can see a kite.\nThis is a star. It's yellow. I can see a starfish.\nThis is a heart. It's red. I can see a strawberry.\nMy favourite shape is a heart.\nThank you for listening to me. Goodbye!"
+  },
+  {
+   "topic": "ALL ABOUT ME",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\npencil\nbook\nnotebook\ncrayon\npen\nruler\npencil case\nrobot\nteddy bear\ncar\nDAY 11-12\nI have a pencil\nI have two books\nI have a notebook\nI have two crayons\nI have a pen\nI have a ruler\nI have a pencil case\nI have a robot\nI have a teddy bear\nI have a car\nDAY 13-14\nelephants\nmonkeys\nbirds\nbutterflies\nbears\ncrocodiles\nlions\nblue\nyellow\norange\nDAY 15-16\nI like elephants\nI like monkeys\nI like birds\nI like butterflies\nI like bears\nI like crocodiles\nI like lions\nI like many colors\nI like pizza\nI like chicken",
+   "grammar": "What do you have?\n+ I have a pencil. / I have two books.\nWhat animals do you like?\n+ I like elephants.\nWhat is your favorite food?\n+ My favorite food is pizza because it's yummy.",
+   "presentation": "Hello everyone, my name is Sarah.\nI'm five years old.\nToday, I'll talk all about me.\nThis is my bag. I have a pencil, two books, a notebook, two crayons, a pen, a ruler, and a pencil case.\nMy favorite school thing is a pencil because I can draw pictures.\nThis is my toy box. I have a robot, a teddy bear, a car, a ball, a balloon, and a kite.\nMy favorite toy is a teddy bear because I can hug it.\nI like many animals. I like elephants, monkeys, birds, butterflies, bears, crocodiles, and lions.\nMy favorite animal is a butterfly because it's beautiful.\nI like many colors. I like blue, yellow, orange, red, and pink.\nMy favorite color is blue. I have a blue pen, a blue robot, and a blue car.\nI like many kinds of food, like pizza, chicken, burgers, eggs, and apples.\nMy favorite food is pizza because it's yummy.\nThank you for listening!"
+  },
+  {
+   "topic": "ALPHABET",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nA – apple\nB – bat\nC – cat\nD – dog\nE – egg\nF – fish\nG – girl\nH – hat\nI – ill\nJ – juice\nDAY 19-20\nM – mom\nN – nose\nO – octopus\nP – pen\nQ – queen\nR – rainbow\nS – strawberry\nT – turtle\nU – umbrella\nV – violin\nDAY 21-22\nA – apple\nB – bat\nC – cat\nD – dog\nE – egg\nF – fish\nG – girl\nH – hat\nI – ill\nJ – juice\nDAY 23-24\nbat\ndog\nfish\npen\ncat\negg\nhat\nbox\nmom\nlion",
+   "grammar": "What letter is this?\n+ It's letter A. A – apple.\nHow do you spell your name?\n+ R – O – S – Y.",
+   "presentation": "Hello everyone, my name is Rosy.\nI am five years old.\nToday, I will talk about the alphabet.\nA – apple – A, A, A.\nB – bat – B, B, B.\nC – cat – C, C, C.\nD – dog – D, D, D.\nE – egg – E, E, E.\nF – fish – F, F, F.\nG – girl – G, G, G.\nH – hat – H, H, H.\nI – ill – I, I, I.\nJ – juice – J, J, J.\nK – kite – K, K, K.\nL – lion – L, L, L.\nM – mom – M, M, M.\nN – nose – N, N, N.\nO – octopus – O, O, O.\nP – pen – P, P, P.\nQ – queen – Q, Q, Q.\nR – rainbow – R, R, R.\nS – strawberry – S, S, S.\nT – turtle – T, T, T.\nU – umbrella – U, U, U.\nV – violin – V, V, V.\nW – wall – W, W, W.\nX – box – X, X, X.\nY – yo-yo – Y, Y, Y.\nZ – zebra – Z, Z, Z.\nMy name is Rosy. R – O – S – Y.\nThank you for listening!"
+  }
  ]
 }
