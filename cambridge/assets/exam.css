@@ -148,21 +148,19 @@
 .clips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-top:6px}
 .clips>b{color:var(--deep);margin-right:4px}
 .clips .clip{padding:6px 10px;font-size:.92em}
-/* In đề: bản in giống giao diện bài trên website */
+/* In đề: giống tờ đề gốc, part nhiều trang gộp vào 1 trang A4 */
 @media print{
- #printArea.asweb{font:inherit;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #printArea.asweb .psec{background:#fff}
- #printArea.asweb .ph{font:10.5pt Nunito,Arial,sans-serif;color:#000}
- #printArea.asweb .card{max-width:none;margin:0 0 4mm;box-shadow:none;border:0;padding:0;border-radius:0}
- #printArea.asweb .card h2{font:800 16pt/1.2 "Baloo 2",sans-serif;color:#32469D;margin:2mm 0 3mm}
- #printArea.asweb .rub{background:none;border:0;padding:0;margin:0 0 3mm;font-size:12pt}
- #printArea.asweb .pg,#printArea.asweb .qa,#printArea.asweb .dl,#printArea.asweb tr,#printArea.asweb .ex0{break-inside:avoid}
- #printArea.asweb img{max-width:100%}
- #printArea.asweb .story{break-inside:auto}
- #printArea.asweb textarea{min-height:60mm;width:100%;border:1px solid #000;resize:none}
- #printArea.asweb button{box-shadow:none}
- body.printing,html:has(body.printing){background:#fff!important}
- #printArea.asweb .czbtn .gv{display:inline-block;min-width:26mm;color:transparent;border-bottom:1.5px solid #000}
- #printArea.asweb .czbtn{border:0;background:none}
- @page{margin:12mm}
+ html:has(body.printing),body.printing{background:#fff!important}
+ #printArea{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printArea .ph{border-bottom:0;font-size:11pt;margin-bottom:2mm}
+ #printArea h2{font:800 15pt/1.2 "Baloo 2",Arial,sans-serif;color:#000;margin:0 0 2mm}
+ #printArea .ppages{display:flex;flex-direction:column;align-items:center;gap:3mm;break-inside:avoid}
+ #printArea .ppages .pfig{margin:0;position:relative}
+ #printArea .ppages .pimg{margin:0;max-width:100%;width:auto;object-fit:contain}
+ #printArea .ppages.n1 .pimg{max-height:232mm}
+ #printArea .ppages.n2 .pimg{max-height:113mm}
+ #printArea .ppages.n3 .pimg{max-height:74mm}
+ #printArea .ppages.row{flex-direction:row;align-items:flex-start;justify-content:center}
+ #printArea .ppages.row .pfig{flex:1 1 0}
+ #printArea .ppages.row .pimg{width:100%;max-height:232mm}
 }
