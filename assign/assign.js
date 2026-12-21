@@ -17,7 +17,7 @@
   if (window.__pkAssign) return; window.__pkAssign = 1;
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? me.replace(/[^\/]*$/, '') : '';
-  /* Peekaboo center sheet "KẾT QUẢ BÀI GIAO"; a teacher can switch to their own in the dialog */
+  /* results go to the center's Google Sheet (Apps Script web app, see assign/apps-script.gs) */
   var DEFAULT_ENDPOINT = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   var OK_URL = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
   var LS = window.localStorage, SS = window.sessionStorage;
@@ -47,7 +47,6 @@
     '.pka-link{word-break:break-all;background:#f3fbf8;border:2px dashed #a8e6d2;border-radius:12px;padding:10px;font-size:14px;margin-top:8px}' +
     '.pka-err{color:#c2185b;font-weight:800;min-height:1.2em;margin-top:6px}' +
     '.pka-steps{margin:8px 0 0 0;padding-left:20px;font-size:15px}.pka-steps li{margin:3px 0}' +
-    '.pka-box details{margin-top:12px;background:#fff8e6;border-radius:12px;padding:8px 12px}.pka-box summary{cursor:pointer;font-weight:800}' +
     '.pka-bar{position:relative;z-index:2147482000;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(90deg,#17977a,#2fb391);color:#fff;font:700 14px/1.3 "Nunito",system-ui,sans-serif;padding:7px 12px}' +
     '.pka-toast{position:fixed;left:12px;bottom:12px;z-index:2147482500;background:#17977a;color:#fff;font:800 14px/1.3 "Nunito",system-ui,sans-serif;border-radius:999px;padding:9px 14px;box-shadow:0 6px 18px rgba(0,0,0,.2);transition:opacity .4s;pointer-events:none}' +
     '.pka-bar b{font-weight:900}.pka-bar .pka-sp{flex:1}' +
@@ -292,51 +291,19 @@
   }
 
   /* =================== TEACHER: 📤 Giao bài =================== */
-  function endpoint() { var u = (LS.getItem('pka-endpoint') || DEFAULT_ENDPOINT || '').trim(); return OK_URL.test(u) ? u : ''; }
-  function setupHtml(cur) {
-    return '<details' + (cur ? '' : ' open') + '><summary>⚙️ ' + (cur ? 'Đổi Google Sheet nhận kết quả' : 'Cài đặt 1 lần: kết nối Google Sheet nhận kết quả') + '</summary>' +
-      '<ol class="pka-steps"><li>Tạo một Google Sheet mới.</li><li>Trong Sheet: <b>Tiện ích mở rộng → Apps Script</b>, xoá code mẫu, dán đoạn code (bấm nút dưới để copy), bấm 💾.</li>' +
-      '<li><b>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</b>. Thực thi: <b>Tôi</b>. Ai có quyền: <b>Bất kỳ ai</b>. Bấm Triển khai và cấp quyền.</li>' +
-      '<li>Copy <b>URL ứng dụng web</b> và dán vào ô dưới.</li></ol>' +
-      '<div class="pka-row" style="margin-top:6px"><button type="button" class="pka-b g pka-code">📋 Copy code Apps Script</button></div>' +
-      '<label for="pka-u">URL ứng dụng web (https://script.google.com/macros/s/…/exec)</label><input id="pka-u" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(cur) + '">' +
-      '<div class="pka-row"><button type="button" class="pka-b g pka-test">🔌 Lưu &amp; kiểm tra</button></div></details>';
-  }
+  function endpoint() { return OK_URL.test(DEFAULT_ENDPOINT) ? DEFAULT_ENDPOINT : ''; }
   function teacherDialog() {
-    var cur = endpoint(), cls = LS.getItem('pka-class') || '';
-    var sheet = LS.getItem('pka-sheet') || '';
-    var m = modal('<h3>📤 Giao bài cho học sinh</h3><p><small>Học sinh mở link, nhập <b>Họ tên + Nickname</b>, làm bài. Điểm tự ghi vào Google Sheet: mỗi tuần một tab, thống kê tất cả học sinh luyện tập trong tuần.</small></p>' +
+    var cls = LS.getItem('pka-class') || '';
+    var m = modal('<h3>📤 Giao bài cho học sinh</h3>' +
       '<label for="pka-c">Lớp (không bắt buộc)</label><input id="pka-c" placeholder="VD: Flyers C – Thứ 3/5" value="' + esc(cls) + '">' +
       '<label for="pka-t">Tên bài giao</label><input id="pka-t" value="' + esc(pageTitle()) + '">' +
       '<div class="pka-row"><button type="button" class="pka-b pka-mk">🔗 Tạo link giao bài</button>' +
-      '<a class="pka-b p pka-sh" target="_blank" rel="noopener" style="text-decoration:none' + (sheet ? '' : ';display:none') + '" href="' + esc(sheet) + '">📊 Xem bảng kết quả</a>' +
       '<button type="button" class="pka-b g pka-x">Đóng</button></div>' +
-      '<div class="pka-err"></div><div class="pka-out"></div>' + setupHtml(cur));
+      '<div class="pka-err"></div><div class="pka-out"></div>');
     m.q('.pka-x').onclick = m.close;
-    m.q('.pka-code').onclick = function () {
-      var b = this; b.textContent = '⏳ Đang tải…';
-      fetch(BASE + 'apps-script.gs').then(function (r) { return r.text(); }).then(function (t) { b.textContent = '📋 Copy code Apps Script'; copy(t, b); }, function () { b.textContent = '⚠️ Không tải được code'; });
-    };
-    var shBtn = m.q('.pka-sh');
-    var test = function (u, done) {
-      fetch(u + '?ping=1').then(function (r) { return r.json(); }).then(function (j) {
-        if (j && j.sheet) { LS.setItem('pka-sheet', j.sheet); shBtn.href = j.sheet; shBtn.style.display = ''; }
-        done(true);
-      }, function () { done(false); });
-    };
-    if (cur && !LS.getItem('pka-sheet')) test(cur, function () {});
-    m.q('.pka-test').onclick = function () {
-      var u = m.q('#pka-u').value.trim(), err = m.q('.pka-err'), b = this;
-      if (!OK_URL.test(u)) { err.textContent = 'Link phải có dạng https://script.google.com/macros/s/…/exec'; return; }
-      LS.setItem('pka-endpoint', u); b.textContent = '⏳ Đang kiểm tra…'; err.textContent = '';
-      test(u, function (ok) {
-        b.textContent = ok ? '✓ Đã kết nối' : '🔌 Lưu & kiểm tra';
-        err.textContent = ok ? '' : 'Đã lưu link nhưng chưa kiểm tra được. Xem lại bước 3 (Ai có quyền: Bất kỳ ai).';
-      });
-    };
     m.q('.pka-mk').onclick = function () {
       var u = endpoint(), err = m.q('.pka-err');
-      if (!u) { err.textContent = 'Cô cài Google Sheet nhận kết quả trước nhé (phần ⚙️ bên dưới).'; m.q('details').open = true; m.q('#pka-u').focus(); return; }
+      if (!u) { err.textContent = 'Chưa kết nối được nơi nhận kết quả. Cô báo quản trị viên nhé.'; return; }
       err.textContent = '';
       var c = m.q('#pka-c').value.trim(), t = m.q('#pka-t').value.trim() || pageTitle();
       LS.setItem('pka-class', c);
@@ -347,7 +314,6 @@
       out.querySelector('.pka-link').textContent = link;
       out.querySelector('a').href = link;
       var cp = out.querySelector('.pka-cp'); cp.onclick = function () { copy(link, cp); }; copy(link, cp);
-      if (!LS.getItem('pka-sheet')) test(u, function () {});
     };
   }
 

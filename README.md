@@ -22,10 +22,9 @@ alone, so exercises work as before.
 Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 
 - **Giáo viên:** bấm **📤 Giao bài** (góc dưới bên trái) → nhập lớp + tên bài →
-  **Tạo link giao bài** → link được copy để gửi học sinh. Lần đầu cần dán URL
-  Google Apps Script (hướng dẫn ngay trong hộp thoại; code ở
-  `assign/apps-script.gs`). URL được lưu trên máy giáo viên và nằm trong link,
-  nên mỗi giáo viên có thể dùng Google Sheet riêng.
+  **Tạo link giao bài** → link được copy để gửi học sinh. Hộp thoại không hiện
+  hướng dẫn cài đặt hay link bảng kết quả. Nơi nhận kết quả là `DEFAULT_ENDPOINT`
+  trong `assign/assign.js` (Apps Script ở `assign/apps-script.gs`).
 - **Học sinh:** mở link → nhập Họ tên Tiếng Việt + Nickname (nhớ trên máy) →
   điểm Lần 1 và kết quả cuối tự gửi về Sheet. Đi tiếp sang các bài con trong
   cùng thư mục vẫn giữ chế độ giao bài.
