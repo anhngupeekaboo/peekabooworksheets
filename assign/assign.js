@@ -344,7 +344,10 @@
   /* Same teacher password as the Cambridge answer keys (sha-256 below). Students never see
      Giao bài or any 🖨 print button; a teacher unlocks them once per browser. */
   var GV = 'pk-gv', TK = 'pk-teacher', TH = 'd0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
-  function isTeacher() { return !A && LS.getItem(GV) === TH; }
+  /* Teacher mode lasts only for this tab (sessionStorage): closing the tab or the browser
+     asks for the password again. Clear the old remembered flag left by earlier versions. */
+  try { LS.removeItem(GV); } catch (e) {}
+  function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
   function sha(t) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
       return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
@@ -363,7 +366,7 @@
       .observe(document.body, { childList: true, subtree: true });
   }
   function loginDialog() {
-    var m = modal('<h3>🔑 Chế độ giáo viên</h3><p>Nhập mật khẩu giáo viên để mở nút Giao bài và In đề.</p>' +
+    var m = modal('<h3>🔑 Chế độ giáo viên</h3><p>Nhập mật khẩu giáo viên để mở nút Giao bài và In đề. Đóng tab là phải nhập lại.</p>' +
       '<label for="pka-pw">Mật khẩu</label><input id="pka-pw" type="password" autocomplete="current-password">' +
       '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-ok">Mở chế độ giáo viên</button>' +
       '<button type="button" class="pka-b g pka-x">Đóng</button></div>');
@@ -373,7 +376,7 @@
     var go = function () {
       sha(inp.value.trim()).then(function (h) {
         if (h !== TH) { err.textContent = 'Sai mật khẩu giáo viên.'; return; }
-        LS.setItem(GV, TH); try { sessionStorage.setItem(TK, TH); } catch (e) {}
+        try { sessionStorage.setItem(TK, TH); } catch (e) { err.textContent = 'Trình duyệt này chưa hỗ trợ, cô thử Chrome nhé.'; return; }
         location.reload();
       }, function () { err.textContent = 'Trình duyệt này chưa hỗ trợ, cô thử Chrome nhé.'; });
     };
@@ -381,7 +384,7 @@
     inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
   }
   function logout() {
-    LS.removeItem(GV); try { sessionStorage.removeItem(TK); } catch (e) {}
+    try { LS.removeItem(GV); sessionStorage.removeItem(TK); } catch (e) {}
     location.reload();
   }
 
