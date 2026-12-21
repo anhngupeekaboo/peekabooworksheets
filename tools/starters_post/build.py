@@ -99,7 +99,10 @@ def header(t, spec, n, title, sub, rub):
              f'<div class="crumb"><a href="../">GRF Starters C · Day {spec.DAY} · {html.escape(spec.SHORT)}</a> · Bài {n}</div>', t)
     t = sub1(r'<h1>[^<]*</h1><p class="sub">[^<]*</p>',
              f'<h1>Bài {n} – {html.escape(title)}</h1><p class="sub">{html.escape(sub)}</p>', t)
-    t, k = re.subn(r'(<div class="rub"[^>]*>)<p>.*?</p>(</div>)', lambda m: m.group(1) + rub + m.group(2), t, count=1, flags=re.S)
+    if rub is None:
+        k = 1
+    else:
+        t, k = re.subn(r'(<div class="rub"[^>]*>)<p>.*?</p>(</div>)', lambda m: m.group(1) + rub + m.group(2), t, count=1, flags=re.S)
     assert k == 1, 'rub not found'
     t = re.sub(r'<p class="foot">[^<]*</p>',
                f'<p class="foot">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge Pre A1 Starters · {html.escape(spec.SOURCE)}</p>', t)
