@@ -13,6 +13,7 @@
  *  5. Copy "URL ứng dụng web" (https://script.google.com/macros/s/…/exec)
  *     và dán vào ô "Link Google Sheet" trong nút 📤 Giao bài trên trang bài tập.
  *
+ * Cột Giáo viên lấy từ ô "Tên giáo viên" khi tạo link giao bài.
  * Cột Level (Starters, Movers, Flyers, KET, PET, IELTS…) và Part (Reading Part 3,
  * Listening Part 2…) do trang bài tập tự nhận.
  *
@@ -27,8 +28,8 @@
  * số tuần có luyện tập, số bài, điểm TB và số bài từng tháng.
  */
 var TZ = 'Asia/Ho_Chi_Minh';
-var HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Level', 'Part', 'Ngày giờ nộp', 'Bài được giao', 'Phần / bài tập', 'Lần 1', 'Kết quả cuối', 'Số câu', '% đúng', 'Link bài', 'Mã lượt làm'];
-var C = { name: 0, nick: 1, cls: 2, level: 3, part: 4, date: 5, task: 6, sec: 7, first: 8, last: 9, total: 10, pct: 11, url: 12, id: 13 };
+var HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Giáo viên', 'Level', 'Part', 'Ngày giờ nộp', 'Bài được giao', 'Phần / bài tập', 'Lần 1', 'Kết quả cuối', 'Số câu', '% đúng', 'Link bài', 'Mã lượt làm'];
+var C = { name: 0, nick: 1, cls: 2, gv: 3, level: 4, part: 5, date: 6, task: 7, sec: 8, first: 9, last: 10, total: 11, pct: 12, url: 13, id: 14 };
 var FIRST_ROW = 4;
 var SUM_COL = HEAD.length + 2; // weekly per-student table starts two columns after the data
 
@@ -51,7 +52,7 @@ function doPost(e) {
     if (d.type === 'feedback') { feedback_(ss, now, d, name, nick); return json_({ ok: true }); }
     var first = num_(d.first), last = num_(d.latest), total = num_(d.total);
     var row = [];
-    row[C.name] = name; row[C.nick] = nick; row[C.cls] = clean_(d.cls, 60);
+    row[C.name] = name; row[C.nick] = nick; row[C.cls] = clean_(d.cls, 60); row[C.gv] = clean_(d.gv, 60);
     row[C.level] = clean_(d.level, 30); row[C.part] = clean_(d.ppart, 60);
     row[C.date] = now; row[C.task] = clean_(d.task, 200); row[C.sec] = clean_(d.part, 200);
     row[C.first] = first; row[C.last] = last; row[C.total] = total;
@@ -79,6 +80,11 @@ function weekSheet_(ss, d) {
   var title = 'Tuần ' + Utilities.formatDate(mon, 'UTC', 'dd.MM') + ' – ' + Utilities.formatDate(sun, 'UTC', 'dd.MM.yyyy');
   var sh = ss.getSheetByName(title);
   if (sh) {
+    // tab made before the "Giáo viên" column existed: insert it after "Lớp" so old rows stay aligned
+    if (sh.getRange(3, 3, 1, 2).getValues()[0].join('|') === 'Lớp|Level') {
+      sh.insertColumnAfter(3);
+      sh.getRange(3, 4).setValue('Giáo viên').setFontWeight('bold').setBackground('#d9f3ea');
+    }
     // an empty tab made by an older version of this script: give it the current columns
     if (sh.getRange(3, 1, 1, HEAD.length).getValues()[0].join('|') !== HEAD.join('|') && sh.getRange(FIRST_ROW, 1).getValue() === '') {
       sh.getRange(2, 1, sh.getMaxRows() - 1, sh.getMaxColumns()).clearContent();
@@ -133,20 +139,20 @@ function dataRows_(sh) {
 function keys_(o) { return Object.keys(o).filter(Boolean).join(', '); }
 
 /* per-student table for the week (computed here, so it works in every Sheets language) */
-var SUM_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Level', 'Số bài đã làm', 'Tổng câu đúng', 'Tổng số câu', 'Điểm TB'];
+var SUM_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Giáo viên', 'Level', 'Số bài đã làm', 'Tổng câu đúng', 'Tổng số câu', 'Điểm TB'];
 function summary_(sh) {
   var map = {}, order = [];
   dataRows_(sh).forEach(function (r) {
     var k = r[C.name] + '|' + r[C.nick];
-    if (!map[k]) { map[k] = { n: r[C.name], k: r[C.nick], c: {}, l: {}, bai: 0, ok: 0, tot: 0, ps: 0, pn: 0 }; order.push(k); }
+    if (!map[k]) { map[k] = { n: r[C.name], k: r[C.nick], c: {}, g: {}, l: {}, bai: 0, ok: 0, tot: 0, ps: 0, pn: 0 }; order.push(k); }
     add_(map[k], r);
   });
   order.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
-  var out = [SUM_HEAD].concat(order.map(function (k) { var m = map[k]; return [m.n, m.k, keys_(m.c), keys_(m.l), m.bai, m.ok, m.tot, m.pn ? m.ps / m.pn : '']; }));
-  write_(sh, 3, SUM_COL, out, 8);
+  var out = [SUM_HEAD].concat(order.map(function (k) { var m = map[k]; return [m.n, m.k, keys_(m.c), keys_(m.g), keys_(m.l), m.bai, m.ok, m.tot, m.pn ? m.ps / m.pn : '']; }));
+  write_(sh, 3, SUM_COL, out, 9);
 }
 function add_(m, r) {
-  m.c[r[C.cls]] = 1; m.l[r[C.level]] = 1; m.bai++;
+  m.c[r[C.cls]] = 1; if (m.g) m.g[r[C.gv]] = 1; m.l[r[C.level]] = 1; m.bai++;
   if (r[C.last] !== '' && r[C.total] !== '') { m.ok += +r[C.last]; m.tot += +r[C.total]; }
   if (r[C.pct] !== '') { m.ps += +r[C.pct]; m.pn++; }
 }
@@ -167,7 +173,7 @@ function yearSummary_(ss, year) {
     dataRows_(w).forEach(function (r) {
       var d = r[C.date]; if (!(d instanceof Date) || +Utilities.formatDate(d, TZ, 'yyyy') !== year) return;
       var k = r[C.name] + '|' + r[C.nick];
-      if (!map[k]) { map[k] = { n: r[C.name], k: r[C.nick], c: {}, l: {}, wk: {}, bai: 0, ok: 0, tot: 0, ps: 0, pn: 0, mo: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }; order.push(k); }
+      if (!map[k]) { map[k] = { n: r[C.name], k: r[C.nick], c: {}, g: {}, l: {}, wk: {}, bai: 0, ok: 0, tot: 0, ps: 0, pn: 0, mo: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }; order.push(k); }
       var m = map[k]; add_(m, r); m.wk[wk] = 1; m.mo[+Utilities.formatDate(d, TZ, 'M') - 1]++;
     });
   });
@@ -181,19 +187,19 @@ function yearSummary_(ss, year) {
     sh.setColumnWidth(1, 170); sh.setColumnWidth(3, 160); sh.setColumnWidth(4, 140);
   }
   if (ss.getSheets()[0].getName() !== name) { ss.setActiveSheet(sh); ss.moveActiveSheet(1); }
-  var head = ['Họ tên', 'Nickname', 'Lớp', 'Level', 'Số tuần luyện tập', 'Số bài đã làm', 'Tổng câu đúng', 'Tổng số câu', 'Điểm TB'];
+  var head = ['Họ tên', 'Nickname', 'Lớp', 'Giáo viên', 'Level', 'Số tuần luyện tập', 'Số bài đã làm', 'Tổng câu đúng', 'Tổng số câu', 'Điểm TB'];
   for (var i = 1; i <= 12; i++) head.push('T' + i);
   order.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
   var out = [head].concat(order.map(function (k) {
     var m = map[k];
-    return [m.n, m.k, keys_(m.c), keys_(m.l), Object.keys(m.wk).length, m.bai, m.ok, m.tot, m.pn ? m.ps / m.pn : ''].concat(m.mo);
+    return [m.n, m.k, keys_(m.c), keys_(m.g), keys_(m.l), Object.keys(m.wk).length, m.bai, m.ok, m.tot, m.pn ? m.ps / m.pn : ''].concat(m.mo);
   }));
-  write_(sh, 3, 1, out, 9);
+  write_(sh, 3, 1, out, 10);
   sh.getRange(3, 1, 1, head.length).setBackground('#d9f3ea');
 }
 
 /* "💬 Góp ý bài": optional feedback from students, newest first */
-var FB_HEAD = ['Ngày giờ', 'Họ tên', 'Nickname', 'Lớp', 'Level', 'Part', 'Bài', 'Em thấy bài', 'Góp ý', 'Link bài'];
+var FB_HEAD = ['Ngày giờ', 'Họ tên', 'Nickname', 'Lớp', 'Level', 'Part', 'Bài', 'Em thấy bài', 'Góp ý', 'Link bài', 'Giáo viên'];
 function feedback_(ss, now, d, name, nick) {
   var title = '💬 Góp ý bài';
   var sh = ss.getSheetByName(title);
@@ -204,8 +210,9 @@ function feedback_(ss, now, d, name, nick) {
     sh.setFrozenRows(3);
     sh.setColumnWidth(2, 170); sh.setColumnWidth(7, 220); sh.setColumnWidth(8, 130); sh.setColumnWidth(9, 380);
   }
+  if (sh.getRange(3, FB_HEAD.length).getValue() !== FB_HEAD[FB_HEAD.length - 1]) sh.getRange(3, 1, 1, FB_HEAD.length).setValues([FB_HEAD]).setFontWeight('bold').setBackground('#fff1c9');
   sh.insertRowBefore(FIRST_ROW);
-  sh.getRange(FIRST_ROW, 1, 1, FB_HEAD.length).setValues([[now, name, nick, clean_(d.cls, 60), clean_(d.level, 30), clean_(d.ppart, 60), clean_(d.task, 200), clean_(d.rating, 40), clean_(d.text, 1000), clean_(d.url, 500)]])
+  sh.getRange(FIRST_ROW, 1, 1, FB_HEAD.length).setValues([[now, name, nick, clean_(d.cls, 60), clean_(d.level, 30), clean_(d.ppart, 60), clean_(d.task, 200), clean_(d.rating, 40), clean_(d.text, 1000), clean_(d.url, 500), clean_(d.gv, 60)]])
     .setFontWeight('normal').setBackground(null);
   sh.getRange(FIRST_ROW, 1).setNumberFormat('dd/MM/yyyy HH:mm');
   sh.getRange(FIRST_ROW, 9).setWrap(true);

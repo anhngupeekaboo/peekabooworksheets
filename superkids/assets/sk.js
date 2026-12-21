@@ -242,12 +242,30 @@
   }
 
   /* ---------- KARAOKE + THU ÂM (luyện thuyết trình) ---------- */
+  /* Chấm nói: so câu mẫu với điều máy nghe được (Web Speech API của Chrome/Safari). */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const NUMW = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+  const LETTER = { a: 'a hey ay eh', b: 'b be bee', c: 'c see sea si', d: 'd dee', e: 'e ee', f: 'f ef', g: 'g gee jee', h: 'h age aitch each', i: 'i eye aye', j: 'j jay', k: 'k kay okay ok', l: 'l el elle', m: 'm em', n: 'n en and', o: 'o oh', p: 'p pee pea', q: 'q queue cue', r: 'r are our', s: 's es yes', t: 't tea tee', u: 'u you', v: 'v vee we', w: 'w double', x: 'x ex', y: 'y why', z: 'z zee zed' };
+  const toks = t => t.toLowerCase().replace(/[–—-]/g, ' ').replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean).map(w => /^\d+$/.test(w) && +w <= 20 ? NUMW[+w] : w);
+  function heardOK(target, alts) {
+    const STOP = new Set(['a', 'an', 'the', 'is', 'are', 'i', 'it', "it's", 'my', 'and', 'am']);
+    const all = toks(target), core = all.filter(w => !STOP.has(w)), want = core.length ? core : all;
+    return alts.some(a => {
+      const got = new Set(toks(a));
+      const hit = want.filter(w => got.has(w) || (LETTER[w] && LETTER[w].split(' ').some(x => got.has(x)))).length;
+      return want.length <= 2 ? hit === want.length : hit / want.length >= 0.7;
+    });
+  }
+
   function speak() {
     const L = C.lines; total = L.length; let i = 0;
     let rec = null, chunks = [], recUrl = null;
+    const tries = L.map(() => 0), got = L.map(() => false);
     const show = () => {
       setProg(i, L.length); stage.innerHTML = '';
       const l = L[i];
+      const fb = el('div', { class: 'vi', style: 'text-align:center;font-size:24px;min-height:34px' },
+        got[i] ? '✔ Giỏi lắm!' : SR ? 'Bấm 🎤 rồi nói to câu trên nhé.' : '');
       const kara = el('div', { class: 'kara' }, l.words.map(w => el('span', {}, w[0])));
       const listen = el('button', { class: 'btn blue' }, '🔊 Listen');
       const mic = el('button', { class: 'btn rec' }, '🎤 Say it');
@@ -265,16 +283,31 @@
           rec.ondataavailable = e => chunks.push(e.data);
           rec.onstop = () => { st.getTracks().forEach(t => t.stop()); recUrl = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); me.removeAttribute('disabled'); mic.classList.remove('on'); mic.textContent = '🎤 Say it'; };
           rec.start(); mic.classList.add('on'); mic.textContent = '⏹ Stop';
+          if (SR && !got[i]) {
+            const r = new SR(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
+            const target = l.words.map(w => w[0]).join(' '); let heard = false;
+            r.onresult = async e => {
+              heard = true; const alts = [...e.results[0]].map(x => x.transcript);
+              if (rec && rec.state === 'recording') rec.stop();
+              tries[i]++;
+              if (heardOK(target, alts)) { got[i] = true; fb.textContent = '✔ Giỏi lắm!'; score = got.filter(Boolean).length; setStars(); await say('f-good'); }
+              else if (tries[i] >= 3) { fb.textContent = '👍 Cố gắng lắm! Mình qua câu tiếp nhé.'; await say('f-try'); }
+              else { fb.textContent = `✘ Máy nghe là "${alts[0]}". Con nghe lại rồi nói lần nữa nhé (${tries[i]}/3)`; await say('f-try'); }
+            };
+            r.onend = () => { if (!heard) fb.textContent = 'Máy chưa nghe rõ, con bấm 🎤 nói lại to hơn nhé.'; if (rec && rec.state === 'recording') rec.stop(); };
+            r.onerror = () => {};
+            try { r.start(); } catch (e) {}
+          }
         } catch (e) { alert('Máy chưa cho phép dùng micro. Bé có thể nói to theo cô nhé!'); }
       });
       me.addEventListener('click', () => recUrl && play(recUrl));
       put(l.img ? el('img', { class: 'big', src: I(l.img), style: 'height:min(36vh,300px)' }) : null, kara,
-        el('div', { class: 'nav', style: 'flex-wrap:wrap' }, listen, mic, me),
+        el('div', { class: 'nav', style: 'flex-wrap:wrap' }, listen, mic, me), fb,
         el('div', { class: 'nav' },
           el('button', { class: 'btn gray', on: { click: () => { if (i > 0) { i--; show(); } } } }, '◀'),
           el('span', { style: 'font-size:22px' }, `${i + 1} / ${L.length}`),
           i < L.length - 1 ? el('button', { class: 'btn', on: { click: () => { i++; show(); } } }, '▶')
-            : el('button', { class: 'btn green', on: { click: () => { score = total; finish(false); } } }, '✔ Xong')));
+            : el('button', { class: 'btn green', on: { click: () => { if (SR) { score = got.filter(Boolean).length; finish(true); } else { score = total; finish(false); } } } }, '✔ Xong')));
       listen.click();
     };
     show();

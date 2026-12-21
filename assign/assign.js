@@ -165,7 +165,7 @@
     m.q('.pka-send').onclick = function () {
       var t = m.q('#pka-fbt').value.trim();
       if (!rate && !t) { m.q('.pka-err').textContent = 'Em chọn một ô hoặc viết vài chữ nhé (hoặc bấm Bỏ qua).'; return; }
-      var row = { type: 'feedback', name: student.name, nick: student.nick, cls: A.c || '', task: A.t || pageTitle(), level: levelOf(), ppart: partOf(''), rating: rate, text: t.slice(0, 1000), url: cleanUrl(), id: newId() };
+      var row = { type: 'feedback', name: student.name, nick: student.nick, cls: A.c || '', gv: A.g || '', task: A.t || pageTitle(), level: levelOf(), ppart: partOf(''), rating: rate, text: t.slice(0, 1000), url: cleanUrl(), id: newId() };
       var q = get(LS, 'pka-q') || []; q.push({ u: A.u, row: row }); put(LS, 'pka-q', q.slice(-50)); flush();
       fbSent = true; m.close(); status('💌 Cảm ơn em đã góp ý!');
     };
@@ -178,7 +178,7 @@
   /* queue so nothing is lost when the network blips */
   function send(st, now) {
     if (!A || !student) return;
-    var row = { id: st.id, name: student.name, nick: student.nick, cls: A.c || '', task: A.t || pageTitle(), part: st.label,
+    var row = { id: st.id, name: student.name, nick: student.nick, cls: A.c || '', gv: A.g || '', task: A.t || pageTitle(), part: st.label,
       first: st.first, latest: st.latest, total: st.total, url: cleanUrl(),
       level: st.level || (st.level = levelOf()), ppart: st.ppart != null ? st.ppart : (st.ppart = partOf(st.label)) };
     var q = get(LS, 'pka-q') || [];
@@ -315,9 +315,10 @@
   }
   function endpoint() { return OK_URL.test(DEFAULT_ENDPOINT) ? DEFAULT_ENDPOINT : ''; }
   function teacherDialog() {
-    var cls = LS.getItem('pka-class') || '';
+    var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '';
     var m = modal('<h3>📤 Giao bài cho học sinh</h3>' +
-      '<label for="pka-c">Lớp (không bắt buộc)</label><input id="pka-c" placeholder="VD: Flyers C – Thứ 3/5" value="' + esc(cls) + '">' +
+      '<label for="pka-c">Tên lớp</label><input id="pka-c" placeholder="VD: Flyers C – Thứ 3/5" value="' + esc(cls) + '">' +
+      '<label for="pka-g">Tên giáo viên</label><input id="pka-g" placeholder="VD: Cô Giang" value="' + esc(gv) + '">' +
       '<label for="pka-t">Tên bài giao</label><input id="pka-t" value="' + esc(pageTitle()) + '">' +
       '<div class="pka-row"><button type="button" class="pka-b pka-mk">🔗 Tạo link giao bài</button>' +
       '<button type="button" class="pka-b g pka-x">Đóng</button></div>' +
@@ -327,10 +328,11 @@
       var u = endpoint(), err = m.q('.pka-err');
       if (!assignable()) { err.textContent = 'Cô mở đúng bài hoặc đề cần giao rồi tạo link nhé (không giao cả trang danh sách).'; return; }
       if (!u) { err.textContent = 'Chưa kết nối được nơi nhận kết quả. Cô báo quản trị viên nhé.'; return; }
+      var c = m.q('#pka-c').value.trim(), g = m.q('#pka-g').value.trim(), t = m.q('#pka-t').value.trim() || pageTitle();
+      if (!c || !g) { err.textContent = 'Cô nhập tên lớp và tên giáo viên rồi tạo link nhé.'; return; }
       err.textContent = '';
-      var c = m.q('#pka-c').value.trim(), t = m.q('#pka-t').value.trim() || pageTitle();
-      LS.setItem('pka-class', c);
-      var p = new URLSearchParams(location.search); p.set('giao', enc({ u: u, c: c, t: t }));
+      LS.setItem('pka-class', c); LS.setItem('pka-gvname', g);
+      var p = new URLSearchParams(location.search); p.set('giao', enc({ u: u, c: c, g: g, t: t }));
       var link = location.origin + location.pathname + '?' + p.toString() + location.hash;
       var out = m.q('.pka-out');
       out.innerHTML = '<label>Link gửi học sinh</label><div class="pka-link"></div><div class="pka-row"><button type="button" class="pka-b pka-cp">📋 Copy link</button><a class="pka-b g" target="_blank" rel="noopener" style="text-decoration:none">👀 Thử như học sinh</a></div>';
