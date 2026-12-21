@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 · Reading &amp; Writing Part 1 · Flyers C · Day 27 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 27</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 27 · TEST 4 – READING & WRITING (POST-TEST)</span><h1>Bài 2 · Reading & Writing Part 1</h1><p class="sub">Test 4 · Definitions · 10 câu</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Luyện tập</span> 10 câu trắc nghiệm</h2>
+<div class="rub"><p>Chọn đáp án <b>A, B hoặc C</b> đúng cho mỗi câu.</p><ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li><li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<div class="qs" id="qs" style="display:grid;gap:12px;margin-top:14px"></div>
+<div id="fm" style="margin-top:14px"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Matching</a><a href="../bai-3/">Bài 3 · Part 2 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+const Q=[{"q": "These are very rich women who sometimes live in castles.", "opts": ["queens", "actors", "secretaries"], "a": 0, "ex": "<i>rich women… castles</i> (số nhiều) → <b>queens</b>."}, {"q": "You wear this so that your trousers don’t fall down.", "opts": ["a scarf", "a belt", "a uniform"], "a": 1, "ex": "Giữ quần không tụt → <b>a belt</b>."}, {"q": "This person works in an office and often answers the phone.", "opts": ["an engineer", "an actor", "a secretary"], "a": 2, "ex": "<i>office… answers the phone</i> → <b>a secretary</b>."}, {"q": "These are large, hot places where it doesn’t rain a lot.", "opts": ["deserts", "caves", "a pyramid"], "a": 0, "ex": "<i>large, hot, doesn’t rain</i> → <b>deserts</b>."}, {"q": "You can find these in mountains. Animals like bears live in them.", "opts": ["deserts", "caves", "a hill"], "a": 1, "ex": "Gấu sống trong hang trong núi → <b>caves</b>."}, {"q": "This is something you can climb which isn’t as high as a mountain.", "opts": ["a hill", "a pyramid", "caves"], "a": 0, "ex": "<i>not as high as a mountain</i> (📐 CT7 ⑤) → <b>a hill</b>."}, {"q": "These are clothes that people often wear for their job.", "opts": ["shorts", "a uniform", "a belt"], "a": 1, "ex": "Quần áo mặc đi làm → <b>a uniform</b>."}, {"q": "We use this part of our body to smell things.", "opts": ["a leg", "a nose", "an umbrella"], "a": 1, "ex": "Ngửi → <b>a nose</b>."}, {"q": "Girls or boys can wear these. They are good in the summer when it’s hot.", "opts": ["shorts", "a scarf", "a uniform"], "a": 0, "ex": "<i>these</i> (số nhiều), mặc mùa hè → <b>shorts</b>."}, {"q": "You can see this person in the cinema or the theatre.", "opts": ["an engineer", "a secretary", "an actor"], "a": 2, "ex": "Người xuất hiện trong phim / nhà hát → <b>an actor</b>."}];
+const items=PK.mcq(document.getElementById('qs'),Q);
+PK.flow(document.getElementById('fm'),items);
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
