@@ -184,7 +184,7 @@ def cover():
     for paper in papers:
         ps = [p for p in T['parts'] if p['paper'] == paper]
         nq = sum(NQ[p['code']] or (1 if p['type'] == 'write' else 0) for p in ps); tot += nq
-        tm = PAPER_INFO[lv][paper][0] if lv in PAPER_INFO else YLE_TIME.get(lv, {}).get(paper, f'{sum(int(p["time"]) for p in ps)} minutes')
+        tm = f'{sum(int(p["time"]) for p in ps)} minutes' if T.get('mini') else PAPER_INFO[lv][paper][0] if lv in PAPER_INFO else YLE_TIME.get(lv, {}).get(paper, f'{sum(int(p["time"]) for p in ps)} minutes')
         rows.append(('Reading and Writing' if paper == 'Reading & Writing' else paper, tm, len(ps), nq))
     ins = ['Do not open this question paper until you are told to do so.', '<b>Write your name and class on this question paper.</b>',
            'Read or listen to the instructions for each part carefully.', 'Answer all the questions.',
@@ -196,7 +196,7 @@ def cover():
     tr = ''.join(f'<tr><td><b>{n}</b><small>{t} \u00b7 {k} parts</small></td><td class="sc"><span></span>/ {q}</td></tr>' for n, t, k, q in rows)
     return (f'<section class="cov"><div class="band"><img src="{MAS}cheer.png"><div><small>PEEKABOO ENGLISH CENTER</small><b>Cambridge English Mock Tests</b></div></div>'
             '<div class="cand"><div>Candidate name</div><div>Class</div><div>Date</div></div>'
-            f'<div class="hero"><div><div class="lvl">Cambridge English</div><h1>{LEVEL.get(lv, lv)}</h1></div><div class="mt"><small>MOCK TEST</small>{mt}</div></div>'
+            f'<div class="hero"><div><div class="lvl">Cambridge English</div><h1>{LEVEL.get(lv, lv)}</h1></div><div class="mt"><small>{e(T.get("mini", {}).get("label", "MOCK TEST"))}</small>{e(T.get("mini", {}).get("no", mt))}</div></div>'
             f'<table class="score"><tr><th>PAPER</th><th>SCORE</th></tr>{tr}<tr class="tot"><td><b>TOTAL</b><small>{tot} questions</small></td><td class="sc"><span></span>/ {tot}</td></tr></table>'
             f'<div class="box" style="margin-right:58mm"><h3>INSTRUCTIONS TO CANDIDATES</h3>{li(ins)}<p style="margin-top:6px;color:#998">Good luck!</p></div>'
             f'<img class="mas" src="{MAS}glasses.png"></section>')
