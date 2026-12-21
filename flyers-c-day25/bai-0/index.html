@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 0 · Flashcards – Vocabulary · Flyers C · Day 25 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 25</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 25 · TEST 3 – READING & WRITING (POST-TEST)</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">16 từ trong Test 3 Reading & Writing · English definition + nghĩa tiếng Việt · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
+<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
+<div class="fc" style="margin-top:14px">
+<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
+<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
+<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
+<div class="fdots" id="fdots"></div>
+</div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 16 từ</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, 📖 để nghe định nghĩa, 💬 để nghe câu ví dụ. Nhãn <b>Reading</b> / <b>Listening</b> cho biết từ nằm trong bài nào.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 16 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-1/">Bài 1 · Matching →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+const V=[["shelf", "noun", "a flat board on a wall where you put things", "cái kệ, giá", "We can put books on a shelf.", "Part 1"], ["swan", "noun", "a large white bird with a long neck", "thiên nga", "You often see swans on rivers or lakes.", "Part 1"], ["fog", "noun", "cloud near the ground that makes it difficult to see", "sương mù", "Fog makes it difficult to see.", "Part 1"], ["storm", "noun", "very bad weather with a lot of wind and rain", "cơn bão", "A storm has a lot of wind, rain or snow.", "Part 1"], ["camel", "noun", "a large animal that can walk a long time without water", "lạc đà", "A camel can carry heavy things.", "Part 1"], ["octopus", "noun", "a sea animal with eight long arms", "bạch tuộc", "Did you see the part about the octopus?", "Part 2"], ["brave", "adjective", "not afraid of doing dangerous things", "dũng cảm", "He was very brave.", "Part 2"], ["firefighter", "noun", "a person whose job is to stop fires", "lính cứu hỏa", "She was upstairs when the firefighters arrived.", "Part 3"], ["upstairs", "adverb", "on a higher floor of a building", "ở tầng trên", "She was upstairs.", "Part 3"], ["between", "preposition", "in the space in the middle of two things", "ở giữa", "The mountain is between two countries.", "Part 4"], ["wool", "noun", "soft hair from sheep, used to make clothes", "len", "gloves made of wool", "Part 4"], ["fur", "noun", "the thick soft hair on an animal's body", "lông thú", "Yaks have lots of fur.", "Part 4"], ["suitcase", "noun", "a big bag with a handle for carrying clothes when you travel", "va li", "His parents had a big red suitcase.", "Part 5"], ["land", "verb", "to come down to the ground from the air", "hạ cánh", "When they landed at the airport…", "Part 5"], ["rich", "adjective", "having a lot of money", "giàu có", "The woman was very rich.", "Part 5"], ["golf", "noun", "a game where you hit a small ball into holes with a club", "môn gôn", "We can play golf in the park.", "Part 6"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PK.flashcards(V,'audio/');
+window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

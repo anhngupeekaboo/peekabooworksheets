@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 7 · Reading &amp; Writing Part 6 · Flyers C · Day 25 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 25</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 25 · TEST 3 – READING & WRITING (POST-TEST)</span><h1>Bài 7 · Reading & Writing Part 6</h1><p class="sub">Dear Jane · viết 1 từ vào 5 chỗ trống</p></div><div class="mascot" aria-hidden="true">✍️</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Part 6</span> Dear Jane</h2>
+<div class="rub"><p><b>Read the letter and write the missing words. Write one word on each line.</b> Mỗi chỗ trống viết <b>1 từ</b>. Câu 0 là ví dụ. Nguồn: Practice Tests Plus Flyers · Test 3.</p><ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li><li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<img src="img/t3r6.jpg" alt="" style="width:100%;max-width:520px;display:block;margin:12px auto;border-radius:12px">
+<div class="passage" style="margin-top:12px"><p style="margin:0 0 8px">Dear Jane,</p><p style="margin:0 0 8px">How <span class="gno" style="background:#bbb">0</span><b style="text-decoration:underline">are</b> you? I can’t wait for you to come and visit next weekend. My mum is going to take us to the zoo <span class="gno">1</span><input class="gap" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:7em" aria-label="Chỗ trống 1"> Saturday. My brother’s been there before and he says it’s great! On Saturday night we can go <span class="gno">2</span><input class="gap" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:7em" aria-label="Chỗ trống 2"> the cinema. There’s a funny film that I think <span class="gno">3</span><input class="gap" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:7em" aria-label="Chỗ trống 3"> will like. On Sunday we can <span class="gno">4</span><input class="gap" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:7em" aria-label="Chỗ trống 4"> golf in the park. The <span class="gno">5</span><input class="gap" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:7em" aria-label="Chỗ trống 5"> is very hot and sunny here so bring your summer clothes!</p><p style="margin:0 0 8px">See you soon,</p><p style="margin:0 0 8px">Alex</p></div>
+<div class="exl" id="exl"></div>
+<div id="fm" style="margin-top:14px"></div>
+</section>
+<nav class="nav"><a href="../bai-6/">← Bài 6 · Part 5</a><a href="../bai-8/">Bài 8 · Part 7 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+const G=[{"a": ["on"], "ex": "📐 CT4 giới từ thời gian: <b>on</b> + thứ (on Saturday)."}, {"a": ["to"], "ex": "<b>go to</b> the cinema."}, {"a": ["you"], "ex": "Phim mà mình nghĩ <b>bạn</b> (Jane) sẽ thích → I think <b>you</b> will like."}, {"a": ["play"], "ex": "<i>we can ___ golf</i> → can + V0: <b>play</b> golf (📐 CT6)."}, {"a": ["weather"], "ex": "<i>The ___ is very hot and sunny</i> → <b>weather</b> (thời tiết)."}];
+const exl=document.getElementById('exl');
+const it=[...document.querySelectorAll('.passage input.gap')].map((inp,i)=>{const fb=PK.h('div',{class:'fb',hidden:true,html:'<span class="k">'+(i+1)+'. '+G[i].a.join(' / ')+'</span> – '+G[i].ex});exl.append(fb);return PK.gapItem(inp,{a:G[i].a,ex:1},{fb:fb,hintOnRetry:true})});
+PK.flow(document.getElementById('fm'),it,{unit:'chỗ trống'});
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
