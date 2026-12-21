@@ -21,6 +21,18 @@
 .kclip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border-radius:12px;background:#f6faff;border:1px solid #cfe3ff;font-weight:700}
 .kclip[hidden],.kvocab[hidden]{display:none}
 .kclip audio{flex:1;min-width:220px;height:36px}
+/* Listening Part 5: word bank + blanks */
+.k5bank{position:sticky;top:46px;z-index:3;background:#fff;border:2px dashed #9cc3f5;border-radius:12px;padding:8px 10px;margin:10px 0}
+.k5tip{font-size:13px;color:#667;margin-bottom:6px}
+.k5chips{display:flex;flex-wrap:wrap;gap:6px}
+.k5chip{padding:5px 12px;border-radius:999px;background:#e8f1ff;border:1px solid #9cc3f5;cursor:grab;font-weight:700;user-select:none}
+.k5chip b{color:#2a5db0;margin-right:2px}.k5chip.used{opacity:.4}
+.k5slot{display:inline-block;min-width:150px;min-height:1.6em;margin-left:10px;padding:3px 12px;border-bottom:3px solid #9cc3f5;border-radius:8px 8px 0 0;background:#f6faff;font-weight:800;cursor:pointer;vertical-align:middle}
+.k5slot:empty::before{content:'thả vào đây';color:#aab;font-weight:600;font-size:13px}
+.k5slot.cur,.k5slot.over{outline:3px solid #f0c24b}.k5slot.ex{background:#eee;border-color:#bbb;cursor:default}
+.qa.ok .k5slot{border-color:var(--ok,#2e9e5b)}.qa.bad .k5slot{border-color:#e57373}
+.k5hide{display:none!important}
+@media print{.k5bank{display:none}.k5hide{display:flex!important}}
 /* Useful vocabulary (with the answers) */
 .kvocab{margin-top:12px;border:2px solid #7cc79a;background:#f6fcf8;border-radius:12px;padding:10px 14px}
 .kvlist{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 16px}
