@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KET C · Day 26 · Teacher Lesson – Reading Test 7 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd43b;--y2:#ffe68a;--y3:#fff4c2;--y4:#fffbea;--deep:#7a4f00;--ink:#3a3245;--mute:#716a80;--pink:#ffe1ea;--pink2:#ff9fbd;--rose:#d94d7c;--mint:#dcf6ea;--mint2:#7fd6b0;--sky:#e1f0ff;--sky2:#7dbbf2;--lav:#efeaff;--ok:#1d8f4f;--okbg:#e2f6e9;--bad:#d23d5c;--badbg:#ffe8ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;color:var(--ink);font:600 17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#fff0a8 0,#fff8dc 260px,#fffdf7 100%);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
+.top{max-width:1100px;margin:0 auto;padding:22px 18px 8px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--y2);border-radius:999px;padding:5px 14px;font:800 13px/1 "Baloo 2",sans-serif;letter-spacing:.6px;color:var(--deep)}
+h1{font:800 clamp(26px,4vw,40px)/1.1 "Baloo 2",sans-serif;margin:10px 0 4px}
+.sub{margin:0;color:var(--mute);font-weight:600}
+.mascot{font-size:64px;line-height:1}
+nav.tabs{position:sticky;top:0;z-index:30;background:rgba(255,251,234,.95);backdrop-filter:blur(6px);border-bottom:2px solid var(--y2)}
+nav.tabs .in{max-width:1100px;margin:0 auto;padding:8px 14px;display:flex;gap:8px;overflow-x:auto}
+nav.tabs button{flex:0 0 auto;border:2px solid var(--y2);background:#fff;border-radius:999px;padding:8px 16px;font:800 15px/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+nav.tabs button.on{background:var(--y);border-color:#f2b705}
+.sub2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.sub2 button{border:2px dashed var(--y2);background:var(--y4);border-radius:12px;padding:6px 12px;font:800 14px/1.2 Nunito,sans-serif}
+.sub2 button.on{background:var(--y3);border-style:solid;border-color:#f2b705}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:2px solid var(--y2);border-radius:22px;padding:20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(201,150,0,.10)}
+.card h2{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card h3{font:800 19px/1.25 "Baloo 2",sans-serif;margin:16px 0 8px}
+.tag{background:var(--y);border-radius:10px;padding:2px 10px;font-size:15px}
+.rub{background:var(--y4);border:2px dashed var(--y2);border-radius:14px;padding:10px 14px;margin:0 0 14px;color:#5a4b2a}
+.rub p{margin:4px 0}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+/* vocab */
+.fc{display:grid;grid-template-columns:1fr;gap:12px;justify-items:center}
+.fcard{width:min(640px,100%);background:linear-gradient(160deg,#fff 0,#fff8d6 100%);border:3px solid var(--y);border-radius:26px;padding:26px 24px;text-align:center;position:relative;min-height:300px}
+.fcard .num{position:absolute;left:16px;top:12px;font:800 14px "Baloo 2";color:var(--mute)}
+.fcard .w{font:800 clamp(34px,6vw,52px)/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+.fcard .meta{color:var(--mute);margin:4px 0 12px}
+.fcard .df{font-size:20px;margin:6px 0}
+.fcard .vi{display:inline-block;background:var(--pink);border-radius:12px;padding:4px 14px;font-weight:800;color:#8a2347;margin:6px 0}
+.fcard .ex{font-style:italic;color:#4a4160;margin-top:10px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{text-decoration:none;color:var(--ink);display:inline-block;border:2px solid var(--y2);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
+.btn.p{background:var(--y);border-color:#f2b705}
+.btn.g{background:var(--mint);border-color:var(--mint2)}
+.btn:disabled{opacity:.45;cursor:default}
+.snd{border:0;background:var(--sky);border-radius:999px;width:38px;height:38px;font-size:18px;flex:0 0 auto}
+.snd.big{width:auto;height:auto;padding:6px 14px;font-size:15px;font-weight:800}
+.snd.play{background:var(--y)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+.tbl th{background:var(--y3);text-align:left;padding:8px;font:800 15px "Baloo 2"}
+.tbl td{border-top:1px solid #f3e7b8;padding:8px;vertical-align:top}
+.tbl tr.cur td{background:#fffbe3}
+.tw{overflow-x:auto}
+.sw{display:flex;align-items:center;gap:8px;font-weight:800}
+/* MCQ */
+.q{border:2px solid #f1e6bd;border-radius:18px;padding:14px;margin:0 0 14px;background:#fff}
+.q .qt{font-weight:800;margin:0 0 8px}
+.qn{display:inline-block;min-width:30px;height:30px;border-radius:50%;background:var(--y);text-align:center;line-height:30px;font:800 15px/30px "Baloo 2";margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid #eee2b8;background:var(--y4);border-radius:14px;padding:9px 12px;width:100%}
+.opt b.l{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--y2);text-align:center;line-height:24px}
+.opt:hover:not(:disabled){border-color:#f2b705}
+.opt.sel{border-color:var(--sky2);background:var(--sky)}
+.opt.ok{border-color:var(--mint2);background:var(--okbg)}
+.opt.ok b.l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{border-color:var(--pink2);background:var(--badbg)}
+.opt.no b.l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:10px;border-radius:14px;padding:10px 14px;background:var(--lav)}
+.fb.on{display:block}
+.fb .res{font-weight:900}
+.fb .res.ok{color:var(--ok)}.fb .res.no{color:var(--bad)}
+.score{display:inline-flex;gap:6px;align-items:center;background:var(--mint);border:2px solid var(--mint2);border-radius:999px;padding:4px 14px;font-weight:900}
+/* reading */
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.rq img{width:100%;max-width:460px;border-radius:12px;border:1px solid #eee;background:#fff;display:block;margin:0 auto}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--y2);background:#fff;font:800 16px "Baloo 2"}
+.dots button.on{background:var(--y);border-color:#f2b705}
+.dots button.ok{background:var(--okbg);border-color:var(--mint2)}
+.dots button.no{background:var(--badbg);border-color:var(--pink2)}
+.para{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.para th,.para td{border:1px solid #e6dcf5;padding:6px 8px;text-align:left}
+.para th{background:#f3eeff}
+/* pictures */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{border:2px solid #f1e6bd;border-radius:18px;padding:12px;background:#fff}
+.pcard img{width:100%;height:170px;object-fit:contain;display:block;margin:0 0 8px}
+.pcard .lab{font:800 14px "Baloo 2";color:var(--mute)}
+.lpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lpic{border:3px solid #eee2b8;border-radius:16px;background:#fff;padding:8px;text-align:center}
+.lpic img{width:100%;height:150px;object-fit:contain;display:block}
+.lpic b{display:block;font:800 18px "Baloo 2"}
+.lpic.sel{border-color:var(--sky2);background:var(--sky)}
+.lpic.ok{border-color:var(--ok);background:var(--okbg)}
+.lpic.no{border-color:var(--bad);background:var(--badbg)}
+.lpic:disabled{cursor:default}
+audio{width:100%;max-width:520px;height:40px;margin:4px 0 10px}
+.tr{background:#fffdf3;border:2px solid var(--y2);border-radius:14px;padding:10px 14px;margin-top:10px}
+.tr p{margin:4px 0}
+.tr .sp{display:inline-block;min-width:22px;font-weight:900;color:var(--deep)}
+mark.k{background:#ffe066;padding:0 3px;border-radius:4px;font-weight:800}
+mark.x{background:#ffd9e4;color:#a1284f;padding:0 3px;border-radius:4px;text-decoration:line-through;text-decoration-thickness:1px}
+.legend{font-size:14px;color:var(--mute)}
+/* dictation */
+.dline{margin:6px 0;line-height:2.2}
+.dline .sp{font-weight:900;color:var(--deep);margin-right:6px}
+.gap{width:120px;border:0;border-bottom:2.5px solid #d8b83a;background:#fffbe6;border-radius:6px 6px 0 0;padding:2px 6px;font:800 17px Nunito,sans-serif;color:#2b4fa0;text-align:center}
+.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.fix{font-size:14px;color:var(--ok);font-weight:900;margin-left:4px}
+.task{background:#fff;border:2px solid #c9dcf3;border-radius:14px;padding:14px 18px}
+.task h4{margin:0 0 4px;font:800 18px "Baloo 2";color:#4a79b8}
+.task ul{margin:4px 0 8px}
+.emailbox{border:2px solid #c9dcf3;border-radius:10px;margin-top:10px;overflow:hidden}
+.emailbox .hd{background:#c9dcf3;color:#fff;font-weight:900;padding:2px 10px}
+.emailbox .row{display:flex;gap:10px;padding:6px 10px;align-items:center}
+.emailbox .row span{display:inline-block;width:52px;font-weight:900}
+.emailbox .row i{flex:1;border:1.5px solid #888;height:24px;border-radius:3px}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}
+@media (max-width:760px){.rq{grid-template-columns:1fr}.lpic img{height:100px}.mascot{display:none}body{font-size:16px}.card{padding:14px}}
+
+.rp2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.texts{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+.ptext{display:grid;grid-template-columns:110px 1fr;gap:12px;border:2px solid #f1e6bd;border-radius:18px;padding:12px;margin:0 0 12px;background:#fff}
+.ptext img{width:110px;height:110px;object-fit:cover;border-radius:14px}
+.ptext h4{margin:0 0 4px;font:800 20px "Baloo 2";color:#d9472b;letter-spacing:.5px}
+.ptext p{margin:0 0 6px;font-size:16px}
+.ptitle{text-align:center;font:800 20px "Baloo 2";color:#5b8fd6;margin:0 0 10px}
+.mq{border:2px solid #f1e6bd;border-radius:16px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.mq .qt{margin:0 0 8px}
+.mopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mopt{border:2px solid #eee2b8;background:var(--y4);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800}
+.mopt img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.mopt b{font:800 15px "Baloo 2"}
+.mopt.ok{border-color:var(--ok);background:var(--okbg)}.mopt.no{border-color:var(--bad);background:var(--badbg)}
+.mopt:disabled{cursor:default}
+mark.ev{background:#c8f0d8;border-radius:4px;padding:0 2px}
+.form{border:2px solid #444;border-radius:6px;background:#fff;padding:16px 20px;max-width:640px;margin:10px auto}
+.form h4{text-align:center;font:900 18px Nunito;margin:0 0 12px;letter-spacing:.3px}
+.frow{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center;padding:6px 0}
+.frow .v{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.frow i{font-style:italic}
+.fin{width:150px;border:0;border-bottom:2.5px solid #d8b83a;background:#fffbe6;border-radius:6px 6px 0 0;padding:3px 6px;font:800 17px Nunito,sans-serif;color:#2b4fa0;text-align:center}
+.fin.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.fin.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.photo{max-width:640px;width:100%;border-radius:12px;display:block;margin:10px auto}
+sup.g{font-weight:900;color:var(--ok);margin-left:2px}
+.notes p{margin:6px 0}
+.wpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.wpics figure{margin:0;border:2px solid #c9dcf3;border-radius:12px;padding:6px;background:#fff;text-align:center}
+.wpics img{width:100%;display:block}
+.wpics figcaption{font:800 14px "Baloo 2";color:#4a79b8}
+.ptxt{border:2px solid #f1e6bd;border-radius:18px;padding:12px;margin:0 0 12px;background:#fffdf3;display:grid;grid-template-columns:110px 1fr;gap:12px}
+.ptxt img{width:110px;height:110px;object-fit:cover;border-radius:14px}
+@media (max-width:860px){.rp2{grid-template-columns:1fr}.texts{position:static;max-height:none}}
+@media (max-width:560px){.ptext,.ptxt{grid-template-columns:1fr}.ptext img,.ptxt img{width:90px;height:90px}.frow{grid-template-columns:1fr}.wpics{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<style>
+.r3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.r3 .art{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;border:2px solid #444;border-radius:6px;background:#fff;padding:16px 20px}
+.r3 .art h4{text-align:center;font:700 22px Georgia,serif;margin:0}.r3 .art .by{text-align:center;font-style:italic;font-family:Georgia,serif;margin:0 0 10px}
+.r3 .art p{font-family:Georgia,serif;font-size:17px;line-height:1.6;margin:0 0 12px}
+.r3 .art img{width:100%;border-radius:8px;display:block;margin-top:6px}
+.ptxt.full{grid-template-columns:1fr}
+.ptxt.full p{font-family:Georgia,serif;margin:0}
+.rg{display:inline-block;min-width:90px;border-bottom:2px solid #999;text-align:center;font-weight:800;color:#2b4fa0}.rg.ok{color:var(--ok);background:var(--okbg)}.rg.no{color:var(--bad);background:var(--badbg)}
+.r3 .art p{font-family:Nunito,sans-serif!important;font-size:17px}
+@media (max-width:860px){.r3{grid-template-columns:1fr}.r3 .art{position:static;max-height:none}}
+.p1{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 16px;padding:0 0 16px;border-bottom:2px dashed #eee}.p1 img{width:100%;max-width:380px;display:block;border-radius:8px}
+.p2t{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;background:#fff;border:2px solid #c9dcf3;border-radius:14px;padding:10px;margin:0 0 10px}.p2t img{width:110px;border-radius:10px}.p2t h4{margin:0;font:900 18px "Baloo 2";color:#c0392b}.p2t p{margin:4px 0 0;line-height:1.6}
+mark.ev{background:#ffe066;border-radius:4px;padding:0 2px}mark.ev sup{color:#b3261e;font-weight:900}
+.timer{font:900 20px "Baloo 2";color:#2b4fa0}
+@media (max-width:860px){.p1{grid-template-columns:1fr}}
+</style>
+<header class="top"><div><span class="brand">🐰 PEEKABOO · KET C · DAY 26 · TEACHER LESSON</span><h1>Reading Test 7 · Parts 1 – 5</h1><p class="sub">Nguồn: <b>Ready for A2 Key for Schools</b> – Test 7 · Paper 1 Reading and Writing · Parts 1–5 · tr. 128–135</p></div><div class="mascot" aria-hidden="true">📚</div></header>
+<nav class="tabs" aria-label="Các phần bài học"><div class="in">
+<button class="on" data-t="vocab">Vocabulary</button><button data-t="part1">Part 1</button><button data-t="part2">Part 2</button><button data-t="part3">Part 3</button><button data-t="part4">Part 4</button><button data-t="part5">Part 5</button>
+</div></nav>
+<main>
+<div class="card" style="padding:10px 16px"><div class="ctrls" style="justify-content:flex-start;margin:0"><span class="sw">⏱ Đồng hồ làm bài (Reading Parts 1–5 ≈ 30 phút):</span><span class="timer" id="tm">30:00</span><button class="btn p" id="tgo">▶ Bắt đầu</button><button class="btn" id="trs">↺</button><span class="score">Tổng điểm: <span id="tot">0 / 30</span></span></div></div>
+<section class="panel on" id="vocab">
+<div class="card"><h2><span class="tag">1</span> Vocabulary – 25 từ trong %TEST% (Reading Parts 1–5)</h2>
+<div class="rub"><p>🔊 Giọng đọc <b>en-US-JennyNeural</b>, tốc độ bình thường. Khi chuyển thẻ (nút <b>Tiếp →</b> hoặc phím ←/→), máy <b>tự động đọc từ + định nghĩa</b>. Nút <b>▶ Phát tự động</b> đọc lần lượt cả 25 từ.</p><p>Lưu ý: trình duyệt chỉ cho phát âm thanh sau lần bấm đầu tiên trên trang.</p></div>
+<div class="fc"><div class="fcard" id="fc" aria-live="polite"></div>
+<div class="ctrls"><button class="btn" id="vprev">← Trước</button><button class="snd big" id="vw">🔊 Từ</button><button class="snd big" id="vd">📖 Định nghĩa</button><button class="snd big" id="ve">💬 Ví dụ</button><button class="btn p" id="vnext">Tiếp →</button></div>
+<div class="ctrls"><label class="sw"><input type="checkbox" id="vauto" checked> Tự động phát khi chuyển thẻ</label><button class="btn g" id="vall">▶ Phát tự động cả 25 từ</button></div></div>
+<h3>Bảng từ vựng</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Word</th><th>IPA</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Audio</th></tr></thead><tbody id="vt"></tbody></table></div>
+</div></section>
+
+
+<section class="panel" id="part1"><div class="card"><h2><span class="tag">1</span> Reading Part 1 · Questions 1 – 6 <span class="score">Điểm: <span id="s1">0 / 6</span></span></h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p>💡 Part 1: đọc thông báo / tin nhắn ngắn, chọn câu có <b>cùng nghĩa</b>. Đáp án đúng thường <b>diễn đạt khác</b> (paraphrase); đáp án sai hay dùng <b>lại từ</b> trong thông báo.</p></div><div id="q1"></div>
+<p class="src">Ready for A2 Key for Schools · Test 7 · Paper 1 Reading and Writing · Part 1 · pp. 128–129</p></div></section>
+<section class="panel" id="part2"><div class="card"><h2><span class="tag">2</span> Reading Part 2 · Questions 7 – 13 · New Sports <span class="score">Điểm: <span id="s2">0 / 7</span></span></h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b> (A Joe · B Kelly · C Sarah)</p><p>💡 Part 2: đọc câu hỏi trước, gạch chân <b>từ khóa</b>, rồi tìm người phù hợp. Cẩn thận <b>bẫy lặp từ</b> (VD: <i>anxious</i>).</p></div>
+<div class="r3"><div class="art" id="t2"></div><div id="q2"></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 7 · Paper 1 Reading and Writing · Part 2 · pp. 130–131</p></div></section>
+<section class="panel" id="part3"><div class="card"><h2><span class="tag">3</span> Reading Part 3 · Questions 14 – 18 <span class="score">Điểm: <span id="s3">0 / 5</span></span></h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b> Câu hỏi đi <b>theo thứ tự</b> bài đọc. Sau khi chọn, câu chứa đáp án trong bài sẽ được <mark class="ev">tô vàng</mark>.</p></div>
+<div class="r3"><div class="art"><h4 style="font:900 18px Nunito,sans-serif">A FORGOTTEN TALENT</h4><div id="t3" style="margin-top:8px"></div><img src="img/r3.jpg" alt="Sixto Rodriguez playing the guitar"></div><div id="q3"></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 7 · Paper 1 Reading and Writing · Part 3 · pp. 132–133</p></div></section>
+<section class="panel" id="part4"><div class="card"><h2><span class="tag">4</span> Reading Part 4 · Questions 19 – 24 <span class="score">Điểm: <span id="s4">0 / 6</span></span></h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b> Từ đã chọn hiện trong bài; đọc cả câu, nhìn từ <b>trước và sau</b> chỗ trống (collocation: <i>get to know, send messages, comes from</i>).</p></div>
+<div class="r3"><div class="art"><h4 style="font:900 18px Nunito,sans-serif">THE MOST FAMOUS SOCIAL NETWORK</h4><div id="t4" style="margin-top:10px"></div></div><div id="q4"></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 7 · Paper 1 Reading and Writing · Part 4 · p. 134</p></div></section>
+<section class="panel" id="part5"><div class="card"><h2><span class="tag">5</span> Reading Part 5 · Questions 25 – 30 <span class="score">Điểm: <span id="s5">– / 6</span></span></h2>
+<div class="rub"><p><b>For each question, write the correct answer. Write ONE word for each gap.</b></p><p>Gõ <b>1 từ</b> vào mỗi chỗ trống rồi bấm <b>Kiểm tra</b>.</p></div>
+<div class="r3"><div class="art"><p style="margin:0 0 6px"><b>Example: (0) 've</b></p><div class="emailbox" style="margin:0 0 12px"><div class="hd">EMAIL</div><div class="row"><span>From:</span><i style="height:auto;padding:2px 6px;font-style:normal">Carla</i></div><div class="row"><span>To:</span><i style="height:auto;padding:2px 6px;font-style:normal">Lucy</i></div></div><div id="t5"></div></div><div><div id="q5"></div>
+<div class="ctrls" style="justify-content:flex-start"><button class="btn p" id="rchk">✔ Kiểm tra</button><button class="btn" id="rshow">👀 Hiện đáp án</button><button class="btn" id="rreset">↺ Làm lại</button></div></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 7 · Paper 1 Reading and Writing · Part 5 · p. 135</p></div></section>
+<div class="card"><h2><span class="tag">📄</span> Handout (DOCX · A4)</h2><div class="ctrls" style="justify-content:flex-start"><a class="btn" href="handouts/KET-C-Day26_Handout_Reading-Test7_Answer-Key.docx" download>Reading Test 7 – Answer key &amp; giải thích</a></div></div>
+<p class="foot">🐰 PEEKABOO ENGLISH CENTER · KET C · Day 26</p>
+</main>
+<script>
+const D={"P1": [{"img": "n1", "q": "What should Nilesh do?", "o": ["learn how to act", "find more students for the theatre class", "find a place to do the theatre class"], "a": 1, "ex": "<i>Do you know <b>other students</b> who like drama? <b>We need more actors!</b></i> → Nilesh nên <b>tìm thêm học sinh</b>. ❌ A: không nói Nilesh cần học diễn. ❌ C: địa điểm đã có (<i>the Old Theatre, 26 King's Street</i>)."}, {"img": "n2", "q": "", "o": ["You can visit the library on Tuesday afternoon.", "You can't enter the library fifteen minutes before it closes.", "The library is open every afternoon."], "a": 1, "ex": "Thư viện đóng cửa lúc <b>19.00</b>, <i><b>No admissions after 18.30</b></i> (không cho vào sau 18:30) → 15 phút trước khi đóng cửa (18:45) <b>không vào được</b>. ❌ A: <i>Tuesday afternoon closed</i>. ❌ C: Chủ nhật và chiều thứ Ba đóng cửa."}, {"img": "n3", "q": "To take part in the competition", "o": ["you should arrive at 9.30 a.m.", "you must meet in the sport's centre hall.", "you need to use the internet to register."], "a": 2, "ex": "<i><b>Online registration only!</b></i> → phải đăng ký <b>qua mạng</b>. ❌ A: phải đến lúc <b>9 a.m.</b> (9.30 là giờ bắt đầu). ❌ B: gặp <b>outside</b> (bên ngoài) trung tâm, không phải trong hội trường."}, {"img": "n4", "q": "", "o": ["The 3D cinema is too expensive for Etienne.", "Etienne doesn't like going to the cinema.", "Etienne only watches films at home."], "a": 0, "ex": "<i>I <b>haven't got enough money</b> for the 3D version</i> → rạp 3D <b>quá đắt</b> với Etienne. ❌ B: Etienne nói <i>It's a great idea</i>. ❌ C: không có <i>only</i> – chỉ lần này đề nghị xem ở nhà."}, {"img": "n5", "q": "", "o": ["You must leave your plate on the table.", "You must take your plate back to the kitchen.", "You must wash the dishes after lunch."], "a": 1, "ex": "<i><b>clear the table</b></i> = dọn bàn = mang bát đĩa <b>đi khỏi bàn</b> (về bếp). ❌ A: ngược nghĩa. ❌ C: biển báo không yêu cầu <b>rửa</b> bát."}, {"img": "n6", "q": "What must Pete do?", "o": ["eat the sandwiches and give the cat its food", "give the sandwiches to the cat", "remember to give the keys to his mum"], "a": 0, "ex": "<i>Don't forget the <b>sandwiches</b> in the fridge <b>for your lunch</b>, and please <b>feed the cat</b>.</i> → Pete ăn bánh mì và <b>cho mèo ăn</b>. ❌ B: bánh mì là bữa trưa của Pete. ❌ C: chìa khóa để dưới thảm, không cần đưa mẹ."}], "P2T": {"Joe": "I've started doing a climbing course at weekends. I heard about it from my cousin: he's a really sporty person and he loves climbing. I had my first lesson yesterday and it was great. The course is every Tuesday and Saturday afternoon from 3 to 5 p.m. and I'm really enjoying it. We climb on a special wall in the sports centre, but the instructor says that in the summer he'll take us to a park near here where there are some very high rocks.", "Kelly": "My new sport is really a very old one. I'm doing a yoga course after school twice a week and, after four lessons, I'm already feeling better. We've got important exams this year and I'm feeling a bit anxious, but the yoga helps me to relax. My English teacher told me about the lessons and my best friend is doing it with me. It's more difficult than I expected, and I'm discovering lots of new muscles, but I quite like it.", "Sarah": "My sister, Annie, took me with her to her weekly horse-riding class last week and I think I'm going to start lessons. I'm a bit scared of horses really, but Annie says they're fine. I really need to do a sport because I'm not very fit at the moment. I was quite ill recently and I had to spend a lot of time in bed so I want to start doing something active again. I hope I'll like it!"}, "P2": [{"q": "Which person's sport takes place once a week?", "a": 2, "ex": "Sarah: <i>her <b>weekly</b> horse-riding class</i> (weekly = mỗi tuần 1 lần). ❌ Joe: <i>every Tuesday and Saturday</i> (2 lần). ❌ Kelly: <i>twice a week</i>."}, {"q": "Who didn't learn about the sport from a relative?", "a": 1, "ex": "Kelly: <i>My <b>English teacher</b> told me about the lessons</i> – giáo viên không phải người thân. ❌ Joe: biết qua <b>cousin</b> (anh họ). ❌ Sarah: chị gái <b>Annie</b> dẫn đi."}, {"q": "Who hasn't started the new course yet?", "a": 2, "ex": "Sarah: <i>I think <b>I'm going to start</b> lessons</i> → chưa bắt đầu. ❌ Joe: <i>I had my first lesson yesterday</i>. ❌ Kelly: <i>after four lessons</i>."}, {"q": "Who seems most enthusiastic about the new sport?", "a": 0, "ex": "Joe: <i>it was <b>great</b> … I'm <b>really enjoying</b> it</i> → hào hứng nhất. ❌ Kelly: <i>more difficult than I expected … but I <b>quite</b> like it</i> (chỉ khá thích). ❌ Sarah: <i>I hope I'll like it</i> (chưa chắc)."}, {"q": "Who thinks the sport can help with a problem at school?", "a": 1, "ex": "Kelly: <i>We've got <b>important exams</b> this year and I'm feeling a bit anxious, but <b>the yoga helps me to relax</b>.</i> ❌ Sarah: vấn đề là <b>sức khỏe</b> (ill, not fit), không phải ở trường."}, {"q": "Who feels a little anxious about the new sport?", "a": 2, "ex": "Sarah: <i>I'm <b>a bit scared of horses</b></i> = hơi lo lắng về môn mới. ❌ Kelly: <i>anxious</i> nhưng là lo về <b>kỳ thi</b>, không phải về yoga – <b>bẫy</b> lặp từ!"}, {"q": "Who started lessons in the new sport more than a week ago?", "a": 1, "ex": "Kelly: <i>twice a week … after <b>four lessons</b></i> → đã học khoảng <b>2 tuần</b>. ❌ Joe: buổi đầu tiên <b>hôm qua</b>. ❌ Sarah: chưa bắt đầu."}], "P3TITLE": "A FORGOTTEN TALENT", "P3TEXT": ["Sixto Diaz Rodriguez is an American folk singer from Detroit, Michigan, who only recently has become world famous. He is more than 70 years old now. He made some records 40 years ago but they did not sell in America. He tried to do some concerts around the world but was not very successful. He stopped dreaming and worked for years as a manual labourer.", "He still liked music as a hobby and played in bars and wrote some songs for his friends. He remained poor. In all this time, he didn't know that he became very famous, particularly in South Africa. His fans thought he was dead so nobody contacted him. So, did he win <i>America's Got Talent</i>? No, he didn't.", "The story is strange. In 2012 a documentary about him called <i>Searching for Sugar Man</i> – by a Swedish director – won an Oscar and now finally he has found fame in America too. He is getting lots of money but what does he do? He gives most of it to other people! Rodriguez still lives in the same small Detroit house. He hasn't got a car, a computer or even a television.", "His daughter Regan forced him to get a mobile phone a few years ago because she could never find him. He remains a quiet, modest man."], "P3": [{"q": "Sixto Diaz Rodriguez", "o": ["has always been famous.", "is famous in Detroit.", "is starting to become famous."], "a": 2, "ev": "who only recently has become world famous", "ex": "<i>who <b>only recently</b> has become world famous</i> → <b>mới gần đây</b> mới nổi tiếng = is starting to become famous. ❌ A: trước đây ông không thành công. ❌ B: Detroit là <b>quê</b> ông, bài không nói ông nổi tiếng ở đó."}, {"q": "His first records", "o": ["were not very successful.", "sold a lot of copies.", "were an immediate success."], "a": 0, "ev": "He made some records 40 years ago but they did not sell in America.", "ex": "<i>they <b>did not sell</b> in America</i> → không bán được = <b>not very successful</b>. ❌ B, C: ngược nghĩa."}, {"q": "Sixto Diaz Rodriguez", "o": ["knew he had fans in South Africa.", "took part in a talent show.", "didn't know people were playing and listening to his music."], "a": 2, "ev": "In all this time, he didn't know that he became very famous, particularly in South Africa.", "ex": "<i>he <b>didn't know</b> that he became very famous</i> → ông không biết người ta đang nghe nhạc mình. ❌ A: ngược nghĩa. ❌ B: <i>did he win America's Got Talent? <b>No, he didn't.</b></i> – bẫy!"}, {"q": "When a Swedish director made a documentary about him, Sixto", "o": ["went to live in Sweden.", "became rich.", "bought a new car."], "a": 1, "ev": "He is getting lots of money", "ex": "<i>He is <b>getting lots of money</b></i> → trở nên giàu (dù ông cho người khác gần hết). ❌ A: <i>still lives in the same small Detroit house</i>. ❌ C: <i>He hasn't got a car</i>."}, {"q": "Sixto's daughter", "o": ["bought him a car.", "bought him a television.", "insisted he bought a mobile phone."], "a": 2, "ev": "His daughter Regan forced him to get a mobile phone a few years ago because she could never find him.", "ex": "<i>Regan <b>forced him to get</b> a mobile phone</i> → forced = <b>insisted</b> (bắt buộc, khăng khăng). ❌ A, B: ông không có xe, không có TV."}], "P4TITLE": "THE MOST FAMOUS SOCIAL NETWORK", "P4TEXT": ["Facebook is a social networking service and website. It has more than two billion active (19). Facebook started in February 2004 when Mark Zuckerberg and his college friends (20) it at Harvard University.", "The name of the service (21) the name for the book with names and photographs given to students at the start of the school year by some universities in the United States. These books help students get to (22) each other.", "Today Facebook users can make a personal profile, add other users as friends, and send (23). Facebook users must register before (24) the site. They can join user groups. These groups can be for a work, school, university, hobbies or other interests."], "P4": [{"n": 19, "o": ["people", "workers", "users"], "a": 2, "why": "<i>two billion active <b>users</b></i> – người <b>dùng</b> mạng xã hội. Cụm <b>active users</b> rất hay gặp. ❌ <i>people</i> chung chung; <i>workers</i> = công nhân."}, {"n": 20, "o": ["created", "made", "followed"], "a": 0, "why": "<i>Zuckerberg and his college friends <b>created</b> it</i> = <b>tạo ra / sáng lập</b> một dịch vụ. ❌ <i>made</i> dùng cho đồ vật (made a cake). ❌ <i>followed</i> = theo dõi."}, {"n": 21, "o": ["comes in", "comes from", "goes"], "a": 1, "why": "<i>The name … <b>comes from</b> the name for the book</i> = bắt nguồn từ. ❌ <i>comes in</i> = đi vào. ❌ <i>goes</i> không hợp nghĩa."}, {"n": 22, "o": ["study", "meet", "know"], "a": 2, "why": "<b>get to know</b> each other = làm quen, hiểu nhau – cụm cố định. ❌ <i>get to meet / get to study</i> không dùng với nghĩa này."}, {"n": 23, "o": ["messages", "web pages", "websites"], "a": 0, "why": "<i>send <b>messages</b></i> = gửi tin nhắn. ❌ Không ai <i>send web pages / websites</i> cho bạn bè."}, {"n": 24, "o": ["starting", "using", "logging in"], "a": 1, "why": "<i>register before <b>using</b> the site</i> = đăng ký trước khi <b>sử dụng</b> trang web. ❌ <i>starting the site</i> = mở/tạo trang. ❌ <i>logging in</i> cần giới từ: <i>logging <b>into</b> the site</i>."}], "P5": {"frm": "Carla", "to": "Lucy", "paras": ["Hi Lucy,<br>my name is Carla. I'm 12 and I live in México. I <b>(0) 've</b> got one brother and one sister. Both of (25) are younger than me. My brother Alfredo is the youngest in the family and it (26) his birthday last week.", "I love playing tennis (27) my friends at the weekend. We go to the tennis club by bus. I also enjoy playing the piano. I joined a band at school two years (28). I go to band practice twice (29) week. I have loads of fun and learn a (30) of new songs.", "What about you? Write soon!<br><br>Carla"], "gaps": {"25": {"a": ["them"], "ex": "<i>Both of <b>them</b></i> – sau giới từ <i>of</i> dùng <b>đại từ tân ngữ</b>; <i>them</i> = my brother and my sister."}, "26": {"a": ["was"], "ex": "<i>it <b>was</b> his birthday last week</i> – <i>last week</i> → <b>quá khứ</b>, chủ ngữ <i>it</i> số ít → <b>was</b>."}, "27": {"a": ["with"], "ex": "<i>playing tennis <b>with</b> my friends</i> – chơi <b>cùng với</b> ai."}, "28": {"a": ["ago"], "ex": "<i>two years <b>ago</b></i> = 2 năm <b>trước</b> – dùng với thì quá khứ đơn (<i>joined</i>)."}, "29": {"a": ["a", "every"], "ex": "<i>twice <b>a</b> week</i> = 2 lần <b>mỗi</b> tuần (cũng chấp nhận <i>every</i>)."}, "30": {"a": ["lot"], "ex": "<i>learn <b>a lot of</b> new songs</i> – đã có <i>a</i> trước và <i>of</i> sau chỗ trống → <b>lot</b>."}}}, "vocab": [{"w": "theatre class", "p": "noun", "ipa": "/ˈθɪətə klɑːs/", "df": "a lesson where you learn to act", "vi": "lớp kịch", "ex": "Theatre class is on Saturday morning.", "tag": "Part 1"}, {"w": "drama", "p": "noun", "ipa": "/ˈdrɑːmə/", "df": "acting and the theatre as a subject", "vi": "kịch, diễn xuất", "ex": "Do you know other students who like drama?", "tag": "Part 1"}, {"w": "opening times", "p": "noun", "ipa": "/ˈəʊpənɪŋ taɪmz/", "df": "the hours when a place is open", "vi": "giờ mở cửa", "ex": "St John's Library opening times.", "tag": "Part 1"}, {"w": "admission", "p": "noun", "ipa": "/ədˈmɪʃn/", "df": "permission to go into a place", "vi": "sự cho vào cửa", "ex": "No admissions after 18.30.", "tag": "Part 1"}, {"w": "registration", "p": "noun", "ipa": "/ˌredʒɪˈstreɪʃn/", "df": "putting your name on an official list", "vi": "sự đăng ký", "ex": "Online registration only!", "tag": "Part 1"}, {"w": "invitation", "p": "noun", "ipa": "/ˌɪnvɪˈteɪʃn/", "df": "a request to come to an event", "vi": "lời mời", "ex": "Thanks for the invitation to the cinema.", "tag": "Part 1"}, {"w": "clear the table", "p": "phrase", "ipa": "/klɪə(r) ðə ˈteɪbl/", "df": "to take the plates and cups away after a meal", "vi": "dọn bàn", "ex": "Please clear the table after lunch.", "tag": "Part 1"}, {"w": "feed", "p": "verb", "ipa": "/fiːd/", "df": "to give food to a person or an animal", "vi": "cho ăn", "ex": "Please feed the cat.", "tag": "Part 1"}, {"w": "climbing", "p": "noun", "ipa": "/ˈklaɪmɪŋ/", "df": "the sport of going up rocks or walls", "vi": "môn leo núi", "ex": "I've started doing a climbing course.", "tag": "Part 2"}, {"w": "instructor", "p": "noun", "ipa": "/ɪnˈstrʌktə(r)/", "df": "a person who teaches a sport or skill", "vi": "huấn luyện viên", "ex": "The instructor says he'll take us to a park.", "tag": "Part 2"}, {"w": "anxious", "p": "adjective", "ipa": "/ˈæŋkʃəs/", "df": "worried and nervous", "vi": "lo lắng", "ex": "I'm feeling a bit anxious.", "tag": "Part 2"}, {"w": "relax", "p": "verb", "ipa": "/rɪˈlæks/", "df": "to rest and feel calm", "vi": "thư giãn", "ex": "The yoga helps me to relax.", "tag": "Part 2"}, {"w": "expect", "p": "verb", "ipa": "/ɪkˈspekt/", "df": "to think that something will happen", "vi": "mong đợi, nghĩ trước", "ex": "It's more difficult than I expected.", "tag": "Part 2"}, {"w": "fit", "p": "adjective", "ipa": "/fɪt/", "df": "healthy and strong because you do exercise", "vi": "khỏe mạnh, cân đối", "ex": "I'm not very fit at the moment.", "tag": "Part 2"}, {"w": "folk singer", "p": "noun", "ipa": "/ˈfəʊk ˌsɪŋə(r)/", "df": "a person who sings traditional or simple songs", "vi": "ca sĩ nhạc dân gian", "ex": "He is an American folk singer.", "tag": "Part 3"}, {"w": "record", "p": "noun", "ipa": "/ˈrekɔːd/", "df": "a disc with music on it", "vi": "đĩa nhạc", "ex": "He made some records 40 years ago.", "tag": "Part 3"}, {"w": "successful", "p": "adjective", "ipa": "/səkˈsesfl/", "df": "doing well, getting what you want", "vi": "thành công", "ex": "He was not very successful.", "tag": "Part 3"}, {"w": "remain", "p": "verb", "ipa": "/rɪˈmeɪn/", "df": "to stay the same", "vi": "vẫn (còn)", "ex": "He remained poor.", "tag": "Part 3"}, {"w": "documentary", "p": "noun", "ipa": "/ˌdɒkjuˈmentri/", "df": "a film that gives facts about something real", "vi": "phim tài liệu", "ex": "A documentary about him won an Oscar.", "tag": "Part 3"}, {"w": "modest", "p": "adjective", "ipa": "/ˈmɒdɪst/", "df": "not talking much about your own success", "vi": "khiêm tốn", "ex": "He remains a quiet, modest man.", "tag": "Part 3"}, {"w": "social network", "p": "noun", "ipa": "/ˌsəʊʃl ˈnetwɜːk/", "df": "a website where people share messages and photos with friends", "vi": "mạng xã hội", "ex": "Facebook is the most famous social network.", "tag": "Part 4"}, {"w": "create", "p": "verb", "ipa": "/kriˈeɪt/", "df": "to make something new", "vi": "tạo ra", "ex": "Mark Zuckerberg and his friends created it.", "tag": "Part 4"}, {"w": "profile", "p": "noun", "ipa": "/ˈprəʊfaɪl/", "df": "a page with information about a person on a website", "vi": "trang cá nhân", "ex": "Users can make a personal profile.", "tag": "Part 4"}, {"w": "register", "p": "verb", "ipa": "/ˈredʒɪstə(r)/", "df": "to put your name on an official list", "vi": "đăng ký", "ex": "Facebook users must register before using the site.", "tag": "Part 4"}, {"w": "band practice", "p": "noun", "ipa": "/bænd ˈpræktɪs/", "df": "the time when a music group plays together to get better", "vi": "buổi tập của ban nhạc", "ex": "I go to band practice twice a week.", "tag": "Part 5"}], "FQ": [[1, "drama"], [3, "admissions"], [4, "registration"], [7, "feed"], [10, "anxious"], [11, "relax"], [13, "fit"], [16, "successful"], [18, "documentary"], [19, "modest"], [22, "profile"], [23, "register"]]};
+</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const L='ABC';
+let cur=null;
+function play(src,btn){ if(cur){cur.pause();} cur=new Audio(src); if(btn){btn.classList.add('play'); cur.onended=()=>btn.classList.remove('play');} return cur.play().catch(()=>{}); }
+function playSeq(list){ return new Promise(res=>{ let i=0; const nx=()=>{ if(i>=list.length) return res(); if(cur) cur.pause(); cur=new Audio(list[i++]); cur.onended=()=>setTimeout(nx,350); cur.play().catch(()=>res()); }; nx(); }); }
+$$('nav.tabs button').forEach(b=>b.onclick=()=>{ $$('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t)); if(cur) cur.pause(); $$('audio').forEach(a=>a.pause()); window.scrollTo({top:0}); history.replaceState(null,'','#'+b.dataset.t); });
+$$('.sub2').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>{ $$('button',g).forEach(x=>x.classList.toggle('on',x===b)); $$('.subp',g.parentNode).forEach(p=>p.style.display=p.id===b.dataset.s?'block':'none'); $$('audio').forEach(a=>a.pause()); }));
+const hs=location.hash.slice(1); if(hs){const b=$(`nav.tabs button[data-t="${hs}"]`); if(b) b.click();}
+// ---------- VOCAB
+const V=D.vocab; let vi=0; const n2=i=>String(i+1).padStart(2,'0');
+function showV(auto){ const v=V[vi];
+ $('#fc').innerHTML=`<div class="num">${vi+1} / ${V.length}</div><div class="w">${v.w}</div><div class="meta">${v.p} · ${v.ipa}</div><div class="df">${v.df}</div><div class="vi">${v.vi}</div><div class="ex">“${v.ex}”</div>`;
+ $$('#vt tr').forEach((r,i)=>r.classList.toggle('cur',i===vi)); $('#vprev').disabled=vi===0; $('#vnext').disabled=vi===V.length-1;
+ if(auto && $('#vauto').checked) playSeq(['vocab/w'+n2(vi)+'.mp3','vocab/d'+n2(vi)+'.mp3']); }
+$('#vt').innerHTML=V.map((v,i)=>`<tr><td>${i+1}</td><td><b>${v.w}</b><br><small>${v.p}</small></td><td>${v.ipa}</td><td>${v.df}</td><td>${v.vi}</td><td><button class="snd" aria-label="Nghe từ" data-a="vocab/w${n2(i)}.mp3">🔊</button> <button class="snd" aria-label="Nghe định nghĩa" data-a="vocab/d${n2(i)}.mp3">📖</button> <button class="snd" aria-label="Nghe ví dụ" data-a="vocab/e${n2(i)}.mp3">💬</button></td></tr>`).join('');
+$$('#vt .snd').forEach(b=>b.onclick=()=>play(b.dataset.a,b));
+$('#vprev').onclick=()=>{vi--;showV(true)}; $('#vnext').onclick=()=>{vi++;showV(true)};
+$('#vw').onclick=e=>play('vocab/w'+n2(vi)+'.mp3',e.currentTarget); $('#vd').onclick=e=>play('vocab/d'+n2(vi)+'.mp3',e.currentTarget); $('#ve').onclick=e=>play('vocab/e'+n2(vi)+'.mp3',e.currentTarget);
+let running=false;
+$('#vall').onclick=async e=>{ if(running){running=false; if(cur)cur.pause(); e.target.textContent='▶ Phát tự động cả 25 từ'; return;} running=true; e.target.textContent='⏸ Dừng'; for(;vi<V.length&&running;vi++){ showV(false); await playSeq(['vocab/w'+n2(vi)+'.mp3','vocab/d'+n2(vi)+'.mp3','vocab/w'+n2(vi)+'.mp3']); await new Promise(r=>setTimeout(r,600)); } if(vi>=V.length) vi=V.length-1; running=false; e.target.textContent='▶ Phát tự động cả 25 từ'; showV(false); };
+showV(false);
+document.addEventListener('keydown',e=>{ if(!$('#vocab').classList.contains('on')||e.target.tagName==='INPUT') return; if(e.key==='ArrowRight'&&vi<V.length-1){vi++;showV(true)} if(e.key==='ArrowLeft'&&vi>0){vi--;showV(true)} });
+// generic MCQ list
+function mcq(host,items,opts={}){ let sc=0; const tot=items.length; const sEl=opts.score; let qn=opts.start||1; const cb=opts.cb;
+ host.innerHTML=items.map((it,i)=>`${it.head||''}<div class="q" data-i="${i}">${it.group?`<div class="src">${it.group}</div>`:''}<p class="qt"><span class="qn">${qn+i}</span>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+ $$('.q',host).forEach(q=>{ const it=items[q.dataset.i]; $$('.opt',q).forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; $$('.opt',q).forEach((x,k)=>{x.disabled=true; if(k===it.a)x.classList.add('ok'); else if(k===j)x.classList.add('no');}); const ok=j===it.a; if(ok)sc++; const fb=$('.fb',q); fb.innerHTML=`<span class="res ${ok?'ok':'no'}">${ok?'✔ Correct!':'✘ Not quite.'}</span> Đáp án: <b>${L[it.a]}</b>${it.ex?' – '+it.ex:''}`; fb.classList.add('on'); if(sEl) sEl.textContent=`${sc} / ${tot}`; if(cb) cb(+q.dataset.i,ok); total(); }); }); }
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+const SC={};function total(){ let t=0; ['s1','s2','s3','s4'].forEach(id=>{ const m=$('#'+id).textContent.match(/^(\d+)/); if(m) t+=+m[1]; }); const m5=$('#s5').textContent.match(/^(\d+)/); if(m5) t+=+m5[1]; $('#tot').textContent=t+' / 30'; }
+// timer
+let tl=1800,ti=null; const tf=()=>$('#tm').textContent=String(Math.floor(tl/60)).padStart(2,'0')+':'+String(tl%60).padStart(2,'0');
+$('#tgo').onclick=e=>{ if(ti){clearInterval(ti);ti=null;e.target.textContent='▶ Tiếp tục';return;} e.target.textContent='⏸ Dừng'; ti=setInterval(()=>{ if(tl>0){tl--;tf();} else {clearInterval(ti);ti=null;$('#tm').textContent='⏰ Hết giờ!';} },1000); };
+$('#trs').onclick=()=>{ clearInterval(ti); ti=null; tl=1800; tf(); $('#tgo').textContent='▶ Bắt đầu'; };
+// PART 1
+$('#q1').innerHTML=''; D.P1.forEach((it,i)=>{ const w=document.createElement('div'); w.className='p1'; w.innerHTML=`<div><img src="img/${it.img}.jpg" alt="Notice ${i+1}"></div><div class="h"></div>`; $('#q1').append(w); mcq($('.h',w),[{q:it.q||'Choose the correct answer.',o:it.o,a:it.a,ex:it.ex}],{start:i+1,score:null}); });
+function partScore(host,el,n){ const s=$$('.res.ok',host).length; $(el).textContent=s+' / '+n; total(); }
+$('#q1').addEventListener('click',()=>setTimeout(()=>partScore($('#q1'),'#s1',6)));
+// PART 2
+$('#t2').innerHTML=['Joe','Kelly','Sarah'].map((n,i)=>`<div class="p2t"><img src="img/${n.toLowerCase()}.jpg" alt="${n}"><div><h4>${'ABC'[i]} · ${n.toUpperCase()}</h4><p>${D.P2T[n]}</p></div></div>`).join('');
+mcq($('#q2'),D.P2.map(q=>({q:q.q,o:['Joe','Kelly','Sarah'],a:q.a,ex:q.ex})),{start:7,score:$('#s2')});
+// PART 3
+let ev=D.P3TEXT.slice(); const shown=new Set();
+function draw3(){ $('#t3').innerHTML=D.P3TEXT.map(p=>{ let t=p; D.P3.forEach((q,k)=>{ if(shown.has(k)&&t.includes(q.ev)) t=t.replace(q.ev,`<mark class="ev">${q.ev}<sup>${14+k}</sup></mark>`); }); return '<p>'+t+'</p>'; }).join(''); }
+draw3();
+mcq($('#q3'),D.P3.map(q=>({q:q.q,o:q.o,a:q.a,ex:q.ex})),{start:14,score:$('#s3'),cb:(i)=>{shown.add(i);draw3();}});
+// PART 4
+const ch={};
+function draw4(){ $('#t4').innerHTML=D.P4TEXT.map(p=>'<p>'+p.replace(/\((\d+)\)/g,(m,n)=>{ const c=ch[n]; return `<b>(${n})</b> <span class="rg ${c?c.cls:''}">${c?c.w:'__________'}</span>`; })+'</p>').join(''); }
+draw4(); let rsc=0;
+$('#q4').innerHTML=D.P4.map((q,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="qn">${q.n}</span>Choose the word for gap (${q.n}).</p><div class="opts" style="grid-template-columns:repeat(3,1fr)">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$$('#q4 .q').forEach(m=>{ const q=D.P4[m.dataset.i]; $$('.opt',m).forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; $$('.opt',m).forEach((x,k)=>{x.disabled=true; if(k===q.a)x.classList.add('ok'); else if(k===j)x.classList.add('no');}); const ok=j===q.a; if(ok) rsc++; $('#s4').textContent=`${rsc} / 6`; total();
+  ch[q.n]={w:ok?q.o[q.a]:q.o[j]+' → '+q.o[q.a],cls:ok?'ok':'no'}; draw4();
+  const fb=$('.fb',m); fb.innerHTML=`<p class="res ${ok?'ok':'no'}">${ok?'✔ Chính xác!':'✘ Chưa đúng.'} Đáp án đúng: ${L[q.a]} – ${q.o[q.a]}</p><p>💡 ${q.why}</p>`; fb.classList.add('on'); }); });
+// PART 5
+const G=D.P5.gaps;
+$('#t5').innerHTML=D.P5.paras.map(p=>'<p>'+p.replace(/\((\d\d)\)/g,(m,n)=>`<b>(${n})</b> <input class="gap" data-n="${n}" aria-label="Chỗ trống ${n}" autocomplete="off" spellcheck="false" placeholder="(${n})">`)+'</p>').join('');
+$('#q5').innerHTML=Object.keys(G).map(n=>`<div class="q" data-n="${n}"><p class="qt"><span class="qn">${n}</span>Gap (${n}) – <span style="color:var(--mute)">write one word</span></p><div class="fb"></div></div>`).join('');
+const rn=s=>s.toLowerCase().replace(/[^a-z']/g,'');
+function r5(show){ let sc=0; Object.keys(G).forEach(n=>{ const g=$(`#t5 .gap[data-n="${n}"]`), ok=G[n].a.map(rn).includes(rn(g.value)); if(ok) sc++; g.classList.remove('ok','no'); g.classList.add(ok?'ok':'no'); if(show&&!ok) g.value=G[n].a[0]; const fb=$(`#q5 .q[data-n="${n}"] .fb`); fb.innerHTML=`<p class="res ${ok?'ok':'no'}">${ok?'✔ Chính xác!':'✘ Chưa đúng.'} Đáp án: <b>${G[n].a.join(' / ')}</b></p><p>💡 ${G[n].ex}</p>`; fb.classList.add('on'); }); $('#s5').textContent=sc+' / 6'; total(); }
+$('#rchk').onclick=()=>r5(false); $('#rshow').onclick=()=>r5(true);
+$('#rreset').onclick=()=>{ $$('#t5 .gap').forEach(g=>{g.value='';g.classList.remove('ok','no')}); $$('#q5 .fb').forEach(f=>{f.classList.remove('on');f.innerHTML=''}); $('#s5').textContent='– / 6'; total(); };
+</script>
+<script src="../lookup/lookup.js" defer></script>
+</body></html>
