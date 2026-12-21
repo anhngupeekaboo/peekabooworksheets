@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KET C · Day 25 · Teacher Lesson – Ready for A2 Key (Test 4 &amp; Test 3) · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd43b;--y2:#ffe68a;--y3:#fff4c2;--y4:#fffbea;--deep:#7a4f00;--ink:#3a3245;--mute:#716a80;--pink:#ffe1ea;--pink2:#ff9fbd;--rose:#d94d7c;--mint:#dcf6ea;--mint2:#7fd6b0;--sky:#e1f0ff;--sky2:#7dbbf2;--lav:#efeaff;--ok:#1d8f4f;--okbg:#e2f6e9;--bad:#d23d5c;--badbg:#ffe8ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;color:var(--ink);font:600 17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#fff0a8 0,#fff8dc 260px,#fffdf7 100%);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
+.top{max-width:1100px;margin:0 auto;padding:22px 18px 8px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--y2);border-radius:999px;padding:5px 14px;font:800 13px/1 "Baloo 2",sans-serif;letter-spacing:.6px;color:var(--deep)}
+h1{font:800 clamp(26px,4vw,40px)/1.1 "Baloo 2",sans-serif;margin:10px 0 4px}
+.sub{margin:0;color:var(--mute);font-weight:600}
+.mascot{font-size:64px;line-height:1}
+nav.tabs{position:sticky;top:0;z-index:30;background:rgba(255,251,234,.95);backdrop-filter:blur(6px);border-bottom:2px solid var(--y2)}
+nav.tabs .in{max-width:1100px;margin:0 auto;padding:8px 14px;display:flex;gap:8px;overflow-x:auto}
+nav.tabs button{flex:0 0 auto;border:2px solid var(--y2);background:#fff;border-radius:999px;padding:8px 16px;font:800 15px/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+nav.tabs button.on{background:var(--y);border-color:#f2b705}
+.sub2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.sub2 button{border:2px dashed var(--y2);background:var(--y4);border-radius:12px;padding:6px 12px;font:800 14px/1.2 Nunito,sans-serif}
+.sub2 button.on{background:var(--y3);border-style:solid;border-color:#f2b705}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:2px solid var(--y2);border-radius:22px;padding:20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(201,150,0,.10)}
+.card h2{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card h3{font:800 19px/1.25 "Baloo 2",sans-serif;margin:16px 0 8px}
+.tag{background:var(--y);border-radius:10px;padding:2px 10px;font-size:15px}
+.rub{background:var(--y4);border:2px dashed var(--y2);border-radius:14px;padding:10px 14px;margin:0 0 14px;color:#5a4b2a}
+.rub p{margin:4px 0}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+/* vocab */
+.fc{display:grid;grid-template-columns:1fr;gap:12px;justify-items:center}
+.fcard{width:min(640px,100%);background:linear-gradient(160deg,#fff 0,#fff8d6 100%);border:3px solid var(--y);border-radius:26px;padding:26px 24px;text-align:center;position:relative;min-height:300px}
+.fcard .num{position:absolute;left:16px;top:12px;font:800 14px "Baloo 2";color:var(--mute)}
+.fcard .w{font:800 clamp(34px,6vw,52px)/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+.fcard .meta{color:var(--mute);margin:4px 0 12px}
+.fcard .df{font-size:20px;margin:6px 0}
+.fcard .vi{display:inline-block;background:var(--pink);border-radius:12px;padding:4px 14px;font-weight:800;color:#8a2347;margin:6px 0}
+.fcard .ex{font-style:italic;color:#4a4160;margin-top:10px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{text-decoration:none;color:var(--ink);display:inline-block;border:2px solid var(--y2);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
+.btn.p{background:var(--y);border-color:#f2b705}
+.btn.g{background:var(--mint);border-color:var(--mint2)}
+.btn:disabled{opacity:.45;cursor:default}
+.snd{border:0;background:var(--sky);border-radius:999px;width:38px;height:38px;font-size:18px;flex:0 0 auto}
+.snd.big{width:auto;height:auto;padding:6px 14px;font-size:15px;font-weight:800}
+.snd.play{background:var(--y)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+.tbl th{background:var(--y3);text-align:left;padding:8px;font:800 15px "Baloo 2"}
+.tbl td{border-top:1px solid #f3e7b8;padding:8px;vertical-align:top}
+.tbl tr.cur td{background:#fffbe3}
+.tw{overflow-x:auto}
+.sw{display:flex;align-items:center;gap:8px;font-weight:800}
+/* MCQ */
+.q{border:2px solid #f1e6bd;border-radius:18px;padding:14px;margin:0 0 14px;background:#fff}
+.q .qt{font-weight:800;margin:0 0 8px}
+.qn{display:inline-block;min-width:30px;height:30px;border-radius:50%;background:var(--y);text-align:center;line-height:30px;font:800 15px/30px "Baloo 2";margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid #eee2b8;background:var(--y4);border-radius:14px;padding:9px 12px;width:100%}
+.opt b.l{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--y2);text-align:center;line-height:24px}
+.opt:hover:not(:disabled){border-color:#f2b705}
+.opt.sel{border-color:var(--sky2);background:var(--sky)}
+.opt.ok{border-color:var(--mint2);background:var(--okbg)}
+.opt.ok b.l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{border-color:var(--pink2);background:var(--badbg)}
+.opt.no b.l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:10px;border-radius:14px;padding:10px 14px;background:var(--lav)}
+.fb.on{display:block}
+.fb .res{font-weight:900}
+.fb .res.ok{color:var(--ok)}.fb .res.no{color:var(--bad)}
+.score{display:inline-flex;gap:6px;align-items:center;background:var(--mint);border:2px solid var(--mint2);border-radius:999px;padding:4px 14px;font-weight:900}
+/* reading */
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.rq img{width:100%;max-width:460px;border-radius:12px;border:1px solid #eee;background:#fff;display:block;margin:0 auto}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--y2);background:#fff;font:800 16px "Baloo 2"}
+.dots button.on{background:var(--y);border-color:#f2b705}
+.dots button.ok{background:var(--okbg);border-color:var(--mint2)}
+.dots button.no{background:var(--badbg);border-color:var(--pink2)}
+.para{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.para th,.para td{border:1px solid #e6dcf5;padding:6px 8px;text-align:left}
+.para th{background:#f3eeff}
+/* pictures */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{border:2px solid #f1e6bd;border-radius:18px;padding:12px;background:#fff}
+.pcard img{width:100%;height:170px;object-fit:contain;display:block;margin:0 0 8px}
+.pcard .lab{font:800 14px "Baloo 2";color:var(--mute)}
+.lpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lpic{border:3px solid #eee2b8;border-radius:16px;background:#fff;padding:8px;text-align:center}
+.lpic img{width:100%;height:150px;object-fit:contain;display:block}
+.lpic b{display:block;font:800 18px "Baloo 2"}
+.lpic.sel{border-color:var(--sky2);background:var(--sky)}
+.lpic.ok{border-color:var(--ok);background:var(--okbg)}
+.lpic.no{border-color:var(--bad);background:var(--badbg)}
+.lpic:disabled{cursor:default}
+audio{width:100%;max-width:520px;height:40px;margin:4px 0 10px}
+.tr{background:#fffdf3;border:2px solid var(--y2);border-radius:14px;padding:10px 14px;margin-top:10px}
+.tr p{margin:4px 0}
+.tr .sp{display:inline-block;min-width:22px;font-weight:900;color:var(--deep)}
+mark.k{background:#ffe066;padding:0 3px;border-radius:4px;font-weight:800}
+mark.x{background:#ffd9e4;color:#a1284f;padding:0 3px;border-radius:4px;text-decoration:line-through;text-decoration-thickness:1px}
+.legend{font-size:14px;color:var(--mute)}
+/* dictation */
+.dline{margin:6px 0;line-height:2.2}
+.dline .sp{font-weight:900;color:var(--deep);margin-right:6px}
+.gap{width:120px;border:0;border-bottom:2.5px solid #d8b83a;background:#fffbe6;border-radius:6px 6px 0 0;padding:2px 6px;font:800 17px Nunito,sans-serif;color:#2b4fa0;text-align:center}
+.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.fix{font-size:14px;color:var(--ok);font-weight:900;margin-left:4px}
+.task{background:#fff;border:2px solid #c9dcf3;border-radius:14px;padding:14px 18px}
+.task h4{margin:0 0 4px;font:800 18px "Baloo 2";color:#4a79b8}
+.task ul{margin:4px 0 8px}
+.emailbox{border:2px solid #c9dcf3;border-radius:10px;margin-top:10px;overflow:hidden}
+.emailbox .hd{background:#c9dcf3;color:#fff;font-weight:900;padding:2px 10px}
+.emailbox .row{display:flex;gap:10px;padding:6px 10px;align-items:center}
+.emailbox .row span{display:inline-block;width:52px;font-weight:900}
+.emailbox .row i{flex:1;border:1.5px solid #888;height:24px;border-radius:3px}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}
+@media (max-width:760px){.rq{grid-template-columns:1fr}.lpic img{height:100px}.mascot{display:none}body{font-size:16px}.card{padding:14px}}
+
+.rp2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.texts{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+.ptext{display:grid;grid-template-columns:110px 1fr;gap:12px;border:2px solid #f1e6bd;border-radius:18px;padding:12px;margin:0 0 12px;background:#fff}
+.ptext img{width:110px;height:110px;object-fit:cover;border-radius:14px}
+.ptext h4{margin:0 0 4px;font:800 20px "Baloo 2";color:#d9472b;letter-spacing:.5px}
+.ptext p{margin:0 0 6px;font-size:16px}
+.ptitle{text-align:center;font:800 20px "Baloo 2";color:#5b8fd6;margin:0 0 10px}
+.mq{border:2px solid #f1e6bd;border-radius:16px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.mq .qt{margin:0 0 8px}
+.mopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mopt{border:2px solid #eee2b8;background:var(--y4);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800}
+.mopt img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.mopt b{font:800 15px "Baloo 2"}
+.mopt.ok{border-color:var(--ok);background:var(--okbg)}.mopt.no{border-color:var(--bad);background:var(--badbg)}
+.mopt:disabled{cursor:default}
+mark.ev{background:#c8f0d8;border-radius:4px;padding:0 2px}
+.form{border:2px solid #444;border-radius:6px;background:#fff;padding:16px 20px;max-width:640px;margin:10px auto}
+.form h4{text-align:center;font:900 18px Nunito;margin:0 0 12px;letter-spacing:.3px}
+.frow{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center;padding:6px 0}
+.frow .v{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.frow i{font-style:italic}
+.fin{width:150px;border:0;border-bottom:2.5px solid #d8b83a;background:#fffbe6;border-radius:6px 6px 0 0;padding:3px 6px;font:800 17px Nunito,sans-serif;color:#2b4fa0;text-align:center}
+.fin.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.fin.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.photo{max-width:640px;width:100%;border-radius:12px;display:block;margin:10px auto}
+sup.g{font-weight:900;color:var(--ok);margin-left:2px}
+.notes p{margin:6px 0}
+.wpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.wpics figure{margin:0;border:2px solid #c9dcf3;border-radius:12px;padding:6px;background:#fff;text-align:center}
+.wpics img{width:100%;display:block}
+.wpics figcaption{font:800 14px "Baloo 2";color:#4a79b8}
+.ptxt{border:2px solid #f1e6bd;border-radius:18px;padding:12px;margin:0 0 12px;background:#fffdf3;display:grid;grid-template-columns:110px 1fr;gap:12px}
+.ptxt img{width:110px;height:110px;object-fit:cover;border-radius:14px}
+@media (max-width:860px){.rp2{grid-template-columns:1fr}.texts{position:static;max-height:none}}
+@media (max-width:560px){.ptext,.ptxt{grid-template-columns:1fr}.ptext img,.ptxt img{width:90px;height:90px}.frow{grid-template-columns:1fr}.wpics{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<style>
+.r3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.r3 .art{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;border:2px solid #444;border-radius:6px;background:#fff;padding:16px 20px}
+.r3 .art h4{text-align:center;font:700 22px Georgia,serif;margin:0}.r3 .art .by{text-align:center;font-style:italic;font-family:Georgia,serif;margin:0 0 10px}
+.r3 .art p{font-family:Georgia,serif;font-size:17px;line-height:1.6;margin:0 0 12px}
+.r3 .art img{width:100%;border-radius:8px;display:block;margin-top:6px}
+.ptxt.full{grid-template-columns:1fr}
+.ptxt.full p{font-family:Georgia,serif;margin:0}
+.rg{display:inline-block;min-width:90px;border-bottom:2px solid #999;text-align:center;font-weight:800;color:#2b4fa0}.rg.ok{color:var(--ok);background:var(--okbg)}.rg.no{color:var(--bad);background:var(--badbg)}
+.r3 .art p{font-family:Nunito,sans-serif!important;font-size:17px}
+@media (max-width:860px){.r3{grid-template-columns:1fr}.r3 .art{position:static;max-height:none}}
+.l5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:0 0 12px}.l5s{font:800 17px Nunito,sans-serif;padding:4px 10px;border:2px solid #c9dcf3;border-radius:8px}@media (max-width:700px){.l5{grid-template-columns:1fr}}
+</style>
+<header class="top"><div><span class="brand">🐰 PEEKABOO · KET C · DAY 25 · TEACHER LESSON</span><h1>Reading Part 5 · Listening Part 5 · Writing Part 6 + 7</h1><p class="sub">Nguồn: <b>Ready for A2 Key for Schools</b> – Test 4 (Reading Part 5 tr. 75, Listening Part 5 tr. 83, Track 20) · Test 3 (Writing Part 6 + 7, tr. 56–57)</p></div><div class="mascot" aria-hidden="true">🐣</div></header>
+<nav class="tabs" aria-label="Các phần bài học"><div class="in">
+<button class="on" data-t="vocab">1 · Vocabulary</button>
+<button data-t="reading">2 · Reading Part 5</button>
+<button data-t="listening">3 · Listening Part 5</button>
+<button data-t="writing">4 · Writing Part 6 + 7</button>
+</div></nav>
+<main>
+<section class="panel on" id="vocab">
+<div class="card"><h2><span class="tag">1</span> Vocabulary – 22 từ trong Test 4 (Reading Part 5 + Listening Part 5)</h2>
+<div class="rub"><p>🔊 Giọng đọc <b>en-US-JennyNeural</b>, tốc độ bình thường. Khi chuyển thẻ (nút <b>Tiếp →</b> hoặc phím ←/→), máy <b>tự động đọc từ + định nghĩa</b>. Nút <b>▶ Phát tự động</b> đọc lần lượt cả 22 từ.</p><p>Lưu ý: trình duyệt chỉ cho phát âm thanh sau lần bấm đầu tiên trên trang.</p></div>
+<div class="fc"><div class="fcard" id="fc" aria-live="polite"></div>
+<div class="ctrls"><button class="btn" id="vprev">← Trước</button><button class="snd big" id="vw">🔊 Từ</button><button class="snd big" id="vd">📖 Định nghĩa</button><button class="snd big" id="ve">💬 Ví dụ</button><button class="btn p" id="vnext">Tiếp →</button></div>
+<div class="ctrls"><label class="sw"><input type="checkbox" id="vauto" checked> Tự động phát khi chuyển thẻ</label><button class="btn g" id="vall">▶ Phát tự động cả 22 từ</button></div></div>
+<h3>Bảng từ vựng</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Word</th><th>IPA</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Audio</th></tr></thead><tbody id="vt"></tbody></table></div>
+</div></section>
+
+<section class="panel" id="reading">
+<div class="card"><h2><span class="tag">2</span> Reading Part 5 · Questions 25 – 30 (Test 4)</h2>
+<div class="sub2"><button class="on" data-s="rpA">2.1 Pre-reading · Grammar words</button><button data-s="rpB">2.2 Reading (đề gốc)</button><button data-s="rpC">2.3 Post-reading · Đọc hiểu</button></div>
+<div class="subp" id="rpA">
+<div class="rub"><p>🔍 12 câu: cách làm <b>open cloze</b> và các <b>từ ngữ pháp</b> có trong bài. Làm trước khi đọc đề.</p></div>
+<p><span class="score">Điểm: <span id="prescore">0 / 12</span></span></p>
+<div id="preq"></div>
+</div>
+<div class="subp" id="rpB" style="display:none">
+<div class="rub"><p><b>For each question, write the correct answer. Write ONE word for each gap.</b></p><p>Gõ <b>1 từ</b> vào mỗi chỗ trống rồi bấm <b>Kiểm tra</b> → hiện đáp án đúng và giải thích. 💡 Mẹo Part 5: đọc cả email trước, xem từ <b>trước và sau</b> chỗ trống cần loại từ gì (giới từ, đại từ, <i>than</i>, <i>a lot</i>…).</p></div>
+<p><span class="score">Điểm: <span id="rscore">– / 6</span></span></p>
+<div class="r3"><div class="art"><p style="margin:0 0 6px"><b>Example: (0) for</b></p><div class="emailbox" style="margin:0 0 12px"><div class="hd">EMAIL</div><div class="row"><span>From:</span><i style="height:auto;padding:2px 6px;font-style:normal">Zoe</i></div><div class="row"><span>To:</span><i style="height:auto;padding:2px 6px;font-style:normal">Tiffany</i></div></div><div id="rtext"></div></div><div><div id="rqs"></div>
+<div class="ctrls" style="justify-content:flex-start"><button class="btn p" id="rchk">✔ Kiểm tra</button><button class="btn" id="rshow">👀 Hiện đáp án</button><button class="btn" id="rreset">↺ Làm lại</button></div></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 4 · Paper 1 Reading and Writing · Part 5 · p. 75</p>
+</div>
+<div class="subp" id="rpC" style="display:none">
+<div class="rub"><p>📖 Đọc lại email (đã điền đáp án) và trả lời câu hỏi hiểu nội dung (10 câu).</p></div>
+<p><span class="score">Điểm: <span id="postscore">0 / 10</span></span></p>
+<div id="postq"></div>
+</div>
+</div></section>
+
+<section class="panel" id="listening">
+<div class="card"><h2><span class="tag">3</span> Listening Part 5 · Questions 21 – 25 (Test 4)</h2>
+<div class="sub2"><button class="on" data-s="lpA">3.1 Pre-listening · Phân tích câu hỏi</button><button data-s="lpB">3.2 Listening (đề gốc)</button><button data-s="lpC">3.3 Post · Dictation</button></div>
+<div class="subp" id="lpA">
+<div class="rub"><p>🧠 Part 5: một đoạn hội thoại dài, nối <b>5 người</b> với <b>8 lựa chọn</b> (3 lựa chọn thừa). Luyện cách nhận ra <b>đáp án thật</b> và các <b>bẫy</b> (nơi sẽ đi, nơi người khác đi…). 8 câu trắc nghiệm.</p></div>
+<p><span class="score">Điểm: <span id="prelscore">0 / 8</span></span></p>
+<div id="prelq"></div>
+</div>
+<div class="subp" id="lpB" style="display:none">
+<div class="rub"><p><b>For each question, choose the correct answer.</b> (Track 20)</p><p><b id="l5intro"></b></p><p>🎧 Nghe cả bài (phát 2 lần như đề gốc), chọn chữ cái <b>A–H</b> cho mỗi người rồi bấm <b>Submit</b> để xem đáp án, giải thích và transcript.</p></div>
+<audio controls preload="none" src="audio/full.mp3" style="margin:0 0 12px"></audio>
+<div class="l5"><div><p style="margin:0 0 6px"><b>Example: 0 Antonio <span style="border:2px solid #333;padding:0 5px">A</span></b></p><div id="l5p"></div></div><div><b>PLACES</b><ol type="A" id="l5o" style="margin:6px 0 0;padding-left:26px;line-height:1.9"></ol></div></div>
+<div class="ctrls" style="justify-content:flex-start"><button class="btn p" id="lsub">📤 Submit</button><button class="btn" id="lreset">↺ Làm lại</button><span class="score">Điểm: <span id="lscore">– / 5</span></span><span id="lwarn" style="color:var(--bad);font-weight:800"></span></div>
+<div id="lfb"></div>
+<p class="src">Ready for A2 Key for Schools · Test 4 · Paper 2 Listening · Part 5 · p. 83 · Track 20</p>
+</div>
+<div class="subp" id="lpC" style="display:none">
+<div class="rub"><p>✍️ Nghe lại từng đoạn và điền từ còn thiếu. 4 đoạn × 5 chỗ trống = <b>20 chỗ trống</b>. Bấm <b>Kiểm tra</b> để chấm, <b>Hiện đáp án</b> để xem từ đúng.</p></div>
+<p><span class="score">Tổng: <span id="dscore">0 / 20</span></span></p>
+<div id="dict"></div>
+<div class="ctrls" style="justify-content:flex-start"><button class="btn p" id="dall">✔ Kiểm tra tất cả</button><button class="btn" id="dreset">↺ Xóa và làm lại</button></div>
+</div>
+</div></section>
+
+<section class="panel" id="writing">
+<div class="card"><h2><span class="tag">4</span> Writing Part 6 + Part 7 (Test 3)</h2>
+<div class="sub2"><button class="on" data-s="wpA">4.1 Part 6 · Email</button><button data-s="wpB">4.2 Part 7 · Story</button></div>
+<div class="subp" id="wpA">
+<div class="task"><h4>Writing – Part 6 · Question 31</h4><p>You want to ask your classmate Fiona to help you with your homework.<br>Write an email to Fiona.</p><p>Say:</p><ul><li>what subject you need help with</li><li>where you can meet</li><li>when you can meet</li></ul><p>Write <b>25 words</b> or more.</p>
+<div class="emailbox"><div class="hd">EMAIL</div><div class="row"><span>From:</span><i></i></div><div class="row"><span>To:</span><i></i></div></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 3 · Paper 1 Reading and Writing · p. 56</p>
+<div class="rub" style="margin-top:14px"><p>🧩 Answer 10 questions before you write: <b>A</b> – the task · <b>B</b> – the 3 points · <b>C</b> – email layout. (Giải thích bằng tiếng Việt.) <span class="score">Điểm: <span id="w6score">0 / 10</span></span></p></div>
+<div id="w6q"></div>
+</div>
+<div class="subp" id="wpB" style="display:none">
+<div class="task"><h4>Writing – Part 7 · Question 32</h4><p>Look at the three pictures.<br>Write the story shown in the pictures.<br>Write <b>35 words</b> or more.</p>
+<div class="wpics"><figure><img src="img/w1.jpg" alt="Picture 1"><figcaption>Picture 1</figcaption></figure><figure><img src="img/w2.jpg" alt="Picture 2"><figcaption>Picture 2</figcaption></figure><figure><img src="img/w3.jpg" alt="Picture 3"><figcaption>Picture 3</figcaption></figure></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 3 · Paper 1 Reading and Writing · p. 57</p>
+<div class="rub" style="margin-top:14px"><p>🧩 Answer 10 questions before you write: <b>characters</b>, <b>actions</b>, <b>feelings</b>, <b>past tenses</b>, <b>linking words</b>. <span class="score">Điểm: <span id="w7score">0 / 10</span></span></p></div>
+<div id="w7q"></div>
+</div>
+</div></section>
+<div class="card"><h2><span class="tag">📄</span> Handout (DOCX · A4)</h2><div class="ctrls" style="justify-content:flex-start"><a class="btn" href="handouts/KET-C-Day25_Handout-1_Writing-Part6-7_Test3.docx" download>1 · Writing Part 6 + 7 – Test 3</a><a class="btn" href="handouts/KET-C-Day25_Handout-2_Test5_Reading-Listening-Part5.docx" download>2 · Test 5 – Reading &amp; Listening Part 5</a><a class="btn" href="handouts/KET-C-Day25_Handout-3_Dictation_Test4.docx" download>3 · Dictation – Test 4</a></div><div class="ctrls" style="justify-content:flex-start;margin-top:10px"><span class="sw">🎧 Audio handout Test 5 (Track 25):</span><audio controls preload="none" src="audio/test5.mp3"></audio></div></div>
+<p class="foot">🐰 PEEKABOO ENGLISH CENTER · KET C · Day 25</p>
+</main>
+<script>
+const D={"vocab": [{"w": "receive", "p": "verb", "ipa": "/rɪˈsiːv/", "df": "to get something that someone gives or sends you", "vi": "nhận được", "ex": "I've just received the swimming costume you sent me."}, {"w": "swimming costume", "p": "noun", "ipa": "/ˈswɪmɪŋ ˌkɒstjuːm/", "df": "clothes that girls and women wear for swimming", "vi": "đồ bơi", "ex": "I've just received the swimming costume you sent me."}, {"w": "wear", "p": "verb", "ipa": "/weə(r)/", "df": "to have clothes on your body", "vi": "mặc, đeo", "ex": "I'm going to wear it for my competition."}, {"w": "competition", "p": "noun", "ipa": "/ˌkɒmpəˈtɪʃn/", "df": "an event where people try to win", "vi": "cuộc thi", "ex": "I'm going to wear it for my competition next Thursday."}, {"w": "swimming pool", "p": "noun", "ipa": "/ˈswɪmɪŋ puːl/", "df": "a place with water where people swim", "vi": "hồ bơi", "ex": "The new swimming pool is really cool."}, {"w": "cool", "p": "adjective", "ipa": "/kuːl/", "df": "very good, great (informal)", "vi": "tuyệt, ngầu", "ex": "The new swimming pool is really cool."}, {"w": "far from", "p": "phrase", "ipa": "/fɑː(r) frɒm/", "df": "a long way away from", "vi": "xa (nơi nào)", "ex": "It's not very far from my home."}, {"w": "teammate", "p": "noun", "ipa": "/ˈtiːmmeɪt/", "df": "a person in the same team as you", "vi": "đồng đội", "ex": "I like my new teammates a lot."}, {"w": "friendly", "p": "adjective", "ipa": "/ˈfrendli/", "df": "kind and nice to other people", "vi": "thân thiện", "ex": "They're friendly and they swim very fast."}, {"w": "win", "p": "verb", "ipa": "/wɪn/", "df": "to be the best in a game or competition", "vi": "chiến thắng", "ex": "I think we'll win the competition."}, {"w": "by the way", "p": "phrase", "ipa": "/baɪ ðə weɪ/", "df": "used when you start talking about something new", "vi": "nhân tiện", "ex": "By the way, do you think you can come?"}, {"w": "classmate", "p": "noun", "ipa": "/ˈklɑːsmeɪt/", "df": "a person in the same class as you", "vi": "bạn cùng lớp", "ex": "Seeing my classmates again was great fun."}, {"w": "brilliant", "p": "adjective", "ipa": "/ˈbrɪliənt/", "df": "very good, excellent", "vi": "tuyệt vời", "ex": "Brilliant. Seeing my classmates again was great fun."}, {"w": "by train", "p": "phrase", "ipa": "/baɪ treɪn/", "df": "travelling on a train", "vi": "bằng tàu hỏa", "ex": "Did you tell them you went to Austria by train?"}, {"w": "take the plane", "p": "phrase", "ipa": "/teɪk ðə pleɪn/", "df": "to travel by plane", "vi": "đi máy bay", "ex": "Oliver went there too but he took the plane."}, {"w": "as usual", "p": "phrase", "ipa": "/əz ˈjuːʒuəl/", "df": "in the same way as always", "vi": "như thường lệ", "ex": "Did Megan spend the holidays in France as usual?"}, {"w": "bored", "p": "adjective", "ipa": "/bɔːd/", "df": "not interested because nothing is exciting", "vi": "chán", "ex": "She did, but she was really bored."}, {"w": "village", "p": "noun", "ipa": "/ˈvɪlɪdʒ/", "df": "a very small town in the country", "vi": "ngôi làng", "ex": "Michael visited a lot of Irish towns and villages."}, {"w": "aunt", "p": "noun", "ipa": "/ɑːnt/", "df": "the sister of your mother or father", "vi": "cô, dì", "ex": "He visited Irish towns and villages with his aunt."}, {"w": "brown", "p": "adjective", "ipa": "/braʊn/", "df": "(of skin) darker because of the sun", "vi": "rám nắng", "ex": "Where was Sophie? She is really brown!"}, {"w": "cousin", "p": "noun", "ipa": "/ˈkʌzn/", "df": "the child of your aunt or uncle", "vi": "anh chị em họ", "ex": "Did Liam go to Brazil to meet his cousins?"}, {"w": "probably", "p": "adverb", "ipa": "/ˈprɒbəbli/", "df": "almost certainly", "vi": "có lẽ", "ex": "He'll probably go there at Christmas."}], "email": {"frm": "Zoe", "to": "Tiffany", "paras": ["Hi Tiffany,", "I've just received the swimming costume you sent me <b>(0) for</b> my birthday. Thank you (25) much! I'm going to wear (26) for my competition next Thursday.", "The new swimming pool is really cool. It's bigger (27) the one I went to last year. It's not very far (28) my home so I usually walk there if it isn't raining.", "I like my new teammates a (29). They're friendly and they swim very fast, so I think we'll win the competition. (30) the way, do you think you can come to the competition? I'd love to see you!", "Bye for now,<br>Zoe"]}, "rq": [{"n": 25, "a": ["very", "so"], "why": "<i>Thank you <b>very</b> much!</i> – cụm cố định để cảm ơn. (<i>Thank you <b>so</b> much</i> cũng đúng.)"}, {"n": 26, "a": ["it"], "why": "<i>I'm going to wear <b>it</b></i> – <b>it</b> thay cho <i>the swimming costume</i> (1 vật, số ít). Động từ <i>wear</i> cần tân ngữ."}, {"n": 27, "a": ["than"], "why": "<i>bigger <b>than</b></i> – so sánh hơn: <b>adj-er + than</b>."}, {"n": 28, "a": ["from"], "why": "<i>far <b>from</b> my home</i> – cụm <b>far from</b> = xa (nơi nào)."}, {"n": 29, "a": ["lot"], "why": "<i>I like my new teammates <b>a lot</b>.</i> – <b>a lot</b> đứng cuối câu = rất nhiều. Đã có <i>a</i> trước chỗ trống → chỉ có thể là <b>lot</b>."}, {"n": 30, "a": ["by"], "why": "<i><b>By</b> the way, …</i> = nhân tiện – dùng khi chuyển sang chủ đề mới. Viết hoa vì đầu câu."}], "pre": [{"q": "Reading Part 5: you must write…", "o": ["one word for each gap", "two or three words", "a letter A, B or C"], "a": 0, "ex": "Part 5 là <b>open cloze</b>: tự viết <b>ĐÚNG 1 TỪ</b> cho mỗi chỗ trống, không có đáp án để chọn. Viết đúng chính tả!"}, {"q": "The missing words in Part 5 are usually…", "o": ["long, difficult words", "small grammar words (prepositions, pronouns, articles…)", "names of people"], "a": 1, "ex": "Thường là <b>từ ngữ pháp nhỏ</b>: giới từ (<i>for, from, at</i>), đại từ (<i>it, them</i>), mạo từ (<i>a, the</i>), từ so sánh (<i>than</i>), từ nối (<i>so, because</i>)…"}, {"q": "<i>Thank you ___ much for the present!</i>", "o": ["very", "many", "lot"], "a": 0, "ex": "<b>Thank you very much</b> – cụm cố định."}, {"q": "<i>I love this T-shirt. I'm going to wear ___ to the party.</i>", "o": ["it", "them", "its"], "a": 0, "ex": "<i>T-shirt</i> là 1 vật → đại từ tân ngữ <b>it</b>."}, {"q": "<i>I love these jeans. I'm going to wear ___ tomorrow.</i>", "o": ["it", "them", "they"], "a": 1, "ex": "<i>jeans</i> luôn số nhiều → <b>them</b>."}, {"q": "<i>My new school is bigger ___ my old one.</i>", "o": ["that", "than", "then"], "a": 1, "ex": "So sánh hơn: <b>bigger than</b>. Cẩn thận chính tả: <i>than</i> ≠ <i>then</i> (sau đó)."}, {"q": "<i>The cinema isn't far ___ my house.</i>", "o": ["to", "from", "of"], "a": 1, "ex": "<b>far from</b> = xa nơi nào."}, {"q": "<i>I like my teacher a ___.</i>", "o": ["lot", "many", "much"], "a": 0, "ex": "<b>a lot</b> đứng cuối câu = rất nhiều."}, {"q": "<i>___ the way, are you free on Sunday?</i>", "o": ["On", "In", "By"], "a": 2, "ex": "<b>By the way</b> = nhân tiện."}, {"q": "<i>I got this book ___ my birthday.</i>", "o": ["for", "on", "to"], "a": 0, "ex": "<i>get / send something <b>for</b> my birthday</i> = nhân dịp sinh nhật."}, {"q": "In an email, the gap is <i>I'm going to wear (26) ___ for my competition.</i> What is the best way to find the word?", "o": ["Look at what the writer is talking about – the swimming costume", "Write any verb", "Leave it empty"], "a": 0, "ex": "Đọc câu trước: <i>the swimming costume you sent me</i> → từ cần điền thay cho vật đó: <b>it</b>."}, {"q": "When you finish Part 5, you should…", "o": ["check spelling and read the whole email again", "write two words in difficult gaps", "use CAPITAL letters only"], "a": 0, "ex": "Đọc lại cả email, kiểm tra <b>chính tả</b> và nghĩa. Mỗi chỗ trống chỉ <b>1 từ</b>."}], "post": [{"title": "Paragraph 1 · The present", "items": [{"q": "What did Tiffany send Zoe?", "o": ["a swimming costume", "a T-shirt", "a book"], "a": 0, "ex": "<i>the <b>swimming costume</b> you sent me</i>"}, {"q": "Why did Tiffany send it?", "o": ["for Zoe's birthday", "for Christmas", "for the competition"], "a": 0, "ex": "<i>you sent me <b>for my birthday</b></i>"}, {"q": "When is Zoe's competition?", "o": ["next Tuesday", "next Thursday", "next Saturday"], "a": 1, "ex": "<i>my competition <b>next Thursday</b></i>"}]}, {"title": "Paragraph 2 · The swimming pool", "items": [{"q": "What does Zoe think of the new swimming pool?", "o": ["It's really cool.", "It's too small.", "It's very old."], "a": 0, "ex": "<i>The new swimming pool is <b>really cool</b>.</i>"}, {"q": "Compared to last year's pool, the new one is…", "o": ["smaller", "bigger", "the same"], "a": 1, "ex": "<i>It's <b>bigger than</b> the one I went to last year.</i>"}, {"q": "How does Zoe usually get to the pool?", "o": ["by bus", "by car", "on foot"], "a": 2, "ex": "<i>I usually <b>walk</b> there</i> = on foot."}, {"q": "When doesn't she walk there?", "o": ["when it's raining", "when it's cold", "at the weekend"], "a": 0, "ex": "<i>if it <b>isn't raining</b></i> → khi trời mưa thì không đi bộ."}]}, {"title": "Paragraph 3 · The team", "items": [{"q": "What are Zoe's teammates like?", "o": ["friendly and fast", "lazy and slow", "new and shy"], "a": 0, "ex": "<i>They're <b>friendly</b> and they swim <b>very fast</b>.</i>"}, {"q": "What does Zoe think about the competition?", "o": ["They will lose.", "They will win.", "She doesn't know."], "a": 1, "ex": "<i>I think <b>we'll win</b> the competition.</i>"}, {"q": "What does Zoe ask Tiffany?", "o": ["to buy a new costume", "to come to the competition", "to swim with her team"], "a": 1, "ex": "<i>do you think you can <b>come to the competition</b>?</i>"}]}], "prel": [{"q": "In Listening Part 5 you hear…", "o": ["one long conversation and match 5 people with 8 options", "5 short conversations", "a talk by one person"], "a": 0, "ex": "Part 5: <b>1 đoạn hội thoại dài</b>, nối <b>5 người</b> (21–25) với <b>8 lựa chọn A–H</b> → có <b>3 lựa chọn thừa</b>."}, {"q": "The people are talked about…", "o": ["in the same order as questions 21–25", "in a random order", "only at the end"], "a": 0, "ex": "Tên người xuất hiện <b>theo thứ tự</b> 21 → 25. Nghe tên rồi chờ thông tin."}, {"q": "<i>Did Megan spend the holidays in France <b>as usual</b>?</i> – <i>She did, but…</i>. Where did Megan go?", "o": ["France", "Portugal", "Wales"], "a": 0, "ex": "<i>She did</i> = có, cô ấy đã đến <b>Pháp</b>. <i>Portugal / Wales</i> là kế hoạch <b>hè năm sau</b> → bẫy."}, {"q": "Many places are mentioned for each person. What is a common trap?", "o": ["places someone will visit in the future or wanted to visit", "the name of the person", "the number of the question"], "a": 0, "ex": "Bẫy: nơi <b>sẽ đi</b> (<i>next summer, at Christmas</i>) hoặc nơi <b>người khác</b> đi. Chỉ chọn nơi người đó <b>đã đi</b>."}, {"q": "<i>Michael visited a lot of <b>Irish</b> towns.</i> Which place?", "o": ["Ireland", "Scotland", "Austria"], "a": 0, "ex": "<i>Irish</i> = thuộc <b>Ireland</b> – nhận ra tính từ quốc tịch!"}, {"q": "<i>She was in <b>sunny Spain</b>.</i> – Sophie went to…", "o": ["Spain", "Portugal", "Brazil"], "a": 0, "ex": "<b>Spain</b>. Câu <i>She is really brown</i> (rám nắng) là manh mối."}, {"q": "<i>Did Liam go to Brazil?</i> – <i>No, he'll probably go there at Christmas. He just spent a few weeks in Scotland.</i>", "o": ["Brazil", "Scotland", "Wales"], "a": 1, "ex": "<i>No</i> → Brazil là bẫy (Giáng sinh mới đi). Hè này Liam ở <b>Scotland</b>."}, {"q": "Antonio is the example (0 – A Austria). Oliver <i>went there too but took the plane</i>. Where did Oliver go?", "o": ["Austria", "France", "Brazil"], "a": 0, "ex": "<i>there</i> = Austria → Oliver cũng đi <b>Austria</b> (đáp án A có thể dùng lại vì ví dụ không tính)."}], "l5": {"intro": "You will hear Antonio talking to his sister about the summer holidays. What did each of his friends do?", "people": [[21, "Oliver"], [22, "Megan"], [23, "Michael"], [24, "Sophie"], [25, "Liam"]], "opts": ["Austria", "Wales", "Ireland", "Brazil", "France", "Scotland", "Spain", "Portugal"], "ans": [0, 4, 2, 6, 5], "notes": ["<i>Oliver <b>went there too</b> but he took the plane</i> – <i>there</i> = Austria (giống Antonio).", "<i>Did Megan spend the holidays with her grandparents <b>in France</b> as usual? – <b>She did</b></i>. ❌ Portugal / Wales: kế hoạch <i>next summer</i>.", "<i>Michael visited a lot of <b>Irish</b> towns and villages</i> → Ireland.", "<i>She was in <b>sunny Spain</b>.</i>", "<i>He just spent a few weeks <b>in Scotland</b></i>. ❌ Brazil: <i>No, he'll probably go there at Christmas</i>."], "lines": [["Sister", "How was your first day of school, Antonio?"], ["Antonio", "Brilliant. Seeing my classmates again after two months was great fun."], ["Sister", "Did you tell them you went to Austria by train?"], ["Antonio", "Yep, and guess what? {k:Oliver went there too} but he took the plane."], ["Sister", "Did Megan spend the holidays with her grandparents {k:in France} as usual?"], ["Antonio", "{k:She did}, but she was really bored. She said her parents are planning to go to {x:Portugal} or {x:Wales} next summer."], ["Sister", "{x:Portugal}! I'd love to go there, too. And where did the others go?"], ["Antonio", "Michael visited a lot of {k:Irish towns and villages} with his aunt."], ["Sister", "And where was Sophie? She is really brown!"], ["Antonio", "She was in {k:sunny Spain}. Lucky Sophie!"], ["Sister", "Did Liam go to {x:Brazil} to meet his cousins?"], ["Antonio", "No, he'll probably go there at Christmas. He just spent a few weeks {k:in Scotland} where his father works."]]}, "dict": [[["Sister", "How was your first day of [school], Antonio?"], ["Antonio", "Brilliant. Seeing my [classmates] again after two [months] was great fun."], ["Sister", "Did you tell them you went to Austria by [train]?"], ["Antonio", "Yep, and guess what? Oliver went there too but he took the [plane]."]], [["Sister", "Did Megan spend the [holidays] with her [grandparents] in France as usual?"], ["Antonio", "She did, but she was really [bored]. She said her parents are [planning] to go to Portugal or Wales next [summer]."]], [["Antonio", "Michael [visited] a lot of Irish [towns] and villages with his [aunt]."], ["Sister", "And where was Sophie? She is really [brown]!"], ["Antonio", "She was in [sunny] Spain. Lucky Sophie!"]], [["Sister", "Did Liam go to Brazil to meet his [cousins]?"], ["Antonio", "No, he'll [probably] go there at [Christmas]. He just spent a few [weeks] in Scotland where his father [works]."]]], "alt": {"grandparents": ["grand parents"]}, "w6": [{"g": "A · The task", "q": "Who are you writing to?", "o": ["your teacher", "your classmate Fiona", "your cousin"], "a": 1, "ex": "<i>your classmate <b>Fiona</b></i> → viết cho bạn cùng lớp, giọng thân mật."}, {"g": "A · The task", "q": "Why are you writing?", "o": ["to ask Fiona to help you with your homework", "to invite Fiona to a party", "to say sorry to Fiona"], "a": 0, "ex": "Mục đích: <b>nhờ Fiona giúp làm bài tập</b>."}, {"g": "A · The task", "q": "How many points must you write about?", "o": ["2", "3", "4"], "a": 1, "ex": "3 ý: <b>môn học</b> cần giúp, <b>gặp ở đâu</b>, <b>gặp khi nào</b>. Thiếu 1 ý là mất điểm."}, {"g": "B · The points", "q": "Which sentence says what subject you need help with?", "o": ["I need some help with my Maths homework.", "I like Maths.", "Maths is on Monday."], "a": 0, "ex": "<i>I need (some) help with + môn học</i>."}, {"g": "B · The points", "q": "Which sentence says where you can meet?", "o": ["We can meet in the school library.", "We can meet at 4 o'clock.", "We can meet on Saturday."], "a": 0, "ex": "<b>Where</b> → nơi chốn: <i>in the school library / at my house / at the café</i>."}, {"g": "B · The points", "q": "Which sentence says when you can meet?", "o": ["Let's meet after school on Tuesday.", "Let's meet at the park.", "Let's meet my friend."], "a": 0, "ex": "<b>When</b> → thời gian: <i>after school on Tuesday / at 3 p.m. on Saturday</i>."}, {"g": "B · The points", "q": "Choose the best polite way to ask for help.", "o": ["Help me!", "Could you help me with my homework, please?", "You must help me."], "a": 1, "ex": "Nhờ vả lịch sự: <i><b>Could you</b> help me …, please?</i> / <i>Can you…?</i>"}, {"g": "C · Layout", "q": "Choose the best start.", "o": ["Hi Fiona,", "Dear Sir,", "To Fiona from me"], "a": 0, "ex": "Viết cho bạn → <b>Hi Fiona,</b> / <b>Dear Fiona,</b>"}, {"g": "C · Layout", "q": "Choose the best ending.", "o": ["Thanks a lot! See you soon, + your name", "Yours faithfully", "Goodbye forever"], "a": 0, "ex": "Kết thư thân mật: <i>Thanks! / See you soon, + tên</i>."}, {"g": "C · Layout", "q": "How many words must you write?", "o": ["10 or more", "25 or more", "100 or more"], "a": 1, "ex": "<b>25 từ trở lên</b> (khoảng 30–40 từ là đẹp)."}], "w7": [{"g": "A · Characters", "q": "Who is in the pictures?", "o": ["a girl and her dad", "two teachers", "a boy and his grandmother"], "a": 0, "ex": "Một <b>cô bé</b> và <b>bố</b> (hoặc anh trai) – có thể đặt tên: <i>Anna and her dad</i>."}, {"g": "B · Actions", "q": "What are they doing in Picture 1?", "o": ["looking in the fridge", "washing the dishes", "watching TV"], "a": 0, "ex": "Tranh 1: hai người mở <b>tủ lạnh</b> nhìn vào → <i>looking in the fridge</i>, có vẻ không có nhiều đồ ăn."}, {"g": "B · Actions", "q": "What time is it in Picture 1?", "o": ["about 6 o'clock", "9 o'clock in the morning", "midnight"], "a": 0, "ex": "Đồng hồ chỉ khoảng <b>6 giờ</b> → giờ ăn tối."}, {"g": "B · Actions", "q": "What is the girl doing in Picture 2?", "o": ["cooking dinner", "doing homework", "sleeping"], "a": 0, "ex": "Tranh 2: cô bé <b>nấu ăn</b> (cắt rau, chiên trứng/omelette), bố đứng xem."}, {"g": "B · Actions", "q": "What happens in Picture 3?", "o": ["They eat dinner together.", "They go to a restaurant.", "They go shopping."], "a": 0, "ex": "Tranh 3: <b>cùng ăn tối</b> lúc khoảng 7 giờ."}, {"g": "C · Feelings", "q": "How does Dad feel in Picture 3?", "o": ["happy – he likes the food", "angry", "tired"], "a": 0, "ex": "Bố cười, ăn ngon miệng → <i>He was happy / He loved the food.</i>"}, {"g": "D · Past tenses", "q": "Choose the correct sentence.", "o": ["They looked in the fridge.", "They look in the fridge yesterday.", "They was looking in the fridge."], "a": 0, "ex": "Kể chuyện → <b>quá khứ đơn</b>: <i>looked</i>."}, {"g": "D · Past tenses", "q": "<i>Anna ___ an omelette for dinner.</i>", "o": ["make", "made", "maked"], "a": 1, "ex": "<i>make</i> bất quy tắc → <b>made</b>."}, {"g": "E · Linking words", "q": "<i>There wasn't much food, ___ Anna decided to cook.</i>", "o": ["so", "but", "because"], "a": 0, "ex": "<b>so</b> = vì vậy (kết quả)."}, {"g": "E · Linking words", "q": "Which story is best (35+ words)?", "o": ["At six o'clock Anna and her dad were hungry, but there wasn't much food in the fridge. So Anna decided to cook an omelette. Her dad watched her. At seven they ate dinner together. Dad said it was delicious!", "Anna is hungry. She cooks. They eat.", "Anna and her dad looked in the fridge. It was empty. They were sad."], "a": 0, "ex": "Câu A kể đủ <b>3 tranh</b>, dùng <b>quá khứ</b>, có thời gian, từ nối (<i>but, So, At seven</i>), cảm xúc và trên 35 từ."}]};
+</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const L='ABC';
+let cur=null;
+function play(src,btn){ if(cur){cur.pause();} cur=new Audio(src); if(btn){btn.classList.add('play'); cur.onended=()=>btn.classList.remove('play');} return cur.play().catch(()=>{}); }
+function playSeq(list){ return new Promise(res=>{ let i=0; const nx=()=>{ if(i>=list.length) return res(); if(cur) cur.pause(); cur=new Audio(list[i++]); cur.onended=()=>setTimeout(nx,350); cur.play().catch(()=>res()); }; nx(); }); }
+$$('nav.tabs button').forEach(b=>b.onclick=()=>{ $$('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t)); if(cur) cur.pause(); $$('audio').forEach(a=>a.pause()); window.scrollTo({top:0}); history.replaceState(null,'','#'+b.dataset.t); });
+$$('.sub2').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>{ $$('button',g).forEach(x=>x.classList.toggle('on',x===b)); $$('.subp',g.parentNode).forEach(p=>p.style.display=p.id===b.dataset.s?'block':'none'); $$('audio').forEach(a=>a.pause()); }));
+const hs=location.hash.slice(1); if(hs){const b=$(`nav.tabs button[data-t="${hs}"]`); if(b) b.click();}
+// ---------- VOCAB
+const V=D.vocab; let vi=0; const n2=i=>String(i+1).padStart(2,'0');
+function showV(auto){ const v=V[vi];
+ $('#fc').innerHTML=`<div class="num">${vi+1} / ${V.length}</div><div class="w">${v.w}</div><div class="meta">${v.p} · ${v.ipa}</div><div class="df">${v.df}</div><div class="vi">${v.vi}</div><div class="ex">“${v.ex}”</div>`;
+ $$('#vt tr').forEach((r,i)=>r.classList.toggle('cur',i===vi)); $('#vprev').disabled=vi===0; $('#vnext').disabled=vi===V.length-1;
+ if(auto && $('#vauto').checked) playSeq(['vocab/w'+n2(vi)+'.mp3','vocab/d'+n2(vi)+'.mp3']); }
+$('#vt').innerHTML=V.map((v,i)=>`<tr><td>${i+1}</td><td><b>${v.w}</b><br><small>${v.p}</small></td><td>${v.ipa}</td><td>${v.df}</td><td>${v.vi}</td><td><button class="snd" aria-label="Nghe từ" data-a="vocab/w${n2(i)}.mp3">🔊</button> <button class="snd" aria-label="Nghe định nghĩa" data-a="vocab/d${n2(i)}.mp3">📖</button> <button class="snd" aria-label="Nghe ví dụ" data-a="vocab/e${n2(i)}.mp3">💬</button></td></tr>`).join('');
+$$('#vt .snd').forEach(b=>b.onclick=()=>play(b.dataset.a,b));
+$('#vprev').onclick=()=>{vi--;showV(true)}; $('#vnext').onclick=()=>{vi++;showV(true)};
+$('#vw').onclick=e=>play('vocab/w'+n2(vi)+'.mp3',e.currentTarget); $('#vd').onclick=e=>play('vocab/d'+n2(vi)+'.mp3',e.currentTarget); $('#ve').onclick=e=>play('vocab/e'+n2(vi)+'.mp3',e.currentTarget);
+let running=false;
+$('#vall').onclick=async e=>{ if(running){running=false; if(cur)cur.pause(); e.target.textContent='▶ Phát tự động cả 22 từ'; return;} running=true; e.target.textContent='⏸ Dừng'; for(;vi<V.length&&running;vi++){ showV(false); await playSeq(['vocab/w'+n2(vi)+'.mp3','vocab/d'+n2(vi)+'.mp3','vocab/w'+n2(vi)+'.mp3']); await new Promise(r=>setTimeout(r,600)); } if(vi>=V.length) vi=V.length-1; running=false; e.target.textContent='▶ Phát tự động cả 22 từ'; showV(false); };
+showV(false);
+document.addEventListener('keydown',e=>{ if(!$('#vocab').classList.contains('on')||e.target.tagName==='INPUT') return; if(e.key==='ArrowRight'&&vi<V.length-1){vi++;showV(true)} if(e.key==='ArrowLeft'&&vi>0){vi--;showV(true)} });
+// generic MCQ list
+function mcq(host,items,opts={}){ let sc=0; const tot=items.length; const sEl=opts.score; let qn=opts.start||1;
+ host.innerHTML=items.map((it,i)=>`${it.head||''}<div class="q" data-i="${i}">${it.group?`<div class="src">${it.group}</div>`:''}<p class="qt"><span class="qn">${qn+i}</span>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+ $$('.q',host).forEach(q=>{ const it=items[q.dataset.i]; $$('.opt',q).forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; $$('.opt',q).forEach((x,k)=>{x.disabled=true; if(k===it.a)x.classList.add('ok'); else if(k===j)x.classList.add('no');}); const ok=j===it.a; if(ok)sc++; const fb=$('.fb',q); fb.innerHTML=`<span class="res ${ok?'ok':'no'}">${ok?'✔ Correct!':'✘ Not quite.'}</span> Đáp án: <b>${L[it.a]}</b>${it.ex?' – '+it.ex:''}`; fb.classList.add('on'); if(sEl) sEl.textContent=`${sc} / ${tot}`; }); }); }
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// ---------- READING
+mcq($('#preq'),D.pre,{score:$('#prescore')});
+const inp=n=>`<b>(${n})</b> <input class="gap" data-n="${n}" aria-label="Chỗ trống ${n}" autocomplete="off" spellcheck="false" placeholder="(${n})">`;
+$('#rtext').innerHTML=D.email.paras.map(p=>'<p>'+p.replace(/\((\d\d)\)/g,(m,n)=>inp(n))+'</p>').join('');
+$('#rqs').innerHTML=D.rq.map(q=>`<div class="q" data-n="${q.n}"><p class="qt"><span class="qn">${q.n}</span>Gap (${q.n}) – <span class="ans" style="color:var(--mute)">write one word</span></p><div class="fb"></div></div>`).join('');
+const rnorm=s=>s.toLowerCase().replace(/[^a-z']/g,'');
+function rcheck(show){ let sc=0; D.rq.forEach(q=>{ const g=$(`#rtext .gap[data-n="${q.n}"]`), ok=q.a.map(rnorm).includes(rnorm(g.value)); if(ok) sc++; g.classList.remove('ok','no'); g.classList.add(ok?'ok':'no'); if(show && !ok){ g.value=q.a[0]; } const m=$(`#rqs .q[data-n="${q.n}"]`), fb=$('.fb',m); fb.innerHTML=`<p class="res ${ok?'ok':'no'}">${ok?'✔ Chính xác!':'✘ Chưa đúng.'} Đáp án: <b>${q.a.join(' / ')}</b></p><p>💡 ${q.why}</p>`; fb.classList.add('on'); }); $('#rscore').textContent=`${sc} / ${D.rq.length}`; }
+$('#rchk').onclick=()=>rcheck(false); $('#rshow').onclick=()=>rcheck(true);
+$('#rreset').onclick=()=>{ $$('#rtext .gap').forEach(g=>{g.value='';g.classList.remove('ok','no')}); $$('#rqs .fb').forEach(f=>{f.classList.remove('on');f.innerHTML=''}); $('#rscore').textContent='– / 6'; };
+const full=D.email.paras.map(p=>p.replace(/\((\d\d)\)/g,(m,n)=>'<b>'+D.rq.find(q=>q.n==n).a[0]+'</b>'));
+const pitems=[]; D.post.forEach((sec,s)=>{ s=s+1; sec.items.forEach((it,k)=>pitems.push(Object.assign({},it,k===0?{head:`<div class="ptxt full"><div><h3 style="margin:0 0 4px">${sec.title}</h3><p>${full[s]}</p></div></div>`}:{}))); });
+mcq($('#postq'),pitems,{score:$('#postscore')});
+// ---------- LISTENING
+mcq($('#prelq'),D.prel,{score:$('#prelscore')});
+const P5=D.l5; $('#l5intro').textContent=P5.intro;
+$('#l5o').innerHTML=P5.opts.map(o=>`<li>${o}</li>`).join('');
+$('#l5p').innerHTML=P5.people.map(([n,nm],i)=>`<div class="q" data-i="${i}" style="display:flex;align-items:center;gap:10px;padding:8px 12px;margin:0 0 8px"><span class="qn">${n}</span><b style="min-width:90px">${nm}</b><select class="l5s" aria-label="${nm}"><option value="">–</option>${P5.opts.map((o,j)=>`<option value="${j}">${'ABCDEFGH'[j]}</option>`).join('')}</select><span class="l5r"></span></div>`).join('');
+const fmt=s=>s.replace(/\{k:([^}]*)\}/g,'<mark class="k">$1</mark>').replace(/\{x:([^}]*)\}/g,'<mark class="x">$1</mark>');
+let lwarned=false;
+$('#lsub').onclick=()=>{ const sel=$$('.l5s').map(x=>x.value===''?null:+x.value); const miss=sel.filter(x=>x===null).length; if(miss&&!lwarned){lwarned=true;$('#lwarn').textContent=`⚠ Còn ${miss} người chưa chọn. Bấm Submit lần nữa nếu vẫn muốn nộp.`;return;} $('#lwarn').textContent=''; let sc=0;
+ $$('#l5p .q').forEach((q,i)=>{ const ok=sel[i]===P5.ans[i]; if(ok) sc++; $('select',q).disabled=true; q.style.borderColor=ok?'var(--ok)':'var(--bad)'; $('.l5r',q).innerHTML=ok?'<b style="color:var(--ok)">✔</b>':`<b style="color:var(--bad)">✘ → ${'ABCDEFGH'[P5.ans[i]]} ${P5.opts[P5.ans[i]]}</b>`; });
+ $('#lscore').textContent=`${sc} / 5`; $('#lsub').disabled=true;
+ $('#lfb').innerHTML=`<div class="fb on" style="display:block">${P5.people.map(([n,nm],i)=>`<p><b>${n} ${nm} – ${'ABCDEFGH'[P5.ans[i]]} ${P5.opts[P5.ans[i]]}</b>: ${P5.notes[i]}</p>`).join('')}<p class="legend">Chú thích transcript: <mark class="k">đáp án</mark> · <mark class="x">thông tin gây nhiễu (distractor)</mark></p><div class="tr">${P5.lines.map(l=>`<p><span class="sp">${l[0]}:</span> ${fmt(l[1])}</p>`).join('')}</div></div>`; };
+$('#lreset').onclick=()=>{ lwarned=false; $$('.l5s').forEach(x=>{x.value='';x.disabled=false}); $$('#l5p .q').forEach(q=>{q.style.borderColor='';$('.l5r',q).innerHTML=''}); $('#lfb').innerHTML=''; $('#lsub').disabled=false; $('#lscore').textContent='– / 5'; $('#lwarn').textContent=''; };
+// ---------- DICTATION
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+let gid=0;
+$('#dict').innerHTML=D.dict.map((part,p)=>`<div class="q" data-p="${p}"><p class="qt"><span class="qn">${p+1}</span>${"Đoạn "+(p+1)}</p><audio controls preload="none" src="audio/p${p+1}.mp3"></audio>${part.map(l=>`<div class="dline"><span class="sp">${l[0]}:</span>${l[1].replace(/\[([^\]]+)\]/g,(m,w)=>`<input class="gap" data-a="${w}" data-g="${++gid}" aria-label="Chỗ trống ${gid}" autocomplete="off" spellcheck="false" placeholder="(${gid})">`)}</div>`).join('')}<div class="ctrls" style="justify-content:flex-start;margin-top:8px"><button class="btn p dchk">✔ Kiểm tra đoạn ${p+1}</button><button class="btn dshow">👀 Hiện đáp án</button><span class="score dsc" style="display:none"></span></div></div>`).join('');
+const chk=(inp,show)=>{ const a=inp.dataset.a, ok=[a,...(D.alt[a]||[])].map(norm).includes(norm(inp.value)); inp.classList.remove('ok','no'); inp.classList.add(ok?'ok':'no'); const nx=inp.nextElementSibling; if(nx&&nx.classList.contains('fix')) nx.remove(); if(!ok&&show) inp.insertAdjacentHTML('afterend',`<span class="fix">→ ${a}</span>`); return ok; };
+$$('#dict .q').forEach(q=>{ $('.dchk',q).onclick=()=>{ const g=$$('.gap',q); const s=g.filter(x=>chk(x,false)).length; const el=$('.dsc',q); el.style.display='inline-flex'; el.textContent=`${s} / ${g.length}`; upd(); }; $('.dshow',q).onclick=()=>{ const g=$$('.gap',q); const s=g.filter(x=>chk(x,true)).length; const el=$('.dsc',q); el.style.display='inline-flex'; el.textContent=`${s} / ${g.length}`; upd(); }; });
+function upd(){ const g=$$('#dict .gap'); $('#dscore').textContent=`${g.filter(x=>x.classList.contains('ok')).length} / ${g.length}`; }
+$('#dall').onclick=()=>{ $$('#dict .q').forEach(q=>$('.dchk',q).click()); };
+$('#dreset').onclick=()=>{ $$('#dict .gap').forEach(x=>{x.value='';x.classList.remove('ok','no')}); $$('#dict .fix').forEach(x=>x.remove()); $$('#dict .dsc').forEach(x=>x.style.display='none'); upd(); };
+// ---------- WRITING
+mcq($('#w6q'),D.w6.map(w=>({group:w.g,q:w.q,o:w.o,a:w.a,ex:w.ex})),{score:$('#w6score')});
+mcq($('#w7q'),D.w7.map(w=>({group:w.g,q:w.q,o:w.o,a:w.a,ex:w.ex})),{score:$('#w7score')});
+</script>
+<script src="../lookup/lookup.js" defer></script>
+</body></html>
