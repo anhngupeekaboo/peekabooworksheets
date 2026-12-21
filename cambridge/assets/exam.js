@@ -373,12 +373,22 @@ EX.printHTML=async(V,part,kind,level)=>{
  return o};
 EX.print=async(V,part,kind,level)=>{
  let pa=document.getElementById('printArea');if(!pa){pa=h('div',{id:'printArea'});document.body.append(pa)}
- const list=[].concat(part);let html='';
- for(const [i,x] of list.entries())html+='<section class="psec'+(i?' pbrk':'')+'">'+await EX.printHTML(V,x,kind,level)+'</section>';
- pa.innerHTML=html;
+ const list=[].concat(part);
+ if(kind==='key'){let html='';
+  for(const [i,x] of list.entries())html+='<section class="psec'+(i?' pbrk':'')+'">'+await EX.printHTML(V,x,kind,level)+'</section>';
+  pa.innerHTML=html}
+ else{/* worksheet: print the part exactly as it looks on the website */
+  pa.innerHTML='';pa.classList.add('asweb');
+  for(const [i,x] of list.entries()){const sec=h('section',{class:'psec'+(i?' pbrk':'')});
+   sec.innerHTML='<div class="ph"><div><b>PEEKABOO ENGLISH</b> · '+esc(level||'')+'</div><div>Name: ____________________ &nbsp; Date: __________</div></div>';
+   pa.append(sec);await EX.renderPart(V,x,sec,'exam')}
+  pa.querySelectorAll('.aud,.lhint,.clips,.tscript,.model,.btns,.wc').forEach(e=>e.remove());
+  const VI=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+  pa.querySelectorAll('.rub').forEach(r=>{const seg=r.innerHTML.split(/<br\s*\/?>/i);r.innerHTML=[rubEN(seg[0])].concat(seg.slice(1).filter(x=>!VI.test(x.replace(/<[^>]+>/g,''))&&x.replace(/<[^>]+>/g,'').trim())).join('<br>')});
+  pa.querySelectorAll('img').forEach(im=>{im.loading='eager'})}
  await Promise.all([...pa.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
  document.body.classList.add('printing');
- const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';window.removeEventListener('afterprint',done)};
+ const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';pa.classList.remove('asweb');window.removeEventListener('afterprint',done)};
  window.addEventListener('afterprint',done);
  window.print()};
 const TK='pk-teacher';const TH='d0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
