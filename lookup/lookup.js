@@ -9,6 +9,8 @@
   var BASE = me ? me.replace(/[^\/]*$/, '') : 'lookup/';
   /* assignment mode (📤 Giao bài) – assign/assign.js */
   (function () { var a = document.createElement('script'); a.src = BASE + '../assign/assign.js'; a.defer = true; (document.head || document.documentElement).appendChild(a); })();
+  /* IELTS: thanh exercise trên đầu bài – ielts/topnav.js */
+  if (/\/ielts-(listening-dang-\d|reading|cambridge)\/[^\/]+\/(index\.html)?$/.test(location.pathname)) (function () { var t = document.createElement('script'); t.src = BASE + '../ielts/topnav.js?v=1'; t.defer = true; (document.head || document.documentElement).appendChild(t); })();
   var POS = { n: 'danh từ', v: 'động từ', a: 'tính từ', d: 'phó từ', e: 'giới từ', p: 'đại từ', c: 'liên từ', o: 'thán từ', idiom: 'thành ngữ', abbr: 'viết tắt' };
   var shards = {};
   var pop = null, lastTouch = null, touchLookupAt = 0;
