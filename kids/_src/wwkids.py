@@ -73,16 +73,37 @@ def get(url, path):
 
 def load_day(spec, d):
     """Trả về list item {word, sub, img} của 1 Day từ content model Wordwall."""
-    js = get(f"{CDN}content-models/{spec['author']}/{d['guid']}.json", f"{CACHE}/{d['guid']}.json")
-    data = json.load(open(js))
     items = []
-    for p in data['content'].get('pairs', []):
+    guids = d.get('guids') or ([d['guid']] if d.get('guid') else [])
+    pairs = []
+    for g in guids:
+        js = get(f"{CDN}content-models/{spec['author']}/{g}.json", f"{CACHE}/{g}.json")
+        c = json.load(open(js))['content']
+        pairs += c.get('pairs', [])
+        # Quiz: câu hỏi + đáp án đúng → 1 cặp (lấy hình của câu hỏi hoặc của đáp án đúng)
+        for q in c.get('questions', []):
+            ok = next((a for a in q.get('answers', []) if a.get('isCorrect')), {})
+            qq = q.get('question', {})
+            if qq.get('image'):
+                pairs.append({'primary': qq, 'secondary': {'text': ok.get('text'), 'image': None}})
+            elif ok.get('image'):
+                pairs.append({'primary': {'text': qq.get('text')}, 'secondary': {'text': '', 'image': ok['image']}})
+        # Group sort: từng mục có hình; nhóm không có hình mục thì lấy tiêu đề nhóm
+        for gr in c.get('groups', []):
+            its = [x for x in gr.get('items', []) if x.get('image')]
+            if its:
+                pairs += [{'primary': x, 'secondary': {}} for x in its]
+            elif gr.get('header', {}).get('image'):
+                pairs.append({'primary': gr['header'], 'secondary': {}})
+    for p in pairs:
         a, b = p['primary'], p['secondary']
         img = b.get('image') or a.get('image')
         word = tidy(spec, clean(a.get('text')) or clean(b.get('text')))
         sub = tidy(spec, clean(b.get('text'))) if clean(a.get('text')) else ''
         if not img or not word:
             continue
+        if d.get('join') and sub:  # VD chữ cái: "A – apple"
+            word, sub = f"{word.upper()} – {sub}", ''
         items.append({'word': word, 'sub': sub, 'src': img})
     return items
 
@@ -384,6 +405,14 @@ def main():
             aud['w-' + slug(it['word'])] = it['word']
         plan.append((d, items))
     allitems = [it for _, its in plan for it in its]
+    # Day chỉ có Speakable (không có Wordwall): "extra" = [{"word", "sub", "like"}] mượn hình của từ "like" ở Day khác
+    for d, items in plan:
+        for x in d.get('extra', []):
+            src = next((it for it in allitems if it['word'].lower() == x.get('like', x['word']).lower()), None)
+            if not src:
+                print('!! thiếu hình cho', x); continue
+            it = {'word': x['word'], 'sub': x.get('sub', ''), 'src': src['src'], 'img': src['img']}
+            items.append(it); aud['w-' + slug(it['word'])] = it['word']
     for d, _ in plan:
         if d.get('pres'):
             pres[d['day']] = pres_lines(spec, d, allitems)
