@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KET Compact · Mini Tests · PEEKABOO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=2">
+<link rel="stylesheet" href="../../assets/exam.css?v=4">
+</head>
+<body>
+<div class="zbar"><a class="gohome" href="../../../">🏠 Trang chủ</a></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><img src="../../assets/mascot/stars.png" alt="" style="height:30px;margin:-4px 0">PEEKABOO · COMPACT KET</span><h1>Mô phỏng KET · Mini Tests</h1><p class="sub">Đề mô phỏng theo từng Unit của Compact KET (lấy từ Ready for A2 Key) · Class Mode · Practice Mode · PDF</p></div><div class="mascot" aria-hidden="true"><img src="../../assets/mascot/cute.png" alt="" style="height:96px"></div></div></header>
+<main class="wrap"><section class="card"><h2>📚 Chọn đề</h2><div class="grid" id="g"></div></section>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">Compiled &amp; Designed by PEEKABOO ENGLISH CENTER</p></main></div>
+<script>
+const TESTS=[['a-d21','KET A · Day 21','Unit 3 · R4 · L2 · W7'],['a-d28','KET A · Day 28','Unit 4 · R1 · L1 · W6']];
+const READY=['a-d21'];const g=document.getElementById('g');
+for(const [id,n,s] of TESTS){const on=READY.includes(id);const a=document.createElement('a');a.className='tile'+(on?'':' off');a.href=on?id+'/':'#';a.innerHTML=n+'<small>'+s+(on?' · Open →':' · Coming soon')+'</small>';g.append(a)}
+</script>
+<script src="../../../lookup/lookup.js" defer></script>
+</body>
+</html>
