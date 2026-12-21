@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc tự học tại nhà Peekaboo</title>
+<meta name="claude:search" content="Trang chia sẻ tài khoản học tiếng Anh tại nhà cho phụ huynh của trung tâm Anh Ngữ Peekaboo. Có tên đăng nhập, mật khẩu kèm nút chép nhanh và hướng dẫn từng bước cho Razkids, Acellus và các trang luyện đề Cambridge. Giao diện màu vàng dễ thương với linh vật Boo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff9de,#1b2147);
+--card:light-dark(#ffffff,#262e5e);
+--ink:light-dark(#22264a,#fdf6d8);
+--soft:light-dark(#5b5f80,#c9cbe6);
+--yel:#ffd23f;--yel2:light-dark(#ffe98a,#3a4380);
+--blue:light-dark(#2e46a0,#9fb2ff);
+--org:#f7901e;--grn:light-dark(#3f8f22,#8ed66b);
+--line:light-dark(#f2e3a6,#3a4380)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+a{color:var(--blue);font-weight:800}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+
+/* hero */
+.hero{background:var(--yel);color:#22264a;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-40px;height:80px;background:var(--bg);border-radius:50% 50% 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding-top:34px;padding-bottom:70px;position:relative;z-index:1}
+.brand{display:inline-block;background:#2e46a0;color:#fff;font-weight:800;border-radius:999px;padding:5px 16px;font-size:15px}
+.hero h1{font-size:clamp(38px,7vw,60px);margin:14px 0 10px;color:#22264a}
+.hero p{margin:0 0 16px;max-width:34em;font-size:18px}
+.hot{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:16px;padding:10px 16px;font-weight:800;box-shadow:0 4px 0 #e0b21a}
+.hot a{color:#2e46a0;text-decoration:none;font-size:20px}
+.boo{justify-self:center;width:min(250px,100%);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.dots span{position:absolute;border-radius:50%;background:#fff3b0}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr;text-align:center}.boo{width:170px;order:-1}.hero p{margin-inline:auto}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px dashed var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{flex:none;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--ink)}
+nav a:hover{border-color:var(--org)}
+
+section{padding:40px 0 10px}
+.title{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.title img{width:92px;flex:none}
+.title h2{font-size:clamp(30px,5vw,42px)}
+.title small{display:block;color:var(--soft);font:600 16px Nunito,sans-serif;margin-top:4px}
+.num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--org);color:#fff;font-size:24px;margin-right:6px;vertical-align:middle}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.lv{background:var(--card);border-radius:22px;padding:18px;border:3px solid var(--line)}
+.lv h3{font-size:24px;color:var(--blue)}
+.lv ul{margin:8px 0 0;padding-left:20px}
+.lv li::marker{color:var(--org)}
+.tag{display:inline-block;background:var(--yel);color:#22264a;font-weight:800;border-radius:8px;padding:0 8px}
+
+/* app block */
+.app{background:var(--card);border-radius:28px;padding:22px;border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.acct{background:var(--yel2);border-radius:20px;padding:16px;align-self:start}
+.acct h3{font-size:22px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 8px 8px 14px;margin-top:8px;flex-wrap:wrap}
+.row .k{font-size:14px;color:var(--soft);width:100%;line-height:1.2}
+.row .v{flex:1;font-weight:800;font-size:19px;overflow-wrap:anywhere;letter-spacing:.2px}
+button,.go{font:800 15px Nunito,sans-serif;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--blue);color:light-dark(#fff,#1b2147);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.ok{background:var(--grn)}
+.go{background:var(--org);color:#fff;width:100%;margin-top:12px;font-size:17px;min-height:50px}
+.go.alt{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+button:focus-visible,.go:focus-visible,nav a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 54px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--yel);color:#22264a;font:800 21px "Baloo 2",sans-serif;display:grid;place-items:center}
+ol.steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:42px;bottom:0;border-left:3px dotted var(--line)}
+.steps b{color:var(--blue)}
+.path{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.path span{background:var(--yel2);border-radius:8px;padding:0 8px;font-weight:800}
+.tip{background:light-dark(#eaf6e2,#2c4a3a);border-radius:16px;padding:12px 16px;margin-top:10px}
+.tip b{color:var(--grn)}
+
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.part{border:2px dashed var(--line);border-radius:18px;padding:14px}
+.part h4{margin:0 0 4px;font:800 19px "Baloo 2",sans-serif;color:var(--org)}
+
+/* compare bars */
+.why{margin-top:20px;background:#2e46a0;color:#fff;border-radius:22px;padding:20px}
+.why h3{font-size:26px;color:var(--yel)}
+.bar{margin-top:12px}
+.bar div{height:30px;border-radius:10px;display:flex;align-items:center;padding:0 12px;font-weight:800;color:#22264a;white-space:nowrap}
+.bar small{display:block;margin-bottom:3px;font-size:15px}
+
+.exam{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.exam .acct{background:var(--card);border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.exam .row{background:var(--yel2)}
+
+.notes{background:var(--yel);color:#22264a;border-radius:28px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.notes img{width:120px}
+.notes ul{margin:0;padding-left:20px}
+@media(max-width:560px){.notes{grid-template-columns:1fr}.notes img{margin:0 auto}}
+footer{text-align:center;padding:40px 18px 50px;color:var(--soft);font-size:15px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#22264a;color:#fff;padding:10px 20px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:9}
+#toast.on{transform:translateX(-50%) translateY(0)}
+
+/* views */
+.view{display:none}.view.on{display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.tile{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:24px;padding:14px 16px;box-shadow:0 6px 0 var(--line);transition:transform .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--org)}
+.tile img{width:84px}
+.tile b{display:block;font:800 24px/1.1 "Baloo 2",sans-serif;color:var(--blue)}
+.tile span{font-weight:600;font-size:15px;color:var(--soft)}
+.tile.fb{background:#2e46a0;border-color:#2e46a0;box-shadow:0 6px 0 #1d2f75}.tile.fb b{color:#ffd23f}.tile.fb span{color:#fff}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;font-size:16px;margin:22px 0 4px;color:var(--ink)}
+.mini{background:var(--yel);color:#22264a}
+.mini .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.mini img{width:54px}.mini b{font:800 22px "Baloo 2",sans-serif}.mini a{margin-left:auto;white-space:nowrap;color:#2e46a0;text-decoration:none;font-weight:800}
+nav a.cur{background:var(--org);border-color:var(--org);color:#fff}
+.nextb{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.nextb a{flex:1 1 220px}
+video{width:100%;border-radius:18px;background:#000;display:block;margin-top:12px}
+.vid{margin-top:20px;background:var(--yel2);border-radius:22px;padding:16px}
+.vid h3{font-size:24px}
+#music{position:fixed;right:16px;bottom:16px;z-index:8;border-radius:999px;background:#f7901e;color:#fff;box-shadow:0 4px 0 #c86f0e;padding:0 18px;min-height:48px}
+#music.on{background:#2e46a0;box-shadow:0 4px 0 #1d2f75}
+
+/* Boo actions */
+.title img{transform-origin:50% 100%;animation:wig 5s ease-in-out infinite}
+.view.on .title img{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both,wig 5s ease-in-out .6s infinite}
+@keyframes pop{0%{transform:scale(.3) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes wig{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-7deg)}86%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}94%{transform:rotate(0)}}
+.tile img{transform-origin:50% 100%;transition:transform .2s}
+.tile:hover img,.tile:focus-visible img{animation:hop .6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.04,.97)}70%{transform:translateY(0) scale(1.05,.94)}}
+.boo.dance{animation:dance .7s ease-in-out infinite!important}
+@keyframes dance{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-12px)}}
+.notes img{transform-origin:50% 100%;animation:wig 3.5s ease-in-out infinite}
+#toast{display:flex;align-items:center;gap:10px}
+#toast img{width:46px;height:auto;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+</style>
+</head>
+<body>
+
+<div class="mini" id="mini" hidden><div class="wrap"><img src="img/boo-mini.webp" alt=""><b>Góc tự học Peekaboo</b><a href="tel:0888545159">0888 545 159</a></div></div>
+
+<nav aria-label="Mục lục"><div class="wrap" id="tabs">
+ <a href="#trang-chu">Trang chủ</a>
+ <a href="#razkids">Razkids</a>
+ <a href="#acellus">Acellus</a>
+ <a href="#littlefox">Little Fox</a>
+ <a href="#tak12">TAK12</a>
+ <a href="#tienganh123">Tiếng Anh 123</a>
+ <a href="#flyer">Flyer</a>
+ <a href="#luu-y">Lưu ý</a>
+</div></nav>
+
+<!-- ================= TRANG CHỦ ================= -->
+<div class="view" id="v-trang-chu">
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <span class="brand">Anh Ngữ Peekaboo</span>
+   <h1>Góc tự học tại nhà</h1>
+   <p>Cô chia sẻ ba mẹ các tài khoản tiếng Anh đã được Peekaboo <b>nâng cấp VIP</b> cho các con, để bé luyện mỗi ngày. Ba mẹ <b>bấm vào app</b> bên dưới để xem tài khoản và hướng dẫn riêng của app đó nhé!</p>
+   <span class="hot">Cần hỗ trợ? <a href="tel:0888545159">0888 545 159</a></span>
+  </div>
+  <img class="boo" src="img/boo-hero.webp" alt="Bạn Boo của Peekaboo đeo tai nghe">
+ </div>
+</header>
+<main class="wrap">
+ <section>
+  <div class="title"><img src="img/boo-chon.webp" alt=""><h2>Chọn app để xem hướng dẫn<small>Mỗi app một trang riêng, có tài khoản và các bước làm</small></h2></div>
+  <div class="tiles">
+   <a class="tile" href="#razkids"><img src="img/boo-razkids.webp" alt=""><div><b>Razkids</b><span>Luyện Đọc và Nghe mỗi ngày</span></div></a>
+   <a class="tile" href="#acellus"><img src="img/boo-acellus.webp" alt=""><div><b>Acellus</b><span>Xem cô giảng, bé tập nói lại</span></div></a>
+   <a class="tile" href="#littlefox"><img src="img/boo-littlefox.webp" alt=""><div><b>Little Fox</b><span>Nghe, xem truyện theo 5 level</span></div></a>
+   <a class="tile" href="#tak12"><img src="img/boo-tak12.webp" alt=""><div><b>TAK12</b><span>Luyện đề Cambridge, có video hướng dẫn</span></div></a>
+   <a class="tile" href="#tienganh123"><img src="img/boo-tienganh123.webp" alt=""><div><b>Tiếng Anh 123</b><span>Luyện đề Cambridge</span></div></a>
+   <a class="tile" href="#flyer"><img src="img/boo-flyer.webp" alt=""><div><b>Flyer</b><span>Phòng thi ảo, có video hướng dẫn</span></div></a>
+   <a class="tile fb" href="https://www.facebook.com/groups/childrenenglishclub.binhduong" target="_blank" rel="noopener"><img src="img/boo-fb.webp" alt=""><div><b>Nhóm Facebook</b><span>Đăng video đọc bài và kết quả cho cô</span></div></a>
+  </div>
+ </section>
+ <section>
+  <div class="title"><img src="img/boo-road.webp" alt=""><h2>Bé nhà mình học app nào?<small>Ba mẹ tìm lớp của bé nhé</small></h2></div>
+  <div class="road">
+   <div class="lv"><h3>Pre-starters, Starters</h3><ul><li><a href="#razkids">Razkids</a> từ level <span class="tag">AA</span></li><li><a href="#littlefox">Little Fox</a> level <span class="tag">1</span></li></ul></div>
+   <div class="lv"><h3>Movers</h3><ul><li><a href="#razkids">Razkids</a> từ level <span class="tag">C</span></li><li><a href="#acellus">Acellus</a> để tập nói</li></ul></div>
+   <div class="lv"><h3>Flyers</h3><ul><li><a href="#acellus">Acellus</a> để tập nói</li><li>Luyện đề: <a href="#tak12">TAK12</a>, <a href="#tienganh123">Tiếng Anh 123</a>, <a href="#flyer">Flyer</a></li></ul></div>
+   <div class="lv"><h3>Lớp ôn thi Cambridge</h3><ul><li><a href="#tak12">TAK12</a></li><li><a href="#tienganh123">Tiếng Anh 123</a></li><li><a href="#flyer">Flyer</a></li></ul></div>
+  </div>
+ </section>
+</main>
+</div>
+
+<!-- ================= RAZKIDS ================= -->
+<div class="view" id="v-razkids"><main class="wrap">
+ <a class="back" href="#trang-chu">← Về trang chủ</a>
+ <section style="padding-top:14px">
+ <div class="title"><img src="img/boo-razkids.webp" alt=""><h2>Razkids (Kids A‑Z)<small>Luyện Đọc và Nghe mỗi ngày · Lớp Pre-starters, Starters, Movers</small></h2></div>
+ <div class="app">
+  <div class="grid2">
+   <div class="acct">
+    <h3>Tài khoản</h3>
+    <div class="row"><span class="k">Tên đăng nhập</span><span class="v">pre4hsc599</span><button data-c="pre4hsc599">Chép</button></div>
+    <div class="row"><span class="k">Biểu tượng (icon)</span><span class="v">Peekaboo</span></div>
+    <div class="row"><span class="k">Mật khẩu</span><span class="v">5159</span><button data-c="5159">Chép</button></div>
+    <a class="go" href="https://www.kidsa-z.com/ng/" target="_blank" rel="noopener">Mở trang Razkids</a>
+   </div>
+   <div>
+    <ol class="steps">
+     <li>Bấm nút <b>Mở trang Razkids</b>.</li>
+     <li>Gõ tên đăng nhập <b>pre4hsc599</b> rồi bấm tiếp.</li>
+     <li>Bấm vào biểu tượng có chữ <b>Peekaboo</b>.</li>
+     <li>Gõ mật khẩu <b>5159</b>. Vậy là vào được rồi!</li>
+     <li>Bấm lần lượt: <span class="path"><span>Reading</span>→<span>Reading Room</span>→<span>Leveled Books</span></span></li>
+     <li>Chọn level cho bé: Pre-starters, Starters chọn <b>AA</b>. Movers chọn <b>C</b>.</li>
+     <li>Chọn 1 cuốn sách bất kì và học theo 3 bước bên dưới.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="parts">
+   <div class="part"><h4>Bước 1 · Listen (Nghe)</h4>Cho bé nghe vài lần và khuyến khích bé đọc nhẩm theo.</div>
+   <div class="part"><h4>Bước 2 · Read (Đọc)</h4>Bé tự đọc theo sách. Ba mẹ <b>quay video đăng lên <a href="https://www.facebook.com/groups/childrenenglishclub.binhduong" target="_blank" rel="noopener">nhóm Facebook</a></b> để cô sửa nhé.</div>
+   <div class="part"><h4>Bước 3 · Luyện tập</h4>Quiz, Phonics, Spelling, Vocabulary. Mỗi phần chỉ cần <b>2 đến 3 bài</b>, chụp kết quả đăng lên nhóm Facebook.</div>
+  </div>
+  <div class="tip"><b>Mẹo nhỏ:</b> bé gặp từ không biết đọc thì bấm vào chữ đó, máy sẽ đọc mẫu cho bé nghe.</div>
+  <div class="why">
+   <h3>Mỗi ngày 1 bài, cuối khóa đọc hơn 100 bài</h3>
+   <div class="bar"><small>Đọc Razkids mỗi ngày</small><div style="width:100%;background:var(--yel)">hơn 100 bài / khóa</div></div>
+   <div class="bar"><small>Chỉ học sách trên lớp (3 Unit, mỗi chủ đề 1 bài đọc)</small><div style="width:12%;min-width:150px;background:#fff">chưa tới 5 bài</div></div>
+  </div>
+ </div>
+ </section>
+</main></div>
+
+<!-- ================= ACELLUS ================= -->
+<div class="view" id="v-acellus"><main class="wrap">
+ <a class="back" href="#trang-chu">← Về trang chủ</a>
+ <section style="padding-top:14px">
+ <div class="title"><img src="img/boo-acellus.webp" alt=""><h2>Acellus<small>Xem cô giảng bài, rồi bé tự làm cô giáo</small></h2></div>
+ <div class="app">
+  <div class="grid2">
+   <div class="acct">
+    <h3>Dành cho bé nào?</h3>
+    <p style="margin:0">Bé đã đọc <b>từ 100 bài Razkids</b> trở lên, hoặc đang học lớp <b>Movers, Flyers</b>.</p>
+    <p style="margin:10px 0 0">Không cần tài khoản, ba mẹ mở thư mục là xem được ngay.</p>
+    <a class="go" href="https://drive.google.com/drive/folders/1xILW7m3YGWrHrc6zh3-uBGu0VOaMTsDm" target="_blank" rel="noopener">Mở thư mục Acellus Grade K</a>
+   </div>
+   <div>
+    <ol class="steps">
+     <li>Bấm nút <b>Mở thư mục Acellus Grade K</b>.</li>
+     <li>Vào thư mục <b>Discover English</b>. Các môn khác ba mẹ bỏ qua nhé.</li>
+     <li>Chọn file video (tên có đuôi <b>.mp4</b>).</li>
+     <li>Cho bé xem bài giảng của cô <b>nhiều lần</b>.</li>
+     <li><b>Tắt tiếng</b> video, để bé tự giảng lại như cô giáo. Bài dài thì chia làm 2 lần trả bài.</li>
+     <li>Quay video bé giảng bài, đăng lên <a href="https://www.facebook.com/groups/childrenenglishclub.binhduong" target="_blank" rel="noopener">nhóm Facebook</a>.</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+ </section>
+</main></div>
+
+<!-- ================= LITTLE FOX ================= -->
+<div class="view" id="v-littlefox"><main class="wrap">
+ <a class="back" href="#trang-chu">← Về trang chủ</a>
+ <section style="padding-top:14px">
+ <div class="title"><img src="img/boo-littlefox.webp" alt=""><h2>Little Fox 5 Level<small>Nghe và xem truyện tiếng Anh theo cấp độ</small></h2></div>
+ <div class="app">
+  <div class="grid2">
+   <div class="acct">
+    <h3>Mở thư mục video</h3>
+    <p style="margin:0">Không cần tài khoản, ba mẹ mở thư mục là xem được ngay.</p>
+    <a class="go" id="fox-link" href="https://drive.google.com/drive/folders/1P-1VFDTNZTGzFVYw29tDrA2QgagfZ9IW" target="_blank" rel="noopener">Mở thư mục Little Fox</a>
+   </div>
+   <div>
+    <ol class="steps">
+     <li>Bấm nút <b>Mở thư mục Little Fox</b>.</li>
+     <li>Chọn <b>Level</b> hợp với lớp của bé (xem bảng bên dưới).</li>
+     <li>Mở 1 video, cho bé <b>nghe và xem</b> mỗi ngày.</li>
+    </ol>
+   </div>
+  </div>
+  <h3 style="font-size:26px;margin:22px 0 10px">Chọn level nghe, xem phù hợp</h3>
+  <div class="road">
+   <div class="lv"><h3>Level 1</h3><p style="margin:6px 0 0">Bé mầm non, lớp Kids (Tinykids, Smartkids, Superkids), Pre-Starters, Starters</p></div>
+   <div class="lv"><h3>Level 2</h3><p style="margin:6px 0 0">Lớp Starters, Movers</p></div>
+   <div class="lv"><h3>Level 3</h3><p style="margin:6px 0 0">Lớp Movers, Flyers</p></div>
+   <div class="lv"><h3>Level 4 và 5</h3><p style="margin:6px 0 0">Lớp Flyers, KET, PET, FCE</p></div>
+  </div>
+ </div>
+ </section>
+</main></div>
+
+<!-- ================= TAK12 ================= -->
+<div class="view" id="v-tak12"><main class="wrap">
+ <a class="back" href="#trang-chu">← Về trang chủ</a>
+ <section style="padding-top:14px">
+ <div class="title"><img src="img/boo-tak12.webp" alt=""><h2>TAK12<small>Luyện đề thi Cambridge · tài khoản VIP cô đã mua sẵn</small></h2></div>
+ <div class="app">
+  <div class="grid2">
+   <div class="acct">
+    <h3>Tài khoản</h3>
+    <div class="row"><span class="k">Tài khoản</span><span class="v" style="font-size:15px;word-break:break-all">PEEKABOOENGLISHCENTER@GMAIL.COM</span><button data-c="PEEKABOOENGLISHCENTER@GMAIL.COM">Chép</button></div>
+    <div class="row"><span class="k">Mật khẩu</span><span class="v">12345678</span><button data-c="12345678">Chép</button></div>
+    <a class="go" href="https://tienganhk12.com" target="_blank" rel="noopener">Mở trang TAK12</a>
+   </div>
+   <div>
+    <ol class="steps">
+     <li>Bấm nút <b>Mở trang TAK12</b>.</li>
+     <li>Bấm <b>Đăng nhập</b> ở góc trên bên phải.</li>
+     <li>Gõ <b>tài khoản</b> và <b>mật khẩu</b> bên cạnh, bấm <b>Đăng nhập</b>.</li>
+     <li>Bấm lần lượt: <span class="path"><span>Chương trình ôn luyện</span>→<span>Ôn thi chứng chỉ</span></span> rồi chọn cấp độ bé sắp thi (ví dụ Cambridge Movers).</li>
+     <li>Bé mới: bấm <b>Luyện đề thi</b>, làm 1 đề trước.</li>
+     <li>Phần nào sai nhiều thì vào <b>Luyện từng phần</b>, làm phần đó tới khi được điểm tối đa.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="parts">
+   <div class="part"><h4>Luyện đề thi</h4>Làm cả đề như thi thật, để biết bé còn yếu phần nào.</div>
+   <div class="part"><h4>Luyện từng phần</h4>Làm đi làm lại phần còn yếu. Nộp bài xong có <b>đáp án, giải thích và bài dịch</b> để học thêm từ mới.</div>
+   <div class="part"><h4>Luyện chủ điểm</h4>Làm thêm khi có thời gian. Các chủ điểm này cô đã dạy trên lớp.</div>
+  </div>
+  <div class="tip"><b>Thêm nữa:</b> trên trang còn có <b>Ôn thi chuyển cấp</b> và <b>Học tốt môn Anh</b>, ba mẹ dùng để bổ trợ kiến thức trên trường cho con.</div>
+  <div class="vid" id="vid-tak12"><h3>Video hướng dẫn</h3><video controls playsinline preload="metadata" src="Huong-dan-dang-nhap-TAK12.mp4"></video></div>
+ </div>
+ </section>
+</main></div>
+
+<!-- ================= TIẾNG ANH 123 ================= -->
+<div class="view" id="v-tienganh123"><main class="wrap">
+ <a class="back" href="#trang-chu">← Về trang chủ</a>
+ <section style="padding-top:14px">
+ <div class="title"><img src="img/boo-tienganh123.webp" alt=""><h2>Tiếng Anh 123<small>Luyện đề thi Cambridge · tài khoản VIP cô đã mua sẵn</small></h2></div>
+ <div class="app">
+  <div class="grid2">
+   <div class="acct">
+    <h3>Tài khoản</h3>
+    <div class="row"><span class="k">Tài khoản</span><span class="v">ANHNGUPEEKABOO</span><button data-c="ANHNGUPEEKABOO">Chép</button></div>
+    <div class="row"><span class="k">Mật khẩu</span><span class="v">12345678</span><button data-c="12345678">Chép</button></div>
+    <a class="go" href="https://www.tienganh123.com" target="_blank" rel="noopener">Mở trang Tiếng Anh 123</a>
+   </div>
+   <div>
+    <ol class="steps">
+     <li>Bấm nút <b>Mở trang Tiếng Anh 123</b>.</li>
+     <li>Bấm <b>Đăng nhập</b>.</li>
+     <li>Gõ tài khoản <b>ANHNGUPEEKABOO</b> và mật khẩu <b>12345678</b>, bấm <b>Đăng nhập</b>.</li>
+     <li>Chọn bài luyện thi theo cấp độ của bé.</li>
+     <li>Làm xong chụp kết quả đăng lên <a href="https://www.facebook.com/groups/childrenenglishclub.binhduong" target="_blank" rel="noopener">nhóm Facebook</a>.</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+ </section>
+</main></div>
+
+<!-- ================= FLYER ================= -->
+<div class="view" id="v-flyer"><main class="wrap">
+ <a class="back" href="#trang-chu">← Về trang chủ</a>
+ <section style="padding-top:14px">
+ <div class="title"><img src="img/boo-flyer.webp" alt=""><h2>Flyer<small>Phòng thi ảo Cambridge · tài khoản VIP cô đã mua sẵn</small></h2></div>
+ <div class="app">
+  <div class="grid2">
+   <div class="acct">
+    <h3>Tài khoản</h3>
+    <div class="row"><span class="k">Số điện thoại</span><span class="v">0888545159</span><button data-c="0888545159">Chép</button></div>
+    <div class="row"><span class="k">Mật khẩu</span><span class="v">12345678</span><button data-c="12345678">Chép</button></div>
+    <a class="go" href="https://flyer.vn" target="_blank" rel="noopener">Mở trang Flyer</a>
+   </div>
+   <div>
+    <ol class="steps">
+     <li>Bấm nút <b>Mở trang Flyer</b>, rồi bấm chữ <b>Đăng nhập</b> (dòng "Đã có tài khoản?").</li>
+     <li>Gõ số điện thoại và mật khẩu bên cạnh. Ô số điện thoại có sẵn <b>+84</b> thì gõ <b>888545159</b> (bỏ số 0 đầu).</li>
+     <li>Bấm <b>mũi tên trái, phải</b> để chọn kỳ thi (Starters, Movers, Flyers...) rồi bấm vào.</li>
+     <li>Chọn <b>thử thách</b> cô giao, đọc hướng dẫn, bấm <b>Bắt đầu</b>.</li>
+     <li>Làm phần <b>Listening</b>, xong bấm <b>Làm tiếp</b> để sang <b>Reading – Writing</b>.</li>
+     <li>Làm xong bấm <b>Nộp bài</b>. <b>Chụp màn hình kết quả</b> đăng lên <a href="https://www.facebook.com/groups/childrenenglishclub.binhduong" target="_blank" rel="noopener">nhóm Facebook</a>.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="tip"><b>Xem lỗi sai:</b> ở màn hình kết quả, bấm <b>Chi tiết &amp; nhận xét</b> để xem điểm cần cải thiện, bấm <b>Xem đáp án</b> để biết bé sai ở đâu và cần viết thế nào.</div>
+  <div class="vid" id="vid-flyer"><h3>Video hướng dẫn</h3><video controls playsinline preload="metadata" src="Huong-dan-dang-nhap-Flyer.mp4"></video></div>
+ </div>
+ </section>
+</main></div>
+
+<!-- ================= LƯU Ý ================= -->
+<div class="view" id="v-luu-y"><main class="wrap">
+ <a class="back" href="#trang-chu">← Về trang chủ</a>
+ <section style="padding-top:14px">
+ <div class="notes">
+  <img src="img/boo-luuy.webp" alt="">
+  <div>
+   <h2 style="font-size:30px;margin-bottom:8px">Ba mẹ lưu ý giúp cô nhé</h2>
+   <ul>
+    <li>Đây là tài khoản <b>dùng chung cho cả lớp</b>, ba mẹ vui lòng <b>không đổi mật khẩu</b> hay thông tin tài khoản.</li>
+    <li>Cố gắng cho bé học <b>đều mỗi ngày 1 bài</b>, ít mà đều sẽ tiến bộ rất nhanh.</li>
+    <li>Nhớ đăng video đọc bài và ảnh kết quả lên <a href="https://www.facebook.com/groups/childrenenglishclub.binhduong" target="_blank" rel="noopener">nhóm Facebook Children English Club</a> để cô theo dõi.</li>
+    <li>Đăng nhập không được? Gọi cho cô: <b>0888 545 159</b>.</li>
+   </ul>
+  </div>
+ </div>
+ </section>
+</main></div>
+
+<footer>Anh Ngữ Peekaboo · Hotline 0888 545 159 · <a href="https://www.facebook.com/groups/childrenenglishclub.binhduong" target="_blank" rel="noopener">Nhóm Facebook</a> · Chúc các con học tốt!</footer>
+<audio id="bgm" src="nhac-nen.mp3" loop preload="none"></audio>
+<button id="music" aria-pressed="false">♪ Bật nhạc</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+ const t=document.getElementById('toast');let h;
+ const show=(m,pic)=>{t.innerHTML='';if(pic){const i=new Image();i.src=pic;i.alt='';t.append(i)}t.append(document.createTextNode(m));t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),1600)};
+ document.querySelectorAll('button[data-c]').forEach(b=>b.addEventListener('click',async()=>{
+  const v=b.dataset.c;
+  try{await navigator.clipboard.writeText(v);b.textContent='Đã chép';b.classList.add('ok');show('Đã chép: '+v,'img/boo-acellus.webp');setTimeout(()=>{b.textContent='Chép';b.classList.remove('ok')},1500)}
+  catch(e){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);show('Ba mẹ nhấn giữ để sao chép nhé','img/boo-road.webp')}
+ }));
+ const names=['trang-chu','razkids','acellus','littlefox','tak12','tienganh123','flyer','luu-y'];
+ const route=()=>{
+  let n=location.hash.slice(1); if(n==='chon-app'||n==='cambridge') n=n==='cambridge'?'tak12':'trang-chu';
+  if(!names.includes(n)) n='trang-chu';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+n));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+n));
+  document.getElementById('mini').hidden=n==='trang-chu';
+  document.querySelectorAll('video').forEach(v=>{if(!v.closest('.view.on'))v.pause()});
+  window.scrollTo(0,0);
+ };
+ addEventListener('hashchange',route); route();
+ const au=document.getElementById('bgm'),mb=document.getElementById('music');au.volume=.35;
+ const hb=document.querySelector('.hero .boo');const setB=on=>{mb.classList.toggle('on',on);hb&&hb.classList.toggle('dance',on);mb.textContent=on?'♪ Tắt nhạc':'♪ Bật nhạc';mb.setAttribute('aria-pressed',on)};
+ mb.addEventListener('click',async()=>{if(au.paused){try{await au.play();setB(true);show('Boo nhảy cùng bé nè!','img/boo-hero.webp')}catch(e){show('Không phát được nhạc trên máy này','img/boo-luuy.webp')}}else{au.pause();setB(false)}});
+ document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{au.pause();setB(false)}));
+}
+</script>
+</body>
+</html>
