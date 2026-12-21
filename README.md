@@ -50,3 +50,18 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
   (`exam.js`) phát sự kiện `pk:score`. Trang tự viết script được đọc từ thông
   báo "Lần 1: … 7/10", "Kết quả: 9/10". Trang không có điểm tự chấm (flashcards)
   có nút **✅ Em làm xong rồi**.
+
+## Peekaboo Kids (bài chuyển từ Wordwall)
+
+`kids/<cấp>/day<a-b>/` là bài tập của từng buổi trong lesson plan cấp Kids, dựng lại từ
+bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
+
+- Mỗi Day: Flashcards · Matching · Find the pairs · Listen and touch · Luyện phát âm
+  (thay Speakable; máy nghe giọng bé và chấm ✔/✘, 3 lần mỗi câu). Day cuối mỗi Unit có
+  thêm bài luyện thuyết trình.
+- Nút **📄 Tải PDF bài tập in** trên trang Day: PDF A4 khung Peekaboo (header, footer,
+  số trang): Look and match · Trace the words · Look and circle.
+- Dựng lại: `python3 kids/_src/wwkids.py kids/_src/levels/<cấp>.json --audio --pdf`.
+  Spec cấp độ ghi guid content model Wordwall của từng Day (lấy `activityGuid` và
+  `authorUserId` trong `window.pageData` của trang `wordwall.net/play/...`), màu Unit và câu
+  thuyết trình. Cần mở mạng tới `user.cdn.wordwall.net`.

@@ -1,0 +1,395 @@
+"""Chuyển bài Wordwall của lesson plan cấp Kids thành bài GitHub (engine SuperKids) + PDF in theo khung Peekaboo.
+
+Dùng:  python3 kids/_src/wwkids.py levels/tinykids_a.json [--audio] [--pdf]
+Spec level (JSON): {"slug": "tinykids-a", "book": "TINYKIDS A", "author": 33860666,
+  "units": {"1": ["NUMBERS", "#f15a24", "#fff1ea"], ...},
+  "days": [{"day": "1-2", "unit": 1, "title": "Numbers 1 – 10", "guid": "...", "pres": true}],
+  "pres": {"1": ["Hello everyone!", ...]}}   # bài thuyết trình của Unit, gắn vào Day có "pres": true
+Mỗi Day sinh 4 bài như 4 link Wordwall cũ: Flashcards · Matching · Find the pairs · Listen and touch,
+cộng file PDF bài tập in (Look and match · Trace · Look and circle) có header/footer Peekaboo.
+"""
+import html, io, json, shutil, os, random, re, subprocess, sys, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo
+KIDS = os.path.join(ROOT, 'kids')
+SRC = os.path.dirname(os.path.abspath(__file__))
+CDN = 'https://user.cdn.wordwall.net/'
+CACHE = os.environ.get('WW_CACHE', '/tmp/ww/cache')
+RB = ['#f15a24', '#f9b208', '#3bab4a', '#1e88e5', '#8e44ad', '#ec5f9e']
+
+PAGE = """<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · {book} · Peekaboo</title>
+<link rel="icon" href="{sk}assets/logo-icon.png">
+<link rel="stylesheet" href="{sk}assets/sk.css">
+</head>
+<body>
+<script>window.SK = {cfg};</script>
+<script src="{sk}assets/sk.js"></script>
+<script src="{rt}lookup/lookup.js" defer></script>
+</body>
+</html>
+"""
+
+HUB = """<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · {book} · Peekaboo</title><link rel="icon" href="{sk}assets/logo-icon.png">
+<link rel="stylesheet" href="{sk}assets/sk.css"><link rel="stylesheet" href="{sk}assets/hub.css">
+<style>.res{{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}}.res a{{background:#fff;border-radius:18px;padding:10px 16px;text-decoration:none;color:var(--navy);box-shadow:0 4px 0 #ffd2e3}}</style></head><body>
+<div class="top"><img class="lg" src="{sk}assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr">{crumb}</div><h1>{title}</h1></div></div>
+<div class="main">{body}</div>
+<script src="{rt}lookup/lookup.js" defer></script></body></html>
+"""
+
+INS = {
+    'speak': ('Listen and say.', 'Nghe, nói theo, rồi bấm 🎤 để thu giọng của bé và nghe lại.', 'i-say'),
+    'flash': ('Look, listen and say.', 'Nhìn tranh, nghe và nói theo. Chạm vào tranh để nghe lại.', 'i-flash'),
+    'match': ('Listen and match.', 'Chạm loa nghe từ, rồi chạm vào tranh đúng.', 'i-match'),
+    'pairs': ('Find the pairs.', 'Lật 2 thẻ giống nhau. Nghe và nói tên.', 'i-pairs'),
+    'quiz': ('Listen and touch.', 'Nghe và chạm vào tranh đúng.', 'i-listen'),
+}
+ICON = {'speak': '🎤', 'flash': '🃏', 'match': '🔗', 'pairs': '🎴', 'quiz': '👆'}
+
+
+def clean(t):
+    t = re.sub(r'<[^>]+>', '', t or '')
+    return html.unescape(t).strip()
+
+
+def slug(t):
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:40] or 'x'
+
+
+def get(url, path):
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r, open(path, 'wb') as f:
+            f.write(r.read())
+    return path
+
+
+def load_day(spec, d):
+    """Trả về list item {word, sub, img} của 1 Day từ content model Wordwall."""
+    js = get(f"{CDN}content-models/{spec['author']}/{d['guid']}.json", f"{CACHE}/{d['guid']}.json")
+    data = json.load(open(js))
+    items = []
+    for p in data['content'].get('pairs', []):
+        a, b = p['primary'], p['secondary']
+        img = b.get('image') or a.get('image')
+        word = clean(a.get('text')) or clean(b.get('text'))
+        sub = clean(b.get('text')) if clean(a.get('text')) else ''
+        if not img or not word:
+            continue
+        items.append({'word': word, 'sub': sub, 'src': img})
+    return items
+
+
+def save_img(spec, it):
+    """Tải hình gốc, thu nhỏ còn tối đa 640px, lưu JPEG trong kids/<level>/img/."""
+    from PIL import Image
+    name = it['src'].split('/')[-1][:16] + '.jpg'
+    out = os.path.join(KIDS, spec['slug'], 'img', name)
+    if not os.path.exists(out):
+        raw = get(CDN + 'content-images/' + it['src'], f"{CACHE}/img/{it['src'].split('/')[-1]}")
+        im = Image.open(raw)
+        if im.mode in ('RGBA', 'LA', 'P'):
+            im = im.convert('RGBA'); bg = Image.new('RGB', im.size, 'white'); bg.paste(im, mask=im.split()[-1]); im = bg
+        im = im.convert('RGB'); im.thumbnail((640, 640))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        im.save(out, 'JPEG', quality=82, optimize=True)
+    it['img'] = name
+    return name
+
+
+def lessons(items, rnd):
+    au = lambda it: 'w-' + slug(it['word'])
+    cards = [{'img': it['img'], 'word': it['word'], 'audio': au(it),
+              **({'sentText': it['sub']} if it['sub'] else {})} for it in items]
+    L = [('Flashcards', {'type': 'flash', 'cards': cards}),
+         ('Matching', {'type': 'match', 'per': 4,
+                       'pairs': [{'audio': au(it), 'text': it['word'], 'img': it['img']} for it in items]})]
+    pick = rnd.sample(items, min(6, len(items)))
+    L.append(('Find the pairs', {'type': 'pairs', 'cards': [{'img': it['img'], 'audio': au(it)} for it in pick]}))
+    qs = []
+    for it in rnd.sample(items, len(items)):
+        opts = [it] + rnd.sample([x for x in items if x is not it], min(2, len(items) - 1))
+        rnd.shuffle(opts)
+        qs.append({'audio': au(it), 'options': [{'img': o['img']} for o in opts], 'answer': opts.index(it)})
+    L.append(('Listen and touch', {'type': 'quiz', 'questions': qs}))
+    L.append(('Luyện phát âm', {'type': 'speak', 'lines': [{'audio': au(it), 'img': it['img'], 'text': it['word']} for it in items]}))
+    return L
+
+
+def pres_lines(spec, d, allitems):
+    """Câu thuyết trình của Unit; gắn hình của từ vựng xuất hiện trong câu (ưu tiên cụm dài nhất)."""
+    out = []
+    for t in spec.get('pres', {}).get(str(d['unit']), []):
+        low = t.lower(); best = None
+        for it in allitems:
+            for k in (it['sub'], it['word']):
+                if k and len(k) > 1 and re.search(r'\b' + re.escape(k.lower()) + r'\b', low) and (not best or len(k) > best[0]):
+                    best = (len(k), it['img'])
+        out.append({'audio': 'p-' + slug(t), 'img': best[1] if best else None, 'text': t})
+    return out
+
+
+def karaoke(spec, L):
+    """Điền mốc thời gian từng chữ (từ JSON của tts.py) cho bài speak."""
+    for _, cfg in L:
+        if cfg['type'] != 'speak': continue
+        for ln in cfg['lines']:
+            j = os.path.join(KIDS, spec['slug'], 'audio', ln['audio'] + '.json')
+            bounds = json.load(open(j))['words'] if os.path.exists(j) else []
+            words, wi = [], 0
+            for t in ln.pop('text').split():
+                core = re.sub(r"[^\w']", '', t).lower()
+                while wi < len(bounds) and re.sub(r"[^\w']", '', bounds[wi][0]).lower() != core: wi += 1
+                b = bounds[wi] if wi < len(bounds) else [t, 0, 0]; wi += 1
+                words.append([t, b[1], b[2]])
+            ln['words'] = words
+            if not ln.get('img'): ln.pop('img', None)
+
+
+def write_day(spec, d, items, L):
+    lv = spec['slug']; dd = 'day' + d['day']
+    base_dir = os.path.join(KIDS, lv, dd)
+    crumb = [[spec['book'], '../../'], ['Day ' + d['day'].replace('-', ' – '), '../']]
+    for n, (t, cfg) in enumerate(L):
+        en, vi, ia = INS[cfg['type']]; vi = cfg.pop('ins_vi', vi)
+        c = {'title': f'Bài {n + 1} – {t}', 'root': '../../../../superkids/', 'aud': '../../audio/', 'img': '../../img/',
+             'ins': {'en': en, 'vi': vi, 'audio': ia}, 'crumb': crumb, 'emoji': d.get('emoji', '⭐'),
+             'next': f'../bai-{n + 2}/' if n + 1 < len(L) else '../'}
+        c.update(cfg)
+        p = os.path.join(base_dir, f'bai-{n + 1}'); os.makedirs(p, exist_ok=True)
+        open(os.path.join(p, 'index.html'), 'w').write(PAGE.format(
+            title=html.escape(c['title']), book=spec['book'], sk='../../../../superkids/', rt='../../../../',
+            cfg=json.dumps(c, ensure_ascii=False)))
+    cards = ''.join(f'<a class="ls" href="bai-{n + 1}/"><span class="ic">{ICON[c["type"]]}</span><b>Bài {n + 1}</b><span>{t}</span></a>'
+                    for n, (t, c) in enumerate(L))
+    res = f'<div class="res"><a href="{spec["slug"]}-day{d["day"]}.pdf" download>📄 Tải PDF bài tập in</a></div>'
+    title = f'Day {d["day"].replace("-", " – ")} · {d["title"]}'
+    open(os.path.join(base_dir, 'index.html'), 'w').write(HUB.format(
+        title=html.escape(title), book=spec['book'], sk='../../../superkids/', rt='../../../',
+        crumb=f'<a href="../">{spec["book"]}</a>',
+        body=f'<p class="lead">{html.escape(", ".join(it["word"] for it in items[:12]))}</p>{res}<div class="lessons">{cards}</div>'))
+
+
+def write_level(spec):
+    days = ''.join(f'<a class="dy" href="day{d["day"]}/"><h3>Day {d["day"].replace("-", " – ")}</h3><p><b>{html.escape(d["title"])}</b>'
+                   f'<br>{html.escape(spec["units"][str(d["unit"])][0])}</p></a>' for d in spec['days'])
+    open(os.path.join(KIDS, spec['slug'], 'index.html'), 'w').write(HUB.format(
+        title=spec['book'], book=spec['book'], sk='../../superkids/', rt='../../', crumb='<a href="../">Peekaboo Kids</a>',
+        body=f'<h2 class="sec">Bài tập theo buổi</h2><div class="days">{days}</div>'))
+
+
+# ---------------------------------------------------------------- PDF (khung Peekaboo A4)
+def css(spec):
+    fonts = 'file://' + os.environ.get('PK_FONTS', '/tmp/fonts')
+    fred = 'file://' + os.path.join(ROOT, 'superkids/assets/Fredoka-Bold.ttf')
+    return f"""
+@font-face {{ font-family: Fredoka; src: url({fred}); font-weight: 400 900; }}
+@font-face {{ font-family: Andika; src: url({fonts}/Andika-Regular.ttf); font-weight: 400; }}
+@font-face {{ font-family: Andika; src: url({fonts}/Andika-Bold.ttf); font-weight: 700; }}
+@page {{ size: A4; margin: 0; }}
+* {{ box-sizing: border-box; }}
+html,body {{ margin:0; padding:0; font-family: Andika, sans-serif; color:#333; }}
+.pg {{ width:210mm; height:297mm; position:relative; overflow:hidden; page-break-after:always; background:#fff; }}
+.hd {{ position:absolute; left:8mm; right:8mm; top:6mm; height:25mm; border-radius:6mm; display:flex; align-items:center; padding:0 4mm; gap:4mm; }}
+.hd .logo {{ height:20mm; }}
+.hd .mid {{ flex:1; }}
+.hd .bk {{ font-family:Fredoka; font-weight:700; font-size:19pt; line-height:1; letter-spacing:.5px; }}
+.hd .chip {{ display:inline-block; margin-left:2mm; vertical-align:3px; color:#fff; font-family:Fredoka; font-size:10pt; padding:.6mm 3mm; border-radius:3mm; }}
+.hd .nm {{ display:flex; gap:5mm; margin-top:2.6mm; font-size:11.5pt; color:#555; }}
+.hd .nm span {{ flex:1; border-bottom:1.4px dashed #aaa; padding-bottom:.6mm; }}
+.hd .nm span.c {{ flex:.55; }}
+.day {{ text-align:center; color:#fff; font-family:Fredoka; border-radius:5mm; padding:1.6mm 4mm; min-width:30mm; box-shadow:0 1mm 0 rgba(0,0,0,.15); }}
+.day small {{ display:block; font-size:9pt; letter-spacing:1px; }}
+.day b {{ font-size:19pt; line-height:1.05; }}
+.ft {{ position:absolute; left:8mm; right:8mm; bottom:5mm; height:9mm; display:flex; align-items:center; justify-content:space-between; font-family:Fredoka; font-size:9.5pt; color:#666; }}
+.ft .bar {{ position:absolute; left:0; right:0; top:-1.5mm; height:1.3mm; border-radius:1mm; background:linear-gradient(90deg,{','.join(RB)}); }}
+.ft .pn {{ width:9mm; height:9mm; border-radius:50%; color:#fff; font-size:11pt; display:flex; align-items:center; justify-content:center; }}
+.bd {{ position:absolute; left:10mm; right:10mm; top:34mm; bottom:17mm; display:flex; flex-direction:column; }}
+.tt {{ text-align:center; font-family:Fredoka; font-size:25pt; line-height:1.1; }}
+.ins {{ align-self:center; margin:2mm 0 4mm; background:#e8f4ff; color:#2a5d9f; border-radius:4mm; padding:1.5mm 6mm; font-family:Fredoka; font-size:12.5pt; }}
+.ins:before {{ content:'★ '; color:#f9b208; }}
+.rows {{ flex:1; display:flex; flex-direction:column; justify-content:space-around; }}
+.mrow {{ display:flex; align-items:center; justify-content:space-between; }}
+.mw {{ width:72mm; font-family:Andika; font-weight:700; color:#1e4f9c; display:flex; align-items:center; justify-content:space-between; }}
+.mi {{ width:72mm; display:flex; align-items:center; justify-content:space-between; }}
+.mi img {{ height:100%; max-width:58mm; object-fit:contain; border-radius:2mm; }}
+.bul {{ width:4.5mm; height:4.5mm; border-radius:50%; background:#333; flex:none; }}
+.trow {{ display:flex; align-items:center; gap:5mm; border:2px solid #ffd76a; border-radius:5mm; padding:2mm 4mm; }}
+.trow img {{ width:34mm; height:100%; object-fit:contain; }}
+.cgrid {{ flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:5mm; }}
+.cc {{ min-height:0; overflow:hidden; border:2px solid #ffd76a; border-radius:5mm; display:flex; flex-direction:column; align-items:center; justify-content:space-around; padding:3mm; }}
+.cc img {{ height:62%; max-width:90%; object-fit:contain; }}
+.opts {{ display:flex; flex-wrap:wrap; gap:3mm; justify-content:center; font-family:Andika; font-weight:700; color:#1e4f9c; }}
+.opts.col {{ flex-direction:column; align-items:center; gap:1.5mm; }}
+.opts span {{ border:1.5px solid #ccc; border-radius:3mm; padding:1mm 3mm; }}
+"""
+
+
+def ctitle(t, off=0):
+    out, i = '', off
+    for ch in t:
+        if ch == ' ': out += '&nbsp;'
+        else: out += f'<span style="color:{RB[i % 6]}">{html.escape(ch)}</span>'; i += 1
+    return out
+
+
+def tline(text, w, h, size):
+    y = h * 0.78; top = y - size * 0.72; mid = y - size * 0.36
+    e = html.escape(text)
+    return (f'<svg viewBox="0 0 {w} {h}" style="width:{w}mm;height:{h}mm;display:block">'
+            f'<line x1="0" y1="{top:.2f}" x2="{w}" y2="{top:.2f}" stroke="#9cc3ea" stroke-width=".4"/>'
+            f'<line x1="0" y1="{mid:.2f}" x2="{w}" y2="{mid:.2f}" stroke="#f4a7a7" stroke-width=".35" stroke-dasharray="1.6 1.2"/>'
+            f'<line x1="0" y1="{y:.2f}" x2="{w}" y2="{y:.2f}" stroke="#9cc3ea" stroke-width=".4"/>'
+            + ''.join(f'<text x="{2 + k * size * (0.62 * len(text) + 0.8):.1f}" y="{y:.2f}" font-family="Andika" font-size="{size}" fill="none" '
+                      f'stroke="#8a8a8a" stroke-width=".38" stroke-dasharray="1.5 1.1" stroke-linecap="round">{e}</text>'
+                      for k in range(reps(text, w, size))) + '</svg>')
+
+
+def reps(text, w, size):
+    """Chữ ngắn (chữ cái, số) lặp lại cho kín dòng; từ dài viết 1 lần."""
+    if len(text) > 2: return 1
+    return max(1, min(6, int((w - 4) / (size * (0.62 * len(text) + 0.8)))))
+
+
+def fsize(words, w_mm, mx):
+    """Cỡ chữ (pt) để từ dài nhất vừa w_mm (Andika đậm: ~0.2 mm/pt mỗi ký tự)."""
+    n = max(len(x) for x in words)
+    return min(mx, w_mm / (0.2 * n + 0.3))
+
+
+def chunks(a, n):
+    """Chia đều a thành ít trang nhất, mỗi trang tối đa n mục (VD 26 → 6,5,5,5,5)."""
+    k = -(-len(a) // n); q, r = divmod(len(a), k); out, i = [], 0
+    for j in range(k):
+        m = q + (1 if j < r else 0); out.append(a[i:i + m]); i += m
+    return out
+
+
+def pdf_pages(spec, d, items, imgdir, rnd):
+    P = []
+    cap = lambda n: rnd.sample(items, min(n, len(items)))  # tối đa ~6 trang mỗi Day
+    # 1. Look and match: chữ ↔ hình (tối đa 6 dòng/trang)
+    for grp in chunks(cap(12), 6):
+        right = rnd.sample(grp, len(grp))
+        rh = min(38, 200 / len(grp))
+        fs = fsize([g['word'] for g in grp], 58, 26)
+        rows = ''.join(f'<div class="mrow" style="height:{rh}mm"><div class="mw" style="font-size:{fs:.1f}pt">{html.escape(a["word"])}<i class="bul"></i></div>'
+                       f'<div class="mi" style="height:{rh - 3}mm"><i class="bul"></i><img src="{imgdir}/{b["img"]}"></div></div>'
+                       for a, b in zip(grp, right))
+        P.append(f'<div class="tt">{ctitle("Look and match")}</div><div class="ins">Match the words to the pictures.</div><div class="rows">{rows}</div>')
+    # 2. Trace: hình + chữ nét đứt (tối đa 5 dòng/trang)
+    for grp in chunks(sorted(cap(10), key=items.index), 5):
+        rh = min(42, 205 / len(grp)) - 4
+        tw = 140
+        fs = min(rh * 0.6, tw / (0.5 * max(len(g['word']) for g in grp) + 0.5))
+        rows = ''.join(f'<div class="trow" style="height:{rh}mm"><img src="{imgdir}/{g["img"]}">{tline(g["word"], tw, rh - 4, fs)}</div>' for g in grp)
+        P.append(f'<div class="tt">{ctitle("Trace the words", 3)}</div><div class="ins">Look, say and trace.</div><div class="rows">{rows}</div>')
+    # 3. Look and circle: hình + 3 từ, khoanh từ đúng (6 ô/trang)
+    if len(items) >= 3:
+        for grp in chunks(cap(12), 6):
+            cells = ''
+            for it in grp:
+                o = [it] + rnd.sample([x for x in items if x is not it], 2); rnd.shuffle(o)
+                long = max(len(x['word']) for x in o) > 6
+                fs = fsize([x['word'] for x in o], 70 if long else 25, 18)
+                cells += (f'<div class="cc"><img src="{imgdir}/{it["img"]}"{' style="height:50%"' if long else ''}><div class="opts{" col" if long else ""}" style="font-size:{fs:.1f}pt">'
+                          + ''.join(f'<span>{html.escape(x["word"])}</span>' for x in o) + '</div></div>')
+            rows = -(-len(grp) // 2)
+            P.append(f'<div class="tt">{ctitle("Look and circle", 1)}</div><div class="ins">Look and circle the correct word.</div>'
+                     f'<div class="cgrid" style="grid-template-rows:repeat({rows},1fr)">{cells}</div>')
+    return P
+
+
+def shell(spec, d, body, num):
+    name, uc, ubg = spec['units'][str(d['unit'])]
+    bk = spec['book'].split(' ')
+    title = ctitle(bk[0]) + ('&nbsp;<span style="color:#1e4f9c">' + ' '.join(bk[1:]) + '</span>' if len(bk) > 1 else '')
+    logo = 'file://' + os.path.join(ROOT, 'superkids/assets/logo.png')
+    hd = (f'<div class="hd" style="background:{ubg};border:2px solid {uc}33"><img class="logo" src="{logo}">'
+          f'<div class="mid"><div class="bk">{title}<span class="chip" style="background:{uc}">{html.escape(name)}</span></div>'
+          f'<div class="nm"><span>Name:</span><span class="c">Class:</span></div></div>'
+          f'<div class="day" style="background:{uc}"><small>DAY</small><b>{d["day"]}</b></div></div>')
+    ft = (f'<div class="ft"><div class="bar"></div><span>PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</span>'
+          f'<span>{html.escape(spec["book"].title())} · 2027</span><span class="pn" style="background:{uc}">{num}</span></div>')
+    return f'<section class="pg">{hd}<div class="bd">{body}</div>{ft}</section>'
+
+
+RENDER = r"""
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage();
+  const jobs = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));
+  for (const [h, out] of jobs) {
+    await p.goto('file://' + h); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(200);
+    await p.pdf({ path: out, format: 'A4', printBackground: true, margin: {top:0,bottom:0,left:0,right:0} });
+  }
+  await b.close();
+})();
+"""
+
+
+def build_pdfs(spec, plan):
+    tmp = '/tmp/wwkids_pdf'; os.makedirs(tmp, exist_ok=True)
+    imgdir = 'file://' + os.path.join(KIDS, spec['slug'], 'img')
+    jobs = []
+    for d, items in plan:
+        rnd = random.Random(spec['slug'] + d['day'])
+        pages = pdf_pages(spec, d, items, imgdir, rnd)
+        doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css(spec)}</style></head><body>' + \
+              ''.join(shell(spec, d, b, i + 1) for i, b in enumerate(pages)) + '</body></html>'
+        h = os.path.join(tmp, f'{spec["slug"]}-day{d["day"]}.html'); open(h, 'w').write(doc)
+        jobs.append([h, os.path.join(KIDS, spec['slug'], 'day' + d['day'], f'{spec["slug"]}-day{d["day"]}.pdf')])
+    jf = os.path.join(tmp, 'jobs.json'); json.dump(jobs, open(jf, 'w'))
+    rj = os.path.join(tmp, 'render.js'); open(rj, 'w').write(RENDER)
+    subprocess.run(['node', rj, jf], check=True)
+    for _, out in (jobs if shutil.which('gs') else []):  # nén nhẹ, giữ chất lượng hình
+        t = out + '.gs.pdf'
+        r = subprocess.run(['gs', '-q', '-o', t, '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.5', '-dPDFSETTINGS=/printer',
+                            '-dColorImageResolution=200', out])
+        if r.returncode == 0 and os.path.getsize(t) < os.path.getsize(out): os.replace(t, out)
+        elif os.path.exists(t): os.remove(t)
+
+
+def main():
+    spec = json.load(open(sys.argv[1]))
+    lv = os.path.join(KIDS, spec['slug']); os.makedirs(os.path.join(lv, 'audio'), exist_ok=True)
+    plan, aud, pres = [], {}, {}
+    for d in spec['days']:
+        items = load_day(spec, d)
+        for it in items:
+            save_img(spec, it)
+            aud['w-' + slug(it['word'])] = it['word']
+        plan.append((d, items))
+    allitems = [it for _, its in plan for it in its]
+    for d, _ in plan:
+        if d.get('pres'):
+            pres[d['day']] = pres_lines(spec, d, allitems)
+            for ln in pres[d['day']]: aud[ln['audio']] = ln['text']
+    if '--audio' in sys.argv:
+        todo = [{'id': k, 'text': v[0].upper() + v[1:] + ('' if v[-1] in '.?!' else '.'), 'rate': '-20%' if k.startswith('w-') else '-25%'}
+                for k, v in aud.items() if not os.path.exists(os.path.join(lv, 'audio', k + '.mp3'))]
+        if todo:
+            p = '/tmp/wwkids_items.json'; json.dump(todo, open(p, 'w'))
+            subprocess.run([sys.executable, os.path.join(ROOT, 'superkids/_src/tts.py'), os.path.join(lv, 'audio'), p], check=True)
+    for d, items in plan:
+        L = lessons(items, random.Random(spec['slug'] + d['day']))
+        if d['day'] in pres:
+            L.append(('Presentation', {'type': 'speak', 'lines': [dict(x) for x in pres[d['day']]],
+                                       'ins_vi': 'Luyện bài thuyết trình: nghe từng câu, nói theo, bấm 🎤 thu giọng.'}))
+        karaoke(spec, L)
+        write_day(spec, d, items, L)
+    write_level(spec)
+    if '--pdf' in sys.argv:
+        build_pdfs(spec, plan)
+    print('ok', spec['slug'], len(plan), 'days,', len(aud), 'words')
+
+
+if __name__ == '__main__':
+    main()

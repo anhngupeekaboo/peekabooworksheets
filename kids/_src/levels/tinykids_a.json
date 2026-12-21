@@ -1,0 +1,170 @@
+{
+ "slug": "tinykids-a",
+ "book": "TINYKIDS A",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "NUMBERS",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "COLORS",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "ALPHABET",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "Numbers 1 – 10",
+   "guid": "10852feafe8947f3ab06e06b578f0b70",
+   "emoji": "🔢"
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "Numbers 11 – 20",
+   "guid": "1a604a327435466b8abddd0cbf1b0b01",
+   "emoji": "🔢"
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "Number one – one fish",
+   "guid": "dda1fe1ffaef4bcc8007380f6cfb3e83",
+   "emoji": "🐟"
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "Number eleven – eleven sheep",
+   "guid": "baf96da5513f4712b90a747e976280c7",
+   "emoji": "🐑",
+   "pres": true
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "Colors 1",
+   "guid": "6563da12f67f40f2aeec6d569ee7d8c3",
+   "emoji": "🎨"
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "Colors 2",
+   "guid": "24eb6f066e044029b0cfc313ce5c10b2",
+   "emoji": "🌈"
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "A red car",
+   "guid": "5fd0c7ae593f42978bf316252cde1468",
+   "emoji": "🚗"
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "I see a red car",
+   "guid": "baffa8eb94be4e96b284e7c7c5410a51",
+   "emoji": "🚗",
+   "pres": true
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "Alphabet A – H",
+   "guid": "59b819c4ea95467da99eb59c3ce98240",
+   "emoji": "🔤"
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "Alphabet I – P",
+   "guid": "a86f5c76230b4768bea962e0919f8b51",
+   "emoji": "🔤"
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "Alphabet Q – Z",
+   "guid": "ad6d402b44d1455485f86dd694984409",
+   "emoji": "🔤"
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "Alphabet A – Z",
+   "guid": "8e9c29b1e13441f98dae40e05863c879",
+   "emoji": "🔤",
+   "pres": true
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hello everyone!",
+   "My name is Kelly. I am four years old.",
+   "Today, I will talk about numbers.",
+   "Number one – one fish.",
+   "Number two – two fish.",
+   "Number three – three fish.",
+   "Number four – four fish.",
+   "Number five – five fish.",
+   "Number six – six fish.",
+   "Number seven – seven fish.",
+   "Number eight – eight fish.",
+   "Number nine – nine fish.",
+   "Number ten – ten fish.",
+   "Number eleven – eleven sheep.",
+   "Number twelve – twelve sheep.",
+   "Number thirteen – thirteen sheep.",
+   "Number fourteen – fourteen sheep.",
+   "Number fifteen – fifteen sheep.",
+   "Number sixteen – sixteen sheep.",
+   "Number seventeen – seventeen sheep.",
+   "Number eighteen – eighteen sheep.",
+   "Number nineteen – nineteen sheep.",
+   "Number twenty – twenty sheep.",
+   "Thank you for listening!"
+  ],
+  "2": [
+   "Hello everyone!",
+   "My name is Kelly. I am four years old.",
+   "Today, I will talk about colors.",
+   "I see a red car.",
+   "I see a blue car.",
+   "I see a pink car.",
+   "I see a black car.",
+   "I see a yellow car.",
+   "I see a green car.",
+   "I see a purple car.",
+   "I see a brown car.",
+   "I see a white car.",
+   "I see a grey car.",
+   "I see an orange car.",
+   "I see a rainbow car.",
+   "I see many colorful cars! I love colors!",
+   "Thank you for listening!"
+  ],
+  "3": [
+   "Hello everyone!",
+   "My name is Kelly. I am four years old.",
+   "Today, I will talk about the alphabet.",
+   "A, B, C, D, E, F, G.",
+   "H, I, J, K, L, M, N, O, P.",
+   "Q, R, S, T, U, V.",
+   "W, X, Y, and Z.",
+   "Now I know my ABCs. Next time, won't you sing with me?",
+   "I love the alphabet! My name is Kelly. K-E-L-L-Y.",
+   "Thank you for listening!"
+  ]
+ }
+}
