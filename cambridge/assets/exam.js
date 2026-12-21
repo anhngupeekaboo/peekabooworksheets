@@ -347,12 +347,14 @@ EX.printHTML=async(V,part,kind,level)=>{
    for(const q of items){
     const n=q.example?'0':q.no;
     if(part.type==='gap')o+='<li><b>'+n+'</b> '+(q.before||'')+' '+(q.example?'<u><i>'+esc([].concat(q.answer)[0])+'</i></u>':LINE)+' '+(q.after||'')+'</li>';
-    else if(part.type==='choice'){o+='<li><b>'+n+'</b> '+(q.text||'');
-     if(q.img)o+='<br><img class="pqimg" src="'+await V.url(q.img)+'">';
-     const op=q.options||part.options;
-     if(op&&op.every(x=>/^[A-H]$/.test(x)))o+=' → '+(q.example?'':LINE);
-     else if(op&&!q.img)o+='<br>'+op.map((t,i)=>'☐ '+'ABCDEFGH'[i]+' '+esc(t)).join(' &nbsp; ');
-     else if(q.img)o+='<br>☐ A &nbsp; ☐ B &nbsp; ☐ C';
+    else if(part.type==='choice'){
+     const op=q.options||part.options;const L=i=>'<b class="pL">'+'ABCDEFGH'[i]+'</b>';
+     const stack=op&&!q.img&&!op.every(x=>/^[A-H]$/.test(x))?'<div class="popt'+(op.every(t=>String(t).length<=22)?' inl':'')+'">'+op.map((t,i)=>'<div>'+L(i)+' '+esc(t)+'</div>').join('')+'</div>':'';
+     if(/^\s*<div/i.test(q.text||'')&&stack){o+='<li class="pnot"><b class="pqn">'+n+'</b><div class="pnbox">'+q.text+'</div>'+stack+'</li>';continue}
+     o+='<li><b class="pqn">'+n+'</b> '+(q.text||'');
+     if(q.img)o+='<br><img class="pqimg" src="'+await V.url(q.img)+'"><div class="popt inl abc"><div>A ☐</div><div>B ☐</div><div>C ☐</div></div>';
+     else if(op&&op.every(x=>/^[A-H]$/.test(x)))o+=' → '+(q.example?'':LINE);
+     else o+=stack;
      if(q.example)o+=' <i>(example: '+esc(q.answer)+')</i>';o+='</li>'}
     else if(part.type==='colour'&&(q.text||q.example))o+='<li><b>'+n+'</b> '+(q.text||'')+(q.example?' <i>(example: '+esc(q.keyText)+')</i>':'')+'</li>';
    }
@@ -393,7 +395,7 @@ EX.print=async(V,part,kind,level)=>{
   const pics=!!sec.querySelector('.ppages');if(pics&&hh<=maxH)return;
   let z=Math.max(.55,Math.min(pics?1:1.25,maxH/hh*0.99));sec.style.zoom=z;
   for(let k=0;k<3;k++){const h2=H(sec);if(h2<=maxH*0.985)break;z*=maxH/h2*0.97;sec.style.zoom=z}
-  const gaps=pics?[]:[...sec.querySelectorAll('ol.pq>li,.pdlg>p,.popts tr,.pdopts>div,.pl.wide,.ptext>p,.pstory>p,.pnote+*')];
+  const gaps=pics?[]:[...sec.querySelectorAll('ol.pq>li,.pnot,.pdlg>p,.popts tr,.pdopts>div,.pl.wide,.ptext>p,.pstory>p,.pnote+*')];
   const free=(maxH*0.99-H(sec))/z;
   if(gaps.length&&free>20){const add=Math.min(48,free/gaps.length);gaps.forEach(g=>{const m=parseFloat(getComputedStyle(g).marginBottom)||0;g.style.marginBottom=(m+add)+'px'})}
   for(let k=0;k<3;k++){const h3=H(sec);if(h3<=maxH*0.985)break;z*=maxH/h3*0.97;sec.style.zoom=z}});
