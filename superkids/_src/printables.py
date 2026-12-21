@@ -62,19 +62,22 @@ def flashcards_pdf(cards, out, title=''):
 def poster_png(title, items, out, bg='#ffcfd2', seed=3, big=False):
     """items: [(label, image_path)] đặt quanh hình elip; tên chủ đề trong khối màu ở giữa, mũi tên xoắn từ giữa ra từng hình.
     big=True: ít nhánh (≤6), hình to gấp ~1,7 lần, khối giữa nhỏ hơn, trang 1600×1080."""
-    W, H = 1600, (1080 if big else 900); cx, cy = W / 2, (530 if big else H / 2); n = len(items); rnd = random.Random(seed)
-    rx, ry = (600, 350) if big else (650, 318); S = 360 if big else 215
+    n = len(items); rnd = random.Random(seed); wide = big and n > 6   # 7-8 nhánh: trang rộng hơn để chữ không đè hình
+    W, H = (1900, 1320) if wide else (1600, (1080 if big else 900)); cx, cy = W / 2, (650 if wide else 530 if big else H / 2)
+    rx, ry = (720, 460) if wide else (600, 350) if big else (650, 318); S = (300 if wide else 360) if big else 215
     a0 = -math.pi / 2 - (math.pi / n if big and n % 2 else 0)
     bw, bh = (460, 220) if big else (540, 300)
     els, arrows = '', ''
     for k, (lab, img) in enumerate(items):
         a = a0 + 2 * math.pi * k / n
         x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
-        els += (f'<div class="it" style="left:{x - S/2:.0f}px;top:{y - S/2 - 14:.0f}px;width:{S}px"><img src="{_jpg(img, 600)}" style="width:{S}px;height:{S - 30}px">'
+        bx = S + 120  # hộp rộng hơn hình để nhãn dài không xuống dòng
+        els += (f'<div class="it" style="left:{x - bx/2:.0f}px;top:{y - S/2 - 14:.0f}px;width:{bx}px"><img src="{_jpg(img, 600)}" style="width:{S}px;height:{S - 30}px">'
                 f'<b>{lab}</b></div>')
         # mũi tên: từ mép khối giữa tới gần hình, có 1 vòng xoắn nhỏ
         sx, sy = cx + (bw / 2 - 20) * math.cos(a), cy + (bh / 2 - 30) * math.sin(a)
         ex, ey = x - (S * .62) * math.cos(a), y - (S * .55) * math.sin(a)
+        if wide and math.sin(a) < -0.1: ex, ey = ex - 70 * math.cos(a), ey - 70 * math.sin(a)  # nhánh trên: dừng trước nhãn
         mx, my = (sx + ex) / 2, (sy + ey) / 2
         nx, ny = -(ey - sy), (ex - sx); L = math.hypot(nx, ny) or 1; nx, ny = nx / L, ny / L
         r = 16; sg = rnd.choice([-1, 1])
@@ -87,7 +90,7 @@ def poster_png(title, items, out, bg='#ffcfd2', seed=3, big=False):
     body{{margin:0;width:{W}px;height:{H}px;background:#fff;font-family:F;position:relative;overflow:hidden}}
     .bl{{position:absolute;left:{cx-bw/2}px;top:{cy-bh/2}px;width:{bw}px;height:{bh}px;background:{bg};border-radius:46% 54% 42% 58% / 58% 40% 60% 42%;display:flex;align-items:center;justify-content:center}}
     .bl span{{font-size:{fs:.0f}px;color:#111;text-align:center;line-height:1;padding:0 20px}}
-    .it{{position:absolute;text-align:center}}.it img{{object-fit:contain}}.it b{{display:block;font-size:{38 if big else 26}px;color:#30428f;margin-top:-4px}}
+    .it{{position:absolute;text-align:center}}.it img{{object-fit:contain}}.it b{{display:block;white-space:nowrap;font-size:{38 if big else 26}px;color:#30428f;margin-top:-4px}}
     svg{{position:absolute;inset:0}} path{{fill:none;stroke:#111;stroke-width:5;stroke-linecap:round}}</style></head><body>
     <svg width="{W}" height="{H}"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" style="stroke-width:2.2;fill:none"/></marker></defs>{arrows}</svg>
     <div class="bl"><span>{title}</span></div>{els}</body></html>"""
