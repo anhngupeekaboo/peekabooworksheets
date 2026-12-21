@@ -38,7 +38,7 @@
     '.pka-box h3{font:800 22px/1.2 "Baloo 2","Nunito",sans-serif;margin:0 0 6px;color:#0f6e59}' +
     '.pka-box p{margin:6px 0}.pka-box small{color:#6b6784}' +
     '.pka-box label{display:block;font-weight:800;margin:12px 0 4px;font-size:15px}' +
-    '.pka-box input{width:100%;font:inherit;padding:10px 12px;border:2px solid #cfe9e0;border-radius:12px;outline:none}' +
+    '.pka-box input,.pka-box select{width:100%;font:inherit;padding:10px 12px;border:2px solid #cfe9e0;border-radius:12px;outline:none}' +
     '.pka-box input:focus{border-color:#2fb391}' +
     '.pka-box textarea::placeholder,.pka-box input::placeholder{color:#b3aec4;font-size:14px;font-style:italic}' +
     '.pka-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}' +
@@ -314,22 +314,50 @@
     return Object.keys(kids).length < 2;
   }
   function endpoint() { return OK_URL.test(DEFAULT_ENDPOINT) ? DEFAULT_ENDPOINT : ''; }
+  /* Giáo viên + lớp (kèm lịch học) đọc từ file LỊCH DẠY qua Apps Script (?list=1); lỗi thì vẫn chọn GV và gõ lớp. */
+  var TEACHERS = ['Ms. Trang', 'Ms. Phương Anh', 'Ms. Trâm', 'Ms. Lan', 'Ms. Nguyệt', 'Ms. Phương', 'Ms. Giang'];
+  var classCache = null;
+  function loadClasses(u) {
+    if (classCache) return Promise.resolve(classCache);
+    return fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + 'list=1').then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || !j.classes) throw new Error('no list'); classCache = j; return j; });
+  }
+  function dayOfPage() { var m = location.pathname.match(/day[-_]?(\d+)/i) || pageTitle().match(/\bday\s*(\d+)/i); return m ? +m[1] : 0; }
+  function opts(list, cur) { return list.map(function (o) { var v = typeof o === 'string' ? o : o[0], t = typeof o === 'string' ? o : o[1]; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join(''); }
   function teacherDialog() {
-    var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '';
+    var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '', d0 = dayOfPage(), days = [];
+    for (var i = 1; i <= 30; i++) days.push(['' + i, 'Day ' + i]);
     var m = modal('<h3>📤 Giao bài cho học sinh</h3>' +
-      '<label for="pka-c">Tên lớp</label><input id="pka-c" placeholder="VD: Flyers C – Thứ 3/5" value="' + esc(cls) + '">' +
-      '<label for="pka-g">Tên giáo viên</label><input id="pka-g" placeholder="VD: Cô Giang" value="' + esc(gv) + '">' +
+      '<label for="pka-g">Giáo viên</label><select id="pka-g"><option value="">– Chọn giáo viên –</option>' + opts(TEACHERS, gv) + '</select>' +
+      '<label for="pka-c">Lớp</label><select id="pka-c"><option value="">Đang tải danh sách lớp…</option></select>' +
+      '<input id="pka-c2" placeholder="Gõ tên lớp, VD: Flyers C2 · T3 – T5" style="display:none">' +
+      '<label for="pka-d">Bài tập Day</label><select id="pka-d"><option value="">– Không ghi Day –</option>' + opts(days, d0 ? '' + d0 : '') + '</select>' +
       '<label for="pka-t">Tên bài giao</label><input id="pka-t" value="' + esc(pageTitle()) + '">' +
       '<div class="pka-row"><button type="button" class="pka-b pka-mk">🔗 Tạo link giao bài</button>' +
       '<button type="button" class="pka-b g pka-x">Đóng</button></div>' +
       '<div class="pka-err"></div><div class="pka-out"></div>');
+    var selG = m.q('#pka-g'), selC = m.q('#pka-c'), txtC = m.q('#pka-c2'), list = null;
+    var fill = function () {
+      if (!list) return;
+      var mine = list.classes.filter(function (c) { return !selG.value || c.gv === selG.value; });
+      selC.innerHTML = '<option value="">– Chọn lớp –</option>' + opts(mine.map(function (c) {
+        var v = c.lop + (c.days ? ' · ' + c.days : ''); return [v, v + (c.buoi ? ' (đã học ' + c.buoi + ' buổi)' : '')];
+      }), cls) + '<option value="*">Lớp khác (gõ tên)…</option>';
+    };
+    selG.onchange = fill;
+    selC.onchange = function () { txtC.style.display = selC.value === '*' ? '' : 'none'; if (selC.value === '*') txtC.focus(); };
+    loadClasses(endpoint()).then(function (j) { list = j; fill(); }).catch(function () {
+      selC.style.display = 'none'; txtC.style.display = ''; txtC.value = cls;
+    });
     m.q('.pka-x').onclick = m.close;
     m.q('.pka-mk').onclick = function () {
       var u = endpoint(), err = m.q('.pka-err');
       if (!assignable()) { err.textContent = 'Cô mở đúng bài hoặc đề cần giao rồi tạo link nhé (không giao cả trang danh sách).'; return; }
       if (!u) { err.textContent = 'Chưa kết nối được nơi nhận kết quả. Cô báo quản trị viên nhé.'; return; }
-      var c = m.q('#pka-c').value.trim(), g = m.q('#pka-g').value.trim(), t = m.q('#pka-t').value.trim() || pageTitle();
-      if (!c || !g) { err.textContent = 'Cô nhập tên lớp và tên giáo viên rồi tạo link nhé.'; return; }
+      var g = selG.value, c = (selC.style.display === 'none' || selC.value === '*') ? txtC.value.trim() : selC.value;
+      var d = m.q('#pka-d').value, t = m.q('#pka-t').value.trim() || pageTitle();
+      if (!g || !c) { err.textContent = 'Cô chọn giáo viên và lớp rồi tạo link nhé.'; return; }
+      if (d && !/^day\s*\d/i.test(t)) t = 'Day ' + d + ' · ' + t;
       err.textContent = '';
       LS.setItem('pka-class', c); LS.setItem('pka-gvname', g);
       var p = new URLSearchParams(location.search); p.set('giao', enc({ u: u, c: c, g: g, t: t }));
@@ -341,6 +369,7 @@
       var cp = out.querySelector('.pka-cp'); cp.onclick = function () { copy(link, cp); }; copy(link, cp);
     };
   }
+
 
   /* =================== TEACHER MODE (password) vs STUDENT MODE (public) =================== */
   /* Same teacher password as the Cambridge answer keys (sha-256 below). Students never see
