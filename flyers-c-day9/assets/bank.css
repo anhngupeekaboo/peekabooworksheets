@@ -35,3 +35,10 @@
 .l3q .fb{text-align:left;width:100%}
 @media (max-width:640px){.pgrid{grid-template-columns:repeat(2,1fr)}.l3q{grid-template-columns:repeat(2,1fr)}.wbank{top:46px}}
 @media print{.wbank{position:static}}
+.ujline{min-height:50px;display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:3px solid var(--y);background:var(--y4);border-radius:10px 10px 0 0;margin:8px 0}
+.ujpool{display:flex;flex-wrap:wrap;gap:6px}
+.ujph{color:var(--mute);font-size:15px;align-self:center}
+.chip.in{background:#e8f3ff}
+.uj.ok .ujline{border-color:var(--ok);background:var(--okbg)}
+.uj.bad .ujline{border-color:var(--bad);background:var(--badbg)}
+.r5s{font-size:17px;line-height:2.1;margin:8px 0}

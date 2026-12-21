@@ -40,3 +40,27 @@ PK.wordBank=(bankEl,words)=>{
  return api;
 };
 })();
+/* Unjumble: tap words in order to build the sentence. PK.unjumble(box, sentence, fb) -> flow item */
+(function(){
+const PK=window.PK,h=PK.h;
+const toks=s=>s.match(/[^\s]+/g);
+PK.unjumble=(box,sentence,fb,seed)=>{
+ const words=toks(sentence);let order=PK.shuffle(words.map((_,i)=>i),seed);
+ if(order.every((k,i)=>k===i))order=order.slice(1).concat(order[0]);
+ const line=h('div',{class:'ujline'}),pool=h('div',{class:'ujpool'});box.append(line,pool);
+ let picked=[];const btns=order.map(k=>{const b=h('button',{class:'chip',type:'button'},words[k]);b.k=k;pool.append(b);return b});
+ const draw=()=>{line.innerHTML='';picked.forEach(b=>line.append(h('button',{class:'chip in',type:'button',onclick:()=>{if(it.locked)return;picked=picked.filter(x=>x!==b);b.classList.remove('used');draw()}},b.textContent)));if(!picked.length)line.append(h('span',{class:'ujph'},'👆 Bấm các từ bên dưới theo đúng thứ tự'))};
+ btns.forEach(b=>b.addEventListener('click',()=>{if(it.locked||b.classList.contains('used'))return;picked.push(b);b.classList.add('used');draw()}));
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+ const it={ok:false,locked:false,
+  answered:()=>picked.length===words.length,
+  correct:()=>norm(picked.map(b=>b.textContent).join(' '))===norm(sentence),
+  focus:()=>box.scrollIntoView({behavior:'smooth',block:'center'}),
+  mark:ok=>{box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok)},
+  lock:b=>{it.locked=b;btns.forEach(x=>x.disabled=b)},
+  retry:()=>{picked.forEach(b=>b.classList.remove('used'));picked=[];draw();box.classList.remove('bad')},
+  reveal:()=>{if(fb){fb.hidden=false}},
+  reset:()=>{picked.forEach(b=>b.classList.remove('used'));picked=[];it.ok=false;it.locked=false;btns.forEach(x=>x.disabled=false);box.classList.remove('ok','bad');draw();if(fb)fb.hidden=true}};
+ draw();return it;
+};
+})();
