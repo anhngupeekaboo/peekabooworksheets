@@ -27,7 +27,8 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
   Cambridge, chỉ lưu dạng SHA-256 `TH`) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải nhập lại, hiện
   📤 Giao bài, các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
   Đây là ẩn giao diện, không phải bảo mật: nội dung vẫn nằm trên web công khai.
-- **Giáo viên:** bấm **📤 Giao bài** (góc dưới bên trái) → nhập lớp + tên bài →
+- **Giáo viên:** bấm **📤 Giao bài** (góc dưới bên trái) → chọn Giáo viên, Lớp (danh sách lớp + lịch học đọc
+  từ file LỊCH DẠY 2026, tab tháng hiện tại, qua `?list=1` của Apps Script), Day (tự điền theo bài) →
   **Tạo link giao bài** → link được copy để gửi học sinh. Hộp thoại không hiện
   hướng dẫn cài đặt hay link bảng kết quả. Nơi nhận kết quả là `DEFAULT_ENDPOINT`
   trong `assign/assign.js` (Apps Script ở `assign/apps-script.gs`).

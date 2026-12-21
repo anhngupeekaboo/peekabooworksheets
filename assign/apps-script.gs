@@ -33,7 +33,44 @@ var C = { name: 0, nick: 1, cls: 2, gv: 3, level: 4, part: 5, date: 6, task: 7, 
 var FIRST_ROW = 4;
 var SUM_COL = HEAD.length + 2; // weekly per-student table starts two columns after the data
 
+/* Danh sách giáo viên + lớp cho khung "Giao bài" (đọc tab tháng hiện tại của file LỊCH DẠY 2026). */
+var SCHED_ID = '1AyWpcYKxkWo9dnqEHAqVMhN5cRRsY37YyO1zhxWyESA';
+var TEACHERS = [['Ms. Trang', /TRANG/], ['Ms. Phương Anh', /P\.\s*ANH|PHƯƠNG ANH/], ['Ms. Trâm', /TRÂM/], ['Ms. Lan', /\bLAN\b/],
+  ['Ms. Nguyệt', /NGUYỆT/], ['Ms. Phương', /LÊ PHƯƠNG|\bPHƯƠNG\b(?!\s*ANH)/], ['Ms. Giang', /GIANG/]];
+var WD = { 'thứ hai': 'T2', 'thứ ba': 'T3', 'thứ tư': 'T4', 'thứ năm': 'T5', 'thứ sáu': 'T6', 'thứ bảy': 'T7', 'chủ nhật': 'CN' };
+var WD_ORDER = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+var LEVEL_RE = /((?:GRF\s*-?\s*)?(?:PRE\s*STARTERS|STARTERS|MOVERS|FLYERS|KET|PET|FCE|CAE|TINYKIDS|TYNIKIDS|SMARTKIDS|SUPERKIDS)\s*-?\s*[A-D]\s*\d+)/i;
+function teacherOf_(t) { t = String(t).toUpperCase(); for (var i = 0; i < TEACHERS.length; i++) if (TEACHERS[i][1].test(t)) return TEACHERS[i][0]; return ''; }
+function parseSchedule_(values) {
+  var head = values[0] || [], map = {};
+  for (var r = 2; r < values.length; r++) for (var c = 2; c < values[r].length; c++) {
+    var cell = String(values[r][c] || ''); if (cell.indexOf('[') < 0) continue;
+    var wd = WD[String(head[c] || '').trim().toLowerCase()]; if (!wd) continue;
+    var lines = cell.split('\n'), m = lines[0].match(LEVEL_RE); if (!m) continue;
+    var name = m[1].toUpperCase().replace(/\s*-\s*/g, ' ').replace('TYNIKIDS', 'TINYKIDS').replace(/\s+/g, ' ').replace(/([A-D]) (\d)/, '$1$2');
+    var nums = lines[0].match(/\[(\d+)\]/g) || [], n = nums.length ? +nums[nums.length - 1].replace(/\D/g, '') : 0;
+    var gv = teacherOf_(lines.slice(1).join(' ').split(' - ')[0]);
+    var k = name;
+    if (!map[k]) map[k] = { lop: name, gv: gv, days: {}, buoi: 0 };
+    if (!map[k].gv) map[k].gv = gv;
+    map[k].days[wd] = 1; if (n > map[k].buoi) map[k].buoi = n;
+  }
+  return Object.keys(map).map(function (k) {
+    var o = map[k]; o.days = WD_ORDER.filter(function (d) { return o.days[d]; }).join(' – '); return o;
+  }).sort(function (a, b) { return a.lop.localeCompare(b.lop); });
+}
+function classList_() {
+  var sh = SpreadsheetApp.openById(SCHED_ID).getSheetByName('THANG ' + Utilities.formatDate(new Date(), TZ, 'M'));
+  return { teachers: TEACHERS.map(function (t) { return t[0]; }), classes: sh ? parseSchedule_(sh.getDataRange().getDisplayValues()) : [] };
+}
+
 function doGet(e) {
+  if (e && e.parameter && e.parameter.list) {
+    var cache = CacheService.getScriptCache(), hit = cache.get('classes');
+    var out = hit || JSON.stringify(classList_());
+    if (!hit) cache.put('classes', out, 600);
+    return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+  }
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   weekSheet_(ss, new Date());
   return json_({ ok: true, sheet: ss.getUrl(), name: ss.getName() });
