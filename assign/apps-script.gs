@@ -42,7 +42,9 @@ function doPost(e) {
     var first = num_(d.first), last = num_(d.latest), total = num_(d.total);
     var pct = (total && last !== '') ? last / total : '';
     var row = [name, nick, clean_(d.cls, 60), now, clean_(d.task, 200), clean_(d.part, 200), first, last, total, pct, clean_(d.url, 500), clean_(d.id, 80)];
-    upsert_(weekSheet_(ss, now), row);
+    var sh = weekSheet_(ss, now);
+    upsert_(sh, row);
+    summary_(sh);
     return json_({ ok: true });
   } finally {
     lock.releaseLock();
@@ -72,8 +74,6 @@ function weekSheet_(ss, d) {
   sh.setColumnWidth(1, 170); sh.setColumnWidth(5, 220); sh.setColumnWidth(6, 220); sh.setColumnWidth(11, 110);
   sh.hideColumns(12);
   sh.getRange('N2').setValue('📊 Thống kê học sinh trong tuần').setFontWeight('bold').setFontColor('#0f6e59');
-  sh.getRange('N3').setFormula('=IFERROR(QUERY(A' + FIRST_ROW + ':L,"select A, B, C, count(F), sum(H), sum(I), avg(J) where A is not null group by A, B, C order by A label A \'Họ tên\', B \'Nickname\', C \'Lớp\', count(F) \'Số bài đã làm\', sum(H) \'Tổng câu đúng\', sum(I) \'Tổng số câu\', avg(J) \'Điểm TB\' format avg(J) \'0%\'",0),"Chưa có học sinh nào nộp bài tuần này")');
-  sh.getRange('N3:T3').setFontWeight('bold').setBackground('#ffe3ec');
   sh.setColumnWidth(14, 170);
   ['Sheet1', 'Trang tính1'].forEach(function (k) { var s1 = ss.getSheetByName(k); if (s1 && s1.getLastRow() === 0) ss.deleteSheet(s1); });
   return sh;
@@ -97,4 +97,26 @@ function upsert_(sh, row) {
     }
   }
   sh.getRange(FIRST_ROW + used, 1, 1, w).setValues([row]);
+}
+
+/* per-student table for the week at N3 (computed here, so it works in every Sheets language) */
+var SUM_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Số bài đã làm', 'Tổng câu đúng', 'Tổng số câu', 'Điểm TB'];
+function summary_(sh) {
+  var last = sh.getLastRow(), rows = last >= FIRST_ROW ? sh.getRange(FIRST_ROW, 1, last - FIRST_ROW + 1, 10).getValues() : [];
+  var map = {}, order = [];
+  rows.forEach(function (r) {
+    if (r[0] === '') return;
+    var k = r[0] + '|' + r[1] + '|' + r[2];
+    if (!map[k]) { map[k] = [r[0], r[1], r[2], 0, 0, 0, 0, 0]; order.push(k); }
+    var m = map[k]; m[3]++;
+    if (r[7] !== '' && r[8] !== '') { m[4] += +r[7]; m[5] += +r[8]; }
+    if (r[9] !== '') { m[6] += +r[9]; m[7]++; }
+  });
+  order.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
+  var out = [SUM_HEAD].concat(order.map(function (k) { var m = map[k]; return [m[0], m[1], m[2], m[3], m[4], m[5], m[7] ? m[6] / m[7] : '']; }));
+  var old = Math.max(sh.getLastRow() - 2, out.length);
+  sh.getRange(3, 14, old, SUM_HEAD.length).clearContent();
+  sh.getRange(3, 14, out.length, SUM_HEAD.length).setValues(out);
+  sh.getRange(3, 14, 1, SUM_HEAD.length).setFontWeight('bold').setBackground('#ffe3ec');
+  sh.getRange(4, 20, Math.max(out.length - 1, 1), 1).setNumberFormat('0%');
 }
