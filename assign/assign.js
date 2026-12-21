@@ -53,7 +53,13 @@
     '.pka-bar button{font:800 13px/1 "Nunito",system-ui,sans-serif;background:#fff;color:#0f6e59;border:0;border-radius:999px;padding:7px 11px;cursor:pointer}' +
     '.pka-bar button.l{background:transparent;color:#e7fff7;text-decoration:underline;padding:7px 4px}' +
     '.pka-st{font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px}' +
-    '@media print{.pka-fab,.pka-bar,.pka-bg{display:none!important}}';
+    '.pka-gv{position:fixed;left:12px;bottom:12px;z-index:2147482000;font:800 13px/1 "Nunito",system-ui,sans-serif;background:rgba(255,255,255,.85);color:#7a8a86;border:1.5px solid #dfe9e6;border-radius:999px;padding:7px 10px;cursor:pointer;opacity:.75}' +
+    '.pka-gv:hover{opacity:1;color:#0f6e59;border-color:#a8e6d2}' +
+    '.pka-tbar{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;gap:6px;align-items:center}' +
+    '.pka-tbar .pka-fab{position:static}' +
+    '.pka-out2{font:800 12px/1 "Nunito",system-ui,sans-serif;background:#fff;color:#a05;border:1.5px solid #f3c6d4;border-radius:999px;padding:7px 10px;cursor:pointer}' +
+    'html.pk-hs .pk-tonly,html.pk-hs .pbar,html.pk-hs .pbtn,html.pk-hs a.print{display:none!important}' +
+    '@media print{.pka-fab,.pka-bar,.pka-bg,.pka-gv,.pka-tbar{display:none!important}}';
   function addCss() { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -334,6 +340,51 @@
     };
   }
 
+  /* =================== TEACHER MODE (password) vs STUDENT MODE (public) =================== */
+  /* Same teacher password as the Cambridge answer keys (sha-256 below). Students never see
+     Giao bài or any 🖨 print button; a teacher unlocks them once per browser. */
+  var GV = 'pk-gv', TK = 'pk-teacher', TH = 'd0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
+  function isTeacher() { return !A && LS.getItem(GV) === TH; }
+  function sha(t) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function hidePrint() {
+    document.documentElement.classList.add('pk-hs');
+    var mark = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('button,a'), function (b) {
+        if (!b.classList.contains('pk-tonly') && /^\s*🖨/.test(b.textContent || '')) b.classList.add('pk-tonly');
+      });
+    };
+    mark();
+    var t = null;
+    new MutationObserver(function () { if (!t) t = setTimeout(function () { t = null; mark(); }, 120); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  function loginDialog() {
+    var m = modal('<h3>🔑 Chế độ giáo viên</h3><p>Nhập mật khẩu giáo viên để mở nút Giao bài và In đề.</p>' +
+      '<label for="pka-pw">Mật khẩu</label><input id="pka-pw" type="password" autocomplete="current-password">' +
+      '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-ok">Mở chế độ giáo viên</button>' +
+      '<button type="button" class="pka-b g pka-x">Đóng</button></div>');
+    var inp = m.q('#pka-pw'), err = m.q('.pka-err');
+    setTimeout(function () { inp.focus(); }, 50);
+    m.q('.pka-x').onclick = m.close;
+    var go = function () {
+      sha(inp.value.trim()).then(function (h) {
+        if (h !== TH) { err.textContent = 'Sai mật khẩu giáo viên.'; return; }
+        LS.setItem(GV, TH); try { sessionStorage.setItem(TK, TH); } catch (e) {}
+        location.reload();
+      }, function () { err.textContent = 'Trình duyệt này chưa hỗ trợ, cô thử Chrome nhé.'; });
+    };
+    m.q('.pka-ok').onclick = go;
+    inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  }
+  function logout() {
+    LS.removeItem(GV); try { sessionStorage.removeItem(TK); } catch (e) {}
+    location.reload();
+  }
+
   /* =================== start =================== */
   function start() {
     addCss();
@@ -342,11 +393,25 @@
       if (!student) askName(function () { var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + ' (' + student.nick + ')'; });
       watch();
       flush();
+      hidePrint();
+    } else if (!isTeacher()) {
+      hidePrint();
+      if (!document.querySelector('.pka-gv')) {
+        var k = el('button', { type: 'button', class: 'pka-gv', title: 'Chế độ giáo viên', 'aria-label': 'Chế độ giáo viên' }, '🔑');
+        k.onclick = loginDialog;
+        document.body.appendChild(k);
+      }
+      flush();
     } else {
-      if (document.querySelector('.pka-fab')) return;
+      if (document.querySelector('.pka-tbar')) return;
+      try { sessionStorage.setItem(TK, TH); } catch (e) {}
+      var bar = el('div', { class: 'pka-tbar' });
       var b = el('button', { type: 'button', class: 'pka-fab', title: 'Tạo link giao bài này cho học sinh' }, '📤 Giao bài');
       b.onclick = teacherDialog;
-      document.body.appendChild(b);
+      var o = el('button', { type: 'button', class: 'pka-out2', title: 'Thoát chế độ giáo viên (về chế độ học sinh)' }, '🔒 Thoát GV');
+      o.onclick = logout;
+      bar.appendChild(b); bar.appendChild(o);
+      document.body.appendChild(bar);
       var show = function () { b.style.display = assignable() ? '' : 'none'; };
       show(); setTimeout(show, 800); setTimeout(show, 2500);
       window.addEventListener('hashchange', function () { setTimeout(show, 300); });

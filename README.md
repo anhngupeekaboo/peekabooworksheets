@@ -21,6 +21,12 @@ alone, so exercises work as before.
 
 Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 
+- **Chế độ học sinh (mặc định, public):** không thấy nút Giao bài và mọi nút 🖨 in
+  (Cambridge, IELTS, handout PET). Góc dưới trái chỉ có nút 🔑 nhỏ.
+- **Chế độ giáo viên:** bấm 🔑 → nhập mật khẩu giáo viên (cùng mật khẩu in đáp án
+  Cambridge, chỉ lưu dạng SHA-256 `TH`) → trình duyệt đó nhớ chế độ giáo viên, hiện
+  📤 Giao bài, các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
+  Đây là ẩn giao diện, không phải bảo mật: nội dung vẫn nằm trên web công khai.
 - **Giáo viên:** bấm **📤 Giao bài** (góc dưới bên trái) → nhập lớp + tên bài →
   **Tạo link giao bài** → link được copy để gửi học sinh. Hộp thoại không hiện
   hướng dẫn cài đặt hay link bảng kết quả. Nơi nhận kết quả là `DEFAULT_ENDPOINT`
