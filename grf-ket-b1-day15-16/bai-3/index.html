@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 3 – Writing Part 6 – Email to a friend · PEEKABOO Compact KET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css"><link rel="stylesheet" href="../assets/extra.css">
+<script src="../assets/peek.js"></script></head><body>
+<div class="zbar"><a class="home" href="../">🏠 GRF KET B1 · Day 15–16</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page"><header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>GRF KET B1 · DAY 15–16</span><h1>Bài 3 · Writing Part 6 – Email to a friend</h1><p class="sub">Email 25+ từ</p></div><div class="mascot" aria-hidden="true">📧</div></div></header><main class="wrap"><section class="card"><h2><span class="tag">Writing Part 6</span> Write an email to your English friend Alex.</h2><div class="rub"><p>✍️ Viết email <b>25 từ trở lên</b>, trả lời đủ <b>3 ý</b>.</p></div>
+<div class="psg">You are going to have a picnic in the park with your family next Sunday. Write an email to your English friend Alex.
+In your email:
+• <b>invite</b> Alex to the picnic
+• say <b>where</b> you will meet
+• tell Alex <b>what food</b> to bring</div><div class="imgs"></div>
+<h3>💡 Gợi ý</h3><ul><li>Hi Alex, …</li><li>Would you like to come to … ?</li><li>Let's meet at … at … o'clock.</li><li>Can you bring some … ? / Please bring …</li><li>See you soon! / Best wishes, + tên</li></ul>
+<textarea class="wr" id="wr" placeholder="Viết bài của em ở đây…"></textarea><p class="wc" id="wc">0 từ (cần 25+ từ)</p>
+<h3>✅ Tự kiểm tra trước khi xem bài mẫu</h3><div class="chk"><label><input type="checkbox"> Có mở đầu + kết thúc email</label><label><input type="checkbox"> Ý 1: mời Alex</label><label><input type="checkbox"> Ý 2: nơi gặp</label><label><input type="checkbox"> Ý 3: đồ ăn cần mang</label><label><input type="checkbox"> 25 từ trở lên, đúng chính tả</label></div>
+<p><button class="btn" type="button" id="sm">👀 Xem bài mẫu</button></p><div id="md" hidden><div class="model"><b>Bài mẫu 1:</b>
+Hi Alex,
+Would you like to come to a picnic with my family next Sunday? Let&#x27;s meet at the gate of Green Park at ten o&#x27;clock. Can you bring some grapes and sandwiches? My mum is making a cake!
+See you soon,
+Linh</div></div></section>
+<script>const wr=document.getElementById('wr'),wc=document.getElementById('wc'),K='pk-w-'+location.pathname;wr.value=localStorage.getItem(K)||'';
+const cnt=()=>{const n=(wr.value.match(/[A-Za-z0-9'’-]+/g)||[]).length;wc.textContent=n+' từ (cần 25+ từ)';wc.style.color=n>=25?'#25a375':'#7a7088';localStorage.setItem(K,wr.value)};wr.oninput=cnt;cnt();
+document.getElementById('sm').onclick=()=>{document.getElementById('md').hidden=false};</script><nav class="nav"><a href="../bai-2/">← Bài 2</a><a href="../bai-4/">Bài 4 · Story language – past simple &amp; linking words →</a></nav></main></div><script src="../../lookup/lookup.js" defer></script>
+</body></html>
