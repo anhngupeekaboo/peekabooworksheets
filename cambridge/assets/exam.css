@@ -164,3 +164,14 @@
  #printArea .ppages.row .pfig{flex:1 1 0}
  #printArea .ppages.row .pimg{width:100%;max-height:232mm}
 }
+@media print{
+ #printArea .pqn{display:inline-block;min-width:7mm;font-weight:800}
+ #printArea .popt{margin:1.5mm 0 0 7mm}
+ #printArea .popt>div{margin:.8mm 0}
+ #printArea .popt.inl{display:flex;flex-wrap:wrap;gap:1mm 9mm}
+ #printArea .popt.abc{margin-left:0;justify-content:space-around;width:70%}
+ #printArea .pL{display:inline-block;min-width:5mm}
+ #printArea li.pnot{display:grid!important;grid-template-columns:7mm 1fr 1fr;gap:4mm;align-items:center;margin:4mm 0!important}
+ #printArea li.pnot .popt{margin:0}
+ #printArea .pnbox>div{background:#fff!important;border:1.5px solid #000!important;border-radius:6px!important;padding:3mm 4mm!important;text-align:center}
+}
