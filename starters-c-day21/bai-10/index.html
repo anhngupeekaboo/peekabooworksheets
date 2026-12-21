@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 10 – Post-reading Part 5 · Starters Day 21 · Peekaboo</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y1:#fff3b0;--y2:#ffd84d;--y3:#f5b800;--yb:#fffbea;--navy:#33479e;--navy2:#24357e;--or:#f7941d;--pink:#ffd6e4;--pink2:#ff9bbb;--rose:#e2557f;--mint:#d4f5e6;--mint2:#8fdcc2;--lav:#e7e2fb;--sky:#dcefff;--ink:#2d2a3e;--ok:#1f9a55;--okbg:#e1f7ea;--bad:#d9405e;--badbg:#ffe6ec;--z:1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:linear-gradient(180deg,#ffe680 0,#fff4c4 260px,#fffdf5 620px,#fff 100%);color:var(--ink);font:700 18px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.page{zoom:var(--z)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:4px solid #6bb8ff;outline-offset:2px}
+.top{padding:12px max(3vw,12px) 4px}
+.hd{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.logo{height:clamp(34px,5vw,48px);width:auto;display:block;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 var(--y3)}
+.tt{min-width:0}
+.crumb{font:800 14px/1.2 Nunito,sans-serif;color:#9a6a00;letter-spacing:.3px}
+.crumb a{color:#9a6a00}
+h1{font:800 clamp(24px,4vw,38px)/1.1 "Baloo 2",sans-serif;margin:2px 0 0;color:var(--navy);text-wrap:balance}
+.sub{margin:2px 0 0;font-size:16px;color:#8a5a14}
+.bunny{width:clamp(56px,9vw,92px);height:auto}
+.wrap{padding:6px max(3vw,10px) 100px}
+.card{max-width:1100px;margin:0 auto 16px;background:#fff;border-radius:26px;padding:clamp(14px,2.4vw,26px);box-shadow:0 5px 0 var(--y2),0 10px 30px rgba(190,140,0,.10)}
+h2{font:800 23px/1.25 "Baloo 2",sans-serif;color:var(--navy);margin:0 0 10px}
+.rub{background:var(--yb);border:3px dashed var(--y2);border-radius:20px;padding:10px 16px;margin:0}
+.rub p{margin:0 0 4px}.rub p:last-child{margin:0}
+.btn{border:0;border-radius:999px;padding:10px 22px;min-height:48px;font:800 19px/1.2 "Baloo 2",sans-serif;background:var(--rose);color:#fff;box-shadow:0 4px 0 #b23d62;transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b23d62}
+.btn.navy{background:var(--navy);box-shadow:0 4px 0 #1c2a66}
+.btn.gold{background:var(--y3);color:#4a3200;box-shadow:0 4px 0 #b88a00}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:0 4px 0 var(--y2);border:2px solid var(--y2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.snd{border:0;background:var(--pink);color:#a8305a;border-radius:999px;min-width:44px;min-height:44px;padding:4px 14px;font-size:18px;line-height:1;flex:none;font-weight:800}
+.snd.on{background:var(--rose);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:16px;padding:10px 18px;max-width:90vw;z-index:60;display:none;text-align:center;font-size:17px}
+.hidden{display:none!important}
+.zoom{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(150,110,0,.25);border:2px solid var(--y2)}
+.zoom button{border:0;background:var(--y1);color:var(--navy);border-radius:999px;min-width:40px;height:40px;font:800 18px/1 "Baloo 2",sans-serif}
+.zoom span{min-width:50px;text-align:center;font-weight:800;font-size:14px;color:var(--navy);cursor:pointer}
+.foot{max-width:1100px;margin:6px auto 0;text-align:center;color:#9a8a6a;font-size:14px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.big{width:clamp(110px,18vw,140px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#ffe0e8 0);display:grid;place-items:center}
+.big div{width:76%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:800 clamp(26px,5vw,36px)/1 "Baloo 2",sans-serif;color:var(--navy)}
+.big small{display:block;font:700 13px/1.2 Nunito,sans-serif;color:#557}
+.stars{font-size:34px;color:var(--y3);letter-spacing:4px;line-height:1}
+.big-msg{font:800 24px/1.3 "Baloo 2",sans-serif;color:var(--rose);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:4px 14px;font-weight:800;font-size:16px}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.n{background:var(--y1);color:#7a5200}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(max-width:700px){
+ body{font-size:17px}
+ .hd{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l b" "t t";row-gap:4px}
+ .hd>a{grid-area:l;justify-self:start}.hd .logo{height:36px;padding:4px 10px}
+ .hd>.tt{grid-area:t}.hd>.bunny{grid-area:b;width:50px}
+ .score{grid-template-columns:1fr;justify-items:center;text-align:center}.chips{justify-content:center}
+ .zoom{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.side{position:sticky;top:10px}
+.pic{border-radius:22px;overflow:hidden;border:4px solid var(--y2);background:#fff;cursor:zoom-in}
+.pic img{display:block;width:100%;height:auto}
+.passage{margin-top:12px;background:var(--yb);border:3px solid var(--y1);border-radius:20px;padding:12px 16px;font-size:clamp(18px,2.1vw,21px);line-height:1.7}
+.passage b{background:var(--mint);color:#136b48;border-radius:8px;padding:0 6px}
+.passage .snd{float:right;margin:0 0 6px 8px}
+.secttl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.secttl h2{margin:0}
+.tag{background:var(--pink);color:#a8305a;border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px}
+.q{border:3px solid #fbefc4;border-radius:22px;padding:12px 14px;margin:0 0 12px;background:#fffdf6;transition:border-color .2s}
+.q.ok{border-color:#7fd3a6;background:#f3fcf6}.q.bad{border-color:#f3a3b6}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 19px/1 "Baloo 2",sans-serif}
+.qt{flex:1;font:800 clamp(19px,2.3vw,23px)/1.3 "Baloo 2",sans-serif;color:var(--navy);padding-top:4px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:3px solid var(--y2);background:#fff;border-radius:18px;padding:6px 8px 6px 8px;min-height:56px;text-align:left;font:700 clamp(18px,2.1vw,21px)/1.25 Nunito,sans-serif;color:var(--ink);transition:transform .1s}
+.opt:hover:not([disabled]){transform:translateY(-2px);border-color:var(--y3)}
+.opt .L{width:36px;height:36px;border-radius:50%;background:var(--y1);display:grid;place-items:center;font:800 18px/1 "Baloo 2",sans-serif;color:#7a5200}
+.opt .snd{min-width:40px;min-height:40px;font-size:16px;padding:2px 10px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);opacity:.85}.opt.wrong .L{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:8px;font-weight:800;min-height:0}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:4px auto 0;max-width:1100px}
+.bar span{background:var(--y1);border-radius:999px;padding:6px 16px;font-weight:800;color:#7a5200}
+.res{max-width:1100px;margin:0 auto 16px}
+.lb{position:fixed;inset:0;background:rgba(40,30,0,.8);z-index:90;display:grid;place-items:center;padding:12px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:14px;background:#fff}
+@media(max-width:860px){.lay{grid-template-columns:1fr}.side{position:static}}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="hd">
+<a href="../"><img class="logo" src="../assets/logo.png" alt="Peekaboo English Center"></a>
+<div class="tt"><div class="crumb"><a href="../">GRF Starters C · Day 21 · Plus Test 4</a> · Bài 10</div>
+<h1>Bài 10 – Post-reading Part 5</h1><p class="sub">3 tranh Part 5 · 12 câu trắc nghiệm · có audio</p></div>
+<svg class="bunny" viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="42" cy="32" rx="12" ry="30" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><ellipse cx="42" cy="34" rx="5" ry="20" fill="#ffd6e4"/><ellipse cx="78" cy="32" rx="12" ry="30" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><ellipse cx="78" cy="34" rx="5" ry="20" fill="#ffd6e4"/><ellipse cx="60" cy="88" rx="44" ry="38" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><circle cx="45" cy="82" r="5" fill="#2d2a3e"/><circle cx="75" cy="82" r="5" fill="#2d2a3e"/><circle cx="47" cy="80" r="1.6" fill="#fff"/><circle cx="77" cy="80" r="1.6" fill="#fff"/><ellipse cx="60" cy="94" rx="5" ry="3.5" fill="#e2557f"/><path d="M52 102 q8 7 16 0" fill="none" stroke="#2d2a3e" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="98" r="7" fill="#ffd6e4"/><circle cx="86" cy="98" r="7" fill="#ffd6e4"/><path d="M18 74 q-6 -22 14 -30" fill="none" stroke="#33479e" stroke-width="6" stroke-linecap="round"/><path d="M102 74 q6 -22 -14 -30" fill="none" stroke="#33479e" stroke-width="6" stroke-linecap="round"/><rect x="8" y="70" width="16" height="24" rx="7" fill="#ffd84d" stroke="#2d2a3e" stroke-width="3"/><rect x="96" y="70" width="16" height="24" rx="7" fill="#ffd84d" stroke="#2d2a3e" stroke-width="3"/></svg>
+</div></header>
+<main class="wrap">
+<div class="card" style="padding:10px 14px"><div class="rub" style="padding:8px 14px"><p>🖼️ Nhìn <b>3 tranh</b> của Reading Part 5 (Plus Test 4) và chọn <b>A, B hoặc C</b>. Chạm vào tranh để <b>phóng to</b>. 🔊 nghe câu hỏi và từng đáp án. Mỗi câu được chọn 2 lần.</p></div></div>
+<div class="bar" style="margin-bottom:14px"><span id="pr"></span><span id="sc"></span></div>
+<div id="secs"></div>
+<div class="res hidden" id="res"></div>
+<p class="foot">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge Pre A1 Starters · Practice Tests Plus · Test 4 (Listening + Reading &amp; Writing)</p>
+</main>
+</div>
+<div class="zoom" aria-label="Phóng to / thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">A−</button><span id="zv" role="button" title="Về 100%">100%</span><button id="zin" type="button" aria-label="Phóng to">A+</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const confetti=()=>{const c=document.createElement('div');c.className='confetti';const col=['#ffd84d','#ff9bbb','#8fdcc2','#33479e','#f7941d','#b9a7ff'];for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=col[i%col.length];p.style.animationDelay=Math.random()*.6+'s';p.style.animationDuration=1.2+Math.random()*1.2+'s';c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3200)};
+const AC=window.AudioContext||window.webkitAudioContext;let actx=null;
+const beep=ok=>{try{actx=actx||new AC();const t=actx.currentTime;const notes=ok?[660,880,1175]:[300,220];notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.1);g.gain.exponentialRampToValueAtTime(ok?.18:.08,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.1+.18);o.connect(g);g.connect(actx.destination);o.start(t+i*.1);o.stop(t+i*.1+.2)})}catch(e){}};
+(function(){
+ const ZS=[.6,.7,.8,.9,1,1.1,1.25,1.4,1.6];let zi=4;
+ const fit=()=>{if(innerWidth>=1000&&innerHeight<760)return 3;return 4};
+ try{const s=localStorage.getItem('pk-zoom');if(s!==null&&ZS.includes(+s))zi=ZS.indexOf(+s);else zi=fit()}catch(e){zi=fit()}
+ const ap=(save)=>{document.documentElement.style.setProperty('--z',ZS[zi]);$('zv').textContent=Math.round(ZS[zi]*100)+'%';if(save)try{localStorage.setItem('pk-zoom',ZS[zi])}catch(e){}};
+ $('zin').onclick=()=>{if(zi<ZS.length-1){zi++;ap(1)}};
+ $('zout').onclick=()=>{if(zi>0){zi--;ap(1)}};
+ $('zv').onclick=()=>{zi=4;ap(1)};
+ ap(0);
+})();
+const SECS=[{"title": "🖼️ Tranh 1", "tag": "Câu 1–4", "img": "../assets/img/r5-pic1.jpg", "alt": "🖼️ Tranh 1", "text": "", "ta": "", "qs": [{"q": "What is the boy holding?", "o": ["a ball", "a kite", "a fish"], "a": 1, "src": "../assets/audio/p5-q1"}, {"q": "Where are the fish?", "o": ["in the tree", "in the water", "in the bag"], "a": 1, "src": "../assets/audio/p5-q2"}, {"q": "How many fish are there?", "o": ["six", "four", "two"], "a": 0, "src": "../assets/audio/p5-q3"}, {"q": "What animal is next to the boy?", "o": ["a cat", "a dog", "a horse"], "a": 1, "src": "../assets/audio/p5-q4"}]}, {"title": "🖼️ Tranh 2", "tag": "Câu 5–8", "img": "../assets/img/r5-pic2.jpg", "alt": "🖼️ Tranh 2", "text": "", "ta": "", "qs": [{"q": "What is the dog doing?", "o": ["sleeping", "eating", "swimming"], "a": 2, "src": "../assets/audio/p5-q5"}, {"q": "What has the girl got?", "o": ["a bag", "a kite", "a ball"], "a": 0, "src": "../assets/audio/p5-q6"}, {"q": "Where is the boy?", "o": ["in the tree", "in the water", "under the tree"], "a": 0, "src": "../assets/audio/p5-q7"}, {"q": "What is the boy picking?", "o": ["oranges", "apples", "bananas"], "a": 1, "src": "../assets/audio/p5-q8"}]}, {"title": "🖼️ Tranh 3", "tag": "Câu 9–12", "img": "../assets/img/r5-pic3.jpg", "alt": "🖼️ Tranh 3", "text": "", "ta": "", "qs": [{"q": "Where is the dog?", "o": ["under a tree", "in the water", "on the bag"], "a": 0, "src": "../assets/audio/p5-q9"}, {"q": "How many birds are there on the trees?", "o": ["two", "three", "four"], "a": 2, "src": "../assets/audio/p5-q10"}, {"q": "What are the children doing?", "o": ["picking up apples", "flying a kite", "swimming"], "a": 0, "src": "../assets/audio/p5-q11"}, {"q": "Is the dog sleeping?", "o": ["Yes, it is.", "No, it's running.", "No, it's eating."], "a": 0, "src": "../assets/audio/p5-q12"}]}];
+
+const $$=s=>document.querySelectorAll(s);
+const au=new Audio();au.preload='auto';let tok=0;
+const play=(src,btn)=>new Promise(res=>{$$('.snd.on').forEach(b=>b.classList.remove('on'));au.pause();au.src=src;btn&&btn.classList.add('on');const d=()=>{btn&&btn.classList.remove('on');res()};au.onended=d;au.onerror=d;au.play().catch(d)});
+const L='ABC';let total=0,first=0,answered=0;const state={};
+function render(){let h='',n=0;
+ SECS.forEach((s,si)=>{h+=`<section class="card"><div class="secttl"><h2>${s.title}</h2><span class="tag">${s.tag}</span></div><div class="lay"><div class="side"><div class="pic" data-big="${s.img}"><img src="${s.img}" alt="${esc(s.alt)}"></div>${s.text?`<div class="passage"><button class="snd" type="button" data-a="${s.ta}" aria-label="Nghe đoạn văn">🔊 Nghe</button>${s.text}</div>`:''}</div><div>`;
+  s.qs.forEach(q=>{n++;const id=n;state[id]={a:q.a,tries:0,done:false};
+   h+=`<div class="q" id="q${id}"><div class="qh"><span class="qn">${id}</span><span class="qt">${esc(q.q)}</span><button class="snd" type="button" data-read="${id}" aria-label="Đọc câu hỏi và đáp án">🔊</button></div><div class="opts">`+
+   q.o.map((o,k)=>`<button class="opt" type="button" data-q="${id}" data-k="${k}"><span class="L">${L[k]}</span><span>${esc(o)}</span><span class="snd" role="button" tabindex="0" data-a="${q.src}${'abc'[k]}.mp3" aria-label="Nghe đáp án ${L[k]}">🔊</span></button>`).join('')+
+   `</div><div class="fb" id="fb${id}"></div></div>`});
+  h+='</div></div></section>'});
+ $('secs').innerHTML=h;total=n;upd()}
+function upd(){$('sc').textContent=`⭐ Đúng ngay lần đầu: ${first}`;$('pr').textContent=`Đã làm: ${answered} / ${total}`}
+async function readQ(id,btn){const my=++tok;const q=QS[id-1];await play(q.src+'.mp3',btn);for(let k=0;k<3;k++){if(my!==tok)return;await new Promise(r=>setTimeout(r,350));if(my!==tok)return;const ob=document.querySelector(`.opt[data-q="${id}"][data-k="${k}"] .snd`);await play(q.src+'abc'[k]+'.mp3',ob)}}
+function choose(id,k){const s=state[id];if(s.done)return;const b=document.querySelector(`.opt[data-q="${id}"][data-k="${k}"]`);if(b.disabled)return;
+ const fb=$('fb'+id),box=$('q'+id);
+ if(k===s.a){s.done=true;answered++;if(s.tries===0)first++;b.classList.add('right');box.classList.remove('bad');box.classList.add('ok');$$(`.opt[data-q="${id}"]`).forEach(x=>x.disabled=true);fb.className='fb ok';fb.textContent=s.tries===0?'🎉 Đúng rồi! Giỏi quá!':'👍 Đúng rồi!';beep(1);upd();if(answered===total)setTimeout(finish,700)}
+ else{s.tries++;b.classList.add('wrong');b.disabled=true;box.classList.add('bad');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');beep(0);
+  if(s.tries>=2){s.done=true;answered++;const r=document.querySelector(`.opt[data-q="${id}"][data-k="${s.a}"]`);r.classList.add('right');$$(`.opt[data-q="${id}"]`).forEach(x=>x.disabled=true);fb.className='fb bad';fb.textContent='💡 Đáp án đúng là '+L[s.a]+'. Em nhìn lại tranh nhé!';upd();if(answered===total)setTimeout(finish,700)}
+  else{fb.className='fb bad';fb.textContent='🙈 Chưa đúng, em thử lại nhé!'}}}
+function finish(){const p=Math.round(first/total*100),st=p>=90?3:p>=60?2:1;
+ $('res').innerHTML=`<div class="card"><div class="score"><div class="big" style="--p:${p}"><div>${first}/${total}<small>đúng lần đầu</small></div></div><div><p class="big-msg">${p>=90?'Tuyệt vời! Em đọc hiểu rất giỏi! 🌟':p>=60?'Giỏi lắm! 👏':'Hoàn thành rồi! Cùng đọc lại nhé 💪'}</p><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="chips">${Object.entries(state).map(([i,s])=>`<span class="chip ${s.tries===0?'ok':s.tries===1?'n':'bad'}">Câu ${i}: ${L[s.a]}</span>`).join('')}</div><button class="btn" type="button" id="again">🔁 Làm lại</button></div></div></div>`;
+ $('res').classList.remove('hidden');$('res').scrollIntoView({behavior:'smooth',block:'center'});if(p>=60)confetti();$('again').onclick=()=>{first=0;answered=0;$('res').classList.add('hidden');render();scrollTo({top:0,behavior:'smooth'})}}
+const QS=[];SECS.forEach(s=>s.qs.forEach(q=>QS.push(q)));
+document.addEventListener('click',e=>{
+ const big=e.target.closest('.pic');if(big){const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${big.dataset.big}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d);return}
+ const r=e.target.closest('[data-read]');if(r){readQ(+r.dataset.read,r);return}
+ const a=e.target.closest('.snd[data-a]');if(a){e.stopPropagation();tok++;play(a.dataset.a,a);return}
+ const o=e.target.closest('.opt');if(o){choose(+o.dataset.q,+o.dataset.k)}});
+document.addEventListener('keydown',e=>{const a=e.target.closest&&e.target.closest('span.snd[data-a]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tok++;play(a.dataset.a,a)}},true);
+render();
+
+}
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
