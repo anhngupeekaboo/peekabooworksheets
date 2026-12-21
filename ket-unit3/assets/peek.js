@@ -45,7 +45,7 @@ PK.flow=(mount,items,opt={})=>{
   else{const w=N-sc;
    if(stage==='first'){msg.textContent='Bạn đúng '+sc+'/'+N+'. Có '+w+' '+L.unit+' sai (đánh dấu ✗). Đáp án chưa được hiện – hãy bấm Retry để làm lại chỉ những '+L.unit+' sai.';bRetry.hidden=false;bFinal.hidden=false}
    else{msg.textContent='Sau Retry: đúng '+sc+'/'+N+'. Bấm Final Review để xem đáp án đúng và giải thích.';bRetry.hidden=true;bFinal.hidden=false}}
-  opt.onCheck&&opt.onCheck(stage,sc);
+  opt.onCheck&&opt.onCheck(stage,sc);try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{el:mount,stage:stage,score:sc,total:N}}))}catch(e){}
   bar.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
  bRetry.onclick=()=>{retries++;const wrong=items.filter(i=>!i.ok);wrong.forEach(i=>{i.lock(false);i.retry()});setStage('retry','🔁 Lần 2 · '+L.retry+' – chỉ làm lại '+wrong.length+' '+L.unit+' sai');bCheck.textContent=L.recheck;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;msg.textContent='';const f=wrong[0];f&&f.focus&&f.focus()};

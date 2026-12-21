@@ -7,6 +7,8 @@
   if (window.__pkLookup) return; window.__pkLookup = 1;
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? me.replace(/[^\/]*$/, '') : 'lookup/';
+  /* assignment mode (📤 Giao bài) – assign/assign.js */
+  (function () { var a = document.createElement('script'); a.src = BASE + '../assign/assign.js'; a.defer = true; (document.head || document.documentElement).appendChild(a); })();
   var POS = { n: 'danh từ', v: 'động từ', a: 'tính từ', d: 'phó từ', e: 'giới từ', p: 'đại từ', c: 'liên từ', o: 'thán từ', idiom: 'thành ngữ', abbr: 'viết tắt' };
   var shards = {};
   var pop = null, lastTouch = null, touchLookupAt = 0;

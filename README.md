@@ -16,3 +16,23 @@ alone, so exercises work as before.
   rebuild the data with `python3 tools/build_dict.py dictionary_en_vi.db lookup/d`
   (database from skypediacode/english-vietnamese-dictionary, CC BY-SA 4.0;
   see `lookup/LICENSE.md`).
+
+## Giao bài (assignment mode)
+
+Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
+
+- **Giáo viên:** bấm **📤 Giao bài** (góc dưới bên trái) → nhập lớp + tên bài →
+  **Tạo link giao bài** → link được copy để gửi học sinh. Lần đầu cần dán URL
+  Google Apps Script (hướng dẫn ngay trong hộp thoại; code ở
+  `assign/apps-script.gs`). URL được lưu trên máy giáo viên và nằm trong link,
+  nên mỗi giáo viên có thể dùng Google Sheet riêng.
+- **Học sinh:** mở link → nhập Họ tên Tiếng Việt + Nickname (nhớ trên máy) →
+  điểm Lần 1 và kết quả cuối tự gửi về Sheet. Đi tiếp sang các bài con trong
+  cùng thư mục vẫn giữ chế độ giao bài.
+- **Google Sheet:** mỗi tuần (Thứ Hai → Chủ Nhật) một tab "Tuần 21.12 – 27.12.2026"
+  ghi tất cả học sinh luyện tập trong tuần (mỗi phần bài một dòng), bên phải có
+  bảng thống kê từng học sinh: số bài, tổng câu đúng, điểm trung bình.
+- **Điểm lấy từ đâu:** engine `PK.flow` (mọi `peek.js`) và bài thi thử
+  (`exam.js`) phát sự kiện `pk:score`. Trang tự viết script được đọc từ thông
+  báo "Lần 1: … 7/10", "Kết quả: 9/10". Trang không có điểm tự chấm (flashcards)
+  có nút **✅ Em làm xong rồi**.
