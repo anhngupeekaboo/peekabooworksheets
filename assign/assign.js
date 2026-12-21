@@ -40,6 +40,7 @@
     '.pka-box label{display:block;font-weight:800;margin:12px 0 4px;font-size:15px}' +
     '.pka-box input{width:100%;font:inherit;padding:10px 12px;border:2px solid #cfe9e0;border-radius:12px;outline:none}' +
     '.pka-box input:focus{border-color:#2fb391}' +
+    '.pka-box textarea::placeholder,.pka-box input::placeholder{color:#b3aec4;font-size:14px;font-style:italic}' +
     '.pka-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}' +
     '.pka-b{font:800 15px/1 "Nunito",system-ui,sans-serif;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:#17977a;color:#fff}' +
     '.pka-b.g{background:#f1f5f4;color:#33304a}.pka-b.p{background:#ff7aa2}' +
@@ -147,7 +148,7 @@
     var RATES = ['😍 Rất thích', '🙂 Dễ hiểu', '😐 Bình thường', '😣 Hơi khó', '😵 Khó quá'];
     var m = modal('<h3>💬 Góp ý bài</h3><p><small>' + (afterDone ? 'Giỏi lắm! ' : '') + 'Em có thể góp ý cho cô về bài này. Không bắt buộc, em bỏ qua cũng được nhé.</small></p>' +
       '<label>Em thấy bài này thế nào?</label><div class="pka-row pka-rates" style="margin-top:4px"></div>' +
-      '<label for="pka-fbt">Em muốn nói gì với cô? (câu nào khó, lỗi gì, muốn thêm gì…)</label><textarea id="pka-fbt" rows="4" maxlength="1000" style="width:100%;font:inherit;padding:10px 12px;border:2px solid #cfe9e0;border-radius:12px;outline:none;resize:vertical"></textarea>' +
+      '<label for="pka-fbt">Góp ý của em</label><textarea id="pka-fbt" rows="4" maxlength="1000" placeholder="Con có đóng góp về kết quả bài tập hoặc giao diện thì ghi vào đây nhé" style="width:100%;font:inherit;padding:10px 12px;border:2px solid #cfe9e0;border-radius:12px;outline:none;resize:vertical"></textarea>' +
       '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-send">📨 Gửi góp ý</button><button type="button" class="pka-b g pka-skip">Bỏ qua</button></div>');
     var rate = '', box = m.q('.pka-rates');
     RATES.forEach(function (r) {
