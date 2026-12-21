@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 – Writing Part 7 – Exam practice · PEEKABOO Compact KET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css"><link rel="stylesheet" href="../assets/extra.css">
+<script src="../assets/peek.js"></script></head><body>
+<div class="zbar"><a class="home" href="../">🏠 GRF KET B3 · Day 15–16</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page"><header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>GRF KET B3 · DAY 15–16</span><h1>Bài 5 · Writing Part 7 – Exam practice</h1><p class="sub">Story 35+ từ · bấm giờ 12 phút</p></div><div class="mascot" aria-hidden="true">🖼️</div></div></header><main class="wrap"><section class="card"><h2><span class="tag">Writing Part 7</span> Look at the three pictures. Write the story shown in the pictures.</h2><div class="rub"><p>⏱️ Bấm giờ <b>12 phút</b>. 35+ từ, tả đủ 3 tranh, kiểm tra dấu câu.</p></div>
+<div class="imgs"><img src="img/p1.jpg" alt="Tranh 1"><img src="img/p2.jpg" alt="Tranh 2"><img src="img/p3.jpg" alt="Tranh 3"></div>
+<h3>💡 Gợi ý</h3><ul><li>Tranh 1: Where were they? What were the friends doing? What was the girl doing?</li><li>Tranh 2: What happened? How did she feel?</li><li>Tranh 3: What did her friends do? How did it end?</li></ul>
+<textarea class="wr" id="wr" placeholder="Viết bài của em ở đây…"></textarea><p class="wc" id="wc">0 từ (cần 35+ từ)</p>
+<h3>✅ Tự kiểm tra trước khi xem bài mẫu</h3><div class="chk"><label><input type="checkbox"> Tả đủ 3 tranh</label><label><input type="checkbox"> Có past continuous + when</label><label><input type="checkbox"> Có tính từ -ed</label><label><input type="checkbox"> Dấu câu đúng</label><label><input type="checkbox"> 35+ từ</label></div>
+<p><button class="btn" type="button" id="sm">👀 Xem bài mẫu</button></p><div id="md" hidden><div class="model"><b>Bài mẫu 1:</b>
+Last Sunday, Maya and her friends were playing volleyball on the beach. While Maya was reading a message on her phone, the ball hit her on the head! She had a terrible headache, and her friends were very worried. A bit later, they bought her a big ice cream, and she felt much better.</div></div></section>
+<script>const wr=document.getElementById('wr'),wc=document.getElementById('wc'),K='pk-w-'+location.pathname;wr.value=localStorage.getItem(K)||'';
+const cnt=()=>{const n=(wr.value.match(/[A-Za-z0-9'’-]+/g)||[]).length;wc.textContent=n+' từ (cần 35+ từ)';wc.style.color=n>=35?'#25a375':'#7a7088';localStorage.setItem(K,wr.value)};wr.oninput=cnt;cnt();
+document.getElementById('sm').onclick=()=>{document.getElementById('md').hidden=false};</script><nav class="nav"><a href="../bai-4/">← Bài 4</a><a href="../">Danh sách bài →</a></nav></main></div><script src="../../lookup/lookup.js" defer></script>
+</body></html>
