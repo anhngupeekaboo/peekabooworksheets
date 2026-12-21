@@ -123,7 +123,7 @@
   }
 
   function askName(after) {
-    var m = modal('<h3>👋 Chào em!</h3><p>Cô đã giao bài' + (A.t ? ' <b>' + esc(A.t) + '</b>' : '') + '. Em nhập tên để cô xem được kết quả nhé.</p>' +
+    var m = modal('<h3>👋 Peekaboo xin chào!</h3><p>Peekaboo đã giao bài' + (A.t ? ' <b>' + esc(A.t) + '</b>' : '') + '. Con nhập tên để cô biết Boo nào đang chăm chỉ luyện tập nhé!</p>' +
       '<label for="pka-n">Họ và tên (Tiếng Việt)</label><input id="pka-n" autocomplete="name" placeholder="VD: Nguyễn Minh An">' +
       '<label for="pka-k">Nickname (tên tiếng Anh)</label><input id="pka-k" placeholder="VD: Bin">' +
       '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-ok">Bắt đầu làm bài ▶</button></div>');
@@ -291,6 +291,22 @@
   }
 
   /* =================== TEACHER: 📤 Giao bài =================== */
+  /* Only one lesson or one test can be assigned, never a hub page that lists many. */
+  var EXAM_HUB = /\/cambridge\/(starters|movers|flyers|ket|pet)\/(index\.html)?$/;
+  function assignable() {
+    var path = location.pathname;
+    if (EXAM_HUB.test(path)) return /^#\/?t\/[^\/]+/.test(location.hash);
+    var dir = path.replace(/[^\/]*$/, ''), kids = {};
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      try {
+        var u = new URL(a.getAttribute('href'), location.href);
+        if (u.origin !== location.origin) return;
+        var q = u.pathname.replace(/index\.html$/, '');
+        if (q.indexOf(dir) === 0 && q.length > dir.length) kids[q] = 1;
+      } catch (e) {}
+    });
+    return Object.keys(kids).length < 2;
+  }
   function endpoint() { return OK_URL.test(DEFAULT_ENDPOINT) ? DEFAULT_ENDPOINT : ''; }
   function teacherDialog() {
     var cls = LS.getItem('pka-class') || '';
@@ -303,6 +319,7 @@
     m.q('.pka-x').onclick = m.close;
     m.q('.pka-mk').onclick = function () {
       var u = endpoint(), err = m.q('.pka-err');
+      if (!assignable()) { err.textContent = 'Cô mở đúng bài hoặc đề cần giao rồi tạo link nhé (không giao cả trang danh sách).'; return; }
       if (!u) { err.textContent = 'Chưa kết nối được nơi nhận kết quả. Cô báo quản trị viên nhé.'; return; }
       err.textContent = '';
       var c = m.q('#pka-c').value.trim(), t = m.q('#pka-t').value.trim() || pageTitle();
@@ -330,6 +347,9 @@
       var b = el('button', { type: 'button', class: 'pka-fab', title: 'Tạo link giao bài này cho học sinh' }, '📤 Giao bài');
       b.onclick = teacherDialog;
       document.body.appendChild(b);
+      var show = function () { b.style.display = assignable() ? '' : 'none'; };
+      show(); setTimeout(show, 800); setTimeout(show, 2500);
+      window.addEventListener('hashchange', function () { setTimeout(show, 300); });
       flush();
     }
   }
