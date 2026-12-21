@@ -1,6 +1,6 @@
 """Video mẫu thuyết trình: mỗi câu 1 cảnh (hình to ở trên), phụ đề chữ to ở dải dưới, tô vàng từng chữ khi giọng Ana đọc tới.
 make_video(slides, audio_dir, out_mp4, title)
-slides: [(audio_id, image_path)] – audio_id có sẵn <audio_dir>/<id>.mp3 + .json (mốc thời gian từng chữ, từ tts.py)."""
+slides: [(audio_id, image_path, mascot?)] – mascot: tên file trong assets/mascot (logo + mascot Peekaboo) – audio_id có sẵn <audio_dir>/<id>.mp3 + .json (mốc thời gian từng chữ, từ tts.py)."""
 import json, os, re, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
@@ -15,7 +15,7 @@ def _bg():
     im = Image.new('RGB', (W, H), (255, 253, 246)); d = ImageDraw.Draw(im)
     for y in range(H):  # nền xanh nhạt → kem
         t = y / H; d.line([(0, y), (W, y)], fill=(int(231 + 24 * t), int(246 + 7 * t), int(255 - 9 * t)))
-    for cx, cy, r, c in [(120, 120, 90, (255, 236, 160)), (1820, 140, 70, (255, 214, 232)), (1800, 700, 50, (214, 240, 255)), (90, 640, 60, (220, 245, 225))]:
+    for cx, cy, r, c in [(1820, 140, 70, (255, 214, 232)), (90, 640, 60, (220, 245, 225))]:
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c)
     return im
 
@@ -50,7 +50,24 @@ def _frame(base, tokens, hl, font, size):
     return im
 
 
-def _base(img_path):
+ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
+
+
+def _brand(im, mascot):
+    """Logo Peekaboo góc trên trái + mascot Peekaboo góc phải, đứng trên dải phụ đề."""
+    logo = Image.open(os.path.join(ASSETS, 'logo.png')).convert('RGBA')
+    lw = 300; logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([18, 22, 18 + lw + 28, 22 + logo.height + 26], 26, fill=(255, 255, 255), outline=(255, 210, 227), width=4)
+    im.paste(logo, (32, 35), logo)
+    if mascot:
+        m = Image.open(os.path.join(ASSETS, 'mascot', mascot + '.png')).convert('RGBA')
+        mw = 250; m = m.resize((mw, int(m.height * mw / m.width)), Image.LANCZOS)
+        im.paste(m, (W - mw - 22, BAND[1] - m.height + 18), m)
+    return im
+
+
+def _base(img_path, mascot=None):
     im = _bg()
     if img_path:
         pic = Image.open(img_path).convert('RGB'); s = min(1500 / pic.width, 730 / pic.height)
@@ -60,7 +77,7 @@ def _base(img_path):
         card.paste(pic, (20, 15))
         m = Image.new('L', card.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, card.width - 1, card.height - 1], 40, fill=255)
         im.paste(card, ((W - card.width) // 2, 400 - card.height // 2), m)
-    return im
+    return _brand(im, mascot)
 
 
 def make_video(slides, audio_dir, out_mp4, size=76):
@@ -68,7 +85,8 @@ def make_video(slides, audio_dir, out_mp4, size=76):
     tmp = tempfile.mkdtemp(); lst, alst, n = [], [], 0
     sil = os.path.join(tmp, 'sil.mp3')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(GAP), '-b:a', '48k', sil], check=True)
-    for sid, img in slides:
+    for sl in slides:
+        sid, img = sl[0], sl[1]; mascot = sl[2] if len(sl) > 2 else None
         J = json.load(open(os.path.join(audio_dir, sid + '.json')))
         text = J['text']; toks = text.split()
         # nối mốc thời gian (word boundary bỏ dấu câu) với token hiển thị
@@ -78,7 +96,7 @@ def make_video(slides, audio_dir, out_mp4, size=76):
             while wi < len(J['words']) and re.sub(r"[^\w']", '', J['words'][wi][0]).lower() != core: wi += 1
             bounds.append(J['words'][wi] if wi < len(J['words']) else None); wi += 1
         dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(audio_dir, sid + '.mp3')], capture_output=True, text=True).stdout)
-        base = _base(img)
+        base = _base(img, mascot)
         segs = []  # (hl, start, end)
         t0 = 0.0
         starts = [b[1] if b else None for b in bounds]
