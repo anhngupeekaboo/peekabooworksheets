@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 · Reading Part 1 · PET C Day 21 · Test 6 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day21.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day21.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 21 · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 21 · HOMEWORK WORKSHEETS · TEST 6</span><h1>Bài 2 · Reading Part 1</h1><p class="sub">Ready for B1 Preliminary for Schools · Test 6 · Paper 1 Reading · Part 1 · Questions 1–5 · tr. 104–105</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Reading – Part 1</span> Questions 1 – 5</h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p style="font-size:15px;color:var(--mute)">Làm cả 5 câu rồi bấm <b>Submit</b>. Sau khi nộp bài, đáp án đúng, giải thích và bảng <b>paraphrase</b> (từ trong đề ↔ từ trong đáp án) sẽ hiện ra.</p></div>
+<div id="qs"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Pre-reading</a><a href="../bai-3/">Bài 3 · Post-reading →</a></nav>
+</main></div>
+<script>
+const h=PK.h;
+const Q=[{"img": "../img/r1.jpg", "alt": "THIS PRINTER IS OUT OF ORDER – USE THE ONE IN THE HALL INSTEAD", "stem": "", "opts": ["You need to leave this room to print out your documents.", "The new printer we have ordered is in the hall.", "You can use the printer in the hall if this one isn't working."], "a": 0, "ex": "Máy in ở phòng này <b>hỏng</b> → phải dùng máy ở <b>hành lang</b> (hall) → muốn in thì phải <b>ra khỏi phòng này</b>.", "para": [["this printer is out of order", "(you can't print here)"], ["use the one in the hall instead", "you need to leave this room to print"]], "trap": "<b>B</b> sai: \"out of <b>order</b>\" = bị hỏng, không liên quan đến <b>đặt mua</b> (ordered). <b>C</b> sai: máy này <b>chắc chắn đã hỏng</b> – không phải \"<b>nếu</b> máy này không chạy\"."}, {"img": "../img/r2.jpg", "alt": "This month's special offer: BUY TWO VIDEO GAMES and get ANOTHER ONE FREE!", "stem": "", "opts": ["You can buy three video games for the same price as two every month.", "You can pay less for three video games this month.", "You can get free video games for two months."], "a": 1, "ex": "Mua 2 <b>tặng 1</b> trong <b>tháng này</b> → có 3 trò chơi mà chỉ trả tiền 2 → <b>trả ít hơn</b> cho 3 trò.", "para": [["buy two … get another one free", "pay less for three video games"], ["this month's special offer", "this month"]], "trap": "<b>A</b> sai: ưu đãi chỉ trong <b>tháng này</b>, không phải <b>mỗi tháng</b> (every month). <b>C</b> sai: \"two\" là <b>2 trò chơi</b>, không phải <b>2 tháng</b>."}, {"img": "../img/r3.jpg", "alt": "Wait for green light before pressing button to open doors", "stem": "", "opts": ["Do not press the button until the green light is on.", "A green light will turn on when the doors open.", "Press to turn on the green light on the doors."], "a": 0, "ex": "Chờ đèn xanh <b>rồi mới</b> bấm nút → <b>không bấm cho đến khi</b> đèn xanh sáng (not … until).", "para": [["wait for green light before pressing", "do not press … until the green light is on"]], "trap": "<b>B</b> sai: đèn xanh sáng <b>trước</b>, rồi bấm nút cửa mới mở. <b>C</b> sai: bấm nút để <b>mở cửa</b>, không phải để <b>bật đèn xanh</b>."}, {"img": "../img/r4.jpg", "alt": "Gabrielle, Maria said your dad doesn't need to drive us. Her mum's going to give us a lift to the party so I'll meet you at her place at 8. Emma", "stem": "", "opts": ["Maria's mum will borrow a car to go to the party.", "Gabrielle's dad isn't going to drive to the party.", "Emma will meet them at Gabrielle's house."], "a": 1, "ex": "<b>your dad doesn't need to drive us</b> → bố của Gabrielle <b>sẽ không</b> chở các bạn đến bữa tiệc, vì mẹ Maria chở.", "para": [["your dad doesn't need to drive us", "Gabrielle's dad isn't going to drive"], ["give us a lift", "drive (us)"]], "trap": "<b>A</b> sai: tin nhắn không nói mẹ Maria <b>mượn xe</b>. <b>C</b> sai: \"her place\" = nhà của <b>Maria</b> (người vừa nhắc), không phải nhà Gabrielle."}, {"img": "../img/r5.jpg", "alt": "NO BICYCLES BEYOND THE YELLOW LINE", "stem": "", "opts": ["You mustn't ride your bicycle before reaching the yellow line.", "Bicycles are not permitted after you cross the yellow line.", "You can't cycle unless you are beyond the yellow line."], "a": 1, "ex": "<b>beyond</b> the yellow line = <b>sau / bên kia</b> vạch vàng → <b>qua vạch vàng</b> thì không được đi xe đạp.", "para": [["no bicycles", "bicycles are not permitted"], ["beyond the yellow line", "after you cross the yellow line"]], "trap": "<b>A</b> sai: ngược lại – <b>trước</b> vạch vàng vẫn được đi. <b>C</b> sai: ngược nghĩa – chỉ được đi <b>khi đã qua</b> vạch là sai."}];
+const box=document.getElementById('qs');
+const items=Q.map((d,k)=>{
+ const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});
+ const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABC'[j]),h('span',{},o)));
+ const right=h('div',{},d.stem?h('p',{class:'stem'},d.stem):null,h('div',{class:'opts'},btns));
+ const el=h('div',{class:'rp'},h('div',{class:'pic'},h('span',{class:'qn big'},k+1),h('img',{src:d.img,alt:d.alt})),right,h('div',{style:'grid-column:1/-1;display:flex;justify-content:flex-end'},mark),fb);
+ box.append(el);
+ const tbl='<table class="para"><tr><th>Trong đề (notice)</th><th>Trong đáp án đúng</th></tr>'+d.para.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>').join('')+'</table>';
+ return PK.choice(el,btns,d.a,fb,'<span class="k">Đáp án đúng: '+'ABC'[d.a]+'. '+d.opts[d.a]+'</span><br>'+d.ex+'<br><b>🔁 Synonym / Paraphrase:</b>'+tbl+'<span>❌ '+d.trap+'</span>',mark);
+});
+PK.quiz(box,items);
+</script>
+<script src="../../../lookup/lookup.js" defer></script>
+</body>
+</html>

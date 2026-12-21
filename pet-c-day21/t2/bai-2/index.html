@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 · Reading Part 1 · PET C Day 21 · Test 5 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day21.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day21.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 21 · Test 5</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 21 · HANDOUT · TEST 5</span><h1>Bài 2 · Reading Part 1</h1><p class="sub">Ready for B1 Preliminary for Schools · Test 5 · Paper 1 Reading · Part 1 · Questions 1–5 · tr. 84–85</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Reading – Part 1</span> Questions 1 – 5</h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p style="font-size:15px;color:var(--mute)">Làm cả 5 câu rồi bấm <b>Submit</b>. Sau khi nộp bài, đáp án đúng, giải thích và bảng <b>paraphrase</b> (từ trong đề ↔ từ trong đáp án) sẽ hiện ra.</p></div>
+<div id="qs"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Pre-reading</a><a href="../bai-3/">Bài 3 · Post-reading →</a></nav>
+</main></div>
+<script>
+const h=PK.h;
+const Q=[{"img": "../img/r1.jpg", "alt": "KEEP IN REFRIGERATOR AFTER OPENING", "stem": "", "opts": ["This food must always be kept in the fridge.", "Keep this in the fridge when the packet is open.", "Do not leave the refrigerator open."], "a": 1, "ex": "<b>after opening</b> = sau khi mở → khi gói đã mở thì <b>cất vào tủ lạnh</b>.", "para": [["keep in refrigerator", "keep this in the fridge"], ["after opening", "when the packet is open"]], "trap": "<b>A</b> sai: không phải <b>lúc nào</b> (always) cũng cất tủ lạnh – chỉ <b>sau khi mở</b>. <b>C</b> sai: \"opening\" là mở <b>gói thức ăn</b>, không phải mở <b>cửa tủ lạnh</b>."}, {"img": "../img/r2.jpg", "alt": "THERE IS A MINIMUM HEIGHT OF ONE METRE FOR THIS RIDE", "stem": "", "opts": ["You may ride if you are under one metre.", "This ride is no more than one metre high.", "You must be taller than one metre to ride."], "a": 2, "ex": "<b>minimum height</b> = chiều cao <b>tối thiểu</b> của <b>người chơi</b> → phải cao hơn 1 mét mới được chơi.", "para": [["a minimum height of one metre", "you must be taller than one metre"], ["for this ride", "to ride"]], "trap": "<b>A</b> sai: ngược nghĩa – dưới 1 mét thì <b>không</b> được chơi. <b>B</b> sai: chiều cao là của <b>người chơi</b>, không phải của <b>trò chơi</b>."}, {"img": "../img/r3.jpg", "alt": "Mum, I'm almost out of shampoo. If you go to the supermarket, could you get some for me? Laura", "stem": "", "opts": ["Laura's mother needs to go to the supermarket and buy Laura some shampoo.", "Laura will need another bottle of shampoo soon and hopes her mother will buy some.", "Laura tells her mother to buy her some shampoo because she has no more at home."], "a": 1, "ex": "<b>almost out of</b> = <b>sắp</b> hết (vẫn còn một ít) → sắp cần chai mới; <b>could you…?</b> là lời <b>nhờ</b> lịch sự → Laura <b>mong</b> mẹ mua giúp.", "para": [["I'm almost out of shampoo", "will need another bottle of shampoo soon"], ["If you go …, could you get some for me?", "hopes her mother will buy some"]], "trap": "<b>A</b> sai: mẹ không <b>cần phải</b> đi siêu thị – \"<b>if</b> you go\" = nếu mẹ có đi. <b>C</b> sai: \"<b>almost</b> out of\" = <b>sắp</b> hết, chưa hết hẳn; và Laura <b>nhờ</b>, không <b>ra lệnh</b>."}, {"img": "../img/r4.jpg", "alt": "End-of-term School Party. Please check our website after 15th June, for updated information.", "stem": "", "opts": ["For correct information, do not look at the website before 15th June.", "Please look at the website on 15th June.", "The website is not available until 15th June."], "a": 0, "ex": "Thông tin <b>cập nhật</b> chỉ có <b>sau ngày 15/6</b> → muốn có thông tin đúng thì <b>đừng xem trước</b> ngày 15/6.", "para": [["check our website after 15th June", "do not look at the website before 15th June"], ["updated information", "correct information"]], "trap": "<b>B</b> sai: \"<b>after</b> 15th June\" = sau ngày 15, không phải <b>đúng</b> ngày 15. <b>C</b> sai: trang web vẫn vào được, chỉ là <b>thông tin chưa cập nhật</b>."}, {"img": "../img/r5.jpg", "alt": "DO NOT ENTER! EXAM IN PROGRESS", "stem": "", "opts": ["You don't have to enter the room.", "No one is allowed to disturb the people in the room.", "Do not enter the room until the exam starts."], "a": 1, "ex": "<b>Exam in progress</b> = <b>đang thi</b> → không ai được vào <b>làm phiền</b> người đang thi.", "para": [["do not enter", "no one is allowed to (come in)"], ["exam in progress", "the people in the room (are doing an exam)"]], "trap": "<b>A</b> sai: \"don't have to\" = <b>không cần</b> (không bắt buộc) – còn biển báo là <b>cấm</b> (mustn't). <b>C</b> sai: bài thi <b>đã bắt đầu</b> (in progress), không phải \"chờ đến khi bắt đầu\"."}];
+const box=document.getElementById('qs');
+const items=Q.map((d,k)=>{
+ const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});
+ const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABC'[j]),h('span',{},o)));
+ const right=h('div',{},d.stem?h('p',{class:'stem'},d.stem):null,h('div',{class:'opts'},btns));
+ const el=h('div',{class:'rp'},h('div',{class:'pic'},h('span',{class:'qn big'},k+1),h('img',{src:d.img,alt:d.alt})),right,h('div',{style:'grid-column:1/-1;display:flex;justify-content:flex-end'},mark),fb);
+ box.append(el);
+ const tbl='<table class="para"><tr><th>Trong đề (notice)</th><th>Trong đáp án đúng</th></tr>'+d.para.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>').join('')+'</table>';
+ return PK.choice(el,btns,d.a,fb,'<span class="k">Đáp án đúng: '+'ABC'[d.a]+'. '+d.opts[d.a]+'</span><br>'+d.ex+'<br><b>🔁 Synonym / Paraphrase:</b>'+tbl+'<span>❌ '+d.trap+'</span>',mark);
+});
+PK.quiz(box,items);
+</script>
+<script src="../../../lookup/lookup.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 · Reading Part 1 · PET C Day 21 · Test 4 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day21.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day21.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 21 · Test 4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 21 · TEACHER LESSON · TEST 4</span><h1>Bài 2 · Reading Part 1</h1><p class="sub">Ready for B1 Preliminary for Schools · Test 4 · Paper 1 Reading · Part 1 · Questions 1–5 · tr. 64–65</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<div class="gv"><b>👩‍🏫 Hướng dẫn giáo viên</b><p>⏱ Cho HS làm <b>Reading Part 1</b> trong 6–8 phút (như thi thật), <b>không</b> bấm Submit trước. Sau đó Submit và <b>chấm sửa</b> từng câu: chỉ ra cụm paraphrase và lý do 2 đáp án còn lại sai.</p></div>
+<section class="card">
+<h2><span class="tag">Reading – Part 1</span> Questions 1 – 5</h2>
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p style="font-size:15px;color:var(--mute)">Làm cả 5 câu rồi bấm <b>Submit</b>. Sau khi nộp bài, đáp án đúng, giải thích và bảng <b>paraphrase</b> (từ trong đề ↔ từ trong đáp án) sẽ hiện ra.</p></div>
+<div id="qs"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Pre-reading</a><a href="../bai-3/">Bài 3 · Post-reading →</a></nav>
+</main></div>
+<script>
+const h=PK.h;
+const Q=[{"img": "../img/r1.jpg", "alt": "Library Reading Rooms – please put mobile phones on silent at all times", "stem": "", "opts": ["You must turn off your mobile phone before you get into the library.", "Mobile phones are not allowed in the reading rooms.", "Keep your mobile phones quiet when you are in the library."], "a": 2, "ex": "<b>put mobile phones on silent</b> = để điện thoại ở <b>chế độ im lặng</b> → giữ điện thoại <b>yên lặng</b> (quiet) khi ở trong thư viện.", "para": [["put mobile phones on silent", "keep your mobile phones quiet"], ["(Library Reading Rooms) at all times", "when you are in the library"]], "trap": "<b>A</b> sai: chỉ cần để <b>im lặng</b>, không phải <b>tắt máy</b> (turn off). <b>B</b> sai: điện thoại vẫn được mang vào, chỉ không được phát ra tiếng."}, {"img": "../img/r2.jpg", "alt": "Kay, your tennis coach rang to ask if you can put off the lesson to Saturday. Text him if you can't. Dad", "stem": "What did Kay's tennis coach do?", "opts": ["He rang to cancel the lesson on Saturday.", "He called to change their lesson.", "He texted to confirm the Saturday lesson."], "a": 1, "ex": "Huấn luyện viên <b>rang</b> (gọi điện) để hỏi có thể <b>put off</b> (dời) buổi học <b>sang thứ Bảy</b> không → gọi để <b>đổi lịch</b> buổi học.", "para": [["rang to ask", "called"], ["put off the lesson to Saturday", "change their lesson"]], "trap": "<b>A</b> sai: không <b>hủy</b> (cancel) – chỉ <b>dời sang</b> thứ Bảy. <b>C</b> sai: người nhắn tin (text) là <b>Kay</b> nếu không đi được; huấn luyện viên thì <b>gọi điện</b>."}, {"img": "../img/r3.jpg", "alt": "If red light shows, your snack is unavailable. Please, select another one.", "stem": "", "opts": ["Wait until the red light shows to choose a snack.", "Choose a different drink if the red light is on.", "If the red light is on, the machine is out of order."], "a": 1, "ex": "Đèn đỏ sáng = món đó <b>đã hết</b> (unavailable) → <b>chọn món khác</b> (select another one = choose a different one).", "para": [["if red light shows", "if the red light is on"], ["select another one", "choose a different (drink)"]], "trap": "<b>A</b> sai: không cần <b>chờ</b> đèn đỏ – đèn đỏ nghĩa là hết hàng. <b>C</b> sai: máy <b>không hỏng</b> (out of order), chỉ hết một món."}, {"img": "../img/r4.jpg", "alt": "Changing Rooms – Any personal item left in the lockers after 7 p.m. will be removed overnight", "stem": "", "opts": ["You may not find a thing if you left it in the locker yesterday.", "People's items in the lockers are stolen after 7 p.m.", "You must remove your items from lockers by 7 p.m."], "a": 0, "ex": "Đồ để trong tủ sau 7 giờ tối sẽ <b>bị dọn đi trong đêm</b> → nếu hôm qua bạn để quên đồ trong tủ, hôm nay <b>có thể không tìm thấy</b> nữa.", "para": [["any personal item left in the lockers", "a thing (you) left in the locker"], ["will be removed overnight", "you may not find (it) … (the next day)"]], "trap": "<b>B</b> sai: đồ bị <b>nhân viên dọn đi</b> (removed), không phải bị <b>trộm</b> (stolen). <b>C</b> sai: thông báo không bắt buộc (\"must\") – chỉ cảnh báo đồ sẽ bị dọn."}, {"img": "../img/r5.jpg", "alt": "Brad, can I borrow your walking boots for the hiking trip on Thursday? Mine don't fit me any more. Bring them to school on Wednesday if that's OK. Larry", "stem": "", "opts": ["Larry hasn't got suitable equipment for the hiking trip.", "Brad must buy Larry a pair of walking boots by Thursday.", "Larry wants to lend Brad his boots on Wednesday."], "a": 0, "ex": "Giày của Larry <b>không còn vừa</b> (don't fit me any more) → Larry <b>không có đồ phù hợp</b> cho chuyến đi bộ đường dài.", "para": [["mine don't fit me any more", "hasn't got suitable equipment"], ["walking boots", "equipment"]], "trap": "<b>B</b> sai: Larry hỏi <b>mượn</b> (borrow), không bắt Brad <b>mua</b>. <b>C</b> sai: ngược chiều – Larry <b>mượn</b> của Brad, không phải <b>cho Brad mượn</b> (lend)."}];
+const box=document.getElementById('qs');
+const items=Q.map((d,k)=>{
+ const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});
+ const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABC'[j]),h('span',{},o)));
+ const right=h('div',{},d.stem?h('p',{class:'stem'},d.stem):null,h('div',{class:'opts'},btns));
+ const el=h('div',{class:'rp'},h('div',{class:'pic'},h('span',{class:'qn big'},k+1),h('img',{src:d.img,alt:d.alt})),right,h('div',{style:'grid-column:1/-1;display:flex;justify-content:flex-end'},mark),fb);
+ box.append(el);
+ const tbl='<table class="para"><tr><th>Trong đề (notice)</th><th>Trong đáp án đúng</th></tr>'+d.para.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>').join('')+'</table>';
+ return PK.choice(el,btns,d.a,fb,'<span class="k">Đáp án đúng: '+'ABC'[d.a]+'. '+d.opts[d.a]+'</span><br>'+d.ex+'<br><b>🔁 Synonym / Paraphrase:</b>'+tbl+'<span>❌ '+d.trap+'</span>',mark);
+});
+PK.quiz(box,items);
+</script>
+<script src="../../../lookup/lookup.js" defer></script>
+</body>
+</html>
