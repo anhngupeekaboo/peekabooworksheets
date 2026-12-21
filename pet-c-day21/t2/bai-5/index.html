@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 · Pre-listening 2 – Vocabulary · PET C Day 21 · Test 5 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day21.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day21.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 21 · Test 5</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 21 · HANDOUT · TEST 5</span><h1>Bài 5 · Pre-listening 2 – Vocabulary</h1><p class="sub">Ready for B1 Preliminary for Schools · Test 5 · Listening Part 1 · 25 từ cấp độ PET · giọng đọc en-US Jenny</p></div><div class="mascot" aria-hidden="true">🎧</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Bảng từ vựng – 25 từ</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, bấm 💬 để nghe câu trong bài nghe. Nhãn <b>L1–L7</b> cho biết từ xuất hiện ở câu hỏi nào.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 5</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
+<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu trong đề. Dùng nút ← → hoặc phím mũi tên.</p></div>
+<div class="fc">
+<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
+<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
+<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
+</div>
+</section>
+<nav class="nav"><a href="../bai-4/">← Bài 4 · Pre-listening 1</a><a href="../bai-6/">Bài 6 · Listening Part 1 →</a></nav>
+</main></div>
+<script>
+const V=[["get changed", "phrase", "to put on different clothes", "thay đồ", "Oh! You've got changed.", "L1"], ["thick", "adjective", "wide; not thin", "dày, to bản", "Don't you think that belt's rather thick and heavy?", "L1"], ["go with", "phrasal verb", "to look good together", "hợp với", "It doesn't go with this light skirt.", "L1"], ["furniture", "noun", "things like chairs, tables and beds", "đồ nội thất", "Aunt Meg has moved all the sitting room furniture again!", "L2"], ["shelf (shelves)", "noun", "a flat board on a wall for putting things on", "kệ, giá", "Wasn't the clock between the shelves and the mirror?", "L2"], ["mirror", "noun", "a piece of glass in which you can see yourself", "gương", "…above the mirror.", "L2"], ["used to", "phrase", "something that was true in the past but not now", "đã từng", "I think it used to be above the mirror.", "L2"], ["the post", "noun", "letters and parcels that are delivered", "thư từ, bưu phẩm", "The post has come.", "L3"], ["parcel", "noun", "something wrapped in paper and sent by post", "bưu kiện", "There's a postcard for you, and a parcel.", "L3"], ["expect", "verb", "to think that something will arrive or happen", "chờ đợi, mong", "I'm expecting a letter from Sandra.", "L3"], ["bill", "noun", "a piece of paper that shows how much money you must pay", "hóa đơn", "They're probably just a couple of bills.", "L3"], ["gallery", "noun", "a building where people can look at paintings", "phòng tranh", "This gallery isn't very good!", "L4"], ["castle", "noun", "a large, strong old building with high walls", "lâu đài", "You see that one with the castle in it.", "L4"], ["background", "noun", "the part of a picture behind the main things", "phông nền, phía sau", "…look at the countryside in the background.", "L4"], ["vase", "noun", "a container for flowers", "bình hoa", "What do you think of the flowers in the vase?", "L4"], ["the big day", "phrase", "an important day (here: birthday)", "ngày trọng đại", "It's not long until the big day, Alice.", "L5"], ["jewellery", "noun", "rings, necklaces etc. that you wear", "trang sức", "I'd be pleased with some jewellery.", "L5"], ["spare time", "noun", "time when you are not working or studying", "thời gian rảnh", "I'm always looking for something new to do in my spare time.", "L6"], ["consider", "verb", "to think carefully about something", "cân nhắc", "Yes, I've considered it.", "L6"], ["keep fit", "phrase", "to stay healthy and strong", "giữ dáng, khỏe mạnh", "…something that helps to keep me fit.", "L6"], ["take up", "phrasal verb", "to start a new hobby", "bắt đầu (một sở thích)", "I think I'll take up swimming.", "L6"], ["beard", "noun", "hair that grows on a man's chin and cheeks", "râu quai nón", "Dad with his long hair and beard!", "L7"], ["moustache", "noun", "hair that grows above a man's top lip", "ria mép", "And a moustache!", "L7"], ["fashion", "noun", "a style that is popular at a time", "mốt, thời trang", "Long hair was the fashion.", "L7"], ["tidy", "adjective", "neat, with everything in order", "gọn gàng", "He was the only tidy one!", "L7"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PK.flashcards(V,'audio/');
+</script>
+<script src="../../../lookup/lookup.js" defer></script>
+</body>
+</html>
