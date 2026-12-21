@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 – Vocabulary · KET C Test 7 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+<style></style>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 7 · Reading</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET C · READY FOR A2 KEY · TEST 7</span><h1>Bài 1 · Vocabulary – 25 từ quan trọng</h1><p class="sub">25 từ trong Reading Test 7 (Parts 1–5) · Giọng đọc en-US Jenny</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Bảng từ vựng</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> (hoặc nút loa) để nghe phát âm, bấm 💬 để nghe câu trong đề. Nhãn cho biết từ xuất hiện ở đâu: <b>Part 1–5</b> = phần của bài Reading Test 7 nơi từ xuất hiện.</p>
+<p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
+<table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 7</th></tr></thead><tbody id="vt"></tbody></table>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
+<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự động đọc từ. Bấm vào thẻ để lật xem nghĩa. Dùng nút ← → hoặc phím mũi tên trên bàn phím.</p></div>
+<div class="fc">
+<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
+<div class="fcbar"><button class="btn ghost" type="button" id="fprev">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext">→</button></div>
+<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
+</div>
+</section>
+
+<section class="card" id="mcard">
+<h2><span class="tag">Phần 3</span> Matching – Word ↔ Definition</h2>
+<div class="rub"><p>👉 Bấm vào một <b>từ</b> ở cột trái rồi bấm vào <b>định nghĩa</b> đúng ở cột phải. 5 vòng, mỗi vòng 5 từ.</p><ul><li><b>Lần 1 – First Attempt:</b> làm tất cả rồi nộp → biết điểm và câu nào đúng ✓ / sai ✗ (chưa hiện đáp án).</li><li><b>Lần 2 – Retry:</b> chỉ làm lại những câu sai.</li><li><b>Lần 3 – Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="rounds"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 4</span> Listen &amp; Choose – Nghe và chọn từ</h2>
+<div class="rub"><p>🎧 Bấm ▶ để nghe từ, sau đó chọn từ đúng. 10 câu chọn ngẫu nhiên từ 25 từ – tải lại trang để có bộ câu mới.</p></div>
+<div class="qs" id="lq"></div>
+<div id="lqf"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 5</span> Complete the sentence – Điền từ vào câu trong đề</h2>
+<div class="rub"><p>✍️ Mỗi câu là câu thật trong đề Test 7, bị che mất 1 từ/cụm từ của bài. Bấm 💬 để nghe cả câu nếu cần, rồi gõ từ còn thiếu.</p></div>
+<div class="qs" id="fq"></div>
+<div id="fqf"></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 · Pre-reading →</a></nav>
+</main></div>
+<script>
+const V=[["theatre class", "noun", "a lesson where you learn to act", "lớp kịch", "Theatre class is on Saturday morning.", "Part 1"], ["drama", "noun", "acting and the theatre as a subject", "kịch, diễn xuất", "Do you know other students who like drama?", "Part 1"], ["opening times", "noun", "the hours when a place is open", "giờ mở cửa", "St John's Library opening times.", "Part 1"], ["admission", "noun", "permission to go into a place", "sự cho vào cửa", "No admissions after 18.30.", "Part 1"], ["registration", "noun", "putting your name on an official list", "sự đăng ký", "Online registration only!", "Part 1"], ["invitation", "noun", "a request to come to an event", "lời mời", "Thanks for the invitation to the cinema.", "Part 1"], ["clear the table", "phrase", "to take the plates and cups away after a meal", "dọn bàn", "Please clear the table after lunch.", "Part 1"], ["feed", "verb", "to give food to a person or an animal", "cho ăn", "Please feed the cat.", "Part 1"], ["climbing", "noun", "the sport of going up rocks or walls", "môn leo núi", "I've started doing a climbing course.", "Part 2"], ["instructor", "noun", "a person who teaches a sport or skill", "huấn luyện viên", "The instructor says he'll take us to a park.", "Part 2"], ["anxious", "adjective", "worried and nervous", "lo lắng", "I'm feeling a bit anxious.", "Part 2"], ["relax", "verb", "to rest and feel calm", "thư giãn", "The yoga helps me to relax.", "Part 2"], ["expect", "verb", "to think that something will happen", "mong đợi, nghĩ trước", "It's more difficult than I expected.", "Part 2"], ["fit", "adjective", "healthy and strong because you do exercise", "khỏe mạnh, cân đối", "I'm not very fit at the moment.", "Part 2"], ["folk singer", "noun", "a person who sings traditional or simple songs", "ca sĩ nhạc dân gian", "He is an American folk singer.", "Part 3"], ["record", "noun", "a disc with music on it", "đĩa nhạc", "He made some records 40 years ago.", "Part 3"], ["successful", "adjective", "doing well, getting what you want", "thành công", "He was not very successful.", "Part 3"], ["remain", "verb", "to stay the same", "vẫn (còn)", "He remained poor.", "Part 3"], ["documentary", "noun", "a film that gives facts about something real", "phim tài liệu", "A documentary about him won an Oscar.", "Part 3"], ["modest", "adjective", "not talking much about your own success", "khiêm tốn", "He remains a quiet, modest man.", "Part 3"], ["social network", "noun", "a website where people share messages and photos with friends", "mạng xã hội", "Facebook is the most famous social network.", "Part 4"], ["create", "verb", "to make something new", "tạo ra", "Mark Zuckerberg and his friends created it.", "Part 4"], ["profile", "noun", "a page with information about a person on a website", "trang cá nhân", "Users can make a personal profile.", "Part 4"], ["register", "verb", "to put your name on an official list", "đăng ký", "Facebook users must register before using the site.", "Part 4"], ["band practice", "noun", "the time when a music group plays together to get better", "buổi tập của ban nhạc", "I go to band practice twice a week.", "Part 5"]];
+const h=PK.h,au=i=>'audio/w'+String(i+1).padStart(2,'0')+'.mp3',ae=i=>'audio/e'+String(i+1).padStart(2,'0')+'.mp3';
+/* table */
+const vt=document.getElementById('vt');
+V.forEach((v,i)=>vt.append(h('tr',{},
+ h('td',{class:'n'},i+1),
+ h('td',{class:'w'},h('button',{class:'say',type:'button','aria-label':'Nghe '+v[0],onclick:()=>PK.play(au(i))},'🔊'),h('span',{style:'cursor:pointer',onclick:()=>PK.play(au(i))},v[0])),
+ h('td',{class:'pos'},v[1]),h('td',{},v[2]),h('td',{class:'vi'},v[3]),
+ h('td',{},h('button',{class:'say',type:'button','aria-label':'Nghe câu ví dụ',onclick:()=>PK.play(ae(i))},'💬'),h('i',{},v[4]),' ',h('span',{class:'pill',style:'font-size:12px;padding:1px 8px'},v[5])))));
+/* play all */
+let chain=null;const pa=document.getElementById('playall');
+pa.onclick=()=>{if(chain!==null){chain=null;PK.player.pause();pa.textContent='▶ Tự động đọc cả 25 từ';return}
+ chain=0;pa.textContent='⏸ Dừng';const rows=[...vt.children];
+ const next=()=>{if(chain===null)return;if(chain>=V.length){chain=null;pa.textContent='▶ Tự động đọc cả 25 từ';rows.forEach(r=>r.style.outline='');return}
+  rows.forEach(r=>r.style.outline='');rows[chain].style.outline='3px solid #5fd3a9';rows[chain].scrollIntoView({block:'nearest',behavior:'smooth'});
+  PK.player.onended=()=>{PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(au(chain))};
+ next()};
+/* flashcards */
+let order=V.map((_,i)=>i),fi=0,flipped=false;
+const fc=document.getElementById('fcard'),fcnt=document.getElementById('fcnt'),fauto=document.getElementById('fauto');
+const draw=(speak)=>{const i=order[fi],v=V[i];fc.innerHTML='';
+ if(!flipped)fc.append(h('div',{class:'fw'},v[0]),h('div',{class:'fp'},v[1]),h('div',{class:'flip'},'Bấm để lật 🔄'));
+ else fc.append(h('div',{class:'fw',style:'font-size:28px'},v[0]),h('div',{class:'fd'},v[2]),h('div',{class:'fv'},v[3]),h('div',{class:'fe'},'“'+v[4]+'”'),h('div',{class:'flip'},'Bấm để lật lại 🔄'));
+ fcnt.textContent=(fi+1)+' / '+V.length;if(speak&&fauto.checked)PK.play(au(i))};
+const go=d=>{fi=(fi+d+V.length)%V.length;flipped=false;draw(true)};
+fc.onclick=()=>{flipped=!flipped;draw(false)};fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.click()}};
+document.getElementById('fprev').onclick=()=>go(-1);document.getElementById('fnext').onclick=()=>go(1);
+document.getElementById('fsay').onclick=()=>PK.play(au(order[fi]));
+document.getElementById('fshuf').onclick=()=>{order=PK.shuffle(order);fi=0;flipped=false;draw(true)};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,button'))return;const r=fc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+draw(false);
+/* matching: 5 rounds x 5, three-stage flow */
+const tabs=document.getElementById('tabs'),rounds=document.getElementById('rounds');
+const R=[0,1,2,3,4].map(r=>PK.shuffle(V.map((_,i)=>i),777).slice(r*5,r*5+5));
+const panes=R.map((ids,r)=>{
+ const pane=h('div',{hidden:r>0});const L='ABCDE';
+ const defs=PK.shuffle(ids,r*97+13);
+ const words=ids.map(i=>h('button',{class:'mi word',type:'button'},h('span',{class:'lt'},'?'),h('span',{},V[i][0]),h('span',{class:'pb',style:'display:none'})));
+ const dbtn=defs.map((i,k)=>h('button',{class:'mi',type:'button'},h('span',{class:'lt'},L[k]),h('span',{},V[i][2],h('span',{class:'cor',hidden:true},' → '+V[i][0]+' · '+V[i][3]))));
+ pane.append(h('div',{class:'mt'},h('div',{class:'mcol'},words),h('div',{class:'mcol'},dbtn)));
+ let sel=null;const pick=ids.map(()=>-1);
+ const items=ids.map((id,k)=>{const lt=words[k].querySelector('.lt'),pb=words[k].querySelector('.pb');
+  const it={ok:false,locked:false,
+   answered:()=>pick[k]>=0,correct:()=>defs[pick[k]]===id,focus:()=>words[k].focus(),
+   mark:ok=>{words[k].classList.toggle('ok',ok);words[k].classList.toggle('bad',!ok);pb.style.display='grid';pb.style.background=ok?'var(--ok)':'var(--bad)';pb.textContent=ok?'✓':'✗'},
+   lock:b=>{it.locked=b;words[k].disabled=b},
+   retry:()=>{pick[k]=-1;lt.textContent='?';words[k].classList.remove('bad');pb.style.display='none'},
+   reveal:()=>{lt.textContent=L[defs.indexOf(id)];if(!it.ok){words[k].classList.remove('bad');words[k].style.outline='3px dashed var(--ok)'}dbtn.forEach(d=>{d.querySelector('.cor').hidden=false;d.disabled=true})},
+   reset:()=>{pick[k]=-1;it.ok=false;it.locked=false;words[k].disabled=false;words[k].className='mi word';words[k].style.outline='';lt.textContent='?';pb.style.display='none';dbtn.forEach(d=>{d.querySelector('.cor').hidden=true;d.disabled=false})}};
+  return it});
+ words.forEach((w,k)=>w.onclick=()=>{if(items[k].locked)return;words.forEach(x=>x.classList.remove('sel'));sel=k;w.classList.add('sel');PK.play(au(ids[k]))});
+ dbtn.forEach((d,j)=>d.onclick=()=>{if(sel===null||d.disabled)return;const prev=pick.indexOf(j);
+  if(prev>=0&&prev!==sel){if(items[prev].locked){PK.toast('Định nghĩa này đã được nối đúng rồi!');return}pick[prev]=-1;words[prev].querySelector('.lt').textContent='?'}
+  pick[sel]=j;words[sel].querySelector('.lt').textContent=L[j];words[sel].classList.remove('sel');sel=null});
+ PK.flow(pane,items,{unit:'từ'});
+ rounds.append(pane);return pane});
+const tb=R.map((_,r)=>h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(r===0),onclick:()=>{panes.forEach((p,i)=>p.hidden=i!==r);tb.forEach((t,i)=>t.setAttribute('aria-selected',String(i===r)))}},'Vòng '+(r+1)));
+tabs.append(...tb);
+/* listen & choose (three-stage flow) */
+const lq=document.getElementById('lq');
+const pickIds=PK.shuffle(V.map((_,i)=>i)).slice(0,10);
+const LD=pickIds.map(id=>{const others=PK.shuffle(V.map((_,i)=>i).filter(i=>i!==id)).slice(0,2);const opts=PK.shuffle([id,...others]);
+ return {q:'<button class="play" type="button" data-src="'+au(id)+'" aria-label="Nghe" style="width:44px;height:44px;vertical-align:middle">▶</button> Nghe và chọn từ bạn nghe được.',opts:opts.map(o=>V[o][0]),a:opts.indexOf(id),ex:'<b>'+V[id][0]+'</b> – '+V[id][3]+' · <i>'+V[id][2]+'</i>'}});
+lq.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b)PK.play(b.dataset.src)});
+PK.flow(document.getElementById('lqf'),PK.mcq(lq,LD),{});
+/* complete the sentence (gap fill) */
+const FQ=[{"i": 1, "ans": "drama", "pre": "Do you know other students who like ", "post": "?"}, {"i": 3, "ans": "admissions", "pre": "No ", "post": " after 18.30."}, {"i": 4, "ans": "registration", "pre": "Online ", "post": " only!"}, {"i": 7, "ans": "feed", "pre": "Please ", "post": " the cat."}, {"i": 10, "ans": "anxious", "pre": "I'm feeling a bit ", "post": "."}, {"i": 11, "ans": "relax", "pre": "The yoga helps me to ", "post": "."}, {"i": 13, "ans": "fit", "pre": "I'm not very ", "post": " at the moment."}, {"i": 16, "ans": "successful", "pre": "He was not very ", "post": "."}, {"i": 18, "ans": "documentary", "pre": "A ", "post": " about him won an Oscar."}, {"i": 19, "ans": "modest", "pre": "He remains a quiet, ", "post": " man."}, {"i": 22, "ans": "profile", "pre": "Users can make a personal ", "post": "."}, {"i": 23, "ans": "register", "pre": "Facebook users must ", "post": " before using the site."}];
+const fq=document.getElementById('fq');
+const fItems=FQ.map((d,k)=>{const v=V[d.i];
+ const inp=PK.mkGap(Math.max(6,d.ans.length*0.7+2));
+ const fb=h('div',{class:'fb',hidden:true,html:'<span class="k">'+d.ans+'</span> – '+v[3]+' · <i>'+v[2]+'</i>'});
+ const el=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},k+1),h('div',{},h('button',{class:'say',type:'button','aria-label':'Nghe câu',onclick:()=>PK.play(ae(d.i))},'💬'),' ',d.pre,inp,d.post)),fb);
+ fq.append(el);
+ return PK.gapItem(inp,{a:[d.ans],ex:1},{fb,hintOnRetry:true})});
+PK.flow(document.getElementById('fqf'),fItems,{unit:'câu'});
+
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
