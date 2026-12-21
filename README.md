@@ -29,9 +29,9 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 - **Học sinh:** mở link → nhập Họ tên Tiếng Việt + Nickname (nhớ trên máy) →
   điểm Lần 1 và kết quả cuối tự gửi về Sheet. Đi tiếp sang các bài con trong
   cùng thư mục vẫn giữ chế độ giao bài.
-- **Google Sheet:** mỗi học sinh một tab "Họ tên (Nickname)", bảng thống kê
-  theo tuần (Thứ Hai → Chủ Nhật) bên phải; tab "📋 Tất cả" và "📊 Theo tuần"
-  tổng hợp cả lớp.
+- **Google Sheet:** mỗi tuần (Thứ Hai → Chủ Nhật) một tab "Tuần 21.12 – 27.12.2026"
+  ghi tất cả học sinh luyện tập trong tuần (mỗi phần bài một dòng), bên phải có
+  bảng thống kê từng học sinh: số bài, tổng câu đúng, điểm trung bình.
 - **Điểm lấy từ đâu:** engine `PK.flow` (mọi `peek.js`) và bài thi thử
   (`exam.js`) phát sự kiện `pk:score`. Trang tự viết script được đọc từ thông
   báo "Lần 1: … 7/10", "Kết quả: 9/10". Trang không có điểm tự chấm (flashcards)

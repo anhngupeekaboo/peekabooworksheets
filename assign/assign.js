@@ -7,7 +7,7 @@
 
    Student: opening that link asks for the Vietnamese full name + nickname once,
    then every score the page shows is sent to the teacher's sheet (one tab per
-   student, weekly summary).
+   week with every student who practised, plus a per-student summary).
 
    Scores come from a 'pk:score' event on document
    (detail: {el|label, stage:'first'|'retry'|'final'|'exam', score, total}),
@@ -252,7 +252,7 @@
   function teacherDialog() {
     var cur = endpoint(), cls = LS.getItem('pka-class') || '';
     var sheet = LS.getItem('pka-sheet') || '';
-    var m = modal('<h3>📤 Giao bài cho học sinh</h3><p><small>Học sinh mở link, nhập <b>Họ tên + Nickname</b>, làm bài. Điểm tự ghi vào Google Sheet: mỗi học sinh một tab, có thống kê theo tuần.</small></p>' +
+    var m = modal('<h3>📤 Giao bài cho học sinh</h3><p><small>Học sinh mở link, nhập <b>Họ tên + Nickname</b>, làm bài. Điểm tự ghi vào Google Sheet: mỗi tuần một tab, thống kê tất cả học sinh luyện tập trong tuần.</small></p>' +
       '<label for="pka-c">Lớp (không bắt buộc)</label><input id="pka-c" placeholder="VD: Flyers C – Thứ 3/5" value="' + esc(cls) + '">' +
       '<label for="pka-t">Tên bài giao</label><input id="pka-t" value="' + esc(pageTitle()) + '">' +
       '<div class="pka-row"><button type="button" class="pka-b pka-mk">🔗 Tạo link giao bài</button>' +
