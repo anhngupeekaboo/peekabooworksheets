@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 · Listening – Part 1 · TEST 7 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+<style>
+.form{border:3px solid #33304a;border-radius:6px;background:#fff;padding:18px 18px 8px;max-width:720px;margin:10px auto}
+.form h3{text-align:center;margin:0 0 14px;font-weight:900;letter-spacing:.5px;font-size:19px}
+.frow{display:grid;grid-template-columns:1fr minmax(220px,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed #e4e0ea}
+.frow:last-child{border-bottom:0}
+.frow .n{font-weight:900;margin-right:6px}
+.frow .gap{width:100%!important;max-width:240px}
+.frow .fb{grid-column:1/-1;margin-top:4px}
+@media (max-width:560px){.frow{grid-template-columns:1fr}}
+.pic2{display:block;width:100%;max-width:720px;margin:12px auto 0;border-radius:14px}
+#ts[hidden]{display:none}
+.tscript p{margin:6px 0;line-height:1.75}
+.qa{margin:6px 0 2px}.qa audio{width:100%;max-width:420px;height:36px}.qi{color:var(--mute);font-size:15px;font-style:italic}.tsq{margin-top:8px;background:#fffbe8;border-radius:10px;padding:8px 12px}.tsq p{margin:4px 0;line-height:1.6}.tsq .sp{font-weight:900;color:#7a5b00;margin-right:4px}.p1i{width:100%;max-width:520px;display:block;margin:6px 0}#qs .opts{grid-template-columns:repeat(3,1fr)}</style></head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 7 · Listening</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET C · READY FOR A2 KEY · TEST 7</span><h1>Bài 2 · Listening – Part 1</h1><p class="sub">Test 7 · trang 138–139 · Track 31 · Questions 1–5 · chọn tranh đúng</p></div><div class="mascot" aria-hidden="true">🖼️</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Listening – Part 1</span> Questions 1 – 5</h2>
+<div class="rub"><p><b>For each question, choose the correct picture.</b></p><p style="font-size:15px;color:var(--mute)">Mỗi câu có audio riêng (nghe 2 lần như đề thật). Nhìn 3 tranh trước khi nghe!</p><ul><li><b>Lần 1 – First Attempt:</b> làm tất cả rồi nộp → biết điểm và câu nào đúng ✓ / sai ✗ (chưa hiện đáp án).</li><li><b>Lần 2 – Retry:</b> chỉ làm lại những câu sai.</li><li><b>Lần 3 – Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul><p style="font-size:15px;color:var(--mute)">Ở <b>Final Review</b>, transcript hiện ra: <span class="hl">xanh</span> = đáp án · <span class="trap">hồng</span> = bẫy.</p></div>
+<div class="qs" id="qs"></div>
+<div id="fm"></div>
+</section>
+<nav class="nav"><a href="../bai-1/">← Bài 1 · Vocabulary</a><a href="../bai-3/">Bài 3 · Part 2 →</a></nav>
+</main></div>
+<script>
+const D=[{"q": "<b>How many children went to the zoo?</b><div class=\"qa\"><audio controls preload=\"none\" src=\"audio/q1.mp3\"></audio></div><img class=\"p1i\" src=\"../assets/img/q1.jpg\" alt=\"Pictures A B C\">", "opts": ["A", "B", "C"], "a": 1, "ex": "<i>No, 10 stayed at school so <b>there were 15 of us</b>.</i> ❌ C: <b>10</b> bạn ở lại trường. ❌ A: <b>12</b> là số chim cánh cụt.<div class=\"tsq\"><b>📝 Transcript</b><p><span class=\"sp\">Boy:</span> Did you like the school trip Lisa? Did everyone in the class go?</p><p><span class=\"sp\">Lisa:</span> No, <span class=\"trap\">10 stayed at school</span> so <span class=\"hl\">there were 15 of us</span>. It was great.</p><p><span class=\"sp\">Boy:</span> What did you all see?</p><p><span class=\"sp\">Lisa:</span> We saw lions and tigers and <span class=\"trap\">a group of 12 penguins</span>.</p></div>"}, {"q": "<b>Where is Martin's pen?</b><div class=\"qa\"><audio controls preload=\"none\" src=\"audio/q2.mp3\"></audio></div><img class=\"p1i\" src=\"../assets/img/q2.jpg\" alt=\"Pictures A B C\">", "opts": ["A", "B", "C"], "a": 2, "ex": "<i>What's that <b>under your book</b>? – Oh, yes. There it is!</i> → bút ở dưới quyển sách (trên bàn). ❌ A: <i>I left it on the table</i> nhưng không thấy. ❌ B: <i>under the table</i> – không phải.<div class=\"tsq\"><b>📝 Transcript</b><p><span class=\"sp\">Martin:</span> Oh no! I've lost my pen. It was just here a minute ago!</p><p><span class=\"sp\">Girl:</span> Perhaps it's <span class=\"trap\">under the table</span>?</p><p><span class=\"sp\">Martin:</span> Hmm, no, I'm sure I left it on the table.</p><p><span class=\"sp\">Girl:</span> What's that <span class=\"hl\">under your book</span>?</p><p><span class=\"sp\">Martin:</span> Oh, yes. There it is! Thanks.</p></div>"}, {"q": "<b>How much is the video game?</b><div class=\"qa\"><audio controls preload=\"none\" src=\"audio/q3.mp3\"></audio></div><img class=\"p1i\" src=\"../assets/img/q3.jpg\" alt=\"Pictures A B C\">", "opts": ["A", "B", "C"], "a": 1, "ex": "<i>It's usually thirty-nine pounds but there's a special offer. <b>It's twenty-nine pounds today.</b></i> ❌ C: £39 là giá <b>thường ngày</b>. ❌ A: rẻ hơn <b>10</b> bảng.<div class=\"tsq\"><b>📝 Transcript</b><p><span class=\"sp\">Boy:</span> Dad, will you buy me this video game?</p><p><span class=\"sp\">Dad:</span> How much is it? I don't want to spend more than thirty pounds.</p><p><span class=\"sp\">Boy:</span> Well, it's usually <span class=\"trap\">thirty-nine pounds</span> but there's a special offer. <span class=\"hl\">It's twenty-nine pounds today</span>.</p><p><span class=\"sp\">Dad:</span> Oh yes, it's <span class=\"trap\">ten pounds</span> cheaper than usual. Lucky you!</p></div>"}, {"q": "<b>What will the girl make?</b><div class=\"qa\"><audio controls preload=\"none\" src=\"audio/q4.mp3\"></audio></div><img class=\"p1i\" src=\"../assets/img/q4.jpg\" alt=\"Pictures A B C\">", "opts": ["A", "B", "C"], "a": 0, "ex": "<i>I want to do something sweet. <b>Can I make some biscuits?</b> – Yes, OK</i>. ❌ C: <i>chicken soup</i> – cô bé từ chối. ❌ B: <i>I made a cake</i> – mẹ đã làm bánh rồi.<div class=\"tsq\"><b>📝 Transcript</b><p><span class=\"sp\">Girl:</span> Can we do some cooking together?</p><p><span class=\"sp\">Mum:</span> Yes, OK. Do you want to help with the <span class=\"trap\">chicken soup</span>?</p><p><span class=\"sp\">Girl:</span> No. I want to do something sweet. <span class=\"hl\">Can I make some biscuits?</span></p><p><span class=\"sp\">Mum:</span> Yes, OK, but we can have them for dinner. I made <span class=\"trap\">a cake</span> for lunch.</p></div>"}, {"q": "<b>What's the weather like?</b><div class=\"qa\"><audio controls preload=\"none\" src=\"audio/q5.mp3\"></audio></div><img class=\"p1i\" src=\"../assets/img/q5.jpg\" alt=\"Pictures A B C\">", "opts": ["A", "B", "C"], "a": 2, "ex": "<i>it's still cold and <b>very cloudy</b></i>, và <i>it's <b>stopped snowing</b></i>. ❌ B: tuyết đã ngừng rơi. ❌ A: không nói mưa.<div class=\"tsq\"><b>📝 Transcript</b><p><span class=\"sp\">Girl:</span> Dave, <span class=\"trap\">it's stopped snowing</span>. Let's go out to the shops.</p><p><span class=\"sp\">Dave:</span> I'm watching a film now. Anyway, <span class=\"hl\">it's still cold and very cloudy</span>.</p><p><span class=\"sp\">Girl:</span> Oh OK. Shall we go tomorrow then?</p><p><span class=\"sp\">Dave:</span> Yes, all right.</p></div>"}];
+PK.flow(document.getElementById('fm'),PK.mcq(document.getElementById('qs'),D,1),{});
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

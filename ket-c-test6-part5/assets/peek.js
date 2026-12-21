@@ -59,7 +59,7 @@ PK.mcq=(container,data,startNo=1)=>{
  return data.map((d,k)=>{
   const mark=h('span',{class:'mark'});
   const fb=h('div',{class:'fb',hidden:true});
-  const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABCD'[j]),h('span',{},o)));
+  const btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},'ABCDEFGH'[j]),h('span',{},o)));
   const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},startNo+k),h('div',{html:d.q}),mark),h('div',{class:'opts'},btns),fb);
   container.append(q);
   let sel=-1;
@@ -68,7 +68,7 @@ PK.mcq=(container,data,startNo=1)=>{
    mark:(ok)=>{q.classList.toggle('ok',ok);q.classList.toggle('bad',!ok);mark.className='mark '+(ok?'ok':'bad');mark.textContent=ok?'✓ Đúng':'✗ Sai'},
    lock:(b)=>{it.locked=b;btns.forEach(x=>x.disabled=b);q.classList.toggle('lock',b&&it.ok)},
    retry:()=>{sel=-1;btns.forEach(x=>{x.setAttribute('aria-pressed','false')});q.classList.remove('bad');mark.textContent=''},
-   reveal:()=>{q.classList.add('final');btns.forEach((x,j)=>{x.classList.toggle('right',j===d.a);x.classList.toggle('wrong',j===sel&&j!==d.a)});fb.hidden=false;fb.innerHTML='<span class="k">Đáp án: '+'ABCD'[d.a]+'. '+d.opts[d.a]+'</span><br>'+d.ex},
+   reveal:()=>{q.classList.add('final');btns.forEach((x,j)=>{x.classList.toggle('right',j===d.a);x.classList.toggle('wrong',j===sel&&j!==d.a)});fb.hidden=false;fb.innerHTML='<span class="k">Đáp án: '+'ABCDEFGH'[d.a]+'. '+d.opts[d.a]+'</span><br>'+d.ex},
    reset:()=>{sel=-1;it.ok=false;it.lock(false);q.className='q';mark.textContent='';fb.hidden=true;btns.forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('right','wrong')})}};
   btns.forEach((b,j)=>b.addEventListener('click',()=>{if(it.locked)return;sel=j;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===j)))}));
   return it;
