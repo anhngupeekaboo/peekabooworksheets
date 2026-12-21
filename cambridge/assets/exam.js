@@ -386,8 +386,17 @@ EX.print=async(V,part,kind,level)=>{
  const tmp=h('style');try{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs)if(r.media&&/print/.test(r.media.mediaText))for(const x of r.cssRules)if(!/^@page/.test(x.cssText))tmp.textContent+=x.cssText+'\n'}}catch(e){}
  document.head.append(tmp);
  pa.style.cssText='display:block;position:absolute;left:-9999px;top:0;width:186mm';
- const maxH=255*96/25.4;
- pa.querySelectorAll('.psec').forEach(sec=>{sec.style.zoom='';const hh=sec.scrollHeight;if(hh>maxH&&hh<maxH*1.8)sec.style.zoom=(maxH/hh*0.97).toFixed(3)});
+ const maxH=262*96/25.4;
+ const H=e=>e.getBoundingClientRect().height;
+ pa.querySelectorAll('.psec').forEach(sec=>{sec.style.zoom='';const hh=H(sec);if(hh>maxH*1.8)return;
+  /* fit the part to one page: shrink a long part, enlarge a short one, then spread the questions */
+  const pics=!!sec.querySelector('.ppages');if(pics&&hh<=maxH)return;
+  let z=Math.max(.55,Math.min(pics?1:1.25,maxH/hh*0.99));sec.style.zoom=z;
+  for(let k=0;k<3;k++){const h2=H(sec);if(h2<=maxH*0.985)break;z*=maxH/h2*0.97;sec.style.zoom=z}
+  const gaps=pics?[]:[...sec.querySelectorAll('ol.pq>li,.pdlg>p,.popts tr,.pdopts>div,.pl.wide,.ptext>p,.pstory>p,.pnote+*')];
+  const free=(maxH*0.99-H(sec))/z;
+  if(gaps.length&&free>20){const add=Math.min(48,free/gaps.length);gaps.forEach(g=>{const m=parseFloat(getComputedStyle(g).marginBottom)||0;g.style.marginBottom=(m+add)+'px'})}
+  for(let k=0;k<3;k++){const h3=H(sec);if(h3<=maxH*0.985)break;z*=maxH/h3*0.97;sec.style.zoom=z}});
  pa.style.cssText='';tmp.remove();
  document.body.classList.add('printing');
  const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';window.removeEventListener('afterprint',done)};
