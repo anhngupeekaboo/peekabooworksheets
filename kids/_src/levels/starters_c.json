@@ -1,0 +1,219 @@
+{
+ "slug": "starters-c",
+ "book": "STARTERS C",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "MY BEDROOM",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "VERBS",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "THE BEACH",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "fix": {},
+ "max": 18,
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "My bedroom",
+   "emoji": "🛏️",
+   "guids": [
+    "d836808dfce64cf28bf46fb670f7c47e",
+    "2f2a9caeb52347c58ac474b84f0efea8",
+    "00141e74e47446849aaff2e4bbb7f6c6",
+    "c8013594054a4e95b0d5068b35f23611",
+    "34bfd8167cd64227b943eb24f2e7e260"
+   ]
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "Things in my bedroom",
+   "emoji": "🧸",
+   "guids": [
+    "d836808dfce64cf28bf46fb670f7c47e",
+    "2f2a9caeb52347c58ac474b84f0efea8",
+    "00141e74e47446849aaff2e4bbb7f6c6",
+    "c8013594054a4e95b0d5068b35f23611",
+    "34bfd8167cd64227b943eb24f2e7e260",
+    "1675acfbfbdd40c8adc0f61f36136661",
+    "8f7e93823f2a4169b7719aed8d9e1ab3",
+    "17de2f66d3bf465988764a211fae21f5",
+    "6f950d08ec7d4160a2a5d4031635cd55",
+    "bff54ecced804e43b24f2c95b0c47ca5"
+   ],
+   "review": true
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "On, in, under, next to",
+   "emoji": "📦",
+   "guids": [
+    "1675acfbfbdd40c8adc0f61f36136661",
+    "8f7e93823f2a4169b7719aed8d9e1ab3"
+   ]
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "Where is the rug?",
+   "emoji": "🎤",
+   "guids": [
+    "17de2f66d3bf465988764a211fae21f5",
+    "6f950d08ec7d4160a2a5d4031635cd55",
+    "bff54ecced804e43b24f2c95b0c47ca5"
+   ],
+   "pres": true
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "What can the monkey do?",
+   "emoji": "🐒",
+   "guids": [
+    "2f5410363d3743108fee138038d036e1",
+    "9e09f88188e145fe8e9f5ec754c7ce8c",
+    "805a2c754c3340a4ab757cd8d82b69b5",
+    "677377e6c0014a4fb5371eb2222dd109"
+   ]
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "The duck can swim",
+   "emoji": "🦆",
+   "guids": [
+    "01ecff7e3f5445208928084b1ce1882f"
+   ]
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "The monkey can climb",
+   "emoji": "🧗",
+   "guids": [
+    "1acf05abdcd04ef49d2772dc6dd4d98a"
+   ]
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "Can the duck dance?",
+   "emoji": "🎤",
+   "guids": [
+    "63bd9c778a614b48b326cddd072b7ab6"
+   ],
+   "pres": true
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "At the beach",
+   "emoji": "🏖️",
+   "guids": [
+    "689fb7d3db824e7e913bcb7186d7ff35",
+    "d924be56342b45ac9dd0ca3e5e81ac54",
+    "6ba0ac8af4f04c50b23a75547a356dc5",
+    "2485db1312344daeb3952897a6c91f06"
+   ]
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "There is a crab on the beach",
+   "emoji": "🦀",
+   "guids": [
+    "527bff0c7fb4470dab183d2341e32d64"
+   ]
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "What can you make?",
+   "emoji": "🏰",
+   "guids": [
+    "32e662f12b7f4d5d867965f1758c59e4"
+   ]
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "I go to the beach",
+   "emoji": "🎤",
+   "guids": [
+    "3869985e668b4933ad0b46a354632e91",
+    "cfd71e1536d84e46ad75683e8fba18ef"
+   ],
+   "pres": true
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hello everyone!",
+   "This is my bedroom.",
+   "There is a big bed.",
+   "There are two pillows and one blanket on the bed.",
+   "I sleep on the bed.",
+   "There is a brown desk next to the bed.",
+   "There are some notebooks and some pens on the desk.",
+   "I study at the desk.",
+   "There is a black chair next to the desk.",
+   "There is a bag on the chair.",
+   "I sit on the chair.",
+   "There is a toy box between the desk and the bed.",
+   "There are some toys in the toy box.",
+   "I play with the toys.",
+   "There is a small shelf next to the picture.",
+   "There are some books on the shelf.",
+   "I read the books.",
+   "There is a white cabinet next to the shelf.",
+   "There are some clothes in the cabinet.",
+   "There is a picture on the wall.",
+   "There is a rug under the bed.",
+   "There is a window next to the desk."
+  ],
+  "2": [
+   "Hello everyone, my name is Mimi. Today I will talk about what people and animals can and can't do.",
+   "The boy can draw, but he can't cook.",
+   "The girl can read, but she can't fly.",
+   "The monkey can climb, but it can't swim.",
+   "The giraffe can walk, but it can't jump.",
+   "The seal can swim, but it can't run.",
+   "The parrot can talk, but it can't write.",
+   "The lion can jump, but it can't sing.",
+   "The snake can climb, but it can't walk.",
+   "The duck can swim, but it can't dance.",
+   "I can sing, but I can't fly.",
+   "I can write, but I can't cook.",
+   "Thank you for listening!"
+  ],
+  "3": [
+   "I go to the beach.",
+   "There are crabs on the beach.",
+   "I can find the crabs.",
+   "There are shells on the beach.",
+   "I can collect the shells.",
+   "There is a boat on the sea.",
+   "I can sail the boat.",
+   "There is an ice cream on the beach.",
+   "I can eat the ice cream.",
+   "There is a ball on the beach.",
+   "I can play with the ball.",
+   "There is a hat on the beach.",
+   "I can put on my hat.",
+   "There is a bucket and a spade on the beach.",
+   "I can make a sandcastle."
+  ]
+ }
+}
