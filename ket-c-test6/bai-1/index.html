@@ -113,5 +113,6 @@ const lqMount=h('div',{});lq.after(lqMount);
 const proxy=[...Array(10)].map((_,k)=>({get el(){return lqItems[k].el},answered:()=>lqItems[k].answered(),correct:()=>lqItems[k].correct(),lock:b=>lqItems[k].lock(b),reveal:o=>lqItems[k].reveal(o),reset:()=>lqItems[k].reset()}));
 let first=true;PK.quiz(lqMount,proxy.map((p,k)=>Object.assign(p,{reset:()=>{if(k===0&&!first)buildLQ();first=false;lqItems[k].reset()}})));
 </script>
+<script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>

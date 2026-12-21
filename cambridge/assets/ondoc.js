@@ -115,3 +115,47 @@ async function paint(V,part,mount,mode){
  return {items,manual:null,card,showT:()=>{if(tb)tb.hidden=false}};
 }
 })();
+/* ===== Starters spec ("Cách xử lí từng dạng bài"):
+   the practice page stays as it was; only the answer review is richer:
+   explanations open at once when Lần 1 is all correct, and Final Review opens the transcript with
+   the answer lines highlighted and a replay button that plays just that question's part of the audio ===== */
+(()=>{
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k.startsWith('on'))e[k]=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}e.append(...c.flat().filter(x=>x!=null));return e};
+const F0=PK.flow;
+PK.flow=(mount,items,opt={})=>{
+ const o2=Object.assign({},opt,{
+  onStage:s=>{opt.onStage&&opt.onStage(s);mount.dispatchEvent(new CustomEvent('pkstage',{detail:s,bubbles:true}))},
+  onCheck:(st,sc)=>{opt.onCheck&&opt.onCheck(st,sc);
+   if(st==='first'&&sc===items.length){const b=mount.querySelector('.sbar .btns');const f=b&&b.children[2];if(f)setTimeout(()=>{f.click();PK.toast&&PK.toast('🎉 Đúng hết ngay lần đầu! Đọc giải thích bên dưới nhé.')},400)}}});
+ return F0(mount,items,o2)};
+const R1=EX.renderPart;
+EX.renderPart=async(V,part,mount,mode)=>{
+ const r=await R1(V,part,mount,mode);
+ try{spec(part,r,mode)}catch(e){console.error('starters spec',e)}
+ return r};
+function qOf(part,r){
+ const all=part.items||[],qs=all.filter(q=>!q.example);
+ if(part.type==='cloze'){const ord=[...String(part.text||'').matchAll(/\[\[(\d+)\]\]/g)].map(m=>+m[1]);
+  const by=Object.fromEntries(all.map(q=>[q.no,q]));const seq=ord.map(n=>by[n]).filter(q=>q&&!q.example);
+  return r.items.map((it,k)=>seq[k]||null)}
+ if(part.names)return r.items.map(it=>all.find(q=>q.text===(it.el&&it.el.textContent))||null);
+ return r.items.map((it,k)=>it.q||qs[k]||null)}
+function spec(part,r,mode){
+ const card=r.card;if(!card)return;card.classList.add('st');
+ const qmap=qOf(part,r);
+ const au=card.querySelector('.aud audio');let stopAt=null;
+ const play=(s,e)=>{if(!au)return;au.pause();au.currentTime=s;stopAt=e;au.play().catch(()=>{})};
+ if(au)au.addEventListener('timeupdate',()=>{if(stopAt!=null&&au.currentTime>=stopAt){au.pause();stopAt=null}});
+ if(au)au.addEventListener('seeking',()=>{if(stopAt!=null&&Math.abs(au.currentTime-stopAt)>40)stopAt=null});
+ const segs=part.segs||{};
+ const kind=part.kind;
+ /* transcript: replay per question + highlighted answer lines */
+ const ts=card.querySelector('.tscript');
+ if(ts&&au){ts.querySelectorAll('i').forEach(i=>{const m=i.textContent.trim().match(/^(\d+)|^Example/i);if(!m)return;const n=m[1]||'0';const sg=segs[n];if(!sg)return;
+   i.before(h('button',{type:'button',class:'odplay',title:'Nghe lại đoạn này',onclick:()=>play(sg[0],sg[1])},'🔁 Nghe lại '+(n==='0'?'ví dụ':'câu '+n)),' ')});
+  if(!ts.querySelector('i')&&segs['0']){}
+  ts.querySelectorAll('mark.tq').forEach(m=>{const sg=segs[m.dataset.q];if(sg){m.title='Bấm để nghe lại đoạn câu '+m.dataset.q;m.onclick=()=>play(sg[0],sg[1])}})}
+ card.addEventListener('pkstage',e=>{const s=e.detail;
+  if(s==='final'&&ts){ts.hidden=false;const tb=ts.previousElementSibling;if(tb)tb.hidden=false}});
+}
+})();

@@ -1,0 +1,29 @@
+/* ket.css – KET add-on styles */
+/* Reading Part 3: 2 columns */
+@media (min-width:900px){
+ .k2col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+ .k2col .kleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;margin-top:12px}
+ .k2col .sheet{grid-template-columns:1fr!important}
+}
+/* Reading Part 2: 3 texts side by side / tabs */
+.kstory3 .ktabs{display:none}
+.kstory3 .k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kstory3 .ktx{border-left:3px solid #f0c24b;padding-left:10px}
+.kstory3 .ktx h4{margin-top:4px!important}
+@media (max-width:900px){
+ .kstory3{position:sticky;top:46px;z-index:4;max-height:46vh;overflow:auto}
+ .kstory3 .ktabs{display:flex;gap:6px;position:sticky;top:-12px;background:#fff;padding:4px 0 6px;z-index:1}
+ .ktab{flex:1;border:2px solid #f0c24b;background:#fff;border-radius:10px;padding:6px 4px;font:inherit;font-weight:800;cursor:pointer}
+ .ktab.on{background:#f0c24b;color:#3b2a00}
+ .kstory3 .k3{display:block}.kstory3 .ktx{display:none;border:0;padding:0}.kstory3 .ktx.on{display:block}
+}
+/* L1 per-question clips */
+.kclip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border-radius:12px;background:#f6faff;border:1px solid #cfe3ff;font-weight:700}
+.kclip[hidden],.kvocab[hidden]{display:none}
+.kclip audio{flex:1;min-width:220px;height:36px}
+/* Useful vocabulary (with the answers) */
+.kvocab{margin-top:12px;border:2px solid #7cc79a;background:#f6fcf8;border-radius:12px;padding:10px 14px}
+.kvlist{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 16px}
+.kvlist li{line-height:1.5}.kvex{font-style:italic;color:#666;font-size:14px;margin-left:30px}
+.kvsay{border:0;background:none;cursor:pointer;font-size:16px;padding:0 6px 0 0}
+@media print{.kclip,.kvocab{display:none}}

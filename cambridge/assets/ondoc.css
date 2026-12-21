@@ -53,3 +53,9 @@
 .odspot.key{opacity:1;mix-blend-mode:normal}
 .odspot.key::after{content:attr(data-n);position:absolute;right:-14px;top:-14px;background:#2a6fdb;color:#fff;font:900 13px/22px Nunito,sans-serif;width:22px;height:22px;border-radius:50%;text-align:center}
 @media(max-width:700px){.odpal{top:46px}.odsw{width:30px;height:30px}}
+/* ===== Starters spec additions ===== */
+.odplay{font:800 13px Nunito,sans-serif;border:2px solid #2a6fdb;color:#2a6fdb;background:#fff;border-radius:999px;padding:2px 10px;margin:2px 6px 2px 0;cursor:pointer;white-space:nowrap}
+.odplay:hover{background:#e8f0ff}
+.tscript mark.tq{background:#fff176;padding:0 2px;border-radius:3px;cursor:pointer}
+.od-lines .ll.bad{stroke-dasharray:none}
+.od-lines .ll.key{stroke:#1e9e57;stroke-dasharray:7 5;stroke-width:4}

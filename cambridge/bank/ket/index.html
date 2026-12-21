@@ -20,5 +20,6 @@ const READY=['de-01','de-02','de-03','de-04','de-05','de-06','de-07','de-08','de
 for(let i=1;i<=12;i++){const id='de-'+String(i).padStart(2,'0');const on=READY.includes(id);
  const a=document.createElement('a');a.className='tile'+(on?'':' off');a.href=on?id+'/':'#';a.innerHTML='Mock Test '+i+'<small>'+(on?'Open →':'Coming soon')+'</small>';g.append(a)}
 </script>
+<script src="../../../lookup/lookup.js" defer></script>
 </body>
 </html>

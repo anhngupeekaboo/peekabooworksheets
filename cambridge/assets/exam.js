@@ -196,13 +196,23 @@ function clozePart(part,panel,items){
   tb.append(h('div',{class:'row'},h('span',{class:'qn'},String(t.no||6)),h('span',{class:'lab'},'Now choose the best name for this story.')));
   panel.insertBefore(tb,fbs);items.push(choiceItem(tb,t.options,t.answer,{ex:t.why}))}
 }
+/* play only the stretch of the recording that holds one answer: clip = [start, end] in seconds */
+function playClip(au,[s,e]){
+ if(au._off)au._off();
+ const off=()=>{au.removeEventListener('timeupdate',f);au.removeEventListener('pause',off);au._off=null};
+ const f=()=>{if(au.currentTime>=e||au.currentTime<s-1){if(au.currentTime>=e)au.pause();off()}};
+ au.currentTime=s;
+ au._off=off;au.addEventListener('timeupdate',f);au.addEventListener('pause',off);
+ au.play().catch(()=>{})}
+EX.playClip=playClip;
 /* ---------------- part renderer ---------------- */
 // returns {items, el, manual}
 EX.renderPart=async(V,part,mount,mode)=>{
  const card=h('section',{class:'card'});mount.append(card);
  card.append(h('h2',{},h('span',{class:'tag'},part.paperName+' · '+part.name),' ',part.title||''));
  const rub=h('div',{class:'rub'});rub.innerHTML=part.rubric||'';card.append(rub);
- if(part.audio){const au=h('audio',{controls:true,preload:'metadata'});au.src=await V.url(part.audio);
+ let au=null;
+ if(part.audio){au=h('audio',{controls:true,preload:'metadata'});au.src=await V.url(part.audio);
   rub.append(h('div',{class:'aud',style:'margin-top:8px'},h('span',{},'🎧 Audio:'),au));
   if(mode==='exam')au.controlsList='nodownload noplaybackrate'}
  if(part.story){const st=h('div',{class:'story'});st.innerHTML=(part.storyTitle?'<h3 class="czh">'+part.storyTitle+'</h3>':'')+part.story;card.append(st)}
@@ -275,7 +285,11 @@ EX.renderPart=async(V,part,mount,mode)=>{
  }
  let tbar=null;
  if(part.transcript){const t=h('div',{class:'tscript',hidden:true});t.innerHTML='<h3 style="margin:0 0 6px;color:var(--deep)">📜 Transcript</h3>'+part.transcript;
-  const tb=h('button',{class:'btn ghost',type:'button'},'📜 Xem transcript');tb.onclick=()=>{t.hidden=!t.hidden};tbar=h('div',{class:'btns',style:'margin-top:10px',hidden:true},tb);tbar._t=t}
+  const tb=h('button',{class:'btn ghost',type:'button'},'📜 Xem transcript');tb.onclick=()=>{t.hidden=!t.hidden};tbar=h('div',{class:'btns',style:'margin-top:10px',hidden:true},tb);tbar._t=t;
+  const cl=au?(part.items||[]).filter(q=>!q.example&&q.clip):[];
+  if(cl.length){const cb=h('div',{class:'clips'},h('b',{},'🎧 Nghe lại đoạn có đáp án:'));
+   cl.forEach(q=>{const lb=q.text||q.object||'';cb.append(h('button',{type:'button',class:'btn ghost clip',onclick:()=>playClip(au,q.clip)},'🔊 Câu '+q.no+(lb&&lb.length<=24?' · '+lb:'')))});
+   tbar.append(cb)}}
  const showT=()=>{if(tbar){tbar.hidden=false}};
  if(mode==='practice'&&items.length){const fm=h('div',{style:'margin-top:14px'});card.append(fm);PK.flow(fm,items,{allowBlank:false,onStage:s=>{if(tbar){tbar.hidden=s!=='final';if(s!=='final')tbar._t.hidden=true}}})}
  if(tbar){card.append(tbar,tbar._t);if(!items.length)showT()}
@@ -358,7 +372,7 @@ EX.print=async(V,part,kind,level)=>{
  const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';window.removeEventListener('afterprint',done)};
  window.addEventListener('afterprint',done);
  window.print()};
-const TK='pk-teacher';const TH='aa3cd0a3477fc783b729ce8e8bde23c4eafb3b7f1e48f6f8a972e7527016fa8b';
+const TK='pk-teacher';const TH='d0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
 EX.keyGate=async()=>{if(sessionStorage.getItem(TK)===TH)return true;
  const pw=window.prompt('Nhập mật khẩu giáo viên để in đáp án:');if(pw==null)return false;
  const d=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw.trim())))).map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -447,6 +461,7 @@ EX.app=async(opt)=>{
      r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Giáo viên chấm')))});
     const sh=EX.shields(tot,n);
+    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n}}))}catch(e){}
     box.append(h('h2',{},'🎉 Kết quả: '+tot+'/'+n),h('p',{class:'shield'},'🛡️'.repeat(sh)+'▫️'.repeat(5-sh),' ',h('small',{},'(ước lượng '+sh+'/5 khiên)')),
      h('table',{class:'res'},h('tr',{},h('th',{},'Part'),h('th',{},'Điểm')),...rows),
      h('p',{},'Câu đúng tô xanh, câu sai tô hồng kèm đáp án. Muốn luyện lại part nào thì vào ',link(test.title,'#/t/'+test.id),'.'));
