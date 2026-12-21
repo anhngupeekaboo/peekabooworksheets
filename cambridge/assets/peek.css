@@ -8,6 +8,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 a{color:var(--deep)}
 .zbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px max(2vw,10px);background:rgba(255,249,222,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--y2)}
 .zbar a.home{font:800 15px/1 "Baloo 2",sans-serif;text-decoration:none;color:var(--deep);background:#fff;border:2px solid var(--y2);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.zbar a.gohome{font:800 15px/1 "Baloo 2",sans-serif;text-decoration:none;color:#fff;background:#32469D;border:2px solid #32469D;border-radius:999px;padding:7px 14px;white-space:nowrap;margin-right:auto}
+.zbar a.gohome:hover{background:#22264A}
+.zbar a.gohome:has(+ a.home){margin-right:0}
+.zbar a.gohome + a.home{margin-right:auto}
 .zoom{display:flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--y2);border-radius:999px;padding:2px}
 .zoom button{border:0;background:var(--y3);border-radius:999px;min-width:36px;height:34px;font:800 18px/1 "Baloo 2",sans-serif;color:var(--deep)}
 .zoom span{min-width:52px;text-align:center;font:800 14px/1 Nunito,sans-serif;color:var(--deep)}
@@ -263,3 +267,4 @@ h2 .tag{color:#fff;background:var(--rose)}
 .q .opts{grid-template-columns:1fr}
 @media (min-width:900px){.q .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .exp[hidden],.fill[hidden],.bank[hidden],.optbox[hidden]{display:none!important}
+@media (max-width:560px){.zbar{gap:6px}.zbar .site{display:none!important}.zbar a.gohome,.zbar a.home{font-size:13px;padding:6px 10px}.zbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}.zbar #zreset{display:none}}
