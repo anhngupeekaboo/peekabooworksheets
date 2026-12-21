@@ -40,6 +40,7 @@
     '.pka-box label{display:block;font-weight:800;margin:12px 0 4px;font-size:15px}' +
     '.pka-box input{width:100%;font:inherit;padding:10px 12px;border:2px solid #cfe9e0;border-radius:12px;outline:none}' +
     '.pka-box input:focus{border-color:#2fb391}' +
+    '.pka-box textarea::placeholder,.pka-box input::placeholder{color:#b3aec4;font-size:14px;font-style:italic}' +
     '.pka-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}' +
     '.pka-b{font:800 15px/1 "Nunito",system-ui,sans-serif;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:#17977a;color:#fff}' +
     '.pka-b.g{background:#f1f5f4;color:#33304a}.pka-b.p{background:#ff7aa2}' +
@@ -93,12 +94,13 @@
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
       '<span>👧 <b class="pka-who"></b></span><button type="button" class="l pka-chg">Đổi tên</button>' +
       '<span class="pka-sp"></span><span class="pka-st">Kết quả sẽ tự gửi cho cô</span>' +
-      '<button type="button" class="pka-done">✅ Em làm xong rồi</button>';
+      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">✅ Em làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var who = bar.querySelector('.pka-who');
     var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
     paint();
     bar.querySelector('.pka-chg').onclick = function () { askName(paint); };
+    bar.querySelector('.pka-fb').onclick = function () { ensureName(feedbackDialog); };
     bar.querySelector('.pka-done').onclick = function () {
       var b = this;
       ensureName(function () {
@@ -106,6 +108,7 @@
         if (parts.length) parts.forEach(function (k) { send(sentState[k], true); });
         else send({ id: newId(), label: '✅ Đã làm xong (không có điểm tự chấm)', first: '', latest: '', total: '' }, true);
         b.textContent = '✓ Đã báo cô';
+        if (!fbSent) feedbackDialog(true);
         status('✓ Đã gửi cho cô lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }));
       });
     };
@@ -140,6 +143,28 @@
     k.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
     n.addEventListener('keydown', function (e) { if (e.key === 'Enter') k.focus(); });
   }
+  var fbSent = false;
+  function feedbackDialog(afterDone) {
+    var RATES = ['😍 Rất thích', '🙂 Dễ hiểu', '😐 Bình thường', '😣 Hơi khó', '😵 Khó quá'];
+    var m = modal('<h3>💬 Góp ý bài</h3><p><small>' + (afterDone ? 'Giỏi lắm! ' : '') + 'Em có thể góp ý cho cô về bài này. Không bắt buộc, em bỏ qua cũng được nhé.</small></p>' +
+      '<label>Em thấy bài này thế nào?</label><div class="pka-row pka-rates" style="margin-top:4px"></div>' +
+      '<label for="pka-fbt">Góp ý của em</label><textarea id="pka-fbt" rows="4" maxlength="1000" placeholder="Con có đóng góp về kết quả bài tập hoặc giao diện thì ghi vào đây nhé" style="width:100%;font:inherit;padding:10px 12px;border:2px solid #cfe9e0;border-radius:12px;outline:none;resize:vertical"></textarea>' +
+      '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-send">📨 Gửi góp ý</button><button type="button" class="pka-b g pka-skip">Bỏ qua</button></div>');
+    var rate = '', box = m.q('.pka-rates');
+    RATES.forEach(function (r) {
+      var b = el('button', { type: 'button', class: 'pka-b g', 'aria-pressed': 'false' }); b.textContent = r;
+      b.onclick = function () { rate = r; box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.style.background = x === b ? '#ffe08a' : ''; }); };
+      box.appendChild(b);
+    });
+    m.q('.pka-skip').onclick = m.close;
+    m.q('.pka-send').onclick = function () {
+      var t = m.q('#pka-fbt').value.trim();
+      if (!rate && !t) { m.q('.pka-err').textContent = 'Em chọn một ô hoặc viết vài chữ nhé (hoặc bấm Bỏ qua).'; return; }
+      var row = { type: 'feedback', name: student.name, nick: student.nick, cls: A.c || '', task: A.t || pageTitle(), level: levelOf(), ppart: partOf(''), rating: rate, text: t.slice(0, 1000), url: cleanUrl(), id: newId() };
+      var q = get(LS, 'pka-q') || []; q.push({ u: A.u, row: row }); put(LS, 'pka-q', q.slice(-50)); flush();
+      fbSent = true; m.close(); status('💌 Cảm ơn em đã góp ý!');
+    };
+  }
   function ensureName(after) { if (student && student.name) after(); else askName(after); }
 
   var seq = 0;
@@ -149,13 +174,40 @@
   function send(st, now) {
     if (!A || !student) return;
     var row = { id: st.id, name: student.name, nick: student.nick, cls: A.c || '', task: A.t || pageTitle(), part: st.label,
-      first: st.first, latest: st.latest, total: st.total, url: cleanUrl() };
+      first: st.first, latest: st.latest, total: st.total, url: cleanUrl(),
+      level: st.level || (st.level = levelOf()), ppart: st.ppart != null ? st.ppart : (st.ppart = partOf(st.label)) };
     var q = get(LS, 'pka-q') || [];
     q = q.filter(function (r) { return r.row.id !== row.id; });
     q.push({ u: A.u, row: row });
     put(LS, 'pka-q', q.slice(-50));
     clearTimeout(st.t);
     st.t = setTimeout(flush, now ? 0 : 1200);
+  }
+  /* Level (Starters … IELTS) from the page address, Part ("Reading Part 3") from the exercise */
+  var LEVELS = [['starters', 'Starters'], ['movers', 'Movers'], ['flyers', 'Flyers'], ['ket', 'KET'], ['pet', 'PET'], ['fce', 'FCE'], ['cae', 'CAE'], ['pte', 'PTE'], ['ielts', 'IELTS']];
+  function levelOf() {
+    var p = location.pathname.toLowerCase(), t = (document.title + ' ' + pageTitle()).toLowerCase();
+    for (var i = 0; i < LEVELS.length; i++) if (new RegExp('(^|[/_-])' + LEVELS[i][0] + '([/_-]|$)').test(p)) return LEVELS[i][1];
+    for (i = 0; i < LEVELS.length; i++) if (new RegExp('\\b' + LEVELS[i][0] + '\\b').test(t)) return LEVELS[i][1];
+    return '';
+  }
+  var PAPER = { l: 'Listening', r: 'Reading', w: 'Writing', s: 'Speaking', rw: 'Reading & Writing' };
+  function partOf(label) {
+    var hs = []; document.querySelectorAll('h1,h2').forEach(function (h, i) { if (i < 6) hs.push(h.textContent); });
+    var texts = [label, decodeURIComponent(location.hash), document.title].concat(hs);
+    var rx = /(listening|reading\s*(?:&|and)\s*writing|reading|writing|speaking|r\s*&\s*w)?[^a-z0-9]{0,4}part\s*(\d+)/i;
+    for (var i = 0; i < texts.length; i++) {
+      var m = rx.exec(texts[i] || '');
+      if (m) {
+        var paper = m[1] ? m[1].replace(/\s+/g, ' ').replace(/^r\s*&\s*w$/i, 'Reading & Writing').replace(/\band\b/i, '&') : '';
+        if (!paper) { var near = /(listening|reading|writing|speaking)/i.exec(texts[i]); if (near) paper = near[1]; }
+        paper = paper ? paper.charAt(0).toUpperCase() + paper.slice(1).toLowerCase().replace('& writing', '& Writing') : '';
+        return (paper ? paper + ' ' : '') + 'Part ' + m[2];
+      }
+    }
+    var c = /\/p\/(rw|l|r|w|s)(\d+)/i.exec(location.hash); if (c) return PAPER[c[1].toLowerCase()] + ' Part ' + c[2];
+    var d = /d[aạ]ng\s*(\d+)/i.exec(texts.join(' ')); if (d) return 'Dạng ' + d[1];
+    return '';
   }
   function cleanUrl() { try { var u = new URL(location.href); u.searchParams.delete('giao'); return u.toString(); } catch (e) { return location.href; } }
   var flushing = false;
@@ -167,7 +219,7 @@
       .then(function () {
         var q2 = (get(LS, 'pka-q') || []).filter(function (r) { return !(r.row.id === item.row.id && JSON.stringify(r.row) === JSON.stringify(item.row)); });
         put(LS, 'pka-q', q2); flushing = false;
-        if (A) status('✓ Đã gửi cho cô: ' + (item.row.latest !== '' ? item.row.latest + '/' + item.row.total : 'em đã làm xong'));
+        if (A && item.row.type !== 'feedback') status('✓ Đã gửi cho cô: ' + (item.row.latest !== '' ? item.row.latest + '/' + item.row.total : 'em đã làm xong'));
         if (q2.length) flush();
       }, function () { flushing = false; status('⚠️ Chưa gửi được – sẽ gửi lại khi có mạng'); setTimeout(flush, 15000); });
   }
