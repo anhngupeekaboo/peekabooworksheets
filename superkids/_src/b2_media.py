@@ -34,7 +34,7 @@ for w, f, ai, *_ in WEATHER:
     small(os.path.join(PW, f'pw-{w}.png'), os.path.join(IMG, f'pw-{w}.png'), (760, 320))
 
 # 3. poster
-poster_png('THE WEATHER', [(w, os.path.join(HI, ai + '.png')) for w, f, ai, *_ in WEATHER], os.path.join(PW, 'poster.png'), bg='#cfe8ff')
+poster_png('THE WEATHER', [(w, os.path.join(HI, ai + '.png')) for w, f, ai, *_ in WEATHER], os.path.join(PW, 'poster.png'), bg='#cfe8ff', big=True)
 Image.open(os.path.join(PW, 'poster.png')).convert('RGB').save(os.path.join(OUT, 'poster.jpg'), quality=88)
 small(os.path.join(PW, 'poster.png'), os.path.join(IMG, 'poster.png'), (960, 540))
 
