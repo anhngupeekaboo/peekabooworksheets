@@ -13,15 +13,24 @@
  *  5. Copy "URL ứng dụng web" (https://script.google.com/macros/s/…/exec)
  *     và dán vào ô "Link Google Sheet" trong nút 📤 Giao bài trên trang bài tập.
  *
+ * Cột Level (Starters, Movers, Flyers, KET, PET, IELTS…) và Part (Reading Part 3,
+ * Listening Part 2…) do trang bài tập tự nhận.
+ *
+ * Góp ý của học sinh (không bắt buộc) ghi vào tab "💬 Góp ý bài".
+ *
  * Mỗi tuần (Thứ Hai → Chủ Nhật) có một tab "Tuần 21.12 – 27.12.2026" ghi tất cả
  * học sinh luyện tập trong tuần: mỗi lần học sinh nộp một phần bài là một dòng
  * (cập nhật dòng đó nếu em làm Retry). Bên phải tab có bảng thống kê từng học
  * sinh trong tuần: số bài đã làm, tổng câu đúng, điểm trung bình.
  * Tab tuần mới nhất luôn nằm đầu tiên.
+ * Tab "📅 Tổng hợp năm 2026" (luôn ở đầu) gộp cả năm: mỗi học sinh một dòng,
+ * số tuần có luyện tập, số bài, điểm TB và số bài từng tháng.
  */
 var TZ = 'Asia/Ho_Chi_Minh';
-var HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Ngày giờ nộp', 'Bài được giao', 'Phần / bài tập', 'Lần 1', 'Kết quả cuối', 'Số câu', '% đúng', 'Link bài', 'Mã lượt làm'];
+var HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Level', 'Part', 'Ngày giờ nộp', 'Bài được giao', 'Phần / bài tập', 'Lần 1', 'Kết quả cuối', 'Số câu', '% đúng', 'Link bài', 'Mã lượt làm'];
+var C = { name: 0, nick: 1, cls: 2, level: 3, part: 4, date: 5, task: 6, sec: 7, first: 8, last: 9, total: 10, pct: 11, url: 12, id: 13 };
 var FIRST_ROW = 4;
+var SUM_COL = HEAD.length + 2; // weekly per-student table starts two columns after the data
 
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -39,12 +48,19 @@ function doPost(e) {
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var now = new Date();
+    if (d.type === 'feedback') { feedback_(ss, now, d, name, nick); return json_({ ok: true }); }
     var first = num_(d.first), last = num_(d.latest), total = num_(d.total);
-    var pct = (total && last !== '') ? last / total : '';
-    var row = [name, nick, clean_(d.cls, 60), now, clean_(d.task, 200), clean_(d.part, 200), first, last, total, pct, clean_(d.url, 500), clean_(d.id, 80)];
+    var row = [];
+    row[C.name] = name; row[C.nick] = nick; row[C.cls] = clean_(d.cls, 60);
+    row[C.level] = clean_(d.level, 30); row[C.part] = clean_(d.ppart, 60);
+    row[C.date] = now; row[C.task] = clean_(d.task, 200); row[C.sec] = clean_(d.part, 200);
+    row[C.first] = first; row[C.last] = last; row[C.total] = total;
+    row[C.pct] = (total && last !== '') ? last / total : '';
+    row[C.url] = clean_(d.url, 500); row[C.id] = clean_(d.id, 80);
     var sh = weekSheet_(ss, now);
     upsert_(sh, row);
     summary_(sh);
+    yearSummary_(ss, +Utilities.formatDate(now, TZ, 'yyyy'));
     return json_({ ok: true });
   } finally {
     lock.releaseLock();
@@ -62,35 +78,46 @@ function weekSheet_(ss, d) {
   var sun = new Date(mon.getTime() + 6 * 864e5);
   var title = 'Tuần ' + Utilities.formatDate(mon, 'UTC', 'dd.MM') + ' – ' + Utilities.formatDate(sun, 'UTC', 'dd.MM.yyyy');
   var sh = ss.getSheetByName(title);
-  if (sh) return sh;
+  if (sh) {
+    // an empty tab made by an older version of this script: give it the current columns
+    if (sh.getRange(3, 1, 1, HEAD.length).getValues()[0].join('|') !== HEAD.join('|') && sh.getRange(FIRST_ROW, 1).getValue() === '') {
+      sh.getRange(2, 1, sh.getMaxRows() - 1, sh.getMaxColumns()).clearContent();
+      sh.showColumns(1, sh.getMaxColumns());
+      layoutWeek_(sh);
+    }
+    return sh;
+  }
   sh = ss.insertSheet(title, 0);
   sh.getRange('A1').setValue('🐰 PEEKABOO · Học sinh luyện tập ' + title.toLowerCase().replace('tuần', 'tuần từ').replace(' – ', ' đến ')).setFontWeight('bold').setFontSize(14).setFontColor('#0f6e59');
+  layoutWeek_(sh);
+  ['Sheet1', 'Trang tính1'].forEach(function (k) { var s1 = ss.getSheetByName(k); if (s1 && s1.getLastRow() === 0) ss.deleteSheet(s1); });
+  return sh;
+}
+function layoutWeek_(sh) {
   sh.getRange('A2').setValue('Mỗi dòng là một phần bài học sinh đã nộp. Bảng bên phải thống kê từng học sinh trong tuần.').setFontColor('#6b6784');
   sh.getRange(3, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#d9f3ea').setWrap(true);
   sh.setFrozenRows(3);
   var n = sh.getMaxRows() - FIRST_ROW + 1;
-  sh.getRange(FIRST_ROW, 4, n, 1).setNumberFormat('dd/MM HH:mm');
-  sh.getRange(FIRST_ROW, 10, n, 1).setNumberFormat('0%');
-  sh.setColumnWidth(1, 170); sh.setColumnWidth(5, 220); sh.setColumnWidth(6, 220); sh.setColumnWidth(11, 110);
-  sh.hideColumns(12);
-  sh.getRange('N2').setValue('📊 Thống kê học sinh trong tuần').setFontWeight('bold').setFontColor('#0f6e59');
-  sh.setColumnWidth(14, 170);
-  ['Sheet1', 'Trang tính1'].forEach(function (k) { var s1 = ss.getSheetByName(k); if (s1 && s1.getLastRow() === 0) ss.deleteSheet(s1); });
-  return sh;
+  sh.getRange(FIRST_ROW, C.date + 1, n, 1).setNumberFormat('dd/MM HH:mm');
+  sh.getRange(FIRST_ROW, C.pct + 1, n, 1).setNumberFormat('0%');
+  sh.setColumnWidth(C.name + 1, 170); sh.setColumnWidth(C.part + 1, 140); sh.setColumnWidth(C.task + 1, 220); sh.setColumnWidth(C.sec + 1, 220); sh.setColumnWidth(C.url + 1, 110);
+  sh.hideColumns(C.id + 1);
+  sh.getRange(2, SUM_COL).setValue('📊 Thống kê học sinh trong tuần').setFontWeight('bold').setFontColor('#0f6e59');
+  sh.setColumnWidth(SUM_COL, 170);
 }
 
 /* update the row with the same attempt id (Retry after Lần 1), else append */
 function upsert_(sh, row) {
-  var w = HEAD.length, id = row[w - 1];
+  var w = HEAD.length, id = row[C.id];
   var last = Math.max(sh.getLastRow(), FIRST_ROW - 1);
   var colA = last >= FIRST_ROW ? sh.getRange(FIRST_ROW, 1, last - FIRST_ROW + 1, 1).getValues() : [];
   var used = 0; for (var k = colA.length - 1; k >= 0; k--) if (colA[k][0] !== '') { used = k + 1; break; }
   if (id && used) {
-    var ids = sh.getRange(FIRST_ROW, w, used, 1).getValues();
+    var ids = sh.getRange(FIRST_ROW, C.id + 1, used, 1).getValues();
     for (var i = used - 1; i >= 0; i--) {
       if (String(ids[i][0]) === id) {
         var old = sh.getRange(FIRST_ROW + i, 1, 1, w).getValues()[0];
-        if (old[6] !== '' && old[6] != null) row[6] = old[6];
+        if (old[C.first] !== '' && old[C.first] != null) row[C.first] = old[C.first];
         sh.getRange(FIRST_ROW + i, 1, 1, w).setValues([row]);
         return;
       }
@@ -99,24 +126,87 @@ function upsert_(sh, row) {
   sh.getRange(FIRST_ROW + used, 1, 1, w).setValues([row]);
 }
 
-/* per-student table for the week at N3 (computed here, so it works in every Sheets language) */
-var SUM_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Số bài đã làm', 'Tổng câu đúng', 'Tổng số câu', 'Điểm TB'];
+function dataRows_(sh) {
+  var last = sh.getLastRow();
+  return last >= FIRST_ROW ? sh.getRange(FIRST_ROW, 1, last - FIRST_ROW + 1, HEAD.length).getValues().filter(function (r) { return r[C.name] !== ''; }) : [];
+}
+function keys_(o) { return Object.keys(o).filter(Boolean).join(', '); }
+
+/* per-student table for the week (computed here, so it works in every Sheets language) */
+var SUM_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Level', 'Số bài đã làm', 'Tổng câu đúng', 'Tổng số câu', 'Điểm TB'];
 function summary_(sh) {
-  var last = sh.getLastRow(), rows = last >= FIRST_ROW ? sh.getRange(FIRST_ROW, 1, last - FIRST_ROW + 1, 10).getValues() : [];
   var map = {}, order = [];
-  rows.forEach(function (r) {
-    if (r[0] === '') return;
-    var k = r[0] + '|' + r[1] + '|' + r[2];
-    if (!map[k]) { map[k] = [r[0], r[1], r[2], 0, 0, 0, 0, 0]; order.push(k); }
-    var m = map[k]; m[3]++;
-    if (r[7] !== '' && r[8] !== '') { m[4] += +r[7]; m[5] += +r[8]; }
-    if (r[9] !== '') { m[6] += +r[9]; m[7]++; }
+  dataRows_(sh).forEach(function (r) {
+    var k = r[C.name] + '|' + r[C.nick];
+    if (!map[k]) { map[k] = { n: r[C.name], k: r[C.nick], c: {}, l: {}, bai: 0, ok: 0, tot: 0, ps: 0, pn: 0 }; order.push(k); }
+    add_(map[k], r);
   });
   order.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
-  var out = [SUM_HEAD].concat(order.map(function (k) { var m = map[k]; return [m[0], m[1], m[2], m[3], m[4], m[5], m[7] ? m[6] / m[7] : '']; }));
-  var old = Math.max(sh.getLastRow() - 2, out.length);
-  sh.getRange(3, 14, old, SUM_HEAD.length).clearContent();
-  sh.getRange(3, 14, out.length, SUM_HEAD.length).setValues(out);
-  sh.getRange(3, 14, 1, SUM_HEAD.length).setFontWeight('bold').setBackground('#ffe3ec');
-  sh.getRange(4, 20, Math.max(out.length - 1, 1), 1).setNumberFormat('0%');
+  var out = [SUM_HEAD].concat(order.map(function (k) { var m = map[k]; return [m.n, m.k, keys_(m.c), keys_(m.l), m.bai, m.ok, m.tot, m.pn ? m.ps / m.pn : '']; }));
+  write_(sh, 3, SUM_COL, out, 8);
+}
+function add_(m, r) {
+  m.c[r[C.cls]] = 1; m.l[r[C.level]] = 1; m.bai++;
+  if (r[C.last] !== '' && r[C.total] !== '') { m.ok += +r[C.last]; m.tot += +r[C.total]; }
+  if (r[C.pct] !== '') { m.ps += +r[C.pct]; m.pn++; }
+}
+function write_(sh, r, c, out, pctCol) {
+  var w = out[0].length, old = Math.max(sh.getLastRow() - r + 1, out.length);
+  sh.getRange(r, c, old, w).clearContent();
+  sh.getRange(r, c, out.length, w).setValues(out);
+  sh.getRange(r, c, 1, w).setFontWeight('bold').setBackground('#ffe3ec').setWrap(true);
+  sh.getRange(r + 1, c + pctCol - 1, Math.max(out.length - 1, 1), 1).setNumberFormat('0%');
+}
+
+/* "📅 Tổng hợp năm yyyy": one row per student for the whole year, rebuilt from every week tab */
+function yearSummary_(ss, year) {
+  var map = {}, order = [];
+  ss.getSheets().forEach(function (w) {
+    if (w.getName().indexOf('Tuần ') !== 0) return;
+    var wk = w.getName();
+    dataRows_(w).forEach(function (r) {
+      var d = r[C.date]; if (!(d instanceof Date) || +Utilities.formatDate(d, TZ, 'yyyy') !== year) return;
+      var k = r[C.name] + '|' + r[C.nick];
+      if (!map[k]) { map[k] = { n: r[C.name], k: r[C.nick], c: {}, l: {}, wk: {}, bai: 0, ok: 0, tot: 0, ps: 0, pn: 0, mo: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }; order.push(k); }
+      var m = map[k]; add_(m, r); m.wk[wk] = 1; m.mo[+Utilities.formatDate(d, TZ, 'M') - 1]++;
+    });
+  });
+  var name = '📅 Tổng hợp năm ' + year;
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name, 0);
+    sh.getRange('A1').setValue('🐰 PEEKABOO · Tổng hợp luyện tập năm ' + year + ' – mỗi học sinh một dòng').setFontWeight('bold').setFontSize(14).setFontColor('#0f6e59');
+    sh.getRange('A2').setValue('Tự cập nhật mỗi khi học sinh nộp bài. Cột T1…T12: số bài đã làm trong từng tháng.').setFontColor('#6b6784');
+    sh.setFrozenRows(3); sh.setFrozenColumns(2);
+    sh.setColumnWidth(1, 170); sh.setColumnWidth(3, 160); sh.setColumnWidth(4, 140);
+  }
+  if (ss.getSheets()[0].getName() !== name) { ss.setActiveSheet(sh); ss.moveActiveSheet(1); }
+  var head = ['Họ tên', 'Nickname', 'Lớp', 'Level', 'Số tuần luyện tập', 'Số bài đã làm', 'Tổng câu đúng', 'Tổng số câu', 'Điểm TB'];
+  for (var i = 1; i <= 12; i++) head.push('T' + i);
+  order.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
+  var out = [head].concat(order.map(function (k) {
+    var m = map[k];
+    return [m.n, m.k, keys_(m.c), keys_(m.l), Object.keys(m.wk).length, m.bai, m.ok, m.tot, m.pn ? m.ps / m.pn : ''].concat(m.mo);
+  }));
+  write_(sh, 3, 1, out, 9);
+  sh.getRange(3, 1, 1, head.length).setBackground('#d9f3ea');
+}
+
+/* "💬 Góp ý bài": optional feedback from students, newest first */
+var FB_HEAD = ['Ngày giờ', 'Họ tên', 'Nickname', 'Lớp', 'Level', 'Part', 'Bài', 'Em thấy bài', 'Góp ý', 'Link bài'];
+function feedback_(ss, now, d, name, nick) {
+  var title = '💬 Góp ý bài';
+  var sh = ss.getSheetByName(title);
+  if (!sh) {
+    sh = ss.insertSheet(title, Math.min(1, ss.getSheets().length));
+    sh.getRange('A1').setValue('🐰 PEEKABOO · Góp ý của học sinh về bài được giao (mới nhất ở trên)').setFontWeight('bold').setFontSize(14).setFontColor('#0f6e59');
+    sh.getRange(3, 1, 1, FB_HEAD.length).setValues([FB_HEAD]).setFontWeight('bold').setBackground('#fff1c9');
+    sh.setFrozenRows(3);
+    sh.setColumnWidth(2, 170); sh.setColumnWidth(7, 220); sh.setColumnWidth(8, 130); sh.setColumnWidth(9, 380);
+  }
+  sh.insertRowBefore(FIRST_ROW);
+  sh.getRange(FIRST_ROW, 1, 1, FB_HEAD.length).setValues([[now, name, nick, clean_(d.cls, 60), clean_(d.level, 30), clean_(d.ppart, 60), clean_(d.task, 200), clean_(d.rating, 40), clean_(d.text, 1000), clean_(d.url, 500)]])
+    .setFontWeight('normal').setBackground(null);
+  sh.getRange(FIRST_ROW, 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  sh.getRange(FIRST_ROW, 9).setWrap(true);
 }

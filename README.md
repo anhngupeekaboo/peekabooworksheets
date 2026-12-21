@@ -32,6 +32,15 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 - **Google Sheet:** mỗi tuần (Thứ Hai → Chủ Nhật) một tab "Tuần 21.12 – 27.12.2026"
   ghi tất cả học sinh luyện tập trong tuần (mỗi phần bài một dòng), bên phải có
   bảng thống kê từng học sinh: số bài, tổng câu đúng, điểm trung bình.
+- **Cột Level / Part:** trang tự nhận Level từ địa chỉ (starters, movers, flyers,
+  ket, pet, ielts…) và Part từ tên bài ("Reading Part 3", "Dạng 2").
+- **📅 Tổng hợp năm yyyy:** tab đầu tiên, mỗi học sinh một dòng cả năm (số tuần,
+  số bài, điểm TB, số bài từng tháng T1…T12).
+- **💬 Góp ý bài:** học sinh bấm nút trên thanh "Bài được giao" (hoặc hiện sau khi
+  bấm "Em làm xong rồi"), chọn cảm nhận + viết góp ý, không bắt buộc. Ghi vào tab
+  "💬 Góp ý bài".
+- Sau khi sửa `assign/apps-script.gs`: dán lại code vào Apps Script, rồi
+  Triển khai → Quản lý tùy chọn triển khai → ✏️ → Phiên bản mới → Triển khai.
 - **Điểm lấy từ đâu:** engine `PK.flow` (mọi `peek.js`) và bài thi thử
   (`exam.js`) phát sự kiện `pk:score`. Trang tự viết script được đọc từ thông
   báo "Lần 1: … 7/10", "Kết quả: 9/10". Trang không có điểm tự chấm (flashcards)
