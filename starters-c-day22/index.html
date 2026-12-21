@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 22 · Full Test · GRF Starters C · Practice Tests Plus · Test 5 (Listening + Reading &amp; Writing) · Peekaboo</title>
+<link rel="icon" href="assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y1:#fff3b0;--y2:#ffd84d;--y3:#f5b800;--yb:#fffbea;--navy:#33479e;--navy2:#24357e;--or:#f7941d;--pink:#ffd6e4;--pink2:#ff9bbb;--rose:#e2557f;--mint:#d4f5e6;--mint2:#8fdcc2;--lav:#e7e2fb;--sky:#dcefff;--ink:#2d2a3e;--ok:#1f9a55;--okbg:#e1f7ea;--bad:#d9405e;--badbg:#ffe6ec;--z:1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:linear-gradient(180deg,#ffe680 0,#fff4c4 260px,#fffdf5 620px,#fff 100%);color:var(--ink);font:700 18px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:4px solid #6bb8ff;outline-offset:2px}
+.top{padding:12px max(3vw,12px) 4px}
+.hd{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.logo{height:clamp(34px,5vw,48px);width:auto;display:block;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 var(--y3)}
+.tt{min-width:0}
+.crumb{font:800 14px/1.2 Nunito,sans-serif;color:#9a6a00;letter-spacing:.3px}
+.crumb a{color:#9a6a00}
+h1{font:800 clamp(24px,4vw,38px)/1.1 "Baloo 2",sans-serif;margin:2px 0 0;color:var(--navy);text-wrap:balance}
+.sub{margin:2px 0 0;font-size:16px;color:#8a5a14}
+.bunny{width:clamp(56px,9vw,92px);height:auto}
+.wrap{padding:6px max(3vw,10px) 100px}
+.card{max-width:1100px;margin:0 auto 16px;background:#fff;border-radius:26px;padding:clamp(14px,2.4vw,26px);box-shadow:0 5px 0 var(--y2),0 10px 30px rgba(190,140,0,.10)}
+h2{font:800 23px/1.25 "Baloo 2",sans-serif;color:var(--navy);margin:0 0 10px}
+.rub{background:var(--yb);border:3px dashed var(--y2);border-radius:20px;padding:10px 16px;margin:0}
+.rub p{margin:0 0 4px}.rub p:last-child{margin:0}
+.btn{border:0;border-radius:999px;padding:10px 22px;min-height:48px;font:800 19px/1.2 "Baloo 2",sans-serif;background:var(--rose);color:#fff;box-shadow:0 4px 0 #b23d62;transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b23d62}
+.btn.navy{background:var(--navy);box-shadow:0 4px 0 #1c2a66}
+.btn.gold{background:var(--y3);color:#4a3200;box-shadow:0 4px 0 #b88a00}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:0 4px 0 var(--y2);border:2px solid var(--y2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.snd{border:0;background:var(--pink);color:#a8305a;border-radius:999px;min-width:44px;min-height:44px;padding:4px 14px;font-size:18px;line-height:1;flex:none;font-weight:800}
+.snd.on{background:var(--rose);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:16px;padding:10px 18px;max-width:90vw;z-index:60;display:none;text-align:center;font-size:17px}
+.hidden{display:none!important}
+.zoom{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(150,110,0,.25);border:2px solid var(--y2)}
+.zoom button{border:0;background:var(--y1);color:var(--navy);border-radius:999px;min-width:40px;height:40px;font:800 18px/1 "Baloo 2",sans-serif}
+.zoom span{min-width:50px;text-align:center;font-weight:800;font-size:14px;color:var(--navy);cursor:pointer}
+.foot{max-width:1100px;margin:6px auto 0;text-align:center;color:#9a8a6a;font-size:14px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.big{width:clamp(110px,18vw,140px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#ffe0e8 0);display:grid;place-items:center}
+.big div{width:76%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:800 clamp(26px,5vw,36px)/1 "Baloo 2",sans-serif;color:var(--navy)}
+.big small{display:block;font:700 13px/1.2 Nunito,sans-serif;color:#557}
+.stars{font-size:34px;color:var(--y3);letter-spacing:4px;line-height:1}
+.big-msg{font:800 24px/1.3 "Baloo 2",sans-serif;color:var(--rose);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:4px 14px;font-weight:800;font-size:16px}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.n{background:var(--y1);color:#7a5200}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(max-width:700px){
+ body{font-size:17px}
+ .hd{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l b" "t t";row-gap:4px}
+ .hd>a{grid-area:l;justify-self:start}.hd .logo{height:36px;padding:4px 10px}
+ .hd>.tt{grid-area:t}.hd>.bunny{grid-area:b;width:50px}
+ .score{grid-template-columns:1fr;justify-items:center;text-align:center}.chips{justify-content:center}
+ .zoom{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:3px solid var(--y1);border-radius:22px;padding:12px 16px;margin:12px 0;color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--y2);transition:transform .1s}
+.it:hover{transform:translateY(-2px);border-color:var(--pink2)}
+.it img{width:60px;height:52px;object-fit:contain}
+.it b{display:block;font:800 21px/1.2 "Baloo 2",sans-serif;color:var(--navy)}
+.it small{display:block;font-size:15px;color:#7a6a48;font-weight:700}
+.it i{font-style:normal;background:var(--rose);color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+</style></head>
+<body>
+<header class="top"><div class="hd"><a href="../"><img class="logo" src="assets/logo.png" alt="Peekaboo English Center"></a>
+<div class="tt"><div class="crumb"><a href="../">Trang chủ</a> · GRF Starters C</div><h1>Day 22 · Full Test · Practice Tests Plus · Test 5 (Listening + Reading &amp; Writing)</h1><p class="sub">10 bài tập online · làm theo thứ tự từ Bài 1 đến Bài 10</p></div><svg class="bunny" viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="42" cy="32" rx="12" ry="30" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><ellipse cx="42" cy="34" rx="5" ry="20" fill="#ffd6e4"/><ellipse cx="78" cy="32" rx="12" ry="30" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><ellipse cx="78" cy="34" rx="5" ry="20" fill="#ffd6e4"/><ellipse cx="60" cy="88" rx="44" ry="38" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><circle cx="45" cy="82" r="5" fill="#2d2a3e"/><circle cx="75" cy="82" r="5" fill="#2d2a3e"/><circle cx="47" cy="80" r="1.6" fill="#fff"/><circle cx="77" cy="80" r="1.6" fill="#fff"/><ellipse cx="60" cy="94" rx="5" ry="3.5" fill="#e2557f"/><path d="M52 102 q8 7 16 0" fill="none" stroke="#2d2a3e" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="98" r="7" fill="#ffd6e4"/><circle cx="86" cy="98" r="7" fill="#ffd6e4"/><path d="M18 74 q-6 -22 14 -30" fill="none" stroke="#33479e" stroke-width="6" stroke-linecap="round"/><path d="M102 74 q6 -22 -14 -30" fill="none" stroke="#33479e" stroke-width="6" stroke-linecap="round"/><rect x="8" y="70" width="16" height="24" rx="7" fill="#ffd84d" stroke="#2d2a3e" stroke-width="3"/><rect x="96" y="70" width="16" height="24" rx="7" fill="#ffd84d" stroke="#2d2a3e" stroke-width="3"/></svg></div></header>
+<main class="wrap"><div class="card">
+<a class="it" href="bai-1/"><img src="assets/img/sausages.jpg" alt=""><span><b>Bài 1 · Flashcards</b><small>20 từ vựng trong bài · ảnh + nghĩa tiếng Việt · audio tự phát, tự lật, tự chuyển</small></span><i>▶</i></a>
+<a class="it" href="bai-2/"><img src="assets/img/l1-picture.jpg" alt=""><span><b>Bài 2 · Listening Dictation · Part 1</b><small>Nghe và nối tên với người trong tranh (5 câu). · 22 chỗ trống · audio từng đoạn</small></span><i>▶</i></a>
+<a class="it" href="bai-3/"><img src="assets/img/l2-picture.jpg" alt=""><span><b>Bài 3 · Listening Dictation · Part 2</b><small>Nghe và viết tên hoặc số (5 câu). · 22 chỗ trống · audio từng đoạn</small></span><i>▶</i></a>
+<a class="it" href="bai-4/"><img src="assets/img/l3-q1.jpg" alt=""><span><b>Bài 4 · Listening Dictation · Part 3</b><small>Nghe và chọn tranh đúng A, B hoặc C (5 câu). · 23 chỗ trống · audio từng đoạn</small></span><i>▶</i></a>
+<a class="it" href="bai-5/"><img src="assets/img/l4-picture.jpg" alt=""><span><b>Bài 5 · Listening Dictation · Part 4</b><small>Nghe và tô màu (5 câu). · 19 chỗ trống · audio từng đoạn</small></span><i>▶</i></a>
+<a class="it" href="bai-6/"><img src="assets/img/shell.jpg" alt=""><span><b>Bài 6 · Post-reading Part 1</b><small>Look and read · 6 hình · 12 câu trắc nghiệm · có audio</small></span><i>▶</i></a>
+<a class="it" href="bai-7/"><img src="assets/img/r2-bedroom.jpg" alt=""><span><b>Bài 7 · Post-reading Part 2</b><small>Tranh phòng ngủ Part 2 · 8 câu trắc nghiệm · có audio</small></span><i>▶</i></a>
+<a class="it" href="bai-8/"><img src="assets/img/desk.jpg" alt=""><span><b>Bài 8 · Post-reading Part 3</b><small>Spelling 5 từ trong nhà · 10 câu trắc nghiệm · có audio</small></span><i>▶</i></a>
+<a class="it" href="bai-9/"><img src="assets/img/r4-table.jpg" alt=""><span><b>Bài 9 · Post-reading Part 4</b><small>“Tables” · 2 đoạn · 10 câu trắc nghiệm · có audio</small></span><i>▶</i></a>
+<a class="it" href="bai-10/"><img src="assets/img/r5-pic1.jpg" alt=""><span><b>Bài 10 · Post-reading Part 5</b><small>3 tranh Part 5 · 12 câu trắc nghiệm · có audio</small></span><i>▶</i></a>
+</div><p class="foot">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Tranh: Practice Tests Plus Starters (2nd ed) · Test 5 · Audio: giọng Jenny (en-US)</p></main>
+<script src="../lookup/lookup.js" defer></script>
+</body></html>
