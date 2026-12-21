@@ -84,7 +84,14 @@ def load_day(spec, d):
         for q in c.get('questions', []):
             ok = next((a for a in q.get('answers', []) if a.get('isCorrect')), {})
             qq = q.get('question', {})
-            if qq.get('image'):
+            qt, at = clean(qq.get('text')), clean(ok.get('text'))
+            if '_' in qt and at:  # câu điền từ: điền đáp án đúng vào chỗ trống → câu hoàn chỉnh
+                at = '' if at.lower() in ('ø', '-', '∅') else at
+                full = re.sub(r'\s*_{2,}\s*', ' ' + at + ' ' if at else ' ', qt).strip()
+                full = re.sub(r'\s*→.*$', '', re.sub(r'^\d+\.\s*', '', full))
+                img = qq.get('image') or next((a.get('image') for a in q.get('answers', []) if a.get('image')), None)
+                pairs.append({'primary': {'text': full, 'image': img}, 'secondary': {}})
+            elif qq.get('image'):
                 pairs.append({'primary': qq, 'secondary': {'text': ok.get('text'), 'image': None}})
             elif ok.get('image'):
                 pairs.append({'primary': {'text': qq.get('text')}, 'secondary': {'text': '', 'image': ok['image']}})
@@ -102,10 +109,16 @@ def load_day(spec, d):
         sub = tidy(spec, clean(b.get('text'))) if clean(a.get('text')) else ''
         if not img or not word:
             continue
-        if d.get('join') and sub:  # VD chữ cái: "A – apple"
+        if (d.get('join') or len(word) == 1) and sub:  # VD chữ cái: "A – apple"
             word, sub = f"{word.upper()} – {sub}", ''
+        if sub.lower() == word.lower():
+            sub = ''
+        if sub:
+            sub = re.sub(r"\bi\b", 'I', sub[0].upper() + sub[1:])
+        if '_' in word or '/' in word or len(word) > 60 or any(x['word'].lower() == word.lower() for x in items):
+            continue
         items.append({'word': word, 'sub': sub, 'src': img})
-    return items
+    return items[:d.get('max', spec.get('max', 18))]
 
 
 def tidy(spec, t):
@@ -119,6 +132,8 @@ def tidy(spec, t):
         t = t[0].upper() + t[1:]
         t = re.sub(r"\bi\b", 'I', t)
     t = re.sub(r"\.\s*i\b", '. I', t)
+    if len(t.split()) > 3:  # câu dài: viết hoa chữ đầu
+        t = t[0].upper() + t[1:]
     return t
 
 
