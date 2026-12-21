@@ -105,7 +105,7 @@
       svg.append(ln);
     };
     left.forEach(p => {
-      const d = el('div', { class: 'mi', role: 'button' }, spk(p.audio, true), el('span', { class: 'tx' }, p.text || ''));
+      const d = el('div', { class: 'mi', role: 'button' }, spk(p.audio, true), p.limg ? el('img', { src: I(p.limg), alt: '' }) : null, el('span', { class: 'tx' }, p.text || ''));
       d.addEventListener('click', () => { if (d.classList.contains('ok')) return; box.querySelectorAll('.col:first-child .mi').forEach(x => x.classList.remove('sel')); d.classList.add('sel'); pick = { p, d }; say(p.audio); });
       box.children[0].append(d);
     });
@@ -116,6 +116,7 @@
         if (pick.p.k === p.k) {
           pick.d.classList.remove('sel'); pick.d.classList.add('ok'); d.classList.add('ok'); draw(pick.d, d);
           if (!tries[p.k]) score++; setStars(); done++; doneAll++; setProg(doneAll, total); pick = null;
+          if (p.raudio) await say(p.raudio);
           if (done === P.length) { await say('f-good'); await wait(300); next(); } else say('f-yes');
         } else { tries[pick.p.k] = 1; d.classList.add('bad'); setTimeout(() => d.classList.remove('bad'), 450); bad(); }
       });
