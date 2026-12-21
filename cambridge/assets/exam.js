@@ -409,11 +409,35 @@ EX.app=async(opt)=>{
  let index=null;
  const crumb=(...a)=>{const c=h('p',{class:'crumb'});a.forEach((x,i)=>{if(i)c.append(' › ');c.append(x)});return c};
  const link=(t,href)=>h('a',{href},t);
+
+ /* Sidebar (theme B): levels + this level's parts with progress on this device */
+ const LEVELS=[['starters','Starters'],['movers','Movers'],['flyers','Flyers'],['ket','KET'],['pet','PET']];
+ let sideEl=null;
+ function side(){
+  if(!index)return;
+  const here=(location.pathname.match(/cambridge\/([a-z]+)\//)||[])[1];
+  const cur=location.hash.replace(/^#\/?/,'').split('/')[1]||'';
+  if(!sideEl){sideEl=h('nav',{class:'pk-side',id:'pkside','aria-label':'Menu bài học'});document.body.prepend(sideEl);document.body.classList.add('has-side');
+   const zb=document.querySelector('.zbar');if(zb){const mb=h('button',{class:'menu',type:'button','aria-controls':'pkside','aria-expanded':'false'},'☰ Menu');
+    mb.onclick=()=>{const o=document.body.classList.toggle('side-open');mb.setAttribute('aria-expanded',o)};zb.prepend(mb)}
+   sideEl.addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('side-open')})}
+  sideEl.innerHTML='';
+  sideEl.append(h('a',{class:'logo',href:'../../','aria-label':'Về trang chủ Peekaboo'},h('img',{src:'../../assets/home/logo.png',alt:'Peekaboo English Center',width:'440',height:'99'})));
+  sideEl.append(h('a',{class:'it',href:'../../'},h('span',{},'🏠 Trang chủ Peekaboo'),h('small')));
+  sideEl.append(h('h4',{},'Cấp độ'),h('div',{class:'lvls'},...LEVELS.map(([k,n])=>h('a',{href:'../'+k+'/',class:k===here?'on':''},n))));
+  const groups=[...new Set(index.tests.map(t=>t.group||''))];
+  groups.forEach(g=>{const ts=index.tests.filter(t=>(t.group||'')===g);const mock=ts.length>6&&!ts.some(t=>/Part/i.test(t.title))&&ts.every(t=>/\d/.test(t.title));
+   sideEl.append(h('h4',{},g||index.level));
+   if(mock)sideEl.append(h('div',{class:'mocks'},...ts.map((t,i)=>{const a=h('a',{href:'#/t/'+t.id,title:t.title,class:(t.id===cur?'on':'')+(Object.keys(progGet(index.level,t.id)).length?' done':'')},String((t.title.match(/\d+/)||[i+1])[0]));return a})));
+   else ts.forEach(t=>{const k=Object.keys(progGet(index.level,t.id)).length;const m=/(\d+) bài/.exec(t.sub||'');
+    sideEl.append(h('a',{href:'#/t/'+t.id,class:'it'+(t.id===cur?' on':'')},h('span',{},t.title),h('small',{},m?k+'/'+m[1]:(k?'✓ '+k:''))))})})}
+ window.addEventListener('pk-score',()=>setTimeout(side,50));
  async function route(){
   if(!V.plain&&!V.key)return showLock();
   index=index||await V.json('index.json');
   const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   root.innerHTML='';progCur=null;window.scrollTo(0,0);
+  side();
   if(!parts.length)return home();
   const t=index.tests.find(x=>x.id===parts[1]);if(!t)return home();
   const test=await V.json(t.file);
