@@ -366,7 +366,7 @@
       .observe(document.body, { childList: true, subtree: true });
   }
   function loginDialog() {
-    var m = modal('<h3>🔑 Chế độ giáo viên</h3><p>Nhập mật khẩu giáo viên để mở nút Giao bài và In đề. Đóng tab là phải nhập lại.</p>' +
+    var m = modal('<h3>🔑 Chế độ giáo viên</h3><p>Peekaboo xin chào! Giáo viên nhập mật khẩu ở đây nhé!</p>' +
       '<label for="pka-pw">Mật khẩu</label><input id="pka-pw" type="password" autocomplete="current-password">' +
       '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-ok">Mở chế độ giáo viên</button>' +
       '<button type="button" class="pka-b g pka-x">Đóng</button></div>');
