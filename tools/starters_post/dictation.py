@@ -40,12 +40,18 @@ def render_dictation(spec, n, p, T15, header):
     pid = f'p{p["part"]}'
     lis = os.path.join(spec.OUT, 'assets/listening')
     os.makedirs(lis, exist_ok=True)
-    clips = p.get('clips') or segment(p['asr'], p['part'])
     names = ['ex'] + [f'q{i}' for i in range(1, 6)]
-    for (a, b), nm in zip(clips, names):
-        dst = os.path.join(lis, f'{pid}-{nm}.mp3')
-        if not os.path.exists(dst):
-            cut(p['audio'], a, b, dst)
+    if p.get('clipfiles'):  # ready-made clips (example + 5 questions)
+        for src, nm in zip(p['clipfiles'], names):
+            dst = os.path.join(lis, f'{pid}-{nm}.mp3')
+            if not os.path.exists(dst):
+                full(src, dst)
+    else:
+        clips = p.get('clips') or segment(p['asr'], p['part'])
+        for (a, b), nm in zip(clips, names):
+            dst = os.path.join(lis, f'{pid}-{nm}.mp3')
+            if not os.path.exists(dst):
+                cut(p['audio'], a, b, dst)
     if not os.path.exists(os.path.join(lis, f'{pid}-full.mp3')):
         full(p['audio'], os.path.join(lis, f'{pid}-full.mp3'))
 
