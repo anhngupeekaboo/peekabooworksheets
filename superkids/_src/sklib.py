@@ -1,0 +1,65 @@
+"""Thư viện dựng trang SuperKids: viết index.html cho từng bài + trang chủ đề.
+Mỗi bài là 1 thư mục .../<topic>/<day>/bai-N/index.html, nạp superkids/assets/sk.js."""
+import json, os, random, html
+
+SK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../superkids
+
+PAGE = """<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · SuperKids · Peekaboo</title>
+<link rel="icon" href="{root}assets/logo-icon.png">
+<link rel="stylesheet" href="{root}assets/sk.css">
+</head>
+<body>
+<script>window.SK = {cfg};</script>
+<script src="{root}assets/sk.js"></script>
+<script src="{root}../lookup/lookup.js" defer></script>
+</body>
+</html>
+"""
+
+INS = {
+    'flash': ('Look, listen and say.', 'Nhìn tranh, nghe và nói theo. Chạm vào tranh để nghe lại.', 'i-flash'),
+    'match': ('Listen and match.', 'Chạm loa nghe từ, rồi chạm vào tranh đúng.', 'i-match'),
+    'quiz': ('Listen and touch.', 'Nghe và chạm vào tranh đúng.', 'i-listen'),
+    'yesno': ('Listen. Yes or no?', 'Nhìn tranh, nghe câu hỏi. Đúng chạm ✔, sai chạm ✘.', 'i-yesno'),
+    'pairs': ('Find the pairs.', 'Lật 2 thẻ giống nhau. Nghe và nói tên.', 'i-pairs'),
+    'spell': ('Listen and spell.', 'Nghe đánh vần, chạm chữ cái theo đúng thứ tự (chữ mờ trong ô là gợi ý).', 'i-spell'),
+    'order': ('Listen and put them in order.', 'Chạm tranh theo đúng thứ tự.', 'i-order'),
+    'speak': ('Listen and say.', 'Nghe, nói theo, rồi bấm 🎤 để thu giọng của bé.', 'i-say'),
+}
+
+
+def write_lesson(topic_dir, day_slug, n, title, cfg, crumb, nxt=None, emoji='🌞'):
+    d = os.path.join(SK, topic_dir, day_slug, f'bai-{n}')
+    os.makedirs(d, exist_ok=True)
+    en, vi, au = INS[cfg['type']]
+    base = {'title': title, 'root': '../../../', 'aud': '../../audio/', 'img': '../../img/',
+            'ins': {'en': cfg.pop('ins_en', en), 'vi': cfg.pop('ins_vi', vi), 'audio': au},
+            'crumb': crumb, 'emoji': emoji}
+    if nxt: base['next'] = nxt
+    base.update(cfg)
+    open(os.path.join(d, 'index.html'), 'w').write(
+        PAGE.format(title=html.escape(title), root='../../../', cfg=json.dumps(base, ensure_ascii=False)))
+    return d
+
+
+def distract(pool, ans, k, rnd):
+    others = [x for x in pool if x != ans]
+    return rnd.sample(others, k)
+
+
+def quiz_from(items, rnd, n_opt=3, audio_key='w', after_key=None):
+    """items: list of dict(id, ...). Câu hỏi: nghe audio_key-<id>, chọn hình id."""
+    qs = []
+    ids = [it['id'] for it in items]
+    for it in rnd.sample(items, len(items)):
+        opts = [it['id']] + distract(ids, it['id'], n_opt - 1, rnd)
+        rnd.shuffle(opts)
+        q = {'audio': f"{audio_key}-{it['id']}", 'options': [{'img': o} for o in opts], 'answer': opts.index(it['id'])}
+        if after_key: q['after'] = f"{after_key}-{it['id']}"
+        qs.append(q)
+    return qs
