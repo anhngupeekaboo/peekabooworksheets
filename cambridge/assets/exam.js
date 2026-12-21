@@ -10,6 +10,15 @@ const b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',mp3:'audio/mpeg',m4a:'audio/mp4',json:'application/json'};
 
 /* ---------------- content source ---------------- */
+/* Lesson sets are shown as PRACTICE 1, PRACTICE 2… (content files still say "Bài 1"). */
+const prac=o=>{if(Array.isArray(o))o.forEach(prac);else if(o&&typeof o==='object')for(const k in o){const v=o[k];if(k==='name'&&typeof v==='string')o[k]=v.replace(/^Bài\s+(\d+)/,'PRACTICE $1');else if(v&&typeof v==='object')prac(v)}return o};
+/* Progress on this device: which PRACTICE sets the child has done, with the latest first-attempt score. */
+const PROG_KEY='pk-prog';
+const progAll=()=>{try{return JSON.parse(localStorage.getItem(PROG_KEY))||{}}catch(e){return{}}};
+const progGet=(lv,t)=>((progAll()[lv]||{})[t])||{};
+const progSet=(lv,t,code,d)=>{try{const a=progAll();a[lv]=a[lv]||{};a[lv][t]=a[lv][t]||{};const o=a[lv][t][code]||{};
+ if(d.stage==='first'||o.first==null)o.first=d.score;o.best=Math.max(o.best||0,d.score);o.n=d.total;o.at=Date.now();a[lv][t][code]=o;localStorage.setItem(PROG_KEY,JSON.stringify(a))}catch(e){}};
+let progCur=null;window.addEventListener('pk-score',e=>{if(progCur)progSet(progCur.lv,progCur.t,progCur.code,e.detail)});
 class Vault{
  constructor(base){this.base=base;this.key=null;this.cache={}}
  async init(){
@@ -31,7 +40,7 @@ class Vault{
   const r=await fetch(this.base+'v/'+(this.meta.files[name]||name)+'.bin');
   if(!r.ok)throw new Error('missing '+name);
   return this.dec(new Uint8Array(await r.arrayBuffer()))}
- async json(name){return JSON.parse(new TextDecoder().decode(await this.raw(name)))}
+ async json(name){return prac(JSON.parse(new TextDecoder().decode(await this.raw(name))))}
  async url(name){
   if(this.plain)return this.base+name;
   if(!this.cache[name]){const ext=name.split('.').pop().toLowerCase();this.cache[name]=URL.createObjectURL(new Blob([await this.raw(name)],{type:MIME[ext]||'application/octet-stream'}))}
@@ -404,7 +413,7 @@ EX.app=async(opt)=>{
   if(!V.plain&&!V.key)return showLock();
   index=index||await V.json('index.json');
   const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
-  root.innerHTML='';window.scrollTo(0,0);
+  root.innerHTML='';progCur=null;window.scrollTo(0,0);
   if(!parts.length)return home();
   const t=index.tests.find(x=>x.id===parts[1]);if(!t)return home();
   const test=await V.json(t.file);
@@ -415,7 +424,7 @@ EX.app=async(opt)=>{
   root.append(h('section',{class:'card'},h('h2',{},h('span',{class:'tag'},index.level),' ',index.title||'Chọn đề'),
    h('p',{class:'sub'},index.note||'Chọn một đề để luyện từng part hoặc thi thử cả đề.'),
    ...[...new Set(index.tests.map(t=>t.group||''))].flatMap(g=>[g?h('h3',{class:'grp'},g):'',
-    h('div',{class:'grid'},...index.tests.filter(t=>(t.group||'')===g).map(t=>h('a',{class:'tile'+(t.ready?'':' off')+(/^[sp]\d/.test(t.id)&&t.group?' mock':''),href:'#/t/'+t.id},t.title,h('small',{},t.ready?(t.sub||'Sẵn sàng'):'Đang soạn'))))].filter(Boolean))));
+    h('div',{class:'grid'},...index.tests.filter(t=>(t.group||'')===g).map(t=>h('a',{class:'tile'+(t.ready?'':' off')+(/^[sp]\d/.test(t.id)&&t.group?' mock':''),href:'#/t/'+t.id},t.title,h('small',{},t.ready?(t.sub||'Sẵn sàng'):'Đang soạn'),(()=>{const k=Object.keys(progGet(index.level,t.id)).length;return k?h('small',{class:'prog'},'✓ Đã làm '+k+(/(\d+) bài/.test(t.sub||'')?'/'+RegExp.$1:'')):''})())))].filter(Boolean))));
   if(!V.plain&&!opt.pw)root.append(h('p',{style:'text-align:center'},h('button',{class:'btn ghost',type:'button',onclick:()=>{V.lock();location.hash='';showLock()}},'🔒 Khoá lại')))}
  const flat=test=>test.papers.flatMap(p=>p.parts.map(x=>Object.assign({paperName:p.name,paper:p.code},x)));
  function testHome(test){
@@ -423,7 +432,7 @@ EX.app=async(opt)=>{
   c.append(h('h2',{},h('span',{class:'tag'},index.level),' ',test.title));
   test.papers.forEach(p=>{
    c.append(h('h3',{},p.name+(p.minutes?' · '+p.minutes+' phút':'')));if(test.note)c.append(h('p',{class:'sub'},test.note));
-   c.append(h('div',{class:'plist'},...p.parts.map(x=>link(x.name,'#/t/'+test.id+'/p/'+x.code))));
+   const pg=progGet(index.level,test.id);c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}return a})));
    const pp=p.parts.map(x=>Object.assign({paperName:p.name},x));
    if(!test.practiceOnly){const pb=h('div',{class:'btns pbar'});
     const b1=h('button',{class:'btn ghost',type:'button'},'🖨 In cả '+p.name);b1.onclick=()=>EX.print(V,pp,'ws',index.level+' · '+test.title);
@@ -433,6 +442,7 @@ EX.app=async(opt)=>{
  async function practicePart(test,code){
   const all=flat(test);const i=all.findIndex(x=>x.code===code);const part=all[i];if(!part)return testHome(test);
   root.append(crumb(link('🏠 '+index.level,'#/'),link(test.title,'#/t/'+test.id),part.paperName+' '+part.name));
+  progCur={lv:index.level,t:test.id,code};
   const r=await EX.renderPart(V,part,root,'practice');
   r.card.querySelector('.rub').after(EX.printBar(V,part,index.level));
   const nav=h('nav',{class:'nav'});

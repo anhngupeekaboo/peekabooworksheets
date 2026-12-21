@@ -1,0 +1,33 @@
+/* Theme 1 · Nắng Peekaboo — shared look with the site home page (loaded last on the level pages) */
+:root{--deep:#32469D;--rose:#C2410C;--pink2:#F7921D;--y2:#F2E3A6}
+body{background:#FFF9DE;color:#22264A}
+.zbar{background:#fff;border-bottom:0;box-shadow:0 2px 0 #F2E3A6;gap:10px}
+.zbar .site{display:inline-flex;align-items:center;margin-right:auto}
+.zbar .site img{height:34px;width:auto;display:block}
+.zbar a.home{border-color:#FFD204;background:#FFD204;color:#22264A;margin-right:8px}
+.zoom{border-color:#F2E3A6}.zoom button{background:#FFF1C2;color:#32469D}
+.top{background:#FFD204;padding:22px max(3vw,12px) 40px;margin-bottom:18px;border-radius:0 0 50% 50% / 0 0 36px 36px}
+.brand{background:#32469D;color:#fff;box-shadow:none;padding:5px 16px}
+.brand i{display:none}
+h1{color:#32469D}
+.top .sub{color:#22264A;font-weight:700}
+img.mascot{width:clamp(80px,12vw,130px);height:auto;filter:none;display:block}
+.card{border-color:#F2E3A6;box-shadow:0 6px 0 #F2E3A6}
+h2,h3{color:#32469D}
+h2 .tag{background:#32469D;color:#fff}
+.tile{border:2px solid #F2E3A6;box-shadow:0 5px 0 #F2E3A6;color:#22264A;transition:transform .12s}
+.tile:hover{border-color:#F7921D;transform:translateY(-2px)}
+.tile.mock{background:#FFF1C2;border-color:#FFD204;box-shadow:0 5px 0 #E0B21A}
+.btn{background:#32469D;color:#fff;box-shadow:0 4px 0 #1F2D6E}
+.btn:active{box-shadow:0 2px 0 #1F2D6E}
+.btn.gold{background:#FFD204;color:#22264A;box-shadow:0 4px 0 #E0B21A}
+.btn.mint{background:#F7921D;color:#22264A;box-shadow:0 4px 0 #C2410C}
+.btn.ghost{background:#fff;color:#32469D;border-color:#F2E3A6;box-shadow:0 4px 0 #F2E3A6}
+.pill b{color:#C2410C}
+.sbar{background:#FFF1C2}
+.crumb a{color:#32469D}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+/* progress on this device */
+.tile small.prog{color:#1f7a45;font-weight:800;margin-top:2px}
+.plist a.done{background:#E3F7EA;border-color:#7FD6B0}
+.plist a .ok{color:#1f7a45;font-weight:800}
