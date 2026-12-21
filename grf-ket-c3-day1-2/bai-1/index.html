@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 · Vocabulary – Flashcards · GRF KET C3 · Day 1–2 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<link rel="stylesheet" href="../assets/bank.css?v=1">
+<style>.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}.psg{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.65}.psg h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e}.note{background:#fff;border:2px dashed #9fbdf0;border-radius:14px;padding:10px 14px;margin:8px 0}.ntc{display:inline-block;background:#fff;border:2px solid #33479e;border-radius:12px;padding:8px 12px;margin:4px 0 6px;font-weight:700}textarea.wr{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}.model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}.wc{font-weight:800}</style>
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<script src="../assets/bank.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 GRF KET C3 · Day 1–2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET C3 · DAY 1–2</span><h1>Bài 1 · Vocabulary – Flashcards</h1><p class="sub">11 từ · notices, places &amp; prices · audio giọng Anh</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
+<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
+<div class="fc" style="margin-top:14px">
+<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
+<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
+<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
+<div class="fdots" id="fdots"></div>
+</div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 11 từ</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, 📖 để nghe định nghĩa, 💬 để nghe câu ví dụ.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 11 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Key for Schools</p>
+</main></div>
+<script>
+PK.zoom&&PK.zoom();
+document.getElementById('prt').addEventListener('click',()=>window.print());
+const V=[["reception", "noun", "the place where visitors go first in a building", "quầy lễ tân", "Please wait at reception.", "Notices"], ["available", "adjective", "that you can get or use", "có sẵn", "Tickets are available online.", "Notices"], ["repair", "verb", "to fix something broken", "sửa chữa", "The lift is being repaired.", "Notices"], ["sign up", "phrasal verb", "to put your name on a list to do something", "đăng ký", "Sign up for the chess club here.", "Notices"], ["discount", "noun", "money taken off the normal price", "giảm giá", "Students get a 10% discount.", "Prices"], ["half price", "phrase", "costing 50% of the normal price", "nửa giá", "All T-shirts are half price.", "Prices"], ["opposite", "preposition", "facing something on the other side", "đối diện", "The bank is opposite the park.", "Places"], ["between", "preposition", "in the middle of two things", "ở giữa", "The café is between the bank and the shop.", "Places"], ["next to", "preposition", "very close, at the side of", "bên cạnh", "Sit next to me.", "Places"], ["behind", "preposition", "at the back of", "phía sau", "The car park is behind the school.", "Places"], ["in front of", "preposition", "facing the front of", "phía trước", "Meet me in front of the cinema.", "Places"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PK.flashcards(V,'audio/');
+window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
