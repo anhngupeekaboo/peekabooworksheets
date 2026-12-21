@@ -41,8 +41,10 @@ var WD = { 'thứ hai': 'T2', 'thứ ba': 'T3', 'thứ tư': 'T4', 'thứ năm':
 var WD_ORDER = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 var LEVEL_RE = /((?:GRF\s*-?\s*)?(?:PRE\s*STARTERS|STARTERS|MOVERS|FLYERS|KET|PET|FCE|CAE|TINYKIDS|TYNIKIDS|SMARTKIDS|SUPERKIDS)\s*-?\s*[A-D]\s*\d+)/i;
 function teacherOf_(t) { t = String(t).toUpperCase(); for (var i = 0; i < TEACHERS.length; i++) if (TEACHERS[i][1].test(t)) return TEACHERS[i][0]; return ''; }
-function parseSchedule_(values) {
-  var head = values[0] || [], map = {};
+function parseSchedule_(values, year, month, map) {
+  /* values: 1 tab tháng (hàng 1 = thứ, hàng 2 = "d -tháng m"); gộp vào map theo tên lớp */
+  var head = values[0] || [], dates = values[1] || [], today = new Date(); today.setHours(0, 0, 0, 0);
+  map = map || {};
   for (var r = 2; r < values.length; r++) for (var c = 2; c < values[r].length; c++) {
     var cell = String(values[r][c] || ''); if (cell.indexOf('[') < 0) continue;
     var wd = WD[String(head[c] || '').trim().toLowerCase()]; if (!wd) continue;
@@ -50,18 +52,86 @@ function parseSchedule_(values) {
     var name = m[1].toUpperCase().replace(/\s*-\s*/g, ' ').replace('TYNIKIDS', 'TINYKIDS').replace(/\s+/g, ' ').replace(/([A-D]) (\d)/, '$1$2');
     var nums = lines[0].match(/\[(\d+)\]/g) || [], n = nums.length ? +nums[nums.length - 1].replace(/\D/g, '') : 0;
     var gv = teacherOf_(lines.slice(1).join(' ').split(' - ')[0]);
-    var k = name;
-    if (!map[k]) map[k] = { lop: name, gv: gv, days: {}, buoi: 0 };
-    if (!map[k].gv) map[k].gv = gv;
-    map[k].days[wd] = 1; if (n > map[k].buoi) map[k].buoi = n;
+    var dm = String(dates[c] || '').match(/(\d+)\s*-\s*tháng\s*(\d+)/i), when = null;
+    if (dm) { var mo = +dm[2], y = year + (mo < month - 6 ? 1 : mo > month + 6 ? -1 : 0); when = new Date(y, mo - 1, +dm[1]); }
+    var o = map[name] || (map[name] = { lop: name, gv: '', days: {}, buoi: 0, last: 0 });
+    if (!o.gv) o.gv = gv;
+    o.days[wd] = 1;
+    if (when) { if (+when > o.last) o.last = +when; if (+when <= +today && n > o.buoi) o.buoi = n; }
+    else if (n > o.buoi) o.buoi = n;
   }
+  return map;
+}
+function finishClasses_(map) {
   return Object.keys(map).map(function (k) {
-    var o = map[k]; o.days = WD_ORDER.filter(function (d) { return o.days[d]; }).join(' – '); return o;
+    var o = map[k], d = o.days;
+    return { lop: o.lop, gv: o.gv, buoi: o.buoi, last: o.last ? Utilities.formatDate(new Date(o.last), TZ, 'yyyy-MM-dd') : '',
+      days: WD_ORDER.filter(function (x) { return d[x]; }).join(' – '), _last: o.last };
   }).sort(function (a, b) { return a.lop.localeCompare(b.lop); });
 }
 function classList_() {
-  var sh = SpreadsheetApp.openById(SCHED_ID).getSheetByName('THANG ' + Utilities.formatDate(new Date(), TZ, 'M'));
-  return { teachers: TEACHERS.map(function (t) { return t[0]; }), classes: sh ? parseSchedule_(sh.getDataRange().getDisplayValues()) : [] };
+  /* tháng trước + tháng này; lớp kết khoá (buổi cuối) quá 7 ngày thì ẩn */
+  var book = SpreadsheetApp.openById(SCHED_ID), now = new Date(), map = {};
+  var y = +Utilities.formatDate(now, TZ, 'yyyy'), m = +Utilities.formatDate(now, TZ, 'M');
+  [[m === 1 ? y - 1 : y, m === 1 ? 12 : m - 1], [y, m]].forEach(function (ym) {
+    var sh = book.getSheetByName('THANG ' + ym[1]); if (sh) parseSchedule_(sh.getDataRange().getDisplayValues(), ym[0], ym[1], map);
+  });
+  var cutoff = +now - 7 * 864e5;
+  var classes = finishClasses_(map).filter(function (c) { return !c._last || c._last >= cutoff; });
+  classes.forEach(function (c) { delete c._last; });
+  return { teachers: TEACHERS.map(function (t) { return t[0]; }), classes: classes };
+}
+
+/* ===== Cổng giáo viên: đăng nhập tên + mật khẩu (tab "🔐 Tài khoản GV"), trả về lớp đang dạy + lesson plan ===== */
+function levelOfClass_(lop) { return String(lop).toUpperCase().replace(/(\b[A-D])\d+\b.*$/, '$1').trim(); }
+/* Phiếu nhận xét: file mang tên lớp trong folder PHIẾU NHẬN XÉT (mỗi cô 1 folder con). Tìm theo tên lớp, cache 30 phút. */
+var FEEDBACK_FOLDER = '16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO';
+function fbKey_(name) {
+  return String(name).toUpperCase().replace(/\.XLSX?$/, '').replace(/TYNI/g, 'TINY')
+    .replace(/\b(STARTER|MOVER|FLYER)S\b/g, '$1').replace(/[^A-Z0-9]/g, '');
+}
+function feedbackMap_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('fbmap');
+  if (hit) return JSON.parse(hit);
+  var map = {}, seen = {};
+  (function walk(f, depth) {
+    var files = f.getFiles();
+    while (files.hasNext()) {
+      var x = files.next(), mt = x.getMimeType();
+      if (!/spreadsheet|excel|sheet/i.test(mt) && mt !== MimeType.SHORTCUT) continue;
+      var k = fbKey_(x.getName());
+      var t = x.getLastUpdated().getTime(), url = x.getUrl();
+      [k, k.replace(/^X(?=GRF|STARTER|MOVER|FLYER|KET|PET|PRE|TINY|SMART|SUPER)/, '')].forEach(function (kk, i) {
+        var score = t - (i ? 1e12 : 0);                     // tên có X ở đầu (lớp cũ) chỉ dùng khi không có file khác
+        if (!seen[kk] || score > seen[kk]) { seen[kk] = score; map[kk] = url; }
+      });
+    }
+    if (depth < 3) { var sub = f.getFolders(); while (sub.hasNext()) walk(sub.next(), depth + 1); }
+  })(DriveApp.getFolderById(FEEDBACK_FOLDER), 0);
+  try { cache.put('fbmap', JSON.stringify(map), 1800); } catch (e) {}
+  return map;
+}
+function fbFind_(fb, lop) {
+  var k = fbKey_(lop);                              // GRF MOVERS B19 ↔ MOVERS B19: thử cả có/không GRF
+  return fb[k] || fb[k.replace(/^GRF/, '')] || fb['GRF' + k] || '';
+}
+function login_(d) {
+  var gv = clean_(d.gv, 60), pw = String(d.pw || '').trim(), cache = CacheService.getScriptCache(), key = 'fail-' + gv;
+  var fails = +(cache.get(key) || 0);
+  if (fails >= 5) return { ok: false, error: 'Nhập sai quá 5 lần. Cô đợi 15 phút rồi thử lại nhé.' };
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), acc = ss.getSheetByName('🔐 Tài khoản GV');
+  var rows = acc ? acc.getDataRange().getDisplayValues() : [], ok = false;
+  for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && rows[i][1].trim() !== '' && rows[i][1].trim() === pw) ok = true;
+  if (!ok) { cache.put(key, String(fails + 1), 900); return { ok: false, error: 'Sai tên hoặc mật khẩu.' }; }
+  cache.remove(key);
+  var lp = {}, t = ss.getSheetByName('📚 Lesson plan');
+  (t ? t.getDataRange().getDisplayValues() : []).slice(2).forEach(function (r) { if (r[0]) lp[r[0].trim().toUpperCase()] = { plan: r[1].trim(), ws: r[2].trim() }; });
+  var fb = {}; try { fb = feedbackMap_(); } catch (e) {}
+  var list = classList_().classes.filter(function (c) { return c.gv === gv; }).map(function (c) {
+    var lv = levelOfClass_(c.lop), m = lp[lv] || {};
+    return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, level: lv, plan: m.plan || '', ws: m.ws || '', fb: fbFind_(fb, c.lop) };
+  });
+  return { ok: true, gv: gv, classes: list };
 }
 
 function doGet(e) {
@@ -79,6 +149,7 @@ function doGet(e) {
 function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
+  if (d.type === 'login') return json_(login_(d));
   var name = clean_(d.name, 60), nick = clean_(d.nick, 30);
   if (!name) return json_({ ok: false, error: 'missing name' });
   var lock = LockService.getScriptLock();

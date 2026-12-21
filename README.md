@@ -66,3 +66,7 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
   Spec cấp độ ghi guid content model Wordwall của từng Day (lấy `activityGuid` và
   `authorUserId` trong `window.pageData` của trang `wordwall.net/play/...`), màu Unit và câu
   thuyết trình. Cần mở mạng tới `user.cdn.wordwall.net`.
+
+## Cổng giáo viên (`giaovien/`)
+
+https://anhngupeekaboo.github.io/peekabooworksheets/giaovien/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file THỐNG KÊ). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan") và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn. Sau khi sửa `assign/apps-script.gs` cần dán lại và Deploy → New version.
