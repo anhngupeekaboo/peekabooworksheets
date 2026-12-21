@@ -79,12 +79,26 @@ def load_day(spec, d):
     for p in data['content'].get('pairs', []):
         a, b = p['primary'], p['secondary']
         img = b.get('image') or a.get('image')
-        word = clean(a.get('text')) or clean(b.get('text'))
-        sub = clean(b.get('text')) if clean(a.get('text')) else ''
+        word = tidy(spec, clean(a.get('text')) or clean(b.get('text')))
+        sub = tidy(spec, clean(b.get('text'))) if clean(a.get('text')) else ''
         if not img or not word:
             continue
         items.append({'word': word, 'sub': sub, 'src': img})
     return items
+
+
+def tidy(spec, t):
+    """Sửa lỗi chính tả (spec "fix") và bỏ chữ IN HOA của Wordwall: từ vựng viết thường, câu viết hoa chữ đầu."""
+    for bad, good in spec.get('fix', {}).items():
+        t = re.sub(r'\b' + re.escape(bad) + r'\b', lambda m: good.upper() if m.group(0).isupper() else good, t, flags=re.I)
+    t = t.replace('’', "'").strip().rstrip('.')
+    if t.isupper() or (t[:1].isupper() and len(t.split()) <= 3 and not re.match(r"(I|It's|It is)\b", t)):
+        t = t.lower()
+    if re.match(r"(i|it's|it is|they)\b", t, flags=re.I):
+        t = t[0].upper() + t[1:]
+        t = re.sub(r"\bi\b", 'I', t)
+    t = re.sub(r"\.\s*i\b", '. I', t)
+    return t
 
 
 def save_img(spec, it):
@@ -274,6 +288,9 @@ def chunks(a, n):
 
 def pdf_pages(spec, d, items, imgdir, rnd):
     P = []
+    # bài in dùng câu ngắn: "It's a notebook. I can write" → "It's a notebook" (bé mầm non đồ chữ dễ hơn)
+    seen = set(); items = [dict(it, word=it['word'].split('. ')[0]) for it in items]
+    items = [it for it in items if not (it['word'].lower() in seen or seen.add(it['word'].lower()))]
     cap = lambda n: rnd.sample(items, min(n, len(items)))  # tối đa ~6 trang mỗi Day
     # 1. Look and match: chữ ↔ hình (tối đa 6 dòng/trang)
     for grp in chunks(cap(12), 6):
@@ -295,13 +312,12 @@ def pdf_pages(spec, d, items, imgdir, rnd):
     if len(items) >= 3:
         for grp in chunks(cap(12), 6):
             cells = ''
+            rows = -(-len(grp) // 2)
             for it in grp:
                 o = [it] + rnd.sample([x for x in items if x is not it], 2); rnd.shuffle(o)
-                long = max(len(x['word']) for x in o) > 6
-                fs = fsize([x['word'] for x in o], 70 if long else 25, 18)
-                cells += (f'<div class="cc"><img src="{imgdir}/{it["img"]}"{' style="height:50%"' if long else ''}><div class="opts{" col" if long else ""}" style="font-size:{fs:.1f}pt">'
+                fs = min(fsize([x['word'] for x in o], 72, 18), 15 if rows >= 3 else 18)
+                cells += (f'<div class="cc"><img src="{imgdir}/{it["img"]}" style="height:44%"><div class="opts col" style="font-size:{fs:.1f}pt">'
                           + ''.join(f'<span>{html.escape(x["word"])}</span>' for x in o) + '</div></div>')
-            rows = -(-len(grp) // 2)
             P.append(f'<div class="tt">{ctitle("Look and circle", 1)}</div><div class="ins">Look and circle the correct word.</div>'
                      f'<div class="cgrid" style="grid-template-rows:repeat({rows},1fr)">{cells}</div>')
     return P
