@@ -313,17 +313,18 @@ const rubEN=r=>{r=r||'';const m=r.match(/^\s*<b>[\s\S]*?<\/b>/);return m?m[0]:r.
 async function pImgs(V,part,srcs){let o='';for(const s of srcs){o+='<img class="pimg" src="'+await V.url(s)+'">'}return o}
 EX.printHTML=async(V,part,kind,level)=>{
  const key=kind==='key';const items=part.items||[];
- let o='<div class="ph"><div><b>PEEKABOO ENGLISH</b> · '+esc(level||'')+'</div><div>Name: ____________________ &nbsp; Date: __________</div></div>';
- o+='<h2>'+esc((part.paperName?part.paperName+' · ':'')+(part.name||''))+(part.title?' – '+part.title:'')+(key?' <small>(ANSWER KEY)</small>':'')+'</h2>';
+ let o='<div class="ph"><div>Name: ______________________________</div><div>Date: ______________</div></div>';
+ o+='<h2>'+esc((part.paperName?part.paperName+' · ':'')+(part.name||''))+(key?(part.title?' – '+part.title:'')+' <small>(ANSWER KEY)</small>':'')+'</h2>';
  if(!key){
   o+='<div class="prub">'+(part.type==='write'?String(part.rubric||'').replace(/(<br>\s*)?💡[\s\S]*$/,''):rubEN(part.rubric))+'</div>';
-  if(part.audio)o+='<p class="pnote">🎧 Listen to the recording.</p>';
   if(part.story)o+='<div class="pstory">'+(part.storyTitle?'<h3>'+part.storyTitle+'</h3>':'')+part.story+'</div>';
   if((part.images||[]).length){
-   if(part.markers||part.names){for(const [i,s2] of part.images.entries()){o+='<div class="pfig"><img class="pimg" src="'+await V.url(s2)+'">';
-     if(i===0)(part.names||[]).forEach(n=>{o+='<span class="pnm" style="left:'+n.x+'%;top:'+n.y+'%">'+esc(n.t)+'</span>'});
-     (part.markers||[]).filter(m=>(m.img||0)===i).forEach(m=>{o+='<span class="pmk" style="left:'+m.x+'%;top:'+m.y+'%">'+esc(m.label)+'</span>'});o+='</div>'}}
-   else o+=await pImgs(V,part,part.images)}
+   /* scanned exam pages: print the original pages only, all on one A4 page */
+   const n=part.images.length;o+='<div class="ppages n'+Math.min(n,3)+'">';
+   for(const [i,s2] of part.images.entries()){o+='<div class="pfig"><img class="pimg" src="'+await V.url(s2)+'">';
+     if(i===0)(part.names||[]).forEach(nm=>{o+='<span class="pnm" style="left:'+nm.x+'%;top:'+nm.y+'%">'+esc(nm.t)+'</span>'});o+='</div>'}
+   o+='</div>';
+   if(/^(choice|colour|cloze)$/.test(part.type)||(part.type==='gap'&&items.every(q=>/^\s*(Example:|Picture\s*\d+)/i.test(q.before||''))))return o}
   if(part.names)o+='<ol class="pq">'+items.map(q=>'<li><b>'+esc(q.text)+'</b> → '+(q.example?'<u><i>'+esc(q.answer)+'</i></u> (example)':LINE)+'</li>').join('')+'</ol>';
   if(part.type==='cloze'){
    const ex=items.find(q=>q.example);
@@ -339,7 +340,7 @@ EX.printHTML=async(V,part,kind,level)=>{
    for(const q of items){if(q.t!=null)o+='<p><b>'+esc(q.s)+':</b> '+esc(q.t)+'</p>';else if(q.ex)o+='<p><b>'+esc(q.s)+':</b> <u><i>'+q.ex+'</i></u></p>';else o+='<p><b>'+esc(q.s)+':</b> <b>'+q.no+'</b> ☐</p>'}
    o+='</div>';
   }else if(part.type==='write'){
-   const wq=items[0]||{};const nl=Math.max(8,Math.ceil((wq.min||25)/9)+5);
+   const wq=items[0]||{};const nl=Math.max(7,Math.ceil((wq.min||25)/10)+4);
    o+='<div class="pwrite">'+(wq.no?'<div class="pwq"><b>'+wq.no+'</b></div>':'')+'<div class="pl wide"></div>'.repeat(nl)+'</div>';
   }else if(!part.names){
    o+='<ol class="pq">';
@@ -373,22 +374,23 @@ EX.printHTML=async(V,part,kind,level)=>{
  return o};
 EX.print=async(V,part,kind,level)=>{
  let pa=document.getElementById('printArea');if(!pa){pa=h('div',{id:'printArea'});document.body.append(pa)}
- const list=[].concat(part);
- if(kind==='key'){let html='';
-  for(const [i,x] of list.entries())html+='<section class="psec'+(i?' pbrk':'')+'">'+await EX.printHTML(V,x,kind,level)+'</section>';
-  pa.innerHTML=html}
- else{/* worksheet: print the part exactly as it looks on the website */
-  pa.innerHTML='';pa.classList.add('asweb');
-  for(const [i,x] of list.entries()){const sec=h('section',{class:'psec'+(i?' pbrk':'')});
-   sec.innerHTML='<div class="ph"><div><b>PEEKABOO ENGLISH</b> · '+esc(level||'')+'</div><div>Name: ____________________ &nbsp; Date: __________</div></div>';
-   pa.append(sec);await EX.renderPart(V,x,sec,'exam')}
-  pa.querySelectorAll('.aud,.lhint,.clips,.tscript,.model,.btns,.wc').forEach(e=>e.remove());
-  const VI=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-  pa.querySelectorAll('.rub').forEach(r=>{const seg=r.innerHTML.split(/<br\s*\/?>/i);r.innerHTML=[rubEN(seg[0])].concat(seg.slice(1).filter(x=>!VI.test(x.replace(/<[^>]+>/g,''))&&x.replace(/<[^>]+>/g,'').trim())).join('<br>')});
-  pa.querySelectorAll('img').forEach(im=>{im.loading='eager'})}
+ const list=[].concat(part);let html='';
+ for(const [i,x] of list.entries())html+='<section class="psec'+(i?' pbrk':'')+'">'+await EX.printHTML(V,x,kind,level)+'</section>';
+ pa.innerHTML=html;
+ let ps=document.getElementById('pkPageStyle');if(!ps){ps=h('style',{id:'pkPageStyle'});document.head.append(ps)}
+ const hd=('Peekaboo English Center - '+(level||'')).replace(/["\\]/g,'');
+ ps.textContent='@media print{@page{margin:16mm 12mm 14mm;@top-left{content:"'+hd+'";font:700 10pt Nunito,Arial,sans-serif;color:#32469D}@bottom-center{content:"0888545159 - page " counter(page);font:10pt Nunito,Arial,sans-serif}}}';
  await Promise.all([...pa.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+ pa.querySelectorAll('.ppages:not(.n1)').forEach(p=>{const ims=[...p.querySelectorAll('img')];if(ims.every(im=>im.naturalHeight>im.naturalWidth*1.15))p.classList.add('row')});
+ /* fit each part on one A4 page when it is only a little too long */
+ const tmp=h('style');try{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs)if(r.media&&/print/.test(r.media.mediaText))for(const x of r.cssRules)if(!/^@page/.test(x.cssText))tmp.textContent+=x.cssText+'\n'}}catch(e){}
+ document.head.append(tmp);
+ pa.style.cssText='display:block;position:absolute;left:-9999px;top:0;width:186mm';
+ const maxH=255*96/25.4;
+ pa.querySelectorAll('.psec').forEach(sec=>{sec.style.zoom='';const hh=sec.scrollHeight;if(hh>maxH&&hh<maxH*1.8)sec.style.zoom=(maxH/hh*0.97).toFixed(3)});
+ pa.style.cssText='';tmp.remove();
  document.body.classList.add('printing');
- const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';pa.classList.remove('asweb');window.removeEventListener('afterprint',done)};
+ const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';window.removeEventListener('afterprint',done)};
  window.addEventListener('afterprint',done);
  window.print()};
 const TK='pk-teacher';const TH='d0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
