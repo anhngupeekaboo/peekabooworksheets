@@ -352,7 +352,7 @@ EX.printHTML=async(V,part,kind,level)=>{
      const stack=op&&!q.img&&!op.every(x=>/^[A-H]$/.test(x))?'<div class="popt'+(op.every(t=>String(t).length<=22)?' inl':'')+'">'+op.map((t,i)=>'<div>'+L(i)+' '+esc(t)+'</div>').join('')+'</div>':'';
      if(/^\s*<div/i.test(q.text||'')&&stack){o+='<li class="pnot"><b class="pqn">'+n+'</b><div class="pnbox">'+q.text+'</div>'+stack+'</li>';continue}
      o+='<li><b class="pqn">'+n+'</b> '+(q.text||'');
-     if(q.img)o+='<br><img class="pqimg" src="'+await V.url(q.img)+'"><div class="popt inl abc"><div>A ☐</div><div>B ☐</div><div>C ☐</div></div>';
+     if(q.img)o+='<br><img class="pqimg" src="'+await V.url(q.img)+'">'+(/KET|PET/i.test(level||'')?'<div class="popt inl abc"><div>A ☐</div><div>B ☐</div><div>C ☐</div></div>':'');
      else if(op&&op.every(x=>/^[A-H]$/.test(x)))o+=' → '+(q.example?'':LINE);
      else o+=stack;
      if(q.example)o+=' <i>(example: '+esc(q.answer)+')</i>';o+='</li>'}
