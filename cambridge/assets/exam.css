@@ -148,3 +148,21 @@
 .clips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-top:6px}
 .clips>b{color:var(--deep);margin-right:4px}
 .clips .clip{padding:6px 10px;font-size:.92em}
+/* In đề: bản in giống giao diện bài trên website */
+@media print{
+ #printArea.asweb{font:inherit;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printArea.asweb .psec{background:#fff}
+ #printArea.asweb .ph{font:10.5pt Nunito,Arial,sans-serif;color:#000}
+ #printArea.asweb .card{max-width:none;margin:0 0 4mm;box-shadow:none;border:0;padding:0;border-radius:0}
+ #printArea.asweb .card h2{font:800 16pt/1.2 "Baloo 2",sans-serif;color:#32469D;margin:2mm 0 3mm}
+ #printArea.asweb .rub{background:none;border:0;padding:0;margin:0 0 3mm;font-size:12pt}
+ #printArea.asweb .pg,#printArea.asweb .qa,#printArea.asweb .dl,#printArea.asweb tr,#printArea.asweb .ex0{break-inside:avoid}
+ #printArea.asweb img{max-width:100%}
+ #printArea.asweb .story{break-inside:auto}
+ #printArea.asweb textarea{min-height:60mm;width:100%;border:1px solid #000;resize:none}
+ #printArea.asweb button{box-shadow:none}
+ body.printing,html:has(body.printing){background:#fff!important}
+ #printArea.asweb .czbtn .gv{display:inline-block;min-width:26mm;color:transparent;border-bottom:1.5px solid #000}
+ #printArea.asweb .czbtn{border:0;background:none}
+ @page{margin:12mm}
+}
