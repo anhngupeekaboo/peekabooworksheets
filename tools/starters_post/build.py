@@ -43,9 +43,13 @@ def page_img(pdf, page, dpi=220):
 
 def crop(pdf, page, box, out, kind='vocab'):
     """box is measured on a 110 dpi render (909 px wide A4)."""
-    im = page_img(pdf, page)
-    k = 220 / 110
-    c = im.crop(tuple(int(v * k) for v in box))
+    if page is None:  # an existing image file; box (optional) in its own pixels
+        im = Image.open(pdf).convert('RGB')
+        c = im.crop(box) if box else im
+    else:
+        im = page_img(pdf, page)
+        k = 220 / 110
+        c = im.crop(tuple(int(v * k) for v in box))
     if kind == 'vocab':
         c.thumbnail((440, 320))
         bg = Image.new('RGB', (480, 360), 'white')
