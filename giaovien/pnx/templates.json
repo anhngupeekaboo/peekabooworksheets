@@ -1,0 +1,28 @@
+{
+ "TINYKIDS A": [
+  {
+   "topic": "NUMBERS",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\none\ntwo\nthree\nfour\nfive\nDAY 3-4\nsix\nseven\neight\nnine\nten\nDAY 5-6\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nDAY 7-8\nsixteen\nseventeen\neighteen\nnineteen\ntwenty",
+   "grammar": "What's your name?\n+ My name is Kelly.\nHow old are you?\n+ I am four years old.\nHow many fish?\n+ Three fish.",
+   "presentation": "Hello everyone!\nMy name is Kelly. I am four years old.\nToday, I will talk about numbers.\nNumber one – one fish.\nNumber two – two fish.\nNumber three – three fish.\nNumber four – four fish.\nNumber five – five fish.\nNumber six – six fish.\nNumber seven – seven fish.\nNumber eight – eight fish.\nNumber nine – nine fish.\nNumber ten – ten fish.\nNumber eleven – eleven sheep.\nNumber twelve – twelve sheep.\nNumber thirteen – thirteen sheep.\nNumber fourteen – fourteen sheep.\nNumber fifteen – fifteen sheep.\nNumber sixteen – sixteen sheep.\nNumber seventeen – seventeen sheep.\nNumber eighteen – eighteen sheep.\nNumber nineteen – nineteen sheep.\nNumber twenty – twenty sheep.\nThank you for listening!"
+  },
+  {
+   "topic": "COLORS",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nred\nblue\npink\nblack\nyellow\ngreen\nDAY 11-12\npurple\nbrown\nwhite\ngray\norange\nrainbow\nDAY 13-14\na red car\na blue car\nan orange car…\nDAY 15-16\nI see a red car.\nI see a rainbow car.",
+   "grammar": "What do you see?\n+ I see a red car.\nWhat color do you like?\n+ I like red.\nWhat is your favourite color?\n+ My favourite color is red.",
+   "presentation": "Hello everyone!\nMy name is Kelly. I am four years old.\nToday, I will talk about colors.\nI see a red car.\nI see a blue car.\nI see a pink car.\nI see a black car.\nI see a yellow car.\nI see a green car.\nI see a purple car.\nI see a brown car.\nI see a white car.\nI see a grey car.\nI see an orange car.\nI see a rainbow car.\nI see many colorful cars! I love colors!\nThank you for listening!"
+  },
+  {
+   "topic": "ALPHABET",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nA\nB\nC\nD\nE\nF\nG\nH\nDAY 19-20\nI\nJ\nK\nL\nM\nN\nO\nP\nDAY 21-22\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ\nDAY 23-24\nA – Z (26 letters)",
+   "grammar": "How can you spell your name?\n+ Yes, it's K-E-L-L-Y.\nHow many letters are there in your name?\n+ There are five letters.\nWhat letter is this?\n+ It's letter B.\nWhat color is letter F?\n+ It's yellow.",
+   "presentation": "Hello everyone!\nMy name is Kelly. I am four years old.\nToday, I will talk about the alphabet.\nA, B, C, D, E, F, G.\nH, I, J, K, L, M, N, O, P.\nQ, R, S, T, U, V.\nW, X, Y, and Z.\nNow I know my ABCs. Next time, won't you sing with me?\nI love the alphabet! My name is Kelly. K-E-L-L-Y.\nThank you for listening!"
+  }
+ ]
+}

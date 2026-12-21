@@ -115,15 +115,20 @@ function fbFind_(fb, lop) {
   var k = fbKey_(lop);                              // GRF MOVERS B19 ↔ MOVERS B19: thử cả có/không GRF
   return fb[k] || fb[k.replace(/^GRF/, '')] || fb['GRF' + k] || '';
 }
-function login_(d) {
+function auth_(d) {
   var gv = clean_(d.gv, 60), pw = String(d.pw || '').trim(), cache = CacheService.getScriptCache(), key = 'fail-' + gv;
   var fails = +(cache.get(key) || 0);
-  if (fails >= 5) return { ok: false, error: 'Nhập sai quá 5 lần. Cô đợi 15 phút rồi thử lại nhé.' };
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), acc = ss.getSheetByName('🔐 Tài khoản GV');
+  if (fails >= 5) return 'Nhập sai quá 5 lần. Cô đợi 15 phút rồi thử lại nhé.';
+  var acc = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('🔐 Tài khoản GV');
   var rows = acc ? acc.getDataRange().getDisplayValues() : [], ok = false;
   for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && rows[i][1].trim() !== '' && rows[i][1].trim() === pw) ok = true;
-  if (!ok) { cache.put(key, String(fails + 1), 900); return { ok: false, error: 'Sai tên hoặc mật khẩu.' }; }
+  if (!ok) { cache.put(key, String(fails + 1), 900); return 'Sai tên hoặc mật khẩu.'; }
   cache.remove(key);
+  return '';
+}
+function login_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), ss = SpreadsheetApp.getActiveSpreadsheet();
   var lp = {}, t = ss.getSheetByName('📚 Lesson plan');
   (t ? t.getDataRange().getDisplayValues() : []).slice(2).forEach(function (r) { if (r[0]) lp[r[0].trim().toUpperCase()] = { plan: r[1].trim(), ws: r[2].trim() }; });
   var fb = {}; try { fb = feedbackMap_(); } catch (e) {}
@@ -150,6 +155,8 @@ function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (d.type === 'login') return json_(login_(d));
+  if (d.type === 'pnx_load') return json_(pnxLoad_(d));
+  if (d.type === 'pnx_save') return json_(pnxSave_(d));
   var name = clean_(d.name, 60), nick = clean_(d.nick, 30);
   if (!name) return json_({ ok: false, error: 'missing name' });
   var lock = LockService.getScriptLock();
@@ -181,11 +188,11 @@ function clean_(s, n) { s = String(s == null ? '' : s).replace(/[\u0000-\u001f]/
 function num_(v) { return (v === '' || v == null || isNaN(+v)) ? '' : +v; }
 
 /* tab of the week (Monday → Sunday, Vietnam time) that contains d */
+function weekTitle_(mon) { return 'Tuần ' + Utilities.formatDate(mon, 'UTC', 'dd.MM') + ' – ' + Utilities.formatDate(new Date(mon.getTime() + 6 * 864e5), 'UTC', 'dd.MM.yyyy'); }
 function weekSheet_(ss, d) {
   var s = Utilities.formatDate(d, TZ, 'yyyy-MM-dd u').split(' '), p = s[0].split('-');
   var mon = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - (+s[1] - 1)));
-  var sun = new Date(mon.getTime() + 6 * 864e5);
-  var title = 'Tuần ' + Utilities.formatDate(mon, 'UTC', 'dd.MM') + ' – ' + Utilities.formatDate(sun, 'UTC', 'dd.MM.yyyy');
+  var title = weekTitle_(mon);
   var sh = ss.getSheetByName(title);
   if (sh) {
     // tab made before the "Giáo viên" column existed: insert it after "Lớp" so old rows stay aligned
@@ -324,4 +331,68 @@ function feedback_(ss, now, d, name, nick) {
     .setFontWeight('normal').setBackground(null);
   sh.getRange(FIRST_ROW, 1).setNumberFormat('dd/MM/yyyy HH:mm');
   sh.getRange(FIRST_ROW, 9).setWrap(true);
+}
+
+/* ===== Phiếu nhận xét hằng tháng (giáo viên viết trên cổng giáo viên) =====
+   Lưu ở tab "📝 Phiếu nhận xét": mỗi dòng = 1 lớp × 1 tháng, cột E giữ toàn bộ phiếu (JSON). */
+var PNX_TAB = '📝 Phiếu nhận xét', PNX_HEAD = ['Lớp', 'Tháng', 'Giáo viên', 'Cập nhật', 'Dữ liệu phiếu (đừng sửa tay)'];
+function pnxSheet_(ss) {
+  var sh = ss.getSheetByName(PNX_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(PNX_TAB);
+  sh.getRange('A1').setValue('📝 PHIẾU NHẬN XÉT HẰNG THÁNG · giáo viên viết trên cổng giáo viên, dữ liệu tự lưu ở đây').setFontWeight('bold').setFontColor('#0f6e59');
+  sh.getRange(2, 1, 1, PNX_HEAD.length).setValues([PNX_HEAD]).setFontWeight('bold').setBackground('#fde9ef');
+  sh.setColumnWidth(5, 400); sh.setFrozenRows(2);
+  return sh;
+}
+function vnKey_(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
+function sameClass_(a, b) { a = fbKey_(a); b = fbKey_(b); return !!a && (a === b || a.replace(/^GRF/, '') === b.replace(/^GRF/, '')); }
+function pnxRows_(sh) { var n = sh.getLastRow(); return n >= 3 ? sh.getRange(3, 1, n - 2, PNX_HEAD.length).getValues() : []; }
+function pnxLoad_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var lop = clean_(d.lop, 60), thang = String(d.thang || '').replace(/[^0-9-]/g, '').slice(0, 7);
+  if (!lop || !/^\d{4}-\d{2}$/.test(thang)) return { ok: false, error: 'Thiếu lớp hoặc tháng.' };
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), rows = pnxRows_(pnxSheet_(ss)), saved = null, prev = null, prevT = '';
+  rows.forEach(function (r) {
+    if (!sameClass_(r[0], lop)) return;
+    var t = String(r[1]);
+    if (t === thang) { try { saved = JSON.parse(r[4]); } catch (e) {} }
+    else if (t < thang && t > prevT) { try { prev = JSON.parse(r[4]); prevT = t; } catch (e) {} }
+  });
+  var prevStudents = prev && prev.students ? prev.students.map(function (s) { return { name: s.name, nickname: s.nickname }; }) : [];
+  return { ok: true, saved: saved, prevStudents: prevStudents, prevMonth: prevT, ws: wsStats_(ss, lop, thang) };
+}
+function pnxSave_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var lop = clean_(d.lop, 60), thang = String(d.thang || '').replace(/[^0-9-]/g, '').slice(0, 7), data = JSON.stringify(d.data || {});
+  if (!lop || !/^\d{4}-\d{2}$/.test(thang)) return { ok: false, error: 'Thiếu lớp hoặc tháng.' };
+  if (data.length > 48000) return { ok: false, error: 'Phiếu quá dài, cô rút gọn bớt nhận xét nhé.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = pnxSheet_(SpreadsheetApp.getActiveSpreadsheet()), rows = pnxRows_(sh), at = -1;
+    rows.forEach(function (r, i) { if (sameClass_(r[0], lop) && String(r[1]) === thang) at = i; });
+    var row = [lop, "'" + thang, clean_(d.gv, 60), new Date(), data];
+    if (at >= 0) sh.getRange(3 + at, 1, 1, row.length).setValues([row]);
+    else sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
+    return { ok: true, at: Utilities.formatDate(new Date(), TZ, 'HH:mm dd/MM') };
+  } finally { lock.releaseLock(); }
+}
+/* Worksheets theo tuần của tháng: đọc các tab "Tuần dd.MM – dd.MM.yyyy" của sheet này */
+function wsStats_(ss, lop, thang) {
+  var y = +thang.slice(0, 4), m = +thang.slice(5, 7), first = new Date(Date.UTC(y, m - 1, 1)), lastDay = new Date(Date.UTC(y, m, 0));
+  var mon = new Date(first.getTime() - ((first.getUTCDay() + 6) % 7) * 864e5), weeks = [], out = {};
+  for (var w = 0; mon <= lastDay && w < 6; w++, mon = new Date(mon.getTime() + 7 * 864e5)) {
+    weeks.push('Week ' + (w + 1) + ' (' + Utilities.formatDate(mon, 'UTC', 'dd/MM') + '–' + Utilities.formatDate(new Date(mon.getTime() + 6 * 864e5), 'UTC', 'dd/MM') + ')');
+    var sh = ss.getSheetByName(weekTitle_(mon)); if (!sh) continue;
+    dataRows_(sh).forEach(function (r) {
+      if (!sameClass_(r[C.cls], lop)) return;
+      var k = vnKey_(r[C.name]), o = out[k] || (out[k] = { name: r[C.name], nick: r[C.nick], w: [] });
+      var c = o.w[w] || (o.w[w] = { n: 0, ps: 0, pn: 0 });
+      c.n++; if (r[C.pct] !== '') { c.ps += +r[C.pct]; c.pn++; }
+    });
+  }
+  Object.keys(out).forEach(function (k) {
+    out[k].w = weeks.map(function (_, i) { var c = out[k].w[i]; return c ? { n: c.n, pct: c.pn ? Math.round(100 * c.ps / c.pn) : null } : null; });
+  });
+  return { weeks: weeks, students: out };
 }
