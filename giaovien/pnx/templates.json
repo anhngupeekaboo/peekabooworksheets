@@ -24,5 +24,31 @@
    "grammar": "How can you spell your name?\n+ Yes, it's K-E-L-L-Y.\nHow many letters are there in your name?\n+ There are five letters.\nWhat letter is this?\n+ It's letter B.\nWhat color is letter F?\n+ It's yellow.",
    "presentation": "Hello everyone!\nMy name is Kelly. I am four years old.\nToday, I will talk about the alphabet.\nA, B, C, D, E, F, G.\nH, I, J, K, L, M, N, O, P.\nQ, R, S, T, U, V.\nW, X, Y, and Z.\nNow I know my ABCs. Next time, won't you sing with me?\nI love the alphabet! My name is Kelly. K-E-L-L-Y.\nThank you for listening!"
   }
+ ],
+ "SMARTKIDS A": [
+  {
+   "topic": "ACTIONS",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nstand up\nsit down\nhug\nhop\nsing\nrun\nfly\njump\nclap\nsleep\nDAY 3-4\nlook up\nlook down\ntickle\nturn around\nswim\nstomp\nlisten\nkick\nplay the guitar\nfly a kite\nDAY 5-8\nI can stand up.\nI can look up.",
+   "grammar": "What color is it?\n+ It's blue.\nWhat can you do?\n+ I can stand up.\nWhat is your name?\n+ My name is Sarah.\nHow old are you?\n+ I'm five years old.\nHow are you today?\n+ I'm happy.",
+   "presentation": "Hello everyone!\nMy name is Sarah. I am five years old.\nToday, I will talk about actions.\nWhat can you do? I can stand up.\nWhat can you do? I can sit down.\nWhat can you do? I can clap.\nWhat can you do? I can look up.\nWhat can you do? I can turn around.\nWhat can you do? I can sing.\nWhat can you do? I can jump.\nWhat can you do? I can fly a kite.\nWhat can you do? I can play the guitar.\nThank you for listening!"
+  },
+  {
+   "topic": "SCHOOL THINGS",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nnotebook\ndesk\npencil\ncrayon\nchair\nDAY 11-12\neraser\nbag\nbook\nruler\npencil case\npen\nsharpener\nDAY 13-14\nI can write.\nI can draw.\nI can read.\nDAY 15-16\nIt's a notebook. I can write.",
+   "grammar": "What is it?\n+ It's a notebook.\nWhat color is the book?\n+ It's blue.\nWhat can you do?\n+ I can read a book.",
+   "presentation": "Hello everyone!\nMy name is Sarah. I am five years old.\nToday, I will talk about school things.\nIt's a notebook. I can write.\nIt's a desk. I can study.\nIt's a pencil. I can draw.\nIt's a crayon. I can color.\nIt's a chair. I can sit down.\nIt's an eraser. I can erase.\nIt's a bag. I can carry my bag.\nIt's a book. I can read.\nIt's a ruler. I can measure.\nIt's a pen. I can write.\nIt's a sharpener. I can sharpen my pencil.\nThank you for listening!"
+  },
+  {
+   "topic": "TOYS",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nplane\nrobot\nballoon\nteddy bear\npuppet\nDAY 19-20\ncar\nkite\nball\ndoll\ntrain\ndinosaur\nDAY 21-22\nI can fly a kite.\nI can drive a car.\nDAY 23-24\nIt's a plane. I can control the plane.",
+   "grammar": "What is it?\n+ It's a robot.\nWhat color is it?\n+ It's grey.\nHow many robots do you have?\n+ I have seven robots.\nWhat can you do?\n+ I can control the robot.",
+   "presentation": "Hello everyone!\nMy name is Sarah. I'm five years old.\nToday, I'll talk about my toys.\nIt's a dinosaur. It's blue. I can play with the dinosaur.\nIt's a car. It's blue. I can drive the car.\nIt's a balloon. It's red. I can blow up the balloon.\nIt's a train. I can control the train.\nIt's a teddy bear. It's brown. I can hug the teddy bear.\nIt's a robot. It's grey. I can control the robot.\nIt's a ball. I can bounce the ball.\nIt's a kite. I can fly the kite.\nIt's a doll. I can hug the doll.\nIt's a plane. I can control the plane.\nIt's a puppet. I can control the puppet.\nThank you for listening!"
+  }
  ]
 }
