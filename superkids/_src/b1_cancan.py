@@ -135,7 +135,7 @@ def day56():
               {'audio': f'can-{a}', 'text': f'The {a} can {CAN[a]}.', 'img': f'a-{a}'} for a in A]}))
     L.append(("Can't!", {'type': 'match', 'per': 4,
               'ins_en': "Listen and match.", 'ins_vi': 'Nghe câu "The … can\'t …" và nối con vật với việc con vật KHÔNG làm được.',
-              'pairs': [{'audio': f'cant-{a}', 'text': '', 'limg': a, 'img': f'v-{CANT[a]}', 'raudio': f'w-{CANT[a]}'} for a in A]}))
+              'pairs': [{'audio': f'cant-{a}', 'text': '', 'limg': a, 'img': f'x-{a}', 'raudio': f'cant-{a}'} for a in A]}))
     return L
 
 
