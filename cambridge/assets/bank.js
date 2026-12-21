@@ -434,10 +434,10 @@ R.pmatch=async(p,c)=>{
  const list=h('div',{class:'form'});g.append(list);
  const ob=h('div',{class:'optbox'});g.append(ob);
  if(p.heading)ob.append(h('h4',{},p.heading));
- p.options.forEach(([L,t])=>ob.append(h('div',{class:L===p.example.answer?'used':''},h('b',{},L+' '),t)));
+ p.options.forEach(([L,t])=>ob.append(h('div',{class:L===p.example.answer&&!p.reuse?'used':''},h('b',{},L+' '),t)));
  if(p.listHead)list.append(h('h4',{},p.listHead));
  list.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('b',{class:'nm'},p.example.name),h('span',{class:'exbox'},p.example.answer))));
- const letters=p.options.map(o=>o[0]).filter(L=>L!==p.example.answer);
+ const letters=p.options.map(o=>o[0]).filter(L=>p.reuse||L!==p.example.answer);
  p.items.forEach(q=>{const head=h('div',{class:'row'},qn(q.no),h('b',{class:'nm'},q.name));const box=h('div',{class:'qa'},head);list.append(box);
   const pk=picker(head,letters,{cls:'lt'});
   const it=wrap(box,{answered:pk.answered,correct:()=>pk.get()===q.answer,lock:pk.lock,clear:pk.clear,showKey:()=>pk.showKey(q.answer),hideKey:pk.hideKey,focus:pk.focus},q.answer+' – '+esc(T[q.answer]),q.ex);
