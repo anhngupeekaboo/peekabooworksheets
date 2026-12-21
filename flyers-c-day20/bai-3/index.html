@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 3 · Reading &amp; Writing Part 3 · Flyers C · Day 20 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<link rel="stylesheet" href="../assets/bank.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<script src="../assets/bank.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 20</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 20 · TEST 2 – READING PART 2, 3, 4</span><h1>Bài 3 · Reading & Writing Part 3</h1><p class="sub">Practice Tests Plus Flyers · Test 2 · kéo thả 5 từ + chọn tên câu chuyện</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Part 3</span> Practice Tests Plus Flyers · Test 2</h2>
+<div class="rub"><p><b>Read the story. Choose a word from the box. Write the correct word next to numbers 1–5.</b> Kéo thả (hoặc bấm từ rồi bấm chỗ trống). Có <b>4 từ thừa</b>. Câu 6: chọn tên hay nhất cho câu chuyện.</p><ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li><li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<div class="wbank" id="wb"><span class="lbl">🧩 Word box · ví dụ: <s>house</s></span></div>
+<div class="passage"><p>Last Saturday, my dad took my brother and me to a campsite in the forest. We left our <span class="gno" style="background:#bbb">0</span><b style="text-decoration:underline">house</b> after lunch. After a few hours we knew we were on the wrong road because we couldn’t see any <span class="slot" data-a="trees" data-n="1"><span class="gno">1</span></span>! We stopped at a café and asked someone where the forest was. The man in the café said, “You are three <span class="slot" data-a="hours" data-n="2"><span class="gno">2</span></span> away from the forest!”</p><p>When we arrived at the campsite it was already <span class="slot" data-a="dark" data-n="3"><span class="gno">3</span></span> but my dad had a torch in his car. We put the tent up and went to bed. In the middle of the night it started to rain. It rained a lot and it was very windy. Suddenly the tent fell down and water started to come <span class="slot" data-a="into" data-n="4"><span class="gno">4</span></span> the tent. We were very wet and we quickly ran to the car.</p><p>The next morning we all woke up in the car feeling <span class="slot" data-a="tired" data-n="5"><span class="gno">5</span></span> and cold. We looked at our broken tent. “I don’t think we’ll be sleeping in that tent again!” said my dad, and we all started to laugh.</p></div>
+<div class="exl"><div class="fb" hidden data-n="1"><span class="k">1. trees</span> – Họ biết đi sai đường vì không thấy <b>cây</b> nào (đang tìm khu rừng) → <i>any</i> + danh từ số nhiều: <b>trees</b>. (caves không hợp.)</div><div class="fb" hidden data-n="2"><span class="k">2. hours</span> – <i>three ___ away</i> → khoảng thời gian đi đường: <b>hours</b> (cách 3 tiếng).</div><div class="fb" hidden data-n="3"><span class="k">3. dark</span> – <i>it was already ___ but my dad had a torch</i> → trời đã <b>tối</b> nên cần đèn pin → <b>dark</b> (📐 CT3 to be + adj).</div><div class="fb" hidden data-n="4"><span class="k">4. into</span> – Nước bắt đầu tràn <b>vào trong</b> lều → <b>into</b> the tent. (outside ngược nghĩa.)</div><div class="fb" hidden data-n="5"><span class="k">5. tired</span> – Ngủ trong xe cả đêm, ướt → sáng dậy thấy <b>mệt</b> và lạnh → <b>tired</b> and cold.</div></div>
+<h3 style="color:var(--deep);margin:16px 0 6px">6. Now choose the best name for the story.</h3>
+<div class="qs" id="qs"></div>
+<div id="fm" style="margin-top:14px"></div>
+</section>
+<nav class="nav"><a href="../bai-2/">← Bài 2 · Part 2</a><a href="../bai-4/">Bài 4 · Part 4 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+const b=PK.wordBank(document.getElementById('wb'),["caves", "tired", "outside", "hours", "dark", "early", "into", "trees", "told"]);
+const it=[...document.querySelectorAll('.passage .slot')].map(s=>b.slot(s,[s.dataset.a],document.querySelector('.exl .fb[data-n="'+s.dataset.n+'"]')));
+const q6=PK.mcq(document.getElementById('qs'),[{"q": "Tick one box.", "opts": ["The best campsite", "A Saturday to remember", "My favourite tent"], "a": 1, "ex": "Một chuyến đi đáng nhớ: đi lạc, mưa gió, lều sập, ngủ trong xe và cả nhà cùng cười → <b>A Saturday to remember</b>. Khu cắm trại không “tốt nhất”, chiếc lều bị hỏng nên không phải “yêu thích”."}],6);
+PK.flow(document.getElementById('fm'),it.concat(q6));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
