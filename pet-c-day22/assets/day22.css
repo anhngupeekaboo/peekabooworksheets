@@ -1,0 +1,53 @@
+.gv{max-width:1100px;margin:0 auto 16px;background:#eef4ff;border:2px solid #9fbdf0;border-left:8px solid #33479e;border-radius:18px;padding:12px 18px}
+.gv b{color:#33479e;font:800 17px/1.3 "Baloo 2",sans-serif}
+.gv p{margin:6px 0 0}
+.note{margin:8px 0 0;font-size:14.5px;background:#fff3f7;border:1px dashed var(--pink2);border-radius:12px;padding:6px 10px}
+.tblwrap{overflow-x:auto}
+.mh{font:800 14px/1.2 Nunito,sans-serif;color:var(--mute);margin:0 0 6px}
+@media print{.zbar,.nav,.gv{display:none}}
+/* ---- Day 17: Reading Part 2 layout ---- */
+.card.wide{max-width:1320px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.r2q{display:grid;gap:12px}
+.r2x{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;background:#fffdf4;border:3px solid #fbe9b0;border-radius:20px;padding:10px 14px}
+.xt{font:800 22px/1.2 "Baloo 2",sans-serif;color:#33479e;text-align:center;margin:2px 0 8px}
+.xt1{margin:0 0 10px;padding:8px 10px;border-radius:14px;background:#fff;border:2px solid #fbe9b0;transition:background .3s}
+.xt1.flash{background:var(--y3)}
+.xt1 h4{margin:0 0 4px;font:800 16.5px/1.25 Nunito,sans-serif;color:#33479e;display:flex;gap:8px;align-items:center}
+.xt1 p{margin:0;font-size:16px;line-height:1.55}
+.xl{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#33479e;font:800 17px "Baloo 2",sans-serif}
+.pq2{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:start}
+.pq2 .ph{position:relative}
+.pq2 .ph img{width:118px;height:auto;border-radius:12px;border:2px solid #fbe9b0;display:block}
+.pq2 .ph .qn{position:absolute;left:-6px;top:-6px}
+.ptx{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+.lbs{display:flex;flex-wrap:wrap;gap:6px}
+.lb{width:42px;height:42px;border-radius:12px;border:3px solid #fbe9b0;background:var(--y4);font:800 18px "Baloo 2",sans-serif;color:#33479e;cursor:pointer}
+.lb[aria-pressed=true]{background:var(--sky2);border-color:var(--sky2);color:#fff}
+.lb.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.lb.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.lb:disabled{cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.two .xt1{background:#fffdf4}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.r2{grid-template-columns:1fr}.r2x{position:static;max-height:none}.two{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr}}
+@media (max-width:520px){.pq2{grid-template-columns:76px minmax(0,1fr)}.pq2 .ph img{width:76px}}
+.pq2>.fb{grid-column:1/-1}
+
+/* Writing page (Bài 8) */
+.wtask p{margin:0 0 8px}h3.wq{font:800 18px "Baloo 2",sans-serif;color:#e05a86;margin:14px 0 4px}
+.email{border:2px solid #33479e;border-radius:12px;background:#fff;margin:10px 0;overflow:hidden}
+.email .ehd{background:#33479e;color:#fff;font-weight:900;letter-spacing:1px;padding:6px 14px}
+.email .emeta{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;padding:10px 14px;border-bottom:1px dashed #b8c3ea}
+.email .emeta span{font-weight:900}.email .emeta i{font-style:normal;border:1.5px solid #888;border-radius:6px;padding:1px 8px}
+.email .ebody{padding:10px 14px}.email.ad{max-width:560px}.hand{font:italic 600 20px/1.4 Georgia,serif;margin:0}
+.erow{display:grid;grid-template-columns:1fr 190px;gap:12px;align-items:start}.erow p{margin:0 0 9px}
+.enote{display:inline-block;background:#fff4c4;border:2px dashed #e0b400;border-radius:10px;padding:2px 10px;font-weight:800;color:#7a5a00;font-style:italic}
+@media (max-width:640px){.erow{grid-template-columns:1fr}.enote{justify-self:start;margin:-4px 0 10px}}
+.tipbox{background:#eef7ee;border-left:5px solid #43a047;border-radius:10px;padding:8px 14px;margin-top:10px}.tipbox ul{margin:4px 0 0;padding-left:20px}
+.bank{background:#fff4c4;border-radius:10px;padding:6px 12px;font-weight:800;letter-spacing:.3px}
+.email.ce{padding:12px 16px;line-height:2.1}.email.ce p{margin:0 0 6px}
+sup.gn{font-weight:900;color:#33479e;margin-right:2px}
+.model{background:#f6f8ff;border:2px solid #b8c3ea;border-radius:12px;padding:10px 16px;margin-bottom:12px}.model p{margin:0 0 6px}
+textarea.mine{width:100%;box-sizing:border-box;font:600 16px/1.6 Nunito,sans-serif;border:2px solid #b8c3ea;border-radius:12px;padding:10px 12px}
+.wc{margin:6px 0}.chk{list-style:none;padding:0;margin:6px 0 0}.chk li{margin:4px 0}
