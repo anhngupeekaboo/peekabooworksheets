@@ -372,7 +372,7 @@ EX.print=async(V,part,kind,level)=>{
  const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';window.removeEventListener('afterprint',done)};
  window.addEventListener('afterprint',done);
  window.print()};
-const TK='pk-teacher';const TH='aa3cd0a3477fc783b729ce8e8bde23c4eafb3b7f1e48f6f8a972e7527016fa8b';
+const TK='pk-teacher';const TH='d0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
 EX.keyGate=async()=>{if(sessionStorage.getItem(TK)===TH)return true;
  const pw=window.prompt('Nhập mật khẩu giáo viên để in đáp án:');if(pw==null)return false;
  const d=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw.trim())))).map(b=>b.toString(16).padStart(2,'0')).join('');
