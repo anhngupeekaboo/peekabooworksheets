@@ -1,0 +1,265 @@
+{
+ "slug": "starters-b",
+ "book": "STARTERS B",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "MY FRIENDS + SHAPES",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "THE ZOO",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "FOOD AND DRINKS",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "fix": {},
+ "max": 18,
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "Hair and eyes",
+   "emoji": "👧",
+   "guids": [
+    "2720c57ec14447ae8560dda250e9947d",
+    "bc8138ac01024a3bb8b80ec39b3b7265"
+   ]
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "Shapes",
+   "emoji": "🔷",
+   "guids": [
+    "128ad1644d6e4bff8121a463837785d0",
+    "dabb3ca68f254868890b3ba4fd7dfcb0"
+   ]
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "Kind, funny and clever",
+   "emoji": "😄",
+   "guids": [
+    "9273edbc966c43cfbc5d76accbca2c97",
+    "15881b4d12434be18b383696d0710b16"
+   ]
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "My friends",
+   "emoji": "🎤",
+   "guids": [
+    "2720c57ec14447ae8560dda250e9947d",
+    "bc8138ac01024a3bb8b80ec39b3b7265",
+    "128ad1644d6e4bff8121a463837785d0",
+    "dabb3ca68f254868890b3ba4fd7dfcb0",
+    "9273edbc966c43cfbc5d76accbca2c97",
+    "15881b4d12434be18b383696d0710b16"
+   ],
+   "review": true,
+   "pres": true
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "Zoo animals",
+   "emoji": "🦁",
+   "guids": [
+    "edd83b8b5eec4775b86d602e9f1cf29a",
+    "b134a60b1fb74cd49cba7174bffec15a",
+    "04387aeb8c164245b510361499f954ba",
+    "fa31344b7bca4b9ba34e4288af783864",
+    "404c78614d9045b5808235a51de1f934",
+    "a0eddf38e6a543329b1aa4a5c3557ee8",
+    "411271924801442ab2c88dedf13d98e7"
+   ]
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "Wings, legs and tails",
+   "emoji": "🦜",
+   "guids": [
+    "e18590d4e323417e8f5442e8f96360fd",
+    "8b5a32d069344ba29d6b3a1667c0dccb",
+    "66c3068c198d42098670028e13e3321d"
+   ]
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "Where do animals live?",
+   "emoji": "🌳",
+   "guids": [
+    "784da613aa494a62b3cdf662966f225c",
+    "ebb2c5c86ac54d86a6aae90293c8d6bc",
+    "9063afbb086c4fdc8806d7a1702d9902"
+   ]
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "Which animal can crawl?",
+   "emoji": "🎤",
+   "guids": [
+    "edd83b8b5eec4775b86d602e9f1cf29a",
+    "b134a60b1fb74cd49cba7174bffec15a",
+    "04387aeb8c164245b510361499f954ba",
+    "fa31344b7bca4b9ba34e4288af783864",
+    "404c78614d9045b5808235a51de1f934",
+    "a0eddf38e6a543329b1aa4a5c3557ee8",
+    "411271924801442ab2c88dedf13d98e7",
+    "e18590d4e323417e8f5442e8f96360fd",
+    "8b5a32d069344ba29d6b3a1667c0dccb",
+    "66c3068c198d42098670028e13e3321d",
+    "784da613aa494a62b3cdf662966f225c",
+    "ebb2c5c86ac54d86a6aae90293c8d6bc",
+    "9063afbb086c4fdc8806d7a1702d9902",
+    "f725f3be5439408ea7d2e1f86f834d81"
+   ],
+   "review": true,
+   "pres": true
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "Food groups",
+   "emoji": "🥗",
+   "guids": [
+    "b0429c4be4354b9aaed507ef00e638d3",
+    "0c57c7a33cde474b85fc336a6dbb3974",
+    "0d1bda016d2f47ba8b8c3f6884acf260",
+    "e881d7969792488daa70316bb3901bfd",
+    "b9eec7f0796c475389130c742b67bb88",
+    "e32ff17a3dd74489be98823fffae606a",
+    "59ec134e7d274f38834d0db6fd9a287e"
+   ]
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "What does it look like?",
+   "emoji": "🍞",
+   "guids": [
+    "7e72e3fe2a6e45f68a8e5ad1bac5cd66",
+    "51186eae977c453e9808de62fd60b133",
+    "0bb00811d4cc42e992592ff3019d3eb9",
+    "c639fe2920654e8a99cae7d4879b352c",
+    "e29f658847d34b5aa0fc61fb3497fd9a"
+   ]
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "Review: food and drinks",
+   "emoji": "🍳",
+   "guids": [
+    "b0429c4be4354b9aaed507ef00e638d3",
+    "0c57c7a33cde474b85fc336a6dbb3974",
+    "0d1bda016d2f47ba8b8c3f6884acf260",
+    "e881d7969792488daa70316bb3901bfd",
+    "b9eec7f0796c475389130c742b67bb88",
+    "e32ff17a3dd74489be98823fffae606a",
+    "59ec134e7d274f38834d0db6fd9a287e",
+    "7e72e3fe2a6e45f68a8e5ad1bac5cd66",
+    "51186eae977c453e9808de62fd60b133",
+    "0bb00811d4cc42e992592ff3019d3eb9",
+    "c639fe2920654e8a99cae7d4879b352c",
+    "e29f658847d34b5aa0fc61fb3497fd9a"
+   ],
+   "review": true
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "Food groups presentation",
+   "emoji": "🎤",
+   "guids": [
+    "b0429c4be4354b9aaed507ef00e638d3",
+    "0c57c7a33cde474b85fc336a6dbb3974",
+    "0d1bda016d2f47ba8b8c3f6884acf260",
+    "e881d7969792488daa70316bb3901bfd",
+    "b9eec7f0796c475389130c742b67bb88",
+    "e32ff17a3dd74489be98823fffae606a",
+    "59ec134e7d274f38834d0db6fd9a287e",
+    "7e72e3fe2a6e45f68a8e5ad1bac5cd66",
+    "51186eae977c453e9808de62fd60b133",
+    "0bb00811d4cc42e992592ff3019d3eb9",
+    "c639fe2920654e8a99cae7d4879b352c",
+    "e29f658847d34b5aa0fc61fb3497fd9a"
+   ],
+   "review": true,
+   "pres": true
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hello everyone!",
+   "This is a picture of my friends. We are having a picnic together. It's a happy day!",
+   "Let me tell you about my friends.",
+   "This is Annie. She has long black hair and big brown eyes. She's wearing a yellow sweater and a brown skirt. She is eating a big slice of watermelon. Annie is very cute and kind. She always shares her food and smiles a lot.",
+   "This is Leo. He has short brown hair and black eyes. He is wearing an orange sweater and blue pants. He is eating a cupcake and smiling. Leo is handsome and funny. He tells funny stories and makes us laugh.",
+   "This is Alex. He has curly hair, a big smile, and brown eyes. He is wearing a blue sweater and brown trousers. He is eating watermelon too. Alex is handsome and clever. He helps me with my homework and knows many things.",
+   "This is Zoe. She has long brown hair, a pink headband, and brown eyes. She is wearing a pink T-shirt and white shorts. She is sitting and smiling. Zoe is pretty and friendly. She always says hello and smiles.",
+   "And how about me? I'm happy! I have black eyes and long brown hair. I've got great friends. I love my friends very much.",
+   "Thank you for listening!"
+  ],
+  "2": [
+   "Hello everyone! My name is Sarah. I'm 7 years old. Today I'll talk about animals.",
+   "It's a crocodile. It's green. It has got four legs, two eyes, a long tail and big teeth. It can crawl. It eats fish.",
+   "It's a hippo. It's grey. It has got four legs, two ears and a big mouth. It can run. It eats grass.",
+   "It's a bird. It's yellow. It has got two wings, two legs, two eyes and a beak. It can fly. It eats worms.",
+   "It's a bear. It's brown. It has got four legs, two ears and sharp teeth. It can run. It eats fish.",
+   "It's a tiger. It's orange and black. It has got four legs, a long tail and sharp teeth. It can roar. It eats meat.",
+   "It's a lion. It's yellow. It has got four legs, a long tail and a big mane. It can roar. It eats meat.",
+   "It's a kangaroo. It's brown. It has got two long legs, two ears and a long tail. It can jump. It eats grass.",
+   "It's a panda. It's black and white. It has got four legs, two ears and a short tail. It can climb. It eats bamboo.",
+   "It's a dog. It's brown. It has got four legs, two ears and a tail. It can run. It eats meat.",
+   "It's a cat. It's white. It has got four legs, two ears and a tail. It can climb. It eats fish.",
+   "It's a butterfly. It's colourful. It has got two wings, six legs and two eyes. It can fly. It eats flower nectar.",
+   "It's a fish. It's orange. It has got two eyes, fins and a tail. It can swim. It eats worms.",
+   "It's a horse. It's brown. It has got four legs, a long tail and a mane. It can run. It eats grass.",
+   "It's an elephant. It's grey. It has got four legs, two big ears, a long trunk and a short tail. It can stomp. It eats grass and leaves.",
+   "Thank you for listening. Goodbye!",
+   "Hello everyone!",
+   "My name is Sarah.",
+   "I'm 7 years old.",
+   "Today I'll talk about animals.",
+   "It's a crocodile. It's green. It has got four legs, big teeth and a long tail. It can crawl so low. It eats fish. It lives in the water.",
+   "It's a hippo. It's grey. It has got four legs, two ears and a big mouth. It can run so fast. It eats grass. It lives in the water."
+  ],
+  "3": [
+   "Hello everyone!",
+   "My name is Sofia. I'm 6 years old.",
+   "Today, I'll talk about Food Groups.",
+   "Food Group.",
+   "This is the Food Group.",
+   "I eat food when I feel hungry.",
+   "My favorite foods are sandwiches, rice, eggs, fish, chicken, hamburgers, cookies, and cake because they are healthy and delicious.",
+   "Let me tell you about some foods.",
+   "This is a sandwich. It has many colors like brown, green, and yellow. It's rectangular. I can cut it.",
+   "These are eggs. They are brown and oval. I can fry or boil eggs.",
+   "This is fish. It's gray. I can grill or cook it.",
+   "This is a cake. It's yellow and pink. It's triangular. I can bake a cake.",
+   "Fruits Group.",
+   "This is the Fruits Group.",
+   "They are very healthy.",
+   "My favorite fruits are apples, bananas, oranges, pears, papayas, and pineapples because they give me energy.",
+   "Let me tell you about some fruits.",
+   "This is an apple. It's red and round. I can chop apples and make apple juice.",
+   "This is a banana. It's yellow and long. I can peel it.",
+   "This is a pineapple. It's yellow and green. It's oval. I can chop it, cook pineapple soup, and make pineapple juice.",
+   "Vegetables Group.",
+   "This is the Vegetables Group."
+  ]
+ }
+}

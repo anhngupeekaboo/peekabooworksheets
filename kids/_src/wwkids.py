@@ -56,7 +56,8 @@ ICON = {'speak': '🎤', 'flash': '🃏', 'match': '🔗', 'pairs': '🎴', 'qui
 
 def clean(t):
     t = re.sub(r'<[^>]+>', '', t or '')
-    return html.unescape(t).strip()
+    t = next((x.strip() for x in html.unescape(t).split('\n') if x.strip()), '')  # chỉ lấy dòng đầu
+    return re.sub(r'\s+', ' ', t)
 
 
 def slug(t):
@@ -107,8 +108,8 @@ def load_day(spec, d):
         img = b.get('image') or a.get('image')
         word = tidy(spec, clean(a.get('text')) or clean(b.get('text')))
         sub = tidy(spec, clean(b.get('text'))) if clean(a.get('text')) else ''
-        if not img or not word:
-            continue
+        if not word or 'Illustration' in word:
+            continue  # mục không có hình: mượn hình của từ khớp ở Day khác (xem main)
         if (d.get('join') or len(word) == 1) and sub:  # VD chữ cái: "A – apple"
             word, sub = f"{word.upper()} – {sub}", ''
         if sub.lower() == word.lower():
@@ -118,6 +119,9 @@ def load_day(spec, d):
         if '_' in word or '/' in word or len(word) > 60 or any(x['word'].lower() == word.lower() for x in items):
             continue
         items.append({'word': word, 'sub': sub, 'src': img})
+    items = [x for x in items if x['src']] + [x for x in items if not x['src']]
+    if d.get('review'):  # buổi ôn tập: trộn ngẫu nhiên các mục của cả Unit
+        random.Random(d['day']).shuffle(items)
     return items[:d.get('max', spec.get('max', 18))]
 
 
@@ -416,10 +420,23 @@ def main():
     for d in spec['days']:
         items = load_day(spec, d)
         for it in items:
-            save_img(spec, it)
-            aud['w-' + slug(it['word'])] = it['word']
+            if it['src']:
+                save_img(spec, it)
         plan.append((d, items))
-    allitems = [it for _, its in plan for it in its]
+    allitems = [it for _, its in plan for it in its if it['src']]
+    for i, (d, items) in enumerate(plan):
+        for it in items:
+            if not it['src']:
+                low = (it['word'] + ' ' + it['sub']).lower(); best = None
+                for x in allitems:
+                    k = x['word'].lower()
+                    if len(k) > 2 and re.search(r'\b' + re.escape(k) + r's?\b', low) and (not best or len(k) > len(best['word'])):
+                        best = x
+                if best:
+                    it['src'], it['img'] = best['src'], best['img']
+        plan[i] = (d, [it for it in items if it['src']])
+        for it in plan[i][1]:
+            aud['w-' + slug(it['word'])] = it['word']
     # Day chỉ có Speakable (không có Wordwall): "extra" = [{"word", "sub", "like"}] mượn hình của từ "like" ở Day khác
     for d, items in plan:
         for x in d.get('extra', []):
