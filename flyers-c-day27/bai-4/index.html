@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4 · Reading &amp; Writing Part 3 · Flyers C · Day 27 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<link rel="stylesheet" href="../assets/bank.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<script src="../assets/bank.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 27</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 27 · TEST 4 – READING & WRITING (POST-TEST)</span><h1>Bài 4 · Reading & Writing Part 3</h1><p class="sub">Practice Tests Plus Flyers · Test 4 · kéo thả 5 từ + chọn tên câu chuyện</p></div><div class="mascot" aria-hidden="true">📖</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Part 3</span> Practice Tests Plus Flyers · Test 4</h2>
+<div class="rub"><p><b>Read the story. Choose a word from the box. Write the correct word next to numbers 1–5.</b> Kéo thả (hoặc bấm từ rồi bấm chỗ trống). Có <b>4 từ thừa</b>. Câu 6: chọn tên hay nhất cho câu chuyện.</p><ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li><li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<div class="wbank" id="wb"><span class="lbl">🧩 Word box · ví dụ: <s>interesting</s></span></div>
+<div class="passage"><p>My name’s Harry. Last week something very <span class="gno" style="background:#bbb">0</span><b style="text-decoration:underline">interesting</b> happened to me. I went to visit my grandma after school. It was my grandma’s birthday and we gave her a pear tree for her garden. I <span class="slot" data-a="took" data-n="1"><span class="gno">1</span></span> the tree into the garden and put it in the ground. It was hard work and I got very dirty.</p><p>Suddenly I saw something in the ground. It was some <span class="slot" data-a="money" data-n="2"><span class="gno">2</span></span>. I took it inside and showed it to my mum and grandma. They said, “It looks very old! You should take it to the <span class="slot" data-a="museum" data-n="3"><span class="gno">3</span></span>.”</p><p>The next day I <span class="slot" data-a="went" data-n="4"><span class="gno">4</span></span> to town with the old money. The manager at the museum looked very surprised when he saw the money and said, “This is very, very old. Can we keep it in the museum?” “Of course,” I said. The manager thanked me and <span class="slot" data-a="gave" data-n="5"><span class="gno">5</span></span> me free family tickets to the museum. I can’t wait to go back to grandma’s garden to look for more old treasure!</p></div>
+<div class="exl"><div class="fb" hidden data-n="1"><span class="k">1. took</span> – <i>I ___ the tree into the garden</i> → mang cây ra vườn: <b>took</b> (take → took, quá khứ).</div><div class="fb" hidden data-n="2"><span class="k">2. money</span> – <i>some ___</i>, câu sau: <i>with the old money</i> → <b>money</b>.</div><div class="fb" hidden data-n="3"><span class="k">3. museum</span> – Đồ cổ nên mang đến <b>bảo tàng</b> → <b>museum</b> (đoạn sau cũng nhắc <i>the museum</i>).</div><div class="fb" hidden data-n="4"><span class="k">4. went</span> – <i>I ___ to town</i> → <b>went</b> (go → went).</div><div class="fb" hidden data-n="5"><span class="k">5. gave</span> – <i>___ me free family tickets</i> → <b>gave</b> (give sb sth).</div></div>
+<h3 style="color:var(--deep);margin:16px 0 6px">6. Now choose the best name for the story.</h3>
+<div class="qs" id="qs"></div>
+<div id="fm" style="margin-top:14px"></div>
+</section>
+<nav class="nav"><a href="../bai-3/">← Bài 3 · Part 2</a><a href="../bai-5/">Bài 5 · Part 4 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+const b=PK.wordBank(document.getElementById('wb'),["went", "tree", "money", "airport", "took", "made", "museum", "gave", "visit"]);
+const it=[...document.querySelectorAll('.passage .slot')].map(s=>b.slot(s,[s.dataset.a],document.querySelector('.exl .fb[data-n="'+s.dataset.n+'"]')));
+const q6=PK.mcq(document.getElementById('qs'),[{"q": "Tick one box.", "opts": ["Grandma’s birthday", "Treasure in the garden", "The trip to town"], "a": 1, "ex": "Ý chính: Harry tìm thấy tiền cổ (<i>treasure</i>) trong vườn của bà → <b>Treasure in the garden</b>. Sinh nhật bà và chuyến đi lên thị trấn chỉ là chi tiết nhỏ."}],6);
+PK.flow(document.getElementById('fm'),it.concat(q6));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
