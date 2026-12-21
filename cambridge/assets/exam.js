@@ -380,8 +380,8 @@ EX.print=async(V,part,kind,level)=>{
  for(const [i,x] of list.entries())html+='<section class="psec'+(i?' pbrk':'')+'">'+await EX.printHTML(V,x,kind,level)+'</section>';
  pa.innerHTML=html;
  let ps=document.getElementById('pkPageStyle');if(!ps){ps=h('style',{id:'pkPageStyle'});document.head.append(ps)}
- const hd=('Peekaboo English Center - '+(level||'')).replace(/["\\]/g,'');
- ps.textContent='@media print{@page{margin:16mm 12mm 14mm;@top-left{content:"'+hd+'";font:700 10pt Nunito,Arial,sans-serif;color:#32469D}@bottom-center{content:"0888545159 - page " counter(page);font:10pt Nunito,Arial,sans-serif}}}';
+ const hd='Peekaboo English Center - 0888545159';
+ ps.textContent='@media print{@page{margin:16mm 12mm 14mm;@top-left{content:"'+hd+'";font:700 10pt Nunito,Arial,sans-serif;color:#32469D}@bottom-left{content:"Compiled & designed by Peekaboo English Center";font:italic 9.5pt Nunito,Arial,sans-serif;color:#444}@bottom-right{content:"Page " counter(page);font:9.5pt Nunito,Arial,sans-serif;color:#444}}}';
  await Promise.all([...pa.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
  pa.querySelectorAll('.ppages:not(.n1)').forEach(p=>{const ims=[...p.querySelectorAll('img')];if(ims.every(im=>im.naturalHeight>im.naturalWidth*1.15))p.classList.add('row')});
  /* fit each part on one A4 page when it is only a little too long */
