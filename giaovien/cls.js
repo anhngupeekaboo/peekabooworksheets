@@ -54,7 +54,7 @@
   }
   function card(c, links) {
     return el('div', { class: 'cc' }, [el('div', { class: 'top' }, [el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])].concat(testTag(c)))]
-      .concat(lessons(c), ended(c), links));
+      .concat(lessons(c), ended(c), resBox(c), links));
   }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
   var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
@@ -88,5 +88,57 @@
     }));
   }
   function printNote() { return el('p', { class: 'note' }, ['Giáo viên cần in tài liệu thì nhắn văn phòng hỗ trợ nhé']); }
-  window.PKC = { study: study, printNote: printNote, el: el, old: old, card: card, nextTest: nextTest, isEnded: isEnded };
+  /* ---------- kết quả làm bài: chấm màu trên thẻ lớp + bảng điểm theo Day ----------
+     Dữ liệu từ Apps Script (type: 'results'); số bài của mỗi Day từ office/days.json. */
+  var DAYS = null, RES = null;
+  function exOf(k) {   /* số bài tập của 1 Day: "kids/movers-a/day1-2" */
+    var m = k.match(/^kids\/([a-z0-9-]+)\/day([\d-]+)$/), l = m && DAYS && DAYS[m[1]], x = l && l.filter(function (y) { return y.d === m[2]; })[0];
+    return x ? x.ex.length : 0;
+  }
+  function mark(v, k) {   /* [% lần 1, % tốt nhất, số bài đã nộp] */
+    if (!v) return { c: 'k0', s: '–', w: 'not done yet' };
+    var n = exOf(k), part = n && v[2] < n, ten = function (p) { return Math.floor(p / 10); };
+    return { c: v[1] >= 80 && !part ? 'k3' : 'k2', s: String(ten(v[1])), f: ten(v[0]) < ten(v[1]) ? String(ten(v[0])) : '', p: part ? v[2] + '/' + n : '', w: v[1] + '%' + (part ? ', ' + v[2] + ' of ' + n + ' exercises' : '') };
+  }
+  function nick(s) { return s[1] || s[0].split(' ').slice(-1)[0]; }
+  function legend() {
+    return el('div', { class: 'leg' }, [['k3', '80% or more'], ['k2', 'Below 80% or not finished'], ['k0', 'Not done yet']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); }));
+  }
+  function paintResults(box) {
+    var c = box._c, r = RES && RES[c.lop]; box.textContent = '';
+    if (!r) return;
+    var d = r.d[r.d.length - 1];
+    if (!d) { box.append(el('p', { class: 'nores' }, ['No homework results yet'])); return; }
+    var done = Object.keys(d.m).length;
+    box.append(el('div', { class: 'hw' }, [el('div', { class: 'r' }, [el('span', {}, [d.t]), el('b', {}, [done + ' / ' + r.s.length + ' done'])]),
+      el('div', { class: 'dots' }, r.s.map(function (s, i) { var k = mark(d.m[i], d.k); return el('div', { title: s[0] + ': ' + k.w }, [el('i', { class: k.c }, [k.s]), nick(s)]); }))]));
+    var b = el('button', { class: 'pill solid', type: 'button' }, ['Class results']); b.onclick = function () { table(c, r); }; box.append(b);
+  }
+  function table(c, r) {
+    var d = el('dialog', { class: 'dlg xl' }), no = el('button', { class: 'pill', type: 'button' }, ['Close']);
+    no.onclick = function () { d.close(); }; d.addEventListener('close', function () { d.remove(); });
+    var head = el('tr', {}, [el('th', { class: 'n', scope: 'col' }, ['Student'])].concat(r.d.map(function (x) { return el('th', { scope: 'col' }, [x.t]); }), [el('th', { scope: 'col' }, ['Done'])]));
+    var rows = r.s.map(function (s, i) {
+      return el('tr', {}, [el('th', { class: 'n', scope: 'row', title: s[0] }, [nick(s), el('small', {}, [s[1] ? s[0] : ''])])].concat(r.d.map(function (x) {
+        var k = mark(x.m[i], x.k);
+        return el('td', { class: k.c, title: k.w }, [k.f ? el('small', {}, [k.f + ' → ']) : '', k.s, k.p ? el('em', {}, [k.p + ' exercises']) : '']);
+      }), [el('td', { class: 'q' }, [r.d.filter(function (x) { return x.m[i]; }).length + ' / ' + r.d.length])]));
+    });
+    var sum = el('tr', {}, [el('th', { class: 'n', scope: 'row' }, ['Class'])].concat(r.d.map(function (x) { return el('td', { class: 'q' }, [Object.keys(x.m).length + ' / ' + r.s.length]); }), [el('td', { class: 'q' }, [''])]));
+    d.append(el('div', { class: 'hd2' }, [el('h2', {}, [c.lop]), no]), legend(),
+      el('p', { class: 'tip' }, ['Scores are out of 10. "7 → 10" means 7 on the first try and 10 after trying again.']),
+      el('div', { class: 'tb', tabindex: '0' }, [el('table', {}, [el('thead', {}, [head]), el('tbody', {}, rows.concat([sum]))])]));
+    document.body.append(d); d.showModal(); var tb = d.querySelector('.tb'); tb.scrollLeft = tb.scrollWidth;
+  }
+  function resBox(c) { var b = el('div', { class: 'res' }); b._c = c; paintResults(b); return b; }
+  function loadResults(ep, gv, pw) {
+    return Promise.all([fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'results', gv: gv, pw: pw }) }).then(function (r) { return r.json(); }),
+      fetch(ROOT + 'office/days.json').then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (x) {
+      if (!x[0].ok || !x[0].res) return;   /* Apps Script bản cũ chưa có phần này: thẻ lớp giữ như trước */
+      RES = x[0].res; DAYS = x[1];
+      [].forEach.call(document.querySelectorAll('.cc .res'), paintResults);
+      var k = document.getElementById('leg'); if (k) k.replaceChildren(legend());
+    }).catch(function () {});
+  }
+  window.PKC = { loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, card: card, nextTest: nextTest, isEnded: isEnded };
 })();

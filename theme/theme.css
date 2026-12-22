@@ -1,53 +1,81 @@
-/* Peekaboo theme (navy + vàng là chủ đạo) – dùng cho lesson plan, cổng giáo viên và bài tập Kids / SuperKids.
-   Màu và khung nằm ở đây; theme.js thêm nền vàng, đồi, mái hiên và mascot. Xem README › Theme. */
+/* Peekaboo theme cho bài tập Kids / SuperKids, cùng kiểu với cổng giáo viên và trang văn phòng (cam.css).
+   Khung và nút do theme.js dựng; phần làm bài vẫn là sk.css. Xem README › Theme. */
 @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap");
-:root{--pt-navy:#32469D;--pt-navy2:#1F2D6E;--pt-yel:#FFD204;--pt-yel2:#E0A800;--pt-ink:#22264A;--pt-soft:#4A4F73;
- --pt-sky:#FFDC3C;--pt-sky2:#FFF8DF;--pt-line:#FFE58A;--pt-foot:112px;--pt-shade:rgba(31,45,110,.16)}
+:root{--pt-navy:#32469D;--pt-navy2:#1F2D6E;--pt-yel:#FFD204;--pt-yel2:#E0B21A;--pt-org:#C2410C;--pt-ink:#22264A;--pt-soft:#5B5F80;--pt-bg:#FFF9DE;--pt-line:#F2E3A6;--pt-foot:112px}
+html.pkt-sk{--pk:var(--pt-navy);--pk2:var(--pt-navy2);--navy:var(--pt-navy);--sky:#FFF6CF;overflow-x:clip}
+html.pkt body{position:relative;isolation:isolate;min-height:100vh;box-sizing:border-box;margin:0;background:var(--pt-bg);color:var(--pt-ink);font-family:"Baloo 2",Nunito,"Trebuchet MS",system-ui,sans-serif;padding:0 0 calc(150px + var(--pt-foot));overflow-x:clip}
+.pk-w{max-width:1140px;margin:0 auto;padding:0 20px}
+html.pkt-sk .main{max-width:1140px;padding:16px 20px 24px}
 
-/* ---------- phong cảnh ---------- */
-html.pkt{background:none}
-html.pkt body{position:relative;isolation:isolate;min-height:100vh;box-sizing:border-box;background:var(--pt-sky2);padding-bottom:calc(210px + var(--pt-foot))}
-.pkt-sky{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,var(--pt-sky) 0,#FFEB94 38%,var(--pt-sky2) 100%)}
-.pkt-hills{position:absolute;left:0;right:0;bottom:calc(var(--pt-foot) - 1px);height:290px;z-index:-1;pointer-events:none;background:url(img/hills.svg) center bottom/auto 100% repeat-x}
-.pkt-boo{position:absolute;right:max(4vw,16px);bottom:calc(26px + var(--pt-foot));z-index:-1;pointer-events:none;animation:pkt-walk 26s ease-in-out infinite}
-.pkt-boo img{height:128px;width:auto;display:block;transform-origin:50% 100%;animation:pkt-hop 1.1s ease-in-out infinite}
-@keyframes pkt-walk{0%,8%,92%,100%{transform:none}46%,58%{transform:translateX(calc(-1*min(58vw,820px)))}}
-@keyframes pkt-hop{0%,100%{transform:rotate(-4deg)}25%,75%{transform:translateY(-12px)}50%{transform:rotate(4deg)}}
-/* mái hiên lượn sóng: navy trên nền vàng (menu lesson plan nền navy thì mái vàng) */
-.pkt-awn{height:16px;pointer-events:none;
- background:radial-gradient(circle at 20px -4px,var(--pt-yel) 0 20px,transparent 20.5px) 0 0/40px 16px repeat-x}
-.pkt-awn{--pt-yel:#32469D;position:absolute;left:0;right:0;top:0;border-top:10px solid var(--pt-yel);box-sizing:content-box;z-index:1}
+/* đầu trang */
+.pk-h{background:#fff;box-shadow:0 2px 0 var(--pt-line);position:relative;z-index:2}
+.pk-h .pk-w{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:10px;padding-bottom:10px}
+.pk-logo img{display:block;height:46px;width:auto}
+.pk-h nav{display:flex;gap:4px}
+.pk-h .pk-b{border:0;background:none;color:var(--pt-ink);box-shadow:none;min-height:44px;padding:8px 14px;font-size:17px}
+.pk-h .pk-b.on,.pk-h .pk-b:hover{background:var(--pt-yel)}
+.pk-hero{background:var(--pt-yel);position:relative;overflow:hidden}
+.pk-hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-40px;height:80px;background:var(--pt-bg);border-radius:50% 50% 0 0}
+.pk-hero .pk-w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:42px;position:relative;z-index:1}
+.pk-hero .t{flex:1;min-width:0}
+.pk-hero .cr{display:inline-block;background:var(--pt-navy);color:#fff;font:800 15px/1.4 Nunito,sans-serif;border-radius:999px;padding:5px 18px}.pk-hero .cr a{color:inherit;text-decoration:none}.pk-hero .cr a:hover{text-decoration:underline}
+.pk-hero h1{margin:10px 0 0;font-weight:800;font-size:clamp(28px,4.6vw,50px);line-height:1.08;color:var(--pt-navy);text-wrap:balance}
+.pk-sep{font-size:0}.pk-sub{color:var(--pt-org);display:inline-block}.pk-sub::before{content:"";display:inline-block;width:.28em}
+.pk-hero .stars{display:inline-block;max-width:100%;margin-top:8px;background:#fff;border-radius:999px;padding:2px 14px;font-size:19px;line-height:1.4;letter-spacing:1px}.pk-hero .stars:empty{visibility:hidden}
+.pk-hero .pk-boo{flex:none;width:clamp(104px,15vw,168px);height:auto;animation:pk-bob 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes pk-bob{50%{transform:translateY(-8px) rotate(2deg)}}
 
-/* tên trung tâm ở đầu trang làm bài, thông tin liên hệ ở cuối trang */
-.pkt-name{position:absolute;left:0;right:0;top:0;height:var(--pt-nh);background:var(--pt-navy);color:var(--pt-yel);display:grid;place-items:center;font:800 clamp(27px,8vw,44px)/1 "Baloo 2",Nunito,sans-serif;letter-spacing:.06em}
-html.pkt-sk{--pt-nh:clamp(50px,13vw,68px)}
-html.pkt-sk .pkt-awn{top:calc(var(--pt-nh) - 2px);border-top-width:2px}
+/* nút */
+.pk-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 20px;border:2px solid var(--pt-navy);border-radius:999px;background:#fff;color:var(--pt-navy);font:800 17px/1.2 Nunito,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.pk-b:hover{background:#FFF1C2}.pk-b.solid{background:var(--pt-navy);color:#fff}.pk-b.solid:hover{background:var(--pt-navy2)}
+.pk-b:focus-visible,.pk-n:focus-visible,.ls:focus-visible,.dy:focus-visible{outline:3px solid #F7921D;outline-offset:3px}
+.pk-steps .day i{font-style:normal;margin:0 .3em}
+.pk-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.pk-n{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#fff;border:2px solid var(--pt-line);color:var(--pt-navy);font-weight:800;font-size:21px;text-decoration:none;position:relative}
+.pk-n.on{background:var(--pt-navy);border-color:var(--pt-navy);color:#fff}.pk-n:not(.on):hover{background:#FFF1C2}
+.pk-n.ok::after{content:"✓";position:absolute;right:-5px;top:-6px;width:20px;height:20px;border-radius:50%;background:#1B7F4F;color:#fff;font:800 13px/20px Nunito,sans-serif;text-align:center}
+.pk-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+
+/* phần làm bài */
+html.pkt-sk .main>.lead{color:var(--pt-ink);font:700 17px/1.5 Nunito,sans-serif;margin:0 0 12px}
+html.pkt-sk .ins{border:2px solid var(--pt-line);box-shadow:none;margin-bottom:14px}
+html.pkt-sk .ins .vi{color:var(--pt-soft)}
+html.pkt-sk .prog{background:#fff;border:2px solid var(--pt-line);height:16px}html.pkt-sk .prog i{background:#F7921D}
+html.pkt-sk .stage{border:2px solid var(--pt-line);border-radius:30px;box-shadow:0 6px 0 var(--pt-line)}
+
+/* thẻ bài, thẻ Day */
+html.pkt-sk .res{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:0}
+html.pkt-sk .res a:not(.pk-b){display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;border:2px solid var(--pt-navy);border-radius:999px;background:#fff;color:var(--pt-navy);font:800 17px/1.2 Nunito,sans-serif;box-shadow:none}
+html.pkt-sk .res .pk-b{box-shadow:none;font:800 17px/1.2 Nunito,sans-serif;border-radius:999px;padding:6px 20px;background:#fff;color:var(--pt-navy)}html.pkt-sk .res .pk-b.solid{background:var(--pt-navy);color:#fff;padding:6px 32px}html.pkt-sk .res :is(a,.pk-b):not(.solid):hover{background:#FFF1C2}
+html.pkt-sk .lessons,html.pkt-sk .days{gap:16px}
+html.pkt-sk .ls,html.pkt-sk .dy{border-radius:26px;box-shadow:none;background:#FFF1C2}
+html.pkt-sk :is(.ls,.dy):nth-child(5n+2){background:#DCEBFF}html.pkt-sk :is(.ls,.dy):nth-child(5n+3){background:#FFE3CC}html.pkt-sk :is(.ls,.dy):nth-child(5n+4){background:#E9E3FA}html.pkt-sk :is(.ls,.dy):nth-child(5n){background:#DDF3E4}
+html.pkt-sk .ls .pk-boo{width:96px;height:auto}
+html.pkt-sk .ls b em{display:inline;font-size:2em;line-height:1;vertical-align:-.06em;color:var(--pt-org)}
+html.pkt-sk .ls span,html.pkt-sk .ls .tp,html.pkt-sk .dy p{color:var(--pt-ink)}
+html.pkt-sk .dy p{font:600 16px/1.4 Nunito,sans-serif}
+.ls .pk-sc{margin-top:auto;background:#1B7F4F;color:#fff!important;border-radius:999px;padding:2px 14px;font:800 15px/1.5 Nunito,sans-serif}
+
+/* thanh và khung của bài được giao (assign.js) theo màu của theme */
+html.pkt .pka-bar{background:var(--pt-navy)}html.pkt .pka-bar button:not(.l){color:var(--pt-navy)}html.pkt .pka-bar button.pka-done{background:var(--pt-yel)}html.pkt .pka-bar button.l{color:var(--pt-yel)}
+html.pkt .pka-myhub{box-sizing:border-box;width:calc(100% - 24px);max-width:1100px;margin:24px auto;border:2px solid var(--pt-line);border-radius:26px;box-shadow:none}
+
+/* cuối trang */
+.pkt-hills{position:absolute;left:0;right:0;bottom:calc(var(--pt-foot) - 1px);height:200px;z-index:-1;clip-path:inset(3px 0 0);pointer-events:none;background:url(img/hills.svg) center bottom/auto 100% repeat-x}
 .pkt-foot{position:absolute;left:0;right:0;bottom:0;height:var(--pt-foot);box-sizing:border-box;padding:10px 16px;background:var(--pt-navy);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center;font:700 16px/1.45 Nunito,"Segoe UI",sans-serif}
 .pkt-foot p{margin:0;text-wrap:balance}.pkt-foot a{color:var(--pt-yel)}.pkt-foot p:last-child{font-size:14px;color:#D5DCF5}
 
-/* ---------- Kids / SuperKids (sk.css) ---------- */
-html.pkt-sk{--pk:var(--pt-navy);--pk2:var(--pt-navy2);--navy:var(--pt-navy);--sky:#FFF6CF}
-html.pkt-sk body{font-family:"Baloo 2",Nunito,"Trebuchet MS",system-ui,sans-serif;padding-top:calc(var(--pt-nh) + 22px);padding-bottom:calc(170px + var(--pt-foot))}
-html.pkt-sk .pkt-hills{height:240px}
-html.pkt-sk .main{padding-bottom:24px}
-html.pkt-sk .top img.lg{box-shadow:0 3px 0 var(--pt-shade)}
-html.pkt-sk .top .cr,html.pkt-sk .main>.lead{color:var(--pt-ink)}
-html.pkt-sk .stage{border:3px solid var(--pt-line);border-radius:30px;box-shadow:0 8px 0 var(--pt-shade)}
-html.pkt-sk .ins{box-shadow:0 4px 0 var(--pt-shade);margin-bottom:20px}
-html.pkt-sk .ls,html.pkt-sk .dy,html.pkt-sk .res a{border:3px solid var(--pt-line);border-radius:26px;box-shadow:0 7px 0 var(--pt-shade)}
-html.pkt-sk .lessons,html.pkt-sk .days{gap:20px}
-html.pkt-sk .ls span:not(.ic),html.pkt-sk .dy p{color:var(--pt-soft)}
-html.pkt-sk .res{padding:4px}
-html.pkt-sk .ls .ic{display:none}
-
 @media (max-width:640px){
- .pkt-boo img{height:96px}
- html.pkt body{padding-bottom:calc(170px + var(--pt-foot))}.pkt-hills{height:230px}
+ .pk-w{padding:0 14px}html.pkt-sk .main{padding:10px 12px 20px}
+ .pk-h .pk-w{padding-top:7px;padding-bottom:7px;gap:6px}.pk-logo img{height:34px}.pk-h nav{gap:0}.pk-h .pk-b{padding:6px 9px;font-size:14px}.pk-h nav a:first-child{display:none}
+ .pk-hero .pk-w{padding-top:12px;padding-bottom:44px}.pk-sub{display:block}.pk-sub::before{display:none}.pk-hero .cr{font-size:13px;padding:4px 12px}.pk-hero h1{margin-top:7px}
+ .pk-b{min-height:46px;padding:6px 14px;font-size:16px}.pk-steps{gap:6px}.pk-steps .day{padding:6px 12px}.pk-steps .day i{display:none}html.pkt-sk .res :is(a,.pk-b):is(a,.pk-b){padding:6px 14px;font-size:16px;min-height:46px}.pk-n{width:44px;height:44px;font-size:19px}
+ .pk-bar{gap:8px}.pk-ex .pk-bar .pk-b{flex:1 1 0;padding:6px 6px;white-space:nowrap}
+ html.pkt-sk .lessons{grid-template-columns:1fr 1fr;gap:10px}html.pkt-sk .ls{padding:12px 8px}html.pkt-sk .ls:last-child:nth-child(odd){grid-column:1/-1}html.pkt-sk .ls .pk-boo{width:78px}html.pkt-sk .ls b{font-size:21px}
+ .pkt-hills{height:170px}
 }
-@media (prefers-reduced-motion:reduce){.pkt-boo,.pkt-boo img{animation:none}}
-@media print{.pkt-sky,.pkt-hills,.pkt-boo,.pkt-awn,.pkt-name,.pkt-foot{display:none!important}
- html.pkt body{background:#fff;padding-top:0;padding-bottom:0}
- html.pkt .card,html.pkt-sk .stage{box-shadow:none}}
-/* nút "Chụp & lưu ảnh kết quả": nền vàng nằm ngay trên body để có trong ảnh */
-html.pkt.pka-snap body{background-image:linear-gradient(180deg,var(--pt-sky) 0,#FFEB94 38%,var(--pt-sky2) 100%)}
-html.pkt.pka-snap .pkt-sky{display:none}html.pkt.pka-snap .pkt-boo,html.pkt.pka-snap .pkt-boo img{animation:none}
+@media (prefers-reduced-motion:reduce){.pk-boo{animation:none!important}}
+@media print{.pk-h,.pk-hero .pk-boo,.pk-steps,.pk-bar,.pkt-hills,.pkt-foot{display:none!important}
+ html.pkt body{background:#fff;padding:0}html.pkt-sk .stage{box-shadow:none}}
+/* ảnh chụp kết quả: bỏ nút, giữ logo, tên bài và mascot */
+html.pkt.pka-snap .pk-h nav,html.pkt.pka-snap .pk-steps,html.pkt.pka-snap .pk-bar{display:none!important}html.pkt.pka-snap .pk-boo{animation:none}
