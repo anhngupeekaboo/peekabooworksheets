@@ -134,3 +134,8 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .fc-h{text-align:center;color:#6b5570;font-size:17px;margin-top:8px}
 @media(max-width:640px){.fcw{display:block}.fc-a{position:absolute;z-index:2;top:13vh;width:44px;height:44px;font-size:30px;margin-top:-22px}.fc-a.l{left:-8px}.fc-a.r{right:-8px}.fc.back{min-height:40vh}}
 @media(prefers-reduced-motion:reduce){.fc,.fc.inR,.fc.inL{transition:none;animation:none}}
+/* ảnh chụp kết quả: chỉ thấy đúng/sai, không lộ giải thích, gợi ý, lý thuyết, đáp án đúng */
+html.pka-snap .exp,html.pka-snap .hint,html.pka-snap .gth,html.pka-snap .gbar{display:none!important}
+html.pka-snap .gq.wrong .op button.ok{border-color:#dfe7f7;background:#f7faff}
+.ins .vi{display:flex;align-items:center;gap:8px}
+.spk.vi-spk{width:34px;height:34px;font-size:17px;box-shadow:0 3px 0 var(--pk2);flex:none}
