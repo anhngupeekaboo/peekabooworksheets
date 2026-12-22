@@ -168,7 +168,7 @@ def build():
             vs = V.get(book + '|' + t['topic']) or []
             if isinstance(vs, str): vs = [['Xem video mẫu', vs]]
             pb += (' '.join(f'<a class=vid href="{E(u)}" target=_blank rel=noopener>▶ {E(lb)}</a>' for lb, u in vs) if vs else '<span class="vid off">▶ Video mẫu: đang cập nhật</span>')
-            pb += '<p class=vg>🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club cho cô xem với nha. Cố gắng lên!</p>'
+            pb += '<p class=vg>🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club - Binh Duong cho cô xem với nha. Cố gắng lên!</p>'
             for ln in pres:
                 pic = ''
                 if kids or len(pres) <= 20:
