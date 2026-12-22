@@ -45,7 +45,7 @@ const FIELDS = [
   ['presentation', 'Presentation feedback', 'textarea'], ['behaviour', 'Behaviour', 'textarea'],
   ['language', 'Language ability', 'textarea'], ['assistance', 'Assistance', 'textarea'],
 ];
-let TPL = {}, D = null, WS = { weeks: [], students: {} }, cur = 0, dirty = false, thang = '';
+let HIST = {}, TPL = {}, D = null, WS = { weeks: [], students: {} }, cur = 0, dirty = false, thang = '';
 const newStu = (name, nickname) => { const s = { name: name || '', nickname: nickname || '', ws: [] }; FIELDS.forEach(([k]) => { s[k] = ''; }); return s; };
 const topics = () => TPL[LEVEL] || [];
 const topicFor = (n) => topics().find((t) => n >= t.from && n <= t.to) || topics()[0];
@@ -68,7 +68,7 @@ async function load() {
   const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post({ type: 'pnx_load', thang })]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'The server needs an update (Apps Script). Please tell the manager.' : errEn(j.error) || 'Could not load the report card.', 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
-  WS = j.ws || WS;
+  WS = j.ws || WS; HIST = j.hist || {};
   let msg = '';
   if (j.saved) { D = j.saved; msg = 'Saved report card opened.'; }
   else {
@@ -156,6 +156,7 @@ function draw() {
       box.append(el('div', { class: 'row' }, [bind(s, 'name', 'input', 'Full name'), bind(s, 'nickname', 'input', 'Nickname')]));
       box.append(el('label', {}, ['Worksheets by week']), el('div', { class: 'wk' }, D.weeks.map((w, k) => bind(s.ws, k, 'input', w.replace(/\s*\(.*\)/, '')))));
       FIELDS.forEach(([k, lab, kind]) => box.append(bind(s, k, kind, lab, kind === 'textarea' ? 3 : 0)));
+      box.append(histBox(s));
     }
     list.append(box);
   });
@@ -164,6 +165,22 @@ function draw() {
   D.students.forEach((s, i) => who.append(el('option', { value: i, textContent: (i + 1) + '. ' + ([s.nickname, s.name].filter(Boolean).join(' – ') || 'New student') })));
   who.value = cur;
 }
+
+/* ---------- lịch sử học tập: phiếu các tháng trước của bé, ở mọi lớp và mọi giáo viên ---------- */
+function histBox(s) {
+  const H = HIST[vnKey(s.name)] || [];
+  const d = el('details', { class: 'hist' }, [el('summary', { textContent: '📚 Learning history (' + H.length + (H.length === 1 ? ' report)' : ' reports)') })]);
+  if (!H.length) { d.append(el('p', { class: 'muted', textContent: 'No earlier report cards for this full name yet.' })); return d; }
+  H.forEach((h) => {
+    const m = h.thang.split('-');
+    const rows = [['Attendance', h.att && h.att + ' lessons'], ['Topic', h.topic], ['Worksheets', h.ws], ['Workbook', h.workbook], ['Presentation', h.presentation],
+      ['Behaviour', h.behaviour], ['Language', h.language], ['Assistance', h.assistance]].filter(([, v]) => v);
+    d.append(el('div', { class: 'hi' }, [el('b', { textContent: (m[1] ? m[1] + '/' + m[0] : h.thang) + ' · ' + h.lop + (h.gv ? ' · ' + h.gv : '') + (vnKey(h.lop) !== vnKey(LOP) ? '  (previous class)' : '') }),
+      el('ul', {}, rows.map(([k, v]) => el('li', {}, [el('i', { textContent: k + ': ' }), String(v)])))]));
+  });
+  return d;
+}
+if (!document.getElementById('hist-css')) document.head.append(el('style', { id: 'hist-css', textContent: '.hist{margin:10px 0 4px;border:1px dashed #9aa6d6;border-radius:12px;padding:6px 12px;background:#f7f9ff}.hist summary{cursor:pointer;font-weight:800;color:#33479C}.hist .hi{margin:8px 0;padding:6px 0;border-top:1px solid #e1e6f5}.hist ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}.hist i{font-style:normal;font-weight:700;color:#555}' }));
 
 /* ---------- lưu ---------- */
 let pvT = 0;

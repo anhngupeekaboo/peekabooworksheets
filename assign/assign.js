@@ -71,6 +71,7 @@
     '.pka-cl{display:flex;flex-wrap:wrap;gap:6px}.pka-ci{padding:5px 11px;border-radius:999px;background:#f1f4ff;border:1px solid #cfd8f5;color:#33479C;font-weight:700;font-size:13px;text-decoration:none}.pka-ci.ok{background:#e6f7ea;border-color:#9ad8ad;color:#2b8a3e}' +
     '.pka-lk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pka-lk a{display:block;padding:10px 12px;border-radius:14px;background:#33479C;color:#fff;text-decoration:none}.pka-lk a b{display:block;font-size:14.5px;color:#FFDF5A}.pka-lk a span{font-size:12.5px}' +
     '.pka-pr{background:#f6f8ff;border-left:4px solid #33479C;border-radius:10px;padding:6px 12px;margin-bottom:8px}.pka-pr p{margin:3px 0;font-size:14px}.pka-pres .pka-row{flex-wrap:wrap;gap:6px}.pka-pres a.pka-b{text-decoration:none;display:inline-block}.pka-vd{background:#E8412C!important;color:#fff!important}' +
+    '.pka-past{margin:10px 0}.pka-past summary{cursor:pointer;font-weight:800;color:#33479C;font-size:15px}' +
     '.pka-myhub{max-width:760px;margin:20px auto;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 3px 14px #33479c22}.pka-myhub h3{margin:0;color:#33479C}.pka-myhub .pka-mybox{max-height:none}' +
     '@media(max-width:520px){.pka-lk{grid-template-columns:1fr}}' +
     '.pka-rem{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;width:min(520px,calc(100% - 20px));max-height:70vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 8px 30px #0004;padding:12px 14px;border:3px solid #FFDF5A;font-family:inherit}' +
@@ -190,8 +191,8 @@
   }
   function recProg(x) { var m = get(LS, 'pka-prog:' + x.r + '|' + x.c) || {}; return Math.min(Object.keys(m).length, x.n || 1); }
   function myPanel() {
-    var L = myList(), todo = [], done = [];
-    L.forEach(function (x) { (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
+    var L = myList(), todo = [], done = [], past = [], ck = tagWord(A.c);
+    L.forEach(function (x) { if (ck && tagWord(x.c) !== ck) return past.push(x); (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
     var d8 = function (t) { var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
     var item = function (x) {
       var n = recProg(x), all = x.n || 1, ok = n >= all;
@@ -206,6 +207,7 @@
     box.innerHTML = (lessons().length > 1 ? '<h4>Bài hôm nay</h4><div class="pka-cl">' + cur + '</div>' : '') +
       '<h4>⏳ Chưa hoàn thành (' + todo.length + ')</h4>' + (todo.length ? todo.map(item).join('') : '<p class="pka-mz">Con đã làm hết bài được giao rồi. Giỏi quá!</p>') +
       '<h4>✔ Đã hoàn thành (' + done.length + ')</h4>' + (done.length ? done.map(item).join('') : '<p class="pka-mz">Chưa có bài nào xong.</p>') +
+      (past.length ? '<details class="pka-past"><summary>📚 Lịch sử học tập ở lớp cũ (' + past.length + ' bài)</summary>' + past.map(item).join('') + '</details>' : '') +
       '<div class="pka-pres"></div><h4>Tự học thêm ở nhà</h4><div class="pka-lk"><a href="' + ROOT + '#cambridge"><b>🌐 Web luyện thi Cambridge</b><span>Starters, Movers, Flyers, KET, PET</span></a>' +
       '<a href="' + ROOT + 'goc-tu-hoc/"><b>🏠 Góc tự học tại nhà</b><span>Hướng dẫn tự học & đăng nhập</span></a></div>';
     presBox(box.querySelector('.pka-pres'));
