@@ -50,8 +50,9 @@ INS = {
     'match': ('Listen and match.', 'Chạm loa nghe từ, rồi chạm vào tranh đúng.', 'i-match'),
     'pairs': ('Find the pairs.', 'Lật 2 thẻ giống nhau. Nghe và nói tên.', 'i-pairs'),
     'quiz': ('Listen and touch.', 'Nghe và chạm vào tranh đúng.', 'i-listen'),
+    'gram': ('Read the grammar table, then do the exercise.', 'Đọc bảng lý thuyết rồi làm bài.', ''),
 }
-ICON = {'speak': '🎤', 'flash': '🃏', 'match': '🔗', 'pairs': '🎴', 'quiz': '👆'}
+ICON = {'speak': '🎤', 'flash': '🃏', 'match': '🔗', 'pairs': '🎴', 'quiz': '👆', 'gram': '📘'}
 
 
 def clean(t):
@@ -222,26 +223,36 @@ def lessons_text(items, mcq, rnd):
 
 
 def gram_qs(d):
-    """Câu ngữ pháp tự soạn (thay Liveworksheets) theo d['gram'] = [key...]; trả [(key, title, rule, [mcq])]."""
+    """Câu ngữ pháp tự soạn (thay Liveworksheets) theo d['gram'] = [key...]; trả [(key, title, rule, theory, [mcq])].
+    Mỗi câu có hint (gợi ý lần làm lại) và explain (giải thích tiếng Việt, kể cả vì sao lựa chọn khác sai)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from grammar_bank import G
+    from grammar_explain import X
     out = []
     for k in d.get('gram', []):
-        title, rule, lines = G[k]
+        title, rule, lines = G[k]; x = X[k]
         rnd = random.Random('g' + k + d['day'])
         qs = []
-        for ln in lines:
+        for ln, ex in zip(lines, x['exp']):
             t, *o = ln.split('|')
             idx = list(range(len(o))); rnd.shuffle(idx)
-            qs.append({'text': t, 'options': [o[i] for i in idx], 'answer': idx.index(0)})
-        out.append((k, title, rule, qs))
+            hint = ex.split(' → ')[0]
+            why = [x['gloss'][w] for w in o[1:] if x['gloss'].get(w)]
+            why = list(dict.fromkeys(why))
+            qs.append({'text': t, 'options': [o[i] for i in idx], 'answer': idx.index(0), 'hint': hint,
+                       'explain': ex + (' Các lựa chọn khác sai: ' + ' '.join(why) if why else '')})
+        out.append((k, title, rule, x['theory'], qs))
     return out
 
 
 def gram_lessons(d):
-    return [('Grammar – ' + title, {'type': 'quiz', 'ins_en': 'Read and choose the correct answer.', 'ins_vi': '📌 ' + rule, 'ins_audio': '',
-                                     'questions': [{'text': q['text'], 'options': [{'text': o} for o in q['options']], 'answer': q['answer']} for q in qs]})
-            for _, title, rule, qs in gram_qs(d)]
+    import base64
+    enc = lambda o: base64.b64encode(json.dumps(o, ensure_ascii=False).encode()).decode()[::-1]
+    return [('Grammar – ' + title, {'type': 'gram', 'ins_en': 'Read the grammar table first, then do the exercise.', 'ins_vi': '📌 Đọc bảng lý thuyết rồi bấm "Vào làm bài". Nộp bài → làm lại câu sai (có gợi ý) → xem đáp án và giải thích.', 'ins_audio': '',
+                                     'theory': [list(r) for r in theory],
+                                     'questions': [{'text': q['text'], 'options': [{'text': o} for o in q['options']],
+                                                    'z': enc({'a': q['answer'], 'h': q['hint'], 'e': q['explain']})} for q in qs]})
+            for _, title, rule, theory, qs in gram_qs(d)]
 
 
 def tidy(spec, t):
@@ -507,20 +518,26 @@ def pdf_pages_text(spec, d, items, mcq, imgdir, rnd):
     return P
 
 
-def mcq_pages(mcq, title, note=''):
+def mcq_pages(mcq, title, note='', theory=None):
     P = []; esc = html.escape
     box = 'border:2px solid #ffd76a;border-radius:4mm;padding:2.5mm 4mm'
-    pages, cur, size = [], [], 0
+    tb, th = '', 0
+    if theory:
+        tb = ('<table style="width:100%;border-collapse:collapse;font-family:Andika,sans-serif;font-size:10.5pt">'
+              '<tr style="background:#33479C;color:#fff"><th style="padding:1.5mm 2mm;text-align:left;width:42%">Cấu trúc</th><th style="padding:1.5mm 2mm;text-align:left;width:33%">Ví dụ</th><th style="padding:1.5mm 2mm;text-align:left">Ghi nhớ</th></tr>'
+              + ''.join('<tr>' + ''.join(f'<td style="border:1px solid #ccd;padding:1.5mm 2mm;vertical-align:top">{esc(c)}</td>' for c in r) + '</tr>' for r in theory) + '</table>')
+        th = 10 + sum(5 + 4.6 * max(-(-len(r[0]) // 45), -(-len(r[1]) // 35), -(-len(r[2]) // 25), 1) for r in theory)
+    pages, cur, size = [], [], th
     for q in mcq[:14]:
         w = 13 + 6.2 * (sum(-(-len(x) // 92) for x in q['text'].split('\n')) + -(-sum(len(o) + 8 for o in q['options']) // 80))
         if cur and size + w > 200: pages.append(cur); cur, size = [], 0
         cur.append(q); size += w
     if cur: pages.append(cur)
-    if len(pages) > 1 and len(pages[-1]) == 1 and len(pages[-1][0]['text']) < 160:
+    if len(pages) > 1 and len(pages[-1]) == 1 and len(pages[-1][0]['text']) < 160 and not theory:
         last = pages.pop(); pages[-1] += last
     n = 0
-    for grp in pages:
-        rows = ''
+    for pi, grp in enumerate(pages):
+        rows = tb if (pi == 0 and tb) else ''
         for q in grp:
             n += 1
             rows += (f'<div style="{box};font-size:12.5pt"><div style="white-space:pre-line">{n}. {esc(q["text"])}</div><div style="display:flex;flex-wrap:wrap;gap:3mm 8mm;margin-top:2mm;font-weight:700;color:#1e4f9c">'
@@ -565,8 +582,8 @@ def build_pdfs(spec, plan):
     for d, items, *mq in plan:
         rnd = random.Random(spec['slug'] + d['day'])
         pages = pdf_pages_text(spec, d, items, mq[0], imgdir, rnd) if spec.get('mode') == 'text' else pdf_pages(spec, d, items, imgdir, rnd)
-        for _, title, rule, qs in gram_qs(d):
-            pages += mcq_pages(qs, 'Grammar', title + ' — ' + rule)
+        for _, title, rule, theory, qs in gram_qs(d):
+            pages += mcq_pages(qs, 'Grammar', title, theory)
         doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css(spec)}</style></head><body>' + \
               ''.join(shell(spec, d, b, i + 1) for i, b in enumerate(pages)) + '</body></html>'
         h = os.path.join(tmp, f'{spec["slug"]}-day{d["day"]}.html'); open(h, 'w').write(doc)
