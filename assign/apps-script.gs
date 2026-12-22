@@ -408,7 +408,47 @@ function pnxLoad_(d) {
   var roster = []; try { roster = rosterOf_(lop).map(function (x) { return { name: x[0], nickname: x[2] }; }); } catch (e) {}
   /* phiếu cô ghi trên Drive (tab tháng này) */
   var drive = null; try { drive = drivePnx_(lop, thang); } catch (e) { drive = { error: String(e).slice(0, 200) }; }
-  return { ok: true, saved: saved, savedAt: savedAt, prevStudents: prevStudents, prevMonth: prevT, roster: roster, drive: drive, ws: wsStats_(ss, lop, thang) };
+  /* lịch sử học tập: phiếu các tháng trước của từng bé, ở mọi lớp (kể cả lớp cũ, giáo viên cũ), khớp theo họ tên */
+  var names = roster.concat(prevStudents).concat(saved && saved.students ? saved.students : []).map(function (s) { return s.name; });
+  var hist = {}; try { hist = histOf_(rows, names, lop, thang); } catch (e) {}
+  return { ok: true, saved: saved, savedAt: savedAt, prevStudents: prevStudents, prevMonth: prevT, roster: roster, drive: drive, ws: wsStats_(ss, lop, thang), hist: hist };
+}
+/* rows: các dòng tab Phiếu nhận xét → {vnKey(họ tên): [{lop, thang, gv, ...}]} (trừ phiếu lớp + tháng đang mở), mới nhất trước */
+function histOf_(rows, names, lop, thang) {
+  var want = {}; names.forEach(function (n) { var k = vnKey_(n); if (k) want[k] = 1; });
+  var out = {};
+  rows.forEach(function (r) {
+    var t = String(r[1]).replace(/^'/, ''); if (sameClass_(r[0], lop) && t === thang) return;
+    var data; try { data = JSON.parse(r[4]); } catch (e) { return; }
+    (data.students || []).forEach(function (s) {
+      var k = vnKey_(s.name); if (!want[k]) return;
+      (out[k] = out[k] || []).push({ lop: String(r[0]), thang: t, gv: String(r[2] || (data.common || {}).teacher || ''), topic: (data.common || {}).topic || '',
+        att: s.attendance || '', ws: (s.ws || []).filter(String).join(' · '), workbook: s.workbook || '', presentation: s.presentation || '',
+        behaviour: s.behaviour || '', language: s.language || '', assistance: s.assistance || '' });
+    });
+  });
+  Object.keys(out).forEach(function (k) { out[k].sort(function (a, b) { return a.thang < b.thang ? 1 : -1; }); out[k] = out[k].slice(0, 24); });
+  return out;
+}
+/* tab "📚 Lịch sử học tập": mỗi bé mỗi tháng mỗi lớp 1 dòng (văn phòng xem theo tên, lọc được) */
+var HIST_TAB = '📚 Lịch sử học tập', HIST_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Tháng', 'Giáo viên', 'Chủ đề', 'Chuyên cần', 'Worksheets', 'Workbook', 'Thuyết trình', 'Thái độ', 'Ngôn ngữ', 'Hướng hỗ trợ', 'Cập nhật'];
+function histWrite_(ss, lop, thang, gv, data) {
+  var sh = ss.getSheetByName(HIST_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(HIST_TAB);
+    sh.getRange('A1').setValue('📚 LỊCH SỬ HỌC TẬP · tự ghi khi giáo viên lưu phiếu nhận xét; bé chuyển lớp vẫn giữ các dòng cũ theo họ tên').setFontWeight('bold').setFontColor('#33479C');
+    sh.getRange(2, 1, 1, HIST_HEAD.length).setValues([HIST_HEAD]).setFontWeight('bold').setBackground('#FFDF5A');
+    sh.setFrozenRows(2);
+  }
+  var n = sh.getLastRow(), old = n >= 3 ? sh.getRange(3, 1, n - 2, HIST_HEAD.length).getValues() : [];
+  var keep = old.filter(function (r) { return !(sameClass_(r[2], lop) && String(r[3]).replace(/^'/, '') === thang); });
+  var now = new Date(), c = data.common || {};
+  var add = (data.students || []).filter(function (s) { return s.name; }).map(function (s) {
+    return [s.name, s.nickname || '', lop, "'" + thang, gv, c.topic || '', s.attendance || '', (s.ws || []).filter(String).join(' · '), s.workbook || '', s.presentation || '', s.behaviour || '', s.language || '', s.assistance || '', now];
+  });
+  var all = keep.concat(add).sort(function (a, b) { var x = vnKey_(a[0]), y = vnKey_(b[0]); return x < y ? -1 : x > y ? 1 : (String(a[3]) < String(b[3]) ? 1 : -1); });
+  if (n >= 3) sh.getRange(3, 1, n - 2, HIST_HEAD.length).clearContent();
+  if (all.length) sh.getRange(3, 1, all.length, HIST_HEAD.length).setValues(all);
 }
 function pnxSave_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
@@ -422,6 +462,7 @@ function pnxSave_(d) {
     var row = [lop, "'" + thang, clean_(d.gv, 60), new Date(), data];
     if (at >= 0) sh.getRange(3 + at, 1, 1, row.length).setValues([row]);
     else sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
+    try { histWrite_(SpreadsheetApp.getActiveSpreadsheet(), lop, thang, clean_(d.gv, 60), d.data || {}); } catch (e) {}
     return { ok: true, at: Utilities.formatDate(new Date(), TZ, 'HH:mm dd/MM') };
   } finally { lock.releaseLock(); }
 }
