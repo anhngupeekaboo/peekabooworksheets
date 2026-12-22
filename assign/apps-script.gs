@@ -850,7 +850,9 @@ function center_(d) {
 /* ===== Tính lương (Dashboard, mục 🔒 Tính lương): cùng cách tính với Peekaboo CRM =====
    Buổi dạy lấy từ file Lịch dạy (tab THANG n), đơn giá từ tab LUONG GV (từ 6 HS / dưới 6 HS, theo cấp độ),
    giáo viên chưa có trong LUONG GV và trợ giảng lấy đơn giá 1 buổi ở tab SETTING (cột G–H),
-   thưởng video, cộng/trừ và sĩ số thực tế lấy từ CHAM_CONG_LOG.
+   cộng/trừ và sĩ số thực tế lấy từ CHAM_CONG_LOG.
+   Bonus buổi TEST tự cộng: khoá 3 buổi test (8-16-24, 10-20-30) 200.000 đ, khoá 2 buổi test (15-30, 14-30) 300.000 đ;
+   buổi nào đã nhập bonus trong CHAM_CONG_LOG thì lấy số đã nhập.
    Cần tài khoản "Tổng" / "Văn phòng" VÀ mã riêng (dòng "Doanh thu" trong tab "🔐 Tài khoản GV"); chỉ đọc, không ghi vào file nào. */
 var LG_MIN = 6;
 var LG_LV = [[/TINYKIDS|TYNIKIDS/, 'Tinykids'], [/SMARTKIDS/, 'Smartkids'], [/SUPERKIDS/, 'Superkids'], [/PRE\s*-?\s*STARTERS/, 'Pre-Starters'],
@@ -886,10 +888,36 @@ function lgSessions_(values, year, month) {
       out.push({ ngay: year + '-' + ('0' + month).slice(-2) + '-' + ('0' + dm[1]).slice(-2), thu: WD[String(head[c] || '').trim().toLowerCase()] || '',
         gio: cur[0] ? cur[0] + ' - ' + cur[1] : '', phong: String((values[r] || [])[c + 1] || '').trim(),
         lop: lm ? lm[1].toUpperCase().replace(/\s*-\s*/g, ' ').replace('TYNIKIDS', 'TINYKIDS').replace(/\s+/g, ' ').replace(/([A-D]) (\d)/, '$1$2') : (/BỔ TRỢ/i.test(one) ? one.replace(/\s+-\s.*$/, '') : one).replace(/\s*\[.*$/, '').trim(),
-        cd: lgLevel_(one), buoi: nums ? +nums[extra ? 0 : nums.length - 1].replace(/\D/g, '') : '', gv: gv, ta: ta ? ta[1] + ' TA' : '', hs: sm ? +sm[1] : 0, test: /\bTEST\b/i.test(cell) });
+        cd: lgLevel_(one), buoi: nums ? +nums[extra ? 0 : nums.length - 1].replace(/\D/g, '') : '', gv: gv, ta: ta ? ta[1] + ' TA' : '', hs: sm ? +sm[1] : 0, test: !extra && /\bTEST\b/i.test(cell), d15: /\[[^\]]*\b15\s*_?\s*(?:D|T|_)/i.test(one) });
     }
   }
   return out.sort(function (x, y) { return x.ngay < y.ngay ? -1 : x.ngay > y.ngay ? 1 : x.gio < y.gio ? -1 : x.gio > y.gio ? 1 : 0; });
+}
+/* các buổi TEST của từng lớp trong 1 tab (kể cả cột ngày của tháng kề bên): { khoá lớp: [số buổi] } */
+function lgTests_(values, map) {
+  for (var r = 2; r < values.length; r++) for (var c = 2; c < values[r].length; c++) {
+    var cell = String(values[r][c] || ''); if (!/\bTEST\b/i.test(cell)) continue;
+    var one = cell.split('\n')[0], m = one.match(LEVEL_RE), nums = one.match(/\[(\d+)\]/g); if (!m || !nums) continue;
+    var k = lgKey_(m[1]), n = +nums[nums.length - 1].replace(/\D/g, ''); (map[k] = map[k] || []).push(n);
+  }
+  return map;
+}
+/* bonus 1 buổi TEST; ro = false: không đủ dữ liệu để biết khoá có mấy buổi test */
+function lgTestBonus_(s, tests) {
+  var n = +s.buoi || 0, prev = (tests[lgKey_(s.lop)] || []).filter(function (x) { return x < n; });
+  var has = function (a, b) { return prev.some(function (x) { return x >= a && x <= b; }); };
+  if (n >= 28) { /* buổi test cuối của khoá 30 buổi: xem buổi test trước là 14–16 hay 20 */
+    if (has(18, 26) || has(8, 12)) return { tien: 200000, ro: true };
+    if (has(13, 17) || s.d15) return { tien: 300000, ro: true };
+    return { tien: 200000, ro: false };
+  }
+  if (n >= 13 && n <= 17) {
+    if (has(6, 12)) return { tien: 200000, ro: true };
+    if (n < 16 || s.d15) return { tien: 300000, ro: true };
+    /* buổi 16: khoá 24 buổi là 8-16-24; từ Movers trở lên mà buổi 8 không test thì là buổi test giữa khoá 2 test */
+    return LG_KIDS.concat(['Pre-Starters', 'Starters']).indexOf(s.cd) >= 0 ? { tien: 200000, ro: true } : { tien: 300000, ro: ['KET', 'PET', 'FCE', 'CAE'].indexOf(s.cd) >= 0 };
+  }
+  return { tien: 200000, ro: n > 0 };
 }
 /* bảng giá: { 'MS TRANG': { Smartkids: [200000, 190000], … } } */
 function lgRates_(rows) {
@@ -907,8 +935,8 @@ function lgRate_(rates, base, gv, cd, hs) {
   return p ? { gia: p[i], ok: true } : { gia: base[gv] || 0, ok: false };
 }
 /* sessions: lgSessions_; log: dòng CHAM_CONG_LOG; base: đơn giá 1 buổi ở SETTING */
-function lgCalc_(sessions, rates, base, log) {
-  var used = {}, by = {};
+function lgCalc_(sessions, rates, base, log, tests) {
+  var used = {}, by = {}, daTest = {};
   log.forEach(function (x, i) { x._i = i; });
   function person(name, vt) { return by[vt + name] || (by[vt + name] = { ten: name, vt: vt, n: 0, cham: 0, hi: 0, lo: 0, tiet: 0, bonus: 0, ct: 0, ds: [] }); }
   function put(o, x) { o.n++; if (x.cham) o.cham++; if (x.hs >= LG_MIN) o.hi++; else o.lo++; o.tiet += x.gia; o.bonus += x.bonus; o.ct += x.ct; o.ds.push(x); }
@@ -919,6 +947,11 @@ function lgCalc_(sessions, rates, base, log) {
     if (l) used[l._i] = 1;
     var hs = l && l.ss ? l.ss : s.hs, gv = s.gv || (l ? lgName_(l.gv) : '');
     var x = { ngay: s.ngay, thu: s.thu, gio: s.gio, phong: s.phong, lop: s.lop, cd: s.cd, buoi: s.buoi, hs: hs, test: s.test, cham: !!l, bonus: l ? l.bonus : 0, ct: l ? l.ct : 0 };
+    var kt = gv + '|' + lgKey_(s.lop) + '|' + s.buoi;
+    if (s.test && gv && !daTest[kt]) {
+      daTest[kt] = 1; var tb = lgTestBonus_(s, tests || {});
+      if (!x.bonus) { x.bonus = tb.tien; x.tu = true; x.ro = tb.ro; } else if (tb.ro && x.bonus !== tb.tien) x.quy = tb.tien;
+    }
     if (gv) { var p = lgRate_(rates, base, gv, s.cd, hs); x.gia = p.gia; x.ok = p.ok; put(person(gv, 'GV'), x); }
     if (s.ta) put(person(lgName_(s.ta), 'TA'), { ngay: s.ngay, thu: s.thu, gio: s.gio, phong: s.phong, lop: s.lop, cd: 'Trợ giảng', buoi: s.buoi, hs: hs, cham: !!l, bonus: 0, ct: 0, gia: base[lgName_(s.ta)] || 0, ok: !!base[lgName_(s.ta)] });
   });
@@ -944,6 +977,9 @@ function luong_(d) {
   var log = rowsOf_(ss, 'CHAM_CONG_LOG', 14, 2).map(function (r) {
     return { ngay: dmy_(r[1]), ca: r[2], lop: r[3], buoi: r[5], gv: r[6], ss: +r[7] || 0, bonus: money_(r[9]), ct: money_(r[10]) };
   }).filter(function (x) { return x.ngay.slice(0, 7) === ym[0]; });
-  var out = lgCalc_(lgSessions_(sh.getDataRange().getDisplayValues(), +ym[1], +ym[2]), lgRates_(rowsOf_(ss, 'LUONG GV', 6, 1)), base, log);
+  var val = sh.getDataRange().getDisplayValues(), tests = lgTests_(val, {});
+  /* 2 tháng trước (cùng năm) để biết các buổi test trước của lớp */
+  [1, 2].forEach(function (k) { var t = +ym[2] - k > 0 && book.getSheetByName('THANG ' + (+ym[2] - k)); if (t) lgTests_(t.getDataRange().getDisplayValues(), tests); });
+  var out = lgCalc_(lgSessions_(val, +ym[1], +ym[2]), lgRates_(rowsOf_(ss, 'LUONG GV', 6, 1)), base, log, tests);
   out.ok = true; out.thang = ym[0]; return out;
 }

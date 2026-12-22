@@ -165,14 +165,23 @@
       Object.keys(m).forEach(function (k) { var a = m[k]; if (a.length > 1) (two[a[0].lop] = two[a[0].lop] || []).push(a); });
       Object.keys(two).forEach(function (lop) { var a = two[lop]; W.push(o.ten + ' có ' + a[0].length + ' ca lớp ' + lop + ' ghi cùng số buổi trong 1 ngày (' + a.map(function (d) { return dm(d[0].ngay); }).join(', ') + '; giờ ' + a[0].map(function (x) { return x.gio; }).join(' và ') + '), đang tính đủ tiền các ca.'); });
     });
-    /* buổi TEST đã qua mà chưa có bonus video trong chấm công */
-    var hom = new Date(), nay = hom.getFullYear() + '-' + pad(hom.getMonth() + 1) + '-' + pad(hom.getDate()), T = [];
-    j.ds.forEach(function (o) { if (o.vt !== 'GV') return; var l = o.ds.filter(function (x) { return x.test && !x.bonus && x.ngay <= nay; }); if (l.length) T.push([o.ten, l]); });
+    /* bonus buổi TEST: phần tự cộng, và chỗ cần kiểm tra */
+    var T = [], tien = 0, so = 0;
+    j.ds.forEach(function (o) {
+      if (o.vt !== 'GV') return;
+      var l = o.ds.filter(function (x) { return x.tu; }); if (l.length) T.push([o.ten, l]);
+      l.forEach(function (x) { so++; tien += x.bonus; if (!x.ro) W.push('Lớp ' + x.lop + ' TEST buổi ' + x.buoi + ' ngày ' + dm(x.ngay) + ' chưa rõ khoá có 2 hay 3 buổi test, đang cộng ' + kk(x.bonus) + ' cho ' + o.ten + '.'); });
+      o.ds.forEach(function (x) {
+        if (x.quy) W.push(o.ten + ' lớp ' + x.lop + ' ngày ' + dm(x.ngay) + ' chấm công ghi bonus ' + kk(x.bonus) + ', theo quy định là ' + kk(x.quy) + '. Đang lấy số trong chấm công.');
+        if (x.bonus && !x.test) W.push(o.ten + ' có bonus ' + kk(x.bonus) + ' ở buổi ' + x.lop + ' ngày ' + dm(x.ngay) + ', nhưng buổi này không ghi TEST trong Lịch dạy. Đang cộng theo chấm công.');
+      });
+    });
     var b1 = el('button', { class: 'btn', type: 'button' }, ['🖨 In bảng lương']), b2 = el('button', { class: 'btn', type: 'button' }, ['🖨 In tất cả phiếu']);
     b1.onclick = function () { print([sheet(j, thang)]); }; b2.onclick = function () { print(j.ds.map(function (o) { return slip(o, thang); })); };
     body.append(el('div', { class: 'lg-act', style: 'position:static' }, [b1, b2]), sheet(j, thang, open));
-    if (W.length || T.length) body.append(el('div', { class: 'lg-w', role: 'note' }, [el('b', {}, ['⚠️ Cần xem lại (phần này không in ra)'])].concat(W.map(function (w) { return el('p', {}, ['• ' + w]); }),
-      T.length ? [el('p', {}, ['• ' + T.reduce(function (a, t) { return a + t[1].length; }, 0) + ' buổi TEST đã dạy nhưng chưa có bonus video trong chấm công, chưa cộng vào lương:'])].concat(T.map(function (t) { return el('p', { class: 'lg-m' }, [t[0] + ' (' + t[1].length + '): ' + t[1].map(function (x) { return x.lop + ' ' + dm(x.ngay); }).join(', ')]); })) : [])));
+    if (W.length) body.append(el('div', { class: 'lg-w', role: 'note' }, [el('b', {}, ['⚠️ Cần xem lại (phần này không in ra)'])].concat(W.map(function (w) { return el('p', {}, ['• ' + w]); }))));
+    if (T.length) body.append(el('div', { class: 'lg-w', role: 'note', style: 'background:#eefaf4;border-color:#9ed8bd' }, [el('b', {}, ['🎁 Đã tự cộng bonus cho ' + so + ' buổi TEST: ' + vnd(tien)]), el('p', { class: 'lg-m' }, ['Khoá 3 buổi test: 200K một buổi. Khoá 2 buổi test: 300K một buổi. Buổi nào đã nhập bonus trong chấm công thì lấy số đã nhập.'])]
+      .concat(T.map(function (t) { return el('p', {}, [el('b', {}, [t[0]]), ' (' + t[1].length + '): ' + t[1].map(function (x) { return x.lop + ' [' + x.buoi + '] ' + kk(x.bonus); }).join(', ')]); }))));
     function open(o) {
       var dlg = el('dialog', { class: 'lg-dlg', 'aria-label': 'Phiếu lương ' + o.ten }), go = el('button', { class: 'btn', type: 'button' }, ['🖨 In phiếu']), x = el('button', { class: 'btn white', type: 'button' }, ['Đóng']);
       go.onclick = function () { print([slip(o, thang)]); }; x.onclick = function () { dlg.close(); }; dlg.onclose = function () { dlg.remove(); };
