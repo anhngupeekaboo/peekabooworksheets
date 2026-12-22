@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from grammar_explain import X as GX
 from grammar_bank import G as GB
-from lpweb import video_scripts
+from lpweb import video_scripts, tpl_rp
 E = html.escape
 KIDS = ('TINYKIDS', 'SMARTKIDS', 'SUPERKIDS')
 CSS = """@page{size:A4;margin:8mm 10mm}
@@ -173,7 +173,7 @@ def build():
             pres = [x.strip() for x in str(t.get('presentation') or '').split('\n') if x.strip()]
             sv = S.get((book, t['topic'])) or {}
             if sv.get('presentation'): pres = [l['text'].strip() for l in sv['presentation'] if l.get('text', '').strip()]
-            rp = sv.get('role play') or []
+            rp = sv.get('role play') or tpl_rp(t)
             words = sorted(pics, key=len, reverse=True)
             pb = ''
             vs = V.get(book + '|' + t['topic']) or []

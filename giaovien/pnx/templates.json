@@ -6,7 +6,8 @@
    "to": 8,
    "vocabulary": "DAY 1-2\none\ntwo\nthree\nfour\nfive\nDAY 3-4\nsix\nseven\neight\nnine\nten\nDAY 5-6\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nDAY 7-8\nsixteen\nseventeen\neighteen\nnineteen\ntwenty",
    "grammar": "What's your name?\n+ My name is Kelly.\nHow old are you?\n+ I am four years old.\nHow many fish?\n+ Three fish.",
-   "presentation": "Hello everyone!\nMy name is Kelly. I am four years old.\nToday, I will talk about numbers.\nNumber one – one fish.\nNumber two – two fish.\nNumber three – three fish.\nNumber four – four fish.\nNumber five – five fish.\nNumber six – six fish.\nNumber seven – seven fish.\nNumber eight – eight fish.\nNumber nine – nine fish.\nNumber ten – ten fish.\nNumber eleven – eleven sheep.\nNumber twelve – twelve sheep.\nNumber thirteen – thirteen sheep.\nNumber fourteen – fourteen sheep.\nNumber fifteen – fifteen sheep.\nNumber sixteen – sixteen sheep.\nNumber seventeen – seventeen sheep.\nNumber eighteen – eighteen sheep.\nNumber nineteen – nineteen sheep.\nNumber twenty – twenty sheep.\nThank you for listening!"
+   "presentation": "Hello everyone,\nMy name is Kelly.\nI am 4 years old.\nToday, I will talk about numbers.\nNumber one – one fish.\nNumber two – two fish.\nNumber three – three fish.\nNumber four – four fish.\nNumber five – five fish.\nNumber six – six fish.\nNumber seven – seven fish.\nNumber eight – eight fish.\nNumber nine – nine fish.\nNumber ten – ten fish.\nNumber eleven – eleven sheep.\nNumber twelve – twelve sheep.\nNumber thirteen – thirteen sheep.\nNumber fourteen – fourteen sheep.\nNumber fifteen – fifteen sheep.\nNumber sixteen – sixteen sheep.\nNumber seventeen – seventeen sheep.\nNumber eighteen – eighteen sheep.\nNumber nineteen – nineteen sheep.\nNumber twenty – twenty sheep.\nThank you for listening!",
+   "roleplay": "Teacher: Hello, Kelly. How many fish are there?\nKelly: (There are) three fish.\nTeacher: How many sheep are there?\nKelly: (There are) fourteen sheep.\nTeacher: Very good, Kelly!\nKelly: Thank you, teacher!"
   },
   {
    "topic": "COLORS",
@@ -14,7 +15,8 @@
    "to": 16,
    "vocabulary": "DAY 9-10\nred\nblue\npink\nblack\nyellow\ngreen\nDAY 11-12\npurple\nbrown\nwhite\ngray\norange\nrainbow\nDAY 13-14\na red car\na blue car\nan orange car…\nDAY 15-16\nI see a red car.\nI see a rainbow car.",
    "grammar": "What do you see?\n+ I see a red car.\nWhat color do you like?\n+ I like red.\nWhat is your favourite color?\n+ My favourite color is red.",
-   "presentation": "Hello everyone!\nMy name is Kelly. I am four years old.\nToday, I will talk about colors.\nI see a red car.\nI see a blue car.\nI see a pink car.\nI see a black car.\nI see a yellow car.\nI see a green car.\nI see a purple car.\nI see a brown car.\nI see a white car.\nI see a grey car.\nI see an orange car.\nI see a rainbow car.\nI see many colorful cars! I love colors!\nThank you for listening!"
+   "presentation": "Hello everyone!\nMy name is Kelly.\nI am four years old.\nToday, I will talk about colors.\nI see a red car.\nI see an orange car.\nI see a yellow car.\nI see a green car.\nI see a blue car.\nI see a purple car.\nI see a pink car.\nI see a brown car.\nI see a black car.\nI see a white car.\nI see a gray car.\nI see a rainbow car.\nI see many colorful cars!\nI love colors!\nThank you for listening!",
+   "roleplay": "Teacher: Hello, Kelly. What color is the car?\nKelly: It's red.\nTeacher: What do you see?\nKelly: I see a blue car.\nTeacher: Very good, Kelly!\nKelly: Thank you, teacher!"
   },
   {
    "topic": "ALPHABET",
@@ -22,7 +24,8 @@
    "to": 24,
    "vocabulary": "DAY 17-18\nA\nB\nC\nD\nE\nF\nG\nH\nDAY 19-20\nI\nJ\nK\nL\nM\nN\nO\nP\nDAY 21-22\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ\nDAY 23-24\nA – Z (26 letters)",
    "grammar": "How can you spell your name?\n+ Yes, it's K-E-L-L-Y.\nHow many letters are there in your name?\n+ There are five letters.\nWhat letter is this?\n+ It's letter B.\nWhat color is letter F?\n+ It's yellow.",
-   "presentation": "Hello everyone!\nMy name is Kelly. I am four years old.\nToday, I will talk about the alphabet.\nA, B, C, D, E, F, G.\nH, I, J, K, L, M, N, O, P.\nQ, R, S, T, U, V.\nW, X, Y, and Z.\nNow I know my ABCs. Next time, won't you sing with me?\nI love the alphabet! My name is Kelly. K-E-L-L-Y.\nThank you for listening!"
+   "presentation": "Hello everyone!\nMy name is Kelly.\nI am four years old.\nToday, I will talk about the alphabet.\nA, B, C, D, E, F, G,\nH, I, J, K, L, M, N, O, P,\nQ, R, S, T, U, V,\nW, X, Y, and Z.\nNow I know my ABCs,\nNext time, won't you sing with me?\nI love the alphabet!\nMy name is Kelly — K-E-L-L-Y.\nThank you for listening!",
+   "roleplay": "Teacher: Hello, what's your name?\nKelly: My name is Kelly.\nTeacher: How can you spell your name?\nKelly: Yes, it's K-E-L-L-Y.\nTeacher: How many letters are there in your name?\nKelly: There are five letters.\nTeacher: Now, look at the poster. What letter is this?\nKelly: It's letter B.\nTeacher: Where is letter K?\nKelly: It's here.\nTeacher: What color is letter F?\nKelly: It's yellow.\nTeacher: How many letters are there?\nKelly: There are twenty-six letters.\nTeacher: Good job, Kelly!"
   }
  ],
  "SMARTKIDS A": [
@@ -32,7 +35,8 @@
    "to": 8,
    "vocabulary": "DAY 1-2\nstand up\nsit down\nhug\nhop\nsing\nrun\nfly\njump\nclap\nsleep\nDAY 3-4\nlook up\nlook down\ntickle\nturn around\nswim\nstomp\nlisten\nkick\nplay the guitar\nfly a kite\nDAY 5-8\nI can stand up.\nI can look up.",
    "grammar": "What color is it?\n+ It's blue.\nWhat can you do?\n+ I can stand up.\nWhat is your name?\n+ My name is Sarah.\nHow old are you?\n+ I'm five years old.\nHow are you today?\n+ I'm happy.",
-   "presentation": "Hello everyone!\nMy name is Sarah. I am five years old.\nToday, I will talk about actions.\nWhat can you do? I can stand up.\nWhat can you do? I can sit down.\nWhat can you do? I can clap.\nWhat can you do? I can look up.\nWhat can you do? I can turn around.\nWhat can you do? I can sing.\nWhat can you do? I can jump.\nWhat can you do? I can fly a kite.\nWhat can you do? I can play the guitar.\nThank you for listening!"
+   "presentation": "Hello everyone,\nMy name is Sarah.\nI am 5 years old.\nToday, I will talk about actions.\nWhat can you do? I can stand up.\nWhat can you do? I can sit down.\nWhat can you do? I can clap.\nWhat can you do? I can look up.\nWhat can you do? I can look down.\nWhat can you do? I can turn around.\nWhat can you do? I can sing.\nWhat can you do? I can jump.\nWhat can you do? I can sleep.\nWhat can you do? I can hug.\nWhat can you do? I can fly a kite.\nWhat can you do? I can stomp.\nWhat can you do? I can listen.\nWhat can you do? I can kick.\nWhat can you do? I can hop.\nWhat can you do? I can tickle.\nWhat can you do? I can play the guitar.",
+   "roleplay": ""
   },
   {
    "topic": "SCHOOL THINGS",
@@ -40,7 +44,8 @@
    "to": 16,
    "vocabulary": "DAY 9-10\nnotebook\ndesk\npencil\ncrayon\nchair\nDAY 11-12\neraser\nbag\nbook\nruler\npencil case\npen\nsharpener\nDAY 13-14\nI can write.\nI can draw.\nI can read.\nDAY 15-16\nIt's a notebook. I can write.",
    "grammar": "What is it?\n+ It's a notebook.\nWhat color is the book?\n+ It's blue.\nWhat can you do?\n+ I can read a book.",
-   "presentation": "Hello everyone!\nMy name is Sarah. I am five years old.\nToday, I will talk about school things.\nIt's a notebook. I can write.\nIt's a desk. I can study.\nIt's a pencil. I can draw.\nIt's a crayon. I can color.\nIt's a chair. I can sit down.\nIt's an eraser. I can erase.\nIt's a bag. I can carry my bag.\nIt's a book. I can read.\nIt's a ruler. I can measure.\nIt's a pen. I can write.\nIt's a sharpener. I can sharpen my pencil.\nThank you for listening!"
+   "presentation": "Hello everyone, my name is …\nI'm 5 years old.\nToday I'll talk about \"School things\".\nIt's a notebook. I can write.\nIt's a desk. I can study.\nIt's a pencil. I can draw.\nIt's a crayon. I can color.\nIt's a chair. I can sit down.\nIt's an eraser. I can erase.\nIt's a bag. I can carry my bag.\nIt's a book. I can read.\nIt's a ruler. I can measure.\nIt's a pencil case. I can put my pens and pencils inside.\nIt's a pen. I can write.\nIt's a sharpener. I can sharpen my pencil.",
+   "roleplay": "Teacher: What is your name?\nTeacher: How old are you?\nTeacher: How are you today?\nTeacher: What is it?\nTeacher: What color is it?\nTeacher: What can you do?"
   },
   {
    "topic": "TOYS",
@@ -48,7 +53,8 @@
    "to": 24,
    "vocabulary": "DAY 17-18\nplane\nrobot\nballoon\nteddy bear\npuppet\nDAY 19-20\ncar\nkite\nball\ndoll\ntrain\ndinosaur\nDAY 21-22\nI can fly a kite.\nI can drive a car.\nDAY 23-24\nIt's a plane. I can control the plane.",
    "grammar": "What is it?\n+ It's a robot.\nWhat color is it?\n+ It's grey.\nHow many robots do you have?\n+ I have seven robots.\nWhat can you do?\n+ I can control the robot.",
-   "presentation": "Hello everyone!\nMy name is Sarah. I'm five years old.\nToday, I'll talk about my toys.\nIt's a dinosaur. It's blue. I can play with the dinosaur.\nIt's a car. It's blue. I can drive the car.\nIt's a balloon. It's red. I can blow up the balloon.\nIt's a train. I can control the train.\nIt's a teddy bear. It's brown. I can hug the teddy bear.\nIt's a robot. It's grey. I can control the robot.\nIt's a ball. I can bounce the ball.\nIt's a kite. I can fly the kite.\nIt's a doll. I can hug the doll.\nIt's a plane. I can control the plane.\nIt's a puppet. I can control the puppet.\nThank you for listening!"
+   "presentation": "Hello everyone! My name is Sarah.\nI'm 5 years old.\nToday, I'll talk about \"MY TOYS\".\nIt's a dinosaur. It's blue. I can play with the dinosaur. I have one dinosaur.\nIt's a car. It's blue. I can drive the car. I have two cars.\nIt's a truck. It's blue and green. I can drive the truck. I have three trucks.\nIt's a balloon. It's red. I can blow up the balloon. I have four balloons.\nIt's a train. It's red, blue, and green. I can control the train. I have five trains.\nIt's a teddy bear. It's brown. I can hug the teddy bear. I have six teddy bears.\nIt's a robot. It's grey. I can control the robot. I have seven robots.\nIt's a ball. It's pink, yellow, and blue. I can bounce the ball. I have eight balls.\nIt's a kite. It's red and yellow. I can fly the kite. I have nine kites.\nIt's a doll. It's red and brown. I can hug the doll. I have ten dolls.\nThey are blocks. They are blue, red, and yellow. I can make a house with them. I have many blocks.\nIt's a plane. It's blue and yellow. I can control the plane. I have one plane.\nIt's a puppet. It's red and yellow. I can control the puppet. I have two puppets.",
+   "roleplay": "Teacher: What is your name?\nTeacher: How old are you?\nTeacher: How are you today?\nTeacher: What is it?\nTeacher: What color is it?\nTeacher: How many robots do you have?\nTeacher: What can you do?"
   }
  ],
  "SMARTKIDS B": [
@@ -84,7 +90,8 @@
    "to": 8,
    "vocabulary": "DAY 1-2\nwaiters\npupils\nbuilders\nvets\nteachers\nDAY 3-4\nThey bring food and drinks\nThey go to school\nThey read and write\nThey build houses\nThey help animals\nThey teach ABC and numbers\nDAY 5-6\nThey are waiters\nThey are pupils\nThey are builders\nThey are vets\nThey are teachers\nDAY 7-8\nwaiters\npupils\nbuilders\nvets\nteachers",
    "grammar": "Who are they?\n+ They are waiters.\nWhat do they do?\n+ They bring food and drinks.",
-   "presentation": "Hello everyone!\nToday, I will tell you about jobs.\nThey are waiters. They bring food and drinks.\nThey are pupils. They go to school. They read and write.\nThey are builders. They build houses.\nThey are vets. They help animals.\nThey are teachers. They teach us ABC and numbers.\nThank you for listening!"
+   "presentation": "Hello everyone!\nToday, I will tell you about jobs.\nThey are waiters. They bring food and drinks.\nThey are pupils. They go to school. They read and write.\nThey are builders. They build houses.\nThey are vets. They help animals.\nThey are teachers. They teach us ABC and numbers.\nThank you for listening, goodbye!",
+   "roleplay": "A: Hello!\nB: Hi!\nA: What's your name?\nB: My name is Boo.\nA: My name is Anna. Look! Who are they?\nB: They are waiters.\nA: Are they teachers?\nB: No, they aren't. They are waiters.\nA: Thank you!\nB: You're welcome!"
   },
   {
    "topic": "CLOTHES",
@@ -92,7 +99,8 @@
    "to": 16,
    "vocabulary": "DAY 9-10\njumper\nshirt\njacket\nhat\nbelt\nsock\nI put on my hat\nI take off my jacket\nI put on my shoes\nI take off my hat\nDAY 11-12\nThe jumper is red\nThe shirt is blue\nThe jacket is brown\nThe hat is yellow\nThe belt is black\nThe socks are white\nDAY 13-14\nI have got a jumper. It's red\nI have got a shirt. It's blue\nI have got a jacket. It's brown\nI have got a hat. It's yellow\nI have got a belt. It's black\nI have got socks. They are white\nDAY 15-16\nMy jumper is red\nMy shirt is blue\nMy jacket is brown\nMy hat is yellow\nMy belt is black\nMy socks are white",
    "grammar": "What color is the hat?\n+ It's yellow.\nI have got a jumper. It's red.\nI put on my hat. / I take off my jacket.",
-   "presentation": "Hello everyone! My name is Sarah.\nI am five years old.\nToday, I will talk about my clothes.\nI have got a jumper. It's red.\nI have got a shirt. It's blue.\nI have got a jacket. It's brown.\nI have got a hat. It's yellow.\nI have got a belt. It's black.\nI have got socks. They are white.\nI put on my hat. I take off my jacket.\nThank you for listening!"
+   "presentation": "Hello everyone!\nMy name is Kelly.\nI am five years old.\nToday, I will talk about my clothes.\nI have got a jumper. It's red. I put on my jumper.\nI have got a shirt. It's blue. I put on my shirt.\nI have got a jacket. It's brown. I put on my jacket.\nI have got a hat. It's yellow. I take off my hat.\nI have got a belt. It's black. I take off my belt.\nI have got socks. They are white. I take off my socks.\nI like my clothes very much.\nThank you for listening!",
+   "roleplay": "Teacher: Hello, Kelly.\nKelly: Hello, teacher.\nTeacher: What clothes do you have?\nKelly: I have got a jacket.\nTeacher: What color is it?\nKelly: It's brown.\nTeacher: Good job!"
   },
   {
    "topic": "FOOD AND DRINK",
@@ -100,7 +108,8 @@
    "to": 24,
    "vocabulary": "DAY 17-18\nraisins\nplum\ncrisps\ncake\nmilkshake\nyogurt\nmango\napple\nDAY 19-20\nI like raisins\nI don't like plum\nI like crisps\nI like cake\nI like milkshake\nI don't like yogurt\nI like mango\nI like apple\nDAY 21-22\nDo you like mango?\nDo you like cake?\nDo you like plums?\nDo you like crisps?\nDo you like yogurt?\nDo you like raisins?\nDo you like milkshake?\nDo you like apples?\nDAY 23-24\nThis is a raisin\nThis is a plum\nThese are crisps\nThis is a cake\nThis is milkshake\nThis is yogurt\nThis is a mango\nThis is an apple",
    "grammar": "Do you like mango?\n+ Yes, I do. / No, I don't.\nI like cake. / I don't like plums.\nWhat food do you like?",
-   "presentation": "Hello everyone!\nMy name is Kelly. I am five years old.\nToday, I will talk about food and drinks.\nThis is a raisin. I like raisins.\nThis is a plum. I don't like plums.\nThese are crisps. I like crisps.\nThis is a cake. I like cakes.\nThis is milkshake. I like milkshake.\nThis is yogurt. I don't like yogurt.\nThis is a mango. I like mangoes.\nThis is an apple. I like apples.\nWhat food do you like?\nThank you for listening!"
+   "presentation": "Hello everyone!\nMy name is Kelly.\nI am five years old.\nToday, I will talk about food and drinks.\nThis is a raisin. I like raisins.\nThis is a plum. I don't like plums.\nThis is a crisp. I like crisps.\nThis is a cake. I like cakes.\nThis is milkshake. I like milkshake.\nThis is yogurt. I don't like yogurt.\nThis is a mango. I like mangos.\nThis is an apple. I like apples.\nWhat food do you like?\nThank you for listening!",
+   "roleplay": "A: Hi Kelly, what is this?\nKelly: This is a mango.\nA: Do you like mango?\nKelly: Yes, I do!\nA: What food do you like?\nKelly: I like cake and crisps!"
   }
  ],
  "SUPERKIDS A": [
@@ -248,7 +257,8 @@
    "to": 16,
    "vocabulary": "DAY 9-10\nthe boy\nthe girl\nmonkey\ngiraffe\nseal\nduck\nlion\nsnake\nDAY 11-12\nThe duck can swim\nThe lion can't sing\nThe girl can read\nThe monkey can't swim\nThe snake can climb\nThe seal can't run\nThe boy can draw\nThe parrot can't write\nDAY 13-14\nThe monkey can climb\nThe girl can't fly\nCan the boy draw?\nThe seal can swim\nThe lion can't sing\nCan the duck swim?\nThe parrot can talk\nCan the snake climb?\nDAY 15-16\nThe boy can draw\nThe girl can't fly\nCan the monkey climb?\nThe seal can swim\nCan the duck dance?\nThe lion can't sing\ncan you sing?\nThe snake can't walk",
    "grammar": "UNIT 14: CAN & CAN'T\nAffirmative (Can): Subject + can + Verb\nNegative (Can’t): Subject + can’t + Verb\nQuestions (Can...?):  Can + Subject + Verb?\n2. EXAMPLES\nA. Statements (Can / Can't)\nI can run, but I can't fly.\nThe boy can draw, but he can’t cook.\nThe snake can climb, but it can’t walk.\nThe parrot can talk, but it can’t write.",
-   "presentation": "Hello everyone, my name is Mimi. Today I will talk about what people and animals can and can't do.\nThe boy can draw, but he can't cook.\nThe girl can read, but she can't fly.\nThe monkey can climb, but it can't swim.\nThe giraffe can walk, but it can't jump.\nThe seal can swim, but it can't run.\nThe parrot can talk, but it can't write.\nThe lion can jump, but it can't sing.\nThe snake can climb, but it can't walk.\nThe duck can swim, but it can't dance.\nI can sing, but I can't fly.\nI can write, but I can't cook.\nThank you for listening!"
+   "presentation": "Hello everyone, my name is Mimi. Today I will talk about what people and animals can and can't do.\nThe boy can draw, but he can't cook.\nThe girl can read, but she can't fly.\nThe monkey can climb, but it can't swim.\nThe giraffe can walk, but it can't jump.\nThe seal can swim, but it can't run.\nThe parrot can talk, but it can't write.\nThe lion can jump, but it can't sing.\nThe snake can climb, but it can't walk.\nThe duck can swim, but it can't dance.\nI can sing, but I can't fly.\nI can write, but I can't cook.\nThank you for listening!",
+   "roleplay": "BEN: Hi Mimi.\nMIMI: Hi Ben.\nBEN: Can the monkey fly?\nMIMI: No, it can't. The monkey can't fly.\nBEN: Can the duck swim?\nMIMI: Yes, it can. The duck can swim.\nBEN: Can you cook?\nMIMI: No, I can't. I can't cook.\nBEN: Can you dance?\nMIMI: Yes, I can. I can dance.\nBEN: Thank you.\nMIMI: You're welcome."
   },
   {
    "topic": "THE BEACH",
@@ -422,6 +432,14 @@
    "to": 12,
    "vocabulary": "DAY 10-11\nbear\nelephant\nsnake\nbird\nrabbit\nschool holiday\nbored\ndifferent\nstart work\ncarry\nwatch\nfinish\nquickly\nclean",
    "grammar": "1. Past simple(+)\n2. Past simple (-)",
+   "presentation": ""
+  },
+  {
+   "topic": "10 GRAMMAR FORMULAS",
+   "from": 16,
+   "to": 25,
+   "vocabulary": "",
+   "grammar": "1. S + V + O\n2. Have / has / had\n3. To be (am/is/are – was/were)\n4. In / on / at + time\n5. Nouns / noun phrases\n6. Bare verb (V0)\n7. Comparisons\n8. And / but / or\n9. V-ing\n10. Relative words (who / which / where)\nReview: 10 formulas",
    "presentation": ""
   }
  ],
