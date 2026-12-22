@@ -149,7 +149,7 @@ def build():
             '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
-            '<script src="../giaovien/cls.js?v=2"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
+            '<script src="../giaovien/cls.js?v=4"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
             'var o=0;try{o=sessionStorage.getItem("pk-office")}catch(e){}var a=document.getElementById("acc");if(o){a.textContent="Office";a.href="../office/"}})()</script>')
     open(os.path.join(out, 'index.html'), 'w').write(page('Teaching Map', body))
     print('ok', len(LEVELS), 'levels')
