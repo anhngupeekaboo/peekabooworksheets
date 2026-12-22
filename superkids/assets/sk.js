@@ -44,6 +44,9 @@
   let score = 0, total = 0;
   const setStars = () => { stars.textContent = total ? '⭐'.repeat(Math.min(score, 10)) : ''; };
 
+  /* nhật kí từng câu cho ảnh kết quả (assign.js): {img, text, ok} */
+  const LOG = window.SKLOG = [];
+  const log = (img, text, ok) => LOG.push({ img: img ? I(img) : '', text: text || '', ok: !!ok });
   async function good() { score++; setStars(); await say('f-good'); }
   async function bad() { await say('f-try'); }
 
@@ -209,7 +212,7 @@
         if (!pick || d.classList.contains('ok')) return;
         if (pick.p.k === p.k) {
           pick.d.classList.remove('sel'); pick.d.classList.add('ok'); d.classList.add('ok'); draw(pick.d, d);
-          if (!tries[p.k]) score++; setStars(); done++; doneAll++; setProg(doneAll, total); pick = null;
+          if (!tries[p.k]) score++; log(p.img || pick.p.img, p.text || pick.p.text || p.rtext, !tries[p.k]); setStars(); done++; doneAll++; setProg(doneAll, total); pick = null;
           if (p.raudio) await say(p.raudio);
           if (done === P.length) { await say('f-good'); await wait(300); next(); } else say('f-yes');
         } else { tries[pick.p.k] = 1; d.classList.add('bad'); setTimeout(() => d.classList.remove('bad'), 450); bad(); }
@@ -236,7 +239,7 @@
         t.addEventListener('click', async () => {
           if (locked) return;
           if (k === q.answer) {
-            locked = true; t.classList.add('ok'); if (first) score++; setStars();
+            locked = true; t.classList.add('ok'); if (first) score++; log(o.img || q.img, q.text || o.text || (/^w-/.test(q.audio || '') ? q.audio.slice(2).replace(/-/g, ' ') : ''), first); setStars();
             if (q.after) await say(q.after); await say('f-good'); i++; i < Q.length ? show() : finish();
           } else { first = false; t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 450); bad(); }
         });
@@ -257,7 +260,7 @@
         el('div', { class: 'nav' }, qb, q.text ? el('span', { style: 'font-size:clamp(22px,3.6vw,32px);color:var(--navy)' }, q.text) : null));
       const ans = async v => {
         if (locked) return;
-        if (v === q.yes) { locked = true; if (first) score++; setStars(); await say(v ? 'f-yes' : 'f-no'); if (q.after) await say(q.after); await say('f-good'); i++; i < Q.length ? show() : finish(); }
+        if (v === q.yes) { locked = true; if (first) score++; log(q.img, q.text, first); setStars(); await say(v ? 'f-yes' : 'f-no'); if (q.after) await say(q.after); await say('f-good'); i++; i < Q.length ? show() : finish(); }
         else { first = false; bad(); }
       };
       put(el('div', { class: 'yn' }, el('button', { class: 'y', 'aria-label': 'Yes', on: { click: () => ans(true) } }, '✔'), el('button', { class: 'n', 'aria-label': 'No', on: { click: () => ans(false) } }, '✘')));
@@ -307,7 +310,7 @@
           if (o.ch === W[pos]) {
             b.classList.add('used'); const s = slots.children[pos]; s.classList.add('f'); pos++;
             say('l-' + o.ch.toLowerCase());
-            if (pos === W.length) { if (first) score++; setStars(); await wait(700); await say(q.spell, sb); await say('f-good'); i++; i < Q.length ? show() : finish(); }
+            if (pos === W.length) { if (first) score++; log(q.img, W, first); setStars(); await wait(700); await say(q.spell, sb); await say('f-good'); i++; i < Q.length ? show() : finish(); }
           } else { first = false; b.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], 300); say('l-' + o.ch.toLowerCase()); }
         });
         lets.append(b);
@@ -327,7 +330,7 @@
       t.addEventListener('click', async () => {
         if (c.k === pos) {
           t.classList.add('done'); const s = row.children[pos]; s.innerHTML = ''; s.append(el('img', { src: I(c.img), alt: '' })); s.classList.add('ok');
-          if (first) score++; first = true; setStars(); pos++; setProg(pos, total); await say(c.audio);
+          log(c.img, c.word || '', first); if (first) score++; first = true; setStars(); pos++; setProg(pos, total); await say(c.audio);
           if (pos === total) finish();
         } else { first = false; t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 450); bad(); }
       });
@@ -385,8 +388,8 @@
               heard = true; const alts = [...e.results[0]].map(x => x.transcript);
               if (rec && rec.state === 'recording') rec.stop();
               tries[i]++;
-              if (heardOK(target, alts)) { got[i] = true; fb.textContent = '✔ Well done!'; score = got.filter(Boolean).length; setStars(); await say('f-good'); }
-              else if (tries[i] >= 3) { fb.textContent = '👍 Cố gắng lắm! Mình qua câu tiếp nhé.'; await say('f-try'); }
+              if (heardOK(target, alts)) { got[i] = true; log(l.img, target, true); fb.textContent = '✔ Well done!'; score = got.filter(Boolean).length; setStars(); await say('f-good'); }
+              else if (tries[i] >= 3) { log(l.img, target, false); fb.textContent = '👍 Cố gắng lắm! Mình qua câu tiếp nhé.'; await say('f-try'); }
               else { fb.textContent = `✘ Máy nghe là "${alts[0]}". Con nghe lại rồi nói lần nữa nhé (${tries[i]}/3)`; await say('f-try'); }
             };
             r.onend = () => { if (!heard) fb.textContent = 'Máy chưa nghe rõ, con bấm 🎤 nói lại to hơn nhé.'; if (rec && rec.state === 'recording') rec.stop(); };
