@@ -183,6 +183,33 @@ def ww_spec(pid, outdir, level):
         import random
         random.Random(seed).shuffle(qs)
         return 'mcq', qs, len(qs)
+    if 'items' in c and tpl == 38:   # Anagram: xáo chữ cái, học sinh gõ lại từ đúng (có giọng đọc)
+        import random
+        qs = []
+        for k, it in enumerate(c['items']):
+            w = clean(it['text'])
+            if not w: continue
+            ls = list(w.replace(' ', '')); r = random.Random(seed + k)
+            for _ in range(8):
+                r.shuffle(ls)
+                if ''.join(ls) != w.replace(' ', ''): break
+            q = {'t': '<b class="anag">' + ' '.join(x.upper() for x in ls) + '</b>'}
+            img = save_img(it.get('image'), outdir)
+            if img: q['img'] = img
+            au = tts(w, outdir, level)
+            if au: q['aud'] = au
+            qs.append({'q': q, 'a': [w]})
+        return 'type', qs, len(qs)
+    if 'items' in c:   # danh sách từ (thẻ ngẫu nhiên / vòng quay) → thẻ từ có giọng đọc
+        cards = []
+        for it in c['items']:
+            a = node(it, outdir, level)
+            if not a['t'] and not a.get('img'): continue
+            if a['t']:
+                au = tts(a['t'], outdir, level)
+                if au: a['aud'] = au
+            cards.append({'a': a, 'b': {'t': a['t']}})
+        return 'flash', cards, len(cards)
     raise ValueError(f'unknown template {tpl} {pid}')
 
 # ---------------------------------------------------------------- Liveworksheets -> sheet spec
