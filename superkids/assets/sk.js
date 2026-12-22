@@ -448,7 +448,7 @@
           c.querySelector('.mk').textContent = right[i] ? '✔' : '✘';
           const h = c.querySelector('.hint'); if (h) h.remove();
           [...c.querySelector('.op').children].forEach((b, j) => { b.classList.remove('sel'); if (j === q.answer) b.classList.add('ok'); else if (j === pick[i]) b.classList.add('no'); });
-          c.append(el('div', { class: 'exp' }, '📖 Đáp án: ', el('b', {}, q.options[q.answer].text), '. ' + (q.explain || '')));
+          c.append(el('div', { class: 'exp' }, '📖 Đáp án: ', el('b', {}, q.options[q.answer].text), (/[.!?]$/.test(q.options[q.answer].text) ? ' ' : '. ') + (q.explain || '')));
         });
         th.style.display = '';
         bar.innerHTML = '';
