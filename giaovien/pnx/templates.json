@@ -258,5 +258,303 @@
    "grammar": "There is/There are",
    "presentation": "I go to the beach.\nThere are crabs on the beach.\nI can find the crabs.\nThere are shells on the beach.\nI can collect the shells.\nThere is a boat on the sea.\nI can sail the boat.\nThere is an ice cream on the beach.\nI can eat the ice cream.\nThere is a ball on the beach.\nI can play with the ball.\nThere is a hat on the beach.\nI can put on my hat.\nThere is a bucket and a spade on the beach.\nI can make a sandcastle."
   }
+ ],
+ "MOVERS A": [
+  {
+   "topic": "COUNTRIES AND NATIONALITIES",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\nbag\ncamera\nchair\ndad\nphoto\ntable\ntwins\nChinese\nMexican\nRussian\nSpanish\nTurkish\nAmerican\nArgentina",
+   "grammar": "1. Determiners",
+   "presentation": ""
+  },
+  {
+   "topic": "FAMILIES",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\nbrother\nchild\nchildren\ndad\ndaughter\nfather\nmother\nmum\nparents\nsister\nsons\nwife\nbored\nclever",
+   "grammar": "1. Be - questions and short answers",
+   "presentation": ""
+  },
+  {
+   "topic": "ROOMS",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\nbath\nbedroom\ndining room\ndoor\nkitchen\nliving room\nbookcase\nclock\nposter\nlight brown\nlots of\nband\nsister\nbookshelf",
+   "grammar": "1. There is/there are,in/on\n2. have got",
+   "presentation": ""
+  },
+  {
+   "topic": "THINGS IN MY SCHOOL BAG",
+   "from": 10,
+   "to": 12,
+   "vocabulary": "DAY 10-11\nbanana\nchocolate\nfootball\nkeys\nscarf\nwallet\nwater bottle\nclean\ndark\ndirty\nschool bag\nschool books\npencil case\nmobile phone",
+   "grammar": "1. Have got(-)\n2. Have got(?)",
+   "presentation": ""
+  },
+  {
+   "topic": "ACTIVITIES AND SKILLS",
+   "from": 16,
+   "to": 18,
+   "vocabulary": "DAY 16-17\ncook\nremember\nsail\nspeak\nswim\nhair\nhead\nleg\nmouth\nRubberboy\nfamous\nput\nonly\nlaptop",
+   "grammar": "1. Can/can't\n2. Prepositions: in, on, behind,under",
+   "presentation": ""
+  },
+  {
+   "topic": "FOOD AND DRINKS",
+   "from": 19,
+   "to": 21,
+   "vocabulary": "DAY 19-20\nbutter\ncakes\ncheese\nchicken\nchips\ndrinks\njuice\nmilk\npotatoes\nsoup\nvegetables\no'clock\nfifty\nIt's two fifty",
+   "grammar": "1. Countable and uncountable nouns\n2. Prepositions: on,at,from,until",
+   "presentation": ""
+  },
+  {
+   "topic": "DAILY ACTIVITIES",
+   "from": 22,
+   "to": 24,
+   "vocabulary": "DAY 22-23\ncatch the bus to school\nget dressed\nget up\ngo to bed\nhave a shower\nhave breakfast\nhave dinner\nhave lunch\nwash your face\nstudy\nrainforest\nforest\nlook for\nnight animal",
+   "grammar": "1. Present simple(+)\n2. Present simple(-)",
+   "presentation": ""
+  },
+  {
+   "topic": "SCHOOL SUBJECTS",
+   "from": 25,
+   "to": 27,
+   "vocabulary": "DAY 25-26\nhistory\nmusic\ncatch\ncome\nmeet\nsee\nschool\nstart\nmorning\ncomputer screen\nhear\nproject\nholiday\ncamp",
+   "grammar": "1. Present simple(?)\n2. Wh_question",
+   "presentation": ""
+  }
+ ],
+ "MOVERS B": [
+  {
+   "topic": "SPORTS AND ACTIVITIES",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\nbaseball\nbasketball\ndancing\nfootball\nbread\nchocolate\ngood for\noranges\nvegetables\nwalking to school\ndoctor\nsport\nactivity\nhealthy",
+   "grammar": "1. Like (+)(-)\n2. Pronouns",
+   "presentation": ""
+  },
+  {
+   "topic": "AFTER SCHOOL ACTIVITIES",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\nathletics\ncoding\ncookery\ndrama\nhorse riding\nItalian\nclean the bath\ncook dinner\ndo the washing-up\nfeed the cat\nwalk the dog\nstudy\nhungry\nwait",
+   "grammar": "1. Present continuous(+)(-)\n2. Present continuous(?)",
+   "presentation": ""
+  },
+  {
+   "topic": "ENTERTAINMENT",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\nmovies\nsong\nlaptop\nsmart speaker\ntablet\nput on\nlife\nhelp with homework\nproject\ndifferent website\nfind information\nplay games\nsend texts\nlisten to music",
+   "grammar": "1. Adverbs of frequency: always,often,somtimes,never\n2. How much...?/How many...?",
+   "presentation": ""
+  },
+  {
+   "topic": "JOBS",
+   "from": 10,
+   "to": 12,
+   "vocabulary": "DAY 10-11\ndoctor\nfirefighter\nnurse\nwaitress\nfork\nglass\npepper\nsalt\nspoon\ncafé\nsoup\ntomato soup\ncheese sandwich\nchocolate",
+   "grammar": "1. Present simple and present continuous\n2. Can: request and permission",
+   "presentation": ""
+  },
+  {
+   "topic": "PLACES IN A TOWN",
+   "from": 16,
+   "to": 18,
+   "vocabulary": "DAY 16-17\nhospital\nmuseum\nstation\nuniversity\nbeautiful\nexpensive\ninteresting\nlittle\nsafe\nplace\nswimming pool\nclean\nfriend\nsafari park",
+   "grammar": "1. Is there a...?/ Are there any.....?\n2. Prepositions: inside,outside,above,below,near",
+   "presentation": ""
+  },
+  {
+   "topic": "TRANSPORT",
+   "from": 19,
+   "to": 21,
+   "vocabulary": "DAY 19-20\ncar\nplane\ntaxi\ntrain\ntram\nUnderground\ncontactless card\nriver boat\nline\nstation\npay for\nnever\neverywhere\ngreat",
+   "grammar": "1. Because, and , but, or\n2. Let's...,Shall we.....?",
+   "presentation": ""
+  },
+  {
+   "topic": "CLOTHES",
+   "from": 22,
+   "to": 24,
+   "vocabulary": "DAY 22-23\ndigital watch\njacket\nshirt\nbeautiful eyes\ndark hair\nfat\nold\nslim\nyoung\nfamily\ncostume\nsure\nblue skirt\nred dress",
+   "grammar": "1. Plurals:spelling\n2. Describing people",
+   "presentation": ""
+  },
+  {
+   "topic": "SHOPPING",
+   "from": 25,
+   "to": 27,
+   "vocabulary": "DAY 25-26\nbirthday card\ndiary\nperfume\nplant\nscissors\nsweets\ncent\neuro\nprice\ncredit card\nmedium\nhat\nexpensive\nperfect",
+   "grammar": "1. Need,want\n2. Too",
+   "presentation": ""
+  }
+ ],
+ "MOVERS C": [
+  {
+   "topic": "THE NATURAL WORLD",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\nbeach\ncountryside\nforest\ngarden\nriver\ntree\nEden Project\nfamily day out\nrainforest\nwebsite\nprice\ndifferent things\nactivity\nsafari park",
+   "grammar": "1. Comparatives: short adjectives\n2. Comparatives: long adjectives",
+   "presentation": ""
+  },
+  {
+   "topic": "WEATHER",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\ncold\nsummer\nsun\nwind\nwinter\nleave\nstay\ntent\nfavourite adjective/noun\nmessage\nholiday\nhorse\nnice\nread",
+   "grammar": "1. It\n2. Prepositions: with,for,until",
+   "presentation": ""
+  },
+  {
+   "topic": "ADJECTIVES(1)",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\ndifficult\nfun\nnew\nstrong\ntravel around the world\nband\ntour\nfavourite thing\nmusic\nlearn new things\ncome true\npack up\ndrive\nget ready",
+   "grammar": "1. Past simple:be\n2. Wh_question in the present and past",
+   "presentation": ""
+  },
+  {
+   "topic": "WILD ANIMALS",
+   "from": 10,
+   "to": 12,
+   "vocabulary": "DAY 10-11\nbear\nelephant\nsnake\nbird\nrabbit\nschool holiday\nbored\ndifferent\nstart work\ncarry\nwatch\nfinish\nquickly\nclean",
+   "grammar": "1. Past simple(+)\n2. Past simple (-)",
+   "presentation": ""
+  }
+ ],
+ "FLYERS A": [
+  {
+   "topic": "SPORTS",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\ndo athletics\ndo gymnastics\ngo cycling\ngo sailing\ngo skating\ngo snowboarding\ngo surfing\nplay badminton\nplay baseball\nplay hockey\nplay rugby\nplay table tennis\nplay volleyball\nball",
+   "grammar": "1. Adverbs of frequency",
+   "presentation": ""
+  },
+  {
+   "topic": "DAILY ROUTINES",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\nbrush your hair\ncheck your messages\nget dressed\nhave breakfast\nleave the house\nprepare your school bag\nput on your shoes\ntidy your room\nbread\ncabbage\ncereal\nfish\nfruit\nhoney",
+   "grammar": "1. Present continuous and present simple",
+   "presentation": ""
+  },
+  {
+   "topic": "MUSIC",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\ndrums\nhip-hop\nkeyboard\nopera\npiano\npop\nrock\nsaxophone\nsoul\ngo on tour\nmake a music video\nrecord an album\nteach music\nsongwriter",
+   "grammar": "1. Like, Don't like, Hate,Love+  V_ing",
+   "presentation": ""
+  },
+  {
+   "topic": "ADJECTIVES",
+   "from": 10,
+   "to": 12,
+   "vocabulary": "DAY 10-11\nawesome\nfine\ngreat\nperfect\ninterested\nactivity day\nindoor skydiving\nwind tunnel\nliving experience\nAston Martin\ndriver\nhelicopter\ntalk\nhistory",
+   "grammar": "1. Past simple of be",
+   "presentation": ""
+  },
+  {
+   "topic": "HISTORICAL EVENTS",
+   "from": 16,
+   "to": 18,
+   "vocabulary": "DAY 16-17\nclimb\ndie\nopen\nplay\ntravel\ncastle\nstairs\nstatue\nThe Great Fire of London\nmidnight\nbread shop\nchange everything\nfire\nburn down",
+   "grammar": "1. Dates with in and on",
+   "presentation": ""
+  },
+  {
+   "topic": "JOBS",
+   "from": 19,
+   "to": 21,
+   "vocabulary": "DAY 19-20\nartist\ncook\ndentist\nfarmer\nmanager\nmodel\nnurse\npolice officer\nboss\ncustomer\noffice\ntravel around\nstate\nearn money",
+   "grammar": "1. Past simple: Negative and Questions",
+   "presentation": ""
+  },
+  {
+   "topic": "HOLIDAYS",
+   "from": 22,
+   "to": 24,
+   "vocabulary": "DAY 22-23\nride a bike\ntake photos\ncoach\nferry\nflight\nstation\nticket\ntour guide\ntourist\ncafé — quán cà phê\nTV company — công ty truyền hình\nclean — lau dọn, làm sạch\nwash the floor — lau/rửa sàn nhà\nfriendly — thân thiện",
+   "grammar": "1. Past simple: Irregular verbs",
+   "presentation": ""
+  },
+  {
+   "topic": "BEDROOM FURNITURE",
+   "from": 25,
+   "to": 27,
+   "vocabulary": "DAY 25-26\narmchair\nblanket\nbookshelf\nchest of drawers\ncupboard\ncurtains\nmirror\ndraw pictures\npaint pictures\nplay the drums\nplay music\nread magazines\nwrite a diary\nwrite music",
+   "grammar": "1. Someone,anyone,etc...",
+   "presentation": ""
+  }
+ ],
+ "FLYERS B": [
+  {
+   "topic": "CLOTHES",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\nscarf\nsuit\nswimming costume\ntrainers\nleather\nplastic\nclothes\nrecycle\nnoisy\noutside\nhandbags\ndesigner\namazing\nprize\nDAY 3\nphotographer\nyounger\nboat club\nkeep\nfishing\ncaught\nplanets\nastronaut\nscience\nfavourite\nholiday\nhills\nkite\nsunny",
+   "grammar": "1. Pronouns and determiners",
+   "presentation": ""
+  },
+  {
+   "topic": "BUYING AND SELLING",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\ncash\npurse\nreceipt\nwallet\nbusiness\ntired\nsell\nhot chocolate\nlemonade\nrecipe\nperfect\nnatural\ncustomer\nholiday\nDAY 6\ngrandparents\nuncle\ncousin\nnephew\nhusband\nparents\nhobby\nfavorite\nexpress\nimpressive\nsound\nimprove\nskill\nawesome",
+   "grammar": "1. Some, any, a lot of, a few, a bit of",
+   "presentation": ""
+  },
+  {
+   "topic": "FOOD",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\nchili\ncream\nfresh vegetables\nmineral water\nnoodles\npancakes\nsalad\nseafood\nsoft drinks\npopular\ndifferent kinds of\nchilli\nserved with\nbetter than\nDAY 9\ntake off\ntowards\nisland\naircraft\nsky\nshape\nstrange\nsilence\ntrace\nreport\nphotographer\nphoto / photograph\nobject\nscientist",
+   "grammar": "1. as...as",
+   "presentation": ""
+  },
+  {
+   "topic": "TECHNOLOGY",
+   "from": 10,
+   "to": 15,
+   "vocabulary": "DAY 10-11\ne-reader\nlaptop\nprinter\nscreen\nspeaker\ntablet\nchat (to) friends\ndownload videos\ngo online\nsave\nscientist\nteach\ndifficult\nhuman\nDAY 12\nhunter\nnet\nrope\nfree\nkind\nzoo\nput up a tent\ncampfire\ntell a story\nairport\nflight\nticket\ncoach\ncloudy\nDAY 15\nbeach\nmountain\ncastle\nmessage\nholiday\nsea\nnews\naccident\nflag\nfinish line\nchair\nwinner\nstripe\nshorts",
+   "grammar": "1. Superlative adjectives",
+   "presentation": ""
+  },
+  {
+   "topic": "ILLNESS",
+   "from": 16,
+   "to": 18,
+   "vocabulary": "DAY 16-17\ncold\nhurt\nhurts\na pain\nsick\na temperature\ntoothache\ndo a race\ndo some exercise\ndo some exercises in a gym\neat well\nenter a race\nfeel healthy\nget fit\nDAY 18\nswimming pool\ngo out\nbridge\nstation\nswimming things\nstriped\nsweater\ngrandfather\nhobby\nmake a lot of noise\nnaughty\nblonde hair\ncatch butterflies\nwings",
+   "grammar": "1. Should / shouldn't",
+   "presentation": ""
+  },
+  {
+   "topic": "JOBS",
+   "from": 19,
+   "to": 21,
+   "vocabulary": "DAY 19-20\nbank\nbus station\nhospital\nmuseum\npetrol station\nshop\nsports centre\nsupermarket\ntheatre\nguidebook\npostcard\nbeautiful\ncastle\nbusy\nDAY 21\nculture\ncountry\narticle\nnewspaper\nproject\nrestaurant\nstrawberry\ncustomer\ningredient\nbake\ncake\negg\nflour (unc. n.)\nrecipe",
+   "grammar": "1. Past simple: Negative and Questions",
+   "presentation": ""
+  },
+  {
+   "topic": "GEOGRAPHICAL FEATURES",
+   "from": 22,
+   "to": 24,
+   "vocabulary": "DAY 22-23\nfield\nhigh\nlake\nriver\nsnow\nwater\nrainy\nsnowy\nsunny\nScottish\nhide\nclouds\nstory\ngiant\nDAY 24\nhealthiest\nreport\ncountry\ninclude\nhealth problem\nlive\nreason\ndiet\nvegetable\nred meat\nexercise\nexpensive\nsailing\nfishing",
+   "grammar": "1. Past continuous",
+   "presentation": ""
+  },
+  {
+   "topic": "ANIMALS",
+   "from": 25,
+   "to": 30,
+   "vocabulary": "DAY 25-26\nbear\nchicken\nlion\nmonkey\nmouse\nrabbit\nget off\nlook after\nturn on\ndifferent ways\ndaily life\nsave\nmountains\nguide horse\nDAY 27\nseason\nhumid\nheavy rain\nfall\nclear\nmild\ncolorful\ntravel\nbuilding\ndelicious\npizza\nvegetable\nyucky\njuice\nDAY 30\ngenerous\nstable\nfeed\nslimy\ncalf\nhomework\nfirefighter\nfire station\nfire engine\nhelmet\ntruck\ncorner\nnotice\nabove",
+   "grammar": "1. Past simple and past continuous",
+   "presentation": ""
+  }
  ]
 }
