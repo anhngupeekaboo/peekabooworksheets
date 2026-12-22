@@ -71,6 +71,9 @@
     '.pka-snapcard img{height:46px}.pka-snapcard>div{flex:1;min-width:200px}.pka-snapcard .pka-tags{flex-basis:100%;margin:0}' +
     'html.pka-snap .cel,html.pka-snap .pka-bg,html.pka-snap .pka-toast,html.pka-snap .pka-tbar,html.pka-snap .pka-gv{display:none!important}' +
     'html.pka-snap *{animation:none!important}' +
+    '.pka-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}' +
+    '.pka-nm{border:2px solid #cfe9e0;background:#f4fffb;border-radius:14px;padding:10px 8px;cursor:pointer;font:inherit;text-align:center;color:#0f6e59}' +
+    '.pka-nm:hover{border-color:#ff9bb8;background:#fff}.pka-nm b{display:block;font-size:18px}.pka-nm small{color:#6b6784}' +
     '@media print{.pka-fab,.pka-bar,.pka-bg,.pka-gv,.pka-tbar{display:none!important}}';
   function addCss() { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
@@ -165,7 +168,7 @@
   }
   function hashtags() {
     if (!A || !student || !student.name || !student.nick) return '';
-    var w = tagWord(student.name).split(' '), given = w.length > 1 ? w.slice(1).join('') : w[0];
+    var w = tagWord(student.given || student.name).split(' '), r = student.given ? w : (w.length > 1 ? w.slice(1) : w), given = r.slice(-2).join('');
     var cls = tagWord(A.c).replace(/ /g, '_');
     return ['#NAME_' + given + '_' + tagWord(student.nick).replace(/ /g, ''), cls ? '#Class_' + cls : '', dayTag(),
       '#PEEKABOOENGLISHCENTER', '#TrungtamngoainguTraGiang', '#Childrenenglishclub_BinhDuong'].filter(Boolean).join('\n');
@@ -266,7 +269,30 @@
     toastT = setTimeout(function () { toastEl.style.opacity = '0'; }, 3500);
   }
 
+  /* Danh sách lớp (DS HS, lớp đang học): con bấm tên của mình 1 lần là xong; không thấy tên thì nhập tay */
+  var rosterP = null;
+  function roster() {
+    if (!A || !A.c) return Promise.resolve([]);
+    return rosterP || (rosterP = fetch(A.u + '?roster=' + encodeURIComponent(A.c)).then(function (r) { return r.json(); })
+      .then(function (j) { return j && j.students || []; }).catch(function () { rosterP = null; return []; }));
+  }
   function askName(after) {
+    roster().then(function (list) {
+      if (!list.length) return askNameManual(after);
+      var m = modal('<h3>👋 Peekaboo xin chào!</h3><p>Lớp <b>' + esc(A.c) + '</b>' + (A.t ? ' · ' + esc(A.t) : '') + '<br>Con bấm vào tên của mình nhé:</p><div class="pka-names"></div>' +
+        '<div class="pka-row"><button type="button" class="pka-b g pka-man">Không thấy tên con? Nhập tên</button></div>');
+      m.bg.dataset.lock = '1';
+      var box = m.q('.pka-names');
+      list.forEach(function (x) {
+        var b = el('button', { type: 'button', class: 'pka-nm' });
+        b.innerHTML = '<b></b><small></small>'; b.querySelector('b').textContent = x.k || x.n; b.querySelector('small').textContent = x.k ? x.n : '';
+        b.onclick = function () { student = { name: x.n, nick: x.k || x.n, given: x.n, picked: 1 }; put(LS, 'pka-student', student); m.close(); after && after(); };
+        box.appendChild(b);
+      });
+      m.q('.pka-man').onclick = function () { m.close(); askNameManual(after); };
+    });
+  }
+  function askNameManual(after) {
     var m = modal('<h3>👋 Peekaboo xin chào!</h3><p>Peekaboo đã giao bài' + (A.t ? ' <b>' + esc(A.t) + '</b>' : '') + '. Con nhập tên để cô biết Boo nào đang chăm chỉ luyện tập nhé!</p>' +
       '<label for="pka-n">Họ và tên (Tiếng Việt)</label><input id="pka-n" autocomplete="name" placeholder="VD: Nguyễn Minh An">' +
       '<label for="pka-k">Nickname (tên tiếng Anh)</label><input id="pka-k" placeholder="VD: Bin">' +

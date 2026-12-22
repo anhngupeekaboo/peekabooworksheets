@@ -34,6 +34,32 @@ var FIRST_ROW = 4;
 var SUM_COL = HEAD.length + 2; // weekly per-student table starts two columns after the data
 
 /* Danh sách giáo viên + lớp cho khung "Giao bài" (đọc tab tháng hiện tại của file LỊCH DẠY 2026). */
+/* Danh sách học sinh: file quản lý, tab "DS HS". Chỉ đọc 3 cột: C tên "HỌ TÊN (Nickname)", H lớp "2025_MOVERS-30-Ms Trang-A36", P tình trạng lớp (NOT = đang học).
+   Trang học sinh chỉ nhận tên (bỏ họ) + nickname; họ tên đầy đủ chỉ ghi vào Sheet kết quả. Không đọc SĐT, địa chỉ, học phí. */
+var DSHS_ID = '1P6ywXYVD3VISztlgd7qPrBwmLABtpDVpmh0ieFW50zk';
+function titleVi_(t) { return String(t).toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+function givenOf_(full) { var w = String(full).trim().split(/\s+/), r = w.length > 1 ? w.slice(1) : w; return titleVi_(r.slice(-2).join(' ')); }
+function dsKey_(cls) {
+  var m = String(cls).match(/^\s*\d{4}_(.+?)-\d+-.*-([A-Z]\d+)\s*$/i);
+  return fbKey_(m ? m[1] + ' ' + m[2] : cls);
+}
+function roster_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('roster');
+  if (hit) return JSON.parse(hit);
+  var sh = SpreadsheetApp.openById(DSHS_ID).getSheetByName('DS HS'), n = sh.getLastRow() - 1, map = {};
+  if (n > 0) {
+    var names = sh.getRange(2, 3, n, 1).getDisplayValues(), cls = sh.getRange(2, 8, n, 1).getDisplayValues(), st = sh.getRange(2, 16, n, 1).getDisplayValues();
+    for (var i = 0; i < n; i++) {
+      if (String(st[i][0]).trim().toUpperCase() !== 'NOT' || !names[i][0] || !cls[i][0]) continue;
+      var m = String(names[i][0]).match(/^(.*?)\s*\(([^)]*)\)\s*$/), full = titleVi_((m ? m[1] : names[i][0]).trim()), nick = m ? m[2].trim() : '';
+      var k = dsKey_(cls[i][0]); (map[k] = map[k] || []).push([full, givenOf_(full), nick]);
+    }
+  }
+  try { cache.put('roster', JSON.stringify(map), 600); } catch (e) {}
+  return map;
+}
+function rosterOf_(cls) { var r = roster_(), k = fbKey_(cls); return r[k] || r[k.replace(/^GRF/, '')] || r['GRF' + k] || []; }
+
 var SCHED_ID = '1AyWpcYKxkWo9dnqEHAqVMhN5cRRsY37YyO1zhxWyESA';
 var TEACHERS = [['Ms. Trang', /TRANG/], ['Ms. Phương Anh', /P\.\s*ANH|PHƯƠNG ANH/], ['Ms. Trâm', /TRÂM/], ['Ms. Lan', /\bLAN\b/],
   ['Ms. Nguyệt', /NGUYỆT/], ['Ms. Phương', /LÊ PHƯƠNG|\bPHƯƠNG\b(?!\s*ANH)/], ['Ms. Giang', /GIANG/]];
@@ -140,6 +166,12 @@ function login_(d) {
 }
 
 function doGet(e) {
+  if (e && e.parameter && e.parameter.roster) {
+    var list = [];
+    try { list = rosterOf_(e.parameter.roster).map(function (x) { return { n: x[1], k: x[2] }; }); } catch (err) {}
+    list.sort(function (a, b) { return (a.k || a.n).localeCompare(b.k || b.n); });
+    return json_({ ok: true, students: list });
+  }
   if (e && e.parameter && e.parameter.list) {
     var cache = CacheService.getScriptCache(), hit = cache.get('classes');
     var out = hit || JSON.stringify(classList_());
@@ -158,6 +190,8 @@ function doPost(e) {
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
   if (d.type === 'pnx_save') return json_(pnxSave_(d));
   var name = clean_(d.name, 60), nick = clean_(d.nick, 30);
+  /* học sinh chọn tên từ danh sách lớp: đổi sang họ tên đầy đủ trong DS HS */
+  try { rosterOf_(d.cls || '').some(function (x) { if (x[1] === name && x[2] === nick) { name = clean_(x[0], 60); return true; } }); } catch (err) {}
   if (!name) return json_({ ok: false, error: 'missing name' });
   var lock = LockService.getScriptLock();
   lock.waitLock(25000);
