@@ -34,7 +34,7 @@ EX.renderPart=async(V,part,mount,mode)=>{
    const qs=(part.items||[]).filter(q=>!q.example);
    const boxes=[...card.querySelectorAll('.apanel > .qa:not(.ex0)')];
    qs.forEach((q,i)=>{const t=T[q.no];const fb=boxes[i]&&boxes[i].querySelector('.fb');if(!t||!fb)return;
-    fb.append(h('div',{class:'pfb'},segBtn(au,t[0],t[1],'▶ Nghe lại đoạn có đáp án')))})}
+    fb.append(h('div',{class:'pfb'},segBtn(au,t[0],t[1],'▶ Listen again')))})}
  }catch(e){console.error('pet',part.ui,e)}
  return r};
 })();
