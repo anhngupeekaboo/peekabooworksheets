@@ -5,7 +5,7 @@ import html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E_ = html.escape
 # link sheet lesson plan không để ở đây (repo công khai): giáo viên mở từ cổng, lấy từ file bảo mật
-LEVELS = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a',
+LEVELS = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b',
           'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c',
           'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b']
 # nhóm cấp: tên, tiền tố slug (màu nền theo id trong theme/cam.css)
@@ -32,6 +32,10 @@ def page(title, body, css=''):
             f'<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
             f'<nav aria-label="Main menu">{nav}</nav></div></header>{body}{FOOT}'
             f'<script src="../assign/assign.js" defer></script></body></html>')
+
+
+def ex_of(slug):
+    return '../superkids/' if slug == 'superkids-b' else f'../kids/{slug}/'
 
 
 def name_of(book):
@@ -123,10 +127,11 @@ def build():
         days = spec['days']
         rng_all = f"Day {days[0]['day'].split('-')[0]} – {days[-1]['day'].split('-')[-1]}"
         for k, d in enumerate(days):
-            hub = open(os.path.join(ROOT, 'kids', slug, 'day' + d['day'], 'index.html')).read()
+            rel = d.get('path') or f"kids/{slug}/day{d['day']}/"  # SuperKids B: bài nằm ở superkids/<chủ đề>/day…/
+            hub = open(os.path.join(ROOT, rel, 'index.html')).read()
             m = re.search(r'<p class="lead">(.*?)</p>', hub); words = html.unescape(m.group(1)) if m else ''
             names = [(f'Exercise {a}', b) for a, b in re.findall(r'<b>(?:Bài|Exercise <em>)(\d+)(?:</em>)?</b><span>([^<]*)</span>', hub)]
-            daylist.setdefault(slug, []).append({'d': d['day'], 't': html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>', hub, re.S).group(1)), 'ex': [f'{html.unescape(a)} – {html.unescape(b)}' for a, b in names]})
+            daylist.setdefault(slug, []).append({**({'p': rel} if d.get('path') else {}), 'd': d['day'], 't': html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>', hub, re.S).group(1)), 'ex': [f'{html.unescape(a)} – {html.unescape(b)}' for a, b in names]})
             u = unit_of(d); uname = spec['units'][str(d['unit'])][0]
             if uname != last:
                 same = [x for x in days if spec['units'][str(x['unit'])][0] == uname]
@@ -138,17 +143,18 @@ def build():
                 gcell = f'<td class=pre rowspan={span}>{gr}</td><td rowspan={span}>{pr}</td>'
             else:
                 gcell = ''
-            base = f"../kids/{slug}/day{d['day']}/"
+            base = '../' + rel
+            pdf = f'{slug}-day{d["day"]}.pdf'; pdf = f'<a href="{base}{pdf}">PDF to print</a>' if os.path.exists(os.path.join(ROOT, rel, pdf)) else ''
             ls = ''.join(f'<li>{E_(b)} – {E_(n)}</li>' for b, n in names)
             rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
-                     f'<td class=new><a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul><a href="{base}{slug}-day{d["day"]}.pdf">PDF to print</a></td></tr>')
-        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="../kids/{slug}/">Online exercises {E_(name_of(book))}</a></div>'
+                     f'<td class=new><a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul>{pdf}</td></tr>')
+        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a></div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
         open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan', body, CSS))
         cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
-                       f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="../kids/{slug}/">Online exercises</a></div>')
+                       f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="{ex_of(slug)}">Online exercises</a></div>')
     json.dump(daylist, open(os.path.join(ROOT, 'office', 'days.json'), 'w'), ensure_ascii=False, separators=(',', ':'))  # trang văn phòng: chọn Day để giao
     groups = ''
     for g, pre in GROUPS:
