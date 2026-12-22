@@ -15,6 +15,7 @@ h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;color:var(--b);margin:0}
 .form .more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .form .more label{flex:1;min-width:150px}
 .seg{display:inline-flex;background:#eef1fb;border-radius:99px;padding:4px}.seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;font-weight:900;color:var(--b)}.seg button[aria-pressed=true]{background:var(--b);color:#fff}
+.back{display:inline-block;margin:0 0 10px;font-weight:900;color:var(--b);text-decoration:none}
 .pr{all:unset;cursor:pointer;background:var(--o);color:#fff;font-weight:900;border-radius:99px;padding:10px 18px;box-shadow:0 3px 0 #c66a00}
 .paper{margin-top:16px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 4px 16px #33479c1f}
 .ph{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--y);padding-bottom:12px;margin-bottom:14px}
@@ -69,6 +70,7 @@ h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;color:var(--b);margin:0}
  .t1 td,.mi,.yr{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph,.gt .sg,.gt .bar,.lg span,.t8 td,.mdl,.mdl .cir,.goal,.t1 tr.now td,.t4 td,.lane,.sum div,.cmp{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <div class="wr">
+ <a class="back noprint" id="bk" href="./" hidden>← Văn phòng</a>
  <form class="form" id="f" onsubmit="return false">
   <label>Tên bé<input id="ten" placeholder="VD: Nguyễn Minh An"></label>
   <label>Lớp ở trường<select id="lop"></select></label>
@@ -76,7 +78,7 @@ h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;color:var(--b);margin:0}
   <div class="more">
    <label>Buổi 1 vào ngày<input id="d1" type="date"></label>
    <label>Buổi 2 vào ngày<input id="d2" type="date"></label>
-   <div class="seg" role="group" aria-label="Lộ trình"><button type="button" data-l="1" aria-pressed="true">Lộ trình thường</button><button type="button" data-l="2" aria-pressed="false">Lộ trình nhanh</button></div>
+   <div class="seg" role="group" aria-label="Chế độ"><button type="button" data-m="2" aria-pressed="true">Lộ trình Cambridge</button><button type="button" data-m="4" aria-pressed="false">Lộ trình Cambridge (nhanh)</button></div>
    <button type="button" class="pr" onclick="print()">🖨 In để tư vấn</button>
   </div>
  </form>
@@ -84,6 +86,7 @@ h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;color:var(--b);margin:0}
 </div>
 <script>
 (function(){
+if(top===self)document.getElementById('bk').hidden=false;
 /* SETTING trong file BIEU DO HOC TAP v1: số buổi mỗi cấp; lộ trình nhanh bỏ GRF B, C (lớp ôn thi) */
 var L=[['MẦM NON',[['TINYKIDS A',24],['SMARTKIDS A',24],['SMARTKIDS B',24],['SMARTKIDS C',24],['SUPERKIDS A',24],['SUPERKIDS B',24]]],
  ['STARTERS',[['PRE STARTERS A',24],['PRE STARTERS B',24],['STARTERS A',24],['STARTERS B',24],['STARTERS C',24],['GRF STARTERS A',24],['GRF STARTERS B',24],['GRF STARTERS C',24]]],
@@ -94,7 +97,7 @@ var L=[['MẦM NON',[['TINYKIDS A',24],['SMARTKIDS A',24],['SMARTKIDS B',24],['S
  ['FCE',[['FCE A',30],['FCE B',30],['FCE C',30],['GRF FCE A',30]]]];
 var COL={'MẦM NON':['#FFF1F6','#F7B6CC','#d63384'],STARTERS:['#FFF8D9','#FFE08A','#A65F00'],MOVERS:['#E9F8F2','#9FDCC4','#00a884'],FLYERS:['#EAF2FF','#A9C7F5','#0984e3'],KET:['#F1ECFF','#C6B6F5','#6c5ce7'],PET:['#FFEFE6','#F5BFA3','#e17055'],FCE:['#ECEEF8','#B5BCDD','#33479C']};
 var LOP=['Mẫu giáo 3 tuổi','Mẫu giáo 4 tuổi','Mẫu giáo 5 tuổi','Lớp 1','Lớp 2','Lớp 3','Lớp 4','Lớp 5','Lớp 6','Lớp 7','Lớp 8','Lớp 9','Lớp 10','Lớp 11','Lớp 12'];
-var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),MAU=+(q.get('mau')||1),route=1;
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),MAU=+(q.get('mau')||2),route=1;
 LOP.forEach(function(t,i){$('lop').append(new Option(t,i))});
 L.forEach(function(g){var og=document.createElement('optgroup');og.label=g[0];g[1].forEach(function(x){og.append(new Option(x[0],x[0]))});$('cap').append(og)});
 var iso=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)},vn=function(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()};
@@ -118,7 +121,7 @@ function plan(rt){rt=rt||route;
  return out;
 }
 function head(){
- return '<div class="ph"><img class="logo" src="../assets/home/logo.png" alt="Peekaboo"><div class="t"><h2>Dự kiến lộ trình học của bé</h2><small>'+(MAU>3?'So sánh lộ trình thường và lộ trình nhanh (bỏ qua GRF B, C của khoá ôn thi)':route===2?'Lộ trình nhanh · bỏ qua cấp GRF B, C của khoá ôn thi':'Lộ trình thường')+' · 2 buổi/tuần</small></div><img class="boo" src="../cambridge/assets/mascot/'+(MAU===2||MAU===5||MAU===9?'cheer':'glasses')+'.png" alt=""></div>'+
+ return '<div class="ph"><img class="logo" src="../assets/home/logo.png" alt="Peekaboo"><div class="t"><h2>Dự kiến lộ trình học của bé</h2><small>'+(MAU>3?'So sánh lộ trình thường và lộ trình nhanh (bỏ qua GRF B, C của khoá ôn thi)':'Lộ trình Cambridge')+' · 2 buổi/tuần</small></div><img class="boo" src="../cambridge/assets/mascot/'+(MAU===2||MAU===5||MAU===9?'cheer':'glasses')+'.png" alt=""></div>'+
  '<div class="kid"><span>Bé: <b>'+esc($('ten').value||'……………………')+'</b></span><span>Lớp ở trường: <b>'+LOP[+$('lop').value]+'</b></span><span>Cấp độ hiện tại: <b>'+esc($('cap').value)+'</b></span><span>Bắt đầu: <b>'+vn(new Date($('d1').value+'T00:00:00'))+'</b></span></div>';
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -184,9 +187,8 @@ function drawG(){
  if((MAU===5||MAU===6)&&ex.length)h+='<table class="cmp"><tr><th>🏆 Mốc thi Cambridge</th><th>Lộ trình thường</th><th>Lộ trình nhanh</th></tr>'+ex.map(function(e){var ra=D.fa.filter(function(r){return r.n===e[1]})[0],rb=D.mb[e[1]];return '<tr><td>'+e[0]+'</td><td>'+ra.lop+' · '+(ra.d.getMonth()+1)+'/'+ra.d.getFullYear()+'</td><td>'+rb.lop+' · '+(rb.d.getMonth()+1)+'/'+rb.d.getFullYear()+'</td></tr>'}).join('')+'</table>';
  $('out').innerHTML=h+foot(D.A);
 }
-if(MAU>3)document.querySelector('.seg').style.display='none';
-Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.onclick=function(){route=+b.dataset.l;Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-pressed',String(x===b))});draw()}});
+Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.onclick=function(){MAU=+b.dataset.m;route=1;Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-pressed',String(x===b))});draw()}});
 ['ten','lop','cap','d1','d2'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
-document.querySelector('.seg [data-l="'+route+'"]').click();
+(document.querySelector('.seg [data-m="'+MAU+'"]')||{click:draw}).click();
 })();
 </script></body></html>

@@ -60,7 +60,7 @@
     function goHome() { wk.hidden = true; home.hidden = false; holder.hidden = true; fwrap.hidden = true; mark('home'); scrollTo(0, 0); }
     var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['Học sinh', '👧 Học sinh'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Lớp', '📋 Lớp'], ['Giáo viên', '👩‍🏫 Giáo viên'],
       ['Chương trình', '📚 Chương trình'], ['Chấm công', '🔒 Chấm công'], ['Doanh thu', '🔒 Doanh thu'], null,
-      ['../office/', '🏢 Văn phòng'], ['../giaovien/', '🧑‍🏫 Trang giáo viên'], ['../lesson-plan/', '🗺 Teaching Map']];
+      ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['../giaovien/', '🧑‍🏫 Trang giáo viên'], ['../lesson-plan/', '🗺 Teaching Map']];
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
