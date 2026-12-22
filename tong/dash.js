@@ -45,9 +45,9 @@
   window.PKDash = function (wb, list, EP, u, p) {
     var st = document.createElement('style'); st.textContent = css; document.head.append(st);
     var wk = el('div'), home = el('div'), back = el('nav', { class: 'pd-nav', 'aria-label': 'Mục' });
-    var holder = el('div'), fwrap = el('div', { class: 'pd-frame' });
+    var holder = el('div'), fwrap = el('div', { class: 'pd-frame' }), lg = el('div', { hidden: '' });
     while (wb.firstChild) holder.append(wb.firstChild);
-    wb.append(back, home, wk, holder, fwrap);
+    wb.append(back, home, wk, holder, fwrap, lg);
     fwrap.hidden = true; wk.hidden = true;
     var C = PKCenter.mount(holder, EP, u, p, { onData: paintData,
       cls: function (n) { return clsOf(n); },
@@ -61,16 +61,18 @@
     }
     function goWeek() { home.hidden = true; holder.hidden = true; fwrap.hidden = true; wk.hidden = false; mark('lich'); scrollTo(0, 0); }
     function goHome() { wk.hidden = true; home.hidden = false; holder.hidden = true; fwrap.hidden = true; mark('home'); scrollTo(0, 0); }
+    /* 🔒 Tính lương: mỗi lần mở đều hỏi mã, rời mục là xoá hết số liệu lương khỏi trang (xem mark) */
+    function goLuong() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('luong'); PKLuong.mount(lg, EP, u, p); scrollTo(0, 0); }
     var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['Học sinh', '👧 Học sinh'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Lớp', '📋 Lớp'], ['Giáo viên', '👩‍🏫 Giáo viên'],
-      ['Chương trình', '📚 Chương trình'], ['Chấm công', '🔒 Chấm công'], ['Doanh thu', '🔒 Doanh thu'], null,
+      ['Chương trình', '📚 Chương trình'], ['Chấm công', '🔒 Chấm công'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
       ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['../giaovien/', '🧑‍🏫 Trang giáo viên'], ['../lesson-plan/', '🗺 Teaching Map']];
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
-      b.onclick = function () { m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : /\//.test(m[0]) ? frame(m[0]) : open(m[0]); };
+      b.onclick = function () { m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? frame(m[0]) : open(m[0]); };
       back.append(b);
     });
-    function mark(k) { Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-k') === k)); }); }
+    function mark(k) { lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-k') === k)); }); }
     /* mở trang Văn phòng / Giáo viên / Teaching Map ngay trong Dashboard (khung nhúng, không chuyển trang) */
     var frames = {};
     window.addEventListener('message', function (e) {

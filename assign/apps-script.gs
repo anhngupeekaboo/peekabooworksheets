@@ -202,7 +202,7 @@ function login_(d) {
   var lp = {}, t = secretTab_('📚 Lesson plan');
   (t ? t.getDataRange().getDisplayValues() : []).slice(2).forEach(function (r) { if (r[0]) lp[r[0].trim().toUpperCase()] = { plan: r[1].trim(), ws: r[2].trim() }; });
   var fb = {}; try { fb = feedbackMap_(); } catch (e) {}
-  var px = {}; try { px = pnxRows_(gv); } catch (e) {}
+  var px = {}; try { px = pnxMine_(gv); } catch (e) {}
   var list = classList_(45).classes.filter(function (c) { return c.gv === gv && (!pnxOld_(c) || !px[c.lop]); }).map(function (c) {
     var lv = levelOfClass_(c.lop), own = lp[c.lop.trim().toUpperCase()] || {}, m = lp[lv] || {}; // dòng ghi đúng tên lớp (vd GRF MOVERS B32) được ưu tiên hơn dòng cấp độ
     return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, test: c.test, lt: c.lt, level: lv, plan: own.plan || m.plan || '', ws: own.ws || m.ws || '', fb: fbFind_(fb, c.lop), pnx: px[c.lop] || null };
@@ -239,7 +239,7 @@ function pnxAll_() {
     return { row: i + 2, lop: r[0], gv: r[1], last: r[2], han: r[3], done: r[4], ok: r[5], xn: r[6], ai: r[7] };
   });
 }
-function pnxRows_(gv) { var m = {}; pnxAll_().forEach(function (x) { if (!gv || x.gv === gv) m[x.lop] = { done: x.done, han: x.han, xn: x.xn }; }); return m; }
+function pnxMine_(gv) { var m = {}; pnxAll_().forEach(function (x) { if (!gv || x.gv === gv) m[x.lop] = { done: x.done, han: x.han, xn: x.xn }; }); return m; }
 function pnxDone_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60), lop = clean_(d.lop, 60);
@@ -405,6 +405,7 @@ function doPost(e) {
   if (d.type === 'hs_card') return json_(hsCard_(d));
   if (d.type === 'hs_move') return json_(hsMove_(d));
   if (d.type === 'hs_off') return json_(hsOff_(d));
+  if (d.type === 'luong') return json_(luong_(d));
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
   if (d.type === 'pnx_list') return json_(pnxList_(d));
   if (d.type === 'pnx_confirm') return json_(pnxConfirm_(d));
@@ -982,4 +983,141 @@ function hsCard_(d) {
   try { pnx = histOf_(pnxRows_(pnxSheet_(SpreadsheetApp.getActiveSpreadsheet())), [full], '', '')[me] || []; } catch (e) {}
   try { fb = fbFind_(feedbackMap_(), lop); } catch (e) {}
   return { ok: true, lop: lop, hw: hw, pnx: pnx, fb: fb };
+}
+
+/* ===== Tính lương (Dashboard, mục 🔒 Tính lương): cùng cách tính với Peekaboo CRM =====
+   Buổi dạy lấy từ file Lịch dạy (tab THANG n), đơn giá từ tab LUONG GV (từ 6 HS / dưới 6 HS, theo cấp độ),
+   giáo viên chưa có trong LUONG GV và trợ giảng lấy đơn giá 1 buổi ở tab SETTING (cột G–H),
+   cộng/trừ và sĩ số thực tế lấy từ CHAM_CONG_LOG.
+   Bonus buổi TEST tự cộng: khoá 3 buổi test (8-16-24, 10-20-30) 200.000 đ, khoá 2 buổi test (15-30, 14-30) 300.000 đ;
+   buổi nào đã nhập bonus trong CHAM_CONG_LOG thì lấy số đã nhập.
+   Cần tài khoản "Tổng" / "Văn phòng" VÀ mã riêng (dòng "Doanh thu" trong tab "🔐 Tài khoản GV"); chỉ đọc, không ghi vào file nào. */
+var LG_MIN = 6;
+var LG_LV = [[/TINYKIDS|TYNIKIDS/, 'Tinykids'], [/SMARTKIDS/, 'Smartkids'], [/SUPERKIDS/, 'Superkids'], [/PRE\s*-?\s*STARTERS/, 'Pre-Starters'],
+  [/STARTERS/, 'Starters'], [/MOVERS/, 'Movers'], [/FLYERS/, 'Flyers'], [/(^|[^A-Z])KET(?![A-Z])/, 'KET'], [/(^|[^A-Z])PET(?![A-Z])/, 'PET'], [/(^|[^A-Z])FCE(?![A-Z])/, 'FCE'], [/(^|[^A-Z])CAE(?![A-Z])/, 'CAE']];
+var LG_PD = 'Phụ đạo', LG_ALL = 'Tất cả cấp độ', LG_KIDS = ['Tinykids', 'Smartkids', 'Superkids'];
+function lgLevel_(s) { s = String(s).toUpperCase(); for (var i = 0; i < LG_LV.length; i++) if (LG_LV[i][0].test(s)) return LG_LV[i][1]; return LG_ALL; }
+/* tên gọn để so khớp: "MS MINH NGUYỆT" = "MS NGUYỆT", "MS LÊ PHƯƠNG" = "MS PHƯƠNG", "Ms P.Anh" = "MS PHƯƠNG ANH" */
+function lgName_(s) {
+  s = String(s || '').toUpperCase().replace(/\s+/g, ' ').replace(/^[\s\-+]+|[\s\-+]+$/g, '');
+  if (/\bTA$/.test(s)) return s;
+  return s.replace(/P\.\s*ANH/, 'PHƯƠNG ANH').replace(/LÊ PHƯƠNG/, 'PHƯƠNG').replace(/MINH NGUYỆT/, 'NGUYỆT');
+}
+function lgMoney_(s) { var m = String(s == null ? '' : s).trim().match(/^([\d.,]+)\s*K$/i); return m ? Math.round(parseFloat(m[1].replace(',', '.')) * 1000) : money_(s); }
+function lgTime_(v) { var m = String(v || '').match(/^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/); return m && +m[1] < 24 ? ('0' + m[1]).slice(-2) + ':' + (m[2] || '00') : ''; }
+function lgAdd_(t, mins) { var n = +t.slice(0, 2) * 60 + +t.slice(3) + mins; return ('0' + Math.floor(n / 60)).slice(-2) + ':' + ('0' + n % 60).slice(-2); }
+function lgKey_(s) { return String(s || '').toUpperCase().replace('TYNIKIDS', 'TINYKIDS').replace(/[^0-9A-ZÀ-Ỹ]/g, ''); }
+
+/* 1 tab tháng của Lịch dạy → danh sách buổi trong đúng tháng đó */
+function lgSessions_(values, year, month) {
+  var head = values[0] || [], dates = values[1] || [], out = [], cur = ['', ''];
+  for (var r = 2; r < values.length; r++) {
+    var a = lgTime_(values[r][0]), b = lgTime_(values[r][1]);
+    if (a || b) cur = [a || lgAdd_(b, -90), b || lgAdd_(a, 90)];
+    for (var c = 2; c < values[r].length; c++) {
+      var cell = String(values[r][c] || ''); if (!/\[|PHỤ ĐẠO|BỔ TRỢ/i.test(cell)) continue;
+      var dm = String(dates[c] || '').match(/(\d+)\s*-\s*tháng\s*(\d+)/i); if (!dm || +dm[2] !== month) continue;
+      var lines = cell.split('\n'), one = lines[0].trim(), rest = lines.slice(1).join(' ');
+      var who = (rest || one).toUpperCase().match(/\bMS\.?\s*[^\s\-+\[]+(?:\s+[^\s\-+\[]+)*/), gv = who ? lgName_(who[0].replace(/\s*TEST.*$/, '')) : '';
+      var ta = cell.toUpperCase().match(/([^\s\-+]+)\s+TA\s*$/);
+      var sm = one.match(/^\s*(?:\[[^\]]*\]\s*)?(\d+)\s*(?:_|(?=\s[A-ZÀ-Ỹ]))/), nums = one.match(/\[(\d+)\]/g);
+      var extra = /PHỤ ĐẠO|BỔ TRỢ/i.test(one);
+      var lm = !extra && one.match(LEVEL_RE);
+      out.push({ ngay: year + '-' + ('0' + month).slice(-2) + '-' + ('0' + dm[1]).slice(-2), thu: WD[String(head[c] || '').trim().toLowerCase()] || '',
+        gio: cur[0] ? cur[0] + ' - ' + cur[1] : '', phong: String((values[r] || [])[c + 1] || '').trim(),
+        lop: lm ? lm[1].toUpperCase().replace(/\s*-\s*/g, ' ').replace('TYNIKIDS', 'TINYKIDS').replace(/\s+/g, ' ').replace(/([A-D]) (\d)/, '$1$2') : (/BỔ TRỢ/i.test(one) ? one.replace(/\s+-\s.*$/, '') : one).replace(/\s*\[.*$/, '').trim(),
+        cd: /PHỤ ĐẠO/i.test(one) ? LG_PD : lgLevel_(one), buoi: nums ? +nums[extra ? 0 : nums.length - 1].replace(/\D/g, '') : '', gv: gv, ta: ta ? ta[1] + ' TA' : '', hs: sm ? +sm[1] : 0, test: !extra && /\bTEST\b/i.test(cell), d15: /\[[^\]]*\b15\s*_?\s*(?:D|T|_)/i.test(one) });
+    }
+  }
+  return out.sort(function (x, y) { return x.ngay < y.ngay ? -1 : x.ngay > y.ngay ? 1 : x.gio < y.gio ? -1 : x.gio > y.gio ? 1 : 0; });
+}
+/* các buổi TEST của từng lớp trong 1 tab (kể cả cột ngày của tháng kề bên): { khoá lớp: [số buổi] } */
+function lgTests_(values, map) {
+  for (var r = 2; r < values.length; r++) for (var c = 2; c < values[r].length; c++) {
+    var cell = String(values[r][c] || ''); if (!/\bTEST\b/i.test(cell)) continue;
+    var one = cell.split('\n')[0], m = one.match(LEVEL_RE), nums = one.match(/\[(\d+)\]/g); if (!m || !nums) continue;
+    var k = lgKey_(m[1]), n = +nums[nums.length - 1].replace(/\D/g, ''); (map[k] = map[k] || []).push(n);
+  }
+  return map;
+}
+/* bonus 1 buổi TEST; ro = false: không đủ dữ liệu để biết khoá có mấy buổi test */
+function lgTestBonus_(s, tests) {
+  var n = +s.buoi || 0, prev = (tests[lgKey_(s.lop)] || []).filter(function (x) { return x < n; });
+  var has = function (a, b) { return prev.some(function (x) { return x >= a && x <= b; }); };
+  if (n >= 28) { /* buổi test cuối của khoá 30 buổi: xem buổi test trước là 14–16 hay 20 */
+    if (has(18, 26) || has(8, 12)) return { tien: 200000, ro: true };
+    if (has(13, 17) || s.d15) return { tien: 300000, ro: true };
+    return { tien: 200000, ro: false };
+  }
+  if (n >= 13 && n <= 17) {
+    if (has(6, 12)) return { tien: 200000, ro: true };
+    if (n < 16 || s.d15) return { tien: 300000, ro: true };
+    /* buổi 16: khoá 24 buổi là 8-16-24; từ Movers trở lên mà buổi 8 không test thì là buổi test giữa khoá 2 test */
+    return LG_KIDS.concat(['Pre-Starters', 'Starters']).indexOf(s.cd) >= 0 ? { tien: 200000, ro: true } : { tien: 300000, ro: ['KET', 'PET', 'FCE', 'CAE'].indexOf(s.cd) >= 0 };
+  }
+  return { tien: 200000, ro: n > 0 };
+}
+/* bảng giá: { 'MS TRANG': { Smartkids: [200000, 190000], … } } */
+function lgRates_(rows) {
+  var m = {}, cur = '';
+  rows.slice(1).forEach(function (r) {
+    if (String(r[1] || '').trim()) { cur = lgName_(r[1]); m[cur] = m[cur] || {}; }
+    var hi = lgMoney_(r[4]), lo = lgMoney_(r[5]); if (cur && r[3] && (hi || lo)) m[cur][String(r[3]).trim()] = [hi, lo || hi];
+  });
+  return m;
+}
+function lgRate_(rates, base, gv, cd, hs) {
+  var g = rates[gv] || {}, p = g[cd] || g[LG_ALL], i = cd === LG_PD || hs >= LG_MIN ? 0 : 1; /* phụ đạo: giá cố định (cột Từ 6 HS), không tính sĩ số */
+  /* Tinykids, Smartkids, Superkids cùng nhóm mầm non: thiếu dòng nào thì lấy dòng còn lại */
+  if (!p && LG_KIDS.indexOf(cd) >= 0) p = LG_KIDS.map(function (k) { return g[k]; }).filter(Boolean)[0];
+  return p ? { gia: p[i], ok: true } : { gia: base[gv] || 0, ok: false };
+}
+/* sessions: lgSessions_; log: dòng CHAM_CONG_LOG; base: đơn giá 1 buổi ở SETTING */
+function lgCalc_(sessions, rates, base, log, tests) {
+  var used = {}, by = {}, daTest = {};
+  log.forEach(function (x, i) { x._i = i; });
+  function person(name, vt) { return by[vt + name] || (by[vt + name] = { ten: name, vt: vt, n: 0, cham: 0, hi: 0, lo: 0, tiet: 0, bonus: 0, ct: 0, ds: [] }); }
+  function put(o, x) { o.n++; if (x.cham) o.cham++; if (x.hs >= LG_MIN) o.hi++; else o.lo++; o.tiet += x.gia; o.bonus += x.bonus; o.ct += x.ct; o.ds.push(x); }
+  sessions.forEach(function (s) {
+    var k = lgKey_(s.lop), l = log.filter(function (x) {
+      return !used[x._i] && x.ngay === s.ngay && String(x.buoi) === String(s.buoi || '?') && (lgKey_(x.lop) === k || lgKey_((String(x.lop).match(LEVEL_RE) || [])[1]) === k) && (s.gv === '' || lgName_(x.gv) === s.gv);
+    }).sort(function (a, b) { var h = function (x) { return String(x.ca || '').slice(0, 2) === s.gio.slice(0, 2) ? 0 : 1; }; return h(a) - h(b); })[0]; /* cùng lớp, cùng số buổi 2 ca trong ngày: ưu tiên đúng ca */
+    if (l) used[l._i] = 1;
+    var hs = l && l.ss ? l.ss : s.hs, gv = s.gv || (l ? lgName_(l.gv) : '');
+    var x = { ngay: s.ngay, thu: s.thu, gio: s.gio, phong: s.phong, lop: s.lop, cd: s.cd, buoi: s.buoi, hs: hs, test: s.test, cham: !!l, bonus: l ? l.bonus : 0, ct: l ? l.ct : 0 };
+    var kt = gv + '|' + lgKey_(s.lop) + '|' + s.buoi;
+    if (s.test && gv && !daTest[kt]) {
+      daTest[kt] = 1; var tb = lgTestBonus_(s, tests || {});
+      if (!x.bonus) { x.bonus = tb.tien; x.tu = true; x.ro = tb.ro; } else if (tb.ro && x.bonus !== tb.tien) x.quy = tb.tien;
+    }
+    if (gv) { var p = lgRate_(rates, base, gv, s.cd, hs); x.gia = p.gia; x.ok = p.ok; put(person(gv, 'GV'), x); }
+    if (s.ta) put(person(lgName_(s.ta), 'TA'), { ngay: s.ngay, thu: s.thu, gio: s.gio, phong: s.phong, lop: s.lop, cd: 'Trợ giảng', buoi: s.buoi, hs: hs, cham: !!l, bonus: 0, ct: 0, gia: base[lgName_(s.ta)] || 0, ok: !!base[lgName_(s.ta)] });
+  });
+  var ds = Object.keys(by).map(function (k) { var o = by[k]; o.tong = o.tiet + o.bonus + o.ct; return o; });
+  ds.sort(function (a, b) { return a.vt === b.vt ? b.tong - a.tong : a.vt === 'GV' ? -1 : 1; });
+  /* dòng chấm công có tiền mà không khớp buổi nào trong Lịch dạy: báo ra, không tự cộng */
+  var lac = log.filter(function (x) { return !used[x._i]; }).map(function (x) { return { ngay: x.ngay, lop: x.lop, gv: x.gv, bonus: x.bonus, ct: x.ct }; });
+  /* buổi có trong Lịch dạy mà ô không ghi tên giáo viên */
+  var trong = sessions.filter(function (s) { return !s.gv; }).map(function (s) { return { ngay: s.ngay, gio: s.gio, lop: s.lop }; });
+  return { ds: ds, lac: lac, trong: trong };
+}
+function luong_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  if (!CENTER_ROLES[clean_(d.gv, 60)]) return { ok: false, error: 'Tài khoản này không xem được bảng lương.' };
+  var e2 = auth_({ gv: 'Doanh thu', pw: d.pin }); if (e2) return { ok: false, pinError: e2 };
+  var ym = String(d.thang || '').match(/^(20\d\d)-(\d\d)$/); if (!ym || +ym[2] < 1 || +ym[2] > 12) return { ok: false, error: 'Sai tháng.' };
+  /* file Lịch dạy là của 1 năm (tên file có năm), không lấy nhầm tab cùng tháng của năm khác */
+  var book = SpreadsheetApp.openById(SCHED_ID), by = (book.getName().match(/20\d\d/) || [])[0];
+  if (by && by !== ym[1]) return { ok: false, error: 'File Lịch dạy đang là năm ' + by + ', chưa có lịch của năm ' + ym[1] + '.' };
+  var sh = book.getSheetByName('THANG ' + (+ym[2])); if (!sh) return { ok: false, error: 'Chưa có lịch dạy tháng ' + (+ym[2]) + '.' };
+  var ss = SpreadsheetApp.openById(DSHS_ID), base = {};
+  rowsOf_(ss, 'SETTING', 8, 2).forEach(function (r) { if (r[6]) base[lgName_(r[6])] = money_(r[7]); });
+  var log = rowsOf_(ss, 'CHAM_CONG_LOG', 14, 2).map(function (r) {
+    return { ngay: dmy_(r[1]), ca: r[2], lop: r[3], buoi: r[5], gv: r[6], ss: +r[7] || 0, bonus: money_(r[9]), ct: money_(r[10]) };
+  }).filter(function (x) { return x.ngay.slice(0, 7) === ym[0]; });
+  var val = sh.getDataRange().getDisplayValues(), tests = lgTests_(val, {});
+  /* 2 tháng trước (cùng năm) để biết các buổi test trước của lớp */
+  [1, 2].forEach(function (k) { var t = +ym[2] - k > 0 && book.getSheetByName('THANG ' + (+ym[2] - k)); if (t) lgTests_(t.getDataRange().getDisplayValues(), tests); });
+  var out = lgCalc_(lgSessions_(val, +ym[1], +ym[2]), lgRates_(rowsOf_(ss, 'LUONG GV', 6, 1)), base, log, tests);
+  out.ok = true; out.thang = ym[0]; return out;
 }
