@@ -562,7 +562,7 @@ def shell(spec, d, body, num):
           f'<div class="nm"><span>Name:</span><span class="c">Class:</span></div></div>'
           f'<div class="day" style="background:{uc}"><small>DAY</small><b>{d["day"]}</b></div></div>')
     ft = (f'<div class="ft"><div class="bar"></div><span>PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</span>'
-          f'<span>{html.escape(spec["book"].title())} · 2027</span><span class="pn" style="background:{uc}">{num}</span></div>')
+          f'<span>{html.escape(spec["book"].title())}</span><span class="pn" style="background:{uc}">{num}</span></div>')
     return f'<section class="pg">{hd}<div class="bd">{body}</div>{ft}</section>'
 
 
