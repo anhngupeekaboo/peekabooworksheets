@@ -1,6 +1,6 @@
 /* Peekaboo theme – được lookup/lookup.js nạp trên các trang bài tập của lesson plan.
    Gắn class cho theme.css và thêm nền vàng, đồi, mái hiên, mascot.
-   Trang tự nạp theme.css (lesson plan, cổng giáo viên) đặt class trên <html> và không bị đổi.
+   Lesson plan và cổng giáo viên dùng cam.css riêng, không nạp file này.
    Tắt theme cho 1 trang: <html data-no-theme>. */
 (function () {
   if (window.__pkTheme) return; window.__pkTheme = 1;

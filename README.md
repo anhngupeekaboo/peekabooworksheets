@@ -24,8 +24,8 @@ Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tậ
 
 - `theme.css`: màu, chủ đạo là navy và vàng (biến `--pt-…`), phong cảnh, khung bài tập. `theme.js`: thêm nền vàng, đồi, mái hiên và
   mascot. Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
-- `lesson.css`: trang chọn cấp độ và khung bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`). `portal.css`: cổng giáo viên, phiếu nhận xét.
-- Mỗi trang chỉ 1-2 mascot, có chuyển động. `img/`: 2 mascot (`cheer`, `read`), `kids.webp`, phong cảnh SVG (vẽ lại bằng `python3 tools/theme/scenery.py`).
+- `cam.css`: trang chọn cấp độ, bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`), cổng giáo viên và phiếu nhận xét. Theo style trang chủ Cambridge, không dùng `theme.css`/`theme.js`.
+- Mỗi trang chỉ 1-2 mascot, có chuyển động. `img/`: mascot `cheer`, phong cảnh SVG (vẽ lại bằng `python3 tools/theme/scenery.py`).
 - Sau khi sửa: tăng `?v=` ở nơi nạp theme. Trang không muốn dùng theme: `<html data-no-theme>`.
 
 ## Giao bài (assignment mode)
