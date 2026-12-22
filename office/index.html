@@ -106,7 +106,7 @@
     var n = +c.buoi || 1, at = 0; list.forEach(function (x, i) { if (+x.d.split('-')[0] <= n) at = i; }); sel.value = at;
     var msg = el('div', { class: 'msg' }), copy = el('button', { class: 'btn', type: 'button' }, ['Copy message']), see = el('a', { class: 'btn white', target: '_blank', rel: 'opener' }, ['Open this Day']);
     function paint() {
-      var x = list[sel.value], gi = TEACHERS.indexOf(c.gv), dir = new URL('../kids/' + slugOf(c) + '/day' + x.d + '/', location.href).href;
+      var x = list[sel.value], gi = TEACHERS.indexOf(c.gv), dir = new URL('../' + (x.p || 'kids/' + slugOf(c) + '/day' + x.d + '/'), location.href).href;
       var title = x.t.replace(/\s*[–-]\s*/g, '-').replace(/^day\s*/i, 'DAY ').replace(/\s*·\s*/, ': ');
       msg.textContent = title + ': ' + dir + '?b=' + enc([clsName(c), gi >= 0 ? gi : c.gv]) + '\n\n' + x.ex.join('\n');
       see.href = dir; copy.textContent = 'Copy message';

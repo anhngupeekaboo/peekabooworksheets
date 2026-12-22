@@ -1,0 +1,83 @@
+{
+ "slug": "superkids-b",
+ "book": "SUPERKIDS B",
+ "units": {
+  "1": [
+   "UNIT 1: CAN / CAN'T",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "UNIT 2: WEATHER",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "UNIT 3: IN THE MORNING",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "Animals",
+   "path": "superkids/b1-can-cant/day1-2/"
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "What can it do?",
+   "path": "superkids/b1-can-cant/day3-4/"
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "Can and can't",
+   "path": "superkids/b1-can-cant/day5-6/"
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "My can / can't talk",
+   "path": "superkids/b1-can-cant/day7-8/"
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "When it's sunny…",
+   "path": "superkids/b2-weather/day13-14/"
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "My weather talk",
+   "path": "superkids/b2-weather/day15-16/"
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "Things in the morning",
+   "path": "superkids/b3-morning/day17-18/"
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "What do I do?",
+   "path": "superkids/b3-morning/day19-20/"
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "In the morning, I …",
+   "path": "superkids/b3-morning/day21-22/"
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "My morning",
+   "path": "superkids/b3-morning/day23-24/"
+  }
+ ]
+}
