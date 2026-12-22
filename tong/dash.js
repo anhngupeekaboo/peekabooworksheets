@@ -109,7 +109,8 @@
     function pickDate(v) { date.value = v; paint(); box1.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     var h1 = el('h2', { class: 'pd-h' }), box1 = el('div', { class: 'pd-ca' });
     var h2 = el('h2', { class: 'pd-h' }, ['🗓 Lịch tuần (màu theo giáo viên)']), box2 = el('div', { class: 'pd-box pd-wk' });
-    home.append(tiles, PKPnx(EP, u, p), el('div', { class: 'pd-hrow' }, [h1, el('label', { class: 'pd-m' }, ['📅 Xem ngày khác ', date])]), box1, h2, box2);
+    var h3 = el('h2', { class: 'pd-h', style: 'font-size:22px;margin-top:20px' }), box3 = el('div');
+    home.append(tiles, PKPnx(EP, u, p), el('div', { class: 'pd-hrow' }, [h1, el('label', { class: 'pd-m' }, ['📅 Xem ngày khác ', date])]), box1, h2, box2, h3, box3);
 
     function bar(c) {
       var total = +((c.lop.match(/-(\d+)-/) || [])[1]) || 24, pct = Math.min(100, Math.round(100 * (c.buoi || 0) / total));
@@ -140,7 +141,18 @@
           }))
         ]));
       });
-      paintWeek(ds);
+      paintWeek(ds); paintAll();
+    }
+    /* tất cả các lớp, thẻ giống trang giáo viên, chia theo cô (lọc theo tên cô ở lịch tuần) */
+    function paintAll() {
+      var ts = allT.filter(function (t) { return (!gvSel || t === gvSel) && classes.some(function (c) { return c.gv === t; }); });
+      var rest = gvSel ? [] : classes.filter(function (c) { return allT.indexOf(c.gv) < 0; });
+      h3.textContent = '🏫 Tất cả lớp' + (gvSel ? ' của ' + short(gvSel) : '') + ' · ' + classes.filter(function (c) { return !gvSel || c.gv === gvSel; }).length + ' lớp';
+      box3.textContent = '';
+      ts.map(function (t) { return [t, classes.filter(function (c) { return c.gv === t; })]; }).concat(rest.length ? [['Chưa có giáo viên', rest]] : []).forEach(function (g) {
+        box3.append(el('section', { class: 'tg' }, [el('h2', { style: 'color:' + colOf(g[0]) }, ['● ' + short(g[0]), el('small', {}, [' · ' + g[1].length + ' lớp'])]),
+          el('div', { class: 'cls' }, g[1].map(function (c) { return PKC.card(c, PKC.isEnded(c) ? [PKPnxTag(c)] : []); }))]));
+      });
     }
     function paintWeek(ds) {
       var d0 = new Date(ds + 'T00:00:00'), mon = new Date(+d0 - ((d0.getDay() + 6) % 7) * 864e5), cols = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
