@@ -215,17 +215,17 @@ function login_(d) {
    Văn phòng / Dashboard thấy thông báo, bấm "Xác nhận" thì dòng được ghi vào file "BÁO CÁO GIÁO VIÊN 2027"
    (folder thông tin giáo viên 2027), tab "Phiếu nhận xét" (từng lớp) + tab "Tổng hợp" (mỗi cô 1 dòng, 12 tháng). */
 var PNX_FOLDER = '1aUfuo7e83r6LL27-FjRBTSan2jHHepg0', PNX_DAYS = 7;
-var PNX_HEAD = ['Lớp', 'Giáo viên', 'Buổi cuối', 'Hạn phiếu NX', 'GV bấm hoàn thành', 'Đúng hạn?', 'VP xác nhận', 'Người xác nhận'];
+var PNX_BC = ['Lớp', 'Giáo viên', 'Buổi cuối', 'Hạn phiếu NX', 'GV bấm hoàn thành', 'Đúng hạn?', 'VP xác nhận', 'Người xác nhận'];
 function pnxBook_() {
   var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('PNX_BOOK'), ss = null;
   if (id) try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; }
   if (!ss) {
     ss = SpreadsheetApp.create('BÁO CÁO GIÁO VIÊN 2027');
-    DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(PNX_FOLDER));
+    pr.setProperty('PNX_BOOK', ss.getId());   /* lưu ngay: các bước sau có lỗi thì lần gọi sau vẫn dùng lại file này, không tạo thêm file trống */
+    try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(PNX_FOLDER)); } catch (e) {}
     var a = ss.getSheets()[0].setName('Phiếu nhận xét');
-    a.getRange(1, 1, 1, PNX_HEAD.length).setValues([PNX_HEAD]).setFontWeight('bold').setBackground('#fff3c4'); a.setFrozenRows(1);
+    a.getRange(1, 1, 1, PNX_BC.length).setValues([PNX_BC]).setFontWeight('bold').setBackground('#fff3c4'); a.setFrozenRows(1);
     ss.insertSheet('Tổng hợp');
-    pr.setProperty('PNX_BOOK', ss.getId());
   }
   return ss;
 }
@@ -235,7 +235,7 @@ function addDays_(s, n) { var p = String(s).split('-'); return ymd_(new Date(+p[
 function pnxOld_(c) { return c.last && addDays_(c.last, PNX_DAYS) < ymd_(new Date()); }   /* quá hạn phiếu NX */
 function pnxAll_() {
   var sh = pnxTab_(), n = sh.getLastRow() - 1;
-  return (n > 0 ? sh.getRange(2, 1, n, PNX_HEAD.length).getDisplayValues() : []).map(function (r, i) {
+  return (n > 0 ? sh.getRange(2, 1, n, PNX_BC.length).getDisplayValues() : []).map(function (r, i) {
     return { row: i + 2, lop: r[0], gv: r[1], last: r[2], han: r[3], done: r[4], ok: r[5], xn: r[6], ai: r[7] };
   });
 }
