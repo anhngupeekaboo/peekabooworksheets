@@ -27,9 +27,40 @@
   var SK = window.SK, main = document.querySelector('.main'), top = document.querySelector('.top');
   if (!main || !top) return;
   var here = dir('./'), lessons = main.querySelector('.lessons'), kind = SK ? 'ex' : lessons ? 'day' : 'list';
-  var POSE = { flash: 'flash', match: 'match', pairs: 'pairs', speak: 'speak', gram: 'gram', spell: 'gram', order: 'match' };
+  var POSE = { flash: 'flash', match: 'match', pairs: 'pairs', speak: 'speak', gram: 'gram', spell: 'gram', order: 'match', build: 'gram', hear: 'match' };
   var ICON = { '🃏': 'flash', '🔗': 'match', '🎴': 'pairs', '🎤': 'speak', '📘': 'gram', '🔤': 'gram', '🔢': 'match' };
   root.classList.add('pk-' + kind);
+
+  /* ---------- khoá theo Day: học sinh mở link Day nào thì chỉ thấy Day đó và các Day trước ----------
+     Mốc = Day của link vừa mở (mở từ ngoài: tin nhắn, dán địa chỉ, hoặc link giao bài ?b=). Nhớ trong tab (sessionStorage
+     'pk-day': {cấp độ: Day}); localStorage giữ bản sao cho tab mới mở từ trong trang bài. Giáo viên (🔑), văn phòng và người
+     vào từ cổng giáo viên / lesson plan thấy đủ các Day. Đây là ẩn giao diện, không phải bảo mật. */
+  var LOCK = 'pk-day', lvl = (here.match(/\/kids\/([a-z0-9-]+)\//) || (/\/superkids\//.test(here) ? [0, 'superkids-b'] : []))[1] || '';
+  var firstDay = function (p) { var x = String(p).match(/\/day(\d+)/); return x ? +x[1] : 0; };
+  var lock = (function () {
+    function sget(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }
+    function save(o, both) { try { sessionStorage.setItem(LOCK, JSON.stringify(o)); if (both) localStorage.setItem(LOCK, JSON.stringify(o)); } catch (e) {} return o; }
+    var q = new URLSearchParams(location.search), given = q.has('b') || q.has('giao'), staff = false;
+    try { staff = !given && !sessionStorage.getItem('pka-assign') && !!(sessionStorage.getItem('pk-teacher') || sessionStorage.getItem('pk-office')); } catch (e) {}
+    if (staff) return {};
+    var now = sget(LOCK), day = firstDay(here), one = {}, ref = document.referrer, inside = ref.indexOf(SITE) === 0;
+    var ty = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type || 'navigate';
+    if (day) {
+      one[lvl] = day;
+      if (given || (ty === 'navigate' && !inside) || (!now && !inside)) return save(one, true);
+    }
+    if (!now) now = save(inside && /\/(kids|superkids|noidung)\//.test(ref) && store(LOCK) || {});
+    if (day && now[lvl] && day > now[lvl]) { now[lvl] = day; save(now, true); }
+    return now;
+  })();
+  var locked = Object.keys(lock).length > 0;
+  function allowed(u) { return !lock[lvl] || firstDay(new URL(u, location.href).pathname) <= lock[lvl]; }
+  if (locked && kind === 'list') [].forEach.call(main.querySelectorAll('.days .dy'), function (a) {
+    var u = a.getAttribute('href') ? new URL(a.getAttribute('href'), location.href).pathname : '', t = (a.textContent.match(/Day\s*(\d+)/) || [])[1];
+    var l2 = (u.match(/\/kids\/([a-z0-9-]+)\//) || (/\/superkids\//.test(u) ? [0, 'superkids-b'] : []))[1] || lvl;
+    var d = firstDay(u) || +t || 0;
+    if (!lock[l2] || d > lock[l2]) a.remove();
+  });
 
   /* điểm tốt nhất của mỗi bài, chỉ nhớ trên máy của bé */
   var BEST = 'pk-best', best = store(BEST) || {};
@@ -42,7 +73,7 @@
 
   /* ---------- đầu trang ---------- */
   var nav = el('nav', '', [], { 'aria-label': 'Main menu' });
-  nav.append(pill('Home', SITE), pill('All levels', SITE + 'kids/', 'on'));
+  nav.append(pill('Home', SITE)); if (!locked) nav.append(pill('All levels', SITE + 'kids/', 'on'));
   var head = el('header', 'pk-h', el('div', 'pk-w', [el('a', 'pk-logo', el('img', '', [], { src: SITE + 'assets/home/logo.png', alt: 'Anh Ngữ Peekaboo', width: 440, height: 99 }), { href: SITE }), nav]));
 
   var txt = top.querySelector('.t'), stars = top.querySelector('.stars'), h1 = txt.querySelector('h1');
@@ -121,7 +152,7 @@
     }).catch(function () {});
     /* Day trước / Day sau, theo thứ tự ở trang cấp độ */
     getDoc('../').then(function (d) {
-      var L = [].map.call(d.querySelectorAll('.days a.dy[href]'), function (a) { var h = a.querySelector('h3'); return { u: new URL(a.getAttribute('href'), new URL('../', location.href)), t: h ? h.textContent.trim() : '' }; });
+      var L = [].map.call(d.querySelectorAll('.days a.dy[href]'), function (a) { var h = a.querySelector('h3'); return { u: new URL(a.getAttribute('href'), new URL('../', location.href)), t: h ? h.textContent.trim() : '' }; }).filter(function (x) { return allowed(x.u.href); });   /* không có nút sang Day sau Day được gửi */
       var i = L.map(function (x) { return x.u.pathname; }).indexOf(here); if (i < 0) return;
       main.append(el('div', 'pk-bar', [i > 0 ? pill('← ' + L[i - 1].t, L[i - 1].u.href) : null, pill('All Days', '../'), i < L.length - 1 ? pill(L[i + 1].t + ' →', L[i + 1].u.href, 'solid') : null]));
     }).catch(function () {});

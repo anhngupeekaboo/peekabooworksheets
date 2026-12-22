@@ -339,7 +339,7 @@
     put(el('div', { class: 'vi', style: 'margin-bottom:8px' }, C.orderHint || ''), row, g);
   }
 
-  /* ---------- KARAOKE + THU ÂM (luyện thuyết trình) ---------- */
+  /* ---------- KARAOKE + THU ÂM: chỉ còn dùng cho trang Shadowing (noidung/), bài tập của Day không thu âm nữa ---------- */
   /* Chấm nói: so câu mẫu với điều máy nghe được (Web Speech API của Chrome/Safari). */
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const NUMW = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
@@ -502,7 +502,97 @@
     theory();
   }
 
-  const T = { flash, match, quiz, yesno, pairs, spell, order, speak, gram };
+  /* ---------- BUILD (thay Speakable cũ, không thu âm): từ ngắn → điền chữ cái còn thiếu; câu → xếp từ thành câu ---------- */
+  /* câu dài: gộp thành tối đa 6 cụm, ưu tiên cắt ở dấu câu */
+  function pieces(text) {
+    const w = text.split(/\s+/).filter(Boolean).reduce((a, x) => (/^[–—-]$/.test(x) && a.length ? a[a.length - 1] += ' ' + x : a.push(x), a), []);
+    if (w.length <= 10) return w;
+    let p = text.split(/(?<=[.!?,;:])\s+/).filter(Boolean);
+    while (p.length > 6) { let k = 0; for (let i = 1; i < p.length - 1; i++) if ((p[i] + p[i + 1]).length < (p[k] + p[k + 1]).length) k = i; p.splice(k, 2, p[k] + ' ' + p[k + 1]); }
+    /* tránh cụm này là phần đầu của cụm kia ("I" và "I see"): bé chạm cụm nào cũng có vẻ đúng */
+    const clear = a => a.every((x, i) => a.every((y, j) => i === j || x === y || !y.startsWith(x + ' ')));
+    if (p.length >= 4 && clear(p)) return p;
+    const cut = n => Array.from({ length: n }, (_, i) => w.slice(Math.round(i * w.length / n), Math.round((i + 1) * w.length / n)).join(' '));
+    return [6, 5, 4, 3].map(cut).find(clear) || cut(5);
+  }
+  async function build() {
+    const L = C.lines; total = L.length; let i = 0, press = () => {};
+    const cap = /\/(movers|flyers)-/.test(location.pathname) ? 8 : 5;
+    if (L.some(l => !l.img)) VN = await loadJ('assets/vi/map.json', VN);
+    const show = async () => {
+      setProg(i, L.length); stage.innerHTML = '';
+      const l = L[i], word = l.text.split('/')[0].trim(), spelling = word.split(/\s+/).length <= 2, sb = spk(l.audio);
+      /* parts: mỗi phần là chữ cho sẵn (give) hoặc ô trống cần điền */
+      let parts;
+      if (spelling) {
+        const ch = [...word.replace(/[.!?]+$/, '')], can = ch.map((c, k) => k).filter(k => /[a-z]/i.test(ch[k]));
+        const inner = can.length > 2 ? can.filter(k => k > 0) : can, n = Math.min(cap, inner.length, Math.max(2, Math.ceil(can.length * .6)));
+        const hide = new Set(shuffle(inner).slice(0, n));
+        parts = ch.map((c, k) => ({ t: c, give: !hide.has(k) }));
+      } else parts = pieces(l.text).map(t => ({ t, give: false }));
+      const need = parts.filter(p => !p.give); let pos = 0, first = true, miss = 0, over = false;
+      const k = keyOf(l.text), vi = l.img ? '' : (VN.fix[k] || VN.words[k] || '');
+      put(l.img ? el('img', { class: 'big', src: I(l.img), alt: '', style: 'height:min(28vh,230px)' }) : null,
+        el('div', { class: 'nav', style: 'margin-top:4px' }, sb, vi ? el('span', { class: 'bd-vi' }, vi) : null));
+      const row = el('div', { class: spelling ? 'bd-w' : 'bd-s' });
+      parts.forEach(p => { p.box = el('span', { class: p.give ? (p.t === ' ' ? 'sp' : 'gv') : 'gap' }, p.give ? p.t : '\u00a0'); if (!p.give && !spelling) p.box.style.minWidth = '56px'; row.append(p.box); });
+      const bank = el('div', { class: 'letters' });
+      const mark = () => row.querySelectorAll('.gap').forEach(g => g.classList.toggle('now', need[pos] && need[pos].box === g));
+      const tap = async (b, t) => {
+        if (over || b.classList.contains('used')) return;
+        if (t === need[pos].t) {
+          b.classList.add('used'); const x = need[pos].box; x.textContent = t; x.classList.add('f'); pos++; miss = 0;
+          bank.querySelectorAll('.tip').forEach(y => y.classList.remove('tip')); mark();
+          if (pos < need.length) return;
+          over = true; if (first) score++; log(l.img, l.text, first); setStars();
+          await say(l.audio, sb); await say('f-good'); i++; i < L.length ? show() : finish();
+        } else {
+          first = false; miss++; b.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], 300);
+          if (miss === 1) bad();
+          if (miss >= 2) { const h = [...bank.children].find(y => !y.classList.contains('used') && y.textContent === need[pos].t); if (h) h.classList.add('tip'); }
+        }
+      };
+      let mix = shuffle(need); for (let r = 0; r < 9 && need.length > 1 && mix.every((p, j) => p.t === need[j].t); r++) mix = shuffle(need);
+      mix.forEach(p => { const b = el('button', { class: spelling ? 'lt' : 'wt', type: 'button' }, p.t); b.addEventListener('click', () => tap(b, p.t)); bank.append(b); });
+      press = key => { if (!spelling || over) return; const b = [...bank.children].find(y => !y.classList.contains('used') && y.textContent.toLowerCase() === key.toLowerCase()); if (b) tap(b, b.textContent); };
+      put(row, bank, el('div', { class: 'bd-n' }, `${i + 1} / ${L.length}`)); mark();
+      await say(l.audio, sb);
+    };
+    addEventListener('keydown', e => { if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !document.querySelector('.cel')) press(e.key); });
+    show();
+  }
+
+  /* ---------- HEAR (thay Speakable cũ cho bé chưa biết đọc): nghe vài câu, chạm tranh theo thứ tự nghe được ---------- */
+  function hear() {
+    const R = C.rounds; total = R.reduce((a, r) => a + r.length, 0); let r0 = 0, done = 0;
+    const show = async () => {
+      stage.innerHTML = ''; setProg(done, total);
+      const L = R[r0]; let pos = 0, first = true, busy = false, run = 0;
+      const row = el('div', { class: 'hr-row' }, L.map((c, k) => el('div', { class: 'hr-s' }, String(k + 1))));
+      const g = el('div', { class: 'grid', style: `--c:${L.length}` });
+      const sb = el('button', { class: 'spk', type: 'button', 'aria-label': 'Listen again' }, '🔊');
+      const playAll = async () => { const me = ++run; for (const [k, c] of L.entries()) { if (me !== run || !sb.isConnected) return; row.children[k].classList.add('on'); await say(c.audio, sb); row.children[k].classList.remove('on'); if (me !== run) return; await wait(350); } };
+      sb.addEventListener('click', playAll);
+      let mix = shuffle(L); for (let r = 0; r < 9 && mix.every((c, j) => c === L[j]); r++) mix = shuffle(L);
+      mix.forEach(c => {
+        const t = el('div', { class: 'tile', role: 'button' }, el('img', { src: I(c.img), alt: '' }));
+        t.addEventListener('click', async () => {
+          if (busy || t.classList.contains('done')) return; run++;
+          if (c === L[pos]) {
+            busy = true; t.classList.add('done'); const s = row.children[pos]; s.textContent = ''; s.append(el('img', { src: I(c.img), alt: '' })); s.classList.add('ok');
+            if (first) score++; log(c.img, c.text, first); setStars(); first = true; pos++; setProg(++done, total); await say(c.audio); busy = false;
+            if (pos === L.length) { await say('f-good'); r0++; r0 < R.length ? show() : finish(); }
+          } else { first = false; t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 450); bad(); }
+        });
+        g.append(t);
+      });
+      put(el('div', { class: 'nav', style: 'margin:0 0 12px' }, sb, row), g);
+      await playAll();
+    };
+    show();
+  }
+
+  const T = { flash, match, quiz, yesno, pairs, spell, order, speak, gram, build, hear };
   if (C.type === 'gram') {
     gram();
     let played = false; const go = () => { if (played) return; played = true; say(C.ins.audio); };
