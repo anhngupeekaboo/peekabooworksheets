@@ -30,7 +30,7 @@ table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}td,th
 tr:nth-child(even) td{background:#f6f8ff}.rule{background:#fff8d8;border-left:5px solid #FFDF5A;padding:6px 10px;border-radius:8px;margin:4px 0 8px}
 .pre{white-space:pre-line}.pl{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #d8def0;break-inside:avoid}.pl img{width:62px;height:62px;object-fit:contain;border-radius:10px;border:2px solid #FFDF5A;background:#fff;flex:none}
 .pl p{margin:0;font-size:16px}.vid{display:inline-flex;align-items:center;gap:8px;background:#E8412C;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;text-decoration:none;margin:4px 0 10px}
-.vid.off{background:#b9bfd3}.vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;font-weight:700;color:#7a2a1d}.ft{text-align:center;color:#7a819c;font-size:12.5px;padding:10px 0 24px}
+.vid.sh{background:#1d9e75}.vid.off{background:#b9bfd3}.vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;font-weight:700;color:#7a2a1d}.ft{text-align:center;color:#7a819c;font-size:12.5px;padding:10px 0 24px}
 @media print{body{background:#fff}.hd{position:fixed;top:0;left:0;right:0;border-radius:12px}.hd a,.hd button,.nav{display:none}
 .sp1{display:block;height:74px}.sp2{display:block;height:34px}.wm{width:120mm;max-width:none}
 .ft{position:fixed;bottom:0;left:0;right:0;padding:6px 0 0;border-top:2px solid #FFDF5A}main{margin:0;max-width:none;padding:0}section{box-shadow:none;border:1px solid #dfe4f3}
@@ -63,6 +63,52 @@ def vocab_days(text):
         elif out: out[-1][1].append(ln)
         else: out.append(('', [ln]))
     return out
+
+
+def wslug(t):
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:40] or 'x'
+
+
+def sentences(lines):
+    out = []
+    for ln in lines:
+        parts = [x.strip() for x in re.split(r'(?<=[.!?])\s+(?=[A-Z])', ln) if x.strip()]
+        out += parts if len(ln.split()) > 12 else [ln]
+    return [x for x in out if re.search(r'[A-Za-z]', x)]
+
+
+SHADOW_TTS = {}  # slug -> [{id,text}] còn thiếu audio
+
+
+def shadow_page(slug, n, name, lines, pics):
+    """Trang luyện Shadowing: tách bài thuyết trình mẫu thành từng câu, nghe – nói lại – thu giọng (dạng speak của sk.js)."""
+    adir = os.path.join(ROOT, 'kids', slug, 'audio')
+    words = sorted(pics, key=len, reverse=True)
+    L = []
+    for t in sentences(lines):
+        aid = 'p-' + wslug(t)
+        if not os.path.exists(os.path.join(adir, aid + '.mp3')): SHADOW_TTS.setdefault(slug, []).append({'id': aid, 'text': t})
+        j = os.path.join(adir, aid + '.json')
+        bounds = json.load(open(j))['words'] if os.path.exists(j) else []
+        ws, wi = [], 0
+        for tok in t.split():
+            core = re.sub(r"[^\w']", '', tok).lower(); k = wi
+            while k < len(bounds) and re.sub(r"[^\w']", '', bounds[k][0]).lower() != core: k += 1
+            if k < len(bounds): b = bounds[k]; wi = k + 1
+            else: b = [tok, 0, 0]
+            ws.append([tok, b[1], b[2]])
+        low = t.lower(); w = next((w for w in words if re.search(r'\b' + re.escape(w) + r'\b', low)), None)
+        L.append({'audio': aid, 'words': ws, **({'img': pics[w]} if w else {})})
+    if not L: return False
+    SK = {'title': 'Shadowing – ' + name, 'root': '../../../superkids/', 'aud': f'../../../kids/{slug}/audio/', 'img': f'../../../kids/{slug}/img/',
+          'ins': {'en': 'Listen and say. Read each sentence again.', 'vi': 'Con nghe từng câu của bài thuyết trình mẫu, rồi bấm 🎤 đọc lại thật to nhé.'},
+          'crumb': [['Nội dung bài học', '../' + str(n) + '.html#presentation']], 'emoji': '🎤', 'type': 'speak', 'lines': L}
+    d = os.path.join(ROOT, 'noidung', slug, f'{n}-shadowing'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+        '<!DOCTYPE html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f'<title>Shadowing – {E(name)} · Peekaboo</title>\n<link rel="icon" href="../../../superkids/assets/logo-icon.png">\n<link rel="stylesheet" href="../../../superkids/assets/sk.css">\n</head>\n<body>\n'
+        f'<script>window.SK = {json.dumps(SK, ensure_ascii=False)};</script>\n<script src="../../../superkids/assets/sk.js"></script>\n<script src="../../../lookup/lookup.js" defer></script>\n</body>\n</html>\n')
+    return True
 
 
 def day_nums(d):
@@ -131,6 +177,8 @@ def build():
                     if w: pic = f'<img src="{img(pics[w])}" alt="">'
                 pb += f'<div class=pl>{pic}<p>{E(ln)}</p></div>'
             if not pres: pb += '<p>Đang cập nhật.</p>'
+            has_sh = shadow_page(slug, n, f'{book} · {t["topic"]}', pres, pics)
+            if has_sh: pb = pb.replace('<p class=vg>', f'<a class="vid sh" href="{n}-shadowing/">🎤 Luyện Shadowing từng câu</a><p class=vg>', 1)
             name = f'{book} · Unit {n}: {t["topic"]}'
             dr = f'Day {t["from"]}–{t["to"]}'
             body = (f'<img class=wm src="../../superkids/assets/logo.png" alt="">'
@@ -145,7 +193,7 @@ def build():
                    f'<title>{E(name)} · Nội dung bài học · Peekaboo</title><link rel="icon" href="../../superkids/assets/logo-icon.png">'
                    f'<style>{CSS}</style></head><body>{body}</body></html>')
             open(os.path.join(ROOT, 'noidung', slug, f'{n}.html'), 'w', encoding='utf-8').write(doc)
-            MAP.setdefault(slug, []).append({'from': t['from'], 'to': t['to'], 'n': n, 'topic': t['topic'], 'pres': pres[:3], 'vids': vs})
+            MAP.setdefault(slug, []).append({'from': t['from'], 'to': t['to'], 'n': n, 'topic': t['topic'], 'pres': pres[:3], 'vids': vs, 'sh': has_sh})
             links += f'<a href="{slug}/{n}.html">Unit {n}: {E(t["topic"])}<small>Day {t["from"]}–{t["to"]}</small></a>'
         idx += f'<section><h2>{E(book)}</h2><div class=nav>{links}</div></section>'
     json.dump(MAP, open(os.path.join(ROOT, 'noidung', 'map.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -158,3 +206,9 @@ def build():
 
 if __name__ == '__main__':
     build()
+    if SHADOW_TTS:  # tạo audio còn thiếu (giọng theo cấp độ), rồi sinh lại để có mốc tô chữ
+        import subprocess, tempfile
+        for slug, items in SHADOW_TTS.items():
+            f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(list({x['id']: x for x in items}.values()), f); f.close()
+            subprocess.run([sys.executable, os.path.join(ROOT, 'superkids/_src/tts.py'), os.path.join(ROOT, 'kids', slug, 'audio'), f.name], check=False)
+        SHADOW_TTS.clear(); build()

@@ -72,6 +72,7 @@
     '.pka-lk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pka-lk a{display:block;padding:10px 12px;border-radius:14px;background:#33479C;color:#fff;text-decoration:none}.pka-lk a b{display:block;font-size:14.5px;color:#FFDF5A}.pka-lk a span{font-size:12.5px}' +
     '.pka-pr{background:#f6f8ff;border-left:4px solid #33479C;border-radius:10px;padding:6px 12px;margin-bottom:8px}.pka-pr p{margin:3px 0;font-size:14px}.pka-pres .pka-row{flex-wrap:wrap;gap:6px}.pka-pres a.pka-b{text-decoration:none;display:inline-block}.pka-vd{background:#E8412C!important;color:#fff!important}' +
     '.pka-vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;margin:6px 0 8px;font-size:14px;font-weight:700;color:#7a2a1d}' +
+    '.pka-shd{background:#1d9e75!important;color:#fff!important}' +
     '.pka-past{margin:10px 0}.pka-past summary{cursor:pointer;font-weight:800;color:#33479C;font-size:15px}' +
     '.pka-myhub{max-width:760px;margin:20px auto;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 3px 14px #33479c22}.pka-myhub h3{margin:0;color:#33479C}.pka-myhub .pka-mybox{max-height:none}' +
     '@media(max-width:520px){.pka-lk{grid-template-columns:1fr}}' +
@@ -225,6 +226,7 @@
         u.pres.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '<p>…</p></div>' +
         '<div class="pka-vg">🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club cho cô xem với nha. Cố gắng lên!</div><div class="pka-row">' +
         '<a class="pka-b" href="' + page + '#presentation">📄 Xem cả bài thuyết trình</a>' +
+        (u.sh ? '<a class="pka-b pka-shd" href="' + ROOT + 'noidung/' + m[1] + '/' + u.n + '-shadowing/">🎤 Luyện Shadowing từng câu</a>' : '') +
         (u.vids || []).map(function (v) { return '<a class="pka-b pka-vd" target="_blank" rel="noopener" href="' + esc(v[1]) + '">▶ ' + esc(v[0]) + '</a>'; }).join('') +
         (u.vids && u.vids.length ? '' : '<span class="pka-mz">Video mẫu đang cập nhật</span>') + '</div>';
     });
