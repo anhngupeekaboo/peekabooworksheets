@@ -25,7 +25,7 @@ CSS = """body{font-weight:400;line-height:normal;font-family:'Times New Roman',T
 table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px solid #9aa;padding:8px 10px;vertical-align:top;white-space:normal;word-break:break-word}
 .h1{background:#33479C;color:#fff;font-weight:700;font-size:20pt;padding:0}.h1 div{display:flex;align-items:center;gap:16px;padding:10px 16px}.h1 img.lg{height:70px;border-radius:10px}.h1 .t{flex:1;text-align:center}.h1 .t small{display:block;font-size:13pt;color:#FFDF5A}.h1 img.m{height:86px;margin:-6px 0 -14px}
 .h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}
-th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}
+th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
 td a{color:#0b57d0}.new{background:#eaf7ea}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 @media print{.hd,.tabs{display:none}}"""
 TABS = [('Lesson plan', './', '#F7921D'), ('Bài tập', '../kids/', '#E2475F'), ('SuperKids', '../superkids/', '#2E9E4F'), ('Giáo viên', '../giaovien/', '#7A4BC2')]
