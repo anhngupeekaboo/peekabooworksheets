@@ -30,6 +30,9 @@
    "guids": [
     "2720c57ec14447ae8560dda250e9947d",
     "bc8138ac01024a3bb8b80ec39b3b7265"
+   ],
+   "gram": [
+    "st_describe"
    ]
   },
   {
@@ -40,6 +43,9 @@
    "guids": [
     "128ad1644d6e4bff8121a463837785d0",
     "dabb3ca68f254868890b3ba4fd7dfcb0"
+   ],
+   "gram": [
+    "st_describe"
    ]
   },
   {
@@ -50,6 +56,9 @@
    "guids": [
     "9273edbc966c43cfbc5d76accbca2c97",
     "15881b4d12434be18b383696d0710b16"
+   ],
+   "gram": [
+    "st_describe"
    ]
   },
   {
@@ -66,7 +75,10 @@
     "15881b4d12434be18b383696d0710b16"
    ],
    "review": true,
-   "pres": true
+   "pres": true,
+   "gram": [
+    "st_describe"
+   ]
   },
   {
    "day": "9-10",
@@ -81,6 +93,9 @@
     "404c78614d9045b5808235a51de1f934",
     "a0eddf38e6a543329b1aa4a5c3557ee8",
     "411271924801442ab2c88dedf13d98e7"
+   ],
+   "gram": [
+    "st_animals"
    ]
   },
   {
@@ -92,6 +107,9 @@
     "e18590d4e323417e8f5442e8f96360fd",
     "8b5a32d069344ba29d6b3a1667c0dccb",
     "66c3068c198d42098670028e13e3321d"
+   ],
+   "gram": [
+    "st_animals"
    ]
   },
   {
@@ -103,6 +121,9 @@
     "784da613aa494a62b3cdf662966f225c",
     "ebb2c5c86ac54d86a6aae90293c8d6bc",
     "9063afbb086c4fdc8806d7a1702d9902"
+   ],
+   "gram": [
+    "st_animals"
    ]
   },
   {
@@ -127,7 +148,10 @@
     "f725f3be5439408ea7d2e1f86f834d81"
    ],
    "review": true,
-   "pres": true
+   "pres": true,
+   "gram": [
+    "st_animals"
+   ]
   },
   {
    "day": "17-18",
@@ -142,6 +166,9 @@
     "b9eec7f0796c475389130c742b67bb88",
     "e32ff17a3dd74489be98823fffae606a",
     "59ec134e7d274f38834d0db6fd9a287e"
+   ],
+   "gram": [
+    "st_food"
    ]
   },
   {
@@ -155,6 +182,9 @@
     "0bb00811d4cc42e992592ff3019d3eb9",
     "c639fe2920654e8a99cae7d4879b352c",
     "e29f658847d34b5aa0fc61fb3497fd9a"
+   ],
+   "gram": [
+    "st_food"
    ]
   },
   {
@@ -176,7 +206,10 @@
     "c639fe2920654e8a99cae7d4879b352c",
     "e29f658847d34b5aa0fc61fb3497fd9a"
    ],
-   "review": true
+   "review": true,
+   "gram": [
+    "st_food"
+   ]
   },
   {
    "day": "23-24",
@@ -198,7 +231,10 @@
     "e29f658847d34b5aa0fc61fb3497fd9a"
    ],
    "review": true,
-   "pres": true
+   "pres": true,
+   "gram": [
+    "st_food"
+   ]
   }
  ],
  "pres": {
