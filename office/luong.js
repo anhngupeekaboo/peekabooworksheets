@@ -2,6 +2,7 @@
    Số liệu do Apps Script tính (luong_ trong assign/apps-script.gs) và chỉ trả về khi đúng mã.
    Mã không lưu vào trình duyệt: chỉ nằm trong biến khi mục này đang mở, rời mục là mất. */
 (function () {
+  var LOGO = new URL('../assets/home/logo.png', document.currentScript ? document.currentScript.src : location.href).href;
   var el = function (t, a, k) {
     var e = document.createElement(t);
     for (var x in a || {}) { if (x.slice(0, 2) === 'on') e[x] = a[x]; else e.setAttribute(x, a[x]); }
@@ -23,15 +24,18 @@
     '.lg-lv{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:300px;margin:auto}.lg-lv span{background:#cfe6da;color:#0b3b25;border:1px solid #a9d3bf;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:800;white-space:nowrap}.lg-lv .lo{background:#fff1cc;color:#4d3800;border-color:#ffe08a}' +
     '.lg-pb{all:unset;cursor:pointer;display:block;width:fit-content;margin:6px auto 0;color:#33479C;font-weight:800;font-size:13px;text-decoration:underline;padding:4px}.lg-pb:focus-visible{outline:2px solid #33479C;border-radius:6px}' +
     '.lg-ft{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #ccc;margin-top:20px;padding-top:10px;font-size:12px;font-weight:800;color:#4b5363}' +
-    '.lg-p{border:2px solid #c9a53a;border-radius:16px;padding:20px 24px;margin:14px 34px 0}.lg-p h4{color:#9e5c05;font-size:13.5px;margin:18px 0 6px;text-transform:uppercase}.lg-pt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #ddd;padding-bottom:14px;margin-bottom:14px}.lg-pt b{display:block;color:#9e5c05;font-size:19px;font-weight:900}.lg-pt span{font-size:12.5px;color:#555}.lg-pt i{font-style:normal;font-weight:900;font-size:13px;color:#fff;background:#9e5c05;border-radius:999px;padding:5px 14px;white-space:nowrap;flex-shrink:0}' +
-    '.lg-who{display:flex;justify-content:space-between;gap:12px}.lg-who small{display:block;color:#666;font-size:12.5px}.lg-who b{font-weight:400;font-size:22px;color:#8a5200;white-space:nowrap}.lg-who div:last-child{text-align:right}.lg-who div:last-child b{font-weight:900;font-size:14px;color:#1f1f1f;white-space:normal}' +
-    '.lg-u{width:100%;border-collapse:collapse;font-size:13px}.lg-u th{background:#cfe0ff;padding:7px 6px;text-align:left}.lg-u td,.lg-u th{border-left:1px solid #e3e3ea;border-right:1px solid #e3e3ea}.lg-u td{padding:6px;vertical-align:top}.lg-u .mid{text-align:center}.lg-u .n{text-align:right;white-space:nowrap;font-weight:800}.lg-u.x th{background:#f5f5fb}.lg-u small{display:block;color:#666;font-size:12px}.lg-u em{font-style:normal;color:#9e5c05}.lg-u .t{color:#9e5c05;font-weight:900}.lg-u .q{display:inline-block;background:#cfe6da;color:#0b5a35;border-radius:999px;font-size:10.5px;font-weight:900;padding:0 8px}.lg-u .q.lo{background:#fff1cc;color:#6b4a00}' +
-    '.lg-sum{background:#f7f7fc;border:1px solid #e9e9f3;border-radius:10px;padding:14px 18px;margin-top:14px}.lg-sum p{display:flex;justify-content:space-between;gap:10px;margin:4px 0}.lg-sum .big{border-top:1px solid #ddd;margin-top:10px;padding-top:10px;font-size:21px}.lg-sum .big span:last-child{color:#137a4c;white-space:nowrap}.lg-sum em{font-size:12.5px;color:#444}.lg-print{display:none}' +
+    /* phiếu lương Mẫu 1: trang 1 tổng hợp, trang 2 chi tiết từng buổi */
+    '.lg-f,.lg-f *{box-sizing:border-box}.lg-f{padding:26px 30px}.lg-f p,.lg-f h1,.lg-f h4{margin:0}.lg-ft1{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:4px solid #F5931E;padding-bottom:12px}.lg-ft1 img{height:54px}.lg-ft1 div{text-align:right}.lg-ft1 h1{font:800 26px/1.15 "Baloo 2",Nunito,sans-serif;color:#33479C}' +
+    '.lg-hi{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:18px 0;background:#33479C;color:#fff;border-radius:16px;padding:16px 22px}.lg-hi b{display:block;font:800 25px/1.3 "Baloo 2",Nunito,sans-serif}.lg-hi div:last-child{text-align:right}.lg-hi div:last-child b{font-size:34px;color:#FFD84D;white-space:nowrap}.lg-hi i{font-size:12.5px}' +
+    '.lg-f h4{color:#33479C;font-size:16px;margin:16px 0 6px}.lg-u{width:100%;border-collapse:collapse}.lg-u th{background:#33479C;color:#fff;text-align:left;padding:8px 10px;font-size:13px;white-space:nowrap}.lg-u td{padding:7px 10px;border-bottom:1px solid #e2e6f3}.lg-u .mid{text-align:center}.lg-u .n{text-align:right;white-space:nowrap}' +
+    '.lg-sum{margin:16px 0 20px;border:2px solid #dfe4f5;border-radius:14px;padding:12px 20px}.lg-sum p{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.lg-sum .big{border-top:2px solid #F5931E;margin-top:6px;padding-top:8px;font-size:18px;font-weight:800}.lg-sum .big b{color:#b85f00;white-space:nowrap}' +
+    '.lg-sg{display:flex;justify-content:space-between;text-align:center;padding:0 50px 80px}.lg-sg b{display:block}.lg-dt{border-top:4px solid #F5931E;padding-top:6px;margin-top:10px}.lg-2c{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.lg-2c .lg-u{font-size:12.5px}.lg-2c .lg-u th{padding:6px 5px;font-size:11.5px}.lg-2c .lg-u td{padding:4px 5px;white-space:nowrap}.lg-2c .lg-u td.lop{white-space:normal}.lg-2c small{display:block;color:#7a4300;font-size:11px;font-weight:800}.lg-2c .t td{background:#fff3c4}.lg-key{font-size:12.5px;color:#4b5363;margin:0 0 8px!important}' +
+    '.lg-print{display:none}' +
     '@media screen and (max-width:760px){.lg-s{padding:10px}.lg-k{grid-template-columns:1fr 1fr;gap:8px}.lg-k>div{padding:10px;gap:8px}.lg-k i{display:none}.lg-k b{font-size:17px}.lg-big thead{display:none}.lg-big .lg-t,.lg-big tbody{display:block}.lg-big tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px;border-bottom:2px solid #f3e6bd}.lg-big tr:last-child{border-bottom:0}.lg-big td{display:block;padding:0;border:0;text-align:left}' +
     '.lg-big td.n{grid-column:1/-1;text-align:left}.lg-big td[data-l]:before{content:attr(data-l) ": ";color:#5c5c5c;font-size:13px;font-weight:400}.lg-big td.lvc{grid-column:1/-1;order:9}.lg-big .lg-lv{justify-content:flex-start;max-width:none;margin:4px 0}.lg-big .lg-vt,.lg-big .lg-ch,.lg-big .lg-cx{display:inline-block;margin:0 0 0 6px}.lg-big .lg-pb{margin:2px 0 0}.lg-big .sumc{grid-column:1/-1;order:8;font-size:18px;font-weight:900}.lg-big .sumc:before{font-size:15px!important}' +
-    '.lg-dlg{padding:10px}.lg-dlg .lg-s{padding:0}.lg-p{margin:10px 0 0;padding:12px 10px}.lg-u{font-size:12px}.lg-u td,.lg-u th{padding-left:4px;padding-right:4px}.lg-pt b{font-size:16px}.lg-sum{padding:10px}.lg-sum .big{font-size:18px}.lg-hd{padding:10px 12px;flex-direction:column;align-items:flex-start;gap:4px}.lg-hd div:last-child{text-align:left}.lg-hd small{display:inline;margin-left:8px}.lg-hd b{font-size:15px}.lg-hd span{font-size:12px}}' +
-    '@media print{@page{size:A4;margin:9mm}body.lg-pr>*:not(.lg-print){display:none!important}body.lg-pr{background:#fff!important}body.lg-pr .lg-print{display:block}.lg-print .lg-s{padding:0;border-radius:0;break-after:page;font-size:12.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lg-print .lg-s:last-child{break-after:auto}.lg-print .lg-p{margin:12px 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.lg-print .lg-pb{display:none}' +
-    '.lg-s tr,.lg-sum,.lg-ft,.lg-k{break-inside:avoid}.lg-print .lg-k b{font-size:16px}.lg-print .lg-k i{display:none}.lg-print .lg-t td{padding:6px 3px}.lg-print .lg-t th{font-size:9.5px;padding:7px 3px;white-space:normal}.lg-print .lg-t .n{font-size:11.5px;padding-right:6px}.lg-print .lg-t th.n{font-size:9.5px}.lg-print .lg-lv span{font-size:9px;padding:1px 4px}.lg-print .lg-u td{padding:2px 6px;font-size:11.5px}.lg-print .lg-u.x small{display:inline;margin-left:6px;font-size:10.5px}.lg-print .lg-u.x br{display:none}.lg-print .lg-u .q{margin-left:4px;font-size:9px;padding:0 5px}.lg-print .lg-u.x td{white-space:nowrap}.lg-print .lg-lv{gap:3px;max-width:224px}.lg-print .lg-nm{font-size:13px}.lg-print .lg-p h4{margin:10px 0 4px}}';
+    '.lg-dlg{padding:10px}.lg-dlg .lg-s{padding:0}.lg-dlg .lg-f{padding:4px}.lg-ft1 img{height:38px}.lg-ft1 h1{font-size:20px}.lg-hi{flex-direction:column;align-items:flex-start;padding:14px 16px;gap:8px}.lg-hi div:last-child{text-align:left}.lg-hi div:last-child b{font-size:30px}.lg-u td,.lg-u th{padding-left:5px;padding-right:5px}.lg-u{font-size:13px}.lg-sum{padding:10px 12px}.lg-sum .big{font-size:16px}.lg-sg{padding:0 6px 60px}.lg-2c{grid-template-columns:1fr;gap:0}.lg-2c>table+table thead{display:none}.lg-2c .lg-u{table-layout:fixed}.lg-2c .lg-u .a{width:26px}.lg-2c .lg-u .b{width:74px}.lg-2c .lg-u .c4{width:38px}.lg-2c .lg-u .n{width:66px}.lg-hd{padding:10px 12px;flex-direction:column;align-items:flex-start;gap:4px}.lg-hd div:last-child{text-align:left}.lg-hd small{display:inline;margin-left:8px}.lg-hd b{font-size:15px}.lg-hd span{font-size:12px}}' +
+    '@media print{@page{size:A4;margin:9mm}body.lg-pr>*:not(.lg-print){display:none!important}body.lg-pr{background:#fff!important}body.lg-pr .lg-print{display:block}.lg-print .lg-s{padding:0;border-radius:0;break-after:page;font-size:12.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lg-print .lg-s:last-child{break-after:auto}.lg-print .lg-f{font-size:13.5px}.lg-print .lg-dt{break-before:page;margin-top:0;border-top:0;padding-top:0}.lg-print .lg-dt h4{margin-top:0}.lg-print .lg-2c .lg-u td{padding:1.5px 5px;line-height:1.35}.lg-print .lg-2c .lg-u{font-size:12px}.lg-print .lg-dt+.lg-ft{margin-top:10px}.lg-print .lg-pb{display:none}' +
+    '.lg-s tr,.lg-sum,.lg-ft,.lg-k{break-inside:avoid}.lg-print .lg-k b{font-size:16px}.lg-print .lg-k i{display:none}.lg-print .lg-t td{padding:6px 3px}.lg-print .lg-t th{font-size:9.5px;padding:7px 3px;white-space:normal}.lg-print .lg-t .n{font-size:11.5px;padding-right:6px}.lg-print .lg-t th.n{font-size:9.5px}.lg-print .lg-lv span{font-size:9px;padding:1px 4px}.lg-print .lg-lv{gap:3px;max-width:224px}.lg-print .lg-nm{font-size:13px}}';
   var vnd = function (n) { return Number(n || 0).toLocaleString('vi-VN') + ' đ'; };
   var kk = function (n) { return Math.round(n / 1000) + 'K'; };
   var dm = function (s) { return s.slice(8, 10) + '/' + s.slice(5, 7); };
@@ -68,24 +72,33 @@
   function foot() { return el('div', { class: 'lg-ft' }, [el('span', {}, ['📍 85 Hoàng Hoa Thám, Phú Lợi, TP.HCM']), el('span', {}, ['📞 Hotline: 0888 54 51 59'])]); }
   var td = function (c, k) { return el('td', c ? { class: c } : {}, k); }, th = function (c, t) { return el('th', c ? { class: c } : {}, [t]); };
 
-  /* phiếu xác nhận chấm công & lương của 1 người */
+  /* phiếu lương của 1 người (Mẫu 1): trang 1 tổng hợp, trang 2 bảng chi tiết từng buổi */
   function slip(o, thang) {
-    var gv = o.vt === 'GV', row = function (a, b, c) { return el('p', c ? { class: c } : {}, [el('span', {}, [a]), c ? el('span', {}, [b]) : el('b', {}, [b])]); };
-    return el('article', { class: 'lg-s' }, [head('PHIẾU LƯƠNG & CHẤM CÔNG: ' + o.ten, thang), el('div', { class: 'lg-p' }, [
-      el('div', { class: 'lg-pt' }, [el('div', {}, [el('b', {}, ['PHIẾU XÁC NHẬN CHẤM CÔNG & LƯƠNG']), el('span', {}, ['Kỳ: ' + ky(thang) + ' • Bảng giá LUONG GV (≥6 HS / <6 HS)'])]), el('i', {}, [gv ? 'Giáo viên' : 'Trợ giảng'])]),
-      el('div', { class: 'lg-who' }, [el('div', {}, [el('small', {}, ['Họ tên:']), el('b', {}, [o.ten])]), el('div', {}, [el('small', {}, ['Phân bổ buổi dạy:']), el('b', {}, ['Tổng ' + o.n + 'b (≥6 HS: ' + o.hi + 'b • <6 HS: ' + o.lo + 'b)'])])]),
-      el('h4', {}, ['1. Tổng hợp theo cấp độ & mức sĩ số']),
-      el('table', { class: 'lg-u' }, [el('thead', {}, [el('tr', {}, [th('', 'Cấp độ'), th('mid', 'Mức sĩ số'), th('mid', 'Số buổi'), th('n', 'Đơn giá'), th('n', 'Thành tiền')])]),
-        el('tbody', {}, groups(o).map(function (g) { return el('tr', {}, [td('', [el('b', {}, [g.cd])]), td('mid', [g.pd ? 'Cố định' : g.hi ? '≥ 6 HS' : '< 6 HS']), td('mid', [el('b', {}, [g.n])]), td('n', [vnd(g.gia)]), td('n t', [vnd(g.n * g.gia)])]); }))]),
-      el('h4', {}, ['2. Chi tiết từng buổi ' + (gv ? 'dạy' : 'trợ giảng')]),
-      el('table', { class: 'lg-u x' }, [el('thead', {}, [el('tr', {}, [th('', '#'), th('', 'Ngày / Giờ'), th('', 'Lớp & Cấp độ'), th('mid', 'Sĩ số'), th('n', 'Thù lao')])]),
-        el('tbody', {}, o.ds.map(function (x, i) {
-          return el('tr', {}, [td('', [i + 1]), td('', [x.thu + ', ' + dm(x.ngay) + '/' + x.ngay.slice(0, 4), el('small', {}, [x.gio])]),
-            td('', [el('b', {}, [x.lop]), x.buoi === '' ? '' : ' [B' + x.buoi + ']', el('small', {}, [el('em', {}, [x.cd]), x.phong ? ' • ' + x.phong : ''])]),
-            td('mid', [x.hs + ' HS', el('br'), x.cd === 'Phụ đạo' ? null : el('span', { class: 'q' + (x.hs >= 6 ? '' : ' lo') }, [x.hs >= 6 ? '≥6' : '<6'])]),
-            td('n', [vnd(x.gia + x.bonus + x.ct), x.bonus ? el('small', {}, ['gồm bonus ' + kk(x.bonus)]) : null, x.ct ? el('small', {}, ['cộng/trừ ' + vnd(x.ct)]) : null])]);
-        }))]),
-      el('div', { class: 'lg-sum' }, [row('Tổng số buổi dạy:', o.n + ' buổi'), row('Lương tiết dạy:', vnd(o.tiet)), row('Bonus Video & Cộng/Trừ khác:', vnd(o.bonus + o.ct)), row('TỔNG THỰC LÃNH:', vnd(o.tong), 'big'), el('em', {}, ['Bằng chữ: ', el('b', {}, [chu(o.tong) + ' chẵn'])])])]), foot()]);
+    var gv = o.vt === 'GV', lop = {}, T = o.ds.filter(function (x) { return x.bonus; }), i = 1;
+    o.ds.forEach(function (x) { lop[x.lop] = 1; });
+    var top = function () { return el('div', { class: 'lg-ft1' }, [el('img', { src: LOGO, alt: 'Peekaboo English Center' }), el('div', {}, [el('h1', {}, ['PHIẾU LƯƠNG']), el('b', {}, ['Tháng ' + ml(thang)])])]); };
+    var row = function (t, n, c) { return el('p', c ? { class: c } : {}, [el('span', {}, [t]), el('b', {}, [vnd(n)])]); };
+    var part = function (a, from) {
+      return el('table', { class: 'lg-u' }, [el('thead', {}, [el('tr', {}, [th('a', '#'), th('b', 'Ngày'), th('lop', gv ? 'Lớp [buổi]' : 'Trợ giảng lớp'), th('mid c4', 'Sĩ số'), th('n', 'Tiền')])]),
+        el('tbody', {}, a.map(function (x, k) {
+          var note = [x.bonus ? (x.test ? 'TEST, ' : '') + 'bonus ' + kk(x.bonus) : '', x.ct ? (x.ct > 0 ? 'cộng ' : 'trừ ') + vnd(Math.abs(x.ct)) : ''].filter(Boolean).join(' · ');
+          return el('tr', x.bonus ? { class: 't' } : {}, [td('a', [from + k + 1]), td('b', [x.thu + ' ' + dm(x.ngay)]), td('lop', [el('b', {}, [x.lop]), x.buoi === '' ? '' : ' [' + x.buoi + ']', note ? el('small', {}, [note]) : null]),
+            td('mid c4', [x.cd === 'Phụ đạo' ? '–' : x.hs || '–']), td('n', [el('b', {}, [Number(x.gia + x.bonus + x.ct).toLocaleString('vi-VN')])])]);
+        }))]);
+    };
+    var half = Math.ceil(o.ds.length / 2);
+    return el('article', { class: 'lg-s lg-f' }, [top(),
+      el('div', { class: 'lg-hi' }, [el('div', {}, ['Họ tên', el('b', {}, [o.ten]), (gv ? 'Giáo viên' : 'Trợ giảng') + ' · ' + o.n + ' buổi · ' + Object.keys(lop).length + ' lớp']),
+        el('div', {}, ['Tổng thực lãnh', el('b', {}, [vnd(o.tong)]), el('i', {}, [chu(o.tong) + ' chẵn'])])]),
+      el('h4', {}, [i++ + '. Lương theo cấp độ']),
+      el('table', { class: 'lg-u' }, [el('thead', {}, [el('tr', {}, [th('', 'Cấp độ'), th('', 'Sĩ số'), th('mid', 'Số buổi'), th('n', 'Đơn giá'), th('n', 'Thành tiền')])]),
+        el('tbody', {}, groups(o).map(function (g) { return el('tr', {}, [td('', [el('b', {}, [g.cd])]), td('', [g.pd ? 'Giá cố định' : g.hi ? 'Từ 6 HS' : 'Dưới 6 HS']), td('mid', [g.n]), td('n', [vnd(g.gia)]), td('n', [el('b', {}, [vnd(g.n * g.gia)])])]); }))]),
+      T.length ? el('h4', {}, [i++ + '. Bonus buổi TEST']) : null,
+      T.length ? el('p', {}, [T.map(function (x) { return x.lop + (x.buoi === '' ? '' : ' [' + x.buoi + ']') + ' ngày ' + dm(x.ngay) + ': ' + kk(x.bonus); }).join(' · ')]) : null,
+      el('div', { class: 'lg-sum' }, [row(gv ? 'Lương tiết dạy' : 'Lương trợ giảng', o.tiet), row('Bonus video', o.bonus), row('Cộng / trừ khác', o.ct), row('TỔNG THỰC LÃNH', o.tong, 'big')]),
+      el('div', { class: 'lg-sg' }, [el('div', {}, [el('b', {}, ['Người nhận']), el('i', {}, ['(Ký, ghi rõ họ tên)'])]), el('div', {}, [el('b', {}, ['Người lập phiếu']), el('i', {}, ['(Ký, ghi rõ họ tên)'])])]),
+      el('div', { class: 'lg-dt' }, [el('h4', {}, [i + '. Chi tiết từng buổi: ' + o.ten + ', tháng ' + ml(thang)]), T.length ? el('p', { class: 'lg-key' }, ['Dòng màu vàng là buổi có bonus, số tiền đã gồm bonus.']) : null,
+        el('div', { class: 'lg-2c' }, [part(o.ds.slice(0, half), 0), half < o.ds.length ? part(o.ds.slice(half), half) : null])]), foot()]);
   }
   /* tờ bảng lương cả trung tâm */
   function sheet(j, thang, open) {
@@ -139,7 +152,8 @@
     unprint();
     var box = el('div', { class: 'lg-print' }, pages);
     document.body.append(box); document.body.classList.add('lg-pr');
-    window.print();
+    /* chờ logo tải xong rồi mới mở hộp thoại in */
+    Promise.all([].map.call(box.querySelectorAll('img'), function (m) { return m.complete ? 0 : new Promise(function (ok) { m.onload = m.onerror = ok; }); })).then(function () { if (box.isConnected) window.print(); });
   }
 
   var st;
