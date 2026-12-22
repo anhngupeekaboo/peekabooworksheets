@@ -109,7 +109,7 @@
     function pickDate(v) { date.value = v; paint(); box1.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     var h1 = el('h2', { class: 'pd-h' }), box1 = el('div', { class: 'pd-ca' });
     var h2 = el('h2', { class: 'pd-h' }, ['🗓 Lịch tuần (màu theo giáo viên)']), box2 = el('div', { class: 'pd-box pd-wk' });
-    home.append(tiles, el('div', { class: 'pd-hrow' }, [h1, el('label', { class: 'pd-m' }, ['📅 Xem ngày khác ', date])]), box1, h2, box2);
+    home.append(tiles, PKPnx(EP, u, p), el('div', { class: 'pd-hrow' }, [h1, el('label', { class: 'pd-m' }, ['📅 Xem ngày khác ', date])]), box1, h2, box2);
 
     function bar(c) {
       var total = +((c.lop.match(/-(\d+)-/) || [])[1]) || 24, pct = Math.min(100, Math.round(100 * (c.buoi || 0) / total));

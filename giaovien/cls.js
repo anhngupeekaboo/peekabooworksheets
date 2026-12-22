@@ -30,7 +30,7 @@
   function ended(c) {
     if (!isEnded(c)) return [];
     var hide = date(c.last); hide.setDate(hide.getDate() + 7);
-    return [el('p', { style: 'color:#c0392b' }, ['Course finished · hidden after ' + dm(hide)])];
+    return [el('p', { style: 'color:#c0392b' }, [hide < today() ? 'Course finished' : 'Course finished · hidden after ' + dm(hide)])];
   }
   /* Buổi test speaking sắp tới.
      c.test: ngày có chữ TEST trong file Lịch dạy (Apps Script trả về). Chưa xếp lịch thì ước tính theo
