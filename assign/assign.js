@@ -369,7 +369,6 @@
       '<div class="pka-who2">' + (who ? '👧 ' + esc(who) : '') + (A && A.c ? ' · ' + esc(clsName()) : '') + ' · ' + now.toLocaleDateString('vi-VN') + '</div>' +
       (pageImg ? '<img class="pka-pg" src="' + pageImg + '" alt="">' : rows.length ? '<ol class="pka-gl">' + rows.map(function (r) { return '<li class="' + (r.ok ? 'y' : 'n') + '"><span>' + esc(r.q).replace(/\[([^\]]*)\]/, '<u>$1</u>') + '</span><b>' + (r.ok ? '✔' : '✘') + '</b></li>'; }).join('') + '</ol>' :
         '<div class="pka-it" style="grid-template-columns:repeat(' + (items.length > 12 ? 6 : items.length > 6 ? 5 : 4) + ',1fr)">' + items.map(function (x) { return '<div class="' + (x.ok ? 'y' : 'n') + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : '') + '<span>' + esc(x.text) + '</span><em>' + (x.ok ? '✔' : '✘') + '</em></div>'; }).join('') + '</div>') +
-      (hashtags() ? '<div class="pka-ht">' + esc(hashtags().replace(/\n/g, ' ')) + '</div>' : '') +
       '<div class="pka-ft">Peekaboo English Center · Children English Club - Binh Duong</div>';
     return d;
   }

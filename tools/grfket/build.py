@@ -117,13 +117,13 @@ def bai2(lv, b):
                        f'<div class="def">{e(v[2])}</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">{i+1}. {e(v[0])}</span> – {e(v[2])} (<i>{e(v[3])}</i>)</div></div>'
                        for i, v in enumerate(order))
         words = [v[0] for v in grp]
-        body += (f'<section class="card">\n<h2><span class="tag">Lượt {k+1}</span> Word ↔ Definition – {len(grp)} từ</h2>\n'
+        body += (f'<section class="card">\n<h2><span class="tag">Lượt {k+1}</span> Matching – {len(grp)} từ</h2>\n'
                  f'<div class="rub"><p>👉 Bấm vào một <b>từ</b> trong khung vàng rồi bấm vào <b>ô trống</b> cạnh định nghĩa đúng (máy tính có thể <b>kéo thả</b>). Bấm vào ô đã điền để trả từ về khung.</p>{FLOW_RUB}</div>\n'
                  f'<div class="wbank" id="wb{k}"><span class="lbl">🧩 Word Bank – {len(grp)} từ</span></div>\n<div class="mlist">{rows}</div>\n<div id="fm{k}"></div>\n</section>\n')
         script += (f"{{const b=PK.wordBank(document.getElementById('wb{k}'),{json.dumps(words, ensure_ascii=False)});\n"
                    f"const it=[...document.querySelectorAll('.slot[data-k=\"{k}\"]')].map(s=>b.slot(s,[s.dataset.a],s.parentElement.querySelector('.fb')));\n"
                    f"PK.flow(document.getElementById('fm{k}'),it,{{unit:'từ',onStage:s=>{{if(s==='first')b.unpick()}}}});}}\n")
-    return page(lv, b, 2, 'Matching – Word ↔ Definition', 'Nối từ với định nghĩa tiếng Anh', '🧩', body, script)
+    return page(lv, b, 2, 'Matching', 'Nối từ với định nghĩa tiếng Anh', '🧩', body, script)
 
 # ---------------------------------------------------------------- Bài 3 Grammar
 def mcq_json(qs):
@@ -314,7 +314,7 @@ def pdf_html(lv, b):
         order = shuffled(grp, f'{lv}{b["days"]}{k}')
         m += '<div class="rd"><div class="wb">' + ''.join(f'<span>{e(v[0])}</span>' for v in sorted(grp, key=lambda v: v[0].lower())) + '</div>'
         m += ''.join(f'<div class="mr"><span class="n">{i+1}</span><span class="bx"></span><span>{e(v[2])}</span></div>' for i, v in enumerate(order)) + '</div>'
-    S.append(f'<div class="sec"><h2><span class="t">Bài 2</span> Matching – Word ↔ Definition</h2><div class="rub">Viết từ trong khung vào chỗ trống cạnh định nghĩa đúng.</div>{m}</div>')
+    S.append(f'<div class="sec"><h2><span class="t">Bài 2</span> Matching</h2><div class="rub">Viết từ trong khung vào chỗ trống cạnh định nghĩa đúng.</div>{m}</div>')
     g = b['gram']
     mc = ''.join(f'<div class="q"><span class="qn">{i+1}</span>{re.sub("___", "<span class=bl></span>", q[0])}<div class="opts">' +
                  ''.join(f'<span><b>{"ABC"[j]}</b> {e(o)}</span>' for j, o in enumerate(q[1])) + '</div></div>' for i, q in enumerate(g['mcq']))
