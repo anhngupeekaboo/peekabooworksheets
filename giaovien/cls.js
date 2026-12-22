@@ -49,11 +49,13 @@
   function testTag(c) {
     var t = nextTest(c); if (!t) return [];
     var wd = t.d.toLocaleString('en', { weekday: 'short' });
-    return [el('div', { class: 'tst' + (t.sure ? '' : ' est'), title: t.sure ? 'From the teaching schedule' : 'Not in the schedule yet: estimated for lesson ' + t.at },
+    /* màu theo tiến độ khóa (buổi đã học / tổng buổi): dưới 50% vàng, 50–79% cam, từ 80% đỏ */
+    var n = +c.buoi || 0, tt = total(c) || 24, p = n / tt, lvl = p >= .8 ? 'r' : p >= .5 ? 'o' : 'y';
+    return [el('div', { class: 'tst tst-' + lvl + (t.sure ? '' : ' est'), title: t.sure ? 'From the teaching schedule' : 'Not in the schedule yet: estimated for lesson ' + t.at },
       ['Speaking test', el('b', {}, [(t.sure ? '' : '~ ') + wd + ' ' + dm(t.d)])])];
   }
   function card(c, links) {
-    return el('div', { class: 'cc' }, [el('div', { class: 'top' }, [el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])].concat(testTag(c)))]
+    return el('div', { class: 'cc' }, [el('div', { class: 'top tst-first' }, testTag(c).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))]
       .concat(lessons(c), ended(c), resBox(c), links));
   }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
@@ -140,5 +142,12 @@
       var k = document.getElementById('leg'); if (k) k.replaceChildren(legend());
     }).catch(function () {});
   }
+  (function () {   /* nhãn Speaking test đứng đầu tên lớp, màu vàng → cam → đỏ theo tiến độ khóa */
+    var st = document.createElement('style');
+    st.textContent = '.top.tst-first{justify-content:flex-start;gap:12px}.top.tst-first .tst{margin:0;order:-1}' +
+      '.tst.tst-y{background:#FFD84D;color:#33479C}.tst.tst-o{background:#F5931E;color:#fff}.tst.tst-r{background:#C8102E;color:#fff}' +
+      '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
+    document.head.appendChild(st);
+  })();
   window.PKC = { loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, card: card, nextTest: nextTest, isEnded: isEnded };
 })();
