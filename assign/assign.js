@@ -1,8 +1,8 @@
 /* Peekaboo – Giao bài (assignment mode).
    Loaded on every page by lookup/lookup.js.
 
-   Teacher: the 📤 Giao bài button makes a link to the current page to send to
-   students. The link carries the class, the assignment name and the teacher's
+   Office (signed in at office/): the 📤 Giao bài button makes a link to the current
+   page to send to students. Teachers (🔑) do not see it. The link carries the class, the assignment name and the teacher's
    Google Sheet (an Apps Script web app, see assign/apps-script.gs).
 
    Student: opening that link asks for the Vietnamese full name + nickname once,
@@ -74,8 +74,11 @@
     '.pka-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}' +
     '.pka-nm{border:2px solid #cfe9e0;background:#f4fffb;border-radius:14px;padding:10px 8px;cursor:pointer;font:inherit;text-align:center;color:#0f6e59}' +
     '.pka-nm:hover{border-color:#ff9bb8;background:#fff}.pka-nm b{display:block;font-size:18px}.pka-nm small{color:#6b6784}' +
+    '.pka-vbar{position:fixed;left:0;right:0;top:0;z-index:2147483200;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;background:#32469D;color:#fff;font:700 15px/1.3 "Nunito",system-ui,sans-serif;padding:9px 14px}.pka-vbar span{flex:1}.pka-vbar button{font:800 14px/1 "Nunito",sans-serif;background:#FFD204;color:#22264A;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}' +
+    'html.pka-view body{box-sizing:border-box;max-width:210mm!important;margin:0 auto!important;padding:70px 10mm 40px!important;background:#fff!important;-webkit-user-select:none;user-select:none}html.pka-view .pka-tbar{display:none!important}' +
+    '@media print{html.pka-np body{display:none!important}html.pka-bw{filter:grayscale(1)}.pka-vbar{display:none!important}}' +
     '@media print{.pka-fab,.pka-bar,.pka-bg,.pka-gv,.pka-tbar{display:none!important}}';
-  function addCss() { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
+  function addCss() { var s = document.createElement('style'); s.setAttribute('data-pka', ''); s.textContent = css; document.head.appendChild(s); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function modal(html) {
@@ -207,7 +210,7 @@
       var w = document.documentElement.scrollWidth, h = document.body.scrollHeight;
       var scale = Math.max(.5, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(15e6 / (w * h))));
       return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
-        return ms.domToBlob(document.body, { scale: scale, width: w, height: h, backgroundColor: '#fff7fb', type: 'image/png',
+        return ms.domToBlob(document.body, { scale: scale, width: w, height: h, backgroundColor: '#fff7fb', style: { margin: '0' }, type: 'image/png',
           filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv'))); } });
       });
     }).then(function (blob) {
@@ -587,6 +590,9 @@
   /* Teacher mode lasts only for this tab (sessionStorage): closing the tab or the browser
      asks for the password again. Clear the old remembered flag left by earlier versions. */
   try { LS.removeItem(GV); } catch (e) {}
+  /* Giao bài chỉ dành cho văn phòng: đăng nhập ở office/ thì tab đó có cờ này. Giáo viên (🔑) chỉ mở bài làm trực tiếp, in và xem đáp án. */
+  var OF = 'pk-office';
+  function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
   function sha(t) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
@@ -624,13 +630,86 @@
     inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
   }
   function logout() {
-    try { LS.removeItem(GV); sessionStorage.removeItem(TK); } catch (e) {}
+    try { LS.removeItem(GV); sessionStorage.removeItem(TK); sessionStorage.removeItem(OF); } catch (e) {}
     location.reload();
+  }
+
+  /* =================== BẢN IN ===================
+     Mọi người chỉ xem; văn phòng và tài khoản tổng (office/) mới in (màu / trắng đen) và tải về.
+     Đây là ẩn giao diện, không phải bảo mật: file vẫn nằm trên web công khai. */
+  var NOTE = 'Giáo viên cần in tài liệu thì nhắn văn phòng hỗ trợ nhé';
+  function watchDom(fn) {
+    fn(); var t = null;
+    new MutationObserver(function () { if (!t) t = setTimeout(function () { t = null; fn(); }, 120); }).observe(document.body, { childList: true, subtree: true });
+  }
+  /* link .pdf → trang xem bản in print-view/; file Word chỉ văn phòng thấy */
+  function pdfLinks() {
+    var root = new URL('../', BASE).href, off = isOffice();
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (a.__pkaPdf) return;
+      var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+      if (u.href.indexOf(root) !== 0) return;
+      if (/\.(docx?|pptx?)$/i.test(u.pathname) && !off) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }
+      if (!/\.pdf$/i.test(u.pathname)) return;
+      a.__pkaPdf = 1; a.removeAttribute('download');
+      a.href = root + 'print-view/?f=' + encodeURIComponent(decodeURIComponent(u.href.slice(root.length)));
+      a.target = '_blank'; a.rel = 'opener';
+      if (!off) Array.prototype.forEach.call(a.childNodes, function (n) {
+        if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('Download worksheet', 'View worksheet').replace('PDF to print', 'View PDF').replace(/(?:⬇|📄)?\s*Tải PDF/, 'Xem PDF');
+      });
+    });
+  }
+  /* văn phòng: bấm nút in nào cũng hỏi in màu hay trắng đen */
+  function officePrint() {
+    var real = window.print.bind(window);
+    window.print = function () {
+      var m = modal('<h3>🖨 In tài liệu</h3><p>Chọn kiểu in:</p><div class="pka-row"><button type="button" class="pka-b pka-c1">In màu</button><button type="button" class="pka-b g pka-c0">In trắng đen</button><button type="button" class="pka-b g pka-x">Đóng</button></div>');
+      var end = function () { document.documentElement.classList.remove('pka-bw'); };
+      m.bg.dataset.lock = '1';
+      m.q('.pka-x').onclick = function () { m.close(); window.dispatchEvent(new Event('afterprint')); };
+      m.q('.pka-c1').onclick = function () { m.close(); end(); real(); };
+      m.q('.pka-c0').onclick = function () { m.close(); document.documentElement.classList.add('pka-bw'); window.addEventListener('afterprint', end, { once: true }); real(); };
+    };
+  }
+  /* giáo viên (🔑): nút 🖨 thành nút xem – trang hiện đúng bố cục bản in ngay trên màn hình, không in được */
+  function teacherView() {
+    var R = document.documentElement; R.classList.add('pka-np');
+    watchDom(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('button,a'), function (b) {
+        if (b.children.length || !/^\s*🖨/.test(b.textContent)) return;
+        b.textContent = b.textContent.replace(/^\s*🖨\uFE0F?\s*(In\b|Bản in)?\s*/, 'Xem bản in ').replace(/\s*\/\s*Lưu PDF|\s*·\s*tải Word.*$/, '');
+      });
+    });
+    document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && /^p$/i.test(e.key)) e.preventDefault(); });
+    window.print = function () {
+      if (R.classList.contains('pka-view')) return;
+      var undo = [], y = window.scrollY;
+      var walk = function (rules) {
+        Array.prototype.forEach.call(rules, function (r) {
+          if (!r.media) return; var t = r.media.mediaText;
+          var to = /\bprint\b/.test(t) ? 'all' : /^\s*(only )?screen/.test(t) ? 'not all' : '';
+          if (to) { undo.push([r.media, t]); r.media.mediaText = to; }
+        });
+      };
+      Array.prototype.forEach.call(document.styleSheets, function (s) {
+        if (s.ownerNode && s.ownerNode.hasAttribute('data-pka')) return;
+        if (s.media && /\bprint\b/.test(s.media.mediaText)) { undo.push([s.media, s.media.mediaText]); s.media.mediaText = 'all'; }
+        try { walk(s.cssRules); } catch (e) {}
+      });
+      var bar = el('div', { class: 'pka-vbar' }, '<b>Chỉ xem</b><span>' + NOTE + '</span><button type="button">Đóng</button>');
+      R.appendChild(bar); R.classList.add('pka-view'); window.scrollTo(0, 0);
+      bar.querySelector('button').onclick = function () {
+        undo.forEach(function (x) { x[0].mediaText = x[1]; }); bar.remove(); R.classList.remove('pka-view');
+        window.dispatchEvent(new Event('afterprint')); window.scrollTo(0, y);
+      };
+    };
   }
 
   /* =================== start =================== */
   function start() {
     addCss();
+    watchDom(pdfLinks);
+    if (/\/lesson-plan\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
     if (A) {
       if (lessonLinks().length && norm(location.href) === A.root) {
         A.list = lessonLinks().map(function (l) { return { p: norm(l.url), n: l.label }; });
@@ -658,7 +737,11 @@
       b.onclick = teacherDialog;
       var o = el('button', { type: 'button', class: 'pka-out2', title: 'Thoát chế độ giáo viên (về chế độ học sinh)' }, '🔒 Thoát GV');
       o.onclick = logout;
-      bar.appendChild(b); bar.appendChild(o);
+      if (isOffice()) {
+        officePrint(); o.textContent = '🔒 Thoát VP'; bar.appendChild(b);
+        if (/\/lesson-plan\/.+-/.test(location.pathname)) { var pr = el('button', { type: 'button', class: 'pka-fab' }, '🖨 In trang'); pr.onclick = function () { window.print(); }; bar.appendChild(pr); }
+      } else teacherView();
+      bar.appendChild(o);
       document.body.appendChild(bar);
       var show = function () { b.style.display = (assignable() || hubMode()) ? '' : 'none'; };
       show(); setTimeout(show, 800); setTimeout(show, 2500);

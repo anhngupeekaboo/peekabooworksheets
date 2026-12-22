@@ -22,7 +22,7 @@ PAGE = """<!DOCTYPE html>
 """
 
 INS = {
-    'flash': ('Look, listen and say.', 'Nhìn tranh, nghe và nói theo. Chạm vào tranh để nghe lại.', 'i-flash'),
+    'flash': ('Look, listen and say.', 'Chạm vào thẻ để lật, mặt sau có nghĩa tiếng Việt. Trượt hoặc bấm mũi tên để sang thẻ khác.', 'i-flash'),
     'match': ('Listen and match.', 'Chạm loa nghe từ, rồi chạm vào tranh đúng.', 'i-match'),
     'quiz': ('Listen and touch.', 'Nghe và chạm vào tranh đúng.', 'i-listen'),
     'yesno': ('Listen. Yes or no?', 'Nhìn tranh, nghe câu hỏi. Đúng chạm ✔, sai chạm ✘.', 'i-yesno'),
