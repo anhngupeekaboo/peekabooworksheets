@@ -17,18 +17,16 @@ alone, so exercises work as before.
   (database from skypediacode/english-vietnamese-dictionary, CC BY-SA 4.0;
   see `lookup/LICENSE.md`).
 
-## Theme (giao diện chung)
+## Theme lesson plan
 
-Màu, khung, phong cảnh và mascot của cả web nằm ở `theme/`; mọi trang có `lookup/lookup.js` tự
-nhận theme, nên trang mới không cần thêm gì.
+Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tập `kids/` và `superkids/`.
+**Trang chủ và phần Cambridge giữ giao diện riêng, không áp theme này**; Góc tự học, IELTS và các trang Day khác cũng vậy.
 
-- `theme.css`: màu (biến `--pt-…`) và khung cho từng loại trang. `theme.js`: nhận loại trang
-  (`peek`, `hub`, `sk`, `solo`; IELTS thêm `teen` màu trầm; Cambridge thêm `cam`), thêm bầu trời, đồi cỏ, mái hiên
-  và mascot (đổi nét mặt khi có sự kiện `pk:score`).
-- `home.css` là trang chủ, `portal.css` là cổng giáo viên và phiếu nhận xét.
+- `theme.css`: màu (biến `--pt-…`), phong cảnh, khung bài tập. `theme.js`: thêm bầu trời, đồi cỏ, mái hiên và
+  mascot. Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
+- `lesson.css`: trang chọn cấp độ và khung bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`). `portal.css`: cổng giáo viên, phiếu nhận xét.
 - `img/`: 15 mascot, `kids.webp`, phong cảnh SVG (vẽ lại bằng `python3 tools/theme/scenery.py`).
-- Sau khi sửa: tăng `?v=` trong `lookup/lookup.js` và các trang nạp thẳng theme.
-- Trang không muốn dùng theme: `<html data-no-theme>`. Bảng lesson plan và trang chủ IELTS giữ giao diện riêng.
+- Sau khi sửa: tăng `?v=` ở nơi nạp theme. Trang không muốn dùng theme: `<html data-no-theme>`.
 
 ## Giao bài (assignment mode)
 

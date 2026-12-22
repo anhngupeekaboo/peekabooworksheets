@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vẽ lại phong cảnh của theme Peekaboo: theme/img/hills.svg, hills-teen.svg, sky.svg.
+"""Vẽ lại phong cảnh của theme Peekaboo: theme/img/hills.svg, sky.svg.
 Chạy: python3 tools/theme/scenery.py"""
 import math, os, random
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'theme', 'img')
@@ -37,22 +37,21 @@ def school(x, y, s):
             '<circle cy="-70" r="9" fill="#FFD204"/><path d="M-10 0V-26A10 10 0 0 1 10-26V0Z" fill="#32469D"/>'
             '<path d="M-52-36H-34V-18H-52ZM34-36H52V-18H34Z" fill="#8FD0F5"/><path d="M0-112V-138" stroke="#32469D" stroke-width="3"/><path d="M1-138L24-131L1-123Z" fill="#E2475F"/></g>') % (f(x), f(y), s)
 
-def hills(teen=False):
-    c = (['#BCD3F2', '#8FAEE2', '#6C8DD0', '#5676BF'] if teen else ['#CDEBA6', '#9BD66B', '#6FBF4B', '#5AAA3A'])
-    ta, tb, tr = (('#7F9FDB', '#6485C9', '#4A64A8') if teen else ('#7CCB57', '#5DB040', '#9A6A3C'))
+def hills():
+    c = ['#CDEBA6', '#9BD66B', '#6FBF4B', '#5AAA3A']
+    ta, tb, tr = '#7CCB57', '#5DB040', '#9A6A3C'
     o = [hill(far, c[0])]
     for x in (90, 150, 640, 700, 1130, 1490, 1545):
         o.append((pine if x % 100 else tree)(x, far(x) + 8, .5 + random.random() * .2, ta, tb, tr))
-    if not teen: o.append(school(1020, far(1020) + 10, .72))
+    o.append(school(1020, far(1020) + 10, .72))
     o.append(hill(mid, c[1]))
     for x, s in ((50, 1.05), (300, .8), (500, .95), (860, .7), (1240, .9), (1330, 1.15), (1540, .95)):
-        o.append((tree if s > .85 else pine)(x, mid(x) + 10, s, ta if teen else '#5DB040', tb if teen else '#48972F', tr))
+        o.append((tree if s > .85 else pine)(x, mid(x) + 10, s, '#5DB040', '#48972F', tr))
     o.append(hill(near, c[2])); o.append(hill(near, c[3], 34))
-    if not teen:
-        cols = ['#FFFFFF', '#FFD204', '#FF9DBB', '#FFFFFF', '#FFB347']
-        for i in range(30):
-            x = 32 + i * 53 + random.uniform(-16, 16); y = near(x) + random.choice([14, 34, 58])
-            if y < 296: o.append(flower(x, y, round(random.uniform(.6, 1), 2), cols[i % 5], '#3C8526'))
+    cols = ['#FFFFFF', '#FFD204', '#FF9DBB', '#FFFFFF', '#FFB347']
+    for i in range(30):
+        x = 32 + i * 53 + random.uniform(-16, 16); y = near(x) + random.choice([14, 34, 58])
+        if y < 296: o.append(flower(x, y, round(random.uniform(.6, 1), 2), cols[i % 5], '#3C8526'))
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 %d %d">%s</svg>' % (W, H + 60, ''.join(o))
 
 def cloud(x, y, s, o=1):
@@ -63,5 +62,5 @@ def sky():
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMin slice">'
             + cloud(120, 150, 1) + cloud(420, 70, .55, .8) + cloud(800, 120, .6, .7) + cloud(1130, 60, .7, .9) + cloud(1490, 170, 1.1) + cloud(640, 300, .5, .6) + cloud(1300, 330, .5, .6) + '</svg>')
 
-for name, svg in (('hills', hills()), ('hills-teen', hills(True)), ('sky', sky())):
+for name, svg in (('hills', hills()), ('sky', sky())):
     open(os.path.join(OUT, name + '.svg'), 'w').write(svg); print(name, len(svg))

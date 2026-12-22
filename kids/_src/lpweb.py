@@ -15,35 +15,51 @@ LEVELS = [  # slug, sheet 2027
     ('movers-c', '1BnSmzFwoV9U-4FvADEWRgK63BadQFMTYLLiF9qMhTQI'), ('flyers-a', '19ljk_79_HMSbDy0oY7hwSkR--SMVRONvAtruBPTW3ZI'),
     ('flyers-b', '1sNw3SYgjQGdwjS5rYQvaBHwQOiVk-spnKgA2_5g2la8'),
 ]
-MASC = ['m-glasses', 'm-wow', 'm-hat', 'm-search', 'm-headphones', 'm-laugh', 'm-giggle', 'm-sleepy']
+# nhóm cấp: tên, tiền tố slug, màu, mascot (theme/img)
+GROUPS = [('Kids', ('tinykids', 'smartkids', 'superkids'), '#D9600C', 'laugh'), ('Starters', ('pre-starters', 'starters'), '#C93A50', 'cheer'),
+          ('Movers', ('movers',), '#1476A3', 'glasses'), ('Flyers', ('flyers',), '#27853F', 'music')]
+POSES = ['laugh', 'cheer', 'glasses', 'idea', 'music', 'read', 'english', 'write']
 IMG = '../lesson-plan-themes/img/'
-CSS = """body{margin:0;background:#f3f3f3;font-family:'Times New Roman',Times,serif;font-size:15pt;color:#111}
-.nav{font:600 14px system-ui;padding:8px 14px;background:#33479C;display:flex;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:9}.nav a{color:#FFDF5A;text-decoration:none}
-.wrap{max-width:1400px;margin:16px auto;background:#fff;box-shadow:0 1px 4px #0002;overflow-x:auto}
+CSS = """body{font-weight:400;line-height:normal;font-family:'Times New Roman',Times,serif;font-size:15pt;color:#111}
+.wrap.lp{max-width:1400px;padding:0;background:#fff;overflow-x:auto;border-radius:18px}
 table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px solid #9aa;padding:8px 10px;vertical-align:top;white-space:normal;word-break:break-word}
 .h1{background:#33479C;color:#fff;font-weight:700;font-size:20pt;padding:0}.h1 div{display:flex;align-items:center;gap:16px;padding:10px 16px}.h1 img.lg{height:70px;border-radius:10px}.h1 .t{flex:1;text-align:center}.h1 .t small{display:block;font-size:13pt;color:#FFDF5A}.h1 img.m{height:86px;margin:-6px 0 -14px}
 .h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}
-a{color:#0b57d0}.new{background:#eaf7ea}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:16px}.grid a{display:block;border:2px solid #FFDF5A;border-radius:12px;padding:12px 14px;text-decoration:none;color:#33479C;font-weight:700;background:#fffbe8}.grid a small{display:block;color:#555;font-weight:400;font-size:12pt}
-@media print{.nav{display:none}.wrap{box-shadow:none;margin:0}}"""
+td a{color:#0b57d0}.new{background:#eaf7ea}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
+@media print{.hd,.tabs{display:none}}"""
+TABS = [('Lesson plan', './', '#F7921D'), ('Bài tập', '../kids/', '#E2475F'), ('SuperKids', '../superkids/', '#2E9E4F'), ('Giáo viên', '../giaovien/', '#7A4BC2')]
 
 
-def page(title, body):
-    return (f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png"><style>{CSS}</style></head><body>{body}'
-            f'<script src="../assign/assign.js" defer></script></body></html>')
+def page(title, body, css=''):
+    tabs = ''.join(f'<a{" class=on" if i == 0 else ""} style="--c:{c}" href="{u}">{t}</a>' for i, (t, u, c) in enumerate(TABS))
+    return (f'<!doctype html><html lang="vi" class="pkt pkt-lp" data-boo="write"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
+            f'<link rel="stylesheet" href="../theme/theme.css?v=1"><link rel="stylesheet" href="../theme/lesson.css?v=1">{"<style>" + css + "</style>" if css else ""}</head><body>'
+            f'<header class="hd"><div class="wrap"><a class="logo" href="./"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
+            f'<p class="slogan">Mỗi ngày học tiếng Anh là một niềm vui</p></div></header>'
+            f'<nav class="tabs" aria-label="Menu chính"><div class="wrap">{tabs}<div class="peek" aria-hidden="true"><img src="../theme/img/glasses.webp" alt=""><img src="../theme/img/laugh.webp" alt=""><img src="../theme/img/cheer.webp" alt=""></div></div></nav>'
+            f'{body}<script src="../assign/assign.js" defer></script><script src="../theme/theme.js?v=1"></script></body></html>')
 
 
-def head(n, title, sub, masc):
+def head(n, title, sub, pose):
     return (f'<tr><td class=h1 colspan={n}><div><img class=lg src="{IMG}logo.jpg" alt="Peekaboo"><span class=t>{title}<small>{sub}</small></span>'
-            f'<img class=m src="{IMG}{masc}.png" alt=""></div></td></tr>')
+            f'<img class=m src="../theme/img/{pose}.webp" alt=""></div></td></tr>')
+
+
+def topics(units, limit=80):
+    """Tên các chủ đề, dừng ở chủ đề trọn vẹn cuối cùng vừa trong limit ký tự."""
+    names = list(dict.fromkeys(v[0].split(': ', 1)[-1].lower() for v in units.values())); out = names[0].capitalize()
+    for n in names[1:]:
+        if len(out) + len(n) + 2 > limit: return out + '…'
+        out += ', ' + n
+    return out
 
 
 def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json')))
     out = os.path.join(ROOT, 'lesson-plan'); os.makedirs(out, exist_ok=True)
-    cards = ''
+    cards = {}
     for i, (slug, sheet) in enumerate(LEVELS):
         spec = json.load(open(os.path.join(ROOT, 'kids/_src/levels', slug.replace('-', '_') + '.json')))
         book = spec['book']; units = T.get(book, [])
@@ -71,15 +87,25 @@ def build():
             ls = ''.join(f'<li>{E_(b)} – {E_(n)}</li>' for b, n in names)
             rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{d.get("emoji", "")} {E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
                      f'<td class=new>🌐 <a href="{base}">Bài online Day {d["day"]}</a><ul class=ls>{ls}</ul>📄 <a href="{base}{slug}-day{d["day"]}.pdf">PDF in</a></td></tr>')
-        masc = MASC[i % len(MASC)]
-        body = (f'<div class=nav><a href="./">← Tất cả cấp độ</a><a href="{SHEET.format(sheet)}">📗 Sheet Lesson plan 2027</a><a href="../kids/{slug}/">🌐 Bài tập online {E_(book)}</a></div>'
-                f'<div class=wrap><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN 2027", "PEEKABOO ENGLISH CENTER", masc)}'
+        pose = POSES[i % len(POSES)]
+        body = (f'<div class="wrap jump"><a href="./">← Tất cả cấp độ</a><a href="{SHEET.format(sheet)}">📗 Sheet Lesson plan 2027</a><a href="../kids/{slug}/">🌐 Bài tập online {E_(book)}</a></div>'
+                f'<main class=frame><div class="wrap lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN 2027", "PEEKABOO ENGLISH CENTER", pose)}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {len(days)} buổi có bài tập · <a href="{SHEET.format(sheet)}">📗 Sheet</a></td></tr>'
-                f'<tr><th>DAY</th><th>NỘI DUNG · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS UPDATE 2027</th></tr>{rows}</table></div>')
-        open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan 2027', body))
-        cards += f'<a href="{slug}.html">{E_(book)}<small>{len(days)} buổi · ' + E_(', '.join(dict.fromkeys(v[0].split(': ', 1)[-1] for v in spec['units'].values()))[:80]) + '</small></a>'
-    body = (f'<div class=wrap><table>{head(1, "LESSON PLAN 2027", "PEEKABOO ENGLISH CENTER · Chọn cấp độ", "m-wow")}'
-            f'<tr><td style="padding:0"><div class=grid>{cards}</div></td></tr></table></div>')
+                f'<tr><th>DAY</th><th>NỘI DUNG · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS UPDATE 2027</th></tr>{rows}</table></div></main>')
+        open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan 2027', body, CSS))
+        cards[slug] = (f'<article class="lv"><h3>{E_(book)}<small>{len(days)} buổi</small></h3><p>{E_(topics(spec["units"]))}</p>'
+                       f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="../kids/{slug}/">Bài tập online</a></article>')
+    panels = jumps = ''
+    for g, pre, color, pose in GROUPS:
+        gid = g.lower()
+        jumps += f'<a href="#{gid}" style="--c:{color}"><b>{g}</b><img src="../theme/img/{pose}.webp" alt=""></a>'
+        lv = [c for sl, c in cards.items() if sl.startswith(pre)]
+        if len(lv) % 3 == 2: lv.append(f'<img class="fill{"" if len(lv) % 2 else " wide"}" src="../theme/img/{pose}.webp" alt="">')   # mascot lấp ô trống cuối hàng
+        panels += f'<section id="{gid}" class="panel" style="--c:{color}"><h2>{g}</h2><div class="levels">{"".join(lv)}</div></section>'
+    body = ('<section class="hero"><div class="wrap"><div class="txt"><h1>Lesson plan 2027</h1><p class="chip">Từ TinyKids đến Flyers</p>'
+            '<p class="lead">Chọn cấp độ để xem giáo án từng buổi, bài tập online và PDF in cho lớp.</p></div>'
+            '<img class="kids" src="../theme/img/kids.webp" alt="Hai bạn học sinh Peekaboo và gấu tốt nghiệp" width="796" height="991"></div><div class="hill" aria-hidden="true"></div></section>'
+            f'<main class="field"><div class="wrap"><div class="tiles">{jumps}</div>{panels}</div></main>')
     open(os.path.join(out, 'index.html'), 'w').write(page('Lesson plan 2027', body))
     print('ok', len(LEVELS), 'levels')
 

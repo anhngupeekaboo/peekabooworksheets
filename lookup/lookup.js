@@ -7,8 +7,8 @@
   if (window.__pkLookup) return; window.__pkLookup = 1;
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? me.replace(/[^\/]*$/, '') : 'lookup/';
-  /* giao diện chung Peekaboo – theme/theme.css + theme/theme.js */
-  (function () { var h = document.head || document.documentElement, r = document.documentElement; if (r.hasAttribute('data-no-theme')) return;
+  /* theme lesson plan: chỉ các trang bài tập của lesson plan (Cambridge, IELTS… giữ giao diện riêng) */
+  if (/\/(kids|superkids)\//.test(location.pathname)) (function () { var h = document.head || document.documentElement, r = document.documentElement; if (r.hasAttribute('data-no-theme')) return;
     if (!r.classList.contains('pkt')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + '../theme/theme.css?v=1'; h.appendChild(l); }
     var s = document.createElement('script'); s.src = BASE + '../theme/theme.js?v=1'; s.async = false; h.appendChild(s); })();
   /* assignment mode (📤 Giao bài) – assign/assign.js */
