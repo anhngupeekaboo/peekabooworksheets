@@ -52,7 +52,7 @@
     '.pka-bar b{font-weight:900}.pka-bar .pka-sp{flex:1}' +
     '.pka-bar button{font:800 13px/1 "Nunito",system-ui,sans-serif;background:#fff;color:#0f6e59;border:0;border-radius:999px;padding:7px 11px;cursor:pointer}' +
     '.pka-bar button.l{background:transparent;color:#e7fff7;text-decoration:underline;padding:7px 4px}' +
-    '.pka-st{font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px}' +
+    '.pka-st{font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px}.pka-st:empty{display:none}' +
     '.pka-gv{position:fixed;left:12px;bottom:12px;z-index:2147482000;font:800 13px/1 "Nunito",system-ui,sans-serif;background:rgba(255,255,255,.85);color:#7a8a86;border:1.5px solid #dfe9e6;border-radius:999px;padding:7px 10px;cursor:pointer;opacity:.75}' +
     '.pka-gv:hover{opacity:1;color:#0f6e59;border-color:#a8e6d2}' +
     '.pka-tbar{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;gap:6px;align-items:center}' +
@@ -196,7 +196,7 @@
     var bar = el('div', { class: 'pka-bar', role: 'status' });
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
       '<span>👧 <b class="pka-who"></b></span><button type="button" class="l pka-chg">Đổi tên</button>' +
-      '<span class="pka-sp"></span><span class="pka-st">Kết quả sẽ tự gửi cho cô</span>' +
+      '<span class="pka-sp"></span><span class="pka-st"></span>' +
       '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var who = bar.querySelector('.pka-who');
