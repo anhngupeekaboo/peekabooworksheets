@@ -82,6 +82,16 @@
     '.pka-s1{font-weight:800;color:#33479C;font-size:16px;margin-bottom:6px}.pka-s1 span{font-size:13px;color:#e8590c;margin-left:6px}.pka-sr{flex-wrap:wrap;gap:6px}.pka-sr a{text-decoration:none}' +
     '.pka-more{margin-top:10px;padding-top:10px;border-top:2px dashed #ffd36b;text-align:center}.pka-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pka-mg a{display:block;background:#fff;border:2px solid #33479C;border-radius:14px;padding:8px 4px;text-decoration:none;color:#33479C;font-size:22px}' +
     '.pka-mg b{display:block;font-size:13.5px}.pka-mg span{display:block;font-size:11.5px;color:#6b7290}.pka-skip{margin-top:8px;border:0;background:none;color:#6b7290;text-decoration:underline;font-weight:700;cursor:pointer;font-size:14px}' +
+    '.pka-shot{position:absolute;left:0;top:0;z-index:-1;width:720px;box-sizing:border-box;padding:18px 20px 14px;background:#fff;font:600 16px/1.35 "Nunito",system-ui,sans-serif;color:#1d2340;overflow:hidden}' +
+    '.pka-wm{position:absolute;left:50%;top:58%;width:560px;transform:translate(-50%,-50%) rotate(-18deg);opacity:.1;pointer-events:none;z-index:5}' +
+    '.pka-sh{position:relative;display:flex;align-items:center;gap:14px;background:#33479C;border-radius:20px;padding:12px 16px;color:#fff;border-bottom:5px solid #FFDF5A}.pka-sh>img{height:52px;background:#fff;border-radius:12px;padding:4px 8px}' +
+    '.pka-st2{flex:1}.pka-st2 small{display:block;color:#FFDF5A;font-weight:800;letter-spacing:.04em;font-size:13px}.pka-st2 b{display:block;font-size:21px}.pka-st2 i{display:block;font-style:normal;font-size:14px;opacity:.9}' +
+    '.pka-sc{background:#FFDF5A;color:#33479C;border-radius:18px;padding:6px 14px;text-align:center;min-width:96px}.pka-sc b{display:block;font-size:34px;line-height:1.05}.pka-sc span{font-size:20px;letter-spacing:2px}' +
+    '.pka-who2{position:relative;margin:10px 4px;font-weight:800;color:#33479C}' +
+    '.pka-it{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pka-it>div{position:relative;border:3px solid #9ad8ad;border-radius:14px;padding:6px;text-align:center;background:#ffffffd9}.pka-it>div.n{border-color:#f3a3a3}' +
+    '.pka-it img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px}.pka-it span{display:block;font-weight:800;color:#33479C;font-size:13px;line-height:1.2;margin-top:2px}.pka-it em{position:absolute;top:4px;right:6px;font-style:normal;font-weight:900;color:#2b8a3e;font-size:20px}.pka-it .n em{color:#d6336c}' +
+    '.pka-gl{position:relative;margin:0;padding-left:26px}.pka-gl li{margin:5px 0;padding:6px 10px;border-radius:10px;background:#effaf2cc;display:flex;justify-content:space-between;gap:10px}.pka-gl li.n{background:#fff0f0cc}.pka-gl b{white-space:nowrap;color:#2b8a3e;font-size:20px}.pka-gl u{text-decoration:none;font-weight:900;color:#33479C;background:#FFDF5A;border-radius:6px;padding:0 5px}.pka-gl li.n b{color:#d6336c}' +
+    '.pka-ht{position:relative;margin-top:12px;font:700 12.5px/1.4 ui-monospace,monospace;color:#33479C}.pka-ft{position:relative;margin-top:6px;font-size:12px;color:#7a819c;text-align:center}' +
     '.pka-share{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff7d6;border:2px dashed #ffc83d;font-size:15px;text-align:left}' +
     '.pka-tags{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;font:800 14px/1.5 ui-monospace,Menlo,monospace;color:#30428f;white-space:pre-wrap;user-select:all}' +
     '.pka-snapb{margin-left:6px;background:#ff6fa5}' +
@@ -322,6 +332,35 @@
     return libP || (libP = new Promise(function (ok, no) { var sc = el('script', { src: BASE + 'vendor/modern-screenshot.js' }); sc.onload = function () { ok(window.modernScreenshot); }; sc.onerror = function () { libP = null; no(new Error('load')); }; document.head.appendChild(sc); }));
   }
   function slug(t) { return tagWord(t).replace(/ /g, '-').slice(0, 40) || 'BAI'; }
+  /* ---- ảnh kết quả gọn cho bài Kids/SuperKids: logo, Day + chủ đề, điểm to, bài làm từng câu ✔/✘, logo chìm ---- */
+  function shotCard() {
+    var C = window.SK || {}, now = new Date();
+    var crumb = (C.crumb || []).map(function (c) { return c[0]; }).join(' · ');
+    var topic = '';
+    if (A) myList().forEach(function (x) { if (!topic && x.r === A.root) { var hp = (x.t || '').split(' · '); if (hp.length > 1) topic = hp[1]; } });
+    var sc = lastRes || { s: 0, t: 0 }, pct = sc.t ? sc.s / sc.t : 1;
+    var who = student ? (student.nick || '') + (student.nick && student.name ? ' · ' : '') + (student.given || student.name || '') : '';
+    var d = el('div', { class: 'pka-shot' });
+    var items = [], rows = [];
+    if (C.type === 'gram') {
+      Array.prototype.forEach.call(document.querySelectorAll('.gq'), function (g, i) {
+        var t = g.querySelector('.qt'); var txt = (t ? t.textContent : '').replace(/\s+/g, ' ').trim();
+        var op = g.querySelector('.op'), b = op && (op.querySelector('.no') || op.querySelector('.sel') || (g.classList.contains('right') ? op.querySelector('.ok') : null));
+        var a = b ? b.textContent.trim() : '…'; rows.push({ q: /_{3,}/.test(txt) ? txt.replace(/_{3,}/, '[' + a + ']') : txt + ' → ' + a, a: '', ok: g.classList.contains('right') });
+      });
+    } else if ((window.SKLOG || []).length) items = window.SKLOG;
+    else items = (C.cards || C.lines || []).map(function (c) { return { img: c.img ? C.img + c.img : '', text: c.word || c.text || (c.words ? c.words.map(function (w) { return w[0]; }).join(' ') : ''), ok: true }; });
+    var stars = sc.t ? (pct >= 1 ? '⭐⭐⭐' : pct >= .7 ? '⭐⭐' : '⭐') : '⭐⭐⭐';
+    d.innerHTML = '<img class="pka-wm" src="' + BASE + '../superkids/assets/logo.png" alt="">' +
+      '<div class="pka-sh"><img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div class="pka-st2"><small>' + esc(crumb) + '</small><b>' + esc(C.title || pageTitle()) + '</b>' + (topic ? '<i>' + esc(topic) + '</i>' : '') + '</div>' +
+      '<div class="pka-sc"><b>' + (sc.t ? sc.s + '/' + sc.t : '✔') + '</b><span>' + stars + '</span></div></div>' +
+      '<div class="pka-who2">' + (who ? '👧 ' + esc(who) : '') + (A && A.c ? ' · ' + esc(A.c) : '') + ' · ' + now.toLocaleDateString('vi-VN') + '</div>' +
+      (rows.length ? '<ol class="pka-gl">' + rows.map(function (r) { return '<li class="' + (r.ok ? 'y' : 'n') + '"><span>' + esc(r.q).replace(/\[([^\]]*)\]/, '<u>$1</u>') + '</span><b>' + (r.ok ? '✔' : '✘') + '</b></li>'; }).join('') + '</ol>' :
+        '<div class="pka-it" style="grid-template-columns:repeat(' + (items.length > 12 ? 6 : items.length > 6 ? 5 : 4) + ',1fr)">' + items.map(function (x) { return '<div class="' + (x.ok ? 'y' : 'n') + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : '') + '<span>' + esc(x.text) + '</span><em>' + (x.ok ? '✔' : '✘') + '</em></div>'; }).join('') + '</div>') +
+      (hashtags() ? '<div class="pka-ht">' + esc(hashtags().replace(/\n/g, ' ')) + '</div>' : '') +
+      '<div class="pka-ft">Peekaboo English Center · Children English Club - Binh Duong</div>';
+    return d;
+  }
   function snap(btn) {
     var old = btn.textContent; btn.textContent = '⏳ Đang chụp…'; btn.disabled = true;
     var now = new Date(), who = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '';
@@ -331,6 +370,12 @@
       '<div>' + (histText() ? '⭐ ' + esc(histText()) + ' · ' : lastRes ? '⭐ Kết quả: <b>' + lastRes.s + ' / ' + lastRes.t + '</b> · ' : '') + now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '</div></div>';
     var tg = hashtags(); if (tg) { var pre = el('pre', { class: 'pka-tags' }); pre.textContent = tg.replace(/\n/g, ' '); card.appendChild(pre); }
     var restore = function () { card.remove(); document.documentElement.classList.remove('pka-snap'); btn.disabled = false; btn.textContent = old; };
+    if (window.SK) {
+      var shot = shotCard(); document.body.appendChild(shot);
+      restore = function () { shot.remove(); btn.disabled = false; btn.textContent = old; };
+      var imgs = Array.prototype.map.call(shot.querySelectorAll('img'), function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); });
+      return lib().then(function (ms) { return Promise.all(imgs).then(function () { return ms.domToBlob(shot, { scale: 2, type: 'image/png', backgroundColor: '#ffffff' }); }); }).then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
+    }
     lib().then(function (ms) {
       document.documentElement.classList.add('pka-snap');
       document.body.insertBefore(card, document.body.firstChild);
@@ -340,7 +385,8 @@
         return ms.domToBlob(document.body, { scale: scale, width: w, height: h, backgroundColor: '#fff7fb', style: { margin: '0' }, type: 'image/png',
           filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv'))); } });
       });
-    }).then(function (blob) {
+    }).then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
+    function save(blob) {
       restore();
       var name = 'Peekaboo_' + slug(student && student.nick || 'HS') + '_' + slug(pageTitle()) + '_' + (now.getMonth() + 1) + ('0' + now.getDate()).slice(-2) + '.png';
       var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
@@ -351,7 +397,7 @@
       var u = URL.createObjectURL(blob), a = el('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
       status('Đã lưu ảnh ' + name);
-    }).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
+    }
   }
   window.PKA_SHARE = function () { return shareBox(); };
   var BOO = BASE + '../superkids/assets/mascot/e';
