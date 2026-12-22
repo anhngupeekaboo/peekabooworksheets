@@ -34,7 +34,11 @@ tr:nth-child(even) td{background:#f6f8ff}.rule{background:#fff8d8;border-left:5p
 .vid.sh{background:#1d9e75}.vid.off{background:#b9bfd3}.vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;font-weight:700;color:#7a2a1d}.ft{text-align:center;color:#7a819c;font-size:12.5px;padding:10px 0 24px}
 @media print{body{background:#fff}.hd{position:fixed;top:0;left:0;right:0;border-radius:12px}.hd a,.hd button,.nav{display:none}
 .sp1{display:block;height:74px}.sp2{display:block;height:34px}.wm{width:120mm;max-width:none}
-.ft{position:fixed;bottom:0;left:0;right:0;padding:6px 0 0;border-top:2px solid #FFDF5A}main{margin:0;max-width:none;padding:0}section{box-shadow:none;border:1px solid #dfe4f3}
+.ft{position:fixed;bottom:0;left:0;right:0;padding:6px 0 0;border-top:2px solid #FFDF5A}main{margin:0;max-width:none;padding:0}section{box-shadow:none;border:1px solid #dfe4f3;padding:8px 12px;margin-bottom:8px;border-radius:10px}
+h2{font-size:15pt;margin:0 0 4px}h3{font-size:12pt;margin:6px 0 3px}
+.pls{columns:2;column-gap:18px}.pl{padding:2px 0;gap:6px}.pl img{width:30px;height:30px;border-width:1px;border-radius:6px}.pl p{font-size:10.5pt;line-height:1.3}
+.cards{grid-template-columns:repeat(8,1fr);gap:5px}.cd{padding:2px;border-width:1px;border-radius:8px}.cd span{font-size:9.5pt}
+.vid,.vg,.nav{display:none!important}html.ps #vocab,html.ps #grammar{display:none}
 .wm{position:fixed;opacity:.07}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}"""
 
 
@@ -175,6 +179,7 @@ def build():
             vs = [[re.sub(r'\s*\b20\d\d\b', '', lb).strip(), u] for lb, u in vs]  # không ghi năm (2027) trên nhãn video
             pb += (' '.join(f'<a class=vid href="{E(u)}" target=_blank rel=noopener>▶ {E(lb)}</a>' for lb, u in vs) if vs else '<span class="vid off">▶ Video mẫu: đang cập nhật</span>')
             pb += '<p class=vg>🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club - Binh Duong cho cô xem với nha. Cố gắng lên!</p>'
+            pb += '<div class=pls>'
             for ln in pres:
                 pic = ''
                 if kids or len(pres) <= 20:
@@ -182,15 +187,16 @@ def build():
                     w = next((w for w in words if re.search(r'\b' + re.escape(w) + r'\b', low)), None)
                     if w: pic = f'<img src="{img(pics[w])}" alt="">'
                 pb += f'<div class=pl>{pic}<p>{E(ln)}</p></div>'
+            pb += '</div>'
             if not pres: pb += '<p>Đang cập nhật.</p>'
-            if rp: pb += '<h3 id=roleplay>🎭 Role play</h3>' + ''.join(f'<div class=pl><p><b>{E(l.get("speaker", ""))}:</b> {E(l["text"])}</p></div>' for l in rp)
+            if rp: pb += '<h3 id=roleplay>🎭 Role play</h3><div class="pls rp">' + ''.join(f'<div class=pl><p><b>{E(l.get("speaker", ""))}:</b> {E(l["text"])}</p></div>' for l in rp) + '</div>'
             has_sh = shadow_page(slug, n, f'{book} · {t["topic"]}', pres, pics)
             if has_sh: pb = pb.replace('<p class=vg>', f'<a class="vid sh" href="{n}-shadowing/">🎤 Luyện Shadowing từng câu</a><p class=vg>', 1)
             name = f'{book} · Unit {n}: {t["topic"]}'
             dr = f'Day {t["from"]}–{t["to"]}'
             body = (f'<img class=wm src="../../superkids/assets/logo.png" alt="">'
                     f'<div class=hd><img src="../../superkids/assets/logo-icon.png" alt="Peekaboo"><div><b>PEEKABOO ENGLISH CENTER · NỘI DUNG BÀI HỌC</b><h1>{E(name)}</h1></div><span class=sp></span>'
-                    f'<button onclick="print()">In / Tải PDF</button></div><table class=pt><thead><tr><td><div class=sp1></div></td></tr></thead><tfoot><tr><td><div class=sp2></div></td></tr></tfoot><tbody><tr><td><main>'
+                    f'<button onclick="ps()">In script</button><button onclick="print()">In / Tải PDF</button></div><table class=pt><thead><tr><td><div class=sp1></div></td></tr></thead><tfoot><tr><td><div class=sp2></div></td></tr></tfoot><tbody><tr><td><main>'
                     f'<div class=nav><a href="#vocab">1. Nội dung bài học</a><a href="#grammar">2. Ngữ pháp</a><a href="#presentation">3. Thuyết trình</a></div>'
                     f'<section id=vocab><h2>📚 Nội dung bài học <small>{E(dr)} · từ vựng & mẫu câu</small></h2>{vb}</section>'
                     f'<section id=grammar><h2>📘 Ngữ pháp</h2>{gb}</section>'
@@ -198,7 +204,7 @@ def build():
                     f'<div class=ft>Peekaboo English Center · Hotline 0888 545 159 · {E(name)} · {E(dr)}</div>')
             doc = (f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                    f'<title>{E(name)} · Nội dung bài học · Peekaboo</title><link rel="icon" href="../../superkids/assets/logo-icon.png">'
-                   f'<style>{CSS}</style></head><body>{body}</body></html>')
+                   f'<style>{CSS}</style><script>function ps(){{var h=document.documentElement;h.classList.add("ps");print();setTimeout(function(){{h.classList.remove("ps")}},500)}}</script></head><body>{body}</body></html>')
             open(os.path.join(ROOT, 'noidung', slug, f'{n}.html'), 'w', encoding='utf-8').write(doc)
             MAP.setdefault(slug, []).append({'from': t['from'], 'to': t['to'], 'n': n, 'topic': t['topic'], 'pres': pres[:3], 'vids': vs, 'sh': has_sh})
             links += f'<a href="{slug}/{n}.html">Unit {n}: {E(t["topic"])}<small>Day {t["from"]}–{t["to"]}</small></a>'
