@@ -72,7 +72,8 @@
       tot ? el('div', { class: 'cel-s' }, `${sc} / ${tot}` + (full ? ' ⭐' : '')) : null,
       el('div', { class: 'cel-v' }, msg),
       el('div', { class: 'cel-nav' }, main ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, main, alt),
-      !full && C.next ? el('a', { class: 'skip', href: C.next }, 'Để sau, qua bài tiếp ›') : null));
+      !full && C.next ? el('a', { class: 'skip', href: C.next }, 'Để sau, qua bài tiếp ›') : null,
+      window.PKA_SHARE ? window.PKA_SHARE() : null));
     document.body.append(ov);
   }
 

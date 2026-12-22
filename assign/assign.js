@@ -64,6 +64,8 @@
     '.pka-bar button.pka-all{background:#ffd84d;color:#30428f;animation:pkaP 1s ease-in-out infinite}' +
     '@keyframes pkaP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}' +
     'a.ls.pka-ok{position:relative;outline:3px solid #22a861}a.ls.pka-ok::after{content:"✔";position:absolute;top:6px;right:10px;font:900 22px/1 sans-serif;color:#22a861}' +
+    '.pka-share{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff7d6;border:2px dashed #ffc83d;font-size:15px;text-align:left}' +
+    '.pka-tags{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;font:800 14px/1.5 ui-monospace,Menlo,monospace;color:#30428f;white-space:pre-wrap;user-select:all}' +
     '@media print{.pka-fab,.pka-bar,.pka-bg,.pka-gv,.pka-tbar{display:none!important}}';
   function addCss() { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
@@ -149,6 +151,23 @@
     var b = document.querySelector('.pka-done');
     if (b) { b.classList.toggle('pka-all', n === L.length); b.textContent = '✅ Con làm xong rồi' + (L.length > 1 ? ' (' + n + '/' + L.length + ')' : ''); }
   }
+  /* ---- hướng dẫn chụp màn hình nộp nhóm Children English Club + hashtag tự động ---- */
+  function tagWord(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
+  function hashtags() {
+    if (!A || !student || !student.name || !student.nick) return '';
+    var w = tagWord(student.name).split(' '), given = w.length > 1 ? w.slice(1).join('') : w[0];
+    var d = new Date(), cls = tagWord(A.c).replace(/ /g, '_');
+    return ['#NAME_' + given + '_' + tagWord(student.nick).replace(/ /g, ''), cls ? '#Class_' + cls : '', '#DAY_' + (d.getMonth() + 1) + ('0' + d.getDate()).slice(-2),
+      '#PEEKABOOENGLISHCENTER', '#TrungtamngoainguTraGiang', '#Childrenenglishclub_BinhDuong'].filter(Boolean).join('\n');
+  }
+  function shareBox() {
+    var tg = hashtags(), box = el('div', { class: 'pka-share' });
+    box.innerHTML = '<div>📸 Con làm xong <b>chụp màn hình kết quả</b> lại và nộp lên nhóm <b>"Children English Club"</b> kèm Hashtag bên dưới để giáo viên có thể xem được bài của con nhé!</div>' +
+      (tg ? '<pre class="pka-tags"></pre><button type="button" class="pka-b pka-cp">📋 Copy hashtag</button>' : (A ? '<div><small>Con nhập đủ họ tên và nickname để có hashtag tự động nhé.</small></div>' : ''));
+    if (tg) { box.querySelector('.pka-tags').textContent = tg; box.querySelector('.pka-cp').onclick = function () { copy(tg, this); }; }
+    return box;
+  }
+  window.PKA_SHARE = function () { return shareBox(); };
   var BOO = BASE + '../superkids/assets/mascot/e';
   function doneDialog(btn) {
     var m = doneMap(), L = lessons(), done = L.filter(function (l) { return m[l.p]; }), left = L.filter(function (l) { return !m[l.p]; });
@@ -163,6 +182,7 @@
       btn.textContent = '✓ Đã báo cô';
       var w = modal(head('14', '🎉 Hôm nay Boo thấy con làm tốt lắm nhé!') + '<p>Peekaboo đã gửi kết quả cho giáo viên rồi. Hẹn gặp con ở bài sau nha! 💖</p></div>' +
         '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Yay! 🥳</button>' + (fbSent ? '' : '<button type="button" class="pka-b g pka-f">💬 Góp ý bài</button>') + '</div>');
+      w.box.insertBefore(shareBox(), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
       if (w.q('.pka-f')) w.q('.pka-f').onclick = function () { w.close(); feedbackDialog(true); };
       return;
@@ -180,6 +200,7 @@
       btn.textContent = '✓ Đã báo cô';
       var w = modal(head('07', 'Vậy Peekaboo sẽ gửi ' + done.length + ' bài cho giáo viên trước nhé, con nhớ quay lại hoàn thành sớm nha.') + '<p>Còn lại: ' + left.map(function (l) { return esc(l.n); }).join(', ') + '</p></div>' +
         '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Dạ, con nhớ rồi! 👍</button></div>');
+      w.box.insertBefore(shareBox(), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
     };
   }
