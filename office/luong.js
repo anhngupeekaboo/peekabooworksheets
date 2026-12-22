@@ -184,7 +184,7 @@
     body.textContent = '';
     if (!j.ok) { body.append(el('p', { class: 'lg-no' }, [j.error === 'missing name' ? 'Apps Script chưa cập nhật bản mới, cần bấm Triển khai lại để mở lương Văn phòng.' : j.error || 'Không tải được dữ liệu.'])); return; }
     var W = [];
-    j.loi.forEach(function (x) { W.push(x.ten + ' ngày ' + dm(x.ngay) + ' ghi giờ chưa đủ cặp vào và ra (' + x.o + '), chưa tính giờ này.'); });
+    j.loi.forEach(function (x) { W.push(x.ten + ' ngày ' + dm(x.ngay) + ' chưa ghi đủ giờ vào và ra (' + x.o + '), chưa tính giờ này.'); });
     j.trung.forEach(function (x) { W.push(x.ten + ' ngày ' + dm(x.ngay) + ' có lớp ' + x.lop + ' (' + x.gio + ') nằm trong giờ trực văn phòng, trùng ' + so2(x.phut / 60) + ' giờ. Đang tính cả tiền lớp và tiền giờ.'); });
     j.ds.forEach(function (o) {
       if (!o.thang && !o.gia && o.ds.length) W.push(o.ten + ' chưa có giá một giờ ở SETTING cột J-K, đang tính 0 đ.');
