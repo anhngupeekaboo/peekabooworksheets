@@ -124,7 +124,7 @@
       if (j) {
         /* sĩ số chuẩn = cộng số đầu mã lớp trong lịch dạy (như CRM); kèm số DS HS để đối chiếu */
         var act = j.hs.filter(function (h) { return !/DONE/i.test(h.ttl); }).length;
-        var sis = classes.reduce(function (a, c) { return a + (+c.hs || 0); }, 0);
+        var sis = classes.filter(function (c) { return !c.last || new Date(c.last + 'T00:00:00') >= today; }).reduce(function (a, c) { return a + (+c.hs || 0); }, 0);   /* bỏ lớp đã kết khoá */
         T.hs.querySelector('b').textContent = (sis || act || j.hs.length) + ' học sinh';
         T.hs.querySelector('small').textContent = sis ? 'đang học (lịch dạy) · DS HS: ' + act : act ? 'đang học' : 'Học sinh';
         var nd = j.hs.filter(function (h) { return h.con > 0 && !/DONE/i.test(h.ttl); });
