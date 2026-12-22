@@ -42,18 +42,53 @@
   async function good() { score++; setStars(); await say('f-good'); }
   async function bad() { await say('f-try'); }
 
+  /* ---------- chấm xong: mascot Boo khen / cổ vũ ---------- */
+  const M = n => C.root + 'assets/mascot/e' + n + '.png', rnd = a => a[Math.random() * a.length | 0];
+  const PRAISE = ['Excellent!', 'Great job!', 'Fantastic!', 'Amazing!', 'Super star!', 'Well done!'];
+  const CHEER = ['Cố lên nào!', 'Sắp đúng hết rồi!', 'Con làm được mà!'];
+  const lastLesson = () => !C.next || /^(\.\.\/?)+$/.test(C.next);
+  const doneBtn = () => document.querySelector('.pka-done');
+  /* nút đi tiếp: bài tiếp, hoặc ở bài cuối của Day (đang làm bài được giao) là "Con làm xong rồi" */
+  function nextBtn(close) {
+    const d = doneBtn();
+    if (lastLesson() && d) return el('button', { class: 'btn green go', on: { click: () => { close && close(); d.click(); } } }, '✅ Con làm xong rồi');
+    return C.next ? el('a', { class: 'btn green go', href: C.next, style: 'text-decoration:none' }, lastLesson() ? 'Về trang Day ➜' : 'Bài tiếp ➜') : null;
+  }
+  function celebrate(sc, tot) {
+    const full = !tot || sc >= tot, gramT = C.type === 'gram';
+    const old = $('.cel'); if (old) old.remove();
+    const ov = el('div', { class: 'cel' + (full ? ' win' : ''), role: 'dialog', 'aria-modal': 'true' });
+    const close = () => ov.remove();
+    const nb = full ? nextBtn(close) : null;
+    const main = full ? nb : el('button', { class: 'btn go', on: { click: () => location.reload() } }, '🔁 Làm lại');
+    const alt = full ? el('button', { class: 'btn gray', on: { click: close } }, gramT ? '📖 Xem giải thích' : 'Xem lại')
+      : gramT ? el('button', { class: 'btn gray', on: { click: close } }, '📖 Xem đáp án') : null;
+    const conf = full ? el('div', { class: 'conf' }, Array.from({ length: 26 }, (_, i) => el('i', { style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s` }, rnd(['⭐', '🎉', '✨', '🌟', '💖', '🎈'])))) : null;
+    const msg = full ? (lastLesson() ? 'Con làm xong bài cuối của Day rồi! 🎉' : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
+      : `Con còn ${tot - sc} câu chưa đúng. Mình làm lại để đúng hết nhé! 🐣💪🌈`;
+    ov.append(conf || '', el('div', { class: 'cel-box' },
+      el('img', { class: 'cel-m', src: M(full ? rnd(['02', '14', '03']) : rnd(['13', '07', '01'])), alt: 'Boo' }),
+      el('div', { class: 'cel-t' }, full ? rnd(PRAISE) : rnd(CHEER)),
+      tot ? el('div', { class: 'cel-s' }, `${sc} / ${tot}` + (full ? ' ⭐' : '')) : null,
+      el('div', { class: 'cel-v' }, msg),
+      el('div', { class: 'cel-nav' }, main ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, main, alt),
+      !full && C.next ? el('a', { class: 'skip', href: C.next }, 'Để sau, qua bài tiếp ›') : null));
+    document.body.append(ov);
+  }
+
   function finish(scored = true) {
     setProg(1, 1);
-    const pct = total ? score / total : 1;
+    const sc = scored ? score : total, full = !total || sc >= total;
     stage.innerHTML = '';
     put(el('div', { class: 'end' },
-      el('div', { class: 'big-s' }, pct >= .8 ? '🏆🌟🎉' : pct >= .5 ? '🌟🌟' : '🌟'),
-      el('h2', {}, 'Great job!'),
+      el('img', { class: 'cel-m', src: M(full ? '14' : '13'), alt: 'Boo', style: 'width:120px' }),
+      el('h2', {}, full ? 'Great job!' : 'Cố lên nào!'),
       scored && total ? el('div', { style: 'font-size:30px' }, `${score} / ${total}`) : null,
-      el('div', { class: 'nav' }, el('button', { class: 'btn gray', on: { click: () => location.reload() } }, '🔁 Làm lại'),
-        C.next ? el('a', { class: 'btn', href: C.next, style: 'text-decoration:none' }, 'Bài tiếp ➜') : null)));
-    say('f-good');
-    try { document.dispatchEvent(new CustomEvent('pk:score', { detail: { el: stage, stage: 'final', score: scored ? score : total, total } })); } catch (e) {}
+      el('div', { class: 'nav' }, el('button', { class: 'btn' + (full ? ' gray' : ' go'), on: { click: () => location.reload() } }, '🔁 Làm lại'),
+        full ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, full ? nextBtn() : (C.next ? el('a', { class: 'btn gray', href: C.next, style: 'text-decoration:none' }, 'Bài tiếp ➜') : null))));
+    say(full ? 'f-good' : 'f-try');
+    try { document.dispatchEvent(new CustomEvent('pk:score', { detail: { el: stage, stage: 'final', score: sc, total } })); } catch (e) {}
+    celebrate(sc, scored ? total : 0);
   }
 
   /* ---------- màn bắt đầu (trình duyệt cần 1 lần chạm để phát âm thanh) ---------- */
@@ -360,16 +395,16 @@
         score = right.filter(Boolean).length; setStars();
         if (phase === 'first') {
           first = score; ev('first', score);
-          if (score === total) { review(); say('f-good'); return; }
+          if (score === total) { review(); return; }
           phase = 'mark';
           Q.forEach((q, i) => { cards[i].classList.add(right[i] ? 'right' : 'wrong'); cards[i].querySelector('.mk').textContent = right[i] ? '✔' : '✘'; });
           msg.innerHTML = '';
-          msg.append(el('div', {}, `Lần 1: đúng ${score}/${total} câu.`), el('div', { style: 'font-size:16px;color:#7a5a72' }, 'Câu ✘ là câu sai. Con bấm "Làm lại câu sai" để sửa, có gợi ý nhé!'));
+          msg.append(el('img', { src: M('13'), alt: 'Boo', style: 'width:70px;float:left;margin-right:8px' }), el('div', {}, `Lần 1: đúng ${score}/${total} câu. Cố lên nào! 💪`), el('div', { style: 'font-size:16px;color:#7a5a72' }, 'Câu ✘ là câu sai. Con bấm "Làm lại câu sai" để sửa, có gợi ý nhé! 🐣'));
           sub.textContent = '🔁 Làm lại câu sai'; window.scrollTo({ top: 0, behavior: 'smooth' }); await say('f-try');
           return;
         }
 
-        if (phase === 'retry') { ev('retry', score); review(); say(score === total ? 'f-good' : 'f-try'); }
+        if (phase === 'retry') { ev('retry', score); review(); }
       });
       function go() {
             phase = 'retry'; msg.textContent = 'Làm lại các câu sai – đọc gợi ý 💡 rồi chọn lại.';
@@ -395,9 +430,11 @@
         });
         th.style.display = '';
         bar.innerHTML = '';
-        bar.append(el('button', { class: 'btn gray', on: { click: () => location.reload() } }, '🔁 Làm lại từ đầu'), C.next ? el('a', { class: 'btn', href: C.next, style: 'text-decoration:none' }, 'Bài tiếp ➜') : null);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const full = score === total;
+        bar.append(...[el('button', { class: 'btn ' + (full ? 'gray' : 'go'), on: { click: () => location.reload() } }, '🔁 Làm lại từ đầu'), full ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, full ? nextBtn() : (C.next ? el('a', { class: 'btn gray', href: C.next, style: 'text-decoration:none' }, 'Bài tiếp ➜') : null)].filter(Boolean));
+        window.scrollTo({ top: 0, behavior: 'smooth' }); say(full ? 'f-good' : 'f-try');
         ev('final', score);
+        celebrate(score, total);
       }
     }
     theory();
