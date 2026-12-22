@@ -980,8 +980,20 @@
   }
 
   /* =================== start =================== */
+  /* 🎬 Video mẫu: trang cấp độ kids/<cấp độ>/ (mọi chủ đề) và trang chủ của bé (chủ đề của Day đang học) */
+  function media() {
+    var KIDS = BASE + '../kids/', lv = /\/kids\/([a-z-]+)\/(?:index\.html)?$/.exec(location.pathname), dy = A && /\/(?:grf-)?([a-z]+(?:-[a-z]+)*-[abc])-day(\d+)\//.exec(A.root || '');
+    if (!lv && !(dy && norm(location.href) === A.root)) return;
+    var go = function () {
+      if (lv) PKMedia(KIDS, lv[1], 0, document.querySelector('.days'));
+      else { var h = document.querySelector('.pka-home'); PKMedia(KIDS, dy[1], +dy[2], h ? h.nextSibling : null); }
+    };
+    if (window.PKMedia) return go();
+    var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=1'; sc.onload = go; document.head.appendChild(sc);
+  }
   function start() {
     try { swapBunny(); } catch (e) {}
+    setTimeout(function () { try { media(); } catch (e) {} }, 0);
     addCss();
     watchDom(pdfLinks);
     if (/\/lesson-plan\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
