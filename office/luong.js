@@ -108,6 +108,32 @@
             cell('n', 'Lương tiết', [vnd(o.tiet)]), cell('n o', 'Bonus/khác', [vnd(o.bonus + o.ct)]), cell('n g sumc', 'Thực lãnh', [vnd(o.tong)])]);
         }))])]), foot()]);
   }
+  /* rà file Lịch dạy từ chính các buổi vừa tính: tien = ảnh hưởng tiền lương, so = chỉ là số buổi ghi lệch */
+  function raLich(j) {
+    var tien = [], so = [], lop = {}, at = function (x) { return dm(x.ngay) + ' (' + x.gio + ')'; };
+    j.ds.forEach(function (o) {
+      if (o.vt !== 'GV') return; var ca = {};
+      o.ds.forEach(function (x) {
+        if (x.gio) { var k = x.ngay + '|' + x.gio; (ca[k] = ca[k] || []).push(x); }
+        if (x.cd === 'Phụ đạo' || /^BỔ TRỢ/.test(x.lop)) return;
+        if (!x.hs) tien.push('Lớp ' + x.lop + ' ngày ' + at(x) + ' của ' + o.ten + ' chưa ghi sĩ số, đang tính giá dưới 6 HS.');
+        (lop[x.lop] = lop[x.lop] || []).push(x);
+      });
+      Object.keys(ca).forEach(function (k) { var a = ca[k]; if (a.length > 1) tien.push(o.ten + ' có ' + a.length + ' lớp cùng giờ ngày ' + at(a[0]) + ': ' + a.map(function (x) { return x.lop; }).join(', ') + '. Đang tính tiền cả ' + a.length + ' lớp.'); });
+    });
+    j.trong.forEach(function (x) { if (typeof x.buoi === 'number') (lop[x.lop] = lop[x.lop] || []).push(x); });
+    Object.keys(lop).forEach(function (n) {
+      var a = lop[n].sort(function (x, y) { return x.ngay < y.ngay ? -1 : x.ngay > y.ngay ? 1 : x.gio < y.gio ? -1 : 1; }), doi = [];
+      a.forEach(function (x, i) {
+        var t = a[i - 1]; if (!t) return;
+        if (t.hs && x.hs && (t.hs >= 6) !== (x.hs >= 6)) doi.push('từ ' + dm(x.ngay) + ' là ' + x.hs + ' HS (trước đó ' + t.hs + ')');
+        if (t.ngay === x.ngay || typeof t.buoi !== 'number' || typeof x.buoi !== 'number' || x.buoi === t.buoi + 1) return;
+        so.push('Lớp ' + n + ': ngày ' + dm(t.ngay) + ' ghi buổi ' + t.buoi + ', ngày ' + dm(x.ngay) + ' ghi buổi ' + x.buoi + (x.buoi === t.buoi ? ' (trùng số).' : x.buoi > t.buoi ? ' (thiếu ' + (x.buoi - t.buoi - 1) + ' buổi ở giữa).' : ' (số bị lùi).'));
+      });
+      if (doi.length) tien.push('Lớp ' + n + ' đổi mức giá vì sĩ số qua mốc 6: ' + doi.join('; ') + '.');
+    });
+    return { tien: tien, so: so };
+  }
   function unprint() { var p = document.querySelector('.lg-print'); if (p) p.remove(); document.body.classList.remove('lg-pr'); }
   function print(pages) {
     unprint();
@@ -180,6 +206,8 @@
     b1.onclick = function () { print([sheet(j, thang)]); }; b2.onclick = function () { print(j.ds.map(function (o) { return slip(o, thang); })); };
     body.append(el('div', { class: 'lg-act', style: 'position:static' }, [b1, b2]), sheet(j, thang, open));
     if (W.length) body.append(el('div', { class: 'lg-w', role: 'note' }, [el('b', {}, ['⚠️ Cần xem lại (phần này không in ra)'])].concat(W.map(function (w) { return el('p', {}, ['• ' + w]); }))));
+    var L = raLich(j), li = function (t, a) { return a.length ? [el('p', {}, [el('b', {}, [t])])].concat(a.map(function (w) { return el('p', {}, ['• ' + w]); })) : []; };
+    body.append(el('div', { class: 'lg-w lg-ra', role: 'note', style: 'background:#eef4ff;border-color:#a9bdf0' }, [el('b', {}, ['📅 Rà file Lịch dạy (phần này không in ra)'])].concat(li('Ảnh hưởng tiền lương', L.tien), li('Số buổi ghi lệch, không đổi tiền dạy nhưng có thể lệch ngày TEST', L.so), L.tien.length + L.so.length ? [] : [el('p', {}, ['Không thấy chỗ nào ghi lệch.'])])));
     if (T.length) body.append(el('div', { class: 'lg-w', role: 'note', style: 'background:#eefaf4;border-color:#9ed8bd' }, [el('b', {}, ['🎁 Đã tự cộng bonus cho ' + so + ' buổi TEST: ' + vnd(tien)]), el('p', { class: 'lg-m' }, ['Khoá 3 buổi test: 200K một buổi. Khoá 2 buổi test: 300K một buổi. Buổi nào đã nhập bonus trong chấm công thì lấy số đã nhập.'])]
       .concat(T.map(function (t) { return el('p', {}, [el('b', {}, [t[0]]), ' (' + t[1].length + '): ' + t[1].map(function (x) { return x.lop + ' [' + x.buoi + '] ' + kk(x.bonus); }).join(', ')]); }))));
     function open(o) {
