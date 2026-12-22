@@ -40,8 +40,13 @@
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
+  /* lớp còn học lộ trình cũ (24 buổi): giữ đúng link lesson plan cũ, dù tab "📚 Lesson plan" đổi sang bản mới */
+  var OLD_GRF_MOVERS_B = 'https://drive.google.com/file/d/1DjoESRJ5-3s-slrEs4X_7YLJnaqeqYuJ/view';
+  var OLD = { 'GRF MOVERS B32': OLD_GRF_MOVERS_B, 'GRF MOVERS B9': OLD_GRF_MOVERS_B };
+  function old(c) { return OLD[String(c.lop).toUpperCase().trim()] || ''; }
   /* tổng số buổi 1 khoá theo file Lịch dạy: Starters trở xuống 24 buổi, Movers trở lên 30 buổi */
   function total(c) {
+    if (old(c)) return 24;
     var l = String(c.level || c.lop).toUpperCase();
     return /STARTERS|KIDS/.test(l) ? 24 : /MOVERS|FLYERS|KET|PET/.test(l) ? 30 : 0;
   }
@@ -74,8 +79,9 @@
     if (!j.classes.length) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.'])); return; }
     var g = el('div', { class: 'cls' });
     j.classes.forEach(function (c) {
-      var links = [];
-      if (c.plan) links.push(el('a', { class: 'pill solid', href: c.plan, target: '_blank', rel: 'noopener' }, ['Lesson plan ' + c.level]));
+      var links = [], plan = old(c) || c.plan;
+      if (old(c)) links.push(el('p', { class: 'old' }, ['Old course · 24 lessons']));
+      if (plan) links.push(el('a', { class: 'pill solid', href: plan, target: '_blank', rel: 'noopener' }, ['Lesson plan ' + c.level + (old(c) ? ' (old course)' : '')]));
       if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Online exercises']));
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
       links.push(el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Report card (Web)']));
