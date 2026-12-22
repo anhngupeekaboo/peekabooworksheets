@@ -59,6 +59,11 @@
     '.pka-tbar .pka-fab{position:static}' +
     '.pka-out2{font:800 12px/1 "Nunito",system-ui,sans-serif;background:#fff;color:#a05;border:1.5px solid #f3c6d4;border-radius:999px;padding:7px 10px;cursor:pointer}' +
     'html.pk-hs .pk-tonly,html.pk-hs .pbar,html.pk-hs .pbtn,html.pk-hs a.print{display:none!important}' +
+    '.pka-boo{width:110px;height:auto;display:block;margin:0 auto;animation:pkaBoo 1.1s ease-in-out infinite}' +
+    '@keyframes pkaBoo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}' +
+    '.pka-bar button.pka-all{background:#ffd84d;color:#30428f;animation:pkaP 1s ease-in-out infinite}' +
+    '@keyframes pkaP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}' +
+    'a.ls.pka-ok{position:relative;outline:3px solid #22a861}a.ls.pka-ok::after{content:"✔";position:absolute;top:6px;right:10px;font:900 22px/1 sans-serif;color:#22a861}' +
     '@media print{.pka-fab,.pka-bar,.pka-bg,.pka-gv,.pka-tbar{display:none!important}}';
   function addCss() { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
@@ -116,25 +121,67 @@
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
       '<span>👧 <b class="pka-who"></b></span><button type="button" class="l pka-chg">Đổi tên</button>' +
       '<span class="pka-sp"></span><span class="pka-st">Kết quả sẽ tự gửi cho cô</span>' +
-      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">✅ Em làm xong rồi</button>';
+      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">✅ Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var who = bar.querySelector('.pka-who');
     var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
     paint();
     bar.querySelector('.pka-chg').onclick = function () { askName(paint); };
     bar.querySelector('.pka-fb').onclick = function () { ensureName(feedbackDialog); };
-    bar.querySelector('.pka-done').onclick = function () {
-      var b = this;
-      ensureName(function () {
-        var parts = Object.keys(sentState);
-        if (parts.length) parts.forEach(function (k) { send(sentState[k], true); });
-        else send({ id: newId(), label: '✅ Đã làm xong (không có điểm tự chấm)', first: '', latest: '', total: '' }, true);
-        b.textContent = '✓ Đã báo cô';
-        if (!fbSent) feedbackDialog(true);
-        status('✓ Đã gửi cho cô lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }));
-      });
-    };
+    bar.querySelector('.pka-done').onclick = function () { var b = this; ensureName(function () { doneDialog(b); }); };
     return bar;
+  }
+  /* ---- tiến độ các bài của link giao (cả Day hoặc 1 bài) ---- */
+  function norm(u) { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch (e) { return u; } }
+  function lessons() { return A.list && A.list.length ? A.list : [{ p: A.root, n: pageTitle() }]; }
+  function progKey() { return 'pka-prog:' + A.root + '|' + (A.c || ''); }
+  function doneMap() { return get(LS, progKey()) || {}; }
+  function markDone() {
+    var m = doneMap(), here = norm(location.href);
+    if (!lessons().some(function (l) { return l.p === here; })) return;
+    m[here] = Date.now(); put(LS, progKey(), m); paintProg();
+  }
+  function paintProg() {
+    var m = doneMap(), L = lessons(), n = L.filter(function (l) { return m[l.p]; }).length;
+    Array.prototype.forEach.call(document.querySelectorAll('a.ls[href]'), function (a) {
+      if (m[norm(a.getAttribute('href'))]) a.classList.add('pka-ok');
+    });
+    var b = document.querySelector('.pka-done');
+    if (b) { b.classList.toggle('pka-all', n === L.length); b.textContent = '✅ Con làm xong rồi' + (L.length > 1 ? ' (' + n + '/' + L.length + ')' : ''); }
+  }
+  var BOO = BASE + '../superkids/assets/mascot/e';
+  function doneDialog(btn) {
+    var m = doneMap(), L = lessons(), done = L.filter(function (l) { return m[l.p]; }), left = L.filter(function (l) { return !m[l.p]; });
+    var sendAll = function (label) {
+      Object.keys(sentState).forEach(function (k) { send(sentState[k], true); });
+      send({ id: newId(), label: label, first: '', latest: '', total: '' }, true);
+      status('✓ Đã gửi cho cô lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }));
+    };
+    var head = function (img, title) { return '<div style="text-align:center"><img src="' + BOO + img + '.png" alt="Boo" class="pka-boo"><h3 style="text-align:center">' + title + '</h3>'; };
+    if (!left.length) {
+      sendAll('✅ Đã làm xong ' + (L.length > 1 ? 'cả ' + L.length + ' bài' : 'bài'));
+      btn.textContent = '✓ Đã báo cô';
+      var w = modal(head('14', '🎉 Hôm nay Boo thấy con làm tốt lắm nhé!') + '<p>Peekaboo đã gửi kết quả cho giáo viên rồi. Hẹn gặp con ở bài sau nha! 💖</p></div>' +
+        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Yay! 🥳</button>' + (fbSent ? '' : '<button type="button" class="pka-b g pka-f">💬 Góp ý bài</button>') + '</div>');
+      w.q('.pka-x').onclick = w.close;
+      if (w.q('.pka-f')) w.q('.pka-f').onclick = function () { w.close(); feedbackDialog(true); };
+      return;
+    }
+    var d = modal(head('13', done.length ? 'Con hoàn thành ' + done.length + ' bài rồi, còn ' + left.length + ' bài nữa thôi.' : 'Con chưa hoàn thành bài nào, còn ' + left.length + ' bài nữa nhé.') +
+      '<p>Con muốn làm tiếp nữa không hay để hôm sau?</p></div>' +
+      '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-go">▶ Làm tiếp</button><button type="button" class="pka-b g pka-later">🌙 Để hôm sau</button></div>');
+    d.q('.pka-go').onclick = function () {
+      d.close(); var nx = left[0];
+      if (nx.p !== norm(location.href)) location.href = nx.p; else window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    d.q('.pka-later').onclick = function () {
+      d.close();
+      sendAll('🌙 Đã làm ' + done.length + '/' + L.length + ' bài, hẹn làm tiếp hôm sau');
+      btn.textContent = '✓ Đã báo cô';
+      var w = modal(head('07', 'Vậy Peekaboo sẽ gửi ' + done.length + ' bài cho giáo viên trước nhé, con nhớ quay lại hoàn thành sớm nha.') + '<p>Còn lại: ' + left.map(function (l) { return esc(l.n); }).join(', ') + '</p></div>' +
+        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Dạ, con nhớ rồi! 👍</button></div>');
+      w.q('.pka-x').onclick = w.close;
+    };
   }
   var stEl = null;
   var toastEl = null, toastT;
@@ -274,6 +321,7 @@
       if (st.first === '') st.first = score;
       st.latest = score; st.firstDone = true;
     }
+    if (stage === 'final' || stage === 'exam') markDone();
     ensureName(function () { send(st); });
   }
 
@@ -463,7 +511,12 @@
   function start() {
     addCss();
     if (A) {
+      if (lessonLinks().length && norm(location.href) === A.root) {
+        A.list = lessonLinks().map(function (l) { return { p: norm(l.url), n: l.label }; });
+        put(SS, 'pka-assign', A);
+      }
       studentBar();
+      paintProg();
       if (!student) askName(function () { var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + ' (' + student.nick + ')'; });
       watch();
       flush();
