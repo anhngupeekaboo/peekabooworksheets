@@ -22,10 +22,10 @@ alone, so exercises work as before.
 Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tập `kids/` và `superkids/`.
 **Trang chủ và phần Cambridge giữ giao diện riêng, không áp theme này**; Góc tự học, IELTS và các trang Day khác cũng vậy.
 
-- `theme.css`: màu, chủ đạo là navy và vàng (biến `--pt-…`), phong cảnh, khung bài tập. `theme.js`: thêm nền vàng, đồi, mái hiên và
-  mascot. Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
+- `theme.css`, `theme.js`: trang làm bài của học sinh, cùng kiểu với cổng giáo viên: thanh logo, khung vàng cong, thẻ nhiều màu, đồi ở cuối trang. `theme.js` còn thêm các nút (chọn bài, bài trước / tiếp, làm lại, về Day, Day trước / sau, nội dung và video từ `noidung/map.json`, mở lại bài được giao)
+  và nhớ điểm tốt nhất trên máy của bé (localStorage `pk-best`, không gửi đi đâu). Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
 - `cam.css`: trang chọn cấp độ, bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`), cổng giáo viên và phiếu nhận xét. Theo style trang chủ Cambridge, không dùng `theme.css`/`theme.js`.
-- Mỗi trang chỉ 1-2 mascot, có chuyển động. `img/`: mascot `cheer`, phong cảnh SVG (vẽ lại bằng `python3 tools/theme/scenery.py`).
+- Chỉ dùng mascot Boo, mỗi dạng bài một dáng, có chuyển động: `img/boo-*.svg`, vẽ bằng `python3 tools/theme/boo.py`. Phong cảnh SVG vẽ bằng `python3 tools/theme/scenery.py`.
 - Sau khi sửa: tăng `?v=` ở nơi nạp theme. Trang không muốn dùng theme: `<html data-no-theme>`.
 
 ## Giao bài (assignment mode)
