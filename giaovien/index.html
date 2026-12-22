@@ -1,24 +1,14 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="vi" class="pkt pkt-sk pkt-gv" data-boo="laptop"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Cổng giáo viên · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
-<link rel="stylesheet" href="../superkids/assets/sk.css"><link rel="stylesheet" href="../superkids/assets/hub.css">
-<style>
-body{-webkit-user-select:none;user-select:none}
-.box{max-width:440px;margin:30px auto;background:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 0 #ffd2e3}
-.box label{display:block;margin:12px 0 4px;color:var(--navy)}
-.box select,.box input{width:100%;font:inherit;padding:10px 12px;border:2px solid #cfe9e0;border-radius:12px;-webkit-user-select:text;user-select:text}
-.err{color:var(--bad);min-height:24px;margin-top:8px}
-.cls{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.cc{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 0 #ffd2e3}
-.cc h3{margin:0 0 4px;color:var(--navy)}.cc p{margin:0 0 10px;color:#7a5a72;font-size:16px}
-.cc a{display:inline-block;margin:4px 6px 0 0;background:var(--sky);border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--navy);font-size:16px}
-.cc .no{color:#aaa;font-size:15px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-</style></head><body>
-<div class="top"><img class="lg" src="../superkids/assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr">Peekaboo</div><h1>Cổng giáo viên</h1></div></div>
+<link rel="stylesheet" href="../superkids/assets/sk.css"><link rel="stylesheet" href="../superkids/assets/hub.css"><link rel="stylesheet" href="../theme/theme.css?v=1"><link rel="stylesheet" href="../theme/portal.css?v=1">
+<style>body{-webkit-user-select:none;user-select:none}</style></head><body>
+<div class="pkt-awn" aria-hidden="true"></div>
+<div class="top"><img class="lg" src="../superkids/assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr"><a href="../">Trang chủ Peekaboo</a></div><h1>Cổng giáo viên</h1></div></div>
 <div class="main" id="app">
  <form class="box" id="f">
+  <img class="peekin" src="../theme/img/glasses.webp" alt="">
   <label for="gv">Giáo viên</label>
   <select id="gv" required><option value="">– Chọn tên –</option></select>
   <label for="pw">Mật khẩu</label>
@@ -54,6 +44,9 @@ body{-webkit-user-select:none;user-select:none}
     var hide = new Date(+d + 7 * 864e5);
     return [el('p', { style: 'color:#c0392b' }, ['⏳ Đã kết khoá · lesson plan ẩn sau ' + hide.getDate() + '/' + (hide.getMonth() + 1)])];
   }
+  /* màu và mascot của thẻ lớp theo cấp độ */
+  var LOOK = [[/starter/i, '#D9600C', 'cheer'], [/mover/i, '#C93A50', 'glasses'], [/flyer/i, '#27853F', 'music'], [/ket/i, '#1476A3', 'english'], [/pet/i, '#7A4BC2', 'read'], [/fce|ielts/i, '#32469D', 'trophy'], [/kid/i, '#B8730A', 'laugh']];
+  function look(l) { for (var i = 0; i < LOOK.length; i++) if (LOOK[i][0].test(l || '')) return LOOK[i]; return [0, '#32469D', 'cheer']; }
   function show(j) {
     app.innerHTML = '';
     var out = el('button', { class: 'btn gray', type: 'button' }, ['🔒 Đăng xuất']);
@@ -68,7 +61,8 @@ body{-webkit-user-select:none;user-select:none}
       if (!links.length) links.push(el('span', { class: 'no' }, ['Chưa có lesson plan cho cấp ' + c.level]));
       links.push(el('a', { href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['📝 Viết phiếu nhận xét']));
       if (c.fb) links.push(el('a', { href: c.fb, target: '_blank', rel: 'noopener' }, ['📂 Phiếu cũ (Drive)']));
-      g.append(el('div', { class: 'cc' }, [el('h3', {}, [c.lop]),
+      var lk = look(c.level || c.lop);
+      g.append(el('div', { class: 'cc', style: '--c:' + lk[1] }, [el('h3', {}, [c.lop]), el('img', { class: 'cm', src: '../theme/img/' + lk[2] + '.webp', alt: '' }),
         el('p', {}, [(c.days ? 'Lịch: ' + c.days + ' · ' : '') + (c.buoi ? 'đã học ' + c.buoi + ' buổi' : '')])].concat(ended(c), links)));
     });
     app.append(g);
@@ -77,4 +71,5 @@ body{-webkit-user-select:none;user-select:none}
   try { var s = JSON.parse(sessionStorage.getItem('pk-portal') || 'null'); if (s) { sel.value = s[0]; login(s[0], s[1]); } } catch (e) {}
 })();
 </script>
+<script src="../theme/theme.js?v=1"></script>
 </body></html>

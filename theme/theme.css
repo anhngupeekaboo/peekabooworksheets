@@ -1,0 +1,98 @@
+/* Peekaboo theme – dùng chung cho trang chủ, trang giáo viên và mọi trang bài tập.
+   Màu và khung nằm ở đây; theme.js thêm bầu trời, đồi cỏ, mái hiên và mascot. Xem README › Theme. */
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap");
+:root{--pt-navy:#32469D;--pt-navy2:#1F2D6E;--pt-yel:#FFD204;--pt-yel2:#E0A800;--pt-org:#F7921D;--pt-org2:#B84E00;--pt-ink:#22264A;--pt-soft:#4A4F73;
+ --pt-sky:#A9DDF8;--pt-sky2:#E9F7FF;--pt-stitch:#F2B705;--pt-shade:rgba(31,45,110,.16)}
+
+/* ---------- phong cảnh ---------- */
+html.pkt{background:none}
+html.pkt body{position:relative;min-height:100vh;box-sizing:border-box;background:var(--pt-sky2);padding-bottom:210px}
+.pkt-sky{position:fixed;inset:0;z-index:-2;pointer-events:none;background:url(img/sky.svg) center top/max(100%,1100px) auto no-repeat,linear-gradient(180deg,var(--pt-sky) 0,#CDEBFB 38%,var(--pt-sky2) 100%)}
+.pkt-hills{position:absolute;left:0;right:0;bottom:0;height:290px;z-index:-1;pointer-events:none;background:url(img/hills.svg) center bottom/auto 100% repeat-x}
+.pkt-boo{position:absolute;right:max(4vw,16px);bottom:26px;z-index:-1;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
+.pkt-boo img{height:128px;width:auto;display:block;order:2}
+.pkt-boo b{order:1;background:#fff;color:var(--pt-navy);font:800 18px/1.2 "Baloo 2",Nunito,sans-serif;border-radius:18px 18px 4px 18px;padding:8px 14px;margin-bottom:70px}
+.pkt-boo b:empty{display:none}
+.pkt-boo.hop img{animation:pkt-hop .7s ease-out 2}
+@keyframes pkt-hop{40%{transform:translateY(-26px) rotate(-4deg)}}
+/* mái hiên lượn sóng */
+.pkt-awn,html.pkt-peek .zbar::after{height:16px;pointer-events:none;
+ background:radial-gradient(circle at 20px 0,transparent 0 9px,#fff 9px 10.5px,transparent 10.5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 20px -4px,var(--pt-yel) 0 19px,var(--pt-yel2) 19px 20px,transparent 20.5px) 0 0/40px 16px repeat-x}
+.pkt-awn{position:absolute;left:0;right:0;top:0;border-top:10px solid var(--pt-yel);box-sizing:content-box;z-index:1}
+
+/* ---------- trang bài tập (peek.css) ---------- */
+html.pkt-peek{--deep:var(--pt-navy);--mute:var(--pt-soft)}
+html.pkt-peek .zbar{background:var(--pt-yel);border-bottom:0;backdrop-filter:none}
+html.pkt-peek .zbar::after{content:"";position:absolute;left:0;right:0;top:100%}
+html.pkt-peek .zbar a.home,html.pkt-peek .zoom{border-color:#fff}
+html.pkt-peek .top{padding-top:30px}
+html.pkt-peek .brand{color:var(--pt-navy);box-shadow:0 3px 0 var(--pt-shade)}
+html.pkt-peek .brand i{font-size:0;background:url(img/glasses.webp) center/cover no-repeat}
+html.pkt-peek h1{color:var(--pt-navy2)}
+html.pkt-peek .top .sub{color:var(--pt-ink)}
+html.pkt-peek .card{border:2px dashed var(--pt-stitch);box-shadow:0 0 0 6px #fff,0 10px 0 4px var(--pt-shade);margin-bottom:28px}
+html.pkt-peek h2 .tag{background:var(--pt-org);color:var(--pt-ink)}
+html.pkt-peek .btn:not(.gold,.mint,.ghost,.gray){background:var(--pt-navy);color:#fff;box-shadow:0 4px 0 var(--pt-navy2)}
+html.pkt-peek .btn.gold{background:var(--pt-yel);color:var(--pt-ink);box-shadow:0 4px 0 var(--pt-yel2)}
+html.pkt-peek .btn.mint{background:#1C7C4A;color:#fff;box-shadow:0 4px 0 #115431}
+html.pkt-peek .foot,html.pkt-peek .wrap>p[style*="text-align:center"]{color:var(--pt-ink)!important}
+html.pkt-peek .tbl th{top:66px}
+
+/* IELTS: cùng khung, màu trầm hơn, không có hoa và mascot */
+html.pkt-teen{--pt-sky:#C5D7F5;--pt-sky2:#F1F5FD;--pt-stitch:#AFC0EA}
+html.pkt-teen .pkt-hills{background-image:url(img/hills-teen.svg);height:220px}
+html.pkt-teen body{padding-bottom:170px}
+html.pkt-teen .zbar::after{display:none}
+html.pkt-teen .tbl th{top:50px}
+html.pkt-teen .top{padding-top:14px}
+
+/* Cambridge (menu bên trái): giữ bố cục cũ, chỉ thay nền và nút */
+html.pkt-cam .zbar::after{display:none}
+html.pkt-cam .brand{color:#fff;box-shadow:none}
+html.pkt-cam .top{padding-top:22px}
+html.pkt-cam .zbar{background:rgba(255,249,222,.96)}
+
+/* ---------- trang chọn bài của mỗi Day ---------- */
+html.pkt-hub body{padding-top:58px;font-family:Nunito,"Segoe UI",system-ui,sans-serif}
+html.pkt-hub main{box-sizing:border-box;width:calc(100% - 44px);max-width:800px;margin:0 auto 34px;background:#fff;border:2px dashed var(--pt-stitch);border-radius:28px;box-shadow:0 0 0 8px #fff,0 14px 0 6px var(--pt-shade);padding:22px clamp(14px,3vw,30px) 26px}
+html.pkt-hub main h1{font-family:"Baloo 2",Nunito,sans-serif;color:var(--pt-navy2);line-height:1.15}
+html.pkt-hub main .b{color:var(--pt-org2)}
+html.pkt-hub main>a:not([style]){background:#FFFBEA;border:2px solid #FFE58A;border-radius:18px;box-shadow:0 4px 0 #FFE58A;color:var(--pt-ink);font-family:"Baloo 2",Nunito,sans-serif;font-size:19px;line-height:1.3;padding:12px 16px}
+html.pkt-hub main>a:not([style]) span{font-family:Nunito,sans-serif;color:var(--pt-soft)}
+html.pkt-hub main>a:not([style]):hover{border-color:var(--pt-org);background:#FFF3C4}
+html.pkt-hub main>a.print:not([style]){background:#EEF4FF;border-color:#B9CCF6;box-shadow:0 4px 0 #B9CCF6}
+
+/* ---------- bài đời đầu (CSS nằm trong trang) ---------- */
+html.pkt-solo{--deep:var(--pt-navy)}
+html.pkt-solo body{padding-top:26px}
+html.pkt-solo h1{color:var(--pt-navy2)}
+html.pkt-solo .top .sub,html.pkt-solo body>main>p{color:var(--pt-ink)}
+html.pkt-solo .page .card{border:2px dashed var(--pt-stitch);box-shadow:0 0 0 6px #fff,0 10px 0 4px var(--pt-shade);margin-bottom:28px}
+html.pkt-solo .page .btn:not(.gold,.ghost,.alt,.mint,.gray){background:var(--pt-navy);color:#fff;box-shadow:0 4px 0 var(--pt-navy2)}
+html.pkt-solo .page .btn.alt{background:#1C7C4A;box-shadow:0 4px 0 #115431}
+html.pkt-solo .page .btn.gold{background:var(--pt-yel);color:var(--pt-ink);box-shadow:0 4px 0 var(--pt-yel2)}
+html.pkt-solo .brand{color:var(--pt-navy);box-shadow:0 3px 0 var(--pt-shade)}
+
+/* ---------- Kids / SuperKids (sk.css) ---------- */
+html.pkt-sk{--pk:#E2620A;--pk2:var(--pt-org2);--navy:var(--pt-navy);--sky:#E3F3FF}
+html.pkt-sk body{font-family:"Baloo 2",Nunito,"Trebuchet MS",system-ui,sans-serif;padding-top:24px;padding-bottom:170px}
+html.pkt-sk .pkt-hills{height:240px}
+html.pkt-sk .main{padding-bottom:24px}
+html.pkt-sk .top img.lg{box-shadow:0 3px 0 var(--pt-shade)}
+html.pkt-sk .top .cr,html.pkt-sk .main>.lead{color:var(--pt-ink)}
+html.pkt-sk .stage{border:3px dashed var(--pt-stitch);box-shadow:0 0 0 7px #fff,0 14px 0 5px var(--pt-shade)}
+html.pkt-sk .ins{box-shadow:0 4px 0 var(--pt-shade);margin-bottom:20px}
+html.pkt-sk .ls,html.pkt-sk .dy,html.pkt-sk .res a{border:2px dashed var(--pt-stitch);box-shadow:0 0 0 5px #fff,0 9px 0 4px var(--pt-shade)}
+html.pkt-sk .lessons,html.pkt-sk .days{gap:26px;padding:5px}
+html.pkt-sk .ls span:not(.ic),html.pkt-sk .dy p{color:var(--pt-soft)}
+html.pkt-sk .res{padding:4px}
+
+@media (max-width:640px){
+ .pkt-boo img{height:96px}.pkt-boo b{font-size:16px;margin-bottom:54px}
+ html.pkt body{padding-bottom:170px}.pkt-hills{height:230px}
+ html.pkt-peek .card{box-shadow:0 0 0 4px #fff,0 8px 0 3px var(--pt-shade);margin-bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){.pkt-boo.hop img{animation:none}}
+@media print{.pkt-sky,.pkt-hills,.pkt-boo,.pkt-awn,html.pkt-peek .zbar::after{display:none!important}
+ html.pkt body{background:#fff;padding-top:0;padding-bottom:0}
+ html.pkt .card,html.pkt-hub main,html.pkt-sk .stage{box-shadow:none}}
