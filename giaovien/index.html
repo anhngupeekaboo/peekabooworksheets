@@ -20,7 +20,7 @@
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="cls.js?v=8"></script><script src="../theme/avatar.js?v=1"></script>
+<script src="cls.js?v=9"></script><script src="../office/board.js?v=1"></script><script src="../theme/avatar.js?v=1"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -93,8 +93,8 @@
       ds.forEach(function (d) { var i = WD.indexOf(d.trim()); if (i >= 0) best = Math.min(best, (i - t0 + 7) % 7); });
       return best;
     }
-    var todayG = el('div', { class: 'cls' }), g = el('div', { class: 'cls' });
-    j.classes.slice().sort(function (a, b) { return wait(a) - wait(b) || a.lop.localeCompare(b.lop); }).forEach(function (c) {
+    /* giống Dashboard: lớp hôm nay theo ca ở trên, các lớp khác ở dưới; ô lớp mẫu 2 (nộp bài · điểm TB · bé chưa nộp) */
+    function extra(c) {
       /* Lesson plan: trang Teaching Map trên web (chỉ xem), không mở thẳng file Google Sheet */
       var slug = String(c.level || '').toLowerCase().replace(/^grf\s+/, '').trim().replace(/\s+/g, '-'),
         LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b'];
@@ -107,10 +107,17 @@
         : el('span', { class: 'pill', style: 'opacity:.6;cursor:default' }, ['Report card · no file yet'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []));
       if (PKC.isEnded(c)) { rp.style.flex = '1'; rp.style.margin = '0'; var bt = pnxBtn(c, rp); links.push(el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }, bt ? [rp, bt] : [rp])); }
       else links.push(rp);
-      (wait(c) === 0 && !PKC.isEnded(c) ? todayG : g).append(PKC.card(c, links, { noSoon: true }));
-    });
-    if (todayG.children.length) main.append(el('h2', { class: 't' }, ['Today']), todayG);
-    if (g.children.length) main.append(el('h2', { class: 't' }, [todayG.children.length ? 'Next classes' : 'Upcoming classes']), g);
+      return links;
+    }
+    var board = el('div');
+    main.append(board);
+    PKBoard(board, j.classes, { mine: true, en: true, filter: false, teachers: [j.gv], extra: extra, cardOpt: { noSoon: true } });
+    /* giờ học + sĩ số lấy từ danh sách lớp chung (?list=1) */
+    fetch(EP + '?list=1').then(function (r) { return r.json(); }).then(function (L) {
+      var m = {}; (L.classes || []).forEach(function (x) { m[x.lop] = x; });
+      j.classes.forEach(function (c) { var x = m[c.lop]; if (x) { c.gio = c.gio || x.gio; c.hs = c.hs || x.hs; } });
+      PKBoard(board, j.classes, { mine: true, en: true, filter: false, teachers: L.teachers || [j.gv], extra: extra, cardOpt: { noSoon: true } });
+    }).catch(function () {});
     main.append(PKC.study(false));
   }
   f.addEventListener('submit', function (e) { e.preventDefault(); login(sel.value, pw.value.trim()); });
