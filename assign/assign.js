@@ -101,6 +101,8 @@
     '.pka-snapcard img{height:46px}.pka-snapcard>div{flex:1;min-width:200px}.pka-snapcard .pka-tags{flex-basis:100%;margin:0}' +
     'html.pka-snap .cel,html.pka-snap .pka-bg,html.pka-snap .pka-toast,html.pka-snap .pka-tbar,html.pka-snap .pka-gv{display:none!important}' +
     'html.pka-snap *{animation:none!important}' +
+    '.pka-hi{display:block;width:96px;height:auto;margin:0 auto 2px;filter:drop-shadow(0 4px 6px #0002)}.pka-hit{text-align:center;margin:0 0 12px!important}.pka-his{text-align:center;margin:4px 0 12px!important;color:#6b6784}' +
+    '#pka-n,#pka-k{margin:0 0 10px}.pka-boo{object-fit:contain}' +
     '.pka-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}' +
     '.pka-nm{border:2px solid #cfe9e0;background:#f4fffb;border-radius:14px;padding:10px 8px;cursor:pointer;font:inherit;text-align:center;color:#0f6e59}' +
     '.pka-nm:hover{border-color:#ff9bb8;background:#fff}.pka-nm b{display:block;font-size:18px}.pka-nm small{color:#6b6784}' +
@@ -116,6 +118,37 @@
     bg.appendChild(box); document.body.appendChild(bg);
     bg.addEventListener('click', function (e) { if (e.target === bg && bg.dataset.lock !== '1') bg.remove(); });
     return { bg: bg, box: box, q: function (s) { return box.querySelector(s); }, close: function () { bg.remove(); } };
+  }
+  /* mascot Peekaboo (thay con thỏ): chọn biểu cảm theo loại trang */
+  var MASC = BASE + '../cambridge/assets/mascot/';
+  function mascotFor() {
+    var t = (document.title + ' ' + location.pathname + ' ' + ((document.querySelector('h1') || {}).textContent || '')).toLowerCase();
+    if (/listen|nghe/.test(t)) return 'music';
+    if (/flash/.test(t)) return 'idea';
+    if (/match|nối/.test(t)) return 'wink';
+    if (/anagram|spell|xếp chữ/.test(t)) return 'thinking';
+    if (/speak|nói/.test(t)) return 'cheer';
+    if (/read|writ|đọc|viết/.test(t)) return 'glasses';
+    if (/quiz|test|ôn/.test(t)) return 'stars';
+    return 'cute';
+  }
+  function swapBunny() {
+    Array.prototype.forEach.call(document.querySelectorAll('svg.bunny'), function (b) {
+      var i = el('img', { class: 'bunny pka-boo', src: MASC + mascotFor() + '.png', alt: 'Boo', width: '92', height: '86' });
+      b.replaceWith(i);
+    });
+  }
+  /* bé đã nhập tên ở bảng chào → điền sẵn ô "Tên" trong bài và ẩn đi (chỉ nhập tên 1 lần) */
+  function fillName() {
+    if (!student || !student.name) return;
+    var nm = student.nick && student.nick !== student.name ? student.name + ' (' + student.nick + ')' : student.name;
+    try { localStorage.setItem('pk-name', nm); } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll('input#name'), function (n) {
+      if (n.__pkaName) return; n.__pkaName = 1;
+      n.value = nm; n.dispatchEvent(new Event('input', { bubbles: true }));
+      var box = n.parentNode, only = box && box.querySelectorAll('input,textarea,select,button').length === 1 && box.textContent.length < 40;
+      (only ? box : n).style.setProperty('display', 'none', 'important');
+    });
   }
   function copy(text, btn) {
     var done = function () { var t = btn.textContent; btn.textContent = '✓ Đã copy'; setTimeout(function () { btn.textContent = t; }, 1800); };
@@ -164,14 +197,13 @@
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
       '<span>👧 <b class="pka-who"></b></span><button type="button" class="l pka-chg">Đổi tên</button>' +
       '<span class="pka-sp"></span><span class="pka-st">Kết quả sẽ tự gửi cho cô</span>' +
-      '<button type="button" class="pka-my">📋 Bài của con</button><button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
+      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var who = bar.querySelector('.pka-who');
     var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
     paint();
     bar.querySelector('.pka-chg').onclick = function () { askName(paint); };
     bar.querySelector('.pka-fb').onclick = function () { ensureName(feedbackDialog); };
-    bar.querySelector('.pka-my').onclick = myDialog;
     bar.querySelector('.pka-done').onclick = function () { var b = this; ensureName(function () { doneDialog(b); }); };
     return bar;
   }
@@ -475,8 +507,8 @@
   function askName(after) {
     roster().then(function (list) {
       if (!list.length) return askNameManual(after);
-      var m = modal('<h3>👋 Peekaboo xin chào!</h3><p>Lớp <b>' + esc(A.c) + '</b>' + (A.t ? ' · ' + esc(A.t) : '') + '<br>Con bấm vào tên của mình nhé:</p><div class="pka-names"></div>' +
-        '<div class="pka-row"><button type="button" class="pka-b g pka-man">Không thấy tên con? Nhập tên</button></div>');
+      var m = modal('<img class="pka-hi" src="' + MASC + 'cheer.png" alt=""><h3 class="pka-hit">Con là bạn nào nè? 👋</h3><div class="pka-names"></div>' +
+        '<div class="pka-row"><button type="button" class="pka-b g pka-man">Không thấy tên? ✏️</button></div>');
       m.bg.dataset.lock = '1';
       var box = m.q('.pka-names');
       list.forEach(function (x) {
@@ -489,10 +521,10 @@
     });
   }
   function askNameManual(after) {
-    var m = modal('<h3>👋 Peekaboo xin chào!</h3><p>Peekaboo đã giao bài' + (A.t ? ' <b>' + esc(A.t) + '</b>' : '') + '. Con nhập tên để cô biết Boo nào đang chăm chỉ luyện tập nhé!</p>' +
-      '<label for="pka-n">Họ và tên (Tiếng Việt)</label><input id="pka-n" autocomplete="name" placeholder="VD: Nguyễn Minh An">' +
-      '<label for="pka-k">Nickname (tên tiếng Anh)</label><input id="pka-k" placeholder="VD: Bin">' +
-      '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-ok">Bắt đầu làm bài ▶</button></div>');
+    var m = modal('<img class="pka-hi" src="' + MASC + 'cheer.png" alt=""><h3 class="pka-hit">Con tên gì nè? 👋</h3>' +
+      '<input id="pka-n" autocomplete="name" placeholder="Họ và tên">' +
+      '<input id="pka-k" placeholder="Nickname">' +
+      '<div class="pka-err"></div><div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-ok">Bắt đầu thôi ▶</button></div>');
     m.bg.dataset.lock = '1';
     var n = m.q('#pka-n'), k = m.q('#pka-k');
     if (student) { n.value = student.name; k.value = student.nick; }
@@ -791,6 +823,13 @@
   try { LS.removeItem(GV); } catch (e) {}
   /* Giao bài chỉ dành cho văn phòng: đăng nhập ở office/ thì tab đó có cờ này. Giáo viên (🔑) chỉ mở bài làm trực tiếp, in và xem đáp án. */
   var OF = 'pk-office';
+  /* trang lesson plan (Teaching Map): chỉ xem – không tải PDF/Word, không in, không chuột phải lưu */
+  var LP = /\/lesson-plan\/.+-/.test(location.pathname);
+  if (LP) {
+    var lps = document.createElement('style'); lps.textContent = '@media print{body{display:none!important}}'; (document.head || document.documentElement).appendChild(lps);
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && /^[ps]$/i.test(e.key)) e.preventDefault(); });
+  }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
   function sha(t) {
@@ -843,13 +882,14 @@
   }
   /* link .pdf → trang xem bản in print-view/; file Word chỉ văn phòng thấy */
   function pdfLinks() {
-    var root = new URL('../', BASE).href, off = isOffice();
+    var root = new URL('../', BASE).href, off = isOffice() && !LP;
     Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
       if (a.__pkaPdf) return;
       var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
       if (u.href.indexOf(root) !== 0) return;
       if (/\.(docx?|pptx?)$/i.test(u.pathname) && !off) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }
       if (!/\.pdf$/i.test(u.pathname)) return;
+      if (LP) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }   /* lesson plan: không tải */
       a.__pkaPdf = 1; a.removeAttribute('download');
       a.href = root + 'print-view/?f=' + encodeURIComponent(decodeURIComponent(u.href.slice(root.length)));
       a.target = '_blank'; a.rel = 'opener';
@@ -906,6 +946,7 @@
 
   /* =================== start =================== */
   function start() {
+    try { swapBunny(); } catch (e) {}
     addCss();
     watchDom(pdfLinks);
     if (/\/lesson-plan\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
@@ -917,11 +958,8 @@
       studentBar();
       paintProg();
       myRecord();
-      if (norm(location.href) === A.root && lessonLinks().length) {
-        var hb = el('section', { class: 'pka-myhub' }); hb.innerHTML = '<h3>📋 Bài của con</h3>'; hb.appendChild(myPanel());
-        var anchor = document.querySelector('main') || document.body; anchor.appendChild(hb);
-      }
-      if (!student) askName(function () { var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + ' (' + student.nick + ')'; });
+      if (!student) askName(function () { var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + ' (' + student.nick + ')'; fillName(); });
+      else fillName();
       watch();
       flush();
       hidePrint();
@@ -942,8 +980,8 @@
       var o = el('button', { type: 'button', class: 'pka-out2', title: 'Thoát chế độ giáo viên (về chế độ học sinh)' }, '🔒 Thoát GV');
       o.onclick = logout;
       if (isOffice()) {
-        officePrint(); o.textContent = '🔒 Thoát VP'; bar.appendChild(b);
-        if (/\/lesson-plan\/.+-/.test(location.pathname)) { var pr = el('button', { type: 'button', class: 'pka-fab' }, '🖨 In trang'); pr.onclick = function () { window.print(); }; bar.appendChild(pr); }
+        o.textContent = '🔒 Thoát VP';
+        if (!LP) { officePrint(); bar.appendChild(b); }   /* trang lesson plan: không giao bài, không in */
       } else teacherView();
       bar.appendChild(o);
       document.body.appendChild(bar);
