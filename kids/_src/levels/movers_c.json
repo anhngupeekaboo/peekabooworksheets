@@ -1,0 +1,79 @@
+{
+ "slug": "movers-c",
+ "book": "MOVERS C",
+ "author": 33860666,
+ "mode": "text",
+ "units": {
+  "17": [
+   "UNIT 17: THE NATURAL WORLD",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "18": [
+   "UNIT 18: WEATHER",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "19": [
+   "UNIT 19: ADJECTIVES(1)",
+   "#1e88e5",
+   "#eaf4ff"
+  ],
+  "20": [
+   "UNIT 20: WILD ANIMALS",
+   "#8e44ad",
+   "#f5ecfb"
+  ]
+ },
+ "fix": {},
+ "max": 18,
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 17,
+   "title": "The natural world & Adjectives: opinions",
+   "emoji": "✨",
+   "guids": [
+    "cc768b5560424c75ada18c6755a87d89",
+    "8fcdf1dcdb0d47a5a9a91d550ab01611",
+    "6ec7730d39874f30a4b4ebbf4c748779"
+   ]
+  },
+  {
+   "day": "4-5",
+   "unit": 18,
+   "title": "Weather & Holidays",
+   "emoji": "⛅",
+   "guids": [
+    "63777d161e59478eaeeccbe3c83f8863",
+    "66fb1b065c8b4dd793ce13afc6b01dae",
+    "d215de14b2074de58b3fa2000bbc4008"
+   ]
+  },
+  {
+   "day": "7-8",
+   "unit": 19,
+   "title": "Adjectives(1) & Adjectives(2)",
+   "emoji": "✨",
+   "guids": [
+    "78633d42ab974e7c940f246767ab5d85",
+    "e1d7c06e4f014a52a020cf2d94d8cdf8",
+    "d5ee1734e2a94fa9a25f4d2f6513ee8d",
+    "92aac81abaee43a18482c2fb0f9fce06",
+    "e36b9b488e814872b629b6ab0498c9f3",
+    "e6a60a592a0348b4b4e7224cf4ab0c40"
+   ]
+  },
+  {
+   "day": "10-11",
+   "unit": 20,
+   "title": "Wild animals & Pets and farm animals",
+   "emoji": "🐾",
+   "guids": [
+    "3168c778489a46e494509ea8d09be6e6",
+    "8ec10214812c4e2b9c7e7d09b347d492",
+    "5e7b2e4d438f42b8a7942503671f6103"
+   ]
+  }
+ ]
+}

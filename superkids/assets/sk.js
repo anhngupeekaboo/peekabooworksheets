@@ -20,8 +20,8 @@
       player.play().catch(fin);
     });
   }
-  const say = (id, btn) => play(A(id), btn);
-  const spk = (id, sm) => { const b = el('button', { class: 'spk' + (sm ? ' sm' : ''), 'aria-label': 'Nghe' }, '🔊'); b.addEventListener('click', e => { e.stopPropagation(); say(id, b); }); return b; };
+  const say = (id, btn) => id ? play(A(id), btn) : Promise.resolve();
+  const spk = (id, sm) => { if (!id) return null; const b = el('button', { class: 'spk' + (sm ? ' sm' : ''), 'aria-label': 'Nghe' }, '🔊'); b.addEventListener('click', e => { e.stopPropagation(); say(id, b); }); return b; };
 
   /* ---------- khung trang ---------- */
   document.title = C.title + ' · SuperKids · Peekaboo';
@@ -71,12 +71,12 @@
     const show = async () => {
       const c = L[i]; seen.add(i); setProg(seen.size, L.length);
       stage.innerHTML = '';
-      const im = el('img', { class: 'big', src: I(c.img), alt: c.word, style: 'height:min(46vh,380px);cursor:pointer' });
+      const im = c.img ? el('img', { class: 'big', src: I(c.img), alt: c.word, style: 'height:min(46vh,380px);cursor:pointer' }) : null;
       const b1 = spk(c.audio), b2 = c.sent ? spk(c.sent) : null;
-      im.addEventListener('click', () => say(c.audio, b1));
-      put(im, el('div', { class: 'word' }, c.word),
+      if (im) im.addEventListener('click', () => say(c.audio, b1));
+      put(im, el('div', { class: 'word', style: im ? '' : 'font-size:clamp(40px,8vw,72px);margin-top:4vh' }, c.word),
         c.vi ? el('div', { class: 'vi', style: 'text-align:center;font-size:22px' }, c.vi) : null,
-        el('div', { class: 'nav' }, b1, c.sentText ? el('span', { style: 'font-size:24px;color:#555' }, c.sentText) : null, b2),
+        el('div', { class: 'nav' }, b1, c.sentText ? el('span', { style: 'font-size:24px;color:#555;max-width:760px;text-align:center' }, c.sentText) : null, b2),
         el('div', { class: 'nav' },
           el('button', { class: 'btn gray', on: { click: () => { if (i > 0) { i--; show(); } } } }, '◀'),
           el('span', { style: 'font-size:22px' }, `${i + 1} / ${L.length}`),
@@ -110,7 +110,7 @@
       box.children[0].append(d);
     });
     right.forEach(p => {
-      const d = el('div', { class: 'mi', role: 'button', style: 'justify-content:center' }, el('img', { src: I(p.img), alt: '' }), p.rtext ? el('span', { class: 'tx' }, p.rtext) : null);
+      const d = el('div', { class: 'mi', role: 'button', style: 'justify-content:center' }, p.img ? el('img', { src: I(p.img), alt: '' }) : null, p.rtext ? el('span', { class: 'tx', style: p.img ? '' : 'font-size:clamp(15px,2.2vw,20px);line-height:1.3' }, p.rtext) : null);
       d.addEventListener('click', async () => {
         if (!pick || d.classList.contains('ok')) return;
         if (pick.p.k === p.k) {
@@ -132,11 +132,12 @@
       setProg(i, Q.length); stage.innerHTML = '';
       const q = Q[i]; let first = true, locked = false;
       const qb = spk(q.audio);
-      put(el('div', { class: 'nav', style: 'margin:0 0 12px' }, qb, q.text ? el('span', { style: 'font-size:clamp(22px,3.6vw,32px);color:var(--navy)' }, q.text) : null),
+      put(el('div', { class: 'nav', style: 'margin:0 0 12px' }, qb, q.text ? el('span', { style: 'color:var(--navy);white-space:pre-line;' + (q.text.length > 90 ? 'font-size:clamp(17px,2.4vw,21px);text-align:left;max-width:860px;line-height:1.45' : 'font-size:clamp(22px,3.6vw,32px)') }, q.text) : null),
         q.img ? el('img', { class: 'big', src: I(q.img), style: 'height:min(30vh,240px);margin-bottom:12px' }) : null);
-      const g = el('div', { class: 'grid', style: `--c:${q.options.length}` });
+      const longOpt = q.options.some(o => !o.img && (o.text || '').length > 18);
+      const g = el('div', { class: 'grid', style: `--c:${longOpt ? 1 : q.options.length}` });
       q.options.forEach((o, k) => {
-        const t = el('div', { class: 'tile', role: 'button' }, o.img ? el('img', { src: I(o.img), alt: '' }) : el('div', { class: 'word', style: 'font-size:clamp(24px,4vw,40px)' }, o.text));
+        const t = el('div', { class: 'tile', role: 'button', style: o.img ? '' : 'aspect-ratio:auto;min-height:' + (longOpt ? '58px' : '110px') }, o.img ? el('img', { src: I(o.img), alt: '' }) : el('div', { class: 'word', style: longOpt ? 'font-size:clamp(17px,2.6vw,24px);padding:6px 10px' : 'font-size:clamp(24px,4vw,40px)' }, o.text));
         if (o.audio) t.append(el('span', { class: 'tsp' }, spk(o.audio, true)));
         t.addEventListener('click', async () => {
           if (locked) return;

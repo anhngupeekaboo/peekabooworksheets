@@ -1,0 +1,276 @@
+{
+ "slug": "flyers-b",
+ "book": "FLYERS B",
+ "author": 33860666,
+ "mode": "text",
+ "units": {
+  "9": [
+   "UNIT 9: CLOTHES",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "10": [
+   "UNIT 10: BUYING AND SELLING",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "11": [
+   "UNIT 11: FOOD",
+   "#1e88e5",
+   "#eaf4ff"
+  ],
+  "12": [
+   "UNIT 12: TECHNOLOGY",
+   "#8e44ad",
+   "#f5ecfb"
+  ],
+  "13": [
+   "UNIT 13: ILLNESS",
+   "#e91e63",
+   "#fdeaf1"
+  ],
+  "14": [
+   "UNIT 14: JOBS",
+   "#00897b",
+   "#e6f6f4"
+  ],
+  "15": [
+   "UNIT 15: GEOGRAPHICAL FEATURES",
+   "#f39c12",
+   "#fff5e3"
+  ],
+  "16": [
+   "UNIT 16: ANIMALS",
+   "#5c6bc0",
+   "#eef0fb"
+  ]
+ },
+ "fix": {},
+ "max": 18,
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 9,
+   "title": "Clothes & Materials",
+   "emoji": "👕",
+   "guids": [
+    "1991532ac3a44ee0854208bd55a73463",
+    "b435b90bbce24493870ebfe500926d5e",
+    "5fa2163ec77f4baba147f2dd28201ddb",
+    "af90d83636414585a69ae31ec9fe6d3e",
+    "710577dd3a754ff6a1286e4e33f9b3dc",
+    "a354e32ef0484c9c937a01fb46fcdc8e",
+    "62b018994fd744f4b74da22f3579e998",
+    "968ad0930925411cb47263e3b1ec58cc"
+   ]
+  },
+  {
+   "day": "3",
+   "unit": 9,
+   "title": "Clothes – Practice",
+   "emoji": "👕",
+   "guids": [
+    "1ebcf66f70c74d30b6b6e756f2dcc537",
+    "20525b307906400f82502000af71b976",
+    "4d839e5914e74ff49788de9e2fd4a79f"
+   ]
+  },
+  {
+   "day": "4-5",
+   "unit": 10,
+   "title": "Buying and selling & Phrases with for",
+   "emoji": "🛍️",
+   "guids": [
+    "df46317514624462898c05bf70055767",
+    "b1c6d4d3364f4c20832f87e16cc93518",
+    "8a20e96a4c5c4fa8a511de2e49c6591b",
+    "61bdfae4d914475bae66db44a0f4c27f"
+   ]
+  },
+  {
+   "day": "6",
+   "unit": 10,
+   "title": "Buying and selling – Practice",
+   "emoji": "🛍️",
+   "guids": [
+    "511910118de24616893d98ea3e6fa486",
+    "d845bfca73334f8982b9c36be2a4e40c"
+   ]
+  },
+  {
+   "day": "7-8",
+   "unit": 11,
+   "title": "Food",
+   "emoji": "🍎",
+   "guids": [
+    "9d6cdedd746043fcb6ceb754eedb571d",
+    "e8e121ef728648af8d104838f34c9985",
+    "c25dd105dc0a45988d14a5052b798344"
+   ]
+  },
+  {
+   "day": "9",
+   "unit": 11,
+   "title": "Food – Practice",
+   "emoji": "🍎",
+   "guids": [
+    "3a861bb8304045268a5ee1ffe0a3d92c",
+    "f8f10ae50f514def98578c55f36c9c2e",
+    "ad3e9093df49410aaa16bf6b23e5420d"
+   ]
+  },
+  {
+   "day": "10-11",
+   "unit": 12,
+   "title": "Technology & Computers and the internet",
+   "emoji": "💻",
+   "guids": [
+    "8c1fc45fa68040b99947103ee7862eef",
+    "2888a88e808445718ffed66de111d16b",
+    "4f32d637ebcd41d9904ebf1e5df8e8c4",
+    "481c2174e0e142eaa7348ac26bc2ca6c"
+   ]
+  },
+  {
+   "day": "12",
+   "unit": 12,
+   "title": "Technology – Practice",
+   "emoji": "💻",
+   "guids": [
+    "776c083ca6a54554aed23a55c54989c5",
+    "0fc5a3656c3b4985bc82587d3c01fea6"
+   ]
+  },
+  {
+   "day": "13-14",
+   "unit": 12,
+   "title": "Review – Unit 9-12",
+   "emoji": "⭐",
+   "guids": [
+    "6895adb571c5404a95c60989bb492bdb"
+   ],
+   "review": true
+  },
+  {
+   "day": "15",
+   "unit": 12,
+   "title": "Technology – Practice",
+   "emoji": "💻",
+   "guids": [
+    "349d978dae6a460fa3c6d02a279348e9",
+    "e605a866f74f404689fc053e032faa25"
+   ]
+  },
+  {
+   "day": "16-17",
+   "unit": 13,
+   "title": "Illness & Health",
+   "emoji": "💊",
+   "guids": [
+    "b40e1549e0c84ff281b5c4ab679b807e",
+    "a1fe889cae1a4175980473e15365f18f",
+    "c9cba77c694347d6bce1d9f127b6a503"
+   ]
+  },
+  {
+   "day": "18",
+   "unit": 13,
+   "title": "Illness – Practice",
+   "emoji": "🤒",
+   "guids": [
+    "75f31f28e7294abe9365b450a4c87801",
+    "8e9700ead9774ba99fa7216ba9a1c694",
+    "efcf7662fbdb4a568533d77e6d5971fe"
+   ]
+  },
+  {
+   "day": "19-20",
+   "unit": 14,
+   "title": "Jobs & Compound nouns",
+   "emoji": "👷",
+   "guids": [
+    "43776b9a393e4bc0a1ddb60122551faa",
+    "8124a2b5058c46bdaf1897edec4fbd54",
+    "b58ec0496f5548edae276a8fecf740eb"
+   ]
+  },
+  {
+   "day": "21",
+   "unit": 14,
+   "title": "Jobs – Practice",
+   "emoji": "👷",
+   "guids": [
+    "386ecff7f355442faaa618ba41f4ee59",
+    "8e4adfede6e6444cb7da097c1753ebe0",
+    "b2145afdb26a46a88df3955146218ced"
+   ]
+  },
+  {
+   "day": "22-23",
+   "unit": 15,
+   "title": "Geographical features & The weather",
+   "emoji": "⛅",
+   "guids": [
+    "bd15eb764e7f4a32973e98996061d097",
+    "b6ae06f29aa0489d95e61a7d0d7a235a",
+    "fc23b39cb1604ac4ae46fe60347d64c8",
+    "f96560d19ca741258832a1542987236b",
+    "58654d378e574db8a45c8872fef640f6"
+   ]
+  },
+  {
+   "day": "24",
+   "unit": 15,
+   "title": "Geographical features – Practice",
+   "emoji": "🏔️",
+   "guids": [
+    "f8a651342f11472aae558f36def5d9a6"
+   ]
+  },
+  {
+   "day": "25-26",
+   "unit": 16,
+   "title": "Animals & Phrasal verbs",
+   "emoji": "🐾",
+   "guids": [
+    "96dd416cd29240c9bde2e63394381d37",
+    "2dafbc40ee0c42aea64aa16db211817b",
+    "05c9619c7cc24594934dc03fe77ec0c4",
+    "f3b1a97def6b40f7be7399f92a5aa8ce"
+   ]
+  },
+  {
+   "day": "27",
+   "unit": 16,
+   "title": "Animals – Practice",
+   "emoji": "🐾",
+   "guids": [
+    "5ae6dee4b95e404580f203179a88c151",
+    "0e276aa71664477592fd56171a122306"
+   ]
+  },
+  {
+   "day": "28-29",
+   "unit": 16,
+   "title": "Review – Unit 13-16",
+   "emoji": "⭐",
+   "guids": [
+    "cd356844e73528b490343d3d391c4c17",
+    "0262210e012c498890a366597b8b502d",
+    "ce9aa56076914e20bf139a2147884c72"
+   ],
+   "review": true
+  },
+  {
+   "day": "30",
+   "unit": 16,
+   "title": "Animals – Practice",
+   "emoji": "🐾",
+   "guids": [
+    "1a1e7848dc534c7b97c4472ae1cded81",
+    "96559c61a2044bad89e15d9c16bfac76",
+    "eaa5b00cc97643e88a3f683bdf3de5b8"
+   ]
+  }
+ ]
+}
