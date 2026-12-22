@@ -39,23 +39,37 @@ var SUM_COL = HEAD.length + 2; // weekly per-student table starts two columns af
 var DSHS_ID = '1P6ywXYVD3VISztlgd7qPrBwmLABtpDVpmh0ieFW50zk';
 function titleVi_(t) { return String(t).toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
 function givenOf_(full) { var w = String(full).trim().split(/\s+/), r = w.length > 1 ? w.slice(1) : w; return titleVi_(r.slice(-2).join(' ')); }
-function dsKey_(cls) {
-  var m = String(cls).match(/^\s*\d{4}_(.+?)-\d+-.*-([A-Z]\d+)\s*$/i);
-  return fbKey_(m ? m[1] + ' ' + m[2] : cls);
+/* mã lớp trong DS HS → tên lớp như trên lịch dạy: "2024_MOVERS-30-Ms Lan-B41" → "MOVERS B41", "PRE-24-Ms P.Anh-B56" → "PRE STARTERS B56" */
+function dsLop_(cls) {
+  var m = String(cls).trim().match(/^(?:\d{4}_)?(.+?)(?:_\d+)?(?:[-_]\d+)?-(?:MS|MR|MRS)\b.*-([A-Z]\d+)$/i);
+  if (!m) return String(cls).trim();
+  var lv = m[1].toUpperCase().replace(/[-_]+/g, ' ').replace('TYNI', 'TINY');
+  return ({ PRE: 'PRE STARTERS', SMART: 'SMARTKIDS', SUPER: 'SUPERKIDS' }[lv] || lv) + ' ' + m[2].toUpperCase();
 }
+function dsKey_(cls) { return fbKey_(dsLop_(cls)); }
+/* tình trạng từng lớp (NOT = đang học, DONE = kết khoá) lấy thẳng từ DS CHUONG TRINH, vì nhiều dòng DS HS để trống cột P */
+function lopStatus_(ss) {
+  var sh = ss.getSheetByName('DS CHUONG TRINH'), n = sh ? sh.getLastRow() - 1 : 0, m = {};
+  (n > 0 ? sh.getRange(2, 1, n, 10).getDisplayValues() : []).forEach(function (r) { var k = r[0].trim(); if (k) m[k] = r[9].trim(); });
+  return m;
+}
+function isOff_(t) { return /^NGH/.test(vnKey_(t)); }   /* cột T: "Nghĩ" = bé đã nghỉ học */
 function roster_() {
-  var cache = CacheService.getScriptCache(), hit = cache.get('roster');
+  var cache = CacheService.getScriptCache(), hit = cache.get('roster2');
   if (hit) return JSON.parse(hit);
-  var sh = SpreadsheetApp.openById(DSHS_ID).getSheetByName('DS HS'), n = sh.getLastRow() - 1, map = {};
+  var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS HS'), n = sh.getLastRow() - 1, map = {}, lopSt = lopStatus_(ss);
   if (n > 0) {
-    var names = sh.getRange(2, 3, n, 1).getDisplayValues(), cls = sh.getRange(2, 8, n, 1).getDisplayValues(), st = sh.getRange(2, 16, n, 1).getDisplayValues();
+    var names = sh.getRange(2, 3, n, 1).getDisplayValues(), cls = sh.getRange(2, 8, n, 1).getDisplayValues(), st = sh.getRange(2, 16, n, 5).getDisplayValues();
     for (var i = 0; i < n; i++) {
-      if (String(st[i][0]).trim().toUpperCase() !== 'NOT' || !names[i][0] || !cls[i][0]) continue;
+      if (!names[i][0] || !cls[i][0]) continue;
+      if (String(lopSt[cls[i][0].trim()] || st[i][0]).trim().toUpperCase() !== 'NOT') continue;
+      var k = dsKey_(cls[i][0]); map[k] = map[k] || [];
+      if (isOff_(st[i][4])) continue;
       var m = String(names[i][0]).match(/^(.*?)\s*\(([^)]*)\)\s*$/), full = titleVi_((m ? m[1] : names[i][0]).trim()), nick = m ? m[2].trim() : '';
-      var k = dsKey_(cls[i][0]); (map[k] = map[k] || []).push([full, givenOf_(full), nick]);
+      map[k].push([full, givenOf_(full), nick]);
     }
   }
-  try { cache.put('roster', JSON.stringify(map), 600); } catch (e) {}
+  try { cache.put('roster2', JSON.stringify(map), 600); } catch (e) {}
   return map;
 }
 function rosterOf_(cls) { var r = roster_(), k = fbKey_(cls); return r[k] || r[k.replace(/^GRF/, '')] || r['GRF' + k] || []; }
@@ -123,7 +137,13 @@ function classList_(keepDays) {
   });
   var cutoff = +now - (keepDays || 7) * 864e5;
   var classes = finishClasses_(map).filter(function (c) { return !c._last || c._last >= cutoff; });
-  classes.forEach(function (c) { delete c._last; });
+  /* sĩ số = số bé đang học trong DS HS; lớp chưa có trong DS HS thì giữ số đầu mã lớp gõ trên lịch dạy */
+  var ro = {}; try { ro = roster_(); } catch (e) {}
+  classes.forEach(function (c) {
+    delete c._last;
+    var k = fbKey_(c.lop), r = ro[k] || ro[k.replace(/^GRF/, '')] || ro['GRF' + k];
+    if (r) c.hs = r.length;
+  });
   return { teachers: TEACHERS.map(function (t) { return t[0]; }), classes: classes };
 }
 
@@ -182,7 +202,7 @@ function login_(d) {
   var lp = {}, t = secretTab_('📚 Lesson plan');
   (t ? t.getDataRange().getDisplayValues() : []).slice(2).forEach(function (r) { if (r[0]) lp[r[0].trim().toUpperCase()] = { plan: r[1].trim(), ws: r[2].trim() }; });
   var fb = {}; try { fb = feedbackMap_(); } catch (e) {}
-  var px = {}; try { px = pnxRows_(gv); } catch (e) {}
+  var px = {}; try { px = pnxMine_(gv); } catch (e) {}
   var list = classList_(45).classes.filter(function (c) { return c.gv === gv && (!pnxOld_(c) || !px[c.lop]); }).map(function (c) {
     var lv = levelOfClass_(c.lop), own = lp[c.lop.trim().toUpperCase()] || {}, m = lp[lv] || {}; // dòng ghi đúng tên lớp (vd GRF MOVERS B32) được ưu tiên hơn dòng cấp độ
     return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, test: c.test, lt: c.lt, level: lv, plan: own.plan || m.plan || '', ws: own.ws || m.ws || '', fb: fbFind_(fb, c.lop), pnx: px[c.lop] || null };
@@ -195,17 +215,17 @@ function login_(d) {
    Văn phòng / Dashboard thấy thông báo, bấm "Xác nhận" thì dòng được ghi vào file "BÁO CÁO GIÁO VIÊN 2027"
    (folder thông tin giáo viên 2027), tab "Phiếu nhận xét" (từng lớp) + tab "Tổng hợp" (mỗi cô 1 dòng, 12 tháng). */
 var PNX_FOLDER = '1aUfuo7e83r6LL27-FjRBTSan2jHHepg0', PNX_DAYS = 7;
-var PNX_HEAD = ['Lớp', 'Giáo viên', 'Buổi cuối', 'Hạn phiếu NX', 'GV bấm hoàn thành', 'Đúng hạn?', 'VP xác nhận', 'Người xác nhận'];
+var PNX_BC = ['Lớp', 'Giáo viên', 'Buổi cuối', 'Hạn phiếu NX', 'GV bấm hoàn thành', 'Đúng hạn?', 'VP xác nhận', 'Người xác nhận'];
 function pnxBook_() {
   var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('PNX_BOOK'), ss = null;
   if (id) try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; }
   if (!ss) {
     ss = SpreadsheetApp.create('BÁO CÁO GIÁO VIÊN 2027');
-    DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(PNX_FOLDER));
+    pr.setProperty('PNX_BOOK', ss.getId());   /* lưu ngay: các bước sau có lỗi thì lần gọi sau vẫn dùng lại file này, không tạo thêm file trống */
+    try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(PNX_FOLDER)); } catch (e) {}
     var a = ss.getSheets()[0].setName('Phiếu nhận xét');
-    a.getRange(1, 1, 1, PNX_HEAD.length).setValues([PNX_HEAD]).setFontWeight('bold').setBackground('#fff3c4'); a.setFrozenRows(1);
+    a.getRange(1, 1, 1, PNX_BC.length).setValues([PNX_BC]).setFontWeight('bold').setBackground('#fff3c4'); a.setFrozenRows(1);
     ss.insertSheet('Tổng hợp');
-    pr.setProperty('PNX_BOOK', ss.getId());
   }
   return ss;
 }
@@ -215,11 +235,11 @@ function addDays_(s, n) { var p = String(s).split('-'); return ymd_(new Date(+p[
 function pnxOld_(c) { return c.last && addDays_(c.last, PNX_DAYS) < ymd_(new Date()); }   /* quá hạn phiếu NX */
 function pnxAll_() {
   var sh = pnxTab_(), n = sh.getLastRow() - 1;
-  return (n > 0 ? sh.getRange(2, 1, n, PNX_HEAD.length).getDisplayValues() : []).map(function (r, i) {
+  return (n > 0 ? sh.getRange(2, 1, n, PNX_BC.length).getDisplayValues() : []).map(function (r, i) {
     return { row: i + 2, lop: r[0], gv: r[1], last: r[2], han: r[3], done: r[4], ok: r[5], xn: r[6], ai: r[7] };
   });
 }
-function pnxRows_(gv) { var m = {}; pnxAll_().forEach(function (x) { if (!gv || x.gv === gv) m[x.lop] = { done: x.done, han: x.han, xn: x.xn }; }); return m; }
+function pnxMine_(gv) { var m = {}; pnxAll_().forEach(function (x) { if (!gv || x.gv === gv) m[x.lop] = { done: x.done, han: x.han, xn: x.xn }; }); return m; }
 function pnxDone_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60), lop = clean_(d.lop, 60);
@@ -303,7 +323,7 @@ function dayOf_(url, task) {
   if (m && n) return { k: k, t: 'Day ' + n[1].replace(/(^|-)0+(?=\d)/g, '$1') };
   return { k: k, t: String(task || k).trim().slice(0, 60) };
 }
-function resultsOf_(rows, classes, roster) {
+function resultsOf_(rows, classes, roster, withAt) {
   /* rows: các dòng kết quả (cũ trước, mới sau) */
   var by = {}, res = {};
   classes.forEach(function (c) { by[fbKey_(c.lop)] = c.lop; });
@@ -318,6 +338,7 @@ function resultsOf_(rows, classes, roster) {
     var g = dayOf_(r[C.url], r[C.task]), at = r[C.date] instanceof Date ? +r[C.date] : 0, d = o.d[g.k] || (o.d[g.k] = { k: g.k, t: g.t, at: at, m: {} });
     if (at && at < d.at) d.at = at;
     var ex = String(r[C.url] || '').replace(/[?#].*$/, '') + '|' + (String(r[C.url]).match(/#.*$/) || [''])[0] + '|' + (/\/bai-\d+\//.test(r[C.url]) ? '' : String(r[C.sec]).replace(/ · (Lần|Sửa) .*$/, ''));
+    if (withAt && at) { d.w = d.w || {}; d.w[i] = Math.max(d.w[i] || 0, at); }   /* lần nộp gần nhất của từng bé */
     var p = d.m[i] || (d.m[i] = {}), q = p[ex], f = r[C.first] === '' ? +r[C.last] : +r[C.first], l = +r[C.last], t = +r[C.total];
     if (!q) p[ex] = { f: f / t, b: Math.max(f, l) / t, t: t }; else q.b = Math.max(q.b, f / t, l / t);
   });
@@ -329,22 +350,28 @@ function resultsOf_(rows, classes, roster) {
         var f = 0, b = 0, t = 0, n = 0, p = d.m[i];
         Object.keys(p).forEach(function (e) { f += p[e].f * p[e].t; b += p[e].b * p[e].t; t += p[e].t; n++; });
         m[i] = [Math.floor(100 * f / t + 1e-6), Math.floor(100 * b / t + 1e-6), n];
+        if (withAt) m[i].push((d.w || {})[i] || 0);
       });
       return { k: d.k, t: d.t, at: d.at, m: m };
     }).sort(function (x, y) { return x.at - y.at; });
   });
   return res;
 }
-function results_(d) {
-  var err = auth_(d); if (err) return { ok: false, error: err };
-  var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0;
-  var classes = classList_().classes.filter(function (c) { return all || c.gv === gv; });
+/* mọi dòng kết quả của 20 tuần gần nhất, cũ trước */
+function weekRows_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), rows = [], now = new Date();
   for (var w = RESULT_WEEKS - 1; w >= 0; w--) {
     var s = Utilities.formatDate(new Date(+now - w * 7 * 864e5), TZ, 'yyyy-MM-dd u').split(' '), p = s[0].split('-');
     var sh = ss.getSheetByName(weekTitle_(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - (+s[1] - 1)))));
     if (sh) rows = rows.concat(dataRows_(sh));
   }
+  return rows;
+}
+function results_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0;
+  var classes = classList_().classes.filter(function (c) { return all || c.gv === gv; });
+  var rows = weekRows_();
   return { ok: true, res: resultsOf_(rows, classes, function (lop) { try { return rosterOf_(lop); } catch (e) { return []; } }) };
 }
 
@@ -375,6 +402,9 @@ function doPost(e) {
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
   if (d.type === 'pnx_save') return json_(pnxSave_(d));
   if (d.type === 'center') return json_(center_(d));
+  if (d.type === 'hs_card') return json_(hsCard_(d));
+  if (d.type === 'hs_move') return json_(hsMove_(d));
+  if (d.type === 'hs_off') return json_(hsOff_(d));
   if (d.type === 'luong') return json_(luong_(d));
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
   if (d.type === 'pnx_list') return json_(pnxList_(d));
@@ -806,17 +836,14 @@ function center_(d) {
     admin = true;
   }
   /* Học sinh: DS HS A–V */
-  var hs = rowsOf_(ss, 'DS HS', 22, 2).filter(function (r) { return r[2] || r[7]; }).map(function (r) {
-    return { stt: r[0], dk: dmy_(r[1]), ten: r[2], ns: r[3], ph: r[4], sdt: r[5], nghe: r[6], lop: r[7], gv: r[8],
-      hp: money_(r[9]), giam: money_(r[10]), tl: money_(r[11]), phai: money_(r[12]), da: money_(r[13]), con: money_(r[14]),
-      ttl: r[15], ct: r[16], nam: r[17], note: r[18], tths: r[19], gt: r[20], dc: r[21] };
-  });
+  var lopSt = lopStatus_(ss);
+  var hs = rowsOf_(ss, 'DS HS', 22, 2).map(function (r, i) { return hsRow_(r, i + 2, lopSt); }).filter(function (h) { return h.ten || h.lop; });
   /* Lớp: DS CHUONG TRINH A–N (A = mã lớp, khớp cột CLASS của DS HS) */
   var count = {};
-  hs.forEach(function (h) { var k = h.lop.trim(); if (!k) return; var c = count[k] || (count[k] = { n: 0, no: 0 }); c.n++; if (h.con > 0) c.no++; });
+  hs.forEach(function (h) { var k = h.lop.trim(); if (!k || h.off) return; var c = count[k] || (count[k] = { n: 0, no: 0 }); c.n++; if (h.con > 0) c.no++; });
   var lop = rowsOf_(ss, 'DS CHUONG TRINH', 14, 2).filter(function (r) { return r[0]; }).map(function (r) {
     var c = count[r[0].trim()] || { n: 0, no: 0 };
-    return { id: r[0], ct: r[1], buoi: +r[2] || 0, tl: money_(r[3]), hp: money_(r[4]), giam: r[5], gv: r[8], tt: r[9], ten: r[10],
+    return { id: r[0], lich: dsLop_(r[0]), ct: r[1], buoi: +r[2] || 0, tl: money_(r[3]), hp: money_(r[4]), giam: r[5], gv: r[8], tt: r[9], ten: r[10],
       d1: dmy_(r[11]), d2: dmy_(r[12]), kt: dmy_(r[13]), hs: c.n, no: c.no };
   });
   /* Chương trình + danh sách GV, VP: SETTING */
@@ -826,7 +853,7 @@ function center_(d) {
     if (r[6]) gvs.push({ ten: r[6], buoi: admin ? money_(r[7]) : '' });
     if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
   });
-  var out = { ok: true, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  var out = { ok: true, v: 2, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
   if (admin) {
     var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
     /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
@@ -845,6 +872,117 @@ function center_(d) {
     out.chi = chi.filter(function (x) { return x.ngay.slice(0, 7) >= from; });
   }
   return out;
+}
+
+/* ===== Trang chi tiết bé trên Dashboard: bài tập, phiếu nhận xét, Chuyển lớp, Nghỉ học / Học lại =====
+   Chuyển lớp và Nghỉ học ghi thẳng vào DS HS nên chỉ tài khoản "Tổng" dùng được; mỗi lần ghi 1 dòng ở tab "🔁 Nhật ký học sinh" của file kết quả.
+   Không sửa KHOAN THU: phiếu thu cũ giữ nguyên lớp cũ, công thức "Đã thu" của bé cộng thêm tiền đã đóng ở lớp cũ. */
+function hsRow_(r, row, lopSt) {
+  return { row: row, stt: r[0], dk: dmy_(r[1]), ten: r[2], ns: r[3], ph: r[4], sdt: r[5], nghe: r[6], lop: r[7], gv: r[8],
+    hp: money_(r[9]), giam: money_(r[10]), tl: money_(r[11]), phai: money_(r[12]), da: money_(r[13]), con: money_(r[14]),
+    ttl: lopSt[r[7].trim()] || r[15], ct: r[16], nam: r[17], note: r[18], tths: r[19], off: isOff_(r[19]), gt: r[20], dc: r[21] };
+}
+var LOG_TAB = '🔁 Nhật ký học sinh', LOG_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Việc', 'Từ', 'Sang', 'Phải thu trước', 'Phải thu sau', 'Đã thu', 'Dòng DS HS'];
+function hsLog_(make) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(LOG_TAB);
+  if (!sh && make) {
+    sh = ss.insertSheet(LOG_TAB, ss.getNumSheets());
+    sh.getRange(1, 1, 1, LOG_HEAD.length).setValues([LOG_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function hsAdmin_(d) { var err = auth_(d); if (err) return err; return CENTER_ROLES[clean_(d.gv, 60)] === 'admin' ? '' : 'Chỉ tài khoản Tổng dùng được phần này.'; }
+/* DS HS có thể vừa được sắp xếp lại: dòng phải đúng tên + lớp, không thì tìm lại; không chắc chắn 1 dòng thì không ghi */
+function hsFind_(sh, d) {
+  var ten = String(d.ten || '').trim(), lop = String(d.lop || '').trim(), n = sh.getLastRow() - 1; if (!ten || !lop || n < 1) return 0;
+  var a = sh.getRange(2, 3, n, 6).getDisplayValues(), ok = function (r) { return r[0].trim() === ten && r[5].trim() === lop; };
+  var i = Math.floor(+d.row || 0) - 2; if (i >= 0 && i < n && ok(a[i])) return i + 2;
+  var hit = []; a.forEach(function (r, j) { if (ok(r)) hit.push(j + 2); });
+  return hit.length === 1 ? hit[0] : 0;
+}
+function hsWrite_(d, viec, fn) {
+  var err = hsAdmin_(d); if (err) return { ok: false, error: err };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS HS'), row = hsFind_(sh, d);
+    if (!row) return { ok: false, error: 'Danh sách học sinh vừa thay đổi. Tải lại trang rồi thử lại nhé.' };
+    var st = lopStatus_(ss), get = function () { return hsRow_(sh.getRange(row, 1, 1, 22).getDisplayValues()[0], row, st); };
+    var log = hsLog_(true), old = get(), w = fn(sh, row, old, st);
+    if (w.error) return { ok: false, error: w.error };
+    SpreadsheetApp.flush();
+    var now = get();
+    log.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60), clean_(old.ten, 120), viec, w.from, w.to, old.phai, now.phai, now.da, row]);
+    CacheService.getScriptCache().removeAll(['roster2', 'classes']);
+    return { ok: true, hs: now, old: { phai: old.phai, con: old.con } };
+  } finally { lock.releaseLock(); }
+}
+/* công thức "Đã thu": tiền của lớp đang học + tiền đã đóng ở các lớp trước khi chuyển */
+function paidFormula_(cur, row, from, to) {
+  var prev = [], m, re = /'KHOAN THU'!D:D\s*[;,]\s*"((?:[^"]|"")*)"/g;
+  while ((m = re.exec(cur))) prev.push(m[1].replace(/""/g, '"'));
+  prev = prev.concat([from]).filter(function (x, i, a) { return x && x !== to && a.indexOf(x) === i; });
+  var one = function (crit) { return "SUMIFS('KHOAN THU'!F:F;'KHOAN THU'!C:C;C" + row + ";'KHOAN THU'!D:D;" + crit + ')'; };
+  return '=' + [one('H' + row)].concat(prev.map(function (x) { return one('"' + x.replace(/"/g, '""') + '"'); })).join('+');
+}
+function hsMove_(d) {
+  var to = String(d.to || '').trim();
+  return hsWrite_(d, 'Chuyển lớp', function (sh, row, old, st) {
+    var from = old.lop.trim();
+    if (old.off) return { error: 'Bé đang nghỉ học. Bấm Học lại trước khi chuyển lớp.' };
+    if (!to || to === from) return { error: 'Chưa chọn lớp mới.' };
+    if (String(st[to] || '').toUpperCase() !== 'NOT') return { error: 'Lớp mới không còn mở trong DS CHUONG TRINH.' };
+    var a = sh.getRange(2, 3, sh.getLastRow() - 1, 6).getDisplayValues(), me = vnKey_(old.ten);
+    if (a.some(function (r) { return r[5].trim() === to && vnKey_(r[0]) === me; })) return { error: 'Bé đã có tên trong lớp này rồi.' };
+    var paid = sh.getRange(row, 14).getFormula();
+    if (/KHOAN THU/.test(paid)) sh.getRange(row, 14).setFormula(paidFormula_(paid, row, from, to));
+    sh.getRange(row, 8).setValue(to);
+    /* cột tra theo lớp (giáo viên, tình trạng, chương trình) đang trống hoặc gõ tay thì đặt lại công thức cho khỏi còn thông tin lớp cũ */
+    [[9, 9], [16, 10], [17, 2]].forEach(function (c) {
+      var r = sh.getRange(row, c[0]); if (!r.getFormula()) r.setFormula("=IFERROR(VLOOKUP(H" + row + ";'DS CHUONG TRINH'!A:K;" + c[1] + ';0);"")');
+    });
+    return { from: from, to: to };
+  });
+}
+function hsOff_(d) {
+  var off = !!d.off;
+  return hsWrite_(d, off ? 'Nghỉ học' : 'Học lại', function (sh, row, old) {
+    if (old.off === off) return { error: off ? 'Bé đã được ghi nghỉ học rồi.' : 'Bé đang học rồi.' };
+    sh.getRange(row, 20).setValue(off ? 'Nghĩ' : 'Học');   /* đúng 2 chữ trong danh sách chọn của cột T */
+    return { from: old.tths || 'Học', to: off ? 'Nghĩ' : 'Học' };
+  });
+}
+/* bài tập + phiếu nhận xét của 1 bé, gồm cả các lớp trước (khớp theo họ tên) */
+function hsCard_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  if (!CENTER_ROLES[clean_(d.gv, 60)]) return { ok: false, error: 'Tài khoản này không xem được dữ liệu trung tâm.' };
+  var full = titleVi_(String(d.ten || '').replace(/\([^)]*\)/g, '').trim()), me = vnKey_(full), lop = dsLop_(d.lop || '');
+  if (!me || !lop) return { ok: false, error: 'Thiếu tên hoặc lớp.' };
+  var since = /^\d{4}-\d{2}-\d{2}$/.test(d.dk || '') ? d.dk : '', log = hsLog_(false), n = log ? log.getLastRow() - 1 : 0;
+  (n > 0 ? log.getRange(2, 1, n, 6).getDisplayValues() : []).forEach(function (r) {
+    var t = String(r[0]).slice(0, 10); if (r[3] === 'Chuyển lớp' && r[5] === String(d.lop).trim() && vnKey_(r[2].replace(/\([^)]*\)/g, '')) === me && t > since) since = t;
+  });
+  var mine = [], other = {}, hw = [];
+  weekRows_().forEach(function (r) {
+    if (fbKey_(r[C.cls]) === fbKey_(lop)) mine.push(r);   /* GRF STARTERS C43 và STARTERS C43 là 2 khoá khác nhau */
+    else if (vnKey_(r[C.name]) === me) { var k = String(r[C.cls]).split('·')[0].trim() || '?'; (other[k] = other[k] || []).push(r); }
+  });
+  var take = function (rows, l, roster, miss) {
+    var o = resultsOf_(rows, [{ lop: l }], function () { return roster; }, true)[l], i = -1;
+    o.s.forEach(function (x, j) { if (i < 0 && vnKey_(x[0]) === me) i = j; });
+    o.d.forEach(function (x) {
+      var v = x.m[i];
+      if (v) hw.push({ t: x.t, lop: l, at: v[3] || x.at, f: v[0], b: v[1], n: v[2] });
+      else if (miss && x.at && ymd_(x.at) >= since) hw.push({ t: x.t, lop: l, at: x.at });   /* bài giao trước khi bé vào lớp thì không tính là chưa nộp */
+    });
+  };
+  var ro = []; try { ro = rosterOf_(lop); } catch (e) {}
+  take(mine, lop, ro, true);
+  Object.keys(other).forEach(function (l) { take(other[l], l, [], false); });
+  hw.sort(function (a, b) { return b.at - a.at; });
+  var pnx = [], fb = '';
+  try { pnx = histOf_(pnxRows_(pnxSheet_(SpreadsheetApp.getActiveSpreadsheet())), [full], '', '')[me] || []; } catch (e) {}
+  try { fb = fbFind_(feedbackMap_(), lop); } catch (e) {}
+  return { ok: true, lop: lop, hw: hw, pnx: pnx, fb: fb };
 }
 
 /* ===== Tính lương (Dashboard, mục 🔒 Tính lương): cùng cách tính với Peekaboo CRM =====
