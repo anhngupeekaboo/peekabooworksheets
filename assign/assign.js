@@ -193,6 +193,8 @@
   }
   /* ---- 📋 Bài của con: các link cô đã giao (đã xong / chưa xong) + web Cambridge + Góc tự học ---- */
   var ROOT = BASE + '../';
+  /* tên lớp không kèm lịch học: "MOVERS A36 · T7 – CN" → "MOVERS A36" */
+  function clsName() { return String(A && A.c || '').split('·')[0].trim(); }
   function myList() { return get(LS, 'pka-my') || []; }
   function myRecord() {
     var L = myList(), k = A.root + '|' + (A.c || ''), i = -1;
@@ -206,8 +208,8 @@
   }
   function recProg(x) { var m = get(LS, 'pka-prog:' + x.r + '|' + x.c) || {}; return Math.min(Object.keys(m).length, x.n || 1); }
   function myPanel() {
-    var L = myList(), todo = [], done = [], past = [], ck = tagWord(A.c);
-    L.forEach(function (x) { if (ck && tagWord(x.c) !== ck) return past.push(x); (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
+    var L = myList(), todo = [], done = [], past = [], ck = tagWord(clsName());
+    L.forEach(function (x) { if (ck && tagWord(String(x.c || '').split('·')[0]) !== ck) return past.push(x); (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
     var d8 = function (t) { var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
     var item = function (x) {
       var n = recProg(x), all = x.n || 1, ok = n >= all;
@@ -259,7 +261,7 @@
   function hashtags() {
     if (!A || !student || !student.name || !student.nick) return '';
     var w = tagWord(student.given || student.name).split(' '), r = student.given ? w : (w.length > 1 ? w.slice(1) : w), given = r.slice(-2).join('');
-    var cls = tagWord(A.c).replace(/ /g, '_');
+    var cls = tagWord(clsName()).replace(/ /g, '_');
     return ['#NAME_' + given + '_' + tagWord(student.nick).replace(/ /g, ''), cls ? '#Class_' + cls : '', dayTag(),
       '#PEEKABOOENGLISHCENTER', '#TrungtamngoainguTraGiang', '#Childrenenglishclub_BinhDuong'].filter(Boolean).join('\n');
   }
@@ -354,7 +356,7 @@
     d.innerHTML = '<img class="pka-wm" src="' + BASE + '../superkids/assets/logo.png" alt="">' +
       '<div class="pka-sh"><img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div class="pka-st2"><small>' + esc(crumb) + '</small><b>' + esc(C.title || pageTitle()) + '</b>' + (topic ? '<i>' + esc(topic) + '</i>' : '') + '</div>' +
       '<div class="pka-sc"><b>' + (sc.t ? sc.s + '/' + sc.t : '✔') + '</b><span>' + stars + '</span></div></div>' +
-      '<div class="pka-who2">' + (who ? '👧 ' + esc(who) : '') + (A && A.c ? ' · ' + esc(A.c) : '') + ' · ' + now.toLocaleDateString('vi-VN') + '</div>' +
+      '<div class="pka-who2">' + (who ? '👧 ' + esc(who) : '') + (A && A.c ? ' · ' + esc(clsName()) : '') + ' · ' + now.toLocaleDateString('vi-VN') + '</div>' +
       (rows.length ? '<ol class="pka-gl">' + rows.map(function (r) { return '<li class="' + (r.ok ? 'y' : 'n') + '"><span>' + esc(r.q).replace(/\[([^\]]*)\]/, '<u>$1</u>') + '</span><b>' + (r.ok ? '✔' : '✘') + '</b></li>'; }).join('') + '</ol>' :
         '<div class="pka-it" style="grid-template-columns:repeat(' + (items.length > 12 ? 6 : items.length > 6 ? 5 : 4) + ',1fr)">' + items.map(function (x) { return '<div class="' + (x.ok ? 'y' : 'n') + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : '') + '<span>' + esc(x.text) + '</span><em>' + (x.ok ? '✔' : '✘') + '</em></div>'; }).join('') + '</div>') +
       (hashtags() ? '<div class="pka-ht">' + esc(hashtags().replace(/\n/g, ' ')) + '</div>' : '') +
@@ -366,7 +368,7 @@
     var now = new Date(), who = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '';
     var card = el('div', { class: 'pka-snapcard' });
     card.innerHTML = '<img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div><b>' + esc(pageTitle()) + '</b>' +
-      (who ? '<div>👧 ' + esc(who) + (A && A.c ? ' · Lớp ' + esc(A.c) : '') + '</div>' : '') +
+      (who ? '<div>👧 ' + esc(who) + (A && A.c ? ' · Lớp ' + esc(clsName()) : '') + '</div>' : '') +
       '<div>' + (histText() ? '⭐ ' + esc(histText()) + ' · ' : lastRes ? '⭐ Kết quả: <b>' + lastRes.s + ' / ' + lastRes.t + '</b> · ' : '') + now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '</div></div>';
     var tg = hashtags(); if (tg) { var pre = el('pre', { class: 'pka-tags' }); pre.textContent = tg.replace(/\n/g, ' '); card.appendChild(pre); }
     var restore = function () { card.remove(); document.documentElement.classList.remove('pka-snap'); btn.disabled = false; btn.textContent = old; };
