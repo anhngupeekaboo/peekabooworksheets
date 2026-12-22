@@ -97,7 +97,7 @@
       boxDebt.append(el('h2', {}, ['Học sinh còn nợ']));
       if (!D) { boxDebt.append(el('p', { class: 'pd-m' }, [D === false ? 'Chưa tải được dữ liệu học sinh.' : 'Đang tải…'])); return; }
       var k = gvSel ? key(gvSel) : '';
-      var debt = D.hs.filter(function (h) { return h.con > 0 && String(h.ttl).toUpperCase() === 'NOT' && (!k || key(h.gv) === k); }).sort(function (a, b) { return b.con - a.con; });
+      var debt = D.hs.filter(function (h) { return h.con > 0 && !/DONE/i.test(h.ttl) && (!k || key(h.gv) === k); }).sort(function (a, b) { return b.con - a.con; });
       var sum = debt.reduce(function (a, h) { return a + h.con; }, 0);
       var more = el('button', { class: 'pill', type: 'button' }, ['Xem tất cả']); more.onclick = function () { open('Học sinh'); };
       boxDebt.append(el('p', { class: 'pd-m' }, [debt.length + ' học sinh · ' + vnd(sum)]),
@@ -108,7 +108,7 @@
     function paintData(j, err) {
       D = j || false;
       if (j) {
-        var act = j.hs.filter(function (h) { return String(h.ttl).toUpperCase() === 'NOT'; }).length;
+        var act = j.hs.filter(function (h) { return !/DONE/i.test(h.ttl); }).length;
         T.hs.querySelector('b').textContent = (act || j.hs.length) + ' học sinh';
         T.hs.querySelector('small').textContent = act ? 'đang học' : 'Học sinh';
         T.ct.querySelector('b').textContent = j.ct.length + ' chương trình';
