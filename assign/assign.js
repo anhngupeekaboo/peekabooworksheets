@@ -197,8 +197,10 @@
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
       '<span>👧 <b class="pka-who"></b></span><button type="button" class="l pka-chg">Đổi tên</button>' +
       '<span class="pka-sp"></span><span class="pka-st"></span>' +
-      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
+      '<button type="button" class="pka-snap2">📸 Chụp hình</button><button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
+    var sn = bar.querySelector('.pka-snap2');
+    if (norm(location.href) === A.root) sn.remove(); else sn.onclick = function () { snap(sn); };
     var who = bar.querySelector('.pka-who');
     var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
     paint();
