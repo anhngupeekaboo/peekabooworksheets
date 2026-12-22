@@ -1,4 +1,4 @@
-"""Trang Lesson plan 2027 (mẫu 1 · bảng cổ điển) cho từng cấp: lesson-plan/<slug>.html + lesson-plan/index.html.
+"""Trang Lesson plan (mẫu 1 · bảng cổ điển) cho từng cấp: lesson-plan/<slug>.html + lesson-plan/index.html.
 Dữ liệu: kids/_src/levels/<slug>.json (Day, tên bài), trang Day đã sinh (từ vựng, tên các bài), giaovien/pnx/templates.json (ngữ pháp, thuyết trình theo Unit).
 Chạy: python3 kids/_src/lpweb.py"""
 import html, json, os, re
@@ -77,10 +77,10 @@ def build():
             rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
                      f'<td class=new><a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul><a href="{base}{slug}-day{d["day"]}.pdf">PDF to print</a></td></tr>')
         body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="../kids/{slug}/">Online exercises {E_(name_of(book))}</a></div>'
-                f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN 2027", "PEEKABOO ENGLISH CENTER")}'
+                f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
-                f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS UPDATE 2027</th></tr>{rows}</table></div></main>')
-        open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan 2027', body, CSS))
+                f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
+        open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan', body, CSS))
         cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
                        f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="../kids/{slug}/">Online exercises</a></div>')
     json.dump(daylist, open(os.path.join(ROOT, 'office', 'days.json'), 'w'), ensure_ascii=False, separators=(',', ':'))  # trang văn phòng: chọn Day để giao
@@ -89,7 +89,7 @@ def build():
         lv = ''.join(c for sl, c in cards.items() if sl.startswith(pre))
         groups += f'<section id="{g.lower()}" class="g"><h2>{g}</h2><div class="lv">{lv}</div></section>'
     body = ('<section class="hero"><div class="wr"><div class="txt"><span class="tag">For Peekaboo teachers</span><h1>Peekaboo <span>Teaching Map</span></h1><p class="slo">Happy teachers, happy kids!</p>'
-            '<p class="chip">Lesson plan 2027 · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
+            '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
             '<script src="../giaovien/cls.js?v=2"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'

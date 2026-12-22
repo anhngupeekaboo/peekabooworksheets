@@ -87,6 +87,8 @@ https://anhngupeekaboo.github.io/peekabooworksheets/giaovien/ — giáo viên ch
 
 **Kết quả làm bài** (`PKC.loadResults` trong `giaovien/cls.js`, `results_` trong `assign/apps-script.gs`): thẻ lớp hiện chấm màu của Day mới nhất, bấm **Class results** xem bảng điểm theo Day. Lấy từ các tab tuần (20 tuần gần nhất) và danh sách lớp DS HS. Giáo viên chỉ nhận lớp mình, `Văn phòng` / `Tổng` nhận tất cả. Bài làm không qua link giao bài thì không được tính.
 
+**Ảnh đại diện** (`theme/avatar.js`): mặc định là mascot, bấm vào để tải ảnh lên. Ảnh giáo viên lưu theo tài khoản ở tab "🖼 Ảnh giáo viên" trong file bảo mật (`photoSave_`). Ảnh học sinh chỉ lưu trên máy của bé (localStorage `pk-ava`), không gửi đi đâu.
+
 **Xem và in tài liệu:** giáo viên và học sinh chỉ xem (`print-view/?f=…` mở PDF bằng pdf.js; nút 🖨 trên trang bài thành "Xem bản in"). Chỉ tài khoản `Văn phòng` và `Tổng` (đăng nhập ở `office/`, cờ `pk-office` trong sessionStorage) có in màu, in trắng đen và tải về. Đây là ẩn nút trên giao diện, không phải khoá file: ai có link trực tiếp tới file PDF vẫn mở được. Mã ở `assign/assign.js`.
 
 **Luyện Cambridge / Tự học ở nhà:** hai thẻ `PKC.study()` trong `giaovien/cls.js`; `lesson-plan/` và `office/` có thêm copy link, mã QR và poster (`share/`; poster tự học dựng bằng `tools/theme/poster.py`).

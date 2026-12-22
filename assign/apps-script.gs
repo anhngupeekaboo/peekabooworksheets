@@ -173,7 +173,25 @@ function login_(d) {
     var lv = levelOfClass_(c.lop), own = lp[c.lop.trim().toUpperCase()] || {}, m = lp[lv] || {}; // dòng ghi đúng tên lớp (vd GRF MOVERS B32) được ưu tiên hơn dòng cấp độ
     return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, test: c.test, lt: c.lt, level: lv, plan: own.plan || m.plan || '', ws: own.ws || m.ws || '', fb: fbFind_(fb, c.lop) };
   });
-  return { ok: true, gv: gv, classes: list };
+  var photo = ''; try { photo = photoOf_(gv); } catch (e) {}
+  return { ok: true, gv: gv, classes: list, photo: photo };
+}
+/* Ảnh đại diện giáo viên: tab "🖼 Ảnh giáo viên" trong file bảo mật (tự tạo), mỗi cô 1 dòng: tên, ảnh nhỏ 240×240 (jpeg base64) hoặc boo:<dáng mascot> */
+var PHOTO_TAB = '🖼 Ảnh giáo viên';
+function photoRows_(sh) { var n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, 2).getValues() : []; }
+function photoOf_(gv) { var r = photoRows_(secretTab_(PHOTO_TAB)).filter(function (x) { return x[0] === gv; })[0]; return r ? String(r[1]) : ''; }
+function photoSave_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), img = String(d.img || '');
+  if (!/^boo:[a-z]{1,12}$/.test(img) && !(img.length < 45000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(img))) return { ok: false, error: 'bad image' };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = secretTab_(PHOTO_TAB);
+    if (!sh) { sh = SpreadsheetApp.openById(SECRET_ID).insertSheet(PHOTO_TAB); sh.getRange(1, 1, 1, 3).setValues([['Giáo viên', 'Ảnh (đừng sửa tay)', 'Cập nhật']]).setFontWeight('bold'); sh.setFrozenRows(1); }
+    var at = -1; photoRows_(sh).forEach(function (r, i) { if (r[0] === gv) at = i; });
+    sh.getRange(at >= 0 ? at + 2 : Math.max(sh.getLastRow(), 1) + 1, 1, 1, 3).setValues([[gv, img, new Date()]]);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
 }
 
 /* ===== Kết quả làm bài theo lớp (chấm màu + bảng điểm ở cổng giáo viên và trang văn phòng) =====
@@ -253,6 +271,7 @@ function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (d.type === 'login') return json_(login_(d));
+  if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
   if (d.type === 'pnx_save') return json_(pnxSave_(d));
