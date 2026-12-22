@@ -15,27 +15,29 @@ def mcq(items, speak=False, outdir=None, hide=False):
 YN = ['Yes', 'No']
 P = {}
 # ---- Day 1+2
+Y, N = 'Yes, he can.', "No, he can't."
+YS, NS = 'Yes, she can.', "No, she can't."
 P[('grf-starters-b-day1-2', 'https://www.liveworksheets.com/w/en/english-second-language-esl/105553', 0)] = ('mcq', 'CAN YOU..? (1)', lambda o: mcq([
- (E('🐟')+'Can a fish swim?', ['Yes, it can.', "No, it can't."], 0),
- (E('🐘')+'Can an elephant fly?', ['Yes, it can.', "No, it can't."], 1),
- (E('🐦')+'Can a bird fly?', ['Yes, it can.', "No, it can't."], 0),
- (E('🐍')+'Can a snake walk?', ['Yes, it can.', "No, it can't."], 1),
- (E('🐒')+'Can a monkey climb a tree?', ['Yes, it can.', "No, it can't."], 0),
- (E('🐄')+'Can a cow ride a bike?', ['Yes, it can.', "No, it can't."], 1),
- (E('🦒')+'Can a giraffe jump?', ['Yes, it can.', "No, it can't."], 0),
- (E('🐢')+'Can a turtle run fast?', ['Yes, it can.', "No, it can't."], 1),
- (E('🦆')+'Can a duck swim?', ['Yes, it can.', "No, it can't."], 0),
- (E('🐈')+'Can a cat sing?', ['Yes, it can.', "No, it can't."], 1)], True, o))
+ (E('👦⚽✅')+'Can he play football?', [Y, N], 0),
+ (E('👧🎾❌')+'Can she play tennis?', [YS, NS], 1),
+ (E('👦🏀✅')+'Can he play basketball?', [Y, N], 0),
+ (E('👧🏊✅')+'Can she swim?', [YS, NS], 0),
+ (E('👦🚲❌')+'Can he ride a bike?', [Y, N], 1),
+ (E('👧🏸✅')+'Can she play badminton?', [YS, NS], 0),
+ (E('👦🏓❌')+'Can he play table tennis?', [Y, N], 1),
+ (E('👧🪁✅')+'Can she fly a kite?', [YS, NS], 0),
+ (E('👦⚾❌')+'Can he hit the ball?', [Y, N], 1),
+ (E('👧🏑✅')+'Can she play hockey?', [YS, NS], 0)], True, o))
 P[('grf-starters-b-day1-2', 'https://www.liveworksheets.com/w/en/english-second-language-esl/105553', 1)] = ('type', 'CAN YOU..? (2)', lambda o: [
  {'q': {'t': E(a)+s}, 'a': [w]} for a, s, w in [
- ('🐦 ✅', 'Birds ______ fly.', 'can'), ('🐟 ❌', "Fish ______ walk.", "can't"),
- ('⚽ ✅', 'I ______ kick a ball.', 'can'), ('🎸 ❌', "My brother ______ play the guitar.", "can't"),
- ('🏊 ✅', 'She ______ swim.', 'can'), ('🚲 ❌', "He ______ ride a bike.", "can't"),
- ('🐒 ✅', 'Monkeys ______ climb trees.', 'can'), ('🐘 ❌', "Elephants ______ jump.", "can't"),
- ('🎤 ✅', '______ you sing? Yes, I can.', 'Can'), ('🎾 ❌', "Can you play tennis? No, I ______.", "can't")]])
+ ('⚽ ✅', 'I ______ kick the ball.', 'can'), ('🏀 ❌', "I ______ play basketball.", "can't"),
+ ('🎾 ✅', '______ you play tennis? Yes, I can.', 'Can'), ('🏊 ❌', "Can you swim? No, I ______.", "can't"),
+ ('🚲 ✅', 'Can you ride a bike? Yes, I ______.', 'can'), ('🏸 ❌', "My sister ______ play badminton.", "can't"),
+ ('🤾 ✅', 'He ______ throw and catch the ball.', 'can'), ('🏓 ❌', "We ______ play table tennis.", "can't"),
+ ('🏃 ✅', 'The children ______ run in the playground.', 'can'), ('🪁 ✅', '______ she fly a kite? Yes, she can.', 'Can')]])
 P[('grf-starters-b-day1-2', 'https://www.liveworksheets.com/node/6391213', 0)] = ('match', 'SPORTS', lambda o: [
- {'a': {'t': w}, 'b': {'t': i}} for w, i in [('football', '⚽'), ('basketball', '🏀'), ('tennis', '🎾'), ('baseball', '⚾'),
- ('badminton', '🏸'), ('hockey', '🏑'), ('table tennis', '🏓'), ('swim', '🏊'), ('ride a bike', '🚴'), ('fish', '🎣')]])
+ {'a': {'t': w}, 'b': {'t': i}} for w, i in [('football', '⚽'), ('basketball', '🏀'), ('tennis', '🎾'), ('baseball', '⚾'), ('run', '🏃'), ('kick', '🦵⚽'),
+ ('badminton', '🏸'), ('hockey', '🏑'), ('table tennis', '🏓'), ('swim', '🏊'), ('ride a bike', '🚴'), ('fly a kite', '🪁')]])
 # ---- Day 13 (In the morning / daily routines)
 P[('grf-starters-b-day13-b', 'https://www.liveworksheets.com/worksheets/en/English_language/Listening/In_the_morning_gv3172122mq', 0)] = ('mcq', 'IN THE MORNING (LISTENING)', lambda o: mcq([
  ('🔊 Listen and choose.<br>I get up at seven o\'clock.', ['⏰ 7:00', '⏰ 8:00', '⏰ 6:00'], 0),
@@ -56,19 +58,19 @@ P[('grf-starters-b-day13-b', 'https://www.liveworksheets.com/worksheets/en/Engli
  ('🥛', 'I ______ milk. (drink)', 'drink'), ('🎒', 'I ______ to school. (go)', 'go'),
  ('👧⏰', 'She ______ up at six o\'clock. (get)', 'gets'), ('👦🪥', 'He ______ his teeth. (brush)', 'brushes')]])
 # ---- Speaking test / Reading parts
-P[('grf-starters-b-day15-16', 'https://www.liveworksheets.com/node/5939992', 0)] = ('mcq', 'READING PART 1 (LOOK AND READ. YES OR NO?)', lambda o: mcq([
- (E('🍌')+'This is a banana.', YN, 0), (E('🐊')+'This is a lizard.', YN, 1), (E('🪁')+'This is a kite.', YN, 0),
- (E('🦒')+'This is a horse.', YN, 1), (E('🍐')+'This is a pear.', YN, 0), (E('🛏️')+'This is a sofa.', YN, 1),
- (E('🐑')+'This is a sheep.', YN, 0), (E('🥭')+'This is a lemon.', YN, 1), (E('🦓')+'This is a zebra.', YN, 0),
- (E('🧦')+'These are shoes.', YN, 1)]))
-SC1 = '<div style="background:#eef7ff;border-radius:12px;padding:8px;font-size:30px">🌳🐒🌳 ☀️<br>👧⚽ 👦🪁 🐕🐕<br>🦆🦆🦆 💧</div>'
-P[('grf-starters-b-day20-b', 'https://www.liveworksheets.com/w/en/english-second-language-esl/4244082', 0)] = ('mcq', 'READING PART 2 (THE PARK)', lambda o: mcq([
- (SC1+'The girl is kicking a ball.', YN, 0), (SC1+'There are two dogs.', YN, 0), (SC1+'The boy has got a kite.', YN, 0),
- (SC1+'There is a cat in the tree.', YN, 1), (SC1+'There are three ducks on the water.', YN, 0), (SC1+'It is raining.', YN, 1)]))
-SC2 = '<div style="background:#fff4e0;border-radius:12px;padding:8px;font-size:30px">👩‍🍳🍳 🍎🍎🍎<br>👦🥛 🐈 ⬇️🪑<br>🍰 on the table</div>'
-P[('grf-starters-b-day20-b', 'https://www.liveworksheets.com/node/5940005', 0)] = ('mcq', 'READING PART 2 (THE KITCHEN)', lambda o: mcq([
- (SC2+'The woman is cooking eggs.', YN, 0), (SC2+'There are four apples.', YN, 1), (SC2+'The boy is drinking milk.', YN, 0),
- (SC2+'The cat is under the chair.', YN, 0), (SC2+'There is a cake on the table.', YN, 0), (SC2+'The dog is eating.', YN, 1)]))
+P[('grf-starters-b-day15-16', 'https://www.liveworksheets.com/node/5939992', 0)] = ('mcq', 'READING PART 1 - AT THE ZOO (YES OR NO?)', lambda o: mcq([
+ (E('🦒')+'This is a giraffe.', YN, 0), (E('🐊')+'This is a snake.', YN, 1), (E('🐒')+'This is a monkey.', YN, 0),
+ (E('🦓')+'This is a horse.', YN, 1), (E('🐘')+'This is an elephant.', YN, 0), (E('🦛')+'This is a hippo.', YN, 0),
+ (E('🐅')+'This is a bear.', YN, 1), (E('🦎')+'This is a lizard.', YN, 0), (E('🐍')+'This is a crocodile.', YN, 1),
+ (E('🐻‍❄️')+'This is a polar bear.', YN, 0)]))
+SC1 = '<div style="background:#e6f6ff;border-radius:12px;padding:8px;font-size:30px">☀️ 🪁 ✈️ 🐦🐦<br>⛵⛵⛵ 🌊 🏊<br>👧🪁 👦⚽ 👦🚲<br>⛱️👩📖 🐕 🐚🐚</div>'
+P[('grf-starters-b-day20-b', 'https://www.liveworksheets.com/w/en/english-second-language-esl/4244082', 0)] = ('mcq', 'READING PART 2 - AT THE BEACH (1)', lambda o: mcq([
+ (SC1+'The girl is flying a kite.', YN, 0), (SC1+'The woman is reading a book.', YN, 0), (SC1+'There are two boats on the sea.', YN, 1),
+ (SC1+'The boy is riding a bike.', YN, 0), (SC1+'The dog is swimming.', YN, 1), (SC1+'There is a plane in the sky.', YN, 0)]))
+SC2 = '<div style="background:#fff4d6;border-radius:12px;padding:8px;font-size:30px">⛱️ 👩📖 🧢<br>👧🏰 👨🪣<br>🚗(red) 🐚🐚🐚 ⚽</div>'
+P[('grf-starters-b-day20-b', 'https://www.liveworksheets.com/node/5940005', 0)] = ('mcq', 'READING PART 2 - AT THE BEACH (2)', lambda o: mcq([
+ (SC2+'The girl is making a sandcastle.', YN, 0), (SC2+'The man is carrying a bucket.', YN, 0), (SC2+'The car is blue.', YN, 1),
+ (SC2+'There are three shells.', YN, 0), (SC2+'The woman is sleeping.', YN, 1), (SC2+'The ball is next to the shells.', YN, 0)]))
 def anag(o, words):
     out = []
     for k, (em, w) in enumerate(words):
@@ -76,8 +78,8 @@ def anag(o, words):
         while ''.join(ls) == w: r.shuffle(ls)
         out.append({'q': {'t': E(em) + '<b class="anag">' + ' '.join(x.upper() for x in ls) + '</b>', 'aud': B.tts(w, o, L)}, 'a': [w]})
     return out
-P[('grf-starters-b-day21', 'https://www.liveworksheets.com/w/en/english-second-language-esl/4055001', 0)] = ('type', 'READING PART 3 (LOOK AND WRITE THE WORD)', lambda o: anag(o, [
- ('🚌', 'bus'), ('🚂', 'train'), ('🚲', 'bike'), ('🚗', 'car'), ('🛳️', 'boat'), ('✈️', 'plane'), ('🚚', 'truck'), ('🏍️', 'motorbike')]))
+P[('grf-starters-b-day21', 'https://www.liveworksheets.com/w/en/english-second-language-esl/4055001', 0)] = ('type', 'READING PART 3 - AT THE BEACH (LOOK AND WRITE THE WORD)', lambda o: anag(o, [
+ ('🪁', 'kite'), ('⚽', 'ball'), ('⛵', 'boat'), ('🐚', 'shell'), ('🚲', 'bike'), ('🧢', 'hat'), ('🚗', 'car'), ('✈️', 'plane'), ('📖', 'book'), ('🐕', 'dog')]))
 ST = ('<div style="background:#f3fbe9;border-radius:12px;padding:10px;font-size:17px;text-align:left">📖 Sam is at the beach with his sister Anna. '
       'Anna is swimming in the sea. Sam is making a sand castle. Dad is sitting under a big umbrella and reading a book. '
       'Mum has got two ice creams. Then a crab walks on the sand! Anna laughs.</div>')
@@ -90,7 +92,7 @@ P[('grf-starters-b-day23', 'https://www.liveworksheets.com/node/5940069', 0)] = 
 P[('grf-starters-b-day18-b', 'https://www.liveworksheets.com/w/en/english-second-language-esl/1118933', 0)] = ('match', 'OPPOSITE ADJECTIVES (MATCHING)', lambda o: [
  {'a': {'t': w}, 'b': {'t': i}} for w, i in [('small', 'big ↔ ?'), ('short', 'long ↔ ?'), ('sad', 'happy ↔ ?'), ('young', 'old 👴 ↔ ?'),
  ('dirty', 'clean ↔ ?'), ('ugly', 'beautiful ↔ ?'), ('new', 'old 🚗 ↔ ?'), ('bad', 'good ↔ ?')]])
-P[('grf-starters-b-day18-b', 'https://www.liveworksheets.com/w/en/english-second-language-esl/2266243', 0)] = ('mcq', 'OPPOSITE ADJECTIVES (CHOOSE)', lambda o: mcq([
+P[('grf-starters-b-day18-b', 'https://www.liveworksheets.com/w/en/english-second-language-esl/2266243', 0)] = ('mcq', 'OPPOSITE ADJECTIVES - MY GRANDPARENTS (CHOOSE)', lambda o: mcq([
  (E('🐘🐭')+'The elephant is big. The mouse is ______.', ['small', 'long', 'happy'], 0),
  (E('🦒🐷')+'The giraffe has got a long neck. The pig has got a ______ neck.', ['short', 'big', 'sad'], 0),
  (E('😀😢')+'Tom is happy. His sister is ______.', ['young', 'sad', 'clean'], 1),
