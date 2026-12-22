@@ -11,10 +11,11 @@ html.pkt-gv .btn.gray{background:#fff;color:var(--pt-navy);border-color:#fff;box
 .box select,.box input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid #C9D3EE;border-radius:14px;background:#fff;color:var(--pt-ink);-webkit-user-select:text;user-select:text}
 .box select:focus,.box input:focus{outline:3px solid var(--pt-yel);border-color:var(--pt-navy)}
 .err{color:#B3203A;min-height:24px;margin-top:8px}
-/* thẻ lớp: vòm màu theo cấp */
+/* thẻ lớp: vòm vàng hoặc navy theo cấp */
+.c-yel{--c:var(--pt-yel);--t:var(--pt-navy2)}.c-navy{--c:var(--pt-navy);--t:#fff}
 .cls{display:grid;gap:26px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .cc{position:relative;background:#fff;border:2px solid var(--c);border-radius:70px 70px 24px 24px;padding:0 18px 20px;box-shadow:0 8px 0 var(--pt-shade);overflow:hidden}
-.cc h3{margin:0 -18px 12px;background:var(--c);color:#fff;font-size:22px;line-height:1.2;text-align:center;padding:20px 34px 12px}
+.cc h3{margin:0 -18px 12px;background:var(--c);color:var(--t);font-size:22px;line-height:1.2;text-align:center;padding:20px 34px 12px}
 .cc .cm{float:right;width:84px;height:auto;margin:-4px -6px 4px 8px}
 .cc p{margin:0 0 10px;color:var(--pt-soft);font-size:16px}
 .cc a{clear:both;display:flex;align-items:center;min-height:44px;margin-top:8px;background:#FFF6CF;border:2px solid #FFE58A;border-radius:14px;padding:6px 14px;text-decoration:none;color:var(--pt-navy2);font-weight:800;font-size:16px}
@@ -26,6 +27,6 @@ html.pkt-gv h2.sec{color:var(--pt-navy2);font-size:28px}
 html.pkt-gv .card{border:2px dashed var(--pt-stitch);box-shadow:0 0 0 6px #fff,0 11px 0 4px var(--pt-shade);margin:6px 6px 26px}
 html.pkt-gv .main>.bar{background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 5px 0 var(--pt-shade);justify-content:flex-start}
 html.pkt-gv .main>.bar .btn.gray{margin-left:auto;background:#EEF2FC;border-color:#C9D3EE;box-shadow:none}
-html.pkt-gv .stu{border-color:#C9D3EE}html.pkt-gv .stu.on{border-color:var(--pt-org);background:#FFFBEA}
+html.pkt-gv .stu{border-color:#C9D3EE}html.pkt-gv .stu.on{border-color:var(--pt-yel2);background:#FFFBEA}
 html.pkt-gv .card label,html.pkt-gv .main>.bar label{color:var(--pt-soft);font-weight:700}
 html.pkt-gv .card input,html.pkt-gv .card select,html.pkt-gv .card textarea{border-color:#C9D3EE}

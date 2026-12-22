@@ -15,9 +15,9 @@ LEVELS = [  # slug, sheet 2027
     ('movers-c', '1BnSmzFwoV9U-4FvADEWRgK63BadQFMTYLLiF9qMhTQI'), ('flyers-a', '19ljk_79_HMSbDy0oY7hwSkR--SMVRONvAtruBPTW3ZI'),
     ('flyers-b', '1sNw3SYgjQGdwjS5rYQvaBHwQOiVk-spnKgA2_5g2la8'),
 ]
-# nhóm cấp: tên, tiền tố slug, màu, mascot (theme/img)
-GROUPS = [('Kids', ('tinykids', 'smartkids', 'superkids'), '#D9600C', 'laugh'), ('Starters', ('pre-starters', 'starters'), '#C93A50', 'cheer'),
-          ('Movers', ('movers',), '#1476A3', 'glasses'), ('Flyers', ('flyers',), '#27853F', 'music')]
+# nhóm cấp: tên, tiền tố slug, màu (class yel/nav trong lesson.css), mascot (theme/img)
+GROUPS = [('Kids', ('tinykids', 'smartkids', 'superkids'), 'c-yel', 'laugh'), ('Starters', ('pre-starters', 'starters'), 'c-navy', 'cheer'),
+          ('Movers', ('movers',), 'c-yel', 'glasses'), ('Flyers', ('flyers',), 'c-navy', 'music')]
 POSES = ['laugh', 'cheer', 'glasses', 'idea', 'music', 'read', 'english', 'write']
 IMG = '../lesson-plan-themes/img/'
 CSS = """body{font-weight:400;line-height:normal;font-family:'Times New Roman',Times,serif;font-size:15pt;color:#111}
@@ -28,18 +28,18 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
 td a{color:#0b57d0}.new{background:#eaf7ea}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 @media print{.hd,.tabs{display:none}}"""
-TABS = [('Lesson plan', './', '#F7921D'), ('Bài tập', '../kids/', '#E2475F'), ('SuperKids', '../superkids/', '#2E9E4F'), ('Giáo viên', '../giaovien/', '#7A4BC2')]
+TABS = [('Lesson plan', './'), ('Bài tập', '../kids/'), ('SuperKids', '../superkids/'), ('Giáo viên', '../giaovien/')]
 
 
 def page(title, body, css=''):
-    tabs = ''.join(f'<a{" class=on" if i == 0 else ""} style="--c:{c}" href="{u}">{t}</a>' for i, (t, u, c) in enumerate(TABS))
+    tabs = ''.join(f'<a{" class=on" if i == 0 else ""} href="{u}">{t}</a>' for i, (t, u) in enumerate(TABS))
     return (f'<!doctype html><html lang="vi" class="pkt pkt-lp" data-boo="write"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
-            f'<link rel="stylesheet" href="../theme/theme.css?v=1"><link rel="stylesheet" href="../theme/lesson.css?v=1">{"<style>" + css + "</style>" if css else ""}</head><body>'
+            f'<link rel="stylesheet" href="../theme/theme.css?v=2"><link rel="stylesheet" href="../theme/lesson.css?v=2">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="hd"><div class="wrap"><a class="logo" href="./"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
             f'<p class="slogan">Mỗi ngày học tiếng Anh là một niềm vui</p></div></header>'
             f'<nav class="tabs" aria-label="Menu chính"><div class="wrap">{tabs}<div class="peek" aria-hidden="true"><img src="../theme/img/glasses.webp" alt=""><img src="../theme/img/laugh.webp" alt=""><img src="../theme/img/cheer.webp" alt=""></div></div></nav>'
-            f'{body}<script src="../assign/assign.js" defer></script><script src="../theme/theme.js?v=1"></script></body></html>')
+            f'{body}<script src="../assign/assign.js" defer></script><script src="../theme/theme.js?v=2"></script></body></html>')
 
 
 def head(n, title, sub, pose):
@@ -98,10 +98,10 @@ def build():
     panels = jumps = ''
     for g, pre, color, pose in GROUPS:
         gid = g.lower()
-        jumps += f'<a href="#{gid}" style="--c:{color}"><b>{g}</b><img src="../theme/img/{pose}.webp" alt=""></a>'
+        jumps += f'<a class="{color}" href="#{gid}"><b>{g}</b><img src="../theme/img/{pose}.webp" alt=""></a>'
         lv = [c for sl, c in cards.items() if sl.startswith(pre)]
         if len(lv) % 3 == 2: lv.append(f'<img class="fill{"" if len(lv) % 2 else " wide"}" src="../theme/img/{pose}.webp" alt="">')   # mascot lấp ô trống cuối hàng
-        panels += f'<section id="{gid}" class="panel" style="--c:{color}"><h2>{g}</h2><div class="levels">{"".join(lv)}</div></section>'
+        panels += f'<section id="{gid}" class="panel {color}"><h2>{g}</h2><div class="levels">{"".join(lv)}</div></section>'
     body = ('<section class="hero"><div class="wrap"><div class="txt"><h1>Lesson plan 2027</h1><p class="chip">Từ TinyKids đến Flyers</p>'
             '<p class="lead">Chọn cấp độ để xem giáo án từng buổi, bài tập online và PDF in cho lớp.</p></div>'
             '<img class="kids" src="../theme/img/kids.webp" alt="Hai bạn học sinh Peekaboo và gấu tốt nghiệp" width="796" height="991"></div><div class="hill" aria-hidden="true"></div></section>'

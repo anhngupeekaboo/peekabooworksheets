@@ -22,7 +22,7 @@ alone, so exercises work as before.
 Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tập `kids/` và `superkids/`.
 **Trang chủ và phần Cambridge giữ giao diện riêng, không áp theme này**; Góc tự học, IELTS và các trang Day khác cũng vậy.
 
-- `theme.css`: màu (biến `--pt-…`), phong cảnh, khung bài tập. `theme.js`: thêm bầu trời, đồi cỏ, mái hiên và
+- `theme.css`: màu, chủ đạo là navy và vàng (biến `--pt-…`), phong cảnh, khung bài tập. `theme.js`: thêm bầu trời, đồi cỏ, mái hiên và
   mascot. Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
 - `lesson.css`: trang chọn cấp độ và khung bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`). `portal.css`: cổng giáo viên, phiếu nhận xét.
 - `img/`: 15 mascot, `kids.webp`, phong cảnh SVG (vẽ lại bằng `python3 tools/theme/scenery.py`).
