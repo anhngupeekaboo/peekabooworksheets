@@ -199,5 +199,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { total: total, loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
 })();

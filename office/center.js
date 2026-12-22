@@ -38,6 +38,19 @@
   function months(list) { return uniq(list.map(function (x) { return (x.ngay || '').slice(0, 7); })).reverse(); }
   function mlabel(m) { return m ? m.slice(5) + '/' + m.slice(0, 4) : ''; }
 
+  var HPAL = ['#00a884', '#6c5ce7', '#e17055', '#d63384', '#33479C', '#0984e3', '#A65F00', '#00897b', '#8e44ad', '#c0392b'];
+  function gvCol(g) { var n = 0; String(g || '').split('').forEach(function (ch) { n = (n * 31 + ch.charCodeAt(0)) % 997; }); return HPAL[n % HPAL.length]; }
+  function nick(t) { var m = String(t || '').match(/\(\s*([^)]+?)\s*\)/); if (!m) return ''; var x = m[1]; return x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x; }
+  function bare(t) { return String(t || '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
+  function shortLop(l) { var m = String(l || '').match(/^(.+?)_\d.*-([A-Z]{0,3}\d+)\s*$/i); return m ? m[1].replace(/[-_]+/g, ' ').trim() + ' ' + m[2] : String(l || ''); }
+  function stKind(t) { t = fold(t); return /dang hoc|active/.test(t) ? 'ok' : /cho/.test(t) ? 'wait' : t ? 'stop' : ''; }
+  var hcss = '.pkh-chips{display:flex;gap:6px;overflow:auto;margin:10px 0 4px;padding-bottom:2px}.pkh-chips button{all:unset;cursor:pointer;white-space:nowrap;background:#fff;border:2px solid #e5e8f5;border-radius:99px;padding:5px 13px;font-weight:800;font-size:13px;color:#33479C}.pkh-chips button[aria-pressed=true]{background:#33479C;color:#fff;border-color:#33479C}' +
+    '.pkh-q{width:100%;font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:99px;background:#fff;box-shadow:0 3px 12px #33479c1a}' +
+    '.pkh-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.pkh{position:relative;display:flex;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 3px 12px #33479c14;border-left:7px solid var(--c);cursor:pointer;text-align:left}' +
+    '.pkh:hover{box-shadow:0 5px 16px #33479c26}.pkh .av{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:19px;color:#fff;background:var(--c);border:3px solid #fff;box-shadow:0 2px 6px #0002}' +
+    '.pkh .t{flex:1;min-width:0}.pkh .nk{font-family:"Baloo 2",Nunito,sans-serif;color:var(--c);font-size:17px;font-weight:800;line-height:1.1}.pkh .nm{font-weight:900;font-size:15px}.pkh .ln{font-size:13px;color:#6b6784;font-weight:700;margin-top:2px}' +
+    '.pkh .tg{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}.pkh .tag{border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:900}.pkh .ok{background:#E3F7EF;color:#00a884}.pkh .wait{background:#FFF1D6;color:#c27c00}.pkh .stop{background:#ECECF3;color:#777}.pkh .no{background:#FFE6E6;color:#d63031}' +
+    '.pkh .call{width:40px;height:40px;border-radius:50%;background:#E3F7EF;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;text-decoration:none}';
   function mount(wrap, EP, u, p, opt) {
     opt = opt || {};
     var st = document.createElement('style'); st.textContent = css; document.head.append(st);
@@ -83,25 +96,40 @@
     go(0);
     return { go: go, tabs: tabs, panel: panel, names: T.map(function (t) { return t[0]; }) };
 
-    /* ---- Học sinh ---- */
+    /* ---- Học sinh: thẻ từng bé (nickname to, lớp · cô, nhãn tình trạng, nút gọi phụ huynh) ---- */
     function hsTab() {
-      var hs = D.hs.slice().reverse(), q = el('input', { type: 'search', placeholder: 'Tìm tên, SĐT, lớp…', 'aria-label': 'Tìm học sinh' });
-      var fl = sel('Tình trạng lớp', uniq(hs.map(function (h) { return h.ttl; })), draw), fg = sel('Giáo viên', uniq(hs.map(function (h) { return h.gv; })), draw);
-      var debt = el('label', {}, [el('input', { type: 'checkbox' }), ' Còn nợ học phí']); debt.firstChild.onchange = draw;
-      var box = el('div'), info = el('p', { class: 'pkc-m' });
+      if (!document.getElementById('pkh-css')) { var st2 = el('style', { id: 'pkh-css' }); st2.textContent = hcss; document.head.append(st2); }
+      var hs = D.hs.slice().reverse(), q = el('input', { type: 'search', class: 'pkh-q', placeholder: '🔍 Tìm tên, nickname, SĐT, lớp…', 'aria-label': 'Tìm học sinh' });
+      var fg = sel('Giáo viên', uniq(hs.map(function (h) { return h.gv; })), draw), cur = '';
+      var ST = uniq(hs.map(function (h) { return h.ttl; })).sort(function (a, b) { return (stKind(a) === 'ok' ? 0 : stKind(a) === 'wait' ? 1 : 2) - (stKind(b) === 'ok' ? 0 : stKind(b) === 'wait' ? 1 : 2); }), chips = el('div', { class: 'pkh-chips', role: 'group', 'aria-label': 'Lọc' });
+      [['', 'Tất cả']].concat(ST.map(function (t) { return [t, t]; })).concat([['$no', '💸 Còn nợ']]).forEach(function (c) {
+        var b = el('button', { type: 'button', 'aria-pressed': String(c[0] === cur) }, [c[1]]);
+        b.onclick = function () { cur = c[0]; Array.prototype.forEach.call(chips.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); };
+        chips.append(b);
+      });
+      var box = el('div', { class: 'pkh-list' }), info = el('p', { class: 'pkc-m' });
       q.oninput = draw;
-      panel.append(el('div', { class: 'pkc-bar' }, [q, fl, fg, debt]), info, box);
+      panel.append(q, chips, el('div', { class: 'pkc-bar' }, [fg]), info, box);
       function draw() {
         var s = fold(q.value.trim()), list = hs.filter(function (h) {
-          return (!s || fold(h.ten + ' ' + h.sdt + ' ' + h.lop + ' ' + h.ph).indexOf(s) >= 0) && (!fl.value || h.ttl === fl.value) && (!fg.value || h.gv === fg.value) && (!debt.firstChild.checked || h.con > 0);
+          return (!s || fold(h.ten + ' ' + h.sdt + ' ' + h.lop + ' ' + h.ph).indexOf(s) >= 0) && (!fg.value || h.gv === fg.value) && (!cur || (cur === '$no' ? h.con > 0 : h.ttl === cur));
         });
-        var no = list.reduce(function (a, h) { return a + (h.con > 0 ? h.con : 0); }, 0);
-        info.textContent = list.length + ' học sinh' + (no ? ' · còn nợ ' + vnd(no) : '') + (list.length > 300 ? ' · hiện 300 dòng đầu, gõ để lọc thêm' : '');
+        info.textContent = list.length + ' bé · bấm vào thẻ để xem chi tiết' + (list.length > 300 ? ' · hiện 300 bé đầu, gõ để lọc thêm' : '');
         box.textContent = '';
-        var show = list.slice(0, 300);
-        box.append(table(['Họ tên', 'Lớp', 'Giáo viên', 'Phụ huynh', 'SĐT', 'Phải thu', 'Đã thu', 'Còn lại', 'Tình trạng'], show.map(function (h) {
-          return [h.ten, h.lop, h.gv, h.ph, h.sdt, { n: vnd(h.phai) }, { n: vnd(h.da) }, { n: h.con > 0 ? el('span', { class: 'pkc-no' }, [vnd(h.con)]) : vnd(h.con) }, h.ttl + (h.tths ? ' · ' + h.tths : '')];
-        }), function (i) { hsCard(show[i]); }));
+        list.slice(0, 300).forEach(function (h) {
+          var nk = nick(h.ten), nm = bare(h.ten), k = stKind(h.ttl), tags = [];
+          if (h.ttl) tags.push(el('span', { class: 'tag ' + k }, [h.ttl]));
+          if (h.tths && h.tths !== h.ttl) tags.push(el('span', { class: 'tag stop' }, [h.tths]));
+          if (h.con > 0) tags.push(el('span', { class: 'tag no' }, ['💸 Còn nợ']));
+          var call = h.sdt ? el('a', { class: 'call', href: 'tel:' + String(h.sdt).replace(/[^\d+]/g, ''), 'aria-label': 'Gọi phụ huynh ' + (h.ph || '') }, ['📞']) : null;
+          if (call) call.onclick = function (e) { e.stopPropagation(); };
+          var c = el('div', { class: 'pkh', role: 'button', tabindex: 0, style: '--c:' + gvCol(h.gv) }, [
+            el('div', { class: 'av' }, [(nk || nm).charAt(0)]),
+            el('div', { class: 't' }, [nk ? el('div', { class: 'nk' }, [nk]) : null, el('div', { class: 'nm' }, [nm]), el('div', { class: 'ln' }, ['🏫 ' + shortLop(h.lop) + (h.gv ? ' · ' + h.gv : '')]), tags.length ? el('div', { class: 'tg' }, tags) : null]),
+            call]);
+          c.onclick = function () { hsCard(h); }; c.onkeydown = function (e) { if (e.key === 'Enter') hsCard(h); };
+          box.append(c);
+        });
       }
       draw();
     }

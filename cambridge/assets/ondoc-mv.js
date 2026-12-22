@@ -14,13 +14,13 @@ const NS='http://www.w3.org/2000/svg';
 const COL={red:'#e53935',blue:'#1e66d0',green:'#2e9d48',yellow:'#ffd600',orange:'#ff8c1a',pink:'#ff7eb6',purple:'#8e44ad',brown:'#8d5a2b',black:'#222',grey:'#9e9e9e',gray:'#9e9e9e'};
 const VI={red:'đỏ',blue:'xanh dương',green:'xanh lá',yellow:'vàng',orange:'cam',pink:'hồng',purple:'tím',brown:'nâu',black:'đen',grey:'xám',gray:'xám'};
 const HINT={
- match:'👉 Kéo từ chấm tròn cạnh tên sang chữ cái trên tranh để nối (hoặc chạm tên rồi chạm chữ cái). Muốn đổi thì nối lại.',
- tick3:'👉 Bấm thẳng vào ô vuông dưới bức tranh đúng.',
- paint:'👉 Chọn màu mực rồi chạm vào đồ vật trên tranh để tô. Câu cần viết chữ thì gõ vào ô ngay trên tranh. Chọn 🧽 để xoá màu.',
- pickw:'👉 Chạm vào một câu, rồi chạm vào từ trên tranh để điền (hoặc tự gõ).',
- open:'👉 Gõ từ trong khung vào thẳng chỗ trống của câu chuyện.',
- row:'👉 Chọn từ đúng ngay ở dãy đáp án bên dưới đoạn văn.',
- story:'👉 Đọc từng đoạn cùng bức tranh, rồi làm các câu ngay bên dưới.'};
+ match:'👉 Draw a line from each name to a letter.',
+ tick3:'👉 Tap the correct box.',
+ paint:'👉 Drag a colour or a word onto the picture.',
+ pickw:'👉 Drag a word from the picture to each line.',
+ open:'👉 Drag a word into each gap.',
+ row:'👉 Choose one word in each row.',
+ story:'👉 Read, then answer the questions below.'};
 const toast=m=>PK.toast&&PK.toast(m);
 const norm=s=>String(s==null?'':s).trim();
 const R0=EX.renderPart;
@@ -36,9 +36,9 @@ function startFlow(S,items,mode){
  const {card,tb,ts}=S;
  if(mode==='practice'&&items.length){const fm=h('div',{style:'margin-top:14px'});
   if(tb)tb.before(fm);else card.append(fm);
-  PK.flow(fm,items,{allowBlank:false,onStage:s=>{if(tb){tb.hidden=s!=='final';if(s!=='final')ts.hidden=true}}})}
+  PK.flow(fm,items,{...EX.FL,allowBlank:false,onStage:s=>{if(tb){tb.hidden=s!=='final';if(s!=='final')ts.hidden=true}}})}
  return {items,manual:null,card,showT:()=>{if(tb)tb.hidden=false}}}
-const fbEl=(q,key,ex)=>{const f=h('div',{class:'fb',hidden:true});f.innerHTML='<b>Câu '+q.no+':</b> <span class="k">'+key+'</span>'+(ex?'<br>'+ex:'');return f};
+const fbEl=(q,key,ex)=>{const f=h('div',{class:'fb',hidden:true});f.innerHTML='<b>Question '+q.no+':</b> <span class="k">'+key+'</span>'+(ex?'<br>'+ex:'');return f};
 
 EX.renderPart=async(V,part,mount,mode)=>{
  const m=part.mv;
@@ -96,7 +96,7 @@ async function match(V,part,mount,mode){
  board.addEventListener('pointermove',e=>{if(!drag)return;const B=board.getBoundingClientRect();put(dl,cen(drag.row.dot),[e.clientX-B.left,e.clientY-B.top])});
  const end=e=>{if(!drag)return;const B=board.getBoundingClientRect();const L=near(e.clientX-B.left,e.clientY-B.top);dl.style.display='none';if(L){pick(drag,L);setActive(null)}drag=null};
  window.addEventListener('pointerup',end);
- pg.addEventListener('click',e=>{if(!active||active.locked)return;const B=board.getBoundingClientRect();const L=near(e.clientX-B.left,e.clientY-B.top);if(!L)return toast('Chạm gần chữ cái trên tranh nhé!');pick(active,L);setActive(null)});
+ pg.addEventListener('click',e=>{if(!active||active.locked)return;const B=board.getBoundingClientRect();const L=near(e.clientX-B.left,e.clientY-B.top);if(!L)return toast('Drop it near a letter!');pick(active,L);setActive(null)});
  const fbs=h('div',{class:'odfb mvfb'});board.after(fbs);items.forEach(i=>fbs.append(i.fb));
  const img=pg.querySelector('img');img&&img.addEventListener('load',redraw);
  new ResizeObserver(redraw).observe(board);setTimeout(redraw,50);
@@ -125,10 +125,10 @@ async function paint(V,part,mount,mode){
  const S=await shell(V,part,mount,mode);const {sheet,pgs}=S;sheet.style.gridTemplateColumns='1fr';
  const pg=pgs[0];const ex=part.items.find(q=>q.example);const qs=part.items.filter(q=>!q.example);
  const exObj=part.exObj,exCol=part.exColour;let ink=null,map={};
- const pal=h('div',{class:'odpal mvpal'},h('span',{class:'wc'},'Màu mực: '));
- const sw=[...(part.colours||Object.keys(COL)),'erase'].map(c=>{const b=h('button',{type:'button',class:'odsw'+(c==='erase'?' er':''),title:c==='erase'?'Xoá màu':c+' – '+(VI[c]||c),'aria-label':c,'aria-pressed':'false',style:c==='erase'?'':'background:'+(COL[c]||c)},c==='erase'?'🧽':'');
-  b.onclick=()=>{ink=c;sw.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));lab.textContent=c==='erase'?'đang xoá':(c+' ('+(VI[c]||c)+')')};return b});
- const lab=h('b',{class:'odink'},'chưa chọn');pal.append(...sw,h('span',{class:'wc'},' → '),lab);sheet.before(pal);
+ const pal=h('div',{class:'odpal mvpal'},h('span',{class:'wc'},'Colours: '));
+ const sw=[...(part.colours||Object.keys(COL)),'erase'].map(c=>{const b=h('button',{type:'button',class:'odsw'+(c==='erase'?' er':''),title:c==='erase'?'Eraser':c+' – '+(VI[c]||c),'aria-label':c,'aria-pressed':'false',style:c==='erase'?'':'background:'+(COL[c]||c)},c==='erase'?'🧽':'');
+  b.onclick=()=>{ink=c;sw.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));lab.textContent=c==='erase'?'eraser':(c+' ('+(VI[c]||c)+')')};return b});
+ const lab=h('b',{class:'odink'},'choose a colour');pal.append(...sw,h('span',{class:'wc'},' → '),lab);sheet.before(pal);
  const writeObjs=new Set(qs.filter(q=>q.write).map(q=>q.object));if(part.exWrite)writeObjs.add(exObj);
  const spots={};
  Object.entries(part.objs||{}).forEach(([o,[x,y]])=>{if(writeObjs.has(o))return;const s=h('span',{class:'mvspot2'+(o===exObj?' ex':''),style:'left:'+x+'%;top:'+y+'%'});pg.append(s);spots[o]=s});
@@ -142,10 +142,10 @@ async function paint(V,part,mount,mode){
   if(items.length&&items.every(i=>i.locked))return;
   const R=pg.getBoundingClientRect();const x=(e.clientX-R.left)/R.width*100,y=(e.clientY-R.top)/R.height*100;
   let best=null,bd=1e9;Object.entries(spots).forEach(([o,s])=>{const d=Math.hypot(parseFloat(s.style.left)-x,(parseFloat(s.style.top)-y)*R.height/R.width);if(d<bd){bd=d;best=o}});
-  if(!best||bd>9)return toast('Chạm đúng vào đồ vật cần tô nhé!');
-  if(best===exObj)return toast('Đồ vật này là ví dụ, đã tô sẵn rồi.');
-  if(colourOk(best)&&items.some(i=>i.locked&&i.q.object===base(best)))return toast('Chỗ này đã đúng rồi.');
-  if(!ink)return toast('Hãy chọn màu mực trước nhé!');
+  if(!best||bd>9)return toast('Tap the thing you want to colour!');
+  if(best===exObj)return toast('This is the example.');
+  if(colourOk(best)&&items.some(i=>i.locked&&i.q.object===base(best)))return toast('This one is correct.');
+  if(!ink)return toast('Choose a colour first!');
   if(ink==='erase')delete map[best];else map[best]=ink;spots[best].classList.remove('ok','bad');draw()});
  const fbs=h('div',{class:'odfb'});sheet.after(fbs);
  const nCol=()=>Object.keys(map).filter(o=>o!==exObj).length;
@@ -184,7 +184,7 @@ function pickw(part,r){
  const marks={};
  const tag=()=>{Object.values(marks).forEach(m=>m.textContent='');inps.forEach((i,k)=>{const v=norm(i.value).toLowerCase().replace(/^(a|an|the) /,'');const w=Object.keys(part.wspots).find(w=>w.toLowerCase()===v);if(w&&marks[w])marks[w].textContent+=(marks[w].textContent?',':'')+(k+1)})};
  Object.entries(part.wspots).forEach(([w,[x,y]])=>{const b=h('button',{type:'button',class:'mvword'+(part.exWord===w?' ex':''),style:'left:'+x+'%;top:'+y+'%',title:w},h('span',{class:'n'}));marks[w]=b.firstChild;
-  b.onclick=()=>{if(part.exWord===w)return toast('Từ này dùng cho ví dụ rồi.');const t=cur||inps.find(i=>!i.value&&!i.disabled);if(!t||t.disabled)return toast('Chạm vào một câu trước nhé!');
+  b.onclick=()=>{if(part.exWord===w)return toast('This word is the example.');const t=cur||inps.find(i=>!i.value&&!i.disabled);if(!t||t.disabled)return toast('Tap a line first!');
    t.value=w;t.dispatchEvent(new Event('input',{bubbles:true}));tag();
    const nx=inps[inps.indexOf(t)+1];if(nx&&!nx.disabled&&!nx.value)nx.focus();else t.focus()};pg.append(b)});
  inps.forEach(i=>i.addEventListener('input',tag))}
@@ -200,7 +200,7 @@ async function row(V,part,mount,mode){
  body.innerHTML=part.text.replace(/\[\[(\d+)\]\]/g,(m,n)=>'<span class="czslot" data-n="'+n+'"></span>');
  const items=[];
  const ex=part.items.find(q=>q.example);
- if(ex&&ex.options){const r=h('div',{class:'mvorow ex'},h('span',{class:'qn'},'Ví dụ'));ex.options.forEach(o=>r.append(h('span',{class:'mvopt'+(o===ex.answer?' on':'')},o)));tbl.append(r)}
+ if(ex&&ex.options){const r=h('div',{class:'mvorow ex'},h('span',{class:'qn'},'Example'));ex.options.forEach(o=>r.append(h('span',{class:'mvopt'+(o===ex.answer?' on':'')},o)));tbl.append(r)}
  body.querySelectorAll('.czslot').forEach(sl=>{
   const q=by[+sl.dataset.n];if(!q)return;
   if(q.example){sl.replaceWith(h('span',{class:'czex'},[].concat(q.answer)[0]));return}
