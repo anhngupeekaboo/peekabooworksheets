@@ -887,5 +887,581 @@
 "speaker": "Anna"
 }
 ]
+},
+{
+"video": "MOVERS B1 - PART 1 FIND THE DIFFERENCES - SAMPLE VIDEO",
+"type": "role play",
+"video_url": "https://drive.google.com/file/d/1Yaa2InN0fvkpB-nFrDBaVzdlHYN26Xi7/view",
+"slide_url": "https://www.canva.com/d/mGfaEJTOy4pjmxI",
+"lines": [
+{
+"text": "Hello! I'm Miss Lily.",
+"speaker": "Miss Lily"
+},
+{
+"text": "Hello, Miss Lily!",
+"speaker": "Anna"
+},
+{
+"text": "Look at the two pictures. What differences can you see?",
+"speaker": "Miss Lily"
+},
+{
+"text": "In picture 1, a boy is playing football, but in picture 2, he is playing basketball.",
+"speaker": "Anna"
+},
+{
+"text": "In picture 1, that boy's T-shirt is yellow, but in picture 2, it is blue.",
+"speaker": "Anna"
+},
+{
+"text": "In picture 1, a boy in a red T-shirt is running behind his mum, but in picture 2, he is walking next to his mum.",
+"speaker": "Anna"
+},
+{
+"text": "In picture 1, there is a dog under the bench, but in picture 2, the dog is in front of the bench.",
+"speaker": "Anna"
+},
+{
+"text": "In picture 1, the waiter is carrying a bowl of soup, but in picture 2, he is carrying a pizza.",
+"speaker": "Anna"
+},
+{
+"text": "In picture 1, the girl on the bench is reading a book, but in picture 2, she is writing in a notebook.",
+"speaker": "Anna"
+},
+{
+"text": "In picture 1, the doctor is standing, but in picture 2, he is sitting.",
+"speaker": "Anna"
+},
+{
+"text": "In picture 1, there is a boy with the doctor, but in picture 2, there isn't a boy with him.",
+"speaker": "Anna"
+},
+{
+"text": "Excellent, Anna! Thank you. Goodbye!",
+"speaker": "Miss Lily"
+},
+{
+"text": "Thank you, Miss Lily. Goodbye!",
+"speaker": "Anna"
+}
+]
+},
+{
+"video": "MOVERS B1 - PART 2 ODD ONE OUT - SAMPLE VIDEO",
+"type": "role play",
+"video_url": "https://drive.google.com/file/d/1Zv_ieNt_y7pFj7Lylj2EbsIfHoIPS9YY/view",
+"slide_url": "https://www.canva.com/d/mGfaEJTOy4pjmxI",
+"lines": [
+{
+"text": "Hello! I'm Miss Lily.",
+"speaker": "Miss Lily"
+},
+{
+"text": "Hello, Miss Lily!",
+"speaker": "Anna"
+},
+{
+"text": "Look at these pictures. One is different. Which one is different? Why?",
+"speaker": "Miss Lily"
+},
+{
+"text": "The nurse is different because football, hockey and badminton are sports,",
+"speaker": "Anna"
+},
+{
+"text": "but a nurse is a job.",
+"speaker": "Anna"
+},
+{
+"text": "And these pictures? Which one is different?",
+"speaker": "Miss Lily"
+},
+{
+"text": "The laptop is different because a doctor, a farmer and a waiter are jobs,",
+"speaker": "Anna"
+},
+{
+"text": "but a laptop is technology.",
+"speaker": "Anna"
+},
+{
+"text": "What about these pictures?",
+"speaker": "Miss Lily"
+},
+{
+"text": "The football is different because a tablet, a smartphone and a smart speaker are technology,",
+"speaker": "Anna"
+},
+{
+"text": "but a football is for playing sports.",
+"speaker": "Anna"
+},
+{
+"text": "Now look at these. Which one is different?",
+"speaker": "Miss Lily"
+},
+{
+"text": "The tablet is different because carrying the shopping, making the bed and walking the dog are jobs at home,",
+"speaker": "Anna"
+},
+{
+"text": "but a tablet is technology.",
+"speaker": "Anna"
+},
+{
+"text": "And the last ones?",
+"speaker": "Miss Lily"
+},
+{
+"text": "The carrot is different because watching TV, singing and listening to music are fun activities,",
+"speaker": "Anna"
+},
+{
+"text": "but a carrot is food.",
+"speaker": "Anna"
+},
+{
+"text": "Excellent, Anna! Thank you. Goodbye!",
+"speaker": "Miss Lily"
+},
+{
+"text": "Thank you, Miss Lily. Goodbye!",
+"speaker": "Anna"
+}
+]
+},
+{
+"video": "MOVERS B1 - PART 3 PICTURE STORY - SAMPLE VIDEO",
+"type": "role play",
+"video_url": "https://drive.google.com/file/d/1X4Df7LWcq1pj30VKqHZtTiXtdHyhYBPL/view",
+"slide_url": "https://www.canva.com/d/mGfaEJTOy4pjmxI",
+"lines": [
+{
+"text": "Hello! I'm Miss Lily.",
+"speaker": "Miss Lily"
+},
+{
+"text": "Hello, Miss Lily!",
+"speaker": "Anna"
+},
+{
+"text": "These pictures show a story. It's called Tom's busy Saturday. Can you tell the story?",
+"speaker": "Miss Lily"
+},
+{
+"text": "One Saturday, Tom has a very busy day.",
+"speaker": "Anna"
+},
+{
+"text": "First, he wakes up late and sees that his room is very messy.",
+"speaker": "Anna"
+},
+{
+"text": "There are clothes and toys on the floor.",
+"speaker": "Anna"
+},
+{
+"text": "His mother asks him to tidy his room.",
+"speaker": "Anna"
+},
+{
+"text": "Next, Tom goes to the supermarket with his mother.",
+"speaker": "Anna"
+},
+{
+"text": "They buy fruit, vegetables, bread and drinks.",
+"speaker": "Anna"
+},
+{
+"text": "He helps his mother carry the shopping bags.",
+"speaker": "Anna"
+},
+{
+"text": "Then, he goes home and uses his laptop.",
+"speaker": "Anna"
+},
+{
+"text": "He sends messages to his friends.",
+"speaker": "Anna"
+},
+{
+"text": "They talk about a football match in the park.",
+"speaker": "Anna"
+},
+{
+"text": "Tom feels excited.",
+"speaker": "Anna"
+},
+{
+"text": "Finally, Tom plays football in the park with his friends.",
+"speaker": "Anna"
+},
+{
+"text": "He scores a goal and his team wins the match.",
+"speaker": "Anna"
+},
+{
+"text": "Everyone feels happy.",
+"speaker": "Anna"
+},
+{
+"text": "Excellent, Anna! Thank you. Goodbye!",
+"speaker": "Miss Lily"
+},
+{
+"text": "Thank you, Miss Lily. Goodbye!",
+"speaker": "Anna"
+}
+]
+},
+{
+"video": "MOVERS B1 - PART 4 ASK AND ANSWER - SAMPLE VIDEO",
+"type": "role play",
+"video_url": "https://drive.google.com/file/d/1GV-8otsurSdWAjfU-gPUbP1d_x5TYlSz/view",
+"slide_url": "https://www.canva.com/d/mGfaEJTOy4pjmxI",
+"lines": [
+{
+"text": "Hello! I'm Miss Lily.",
+"speaker": "Miss Lily"
+},
+{
+"text": "Hello, Miss Lily!",
+"speaker": "Anna"
+},
+{
+"text": "I have some questions for you.",
+"speaker": "Miss Lily"
+},
+{
+"text": "What sport do you like playing? Why?",
+"speaker": "Miss Lily"
+},
+{
+"text": "My favourite sport is football.",
+"speaker": "Anna"
+},
+{
+"text": "It is exciting and fun.",
+"speaker": "Anna"
+},
+{
+"text": "I feel happy and relaxed when I play it.",
+"speaker": "Anna"
+},
+{
+"text": "I usually play football with my friends in the park after school.",
+"speaker": "Anna"
+},
+{
+"text": "What do you do to stay healthy?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I eat fruit and vegetables, drink a lot of water and play sports every week.",
+"speaker": "Anna"
+},
+{
+"text": "Healthy food is good for my body.",
+"speaker": "Anna"
+},
+{
+"text": "I feel strong and energetic.",
+"speaker": "Anna"
+},
+{
+"text": "I usually play football three times a week at the sports centre.",
+"speaker": "Anna"
+},
+{
+"text": "What do you usually do to help your mum at home?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I make my bed, tidy my room and help my mum carry the shopping.",
+"speaker": "Anna"
+},
+{
+"text": "These jobs make our home clean and tidy.",
+"speaker": "Anna"
+},
+{
+"text": "I feel happy because I can help my family.",
+"speaker": "Anna"
+},
+{
+"text": "I usually help my mum after school and at weekends.",
+"speaker": "Anna"
+},
+{
+"text": "What activities does your family do on Sundays?",
+"speaker": "Miss Lily"
+},
+{
+"text": "My family goes to the park, watches TV and has lunch together on Sundays.",
+"speaker": "Anna"
+},
+{
+"text": "It is relaxing and enjoyable.",
+"speaker": "Anna"
+},
+{
+"text": "I feel happy because I can spend time with my family.",
+"speaker": "Anna"
+},
+{
+"text": "We usually go to the park in the morning and have lunch at a restaurant.",
+"speaker": "Anna"
+},
+{
+"text": "What technology do you use every day?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I use a smartphone and a laptop every day.",
+"speaker": "Anna"
+},
+{
+"text": "They help me study and communicate with my friends.",
+"speaker": "Anna"
+},
+{
+"text": "I can learn new things and find information easily.",
+"speaker": "Anna"
+},
+{
+"text": "I usually use them at home after school.",
+"speaker": "Anna"
+},
+{
+"text": "What do you usually do on your laptop or tablet?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I do my homework, watch videos and send messages to my friends.",
+"speaker": "Anna"
+},
+{
+"text": "These activities help me learn and have fun.",
+"speaker": "Anna"
+},
+{
+"text": "I learn a lot of new things and enjoy talking to my friends.",
+"speaker": "Anna"
+},
+{
+"text": "I usually use my laptop in the evening for about one hour.",
+"speaker": "Anna"
+},
+{
+"text": "What jobs do the people in your family do?",
+"speaker": "Miss Lily"
+},
+{
+"text": "My father is a doctor and my mother is a teacher.",
+"speaker": "Anna"
+},
+{
+"text": "A doctor helps sick people and a teacher helps children learn.",
+"speaker": "Anna"
+},
+{
+"text": "I am proud of my parents because they help other people.",
+"speaker": "Anna"
+},
+{
+"text": "My father works at a hospital and my mother works at a school.",
+"speaker": "Anna"
+},
+{
+"text": "What job would you like to do in the future? Why?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I would like to be a doctor in the future.",
+"speaker": "Anna"
+},
+{
+"text": "Doctors help sick people and make them feel better.",
+"speaker": "Anna"
+},
+{
+"text": "I think it is an important and useful job.",
+"speaker": "Anna"
+},
+{
+"text": "I would like to work in a hospital and help many people every day.",
+"speaker": "Anna"
+},
+{
+"text": "Excellent, Anna! Thank you. Goodbye!",
+"speaker": "Miss Lily"
+},
+{
+"text": "Thank you, Miss Lily. Goodbye!",
+"speaker": "Anna"
+}
+]
+},
+{
+"video": "MOVERS B2 - PART 2 ASK AND ANSWER - SAMPLE VIDEO",
+"type": "role play",
+"video_url": "https://drive.google.com/file/d/1ZnFCb5a3Xx5k3vZijhvucBv6XNwF5hKv/view",
+"slide_url": "https://www.canva.com/d/3vQFPCwxdMFV8el",
+"lines": [
+{
+"text": "Hello! I'm Miss Lily.",
+"speaker": "Miss Lily"
+},
+{
+"text": "Hello, Miss Lily!",
+"speaker": "Anna"
+},
+{
+"text": "I have some questions for you.",
+"speaker": "Miss Lily"
+},
+{
+"text": "Where do you go at weekends in your town or city?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I usually go to the park at weekends.",
+"speaker": "Anna"
+},
+{
+"text": "I play football with my friends.",
+"speaker": "Anna"
+},
+{
+"text": "It's near my house, so we can walk there.",
+"speaker": "Anna"
+},
+{
+"text": "We usually go there every Saturday afternoon.",
+"speaker": "Anna"
+},
+{
+"text": "What is your favourite place in your town or city?",
+"speaker": "Miss Lily"
+},
+{
+"text": "My favourite place in my town is the park.",
+"speaker": "Anna"
+},
+{
+"text": "I like playing football and riding my bike there with my friends.",
+"speaker": "Anna"
+},
+{
+"text": "It's near my house, so it's easy to get to.",
+"speaker": "Anna"
+},
+{
+"text": "How do you get to school?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I go to school by motorbike with my mum.",
+"speaker": "Anna"
+},
+{
+"text": "I always wear a helmet and enjoy the ride.",
+"speaker": "Anna"
+},
+{
+"text": "We leave home at seven o'clock every morning from Monday to Friday.",
+"speaker": "Anna"
+},
+{
+"text": "What do you like doing at weekends?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I like going to a coffee shop at weekends.",
+"speaker": "Anna"
+},
+{
+"text": "I usually drink milk tea and eat cake with my friends.",
+"speaker": "Anna"
+},
+{
+"text": "We often go there on Saturday afternoon because it's relaxing.",
+"speaker": "Anna"
+},
+{
+"text": "What are your favourite clothes?",
+"speaker": "Miss Lily"
+},
+{
+"text": "My favourite clothes are T-shirts and jeans.",
+"speaker": "Anna"
+},
+{
+"text": "They are comfortable and easy to wear.",
+"speaker": "Anna"
+},
+{
+"text": "I usually wear them when I go to the park or the shopping mall with my friends.",
+"speaker": "Anna"
+},
+{
+"text": "What are you wearing?",
+"speaker": "Miss Lily"
+},
+{
+"text": "I'm wearing a blue T-shirt, black jeans and white trainers.",
+"speaker": "Anna"
+},
+{
+"text": "They are comfortable.",
+"speaker": "Anna"
+},
+{
+"text": "Do you like going shopping? Why? / Why not?",
+"speaker": "Miss Lily"
+},
+{
+"text": "Yes, I do. I like going shopping because it's fun.",
+"speaker": "Anna"
+},
+{
+"text": "I usually buy clothes or snacks with my mum at the shopping mall.",
+"speaker": "Anna"
+},
+{
+"text": "We go shopping about once a month, on Sunday afternoon.",
+"speaker": "Anna"
+},
+{
+"text": "What's your favourite shop?",
+"speaker": "Miss Lily"
+},
+{
+"text": "My favourite shop is the bookshop.",
+"speaker": "Anna"
+},
+{
+"text": "I like reading storybooks and buying new books.",
+"speaker": "Anna"
+},
+{
+"text": "I usually go there with my mum at the shopping mall on Sunday afternoon.",
+"speaker": "Anna"
+},
+{
+"text": "We visit the bookshop about once a month.",
+"speaker": "Anna"
+},
+{
+"text": "Excellent, Anna! Thank you. Goodbye!",
+"speaker": "Miss Lily"
+},
+{
+"text": "Thank you, Miss Lily. Goodbye!",
+"speaker": "Anna"
+}
+]
 }
 ]
