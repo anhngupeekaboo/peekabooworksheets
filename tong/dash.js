@@ -108,9 +108,11 @@
     function paintData(j, err) {
       D = j || false;
       if (j) {
+        /* sĩ số chuẩn = cộng số đầu mã lớp trong lịch dạy (như CRM); kèm số DS HS để đối chiếu */
         var act = j.hs.filter(function (h) { return !/DONE/i.test(h.ttl); }).length;
-        T.hs.querySelector('b').textContent = (act || j.hs.length) + ' học sinh';
-        T.hs.querySelector('small').textContent = act ? 'đang học' : 'Học sinh';
+        var sis = classes.reduce(function (a, c) { return a + (+c.hs || 0); }, 0);
+        T.hs.querySelector('b').textContent = (sis || act || j.hs.length) + ' học sinh';
+        T.hs.querySelector('small').textContent = sis ? 'đang học (lịch dạy) · DS HS: ' + act : act ? 'đang học' : 'Học sinh';
         T.ct.querySelector('b').textContent = j.ct.length + ' chương trình';
         T.ct.querySelector('small').textContent = 'Chương trình';
       } else {
