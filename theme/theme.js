@@ -52,10 +52,22 @@
   var hero = el('section', 'pk-hero', el('div', 'pk-w', [txt, boo(SK ? POSE[SK.type] || 'quiz' : 'day')]));
   top.replaceWith(head, hero);
 
+  /* ảnh của bé: mặc định mascot, tự tải ảnh lên; chỉ lưu trên máy của bé, tách theo tên bé (máy dùng chung) */
+  var AVA = 'pk-ava', who = function () { var s = store('pka-student'); return s && s.name ? s.name + '|' + (s.nick || '') : 'me'; };
+  var js = el('script', '', [], { src: BASE + 'avatar.js?v=1' });
+  js.onload = function () {
+    var all = store(AVA) || {}, b = PKAva.make({ value: all[who()] || all.me, small: kind === 'ex', label: 'My photo', note: 'Ảnh chỉ lưu trên máy này.', save: function (v) {
+      var m = store(AVA) || {}; m[who()] = v;
+      try { localStorage.setItem(AVA, JSON.stringify(m)); } catch (e) { return 'This device is full. The photo was not saved.'; }
+    } });
+    if (kind === 'ex') nav.append(b); else hero.firstChild.prepend(b);
+  };
+  document.head.append(js);
+
   /* ---------- các nút ---------- */
   setTimeout(function () {   /* đang làm bài được giao thì thanh trên cùng (assign.js) đã có nút Bài của con; không thì mở lại bài được giao gần nhất */
     var l = (store('pka-my') || [])[0];
-    if (!document.querySelector('.pka-bar') && l && l.href) nav.append(pill('My homework', l.href));
+    if (!document.querySelector('.pka-bar') && l && l.href) nav.insertBefore(pill('My homework', l.href), nav.querySelector('.pk-ava'));
   }, 600);
 
   var steps = el('div', 'pk-steps', [], { role: 'navigation', 'aria-label': 'Exercises' });
