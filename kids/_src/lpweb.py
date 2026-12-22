@@ -43,7 +43,7 @@ def head(n, title, sub):
     return (f'<tr><td class=h1 colspan={n}><div><img class=lg src="{IMG}logo.jpg" alt="Peekaboo"><span class=t>{title}<small>{sub}</small></span></div></td></tr>')
 
 
-UNIT_DAYS = {'MOVERS A1': ('MOVERS A', 1, 15), 'MOVERS A2': ('MOVERS A', 16, 30)}  # Unit → (cấp, Day đầu, Day cuối), theo checklist TEACHING AIDS
+UNIT_DAYS = {'MOVERS A1': ('MOVERS A', 1, 15), 'MOVERS A2': ('MOVERS A', 16, 30), 'MOVERS B1': ('MOVERS B', 1, 15), 'MOVERS B2': ('MOVERS B', 16, 30)}  # Unit → (cấp, Day đầu, Day cuối), theo checklist TEACHING AIDS
 ALIAS = {'PRE STARTERS A|MYMONSTER': 'BODY', 'STARTERS C|CANCANT': 'VERBS'}
 nz = lambda s: re.sub('[^a-z]', '', str(s).lower())
 
