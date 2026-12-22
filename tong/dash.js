@@ -49,7 +49,10 @@
     while (wb.firstChild) holder.append(wb.firstChild);
     wb.append(back, home, wk, holder, fwrap, lg);
     fwrap.hidden = true; wk.hidden = true;
-    var C = PKCenter.mount(holder, EP, u, p, { onData: paintData });
+    var C = PKCenter.mount(holder, EP, u, p, { onData: paintData,
+      cls: function (n) { return clsOf(n); },
+      /* chuyển lớp / nghỉ học: sĩ số trên Tổng quan + Lịch dạy đổi ngay, không cần tải lại trang */
+      onSize: function (n, hs) { var c = clsOf(n); if (c) { c.hs = hs; paint(); paintTotal(); } } });
     C.tabs.style.display = 'none';
     var nm = C.names;
     function open(name, then) {
@@ -85,6 +88,11 @@
     holder.hidden = true; mark('home');
 
     var classes = (list && list.classes) || [];
+    var D = null, lopKey = function (s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+    function clsOf(n) {
+      var k = lopKey(n), f = function (x) { return classes.filter(function (c) { return lopKey(c.lop) === x; })[0]; };
+      return f(k) || f(k.replace(/^GRF/, '')) || f('GRF' + k);
+    }
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var week = new Date(+today + 7 * 864e5);
     var tests = classes.filter(function (c) { return c.test && new Date(c.test) >= today && new Date(c.test) < week; });
@@ -188,17 +196,20 @@
       var rows = Object.keys(slots).sort().map(function (g) {
         return el('tr', {}, [el('th', {}, [g === '—' ? 'Chưa rõ' : g])].concat(cols.map(function (w) {
           return el('td', { class: w === todayWd ? 'pd-today' : '' }, (slots[g][w] || []).sort(function (a, b) { return (a.gv || '').localeCompare(b.gv || '') || a.lop.localeCompare(b.lop); }).map(function (c) {
-            return el('div', { class: 'pd-chip', style: 'background:' + colOf(c.gv), title: c.lop + ' · ' + short(c.gv) }, [el('b', {}, [c.lop]), el('small', {}, [short(c.gv)])]);
+            return el('div', { class: 'pd-chip', style: 'background:' + colOf(c.gv), title: c.lop + ' · ' + short(c.gv) }, [el('b', {}, [c.lop]), el('small', {}, [short(c.gv) + (c.hs ? ' · ' + c.hs + ' bé' : '')])]);
           }));
         })));
       });
       box2.append(leg, el('div', { class: 'pd-scroll' }, [el('table', {}, [head].concat(rows))]));
     }
     function paintData(j, err) {
-      D = j || false;
+      D = j || false; paintTotal(err);
+    }
+    function paintTotal(err) {
+      var j = D;
       if (j) {
-        /* sĩ số chuẩn = cộng số đầu mã lớp trong lịch dạy (như CRM); kèm số DS HS để đối chiếu */
-        var act = j.hs.filter(function (h) { return !/DONE/i.test(h.ttl); }).length;
+        /* sĩ số = cộng sĩ số các lớp trên lịch dạy (đếm từ DS HS); kèm tổng DS HS để đối chiếu */
+        var act = j.hs.filter(function (h) { return !h.off && !/DONE/i.test(h.ttl); }).length;
         var sis = classes.filter(function (c) { return !c.last || new Date(c.last + 'T00:00:00') >= today; }).reduce(function (a, c) { return a + (+c.hs || 0); }, 0);   /* bỏ lớp đã kết khoá */
         T.hs.querySelector('b').textContent = String(sis || act || j.hs.length);
         T.hs.querySelector('em').textContent = sis ? 'đang học · DS HS: ' + act : '';
