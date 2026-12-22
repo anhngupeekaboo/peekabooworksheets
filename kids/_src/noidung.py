@@ -1,7 +1,7 @@
 """Trang "Nội dung bài học" chi tiết theo từng chủ đề (Unit) của lesson plan, để phiếu nhận xét dẫn link tới.
 Ra: noidung/<slug>/<n>.html (n = thứ tự chủ đề trong giaovien/pnx/templates.json) + noidung/index.html.
 Mỗi trang: header/footer Peekaboo, logo chìm, 3 phần (Từ vựng theo Day kèm ảnh flashcard, Ngữ pháp kèm bảng lí thuyết,
-Thuyết trình kèm ảnh minh hoạ và link video mẫu). Video mẫu: noidung/videos.json {"<LEVEL>|<TOPIC>": "https://..."}.
+Thuyết trình kèm ảnh minh hoạ và link video mẫu). Video mẫu: noidung/videos.json {"<LEVEL>|<TOPIC>": [[nhãn, link], ...]} lấy từ checklist TEACHING AIDS.
 Chạy: python3 kids/_src/noidung.py"""
 import glob, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -119,8 +119,9 @@ def build():
             pres = [x.strip() for x in str(t.get('presentation') or '').split('\n') if x.strip()]
             words = sorted(pics, key=len, reverse=True)
             pb = ''
-            vurl = V.get(book + '|' + t['topic'])
-            pb += (f'<a class=vid href="{E(vurl)}" target=_blank rel=noopener>▶ Xem video mẫu</a>' if vurl else '<span class="vid off">▶ Video mẫu: đang cập nhật</span>')
+            vs = V.get(book + '|' + t['topic']) or []
+            if isinstance(vs, str): vs = [['Xem video mẫu', vs]]
+            pb += (' '.join(f'<a class=vid href="{E(u)}" target=_blank rel=noopener>▶ {E(lb)}</a>' for lb, u in vs) if vs else '<span class="vid off">▶ Video mẫu: đang cập nhật</span>')
             for ln in pres:
                 pic = ''
                 if kids or len(pres) <= 20:
