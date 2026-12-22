@@ -64,6 +64,14 @@
     '.pka-bar button.pka-all{background:#ffd84d;color:#30428f;animation:pkaP 1s ease-in-out infinite}' +
     '@keyframes pkaP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}' +
     'a.ls.pka-ok{position:relative;outline:3px solid #22a861}a.ls.pka-ok::after{content:"✔";position:absolute;top:6px;right:10px;font:900 22px/1 sans-serif;color:#22a861}' +
+    '.pka-mybox{text-align:left;max-height:60vh;overflow:auto;margin:6px 0}.pka-mybox h4{margin:12px 0 6px;color:#33479C;font-size:15px}' +
+    '.pka-mi{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:8px 12px;margin:5px 0;border-radius:12px;border:2px solid #ffd36b;background:#fffbea;color:#1d2340;text-decoration:none}' +
+    '.pka-mi b{font-size:14.5px}.pka-mi span{grid-column:1;font-size:12.5px;color:#6b7290}.pka-mi em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:800;color:#e8590c;font-size:13px}' +
+    '.pka-mi.ok{border-color:#9ad8ad;background:#effaf2}.pka-mi.ok em{color:#2b8a3e}.pka-mz{margin:2px 0 6px;color:#6b7290;font-size:13.5px}' +
+    '.pka-cl{display:flex;flex-wrap:wrap;gap:6px}.pka-ci{padding:5px 11px;border-radius:999px;background:#f1f4ff;border:1px solid #cfd8f5;color:#33479C;font-weight:700;font-size:13px;text-decoration:none}.pka-ci.ok{background:#e6f7ea;border-color:#9ad8ad;color:#2b8a3e}' +
+    '.pka-lk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pka-lk a{display:block;padding:10px 12px;border-radius:14px;background:#33479C;color:#fff;text-decoration:none}.pka-lk a b{display:block;font-size:14.5px;color:#FFDF5A}.pka-lk a span{font-size:12.5px}' +
+    '.pka-myhub{max-width:760px;margin:20px auto;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 3px 14px #33479c22}.pka-myhub h3{margin:0;color:#33479C}.pka-myhub .pka-mybox{max-height:none}' +
+    '@media(max-width:520px){.pka-lk{grid-template-columns:1fr}}' +
     '.pka-share{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff7d6;border:2px dashed #ffc83d;font-size:15px;text-align:left}' +
     '.pka-tags{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;font:800 14px/1.5 ui-monospace,Menlo,monospace;color:#30428f;white-space:pre-wrap;user-select:all}' +
     '.pka-snapb{margin-left:6px;background:#ff6fa5}' +
@@ -134,13 +142,14 @@
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
       '<span>👧 <b class="pka-who"></b></span><button type="button" class="l pka-chg">Đổi tên</button>' +
       '<span class="pka-sp"></span><span class="pka-st">Kết quả sẽ tự gửi cho cô</span>' +
-      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
+      '<button type="button" class="pka-my">📋 Bài của con</button><button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var who = bar.querySelector('.pka-who');
     var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
     paint();
     bar.querySelector('.pka-chg').onclick = function () { askName(paint); };
     bar.querySelector('.pka-fb').onclick = function () { ensureName(feedbackDialog); };
+    bar.querySelector('.pka-my').onclick = myDialog;
     bar.querySelector('.pka-done').onclick = function () { var b = this; ensureName(function () { doneDialog(b); }); };
     return bar;
   }
@@ -161,6 +170,46 @@
     });
     var b = document.querySelector('.pka-done');
     if (b) { b.classList.toggle('pka-all', n === L.length); b.textContent = 'Con làm xong rồi' + (L.length > 1 ? ' (' + n + '/' + L.length + ')' : ''); }
+  }
+  /* ---- 📋 Bài của con: các link cô đã giao (đã xong / chưa xong) + web Cambridge + Góc tự học ---- */
+  var ROOT = BASE + '../';
+  function myList() { return get(LS, 'pka-my') || []; }
+  function myRecord() {
+    var L = myList(), k = A.root + '|' + (A.c || ''), i = -1;
+    L.forEach(function (x, j) { if (x.k === k) i = j; });
+    var rec = i >= 0 ? L[i] : { k: k, r: A.root, c: A.c || '', first: Date.now() };
+    if (params.get('b') || params.get('giao') || !rec.href) rec.href = location.href;
+    if (norm(location.href) === A.root || !rec.t) rec.t = (A.t || pageTitle()).replace(/\s*·\s*Peekaboo\s*$/i, '');
+    rec.n = lessons().length; rec.at = Date.now();
+    if (i >= 0) L.splice(i, 1);
+    L.unshift(rec); put(LS, 'pka-my', L.slice(0, 60));
+  }
+  function recProg(x) { var m = get(LS, 'pka-prog:' + x.r + '|' + x.c) || {}; return Math.min(Object.keys(m).length, x.n || 1); }
+  function myPanel() {
+    var L = myList(), todo = [], done = [];
+    L.forEach(function (x) { (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
+    var d8 = function (t) { var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
+    var item = function (x) {
+      var n = recProg(x), all = x.n || 1, ok = n >= all;
+      return '<a class="pka-mi' + (ok ? ' ok' : '') + '" href="' + esc(x.href) + '"><b>' + esc(x.t || 'Bài được giao') + '</b>' +
+        '<span>' + (x.c ? esc(x.c) + ' · ' : '') + 'giao ' + d8(x.first) + '</span><em>' + (ok ? '✔ Xong' : (n ? n + '/' + all + ' bài' : 'Chưa làm')) + '</em></a>';
+    };
+    // các bài của link đang mở
+    var m = doneMap(), cur = lessons().map(function (l) {
+      return '<a class="pka-ci' + (m[l.p] ? ' ok' : '') + '" href="' + esc(l.p) + '">' + (m[l.p] ? '✔' : '○') + ' ' + esc(l.n || '') + '</a>';
+    }).join('');
+    var box = el('div', { class: 'pka-mybox' });
+    box.innerHTML = (lessons().length > 1 ? '<h4>Bài hôm nay</h4><div class="pka-cl">' + cur + '</div>' : '') +
+      '<h4>⏳ Chưa hoàn thành (' + todo.length + ')</h4>' + (todo.length ? todo.map(item).join('') : '<p class="pka-mz">Con đã làm hết bài được giao rồi. Giỏi quá!</p>') +
+      '<h4>✔ Đã hoàn thành (' + done.length + ')</h4>' + (done.length ? done.map(item).join('') : '<p class="pka-mz">Chưa có bài nào xong.</p>') +
+      '<h4>Tự học thêm ở nhà</h4><div class="pka-lk"><a href="' + ROOT + '#cambridge"><b>🌐 Web luyện thi Cambridge</b><span>Starters, Movers, Flyers, KET, PET</span></a>' +
+      '<a href="' + ROOT + 'goc-tu-hoc/"><b>🏠 Góc tự học tại nhà</b><span>Hướng dẫn tự học & đăng nhập</span></a></div>';
+    return box;
+  }
+  function myDialog() {
+    var w = modal('<h3>📋 Bài của con' + (student ? ' · ' + esc(student.nick || student.name) : '') + '</h3><div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Đóng</button></div>');
+    w.box.insertBefore(myPanel(), w.q('.pka-row'));
+    w.q('.pka-x').onclick = w.close;
   }
   /* ---- hướng dẫn chụp màn hình nộp nhóm Children English Club + hashtag tự động ---- */
   function tagWord(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
@@ -717,6 +766,11 @@
       }
       studentBar();
       paintProg();
+      myRecord();
+      if (norm(location.href) === A.root && lessonLinks().length) {
+        var hb = el('section', { class: 'pka-myhub' }); hb.innerHTML = '<h3>📋 Bài của con</h3>'; hb.appendChild(myPanel());
+        var anchor = document.querySelector('main') || document.body; anchor.appendChild(hb);
+      }
       if (!student) askName(function () { var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + ' (' + student.nick + ')'; });
       watch();
       flush();
