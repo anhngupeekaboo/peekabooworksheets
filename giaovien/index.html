@@ -59,6 +59,7 @@
       if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Online exercises']));
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
       links.push(el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Report card (Web)']));
+      links.push(el('a', { class: 'pill', href: 'script.html?level=' + encodeURIComponent(c.level || '') }, ['Presentation scripts']));
       if (c.fb) links.push(el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card (Drive)']));
       g.append(PKC.card(c, links));
     });
