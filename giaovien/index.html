@@ -4,7 +4,7 @@
 <title>Teacher portal · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=6">
 <style>body{-webkit-user-select:none;user-select:none}</style></head><body>
-<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a href="../lesson-plan/">Teaching Map</a><a href="../kids/">Kids exercises</a><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
 <div id="app" class="app">
 <section class="hero"><div class="wr">
  <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Teacher <span>portal</span></h1><p class="chip">Lesson plans and report cards</p><p class="say">Have a wonderful day of teaching!</p></div>
@@ -20,7 +20,7 @@
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="cls.js?v=5"></script><script src="../theme/avatar.js?v=1"></script>
+<script src="cls.js?v=7"></script><script src="../theme/avatar.js?v=1"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -59,23 +59,39 @@
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr ph' }, [photo(j),
       el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Teacher portal']), el('h1', {}, ['Hello, ', el('span', {}, [j.gv])])]),
       el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]), main);
-    main.prepend(PKC.study(false), PKC.printNote());
-    if (!j.classes.length) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.'])); return; }
-    main.append(el('div', { id: 'leg' }));
-    var g = el('div', { class: 'cls' });
-    j.classes.forEach(function (c) {
+    if (!j.classes.length) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
+    /* lớp có buổi học hôm nay lên đầu, sau đó các lớp theo buổi học kế tiếp gần nhất */
+    var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], t0 = new Date().getDay();
+    function wait(c) {
+      var ds = String(c.days || '').split(/\s*[–-]\s*/), best = 9;
+      ds.forEach(function (d) { var i = WD.indexOf(d.trim()); if (i >= 0) best = Math.min(best, (i - t0 + 7) % 7); });
+      return best;
+    }
+    var todayG = el('div', { class: 'cls' }), g = el('div', { class: 'cls' });
+    j.classes.slice().sort(function (a, b) { return wait(a) - wait(b) || a.lop.localeCompare(b.lop); }).forEach(function (c) {
       var links = [], plan = c.plan;
       if (plan) links.push(el('a', { class: 'pill solid', href: plan, target: '_blank', rel: 'noopener' }, ['Lesson plan ' + c.level]));
       if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Online exercises']));
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
       links.push(el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Report card (Web)']));
       if (c.fb) links.push(el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card (Drive)']));
-      g.append(PKC.card(c, links));
+      (wait(c) === 0 && !PKC.isEnded(c) ? todayG : g).append(PKC.card(c, links, { noSoon: true }));
     });
-    main.append(g);
+    if (todayG.children.length) main.append(el('h2', { class: 't' }, ['Today']), todayG);
+    if (g.children.length) main.append(el('h2', { class: 't' }, [todayG.children.length ? 'Next classes' : 'Upcoming classes']), g);
+    main.append(PKC.study(false));
   }
   f.addEventListener('submit', function (e) { e.preventDefault(); login(sel.value, pw.value.trim()); });
-  try { var s = JSON.parse(sessionStorage.getItem('pk-portal') || 'null'); if (s) { sel.value = s[0]; login(s[0], s[1]); } } catch (e) {}
+
+  /* mở trong Peekaboo Dashboard: trang tổng gửi phiên Tổng (chỉ trong bộ nhớ) để vào thẳng, không hỏi mật khẩu */
+  if (window.parent !== window) {
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || e.source !== window.parent || !e.data || !e.data.pkAuto) return;
+      login(e.data.pkAuto.u, e.data.pkAuto.p);
+    });
+    window.parent.postMessage({ pkReady: 1 }, location.origin);
+  }
+  if (window.parent === window) try { var s = JSON.parse(sessionStorage.getItem('pk-portal') || 'null'); if (s) { sel.value = s[0]; login(s[0], s[1]); } } catch (e) {}
 })();
 </script>
 </body></html>

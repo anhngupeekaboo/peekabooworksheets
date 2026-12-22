@@ -20,9 +20,9 @@
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../giaovien/cls.js?v=5"></script>
+<script src="../giaovien/cls.js?v=7"></script>
 <script src="../office/center.js?v=2"></script>
-<script src="dash.js?v=2"></script>
+<script src="dash.js?v=5"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -43,14 +43,18 @@
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
         if (back) { location.replace('../lesson-plan/'); return; }
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); pw.value = ''; var wb = app.querySelector('.wr.body'); PKDash(wb, x[0], EP, u, p); wb.prepend(links()); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); pw.value = ''; var wb = app.querySelector('.wr.body'); var dash = PKDash(wb, x[0], EP, u, p); wb.prepend(links(dash)); [].forEach.call(document.querySelectorAll('header nav a:not(.on)'), function (a) { a.onclick = function (e) { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(a.getAttribute('href')); } }; }); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
   /* trang tổng gom các trang: public, văn phòng, giáo viên, teaching map */
-  function links() {
+  function links(dash) {
     var L = [['🌐 Trang học sinh', '../'], ['🗺 Teaching Map', '../lesson-plan/'], ['🏢 Văn phòng', '../office/'], ['👩‍🏫 Giáo viên', '../giaovien/']];
-    return el('div', { style: 'display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0' }, L.map(function (x) { return el('a', { class: 'pill', href: x[1], target: '_blank', rel: 'noopener' }, [x[0]]); }));
+    return el('div', { style: 'display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0' }, L.map(function (x) {
+      var a = el('a', { class: 'pill', href: x[1] }, [x[0]]);
+      a.onclick = function (e) { if (dash && dash.frame && !e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(x[1]); } };
+      return a;
+    }));
   }
   function out() { sessionStorage.removeItem(OF); sessionStorage.removeItem(TK); }
   function slugOf(c) { return String(c.lop).toUpperCase().replace(/(\b[A-D])\d+\b.*$/, '$1').trim().toLowerCase().replace(/\s+/g, '-'); }

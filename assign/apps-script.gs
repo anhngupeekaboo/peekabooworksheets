@@ -78,9 +78,12 @@ function parseSchedule_(values, year, month, map) {
     var name = m[1].toUpperCase().replace(/\s*-\s*/g, ' ').replace('TYNIKIDS', 'TINYKIDS').replace(/\s+/g, ' ').replace(/([A-D]) (\d)/, '$1$2');
     var nums = lines[0].match(/\[(\d+)\]/g) || [], n = nums.length ? +nums[nums.length - 1].replace(/\D/g, '') : 0;
     var gv = teacherOf_(lines.slice(1).join(' ').split(' - ')[0]);
+    /* số đầu mã lớp = sĩ số (vd "10_[LTM] FLYERS A20", "[LTM] 9_STARTERS B47") */
+    var sm = lines[0].match(/^\s*(?:\[[^\]]*\]\s*)?(\d+)\s*_/), siso = sm ? +sm[1] : 0;
     var dm = String(dates[c] || '').match(/(\d+)\s*-\s*tháng\s*(\d+)/i), when = null;
     if (dm) { var mo = +dm[2], y = year + (mo < month - 6 ? 1 : mo > month + 6 ? -1 : 0); when = new Date(y, mo - 1, +dm[1]); }
-    var o = map[name] || (map[name] = { lop: name, gv: '', days: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0 });
+    var o = map[name] || (map[name] = { lop: name, gv: '', days: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0, hs: 0, _hw: -1 });
+    if (siso && (when ? +when : 0) >= o._hw) { o.hs = siso; o._hw = when ? +when : 0; }
     if (!o.gv) o.gv = gv;
     o.days[wd] = 1;
     if (when) { if (+when > o.last) o.last = +when; if (+when <= +today && n > o.buoi) o.buoi = n; }
@@ -97,7 +100,7 @@ function finishClasses_(map) {
   return Object.keys(map).map(function (k) {
     var o = map[k], d = o.days;
     return { lop: o.lop, gv: o.gv, buoi: o.buoi, last: o.last ? Utilities.formatDate(new Date(o.last), TZ, 'yyyy-MM-dd') : '',
-      test: o.test ? Utilities.formatDate(new Date(o.test), TZ, 'yyyy-MM-dd') : '', lt: o.lt,
+      test: o.test ? Utilities.formatDate(new Date(o.test), TZ, 'yyyy-MM-dd') : '', lt: o.lt, hs: o.hs,
       days: WD_ORDER.filter(function (x) { return d[x]; }).join(' – '), _last: o.last };
   }).sort(function (a, b) { return a.lop.localeCompare(b.lop); });
 }

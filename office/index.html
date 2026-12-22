@@ -20,7 +20,7 @@
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../giaovien/cls.js?v=5"></script>
+<script src="../giaovien/cls.js?v=7"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -128,6 +128,15 @@
   }
 
   document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); login(acc.value, pw.value.trim()); });
+
+  /* mở trong Peekaboo Dashboard: trang tổng gửi phiên Tổng (chỉ trong bộ nhớ) để vào thẳng, không hỏi mật khẩu */
+  if (window.parent !== window) {
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || e.source !== window.parent || !e.data || !e.data.pkAuto) return;
+      login(e.data.pkAuto.u, e.data.pkAuto.p);
+    });
+    window.parent.postMessage({ pkReady: 1 }, location.origin);
+  }
   /* không tự đăng nhập lại: mỗi lần mở trang phải nhập mật khẩu (sessionStorage chỉ để 📤 Giao bài ở tab bài tập mở từ đây) */
   try { var s = JSON.parse(sessionStorage.getItem(OF) || 'null'); if (s) acc.value = s.u; } catch (e) {}
 })();
