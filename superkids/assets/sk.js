@@ -3,7 +3,7 @@
    Kết thúc bài phát sự kiện pk:score để chế độ Giao bài gửi điểm về Sheet. */
 (function () {
   const C = window.SK, $ = (s, r = document) => r.querySelector(s);
-  const A = id => (/^(f|l|i|v|e)-/.test(id) ? C.root + 'assets/audio/' : C.aud) + id + '.mp3', I = id => /\.(png|jpe?g|webp|svg)$/.test(id) ? C.img + id : C.img + id + '.png';
+  const A = id => (/^(f|l|i|v|e|n)-/.test(id) ? C.root + 'assets/audio/' : C.aud) + id + '.mp3', I = id => /\.(png|jpe?g|webp|svg)$/.test(id) ? C.img + id : C.img + id + '.png';
   const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) { if (x === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (x === 'html') e.innerHTML = v; else e.setAttribute(x, v); } k.flat().forEach(c => c != null && e.append(c)); return e; };
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -25,7 +25,7 @@
 
   /* hướng dẫn: tiếng Anh tự đọc khi vào bài; tiếng Việt chỉ đọc khi bấm loa (file v-/e-<mã> do superkids/_src/ins_tts.py tạo) */
   const fnv = t => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
-  if (!C.ins.audio && C.ins.en) C.ins.audio = 'e-' + fnv(C.ins.en);
+  if (!C.ins.audio && C.ins.en) C.ins.audio = (/\/(movers|flyers)-/.test(location.pathname) ? 'n-' : 'e-') + fnv(C.ins.en);
 
   /* ---------- khung trang ---------- */
   document.title = C.title + ' · SuperKids · Peekaboo';
