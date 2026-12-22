@@ -94,7 +94,7 @@ def day1718():
     out = []
     for n, (t, cfg) in enumerate(L):
         nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
-        write_lesson(TOPIC, dslug, n, f'Bài {n} – {t}', cfg, crumb, nxt, EMO)
+        write_lesson(TOPIC, dslug, n, f'Exercise {n} – {t}', cfg, crumb, nxt, EMO)
         out.append((n, t, cfg['type']))
     return out
 
@@ -123,7 +123,7 @@ def day1920():
     out = []
     for n, (t, cfg) in enumerate(L):
         nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
-        write_lesson(TOPIC, dslug, n, f'Bài {n} – {t}', cfg, crumb, nxt, EMO)
+        write_lesson(TOPIC, dslug, n, f'Exercise {n} – {t}', cfg, crumb, nxt, EMO)
         out.append((n, t, cfg['type']))
     return out
 
@@ -132,7 +132,7 @@ def _write(dslug, L, crumb):
     out = []
     for n, (t, cfg) in enumerate(L):
         nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
-        write_lesson(TOPIC, dslug, n, f'Bài {n} – {t}', cfg, crumb, nxt, EMO)
+        write_lesson(TOPIC, dslug, n, f'Exercise {n} – {t}', cfg, crumb, nxt, EMO)
         out.append((n, t, cfg['type']))
     return out
 
@@ -223,7 +223,7 @@ DAY_PAGE = """<!DOCTYPE html>
 
 
 def write_day(dslug, dname, sub, lead, lessons):
-    cards = ''.join(f'<a class="ls" href="bai-{n}/"><span class="ic">{ICON[ty]}</span><b>Bài {n}</b><span>{t}</span></a>' for n, t, ty in lessons)
+    cards = ''.join(f'<a class="ls" href="bai-{n}/"><span class="ic">{ICON[ty]}</span><b>Exercise <em>{n}</em></b><span>{t}</span></a>' for n, t, ty in lessons)
     open(os.path.join(SK, TOPIC, dslug, 'index.html'), 'w').write(DAY_PAGE.format(dname=dname, title=TITLE, sub=sub, lead=lead, cards=cards))
 
 

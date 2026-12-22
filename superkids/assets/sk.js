@@ -51,7 +51,7 @@
   /* nút đi tiếp: bài tiếp, hoặc ở bài cuối của Day (đang làm bài được giao) là "Con làm xong rồi" */
   function nextBtn(close) {
     const d = doneBtn();
-    if (lastLesson() && d) return el('button', { class: 'btn green go', on: { click: () => { close && close(); d.click(); } } }, '✅ Con làm xong rồi');
+    if (lastLesson() && d) return el('button', { class: 'btn green go', on: { click: () => { close && close(); d.click(); } } }, 'Con làm xong rồi');
     return C.next ? el('a', { class: 'btn green go', href: C.next, style: 'text-decoration:none' }, lastLesson() ? 'Về trang Day ➜' : 'Bài tiếp ➜') : null;
   }
   function celebrate(sc, tot) {
@@ -60,16 +60,17 @@
     const ov = el('div', { class: 'cel' + (full ? ' win' : ''), role: 'dialog', 'aria-modal': 'true' });
     const close = () => ov.remove();
     const nb = full ? nextBtn(close) : null;
-    const main = full ? nb : el('button', { class: 'btn go', on: { click: () => location.reload() } }, '🔁 Làm lại');
-    const alt = full ? el('button', { class: 'btn gray', on: { click: close } }, gramT ? '📖 Xem giải thích' : 'Xem lại')
-      : gramT ? el('button', { class: 'btn gray', on: { click: close } }, '📖 Xem đáp án') : null;
-    const conf = full ? el('div', { class: 'conf' }, Array.from({ length: 26 }, (_, i) => el('i', { style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s` }, rnd(['⭐', '🎉', '✨', '🌟', '💖', '🎈'])))) : null;
-    const msg = full ? (lastLesson() ? 'Con làm xong bài cuối của Day rồi! 🎉' : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
-      : `Con còn ${tot - sc} câu chưa đúng. Mình làm lại để đúng hết nhé! 🐣💪🌈`;
+    const main = full ? nb : el('button', { class: 'btn go', on: { click: () => location.reload() } }, 'Làm lại');
+    const alt = full ? el('button', { class: 'btn gray', on: { click: close } }, gramT ? 'Xem giải thích' : 'Xem lại')
+      : gramT ? el('button', { class: 'btn gray', on: { click: close } }, 'Xem đáp án') : null;
+    const conf = full ? el('div', { class: 'conf' }, Array.from({ length: 26 }, (_, i) => el('i', { style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s` }, rnd(['⭐', '✨', '🌟'])))) : null;
+    const msg = full ? (lastLesson() ? 'Con làm xong bài cuối của Day rồi!' : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
+      : `Con còn ${tot - sc} câu chưa đúng. Mình làm lại để đúng hết nhé!`;
     ov.append(conf || '', el('div', { class: 'cel-box' },
       el('img', { class: 'cel-m', src: M(full ? rnd(['02', '14', '03']) : rnd(['13', '07', '01'])), alt: 'Boo' }),
       el('div', { class: 'cel-t' }, full ? rnd(PRAISE) : rnd(CHEER)),
-      tot ? el('div', { class: 'cel-s' }, `${sc} / ${tot}` + (full ? ' ⭐' : '')) : null,
+      tot ? el('div', { class: 'cel-s' }, `${sc} / ${tot}` + (full ? '' : '')) : null,
+      window.PKA_HIST && window.PKA_HIST() ? el('div', { class: 'cel-h' }, window.PKA_HIST()) : null,
       el('div', { class: 'cel-v' }, msg),
       el('div', { class: 'cel-nav' }, main ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, main, alt),
       !full && C.next ? el('a', { class: 'skip', href: C.next }, 'Để sau, qua bài tiếp ›') : null,
@@ -85,7 +86,7 @@
       el('img', { class: 'cel-m', src: M(full ? '14' : '13'), alt: 'Boo', style: 'width:120px' }),
       el('h2', {}, full ? 'Great job!' : 'Cố lên nào!'),
       scored && total ? el('div', { style: 'font-size:30px' }, `${score} / ${total}`) : null,
-      el('div', { class: 'nav' }, el('button', { class: 'btn' + (full ? ' gray' : ' go'), on: { click: () => location.reload() } }, '🔁 Làm lại'),
+      el('div', { class: 'nav' }, el('button', { class: 'btn' + (full ? ' gray' : ' go'), on: { click: () => location.reload() } }, 'Làm lại'),
         full ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, full ? nextBtn() : (C.next ? el('a', { class: 'btn gray', href: C.next, style: 'text-decoration:none' }, 'Bài tiếp ➜') : null))));
     say(full ? 'f-good' : 'f-try');
     try { document.dispatchEvent(new CustomEvent('pk:score', { detail: { el: stage, stage: 'final', score: sc, total } })); } catch (e) {}
@@ -362,8 +363,8 @@
       C.theory.map(r => el('tr', {}, r.map(c => el('td', {}, c)))));
     const theory = () => {
       stage.innerHTML = ''; setProg(0, 1);
-      put(el('h2', { style: 'color:var(--navy);margin:4px 0 10px' }, '📘 Lý thuyết'), table(),
-        el('div', { class: 'nav', style: 'margin-top:16px' }, el('button', { class: 'btn', on: { click: work } }, '✏️ Vào làm bài')));
+      put(el('h2', { style: 'color:var(--navy);margin:4px 0 10px' }, 'Lý thuyết'), table(),
+        el('div', { class: 'nav', style: 'margin-top:16px' }, el('button', { class: 'btn', on: { click: work } }, 'Vào làm bài')));
     };
     const cards = [];
     const blank = t => { const d = el('div', { class: 'qt' }); d.innerHTML = t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/_{2,}/g, '<b>_____</b>'); return d; };
@@ -382,7 +383,7 @@
         card.append(op); cards.push(card); put(card);
       });
       const sub = el('button', { class: 'btn green' });
-      const thb = el('button', { class: 'btn gray', on: { click: () => { th.style.display = th.style.display === 'none' ? '' : 'none'; if (th.style.display === '') th.scrollIntoView({ behavior: 'smooth' }); } } }, '📘 Lý thuyết');
+      const thb = el('button', { class: 'btn gray', on: { click: () => { th.style.display = th.style.display === 'none' ? '' : 'none'; if (th.style.display === '') th.scrollIntoView({ behavior: 'smooth' }); } } }, 'Lý thuyết');
       const bar = el('div', { class: 'gbar' }, thb, sub); put(bar);
       const todo = () => Q.map((_, i) => i).filter(i => !(phase === 'retry' && right[i]));
       const upd = () => { const t = todo(); sub.textContent = `✅ Nộp bài (${t.filter(i => pick[i] >= 0).length}/${t.length})`; setProg(Q.filter((_, i) => pick[i] >= 0).length, Q.length); };
@@ -400,8 +401,8 @@
           phase = 'mark';
           Q.forEach((q, i) => { cards[i].classList.add(right[i] ? 'right' : 'wrong'); cards[i].querySelector('.mk').textContent = right[i] ? '✔' : '✘'; });
           msg.innerHTML = '';
-          msg.append(el('img', { src: M('13'), alt: 'Boo', style: 'width:70px;float:left;margin-right:8px' }), el('div', {}, `Lần 1: đúng ${score}/${total} câu. Cố lên nào! 💪`), el('div', { style: 'font-size:16px;color:#7a5a72' }, 'Câu ✘ là câu sai. Con bấm "Làm lại câu sai" để sửa, có gợi ý nhé! 🐣'));
-          sub.textContent = '🔁 Làm lại câu sai'; window.scrollTo({ top: 0, behavior: 'smooth' }); await say('f-try');
+          msg.append(el('img', { src: M('13'), alt: 'Boo', style: 'width:70px;float:left;margin-right:8px' }), el('div', {}, `Lần 1: đúng ${score}/${total} câu. Cố lên nào!`), el('div', { style: 'font-size:16px;color:#7a5a72' }, 'Câu ✘ là câu sai. Con bấm "Làm lại câu sai" để sửa, có gợi ý nhé!'));
+          sub.textContent = 'Làm lại câu sai'; window.scrollTo({ top: 0, behavior: 'smooth' }); await say('f-try');
           return;
         }
 
@@ -427,12 +428,12 @@
           c.querySelector('.mk').textContent = right[i] ? '✔' : '✘';
           const h = c.querySelector('.hint'); if (h) h.remove();
           [...c.querySelector('.op').children].forEach((b, j) => { b.classList.remove('sel'); if (j === q.answer) b.classList.add('ok'); else if (j === pick[i]) b.classList.add('no'); });
-          c.append(el('div', { class: 'exp' }, '📖 Đáp án: ', el('b', {}, q.options[q.answer].text), (/[.!?]$/.test(q.options[q.answer].text) ? ' ' : '. ') + (q.explain || '')));
+          c.append(el('div', { class: 'exp' }, 'Đáp án: ', el('b', {}, q.options[q.answer].text), (/[.!?]$/.test(q.options[q.answer].text) ? ' ' : '. ') + (q.explain || '')));
         });
         th.style.display = '';
         bar.innerHTML = '';
         const full = score === total;
-        bar.append(...[el('button', { class: 'btn ' + (full ? 'gray' : 'go'), on: { click: () => location.reload() } }, '🔁 Làm lại từ đầu'), full ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, full ? nextBtn() : (C.next ? el('a', { class: 'btn gray', href: C.next, style: 'text-decoration:none' }, 'Bài tiếp ➜') : null)].filter(Boolean));
+        bar.append(...[el('button', { class: 'btn ' + (full ? 'gray' : 'go'), on: { click: () => location.reload() } }, 'Làm lại từ đầu'), full ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, full ? nextBtn() : (C.next ? el('a', { class: 'btn gray', href: C.next, style: 'text-decoration:none' }, 'Bài tiếp ➜') : null)].filter(Boolean));
         window.scrollTo({ top: 0, behavior: 'smooth' }); say(full ? 'f-good' : 'f-try');
         ev('final', score);
         celebrate(score, total);

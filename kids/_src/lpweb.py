@@ -55,7 +55,7 @@ def build():
         for k, d in enumerate(days):
             hub = open(os.path.join(ROOT, 'kids', slug, 'day' + d['day'], 'index.html')).read()
             m = re.search(r'<p class="lead">(.*?)</p>', hub); words = html.unescape(m.group(1)) if m else ''
-            names = re.findall(r'<b>(Bài \d+)</b><span>([^<]*)</span>', hub)
+            names = [(f'Exercise {a}', b) for a, b in re.findall(r'<b>(?:Bài|Exercise <em>)(\d+)(?:</em>)?</b><span>([^<]*)</span>', hub)]
             u = unit_of(d); uname = spec['units'][str(d['unit'])][0]
             if uname != last:
                 same = [x for x in days if spec['units'][str(x['unit'])][0] == uname]

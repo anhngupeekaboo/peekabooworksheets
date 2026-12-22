@@ -343,7 +343,7 @@ def write_day(spec, d, items, L):
     crumb = [[spec['book'], '../../'], ['Day ' + d['day'].replace('-', ' – '), '../']]
     for n, (t, cfg) in enumerate(L):
         en, vi, ia = INS[cfg['type']]; vi = cfg.pop('ins_vi', vi); en = cfg.pop('ins_en', en); ia = cfg.pop('ins_audio', ia)
-        c = {'title': f'Bài {n + 1} – {t}', 'root': '../../../../superkids/', 'aud': '../../audio/', 'img': '../../img/',
+        c = {'title': f'Exercise {n + 1} – {t}', 'root': '../../../../superkids/', 'aud': '../../audio/', 'img': '../../img/',
              'ins': {'en': en, 'vi': vi, 'audio': ia}, 'crumb': crumb, 'emoji': d.get('emoji', '⭐'),
              'next': f'../bai-{n + 2}/' if n + 1 < len(L) else '../'}
         c.update(cfg)
@@ -351,7 +351,7 @@ def write_day(spec, d, items, L):
         open(os.path.join(p, 'index.html'), 'w').write(PAGE.format(
             title=html.escape(c['title']), book=spec['book'], sk='../../../../superkids/', rt='../../../../',
             cfg=json.dumps(c, ensure_ascii=False)))
-    cards = ''.join(f'<a class="ls" href="bai-{n + 1}/"><span class="ic">{ICON[c["type"]]}</span><b>Bài {n + 1}</b><span>{t}</span></a>'
+    cards = ''.join(f'<a class="ls" href="bai-{n + 1}/"><span class="ic">{ICON[c["type"]]}</span><b>Exercise <em>{n + 1}</em></b><span>{t}</span></a>'
                     for n, (t, c) in enumerate(L))
     res = f'<div class="res"><a href="{spec["slug"]}-day{d["day"]}.pdf" download>📄 Tải PDF bài tập in</a></div>'
     title = f'Day {d["day"].replace("-", " – ")} · {d["title"]}'

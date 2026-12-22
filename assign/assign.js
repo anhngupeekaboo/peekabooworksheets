@@ -128,7 +128,7 @@
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
       '<span>👧 <b class="pka-who"></b></span><button type="button" class="l pka-chg">Đổi tên</button>' +
       '<span class="pka-sp"></span><span class="pka-st">Kết quả sẽ tự gửi cho cô</span>' +
-      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">✅ Con làm xong rồi</button>';
+      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var who = bar.querySelector('.pka-who');
     var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
@@ -154,7 +154,7 @@
       if (m[norm(a.getAttribute('href'))]) a.classList.add('pka-ok');
     });
     var b = document.querySelector('.pka-done');
-    if (b) { b.classList.toggle('pka-all', n === L.length); b.textContent = '✅ Con làm xong rồi' + (L.length > 1 ? ' (' + n + '/' + L.length + ')' : ''); }
+    if (b) { b.classList.toggle('pka-all', n === L.length); b.textContent = 'Con làm xong rồi' + (L.length > 1 ? ' (' + n + '/' + L.length + ')' : ''); }
   }
   /* ---- hướng dẫn chụp màn hình nộp nhóm Children English Club + hashtag tự động ---- */
   function tagWord(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
@@ -167,10 +167,10 @@
   }
   function shareBox() {
     var tg = hashtags(), box = el('div', { class: 'pka-share' });
-    box.innerHTML = '<div>📸 Con làm xong <b>chụp màn hình kết quả</b> lại và nộp lên nhóm <b>"Children English Club"</b> kèm Hashtag bên dưới để giáo viên có thể xem được bài của con nhé!</div>' +
-      (tg ? '<pre class="pka-tags"></pre><button type="button" class="pka-b pka-cp">📋 Copy hashtag</button>' : (A ? '<div><small>Con nhập đủ họ tên và nickname để có hashtag tự động nhé.</small></div>' : ''));
+    box.innerHTML = '<div>Con làm xong <b>chụp màn hình kết quả</b> lại và nộp lên nhóm <b>"Children English Club"</b> kèm Hashtag bên dưới để giáo viên có thể xem được bài của con nhé!</div>' +
+      (tg ? '<pre class="pka-tags"></pre><button type="button" class="pka-b pka-cp">Copy hashtag</button>' : (A ? '<div><small>Con nhập đủ họ tên và nickname để có hashtag tự động nhé.</small></div>' : ''));
     if (tg) { box.querySelector('.pka-tags').textContent = tg; box.querySelector('.pka-cp').onclick = function () { copy(tg, this); }; }
-    var sb = el('button', { type: 'button', class: 'pka-b pka-snapb' }); sb.textContent = '📷 Chụp & lưu ảnh kết quả';
+    var sb = el('button', { type: 'button', class: 'pka-b pka-snapb' }); sb.textContent = 'Chụp & lưu ảnh kết quả';
     sb.onclick = function () { snap(sb); };
     var row = box.querySelector('.pka-cp'); if (row) row.insertAdjacentElement('afterend', sb); else box.appendChild(sb);
     return box;
@@ -190,7 +190,7 @@
     var card = el('div', { class: 'pka-snapcard' });
     card.innerHTML = '<img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div><b>' + esc(pageTitle()) + '</b>' +
       (who ? '<div>👧 ' + esc(who) + (A && A.c ? ' · Lớp ' + esc(A.c) : '') + '</div>' : '') +
-      '<div>' + (lastRes ? '⭐ Kết quả: <b>' + lastRes.s + ' / ' + lastRes.t + '</b> · ' : '') + now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '</div></div>';
+      '<div>' + (histText() ? '⭐ ' + esc(histText()) + ' · ' : lastRes ? '⭐ Kết quả: <b>' + lastRes.s + ' / ' + lastRes.t + '</b> · ' : '') + now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '</div></div>';
     var tg = hashtags(); if (tg) { var pre = el('pre', { class: 'pka-tags' }); pre.textContent = tg.replace(/\n/g, ' '); card.appendChild(pre); }
     var restore = function () { card.remove(); document.documentElement.classList.remove('pka-snap'); btn.disabled = false; btn.textContent = old; };
     lib().then(function (ms) {
@@ -208,11 +208,11 @@
       var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
       var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
       if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: 'Peekaboo – kết quả' }).then(function () { status('📷 Đã lưu ảnh kết quả'); }, function () {});
+        return navigator.share({ files: [file], title: 'Peekaboo – kết quả' }).then(function () { status('Đã lưu ảnh kết quả'); }, function () {});
       }
       var u = URL.createObjectURL(blob), a = el('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-      status('📷 Đã lưu ảnh ' + name);
+      status('Đã lưu ảnh ' + name);
     }).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
   }
   window.PKA_SHARE = function () { return shareBox(); };
@@ -226,10 +226,10 @@
     };
     var head = function (img, title) { return '<div style="text-align:center"><img src="' + BOO + img + '.png" alt="Boo" class="pka-boo"><h3 style="text-align:center">' + title + '</h3>'; };
     if (!left.length) {
-      sendAll('✅ Đã làm xong ' + (L.length > 1 ? 'cả ' + L.length + ' bài' : 'bài'));
+      sendAll('Đã làm xong ' + (L.length > 1 ? 'cả ' + L.length + ' bài' : 'bài'));
       btn.textContent = '✓ Đã báo cô';
-      var w = modal(head('14', '🎉 Hôm nay Boo thấy con làm tốt lắm nhé!') + '<p>Peekaboo đã gửi kết quả cho giáo viên rồi. Hẹn gặp con ở bài sau nha! 💖</p></div>' +
-        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Yay! 🥳</button>' + (fbSent ? '' : '<button type="button" class="pka-b g pka-f">💬 Góp ý bài</button>') + '</div>');
+      var w = modal(head('14', 'Hôm nay Boo thấy con làm tốt lắm nhé!') + '<p>Peekaboo đã gửi kết quả cho giáo viên rồi. Hẹn gặp con ở bài sau nha!</p></div>' +
+        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Yay!</button>' + (fbSent ? '' : '<button type="button" class="pka-b g pka-f">💬 Góp ý bài</button>') + '</div>');
       w.box.insertBefore(shareBox(), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
       if (w.q('.pka-f')) w.q('.pka-f').onclick = function () { w.close(); feedbackDialog(true); };
@@ -237,17 +237,17 @@
     }
     var d = modal(head('13', done.length ? 'Con hoàn thành ' + done.length + ' bài rồi, còn ' + left.length + ' bài nữa thôi.' : 'Con chưa hoàn thành bài nào, còn ' + left.length + ' bài nữa nhé.') +
       '<p>Con muốn làm tiếp nữa không hay để hôm sau?</p></div>' +
-      '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-go">▶ Làm tiếp</button><button type="button" class="pka-b g pka-later">🌙 Để hôm sau</button></div>');
+      '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-go">Làm tiếp</button><button type="button" class="pka-b g pka-later">Để hôm sau</button></div>');
     d.q('.pka-go').onclick = function () {
       d.close(); var nx = left[0];
       if (nx.p !== norm(location.href)) location.href = nx.p; else window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     d.q('.pka-later').onclick = function () {
       d.close();
-      sendAll('🌙 Đã làm ' + done.length + '/' + L.length + ' bài, hẹn làm tiếp hôm sau');
+      sendAll('Đã làm ' + done.length + '/' + L.length + ' bài, hẹn làm tiếp hôm sau');
       btn.textContent = '✓ Đã báo cô';
       var w = modal(head('07', 'Vậy Peekaboo sẽ gửi ' + done.length + ' bài cho giáo viên trước nhé, con nhớ quay lại hoàn thành sớm nha.') + '<p>Còn lại: ' + left.map(function (l) { return esc(l.n); }).join(', ') + '</p></div>' +
-        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Dạ, con nhớ rồi! 👍</button></div>');
+        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Dạ, con nhớ rồi!</button></div>');
       w.box.insertBefore(shareBox(), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
     };
@@ -376,10 +376,30 @@
     return l.replace(/\s+/g, ' ').slice(0, 180);
   }
 
+  /* ---- lịch sử các lần làm của bài (trang 1 bài SK): Lần 1, Sửa 1, Sửa 2… lưu trên máy ---- */
+  var histPushed = false;
+  function histKey() { return 'pka-hist:' + (A ? A.root + '|' + (A.c || '') : 'free'); }
+  function histGet() { var all = get(LS, histKey()) || {}; return all[norm(location.href)] || null; }
+  function histRecord(stage, score, total) {
+    if (!window.SK) return null;
+    var all = get(LS, histKey()) || {}, here = norm(location.href), h = all[here];
+    if (!h || h.t !== total) h = { id: newId(), t: total, tries: [] };
+    if (stage === 'final' && histPushed) { /* lượt này đã ghi (Lần 1 / sửa) */ }
+    else { h.tries.push(score); histPushed = true; if (h.tries.length > 12) h.tries = [h.tries[0]].concat(h.tries.slice(-11)); }
+    h.at = Date.now(); all[here] = h;
+    var ks = Object.keys(all); if (ks.length > 150) { ks.sort(function (a, b) { return (all[a].at || 0) - (all[b].at || 0); }); delete all[ks[0]]; }
+    put(LS, histKey(), all); return h;
+  }
+  function histText(h) {
+    h = h || histGet(); if (!h || !h.tries.length) return '';
+    return h.tries.map(function (v, i) { return (i ? 'Sửa ' + i : 'Lần 1') + ': ' + v + '/' + h.t; }).join(' → ');
+  }
+  window.PKA_HIST = function () { return histText(); };
   function report(label, stage, score, total, fromDom, elKey) {
-    if (!A) return;
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
+    var h = histRecord(stage, score, total);
+    if (!A) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
     if (!st) { st = sentState[key] = { id: newId(), label: label, first: '', latest: '', total: total }; }
@@ -390,6 +410,7 @@
       if (st.first === '') st.first = score;
       st.latest = score; st.firstDone = true;
     }
+    if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
     if (stage === 'final' || stage === 'exam') markDone();
     ensureName(function () { send(st); });
   }
