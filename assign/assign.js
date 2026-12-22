@@ -73,6 +73,9 @@
     '.pka-pr{background:#f6f8ff;border-left:4px solid #33479C;border-radius:10px;padding:6px 12px;margin-bottom:8px}.pka-pr p{margin:3px 0;font-size:14px}.pka-pres .pka-row{flex-wrap:wrap;gap:6px}.pka-pres a.pka-b{text-decoration:none;display:inline-block}.pka-vd{background:#E8412C!important;color:#fff!important}' +
     '.pka-myhub{max-width:760px;margin:20px auto;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 3px 14px #33479c22}.pka-myhub h3{margin:0;color:#33479C}.pka-myhub .pka-mybox{max-height:none}' +
     '@media(max-width:520px){.pka-lk{grid-template-columns:1fr}}' +
+    '.pka-rem{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;width:min(520px,calc(100% - 20px));max-height:70vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 8px 30px #0004;padding:12px 14px;border:3px solid #FFDF5A;font-family:inherit}' +
+    '.pka-rem .pka-share{margin:8px 0 0}.pka-rh{display:flex;align-items:center;gap:10px;color:#33479C;font-size:17px}.pka-rh img{width:54px;height:auto}.pka-rx{position:absolute;top:6px;right:8px;border:0;background:#eef1f8;border-radius:50%;width:30px;height:30px;font-size:20px;cursor:pointer;color:#33479C}' +
+    'html.pka-snap .pka-rem{display:none!important}' +
     '.pka-share{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff7d6;border:2px dashed #ffc83d;font-size:15px;text-align:left}' +
     '.pka-tags{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;font:800 14px/1.5 ui-monospace,Menlo,monospace;color:#30428f;white-space:pre-wrap;user-select:all}' +
     '.pka-snapb{margin-left:6px;background:#ff6fa5}' +
@@ -231,7 +234,7 @@
   function tagWord(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
   /* #DAY_ theo lesson plan: day1-2 → #DAY_1_2, day16 → #DAY_16 */
   function dayTag() {
-    var m = (location.pathname + ' ' + (A && A.root || '')).match(/\/day[-_]?(\d+)(?:[-_](\d+))?\//i) || pageTitle().match(/\bday\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
+    var m = (location.pathname + ' ' + (A && A.root || '')).match(/[\/-]day[-_]?(\d+)(?:[-_](\d+))?\//i) || pageTitle().match(/\bday\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
     return m ? '#DAY_' + m[1] + (m[2] ? '_' + m[2] : '') : '';
   }
   function hashtags() {
@@ -241,15 +244,46 @@
     return ['#NAME_' + given + '_' + tagWord(student.nick).replace(/ /g, ''), cls ? '#Class_' + cls : '', dayTag(),
       '#PEEKABOOENGLISHCENTER', '#TrungtamngoainguTraGiang', '#Childrenenglishclub_BinhDuong'].filter(Boolean).join('\n');
   }
-  function shareBox() {
+  /* đã xong hết các bài của link giao (tính cả bài đang mở vì vừa nộp) */
+  function allDone() {
+    if (!A || !(A.list && A.list.length)) return true;
+    var m = doneMap(), here = norm(location.href);
+    return lessons().every(function (l) { return m[l.p] || l.p === here; });
+  }
+  /* mỗi lần nộp: nhắc chụp màn hình; xong hết các bài: hashtag + lời kêu gọi đăng nhóm */
+  function shareBox(full) {
+    if (full === undefined) full = allDone();
+    if (!full) {
+      var sbx = el('div', { class: 'pka-share' }), left = lessons().filter(function (l) { return !doneMap()[l.p] && l.p !== norm(location.href); }).length;
+      sbx.innerHTML = '<div>📸 Con nhớ <b>chụp màn hình kết quả</b> lại nhé! ' + (left ? 'Còn <b>' + left + ' bài</b> nữa thôi. ' : '') +
+        'Làm xong hết các bài, Boo sẽ đưa con <b>hashtag</b> để đăng lên nhóm <b>"Children English Club"</b>.</div>';
+      var sb0 = el('button', { type: 'button', class: 'pka-b pka-snapb' }); sb0.textContent = 'Chụp & lưu ảnh kết quả';
+      sb0.onclick = function () { snap(sb0); }; sbx.appendChild(sb0);
+      return sbx;
+    }
     var tg = hashtags(), box = el('div', { class: 'pka-share' });
-    box.innerHTML = '<div>Con làm xong <b>chụp màn hình kết quả</b> lại và nộp lên nhóm <b>"Children English Club"</b> kèm Hashtag bên dưới để giáo viên có thể xem được bài của con nhé!</div>' +
+    box.innerHTML = (A && lessons().length > 1 ? '<div><b>🎉 Con đã làm xong tất cả ' + lessons().length + ' bài!</b></div>' : '') + '<div>Con làm xong <b>chụp màn hình kết quả</b> lại và nộp lên nhóm <b>"Children English Club"</b> kèm Hashtag bên dưới để giáo viên có thể xem được bài của con nhé!</div>' +
       (tg ? '<pre class="pka-tags"></pre><button type="button" class="pka-b pka-cp">Copy hashtag</button>' : (A ? '<div><small>Con nhập đủ họ tên và nickname để có hashtag tự động nhé.</small></div>' : ''));
     if (tg) { box.querySelector('.pka-tags').textContent = tg; box.querySelector('.pka-cp').onclick = function () { copy(tg, this); }; }
     var sb = el('button', { type: 'button', class: 'pka-b pka-snapb' }); sb.textContent = 'Chụp & lưu ảnh kết quả';
     sb.onclick = function () { snap(sb); };
     var row = box.querySelector('.pka-cp'); if (row) row.insertAdjacentElement('afterend', sb); else box.appendChild(sb);
     return box;
+  }
+  /* ---- sau mỗi lần Submit (trang không dùng màn chúc mừng của sk.js): nhắc chụp màn hình nộp nhóm Children English Club ---- */
+  var remT = null;
+  function remind(score, total) {
+    if (window.SK || isTeacher()) return;
+    clearTimeout(remT);
+    remT = setTimeout(function () {
+      var old = document.querySelector('.pka-rem'); if (old) old.remove();
+      var c = el('div', { class: 'pka-rem', role: 'status' });
+      c.innerHTML = '<button type="button" class="pka-rx" aria-label="Đóng">×</button><div class="pka-rh"><img src="' + BOO + (score >= total ? '14' : '13') + '.png" alt="Boo"><b>' +
+        (score >= total ? 'Tuyệt vời! ' : 'Con làm xong rồi! ') + 'Con được ' + score + '/' + total + '</b></div>';
+      c.appendChild(shareBox());
+      c.querySelector('.pka-rx').onclick = function () { c.remove(); };
+      document.body.appendChild(c);
+    }, 700);
   }
   /* ---- 📷 chụp cả trang (kết quả + bài làm + giao diện Peekaboo) và lưu ảnh về máy ---- */
   var lastRes = null;
@@ -306,7 +340,7 @@
       btn.textContent = '✓ Đã báo cô';
       var w = modal(head('14', 'Hôm nay Boo thấy con làm tốt lắm nhé!') + '<p>Peekaboo đã gửi kết quả cho giáo viên rồi. Hẹn gặp con ở bài sau nha!</p></div>' +
         '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Yay!</button>' + (fbSent ? '' : '<button type="button" class="pka-b g pka-f">💬 Góp ý bài</button>') + '</div>');
-      w.box.insertBefore(shareBox(), w.q('.pka-row'));
+      w.box.insertBefore(shareBox(true), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
       if (w.q('.pka-f')) w.q('.pka-f').onclick = function () { w.close(); feedbackDialog(true); };
       return;
@@ -324,7 +358,7 @@
       btn.textContent = '✓ Đã báo cô';
       var w = modal(head('07', 'Vậy Peekaboo sẽ gửi ' + done.length + ' bài cho giáo viên trước nhé, con nhớ quay lại hoàn thành sớm nha.') + '<p>Còn lại: ' + left.map(function (l) { return esc(l.n); }).join(', ') + '</p></div>' +
         '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Dạ, con nhớ rồi!</button></div>');
-      w.box.insertBefore(shareBox(), w.q('.pka-row'));
+      w.box.insertBefore(shareBox(false), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
     };
   }
@@ -498,6 +532,7 @@
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
     var h = histRecord(stage, score, total);
+    remind(score, total);
     if (!A) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
@@ -569,7 +604,12 @@
   }
   /* Trang Day (vd kids/…/day1-2/) có nhiều thẻ bài (a.ls): Giao bài tạo cả danh sách link, mỗi bài 1 link. */
   function lessonLinks() {
-    return Array.prototype.map.call(document.querySelectorAll('a.ls[href]'), function (a) {
+    var as = document.querySelectorAll('a.ls[href]');
+    // trang Day kiểu KET/PET/GRF: link thường tới bai-N/
+    if (!as.length) as = Array.prototype.filter.call(document.querySelectorAll('a[href]'), function (a) { return /^(\.\/)?bai-\d+\/?(index\.html)?$/.test(a.getAttribute('href')); })
+      .filter(function (a, i, arr) { return arr.findIndex(function (x) { return x.getAttribute('href') === a.getAttribute('href'); }) === i; });
+    return Array.prototype.map.call(as, function (a) {
+      if (!a.classList.contains('ls')) { var tx = ''; Array.prototype.forEach.call(a.childNodes, function (n) { if (n.nodeType === 3) tx += n.textContent; }); return { url: new URL(a.getAttribute('href'), location.href).toString(), label: (tx.trim() || a.textContent.trim()).slice(0, 80) }; }
       var b = a.querySelector('b'), sp = a.querySelectorAll('span'), name = sp.length ? sp[sp.length - 1].textContent.trim() : '';
       return { url: new URL(a.getAttribute('href'), location.href).toString(), label: ((b ? b.textContent.trim() : a.textContent.trim()) + (name ? ' – ' + name : '')) };
     });
