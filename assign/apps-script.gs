@@ -406,6 +406,7 @@ function doPost(e) {
   if (d.type === 'hs_move') return json_(hsMove_(d));
   if (d.type === 'hs_off') return json_(hsOff_(d));
   if (d.type === 'luong') return json_(luong_(d));
+  if (d.type === 'luongVp') return json_(luongVp_(d));
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
   if (d.type === 'pnx_list') return json_(pnxList_(d));
   if (d.type === 'pnx_confirm') return json_(pnxConfirm_(d));
@@ -1120,4 +1121,70 @@ function luong_(d) {
   [1, 2].forEach(function (k) { var t = +ym[2] - k > 0 && book.getSheetByName('THANG ' + (+ym[2] - k)); if (t) lgTests_(t.getDataRange().getDisplayValues(), tests); });
   var out = lgCalc_(lgSessions_(val, +ym[1], +ym[2]), lgRates_(rowsOf_(ss, 'LUONG GV', 6, 1)), base, log, tests);
   out.ok = true; out.thang = ym[0]; return out;
+}
+
+/* ===== 🔒 Lương Văn phòng: giờ làm lấy từ file LỊCH LÀM VIỆC TEAM VP, giá một giờ ở SETTING cột J-K =====
+   Ai hưởng lương tháng cố định thì mức lương do Văn phòng nhập ngay trong mục Tính lương (sau mã riêng),
+   lưu trong Script Properties, không ghi vào code hay Google Sheet. Mức nhập cho tháng nào thì dùng từ tháng đó trở đi. */
+var VP_LICH_ID = '1l4YUAiAHo_k1ND0RXD79Km74JR0JvHA5tM1HbOlr8Lk';
+function lvPhut_(s) { var m = String(s || '').match(/^(\d{1,2}):(\d\d)/); return m ? +m[1] * 60 + +m[2] : -1; }
+/* "QUYNH", "QUỲNH TA" -> "QUYNH"; "Ms Hoài" -> "HOAI" */
+function lvKhoa_(s) { return lgName_(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/Đ/g, 'D').replace(/^MS\.?\s+/, '').replace(/\s+TA$/, '').replace(/\s+/g, ''); }
+/* dòng 3 là ngày, dòng 4 là tên, từ dòng 5: giờ vào và giờ ra ghi xen kẽ từ trên xuống; chỉ lấy ngày thuộc đúng tháng */
+function lvCa_(val, ym) {
+  var ca = [], loi = [], ten = [], ngay = '';
+  for (var c = 1; c < (val[3] || []).length; c++) {
+    if (val[2][c]) ngay = dmy_(val[2][c]);
+    var n = String(val[3][c] || '').trim(); if (!n || ngay.slice(0, 7) !== ym) continue;
+    if (ten.indexOf(n) < 0) ten.push(n);
+    var g = []; for (var r = 4; r < val.length; r++) { var x = String(val[r][c] || '').trim(); if (lvPhut_(x) >= 0) g.push(x); }
+    for (var i = 0; i + 1 < g.length; i += 2) {
+      var p = lvPhut_(g[i + 1]) - lvPhut_(g[i]);
+      if (p > 0) ca.push({ ngay: ngay, ten: n, vao: g[i], ra: g[i + 1], gio: p / 60 }); else loi.push({ ngay: ngay, ten: n, o: g[i] + ' - ' + g[i + 1] });
+    }
+    if (g.length % 2) loi.push({ ngay: ngay, ten: n, o: g[g.length - 1] });
+  }
+  return { ten: ten, ca: ca, loi: loi };
+}
+/* mức lương tháng đang áp dụng: lần nhập gần nhất tính đến tháng đó; 0 là quay về tính theo giờ */
+function lvMuc_(o, ym) { var k = Object.keys(o || {}).filter(function (m) { return m <= ym; }).sort().pop(); return k ? o[k] : 0; }
+function lvCalc_(lich, gia, muc, buoi, ym, homNay) {
+  var ds = lich.ten.map(function (n) {
+    var ca = lich.ca.filter(function (x) { return x.ten === n; }).map(function (x) { return { ngay: x.ngay, vao: x.vao, ra: x.ra, gio: x.gio }; });
+    var S = function (f) { return ca.reduce(function (a, x) { return a + (f(x) ? x.gio : 0); }, 0); }, thang = lvMuc_(muc[lvKhoa_(n)], ym), g = gia[lvKhoa_(n)] || 0, gio = S(function () { return true; });
+    return { ten: n, ds: ca, gio: gio, daLam: S(function (x) { return x.ngay <= homNay; }), gia: g, thang: thang, tong: thang || Math.round(gio * g) };
+  });
+  /* buổi dạy / trợ giảng đã tính ở lương giáo viên mà nằm trong giờ trực văn phòng: báo ra, không tự trừ */
+  var trung = [];
+  buoi.forEach(function (s) {
+    var h = String(s.gio || '').match(/(\d{1,2}:\d\d)\D+(\d{1,2}:\d\d)/); if (!h) return;
+    ds.forEach(function (o) {
+      var ms = /^MS\b/.test(lgName_(o.ten)), ai = lvKhoa_(o.ten);
+      if (!((s.ta && lvKhoa_(s.ta) === ai) || (ms && s.gv && lvKhoa_(s.gv) === ai))) return;
+      var p = o.ds.reduce(function (a, x) { return x.ngay !== s.ngay ? a : a + Math.max(0, Math.min(lvPhut_(h[2]), lvPhut_(x.ra)) - Math.max(lvPhut_(h[1]), lvPhut_(x.vao))); }, 0);
+      if (p) trung.push({ ten: o.ten, ngay: s.ngay, gio: s.gio, lop: s.lop, phut: p });
+    });
+  });
+  return { ds: ds, loi: lich.loi, trung: trung };
+}
+function luongVp_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  if (!CENTER_ROLES[clean_(d.gv, 60)]) return { ok: false, error: 'Tài khoản này không xem được bảng lương.' };
+  var e2 = auth_({ gv: 'Doanh thu', pw: d.pin }); if (e2) return { ok: false, pinError: e2 };
+  var ym = String(d.thang || '').match(/^(20\d\d)-(\d\d)$/); if (!ym || +ym[2] < 1 || +ym[2] > 12) return { ok: false, error: 'Sai tháng.' };
+  var book = SpreadsheetApp.openById(VP_LICH_ID), sh = book.getSheetByName('THANG ' + (+ym[2]) + '.' + ym[1]) || book.getSheetByName('THANG ' + (+ym[2]));
+  var lich = sh ? lvCa_(sh.getDataRange().getDisplayValues(), ym[0]) : { ten: [] };
+  if (!lich.ten.length) return { ok: false, error: 'Chưa có lịch làm việc văn phòng tháng ' + (+ym[2]) + '/' + ym[1] + '.' };
+  var P = PropertiesService.getScriptProperties(), muc;
+  if (d.dat) {
+    var ai = lich.ten.filter(function (n) { return n === d.dat.ten; })[0], so = Number(d.dat.muc);
+    if (!ai || !(so === 0 || (so >= 1e6 && so <= 1e8))) return { ok: false, error: 'Mức lương tháng phải từ 1 triệu đến 100 triệu, hoặc 0 để tính theo giờ.' };
+    var lock = LockService.getScriptLock(); lock.waitLock(10000);
+    try { muc = JSON.parse(P.getProperty('LUONG_VP') || '{}'); var k = lvKhoa_(ai); (muc[k] = muc[k] || {})[ym[0]] = Math.round(so); P.setProperty('LUONG_VP', JSON.stringify(muc)); } finally { lock.releaseLock(); }
+  } else muc = JSON.parse(P.getProperty('LUONG_VP') || '{}');
+  var gia = {}; rowsOf_(SpreadsheetApp.openById(DSHS_ID), 'SETTING', 11, 2).forEach(function (r) { if (r[9]) gia[lvKhoa_(r[9])] = money_(r[10]); });
+  var day = SpreadsheetApp.openById(SCHED_ID), nam = (day.getName().match(/20\d\d/) || [])[0], t = day.getSheetByName('THANG ' + (+ym[2]) + '.' + ym[1]) || ((!nam || nam === ym[1]) && day.getSheetByName('THANG ' + (+ym[2])));
+  var homNay = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  var out = lvCalc_(lich, gia, muc, t ? lgSessions_(t.getDataRange().getDisplayValues(), +ym[1], +ym[2]) : [], ym[0], homNay);
+  out.ok = true; out.thang = ym[0]; out.homNay = homNay; return out;
 }
