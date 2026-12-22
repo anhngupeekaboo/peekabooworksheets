@@ -1,0 +1,69 @@
+/* node tools/lich/test.js : thử phần Lịch dạy với file giả lập (không đụng file thật) */
+process.env.TZ = 'Asia/Ho_Chi_Minh';
+var fs = require('fs'), path = require('path'), assert = require('assert'), G = require('./gas.js'), L = require('../../office/lich-core.js'), n = 0;
+function ok(name, f) { f(); n++; console.log('✓ ' + name); }
+var root = path.join(__dirname, '../..'), cut = function (f) { var s = fs.readFileSync(path.join(root, f), 'utf8'); return s.slice(s.indexOf('/* LC-BEGIN */'), s.indexOf('/* LC-END */')); };
+/* 4 lớp + 1 phụ đạo, tuần 7–13/12, rồi nhân ra đến 5/1 như file thật */
+var gio = function (r) { var c = G.CA.filter(function (x) { return x[0] <= r; }).pop(); return { 3: '08:00 - 09:30', 11: '09:45 - 11:15', 19: '14:00 - 15:30', 28: '15:45 - 17:15', 37: '17:30 - 19:00', 45: '19:15 - 20:45' }[c[0]]; };
+var C = function (d, r, t, p) { return { d: d, r: r, gio: gio(r), t: t, p: p || '' }; };
+var wk = [C('2026-12-07', 40, '9_[LTM_15D] -  MOVERS B91 [8]\nMS LAN ', 'F3'), C('2026-12-09', 40, '9_[LTM_15D] -  MOVERS B91 [9]\nMS LAN ', 'F3'),
+  C('2026-12-08', 47, '6_[LTM/48D] - GRF - STARTERS B92 [21]\nMS LAN', 'F1'), C('2026-12-10', 47, '6_[LTM/48D] - GRF - STARTERS B92 [22]\nMS LAN', 'F1'),
+  C('2026-12-11', 37, '7_ STARTERS A93 - MY HOUSE [15]\nMS P.ANH', ''), C('2026-12-12', 37, '7_ STARTERS A93 - MY HOUSE [16]\nMS P.ANH - TEST - VY TA', 'F1'),
+  C('2026-12-12', 15, 'PET C94 [9]\nMS LAN', 'F3'), C('2026-12-12', 19, '7_PET C94 [9]\nMS LAN ', 'B1'), C('2026-12-13', 19, '7_PET C94 [10]\nMS LAN ', 'B1'),
+  C('2026-12-13', 7, 'PHỤ ĐẠO - MS P.ANH + QUỲNH TA', ''), C('2026-12-08', 38, ' ', 'B2')];
+var dec = wk.concat(L.lcExtend(wk, '2026-12-14', '2027-01-05'));
+function file(now) { var x = G.make(Date.parse(now)); G.month(x.lich, 'THANG 1', '2026-01-01', 37, [C('2026-01-03', 3, '9_MOVERS A95 [20]\nMS TRANG', 'G1')]); G.month(x.lich, 'THANG 11', '2026-11-02', 37, []); G.month(x.lich, 'THANG 12', '2026-11-30', 37, dec); return x; }
+function dump(x) { return JSON.stringify(x.lich.s.map(function (s) { var o = {}; Object.keys(s.v).sort().forEach(function (k) { if (s.v[k] !== '' && String(s.v[k]).trim()) o[k] = s.v[k]; }); return [s.name, o]; })); }
+var U = { gv: 'Tổng', pw: 'thu' }, call = function (x, o) { return x.post(Object.assign({}, U, o)); };
+function txt(o, d, r) { var c = o.o.filter(function (c) { return c.d === d && c.r === r; })[0]; return c ? c.t : ''; }
+
+ok('phần tính toán ở web và Apps Script giống nhau', function () { assert.equal(cut('office/lich-core.js'), cut('assign/apps-script.gs')); });
+ok('nhân tuần: đúng số buổi, TEST, lên khoá, 2 ca cùng buổi', function () {
+  var t = function (d, r) { return dec.filter(function (c) { return c.d === d && c.r === r; })[0].t; };
+  assert.match(t('2026-12-30', 40), /B91 \[15\]\nMS LAN - TEST$/); assert.match(t('2026-12-17', 47), /B92 \[24\]\nMS LAN - TEST$/); assert.match(t('2026-12-22', 47), /C92 \[1\]/);
+  assert.match(t('2026-12-18', 37), /MY LUNCHBOX \[17\]\nMS P.ANH$/); assert.match(t('2026-12-19', 15), /\[11\]/); assert.match(t('2026-12-19', 19), /\[11\]/); assert.equal(t('2026-12-20', 7), 'PHỤ ĐẠO - MS P.ANH');
+});
+ok('OFF rồi dạy lại: trở về đúng như cũ', function () {
+  dec.filter(function (c) { return c.t.trim(); }).forEach(function (c) {
+    var k = {}; k[c.d + '|' + c.r] = 'nghỉ'; var a = L.lcShift(dec, k), m = {}; a.forEach(function (x) { m[x.d + '|' + x.r] = x.moi; });
+    var aft = dec.map(function (y) { var z = m[y.d + '|' + y.r]; return z == null ? y : Object.assign({}, y, { t: z }); }); assert(a.length, c.t);
+    var b = L.lcShift(aft, {}, k), q = {}; b.forEach(function (x) { q[x.d + '|' + x.r] = x.moi; });
+    aft.forEach(function (y, i) { var z = q[y.d + '|' + y.r] == null ? y.t : q[y.d + '|' + y.r], A = L.lcParse(z), B = L.lcParse(dec[i].t); assert.deepEqual([A.ten, A.n, A.gv, A.test, A.off, A.cd], [B.ten, B.n, B.gv, B.test, B.off, B.cd], c.t + ' / ' + y.d); });
+  });
+});
+var x = file('2026-12-22T09:00:00+07:00'), o;
+ok('sai mật khẩu hoặc tài khoản giáo viên: không xem, không ghi', function () { var a = dump(x); assert(!x.post({ type: 'lich', gv: 'Tổng', pw: 'sai' }).ok); assert(!x.post({ type: 'lich_save', gv: 'Ms. Lan', pw: 'thu', ch: [] }).ok); assert(!x.post({ type: 'lich_undo', gv: 'Ms. Lan', pw: 'thu', id: 2 }).ok); assert(!x.post({ type: 'lich_gv', gv: 'Ms. Lan', pw: 'thu' }).ok); assert.equal(dump(x), a); });
+ok('tự thêm tuần: tạo THANG 1.2027, giữ nguyên THANG 1/2026 và phần đã có', function () {
+  var old = JSON.stringify(x.lich.getSheetByName('THANG 1').v), d12 = JSON.stringify(x.lich.getSheetByName('THANG 12').v);
+  o = call(x, { type: 'lich' }); assert(o.ok, o.error); assert.equal(o.loi, ''); assert.equal(o.den, '2027-01-24');
+  var s = x.lich.getSheetByName('THANG 1.2027'); assert(s); assert.equal(s.get(2, 3), '28 -tháng 12'); assert.equal(s.get(1, 3), 'Thứ Hai');
+  assert.equal(JSON.stringify(x.lich.getSheetByName('THANG 1').v), old); assert.equal(JSON.stringify(x.lich.getSheetByName('THANG 12').v), d12);
+  assert.match(txt(o, '2027-01-06', 40), /B91 \[17\]/); assert.equal(o.log.length, 1); assert.equal(x.lich.s.map(function (s) { return s.name; }).join(), 'THANG 1,THANG 11,THANG 12,THANG 1.2027');
+  assert.equal(s.f.bg['41,' + (3 + 9 * 2)], '#6aa84f');
+});
+ok('gọi lại trong tuần: không thêm nữa; tuần sau: thêm đúng 1 tuần', function () { var a = dump(x); call(x, { type: 'lich' }); assert.equal(dump(x), a); x.setNow(Date.parse('2026-12-28T08:00:00+07:00')); o = call(x, { type: 'lich' }); assert.equal(o.den, '2027-01-31'); x.setNow(Date.parse('2026-12-22T09:00:00+07:00')); });
+var before = dump(x), ch;
+ok('cô Lan OFF 22/12: gạch ô, buổi dời, không còn tính lương và số buổi', function () {
+  var k = { '2026-12-22|47': 'cô nghỉ' }; ch = L.lcShift(o.o, k); var r = call(x, { type: 'lich_save', viec: 'OFF', ch: ch }); assert(r.ok, r.error); o = call(x, { type: 'lich' });
+  assert.match(txt(o, '2026-12-22', 47), /^OFF · cô nghỉ · .*C92 \(1\)\nMS LAN$/); assert.match(txt(o, '2026-12-24', 47), /C92 \[1\]/); assert.match(txt(o, '2027-01-07', 47), /\[5\]/);
+  var s = x.lich.getSheetByName('THANG 12'), c = 3 + 22 * 2; assert.equal(s.f.line['48,' + c], 'line-through'); assert.equal(s.get(48, 3 + 31 * 2), x.lich.getSheetByName('THANG 1.2027').get(48, 3 + 3 * 2));
+  var ss = x.g.lgSessions_(s.getDataRange().getDisplayValues(), 2026, 12); assert(!ss.some(function (q) { return q.ngay === '2026-12-22' && q.lop === 'GRF STARTERS C92'; })); assert(ss.some(function (q) { return q.ngay === '2026-12-24' && q.buoi === 1 && q.gv === 'MS LAN'; }));
+});
+ok('web cũ ghi đè: từ chối và không ghi gì', function () { var a = dump(x), r = call(x, { type: 'lich_save', viec: 'x', ch: ch }); assert(!r.ok); assert.equal(dump(x), a); });
+ok('không nhận công thức, ô ngoài ca, ngày chưa có', function () {
+  var a = dump(x), t = function (y) { return call(x, { type: 'lich_save', viec: 'x', ch: [Object.assign({ d: '2026-12-23', r: 5, cu: '', moi: 'A', p: '', p2: '' }, y)] }); };
+  assert(!t({ moi: '=IMPORTRANGE("a","b")' }).ok); assert(!t({ r: 1 }).ok); assert(!t({ r: 17 }).ok); assert(!t({ d: '2028-01-01' }).ok); assert.equal(dump(x), a);
+});
+ok('hoàn tác: file trở về y như trước', function () { var id = call(x, { type: 'lich' }).log[0].id, r = call(x, { type: 'lich_undo', id: id }); assert(r.ok, r.error); assert.equal(dump(x), before); assert(!call(x, { type: 'lich_undo', id: id }).ok); });
+ok('trung tâm OFF 1/1 và ngày chưa xếp lịch (12/2)', function () {
+  o = call(x, { type: 'lich' }); var k = {}; o.o.forEach(function (c) { if (c.d === '2027-01-01' && c.t.trim()) k[c.d + '|' + c.r] = 'Tết'; });
+  var r = call(x, { type: 'lich_save', viec: 'nghỉ', ch: L.lcShift(o.o, k), nghi: { ngay: ['2027-01-01', '2027-02-12'], why: 'Tết' } }); assert(r.ok, r.error); assert.equal(r.nghi['2027-02-12'], 'Tết');
+  x.setNow(Date.parse('2027-01-25T08:00:00+07:00')); delete x.cache.classes; ['2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25'].forEach(function (d) { x.setNow(Date.parse(d + 'T08:00:00+07:00')); o = call(x, { type: 'lich' }); assert.equal(o.loi, ''); });
+  assert.equal(o.den, '2027-02-28'); assert(x.lich.getSheetByName('THANG 2.2027')); assert.match(txt(o, '2027-02-12', 37), /^OFF · Tết · /); var a = L.lcParse(txt(o, '2027-02-12', 37)), b = L.lcParse(txt(o, '2027-02-13', 37)); assert.deepEqual([a.ten, a.n], [b.ten, b.n]);
+});
+ok('sang năm mới: danh sách lớp và bảng lương đọc đúng tab 2027', function () {
+  delete x.cache.classes; var l = x.list(); assert(!l.classes.some(function (c) { return /A95/.test(c.lop); })); assert(l.classes.some(function (c) { return /B91|C91/.test(c.lop) && c.gv === 'Ms. Lan'; }));
+  assert.equal(x.g.lichTabName_('2027', '01'), 'THANG 1.2027'); var r = x.post({ type: 'luong', gv: 'Tổng', pw: 'thu', pin: 'thu', thang: '2027-01' }); assert(r.ok, r.error); assert(r.ds.some(function (p) { return p.ten === 'MS LAN' && p.n > 10; })); assert(x.post({ type: 'luong', gv: 'Tổng', pw: 'thu', pin: 'thu', thang: '2026-12' }).ok);
+});
+ok('thêm giáo viên: nhận đúng tên, không nhầm Ms. Lan', function () { var r = call(x, { type: 'lich_gv', web: 'ms lan anh', ten: 'MS LAN ANH' }); assert(r.ok, r.error); x.g.LICH_GVM = null; assert.equal(x.g.teacherOf_('MS LAN ANH'), 'Ms. lan anh'); assert.equal(x.g.teacherOf_('MS LAN'), 'Ms. Lan'); assert(!call(x, { type: 'lich_gv', web: 'Ms. Lan', ten: 'MS LAN' }).ok); });
+console.log(n + ' phần đều đạt');
