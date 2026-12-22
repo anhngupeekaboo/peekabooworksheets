@@ -182,12 +182,20 @@ R.defs=async(p,c)=>{
  const items=[];
  const bank=h('div',{class:'wbank'});c.append(bank);
  p.words.forEach(w=>{const b=h('button',{type:'button',class:'wchip'+(w===p.example.answer?' used':'')},w);
-  b.onclick=()=>{const i=B.lastInput;if(i&&!i.disabled&&c.contains(i)){i.value=w;i.focus()}else PK.toast('Tap a gap first, then choose a word!')};bank.append(b)});
+  bank.append(b)});
  const list=h('div',{class:'dlist'});c.append(list);
  list.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'dt'},p.example.text),h('b',{class:'exa'},p.example.answer))));
  p.items.forEach(q=>{const row=h('div',{class:'row'},qn(q.no),h('span',{class:'dt'},q.text));const box=h('div',{class:'qa'},row);list.append(box);
   const x=field(row,q.answer,10);const it=wrap(box,x,q.answer[0],q.ex);it.no=q.no;it.ckHost=row;items.push(it)});
+ wordDrag(c,bank);
  return items};
+/* word box: drag a word into a gap, or tap the word and then the gap (or the gap first) */
+function wordDrag(c,bank){
+ const chips=[...bank.querySelectorAll('.wchip:not(.used)')];chips.forEach(b=>{b.dataset.v=b.lastChild.textContent;b.style.touchAction='none';
+  b.addEventListener('click',e=>{const i=B.lastInput;if(!b.moved&&i&&!i.disabled&&!i.value&&c.contains(i)&&!c.classList.contains('picking')){e.stopImmediatePropagation();i.value=b.dataset.v;B.lastInput=null;dc.refresh()}})});
+ const inputs=[...c.querySelectorAll('input')].filter(i=>!bank.contains(i)&&/^(text|)$/.test(i.getAttribute('type')||''));
+ const slots=inputs.map(i=>({el:i,get:()=>i.value,drop:v=>{if(i.disabled)return;inputs.forEach(o=>{if(o!==i&&!o.disabled&&o.value===v)o.value=''});i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));dc.refresh()}}));
+ const dc=dragChips(c,chips,slots);c.addEventListener('input',()=>dc.refresh())}
 
 /* drag (mouse/touch) or tap-to-pick, then drop on a slot */
 function dragChips(root,chips,slots){
@@ -353,8 +361,8 @@ R.story=async(p,c)=>{
  const items=[];if(p.heading)c.append(h('h3',{class:'fh'},p.heading));
  c.append(h('div',{class:'pic mid'},await img(p.img)));
  const bx=h('div',{class:'wbank box'+(p.boxImgs?' pbox':'')},h('b',{class:'bl'},'Example'));c.append(bx);
- for(const [k,w] of p.box.entries()){const b=h('button',{type:'button',class:'wchip'+(w===p.exWord?' used':'')},w);if(p.boxImgs)b.prepend(await img(p.boxImgs[k],'',w));b.onclick=()=>{const i=B.lastInput;if(i&&!i.disabled&&c.contains(i)){i.value=w;i.focus()}else PK.toast('Tap a gap first, then choose a word!')};bx.append(b)}
- passage(c,p.text,p,items);
+ for(const [k,w] of p.box.entries()){const b=h('button',{type:'button',class:'wchip'+(w===p.exWord?' used':'')},w);if(p.boxImgs)b.prepend(await img(p.boxImgs[k],'',w));bx.append(b)}
+ passage(c,p.text,p,items);wordDrag(c,bx);
  const q=p.q6;if(!q)return items;const box=h('div',{class:'qa'});c.append(box);
  const head=h('div',{class:'row'},qn(q.no),h('b',{},q.q));box.append(head);
  const pk=picker(box,q.opts,{cls:'col',values:q.opts});

@@ -1,0 +1,23 @@
+/* dnd.css – word boxes, dragged words and gaps (dnd.js) */
+/* bank chips: drag or tap */
+.flchip{cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .1s}
+.flchip.pick{outline:3px solid #2a6fdb;outline-offset:2px;transform:scale(1.06);background:#e8f0ff!important}
+.flchip.used{opacity:.45;text-decoration:line-through}
+.flghost{position:fixed;z-index:60;transform:translate(-50%,-120%);pointer-events:none;background:#2a6fdb;color:#fff;font:800 15px Nunito,sans-serif;padding:4px 12px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.picking input.gap:not(:disabled),.picking .gapbtn:not(:disabled),.picking .czbtn:not(:disabled){outline:3px dashed #ff8c1a;outline-offset:2px;cursor:copy}
+.flover{outline:3px solid #ff8c1a!important;outline-offset:2px;background:#fff4e0!important}
+.flstick{position:sticky;top:52px;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+@media(max-width:700px){.flstick{top:44px}}
+.flwant{outline:3px solid #ff8c1a!important;outline-offset:2px}
+.czbank.fllong{flex-direction:column;max-height:42vh;overflow:auto;font-size:15px}
+.czbank.fllong .czw{font-weight:600;line-height:1.4;padding:4px 10px}
+@media(max-width:700px){.czbank.fllong{max-height:32vh;font-size:14px}}
+.czbank.fllong~.cloze .czbtn,.czbank.fllong~* .czbtn{white-space:normal;text-align:left}
+.fltray{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;flex-basis:100%;margin-top:4px}
+.fltray .czw{background:#fffdf4;border:2px solid #ffe08a}
+.flink2{display:block;width:26px;height:26px;border-radius:50%;border:3px solid #fff}
+.mvword.flchip.used{opacity:1;text-decoration:none}
+.flsw,.odsw{touch-action:none}
+/* word type and grammar formula tags in the explanations (same look as Flyers) */
+.ftype{display:inline-block;background:#2a6fdb;color:#fff;border-radius:8px;padding:0 7px;font-size:13px;font-weight:800}
+.fform{display:inline-block;background:#ffe9a8;color:#6b4b00;border-radius:8px;padding:0 7px;font-size:13px;font-weight:800}

@@ -36,7 +36,7 @@ async function clips(V,part,r,card){
   if(!q.aud)continue;
   const box=boxes.find(b=>{const n=b.querySelector('.qn');return n&&n.textContent.trim()===String(q.no)});if(!box)continue;
   const au=h('audio',{controls:true,preload:'none'});au.src=await V.url(q.aud);
-  const el=h('div',{class:'kclip',hidden:true},h('span',{},L1?'🎧 Nghe lại câu '+q.no:'🎧 Nghe lại đoạn có đáp án'),au);
+  const el=h('div',{class:'kclip',hidden:true},h('span',{},L1?'🎧 Listen again: question '+q.no:'🎧 Listen again'),au);
   box.append(el);
   au.addEventListener('play',()=>card.querySelectorAll('audio').forEach(x=>{if(x!==au)x.pause()}));
   const it=r.items[i],rv=it.reveal,rs=it.reset;
@@ -48,7 +48,7 @@ function match5(part,card){
  const panel=card.querySelector('.apanel');if(!panel)return;
  const opts=part.options||[];const L='ABCDEFGH';
  const rows=[...panel.querySelectorAll('.qa')];if(!rows.length)return;
- const bank=h('div',{class:'k5bank'},h('div',{class:'k5tip'},'👉 Kéo một lựa chọn thả vào chỗ trống, hoặc chạm chỗ trống rồi chạm lựa chọn.'));
+ const bank=h('div',{class:'k5bank'},h('div',{class:'k5tip'},'👉 Drag an answer into each gap.'));
  const chips=opts.map((o,i)=>{const c=h('span',{class:'k5chip',draggable:'true',tabindex:'0',role:'button'},h('b',{},L[i]),' '+o);c.dataset.v=o;
   c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',o)});
   c.onclick=()=>{const t=cur||slots.find(s=>!s.v&&!s.dis());if(t)t.set(o)};
@@ -82,7 +82,7 @@ function match5(part,card){
 /* ---------- Useful vocabulary, shown with the answers ---------- */
 const say=w=>{try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 function vocab(part,r,card){
- const box=h('div',{class:'kvocab',hidden:true},h('b',{},'📚 Từ vựng hữu ích trong bài'));
+ const box=h('div',{class:'kvocab',hidden:true},h('b',{},'📚 Useful words'));
  const ul=h('ul',{class:'kvlist'});
  part.vocab.forEach(v=>{const sp=h('button',{type:'button',class:'kvsay','aria-label':'Nghe '+v.w},'🔊');sp.onclick=()=>say(v.w);
   ul.append(h('li',{},sp,h('b',{},v.w),' – '+v.vi,v.ex?h('div',{class:'kvex'},v.ex):''))});
