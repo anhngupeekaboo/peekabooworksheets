@@ -17,7 +17,7 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 .h1{background:#33479C;color:#fff;font-weight:700;font-size:20pt;padding:0}.h1 div{display:flex;align-items:center;gap:16px;padding:10px 16px}.h1 img.lg{height:70px;border-radius:10px}.h1 .t{flex:1;text-align:center;padding-right:86px}.h1 .t small{display:block;font-size:13pt;color:#FFDF5A}
 .h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
-td a{color:#0b57d0}.new{background:#eaf7ea}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
+td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
 NAV = [('Home', '../'), ('Teaching Map', './'), ('Kids exercises', '../kids/'), ('Teachers', '../giaovien/')]
 BOO = '../cambridge/assets/mascot/glasses.png'
@@ -43,8 +43,43 @@ def head(n, title, sub):
     return (f'<tr><td class=h1 colspan={n}><div><img class=lg src="{IMG}logo.jpg" alt="Peekaboo"><span class=t>{title}<small>{sub}</small></span></div></td></tr>')
 
 
+ALIAS = {'PRE STARTERS A|MYMONSTER': 'BODY', 'STARTERS C|CANCANT': 'VERBS'}
+nz = lambda s: re.sub('[^a-z]', '', str(s).lower())
+
+
+def video_scripts(T):
+    """giaovien/scripts.json (lời đúng như video mẫu) → {(book, topic): {'presentation': [...], 'role play': [...]}}"""
+    p = os.path.join(ROOT, 'giaovien/scripts.json'); S = {}
+    for x in (json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []):
+        a = str(x.get('video', '')).split(' - ')
+        lv = re.sub(r'\d+$', '', a[0]).strip(); tp = nz(re.sub(r'\s*\d{4}\s*$', '', a[1] if len(a) > 1 else ''))
+        top = ALIAS.get(lv + '|' + tp) or next((t['topic'] for t in T.get(lv, []) if nz(t['topic']) == tp or tp in nz(t['topic']) or nz(t['topic']) in tp), None)
+        if top: S.setdefault((lv, top), {})[x['type']] = x['lines']
+    return S
+
+
+def pres_cell(book, u, S, V, slug):
+    if not u: return '—'
+    sv = S.get((book, u['topic'])) or {}
+    P, R = sv.get('presentation'), sv.get('role play')
+    if P:
+        out = '<b class=st>Presentation</b><ol class=sc>' + ''.join(f'<li>{E_(l["text"])}</li>' for l in P) + '</ol>'
+    elif u.get('presentation'):
+        out = '<b class=st>Presentation</b><ol class=sc>' + ''.join(f'<li>{E_(l.strip())}</li>' for l in str(u['presentation']).split('\n') if l.strip()) + '</ol>'
+    else:
+        out = '—'
+    if R:
+        out += '<b class=st>Role play</b><ol class="sc rp">' + ''.join(f'<li><b>{E_(l.get("speaker", ""))}:</b> {E_(l["text"])}</li>' for l in R) + '</ol>'
+    vs = V.get(book + '|' + u['topic']) or []
+    if isinstance(vs, str): vs = [['Sample video', vs]]
+    out += ''.join(f'<a class=vd href="{E_(v)}" target=_blank rel=noopener>▶ {E_(re.sub(r"\s*\b20\d\d\b", "", lb).strip())}</a> ' for lb, v in vs)
+    return out
+
+
 def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json')))
+    S = video_scripts(T)
+    vp = os.path.join(ROOT, 'noidung', 'videos.json'); V = json.load(open(vp, encoding='utf-8')) if os.path.exists(vp) else {}
     out = os.path.join(ROOT, 'lesson-plan'); os.makedirs(out, exist_ok=True)
     cards = {}; daylist = {}
     for slug in LEVELS:
@@ -68,8 +103,8 @@ def build():
                 rows += f'<tr><td class=unit colspan=5>{E_(uname)} · {rng}</td></tr>'
                 span = len(same); last = uname
                 gr = E_(u['grammar']) if u and u.get('grammar') else '—'
-                pr = E_(u['presentation']) if u and u.get('presentation') else '—'
-                gcell = f'<td class=pre rowspan={span}>{gr}</td><td class=pre rowspan={span}>{pr}</td>'
+                pr = pres_cell(book, u, S, V, slug)
+                gcell = f'<td class=pre rowspan={span}>{gr}</td><td rowspan={span}>{pr}</td>'
             else:
                 gcell = ''
             base = f"../kids/{slug}/day{d['day']}/"
