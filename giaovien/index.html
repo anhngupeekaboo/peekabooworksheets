@@ -100,7 +100,7 @@
         LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b'];
       var links = [], plan = !/^grf/i.test(c.level || '') && LPW.indexOf(slug) >= 0 ? '../lesson-plan/' + slug + '.html' : (c.plan ? '../lesson-plan/' : '');
       if (plan) links.push(el('a', { class: 'pill solid', href: plan }, ['Lesson plan ' + c.level]));
-      if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Online exercises']));
+      /* bài tập online: nằm trong lesson plan (giáo viên bấm từ đó), không có nút riêng */
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
       /* Phiếu nhận xét: chỉ mở file Google của lớp (Drive); bản web không hiện cho giáo viên */
       var rp = c.fb ? el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []))

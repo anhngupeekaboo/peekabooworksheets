@@ -991,8 +991,25 @@
     if (window.PKMedia) return go();
     var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=1'; sc.onload = go; document.head.appendChild(sc);
   }
+  /* giáo viên vào từ cổng giáo viên (đăng nhập ở giaovien/ trong tab này): không có đường sang trang chủ, All levels, Kids exercises, Teaching Map chung
+     – giáo viên chỉ đi theo lesson plan của lớp mình; vẫn giữ nút Teachers để quay về cổng giáo viên */
+  function portalOnly() {
+    var on = false; try { on = !!SS.getItem('pk-portal'); } catch (e) {}
+    if (!on || isOffice() || A) return;
+    var root = new URL('../', BASE).href, bad = [root, root + 'index.html', root + 'kids/', root + 'kids/index.html', root + 'lesson-plan/', root + 'lesson-plan/index.html'];
+    watchDom(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+        if (a.__pkaP) return; var u; try { u = new URL(a.getAttribute('href'), location.href).href.split('#')[0]; } catch (e) { return; }
+        var lvl = /\/kids\/[a-z-]+\/(?:index\.html)?$/.test(u) && /\/lesson-plan\//.test(location.pathname);
+        if (bad.indexOf(u) < 0 && !lvl) return;
+        a.__pkaP = 1;
+        if (a.querySelector('img')) a.removeAttribute('href'); else a.style.setProperty('display', 'none', 'important');
+      });
+    });
+  }
   function start() {
     try { swapBunny(); } catch (e) {}
+    try { portalOnly(); } catch (e) {}
     setTimeout(function () { try { media(); } catch (e) {} }, 0);
     addCss();
     watchDom(pdfLinks);
