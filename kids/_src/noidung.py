@@ -190,7 +190,9 @@ def build():
                     if w: pic = f'<img src="{img(pics[w])}" alt="">'
                 pb += f'<div class=pl>{pic}<p>{E(ln)}</p></div>'
             pb += '</div>'
-            if not pres: pb += '<p>Đang cập nhật.</p>'
+            if not pres and not rp and not sv.get('parts'): pb += '<p>Đang cập nhật.</p>'
+            for k, pt in enumerate(sv.get('parts') or [], 1):
+                pb += f'<h3 id=part-{k}>🗣 {E(pt["title"])}</h3>' + (f'<a class=vid href="{E(pt["url"])}" target=_blank rel=noopener>▶ Video mẫu</a>' if pt.get('url') else '') + '<div class="pls rp">' + ''.join(f'<div class=pl><p>{"<b>" + E(l["speaker"]) + ":</b> " if l.get("speaker") else ""}{E(l["text"])}</p></div>' for l in pt['lines']) + '</div>'
             if rp: pb += '<h3 id=roleplay>🎭 Role play</h3><div class="pls rp">' + ''.join(f'<div class=pl><p><b>{E(l.get("speaker", ""))}:</b> {E(l["text"])}</p></div>' for l in rp) + '</div>'
             has_sh = shadow_page(slug, n, f'{book} · {t["topic"]}', pres, pics)
             if has_sh: pb = pb.replace('<p class=vg>', f'<a class="vid sh" href="{n}-shadowing/">🎤 Luyện Shadowing từng câu</a><p class=vg>', 1)

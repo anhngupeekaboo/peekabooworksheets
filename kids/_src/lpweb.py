@@ -43,6 +43,7 @@ def head(n, title, sub):
     return (f'<tr><td class=h1 colspan={n}><div><img class=lg src="{IMG}logo.jpg" alt="Peekaboo"><span class=t>{title}<small>{sub}</small></span></div></td></tr>')
 
 
+UNIT_DAYS = {'MOVERS A1': ('MOVERS A', 1, 15), 'MOVERS A2': ('MOVERS A', 16, 30)}  # Unit → (cấp, Day đầu, Day cuối), theo checklist TEACHING AIDS
 ALIAS = {'PRE STARTERS A|MYMONSTER': 'BODY', 'STARTERS C|CANCANT': 'VERBS'}
 nz = lambda s: re.sub('[^a-z]', '', str(s).lower())
 
@@ -55,6 +56,17 @@ def video_scripts(T):
         lv = re.sub(r'\d+$', '', a[0]).strip(); tp = nz(re.sub(r'\s*\d{4}\s*$', '', a[1] if len(a) > 1 else ''))
         top = ALIAS.get(lv + '|' + tp) or next((t['topic'] for t in T.get(lv, []) if nz(t['topic']) == tp or tp in nz(t['topic']) or nz(t['topic']) in tp), None)
         if top: S.setdefault((lv, top), {})[x['type']] = x['lines']
+    # bài nói theo cả Unit nhiều phần (Movers trở lên): gắn vào mọi chủ đề trong khoảng Day của Unit
+    p = os.path.join(ROOT, 'giaovien/scripts-units.json')
+    for x in (json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []):
+        a = [y.strip() for y in str(x.get('video', '')).split(' - ')]
+        if a[0] not in UNIT_DAYS: continue
+        book, d1, d2 = UNIT_DAYS[a[0]]
+        title = re.sub(r'^PART\s*(\d+)\s*', r'Part \1 · ', a[1]).strip(' ·').capitalize() if len(a) > 2 else x['type'].capitalize()
+        title = re.sub(r'^Part (\d+) · (.)', lambda m: 'Part ' + m.group(1) + ' · ' + m.group(2).upper(), title)
+        for t in T.get(book, []):
+            if t['from'] <= d2 and d1 <= t['to']:
+                S.setdefault((book, t['topic']), {}).setdefault('parts', []).append({'title': a[0].split()[-1] + ' · ' + title, 'type': x['type'], 'lines': x['lines'], 'url': x.get('video_url')})
     return S
 
 
@@ -76,6 +88,9 @@ def pres_cell(book, u, S, V, slug, n):
         cut = len(R) > LONG
         out += '<b class=st>Role play</b><ol class="sc rp">' + ''.join(f'<li><b>{E_(l.get("speaker", ""))}:</b> {E_(l["text"])}</li>' for l in (R[:4] if cut else R)) + '</ol>'
         if cut: out += f'<a class=full href="{url}#roleplay" target=_blank rel=noopener>📄 Full role play ({len(R)} lines)</a>'
+    for k, pt in enumerate(sv.get('parts') or [], 1):  # bài nói cả Unit: chỉ tên phần + link script + video (không lặp lời ở mọi chủ đề)
+        out += f'<b class=st>{E_(pt["title"])}</b><a class=full href="{url}#part-{k}" target=_blank rel=noopener>📄 Script ({len(pt["lines"])} lines)</a>'
+        if pt.get('url'): out += f'<a class=vd href="{E_(pt["url"])}" target=_blank rel=noopener>▶ Video</a><br>'
     if not out: out = '—'
     vs = V.get(book + '|' + u['topic']) or []
     if isinstance(vs, str): vs = [['Sample video', vs]]
