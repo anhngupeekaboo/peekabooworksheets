@@ -2,8 +2,8 @@
 Day 9-12 cô đã làm trên Wordwall; ở đây làm Day 13-14 (ghép câu) và Day 15-16 (ôn thuyết trình)."""
 import json, os, random, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from sklib import SK, write_lesson
-from b3_morning import _kara, ICON
+from sklib import SK, write_lesson, hear_talk
+from b3_morning import ICON
 
 TOPIC = 'b2-weather'
 TITLE = 'The Weather'
@@ -139,10 +139,7 @@ def day1516():
     rnd.shuffle(yn)
     L.append(('Yes or no?', {'type': 'yesno', 'questions': yn}))
 
-    def words(i):
-        return json.load(open(os.path.join(SK, TOPIC, 'audio', i + '.json')))['words']
-    L.append(('Say it!', {'type': 'speak', 'lines': [
-        {'audio': i, 'img': im, 'words': _kara(t, words(i))} for i, t, im in PRES]}))
+    L.append(hear_talk(PRES, 'day15-16'))
     L.append(('Spelling', {'type': 'spell', 'words': [{'img': im, 'word': w, 'spell': f'sp-{w}'} for w, im in SPELL2]}))
     return _write(dslug, L, crumb)
 
