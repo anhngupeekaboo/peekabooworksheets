@@ -1,66 +1,29 @@
 #!/usr/bin/env python3
-"""Vẽ lại phong cảnh của theme Peekaboo: theme/img/hills.svg, sky.svg.
+"""Vẽ lại phong cảnh của theme Peekaboo: theme/img/hills.svg. Ít chi tiết: 2 lớp đồi, vài cây tròn có mặt cười.
 Chạy: python3 tools/theme/scenery.py"""
-import math, os, random
+import math, os
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'theme', 'img')
 W, H = 1600, 300
-random.seed(7)
 
 def f(v): return ('%.1f' % v).rstrip('0').rstrip('.')
 def wave(x, k, ph): return math.sin(2 * math.pi * k * x / W + ph)   # k nguyên: tranh nối liền khi lặp ngang
-def far(x): return 122 - 34 * wave(x, 1, .5) - 14 * wave(x, 2, 0)
-def mid(x): return 176 + 26 * wave(x, 1, 1.1) + 12 * wave(x, 2, 2)
-def near(x): return 234 - 22 * wave(x, 1, 2.2)
+def back(x): return 176 - 30 * wave(x, 1, .5)
+def front(x): return 226 + 22 * wave(x, 1, 1.4)
 
-def hill(fn, fill, dy=0):
-    p = ['M0 %d' % H] + ['L%d %s' % (x, f(fn(x) + dy)) for x in range(0, W + 1, 40)] + ['L%d %dZ' % (W, H)]
-    return '<path d="%s" fill="%s"/>' % (''.join(p), fill)
+def hill(fn, fill):
+    return '<path d="M0 %d%sL%d %dZ" fill="%s"/>' % (H, ''.join('L%d %s' % (x, f(fn(x))) for x in range(0, W + 1, 40)), W, H, fill)
 
-def tree(x, y, s, a, b, trunk):
-    return ('<g transform="translate(%s %s) scale(%s)"><path d="M-5 0L-3-34H3L5 0Z" fill="%s"/>'
-            '<path d="M0-104C-26-104-34-82-30-70C-44-62-42-38-22-34C-10-26 12-26 22-34C42-38 44-62 30-70C34-82 26-104 0-104Z" fill="%s"/>'
-            '<path d="M8-102C28-96 33-82 30-70C44-62 42-38 22-34C14-28 2-27-6-29C22-40 26-72 8-102Z" fill="%s"/></g>') % (f(x), f(y), s, trunk, a, b)
+def face(y, c, s=1):
+    return ('<g transform="translate(0 %s) scale(%s)"><circle cx="-11" r="3.2" fill="%s"/><circle cx="11" r="3.2" fill="%s"/>'
+            '<path d="M-5 5Q0 11 5 5" fill="none" stroke="%s" stroke-width="2.8" stroke-linecap="round"/>'
+            '<ellipse cx="-19" cy="7" rx="5" ry="3.2" fill="#F9A8A0"/><ellipse cx="19" cy="7" rx="5" ry="3.2" fill="#F9A8A0"/></g>') % (y, s, c, c, c)
 
-def pine(x, y, s, a, b, trunk):
-    return ('<g transform="translate(%s %s) scale(%s)"><path d="M-4 0V-20H4V0Z" fill="%s"/>'
-            '<path d="M0-112L24-66H14L34-18H-34L-14-66H-24Z" fill="%s"/><path d="M0-112L24-66H14L34-18H6Z" fill="%s"/></g>') % (f(x), f(y), s, trunk, a, b)
-
-def flower(x, y, s, c, stem):
-    pet = ''.join('<circle cx="%s" cy="%s" r="6"/>' % (f(8 * math.cos(k * math.pi / 3)), f(8 * math.sin(k * math.pi / 3) - 26)) for k in range(6))
-    return ('<g transform="translate(%s %s) scale(%s)"><path d="M0 0V-24" stroke="%s" stroke-width="3" stroke-linecap="round"/>'
-            '<path d="M0-6C8-14 14-14 16-13C14-6 8-3 0-4Z" fill="%s"/><g fill="%s">%s</g><circle cy="-26" r="5.5" fill="#F2B705"/></g>') % (f(x), f(y), s, stem, stem, c, pet)
-
-def school(x, y, s):
-    return ('<g transform="translate(%s %s) scale(%s)"><path d="M-62 0V-52H62V0Z" fill="#FFF3C4"/><path d="M20 0V-52H62V0Z" fill="#F9E08A"/>'
-            '<path d="M-72-50L-54-78H54L72-50Z" fill="#32469D"/><path d="M20-50V-78H54L72-50Z" fill="#1F2D6E"/>'
-            '<path d="M-24 0V-84L0-106L24-84V0Z" fill="#FFFBEA"/><path d="M-32-80L0-112L32-80L24-78L0-101L-24-78Z" fill="#32469D"/>'
-            '<circle cy="-70" r="9" fill="#FFD204"/><path d="M-10 0V-26A10 10 0 0 1 10-26V0Z" fill="#32469D"/>'
-            '<path d="M-52-36H-34V-18H-52ZM34-36H52V-18H34Z" fill="#6F83CB"/><path d="M0-112V-138" stroke="#32469D" stroke-width="3"/><path d="M1-138L24-131L1-123Z" fill="#FFD204"/></g>') % (f(x), f(y), s)
+def tree(x, y, s):
+    return ('<g transform="translate(%s %s) scale(%s)"><rect x="-6" y="-34" width="12" height="40" rx="6" fill="#1F2D6E"/>'
+            '<ellipse cy="-66" rx="38" ry="42" fill="#FFD204"/>%s</g>') % (f(x), f(y), s, face(-66, '#1F2D6E'))
 
 def hills():
-    c = ['#B9C4EA', '#6F83CB', '#32469D', '#1F2D6E']   # navy nhạt → đậm
-    ta, tb, tr = '#7F92D4', '#6478C4', '#4A5CAE'
-    o = [hill(far, c[0])]
-    for x in (90, 150, 640, 700, 1130, 1490, 1545):
-        o.append((pine if x % 100 else tree)(x, far(x) + 8, .5 + random.random() * .2, ta, tb, tr))
-    o.append(school(1020, far(1020) + 10, .72))
-    o.append(hill(mid, c[1]))
-    for x, s in ((50, 1.05), (300, .8), (500, .95), (860, .7), (1240, .9), (1330, 1.15), (1540, .95)):
-        o.append((tree if s > .85 else pine)(x, mid(x) + 10, s, *(('#FFD204', '#F2B705') if s > .85 else ('#4A5FB5', '#32469D')), '#1F2D6E'))
-    o.append(hill(near, c[2])); o.append(hill(near, c[3], 34))
-    cols = ['#FFFFFF', '#FFD204', '#FFE98A', '#FFFFFF', '#FFD204']
-    for i in range(30):
-        x = 32 + i * 53 + random.uniform(-16, 16); y = near(x) + random.choice([14, 34, 58])
-        if y < 296: o.append(flower(x, y, round(random.uniform(.6, 1), 2), cols[i % 5], '#8FA0DC'))
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 %d %d">%s</svg>' % (W, H + 60, ''.join(o))
+    trees = ''.join(tree(x, back(x) + 8, s) for x, s in ((210, 1), (320, .72), (1010, .9)))
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 %d %d">%s</svg>' % (W, H + 60, hill(back, '#8C9DDB') + trees + hill(front, '#32469D'))
 
-def cloud(x, y, s, o=1):
-    return ('<g transform="translate(%d %d) scale(%s)" opacity="%s"><path d="M-90 30A30 30 0 0 1-78-26A44 44 0 0 1 2-46A38 38 0 0 1 66-26A29 29 0 0 1 84 30Z" fill="#fff"/>'
-            '<path d="M-90 30A30 30 0 0 1-112 14C-60 24 40 26 106 10A29 29 0 0 1 84 30Z" fill="#FFF1B8"/></g>') % (x, y, s, o)
-
-def sky():
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMin slice">'
-            + cloud(120, 150, 1) + cloud(420, 70, .55, .8) + cloud(800, 120, .6, .7) + cloud(1130, 60, .7, .9) + cloud(1490, 170, 1.1) + cloud(640, 300, .5, .6) + cloud(1300, 330, .5, .6) + '</svg>')
-
-for name, svg in (('hills', hills()), ('sky', sky())):
-    open(os.path.join(OUT, name + '.svg'), 'w').write(svg); print(name, len(svg))
+open(os.path.join(OUT, 'hills.svg'), 'w').write(hills())

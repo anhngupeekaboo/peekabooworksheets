@@ -5,8 +5,8 @@ html.pkt-gv .btn{background:var(--pt-navy);box-shadow:0 5px 0 var(--pt-navy2)}
 html.pkt-gv .btn.gray{background:#fff;color:var(--pt-navy);border-color:#fff;box-shadow:0 5px 0 var(--pt-shade);font-size:18px;min-height:46px;padding:8px 20px}
 .top .cr a{color:var(--pt-navy2);font-weight:800}
 /* đăng nhập: mascot ló đầu trên khung */
-.box{position:relative;max-width:440px;margin:120px auto 30px;background:#fff;border:2px dashed var(--pt-stitch);border-radius:30px;padding:26px;box-shadow:0 0 0 8px #fff,0 14px 0 6px var(--pt-shade)}
-.box .peekin{position:absolute;left:50%;bottom:calc(100% + 6px);width:150px;height:112px;object-fit:cover;object-position:top;transform:translateX(-50%)}
+.box{position:relative;max-width:440px;margin:120px auto 30px;background:#fff;border:3px solid var(--pt-line);border-radius:30px;padding:26px;box-shadow:0 8px 0 var(--pt-shade)}
+.box .peekin{position:absolute;left:50%;bottom:100%;width:150px;height:112px;object-fit:cover;object-position:top;transform:translateX(-50%)}
 .box label{display:block;margin:12px 0 4px;color:var(--pt-navy2);font-weight:800}
 .box select,.box input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid #C9D3EE;border-radius:14px;background:#fff;color:var(--pt-ink);-webkit-user-select:text;user-select:text}
 .box select:focus,.box input:focus{outline:3px solid var(--pt-yel);border-color:var(--pt-navy)}
@@ -24,7 +24,7 @@ html.pkt-gv .btn.gray{background:#fff;color:var(--pt-navy);border-color:#fff;box
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 html.pkt-gv h2.sec{color:var(--pt-navy2);font-size:28px}
 /* phiếu nhận xét */
-html.pkt-gv .card{border:2px dashed var(--pt-stitch);box-shadow:0 0 0 6px #fff,0 11px 0 4px var(--pt-shade);margin:6px 6px 26px}
+html.pkt-gv .card{border:3px solid var(--pt-line);box-shadow:0 7px 0 var(--pt-shade);margin:6px 6px 26px}
 html.pkt-gv .main>.bar{background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 5px 0 var(--pt-shade);justify-content:flex-start}
 html.pkt-gv .main>.bar .btn.gray{margin-left:auto;background:#EEF2FC;border-color:#C9D3EE;box-shadow:none}
 html.pkt-gv .stu{border-color:#C9D3EE}html.pkt-gv .stu.on{border-color:var(--pt-yel2);background:#FFFBEA}

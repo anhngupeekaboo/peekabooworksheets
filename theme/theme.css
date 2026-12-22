@@ -1,13 +1,13 @@
 /* Peekaboo theme (navy + vàng là chủ đạo) – dùng cho lesson plan, cổng giáo viên và bài tập Kids / SuperKids.
-   Màu và khung nằm ở đây; theme.js thêm bầu trời, đồi cỏ, mái hiên và mascot. Xem README › Theme. */
+   Màu và khung nằm ở đây; theme.js thêm nền vàng, đồi, mái hiên và mascot. Xem README › Theme. */
 @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap");
 :root{--pt-navy:#32469D;--pt-navy2:#1F2D6E;--pt-yel:#FFD204;--pt-yel2:#E0A800;--pt-ink:#22264A;--pt-soft:#4A4F73;
- --pt-sky:#FFDC3C;--pt-sky2:#FFF8DF;--pt-stitch:#F2B705;--pt-shade:rgba(31,45,110,.16)}
+ --pt-sky:#FFDC3C;--pt-sky2:#FFF8DF;--pt-line:#FFE58A;--pt-shade:rgba(31,45,110,.16)}
 
 /* ---------- phong cảnh ---------- */
 html.pkt{background:none}
 html.pkt body{position:relative;min-height:100vh;box-sizing:border-box;background:var(--pt-sky2);padding-bottom:210px}
-.pkt-sky{position:fixed;inset:0;z-index:-2;pointer-events:none;background:url(img/sky.svg) center top/max(100%,1100px) auto no-repeat,linear-gradient(180deg,var(--pt-sky) 0,#FFEB94 38%,var(--pt-sky2) 100%)}
+.pkt-sky{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,var(--pt-sky) 0,#FFEB94 38%,var(--pt-sky2) 100%)}
 .pkt-hills{position:absolute;left:0;right:0;bottom:0;height:290px;z-index:-1;pointer-events:none;background:url(img/hills.svg) center bottom/auto 100% repeat-x}
 .pkt-boo{position:absolute;right:max(4vw,16px);bottom:26px;z-index:-1;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
 .pkt-boo img{height:128px;width:auto;display:block;order:2}
@@ -17,8 +17,8 @@ html.pkt body{position:relative;min-height:100vh;box-sizing:border-box;backgroun
 @keyframes pkt-hop{40%{transform:translateY(-26px) rotate(-4deg)}}
 /* mái hiên lượn sóng: navy trên nền vàng (menu lesson plan nền navy thì mái vàng) */
 .pkt-awn{height:16px;pointer-events:none;
- background:radial-gradient(circle at 20px 0,transparent 0 9px,#fff 9px 10.5px,transparent 10.5px) 0 0/40px 16px repeat-x,radial-gradient(circle at 20px -4px,var(--pt-yel) 0 19px,var(--pt-yel2) 19px 20px,transparent 20.5px) 0 0/40px 16px repeat-x}
-.pkt-awn{--pt-yel:#32469D;--pt-yel2:#1F2D6E;position:absolute;left:0;right:0;top:0;border-top:10px solid var(--pt-yel);box-sizing:content-box;z-index:1}
+ background:radial-gradient(circle at 20px -4px,var(--pt-yel) 0 20px,transparent 20.5px) 0 0/40px 16px repeat-x}
+.pkt-awn{--pt-yel:#32469D;position:absolute;left:0;right:0;top:0;border-top:10px solid var(--pt-yel);box-sizing:content-box;z-index:1}
 
 /* ---------- Kids / SuperKids (sk.css) ---------- */
 html.pkt-sk{--pk:var(--pt-navy);--pk2:var(--pt-navy2);--navy:var(--pt-navy);--sky:#FFF6CF}
@@ -27,10 +27,10 @@ html.pkt-sk .pkt-hills{height:240px}
 html.pkt-sk .main{padding-bottom:24px}
 html.pkt-sk .top img.lg{box-shadow:0 3px 0 var(--pt-shade)}
 html.pkt-sk .top .cr,html.pkt-sk .main>.lead{color:var(--pt-ink)}
-html.pkt-sk .stage{border:3px dashed var(--pt-stitch);box-shadow:0 0 0 7px #fff,0 14px 0 5px var(--pt-shade)}
+html.pkt-sk .stage{border:3px solid var(--pt-line);border-radius:30px;box-shadow:0 8px 0 var(--pt-shade)}
 html.pkt-sk .ins{box-shadow:0 4px 0 var(--pt-shade);margin-bottom:20px}
-html.pkt-sk .ls,html.pkt-sk .dy,html.pkt-sk .res a{border:2px dashed var(--pt-stitch);box-shadow:0 0 0 5px #fff,0 9px 0 4px var(--pt-shade)}
-html.pkt-sk .lessons,html.pkt-sk .days{gap:26px;padding:5px}
+html.pkt-sk .ls,html.pkt-sk .dy,html.pkt-sk .res a{border:3px solid var(--pt-line);border-radius:26px;box-shadow:0 7px 0 var(--pt-shade)}
+html.pkt-sk .lessons,html.pkt-sk .days{gap:20px}
 html.pkt-sk .ls span:not(.ic),html.pkt-sk .dy p{color:var(--pt-soft)}
 html.pkt-sk .res{padding:4px}
 
