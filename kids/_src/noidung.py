@@ -73,7 +73,7 @@ def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json'), encoding='utf-8'))
     vpath = os.path.join(ROOT, 'noidung', 'videos.json')
     V = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else {}
-    idx = ''
+    idx = ''; MAP = {}
     for book, topics in T.items():
         slug = book.lower().replace(' ', '-')
         spec_p = os.path.join(ROOT, 'kids/_src/levels', slug.replace('-', '_') + '.json')
@@ -144,8 +144,10 @@ def build():
                    f'<title>{E(name)} · Nội dung bài học · Peekaboo</title><link rel="icon" href="../../superkids/assets/logo-icon.png">'
                    f'<style>{CSS}</style></head><body>{body}</body></html>')
             open(os.path.join(ROOT, 'noidung', slug, f'{n}.html'), 'w', encoding='utf-8').write(doc)
+            MAP.setdefault(slug, []).append({'from': t['from'], 'to': t['to'], 'n': n, 'topic': t['topic'], 'pres': pres[:3], 'vids': vs})
             links += f'<a href="{slug}/{n}.html">Unit {n}: {E(t["topic"])}<small>Day {t["from"]}–{t["to"]}</small></a>'
         idx += f'<section><h2>{E(book)}</h2><div class=nav>{links}</div></section>'
+    json.dump(MAP, open(os.path.join(ROOT, 'noidung', 'map.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(ROOT, 'noidung', 'index.html'), 'w', encoding='utf-8').write(
         f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nội dung bài học · Peekaboo</title>'
         f'<link rel="icon" href="../superkids/assets/logo-icon.png"><style>{CSS}.nav a small{{margin-left:6px;color:#7a819c;font-weight:600}}</style></head><body>'
