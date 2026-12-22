@@ -30,7 +30,7 @@ table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}td,th
 tr:nth-child(even) td{background:#f6f8ff}.rule{background:#fff8d8;border-left:5px solid #FFDF5A;padding:6px 10px;border-radius:8px;margin:4px 0 8px}
 .pre{white-space:pre-line}.pl{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #d8def0;break-inside:avoid}.pl img{width:62px;height:62px;object-fit:contain;border-radius:10px;border:2px solid #FFDF5A;background:#fff;flex:none}
 .pl p{margin:0;font-size:16px}.vid{display:inline-flex;align-items:center;gap:8px;background:#E8412C;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;text-decoration:none;margin:4px 0 10px}
-.vid.off{background:#b9bfd3}.ft{text-align:center;color:#7a819c;font-size:12.5px;padding:10px 0 24px}
+.vid.off{background:#b9bfd3}.vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;font-weight:700;color:#7a2a1d}.ft{text-align:center;color:#7a819c;font-size:12.5px;padding:10px 0 24px}
 @media print{body{background:#fff}.hd{position:fixed;top:0;left:0;right:0;border-radius:12px}.hd a,.hd button,.nav{display:none}
 .sp1{display:block;height:74px}.sp2{display:block;height:34px}.wm{width:120mm;max-width:none}
 .ft{position:fixed;bottom:0;left:0;right:0;padding:6px 0 0;border-top:2px solid #FFDF5A}main{margin:0;max-width:none;padding:0}section{box-shadow:none;border:1px solid #dfe4f3}
@@ -122,6 +122,7 @@ def build():
             vs = V.get(book + '|' + t['topic']) or []
             if isinstance(vs, str): vs = [['Xem video mẫu', vs]]
             pb += (' '.join(f'<a class=vid href="{E(u)}" target=_blank rel=noopener>▶ {E(lb)}</a>' for lb, u in vs) if vs else '<span class="vid off">▶ Video mẫu: đang cập nhật</span>')
+            pb += '<p class=vg>🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club cho cô xem với nha. Cố gắng lên!</p>'
             for ln in pres:
                 pic = ''
                 if kids or len(pres) <= 20:
