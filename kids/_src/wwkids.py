@@ -153,7 +153,7 @@ def split_def(o):
 def load_text(spec, d):
     """Cấp Movers/Flyers: Wordwall toàn chữ → từ vựng {word, def, vi, src} + câu trắc nghiệm gốc."""
     vocab, order, mcq = {}, [], []
-    for g in (d.get('guids') or [d['guid']]):
+    for g in (d['guids'] if 'guids' in d else [d['guid']]):
         js = get(f"{CDN}content-models/{spec['author']}/{g}.json", f"{CACHE}/{g}.json")
         c = json.load(open(js))['content']
         for p in c.get('pairs', []):
@@ -196,7 +196,7 @@ def load_text(spec, d):
 
 def lessons_text(items, mcq, rnd):
     au = lambda it: ('w-' + slug(it['word'])) if len(it['word'].split()) <= 6 else None
-    L = [('Flashcards', {'type': 'flash', 'ins_en': 'Read, listen and say.', 'ins_vi': 'Đọc từ, nghe và nói theo; xem định nghĩa và nghĩa tiếng Việt.', 'ins_audio': '',
+    L = [] if not items else [('Flashcards', {'type': 'flash', 'ins_en': 'Read, listen and say.', 'ins_vi': 'Đọc từ, nghe và nói theo; xem định nghĩa và nghĩa tiếng Việt.', 'ins_audio': '',
                          'cards': [{'word': it['word'], 'audio': au(it), **({'img': it['img']} if it.get('img') else {}),
                                     **({'sentText': it['def']} if it['def'] else {}), **({'vi': it['vi']} if it['vi'] else {})} for it in items]})]
     wd = [it for it in items if it['sub']]
@@ -219,6 +219,29 @@ def lessons_text(items, mcq, rnd):
     if sp:
         L.append(('Luyện phát âm', {'type': 'speak', 'lines': [{'audio': au(it), **({'img': it['img']} if it.get('img') else {}), 'text': it['word']} for it in sp]}))
     return L
+
+
+def gram_qs(d):
+    """Câu ngữ pháp tự soạn (thay Liveworksheets) theo d['gram'] = [key...]; trả [(key, title, rule, [mcq])]."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from grammar_bank import G
+    out = []
+    for k in d.get('gram', []):
+        title, rule, lines = G[k]
+        rnd = random.Random('g' + k + d['day'])
+        qs = []
+        for ln in lines:
+            t, *o = ln.split('|')
+            idx = list(range(len(o))); rnd.shuffle(idx)
+            qs.append({'text': t, 'options': [o[i] for i in idx], 'answer': idx.index(0)})
+        out.append((k, title, rule, qs))
+    return out
+
+
+def gram_lessons(d):
+    return [('Grammar – ' + title, {'type': 'quiz', 'ins_en': 'Read and choose the correct answer.', 'ins_vi': '📌 ' + rule, 'ins_audio': '',
+                                     'questions': [{'text': q['text'], 'options': [{'text': o} for o in q['options']], 'answer': q['answer']} for q in qs]})
+            for _, title, rule, qs in gram_qs(d)]
 
 
 def tidy(spec, t):
@@ -416,6 +439,7 @@ def fsize(words, w_mm, mx):
 
 def chunks(a, n):
     """Chia đều a thành ít trang nhất, mỗi trang tối đa n mục (VD 26 → 6,5,5,5,5)."""
+    if not a: return []
     k = -(-len(a) // n); q, r = divmod(len(a), k); out, i = [], 0
     for j in range(k):
         m = q + (1 if j < r else 0); out.append(a[i:i + m]); i += m
@@ -479,24 +503,30 @@ def pdf_pages_text(spec, d, items, mcq, imgdir, rnd):
                        for k, it in enumerate(grp))
         P.append(f'<div class="tt">{ctitle("Read and write", 2)}</div><div class="ins">Read the meaning and write the word.</div>'
                  f'<div class="rows" style="gap:4mm;justify-content:flex-start">{rows}</div>')
-    if mcq:
-        pages, cur, size = [], [], 0
-        for q in mcq[:14]:
-            w = 13 + 6.2 * (sum(-(-len(x) // 92) for x in q['text'].split('\n')) + -(-sum(len(o) + 8 for o in q['options']) // 80))
-            if cur and size + w > 200: pages.append(cur); cur, size = [], 0
-            cur.append(q); size += w
-        if cur: pages.append(cur)
-        if len(pages) > 1 and len(pages[-1]) == 1 and len(pages[-1][0]['text']) < 160:
-            last = pages.pop(); pages[-1] += last
-        n = 0
-        for grp in pages:
-            rows = ''
-            for q in grp:
-                n += 1
-                rows += (f'<div style="{box};font-size:12.5pt"><div style="white-space:pre-line">{n}. {esc(q["text"])}</div><div style="display:flex;flex-wrap:wrap;gap:3mm 8mm;margin-top:2mm;font-weight:700;color:#1e4f9c">'
-                         + ''.join(f'<span>{"ABCDEF"[i]}. {esc(o)}</span>' for i, o in enumerate(q['options'])) + '</div></div>')
-            P.append(f'<div class="tt">{ctitle("Read and choose", 1)}</div><div class="ins">Circle the correct answer.</div>'
-                     f'<div class="rows" style="gap:4mm;justify-content:flex-start">{rows}</div>')
+    P += mcq_pages(mcq[:14], 'Read and choose')
+    return P
+
+
+def mcq_pages(mcq, title, note=''):
+    P = []; esc = html.escape
+    box = 'border:2px solid #ffd76a;border-radius:4mm;padding:2.5mm 4mm'
+    pages, cur, size = [], [], 0
+    for q in mcq[:14]:
+        w = 13 + 6.2 * (sum(-(-len(x) // 92) for x in q['text'].split('\n')) + -(-sum(len(o) + 8 for o in q['options']) // 80))
+        if cur and size + w > 200: pages.append(cur); cur, size = [], 0
+        cur.append(q); size += w
+    if cur: pages.append(cur)
+    if len(pages) > 1 and len(pages[-1]) == 1 and len(pages[-1][0]['text']) < 160:
+        last = pages.pop(); pages[-1] += last
+    n = 0
+    for grp in pages:
+        rows = ''
+        for q in grp:
+            n += 1
+            rows += (f'<div style="{box};font-size:12.5pt"><div style="white-space:pre-line">{n}. {esc(q["text"])}</div><div style="display:flex;flex-wrap:wrap;gap:3mm 8mm;margin-top:2mm;font-weight:700;color:#1e4f9c">'
+                     + ''.join(f'<span>{"ABCDEF"[i]}. {esc(o)}</span>' for i, o in enumerate(q['options'])) + '</div></div>')
+        P.append(f'<div class="tt">{ctitle(title, 1)}</div><div class="ins" style="font-family:Andika,sans-serif;font-size:11.5pt">{esc(note) if note else "Circle the correct answer."}</div>'
+                 f'<div class="rows" style="gap:4mm;justify-content:flex-start">{rows}</div>')
     return P
 
 
@@ -535,6 +565,8 @@ def build_pdfs(spec, plan):
     for d, items, *mq in plan:
         rnd = random.Random(spec['slug'] + d['day'])
         pages = pdf_pages_text(spec, d, items, mq[0], imgdir, rnd) if spec.get('mode') == 'text' else pdf_pages(spec, d, items, imgdir, rnd)
+        for _, title, rule, qs in gram_qs(d):
+            pages += mcq_pages(qs, 'Grammar', title + ' — ' + rule)
         doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css(spec)}</style></head><body>' + \
               ''.join(shell(spec, d, b, i + 1) for i, b in enumerate(pages)) + '</body></html>'
         h = os.path.join(tmp, f'{spec["slug"]}-day{d["day"]}.html'); open(h, 'w').write(doc)
@@ -599,6 +631,7 @@ def main():
         if d['day'] in pres:
             L.append(('Presentation', {'type': 'speak', 'lines': [dict(x) for x in pres[d['day']]],
                                        'ins_vi': 'Luyện bài thuyết trình: nghe từng câu, nói theo, bấm 🎤 thu giọng.'}))
+        L += gram_lessons(d)
         karaoke(spec, L)
         write_day(spec, d, items, L)
     write_level(spec)
@@ -622,7 +655,7 @@ def main_text(spec, lv):
             p = '/tmp/wwkids_items.json'; json.dump(todo, open(p, 'w'))
             subprocess.run([sys.executable, os.path.join(ROOT, 'superkids/_src/tts.py'), os.path.join(lv, 'audio'), p], check=True)
     for d, items, mcq in plan:
-        L = lessons_text(items, mcq, random.Random(spec['slug'] + d['day']))
+        L = lessons_text(items, mcq, random.Random(spec['slug'] + d['day'])) + gram_lessons(d)
         karaoke(spec, L)
         write_day(spec, d, items, L)
     write_level(spec)

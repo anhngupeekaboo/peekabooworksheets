@@ -57,6 +57,9 @@
     "edb4be9f14084cf19d0526c4ce1bab22",
     "59f322e03eb644e1b7129cc99d824c87",
     "ed7c65f8422c412c85f44013e3d536cf"
+   ],
+   "gram": [
+    "mv_frequency"
    ]
   },
   {
@@ -69,6 +72,9 @@
     "ad9bff81e9f546b78737c071fe9aea60",
     "9737062de31a4fb294fb808c325c33da",
     "6a2c0766ee4c445188288af4c69a61f9"
+   ],
+   "gram": [
+    "fl_pres_both"
    ]
   },
   {
@@ -80,6 +86,9 @@
     "1bfbb87d869c47f1a6e4dca598f5724f",
     "7d8eaebe4d30451584ce4ef6de0ece51",
     "8ffe9b13192e407aa3c3d6f4dc0730c5"
+   ],
+   "gram": [
+    "fl_like_ing"
    ]
   },
   {
@@ -91,6 +100,9 @@
     "f1b9d8b6c56844e8b19c6dfd44a75b5e",
     "a48811e45a014167a868a43f04c8aab4",
     "97e9c6d911ee4cee89fdce45dc85db03"
+   ],
+   "gram": [
+    "fl_past_be"
    ]
   },
   {
@@ -101,7 +113,10 @@
    "guids": [
     "61258c725d664827841983e1ab93415e"
    ],
-   "review": true
+   "review": true,
+   "gram": [
+    "fl_past_be"
+   ]
   },
   {
    "day": "16-17",
@@ -112,6 +127,9 @@
     "6d3e72fcea2643b7b42805b1b9386a19",
     "c43a8c3f41a94b36a47f8c8f43d67328",
     "c21419742b644dd9b98716f208eff3f0"
+   ],
+   "gram": [
+    "fl_dates"
    ]
   },
   {
@@ -123,6 +141,9 @@
     "261ff2cc34fb4c2eb58323fed488c23f",
     "bff728d3283e480488a0c30c838b1146",
     "d9a0faee633543b5893dc5317a08b987"
+   ],
+   "gram": [
+    "fl_past_neg_q"
    ]
   },
   {
@@ -135,6 +156,9 @@
     "19640dc61a7d470e8cc96a46b983a354",
     "0c2c4a46424d4b33bc47886b358898b3",
     "b4c43c65527246db8f4d7ee0815cf121"
+   ],
+   "gram": [
+    "fl_irregular"
    ]
   },
   {
@@ -147,6 +171,9 @@
     "f7c27305f85040ecae1c8d60f73c9910",
     "2952556db0a740c09d5024f42b150b8d",
     "cd56cfecbfc3461c8b621f45fe03609a"
+   ],
+   "gram": [
+    "fl_someone"
    ]
   },
   {
@@ -157,7 +184,10 @@
    "guids": [
     "313efc81a6a84259a4d490e2487a33c6"
    ],
-   "review": true
+   "review": true,
+   "gram": [
+    "fl_someone"
+   ]
   }
  ]
 }
