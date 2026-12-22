@@ -55,7 +55,7 @@
   }
   /* gom các buổi cùng cấp độ + mức sĩ số + đơn giá */
   function groups(o) {
-    var m = {}; o.ds.forEach(function (x) { var hi = x.hs >= 6, k = x.cd + '|' + hi + '|' + x.gia; (m[k] = m[k] || { cd: x.cd, hi: hi, gia: x.gia, n: 0 }).n++; });
+    var m = {}; o.ds.forEach(function (x) { var pd = x.cd === 'Phụ đạo', hi = pd || x.hs >= 6, k = x.cd + '|' + hi + '|' + x.gia; (m[k] = m[k] || { cd: x.cd, pd: pd, hi: hi, gia: x.gia, n: 0 }).n++; });
     return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.n - a.n; });
   }
   var pad = function (n) { return ('0' + n).slice(-2); };
@@ -76,13 +76,13 @@
       el('div', { class: 'lg-who' }, [el('div', {}, [el('small', {}, ['Họ tên:']), el('b', {}, [o.ten])]), el('div', {}, [el('small', {}, ['Phân bổ buổi dạy:']), el('b', {}, ['Tổng ' + o.n + 'b (≥6 HS: ' + o.hi + 'b • <6 HS: ' + o.lo + 'b)'])])]),
       el('h4', {}, ['1. Tổng hợp theo cấp độ & mức sĩ số']),
       el('table', { class: 'lg-u' }, [el('thead', {}, [el('tr', {}, [th('', 'Cấp độ'), th('mid', 'Mức sĩ số'), th('mid', 'Số buổi'), th('n', 'Đơn giá'), th('n', 'Thành tiền')])]),
-        el('tbody', {}, groups(o).map(function (g) { return el('tr', {}, [td('', [el('b', {}, [g.cd])]), td('mid', [g.hi ? '≥ 6 HS' : '< 6 HS']), td('mid', [el('b', {}, [g.n])]), td('n', [vnd(g.gia)]), td('n t', [vnd(g.n * g.gia)])]); }))]),
+        el('tbody', {}, groups(o).map(function (g) { return el('tr', {}, [td('', [el('b', {}, [g.cd])]), td('mid', [g.pd ? 'Cố định' : g.hi ? '≥ 6 HS' : '< 6 HS']), td('mid', [el('b', {}, [g.n])]), td('n', [vnd(g.gia)]), td('n t', [vnd(g.n * g.gia)])]); }))]),
       el('h4', {}, ['2. Chi tiết từng buổi ' + (gv ? 'dạy' : 'trợ giảng')]),
       el('table', { class: 'lg-u x' }, [el('thead', {}, [el('tr', {}, [th('', '#'), th('', 'Ngày / Giờ'), th('', 'Lớp & Cấp độ'), th('mid', 'Sĩ số'), th('n', 'Thù lao')])]),
         el('tbody', {}, o.ds.map(function (x, i) {
           return el('tr', {}, [td('', [i + 1]), td('', [x.thu + ', ' + dm(x.ngay) + '/' + x.ngay.slice(0, 4), el('small', {}, [x.gio])]),
             td('', [el('b', {}, [x.lop]), x.buoi === '' ? '' : ' [B' + x.buoi + ']', el('small', {}, [el('em', {}, [x.cd]), x.phong ? ' • ' + x.phong : ''])]),
-            td('mid', [x.hs + ' HS', el('br'), el('span', { class: 'q' + (x.hs >= 6 ? '' : ' lo') }, [x.hs >= 6 ? '≥6' : '<6'])]),
+            td('mid', [x.hs + ' HS', el('br'), x.cd === 'Phụ đạo' ? null : el('span', { class: 'q' + (x.hs >= 6 ? '' : ' lo') }, [x.hs >= 6 ? '≥6' : '<6'])]),
             td('n', [vnd(x.gia + x.bonus + x.ct), x.bonus ? el('small', {}, ['gồm bonus ' + kk(x.bonus)]) : null, x.ct ? el('small', {}, ['cộng/trừ ' + vnd(x.ct)]) : null])]);
         }))]),
       el('div', { class: 'lg-sum' }, [row('Tổng số buổi dạy:', o.n + ' buổi'), row('Lương tiết dạy:', vnd(o.tiet)), row('Bonus Video & Cộng/Trừ khác:', vnd(o.bonus + o.ct)), row('TỔNG THỰC LÃNH:', vnd(o.tong), 'big'), el('em', {}, ['Bằng chữ: ', el('b', {}, [chu(o.tong) + ' chẵn'])])])]), foot()]);
@@ -104,7 +104,7 @@
           var b = null; if (open) { b = el('button', { class: 'lg-pb', type: 'button', 'aria-label': 'Phiếu lương ' + o.ten }, ['🖨 Phiếu lương']); b.onclick = function () { open(o); }; }
           return el('tr', {}, [td('', [el('span', { class: 'lg-nm' }, [o.ten]), el('span', { class: 'lg-vt' + (o.vt === 'TA' ? ' ta' : '') }, [o.vt]), o.ds.some(function (x) { return !x.ok; }) ? el('span', { class: 'lg-cx' }, [o.vt === 'TA' ? 'Chưa có đơn giá' : 'Chưa có LUONG GV']) : null, b]),
             td('', [el('b', {}, [o.n + 'b']), el('span', { class: 'lg-ch' }, [o.cham + '/' + o.n])]), cell('lg-g', '≥6 HS', [o.hi]), cell('lg-b', '<6 HS', [o.lo]),
-            td('lvc', [el('div', { class: 'lg-lv' }, groups(o).map(function (g) { return el('span', g.hi ? {} : { class: 'lo' }, [g.cd + (g.hi ? ' (≥6): ' : ' (<6): ') + g.n + 'b × ' + kk(g.gia)]); }))]),
+            td('lvc', [el('div', { class: 'lg-lv' }, groups(o).map(function (g) { return el('span', g.hi ? {} : { class: 'lo' }, [g.cd + (g.pd ? ': ' : g.hi ? ' (≥6): ' : ' (<6): ') + g.n + 'b × ' + kk(g.gia)]); }))]),
             cell('n', 'Lương tiết', [vnd(o.tiet)]), cell('n o', 'Bonus/khác', [vnd(o.bonus + o.ct)]), cell('n g sumc', 'Thực lãnh', [vnd(o.tong)])]);
         }))])]), foot()]);
   }

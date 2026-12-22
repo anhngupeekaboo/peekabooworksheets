@@ -857,7 +857,7 @@ function center_(d) {
 var LG_MIN = 6;
 var LG_LV = [[/TINYKIDS|TYNIKIDS/, 'Tinykids'], [/SMARTKIDS/, 'Smartkids'], [/SUPERKIDS/, 'Superkids'], [/PRE\s*-?\s*STARTERS/, 'Pre-Starters'],
   [/STARTERS/, 'Starters'], [/MOVERS/, 'Movers'], [/FLYERS/, 'Flyers'], [/(^|[^A-Z])KET(?![A-Z])/, 'KET'], [/(^|[^A-Z])PET(?![A-Z])/, 'PET'], [/(^|[^A-Z])FCE(?![A-Z])/, 'FCE'], [/(^|[^A-Z])CAE(?![A-Z])/, 'CAE']];
-var LG_ALL = 'Tất cả cấp độ', LG_KIDS = ['Tinykids', 'Smartkids', 'Superkids'];
+var LG_PD = 'Phụ đạo', LG_ALL = 'Tất cả cấp độ', LG_KIDS = ['Tinykids', 'Smartkids', 'Superkids'];
 function lgLevel_(s) { s = String(s).toUpperCase(); for (var i = 0; i < LG_LV.length; i++) if (LG_LV[i][0].test(s)) return LG_LV[i][1]; return LG_ALL; }
 /* tên gọn để so khớp: "MS MINH NGUYỆT" = "MS NGUYỆT", "MS LÊ PHƯƠNG" = "MS PHƯƠNG", "Ms P.Anh" = "MS PHƯƠNG ANH" */
 function lgName_(s) {
@@ -888,7 +888,7 @@ function lgSessions_(values, year, month) {
       out.push({ ngay: year + '-' + ('0' + month).slice(-2) + '-' + ('0' + dm[1]).slice(-2), thu: WD[String(head[c] || '').trim().toLowerCase()] || '',
         gio: cur[0] ? cur[0] + ' - ' + cur[1] : '', phong: String((values[r] || [])[c + 1] || '').trim(),
         lop: lm ? lm[1].toUpperCase().replace(/\s*-\s*/g, ' ').replace('TYNIKIDS', 'TINYKIDS').replace(/\s+/g, ' ').replace(/([A-D]) (\d)/, '$1$2') : (/BỔ TRỢ/i.test(one) ? one.replace(/\s+-\s.*$/, '') : one).replace(/\s*\[.*$/, '').trim(),
-        cd: lgLevel_(one), buoi: nums ? +nums[extra ? 0 : nums.length - 1].replace(/\D/g, '') : '', gv: gv, ta: ta ? ta[1] + ' TA' : '', hs: sm ? +sm[1] : 0, test: !extra && /\bTEST\b/i.test(cell), d15: /\[[^\]]*\b15\s*_?\s*(?:D|T|_)/i.test(one) });
+        cd: /PHỤ ĐẠO/i.test(one) ? LG_PD : lgLevel_(one), buoi: nums ? +nums[extra ? 0 : nums.length - 1].replace(/\D/g, '') : '', gv: gv, ta: ta ? ta[1] + ' TA' : '', hs: sm ? +sm[1] : 0, test: !extra && /\bTEST\b/i.test(cell), d15: /\[[^\]]*\b15\s*_?\s*(?:D|T|_)/i.test(one) });
     }
   }
   return out.sort(function (x, y) { return x.ngay < y.ngay ? -1 : x.ngay > y.ngay ? 1 : x.gio < y.gio ? -1 : x.gio > y.gio ? 1 : 0; });
@@ -929,7 +929,7 @@ function lgRates_(rows) {
   return m;
 }
 function lgRate_(rates, base, gv, cd, hs) {
-  var g = rates[gv] || {}, p = g[cd] || g[LG_ALL], i = hs >= LG_MIN ? 0 : 1;
+  var g = rates[gv] || {}, p = g[cd] || g[LG_ALL], i = cd === LG_PD || hs >= LG_MIN ? 0 : 1; /* phụ đạo: giá cố định (cột Từ 6 HS), không tính sĩ số */
   /* Tinykids, Smartkids, Superkids cùng nhóm mầm non: thiếu dòng nào thì lấy dòng còn lại */
   if (!p && LG_KIDS.indexOf(cd) >= 0) p = LG_KIDS.map(function (k) { return g[k]; }).filter(Boolean)[0];
   return p ? { gia: p[i], ok: true } : { gia: base[gv] || 0, ok: false };
