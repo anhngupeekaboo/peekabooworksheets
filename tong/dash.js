@@ -124,7 +124,7 @@
     wk.append(h2, box2);   /* lịch tuần: tab riêng 📅 Lịch dạy */
 
     function bar(c) {
-      var total = +((c.lop.match(/-(\d+)-/) || [])[1]) || 24, pct = Math.min(100, Math.round(100 * (c.buoi || 0) / total));
+      var total = (window.PKC && PKC.total(c)) || 24, pct = Math.min(100, Math.round(100 * (c.buoi || 0) / total));
       return el('div', { class: 'pd-bar' }, [el('i', {}, [el('b', { style: 'width:' + pct + '%;background:' + colOf(c.gv) })]), el('small', {}, ['Buổi ' + (c.buoi || 0) + '/' + total])]);
     }
     function paint() {

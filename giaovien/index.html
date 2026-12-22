@@ -20,7 +20,7 @@
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="cls.js?v=9"></script><script src="../office/board.js?v=1"></script><script src="../theme/avatar.js?v=1"></script>
+<script src="cls.js?v=10"></script><script src="../office/board.js?v=1"></script><script src="../theme/avatar.js?v=1"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -85,7 +85,8 @@
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr ph' }, [photo(j),
       el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Teacher portal']), el('h1', {}, ['Hello, ', el('span', {}, [j.gv])])]),
       el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]), main);
-    if (!j.classes.length) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
+    var ALL = !j.classes.length && window.parent !== window;
+    if (!j.classes.length && !ALL) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
     /* lớp có buổi học hôm nay lên đầu, sau đó các lớp theo buổi học kế tiếp gần nhất */
     var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], t0 = new Date().getDay();
     function wait(c) {
@@ -105,12 +106,24 @@
       /* Phiếu nhận xét: chỉ mở file Google của lớp (Drive); bản web không hiện cho giáo viên */
       var rp = c.fb ? el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []))
         : el('span', { class: 'pill', style: 'opacity:.6;cursor:default' }, ['Report card · no file yet'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []));
-      if (PKC.isEnded(c)) { rp.style.flex = '1'; rp.style.margin = '0'; var bt = pnxBtn(c, rp); links.push(el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }, bt ? [rp, bt] : [rp])); }
+      if (PKC.isEnded(c) && !ALL) { rp.style.flex = '1'; rp.style.margin = '0'; var bt = pnxBtn(c, rp); links.push(el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }, bt ? [rp, bt] : [rp])); }
       else links.push(rp);
       return links;
     }
     var board = el('div');
     main.append(board);
+    /* mở từ Dashboard (tài khoản Tổng không có lớp riêng): hiện tất cả các lớp, ô lớp giống trang giáo viên */
+    if (ALL) {
+      main.querySelector('h2').textContent = 'All classes';
+      var hn = app.querySelector('h1 span'); if (hn) hn.textContent = 'Peekaboo';
+      main.append(el('p', { class: 'no' }, ['Loading classes…']));
+      fetch(EP + '?list=1').then(function (r) { return r.json(); }).then(function (L) {
+        var cs = (L.classes || []).map(function (c) { c.level = c.level || String(c.lop).replace(/\s*\d+\s*$/, '').trim(); return c; });
+        var p = main.querySelector('p.no'); if (p) p.remove();
+        PKBoard(board, cs, { en: true, filter: true, teachers: (L.teachers || []).filter(Boolean), extra: extra, cardOpt: { noSoon: true } });
+      }).catch(function () { var p = main.querySelector('p.no'); if (p) p.textContent = 'Could not load classes.'; });
+      return;
+    }
     PKBoard(board, j.classes, { mine: true, en: true, filter: false, teachers: [j.gv], extra: extra, cardOpt: { noSoon: true } });
     /* giờ học + sĩ số lấy từ danh sách lớp chung (?list=1) */
     fetch(EP + '?list=1').then(function (r) { return r.json(); }).then(function (L) {
