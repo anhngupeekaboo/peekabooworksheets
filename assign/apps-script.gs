@@ -66,11 +66,19 @@ var TEACHERS = [['Ms. Trang', /TRANG/], ['Ms. Phương Anh', /P\.\s*ANH|PHƯƠNG
 var WD = { 'thứ hai': 'T2', 'thứ ba': 'T3', 'thứ tư': 'T4', 'thứ năm': 'T5', 'thứ sáu': 'T6', 'thứ bảy': 'T7', 'chủ nhật': 'CN' };
 var WD_ORDER = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 var LEVEL_RE = /((?:GRF\s*-?\s*)?(?:PRE\s*STARTERS|STARTERS|MOVERS|FLYERS|KET|PET|FCE|CAE|TINYKIDS|TYNIKIDS|SMARTKIDS|SUPERKIDS)\s*-?\s*[A-D]\s*\d+)/i;
+function hhmm_(v) { var m = String(v || '').match(/^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/); return m && +m[1] < 24 ? ('0' + m[1]).slice(-2) + ':' + (m[2] || '00') : ''; }
 function teacherOf_(t) { t = String(t).toUpperCase(); for (var i = 0; i < TEACHERS.length; i++) if (TEACHERS[i][1].test(t)) return TEACHERS[i][0]; return ''; }
 function parseSchedule_(values, year, month, map) {
   /* values: 1 tab tháng (hàng 1 = thứ, hàng 2 = "d -tháng m"); gộp vào map theo tên lớp */
   var head = values[0] || [], dates = values[1] || [], today = new Date(); today.setHours(0, 0, 0, 0);
   map = map || {};
+  /* giờ học theo hàng: cột A = giờ bắt đầu (ô gộp → lấy giờ hàng trên); ô A sai mà có giờ kết thúc ở B thì lùi 90 phút */
+  var rowT = [], cur = '';
+  for (var q = 0; q < values.length; q++) {
+    var a = hhmm_(values[q][0]), b = hhmm_(values[q][1]);
+    if (!a && b) { var mi = +b.slice(0, 2) * 60 + +b.slice(3) - 90; a = ('0' + Math.floor(mi / 60)).slice(-2) + ':' + ('0' + mi % 60).slice(-2); }
+    if (a) cur = a; rowT[q] = cur;
+  }
   for (var r = 2; r < values.length; r++) for (var c = 2; c < values[r].length; c++) {
     var cell = String(values[r][c] || ''); if (cell.indexOf('[') < 0) continue;
     var wd = WD[String(head[c] || '').trim().toLowerCase()]; if (!wd) continue;
@@ -82,10 +90,11 @@ function parseSchedule_(values, year, month, map) {
     var sm = lines[0].match(/^\s*(?:\[[^\]]*\]\s*)?(\d+)\s*_/), siso = sm ? +sm[1] : 0;
     var dm = String(dates[c] || '').match(/(\d+)\s*-\s*tháng\s*(\d+)/i), when = null;
     if (dm) { var mo = +dm[2], y = year + (mo < month - 6 ? 1 : mo > month + 6 ? -1 : 0); when = new Date(y, mo - 1, +dm[1]); }
-    var o = map[name] || (map[name] = { lop: name, gv: '', days: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0, hs: 0, _hw: -1 });
+    var o = map[name] || (map[name] = { lop: name, gv: '', days: {}, gt: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0, hs: 0, _hw: -1 });
     if (siso && (when ? +when : 0) >= o._hw) { o.hs = siso; o._hw = when ? +when : 0; }
     if (!o.gv) o.gv = gv;
     o.days[wd] = 1;
+    if (rowT[r] && (!o.gt[wd] || (when ? +when : 0) >= (o.gt[wd][1] || 0))) o.gt[wd] = [rowT[r], when ? +when : 0];
     if (when) { if (+when > o.last) o.last = +when; if (+when <= +today && n > o.buoi) o.buoi = n; }
     else if (n > o.buoi) o.buoi = n;
     /* ô có chữ TEST = buổi test speaking: giữ ngày sắp tới gần nhất, và số buổi của lần test gần nhất đã qua */
@@ -101,7 +110,8 @@ function finishClasses_(map) {
     var o = map[k], d = o.days;
     return { lop: o.lop, gv: o.gv, buoi: o.buoi, last: o.last ? Utilities.formatDate(new Date(o.last), TZ, 'yyyy-MM-dd') : '',
       test: o.test ? Utilities.formatDate(new Date(o.test), TZ, 'yyyy-MM-dd') : '', lt: o.lt, hs: o.hs,
-      days: WD_ORDER.filter(function (x) { return d[x]; }).join(' – '), _last: o.last };
+      days: WD_ORDER.filter(function (x) { return d[x]; }).join(' – '), _last: o.last,
+      gio: WD_ORDER.reduce(function (g, x) { if (o.gt[x]) g[x] = o.gt[x][0]; return g; }, {}) };
   }).sort(function (a, b) { return a.lop.localeCompare(b.lop); });
 }
 function classList_() {
