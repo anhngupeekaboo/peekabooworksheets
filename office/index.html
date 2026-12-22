@@ -41,7 +41,7 @@
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
         if (back) { location.replace('../lesson-plan/'); return; }
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); pw.value = ''; var wb = app.querySelector('.wr.body'); if (wb) wb.prepend(PKPnx(EP, u, p)); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); pw.value = ''; var wb = app.querySelector('.wr.body'); PKPnx(EP, u, p); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
