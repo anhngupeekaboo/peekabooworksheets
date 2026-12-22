@@ -26,18 +26,18 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
 td a{color:#0b57d0}.new{background:#eaf7ea}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
-NAV = [('Trang chủ', '../'), ('Lesson plan', './'), ('Bài tập Kids', '../kids/'), ('Giáo viên', '../giaovien/')]
+NAV = [('Home', '../'), ('Teaching Map', './'), ('Kids exercises', '../kids/'), ('Teachers', '../giaovien/')]
 BOO = '../cambridge/assets/mascot/glasses.png'
 FOOT = '''<footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>'''
 
 
 def page(title, body, css=''):
     nav = ''.join(f'<a{' class="on"' if i == 1 else ''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
-    return (f'<!doctype html><html lang="vi" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
-            f'<link rel="stylesheet" href="../theme/cam.css?v=1">{"<style>" + css + "</style>" if css else ""}</head><body>'
+            f'<link rel="stylesheet" href="../theme/cam.css?v=2">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
-            f'<nav aria-label="Menu chính">{nav}</nav></div></header>{body}{FOOT}'
+            f'<nav aria-label="Main menu">{nav}</nav></div></header>{body}{FOOT}'
             f'<script src="../assign/assign.js" defer></script></body></html>')
 
 
@@ -62,6 +62,7 @@ def build():
             return next((u for u in units if u['from'] <= a <= u['to']), None)
         rows, last = '', None
         days = spec['days']
+        rng_all = f"Day {days[0]['day'].split('-')[0]} – {days[-1]['day'].split('-')[-1]}"
         for k, d in enumerate(days):
             hub = open(os.path.join(ROOT, 'kids', slug, 'day' + d['day'], 'index.html')).read()
             m = re.search(r'<p class="lead">(.*?)</p>', hub); words = html.unescape(m.group(1)) if m else ''
@@ -80,23 +81,23 @@ def build():
             base = f"../kids/{slug}/day{d['day']}/"
             ls = ''.join(f'<li>{E_(b)} – {E_(n)}</li>' for b, n in names)
             rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
-                     f'<td class=new><a href="{base}">Bài online Day {d["day"]}</a><ul class=ls>{ls}</ul><a href="{base}{slug}-day{d["day"]}.pdf">PDF in</a></td></tr>')
-        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Lesson plan 2027</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← Tất cả cấp độ</a><a class="pill" href="{SHEET.format(sheet)}">Sheet Lesson plan 2027</a><a class="pill" href="../kids/{slug}/">Bài tập online {E_(name_of(book))}</a></div>'
+                     f'<td class=new><a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul><a href="{base}{slug}-day{d["day"]}.pdf">PDF to print</a></td></tr>')
+        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{SHEET.format(sheet)}">Lesson plan 2027 sheet</a><a class="pill" href="../kids/{slug}/">Online exercises {E_(name_of(book))}</a></div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN 2027", "PEEKABOO ENGLISH CENTER")}'
-                f'<tr><td class=h2 colspan=5>{E_(book)} · {len(days)} buổi có bài tập · <a href="{SHEET.format(sheet)}">Sheet</a></td></tr>'
-                f'<tr><th>DAY</th><th>NỘI DUNG · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS UPDATE 2027</th></tr>{rows}</table></div></main>')
+                f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all} · <a href="{SHEET.format(sheet)}">Sheet</a></td></tr>'
+                f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS UPDATE 2027</th></tr>{rows}</table></div></main>')
         open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan 2027', body, CSS))
-        cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{len(days)} buổi</p>'
-                       f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="../kids/{slug}/">Bài tập online</a></div>')
+        cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
+                       f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="../kids/{slug}/">Online exercises</a></div>')
     groups = ''
     for g, pre in GROUPS:
         lv = ''.join(c for sl, c in cards.items() if sl.startswith(pre))
         groups += f'<section id="{g.lower()}" class="g"><h2>{g}</h2><div class="lv">{lv}</div></section>'
-    body = ('<section class="hero"><div class="wr"><div class="txt"><span class="tag">Dành cho giáo viên Peekaboo</span><h1>Lesson plan <span>2027</span></h1>'
-            '<p class="chip">From TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Chọn cấp độ</a><a class="btn white" href="../giaovien/">Cổng giáo viên</a></div></div>'
-            f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Học sinh Peekaboo" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
-            f'<main class="wr body" id="cap-do"><h2 class="t">Mình dạy cấp độ nào hôm nay?</h2><div class="gg">{groups}</div></main>')
-    open(os.path.join(out, 'index.html'), 'w').write(page('Lesson plan 2027', body))
+    body = ('<section class="hero"><div class="wr"><div class="txt"><span class="tag">For Peekaboo teachers</span><h1>Peekaboo <span>Teaching Map</span></h1>'
+            '<p class="chip">Lesson plan 2027 · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a></div></div>'
+            f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
+            f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div></main>')
+    open(os.path.join(out, 'index.html'), 'w').write(page('Teaching Map', body))
     print('ok', len(LEVELS), 'levels')
 
 

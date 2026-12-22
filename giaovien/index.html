@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="vi" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Cổng giáo viên · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
-<link rel="stylesheet" href="../theme/cam.css?v=1">
+<title>Teacher portal · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<link rel="stylesheet" href="../theme/cam.css?v=2">
 <style>body{-webkit-user-select:none;user-select:none}</style></head><body>
-<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Menu chính"><a href="../">Trang chủ</a><a href="../lesson-plan/">Lesson plan</a><a href="../kids/">Bài tập Kids</a><a class="on" href="../giaovien/">Giáo viên</a></nav></div></header>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a href="../lesson-plan/">Teaching Map</a><a href="../kids/">Kids exercises</a><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
 <div id="app" class="app">
 <section class="hero"><div class="wr">
- <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Cổng <span>giáo viên</span></h1><p class="chip">Lesson plan và phiếu nhận xét</p><p class="say">Chúc thầy cô một ngày dạy thật vui!</p></div>
+ <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Teacher <span>portal</span></h1><p class="chip">Lesson plans and report cards</p><p class="say">Have a wonderful day of teaching!</p></div>
  <div class="lgn"><img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171">
  <form class="box" id="f">
-  <label for="gv">Giáo viên</label>
-  <select id="gv" required><option value="">– Chọn tên –</option></select>
-  <label for="pw">Mật khẩu</label>
+  <label for="gv">Teacher</label>
+  <select id="gv" required><option value="">– Choose your name –</option></select>
+  <label for="pw">Password</label>
   <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
   <div class="err" id="err" role="alert"></div>
-  <button class="btn" type="submit">Đăng nhập</button>
+  <button class="btn" type="submit">Log in</button>
  </form></div>
 </div></section>
 </div>
@@ -31,41 +31,57 @@
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && /^[spcu]$/i.test(e.key)) e.preventDefault(); });
   function el(t, a, kids) { var e = document.createElement(t); for (var k in a || {}) e.setAttribute(k, a[k]); (kids || []).forEach(function (c) { e.append(c); }); return e; }
   function login(gv, p) {
-    err.textContent = 'Đang kiểm tra…';
+    err.textContent = 'Checking…';
     return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: gv, pw: p }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) { err.textContent = j.error || 'Sai tên hoặc mật khẩu.'; sessionStorage.removeItem('pk-portal'); return; }
+        if (!j.ok) { err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : !j.error || /mật khẩu/.test(j.error) ? 'Wrong name or password.' : j.error; sessionStorage.removeItem('pk-portal'); return; }
         sessionStorage.setItem('pk-portal', JSON.stringify([gv, p])); show(j);
       })
-      .catch(function () { err.textContent = 'Chưa kết nối được. Cô thử lại sau ít phút nhé.'; });
+      .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
+  }
+  /* tổng số buổi 1 khoá theo file Lịch dạy: Starters trở xuống 24 buổi, Movers trở lên 30 buổi */
+  function total(c) {
+    var l = String(c.level || c.lop).toUpperCase();
+    return /STARTERS|KIDS/.test(l) ? 24 : /MOVERS|FLYERS|KET|PET/.test(l) ? 30 : 0;
+  }
+  function lessons(c) {
+    var n = +c.buoi || 0, t = total(c);
+    if (!t) return n ? [el('p', { class: 'ln' }, ['Lessons done: ', el('b', {}, [n])])] : [];
+    if (n > t) t = n;
+    return [el('p', { class: 'ln' }, ['Lessons done: ', el('b', {}, [n + ' / ' + t])]),
+      el('div', { class: 'pg', 'aria-hidden': 'true' }, [el('i', { style: 'width:' + Math.round(n / t * 100) + '%' })])];
+  }
+  function daysEn(d) {
+    var W = { T2: 'Mon', T3: 'Tue', T4: 'Wed', T5: 'Thu', T6: 'Fri', T7: 'Sat', CN: 'Sun' };
+    return String(d || '').replace(/T[2-7]|CN/g, function (x) { return W[x]; });
   }
   function ended(c) {
     if (!c.last) return [];
     var d = new Date(c.last + 'T00:00:00'), now = new Date(); now.setHours(0, 0, 0, 0);
     if (d >= now) return [];
     var hide = new Date(+d + 7 * 864e5);
-    return [el('p', { style: 'color:#c0392b' }, ['Đã kết khoá · lesson plan ẩn sau ' + hide.getDate() + '/' + (hide.getMonth() + 1)])];
+    return [el('p', { style: 'color:#c0392b' }, ['Course finished · hidden after ' + hide.getDate() + ' ' + hide.toLocaleString('en', { month: 'short' })])];
   }
   function show(j) {
     app.innerHTML = '';
-    var out = el('button', { class: 'pill', type: 'button' }, ['Đăng xuất']);
+    var out = el('button', { class: 'pill', type: 'button' }, ['Log out']);
     out.onclick = function () { sessionStorage.removeItem('pk-portal'); location.reload(); };
-    var main = el('div', { class: 'wr body' }, [el('div', { class: 'hd2' }, [el('h2', {}, ['Lớp đang dạy']), out])]);
+    var main = el('div', { class: 'wr body' }, [el('div', { class: 'hd2' }, [el('h2', {}, ['My classes']), out])]);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
-      el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Cổng giáo viên']), el('h1', {}, ['Chào ', el('span', {}, [j.gv])])]),
+      el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Teacher portal']), el('h1', {}, ['Hello, ', el('span', {}, [j.gv])])]),
       el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]), main);
-    if (!j.classes.length) { main.append(el('p', {}, ['Tháng này chưa có lớp nào của cô trong file Lịch dạy.'])); return; }
+    if (!j.classes.length) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.'])); return; }
     var g = el('div', { class: 'cls' });
     j.classes.forEach(function (c) {
       var links = [];
       if (c.plan) links.push(el('a', { class: 'pill solid', href: c.plan, target: '_blank', rel: 'noopener' }, ['Lesson plan ' + c.level]));
-      if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Bài tập online']));
-      if (!links.length) links.push(el('span', { class: 'no' }, ['Chưa có lesson plan cho cấp ' + c.level]));
-      links.push(el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Phiếu nhận xét (Web)']));
-      if (c.fb) links.push(el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Phiếu nhận xét (Drive)']));
+      if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Online exercises']));
+      if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
+      links.push(el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Report card (Web)']));
+      if (c.fb) links.push(el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card (Drive)']));
       g.append(el('div', { class: 'cc' }, [el('h3', {}, [c.lop]),
-        el('p', {}, [c.days || '', c.days && c.buoi ? el('br') : '', c.buoi ? 'Đã học ' + c.buoi + ' buổi' : ''])].concat(ended(c), links)));
+        el('p', {}, [daysEn(c.days)])].concat(lessons(c), ended(c), links)));
     });
     main.append(g);
   }
