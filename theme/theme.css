@@ -19,14 +19,15 @@ html.pkt body{position:relative;isolation:isolate;min-height:100vh;box-sizing:bo
 .pkt-awn{--pt-yel:#32469D;position:absolute;left:0;right:0;top:0;border-top:10px solid var(--pt-yel);box-sizing:content-box;z-index:1}
 
 /* tên trung tâm ở đầu trang làm bài, thông tin liên hệ ở cuối trang */
-.pkt-name{position:absolute;left:0;right:0;top:0;height:38px;background:var(--pt-navy);color:var(--pt-yel);display:grid;place-items:center;font:800 21px/1 "Baloo 2",Nunito,sans-serif;letter-spacing:.06em}
-html.pkt-sk .pkt-awn{top:36px;border-top-width:2px}
+.pkt-name{position:absolute;left:0;right:0;top:0;height:var(--pt-nh);background:var(--pt-navy);color:var(--pt-yel);display:grid;place-items:center;font:800 clamp(27px,8vw,44px)/1 "Baloo 2",Nunito,sans-serif;letter-spacing:.06em}
+html.pkt-sk{--pt-nh:clamp(50px,13vw,68px)}
+html.pkt-sk .pkt-awn{top:calc(var(--pt-nh) - 2px);border-top-width:2px}
 .pkt-foot{position:absolute;left:0;right:0;bottom:0;height:var(--pt-foot);box-sizing:border-box;padding:10px 16px;background:var(--pt-navy);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center;font:700 16px/1.45 Nunito,"Segoe UI",sans-serif}
 .pkt-foot p{margin:0;text-wrap:balance}.pkt-foot a{color:var(--pt-yel)}.pkt-foot p:last-child{font-size:14px;color:#D5DCF5}
 
 /* ---------- Kids / SuperKids (sk.css) ---------- */
 html.pkt-sk{--pk:var(--pt-navy);--pk2:var(--pt-navy2);--navy:var(--pt-navy);--sky:#FFF6CF}
-html.pkt-sk body{font-family:"Baloo 2",Nunito,"Trebuchet MS",system-ui,sans-serif;padding-top:60px;padding-bottom:calc(170px + var(--pt-foot))}
+html.pkt-sk body{font-family:"Baloo 2",Nunito,"Trebuchet MS",system-ui,sans-serif;padding-top:calc(var(--pt-nh) + 22px);padding-bottom:calc(170px + var(--pt-foot))}
 html.pkt-sk .pkt-hills{height:240px}
 html.pkt-sk .main{padding-bottom:24px}
 html.pkt-sk .top img.lg{box-shadow:0 3px 0 var(--pt-shade)}

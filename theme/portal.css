@@ -31,3 +31,5 @@ html.pkt-gv .main>.bar .btn.gray{margin-left:auto;background:#EEF2FC;border-colo
 html.pkt-gv .stu{border-color:#C9D3EE}html.pkt-gv .stu.on{border-color:var(--pt-yel2);background:#FFFBEA}
 html.pkt-gv .card label,html.pkt-gv .main>.bar label{color:var(--pt-soft);font-weight:700}
 html.pkt-gv .card input,html.pkt-gv .card select,html.pkt-gv .card textarea{border-color:#C9D3EE}
+/* cổng giáo viên không có dòng tên trung tâm: rèm sát mép trên */
+html.pkt-gv{--pt-nh:26px}html.pkt-gv .pkt-awn{top:0;border-top-width:10px}
