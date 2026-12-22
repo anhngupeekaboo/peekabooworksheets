@@ -275,6 +275,7 @@ function doPost(e) {
   if (d.type === 'results') return json_(results_(d));
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
   if (d.type === 'pnx_save') return json_(pnxSave_(d));
+  if (d.type === 'center') return json_(center_(d));
   var name = clean_(d.name, 60), nick = clean_(d.nick, 30);
   /* học sinh chọn tên từ danh sách lớp: đổi sang họ tên đầy đủ trong DS HS */
   try { rosterOf_(d.cls || '').some(function (x) { if (x[1] === name && x[2] === nick) { name = clean_(x[0], 60); return true; } }); } catch (err) {}
@@ -673,4 +674,72 @@ function wsStats_(ss, lop, thang) {
     out[k].w = weeks.map(function (_, i) { var c = out[k].w[i]; return c ? { n: c.n, pct: c.pn ? Math.round(100 * c.ps / c.pn) : null } : null; });
   });
   return { weeks: weeks, students: out };
+}
+
+/* ===== Trang tổng (office/, tài khoản "Tổng" và "Văn phòng"): dữ liệu file QUAN LY TRUNG TAM, thay dần Peekaboo CRM =====
+   Đăng nhập "Tổng" hoặc "Văn phòng" (auth_) → Học sinh, Lớp, Giáo viên, Chương trình.
+   Doanh thu, lương, chấm công cần thêm mã riêng: dòng "Doanh thu" trong tab "🔐 Tài khoản GV" của file bảo mật
+   (mã không nằm trong code; sai 5 lần khoá 15 phút). Không đọc tab USERS_AUTH, AUDIT_LOG, BACKUP_LOG. */
+var CENTER_ROLES = { 'Tổng': 'admin', 'Văn phòng': 'office' };
+function money_(s) { var n = String(s == null ? '' : s).replace(/[^\d-]/g, ''); return n && n !== '-' ? +n : 0; }
+function dmy_(s) {
+  var m = String(s || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (!m) return '';
+  var y = +m[3]; if (y < 100) y += 2000;
+  return y + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+}
+function rowsOf_(ss, name, cols, start) {
+  var sh = ss.getSheetByName(name); if (!sh) return [];
+  var n = sh.getLastRow() - start + 1;
+  return n > 0 ? sh.getRange(start, 1, n, cols).getDisplayValues() : [];
+}
+function center_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var role = CENTER_ROLES[clean_(d.gv, 60)];
+  if (!role) return { ok: false, error: 'Tài khoản này không xem được dữ liệu trung tâm.' };
+  var ss = SpreadsheetApp.openById(DSHS_ID), admin = false;
+  if (d.pin != null && d.pin !== '') {
+    var e2 = auth_({ gv: 'Doanh thu', pw: d.pin });
+    if (e2) return { ok: false, pinError: e2 };
+    admin = true;
+  }
+  /* Học sinh: DS HS A–V */
+  var hs = rowsOf_(ss, 'DS HS', 22, 2).filter(function (r) { return r[2] || r[7]; }).map(function (r) {
+    return { stt: r[0], dk: dmy_(r[1]), ten: r[2], ns: r[3], ph: r[4], sdt: r[5], nghe: r[6], lop: r[7], gv: r[8],
+      hp: money_(r[9]), giam: money_(r[10]), tl: money_(r[11]), phai: money_(r[12]), da: money_(r[13]), con: money_(r[14]),
+      ttl: r[15], ct: r[16], nam: r[17], note: r[18], tths: r[19], gt: r[20], dc: r[21] };
+  });
+  /* Lớp: DS CHUONG TRINH A–N (A = mã lớp, khớp cột CLASS của DS HS) */
+  var count = {};
+  hs.forEach(function (h) { var k = h.lop.trim(); if (!k) return; var c = count[k] || (count[k] = { n: 0, no: 0 }); c.n++; if (h.con > 0) c.no++; });
+  var lop = rowsOf_(ss, 'DS CHUONG TRINH', 14, 2).filter(function (r) { return r[0]; }).map(function (r) {
+    var c = count[r[0].trim()] || { n: 0, no: 0 };
+    return { id: r[0], ct: r[1], buoi: +r[2] || 0, tl: money_(r[3]), hp: money_(r[4]), giam: r[5], gv: r[8], tt: r[9], ten: r[10],
+      d1: dmy_(r[11]), d2: dmy_(r[12]), kt: dmy_(r[13]), hs: c.n, no: c.no };
+  });
+  /* Chương trình + danh sách GV, VP: SETTING */
+  var st = rowsOf_(ss, 'SETTING', 11, 2), ct = [], gvs = [], vp = [];
+  st.forEach(function (r) {
+    if (r[0]) ct.push({ id: r[0], ten: r[1], buoi: +r[2] || 0, hp: money_(r[3]), tl: money_(r[4]) });
+    if (r[6]) gvs.push({ ten: r[6], buoi: admin ? money_(r[7]) : '' });
+    if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
+  });
+  var out = { ok: true, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  if (admin) {
+    var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
+    /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
+    out.cc = rowsOf_(ss, 'CHAM_CONG_LOG', 14, 2).map(function (r) {
+      return { t: r[0], ngay: dmy_(r[1]), ca: r[2], lop: r[3], cd: r[4], buoi: r[5], gv: r[6], ss: +r[7] || 0, vang: +r[8] || 0,
+        bonus: money_(r[9]), ct: money_(r[10]), ta: r[12], note: r[13] };
+    }).filter(function (x) { return x.ngay && x.ngay.slice(0, 7) >= from; });
+    /* Thu: KHOAN THU A–G; Chi: KHOAN CHI A–E */
+    var thu = rowsOf_(ss, 'KHOAN THU', 7, 2).map(function (r) { return { ngay: dmy_(r[0]), nguoi: r[1], id: r[2], nd: r[3], phai: money_(r[4]), da: money_(r[5]), hd: r[6] }; }).filter(function (x) { return x.ngay; });
+    var chi = rowsOf_(ss, 'KHOAN CHI', 5, 2).map(function (r) { return { ngay: dmy_(r[0]), nd: r[1], tien: money_(r[2]), nguoi: r[3], note: r[4] }; }).filter(function (x) { return x.ngay; });
+    var mon = {};
+    thu.forEach(function (x) { var m = mon[x.ngay.slice(0, 7)] || (mon[x.ngay.slice(0, 7)] = { thu: 0, chi: 0 }); m.thu += x.da; });
+    chi.forEach(function (x) { var m = mon[x.ngay.slice(0, 7)] || (mon[x.ngay.slice(0, 7)] = { thu: 0, chi: 0 }); m.chi += x.tien; });
+    out.thang = mon;
+    out.thu = thu.filter(function (x) { return x.ngay.slice(0, 7) >= from; });
+    out.chi = chi.filter(function (x) { return x.ngay.slice(0, 7) >= from; });
+  }
+  return out;
 }

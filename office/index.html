@@ -12,7 +12,7 @@
   <label for="acc">Account</label>
   <select id="acc"><option value="Văn phòng">Office (Văn phòng)</option><option value="Tổng">Center (Tổng)</option></select>
   <label for="pw">Password</label>
-  <input id="pw" type="password" autocomplete="current-password" required>
+  <input id="pw" type="password" autocomplete="off" required>
   <div class="err" id="err" role="alert"></div>
   <button class="btn" type="submit">Log in</button>
  </form></div>
@@ -21,6 +21,7 @@
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
 <script src="../giaovien/cls.js?v=5"></script>
+<script src="center.js?v=1"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -41,7 +42,7 @@
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
         if (back) { location.replace('../lesson-plan/'); return; }
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); pw.value = ''; if (u === 'Tổng' && window.PKCenter) PKCenter.mount(app.querySelector('.wr.body'), EP, u, p); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
@@ -129,7 +130,8 @@
   }
 
   document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); login(acc.value, pw.value.trim()); });
-  try { var s = JSON.parse(sessionStorage.getItem(OF) || 'null'); if (s) { acc.value = s.u; login(s.u, s.p); } } catch (e) {}
+  /* không tự đăng nhập lại: mỗi lần mở trang phải nhập mật khẩu (sessionStorage chỉ để 📤 Giao bài ở tab bài tập mở từ đây) */
+  try { var s = JSON.parse(sessionStorage.getItem(OF) || 'null'); if (s) acc.value = s.u; } catch (e) {}
 })();
 </script>
 </body></html>
