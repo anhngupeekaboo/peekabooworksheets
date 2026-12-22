@@ -100,24 +100,45 @@
   }
 
   /* ---------- 0. FLASHCARD ---------- */
-  function flash() {
+  /* hình cho thẻ chưa có ảnh: assets/pics/map.json (từ → "tên hình" hoặc "hình+hình", hoặc đường dẫn ảnh trong kids/) */
+  let PICS = {};
+  const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+  const picsOf = c => {
+    if (c.img) return [I(c.img)];
+    const v = PICS[c.word.split(/\s+[–—]\s+/)[0].toLowerCase().trim().replace(/[.!?]+$/, '')];
+    return !v ? [] : v.startsWith('kids/') ? [C.root + '../' + v] : v.split('+').map(n => C.root + 'assets/pics/' + n + '.webp');
+  };
+  /* chữ to nhất có thể mà không tràn khung, tối đa 3 dòng */
+  function fitWord(w) {
+    const max = w.parentElement.parentElement.classList.contains('noimg') ? 150 : 116, top = Math.min(max, innerWidth * .2);
+    for (let s = top; s >= 30; s -= 4) { w.style.fontSize = s + 'px'; if (w.scrollWidth <= w.clientWidth && w.offsetHeight <= s * 1.08 * (s > 64 ? 2 : 3) + 4) break; }
+  }
+  async function flash() {
     const L = C.cards; let i = 0; total = L.length;
     const seen = new Set();
+    if (L.some(c => !c.img)) try { PICS = await (await fetch(C.root + 'assets/pics/map.json')).json(); } catch (e) {}
     const show = async () => {
       const c = L[i]; seen.add(i); setProg(seen.size, L.length);
       stage.innerHTML = '';
-      const im = c.img ? el('img', { class: 'big', src: I(c.img), alt: c.word, style: 'height:min(46vh,380px);cursor:pointer' }) : null;
-      const b1 = spk(c.audio), b2 = c.sent ? spk(c.sent) : null;
-      if (im) im.addEventListener('click', () => say(c.audio, b1));
-      put(im, el('div', { class: 'word', style: im ? '' : 'font-size:clamp(40px,8vw,72px);margin-top:4vh' }, c.word),
-        c.vi ? el('div', { class: 'vi', style: 'text-align:center;font-size:22px' }, c.vi) : null,
-        el('div', { class: 'nav' }, b1, c.sentText ? el('span', { style: 'font-size:24px;color:#555;max-width:760px;text-align:center' }, c.sentText) : null, b2),
-        el('div', { class: 'nav' },
-          el('button', { class: 'btn gray', on: { click: () => { if (i > 0) { i--; show(); } } } }, '◀'),
-          el('span', { style: 'font-size:22px' }, `${i + 1} / ${L.length}`),
-          i < L.length - 1 ? el('button', { class: 'btn', on: { click: () => { i++; show(); } } }, '▶')
-            : el('button', { class: 'btn green', on: { click: () => { score = total; finish(false); } } }, '✔ Xong')));
-      await say(c.audio, b1); if (c.sent) { await wait(250); await say(c.sent, b2); }
+      let [word, tail] = c.word.split(/\s+[–—]\s+/), vi = c.vi;
+      if (tail && VI.test(tail) && !VI.test(word)) vi = vi || tail; else word = c.word;
+      const src = picsOf(c), b1 = spk(c.audio), b2 = c.sent ? spk(c.sent, true) : null;
+      const pic = src.length ? el('div', { class: 'fc-p n' + src.length }, src.map(u => el('img', { src: u, alt: '' }))) : null;
+      const w = el('div', { class: 'fc-w' }, word);
+      const card = el('div', { class: 'fc' + (pic ? '' : ' noimg') }, pic,
+        el('div', { class: 'fc-t' }, w, vi ? el('div', { class: 'fc-v' }, vi) : null, b1,
+          c.sentText ? el('div', { class: 'fc-s' }, c.sentText, b2) : null));
+      if (pic) {
+        pic.addEventListener('click', () => say(c.audio, b1));
+        pic.querySelectorAll('img').forEach(m => m.addEventListener('error', () => { pic.remove(); card.classList.add('noimg'); fitWord(w); }));
+      }
+      put(card, el('div', { class: 'nav' },
+        el('button', { class: 'btn gray', 'aria-label': 'Thẻ trước', on: { click: () => { if (i > 0) { i--; show(); } } } }, '◀'),
+        el('span', { style: 'font-size:22px' }, `${i + 1} / ${L.length}`),
+        i < L.length - 1 ? el('button', { class: 'btn', 'aria-label': 'Thẻ sau', on: { click: () => { i++; show(); } } }, '▶')
+          : el('button', { class: 'btn green', on: { click: () => { score = total; finish(false); } } }, 'Xong')));
+      fitWord(w); if (document.fonts) document.fonts.ready.then(() => fitWord(w)); onresize = () => w.isConnected && fitWord(w);
+      await say(c.audio, b1); if (c.sent && w.isConnected) { await wait(250); if (w.isConnected) await say(c.sent, b2); }
     };
     show();
   }

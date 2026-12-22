@@ -248,7 +248,7 @@ def gram_qs(d):
 def gram_lessons(d):
     import base64
     enc = lambda o: base64.b64encode(json.dumps(o, ensure_ascii=False).encode()).decode()[::-1]
-    return [('Grammar – ' + title, {'type': 'gram', 'ins_en': 'Read the grammar table first, then do the exercise.', 'ins_vi': '📌 Đọc bảng lý thuyết rồi bấm "Vào làm bài". Nộp bài → làm lại câu sai (có gợi ý) → xem đáp án và giải thích.', 'ins_audio': '',
+    return [('Grammar – ' + title, {'type': 'gram', 'ins_en': 'Read the grammar table first, then do the exercise.', 'ins_vi': 'Đọc bảng lý thuyết rồi bấm "Vào làm bài". Nộp bài → làm lại câu sai (có gợi ý) → xem đáp án và giải thích.', 'ins_audio': '',
                                      'theory': [list(r) for r in theory],
                                      'questions': [{'text': q['text'], 'options': [{'text': o} for o in q['options']],
                                                     'z': enc({'a': q['answer'], 'h': q['hint'], 'e': q['explain']})} for q in qs]})
@@ -353,7 +353,7 @@ def write_day(spec, d, items, L):
             cfg=json.dumps(c, ensure_ascii=False)))
     cards = ''.join(f'<a class="ls" href="bai-{n + 1}/"><span class="ic">{ICON[c["type"]]}</span><b>Bài {n + 1}</b><span>{t}</span></a>'
                     for n, (t, c) in enumerate(L))
-    res = f'<div class="res"><a href="{spec["slug"]}-day{d["day"]}.pdf" download>📄 Tải PDF bài tập in</a></div>'
+    res = f'<div class="res"><a href="{spec["slug"]}-day{d["day"]}.pdf" download>Tải PDF bài tập in</a></div>'
     title = f'Day {d["day"].replace("-", " – ")} · {d["title"]}'
     open(os.path.join(base_dir, 'index.html'), 'w').write(HUB.format(
         title=html.escape(title), book=spec['book'], sk='../../../superkids/', rt='../../../',

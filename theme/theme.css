@@ -9,12 +9,10 @@ html.pkt{background:none}
 html.pkt body{position:relative;min-height:100vh;box-sizing:border-box;background:var(--pt-sky2);padding-bottom:210px}
 .pkt-sky{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,var(--pt-sky) 0,#FFEB94 38%,var(--pt-sky2) 100%)}
 .pkt-hills{position:absolute;left:0;right:0;bottom:0;height:290px;z-index:-1;pointer-events:none;background:url(img/hills.svg) center bottom/auto 100% repeat-x}
-.pkt-boo{position:absolute;right:max(4vw,16px);bottom:26px;z-index:-1;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
-.pkt-boo img{height:128px;width:auto;display:block;order:2}
-.pkt-boo b{order:1;background:#fff;color:var(--pt-navy);font:800 18px/1.2 "Baloo 2",Nunito,sans-serif;border-radius:18px 18px 4px 18px;padding:8px 14px;margin-bottom:70px}
-.pkt-boo b:empty{display:none}
-.pkt-boo.hop img{animation:pkt-hop .7s ease-out 2}
-@keyframes pkt-hop{40%{transform:translateY(-26px) rotate(-4deg)}}
+.pkt-boo{position:absolute;right:max(4vw,16px);bottom:26px;z-index:-1;pointer-events:none;animation:pkt-walk 26s ease-in-out infinite}
+.pkt-boo img{height:128px;width:auto;display:block;transform-origin:50% 100%;animation:pkt-hop 1.1s ease-in-out infinite}
+@keyframes pkt-walk{0%,8%,92%,100%{transform:none}46%,58%{transform:translateX(calc(-1*min(58vw,820px)))}}
+@keyframes pkt-hop{0%,100%{transform:rotate(-4deg)}25%,75%{transform:translateY(-12px)}50%{transform:rotate(4deg)}}
 /* mái hiên lượn sóng: navy trên nền vàng (menu lesson plan nền navy thì mái vàng) */
 .pkt-awn{height:16px;pointer-events:none;
  background:radial-gradient(circle at 20px -4px,var(--pt-yel) 0 20px,transparent 20.5px) 0 0/40px 16px repeat-x}
@@ -33,12 +31,13 @@ html.pkt-sk .ls,html.pkt-sk .dy,html.pkt-sk .res a{border:3px solid var(--pt-lin
 html.pkt-sk .lessons,html.pkt-sk .days{gap:20px}
 html.pkt-sk .ls span:not(.ic),html.pkt-sk .dy p{color:var(--pt-soft)}
 html.pkt-sk .res{padding:4px}
+html.pkt-sk .ls .ic{display:none}
 
 @media (max-width:640px){
- .pkt-boo img{height:96px}.pkt-boo b{font-size:16px;margin-bottom:54px}
+ .pkt-boo img{height:96px}
  html.pkt body{padding-bottom:170px}.pkt-hills{height:230px}
 }
-@media (prefers-reduced-motion:reduce){.pkt-boo.hop img{animation:none}}
+@media (prefers-reduced-motion:reduce){.pkt-boo,.pkt-boo img{animation:none}}
 @media print{.pkt-sky,.pkt-hills,.pkt-boo,.pkt-awn{display:none!important}
  html.pkt body{background:#fff;padding-top:0;padding-bottom:0}
  html.pkt .card,html.pkt-sk .stage{box-shadow:none}}

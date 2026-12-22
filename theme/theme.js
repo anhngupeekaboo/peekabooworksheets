@@ -17,18 +17,9 @@
   el('pkt-sky', body.firstChild);
   el('pkt-hills');
 
-  /* mascot trên đồi: hợp với kỹ năng của bài */
-  var t = (document.title + ' ' + ((document.querySelector('h1') || {}).textContent || '')).toLowerCase();
-  var pose = root.getAttribute('data-boo') || (/listen|nghe|dictation|phát âm/.test(t) ? 'music' : /writ|viết/.test(t) ? 'write' : /read|đọc|r&w/.test(t) ? 'read' : /flashcard|vocab|từ vựng/.test(t) ? 'english' : /grammar|công thức|ngữ pháp/.test(t) ? 'think' : 'cheer');
-  var boo = el('pkt-boo'), img = document.createElement('img'), say = document.createElement('b');
-  img.alt = ''; img.src = BASE + 'img/' + pose + '.webp'; boo.appendChild(img); boo.appendChild(say);
-
-  /* chấm điểm xong: mascot đổi nét mặt theo kết quả */
-  document.addEventListener('pk:score', function (e) {
-    var d = e.detail || {}, r = d.total ? d.score / d.total : 0;
-    if (!d.total) return;
-    img.src = BASE + 'img/' + (r >= .8 ? 'trophy' : r >= .5 ? 'glasses' : 'fight') + '.webp';
-    say.textContent = r >= .8 ? 'Giỏi lắm!' : r >= .5 ? 'Tốt lắm, thêm chút nữa nhé!' : 'Cố lên, thử lại nhé!';
-    boo.classList.remove('hop'); void boo.offsetWidth; boo.classList.add('hop');
-  });
+  /* 1 mascot đi dạo trên đồi (chuyển động trong theme.css) */
+  var boo = el('pkt-boo'), img = document.createElement('img');
+  img.alt = ''; img.src = BASE + 'img/' + (root.getAttribute('data-boo') || 'cheer') + '.webp'; boo.appendChild(img);
+  /* chấm điểm xong đã có mascot khen / cổ vũ của sk.js: ẩn mascot này để không lặp */
+  document.addEventListener('pk:score', function () { boo.style.display = 'none'; });
 })();

@@ -6,7 +6,9 @@ html.pkt-gv .btn.gray{background:#fff;color:var(--pt-navy);border-color:#fff;box
 .top .cr a{color:var(--pt-navy2);font-weight:800}
 /* đăng nhập: mascot ló đầu trên khung */
 .box{position:relative;max-width:440px;margin:120px auto 30px;background:#fff;border:3px solid var(--pt-line);border-radius:30px;padding:26px;box-shadow:0 8px 0 var(--pt-shade)}
-.box .peekin{position:absolute;left:50%;bottom:100%;width:150px;height:112px;object-fit:cover;object-position:top;transform:translateX(-50%)}
+.box .peekin{position:absolute;left:50%;bottom:100%;width:150px;height:112px;object-fit:cover;object-position:top;transform:translateX(-50%);animation:pk-in 5s ease-in-out infinite}
+@keyframes pk-in{0%,100%{object-position:0 0}50%{object-position:0 26px}}
+@media (prefers-reduced-motion:reduce){.box .peekin{animation:none}}
 .box label{display:block;margin:12px 0 4px;color:var(--pt-navy2);font-weight:800}
 .box select,.box input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid #C9D3EE;border-radius:14px;background:#fff;color:var(--pt-ink);-webkit-user-select:text;user-select:text}
 .box select:focus,.box input:focus{outline:3px solid var(--pt-yel);border-color:var(--pt-navy)}
@@ -16,7 +18,6 @@ html.pkt-gv .btn.gray{background:#fff;color:var(--pt-navy);border-color:#fff;box
 .cls{display:grid;gap:26px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .cc{position:relative;background:#fff;border:2px solid var(--c);border-radius:70px 70px 24px 24px;padding:0 18px 20px;box-shadow:0 8px 0 var(--pt-shade);overflow:hidden}
 .cc h3{margin:0 -18px 12px;background:var(--c);color:var(--t);font-size:22px;line-height:1.2;text-align:center;padding:20px 34px 12px}
-.cc .cm{float:right;width:84px;height:auto;margin:-4px -6px 4px 8px}
 .cc p{margin:0 0 10px;color:var(--pt-soft);font-size:16px}
 .cc a{clear:both;display:flex;align-items:center;min-height:44px;margin-top:8px;background:#FFF6CF;border:2px solid #FFE58A;border-radius:14px;padding:6px 14px;text-decoration:none;color:var(--pt-navy2);font-weight:800;font-size:16px}
 .cc a:hover{background:var(--pt-yel);border-color:var(--pt-yel)}
