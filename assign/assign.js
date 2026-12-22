@@ -227,7 +227,7 @@
       var page = ROOT + 'noidung/' + m[1] + '/' + u.n + '.html';
       holder.innerHTML = '<h4>🎤 Thuyết trình & video mẫu · ' + esc(u.topic) + '</h4><div class="pka-pr">' +
         u.pres.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '<p>…</p></div>' +
-        '<div class="pka-vg">🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club cho cô xem với nha. Cố gắng lên!</div><div class="pka-row">' +
+        '<div class="pka-vg">🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club - Binh Duong cho cô xem với nha. Cố gắng lên!</div><div class="pka-row">' +
         '<a class="pka-b" href="' + page + '#presentation">📄 Xem cả bài thuyết trình</a>' +
         (u.sh ? '<a class="pka-b pka-shd" href="' + ROOT + 'noidung/' + m[1] + '/' + u.n + '-shadowing/">🎤 Luyện Shadowing từng câu</a>' : '') +
         (u.vids || []).map(function (v) { return '<a class="pka-b pka-vd" target="_blank" rel="noopener" href="' + esc(v[1]) + '">▶ ' + esc(v[0]) + '</a>'; }).join('') +
@@ -273,7 +273,7 @@
       return box;
     }
     var tg = hashtags();
-    box.innerHTML = '<div class="pka-s1">🎉 Xong hết rồi! 📸 Chụp màn hình → đăng nhóm <b>Children English Club</b></div>' +
+    box.innerHTML = '<div class="pka-s1">🎉 Xong hết rồi! 📸 Chụp màn hình → đăng nhóm <b>Children English Club - Binh Duong</b></div>' +
       (tg ? '<pre class="pka-tags"></pre>' : '') + '<div class="pka-row pka-sr"></div>';
     var r = box.querySelector('.pka-sr');
     if (tg) { box.querySelector('.pka-tags').textContent = tg; var cp = el('button', { type: 'button', class: 'pka-b pka-cp' }); cp.textContent = 'Copy hashtag'; cp.onclick = function () { copy(tg, cp); }; r.appendChild(cp); }
