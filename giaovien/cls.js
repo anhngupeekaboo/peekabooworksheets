@@ -69,9 +69,10 @@
     return null;
   }
   function soonTag(c) { var x = soon(c); return x ? [el('div', { class: 'nx nx-' + x.k, title: x.k === 'mk' ? 'Lesson 29 of 30' : '' }, [x.t])] : []; }
-  function card(c, links) {
+  /* opt.noSoon: trang giáo viên không hiện thông báo test (⏰ Tomorrow / 📍 Today) cho gọn */
+  function card(c, links, opt) {
     return el('div', { class: 'cc' }, [el('div', { class: 'top tst-first' }, testTag(c).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))]
-      .concat(soonTag(c), lessons(c), ended(c), resBox(c), links));
+      .concat(opt && opt.noSoon ? [] : soonTag(c), lessons(c), ended(c), resBox(c), links));
   }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
   var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
