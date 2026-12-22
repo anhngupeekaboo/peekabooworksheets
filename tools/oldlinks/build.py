@@ -374,7 +374,7 @@ def main():
         if only and c['level'] not in only: continue
         level = c['level']
         secs = split_sections(c['text'])
-        newtext = c['text']
+        newtext = c['text']; rep = {}; hubs = []
         for si, (day, lines) in enumerate(secs):
             if not day:
                 day = c.get('day') or f"r{c['row']}"
@@ -388,15 +388,15 @@ def main():
                 build_day(level, day, folder, lines)
             mp = MAPS[folder]
             for u, nu in mp.items():
-                newtext = newtext.replace(u, nu)
+                newtext = newtext.replace(u, nu); rep[u] = nu
             # thêm Trang tổng sau dòng DAY đầu tiên của phần
             hub = f'Trang tổng: {GH}{folder}/'
             first = next((ln for ln in lines if ln.strip()), '')
             if hub not in newtext and first:
-                newtext = newtext.replace(first, first.rstrip() + '\n' + hub, 1)
+                newtext = newtext.replace(first, first.rstrip() + '\n' + hub, 1); hubs.append([first, hub])
         # dọn ?wwmethod=link còn sót
         newtext = newtext.replace('?wwmethod=link', '')
-        cells.append({**{k: c[k] for k in ('level', 'sid', 'tab', 'cell')}, 'new': newtext})
+        cells.append({**{k: c[k] for k in ('level', 'sid', 'tab', 'cell')}, 'new': newtext, 'rep': sorted(rep.items(), key=lambda x: -len(x[0])), 'hubs': hubs})
     json.dump(cells, open('/tmp/lk/cells.json', 'w'), ensure_ascii=False, indent=0)
     if MEDIA and TTS:
         seen = {}; [seen.setdefault(j[2], j) for j in TTS]
