@@ -75,7 +75,16 @@
     main.append(g);
   }
   f.addEventListener('submit', function (e) { e.preventDefault(); login(sel.value, pw.value.trim()); });
-  try { var s = JSON.parse(sessionStorage.getItem('pk-portal') || 'null'); if (s) { sel.value = s[0]; login(s[0], s[1]); } } catch (e) {}
+
+  /* mở trong Peekaboo Dashboard: trang tổng gửi phiên Tổng (chỉ trong bộ nhớ) để vào thẳng, không hỏi mật khẩu */
+  if (window.parent !== window) {
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || e.source !== window.parent || !e.data || !e.data.pkAuto) return;
+      login(e.data.pkAuto.u, e.data.pkAuto.p);
+    });
+    window.parent.postMessage({ pkReady: 1 }, location.origin);
+  }
+  if (window.parent === window) try { var s = JSON.parse(sessionStorage.getItem('pk-portal') || 'null'); if (s) { sel.value = s[0]; login(s[0], s[1]); } } catch (e) {}
 })();
 </script>
 </body></html>

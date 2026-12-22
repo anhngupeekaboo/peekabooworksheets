@@ -41,6 +41,10 @@
     back.onclick = function () { home.hidden = false; holder.hidden = true; fwrap.hidden = true; back.style.display = 'none'; scrollTo(0, 0); };
     /* mở trang Văn phòng / Giáo viên / Teaching Map ngay trong Dashboard (khung nhúng, không chuyển trang) */
     var frames = {};
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || !e.data || !e.data.pkReady) return;
+      Object.keys(frames).forEach(function (k) { if (frames[k].contentWindow === e.source) e.source.postMessage({ pkAuto: { u: u, p: p } }, location.origin); });
+    });
     function frame(url) {
       home.hidden = true; holder.hidden = true; fwrap.hidden = false; back.style.display = '';
       Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== url; });

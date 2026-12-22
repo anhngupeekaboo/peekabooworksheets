@@ -128,6 +128,15 @@
   }
 
   document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); login(acc.value, pw.value.trim()); });
+
+  /* mở trong Peekaboo Dashboard: trang tổng gửi phiên Tổng (chỉ trong bộ nhớ) để vào thẳng, không hỏi mật khẩu */
+  if (window.parent !== window) {
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || e.source !== window.parent || !e.data || !e.data.pkAuto) return;
+      login(e.data.pkAuto.u, e.data.pkAuto.p);
+    });
+    window.parent.postMessage({ pkReady: 1 }, location.origin);
+  }
   /* không tự đăng nhập lại: mỗi lần mở trang phải nhập mật khẩu (sessionStorage chỉ để 📤 Giao bài ở tab bài tập mở từ đây) */
   try { var s = JSON.parse(sessionStorage.getItem(OF) || 'null'); if (s) acc.value = s.u; } catch (e) {}
 })();
