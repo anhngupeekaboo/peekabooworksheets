@@ -114,11 +114,7 @@ def build():
         body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="../kids/{slug}/">Online exercises {E_(name_of(book))}</a></div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
-<<<<<<< Updated upstream
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
-=======
-                f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS UPDATE</th></tr>{rows}</table></div></main>')
->>>>>>> Stashed changes
         open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan', body, CSS))
         cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
                        f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="../kids/{slug}/">Online exercises</a></div>')
@@ -128,11 +124,7 @@ def build():
         lv = ''.join(c for sl, c in cards.items() if sl.startswith(pre))
         groups += f'<section id="{g.lower()}" class="g"><h2>{g}</h2><div class="lv">{lv}</div></section>'
     body = ('<section class="hero"><div class="wr"><div class="txt"><span class="tag">For Peekaboo teachers</span><h1>Peekaboo <span>Teaching Map</span></h1><p class="slo">Happy teachers, happy kids!</p>'
-<<<<<<< Updated upstream
             '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
-=======
-            '<p class="chip">Lesson plans · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
->>>>>>> Stashed changes
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
             '<script src="../giaovien/cls.js?v=2"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
