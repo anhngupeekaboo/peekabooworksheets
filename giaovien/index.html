@@ -53,32 +53,29 @@
   }
   /* lớp đã kết khoá: hạn phiếu nhận xét = buổi cuối + 7 ngày; cô bấm Hoàn thành → văn phòng xác nhận */
   function dm(s) { var p = String(s).split(/[-\s]/); return +p[2] + '/' + +p[1]; }
-  function pnxBox(c) {
+  function pnxInfo(c) {
     var p = c.last.split('-'), han = new Date(+p[0], p[1] - 1, +p[2] + 7), now = new Date(); now.setHours(0, 0, 0, 0);
-    var left = Math.round((han - now) / 864e5), hs = han.getDate() + '/' + (han.getMonth() + 1);
-    var box = el('div', { class: 'pnx', style: 'flex-basis:100%;margin-top:8px;padding:10px 12px;border-radius:14px;font-weight:700;' });
-    function paint(x) {
-      box.textContent = '';
-      if (x) {
-        box.style.background = '#e6fff6'; box.style.border = '2px solid #00a884';
-        box.append('✅ Report cards completed on ' + dm(x.done) + (x.xn ? ' · confirmed by the office' : ' · waiting for the office to confirm'));
-        return;
-      }
-      box.style.background = left < 0 ? '#ffe9e6' : '#fff7d6'; box.style.border = '2px solid ' + (left < 0 ? '#d63031' : '#F5931E');
-      var b = el('button', { class: 'pill solid', type: 'button', style: 'margin-left:8px' }, ['✔ Mark report cards complete']);
-      b.onclick = function () {
-        if (!confirm('Have you finished all report cards for ' + c.lop + '?')) return;
-        b.disabled = true; b.textContent = 'Sending…';
-        var s = JSON.parse(sessionStorage.getItem('pk-portal') || '[]');
-        fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'pnx_done', gv: s[0], pw: s[1], lop: c.lop }) })
-          .then(function (r) { return r.json(); })
-          .then(function (j) { if (!j.ok) throw j; c.pnx = { done: j.done || new Date().toISOString().slice(0, 10) }; paint(c.pnx); })
-          .catch(function () { b.disabled = false; b.textContent = '✔ Mark report cards complete'; alert('Could not send. Please try again.'); });
-      };
-      box.append('📝 Report card deadline: ' + hs + (left < 0 ? ' · ' + -left + ' day(s) late' : left === 0 ? ' · today' : ' · ' + left + ' day(s) left'), b);
-    }
-    paint(c.pnx);
-    return box;
+    return { left: Math.round((han - now) / 864e5), hs: han.getDate() + '/' + (han.getMonth() + 1) };
+  }
+  /* dòng chữ nhỏ ngay trên nút Report card: hạn phiếu / đã hoàn thành */
+  function pnxNote(c) {
+    var i = pnxInfo(c), x = c.pnx;
+    var t = x ? '✅ done ' + dm(x.done) + (x.xn ? ' · confirmed' : ' · waiting for office') : 'due ' + i.hs + ' · ' + (i.left < 0 ? -i.left + 'd late' : i.left === 0 ? 'today' : i.left + 'd left');
+    return el('small', { style: 'display:block;font-size:11px;font-weight:700;line-height:1.1;color:' + (x ? '#00a884' : i.left < 0 ? '#d63031' : '#A65F00') }, [t]);
+  }
+  function pnxBtn(c, pill) {
+    if (c.pnx) return null;
+    var b = el('button', { class: 'pill', type: 'button', style: 'font-size:13px;padding:4px 12px;flex:0 0 auto;width:auto;margin:0', title: 'Mark report cards complete' }, ['✔ Done']);
+    b.onclick = function () {
+      if (!confirm('Have you finished all report cards for ' + c.lop + '?')) return;
+      b.disabled = true; b.textContent = '…';
+      var s = JSON.parse(sessionStorage.getItem('pk-portal') || '[]');
+      fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'pnx_done', gv: s[0], pw: s[1], lop: c.lop }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j.ok) throw j; c.pnx = { done: j.done || new Date().toISOString().slice(0, 10) }; pill.querySelector('small').replaceWith(pnxNote(c)); b.remove(); })
+        .catch(function () { b.disabled = false; b.textContent = '✔ Done'; alert('Could not send. Please try again.'); });
+    };
+    return b;
   }
   function show(j) {
     app.innerHTML = '';
@@ -102,9 +99,10 @@
       if (plan) links.push(el('a', { class: 'pill solid', href: plan, target: '_blank', rel: 'noopener' }, ['Lesson plan ' + c.level]));
       if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Online exercises']));
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
-      links.push(el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Report card (Web)']));
+      var rp = el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Report card (Web)'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []));
+      if (PKC.isEnded(c)) { rp.style.flex = '1'; rp.style.margin = '0'; var bt = pnxBtn(c, rp); links.push(el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }, bt ? [rp, bt] : [rp])); }
+      else links.push(rp);
       if (c.fb) links.push(el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card (Drive)']));
-      if (PKC.isEnded(c)) links.push(pnxBox(c));
       (wait(c) === 0 && !PKC.isEnded(c) ? todayG : g).append(PKC.card(c, links, { noSoon: true }));
     });
     if (todayG.children.length) main.append(el('h2', { class: 't' }, ['Today']), todayG);
