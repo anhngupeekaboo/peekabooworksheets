@@ -66,4 +66,32 @@ ok('sang năm mới: danh sách lớp và bảng lương đọc đúng tab 2027'
   assert.equal(x.g.lichTabName_('2027', '01'), 'THANG 1.2027'); var r = x.post({ type: 'luong', gv: 'Tổng', pw: 'thu', pin: 'thu', thang: '2027-01' }); assert(r.ok, r.error); assert(r.ds.some(function (p) { return p.ten === 'MS LAN' && p.n > 10; })); assert(x.post({ type: 'luong', gv: 'Tổng', pw: 'thu', pin: 'thu', thang: '2026-12' }).ok);
 });
 ok('thêm giáo viên: nhận đúng tên, không nhầm Ms. Lan', function () { var r = call(x, { type: 'lich_gv', web: 'ms lan anh', ten: 'MS LAN ANH' }); assert(r.ok, r.error); x.g.LICH_GVM = null; assert.equal(x.g.teacherOf_('MS LAN ANH'), 'Ms. lan anh'); assert.equal(x.g.teacherOf_('MS LAN'), 'Ms. Lan'); assert(!call(x, { type: 'lich_gv', web: 'Ms. Lan', ten: 'MS LAN' }).ok); });
+
+/* ---------- Lịch văn phòng ---------- */
+var v = G.make(Date.parse('2026-12-23T09:00:00+07:00')), hoai = [], q, luu;
+for (var i = 1; i < 35; i++) hoai.push([L.lcAdd('2026-11-30', i), 1, [['08:00', '11:30'], ['14:00', '21:00']], 'mau']);
+G.vpMonth(v.vp, 'THANG 11', '2026-11-01', 35, [['2026-11-30', 0, [['14:00', '21:00']]], ['2026-11-10', 2, [['17:30', '21:00']]]]);
+G.vpMonth(v.vp, 'THANG 12', '2026-11-30', 35, hoai.concat([['2026-11-30', 0, [['14:00', '21:00']]], ['2026-11-30', 2, [['17:00', '21:00']], 'mau'], ['2026-12-22', 0, [['07:30', '11:30'], ['16:30', '21:00']]], ['2026-12-23', 2, [['17:30', '']]], ['2026-12-24', 2, [['14:00', '21:00']]], ['2027-01-02', 3, [['07:30', '11:30']]]]));
+function dv(x) { return JSON.stringify(x.vp.s.map(function (s) { var o = {}, b = {}; Object.keys(s.v).sort().forEach(function (k) { if (s.v[k] !== '') o[k] = s.v[k]; }); Object.keys(s.f.bg).sort().forEach(function (k) { if (s.f.bg[k] !== '#ffffff') b[k] = s.f.bg[k]; }); return [s.name, o, b, Object.keys(s.f.note).filter(function (k) { return s.f.note[k]; }).map(function (k) { return s.f.note[k]; })]; })); }
+function at(o, d, ten) { return o.o.filter(function (c) { return c.d === d && c.ten === ten; })[0]; }
+function put(d, ten, moi) { var c = at(q, d, ten); return { d: d, ten: ten, cu: c ? c.s : '', moi: moi }; }
+var v0 = dv(v);
+ok('lịch văn phòng: đọc đúng ca, người lương tháng, ca thiếu giờ ra', function () {
+  q = call(v, { type: 'vp' }); assert(q.ok, q.error); assert.equal(at(q, '2026-12-22', 'QUYNH').s, '07:30-11:30, 16:30-21:00'); assert.equal(at(q, '2026-12-22', 'Ms Hoài').s, '~08:00-11:30, 14:00-21:00'); assert.deepEqual(Object.keys(q.thang), ['Ms Hoài']); assert.equal(at(q, '2026-12-23', 'VY').s, '17:30-');
+  var m = v.g.vpMonth_(2026, 12); assert(!m.ca.some(function (c) { return !/\/12\/2026$/.test(c.ngay); })); assert.deepEqual(JSON.parse(JSON.stringify(m.loi)), [{ ngay: '23/12/2026', ten: 'VY', o: '17:30' }]); assert.equal(m.ca.filter(function (c) { return c.ten === 'QUYNH'; }).reduce(function (a, c) { return a + c.gio; }, 0), 8.5); assert.equal(dv(v), v0);
+});
+ok('lịch văn phòng: Văn phòng chỉ xem, giờ sai không ghi', function () {
+  assert(v.post({ type: 'vp', gv: 'Văn phòng', pw: 'thu' }).ok); assert(!v.post({ type: 'vp', gv: 'Ms. Lan', pw: 'thu' }).ok); assert(!v.post({ type: 'vp_save', gv: 'Văn phòng', pw: 'thu', ch: [put('2026-12-24', 'QUYNH', { g: [['14:00', '21:00']] })] }).ok); assert(!v.post({ type: 'vp_undo', gv: 'Văn phòng', pw: 'thu', id: 2 }).ok);
+  [[['21:00', '14:00']], [['14:00', '16:00'], ['16:00', '21:00']], [['14:05', '21:00']], [['=1', '21:00']], []].forEach(function (g) { assert(!call(v, { type: 'vp_save', ch: [put('2026-12-24', 'QUYNH', { g: g })] }).ok); }); assert(!call(v, { type: 'vp_save', ch: [put('2026-12-24', 'AI ĐÓ', { g: [['14:00', '21:00']] })] }).ok); assert.equal(dv(v), v0);
+});
+ok('lịch văn phòng: sửa ca, OFF, người lương tháng chỉ tô màu, tuần tháng 1 tạo tab mới', function () {
+  luu = [put('2026-12-22', 'QUYNH', { g: [['14:00', '21:00']] }), put('2026-12-24', 'VY', { g: [['14:00', '21:00']], off: 'ốm' }), put('2026-12-25', 'Ms Hoài', { g: [['08:00', '11:30']] }), put('2027-01-05', 'VY', { g: [['17:30', '21:00']] })];
+  var r = call(v, { type: 'vp_save', viec: 'thử', ch: luu }); assert(r.ok, r.error); q = r; var s = v.vp.getSheetByName('THANG 12'), c = 2 + 24 * 5 + 2;
+  assert.equal(at(q, '2026-12-22', 'QUYNH').s, '14:00-21:00'); assert.equal(at(q, '2026-12-24', 'VY').s, 'OFF·ốm·14:00-21:00'); for (var i = 5; i < 61; i++) assert.equal(s.get(i, c), ''); assert.equal(s.f.line['4,' + c], 'line-through');
+  assert.equal(at(q, '2026-12-25', 'Ms Hoài').s, '~08:00-11:30'); for (i = 5; i < 61; i++) assert.equal(s.get(i, 2 + 25 * 5 + 1), '');
+  var j = v.vp.getSheetByName('THANG 1.2027'); assert(j); assert.equal(j.get(3, 2), '28/12/2026'); assert.equal(at(q, '2027-01-05', 'VY').s, '17:30-21:00'); assert.equal(at(q, '2027-01-02', 'V.ANH TA').s, '07:30-11:30'); assert.equal(at(q, '2027-01-02', 'Ms Hoài').s, '~08:00-11:30, 14:00-21:00');
+  assert.equal(v.g.vpMonth_(2026, 12).off[0].why, 'ốm'); assert(!call(v, { type: 'vp_save', ch: luu }).ok);
+});
+ok('lịch văn phòng: hoàn tác trở về như cũ', function () { var r = call(v, { type: 'vp_undo', id: q.log[0].id }); assert(r.ok, r.error); var a = JSON.parse(dv(v)), b = JSON.parse(v0); assert.deepEqual(a[0], b[0]); assert.deepEqual(a[1], b[1]); assert(!call(v, { type: 'vp_undo', id: q.log[0].id }).ok); });
+ok('lịch văn phòng: ngày giáp tháng ghi cả 2 tab', function () { q = call(v, { type: 'vp' }); var r = call(v, { type: 'vp_save', ch: [put('2026-11-30', 'QUYNH', { g: [['15:00', '20:00']] })] }); assert(r.ok, r.error); assert.equal(v.vp.getSheetByName('THANG 11').get(35, 2 + 29 * 5), '15:00'); assert.equal(v.vp.getSheetByName('THANG 12').get(35, 2), '15:00'); });
 console.log(n + ' phần đều đạt');

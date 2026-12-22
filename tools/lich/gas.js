@@ -1,17 +1,17 @@
 /* Google Sheets giả lập, đủ cho assign/apps-script.gs chạy trong Node (không mạng, không file thật). Dữ liệu trong này là bịa. */
 var fs = require('fs'), path = require('path'), vm = require('vm');
 var THU = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-function Sheet(book, name, nr, nc) { this.b = book; this.name = name; this.nr = nr; this.nc = nc; this.v = {}; this.f = { bg: {}, line: {}, color: {} }; this.merge = []; }
+function Sheet(book, name, nr, nc) { this.b = book; this.name = name; this.nr = nr; this.nc = nc; this.v = {}; this.f = { bg: {}, line: {}, color: {}, note: {} }; this.merge = []; }
 function disp(x) { return x == null ? '' : x instanceof Date ? x.getDate() + ' -tháng ' + (x.getMonth() + 1) : String(x); }
 Sheet.prototype = {
   getName: function () { return this.name; }, setName: function (n) { if (this.b.getSheetByName(n)) throw new Error('trùng tên tab'); this.name = n; return this; },
   key: function (r, c) { return r + ',' + c; },
-  get: function (r, c) { var x = this.v[this.key(r, c)]; if (x && x.thu) { var d = this.v[this.key(2, c)]; return d instanceof Date ? THU[d.getDay()] : ''; } return disp(x); },
+  get: function (r, c) { var x = this.v[this.key(r, c)]; if (x && x.thu) { var d = this.v[this.key(2, c)]; return d instanceof Date ? THU[d.getDay()] : ''; } if (this.vp && x instanceof Date) return x.getDate() + '/' + (x.getMonth() + 1) + '/' + x.getFullYear(); if (this.vp && typeof x === 'number') { var q = Math.round(x * 1440); return ('0' + (q / 60 | 0)).slice(-2) + ':' + ('0' + q % 60).slice(-2); } return disp(x); },
   getLastColumn: function () { var m = 0; for (var k in this.v) if (this.v[k] !== '') m = Math.max(m, +k.split(',')[1]); return m; }, getLastRow: function () { var m = 0; for (var k in this.v) if (this.v[k] !== '') m = Math.max(m, +k.split(',')[0]); return m; },
   getMaxColumns: function () { return this.nc; }, getMaxRows: function () { return this.nr; }, insertColumnsAfter: function (a, n) { this.nc += n; }, setFrozenRows: function () {}, getIndex: function () { return this.b.s.indexOf(this) + 1; },
   getDataRange: function () { return this.getRange(1, 1, Math.max(1, this.getLastRow()), Math.max(1, this.getLastColumn())); },
   appendRow: function (a) { this.getRange(this.getLastRow() + 1, 1, 1, a.length).setValues([a]); return this; },
-  copyTo: function (b) { var s = b.insertSheet('Bản sao của ' + this.name, b.s.length); s.nr = this.nr; s.nc = this.nc; s.v = Object.assign({}, this.v); for (var k in this.f) s.f[k] = Object.assign({}, this.f[k]); s.merge = this.merge.slice(); return s; },
+  copyTo: function (b) { var s = b.insertSheet('Bản sao của ' + this.name, b.s.length); s.nr = this.nr; s.nc = this.nc; s.v = Object.assign({}, this.v); for (var k in this.f) s.f[k] = Object.assign({}, this.f[k]); s.merge = this.merge.slice(); s.vp = this.vp; return s; },
   getRange: function (r, c, h, w) { h = h || 1; w = w || 1; if (r < 1 || c < 1 || r + h - 1 > this.nr || c + w - 1 > this.nc) throw new Error('ngoài phạm vi ' + this.name + ' ' + [r, c, h, w]); return new Range(this, r, c, h, w); }
 };
 function Range(s, r, c, h, w) { this.s = s; this.r = r; this.c = c; this.h = h; this.w = w; }
@@ -24,6 +24,7 @@ Range.prototype = {
   all: function (k, a) { this.chk(a); var s = this.s; this.map(function (r, c, i, j) { s.f[k][s.key(r, c)] = a[i][j]; }); return this; }, one: function (k, x) { return this.all(k, this.map(function () { return x; })); },
   setFontLine: function (x) { return this.one('line', x); }, setFontLines: function (x) { return this.all('line', x); }, setFontColor: function (x) { return this.one('color', x); }, setFontColors: function (x) { return this.all('color', x); }, setBackground: function (x) { return this.one('bg', x); }, setBackgrounds: function (x) { return this.all('bg', x); },
   getBackgrounds: function () { var s = this.s; return this.map(function (r, c) { return s.f.bg[s.key(r, c)] || '#ffffff'; }); }, setFontWeight: function () { return this; }, setNumberFormat: function () { return this; },
+  getNotes: function () { var s = this.s; return this.map(function (r, c) { return s.f.note[s.key(r, c)] || ''; }); }, setNote: function (x) { return this.one('note', x); }, clearNote: function () { return this.one('note', ''); }, clearContent: function () { return this.setValue(''); },
   getMergedRanges: function () { var t = this; return this.s.merge.filter(function (m) { return m[0] >= t.r && m[0] < t.r + t.h && m[1] >= t.c && m[1] < t.c + t.w; }).map(function (m) { return new Range(t.s, m[0], m[1], m[2], m[3]); }); }
 };
 function Book(id) { this.id = id; this.s = []; }
@@ -53,6 +54,16 @@ function make(now) {
   vm.createContext(g); vm.runInContext(fs.readFileSync(path.join(__dirname, '../../assign/apps-script.gs'), 'utf8'), g);
   var sec = (B[g.SECRET_ID] = new Book('BAO MAT')), a = sec.insertSheet('🔐 Tài khoản GV'); [['', ''], ['', ''], ['Tổng', 'thu'], ['Văn phòng', 'thu'], ['Doanh thu', 'thu'], ['Ms. Lan', 'thu']].forEach(function (r, i) { a.getRange(i + 1, 1, 1, 2).setValues([r]); });
   B[g.DSHS_ID] = new Book('DS HS'); var lich = (B[g.SCHED_ID] = new Book('LỊCH DẠY 2026(updated)'));
-  return { g: g, lich: lich, act: act, props: props, cache: cache, setNow: function (t) { T = t; }, post: function (o) { return JSON.parse(g.doPost({ postData: { contents: JSON.stringify(o) } }).t); }, list: function () { return JSON.parse(g.doGet({ parameter: { list: '1' } }).t); } };
+  var vp = (B[g.VP_ID] = new Book('LỊCH LÀM VIỆC TEAM VP'));
+  return { g: g, vp: vp, lich: lich, act: act, props: props, cache: cache, setNow: function (t) { T = t; }, post: function (o) { return JSON.parse(g.doPost({ postData: { contents: JSON.stringify(o) } }).t); }, list: function () { return JSON.parse(g.doGet({ parameter: { list: '1' } }).t); } };
 }
-module.exports = { make: make, month: month, CA: CA, CO: CO };
+/* tab tháng của Lịch văn phòng: mỗi ngày 5 cột, dòng 15 phút; ca = [[ngày, thứ tự người, [[vào, ra]], 'mau' nếu chỉ tô màu]] */
+var VPC = ['#00ff00', '#ff00ff', '#e06666', '#cfe2f3', '#ed7d31'], VPN = ['QUYNH', 'Ms Hoài', 'VY', 'V.ANH TA', 'N.ANH TA'];
+function vpMonth(book, name, d0, n, ca) {
+  var s = book.insertSheet(name), p = d0.split('-'), hm = function (t) { return t.slice(0, 2) * 60 + +t.slice(3); }; s.nc = 176; s.vp = 1;
+  for (var i = 0; i < n; i++) { s.v['3,' + (2 + i * 5)] = new Date(+p[0], p[1] - 1, +p[2] + i); VPN.forEach(function (x, j) { s.v['4,' + (2 + i * 5 + j)] = x; }); }
+  for (var r = 0; r < 56; r++) s.v[(5 + r) + ',1'] = (450 + r * 15) / 1440;
+  (ca || []).forEach(function (c) { var k = Math.round((Date.parse(c[0]) - Date.parse(d0)) / 864e5); if (k < 0 || k >= n) return; var col = 2 + k * 5 + c[1]; c[2].forEach(function (g) { var a = (hm(g[0]) - 450) / 15 + 5, b = g[1] ? (hm(g[1]) - 450) / 15 + 5 : a; for (var r = a; r <= b; r++) s.f.bg[r + ',' + col] = VPC[c[1]]; if (!c[3]) { s.v[a + ',' + col] = hm(g[0]) / 1440; if (g[1]) s.v[b + ',' + col] = hm(g[1]) / 1440; } }); });
+  return s;
+}
+module.exports = { vpMonth: vpMonth, make: make, month: month, CA: CA, CO: CO };

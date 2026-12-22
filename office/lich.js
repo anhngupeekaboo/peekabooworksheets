@@ -27,8 +27,9 @@
   function pas(h, k) { var n = parseInt(h.slice(1), 16); return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map(function (x) { return Math.round(x + (255 - x) * k); }).join(',') + ')'; }
   function id(c) { return c.d + '|' + c.r; }
 
+  function css() { if (!document.getElementById('lc-css')) { var s = el('style', { id: 'lc-css' }); s.textContent = CSS; document.head.append(s); } }
   function mount(root, EP, u, p) {
-    if (!document.getElementById('lc-css')) { var s = el('style', { id: 'lc-css' }); s.textContent = CSS; document.head.append(s); }
+    css();
     root.textContent = '';
     var box = el('div', { class: 'lc' }), dlg = el('dialog', { class: 'lc-d' }), S = null, today = iso(new Date()), W = mon(today), gvSel = '', busy = false;
     root.append(box, dlg);
@@ -302,5 +303,5 @@
     load();
     return { reload: load };
   }
-  window.PKLich = { mount: mount };
+  window.PKLich = { mount: mount, css: css };
 })();
