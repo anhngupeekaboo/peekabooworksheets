@@ -33,6 +33,9 @@
     "00141e74e47446849aaff2e4bbb7f6c6",
     "c8013594054a4e95b0d5068b35f23611",
     "34bfd8167cd64227b943eb24f2e7e260"
+   ],
+   "gram": [
+    "st_thereis"
    ]
   },
   {
@@ -52,7 +55,10 @@
     "6f950d08ec7d4160a2a5d4031635cd55",
     "bff54ecced804e43b24f2c95b0c47ca5"
    ],
-   "review": true
+   "review": true,
+   "gram": [
+    "st_thereis"
+   ]
   },
   {
    "day": "5-6",
@@ -62,6 +68,9 @@
    "guids": [
     "1675acfbfbdd40c8adc0f61f36136661",
     "8f7e93823f2a4169b7719aed8d9e1ab3"
+   ],
+   "gram": [
+    "st_thereis"
    ]
   },
   {
@@ -74,7 +83,10 @@
     "6f950d08ec7d4160a2a5d4031635cd55",
     "bff54ecced804e43b24f2c95b0c47ca5"
    ],
-   "pres": true
+   "pres": true,
+   "gram": [
+    "st_thereis"
+   ]
   },
   {
    "day": "9-10",
@@ -86,6 +98,9 @@
     "9e09f88188e145fe8e9f5ec754c7ce8c",
     "805a2c754c3340a4ab757cd8d82b69b5",
     "677377e6c0014a4fb5371eb2222dd109"
+   ],
+   "gram": [
+    "st_can"
    ]
   },
   {
@@ -95,6 +110,9 @@
    "emoji": "🦆",
    "guids": [
     "01ecff7e3f5445208928084b1ce1882f"
+   ],
+   "gram": [
+    "st_can"
    ]
   },
   {
@@ -104,6 +122,9 @@
    "emoji": "🧗",
    "guids": [
     "1acf05abdcd04ef49d2772dc6dd4d98a"
+   ],
+   "gram": [
+    "st_can"
    ]
   },
   {
@@ -114,7 +135,10 @@
    "guids": [
     "63bd9c778a614b48b326cddd072b7ab6"
    ],
-   "pres": true
+   "pres": true,
+   "gram": [
+    "st_can"
+   ]
   },
   {
    "day": "17-18",
@@ -126,6 +150,9 @@
     "d924be56342b45ac9dd0ca3e5e81ac54",
     "6ba0ac8af4f04c50b23a75547a356dc5",
     "2485db1312344daeb3952897a6c91f06"
+   ],
+   "gram": [
+    "st_thereis"
    ]
   },
   {
@@ -135,6 +162,9 @@
    "emoji": "🦀",
    "guids": [
     "527bff0c7fb4470dab183d2341e32d64"
+   ],
+   "gram": [
+    "st_thereis"
    ]
   },
   {
@@ -144,6 +174,9 @@
    "emoji": "🏰",
    "guids": [
     "32e662f12b7f4d5d867965f1758c59e4"
+   ],
+   "gram": [
+    "st_thereis"
    ]
   },
   {
@@ -155,7 +188,10 @@
     "3869985e668b4933ad0b46a354632e91",
     "cfd71e1536d84e46ad75683e8fba18ef"
    ],
-   "pres": true
+   "pres": true,
+   "gram": [
+    "st_thereis"
+   ]
   }
  ],
  "pres": {

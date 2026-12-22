@@ -58,6 +58,9 @@
     "1683e8f4be5f49d8b92c6b3db7f8241c",
     "f32b9d061c8c45cca1fbb430bfd15148",
     "7e316726b7ed4977a17fa88df03eb44e"
+   ],
+   "gram": [
+    "mv_like_ing"
    ]
   },
   {
@@ -71,6 +74,9 @@
     "b42450e58e874b139b9b8e8874fe5594",
     "5bbe6b3d83f34ed4bfa8475055f2e19d",
     "e8ec9e38f26a42d38ca3adf7ce429ee5"
+   ],
+   "gram": [
+    "mv_pres_cont"
    ]
   },
   {
@@ -82,6 +88,9 @@
     "e38b4a3daf9640fd823f480dabfa8254",
     "83ea70cc9a7f4b2d9ea577083ca4e027",
     "0b176fff3cef4d0abf5e2fb623e10b61"
+   ],
+   "gram": [
+    "mv_frequency"
    ]
   },
   {
@@ -93,6 +102,9 @@
     "3a913e922ef343438f3ceef9cc37d07a",
     "d1069d9a3f5149688cbd33455ff78bc2",
     "7f1b0d78bcaf4ae984388d323f5f502d"
+   ],
+   "gram": [
+    "mv_ps_pc"
    ]
   },
   {
@@ -104,7 +116,10 @@
     "d4be7482559948f6b10afde0785bd878",
     "167aa80d52854f3a911a9b2ffacfdcdc"
    ],
-   "review": true
+   "review": true,
+   "gram": [
+    "mv_ps_pc"
+   ]
   },
   {
    "day": "16-17",
@@ -115,6 +130,9 @@
     "148a16397131400591e3be89affd8706",
     "79d07fe491de4ef0a90db71efd7389a6",
     "2f68879904614498a072cda151b36a8f"
+   ],
+   "gram": [
+    "mv_isthere_prep"
    ]
   },
   {
@@ -125,6 +143,9 @@
    "guids": [
     "066b8e4f03224b0b87688c174d3db2fb",
     "f858158ae6dc43179262daa5764cefcf"
+   ],
+   "gram": [
+    "mv_conj_lets"
    ]
   },
   {
@@ -135,6 +156,9 @@
    "guids": [
     "66e311cc7e44483d904557d296ec1e07",
     "b97222b8db84480fbe202e73898e9e78"
+   ],
+   "gram": [
+    "mv_plurals_people"
    ]
   },
   {
@@ -145,6 +169,9 @@
    "guids": [
     "0498d36656824d8eb0aa056796884aa5",
     "8aecee6269a44b1b85d0e351137baf2e"
+   ],
+   "gram": [
+    "mv_need_too"
    ]
   },
   {
@@ -155,7 +182,10 @@
    "guids": [
     "5ef28ea04c7047e4b34aa2d414bfb3f5"
    ],
-   "review": true
+   "review": true,
+   "gram": [
+    "mv_need_too"
+   ]
   }
  ]
 }
