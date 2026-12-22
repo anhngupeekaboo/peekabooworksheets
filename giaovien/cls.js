@@ -91,7 +91,7 @@
   function card(c, links, opt) {
     var lite = opt && opt.noSoon;
     return el('div', { class: 'cc' }, [el('div', { class: 'top tst-first' }, (lite ? [] : testTag(c)).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))]
-      .concat(lite ? [] : soonTag(c), lessons(c, lite ? testMark(c) : null), ended(c), resBox(c), links));
+      .concat(lite ? [] : soonTag(c), lessons(c, lite ? testMark(c) : null), ended(c), (opt && opt.pre) || [], resBox(c), links));
   }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
   var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
@@ -141,15 +141,24 @@
   function legend() {
     return el('div', { class: 'leg' }, [['k3', '80% or more'], ['k2', 'Below 80% or not finished'], ['k0', 'Not done yet']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); }));
   }
+  /* ô lớp mẫu 2: nộp bài tuần này · điểm TB · bé chưa nộp (bài giao gần nhất) + Xem kết quả + Nhắc bé chưa nộp */
   function paintResults(box) {
     var c = box._c, r = RES && RES[c.lop]; box.textContent = '';
     if (!r) return;
     var d = r.d[r.d.length - 1];
-    if (!d) { box.append(el('p', { class: 'nores' }, ['No homework results yet'])); return; }
-    var done = Object.keys(d.m).length;
-    box.append(el('div', { class: 'hw' }, [el('div', { class: 'r' }, [el('span', {}, [d.t]), el('b', {}, [done + ' / ' + r.s.length + ' done'])]),
-      el('div', { class: 'dots' }, r.s.map(function (s, i) { var k = mark(d.m[i], d.k); return el('div', { title: s[0] + ': ' + k.w }, [el('i', { class: k.c }, [k.s]), nick(s)]); }))]));
-    var b = el('button', { class: 'pill solid', type: 'button' }, ['Class results']); b.onclick = function () { table(c, r); }; box.append(b);
+    if (!d) { box.append(el('p', { class: 'nores' }, ['Chưa có bài tập được giao'])); return; }
+    var idx = Object.keys(d.m), done = idx.length, tot = r.s.length, miss = r.s.filter(function (_, i) { return !d.m[i]; });
+    var avg = done ? idx.reduce(function (t, i) { return t + (d.m[i][1] || 0); }, 0) / done / 10 : 0;
+    var st = function (big, small, col) { return el('div', {}, [el('b', col ? { style: 'color:' + col } : {}, [big]), el('small', {}, [small])]); };
+    box.append(el('div', { class: 'st3', title: d.t }, [st(done + '/' + tot, 'nộp bài tuần này'), st(done ? avg.toFixed(1) : '–', 'điểm TB /10'), st(String(miss.length), 'bé chưa nộp', miss.length ? '#C8102E' : '#00a884')]));
+    var b = el('button', { class: 'mini', type: 'button' }, ['📊 Xem kết quả']); b.onclick = function () { table(c, r); };
+    var row = el('div', { class: 'st3b' }, [b]);
+    if (miss.length) {
+      var n = el('button', { class: 'mini warm', type: 'button' }, ['🔔 Nhắc bé chưa nộp']);
+      n.onclick = function () { copyText('📣 ' + c.lop + ' · Bài "' + d.t + '": các con ' + miss.map(nick).join(', ') + ' chưa nộp bài, ba mẹ nhắc con làm giúp cô nhé! Cảm ơn ba mẹ ❤️', n); };
+      row.append(n);
+    }
+    box.append(row);
   }
   function table(c, r) {
     var d = el('dialog', { class: 'dlg xl' }), no = el('button', { class: 'pill', type: 'button' }, ['Close']);
@@ -185,6 +194,8 @@
       '@keyframes pkNx{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 8px rgba(200,16,46,0)}}@media (prefers-reduced-motion:reduce){.cc .nx{animation:none}}' +
       '.pg.pgm{position:relative;overflow:visible;margin-top:22px}.pg.pgm>i{border-radius:inherit}.tm{position:absolute;bottom:100%;transform:translate(-50%,-3px);white-space:nowrap;font-size:11px;font-weight:800;line-height:1;padding:3px 6px;border-radius:99px}' +
       '.tm::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:currentColor}.tm-R{transform:translate(-100%,-3px)}.tm-R::after{left:auto;right:0}.tm-L{transform:translate(0,-3px)}.tm-L::after{left:0;margin-left:0}.tm-y{background:#FFD84D;color:#33479C}.tm-o{background:#F5931E;color:#fff}.tm-r{background:#C8102E;color:#fff}.tm.est{opacity:.75}' +
+      '.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}.st3>div{background:rgba(255,255,255,.75);border-radius:10px;padding:6px 4px;text-align:center}.st3 b{display:block;font-size:17px;color:#33304a}.st3 small{display:block;font-size:11px;color:#8a7d55;line-height:1.2}' +
+      '.st3b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mini{font:800 12.5px/1 "Nunito",system-ui,sans-serif;border:2px solid #33479C;background:#fff;color:#33479C;border-radius:99px;padding:6px 10px;cursor:pointer}.mini.warm{background:#F5931E;border-color:#F5931E;color:#fff}' +
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
