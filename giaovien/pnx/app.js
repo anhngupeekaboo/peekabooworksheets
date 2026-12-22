@@ -62,17 +62,53 @@ async function load() {
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'Máy chủ chưa cập nhật bản mới (Apps Script). Cô báo quản lý cập nhật giúp nhé.' : (j.error || 'Lỗi tải phiếu'), 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
   WS = j.ws || WS;
-  if (j.saved) { D = j.saved; status('Đã mở phiếu đã lưu.', 'ok'); }
+  let msg = '';
+  if (j.saved) { D = j.saved; msg = 'Đã mở phiếu đã lưu.'; }
   else {
-    const t = topicFor(BUOI) || {};
+    const t = short(topicFor(BUOI) || {});
+    // học sinh: danh sách lớp đang học (DS HS) + các bé của phiếu tháng trước
+    const seen = new Set(), list = [];
+    (j.roster || []).concat(j.prevStudents || []).forEach((s) => { const k = vnKey(s.name); if (s.name && !seen.has(k)) { seen.add(k); list.push(newStu(s.name, s.nickname)); } });
     D = { common: { class: LOP, teacher: GV, day: DAYS, time: '', topic: t.topic || '', vocabulary: t.vocabulary || '', grammar: t.grammar || '', presentation: t.presentation || '' },
-      students: (j.prevStudents || []).map((s) => newStu(s.name, s.nickname)), weeks: [] };
-    status(topics().length ? 'Phiếu mới: nội dung học đã điền sẵn theo chủ đề ' + (t.topic || '') + ', cô sửa được.' : 'Phiếu mới: level này chưa có mẫu nội dung, cô điền phần nội dung học giúp em nhé.', 'ok');
+      students: list, weeks: [] };
+    msg = topics().length ? 'Phiếu mới: nội dung học điền sẵn theo lesson plan (chủ đề ' + (t.topic || '') + '), cô sửa được.' : 'Phiếu mới: level này chưa có mẫu nội dung, cô điền phần nội dung học giúp em nhé.';
   }
+  // phiếu cô ghi trên Drive mới hơn bản web → lấy nội dung Drive
+  const dr = j.drive;
+  if (dr && dr.students && dr.students.length && (!j.saved || dr.updated > (j.savedAt || 0))) { mergeDrive(dr); dirty = true; msg = 'Đã cập nhật từ phiếu Drive (' + dr.file + ' · tab ' + dr.tab + ', sửa lúc ' + new Date(dr.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + '). Cô bấm Lưu để giữ trên web.'; }
+  else if (dr && dr.tab) msg += ' Phiếu Drive tab ' + dr.tab + ' đã có trên web.';
+  status(msg, 'ok'); driveLink(dr);
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false);
   if (!D.students.length) D.students.push(newStu());
-  cur = 0; dirty = !j.saved; draw(); preview();
+  cur = 0; dirty = dirty || !j.saved; draw(); preview();
+}
+
+/* nội dung bài học từ lesson plan: ghi ngắn gọn – từ vựng gộp theo DAY, bỏ dòng trống, bài mẫu giữ các câu chính */
+function short(t) {
+  if (!t || !t.topic) return t || {};
+  const lines = (x) => String(x || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const voc = []; let cur = null;
+  lines(t.vocabulary).forEach((l) => { if (/^DAY\s*\d/i.test(l)) { cur = [l.toUpperCase() + ':']; voc.push(cur); } else { if (!cur) { cur = []; voc.push(cur); } cur.push(l.replace(/[.…]+$/, '')); } });
+  const pres = lines(t.presentation), keep = pres.length > 8 ? pres.slice(0, 6).concat('…', pres.slice(-1)) : pres;
+  return { topic: t.topic, vocabulary: voc.map((g) => { const head = g[0].endsWith(':') ? g[0] + ' ' : '', it = head ? g.slice(1) : g, sent = it.filter((x) => x.split(' ').length > 3).length > it.length / 2; return head + (sent && it.length > 2 ? it.slice(0, 2).join('; ') + '; …' : it.join(', ')); }).join('\n'), grammar: lines(t.grammar).join('\n'), presentation: keep.join('\n') };
+}
+/* gộp phiếu Drive vào phiếu web: ô Drive có chữ thì lấy, khớp bé theo họ tên hoặc nickname */
+function mergeDrive(dr) {
+  const c = D.common; Object.entries(dr.common || {}).forEach(([k, v]) => { if (v && k in c) c[k] = v; });
+  dr.students.forEach((x) => {
+    let s = D.students.find((y) => vnKey(y.name) === vnKey(x.name) || (x.nickname && vnKey(y.nickname) === vnKey(x.nickname)));
+    if (!s) { s = newStu(x.name, x.nickname); D.students.push(s); }
+    if (!s.nickname && x.nickname) s.nickname = x.nickname;
+    FIELDS.forEach(([k]) => { if (x[k]) s[k] = x[k]; });
+    (x.ws || []).forEach((v, i) => { if (v) s.ws[i] = v; });
+  });
+}
+function driveLink(dr) {
+  let a = document.getElementById('pnx-drive');
+  if (!dr || !dr.url) { if (a) a.remove(); return; }
+  if (!a) { a = el('a', { id: 'pnx-drive', class: 'btn sm', target: '_blank', rel: 'noopener', style: 'text-decoration:none' }); $('save').after(a); }
+  a.href = dr.url; a.textContent = 'Phiếu nhận xét (Drive)';
 }
 
 /* ---------- form ---------- */
