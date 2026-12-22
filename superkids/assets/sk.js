@@ -3,7 +3,7 @@
    Kết thúc bài phát sự kiện pk:score để chế độ Giao bài gửi điểm về Sheet. */
 (function () {
   const C = window.SK, $ = (s, r = document) => r.querySelector(s);
-  const A = id => (/^(f|l|i)-/.test(id) ? C.root + 'assets/audio/' : C.aud) + id + '.mp3', I = id => /\.(png|jpe?g|webp|svg)$/.test(id) ? C.img + id : C.img + id + '.png';
+  const A = id => (/^(f|l|i|v|e)-/.test(id) ? C.root + 'assets/audio/' : C.aud) + id + '.mp3', I = id => /\.(png|jpe?g|webp|svg)$/.test(id) ? C.img + id : C.img + id + '.png';
   const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) { if (x === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (x === 'html') e.innerHTML = v; else e.setAttribute(x, v); } k.flat().forEach(c => c != null && e.append(c)); return e; };
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -23,6 +23,10 @@
   const say = (id, btn) => id ? play(A(id), btn) : Promise.resolve();
   const spk = (id, sm) => { if (!id) return null; const b = el('button', { class: 'spk' + (sm ? ' sm' : ''), 'aria-label': 'Nghe' }, '🔊'); b.addEventListener('click', e => { e.stopPropagation(); say(id, b); }); return b; };
 
+  /* hướng dẫn: tiếng Anh tự đọc khi vào bài; tiếng Việt chỉ đọc khi bấm loa (file v-/e-<mã> do superkids/_src/ins_tts.py tạo) */
+  const fnv = t => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x.toString(16).padStart(8, '0'); };
+  if (!C.ins.audio && C.ins.en) C.ins.audio = 'e-' + fnv(C.ins.en);
+
   /* ---------- khung trang ---------- */
   document.title = C.title + ' · SuperKids · Peekaboo';
   const crumb = (C.crumb || []).map(([t, h]) => h ? `<a href="${h}">${t}</a>` : t).join(' › ');
@@ -31,7 +35,8 @@
     el('div', { class: 'top' }, el('img', { class: 'lg', src: C.root + 'assets/logo.png', alt: 'Peekaboo' }),
       el('div', { class: 't' }, el('div', { class: 'cr', html: crumb }), el('h1', {}, C.title)), stars),
     el('div', { class: 'main' },
-      el('div', { class: 'ins' }, C.ins.audio ? spk(C.ins.audio) : null, el('div', {}, el('div', {}, C.ins.en), el('div', { class: 'vi' }, C.ins.vi || ''))),
+      el('div', { class: 'ins' }, spk(C.ins.audio), el('div', {}, el('div', {}, C.ins.en),
+        C.ins.vi ? el('div', { class: 'vi' }, el('button', { type: 'button', class: 'spk vi-spk', 'aria-label': 'Nghe hướng dẫn tiếng Việt', title: 'Nghe hướng dẫn tiếng Việt', on: { click: e => { e.stopPropagation(); say('v-' + fnv(C.ins.vi), e.currentTarget); } } }, '🔊'), C.ins.vi) : null)),
       el('div', { class: 'prog' }, el('i')), el('div', { class: 'stage', id: 'stage' })));
   const stage = $('#stage'), bar = $('.prog i');
   const put = (...k) => k.flat().forEach(c => c != null && stage.append(c));
@@ -443,5 +448,11 @@
   }
 
   const T = { flash, match, quiz, yesno, pairs, spell, order, speak, gram };
-  C.type === 'gram' ? gram() : start(T[C.type]);
+  if (C.type === 'gram') {
+    gram();
+    let played = false; const go = () => { if (played) return; played = true; say(C.ins.audio); };
+    player.src = A(C.ins.audio); player.play().then(() => { played = true; player.onended = null; }).catch(() => {
+      ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, function f(e) { document.removeEventListener(ev, f, true); if (!e.target.closest || !e.target.closest('.spk')) go(); else played = true; }, true));
+    });
+  } else start(T[C.type]);
 })();
