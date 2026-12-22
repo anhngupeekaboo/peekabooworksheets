@@ -70,6 +70,15 @@ def video_scripts(T):
     return S
 
 
+def tpl_rp(u):
+    """role play / hỏi đáp ghi trong lesson plan (khi chưa có video mẫu): 'Tên: lời' mỗi dòng"""
+    out = []
+    for l in str((u or {}).get('roleplay') or '').split('\n'):
+        m = re.match(r'\s*([^:]{1,20}):\s*(.+)', l)
+        if m: out.append({'speaker': m.group(1).strip(), 'text': m.group(2).strip()})
+    return out
+
+
 LONG = 10  # script dài hơn số câu này: lesson plan chỉ hiện vài câu đầu + link mở toàn bộ script (trang in PDF có header, footer, logo chìm)
 
 
@@ -77,7 +86,7 @@ def pres_cell(book, u, S, V, slug, n):
     if not u: return '—'
     sv = S.get((book, u['topic'])) or {}
     P = [l['text'] for l in sv.get('presentation') or []] or [l.strip() for l in str(u.get('presentation') or '').split('\n') if l.strip()]
-    R = sv.get('role play') or []
+    R = sv.get('role play') or tpl_rp(u)
     url = f'../noidung/{slug}/{n}.html'
     out = ''
     if P:
