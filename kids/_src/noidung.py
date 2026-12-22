@@ -1,0 +1,156 @@
+"""Trang "Nội dung bài học" chi tiết theo từng chủ đề (Unit) của lesson plan, để phiếu nhận xét dẫn link tới.
+Ra: noidung/<slug>/<n>.html (n = thứ tự chủ đề trong giaovien/pnx/templates.json) + noidung/index.html.
+Mỗi trang: header/footer Peekaboo, logo chìm, 3 phần (Từ vựng theo Day kèm ảnh flashcard, Ngữ pháp kèm bảng lí thuyết,
+Thuyết trình kèm ảnh minh hoạ và link video mẫu). Video mẫu: noidung/videos.json {"<LEVEL>|<TOPIC>": "https://..."}.
+Chạy: python3 kids/_src/noidung.py"""
+import glob, html, json, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from grammar_explain import X as GX
+from grammar_bank import G as GB
+E = html.escape
+KIDS = ('TINYKIDS', 'SMARTKIDS', 'SUPERKIDS')
+CSS = """@page{size:A4;margin:8mm 10mm}
+*{box-sizing:border-box}body{margin:0;background:#eef1f8;font:15px/1.5 'Nunito','Segoe UI',system-ui,sans-serif;color:#1d2340}
+.hd{position:sticky;top:0;z-index:5;background:#33479C;color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:4px solid #FFDF5A}
+.hd img{height:46px;border-radius:10px;background:#fff}.hd b{font-size:12px;letter-spacing:.08em;color:#FFDF5A;display:block}.hd h1{margin:0;font-size:20px;line-height:1.2}
+.hd .sp{flex:1}.hd a,.hd button{font:700 13px system-ui;color:#33479C;background:#FFDF5A;border:0;border-radius:999px;padding:7px 14px;text-decoration:none;cursor:pointer}
+.wm{position:fixed;left:50%;top:52%;width:62vmin;max-width:420px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:20}
+.pt{width:100%;border-collapse:collapse;margin:0}.pt>*>tr>td{border:0;padding:0;background:none!important}.sp1,.sp2{display:none}
+main{position:relative;z-index:1;max-width:900px;margin:18px auto;padding:0 14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.nav a{background:#fff;border:2px solid #33479C;color:#33479C;border-radius:999px;padding:5px 14px;font-weight:800;text-decoration:none}
+section{background:#ffffffe6;border-radius:18px;padding:16px 20px;margin-bottom:16px;box-shadow:0 2px 10px #33479c1a;break-inside:auto}
+h2{margin:0 0 10px;color:#33479C;font-size:21px;display:flex;align-items:center;gap:8px}h2 small{font-size:13px;color:#7a819c;font-weight:700}
+h3{margin:14px 0 6px;font-size:16px;color:#F5931E}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.cd{border:2px solid #FFDF5A;border-radius:14px;background:#fff;text-align:center;padding:6px;break-inside:avoid}
+.cd img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px}.cd span{display:block;font-weight:800;color:#33479C;font-size:15px}
+.wl{display:flex;flex-wrap:wrap;gap:6px}.wl span{background:#f1f4ff;border:1px solid #cfd8f5;border-radius:999px;padding:3px 12px;font-weight:700}
+.sl{margin:0;padding-left:20px}.sl li{margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}td,th{border:1px solid #c9d1ea;padding:6px 8px;vertical-align:top;text-align:left}th{background:#33479C;color:#fff}
+tr:nth-child(even) td{background:#f6f8ff}.rule{background:#fff8d8;border-left:5px solid #FFDF5A;padding:6px 10px;border-radius:8px;margin:4px 0 8px}
+.pre{white-space:pre-line}.pl{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #d8def0;break-inside:avoid}.pl img{width:62px;height:62px;object-fit:contain;border-radius:10px;border:2px solid #FFDF5A;background:#fff;flex:none}
+.pl p{margin:0;font-size:16px}.vid{display:inline-flex;align-items:center;gap:8px;background:#E8412C;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;text-decoration:none;margin:4px 0 10px}
+.vid.off{background:#b9bfd3}.ft{text-align:center;color:#7a819c;font-size:12.5px;padding:10px 0 24px}
+@media print{body{background:#fff}.hd{position:fixed;top:0;left:0;right:0;border-radius:12px}.hd a,.hd button,.nav{display:none}
+.sp1{display:block;height:74px}.sp2{display:block;height:34px}.wm{width:120mm;max-width:none}
+.ft{position:fixed;bottom:0;left:0;right:0;padding:6px 0 0;border-top:2px solid #FFDF5A}main{margin:0;max-width:none;padding:0}section{box-shadow:none;border:1px solid #dfe4f3}
+.wm{position:fixed;opacity:.07}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}"""
+
+
+def lesson_cards(slug, day):
+    """Ảnh flashcard (từ + ảnh) của 1 Day, lấy từ các trang bài đã sinh."""
+    out, seen = [], set()
+    for p in sorted(glob.glob(os.path.join(ROOT, 'kids', slug, 'day' + day, 'bai-*', 'index.html')), key=lambda x: int(re.search(r'bai-(\d+)', x).group(1))):
+        m = re.search(r'window\.SK = (\{.*?\});</script>', open(p, encoding='utf-8').read(), re.S)
+        if not m: continue
+        j = json.loads(m.group(1))
+        if j.get('type') != 'flash': continue
+        for c in j.get('cards', []):
+            w = (c.get('word') or '').strip()
+            if w and c.get('img') and w.lower() not in seen:
+                seen.add(w.lower()); out.append((w, c['img']))
+    return out
+
+
+def vocab_days(text):
+    """'DAY 1-2\\nword\\n...' → [(day, [items])]"""
+    out = []
+    for ln in str(text or '').split('\n'):
+        ln = ln.strip()
+        if not ln: continue
+        m = re.match(r'^DAY\s*([\d\s\-–,&]+)$', ln, re.I)
+        if m: out.append((re.sub(r'\s+', '', m.group(1)).replace('–', '-'), []))
+        elif out: out[-1][1].append(ln)
+        else: out.append(('', [ln]))
+    return out
+
+
+def day_nums(d):
+    return [int(x) for x in re.findall(r'\d+', d)]
+
+
+def build():
+    T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json'), encoding='utf-8'))
+    vpath = os.path.join(ROOT, 'noidung', 'videos.json')
+    V = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else {}
+    idx = ''
+    for book, topics in T.items():
+        slug = book.lower().replace(' ', '-')
+        spec_p = os.path.join(ROOT, 'kids/_src/levels', slug.replace('-', '_') + '.json')
+        spec = json.load(open(spec_p, encoding='utf-8')) if os.path.exists(spec_p) else {'days': []}
+        os.makedirs(os.path.join(ROOT, 'noidung', slug), exist_ok=True)
+        kids = book.startswith(KIDS)
+        links = ''
+        for n, t in enumerate(topics, 1):
+            days = [d for d in spec['days'] if t['from'] <= day_nums(d['day'])[0] <= t['to']]
+            # ảnh flashcard của cả chủ đề (tra theo từ)
+            pics = {}
+            per_day = {}
+            for d in days:
+                cs = lesson_cards(slug, d['day']); per_day[d['day']] = cs
+                for w, im in cs: pics.setdefault(w.lower(), im)
+            img = lambda im: f'../../kids/{slug}/img/{im}'
+            # 1. Nội dung bài học
+            vb = ''
+            vd = vocab_days(t.get('vocabulary'))
+            for day, items in vd:
+                cards = list(per_day.get(day) or [])
+                have = {c[0].lower() for c in cards}
+                cards += [(w, pics[w.lower()]) for w in items if w.lower() in pics and w.lower() not in have]
+                title = next((d['title'] for d in days if d['day'] == day), '')
+                vb += f'<h3>Day {E(day)}{" · " + E(title) if title else ""}</h3>'
+                if cards:
+                    vb += '<div class=cards>' + ''.join(f'<div class=cd><img src="{img(im)}" alt=""><span>{E(w)}</span></div>' for w, im in cards) + '</div>'
+                    rest = [w for w in items if w.lower() not in {c[0].lower() for c in cards}]
+                else:
+                    rest = items
+                if rest:
+                    short = all(len(w) < 28 for w in rest)
+                    vb += ('<div class=wl>' + ''.join(f'<span>{E(w)}</span>' for w in rest) + '</div>') if short else ('<ul class=sl>' + ''.join(f'<li>{E(w)}</li>' for w in rest) + '</ul>')
+            if not vb: vb = '<p>Đang cập nhật.</p>'
+            # 2. Ngữ pháp
+            gb = f'<div class="rule pre">{E(t.get("grammar") or "")}</div>' if t.get('grammar') else ''
+            for k in dict.fromkeys(k for d in days for k in d.get('gram', [])):
+                if k not in GX: continue
+                gb += f'<h3>{E(GB[k][0])}</h3><p class=rule>{E(GB[k][1])}</p><table><tr><th>Cấu trúc</th><th>Ví dụ</th><th>Ghi nhớ</th></tr>' + ''.join(
+                    '<tr>' + ''.join(f'<td>{E(c)}</td>' for c in r) + '</tr>' for r in GX[k]['theory']) + '</table>'
+            if not gb: gb = '<p>Đang cập nhật.</p>'
+            # 3. Thuyết trình
+            pres = [x.strip() for x in str(t.get('presentation') or '').split('\n') if x.strip()]
+            words = sorted(pics, key=len, reverse=True)
+            pb = ''
+            vurl = V.get(book + '|' + t['topic'])
+            pb += (f'<a class=vid href="{E(vurl)}" target=_blank rel=noopener>▶ Xem video mẫu</a>' if vurl else '<span class="vid off">▶ Video mẫu: đang cập nhật</span>')
+            for ln in pres:
+                pic = ''
+                if kids or len(pres) <= 20:
+                    low = ln.lower()
+                    w = next((w for w in words if re.search(r'\b' + re.escape(w) + r'\b', low)), None)
+                    if w: pic = f'<img src="{img(pics[w])}" alt="">'
+                pb += f'<div class=pl>{pic}<p>{E(ln)}</p></div>'
+            if not pres: pb += '<p>Đang cập nhật.</p>'
+            name = f'{book} · Unit {n}: {t["topic"]}'
+            dr = f'Day {t["from"]}–{t["to"]}'
+            body = (f'<img class=wm src="../../superkids/assets/logo.png" alt="">'
+                    f'<div class=hd><img src="../../superkids/assets/logo-icon.png" alt="Peekaboo"><div><b>PEEKABOO ENGLISH CENTER · NỘI DUNG BÀI HỌC</b><h1>{E(name)}</h1></div><span class=sp></span>'
+                    f'<button onclick="print()">In / Tải PDF</button></div><table class=pt><thead><tr><td><div class=sp1></div></td></tr></thead><tfoot><tr><td><div class=sp2></div></td></tr></tfoot><tbody><tr><td><main>'
+                    f'<div class=nav><a href="#vocab">1. Nội dung bài học</a><a href="#grammar">2. Ngữ pháp</a><a href="#presentation">3. Thuyết trình</a></div>'
+                    f'<section id=vocab><h2>📚 Nội dung bài học <small>{E(dr)} · từ vựng & mẫu câu</small></h2>{vb}</section>'
+                    f'<section id=grammar><h2>📘 Ngữ pháp</h2>{gb}</section>'
+                    f'<section id=presentation><h2>🎤 Thuyết trình <small>bài mẫu</small></h2>{pb}</section></main></td></tr></tbody></table>'
+                    f'<div class=ft>Peekaboo English Center · Hotline 0888 545 159 · {E(name)} · {E(dr)}</div>')
+            doc = (f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                   f'<title>{E(name)} · Nội dung bài học · Peekaboo</title><link rel="icon" href="../../superkids/assets/logo-icon.png">'
+                   f'<style>{CSS}</style></head><body>{body}</body></html>')
+            open(os.path.join(ROOT, 'noidung', slug, f'{n}.html'), 'w', encoding='utf-8').write(doc)
+            links += f'<a href="{slug}/{n}.html">Unit {n}: {E(t["topic"])}<small>Day {t["from"]}–{t["to"]}</small></a>'
+        idx += f'<section><h2>{E(book)}</h2><div class=nav>{links}</div></section>'
+    open(os.path.join(ROOT, 'noidung', 'index.html'), 'w', encoding='utf-8').write(
+        f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nội dung bài học · Peekaboo</title>'
+        f'<link rel="icon" href="../superkids/assets/logo-icon.png"><style>{CSS}.nav a small{{margin-left:6px;color:#7a819c;font-weight:600}}</style></head><body>'
+        f'<img class=wm src="../superkids/assets/logo.png" alt=""><div class=hd><img src="../superkids/assets/logo-icon.png" alt=""><div><b>PEEKABOO ENGLISH CENTER</b><h1>Nội dung bài học theo lesson plan</h1></div></div>'
+        f'<main>{idx}</main><div class=ft>Peekaboo English Center · Hotline 0888 545 159</div></body></html>')
+
+
+if __name__ == '__main__':
+    build()

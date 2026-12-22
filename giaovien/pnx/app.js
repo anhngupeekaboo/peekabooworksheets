@@ -183,6 +183,30 @@ const assets = (async () => {
   const [logo, m1, m2, m3] = await Promise.all(['logo', 'glasses', 'happy', 'laugh'].map((n) => loadImg('pnx/img/' + n + '.webp')));
   Object.assign(imgs, { logo, mascot1: m1, mascot2: m2, mascot3: m3 });
 })();
+/* ---------- ô "Nội dung học" cuối phiếu: link tới trang chi tiết noidung/<level>/<unit>.html ---------- */
+const qrLib = new Promise((ok) => { if (window.qrcode) return ok(window.qrcode); const sc = document.createElement('script'); sc.src = 'pnx/vendor/qrcode.js'; sc.onload = () => ok(window.qrcode); sc.onerror = () => ok(null); document.head.append(sc); });
+let QR = null; qrLib.then((q) => { QR = q; });
+function contentUrl() {
+  const ts = topics(); if (!ts.length) return '';
+  const key = vnKey(D.common.topic);
+  let i = ts.findIndex((t) => vnKey(t.topic) === key);
+  if (i < 0) i = ts.indexOf(topicFor(BUOI));
+  return new URL('../noidung/' + LEVEL.toLowerCase().replace(/\s+/g, '-') + '/' + (i + 1) + '.html', location.href).href;
+}
+function qrMatrix(url) {
+  if (!QR || !url) return null;
+  try { const q = QR(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(); return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, k) => q.isDark(r, k))); } catch (e) { return null; }
+}
+function contentBox(c) {
+  const url = contentUrl(); if (!url) return null;
+  const vocab = String(c.vocabulary || '').split('\n').map((x) => x.trim()).filter((x) => x && !/^DAY\b/i.test(x)).join(', ');
+  const gram = String(c.grammar || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 4).join(' · ');
+  const pres = String(c.presentation || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 2).join(' ');
+  return { url, qr: qrMatrix(url), items: [
+    { title: 'Nội dung bài học', icon: 'book', text: (c.topic ? c.topic + ': ' : '') + vocab, url: url + '#vocab' },
+    { title: 'Ngữ pháp', icon: 'star', text: gram, url: url + '#grammar' },
+    { title: 'Thuyết trình', icon: 'mic', text: pres + ' (có bài mẫu)', url: url + '#presentation' }] };
+}
 function cardData(s) {
   const c = D.common;
   const fb = [['Chuyên cần', s.attendance && s.attendance + ' buổi'], ['Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
@@ -190,19 +214,22 @@ function cardData(s) {
   const sh = [['Listening (Zalo)', s.listening], ['Kids A-Z', s.kidsaz]].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   return {
     common: { class: c.class, topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
+    content: contentBox(c),
     student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, shadowing: sh, presentation: s.presentation, feedback: fb,
       parts: { worksheets: D.weeks.map((w, i) => ({ label: w.replace(/\s*\(.*\)/, ''), value: s.ws[i] || '' })) } },
   };
 }
 async function pages(s, k) {
-  await assets;
-  return [1, 2].map((p) => { const cv = document.createElement('canvas'); renderPage(cv, p, cardData(s), 'pastel', imgs, k); return cv; });
+  await assets; await qrLib;
+  // phiếu gọn 1 trang: kết quả cả tháng ở trên, nội dung học (có link chi tiết) ở dưới
+  const cv = document.createElement('canvas'); const r = renderPage(cv, 'one', cardData(s), 'pastel', imgs, k); cv.links = (r && r.links) || [];
+  return [cv];
 }
 async function preview() {
   if (!D || !D.students[cur]) return;
   const cs = await pages(D.students[cur], 1); const box = $('cv'); box.textContent = ''; cs.forEach((c) => box.append(c));
 }
-const jpeg = (cv) => new Promise((ok) => cv.toBlob((b) => b.arrayBuffer().then((a) => ok({ jpeg: new Uint8Array(a), w: cv.width, h: cv.height })), 'image/jpeg', 0.9));
+const jpeg = (cv) => new Promise((ok) => cv.toBlob((b) => b.arrayBuffer().then((a) => ok({ jpeg: new Uint8Array(a), w: cv.width, h: cv.height, links: cv.links || [] })), 'image/jpeg', 0.9));
 async function pdf(list, name) {
   status('Đang tạo PDF…');
   const out = [];
