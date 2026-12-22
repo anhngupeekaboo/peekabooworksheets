@@ -394,7 +394,7 @@
         /* 1 link cho cả Day (học sinh mở trang Day rồi chọn bài; lớp/GV giữ suốt các bài trong Day) + danh sách tên bài. */
         var hp = new URLSearchParams(location.search), sph = shortParam(u, c, g, t, tDef); hp.delete('giao'); hp.delete('b'); hp.set(sph[0], sph[1]);
         var dayLink = location.origin + location.pathname + '?' + hp.toString();
-        var names = lessonLinks().map(function (x) { return '👀 ' + x.label; });
+        var names = lessonLinks().map(function (x) { return x.label; });
         var text = t + ': ' + dayLink + '\n\n' + names.join('\n'), o2 = m.q('.pka-out');
         o2.innerHTML = '<label>Tin nhắn gửi học sinh</label><div class="pka-link"></div><div class="pka-row"><button type="button" class="pka-b pka-cp">📋 Copy</button><a class="pka-b g" target="_blank" rel="noopener" style="text-decoration:none">👀 Thử như học sinh</a></div>';
         o2.querySelector('.pka-link').style.whiteSpace = 'pre-wrap';
