@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from grammar_explain import X as GX
 from grammar_bank import G as GB
+from lpweb import video_scripts
 E = html.escape
 KIDS = ('TINYKIDS', 'SMARTKIDS', 'SUPERKIDS')
 CSS = """@page{size:A4;margin:8mm 10mm}
@@ -117,6 +118,7 @@ def day_nums(d):
 
 def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json'), encoding='utf-8'))
+    S = video_scripts(T)  # lời đúng như video mẫu (thuyết trình + role play)
     vpath = os.path.join(ROOT, 'noidung', 'videos.json')
     V = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else {}
     idx = ''; MAP = {}
@@ -163,6 +165,9 @@ def build():
             if not gb: gb = '<p>Đang cập nhật.</p>'
             # 3. Thuyết trình
             pres = [x.strip() for x in str(t.get('presentation') or '').split('\n') if x.strip()]
+            sv = S.get((book, t['topic'])) or {}
+            if sv.get('presentation'): pres = [l['text'].strip() for l in sv['presentation'] if l.get('text', '').strip()]
+            rp = sv.get('role play') or []
             words = sorted(pics, key=len, reverse=True)
             pb = ''
             vs = V.get(book + '|' + t['topic']) or []
@@ -178,6 +183,7 @@ def build():
                     if w: pic = f'<img src="{img(pics[w])}" alt="">'
                 pb += f'<div class=pl>{pic}<p>{E(ln)}</p></div>'
             if not pres: pb += '<p>Đang cập nhật.</p>'
+            if rp: pb += '<h3 id=roleplay>🎭 Role play</h3>' + ''.join(f'<div class=pl><p><b>{E(l.get("speaker", ""))}:</b> {E(l["text"])}</p></div>' for l in rp)
             has_sh = shadow_page(slug, n, f'{book} · {t["topic"]}', pres, pics)
             if has_sh: pb = pb.replace('<p class=vg>', f'<a class="vid sh" href="{n}-shadowing/">🎤 Luyện Shadowing từng câu</a><p class=vg>', 1)
             name = f'{book} · Unit {n}: {t["topic"]}'

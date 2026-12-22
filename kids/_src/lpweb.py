@@ -17,7 +17,7 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 .h1{background:#33479C;color:#fff;font-weight:700;font-size:20pt;padding:0}.h1 div{display:flex;align-items:center;gap:16px;padding:10px 16px}.h1 img.lg{height:70px;border-radius:10px}.h1 .t{flex:1;text-align:center;padding-right:86px}.h1 .t small{display:block;font-size:13pt;color:#FFDF5A}
 .h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
-td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
+td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
 NAV = [('Home', '../'), ('Teaching Map', './'), ('Kids exercises', '../kids/'), ('Teachers', '../giaovien/')]
 BOO = '../cambridge/assets/mascot/glasses.png'
@@ -58,18 +58,25 @@ def video_scripts(T):
     return S
 
 
-def pres_cell(book, u, S, V, slug):
+LONG = 10  # script dài hơn số câu này: lesson plan chỉ hiện vài câu đầu + link mở toàn bộ script (trang in PDF có header, footer, logo chìm)
+
+
+def pres_cell(book, u, S, V, slug, n):
     if not u: return '—'
     sv = S.get((book, u['topic'])) or {}
-    P, R = sv.get('presentation'), sv.get('role play')
+    P = [l['text'] for l in sv.get('presentation') or []] or [l.strip() for l in str(u.get('presentation') or '').split('\n') if l.strip()]
+    R = sv.get('role play') or []
+    url = f'../noidung/{slug}/{n}.html'
+    out = ''
     if P:
-        out = '<b class=st>Presentation</b><ol class=sc>' + ''.join(f'<li>{E_(l["text"])}</li>' for l in P) + '</ol>'
-    elif u.get('presentation'):
-        out = '<b class=st>Presentation</b><ol class=sc>' + ''.join(f'<li>{E_(l.strip())}</li>' for l in str(u['presentation']).split('\n') if l.strip()) + '</ol>'
-    else:
-        out = '—'
+        cut = len(P) > LONG
+        out += '<b class=st>Presentation</b><ol class=sc>' + ''.join(f'<li>{E_(l)}</li>' for l in (P[:3] if cut else P)) + '</ol>'
+        if cut: out += f'<a class=full href="{url}#presentation" target=_blank rel=noopener>📄 Full script ({len(P)} sentences)</a>'
     if R:
-        out += '<b class=st>Role play</b><ol class="sc rp">' + ''.join(f'<li><b>{E_(l.get("speaker", ""))}:</b> {E_(l["text"])}</li>' for l in R) + '</ol>'
+        cut = len(R) > LONG
+        out += '<b class=st>Role play</b><ol class="sc rp">' + ''.join(f'<li><b>{E_(l.get("speaker", ""))}:</b> {E_(l["text"])}</li>' for l in (R[:4] if cut else R)) + '</ol>'
+        if cut: out += f'<a class=full href="{url}#roleplay" target=_blank rel=noopener>📄 Full role play ({len(R)} lines)</a>'
+    if not out: out = '—'
     vs = V.get(book + '|' + u['topic']) or []
     if isinstance(vs, str): vs = [['Sample video', vs]]
     out += ''.join(f'<a class=vd href="{E_(v)}" target=_blank rel=noopener>▶ {E_(re.sub(r"\s*\b20\d\d\b", "", lb).strip())}</a> ' for lb, v in vs)
@@ -103,7 +110,7 @@ def build():
                 rows += f'<tr><td class=unit colspan=5>{E_(uname)} · {rng}</td></tr>'
                 span = len(same); last = uname
                 gr = E_(u['grammar']) if u and u.get('grammar') else '—'
-                pr = pres_cell(book, u, S, V, slug)
+                pr = pres_cell(book, u, S, V, slug, units.index(u) + 1 if u else 0)
                 gcell = f'<td class=pre rowspan={span}>{gr}</td><td rowspan={span}>{pr}</td>'
             else:
                 gcell = ''
