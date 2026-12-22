@@ -62,17 +62,26 @@
     main.prepend(PKC.printNote());
     if (!j.classes.length) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
     main.append(el('div', { id: 'leg' }));
-    var g = el('div', { class: 'cls' });
-    j.classes.forEach(function (c) {
+    /* lớp có buổi học hôm nay lên đầu, sau đó các lớp theo buổi học kế tiếp gần nhất */
+    var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], t0 = new Date().getDay();
+    function wait(c) {
+      var ds = String(c.days || '').split(/\s*[–-]\s*/), best = 9;
+      ds.forEach(function (d) { var i = WD.indexOf(d.trim()); if (i >= 0) best = Math.min(best, (i - t0 + 7) % 7); });
+      return best;
+    }
+    var todayG = el('div', { class: 'cls' }), g = el('div', { class: 'cls' });
+    j.classes.slice().sort(function (a, b) { return wait(a) - wait(b) || a.lop.localeCompare(b.lop); }).forEach(function (c) {
       var links = [], plan = c.plan;
       if (plan) links.push(el('a', { class: 'pill solid', href: plan, target: '_blank', rel: 'noopener' }, ['Lesson plan ' + c.level]));
       if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Online exercises']));
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
       links.push(el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Report card (Web)']));
       if (c.fb) links.push(el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card (Drive)']));
-      g.append(PKC.card(c, links, { noSoon: true }));
+      (wait(c) === 0 && !PKC.isEnded(c) ? todayG : g).append(PKC.card(c, links, { noSoon: true }));
     });
-    main.append(g, PKC.study(false));
+    if (todayG.children.length) main.append(el('h2', { class: 't' }, ['Today']), todayG);
+    if (g.children.length) main.append(el('h2', { class: 't' }, [todayG.children.length ? 'Next classes' : 'Upcoming classes']), g);
+    main.append(PKC.study(false));
   }
   f.addEventListener('submit', function (e) { e.preventDefault(); login(sel.value, pw.value.trim()); });
 
