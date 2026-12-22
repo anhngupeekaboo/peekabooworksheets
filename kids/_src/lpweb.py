@@ -17,7 +17,7 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 .h1{background:#33479C;color:#fff;font-weight:700;font-size:20pt;padding:0}.h1 div{display:flex;align-items:center;gap:16px;padding:10px 16px}.h1 img.lg{height:70px;border-radius:10px}.h1 .t{flex:1;text-align:center;padding-right:86px}.h1 .t small{display:block;font-size:13pt;color:#FFDF5A}
 .h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
-td a{color:#0b57d0}.new{background:#eaf7ea}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
+td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
 NAV = [('Home', '../'), ('Teaching Map', './'), ('Kids exercises', '../kids/'), ('Teachers', '../giaovien/')]
 BOO = '../cambridge/assets/mascot/glasses.png'
@@ -43,8 +43,43 @@ def head(n, title, sub):
     return (f'<tr><td class=h1 colspan={n}><div><img class=lg src="{IMG}logo.jpg" alt="Peekaboo"><span class=t>{title}<small>{sub}</small></span></div></td></tr>')
 
 
+ALIAS = {'PRE STARTERS A|MYMONSTER': 'BODY', 'STARTERS C|CANCANT': 'VERBS'}
+nz = lambda s: re.sub('[^a-z]', '', str(s).lower())
+
+
+def video_scripts(T):
+    """giaovien/scripts.json (lời đúng như video mẫu) → {(book, topic): {'presentation': [...], 'role play': [...]}}"""
+    p = os.path.join(ROOT, 'giaovien/scripts.json'); S = {}
+    for x in (json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []):
+        a = str(x.get('video', '')).split(' - ')
+        lv = re.sub(r'\d+$', '', a[0]).strip(); tp = nz(re.sub(r'\s*\d{4}\s*$', '', a[1] if len(a) > 1 else ''))
+        top = ALIAS.get(lv + '|' + tp) or next((t['topic'] for t in T.get(lv, []) if nz(t['topic']) == tp or tp in nz(t['topic']) or nz(t['topic']) in tp), None)
+        if top: S.setdefault((lv, top), {})[x['type']] = x['lines']
+    return S
+
+
+def pres_cell(book, u, S, V, slug):
+    if not u: return '—'
+    sv = S.get((book, u['topic'])) or {}
+    P, R = sv.get('presentation'), sv.get('role play')
+    if P:
+        out = '<b class=st>Presentation</b><ol class=sc>' + ''.join(f'<li>{E_(l["text"])}</li>' for l in P) + '</ol>'
+    elif u.get('presentation'):
+        out = '<b class=st>Presentation</b><ol class=sc>' + ''.join(f'<li>{E_(l.strip())}</li>' for l in str(u['presentation']).split('\n') if l.strip()) + '</ol>'
+    else:
+        out = '—'
+    if R:
+        out += '<b class=st>Role play</b><ol class="sc rp">' + ''.join(f'<li><b>{E_(l.get("speaker", ""))}:</b> {E_(l["text"])}</li>' for l in R) + '</ol>'
+    vs = V.get(book + '|' + u['topic']) or []
+    if isinstance(vs, str): vs = [['Sample video', vs]]
+    out += ''.join(f'<a class=vd href="{E_(v)}" target=_blank rel=noopener>▶ {E_(re.sub(r"\s*\b20\d\d\b", "", lb).strip())}</a> ' for lb, v in vs)
+    return out
+
+
 def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json')))
+    S = video_scripts(T)
+    vp = os.path.join(ROOT, 'noidung', 'videos.json'); V = json.load(open(vp, encoding='utf-8')) if os.path.exists(vp) else {}
     out = os.path.join(ROOT, 'lesson-plan'); os.makedirs(out, exist_ok=True)
     cards = {}; daylist = {}
     for slug in LEVELS:
@@ -68,8 +103,8 @@ def build():
                 rows += f'<tr><td class=unit colspan=5>{E_(uname)} · {rng}</td></tr>'
                 span = len(same); last = uname
                 gr = E_(u['grammar']) if u and u.get('grammar') else '—'
-                pr = E_(u['presentation']) if u and u.get('presentation') else '—'
-                gcell = f'<td class=pre rowspan={span}>{gr}</td><td class=pre rowspan={span}>{pr}</td>'
+                pr = pres_cell(book, u, S, V, slug)
+                gcell = f'<td class=pre rowspan={span}>{gr}</td><td rowspan={span}>{pr}</td>'
             else:
                 gcell = ''
             base = f"../kids/{slug}/day{d['day']}/"
@@ -79,7 +114,11 @@ def build():
         body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="../kids/{slug}/">Online exercises {E_(name_of(book))}</a></div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
+<<<<<<< Updated upstream
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
+=======
+                f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS UPDATE</th></tr>{rows}</table></div></main>')
+>>>>>>> Stashed changes
         open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan', body, CSS))
         cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
                        f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="../kids/{slug}/">Online exercises</a></div>')
@@ -89,7 +128,11 @@ def build():
         lv = ''.join(c for sl, c in cards.items() if sl.startswith(pre))
         groups += f'<section id="{g.lower()}" class="g"><h2>{g}</h2><div class="lv">{lv}</div></section>'
     body = ('<section class="hero"><div class="wr"><div class="txt"><span class="tag">For Peekaboo teachers</span><h1>Peekaboo <span>Teaching Map</span></h1><p class="slo">Happy teachers, happy kids!</p>'
+<<<<<<< Updated upstream
             '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
+=======
+            '<p class="chip">Lesson plans · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
+>>>>>>> Stashed changes
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
             '<script src="../giaovien/cls.js?v=2"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
