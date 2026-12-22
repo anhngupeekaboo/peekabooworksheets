@@ -43,7 +43,9 @@ class Vault{
  async json(name){return prac(JSON.parse(new TextDecoder().decode(await this.raw(name))))}
  async url(name){
   if(this.plain)return this.base+name;
-  if(!this.cache[name]){const ext=name.split('.').pop().toLowerCase();this.cache[name]=URL.createObjectURL(new Blob([await this.raw(name)],{type:MIME[ext]||'application/octet-stream'}))}
+  if(!this.cache[name]){const ext=name.split('.').pop().toLowerCase();
+   this.cache[name]=this.raw(name).then(d=>URL.createObjectURL(new Blob([d],{type:MIME[ext]||'application/octet-stream'})));
+   this.cache[name].catch(()=>{delete this.cache[name]})}
   return this.cache[name]}
 }
 EX.Vault=Vault;
@@ -223,11 +225,15 @@ EX.renderPart=async(V,part,mount,mode)=>{
  const card=h('section',{class:'card'});mount.append(card);
  card.append(h('h2',{},h('span',{class:'tag'},part.paperName+' · '+part.name),' ',part.title||''));
  const rub=h('div',{class:'rub'});rub.innerHTML=part.rubric||'';card.append(rub);
- let au=null;
- if(part.audio){au=h('audio',{controls:true,preload:'metadata'});au.src=await V.url(part.audio);
-  rub.append(h('div',{class:'aud',style:'margin-top:8px'},h('span',{},'🎧 Audio:'),au));
+ let au=null,load;
+ if(part.audio){au=h('audio',{controls:true,preload:'metadata'});const st=h('span',{},'');
+  // the recording is the biggest file: load it in the background so the questions show at once
+  load=()=>{st.textContent='⏳ Loading audio…';st.onclick=null;V.url(part.audio).then(u=>{au.src=u;st.remove()},()=>{st.textContent='⚠️ Audio did not load. Tap here to try again.';st.style.cursor='pointer';st.onclick=load})};
+  rub.append(h('div',{class:'aud',style:'margin-top:8px'},h('span',{},'🎧 Audio:'),au,st));
   if(mode==='exam')au.controlsList='nodownload noplaybackrate'}
  if(part.story){const st=h('div',{class:'story'});st.innerHTML=(part.storyTitle?'<h3 class="czh">'+part.storyTitle+'</h3>':'')+part.story;card.append(st)}
+ [...(part.images||[]),...(part.items||[]).map(q=>q.img).filter(Boolean)].forEach(n=>V.url(n).catch(()=>{}));
+ if(au)load();
  const sheet=h('div',{class:'sheet'});card.append(sheet);
  const pages=h('div',{class:'pages'});const panel=h('div',{class:'apanel'});
  sheet.append(pages,panel);
