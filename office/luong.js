@@ -1,0 +1,192 @@
+/* Mục 🔒 Tính lương của Dashboard: bảng lương tháng + phiếu lương in được, hình thức theo bảng lương và phiếu lương của Peekaboo CRM.
+   Số liệu do Apps Script tính (luong_ trong assign/apps-script.gs) và chỉ trả về khi đúng mã.
+   Mã không lưu vào trình duyệt: chỉ nằm trong biến khi mục này đang mở, rời mục là mất. */
+(function () {
+  var el = function (t, a, k) {
+    var e = document.createElement(t);
+    for (var x in a || {}) { if (x.slice(0, 2) === 'on') e[x] = a[x]; else e.setAttribute(x, a[x]); }
+    (k || []).forEach(function (c) { if (c != null) e.append(c.nodeType ? c : String(c)); });
+    return e;
+  };
+  var css = '.lg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}.lg-bar h2{margin:0;font-size:24px;flex:1 1 auto}.lg-bar select{font:inherit;font-weight:800;color:#8a4f00;border:2px solid #c77b01;border-radius:999px;padding:7px 14px;background:#fff}' +
+    '.lg-w{background:#fff3e0;border:2px solid #f5b461;border-radius:16px;padding:10px 14px;margin:16px 0}.lg-w p{margin:4px 0}.lg-m{color:#75693f;font-size:14px}.lg-no{color:#b3261e;font-weight:800}' +
+    '.lg-lock{background:#fff;border:2px solid #f1dfa0;border-radius:20px;padding:20px;margin:18px 0;max-width:440px}.lg-lock input{font:inherit;font-size:20px;padding:9px 14px;border:2px solid #33479C;border-radius:12px;width:180px;-webkit-text-security:disc;margin:0 8px 8px 0}' +
+    '.lg-dlg{border:0;border-radius:18px;padding:16px;max-width:800px;width:calc(100% - 24px)}.lg-dlg::backdrop{background:rgba(20,28,66,.55)}.lg-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px;position:sticky;top:0;z-index:1}' +
+    /* tờ bảng lương + tờ phiếu, theo mẫu CRM */
+    '.lg-s{background:#fff;color:#1f1f1f;font-family:Nunito,Arial,sans-serif;font-size:14px;line-height:1.4;border-radius:18px;padding:18px}.lg-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;background:linear-gradient(135deg,#9e5c05,#c77b01);border-radius:16px;padding:14px 18px}' +
+    '.lg-hd b{display:block;font-size:18px;font-weight:900}.lg-hd span{font-weight:800;font-size:13.5px}.lg-hd div:last-child{text-align:right;font-size:12px;font-weight:800}.lg-hd small{display:block;font-size:11.5px;font-weight:400}' +
+    '.lg-k{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}.lg-k>div{display:flex;align-items:center;gap:12px;border-radius:16px;padding:14px;color:#fff}.lg-k i{font-style:normal;font-size:22px;width:44px;height:44px;flex-shrink:0;border-radius:12px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}' +
+    '.lg-k small{display:block;font-weight:900;font-size:12.5px}.lg-k b{display:block;font-size:20px;font-weight:900;white-space:nowrap}.lg-k em{display:block;font-style:normal;font-size:12px}.lg-k .k1{background:linear-gradient(135deg,#ffc61d,#fdde5f);color:#3d2f00}.lg-k .k2{background:linear-gradient(135deg,#6a5be0,#8d83f5)}.lg-k .k3{background:linear-gradient(135deg,#ffa240,#ffc653);color:#3d2400}.lg-k .k4{background:linear-gradient(135deg,#08c29b,#4febbc);color:#00382b}' +
+    '.lg-s h3{font-size:15px;margin:16px 0 12px;color:#2a2a2a}.lg-tb{border:2px solid #ffe08a;border-radius:14px;overflow:hidden}.lg-t{width:100%;border-collapse:collapse}.lg-t th{background:#fff0bf;color:#6b4a00;font-size:12.5px;font-weight:900;text-transform:uppercase;padding:11px 8px;border-bottom:2px solid #ffe08a;white-space:nowrap}' +
+    '.lg-t td{padding:12px 8px;text-align:center;border-bottom:1px solid #f3f0e6}.lg-t tr:last-child td{border-bottom:0}.lg-t .n,.lg-t th.n{text-align:right;white-space:nowrap;font-size:15px}.lg-t th.n{font-size:12.5px}.lg-nm{color:#8a5200;font-size:15px}.lg-g{color:#137a4c;font-weight:900;font-size:15px}.lg-b{color:#6b4a00;font-weight:900;font-size:15px}.lg-t .o{color:#a35a00}.lg-t .g{color:#137a4c}' +
+    '.lg-vt,.lg-ch,.lg-cx{display:block;width:fit-content;white-space:nowrap;margin:3px auto 0;border-radius:999px;font-size:11px;font-weight:900;padding:2px 9px}.lg-vt{background:#9e5c05;color:#fff}.lg-vt.ta{background:#17c1e8;color:#00313c}.lg-ch{background:#ffc61d;color:#3d2f00}.lg-cx{border-radius:6px;background:#f9d3d6;color:#a3182a}' +
+    '.lg-lv{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:300px;margin:auto}.lg-lv span{background:#cfe6da;color:#0b3b25;border:1px solid #a9d3bf;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:800;white-space:nowrap}.lg-lv .lo{background:#fff1cc;color:#4d3800;border-color:#ffe08a}' +
+    '.lg-pb{all:unset;cursor:pointer;display:block;width:fit-content;margin:6px auto 0;color:#33479C;font-weight:800;font-size:13px;text-decoration:underline;padding:4px}.lg-pb:focus-visible{outline:2px solid #33479C;border-radius:6px}' +
+    '.lg-ft{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #ccc;margin-top:20px;padding-top:10px;font-size:12px;font-weight:800;color:#4b5363}' +
+    '.lg-p{border:2px solid #c9a53a;border-radius:16px;padding:20px 24px;margin:14px 34px 0}.lg-p h4{color:#9e5c05;font-size:13.5px;margin:18px 0 6px;text-transform:uppercase}.lg-pt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #ddd;padding-bottom:14px;margin-bottom:14px}.lg-pt b{display:block;color:#9e5c05;font-size:19px;font-weight:900}.lg-pt span{font-size:12.5px;color:#555}.lg-pt i{font-style:normal;font-weight:900;font-size:13px;color:#fff;background:#9e5c05;border-radius:999px;padding:5px 14px;white-space:nowrap;flex-shrink:0}' +
+    '.lg-who{display:flex;justify-content:space-between;gap:12px}.lg-who small{display:block;color:#666;font-size:12.5px}.lg-who b{font-weight:400;font-size:22px;color:#8a5200;white-space:nowrap}.lg-who div:last-child{text-align:right}.lg-who div:last-child b{font-weight:900;font-size:14px;color:#1f1f1f;white-space:normal}' +
+    '.lg-u{width:100%;border-collapse:collapse;font-size:13px}.lg-u th{background:#cfe0ff;padding:7px 6px;text-align:left}.lg-u td,.lg-u th{border-left:1px solid #e3e3ea;border-right:1px solid #e3e3ea}.lg-u td{padding:6px;vertical-align:top}.lg-u .mid{text-align:center}.lg-u .n{text-align:right;white-space:nowrap;font-weight:800}.lg-u.x th{background:#f5f5fb}.lg-u small{display:block;color:#666;font-size:12px}.lg-u em{font-style:normal;color:#9e5c05}.lg-u .t{color:#9e5c05;font-weight:900}.lg-u .q{display:inline-block;background:#cfe6da;color:#0b5a35;border-radius:999px;font-size:10.5px;font-weight:900;padding:0 8px}.lg-u .q.lo{background:#fff1cc;color:#6b4a00}' +
+    '.lg-sum{background:#f7f7fc;border:1px solid #e9e9f3;border-radius:10px;padding:14px 18px;margin-top:14px}.lg-sum p{display:flex;justify-content:space-between;gap:10px;margin:4px 0}.lg-sum .big{border-top:1px solid #ddd;margin-top:10px;padding-top:10px;font-size:21px}.lg-sum .big span:last-child{color:#137a4c;white-space:nowrap}.lg-sum em{font-size:12.5px;color:#444}.lg-print{display:none}' +
+    '@media screen and (max-width:760px){.lg-s{padding:10px}.lg-k{grid-template-columns:1fr 1fr;gap:8px}.lg-k>div{padding:10px;gap:8px}.lg-k i{display:none}.lg-k b{font-size:17px}.lg-big thead{display:none}.lg-big .lg-t,.lg-big tbody{display:block}.lg-big tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px;border-bottom:2px solid #f3e6bd}.lg-big tr:last-child{border-bottom:0}.lg-big td{display:block;padding:0;border:0;text-align:left}' +
+    '.lg-big td.n{grid-column:1/-1;text-align:left}.lg-big td[data-l]:before{content:attr(data-l) ": ";color:#5c5c5c;font-size:13px;font-weight:400}.lg-big td.lvc{grid-column:1/-1;order:9}.lg-big .lg-lv{justify-content:flex-start;max-width:none;margin:4px 0}.lg-big .lg-vt,.lg-big .lg-ch,.lg-big .lg-cx{display:inline-block;margin:0 0 0 6px}.lg-big .lg-pb{margin:2px 0 0}.lg-big .sumc{grid-column:1/-1;order:8;font-size:18px;font-weight:900}.lg-big .sumc:before{font-size:15px!important}' +
+    '.lg-dlg{padding:10px}.lg-dlg .lg-s{padding:0}.lg-p{margin:10px 0 0;padding:12px 10px}.lg-u{font-size:12px}.lg-u td,.lg-u th{padding-left:4px;padding-right:4px}.lg-pt b{font-size:16px}.lg-sum{padding:10px}.lg-sum .big{font-size:18px}.lg-hd{padding:10px 12px;flex-direction:column;align-items:flex-start;gap:4px}.lg-hd div:last-child{text-align:left}.lg-hd small{display:inline;margin-left:8px}.lg-hd b{font-size:15px}.lg-hd span{font-size:12px}}' +
+    '@media print{@page{size:A4;margin:9mm}body.lg-pr>*:not(.lg-print){display:none!important}body.lg-pr{background:#fff!important}body.lg-pr .lg-print{display:block}.lg-print .lg-s{padding:0;border-radius:0;break-after:page;font-size:12.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lg-print .lg-s:last-child{break-after:auto}.lg-print .lg-p{margin:12px 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.lg-print .lg-pb{display:none}' +
+    '.lg-s tr,.lg-sum,.lg-ft,.lg-k{break-inside:avoid}.lg-print .lg-k b{font-size:16px}.lg-print .lg-k i{display:none}.lg-print .lg-t td{padding:6px 3px}.lg-print .lg-t th{font-size:9.5px;padding:7px 3px;white-space:normal}.lg-print .lg-t .n{font-size:11.5px;padding-right:6px}.lg-print .lg-t th.n{font-size:9.5px}.lg-print .lg-lv span{font-size:9px;padding:1px 4px}.lg-print .lg-u td{padding:2px 6px;font-size:11.5px}.lg-print .lg-u.x small{display:inline;margin-left:6px;font-size:10.5px}.lg-print .lg-u.x br{display:none}.lg-print .lg-u .q{margin-left:4px;font-size:9px;padding:0 5px}.lg-print .lg-u.x td{white-space:nowrap}.lg-print .lg-lv{gap:3px;max-width:224px}.lg-print .lg-nm{font-size:13px}.lg-print .lg-p h4{margin:10px 0 4px}}';
+  var vnd = function (n) { return Number(n || 0).toLocaleString('vi-VN') + ' đ'; };
+  var kk = function (n) { return Math.round(n / 1000) + 'K'; };
+  var dm = function (s) { return s.slice(8, 10) + '/' + s.slice(5, 7); };
+  var ml = function (m) { return +m.slice(5) + '/' + m.slice(0, 4); };
+
+  /* đọc số tiền bằng chữ */
+  var SO = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+  function ba(n, full) {
+    var t = Math.floor(n / 100), c = Math.floor(n / 10) % 10, d = n % 10, o = [];
+    if (full || t) o.push(SO[t], 'trăm');
+    if (c > 1) o.push(SO[c], 'mươi'); else if (c === 1) o.push('mười'); else if (d && (full || t)) o.push('lẻ');
+    if (d) o.push(c > 1 && d === 1 ? 'mốt' : c > 0 && d === 5 ? 'lăm' : SO[d]);
+    return o.join(' ');
+  }
+  function chu(n) {
+    if (!n) return 'Không đồng';
+    var g = [], a = Math.abs(n), U = ['', ' nghìn', ' triệu', ' tỷ'], o = [];
+    while (a) { g.push(a % 1000); a = Math.floor(a / 1000); }
+    for (var i = g.length - 1; i >= 0; i--) if (g[i]) o.push(ba(g[i], i < g.length - 1) + U[i]);
+    var s = (n < 0 ? 'âm ' : '') + o.join(' ') + ' đồng'; return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  /* gom các buổi cùng cấp độ + mức sĩ số + đơn giá */
+  function groups(o) {
+    var m = {}; o.ds.forEach(function (x) { var pd = x.cd === 'Phụ đạo', hi = pd || x.hs >= 6, k = x.cd + '|' + hi + '|' + x.gia; (m[k] = m[k] || { cd: x.cd, pd: pd, hi: hi, gia: x.gia, n: 0 }).n++; });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.n - a.n; });
+  }
+  var pad = function (n) { return ('0' + n).slice(-2); };
+  function ky(m) { var y = +m.slice(0, 4), t = +m.slice(5); return '01/' + pad(t) + '/' + y + ' - ' + pad(new Date(y, t, 0).getDate()) + '/' + pad(t) + '/' + y; }
+  function head(title, thang, more) {
+    var d = new Date();
+    return el('div', { class: 'lg-hd' }, [el('div', {}, [el('b', {}, ['🧸 PEEKABOO ENGLISH CENTER']), el('span', {}, [title])]),
+      el('div', {}, ['Kỳ: ' + ky(thang) + (more || ''), el('small', {}, ['Xuất lúc: ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes())])])]);
+  }
+  function foot() { return el('div', { class: 'lg-ft' }, [el('span', {}, ['📍 85 Hoàng Hoa Thám, Phú Lợi, TP.HCM']), el('span', {}, ['📞 Hotline: 0888 54 51 59'])]); }
+  var td = function (c, k) { return el('td', c ? { class: c } : {}, k); }, th = function (c, t) { return el('th', c ? { class: c } : {}, [t]); };
+
+  /* phiếu xác nhận chấm công & lương của 1 người */
+  function slip(o, thang) {
+    var gv = o.vt === 'GV', row = function (a, b, c) { return el('p', c ? { class: c } : {}, [el('span', {}, [a]), c ? el('span', {}, [b]) : el('b', {}, [b])]); };
+    return el('article', { class: 'lg-s' }, [head('PHIẾU LƯƠNG & CHẤM CÔNG: ' + o.ten, thang), el('div', { class: 'lg-p' }, [
+      el('div', { class: 'lg-pt' }, [el('div', {}, [el('b', {}, ['PHIẾU XÁC NHẬN CHẤM CÔNG & LƯƠNG']), el('span', {}, ['Kỳ: ' + ky(thang) + ' • Bảng giá LUONG GV (≥6 HS / <6 HS)'])]), el('i', {}, [gv ? 'Giáo viên' : 'Trợ giảng'])]),
+      el('div', { class: 'lg-who' }, [el('div', {}, [el('small', {}, ['Họ tên:']), el('b', {}, [o.ten])]), el('div', {}, [el('small', {}, ['Phân bổ buổi dạy:']), el('b', {}, ['Tổng ' + o.n + 'b (≥6 HS: ' + o.hi + 'b • <6 HS: ' + o.lo + 'b)'])])]),
+      el('h4', {}, ['1. Tổng hợp theo cấp độ & mức sĩ số']),
+      el('table', { class: 'lg-u' }, [el('thead', {}, [el('tr', {}, [th('', 'Cấp độ'), th('mid', 'Mức sĩ số'), th('mid', 'Số buổi'), th('n', 'Đơn giá'), th('n', 'Thành tiền')])]),
+        el('tbody', {}, groups(o).map(function (g) { return el('tr', {}, [td('', [el('b', {}, [g.cd])]), td('mid', [g.pd ? 'Cố định' : g.hi ? '≥ 6 HS' : '< 6 HS']), td('mid', [el('b', {}, [g.n])]), td('n', [vnd(g.gia)]), td('n t', [vnd(g.n * g.gia)])]); }))]),
+      el('h4', {}, ['2. Chi tiết từng buổi ' + (gv ? 'dạy' : 'trợ giảng')]),
+      el('table', { class: 'lg-u x' }, [el('thead', {}, [el('tr', {}, [th('', '#'), th('', 'Ngày / Giờ'), th('', 'Lớp & Cấp độ'), th('mid', 'Sĩ số'), th('n', 'Thù lao')])]),
+        el('tbody', {}, o.ds.map(function (x, i) {
+          return el('tr', {}, [td('', [i + 1]), td('', [x.thu + ', ' + dm(x.ngay) + '/' + x.ngay.slice(0, 4), el('small', {}, [x.gio])]),
+            td('', [el('b', {}, [x.lop]), x.buoi === '' ? '' : ' [B' + x.buoi + ']', el('small', {}, [el('em', {}, [x.cd]), x.phong ? ' • ' + x.phong : ''])]),
+            td('mid', [x.hs + ' HS', el('br'), x.cd === 'Phụ đạo' ? null : el('span', { class: 'q' + (x.hs >= 6 ? '' : ' lo') }, [x.hs >= 6 ? '≥6' : '<6'])]),
+            td('n', [vnd(x.gia + x.bonus + x.ct), x.bonus ? el('small', {}, ['gồm bonus ' + kk(x.bonus)]) : null, x.ct ? el('small', {}, ['cộng/trừ ' + vnd(x.ct)]) : null])]);
+        }))]),
+      el('div', { class: 'lg-sum' }, [row('Tổng số buổi dạy:', o.n + ' buổi'), row('Lương tiết dạy:', vnd(o.tiet)), row('Bonus Video & Cộng/Trừ khác:', vnd(o.bonus + o.ct)), row('TỔNG THỰC LÃNH:', vnd(o.tong), 'big'), el('em', {}, ['Bằng chữ: ', el('b', {}, [chu(o.tong) + ' chẵn'])])])]), foot()]);
+  }
+  /* tờ bảng lương cả trung tâm */
+  function sheet(j, thang, open) {
+    var S = function (k, vt) { return j.ds.reduce(function (a, o) { return a + (!vt || o.vt === vt ? o[k] : 0); }, 0); };
+    var tr = function (n) { return (n / 1e6).toFixed(1) + ' tr'; };
+    var card = function (c, i, a, b, d) { return el('div', { class: c }, [el('i', { 'aria-hidden': 'true' }, [i]), el('div', {}, [el('small', {}, [a]), el('b', {}, [b]), d ? el('em', {}, [d]) : null])]); };
+    var cell = function (c, l, k) { var t = td(c, k); if (l) t.setAttribute('data-l', l); return t; };
+    return el('article', { class: 'lg-s' }, [head('BẢNG CHẤM CÔNG & LƯƠNG GIÁO VIÊN', thang, ' • Ngưỡng ≥6 / <6 HS • Tất cả GV & TA'),
+      el('div', { class: 'lg-k' }, [card('k1', '📅', 'Tổng Buổi Dạy', S('n', 'GV'), S('cham', 'GV') + ' đã chấm • ' + (S('n', 'GV') - S('cham', 'GV')) + ' chờ'),
+        card('k2', '👥', 'Phân Bổ Sĩ Số', S('hi', 'GV') + ' / ' + S('lo', 'GV'), '≥6 HS (' + S('hi', 'GV') + 'b) • <6 HS (' + S('lo', 'GV') + 'b)'),
+        card('k3', '🎁', 'Bonus & Cộng/Trừ', vnd(S('bonus') + S('ct'))),
+        card('k4', '👛', 'Tổng Thực Lãnh', vnd(S('tong')), 'GV: ' + tr(S('tong', 'GV')) + ' • TA: ' + tr(S('tong', 'TA')))]),
+      el('h3', {}, ['📋 BẢNG TỔNG HỢP CÔNG & LƯƠNG THEO CẤP ĐỘ — SĨ SỐ (LUONG GV)']),
+      el('div', { class: 'lg-tb lg-big' }, [el('table', { class: 'lg-t' }, [el('thead', {}, [el('tr', {}, [th('', 'Giáo viên / TA'), th('', 'Buổi (chấm)'), th('', '≥6 HS'), th('', '<6 HS'), th('', 'Chi tiết theo cấp độ & mức giá'), th('n', 'Lương tiết'), th('n', 'Bonus/khác'), th('n', 'Thực lãnh')])]),
+        el('tbody', {}, j.ds.map(function (o) {
+          var b = null; if (open) { b = el('button', { class: 'lg-pb', type: 'button', 'aria-label': 'Phiếu lương ' + o.ten }, ['🖨 Phiếu lương']); b.onclick = function () { open(o); }; }
+          return el('tr', {}, [td('', [el('span', { class: 'lg-nm' }, [o.ten]), el('span', { class: 'lg-vt' + (o.vt === 'TA' ? ' ta' : '') }, [o.vt]), o.ds.some(function (x) { return !x.ok; }) ? el('span', { class: 'lg-cx' }, [o.vt === 'TA' ? 'Chưa có đơn giá' : 'Chưa có LUONG GV']) : null, b]),
+            td('', [el('b', {}, [o.n + 'b']), el('span', { class: 'lg-ch' }, [o.cham + '/' + o.n])]), cell('lg-g', '≥6 HS', [o.hi]), cell('lg-b', '<6 HS', [o.lo]),
+            td('lvc', [el('div', { class: 'lg-lv' }, groups(o).map(function (g) { return el('span', g.hi ? {} : { class: 'lo' }, [g.cd + (g.pd ? ': ' : g.hi ? ' (≥6): ' : ' (<6): ') + g.n + 'b × ' + kk(g.gia)]); }))]),
+            cell('n', 'Lương tiết', [vnd(o.tiet)]), cell('n o', 'Bonus/khác', [vnd(o.bonus + o.ct)]), cell('n g sumc', 'Thực lãnh', [vnd(o.tong)])]);
+        }))])]), foot()]);
+  }
+  function unprint() { var p = document.querySelector('.lg-print'); if (p) p.remove(); document.body.classList.remove('lg-pr'); }
+  function print(pages) {
+    unprint();
+    var box = el('div', { class: 'lg-print' }, pages);
+    document.body.append(box); document.body.classList.add('lg-pr');
+    window.print();
+  }
+
+  var st;
+  function clear(box) { box.textContent = ''; box._run = 0; unprint(); [].forEach.call(document.querySelectorAll('.lg-dlg'), function (d) { d.remove(); }); }
+  function mount(box, EP, u, p) {
+    if (!st) { st = el('style', {}, [css]); document.head.append(st); }
+    clear(box);
+    var run = box._run = Math.random(), pin = '', now = new Date(), months = [];
+    for (var i = -1; i < 12; i++) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2)); }
+    var thang = months[1], turn = 0;
+    function load() { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'luong', gv: u, pw: p, pin: pin, thang: thang }) }).then(function (r) { return r.json(); }); }
+    var inp = el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', name: 'lg-' + Date.now(), 'aria-label': 'Mã tính lương' }), msg = el('p', { class: 'lg-no', role: 'alert' });
+    var f = el('form', { class: 'lg-lock', autocomplete: 'off' }, [el('h3', { style: 'margin-top:0' }, ['🔒 Tính lương']), el('p', {}, ['Nhập mã riêng để xem bảng lương. Mã này giống mã mục Doanh thu.']), inp, el('button', { class: 'btn', type: 'submit' }, ['Mở']), msg]);
+    f.onsubmit = function (e) {
+      e.preventDefault(); pin = inp.value.trim(); if (!pin) return; msg.textContent = 'Đang tính lương…';
+      load().then(function (j) {
+        if (box._run !== run) return;
+        if (j.pinError) { pin = ''; msg.textContent = /quá 5 lần/.test(j.pinError) ? 'Sai quá 5 lần, đợi 15 phút rồi thử lại.' : 'Sai mã.'; return; }
+        inp.value = ''; page(j);
+      }).catch(function () { pin = ''; msg.textContent = 'Không kết nối được. Thử lại sau ít phút.'; });
+    };
+    box.append(f); inp.focus();
+
+    function page(j) {
+      box.textContent = '';
+      var sel = el('select', { 'aria-label': 'Tháng' }, months.map(function (m) { return el('option', { value: m }, ['Tháng ' + ml(m)]); })), body = el('div');
+      sel.value = thang;
+      sel.onchange = function () {
+        thang = sel.value; var my = ++turn; body.textContent = ''; body.append(el('p', { class: 'lg-m' }, ['Đang tính lương tháng ' + ml(thang) + '…']));
+        load().then(function (x) { if (box._run === run && my === turn) show(body, x, thang); }).catch(function () { if (box._run === run && my === turn) { body.textContent = ''; body.append(el('p', { class: 'lg-no' }, ['Không kết nối được.'])); } });
+      };
+      box.append(el('div', { class: 'lg-bar' }, [el('h2', {}, ['💰 Tính lương']), sel]), body);
+      show(body, j, thang);
+    }
+  }
+  function show(body, j, thang) {
+    body.textContent = '';
+    if (!j.ok) { body.append(el('p', { class: 'lg-no' }, [j.error === 'missing name' ? 'Apps Script chưa cập nhật bản mới, cần bấm Triển khai lại để mở mục này.' : j.error || 'Không tải được dữ liệu.'])); return; }
+    if (!j.ds.length) { body.append(el('p', { class: 'lg-m' }, ['Tháng này chưa có buổi dạy nào trong file Lịch dạy.'])); return; }
+    var W = [], zero = {};
+    j.ds.forEach(function (o) { o.ds.forEach(function (x) { if (!x.ok) zero[o.ten] = x.gia; }); });
+    Object.keys(zero).forEach(function (n) { W.push(n + ' chưa có trong bảng giá LUONG GV, ' + (zero[n] ? 'đang tính theo SETTING ' + vnd(zero[n]) + ' một buổi.' : 'đang tính 0 đ. Cần thêm đơn giá.')); });
+    j.trong.forEach(function (x) { W.push('Lớp ' + x.lop + ' ngày ' + dm(x.ngay) + ' (' + x.gio + ') chưa ghi tên giáo viên trong Lịch dạy, chưa tính lương cho ai.'); });
+    j.lac.filter(function (x) { return x.bonus || x.ct; }).forEach(function (x) { W.push('Chấm công lớp ' + x.lop + ' ngày ' + dm(x.ngay) + ' của ' + x.gv + ' có ' + vnd(x.bonus + x.ct) + ' nhưng không khớp buổi nào trong Lịch dạy, chưa cộng vào lương.'); });
+    j.ds.forEach(function (o) {
+      if (o.vt !== 'GV') return; var m = {};
+      o.ds.forEach(function (x) { var k = x.ngay + '|' + x.lop + '|' + x.buoi; if (typeof x.buoi !== 'number') return; (m[k] = m[k] || []).push(x); });
+      var two = {};
+      Object.keys(m).forEach(function (k) { var a = m[k]; if (a.length > 1) (two[a[0].lop] = two[a[0].lop] || []).push(a); });
+      Object.keys(two).forEach(function (lop) { var a = two[lop]; W.push(o.ten + ' có ' + a[0].length + ' ca lớp ' + lop + ' ghi cùng số buổi trong 1 ngày (' + a.map(function (d) { return dm(d[0].ngay); }).join(', ') + '; giờ ' + a[0].map(function (x) { return x.gio; }).join(' và ') + '), đang tính đủ tiền các ca.'); });
+    });
+    /* bonus buổi TEST: phần tự cộng, và chỗ cần kiểm tra */
+    var T = [], tien = 0, so = 0;
+    j.ds.forEach(function (o) {
+      if (o.vt !== 'GV') return;
+      var l = o.ds.filter(function (x) { return x.tu; }); if (l.length) T.push([o.ten, l]);
+      l.forEach(function (x) { so++; tien += x.bonus; if (!x.ro) W.push('Lớp ' + x.lop + ' TEST buổi ' + x.buoi + ' ngày ' + dm(x.ngay) + ' chưa rõ khoá có 2 hay 3 buổi test, đang cộng ' + kk(x.bonus) + ' cho ' + o.ten + '.'); });
+      o.ds.forEach(function (x) {
+        if (x.quy) W.push(o.ten + ' lớp ' + x.lop + ' ngày ' + dm(x.ngay) + ' chấm công ghi bonus ' + kk(x.bonus) + ', theo quy định là ' + kk(x.quy) + '. Đang lấy số trong chấm công.');
+        if (x.bonus && !x.test) W.push(o.ten + ' có bonus ' + kk(x.bonus) + ' ở buổi ' + x.lop + ' ngày ' + dm(x.ngay) + ', nhưng buổi này không ghi TEST trong Lịch dạy. Đang cộng theo chấm công.');
+      });
+    });
+    var b1 = el('button', { class: 'btn', type: 'button' }, ['🖨 In bảng lương']), b2 = el('button', { class: 'btn', type: 'button' }, ['🖨 In tất cả phiếu']);
+    b1.onclick = function () { print([sheet(j, thang)]); }; b2.onclick = function () { print(j.ds.map(function (o) { return slip(o, thang); })); };
+    body.append(el('div', { class: 'lg-act', style: 'position:static' }, [b1, b2]), sheet(j, thang, open));
+    if (W.length) body.append(el('div', { class: 'lg-w', role: 'note' }, [el('b', {}, ['⚠️ Cần xem lại (phần này không in ra)'])].concat(W.map(function (w) { return el('p', {}, ['• ' + w]); }))));
+    if (T.length) body.append(el('div', { class: 'lg-w', role: 'note', style: 'background:#eefaf4;border-color:#9ed8bd' }, [el('b', {}, ['🎁 Đã tự cộng bonus cho ' + so + ' buổi TEST: ' + vnd(tien)]), el('p', { class: 'lg-m' }, ['Khoá 3 buổi test: 200K một buổi. Khoá 2 buổi test: 300K một buổi. Buổi nào đã nhập bonus trong chấm công thì lấy số đã nhập.'])]
+      .concat(T.map(function (t) { return el('p', {}, [el('b', {}, [t[0]]), ' (' + t[1].length + '): ' + t[1].map(function (x) { return x.lop + ' [' + x.buoi + '] ' + kk(x.bonus); }).join(', ')]); }))));
+    function open(o) {
+      var dlg = el('dialog', { class: 'lg-dlg', 'aria-label': 'Phiếu lương ' + o.ten }), go = el('button', { class: 'btn', type: 'button' }, ['🖨 In phiếu']), x = el('button', { class: 'btn white', type: 'button' }, ['Đóng']);
+      go.onclick = function () { print([slip(o, thang)]); }; x.onclick = function () { dlg.close(); }; dlg.onclose = function () { dlg.remove(); };
+      dlg.append(el('div', { class: 'lg-act' }, [go, x]), slip(o, thang)); document.body.append(dlg); dlg.showModal();
+    }
+  }
+  window.PKLuong = { mount: mount, clear: clear, chu: chu };
+})();
