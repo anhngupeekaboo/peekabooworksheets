@@ -177,9 +177,9 @@ def write_all():
                 for ln in cfg['lines']:
                     ln['words'] = _kara(ln.pop('text'), json.load(open(os.path.join(SK, TOPIC, 'audio', ln['audio'] + '.json')))['words'])
             nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
-            write_lesson(TOPIC, dslug, n, f'Bài {n} – {t}', cfg, crumb(k), nxt, EMO)
+            write_lesson(TOPIC, dslug, n, f'Exercise {n} – {t}', cfg, crumb(k), nxt, EMO)
             out.append((n, t, cfg['type']))
-        cards = ''.join(f'<a class="ls" href="bai-{n}/"><span class="ic">{ICON[ty]}</span><b>Bài {n}</b><span>{t}</span></a>' for n, t, ty in out)
+        cards = ''.join(f'<a class="ls" href="bai-{n}/"><span class="ic">{ICON[ty]}</span><b>Exercise <em>{n}</em></b><span>{t}</span></a>' for n, t, ty in out)
         open(os.path.join(SK, TOPIC, dslug, 'index.html'), 'w').write(DAY_PAGE.format(dname=dname, title=TITLE, sub=sub, lead=lead, cards=cards))
     days = ''.join(f'<a class="dy" href="{s}/"><h3>{n}</h3><p><b>{sub}</b><br>{lead}</p></a>' for s, n, sub, lead in DAYS)
     res = '<div class="res">' + ''.join(f'<a href="{h}">{t}</a>' for t, h in [['🎬 Video mẫu thuyết trình', 'video/'], ['🖼 Poster', 'poster.jpg'], ['🃏 Flashcards in A4', 'flashcards.pdf']]) + '</div>'
