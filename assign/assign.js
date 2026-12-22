@@ -1007,8 +1007,22 @@
       });
     });
   }
+  /* link Drive / Google Docs: mở chế độ xem trước (/preview) – không có nút tải, không mở được bản chỉnh sửa.
+     Riêng web giáo viên giữ link file phiếu nhận xét để cô nhập (docs.google.com). */
+  function drivePreview() {
+    var gv = /\/giaovien\//.test(location.pathname);
+    watchDom(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('a[href*="drive.google.com"], a[href*="docs.google.com"], a[href*="drive.usercontent.google.com"]'), function (a) {
+        if (a.__pkaD) return; a.__pkaD = 1;
+        var h = a.getAttribute('href'), m;
+        if ((m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(h)) || (m = /[?&]id=([\w-]+)/.exec(h)) && /drive/.test(h)) { a.href = 'https://drive.google.com/file/d/' + m[1] + '/preview'; a.removeAttribute('download'); }
+        else if (!gv && (m = /docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]+)/.exec(h))) a.href = 'https://docs.google.com/' + m[1] + '/d/' + m[2] + '/preview';
+      });
+    });
+  }
   function start() {
     try { swapBunny(); } catch (e) {}
+    try { drivePreview(); } catch (e) {}
     try { portalOnly(); } catch (e) {}
     setTimeout(function () { try { media(); } catch (e) {} }, 0);
     addCss();
