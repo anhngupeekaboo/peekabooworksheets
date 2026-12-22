@@ -70,6 +70,7 @@
       el('img', { class: 'cel-m', src: M(full ? rnd(['02', '14', '03']) : rnd(['13', '07', '01'])), alt: 'Boo' }),
       el('div', { class: 'cel-t' }, full ? rnd(PRAISE) : rnd(CHEER)),
       tot ? el('div', { class: 'cel-s' }, `${sc} / ${tot}` + (full ? ' ⭐' : '')) : null,
+      window.PKA_HIST && window.PKA_HIST() ? el('div', { class: 'cel-h' }, '📝 ' + window.PKA_HIST()) : null,
       el('div', { class: 'cel-v' }, msg),
       el('div', { class: 'cel-nav' }, main ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, main, alt),
       !full && C.next ? el('a', { class: 'skip', href: C.next }, 'Để sau, qua bài tiếp ›') : null,

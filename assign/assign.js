@@ -190,7 +190,7 @@
     var card = el('div', { class: 'pka-snapcard' });
     card.innerHTML = '<img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div><b>' + esc(pageTitle()) + '</b>' +
       (who ? '<div>👧 ' + esc(who) + (A && A.c ? ' · Lớp ' + esc(A.c) : '') + '</div>' : '') +
-      '<div>' + (lastRes ? '⭐ Kết quả: <b>' + lastRes.s + ' / ' + lastRes.t + '</b> · ' : '') + now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '</div></div>';
+      '<div>' + (histText() ? '⭐ ' + esc(histText()) + ' · ' : lastRes ? '⭐ Kết quả: <b>' + lastRes.s + ' / ' + lastRes.t + '</b> · ' : '') + now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '</div></div>';
     var tg = hashtags(); if (tg) { var pre = el('pre', { class: 'pka-tags' }); pre.textContent = tg.replace(/\n/g, ' '); card.appendChild(pre); }
     var restore = function () { card.remove(); document.documentElement.classList.remove('pka-snap'); btn.disabled = false; btn.textContent = old; };
     lib().then(function (ms) {
@@ -376,10 +376,30 @@
     return l.replace(/\s+/g, ' ').slice(0, 180);
   }
 
+  /* ---- lịch sử các lần làm của bài (trang 1 bài SK): Lần 1, Sửa 1, Sửa 2… lưu trên máy ---- */
+  var histPushed = false;
+  function histKey() { return 'pka-hist:' + (A ? A.root + '|' + (A.c || '') : 'free'); }
+  function histGet() { var all = get(LS, histKey()) || {}; return all[norm(location.href)] || null; }
+  function histRecord(stage, score, total) {
+    if (!window.SK) return null;
+    var all = get(LS, histKey()) || {}, here = norm(location.href), h = all[here];
+    if (!h || h.t !== total) h = { id: newId(), t: total, tries: [] };
+    if (stage === 'final' && histPushed) { /* lượt này đã ghi (Lần 1 / sửa) */ }
+    else { h.tries.push(score); histPushed = true; if (h.tries.length > 12) h.tries = [h.tries[0]].concat(h.tries.slice(-11)); }
+    h.at = Date.now(); all[here] = h;
+    var ks = Object.keys(all); if (ks.length > 150) { ks.sort(function (a, b) { return (all[a].at || 0) - (all[b].at || 0); }); delete all[ks[0]]; }
+    put(LS, histKey(), all); return h;
+  }
+  function histText(h) {
+    h = h || histGet(); if (!h || !h.tries.length) return '';
+    return h.tries.map(function (v, i) { return (i ? 'Sửa ' + i : 'Lần 1') + ': ' + v + '/' + h.t; }).join(' → ');
+  }
+  window.PKA_HIST = function () { return histText(); };
   function report(label, stage, score, total, fromDom, elKey) {
-    if (!A) return;
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
+    var h = histRecord(stage, score, total);
+    if (!A) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
     if (!st) { st = sentState[key] = { id: newId(), label: label, first: '', latest: '', total: total }; }
@@ -390,6 +410,7 @@
       if (st.first === '') st.first = score;
       st.latest = score; st.firstDone = true;
     }
+    if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
     if (stage === 'final' || stage === 'exam') markDone();
     ensureName(function () { send(st); });
   }
