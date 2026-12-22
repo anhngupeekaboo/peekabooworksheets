@@ -1,8 +1,8 @@
 /* Peekaboo – Giao bài (assignment mode).
    Loaded on every page by lookup/lookup.js.
 
-   Teacher: the 📤 Giao bài button makes a link to the current page to send to
-   students. The link carries the class, the assignment name and the teacher's
+   Office (signed in at office/): the 📤 Giao bài button makes a link to the current
+   page to send to students. Teachers (🔑) do not see it. The link carries the class, the assignment name and the teacher's
    Google Sheet (an Apps Script web app, see assign/apps-script.gs).
 
    Student: opening that link asks for the Vietnamese full name + nickname once,
@@ -587,6 +587,9 @@
   /* Teacher mode lasts only for this tab (sessionStorage): closing the tab or the browser
      asks for the password again. Clear the old remembered flag left by earlier versions. */
   try { LS.removeItem(GV); } catch (e) {}
+  /* Giao bài chỉ dành cho văn phòng: đăng nhập ở office/ thì tab đó có cờ này. Giáo viên (🔑) chỉ mở bài làm trực tiếp, in và xem đáp án. */
+  var OF = 'pk-office';
+  function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
   function sha(t) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
@@ -624,7 +627,7 @@
     inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
   }
   function logout() {
-    try { LS.removeItem(GV); sessionStorage.removeItem(TK); } catch (e) {}
+    try { LS.removeItem(GV); sessionStorage.removeItem(TK); sessionStorage.removeItem(OF); } catch (e) {}
     location.reload();
   }
 
@@ -658,7 +661,8 @@
       b.onclick = teacherDialog;
       var o = el('button', { type: 'button', class: 'pka-out2', title: 'Thoát chế độ giáo viên (về chế độ học sinh)' }, '🔒 Thoát GV');
       o.onclick = logout;
-      bar.appendChild(b); bar.appendChild(o);
+      if (isOffice()) { o.textContent = '🔒 Thoát VP'; bar.appendChild(b); }
+      bar.appendChild(o);
       document.body.appendChild(bar);
       var show = function () { b.style.display = (assignable() || hubMode()) ? '' : 'none'; };
       show(); setTimeout(show, 800); setTimeout(show, 2500);

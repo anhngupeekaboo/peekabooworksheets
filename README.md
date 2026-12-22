@@ -34,12 +34,14 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 
 - **Chế độ học sinh (mặc định, public):** không thấy nút Giao bài và mọi nút 🖨 in
   (Cambridge, IELTS, handout PET). Góc dưới trái chỉ có nút 🔑 nhỏ.
+- **Văn phòng (giao bài):** đăng nhập ở `office/` (tài khoản tên `Văn phòng` trong tab "🔐 Tài khoản GV") → trang hiện tất cả giáo viên + lớp, mỗi lớp có nút **Assign homework**
+  (chọn Day → copy tin nhắn; danh sách Day ở `office/days.json`, sinh từ `kids/_src/lpweb.py`). Trong tab đó mọi trang bài có **📤 Giao bài**. Giáo viên (🔑) **không có** nút này, chỉ làm trực tiếp.
 - **Chế độ giáo viên:** bấm 🔑 → nhập mật khẩu giáo viên (cùng mật khẩu in đáp án
   Cambridge, chỉ lưu dạng SHA-256 `TH`) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải nhập lại, hiện
-  📤 Giao bài, các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
+  các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
   Đây là ẩn giao diện, không phải bảo mật: nội dung vẫn nằm trên web công khai.
 - **Trang Day (nhiều bài):** bấm **📤 Giao bài** ra cả danh sách link, có tiêu đề dạng "DAY 1-2: Numbers 1-10", mỗi bài 1 dòng; copy 1 lần gửi nhóm lớp.
-- **Giáo viên:** bấm **📤 Giao bài** (góc dưới bên trái) → chọn Giáo viên, Lớp (danh sách lớp + lịch học đọc
+- **Tạo link trên trang bài (văn phòng):** bấm **📤 Giao bài** (góc dưới bên trái) → chọn Giáo viên, Lớp (danh sách lớp + lịch học đọc
   từ file LỊCH DẠY 2026, tab tháng hiện tại, qua `?list=1` của Apps Script), Day (tự điền theo bài) →
   **Tạo link giao bài** → link được copy để gửi học sinh. Hộp thoại không hiện
   hướng dẫn cài đặt hay link bảng kết quả. Nơi nhận kết quả là `DEFAULT_ENDPOINT`
@@ -82,5 +84,7 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
 ## Cổng giáo viên (`giaovien/`)
 
 https://anhngupeekaboo.github.io/peekabooworksheets/giaovien/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file THỐNG KÊ). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan") và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
+
+**Thẻ lớp** (`giaovien/cls.js`, dùng chung với `office/`): số buổi đã học / tổng (24 buổi Starters trở xuống, 30 buổi Movers trở lên; lớp theo lộ trình cũ khai ở `OLD`). Góc phải là ngày test speaking: nền đỏ = ô có chữ TEST trong Lịch dạy, viền đỏ có dấu ~ = ước tính theo mốc buổi 8/16/24/30.
 
 **📝 Viết phiếu nhận xét** (`giaovien/phieu.html`): phiếu hằng tháng của lớp. Nội dung học (Vocabulary, Grammar, Presentation) điền sẵn từ `giaovien/pnx/templates.json` theo level + chủ đề (chọn theo số buổi đã học), Worksheets từng tuần tự điền từ các tab "Tuần …" của sheet THỐNG KÊ (khớp họ tên + lớp). Giáo viên ghi nhận xét, bấm Lưu (tự lưu mỗi phút) → tab "📝 Phiếu nhận xét". Xem trước và tải PDF từng bé hoặc cả lớp; bản vẽ phiếu (`pnx/render.js`, `pnx/pdfwriter.js`, font, hình) lấy từ Peekaboo Report Card Designer. Thêm mẫu cho level mới: thêm vào `templates.json`. Sau khi sửa `assign/apps-script.gs` cần dán lại và Deploy → New version.

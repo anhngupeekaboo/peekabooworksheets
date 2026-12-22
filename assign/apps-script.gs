@@ -80,11 +80,16 @@ function parseSchedule_(values, year, month, map) {
     var gv = teacherOf_(lines.slice(1).join(' ').split(' - ')[0]);
     var dm = String(dates[c] || '').match(/(\d+)\s*-\s*tháng\s*(\d+)/i), when = null;
     if (dm) { var mo = +dm[2], y = year + (mo < month - 6 ? 1 : mo > month + 6 ? -1 : 0); when = new Date(y, mo - 1, +dm[1]); }
-    var o = map[name] || (map[name] = { lop: name, gv: '', days: {}, buoi: 0, last: 0 });
+    var o = map[name] || (map[name] = { lop: name, gv: '', days: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0 });
     if (!o.gv) o.gv = gv;
     o.days[wd] = 1;
     if (when) { if (+when > o.last) o.last = +when; if (+when <= +today && n > o.buoi) o.buoi = n; }
     else if (n > o.buoi) o.buoi = n;
+    /* ô có chữ TEST = buổi test speaking: giữ ngày sắp tới gần nhất, và số buổi của lần test gần nhất đã qua */
+    if (when && /\bTEST\b/i.test(cell)) {
+      if (+when >= +today) { if (!o.test || +when < o.test) o.test = +when; }
+      else if (+when > o._lt) { o._lt = +when; o.lt = n; }
+    }
   }
   return map;
 }
@@ -92,6 +97,7 @@ function finishClasses_(map) {
   return Object.keys(map).map(function (k) {
     var o = map[k], d = o.days;
     return { lop: o.lop, gv: o.gv, buoi: o.buoi, last: o.last ? Utilities.formatDate(new Date(o.last), TZ, 'yyyy-MM-dd') : '',
+      test: o.test ? Utilities.formatDate(new Date(o.test), TZ, 'yyyy-MM-dd') : '', lt: o.lt,
       days: WD_ORDER.filter(function (x) { return d[x]; }).join(' – '), _last: o.last };
   }).sort(function (a, b) { return a.lop.localeCompare(b.lop); });
 }
@@ -160,7 +166,7 @@ function login_(d) {
   var fb = {}; try { fb = feedbackMap_(); } catch (e) {}
   var list = classList_().classes.filter(function (c) { return c.gv === gv; }).map(function (c) {
     var lv = levelOfClass_(c.lop), m = lp[lv] || {};
-    return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, level: lv, plan: m.plan || '', ws: m.ws || '', fb: fbFind_(fb, c.lop) };
+    return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, test: c.test, lt: c.lt, level: lv, plan: m.plan || '', ws: m.ws || '', fb: fbFind_(fb, c.lop) };
   });
   return { ok: true, gv: gv, classes: list };
 }

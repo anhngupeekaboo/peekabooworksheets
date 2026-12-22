@@ -35,7 +35,7 @@ def page(title, body, css=''):
     nav = ''.join(f'<a{' class="on"' if i == 1 else ''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
     return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
-            f'<link rel="stylesheet" href="../theme/cam.css?v=2">{"<style>" + css + "</style>" if css else ""}</head><body>'
+            f'<link rel="stylesheet" href="../theme/cam.css?v=3">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
             f'<nav aria-label="Main menu">{nav}</nav></div></header>{body}{FOOT}'
             f'<script src="../assign/assign.js" defer></script></body></html>')
@@ -53,7 +53,7 @@ def head(n, title, sub):
 def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json')))
     out = os.path.join(ROOT, 'lesson-plan'); os.makedirs(out, exist_ok=True)
-    cards = {}
+    cards = {}; daylist = {}
     for i, (slug, sheet) in enumerate(LEVELS):
         spec = json.load(open(os.path.join(ROOT, 'kids/_src/levels', slug.replace('-', '_') + '.json')))
         book = spec['book']; units = T.get(book, [])
@@ -67,6 +67,7 @@ def build():
             hub = open(os.path.join(ROOT, 'kids', slug, 'day' + d['day'], 'index.html')).read()
             m = re.search(r'<p class="lead">(.*?)</p>', hub); words = html.unescape(m.group(1)) if m else ''
             names = [(f'Exercise {a}', b) for a, b in re.findall(r'<b>(?:Bài|Exercise <em>)(\d+)(?:</em>)?</b><span>([^<]*)</span>', hub)]
+            daylist.setdefault(slug, []).append({'d': d['day'], 't': html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>', hub, re.S).group(1)), 'ex': [f'{html.unescape(a)} – {html.unescape(b)}' for a, b in names]})
             u = unit_of(d); uname = spec['units'][str(d['unit'])][0]
             if uname != last:
                 same = [x for x in days if spec['units'][str(x['unit'])][0] == uname]
@@ -89,6 +90,7 @@ def build():
         open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan 2027', body, CSS))
         cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
                        f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="../kids/{slug}/">Online exercises</a></div>')
+    json.dump(daylist, open(os.path.join(ROOT, 'office', 'days.json'), 'w'), ensure_ascii=False, separators=(',', ':'))  # trang văn phòng: chọn Day để giao
     groups = ''
     for g, pre in GROUPS:
         lv = ''.join(c for sl, c in cards.items() if sl.startswith(pre))
