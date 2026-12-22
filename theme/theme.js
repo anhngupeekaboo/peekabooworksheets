@@ -13,9 +13,12 @@
     if (!document.querySelector('link[rel=stylesheet][href*="/sk.css"]')) return;
     root.classList.add('pkt', 'pkt-sk');
     el('pkt-awn', body.firstChild);
+    var top = el('pkt-name', body.firstChild); top.removeAttribute('aria-hidden'); top.textContent = 'ANH NGỮ PEEKABOO';
   }
   el('pkt-sky', body.firstChild);
   el('pkt-hills');
+  var foot = el('pkt-foot'); foot.removeAttribute('aria-hidden'); foot.setAttribute('role', 'contentinfo');
+  foot.innerHTML = '<p>Địa chỉ: 85 Hoàng Hoa Thám, P Phú Lợi, TP HCM</p><p>Hotline: <a href="tel:0888545159">0888545159</a></p><p>Designed and compiled by Anhngupeekaboo</p>';
 
   /* 1 mascot đi dạo trên đồi (chuyển động trong theme.css) */
   var boo = el('pkt-boo'), img = document.createElement('img');

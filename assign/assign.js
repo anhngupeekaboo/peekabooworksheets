@@ -199,7 +199,7 @@
       var w = document.documentElement.scrollWidth, h = document.body.scrollHeight;
       var scale = Math.max(.5, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(15e6 / (w * h))));
       return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
-        return ms.domToBlob(document.body, { scale: scale, width: w, height: h, backgroundColor: '#fff7fb', type: 'image/png',
+        return ms.domToBlob(document.body, { scale: scale, width: w, height: h, backgroundColor: '#fff7fb', style: { margin: '0' }, type: 'image/png',
           filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv'))); } });
       });
     }).then(function (blob) {

@@ -2,14 +2,14 @@
    Màu và khung nằm ở đây; theme.js thêm nền vàng, đồi, mái hiên và mascot. Xem README › Theme. */
 @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap");
 :root{--pt-navy:#32469D;--pt-navy2:#1F2D6E;--pt-yel:#FFD204;--pt-yel2:#E0A800;--pt-ink:#22264A;--pt-soft:#4A4F73;
- --pt-sky:#FFDC3C;--pt-sky2:#FFF8DF;--pt-line:#FFE58A;--pt-shade:rgba(31,45,110,.16)}
+ --pt-sky:#FFDC3C;--pt-sky2:#FFF8DF;--pt-line:#FFE58A;--pt-foot:112px;--pt-shade:rgba(31,45,110,.16)}
 
 /* ---------- phong cảnh ---------- */
 html.pkt{background:none}
-html.pkt body{position:relative;min-height:100vh;box-sizing:border-box;background:var(--pt-sky2);padding-bottom:210px}
+html.pkt body{position:relative;isolation:isolate;min-height:100vh;box-sizing:border-box;background:var(--pt-sky2);padding-bottom:calc(210px + var(--pt-foot))}
 .pkt-sky{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,var(--pt-sky) 0,#FFEB94 38%,var(--pt-sky2) 100%)}
-.pkt-hills{position:absolute;left:0;right:0;bottom:0;height:290px;z-index:-1;pointer-events:none;background:url(img/hills.svg) center bottom/auto 100% repeat-x}
-.pkt-boo{position:absolute;right:max(4vw,16px);bottom:26px;z-index:-1;pointer-events:none;animation:pkt-walk 26s ease-in-out infinite}
+.pkt-hills{position:absolute;left:0;right:0;bottom:calc(var(--pt-foot) - 1px);height:290px;z-index:-1;pointer-events:none;background:url(img/hills.svg) center bottom/auto 100% repeat-x}
+.pkt-boo{position:absolute;right:max(4vw,16px);bottom:calc(26px + var(--pt-foot));z-index:-1;pointer-events:none;animation:pkt-walk 26s ease-in-out infinite}
 .pkt-boo img{height:128px;width:auto;display:block;transform-origin:50% 100%;animation:pkt-hop 1.1s ease-in-out infinite}
 @keyframes pkt-walk{0%,8%,92%,100%{transform:none}46%,58%{transform:translateX(calc(-1*min(58vw,820px)))}}
 @keyframes pkt-hop{0%,100%{transform:rotate(-4deg)}25%,75%{transform:translateY(-12px)}50%{transform:rotate(4deg)}}
@@ -18,9 +18,15 @@ html.pkt body{position:relative;min-height:100vh;box-sizing:border-box;backgroun
  background:radial-gradient(circle at 20px -4px,var(--pt-yel) 0 20px,transparent 20.5px) 0 0/40px 16px repeat-x}
 .pkt-awn{--pt-yel:#32469D;position:absolute;left:0;right:0;top:0;border-top:10px solid var(--pt-yel);box-sizing:content-box;z-index:1}
 
+/* tên trung tâm ở đầu trang làm bài, thông tin liên hệ ở cuối trang */
+.pkt-name{position:absolute;left:0;right:0;top:0;height:38px;background:var(--pt-navy);color:var(--pt-yel);display:grid;place-items:center;font:800 21px/1 "Baloo 2",Nunito,sans-serif;letter-spacing:.06em}
+html.pkt-sk .pkt-awn{top:36px;border-top-width:2px}
+.pkt-foot{position:absolute;left:0;right:0;bottom:0;height:var(--pt-foot);box-sizing:border-box;padding:10px 16px;background:var(--pt-navy);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center;font:700 16px/1.45 Nunito,"Segoe UI",sans-serif}
+.pkt-foot p{margin:0;text-wrap:balance}.pkt-foot a{color:var(--pt-yel)}.pkt-foot p:last-child{font-size:14px;color:#D5DCF5}
+
 /* ---------- Kids / SuperKids (sk.css) ---------- */
 html.pkt-sk{--pk:var(--pt-navy);--pk2:var(--pt-navy2);--navy:var(--pt-navy);--sky:#FFF6CF}
-html.pkt-sk body{font-family:"Baloo 2",Nunito,"Trebuchet MS",system-ui,sans-serif;padding-top:24px;padding-bottom:170px}
+html.pkt-sk body{font-family:"Baloo 2",Nunito,"Trebuchet MS",system-ui,sans-serif;padding-top:60px;padding-bottom:calc(170px + var(--pt-foot))}
 html.pkt-sk .pkt-hills{height:240px}
 html.pkt-sk .main{padding-bottom:24px}
 html.pkt-sk .top img.lg{box-shadow:0 3px 0 var(--pt-shade)}
@@ -35,9 +41,12 @@ html.pkt-sk .ls .ic{display:none}
 
 @media (max-width:640px){
  .pkt-boo img{height:96px}
- html.pkt body{padding-bottom:170px}.pkt-hills{height:230px}
+ html.pkt body{padding-bottom:calc(170px + var(--pt-foot))}.pkt-hills{height:230px}
 }
 @media (prefers-reduced-motion:reduce){.pkt-boo,.pkt-boo img{animation:none}}
-@media print{.pkt-sky,.pkt-hills,.pkt-boo,.pkt-awn{display:none!important}
+@media print{.pkt-sky,.pkt-hills,.pkt-boo,.pkt-awn,.pkt-name,.pkt-foot{display:none!important}
  html.pkt body{background:#fff;padding-top:0;padding-bottom:0}
  html.pkt .card,html.pkt-sk .stage{box-shadow:none}}
+/* nút "Chụp & lưu ảnh kết quả": nền vàng nằm ngay trên body để có trong ảnh */
+html.pkt.pka-snap body{background-image:linear-gradient(180deg,var(--pt-sky) 0,#FFEB94 38%,var(--pt-sky2) 100%)}
+html.pkt.pka-snap .pkt-sky{display:none}html.pkt.pka-snap .pkt-boo,html.pkt.pka-snap .pkt-boo img{animation:none}

@@ -34,11 +34,11 @@ def page(title, body, css=''):
     tabs = ''.join(f'<a{" class=on" if i == 0 else ""} href="{u}">{t}</a>' for i, (t, u) in enumerate(TABS))
     return (f'<!doctype html><html lang="vi" class="pkt pkt-lp" data-boo="read"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
-            f'<link rel="stylesheet" href="../theme/theme.css?v=4"><link rel="stylesheet" href="../theme/lesson.css?v=4">{"<style>" + css + "</style>" if css else ""}</head><body>'
+            f'<link rel="stylesheet" href="../theme/theme.css?v=5"><link rel="stylesheet" href="../theme/lesson.css?v=5">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="hd"><div class="wrap"><a class="logo" href="./"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
             f'</div></header>'
             f'<nav class="tabs" aria-label="Menu chính"><div class="wrap">{tabs}<div class="peek" aria-hidden="true"><img src="../theme/img/cheer.webp" alt=""></div></div></nav>'
-            f'{body}<script src="../assign/assign.js" defer></script><script src="../theme/theme.js?v=4"></script></body></html>')
+            f'{body}<script src="../assign/assign.js" defer></script><script src="../theme/theme.js?v=5"></script></body></html>')
 
 
 def head(n, title, sub):
