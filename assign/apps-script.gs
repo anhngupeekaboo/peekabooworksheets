@@ -1186,6 +1186,9 @@ function luongVp_(d) {
   var ym = String(d.thang || '').match(/^(20\d\d)-(\d\d)$/); if (!ym || +ym[2] < 1 || +ym[2] > 12) return { ok: false, error: 'Sai tháng.' };
   var book = SpreadsheetApp.openById(VP_LICH_ID), sh = book.getSheetByName('THANG ' + (+ym[2]) + '.' + ym[1]) || book.getSheetByName('THANG ' + (+ym[2]));
   var lich = sh ? lvCa_(sh.getDataRange().getDisplayValues(), ym[0]) : { ten: [] };
+  /* người lương tháng (Ms Hoài) chỉ tô màu, không ghi giờ: lấy ca của họ từ vpMonth_, hàm này đọc cả màu */
+  var vm = lich.ten.length ? vpMonth_(+ym[1], +ym[2]) : null, iso = function (x) { return Object.assign({}, x, { ngay: dmy_(x.ngay) }); };
+  if (vm) { lich.ca = vm.ca.map(iso); lich.loi = vm.loi.map(iso); }
   if (!lich.ten.length) return { ok: false, error: 'Chưa có lịch làm việc văn phòng tháng ' + (+ym[2]) + '/' + ym[1] + '.' };
   var P = PropertiesService.getScriptProperties(), muc;
   if (d.dat) {
