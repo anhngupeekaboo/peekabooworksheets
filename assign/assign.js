@@ -158,11 +158,16 @@
   }
   /* ---- hướng dẫn chụp màn hình nộp nhóm Children English Club + hashtag tự động ---- */
   function tagWord(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
+  /* #DAY_ theo lesson plan: day1-2 → #DAY_1_2, day16 → #DAY_16 */
+  function dayTag() {
+    var m = (location.pathname + ' ' + (A && A.root || '')).match(/\/day[-_]?(\d+)(?:[-_](\d+))?\//i) || pageTitle().match(/\bday\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
+    return m ? '#DAY_' + m[1] + (m[2] ? '_' + m[2] : '') : '';
+  }
   function hashtags() {
     if (!A || !student || !student.name || !student.nick) return '';
     var w = tagWord(student.name).split(' '), given = w.length > 1 ? w.slice(1).join('') : w[0];
-    var d = new Date(), cls = tagWord(A.c).replace(/ /g, '_');
-    return ['#NAME_' + given + '_' + tagWord(student.nick).replace(/ /g, ''), cls ? '#Class_' + cls : '', '#DAY_' + (d.getMonth() + 1) + ('0' + d.getDate()).slice(-2),
+    var cls = tagWord(A.c).replace(/ /g, '_');
+    return ['#NAME_' + given + '_' + tagWord(student.nick).replace(/ /g, ''), cls ? '#Class_' + cls : '', dayTag(),
       '#PEEKABOOENGLISHCENTER', '#TrungtamngoainguTraGiang', '#Childrenenglishclub_BinhDuong'].filter(Boolean).join('\n');
   }
   function shareBox() {
