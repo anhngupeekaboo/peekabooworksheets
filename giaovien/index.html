@@ -95,14 +95,18 @@
     }
     var todayG = el('div', { class: 'cls' }), g = el('div', { class: 'cls' });
     j.classes.slice().sort(function (a, b) { return wait(a) - wait(b) || a.lop.localeCompare(b.lop); }).forEach(function (c) {
-      var links = [], plan = c.plan;
-      if (plan) links.push(el('a', { class: 'pill solid', href: plan, target: '_blank', rel: 'noopener' }, ['Lesson plan ' + c.level]));
+      /* Lesson plan: trang Teaching Map trên web (chỉ xem), không mở thẳng file Google Sheet */
+      var slug = String(c.level || '').toLowerCase().replace(/^grf\s+/, '').trim().replace(/\s+/g, '-'),
+        LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b'];
+      var links = [], plan = !/^grf/i.test(c.level || '') && LPW.indexOf(slug) >= 0 ? '../lesson-plan/' + slug + '.html' : (c.plan ? '../lesson-plan/' : '');
+      if (plan) links.push(el('a', { class: 'pill solid', href: plan }, ['Lesson plan ' + c.level]));
       if (c.ws) links.push(el('a', { class: 'pill', href: c.ws, target: '_blank', rel: 'noopener' }, ['Online exercises']));
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
-      var rp = el('a', { class: 'pill', href: 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: c.level, days: c.days || '', buoi: c.buoi || 0 }) }, ['Report card (Web)'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []));
+      /* Phiếu nhận xét: chỉ mở file Google của lớp (Drive); bản web không hiện cho giáo viên */
+      var rp = c.fb ? el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []))
+        : el('span', { class: 'pill', style: 'opacity:.6;cursor:default' }, ['Report card · no file yet'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []));
       if (PKC.isEnded(c)) { rp.style.flex = '1'; rp.style.margin = '0'; var bt = pnxBtn(c, rp); links.push(el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }, bt ? [rp, bt] : [rp])); }
       else links.push(rp);
-      if (c.fb) links.push(el('a', { class: 'pill', href: c.fb, target: '_blank', rel: 'noopener' }, ['Report card (Drive)']));
       (wait(c) === 0 && !PKC.isEnded(c) ? todayG : g).append(PKC.card(c, links, { noSoon: true }));
     });
     if (todayG.children.length) main.append(el('h2', { class: 't' }, ['Today']), todayG);
