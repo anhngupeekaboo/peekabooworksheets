@@ -10,9 +10,9 @@
  <div class="lgn"><img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171">
  <form class="box" id="f">
   <label for="acc">Account</label>
-  <select id="acc"><option value="Văn phòng">Office (Văn phòng)</option><option value="Tổng">Center (Tổng)</option></select>
+  <select id="acc"><option value="Văn phòng">Office (Văn phòng)</option></select>
   <label for="pw">Password</label>
-  <input id="pw" type="password" autocomplete="current-password" required>
+  <input id="pw" type="password" autocomplete="off" required>
   <div class="err" id="err" role="alert"></div>
   <button class="btn" type="submit">Log in</button>
  </form></div>
@@ -28,7 +28,6 @@
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   var OF = 'pk-office', TK = 'pk-teacher', TH = 'd0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
   var acc = document.getElementById('acc'), back = new URLSearchParams(location.search).get('next') === 'map';
-  if (back) acc.value = 'Tổng';
   var el = PKC.el, app = document.getElementById('app'), pw = document.getElementById('pw'), err = document.getElementById('err'), dlg = document.getElementById('dlg');
   var DAYS = fetch('days.json').then(function (r) { return r.json(); }).catch(function () { return {}; });
 
@@ -41,7 +40,7 @@
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
         if (back) { location.replace('../lesson-plan/'); return; }
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); pw.value = ''; });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
@@ -129,7 +128,8 @@
   }
 
   document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); login(acc.value, pw.value.trim()); });
-  try { var s = JSON.parse(sessionStorage.getItem(OF) || 'null'); if (s) { acc.value = s.u; login(s.u, s.p); } } catch (e) {}
+  /* không tự đăng nhập lại: mỗi lần mở trang phải nhập mật khẩu (sessionStorage chỉ để 📤 Giao bài ở tab bài tập mở từ đây) */
+  try { var s = JSON.parse(sessionStorage.getItem(OF) || 'null'); if (s) acc.value = s.u; } catch (e) {}
 })();
 </script>
 </body></html>
