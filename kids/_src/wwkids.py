@@ -46,7 +46,7 @@ HUB = """<!DOCTYPE html>
 
 INS = {
     'speak': ('Listen and say.', 'Nghe, nói theo, rồi bấm 🎤 để thu giọng của bé và nghe lại.', 'i-say'),
-    'flash': ('Look, listen and say.', 'Nhìn tranh, nghe và nói theo. Chạm vào tranh để nghe lại.', 'i-flash'),
+    'flash': ('Look, listen and say.', 'Chạm vào thẻ để lật, mặt sau có nghĩa tiếng Việt. Trượt hoặc bấm mũi tên để sang thẻ khác.', 'i-flash'),
     'match': ('Listen and match.', 'Chạm loa nghe từ, rồi chạm vào tranh đúng.', 'i-match'),
     'pairs': ('Find the pairs.', 'Lật 2 thẻ giống nhau. Nghe và nói tên.', 'i-pairs'),
     'quiz': ('Listen and touch.', 'Nghe và chạm vào tranh đúng.', 'i-listen'),
@@ -197,7 +197,7 @@ def load_text(spec, d):
 
 def lessons_text(items, mcq, rnd):
     au = lambda it: ('w-' + slug(it['word'])) if len(it['word'].split()) <= 6 else None
-    L = [] if not items else [('Flashcards', {'type': 'flash', 'ins_en': 'Read, listen and say.', 'ins_vi': 'Đọc từ, nghe và nói theo; xem định nghĩa và nghĩa tiếng Việt.', 'ins_audio': '',
+    L = [] if not items else [('Flashcards', {'type': 'flash', 'ins_en': 'Read, listen and say.', 'ins_vi': 'Chạm vào thẻ để lật, mặt sau có nghĩa tiếng Việt. Trượt hoặc bấm mũi tên để sang thẻ khác.', 'ins_audio': '',
                          'cards': [{'word': it['word'], 'audio': au(it), **({'img': it['img']} if it.get('img') else {}),
                                     **({'sentText': it['def']} if it['def'] else {}), **({'vi': it['vi']} if it['vi'] else {})} for it in items]})]
     wd = [it for it in items if it['sub']]
@@ -218,7 +218,7 @@ def lessons_text(items, mcq, rnd):
         L.append(('Practice quiz', {'type': 'quiz', 'ins_en': 'Read and choose the correct answer.', 'ins_vi': 'Đọc câu hỏi và chọn đáp án đúng.', 'ins_audio': '', 'questions': qs}))
     sp = [it for it in items if au(it)][:12]
     if sp:
-        L.append(('Luyện phát âm', {'type': 'speak', 'lines': [{'audio': au(it), **({'img': it['img']} if it.get('img') else {}), 'text': it['word']} for it in sp]}))
+        L.append(('Speaking', {'type': 'speak', 'lines': [{'audio': au(it), **({'img': it['img']} if it.get('img') else {}), 'text': it['word']} for it in sp]}))
     return L
 
 
@@ -248,7 +248,7 @@ def gram_qs(d):
 def gram_lessons(d):
     import base64
     enc = lambda o: base64.b64encode(json.dumps(o, ensure_ascii=False).encode()).decode()[::-1]
-    return [('Grammar – ' + title, {'type': 'gram', 'ins_en': 'Read the grammar table first, then do the exercise.', 'ins_vi': 'Đọc bảng lý thuyết rồi bấm "Vào làm bài". Nộp bài → làm lại câu sai (có gợi ý) → xem đáp án và giải thích.', 'ins_audio': '',
+    return [('Grammar – ' + title, {'type': 'gram', 'ins_en': 'Read the grammar table first, then do the exercise.', 'ins_vi': 'Đọc bảng lý thuyết rồi bấm "Start the exercise". Bấm "Submit" để nộp → làm lại câu sai (có gợi ý) → xem đáp án và giải thích.', 'ins_audio': '',
                                      'theory': [list(r) for r in theory],
                                      'questions': [{'text': q['text'], 'options': [{'text': o} for o in q['options']],
                                                     'z': enc({'a': q['answer'], 'h': q['hint'], 'e': q['explain']})} for q in qs]})
@@ -303,7 +303,7 @@ def lessons(items, rnd):
         rnd.shuffle(opts)
         qs.append({'audio': au(it), 'options': [{'img': o['img']} for o in opts], 'answer': opts.index(it)})
     L.append(('Listen and touch', {'type': 'quiz', 'questions': qs}))
-    L.append(('Luyện phát âm', {'type': 'speak', 'lines': [{'audio': au(it), 'img': it['img'], 'text': it['word']} for it in items]}))
+    L.append(('Speaking', {'type': 'speak', 'lines': [{'audio': au(it), 'img': it['img'], 'text': it['word']} for it in items]}))
     return L
 
 
@@ -337,13 +337,18 @@ def karaoke(spec, L):
             if not ln.get('img'): ln.pop('img', None)
 
 
+def tp(t, topic):
+    """Dòng chủ đề dưới loại bài trên thẻ Exercise (bài Grammar đã có chủ đề trong tên)."""
+    return '' if t.startswith('Grammar –') else f'<small class="tp">({html.escape(topic)})</small>'
+
+
 def write_day(spec, d, items, L):
     lv = spec['slug']; dd = 'day' + d['day']
     base_dir = os.path.join(KIDS, lv, dd)
     crumb = [[spec['book'], '../../'], ['Day ' + d['day'].replace('-', ' – '), '../']]
     for n, (t, cfg) in enumerate(L):
         en, vi, ia = INS[cfg['type']]; vi = cfg.pop('ins_vi', vi); en = cfg.pop('ins_en', en); ia = cfg.pop('ins_audio', ia)
-        c = {'title': f'Bài {n + 1} – {t}', 'root': '../../../../superkids/', 'aud': '../../audio/', 'img': '../../img/',
+        c = {'title': f'Exercise {n + 1} – {t}', 'root': '../../../../superkids/', 'aud': '../../audio/', 'img': '../../img/',
              'ins': {'en': en, 'vi': vi, 'audio': ia}, 'crumb': crumb, 'emoji': d.get('emoji', '⭐'),
              'next': f'../bai-{n + 2}/' if n + 1 < len(L) else '../'}
         c.update(cfg)
@@ -351,9 +356,9 @@ def write_day(spec, d, items, L):
         open(os.path.join(p, 'index.html'), 'w').write(PAGE.format(
             title=html.escape(c['title']), book=spec['book'], sk='../../../../superkids/', rt='../../../../',
             cfg=json.dumps(c, ensure_ascii=False)))
-    cards = ''.join(f'<a class="ls" href="bai-{n + 1}/"><span class="ic">{ICON[c["type"]]}</span><b>Bài {n + 1}</b><span>{t}</span></a>'
+    cards = ''.join(f'<a class="ls" href="bai-{n + 1}/"><span class="ic">{ICON[c["type"]]}</span><b>Exercise <em>{n + 1}</em></b><span>{t}</span>{tp(t, d["title"])}</a>'
                     for n, (t, c) in enumerate(L))
-    res = f'<div class="res"><a href="{spec["slug"]}-day{d["day"]}.pdf" download>Tải PDF bài tập in</a></div>'
+    res = f'<div class="res"><a href="{spec["slug"]}-day{d["day"]}.pdf" download>Download worksheet (PDF)</a></div>'
     title = f'Day {d["day"].replace("-", " – ")} · {d["title"]}'
     open(os.path.join(base_dir, 'index.html'), 'w').write(HUB.format(
         title=html.escape(title), book=spec['book'], sk='../../../superkids/', rt='../../../',
@@ -366,7 +371,7 @@ def write_level(spec):
                    f'<br>{html.escape(spec["units"][str(d["unit"])][0])}</p></a>' for d in spec['days'])
     open(os.path.join(KIDS, spec['slug'], 'index.html'), 'w').write(HUB.format(
         title=spec['book'], book=spec['book'], sk='../../superkids/', rt='../../', crumb='<a href="../">Peekaboo Kids</a>',
-        body=f'<h2 class="sec">Bài tập theo buổi</h2><div class="days">{days}</div>'))
+        body=f'<h2 class="sec">Lessons</h2><div class="days">{days}</div>'))
 
 
 # ---------------------------------------------------------------- PDF (khung Peekaboo A4)
