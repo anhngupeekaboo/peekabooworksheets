@@ -352,13 +352,11 @@
   function dayOfPage() { var m = location.pathname.match(/day[-_]?(\d+)/i) || pageTitle().match(/\bday\s*(\d+)/i); return m ? +m[1] : 0; }
   function opts(list, cur) { return list.map(function (o) { var v = typeof o === 'string' ? o : o[0], t = typeof o === 'string' ? o : o[1]; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join(''); }
   function teacherDialog() {
-    var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '', d0 = dayOfPage(), days = [];
-    for (var i = 1; i <= 30; i++) days.push(['' + i, 'Day ' + i]);
+    var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '';
     var m = modal('<h3>📤 Giao bài cho học sinh</h3>' +
       '<label for="pka-g">Giáo viên</label><select id="pka-g"><option value="">– Chọn giáo viên –</option>' + opts(TEACHERS, gv) + '</select>' +
       '<label for="pka-c">Lớp</label><select id="pka-c"><option value="">Đang tải danh sách lớp…</option></select>' +
       '<input id="pka-c2" placeholder="Gõ tên lớp, VD: Flyers C2 · T3 – T5" style="display:none">' +
-      '<label for="pka-d">Bài tập Day</label><select id="pka-d"><option value="">– Không ghi Day –</option>' + opts(days, d0 ? '' + d0 : '') + '</select>' +
       '<label for="pka-t">Tên bài giao</label><input id="pka-t" value="' + esc(hubMode() ? hubTitle() : pageTitle()) + '">' +
       (hubMode() ? '<p style="margin:6px 0 0;font-size:14px;color:#7a5a72">Tạo link cho cả ' + lessonLinks().length + ' bài của Day này.</p>' : '') +
       '<div class="pka-row"><button type="button" class="pka-b pka-mk">🔗 Tạo link giao bài</button>' +
@@ -384,10 +382,9 @@
       if (!hub && !assignable()) { err.textContent = 'Cô mở đúng bài hoặc đề cần giao rồi tạo link nhé (không giao cả trang danh sách).'; return; }
       if (!u) { err.textContent = 'Chưa kết nối được nơi nhận kết quả. Cô báo quản trị viên nhé.'; return; }
       var g = selG.value, c = (selC.style.display === 'none' || selC.value === '*') ? txtC.value.trim() : selC.value;
-      var d = m.q('#pka-d').value, t = m.q('#pka-t').value.trim() || pageTitle();
+      var t = m.q('#pka-t').value.trim() || pageTitle();
       if (!g || !c) { err.textContent = 'Cô chọn giáo viên và lớp rồi tạo link nhé.'; return; }
       var tDef = t === (hub ? hubTitle() : pageTitle()) ? t : null;
-      if (d && !/^day\s*\d/i.test(t)) { t = 'Day ' + d + ' · ' + t; tDef = null; }
       err.textContent = '';
       LS.setItem('pka-class', c); LS.setItem('pka-gvname', g);
       if (hub) {
