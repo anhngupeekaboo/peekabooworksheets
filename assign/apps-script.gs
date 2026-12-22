@@ -123,7 +123,8 @@ function levelOfClass_(lop) { return String(lop).toUpperCase().replace(/(\b[A-D]
 /* Phiếu nhận xét: file mang tên lớp trong folder PHIẾU NHẬN XÉT (mỗi cô 1 folder con). Tìm theo tên lớp, cache 30 phút. */
 var FEEDBACK_FOLDER = '16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO';
 function fbKey_(name) {
-  return String(name).toUpperCase().replace(/\.XLSX?$/, '').replace(/TYNI/g, 'TINY')
+  /* link giao bài ghi lớp kèm lịch học ("MOVERS A36 · T7 – CN"): chỉ lấy phần tên lớp */
+  return String(name).split('·')[0].toUpperCase().trim().replace(/\.XLSX?$/, '').replace(/TYNI/g, 'TINY')
     .replace(/\b(STARTER|MOVER|FLYER)S\b/g, '$1').replace(/[^A-Z0-9]/g, '');
 }
 function feedbackMap_() {
@@ -175,6 +176,61 @@ function login_(d) {
   return { ok: true, gv: gv, classes: list };
 }
 
+/* ===== Kết quả làm bài theo lớp (chấm màu + bảng điểm ở cổng giáo viên và trang văn phòng) =====
+   Giáo viên chỉ nhận lớp mình; tài khoản Văn phòng / Tổng nhận mọi lớp.
+   Trả về res[lớp] = { s: [[họ tên, nickname]…], d: [{ k, t, at, m: { chỉ số bé: [% lần 1, % tốt nhất, số bài đã nộp] } }…] }, Day cũ trước. */
+var OFFICE_ACC = ['Văn phòng', 'Tổng'], RESULT_WEEKS = 20;
+function dayOf_(url, task) {
+  var u = String(url || ''), m = u.match(/\/((?:kids|superkids)\/[a-z0-9-]+\/day[\d-]+)\//i) || u.match(/\/(superkids\/[a-z0-9-]+)\//i) || u.match(/\/peekabooworksheets\/((?:[^\/?#]*day[\d-]*[^\/?#]*)|(?:[^\/?#]+\/day\d[^\/?#]*))(?:\/|$)/i);
+  var k = m ? m[1].toLowerCase() : String(task || '').trim(), n = k.match(/day-?(\d+(?:-\d+)?)/i);
+  if (m && n) return { k: k, t: 'Day ' + n[1].replace(/(^|-)0+(?=\d)/g, '$1') };
+  return { k: k, t: String(task || k).trim().slice(0, 60) };
+}
+function resultsOf_(rows, classes, roster) {
+  /* rows: các dòng kết quả (cũ trước, mới sau) */
+  var by = {}, res = {};
+  classes.forEach(function (c) { by[fbKey_(c.lop)] = c.lop; });
+  classes.forEach(function (c) { var k = fbKey_(c.lop), x = /^GRF/.test(k) ? k.slice(3) : 'GRF' + k; if (!by[x]) by[x] = c.lop; });
+  classes.forEach(function (c) { res[c.lop] = { s: roster(c.lop).map(function (x) { return [x[0], x[2]]; }), d: {} }; });
+  rows.forEach(function (r) {
+    var lop = by[fbKey_(r[C.cls])]; if (!lop || !(+r[C.total] > 0) || r[C.last] === '') return;
+    var o = res[lop], n = vnKey_(r[C.name]), i = -1;
+    o.s.forEach(function (x, j) { if (i < 0 && vnKey_(x[0]) === n) i = j; });
+    if (i < 0 && n.indexOf(' ') < 0) { var same = []; o.s.forEach(function (x, j) { if (vnKey_(x[1]) === n || vnKey_(givenOf_(x[0])) === n) same.push(j); }); if (same.length === 1) i = same[0]; } // bé tự gõ tên ngắn
+    if (i < 0) i = o.s.push([String(r[C.name]), String(r[C.nick])]) - 1;
+    var g = dayOf_(r[C.url], r[C.task]), at = r[C.date] instanceof Date ? +r[C.date] : 0, d = o.d[g.k] || (o.d[g.k] = { k: g.k, t: g.t, at: at, m: {} });
+    if (at && at < d.at) d.at = at;
+    var ex = String(r[C.url] || '').replace(/[?#].*$/, '') + '|' + (String(r[C.url]).match(/#.*$/) || [''])[0] + '|' + (/\/bai-\d+\//.test(r[C.url]) ? '' : String(r[C.sec]).replace(/ · (Lần|Sửa) .*$/, ''));
+    var p = d.m[i] || (d.m[i] = {}), q = p[ex], f = r[C.first] === '' ? +r[C.last] : +r[C.first], l = +r[C.last], t = +r[C.total];
+    if (!q) p[ex] = { f: f / t, b: Math.max(f, l) / t, t: t }; else q.b = Math.max(q.b, f / t, l / t);
+  });
+  classes.forEach(function (c) {
+    var o = res[c.lop];
+    o.d = Object.keys(o.d).map(function (k) {
+      var d = o.d[k], m = {};
+      Object.keys(d.m).forEach(function (i) {
+        var f = 0, b = 0, t = 0, n = 0, p = d.m[i];
+        Object.keys(p).forEach(function (e) { f += p[e].f * p[e].t; b += p[e].b * p[e].t; t += p[e].t; n++; });
+        m[i] = [Math.floor(100 * f / t + 1e-6), Math.floor(100 * b / t + 1e-6), n];
+      });
+      return { k: d.k, t: d.t, at: d.at, m: m };
+    }).sort(function (x, y) { return x.at - y.at; });
+  });
+  return res;
+}
+function results_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0;
+  var classes = classList_().classes.filter(function (c) { return all || c.gv === gv; });
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), rows = [], now = new Date();
+  for (var w = RESULT_WEEKS - 1; w >= 0; w--) {
+    var s = Utilities.formatDate(new Date(+now - w * 7 * 864e5), TZ, 'yyyy-MM-dd u').split(' '), p = s[0].split('-');
+    var sh = ss.getSheetByName(weekTitle_(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - (+s[1] - 1)))));
+    if (sh) rows = rows.concat(dataRows_(sh));
+  }
+  return { ok: true, res: resultsOf_(rows, classes, function (lop) { try { return rosterOf_(lop); } catch (e) { return []; } }) };
+}
+
 function doGet(e) {
   if (e && e.parameter && e.parameter.roster) {
     var list = [];
@@ -197,6 +253,7 @@ function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (d.type === 'login') return json_(login_(d));
+  if (d.type === 'results') return json_(results_(d));
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
   if (d.type === 'pnx_save') return json_(pnxSave_(d));
   var name = clean_(d.name, 60), nick = clean_(d.nick, 30);
