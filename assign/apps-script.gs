@@ -386,15 +386,19 @@ function pnxLoad_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var lop = clean_(d.lop, 60), thang = String(d.thang || '').replace(/[^0-9-]/g, '').slice(0, 7);
   if (!lop || !/^\d{4}-\d{2}$/.test(thang)) return { ok: false, error: 'Thiếu lớp hoặc tháng.' };
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), rows = pnxRows_(pnxSheet_(ss)), saved = null, prev = null, prevT = '';
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), rows = pnxRows_(pnxSheet_(ss)), saved = null, savedAt = 0, prev = null, prevT = '';
   rows.forEach(function (r) {
     if (!sameClass_(r[0], lop)) return;
     var t = String(r[1]);
-    if (t === thang) { try { saved = JSON.parse(r[4]); } catch (e) {} }
+    if (t === thang) { try { saved = JSON.parse(r[4]); savedAt = r[3] instanceof Date ? r[3].getTime() : 0; } catch (e) {} }
     else if (t < thang && t > prevT) { try { prev = JSON.parse(r[4]); prevT = t; } catch (e) {} }
   });
   var prevStudents = prev && prev.students ? prev.students.map(function (s) { return { name: s.name, nickname: s.nickname }; }) : [];
-  return { ok: true, saved: saved, prevStudents: prevStudents, prevMonth: prevT, ws: wsStats_(ss, lop, thang) };
+  /* học sinh đang học của lớp (DS HS, file Quản Lý) */
+  var roster = []; try { roster = rosterOf_(lop).map(function (x) { return { name: x[0], nickname: x[2] }; }); } catch (e) {}
+  /* phiếu cô ghi trên Drive (tab tháng này) */
+  var drive = null; try { drive = drivePnx_(lop, thang); } catch (e) { drive = { error: String(e).slice(0, 200) }; }
+  return { ok: true, saved: saved, savedAt: savedAt, prevStudents: prevStudents, prevMonth: prevT, roster: roster, drive: drive, ws: wsStats_(ss, lop, thang) };
 }
 function pnxSave_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
@@ -411,6 +415,119 @@ function pnxSave_(d) {
     return { ok: true, at: Utilities.formatDate(new Date(), TZ, 'HH:mm dd/MM') };
   } finally { lock.releaseLock(); }
 }
+/* ===== Phiếu nhận xét trên Drive (file .xlsx hoặc Google Sheet của từng lớp, mỗi tháng 1 tab "12.26", "4-5.26") ===== */
+function xmlText_(s) { return String(s).replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(+n); }).replace(/&amp;/g, '&'); }
+function colNum_(ref) { var m = String(ref).match(/^([A-Z]+)/), n = 0; for (var i = 0; m && i < m[1].length; i++) n = n * 26 + m[1].charCodeAt(i) - 64; return n - 1; }
+/* files: {đường dẫn trong zip: nội dung xml}. Trả {tên tab: lưới chuỗi} cho các tab được chọn */
+function xlsxGrids_(files, want) {
+  var ss = [], sst = files['xl/sharedStrings.xml'] || '';
+  sst.replace(/<si>([\s\S]*?)<\/si>/g, function (m, x) { var t = []; x.replace(/<t[^>]*>([\s\S]*?)<\/t>/g, function (mm, y) { t.push(y); }); ss.push(xmlText_(t.join(''))); });
+  var rels = {}; (files['xl/_rels/workbook.xml.rels'] || '').replace(/<Relationship\b[^>]*>/g, function (m) {
+    var id = (m.match(/Id="([^"]+)"/) || [])[1], tg = (m.match(/Target="([^"]+)"/) || [])[1]; if (id && tg) rels[id] = tg.replace(/^\/?xl\//, '').replace(/^\//, ''); });
+  var out = {};
+  (files['xl/workbook.xml'] || '').replace(/<sheet\b[^>]*>/g, function (m) {
+    var name = xmlText_((m.match(/name="([^"]*)"/) || [])[1] || ''), rid = (m.match(/r:id="([^"]+)"/) || [])[1];
+    if (!rid || (want && !want(name))) return;
+    var xml = files['xl/' + rels[rid]] || ''; if (!xml) return;
+    var g = [];
+    xml.replace(/<row\b[^>]*?r="(\d+)"[^>]*>([\s\S]*?)<\/row>/g, function (m2, rn, body) {
+      if (+rn > 80) return;
+      var row = g[+rn - 1] = g[+rn - 1] || [];
+      body.replace(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g, function (m3, at, inner) {
+        var ref = (at.match(/r="([A-Z]+\d+)"/) || [])[1], t = (at.match(/t="(\w+)"/) || [])[1], v = '';
+        if (!ref || !inner) return;
+        if (t === 'inlineStr') v = xmlText_((inner.match(/<is>([\s\S]*?)<\/is>/) || [])[1] || '');
+        else { var vv = (inner.match(/<v>([\s\S]*?)<\/v>/) || [])[1]; if (vv == null) return; v = t === 's' ? ss[+vv] || '' : xmlText_(vv); }
+        if (t !== 's' && t !== 'inlineStr' && t !== 'str' && /^-?\d+(\.\d+)?(E-?\d+)?$/i.test(v)) { var f = +v; v = Math.abs(f - Math.round(f)) < 1e-9 ? String(Math.round(f)) : String(+f.toFixed(2)); }
+        row[colNum_(ref)] = v;
+      });
+    });
+    for (var i = 0; i < g.length; i++) { g[i] = g[i] || []; for (var j = 0; j < g[i].length; j++) if (g[i][j] == null) g[i][j] = ''; }
+    out[name] = g;
+  });
+  return out;
+}
+/* tab của tháng: "12.26" ↔ 2026-12; "4-5.26" gồm tháng 4 và 5 */
+function tabMatch_(name, thang) {
+  var m = String(name).trim().match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*[.\/]\s*(\d{2,4})$/); if (!m) return false;
+  var y = +m[3]; if (y < 100) y += 2000;
+  var a = +m[1], b = m[2] ? +m[2] : a, mo = +thang.slice(5, 7);
+  return y === +thang.slice(0, 4) && mo >= a && mo <= b;
+}
+/* "6/8" gõ vào Excel hay bị đổi thành ngày (số 46147) → đổi lại "d/m" */
+function frac_(v) {
+  v = String(v == null ? '' : v).trim();
+  if (/^\d{5}$/.test(v) && +v > 36000 && +v < 60000) { var d = new Date(Date.UTC(1899, 11, 30) + +v * 864e5); return d.getUTCDate() + '/' + (d.getUTCMonth() + 1); }
+  return v;
+}
+function cellU_(s) { return String(s || '').toUpperCase().replace(/\s+/g, ' ').trim(); }
+/* đọc 1 tab phiếu → {common:{…}, students:[{name,nickname,attendance,ws[],workbook,listening,kidsaz,presentation,behaviour,language,assistance}]} */
+function parsePnxGrid_(g) {
+  var H = -1;
+  for (var r = 0; r < Math.min(g.length, 20) && H < 0; r++) for (var c = 0; c < (g[r] || []).length; c++) if (/^STUDENT'?S NAME/.test(cellU_(g[r][c]))) { H = r; break; }
+  if (H < 0) return null;
+  var head = g[H] || [], sub = g[H + 1] || [], col = {}, ws = [], last = '';
+  var n = Math.max(head.length, sub.length);
+  for (c = 0; c < n; c++) {
+    var h = cellU_(head[c]), s = cellU_(sub[c]);
+    if (h) last = h;
+    var k = '';
+    if (/^STUDENT'?S NAME/.test(h)) k = 'name';
+    else if (/^NICK ?NAME/.test(h)) k = 'nickname';
+    else if (/^ATTENDANCE/.test(h)) k = 'attendance';
+    else if (/^WEEK\s*(\d)/.test(s)) { ws[+s.match(/^WEEK\s*(\d)/)[1] - 1] = c; continue; }
+    else if (/^WORKBOOK/.test(h)) k = 'workbook';
+    else if (/LISTENING/.test(s)) k = 'listening';
+    else if (/KIDS ?A-?Z/.test(s)) k = 'kidsaz';
+    else if (/^PRESENTATION/.test(h)) k = 'presentation';
+    else if (/BEHAVIOU?R/.test(s)) k = 'behaviour';
+    else if (/LANGUAGE/.test(s)) k = 'language';
+    else if (/ASSISTANCE/.test(s)) k = 'assistance';
+    else if (/^FEEDBACK/.test(h) && !s) k = 'behaviour';
+    if (k && col[k] == null) col[k] = c;
+  }
+  var common = {};
+  for (r = 0; r < H; r++) for (c = 0; c < (g[r] || []).length; c++) {
+    var v = String(g[r][c] || ''), u = cellU_(v);
+    if (/^CLASS\s*:/.test(u)) v.split(/\n/).forEach(function (line) {
+      var mm = line.match(/^\s*(CLASS|TIME|DAY|TOPIC|TEACHER)\s*:\s*(.*)$/i); if (mm && mm[2].trim()) common[{ CLASS: 'class', TIME: 'time', DAY: 'day', TOPIC: 'topic', TEACHER: 'teacher' }[mm[1].toUpperCase()]] = mm[2].trim();
+    });
+    var key = u === 'VOCABULARY' ? 'vocabulary' : u === 'GRAMMAR' ? 'grammar' : u === 'PRESENTATION' ? 'presentation' : '';
+    if (key && g[r + 1] && String(g[r + 1][c] || '').trim()) common[key] = String(g[r + 1][c]).trim();
+  }
+  var students = [], blank = 0, first = H + 1 + (ws.length || /LISTENING|BEHAVIOU?R|WEEK/.test(cellU_(sub.join(' '))) ? 1 : 0);
+  for (r = first; r < g.length && blank < 4; r++) {
+    var row = g[r] || [], nm = String(row[col.name] || '').replace(/\s+/g, ' ').trim();
+    if (!nm || /^(TOTAL|TỔNG)/i.test(nm)) { blank++; continue; }
+    blank = 0;
+    var st = { name: nm, ws: ws.map(function (cc) { return frac_(row[cc]); }) };
+    ['nickname', 'attendance', 'workbook', 'listening', 'kidsaz', 'presentation', 'behaviour', 'language', 'assistance'].forEach(function (k2) { st[k2] = col[k2] != null ? frac_(row[col[k2]]) : ''; });
+    students.push(st);
+  }
+  return { common: common, students: students };
+}
+
+/* file phiếu của lớp trên Drive (folder PHIẾU NHẬN XÉT) → nội dung tab tháng; đọc được cả .xlsx lẫn Google Sheet */
+function drivePnx_(lop, thang) {
+  var url = fbFind_(feedbackMap_(), lop), id = (String(url).match(/[-\w]{25,}/) || [])[0]; if (!id) return null;
+  var f = DriveApp.getFileById(id), mt = f.getMimeType();
+  if (mt === MimeType.SHORTCUT) { id = f.getTargetId(); f = DriveApp.getFileById(id); mt = f.getMimeType(); }
+  var upd = f.getLastUpdated().getTime(), ck = 'dpnx-' + id + '-' + thang + '-' + upd, cache = CacheService.getScriptCache(), hit = cache.get(ck);
+  if (hit) return JSON.parse(hit);
+  var grids = {}, want = function (n) { return tabMatch_(n, thang); };
+  if (mt === MimeType.GOOGLE_SHEETS) {
+    SpreadsheetApp.openById(id).getSheets().forEach(function (sh) { if (want(sh.getName())) grids[sh.getName()] = sh.getRange(1, 1, Math.min(sh.getMaxRows(), 80), Math.min(sh.getMaxColumns(), 20)).getDisplayValues(); });
+  } else {
+    var files = {}, blob = f.getBlob(); blob.setContentType('application/zip');
+    Utilities.unzip(blob).forEach(function (b) { var n = b.getName(); if (/^xl\/(workbook\.xml|sharedStrings\.xml|_rels\/workbook\.xml\.rels|worksheets\/[^\/]+\.xml)$/.test(n)) files[n] = b.getDataAsString('UTF-8'); });
+    grids = xlsxGrids_(files, want);
+  }
+  var names = Object.keys(grids), p = names.length ? parsePnxGrid_(grids[names[0]]) : null;
+  var out = { url: f.getUrl(), file: f.getName(), tab: names[0] || '', updated: upd, common: p ? p.common : {}, students: p ? p.students : [] };
+  try { cache.put(ck, JSON.stringify(out), 1800); } catch (e) {}
+  return out;
+}
+
 /* Worksheets theo tuần của tháng: đọc các tab "Tuần dd.MM – dd.MM.yyyy" của sheet này */
 function wsStats_(ss, lop, thang) {
   var y = +thang.slice(0, 4), m = +thang.slice(5, 7), first = new Date(Date.UTC(y, m - 1, 1)), lastDay = new Date(Date.UTC(y, m, 0));
