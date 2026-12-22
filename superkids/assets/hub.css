@@ -10,4 +10,5 @@
 .res{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
 .res a{background:var(--pk);color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;box-shadow:0 5px 0 var(--pk2);font-size:20px}
 h2.sec{color:var(--navy);margin:22px 0 10px}
-.ls b em{display:block;font-style:normal;font-size:46px;line-height:1;color:var(--pk2,#d94a83);margin-top:2px}
+.ls b em{display:block;font-style:normal;font-size:68px;line-height:1;color:var(--pk2,#d94a83);margin-top:2px}
+.ls .tp{font-size:16px;line-height:1.25;color:#7a5a72;text-wrap:balance}

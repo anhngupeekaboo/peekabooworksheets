@@ -17,18 +17,31 @@ alone, so exercises work as before.
   (database from skypediacode/english-vietnamese-dictionary, CC BY-SA 4.0;
   see `lookup/LICENSE.md`).
 
+## Theme lesson plan
+
+Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tập `kids/` và `superkids/`.
+**Trang chủ và phần Cambridge giữ giao diện riêng, không áp theme này**; Góc tự học, IELTS và các trang Day khác cũng vậy.
+
+- `theme.css`: màu, chủ đạo là navy và vàng (biến `--pt-…`), phong cảnh, khung bài tập. `theme.js`: thêm nền vàng, đồi, mái hiên và
+  mascot. Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
+- `cam.css`: trang chọn cấp độ, bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`), cổng giáo viên và phiếu nhận xét. Theo style trang chủ Cambridge, không dùng `theme.css`/`theme.js`.
+- Mỗi trang chỉ 1-2 mascot, có chuyển động. `img/`: mascot `cheer`, phong cảnh SVG (vẽ lại bằng `python3 tools/theme/scenery.py`).
+- Sau khi sửa: tăng `?v=` ở nơi nạp theme. Trang không muốn dùng theme: `<html data-no-theme>`.
+
 ## Giao bài (assignment mode)
 
 Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 
 - **Chế độ học sinh (mặc định, public):** không thấy nút Giao bài và mọi nút 🖨 in
   (Cambridge, IELTS, handout PET). Góc dưới trái chỉ có nút 🔑 nhỏ.
+- **Văn phòng (giao bài):** đăng nhập ở `office/` (tài khoản tên `Văn phòng` trong tab "🔐 Tài khoản GV") → trang hiện tất cả giáo viên + lớp, mỗi lớp có nút **Assign homework**
+  (chọn Day → copy tin nhắn; danh sách Day ở `office/days.json`, sinh từ `kids/_src/lpweb.py`). Trong tab đó mọi trang bài có **📤 Giao bài**. Giáo viên (🔑) **không có** nút này, chỉ làm trực tiếp.
 - **Chế độ giáo viên:** bấm 🔑 → nhập mật khẩu giáo viên (cùng mật khẩu in đáp án
   Cambridge, chỉ lưu dạng SHA-256 `TH`) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải nhập lại, hiện
-  📤 Giao bài, các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
+  các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
   Đây là ẩn giao diện, không phải bảo mật: nội dung vẫn nằm trên web công khai.
 - **Trang Day (nhiều bài):** bấm **📤 Giao bài** ra cả danh sách link, có tiêu đề dạng "DAY 1-2: Numbers 1-10", mỗi bài 1 dòng; copy 1 lần gửi nhóm lớp.
-- **Giáo viên:** bấm **📤 Giao bài** (góc dưới bên trái) → chọn Giáo viên, Lớp (danh sách lớp + lịch học đọc
+- **Tạo link trên trang bài (văn phòng):** bấm **📤 Giao bài** (góc dưới bên trái) → chọn Giáo viên, Lớp (danh sách lớp + lịch học đọc
   từ file LỊCH DẠY 2026, tab tháng hiện tại, qua `?list=1` của Apps Script), Day (tự điền theo bài) →
   **Tạo link giao bài** → link được copy để gửi học sinh. Hộp thoại không hiện
   hướng dẫn cài đặt hay link bảng kết quả. Nơi nhận kết quả là `DEFAULT_ENDPOINT`
@@ -70,6 +83,14 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
 
 ## Cổng giáo viên (`giaovien/`)
 
-https://anhngupeekaboo.github.io/peekabooworksheets/giaovien/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file THỐNG KÊ). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan") và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
+https://anhngupeekaboo.github.io/peekabooworksheets/giaovien/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file riêng ở folder "BẢO MẬT - WEB PEEKABOO", id `SECRET_ID` trong `assign/apps-script.gs`). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan" cùng file bảo mật) và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
+
+**Xem và in tài liệu:** giáo viên và học sinh chỉ xem (`print-view/?f=…` mở PDF bằng pdf.js; nút 🖨 trên trang bài thành "Xem bản in"). Chỉ tài khoản `Văn phòng` và `Tổng` (đăng nhập ở `office/`, cờ `pk-office` trong sessionStorage) có in màu, in trắng đen và tải về. Đây là ẩn nút trên giao diện, không phải khoá file: ai có link trực tiếp tới file PDF vẫn mở được. Mã ở `assign/assign.js`.
+
+**Luyện Cambridge / Tự học ở nhà:** hai thẻ `PKC.study()` trong `giaovien/cls.js`; `lesson-plan/` và `office/` có thêm copy link, mã QR và poster (`share/`; poster tự học dựng bằng `tools/theme/poster.py`).
+
+**Link lesson plan** không ghi trong repo (repo công khai), chỉ ở tab "📚 Lesson plan" của file bảo mật. Dòng ghi đúng tên lớp (vd `GRF MOVERS B32`) được ưu tiên hơn dòng cấp độ.
+
+**Thẻ lớp** (`giaovien/cls.js`, dùng chung với `office/`): số buổi đã học / tổng (24 buổi Starters trở xuống, 30 buổi Movers trở lên; lớp theo lộ trình cũ khai ở `OLD`). Góc phải là ngày test speaking: nền đỏ = ô có chữ TEST trong Lịch dạy, viền đỏ có dấu ~ = ước tính theo mốc buổi 8/16/24/30.
 
 **📝 Viết phiếu nhận xét** (`giaovien/phieu.html`): phiếu hằng tháng của lớp. Nội dung học (Vocabulary, Grammar, Presentation) điền sẵn từ `giaovien/pnx/templates.json` theo level + chủ đề (chọn theo số buổi đã học), Worksheets từng tuần tự điền từ các tab "Tuần …" của sheet THỐNG KÊ (khớp họ tên + lớp). Giáo viên ghi nhận xét, bấm Lưu (tự lưu mỗi phút) → tab "📝 Phiếu nhận xét". Xem trước và tải PDF từng bé hoặc cả lớp; bản vẽ phiếu (`pnx/render.js`, `pnx/pdfwriter.js`, font, hình) lấy từ Peekaboo Report Card Designer. Thêm mẫu cho level mới: thêm vào `templates.json`. Sau khi sửa `assign/apps-script.gs` cần dán lại và Deploy → New version.

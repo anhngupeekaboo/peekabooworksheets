@@ -64,7 +64,7 @@ def _write(dslug, L, crumb):
     out = []
     for n, (t, cfg) in enumerate(L):
         nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
-        write_lesson(TOPIC, dslug, n, f'Exercise {n} – {t}', cfg, crumb, nxt, EMO)
+        write_lesson(TOPIC, dslug, n, f'Exercise {n + 1} – {t}', cfg, crumb, nxt, EMO)
         out.append((n, t, cfg['type']))
     return out
 
@@ -141,7 +141,7 @@ def day1516():
 
     def words(i):
         return json.load(open(os.path.join(SK, TOPIC, 'audio', i + '.json')))['words']
-    L.append(('Say it! (đọc theo bài thuyết trình)', {'type': 'speak', 'lines': [
+    L.append(('Say it!', {'type': 'speak', 'lines': [
         {'audio': i, 'img': im, 'words': _kara(t, words(i))} for i, t, im in PRES]}))
     L.append(('Spelling', {'type': 'spell', 'words': [{'img': im, 'word': w, 'spell': f'sp-{w}'} for w, im in SPELL2]}))
     return _write(dslug, L, crumb)
@@ -160,14 +160,14 @@ TOPIC_PAGE = """<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · SuperKids B · Peekaboo</title><link rel="icon" href="../assets/logo-icon.png">
 <link rel="stylesheet" href="../assets/sk.css"><link rel="stylesheet" href="../assets/hub.css"></head><body>
-<div class="top"><img class="lg" src="../assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr"><a href="../">SuperKids</a> › SuperKids B</div><h1>{emo} {title} <small style="font-size:.55em;color:#a05a7a">Day 9 – 16</small></h1></div></div>
-<div class="main">{res}<h2 class="sec">Bài tập theo buổi</h2><div class="days">{days}</div></div>
+<div class="top"><img class="lg" src="../assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr"><a href="../">SuperKids</a> › SuperKids B</div><h1>{title} <small style="font-size:.55em;color:#a05a7a">Day 9 – 16</small></h1></div></div>
+<div class="main">{res}<h2 class="sec">Lessons</h2><div class="days">{days}</div></div>
 <script src="../../lookup/lookup.js" defer></script></body></html>
 """
 
 
 def write_day(dslug, dname, sub, lead, lessons):
-    cards = ''.join(f'<a class="ls" href="bai-{n}/"><span class="ic">{ICON[ty]}</span><b>Exercise <em>{n}</em></b><span>{t}</span></a>' for n, t, ty in lessons)
+    cards = ''.join(f'<a class="ls" href="bai-{n}/"><span class="ic">{ICON[ty]}</span><b>Exercise <em>{n + 1}</em></b><span>{t}</span><small class="tp">({sub})</small></a>' for n, t, ty in lessons)
     open(os.path.join(SK, TOPIC, dslug, 'index.html'), 'w').write(DAY_PAGE.format(dname=dname, title=TITLE, sub=sub, lead=lead, cards=cards))
 
 
@@ -187,5 +187,5 @@ if __name__ == '__main__':
     if '--audio-only' in sys.argv: sys.exit()
     write_day(*DAYS[0][:3], DAYS[0][3], day1314())
     write_day(*DAYS[1][:3], DAYS[1][3], day1516())
-    write_topic([['🎬 Video mẫu thuyết trình', 'video/'], ['🖼 Poster', 'poster.jpg'], ['🃏 Flashcards in A4', 'flashcards.pdf']])
+    write_topic([['Model video', 'video/'], ['Poster', 'poster.jpg'], ['Printable flashcards (A4)', 'flashcards.pdf']])
     print('ok')
