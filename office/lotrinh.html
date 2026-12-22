@@ -51,9 +51,22 @@ h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;color:var(--b);margin:0}
 .lane .mi{background:#fff}.lane .mi:after{display:none}.lane .mi.now{background:#FFF1B8}.lane .sk{font-size:12.5px;color:#aab;font-style:italic;margin:2px 0 2px 2px}
 .yr2 li{display:grid;grid-template-columns:1fr 1fr;gap:6px}.yr2 li span{color:inherit;font-weight:700;font-size:13px}.yr2 .hd{font-size:11px;font-weight:900;text-transform:uppercase;border-top:0}
 .cmp{margin-top:12px;width:100%;border-collapse:collapse;border-radius:16px;overflow:hidden}.cmp td,.cmp th{padding:8px 10px;text-align:center;font-weight:800;border-bottom:1px solid #fff3}.cmp{background:linear-gradient(90deg,#33479C,#6c5ce7);color:#fff}.cmp th{font-family:"Baloo 2",sans-serif;font-size:15px}.cmp td:first-child,.cmp th:first-child{text-align:left}
+.gt{position:relative;margin:8px 0 4px}.gt .ax{position:relative;height:38px;margin-left:120px;border-bottom:2px solid #e5e8f5}
+.gt .tk{position:absolute;top:0;bottom:0;border-left:2px dashed #d9def2;font-size:11.5px;font-weight:900;color:#6b6784;padding-left:4px;white-space:nowrap}
+.gt .row{display:flex;align-items:center;margin:12px 0}.gt .row>b{width:120px;font-family:"Baloo 2",sans-serif;font-size:16px}.gt .bar{position:relative;flex:1;height:46px;background:#f4f6fc;border-radius:12px}
+.gt .sg{position:absolute;top:4px;bottom:4px;border-radius:9px;color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;box-shadow:inset 0 -3px 0 #0002}
+.gt .gl{margin-left:120px;position:relative;height:0}.gt .gl i{position:absolute;top:-128px;height:128px;border-left:2px dashed #d9def2}
+.lg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 120px}.lg span{font-size:12px;font-weight:900;color:#fff;border-radius:99px;padding:3px 10px}
+.t8{width:100%;border-collapse:separate;border-spacing:0 8px}.t8 th{font-size:12.5px;text-transform:uppercase;color:#6b6784;padding:2px 10px}.t8 th.A{color:#0984e3}.t8 th.B{color:#e17055}
+.t8 td{padding:12px 10px;background:#f7f9ff;text-align:center;font-weight:800}.t8 td:first-child{border-radius:14px 0 0 14px;text-align:left;font-family:"Baloo 2",sans-serif;font-size:19px;color:#fff}.t8 td:last-child{border-radius:0 14px 14px 0}
+.t8 .big{font-size:18px;font-weight:900;display:block}.t8 .sm{font-size:12px;color:#6b6784}.t8 .sv{display:inline-block;background:#00a884;color:#fff;border-radius:99px;padding:4px 12px;font-weight:900}
+.md{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mdl{text-align:center;border-radius:22px;padding:14px 10px;background:var(--p);border:2px solid var(--q)}
+.mdl .cir{width:92px;height:92px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 60%),var(--c);display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Baloo 2",sans-serif;font-size:17px;font-weight:800;border:5px solid #fff;box-shadow:0 0 0 4px var(--c),0 6px 0 4px #0001;position:relative}
+.mdl .cir:after{content:"";position:absolute;bottom:-20px;left:50%;margin-left:-16px;border:16px solid transparent;border-top:18px solid var(--c);border-bottom:0;z-index:-1}
+.mdl p{margin:14px 0 0;font-weight:800;font-size:14px}.mdl p b{font-size:16px}.mdl .sv{display:inline-block;margin-top:8px;background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:900;color:#00a884}
 @media (max-width:700px){.form{grid-template-columns:1fr}}
 @media print{body{background:#fff}.form,.noprint{display:none!important}.wr{padding:0;max-width:none}.paper{box-shadow:none;margin:0;padding:6mm}@page{size:A4;margin:10mm}
- .t1 td,.mi,.yr{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph,.goal,.t1 tr.now td,.t4 td,.lane,.sum div,.cmp{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+ .t1 td,.mi,.yr{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph,.gt .sg,.gt .bar,.lg span,.t8 td,.mdl,.mdl .cir,.goal,.t1 tr.now td,.t4 td,.lane,.sum div,.cmp{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <div class="wr">
  <form class="form" id="f" onsubmit="return false">
@@ -80,7 +93,7 @@ var L=[['MẦM NON',[['TINYKIDS A',24],['SMARTKIDS A',24],['SMARTKIDS B',24],['S
  ['PET',[['PET A',30],['PET B',30],['PET C',30],['GRF PET A',30],['GRF PET B',30],['GRF PET C',30]]],
  ['FCE',[['FCE A',30],['FCE B',30],['FCE C',30],['GRF FCE A',30]]]];
 var COL={'MẦM NON':['#FFF1F6','#F7B6CC','#d63384'],STARTERS:['#FFF8D9','#FFE08A','#A65F00'],MOVERS:['#E9F8F2','#9FDCC4','#00a884'],FLYERS:['#EAF2FF','#A9C7F5','#0984e3'],KET:['#F1ECFF','#C6B6F5','#6c5ce7'],PET:['#FFEFE6','#F5BFA3','#e17055'],FCE:['#ECEEF8','#B5BCDD','#33479C']};
-var LOP=['Mẫu giáo 3 tuổi','Mẫu giáo 4 tuổi','Mẫu giáo 5 tuổi','Lớp 1','Lớp 2','Lớp 3','Lớp 4','Lớp 5','Lớp 6','Lớp 7','Lớp 8','Lớp 9'];
+var LOP=['Mẫu giáo 3 tuổi','Mẫu giáo 4 tuổi','Mẫu giáo 5 tuổi','Lớp 1','Lớp 2','Lớp 3','Lớp 4','Lớp 5','Lớp 6','Lớp 7','Lớp 8','Lớp 9','Lớp 10','Lớp 11','Lớp 12'];
 var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),MAU=+(q.get('mau')||1),route=1;
 LOP.forEach(function(t,i){$('lop').append(new Option(t,i))});
 L.forEach(function(g){var og=document.createElement('optgroup');og.label=g[0];g[1].forEach(function(x){og.append(new Option(x[0],x[0]))});$('cap').append(og)});
@@ -105,7 +118,7 @@ function plan(rt){rt=rt||route;
  return out;
 }
 function head(){
- return '<div class="ph"><img class="logo" src="../assets/home/logo.png" alt="Peekaboo"><div class="t"><h2>Dự kiến lộ trình học của bé</h2><small>'+(MAU>3?'So sánh lộ trình thường và lộ trình nhanh (bỏ qua GRF B, C của khoá ôn thi)':route===2?'Lộ trình nhanh · bỏ qua cấp GRF B, C của khoá ôn thi':'Lộ trình thường')+' · 2 buổi/tuần</small></div><img class="boo" src="../cambridge/assets/mascot/'+(MAU===2||MAU===5?'cheer':'glasses')+'.png" alt=""></div>'+
+ return '<div class="ph"><img class="logo" src="../assets/home/logo.png" alt="Peekaboo"><div class="t"><h2>Dự kiến lộ trình học của bé</h2><small>'+(MAU>3?'So sánh lộ trình thường và lộ trình nhanh (bỏ qua GRF B, C của khoá ôn thi)':route===2?'Lộ trình nhanh · bỏ qua cấp GRF B, C của khoá ôn thi':'Lộ trình thường')+' · 2 buổi/tuần</small></div><img class="boo" src="../cambridge/assets/mascot/'+(MAU===2||MAU===5||MAU===9?'cheer':'glasses')+'.png" alt=""></div>'+
  '<div class="kid"><span>Bé: <b>'+esc($('ten').value||'……………………')+'</b></span><span>Lớp ở trường: <b>'+LOP[+$('lop').value]+'</b></span><span>Cấp độ hiện tại: <b>'+esc($('cap').value)+'</b></span><span>Bắt đầu: <b>'+vn(new Date($('d1').value+'T00:00:00'))+'</b></span></div>';
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -140,7 +153,21 @@ function drawG(){
  var pick=ex.filter(function(e){return e[0]==='FLYERS'})[0]||ex[0];
  if(pick){var ra=D.fa.filter(function(r){return r.n===pick[1]})[0],rb=D.mb[pick[1]];
   h+='<div class="sum"><div class="a"><span class="cA">Lộ trình thường · thi '+pick[0]+'</span><b>'+ra.lop+' · '+(ra.d.getMonth()+1)+'/'+ra.d.getFullYear()+'</b></div><div class="b"><span class="cB">Lộ trình nhanh · thi '+pick[0]+'</span><b>'+rb.lop+' · '+(rb.d.getMonth()+1)+'/'+rb.d.getFullYear()+'</b></div><div class="c"><span style="color:#00a884">Nhanh hơn</span><b>khoảng '+mo(rb.d,ra.d)+' tháng</b></div></div>';}
- if(MAU===4){
+ var stg=function(P){var o=[],pe=new Date($('d1').value+'T00:00:00');P.forEach(function(g){var r=g[1];o.push({g:g[0],s:pe,e:r[r.length-1].d,n:r.length,lop:r[r.length-1].lop});pe=r[r.length-1].d});return o};
+ if(MAU===7){
+  var SA=stg(D.A),SB=stg(D.B),t1=+SA[0].s,t2=+la.d,pc=function(d){return ((+d-t1)/(t2-t1)*100).toFixed(2)+'%'},tk='',y0=SA[0].s.getMonth()>=8?SA[0].s.getFullYear():SA[0].s.getFullYear()-1,g0=+$('lop').value;
+  for(var y=y0+1;new Date(y,8,1)<la.d;y++){var dd=new Date(y,8,1);if((dd-t1)/(t2-t1)>.94)break;tk+='<span class="tk" style="left:'+pc(dd)+'">'+LOP[Math.min(LOP.length-1,g0+y-y0)].replace('Mẫu giáo','MG')+'<br>9/'+y+'</span>'}
+  var bar=function(S){return S.map(function(x){var c=COL[x.g];return '<span class="sg" style="left:'+pc(x.s)+';width:calc('+pc(x.e)+' - '+pc(x.s)+' - 2px);background:'+c[2]+'">'+x.g+'</span>'}).join('')};
+  h+='<div class="gt"><div class="ax"><span class="tk" style="left:0">'+LOP[g0].replace('Mẫu giáo','MG')+'<br>Bây giờ</span>'+tk+'</div><div class="row"><b class="cA">🐢 Thường</b><div class="bar">'+bar(SA)+'</div></div><div class="row"><b class="cB">🚀 Nhanh</b><div class="bar">'+bar(SB)+'</div></div></div>';
+  h+='<table class="t4" style="margin-top:10px"><thead><tr><th>Xong chặng</th><th class="A">Lộ trình thường</th><th class="B">Lộ trình nhanh</th></tr></thead><tbody>'+SA.map(function(a,i){var b=SB[i];return '<tr><td style="color:'+COL[a.g][2]+'">● '+a.g+'</td><td class="A"><span class="d">'+(a.e.getMonth()+1)+'/'+a.e.getFullYear()+'</span><span class="l">'+a.lop+'</span></td><td class="B"><span class="d">'+(b.e.getMonth()+1)+'/'+b.e.getFullYear()+'</span><span class="l">'+b.lop+'</span></td></tr>'}).join('')+'</tbody></table>';
+ } else if(MAU===8){
+  var SA=stg(D.A),SB=stg(D.B);
+  h+='<table class="t8"><thead><tr><th></th><th class="A">🐢 Lộ trình thường</th><th class="B">🚀 Lộ trình nhanh</th><th>Sớm hơn</th></tr></thead><tbody>'+SA.map(function(a,i){var b=SB[i],c=COL[a.g],m=mo(b.e,a.e);
+   return '<tr><td style="background:'+c[2]+'">'+a.g+'</td><td style="background:#EEF5FF"><span class="big">'+a.lop+'</span><span class="sm">'+a.n+' cấp · xong '+(a.e.getMonth()+1)+'/'+a.e.getFullYear()+'</span></td><td style="background:#FFF3EA"><span class="big">'+b.lop+'</span><span class="sm">'+b.n+' cấp · xong '+(b.e.getMonth()+1)+'/'+b.e.getFullYear()+'</span></td><td>'+(m>0?'<span class="sv">'+m+' tháng</span>':'<span class="sm">bằng nhau</span>')+'</td></tr>'}).join('')+'</tbody></table>';
+ } else if(MAU===9){
+  h+='<div class="md">'+ex.map(function(e){var ra=D.fa.filter(function(r){return r.n===e[1]})[0],rb=D.mb[e[1]],c=COL[e[0]],m=mo(rb.d,ra.d);
+   return '<div class="mdl" style="--p:'+c[0]+';--q:'+c[1]+';--c:'+c[2]+'"><div class="cir">'+e[0]+'</div><p>🐢 Thường: <b>'+ra.lop+'</b> · '+(ra.d.getMonth()+1)+'/'+ra.d.getFullYear()+'</p><p style="margin-top:4px">🚀 Nhanh: <b>'+rb.lop+'</b> · '+(rb.d.getMonth()+1)+'/'+rb.d.getFullYear()+'</p>'+(m>0?'<span class="sv">Sớm hơn '+m+' tháng</span>':'<span class="sv" style="color:#6b6784">Bằng nhau</span>')+'</div>'}).join('')+'</div>';
+ } else if(MAU===4){
   h+='<table class="t4"><thead><tr><th>Cấp độ</th><th class="A">Lộ trình thường</th><th class="B">Lộ trình nhanh</th></tr></thead><tbody>'+D.A.map(function(g){var c=COL[g[0]];
    return '<tr class="grp"><td colspan="3" style="color:'+c[2]+'">● '+g[0]+'</td></tr>'+g[1].map(function(r){var b=D.mb[r.n];
     return '<tr class="'+(r.now?'now':'')+'"><td>'+r.n+(r.now?' <span class="l">đang học</span>':'')+'</td><td class="A"><span class="d">'+vn(r.d)+'</span><span class="l">'+r.lop+'</span></td>'+(b?'<td class="B"><span class="d">'+vn(b.d)+'</span><span class="l">'+b.lop+'</span></td>':'<td class="x">bỏ qua</td>')+'</tr>'}).join('')}).join('')+'</tbody></table>';
@@ -154,7 +181,7 @@ function drawG(){
    for(var j=0;j<n;j++)li+='<li><span>'+(y.a[j]?y.a[j].n:'')+'</span><span class="cB">'+(y.b[j]?y.b[j].n:'')+'</span></li>';
    return '<div class="yr yr2" style="--p:'+c[0]+';--q:'+c[1]+'"><h3>'+k+'</h3><ul><li class="hd"><span class="cA">Thường</span><span class="cB">Nhanh</span></li>'+li+'</ul></div>'}).join('')+'</div>';
  }
- if(MAU!==4&&ex.length)h+='<table class="cmp"><tr><th>🏆 Mốc thi Cambridge</th><th>Lộ trình thường</th><th>Lộ trình nhanh</th></tr>'+ex.map(function(e){var ra=D.fa.filter(function(r){return r.n===e[1]})[0],rb=D.mb[e[1]];return '<tr><td>'+e[0]+'</td><td>'+ra.lop+' · '+(ra.d.getMonth()+1)+'/'+ra.d.getFullYear()+'</td><td>'+rb.lop+' · '+(rb.d.getMonth()+1)+'/'+rb.d.getFullYear()+'</td></tr>'}).join('')+'</table>';
+ if((MAU===5||MAU===6)&&ex.length)h+='<table class="cmp"><tr><th>🏆 Mốc thi Cambridge</th><th>Lộ trình thường</th><th>Lộ trình nhanh</th></tr>'+ex.map(function(e){var ra=D.fa.filter(function(r){return r.n===e[1]})[0],rb=D.mb[e[1]];return '<tr><td>'+e[0]+'</td><td>'+ra.lop+' · '+(ra.d.getMonth()+1)+'/'+ra.d.getFullYear()+'</td><td>'+rb.lop+' · '+(rb.d.getMonth()+1)+'/'+rb.d.getFullYear()+'</td></tr>'}).join('')+'</table>';
  $('out').innerHTML=h+foot(D.A);
 }
 if(MAU>3)document.querySelector('.seg').style.display='none';
