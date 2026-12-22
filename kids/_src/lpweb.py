@@ -47,7 +47,7 @@ def head(n, title, sub):
     return (f'<tr><td class=h1 colspan={n}><div><img class=lg src="{IMG}logo.jpg" alt="Peekaboo"><span class=t>{title}<small>{sub}</small></span></div></td></tr>')
 
 
-UNIT_DAYS = {'MOVERS A1': ('MOVERS A', 1, 15), 'MOVERS A2': ('MOVERS A', 16, 30)}  # Movers B: chờ cô chốt Canva và video mới (thêm 'MOVERS B1': ('MOVERS B', 1, 15), 'MOVERS B2': ('MOVERS B', 16, 30))  # Unit → (cấp, Day đầu, Day cuối), theo checklist TEACHING AIDS
+UNIT_DAYS = {'MOVERS A1': ('MOVERS A', 1, 15), 'MOVERS A2': ('MOVERS A', 16, 30), 'MOVERS B1': ('MOVERS B', 1, 15), 'MOVERS B2': ('MOVERS B', 16, 30)}  # Unit → (cấp, Day đầu, Day cuối), theo checklist TEACHING AIDS
 ALIAS = {'PRE STARTERS A|MYMONSTER': 'BODY', 'STARTERS C|CANCANT': 'VERBS'}
 nz = lambda s: re.sub('[^a-z]', '', str(s).lower())
 
@@ -164,7 +164,7 @@ def build():
             '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
-            '<script src="../giaovien/cls.js?v=4"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
+            '<script src="../giaovien/cls.js?v=5"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
             'var o=0;try{o=sessionStorage.getItem("pk-office")}catch(e){}var a=document.getElementById("acc");if(o){a.textContent="Office";a.href="../office/"}})()</script>')
     open(os.path.join(out, 'index.html'), 'w').write(page('Teaching Map', body))
     print('ok', len(LEVELS), 'levels')

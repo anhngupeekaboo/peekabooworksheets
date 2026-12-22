@@ -54,9 +54,24 @@
     return [el('div', { class: 'tst tst-' + lvl + (t.sure ? '' : ' est'), title: t.sure ? 'From the teaching schedule' : 'Not in the schedule yet: estimated for lesson ' + t.at },
       ['Speaking test', el('b', {}, [(t.sure ? '' : '~ ') + wd + ' ' + dm(t.d)])])];
   }
+  /* nhắc buổi test trước 1 ngày: "⏰ Tomorrow" (đỏ: Speaking test, tím: Mock test), đúng ngày đổi thành "📍 Today" (xanh).
+     Mock test = buổi 29 của khóa 30 buổi (Movers trở lên), tính theo thứ học của lớp; c.buoi đã gồm buổi hôm nay. */
+  function soon(c) {
+    if (isEnded(c)) return null;
+    var W = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], on = String(c.days || '').split(/\s*–\s*/);
+    var d0 = today(), d1 = today(); d1.setDate(d1.getDate() + 1);
+    var cls0 = on.indexOf(W[d0.getDay()]) >= 0, cls1 = on.indexOf(W[d1.getDay()]) >= 0, n = +c.buoi || 0, mk = total(c) === 30;
+    if (mk && cls0 && n === 29) return { k: 'td', t: '📍 Today: Mock test' };
+    var t = nextTest(c), sp0 = t && +t.d === +d0, sp1 = t && +t.d === +d1;
+    if (sp0) return { k: 'td', t: '📍 Today: Speaking test' };
+    if (mk && cls1 && n + 1 === 29) return { k: 'mk', t: '⏰ Tomorrow: Mock test' };
+    if (sp1) return { k: 'sp', t: '⏰ Tomorrow: Speaking test' };
+    return null;
+  }
+  function soonTag(c) { var x = soon(c); return x ? [el('div', { class: 'nx nx-' + x.k, title: x.k === 'mk' ? 'Lesson 29 of 30' : '' }, [x.t])] : []; }
   function card(c, links) {
     return el('div', { class: 'cc' }, [el('div', { class: 'top tst-first' }, testTag(c).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))]
-      .concat(lessons(c), ended(c), resBox(c), links));
+      .concat(soonTag(c), lessons(c), ended(c), resBox(c), links));
   }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
   var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
@@ -146,8 +161,10 @@
     var st = document.createElement('style');
     st.textContent = '.top.tst-first{justify-content:flex-start;gap:12px}.top.tst-first .tst{margin:0;order:-1}' +
       '.tst.tst-y{background:#FFD84D;color:#33479C}.tst.tst-o{background:#F5931E;color:#fff}.tst.tst-r{background:#C8102E;color:#fff}' +
+      '.cc .nx{align-self:flex-start;border-radius:99px;padding:5px 14px;font-weight:800;font-size:16px;margin:2px 0 8px;color:#fff}.nx-sp{background:#C8102E;animation:pkNx 1.6s infinite}.nx-mk{background:#7B3FE4;animation:pkNx 1.6s infinite}.nx-td{background:#0E8A4B}' +
+      '@keyframes pkNx{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 8px rgba(200,16,46,0)}}@media (prefers-reduced-motion:reduce){.cc .nx{animation:none}}' +
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, card: card, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
 })();
