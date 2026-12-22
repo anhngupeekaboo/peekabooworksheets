@@ -12,10 +12,10 @@ a:focus-visible{outline:4px solid var(--pt-navy);outline-offset:3px}
 .logo img{height:48px;width:auto}
 
 /* menu tròn + mái hiên vàng + mascot ló đầu */
-.tabs{position:sticky;top:-12px;z-index:5;padding-top:12px;background:linear-gradient(var(--pt-navy),var(--pt-navy)) 0 0/100% calc(100% - 24px) no-repeat}
+.tabs{position:sticky;top:-12px;z-index:5;padding-top:12px;background:linear-gradient(var(--pt-navy),var(--pt-navy)) 0 0/100% calc(100% - 26px) no-repeat}
 .tabs .wrap{display:flex;align-items:flex-end;gap:8px;position:relative}
 .tabs::after{content:"";display:block;height:26px;margin-top:-1px;border-top:10px solid var(--pt-yel);background:radial-gradient(circle at 20px -4px,var(--pt-yel) 0 20px,transparent 20.5px) 0 0/40px 16px repeat-x}
-.tabs a{flex:0 1 142px;height:50px;border-radius:26px 26px 0 0;background:#fff;color:var(--pt-navy);font:800 19px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;display:grid;place-items:center;transition:height .15s}
+.tabs a{position:relative;z-index:1;flex:0 1 142px;height:50px;border-radius:26px 26px 0 0;background:#fff;color:var(--pt-navy);font:800 19px/1 "Baloo 2",Nunito,sans-serif;text-decoration:none;display:grid;place-items:center;transition:height .15s}
 .tabs a:hover,.tabs a.on{height:58px;background:var(--pt-yel)}
 .peek{position:absolute;right:20px;bottom:0;width:150px;height:112px;overflow:hidden;pointer-events:none}
 .peek img{height:128px;width:auto;transform-origin:50% 90%;animation:peek 7s ease-in-out infinite}
@@ -54,7 +54,7 @@ main.field{background:var(--pt-sky2);padding-bottom:110px}
 @media (max-width:760px){
  .wrap{padding:0 14px}.logo{padding:7px 14px}.logo img{height:34px}
  .tabs .wrap{padding:0 8px;gap:4px}.tabs a{flex:1 1 auto;padding-inline:4px;font-size:15px;height:44px;border-radius:20px 20px 0 0}.tabs a:hover,.tabs a.on{height:50px}
- .peek{right:8px;bottom:58px;width:96px;height:62px}.peek img{height:80px}
+ .peek{right:8px;bottom:42px;width:96px;height:76px}.peek img{height:80px}
  .hero .wrap{grid-template-columns:1fr;gap:0}.hero .txt{padding:22px 0 0;text-align:center}.lead{font-size:20px;margin-top:8px}
  .kids{width:min(66vw,260px);padding-top:14px}
  .levels{gap:12px}.lv{width:calc(50% - 6px)}.lv div{border-radius:28px;padding:16px 10px 8px}.lv h3{font-size:20px}
