@@ -66,9 +66,9 @@
         list.append(el('div', { class: 'sc' }, [
           el('h3', {}, [(s ? book + ' · ' : '') + (i + 1) + '. ' + t.topic]),
           el('span', { class: 'dy' }, ['Day ' + t.from + (t.to !== t.from ? '–' + t.to : '')]),
-          P ? el('h4', {}, ['🎤 Presentation · sample video 2027']) : '',
+          P ? el('h4', {}, ['🎤 Presentation · sample video']) : '',
           P ? el('ol', {}, P.map(function (x) { return el('li', {}, [x.text]); })) : '',
-          R ? el('h4', {}, ['🎭 Role play · sample video 2027']) : '',
+          R ? el('h4', {}, ['🎭 Role play · sample video']) : '',
           R ? el('ol', { class: 'rp' }, R.map(function (x) { return el('li', {}, [el('b', {}, [(x.speaker || '') + ': ']), x.text]); })) : '',
           P ? el('details', {}, [el('summary', {}, ['Script in the lesson plan']), L.length ? el('ol', {}, L.map(function (x) { return el('li', {}, [x]); })) : el('p', { class: 'none' }, ['No script in the lesson plan.'])]) :
             L.length ? el('ol', {}, L.map(function (x) { return el('li', {}, [x]); })) : el('p', { class: 'none' }, ['No script in the lesson plan yet.']),
@@ -79,11 +79,11 @@
     if (!n) list.append(el('p', { class: 'none' }, ['Nothing found.']));
   }
   function pick(l) { cur = l; q.value = ''; history.replaceState(null, '', '?level=' + encodeURIComponent(l)); render(); }
-  Promise.all(['pnx/templates.json', '../noidung/videos.json', '../noidung/map.json', 'scripts-2027.json'].map(function (u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return {}; }); }))
+  Promise.all(['pnx/templates.json', '../noidung/videos.json', '../noidung/map.json', 'scripts.json'].map(function (u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return {}; }); }))
     .then(function (r) {
       T = r[0]; V = r[1]; M = r[2];
       (Array.isArray(r[3]) ? r[3] : []).forEach(function (x) {
-        var p = String(x.video || '').split(' - '), lv = (p[0] || '').replace(/\d+$/, '').trim(), tp = nz((p[1] || '').replace(/\s*2027\s*$/, ''));
+        var p = String(x.video || '').split(' - '), lv = (p[0] || '').replace(/\d+$/, '').trim(), tp = nz((p[1] || '').replace(/\s*\d{4}\s*$/, ''));
         var top = ALIAS[lv + '|' + tp] || ((T[lv] || []).map(function (t) { return t.topic; }).filter(function (k) { var a = nz(k); return a === tp || a.indexOf(tp) >= 0 || tp.indexOf(a) >= 0; })[0]);
         if (!top) return; var k = lv + '|' + nz(top); (S[k] = S[k] || {})[x.type] = x.lines;
       });
