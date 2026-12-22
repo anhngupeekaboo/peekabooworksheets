@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lộ trình của bé · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap");
+:root{--b:#33479C;--y:#FFD84D;--o:#F5931E;--r:#C8102E;--g:#00a884;--bg:#FFF8E1}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 "Nunito",system-ui,sans-serif;color:#2b2a40;background:var(--bg)}
+.wr{max-width:1000px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;color:var(--b);margin:0}
+.form{background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 16px #33479c1f;display:grid;grid-template-columns:2fr 1fr 2fr;gap:10px 12px;align-items:end}
+.form label{font-weight:800;font-size:13px;color:#6b6784;display:flex;flex-direction:column;gap:4px}
+.form input,.form select{font:inherit;font-weight:700;padding:9px 12px;border:2px solid #d9def2;border-radius:12px;background:#fbfcff;color:#2b2a40}
+.form .more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.form .more label{flex:1;min-width:150px}
+.seg{display:inline-flex;background:#eef1fb;border-radius:99px;padding:4px}.seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;font-weight:900;color:var(--b)}.seg button[aria-pressed=true]{background:var(--b);color:#fff}
+.pr{all:unset;cursor:pointer;background:var(--o);color:#fff;font-weight:900;border-radius:99px;padding:10px 18px;box-shadow:0 3px 0 #c66a00}
+.paper{margin-top:16px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 4px 16px #33479c1f}
+.ph{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--y);padding-bottom:12px;margin-bottom:14px}
+.ph img.logo{height:44px}.ph .t{flex:1}.ph h2{font-size:24px}.ph small{color:#6b6784;font-weight:700}.ph img.boo{height:70px}
+.kid{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px;font-weight:700}.kid b{color:var(--b)}
+.foot{margin-top:14px;font-size:12.5px;color:#6b6784;border-top:2px dashed #e5e8f5;padding-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* mẫu 1: bảng */
+.t1{width:100%;border-collapse:separate;border-spacing:0 4px}.t1 th{font-size:12px;text-transform:uppercase;color:#6b6784;text-align:left;padding:4px 10px}
+.t1 td{padding:8px 10px;background:#f7f9ff;font-weight:700}.t1 td:first-child{border-radius:12px 0 0 12px}.t1 td:last-child{border-radius:0 12px 12px 0;text-align:center}
+.t1 tr.grp td{background:none;padding:12px 4px 2px;font-family:"Baloo 2",sans-serif;font-size:17px}
+.t1 tr.now td{background:#FFF1B8}.t1 tr.now td:first-child{box-shadow:inset 5px 0 0 var(--o)}
+.t1 .n{color:#9aa0b8;font-weight:800;width:34px}.t1 .d{color:var(--b);font-weight:900}.t1 .s{color:#6b6784;font-weight:600;font-size:13px}
+/* mẫu 2: con đường */
+.road{position:relative;padding-left:34px}.road:before{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:6px;border-radius:6px;background:repeating-linear-gradient(#ffd84d 0 14px,#ffe9a0 14px 22px)}
+.st{position:relative;margin:0 0 10px}.st h3{font-size:18px;margin:14px 0 6px}
+.mi{position:relative;display:flex;align-items:center;gap:10px;background:#f7f9ff;border-radius:14px;padding:8px 12px;margin:6px 0}
+.mi:before{content:"";position:absolute;left:-28px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--c,#33479C)}
+.mi b{flex:1}.mi .d{font-weight:900;color:var(--b)}.mi .g{font-size:12px;font-weight:900;background:#fff;border-radius:99px;padding:3px 9px;color:#6b6784}
+.mi.now{background:#FFF1B8}.mi.now:after{content:"Con đang học";position:absolute;right:-6px;top:-10px;background:var(--o);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:2px 8px}
+/* mẫu 3: thẻ theo năm học */
+.yrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.yr{border-radius:18px;padding:12px 14px;background:var(--p);border:2px solid var(--q)}.yr h3{font-size:17px}.yr small{display:block;color:#6b6784;font-weight:800;margin-bottom:6px}
+.yr ul{list-style:none;margin:0;padding:0}.yr li{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-top:1px dashed #0002;font-weight:700;font-size:14px}.yr li span{color:var(--b);font-weight:900;white-space:nowrap}
+.yr li.now{color:var(--o)}
+.goal{margin-top:12px;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#33479C,#6c5ce7);color:#fff;border-radius:18px;padding:12px 16px}.goal img{height:56px}.goal b{font-size:18px;font-family:"Baloo 2",sans-serif}
+@media (max-width:700px){.form{grid-template-columns:1fr}}
+@media print{body{background:#fff}.form,.noprint{display:none!important}.wr{padding:0;max-width:none}.paper{box-shadow:none;margin:0;padding:6mm}@page{size:A4;margin:10mm}
+ .t1 td,.mi,.yr{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph,.goal,.t1 tr.now td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div class="wr">
+ <form class="form" id="f" onsubmit="return false">
+  <label>Tên bé<input id="ten" placeholder="VD: Nguyễn Minh An"></label>
+  <label>Lớp ở trường<select id="lop"></select></label>
+  <label>Cấp độ hiện tại<select id="cap"></select></label>
+  <div class="more">
+   <label>Buổi 1 vào ngày<input id="d1" type="date"></label>
+   <label>Buổi 2 vào ngày<input id="d2" type="date"></label>
+   <div class="seg" role="group" aria-label="Lộ trình"><button type="button" data-l="1" aria-pressed="true">Lộ trình thường</button><button type="button" data-l="2" aria-pressed="false">Lộ trình nhanh</button></div>
+   <button type="button" class="pr" onclick="print()">🖨 In để tư vấn</button>
+  </div>
+ </form>
+ <div class="paper" id="out"></div>
+</div>
+<script>
+(function(){
+/* SETTING trong file BIEU DO HOC TAP v1: số buổi mỗi cấp; lộ trình nhanh bỏ GRF B, C (lớp ôn thi) */
+var L=[['MẦM NON',[['TINYKIDS A',24],['SMARTKIDS A',24],['SMARTKIDS B',24],['SMARTKIDS C',24],['SUPERKIDS A',24],['SUPERKIDS B',24]]],
+ ['STARTERS',[['PRE STARTERS A',24],['PRE STARTERS B',24],['STARTERS A',24],['STARTERS B',24],['STARTERS C',24],['GRF STARTERS A',24],['GRF STARTERS B',24],['GRF STARTERS C',24]]],
+ ['MOVERS',[['MOVERS A',24],['MOVERS B',24],['MOVERS C',24],['GRF MOVERS A',30],['GRF MOVERS B',30],['GRF MOVERS C',30]]],
+ ['FLYERS',[['FLYERS A',30],['FLYERS B',30],['FLYERS C',30],['GRF FLYERS A',30],['GRF FLYERS B',30],['GRF FLYERS C',30]]],
+ ['KET',[['KET A',30],['KET B',30],['KET C',30],['GRF KET A',30],['GRF KET B',30],['GRF KET C',30]]],
+ ['PET',[['PET A',30],['PET B',30],['PET C',30],['GRF PET A',30],['GRF PET B',30],['GRF PET C',30]]],
+ ['FCE',[['FCE A',30],['FCE B',30],['FCE C',30],['GRF FCE A',30]]]];
+var COL={'MẦM NON':['#FFF1F6','#F7B6CC','#d63384'],STARTERS:['#FFF8D9','#FFE08A','#A65F00'],MOVERS:['#E9F8F2','#9FDCC4','#00a884'],FLYERS:['#EAF2FF','#A9C7F5','#0984e3'],KET:['#F1ECFF','#C6B6F5','#6c5ce7'],PET:['#FFEFE6','#F5BFA3','#e17055'],FCE:['#ECEEF8','#B5BCDD','#33479C']};
+var LOP=['Mẫu giáo 3 tuổi','Mẫu giáo 4 tuổi','Mẫu giáo 5 tuổi','Lớp 1','Lớp 2','Lớp 3','Lớp 4','Lớp 5','Lớp 6','Lớp 7','Lớp 8','Lớp 9'];
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),MAU=+(q.get('mau')||1),route=1;
+LOP.forEach(function(t,i){$('lop').append(new Option(t,i))});
+L.forEach(function(g){var og=document.createElement('optgroup');og.label=g[0];g[1].forEach(function(x){og.append(new Option(x[0],x[0]))});$('cap').append(og)});
+var iso=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)},vn=function(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()};
+var t0=new Date();t0.setHours(0,0,0,0);$('d1').value=q.get('d1')||iso(t0);$('d2').value=q.get('d2')||iso(new Date(+t0+2*864e5));
+$('ten').value=q.get('ten')||'';$('lop').value=q.get('lop')||'3';$('cap').value=q.get('cap')||'PRE STARTERS B';
+if(q.get('lt')==='2')route=2;
+/* buổi học liên tục 2 buổi/tuần theo thứ của buổi 1 và buổi 2 → ngày buổi cuối của từng cấp */
+function plan(){
+ var d1=new Date($('d1').value+'T00:00:00'),d2=new Date($('d2').value+'T00:00:00');if(isNaN(d1))d1=t0;if(isNaN(d2)||d2<=d1)d2=new Date(+d1+2*864e5);
+ var gap=[Math.round((d2-d1)/864e5)];gap.push(7-gap[0]);if(gap[1]<=0)gap=[3,4];
+ var day=new Date(d1),k=0,next=function(){var r=new Date(day);day=new Date(+day+gap[k%2]*864e5);k++;return r};
+ var cur=$('cap').value,on=false,out=[],g0=+$('lop').value,prev=null;
+ var gradeAt=function(d){var y=t0.getMonth()>=8?t0.getFullYear():t0.getFullYear()-1,y2=d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;return Math.min(LOP.length-1,g0+(y2-y))};
+ L.forEach(function(g){var rows=[];g[1].forEach(function(x){
+   if(x[0]===cur)on=true;if(!on)return;
+   if(route===2&&/^GRF .* [BC]$/.test(x[0]))return;
+   /* giống file BIEU DO HOC TAP: cấp đầu tính đủ buổi từ buổi 1; các cấp sau cộng (số buổi/2 − 1) tuần */
+   var last;if(!prev){for(var i=0;i<x[1];i++)last=next();}else last=new Date(+prev+(x[1]/2-1)*7*864e5);prev=last;
+   rows.push({n:x[0],b:x[1],d:last,lop:LOP[gradeAt(last)],now:x[0]===cur});});
+  if(rows.length)out.push([g[0],rows]);});
+ return out;
+}
+function head(){
+ return '<div class="ph"><img class="logo" src="../assets/home/logo.png" alt="Peekaboo"><div class="t"><h2>Dự kiến lộ trình học của bé</h2><small>'+(route===2?'Lộ trình nhanh · bỏ qua cấp GRF B, C của khoá ôn thi':'Lộ trình thường')+' · 2 buổi/tuần</small></div><img class="boo" src="../cambridge/assets/mascot/'+(MAU===2?'cheer':'glasses')+'.png" alt=""></div>'+
+ '<div class="kid"><span>Bé: <b>'+esc($('ten').value||'……………………')+'</b></span><span>Lớp ở trường: <b>'+LOP[+$('lop').value]+'</b></span><span>Cấp độ hiện tại: <b>'+esc($('cap').value)+'</b></span><span>Bắt đầu: <b>'+vn(new Date($('d1').value+'T00:00:00'))+'</b></span></div>';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function foot(P){var all=[].concat.apply([],P.map(function(g){return g[1]})),last=all[all.length-1];
+ return '<div class="foot"><span>Ngày dự kiến tính theo lịch 2 buổi/tuần liên tục, chưa trừ ngày nghỉ lễ, Tết.</span><span>Anh Ngữ Peekaboo · Hotline 0888 545 159</span></div>';}
+function draw(){
+ var P=plan(),h=head(),all=[].concat.apply([],P.map(function(g){return g[1]}));
+ if(MAU===1){
+  var n=0;h+='<table class="t1"><thead><tr><th></th><th>Cấp độ</th><th>Số buổi</th><th>Dự kiến hoàn thành</th><th>Lớp ở trường</th></tr></thead><tbody>'+P.map(function(g){var c=COL[g[0]];
+   return '<tr class="grp"><td colspan="5" style="color:'+c[2]+'">● Cấp độ '+g[0]+'</td></tr>'+g[1].map(function(r){n++;return '<tr class="'+(r.now?'now':'')+'"><td class="n">'+n+'</td><td>'+r.n+(r.now?' <span class="s">· đang học</span>':'')+'</td><td class="s">'+r.b+' buổi</td><td class="d">'+vn(r.d)+'</td><td>'+r.lop+'</td></tr>'}).join('')}).join('')+'</tbody></table>';
+ } else if(MAU===2){
+  h+='<div class="road">'+P.map(function(g){var c=COL[g[0]];return '<div class="st"><h3 style="color:'+c[2]+'">'+g[0]+'</h3>'+g[1].map(function(r){return '<div class="mi'+(r.now?' now':'')+'" style="--c:'+c[2]+'"><b>'+r.n+'</b><span class="d">'+vn(r.d)+'</span><span class="g">'+r.lop+'</span></div>'}).join('')+'</div>'}).join('')+'</div>';
+ } else {
+  var Y={};all.forEach(function(r){(Y[r.lop]=Y[r.lop]||[]).push(r)});
+  h+='<div class="yrs">'+Object.keys(Y).map(function(k){var r0=Y[k][0],g=P.filter(function(g){return g[1].indexOf(r0)>=0})[0][0],c=COL[g];
+   return '<div class="yr" style="--p:'+c[0]+';--q:'+c[1]+'"><h3>'+k+'</h3><small>Xong '+Y[k].length+' cấp độ</small><ul>'+Y[k].map(function(r){return '<li class="'+(r.now?'now':'')+'">'+r.n+'<span>'+vn(r.d).slice(0,5)+'/'+String(r.d.getFullYear()).slice(2)+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
+  var cam=all.filter(function(r){return /^GRF (STARTERS|MOVERS|FLYERS) A$|^GRF (KET|PET) A$/.test(r.n)});
+  if(cam.length)h+='<div class="goal"><img src="../cambridge/assets/mascot/stars.png" alt=""><div><b>Mốc thi Cambridge</b><br>'+cam.map(function(r){return r.n.replace('GRF ','').replace(' A','')+': '+r.lop+' ('+(r.d.getMonth()+1)+'/'+r.d.getFullYear()+')'}).join(' · ')+'</div></div>';
+ }
+ $('out').innerHTML=h+foot(P);
+}
+Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.onclick=function(){route=+b.dataset.l;Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-pressed',String(x===b))});draw()}});
+['ten','lop','cap','d1','d2'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+document.querySelector('.seg [data-l="'+route+'"]').click();
+})();
+</script></body></html>
