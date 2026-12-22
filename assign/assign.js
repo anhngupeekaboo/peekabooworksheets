@@ -66,6 +66,11 @@
     'a.ls.pka-ok{position:relative;outline:3px solid #22a861}a.ls.pka-ok::after{content:"✔";position:absolute;top:6px;right:10px;font:900 22px/1 sans-serif;color:#22a861}' +
     '.pka-share{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff7d6;border:2px dashed #ffc83d;font-size:15px;text-align:left}' +
     '.pka-tags{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;font:800 14px/1.5 ui-monospace,Menlo,monospace;color:#30428f;white-space:pre-wrap;user-select:all}' +
+    '.pka-snapb{margin-left:6px;background:#ff6fa5}' +
+    '.pka-snapcard{box-sizing:border-box;width:calc(100% - 20px);display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px auto;max-width:1100px;padding:12px 16px;background:#fff;border:3px solid #ffd84d;border-radius:18px;font:700 16px/1.4 "Nunito",system-ui,sans-serif;color:#30428f}' +
+    '.pka-snapcard img{height:46px}.pka-snapcard>div{flex:1;min-width:200px}.pka-snapcard .pka-tags{flex-basis:100%;margin:0}' +
+    'html.pka-snap .cel,html.pka-snap .pka-bg,html.pka-snap .pka-toast,html.pka-snap .pka-tbar,html.pka-snap .pka-gv{display:none!important}' +
+    'html.pka-snap *{animation:none!important}' +
     '@media print{.pka-fab,.pka-bar,.pka-bg,.pka-gv,.pka-tbar{display:none!important}}';
   function addCss() { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
@@ -165,7 +170,50 @@
     box.innerHTML = '<div>📸 Con làm xong <b>chụp màn hình kết quả</b> lại và nộp lên nhóm <b>"Children English Club"</b> kèm Hashtag bên dưới để giáo viên có thể xem được bài của con nhé!</div>' +
       (tg ? '<pre class="pka-tags"></pre><button type="button" class="pka-b pka-cp">📋 Copy hashtag</button>' : (A ? '<div><small>Con nhập đủ họ tên và nickname để có hashtag tự động nhé.</small></div>' : ''));
     if (tg) { box.querySelector('.pka-tags').textContent = tg; box.querySelector('.pka-cp').onclick = function () { copy(tg, this); }; }
+    var sb = el('button', { type: 'button', class: 'pka-b pka-snapb' }); sb.textContent = '📷 Chụp & lưu ảnh kết quả';
+    sb.onclick = function () { snap(sb); };
+    var row = box.querySelector('.pka-cp'); if (row) row.insertAdjacentElement('afterend', sb); else box.appendChild(sb);
     return box;
+  }
+  /* ---- 📷 chụp cả trang (kết quả + bài làm + giao diện Peekaboo) và lưu ảnh về máy ---- */
+  var lastRes = null;
+  document.addEventListener('pk:score', function (e) { var d = e.detail || {}; if (d.total > 0) lastRes = { s: d.score, t: d.total }; });
+  var libP = null;
+  function lib() {
+    if (window.modernScreenshot) return Promise.resolve(window.modernScreenshot);
+    return libP || (libP = new Promise(function (ok, no) { var sc = el('script', { src: BASE + 'vendor/modern-screenshot.js' }); sc.onload = function () { ok(window.modernScreenshot); }; sc.onerror = function () { libP = null; no(new Error('load')); }; document.head.appendChild(sc); }));
+  }
+  function slug(t) { return tagWord(t).replace(/ /g, '-').slice(0, 40) || 'BAI'; }
+  function snap(btn) {
+    var old = btn.textContent; btn.textContent = '⏳ Đang chụp…'; btn.disabled = true;
+    var now = new Date(), who = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '';
+    var card = el('div', { class: 'pka-snapcard' });
+    card.innerHTML = '<img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div><b>' + esc(pageTitle()) + '</b>' +
+      (who ? '<div>👧 ' + esc(who) + (A && A.c ? ' · Lớp ' + esc(A.c) : '') + '</div>' : '') +
+      '<div>' + (lastRes ? '⭐ Kết quả: <b>' + lastRes.s + ' / ' + lastRes.t + '</b> · ' : '') + now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '</div></div>';
+    var tg = hashtags(); if (tg) { var pre = el('pre', { class: 'pka-tags' }); pre.textContent = tg.replace(/\n/g, ' '); card.appendChild(pre); }
+    var restore = function () { card.remove(); document.documentElement.classList.remove('pka-snap'); btn.disabled = false; btn.textContent = old; };
+    lib().then(function (ms) {
+      document.documentElement.classList.add('pka-snap');
+      document.body.insertBefore(card, document.body.firstChild);
+      var w = document.documentElement.scrollWidth, h = document.body.scrollHeight;
+      var scale = Math.max(.5, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(15e6 / (w * h))));
+      return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
+        return ms.domToBlob(document.body, { scale: scale, width: w, height: h, backgroundColor: '#fff7fb', type: 'image/png',
+          filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv'))); } });
+      });
+    }).then(function (blob) {
+      restore();
+      var name = 'Peekaboo_' + slug(student && student.nick || 'HS') + '_' + slug(pageTitle()) + '_' + (now.getMonth() + 1) + ('0' + now.getDate()).slice(-2) + '.png';
+      var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+      var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+      if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: 'Peekaboo – kết quả' }).then(function () { status('📷 Đã lưu ảnh kết quả'); }, function () {});
+      }
+      var u = URL.createObjectURL(blob), a = el('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      status('📷 Đã lưu ảnh ' + name);
+    }).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
   }
   window.PKA_SHARE = function () { return shareBox(); };
   var BOO = BASE + '../superkids/assets/mascot/e';
