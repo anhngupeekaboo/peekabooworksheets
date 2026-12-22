@@ -91,12 +91,31 @@ h2.t{font-size:clamp(30px,4vw,40px);padding-top:28px}
 .cc .pill{margin-top:8px}.cc .no{font-weight:700;color:var(--soft);margin-top:8px}
 .cc:nth-child(5n+2){background:#DCEBFF}.cc:nth-child(5n+3){background:#FFE3CC}.cc:nth-child(5n+4){background:#E9E3FA}.cc:nth-child(5n){background:#DDF3E4}
 
+/* luyện Cambridge + tự học ở nhà (PKC.study) */
+.std{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin:26px 0 8px}
+.std>div{background:#fff;border:2px solid var(--line);border-radius:26px;padding:18px 20px}
+.std h3{font-size:25px}.std p{margin:2px 0 12px;color:var(--soft);font-weight:700}
+.std .row{display:flex;flex-wrap:wrap;gap:8px}
+.note{margin:14px 0 0;background:#fff;border-left:6px solid var(--org);border-radius:12px;padding:10px 16px;font-weight:800;color:var(--navy)}
+.shr{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}.shr img{width:100%;border:2px solid var(--line);border-radius:18px}
+.shr .btn{width:100%;margin-top:12px}.lk{overflow-wrap:anywhere;font-weight:700;margin:8px 0 0;-webkit-user-select:text;user-select:text}
+
+/* trang xem bản in (print-view/) */
+.pv .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pv .note{margin:0;background:var(--bg)}
+#pages{width:100%;max-width:900px;margin:0 auto;padding:18px 12px 40px}#pages canvas{display:block;width:100%;height:auto;margin-bottom:16px;box-shadow:0 3px 16px rgba(31,45,110,.18);background:#fff;border-radius:6px}
+.pv #sheet{display:none}
+@media print{
+ html.np body>*{display:none!important}html.np body::before{content:"Giáo viên cần in tài liệu thì nhắn văn phòng hỗ trợ nhé";font:700 20px Nunito,sans-serif;padding:40px}
+ html.pr body{display:block;background:#fff}html.pr body>*{display:none!important}html.pr #sheet{display:block!important}
+ #sheet img{display:block;width:100%;height:auto;break-after:page}#sheet img:last-child{break-after:auto}
+}
+
 /* trang văn phòng */
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.flt .pill[aria-pressed=true]{background:var(--navy);color:#fff}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-weight:700;color:var(--soft)}.key .tst{display:inline-block;margin:0 6px 0 0;padding:2px 10px;font-size:13px}
 .tg h2{font-size:30px;margin-top:30px}.tg h2 small{font:700 17px Nunito,sans-serif;color:var(--soft);margin-left:8px}.tg .cls{margin-top:12px}
 .dlg{border:0;border-radius:28px;padding:26px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;color:var(--ink);font:17px/1.5 Nunito,sans-serif}
-.dlg::backdrop{background:rgba(31,45,110,.55)}.dlg h2{font-size:28px}.dlg label{display:block;font-weight:800;margin:14px 0 6px}
+.dlg::backdrop{background:rgba(31,45,110,.55)}.dlg h2{font-size:28px}.dlg.w{width:min(680px,calc(100vw - 24px))}.dlg label{display:block;font-weight:800;margin:14px 0 6px}
 .dlg select{width:100%;height:50px;border:2px solid var(--line);border-radius:14px;padding:0 12px;font:700 16px Nunito,sans-serif;background:#fff;color:var(--ink)}
 .dlg .msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px;font-size:15px;margin-top:14px;max-height:240px;overflow:auto;-webkit-user-select:text;user-select:text}
 .dlg .cta{margin-top:18px}

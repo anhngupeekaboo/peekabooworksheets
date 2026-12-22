@@ -1,10 +1,9 @@
 /* Thẻ lớp dùng chung cho cổng giáo viên (giaovien/) và trang văn phòng (office/). */
 (function () {
   function el(t, a, kids) { var e = document.createElement(t); for (var k in a || {}) e.setAttribute(k, a[k]); (kids || []).forEach(function (c) { e.append(c); }); return e; }
-  /* lớp còn học lộ trình cũ (24 buổi): giữ đúng link lesson plan cũ, dù tab "📚 Lesson plan" đổi sang bản mới */
-  var OLD_GRF_MOVERS_B = 'https://drive.google.com/file/d/1DjoESRJ5-3s-slrEs4X_7YLJnaqeqYuJ/view';
-  var OLD = { 'GRF MOVERS B32': OLD_GRF_MOVERS_B, 'GRF MOVERS B9': OLD_GRF_MOVERS_B };
-  function old(c) { return OLD[String(c.lop).toUpperCase().trim()] || ''; }
+  /* lớp còn học lộ trình cũ (24 buổi). Link lesson plan cũ ghi theo tên lớp ở tab "📚 Lesson plan" (file bảo mật) */
+  var OLD = ['GRF MOVERS B32', 'GRF MOVERS B9'];
+  function old(c) { return OLD.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* tổng số buổi 1 khoá theo file Lịch dạy: Starters trở xuống 24 buổi, Movers trở lên 30 buổi */
   function total(c) {
     if (old(c)) return 24;
@@ -57,5 +56,37 @@
     return el('div', { class: 'cc' }, [el('div', { class: 'top' }, [el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])].concat(testTag(c)))]
       .concat(lessons(c), ended(c), links));
   }
-  window.PKC = { el: el, old: old, card: card, nextTest: nextTest, isEnded: isEnded };
+  /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
+  var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
+  var STUDY = [
+    { t: 'Cambridge practice', d: 'Starters · Movers · Flyers · KET · PET', p: '', k: 'cambridge' },
+    { t: 'Self-study at home', d: 'Razkids · Acellus · Little Fox · TAK12 · Tiếng Anh 123 · Flyer', p: 'goc-tu-hoc/', k: 'tu-hoc' }];
+  function copyText(t, b) {
+    var old = b.textContent, ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = old; }, 1800); };
+    var alt = function () { var a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = t; (b.closest('dialog') || document.body).append(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, alt); else alt();
+  }
+  function shareDialog(x) {
+    var d = el('dialog', { class: 'dlg w' }), url = WEB + x.p, qr = ROOT + 'share/qr-' + x.k + '.png', po = ROOT + 'share/poster-' + x.k + '.jpg';
+    var cp = el('button', { class: 'btn', type: 'button' }, ['Copy link']), no = el('button', { class: 'btn white', type: 'button' }, ['Close']);
+    cp.onclick = function () { copyText(url, cp); }; no.onclick = function () { d.close(); };
+    d.addEventListener('close', function () { d.remove(); });
+    d.append(el('h2', {}, [x.t]), el('p', { class: 'lk' }, [url]), el('div', { class: 'cta', style: 'margin-top:12px' }, [cp, no]),
+      el('div', { class: 'shr' }, [
+        el('div', {}, [el('img', { src: qr, alt: 'QR code', width: 600, height: 600 }), el('a', { class: 'btn', href: qr, download: 'Peekaboo-QR-' + x.k + '.png' }, ['Download QR'])]),
+        el('div', {}, [el('img', { src: po, alt: 'Poster', width: 1080, height: 1920 }), el('a', { class: 'btn', href: po, download: 'Peekaboo-poster-' + x.k + '.jpg' }, ['Download poster'])])]));
+    document.body.append(d); d.showModal();
+  }
+  function study(share) {
+    return el('div', { class: 'std' }, STUDY.map(function (x) {
+      var row = [el('a', { class: 'pill solid', href: ROOT + x.p, target: '_blank', rel: 'opener' }, ['Open'])];
+      if (share) {
+        var c = el('button', { class: 'pill', type: 'button' }, ['Copy link']), q = el('button', { class: 'pill', type: 'button' }, ['QR code & poster']);
+        c.onclick = function () { copyText(WEB + x.p, c); }; q.onclick = function () { shareDialog(x); }; row.push(c, q);
+      }
+      return el('div', {}, [el('h3', {}, [x.t]), el('p', {}, [x.d]), el('div', { class: 'row' }, row)]);
+    }));
+  }
+  function printNote() { return el('p', { class: 'note' }, ['Giáo viên cần in tài liệu thì nhắn văn phòng hỗ trợ nhé']); }
+  window.PKC = { study: study, printNote: printNote, el: el, old: old, card: card, nextTest: nextTest, isEnded: isEnded };
 })();

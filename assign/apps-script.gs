@@ -114,7 +114,11 @@ function classList_() {
   return { teachers: TEACHERS.map(function (t) { return t[0]; }), classes: classes };
 }
 
-/* ===== Cổng giáo viên: đăng nhập tên + mật khẩu (tab "🔐 Tài khoản GV"), trả về lớp đang dạy + lesson plan ===== */
+/* ===== Cổng giáo viên: đăng nhập tên + mật khẩu, trả về lớp đang dạy + lesson plan =====
+   Mật khẩu (tab "🔐 Tài khoản GV") và link lesson plan (tab "📚 Lesson plan") nằm ở file riêng trong folder
+   "BẢO MẬT - WEB PEEKABOO" (chỉ quản lý mở được), tách khỏi file THỐNG KÊ. Tài khoản "Văn phòng", "Tổng": dùng ở office/. */
+var SECRET_ID = '1Z3ZjcNx6C9w71lRpUgR8n0tlXsaftUkQehNsbEC4v7E';
+function secretTab_(name) { return SpreadsheetApp.openById(SECRET_ID).getSheetByName(name); }
 function levelOfClass_(lop) { return String(lop).toUpperCase().replace(/(\b[A-D])\d+\b.*$/, '$1').trim(); }
 /* Phiếu nhận xét: file mang tên lớp trong folder PHIẾU NHẬN XÉT (mỗi cô 1 folder con). Tìm theo tên lớp, cache 30 phút. */
 var FEEDBACK_FOLDER = '16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO';
@@ -151,7 +155,7 @@ function auth_(d) {
   var gv = clean_(d.gv, 60), pw = String(d.pw || '').trim(), cache = CacheService.getScriptCache(), key = 'fail-' + gv;
   var fails = +(cache.get(key) || 0);
   if (fails >= 5) return 'Nhập sai quá 5 lần. Cô đợi 15 phút rồi thử lại nhé.';
-  var acc = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('🔐 Tài khoản GV');
+  var acc = secretTab_('🔐 Tài khoản GV');
   var rows = acc ? acc.getDataRange().getDisplayValues() : [], ok = false;
   for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && rows[i][1].trim() !== '' && rows[i][1].trim() === pw) ok = true;
   if (!ok) { cache.put(key, String(fails + 1), 900); return 'Sai tên hoặc mật khẩu.'; }
@@ -160,12 +164,12 @@ function auth_(d) {
 }
 function login_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
-  var gv = clean_(d.gv, 60), ss = SpreadsheetApp.getActiveSpreadsheet();
-  var lp = {}, t = ss.getSheetByName('📚 Lesson plan');
+  var gv = clean_(d.gv, 60);
+  var lp = {}, t = secretTab_('📚 Lesson plan');
   (t ? t.getDataRange().getDisplayValues() : []).slice(2).forEach(function (r) { if (r[0]) lp[r[0].trim().toUpperCase()] = { plan: r[1].trim(), ws: r[2].trim() }; });
   var fb = {}; try { fb = feedbackMap_(); } catch (e) {}
   var list = classList_().classes.filter(function (c) { return c.gv === gv; }).map(function (c) {
-    var lv = levelOfClass_(c.lop), m = lp[lv] || {};
+    var lv = levelOfClass_(c.lop), m = lp[c.lop] || lp[lv] || {}; // dòng ghi đúng tên lớp (vd GRF MOVERS B32) được ưu tiên hơn dòng cấp độ
     return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, test: c.test, lt: c.lt, level: lv, plan: m.plan || '', ws: m.ws || '', fb: fbFind_(fb, c.lop) };
   });
   return { ok: true, gv: gv, classes: list };

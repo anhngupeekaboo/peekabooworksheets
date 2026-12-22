@@ -9,9 +9,14 @@ const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const LOP = (Q.get('lop') || '').trim(), LEVEL = (Q.get('level') || '').trim().toUpperCase(), DAYS = Q.get('days') || '', BUOI = +Q.get('buoi') || 0;
 let cred = null;
-try { cred = JSON.parse(sessionStorage.getItem('pk-portal') || 'null'); } catch (e) {}
+// văn phòng / tài khoản tổng (đăng nhập ở office/): xem phiếu mọi lớp, tải PDF màu hoặc trắng đen; giáo viên chỉ viết và xem trước
+let office = null;
+try { office = JSON.parse(sessionStorage.getItem('pk-office') || 'null'); cred = office ? [office.u, office.p] : JSON.parse(sessionStorage.getItem('pk-portal') || 'null'); } catch (e) {}
+$('pdfs').hidden = !office; $('noprint').hidden = !!office;
+document.documentElement.classList.toggle('np', !office);
+if (office) { const back = document.querySelector('.hero .tag'); back.href = '../office/'; back.textContent = '← Office'; }
 if (!cred || !LOP) location.replace('./');
-const GV = cred ? cred[0] : '';
+const GV = (office && Q.get('gv')) || (cred ? cred[0] : '');
 $('ttl').textContent = 'Report card · ' + LOP;
 
 const vnKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
@@ -169,8 +174,8 @@ async function save() {
   if (j.ok) { dirty = false; status('✔ Saved at ' + j.at, 'ok'); } else status('✘ ' + (errEn(j.error) || 'Could not save'), 'bad');
 }
 $('save').addEventListener('click', save);
-setInterval(() => { if (dirty && D) save(); }, 60000);
-window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+if (!office) setInterval(() => { if (dirty && D) save(); }, 60000); // văn phòng chỉ lưu khi bấm Save
+window.addEventListener('beforeunload', (e) => { if (dirty && !office) { e.preventDefault(); e.returnValue = ''; } });
 $('thang').addEventListener('change', () => { if (dirty && !confirm('This report card is not saved. Change month anyway?')) return; load(); });
 $('who').addEventListener('change', (e) => { cur = +e.target.value; draw(); preview(); });
 
@@ -205,10 +210,16 @@ async function preview() {
   const cs = await pages(D.students[cur], 1); const box = $('cv'); box.textContent = ''; cs.forEach((c) => box.append(c));
 }
 const jpeg = (cv) => new Promise((ok) => cv.toBlob((b) => b.arrayBuffer().then((a) => ok({ jpeg: new Uint8Array(a), w: cv.width, h: cv.height })), 'image/jpeg', 0.9));
+function gray(cv) {
+  const x = cv.getContext('2d'), d = x.getImageData(0, 0, cv.width, cv.height), a = d.data;
+  for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114;
+  x.putImageData(d, 0, 0); return cv;
+}
 async function pdf(list, name) {
+  if (!office) return;
   status('Creating PDF…');
   const out = [];
-  for (const s of list) for (const cv of await pages(s, 2)) out.push(await jpeg(cv));
+  for (const s of list) for (const cv of await pages(s, 2)) out.push(await jpeg($('ink').value ? gray(cv) : cv));
   const url = URL.createObjectURL(new Blob([makePdf(out, 'Peekaboo Report Card ' + LOP)], { type: 'application/pdf' }));
   const a = el('a', { href: url, download: name + '.pdf' }); document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000); status('✔ Created ' + name + '.pdf', 'ok');

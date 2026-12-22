@@ -4,17 +4,10 @@ Chạy: python3 kids/_src/lpweb.py"""
 import html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E_ = html.escape
-SHEET = 'https://docs.google.com/spreadsheets/d/{}/edit'
-LEVELS = [  # slug, sheet 2027
-    ('tinykids-a', '1k-5yyW1YcpRoRQH1tNnaJsyxE3qKrVxkhiNXMyEbYfM'), ('smartkids-a', '1yz9LCr6rwD2xsiNibjpuecntY8RRhRumZzkz6CFVk_I'),
-    ('smartkids-b', '1L3kg4GeIno6NV2vx7_K4IRL8qy80VmHSPn1Ch-Cc-tU'), ('smartkids-c', '1q3DwSE1Dk7PsnftEKYE2Qzi3ZVZjU9gYDOmrLwNAg6g'),
-    ('superkids-a', '1V4lyqkT0fJhDuSEU7yIQS5V0nNK02OPQOosuxiTMqfY'), ('pre-starters-a', '1yfH_jOgjmNBAa51LdVI_TO5zPQJxXwu6pBkweQb3-Mw'),
-    ('pre-starters-b', '1U9f8ljcB2FbNW9lZ39-UyeAKwuZVVtkE1OygJ99L2dQ'), ('starters-a', '1uXFOwfH7QwDr4VIBcqkiNjp7qXM2q5_3NyCBw-SiHS4'),
-    ('starters-b', '1znvgQD4ebXBDVfvrTg5nbbeQRWqEPgqS98QGjnqFqR0'), ('starters-c', '1Zz0RhhlijP3iJrKUpEEJOH7e-C2f4voMAEXKEbPP_S8'),
-    ('movers-a', '1-JE9ih2Xz9fvn94BAHism1CjptuVexUuK70uiTbZoAY'), ('movers-b', '1mQBWvD4J40MnETuyM3dxS7a2-c708dv0UZcDqQZpboQ'),
-    ('movers-c', '1BnSmzFwoV9U-4FvADEWRgK63BadQFMTYLLiF9qMhTQI'), ('flyers-a', '19ljk_79_HMSbDy0oY7hwSkR--SMVRONvAtruBPTW3ZI'),
-    ('flyers-b', '1sNw3SYgjQGdwjS5rYQvaBHwQOiVk-spnKgA2_5g2la8'),
-]
+# link sheet lesson plan không để ở đây (repo công khai): giáo viên mở từ cổng, lấy từ file bảo mật
+LEVELS = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a',
+          'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c',
+          'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b']
 # nhóm cấp: tên, tiền tố slug (màu nền theo id trong theme/cam.css)
 GROUPS = [('Kids', ('tinykids', 'smartkids', 'superkids')), ('Starters', ('pre-starters', 'starters')), ('Movers', ('movers',)), ('Flyers', ('flyers',))]
 IMG = '../lesson-plan-themes/img/'
@@ -35,7 +28,7 @@ def page(title, body, css=''):
     nav = ''.join(f'<a{' class="on"' if i == 1 else ''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
     return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
-            f'<link rel="stylesheet" href="../theme/cam.css?v=3">{"<style>" + css + "</style>" if css else ""}</head><body>'
+            f'<link rel="stylesheet" href="../theme/cam.css?v=4">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
             f'<nav aria-label="Main menu">{nav}</nav></div></header>{body}{FOOT}'
             f'<script src="../assign/assign.js" defer></script></body></html>')
@@ -54,7 +47,7 @@ def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json')))
     out = os.path.join(ROOT, 'lesson-plan'); os.makedirs(out, exist_ok=True)
     cards = {}; daylist = {}
-    for i, (slug, sheet) in enumerate(LEVELS):
+    for slug in LEVELS:
         spec = json.load(open(os.path.join(ROOT, 'kids/_src/levels', slug.replace('-', '_') + '.json')))
         book = spec['book']; units = T.get(book, [])
         def unit_of(d):
@@ -83,9 +76,9 @@ def build():
             ls = ''.join(f'<li>{E_(b)} – {E_(n)}</li>' for b, n in names)
             rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
                      f'<td class=new><a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul><a href="{base}{slug}-day{d["day"]}.pdf">PDF to print</a></td></tr>')
-        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{SHEET.format(sheet)}">Lesson plan 2027 sheet</a><a class="pill" href="../kids/{slug}/">Online exercises {E_(name_of(book))}</a></div>'
+        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="../kids/{slug}/">Online exercises {E_(name_of(book))}</a></div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN 2027", "PEEKABOO ENGLISH CENTER")}'
-                f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all} · <a href="{SHEET.format(sheet)}">Sheet</a></td></tr>'
+                f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS UPDATE 2027</th></tr>{rows}</table></div></main>')
         open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan 2027', body, CSS))
         cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
@@ -96,9 +89,11 @@ def build():
         lv = ''.join(c for sl, c in cards.items() if sl.startswith(pre))
         groups += f'<section id="{g.lower()}" class="g"><h2>{g}</h2><div class="lv">{lv}</div></section>'
     body = ('<section class="hero"><div class="wr"><div class="txt"><span class="tag">For Peekaboo teachers</span><h1>Peekaboo <span>Teaching Map</span></h1><p class="slo">Happy teachers, happy kids!</p>'
-            '<p class="chip">Lesson plan 2027 · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a></div></div>'
+            '<p class="chip">Lesson plan 2027 · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
-            f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div></main>')
+            f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
+            '<script src="../giaovien/cls.js?v=2"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
+            'var o=0;try{o=sessionStorage.getItem("pk-office")}catch(e){}var a=document.getElementById("acc");if(o){a.textContent="Office";a.href="../office/"}})()</script>')
     open(os.path.join(out, 'index.html'), 'w').write(page('Teaching Map', body))
     print('ok', len(LEVELS), 'levels')
 
