@@ -82,6 +82,8 @@
     '.pka-s1{font-weight:800;color:#33479C;font-size:16px;margin-bottom:6px}.pka-s1 span{font-size:13px;color:#e8590c;margin-left:6px}.pka-sr{flex-wrap:wrap;gap:6px}.pka-sr a{text-decoration:none}' +
     '.pka-more{margin-top:10px;padding-top:10px;border-top:2px dashed #ffd36b;text-align:center}.pka-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pka-mg a{display:block;background:#fff;border:2px solid #33479C;border-radius:14px;padding:8px 4px;text-decoration:none;color:#33479C;font-size:22px}' +
     '.pka-mg b{display:block;font-size:13.5px}.pka-mg span{display:block;font-size:11.5px;color:#6b7290}.pka-skip{margin-top:8px;border:0;background:none;color:#6b7290;text-decoration:underline;font-weight:700;cursor:pointer;font-size:14px}' +
+    'html.pka-snap .pka-hide,html.pka-snap .zbar,html.pka-snap header.top,html.pka-snap nav.nav,html.pka-snap .rub,html.pka-snap .sbar,html.pka-snap #fm button{display:none!important}' +
+    '.pka-shotw{width:900px}.pka-pg{display:block;width:100%;border:2px solid #e3e8f7;border-radius:12px;margin:6px 0 8px;position:relative}' +
     '.pka-shot{position:absolute;left:0;top:0;z-index:-1;width:720px;box-sizing:border-box;padding:18px 20px 14px;background:#fff;font:600 16px/1.35 "Nunito",system-ui,sans-serif;color:#1d2340;overflow:hidden}' +
     '.pka-wm{position:absolute;left:50%;top:58%;width:560px;transform:translate(-50%,-50%) rotate(-18deg);opacity:.1;pointer-events:none;z-index:5}' +
     '.pka-sh{position:relative;display:flex;align-items:center;gap:14px;background:#33479C;border-radius:20px;padding:12px 16px;color:#fff;border-bottom:5px solid #FFDF5A}.pka-sh>img{height:52px;background:#fff;border-radius:12px;padding:4px 8px}' +
@@ -335,14 +337,22 @@
   }
   function slug(t) { return tagWord(t).replace(/ /g, '-').slice(0, 40) || 'BAI'; }
   /* ---- ảnh kết quả gọn cho bài Kids/SuperKids: logo, Day + chủ đề, điểm to, bài làm từng câu ✔/✘, logo chìm ---- */
-  function shotCard() {
+  /* "ket-c-day1-2" → "KET C · Day 1 – 2" (trang không phải SK) */
+  function crumbOf() {
+    var seg = (location.pathname.replace(/\/(bai-\d+\/?|index\.html)?$/, '').split('/').filter(Boolean).pop() || '');
+    if (A && A.root) seg = String(A.root).replace(/\/+$/, '').split('/').pop() || seg;
+    var m = seg.match(/^(.*?)[-_]day[-_]?(\d+)(?:[-_](\d+))?$/i);
+    var lv = (m ? m[1] : seg).replace(/[-_]+/g, ' ').toUpperCase();
+    return m ? lv + ' · Day ' + m[2] + (m[3] ? ' – ' + m[3] : '') : lv;
+  }
+  function shotCard(pageImg) {
     var C = window.SK || {}, now = new Date();
-    var crumb = (C.crumb || []).map(function (c) { return c[0]; }).join(' · ');
+    var crumb = window.SK ? (C.crumb || []).map(function (c) { return c[0]; }).join(' · ') : crumbOf();
     var topic = '';
-    if (A) myList().forEach(function (x) { if (!topic && x.r === A.root) { var hp = (x.t || '').split(' · '); if (hp.length > 1) topic = hp[1]; } });
+    if (A) myList().forEach(function (x) { if (!topic && x.r === A.root) { var hp = (x.t || '').split(' · '); if (hp.length > 1 && !/^day\b/i.test(hp[1].trim())) topic = hp[1]; } });
     var sc = lastRes || { s: 0, t: 0 }, pct = sc.t ? sc.s / sc.t : 1;
     var who = student ? (student.nick || '') + (student.nick && student.name ? ' · ' : '') + (student.given || student.name || '') : '';
-    var d = el('div', { class: 'pka-shot' });
+    var d = el('div', { class: 'pka-shot' + (pageImg ? ' pka-shotw' : '') });
     var items = [], rows = [];
     if (C.type === 'gram') {
       Array.prototype.forEach.call(document.querySelectorAll('.gq'), function (g, i) {
@@ -357,7 +367,7 @@
       '<div class="pka-sh"><img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div class="pka-st2"><small>' + esc(crumb) + '</small><b>' + esc(C.title || pageTitle()) + '</b>' + (topic ? '<i>' + esc(topic) + '</i>' : '') + '</div>' +
       '<div class="pka-sc"><b>' + (sc.t ? sc.s + '/' + sc.t : '✔') + '</b><span>' + stars + '</span></div></div>' +
       '<div class="pka-who2">' + (who ? '👧 ' + esc(who) : '') + (A && A.c ? ' · ' + esc(clsName()) : '') + ' · ' + now.toLocaleDateString('vi-VN') + '</div>' +
-      (rows.length ? '<ol class="pka-gl">' + rows.map(function (r) { return '<li class="' + (r.ok ? 'y' : 'n') + '"><span>' + esc(r.q).replace(/\[([^\]]*)\]/, '<u>$1</u>') + '</span><b>' + (r.ok ? '✔' : '✘') + '</b></li>'; }).join('') + '</ol>' :
+      (pageImg ? '<img class="pka-pg" src="' + pageImg + '" alt="">' : rows.length ? '<ol class="pka-gl">' + rows.map(function (r) { return '<li class="' + (r.ok ? 'y' : 'n') + '"><span>' + esc(r.q).replace(/\[([^\]]*)\]/, '<u>$1</u>') + '</span><b>' + (r.ok ? '✔' : '✘') + '</b></li>'; }).join('') + '</ol>' :
         '<div class="pka-it" style="grid-template-columns:repeat(' + (items.length > 12 ? 6 : items.length > 6 ? 5 : 4) + ',1fr)">' + items.map(function (x) { return '<div class="' + (x.ok ? 'y' : 'n') + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : '') + '<span>' + esc(x.text) + '</span><em>' + (x.ok ? '✔' : '✘') + '</em></div>'; }).join('') + '</div>') +
       (hashtags() ? '<div class="pka-ht">' + esc(hashtags().replace(/\n/g, ' ')) + '</div>' : '') +
       '<div class="pka-ft">Peekaboo English Center · Children English Club - Binh Duong</div>';
@@ -365,27 +375,36 @@
   }
   function snap(btn) {
     var old = btn.textContent; btn.textContent = '⏳ Đang chụp…'; btn.disabled = true;
-    var now = new Date(), who = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '';
-    var card = el('div', { class: 'pka-snapcard' });
-    card.innerHTML = '<img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div><b>' + esc(pageTitle()) + '</b>' +
-      (who ? '<div>👧 ' + esc(who) + (A && A.c ? ' · Lớp ' + esc(clsName()) : '') + '</div>' : '') +
-      '<div>' + (histText() ? '⭐ ' + esc(histText()) + ' · ' : lastRes ? '⭐ Kết quả: <b>' + lastRes.s + ' / ' + lastRes.t + '</b> · ' : '') + now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '</div></div>';
-    var tg = hashtags(); if (tg) { var pre = el('pre', { class: 'pka-tags' }); pre.textContent = tg.replace(/\n/g, ' '); card.appendChild(pre); }
-    var restore = function () { card.remove(); document.documentElement.classList.remove('pka-snap'); btn.disabled = false; btn.textContent = old; };
+    var now = new Date(), restore;
     if (window.SK) {
       var shot = shotCard(); document.body.appendChild(shot);
       restore = function () { shot.remove(); btn.disabled = false; btn.textContent = old; };
       var imgs = Array.prototype.map.call(shot.querySelectorAll('img'), function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); });
       return lib().then(function (ms) { return Promise.all(imgs).then(function () { return ms.domToBlob(shot, { scale: 2, type: 'image/png', backgroundColor: '#ffffff' }); }); }).then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
     }
+    var pgUrl = '', shot2 = null;
+    restore = function () { document.documentElement.classList.remove('pka-snap'); Array.prototype.forEach.call(document.querySelectorAll('.pka-hide'), function (c) { c.classList.remove('pka-hide'); }); if (shot2) shot2.remove(); if (pgUrl) URL.revokeObjectURL(pgUrl); btn.disabled = false; btn.textContent = old; };
     lib().then(function (ms) {
       document.documentElement.classList.add('pka-snap');
-      document.body.insertBefore(card, document.body.firstChild);
-      var w = document.documentElement.scrollWidth, h = document.body.scrollHeight;
-      var scale = Math.max(.5, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(15e6 / (w * h))));
+      /* chỉ chụp phần bài làm: bỏ thanh trên, tiêu đề trang, lý thuyết, lời dẫn, nút, điều hướng */
+      var tgt = document.querySelector('main.wrap') || document.querySelector('main') || document.body;
+      var cards = tgt.querySelectorAll('section.card'), hid = 0;
+      Array.prototype.forEach.call(cards, function (c) { if (!c.querySelector('input:not([type=checkbox]),select,textarea,.q,.mi,.opt,.ok,.bad,.right,.wrong,.sel,[data-a],[contenteditable]')) { c.classList.add('pka-hide'); hid++; } });
+      if (hid === cards.length) Array.prototype.forEach.call(cards, function (c) { c.classList.remove('pka-hide'); });
+      var w, h, scale;
       return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
-        return ms.domToBlob(document.body, { scale: scale, width: w, height: h, backgroundColor: '#fff7fb', style: { margin: '0' }, type: 'image/png',
-          filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv'))); } });
+        w = tgt === document.body ? document.documentElement.scrollWidth : tgt.offsetWidth; h = tgt === document.body ? document.body.scrollHeight : tgt.offsetHeight;
+        scale = Math.max(.5, Math.min(2, 1720 / w, Math.sqrt(12e6 / (w * h))));
+        return ms.domToBlob(tgt, { scale: scale, width: w, height: h, backgroundColor: '#ffffff', style: { margin: '0' }, type: 'image/png',
+          filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv') || n.classList.contains('pka-bar') || n.classList.contains('pka-rem'))); } });
+      }).then(function (pb) {
+        document.documentElement.classList.remove('pka-snap'); Array.prototype.forEach.call(document.querySelectorAll('.pka-hide'), function (c) { c.classList.remove('pka-hide'); });
+        pgUrl = URL.createObjectURL(pb); shot2 = shotCard(pgUrl); document.body.appendChild(shot2);
+        var ims = Array.prototype.map.call(shot2.querySelectorAll('img'), function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); });
+        return Promise.all(ims).then(function () {
+          var H = shot2.offsetHeight || 2000;
+          return ms.domToBlob(shot2, { scale: Math.max(.6, Math.min(2, Math.sqrt(15e6 / (900 * H)))), type: 'image/png', backgroundColor: '#ffffff' });
+        });
       });
     }).then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
     function save(blob) {

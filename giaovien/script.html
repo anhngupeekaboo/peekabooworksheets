@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="cam np"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Presentation scripts · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<link rel="stylesheet" href="../theme/cam.css?v=5">
+<style>
+.sc-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.sc-bar .pill.on{background:var(--navy);color:#fff}
+.sc-q{width:100%;max-width:420px;min-height:42px;border:2px solid var(--navy);border-radius:999px;padding:6px 16px;font:700 15px Nunito,sans-serif;box-sizing:border-box}
+.sc-list{display:grid;gap:16px;margin:10px 0 30px}
+.sc{background:#fff;border:2px solid #e3e8f7;border-radius:18px;padding:16px 18px}
+.sc h3{margin:0 0 2px;color:var(--navy);font:900 20px/1.25 Nunito,sans-serif}
+.sc .dy{display:inline-block;margin-bottom:8px;background:#FFF1C2;color:#7a5600;border-radius:999px;padding:2px 10px;font:800 13px Nunito,sans-serif}
+.sc ol{margin:6px 0 10px;padding-left:28px;font:600 17px/1.55 Nunito,sans-serif;color:#1d2340}
+.sc ol li::marker{color:#9aa3c7;font-weight:800}
+.sc .act{display:flex;flex-wrap:wrap;gap:8px}
+.sc .act .pill{min-height:36px;font-size:14px}
+.sc h4{margin:10px 0 0;color:#c2410c;font:900 15px Nunito,sans-serif}.sc ol.rp{list-style:none;padding-left:4px}.sc ol.rp b{color:var(--navy)}.sc details{margin:8px 0;color:#55607f}.sc summary{cursor:pointer;font-weight:800}
+.sc .none{color:#8a90a8;font-style:italic}
+.sc-hint{color:#55607f;margin:0}
+</style></head><body>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a href="../lesson-plan/">Teaching Map</a><a href="../kids/">Kids exercises</a><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
+<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Teacher portal</span><h1>Presentation <span>scripts</span></h1><p class="chip">Full script for every topic, from the lesson plan, with sample videos</p></div>
+<img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171"></div></section>
+<div class="wr body">
+ <p><a class="pill" style="display:inline-grid" href="./">← Teacher portal</a></p>
+ <div class="sc-bar" id="lv" role="tablist" aria-label="Level"></div>
+ <input class="sc-q" id="q" type="search" placeholder="Search topic or sentence…" aria-label="Search">
+ <p class="sc-hint" id="hint"></p>
+ <div class="sc-list" id="list"></div>
+</div>
+<footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
+<script>
+(function () {
+  var lvBox = document.getElementById('lv'), list = document.getElementById('list'), q = document.getElementById('q'), hint = document.getElementById('hint');
+  var T = {}, V = {}, M = {}, S = {}, cur = '';
+  var ALIAS = { 'PRE STARTERS A|MYMONSTER': 'BODY', 'STARTERS C|CANCANT': 'VERBS' };
+  function nz(s) { return String(s).toLowerCase().replace(/[^a-z]/g, ''); }
+  function el(t, a, kids) { var e = document.createElement(t); for (var k in a || {}) e.setAttribute(k, a[k]); (kids || []).forEach(function (c) { e.append(c); }); return e; }
+  function slug(b) { return b.toLowerCase().replace(/ /g, '-'); }
+  function lines(t) { return String(t.presentation || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function copy(text, b) {
+    var done = function () { var o = b.textContent; b.textContent = '✔ Copied'; setTimeout(function () { b.textContent = o; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {}); else { var ta = el('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  }
+  function render() {
+    var s = q.value.trim().toLowerCase(); list.innerHTML = '';
+    Array.prototype.forEach.call(lvBox.children, function (b) { b.classList.toggle('on', b.dataset.l === cur); b.setAttribute('aria-selected', b.dataset.l === cur); });
+    var books = s ? Object.keys(T) : [cur], n = 0;
+    books.forEach(function (book) {
+      (T[book] || []).forEach(function (t, i) {
+        var L = lines(t);
+        var sv0 = S[book + '|' + nz(t.topic)] || {};
+        if (s && (t.topic + ' ' + L.join(' ') + ' ' + JSON.stringify(sv0)).toLowerCase().indexOf(s) < 0) return;
+        n++;
+        var m = (M[slug(book)] || [])[i] || {}, vs = V[book + '|' + t.topic] || [];
+        if (typeof vs === 'string') vs = [['Sample video', vs]];
+        var sv = S[book + '|' + nz(t.topic)] || {}, P = sv.presentation, R = sv['role play'];
+        var act = el('div', { class: 'act' });
+        var txt = P ? P.map(function (x) { return x.text; }).join('\n') + (R ? '\n\nRole play\n' + R.map(function (x) { return (x.speaker ? x.speaker + ': ' : '') + x.text; }).join('\n') : '') : L.join('\n');
+        if (txt) { var cp = el('button', { class: 'pill solid', type: 'button' }, ['📋 Copy script']); cp.onclick = function () { copy(txt, cp); }; act.append(cp); }
+        vs.forEach(function (v) { act.append(el('a', { class: 'pill', href: v[1], target: '_blank', rel: 'noopener' }, ['▶ ' + v[0]])); });
+        if (!vs.length) act.append(el('span', { class: 'none' }, ['Sample video: coming soon']));
+        act.append(el('a', { class: 'pill', href: '../noidung/' + slug(book) + '/' + (i + 1) + '.html#presentation', target: '_blank', rel: 'noopener' }, ['🖼 With pictures']));
+        if (m.sh) act.append(el('a', { class: 'pill', href: '../noidung/' + slug(book) + '/' + (i + 1) + '-shadowing/', target: '_blank', rel: 'noopener' }, ['🗣 Shadowing']));
+        list.append(el('div', { class: 'sc' }, [
+          el('h3', {}, [(s ? book + ' · ' : '') + (i + 1) + '. ' + t.topic]),
+          el('span', { class: 'dy' }, ['Day ' + t.from + (t.to !== t.from ? '–' + t.to : '')]),
+          P ? el('h4', {}, ['🎤 Presentation · sample video 2027']) : '',
+          P ? el('ol', {}, P.map(function (x) { return el('li', {}, [x.text]); })) : '',
+          R ? el('h4', {}, ['🎭 Role play · sample video 2027']) : '',
+          R ? el('ol', { class: 'rp' }, R.map(function (x) { return el('li', {}, [el('b', {}, [(x.speaker || '') + ': ']), x.text]); })) : '',
+          P ? el('details', {}, [el('summary', {}, ['Script in the lesson plan']), L.length ? el('ol', {}, L.map(function (x) { return el('li', {}, [x]); })) : el('p', { class: 'none' }, ['No script in the lesson plan.'])]) :
+            L.length ? el('ol', {}, L.map(function (x) { return el('li', {}, [x]); })) : el('p', { class: 'none' }, ['No script in the lesson plan yet.']),
+          act].filter(Boolean)));
+      });
+    });
+    hint.textContent = s ? n + ' topic(s) found in all levels' : '';
+    if (!n) list.append(el('p', { class: 'none' }, ['Nothing found.']));
+  }
+  function pick(l) { cur = l; q.value = ''; history.replaceState(null, '', '?level=' + encodeURIComponent(l)); render(); }
+  Promise.all(['pnx/templates.json', '../noidung/videos.json', '../noidung/map.json', 'scripts-2027.json'].map(function (u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return {}; }); }))
+    .then(function (r) {
+      T = r[0]; V = r[1]; M = r[2];
+      (Array.isArray(r[3]) ? r[3] : []).forEach(function (x) {
+        var p = String(x.video || '').split(' - '), lv = (p[0] || '').replace(/\d+$/, '').trim(), tp = nz((p[1] || '').replace(/\s*2027\s*$/, ''));
+        var top = ALIAS[lv + '|' + tp] || ((T[lv] || []).map(function (t) { return t.topic; }).filter(function (k) { var a = nz(k); return a === tp || a.indexOf(tp) >= 0 || tp.indexOf(a) >= 0; })[0]);
+        if (!top) return; var k = lv + '|' + nz(top); (S[k] = S[k] || {})[x.type] = x.lines;
+      });
+      var want = (new URLSearchParams(location.search).get('level') || '').toUpperCase().trim();
+      Object.keys(T).forEach(function (b) { var x = el('button', { class: 'pill', type: 'button', role: 'tab' }, [b]); x.dataset.l = b; x.onclick = function () { pick(b); }; lvBox.append(x); });
+      cur = T[want] ? want : Object.keys(T).filter(function (b) { return want && want.indexOf(b) === 0; })[0] || Object.keys(T)[0];
+      render();
+    });
+  q.oninput = render;
+})();
+</script>
+</body></html>
