@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Center · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<title>Peekaboo Dashboard</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=5"></head><body>
-<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a href="../lesson-plan/">Teaching Map</a><a href="../kids/">Kids exercises</a><a class="on" href="./">Center</a></nav></div></header>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a href="../lesson-plan/">Teaching Map</a><a href="../kids/">Kids exercises</a><a class="on" href="./">Dashboard</a></nav></div></header>
 <div id="app">
 <section class="hero"><div class="wr">
- <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Peekaboo <span>Center</span></h1><p class="chip">Học sinh, lớp, giáo viên, chấm công, doanh thu</p></div>
+ <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Peekaboo <span>Dashboard</span></h1><p class="chip">Học sinh, lớp, giáo viên, chấm công, doanh thu</p></div>
  <div class="lgn"><img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171">
  <form class="box" id="f">
   <label for="acc">Account</label>
@@ -21,7 +21,8 @@
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
 <script src="../giaovien/cls.js?v=5"></script>
-<script src="../office/center.js?v=1"></script>
+<script src="../office/center.js?v=2"></script>
+<script src="dash.js?v=1"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -42,7 +43,7 @@
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
         if (back) { location.replace('../lesson-plan/'); return; }
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); pw.value = ''; var wb = app.querySelector('.wr.body'); if (window.PKCenter) PKCenter.mount(wb, EP, u, p); wb.prepend(links()); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); pw.value = ''; var wb = app.querySelector('.wr.body'); PKDash(wb, x[0], EP, u, p); wb.prepend(links()); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
@@ -69,7 +70,7 @@
     var flt = el('div', { class: 'flt', role: 'group', 'aria-label': 'Teacher' }), list = el('div');
     var est = el('div', { class: 'tst est' }, ['~ date']), sure = el('div', { class: 'tst' }, ['Date']);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
-        el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Center']), el('h1', {}, ['All ', el('span', {}, ['classes'])])]),
+        el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Peekaboo Center']), el('h1', {}, ['Peekaboo ', el('span', {}, ['Dashboard'])])]),
         el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]),
       el('div', { class: 'wr body' }, [PKC.study(true), mock(), el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
         el('div', { class: 'key' }, [el('span', {}, [sure, 'speaking test in the schedule']), el('span', {}, [est, 'estimated, not in the schedule yet']), el('span', {}, [el('div', { class: 'tst tst-y' }, ['<50%']), el('div', { class: 'tst tst-o' }, ['50–79%']), el('div', { class: 'tst tst-r' }, ['80%+']), 'of the course done'])]), el('div', { id: 'leg' }), list]));

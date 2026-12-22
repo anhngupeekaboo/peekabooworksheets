@@ -38,7 +38,8 @@
   function months(list) { return uniq(list.map(function (x) { return (x.ngay || '').slice(0, 7); })).reverse(); }
   function mlabel(m) { return m ? m.slice(5) + '/' + m.slice(0, 4) : ''; }
 
-  function mount(wrap, EP, u, p) {
+  function mount(wrap, EP, u, p, opt) {
+    opt = opt || {};
     var st = document.createElement('style'); st.textContent = css; document.head.append(st);
     var first = el('div'); while (wrap.firstChild) first.append(wrap.firstChild);
     var tabs = el('div', { class: 'pkc-tabs', role: 'tablist' }), panel = el('div');
@@ -78,7 +79,9 @@
       var b = el('button', { class: 'pill', type: 'button', role: 'tab' }, [(t[2] ? '🔒 ' : '') + t[0]]);
       b.onclick = function () { go(i); }; tabs.append(b);
     });
+    if (opt.onData) (loading || load()).then(function (j) { if (j.ok) { D = j; opt.onData(j); } else { loading = null; opt.onData(null, j.error); } }, function () { loading = null; opt.onData(null, 'net'); });
     go(0);
+    return { go: go, tabs: tabs, panel: panel, names: T.map(function (t) { return t[0]; }) };
 
     /* ---- Học sinh ---- */
     function hsTab() {
