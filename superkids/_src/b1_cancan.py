@@ -2,8 +2,8 @@
 Day 1-2 danh từ (con vật) · Day 3-4 động từ · Day 5-6 câu can/can't · Day 7-8 ôn thuyết trình."""
 import json, os, random, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from sklib import SK, write_lesson, quiz_from
-from b3_morning import _kara, ICON
+from sklib import SK, write_lesson, quiz_from, hear_talk
+from b3_morning import ICON
 
 TOPIC = 'b1-can-cant'
 TITLE = "Can / Can't"
@@ -146,7 +146,7 @@ def day78():
          ('Spelling', {'type': 'spell', 'words': [{'img': f'v-{w}', 'word': w, 'spell': f'sp-{w}'} for w in SPELL2]}),
          ('Presentation in order', {'type': 'order', 'orderHint': 'Chạm tranh theo thứ tự bài thuyết trình: bird → elephant → fish → monkey → cow → dolphin → rabbit → turtle.',
           'cards': [{'img': f'a-{a}', 'audio': f'v-{a}'} for a in A]})]
-    L.append(('Say it!', {'type': 'speak', 'lines': [{'audio': i, 'img': im, 'words': None, 'text': t} for i, t, im in PRES]}))
+    L.append(hear_talk(PRES, 'day7-8'))
     qs = []
     for a in rnd.sample(A, 8):
         gid = au(f'gap-{a}', f"The {a} can't {CANT[a]}, but the {a} can...")
@@ -173,9 +173,6 @@ def write_all():
     for k, L in enumerate(built):
         dslug, dname, sub, lead = DAYS[k]; out = []
         for n, (t, cfg) in enumerate(L):
-            if cfg['type'] == 'speak':
-                for ln in cfg['lines']:
-                    ln['words'] = _kara(ln.pop('text'), json.load(open(os.path.join(SK, TOPIC, 'audio', ln['audio'] + '.json')))['words'])
             nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
             write_lesson(TOPIC, dslug, n, f'Exercise {n + 1} – {t}', cfg, crumb(k), nxt, EMO)
             out.append((n, t, cfg['type']))

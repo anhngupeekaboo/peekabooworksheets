@@ -22,7 +22,7 @@ alone, so exercises work as before.
 Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tập `kids/` và `superkids/`.
 **Trang chủ và phần Cambridge giữ giao diện riêng, không áp theme này**; Góc tự học, IELTS và các trang Day khác cũng vậy.
 
-- `theme.css`, `theme.js`: trang làm bài của học sinh, cùng kiểu với cổng giáo viên: thanh logo, khung vàng cong, thẻ nhiều màu, đồi ở cuối trang. `theme.js` còn thêm các nút (chọn bài, bài trước / tiếp, làm lại, về Day, Day trước / sau, nội dung và video từ `noidung/map.json`, mở lại bài được giao)
+- `theme.css`, `theme.js`: trang làm bài của học sinh, cùng kiểu với cổng giáo viên: thanh logo, khung vàng cong, thẻ nhiều màu, đồi ở cuối trang. `theme.js` còn thêm các nút (chọn bài, bài trước / tiếp, làm lại, về Day, Day trước / sau, nội dung và video từ `noidung/map.json`, mở lại bài được giao; học sinh không có nút sang Day sau Day được gửi)
   và nhớ điểm tốt nhất trên máy của bé (localStorage `pk-best`, không gửi đi đâu). Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
 - `cam.css`: trang chọn cấp độ, bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`), cổng giáo viên và phiếu nhận xét. Theo style trang chủ Cambridge, không dùng `theme.css`/`theme.js`.
 - Chỉ dùng mascot Boo, mỗi dạng bài một dáng, có chuyển động: `img/boo-*.svg`, vẽ bằng `python3 tools/theme/boo.py`. Phong cảnh SVG vẽ bằng `python3 tools/theme/scenery.py`.
@@ -71,9 +71,12 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 `kids/<cấp>/day<a-b>/` là bài tập của từng buổi trong lesson plan cấp Kids, dựng lại từ
 bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
 
-- Mỗi Day: Flashcards · Matching · Find the pairs · Listen and touch · Luyện phát âm
-  (thay Speakable; máy nghe giọng bé và chấm ✔/✘, 3 lần mỗi câu). Day cuối mỗi Unit có
-  thêm bài luyện thuyết trình.
+- Mỗi Day: Flashcards · Matching · Find the pairs · Listen and touch · 1 bài thay
+  Speakable, **không thu âm** (`kids/_src/nospeak.py`): Pre Starters trở lên điền chữ cái còn thiếu / xếp từ thành câu
+  (`build`), TinyKids và SuperKids A nghe rồi chọn ✔/✘ (`yesno`), SmartKids nghe rồi chạm tranh theo thứ tự (`hear`).
+  Day cuối mỗi Unit có thêm bài thuyết trình cùng kiểu. Chỉ trang Shadowing trong `noidung/` còn thu âm.
+- **Khoá theo Day** (`theme/theme.js`, `lock`): học sinh mở link Day nào thì chỉ xem Day đó và các Day trước, không có nút
+  sang Day sau. Giáo viên (🔑) và văn phòng thấy đủ. Đây là ẩn giao diện, không phải bảo mật.
 - Nút **📄 Tải PDF bài tập in** trên trang Day: PDF A4 khung Peekaboo (header, footer,
   số trang): Look and match · Trace the words · Look and circle.
 - Dựng lại: `python3 kids/_src/wwkids.py kids/_src/levels/<cấp>.json --audio --pdf`.

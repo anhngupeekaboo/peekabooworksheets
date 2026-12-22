@@ -139,3 +139,16 @@ html.pka-snap .exp,html.pka-snap .hint,html.pka-snap .gth,html.pka-snap .gbar{di
 html.pka-snap .gq.wrong .op button.ok{border-color:#dfe7f7;background:#f7faff}
 .ins .vi{display:flex;align-items:center;gap:8px}
 .spk.vi-spk{width:34px;height:34px;font-size:17px;box-shadow:0 3px 0 var(--pk2);flex:none}
+/* ---- BUILD: điền chữ cái / xếp câu · HEAR: nghe rồi chạm tranh theo thứ tự ---- */
+.bd-vi{font-size:clamp(18px,2.6vw,24px);color:#7a5a72}
+.bd-w,.bd-s{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin:14px 0;color:var(--navy);line-height:1.2}
+.bd-w{gap:6px;font-size:clamp(32px,7vw,56px)}.bd-s{gap:10px;font-size:clamp(20px,3.2vw,30px)}
+.bd-w .sp{width:18px}.bd-w .gap{min-width:1.05em;text-align:center}
+.bd-w .gap,.bd-s .gap{border-bottom:4px dashed #b9c9e6;border-radius:8px 8px 0 0;padding:2px 6px}
+.bd-w .gap.now,.bd-s .gap.now{border-color:#3d8bfd;background:#eaf2ff}
+.bd-w .gap.f,.bd-s .gap.f{border-bottom-style:solid;border-color:var(--ok);background:#e5f8ee}
+.wt{border-radius:16px;background:var(--sun);box-shadow:0 5px 0 #d9a900;color:var(--navy);font-size:clamp(18px,2.8vw,26px);padding:10px 16px;min-height:52px;text-align:left}
+.wt.used{visibility:hidden}.lt.tip,.wt.tip{outline:4px solid var(--ok);animation:pul .8s infinite}
+.bd-n{text-align:center;color:#8b6f86;margin-top:16px}
+.hr-row{display:flex;gap:10px}.hr-s{width:clamp(52px,12vw,84px);aspect-ratio:1;border:4px dashed #b9c9e6;border-radius:18px;display:grid;place-items:center;font-size:28px;color:#8fa3c8;overflow:hidden}
+.hr-s img{width:100%;height:100%;object-fit:contain}.hr-s.on{border-color:var(--pk);background:#fff0f6}.hr-s.ok{border-style:solid;border-color:var(--ok)}

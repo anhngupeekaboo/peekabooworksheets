@@ -2,7 +2,7 @@
 --audio: tạo mp3 giọng Ana cho mọi câu (cần mạng, dùng ../_src/tts.py)."""
 import json, os, random, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from sklib import SK, write_lesson, quiz_from
+from sklib import SK, write_lesson, quiz_from, hear_talk
 
 TOPIC = 'b3-morning'
 TITLE = 'In the Morning'
@@ -189,28 +189,13 @@ def day2324():
         a = f'im-{ask}' if it['id'] in ids else f'isit-{ask}'
         yn.append({'img': it['id'], 'audio': a, 'yes': yes, 'after': it['a']})
     L.append(('Yes or no?', {'type': 'yesno', 'questions': yn}))
-    def words(i):
-        return json.load(open(os.path.join(SK, TOPIC, 'audio', i + '.json')))['words']
-    L.append(('Say it!', {'type': 'speak', 'lines': [
-        {'audio': i, 'img': f.replace('.png', '') if f != 'poster.png' else 'poster', 'words': _kara(t, words(i))} for i, t, f in PRES]}))
+    L.append(hear_talk([(i, t, f.replace('.png', '')) for i, t, f in PRES], 'day23-24'))
     L.append(('Spelling', {'type': 'spell', 'words': [{'img': im, 'word': w, 'spell': f'sp-{w}'} for w, im in
         [('bed', 'bed'), ('comb', 'comb'), ('face', 'face'), ('wash', 'wash-my-face'), ('brush', 'brush-my-teeth'), ('school', 'go-to-school')]]}))
     return _write(dslug, L, crumb)
 
 
-def _kara(text, bounds):
-    """Ghép từng chữ hiển thị (có dấu câu) với mốc thời gian của giọng đọc."""
-    import re
-    out, wi = [], 0
-    for t in text.split():
-        core = re.sub(r"[^\w']", '', t).lower()
-        while wi < len(bounds) and re.sub(r"[^\w']", '', bounds[wi][0]).lower() != core: wi += 1
-        b = bounds[wi] if wi < len(bounds) else [t, 0, 0]; wi += 1
-        out.append([t, b[1], b[2]])
-    return out
-
-
-ICON = {'flash': '🃏', 'match': '🔗', 'quiz': '👆', 'yesno': '✅', 'pairs': '🎴', 'spell': '🔤', 'order': '🔢', 'speak': '🎤'}
+ICON = {'flash': '🃏', 'match': '🔗', 'quiz': '👆', 'yesno': '✅', 'pairs': '🎴', 'spell': '🔤', 'order': '🔢', 'hear': '🔢'}
 
 DAY_PAGE = """<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
