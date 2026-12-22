@@ -449,7 +449,7 @@ EX.app=async(opt)=>{
    sideEl.addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('side-open')})}
   sideEl.innerHTML='';
   sideEl.append(h('a',{class:'logo',href:'../../','aria-label':'Về trang chủ Peekaboo'},h('img',{src:'../../assets/home/logo.png',alt:'Peekaboo English Center',width:'440',height:'99'})));
-  sideEl.append(h('a',{class:'it',href:'../../'},h('span',{},'🏠 Trang chủ Peekaboo'),h('small')));
+  sideEl.append(h('a',{class:'it',href:'../../#cambridge'},h('span',{},'🏠 Trang chủ Peekaboo'),h('small')));
   sideEl.append(h('h4',{},'Cấp độ'),h('div',{class:'lvls'},...LEVELS.map(([k,n])=>h('a',{href:'../'+k+'/',class:k===here?'on':''},n))));
   const groups=[...new Set(index.tests.map(t=>t.group||''))];
   groups.forEach(g=>{const ts=index.tests.filter(t=>(t.group||'')===g);const mock=ts.length>6&&!ts.some(t=>/Part/i.test(t.title))&&ts.every(t=>/\d/.test(t.title));
