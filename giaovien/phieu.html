@@ -27,12 +27,22 @@ textarea{min-height:70px;resize:vertical}
 .prev canvas{width:100%;border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.12);margin-bottom:10px;background:#fff}
 #st{min-height:22px;font-size:15px}
 .ok{color:#2e8b57}.bad{color:#c0392b}
+#mode{margin-bottom:12px}.seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{font:700 15px Nunito,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:2px solid #cfe9e0;background:#fff;color:var(--navy);cursor:pointer}.seg2 button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.m-drive #form{display:none}.m-drive .wrap{grid-template-columns:1fr}
 details summary{cursor:pointer;color:var(--navy);font-size:17px}
 [hidden]{display:none!important}
 </style><link rel="stylesheet" href="../theme/cam.css?v=4"></head><body>
-<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
 <section class="hero s"><div class="wr"><div class="txt"><a class="tag" href="./" style="text-decoration:none">← Teacher portal</a><h1 id="ttl">Report card</h1></div><img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171"></div></section>
 <div class="main">
+ <div class="mode card" id="mode">
+  <div class="seg2"><button type="button" data-m="drive">① Drive link</button><button type="button" data-m="web">② Type on the web</button></div>
+  <div id="dv" hidden>
+   <p class="muted" style="margin:8px 0">Paste the link of this class's report card file on Google Drive (Google Sheets or Excel, one tab per month). The web reads it and fills in the report card.</p>
+   <div class="bar" style="margin:0"><input id="durl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:220px"><button class="btn sm" id="dget" type="button">Get data from Drive</button></div>
+   <p id="dmsg" class="muted" style="margin:6px 0 0"></p>
+  </div>
+ </div>
  <div class="bar">
   <label style="margin:0">Month <select id="thang" style="width:auto"></select></label>
   <button class="btn sm" id="save">Save</button>

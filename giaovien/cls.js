@@ -152,6 +152,7 @@
     var st = function (big, small, col) { return el('div', {}, [el('b', col ? { style: 'color:' + col } : {}, [big]), el('small', {}, [small])]); };
     box.append(el('div', { class: 'st3', title: d.t }, [st(done + '/' + tot, 'nộp bài tuần này'), st(done ? avg.toFixed(1) : '–', 'điểm TB /10'), st(String(miss.length), 'bé chưa nộp', miss.length ? '#C8102E' : '#00a884')]));
     var b = el('button', { class: 'mini', type: 'button' }, ['📊 Xem kết quả']); b.onclick = function () { table(c, r); };
+    box.classList.add('has-kq');
     var row = el('div', { class: 'st3b' }, [b]);
     if (miss.length) {
       var n = el('button', { class: 'mini warm', type: 'button' }, ['🔔 Nhắc bé chưa nộp']);
@@ -160,22 +161,40 @@
     }
     box.append(row);
   }
+  /* Mẫu 1 "bảng điểm từng lớp": 4 ô số liệu, mỗi bé một dòng, mỗi Day một cột, ô màu theo điểm /10, cột điểm TB */
   function table(c, r) {
-    var d = el('dialog', { class: 'dlg xl' }), no = el('button', { class: 'pill', type: 'button' }, ['Close']);
+    var d = el('dialog', { class: 'dlg xl kq1' }), no = el('button', { class: 'pill', type: 'button' }, ['✕ Close']);
     no.onclick = function () { d.close(); }; d.addEventListener('close', function () { d.remove(); });
-    var head = el('tr', {}, [el('th', { class: 'n', scope: 'col' }, ['Student'])].concat(r.d.map(function (x) { return el('th', { scope: 'col' }, [x.t]); }), [el('th', { scope: 'col' }, ['Done'])]));
+    var col = function (v) { return v == null ? 'kn' : v >= 80 ? 'kg' : v >= 50 ? 'ky' : 'kr'; }, ten = function (p) { return (p / 10).toFixed(1).replace(/\.0$/, ''); };
+    var avgOf = function (a) { a = a.filter(function (x) { return x != null; }); return a.length ? a.reduce(function (t, x) { return t + x; }, 0) / a.length : null; };
+    var best = function (x, i) { return x.m[i] ? x.m[i][1] : null; };
+    var cells = 0, done = 0, all = [], low = 0;
+    var head = el('tr', {}, [el('th', { class: 'n', scope: 'col' }, ['Student'])].concat(r.d.map(function (x) { return el('th', { scope: 'col' }, [x.t]); }), [el('th', { scope: 'col' }, ['Average'])]));
     var rows = r.s.map(function (s, i) {
+      var vs = r.d.map(function (x) { return best(x, i); }), a = avgOf(vs);
+      vs.forEach(function (v) { cells++; if (v != null) { done++; all.push(v); } });
+      if (a != null && a < 50) low++;
       return el('tr', {}, [el('th', { class: 'n', scope: 'row', title: s[0] }, [nick(s), el('small', {}, [s[1] ? s[0] : ''])])].concat(r.d.map(function (x) {
-        var k = mark(x.m[i], x.k);
-        return el('td', { class: k.c, title: k.w }, [k.f ? el('small', {}, [k.f + ' → ']) : '', k.s, k.p ? el('em', {}, [k.p + ' exercises']) : '']);
-      }), [el('td', { class: 'q' }, [r.d.filter(function (x) { return x.m[i]; }).length + ' / ' + r.d.length])]));
+        var v = x.m[i], k = mark(v, x.k);
+        return el('td', { class: col(v ? v[1] : null), title: k.w }, [k.f ? el('small', {}, [k.f + ' → ']) : '', v ? ten(v[1]) : '–', k.p ? el('em', {}, [k.p + ' exercises']) : '']);
+      }), [el('td', { class: col(a) + ' av' }, [a == null ? '–' : ten(a)])]));
     });
-    var sum = el('tr', {}, [el('th', { class: 'n', scope: 'row' }, ['Class'])].concat(r.d.map(function (x) { return el('td', { class: 'q' }, [Object.keys(x.m).length + ' / ' + r.s.length]); }), [el('td', { class: 'q' }, [''])]));
-    d.append(el('div', { class: 'hd2' }, [el('h2', {}, [c.lop]), no]), legend(),
-      el('p', { class: 'tip' }, ['Scores are out of 10. "7 → 10" means 7 on the first try and 10 after trying again.']),
-      el('div', { class: 'tb', tabindex: '0' }, [el('table', {}, [el('thead', {}, [head]), el('tbody', {}, rows.concat([sum]))])]));
+    var ca = avgOf(all), tot = PKC.total(c);
+    var tile = function (big, small) { return el('div', {}, [el('b', {}, [big]), el('small', {}, [small])]); };
+    d.append(el('div', { class: 'hd2' }, [el('h2', {}, [c.lop + ' · Homework results']), no]),
+      el('p', { class: 'sub' }, [[String(c.gv || '').replace(/^Ms\.\s*/, 'Ms '), daysEn(c.days), r.s.length + ' students', c.buoi ? 'Lesson ' + c.buoi + '/' + tot : ''].filter(Boolean).join(' · ')]),
+      el('div', { class: 'kq1s' }, [tile(cells ? Math.round(100 * done / cells) + '%' : '–', 'homework handed in'), tile(ca == null ? '–' : ten(ca) + '/10', 'class average'),
+        tile(String(low), 'students need help (below 5)'), tile(String(r.d.length), 'homework days assigned')]),
+      el('div', { class: 'tb', tabindex: '0' }, [el('table', {}, [el('thead', {}, [head]), el('tbody', {}, rows)])]),
+      el('div', { class: 'kq1l' }, [['kg', '8 or more'], ['ky', '5 – 7.9'], ['kr', 'below 5'], ['kn', 'not done yet']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); })),
+      el('p', { class: 'tip' }, ['Scores are out of 10. "7 → 10" means 7 on the first try and 10 after trying again.']));
     document.body.append(d); d.showModal(); var tb = d.querySelector('.tb'); tb.scrollLeft = tb.scrollWidth;
   }
+  /* bấm tên lớp trên ô lớp → bảng điểm của lớp */
+  document.addEventListener('click', function (e) {
+    var h = e.target.closest && e.target.closest('.cc h3'), b = h && h.closest('.cc').querySelector('.res.has-kq');
+    if (b && RES && RES[b._c.lop]) table(b._c, RES[b._c.lop]);
+  });
   function resBox(c) { var b = el('div', { class: 'res' }); b._c = c; paintResults(b); return b; }
   function loadResults(ep, gv, pw) {
     return Promise.all([fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'results', gv: gv, pw: pw }) }).then(function (r) { return r.json(); }),
@@ -194,6 +213,10 @@
       '@keyframes pkNx{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 8px rgba(200,16,46,0)}}@media (prefers-reduced-motion:reduce){.cc .nx{animation:none}}' +
       '.pg.pgm{position:relative;overflow:visible;margin-top:22px}.pg.pgm>i{border-radius:inherit}.tm{position:absolute;bottom:100%;transform:translate(-50%,-3px);white-space:nowrap;font-size:11px;font-weight:800;line-height:1;padding:3px 6px;border-radius:99px}' +
       '.tm::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:currentColor}.tm-R{transform:translate(-100%,-3px)}.tm-R::after{left:auto;right:0}.tm-L{transform:translate(0,-3px)}.tm-L::after{left:0;margin-left:0}.tm-y{background:#FFD84D;color:#33479C}.tm-o{background:#F5931E;color:#fff}.tm-r{background:#C8102E;color:#fff}.tm.est{opacity:.75}' +
+      '.kq1 .sub{color:#5B5F80;font-weight:700;margin:0 0 12px}.kq1s{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}.kq1s>div{background:#F4F6FF;border-radius:16px;padding:10px 14px}.kq1s b{display:block;font:800 26px "Baloo 2",Nunito,sans-serif;color:#33479C}.kq1s small{font-weight:700;color:#5B5F80;font-size:13px}' +
+      '.kq1 table{border-collapse:separate;border-spacing:4px}.kq1 td{border-radius:10px;font-weight:800;text-align:center;padding:7px 8px}.kq1 td.kg{background:#CDEBD9;color:#12512F}.kq1 td.ky{background:#FFE88A;color:#4A3A00}.kq1 td.kr{background:#FBD0CC;color:#8A1B12}.kq1 td.kn{background:#fff;color:#9a9db3;box-shadow:inset 0 0 0 2px #D5D7E2}.kq1 td small,.kq1 td em{display:block;font-size:11px;font-weight:700;font-style:normal;opacity:.8}' +
+      '.kq1l{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;color:#5B5F80;font-weight:700;font-size:14px}.kq1l i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-3px}.kq1l .kg{background:#CDEBD9}.kq1l .ky{background:#FFE88A}.kq1l .kr{background:#FBD0CC}.kq1l .kn{background:#fff;box-shadow:inset 0 0 0 2px #D5D7E2}@media(max-width:700px){.kq1s{grid-template-columns:1fr 1fr}}' +
+      '.cc:has(.res.has-kq) h3{cursor:pointer}.cc:has(.res.has-kq) h3:hover{text-decoration:underline}' +
       '.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}.st3>div{background:rgba(255,255,255,.75);border-radius:10px;padding:6px 4px;text-align:center}.st3 b{display:block;font-size:17px;color:#33304a}.st3 small{display:block;font-size:11px;color:#8a7d55;line-height:1.2}' +
       '.st3b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mini{font:800 12.5px/1 "Nunito",system-ui,sans-serif;border:2px solid #33479C;background:#fff;color:#33479C;border-radius:99px;padding:6px 10px;cursor:pointer}.mini.warm{background:#F5931E;border-color:#F5931E;color:#fff}' +
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
