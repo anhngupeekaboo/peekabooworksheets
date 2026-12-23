@@ -9,7 +9,10 @@
   var Y26 = ['KET B5', 'KET B9', 'KET C6', 'PET C2', 'PET C3'];
   function y26(c) { return Y26.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* tổng số buổi 1 khoá theo file Lịch dạy: Starters trở xuống 24 buổi, Movers trở lên 30 buổi */
+  /* khoá đang học kết sớm hơn 30 buổi theo Lịch dạy (đánh lại số buổi 24/12/2026); kết khoá thì xoá khỏi danh sách */
+  var END = { 'KET B5': 29, 'KET B9': 28 };
   function total(c) {
+    var e = END[String(c.lop).toUpperCase().trim()]; if (e) return e;
     if (old(c)) return 24;
     var l = String(c.level || c.lop).toUpperCase();
     return /STARTERS|KIDS/.test(l) ? 24 : /MOVERS|FLYERS|KET|PET/.test(l) ? 30 : 0;
@@ -18,28 +21,28 @@
      GRF 30 buổi test buổi 10, 20, 30. Buổi test gần nhất trên lịch (c.lt) lệch 1-2 buổi thì lấy theo lịch */
   function tests(c) {
     var t = total(c), n = +c.buoi || 0, lt = +c.lt || 0;
-    var at = t === 30 ? (/^GRF/i.test(String(c.lop).trim()) ? [10, 20, 30] : [15, 30]) : t === 24 ? [8, 16, 24] : [];
+    var at = t === 30 ? (/^GRF/i.test(String(c.lop).trim()) ? [10, 20, 30] : [15, 30]) : t === 24 ? [8, 16, 24] : t ? [15, t] : [];
     return at.map(function (x) { return lt && lt <= n && Math.abs(x - lt) <= 2 ? lt : x; });
   }
-  /* thanh tiến độ chia theo từng buổi test (Dashboard, văn phòng): xanh = đã test, đỏ = test sắp tới kèm ngày */
-  function testBar(c) {
+  /* thanh tiến độ chia theo từng buổi test (giáo viên, văn phòng, Dashboard): xanh = đã test, đỏ = test sắp tới kèm ngày.
+     day0: hiện cả khi test đúng hôm nay (trang giáo viên không có nhãn 📍 Today) */
+  function testBar(c, day0) {
     var n = +c.buoi || 0, at = tests(c), from = 0, seen = false, nt = nextTest(c);
     return [el('div', { class: 'sg' }, at.map(function (x, i) {
       var ok = x <= n, next = !ok && !seen && n > 0, w = Math.max(0, Math.min(1, (n - from) / (x - from))) * 100, kids, len = x - from;
       if (!ok) seen = true;
       from = x;
       kids = [el('span', { class: 'br', 'aria-hidden': 'true' }, [el('i', { style: 'width:' + Math.round(w) + '%' })]), el('b', {}, [(ok ? '✓ ' : '🗣 ') + 'Test ' + (i + 1)]), el('small', {}, ['Lesson ' + x])];
-      if (next && nt && nt.d > today()) kids.push(el('small', { class: 'dt' }, [(nt.sure ? '' : '~ ') + nt.d.toLocaleString('en', { weekday: 'short' }) + ' ' + dm(nt.d)]));
+      if (next && nt && (day0 || nt.d > today())) kids.push(el('small', { class: 'dt' }, [(nt.sure ? '' : '~ ') + nt.d.toLocaleString('en', { weekday: 'short' }) + ' ' + dm(nt.d)]));
       return el('div', { class: ok ? 'ok' : next ? 'nxt' : '', style: 'flex:' + len + ' 1 0' }, kids);
     }))].concat(total(c) === 30 ? [el('p', { class: 'mk1' }, [(n >= 29 ? '✓' : '📝') + ' Mock test · Lesson 29'])] : []);
   }
-  function lessons(c, mark, seg) {
+  function lessons(c, day0) {
     var n = +c.buoi || 0, t = total(c), out = [];
     if (!t) { if (n) out.push(el('p', { class: 'ln' }, ['Lessons done: ', el('b', {}, [String(n)])])); return out; }
     if (n > t) t = n;
     out.push(el('p', { class: 'ln' }, ['Lessons done: ', el('b', {}, [n + ' / ' + t])]));
-    if (seg) out = out.concat(testBar(c));
-    else out.push(el('div', { class: 'pg' + (mark ? ' pgm' : ''), 'aria-hidden': 'true' }, [el('i', { style: 'width:' + Math.round(n / t * 100) + '%' })].concat(mark ? [mark(t)] : [])));
+    out = out.concat(testBar(c, day0));
     if (old(c)) out.push(el('p', { class: 'old' }, ['Old course · 24 lessons']));
     return out;
   }
@@ -78,24 +81,6 @@
     return [el('div', { class: 'tst tst-' + lvl + (t.sure ? '' : ' est'), title: t.sure ? 'From the teaching schedule' : 'Not in the schedule yet: estimated for lesson ' + t.at },
       ['Speaking test', el('b', {}, [(t.sure ? '' : '~ ') + wd + ' ' + dm(t.d)])])];
   }
-  /* nhãn Speaking test nhỏ đặt ngay trên thanh tiến độ, tại buổi test (trang giáo viên) */
-  function testMark(c) {
-    var t = nextTest(c); if (!t) return null;
-    var at = t.at;
-    if (!at) {   /* ngày test có trong lịch: đếm số buổi từ hôm nay tới ngày đó */
-      var W = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], on = String(c.days || '').split(/\s*–\s*/), d = today(), k = 0;
-      for (var i = 0; i < 200 && d < t.d; i++) { d.setDate(d.getDate() + 1); if (on.indexOf(W[d.getDay()]) >= 0) k++; }
-      at = (+c.buoi || 0) + k;
-    }
-    var n = +c.buoi || 0, tt = total(c) || 24, p = n / tt, lvl = p >= .8 ? 'r' : p >= .5 ? 'o' : 'y';
-    var wd = t.d.toLocaleString('en', { weekday: 'short' });
-    return function (tot) {
-      var x = Math.max(0, Math.min(100, at / tot * 100));
-      var sh = x > 80 ? 'tm-R' : x < 20 ? 'tm-L' : '';
-      return el('span', { class: 'tm tm-' + lvl + (t.sure ? '' : ' est') + (sh ? ' ' + sh : ''), style: 'left:' + x + '%', title: 'Speaking test · lesson ' + at },
-        ['🗣 ' + (t.sure ? '' : '~') + wd + ' ' + dm(t.d)]);
-    };
-  }
   /* nhắc buổi test trước 1 ngày: "⏰ Tomorrow" (đỏ: Speaking test, tím: Mock test), đúng ngày đổi thành "📍 Today" (xanh).
      Mock test = buổi 29 của khóa 30 buổi (Movers trở lên), tính theo thứ học của lớp; c.buoi đã gồm buổi hôm nay. */
   function soon(c) {
@@ -115,7 +100,7 @@
   function card(c, links, opt) {
     var lite = opt && opt.noSoon;
     return el('div', { class: 'cc' }, (y26(c) ? [el('span', { class: 'y26', title: 'Lộ trình 2026 (Prepare)' }, ['2026'])] : []).concat([el('div', { class: 'top tst-first' }, (lite ? [] : testTag(c)).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))])
-      .concat(lite ? [] : soonTag(c), lessons(c, lite ? testMark(c) : null, !lite), ended(c), (opt && opt.pre) || [], resBox(c), links));
+      .concat(lite ? [] : soonTag(c), lessons(c, lite), ended(c), (opt && opt.pre) || [], resBox(c), links));
   }
   /* trang lesson plan của cấp độ (nút Lesson plan trên ô lớp ở trang giáo viên và văn phòng); '' = cấp độ chưa có trang */
   var LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b', 'flyers-c',
@@ -269,8 +254,6 @@
       '.cc .nx{align-self:flex-start;border-radius:99px;padding:5px 14px;font-weight:800;font-size:16px;margin:2px 0 8px;color:#fff}.nx-sp{background:#C8102E;animation:pkNx 1.6s infinite}.nx-mk{background:#7B3FE4;animation:pkNx 1.6s infinite}.nx-td{background:#0E8A4B}' +
       '@keyframes pkNx{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 8px rgba(200,16,46,0)}}@media (prefers-reduced-motion:reduce){.cc .nx{animation:none}}' +
       '.sg{display:flex;gap:5px;margin:8px 0 4px}.sg>div{min-width:0}.sg .br{display:block;height:14px;border-radius:99px;background:#fff;overflow:hidden;margin-bottom:6px}.sg .br i{display:block;height:100%;background:#F5931E}.sg .ok .br i{background:#0E8A4B}.sg b{display:block;font-size:15px;line-height:1.2;color:#5B5F80}.sg small{display:block;font-size:13px;font-weight:700;line-height:1.35;color:#5B5F80}.sg .ok b{color:#0B6B3A}.sg .nxt b,.sg .nxt .dt{color:#B3101F}.cc p.mk1{font-size:14px;font-weight:800;color:#5B2BB5;margin:4px 0 0}' +
-      '.pg.pgm{position:relative;overflow:visible;margin-top:22px}.pg.pgm>i{border-radius:inherit}.tm{position:absolute;bottom:100%;transform:translate(-50%,-3px);white-space:nowrap;font-size:11px;font-weight:800;line-height:1;padding:3px 6px;border-radius:99px}' +
-      '.tm::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:currentColor}.tm-R{transform:translate(-100%,-3px)}.tm-R::after{left:auto;right:0}.tm-L{transform:translate(0,-3px)}.tm-L::after{left:0;margin-left:0}.tm-y{background:#FFD84D;color:#33479C}.tm-o{background:#F5931E;color:#fff}.tm-r{background:#C8102E;color:#fff}.tm.est{opacity:.75}' +
       '.kq1 .sub{color:#5B5F80;font-weight:700;margin:0 0 12px}.kq1s{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}.kq1s>div{background:#F4F6FF;border-radius:16px;padding:10px 14px}.kq1s b{display:block;font:800 26px "Baloo 2",Nunito,sans-serif;color:#33479C}.kq1s small{font-weight:700;color:#5B5F80;font-size:13px}' +
       '.kq1 table{border-collapse:separate;border-spacing:4px}.kq1 td{border-radius:10px;font-weight:800;text-align:center;padding:7px 8px}.kq1 td.kg{background:#CDEBD9;color:#12512F}.kq1 td.ky{background:#FFE88A;color:#4A3A00}.kq1 td.kr{background:#FBD0CC;color:#8A1B12}.kq1 td.kn{background:#fff;color:#9a9db3;box-shadow:inset 0 0 0 2px #D5D7E2}.kq1 td small,.kq1 td em{display:block;font-size:11px;font-weight:700;font-style:normal;opacity:.8}' +
       '.kq1l{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;color:#5B5F80;font-weight:700;font-size:14px}.kq1l i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-3px}.kq1l .kg{background:#CDEBD9}.kq1l .ky{background:#FFE88A}.kq1l .kr{background:#FBD0CC}.kq1l .kn{background:#fff;box-shadow:inset 0 0 0 2px #D5D7E2}@media(max-width:700px){.kq1s{grid-template-columns:1fr 1fr}}' +
