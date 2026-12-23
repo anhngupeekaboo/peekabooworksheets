@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../giaovien/cls.js?v=13"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=2"></script><script src="board.js?v=1"></script>
+<script src="../giaovien/cls.js?v=13"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=4"></script><script src="board.js?v=1"></script>
 <script src="../office/pnx.js?v=2"></script>
 <script src="ten-vp.js?v=1"></script><script src="center.js?v=11"></script>
 <script src="kq.js?v=1"></script>
@@ -33,7 +33,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   var OF = 'pk-office', TK = 'pk-teacher', TH = 'd0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
-  var acc = document.getElementById('acc'), back = new URLSearchParams(location.search).get('next') === 'map';
+  var acc = document.getElementById('acc');
   var el = PKC.el, app = document.getElementById('app'), pw = document.getElementById('pw'), err = document.getElementById('err'), dlg = document.getElementById('dlg');
   var DAYS = fetch('days.json').then(function (r) { return r.json(); }).catch(function () { return {}; });
 
@@ -45,7 +45,6 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
         if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : 'Wrong password.'; return; }
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
-        if (back) { if (!window.PKShell) { location.replace('../lesson-plan/'); return; } back = false; PKShell.open('../lesson-plan/'); }
         return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); tabs(u, p); PKPnx(EP, u, p); PKKq.nav(wb, { classes: x[0].classes, EP: EP, u: u, p: p }); PKCenter.navThu(wb, EP, u, p, x[0].classes); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });

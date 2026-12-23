@@ -213,7 +213,7 @@ def build():
                     f'<div class=ft>Peekaboo English Center · Hotline 0888 545 159 · {E(name)} · {E(dr)}</div>')
             doc = (f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                    f'<title>{E(name)} · Nội dung bài học · Peekaboo</title><link rel="icon" href="../../superkids/assets/logo-icon.png">'
-                   f'<style>{CSS}</style><script src="../../assign/print-lock.js?v=1"></script><script>function ps(){{var h=document.documentElement,sec=document.getElementById("presentation"),m=document.createElement("div");m.className="pm";m.appendChild(sec.cloneNode(true));document.body.appendChild(m);var k=1;for(var t=2.2;t>.74;t-=.05){{m.style.setProperty("--k",t);if(m.offsetHeight<=920){{k=t;break}}}}m.remove();h.style.setProperty("--k",k);h.classList.add("ps");addEventListener("afterprint",function(){{h.classList.remove("ps");h.style.removeProperty("--k")}},{{once:true}});print()}}</script></head><body>{body}</body></html>')
+                   f'<style>{CSS}</style><script src="../../assign/print-lock.js?v=1"></script><script>function ps(){{var h=document.documentElement,sec=document.getElementById("presentation"),m=document.createElement("div");m.className="pm";m.appendChild(sec.cloneNode(true));document.body.appendChild(m);var k=1;for(var t=2.2;t>.74;t-=.05){{m.style.setProperty("--k",t);if(m.offsetHeight<=920){{k=t;break}}}}m.remove();h.style.setProperty("--k",k);h.classList.add("ps");addEventListener("afterprint",function(){{h.classList.remove("ps");h.style.removeProperty("--k")}},{{once:true}});print()}}</script></head><body>{body}<script src="../../assign/back.js?v=1" defer></script></body></html>')
             open(os.path.join(ROOT, 'noidung', slug, f'{n}.html'), 'w', encoding='utf-8').write(doc)
             MAP.setdefault(slug, []).append({'from': t['from'], 'to': t['to'], 'n': n, 'topic': t['topic'], 'pres': pres[:3], 'vids': vs, 'sh': has_sh})
             links += f'<a href="{slug}/{n}.html">Unit {n}: {E(t["topic"])}<small>Day {t["from"]}–{t["to"]}</small></a>'
@@ -223,7 +223,7 @@ def build():
         f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nội dung bài học · Peekaboo</title>'
         f'<link rel="icon" href="../superkids/assets/logo-icon.png"><style>{CSS}.nav a small{{margin-left:6px;color:#7a819c;font-weight:600}}</style></head><body>'
         f'<img class=wm src="../superkids/assets/logo.png" alt=""><div class=hd><img src="../superkids/assets/logo-icon.png" alt=""><div><b>PEEKABOO ENGLISH CENTER</b><h1>Nội dung bài học theo lesson plan</h1></div></div>'
-        f'<main>{idx}</main><div class=ft>Peekaboo English Center · Hotline 0888 545 159</div></body></html>')
+        f'<main>{idx}</main><div class=ft>Peekaboo English Center · Hotline 0888 545 159</div><script src="../assign/back.js?v=1" defer></script></body></html>')
 
 
 if __name__ == '__main__':
