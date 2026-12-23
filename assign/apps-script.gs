@@ -514,6 +514,8 @@ function doPost(e) {
   if (d.type === 'hs_nhac') return json_(hsNhac_(d));
   if (d.type === 'hs_fee') return json_(hsFee_(d));
   if (d.type === 'hs_up') return json_(hsUp_(d));
+  if (d.type === 'lop_end') return json_(lopEnd_(d));
+  if (d.type === 'lop_up') return json_(lopUp_(d));
   if (d.type === 'luong') return json_(luong_(d));
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
   if (d.type === 'pnx_list') return json_(pnxList_(d));
@@ -970,7 +972,7 @@ function center_(d) {
     if (r[6]) gvs.push({ ten: r[6], buoi: admin ? money_(r[7]) : '' });
     if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
   });
-  var out = { ok: true, v: 3, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  var out = { ok: true, v: 4, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
   if (admin) {
     var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
     /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
@@ -1197,13 +1199,83 @@ function hsUp_(d) {
     if (String(st[to] || '').toUpperCase() !== 'NOT') return { error: 'Lớp mới không còn mở trong DS CHUONG TRINH.' };
     var all = sh.getRange(2, 1, sh.getLastRow() - 1, 8).getDisplayValues(), me = vnKey_(old.ten);
     if (all.some(function (r) { return r[7].trim() === to && vnKey_(r[2]) === me; })) return { error: 'Bé đã có tên trong lớp này rồi.' };
-    var last = lastFilled_(all, [2, 7]), at = last + 1, W = 22;   /* các dòng dưới cùng chỉ có công thức chờ sẵn, không tính là có bé */
-    if (at > sh.getMaxRows()) sh.insertRowAfter(last);
-    [SpreadsheetApp.CopyPasteType.PASTE_FORMAT, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION].forEach(function (t) { sh.getRange(last, 1, 1, W).copyTo(sh.getRange(at, 1, 1, W), t, false); });
-    [[3, 5], [21, 2]].forEach(function (c) { sh.getRange(row, c[0], 1, c[1]).copyTo(sh.getRange(at, c[0], 1, c[1]), SpreadsheetApp.CopyPasteType.PASTE_VALUES, false); });   /* chép nguyên giá trị để SĐT không mất số 0 */
-    sh.getRange(at, 2).setValue(dk); sh.getRange(at, 8).setValue(to);
-    var F = feeFormula_(at); Object.keys(F).forEach(function (c) { sh.getRange(at, +c).setFormula(F[c]); });
-    return { from: from, to: to, row: at };
+    return { from: from, to: to, row: hsAppend_(sh, row, lastFilled_(all, [2, 7]), to, dk) };
+  });
+}
+/* thêm 1 dòng DS HS cho bé ở dòng `row` vào lớp `to`, ngay dưới dòng `last` (các dòng dưới cùng chỉ có công thức chờ sẵn, không tính là có bé) */
+function hsAppend_(sh, row, last, to, dk) {
+  var at = last + 1, W = 22;
+  if (at > sh.getMaxRows()) sh.insertRowAfter(last);
+  [SpreadsheetApp.CopyPasteType.PASTE_FORMAT, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION].forEach(function (t) { sh.getRange(last, 1, 1, W).copyTo(sh.getRange(at, 1, 1, W), t, false); });
+  [[3, 5], [21, 2]].forEach(function (c) { sh.getRange(row, c[0], 1, c[1]).copyTo(sh.getRange(at, c[0], 1, c[1]), SpreadsheetApp.CopyPasteType.PASTE_VALUES, false); });   /* chép nguyên giá trị để SĐT không mất số 0 */
+  sh.getRange(at, 2).setValue(dk); sh.getRange(at, 8).setValue(to);
+  var F = feeFormula_(at); Object.keys(F).forEach(function (c) { sh.getRange(at, +c).setFormula(F[c]); });
+  return at;
+}
+/* ===== Danh sách lớp: Kết khoá / Mở lại, Lên cấp độ mới cho cả lớp (chỉ tài khoản "Tổng") =====
+   lop_end: đổi cột J (TINH TRẠNG) của DS CHUONG TRINH thành DONE hoặc NOT.
+   lop_up:  tạo lớp mới trong DS CHUONG TRINH (nếu chưa có), thêm 1 dòng DS HS cho từng bé được chọn, rồi mới đổi lớp cũ thành DONE.
+            Kiểm tra hết trước khi ghi; bé đã có trong lớp mới thì bỏ qua, nên bấm lại sau khi mất mạng không bị trùng. */
+function lopWrite_(d, fn) {
+  var err = hsAdmin_(d); if (err) return { ok: false, error: err };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS CHUONG TRINH'), id = String(d.id || '').trim();
+    var rows = sh.getRange(2, 1, sh.getLastRow() - 1, 11).getDisplayValues(), hit = [];
+    rows.forEach(function (r, i) { if (id && r[0].trim() === id) hit.push(i + 2); });
+    if (hit.length !== 1) return { ok: false, error: hit.length ? 'Mã lớp này bị trùng trong DS CHUONG TRINH, cần sửa trong file trước.' : 'Danh sách lớp vừa thay đổi. Tải lại trang rồi thử lại nhé.' };
+    var log = hsLog_(true), w = fn(ss, sh, hit[0], rows, id); if (w.error) return { ok: false, error: w.error };
+    SpreadsheetApp.flush();
+    log.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60), 'Lớp ' + id, w.viec, w.from, w.to, '', '', '', hit[0]]);
+    CacheService.getScriptCache().removeAll(['roster2', 'classes']);
+    w.ok = true; return w;
+  } finally { lock.releaseLock(); }
+}
+function lopEnd_(d) {
+  var tt = d.done ? 'DONE' : 'NOT';
+  return lopWrite_(d, function (ss, sh, row, rows) {
+    var cu = rows[row - 2][9].trim().toUpperCase(); if (cu === tt) return { error: d.done ? 'Lớp này đã kết khoá rồi.' : 'Lớp này đang mở rồi.' };
+    sh.getRange(row, 10).setValue(tt);
+    return { viec: d.done ? 'Kết khoá' : 'Mở lại lớp', from: cu, to: tt };
+  });
+}
+function lopUp_(d) {
+  return lopWrite_(d, function (ss, sh, row, rows, id) {
+    var ct = String(d.ct || '').trim(), gv = String(d.cogiao || '').trim(), so = String(d.so || '').trim().toUpperCase(), to = ct + '-' + gv + '-' + so, dk = day_(d.ngay), d1 = d.d1 ? day_(d.d1) : '', d2 = d.d2 ? day_(d.d2) : '';
+    var st = rowsOf_(ss, 'SETTING', 7, 2), has = function (c, v) { return v && st.some(function (r) { return r[c].trim() === v; }); };
+    if (!has(0, ct)) return { error: 'Chưa chọn chương trình mới.' };
+    if (!has(6, gv)) return { error: 'Chưa chọn giáo viên.' };
+    if (!/^[A-D]\d{1,3}$/.test(so)) return { error: 'Tên lớp phải gồm 1 chữ A–D và số, ví dụ B56.' };
+    if (!dk) return { error: 'Ngày đăng ký chưa đúng.' };
+    if (d1 === null || d2 === null || (d1 && d2 && d2 <= d1)) return { error: 'Ngày học chưa đúng.' };
+    if (to === id) return { error: 'Lớp mới đang trùng với lớp cũ.' };
+    var co = rows.filter(function (r) { return r[0].trim() === to; });
+    if (co.length > 1 || (co[0] && co[0][9].trim().toUpperCase() !== 'NOT')) return { error: 'Lớp ' + to + ' đã có và đã kết khoá. Chọn tên lớp khác nhé.' };
+    /* kiểm tra từng bé trước khi ghi bất cứ gì */
+    var hs = ss.getSheetByName('DS HS'), all = hs.getRange(2, 1, hs.getLastRow() - 1, 20).getDisplayValues(), list = Array.isArray(d.hs) ? d.hs.slice(0, 60) : [], add = [], skip = 0, bad = '';
+    if (!list.length) return { error: 'Chưa chọn bé nào.' };
+    list.forEach(function (x) {
+      var r = hsFind_(hs, { ten: x.ten, lop: id, row: x.row }); if (!r || isOff_(all[r - 2][19])) { bad = bad || String(x.ten); return; }
+      var me = vnKey_(all[r - 2][2]);
+      if (add.indexOf(r) >= 0) return;
+      if (all.some(function (y) { return y[7].trim() === to && vnKey_(y[2]) === me; })) skip++; else add.push(r);
+    });
+    if (bad) return { error: 'Thông tin của bé ' + bad + ' vừa thay đổi. Tải lại trang rồi thử lại nhé.' };
+    if (!co.length) {
+      var last = 1; rows.forEach(function (r, i) { var b = r[1].trim(); if (b && b !== '-') last = i + 2; });   /* dòng cuối file là dòng gạch "-" */
+      var at = last + 1; if (at > sh.getMaxRows()) sh.insertRowAfter(last); else if (rows[at - 2] && rows[at - 2][1].trim()) sh.insertRowBefore(at);
+      /* A và O là công thức mảng tự tràn xuống: không ghi vào 2 cột này */
+      [SpreadsheetApp.CopyPasteType.PASTE_FORMAT, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION].forEach(function (t) { sh.getRange(last, 2, 1, 13).copyTo(sh.getRange(at, 2, 1, 13), t, false); });
+      var look = function (c) { return '=IFERROR(VLOOKUP(B' + at + ';SETTING!A:E;' + c + ';0);"")'; };
+      sh.getRange(at, 2).setValue(ct); sh.getRange(at, 3).setFormula(look(3)); sh.getRange(at, 4).setFormula(look(5)); sh.getRange(at, 5).setFormula(look(4));
+      sh.getRange(at, 9, 1, 5).setValues([[gv, 'NOT', so, d1, d2]]);
+      sh.getRange(at, 14).setFormula('=IF(M' + at + '="";"";M' + at + '+(C' + at + '-2)/2*7)');
+      SpreadsheetApp.flush();
+      if (sh.getRange(at, 1).getDisplayValue().trim() !== to) { sh.getRange(at, 2, 1, 13).clearContent(); return { error: 'Chưa tạo được lớp mới trong DS CHUONG TRINH, chưa có gì thay đổi.' }; }
+    }
+    var end = lastFilled_(all, [2, 7]); add.forEach(function (r) { end = hsAppend_(hs, r, end, to, dk); });
+    if (d.done) sh.getRange(row, 10).setValue('DONE');
+    return { viec: 'Lên cấp độ mới (cả lớp)', from: id, to: to + ' · ' + add.length + ' bé' + (d.done ? ' · lớp cũ DONE' : ''), moi: to, n: add.length, skip: skip, tao: !co.length };
   });
 }
 /* bài tập + phiếu nhận xét của 1 bé, gồm cả các lớp trước (khớp theo họ tên) */
