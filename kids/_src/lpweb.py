@@ -172,3 +172,7 @@ def build():
 
 if __name__ == '__main__':
     build()
+    # các cấp GRF / KET / PET / Flyers C: trang riêng + khối thẻ trên index (lpweb_extra.py)
+    src = '/mnt/project-files/kids-posters/scripts'
+    if os.path.isdir(src):
+        import lpweb_extra; lpweb_extra.build(src)
