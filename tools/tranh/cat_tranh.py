@@ -3,7 +3,7 @@ Dùng: python3 tools/tranh/cat_tranh.py to.png COTxHANG ten1 ten2 ... ('-' để
 import sys,os
 from PIL import Image
 im=Image.open(sys.argv[1]).convert('RGB');C,R=map(int,sys.argv[2].split('x'));names=sys.argv[3:]
-asp=float(os.environ.get('ASP','0')) or {(3,2):1.5,(4,3):4/3}[(C,R)]
+asp=float(os.environ.get('ASP','0')) or {(3,2):1.5}.get((C,R),4/3)
 w=im.width;h=min(im.height,int(w/asp));out=os.path.join(os.path.dirname(__file__),'../../grf/pics')
 g=im.crop((0,0,w,h)).convert('L').point(lambda v:0 if v>235 else 1)
 def cut(mid,span,axis,lo,hi):
