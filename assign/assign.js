@@ -123,7 +123,7 @@
     '.pka-old{flex-basis:100%;border-top:2px dashed #ffe28a;padding-top:8px}.pka-old b{color:#A65F00;font-size:14px}.pka-old a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;margin-top:6px;background:#fffbea;border-radius:12px;color:#33479C;text-decoration:none;font-weight:700;font-size:14px}.pka-old em{font-style:normal;color:#0f6e59}' +
     '.pka-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}' +
     '.pka-nm{border:2px solid #cfe9e0;background:#f4fffb;border-radius:14px;padding:10px 8px;cursor:pointer;font:inherit;text-align:center;color:#0f6e59}' +
-    '.pka-nm:hover{border-color:#ff9bb8;background:#fff}.pka-nm b{display:block;font-size:18px}.pka-nm small{color:#6b6784}' +
+    '.pka-nm.pka-last{border-color:#17977a;background:#e2f8f0}.pka-nm:hover{border-color:#ff9bb8;background:#fff}.pka-nm b{display:block;font-size:18px}.pka-nm small{color:#6b6784}' +
     '.pka-vbar{position:fixed;left:0;right:0;top:0;z-index:2147483200;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;background:#32469D;color:#fff;font:700 15px/1.3 "Nunito",system-ui,sans-serif;padding:9px 14px}.pka-vbar span{flex:1}.pka-vbar button{font:800 14px/1 "Nunito",sans-serif;background:#FFD204;color:#22264A;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}' +
     'html.pka-view body{box-sizing:border-box;max-width:210mm!important;margin:0 auto!important;padding:70px 10mm 40px!important;background:#fff!important;-webkit-user-select:none;user-select:none}html.pka-view .pka-tbar{display:none!important}' +
     '@media print{html.pka-np body{display:none!important}html.pka-bw{filter:grayscale(1)}.pka-vbar{display:none!important}}' +
@@ -169,7 +169,7 @@
     var nm = student.nick && student.nick !== student.name ? student.name + ' (' + student.nick + ')' : student.name;
     try { localStorage.setItem('pk-name', nm); } catch (e) {}
     Array.prototype.forEach.call(document.querySelectorAll('input#name'), function (n) {
-      if (n.__pkaName) return; n.__pkaName = 1;
+      if (n.__pkaName && n.value === nm) return; n.__pkaName = 1;   /* đổi tên thì điền lại */
       n.value = nm; n.dispatchEvent(new Event('input', { bubbles: true }));
       var box = n.parentNode, only = box && box.querySelectorAll('input,textarea,select,button').length === 1 && box.textContent.length < 40;
       (only ? box : n).style.setProperty('display', 'none', 'important');
@@ -217,6 +217,12 @@
   var sentState = {};   // label -> state
   var explicit = false;
 
+  /* chọn tên xong: cập nhật thanh trên cùng, ô "Tên" trong bài và lời chào */
+  function named() {
+    var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + (student.nick ? ' (' + student.nick + ')' : '');
+    fillName();
+    var oh = document.querySelector('.pka-home'); if (oh) { oh.remove(); kidHome(); }
+  }
   function studentBar() {
     var bar = el('div', { class: 'pka-bar', role: 'status' });
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
@@ -231,9 +237,8 @@
     });
     if (norm(location.href) === A.root) sn.remove(); else sn.onclick = function () { snap(sn); };
     var who = bar.querySelector('.pka-who');
-    var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
-    paint();
-    bar.querySelector('.pka-chg').onclick = function () { askName(paint); };
+    who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…';
+    bar.querySelector('.pka-chg').onclick = function () { askName(named); };
     bar.querySelector('.pka-fb').onclick = function () { ensureName(feedbackDialog); };
     bar.querySelector('.pka-done').onclick = function () { var b = this; ensureName(function () { doneDialog(b); }); };
     return bar;
@@ -613,21 +618,37 @@
     return rosterP || (rosterP = fetch(A.u + '?roster=' + encodeURIComponent(A.c)).then(function (r) { return r.json(); })
       .then(function (j) { return j && j.students || []; }).catch(function () { rosterP = null; return []; }));
   }
+  /* mỗi lần mở link giao bài (mỗi tab) con xác nhận tên 1 lần; sang bài khác trong cùng link không hỏi lại */
+  function okKey() { return A.root + '|' + (A.c || ''); }
+  function nameOk() { return !!(student && student.name) && get(SS, 'pka-okname') === okKey(); }
+  function setStudent(s) { student = s; put(LS, 'pka-student', s); if (A) put(SS, 'pka-okname', okKey()); }
+  /* bảng tên hiện ngay (khóa trang), danh sách lớp tải xong thì điền vào; quá 6 giây hoặc lớp không có danh sách → nhập tay */
   function askName(after) {
-    roster().then(function (list) {
+    var m = modal('<img class="pka-hi" src="' + MASC + 'cheer.png" alt=""><h3 class="pka-hit">Con là bạn nào nè? 👋</h3><div class="pka-names"></div><p class="pka-his pka-wait">Đang tìm tên các bạn trong lớp…</p>' +
+      '<div class="pka-row"><button type="button" class="pka-b g pka-man">Không thấy tên? ✏️</button></div>');
+    m.bg.dataset.lock = '1';
+    var box = m.q('.pka-names'), closed = false, last = student && student.name ? student : null;
+    var finish = function () { closed = true; m.close(); };
+    var manual = function () { finish(); askNameManual(after); };
+    var add = function (name, nick, sub, pick) {
+      var b = el('button', { type: 'button', class: 'pka-nm' + (sub ? ' pka-last' : '') });
+      b.innerHTML = '<b></b><small></small>'; b.querySelector('b').textContent = nick || name;
+      b.querySelector('small').textContent = [nick && nick !== name ? name : '', sub].filter(Boolean).join(' · ');
+      b.onclick = function () { setStudent(pick); finish(); after && after(); };
+      box.appendChild(b);
+    };
+    if (last) add(last.name, last.nick, 'Lần trước', last);   /* tên đã lưu trên máy: bấm 1 lần là vào bài */
+    m.q('.pka-man').onclick = manual;
+    Promise.race([roster(), new Promise(function (ok) { setTimeout(function () { ok([]); }, 6000); })]).then(function (list) {
+      if (closed) return;
       if (A && A.w) list = A.w.map(function (n) { return { n: n, k: '' }; }).concat(list);   /* tên cô tự nhập khi giao bài */
-      if (!list.length) return askNameManual(after);
-      var m = modal('<img class="pka-hi" src="' + MASC + 'cheer.png" alt=""><h3 class="pka-hit">Con là bạn nào nè? 👋</h3><div class="pka-names"></div>' +
-        '<div class="pka-row"><button type="button" class="pka-b g pka-man">Không thấy tên? ✏️</button></div>');
-      m.bg.dataset.lock = '1';
-      var box = m.q('.pka-names');
+      if (!list.length && !last) return manual();
+      m.q('.pka-wait').remove();
       list.forEach(function (x) {
-        var b = el('button', { type: 'button', class: 'pka-nm' });
-        b.innerHTML = '<b></b><small></small>'; b.querySelector('b').textContent = x.k || x.n; b.querySelector('small').textContent = x.k ? x.n : '';
-        b.onclick = function () { student = { name: x.n, nick: x.k || (A && A.w && A.w.indexOf(x.n) >= 0 ? '' : x.n), given: x.n, picked: 1 }; put(LS, 'pka-student', student); m.close(); after && after(); };
-        box.appendChild(b);
+        var nick = x.k || (A && A.w && A.w.indexOf(x.n) >= 0 ? '' : x.n);
+        if (last && last.name === x.n && (last.nick || '') === nick) return;
+        add(x.n, x.k, '', { name: x.n, nick: nick, given: x.n, picked: 1 });
       });
-      m.q('.pka-man').onclick = function () { m.close(); askNameManual(after); };
     });
   }
   function askNameManual(after) {
@@ -643,7 +664,7 @@
       var nv = n.value.replace(/\s+/g, ' ').trim(), kv = k.value.replace(/\s+/g, ' ').trim();
       if (nv.length < 2) { m.q('.pka-err').textContent = 'Em nhập họ và tên nhé!'; n.focus(); return; }
       if (!kv) { m.q('.pka-err').textContent = 'Em nhập nickname nhé!'; k.focus(); return; }
-      student = { name: nv.slice(0, 60), nick: kv.slice(0, 30) }; put(LS, 'pka-student', student);
+      setStudent({ name: nv.slice(0, 60), nick: kv.slice(0, 30) });
       m.close(); after && after();
     };
     m.q('.pka-ok').onclick = go;
@@ -1130,7 +1151,7 @@
       paintProg();
       myRecord();
       var isHome = norm(location.href) === A.root && lessonLinks().length;
-      if (!student) askName(function () { var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + ' (' + student.nick + ')'; fillName(); var oh = document.querySelector('.pka-home'); if (oh) oh.remove(); if (isHome) kidHome(); });
+      if (!nameOk()) askName(named);
       else fillName();
       if (isHome) kidHome();
       watch();
