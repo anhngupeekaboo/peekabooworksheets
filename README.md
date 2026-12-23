@@ -124,6 +124,8 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 
 **Luyện Cambridge / Tự học ở nhà:** hai thẻ `PKC.study()` trong `giaovien/cls.js`; `lesson-plan/` và `office/` có thêm copy link, mã QR và poster (`share/`; poster tự học dựng bằng `tools/theme/poster.py`).
 
+**Trang lesson plan của Flyers C, GRF, KET, PET A** sinh từ `python3 kids/_src/lpweb_extra.py`. Script tìm thư mục theo tiền tố của cấp (`grf-movers-a-day…`); Day nằm ở thư mục tên khác phải khai trong `EXTRA`, bài chỉ gửi sau khi thi thì khai trong `AFTER`. Nút Lesson plan trên thẻ lớp chỉ hiện cho cấp có trong `LPW` (`giaovien/index.html`).
+
 **Link lesson plan** không ghi trong repo (repo công khai), chỉ ở tab "📚 Lesson plan" của file bảo mật. Dòng ghi đúng tên lớp (vd `GRF MOVERS B32`) được ưu tiên hơn dòng cấp độ.
 
 **Thẻ lớp** (`giaovien/cls.js`, dùng chung với `office/`): số buổi đã học / tổng (24 buổi Starters trở xuống, 30 buổi Movers trở lên; lớp theo lộ trình cũ khai ở `OLD`). Góc phải là ngày test speaking: nền đỏ = ô có chữ TEST trong Lịch dạy, viền đỏ có dấu ~ = ước tính theo mốc buổi 8/16/24/30.
