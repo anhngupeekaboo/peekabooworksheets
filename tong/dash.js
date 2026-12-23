@@ -190,8 +190,13 @@
       var j = D;
       if (j) {
         /* chỉ đếm từ DS HS: lớp có tình trạng NOT, bỏ bé nghỉ, bé học 2 lớp tính 1 lần. Không cộng sĩ số trên lịch dạy: lớp sắp mở gõ sĩ số trước thì các bé đang học khoá hiện tại bị tính 2 lần */
-        var be = {}; j.hs.forEach(function (h) { if (!h.off && /^NOT$/i.test(String(h.ttl || '').trim())) be[String(h.ten).replace(/\s+/g, ' ').trim().toUpperCase()] = 1; });
-        T.hs.querySelector('b').textContent = String(Object.keys(be).length);
+        var be = {}, tong = 0;   /* tên → các năm sinh: trùng tên mà khác năm sinh là 2 bé khác nhau */
+        j.hs.forEach(function (h) {
+          if (h.off || !/^NOT$/i.test(String(h.ttl || '').trim())) return;
+          var k = String(h.ten).replace(/\s+/g, ' ').trim().toUpperCase(), n = String(h.ns || '').trim(); be[k] = be[k] || {}; if (n) be[k][n] = 1;
+        });
+        Object.keys(be).forEach(function (k) { tong += Math.max(1, Object.keys(be[k]).length); });
+        T.hs.querySelector('b').textContent = String(tong);
         T.hs.querySelector('em').textContent = 'đang học · theo DS HS';
       } else {
         T.hs.querySelector('em').textContent = err === 'missing name' ? 'Chờ cập nhật Apps Script' : 'Chưa tải được';
