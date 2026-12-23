@@ -38,7 +38,7 @@ if (window === window.top) (function () {
 
 def page(title, body, css=''):
     nav = ''.join(f'<a{''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
-    return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../assign/gate.js?v=1"></script>'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
             f'<link rel="stylesheet" href="../theme/cam.css?v=4">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
