@@ -19,6 +19,8 @@
   var BASE = me ? me.replace(/[^\/]*$/, '') : '';
   /* results go to the center's Google Sheet (Apps Script web app, see assign/apps-script.gs) */
   var DEFAULT_ENDPOINT = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  /* in và tải PDF / Word phải nhập mật khẩu */
+  if (!window.PKPrintLock) { var pl = document.createElement('script'); pl.src = BASE + 'print-lock.js?v=1'; pl.async = false; (document.head || document.documentElement).appendChild(pl); }
   var OK_URL = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
   var LS = window.localStorage, SS = window.sessionStorage;
   function get(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
@@ -970,7 +972,7 @@
   }
   /* văn phòng: bấm nút in nào cũng hỏi in màu hay trắng đen */
   function officePrint() {
-    var real = window.print.bind(window);
+    var real = window.PKPrintLock ? PKPrintLock.native : window.print.bind(window);
     window.print = function () {
       var m = modal('<h3>🖨 In tài liệu</h3><p>Chọn kiểu in:</p><div class="pka-row"><button type="button" class="pka-b pka-c1">In màu</button><button type="button" class="pka-b g pka-c0">In trắng đen</button><button type="button" class="pka-b g pka-x">Đóng</button></div>');
       var end = function () { document.documentElement.classList.remove('pka-bw'); };
@@ -990,7 +992,7 @@
       });
     });
     document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && /^p$/i.test(e.key)) e.preventDefault(); });
-    window.print = function () {
+    var view = function () {
       if (R.classList.contains('pka-view')) return;
       var undo = [], y = window.scrollY;
       var walk = function (rules) {
@@ -1012,6 +1014,7 @@
         window.dispatchEvent(new Event('afterprint')); window.scrollTo(0, y);
       };
     };
+    view.pkFree = true; window.print = view;   /* chỉ xem trên màn hình: không hỏi mật khẩu */
   }
 
   /* =================== start =================== */
