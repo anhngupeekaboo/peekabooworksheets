@@ -112,6 +112,10 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 
 **Xem và in tài liệu:** giáo viên và học sinh chỉ xem (`print-view/?f=…` mở PDF bằng pdf.js; nút 🖨 trên trang bài thành "Xem bản in"). Chỉ tài khoản `Văn phòng` và `Tổng` (đăng nhập ở `office/`, cờ `pk-office` trong sessionStorage) có in màu, in trắng đen và tải về. Đây là ẩn nút trên giao diện, không phải khoá file: ai có link trực tiếp tới file PDF vẫn mở được. Mã ở `assign/assign.js`.
 
+**Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; sai 3 lần thì máy đó đợi 15 phút. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
+
+**Ảnh Shadowing:** `kids/_src/shadow_pics.json` ghi ảnh cho từng câu (`"<cấp độ>/<chủ đề>": [[câu, tên ảnh], …]`), ảnh `sh<chủ đề>-NN.webp` cắt từ video mẫu nằm ở `kids/<cấp độ>/img/`. `kids/_src/noidung.py` đọc file này; câu không có trong file thì lấy flashcard có từ trùng.
+
 **Luyện Cambridge / Tự học ở nhà:** hai thẻ `PKC.study()` trong `giaovien/cls.js`; `lesson-plan/` và `office/` có thêm copy link, mã QR và poster (`share/`; poster tự học dựng bằng `tools/theme/poster.py`).
 
 **Link lesson plan** không ghi trong repo (repo công khai), chỉ ở tab "📚 Lesson plan" của file bảo mật. Dòng ghi đúng tên lớp (vd `GRF MOVERS B32`) được ưu tiên hơn dòng cấp độ.

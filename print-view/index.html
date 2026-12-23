@@ -3,6 +3,7 @@
 <meta name="robots" content="noindex">
 <title>Printable · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=4"></head><body class="pv">
+<script src="../assign/print-lock.js?v=1"></script>
 <header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><div class="tools" id="tools"></div></div></header>
 <main id="pages" aria-live="polite"><p id="msg">Loading…</p></main>
 <div id="sheet" aria-hidden="true"></div>
@@ -38,7 +39,7 @@ function gray(c) {
   x.putImageData(d, 0, 0); return c;
 }
 async function print(b, bw) {
-  if (!doc || busy) return; busy = true; const t = b.textContent, sheet = $('sheet'); sheet.textContent = '';
+  if (!doc || busy || !(await PKPrintLock.ask())) return; busy = true; const t = b.textContent, sheet = $('sheet'); sheet.textContent = '';
   try {
     const v = (await doc.getPage(1)).getViewport({ scale: 1 }), st = document.createElement('style');
     st.textContent = `@page{size:${v.width}pt ${v.height}pt;margin:0}`; sheet.append(st);
