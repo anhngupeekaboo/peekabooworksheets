@@ -99,6 +99,9 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
 Repo `anhngupeekaboo.github.io` chỉ chứa trang nạp: nó đọc file ở cột cuối và đặt `<base>` về thư mục cũ, nên **chỉ sửa code ở repo này**.
 Địa chỉ cũ tự chuyển sang địa chỉ mới (trừ khi mở trong khung của Dashboard). Trong 3 trang này dùng `document.baseURI`, không dùng `location.href`, để dựng link; không dùng `href="#…"`.
 
+**Trang con** (`assign/shell.js`, chỉ 3 trang này nạp): bấm link nào của web cũng mở trong khung phủ ngay trên trang đang đăng nhập, có thanh **🏠 Home / ← Back**; địa chỉ thành `…/peekabooteacher/#/lesson-plan/…`.
+Link ngoài và link học sinh (`?b=`, `?giao=`) vẫn mở tab mới. Trang học sinh không có thanh này.
+
 ## Cổng giáo viên (`giaovien/`)
 
 https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file riêng ở folder "BẢO MẬT - WEB PEEKABOO", id `SECRET_ID` trong `assign/apps-script.gs`). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan" cùng file bảo mật) và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
