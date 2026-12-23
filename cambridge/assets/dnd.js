@@ -13,7 +13,11 @@ const h=PK.h;
 function draggable(el,{ghost,over,drop,tap,touch}){
  el.style.touchAction=touch||'none';let st=null,g=null,at=null,ly=0,lx=0;
  /* keep scrolling while the word is held near the top or the bottom of the screen */
- const roll=()=>{const v=ly<100?-1:ly>innerHeight-60?1:0;if(v){scrollBy(0,v*12);over&&over(document.elementFromPoint(lx,ly))}};
+ const roll=()=>{
+  /* split.js: the text and the questions scroll in their own boxes */
+  const u=document.elementFromPoint(lx,ly),bx=u&&u.closest('.spa,.spb'),own=el.closest('.spa,.spb');
+  if(own){if(bx&&bx!==own){const r=bx.getBoundingClientRect(),w=ly<r.top+46?-1:ly>r.bottom-46?1:0;if(w){bx.scrollTop+=w*9;over&&over(document.elementFromPoint(lx,ly))}}return}
+  const v=ly<100?-1:ly>innerHeight-60?1:0;if(v){scrollBy(0,v*12);over&&over(document.elementFromPoint(lx,ly))}};
  const stop=()=>{clearInterval(at);at=null};
  const move=e=>{if(!st)return;
   if(!g&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>8){g=h('div',{class:'flghost'});const c=ghost();c.nodeType?g.append(c):g.textContent=c;document.body.append(g);at=setInterval(roll,16)}

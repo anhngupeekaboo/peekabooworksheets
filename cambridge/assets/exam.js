@@ -193,15 +193,15 @@ function clozePart(part,panel,items){
   const EMPTY=part.bank?'……':'choose ▾';
   const ch=(q.options||part.bank).map((w,i)=>['ABCDEFGHIJ'[i],w]);let sel=null,it=null;
   const btn=h('button',{type:'button',class:'czbtn'},h('small',{},String(q.no)),h('span',{class:'gv'},EMPTY));sl.replaceWith(btn);
-  const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+q.answer+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
+  const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+[].concat(q.answer).join(' / ')+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
   const show=()=>{btn.querySelector('.gv').textContent=sel||EMPTY;btn.classList.toggle('set',!!sel);it&&it.onsel&&it.onsel(sel)};
   btn.onclick=()=>{if(btn.disabled)return;openSheet('Question '+q.no+': choose a word',ch,ch.find(c=>c[1]===sel)?.[0],L=>{sel=ch.find(c=>c[0]===L)[1];show()})};
   it={ok:false,locked:false,el:btn,q,choices:ch.map(c=>c[1]),pick:w=>{if(!btn.disabled){sel=w;show()}},
-   answered:()=>sel!=null,correct:()=>sel===q.answer,focus:()=>btn.focus(),
+   answered:()=>sel!=null,correct:()=>[].concat(q.answer).includes(sel),focus:()=>btn.focus(),
    mark:ok=>{btn.classList.toggle('ok',ok);btn.classList.toggle('bad',!ok)},
    lock:b=>{it.locked=b;btn.disabled=b},
    retry:()=>{btn.classList.remove('bad');sel=null;show()},
-   reveal:()=>{fb.hidden=false;if(!it.ok){btn.querySelector('.gv').innerHTML=(sel?'<s>'+sel+'</s> ':'')+'<b>'+q.answer+'</b>'}},
+   reveal:()=>{fb.hidden=false;if(!it.ok){btn.querySelector('.gv').innerHTML=(sel?'<s>'+sel+'</s> ':'')+'<b>'+[].concat(q.answer).join(' / ')+'</b>'}},
    reset:()=>{it.ok=false;sel=null;show();btn.disabled=false;btn.classList.remove('ok','bad');fb.hidden=true}};
   items.push(it)});
  if(part.titleQ){const t=part.titleQ;const tb=h('div',{class:'qa'});
