@@ -100,7 +100,9 @@
   /* ---------- các nút ---------- */
   setTimeout(function () {   /* đang làm bài được giao thì thanh trên cùng (assign.js) đã có nút Bài của con; không thì mở lại bài được giao gần nhất */
     var l = (store('pka-my') || [])[0];
-    if (!document.querySelector('.pka-bar') && l && l.href) nav.insertBefore(pill('My homework', l.href), nav.querySelector('.pk-ava'));
+    /* giáo viên / văn phòng (đã đăng nhập cổng giáo viên, hoặc từng tạo link giao bài trên máy này) không hiện nút My homework */
+    var gv = false; try { gv = !!(sessionStorage.getItem('pk-portal') || sessionStorage.getItem('pk-office') || localStorage.getItem('pka-gvname')); } catch (e) {}
+    if (!gv && !document.querySelector('.pka-bar') && l && l.href) nav.insertBefore(pill('My homework', l.href), nav.querySelector('.pk-ava'));
   }, 600);
 
   var steps = el('div', 'pk-steps', [], { role: 'navigation', 'aria-label': 'Exercises' });
