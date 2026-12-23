@@ -197,7 +197,7 @@
         var debt = D.hs.filter(function (x) { return x !== h && x.ten.trim() === h.ten.trim() && x.con > 0; });
         if (debt.length) box.append(el('p', { class: 'pkd-debt' }, ['⚠️ Khoá khác còn nợ: ' + debt.map(function (x) { return lopName(lopOf(x.lop), x.lop) + ' ' + vnd(x.con); }).join(', ')]));
         if (fee && fee.pays.length) box.append(el('details', { class: 'pkd-pay' }, [el('summary', {}, ['Các lần đóng tiền (' + fee.pays.length + ')']), el('ul', { class: 'pkd-hw' }, fee.pays.map(function (x) {
-          return el('li', {}, [el('div', {}, [el('b', {}, [vdate(x.ngay) + (x.hd ? ' · HĐ ' + x.hd : '')]), el('small', {}, [[x.lop ? lopName(lopOf(x.lop), x.lop) : '', x.nguoi, x.nhap ? 'nhập: ' + x.nhap : ''].filter(Boolean).join(' · ')])]), el('em', { class: 'y' }, [zero(x.da)])]);
+          return el('li', {}, [el('div', {}, [el('b', {}, [vdate(x.ngay) + (x.hd ? ' · HĐ ' + x.hd : '')]), el('small', {}, [[x.lop ? lopName(lopOf(x.lop), x.lop) : '', x.nguoi, x.nhap ? 'nhập: ' + PKVP.short(x.nhap) : ''].filter(Boolean).join(' · ')])]), el('em', { class: 'y' }, [zero(x.da)])]);
         }))]));
         if (can) {
           var b = function (cls, t, fn) { var k = el('button', { class: cls, type: 'button' }, [t]); k.onclick = fn; return k; }, up = b('up', '⬆️ Lên cấp độ mới', upSheet);
@@ -222,7 +222,7 @@
         var t = moneyField('Số tiền', h.con > 0 ? h.con : ''), n = field('Ngày thu', { type: 'date', max: today() }), hd = field('Số hoá đơn', { type: 'text', inputmode: 'numeric', autocomplete: 'off' }), ng = field('Người nộp', { type: 'text' }), dc = field('Địa chỉ / ghi chú', { type: 'text' });
         n.i.value = today(); hd.i.value = fee ? fee.hd : ''; ng.i.value = (fee && fee.pays[0] && fee.pays[0].nguoi) || h.ph || ''; dc.i.value = (fee && fee.dc) || h.dc || '';
         /* người nhập hoá đơn: danh sách DS VP trong tab SETTING; máy nhớ người chọn lần trước */
-        var vp = D.vp.map(function (v) { return v.ten.trim(); }).filter(Boolean), nh = el('select', { required: '' }, [el('option', { value: '' }, ['Chọn tên…'])].concat(vp.map(function (t) { return el('option', { value: t }, [t]); }))), KEY = 'pk-nguoi-nhap', last = '';
+        var vp = D.vp.map(function (v) { return v.ten.trim(); }).filter(Boolean), nh = el('select', { required: '' }, [el('option', { value: '' }, ['Chọn tên…'])].concat(vp.map(function (t) { return el('option', { value: t }, [PKVP.full(t)]); }))), KEY = 'pk-nguoi-nhap', last = '';
         try { last = localStorage.getItem(KEY) || ''; } catch (e) {}
         if (vp.indexOf(last) >= 0) nh.value = last;
         var left = el('p', { class: 'pkc-m', 'aria-live': 'polite' }), show = function () { var r = h.con - +t.val(); left.textContent = 'Sau khi ghi: ' + (r > 0 ? 'còn ' + vnd(r) : r < 0 ? 'dư ' + vnd(-r) : 'đã đóng đủ'); };
@@ -230,7 +230,7 @@
         sheet('➕ Thu tiền của ' + (nick(h.ten) || bare(h.ten)), [el('p', { class: 'pkc-m' }, ['Lớp ' + lopName(lopOf(h.lop), h.lop) + ' · còn phải thu ' + (h.con > 0 ? vnd(h.con) : '0 đ')]), t.box, el('div', { class: 'pkd-2' }, [n.box, hd.box]), ng.box, el('label', { class: 'pkd-f' }, [el('span', {}, ['Người nhập hoá đơn']), nh]), dc.box, left], 'Ghi vào KHOAN THU', 'yes', function (force) {
           if (!nh.value) { nh.focus(); return Promise.resolve({ ok: false, error: 'Chưa chọn người nhập hoá đơn.' }); }
           try { localStorage.setItem(KEY, nh.value); } catch (e) {}
-          return api(me({ type: 'hs_pay', nhap: nh.value, tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 }));
+          return api(me({ type: 'hs_pay', nhap: nh.value, nhapTen: PKVP.full(nh.value), tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 }));
         }, function (j) { return '✅ Đã ghi thu ' + t.i.value + ' đ. ' + (j.hs.con > 0 ? 'Còn lại ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ.') + (j.note ? ' ⚠️ ' + j.note : ''); });
       }
       function feeSheet() {

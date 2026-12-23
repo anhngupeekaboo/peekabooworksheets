@@ -1105,7 +1105,7 @@ function hsPay_(d) {
     if (!(tien > 0) || tien > 50000000) return { error: 'Số tiền chưa đúng.' };
     if (!ngay || String(d.ngay) > ymd_(new Date())) return { error: 'Ngày thu chưa đúng.' };
     if (hd && !/^\d{1,6}$/.test(hd)) return { error: 'Số hoá đơn chỉ gồm chữ số.' };
-    var ss = sh.getParent(), nhap = String(d.nhap || '').trim();
+    var ss = sh.getParent(), nhap = String(d.nhap || '').trim(), nhapTen = clean_(d.nhapTen || nhap, 40);   /* nhap: tên gốc ở SETTING để kiểm tra; nhapTen: tên hiển thị (office/ten-vp.js) */
     if (!rowsOf_(ss, 'SETTING', 10, 2).some(function (r) { return r[9].trim() && r[9].trim() === nhap; })) return { error: 'Chưa chọn người nhập hoá đơn.' };
     var th = ss.getSheetByName('KHOAN THU'), rows = thuRows_(ss), ten = old.ten.trim();
     if (!d.force) {
@@ -1121,11 +1121,11 @@ function hsPay_(d) {
     var at = lastFilled_(rows, [0, 1, 2, 3, 4, 5, 6, 7]) + 1;
     if (at > 2) th.getRange(at - 1, 1, 1, 8).copyTo(th.getRange(at, 1, 1, 8), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
     th.getRange(at, 1, 1, 8).setValues([[ngay, clean_(d.nguoi, 80), sh.getRange(row, 3).getValue(), sh.getRange(row, 8).getValue(), Math.max(0, old.con), tien, hd ? +hd : '', clean_(d.dc, 200)]]);
-    th.getRange(at, thuWho_(th, true)).setValue(nhap);
+    th.getRange(at, thuWho_(th, true)).setValue(nhapTen);
     var N = sh.getRange(row, 14), O = sh.getRange(row, 15), F = feeFormula_(row), hand = !N.getFormula() && String(N.getValue()) !== '';
     if (!N.getFormula() && !hand) N.setFormula(F[14]);
     if (!O.getFormula() && String(O.getValue()) === '') O.setFormula(F[15]);
-    return { from: '', to: vnd_(tien) + (hd ? ' · HĐ ' + hd : '') + ' · KHOAN THU dòng ' + at + ' · ' + nhap + ' nhập', note: hand ? 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự cộng.' : '' };
+    return { from: '', to: vnd_(tien) + (hd ? ' · HĐ ' + hd : '') + ' · KHOAN THU dòng ' + at + ' · ' + nhapTen + ' nhập', note: hand ? 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự cộng.' : '' };
   });
 }
 function hsFee_(d) {
