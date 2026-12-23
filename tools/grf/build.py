@@ -37,6 +37,7 @@ async def tts(lines,out):
         for i in range(len(lines)):inp+=['-i',f'{d}/{i}.mp3'];f+=f'[{i}:a]apad=pad_dur=0.7[a{i}];'
         f+=''.join(f'[a{i}]' for i in range(len(lines)))+f'concat=n={len(lines)}:v=0:a=1'
         subprocess.run(['ffmpeg','-loglevel','error','-y',*inp,'-filter_complex',f,'-ac','1','-b:a','48k',out],check=True)
+def DAY(d):return 'Review '+str(d)[1:] if str(d)[0]=='r' else f'Day {d}'  # dayr9 = Review 9
 def page(day,k,n,e):
     t,kind,ic,desc,bs=e[:5];c=count(bs);T=html.escape(t,quote=False);sub=f'{c} câu' if c else kind
     three='<ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài, web hiện điểm và câu đúng/sai, chưa hiện đáp án.</li><li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng.</li></ul>' if c else ''
@@ -47,7 +48,7 @@ def page(day,k,n,e):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bài {k} · {T} · {BOOK} · Day {day} · PEEKABOO</title>
+<title>Bài {k} · {T} · {BOOK} · {DAY(day)} · PEEKABOO</title>
 <link rel="icon" href="../assets/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/peek.css?v=1">
@@ -61,7 +62,7 @@ def page(day,k,n,e):
 <script src="../../grf/g.js?v={V}"></script>
 </head>
 <body>
-<div class="zbar"><a class="home" href="../">🏠 {BOOK} · Day {day}</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="zbar"><a class="home" href="../">🏠 {BOOK} · {DAY(day)}</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · {BOOK.upper()} · DAY {day}</span><h1>Bài {k} · {T}</h1><p class="sub">{sub}</p></div><div class="mascot" aria-hidden="true">{ic}</div></div></header>
 <main class="wrap">
@@ -98,7 +99,7 @@ def main():
                 if not z:print('! không thấy trong lesson plan:',fo,k)
             for x in glob.glob(D+'/bai-*'):
                 if int(x.rsplit('-',1)[1])>n:print('! bài thừa',x)
-            h=open(D+'/index.html').read();h=re.sub(r'(<p class="sub">.*?</p>\n).*?(\n</main>)',lambda m:m.group(1)+cards+m.group(2),h,flags=re.S);open(D+'/index.html','w').write(h)
+            h=open(D+'/index.html').read();h=re.sub(r'(<p class="sub">.*?</p>\n).*?(\n</main>)',lambda m:m.group(1)+cards+m.group(2),h,flags=re.S);h=re.sub(r'Day r(\d+)',r'Review \1',h);open(D+'/index.html','w').write(h)
             for x in('lw','img','pics'):shutil.rmtree(f'{D}/assets/{x}',ignore_errors=True)
             if os.path.exists(D+'/assets/day4.js'):os.remove(D+'/assets/day4.js');os.remove(D+'/assets/day4.css')
         async def run():
