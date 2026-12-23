@@ -113,6 +113,10 @@
     return el('div', { class: 'cc' }, [el('div', { class: 'top tst-first' }, (lite ? [] : testTag(c)).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))]
       .concat(lite ? [] : soonTag(c), lessons(c, lite ? testMark(c) : null, !lite), ended(c), (opt && opt.pre) || [], resBox(c), links));
   }
+  /* trang lesson plan của cấp độ (nút Lesson plan trên ô lớp ở trang giáo viên và văn phòng); '' = cấp độ chưa có trang */
+  var LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b', 'flyers-c',
+    'grf-starters-a', 'grf-starters-b', 'grf-starters-c', 'grf-movers-a', 'grf-movers-b', 'grf-movers-c', 'grf-flyers-a', 'grf-flyers-b', 'grf-flyers-c'];
+  function planOf(level) { var g = String(level || '').toLowerCase().trim().replace(/\s+/g, '-'); return LPW.indexOf(g) >= 0 ? '../lesson-plan/' + g + '.html' : ''; }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
   var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
   var STUDY = [
@@ -269,5 +273,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
 })();

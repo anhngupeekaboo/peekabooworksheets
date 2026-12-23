@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="cls.js?v=17"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=6"></script><script src="../office/board.js?v=1"></script><script src="../office/huong-dan.js?v=2"></script><script src="lich.js?v=3"></script><script src="../theme/avatar.js?v=3"></script>
+<script src="cls.js?v=18"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=1"></script><script src="../office/huong-dan.js?v=2"></script><script src="lich.js?v=3"></script><script src="../theme/avatar.js?v=3"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -99,10 +99,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     /* giống Dashboard: lớp hôm nay theo ca ở trên, các lớp khác ở dưới; ô lớp mẫu 2 (nộp bài · điểm TB · bé chưa nộp) */
     function extra(c) {
       /* Lesson plan: trang Teaching Map trên web (chỉ xem), không mở thẳng file Google Sheet */
-      var slug = String(c.level || '').toLowerCase().trim().replace(/\s+/g, '-'),
-        LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b', 'flyers-c',
-          'grf-starters-a', 'grf-starters-b', 'grf-starters-c', 'grf-movers-a', 'grf-movers-b', 'grf-movers-c', 'grf-flyers-a', 'grf-flyers-b', 'grf-flyers-c'];
-      var links = [], plan = LPW.indexOf(slug) >= 0 ? '../lesson-plan/' + slug + '.html' : (c.plan ? '../lesson-plan/' : '');
+      var links = [], plan = PKC.planOf(c.level) || (c.plan ? '../lesson-plan/' : '');
       if (plan) links.push(el('a', { class: 'pill solid', href: plan }, ['Lesson plan ' + c.level + (PKC.old(c) ? ' (new 30-day)' : '')]));
       /* bài tập online: nằm trong lesson plan (giáo viên bấm từ đó), không có nút riêng */
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
