@@ -123,16 +123,31 @@
     var alt = function () { var a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = t; (b.closest('dialog') || document.body).append(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, alt); else alt();
   }
+  /* in poster vừa một trang giấy, không kèm trang web xung quanh */
+  function printPoster(src) {
+    var f = el('iframe', { title: 'Poster', style: 'position:fixed;left:-9999px;width:800px;height:1100px;border:0' }), done = function () { f.remove(); };
+    document.body.append(f);
+    var d = f.contentDocument, i = d.createElement('img'), s = d.createElement('style');
+    s.textContent = '@page{margin:8mm}html,body{margin:0;height:100%}img{display:block;margin:0 auto;width:100%;height:100vh;object-fit:contain}';
+    d.head.append(s); f.contentWindow.onafterprint = function () { setTimeout(done, 500); };
+    i.onload = function () { f.contentWindow.focus(); f.contentWindow.print(); }; i.onerror = done; i.src = src; d.body.append(i);
+  }
   function shareDialog(x) {
     var d = el('dialog', { class: 'dlg w' }), url = x.u || WEB + x.p, qr = ROOT + 'share/qr-' + x.k + '.png?v=2', po = ROOT + 'share/poster-' + x.k + '.jpg?v=2';
-    var cp = el('button', { class: 'btn', type: 'button' }, ['Copy link']), no = el('button', { class: 'btn white', type: 'button' }, ['Close']);
+    var cp = el('button', { class: 'btn', type: 'button' }, ['Copy link']), no = el('button', { class: 'btn white', type: 'button' }, ['Close']), pr = el('button', { class: 'btn', type: 'button', style: 'margin-top:12px' }, ['🖨 Print poster']);
     cp.onclick = function () { copyText(url, cp); }; no.onclick = function () { d.close(); };
     d.addEventListener('close', function () { d.remove(); });
     d.append(el('h2', {}, [x.t]), el('p', { class: 'lk' }, [url]), el('div', { class: 'cta', style: 'margin-top:12px' }, [cp, no]),
       el('div', { class: 'shr' }, [
         el('div', {}, [el('img', { src: qr, alt: 'QR code', width: 600, height: 600 }), el('a', { class: 'btn', href: qr, download: 'Peekaboo-QR-' + x.k + '.png' }, ['Download QR'])]),
-        el('div', {}, [el('img', { src: po, alt: 'Poster', width: 1080, height: 1920 }), el('a', { class: 'btn', href: po, download: 'Peekaboo-poster-' + x.k + '.jpg' }, ['Download poster'])])]));
+        el('div', {}, [el('img', { src: po, alt: 'Poster', width: 1080, height: 1920 }), el('a', { class: 'btn', href: po, download: 'Peekaboo-poster-' + x.k + '.jpg' }, ['Download poster']), pr])]));
+    pr.onclick = function () { printPoster(po); };
     document.body.append(d); d.showModal();
+  }
+  /* nút 🖨 QR & poster cho trang Cambridge practice / Self-study đang mở trong Office, Dashboard; trang khác: null */
+  function shareBtn(path) {
+    var x = STUDY.filter(function (s) { return s.p === String(path).replace(/index\.html$/, ''); })[0]; if (!x) return null;
+    var b = el('button', { type: 'button' }, ['🖨 QR & poster']); b.onclick = function () { shareDialog(x); }; return b;
   }
   function study(share) {
     return el('div', { class: 'std' }, STUDY.map(function (x) {
@@ -251,5 +266,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { total: total, loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
 })();
