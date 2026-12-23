@@ -84,9 +84,20 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
   `authorUserId` trong `window.pageData` của trang `wordwall.net/play/...`), màu Unit và câu
   thuyết trình. Cần mở mạng tới `user.cdn.wordwall.net`.
 
+## Địa chỉ riêng cho Giáo viên, Văn phòng, Dashboard
+
+| Trang | Địa chỉ | File |
+|---|---|---|
+| Giáo viên | https://anhngupeekaboo.github.io/peekabooteacher/ | `giaovien/index.html` |
+| Văn phòng | https://anhngupeekaboo.github.io/peekaboooffice/ | `office/index.html` |
+| Dashboard | https://anhngupeekaboo.github.io/peekaboodashboard/ | `tong/index.html` |
+
+Repo `anhngupeekaboo.github.io` chỉ chứa trang nạp: nó đọc file ở cột cuối và đặt `<base>` về thư mục cũ, nên **chỉ sửa code ở repo này**.
+Địa chỉ cũ tự chuyển sang địa chỉ mới (trừ khi mở trong khung của Dashboard). Trong 3 trang này dùng `document.baseURI`, không dùng `location.href`, để dựng link; không dùng `href="#…"`.
+
 ## Cổng giáo viên (`giaovien/`)
 
-https://anhngupeekaboo.github.io/peekabooworksheets/giaovien/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file riêng ở folder "BẢO MẬT - WEB PEEKABOO", id `SECRET_ID` trong `assign/apps-script.gs`). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan" cùng file bảo mật) và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
+https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file riêng ở folder "BẢO MẬT - WEB PEEKABOO", id `SECRET_ID` trong `assign/apps-script.gs`). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan" cùng file bảo mật) và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
 
 **Kết quả làm bài** (`PKC.loadResults` trong `giaovien/cls.js`, `results_` trong `assign/apps-script.gs`): thẻ lớp hiện chấm màu của Day mới nhất, bấm **Class results** xem bảng điểm theo Day. Lấy từ các tab tuần (20 tuần gần nhất) và danh sách lớp DS HS. Giáo viên chỉ nhận lớp mình, `Văn phòng` / `Tổng` nhận tất cả. Bài làm không qua link giao bài thì không được tính.
 
