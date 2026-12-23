@@ -9,7 +9,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <div id="app">
 <section class="hero"><div class="wr">
  <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Peekaboo <span>Office</span></h1><p class="chip">Classes, homework and printing</p></div>
- <div class="lgn"><img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171">
+ <div class="lgn"><img class="boo" src="../theme/boo/office.png" alt="" width="200" height="171">
  <form class="box" id="f">
   <label for="acc">Account</label>
   <select id="acc"><option value="Văn phòng">Office (Văn phòng)</option></select>
@@ -26,6 +26,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="../office/pnx.js?v=2"></script>
 <script src="ten-vp.js?v=1"></script><script src="center.js?v=11"></script>
 <script src="kq.js?v=1"></script>
+<script src="lich-core.js?v=1"></script><script src="lich.js?v=1"></script><script src="lichvp.js?v=1"></script><script src="chonca.js?v=1"></script><script src="inlich.js?v=1"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -45,9 +46,23 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
         if (back) { if (!window.PKShell) { location.replace('../lesson-plan/'); return; } back = false; PKShell.open('../lesson-plan/'); }
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); PKPnx(EP, u, p); PKKq.nav(wb, { classes: x[0].classes, EP: EP, u: u, p: p }); PKCenter.navThu(wb, EP, u, p, x[0].classes); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); tabs(u, p); PKPnx(EP, u, p); PKKq.nav(wb, { classes: x[0].classes, EP: EP, u: u, p: p }); PKCenter.navThu(wb, EP, u, p, x[0].classes); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
+  }
+  /* 3 mục: các lớp / 📅 Lịch dạy (sửa ngay trên web) / 🕘 Lịch văn phòng (chỉ xem) */
+  function tabs(u, p) {
+    var wb = app.querySelector('.wr.body'), list = wb.lastChild, h1 = app.querySelector('h1'), M = [['Các lớp', 'All ', 'classes', null], ['📅 Lịch dạy', 'Teaching ', 'schedule', window.PKLich], ['🕘 Lịch văn phòng', 'Office ', 'schedule', window.PKLichVP]];
+    var ds = M.map(function (x) { return x[3] ? el('div', { hidden: '' }) : list; });
+    var bs = M.map(function (x, i) {
+      var b = el('button', { class: 'pill', type: 'button', 'aria-pressed': String(!i) }, [x[0]]);
+      b.onclick = function () {
+        ds.forEach(function (y, k) { y.hidden = k !== i; }); bs.forEach(function (y) { y.setAttribute('aria-pressed', String(y === b)); });
+        h1.firstChild.data = x[1]; h1.lastChild.textContent = x[2]; if (x[3] && !ds[i].firstChild) x[3].mount(ds[i], EP, u, p);
+      };
+      return b;
+    });
+    wb.firstChild.prepend(el('div', { class: 'flt', role: 'group', 'aria-label': 'Mục', style: 'margin:0 auto 0 0' }, bs)); wb.firstChild.style.alignItems = 'flex-start'; [].forEach.call(wb.firstChild.querySelectorAll('.pill'), function (b) { b.style.whiteSpace = 'nowrap'; b.style.flexShrink = 0; }); wb.append(ds[1], ds[2]);
   }
   function out() { sessionStorage.removeItem(OF); sessionStorage.removeItem(TK); }
   function slugOf(c) { return String(c.lop).toUpperCase().replace(/(\b[A-D])\d+\b.*$/, '$1').trim().toLowerCase().replace(/\s+/g, '-'); }
@@ -68,7 +83,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var est = el('div', { class: 'tst est' }, ['~ date']), sure = el('div', { class: 'tst' }, ['Date']);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
         el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Office']), el('h1', {}, ['All ', el('span', {}, ['classes'])])]),
-        el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]),
+        el('img', { class: 'boo', src: '../theme/boo/office.png', alt: '', width: 200, height: 171 })])]),
       /* văn phòng: bỏ thẻ Cambridge practice / Self-study / Mock tests, bỏ dòng số GV-lớp, nút lọc GV và chú thích; nút Log out nằm ở đầu trang */
       el('div', { class: 'wr body' }, [el('div', { style: 'display:flex;justify-content:flex-end;margin:6px 0 10px' }, [bye]), list]));
     function pick(t) {

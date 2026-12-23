@@ -1,14 +1,16 @@
 /* home.js – start page of each Cambridge level: parts and full tests as pictures children want to tap.
    Loaded after exam.js; the numbers come from the progress saved on this device. */
 (()=>{
-const h=PK.h,M='../assets/mascot/';
+const h=PK.h,M='../../theme/boo/';
 const T={
  starters:{l1:['🔗','Match the names'],l2:['✏️','Names and numbers'],l3:['✅','Tick the picture'],l4:['🎨','Listen and colour'],rw1:['✔️','Tick or cross'],rw2:['👍','Yes or no'],rw3:['🔤','Spell the word'],rw4:['🧩','Fill the gaps'],rw5:['📖','Picture story']},
  movers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['🖼️','Talk about a picture']},
  flyers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['📔','Fill the diary'],rw7:['🖍️','Write a story']},
  ket:{l1:['🖼️','Choose the picture'],l2:['📝','Fill the notes'],l3:['💬','One conversation'],l4:['🎧','Five short talks'],l5:['🧩','Match them up'],r1:['🪧','Signs and notes'],r2:['👥','Who says it?'],r3:['📰','Read an article'],r4:['🔤','Choose the word'],r5:['✏️','One word only'],w6:['✉️','Write an email'],w7:['🖍️','Write a story']},
  pet:{l1:['🖼️','Choose the picture'],l2:['🎧','Six short talks'],l3:['📝','Fill the notes'],l4:['🎙️','An interview'],r1:['🪧','Signs and notes'],r2:['👥','Match the people'],r3:['📰','Read an article'],r4:['🧩','Missing sentences'],r5:['🔤','Choose the word'],r6:['✏️','One word only'],w1:['✉️','Write an email'],w2:['🖍️','Article or story']}};
-const FACE=['wink','cool','music','hearteyes','stars','glasses','love','idea','cute','laugh','surprised','fighting'];
+/* Boo theo dạng bài: lấy từ biểu tượng của part */
+const BOO={'🔗':'match','✏️':'write','✅':'tick','🎨':'colour','✔️':'tick','👍':'wink','🔤':'spell','🧩':'match','📖':'read','💡':'idea','💬':'chat','🏴‍☠️':'pirate','🖼️':'photo','📔':'plan','🖍️':'write','📝':'quiz','🎧':'listen','🪧':'sign','👥':'pairs','📰':'news','✉️':'mail','🎙️':'speak'};
+const face=t=>BOO[meta(t)[0]]||'cute';
 const lv=()=>(location.pathname.match(/cambridge\/([a-z]+)\//)||[])[1]||'starters';
 const total=t=>+((/(\d+) bài/.exec(t.sub||'')||[])[1]||0);
 const pct=(k,n)=>n?Math.min(100,Math.round(k/n*100)):0;
@@ -26,7 +28,7 @@ const VIEW={};
 /* A – colour cards with a face */
 VIEW.cards=(root,o,parts,fulls)=>{let k=0;
  groups(parts).forEach(([s,ps])=>{root.append(h('h3',{class:'hh'},SK[s]+' '+s));
-  root.append(h('div',{class:'hc'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;return h('a',{class:'hcard c'+i%6,href:'#/t/'+t.id},h('b',{class:'hi'},meta(t)[0]),img(FACE[i%FACE.length]),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('span',{class:'hb'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n))})))});
+  root.append(h('div',{class:'hc'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;return h('a',{class:'hcard c'+i%6,href:'#/t/'+t.id},h('b',{class:'hi'},meta(t)[0]),img(face(t)),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('span',{class:'hb'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n))})))});
  if(fulls.length){root.append(h('h3',{class:'hh'},'🏆 Full tests'));
   root.append(h('div',{class:'hf'},...fulls.map((t,i)=>h('a',{class:'hball c'+i%6+(o.done(t)?' ok':''),href:'#/t/'+t.id,title:t.title},num(t)))))}};
 
@@ -54,7 +56,7 @@ VIEW.mission=(root,o,parts,fulls)=>{
 VIEW.album=(root,o,parts,fulls)=>{let k=0;const got=parts.filter(t=>o.done(t)).length;
  root.append(h('div',{class:'hah'},img('stars'),h('div',{},h('strong',{},'My sticker album'),h('em',{},got+'/'+parts.length+' stickers · '+fulls.filter(o.done).length+'/'+fulls.length+' trophies'))));
  groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'hal'},h('h3',{},SK[s]+' '+s));
-  w.append(h('div',{class:'hag'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;const im=img(FACE[i%FACE.length]);im.style.filter=d?'':'grayscale(1) opacity(.35)';
+  w.append(h('div',{class:'hag'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;const im=img(face(t));im.style.filter=d?'':'grayscale(1) opacity(.35)';
    return h('a',{class:'has c'+i%6+(d?' got':''),href:'#/t/'+t.id},h('span',{class:'hap'},im,h('i',{},meta(t)[0])),h('strong',{},short(t)),h('em',{},meta(t)[1]),stars(d,n))})));root.append(w)});
  if(fulls.length){const w=h('section',{class:'hal'},h('h3',{},'🏆 Trophies · Full tests'));
   w.append(h('div',{class:'hat'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},h('i',{},'🏆'),num(t)))));root.append(w)}};
@@ -103,12 +105,24 @@ VIEW.town=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<tota
    return h('a',{class:'hth c'+i%6+' r'+i%3,href:'#/t/'+t.id},t===next?img('cheer'):'',h('span',{class:'hro'}),h('span',{class:'hbd'},h('span',{class:'hsg'},short(t)),h('span',{class:'hwi'},...[1,2,3,4,5,6].map(x=>h('i',{class:x<=lit?'on':''}))),h('span',{class:'haw'}),h('span',{class:'hdo'},h('i',{},meta(t)[0]))),h('em',{},meta(t)[1]),h('small',{},d+'/'+n))})));root.append(w)});
  if(fulls.length){const w=h('section',{class:'htw t9'},h('h3',{},'🏆 Test Tower'));w.append(h('div',{class:'htt'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},num(t)))));root.append(w)}};
 
-/* J – train: every part is a wagon, the engine pulls the skill */
-VIEW.train=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];
+/* J – train: Peekaboo drives, every part is a wagon, one train per skill in one row (swipe on a phone) */
+const engine=c=>{const d=h('div',{class:'hen',style:'--e:'+c[0]+';--f:'+c[1]});
+ d.innerHTML='<svg viewBox="0 0 250 214" role="img" aria-label="Peekaboo drives the train"><g class="hsm" fill="#fff"><circle cx="58" cy="46" r="10"/><circle cx="58" cy="46" r="10"/><circle cx="58" cy="46" r="10"/></g>'
+ +'<path d="M42 62h32l-5 14v28H47V76z" fill="#2b2f4a"/><path d="M130 100H48a30 30 0 0 0-30 30v40h112z" fill="var(--e)" stroke="var(--f)" stroke-width="4"/><path d="M78 100v70M104 100v70" stroke="#ffd20a" stroke-width="5"/><circle cx="34" cy="128" r="10" fill="#ffd20a" stroke="#fff" stroke-width="3"/><path d="M18 164L2 188h40v-24z" fill="#2b2f4a"/>'
+ +'<rect x="116" y="26" width="124" height="146" rx="8" fill="var(--e)" stroke="var(--f)" stroke-width="4"/><rect x="127" y="36" width="102" height="96" rx="10" fill="#e6f6ff" stroke="var(--f)" stroke-width="3"/>'
+ +'<clipPath id="hcab"><rect x="128" y="24" width="100" height="107" rx="9"/></clipPath><g clip-path="url(#hcab)"><image href="'+M+'cute.png" x="112" y="34" width="134" height="121"/></g>'
+ +'<path d="M142 63q-2-27 35-27t35 27q-35-9-70 0z" fill="#32469d"/><path d="M140 65q37-13 74 0l2 7q-39-13-78 0z" fill="#22264a"/><circle cx="177" cy="49" r="6.5" fill="#ffd20a"/>'
+ +'<g fill="none" stroke="#2b2f4a" stroke-width="6"><circle cx="177" cy="142" r="23"/><path d="M155 142h44M177 142v22"/></g><circle cx="177" cy="142" r="6" fill="#ffd20a"/>'
+ +'<rect x="106" y="14" width="144" height="16" rx="8" fill="var(--f)"/><rect x="18" y="166" width="224" height="14" rx="5" fill="#2b2f4a"/>'
+ +[[58,18],[104,18],[186,26]].map(([x,r])=>'<g class="hwt"><circle cx="'+x+'" cy="'+(208-r)+'" r="'+(r-2)+'" fill="#3b3f58" stroke="#aab0cf" stroke-width="5"/><path d="M'+(x-r+5)+' '+(208-r)+'h'+(2*r-10)+'M'+x+' '+(213-2*r)+'v'+(2*r-10)+'" stroke="#aab0cf" stroke-width="3"/><circle cx="'+x+'" cy="'+(208-r)+'" r="5" fill="#ffd20a"/></g>').join('')+'</svg>';return d};
+VIEW.train=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];const CO=[['#e8405f','#a81f42'],['#2f8fe0','#1c5f9e'],['#35a75a','#1f7039']];
  groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'htr r'+g},h('h3',{},SK[s]+' '+s+' Express'));
-  w.append(h('div',{class:'htl'+(ps.length%2?'':' wide')},h('div',{class:'hen'},h('span',{class:'hsm'},h('i'),h('i'),h('i')),h('span',{class:'hch'}),h('span',{class:'hca'},img(['cool','cheer','music'][g%3])),h('span',{class:'hno'}),h('span',{class:'hwh2'},h('i'),h('i'),h('i'))),
+  const row=h('div',{class:'htl',tabindex:'0','aria-label':s+' parts'},engine(CO[g%3]),
    ...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;
-    return h('a',{class:'hwa c'+i%6+(t===next?' me':''),href:'#/t/'+t.id},t===next?h('b',{class:'hnx'},'Next stop'):'',h('span',{class:'hbx'},h('strong',{},short(t)),h('span',{class:'hvi'},h('i',{},meta(t)[0])),h('em',{},meta(t)[1]),h('span',{class:'hcg2'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n)),h('span',{class:'hwh2'},h('i'),h('i')))})));root.append(w)});
+    return h('a',{class:'hwa c'+i%6+(t===next?' me':''),href:'#/t/'+t.id},t===next?h('span',{class:'hnx'},'Next stop'):'',h('span',{class:'hbx'},h('strong',{},short(t)),h('span',{class:'hvi'},h('i',{},meta(t)[0])),h('em',{},meta(t)[1]),h('span',{class:'hcg2'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n)),h('span',{class:'hwh2'},h('i'),h('i')))}));
+  w.append(row);root.append(w);
+  /* on a small screen bring the next wagon into view */
+  requestAnimationFrame(()=>{const m=row.querySelector('.me');if(m&&m.offsetLeft+m.offsetWidth>row.clientWidth)row.scrollLeft=m.offsetLeft-(row.clientWidth-m.offsetWidth)/2})});
  if(fulls.length){const w=h('section',{class:'htr r9'},h('h3',{},'🎫 Full test tickets'));w.append(h('div',{class:'htk'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},h('small',{},'TEST'),h('b',{},num(t))))));root.append(w)}};
 
 /* K – ocean: bubbles that fill with water, deeper and deeper */
@@ -140,10 +154,13 @@ VIEW.app=(root,o,parts,fulls)=>{const next=parts.find(t=>o.done(t)&&o.done(t)<to
  const show=i=>{[...bar.children].forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));body.replaceChildren(tabs[i][1]())};
  tabs.forEach(([s],i)=>bar.append(h('button',{type:'button',role:'tab',onclick:()=>show(i)},s)));root.append(bar,body);show(0)};
 
-EX.homeStyle=EX.homeStyle||'';
+EX.homeStyle=EX.homeStyle||'train';
 const pick=()=>{const q=new URLSearchParams(location.search).get('home');return VIEW[q]?q:EX.homeStyle};
+/* the start page has no left sidebar: the levels are buttons above the parts (class home-on, home.css) */
+addEventListener('hashchange',()=>document.body.classList.remove('home-on','side-open'));
 if(pick())EX.homeView=(root,o)=>{
- const v=pick();const box=h('div',{class:'home home-'+v});root.append(box);
+ const v=pick();const box=h('div',{class:'home home-'+v});root.append(box);document.body.classList.add('home-on');
+ box.append(h('nav',{class:'hlv','aria-label':'Levels'},...[['starters','Starters'],['movers','Movers'],['flyers','Flyers'],['ket','KET'],['pet','PET']].map(([k,n])=>h('a',{href:'../'+k+'/',class:k===lv()?'on':''},n))));
  const parts=o.only?[]:o.index.tests.filter(t=>!o.isFull(t)),fulls=o.index.tests.filter(o.isFull);
  if(o.only)box.append(h('p',{class:'hback'},h('a',{href:'#/'},'← All parts')));
  (o.only?VIEW.cards:VIEW[v])(box,o,parts,fulls)};

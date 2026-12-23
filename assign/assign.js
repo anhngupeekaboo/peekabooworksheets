@@ -131,23 +131,30 @@
     bg.addEventListener('click', function (e) { if (e.target === bg && bg.dataset.lock !== '1') bg.remove(); });
     return { bg: bg, box: box, q: function (s) { return box.querySelector(s); }, close: function () { bg.remove(); } };
   }
-  /* mascot Peekaboo (thay con thỏ): chọn biểu cảm theo loại trang */
-  var MASC = BASE + '../cambridge/assets/mascot/';
+  /* mascot Boo (thay con thỏ): chọn dáng theo loại trang; hình ở theme/boo, vẽ bằng tools/theme/boo.py */
+  var MASC = BASE + '../theme/boo/';
   function mascotFor() {
     var t = (document.title + ' ' + location.pathname + ' ' + ((document.querySelector('h1') || {}).textContent || '')).toLowerCase();
-    if (/listen|nghe/.test(t)) return 'music';
-    if (/flash/.test(t)) return 'idea';
-    if (/match|nối/.test(t)) return 'wink';
-    if (/anagram|spell|xếp chữ/.test(t)) return 'thinking';
-    if (/speak|nói/.test(t)) return 'cheer';
-    if (/read|writ|đọc|viết/.test(t)) return 'glasses';
-    if (/quiz|test|ôn/.test(t)) return 'stars';
+    if (/dictation|chép chính tả/.test(t)) return 'write';
+    if (/listen|nghe/.test(t)) return 'listen';
+    if (/flash/.test(t)) return 'flash';
+    if (/match|nối/.test(t)) return 'match';
+    if (/anagram|spell|xếp chữ/.test(t)) return 'spell';
+    if (/speak|nói/.test(t)) return 'speak';
+    if (/writ|viết/.test(t) && !/read/.test(t)) return 'write';
+    if (/read|writ|đọc/.test(t)) return 'read';
+    if (/gramm|ngữ pháp/.test(t)) return 'gram';
+    if (/quiz|test|ôn/.test(t)) return 'quiz';
     return 'cute';
   }
   function swapBunny() {
     Array.prototype.forEach.call(document.querySelectorAll('svg.bunny'), function (b) {
       var i = el('img', { class: 'bunny pka-boo', src: MASC + mascotFor() + '.png', alt: 'Boo', width: '92', height: '86' });
       b.replaceWith(i);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.brand>i'), function (b) {
+      if (b.textContent.trim() !== '🐰') return;
+      b.replaceChildren(el('img', { src: MASC + 'face.png', alt: '', style: 'width:100%;height:100%;object-fit:contain;display:block' }));
     });
   }
   /* bé đã nhập tên ở bảng chào → điền sẵn ô "Tên" trong bài và ẩn đi (chỉ nhập tên 1 lần) */
