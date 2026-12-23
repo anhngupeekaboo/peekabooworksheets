@@ -961,7 +961,7 @@
       if (u.href.indexOf(root) !== 0) return;
       if (/\.(docx?|pptx?)$/i.test(u.pathname) && !off) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }
       if (!/\.pdf$/i.test(u.pathname)) return;
-      if (LP) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }   /* lesson plan: không tải */
+      if (LP || (A && !off)) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }   /* lesson plan, học sinh mở link giao bài: không hiện PDF */
       a.__pkaPdf = 1; a.removeAttribute('download');
       a.href = root + 'print-view/?f=' + encodeURIComponent(decodeURIComponent(u.href.slice(root.length)));
       a.target = '_blank'; a.rel = 'opener';
