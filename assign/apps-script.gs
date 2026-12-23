@@ -206,6 +206,23 @@ function auth_(d) {
   cache.remove(key);
   return '';
 }
+/* Cô tự đổi mật khẩu trên trang giáo viên (giaovien/doimk.js): phải nhập đúng mật khẩu đang dùng (sai 5 lần thì khoá 15 phút như đăng nhập).
+   Ghi thẳng vào tab "🔐 Tài khoản GV" nên quản lý vẫn xem và đặt lại được. Tài khoản quản lý (Văn phòng, Tổng, Doanh thu…) chỉ sửa trong file. */
+function pwBad_(p) { return !/^[A-Za-z0-9!@#$%&*_.?-]{6,30}$/.test(p) || /^[@-]/.test(p); }
+function pwChange_(d) {
+  var gv = clean_(d.gv, 60), moi = String(d.moi || '');
+  if (!lichGvs_().some(function (g) { return g.web === gv; })) return { ok: false, error: 'Only teacher accounts can change the password here.' };
+  if (pwBad_(moi)) return { ok: false, error: 'Please use 6 to 30 letters or numbers, with no spaces or accents.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var err = auth_(d); if (err) return { ok: false, error: err };
+    var sh = secretTab_('🔐 Tài khoản GV'), rows = sh.getDataRange().getDisplayValues();
+    for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && rows[i][1].trim() !== '')
+      sh.getRange(i + 1, 2).setNumberFormat('@').setValue(moi).setNote('Cô tự đổi trên web lúc ' + Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy HH:mm'));   /* '@': giữ số 0 ở đầu */
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
 function login_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60);
@@ -509,6 +526,7 @@ function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (d.type === 'login') return json_(login_(d));
+  if (d.type === 'pw_change') return json_(pwChange_(d));
   if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));

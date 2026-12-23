@@ -112,6 +112,8 @@ Link ngoài và link học sinh (`?b=`, `?giao=`) vẫn mở tab mới. Trang h�
 
 https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file riêng ở folder "BẢO MẬT - WEB PEEKABOO", id `SECRET_ID` trong `assign/apps-script.gs`). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan" cùng file bảo mật) và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
 
+**Đổi mật khẩu** (`giaovien/doimk.js`, `pwChange_` trong `assign/apps-script.gs`): giáo viên bấm **🔑 Change password** cạnh Log out, nhập mật khẩu cũ và mật khẩu mới (6–30 ký tự, không dấu, không khoảng trắng). Mật khẩu mới ghi vào tab "🔐 Tài khoản GV"; cô quên thì quản lý xem hoặc sửa trong tab đó. Tài khoản Văn phòng, Tổng, Doanh thu chỉ đổi trong file.
+
 **Kết quả làm bài** (`PKC.loadResults` trong `giaovien/cls.js`, `results_` trong `assign/apps-script.gs`): thẻ lớp hiện chấm màu của Day mới nhất, bấm **Class results** xem bảng điểm theo Day. Lấy từ các tab tuần (20 tuần gần nhất) và danh sách lớp DS HS. Giáo viên chỉ nhận lớp mình, `Văn phòng` / `Tổng` nhận tất cả. Bài làm không qua link giao bài thì không được tính.
 
 **Ảnh đại diện** (`theme/avatar.js`): mặc định là mascot, bấm vào để tải ảnh lên. Ảnh giáo viên lưu theo tài khoản ở tab "🖼 Ảnh giáo viên" trong file bảo mật (`photoSave_`). Ảnh học sinh chỉ lưu trên máy của bé (localStorage `pk-ava`), không gửi đi đâu.
