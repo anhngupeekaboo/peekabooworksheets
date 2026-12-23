@@ -5,7 +5,7 @@
 if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) location.replace('/peekabooteacher/' + location.search + location.hash);</script>
 <title>Teacher portal · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=6">
-<style>body{-webkit-user-select:none;user-select:none}.gv-tabs{display:flex;gap:8px;flex-wrap:wrap}.gv-tabs button{font:800 18px "Baloo 2",Nunito,system-ui,sans-serif;padding:6px 18px;border-radius:999px;border:2px solid #d8dcef;background:#fff;color:#33479C;cursor:pointer}.gv-tabs button.on{background:#33479C;border-color:#33479C;color:#fff}</style></head><body>
+<style>body{-webkit-user-select:none;user-select:none}.gv-tabs{display:flex;gap:8px;flex-wrap:wrap}.gv-tabs button{font:800 18px "Baloo 2",Nunito,system-ui,sans-serif;padding:6px 18px;border-radius:999px;border:2px solid #d8dcef;background:#fff;color:#33479C;cursor:pointer}.gv-web{width:100%;min-height:700px;border:0;border-radius:18px;background:#fff;display:block;margin-top:14px}.gv-tabs button.on{background:#33479C;border-color:#33479C;color:#fff}</style></head><body>
 <header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
 <div id="app" class="app">
 <section class="hero"><div class="wr">
@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="cls.js?v=12"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=1"></script><script src="../office/board.js?v=1"></script><script src="lich.js?v=1"></script><script src="../theme/avatar.js?v=1"></script>
+<script src="cls.js?v=13"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=1"></script><script src="../office/board.js?v=1"></script><script src="lich.js?v=1"></script><script src="../theme/avatar.js?v=2"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -116,18 +116,25 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var board = el('div'), classV = el('div'), lichV = el('div', { hidden: '' }), lichBox = el('div', {}, [el('p', { class: 'no' }, ['Loading schedule…'])]), LST = null;
     /* 2 mục: lớp của cô / 📅 Lịch dạy (của tôi hoặc toàn trung tâm, chỉ xem) */
     var tabs = el('div', { class: 'gv-tabs' }), h2 = main.querySelector('h2');
-    [['c', h2.textContent], ['l', '📅 Teaching schedule']].forEach(function (x, i) {
+    /* thanh chức năng của web chính: mở ngay trong trang giáo viên (khung), vẫn ở trong tài khoản, không chuyển trang */
+    var webV = el('div', { hidden: '' }), webF = el('iframe', { class: 'gv-web', title: 'Peekaboo web' });
+    webF.onload = function () { try { var dd = webF.contentDocument; webF.style.height = Math.max(700, dd.documentElement.scrollHeight) + 'px'; new ResizeObserver(function () { webF.style.height = Math.max(700, dd.documentElement.scrollHeight) + 'px'; }).observe(dd.body);
+      var y = webF.getBoundingClientRect().top + scrollY - 90, cb = toCb && dd.getElementById('cambridge'); if (cb) y += cb.getBoundingClientRect().top; scrollTo(0, Math.max(0, y)); } catch (e) {} };
+    webV.append(webF);
+    var WEB = { h: '../', cb: '../', tu: '../goc-tu-hoc/' }, toCb = false;
+    [['c', h2.textContent], ['l', '📅 Teaching schedule'], ['h', '🏠 Home page'], ['cb', '🎓 Cambridge'], ['tu', '📚 Góc tự học']].forEach(function (x, i) {
       var b = el('button', { type: 'button', class: i ? '' : 'on' }, [x[1]]); b.dataset.k = x[0];
       b.onclick = function () {
         tabs.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); });
-        classV.hidden = x[0] !== 'c'; lichV.hidden = x[0] !== 'l';
+        classV.hidden = x[0] !== 'c'; lichV.hidden = x[0] !== 'l'; webV.hidden = !WEB[x[0]];
+        if (WEB[x[0]]) { toCb = x[0] === 'cb'; webF.src = WEB[x[0]] + (toCb ? '?cb=' + Date.now() : ''); }
         if (x[0] === 'l' && LST && !lichBox.__done) { lichBox.__done = 1; PKLich(lichBox, LST.classes || [], { teachers: LST.teachers || [], me: ALL ? '' : j.gv }); }
       };
       tabs.append(b);
     });
     h2.replaceWith(tabs);
     lichV.append(lichBox); classV.append(board);
-    main.append(classV, lichV);
+    main.append(classV, lichV, webV);
     var gotList = function (L) { LST = L; if (!lichV.hidden && !lichBox.__done) { lichBox.__done = 1; PKLich(lichBox, L.classes || [], { teachers: L.teachers || [], me: ALL ? '' : j.gv }); } };
     /* mở từ Dashboard (tài khoản Tổng không có lớp riêng): hiện tất cả các lớp, ô lớp giống trang giáo viên */
     if (ALL) {

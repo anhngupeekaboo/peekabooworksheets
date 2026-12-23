@@ -21,7 +21,7 @@
   function pic(v) {
     var i = document.createElement('img'), d = /^data:/.test(v || ''); i.alt = '';
     if (!ok(v)) v = 'boo:day';
-    if (!d) i.className = 'b'; i.src = /^data:/.test(v) ? v : BASE + 'img/boo-' + v.slice(4) + '.svg#still'; return i;
+    if (!d) i.className = 'b'; i.src = /^data:/.test(v) ? v : BASE + 'img/boo-' + v.slice(4) + '.svg?v=2#still'; return i;
   }
   /* cắt vuông ở giữa (hơi lệch lên trên để giữ khuôn mặt), thu còn 240×240 */
   function shrink(file) {
