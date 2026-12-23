@@ -65,9 +65,8 @@
     /* 🔒 Tính lương: mỗi lần mở đều hỏi mã, rời mục là xoá hết số liệu lương khỏi trang (xem mark) */
     function goLuong() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('luong'); PKLuong.mount(lg, EP, u, p); scrollTo(0, 0); }
     function goKq() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('kq'); PKKq.mount(kq, { classes: (list && list.classes) || [], EP: EP, u: u, p: p }); scrollTo(0, 0); }
-    var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['kq', '📊 Kết quả'], ['Học sinh', '👧 Học sinh'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Lớp', '📋 Lớp'], ['Giáo viên', '👩‍🏫 Giáo viên'],
-      ['Chương trình', '📚 Chương trình'], ['Chấm công', '🔒 Chấm công'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
-      ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['../giaovien/', '🧑‍🏫 Trang giáo viên'], ['../lesson-plan/', '🗺 Teaching Map']];
+    var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['kq', '📊 Kết quả'], ['Học sinh', '👧 Học sinh'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
+      ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng']];
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
