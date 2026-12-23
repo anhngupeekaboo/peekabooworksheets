@@ -1062,7 +1062,7 @@ function hsOff_(d) {
   });
 }
 /* ===== Học phí & sách trong trang chi tiết bé (chỉ tài khoản "Tổng" được ghi) =====
-   hs_pay: thêm 1 dòng vào KHOAN THU (A ngày, B người nộp, C tên bé đúng như DS HS, D mã lớp, E phải thu, F đã thu, G số HĐ, H địa chỉ);
+   hs_pay: thêm 1 dòng vào KHOAN THU (A ngày, B người nộp, C tên bé đúng như DS HS, D mã lớp, E phải thu, F đã thu, G số HĐ, H địa chỉ, cột "Người nhập");
            cột "Đã thu / Còn lại" của DS HS tự cộng theo tên + mã lớp.
    hs_fee: sửa học phí, giảm giá, tiền sách của khoá đang học; để trống = lấy lại công thức theo lớp.
    hs_up:  lên cấp độ mới = thêm 1 dòng DS HS cho lớp mới; học phí, giảm giá, tiền sách lấy theo DS CHUONG TRINH. Dòng khoá cũ giữ nguyên. */
@@ -1075,13 +1075,23 @@ function feeFormula_(row) {
     14: "=SUMIFS('KHOAN THU'!F:F;'KHOAN THU'!C:C;C" + row + ";'KHOAN THU'!D:D;H" + row + ')'
   };
 }
+/* cột "Người nhập" của KHOAN THU: tìm theo tiêu đề; chưa có thì tạo từ cột P trở đi (I–O là ô tìm tên và công thức có sẵn) */
+var THU_WHO = 'Người nhập';
+function thuWho_(sh, make) {
+  var h = sh.getRange(1, 9, 1, 18).getDisplayValues()[0], i = h.map(function (x) { return x.trim(); }).indexOf(THU_WHO);
+  if (i >= 0) return i + 9;
+  if (!make) return 0;
+  for (i = 7; i < h.length && h[i].trim(); i++);
+  sh.getRange(1, i + 9).setValue(THU_WHO); return i + 9;
+}
 function thuRows_(ss) { return rowsOf_(ss, 'KHOAN THU', 8, 2); }
 function feeOf_(ss, ten) {
-  var next = 0, pays = [], dc = ''; ten = String(ten).trim();
-  thuRows_(ss).forEach(function (r) {
+  var next = 0, pays = [], dc = '', sh = ss.getSheetByName('KHOAN THU'), rows = thuRows_(ss), wc = sh && rows.length ? thuWho_(sh, false) : 0; ten = String(ten).trim();
+  var who = wc ? sh.getRange(2, wc, rows.length, 1).getDisplayValues() : [];
+  rows.forEach(function (r, i) {
     if (/^\d{1,6}$/.test(r[6].trim())) next = Math.max(next, +r[6]);
     if (r[2].trim() !== ten) return;
-    pays.push({ ngay: dmy_(r[0]), nguoi: r[1], lop: r[3], phai: money_(r[4]), da: money_(r[5]), hd: r[6] }); if (r[7]) dc = r[7];
+    pays.push({ ngay: dmy_(r[0]), nguoi: r[1], lop: r[3], phai: money_(r[4]), da: money_(r[5]), hd: r[6], nhap: who[i] ? who[i][0] : '' }); if (r[7]) dc = r[7];
   });
   return { pays: pays.reverse(), hd: next + 1, dc: dc };
 }
@@ -1095,7 +1105,9 @@ function hsPay_(d) {
     if (!(tien > 0) || tien > 50000000) return { error: 'Số tiền chưa đúng.' };
     if (!ngay || String(d.ngay) > ymd_(new Date())) return { error: 'Ngày thu chưa đúng.' };
     if (hd && !/^\d{1,6}$/.test(hd)) return { error: 'Số hoá đơn chỉ gồm chữ số.' };
-    var ss = sh.getParent(), th = ss.getSheetByName('KHOAN THU'), rows = thuRows_(ss), ten = old.ten.trim();
+    var ss = sh.getParent(), nhap = String(d.nhap || '').trim(), nhapTen = clean_(d.nhapTen || nhap, 40);   /* nhap: tên gốc ở SETTING để kiểm tra; nhapTen: tên hiển thị (office/ten-vp.js) */
+    if (!rowsOf_(ss, 'SETTING', 10, 2).some(function (r) { return r[9].trim() && r[9].trim() === nhap; })) return { error: 'Chưa chọn người nhập hoá đơn.' };
+    var th = ss.getSheetByName('KHOAN THU'), rows = thuRows_(ss), ten = old.ten.trim();
     if (!d.force) {
       var q = [];
       /* bấm 2 lần, hoặc đã nhập tay trong file rồi: hỏi lại trước khi ghi */
@@ -1109,10 +1121,11 @@ function hsPay_(d) {
     var at = lastFilled_(rows, [0, 1, 2, 3, 4, 5, 6, 7]) + 1;
     if (at > 2) th.getRange(at - 1, 1, 1, 8).copyTo(th.getRange(at, 1, 1, 8), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
     th.getRange(at, 1, 1, 8).setValues([[ngay, clean_(d.nguoi, 80), sh.getRange(row, 3).getValue(), sh.getRange(row, 8).getValue(), Math.max(0, old.con), tien, hd ? +hd : '', clean_(d.dc, 200)]]);
+    th.getRange(at, thuWho_(th, true)).setValue(nhapTen);
     var N = sh.getRange(row, 14), O = sh.getRange(row, 15), F = feeFormula_(row), hand = !N.getFormula() && String(N.getValue()) !== '';
     if (!N.getFormula() && !hand) N.setFormula(F[14]);
     if (!O.getFormula() && String(O.getValue()) === '') O.setFormula(F[15]);
-    return { from: '', to: vnd_(tien) + (hd ? ' · HĐ ' + hd : '') + ' · KHOAN THU dòng ' + at, note: hand ? 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự cộng.' : '' };
+    return { from: '', to: vnd_(tien) + (hd ? ' · HĐ ' + hd : '') + ' · KHOAN THU dòng ' + at + ' · ' + nhapTen + ' nhập', note: hand ? 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự cộng.' : '' };
   });
 }
 function hsFee_(d) {
