@@ -42,6 +42,8 @@ MOCK = {
     'grf-ket-b': _lr('ket', 7, 8, 9),
     'grf-ket-c': _lr('ket', 10, 11, 12),
     'pet-a': _t('pet', (29, 1)),
+    'pet-b': _t('pet', (29, 2)),
+    'pet-c': _t('pet', (29, 3)),
 }
 
 
