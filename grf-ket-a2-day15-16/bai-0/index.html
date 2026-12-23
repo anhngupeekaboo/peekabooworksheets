@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF KET A2 · Day 15–16</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài / Tải PDF</button></div>
@@ -21,14 +22,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET A2 · DAY 15–16 · EXAM BOOSTER WS2</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">23 từ R6 + R7 · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 23 từ</h2>
@@ -42,7 +38,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["grandmother", "noun", "your mother's or father's mother", "bà", "My grandmother is 80 years old.", "R6 + R7"], ["cousin", "noun", "the child of your aunt or uncle", "anh/chị/em họ", "My cousin lives in Da Nang.", "R6 + R7"], ["granddaughter", "noun", "the daughter of your son or daughter", "cháu gái (của ông bà)", "She is my grandparents' only granddaughter.", "R6 + R7"], ["nephew", "noun", "the son of your brother or sister", "cháu trai (con của anh chị em)", "My aunt took her nephew to the zoo.", "R6 + R7"], ["uncle", "noun", "the brother of your mother or father", "chú, bác, cậu", "My uncle is a doctor.", "R6 + R7"], ["aunt", "noun", "the sister of your mother or father", "cô, dì, bác gái", "My aunt makes great cakes.", "R6 + R7"], ["full name", "noun", "your first name and family name", "họ và tên đầy đủ", "Please write your full name.", "R6 + R7"], ["date of birth", "noun", "the day you were born", "ngày sinh", "What's your date of birth?", "R6 + R7"], ["address", "noun", "the number and street where you live", "địa chỉ", "What's your address?", "R6 + R7"], ["phone number", "noun", "the numbers you call to speak to someone", "số điện thoại", "Can I have your phone number?", "R6 + R7"], ["wedding", "noun", "a party when two people get married", "đám cưới", "My cousin's wedding is in June.", "R6 + R7"], ["invitation", "noun", "when you ask someone to come to a party or event", "lời mời, thiệp mời", "Thanks for the invitation to your party.", "R6 + R7"], ["gloves", "noun", "you wear these on your hands when it's cold", "găng tay", "Wear your gloves, it's cold.", "R6 + R7"], ["scarf", "noun", "you wear this around your neck", "khăn quàng cổ", "She's wearing a red scarf.", "R6 + R7"], ["T-shirt", "noun", "a shirt with short sleeves", "áo phông", "I bought a new T-shirt.", "R6 + R7"], ["jeans", "noun", "trousers made of blue cotton", "quần bò", "He always wears jeans.", "R6 + R7"], ["trainers", "noun", "shoes for sport", "giày thể thao", "Wear your trainers for PE.", "R6 + R7"], ["cap", "noun", "a soft hat", "mũ lưỡi trai", "He's wearing a baseball cap.", "R6 + R7"], ["jacket", "noun", "a short coat", "áo khoác", "Take a jacket, it's windy.", "R6 + R7"], ["belt", "noun", "you wear this around your waist", "thắt lưng", "These jeans need a belt.", "R6 + R7"], ["tie", "noun", "a long thin piece of cloth men wear with a shirt", "cà vạt", "Dad wears a tie to work.", "R6 + R7"], ["swimming costume", "noun", "what you wear to swim", "đồ bơi", "Don't forget your swimming costume.", "R6 + R7"], ["jumper", "noun", "a warm top made of wool", "áo len", "Grandma made me a jumper.", "R6 + R7"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f475,1f466,1f467,1f466,1f468,1f469,1f194,1f382,2709-fe0f,1f4f1,1f48d,2709-fe0f,1f9e4,1f9e3,1f455,1f456,1f45f,1f9e2,1f9e5,,1f454,1fa71,1f9f6');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

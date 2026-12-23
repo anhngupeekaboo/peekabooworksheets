@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day18.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day18.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 18 · Test 1</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -23,13 +24,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu ví dụ. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Synonyms / Paraphrase – bài đọc ↔ câu hỏi</h2>
@@ -41,7 +38,7 @@
 <script>
 const V=[["catch yourself doing", "phrase", "to suddenly notice that you are doing something", "bất chợt thấy mình đang làm gì", "People often catch themselves singing while having a shower.", "P1"], ["effect", "noun", "a change that something causes", "tác động, ảnh hưởng", "We still have to understand a lot about the effects of music on our brain.", "P1"], ["alike", "adverb", "in the same way; both", "như nhau, cả hai", "It is good for our mind and our body alike.", "P1"], ["sing along", "phrasal verb", "to sing together with music you are listening to", "hát theo", "You feel like singing along when you listen to a song.", "P2"], ["lonely", "adjective", "sad because you are alone", "cô đơn", "It makes you feel less lonely.", "P2"], ["cheer", "verb", "to shout to show you like something", "cổ vũ, reo hò", "Cheering at your favourite pop star's concert.", "P2"], ["communication", "noun", "sharing ideas and feelings with other people", "sự giao tiếp", "Singing is communication.", "P2"], ["crowd", "noun", "a large group of people", "đám đông", "Singing in a group in front of a crowd builds confidence.", "P3"], ["confidence", "noun", "the feeling that you can do things well", "sự tự tin", "Singing in a group builds confidence.", "P3"], ["choir", "noun", "a group of people who sing together", "dàn hợp xướng", "Joining a choir can decrease anxiety.", "P3"], ["decrease", "verb", "to become or make something smaller", "giảm", "Joining a choir can decrease anxiety in depressed patients.", "P3"], ["anxiety", "noun", "a feeling of worry and fear", "sự lo âu", "Joining a choir can decrease anxiety.", "P3"], ["depressed", "adjective", "very unhappy for a long time", "trầm cảm, chán nản", "It can decrease anxiety in depressed patients.", "P3"], ["focus on", "phrasal verb", "to give all your attention to something", "tập trung vào", "You must focus on what you are doing.", "P3"], ["stressful", "adjective", "making you feel worried and nervous", "căng thẳng", "Singing stops you being worried about stressful situations.", "P3"], ["speech", "noun", "the ability to speak", "khả năng nói, lời nói", "Singing can also improve speech development.", "P4"], ["regularly", "adverb", "often and at regular times", "thường xuyên", "Children learn to speak faster if they regularly sing.", "P4"], ["tune", "noun", "a series of musical notes; a melody", "giai điệu", "You need to remember words and tunes.", "P4"], ["pronunciation", "noun", "the way you say words", "cách phát âm", "It makes your pronunciation sound more natural.", "P4"], ["physical", "adjective", "connected with the body", "thuộc về thể chất", "You can improve your physical health when you sing.", "P5"], ["breathe", "verb", "to take air into your body and let it out", "thở", "You need to breathe properly.", "P5"], ["oxygen", "noun", "the gas in the air that we need to live", "khí ô-xy", "You take in more oxygen.", "P5"], ["illness", "noun", "a disease or a time of being sick", "bệnh tật", "Your body is stronger against illnesses.", "P5"], ["take up", "phrasal verb", "to start doing a new hobby or activity", "bắt đầu (một sở thích)", "If you decide to take up a new hobby…", "P5"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/',',,1f46f,1f3b6,1f9cd,1f4e3,1f4ac,1f465,1f4aa,1f3b6,2b07-fe0f,1f61f,1f612,1f3af,1f624,1f4ac,1f501,1f3b5,1f3a4,1f4aa,1fac1,1f4a8,1f912,','056f82dc6069,c2364be50e98,be532d341eb1,ab1e9d66411a,1c7755748083,1eef8777d651,22dd4fa5f16b,1970acc243ca,ea37ff067853,f9932056a6db,fa49d4457690,11b22fb381f0,9dfa9598e821,2c4586c7929f,0fb77ce8fc08,2d9c79044a16,c740354a77b8,fa0cfe2c9200,144ae29ca323,a5063a2b5629,6a41b04160c3,6881efbf7b1d,41c580cf6ff1,aaa004cf5a64');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

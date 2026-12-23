@@ -14,19 +14,45 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 KET A · Day 10-11</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET A · DAY 10-11</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">25 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "painting (n.)", "aud": "../assets/tts/1c4b34a4312c.mp3"}, "b": {"t": "A picture made with paint (bức tranh; tranh vẽ)"}}, {"a": {"t": "painter (n.)", "aud": "../assets/tts/d05f9869be14.mp3"}, "b": {"t": "A person who paints pictures (họa sĩ)"}}, {"a": {"t": "competition (n.)", "aud": "../assets/tts/8c8c1784a9a3.mp3"}, "b": {"t": "An event in which people try to win (cuộc thi)"}}, {"a": {"t": "enter a competition (phr.)", "aud": "../assets/tts/6642f3bdd6b3.mp3"}, "b": {"t": "To take part in a competition (tham gia một cuộc thi)"}}, {"a": {"t": "brush (n.)", "aud": "../assets/tts/664e452b56ab.mp3"}, "b": {"t": "A tool used for painting (cọ vẽ)"}}, {"a": {"t": "fantastic (adj.)", "aud": "../assets/tts/3993527c8f24.mp3"}, "b": {"t": "Very good or excellent (tuyệt vời)"}}, {"a": {"t": "come first (phr.)", "aud": "../assets/tts/77c6e4fae89c.mp3"}, "b": {"t": "To get the first place in a competition (đạt giải nhất)"}}, {"a": {"t": "website (n.)", "aud": "../assets/tts/6286677c3057.mp3"}, "b": {"t": "A place on the internet with information or pictures (trang web)"}}, {"a": {"t": "countryside (n.)", "aud": "../assets/tts/c6d8e5c5e4bf.mp3"}, "b": {"t": "Land outside towns and cities (vùng nông thôn)"}}, {"a": {"t": "nature (n.)", "aud": "../assets/tts/30ecb0fd52f6.mp3"}, "b": {"t": "The natural world, including plants and animals (thiên nhiên)"}}, {"a": {"t": "building (n.)", "aud": "../assets/tts/4987dc607418.mp3"}, "b": {"t": "A structure such as a house, school or office (tòa nhà; công trình)"}}, {"a": {"t": "advice (n.)", "aud": "../assets/tts/e1a1f7446e54.mp3"}, "b": {"t": "An opinion about what someone should do (lời khuyên)"}}, {"a": {"t": "get better (phr.)", "aud": "../assets/tts/eb05ca1d5c94.mp3"}, "b": {"t": "To improve or become better at something (tiến bộ; trở nên tốt hơn)"}}, {"a": {"t": "famous (adj.)", "aud": "../assets/tts/618dc4c89071.mp3"}, "b": {"t": "Known by many people (nổi tiếng)"}}, {"a": {"t": "difficult (adj.)", "aud": "../assets/tts/941c7c9a8b19.mp3"}, "b": {"t": "Not easy to do or understand (khó)"}}, {"a": {"t": "afraid (adj.)", "aud": "../assets/tts/2125a00358ee.mp3"}, "b": {"t": "Feeling fear or worry (sợ; lo ngại)"}}, {"a": {"t": "attractive (adj.)", "aud": "../assets/tts/446516331656.mp3"}, "b": {"t": "Nice to look at (hấp dẫn; ưa nhìn)"}}, {"a": {"t": "well-known (adj.)", "aud": "../assets/tts/5a762cc951bc.mp3"}, "b": {"t": "Known by many people (nổi tiếng; được biết đến rộng rãi)"}}, {"a": {"t": "glad (adj.)", "aud": "../assets/tts/e93e1776a255.mp3"}, "b": {"t": "Happy about something (vui; mừng)"}}, {"a": {"t": "correct (adj.)", "aud": "../assets/tts/d13d5b2287c5.mp3"}, "b": {"t": "Right; without mistakes (đúng; chính xác)"}}, {"a": {"t": "be interested in (phr.)", "aud": "../assets/tts/b64fad0a3e2e.mp3"}, "b": {"t": "To want to know about or take part in something (quan tâm; hứng thú với)"}}, {"a": {"t": "be good at (phr.)", "aud": "../assets/tts/3407ad71253b.mp3"}, "b": {"t": "To do something well (giỏi về)"}}, {"a": {"t": "be bad at (phr.)", "aud": "../assets/tts/60908ac73f06.mp3"}, "b": {"t": "To be unable to do something well (kém về)"}}, {"a": {"t": "free time (n. phr.)", "aud": "../assets/tts/af26d398d320.mp3"}, "b": {"t": "Time when you do not have to work or study (thời gian rảnh)"}}, {"a": {"t": "once a week (adv. phr.)", "aud": "../assets/tts/c6ddd436f6c8.mp3"}, "b": {"t": "One time every week (mỗi tuần một lần)"}}]);
+PKFlash('m',[{"w": "painting", "p": "noun", "d": "a picture made with paint", "vi": "bức tranh; tranh vẽ", "pic": "1f3a8", "a": "36f2a10c9a79", "ad": "032ac01df606"},
+{"w": "painter", "p": "noun", "d": "a person who paints pictures", "vi": "họa sĩ", "pic": "1f3a8", "a": "32562db2022a", "ad": "742b79b9d735"},
+{"w": "competition", "p": "noun", "d": "an event in which people try to win", "vi": "cuộc thi", "pic": "1f3c6", "a": "1b44f6ddeeb8", "ad": "20036b53b8a3"},
+{"w": "enter a competition", "p": "phrase", "d": "to take part in a competition", "vi": "tham gia một cuộc thi", "pic": "1f3c6", "a": "da9b15a35cc4", "ad": "bd2eb92af19e"},
+{"w": "brush", "p": "noun", "d": "a tool used for painting", "vi": "cọ vẽ", "pic": "1f58c-fe0f", "a": "0f4451057240", "ad": "d33123f8036d"},
+{"w": "fantastic", "p": "adjective", "d": "very good or excellent", "vi": "tuyệt vời", "pic": "1f929", "a": "3be18d81b31f", "ad": "941d681e1bec"},
+{"w": "come first", "p": "phrase", "d": "to get the first place in a competition", "vi": "đạt giải nhất", "pic": "1f3c6", "a": "d7595e0b81d9", "ad": "073c4a0d9f0e"},
+{"w": "website", "p": "noun", "d": "a place on the internet with information or pictures", "vi": "trang web", "pic": "1f310", "a": "3ab3e0b020a6", "ad": "e0815305e8cb"},
+{"w": "countryside", "p": "noun", "d": "land outside towns and cities", "vi": "vùng nông thôn", "pic": "1f33e", "a": "82bf7e0dd047", "ad": "93ef39d268e6"},
+{"w": "nature", "p": "noun", "d": "the natural world, including plants and animals", "vi": "thiên nhiên", "pic": "1f343", "a": "a5197f10266a", "ad": "9ebcc3c256f4"},
+{"w": "building", "p": "noun", "d": "a structure such as a house, school or office", "vi": "tòa nhà; công trình", "pic": "1f3e2", "a": "b8114546a306", "ad": "8fa71604bdd4"},
+{"w": "advice", "p": "noun", "d": "an opinion about what someone should do", "vi": "lời khuyên", "pic": "1f4ac", "a": "8015f1d1fd4a", "ad": "dd230cffabda"},
+{"w": "get better", "p": "phrase", "d": "to improve or become better at something", "vi": "tiến bộ; trở nên tốt hơn", "pic": "1f603", "a": "e976613ff180", "ad": "50e9f8579ecd"},
+{"w": "famous", "p": "adjective", "d": "known by many people", "vi": "nổi tiếng", "pic": "1f31f", "a": "d923de9f6945", "ad": "f3d74a9a8072"},
+{"w": "difficult", "p": "adjective", "d": "not easy to do or understand", "vi": "khó", "pic": "1f9e9", "a": "d2a26f03aa5a", "ad": "d37b5a9b8476"},
+{"w": "afraid", "p": "adjective", "d": "feeling fear or worry", "vi": "sợ; lo ngại", "pic": "1f628", "a": "2ae3870908b4", "ad": "a84fe8571cc6"},
+{"w": "attractive", "p": "adjective", "d": "nice to look at", "vi": "hấp dẫn; ưa nhìn", "pic": "1f483", "a": "8ebc9baaf8ed", "ad": "a442ee9886d4"},
+{"w": "well-known", "p": "adjective", "d": "known by many people", "vi": "nổi tiếng; được biết đến rộng rãi", "pic": "1f31f", "a": "d5f0fc2c7798", "ad": "f3d74a9a8072"},
+{"w": "glad", "p": "adjective", "d": "happy about something", "vi": "vui; mừng", "pic": "1f603", "a": "3d95672b7ca9", "ad": "008b235394a1"},
+{"w": "correct", "p": "adjective", "d": "right; without mistakes", "vi": "đúng; chính xác", "pic": "2705", "a": "3179a65eff25", "ad": "ce388744d0c3"},
+{"w": "be interested in", "p": "phrase", "d": "to want to know about or take part in something", "vi": "quan tâm; hứng thú với", "pic": "1f913", "a": "6e80385755e2", "ad": "e1795345a039"},
+{"w": "be good at", "p": "phrase", "d": "to do something well", "vi": "giỏi về", "pic": "1f44d", "a": "f44922b0d7b8", "ad": "53779296e487"},
+{"w": "be bad at", "p": "phrase", "d": "to be unable to do something well", "vi": "kém về", "pic": "1f44e", "a": "1cdd85f2a154", "ad": "534a91e5bf42"},
+{"w": "free time", "p": "noun phrase", "d": "time when you do not have to work or study", "vi": "thời gian rảnh", "pic": "1f6cb-fe0f", "a": "c6871ef69a12", "ad": "43da6e0b9ac4"},
+{"w": "once a week", "p": "phrase", "d": "one time every week", "vi": "mỗi tuần một lần", "pic": "1f4c5", "a": "b8cfcd4adb5a", "ad": "3a0a16848c98"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>

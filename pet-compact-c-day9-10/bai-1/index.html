@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 9–10</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -21,14 +22,9 @@
 <header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET C · DAY 9–10 · BÀI 1</span><h1>Vocabulary – Flashcards</h1><p>12 từ · holidays &amp; staycations · audio giọng Anh</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 12 từ</h2>
@@ -43,7 +39,7 @@ PK.zoom&&PK.zoom();
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["destination", "noun", "the place you are travelling to", "điểm đến", "Da Nang is a popular holiday destination.", "Holiday"], ["sightseeing", "noun", "visiting famous places as a tourist", "tham quan", "We went sightseeing in the old town.", "Holiday"], ["tourist attraction", "noun", "a place tourists like to visit", "điểm thu hút khách du lịch", "The bridge is a famous tourist attraction.", "Holiday"], ["abroad", "adverb", "in or to another country", "ở / ra nước ngoài", "Have you ever been abroad?", "Holiday"], ["staycation", "noun", "a holiday spent at home, visiting local places", "kỳ nghỉ tại nhà", "We had a staycation this summer.", "Holiday"], ["theme park", "noun", "a big park with rides and games", "công viên giải trí", "The theme park has a huge rollercoaster.", "Holiday"], ["monument", "noun", "an old building or statue that is important", "đài tưởng niệm, di tích", "There are many monuments in Hue.", "Holiday"], ["expenses", "noun", "money you spend on something", "chi phí", "Travelling expenses are low.", "Money"], ["waste time", "phrase", "to use time badly", "lãng phí thời gian", "You waste a lot of time travelling.", "Holiday"], ["end up", "phrasal verb", "to finally be in a situation you didn't plan", "rốt cuộc lại", "We ended up staying at home.", "Holiday"], ["unless", "conjunction", "if … not", "trừ khi", "We won't go unless it's sunny.", "Conditionals"], ["vital", "adjective", "very important", "cực kỳ quan trọng", "It's vital to plan your trip.", "Holiday"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f5fa-fe0f,1f5fd,1f3a1,1f30d,1f9f3,1f3a1,1f3db-fe0f,1f4b0,23f0,,,2757');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">🏠 PET A · Day 23–24</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -21,14 +22,9 @@
 <header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET A · DAY 23–24 · BÀI 1</span><h1>Vocabulary – Flashcards</h1><p>14 từ · travel &amp; visiting friends · audio giọng Anh</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 14 từ</h2>
@@ -43,7 +39,7 @@ PK.zoom&&PK.zoom();
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["flight", "noun", "a journey in a plane", "chuyến bay", "My flight leaves at 9 a.m.", "Travel"], ["land", "verb", "to arrive on the ground after flying", "hạ cánh", "What time does your plane land?", "Travel"], ["arrive", "verb", "to get to a place", "đến nơi", "We arrived in London at midnight.", "Travel"], ["luggage", "noun", "the bags you take on a journey", "hành lý", "Don't forget your luggage!", "Travel"], ["sightseeing", "noun", "visiting famous places as a tourist", "tham quan", "We went sightseeing in the city.", "Travel"], ["stay", "noun", "a period of time you spend somewhere", "thời gian lưu lại", "Enjoy your stay!", "Travel"], ["pick (someone) up", "phrasal verb", "to collect someone in a car", "đón (ai)", "Dad will pick you up from the airport.", "Travel"], ["either … or", "phrase", "used to show a choice between two things", "hoặc … hoặc", "We could either eat out or stay at home.", "Email"], ["prefer", "verb", "to like one thing more than another", "thích hơn", "I prefer Japanese food to Italian food.", "Email"], ["explain", "verb", "to give reasons or details", "giải thích", "Explain why you prefer it.", "Email"], ["can't wait", "phrase", "to be very excited about something", "rất mong chờ", "I can't wait to see you!", "Email"], ["as well", "phrase", "also, too", "cũng", "I'm happy as well.", "Email"], ["palace", "noun", "a large house where a king or queen lives", "cung điện", "We visited Buckingham Palace.", "London"], ["musical", "noun", "a play or film with songs", "nhạc kịch", "I'd love to see a musical in London.", "London"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','2708-fe0f,2708-fe0f,1f6ec,1f9f3,1f5fd,1f9cd,1f697,1f937,2764-fe0f,1f469-200d-1f3eb,1f603,2795,1f3f0,1f3b5');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

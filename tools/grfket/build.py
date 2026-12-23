@@ -407,11 +407,13 @@ def build(lv, b, audio, pdfjobs):
 
 if __name__ == '__main__':
     lvs = [a for a in sys.argv[1:] if a in LV_NAME] or list(LV_NAME)
+    made = []
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
     pj = [] if '--pdf' in sys.argv else None
     for lv in lvs:
         if not os.path.exists(os.path.join(HERE, f'data_{lv}.py')): continue
         for b in load(lv):
             if only and only != 'day' + b['days']: continue
-            build(lv, b, '--audio' in sys.argv, pj)
+            build(lv, b, '--audio' in sys.argv, pj); made.append(slug(lv, b))
+    if made: subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *made], check=True)  # thẻ 2 mặt dùng chung
     if pj: build_pdfs(pj)

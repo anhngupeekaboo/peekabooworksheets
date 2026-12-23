@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF KET A2 · Day 23–24</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài / Tải PDF</button></div>
@@ -21,14 +22,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET A2 · DAY 23–24 · EXAM BOOSTER WS2</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">20 từ R3-L3-R4-L4 · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 20 từ</h2>
@@ -42,7 +38,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["climb", "verb", "to go up something using your hands and feet", "leo, trèo", "We climbed to the top of the hill.", "R3-L3-R4-L4"], ["rainforest", "noun", "a forest in a hot place where it rains a lot", "rừng mưa nhiệt đới", "Many animals live in the rainforest.", "R3-L3-R4-L4"], ["equipment", "noun", "the things you need to do an activity", "dụng cụ, thiết bị", "Bring your sports equipment on Friday.", "R3-L3-R4-L4"], ["trip", "noun", "a short journey to visit a place", "chuyến đi", "We went on a school trip to the museum.", "R3-L3-R4-L4"], ["group", "noun", "some people together", "nhóm", "We walked in a group of ten.", "R3-L3-R4-L4"], ["experience", "noun", "something that happens to you", "trải nghiệm", "It was an amazing experience.", "R3-L3-R4-L4"], ["download", "verb", "to copy something from the internet to your computer", "tải xuống", "I downloaded the song.", "R3-L3-R4-L4"], ["internet", "noun", "the system that links computers around the world", "mạng internet", "I found the information on the internet.", "R3-L3-R4-L4"], ["digital camera", "noun", "a camera that saves photos on a card", "máy ảnh kỹ thuật số", "I took the photos with a digital camera.", "R3-L3-R4-L4"], ["keyboard", "noun", "an electric piano", "đàn phím điện", "I'm learning to play the keyboard.", "R3-L3-R4-L4"], ["emails", "noun", "messages you send by computer", "thư điện tử", "I check my emails every morning.", "R3-L3-R4-L4"], ["website", "noun", "pages on the internet about one thing", "trang web", "The school has a new website.", "R3-L3-R4-L4"], ["drum", "noun", "a round instrument you hit", "cái trống", "He hit the drum very loudly.", "R3-L3-R4-L4"], ["musician", "noun", "a person who plays music", "nhạc sĩ, nhạc công", "She wants to be a musician.", "R3-L3-R4-L4"], ["practice", "noun", "doing something again and again to get better", "buổi luyện tập", "Band practice is at 5 p.m.", "R3-L3-R4-L4"], ["record", "verb", "to put music or sound on a CD or computer", "thu âm", "The band recorded a new song.", "R3-L3-R4-L4"], ["concert", "noun", "a show where people play music", "buổi hòa nhạc", "We went to a concert in the park.", "R3-L3-R4-L4"], ["ticket", "noun", "a piece of paper that lets you enter or travel", "vé", "How much is a ticket?", "R3-L3-R4-L4"], ["funny", "adj", "it makes you laugh", "buồn cười", "He told a funny story.", "R3-L3-R4-L4"], ["strange", "adj", "unusual, not normal", "lạ, kỳ lạ", "I heard a strange noise.", "R3-L3-R4-L4"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1fa9c,1f33f,2699-fe0f,1f9f3,1f465,,2b07-fe0f,1f4bb,1f4f7,2328-fe0f,1f4e7,1f310,1f941,1f3b6,1f3b9,1f3a4,1f3a4,1f3ab,1f602,1f47e');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

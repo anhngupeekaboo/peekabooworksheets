@@ -14,19 +14,40 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Flyers A · Day 11</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS A · DAY 11</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">20 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "science", "aud": "../assets/tts/9bfeb0be7487.mp3"}, "b": {"t": "A school subject where you learn about plants, animals and the world (Môn Khoa học)"}}, {"a": {"t": "geography", "aud": "../assets/tts/af0d5d7d721f.mp3"}, "b": {"t": "A school subject where you learn about countries, places and maps (Môn Địa lý)"}}, {"a": {"t": "history", "aud": "../assets/tts/394287effbd3.mp3"}, "b": {"t": "A school subject where you learn about things that happened in the past (Môn Lịch sử)"}}, {"a": {"t": "languages", "aud": "../assets/tts/1a4de5536a45.mp3"}, "b": {"t": "School subjects where you learn to speak, read and write in other languages (Môn Ngoại ngữ)"}}, {"a": {"t": "maths", "aud": "../assets/tts/a330e45fcd8a.mp3"}, "b": {"t": "A school subject where you work with numbers (Môn Toán)"}}, {"a": {"t": "art", "aud": "../assets/tts/90a43d0e2034.mp3"}, "b": {"t": "A school subject where you draw and paint pictures (Môn Mỹ thuật)"}}, {"a": {"t": "midday", "aud": "../assets/tts/dd6509b110cc.mp3"}, "b": {"t": "Twelve o’clock in the middle of the day (Buổi trưa; 12 giờ trưa)"}}, {"a": {"t": "midnight", "aud": "../assets/tts/3170de6d7480.mp3"}, "b": {"t": "Twelve o’clock at night (Nửa đêm; 12 giờ đêm)"}}, {"a": {"t": "quarter past", "aud": "../assets/tts/0b63aad889b4.mp3"}, "b": {"t": "Fifteen minutes after an hour, for example, 7:15 (Hơn 15 phút (ví dụ: 7 giờ 15))"}}, {"a": {"t": "quarter to", "aud": "../assets/tts/e4c09243d81c.mp3"}, "b": {"t": "Fifteen minutes before the next hour, for example, 7:45 (Kém 15 phút (ví dụ: 8 giờ kém 15))"}}, {"a": {"t": "half past", "aud": "../assets/tts/be2eeccc9816.mp3"}, "b": {"t": "Thirty minutes after an hour, for example, 7:30 (Giờ rưỡi (ví dụ: 7 giờ 30))"}}, {"a": {"t": "timetable", "aud": "../assets/tts/f071b8c29c3c.mp3"}, "b": {"t": "A list that shows the times of lessons and activities (Thời khóa biểu)"}}, {"a": {"t": "break", "aud": "../assets/tts/b1b8a1748c10.mp3"}, "b": {"t": "A short time when you stop studying or working (Giờ nghỉ; giờ giải lao)"}}, {"a": {"t": "made of", "aud": "../assets/tts/2fa883a66c60.mp3"}, "b": {"t": "Used to say what material an object is made from when the material can still be recognised (Được làm bằng (chất liệu vẫn có thể nhận ra))"}}, {"a": {"t": "metal", "aud": "../assets/tts/7b0461c9154a.mp3"}, "b": {"t": "A hard material used to make things such as forks and necklaces (Kim loại)"}}, {"a": {"t": "paper", "aud": "../assets/tts/4ef7b21859d2.mp3"}, "b": {"t": "A thin material used for writing, drawing and making books (Giấy)"}}, {"a": {"t": "wood", "aud": "../assets/tts/a3834b69dae9.mp3"}, "b": {"t": "The hard material that comes from trees (Gỗ)"}}, {"a": {"t": "wool", "aud": "../assets/tts/c6f07b0af342.mp3"}, "b": {"t": "A soft material that comes from sheep and is used to make clothes (Len)"}}, {"a": {"t": "plastic", "aud": "../assets/tts/b8347d28d823.mp3"}, "b": {"t": "A light material used to make many everyday objects (Nhựa)"}}, {"a": {"t": "excellent", "aud": "../assets/tts/18425bc1d420.mp3"}, "b": {"t": "Very good; of a very high quality (Xuất sắc; rất tốt)"}}]);
+PKFlash('m',[{"w": "science", "p": "", "d": "a school subject where you learn about plants, animals and the world", "vi": "môn Khoa học", "pic": "1f9ea", "a": "b92336a2fb8a", "ad": "84a31c3d487c"},
+{"w": "geography", "p": "", "d": "a school subject where you learn about countries, places and maps", "vi": "môn Địa lý", "pic": "1f30d", "a": "b27c2f67af07", "ad": "0e6ce524a4e4"},
+{"w": "history", "p": "", "d": "a school subject where you learn about things that happened in the past", "vi": "môn Lịch sử", "pic": "1f3db-fe0f", "a": "66f79d8a6327", "ad": "be4860970e26"},
+{"w": "languages", "p": "", "d": "school subjects where you learn to speak, read and write in other languages", "vi": "môn Ngoại ngữ", "pic": "1f444", "a": "0265a28be8ae", "ad": "1f3a03a0002a"},
+{"w": "maths", "p": "", "d": "a school subject where you work with numbers", "vi": "môn Toán", "pic": "1f9ee", "a": "3529b24dfdbc", "ad": "fb8b1a34eefd"},
+{"w": "art", "p": "", "d": "a school subject where you draw and paint pictures", "vi": "môn Mỹ thuật", "pic": "1f3a8", "a": "4f468a6824d6", "ad": "ed9553af094b"},
+{"w": "midday", "p": "", "d": "twelve o’clock in the middle of the day", "vi": "buổi trưa; 12 giờ trưa", "pic": "1f55b", "a": "8dc90b4f3f6c", "ad": "5d6ec30c19a2"},
+{"w": "midnight", "p": "", "d": "twelve o’clock at night", "vi": "nửa đêm; 12 giờ đêm", "pic": "1f55b", "a": "62b487bc8482", "ad": "248ab8704c12"},
+{"w": "quarter past", "p": "", "d": "fifteen minutes after an hour, for example, 7:15", "vi": "hơn 15 phút (ví dụ: 7 giờ 15)", "pic": "1f552", "a": "90892dca178d", "ad": "1f5762fff45a"},
+{"w": "quarter to", "p": "", "d": "fifteen minutes before the next hour, for example, 7:45", "vi": "kém 15 phút (ví dụ: 8 giờ kém 15)", "pic": "1f558", "a": "ec644f7b0252", "ad": "da42749baf56"},
+{"w": "half past", "p": "", "d": "thirty minutes after an hour, for example, 7:30", "vi": "giờ rưỡi (ví dụ: 7 giờ 30)", "pic": "1f561", "a": "dfc2d13bd4b6", "ad": "e70373437d85"},
+{"w": "timetable", "p": "", "d": "a list that shows the times of lessons and activities", "vi": "thời khóa biểu", "pic": "1f4c5", "a": "774090334f44", "ad": "c75588dbf3d9"},
+{"w": "break", "p": "", "d": "a short time when you stop studying or working", "vi": "giờ nghỉ; giờ giải lao", "pic": "1f6cb-fe0f", "a": "4f9cac8dbc4c", "ad": "9c83f781332d"},
+{"w": "made of", "p": "", "d": "used to say what material an object is made from when the material can still be recognised", "vi": "được làm bằng (chất liệu vẫn có thể nhận ra)", "pic": "1f6e0-fe0f", "a": "6067738c5df7", "ad": "8e2e1a0f601c"},
+{"w": "metal", "p": "", "d": "a hard material used to make things such as forks and necklaces", "vi": "kim loại", "pic": "1f529", "a": "4963bb059132", "ad": "f9221a1c6cef"},
+{"w": "paper", "p": "", "d": "a thin material used for writing, drawing and making books", "vi": "giấy", "pic": "1f4c4", "a": "950593b1f42d", "ad": "726fb65f9d3a"},
+{"w": "wood", "p": "", "d": "the hard material that comes from trees", "vi": "gỗ", "pic": "1fab5", "a": "e8002c169040", "ad": "c99d9186141d"},
+{"w": "wool", "p": "", "d": "a soft material that comes from sheep and is used to make clothes", "vi": "len", "pic": "1f9f6", "a": "a7a60b68a618", "ad": "4d014d7baf7e"},
+{"w": "plastic", "p": "", "d": "a light material used to make many everyday objects", "vi": "nhựa", "pic": "1f964", "a": "141a29d54db6", "ad": "250a95b0097b"},
+{"w": "excellent", "p": "", "d": "very good; of a very high quality", "vi": "xuất sắc; rất tốt", "pic": "1f929", "a": "8065c9467260", "ad": "e61654f48cf2"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>

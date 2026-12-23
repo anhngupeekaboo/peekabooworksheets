@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">🏠 PET A · Day 7–8</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -21,14 +22,9 @@
 <header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET A · DAY 7–8 · BÀI 1</span><h1>Vocabulary – Flashcards</h1><p>14 từ · sport &amp; football · audio giọng Anh</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 14 từ</h2>
@@ -43,7 +39,7 @@ PK.zoom&&PK.zoom();
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["match", "noun", "a sports competition between two teams or players", "trận đấu", "We watched the football match on TV.", "Football"], ["pitch", "noun", "an area of grass where football is played", "sân bóng", "The players ran onto the pitch.", "Football"], ["referee", "noun", "the person who makes sure players follow the rules", "trọng tài", "The referee blew his whistle.", "Football"], ["score", "verb", "to get a goal or a point", "ghi bàn, ghi điểm", "She scored two goals.", "Football"], ["fan", "noun", "a person who loves a team or a sport", "người hâm mộ", "Thousands of fans were at the stadium.", "Football"], ["stadium", "noun", "a large place where people watch sport", "sân vận động", "The new stadium has 50,000 seats.", "Football"], ["championship", "noun", "a competition to find the best team or player", "giải vô địch", "They won the championship in 2010.", "Football"], ["rule", "noun", "something that tells you what you must or must not do", "luật", "You can't touch the ball with your hands – it's a rule.", "Football"], ["invent", "verb", "to make something new for the first time", "phát minh", "Who invented basketball?", "History"], ["ancient", "adjective", "very old, from a long time ago", "cổ đại, cổ xưa", "Ancient Chinese people played a game like football.", "History"], ["audience", "noun", "the people watching a film, show or game", "khán giả", "The audience clapped at the end.", "Films"], ["choice", "noun", "the act of deciding between things", "sự lựa chọn", "You have to make a choice.", "Films"], ["ending", "noun", "the last part of a story or film", "đoạn kết", "The film has a happy ending.", "Films"], ["release", "verb", "to make a film or song available to people", "phát hành, ra mắt", "The film was released in 2018.", "Films"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','26bd,26bd,1f9d1-200d-2696-fe0f,26bd,1f4e3,1f3df-fe0f,1f3c6,1f4dc,1f4a1,1f3db-fe0f,1f465,1f914,1f3ac,1f3ac');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

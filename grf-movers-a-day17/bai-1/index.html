@@ -14,19 +14,40 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Movers A · Day 17</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF MOVERS A · DAY 17</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">20 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "a scarf", "aud": "../assets/tts/ae3cd4aac4ad.mp3"}, "b": {"t": "A piece of cloth you wear around your neck — Khăn quàng cổ"}}, {"a": {"t": "a bowl", "aud": "../assets/tts/85202f7986bc.mp3"}, "b": {"t": "A round, deep dish for food — Cái bát / tô"}}, {"a": {"t": "cake", "aud": "../assets/tts/5d9ed89ebd57.mp3"}, "b": {"t": "A sweet food that people eat on birthdays or special days — Bánh ngọt"}}, {"a": {"t": "cheese", "aud": "../assets/tts/135d83d0c85e.mp3"}, "b": {"t": "A food made from milk — Phô mai"}}, {"a": {"t": "purple", "aud": "../assets/tts/160b304ee6cd.mp3"}, "b": {"t": "A colour made from red and blue — Màu tím"}}, {"a": {"t": "a guitar", "aud": "../assets/tts/37f164cbc9b4.mp3"}, "b": {"t": "A musical instrument with strings that you play with your fingers — Đàn ghi-ta"}}, {"a": {"t": "a hat", "aud": "../assets/tts/386d05820129.mp3"}, "b": {"t": "Something you wear on your head — Cái mũ"}}, {"a": {"t": "a robot", "aud": "../assets/tts/44aabfcc2947.mp3"}, "b": {"t": "A machine that can do some things by itself — Người máy / rô-bốt"}}, {"a": {"t": "a bottle", "aud": "../assets/tts/228791601fb7.mp3"}, "b": {"t": "A container used for holding water or other drinks — Cái chai"}}, {"a": {"t": "biggest", "aud": "../assets/tts/17dad31cdc13.mp3"}, "b": {"t": "The largest; bigger than all the others — Lớn nhất"}}, {"a": {"t": "a tiger", "aud": "../assets/tts/a4c7efc78aa3.mp3"}, "b": {"t": "A large wild animal with orange fur and black stripes — Con hổ"}}, {"a": {"t": "a dolphin", "aud": "../assets/tts/f02ede009be7.mp3"}, "b": {"t": "A clever sea animal that can swim and jump — Cá heo"}}, {"a": {"t": "clever", "aud": "../assets/tts/667d177bcdd4.mp3"}, "b": {"t": "Good at learning and understanding things — Thông minh"}}, {"a": {"t": "to swim", "aud": "../assets/tts/c2cd84c323ec.mp3"}, "b": {"t": "To move through water using your arms and legs — Bơi"}}, {"a": {"t": "the countryside", "aud": "../assets/tts/4f6f490b9d00.mp3"}, "b": {"t": "Land outside towns and cities, with fields and farms — Vùng nông thôn"}}, {"a": {"t": "cloudy", "aud": "../assets/tts/b6f88bed9a1f.mp3"}, "b": {"t": "When the sky has a lot of clouds — Nhiều mây"}}, {"a": {"t": "a jacket", "aud": "../assets/tts/299665823307.mp3"}, "b": {"t": "A short coat that you wear over your clothes — Áo khoác"}}, {"a": {"t": "a river", "aud": "../assets/tts/c3cef749fe3a.mp3"}, "b": {"t": "A long natural flow of water — Dòng sông"}}, {"a": {"t": "to climb", "aud": "../assets/tts/6ddb1c25b1a2.mp3"}, "b": {"t": "To go up something, using your hands and feet — Leo, trèo"}}, {"a": {"t": "to catch", "aud": "../assets/tts/62631669ca49.mp3"}, "b": {"t": "To take hold of something that is moving — Bắt, chụp lấy"}}]);
+PKFlash('m',[{"w": "a scarf", "p": "", "d": "A piece of cloth you wear around your neck", "vi": "khăn quàng cổ", "pic": "1f9e3", "a": "25b45b7a9e18", "ad": "53765ee91d41"},
+{"w": "a bowl", "p": "", "d": "A round, deep dish for food", "vi": "cái bát / tô", "pic": "1f963", "a": "cd01d5b65371", "ad": "cb4f1fee7c83"},
+{"w": "cake", "p": "", "d": "A sweet food that people eat on birthdays or special days", "vi": "bánh ngọt", "pic": "1f370", "a": "5ddc2ae17d5b", "ad": "b6225cdb5cd3"},
+{"w": "cheese", "p": "", "d": "A food made from milk", "vi": "phô mai", "pic": "1f9c0", "a": "bcef7a046258", "ad": "3d1f6360cc6b"},
+{"w": "purple", "p": "", "d": "You make this colour with red and blue", "vi": "màu tím", "pic": "1f7e3", "a": "afaed75406bd", "ad": "341255cde1c9"},
+{"w": "a guitar", "p": "", "d": "You play music on this with your fingers", "vi": "đàn ghi-ta", "pic": "1f3b8", "a": "93c062019315", "ad": "ef8672df9d21"},
+{"w": "a hat", "p": "", "d": "Something you wear on your head", "vi": "cái mũ", "pic": "1f3a9", "a": "0b07f30704f8", "ad": "e67c8961e5ac"},
+{"w": "a robot", "p": "", "d": "A machine that can do some things by itself", "vi": "người máy / rô-bốt", "pic": "1f916", "a": "3b2de667bf51", "ad": "439f89124b5b"},
+{"w": "a bottle", "p": "", "d": "You put water or juice in this", "vi": "cái chai", "pic": "1f37e", "a": "8877576aafa1", "ad": "665762be95ed"},
+{"w": "biggest", "p": "", "d": "Bigger than all the others", "vi": "lớn nhất", "pic": "1f418", "a": "87ee99a83f1b", "ad": "8883c5c2431e"},
+{"w": "a tiger", "p": "", "d": "A large wild animal with orange fur and black stripes", "vi": "con hổ", "pic": "1f42f", "a": "f3710ea5bd76", "ad": "1da507a83679"},
+{"w": "a dolphin", "p": "", "d": "A clever sea animal that can swim and jump", "vi": "cá heo", "pic": "1f42c", "a": "8b43ca82b250", "ad": "e1df62ac35ec"},
+{"w": "clever", "p": "", "d": "Good at learning and understanding things", "vi": "thông minh", "pic": "1f9e0", "a": "a31a61e94f37", "ad": "0f1401d0c61a"},
+{"w": "to swim", "p": "", "d": "To move in water with your arms and legs", "vi": "bơi", "pic": "1f3ca", "a": "07012498a40d", "ad": "8b25ddd31c73"},
+{"w": "the countryside", "p": "", "d": "Land outside towns and cities, with fields and farms", "vi": "vùng nông thôn", "pic": "1f33e", "a": "74c1b06a34a8", "ad": "996f607f6edd"},
+{"w": "cloudy", "p": "", "d": "When the sky has a lot of clouds", "vi": "nhiều mây", "pic": "1f325-fe0f", "a": "5a53260b3d6e", "ad": "3ec818b2900b"},
+{"w": "a jacket", "p": "", "d": "A short coat that you wear over your clothes", "vi": "áo khoác", "pic": "1f9e5", "a": "0fcbf0b43a68", "ad": "50c2b7cbb35a"},
+{"w": "a river", "p": "", "d": "A long line of water that goes to the sea", "vi": "dòng sông", "pic": "1f30a", "a": "67eeb0832210", "ad": "5a4a22bd9db5"},
+{"w": "to climb", "p": "", "d": "To go up something, using your hands and feet", "vi": "leo, trèo", "pic": "1fa9c", "a": "88f152c37b42", "ad": "2de6849ad9ac"},
+{"w": "to catch", "p": "", "d": "To take hold of something that is moving", "vi": "bắt, chụp lấy", "pic": "1f3a3", "a": "e14736133803", "ad": "78cfb314e025"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>

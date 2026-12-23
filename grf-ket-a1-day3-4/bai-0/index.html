@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF KET A1 · Day 3–4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài / Tải PDF</button></div>
@@ -21,14 +22,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET A1 · DAY 3–4 · EXAM BOOSTER WS1</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">22 từ R2 + L2 · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 22 từ</h2>
@@ -42,7 +38,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["desert", "noun", "a very dry, hot place with lots of sand", "sa mạc", "It hardly ever rains in the desert.", "R2 + L2"], ["field", "noun", "an area of grass, often on a farm", "cánh đồng", "There are cows in the field.", "R2 + L2"], ["forest", "noun", "a large area with a lot of trees", "khu rừng", "We went for a walk in the forest.", "R2 + L2"], ["island", "noun", "land with water all around it", "hòn đảo", "Phu Quoc is a beautiful island.", "R2 + L2"], ["lake", "noun", "a large area of water with land all around it", "hồ", "We swam in the lake.", "R2 + L2"], ["mountains", "noun", "very high hills", "núi, dãy núi", "We went walking in the mountains.", "R2 + L2"], ["plants", "noun", "living things that grow in the ground, like flowers", "cây cối", "Water the plants every day.", "R2 + L2"], ["river", "noun", "a long line of water that goes to the sea", "con sông", "The river goes through the city.", "R2 + L2"], ["insect", "noun", "a very small animal with six legs, like a bee", "côn trùng", "A bee is an insect.", "R2 + L2"], ["nature", "noun", "plants, animals and the world around us", "thiên nhiên", "I love being out in nature.", "R2 + L2"], ["photographer", "noun", "a person who takes photos as a job", "nhiếp ảnh gia", "The photographer took pictures of the birds.", "R2 + L2"], ["blog", "noun", "a website where someone writes about their life or ideas", "blog, nhật ký trên mạng", "She writes a blog about travel.", "R2 + L2"], ["autumn", "noun", "the season between summer and winter", "mùa thu", "The leaves fall in autumn.", "R2 + L2"], ["birthday", "noun", "the day you were born each year", "sinh nhật", "My birthday is in May.", "R2 + L2"], ["century", "noun", "100 years", "thế kỷ", "This house is from the 19th century.", "R2 + L2"], ["clock", "noun", "something on the wall that shows the time", "đồng hồ treo tường", "The clock in the kitchen is slow.", "R2 + L2"], ["diary", "noun", "a book where you write plans or what happened", "nhật ký, sổ lịch hẹn", "I write in my diary every night.", "R2 + L2"], ["evening", "noun", "the time between afternoon and night", "buổi tối", "What are you doing this evening?", "R2 + L2"], ["weekly", "adj", "every week", "hằng tuần", "We have a weekly English test.", "R2 + L2"], ["yesterday", "adverb", "the day before today", "hôm qua", "I saw her yesterday.", "R2 + L2"], ["rent a boat", "phrase", "to pay to use a boat for a short time", "thuê thuyền", "We rented a boat on the lake.", "R2 + L2"], ["the weekend", "noun", "Saturday and Sunday", "cuối tuần", "What did you do at the weekend?", "R2 + L2"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f42a,1f331,1f333,1f3dd-fe0f,1f30a,26f0-fe0f,1fab4,1f30a,1f41d,1f343,1f4f7,1f4bb,1f342,1f382,1f3db-fe0f,1f570-fe0f,1f4d4,1f305,1f4c5,1f4c5,26f5,1f4c5');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

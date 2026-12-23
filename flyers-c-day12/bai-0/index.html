@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/day6.css?v=1">
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 12</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -17,14 +18,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 12 · READING PART 5 + LISTENING PART 4</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">20 từ vựng trong bài đọc và bài nghe · English definition + nghĩa tiếng Việt · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 20 từ</h2>
@@ -37,7 +33,7 @@
 <script>
 const V=[["racing car", "noun", "a fast car made for races (here: a toy one)", "xe đua", "My brother has got a red toy racing car.", "Reading"], ["silver", "adjective", "the colour of a shiny grey metal", "màu bạc", "She's got a silver bike.", "Reading"], ["missing", "adjective", "not in the usual place, so you can't find it", "bị mất, thất lạc", "One of my socks is missing!", "Reading"], ["cushion", "noun", "a soft thing you put on a chair or sofa", "cái gối tựa (trên ghế sofa)", "There are three cushions on our sofa.", "Reading"], ["ring", "verb", "to phone someone (past: rang)", "gọi điện", "I rang my grandma last night.", "Reading"], ["grass", "noun", "the green plant that covers gardens and parks", "cỏ", "The children are sitting on the grass.", "Reading"], ["nest", "noun", "the home a bird makes in a tree", "cái tổ (chim)", "There are three eggs in the nest.", "Reading"], ["climb", "verb", "to go up something using your hands and feet", "trèo, leo", "My cat likes climbing trees.", "Reading"], ["strange", "adjective", "different and surprising; not usual", "lạ, kỳ lạ", "I heard a strange noise in the kitchen.", "Reading"], ["lucky", "adjective", "having good things happen to you by chance", "may mắn", "You found your key? That's lucky!", "Reading"], ["diary", "noun", "a book where you write what happens each day", "nhật ký", "I write in my diary every evening.", "Listening"], ["magazine", "noun", "a thin book with pictures and stories that comes out every week or month", "tạp chí", "Mum buys a comic magazine for me every week.", "Listening"], ["snack", "noun", "a small amount of food you eat between meals", "đồ ăn vặt", "I always take a snack to school.", "Listening"], ["hill", "noun", "a high area of land, smaller than a mountain", "ngọn đồi", "We walked up the hill to see the sunset.", "Listening"], ["countryside", "noun", "land outside towns and cities, with fields and farms", "vùng nông thôn", "My grandparents live in the countryside.", "Listening"], ["flour", "noun", "a white powder used to make bread and cakes", "bột mì", "You need flour, eggs and milk to make pancakes.", "Listening"], ["sauce", "noun", "a thick liquid you eat with food", "nước sốt", "I like pasta with tomato sauce.", "Listening"], ["storm", "noun", "very bad weather with strong wind and rain", "cơn bão, giông", "There was a big storm last night.", "Listening"], ["fog", "noun", "thick cloud near the ground that makes it hard to see", "sương mù", "We couldn't see the bridge in the fog.", "Listening"], ["circus", "noun", "a show with clowns, acrobats and sometimes animals", "rạp xiếc", "We saw funny clowns at the circus.", "Listening"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f3ce-fe0f,1f948,1f937,1f6cb-fe0f,1f4f1,1f33f,1faba,1fa9c,1f47e,1f340,1f4d4,1f4f0,1f96a,26f0-fe0f,1f33e,1f33e,1f96b,26c8-fe0f,1f32b-fe0f,1f3aa');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

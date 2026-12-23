@@ -127,3 +127,13 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 **Thẻ lớp** (`giaovien/cls.js`, dùng chung với `office/`): số buổi đã học / tổng (24 buổi Starters trở xuống, 30 buổi Movers trở lên; lớp theo lộ trình cũ khai ở `OLD`). Góc phải là ngày test speaking: nền đỏ = ô có chữ TEST trong Lịch dạy, viền đỏ có dấu ~ = ước tính theo mốc buổi 8/16/24/30.
 
 **📝 Viết phiếu nhận xét** (`giaovien/phieu.html`): phiếu hằng tháng của lớp. Nội dung học (Vocabulary, Grammar, Presentation) điền sẵn từ `giaovien/pnx/templates.json` theo level + chủ đề (chọn theo số buổi đã học), Worksheets từng tuần tự điền từ các tab "Tuần …" của sheet THỐNG KÊ (khớp họ tên + lớp). Giáo viên ghi nhận xét, bấm Lưu (tự lưu mỗi phút) → tab "📝 Phiếu nhận xét". Xem trước và tải PDF từng bé hoặc cả lớp; bản vẽ phiếu (`pnx/render.js`, `pnx/pdfwriter.js`, font, hình) lấy từ Peekaboo Report Card Designer. Thêm mẫu cho level mới: thêm vào `templates.json`. Sau khi sửa `assign/apps-script.gs` cần dán lại và Deploy → New version.
+
+## Flashcard 2 mặt (Movers → PET)
+
+Mọi bài flashcard từ Movers trở lên dùng chung `theme/flash.js` + `theme/flash.css`: mặt trước là từ vựng, mặt sau là ảnh, định nghĩa tiếng Anh và nghĩa tiếng Việt; chỉ đọc tiếng Anh.
+**👆 Tự lật** (bấm thẻ) hoặc **🔁 Lật tự động** (đọc từ → lật → đọc định nghĩa → thẻ sau), tốc độ 0.6× / 0.8× / 1× / 1.2× nhớ trên máy.
+
+- Trang mới làm theo kiểu cũ (`PK.flashcards`, `OW.flash`, `fcw`): chạy `python3 tools/flash/apply.py <thư mục>` để đổi sang thẻ mới. `tools/petcompact` và `tools/grfket` tự chạy bước này.
+- Ảnh của từ: `tools/flash/pics.txt` (mỗi dòng: emoji, rồi các từ; `từ~chữ` khi một từ có nhiều nghĩa, chọn theo chữ trong nghĩa tiếng Việt). Ảnh là Fluent Emoji 3D của Microsoft (MIT), trong `theme/fc/i/`; ảnh chưa có thì thêm `--emoji <thư mục webp>`.
+- Audio còn thiếu tự tạo bằng edge-tts vào `theme/fc/a/`.
+- Sửa `flash.js` hoặc `flash.css` thì tăng `?v=` trên các trang và `VER` trong `apply.py`.

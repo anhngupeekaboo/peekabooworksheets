@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF KET A1 · Day 1–2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài / Tải PDF</button></div>
@@ -21,14 +22,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET A1 · DAY 1–2 · EXAM BOOSTER WS1</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">23 từ R1 + L1 · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 23 từ</h2>
@@ -42,7 +38,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["popular", "adj", "liked by a lot of people", "phổ biến, được yêu thích", "This café is very popular with students.", "R1 + L1"], ["serve", "verb", "to give food or drinks to people", "phục vụ (đồ ăn, đồ uống)", "They serve breakfast until 10 a.m.", "R1 + L1"], ["available", "adj", "you can get it or use it now", "có sẵn", "Tickets are available at the door.", "R1 + L1"], ["healthy", "adj", "good for your body", "tốt cho sức khỏe", "Fruit is a healthy snack.", "R1 + L1"], ["appointment", "noun", "a time you arrange to see a doctor, dentist, etc.", "cuộc hẹn", "I have an appointment with the dentist at 3.", "R1 + L1"], ["hairdresser", "noun", "a person who cuts and washes hair", "thợ cắt tóc", "My mum goes to the hairdresser every month.", "R1 + L1"], ["pick up", "phrasal verb", "to go and collect someone or something", "đón (ai), lấy (đồ)", "Can you pick me up after school?", "R1 + L1"], ["snack", "noun", "a small amount of food between meals", "bữa ăn nhẹ", "I always have a snack at 4 o'clock.", "R1 + L1"], ["receipt", "noun", "a piece of paper that shows you paid for something", "hóa đơn, biên lai", "Keep the receipt if you want to change it.", "R1 + L1"], ["shop assistant", "noun", "a person who helps customers in a shop", "nhân viên bán hàng", "The shop assistant helped me find a size.", "R1 + L1"], ["cleaning", "noun", "making a place tidy and not dirty", "việc dọn dẹp", "I do the cleaning on Saturday morning.", "R1 + L1"], ["opening times", "noun", "the hours when a shop or place is open", "giờ mở cửa", "Check the opening times before you go.", "R1 + L1"], ["post office", "noun", "a place where you send letters and buy stamps", "bưu điện", "I posted the letter at the post office.", "R1 + L1"], ["platform", "noun", "where you wait for a train", "sân ga", "The train leaves from platform 4.", "R1 + L1"], ["dentist", "noun", "a doctor who looks after your teeth", "nha sĩ", "I go to the dentist twice a year.", "R1 + L1"], ["library", "noun", "a place where you can borrow books", "thư viện", "I borrowed three books from the library.", "R1 + L1"], ["museum", "noun", "a building where you can see old or interesting things", "viện bảo tàng", "We visited the history museum.", "R1 + L1"], ["sports centre", "noun", "a building where you can play sports", "trung tâm thể thao", "I play badminton at the sports centre.", "R1 + L1"], ["tourist information centre", "noun", "a place where visitors get maps and information", "trung tâm thông tin du lịch", "Ask for a map at the tourist information centre.", "R1 + L1"], ["return ticket", "noun", "a ticket to go and come back", "vé khứ hồi", "A return ticket to Hue, please.", "R1 + L1"], ["theatre", "noun", "a building where you watch plays", "nhà hát", "We saw a play at the theatre.", "R1 + L1"], ["hotel", "noun", "a building where you pay to sleep", "khách sạn", "We stayed in a hotel by the sea.", "R1 + L1"], ["borrow", "verb", "to take something and give it back later", "mượn", "Can I borrow your pen?", "R1 + L1"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f31f,1f37d-fe0f,2705,1f957,1f4c5,1f487,1f697,1f96a,1f9fe,1f6cd-fe0f,1f9f9,23f0,1f4ee,1f686,1f9b7,1f4da,1f3db-fe0f,1f3df-fe0f,1f5fa-fe0f,1f39f-fe0f,1f3ad,1f3e8,1f932');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

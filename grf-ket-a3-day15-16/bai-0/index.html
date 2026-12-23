@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF KET A3 · Day 15–16</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài / Tải PDF</button></div>
@@ -21,14 +22,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET A3 · DAY 15–16 · EXAM BOOSTER WS3</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">22 từ R6 + R7 · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 22 từ</h2>
@@ -42,7 +38,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["actor", "noun", "a person who acts in films or plays", "diễn viên", "He's a famous actor.", "R6 + R7"], ["channel", "noun", "a TV station", "kênh (TV)", "What's on the other channel?", "R6 + R7"], ["exhibition", "noun", "a show of art or other things for people to look at", "triển lãm", "There's an art exhibition at the museum.", "R6 + R7"], ["fan", "noun", "a person who likes a team or star very much", "người hâm mộ", "I'm a big fan of that band.", "R6 + R7"], ["movie", "noun", "a film", "bộ phim", "Let's go and see a movie.", "R6 + R7"], ["screen", "noun", "the flat part of a TV or computer", "màn hình", "The cinema has a huge screen.", "R6 + R7"], ["stage", "noun", "where actors stand in a theatre", "sân khấu", "The singer walked onto the stage.", "R6 + R7"], ["video games", "noun", "games you play on a computer or TV", "trò chơi điện tử", "He plays video games every evening.", "R6 + R7"], ["cinema", "noun", "a place where you watch films", "rạp chiếu phim", "We went to the cinema on Saturday.", "R6 + R7"], ["instead", "adverb", "in place of something else", "thay vào đó", "It rained, so we stayed home instead.", "R6 + R7"], ["storm", "noun", "very bad weather with strong wind and rain", "cơn bão", "There was a big storm last night.", "R6 + R7"], ["clouds", "noun", "grey or white things in the sky", "những đám mây", "There are dark clouds in the sky.", "R6 + R7"], ["fog", "noun", "thick cloud near the ground", "sương mù", "There was thick fog this morning.", "R6 + R7"], ["rain", "noun", "water that falls from the sky", "mưa", "The rain stopped at lunchtime.", "R6 + R7"], ["ice", "noun", "frozen water", "băng, đá", "Be careful, there's ice on the road.", "R6 + R7"], ["dry", "adj", "not wet", "khô", "The weather will be dry and sunny.", "R6 + R7"], ["sunny", "adj", "with a lot of sun", "có nắng", "It's a sunny day.", "R6 + R7"], ["thunder", "noun", "the loud noise in a storm", "sấm", "I heard thunder last night.", "R6 + R7"], ["wet", "adj", "covered with water", "ướt", "My clothes are wet.", "R6 + R7"], ["windy", "adj", "with a lot of wind", "nhiều gió", "It's too windy to play badminton.", "R6 + R7"], ["snow", "noun", "soft white ice that falls in winter", "tuyết", "The children played in the snow.", "R6 + R7"], ["hot", "adj", "very warm", "nóng", "It's very hot in summer.", "R6 + R7"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f3ac,1f4fa,1f3db-fe0f,1f4e3,1f3ac,1f4fa,1f3a4,1f3ae,1f3ac,,26c8-fe0f,2601-fe0f,1f32b-fe0f,1f327-fe0f,1f9ca,1f3dc-fe0f,2600-fe0f,26c8-fe0f,1f4a6,1fa81,2744-fe0f,1f525');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

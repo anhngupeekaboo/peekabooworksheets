@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day16.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day16.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 16 · Test 1</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -23,13 +24,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 1</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu trong đề. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Synonyms / Paraphrase – cùng ý, khác cách nói</h2>
@@ -41,7 +38,7 @@
 <script>
 const V=[["safety", "noun", "the state of being protected from danger", "sự an toàn", "For safety reasons, all visitors must receive a pass.", "R1"], ["visitor", "noun", "a person who comes to see a place or a person", "khách (đến thăm)", "All visitors, both children and adults, must receive a pass.", "R1"], ["pass", "noun", "an official card or paper that allows you to go into a place", "thẻ ra vào", "All visitors must receive a pass at the office.", "R1"], ["in order to", "phrase", "with the purpose of doing something", "để (làm gì)", "…must receive a pass in order to enter the school.", "R1"], ["access", "verb", "to go into a place", "vào, tiếp cận (một nơi)", "You may not access the school unless you have a pass.", "R1"], ["unless", "conjunction", "except if", "trừ khi", "You may not access the school unless you have a pass.", "R1"], ["medicine", "noun", "something you take when you are ill to make you better", "thuốc", "This medicine should be taken with plenty of water.", "R2"], ["plenty of", "phrase", "a lot of; more than enough", "nhiều", "This medicine should be taken with plenty of water.", "R2"], ["on an empty stomach", "phrase", "when you have not eaten any food", "khi bụng đói", "This medicine should be taken on an empty stomach.", "R2"], ["fare", "noun", "the money you pay to travel on a bus, train or taxi", "giá vé (xe, tàu)", "55p fare – no change given on the bus.", "R3"], ["change", "noun", "the money you get back when you pay more than the price", "tiền thối, tiền lẻ trả lại", "No change given on the bus.", "R3"], ["exact", "adjective", "completely correct, not more and not less", "chính xác, vừa đúng", "You must have the exact amount of money for the ticket.", "R3"], ["reminder", "noun", "a message that helps you remember something", "lời nhắc", "This is a reminder that you have a guitar class at 5pm today.", "R4"], ["ring back", "phrasal verb", "to phone someone who phoned you earlier", "gọi điện lại", "Please ring South Yard Studios back.", "R4"], ["reschedule", "verb", "to change the time or date of a planned event", "đổi lịch, dời lịch", "Ring us back if you need to reschedule.", "R4"], ["appointment", "noun", "an arrangement to meet someone at a particular time", "cuộc hẹn, lịch hẹn", "Don't forget that you have an appointment in the afternoon.", "R4"], ["console", "noun", "a machine for playing video games", "máy chơi game", "Toyama Game Console 3X – for sale.", "R5"], ["ship", "verb", "to send goods to a customer", "gửi hàng, giao hàng", "Ship in one day.", "R5"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f512,1f9d1-200d-1f91d-200d-1f9d1,1f3ab,,1f511,,1f48a,,,1f39f-fe0f,1f4b5,1f913,1f4cc,1f4f1,1f4c5,1f4c5,1f3ae,1f6a2','114f46b93f1a,3ff8a2ee073c,bfabdbeb3c54,479ef3993ae9,2e3de358868e,d7bf95d1bbfa,0c6ff45fd42e,23dbe6d69379,9c2ddd135eac,ce9824c7817c,d21dd8c58dcb,d6a774a6190f,9fcca6e54503,3d403149aa23,da84b9b1ccf3,1959dfe57414,3c339bb52c8f,59ae025d5f88');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

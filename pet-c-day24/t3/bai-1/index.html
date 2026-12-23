@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day24.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day24.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 24 · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu ví dụ. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Từ nối / Paraphrase – bài đọc ↔ câu A–H</h2>
@@ -40,7 +37,7 @@
 <script>
 const V=[["panic", "verb", "to suddenly feel so worried that you can't think clearly", "hoảng loạn", "Sienna no longer panics before a test.", "P1"], ["no longer", "phrase", "not now, although it was true before", "không còn nữa", "She no longer panics.", "P1"], ["take a deep breath", "phrase", "to breathe in a lot of air slowly", "hít thở sâu", "She simply takes a deep breath and focuses.", "G"], ["focus", "verb", "to give all your attention to something", "tập trung", "She takes a deep breath and focuses.", "G"], ["technique", "noun", "a special way of doing something", "kỹ thuật, phương pháp", "This is a simple, yet useful technique.", "P1"], ["benefit from", "verb", "to get something good from", "được lợi từ", "Teenagers can benefit from yoga.", "P2"], ["competitive", "adjective", "where people try hard to be better than others", "cạnh tranh", "The world is getting more competitive.", "P2"], ["water polo", "noun", "a ball game played in a swimming pool", "bóng nước", "She plays water polo five times a week.", "A"], ["on top of that", "phrase", "also; in addition", "thêm vào đó", "On top of that she has to do her homework.", "P2"], ["match", "noun", "a sports game between two teams", "trận đấu", "At weekends she plays matches.", "P2"], ["relax", "verb", "to rest and feel calm", "thư giãn", "I really need some time to relax.", "P2"], ["health benefit", "noun", "a good effect on your health", "lợi ích sức khỏe", "Yoga has lots of health benefits.", "P3"], ["regularly", "adverb", "often, at the same times", "thường xuyên, đều đặn", "If you do it regularly, it makes you fitter.", "C"], ["fit", "adjective", "healthy and strong", "khỏe mạnh, cân đối", "Yoga can make you fitter and stronger.", "C"], ["balance", "noun", "the ability to stay steady without falling", "sự thăng bằng", "It also improves balance.", "P3"], ["decrease", "verb", "to make something smaller or less", "giảm", "It decreases the chance of getting sick.", "P3"], ["reduce", "verb", "to make something less", "giảm bớt", "It reduces anxiety.", "P3"], ["anxiety", "noun", "a feeling of worry", "sự lo âu", "Yoga reduces anxiety.", "P3"], ["calm down", "phrasal verb", "to become less worried or excited", "bình tĩnh lại", "It allows them to calm down before a test.", "F"], ["stressful", "adjective", "making you feel worried", "căng thẳng", "Focus before any stressful event.", "F"], ["confident", "adjective", "sure about yourself", "tự tin", "Teens become more confident about their bodies.", "P4"], ["put on weight", "phrase", "to become heavier", "tăng cân", "Teenagers sometimes put on weight.", "E"], ["growth", "noun", "the process of getting bigger", "sự phát triển (cơ thể)", "They put on weight due to growth or stress.", "E"], ["prevent", "verb", "to stop something from happening", "ngăn ngừa", "Yoga can prevent weight gain.", "P4"], ["mental health", "noun", "the health of your mind", "sức khỏe tinh thần", "Yoga helps your physical and mental health.", "H"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f631,1f645,1f9d8,1f3af,2699-fe0f,1f91d,1f3c6,1f93d,2795,26bd,1f6cb-fe0f,1f957,1f501,1f4aa,2696-fe0f,2b07-fe0f,2b07-fe0f,1f61f,1f9d8,1f624,1f4aa,2696-fe0f,1f331,1f6ab,1f9e0','268d322630af,21716f5926d2,a5c6eb795598,2c4586c7929f,3121ca8077d1,4768e8c86026,3184a6762aff,d94f6c4e4846,1d0de168af0f,b96df5dfdd69,f0bd7e354aa0,d5c69d2e3f6d,b9ec594d2d61,31c0735a6101,f341160e234d,9c409225b768,6f8c76ca31b0,d7a27010781b,7077d1b7b5b4,70287b584328,f724223a4cf2,2589f0c9a507,cf72e0fc2b93,747d166bfbf9,61af8d755b15');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

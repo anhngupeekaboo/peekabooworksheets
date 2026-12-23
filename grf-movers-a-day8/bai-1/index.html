@@ -14,19 +14,40 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Movers A · Day 8</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF MOVERS A · DAY 8</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">20 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "beach", "aud": "../assets/tts/ccccf4b90b7e.mp3"}, "b": {"t": "An area of sand next to the sea — Bãi biển"}}, {"a": {"t": "boat", "aud": "../assets/tts/11935d081406.mp3"}, "b": {"t": "A small vehicle that travels on water — Thuyền; con thuyền"}}, {"a": {"t": "flag", "aud": "../assets/tts/8849416ea1ec.mp3"}, "b": {"t": "A piece of cloth with special colours or a picture, often on a pole — Lá cờ"}}, {"a": {"t": "farm", "aud": "../assets/tts/8acbd39da78a.mp3"}, "b": {"t": "A place where people grow food or keep animals — Trang trại"}}, {"a": {"t": "sheep", "aud": "../assets/tts/fe897e4a89fe.mp3"}, "b": {"t": "A farm animal with thick wool — Con cừu"}}, {"a": {"t": "field", "aud": "../assets/tts/d133553dca16.mp3"}, "b": {"t": "An area of land where people grow plants or keep animals — Cánh đồng"}}, {"a": {"t": "vegetables", "aud": "../assets/tts/bf9fe7a5d9e5.mp3"}, "b": {"t": "Plants such as carrots and potatoes that people eat — Rau củ"}}, {"a": {"t": "fruit tree", "aud": "../assets/tts/5cfac9c28b1e.mp3"}, "b": {"t": "A tree that grows fruit, such as apples or oranges — Cây ăn quả"}}, {"a": {"t": "library", "aud": "../assets/tts/eb7d248b13f3.mp3"}, "b": {"t": "A place where people can read or borrow books — Thư viện"}}, {"a": {"t": "park", "aud": "../assets/tts/0f345c3d4e9b.mp3"}, "b": {"t": "A public place with grass and trees where people can walk and play — Công viên"}}, {"a": {"t": "station", "aud": "../assets/tts/1c65c8481576.mp3"}, "b": {"t": "A place where trains stop and people get on or off — Nhà ga"}}, {"a": {"t": "sports centre", "aud": "../assets/tts/9bf04e5f2153.mp3"}, "b": {"t": "A place where people go to do sports and exercise — Trung tâm thể thao"}}, {"a": {"t": "cinema", "aud": "../assets/tts/e9b7ce942c97.mp3"}, "b": {"t": "A place where people go to watch films — Rạp chiếu phim"}}, {"a": {"t": "shopping centre", "aud": "../assets/tts/614075e4ad52.mp3"}, "b": {"t": "A large place with many shops inside — Trung tâm mua sắm"}}, {"a": {"t": "milkshake", "aud": "../assets/tts/1ee3f6c9e5ea.mp3"}, "b": {"t": "A cold, sweet drink made with milk — Sữa lắc"}}, {"a": {"t": "roller skates", "aud": "../assets/tts/844f69370207.mp3"}, "b": {"t": "Special boots with wheels that people use to skate — Giày trượt patin"}}, {"a": {"t": "map", "aud": "../assets/tts/660a1b1838c5.mp3"}, "b": {"t": "A picture that shows where places, roads or towns are — Bản đồ"}}, {"a": {"t": "headphones", "aud": "../assets/tts/f5c30614ec0a.mp3"}, "b": {"t": "Equipment worn over or in the ears to listen to sound — Tai nghe"}}, {"a": {"t": "swimming pool", "aud": "../assets/tts/0eae9b9420e2.mp3"}, "b": {"t": "A place filled with water where people can swim — Hồ bơi; bể bơi"}}, {"a": {"t": "pirate", "aud": "../assets/tts/c5346820ae22.mp3"}, "b": {"t": "A person in stories who sails on a ship and steals things — Cướp biển"}}]);
+PKFlash('m',[{"w": "beach", "p": "", "d": "An area of sand next to the sea", "vi": "bãi biển", "pic": "1f3d6-fe0f", "a": "48617412af62", "ad": "759a58bb3625"},
+{"w": "boat", "p": "", "d": "You travel on water in this", "vi": "thuyền; con thuyền", "pic": "26f5", "a": "2a50ddf9299c", "ad": "1f07643978c3"},
+{"w": "flag", "p": "", "d": "A piece of cloth with special colours or a picture, often on a pole", "vi": "lá cờ", "pic": "1f3c1", "a": "112f3a99b283", "ad": "09229287698a"},
+{"w": "farm", "p": "", "d": "A place where people grow food or keep animals", "vi": "trang trại", "pic": "1f69c", "a": "36a3bbe0659d", "ad": "c0e3dfa126dd"},
+{"w": "sheep", "p": "", "d": "A farm animal with thick wool", "vi": "con cừu", "pic": "1f411", "a": "6525f2e663e8", "ad": "365cbbdf5449"},
+{"w": "field", "p": "", "d": "An area of land where people grow plants or keep animals", "vi": "cánh đồng", "pic": "1f331", "a": "2da0b68df884", "ad": "81a11638cf49"},
+{"w": "vegetables", "p": "", "d": "Plants such as carrots and potatoes that people eat", "vi": "rau củ", "pic": "1f955", "a": "9cc860a01c99", "ad": "c671359c04a7"},
+{"w": "fruit tree", "p": "", "d": "A tree that grows fruit, such as apples or oranges", "vi": "cây ăn quả", "pic": "1f333", "a": "67a07ad01383", "ad": "d21f29f79227"},
+{"w": "library", "p": "", "d": "A place where people can read or borrow books", "vi": "thư viện", "pic": "1f4da", "a": "00299a408dc3", "ad": "79dc5d7a5a9f"},
+{"w": "park", "p": "", "d": "A public place with grass and trees where people can walk and play", "vi": "công viên", "pic": "1f333", "a": "ce4151ff856b", "ad": "afde34e1e6b2"},
+{"w": "station", "p": "", "d": "A place where trains stop and people get on or off", "vi": "nhà ga", "pic": "1f686", "a": "2da36ff30a38", "ad": "d5dc324448e8"},
+{"w": "sports centre", "p": "", "d": "A place where people go to do sports", "vi": "trung tâm thể thao", "pic": "1f3df-fe0f", "a": "3943827e4bbe", "ad": "8a975d6736e0"},
+{"w": "cinema", "p": "", "d": "A place where people go to watch films", "vi": "rạp chiếu phim", "pic": "1f3ac", "a": "ef4d54d14e10", "ad": "937808bbfe16"},
+{"w": "shopping centre", "p": "", "d": "A large place with many shops inside", "vi": "trung tâm mua sắm", "pic": "1f6cd-fe0f", "a": "687da207a3de", "ad": "16c2b7cfbe03"},
+{"w": "milkshake", "p": "", "d": "A cold, sweet drink made with milk", "vi": "sữa lắc", "pic": "1f964", "a": "d267b2d08587", "ad": "711a99675b9a"},
+{"w": "roller skates", "p": "", "d": "Boots with small wheels under them", "vi": "giày trượt patin", "pic": "1f6fc", "a": "77928d7e3b4e", "ad": "fef63068a5df"},
+{"w": "map", "p": "", "d": "A picture that shows where roads, rivers and towns are", "vi": "bản đồ", "pic": "1f5fa-fe0f", "a": "37745ed7a0f0", "ad": "4ad2b04da71b"},
+{"w": "headphones", "p": "", "d": "You wear these on your ears to listen to music", "vi": "tai nghe", "pic": "1f3a7", "a": "355bf1cb47b9", "ad": "62727c72e011"},
+{"w": "swimming pool", "p": "", "d": "A place filled with water where people can swim", "vi": "hồ bơi; bể bơi", "pic": "1f3ca", "a": "4d0008e59ffb", "ad": "97e4a8a42810"},
+{"w": "pirate", "p": "", "d": "A person in stories who sails on a ship and steals things", "vi": "cướp biển", "pic": "1f3f4-200d-2620-fe0f", "a": "466f24c90181", "ad": "56abf4d18388"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>

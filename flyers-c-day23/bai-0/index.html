@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/day6.css?v=1">
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 23</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -17,14 +18,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 23 · TEST 2 – LISTENING PART 2, 4</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">16 từ trong Listening Part 2, 4 · English definition + nghĩa tiếng Việt · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 16 từ</h2>
@@ -37,7 +33,7 @@
 <script>
 const V=[["theatre", "noun", "a building where people go to watch plays or concerts", "nhà hát", "What time are we going to the theatre?", "Part 2"], ["concert", "noun", "a show where people play music or sing", "buổi hòa nhạc", "It’s a concert.", "Part 2"], ["list", "noun", "names or things written one under another", "danh sách", "You need to write your name on a list.", "Part 2"], ["library", "noun", "a place where you can read or borrow books", "thư viện", "It’s in the school library.", "Part 2"], ["ticket", "noun", "a piece of paper that shows you paid to go in", "vé", "Who do I get the ticket from?", "Part 2"], ["music teacher", "noun", "a teacher who teaches music", "giáo viên âm nhạc", "He’s the new music teacher.", "Part 2"], ["camera", "noun", "a thing you use to take photos", "máy ảnh", "You cannot take your camera.", "Part 2"], ["mobile phone", "noun", "a phone that you can carry with you", "điện thoại di động", "You cannot take your mobile phone with you.", "Part 2"], ["swimming pool", "noun", "a place with water where people swim", "bể bơi", "How will Robert go to the swimming pool?", "Part 4"], ["drive", "verb", "to make a car or bus move", "lái xe", "She doesn’t drive.", "Part 4"], ["ride", "verb", "to sit on a bike or horse and make it move", "đạp (xe), cưỡi", "We’ll ride our bikes there.", "Part 4"], ["stairs", "noun", "steps that go from one floor to another", "cầu thang", "What about under the stairs?", "Part 4"], ["sandwich", "noun", "two pieces of bread with food between them", "bánh mì kẹp", "I’ll make some ham sandwiches.", "Part 4"], ["salad", "noun", "cold vegetables mixed together, like lettuce and tomatoes", "món rau trộn, xa lát", "Why don’t we have a salad?", "Part 4"], ["meal", "noun", "food that you eat at one time, e.g. breakfast, lunch, dinner", "bữa ăn", "It’s not a good idea to have a big meal before swimming.", "Part 4"], ["plate", "noun", "a flat round dish that you put food on", "cái đĩa", "You can wash these plates for me.", "Part 4"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f3ad,1f3a4,1f4dd,1f4da,1f3ab,1f3b6,1f4f7,1f4f1,1f3ca,1f697,1f40e,1fa9c,1f96a,1f957,1f37d-fe0f,1f37d-fe0f');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

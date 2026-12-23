@@ -14,19 +14,40 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Flyers A · Day 7</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS A · DAY 7</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">20 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "holiday", "aud": "../assets/tts/2dd0729fe171.mp3"}, "b": {"t": "A period of time when you do not go to school or work – Kỳ nghỉ"}}, {"a": {"t": "mountain", "aud": "../assets/tts/3ad10a7a958a.mp3"}, "b": {"t": "A very high area of land – Núi"}}, {"a": {"t": "weather", "aud": "../assets/tts/a759c67baa17.mp3"}, "b": {"t": "The condition of the air outside, such as whether it is sunny, rainy or snowy – Thời tiết"}}, {"a": {"t": "snow", "aud": "../assets/tts/fdf663d34c0f.mp3"}, "b": {"t": "Soft white pieces of frozen water that fall from the sky; to have this kind of weather – Tuyết; tuyết rơi"}}, {"a": {"t": "university", "aud": "../assets/tts/f8a259d05387.mp3"}, "b": {"t": "A place where people study after finishing school – Trường đại học"}}, {"a": {"t": "present", "aud": "../assets/tts/8eacbcd3c0d5.mp3"}, "b": {"t": "Something that you give someone on a special day – Món quà"}}, {"a": {"t": "tablet", "aud": "../assets/tts/8b4c7dc7dd4a.mp3"}, "b": {"t": "A small computer with a screen that you can touch – Máy tính bảng"}}, {"a": {"t": "expensive", "aud": "../assets/tts/d0b788548377.mp3"}, "b": {"t": "Costing a lot of money – Đắt, đắt tiền"}}, {"a": {"t": "broken", "aud": "../assets/tts/92ef442a286e.mp3"}, "b": {"t": "Damaged and not working or usable – Bị hỏng"}}, {"a": {"t": "sledge", "aud": "../assets/tts/44dc673cde01.mp3"}, "b": {"t": "A vehicle used for travelling over snow – Xe trượt tuyết"}}, {"a": {"t": "snowman", "aud": "../assets/tts/ad0372c5d973.mp3"}, "b": {"t": "A figure made of snow, usually looking like a person – Người tuyết"}}, {"a": {"t": "coat", "aud": "../assets/tts/cb2d4d1be2d0.mp3"}, "b": {"t": "A piece of warm clothing that you wear outside – Áo khoác"}}, {"a": {"t": "wool", "aud": "../assets/tts/c6f07b0af342.mp3"}, "b": {"t": "The soft, thick hair of sheep, used for making clothes – Len"}}, {"a": {"t": "soup", "aud": "../assets/tts/5dca07daa459.mp3"}, "b": {"t": "A hot, usually liquid food made by cooking vegetables, meat or other ingredients in water – Súp, canh"}}, {"a": {"t": "tomato", "aud": "../assets/tts/b63032fd59e3.mp3"}, "b": {"t": "A soft, round fruit that is often red and used in cooking – Cà chua"}}, {"a": {"t": "vegetable", "aud": "../assets/tts/8356eee32584.mp3"}, "b": {"t": "A plant or part of a plant that people eat – Rau, củ"}}, {"a": {"t": "homework", "aud": "../assets/tts/5a44d27b2358.mp3"}, "b": {"t": "Schoolwork that a student must do at home – Bài tập về nhà"}}, {"a": {"t": "geography", "aud": "../assets/tts/af0d5d7d721f.mp3"}, "b": {"t": "The study of places, countries, land and people – Địa lý"}}, {"a": {"t": "swimming", "aud": "../assets/tts/bd716e112c74.mp3"}, "b": {"t": "The activity or sport of moving through water – Việc bơi lội, môn bơi"}}, {"a": {"t": "ring", "aud": "../assets/tts/e4789b0c1aab.mp3"}, "b": {"t": "A small piece of jewellery that you wear on your finger – Nhẫn"}}]);
+PKFlash('m',[{"w": "holiday", "p": "", "d": "a period of time when you do not go to school or work", "vi": "kỳ nghỉ", "pic": "1f9f3", "a": "1b602c45be3d", "ad": "38def6e7b0d0"},
+{"w": "mountain", "p": "", "d": "a very high area of land", "vi": "núi", "pic": "26f0-fe0f", "a": "d79ac4a2b1ac", "ad": "7a52f61ada35"},
+{"w": "weather", "p": "", "d": "the condition of the air outside, such as whether it is sunny, rainy or snowy", "vi": "thời tiết", "pic": "1f326-fe0f", "a": "f98669cc9b81", "ad": "00ea980c7ca5"},
+{"w": "snow", "p": "", "d": "soft white pieces of frozen water that fall from the sky; to have this kind of weather", "vi": "tuyết; tuyết rơi", "pic": "2744-fe0f", "a": "b94e9f3d7e00", "ad": "ab8152a99c4d"},
+{"w": "university", "p": "", "d": "a place where people study after finishing school", "vi": "trường đại học", "pic": "1f393", "a": "f9f914060ccb", "ad": "64db8fea00c1"},
+{"w": "present", "p": "", "d": "something that you give someone on a special day", "vi": "món quà", "pic": "1f381", "a": "50644481c7cd", "ad": "2f3093f60ade"},
+{"w": "tablet", "p": "", "d": "a small computer with a screen that you can touch", "vi": "máy tính bảng", "pic": "1f4bb", "a": "6f4d3f36ea02", "ad": "eaf1e01a2381"},
+{"w": "expensive", "p": "", "d": "costing a lot of money", "vi": "đắt, đắt tiền", "pic": "1f4b0", "a": "e0d587ce038c", "ad": "aa0afdd97564"},
+{"w": "broken", "p": "", "d": "damaged and not working or usable", "vi": "bị hỏng", "pic": "1f528", "a": "0b8a1caec23d", "ad": "49a0669fbbbe"},
+{"w": "sledge", "p": "", "d": "a vehicle used for travelling over snow", "vi": "xe trượt tuyết", "pic": "1f6f7", "a": "22bb555261da", "ad": "f62f15e66062"},
+{"w": "snowman", "p": "", "d": "a figure made of snow, usually looking like a person", "vi": "người tuyết", "pic": "2603-fe0f", "a": "d1be1d05fa01", "ad": "f871a90f26a0"},
+{"w": "coat", "p": "", "d": "a piece of warm clothing that you wear outside", "vi": "áo khoác", "pic": "1f9e5", "a": "09d5f620386e", "ad": "d88851c9edba"},
+{"w": "wool", "p": "", "d": "the soft, thick hair of sheep, used for making clothes", "vi": "len", "pic": "1f9f6", "a": "a7a60b68a618", "ad": "16bd7d836cd8"},
+{"w": "soup", "p": "", "d": "a hot, usually liquid food made by cooking vegetables, meat or other ingredients in water", "vi": "súp, canh", "pic": "1f372", "a": "93ad1edafafa", "ad": "3273e422f3de"},
+{"w": "tomato", "p": "", "d": "a soft, round fruit that is often red and used in cooking", "vi": "cà chua", "pic": "1f345", "a": "321f6b7e8bf7", "ad": "cadcb073ebcb"},
+{"w": "vegetable", "p": "", "d": "a plant or part of a plant that people eat", "vi": "rau, củ", "pic": "1f955", "a": "f13a905f3776", "ad": "8cdac6dad123"},
+{"w": "homework", "p": "", "d": "schoolwork that a student must do at home", "vi": "bài tập về nhà", "pic": "1f4dd", "a": "a264d337dcfe", "ad": "6708213cbf8a"},
+{"w": "geography", "p": "", "d": "the study of places, countries, land and people", "vi": "địa lý", "pic": "1f30d", "a": "b27c2f67af07", "ad": "dd4c885a68d2"},
+{"w": "swimming", "p": "", "d": "the activity or sport of moving through water", "vi": "việc bơi lội, môn bơi", "pic": "1f3ca", "a": "bb500fcedfa3", "ad": "af2b1aa73ac5"},
+{"w": "ring", "p": "", "d": "a small piece of jewellery that you wear on your finger", "vi": "nhẫn", "pic": "1f48d", "a": "5c7d283db584", "ad": "308c5e58ba23"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>

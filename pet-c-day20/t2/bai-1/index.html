@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day20.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day20.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 20 · Test 2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu ví dụ. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Ngữ pháp &amp; từ dễ nhầm trong Part 5</h2>
@@ -40,7 +37,7 @@
 <script>
 const V=[["contrary to", "phrase", "different from; opposite to", "trái với", "Contrary to what most people would think…", "P1"], ["slim", "adjective", "thin in an attractive way", "thon gọn, mảnh mai", "Italians are much slimmer than Americans.", "P1"], ["despite", "preposition", "even though there is something", "mặc dù", "Despite their love of eating.", "P1"], ["secret", "noun", "something that other people do not know", "bí mật", "What is their secret?", "P1"], ["research study", "noun", "a careful scientific study", "nghiên cứu", "A recent research study reports…", "P1"], ["report", "verb", "to give information about something", "báo cáo, cho biết", "A study reports that only 9% weigh too much.", "P1"], ["weigh", "verb", "to have a certain weight", "nặng (bao nhiêu)", "Only 9% of Italians weigh too much.", "P1"], ["compared to", "phrase", "when you look at how two things are different", "so với", "Compared to over 30% of Americans.", "P1"], ["hardly", "adverb", "almost not", "hầu như không", "It is hardly the same food.", "P1"], ["consider", "verb", "to think of something in a particular way", "coi là, xem như", "Pasta is never considered a whole meal.", "P1"], ["course", "noun", "one part of a meal", "món (trong bữa ăn)", "A small first course.", "P1"], ["followed by", "phrase", "coming after", "theo sau là", "Followed by fresh vegetables.", "P1"], ["light", "adjective", "not heavy; with not much fat", "nhẹ, ít béo", "A light sauce with herbs.", "P2"], ["herb", "noun", "a plant used to give food flavour", "rau thơm, thảo mộc", "A light sauce with herbs.", "P2"], ["amount", "noun", "how much of something there is", "lượng", "A small amount of meat.", "P2"], ["moreover", "adverb", "also; in addition", "hơn nữa", "Moreover, a portion is half the size.", "P2"], ["portion", "noun", "the amount of food for one person", "khẩu phần", "A portion of pasta is half the size.", "P2"], ["stomach", "noun", "the part of the body where food goes", "dạ dày, bụng", "Leave room in their stomach.", "P2"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','2194-fe0f,,,1f512,1f9ea,1f4ca,2696-fe0f,1f46f,,1f914,1f37d-fe0f,,1f957,1f343,1f522,2795,1f370,1fac3','308089ec66b5,87618856c0cd,0c4df089b764,ad83c1000be6,d6486fb5fbc0,1469453fea95,6256221ac82a,0f26dbbf2d28,de3b1a490766,6faa934d815e,200ed4e51869,353af0573aad,c6a99735b6af,70fd1ae81e82,d52666f850c6,1d0de168af0f,ec0fb0fb3af9,74f56bdd7483');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/peek.css?v=3">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/vocab.js?v=3"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 15</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -17,14 +18,9 @@
 <main class="wrap">
 
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b> rồi đọc <b>định nghĩa</b>. Bấm vào thẻ để lật xem nghĩa tiếng Việt và câu trong bài đọc. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="dots" id="dots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 
 <section class="card">
@@ -43,25 +39,7 @@ let seq=0;
 const sayWD=(i)=>{const my=++seq;PK.player.onended=()=>{if(my!==seq)return;PK.player.onended=null;setTimeout(()=>{if(my===seq)PK.play(A('d',i))},450)};PK.play(A('w',i))};
 const say1=(k,i)=>{seq++;PK.player.onended=null;PK.play(A(k,i))};
 /* flashcards */
-let order=V.map((_,i)=>i),fi=0,flipped=false;const seen=new Set();
-const fc=document.getElementById('fcard'),fcnt=document.getElementById('fcnt'),fauto=document.getElementById('fauto'),dots=document.getElementById('dots');
-const dbtn=V.map((_,k)=>h('button',{type:'button','aria-label':'Thẻ '+(k+1),onclick:()=>{fi=k;flipped=false;draw(true)}},k+1));dots.append(...dbtn);
-const draw=(speak)=>{const i=order[fi],v=V[i];fc.innerHTML='';fc.classList.toggle('back',flipped);seen.add(fi);
- if(!flipped)fc.append(h('div',{class:'fw'},v[0]),h('div',{class:'fp'},v[1]),h('div',{class:'fi'},v[2]),h('div',{class:'fd'},v[3]),h('div',{class:'flip'},'Bấm để lật 🔄'));
- else fc.append(h('div',{class:'fw',style:'font-size:30px'},v[0]),h('div',{class:'fv'},v[4]),h('div',{class:'fd'},v[3]),h('div',{class:'fe'},'📖 “'+v[5]+'”'),h('div',{class:'flip'},'Bấm để lật lại 🔄'));
- fcnt.textContent=(fi+1)+' / '+V.length;dbtn.forEach((b,k)=>{b.classList.toggle('cur',k===fi);b.classList.toggle('seen',seen.has(k)&&k!==fi)});
- if(speak&&fauto.checked)sayWD(i)};
-const go=d=>{fi=(fi+d+V.length)%V.length;flipped=false;draw(true)};
-fc.onclick=()=>{flipped=!flipped;draw(false)};fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.click()}};
-document.getElementById('fprev').onclick=()=>go(-1);document.getElementById('fnext').onclick=()=>go(1);
-document.getElementById('fsay').onclick=()=>sayWD(order[fi]);
-document.getElementById('fshuf').onclick=()=>{order=PK.shuffle(order);fi=0;flipped=false;seen.clear();draw(true)};
-document.addEventListener('keydown',e=>{if(e.target.closest('input,button,select'))return;const r=fc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-draw(false);
-/* first user tap anywhere plays the current card (browsers block autoplay before a tap) */
-/* try autoplay on load; if the browser blocks it, play on the first tap that is not a control */
-PK.player.src=A('w',order[0]);PK.player.play().then(()=>{PK.player.pause();sayWD(order[fi])}).catch(()=>{
- document.addEventListener('pointerdown',e=>{if(fauto.checked&&!e.target.closest('button,input,label,a,#fcard'))sayWD(order[fi])},{once:true,capture:true})});
+PKFlash('pkfc',V.map((v,i)=>({w:v[0],p:v[1],ipa:v[2],d:v[3],vi:v[4],e:v[5],pic:'1f3ed,,1f30d,,1f3c6,,1f50e,1f5d1-fe0f,,,,,1f3d7-fe0f,1f440,,,1f575-fe0f,1f5d1-fe0f,1f501,26fd'.split(',')[i],a:A('w',i),ad:A('d',i)})));
 /* table */
 const vt=document.getElementById('vt');
 V.forEach((v,i)=>vt.append(h('tr',{},

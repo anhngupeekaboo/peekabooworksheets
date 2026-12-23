@@ -14,19 +14,40 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Flyers A · Day 2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS A · DAY 2</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">20 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "fridge", "aud": "../assets/tts/50ff61e1812c.mp3"}, "b": {"t": "A large machine that keeps food and drinks cold — Tủ lạnh"}}, {"a": {"t": "cooker", "aud": "../assets/tts/e3f1230984ee.mp3"}, "b": {"t": "A piece of equipment used for cooking food — Bếp nấu"}}, {"a": {"t": "oven", "aud": "../assets/tts/6df3244faef1.mp3"}, "b": {"t": "A piece of kitchen equipment used for baking or roasting food — Lò nướng"}}, {"a": {"t": "shelf", "aud": "../assets/tts/f4446d18887c.mp3"}, "b": {"t": "A flat board attached to a wall or inside a cupboard, used for putting things on — Kệ, giá để đồ"}}, {"a": {"t": "mirror", "aud": "../assets/tts/900dc7e0a0c6.mp3"}, "b": {"t": "A piece of glass that shows what you look like — Gương soi"}}, {"a": {"t": "brush", "aud": "../assets/tts/0f68f24470ee.mp3"}, "b": {"t": "An object with a handle and short, stiff hairs, used for cleaning or arranging hair — Bàn chải; lược bàn chải"}}, {"a": {"t": "comb", "aud": "../assets/tts/89428f6a5b63.mp3"}, "b": {"t": "A flat object with thin teeth, used to make your hair neat — Cái lược"}}, {"a": {"t": "shampoo", "aud": "../assets/tts/ae5216cba313.mp3"}, "b": {"t": "A special liquid used for washing your hair — Dầu gội đầu"}}, {"a": {"t": "stamp", "aud": "../assets/tts/8aea70e451d4.mp3"}, "b": {"t": "A small piece of paper that you stick on a letter or parcel before you post it — Con tem, tem thư"}}, {"a": {"t": "necklace", "aud": "../assets/tts/6dc2b6d5fc55.mp3"}, "b": {"t": "A piece of jewellery worn around your neck — Dây chuyền, vòng cổ"}}, {"a": {"t": "letter", "aud": "../assets/tts/ab2cd6f03eeb.mp3"}, "b": {"t": "A written message that you send to someone, usually in an envelope — Lá thư"}}, {"a": {"t": "diary", "aud": "../assets/tts/494dca21d072.mp3"}, "b": {"t": "A book in which you write about things that happen to you each day — Nhật ký"}}, {"a": {"t": "programme", "aud": "../assets/tts/55ff7d8d6564.mp3"}, "b": {"t": "A show that you watch on television — Chương trình truyền hình"}}, {"a": {"t": "tidy", "aud": "../assets/tts/5c6057648a11.mp3"}, "b": {"t": "Neat and organised, with everything in the right place — Gọn gàng, ngăn nắp"}}, {"a": {"t": "untidy", "aud": "../assets/tts/67504d3dcd8b.mp3"}, "b": {"t": "Not neat or organised; messy — Bừa bộn, lộn xộn"}}, {"a": {"t": "noisy", "aud": "../assets/tts/29fe552c06d0.mp3"}, "b": {"t": "Making a lot of noise — Ồn ào, huyên náo"}}, {"a": {"t": "quiet", "aud": "../assets/tts/c76ccc4fc274.mp3"}, "b": {"t": "Making very little noise — Yên tĩnh, im lặng"}}, {"a": {"t": "broken", "aud": "../assets/tts/92ef442a286e.mp3"}, "b": {"t": "Damaged and not working properly — Bị hỏng, bị vỡ"}}, {"a": {"t": "empty", "aud": "../assets/tts/8417e6ab1648.mp3"}, "b": {"t": "Having nothing inside — Trống rỗng, không có gì bên trong"}}, {"a": {"t": "full", "aud": "../assets/tts/cca762f80b22.mp3"}, "b": {"t": "Having as much as possible inside; not empty — Đầy, kín chỗ"}}]);
+PKFlash('m',[{"w": "fridge", "p": "", "d": "a large machine that keeps food and drinks cold", "vi": "tủ lạnh", "pic": "1f9ca", "a": "3a82c7a5e370", "ad": "a112c37e3b67"},
+{"w": "cooker", "p": "", "d": "a piece of equipment used for cooking food", "vi": "bếp nấu", "pic": "1f373", "a": "738af497e820", "ad": "187bc18c9603"},
+{"w": "oven", "p": "", "d": "a piece of kitchen equipment used for baking or roasting food", "vi": "lò nướng", "pic": "1f373", "a": "c534ed71ba41", "ad": "0c6ae34b3c53"},
+{"w": "shelf", "p": "", "d": "a flat board attached to a wall or inside a cupboard, used for putting things on", "vi": "kệ, giá để đồ", "pic": "1f4da", "a": "7347b9080894", "ad": "76c27239cafa"},
+{"w": "mirror", "p": "", "d": "a piece of glass that shows what you look like", "vi": "gương soi", "pic": "1fa9e", "a": "ffff80d25a26", "ad": "cfacbe9f3b7a"},
+{"w": "brush", "p": "", "d": "an object with a handle and short, stiff hairs, used for cleaning or arranging hair", "vi": "bàn chải; lược bàn chải", "pic": "1f58c-fe0f", "a": "0f4451057240", "ad": "091b130434fe"},
+{"w": "comb", "p": "", "d": "a flat object with thin teeth, used to make your hair neat", "vi": "cái lược", "pic": "1f487", "a": "e51f8984adcc", "ad": "c6e88903021a"},
+{"w": "shampoo", "p": "", "d": "a special liquid used for washing your hair", "vi": "dầu gội đầu", "pic": "1f9f4", "a": "3906b34397ea", "ad": "84bb61e81e77"},
+{"w": "stamp", "p": "", "d": "a small piece of paper that you stick on a letter or parcel before you post it", "vi": "con tem, tem thư", "pic": "1f48c", "a": "bf8f805833a7", "ad": "838081571603"},
+{"w": "necklace", "p": "", "d": "a piece of jewellery worn around your neck", "vi": "dây chuyền, vòng cổ", "pic": "1f4ff", "a": "eb46d0d489de", "ad": "efd7a8c00248"},
+{"w": "letter", "p": "", "d": "a written message that you send to someone, usually in an envelope", "vi": "lá thư", "pic": "2709-fe0f", "a": "18cc852c9ac8", "ad": "1e941a8674cd"},
+{"w": "diary", "p": "", "d": "a book in which you write about things that happen to you each day", "vi": "nhật ký", "pic": "1f4d4", "a": "43348291e9a5", "ad": "478abdd27180"},
+{"w": "programme", "p": "", "d": "a show that you watch on television", "vi": "chương trình truyền hình", "pic": "1f4fa", "a": "9e2f1451d5dd", "ad": "da17aeb4f920"},
+{"w": "tidy", "p": "", "d": "neat and organised, with everything in the right place", "vi": "gọn gàng, ngăn nắp", "pic": "1f9f9", "a": "a78fb1383c14", "ad": "d6230d897982"},
+{"w": "untidy", "p": "", "d": "not neat or organised; messy", "vi": "bừa bộn, lộn xộn", "pic": "1f9e6", "a": "5c124dd68605", "ad": "2fb56e207215"},
+{"w": "noisy", "p": "", "d": "making a lot of noise", "vi": "ồn ào, huyên náo", "pic": "1f50a", "a": "e570e577ed48", "ad": "64f9dc6bdc04"},
+{"w": "quiet", "p": "", "d": "making very little noise", "vi": "yên tĩnh, im lặng", "pic": "1f507", "a": "58bdb05d89f5", "ad": "3209c7ec9f42"},
+{"w": "broken", "p": "", "d": "damaged and not working properly", "vi": "bị hỏng, bị vỡ", "pic": "1f528", "a": "0b8a1caec23d", "ad": "cdbc72e78457"},
+{"w": "empty", "p": "", "d": "having nothing inside", "vi": "trống rỗng, không có gì bên trong", "pic": "1f4ed", "a": "ad87109bfff0", "ad": "d135f30d3d5c"},
+{"w": "full", "p": "", "d": "having as much as possible inside; not empty", "vi": "đầy, kín chỗ", "pic": "1f315", "a": "52e6d8ab8847", "ad": "1e0f46422b39"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>
