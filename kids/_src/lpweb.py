@@ -19,13 +19,23 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
 td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
-NAV = [('Home', '../'), ('Teaching Map', './'), ('Kids exercises', '../kids/'), ('Teachers', '../giaovien/')]
+NAV = [('Home', '../'), ('Teachers', '../giaovien/')]  # bỏ Teaching Map, Kids exercises theo yêu cầu
 BOO = '../theme/boo/plan.png'
 FOOT = '''<footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>'''
 
 
+# đầu trang danh sách: địa chỉ riêng /peekaboolessonplan/, chặn tài khoản Giáo viên / Văn phòng
+GATE = r'''<script>/* địa chỉ riêng: /peekaboolessonplan/ (trang đó nạp lại chính file này). Tài khoản Giáo viên, Văn phòng không xem trang danh sách này: về trang chủ của mình. */
+if (window === window.top) (function () {
+  var o = null, t = null; try { o = JSON.parse(sessionStorage.getItem('pk-office')); t = sessionStorage.getItem('pk-portal'); } catch (e) {}
+  if (o ? o.u !== 'Tổng' : t) location.replace(o ? '/peekaboooffice/' : '/peekabooteacher/');
+  else if (/^\/peekabooworksheets\//.test(location.pathname)) location.replace('/peekaboolessonplan/' + location.search + location.hash);
+})();</script>
+'''
+
+
 def page(title, body, css=''):
-    nav = ''.join(f'<a{' class="on"' if i == 1 else ''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
+    nav = ''.join(f'<a{''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
     return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
             f'<link rel="stylesheet" href="../theme/cam.css?v=4">{"<style>" + css + "</style>" if css else ""}</head><body>'
@@ -148,7 +158,7 @@ def build():
             ls = ''.join(f'<li>{E_(b)} – {E_(n)}</li>' for b, n in names)
             rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
                      f'<td class=new><a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul>{pdf}</td></tr>')
-        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a></div>'
+        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Lesson plan</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a></div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
@@ -161,14 +171,19 @@ def build():
         lv = ''.join(c for sl, c in cards.items() if sl.startswith(pre))
         groups += f'<section id="{g.lower()}" class="g"><h2>{g}</h2><div class="lv">{lv}</div></section>'
     body = ('<section class="hero"><div class="wr"><div class="txt"><span class="tag">For Peekaboo teachers</span><h1>Peekaboo <span>Teaching Map</span></h1><p class="slo">Happy teachers, happy kids!</p>'
-            '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../office/?next=map">Center login</a></div></div>'
+            '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../tong/?next=map">Center login</a></div></div>'
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
             '<script src="../giaovien/cls.js?v=5"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
-            'var o=0;try{o=sessionStorage.getItem("pk-office")}catch(e){}var a=document.getElementById("acc");if(o){a.textContent="Office";a.href="../office/"}})()</script>')
-    open(os.path.join(out, 'index.html'), 'w').write(page('Teaching Map', body))
+            'var o=0;try{o=sessionStorage.getItem("pk-office")}catch(e){}var a=document.getElementById("acc");if(o){a.textContent="Dashboard";a.href="../tong/"}})()</script>')
+    h = page('Teaching Map', body).replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">' + GATE, 1).replace('<script src="../assign/assign.js" defer></script>', '<script src="../assign/shell.js?v=4"></script><script src="../assign/assign.js" defer></script>', 1)
+    open(os.path.join(out, 'index.html'), 'w').write(h)
     print('ok', len(LEVELS), 'levels')
 
 
 if __name__ == '__main__':
     build()
+    # các cấp GRF / KET / PET / Flyers C: trang riêng + khối thẻ trên index (lpweb_extra.py)
+    src = '/mnt/project-files/kids-posters/scripts'
+    if os.path.isdir(src):
+        import lpweb_extra; lpweb_extra.build(src)

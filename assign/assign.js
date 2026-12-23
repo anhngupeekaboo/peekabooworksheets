@@ -1073,7 +1073,7 @@
     setTimeout(function () { try { media(); } catch (e) {} }, 0);
     addCss();
     watchDom(pdfLinks);
-    if (/\/lesson-plan\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
+    if (/\/(lesson-plan|peekaboolessonplan)\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
     /* bài giao cho tên cô tự nhập: tên đã lưu trên máy không có trong danh sách thì hỏi lại */
     if (A && A.w && A.only && student && A.w.indexOf(student.name) < 0) student = null;
     if (A) {
@@ -1121,5 +1121,6 @@
       flush();
     }
   }
+  if (window === window.top && !window.PKBack) { var bk = document.createElement('script'); bk.src = BASE + 'back.js?v=1'; document.head.appendChild(bk); }   /* nút ← quay lại */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
