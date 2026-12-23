@@ -3,6 +3,8 @@ bài tập theo Day (lấy từ trang Day đã có trên web) + video mẫu Spea
 Không đọc file lesson plan gốc (có mật khẩu mock test / tài khoản), chỉ dùng nội dung đã công khai trên web.
 Chạy: python3 lpweb_extra.py <thư mục chứa video-scripts-*.json>"""
 import glob, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import slides
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 E = html.escape
 LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file video, nhóm
@@ -107,6 +109,13 @@ def videos(src):
     return out
 
 
+def slide_link(slug, v):
+    """poster / slide đặt trên web (slides.py); cấp chưa có thì dùng link Canva trong file video"""
+    u, _, part = v['unit'].partition('.'); k = slug[:-1] + u.lower()  # C1.2 = ảnh thứ 2 của bộ C1
+    if k in slides.DECKS and slides.count(k): return slides.link(k, page=int(part or 0))
+    return f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else ''
+
+
 def count(D): return len({(d['p'], d['dir'] if d['p'] else d['n']) for d in D if d['dir']})
 
 
@@ -127,7 +136,7 @@ def page(slug, name, D, VV):
         if v['unit'] != lastu:
             vrows += f'<tr><td class=unit colspan=3>{E(name)} · {E(v["unit"])}</td></tr>'; lastu = v['unit']
         sc = ''.join(f'<li><b>{E(l.get("speaker", ""))}:</b> {E(l.get("text", ""))}</li>' for l in v['lines'])
-        links = f'<a class=vd href="{E(v["url"])}" target=_blank rel=noopener>▶ Video</a>' + (f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else '')
+        links = f'<a class=vd href="{E(v["url"])}" target=_blank rel=noopener>▶ Video</a>' + slide_link(slug, v)
         vrows += (f'<tr id="v{i}"><td class=day>{E(v["unit"])}</td><td><b class=st>{E(v["title"])}</b>{links}</td>'
                   f'<td><details><summary>📄 Script ({len(v["lines"])} lines)</summary><ol class="sc rp">{sc}</ol></details></td></tr>')
     if not vrows: vrows = '<tr><td colspan=3><p>Sample videos for this level are being added.</p></td></tr>'
@@ -147,6 +156,7 @@ def page(slug, name, D, VV):
 
 def build(src):
     V = videos(src); cards = {}
+    slides.build(V)
     for slug, name, pre, lv, grp in LEVELS:
         D = days_of(pre)
         if slug in EXTRA: D = sorted([dict(d, p='') for d in D] + extra_days(slug), key=lambda x: x['n'])
