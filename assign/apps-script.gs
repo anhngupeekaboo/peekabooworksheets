@@ -13,6 +13,9 @@
  *  5. Copy "URL ứng dụng web" (https://script.google.com/macros/s/…/exec)
  *     và dán vào ô "Link Google Sheet" trong nút 📤 Giao bài trên trang bài tập.
  *
+ * Bài luyện thi (web Cambridge, IELTS) ghi vào file riêng "Peekaboo – Kết quả luyện thi Cambridge",
+ * script tự tạo file này trong Drive của tài khoản chạy script.
+ *
  * Cột Giáo viên lấy từ ô "Tên giáo viên" khi tạo link giao bài.
  * Cột Level (Starters, Movers, Flyers, KET, PET, IELTS…) và Part (Reading Part 3,
  * Listening Part 2…) do trang bài tập tự nhận.
@@ -358,8 +361,8 @@ function resultsOf_(rows, classes, roster, withAt) {
   return res;
 }
 /* mọi dòng kết quả của 20 tuần gần nhất, cũ trước */
-function weekRows_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), rows = [], now = new Date();
+function weekRows_(book) {
+  var ss = book || SpreadsheetApp.getActiveSpreadsheet(), rows = [], now = new Date();
   for (var w = RESULT_WEEKS - 1; w >= 0; w--) {
     var s = Utilities.formatDate(new Date(+now - w * 7 * 864e5), TZ, 'yyyy-MM-dd u').split(' '), p = s[0].split('-');
     var sh = ss.getSheetByName(weekTitle_(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - (+s[1] - 1)))));
@@ -371,8 +374,108 @@ function results_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0;
   var classes = classList_().classes.filter(function (c) { return all || c.gv === gv; });
-  var rows = weekRows_();
+  var rows = weekRows_().filter(function (r) { return !isExam_(r[C.url]); });   /* thẻ lớp: chỉ bài lesson plan, bài luyện thi xem ở chuông thông báo */
   return { ok: true, res: resultsOf_(rows, classes, function (lop) { try { return rosterOf_(lop); } catch (e) { return []; } }) };
+}
+
+/* ===== Bài luyện thi (web Cambridge, IELTS): kết quả ghi vào file riêng, tách khỏi bài lesson plan =====
+   File "Peekaboo – Kết quả luyện thi Cambridge" tự tạo lần đầu có bài giao hoặc bài nộp (mã file giữ trong Script Properties EXAM_BOOK).
+   Các tab tuần và tab tổng hợp năm giống file cũ; thêm tab "📌 Bài đã giao": mỗi học sinh một dòng, Chưa làm → Đã làm khi em nộp. */
+var EXAM_NAME = 'Peekaboo – Kết quả luyện thi Cambridge', GIAO_TAB = '📌 Bài đã giao', GIAO_DAYS = 45;
+var GIAO_HEAD = ['Ngày giao', 'Hạn nộp', 'Lớp', 'Giáo viên', 'Người giao', 'Họ tên', 'Nickname', 'Bài được giao', 'Trạng thái', 'Ngày nộp', 'Lần 1', 'Kết quả cuối', 'Số câu', '% đúng', 'Link bài', 'Mã giao'];
+var G = { at: 0, due: 1, cls: 2, gv: 3, by: 4, name: 5, nick: 6, task: 7, st: 8, done: 9, first: 10, last: 11, total: 12, pct: 13, url: 14, id: 15 };
+var SITE_URL = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
+function isExam_(url) { return /\/peekabooworksheets\/(cambridge|ielts[a-z0-9-]*)\//i.test(String(url || '')); }
+function examBook_(make) {
+  var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('EXAM_BOOK'), ss = null;
+  if (id) try { ss = SpreadsheetApp.openById(id); } catch (e) { if (!make) throw e; }
+  if (!ss && make) { ss = SpreadsheetApp.create(EXAM_NAME); pr.setProperty('EXAM_BOOK', ss.getId()); }
+  return ss;
+}
+function giaoSheet_(ss) {
+  var sh = ss.getSheetByName(GIAO_TAB); if (sh) return sh;
+  sh = ss.insertSheet(GIAO_TAB, 0);
+  sh.getRange(1, 1, 1, GIAO_HEAD.length).setValues([GIAO_HEAD]).setFontWeight('bold').setBackground('#fff1c2').setWrap(true);
+  sh.setFrozenRows(1);
+  sh.getRange(2, G.at + 1, sh.getMaxRows() - 1, 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  sh.getRange(2, G.due + 1, sh.getMaxRows() - 1, 1).setNumberFormat('dd/MM/yyyy');
+  sh.getRange(2, G.done + 1, sh.getMaxRows() - 1, 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  sh.getRange(2, G.pct + 1, sh.getMaxRows() - 1, 1).setNumberFormat('0%');
+  sh.setColumnWidth(G.name + 1, 170); sh.setColumnWidth(G.task + 1, 240);
+  sh.hideColumns(G.id + 1);
+  return sh;
+}
+function giaoRows_(sh) { var n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, GIAO_HEAD.length).getValues() : []; }
+/* địa chỉ bài, bỏ ?tham số và index.html: "/cambridge/ket/#/t/r3/p/b2" */
+function urlKey_(u) {
+  var m = String(u || '').match(/^[^?#]*/)[0].replace(SITE_URL, '/').replace(/index\.html$/, ''), h = (String(u || '').match(/#\/.*$/) || [''])[0].replace(/\/+$/, '');   /* chỉ giữ địa chỉ #/… , bỏ mốc cuộn trang như #ex1 */
+  return (m + h).toLowerCase();
+}
+function urlIn_(done, giao) { var a = urlKey_(giao), b = urlKey_(done); return !!a && (a === b || b.indexOf(/\/$/.test(a) ? a : a + '/') === 0); }
+
+/* giao bài: d.lop, d.items [{ t: tên bài, u: link }], d.who [[tên, nickname]…] (trống = cả lớp),
+   d.extra [tên tự nhập…] (bé chưa có trong DS HS, hoặc lớp tự nhập như IELTS), d.due yyyy-mm-dd */
+function assign_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0, k = fbKey_(d.lop || '');
+  var c = classList_().classes.filter(function (x) { return fbKey_(x.lop) === k && (all || x.gv === gv); })[0];
+  var extra = (Array.isArray(d.extra) ? d.extra : []).slice(0, 60).map(function (x) { return titleVi_(clean_(x, 60)); }).filter(function (x, i, l) { return x && l.indexOf(x) === i; });
+  var own = !c; if (own) c = { lop: clean_(d.lop, 60), gv: gv };   /* lớp tự nhập: không có danh sách, chỉ giao cho tên tự nhập */
+  if (!c.lop) return { ok: false, error: 'Chưa có tên lớp.' };
+  var items = (Array.isArray(d.items) ? d.items : []).slice(0, 20).map(function (x) { return { t: clean_(x.t, 200), u: clean_(x.u, 500) }; })
+    .filter(function (x) { return x.u.indexOf(SITE_URL) === 0 && isExam_(x.u); });
+  if (!items.length) return { ok: false, error: 'Chưa có bài nào để giao.' };
+  var want = (Array.isArray(d.who) ? d.who : []).map(function (x) { return clean_(x && x[0], 60) + '|' + clean_(x && x[1], 30); });
+  var kids = own || (extra.length && !want.length && !d.all) ? [] : rosterOf_(c.lop).filter(function (x) { return !want.length || want.indexOf(clean_(x[1], 60) + '|' + clean_(x[2], 30)) >= 0; });
+  extra.forEach(function (n) { if (!kids.some(function (x) { return vnKey_(x[0]) === vnKey_(n); })) kids.push([n, n, '']); });
+  if (!kids.length) return { ok: false, error: 'Chưa có học sinh nào. Cô nhập tên học sinh nhé.' };
+  var due = /^\d{4}-\d{2}-\d{2}$/.test(d.due || '') ? Utilities.parseDate(d.due + ' 23:59', TZ, 'yyyy-MM-dd HH:mm') : '';
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    var sh = giaoSheet_(examBook_(true)), rows = giaoRows_(sh), now = new Date(), add = [], again = 0;
+    items.forEach(function (it, n) {
+      var id = Utilities.formatDate(now, TZ, 'yyMMddHHmmss') + '-' + n + Math.random().toString(36).slice(2, 7), u = urlKey_(it.u);
+      kids.forEach(function (x) {
+        /* đã giao bài này mà bé chưa làm: chỉ đổi hạn, không thêm dòng trùng */
+        for (var i = 0; i < rows.length; i++) if (!rows[i][G.done] && rows[i][G.name] === x[0] && fbKey_(rows[i][G.cls]) === k && urlKey_(rows[i][G.url]) === u) {
+          rows[i][G.due] = due; sh.getRange(i + 2, G.due + 1).setValue(due); again++; return;
+        }
+        var r = []; r[G.at] = now; r[G.due] = due; r[G.cls] = c.lop; r[G.gv] = c.gv; r[G.by] = gv; r[G.name] = x[0]; r[G.nick] = x[2]; r[G.task] = it.t; r[G.st] = 'Chưa làm';
+        r[G.done] = r[G.first] = r[G.last] = r[G.total] = r[G.pct] = ''; r[G.url] = it.u; r[G.id] = id; add.push(r);
+      });
+    });
+    if (add.length) sh.getRange(Math.max(sh.getLastRow(), 1) + 1, 1, add.length, GIAO_HEAD.length).setValues(add);
+    return { ok: true, extra: extra, n: kids.length, added: add.length, again: again };
+  } finally { lock.releaseLock(); }
+}
+/* học sinh nộp bài: đổi dòng đã giao sang "Đã làm" + điểm (gọi trong khoá của doPost) */
+function giaoDone_(ss, row) {
+  var sh = ss.getSheetByName(GIAO_TAB); if (!sh) return;
+  var n = vnKey_(row[C.name]), nk = vnKey_(row[C.nick]);
+  var rows = giaoRows_(sh).map(function (r, i) { return { r: r, i: i }; }).filter(function (x) { return fbKey_(x.r[G.cls]) === fbKey_(row[C.cls]) && urlIn_(row[C.url], x.r[G.url]); });
+  var hit = rows.filter(function (x) { return vnKey_(x.r[G.name]) === n || (nk && vnKey_(x.r[G.nick]) === nk && vnKey_(x.r[G.name]).split(' ').pop() === n.split(' ').pop()); });
+  if (!hit.length) {   /* cô tự nhập tên ngắn ("Minh Anh"), bé gõ đủ họ tên: nhận khi chỉ khớp đúng 1 bé */
+    var tk = (n + ' ' + nk).split(' '), one = {};
+    hit = rows.filter(function (x) { return !x.r[G.nick] && vnKey_(x.r[G.name]).split(' ').every(function (w) { return tk.indexOf(w) >= 0; }); });
+    hit.forEach(function (x) { one[vnKey_(x.r[G.name])] = 1; }); if (Object.keys(one).length > 1) hit = [];
+  }
+  hit.forEach(function (x) {
+    var r = x.r, i = x.i;
+    sh.getRange(i + 2, G.st + 1, 1, 6).setValues([['Đã làm', r[G.done] || row[C.date], r[G.first] === '' ? row[C.first] : r[G.first], row[C.last], row[C.total], row[C.pct]]]);
+  });
+}
+/* chuông thông báo: bài đã giao trong 45 ngày, từng bé đã làm hay chưa. Giáo viên chỉ nhận lớp mình */
+function alerts_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0, ss = examBook_(false), by = {}, out = [], from = +new Date() - GIAO_DAYS * 864e5;
+  giaoRows_(ss && ss.getSheetByName(GIAO_TAB)).forEach(function (r) {
+    if (!(r[G.at] instanceof Date) || +r[G.at] < from || !(all || r[G.gv] === gv)) return;
+    var k = r[G.id] + '|' + r[G.cls], o = by[k];
+    if (!o) { o = by[k] = { id: k, at: +r[G.at], due: r[G.due] instanceof Date ? +r[G.due] : 0, lop: r[G.cls], gv: r[G.gv], t: r[G.task], u: r[G.url], s: [] }; out.push(o); }
+    o.s.push([r[G.nick] || (String(r[G.name]).split(' ').length < 3 ? r[G.name] : givenOf_(r[G.name])), r[G.done] instanceof Date ? +r[G.done] : 0, r[G.last], r[G.total]]);
+  });
+  out.sort(function (a, b) { return b.at - a.at; });
+  return { ok: true, items: out, sheet: all && ss ? ss.getUrl() : '' };
 }
 
 function doGet(e) {
@@ -409,6 +512,8 @@ function doPost(e) {
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
   if (d.type === 'pnx_list') return json_(pnxList_(d));
   if (d.type === 'pnx_confirm') return json_(pnxConfirm_(d));
+  if (d.type === 'assign') return json_(assign_(d));
+  if (d.type === 'alerts') return json_(alerts_(d));
   var name = clean_(d.name, 60), nick = clean_(d.nick, 30);
   /* học sinh chọn tên từ danh sách lớp: đổi sang họ tên đầy đủ trong DS HS */
   try { rosterOf_(d.cls || '').some(function (x) { if (x[1] === name && x[2] === nick) { name = clean_(x[0], 60); return true; } }); } catch (err) {}
@@ -427,6 +532,7 @@ function doPost(e) {
     row[C.first] = first; row[C.last] = last; row[C.total] = total;
     row[C.pct] = (total && last !== '') ? last / total : '';
     row[C.url] = clean_(d.url, 500); row[C.id] = clean_(d.id, 80);
+    if (isExam_(row[C.url])) { ss = examBook_(true); try { giaoDone_(ss, row); } catch (err) {} }   /* bài luyện thi: file riêng */
     var sh = weekSheet_(ss, now);
     upsert_(sh, row);
     summary_(sh);
@@ -962,7 +1068,8 @@ function hsCard_(d) {
     var t = String(r[0]).slice(0, 10); if (r[3] === 'Chuyển lớp' && r[5] === String(d.lop).trim() && vnKey_(r[2].replace(/\([^)]*\)/g, '')) === me && t > since) since = t;
   });
   var mine = [], other = {}, hw = [];
-  weekRows_().forEach(function (r) {
+  var ex = null; try { ex = examBook_(false); } catch (e) {}
+  weekRows_().concat(ex ? weekRows_(ex) : []).forEach(function (r) {
     if (fbKey_(r[C.cls]) === fbKey_(lop)) mine.push(r);   /* GRF STARTERS C43 và STARTERS C43 là 2 khoá khác nhau */
     else if (vnKey_(r[C.name]) === me) { var k = String(r[C.cls]).split('·')[0].trim() || '?'; (other[k] = other[k] || []).push(r); }
   });
