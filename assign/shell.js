@@ -1,4 +1,4 @@
-/* Vỏ của 3 trang Giáo viên, Văn phòng, Dashboard (peekabooteacher, peekaboooffice, peekaboodashboard).
+/* Vỏ của 3 trang Giáo viên, Văn phòng, Dashboard (peekabooteacher, peekaboooffice, peekaboodashboard) và trang danh sách lesson plan (peekaboolessonplan, không cần đăng nhập).
    Bấm link nào của web Peekaboo cũng mở ngay trong trang đang đăng nhập (khung phủ kín), phía trên luôn có 🏠 Home.
    - Địa chỉ giữ nguyên trang đó, phần sau dấu # là trang con đang mở (tải lại trang vẫn đúng chỗ, nút Back dùng được).
    - Link ngoài (Drive, Google Docs, Zalo…) và link "Thử như học sinh" (?b=, ?giao=) vẫn mở tab mới.
@@ -7,6 +7,7 @@
   if (window !== window.top || window.PKShell) return;
   var SITE = new URL('../', document.currentScript.src).href, ROOT = new URL(SITE).pathname, TOP = location.origin + location.pathname;
   var FILE = /\.(docx?|pptx?|xlsx?|zip|mp3|mp4)$/i, STAFF = /^(giaovien|office|tong)\/(index\.html)?$/;
+  var PLAN = /^\/peekaboolessonplan\//.test(location.pathname);
   var box = null, fr = null, cap = null, signed = false, wait = 0, restored = '';
   var st = document.createElement('style');
   st.textContent = '.pks{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#fff}.pks-b{flex:none;height:60px;display:flex;align-items:center;gap:8px;padding:0 70px 0 12px;background:#33479C;color:#fff;font:800 15px/1.2 "Nunito",system-ui,sans-serif}' +
@@ -17,6 +18,8 @@
   function session() { try { return !!(sessionStorage.getItem('pk-office') || sessionStorage.getItem('pk-portal')); } catch (e) { return false; } }
   function rel(u) { return u.origin === location.origin && u.pathname.indexOf(ROOT) === 0 ? u.pathname.slice(ROOT.length) : null; }
   function isStaff(u) { var r = rel(u); return r !== null ? STAFF.test(r) : u.origin === location.origin && /^\/peekaboo(teacher|office|dashboard)\/?$/.test(u.pathname); }
+  /* trang chủ của peekaboolessonplan là chính trang danh sách */
+  function planHome(u) { return PLAN && (/^lesson-plan\/(index\.html)?$/.test(rel(u) || '') || u.origin === location.origin && /^\/peekaboolessonplan\/?$/.test(u.pathname)); }
   /* tài khoản giáo viên và văn phòng (Dashboard vẫn mở được): không mở trang danh sách Teaching Map (lesson-plan/) và Kids exercises (kids/), về My classes */
   function teacher() { return /peekaboo(teacher|office)|\/(giaovien|office)\//.test(location.pathname); }
   function blocked(u) { var r = rel(u); return r !== null && teacher() && /^(lesson-plan|kids)\/(index\.html)?$/.test(r); }
@@ -55,7 +58,7 @@
   function fromHash() {
     var m = /^#\/(.+)$/.exec(location.hash); if (!m) return null;
     var u; try { u = new URL(SITE + m[1]); } catch (e) { return null; }
-    return rel(u) === null || isStaff(u) || blocked(u) ? null : u;
+    return rel(u) === null || isStaff(u) || blocked(u) || planHome(u) ? null : u;
   }
   window.addEventListener('popstate', function () {
     var u = fromHash();
@@ -73,12 +76,16 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var raw = a.getAttribute('href'), W = a.ownerDocument.defaultView, atTop = W === window, inBox = false, u;
+    /* trang nạp có <base>: link #… phải cuộn tại chỗ */
+    if (atTop && raw.length > 1 && raw.charAt(0) === '#' && !a.onclick) { var to = document.getElementById(raw.slice(1)); if (to) { e.preventDefault(); to.scrollIntoView({ behavior: 'smooth' }); } return; }
     if (raw.charAt(0) === '#' || a.hasAttribute('download') || !/^https?:$/.test(a.protocol)) return;
     if (atTop && a.onclick && a.target !== '_blank') return;   /* link có việc riêng (menu Office, Dashboard) */
     for (var w = W; w !== window; w = w.parent) if (fr && w === fr.contentWindow) inBox = true;
     u = new URL(a.href);
     var dlg = !atTop && !inBox && W.frameElement && W.frameElement.closest('dialog');   /* khung nổi Report cards của Office: về Office = đóng khung */
     if (dlg && (isStaff(u) || rel(u) === '')) { e.preventDefault(); dlg.close(); return; }
+    if (planHome(u)) { e.preventDefault(); goHome(); return; }
+    if (PLAN && isStaff(u)) { if (inBox) a.target = '_top'; return; }   /* nút Teachers, Center login: sang hẳn trang đó */
     if (isStaff(u) || blocked(u)) { if (atTop || inBox) { e.preventDefault(); goHome(); } return; }
     if (rel(u) === null) { if (a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener'; } return; }
     if (FILE.test(u.pathname)) return;
@@ -104,7 +111,8 @@
     if (signed && !session()) { history.replaceState(null, '', TOP); location.reload(); return; }   /* bấm Thoát ở trang con */
     signed = signed || session();
     var l = cur(); if (!l) return;
-    if (isStaff(l) || blocked(l)) { goHome(); return; }
+    if (PLAN && isStaff(l)) { location.href = l.href; return; }
+    if (isStaff(l) || blocked(l) || planHome(l)) { goHome(); return; }
     if (rel(l) === null) return;
     var t = fr.contentDocument.title || ''; if (cap.textContent !== t) { cap.textContent = t; document.title = t || title; }
     if (!wait && fr.contentDocument.readyState !== 'loading' && location.href !== mark(l)) history.replaceState({ pks: 1 }, '', mark(l));
@@ -112,5 +120,5 @@
 
   window.PKShell = { open: open, home: goHome };
   var u0 = fromHash();
-  if (u0 && session()) { make(u0.href); restored = mark(u0); } else if (u0) history.replaceState(null, '', TOP);
+  if (u0 && (PLAN || session())) { make(u0.href); restored = mark(u0); } else if (u0) history.replaceState(null, '', TOP);
 })();

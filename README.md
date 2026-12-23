@@ -95,6 +95,7 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
 | Giáo viên | https://anhngupeekaboo.github.io/peekabooteacher/ | `giaovien/index.html` |
 | Văn phòng | https://anhngupeekaboo.github.io/peekaboooffice/ | `office/index.html` |
 | Dashboard | https://anhngupeekaboo.github.io/peekaboodashboard/ | `tong/index.html` |
+| Danh sách lesson plan | https://anhngupeekaboo.github.io/peekaboolessonplan/ | `lesson-plan/index.html` (sinh từ `kids/_src/lpweb.py`; tab đang đăng nhập Giáo viên / Văn phòng thì về trang chủ của tài khoản đó) |
 
 Repo `anhngupeekaboo.github.io` chỉ chứa trang nạp: nó đọc file ở cột cuối và đặt `<base>` về thư mục cũ, nên **chỉ sửa code ở repo này**.
 Địa chỉ cũ tự chuyển sang địa chỉ mới (trừ khi mở trong khung của Dashboard). Trong 3 trang này dùng `document.baseURI`, không dùng `location.href`, để dựng link; không dùng `href="#…"`.
