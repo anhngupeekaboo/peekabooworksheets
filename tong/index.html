@@ -75,12 +75,11 @@
     app.innerHTML = '';
     var bye = el('button', { class: 'pill', type: 'button' }, ['Log out']); bye.onclick = function () { out(); location.reload(); };
     var flt = el('div', { class: 'flt', role: 'group', 'aria-label': 'Teacher' }), list = el('div');
-    var est = el('div', { class: 'tst est' }, ['~ date']), sure = el('div', { class: 'tst' }, ['Date']);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
         el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Peekaboo Center']), el('h1', {}, ['Peekaboo ', el('span', {}, ['Dashboard'])])]),
         el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]),
       el('div', { class: 'wr body' }, [PKC.study(true), mock(), el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
-        el('div', { class: 'key' }, [el('span', {}, [sure, 'speaking test in the schedule']), el('span', {}, [est, 'estimated, not in the schedule yet']), el('span', {}, [el('div', { class: 'tst tst-y' }, ['<50%']), el('div', { class: 'tst tst-o' }, ['50–79%']), el('div', { class: 'tst tst-r' }, ['80%+']), 'of the course done'])]), el('div', { id: 'leg' }), list]));
+        list]));
     function pick(t) {
       Array.prototype.forEach.call(flt.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === (t == null ? '*' : t))); });
       list.textContent = '';
