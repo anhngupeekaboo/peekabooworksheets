@@ -104,8 +104,9 @@
   function card(c, links, opt) {
     var lite = opt && opt.noSoon;
     return el('div', { class: 'cc' }, (y26(c) ? [el('span', { class: 'y26', title: 'Lộ trình 2026 (Prepare)' }, ['2026'])] : []).concat([el('div', { class: 'top tst-first' }, (lite ? [] : testTag(c)).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))])
-      .concat(lite ? [] : soonTag(c), lessons(c, lite), ended(c), (opt && opt.pre) || [], resBox(c), links));
+      .concat(lite ? [] : soonTag(c), lessons(c, lite), ended(c), (opt && opt.pre) || [], tagOf(c), resBox(c), links));
   }
+  function tagOf(c) { var t = window.PKC.tag && window.PKC.tag(c); return t ? [t] : []; }   /* nhãn điểm danh trong ngày: office/phudao.js */
   /* trang lesson plan của cấp độ (nút Lesson plan trên ô lớp ở trang giáo viên và văn phòng); '' = cấp độ chưa có trang */
   var LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b', 'flyers-c',
     'grf-starters-a', 'grf-starters-b', 'grf-starters-c', 'grf-movers-a', 'grf-movers-b', 'grf-movers-c', 'grf-flyers-a', 'grf-flyers-b', 'grf-flyers-c',
@@ -219,14 +220,16 @@
     });
     var ca = avgOf(all), tot = PKC.total(c);
     var tile = function (big, small) { return el('div', {}, [el('b', {}, [big]), el('small', {}, [small])]); };
-    d.append(el('div', { class: 'hd2' }, [el('h2', {}, [c.lop + ' · Homework results']), no]),
+    var bar = el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;min-width:min-content' });
+    d.append(el('div', { class: 'hd2' }, [el('h2', {}, [c.lop + ' · Homework results']), bar]),
       el('p', { class: 'sub' }, [[String(c.gv || '').replace(/^Ms\.\s*/, 'Ms '), daysEn(c.days), r.s.length + ' students', c.buoi ? 'Lesson ' + c.buoi + '/' + tot : ''].filter(Boolean).join(' · ')]),
       el('div', { class: 'kq1s' }, [tile(cells ? Math.round(100 * done / cells) + '%' : '–', 'homework handed in'), tile(ca == null ? '–' : ten(ca) + '/10', 'class average'),
         tile(String(low), 'students need help (below 5)'), tile(String(r.d.length), 'homework days assigned')]),
       el('div', { class: 'tb', tabindex: '0' }, [el('table', {}, [el('thead', {}, [head]), el('tbody', {}, rows)])]),
       el('div', { class: 'kq1l' }, [['kg', '8 or more'], ['ky', '5 – 7.9'], ['kr', 'below 5'], ['kn', 'not done yet']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); })),
       el('p', { class: 'tip' }, ['Scores are out of 10. "7 → 10" means 7 on the first try and 10 after trying again.']));
-    document.body.append(d); d.showModal(); var tb = d.querySelector('.tb'); tb.scrollLeft = tb.scrollWidth;
+    if (window.PKC.dd) window.PKC.dd(c, d, r, bar);   /* tài khoản trung tâm: nút Điểm danh (office/phudao.js) */
+    bar.append(no); document.body.append(d); d.showModal(); var tb = d.querySelector('.tb'); tb.scrollLeft = tb.scrollWidth;
   }
   /* bấm tên lớp trên ô lớp → bảng điểm của lớp */
   /* bấm vào ô lớp (chỗ không phải nút / link) → danh sách học sinh + bảng điểm của lớp */
@@ -234,7 +237,7 @@
     if (!e.target.closest || e.target.closest('a,button,select,input,label,dialog,.leg')) return;
     var cc = e.target.closest('.cc'), b = cc && cc.querySelector('.res'); if (!b || !b._c) return;
     var c = b._c, r = RES && RES[c.lop];
-    if (r) return table(c, r);
+    if (r || window.PKC.dd) return table(c, r || { s: [], d: [] });
     var d = el('dialog', { class: 'dlg' }), no = el('button', { class: 'pill', type: 'button' }, ['✕ Close']);
     no.onclick = function () { d.close(); }; d.addEventListener('close', function () { d.remove(); });
     d.append(el('div', { class: 'hd2' }, [el('h2', {}, [c.lop]), no]), el('p', {}, [RES ? 'No students or homework results for this class yet.' : 'Homework results are still loading. Please try again in a moment.']));
@@ -267,5 +270,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, card: card, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
 })();

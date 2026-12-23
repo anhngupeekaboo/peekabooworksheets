@@ -2,6 +2,12 @@
    Nạp ở đầu <head>. Tab chưa đăng nhập Giáo viên / Văn phòng / Dashboard thì ẩn nội dung và hiện chỗ chọn nơi đăng nhập.
    Link bài gửi học sinh (kids/<cấp>/day…/) không nạp file này. Đây là khoá trên giao diện: file vẫn nằm trên web công khai. */
 (function () {
+  /* link …#day=13 (từ Lớp Phụ Đạo): kéo tới đúng Day đó trong lesson plan */
+  var dm = location.hash.match(/^#day=(\d+)$/);
+  if (dm) window.addEventListener('load', function () {
+    var o = [].filter.call(document.querySelectorAll('td.day'), function (t) { var m = t.textContent.match(/(\d+)(?:\s*[-–]\s*(\d+))?/); return m && +m[1] <= +dm[1] && +dm[1] <= +(m[2] || m[1]); })[0];
+    if (o) { o.style.boxShadow = 'inset 0 0 0 4px #C23B4E'; o.scrollIntoView({ block: 'center' }); }
+  });
   function signed() { try { return ['pk-portal', 'pk-office', 'pk-teacher'].some(function (k) { return sessionStorage.getItem(k); }); } catch (e) { return false; } }
   if (signed()) return;
   var R = document.documentElement, st = document.createElement('style');
