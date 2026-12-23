@@ -95,6 +95,7 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
 | Giáo viên | https://anhngupeekaboo.github.io/peekabooteacher/ | `giaovien/index.html` |
 | Văn phòng | https://anhngupeekaboo.github.io/peekaboooffice/ | `office/index.html` |
 | Dashboard | https://anhngupeekaboo.github.io/peekaboodashboard/ | `tong/index.html` |
+| Trang chủ học sinh | https://anhngupeekaboo.github.io/peekaboocambridge/ | `index.html` (các trang bài tập vẫn ở `/peekabooworksheets/…`, **không đổi tên repo** vì link đã gửi và bảng thống kê dùng địa chỉ đó) |
 | Danh sách lesson plan | https://anhngupeekaboo.github.io/peekaboolessonplan/ | `lesson-plan/index.html` (sinh từ `kids/_src/lpweb.py`; tab đang đăng nhập Giáo viên / Văn phòng thì về trang chủ của tài khoản đó) |
 
 Repo `anhngupeekaboo.github.io` chỉ chứa trang nạp: nó đọc file ở cột cuối và đặt `<base>` về thư mục cũ, nên **chỉ sửa code ở repo này**.

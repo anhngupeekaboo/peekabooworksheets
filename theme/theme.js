@@ -44,7 +44,7 @@
     var q = new URLSearchParams(location.search), given = q.has('b') || q.has('giao');
     try { staff = !given && !sessionStorage.getItem('pka-assign') && !!(sessionStorage.getItem('pk-teacher') || sessionStorage.getItem('pk-office')); } catch (e) {}
     if (staff) return {};
-    var now = sget(LOCK), day = firstDay(here), one = {}, ref = document.referrer, inside = ref.indexOf(SITE) === 0 || /^\/peekaboo(teacher|office|dashboard|lessonplan)\//.test(ref.replace(location.origin, ''));   /* mở từ web giáo viên / văn phòng (assign/shell.js) */
+    var now = sget(LOCK), day = firstDay(here), one = {}, ref = document.referrer, inside = ref.indexOf(SITE) === 0 || /^\/peekaboo(teacher|office|dashboard|lessonplan|cambridge)\//.test(ref.replace(location.origin, ''));   /* mở từ web giáo viên / văn phòng (assign/shell.js) */
     var ty = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type || 'navigate';
     if (day) {
       one[lvl] = day;
