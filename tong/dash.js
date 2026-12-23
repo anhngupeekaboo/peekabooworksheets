@@ -36,7 +36,7 @@
     '.pd-bar{width:150px;flex-shrink:0}.pd-bar i{display:block;height:8px;border-radius:9px;background:#eee;overflow:hidden}.pd-bar i b{display:block;height:100%;border-radius:9px}.pd-bar small{font-size:12px;color:#8a7d55}' +
     '.pd-leg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.pd-leg button{all:unset;cursor:pointer;font-weight:800;padding:4px 10px;border-radius:999px;border:2px solid transparent}.pd-leg button[aria-pressed=true]{border-color:currentColor;background:#fffbea}' +
     '.pd-cah{margin:14px 0 8px;font-size:19px;color:#33479C}.pd-who{margin:4px 0 0;font-weight:800;font-size:14px}.pd-leg button{margin-bottom:4px}' +
-    '.pd-back{margin:18px 0 0}.pd-frame iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:3px solid #ffe58a;border-radius:18px;margin:14px 0 0;background:#fff}.pd-frame iframe[hidden]{display:none}@media(max-width:900px){.pd-tiles{grid-template-columns:repeat(2,1fr)}.pd-ca{grid-template-columns:1fr}.pd-bar{width:96px}.pd-row{grid-template-columns:1fr}}';
+    '.pd-back{margin:18px 0 0}.pd-share{display:block;margin:14px 0 0 auto}.pd-frame iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:3px solid #ffe58a;border-radius:18px;margin:14px 0 0;background:#fff}.pd-frame iframe[hidden]{display:none}@media(max-width:900px){.pd-tiles{grid-template-columns:repeat(2,1fr)}.pd-ca{grid-template-columns:1fr}.pd-bar{width:96px}.pd-row{grid-template-columns:1fr}}';
   var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   var key = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toUpperCase().replace(/^(MS|MR|MRS)\.?\s*/, '').replace(/[^A-Z]/g, ''); };
   var vnd = function (n) { return Number(n).toLocaleString('vi-VN') + ' đ'; };
@@ -84,7 +84,7 @@
     });
     function mark(k) { vp.hidden = k !== 'vp'; kq.hidden = k !== 'kq'; hd.hidden = k !== 'hd'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); if (on && back.scrollWidth > back.clientWidth) back.scrollLeft = b.offsetLeft - 16; }); }
     /* mở trang Văn phòng / Giáo viên / Teaching Map ngay trong Dashboard (khung nhúng, không chuyển trang) */
-    var frames = {};
+    var frames = {}, shr = null;
     window.addEventListener('message', function (e) {
       if (e.origin !== location.origin || !e.data || !e.data.pkReady) return;
       Object.keys(frames).forEach(function (k) { if (frames[k].contentWindow === e.source) e.source.postMessage({ pkAuto: { u: u, p: p } }, location.origin); });
@@ -92,6 +92,7 @@
     function frame(url) {
       home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = false; mark(url);
       Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== url; });
+      if (shr) shr.remove(); shr = PKC.shareBtn(url.replace('../', '')); if (shr) { shr.className = 'pill solid pd-share'; fwrap.prepend(shr); }   /* Cambridge practice, Self-study: in poster, mã QR */
       if (!frames[url]) { frames[url] = el('iframe', { src: url, title: url }); fwrap.append(frames[url]); }
       scrollTo(0, 0);
     }
@@ -188,11 +189,10 @@
     function paintTotal(err) {
       var j = D;
       if (j) {
-        /* sĩ số = cộng sĩ số các lớp trên lịch dạy (đếm từ DS HS); kèm tổng DS HS để đối chiếu */
-        var act = j.hs.filter(function (h) { return !h.off && !/DONE/i.test(h.ttl); }).length;
-        var sis = classes.filter(function (c) { return !c.last || new Date(c.last + 'T00:00:00') >= today; }).reduce(function (a, c) { return a + (+c.hs || 0); }, 0);   /* bỏ lớp đã kết khoá */
-        T.hs.querySelector('b').textContent = String(sis || act || j.hs.length);
-        T.hs.querySelector('em').textContent = sis ? 'đang học · DS HS: ' + act : '';
+        /* chỉ đếm từ DS HS: lớp có tình trạng NOT, bỏ bé nghỉ, bé học 2 lớp tính 1 lần. Không cộng sĩ số trên lịch dạy: lớp sắp mở gõ sĩ số trước thì các bé đang học khoá hiện tại bị tính 2 lần */
+        var be = {}; j.hs.forEach(function (h) { if (!h.off && /^NOT$/i.test(String(h.ttl || '').trim())) be[String(h.ten).replace(/\s+/g, ' ').trim().toUpperCase()] = 1; });
+        T.hs.querySelector('b').textContent = String(Object.keys(be).length);
+        T.hs.querySelector('em').textContent = 'đang học · theo DS HS';
       } else {
         T.hs.querySelector('em').textContent = err === 'missing name' ? 'Chờ cập nhật Apps Script' : 'Chưa tải được';
       }
