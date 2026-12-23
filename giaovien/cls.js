@@ -17,11 +17,15 @@
     var l = String(c.level || c.lop).toUpperCase();
     return /STARTERS|KIDS/.test(l) ? 24 : /MOVERS|FLYERS|KET|PET/.test(l) ? 30 : 0;
   }
+  /* KET, PET Compact (không phải GRF, không phải lộ trình 2026): Speaking test buổi 14, 30; Mock test buổi 28 (Listening), 29 (Reading & Writing).
+     Khoá 30 buổi khác: Mock test buổi 29. */
+  function compact(c) { return /^(KET|PET)\b/i.test(String(c.level || c.lop).trim()) && !/^GRF/i.test(String(c.lop).trim()) && !y26(c); }
+  function mocks(c) { return total(c) !== 30 ? [] : compact(c) ? [28, 29] : [29]; }
   /* các buổi test speaking của khoá, theo lịch dạy thật: khoá 24 buổi test buổi 8, 16, 24; khoá 30 buổi test buổi 15, 30;
      GRF 30 buổi test buổi 10, 20, 30. Buổi test gần nhất trên lịch (c.lt) lệch 1-2 buổi thì lấy theo lịch */
   function tests(c) {
     var t = total(c), n = +c.buoi || 0, lt = +c.lt || 0;
-    var at = t === 30 ? (/^GRF/i.test(String(c.lop).trim()) ? [10, 20, 30] : [15, 30]) : t === 24 ? [8, 16, 24] : t ? [15, t] : [];
+    var at = t === 30 ? (/^GRF/i.test(String(c.lop).trim()) ? [10, 20, 30] : compact(c) ? [14, 30] : [15, 30]) : t === 24 ? [8, 16, 24] : t ? [15, t] : [];
     return at.map(function (x) { return lt && lt <= n && Math.abs(x - lt) <= 2 ? lt : x; });
   }
   /* thanh tiến độ chia theo từng buổi test (giáo viên, văn phòng, Dashboard): xanh = đã test, đỏ = test sắp tới kèm ngày.
@@ -35,7 +39,7 @@
       kids = [el('span', { class: 'br', 'aria-hidden': 'true' }, [el('i', { style: 'width:' + Math.round(w) + '%' })]), el('b', {}, [(ok ? '✓ ' : '🗣 ') + 'Test ' + (i + 1)]), el('small', {}, ['Lesson ' + x])];
       if (next && nt && (day0 || nt.d > today())) kids.push(el('small', { class: 'dt' }, [(nt.sure ? '' : '~ ') + nt.d.toLocaleString('en', { weekday: 'short' }) + ' ' + dm(nt.d)]));
       return el('div', { class: ok ? 'ok' : next ? 'nxt' : '', style: 'flex:' + len + ' 1 0' }, kids);
-    }))].concat(total(c) === 30 ? [el('p', { class: 'mk1' }, [(n >= 29 ? '✓' : '📝') + ' Mock test · Lesson 29'])] : []);
+    }))].concat(total(c) === 30 ? [el('p', { class: 'mk1' }, [(n >= 29 ? '✓' : '📝') + ' Mock test · Lesson ' + mocks(c).join(' + ')])] : []);
   }
   function lessons(c, day0) {
     var n = +c.buoi || 0, t = total(c), out = [];
@@ -82,20 +86,20 @@
       ['Speaking test', el('b', {}, [(t.sure ? '' : '~ ') + wd + ' ' + dm(t.d)])])];
   }
   /* nhắc buổi test trước 1 ngày: "⏰ Tomorrow" (đỏ: Speaking test, tím: Mock test), đúng ngày đổi thành "📍 Today" (xanh).
-     Mock test = buổi 29 của khóa 30 buổi (Movers trở lên), tính theo thứ học của lớp; c.buoi đã gồm buổi hôm nay. */
+     Mock test = các buổi trong mocks(c), tính theo thứ học của lớp; c.buoi đã gồm buổi hôm nay. */
   function soon(c) {
     if (isEnded(c)) return null;
     var W = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], on = String(c.days || '').split(/\s*–\s*/);
     var d0 = today(), d1 = today(); d1.setDate(d1.getDate() + 1);
-    var cls0 = on.indexOf(W[d0.getDay()]) >= 0, cls1 = on.indexOf(W[d1.getDay()]) >= 0, n = +c.buoi || 0, mk = total(c) === 30;
-    if (mk && cls0 && n === 29) return { k: 'td', t: '📍 Today: Mock test' };
+    var cls0 = on.indexOf(W[d0.getDay()]) >= 0, cls1 = on.indexOf(W[d1.getDay()]) >= 0, n = +c.buoi || 0, mk = mocks(c);
+    if (cls0 && mk.indexOf(n) >= 0) return { k: 'td', t: '📍 Today: Mock test' };
     var t = nextTest(c), sp0 = t && +t.d === +d0, sp1 = t && +t.d === +d1;
     if (sp0) return { k: 'td', t: '📍 Today: Speaking test' };
-    if (mk && cls1 && n + 1 === 29) return { k: 'mk', t: '⏰ Tomorrow: Mock test' };
+    if (cls1 && mk.indexOf(n + 1) >= 0) return { k: 'mk', t: '⏰ Tomorrow: Mock test' };
     if (sp1) return { k: 'sp', t: '⏰ Tomorrow: Speaking test' };
     return null;
   }
-  function soonTag(c) { var x = soon(c); return x ? [el('div', { class: 'nx nx-' + x.k, title: x.k === 'mk' ? 'Lesson 29 of 30' : '' }, [x.t])] : []; }
+  function soonTag(c) { var x = soon(c); return x ? [el('div', { class: 'nx nx-' + x.k, title: x.k === 'mk' ? 'Lesson ' + (+c.buoi + 1) + ' of 30' : '' }, [x.t])] : []; }
   /* opt.noSoon: trang giáo viên không hiện thông báo test (⏰ Tomorrow / 📍 Today) cho gọn */
   function card(c, links, opt) {
     var lite = opt && opt.noSoon;
@@ -263,5 +267,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, card: card, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
 })();

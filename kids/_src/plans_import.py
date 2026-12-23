@@ -41,10 +41,35 @@ def read(path):
     return L
 
 
+def compact(slug, L):
+    """KET, PET Compact (văn phòng chốt 24/12/2026): Speaking Test buổi 14 và 30, Mock Test buổi 28 (Listening) + 29 (Reading & Writing).
+    File gốc còn ghi Speaking Test buổi 7, 21, 28 và Mock Test gộp buổi 29 nên sắp lại ở đây."""
+    if slug[:4] not in ('ket-', 'pet-'): return L
+    D = {x['day']: x for x in L}
+    num = next(re.search(r'MOCK TEST (\d+)', t)[1] for t in D[29]['lesson'] if 'MOCK TEST' in t)
+    old, full = D[28]['sb'][0], [t for t in D[29].get('sb', []) if t.startswith('FULL MOCK')]
+    book = re.search(r'\(.*?\)', full[0])[0] if full else ''
+    note = [t for t in D[29]['lesson'] + D[29].get('sb', []) if t.startswith('(')]
+    for n in (7, 21):
+        if D[n].get('sb', [''])[0].startswith('SPEAKING TEST / '): D[n]['sb'][0] = D[n]['sb'][0].split(' / ')[1]
+    last = {'part': D[30]['part'], 'day': 30}
+    if slug[:3] == 'ket':
+        D[27]['sb'].append(old.split(' / ')[1])
+        last['sb'] = ['SPEAKING TEST / ' + D[30]['lesson'][0]]
+    else:
+        last['sb'] = [old] + D[30]['sb']
+        if D[28].get('gr'): last['gr'] = D[28]['gr']
+    gr = D[29].get('gr')
+    for n, k in ((28, 'LISTENING'), (29, 'READING & WRITING')):
+        D[n] = {'part': last['part'], 'day': n, 'lesson': [f'MOCK TEST {num} – {k}'] + ([book] if book else []) + note, **({'gr': gr} if gr else {})}
+    D[30] = last
+    return [D[x['day']] for x in L]
+
+
 if __name__ == '__main__':
     P = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     for a in sys.argv[1:]:
-        slug, path = a.split('=', 1); P[slug] = read(path); print(slug, len(P[slug]), 'buổi')
+        slug, path = a.split('=', 1); P[slug] = compact(slug, read(path)); print(slug, len(P[slug]), 'buổi')
     t = json.dumps(P, ensure_ascii=False, indent=0, sort_keys=True)
     if SECRET.search(t) or 'http' in t: raise SystemExit('còn link hoặc mật khẩu trong dữ liệu')
     open(OUT, 'w', encoding='utf-8').write(t + '\n')
