@@ -21,12 +21,15 @@ def dlabel(b): return 'Day ' + b['days'].replace('-', '–')
 FLOW_RUB = ('<ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li>'
             '<li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul>')
 
+BOO = {1: 'flash', 2: 'match', 3: 'gram', 5: 'listen'}
+
 def page(lv, b, n, title, sub, mascot, body, script, extra_css=''):
     crumb = f'{LV_NAME[lv]} · {dlabel(b)}'
     prev = '../' if n == 1 else f'../bai-{n-1}/'
     prevt = '← Danh sách bài' if n == 1 else f'← Bài {n-1}'
     nxt = '../' if n == 5 else f'../bai-{n+1}/'
     nxtt = 'Danh sách bài →' if n == 5 else f'Bài {n+1} →'
+    boo4 = 'write' if any(x.get('kind') == 'write' for x in reads(b)) else 'read'
     return f'''<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -38,15 +41,16 @@ def page(lv, b, n, title, sub, mascot, body, script, extra_css=''):
 <link rel="stylesheet" href="../assets/peek.css?v=1">
 <link rel="stylesheet" href="../assets/day6.css?v=1">
 <link rel="stylesheet" href="../assets/bank.css?v=1">
+<link rel="stylesheet" href="../../theme/ws.css?v=1">
 <style>.prt{{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}}.psg{{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.65}}.psg h3{{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e}}.note{{background:#fff;border:2px dashed #9fbdf0;border-radius:14px;padding:10px 14px;margin:8px 0}}.ntc{{display:inline-block;background:#fff;border:2px solid #33479e;border-radius:12px;padding:8px 12px;margin:4px 0 6px;font-weight:700}}textarea.wr{{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}}.model{{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}}.wc{{font-weight:800}}{extra_css}</style>
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 </head>
-<body>
+<body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">🏠 {crumb}</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
 <div class="page">
-<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · {e(LV_NAME[lv])} · {e(dlabel(b).upper())}</span><h1>Bài {n} · {e(title)}</h1><p class="sub">{sub}</p></div><div class="mascot" aria-hidden="true">{mascot}</div></div></header>
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{e(LV_NAME[lv])} · {e(dlabel(b).upper())} · BÀI {n}</span><h1>{e(title)}</h1><p>{sub}</p></div><img class="ws-boo" src="../../theme/boo/{BOO[n] if n != 4 else boo4}.png" alt=""></div></div></header>
 <main class="wrap">
 {body}
 <nav class="nav"><a href="{prev}">{prevt}</a><a href="{nxt}">{nxtt}</a></nav>
@@ -223,7 +227,7 @@ def bai5(lv, b):
     return page(lv, b, 5, 'Dictation – ' + d['short'], e(d['title']), '🎧', body, script)
 
 # ---------------------------------------------------------------- hub
-HUB = '''<!DOCTYPE html>
+HUB = """<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -231,28 +235,56 @@ HUB = '''<!DOCTYPE html>
 <title>{lvn} · {dl} · {title} · PEEKABOO</title>
 <link rel="icon" href="assets/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/hub.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme/ws.css?v=1">
 </head>
-<body>
-<main>
-<div class="b"><a href="../">🐰 PEEKABOO ENGLISH CENTER</a> · {lvn_up}</div>
-<h1>{dl} · {title}</h1>
-<p class="sub">{lvn} · {pages}. {sub}</p>
-<a class="print" href="{pdf}" download>📄 Tải PDF bài tập in<span>Khung Peekaboo A4 · đủ 5 bài · có chỗ ghi Name / Class</span></a>
-<h2>📚 Vocabulary</h2><a href="bai-1/">📚 Bài 1 · Flashcards<span>{nv} từ · {vt} · audio giọng Anh</span></a><a href="bai-2/">🧩 Bài 2 · Matching<span>Nối từ – định nghĩa tiếng Anh</span></a>
-<h2>📗 Grammar – Công thức</h2><a href="bai-3/">📗 Bài 3 · {gname}<span>{nm} câu trắc nghiệm · {ng} câu điền từ</span></a>
-<h2>✏️ Luyện dạng bài thi</h2><a href="bai-4/">{ricon} Bài 4 · {rshort}<span>{rtitle}</span></a><a href="bai-5/">🎧 Bài 5 · Dictation<span>{dtitle}</span></a>
+<body class="ws">
+<header class="ws-top"><div class="ws-in">
+<div class="ws-bar"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a></div>
+<div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{lvn_up} · {dl_up}</span><h1>{title}</h1><p>{pages}</p></div><img class="ws-boo" src="../theme/boo/pet.png" alt=""></div>
+</div></header>
+<main class="ws-in ws-main">
+<div class="ws-acts"><a class="ws-btn" href="bai-1/">▶ Bắt đầu</a><a class="ws-btn ws-ghost" href="{pdf}" download>📄 Tải PDF</a></div>
+{res}
+<p class="ws-note">{sub}</p>
+<h2 class="ws-h">Vocabulary</h2>
+<a class="ws-row" href="bai-1/"><b>1</b><img src="../theme/boo/flash.png" alt=""><span>Flashcards<small>{nv} từ · {vt} · audio giọng Anh</small></span><i>›</i></a>
+<a class="ws-row" href="bai-2/"><b>2</b><img src="../theme/boo/match.png" alt=""><span>Matching<small>Nối từ – định nghĩa tiếng Anh</small></span><i>›</i></a>
+<h2 class="ws-h">Grammar – Công thức</h2>
+<a class="ws-row" href="bai-3/"><b>3</b><img src="../theme/boo/gram.png" alt=""><span>{gname}<small>{nm} câu trắc nghiệm · {ng} câu điền từ</small></span><i>›</i></a>
+<h2 class="ws-h">Luyện dạng bài thi</h2>
+<a class="ws-row" href="bai-4/"><b>4</b><img src="../theme/boo/{rboo}.png" alt=""><span>{rshort}<small>{rtitle}</small></span><i>›</i></a>
+<a class="ws-row" href="bai-5/"><b>5</b><img src="../theme/boo/listen.png" alt=""><span>Dictation<small>{dtitle}</small></span><i>›</i></a>
+<p class="ws-foot">PEEKABOO ENGLISH CENTER · Cambridge B1 Preliminary for Schools</p>
 </main>
 <script src="../lookup/lookup.js" defer></script>
 </body>
 </html>
-'''
+"""
+
+# Tài liệu theo nửa khóa (lấy từ cột H lesson plan: Canva thuyết trình Speaking, video mẫu, sample answer AIME)
+RES = {
+    'a1': dict(pres='https://www.canva.com/design/DAHehJifIFA/view', video='https://drive.google.com/drive/folders/1XheBrXSY-Q0K3PoPBS-O78sTr2Wyh0sp', sample='https://docs.google.com/spreadsheets/d/1Iq3sHgycmWIxuTOVEnaZTlgrKJzgJfamrHsRfIai9RQ/edit'),
+    'a2': dict(pres='https://www.canva.com/design/DAHehJ9UP4k/view', video='https://drive.google.com/drive/folders/1clV7y99N3_jsQWSkzrpTg86R0bTn_EhD', sample='https://docs.google.com/spreadsheets/d/1Iq3sHgycmWIxuTOVEnaZTlgrKJzgJfamrHsRfIai9RQ/edit'),
+    'b1': dict(pres='https://www.canva.com/d/THKCiBdo8sdFP9q', sample='https://docs.google.com/spreadsheets/d/1gwYX6MdCvvg3xXGM72VuBkGxx5kQG5y0RM7Zh1XB7es/edit'),
+    'b2': dict(pres='https://www.canva.com/d/HX9pfnML0hRIfkH', sample='https://docs.google.com/spreadsheets/d/1gwYX6MdCvvg3xXGM72VuBkGxx5kQG5y0RM7Zh1XB7es/edit'),
+    'c1': dict(pres='https://www.canva.com/d/V-ujkHqcwAMzLdp', sample='https://docs.google.com/spreadsheets/d/11csEHkWPiubVzIwY3H0S1wXgA3-rqkak4dxpEwZKAJQ/edit'),
+    'c2': dict(pres='https://www.canva.com/d/LmxVPWbbhpvje7E', sample='https://docs.google.com/spreadsheets/d/11csEHkWPiubVzIwY3H0S1wXgA3-rqkak4dxpEwZKAJQ/edit'),
+}
+
+def res_row(lv, b):
+    half = lv + ('1' if int(b['days'].split('-')[0]) < 14 else '2')
+    r = dict(RES.get(half, {}), **b.get('res', {}))
+    items = [('pres', '🎤', 'Presentation'), ('poster', '🖼', 'Poster'), ('canva', '🎨', 'Canva'), ('video', '🎬', 'Video mẫu'), ('sample', '📝', 'Sample answer')]
+    out = ''.join(f'<a class="ws-res" href="{e(r[k])}" target="_blank" rel="noopener"><i>{ic}</i>{lb}</a>' for k, ic, lb in items if r.get(k))
+    return f'<div class="ws-ress" aria-label="Tài liệu Speaking {LV_NAME[lv]}{half[-1]}">{out}</div>' if out else ''
 
 def hub(lv, b):
-    return HUB.format(lvn=LV_NAME[lv], lvn_up=LV_NAME[lv].upper(), dl=dlabel(b), title=e(b['title']), pages=e(b['pages']), sub=e(b['sub']),
-                      pdf=slug(lv, b) + '.pdf', nv=len(b['vocab']), vt=e(b['vtopic']), gname=e(b['gram']['name']), nm=len(b['gram']['mcq']),
-                      ng=len(b['gram']['gap']), ricon=reads(b)[0].get('icon', '📖'), rshort=e(' + '.join(x['short'] for x in reads(b))), rtitle=e(' · '.join(x['title'] for x in reads(b))),
+    rs = reads(b)
+    rboo = 'write' if any(x.get('kind') == 'write' for x in rs) else 'read'
+    return HUB.format(lvn=LV_NAME[lv], lvn_up=LV_NAME[lv].upper(), dl=dlabel(b), dl_up=dlabel(b).upper(), title=e(b['title']), pages=e(b['pages']), sub=e(b['sub']),
+                      pdf=slug(lv, b) + '.pdf', res=res_row(lv, b), nv=len(b['vocab']), vt=e(b['vtopic']), gname=e(b['gram']['name']), nm=len(b['gram']['mcq']),
+                      ng=len(b['gram']['gap']), rboo=rboo, rshort=e(' + '.join(x['short'] for x in rs)), rtitle=e(' · '.join(x['title'] for x in rs)),
                       dtitle=e(b['dict']['title']))
 
 # ---------------------------------------------------------------- audio
@@ -413,7 +445,7 @@ const { chromium } = require('playwright');
         elif os.path.exists(t): os.remove(t)
 
 # ---------------------------------------------------------------- main
-ASSETS = ['peek.js', 'peek.css', 'day6.js', 'day6.css', 'bank.js', 'bank.css', 'hub.css', 'logo-icon.png']
+ASSETS = ['peek.js', 'peek.css', 'day6.js', 'day6.css', 'bank.js', 'bank.css', 'logo-icon.png']
 
 def build(lv, b, audio, pdfjobs):
     out = os.path.join(ROOT, slug(lv, b))
