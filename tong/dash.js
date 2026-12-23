@@ -75,7 +75,7 @@
     function goHd() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('hd'); PKHD.mount(hd, 'tong'); scrollTo(0, 0); }
     function goKq() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('kq'); PKKq.mount(kq, { classes: (list && list.classes) || [], EP: EP, u: u, p: p }); scrollTo(0, 0); }
     var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['vp', '🕘 Lịch văn phòng'], ['kq', '📊 Kết quả'], ['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Thu học phí', '💰 Thu Học Phí'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
-      ['../lesson-plan/', '📚 Lesson plan'], ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['hd', '❓ Hướng dẫn']];
+      ['../lesson-plan/', '📚 Lesson plan'], ['../', '🎓 Cambridge practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['hd', '❓ Hướng dẫn']];
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
