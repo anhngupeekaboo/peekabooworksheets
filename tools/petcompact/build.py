@@ -18,8 +18,18 @@ def load(lv):
 def slug(lv, b): return f'pet-compact-{lv}-day{b["days"]}'
 def dlabel(b): return 'Day ' + b['days'].replace('-', '–')
 
-FLOW_RUB = ('<ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li>'
-            '<li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul>')
+FLOW_RUB = ''  # cô dặn: hướng dẫn tiếng Việt đầu bài ngắn gọn – nút Nộp bài / Làm lại / Xem đáp án đã tự giải thích
+
+def short(t):
+    """Hướng dẫn 1 dòng; phần mẹo còn lại gập vào 💡 Mẹo (bấm mới mở)."""
+    parts = re.split(r'(?<=[.!?])\s+', t.strip())
+    head = parts[0]
+    k = 1
+    if len(re.sub('<[^>]+>', '', head)) < 45 and len(parts) > 1: head += ' ' + parts[1]; k = 2
+    rest = ' '.join(parts[k:])
+    return head + (f'<details class="tip"><summary>💡 Mẹo</summary>{rest}</details>' if rest else '')
+
+BOO = {1: 'flash', 2: 'match', 3: 'gram', 5: 'listen'}
 
 BOO = {1: 'flash', 2: 'match', 3: 'gram', 5: 'listen'}
 
@@ -86,7 +96,7 @@ def bai1(lv, b):
     V = b['vocab']
     body = f'''<section class="card">
 <h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
+<div class="rub"><p>👉 Bấm thẻ để lật, dùng ← → để chuyển thẻ.</p></div>
 <div class="fc" style="margin-top:14px">
 <div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
 <div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
@@ -96,7 +106,7 @@ def bai1(lv, b):
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – {len(V)} từ</h2>
-<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, 📖 để nghe định nghĩa, 💬 để nghe câu ví dụ.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả {len(V)} từ</button></p></div>
+<div class="rub"><p>🔊 Bấm vào từ, 📖, 💬 để nghe.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả {len(V)} từ</button></p></div>
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>'''
     script = (f'const V={json.dumps(V, ensure_ascii=False)};\n'
@@ -123,7 +133,7 @@ def bai2(lv, b):
                        for i, v in enumerate(order))
         words = [v[0] for v in grp]
         body += (f'<section class="card">\n<h2><span class="tag">Lượt {k+1}</span> Matching – {len(grp)} từ</h2>\n'
-                 f'<div class="rub"><p>👉 Bấm vào một <b>từ</b> trong khung vàng rồi bấm vào <b>ô trống</b> cạnh định nghĩa đúng (máy tính có thể <b>kéo thả</b>). Bấm vào ô đã điền để trả từ về khung.</p>{FLOW_RUB}</div>\n'
+                 f'<div class="rub"><p>👉 Chọn từ rồi bấm vào ô trống cạnh định nghĩa đúng.</p></div>\n'
                  f'<div class="wbank" id="wb{k}"><span class="lbl">🧩 Word Bank – {len(grp)} từ</span></div>\n<div class="mlist">{rows}</div>\n<div id="fm{k}"></div>\n</section>\n')
         script += (f"{{const b=PK.wordBank(document.getElementById('wb{k}'),{json.dumps(words, ensure_ascii=False)});\n"
                    f"const it=[...document.querySelectorAll('.slot[data-k=\"{k}\"]')].map(s=>b.slot(s,[s.dataset.a],s.parentElement.querySelector('.fb')));\n"
@@ -151,9 +161,9 @@ def gap_script(gid, fid):
 def bai3(lv, b):
     g = b['gram']
     body = f'<section class="card"><h2><span class="tag">Công thức</span> {e(g["name"])}</h2><div class="rub">{g["card"]}</div></section>'
-    body += (f'<section class="card"><h2><span class="tag">Phần A</span> Chọn đáp án đúng</h2><div class="rub"><p>{g.get("mrub", "✅ Đọc cả câu rồi chọn đáp án đúng.")}</p>{FLOW_RUB}</div>'
+    body += (f'<section class="card"><h2><span class="tag">Phần A</span> Chọn đáp án đúng</h2><div class="rub"><p>{short(g.get("mrub", "✅ Chọn đáp án đúng."))}</p></div>'
              '<div id="qa"></div><div id="fa"></div></section>')
-    body += (f'<section class="card"><h2><span class="tag">Phần B</span> {e(g.get("gtitle", "Điền vào chỗ trống"))}</h2><div class="rub"><p>✍️ {g.get("grub", "Viết dạng đúng vào chỗ trống.")}</p></div>'
+    body += (f'<section class="card"><h2><span class="tag">Phần B</span> {e(g.get("gtitle", "Điền vào chỗ trống"))}</h2><div class="rub"><p>✍️ {short(g.get("grub", "Viết dạng đúng vào chỗ trống."))}</p></div>'
              + gaps_block('gb', g['gap']) + '<div id="fb"></div></section>')
     script = (f"{{const it=PK.mcq(document.getElementById('qa'),{mcq_json(g['mcq'])});PK.flow(document.getElementById('fa'),it);}}\n"
               + gap_script('gb', 'fb'))
@@ -162,7 +172,7 @@ def bai3(lv, b):
 # ---------------------------------------------------------------- Bài 4 Exam practice
 def read_sec(r):
     body = ''; script = ''
-    intro = f'<div class="rub"><p>{r["rub"]}</p>{FLOW_RUB if r["kind"] != "write" else ""}</div>'
+    intro = f'<div class="rub"><p>{short(r["rub"])}</p></div>'
     if r['kind'] in ('mcq', 'notice'):
         txt = f'<div class="psg">{r["text"]}</div>' if r.get('text') else ''
         body = f'<section class="card"><h2><span class="tag">{e(r["tag"])}</span> {e(r["title"])}</h2>{intro}{txt}<div id="qa"></div><div id="fa"></div></section>'
@@ -176,11 +186,11 @@ def read_sec(r):
         w = r['write']
         prep = ''
         if r.get('qs'):
-            prep = (f'<section class="card"><h2><span class="tag">Bước 1</span> {e(r.get("qtitle", "Chuẩn bị"))}</h2><div class="rub"><p>{r.get("qrub", "Chọn đáp án đúng.")}</p>{FLOW_RUB}</div>'
+            prep = (f'<section class="card"><h2><span class="tag">Bước 1</span> {e(r.get("qtitle", "Chuẩn bị"))}</h2><div class="rub"><p>{short(r.get("qrub", "Chọn đáp án đúng."))}</p></div>'
                     '<div id="qa"></div><div id="fa"></div></section>')
             script = f"{{const it=PK.mcq(document.getElementById('qa'),{mcq_json(r['qs'])});PK.flow(document.getElementById('fa'),it);}}\n"
         chk = ''.join(f'<li>{c}</li>' for c in w['check'])
-        body = prep + (f'<section class="card"><h2><span class="tag">{e(r["tag"])}</span> {e(r["title"])}</h2><div class="rub"><p>{r["rub"]}</p></div>'
+        body = prep + (f'<section class="card"><h2><span class="tag">{e(r["tag"])}</span> {e(r["title"])}</h2><div class="rub"><p>{short(r["rub"])}</p></div>'
                        f'<div class="psg">{w["task"]}</div>'
                        f'<textarea class="wr" id="wr" placeholder="Viết bài của em ở đây…"></textarea><p class="wc" id="wc">0 từ</p>'
                        f'<div class="note"><b>✅ Tự kiểm tra:</b><ul style="margin:4px 0 0">{chk}</ul></div>'
@@ -215,8 +225,8 @@ def bai5(lv, b):
     segs = [{'audio': f'audio/s{i+1}.mp3', 'lines': s} for i, s in enumerate(d['segs'])]
     body = f'''<section class="card">
 <h2><span class="tag">Dictation</span> {e(d["title"])}</h2>
-<div class="rub"><p>🎧 {d.get("rub", "Bài nghe được chia thành nhiều đoạn, audio đặt ngay trước mỗi đoạn. Bấm ▶ để nghe (nghe lại bao nhiêu lần cũng được), rồi điền <b>từ em nghe được</b> vào chỗ trống.")}</p>
-<ul><li><b>First Attempt:</b> không gợi ý – hiện điểm và chỗ đúng/sai, chưa hiện đáp án.</li><li><b>Retry:</b> chỉ làm lại chỗ sai, có <b>gợi ý chữ cái đầu</b>.</li><li><b>Final Review:</b> hiện đáp án đúng.</li></ul></div>
+<div class="rub"><p>🎧 {short(d.get("rub", "Bấm ▶ nghe từng đoạn rồi điền từ còn thiếu."))}</p>
+</div>
 <div class="ctrl" style="margin:12px 0"><label>Cả bài:</label><audio class="fullaudio" controls preload="none" src="audio/full.mp3"></audio>
 <label for="rate">Tốc độ đoạn:</label><select id="rate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></div>
 <div class="lv" id="lv" style="margin-bottom:12px"><span class="on">First Attempt · Không gợi ý</span><span>Retry · Chữ cái đầu</span><span>Final Review · Đáp án</span></div>
