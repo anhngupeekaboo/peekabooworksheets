@@ -37,10 +37,11 @@
      vào từ cổng giáo viên / lesson plan thấy đủ các Day. Đây là ẩn giao diện, không phải bảo mật. */
   var LOCK = 'pk-day', lvl = (here.match(/\/kids\/([a-z0-9-]+)\//) || (/\/superkids\//.test(here) ? [0, 'superkids-b'] : []))[1] || '';
   var firstDay = function (p) { var x = String(p).match(/\/day(\d+)/); return x ? +x[1] : 0; };
+  var staff = false;
   var lock = (function () {
     function sget(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }
     function save(o, both) { try { sessionStorage.setItem(LOCK, JSON.stringify(o)); if (both) localStorage.setItem(LOCK, JSON.stringify(o)); } catch (e) {} return o; }
-    var q = new URLSearchParams(location.search), given = q.has('b') || q.has('giao'), staff = false;
+    var q = new URLSearchParams(location.search), given = q.has('b') || q.has('giao');
     try { staff = !given && !sessionStorage.getItem('pka-assign') && !!(sessionStorage.getItem('pk-teacher') || sessionStorage.getItem('pk-office')); } catch (e) {}
     if (staff) return {};
     var now = sget(LOCK), day = firstDay(here), one = {}, ref = document.referrer, inside = ref.indexOf(SITE) === 0;
@@ -73,8 +74,9 @@
 
   /* ---------- đầu trang ---------- */
   var nav = el('nav', '', [], { 'aria-label': 'Main menu' });
-  nav.append(pill('Home', SITE)); if (!locked) nav.append(pill('All levels', SITE + 'kids/', 'on'));
-  var head = el('header', 'pk-h', el('div', 'pk-w', [el('a', 'pk-logo', el('img', '', [], { src: SITE + 'assets/home/logo.png', alt: 'Anh Ngữ Peekaboo', width: 440, height: 99 }), { href: SITE }), nav]));
+  /* học sinh không có đường về trang chủ web: bỏ nút Home, logo dẫn về Day (trang bài) hoặc đứng yên */
+  if (staff) nav.append(pill('Home', SITE)); if (!locked) nav.append(pill('All levels', SITE + 'kids/', 'on'));
+  var head = el('header', 'pk-h', el('div', 'pk-w', [el('a', 'pk-logo', el('img', '', [], { src: SITE + 'assets/home/logo.png', alt: 'Anh Ngữ Peekaboo', width: 440, height: 99 }), staff ? { href: SITE } : kind === 'ex' ? { href: '../' } : {}), nav]));
 
   var txt = top.querySelector('.t'), stars = top.querySelector('.stars'), h1 = txt.querySelector('h1');
   var m = h1.textContent.match(/^(.+?)(\s+[·–]\s+)(\D.*)$/);   /* "Day 1 – 2 · Countries", "Exercise 3 – Choose the word" */

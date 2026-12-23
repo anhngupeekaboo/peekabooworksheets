@@ -44,9 +44,11 @@
   let score = 0, total = 0;
   const setStars = () => { stars.textContent = total ? '⭐'.repeat(Math.min(score, 10)) : ''; };
 
-  /* nhật kí từng câu cho ảnh kết quả (assign.js): {img, text, ok} */
+  /* nhật kí từng câu cho ảnh kết quả và bảng chi tiết (assign.js): {img, text, ok, pick, pickImg, ans}
+     ok = đúng ngay lần chọn đầu (cách tính điểm); pick / pickImg = lựa chọn đầu tiên của bé; ans = đáp án đúng */
   const LOG = window.SKLOG = [];
-  const log = (img, text, ok) => LOG.push({ img: img ? I(img) : '', text: text || '', ok: !!ok });
+  const log = (img, text, ok, x = {}) => LOG.push({ img: img ? I(img) : '', text: text || '', ok: !!ok, pick: x.pick || '', pickImg: x.pickImg ? I(x.pickImg) : '', ans: x.ans || '' });
+  const heardOf = q => /^w-/.test(q.audio || '') ? q.audio.slice(2).replace(/-/g, ' ') : '';   /* câu bé nghe, lấy từ tên file */
   async function good() { score++; setStars(); await say('f-good'); }
   async function bad() { await say('f-try'); }
 
@@ -70,7 +72,7 @@
     const nb = full ? nextBtn(close) : null;
     const main = full ? nb : el('button', { class: 'btn go', on: { click: () => location.reload() } }, 'Try again');
     const alt = full ? el('button', { class: 'btn gray', on: { click: close } }, gramT ? 'See explanations' : 'Review')
-      : gramT ? el('button', { class: 'btn gray', on: { click: close } }, 'See answers') : null;
+      : gramT || LOG.length ? el('button', { class: 'btn gray', on: { click: close } }, 'See answers') : null;
     const conf = full ? el('div', { class: 'conf' }, Array.from({ length: 26 }, (_, i) => el('i', { style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s` }, rnd(['⭐', '✨', '🌟'])))) : null;
     const msg = full ? (lastLesson() ? 'Con làm xong bài cuối của Day rồi!' : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
       : `Con còn ${tot - sc} câu chưa đúng. Mình làm lại để đúng hết nhé!`;
@@ -95,7 +97,8 @@
       el('h2', {}, full ? 'Great job!' : 'Keep going!'),
       scored && total ? el('div', { style: 'font-size:30px' }, `${score} / ${total}`) : null,
       el('div', { class: 'nav' }, el('button', { class: 'btn' + (full ? ' gray' : ' go'), on: { click: () => location.reload() } }, 'Try again'),
-        full ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, full ? nextBtn() : (C.next ? el('a', { class: 'btn gray', href: C.next, style: 'text-decoration:none' }, 'Next exercise ➜') : null))));
+        full ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, full ? nextBtn() : (C.next ? el('a', { class: 'btn gray', href: C.next, style: 'text-decoration:none' }, 'Next exercise ➜') : null)),
+      LOG.length && window.PKA_DETAIL ? window.PKA_DETAIL(LOG) : null));
     say(full ? 'f-good' : 'f-try');
     try { document.dispatchEvent(new CustomEvent('pk:score', { detail: { el: stage, stage: 'final', score: sc, total } })); } catch (e) {}
     celebrate(sc, scored ? total : 0);
@@ -212,10 +215,10 @@
         if (!pick || d.classList.contains('ok')) return;
         if (pick.p.k === p.k) {
           pick.d.classList.remove('sel'); pick.d.classList.add('ok'); d.classList.add('ok'); draw(pick.d, d);
-          if (!tries[p.k]) score++; log(p.img || pick.p.img, p.text || pick.p.text || p.rtext, !tries[p.k]); setStars(); done++; doneAll++; setProg(doneAll, total); pick = null;
+          const w = tries[p.k]; if (!w) score++; log(p.img || pick.p.img, p.text || pick.p.text || p.rtext, !w, { pick: (w || p).rtext, pickImg: w && !w.rtext ? w.img : '', ans: p.rtext }); setStars(); done++; doneAll++; setProg(doneAll, total); pick = null;
           if (p.raudio) await say(p.raudio);
           if (done === P.length) { await say('f-good'); await wait(300); next(); } else say('f-yes');
-        } else { tries[pick.p.k] = 1; d.classList.add('bad'); setTimeout(() => d.classList.remove('bad'), 450); bad(); }
+        } else { tries[pick.p.k] = tries[pick.p.k] || p; d.classList.add('bad'); setTimeout(() => d.classList.remove('bad'), 450); bad(); }
       });
       box.children[1].append(d);
     });
@@ -227,7 +230,7 @@
     const Q = C.questions; total = Q.length; let i = 0;
     const show = async () => {
       setProg(i, Q.length); stage.innerHTML = '';
-      const q = Q[i]; let first = true, locked = false;
+      const q = Q[i]; let first = true, locked = false, pick = null;
       const qb = spk(q.audio);
       put(el('div', { class: 'nav', style: 'margin:0 0 12px' }, qb, q.text ? el('span', { style: 'color:var(--navy);white-space:pre-line;' + (q.text.length > 90 ? 'font-size:clamp(17px,2.4vw,21px);text-align:left;max-width:860px;line-height:1.45' : 'font-size:clamp(22px,3.6vw,32px)') }, q.text) : null),
         q.img ? el('img', { class: 'big', src: I(q.img), style: 'height:min(30vh,240px);margin-bottom:12px' }) : null);
@@ -239,9 +242,9 @@
         t.addEventListener('click', async () => {
           if (locked) return;
           if (k === q.answer) {
-            locked = true; t.classList.add('ok'); if (first) score++; log(o.img || q.img, q.text || o.text || (/^w-/.test(q.audio || '') ? q.audio.slice(2).replace(/-/g, ' ') : ''), first); setStars();
+            locked = true; t.classList.add('ok'); if (first) score++; log(o.img || q.img, q.text || o.text || heardOf(q), first, { pick: (pick || o).text, pickImg: pick && !pick.text ? pick.img : '', ans: o.text }); setStars();
             if (q.after) await say(q.after); await say('f-good'); i++; i < Q.length ? show() : finish();
-          } else { first = false; t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 450); bad(); }
+          } else { first = false; pick = pick || o; t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 450); bad(); }
         });
         g.append(t);
       });
@@ -260,7 +263,7 @@
         el('div', { class: 'nav' }, qb, q.text ? el('span', { style: 'font-size:clamp(22px,3.6vw,32px);color:var(--navy)' }, q.text) : null));
       const ans = async v => {
         if (locked) return;
-        if (v === q.yes) { locked = true; if (first) score++; log(q.img, q.text, first); setStars(); await say(v ? 'f-yes' : 'f-no'); if (q.after) await say(q.after); await say('f-good'); i++; i < Q.length ? show() : finish(); }
+        if (v === q.yes) { locked = true; if (first) score++; log(q.img, q.text || heardOf(q), first, { pick: q.yes === first ? '✔ Yes' : '✘ No', ans: q.yes ? '✔ Yes' : '✘ No' }); setStars(); await say(v ? 'f-yes' : 'f-no'); if (q.after) await say(q.after); await say('f-good'); i++; i < Q.length ? show() : finish(); }
         else { first = false; bad(); }
       };
       put(el('div', { class: 'yn' }, el('button', { class: 'y', 'aria-label': 'Yes', on: { click: () => ans(true) } }, '✔'), el('button', { class: 'n', 'aria-label': 'No', on: { click: () => ans(false) } }, '✘')));
@@ -455,6 +458,8 @@
         if (miss.length) { msg.textContent = `Con còn ${miss.length} câu chưa chọn đáp án nhé!`; cards[miss[0]].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         t.forEach(i => { right[i] = pick[i] === Q[i].answer; });
         score = right.filter(Boolean).length; setStars();
+        const open = phase === 'retry' || score === total;   /* còn lượt sửa thì chưa ghi đáp án đúng */
+        LOG.length = 0; Q.forEach((q, i) => log('', q.text, right[i], { pick: (q.options[pick[i]] || {}).text, ans: open ? q.options[q.answer].text : '' }));
         if (phase === 'first') {
           first = score; ev('first', score);
           if (score === total) { review(); return; }
