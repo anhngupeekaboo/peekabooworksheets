@@ -185,7 +185,7 @@
   /* Link ngắn ?b=…: chỉ mang [lớp, số thứ tự GV, tên bài nếu cô tự sửa]; nơi nhận là mặc định, tên bài tự lấy theo trang. */
   if (params.get('b')) {
     var bb = dec(params.get('b'));
-    if (bb && bb.length) A = { u: DEFAULT_ENDPOINT, c: bb[0] || '', g: typeof bb[1] === 'number' ? (TEACHERS[bb[1]] || '') : (bb[1] || ''), t: bb[2] || '', auto: !bb[2] };
+    if (bb && bb.length) A = { u: DEFAULT_ENDPOINT, c: bb[0] || '', g: typeof bb[1] === 'number' ? (TEACHERS[bb[1]] || '') : (bb[1] || ''), t: bb[2] || '', auto: !bb[2], w: Array.isArray(bb[3]) ? bb[3] : null, only: !!bb[4] };
   } else if (params.get('giao')) {
     A = dec(params.get('giao'));
   }
@@ -541,6 +541,7 @@
   }
   function askName(after) {
     roster().then(function (list) {
+      if (A && A.w) list = A.w.map(function (n) { return { n: n, k: '' }; }).concat(list);   /* tên cô tự nhập khi giao bài */
       if (!list.length) return askNameManual(after);
       var m = modal('<img class="pka-hi" src="' + MASC + 'cheer.png" alt=""><h3 class="pka-hit">Con là bạn nào nè? 👋</h3><div class="pka-names"></div>' +
         '<div class="pka-row"><button type="button" class="pka-b g pka-man">Không thấy tên? ✏️</button></div>');
@@ -549,7 +550,7 @@
       list.forEach(function (x) {
         var b = el('button', { type: 'button', class: 'pka-nm' });
         b.innerHTML = '<b></b><small></small>'; b.querySelector('b').textContent = x.k || x.n; b.querySelector('small').textContent = x.k ? x.n : '';
-        b.onclick = function () { student = { name: x.n, nick: x.k || x.n, given: x.n, picked: 1 }; put(LS, 'pka-student', student); m.close(); after && after(); };
+        b.onclick = function () { student = { name: x.n, nick: x.k || (A && A.w && A.w.indexOf(x.n) >= 0 ? '' : x.n), given: x.n, picked: 1 }; put(LS, 'pka-student', student); m.close(); after && after(); };
         box.appendChild(b);
       });
       m.q('.pka-man').onclick = function () { m.close(); askNameManual(after); };
@@ -865,6 +866,13 @@
     document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && /^[ps]$/i.test(e.key)) e.preventDefault(); });
   }
+  /* web luyện thi (Cambridge, IELTS): thanh giáo viên, giao bài theo lớp / tên học sinh và chuông nằm ở assign/teach.js */
+  var EXAM = /\/(cambridge\/(?!bank\/)|ielts[a-z0-9-]*\/)/.test(location.pathname);
+  function teachMode() {
+    var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
+    if (!EXAM || !on || window.PKTeach) return;
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=1'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+  }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
   function sha(t) {
@@ -1021,6 +1029,7 @@
     });
   }
   function start() {
+    try { teachMode(); } catch (e) {}
     try { swapBunny(); } catch (e) {}
     try { drivePreview(); } catch (e) {}
     try { portalOnly(); } catch (e) {}
@@ -1028,6 +1037,8 @@
     addCss();
     watchDom(pdfLinks);
     if (/\/lesson-plan\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
+    /* bài giao cho tên cô tự nhập: tên đã lưu trên máy không có trong danh sách thì hỏi lại */
+    if (A && A.w && A.only && student && A.w.indexOf(student.name) < 0) student = null;
     if (A) {
       if (lessonLinks().length && norm(location.href) === A.root) {
         A.list = lessonLinks().map(function (l) { return { p: norm(l.url), n: l.label }; });
@@ -1062,7 +1073,7 @@
       o.onclick = logout;
       if (isOffice()) {
         o.textContent = '🔒 Thoát VP';
-        if (!LP) { officePrint(); bar.appendChild(b); }   /* trang lesson plan: không giao bài, không in */
+        if (!LP) { officePrint(); if (!EXAM) bar.appendChild(b); }   /* trang lesson plan: không giao bài, không in */
       } else teacherView();
       bar.appendChild(o);
       document.body.appendChild(bar);

@@ -181,7 +181,7 @@
     return Promise.all([fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'results', gv: gv, pw: pw }) }).then(function (r) { return r.json(); }),
       fetch(ROOT + 'office/days.json').then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (x) {
       if (!x[0].ok || !x[0].res) return;   /* Apps Script bản cũ chưa có phần này: thẻ lớp giữ như trước */
-      RES = x[0].res; DAYS = x[1];
+      RES = x[0].res; DAYS = x[1]; window.PKC.res = RES; document.dispatchEvent(new CustomEvent('pkc:results'));
       [].forEach.call(document.querySelectorAll('.cc .res'), paintResults);
       var k = document.getElementById('leg'); if (k) k.replaceChildren(legend());
     }).catch(function () {});
