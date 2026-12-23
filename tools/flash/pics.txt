@@ -10,7 +10,7 @@
 🧗 activity centre;adventure playground;rock climbing;climbing;attempt
 ➕ add;as well;as well as;moreover;what's more;on top of that;plus;extra;also;including;include;further
 ✉️ address;email address;envelope;letter;invitation;invite;inquiry;letters;mail
-📧 email;emails;email my friend;thanks for your email;send;attachment;i'm writing to tell you
+📧 email;emails;email my friend;thanks for your email;send;attachment;i'm writing to tell you;e-pal
 🎟️ admission;family ticket;return ticket;ticket office;fare;entrance test;tickets;first-class
 🙋 admit;volunteer;ask;ask – asked;question;me too;attend;participant;can you tell me;excuse;would you mind + v-ing
 🧑 adult;middle-aged;man;person;character~nhân vật;who;main character;grown-up;single~độc
@@ -473,7 +473,7 @@
 🔔 bell;alert
 🕯️ candle
 🖨️ printer;print
-🖊️ pen;pen pal;e-pal
+🖊️ pen;pen pal
 ✏️ pencil;stationery;do an exercise;draw
 📐 geometry;shape;triangle;angle
 🔺 pyramid shape

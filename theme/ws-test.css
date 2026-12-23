@@ -1,0 +1,27 @@
+/* Mẫu A (vàng Peekaboo, chữ navy) cho các trang đề test – nạp bởi theme/ws-pin.js, chỉ khi <html class="ws-skin">.
+   Giữ nguyên bố cục từng trang, chỉ đổi màu và dải đầu trang. */
+html.ws-skin{--mint:#FFF9DE;--mint2:#F2E3A6;--deep:#1F2D6E;--soft:#FFFBEA;--sun:#FFF3B8;--sun2:#F2D24A;
+  --y:#FFD204;--y2:#F2E3A6;--y3:#FFF6CC;--y4:#FFFBEA;--rose:#E0567A;--pink:#FFE1EA}
+html.ws-skin body{background:#FFF9DE!important}
+/* dải vàng đầu trang */
+html.ws-skin body>header,html.ws-skin header.top,html.ws-skin .top{background:#FFD204!important;border-radius:0 0 26px 26px;box-shadow:0 4px 0 #F0C400;margin-bottom:12px;padding-bottom:16px}
+html.ws-skin h1{color:#1F2D6E!important}
+html.ws-skin header .sub,html.ws-skin .top .sub{color:#3F3A1A!important}
+html.ws-skin .brand{color:#1F2D6E!important;box-shadow:0 3px 0 #E0B800!important}
+html.ws-skin h2,html.ws-skin .blk h4,html.ws-skin .tagL,html.ws-skin .sp{color:#1F2D6E}
+/* thanh tab */
+html.ws-skin nav{background:#FFF9DE}
+html.ws-skin nav a{color:#1F2D6E;box-shadow:0 4px 0 #F2E3A6}
+html.ws-skin nav a.on{background:#1F2D6E!important;border-color:#1F2D6E!important;color:#fff!important;box-shadow:0 4px 0 #0F1A4A!important}
+/* thẻ, ô chọn, viền */
+html.ws-skin .card{box-shadow:0 6px 0 #F2E3A6}
+html.ws-skin .pic img,html.ws-skin .qimg img,html.ws-skin .cell{border-color:#F2E3A6}
+html.ws-skin .it{border-top-color:#F2E3A6}
+html.ws-skin .op{border-color:#F2E3A6;box-shadow:0 3px 0 #F2E3A6}
+html.ws-skin .op b{background:#FFF6CC;color:#1F2D6E}
+html.ws-skin .op.on{border-color:#1F2D6E;background:#EEF1FB;box-shadow:0 3px 0 #9AA6D6}
+html.ws-skin .op.on b{background:#1F2D6E;color:#fff}
+html.ws-skin .num{background:#1F2D6E;color:#fff;border-radius:50%}
+/* trang danh sách bài (KET) */
+html.ws-skin main>a,html.ws-skin .list a{border-color:#F2E3A6!important;box-shadow:0 4px 0 #F2E3A6!important}
+html.ws-skin main>a b,html.ws-skin main>a strong{color:#1F2D6E}

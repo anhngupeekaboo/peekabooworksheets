@@ -53,3 +53,12 @@ body.ws .pka-gv{position:absolute;top:8px;right:12px;left:auto;bottom:auto;width
 body.ws-ex .pka-gv{top:4px}
 
 @media print{.ws-top{box-shadow:none}.ws-ress,.ws-acts,.pka-gv{display:none!important}}
+
+/* hướng dẫn ngắn: mẹo gập lại */
+.ws .rub{font-size:15px}
+.ws .rub p{margin:0}
+.ws details.tip{display:inline;margin-left:6px}
+.ws details.tip summary{display:inline-flex;cursor:pointer;list-style:none;background:#FFF3B8;color:#1F2D6E;border-radius:999px;padding:1px 10px;font:800 13px/1.6 Nunito,sans-serif}
+.ws details.tip summary::-webkit-details-marker{display:none}
+.ws details.tip[open]{display:block;margin:6px 0 0;font-weight:600;color:#4A4E66}
+.ws details.tip[open] summary{margin-right:6px}
