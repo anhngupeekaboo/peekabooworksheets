@@ -958,6 +958,7 @@ function center_(d) {
   /* Học sinh: DS HS A–V */
   var lopSt = lopStatus_(ss);
   var hs = rowsOf_(ss, 'DS HS', 22, 2).map(function (r, i) { return hsRow_(r, i + 2, lopSt); }).filter(function (h) { return h.ten || h.lop; });
+  var ld = nghiMap_(); hs.forEach(function (h) { var x = h.off && ld[nghiKey_(h.ten, h.lop)]; if (x) h.ld = x; });
   /* Lớp: DS CHUONG TRINH A–N (A = mã lớp, khớp cột CLASS của DS HS) */
   var count = {};
   hs.forEach(function (h) { var k = h.lop.trim(); if (!k || h.off) return; var c = count[k] || (count[k] = { n: 0, no: 0 }); c.n++; if (h.con > 0) c.no++; });
@@ -973,7 +974,7 @@ function center_(d) {
     if (r[6]) gvs.push({ ten: r[6], buoi: admin ? money_(r[7]) : '' });
     if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
   });
-  var out = { ok: true, v: 4, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  var out = { ok: true, v: 5, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
   if (admin) {
     var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
     /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
@@ -995,7 +996,7 @@ function center_(d) {
 }
 
 /* ===== Trang chi tiết bé trên Dashboard: bài tập, phiếu nhận xét, Chuyển lớp, Nghỉ học / Học lại =====
-   Chuyển lớp và Nghỉ học ghi thẳng vào DS HS nên chỉ tài khoản "Tổng" dùng được; mỗi lần ghi 1 dòng ở tab "🔁 Nhật ký học sinh" của file kết quả.
+   Tài khoản "Tổng" và "Văn phòng" dùng được như nhau (ghi thẳng vào DS HS); mỗi lần ghi 1 dòng ở tab "🔁 Nhật ký học sinh" của file kết quả.
    Chuyển lớp không sửa KHOAN THU: phiếu thu cũ giữ nguyên lớp cũ, công thức "Đã thu" của bé cộng thêm tiền đã đóng ở lớp cũ. */
 function hsRow_(r, row, lopSt) {
   return { row: row, stt: r[0], dk: dmy_(r[1]), ten: r[2], ns: r[3], ph: r[4], sdt: r[5], nghe: r[6], lop: r[7], gv: r[8],
@@ -1020,9 +1021,8 @@ function hsFind_(sh, d) {
   var hit = []; a.forEach(function (r, j) { if (ok(r)) hit.push(j + 2); });
   return hit.length === 1 ? hit[0] : 0;
 }
-/* van: true = tài khoản Văn phòng cũng ghi được (chỉ dùng cho Ghi thu tiền) */
-function hsWrite_(d, viec, fn, van) {
-  var err = van ? thuStaff_(d) : hsAdmin_(d); if (err) return { ok: false, error: err };
+function hsWrite_(d, viec, fn) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS HS'), row = hsFind_(sh, d);
@@ -1066,15 +1066,33 @@ function hsMove_(d) {
     return { from: from, to: to };
   });
 }
+/* Lý do nghỉ học: mỗi lần cho nghỉ ghi 1 dòng ở tab riêng của file kết quả, dòng dưới cùng của bé trong lớp đó là lý do đang hiện trên web */
+var NGHI_TAB = '⏸️ Lý do nghỉ học', NGHI_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Mã lớp', 'Lý do'];
+function nghiKey_(ten, lop) { return clean_(ten, 120) + '|' + clean_(lop, 80); }
+function nghiMap_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NGHI_TAB), n = sh ? sh.getLastRow() - 1 : 0, m = {};
+  (n > 0 ? sh.getRange(2, 1, n, 5).getDisplayValues() : []).forEach(function (r) { m[r[2] + '|' + r[3]] = { d: r[0].slice(0, 10), t: r[4] }; });
+  return m;
+}
+function nghiAdd_(gv, ten, lop, ly) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(NGHI_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(NGHI_TAB, ss.getNumSheets());
+    sh.getRange(1, 1, 1, NGHI_HEAD.length).setValues([NGHI_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1);
+  }
+  sh.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), gv, clean_(ten, 120), clean_(lop, 80), ly]);
+}
 function hsOff_(d) {
-  var off = !!d.off;
+  var off = !!d.off, ly = clean_(d.ly, 200);
+  if (off && !ly) return { ok: false, error: 'Cần nhập lý do nghỉ học. Nếu chưa thấy ô nhập lý do, tải lại trang rồi thử lại nhé.' };
   return hsWrite_(d, off ? 'Nghỉ học' : 'Học lại', function (sh, row, old) {
     if (old.off === off) return { error: off ? 'Bé đã được ghi nghỉ học rồi.' : 'Bé đang học rồi.' };
+    if (off) nghiAdd_(clean_(d.gv, 60), old.ten, old.lop, ly);
     sh.getRange(row, 20).setValue(off ? 'Nghĩ' : 'Học');   /* đúng 2 chữ trong danh sách chọn của cột T */
-    return { from: old.tths || 'Học', to: off ? 'Nghĩ' : 'Học' };
+    return { from: old.tths || 'Học', to: off ? 'Nghĩ · ' + ly : 'Học' };
   });
 }
-/* ===== Học phí & sách trong trang chi tiết bé (sửa, lên cấp: chỉ tài khoản "Tổng"; ghi thu tiền: thêm "Văn phòng") =====
+/* ===== Học phí & sách trong trang chi tiết bé (tài khoản "Tổng" và "Văn phòng") =====
    hs_pay: thêm 1 dòng vào KHOAN THU (A ngày, B người nộp, C tên bé đúng như DS HS, D mã lớp, E phải thu, F đã thu, G số HĐ, H địa chỉ, cột "Người nhập");
            cột "Đã thu / Còn lại" của DS HS tự cộng theo tên + mã lớp.
    hs_fee: sửa học phí, giảm giá, tiền sách của khoá đang học; để trống = lấy lại công thức theo lớp.
@@ -1139,7 +1157,7 @@ function hsPay_(d) {
     if (!N.getFormula() && !hand) N.setFormula(F[14]);
     if (!O.getFormula() && String(O.getValue()) === '') O.setFormula(F[15]);
     return { from: '', to: vnd_(tien) + (hd ? ' · HĐ ' + hd : '') + ' · KHOAN THU dòng ' + at + ' · ' + nhapTen + ' nhập', note: hand ? 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự cộng.' : '' };
-  }, true);
+  });
 }
 /* ===== Tab 💰 Thu Học Phí (Office, Dashboard): bé nào còn phải thu thì web tự lọc từ center_, ở đây chỉ trả thêm
    ngày khai giảng của từng lớp (buổi [1] trên Lịch dạy, dò 5 tháng trước đến tháng sau), lần nhắc gần nhất và số hoá đơn kế tiếp ===== */

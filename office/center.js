@@ -44,6 +44,8 @@
   function bare(t) { return String(t || '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
   function shortLop(l) { var m = String(l || '').match(/^(.+?)_\d.*-([A-Z]{0,3}\d+)\s*$/i); return m ? m[1].replace(/[-_]+/g, ' ').trim() + ' ' + m[2] : String(l || ''); }
   function stText(t) { var f = fold(t).trim(); return f === 'not' ? 'Đang học' : f === 'done' ? 'Kết khoá' : /^ngh/.test(f) ? 'Nghỉ học' : t; }
+  /* Văn phòng sửa được trang chi tiết bé như Tổng khi Apps Script từ bản v5 */
+  function hsEdit(D) { return D.role === 'admin' || D.v >= 5; }
   function hsSt(h) { return h.off ? 'Nghỉ học' : stText(h.ttl); }
   function stKind(t) { t = fold(t); return /dang hoc|active/.test(t) ? 'ok' : /cho/.test(t) ? 'wait' : t ? 'stop' : ''; }
   var hcss = '.pkh-chips{display:flex;gap:6px;overflow:auto;margin:10px 0 4px;padding-bottom:2px}.pkh-chips button{all:unset;cursor:pointer;white-space:nowrap;background:#fff;border:2px solid #e5e8f5;border-radius:99px;padding:5px 13px;font-weight:800;font-size:13px;color:#33479C}.pkh-chips button[aria-pressed=true]{background:#33479C;color:#fff;border-color:#33479C}' +
@@ -68,8 +70,8 @@
     '.pkd-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F7F8FE;border-radius:18px;padding:10px 12px;margin-top:10px;text-align:center}.pkd-sum[hidden]{display:none}.pkd-sum div{flex:1}.pkd-sum b,.pkd-sum small{display:block}.pkd-sum small{font-weight:900}.pkd-sum .dn{color:#c92a2a}.pkd-sum .up{color:#008060}' +
     '.pkd-fee h3 em{font:800 14.5px Nunito,sans-serif;border-radius:99px;padding:3px 11px}.pkd-fee h3 em.n{background:#FFE6E6;color:#c02626}.pkd-fee h3 em.y{background:#E3F7EF;color:#00694f}.pkd-ln div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.pkd-ln span{color:#6b6784}.pkd-ln .sum{border-top:2px dashed #E5E8F5;margin-top:4px;padding-top:8px}.pkd-ln .sum b{color:#33479C;font-size:18px}' +
     '.pkd-debt{margin:8px 0 0;background:#FFF1D6;color:#8a5600;font-weight:800;border-radius:14px;padding:8px 12px}.pkd-pay .pkd-hw em{font-size:16px;white-space:nowrap}.pkd-f3{flex-wrap:wrap;margin-top:12px}.pkd-f3 button{padding:11px 8px}.pkd-f3 .yes{flex:2}.pkd-act .up{flex:1 1 100%;background:#FFF1D6;border:2px solid #FFD27A;color:#8a5600}' +
-    '.pkd-f{display:block;margin:0 0 10px;min-width:0;flex:1}.pkd-f span{display:block;font-weight:800;color:#6b6784;font-size:14px;margin-bottom:3px}.pkd-f input,.pkd-f select{box-sizing:border-box;width:100%;min-width:0;font:800 17px Nunito,sans-serif;color:#2b2840;padding:11px 14px;border:2px solid #E5E8F5;border-radius:16px;background:#F7F8FE}.pkd-f input:focus,.pkd-f select:focus{outline:0;border-color:#0984e3;background:#fff}.pkd-2{display:flex;gap:10px}@media(min-width:700px){.pkd-s{margin:auto;border-radius:28px}}';
-  var tcss = 'h2.pkn-h{font:800 27px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C;margin:16px 0 12px}h2.pkn-h small{font:800 15px Nunito,sans-serif;color:#6b6784;margin-left:10px}.pkn-al{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#d62828;color:#fff;border-radius:20px;padding:12px 18px;margin-bottom:14px;font:800 17px Nunito,sans-serif}.pkn-al span{margin-left:auto}.pkn-al button{all:unset;cursor:pointer;background:#fff;color:#b71c1c;border-radius:99px;padding:7px 15px;font-weight:900;font-size:14px}.pkn-al button:focus-visible{outline:3px solid #FFD84D}' +
+    '.pkd-f{display:block;margin:0 0 10px;min-width:0;flex:1}.pkd-f span{display:block;font-weight:800;color:#6b6784;font-size:14px;margin-bottom:3px}.pkd-f input,.pkd-f select,.pkd-f textarea{box-sizing:border-box;width:100%;min-width:0;font:800 17px Nunito,sans-serif;color:#2b2840;padding:11px 14px;border:2px solid #E5E8F5;border-radius:16px;background:#F7F8FE}.pkd-f input:focus,.pkd-f select:focus,.pkd-f textarea:focus{outline:0;border-color:#0984e3;background:#fff}.pkd-2{display:flex;gap:10px}@media(min-width:700px){.pkd-s{margin:auto;border-radius:28px}}';
+  var tcss = 'h2.pkn-h{font:800 27px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C;margin:16px 0 12px}h2.pkn-h small{font:800 15px Nunito,sans-serif;color:#6b6784;margin-left:10px}.pkn-al{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#d62828;color:#fff;border-radius:20px;padding:12px 18px;margin-bottom:14px;font:800 17px Nunito,sans-serif}.pkn-al span,.pkn-al b+button{margin-left:auto}.pkn-al button{all:unset;cursor:pointer;background:#fff;color:#b71c1c;border-radius:99px;padding:7px 15px;font-weight:900;font-size:14px}.pkn-al button:focus-visible{outline:3px solid #FFD84D}' +
     '.pkn-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start;font:16px/1.4 Nunito,sans-serif;color:#2b2840}.pkn{background:#fff;border-radius:22px;border-top:7px solid var(--c);box-shadow:0 3px 12px #33479c14;overflow:hidden}.pkn.kr{--c:#d62828;--l:#FFE6E6;--t:#b71c1c;box-shadow:0 0 0 3px #ffb3b3}.pkn.ky{--c:#F5A623;--l:#FFF1D6;--t:#8a5600}.pkn.kg{--c:#00a884;--l:#E3F7EF;--t:#00694f}' +
     '.pkn-c{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:13px 16px}.pkn-c:focus-visible{outline:3px solid #33479C;outline-offset:-4px;border-radius:18px}.pkn-t,.pkn-f{display:flex;justify-content:space-between;gap:8px}.pkn-t b{display:block;font:800 19px/1.15 "Baloo 2",Nunito,sans-serif;color:#33479C}.pkn small{display:block;color:#6b6784;font-weight:700;font-size:13px}.pkn em{font:900 12.5px Nunito,sans-serif;background:var(--l);color:var(--t);border-radius:99px;padding:5px 10px;height:max-content;white-space:nowrap}' +
     '.pkn-p{display:block;height:9px;border-radius:9px;background:#ECEFF8;margin:12px 0 8px;overflow:hidden}.pkn-p i{display:block;height:100%;background:var(--c)}.pkn-f{font-weight:700}.pkn-f b{font-weight:900}.pkn-x{display:block;color:#33479C;font-weight:800;font-size:13.5px;margin-top:6px}.pkn ul{list-style:none;margin:0;padding:0 16px 10px}.pkn li{display:flex;align-items:center;gap:6px;border-top:1px dashed #e5e8f5;padding:8px 0}.pkn-w{all:unset;cursor:pointer;flex:1;min-width:0}.pkn-w b{font-weight:900}.pkn-w:focus-visible,.pkn-b:focus-visible{outline:3px solid #33479C;outline-offset:2px;border-radius:12px}.pkn-w .dn{color:#00694f}' +
@@ -175,7 +177,7 @@
           if (call) call.onclick = function (e) { e.stopPropagation(); };
           var c = el('div', { class: 'pkh', role: 'button', tabindex: 0, style: '--c:' + gvCol(h.gv) }, [
             el('div', { class: 'av' }, [(nk || nm).charAt(0)]),
-            el('div', { class: 't' }, [nk ? el('div', { class: 'nk' }, [nk]) : null, el('div', { class: 'nm' }, [nm]), el('div', { class: 'ln' }, ['🏫 ' + lopName(lopOf(h.lop), h.lop) + (h.gv ? ' · ' + h.gv : '')]), tags.length ? el('div', { class: 'tg' }, tags) : null]),
+            el('div', { class: 't' }, [nk ? el('div', { class: 'nk' }, [nk]) : null, el('div', { class: 'nm' }, [nm]), el('div', { class: 'ln' }, ['🏫 ' + lopName(lopOf(h.lop), h.lop) + (h.gv ? ' · ' + h.gv : '')]), h.off && h.ld ? el('div', { class: 'ln' }, ['⏸️ ' + h.ld.t]) : null, tags.length ? el('div', { class: 'tg' }, tags) : null]),
             call]);
           c.onclick = function () { hsCard(h, draw); }; c.onkeydown = function (e) { if (e.key === 'Enter' && e.target === c) hsCard(h, draw); };
           box.append(c);
@@ -257,7 +259,7 @@
         if (!S.n) box.append(el('p', { class: 'pkd-ok' }, [G.length ? '🎉 Hôm nay không có bé nào đến hạn.' : '🎉 Các bé đã đóng đủ học phí.'])); if (!G.length) return;
         if (S.tre) {
           var all = el('button', { type: 'button' }, ['Xem tên các bé']); all.onclick = function () { G.forEach(function (g) { if (g.n > 10) mo[g.L.id] = 1; }); draw(); };
-          box.append(el('div', { class: 'pkn-al', role: 'status' }, [el('b', {}, ['🚨 ' + S.tre + ' bé quá 10 ngày chưa đóng']), el('span', {}, [vnd(S.tien)]), all]));
+          box.append(el('div', { class: 'pkn-al', role: 'status' }, [el('b', {}, ['🚨 ' + S.tre + ' bé quá 10 ngày chưa đóng']), D.role === 'admin' ? el('span', {}, [vnd(S.tien)]) : null, all]));
         }
         box.append(el('div', { class: 'pkh-chips', role: 'group', 'aria-label': 'Chế độ thu' }, [['', 'Tất cả (' + (dem.a + dem.t) + ')'], ['a', '💵 Thu toàn bộ (' + dem.a + ')'], ['t', '📆 Thu theo tháng (' + dem.t + ')']].map(function (c) {
           var b = el('button', { type: 'button', 'aria-pressed': String(c[0] === loc) }, [c[1]]); b.onclick = function () { loc = c[0]; draw(); }; return b;
@@ -330,14 +332,15 @@
             el('div', { class: 't' }, [nk ? el('div', { class: 'nk' }, [nk]) : null, el('div', { class: 'nm' }, [nm]), el('div', { class: 'ln' }, ['🏫 ' + lopName(L, h.lop) + (h.gv ? ' · ' + h.gv : '')]), el('div', { class: 'tg' }, hsTags(h))]), call]),
           note ? el('p', { class: 'pkd-ok', role: 'status' }, [note]) : '',
           el('section', { class: 'pkd-b' }, [el('h3', {}, ['👧 Thông tin']),
+            h.off && h.ld ? el('p', { class: 'pkd-debt', style: 'margin:0 0 10px' }, ['⏸️ Nghỉ học từ ' + vdate(h.ld.d) + ': ' + h.ld.t]) : null,
             dl([['Ngày sinh', h.ns], ['Phụ huynh', h.ph], ['SĐT', h.sdt], ['Ngày đăng ký', vdate(h.dk)], ['Chương trình', L ? L.lich.replace(/ [A-D]\d+$/, '') + (L.buoi ? ' · ' + L.buoi + ' buổi' : '') : h.ct]]),
             el('details', {}, [el('summary', {}, ['Xem thêm']), more])]),
-          feeBox(), hw, px, D.role === 'admin' ? el('div', { class: 'pkd-act' }, [mv, off]) : '', D.v >= 2 ? '' : el('p', { class: 'pkc-m' }, [OLD]));
+          feeBox(), hw, px, hsEdit(D) ? el('div', { class: 'pkd-act' }, [mv, off]) : '', D.v >= 2 ? '' : el('p', { class: 'pkc-m' }, [OLD]));
       }
       /* Học phí & sách: số của khoá đang học, các lần đóng tiền, nút ghi thu / sửa / lên cấp độ mới */
       function L0() { return lopOf(h.lop); }
       function feeBox() {
-        var box = el('section', { class: 'pkd-b pkd-fee' }), can = D.v >= 3, tong = can && D.role === 'admin', st = h.con > 0 ? ['n', 'Còn ' + vnd(h.con)] : h.con < 0 ? ['y', 'Dư ' + vnd(-h.con)] : h.phai ? ['y', 'Đã đóng đủ'] : ['', ''];
+        var box = el('section', { class: 'pkd-b pkd-fee' }), can = D.v >= 3, sua = can && hsEdit(D), st = h.con > 0 ? ['n', 'Còn ' + vnd(h.con)] : h.con < 0 ? ['y', 'Dư ' + vnd(-h.con)] : h.phai ? ['y', 'Đã đóng đủ'] : ['', ''];
         var line = function (a, b, c) { return el('div', c ? { class: c } : {}, [el('span', {}, [a]), el('b', {}, [b])]); };
         box.append(el('h3', {}, ['💰 Học phí & sách', st[1] ? el('em', { class: st[0] }, [st[1]]) : null]),
           el('div', { class: 'pkd-ln' }, [line('Học phí', zero(h.hp)), line('Sách', zero(h.tl)), h.giam ? line('Giảm giá', '−' + vnd(h.giam)) : null, line('Phải thu', zero(h.phai), 'sum'), line('Đã thu', zero(h.da))]));
@@ -351,7 +354,7 @@
           var b = function (cls, t, fn) { var k = el('button', { class: cls, type: 'button' }, [t]); k.onclick = fn; return k; }, up = b('up', '⬆️ Lên cấp độ mới', upSheet);
           up.disabled = !!h.off;
           var pay = b('yes', '➕ Ghi thu tiền', paySheet); pay.disabled = !fee;
-          box.append(el('div', { class: 'pkd-act pkd-f3' }, [pay].concat(tong ? [b('mv', '✏️ Sửa', feeSheet), up] : [])));
+          box.append(el('div', { class: 'pkd-act pkd-f3' }, [pay].concat(sua ? [b('mv', '✏️ Sửa', feeSheet), up] : [])));
         } else if (!(D.v >= 3)) box.append(el('p', { class: 'pkc-m' }, [OLD]));
         return box;
       }
@@ -507,8 +510,15 @@
       }
       function offSheet() {
         var L = lopOf(h.lop), n = L ? L.hs : 0, nk = nick(h.ten) || bare(h.ten);
-        sheet(h.off ? '▶️ Cho ' + nk + ' học lại?' : '⏸️ ' + nk + ' nghỉ học?', [el('p', { class: 'pkc-m' }, [(h.off ? 'Bé được tính lại vào lớp ' : 'Bé không còn được tính vào lớp ') + lopName(L, h.lop) + (L ? ' (' + n + ' → ' + (h.off ? n + 1 : Math.max(0, n - 1)) + ' bé)' : '') + '. ' + (h.off ? '' : 'Thông tin và bài tập của bé vẫn giữ, bấm Học lại bất cứ lúc nào.')])],
-          h.off ? 'Xác nhận học lại' : 'Xác nhận nghỉ học', h.off ? 'yes' : 'yes red', function () { return api({ type: 'hs_off', ten: h.ten, lop: h.lop, row: h.row, off: h.off ? 0 : 1 }); });
+        var ly = el('textarea', { rows: 2, maxlength: 200, placeholder: 'Bấm lý do ở trên hoặc gõ vào đây' }), nhanh = el('div', { class: 'pkh-chips', style: 'flex-wrap:wrap;margin:0 0 8px' }, ['Bận lịch học ở trường', 'Chuyển nhà', 'Học phí', 'Chưa hợp lớp', 'Sức khoẻ', 'Tạm nghỉ, sẽ học lại'].map(function (t) {
+          var b = el('button', { type: 'button' }, [t]); b.onclick = function () { ly.value = t; ly.dispatchEvent(new Event('input', { bubbles: true })); ly.focus(); }; return b;
+        }));
+        var hoi = h.off ? [] : [nhanh, el('label', { class: 'pkd-f' }, [el('span', {}, ['Lý do nghỉ học (bắt buộc)']), ly])];
+        sheet(h.off ? '▶️ Cho ' + nk + ' học lại?' : '⏸️ ' + nk + ' nghỉ học?', [el('p', { class: 'pkc-m' }, [(h.off ? 'Bé được tính lại vào lớp ' : 'Bé không còn được tính vào lớp ') + lopName(L, h.lop) + (L ? ' (' + n + ' → ' + (h.off ? n + 1 : Math.max(0, n - 1)) + ' bé)' : '') + '. ' + (h.off ? '' : 'Thông tin và bài tập của bé vẫn giữ, bấm Học lại bất cứ lúc nào.')])].concat(hoi),
+          h.off ? 'Xác nhận học lại' : 'Xác nhận nghỉ học', h.off ? 'yes' : 'yes red', function () {
+            var t = ly.value.replace(/\s+/g, ' ').trim(); if (!h.off && !t) { ly.focus(); return Promise.resolve({ ok: false, error: 'Cần nhập lý do nghỉ học.' }); }
+            return api(me({ type: 'hs_off', off: h.off ? 0 : 1, ly: h.off ? '' : t })).then(function (j) { if (j.ok) j.hs.ld = j.hs.off ? { d: new Date(Date.now() + 252e5).toISOString().slice(0, 10), t: t } : null; return j; });
+          });
       }
     }
 
