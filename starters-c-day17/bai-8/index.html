@@ -102,6 +102,7 @@ h2{font:800 23px/1.25 "Baloo 2",sans-serif;color:var(--navy);margin:0 0 10px}
 @media(max-width:860px){.lay{grid-template-columns:1fr}.side{position:static}}
 
 </style>
+<style>.subbar{position:sticky;bottom:0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;z-index:5;background:linear-gradient(transparent,#fffdf6 35%)}.subbar .btn.sb{background:#1f9d5b;box-shadow:0 4px 0 #14703f}.opt.sel,.wbtn.lk,.ibtn.lk{border-color:#3d8bfd;background:#eaf2ff}.opt.sel .L{background:#3d8bfd;color:#fff}.wbtn.good,.ibtn.good{border-color:#1f9d5b!important;background:#e5f8ee!important}.wbtn.no,.ibtn.no{border-color:#e2475f!important;background:#fde9ec!important}</style>
 </head>
 <body>
 <div class="page">
@@ -112,7 +113,7 @@ h2{font:800 23px/1.25 "Baloo 2",sans-serif;color:var(--navy);margin:0 0 10px}
 <svg class="bunny" viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="42" cy="32" rx="12" ry="30" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><ellipse cx="42" cy="34" rx="5" ry="20" fill="#ffd6e4"/><ellipse cx="78" cy="32" rx="12" ry="30" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><ellipse cx="78" cy="34" rx="5" ry="20" fill="#ffd6e4"/><ellipse cx="60" cy="88" rx="44" ry="38" fill="#fff" stroke="#2d2a3e" stroke-width="3"/><circle cx="45" cy="82" r="5" fill="#2d2a3e"/><circle cx="75" cy="82" r="5" fill="#2d2a3e"/><circle cx="47" cy="80" r="1.6" fill="#fff"/><circle cx="77" cy="80" r="1.6" fill="#fff"/><ellipse cx="60" cy="94" rx="5" ry="3.5" fill="#e2557f"/><path d="M52 102 q8 7 16 0" fill="none" stroke="#2d2a3e" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="98" r="7" fill="#ffd6e4"/><circle cx="86" cy="98" r="7" fill="#ffd6e4"/><path d="M18 74 q-6 -22 14 -30" fill="none" stroke="#33479e" stroke-width="6" stroke-linecap="round"/><path d="M102 74 q6 -22 -14 -30" fill="none" stroke="#33479e" stroke-width="6" stroke-linecap="round"/><rect x="8" y="70" width="16" height="24" rx="7" fill="#ffd84d" stroke="#2d2a3e" stroke-width="3"/><rect x="96" y="70" width="16" height="24" rx="7" fill="#ffd84d" stroke="#2d2a3e" stroke-width="3"/></svg>
 </div></header>
 <main class="wrap">
-<div class="card" style="padding:10px 14px"><div class="rub" style="padding:8px 14px"><p>🖼️ Nhìn <b>3 tranh</b> của Reading Part 5 (Plus Test 2) và chọn <b>A, B hoặc C</b>. Chạm vào tranh để <b>phóng to</b>. 🔊 nghe câu hỏi và từng đáp án. Mỗi câu được chọn 2 lần.</p></div></div>
+<div class="card" style="padding:10px 14px"><div class="rub" style="padding:8px 14px"><p>🖼️ Nhìn <b>3 tranh</b> của Reading Part 5 (Plus Test 2) và chọn <b>A, B hoặc C</b>. Chạm vào tranh để <b>phóng to</b>. 🔊 nghe câu hỏi và từng đáp án. Làm xong bấm <b>Submit</b> để chấm.</p></div></div>
 <div class="bar" style="margin-bottom:14px"><span id="pr"></span><span id="sc"></span></div>
 <div id="secs"></div>
 <div class="res hidden" id="res"></div>
@@ -146,26 +147,27 @@ const SECS=[{"title": "🖼️ Tranh 1", "tag": "Câu 1–4", "img": "../assets/
 const $$=s=>document.querySelectorAll(s);
 const au=new Audio();au.preload='auto';let tok=0;
 const play=(src,btn)=>new Promise(res=>{$$('.snd.on').forEach(b=>b.classList.remove('on'));au.pause();au.src=src;btn&&btn.classList.add('on');const d=()=>{btn&&btn.classList.remove('on');res()};au.onended=d;au.onerror=d;au.play().catch(d)});
-const L='ABC';let total=0,first=0,answered=0;const state={};
-function render(){let h='',n=0;
+const send=(s,t,el)=>{try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{el,label:document.title.split(' · ')[0],stage:'final',score:s,total:t}}))}catch(e){}};
+const L='ABC';let total=0,sent=false;const state={};   /* chọn và đổi thoải mái, chỉ chấm khi bấm Submit */
+function render(){let h='',n=0;sent=false;
  SECS.forEach((s,si)=>{h+=`<section class="card"><div class="secttl"><h2>${s.title}</h2><span class="tag">${s.tag}</span></div><div class="lay"><div class="side"><div class="pic" data-big="${s.img}"><img src="${s.img}" alt="${esc(s.alt)}"></div>${s.text?`<div class="passage"><button class="snd" type="button" data-a="${s.ta}" aria-label="Nghe đoạn văn">🔊 Nghe</button>${s.text}</div>`:''}</div><div>`;
-  s.qs.forEach(q=>{n++;const id=n;state[id]={a:q.a,tries:0,done:false};
+  s.qs.forEach(q=>{n++;const id=n;state[id]={a:q.a,pick:-1};
    h+=`<div class="q" id="q${id}"><div class="qh"><span class="qn">${id}</span><span class="qt">${esc(q.q)}</span><button class="snd" type="button" data-read="${id}" aria-label="Đọc câu hỏi và đáp án">🔊</button></div><div class="opts">`+
    q.o.map((o,k)=>`<button class="opt" type="button" data-q="${id}" data-k="${k}"><span class="L">${L[k]}</span><span>${esc(o)}</span><span class="snd" role="button" tabindex="0" data-a="${q.src}${'abc'[k]}.mp3" aria-label="Nghe đáp án ${L[k]}">🔊</span></button>`).join('')+
    `</div><div class="fb" id="fb${id}"></div></div>`});
   h+='</div></div></section>'});
  $('secs').innerHTML=h;total=n;upd()}
-function upd(){$('sc').textContent=`⭐ Đúng ngay lần đầu: ${first}`;$('pr').textContent=`Đã làm: ${answered} / ${total}`}
+function upd(){const n=Object.values(state).filter(s=>s.pick>=0).length;$('sc').textContent='';$('pr').textContent=`Đã làm: ${n} / ${total}`;sb.textContent=sent?'↺ Làm lại':`✅ Submit (${n}/${total})`}
 async function readQ(id,btn){const my=++tok;const q=QS[id-1];await play(q.src+'.mp3',btn);for(let k=0;k<3;k++){if(my!==tok)return;await new Promise(r=>setTimeout(r,350));if(my!==tok)return;const ob=document.querySelector(`.opt[data-q="${id}"][data-k="${k}"] .snd`);await play(q.src+'abc'[k]+'.mp3',ob)}}
-function choose(id,k){const s=state[id];if(s.done)return;const b=document.querySelector(`.opt[data-q="${id}"][data-k="${k}"]`);if(b.disabled)return;
- const fb=$('fb'+id),box=$('q'+id);
- if(k===s.a){s.done=true;answered++;if(s.tries===0)first++;b.classList.add('right');box.classList.remove('bad');box.classList.add('ok');$$(`.opt[data-q="${id}"]`).forEach(x=>x.disabled=true);fb.className='fb ok';fb.textContent=s.tries===0?'🎉 Đúng rồi! Giỏi quá!':'👍 Đúng rồi!';beep(1);upd();if(answered===total)setTimeout(finish,700)}
- else{s.tries++;b.classList.add('wrong');b.disabled=true;box.classList.add('bad');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');beep(0);
-  if(s.tries>=2){s.done=true;answered++;const r=document.querySelector(`.opt[data-q="${id}"][data-k="${s.a}"]`);r.classList.add('right');$$(`.opt[data-q="${id}"]`).forEach(x=>x.disabled=true);fb.className='fb bad';fb.textContent='💡 Đáp án đúng là '+L[s.a]+'. Em nhìn lại tranh nhé!';upd();if(answered===total)setTimeout(finish,700)}
-  else{fb.className='fb bad';fb.textContent='🙈 Chưa đúng, em thử lại nhé!'}}}
-function finish(){const p=Math.round(first/total*100),st=p>=90?3:p>=60?2:1;
- $('res').innerHTML=`<div class="card"><div class="score"><div class="big" style="--p:${p}"><div>${first}/${total}<small>đúng lần đầu</small></div></div><div><p class="big-msg">${p>=90?'Tuyệt vời! Em đọc hiểu rất giỏi! 🌟':p>=60?'Giỏi lắm! 👏':'Hoàn thành rồi! Cùng đọc lại nhé 💪'}</p><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="chips">${Object.entries(state).map(([i,s])=>`<span class="chip ${s.tries===0?'ok':s.tries===1?'n':'bad'}">Câu ${i}: ${L[s.a]}</span>`).join('')}</div><button class="btn" type="button" id="again">🔁 Làm lại</button></div></div></div>`;
- $('res').classList.remove('hidden');$('res').scrollIntoView({behavior:'smooth',block:'center'});if(p>=60)confetti();$('again').onclick=()=>{first=0;answered=0;$('res').classList.add('hidden');render();scrollTo({top:0,behavior:'smooth'})}}
+function choose(id,k){if(sent)return;state[id].pick=k;$('q'+id).classList.remove('bad');$$(`.opt[data-q="${id}"]`).forEach(x=>x.classList.toggle('sel',+x.dataset.k===k));upd()}
+const bar=document.createElement('div');bar.className='subbar';bar.innerHTML='<button class="btn sb" type="button"></button>';$('secs').after(bar);const sb=bar.firstChild;
+sb.onclick=()=>{if(sent){$('res').classList.add('hidden');render();scrollTo({top:0,behavior:'smooth'});return}
+ const E=Object.entries(state),miss=E.filter(([,s])=>s.pick<0);if(miss.length){$('q'+miss[0][0]).scrollIntoView({behavior:'smooth',block:'center'});toast(`Em còn ${miss.length} câu chưa chọn nhé!`);return}
+ sent=true;let ok=0;E.forEach(([id,s])=>{const y=s.pick===s.a,fb=$('fb'+id);if(y)ok++;$('q'+id).classList.add(y?'ok':'bad');$$(`.opt[data-q="${id}"]`).forEach((x,k)=>{x.disabled=true;x.classList.remove('sel');if(k===s.a)x.classList.add('right');else if(k===s.pick)x.classList.add('wrong')});fb.className='fb '+(y?'ok':'bad');fb.textContent=y?'🎉 Đúng rồi!':'💡 Đáp án đúng là '+L[s.a]+'. Em xem lại nhé!'});
+ upd();finish(ok)};
+function finish(ok){const p=Math.round(ok/total*100),st=p>=90?3:p>=60?2:1;
+ $('res').innerHTML=`<div class="card"><div class="score"><div class="big" style="--p:${p}"><div>${ok}/${total}<small>câu đúng</small></div></div><div><p class="big-msg">${p>=90?'Tuyệt vời! Em làm rất giỏi! 🌟':p>=60?'Giỏi lắm! 👏':'Hoàn thành rồi! Cùng làm lại nhé 💪'}</p><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="chips">${Object.entries(state).map(([i,s])=>`<span class="chip ${s.pick===s.a?'ok':'bad'}">Câu ${i}: ${L[s.pick]}${s.pick===s.a?' ✔':' ✘ → '+L[s.a]}</span>`).join('')}</div></div></div></div>`;
+ $('res').classList.remove('hidden');$('res').scrollIntoView({behavior:'smooth',block:'center'});if(p>=60)confetti();beep(p>=60);send(ok,total,$('secs'))}
 const QS=[];SECS.forEach(s=>s.qs.forEach(q=>QS.push(q)));
 document.addEventListener('click',e=>{
  const big=e.target.closest('.pic');if(big){const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${big.dataset.big}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d);return}
