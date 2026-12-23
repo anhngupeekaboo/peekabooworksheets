@@ -63,9 +63,32 @@ function fillWs(force) {
   });
 }
 
-async function load() {
+/* 2 chế độ nhập: ① link Drive (cô ghi trên file Drive, web đọc về) ② nhập trực tiếp trên web */
+let MODE = localStorage.getItem('pnx-mode-' + LOP) || 'web';
+function setMode(m) {
+  MODE = m; try { localStorage.setItem('pnx-mode-' + LOP, m); } catch (e) {}
+  document.body.classList.toggle('m-drive', m === 'drive');
+  document.querySelectorAll('#mode [data-m]').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+  $('dv').hidden = m !== 'drive';
+}
+document.querySelectorAll('#mode [data-m]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
+setMode(MODE);
+$('dget').addEventListener('click', () => {
+  const u = $('durl').value.trim();
+  if (!/^https:\/\/(docs|drive)\.google\.com\//.test(u)) { $('dmsg').textContent = 'Please paste a Google Drive / Google Sheets link.'; $('dmsg').className = 'bad'; return; }
+  load(u);
+});
+function driveMsg(dr, asked) {
+  const m = $('dmsg'); if (!m) return;
+  if (dr && dr.url && !$('durl').value) $('durl').value = dr.url;
+  if (dr && dr.error) { m.className = 'bad'; m.textContent = 'Could not open this Drive file. Please share it with the center account (Editor or Viewer), then try again.'; }
+  else if (dr && dr.students && dr.students.length) { m.className = 'ok'; m.textContent = '✔ ' + dr.file + ' · tab ' + dr.tab + ' · ' + dr.students.length + ' students.'; }
+  else if (dr && dr.url) { m.className = 'muted'; m.textContent = 'File found (' + dr.file + ') but no tab for this month yet. Name the tab with the month, e.g. "12.2026".'; }
+  else { m.className = asked ? 'bad' : 'muted'; m.textContent = asked ? 'No data found in this link.' : 'No Drive file linked to this class yet.'; }
+}
+async function load(url) {
   thang = $('thang').value; status('Loading…');
-  const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post({ type: 'pnx_load', thang })]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
+  const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'The server needs an update (Apps Script). Please tell the manager.' : errEn(j.error) || 'Could not load the report card.', 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
   WS = j.ws || WS; HIST = j.hist || {};
@@ -82,13 +105,14 @@ async function load() {
   }
   // phiếu cô ghi trên Drive mới hơn bản web → lấy nội dung Drive
   const dr = j.drive;
-  if (dr && dr.students && dr.students.length && (!j.saved || dr.updated > (j.savedAt || 0))) { mergeDrive(dr); dirty = true; msg = 'Updated from the Drive report card (' + dr.file + ' · tab ' + dr.tab + ', edited ' + new Date(dr.updated).toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + '). Press Save to keep it on the web.'; }
+  if (dr && dr.students && dr.students.length && (url || !j.saved || dr.updated > (j.savedAt || 0))) { mergeDrive(dr); dirty = true; msg = 'Updated from the Drive report card (' + dr.file + ' · tab ' + dr.tab + ', edited ' + new Date(dr.updated).toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + '). Press Save to keep it on the web.'; }
   else if (dr && dr.tab) msg += ' Drive tab ' + dr.tab + ' is already on the web.';
-  status(msg, 'ok'); driveLink(dr);
+  status(msg, 'ok'); driveLink(dr); driveMsg(dr, !!url);
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false);
   if (!D.students.length) D.students.push(newStu());
   cur = 0; dirty = dirty || !j.saved; draw(); preview();
+  if (url && dirty && !office && dr && dr.students && dr.students.length) save();
 }
 
 /* nội dung bài học từ lesson plan: ghi ngắn gọn – từ vựng gộp theo DAY, bỏ dòng trống, bài mẫu giữ các câu chính */
