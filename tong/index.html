@@ -9,7 +9,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <div id="app">
 <section class="hero"><div class="wr">
  <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Peekaboo <span>Dashboard</span></h1><p class="chip">Học sinh, lớp, giáo viên, chấm công, doanh thu</p></div>
- <div class="lgn"><img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171">
+ <div class="lgn"><img class="boo" src="../theme/boo/center.png" alt="" width="200" height="171">
  <form class="box" id="f">
   <label for="acc">Account</label>
   <select id="acc"><option value="Tổng">Center (Tổng)</option></select>
@@ -80,7 +80,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var flt = el('div', { class: 'flt', role: 'group', 'aria-label': 'Teacher' }), list = el('div');
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
         el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Peekaboo Center']), el('h1', {}, ['Peekaboo ', el('span', {}, ['Dashboard'])])]),
-        el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]),
+        el('img', { class: 'boo', src: '../theme/boo/center.png', alt: '', width: 200, height: 171 })])]),
       el('div', { class: 'wr body' }, [PKC.study(true), mock(), el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
         list]));
     function pick(t) {

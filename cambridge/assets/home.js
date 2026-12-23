@@ -1,14 +1,16 @@
 /* home.js – start page of each Cambridge level: parts and full tests as pictures children want to tap.
    Loaded after exam.js; the numbers come from the progress saved on this device. */
 (()=>{
-const h=PK.h,M='../assets/mascot/';
+const h=PK.h,M='../../theme/boo/';
 const T={
  starters:{l1:['🔗','Match the names'],l2:['✏️','Names and numbers'],l3:['✅','Tick the picture'],l4:['🎨','Listen and colour'],rw1:['✔️','Tick or cross'],rw2:['👍','Yes or no'],rw3:['🔤','Spell the word'],rw4:['🧩','Fill the gaps'],rw5:['📖','Picture story']},
  movers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['🖼️','Talk about a picture']},
  flyers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['📔','Fill the diary'],rw7:['🖍️','Write a story']},
  ket:{l1:['🖼️','Choose the picture'],l2:['📝','Fill the notes'],l3:['💬','One conversation'],l4:['🎧','Five short talks'],l5:['🧩','Match them up'],r1:['🪧','Signs and notes'],r2:['👥','Who says it?'],r3:['📰','Read an article'],r4:['🔤','Choose the word'],r5:['✏️','One word only'],w6:['✉️','Write an email'],w7:['🖍️','Write a story']},
  pet:{l1:['🖼️','Choose the picture'],l2:['🎧','Six short talks'],l3:['📝','Fill the notes'],l4:['🎙️','An interview'],r1:['🪧','Signs and notes'],r2:['👥','Match the people'],r3:['📰','Read an article'],r4:['🧩','Missing sentences'],r5:['🔤','Choose the word'],r6:['✏️','One word only'],w1:['✉️','Write an email'],w2:['🖍️','Article or story']}};
-const FACE=['wink','cool','music','hearteyes','stars','glasses','love','idea','cute','laugh','surprised','fighting'];
+/* Boo theo dạng bài: lấy từ biểu tượng của part */
+const BOO={'🔗':'match','✏️':'write','✅':'tick','🎨':'colour','✔️':'tick','👍':'wink','🔤':'spell','🧩':'match','📖':'read','💡':'idea','💬':'chat','🏴‍☠️':'pirate','🖼️':'photo','📔':'plan','🖍️':'write','📝':'quiz','🎧':'listen','🪧':'sign','👥':'pairs','📰':'news','✉️':'mail','🎙️':'speak'};
+const face=t=>BOO[meta(t)[0]]||'cute';
 const lv=()=>(location.pathname.match(/cambridge\/([a-z]+)\//)||[])[1]||'starters';
 const total=t=>+((/(\d+) bài/.exec(t.sub||'')||[])[1]||0);
 const pct=(k,n)=>n?Math.min(100,Math.round(k/n*100)):0;
@@ -26,7 +28,7 @@ const VIEW={};
 /* A – colour cards with a face */
 VIEW.cards=(root,o,parts,fulls)=>{let k=0;
  groups(parts).forEach(([s,ps])=>{root.append(h('h3',{class:'hh'},SK[s]+' '+s));
-  root.append(h('div',{class:'hc'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;return h('a',{class:'hcard c'+i%6,href:'#/t/'+t.id},h('b',{class:'hi'},meta(t)[0]),img(FACE[i%FACE.length]),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('span',{class:'hb'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n))})))});
+  root.append(h('div',{class:'hc'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;return h('a',{class:'hcard c'+i%6,href:'#/t/'+t.id},h('b',{class:'hi'},meta(t)[0]),img(face(t)),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('span',{class:'hb'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n))})))});
  if(fulls.length){root.append(h('h3',{class:'hh'},'🏆 Full tests'));
   root.append(h('div',{class:'hf'},...fulls.map((t,i)=>h('a',{class:'hball c'+i%6+(o.done(t)?' ok':''),href:'#/t/'+t.id,title:t.title},num(t)))))}};
 
@@ -54,7 +56,7 @@ VIEW.mission=(root,o,parts,fulls)=>{
 VIEW.album=(root,o,parts,fulls)=>{let k=0;const got=parts.filter(t=>o.done(t)).length;
  root.append(h('div',{class:'hah'},img('stars'),h('div',{},h('strong',{},'My sticker album'),h('em',{},got+'/'+parts.length+' stickers · '+fulls.filter(o.done).length+'/'+fulls.length+' trophies'))));
  groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'hal'},h('h3',{},SK[s]+' '+s));
-  w.append(h('div',{class:'hag'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;const im=img(FACE[i%FACE.length]);im.style.filter=d?'':'grayscale(1) opacity(.35)';
+  w.append(h('div',{class:'hag'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;const im=img(face(t));im.style.filter=d?'':'grayscale(1) opacity(.35)';
    return h('a',{class:'has c'+i%6+(d?' got':''),href:'#/t/'+t.id},h('span',{class:'hap'},im,h('i',{},meta(t)[0])),h('strong',{},short(t)),h('em',{},meta(t)[1]),stars(d,n))})));root.append(w)});
  if(fulls.length){const w=h('section',{class:'hal'},h('h3',{},'🏆 Trophies · Full tests'));
   w.append(h('div',{class:'hat'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},h('i',{},'🏆'),num(t)))));root.append(w)}};

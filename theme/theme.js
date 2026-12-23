@@ -18,7 +18,7 @@
     return e;
   }
   function pill(text, href, cls) { return el('a', 'pk-b ' + (cls || ''), [text], { href: href }); }
-  function boo(kind, still) { return el('img', 'pk-boo', [], { src: BASE + 'img/boo-' + kind + '.svg?v=2' + (still ? '#still' : ''), alt: '', width: 192, height: 208 }); }
+  function boo(kind, still) { return el('img', 'pk-boo', [], { src: BASE + 'img/boo-' + kind + '.svg?v=3' + (still ? '#still' : ''), alt: '', width: 200, height: 180 }); }
   function store(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function getDoc(url) { return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); }); }
   var dir = function (u) { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); };
@@ -27,8 +27,8 @@
   var SK = window.SK, main = document.querySelector('.main'), top = document.querySelector('.top');
   if (!main || !top) return;
   var here = dir('./'), lessons = main.querySelector('.lessons'), kind = SK ? 'ex' : lessons ? 'day' : 'list';
-  var POSE = { flash: 'flash', match: 'match', pairs: 'pairs', speak: 'speak', gram: 'gram', spell: 'gram', order: 'match', build: 'gram', hear: 'match' };
-  var ICON = { '🃏': 'flash', '🔗': 'match', '🎴': 'pairs', '🎤': 'speak', '📘': 'gram', '🔤': 'gram', '🔢': 'match' };
+  var POSE = { flash: 'flash', match: 'match', pairs: 'pairs', speak: 'speak', gram: 'gram', spell: 'spell', order: 'match', build: 'spell', hear: 'listen' };
+  var ICON = { '🃏': 'flash', '🔗': 'match', '🎴': 'pairs', '🎤': 'speak', '📘': 'gram', '🔤': 'spell', '🔢': 'match' };
   root.classList.add('pk-' + kind);
 
   /* ---------- khoá theo Day: học sinh mở link Day nào thì chỉ thấy Day đó và các Day trước ----------
@@ -87,7 +87,7 @@
 
   /* ảnh của bé: mặc định mascot, tự tải ảnh lên; chỉ lưu trên máy của bé, tách theo tên bé (máy dùng chung) */
   var AVA = 'pk-ava', who = function () { var s = store('pka-student'); return s && s.name ? s.name + '|' + (s.nick || '') : 'me'; };
-  var js = el('script', '', [], { src: BASE + 'avatar.js?v=2' });
+  var js = el('script', '', [], { src: BASE + 'avatar.js?v=3' });
   js.onload = function () {
     var all = store(AVA) || {}, b = PKAva.make({ value: all[who()] || all.me, small: kind === 'ex', label: 'My photo', note: 'Ảnh chỉ lưu trên máy này.', save: function (v) {
       var m = store(AVA) || {}; m[who()] = v;
