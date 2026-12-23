@@ -57,7 +57,7 @@
     scrollTo(0, 0);
   }
   function fromHash() {
-    var m = /^#\/(.+)$/.exec(location.hash); if (!m) return null;
+    var m = /^#\/(.*)$/.exec(location.hash); if (!m) return null;
     var u; try { u = new URL(SITE + m[1]); } catch (e) { return null; }
     return rel(u) === null || isStaff(u) || blocked(u) || planHome(u) ? null : u;
   }
