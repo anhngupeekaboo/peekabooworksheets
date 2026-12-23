@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../assign/pw.js?v=1"></script><script src="../giaovien/cls.js?v=20"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=7"></script><script src="board.js?v=1"></script>
+<script src="../assign/pw.js?v=1"></script><script src="../giaovien/cls.js?v=21"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=7"></script><script src="board.js?v=1"></script>
 <script src="../office/pnx.js?v=2"></script>
 <script src="ten-vp.js?v=1"></script><script src="center.js?v=11"></script>
 <script src="kq.js?v=1"></script><script src="huong-dan.js?v=3"></script>
@@ -125,7 +125,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   }
   function assignBtn(c, days) {
     var b = el('button', { class: 'pill solid', type: 'button' }, ['Assign homework']);
-    b.onclick = function () { assign(c, days[slugOf(c) + (PKC.y26(c) ? '-2026' : '')]); };
+    b.onclick = function () { assign(c, PKC.old(c) ? null : days[slugOf(c) + (PKC.y26(c) ? '-2026' : '')]); };
     return b;
   }
   /* chọn sẵn lớp + giáo viên cho khung Giao bài trên trang bài tập */
@@ -140,9 +140,9 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       dlg.append(el('p', {}, ['Open the exercise you want, then press "📤 Giao bài" at the bottom left. The class and teacher are already chosen.']), el('div', { class: 'cta' }, [go, close]));
       dlg.showModal(); return;
     }
-    var sel = el('select', { id: 'dy' }, list.map(function (x, i) { return el('option', { value: i }, [x.t]); }));
+    var sel = el('select', { id: 'dy' }, list.map(function (x, i) { return el('option', { value: i }, [x.t + (x.a ? ' ⚠️ after the test' : '')]); }));
     /* gợi ý Day theo số buổi đã học */
-    var n = +c.buoi || 1, at = 0; list.forEach(function (x, i) { if (+x.d.split('-')[0] <= n) at = i; }); sel.value = at;
+    var n = +c.buoi || 1, at = 0; list.forEach(function (x, i) { if (x.u === list[0].u && !/\(set 2\)/.test(x.t) && +x.d.split('-')[0] <= n) at = i; }); sel.value = at;
     var msg = el('div', { class: 'msg' }), copy = el('button', { class: 'btn', type: 'button' }, ['Copy message']), see = el('a', { class: 'btn white', target: '_blank', rel: 'opener' }, ['Open this Day']);
     function paint() {
       var x = list[sel.value], gi = TEACHERS.indexOf(c.gv), dir = new URL('../' + (x.p || 'kids/' + slugOf(c) + '/day' + x.d + '/'), document.baseURI).href;

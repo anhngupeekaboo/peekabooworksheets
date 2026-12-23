@@ -177,6 +177,7 @@
   var DAYS = null, RES = null;
   function exOf(k) {   /* số bài tập của 1 Day: "kids/movers-a/day1-2" */
     var m = k.match(/^kids\/([a-z0-9-]+)\/day([\d-]+)$/) || k.match(/^([kp]et-[abc]-2026)-day([\d-]+)$/), l = m && DAYS && DAYS[m[1]], x = l && l.filter(function (y) { return y.d === m[2]; })[0];
+    if (!x && DAYS) for (var g in DAYS) { x = DAYS[g].filter(function (y) { return y.p === k + '/'; })[0]; if (x) break; }   /* GRF, Flyers C, KET, PET: thư mục Day nằm ở trường p */
     return x ? x.ex.length : 0;
   }
   function mark(v, k) {   /* [% lần 1, % tốt nhất, số bài đã nộp] */
