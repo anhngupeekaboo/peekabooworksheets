@@ -118,6 +118,7 @@ function parseSchedule_(values, year, month, map) {
     if (!o.gv) o.gv = gv;
     o.days[wd] = 1;
     if (rowT[r] && (!o.gt[wd] || (when ? +when : 0) >= (o.gt[wd][1] || 0))) o.gt[wd] = [rowT[r], when ? +when : 0];
+    if (when) { if (!o.d0 || +when < o.d0) o.d0 = +when; if (n === 1 && (!o.d1 || +when < o.d1)) o.d1 = +when; }   /* buổi sớm nhất thấy trên lịch, buổi [1] */
     if (when) { if (+when > o.last) o.last = +when; if (+when <= +today && n > o.buoi) o.buoi = n; }
     else if (n > o.buoi) o.buoi = n;
     /* ô có chữ TEST = buổi test speaking: giữ ngày sắp tới gần nhất, và số buổi của lần test gần nhất đã qua */
@@ -526,6 +527,8 @@ function doPost(e) {
   if (d.type === 'vc_luu') return json_(vcLuu_(d));
   if (d.type === 'vc_chot') return json_(vcChot_(d));
   if (d.type === 'hs_pay') return json_(hsPay_(d));
+  if (d.type === 'thu_hp') return json_(thuHp_(d));
+  if (d.type === 'hs_nhac') return json_(hsNhac_(d));
   if (d.type === 'hs_fee') return json_(hsFee_(d));
   if (d.type === 'hs_up') return json_(hsUp_(d));
   if (d.type === 'luong') return json_(luong_(d));
@@ -1027,8 +1030,9 @@ function hsFind_(sh, d) {
   var hit = []; a.forEach(function (r, j) { if (ok(r)) hit.push(j + 2); });
   return hit.length === 1 ? hit[0] : 0;
 }
-function hsWrite_(d, viec, fn) {
-  var err = hsAdmin_(d); if (err) return { ok: false, error: err };
+/* van: true = tài khoản Văn phòng cũng ghi được (chỉ dùng cho Ghi thu tiền) */
+function hsWrite_(d, viec, fn, van) {
+  var err = van ? thuStaff_(d) : hsAdmin_(d); if (err) return { ok: false, error: err };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS HS'), row = hsFind_(sh, d);
@@ -1079,7 +1083,7 @@ function hsOff_(d) {
     return { from: old.tths || 'Học', to: off ? 'Nghĩ' : 'Học' };
   });
 }
-/* ===== Học phí & sách trong trang chi tiết bé (chỉ tài khoản "Tổng" được ghi) =====
+/* ===== Học phí & sách trong trang chi tiết bé (sửa, lên cấp: chỉ tài khoản "Tổng"; ghi thu tiền: thêm "Văn phòng") =====
    hs_pay: thêm 1 dòng vào KHOAN THU (A ngày, B người nộp, C tên bé đúng như DS HS, D mã lớp, E phải thu, F đã thu, G số HĐ, H địa chỉ, cột "Người nhập");
            cột "Đã thu / Còn lại" của DS HS tự cộng theo tên + mã lớp.
    hs_fee: sửa học phí, giảm giá, tiền sách của khoá đang học; để trống = lấy lại công thức theo lớp.
@@ -1144,7 +1148,42 @@ function hsPay_(d) {
     if (!N.getFormula() && !hand) N.setFormula(F[14]);
     if (!O.getFormula() && String(O.getValue()) === '') O.setFormula(F[15]);
     return { from: '', to: vnd_(tien) + (hd ? ' · HĐ ' + hd : '') + ' · KHOAN THU dòng ' + at + ' · ' + nhapTen + ' nhập', note: hand ? 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự cộng.' : '' };
-  });
+  }, true);
+}
+/* ===== Tab 💰 Thu Học Phí (Office, Dashboard): bé nào còn phải thu thì web tự lọc từ center_, ở đây chỉ trả thêm
+   ngày khai giảng của từng lớp (buổi [1] trên Lịch dạy, dò 5 tháng trước đến tháng sau), lần nhắc gần nhất và số hoá đơn kế tiếp ===== */
+var NHAC_TAB = '🔔 Nhắc học phí', NHAC_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Mã lớp', 'Số tiền còn lại'];
+function thuStaff_(d) { var err = auth_(d); if (err) return err; return CENTER_ROLES[clean_(d.gv, 60)] ? '' : 'Tài khoản này không xem được dữ liệu trung tâm.'; }
+function khaiGiang_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('khaigiang'); if (hit) return JSON.parse(hit);
+  var book = SpreadsheetApp.openById(SCHED_ID), now = ymd_(new Date()), y0 = +now.slice(0, 4), m0 = +now.slice(5, 7), map = {};
+  for (var k = -5; k <= 1; k++) {
+    var t = y0 * 12 + m0 - 1 + k, y = Math.floor(t / 12), m = t % 12 + 1, name = typeof lichTabName_ === 'function' ? lichTabName_(y, m) : y === y0 ? 'THANG ' + m : '';
+    var sh = name && book.getSheetByName(name); if (sh) parseSchedule_(sh.getDataRange().getDisplayValues(), y, m, map);
+  }
+  var out = Object.keys(map).filter(function (x) { return map[x].d0; }).map(function (x) { var o = map[x]; return { lop: o.lop, d: ymd_(o.d1 || o.d0), som: o.d1 ? 0 : 1 }; });   /* som: lớp đã học từ trước khoảng đang dò */
+  try { cache.put('khaigiang', JSON.stringify(out), 3600); } catch (e) {}
+  return out;
+}
+function thuHp_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NHAC_TAB), n = sh ? sh.getLastRow() - 1 : 0, nhac = {};
+  (n > 0 ? sh.getRange(2, 1, n, 4).getDisplayValues() : []).forEach(function (r) { nhac[r[2] + '|' + r[3]] = r[0].slice(0, 10); });
+  return { ok: true, nay: ymd_(new Date()), kg: khaiGiang_(), nhac: nhac, hd: feeOf_(SpreadsheetApp.openById(DSHS_ID), '\u0000').hd };
+}
+function hsNhac_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var ten = clean_(d.ten, 120), lop = clean_(d.lop, 80); if (!ten || !lop) return { ok: false, error: 'Thiếu tên hoặc lớp.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(NHAC_TAB);
+    if (!sh) {
+      sh = ss.insertSheet(NHAC_TAB, ss.getNumSheets());
+      sh.getRange(1, 1, 1, NHAC_HEAD.length).setValues([NHAC_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1); sh.getRange('A:A').setNumberFormat('@');
+    }
+    sh.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60), ten, lop, amount_(d.tien) || '']);
+    return { ok: true, at: ymd_(new Date()) };
+  } finally { lock.releaseLock(); }
 }
 function hsFee_(d) {
   return hsWrite_(d, 'Sửa học phí - sách', function (sh, row, old) {
