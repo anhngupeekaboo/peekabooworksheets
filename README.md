@@ -116,6 +116,8 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 
 **Xem và in tài liệu:** giáo viên và học sinh chỉ xem (`print-view/?f=…` mở PDF bằng pdf.js; nút 🖨 trên trang bài thành "Xem bản in"). Chỉ tài khoản `Văn phòng` và `Tổng` (đăng nhập ở `office/`, cờ `pk-office` trong sessionStorage) có in màu, in trắng đen và tải về. Đây là ẩn nút trên giao diện, không phải khoá file: ai có link trực tiếp tới file PDF vẫn mở được. Mã ở `assign/assign.js`.
 
+**Video và tài liệu Drive:** `assign/drive-view.js` mở link Drive (và link YouTube có class `vid`, `vd`, `pka-vd`) trong khung nổi ngay trên trang, không sang Drive. `assign.js` tự nạp; trang không dùng `lookup.js` phải tự thêm thẻ script. Link thư mục phải khai các video trong `FOLDERS`. File mới trên Drive phải tắt quyền tải của người xem (Chia sẻ → bánh răng).
+
 **Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; sai 3 lần thì máy đó đợi 15 phút. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
 
 **Ảnh Shadowing:** `kids/_src/shadow_pics.json` ghi ảnh cho từng câu (`"<cấp độ>/<chủ đề>": [[câu, tên ảnh], …]`), ảnh `sh<chủ đề>-NN.webp` cắt từ video mẫu nằm ở `kids/<cấp độ>/img/`. `kids/_src/noidung.py` đọc file này; câu không có trong file thì lấy flashcard có từ trùng.

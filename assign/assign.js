@@ -21,6 +21,8 @@
   var DEFAULT_ENDPOINT = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   /* in và tải PDF / Word phải nhập mật khẩu */
   if (!window.PKPrintLock) { var pl = document.createElement('script'); pl.src = BASE + 'print-lock.js?v=1'; pl.async = false; (document.head || document.documentElement).appendChild(pl); }
+  /* video, tài liệu Drive xem ngay trong trang */
+  if (!window.PKDrive) { var dv = document.createElement('script'); dv.src = BASE + 'drive-view.js?v=1'; (document.head || document.documentElement).appendChild(dv); }
   var OK_URL = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
   var LS = window.localStorage, SS = window.sessionStorage;
   function get(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
@@ -1034,7 +1036,7 @@
       else { var h = document.querySelector('.pka-home'); PKMedia(KIDS, dy[1], +dy[2], h ? h.nextSibling : null); }
     };
     if (window.PKMedia) return go();
-    var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=1'; sc.onload = go; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=2'; sc.onload = go; document.head.appendChild(sc);
   }
   /* giáo viên vào từ cổng giáo viên (đăng nhập ở giaovien/ trong tab này): không có đường sang trang chủ, All levels, Kids exercises, Teaching Map chung
      – giáo viên chỉ đi theo lesson plan của lớp mình; vẫn giữ nút Teachers để quay về cổng giáo viên */
