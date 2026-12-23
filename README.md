@@ -46,7 +46,7 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
   **Tạo link giao bài** → link được copy để gửi học sinh. Hộp thoại không hiện
   hướng dẫn cài đặt hay link bảng kết quả. Nơi nhận kết quả là `DEFAULT_ENDPOINT`
   trong `assign/assign.js` (Apps Script ở `assign/apps-script.gs`).
-- **Học sinh:** mở link → nhập Họ tên Tiếng Việt + Nickname (nhớ trên máy) →
+- **Học sinh:** mở link → bảng tên hiện ngay: bấm tên mình trong danh sách lớp (hoặc nhập tay). Mỗi lần mở link hỏi 1 lần, tên lần trước đứng đầu →
   điểm Lần 1 và kết quả cuối tự gửi về Sheet. Đi tiếp sang các bài con trong
   cùng thư mục vẫn giữ chế độ giao bài.
 - **Google Sheet:** mỗi tuần (Thứ Hai → Chủ Nhật) một tab "Tuần 21.12 – 27.12.2026"
