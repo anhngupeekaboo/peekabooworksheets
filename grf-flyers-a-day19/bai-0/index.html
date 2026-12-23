@@ -11,6 +11,7 @@
 <style>.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}.pic{display:block;max-width:100%;margin:10px auto;border:2px solid #e6dcc4;border-radius:14px}.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pics figure{margin:0;text-align:center}.pics figcaption{font-weight:800}.pics img{width:100%;border:2px solid #e6dcc4;border-radius:12px}textarea.wr{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}.wc{font-weight:800}.model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}.lines{display:none}@media print{.prt{display:none}textarea.wr,.noprint{display:none!important}.lines{display:block}.lines div{border-bottom:1px dashed #999;height:34px}.model{display:none}.pic{max-height:150mm}}</style>
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Flyers A · Day 19</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -18,14 +19,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS A · DAY 19 · MOCK TEST 3 – READING & WRITING (POST-TEST)</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">16 từ trong bài đọc Mock Test 3 · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 16 từ</h2>
@@ -39,7 +35,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["geography", "noun", "the school subject where you learn about countries, oceans and maps", "môn địa lý", "You learn about the oceans and draw maps.", "Reading P1"], ["astronaut", "noun", "a person who travels into space", "phi hành gia", "This brave person travels through space.", "Reading P1"], ["timetable", "noun", "a list of times when lessons, buses or trains happen", "thời khoá biểu", "the best lesson on your school timetable", "Reading P1"], ["torch", "noun", "a small light that you carry in your hand", "đèn pin", "We went for walks at night with a torch.", "Reading P2"], ["insect", "noun", "a very small animal with six legs, like an ant or a bee", "côn trùng", "There were insects in my shoes!", "Reading P2"], ["traffic", "noun", "all the cars, buses and trucks on a road", "xe cộ (giao thông)", "There was a lot of traffic on the motorway.", "Reading P3"], ["motorway", "noun", "a wide, fast road between cities", "đường cao tốc", "a lot of traffic on the motorway", "Reading P3"], ["surprise", "noun", "something that you did not know was going to happen", "điều bất ngờ", "We wanted it to be a surprise.", "Reading P3"], ["swan", "noun", "a big white bird with a long neck that lives near water", "thiên nga", "A swan is a bird which always lives near water.", "Reading P4"], ["wing", "noun", "the part of a bird or insect that it uses to fly", "cánh", "Their wings are very strong.", "Reading P4"], ["dangerous", "adjective", "can hurt you", "nguy hiểm", "They can sometimes be dangerous.", "Reading P4"], ["cushion", "noun", "a soft bag that you put on a chair or sofa to sit on", "gối tựa", "He looked under all the cushions on the sofa.", "Reading P5"], ["nest", "noun", "a place that a bird makes to lay its eggs in", "tổ chim", "He could see a large nest in the tree.", "Reading P5"], ["silver", "adjective", "a shiny grey metal", "màu bạc", "It was a silver car.", "Reading P5"], ["address", "noun", "the number and street name of a house", "địa chỉ", "When I looked at the address and date", "Reading P6"], ["forest", "noun", "a big area with lots of trees", "khu rừng", "I was walking in the forest with my dog.", "Reading P6"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f30d,1f469-200d-1f680,1f4c5,1f526,1f41d,1f697,1f6e3-fe0f,1f381,1f9a2,1fabd,26a0-fe0f,1f6cb-fe0f,1faba,1f948,2709-fe0f,1f333');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

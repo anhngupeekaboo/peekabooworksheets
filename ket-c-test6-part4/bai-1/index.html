@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../assets/peek.css">
 <script src="../assets/peek.js"></script>
 <style></style>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 KET C · Test 6 · Part 4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 </section>
 
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự động đọc từ. Bấm vào thẻ để lật xem nghĩa. Dùng nút ← → hoặc phím mũi tên trên bàn phím.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 
 <section class="card" id="mcard">
@@ -72,19 +69,7 @@ pa.onclick=()=>{if(chain!==null){chain=null;PK.player.pause();pa.textContent='�
   PK.player.onended=()=>{PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(au(chain))};
  next()};
 /* flashcards */
-let order=V.map((_,i)=>i),fi=0,flipped=false;
-const fc=document.getElementById('fcard'),fcnt=document.getElementById('fcnt'),fauto=document.getElementById('fauto');
-const draw=(speak)=>{const i=order[fi],v=V[i];fc.innerHTML='';
- if(!flipped)fc.append(h('div',{class:'fw'},v[0]),h('div',{class:'fp'},v[1]),h('div',{class:'flip'},'Bấm để lật 🔄'));
- else fc.append(h('div',{class:'fw',style:'font-size:28px'},v[0]),h('div',{class:'fd'},v[2]),h('div',{class:'fv'},v[3]),h('div',{class:'fe'},'“'+v[4]+'”'),h('div',{class:'flip'},'Bấm để lật lại 🔄'));
- fcnt.textContent=(fi+1)+' / '+V.length;if(speak&&fauto.checked)PK.play(au(i))};
-const go=d=>{fi=(fi+d+V.length)%V.length;flipped=false;draw(true)};
-fc.onclick=()=>{flipped=!flipped;draw(false)};fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.click()}};
-document.getElementById('fprev').onclick=()=>go(-1);document.getElementById('fnext').onclick=()=>go(1);
-document.getElementById('fsay').onclick=()=>PK.play(au(order[fi]));
-document.getElementById('fshuf').onclick=()=>{order=PK.shuffle(order);fi=0;flipped=false;draw(true)};
-document.addEventListener('keydown',e=>{if(e.target.closest('input,button'))return;const r=fc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-draw(false);
+PKFlash.v('pkfc',V,'audio/','1f3a8,1f3db-fe0f,1f31f,1f3a8,1f9e0,,1f913,1f343,1f4b0,1f4b0,1f451,1f3c6,2699-fe0f,1f9d1-200d-1f52c,2708-fe0f,2709-fe0f,1f35e,1f444,1f4c5,1f92f,1f3c6,1f98b,1f3a8,1f469-200d-1f3eb,1f3ac','6b92d73be8ee,0e808740024d,3d10d4387f65,032ac01df606,e497d4ef22f7,0a71cf089bab,0c80f1c113ca,e14f99da361a,0f7abe76733c,7cc6c433122d,54d9cc4b7972,9bb7ca2184d4,9477d5f600fe,d435da754b6f,4fdc1df6c5b7,678f256a5df7,e9df6cd8d8ab,4aa398c2fe4f,9959c015a1bd,d2a26f03aa5a,e2063bf1e8ad,97eb604fd139,bc2b14d89441,6ff47ed5ae32,ce83d677ceeb');
 /* matching: 5 rounds x 5, three-stage flow */
 const tabs=document.getElementById('tabs'),rounds=document.getElementById('rounds');
 const R=[0,1,2,3,4].map(r=>PK.shuffle(V.map((_,i)=>i),777).slice(r*5,r*5+5));

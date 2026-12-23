@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day26.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day26.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 26 · Reading Test 7</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -23,13 +24,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu ví dụ. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Exam tips – cách làm 6 Part của Reading</h2>
@@ -41,7 +38,7 @@
 <script>
 const V=[["due", "adjective", "expected to be given in by a certain time", "đến hạn (nộp)", "Your essays are due on 31st May.", "P1"], ["remind", "verb", "to help someone remember something", "nhắc nhở", "This is to remind you about the exam.", "P1"], ["lend", "verb", "to give something to someone for a short time", "cho mượn", "Can you lend me your book?", "P1"], ["bring back", "phrasal verb", "to return something", "mang trả lại", "Please bring back the book I lent you.", "P1"], ["security", "noun", "protection from danger or crime", "an ninh", "For security reasons, parents can’t park here.", "P1"], ["staff", "noun", "the people who work in a place", "nhân viên, giáo viên (của trường)", "This car park is for staff only.", "P1"], ["drag and drop", "phrase", "to move something on a screen with the mouse", "kéo và thả", "Drag and drop the file into the folder.", "P1"], ["stall", "noun", "a table where things are sold at a market", "gian hàng, quầy", "There are over 100 stalls at the festival.", "P2"], ["celebrity chef", "noun", "a famous cook, often on TV", "đầu bếp nổi tiếng", "The celebrity chef will read from his novel.", "P2"], ["master class", "noun", "a lesson given by an expert", "lớp học với chuyên gia", "She will be giving a master class.", "P2"], ["reserve", "verb", "to book a place", "đặt trước, giữ chỗ", "Reserve your place quickly.", "P2"], ["pet-friendly", "adjective", "allowing pets", "cho phép mang thú cưng", "This is a pet-friendly event.", "P2"], ["venue", "noun", "a place where an event happens", "địa điểm tổ chức", "Smaller venues will be involved too.", "P2"], ["typical", "adjective", "like most others of the same kind", "điển hình", "I’m not your typical teenager.", "P3"], ["be worth", "phrase", "to have a value", "đáng giá", "Gardening is worth more to me than a smartphone.", "P3"], ["convenient", "adjective", "easy and useful for you", "tiện lợi", "It’s not always convenient to travel there.", "P3"], ["stress", "noun", "a feeling of worry because of problems", "sự căng thẳng", "Plants help me keep my stress under control.", "P3"], ["patience", "noun", "the ability to wait calmly", "sự kiên nhẫn", "Plants can teach you patience.", "P3"], ["immediately", "adverb", "now, without waiting", "ngay lập tức", "We expect to get things immediately.", "P3"], ["origin", "noun", "the beginning of something", "nguồn gốc", "The origins of the Olympic Games.", "P4"], ["excellence", "noun", "the quality of being very good", "sự xuất sắc", "Competition encouraged excellence.", "P4"], ["ancient", "adjective", "very old, from long ago", "cổ đại", "The ancient Greeks loved sport.", "P4"], ["contest", "noun", "a competition", "cuộc thi", "Music and poetry contests were held as well.", "P4"], ["competitor", "noun", "a person who takes part in a competition", "đấu thủ, người thi", "The competitors had to wear heavy equipment.", "P4"], ["species", "noun", "a group of animals of the same type", "loài", "The owl family has about 200 species.", "P5"], ["bird of prey", "noun", "a bird that hunts other animals", "chim săn mồi", "All owls are birds of prey.", "P5"], ["hunt", "verb", "to chase and catch animals to eat", "săn bắt", "Owls hunt small mammals.", "P5"], ["eyesight", "noun", "the ability to see", "thị lực", "Owls have very good eyesight.", "P5"], ["role", "noun", "the part someone has in a situation", "vai trò", "She had an important role in my life.", "P6"], ["realise", "verb", "to understand something", "nhận ra", "I realised why we liked her classes.", "P6"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/',',1f4cc,1f932,1f501,1f512,1f465,1f5b1-fe0f,1f3ea,1f468-200d-1f373,1f469-200d-1f3eb,1f4c5,1f415,1f4cd,23f0,1f48e,1f9f0,1f61f,23f3,26a1,1f4dc,1f3c6,1f3db-fe0f,1f3c6,1f948,1f43c,1f985,1f575-fe0f,1f441-fe0f,1f3ad,1f4a1','72dc0ad2a0da,8aa24bdd60a9,54776a7b29ff,184173f5fb84,48227f51a61f,1e5d77e09cf7,1881304a7f2c,93ce5d22f35e,e775d0e50d32,80e1f8683b76,73f5d127ddcd,5d83cbad45d3,e06abd41ce2c,93ba7a188346,56d540b5ae5c,1941a104c32c,e2edbf17aff5,7343d0f35fb8,ae9b0be443b8,96e1c86dc33e,33ff9915b904,0da7a89e5cbf,e25fdfa82129,d96596b57a17,027b4729eca2,dbef1e8bf749,5f7be75a49e7,c9eede039d90,be8df0bbff05,c53f8b11a8a4');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

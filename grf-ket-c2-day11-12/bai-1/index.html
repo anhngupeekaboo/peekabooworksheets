@@ -13,6 +13,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF KET C2 · Day 11–12</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -20,14 +21,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET C2 · DAY 11–12</span><h1>Bài 1 · Vocabulary – Flashcards</h1><p class="sub">10 từ · make &amp; do, plans &amp; people · audio giọng Anh</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 10 từ</h2>
@@ -42,7 +38,7 @@ PK.zoom&&PK.zoom();
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["make a cake", "phrase", "to bake a cake", "làm bánh", "Let's make a cake for Dad.", "Make"], ["make money", "phrase", "to earn money", "kiếm tiền", "He makes money by washing cars.", "Make"], ["make a plan", "phrase", "to decide what to do", "lập kế hoạch", "We made a plan for the holiday.", "Make"], ["do the washing-up", "phrase", "to wash dirty plates and cups", "rửa bát", "I do the washing-up after dinner.", "Do"], ["do well", "phrase", "to be successful", "làm tốt", "She did well in her exams.", "Do"], ["grade", "noun", "a mark for school work", "điểm số", "I got a good grade in maths.", "Do"], ["intend", "verb", "to plan to do something", "dự định", "I intend to learn Japanese.", "Plans"], ["arrange", "verb", "to plan and organise", "sắp xếp", "We arranged to meet at six.", "Plans"], ["tall", "adjective", "higher than most people", "cao", "My brother is taller than me.", "People"], ["curly", "adjective", "(of hair) with lots of curves", "xoăn", "She has short curly hair.", "People"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f370,1f4b0,1f4c5,1f9fc,1f44d,1f4af,1f914,1f4c5,2b06-fe0f,1f469-200d-1f9b1');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

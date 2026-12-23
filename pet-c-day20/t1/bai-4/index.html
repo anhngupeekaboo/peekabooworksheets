@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day20.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day20.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 20 · Test 1</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -23,13 +24,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu ví dụ. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Cụm cố định &amp; từ ngữ pháp trong Part 6</h2>
@@ -41,7 +38,7 @@
 <script>
 const V=[["not mind", "phrase", "to be happy to do something", "không ngại", "If you don’t mind working with your hands…", "P1"], ["eco-friendly", "adjective", "not harmful to the environment", "thân thiện với môi trường", "An eco-friendly holiday.", "P1"], ["countryside", "noun", "land outside towns and cities", "vùng nông thôn", "Enjoy the beauty of the countryside.", "P1"], ["volunteer", "noun / verb", "(to be) a person who works without being paid", "tình nguyện viên; tình nguyện", "Teenagers volunteer on farms.", "P1"], ["scheme", "noun", "an organised plan or programme", "chương trình, kế hoạch", "Our farm volunteer scheme.", "P1"], ["involve", "verb", "to include", "bao gồm, có sự tham gia của", "The scheme involves a lot of farms.", "P1"], ["take part in", "phrasal verb", "to join an activity", "tham gia", "Farms taking part in eco-friendly projects.", "P1"], ["in exchange for", "phrase", "as payment for something", "để đổi lấy", "Volunteer in exchange for free courses.", "P1"], ["accommodation", "noun", "a place to stay", "chỗ ở", "Free courses, accommodation and food.", "P1"], ["at least", "phrase", "not less than", "ít nhất", "Stay for at least two weeks.", "P2"], ["season", "noun", "a period of the year, e.g. summer", "mùa", "Spend the whole season there.", "P2"], ["in order to", "phrase", "so that you can", "để", "In order to learn everything.", "P2"], ["organic farming", "noun", "farming without chemicals", "canh tác hữu cơ", "Learn everything about organic farming.", "P2"], ["pick", "verb", "to take fruit from a plant", "hái", "Picking grapes.", "P2"], ["look after", "phrasal verb", "to take care of", "chăm sóc", "Looking after crops.", "P2"], ["crop", "noun", "plants grown on a farm for food", "cây trồng, vụ mùa", "Looking after crops.", "P2"], ["milk", "verb", "to take milk from a cow", "vắt sữa", "They will also milk cows.", "P2"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f937,1f331,1f33e,1f64b,,,1f465,1f91d,1f3e0,,1f338,,1f33e,1f34e,1f9d1-200d-1f37c,1f33e,1f95b','ccd4c5e3d4d2,2761cf57250c,93ef39d268e6,490582ea8b0e,e8a37c1dbf70,484eb37918cb,8c4620fb2c6d,1b82cb88ba24,5fbbc2677456,4372a9ddd47c,61ec4eec3a40,e7bf63d72f3b,f174e4b0f3b0,629d1aea5ced,296e57b242c2,71be35a32474,aa424131ee92');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day18.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day18.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 18 · Test 2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu ví dụ. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Synonyms / Paraphrase – bài đọc ↔ câu hỏi</h2>
@@ -40,7 +37,7 @@
 <script>
 const V=[["environmental", "adjective", "connected with the natural world", "thuộc về môi trường", "He started his school project on environmental issues.", "P1"], ["issue", "noun", "an important problem or topic", "vấn đề", "His project was on environmental issues.", "P1"], ["pollution", "noun", "damage to air, water or land by harmful things", "sự ô nhiễm", "Environmental pollution depends on the things we own.", "P1"], ["own", "verb", "to have something that belongs to you", "sở hữu", "We all own a lot of things.", "P1"], ["end up", "phrasal verb", "to finally be in a place or situation", "rốt cuộc trở thành", "Things end up turning into rubbish.", "P1"], ["rubbish", "noun", "things that you throw away", "rác", "Things end up turning into rubbish.", "P1"], ["although", "conjunction", "even though; despite the fact that", "mặc dù", "Although we don't need many of the things we own…", "P1"], ["device", "noun", "a machine or tool, e.g. a phone", "thiết bị", "We waste money on clothes, devices and objects.", "P1"], ["live without", "phrase", "to manage without having something", "sống mà không cần", "Objects we could easily live without.", "P1"], ["declutter", "verb", "to remove things you do not need from a place", "dọn bớt đồ, loại bỏ đồ thừa", "He started decluttering his room.", "P1"], ["get rid of", "phrase", "to remove or throw away something", "loại bỏ", "Getting rid of all the things he hardly used.", "P1"], ["hardly", "adverb", "almost not", "hầu như không", "The things he hardly used.", "P1"], ["stuff", "noun", "things in general", "đồ đạc", "He made a list of all the stuff he never used.", "P2"], ["drawer", "noun", "a box that slides in and out of a piece of furniture", "ngăn kéo", "Old things he kept in his drawers and shelves.", "P2"], ["shelf", "noun", "a flat board on a wall for putting things on", "kệ, giá", "Old things he kept in his drawers and shelves.", "P2"], ["for sale", "phrase", "available to buy", "để bán", "Some of them were for sale.", "P2"], ["give away", "phrasal verb", "to give something to someone for free", "cho, tặng", "He gave most of them away for free.", "P2"], ["for free", "phrase", "without paying", "miễn phí", "He gave most of them away for free.", "P2"], ["avoid", "verb", "to stay away from doing something", "tránh", "It was a great way to avoid producing more rubbish!", "P2"], ["realise", "verb", "to understand something", "nhận ra", "Tom now realises that decluttering can help.", "P3"], ["achieve", "verb", "to succeed in doing something", "đạt được", "Decluttering can help you achieve more than one goal.", "P3"], ["afford", "verb", "to have enough money to buy something", "đủ tiền (mua)", "People who can't afford to buy them.", "P3"], ["benefit", "noun", "a good result or advantage", "lợi ích", "The greatest benefit will be having a lot of extra room.", "P3"], ["extra room", "phrase", "more space", "thêm không gian", "The greatest benefit will be having a lot of extra room.", "P3"], ["messy", "adjective", "untidy; with things everywhere", "bừa bộn", "It will take longer for it to become messy again.", "P3"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f331,,1f3ed,1f3e0,,1f5d1-fe0f,,1f4f1,1f645,1f5d1-fe0f,1f5d1-fe0f,,1f4e6,1f5c4-fe0f,1f4da,1f3f7-fe0f,1f932,1f193,1f6ab,1f4a1,1f3c6,1f4b0,1f44d,1f6cf-fe0f,1f9e6','1e27e620a276,64522a9113e1,b2f8433e99fa,1a7e17b25605,e51229d32875,a7fa017a3d2d,e411c23a229a,c838e7a969ca,f9a84c8920b1,19ceb16d33e2,5b69af48243c,de3b1a490766,8f9e5af50917,3579b1847f08,303a4a8f069f,b47bd674de8b,e2acd99216d0,0beda6234ac4,66e2a8d2573d,c53f8b11a8a4,28591067af34,4fa985cfc101,75d527d3cd89,275317a74819,92d6de760e52');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

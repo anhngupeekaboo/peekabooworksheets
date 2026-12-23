@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day24.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day24.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 24 · Test 5</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu ví dụ. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Từ nối / Paraphrase – bài đọc ↔ câu A–H</h2>
@@ -40,7 +37,7 @@
 <script>
 const V=[["exotic", "adjective", "from a distant, unusual and exciting place", "kỳ lạ, ngoại lai", "A lot of people imagine exotic beaches.", "P1"], ["distant", "adjective", "far away", "xa xôi", "Some people dream of distant capital cities.", "P1"], ["capital city", "noun", "the most important city of a country", "thủ đô", "Paris is a capital city.", "P1"], ["closer to home", "phrase", "near where you live", "gần nhà", "There are wonderful places closer to home.", "P1"], ["tend to", "verb", "to usually do something", "có xu hướng", "We tend to think 'I can go there any time'.", "H"], ["tourist attraction", "noun", "a place that tourists visit", "điểm du lịch", "Have you visited the tourist attractions in your town?", "P1"], ["staycation", "noun", "a holiday at home, visiting places nearby", "kỳ nghỉ tại nhà", "This is what a staycation is for.", "P2"], ["vacation", "noun", "a holiday (American English)", "kỳ nghỉ", "'Staycation' is a mix of 'stay' and 'vacation'.", "P2"], ["advantage", "noun", "something good that helps you", "ưu điểm", "What are the advantages of a staycation?", "P3"], ["reason", "noun", "why something happens or is good", "lý do", "There are several reasons why it is a good idea.", "C"], ["save time", "phrase", "to use less time", "tiết kiệm thời gian", "Firstly, you can save time.", "P3"], ["waste", "verb", "to use more time or money than you should", "lãng phí", "You can waste a lot of time travelling.", "P3"], ["destination", "noun", "the place you are going to", "điểm đến", "Travelling to your destination takes time.", "P3"], ["expenses", "noun", "money you spend on something", "chi phí", "Travelling expenses are low.", "P3"], ["cheap", "adjective", "not costing much money", "rẻ", "Staycations can be very cheap.", "D"], ["local", "adjective", "in the area near you", "địa phương", "Spend money on the local attractions.", "P3"], ["eat out", "phrasal verb", "to eat in a restaurant", "ăn ngoài", "You have more money for eating out in restaurants.", "P3"], ["active", "adjective", "doing a lot of things", "năng động, tích cực", "Use the staycation in an active way.", "A"], ["castle", "noun", "a large old building with strong walls", "lâu đài", "Visit things like castles and museums.", "P4"], ["monument", "noun", "an old building or statue that is important", "tượng đài, di tích", "Visit the monuments in your area.", "P4"], ["theme park", "noun", "a large park with rides", "công viên giải trí", "Go to a theme park if that interests you.", "P4"], ["vital", "adjective", "very important", "cực kỳ quan trọng", "It's vital that you avoid sitting in front of the TV.", "P4"], ["housework", "noun", "cleaning, washing and cooking at home", "việc nhà", "Avoid just spending the time doing housework.", "P4"], ["end up", "phrasal verb", "to finally do something you didn't plan", "rốt cuộc", "If you end up doing that, you won't feel like you've had a holiday.", "F"], ["imagination", "noun", "the ability to think of new ideas", "trí tưởng tượng", "It only takes a little imagination.", "P4"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f99c,1f6b6,1f3d9-fe0f,1f3e0,,1f3a1,1f9f3,1f9f3,1f44d,1f914,23f0,1f5d1-fe0f,1f5fa-fe0f,1f4b0,1f3f7-fe0f,1f4cd,1f37d-fe0f,1f3c3,1f3f0,1f3db-fe0f,1f3a1,2757,1f9f9,,1f9e0','5c231faea371,a431a9dbb194,157d34a9f1f6,c14b07c1ba13,ab5d3dec448d,7493d4a79f78,6aa0ef28b723,ff9c76705986,23bd0cee03d5,b4f60100e14a,ec5362446efe,22d257eac865,7c7af47aea35,0be3949b7a17,cfabc53157b4,a06ebee64011,9906f915f06f,8b6339837d7c,ee7bb437e073,43df806468f4,928c16d8a4b4,f8915b98688b,46ea94a16c5d,573e8a9c02bc,8dad75562a96');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

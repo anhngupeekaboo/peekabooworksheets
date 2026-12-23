@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 15–16</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -21,14 +22,9 @@
 <header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET C · DAY 15–16 · BÀI 1</span><h1>Vocabulary – Flashcards</h1><p>12 từ · notices, signs &amp; messages · audio giọng Anh</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Bấm thẻ để lật, dùng ← → để chuyển thẻ.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 12 từ</h2>
@@ -43,7 +39,7 @@ PK.zoom&&PK.zoom();
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["out of order", "phrase", "not working", "bị hỏng", "This printer is out of order.", "Notices"], ["instead", "adverb", "in place of something else", "thay vào đó", "Use the one in the hall instead.", "Notices"], ["special offer", "noun", "a lower price for a short time", "khuyến mãi đặc biệt", "This month's special offer: buy two, get one free.", "Notices"], ["for free", "phrase", "without paying", "miễn phí", "You get the third game for free.", "Notices"], ["press", "verb", "to push a button", "nhấn", "Press the button to open the doors.", "Notices"], ["give someone a lift", "phrase", "to take someone somewhere in your car", "cho ai đi nhờ xe", "Her mum is going to give us a lift.", "Messages"], ["beyond", "preposition", "on the other side of", "phía bên kia, vượt quá", "No bicycles beyond the yellow line.", "Notices"], ["permitted", "adjective", "allowed", "được phép", "Bicycles are not permitted here.", "Notices"], ["forbidden", "adjective", "not allowed", "bị cấm", "It is forbidden to feed the animals.", "Notices"], ["staff only", "phrase", "only workers can go here", "chỉ dành cho nhân viên", "This door is for staff only.", "Notices"], ["until", "preposition", "up to the time when", "cho đến khi", "Don't press the button until the light is green.", "Notices"], ["unless", "conjunction", "except if", "trừ khi", "You can't cycle unless you are beyond the line.", "Notices"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f6a7,,1f3f7-fe0f,1f193,1f518,1f697,,2705,1f6ab,1f935,23f3,');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

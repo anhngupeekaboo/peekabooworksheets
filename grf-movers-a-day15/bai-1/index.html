@@ -14,19 +14,40 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Movers A · Day 15</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF MOVERS A · DAY 15</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">20 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "street market", "aud": "../assets/tts/9224d73accbe.mp3"}, "b": {"t": "A place in a town where people buy and sell things — chợ đường phố"}}, {"a": {"t": "stall", "aud": "../assets/tts/37370cb9f9dc.mp3"}, "b": {"t": "A small shop or table at a market — quầy hàng"}}, {"a": {"t": "boat", "aud": "../assets/tts/11935d081406.mp3"}, "b": {"t": "A small vehicle that travels on water — chiếc thuyền"}}, {"a": {"t": "island", "aud": "../assets/tts/c981b9a256a8.mp3"}, "b": {"t": "An area of land with water all around it — hòn đảo"}}, {"a": {"t": "trousers", "aud": "../assets/tts/0c9b7603c59b.mp3"}, "b": {"t": "Clothes that cover your legs — quần dài"}}, {"a": {"t": "blonde", "aud": "../assets/tts/4fdb20c343f4.mp3"}, "b": {"t": "Having fair or yellow hair — tóc vàng"}}, {"a": {"t": "beach", "aud": "../assets/tts/ccccf4b90b7e.mp3"}, "b": {"t": "A place beside the sea or a lake where there is sand — bãi biển"}}, {"a": {"t": "lake", "aud": "../assets/tts/11a87826981c.mp3"}, "b": {"t": "A large area of water with land all around it — hồ nước"}}, {"a": {"t": "cage", "aud": "../assets/tts/a4e7d02a7424.mp3"}, "b": {"t": "A place with bars where a bird or animal can live — cái lồng"}}, {"a": {"t": "lizard", "aud": "../assets/tts/6c3fade84215.mp3"}, "b": {"t": "A small animal with four legs and a long tail — thằn lằn"}}, {"a": {"t": "parrot", "aud": "../assets/tts/760fe7655194.mp3"}, "b": {"t": "A colourful bird that can sometimes copy words — con vẹt"}}, {"a": {"t": "countryside", "aud": "../assets/tts/b5cfae10c402.mp3"}, "b": {"t": "Land outside towns and cities, with fields and farms — vùng nông thôn"}}, {"a": {"t": "ride", "aud": "../assets/tts/92cc9238468a.mp3"}, "b": {"t": "To sit on an animal or bike and travel — cưỡi; đi (xe)"}}, {"a": {"t": "sausage", "aud": "../assets/tts/4da6159212b5.mp3"}, "b": {"t": "A long food made from meat — xúc xích"}}, {"a": {"t": "café", "aud": "../assets/tts/a6202e78ff41.mp3"}, "b": {"t": "A place where you can buy a drink or a small meal — quán cà phê"}}, {"a": {"t": "salad", "aud": "../assets/tts/39d7f82f8b1d.mp3"}, "b": {"t": "A cold dish made with vegetables — món rau trộn"}}, {"a": {"t": "toothbrush", "aud": "../assets/tts/e5f6b8ec41de.mp3"}, "b": {"t": "A small brush for cleaning your teeth — bàn chải đánh răng"}}, {"a": {"t": "kite", "aud": "../assets/tts/d0dbc57eb43c.mp3"}, "b": {"t": "A toy that flies in the wind on a long string — con diều"}}, {"a": {"t": "toy plane", "aud": "../assets/tts/2dbe0fc15ba0.mp3"}, "b": {"t": "A small model of an aeroplane for children to play with — máy bay đồ chơi"}}, {"a": {"t": "shoe", "aud": "../assets/tts/4cb296a084ab.mp3"}, "b": {"t": "Something you wear on your foot — chiếc giày"}}]);
+PKFlash('m',[{"w": "street market", "p": "", "d": "A place in a town where people buy and sell things", "vi": "chợ đường phố", "pic": "1f3ea", "a": "4ab505a6c2ef", "ad": "17394659dad4"},
+{"w": "stall", "p": "", "d": "A small shop or table at a market", "vi": "quầy hàng", "pic": "1f3ea", "a": "6e1c6c9e2cf6", "ad": "8b02542647df"},
+{"w": "boat", "p": "", "d": "You travel on water in this", "vi": "chiếc thuyền", "pic": "26f5", "a": "2a50ddf9299c", "ad": "1f07643978c3"},
+{"w": "island", "p": "", "d": "An area of land with water all around it", "vi": "hòn đảo", "pic": "1f3dd-fe0f", "a": "7bd1a907a1ec", "ad": "dab03d0884bb"},
+{"w": "trousers", "p": "", "d": "You wear these on your legs", "vi": "quần dài", "pic": "1f456", "a": "432e9fa24ab5", "ad": "1e17935fdc44"},
+{"w": "blonde", "p": "", "d": "Having fair or yellow hair", "vi": "tóc vàng", "pic": "1f471-200d-2640-fe0f", "a": "5e1bc90d0d9f", "ad": "f11e899fc4f0"},
+{"w": "beach", "p": "", "d": "A place beside the sea or a lake where there is sand", "vi": "bãi biển", "pic": "1f3d6-fe0f", "a": "48617412af62", "ad": "d41aa6d6f1d2"},
+{"w": "lake", "p": "", "d": "A large area of water with land all around it", "vi": "hồ nước", "pic": "1f30a", "a": "f3c45b69bb63", "ad": "5fbdb37f2894"},
+{"w": "cage", "p": "", "d": "A home with bars for a bird or an animal", "vi": "cái lồng", "pic": "1faa4", "a": "895ff49d4e22", "ad": "f3e833a5cc28"},
+{"w": "lizard", "p": "", "d": "A small animal with four legs and a long tail", "vi": "thằn lằn", "pic": "1f98e", "a": "8e627a22d72a", "ad": "29271f2e62f2"},
+{"w": "parrot", "p": "", "d": "A colourful bird that can sometimes copy words", "vi": "con vẹt", "pic": "1f99c", "a": "ab9a418f928e", "ad": "4fda6412342b"},
+{"w": "countryside", "p": "", "d": "Land outside towns and cities, with fields and farms", "vi": "vùng nông thôn", "pic": "1f33e", "a": "82bf7e0dd047", "ad": "996f607f6edd"},
+{"w": "ride", "p": "", "d": "To sit on an animal or bike and travel", "vi": "cưỡi; đi (xe)", "pic": "1f40e", "a": "320ef6a3e22f", "ad": "a46a9562cdf0"},
+{"w": "sausage", "p": "", "d": "A long food made from meat", "vi": "xúc xích", "pic": "1f32d", "a": "0bd7ea460f5f", "ad": "6756f82ef06e"},
+{"w": "café", "p": "", "d": "A place where you can buy a drink or a small meal", "vi": "quán cà phê", "pic": "2615", "a": "f424452a9673", "ad": "f08b5559013d"},
+{"w": "salad", "p": "", "d": "A cold dish made with vegetables", "vi": "món rau trộn", "pic": "1f957", "a": "f41c041baa45", "ad": "fe45ea00d9c7"},
+{"w": "toothbrush", "p": "", "d": "A small brush for cleaning your teeth", "vi": "bàn chải đánh răng", "pic": "1faa5", "a": "c3cc7c6c532c", "ad": "2a60453fd886"},
+{"w": "kite", "p": "", "d": "A toy that flies in the wind on a long string", "vi": "con diều", "pic": "1fa81", "a": "34e1c7876de9", "ad": "871f17aa59c9"},
+{"w": "toy plane", "p": "", "d": "A small model of an aeroplane for children to play with", "vi": "máy bay đồ chơi", "pic": "2708-fe0f", "a": "ad7d6a9b0548", "ad": "425b0feb7fc0"},
+{"w": "shoe", "p": "", "d": "Something you wear on your foot", "vi": "chiếc giày", "pic": "1f45f", "a": "4488ae65393e", "ad": "91705a8e56f0"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>

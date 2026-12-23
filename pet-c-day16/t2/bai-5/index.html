@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day16.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day16.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 16 · Test 2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,20 +23,16 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 2</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu trong đề. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <nav class="nav"><a href="../bai-4/">← Bài 4 · Pre-listening 1</a><a href="../bai-6/">Bài 6 · Listening Part 1 →</a></nav>
 </main></div>
 <script>
 const V=[["miss", "verb", "to arrive too late to get on a bus or train", "lỡ (xe, tàu)", "Sorry, I missed the bus.", "L1"], ["give someone a lift", "phrase", "to take someone somewhere in your car or on your bike", "cho ai đi nhờ xe", "Luckily she gave me a lift.", "L1"], ["coincidence", "noun", "when two things happen at the same time by chance", "sự trùng hợp", "What a coincidence!", "L1"], ["spare", "adjective", "extra; not being used", "dự phòng, dư ra", "She also had a spare helmet with her.", "L1"], ["helmet", "noun", "a hard hat that protects your head", "mũ bảo hiểm", "She also had a spare helmet with her.", "L1"], ["coach", "noun", "a comfortable bus for long journeys", "xe khách", "The coach leaves at a quarter to eight.", "L2"], ["playground", "noun", "an area outside a school where children play", "sân chơi, sân trường", "I'll meet you in the school playground.", "L2"], ["tidy up", "phrasal verb", "to make a place clean and in order", "dọn dẹp", "I spent last weekend helping Mum to tidy up.", "L3"], ["take a break", "phrase", "to stop working for a short time to rest", "nghỉ ngơi", "I decided to take a break and enjoy myself.", "L3"], ["horrible", "adjective", "very bad or unpleasant", "tệ, kinh khủng", "I look horrible in it.", "L4"], ["amazing", "adjective", "very surprising and good", "tuyệt vời", "…standing in front of that amazing bridge.", "L4"], ["awesome", "adjective", "extremely good or impressive", "rất ấn tượng, tuyệt", "The tower is awesome, isn't it?", "L4"], ["castle", "noun", "a large old building with strong walls", "lâu đài", "Shall we go and visit the old castle now?", "L4"], ["historic", "adjective", "important in history", "có tính lịch sử, cổ kính", "I wish I could visit a historic city of Europe.", "L5"], ["get bored", "phrase", "to start to feel not interested", "thấy chán", "I'm sure she'd get bored.", "L5"], ["seaside", "noun", "an area next to the sea where people go on holiday", "vùng biển, bờ biển", "We've already booked a hotel at the seaside.", "L5"], ["list", "noun", "a series of things written one below the other", "danh sách", "Did you get all the things I wrote on the list?", "L6"], ["lettuce", "noun", "a green vegetable used in salads", "rau xà lách", "Where's the lettuce?", "L6"], ["temperature", "noun", "how hot or cold something is", "nhiệt độ", "The temperatures will be around twenty-two degrees.", "L7"], ["degree", "noun", "a unit for measuring temperature", "độ (nhiệt độ)", "…around twenty-two degrees.", "L7"], ["last", "verb", "to continue for a period of time", "kéo dài", "I don't expect this lovely weather to last.", "L7"], ["cloudy", "adjective", "with a lot of clouds in the sky", "nhiều mây", "…with dry and cloudy days until Thursday.", "L7"], ["umbrella", "noun", "a thing you hold over your head to keep dry in the rain", "cái ô, dù", "We'll probably need our umbrella again.", "L7"], ["can't stand", "phrase", "to hate something very much", "không chịu nổi", "I can't stand the rain anymore!", "L7"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f68c,1f697,1f340,,26d1-fe0f,1f68c,1f6dd,1f9f9,1f6cb-fe0f,1f616,1f929,1f929,1f3f0,1f3db-fe0f,1f612,1f30a,1f4dd,1f957,1f321-fe0f,1f321-fe0f,23f3,1f325-fe0f,2602-fe0f,1f616','ecaf29981d93,9598db3d9984,2bb902059f1f,b1f2f0be4281,4ab81ebe091a,664074c896e6,9ae468fc01a3,d0d8044c436e,2837e0542b4f,7cf3482414ac,a04fea6c1480,ec2c2a303e9f,ee7bb437e073,c48f177afeef,36d96f69f7ea,c3561f8e6618,a7ba306cde71,a3cf8d1adc56,154a8e6665ed,2205cb3c930d,90b055bf366d,d40b2c1a8aed,5420d696c40f,7b9a2e20d602');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

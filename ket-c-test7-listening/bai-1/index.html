@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../assets/peek.css">
 <script src="../assets/peek.js"></script>
 <style></style>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 KET C · Test 7 · Listening</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 </section>
 
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự động đọc từ. Bấm vào thẻ để lật xem nghĩa. Dùng nút ← → hoặc phím mũi tên trên bàn phím.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 
 <section class="card" id="mcard">
@@ -72,19 +69,7 @@ pa.onclick=()=>{if(chain!==null){chain=null;PK.player.pause();pa.textContent='�
   PK.player.onended=()=>{PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(au(chain))};
  next()};
 /* flashcards */
-let order=V.map((_,i)=>i),fi=0,flipped=false;
-const fc=document.getElementById('fcard'),fcnt=document.getElementById('fcnt'),fauto=document.getElementById('fauto');
-const draw=(speak)=>{const i=order[fi],v=V[i];fc.innerHTML='';
- if(!flipped)fc.append(h('div',{class:'fw'},v[0]),h('div',{class:'fp'},v[1]),h('div',{class:'flip'},'Bấm để lật 🔄'));
- else fc.append(h('div',{class:'fw',style:'font-size:28px'},v[0]),h('div',{class:'fd'},v[2]),h('div',{class:'fv'},v[3]),h('div',{class:'fe'},'“'+v[4]+'”'),h('div',{class:'flip'},'Bấm để lật lại 🔄'));
- fcnt.textContent=(fi+1)+' / '+V.length;if(speak&&fauto.checked)PK.play(au(i))};
-const go=d=>{fi=(fi+d+V.length)%V.length;flipped=false;draw(true)};
-fc.onclick=()=>{flipped=!flipped;draw(false)};fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.click()}};
-document.getElementById('fprev').onclick=()=>go(-1);document.getElementById('fnext').onclick=()=>go(1);
-document.getElementById('fsay').onclick=()=>PK.play(au(order[fi]));
-document.getElementById('fshuf').onclick=()=>{order=PK.shuffle(order);fi=0;flipped=false;draw(true)};
-document.addEventListener('keydown',e=>{if(e.target.closest('input,button'))return;const r=fc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-draw(false);
+PKFlash.v('pkfc',V,'audio/','1f993,1f427,1f3f7-fe0f,1f3f7-fe0f,1f36a,1f325-fe0f,2328-fe0f,1f530,1f913,1f9db,1f6f8,1f512,2194-fe0f,1f96a,1f389,1f3c3,1f415,1f4da,1f48d,1f4ff,1f6f9,1f929','d4ee795bd2e8,338676131861,813c24947c29,a657e2608db2,e1eb36dcc9f2,d40b2c1a8aed,3e0415a0754f,66a785369849,0d1a8bfc057a,16b0e9bc2746,06532a4dbf88,ea88fbaa99b7,32b428c2a5e5,410c9d38c612,12be1e2ea59b,f61b6634e29a,ce4fcf9b4e0a,df2f19140f35,913a685a242c,776f5959bf02,907f3333133f,a6047382065f');
 /* matching: 5 rounds x 5, three-stage flow */
 const tabs=document.getElementById('tabs'),rounds=document.getElementById('rounds');
 const R=[0,1,2,3,4].map(r=>PK.shuffle(V.map((_,i)=>i),777).slice(r*5,r*5+5));

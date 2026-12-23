@@ -14,19 +14,40 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Flyers A · Day 4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS A · DAY 4</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">20 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "airport", "aud": "../assets/tts/c1827d366a38.mp3"}, "b": {"t": "A place where planes take off and land — Sân bay"}}, {"a": {"t": "bank", "aud": "../assets/tts/8ab9298114be.mp3"}, "b": {"t": "A place where people keep their money — Ngân hàng"}}, {"a": {"t": "bookshop", "aud": "../assets/tts/a90789b45498.mp3"}, "b": {"t": "A shop where people buy books — Hiệu sách"}}, {"a": {"t": "bus stop", "aud": "../assets/tts/e3a00d14cab0.mp3"}, "b": {"t": "A place where people wait for a bus — Trạm xe buýt"}}, {"a": {"t": "car park", "aud": "../assets/tts/42cf2bffa398.mp3"}, "b": {"t": "A place where people leave their cars — Bãi đỗ xe"}}, {"a": {"t": "chemist", "aud": "../assets/tts/c348abc7a52f.mp3"}, "b": {"t": "A shop where people can buy medicine — Hiệu thuốc"}}, {"a": {"t": "cinema", "aud": "../assets/tts/e9b7ce942c97.mp3"}, "b": {"t": "A place where people go to watch films — Rạp chiếu phim"}}, {"a": {"t": "factory", "aud": "../assets/tts/705b5ae8640c.mp3"}, "b": {"t": "A building where people make things — Nhà máy"}}, {"a": {"t": "fire station", "aud": "../assets/tts/0938dcee7099.mp3"}, "b": {"t": "A place where firefighters work — Trạm cứu hỏa"}}, {"a": {"t": "hospital", "aud": "../assets/tts/52c23c0231ab.mp3"}, "b": {"t": "A place where sick or injured people receive medical care — Bệnh viện"}}, {"a": {"t": "hotel", "aud": "../assets/tts/d78fe6606c1d.mp3"}, "b": {"t": "A place where people pay to stay when they are away from home — Khách sạn"}}, {"a": {"t": "library", "aud": "../assets/tts/eb7d248b13f3.mp3"}, "b": {"t": "A place where people can read or borrow books — Thư viện"}}, {"a": {"t": "motorway", "aud": "../assets/tts/c7a94f9663c3.mp3"}, "b": {"t": "A wide road for fast traffic between towns or cities — Đường cao tốc"}}, {"a": {"t": "police station", "aud": "../assets/tts/eb4f57095a26.mp3"}, "b": {"t": "A place where police officers work — Đồn cảnh sát"}}, {"a": {"t": "railway station", "aud": "../assets/tts/df37162b999a.mp3"}, "b": {"t": "A place where trains stop for passengers — Ga đường sắt"}}, {"a": {"t": "swimming pool", "aud": "../assets/tts/0eae9b9420e2.mp3"}, "b": {"t": "A place filled with water where people can swim — Hồ bơi"}}, {"a": {"t": "fetch", "aud": "../assets/tts/4b16970035d6.mp3"}, "b": {"t": "To go and get something and bring it back — Đi lấy, mang về"}}, {"a": {"t": "post", "aud": "../assets/tts/186df1c0744a.mp3"}, "b": {"t": "To send a letter or parcel by mail — Gửi thư, gửi bưu phẩm"}}, {"a": {"t": "change", "aud": "../assets/tts/20526eb37fe7.mp3"}, "b": {"t": "To put on different clothes or replace something with another thing — Thay, đổi"}}, {"a": {"t": "buy", "aud": "../assets/tts/07c064f67fa1.mp3"}, "b": {"t": "To get something by paying money for it — Mua"}}]);
+PKFlash('m',[{"w": "airport", "p": "", "d": "a place where planes take off and land", "vi": "sân bay", "pic": "2708-fe0f", "a": "6b5465bf0bcc", "ad": "cb0bf7ee8956"},
+{"w": "bank", "p": "", "d": "a place where people keep their money", "vi": "ngân hàng", "pic": "1f3db-fe0f", "a": "bdd240c8fe71", "ad": "67fd49ca2e89"},
+{"w": "bookshop", "p": "", "d": "a shop where people buy books", "vi": "hiệu sách", "pic": "1f4da", "a": "4feb74066b53", "ad": "718cc170eb67"},
+{"w": "bus stop", "p": "", "d": "a place where people wait for a bus", "vi": "trạm xe buýt", "pic": "1f68c", "a": "5c47841652e7", "ad": "8f705ebae993"},
+{"w": "car park", "p": "", "d": "a place where people leave their cars", "vi": "bãi đỗ xe", "pic": "1f697", "a": "ef7965dd64e9", "ad": "5a1c5b963f59"},
+{"w": "chemist", "p": "", "d": "a shop where people can buy medicine", "vi": "hiệu thuốc", "pic": "1f48a", "a": "f2c80951efbf", "ad": "027d32ede155"},
+{"w": "cinema", "p": "", "d": "a place where people go to watch films", "vi": "rạp chiếu phim", "pic": "1f3ac", "a": "ef4d54d14e10", "ad": "937808bbfe16"},
+{"w": "factory", "p": "", "d": "a building where people make things", "vi": "nhà máy", "pic": "1f3ed", "a": "7b202d57f214", "ad": "b3121484422b"},
+{"w": "fire station", "p": "", "d": "a place where firefighters work", "vi": "trạm cứu hỏa", "pic": "1f692", "a": "83574a8f54e7", "ad": "3d64de737a32"},
+{"w": "hospital", "p": "", "d": "a place where sick or injured people receive medical care", "vi": "bệnh viện", "pic": "1f3e5", "a": "2b2d005e88ce", "ad": "ce2aac42b168"},
+{"w": "hotel", "p": "", "d": "a place where people pay to stay when they are away from home", "vi": "khách sạn", "pic": "1f3e8", "a": "14e833557d06", "ad": "c986155a2214"},
+{"w": "library", "p": "", "d": "a place where people can read or borrow books", "vi": "thư viện", "pic": "1f4da", "a": "00299a408dc3", "ad": "79dc5d7a5a9f"},
+{"w": "motorway", "p": "", "d": "a wide road for fast traffic between towns or cities", "vi": "đường cao tốc", "pic": "1f6e3-fe0f", "a": "453315ecd84f", "ad": "6e31445ed234"},
+{"w": "police station", "p": "", "d": "a place where police officers work", "vi": "đồn cảnh sát", "pic": "1f46e", "a": "1bc72c3e0545", "ad": "bfa922242953"},
+{"w": "railway station", "p": "", "d": "a place where trains stop for passengers", "vi": "ga đường sắt", "pic": "1f686", "a": "40b6a3a16ff3", "ad": "9d78b9a1a533"},
+{"w": "swimming pool", "p": "", "d": "a place filled with water where people can swim", "vi": "hồ bơi", "pic": "1f3ca", "a": "4d0008e59ffb", "ad": "97e4a8a42810"},
+{"w": "fetch", "p": "", "d": "to go and get something and bring it back", "vi": "đi lấy, mang về", "pic": "1f436", "a": "ad8cee67138e", "ad": "42b6e7e75dba"},
+{"w": "post", "p": "", "d": "to send a letter or parcel by mail", "vi": "gửi thư, gửi bưu phẩm", "pic": "1f4ee", "a": "9b466094ec99", "ad": "d416abf806f0"},
+{"w": "change", "p": "", "d": "to put on different clothes or replace something with another thing", "vi": "thay, đổi", "pic": "1f501", "a": "7550b672e162", "ad": "aa2e09eda9ab"},
+{"w": "buy", "p": "", "d": "to get something by paying money for it", "vi": "mua", "pic": "1f6cd-fe0f", "a": "a066f070178f", "ad": "d1be84355062"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>

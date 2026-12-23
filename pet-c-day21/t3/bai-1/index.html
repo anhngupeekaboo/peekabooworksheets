@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day21.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day21.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 21 · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 6</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu trong đề. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Synonyms / Paraphrase – cùng ý, khác cách nói</h2>
@@ -40,7 +37,7 @@
 <script>
 const V=[["printer", "noun", "a machine that puts writing or pictures from a computer onto paper", "máy in", "This printer is out of order.", "R1"], ["out of order", "phrase", "not working (for a machine)", "bị hỏng", "This printer is out of order.", "R1"], ["instead", "adverb", "in the place of something else", "thay vào đó", "Use the one in the hall instead.", "R1"], ["hall", "noun", "a corridor or large room near the entrance of a building", "hành lang, sảnh", "Use the one in the hall instead.", "R1"], ["special offer", "noun", "a lower price for a short time", "ưu đãi đặc biệt", "This month's special offer", "R2"], ["free", "adjective", "costing no money", "miễn phí", "Buy two video games and get another one free!", "R2"], ["press", "verb", "to push something with your finger", "nhấn, bấm", "Wait for green light before pressing button.", "R3"], ["button", "noun", "a small part of a machine that you press to make it work", "nút bấm", "…before pressing button to open doors.", "R3"], ["give someone a lift", "phrase", "to take someone somewhere in your car", "cho ai đi nhờ xe", "Her mum's going to give us a lift to the party.", "R4"], ["place", "noun", "(informal) someone's home", "nhà (của ai)", "I'll meet you at her place at 8.", "R4"], ["beyond", "preposition", "on the other side of; further than", "vượt quá, phía bên kia", "No bicycles beyond the yellow line.", "R5"], ["permit", "verb", "to allow", "cho phép", "Bicycles are not permitted after you cross the yellow line.", "R5"], ["cross", "verb", "to go from one side of something to the other", "băng qua, vượt qua", "…after you cross the yellow line.", "R5"], ["unless", "conjunction", "except if", "trừ khi", "You can't cycle unless you are beyond the yellow line.", "R5"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f5a8-fe0f,1f6a7,,1f6aa,1f3f7-fe0f,1f193,1f518,1f518,1f697,1f4cd,,2705,1f6b6,','0cd32234aaad,539e4801e9fe,16c1c3049e82,3cdca388961e,e430d1999ed0,bf1e383a6607,26b0f18bdf9d,49d1c0d34206,beb017b1fe5d,cc95f3be33e1,c3dade35cb3e,bbb2f20a860e,74221d84bb9e,d7bf95d1bbfa');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

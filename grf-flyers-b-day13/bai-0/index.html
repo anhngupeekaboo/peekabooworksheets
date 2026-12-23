@@ -11,6 +11,7 @@
 <style>.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}.pic{display:block;max-width:100%;margin:10px auto;border:2px solid #e6dcc4;border-radius:14px}.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pics figure{margin:0;text-align:center}.pics figcaption{font-weight:800}.pics img{width:100%;border:2px solid #e6dcc4;border-radius:12px}textarea.wr{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}.wc{font-weight:800}.model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}.lines{display:none}@media print{.prt{display:none}textarea.wr,.noprint{display:none!important}.lines{display:block}.lines div{border-bottom:1px dashed #999;height:34px}.model{display:none}.pic{max-height:150mm}}</style>
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Flyers B · Day 13</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -18,14 +19,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS B · DAY 13 · UNIT 12 – PAST AND FUTURE</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">17 từ Unit 12 – Past and future (Wordlist trang 117) · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 17 từ</h2>
@@ -39,7 +35,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["space", "noun", "the place outside the Earth where the stars and planets are", "không gian, vũ trụ", "Astronauts travel into space.", "Space"], ["planet", "noun", "a very big round thing in space that moves round a star, like the Earth", "hành tinh", "Mars is a red planet.", "Space"], ["rocket", "noun", "a vehicle that flies into space", "tên lửa", "The rocket flew to the moon.", "Space"], ["astronaut", "noun", "a person who travels into space", "phi hành gia", "I want to be an astronaut.", "Space"], ["moon", "noun", "the big round thing that shines in the sky at night", "mặt trăng", "People first walked on the moon in 1969.", "Space"], ["stars", "noun", "the small bright lights in the sky at night", "những ngôi sao", "You can see lots of stars tonight.", "Space"], ["Earth", "noun", "the planet that we live on", "Trái Đất", "The Earth goes round the sun.", "Space"], ["desert", "noun", "a very hot, dry place with a lot of sand", "sa mạc", "It hardly ever rains in the desert.", "Places"], ["jungle", "noun", "a hot forest with a lot of trees, plants and wild animals", "rừng nhiệt đới", "Tigers and monkeys live in the jungle.", "Places"], ["waterfall", "noun", "a place where a river falls down from a high place", "thác nước", "We swam under the waterfall.", "Places"], ["pyramid", "noun", "a very old building with a square bottom and four sides that meet at the top", "kim tự tháp", "The pyramids in Egypt are very old.", "Places"], ["museum", "noun", "a building where you can see old or interesting things", "bảo tàng", "We saw dinosaur bones at the museum.", "Places"], ["dinosaur", "noun", "a very big animal that lived millions of years ago", "khủng long", "Dinosaurs lived a long time ago.", "Past"], ["extinct", "adjective", "not living any more – there are no more of them", "tuyệt chủng", "Dinosaurs are extinct.", "Past"], ["century", "noun", "one hundred years", "thế kỷ", "People first flew in planes in the 20th century.", "Past"], ["invent", "verb", "to make something new that nobody made before", "phát minh", "Who invented the telephone?", "Past"], ["lights", "noun", "things that give light so you can see, like lamps", "đèn", "A long time ago, there weren’t any electric lights.", "Past"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f30c,1fa90,1f680,1f469-200d-1f680,1f319,1f31f,1f30d,1f42a,1f334,1f4a6,1f42b,1f3db-fe0f,1f996,1f996,1f3db-fe0f,1f4a1,1f4a1');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

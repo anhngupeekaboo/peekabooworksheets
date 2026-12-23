@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day16.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day16.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 16 · Test 2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 2</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu trong đề. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Synonyms / Paraphrase – cùng ý, khác cách nói</h2>
@@ -40,7 +37,7 @@
 <script>
 const V=[["run out of", "phrasal verb", "to use all of something so there is none left", "hết (cái gì)", "I've run out of eggs.", "R1"], ["a dozen", "noun", "a group of twelve", "một tá (12)", "I need you to buy a dozen.", "R1"], ["by (+ time)", "preposition", "not later than a particular time", "trước, không muộn hơn", "Could you get them by 6 this evening?", "R1"], ["minimum", "adjective", "the smallest amount that is allowed", "tối thiểu", "£3 minimum charge per person.", "R2"], ["charge", "noun", "the amount of money you have to pay for something", "phí, tiền phải trả", "£3 minimum charge per person.", "R2"], ["per person", "phrase", "for each person", "mỗi người", "£3 minimum charge per person.", "R2"], ["midday", "noun", "twelve o'clock in the day", "giữa trưa (12 giờ)", "…between midday and 2.", "R2"], ["reservation", "noun", "an arrangement to keep a table, seat or room for you", "sự đặt chỗ (bàn, phòng)", "…unless you have a reservation.", "R2"], ["in advance", "phrase", "before the time something happens", "trước (thời điểm)", "People who have booked in advance…", "R2"], ["pick up", "phrasal verb", "to collect something from a place", "lấy, nhận (đồ)", "Please, pick them up on your way home.", "R3"], ["on your way home", "phrase", "while you are going home", "trên đường về nhà", "Pick them up on your way home.", "R3"], ["due to", "phrase", "because of", "do, vì", "Due to building work the canteen will be closed.", "R4"], ["canteen", "noun", "a place in a school or office where people eat", "căng-tin, nhà ăn", "The canteen will be closed.", "R4"], ["until further notice", "phrase", "until you are told that something has changed", "cho đến khi có thông báo mới", "Closed until further notice.", "R4"], ["inform", "verb", "to tell someone about something officially", "thông báo, báo cho biết", "You will be informed when the canteen is open.", "R4"], ["receipt", "noun", "a piece of paper that shows you have paid for something", "hóa đơn", "Save your receipt!", "R5"], ["refund", "noun", "money that is given back to you", "tiền hoàn lại", "No refunds or exchanges without one.", "R5"], ["exchange", "noun", "giving something back to a shop and getting a different thing", "sự đổi hàng", "No refunds or exchanges without one.", "R5"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','26fd,1f522,,2b07-fe0f,1f4b5,,1f55b,1f4c5,1f4c5,1f697,1f3e0,,1f37d-fe0f,23f3,1f4e2,1f9fe,1f501,1f501','192040e40407,c33d7e8ae5ec,a453d7b88042,8b8b6580822d,ba56047d46b7,120b91a84c79,d6805884b3ea,5ca290568c32,ddce135ad2e2,54fed30a7619,b943b9cb5622,e05584535f18,d8a9a29abe3f,852ef81a7477,67161ac622a3,86f1f3327112,c94a8bebeb3c,d6e7e847d476');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>

@@ -14,19 +14,40 @@
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
 <script src="../assets/ow.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Movers A · Day 12</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF MOVERS A · DAY 12</span><h1>Bài 1 · FLASHCARD</h1><p class="sub">20 thẻ · có audio</p></div><div class="mascot" aria-hidden="true">📝</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 Bấm vào thẻ để lật và nghe đọc từ. Dùng ← → để chuyển thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Flashcards</span> FLASHCARD</h2><div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div><div id="m"></div></section>
+<section class="card"><h2><span class="tag">Word list</span> Bảng từ vựng</h2><div id="ml"></div></section>
 <nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
 <p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-OW.flash(document.getElementById('m'),[{"a": {"t": "station", "aud": "../assets/tts/1c65c8481576.mp3"}, "b": {"t": "A place where buses or trains stop; Nhà ga, bến xe"}}, {"a": {"t": "ticket", "aud": "../assets/tts/c9a0fef7a855.mp3"}, "b": {"t": "A piece of paper that lets you travel or go somewhere; Vé"}}, {"a": {"t": "bus", "aud": "../assets/tts/1bfa083ed9d5.mp3"}, "b": {"t": "A large vehicle that carries many people; Xe buýt"}}, {"a": {"t": "train", "aud": "../assets/tts/781866150c7f.mp3"}, "b": {"t": "A long vehicle that travels on railway lines; Tàu hỏa"}}, {"a": {"t": "travel", "aud": "../assets/tts/00278e61d3a0.mp3"}, "b": {"t": "To go from one place to another; Đi lại, di chuyển"}}, {"a": {"t": "street", "aud": "../assets/tts/129736f9ac26.mp3"}, "b": {"t": "A road in a town or city with houses and buildings; Đường phố"}}, {"a": {"t": "party", "aud": "../assets/tts/f5000cd93868.mp3"}, "b": {"t": "A time when people meet to celebrate something; Bữa tiệc"}}, {"a": {"t": "island", "aud": "../assets/tts/c981b9a256a8.mp3"}, "b": {"t": "A piece of land with water all around it; Hòn đảo"}}, {"a": {"t": "picnic", "aud": "../assets/tts/ac9a83f6294a.mp3"}, "b": {"t": "A meal that you eat outside; Bữa ăn ngoài trời, buổi dã ngoại"}}, {"a": {"t": "coat", "aud": "../assets/tts/cb2d4d1be2d0.mp3"}, "b": {"t": "A warm piece of clothing that you wear outside; Áo khoác"}}, {"a": {"t": "lemonade", "aud": "../assets/tts/fbb0e02597c1.mp3"}, "b": {"t": "A cold drink made with lemons; Nước chanh"}}, {"a": {"t": "puppy", "aud": "../assets/tts/9544581976b0.mp3"}, "b": {"t": "A very young dog; Chó con"}}, {"a": {"t": "towel", "aud": "../assets/tts/763781d046e7.mp3"}, "b": {"t": "Something you use to dry yourself or something else; Khăn"}}, {"a": {"t": "thirsty", "aud": "../assets/tts/3dcb25c82fbd.mp3"}, "b": {"t": "Wanting or needing a drink; Khát nước"}}, {"a": {"t": "dirty", "aud": "../assets/tts/a4348ad021f2.mp3"}, "b": {"t": "Not clean; Bẩn"}}, {"a": {"t": "monkey", "aud": "../assets/tts/5c58fa42beb2.mp3"}, "b": {"t": "An animal that can climb trees; Con khỉ"}}, {"a": {"t": "butterfly", "aud": "../assets/tts/b8f5a767d7cb.mp3"}, "b": {"t": "An insect with large, colourful wings; Con bướm"}}, {"a": {"t": "tiger", "aud": "../assets/tts/51c54bb5ea63.mp3"}, "b": {"t": "A large wild animal with orange fur and black stripes; Con hổ"}}, {"a": {"t": "waterfall", "aud": "../assets/tts/d376915432e3.mp3"}, "b": {"t": "Water that falls from a high place; Thác nước"}}, {"a": {"t": "snake", "aud": "../assets/tts/8efa8edd2eb4.mp3"}, "b": {"t": "A long animal with no legs; Con rắn"}}]);
+PKFlash('m',[{"w": "station", "p": "", "d": "A place where trains stop and people get on or off", "vi": "nhà ga, bến xe", "pic": "1f686", "a": "2da36ff30a38", "ad": "d5dc324448e8"},
+{"w": "ticket", "p": "", "d": "A small piece of paper. You buy it to go on a train or to see a film", "vi": "vé", "pic": "1f3ab", "a": "346d34a0f0d9", "ad": "7dd3e2e9abb0"},
+{"w": "bus", "p": "", "d": "A big car that carries lots of people", "vi": "xe buýt", "pic": "1f68c", "a": "32c70cebf110", "ad": "1daaa09bc099"},
+{"w": "train", "p": "", "d": "A long vehicle that travels on railway lines", "vi": "tàu hỏa", "pic": "1f686", "a": "94efdd6f628e", "ad": "8a704e73222e"},
+{"w": "travel", "p": "", "d": "To go from one place to another", "vi": "đi lại, di chuyển", "pic": "1f5fa-fe0f", "a": "f7956b2763e6", "ad": "5db2f2e48362"},
+{"w": "street", "p": "", "d": "A road in a town or city with houses and buildings", "vi": "đường phố", "pic": "1f6e3-fe0f", "a": "d3a9fb075d49", "ad": "7d0f639e6830"},
+{"w": "party", "p": "", "d": "A time when people meet to celebrate something", "vi": "bữa tiệc", "pic": "1f389", "a": "84beb18831cf", "ad": "f0c7a1b68028"},
+{"w": "island", "p": "", "d": "A piece of land with water all around it", "vi": "hòn đảo", "pic": "1f3dd-fe0f", "a": "7bd1a907a1ec", "ad": "00473a9b1bd5"},
+{"w": "picnic", "p": "", "d": "A meal that you eat outside", "vi": "bữa ăn ngoài trời, buổi dã ngoại", "pic": "1f9fa", "a": "8cb7f0ef8917", "ad": "b7e5080f8f00"},
+{"w": "coat", "p": "", "d": "You wear this over your clothes when it is cold", "vi": "áo khoác", "pic": "1f9e5", "a": "09d5f620386e", "ad": "c27cfd239de9"},
+{"w": "lemonade", "p": "", "d": "A cold drink made with lemons", "vi": "nước chanh", "pic": "1f964", "a": "49a33751546b", "ad": "27f6416dfb34"},
+{"w": "puppy", "p": "", "d": "A very young dog", "vi": "chó con", "pic": "1f415", "a": "26d33687bdb4", "ad": "f099bf22ccf0"},
+{"w": "towel", "p": "", "d": "You use this to make your body dry", "vi": "khăn", "pic": "1f6c1", "a": "d617b78e234e", "ad": "f38c5875e49e"},
+{"w": "thirsty", "p": "", "d": "Wanting or needing a drink", "vi": "khát nước", "pic": "1f964", "a": "31a02cf93839", "ad": "b99823c2e337"},
+{"w": "dirty", "p": "", "d": "Not clean", "vi": "bẩn", "pic": "1f455", "a": "33797be57bc3", "ad": "1695b9c57a15"},
+{"w": "monkey", "p": "", "d": "An animal that can climb trees", "vi": "con khỉ", "pic": "1f412", "a": "ab87d24bdc74", "ad": "f9d8ec13612e"},
+{"w": "butterfly", "p": "", "d": "An insect with large, colourful wings", "vi": "con bướm", "pic": "1f98b", "a": "ba856797a6ed", "ad": "c3fbeb5ce1b9"},
+{"w": "tiger", "p": "", "d": "A large wild animal with orange fur and black stripes", "vi": "con hổ", "pic": "1f42f", "a": "46e3d772a188", "ad": "1da507a83679"},
+{"w": "waterfall", "p": "", "d": "Water that falls from a high place", "vi": "thác nước", "pic": "1f4a6", "a": "67f0aef0702c", "ad": "9e59bb641ce3"},
+{"w": "snake", "p": "", "d": "A long animal with no legs", "vi": "con rắn", "pic": "1f40d", "a": "148627088915", "ad": "448da6646685"}],{list:'ml'});
 </script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>

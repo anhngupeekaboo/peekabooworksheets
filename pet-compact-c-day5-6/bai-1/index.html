@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 5–6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -21,14 +22,9 @@
 <header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET C · DAY 5–6 · BÀI 1</span><h1>Vocabulary – Flashcards</h1><p>12 từ · weather &amp; landscapes · audio giọng Anh</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Bấm thẻ để lật, dùng ← → để chuyển thẻ.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 12 từ</h2>
@@ -43,7 +39,7 @@ PK.zoom&&PK.zoom();
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["freezing", "adjective", "extremely cold", "lạnh cóng", "It was freezing on the mountain.", "Weather"], ["frozen", "adjective", "turned into ice", "đóng băng", "The lake was frozen in winter.", "Weather"], ["humid", "adjective", "hot and wet (air)", "nồm, ẩm", "Summer in Hanoi is hot and humid.", "Weather"], ["calm", "adjective", "(sea) without big waves; peaceful", "lặng, êm", "The sea was calm in the morning.", "Weather"], ["storm", "noun", "very bad weather with strong wind and rain", "cơn bão", "The storm lasted all night.", "Weather"], ["lightning", "noun", "a bright flash of light in the sky in a storm", "tia chớp", "The tree was hit by lightning.", "Weather"], ["flood", "noun", "a lot of water that covers land", "lũ lụt", "The village was damaged by floods.", "Weather"], ["waterfall", "noun", "water falling from a high place", "thác nước", "We swam under a beautiful waterfall.", "Landscape"], ["jungle", "noun", "a thick tropical forest", "rừng rậm", "Monkeys live in the jungle.", "Landscape"], ["desert", "noun", "a large hot, dry area with sand", "sa mạc", "Camels can live in the desert.", "Landscape"], ["soaked", "adjective", "completely wet", "ướt sũng", "We were soaked when we got home.", "Story"], ["shelter", "noun", "a place that protects you from bad weather", "chỗ trú", "We found shelter in an old barn.", "Story"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f976,1f9ca,1f32b-fe0f,1f9d8,26c8-fe0f,26a1,1f30a,1f4a6,1f334,1f42a,1f327-fe0f,26fa');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

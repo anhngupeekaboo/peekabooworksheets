@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/day23.css?v=1">
 <script src="../../assets/peek.js?v=1"></script>
 <script src="../../assets/day23.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 PET C · Day 23 · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -22,13 +23,9 @@
 <div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
 </section>
 <section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc từ. Bấm vào thẻ để lật xem định nghĩa, nghĩa tiếng Việt và câu ví dụ. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
+<h2><span class="tag">Phần 2</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 3</span> Synonyms / Paraphrase – bài đọc ↔ câu hỏi</h2>
@@ -40,7 +37,7 @@
 <script>
 const V=[["set up", "phrasal verb", "to start a business or organisation", "thành lập, mở", "I set up my little shop in 2015.", "P1"], ["single mother", "noun", "a mother who looks after her children alone", "mẹ đơn thân", "As a single mother of two, I couldn't stay at home.", "P1"], ["afford", "verb", "to have enough money for something", "có đủ khả năng (tài chính)", "I couldn't afford to stay at home.", "P1"], ["make up your mind", "phrase", "to decide", "quyết định", "It took a few months to make up my mind.", "P1"], ["end up", "phrasal verb", "to finally be in a situation you didn't plan", "rốt cuộc, cuối cùng thì", "I ended up opening three other stores.", "P1"], ["keen on", "adjective", "liking something very much", "thích, say mê", "I have always been keen on fashion from other countries.", "P2"], ["fashion", "noun", "the popular style of clothes at a time", "thời trang", "Paris is famous for fashion.", "P2"], ["melting pot", "noun", "a place where people of many cultures live together", "nơi giao thoa văn hóa", "Paris is a melting pot of different cultures.", "P2"], ["foreign", "adjective", "from another country", "nước ngoài", "Millions of foreign people live in Paris.", "P2"], ["compete", "verb", "to try to be more successful than others", "cạnh tranh", "I had to compete with many local shops.", "P2"], ["local", "adjective", "in or from the area near you", "địa phương", "There were a lot of local clothes shops.", "P2"], ["get in touch with", "phrase", "to contact", "liên lạc với", "I got in touch with clothes makers from all over Europe.", "P3"], ["maker", "noun", "a person or company that makes something", "nhà sản xuất", "Clothes makers from North Africa sell to my shop.", "P3"], ["a mix of", "phrase", "different things together", "sự pha trộn", "I created a mix of styles.", "P3"], ["style", "noun", "a particular design of clothes", "kiểu dáng, phong cách", "You can only buy these styles in my shop.", "P3"], ["suffer", "verb", "to have something bad happen to you", "chịu, gánh chịu", "I was afraid I would suffer strong competition.", "P4"], ["competition", "noun", "other people or shops trying to win customers", "sự cạnh tranh", "There is strong competition from online stores.", "P4"], ["customer", "noun", "a person who buys things from a shop", "khách hàng", "My customers prefer to buy from me.", "P4"], ["try on", "phrasal verb", "to put on clothes to see if they fit", "mặc thử", "Customers can try on what they like.", "P4"], ["advice", "noun", "an opinion about what someone should do", "lời khuyên", "They can ask for advice.", "P4"], ["regular", "adjective", "doing the same thing often", "thường xuyên", "They have become regular customers.", "P5"], ["trend", "noun", "a new fashion or way of doing something", "xu hướng", "They learn about fashion trends worldwide.", "P5"], ["worldwide", "adverb", "everywhere in the world", "trên toàn thế giới", "Fashion trends worldwide.", "P5"], ["boutique", "noun", "a small shop that sells fashionable clothes", "cửa hàng thời trang nhỏ", "Find a little corner of Japan in my boutique.", "P5"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','2699-fe0f,1f469,1f4b0,1f914,,2764-fe0f,1f457,,1f30d,1f3c3,1f4cd,1f4ac,1f6e0-fe0f,1f500,1f457,1f616,1f3c6,1f6cd-fe0f,1f457,1f4ac,1f501,1f457,1f310,1f6cd-fe0f','ee895a80fa08,325cfdf95027,a787e998b6c5,36c09bd0a8de,3095f68bc29f,5eb0824071d6,b42bc328f6d4,db7a01872e4e,8acee7810cb4,0319b81407b3,26add138b81f,4efbbc080c8f,26e203899350,02f8c46daa4e,4c03d02999e9,67e1229910d0,44cb64026ec2,68bde09df993,af9464ae6f17,dd230cffabda,429f2deb8b18,d501d195dd8a,1e043ed576d3,198bee53b86d');
 </script>
 <script src="../../../lookup/lookup.js" defer></script>
 </body>
