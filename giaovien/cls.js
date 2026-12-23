@@ -132,18 +132,21 @@
     d.head.append(s); f.contentWindow.onafterprint = function () { setTimeout(done, 500); };
     i.onload = function () { f.contentWindow.focus(); f.contentWindow.print(); }; i.onerror = done; i.src = src; d.body.append(i);
   }
-  function shareDialog(x) {
+  function shareDialog(x, go) {
     var d = el('dialog', { class: 'dlg w' }), url = x.u || WEB + x.p, qr = ROOT + 'share/qr-' + x.k + '.png?v=2', po = ROOT + 'share/poster-' + x.k + '.jpg?v=2';
     var cp = el('button', { class: 'btn', type: 'button' }, ['Copy link']), no = el('button', { class: 'btn white', type: 'button' }, ['Close']), pr = el('button', { class: 'btn', type: 'button', style: 'margin-top:12px' }, ['🖨 Print poster']);
+    var op = el('button', { class: 'btn', type: 'button' }, ['Open']); op.onclick = function () { d.close(); go(); };
     cp.onclick = function () { copyText(url, cp); }; no.onclick = function () { d.close(); };
     d.addEventListener('close', function () { d.remove(); });
-    d.append(el('h2', {}, [x.t]), el('p', { class: 'lk' }, [url]), el('div', { class: 'cta', style: 'margin-top:12px' }, [cp, no]),
+    d.append(el('h2', {}, [x.t]), el('p', { class: 'lk' }, [url]), el('div', { class: 'cta', style: 'margin-top:12px' }, go ? [op, cp, no] : [cp, no]),
       el('div', { class: 'shr' }, [
         el('div', {}, [el('img', { src: qr, alt: 'QR code', width: 600, height: 600 }), el('a', { class: 'btn', href: qr, download: 'Peekaboo-QR-' + x.k + '.png' }, ['Download QR'])]),
         el('div', {}, [el('img', { src: po, alt: 'Poster', width: 1080, height: 1920 }), el('a', { class: 'btn', href: po, download: 'Peekaboo-poster-' + x.k + '.jpg' }, ['Download poster']), pr])]));
     pr.onclick = function () { printPoster(po); };
     document.body.append(d); d.showModal();
   }
+  /* bấm Cambridge practice / Self-study trên thanh công cụ Office, Dashboard: hiện ngay QR + poster; nút Open (go) mới mở trang */
+  function shareTool(path, go) { var x = STUDY.filter(function (s) { return s.p === path; })[0]; if (x) shareDialog(x, go); return !!x; }
   /* nút 🖨 QR & poster cho trang Cambridge practice / Self-study đang mở trong Office, Dashboard; trang khác: null */
   function shareBtn(path) {
     var x = STUDY.filter(function (s) { return s.p === String(path).replace(/index\.html$/, ''); })[0]; if (!x) return null;
@@ -266,5 +269,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
 })();
