@@ -188,11 +188,10 @@
     function paintTotal(err) {
       var j = D;
       if (j) {
-        /* sĩ số = cộng sĩ số các lớp trên lịch dạy (đếm từ DS HS); kèm tổng DS HS để đối chiếu */
-        var act = j.hs.filter(function (h) { return !h.off && !/DONE/i.test(h.ttl); }).length;
-        var sis = classes.filter(function (c) { return !c.last || new Date(c.last + 'T00:00:00') >= today; }).reduce(function (a, c) { return a + (+c.hs || 0); }, 0);   /* bỏ lớp đã kết khoá */
-        T.hs.querySelector('b').textContent = String(sis || act || j.hs.length);
-        T.hs.querySelector('em').textContent = sis ? 'đang học · DS HS: ' + act : '';
+        /* chỉ đếm từ DS HS: lớp có tình trạng NOT, bỏ bé nghỉ, bé học 2 lớp tính 1 lần. Không cộng sĩ số trên lịch dạy: lớp sắp mở gõ sĩ số trước thì các bé đang học khoá hiện tại bị tính 2 lần */
+        var be = {}; j.hs.forEach(function (h) { if (!h.off && /^NOT$/i.test(String(h.ttl || '').trim())) be[String(h.ten).replace(/\s+/g, ' ').trim().toUpperCase()] = 1; });
+        T.hs.querySelector('b').textContent = String(Object.keys(be).length);
+        T.hs.querySelector('em').textContent = 'đang học · theo DS HS';
       } else {
         T.hs.querySelector('em').textContent = err === 'missing name' ? 'Chờ cập nhật Apps Script' : 'Chưa tải được';
       }
