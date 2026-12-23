@@ -20,9 +20,10 @@
   function isStaff(u) { var r = rel(u); return r !== null ? STAFF.test(r) : u.origin === location.origin && /^\/peekaboo(teacher|office|dashboard)\/?$/.test(u.pathname); }
   /* trang chủ của peekaboolessonplan là chính trang danh sách */
   function planHome(u) { return PLAN && (/^lesson-plan\/(index\.html)?$/.test(rel(u) || '') || u.origin === location.origin && /^\/peekaboolessonplan\/?$/.test(u.pathname)); }
-  /* tài khoản giáo viên và văn phòng (Dashboard vẫn mở được): không mở trang danh sách Teaching Map (lesson-plan/) và Kids exercises (kids/), về My classes */
-  function teacher() { return /peekaboo(teacher|office)|\/(giaovien|office)\//.test(location.pathname); }
-  function blocked(u) { var r = rel(u); return r !== null && teacher() && /^(lesson-plan|kids)\/(index\.html)?$/.test(r); }
+  /* tài khoản giáo viên: không mở trang danh sách Teaching Map (lesson-plan/) và Kids exercises (kids/), về My classes.
+     Văn phòng: mở được Teaching Map (nút 📚 Lesson plan), không mở kids/. Dashboard mở được cả hai. */
+  var NOLIST = /peekabooteacher|\/giaovien\//.test(location.pathname) ? /^(lesson-plan|kids)\/(index\.html)?$/ : /peekaboooffice|\/office\//.test(location.pathname) ? /^kids\/(index\.html)?$/ : null;
+  function blocked(u) { var r = rel(u); return r !== null && !!NOLIST && NOLIST.test(r); }
   function cur() { try { var l = fr.contentWindow.location; return /^http/.test(l.href) ? l : null; } catch (e) { return null; } }
 
   /* phiếu nhận xét đang viết dở: hỏi trước khi đóng, giống khi rời trang */
