@@ -24,11 +24,58 @@ LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file vide
     ('grf-ket-c', 'GRF KET C', ['grf-ket-c1', 'grf-ket-c2', 'grf-ket-c3'], 'GRF KET C', 'KET'),
     ('pet-a', 'PET A', [], 'PET A', 'PET'),
 ]
+# Trang Day đã có trên web nhưng thư mục không theo tiền tố của cấp (soạn trước khi có trang lesson plan).
+# Mỗi dòng: Day trong khoá, thư mục (None = buổi không có bài online), tên hiển thị (None = lấy h1 của trang).
+# GRF Movers B3 đánh số 11-20 trong lesson plan, là Day 21-30 của khoá 30 buổi; không đổi tên thư mục vì link đã gửi.
+EXTRA = {
+    'grf-starters-c': [('12', None, 'Review · no online worksheet')] + [(str(n), f'starters-c-day{n}', None) for n in range(15, 25)],
+    'grf-movers-a': [('20', None, 'Speaking Test 2 · no online worksheet'), ('21', 'movers-unit7', None), ('22', 'movers-day22', None),
+                     ('23', 'movers-day23', None), ('24', 'movers-day24', None), ('25', 'movers-day25', None), ('26', 'movers-day26', None),
+                     ('27', 'movers-day27', None), ('28', 'movers-day28', None), ('29', 'movers-day29', None),
+                     ('30', None, 'Speaking Test 3 · no online worksheet')],
+    'grf-movers-b': [(str(n), f'movers-b-day{n:02d}', None) for n in (1, 2, 3, 4, 5, 6, 7, 8)]
+        + [('9', 'movers-b-day09-listening', None), ('9', 'movers-b-day09-reading', None), ('10', None, 'Speaking Test 4 · no online worksheet')]
+        + [(str(n), f'movers-b-day{n}', None) for n in range(11, 18)]
+        + [('18', None, 'Full test · no online worksheet'), ('19', 'movers-b-day19-listening', None), ('19', 'movers-b-day19-reading', None),
+           ('20', None, 'Speaking Test 5 · no online worksheet')]
+        + [(str(n + 10), f'movers-b3-day{n}', None) for n in range(11, 19)]
+        + [('29', 'movers-b3-day19-listening', None), ('29', 'movers-b3-day19-reading', None), ('30', None, 'Speaking Test 6 · no online worksheet')],
+    'grf-movers-c': [(str(n), f'movers-c-day{n:02d}', None) for n in range(1, 30)] + [('30', None, 'Speaking Test 3 · no online worksheet')],
+    'flyers-c': [('1-2', 'flyers-c-day1-2', 'Unit 17'), ('3', 'flyers-c-day3', 'Practice · Unit 17'), ('4-5', 'flyers-c-day4-5', 'Unit 18'),
+                 ('6', 'flyers-c-day6', None), ('7-8', 'flyers-c-unit19', None), ('9', 'flyers-c-day9', None), ('10-11', 'flyers-c-unit20', None),
+                 ('12', 'flyers-c-day12', None), ('13-14', 'flyers-c-review5', None)]
+        + [(str(n), f'flyers-c-day{n}', None) for n in range(15, 30)] + [('30', None, 'Speaking Test · no online worksheet')],
+}
+# Bài ôn sau khi thi: gửi trước là lộ đề
+AFTER = {'grf-movers-a-day18', 'grf-movers-a-day19', 'movers-day28', 'movers-day29', 'movers-b-day09-listening', 'movers-b-day09-reading',
+         'movers-b-day19-listening', 'movers-b-day19-reading', 'movers-b3-day19-listening', 'movers-b3-day19-reading',
+         'movers-c-day08', 'movers-c-day09', 'movers-c-day18', 'movers-c-day19', 'movers-c-day28', 'movers-c-day29'} \
+    | {f'movers-c-day{n}' for n in range(21, 27)} | {f'starters-c-day{n}' for n in range(15, 25)} | {f'flyers-c-day{n}' for n in range(24, 30)}
 BG = {'GRF': '#E6F4EA', 'KET': '#FDE7EF', 'PET': '#E3F2FB'}
 GROUPS = [('GRF', 'GRF · Flyers C'), ('KET', 'KET'), ('PET', 'PET')]
 
 
 def strip(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
+
+
+def read_day(d):
+    s = open(os.path.join(ROOT, d, 'index.html'), encoding='utf-8').read()
+    h1 = strip((re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S) or [None, d])[1])
+    ex = []
+    for a, t in re.findall(r'<a[^>]+href="(bai-\d+[\w-]*/)"[^>]*>(.*?)</a>', s, re.S):
+        t = strip(t)
+        if t and (a, t) not in ex: ex.append((a, t))
+    return h1, ex
+
+
+def extra_days(slug):
+    out = []
+    for day, d, title in EXTRA.get(slug, []):
+        h1, ex = read_day(d) if d else ('', [])
+        if d and not ex: raise SystemExit(f'{d}: không thấy bài nào')
+        t = title or re.sub(r'^(GRF Movers B3? · )?(Day [\d–-]+ · )?', '', h1)
+        out.append({'dir': d, 'n': int(day.split('-')[0]), 'h1': f'Day {day} · {t}', 'ex': ex, 'unit': '', 'p': ''})
+    return out
 
 
 def days_of(prefixes):
@@ -37,12 +84,7 @@ def days_of(prefixes):
         for d in glob.glob(os.path.join(ROOT, p + '-day*')):
             n = os.path.basename(d); f = os.path.join(d, 'index.html')
             if not os.path.exists(f) or not re.match(re.escape(p) + r'-day\d', n): continue
-            s = open(f, encoding='utf-8').read()
-            h1 = strip((re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S) or [None, n])[1])
-            ex = []
-            for a, t in re.findall(r'<a[^>]+href="(bai-\d+/)"[^>]*>(.*?)</a>', s, re.S):
-                t = strip(t)
-                if t and (a, t) not in ex: ex.append((a, t))
+            h1, ex = read_day(n)
             m = re.match(r'.*-day(\d+)', n); unit = p.split('-')[-1].upper() if re.search(r'[abc]\d$', p) else ''
             out.append({'dir': n, 'n': int(m.group(1)), 'h1': h1, 'ex': ex, 'unit': unit, 'p': p})
     return sorted(out, key=lambda x: (x['p'], x['n'], x['dir']))
@@ -65,6 +107,9 @@ def videos(src):
     return out
 
 
+def count(D): return len({(d['p'], d['dir'] if d['p'] else d['n']) for d in D if d['dir']})
+
+
 def page(slug, name, D, VV):
     rows = ''
     last = None
@@ -73,7 +118,9 @@ def page(slug, name, D, VV):
             rows += f'<tr><td class=unit colspan=3>{E(name)} · {E(d["unit"])}</td></tr>'; last = d['unit']
         ex = ''.join(f'<li><a href="../{d["dir"]}/{a}" target=_blank rel=noopener>{E(t)}</a></li>' for a, t in d['ex'])
         rows += (f'<tr><td class=day>{E(d["h1"].split("·")[0].replace("Day", "DAY").strip())}</td><td>{E(d["h1"])}</td>'
-                 f'<td><a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Open Day page</a><ol class=ls>{ex}</ol></td></tr>')
+                 + ('<td>' + ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER else '')
+                    + (f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>' if d['dir'].startswith('movers-b3-') else '')
+                    + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Open Day page</a><ol class=ls>{ex}</ol></td></tr>' if d['dir'] else '<td>–</td></tr>'))
     if not rows: rows = '<tr><td colspan=3><p>Online exercises for this level are being added.</p></td></tr>'
     vrows, lastu = '', None
     for i, v in enumerate(VV, 1):
@@ -90,7 +137,7 @@ def page(slug, name, D, VV):
     head = re.sub(r'<a class="pill" href="../kids/flyers-a/">[^<]*</a>', '', head)
     head = head.replace('</style>', 'details summary{cursor:pointer;font-size:12pt;font-weight:700;color:#b85c00}</style>')
     foot = tpl[tpl.index('</table></div></main>') + len('</table></div></main>'):]
-    sub = f'{len(D)} Days online · {len(VV)} sample videos'
+    sub = f'{count(D)} Days online · {len(VV)} sample videos'
     return (head + '<main class=frame><div class="lp"><table>'
             f'<tr><td class=h1 colspan=3><div><img class=lg src="../superkids/assets/logo-icon.png" alt=""><span class=t>{E(name.upper())} – LESSON PLAN<small>{sub}</small></span></div></td></tr>'
             '<tr><td class=h2 colspan=3>ONLINE EXERCISES BY DAY</td></tr><tr><th>DAY</th><th>CONTENT</th><th>WORKSHEETS</th></tr>' + rows +
@@ -101,10 +148,14 @@ def page(slug, name, D, VV):
 def build(src):
     V = videos(src); cards = {}
     for slug, name, pre, lv, grp in LEVELS:
-        D = days_of(pre); VV = [v for v in V if v['lv'] == lv]
+        D = days_of(pre)
+        if slug in EXTRA: D = sorted([dict(d, p='') for d in D] + extra_days(slug), key=lambda x: x['n'])
+        dup = {d['dir'] for d in D if d['dir'] and sum(e['dir'] == d['dir'] for e in D) > 1}
+        if dup: raise SystemExit(f'{slug}: trùng {dup}')
+        VV = [v for v in V if v['lv'] == lv]
         open(os.path.join(ROOT, 'lesson-plan', slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV))
-        cards.setdefault(grp, []).append(f'<div class="c"><h3>{E(name)}</h3><p>{(str(len(D)) + " Days · ") if D else ""}{len(VV)} sample videos</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
-        print(slug, len(D), 'days', len(VV), 'videos')
+        cards.setdefault(grp, []).append(f'<div class="c"><h3>{E(name)}</h3><p>{(str(count(D)) + " Days · ") if D else ""}{len(VV)} sample videos</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
+        print(slug, count(D), 'days', len(VV), 'videos')
     ip = os.path.join(ROOT, 'lesson-plan', 'index.html'); s = open(ip, encoding='utf-8').read()
     s = re.sub(r'<!--extra-->.*?<!--/extra-->', '', s, flags=re.S)
     blk = '<!--extra-->' + ''.join(f'<section class="g" style="background:{BG[g]}"><h2>{E(t)}</h2><div class="lv">{"".join(cards.get(g, []))}</div></section>' for g, t in GROUPS) + '<!--/extra-->'
