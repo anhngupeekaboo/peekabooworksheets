@@ -31,6 +31,8 @@ def short(t):
 
 BOO = {1: 'flash', 2: 'match', 3: 'gram', 5: 'listen'}
 
+BOO = {1: 'flash', 2: 'match', 3: 'gram', 5: 'listen'}
+
 def page(lv, b, n, title, sub, mascot, body, script, extra_css=''):
     crumb = f'{LV_NAME[lv]} · {dlabel(b)}'
     prev = '../' if n == 1 else f'../bai-{n-1}/'
