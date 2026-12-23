@@ -1,0 +1,90 @@
+/* home.js – start page of each Cambridge level: parts and full tests as pictures children want to tap.
+   Loaded after exam.js; the numbers come from the progress saved on this device. */
+(()=>{
+const h=PK.h,M='../assets/mascot/';
+const T={
+ starters:{l1:['🔗','Match the names'],l2:['✏️','Names and numbers'],l3:['✅','Tick the picture'],l4:['🎨','Listen and colour'],rw1:['✔️','Tick or cross'],rw2:['👍','Yes or no'],rw3:['🔤','Spell the word'],rw4:['🧩','Fill the gaps'],rw5:['📖','Picture story']},
+ movers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['🖼️','Talk about a picture']},
+ flyers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['📔','Fill the diary'],rw7:['🖍️','Write a story']},
+ ket:{l1:['🖼️','Choose the picture'],l2:['📝','Fill the notes'],l3:['💬','One conversation'],l4:['🎧','Five short talks'],l5:['🧩','Match them up'],r1:['🪧','Signs and notes'],r2:['👥','Who says it?'],r3:['📰','Read an article'],r4:['🔤','Choose the word'],r5:['✏️','One word only'],w6:['✉️','Write an email'],w7:['🖍️','Write a story']},
+ pet:{l1:['🖼️','Choose the picture'],l2:['🎧','Six short talks'],l3:['📝','Fill the notes'],l4:['🎙️','An interview'],r1:['🪧','Signs and notes'],r2:['👥','Match the people'],r3:['📰','Read an article'],r4:['🧩','Missing sentences'],r5:['🔤','Choose the word'],r6:['✏️','One word only'],w1:['✉️','Write an email'],w2:['🖍️','Article or story']}};
+const FACE=['wink','cool','music','hearteyes','stars','glasses','love','idea','cute','laugh','surprised','fighting'];
+const lv=()=>(location.pathname.match(/cambridge\/([a-z]+)\//)||[])[1]||'starters';
+const total=t=>+((/(\d+) bài/.exec(t.sub||'')||[])[1]||0);
+const pct=(k,n)=>n?Math.min(100,Math.round(k/n*100)):0;
+const stars=(k,n)=>{const p=pct(k,n);const s=k?(p>=100?3:p>=40?2:1):0;return h('span',{class:'hs','aria-label':s+'/3 stars'},...[1,2,3].map(i=>h('i',{class:i<=s?'on':''},'★')))};
+const img=n=>h('img',{class:'hm',src:M+n+'.png',alt:'',width:'200',height:'180',loading:'lazy'});
+const short=t=>t.title.replace('Listening ','').replace('Reading & Writing ','').replace('R&W ','').replace(/^(Reading|Writing) /,'');
+const isL=t=>/^l\d/.test(t.id);
+const skill=t=>isL(t)?'Listening':/^w\d/.test(t.id)?'Writing':/^r\d/.test(t.id)?'Reading':'Reading & Writing';
+const SK={'Listening':'🎧','Reading':'📖','Writing':'✍️','Reading & Writing':'📖'};
+const meta=t=>(T[lv()]||{})[t.id]||['⭐',''];
+const num=t=>(t.title.match(/\d+/)||[''])[0];
+const groups=ps=>[...new Set(ps.map(skill))].map(s=>[s,ps.filter(t=>skill(t)===s)]);
+const VIEW={};
+
+/* A – colour cards with a face */
+VIEW.cards=(root,o,parts,fulls)=>{let k=0;
+ groups(parts).forEach(([s,ps])=>{root.append(h('h3',{class:'hh'},SK[s]+' '+s));
+  root.append(h('div',{class:'hc'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;return h('a',{class:'hcard c'+i%6,href:'#/t/'+t.id},h('b',{class:'hi'},meta(t)[0]),img(FACE[i%FACE.length]),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('span',{class:'hb'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n))})))});
+ if(fulls.length){root.append(h('h3',{class:'hh'},'🏆 Full tests'));
+  root.append(h('div',{class:'hf'},...fulls.map((t,i)=>h('a',{class:'hball c'+i%6+(o.done(t)?' ok':''),href:'#/t/'+t.id,title:t.title},num(t)))))}};
+
+/* B – adventure path */
+VIEW.path=(root,o,parts,fulls)=>{
+ const next=parts.find(t=>o.done(t)<total(t))||parts[0];let k=0;
+ groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'hw w'+g},h('h3',{class:'hwh'},h('span',{},'World '+(g+1)),SK[s]+' '+s));
+  ps.forEach((t,i)=>{const d=o.done(t),n=total(t),pos=[0,1,2,1][i%4];const me=t===next;
+   w.append(h('a',{class:'hn p'+pos+(d?' go':'')+(me?' me':''),href:'#/t/'+t.id,style:'--p:'+pct(d,n)+'%'},me?img('cheer'):'',h('b',{},h('i',{},meta(t)[0])),h('span',{class:'hnt'},h('strong',{},short(t)),h('em',{},meta(t)[1]),stars(d,n))));k++});
+  root.append(w)});
+ if(fulls.length){const w=h('section',{class:'hw w9'},h('h3',{class:'hwh'},h('span',{},'Final'),'🏆 Full tests'));
+  w.append(h('div',{class:'hchest'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},h('i',{},o.done(t)?'🏆':'🎁'),num(t)))));root.append(w)}};
+
+/* C – today's mission + shelves to swipe */
+VIEW.mission=(root,o,parts,fulls)=>{
+ const open=parts.filter(t=>o.done(t)<total(t));const st=open.filter(t=>o.done(t));const t=st[0]||open[0]||parts[0];const d=o.done(t),n=total(t);
+ const all=parts.reduce((a,x)=>a+o.done(x),0);
+ root.append(h('a',{class:'hq',href:'#/t/'+t.id},h('div',{},h('small',{},"🚀 Today's mission"),h('strong',{},t.title),h('em',{},meta(t)[0]+' '+meta(t)[1]),h('span',{class:'hgo'},d?'Play on ▶':'Start ▶')),img('fighting')));
+ root.append(h('div',{class:'hst'},h('span',{},h('b',{},'🔥 '+all),'practices done'),h('span',{},h('b',{},'⭐ '+parts.filter(x=>o.done(x)>=total(x)).length+'/'+parts.length),'parts finished'),h('span',{},h('b',{},'🏆 '+fulls.filter(o.done).length+'/'+fulls.length),'full tests')));
+ let k=0;groups(parts).forEach(([s,ps])=>{root.append(h('h3',{class:'hh'},SK[s]+' '+s));
+  root.append(h('div',{class:'hsh'},...ps.map(x=>{const a=o.done(x),b=total(x),i=k++;return h('a',{class:'hp c'+i%6,href:'#/t/'+x.id},h('span',{class:'hr',style:'--p:'+pct(a,b)+'%'},h('i',{},meta(x)[0])),h('strong',{},short(x)),h('em',{},meta(x)[1]),h('small',{},a+'/'+b))})))});
+ if(fulls.length){root.append(h('h3',{class:'hh'},'🏆 Full tests'));root.append(h('div',{class:'hsh tk'},...fulls.map((x,i)=>h('a',{class:'ht c'+i%6,href:'#/t/'+x.id},h('small',{},'TEST'),h('b',{},num(x)),h('em',{},o.done(x)?'✓ Done':'Play')))))}};
+
+/* D – sticker album: every part is a character; it gets its colours as the practices are done */
+VIEW.album=(root,o,parts,fulls)=>{let k=0;const got=parts.filter(t=>o.done(t)).length;
+ root.append(h('div',{class:'hah'},img('stars'),h('div',{},h('strong',{},'My sticker album'),h('em',{},got+'/'+parts.length+' stickers · '+fulls.filter(o.done).length+'/'+fulls.length+' trophies'))));
+ groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'hal'},h('h3',{},SK[s]+' '+s));
+  w.append(h('div',{class:'hag'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;const im=img(FACE[i%FACE.length]);im.style.filter=d?'':'grayscale(1) opacity(.35)';
+   return h('a',{class:'has c'+i%6+(d?' got':''),href:'#/t/'+t.id},h('span',{class:'hap'},im,h('i',{},meta(t)[0])),h('strong',{},short(t)),h('em',{},meta(t)[1]),stars(d,n))})));root.append(w)});
+ if(fulls.length){const w=h('section',{class:'hal'},h('h3',{},'🏆 Trophies · Full tests'));
+  w.append(h('div',{class:'hat'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},h('i',{},'🏆'),num(t)))));root.append(w)}};
+
+/* E – space trip: planets and a rocket */
+VIEW.space=(root,o,parts,fulls)=>{const next=parts.find(t=>o.done(t)<total(t))||parts[0];let k=0;
+ groups(parts).forEach(([s,ps],g)=>{root.append(h('h3',{class:'hsk'},SK[s]+' '+s));
+  root.append(h('div',{class:'hsp'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;
+   return h('a',{class:'hpl c'+i%6+(i%3==1?' ring':'')+(t===next?' me':''),href:'#/t/'+t.id},h('b',{},h('i',{},meta(t)[0]),t===next?h('u',{},'🚀'):''),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('span',{class:'hfu'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n))})))});
+ if(fulls.length){root.append(h('h3',{class:'hsk'},'🌟 Full tests'));root.append(h('div',{class:'hst2'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},num(t)))))}};
+
+/* F – lucky wheel: spin to get a part, or tap one below */
+VIEW.wheel=(root,o,parts,fulls)=>{const N=parts.length,A=360/N;const col=['#ff8fab','#5bb8f5','#ffc93c','#6fcf7f','#a98bf0','#ff9f5a'];
+ const cl=i=>N%6===1&&i===N-1?col[3]:col[i%6];
+ const wh=h('div',{class:'hwl',style:'background:conic-gradient('+parts.map((t,i)=>cl(i)+' '+i*A+'deg '+(i+1)*A+'deg').join(',')+')'},...parts.map((t,i)=>h('span',{style:'transform:rotate('+(i+.5)*A+'deg)'},h('i',{},meta(t)[0]))));
+ const out=h('div',{class:'hwo','aria-live':'polite'},h('em',{},'Spin the wheel to get your practice!'));
+ const go=h('button',{type:'button',class:'hws'},'SPIN');let rot=0,busy=false;
+ go.onclick=()=>{if(busy)return;busy=true;const open=parts.filter(t=>o.done(t)<total(t)),pool=open.length?open:parts;const t=pool[Math.floor(Math.random()*pool.length)],i=parts.indexOf(t);
+  const to=360-(i+.5)*A;rot+=1440+((to-rot%360)+360)%360;wh.style.transform='rotate('+rot+'deg)';out.replaceChildren(h('em',{},'…'));
+  setTimeout(()=>{busy=false;out.replaceChildren(h('a',{class:'hwg',href:'#/t/'+t.id},h('i',{},meta(t)[0]),h('span',{},h('strong',{},t.title),h('em',{},meta(t)[1])),h('b',{},'Play ▶')))},matchMedia('(prefers-reduced-motion:reduce)').matches?50:3100)};
+ root.append(h('div',{class:'hwr'},h('div',{class:'hwb'},wh,go),h('div',{class:'hwm'},img('hearteyes'),out)));
+ let k=0;groups(parts).forEach(([s,ps])=>{root.append(h('h3',{class:'hh'},SK[s]+' '+s));
+  root.append(h('div',{class:'hwp'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;return h('a',{href:'#/t/'+t.id,style:'--w:'+cl(i)},h('i',{},meta(t)[0]),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('small',{},d+'/'+n))})))});
+ if(fulls.length){root.append(h('h3',{class:'hh'},'🎟️ Full tests'));root.append(h('div',{class:'hf'},...fulls.map((t,i)=>h('a',{class:'hball c'+i%6+(o.done(t)?' ok':''),href:'#/t/'+t.id,title:t.title},num(t)))))}};
+
+EX.homeStyle=EX.homeStyle||'';
+const pick=()=>{const q=new URLSearchParams(location.search).get('home');return VIEW[q]?q:EX.homeStyle};
+if(pick())EX.homeView=(root,o)=>{
+ const v=pick();const box=h('div',{class:'home home-'+v});root.append(box);
+ const parts=o.only?[]:o.index.tests.filter(t=>!o.isFull(t)),fulls=o.index.tests.filter(o.isFull);
+ if(o.only)box.append(h('p',{class:'hback'},h('a',{href:'#/'},'← All parts')));
+ (o.only?VIEW.cards:VIEW[v])(box,o,parts,fulls)};
+})();
