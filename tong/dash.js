@@ -51,6 +51,7 @@
     var kq = el('div', { hidden: '' }); wb.append(kq);   /* 📊 Kết quả: office/kq.js vẽ */
     fwrap.hidden = true; wk.hidden = true;
     var C = PKCenter.mount(holder, EP, u, p, { onData: paintData,
+      onThu: function (n, tre) { var b = back.querySelector('[data-k="Thu học phí"]'); if (b) { [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); b.append(PKCenter.bubble(n, tre)); } },
       cls: function (n) { return clsOf(n); },
       /* chuyển lớp / nghỉ học: sĩ số trên Tổng quan + Lịch dạy đổi ngay, không cần tải lại trang */
       onSize: function (n, hs) { var c = clsOf(n); if (c) { c.hs = hs; paint(); paintTotal(); } } });
@@ -65,7 +66,7 @@
     /* 🔒 Tính lương: mỗi lần mở đều hỏi mã, rời mục là xoá hết số liệu lương khỏi trang (xem mark) */
     function goLuong() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('luong'); PKLuong.mount(lg, EP, u, p); scrollTo(0, 0); }
     function goKq() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('kq'); PKKq.mount(kq, { classes: (list && list.classes) || [], EP: EP, u: u, p: p }); scrollTo(0, 0); }
-    var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['kq', '📊 Kết quả'], ['Học sinh', '👧 Học sinh'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
+    var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['kq', '📊 Kết quả'], ['Học sinh', '👧 Học sinh'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Thu học phí', '💰 Thu Học Phí'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
       ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng']];
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
