@@ -188,6 +188,7 @@ LIST.coach=(box,items,next)=>{const CO=[['#e8405f','#a81f42'],['#2f8fe0','#1c5f9
   h('h3',{},'Coach '+(i+1),h('small',{},r.filter(x=>x.d).length+'/'+r.length)),
   h('div',{class:'lcw'},...r.map((x,j)=>h('a',{class:(x.d?'ok':'')+(x===next?' me':''),href:x.href,'aria-label':say(x)},x.d?img(F[(i+j)%F.length]):x===next?img('wow'):'',h('b',{},String(x.n)),x.d?pstars(x):''))),h('span',{class:'lwh'},h('i'),h('i'),h('i'),h('i'))))))};
 
+EX.listStyle=EX.listStyle||'track';
 const lpick=()=>{const q=new URLSearchParams(location.search).get('list');return LIST[q]?q:EX.listStyle};
 if(lpick())EX.listView=(c,o)=>{const t=o.test,items=o.parts.map((x,i)=>({n:+((x.name||'').match(/\d+/)||[i+1])[0],href:'#/t/'+t.id+'/p/'+x.code,d:o.prog[x.code]}));
  const next=items.find(x=>!x.d)||items[0],k=items.filter(x=>x.d).length;c.classList.add('lpg');

@@ -193,3 +193,4 @@ body.home-on .home{max-width:1240px}
 .lwh{position:absolute;left:24px;right:24px;bottom:-17px;display:flex;justify-content:space-between}.lwh i{width:28px;height:28px;border-radius:50%;background:#ffd20a;border:8px solid #3b3f58}.lwh i:nth-child(2){margin-right:auto;margin-left:6px}.lwh i:nth-child(3){margin-right:6px}
 @media (max-width:560px){.lhd{grid-template-columns:auto 1fr;gap:10px}.lhd .hm{width:72px}.lgo{grid-column:1/-1;text-align:center}.ltk{grid-template-columns:repeat(3,1fr);gap:9px}.lti{padding:9px 10px 10px}.ltr{margin:0 -8px}.ltw{padding:0 26px}.ltw:before{left:26px;right:26px}.ltw.more:after{right:3px}.ltw.rev.more:after{left:3px}.lcw{gap:6px}.lcw a{height:76px}.lhd{align-items:start}.lhd h2{font-size:21px}.lcr{padding:8px 8px 14px}}
 .ltw:last-child{height:92px}
+@media (max-width:560px){body:has(.lpg) header.top{display:none}.lhd .sub{font-size:14px;line-height:1.45}}
