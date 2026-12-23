@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2 · Matching · PET C · Day 21–22 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<link rel="stylesheet" href="../assets/bank.css?v=1">
+<style>.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}.psg{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.65}.psg h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e}.note{background:#fff;border:2px dashed #9fbdf0;border-radius:14px;padding:10px 14px;margin:8px 0}.ntc{display:inline-block;background:#fff;border:2px solid #33479e;border-radius:12px;padding:8px 12px;margin:4px 0 6px;font-weight:700}textarea.wr{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}.model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}.wc{font-weight:800}</style>
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<script src="../assets/bank.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 21–22</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · PET C · DAY 21–22</span><h1>Bài 2 · Matching</h1><p class="sub">Nối từ với định nghĩa tiếng Anh</p></div><div class="mascot" aria-hidden="true">🧩</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Lượt 1</span> Matching – 6 từ</h2>
+<div class="rub"><p>👉 Bấm vào một <b>từ</b> trong khung vàng rồi bấm vào <b>ô trống</b> cạnh định nghĩa đúng (máy tính có thể <b>kéo thả</b>). Bấm vào ô đã điền để trả từ về khung.</p><ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li><li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<div class="wbank" id="wb0"><span class="lbl">🧩 Word Bank – 6 từ</span></div>
+<div class="mlist"><div class="mrow"><span class="slot" data-k="0" data-a="instructor"><span class="gno">1</span></span><div class="def">a person who teaches a skill</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">1. instructor</span> – a person who teaches a skill (<i>người hướng dẫn</i>)</div></div><div class="mrow"><span class="slot" data-k="0" data-a="band"><span class="gno">2</span></span><div class="def">a group of musicians</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">2. band</span> – a group of musicians (<i>ban nhạc</i>)</div></div><div class="mrow"><span class="slot" data-k="0" data-a="leisure"><span class="gno">3</span></span><div class="def">free time when you are not working</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">3. leisure</span> – free time when you are not working (<i>thời gian rảnh, giải trí</i>)</div></div><div class="mrow"><span class="slot" data-k="0" data-a="wooden"><span class="gno">4</span></span><div class="def">made of wood</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">4. wooden</span> – made of wood (<i>bằng gỗ</i>)</div></div><div class="mrow"><span class="slot" data-k="0" data-a="bass guitar"><span class="gno">5</span></span><div class="def">a guitar that plays low notes</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">5. bass guitar</span> – a guitar that plays low notes (<i>đàn guitar bass</i>)</div></div><div class="mrow"><span class="slot" data-k="0" data-a="beginner"><span class="gno">6</span></span><div class="def">a person who is starting to learn</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">6. beginner</span> – a person who is starting to learn (<i>người mới bắt đầu</i>)</div></div></div>
+<div id="fm0"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Lượt 2</span> Matching – 6 từ</h2>
+<div class="rub"><p>👉 Bấm vào một <b>từ</b> trong khung vàng rồi bấm vào <b>ô trống</b> cạnh định nghĩa đúng (máy tính có thể <b>kéo thả</b>). Bấm vào ô đã điền để trả từ về khung.</p><ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li><li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<div class="wbank" id="wb1"><span class="lbl">🧩 Word Bank – 6 từ</span></div>
+<div class="mlist"><div class="mrow"><span class="slot" data-k="1" data-a="chest of drawers"><span class="gno">1</span></span><div class="def">furniture with drawers for clothes</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">1. chest of drawers</span> – furniture with drawers for clothes (<i>tủ ngăn kéo</i>)</div></div><div class="mrow"><span class="slot" data-k="1" data-a="certificate"><span class="gno">2</span></span><div class="def">an official paper showing you finished a course</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">2. certificate</span> – an official paper showing you finished a course (<i>chứng chỉ</i>)</div></div><div class="mrow"><span class="slot" data-k="1" data-a="optional"><span class="gno">3</span></span><div class="def">you can choose to do it or not</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">3. optional</span> – you can choose to do it or not (<i>không bắt buộc, tùy chọn</i>)</div></div><div class="mrow"><span class="slot" data-k="1" data-a="DIY"><span class="gno">4</span></span><div class="def">do-it-yourself: making or fixing things yourself</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">4. DIY</span> – do-it-yourself: making or fixing things yourself (<i>tự làm, tự sửa</i>)</div></div><div class="mrow"><span class="slot" data-k="1" data-a="vet"><span class="gno">5</span></span><div class="def">an animal doctor</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">5. vet</span> – an animal doctor (<i>bác sĩ thú y</i>)</div></div><div class="mrow"><span class="slot" data-k="1" data-a="behaviour"><span class="gno">6</span></span><div class="def">the way an animal or person acts</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">6. behaviour</span> – the way an animal or person acts (<i>hành vi</i>)</div></div></div>
+<div id="fm1"></div>
+</section>
+
+<nav class="nav"><a href="../bai-1/">← Bài 1</a><a href="../bai-3/">Bài 3 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge B1 Preliminary for Schools</p>
+</main></div>
+<script>
+PK.zoom&&PK.zoom();
+document.getElementById('prt').addEventListener('click',()=>window.print());
+{const b=PK.wordBank(document.getElementById('wb0'),["leisure", "beginner", "instructor", "bass guitar", "band", "wooden"]);
+const it=[...document.querySelectorAll('.slot[data-k="0"]')].map(s=>b.slot(s,[s.dataset.a],s.parentElement.querySelector('.fb')));
+PK.flow(document.getElementById('fm0'),it,{unit:'từ',onStage:s=>{if(s==='first')b.unpick()}});}
+{const b=PK.wordBank(document.getElementById('wb1'),["chest of drawers", "DIY", "behaviour", "vet", "certificate", "optional"]);
+const it=[...document.querySelectorAll('.slot[data-k="1"]')].map(s=>b.slot(s,[s.dataset.a],s.parentElement.querySelector('.fb')));
+PK.flow(document.getElementById('fm1'),it,{unit:'từ',onStage:s=>{if(s==='first')b.unpick()}});}
+
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
