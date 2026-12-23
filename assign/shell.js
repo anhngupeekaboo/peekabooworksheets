@@ -74,6 +74,8 @@
     if (atTop && a.onclick && a.target !== '_blank') return;   /* link có việc riêng (menu Office, Dashboard) */
     for (var w = W; w !== window; w = w.parent) if (fr && w === fr.contentWindow) inBox = true;
     u = new URL(a.href);
+    var dlg = !atTop && !inBox && W.frameElement && W.frameElement.closest('dialog');   /* khung nổi Report cards của Office: về Office = đóng khung */
+    if (dlg && (isStaff(u) || rel(u) === '')) { e.preventDefault(); dlg.close(); return; }
     if (isStaff(u)) { if (atTop || inBox) { e.preventDefault(); goHome(); } return; }
     if (rel(u) === null) { if (a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener'; } return; }
     if (FILE.test(u.pathname)) return;
