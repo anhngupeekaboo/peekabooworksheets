@@ -31,6 +31,7 @@
     '.lg-sum{margin:16px 0 20px;border:2px solid #dfe4f5;border-radius:14px;padding:12px 20px}.lg-sum p{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.lg-sum .big{border-top:2px solid #F5931E;margin-top:6px;padding-top:8px;font-size:18px;font-weight:800}.lg-sum .big b{color:#b85f00;white-space:nowrap}' +
     '.lg-sg{display:flex;justify-content:space-between;text-align:center;padding:0 50px 80px}.lg-sg b{display:block}.lg-dt{border-top:4px solid #F5931E;padding-top:6px;margin-top:10px}.lg-2c{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.lg-2c .lg-u{font-size:12.5px}.lg-2c .lg-u th{padding:6px 5px;font-size:11.5px}.lg-2c .lg-u td{padding:4px 5px;white-space:nowrap}.lg-2c .lg-u td.lop{white-space:normal}.lg-2c small{display:block;color:#7a4300;font-size:11px;font-weight:800}.lg-2c .t td{background:#fff3c4}.lg-key{font-size:12.5px;color:#4b5363;margin:0 0 8px!important}' +
     '.lg-tab{display:inline-flex;border:2px solid #33479C;border-radius:999px;overflow:hidden}.lg-tab button{all:unset;cursor:pointer;padding:8px 16px;font-weight:800;color:#33479C;background:#fff}.lg-tab button[aria-pressed=true]{background:#33479C;color:#fff}.lg-tab button:focus-visible{outline:3px solid #F5931E;outline-offset:-3px}.lg-mt{background:#eef4ff;border-color:#a9bdf0}.lg-mt div{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lg-mt select,.lg-mt input{font:inherit;padding:8px 12px;border:2px solid #33479C;border-radius:12px;background:#fff}.lg-mt input{width:150px;text-align:right}' +
+    '.lg-nut{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}.lg-nut .lg-pb{margin:6px 0 0}.lg-cuon{overflow-x:auto;margin-top:14px}.lg-cuon:focus-visible{outline:2px solid #33479C}.lg-ct td{white-space:nowrap}.lg-ct .cong td{background:#fff3c4;font-weight:800;border-top:2px solid #F5931E}.lg-them{margin-top:12px!important;font-size:16px;text-align:right}@media screen and (max-width:760px){.lg-nut{justify-content:flex-start}.lg-act .btn{font-size:14px;padding:9px 12px}.lg-ct{font-size:12.5px}.lg-ct td,.lg-ct th{padding-left:4px;padding-right:4px;font-size:12.5px}.lg-dlg .lg-ct tr>:first-child{display:none}}@media print{.lg-print .lg-cuon{overflow:visible}.lg-print .lg-ct{font-size:11.5px}.lg-print .lg-ct td{padding:3px 5px;white-space:normal}.lg-print .lg-ct th{padding:6px 5px;font-size:11px}.lg-print .lg-nut{display:none}}' +
     '.lg-print{display:none}' +
     '@media screen and (max-width:760px){.lg-s{padding:10px}.lg-k{grid-template-columns:1fr 1fr;gap:8px}.lg-k>div{padding:10px;gap:8px}.lg-k i{display:none}.lg-k b{font-size:17px}.lg-big thead{display:none}.lg-big .lg-t,.lg-big tbody{display:block}.lg-big tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px;border-bottom:2px solid #f3e6bd}.lg-big tr:last-child{border-bottom:0}.lg-big td{display:block;padding:0;border:0;text-align:left}' +
     '.lg-big td.n{grid-column:1/-1;text-align:left}.lg-big td[data-l]:before{content:attr(data-l) ": ";color:#5c5c5c;font-size:13px;font-weight:400}.lg-big td.lvc{grid-column:1/-1;order:9}.lg-big .lg-lv{justify-content:flex-start;max-width:none;margin:4px 0}.lg-big .lg-vt,.lg-big .lg-ch,.lg-big .lg-cx{display:inline-block;margin:0 0 0 6px}.lg-big .lg-pb{margin:2px 0 0}.lg-big .sumc{grid-column:1/-1;order:8;font-size:18px;font-weight:900}.lg-big .sumc:before{font-size:15px!important}' +
@@ -115,7 +116,7 @@
       el('h3', {}, ['📋 BẢNG TỔNG HỢP CÔNG & LƯƠNG THEO CẤP ĐỘ — SĨ SỐ (LUONG GV)']),
       el('div', { class: 'lg-tb lg-big' }, [el('table', { class: 'lg-t' }, [el('thead', {}, [el('tr', {}, [th('', 'Giáo viên / TA'), th('', 'Buổi (chấm)'), th('', '≥6 HS'), th('', '<6 HS'), th('', 'Chi tiết theo cấp độ & mức giá'), th('n', 'Lương tiết'), th('n', 'Bonus/khác'), th('n', 'Thực lãnh')])]),
         el('tbody', {}, j.ds.map(function (o) {
-          var b = null; if (open) { b = el('button', { class: 'lg-pb', type: 'button', 'aria-label': 'Phiếu lương ' + o.ten }, ['🖨 Phiếu lương']); b.onclick = function () { open(o); }; }
+          var b = null; if (open) { b = el('button', { class: 'lg-pb', type: 'button', 'aria-label': 'Phiếu lương ' + o.ten }, ['🖨 Phiếu lương']); b.onclick = function () { open(o); }; b = el('div', { class: 'lg-nut' }, [nutCt(o, thang), b]); }
           return el('tr', {}, [td('', [el('span', { class: 'lg-nm' }, [o.ten]), el('span', { class: 'lg-vt' + (o.vt === 'TA' ? ' ta' : '') }, [o.vt]), o.ds.some(function (x) { return !x.ok; }) ? el('span', { class: 'lg-cx' }, [o.vt === 'TA' ? 'Chưa có đơn giá' : 'Chưa có LUONG GV']) : null, b]),
             td('', [el('b', {}, [o.n + 'b']), el('span', { class: 'lg-ch' }, [o.cham + '/' + o.n])]), cell('lg-g', '≥6 HS', [o.hi]), cell('lg-b', '<6 HS', [o.lo]),
             td('lvc', [el('div', { class: 'lg-lv' }, groups(o).map(function (g) { return el('span', g.hi ? {} : { class: 'lo' }, [g.cd + (g.pd ? ': ' : g.hi ? ' (≥6): ' : ' (<6): ') + g.n + 'b × ' + kk(g.gia)]); }))]),
@@ -175,7 +176,7 @@
       el('h3', {}, ['📋 BẢNG TỔNG HỢP GIỜ LÀM & LƯƠNG VĂN PHÒNG']),
       el('div', { class: 'lg-tb lg-big' }, [el('table', { class: 'lg-t' }, [el('thead', {}, [el('tr', {}, [th('', 'Nhân viên'), th('', 'Ca / ngày'), th('', 'Giờ cả tháng'), th('', 'Đã làm đến nay'), th('n', 'Đơn giá'), th('n', 'Thực lãnh')])]),
         el('tbody', {}, j.ds.map(function (o) {
-          var b = null; if (open) { b = el('button', { class: 'lg-pb', type: 'button', 'aria-label': 'Phiếu lương ' + o.ten }, ['🖨 Phiếu lương']); b.onclick = function () { open(o); }; }
+          var b = null; if (open) { b = el('button', { class: 'lg-pb', type: 'button', 'aria-label': 'Phiếu lương ' + o.ten }, ['🖨 Phiếu lương']); b.onclick = function () { open(o); }; b = el('div', { class: 'lg-nut' }, [nutCt(o, thang), b]); }
           return el('tr', {}, [td('', [el('span', { class: 'lg-nm' }, [o.ten]), !o.thang && !o.gia ? el('span', { class: 'lg-cx' }, ['Chưa có đơn giá']) : null, b]), cell('', 'Ca / ngày', [o.ds.length + ' ca / ' + ngayLam(o) + ' ngày']),
             cell('lg-g', 'Giờ cả tháng', [so2(o.gio)]), cell('lg-b', 'Đã làm đến nay', [so2(o.daLam)]), cell('n', 'Đơn giá', [o.thang ? 'Lương tháng' : vnd(o.gia) + '/giờ']), cell('n g sumc', 'Thực lãnh', [vnd(o.tong)])]);
         }))])]), foot()]);
@@ -207,11 +208,58 @@
     if (j.ds.some(function (o) { return o.thang; })) ai.value = j.ds.filter(function (o) { return o.thang; })[0].ten;
     fill(); body.append(f);
   }
+  /* ===== Chi tiết từng ca / từng buổi của 1 người: xem trên màn hình, lưu file Excel, in hoặc lưu PDF ===== */
+  function nutCt(o, thang) { var b = el('button', { class: 'lg-pb', type: 'button', 'aria-label': 'Chi tiết ' + o.ten }, ['🔎 Chi tiết']); b.onclick = function () { chiTiet(o, thang); }; return b; }
+  function bang(o) {
+    var d = function (s) { return thu(s) + ' ' + s.split('-').reverse().join('/'); };
+    if (o.vt) return { cot: ['#', 'Ngày', 'Giờ', 'Lớp', 'Buổi', 'Sĩ số', 'Đơn giá', 'Bonus', 'Cộng/trừ', 'Tiền'], tien: 6,
+      dong: o.ds.map(function (x, i) { return [i + 1, d(x.ngay), x.gio, x.lop, x.buoi, x.cd === 'Phụ đạo' ? '' : x.hs || '', x.gia, x.bonus, x.ct, x.gia + x.bonus + x.ct]; }), cong: ['', 'TỔNG', o.n + ' buổi', '', '', '', o.tiet, o.bonus, o.ct, o.tong] };
+    var ca = o.ds.map(function (x, i) { var a = [i + 1, d(x.ngay), x.vao, x.ra, Math.round(x.gio * 100) / 100]; return o.thang ? a : a.concat([o.gia, Math.round(x.gio * o.gia)]); }), t = ['', 'TỔNG', ngayLam(o) + ' ngày', o.ds.length + ' ca', Math.round(o.gio * 100) / 100];
+    if (!o.thang) return { cot: ['#', 'Ngày', 'Giờ vào', 'Giờ ra', 'Số giờ', 'Đơn giá', 'Tiền'], tien: 5, dong: ca, cong: t.concat(['', o.tong]) };
+    return { cot: ['#', 'Ngày', 'Giờ vào', 'Giờ ra', 'Số giờ'], tien: 9, dong: ca, cong: t, them: ['Lương tháng cố định', o.tong] };
+  }
+  function chiTiet(o, thang) {
+    var B = bang(o), so = function (v, i) { return typeof v !== 'number' ? v : i >= B.tien ? (v ? v.toLocaleString('vi-VN') : '–') : so2(v); };
+    var tr = function (a, c) { return el('tr', c ? { class: c } : {}, a.map(function (v, i) { if (i === 1) v = v.replace(/\/20\d\d$/, ''); return td(i >= B.tien ? 'n' : '', [so(v, i)]); })); };
+    var tao = function () {
+      return el('article', { class: 'lg-s lg-f' }, [el('div', { class: 'lg-ft1' }, [el('img', { src: LOGO, alt: 'Peekaboo English Center' }), el('div', {}, [el('h1', {}, [o.vt ? 'CHI TIẾT BUỔI DẠY' : 'CHI TIẾT CA LÀM']), el('b', {}, [o.ten + ' · Tháng ' + ml(thang)])])]),
+        el('div', { class: 'lg-cuon', tabindex: '0', role: 'region', 'aria-label': 'Bảng chi tiết' }, [el('table', { class: 'lg-u lg-ct' }, [el('thead', {}, [el('tr', {}, B.cot.map(function (t, i) { return th(i >= B.tien ? 'n' : '', t); }))]), el('tbody', {}, B.dong.map(function (a) { return tr(a); }).concat([tr(B.cong, 'cong')]))])]),
+        B.them ? el('p', { class: 'lg-them' }, [B.them[0] + ': ', el('b', {}, [vnd(B.them[1])])]) : null]);
+    };
+    var tai = el('button', { class: 'btn', type: 'button' }, ['⬇ Lưu file Excel']);
+    tai.onclick = function () {
+      var f = [['CHI TIẾT LƯƠNG THÁNG ' + ml(thang)], [o.ten], [], B.cot].concat(B.dong, [B.cong], B.them ? [[], B.them] : []);
+      var a = el('a', { href: URL.createObjectURL(xlsx(f, 3)), download: 'chi-tiet-luong-' + o.ten.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').replace(/[^\w]+/g, '-').toLowerCase() + '-' + thang + '.xlsx' });
+      document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+    };
+    hop(o.ten, tao, tai, 'Chi tiết ', '🖨 In / Lưu PDF');
+  }
+  /* file .xlsx tối giản (zip không nén), khỏi tải thư viện ngoài; hang = dòng tiêu đề in đậm */
+  function xlsx(rows, hang) {
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }, NS = 'http://schemas.openxmlformats.org/', H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    var sh = rows.map(function (r, i) { return '<row r="' + (i + 1) + '">' + r.map(function (v, c) { var ref = ' r="' + String.fromCharCode(65 + c) + (i + 1) + '"', b = i <= hang || (r[1] === 'TỔNG'); return v === '' ? '' : typeof v === 'number' ? '<c' + ref + ' s="' + ((Math.abs(v) >= 1000 ? 2 : 0) + (b ? 1 : 0)) + '"><v>' + v + '</v></c>' : '<c' + ref + ' s="' + (b ? 1 : 0) + '" t="inlineStr"><is><t>' + esc(v) + '</t></is></c>'; }).join('') + '</row>'; }).join('');
+    var rong = rows[hang].map(function (_, c) { var w = Math.max.apply(null, rows.slice(hang).map(function (r) { return String(r[c] == null ? '' : r[c]).length; })); return '<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + (Math.min(w, 44) + 4) + '" customWidth="1"/>'; }).join('');
+    var F = [['[Content_Types].xml', '<Types xmlns="' + NS + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels', '<Relationships xmlns="' + NS + 'package/2006/relationships"><Relationship Id="rId1" Type="' + NS + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', '<workbook xmlns="' + NS + 'spreadsheetml/2006/main" xmlns:r="' + NS + 'officeDocument/2006/relationships"><sheets><sheet name="Chi tiet" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels', '<Relationships xmlns="' + NS + 'package/2006/relationships"><Relationship Id="rId1" Type="' + NS + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + NS + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', '<styleSheet xmlns="' + NS + 'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="3" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+      ['xl/worksheets/sheet1.xml', '<worksheet xmlns="' + NS + 'spreadsheetml/2006/main"><cols>' + rong + '</cols><sheetData>' + sh + '</sheetData></worksheet>']];
+    var T = [], n, k, c; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+    var crc = function (u) { var x = -1; for (var i = 0; i < u.length; i++) x = T[(x ^ u[i]) & 255] ^ (x >>> 8); return (x ^ -1) >>> 0; };
+    var le = function (a) { var o = []; a.forEach(function (p) { for (var i = 0; i < p[1]; i++) o.push((p[0] >>> (8 * i)) & 255); }); return new Uint8Array(o); }, E = new TextEncoder(), body = [], dir = [], at = 0, dl = 0;
+    F.forEach(function (f) {
+      var nm = E.encode(f[0]), u = E.encode(H + f[1]), x = crc(u), chung = [[20, 2], [0, 2], [0, 2], [0, 2], [33, 2], [x, 4], [u.length, 4], [u.length, 4], [nm.length, 2], [0, 2]];
+      var h = le([[0x04034b50, 4]].concat(chung)), d = le([[0x02014b50, 4], [20, 2]].concat(chung, [[0, 2], [0, 2], [0, 2], [0, 4], [at, 4]]));
+      body.push(h, nm, u); dir.push(d, nm); at += h.length + nm.length + u.length; dl += d.length + nm.length;
+    });
+    return new Blob(body.concat(dir, [le([[0x06054b50, 4], [0, 2], [0, 2], [F.length, 2], [F.length, 2], [dl, 4], [at, 4], [0, 2]])]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
   /* hộp xem phiếu trên màn hình, dùng chung cho giáo viên và văn phòng */
-  function hop(ten, tao) {
-    var dlg = el('dialog', { class: 'lg-dlg', 'aria-label': 'Phiếu lương ' + ten }), go = el('button', { class: 'btn', type: 'button' }, ['🖨 In phiếu']), x = el('button', { class: 'btn white', type: 'button' }, ['Đóng']);
+  function hop(ten, tao, them, nhan, in_) {
+    var dlg = el('dialog', { class: 'lg-dlg', 'aria-label': (nhan || 'Phiếu lương ') + ten }), go = el('button', { class: 'btn', type: 'button' }, [in_ || '🖨 In phiếu']), x = el('button', { class: 'btn white', type: 'button' }, ['Đóng']);
     go.onclick = function () { print([tao()]); }; x.onclick = function () { dlg.close(); }; dlg.onclose = function () { dlg.remove(); };
-    dlg.append(el('div', { class: 'lg-act' }, [go, x]), tao()); document.body.append(dlg); dlg.showModal();
+    dlg.append(el('div', { class: 'lg-act' }, [them || null, go, x]), tao()); document.body.append(dlg); dlg.showModal();
   }
   function unprint() { var p = document.querySelector('.lg-print'); if (p) p.remove(); document.body.classList.remove('lg-pr'); }
   function print(pages) {
