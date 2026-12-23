@@ -30,6 +30,15 @@
     var today = o.today ? new Date(o.today + 'T00:00:00') : new Date(); today.setHours(0, 0, 0, 0);
     var mon = new Date(+today - ((today.getDay() + 6) % 7) * 864e5), tw = WD[today.getDay()];
     var dOf = function (i) { return new Date(+mon + i * 864e5); };
+    /* Day (buổi thứ mấy của khóa) của lớp vào ngày w trong tuần này: c.buoi = buổi đã học tính tới hôm nay,
+       cộng/trừ số buổi học giữa hôm nay và ngày đó theo thứ học của lớp */
+    var dayNo = function (c, w) {
+      var n = +c.buoi || 0; if (!n) return 0;
+      var on = String(c.days || '').split(/\s*[–-]\s*/), d = dOf(COLS.indexOf(w)), x = new Date(+today), k = 0;
+      if (d > today) for (; x < d;) { x.setDate(x.getDate() + 1); if (on.indexOf(WD[x.getDay()]) >= 0) k++; }
+      else for (; x > d;) { if (on.indexOf(WD[x.getDay()]) >= 0) k--; x.setDate(x.getDate() - 1); }
+      return n + k > 0 ? n + k : 0;
+    };
     var seg = el('div', { class: 'lk-seg' }), box = el('div', { class: 'lk-wk lk' + look });
     root.textContent = ''; root.append(seg, box, el('p', { class: 'lk-ro' }, ['View only. To change the schedule, please contact the office.']));
     var bar = document.querySelector('header.bar1'); if (bar) box.style.setProperty('--lk-top', bar.offsetHeight + 'px');
@@ -56,8 +65,8 @@
       var rows = keys.map(function (g) {
         return el('tr', {}, [el('th', {}, [g === '—' ? '?' : g])].concat(COLS.map(function (w) {
           return el('td', { class: w === tw ? 'lk-today' : '' }, (slots[g][w] || []).sort(function (a, b) { return (a.gv || '').localeCompare(b.gv || '') || a.lop.localeCompare(b.lop); }).map(function (c) {
-            var p = colOf(c.gv);
-            return el('div', { class: 'lk-chip', style: 'background:' + p[1] + ';color:' + p[0] + ';border-color:' + p[0], title: c.lop + ' · ' + short(c.gv) }, [el('b', {}, [c.lop]), el('small', {}, [(all ? short(c.gv) + ' · ' : '') + (c.hs ? c.hs + ' students' : '')])]);
+            var p = colOf(c.gv), dn = dayNo(c, w), t = (c.hs ? '[' + c.hs + '] ' : '') + c.lop + (dn ? ' [Day ' + dn + ']' : '');
+            return el('div', { class: 'lk-chip', style: 'background:' + p[1] + ';color:' + p[0] + ';border-color:' + p[0], title: t + ' - ' + short(c.gv) }, [el('b', {}, [t]), el('small', {}, ['- ' + short(c.gv)])]);
           }));
         })));
       });
