@@ -103,6 +103,43 @@ VIEW.town=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<tota
    return h('a',{class:'hth c'+i%6+' r'+i%3,href:'#/t/'+t.id},t===next?img('cheer'):'',h('span',{class:'hro'}),h('span',{class:'hbd'},h('span',{class:'hsg'},short(t)),h('span',{class:'hwi'},...[1,2,3,4,5,6].map(x=>h('i',{class:x<=lit?'on':''}))),h('span',{class:'haw'}),h('span',{class:'hdo'},h('i',{},meta(t)[0]))),h('em',{},meta(t)[1]),h('small',{},d+'/'+n))})));root.append(w)});
  if(fulls.length){const w=h('section',{class:'htw t9'},h('h3',{},'🏆 Test Tower'));w.append(h('div',{class:'htt'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},num(t)))));root.append(w)}};
 
+/* J – train: every part is a wagon, the engine pulls the skill */
+VIEW.train=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];
+ groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'htr r'+g},h('h3',{},SK[s]+' '+s+' Express'));
+  w.append(h('div',{class:'htl'+(ps.length%2?'':' wide')},h('div',{class:'hen'},h('span',{class:'hsm'},h('i'),h('i'),h('i')),h('span',{class:'hch'}),h('span',{class:'hca'},img(['cool','cheer','music'][g%3])),h('span',{class:'hno'}),h('span',{class:'hwh2'},h('i'),h('i'),h('i'))),
+   ...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;
+    return h('a',{class:'hwa c'+i%6+(t===next?' me':''),href:'#/t/'+t.id},t===next?h('b',{class:'hnx'},'Next stop'):'',h('span',{class:'hbx'},h('strong',{},short(t)),h('span',{class:'hvi'},h('i',{},meta(t)[0])),h('em',{},meta(t)[1]),h('span',{class:'hcg2'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n)),h('span',{class:'hwh2'},h('i'),h('i')))})));root.append(w)});
+ if(fulls.length){const w=h('section',{class:'htr r9'},h('h3',{},'🎫 Full test tickets'));w.append(h('div',{class:'htk'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},h('small',{},'TEST'),h('b',{},num(t))))));root.append(w)}};
+
+/* K – ocean: bubbles that fill with water, deeper and deeper */
+VIEW.ocean=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];const FI=['🐠','🐙','🐢','🐬','🦀','🐡'];
+ groups(parts).forEach(([s,ps],g)=>{root.append(h('h3',{class:'hoh'},h('span',{},SK[s]+' '+s),h('i',{},FI[g%6]+' '+FI[(g+3)%6])));
+  root.append(h('div',{class:'hoc'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;
+   return h('a',{class:'hob'+(t===next?' me':''),href:'#/t/'+t.id},h('span',{class:'hbu',style:'--p:'+(d?Math.max(12,pct(d,n)):0)+'%'},h('u'),h('i',{},meta(t)[0]),t===next?img('cool'):''),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('small',{},d>=n?'⭐ Full!':d+'/'+n))})))});
+ if(fulls.length){root.append(h('h3',{class:'hoh'},h('span',{},'💎 Treasure tests')));
+  root.append(h('div',{class:'hop'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},num(t)))))}};
+
+/* L – arcade: dark screen, neon stages, energy bars */
+VIEW.arcade=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];const all=parts.reduce((a,x)=>a+o.done(x),0);
+ root.append(h('div',{class:'hud'},h('span',{},h('small',{},'SCORE'),h('b',{},String(all*100).padStart(6,'0'))),h('span',{},h('small',{},'CLEARED'),h('b',{},parts.filter(x=>o.done(x)>=total(x)).length+'/'+parts.length)),h('a',{href:'#/t/'+next.id},'▶ '+(all?'CONTINUE':'START'))));
+ groups(parts).forEach(([s,ps],g)=>{root.append(h('h3',{class:'hzh'},h('small',{},'WORLD '+(g+1)),s));
+  root.append(h('div',{class:'hzg'},...ps.map((t,j)=>{const d=o.done(t),n=total(t),i=k++;const on=d?Math.max(1,Math.round(pct(d,n)/10)):0;
+   return h('a',{class:'hzc z'+i%5+(t===next?' me':''),href:'#/t/'+t.id},h('span',{class:'hzt'},h('strong',{},short(t)),d>=n?h('b',{},'CLEAR'):''),h('i',{},meta(t)[0]),h('em',{},meta(t)[1]),h('span',{class:'hzb'},...Array.from({length:10},(_,x)=>h('u',{class:x<on?'on':''}))),h('small',{},d+'/'+n))})))});
+ if(fulls.length){root.append(h('h3',{class:'hzh'},h('small',{},'BOSS LEVEL'),'Full tests'));
+  root.append(h('div',{class:'hzf'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},num(t)))))}};
+
+/* M – clean app: one progress ring, tabs, simple rows */
+VIEW.app=(root,o,parts,fulls)=>{const next=parts.find(t=>o.done(t)&&o.done(t)<total(t))||parts.find(t=>o.done(t)<total(t))||parts[0];
+ const all=parts.reduce((a,x)=>a+Math.min(o.done(x),total(x)),0),sum=parts.reduce((a,x)=>a+total(x),0);
+ const ring=(p,c,...x)=>h('span',{class:'hri',style:'--p:'+p+'%;--k:'+c},h('span',{},...x));
+ root.append(h('div',{class:'hap1'},ring(pct(all,sum),'#ffd20a',h('b',{},String(all)),h('small',{},'done')),h('div',{},h('small',{},all?'Keep going':'Start here'),h('strong',{},next.title),h('em',{},meta(next)[1]),h('a',{href:'#/t/'+next.id},all?'Continue':'Start')),img(all?'cheer':'wink')));
+ const tabs=groups(parts).map(([s,ps])=>[s,()=>h('div',{class:'hrw'},...ps.map(t=>{const d=o.done(t),n=total(t);const c={Listening:'#2f8fe0',Reading:'#8a5be0','Reading & Writing':'#8a5be0',Writing:'#e8703a'}[s];
+  return h('a',{href:'#/t/'+t.id,style:'--k:'+c},ring(pct(d,n),c,h('i',{},meta(t)[0])),h('span',{class:'hrt'},h('strong',{},short(t)),h('em',{},meta(t)[1])),h('small',{},d>=n?'✓ Done':d+'/'+n))}))]);
+ if(fulls.length)tabs.push(['Full tests',()=>h('div',{class:'hfn'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},num(t))))]);
+ const bar=h('div',{class:'hta',role:'tablist'}),body=h('div',{role:'tabpanel'});
+ const show=i=>{[...bar.children].forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));body.replaceChildren(tabs[i][1]())};
+ tabs.forEach(([s],i)=>bar.append(h('button',{type:'button',role:'tab',onclick:()=>show(i)},s)));root.append(bar,body);show(0)};
+
 EX.homeStyle=EX.homeStyle||'';
 const pick=()=>{const q=new URLSearchParams(location.search).get('home');return VIEW[q]?q:EX.homeStyle};
 if(pick())EX.homeView=(root,o)=>{
