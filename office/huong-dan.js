@@ -8,7 +8,7 @@
       ['center', 'Xem nhanh cả trung tâm', ['Mở **🏠 Tổng quan**.', 'Bấm 4 ô màu để xem chi tiết.', 'Đổi ngày để xem lớp ngày khác.']],
       ['mega', 'Xem ai vừa sửa gì', ['Bấm chuông **🔔** góc phải.', 'Xem tên bé, người sửa và giờ sửa.']],
       ['plan', 'Cho lớp nghỉ, đổi lịch', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Bấm **OFF** hoặc sửa rồi **Lưu**.', 'Nghỉ nhiều lớp: **Giáo viên OFF** hoặc **Trung tâm OFF**.']],
-      ['tick', 'Chốt ca văn phòng', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Xem ca của từng người, sửa nếu cần.', 'Bấm **🔒 Chốt lịch**.']],
+      ['tick', 'Chốt ca văn phòng', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Mọi người chọn xong, máy tự gửi Gmail báo bạn. Xem lại, sửa nếu cần.', 'Bấm **🔒 Chốt lịch**.']],
       ['trophy', 'Kết khoá, lên cấp cả lớp', ['Mở **📋 Danh sách lớp**, tìm lớp.', 'Bấm **🏁 Kết khoá** hoặc **⬆️ Lên cấp độ mới**.', 'Kiểm tra rồi bấm nút **Xác nhận**.']],
       ['ket', 'Doanh thu, tính lương', ['Mở **🔒 Doanh thu** hoặc **🔒 Tính lương**.', 'Nhập mã riêng, bấm **Mở**.', 'In lương: bấm **🖨 Phiếu lương**.']]
     ]],
@@ -17,7 +17,7 @@
       ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm ô lớp.', '**💬 Nhắc**: soạn tin nhắn cho phụ huynh.', '**➕ Thu**: ghi tiền vừa đóng.']],
       ['match', 'Chuyển lớp, nghỉ học, lên cấp', ['Mở **👧 Học sinh**, tìm bé, bấm vào thẻ.', 'Bấm việc cần làm.', 'Chọn **người sửa** rồi xác nhận.']],
       ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: vào **Lịch sử** để hoàn tác.']],
-      ['wink', 'Chọn ca tuần tới', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Chọn tên mình, chọn ca từng ngày.', 'Bấm **✓ Lưu, mình chọn xong**.']],
+      ['wink', 'Chọn ca tuần tới', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Chọn tên mình, chọn ca từng ngày.', 'Bấm **✓ Lưu, mình chọn xong**. Đủ mọi người thì máy tự báo quản lý.']],
       ['report', 'In phiếu, in lộ trình', ['Phiếu: bấm **Report cards** ở ô lớp, rồi **PDF**.', 'Lộ trình: mở **🎯 Lộ trình của bé**, bấm **🖨 In để tư vấn**.', 'Nhập mật khẩu văn phòng.']]
     ]],
     gv: ['👩‍🏫 Giáo viên', [
