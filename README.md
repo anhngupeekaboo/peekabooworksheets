@@ -103,6 +103,8 @@ Repo `anhngupeekaboo.github.io` chỉ chứa trang nạp: nó đọc file ở c�
 **Trang con** (`assign/shell.js`, chỉ 3 trang này nạp): bấm link nào của web cũng mở trong khung phủ ngay trên trang đang đăng nhập, có thanh **🏠 Home / ← Back**; địa chỉ thành `…/peekabooteacher/#/lesson-plan/…`.
 Link ngoài và link học sinh (`?b=`, `?giao=`) vẫn mở tab mới. Trang học sinh không có thanh này.
 
+**Nút ← quay lại** (`assign/back.js`): mọi trang có nút tròn ở góc dưới bên trái, nạp qua `assign.js` / `shell.js` (trang không có 2 file đó nạp thẳng). Chỉ lùi trong web Peekaboo; chưa có gì để lùi thì ẩn. Ở Giáo viên, Office, Dashboard, mỗi lần đổi mục trên menu cũng là một bước.
+
 ## Cổng giáo viên (`giaovien/`)
 
 https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file riêng ở folder "BẢO MẬT - WEB PEEKABOO", id `SECRET_ID` trong `assign/apps-script.gs`). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan" cùng file bảo mật) và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.

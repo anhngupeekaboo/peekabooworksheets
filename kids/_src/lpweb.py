@@ -176,7 +176,7 @@ def build():
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
             '<script src="../giaovien/cls.js?v=5"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
             'var o=0;try{o=sessionStorage.getItem("pk-office")}catch(e){}var a=document.getElementById("acc");if(o){a.textContent="Dashboard";a.href="../tong/"}})()</script>')
-    h = page('Teaching Map', body).replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">' + GATE, 1).replace('<script src="../assign/assign.js" defer></script>', '<script src="../assign/shell.js?v=3"></script><script src="../assign/assign.js" defer></script>', 1)
+    h = page('Teaching Map', body).replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">' + GATE, 1).replace('<script src="../assign/assign.js" defer></script>', '<script src="../assign/shell.js?v=4"></script><script src="../assign/assign.js" defer></script>', 1)
     open(os.path.join(out, 'index.html'), 'w').write(h)
     print('ok', len(LEVELS), 'levels')
 

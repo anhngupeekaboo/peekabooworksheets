@@ -1121,5 +1121,6 @@
       flush();
     }
   }
+  if (window === window.top && !window.PKBack) { var bk = document.createElement('script'); bk.src = BASE + 'back.js?v=1'; document.head.appendChild(bk); }   /* nút ← quay lại */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
