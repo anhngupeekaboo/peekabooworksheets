@@ -2165,7 +2165,7 @@ function vpSave_(d) {
     ch.push({ d: x.d, ten: x.ten, cu: String(x.cu || ''), moi: x.moi ? { g: g, mau: 0, off: x.moi.off == null ? null : clean_(x.moi.off, 60).replace(/·/g, ' ').trim() || 'nghỉ' } : null });
   }
   var lock = LockService.getScriptLock(); lock.waitLock(25000);
-  try { err = vpGhi_(clean_(d.gv, 60), clean_(d.viec, 200) || 'Sửa lịch văn phòng', ch); if (err) return { ok: false, error: err }; } finally { lock.releaseLock(); }
+  try { err = vpGhi_(clean_(d.gv, 60), clean_(d.viec, 200) || 'Sửa lịch văn phòng', ch); if (err) return { ok: false, error: err }; taSau_(ch); } finally { lock.releaseLock(); }
   return vp_(d);
 }
 /* ghi ca vào file + nhật ký; nơi gọi phải đang giữ khoá */
@@ -2184,7 +2184,7 @@ function vpUndo_(d) {
     var r = sh.getRange(row, 1, 1, sh.getLastColumn()).getDisplayValues()[0]; if (r[4]) return { ok: false, error: 'Lần sửa này đã hoàn tác rồi.' };
     var data = JSON.parse(r.slice(5).map(function (x) { return x.replace(/^~/, ''); }).join(''));
     err = vpWrite_(SpreadsheetApp.openById(VP_ID), data.ch.map(function (x) { return { d: x.d, ten: x.ten, cu: vpSig_(x.moi), moi: x.truoc }; })); if (err) return { ok: false, error: 'Lịch này đã được sửa tiếp sau đó. Hoàn tác lần sửa mới nhất trước nhé.' };
-    sh.getRange(row, 5).setValue(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + ' ' + clean_(d.gv, 60));
+    sh.getRange(row, 5).setValue(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + ' ' + clean_(d.gv, 60)); taSau_(data.ch);
   } finally { lock.releaseLock(); }
   return vp_(d);
 }
@@ -2207,7 +2207,7 @@ function vcFile_(w) {
   if (!ten.length) tabs.forEach(function (t) { var k = Object.keys(t.col); ten = Object.keys(t.col[k[k.length - 1]]); });
   return { ten: ten, o: o, thang: vpMau_(tabs), mau: ten.reduce(function (a, n) { a[n] = vpColor_(tabs, n); return a; }, {}) };
 }
-function vcOut_(w, s, f, loi) { return { ok: true, tuan: w, min: lichMon_(ymd_(new Date())), ten: f.ten, mau: f.mau, thang: f.thang, file: f.o, c: s.c, mail: s.mail || '', chot: s.chot || '', loi: loi || '' }; }
+function vcOut_(w, s, f, loi) { return { ok: true, tuan: w, min: lichMon_(ymd_(new Date())), ten: f.ten, mau: f.mau, thang: f.thang, file: f.o, c: s.c, mail: s.mail || '', chot: s.chot || '', ta: s.ta || null, loi: loi || '' }; }
 function vcMail_(w, s, f) {
   if (s.mail || s.chot || !f.ten.length || !f.ten.every(function (n) { return s.c[n] && s.c[n].x; })) return '';
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('⚙️ Cài đặt web'), to = '';
@@ -2262,6 +2262,73 @@ function vcChot_(d) {
       ch.push({ d: k, ten: n, cu: vpSig_(x), moi: g ? { g: g, mau: 0, off: null } : null });
     } });
     if (ch.length) { err = vpGhi_('Tổng', 'Chốt lịch tuần ' + vcDm_(w) + ' – ' + vcDm_(lcAdd(w, 6)), ch); if (err) return { ok: false, error: err }; }
-    s.chot = vcLuc_(); vcSet_(w, s); return vcOut_(w, s, vcFile_(w));
+    s.chot = vcLuc_(); vcSet_(w, s); f = vcFile_(w); taChia_(w, s, f.o, f.ten); return vcOut_(w, s, f);
   } finally { lock.releaseLock(); }
+}
+
+/* ===== CHIA TRỢ GIẢNG (TA) =====
+   Admin chốt lịch văn phòng của tuần nào thì các buổi TEST và PHỤ ĐẠO của tuần đó tự có TA. Mở lại, sửa rồi chốt lần nữa, hoặc
+   sửa ca trong Lịch văn phòng của tuần đã chốt: chia lại những buổi do web chia mà nay trùng giờ trực; TA người ghi tay thì giữ nguyên.
+   Chia đều tổng số buổi trong tháng cho nhân viên có cột trong lịch văn phòng (trừ người tên bắt đầu bằng Ms). */
+function taGio_(s) { return (String(s).match(/\d{1,2}:\d\d/g) || []).slice(0, 2).map(lvPhut_); }
+function taDe_(a, b) { return a.length > 1 && b.length > 1 && a[0] < b[1] && b[0] < a[1]; }
+function taGhi_(t, ten) { var s = String(t).replace(/\s+$/, ''), pd = lcParse(s).k === 'pd'; return lcRestNoTa_(s) + (pd ? ' + ' : ' - ') + ten + ' TA'; }
+/* cells: ô lịch dạy đủ các tháng chạm tuần này; vp: { 'ngày|tên': ca }; ten: tên trong lịch văn phòng; cu: { ô: TA web đã chia lần trước } */
+function taXep_(cells, vp, ten, cu, w, homNay) {
+  var den = lcAdd(w, 6), tu = homNay > w ? homNay : w, nhan = {}, vpNg, ng, ds = [], mo = [], dem = {};
+  cells.forEach(function (c) { var p = lcParse(c.t); if (p.ta) nhan[lvKhoa_(p.ta)] = nhan[lvKhoa_(p.ta)] || p.ta; });   /* tên có dấu đang dùng trên lịch dạy: QUYNH → QUỲNH */
+  vpNg = ten.map(function (n) {
+    var k = lvKhoa_(n), o = { k: k, ms: /^\s*MS\b/i.test(n), ten: nhan[k] || lcUp_(n).replace(/\s+TA$/, ''), ca: {}, off: {}, lam: false };
+    for (var i = 0; i < 7; i++) { var d = lcAdd(w, i), x = vp[d + '|' + n]; if (!x) continue; if (x.off != null) { o.off[d] = 1; continue; } o.ca[d] = x.g.filter(function (a) { return a[1]; }).map(function (a) { return [lvPhut_(a[0]), lvPhut_(a[1])]; }); if (o.ca[d].length) o.lam = true; }
+    return o;
+  });
+  ng = vpNg.filter(function (o) { return !o.ms; });
+  var by = {}; ng.forEach(function (o) { by[o.k] = o; });
+  function truc(o, x) { return (o.ca[x.d] || []).some(function (a) { return taDe_(a, x.g); }); }
+  cells.forEach(function (c) {
+    var p = lcParse(c.t); if (p.off || !(p.test || p.k === 'pd')) return;
+    var x = { id: lcId(c), d: c.d, gio: c.gio, g: taGio_(c.gio), lop: p.k === 'pd' ? 'Phụ đạo ' + p.gv : p.ten, c: c, ai: p.ta ? lvKhoa_(p.ta) : '', ta: p.ta }, trong = c.d >= tu && c.d <= den;
+    if (trong && x.ai && cu[x.id] === x.ai && (!by[x.ai] || !by[x.ai].lam || by[x.ai].off[x.d] || truc(by[x.ai], x))) x.ai = '';
+    ds.push(x); if (c.d >= w && c.d <= den) x.tuan = true; if (trong && !x.ai) mo.push(x);
+  });
+  function duoc(o, x) {
+    if (!o.lam || o.off[x.d] || ds.some(function (y) { return y !== x && y.ai === o.k && y.d === x.d && taDe_(x.g, y.g); })) return false;
+    /* đang trực thì chỉ rời được khi văn phòng còn người khác trực suốt buổi đó và không đi TA cùng lúc */
+    return !truc(o, x) || vpNg.some(function (q) { return q !== o && (q.ca[x.d] || []).some(function (a) { return a[0] <= x.g[0] && a[1] >= x.g[1]; }) && !ds.some(function (y) { return y !== x && y.ai === q.k && y.d === x.d && taDe_(x.g, y.g); }); });
+  }
+  /* giá: lệch số buổi trong tháng, trùng giờ trực, ngày không có ca, 2 buổi cùng ngày */
+  function gia(o, x) {
+    var n = 0, m = 0; ds.forEach(function (y) { if (y === x || y.ai !== o.k) return; if (y.d.slice(0, 7) === x.d.slice(0, 7)) n++; if (y.d === x.d) m++; });
+    return 2 * n + (truc(o, x) ? 9 : 0) + ((o.ca[x.d] || []).length ? 0 : 2) + 2 * m;
+  }
+  function chon(x) { var b = null, g = 0; ng.forEach(function (o) { if (!duoc(o, x)) return; var v = gia(o, x) - (o.k === x.ai ? .5 : 0); if (!b || v < g) { b = o; g = v; } }); return b ? b.k : ''; }
+  mo.sort(function (a, b) { function so(x) { return ng.filter(function (o) { return duoc(o, x) && !truc(o, x); }).length; } return so(a) - so(b) || lcCmp_(a.c, b.c); });
+  mo.forEach(function (x) { x.ai = chon(x); });
+  for (var lan = 0, doi = true; doi && lan < 20; lan++) { doi = false; mo.forEach(function (x) { var k = chon(x); if (k !== x.ai) { x.ai = k; doi = true; } }); }
+  ng.forEach(function (o) { [w.slice(0, 7), den.slice(0, 7)].forEach(function (ym) { (dem[ym] = dem[ym] || {})[o.ten] = ds.filter(function (y) { return y.ai === o.k && y.d.slice(0, 7) === ym; }).length; }); });
+  return {
+    ch: mo.filter(function (x) { return x.ai && by[x.ai].ten !== x.ta; }).map(function (x) { return { d: x.d, r: x.c.r, cu: x.c.t, moi: taGhi_(x.c.t, by[x.ai].ten), p: x.c.p, p2: x.c.p }; }),
+    auto: ds.filter(function (x) { return x.tuan && x.ai && (mo.indexOf(x) >= 0 || cu[x.id] === x.ai); }).reduce(function (a, x) { a[x.id] = x.ai; return a; }, {}),
+    ds: ds.filter(function (x) { return x.tuan; }).sort(function (a, b) { return lcCmp_(a.c, b.c); }).map(function (x) { var o = by[x.ai]; return { d: x.d, gio: x.gio, lop: x.lop, ta: o ? o.ten : x.ai ? x.ta : '', truc: !!o && truc(o, x) }; }),
+    dem: dem };
+}
+/* ghi vào lịch dạy, có trong nhật ký lịch dạy nên hoàn tác được. Lỗi ở đây không làm hỏng việc chốt lịch văn phòng */
+function taChia_(w, s, vp, ten) {
+  try {
+    var den = lcAdd(w, 6), k = lichYm_(den), a = w.slice(0, 7) + '-01', b = lcAdd((k[1] === 12 ? k[0] + 1 : k[0]) + '-' + ('0' + (k[1] === 12 ? 1 : k[1] + 1)).slice(-2) + '-01', -1);
+    var tabs = lichTabs_(SpreadsheetApp.openById(SCHED_ID), a, b), x = taXep_(lichCells_(tabs, a, b), vp, ten, (s.ta && s.ta.auto) || {}, w, ymd_(new Date()));
+    if (x.ch.length) {
+      lichLogSheet_(true); var err = lichWrite_(tabs, x.ch); if (err) throw err;
+      lichLogAdd_('Tự động', 'Chia TA tuần ' + vcDm_(w) + ' – ' + vcDm_(den), { ch: x.ch });
+      var red = SpreadsheetApp.newTextStyle().setForegroundColor('#ff0000').build();
+      x.ch.forEach(function (c) { var i = c.moi.indexOf('- TEST'); if (i >= 0) tabs.forEach(function (t) { var o = t.col[c.d]; if (o && t.v[c.r][o - 1] === c.moi) t.sh.getRange(c.r + 1, o).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(c.moi).setTextStyle(i, c.moi.length, red).build()); }); });
+    }
+    s.ta = { luc: vcLuc_(), ds: x.ds, dem: x.dem, auto: x.auto };
+  } catch (e) { s.ta = Object.assign({ ds: [], dem: {}, auto: {} }, s.ta, { loi: 'Chưa chia được TA: ' + String(e && e.message || e).slice(0, 160) }); }
+  vcSet_(w, s);
+}
+/* sửa hoặc hoàn tác ca trong Lịch văn phòng: tuần nào đã chốt thì xem lại TA của tuần đó */
+function taSau_(ch) {
+  var t = {}, m = lichMon_(ymd_(new Date())); ch.forEach(function (x) { t[lichMon_(x.d)] = 1; });
+  Object.keys(t).forEach(function (w) { if (w < m) return; var s = vcGet_(w); if (!s.chot) return; var f = vcFile_(w); taChia_(w, s, f.o, f.ten); });
 }
