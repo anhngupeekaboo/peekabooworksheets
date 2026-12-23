@@ -18,7 +18,12 @@ def _lr(level, *nums):
     return _t(level, *p)
 
 
-def _mini(prefix, *days): return {d: [(f'KET Mini Test · Day {d}', f'ket-compact/{prefix}-d{d}/')] for d in days}
+def _two(level, n):
+    """KET, PET Compact: mỗi buổi một phần thi, buổi 28 Listening, buổi 29 Reading & Writing"""
+    return _t(level, (28, n, 'Listening'), (29, n, 'Reading & Writing'))
+
+
+def _mini(prefix, *days): return {d: [(f'KET Mini Test (Day {d} paper)' if d == 28 else f'KET Mini Test · Day {d}', f'ket-compact/{prefix}-d{d}/')] for d in days}
 
 
 MOCK = {
@@ -35,15 +40,15 @@ MOCK = {
     'grf-flyers-a': _lr('flyers', 2, 3, 4),
     'grf-flyers-b': _lr('flyers', 5, 6, 7),
     'grf-flyers-c': {**_lr('flyers', 8, 9, 10), **_t('flyers', (21, 11, 'Listening'), (22, 11, 'Reading & Writing'), (23, 12, 'Listening'), (24, 12, 'Reading & Writing'))},
-    'ket-a': {**_mini('a', 21, 28), **_t('ket', (29, 1))},
-    'ket-b': {**_mini('b', 7, 14, 21, 28), **_t('ket', (29, 2))},
-    'ket-c': {**_mini('c', 7, 14, 21, 28), **_t('ket', (29, 3))},
+    'ket-a': {**_mini('a', 21), 27: _mini('a', 28)[28], **_two('ket', 1)},
+    'ket-b': {**_mini('b', 7, 14, 21), 27: _mini('b', 28)[28], **_two('ket', 2)},
+    'ket-c': {**_mini('c', 7, 14, 21), 27: _mini('c', 28)[28], **_two('ket', 3)},
     'grf-ket-a': _lr('ket', 4, 5, 6),
     'grf-ket-b': _lr('ket', 7, 8, 9),
     'grf-ket-c': _lr('ket', 10, 11, 12),
-    'pet-a': _t('pet', (29, 1)),
-    'pet-b': _t('pet', (29, 2)),
-    'pet-c': _t('pet', (29, 3)),
+    'pet-a': _two('pet', 1),
+    'pet-b': _two('pet', 2),
+    'pet-c': _two('pet', 3),
 }
 
 

@@ -51,6 +51,8 @@ def rows(slug, name, D, single):
                 t += ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if mock.links(slug, n) else '') \
                     + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Worksheets Day {a}{f"–{b}" if b > a else ""}</a><ol class=ls>' \
                     + ''.join(f'<li><a href="../{d["dir"]}/{u}" target=_blank rel=noopener>{E(s)}</a></li>' for u, s in tidy(d['ex'])) + '</ol>'
+            # đề của các buổi sau trong cùng cụm bài
+            t += ''.join(mock.links(slug, y['day']) for y in L[i + 1:i + size])
             cell = f'<td rowspan={size}>{t or "–"}</td>'
         out += f'<tr><td class=day>DAY<br>{n}</td><td>{body or "–"}</td><td class=gv>{gv or "–"}</td>{cell}</tr>'
     return out
