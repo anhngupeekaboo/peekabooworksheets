@@ -98,13 +98,14 @@
   var STUDY = [
     { t: 'Cambridge practice', d: 'Starters · Movers · Flyers · KET · PET', p: '', k: 'cambridge' },
     { t: 'Self-study at home', d: 'Razkids · Acellus · Little Fox · TAK12 · Tiếng Anh 123 · Flyer', p: 'goc-tu-hoc/', k: 'tu-hoc' }];
+  function linkOf(x) { return x.p ? WEB + x.p : 'https://anhngupeekaboo.github.io/peekaboocambridge/'; }
   function copyText(t, b) {
     var old = b.textContent, ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = old; }, 1800); };
     var alt = function () { var a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = t; (b.closest('dialog') || document.body).append(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, alt); else alt();
   }
   function shareDialog(x) {
-    var d = el('dialog', { class: 'dlg w' }), url = WEB + x.p, qr = ROOT + 'share/qr-' + x.k + '.png', po = ROOT + 'share/poster-' + x.k + '.jpg';
+    var d = el('dialog', { class: 'dlg w' }), url = linkOf(x), qr = ROOT + 'share/qr-' + x.k + '.png', po = ROOT + 'share/poster-' + x.k + '.jpg';
     var cp = el('button', { class: 'btn', type: 'button' }, ['Copy link']), no = el('button', { class: 'btn white', type: 'button' }, ['Close']);
     cp.onclick = function () { copyText(url, cp); }; no.onclick = function () { d.close(); };
     d.addEventListener('close', function () { d.remove(); });
@@ -119,7 +120,7 @@
       var row = [el('a', { class: 'pill solid', href: ROOT + x.p, target: '_blank', rel: 'opener' }, ['Open'])];
       if (share) {
         var c = el('button', { class: 'pill', type: 'button' }, ['Copy link']), q = el('button', { class: 'pill', type: 'button' }, ['QR code & poster']);
-        c.onclick = function () { copyText(WEB + x.p, c); }; q.onclick = function () { shareDialog(x); }; row.push(c, q);
+        c.onclick = function () { copyText(linkOf(x), c); }; q.onclick = function () { shareDialog(x); }; row.push(c, q);
       }
       return el('div', {}, [el('h3', {}, [x.t]), el('p', {}, [x.d]), el('div', { class: 'row' }, row)]);
     }));
