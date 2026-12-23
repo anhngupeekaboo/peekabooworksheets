@@ -490,6 +490,7 @@ EX.app=async(opt)=>{
  const flat=test=>test.papers.flatMap(p=>p.parts.map(x=>Object.assign({paperName:p.name,paper:p.code},x)));
  function testHome(test){
   const c=h('section',{class:'card'});root.append(crumb(link('🏠 '+index.level,'#/'),test.title),c);
+  if(test.practiceOnly&&EX.listView&&EX.listView(c,{test,parts:flat(test),prog:progGet(index.level,test.id)}))return;
   c.append(h('h2',{},h('span',{class:'tag'},index.level),' ',test.title));
   test.papers.forEach(p=>{
    c.append(h('h3',{},p.name+(p.minutes?' · '+p.minutes+' minutes':'')));if(test.note)c.append(h('p',{class:'sub'},test.note));

@@ -164,4 +164,33 @@ if(pick())EX.homeView=(root,o)=>{
  const parts=o.only?[]:o.index.tests.filter(t=>!o.isFull(t)),fulls=o.index.tests.filter(o.isFull);
  if(o.only)box.append(h('p',{class:'hback'},h('a',{href:'#/'},'← All parts')));
  (o.only?VIEW.cards:VIEW[v])(box,o,parts,fulls)};
+
+/* practice list of one part: LIST[style](box, items, next, chosen skill). items: {n, href, d:{first,n}|undefined} */
+const LIST={};
+const pstars=x=>{const s=!x.d?0:!x.d.n?3:x.d.first/x.d.n>=.9?3:x.d.first/x.d.n>=.6?2:1;return h('span',{class:'ls','aria-label':s+'/3 stars'},...[1,2,3].map(i=>h('i',{class:i<=s?'on':''},'★')))};
+const chunk=(a,n)=>a.reduce((r,x,i)=>(i%n?r[r.length-1].push(x):r.push([x]),r),[]);
+const say=x=>'PRACTICE '+x.n+(x.d?', done '+x.d.first+'/'+x.d.n:'');
+
+/* 1 – railway line with stations */
+LIST.track=(box,items,next)=>{const m=matchMedia('(min-width:760px)');const w=h('div',{class:'ltr'});box.append(w);
+ const draw=()=>{const per=m.matches?8:4;w.replaceChildren(...chunk(items,per).map((r,i,all)=>h('div',{class:'ltw'+(i%2?' rev':'')+(i<all.length-1?' more':''),style:'--n:'+per},
+  ...r.map(x=>h('a',{class:'lst'+(x.d?' ok':'')+(x===next?' me':''),href:x.href,'aria-label':say(x)},x===next?img('cheer'):'',h('b',{},String(x.n)),pstars(x))))))};
+ draw();m.addEventListener('change',draw)};
+
+/* 2 – train tickets, punched when done */
+LIST.ticket=(box,items,next)=>{const packs=items.length>30?chunk(items,20):[items];let k=0;
+ packs.forEach(p=>{if(packs.length>1)box.append(h('h3',{class:'lph'},'🎫 '+p[0].n+'–'+p[p.length-1].n));
+  box.append(h('div',{class:'ltk'},...p.map(x=>{const i=k++;return h('a',{class:'lti c'+i%6+(x.d?' ok':'')+(x===next?' me':''),href:x.href,'aria-label':say(x)},h('small',{},x===next?'NEXT RIDE':'PRACTICE'),h('b',{},String(x.n)),pstars(x),x.d?h('u',{},'✓'):'')})))})};
+
+/* 3 – carriages: ten windows each, Boo sits at the window of a finished practice */
+LIST.coach=(box,items,next)=>{const CO=[['#e8405f','#a81f42'],['#2f8fe0','#1c5f9e'],['#35a75a','#1f7039'],['#8a5be0','#5b36a3'],['#f08a24','#b05c0c']];const F=['cute','cool','laugh','hearteyes','wink','stars','love','giggle','trophy','cheer'];
+ const cs=chunk(items,10);box.append(h('div',{class:'lco'},...cs.map((r,i)=>h('section',{class:'lcr',style:'--e:'+CO[i%5][0]+';--f:'+CO[i%5][1]},
+  h('h3',{},'Coach '+(i+1),h('small',{},r.filter(x=>x.d).length+'/'+r.length)),
+  h('div',{class:'lcw'},...r.map((x,j)=>h('a',{class:(x.d?'ok':'')+(x===next?' me':''),href:x.href,'aria-label':say(x)},x.d?img(F[(i+j)%F.length]):x===next?img('wow'):'',h('b',{},String(x.n)),x.d?pstars(x):''))),h('span',{class:'lwh'},h('i'),h('i'),h('i'),h('i'))))))};
+
+const lpick=()=>{const q=new URLSearchParams(location.search).get('list');return LIST[q]?q:EX.listStyle};
+if(lpick())EX.listView=(c,o)=>{const t=o.test,items=o.parts.map((x,i)=>({n:+((x.name||'').match(/\d+/)||[i+1])[0],href:'#/t/'+t.id+'/p/'+x.code,d:o.prog[x.code]}));
+ const next=items.find(x=>!x.d)||items[0],k=items.filter(x=>x.d).length;c.classList.add('lpg');
+ c.append(h('div',{class:'lhd'},img(face(t)),h('div',{},h('h2',{},t.title),h('p',{class:'sub'},t.note||''),h('div',{class:'lpr'},h('span',{},h('u',{style:'width:'+pct(k,items.length)+'%'})),h('b',{},k+'/'+items.length))),h('a',{class:'lgo',href:next.href},(k?'Go on: ':'Start: ')+next.n+' ▶')));
+ LIST[lpick()](c,items,next);return true};
 })();
