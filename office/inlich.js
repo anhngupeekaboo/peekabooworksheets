@@ -126,7 +126,7 @@
   var MAU = { lich: [['Bảng tuần', lichBang], ['Tách cuối tuần', lichTach], ['Theo cô', lichCo]], vp: [['Thanh thời gian', vpThanh], ['Theo người', vpNguoi], ['Cột giờ', vpCot]] };
   function mo(loai, p, file) {
     if (!document.getElementById('pkin-css')) { var s = document.createElement('style'); s.id = 'pkin-css'; s.textContent = CSS; document.head.append(s); }
-    var A = [], KEY = 'pk_in_' + loai, chon = 0, url = '', f = null, luot = 0, d = document.createElement('dialog'), bar = document.createElement('div'), hang = document.createElement('div'), img = new Image(), note = document.createElement('p'); try { chon = +localStorage.getItem(KEY) || 0; } catch (e) {} if (!MAU[loai][chon]) chon = 0;
+    var A = [], KEY = 'pk_in_' + loai, chon = 1, url = '', f = null, luot = 0, d = document.createElement('dialog'), bar = document.createElement('div'), hang = document.createElement('div'), img = new Image(), note = document.createElement('p'); try { var cu = localStorage.getItem(KEY); if (cu != null) chon = +cu; } catch (e) {} if (!MAU[loai][chon]) chon = 1;
     function nut(o, t, fn, on) { var b = document.createElement('button'); b.type = 'button'; b.className = 'lc-b' + (on ? ' on' : ''); b.textContent = t; b.onclick = fn; o.append(b); return b; }
     function ve() {
       var l = ++luot; return new Promise(function (r) { MAU[loai][chon][1](p, A).toBlob(r, 'image/png'); }).then(function (blob) {
