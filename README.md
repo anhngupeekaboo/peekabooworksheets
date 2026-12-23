@@ -56,6 +56,10 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
   ket, pet, ielts…) và Part từ tên bài ("Reading Part 3", "Dạng 2").
 - **📅 Tổng hợp năm yyyy:** tab đầu tiên, mỗi học sinh một dòng cả năm (số tuần,
   số bài, điểm TB, số bài từng tháng T1…T12).
+- **📸 Chụp hình:** bài SK chỉ ra ảnh sau khi đã nộp (`lastRes` trong `assign.js`); ảnh và màn kết thúc ghi từng câu
+  con chọn gì, đáp án đúng (`SKLOG` trong `sk.js` → `PKA_DETAIL`). Bài grammar còn lượt sửa thì chưa ghi đáp án.
+  Trang Day ra bảng điểm từng bài.
+- **Học sinh không có nút Home** (`theme/theme.js`, `staff`); chỉ giáo viên và văn phòng thấy.
 - **💬 Góp ý bài:** học sinh bấm nút trên thanh "Bài được giao" (hoặc hiện sau khi
   bấm "Em làm xong rồi"), chọn cảm nhận + viết góp ý, không bắt buộc. Ghi vào tab
   "💬 Góp ý bài".
@@ -94,6 +98,9 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
 
 Repo `anhngupeekaboo.github.io` chỉ chứa trang nạp: nó đọc file ở cột cuối và đặt `<base>` về thư mục cũ, nên **chỉ sửa code ở repo này**.
 Địa chỉ cũ tự chuyển sang địa chỉ mới (trừ khi mở trong khung của Dashboard). Trong 3 trang này dùng `document.baseURI`, không dùng `location.href`, để dựng link; không dùng `href="#…"`.
+
+**Trang con** (`assign/shell.js`, chỉ 3 trang này nạp): bấm link nào của web cũng mở trong khung phủ ngay trên trang đang đăng nhập, có thanh **🏠 Home / ← Back**; địa chỉ thành `…/peekabooteacher/#/lesson-plan/…`.
+Link ngoài và link học sinh (`?b=`, `?giao=`) vẫn mở tab mới. Trang học sinh không có thanh này.
 
 ## Cổng giáo viên (`giaovien/`)
 
