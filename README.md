@@ -35,7 +35,7 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 - **Chế độ học sinh (mặc định, public):** không thấy nút Giao bài và mọi nút 🖨 in
   (Cambridge, IELTS, handout PET). Góc dưới trái chỉ có nút 🔑 nhỏ.
 - **Văn phòng (giao bài):** đăng nhập ở `office/` (tài khoản tên `Văn phòng` trong tab "🔐 Tài khoản GV") → trang hiện tất cả giáo viên + lớp, mỗi lớp có nút **Assign homework**
-  (chọn Day → copy tin nhắn; danh sách Day ở `office/days.json`, sinh từ `kids/_src/lpweb.py`). Trong tab đó mọi trang bài có **📤 Giao bài**. Giáo viên (🔑) **không có** nút này, chỉ làm trực tiếp.
+  (chọn Day → copy tin nhắn; danh sách Day ở `office/days.json`, sinh từ `kids/_src/lpweb.py`; GRF, Flyers C, KET, PET: `kids/_src/lpweb_extra.py --days`). Trong tab đó mọi trang bài có **📤 Giao bài**. Giáo viên (🔑) **không có** nút này, chỉ làm trực tiếp.
 - **Chế độ giáo viên:** bấm 🔑 → nhập mật khẩu giáo viên (cùng mật khẩu in đáp án
   Cambridge, chỉ lưu dạng SHA-256 `TH`) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải nhập lại, hiện
   các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
@@ -152,3 +152,10 @@ Mọi bài flashcard từ Movers trở lên dùng chung `theme/flash.js` + `them
 - Ảnh của từ: `tools/flash/pics.txt` (mỗi dòng: emoji, rồi các từ; `từ~chữ` khi một từ có nhiều nghĩa, chọn theo chữ trong nghĩa tiếng Việt). Ảnh là Fluent Emoji 3D của Microsoft (MIT), trong `theme/fc/i/`; ảnh chưa có thì thêm `--emoji <thư mục webp>`.
 - Audio còn thiếu tự tạo bằng edge-tts vào `theme/fc/a/`.
 - Sửa `flash.js` hoặc `flash.css` thì tăng `?v=` trên các trang và `VER` trong `apply.py`.
+
+## Điểm danh và Lớp Phụ Đạo
+
+- `office/phudao.js`: nút Điểm danh trong bảng bài tập (văn phòng, dashboard), trang Phụ đạo, ô LỚP PHỤ ĐẠO của giáo viên. Dùng chung cho `office/`, `tong/`, `giaovien/`.
+- `phu-dao/`: link chung cho phụ huynh chọn, đổi, hủy buổi phụ đạo (không đăng nhập, không hiện họ của bé, ghi chú của cô và số bé trong buổi).
+- `assign/apps-script.gs`: nhóm `dd_*` (điểm danh), `pd_*` (phụ đạo), `ph_*` (phụ huynh). Dữ liệu nằm trong file Google Sheet riêng "ĐIỂM DANH VÀ PHỤ ĐẠO - PEEKABOO", tự tạo ở lần lưu đầu tiên. Buổi phụ đạo lấy từ ô `PHỤ ĐẠO` trên lịch dạy.
+- Bé vắng vào danh sách chờ; có mặt ở buổi phụ đạo thì xong 1 buổi vắng cũ nhất; vắng buổi phụ đạo thì vẫn nằm trong danh sách.

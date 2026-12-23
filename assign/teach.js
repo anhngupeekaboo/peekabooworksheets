@@ -187,7 +187,17 @@
     var a = x.at.match(/^\d+-(\d+)-(\d+) (\d+:\d+)/), nd = String(x.sang).replace(/ · KHOAN THU dòng.*$/, '').replace(/^Nghĩ( · )?/, 'Lý do: ');
     return el('div', { class: 'pkt-n' + (moi ? ' late' : '') }, [el('strong', {}, x.ten.replace(/\s+/g, ' ') + ' · ' + x.viec), el('small', {}, [x.ng || 'Văn phòng', x.lop, a ? a[3] + ' ngày ' + +a[2] + '/' + +a[1] : x.at].filter(Boolean).join(' · ')), el('p', { class: 'd' }, (x.tu && x.viec !== 'Nghỉ học' && x.viec !== 'Học lại' ? x.tu + ' → ' : '') + nd)]);
   }
-  function notices() { return (AL && AL.hs || []).map(hsId).concat((AL && AL.items || []).filter(late).map(function (x) { return x.id; }), sheets().map(function (x) { return x.id; })); }
+  /* Lớp Phụ Đạo: phụ huynh đăng ký, đổi, huỷ; bé vắng buổi phụ đạo (Apps Script pdBao_) */
+  function pdId(x) { return 'pd|' + x.id + '|' + x.at + x.k + x.ngay; }
+  function pdCard(x, moi) {
+    var W = ['Chủ nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'], nd = function (d) { return d ? W[new Date(d + 'T00:00:00').getDay()] + ' ' + +d.slice(8) + '/' + +d.slice(5, 7) : ''; }, s = staff() || {}, be = x.nick || x.ten.split(' ').slice(-2).join(' ');
+    var co = String(x.gvpd).replace(/^Ms\.\s*/, 'Ms '), chu = nd(x.ngay) + ', ' + x.gio + ', giáo viên ' + co, L = { dk: 'đã đăng ký phụ đạo ' + chu + '.', doi: 'đã đổi ngày phụ đạo từ ' + nd(x.cu) + ' sang ' + chu + '.', huy: 'đã huỷ buổi phụ đạo ' + nd(x.cu || x.ngay) + '.', vang: 'vắng buổi phụ đạo ' + nd(x.ngay) + ', vẫn nằm trong danh sách chờ.' };
+    var c = el('div', { class: 'pkt-n' + (moi ? ' late' : '') }, [el('strong', {}, 'Bé ' + be + ', lớp ' + x.lop), el('p', {}, L[x.k] || ''), el('small', {}, x.at.slice(11) + ' ngày ' + +x.at.slice(8, 10) + '/' + +x.at.slice(5, 7))]);
+    var nha = !s.all && x.gv === s.gv; if (nha && x.nd) c.append(el('p', { class: 'd' }, 'Đã ghi nội dung cần hỗ trợ.'));
+    if (window.PKPD && PKPD.open && x.k !== 'huy') c.append(el('button', { type: 'button', on: function () { closePan(); PKPD.open(x.id, !nha); } }, nha ? (x.nd ? 'Xem ghi chú' : 'Ghi nội dung cần hỗ trợ') : 'Mở Lớp Phụ Đạo'));
+    return c;
+  }
+  function notices() { return (AL && AL.hs || []).map(hsId).concat((AL && AL.pd || []).map(pdId), (AL && AL.items || []).filter(late).map(function (x) { return x.id; }), sheets().map(function (x) { return x.id; })); }
   function badge() { var seen = get(LS, 'pkt-seen') || [], n = notices().filter(function (i) { return seen.indexOf(i) < 0; }).length; bl.firstElementChild.textContent = n ? (n > 99 ? '99+' : n) : ''; bl.setAttribute('aria-label', n ? 'Thông báo: ' + n + ' mới' : 'Thông báo'); }
   function remind(lop, t, miss) { var b = el('button', { type: 'button' }, '📋 Copy lời nhắc'); b.onclick = function () { copy('📣 ' + lop + ' · Bài "' + t + '": các con ' + miss.join(', ') + ' chưa nộp bài, ba mẹ nhắc con làm giúp cô nhé! Cảm ơn ba mẹ ❤️', b); }; return b; }
   function card(x) {
@@ -205,11 +215,12 @@
     var seen = get(LS, 'pkt-seen') || [], hs = AL && AL.hs || [], sec = function (t, xs, fn) { if (xs.length) { pan.append(el('h4', {}, t + ' (' + xs.length + ')')); xs.slice(0, 40).forEach(function (x) { pan.append(fn(x)); }); } };
     if (AL && AL.off) pan.append(el('p', { class: 'pkt-em' }, 'Chưa tải được phần bài luyện thi.'));
     else if (!AL) pan.append(el('p', { class: 'pkt-em' }, 'Đang tải…'));
+    sec('🎟 Lớp Phụ Đạo', AL && AL.pd || [], function (x) { return pdCard(x, seen.indexOf(pdId(x)) < 0); });
     sec('👧 Văn phòng sửa thông tin học sinh', hs, function (x) { return hsCard(x, seen.indexOf(hsId(x)) < 0); });
     sec('⏰ Luyện thi: quá hạn, chưa làm', a, card);
     sec('📚 Bài lesson plan: chưa nộp', sh, function (x) { return el('div', { class: 'pkt-n late' }, [el('strong', {}, x.lop + ' · ' + x.t), el('small', {}, 'Đã nộp ' + (x.n - x.miss.length) + '/' + x.n), el('p', { class: 'm' }, 'Chưa nộp: ' + x.miss.join(', ')), remind(x.lop, x.t, x.miss)]); });
     sec('🕒 Luyện thi: còn hạn', w, card); sec('✓ Luyện thi: đã làm đủ', f, card);
-    if (AL && !AL.off && !L.length && !sh.length && !hs.length) pan.append(el('p', { class: 'pkt-em' }, 'Chưa có thông báo nào.'));
+    if (AL && !AL.off && !L.length && !sh.length && !hs.length && !(AL.pd || []).length) pan.append(el('p', { class: 'pkt-em' }, 'Chưa có thông báo nào.'));
     if (AL && AL.sheet) pan.append(el('p', {}, el('a', { href: AL.sheet, target: '_blank', rel: 'noopener' }, 'Mở bảng thống kê luyện thi')));
     document.body.append(pan); bl.setAttribute('aria-expanded', 'true');
     put(LS, 'pkt-seen', notices().slice(0, 300)); badge();

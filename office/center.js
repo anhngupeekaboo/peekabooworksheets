@@ -324,7 +324,7 @@
       dlg.onclick = function (e) { if (e.target === dlg) dlg.close(); };
       var x = el('button', { class: 'pkd-x', type: 'button', 'aria-label': 'Đóng' }, ['✕']); x.onclick = function () { dlg.close(); };
       dlg.append(x, body); document.body.append(dlg);
-      var fee = null, hw = el('section', { class: 'pkd-b' }), px = el('section', { class: 'pkd-b' });
+      var fee = null, hw = el('section', { class: 'pkd-b' }), px = el('section', { class: 'pkd-b' }), dx = el('section', { class: 'pkd-b', hidden: '' });
       if (thu && TH) fee = { pays: [], hd: TH.hd, dc: '' };
       paint(); dlg.showModal(); loadCard(); if (thu) paySheet();
 
@@ -345,7 +345,7 @@
             h.off && h.ld ? el('p', { class: 'pkd-debt', style: 'margin:0 0 10px' }, ['⏸️ Nghỉ học từ ' + vdate(h.ld.d) + ': ' + h.ld.t]) : null,
             dl([['Ngày sinh', h.ns], ['Phụ huynh', h.ph], ['SĐT', h.sdt], ['Ngày đăng ký', vdate(h.dk)], ['Chương trình', L ? L.lich.replace(/ [A-D]\d+$/, '') + (L.buoi ? ' · ' + L.buoi + ' buổi' : '') : h.ct]]),
             el('details', {}, [el('summary', {}, ['Xem thêm']), more])]),
-          feeBox(), hw, px, hsEdit(D) ? el('div', { class: 'pkd-act' }, [mv, off]) : '', D.v >= 2 ? '' : el('p', { class: 'pkc-m' }, [OLD]));
+          feeBox(), dx, hw, px, hsEdit(D) ? el('div', { class: 'pkd-act' }, [mv, off]) : '', D.v >= 2 ? '' : el('p', { class: 'pkc-m' }, [OLD]));
       }
       /* Học phí & sách: số của khoá đang học, các lần đóng tiền, nút ghi thu / sửa / lên cấp độ mới */
       function L0() { return lopOf(h.lop); }
@@ -435,8 +435,19 @@
         if (!(D.v >= 2)) return bad(OLD);
         wait(hw, '📚 Bài tập về nhà'); wait(px, '📝 Phiếu nhận xét');
         var at = h.lop;
-        api({ type: 'hs_card', ten: h.ten, lop: h.lop, dk: h.dk }).then(function (j) { if (at !== h.lop) return; if (!j.ok) return bad(j.error || 'Không tải được.'); paintHw(j); paintPx(j); if (j.fee) { fee = j.fee; var o = body.querySelector('.pkd-fee'); if (o) o.replaceWith(feeBox()); } })
+        api({ type: 'hs_card', ten: h.ten, lop: h.lop, dk: h.dk }).then(function (j) { if (at !== h.lop) return; if (!j.ok) return bad(j.error || 'Không tải được.'); paintHw(j); paintPx(j); paintDd(j); if (j.fee) { fee = j.fee; var o = body.querySelector('.pkd-fee'); if (o) o.replaceWith(feeBox()); } })
           .catch(function () { if (at === h.lop) bad('Không kết nối được. Thử lại sau ít phút.'); });
+      }
+      /* điểm danh từng buổi (văn phòng điểm danh ở bảng lớp), buổi vắng kèm ngày đã phụ đạo */
+      function paintDd(j) {
+        var L = j.dd || []; dx.hidden = !L.length; if (!L.length) return; dx.textContent = '';
+        var c = L.filter(function (x) { return x[3] === 'c'; }).length, sm = function (d) { return +d.slice(8) + '/' + +d.slice(5, 7); };
+        dx.append(el('h3', {}, ['🙋 Điểm danh', el('small', {}, ['có mặt ' + c + '/' + L.length + ' buổi'])]));
+        var ul = el('ul', { class: 'pkd-hw' }), rows = L.map(function (x) {
+          return el('li', {}, [el('span', { class: 'ic ' + (x[3] === 'c' ? 'y' : 'n') }, [x[3] === 'c' ? '✅' : '❌']), el('div', {}, [el('b', {}, [sm(x[0]) + ' · ' + (x[3] === 'c' ? 'Có mặt' : 'Vắng')]), el('small', {}, [x[1] + (x[2] ? ' · Day ' + x[2] : '') + (x[4] ? ' · Con đã phụ đạo ngày ' + sm(x[4]) : '')])])]);
+        });
+        rows.slice(0, 5).forEach(function (r) { ul.append(r); }); dx.append(ul);
+        if (rows.length > 5) { var b = el('button', { class: 'pkd-more', type: 'button' }, ['Xem tất cả ' + rows.length + ' buổi']); b.onclick = function () { rows.slice(5).forEach(function (r) { ul.append(r); }); b.remove(); }; dx.append(b); }
       }
       function paintHw(j) {
         var ok = j.hw.filter(function (d) { return d.b != null; }), tb = ok.length ? (ok.reduce(function (a, d) { return a + d.b; }, 0) / ok.length / 10).toFixed(1) : '';

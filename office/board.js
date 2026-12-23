@@ -36,6 +36,7 @@
     function paint() {
       var d = date.value ? new Date(date.value + 'T00:00:00') : today, wd = WD[d.getDay()], ds = date.value || iso(today), isT = ds === iso(today);
       var day = classes.filter(function (c) { return (!gvSel || c.gv === gvSel) && dayOf(c, wd, ds); });
+      if (window.PKPD) PKPD.setDay(ds);
       h1.textContent = E ? '📅 ' + (isT ? 'Today · ' : '') + DN[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1)
         : '📅 Lớp học ' + (isT ? 'hôm nay · ' : '') + (wd === 'CN' ? 'Chủ nhật' : 'Thứ ' + ['', '', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy'][+wd.slice(1)]) + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
       var ca = {}; day.forEach(function (c) { var g = (c.gio && c.gio[wd]) || '—'; (ca[g] = ca[g] || []).push(c); });

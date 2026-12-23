@@ -45,7 +45,7 @@ const FIELDS = [
   ['presentation', 'Presentation feedback', 'textarea'], ['behaviour', 'Behaviour', 'textarea'],
   ['language', 'Language ability', 'textarea'], ['assistance', 'Assistance', 'textarea'],
 ];
-let HIST = {}, TPL = {}, D = null, WS = { weeks: [], students: {} }, cur = 0, dirty = false, thang = '';
+let DD = {}, HIST = {}, TPL = {}, D = null, WS = { weeks: [], students: {} }, cur = 0, dirty = false, thang = '';
 const newStu = (name, nickname) => { const s = { name: name || '', nickname: nickname || '', ws: [] }; FIELDS.forEach(([k]) => { s[k] = ''; }); return s; };
 const topics = () => TPL[LEVEL] || [];
 const topicFor = (n) => topics().find((t) => n >= t.from && n <= t.to) || topics()[0];
@@ -62,6 +62,16 @@ function fillWs(force) {
     D.weeks.forEach((_, i) => { if (force || !s.ws[i]) s.ws[i] = wsText(x && x.w[i]); });
   });
 }
+
+/* chuyên cần: máy tự lấy từ điểm danh của văn phòng (Apps Script ddMonth_), cô không nhập. Tháng chưa có điểm danh thì vẫn nhập tay như trước */
+function fillDd() { D.students.forEach((s) => { const x = DD[vnKey(s.name)]; if (x) s.attendance = x.text; }); }
+function ddBox(s) {
+  const x = DD[vnKey(s.name)]; if (!x) return null; const dm = (d) => +d.slice(8) + '/' + +d.slice(5, 7);
+  return el('div', { class: 'dd' }, [el('div', { class: 'ddh' }, [el('b', { textContent: 'Attendance' }), el('span', { textContent: 'Filled in automatically' }), el('strong', { textContent: x.co + '/' + x.tong + ' buổi' })]),
+    el('div', { class: 'ddb' }, x.b.map((b) => el('div', { class: b[2] === 'c' ? 'c' : b[3] ? 'p' : 'v' }, [el('b', { textContent: dm(b[0]) }), b[2] === 'c' ? 'Có mặt' : b[3] ? 'Đã phụ đạo ' + dm(b[3]) : 'Vắng']))),
+    ...x.b.filter((b) => b[3]).map((b) => el('p', {}, ['Nghỉ ngày ' + dm(b[0]) + '. ', el('b', { textContent: 'Con đã phụ đạo ngày ' + dm(b[3]) + '.' })]))]);
+}
+if (!document.getElementById('dd-css')) document.head.append(el('style', { id: 'dd-css', textContent: '.dd{background:#fff;border:2px solid #F2E3A6;border-radius:16px;padding:12px 14px;margin:10px 0}.ddh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ddh span{background:#DCE3FB;color:#1F2D6E;border-radius:99px;padding:3px 11px;font-weight:800;font-size:13.5px}.ddh strong{margin-left:auto;font-size:18px}.ddb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:10px 0 0}.ddb div{border-radius:10px;padding:6px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.35}.ddb b{display:block}.ddb .c{background:#CDEFE0;color:#0A5C43}.ddb .v{background:#FBDAD2;color:#8A2A12}.ddb .p{background:#FFE9A8;color:#5A4300}.dd p{margin:8px 0 0}' }));
 
 /* 2 chế độ nhập: ① link Drive (cô ghi trên file Drive, web đọc về) ② nhập trực tiếp trên web */
 let MODE = localStorage.getItem('pnx-mode-' + LOP) || 'web';
@@ -91,7 +101,7 @@ async function load(url) {
   const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'The server needs an update (Apps Script). Please tell the manager.' : errEn(j.error) || 'Could not load the report card.', 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
-  WS = j.ws || WS; HIST = j.hist || {};
+  WS = j.ws || WS; HIST = j.hist || {}; DD = j.dd || {};
   let msg = '';
   if (j.saved) { D = j.saved; msg = 'Saved report card opened.'; }
   else {
@@ -109,7 +119,7 @@ async function load(url) {
   else if (dr && dr.tab) msg += ' Drive tab ' + dr.tab + ' is already on the web.';
   status(msg, 'ok'); driveLink(dr); driveMsg(dr, !!url);
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
-  fillWs(false);
+  fillWs(false); fillDd();
   if (!D.students.length) D.students.push(newStu());
   cur = 0; dirty = dirty || !j.saved; draw(); preview();
   if (url && dirty && !office && dr && dr.students && dr.students.length) save();
@@ -179,7 +189,8 @@ function draw() {
     if (on) {
       box.append(el('div', { class: 'row' }, [bind(s, 'name', 'input', 'Full name'), bind(s, 'nickname', 'input', 'Nickname')]));
       box.append(el('label', {}, ['Worksheets by week']), el('div', { class: 'wk' }, D.weeks.map((w, k) => bind(s.ws, k, 'input', w.replace(/\s*\(.*\)/, '')))));
-      FIELDS.forEach(([k, lab, kind]) => box.append(bind(s, k, kind, lab, kind === 'textarea' ? 3 : 0)));
+      const ab = ddBox(s); if (ab) box.append(ab);
+      FIELDS.filter(([k]) => !(ab && k === 'attendance')).forEach(([k, lab, kind]) => box.append(bind(s, k, kind, lab, kind === 'textarea' ? 3 : 0)));
       box.append(histBox(s));
     }
     list.append(box);
@@ -197,7 +208,7 @@ function histBox(s) {
   if (!H.length) { d.append(el('p', { class: 'muted', textContent: 'No earlier report cards for this full name yet.' })); return d; }
   H.forEach((h) => {
     const m = h.thang.split('-');
-    const rows = [['Attendance', h.att && h.att + ' lessons'], ['Topic', h.topic], ['Worksheets', h.ws], ['Workbook', h.workbook], ['Presentation', h.presentation],
+    const rows = [['Attendance', h.att && (/buổi/.test(h.att) ? h.att : h.att + ' lessons')], ['Topic', h.topic], ['Worksheets', h.ws], ['Workbook', h.workbook], ['Presentation', h.presentation],
       ['Behaviour', h.behaviour], ['Language', h.language], ['Assistance', h.assistance]].filter(([, v]) => v);
     d.append(el('div', { class: 'hi' }, [el('b', { textContent: (m[1] ? m[1] + '/' + m[0] : h.thang) + ' · ' + h.lop + (h.gv ? ' · ' + h.gv : '') + (vnKey(h.lop) !== vnKey(LOP) ? '  (previous class)' : '') }),
       el('ul', {}, rows.map(([k, v]) => el('li', {}, [el('i', { textContent: k + ': ' }), String(v)])))]));
@@ -257,7 +268,7 @@ function contentBox(c) {
 }
 function cardData(s) {
   const c = D.common;
-  const fb = [['Chuyên cần', s.attendance && s.attendance + ' buổi'], ['Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
+  const fb = [['Chuyên cần', s.attendance && (/buổi/.test(s.attendance) ? s.attendance : s.attendance + ' buổi')], ['Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
     .filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   const sh = [['Listening (Zalo)', s.listening], ['Kids A-Z', s.kidsaz]].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   return {
