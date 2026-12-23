@@ -5,7 +5,7 @@
 if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) location.replace('/peekaboooffice/' + location.search + location.hash);</script>
 <title>Office · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=5"><style>.rcd{width:min(1100px,96vw);height:92vh;max-height:none;padding:0;border:0;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px #0004}.rcd::backdrop{background:#0006}.rcd iframe{width:100%;height:100%;border:0;display:block}.rcd .rcx{position:absolute;top:10px;right:14px;z-index:2}</style><script src="../assign/print-lock.js?v=1"></script></head><body>
-<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a class="on" href="./">Office</a><a href="lotrinh.html">🎯 Lộ trình của bé</a></nav></div></header>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a class="on" href="./">Office</a><a href="lotrinh.html">🎯 Lộ trình của bé</a><a href="../huong-dan/van-phong.html">❓ Hướng dẫn</a></nav></div></header>
 <div id="app">
 <section class="hero"><div class="wr">
  <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Peekaboo <span>Office</span></h1><p class="chip">Classes, homework and printing</p></div>
@@ -128,7 +128,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     function paint() {
       var x = list[sel.value], gi = TEACHERS.indexOf(c.gv), dir = new URL('../' + (x.p || 'kids/' + slugOf(c) + '/day' + x.d + '/'), document.baseURI).href;
       var title = x.t.replace(/\s*[–-]\s*/g, '-').replace(/^day\s*/i, 'DAY ').replace(/\s*·\s*/, ': ');
-      msg.textContent = title + ': ' + dir + '?b=' + enc([clsName(c), gi >= 0 ? gi : c.gv]) + '\n\n' + x.ex.join('\n');
+      msg.textContent = 'Nhập tên con và bắt đầu làm bài nhé!\n' + title + ': ' + dir + '?b=' + enc([clsName(c), gi >= 0 ? gi : c.gv]) + '\n\n' + x.ex.join('\n');
       see.href = dir; copy.textContent = 'Copy message';
     }
     sel.onchange = paint; paint();
