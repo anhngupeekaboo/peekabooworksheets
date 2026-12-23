@@ -32,7 +32,7 @@
     function load() { return post({ type: 'vp' }).then(function (j) { j.ok ? take(j) : fail(j.error === 'missing name' ? 'Mục Lịch văn phòng cần bản Apps Script mới. Sau khi bấm Triển khai, tải lại trang.' : j.error); }).catch(function () { fail('Chưa tải được lịch văn phòng. Kiểm tra mạng rồi tải lại trang.'); }); }
     function names(ds) { var a = []; ds.forEach(function (d) { (S.nguoi[d] || S.mac).forEach(function (n) { if (a.indexOf(n) < 0) a.push(n); }); }); return a; }
     function col(n) { var i = S.mac.indexOf(n); return PKLich.VP[(i < 0 ? 5 : i) % PKLich.VP.length][1]; }
-    function show(n) { return n.replace(/^MS\s/i, 'Ms ').replace(/\s+TA$/, ' (TA)'); }
+    function show(n) { return window.PKVP ? PKVP.full(n) : n.replace(/^MS\s/i, 'Ms ').replace(/\s+TA$/, ' (TA)'); }
     /* ca được tính giờ: không OFF; người tính theo giờ mà chỉ tô màu thì chưa tính */
     function tinh(c) { return !c || c.off != null || (c.mau && !S.thang[c.ten]) ? 0 : phut(c.g); }
     function thieu(c) { return c.off == null && ((c.mau && !S.thang[c.ten]) || c.g.some(function (x) { return !x[1]; })); }
@@ -42,7 +42,7 @@
       var ds = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return lcAdd(W, i); }), ns = names(ds);
       box.append(el('div', { class: 'lc-top' }, [
         el('div', {}, [btn('◀', function () { W = lcAdd(W, -7); paint(); }, '', { 'aria-label': 'Tuần trước', disabled: W <= S.tu ? '' : null }), el('h2', {}, ['Tuần ' + dm(W) + ' – ' + dm(ds[6])]), btn('▶', function () { W = lcAdd(W, 7); paint(); }, '', { 'aria-label': 'Tuần sau', disabled: lcAdd(W, 7) > S.den ? '' : null }), W !== mon(today) ? btn('Tuần này', function () { W = mon(today); paint(); }) : null]),
-        el('div', {}, (S.sua ? [btn('📋 Chép ca tuần trước', copy, 'on'), btn('🕘 Lịch sử', history)] : []).concat([btn('🖨 In / Gửi nhóm', function () { PKIn.vp({ days: ds, ten: ns, o: function (d, n) { return S.at[d + '|' + n]; }, mau: function (n) { return PKLich.VP[Math.max(0, ns.indexOf(n)) % PKLich.VP.length]; }, show: show }); })]))]),
+        el('div', {}, (S.sua ? [btn('📋 Chép ca tuần trước', copy, 'on'), btn('🕘 Lịch sử', history)] : []).concat([btn('🖨 In / Gửi nhóm', function () { PKIn.vp({ days: ds, ten: ns, o: function (d, n) { return S.at[d + '|' + n]; }, mau: function (n) { return PKLich.VP[Math.max(0, ns.indexOf(n)) % PKLich.VP.length]; }, show: show, ngan: window.PKVP ? PKVP.short : show }); })]))]),
         el('p', { class: 'lc-note' }, [S.sua ? 'Bấm vào hàng của từng người để nhập ca, sửa giờ hoặc cho OFF. Giờ ở đây dùng để tính công.' : 'Đây là lịch đã chốt. Muốn chọn ca cho tuần tới, bấm Chọn ca tuần.']));
       box.append(PKChonCa.luoi(ds, ns, function (n, d) {
         if (S.nguoi[d] && S.nguoi[d].indexOf(n) < 0) return null; var c = S.at[d + '|' + n];

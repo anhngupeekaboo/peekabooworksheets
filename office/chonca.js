@@ -21,7 +21,7 @@
   function pc(m) { return (m - LO) / (HI - LO) * 100; }
   function phut(g) { return g.reduce(function (a, x) { return a + pm(x[1]) - pm(x[0]); }, 0); }
   function gio(p) { return String(Math.round(p / 0.6) / 100).replace('.', ',') + 'h'; }
-  function show(n) { return n.replace(/^MS\s/i, 'Ms ').replace(/\s+TA$/, ''); }
+  function show(n) { return window.PKVP ? PKVP.short(n) : n.replace(/^MS\s/i, 'Ms ').replace(/\s+TA$/, ''); }
   function eq(a, b) { return a[0] === b[0] && a[1] === b[1]; }
 
   /* màu của một người: --n nền pastel, --c chữ và viền */

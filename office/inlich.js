@@ -1,5 +1,5 @@
 /* 🖨 IN / GỬI LỊCH: vẽ lịch tuần thành ảnh đúng khổ A4 ngang, mỗi lịch 3 mẫu, để gửi nhóm Zalo, lưu ảnh hoặc in ra PDF.
-   PKIn.lich({ days, ca, lop, mau, show, nghi }) · PKIn.vp({ days, ten, o, mau, show }) */
+   PKIn.lich({ days, ca, lop, mau, show, nghi }) · PKIn.vp({ days, ten, o, mau, show, ngan }) */
 (function () {
   var TH = ['CHỦ NHẬT', 'THỨ 2', 'THỨ 3', 'THỨ 4', 'THỨ 5', 'THỨ 6', 'THỨ 7'], W = 3508, H = 2480, M = 44, NAVY = '#22264A', XANH = '#33479C', root = (document.currentScript.src || '').replace(/office\/[^\/]*$/, '');
   function dm(d) { return +d.slice(8) + '/' + +d.slice(5, 7); }
@@ -70,7 +70,7 @@
 
   function pm(t) { return +t.slice(0, 2) * 60 + +t.slice(3); }
   function ng(t) { return +t.slice(0, 2) + 'h' + (t.slice(3) === '00' ? '' : t.slice(3)); }
-  function ten_(p, t) { return p.show(t).replace(' (TA)', ''); }
+  function ten_(p, t, ngan) { return (ngan ? p.ngan || p.show : p.show)(t).replace(' (TA)', ''); }
   var LO = 450, HI = 1275;
   /* mẫu 1: thanh thời gian như trên web; mỗi ngày một khung, mỗi người một hàng */
   function vpThanh(p, A) {
@@ -80,7 +80,7 @@
       var z = i > 4; o(x, M, y, W - 2 * M, KH, 24, '#fff'); o(x, M, y, 262, KH, 24, nen(z)); chu(x, TH[dow(d)], M + 14, y + KH / 2, 234, 50, 900, dam(z), true); chu(x, dm(d), M, y + KH / 2 + 50, 262, 42, 800, dam(z), true);
       x.fillStyle = '#f0ebdc'; for (h = 8; h <= 21; h++) x.fillRect(px(h * 60) - 1, y + 10, 2, KH - 20);
       p.ten.forEach(function (t, j) {
-        var c = p.o(d, t), m = p.mau(t), b = y + 10 + j * RH, yc = b + RH / 2; chu(x, ten_(p, t), xn, yc + f * .36, 200, f + 2, 900, m[1]); if (!c) return;
+        var c = p.o(d, t), m = p.mau(t), b = y + 10 + j * RH, yc = b + RH / 2; chu(x, ten_(p, t, 1), xn, yc + f * .36, 200, f + 2, 900, m[1]); if (!c) return;
         if (c.off != null) { o(x, x0, b + 5, w, RH - 10, 14, '#f0f0f0'); chu(x, 'OFF · ' + c.off, x0, yc + f * .36, w, f - 2, 800, '#777', true); return; }
         c.g.forEach(function (g) { var a = px(pm(g[0])), e = px(g[1] ? pm(g[1]) : pm(g[0]) + 60); o(x, a, b + 4, e - a, RH - 8, 16, m[0]); if (g[1] && e - a < 230) { chu(x, ng(g[0]), a, yc - 2, e - a, f * .72, 900, m[1], true); chu(x, ng(g[1]), a, yc + f * .66, e - a, f * .72, 900, m[1], true); } else chu(x, ng(g[0]) + ' – ' + (g[1] ? ng(g[1]) : '?'), a + 4, yc + f * .36, e - a - 8, f, 900, m[1], true); });
       });
@@ -112,7 +112,7 @@
       var a = M + TW + i * cw + 6, w = cw - 12, lw = (w - 12) / n; dauNgay(x, d, a, w, 204, 92); o(x, a, 306, w, H - 26 - 306, 20, '#fff');
       x.fillStyle = '#efe9d8'; for (h = 8; h <= 21; h++) x.fillRect(a + 6, py(h * 60) - 1, w - 12, 2);
       p.ten.forEach(function (t, j) {
-        var c = p.o(d, t), m = p.mau(t), b = a + 6 + j * lw, q = b + lw / 2; chu(x, ten_(p, t).replace(/^Ms /, ''), b + 4, 352, lw - 8, 25, 900, m[1], true); if (!c) return;
+        var c = p.o(d, t), m = p.mau(t), b = a + 6 + j * lw, q = b + lw / 2; chu(x, ten_(p, t, 1).replace(/^Ms\.? /, '').replace(/ TA$/, ''), b + 4, 352, lw - 8, 25, 900, m[1], true); if (!c) return;
         if (c.off != null) { o(x, b + 4, y0, lw - 8, h1, 18, '#f0f0f0'); chu(x, 'OFF', b, y0 + h1 / 2, lw, 28, 900, '#777', true); return; }
         c.g.forEach(function (g) { var s = py(pm(g[0])), e = py(g[1] ? pm(g[1]) : pm(g[0]) + 60); o(x, b + 4, s + 2, lw - 8, e - s - 4, 18, m[0]); chu(x, ng(g[0]), b + 4, s + (e - s < 100 ? 32 : 40), lw - 8, 29, 900, m[1], true); chu(x, g[1] ? ng(g[1]) : '?', b + 4, e - (e - s < 100 ? 12 : 20), lw - 8, 29, 900, m[1], true); });
       });
