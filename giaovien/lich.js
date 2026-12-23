@@ -1,26 +1,39 @@
 /* 📅 Lịch dạy trên trang giáo viên: "My schedule" (lớp của cô) hoặc "Whole center" (mọi lớp). Chỉ xem, không sửa.
-   PKLich(root, classes, { teachers: [...], me: 'Ms. Trang' }) – classes từ ?list=1 (lop, gv, days, gio, hs, last) */
+   PKLich(root, classes, { teachers: [...], me: 'Ms. Trang', look: 1|2|3 }) – classes từ ?list=1 (lop, gv, days, gio, hs, last)
+   Thanh thứ + ngày đứng yên khi kéo (dải riêng, cuộn ngang theo bảng vì sticky không chạy trong khung overflow-x). */
 (function () {
+  /* mỗi cô 1 màu: [đậm (chữ, viền), pastel (nền ô), rất nhạt] */
+  var PAL = [['#33479C', '#DCE3FB', '#EEF1FD'], ['#0E7A5A', '#CFF1E3', '#EAF8F2'], ['#B8492C', '#FCDCD1', '#FEF0EA'], ['#5B45C2', '#E4DDFB', '#F2EEFD'],
+    ['#0B6FB8', '#D3E9FA', '#EBF5FD'], ['#B02A6E', '#F9D7E8', '#FCEDF4'], ['#8A5A00', '#F6E6C4', '#FBF4E4'], ['#4A5160', '#E2E5EA', '#F1F2F5']];
   var css = '.lk-seg{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px}.lk-seg button{font:800 15px Nunito,system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:2px solid #d8dcef;background:#fff;color:#33479C;cursor:pointer}.lk-seg button.on{background:#33479C;border-color:#33479C;color:#fff}' +
-    '.lk-wk{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 0 #e7e9f5}.lk-scroll{overflow-x:auto}.lk-wk table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed}' +
-    '.lk-wk th{background:#eef1fb;padding:6px 4px;text-align:center;font-size:14px;color:#33479C}.lk-wk th small{display:block;font-size:11px;color:#7a80a0;font-weight:700}.lk-wk tr>th:first-child{width:62px}' +
-    '.lk-wk td{vertical-align:top;padding:3px;border-bottom:1px solid #eef0f6}.lk-wk .lk-today{background:#fff8d9}.lk-wk th.lk-today{background:#FFD84D;color:#2d2a1e}' +
-    '.lk-chip{color:#fff;border-radius:8px;padding:4px;margin:0 0 3px;text-align:center;line-height:1.15}.lk-chip b{display:block;font-size:12.5px}.lk-chip small{font-size:10.5px;opacity:.92}' +
-    '.lk-leg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-weight:800;font-size:13px}.lk-ro{color:#7a80a0;font-size:13px;margin:8px 2px 0}';
-  var PAL = ['#33479C', '#00a884', '#e17055', '#6c5ce7', '#0984e3', '#d63384', '#A65F00', '#2d3436'];
+    '.lk-wk{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 0 #e7e9f5}.lk-sc{overflow-x:auto}.lk-hd{position:sticky;top:var(--lk-top,68px);z-index:3;overflow:hidden;background:#fff;margin:0 -12px;padding:0 12px}' +
+    '.lk-wk table{width:100%;min-width:760px;border-collapse:separate;border-spacing:4px;table-layout:fixed}.lk-wk col.t{width:62px}' +
+    '.lk-wk th{padding:7px 4px;text-align:center;font-size:14px;border-radius:12px}.lk-wk th small{display:block;font-size:11.5px;font-weight:700;opacity:.8}.lk-wk td{vertical-align:top;padding:4px;border-radius:12px}.lk-wk tbody th{font-size:13.5px}' +
+    '.lk-chip{border-radius:10px;padding:5px 6px;margin:0 0 4px;text-align:center;line-height:1.2}.lk-chip b{display:block;font-size:12.5px}.lk-chip small{font-size:10.5px;font-weight:700}' +
+    '.lk-leg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-weight:800;font-size:13px}.lk-leg span{padding:4px 10px;border-radius:999px}.lk-ro{color:#7a80a0;font-size:13px;margin:8px 2px 0}' +
+    /* mẫu 1: ô pastel, viền trái đậm theo cô */
+    '.lk1 th{background:#F4F1FF;color:#4A4080}.lk1 th.lk-today{background:#FFE9A8;color:#5A4300}.lk1 td{background:#FBFAFF}.lk1 td.lk-today{background:#FFF8DC}.lk1 .lk-chip{border-left:5px solid}' +
+    /* mẫu 2: cột ngày pastel xen kẽ, ô trắng viền pastel */
+    '.lk2 th{background:#E8F4FF;color:#21527A}.lk2 th:nth-child(odd){background:#FFF0F5;color:#7A2E52}.lk2 th.lk-today{background:#FFD84D;color:#3A2F00}.lk2 td:nth-child(odd){background:#FFF8FB}.lk2 td:nth-child(even){background:#F5FAFF}.lk2 td.lk-today{background:#FFFBE6}' +
+    '.lk2 .lk-chip{background:#fff!important;border:2px solid}.lk2 .lk-chip b::before{content:"● "}' +
+    /* mẫu 3: thẻ pastel đặc, bo tròn, thanh ngày màu kem; cột giờ dạng viên thuốc */
+    '.lk3 th{background:#FFF6E0;color:#7A5A12}.lk3 th.lk-today{background:#FFCF7A;color:#4A3000}.lk3 tbody th{background:#FFF6E0;border-radius:99px}.lk3 td{background:#FFFDF6}.lk3 td.lk-today{background:#FFF3D1}' +
+    '.lk3 .lk-chip{border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.06)}';
   var COLS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], EN = { T2: 'Mon', T3: 'Tue', T4: 'Wed', T5: 'Thu', T6: 'Fri', T7: 'Sat', CN: 'Sun' }, WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) e.setAttribute(x, a[x]); (k || []).forEach(function (c) { if (c != null) e.append(c); }); return e; }
   function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   var short = function (g) { return String(g || '?').replace(/^Ms\.\s*/, 'Ms '); };
   window.PKLich = function (root, classes, o) {
     if (!document.getElementById('lk-css')) document.head.append(el('style', { id: 'lk-css' }, [css]));
-    var allT = (o.teachers || []).filter(Boolean), me = o.me || '', mine = !!me && classes.some(function (c) { return c.gv === me; });
-    var colOf = function (g) { var i = allT.indexOf(g); return i < 0 ? '#8a7d55' : PAL[i % PAL.length]; };
-    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var look = o.look || +((location.search.match(/[?&]lich=([123])/) || [])[1]) || 1, allT = (o.teachers || []).filter(Boolean), me = o.me || '', mine = !!me && classes.some(function (c) { return c.gv === me; });
+    var colOf = function (g) { var i = allT.indexOf(g); return PAL[(i < 0 ? 7 : i) % PAL.length]; };
+    var today = o.today ? new Date(o.today + 'T00:00:00') : new Date(); today.setHours(0, 0, 0, 0);
     var mon = new Date(+today - ((today.getDay() + 6) % 7) * 864e5), tw = WD[today.getDay()];
-    var dsOf = function (i) { return iso(new Date(+mon + i * 864e5)); };
-    var seg = el('div', { class: 'lk-seg' }), box = el('div', { class: 'lk-wk' });
+    var dOf = function (i) { return new Date(+mon + i * 864e5); };
+    var seg = el('div', { class: 'lk-seg' }), box = el('div', { class: 'lk-wk lk' + look });
     root.textContent = ''; root.append(seg, box, el('p', { class: 'lk-ro' }, ['View only. To change the schedule, please contact the office.']));
+    var bar = document.querySelector('header.bar1'); if (bar) box.style.setProperty('--lk-top', bar.offsetHeight + 'px');
+    function cols() { return el('colgroup', {}, [el('col', { class: 't' })].concat(COLS.map(function () { return el('col'); }))); }
     function paint(all) {
       seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', (b.dataset.k === 'all') === all); });
       var slots = {}, cnt = COLS.map(function () { return 0; });
@@ -28,30 +41,36 @@
         if (!all && c.gv !== me) return;
         var ds = String(c.days || '').split(/\s*[–-]\s*/).map(function (x) { return x.trim(); });
         COLS.forEach(function (w, i) {
-          if (ds.indexOf(w) < 0 || (c.last && c.last < dsOf(i))) return;
+          if (ds.indexOf(w) < 0 || (c.last && c.last < iso(dOf(i)))) return;
           var g = (c.gio && c.gio[w]) || '—'; ((slots[g] = slots[g] || {})[w] = slots[g][w] || []).push(c); cnt[i]++;
         });
       });
       box.textContent = '';
-      if (all) box.append(el('div', { class: 'lk-leg' }, allT.filter(function (t) { return classes.some(function (c) { return c.gv === t; }); }).map(function (t) { var s = el('span', { style: 'color:' + colOf(t) }, ['● ' + short(t)]); return s; })));
+      if (all) box.append(el('div', { class: 'lk-leg' }, allT.filter(function (t) { return classes.some(function (c) { return c.gv === t; }); }).map(function (t) {
+        var p = colOf(t); return el('span', { style: 'background:' + p[1] + ';color:' + p[0] }, [short(t)]);
+      })));
       var head = el('tr', {}, [el('th', {}, ['Time'])].concat(COLS.map(function (w, i) {
-        return el('th', { class: w === tw ? 'lk-today' : '' }, [EN[w] + (w === tw ? ' · today' : ''), el('small', {}, [cnt[i] + (cnt[i] === 1 ? ' class' : ' classes')])]);
+        var d = dOf(i); return el('th', { class: w === tw ? 'lk-today' : '' }, [EN[w] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + (w === tw ? ' · today' : ''), el('small', {}, [cnt[i] + (cnt[i] === 1 ? ' class' : ' classes')])]);
       })));
       var keys = Object.keys(slots).sort();
       var rows = keys.map(function (g) {
         return el('tr', {}, [el('th', {}, [g === '—' ? '?' : g])].concat(COLS.map(function (w) {
           return el('td', { class: w === tw ? 'lk-today' : '' }, (slots[g][w] || []).sort(function (a, b) { return (a.gv || '').localeCompare(b.gv || '') || a.lop.localeCompare(b.lop); }).map(function (c) {
-            return el('div', { class: 'lk-chip', style: 'background:' + colOf(c.gv), title: c.lop + ' · ' + short(c.gv) }, [el('b', {}, [c.lop]), el('small', {}, [(all ? short(c.gv) + ' · ' : '') + (c.hs ? c.hs + ' students' : '')])]);
+            var p = colOf(c.gv);
+            return el('div', { class: 'lk-chip', style: 'background:' + p[1] + ';color:' + p[0] + ';border-color:' + p[0], title: c.lop + ' · ' + short(c.gv) }, [el('b', {}, [c.lop]), el('small', {}, [(all ? short(c.gv) + ' · ' : '') + (c.hs ? c.hs + ' students' : '')])]);
           }));
         })));
       });
       if (!keys.length) rows = [el('tr', {}, [el('td', { colspan: 8, style: 'text-align:center;padding:18px;color:#7a80a0' }, ['No classes this week.'])])];
-      box.append(el('div', { class: 'lk-scroll' }, [el('table', {}, [head].concat(rows))]));
+      var ht = el('table', {}, [cols(), el('thead', {}, [head])]), bt = el('table', {}, [cols(), el('tbody', {}, rows)]);
+      var hd = el('div', { class: 'lk-hd' }, [ht]), sc = el('div', { class: 'lk-sc' }, [bt]);
+      sc.addEventListener('scroll', function () { ht.style.transform = 'translateX(' + -sc.scrollLeft + 'px)'; });
+      box.append(hd, sc);
     }
     [['me', 'My schedule'], ['all', 'Whole center']].forEach(function (x) {
       if (x[0] === 'me' && !mine) return;
       var b = el('button', { type: 'button' }, [x[1]]); b.dataset.k = x[0]; b.onclick = function () { paint(x[0] === 'all'); }; seg.append(b);
     });
-    paint(!mine);
+    paint(o.all || !mine);
   };
 })();
