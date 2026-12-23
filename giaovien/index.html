@@ -5,7 +5,7 @@
 if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) location.replace('/peekabooteacher/' + location.search + location.hash);</script>
 <title>Teacher portal · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=6">
-<style>body{-webkit-user-select:none;user-select:none}.gv-tabs{display:flex;gap:8px;flex-wrap:wrap}.gv-tabs button{font:800 18px "Baloo 2",Nunito,system-ui,sans-serif;padding:6px 18px;border-radius:999px;border:2px solid #d8dcef;background:#fff;color:#33479C;cursor:pointer}.gv-web{width:100%;min-height:700px;border:0;border-radius:18px;background:#fff;display:block;margin-top:14px}.gv-tabs button.on{background:#33479C;border-color:#33479C;color:#fff}</style></head><body>
+<style>body{-webkit-user-select:none;user-select:none}.gv-tabs{display:flex;gap:8px;flex-wrap:wrap}.gv-tabs button{font:800 18px "Baloo 2",Nunito,system-ui,sans-serif;padding:6px 18px;border-radius:999px;border:2px solid #d8dcef;background:#fff;color:#33479C;cursor:pointer}.gv-web{width:100%;min-height:700px;border:0;border-radius:18px;background:#fff;display:block;margin-top:14px}.gv-tabs button.on{background:#33479C;border-color:#33479C;color:#fff}.gv-acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.gv-acc .pill{margin:0;padding:5px 14px}@media(max-width:700px){.hd2{flex-direction:column-reverse;align-items:stretch}}</style></head><body>
 <header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
 <div id="app" class="app">
 <section class="hero"><div class="wr">
@@ -15,14 +15,14 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   <label for="gv">Teacher</label>
   <select id="gv" required><option value="">– Choose your name –</option></select>
   <label for="pw">Password</label>
-  <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+  <input id="pw" type="password" autocomplete="current-password" required>
   <div class="err" id="err" role="alert"></div>
   <button class="btn" type="submit">Log in</button>
  </form></div>
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="cls.js?v=18"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=1"></script><script src="../office/huong-dan.js?v=2"></script><script src="lich.js?v=3"></script><script src="../theme/avatar.js?v=3"></script>
+<script src="cls.js?v=18"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=1"></script><script src="../office/huong-dan.js?v=3"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -83,7 +83,9 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     app.innerHTML = '';
     var out = el('button', { class: 'pill', type: 'button' }, ['Log out']);
     out.onclick = function () { sessionStorage.removeItem('pk-portal'); location.reload(); };
-    var main = el('div', { class: 'wr body' }, [el('div', { class: 'hd2' }, [el('h2', {}, ['My classes']), out])]);
+    /* tự đổi mật khẩu: chỉ tài khoản giáo viên, không hiện khi mở từ Dashboard (phiên Tổng) */
+    var acc = el('div', { class: 'gv-acc' }, T.indexOf(j.gv) >= 0 && window.parent === window ? [PKPass(EP, j.gv, function (p) { sessionStorage.setItem('pk-portal', JSON.stringify([j.gv, p])); }), out] : [out]);
+    var main = el('div', { class: 'wr body' }, [el('div', { class: 'hd2' }, [el('h2', {}, ['My classes']), acc])]);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr ph' }, [photo(j),
       el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Teacher portal']), el('h1', {}, ['Hello, ', el('span', {}, [j.gv])])]),
       el('img', { class: 'boo', src: '../theme/boo/teacher.png', alt: '', width: 200, height: 171 })])]), main);
