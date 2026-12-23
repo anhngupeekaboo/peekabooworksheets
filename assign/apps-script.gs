@@ -522,6 +522,9 @@ function doPost(e) {
   if (d.type === 'vp') return json_(vp_(d));
   if (d.type === 'vp_save') return json_(vpSave_(d));
   if (d.type === 'vp_undo') return json_(vpUndo_(d));
+  if (d.type === 'vc') return json_(vc_(d));
+  if (d.type === 'vc_luu') return json_(vcLuu_(d));
+  if (d.type === 'vc_chot') return json_(vcChot_(d));
   if (d.type === 'luong') return json_(luong_(d));
   if (d.type === 'luongVp') return json_(luongVp_(d));
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
@@ -1852,14 +1855,16 @@ function vpSave_(d) {
     ch.push({ d: x.d, ten: x.ten, cu: String(x.cu || ''), moi: x.moi ? { g: g, mau: 0, off: x.moi.off == null ? null : clean_(x.moi.off, 60).replace(/·/g, ' ').trim() || 'nghỉ' } : null });
   }
   var lock = LockService.getScriptLock(); lock.waitLock(25000);
-  try {
-    var book = SpreadsheetApp.openById(VP_ID), s = lichSpan_(ch), tu = lcAdd(s[0] < today ? s[0] : today, -31), tabs = vpTabs_(book, tu, s[1]), thang = vpMau_(tabs), old = {};
-    tabs.forEach(function (t) { Object.keys(t.o).forEach(function (k) { if (t === lichHome_(tabs, k.split('|')[0])) old[k] = t.o[k]; }); });
-    ch.forEach(function (x) { if (x.moi && thang[x.ten]) x.moi.mau = 1; x.truoc = old[x.d + '|' + x.ten] || null; });
-    lichLogSheet_(true, VP_LOG); err = vpWrite_(book, ch); if (err) return { ok: false, error: err };
-    lichLogAdd_(clean_(d.gv, 60), clean_(d.viec, 200) || 'Sửa lịch văn phòng', { ch: ch }, VP_LOG);
-  } finally { lock.releaseLock(); }
+  try { err = vpGhi_(clean_(d.gv, 60), clean_(d.viec, 200) || 'Sửa lịch văn phòng', ch); if (err) return { ok: false, error: err }; } finally { lock.releaseLock(); }
   return vp_(d);
+}
+/* ghi ca vào file + nhật ký; nơi gọi phải đang giữ khoá */
+function vpGhi_(ai, viec, ch) {
+  var today = ymd_(new Date()), book = SpreadsheetApp.openById(VP_ID), s = lichSpan_(ch), tabs = vpTabs_(book, lcAdd(s[0] < today ? s[0] : today, -31), s[1]), thang = vpMau_(tabs), old = {};
+  tabs.forEach(function (t) { Object.keys(t.o).forEach(function (k) { if (t === lichHome_(tabs, k.split('|')[0])) old[k] = t.o[k]; }); });
+  ch.forEach(function (x) { if (x.moi && thang[x.ten]) x.moi.mau = 1; x.truoc = old[x.d + '|' + x.ten] || null; });
+  lichLogSheet_(true, VP_LOG); var err = vpWrite_(book, ch); if (err) return err;
+  lichLogAdd_(ai, viec, { ch: ch }, VP_LOG); return '';
 }
 function vpUndo_(d) {
   var err = vpRole_(d, true); if (err) return { ok: false, error: err };
@@ -1872,4 +1877,81 @@ function vpUndo_(d) {
     sh.getRange(row, 5).setValue(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + ' ' + clean_(d.gv, 60));
   } finally { lock.releaseLock(); }
   return vp_(d);
+}
+
+/* ===== CHỌN CA TUẦN (office/chonca.js) =====
+   Nhân viên tự chọn ca cho tuần tới. Trong lúc chọn, ca chỉ nằm trong Script Properties (VC_<ngày Thứ Hai>), chưa vào file lịch.
+   Mọi người bấm xong thì gửi mail báo admin 1 lần. Admin nhập mật khẩu Tổng để chốt: lúc đó mới ghi vào file (có trong nhật ký, hoàn tác được) và khoá tuần đó.
+   Địa chỉ mail nhận tin: tab "⚙️ Cài đặt web", dòng "Gmail nhận tin chọn ca" (không ghi trong mã vì mã này công khai).
+   { c: { tên: { g: { ngày: [[vào, ra]] }, x: lúc bấm xong, v: số lần lưu } }, mail: lúc gửi, chot: lúc chốt } */
+var VC_LINK = 'https://anhngupeekaboo.github.io/peekabooworksheets/office/';
+function vcGet_(w) { return JSON.parse(PropertiesService.getScriptProperties().getProperty('VC_' + w) || '{"c":{}}'); }
+function vcSet_(w, s) { PropertiesService.getScriptProperties().setProperty('VC_' + w, JSON.stringify(s)); }
+function vcTuan_(d) { var m = lichMon_(ymd_(new Date())), w = String(d.tuan || lcAdd(m, 7)); return /^20\d\d-\d\d-\d\d$/.test(w) && lcDay_(w) === 1 && w >= m && w <= lcAdd(m, 35) ? w : ''; }
+function vcLuc_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'); }
+function vcDm_(d) { return +d.slice(8) + '/' + +d.slice(5, 7); }
+/* lịch đang có trong file: tên nhân viên của tuần đó, ca tuần đó và tuần trước */
+function vcFile_(w) {
+  var tabs = vpTabs_(SpreadsheetApp.openById(VP_ID), lcAdd(w, -31), lcAdd(w, 6)), ten = [], o = {};
+  for (var i = -7; i < 7; i++) { var d = lcAdd(w, i), t = lichHome_(tabs, d); if (!t) continue; if (i <= 0 || !ten.length) ten = Object.keys(t.col[d]); ten.forEach(function (n) { var x = t.o[d + '|' + n]; if (x) o[d + '|' + n] = x; }); }
+  if (!ten.length) tabs.forEach(function (t) { var k = Object.keys(t.col); ten = Object.keys(t.col[k[k.length - 1]]); });
+  return { ten: ten, o: o, thang: vpMau_(tabs), mau: ten.reduce(function (a, n) { a[n] = vpColor_(tabs, n); return a; }, {}) };
+}
+function vcOut_(w, s, f, loi) { return { ok: true, tuan: w, min: lichMon_(ymd_(new Date())), ten: f.ten, mau: f.mau, thang: f.thang, file: f.o, c: s.c, mail: s.mail || '', chot: s.chot || '', loi: loi || '' }; }
+function vcMail_(w, s, f) {
+  if (s.mail || s.chot || !f.ten.length || !f.ten.every(function (n) { return s.c[n] && s.c[n].x; })) return '';
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('⚙️ Cài đặt web'), to = '';
+  (sh ? sh.getDataRange().getDisplayValues() : []).forEach(function (r) { if (r[0].trim() === 'Gmail nhận tin chọn ca') to = r[1].split(/[\s,;]+/).filter(function (x) { return /^[^@]+@[^@]+$/.test(x); }).join(','); });
+  if (!to) return 'Chưa có Gmail nhận tin trong tab "⚙️ Cài đặt web".';
+  var T = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], tuan = vcDm_(w) + ' – ' + vcDm_(lcAdd(w, 6));
+  var body = f.ten.map(function (n) {
+    var p = 0, L = T.map(function (t, i) { var g = s.c[n].g[lcAdd(w, i)] || []; g.forEach(function (a) { p += vpMin_(a[1]) - vpMin_(a[0]); }); return g.length ? '  ' + t + ' ' + vcDm_(lcAdd(w, i)) + ': ' + g.map(function (a) { return a.join('–'); }).join(', ') : ''; }).filter(String);
+    return n + ' (' + String(Math.round(p / 0.6) / 100).replace('.', ',') + ' giờ)\n' + (L.join('\n') || '  Không trực tuần này');
+  }).join('\n\n');
+  try { MailApp.sendEmail(to, 'Lịch văn phòng tuần ' + tuan + ': mọi người đã chọn xong', 'Tất cả nhân viên đã chọn ca tuần ' + tuan + '.\n\n' + body + '\n\nMở trang Văn phòng, mục Chọn ca tuần để chỉnh lại và chốt lịch:\n' + VC_LINK, { name: 'Peekaboo' }); }
+  catch (e) { return 'Chưa gửi được mail: ' + String(e && e.message || e).slice(0, 160); }
+  s.mail = vcLuc_(); vcSet_(w, s); return '';
+}
+function vc_(d) {
+  var err = vpRole_(d); if (err) return { ok: false, error: err };
+  var w = vcTuan_(d); if (!w) return { ok: false, error: 'Tuần này không mở để chọn ca.' };
+  return vcOut_(w, vcGet_(w), vcFile_(w));
+}
+function vcLuu_(d) {
+  var err = vpRole_(d); if (err) return { ok: false, error: err };
+  var w = vcTuan_(d), T = /^(0[7-9]|1\d|2[01]):(00|15|30|45)$/, g = {}, src = d.g || {}, bad = { ok: false, error: 'Giờ làm không hợp lệ.' }; if (!w) return { ok: false, error: 'Tuần này không mở để chọn ca.' };
+  for (var i = 0; i < 7; i++) {
+    var k = lcAdd(w, i), a = src[k]; if (a == null || (Array.isArray(a) && !a.length)) continue; if (!Array.isArray(a) || a.length > 5) return bad;
+    a = a.map(function (p) { return [String(p && p[0]), String(p && p[1])]; });
+    if (a.some(function (p, j) { return !T.test(p[0]) || !T.test(p[1]) || p[0] < '07:30' || p[1] > '21:15' || p[0] >= p[1] || (j && p[0] <= a[j - 1][1]); })) return bad; g[k] = a;
+  }
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    var s = vcGet_(w), f = vcFile_(w), ten = String(d.ten || ''), c = s.c[ten]; if (f.ten.indexOf(ten) < 0) return { ok: false, error: 'Không có tên này trong lịch văn phòng.' };
+    if (s.chot) return { ok: false, error: 'Lịch tuần này đã chốt. Muốn đổi thì báo admin mở lại.' };
+    if ((c ? c.v : 0) !== (+d.v || 0)) return { ok: false, error: 'Ca của ' + ten + ' vừa được sửa ở máy khác. Tải lại trang rồi làm lại nhé.' };
+    s.c[ten] = { g: g, x: d.xong ? vcLuc_() : '', v: (c ? c.v : 0) + 1 }; vcSet_(w, s);
+    return vcOut_(w, s, f, vcMail_(w, s, f));
+  } finally { lock.releaseLock(); }
+}
+/* mk: mật khẩu tài khoản Tổng, hỏi lại mỗi lần chốt hoặc mở lại */
+function vcChot_(d) {
+  var err = vpRole_(d); if (err) return { ok: false, error: err };
+  if (auth_({ gv: 'Tổng', pw: d.mk })) return { ok: false, error: 'Mật khẩu Tổng chưa đúng.' };
+  var w = vcTuan_(d); if (!w) return { ok: false, error: 'Tuần này không mở để chọn ca.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    var s = vcGet_(w), f = vcFile_(w), ch = [];
+    if (d.mo) { s.chot = ''; vcSet_(w, s); return vcOut_(w, s, f); }
+    if (s.chot) return { ok: false, error: 'Lịch tuần này đã chốt rồi.' };
+    var co = f.ten.filter(function (n) { return s.c[n]; }); if (!co.length) return { ok: false, error: 'Chưa có ai chọn ca.' };
+    /* ai chưa chọn thì giữ nguyên lịch đang có trong file; ngày đang OFF mà không chọn ca cũng giữ nguyên */
+    co.forEach(function (n) { for (var i = 0; i < 7; i++) {
+      var k = lcAdd(w, i), x = f.o[k + '|' + n] || null, g = s.c[n].g[k] || null; if (x && x.off != null && !g) continue; if (!x && !g) continue;
+      if (x && g && x.off == null && !!x.mau === !!f.thang[n] && JSON.stringify(x.g) === JSON.stringify(g)) continue;
+      ch.push({ d: k, ten: n, cu: vpSig_(x), moi: g ? { g: g, mau: 0, off: null } : null });
+    } });
+    if (ch.length) { err = vpGhi_('Tổng', 'Chốt lịch tuần ' + vcDm_(w) + ' – ' + vcDm_(lcAdd(w, 6)), ch); if (err) return { ok: false, error: err }; }
+    s.chot = vcLuc_(); vcSet_(w, s); return vcOut_(w, s, vcFile_(w));
+  } finally { lock.releaseLock(); }
 }

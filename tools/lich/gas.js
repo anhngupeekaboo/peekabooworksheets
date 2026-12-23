@@ -50,12 +50,13 @@ function make(now) {
   g.LockService = { getScriptLock: function () { return { waitLock: function () {}, tryLock: function () { return true; }, releaseLock: function () {} }; } };
   g.ContentService = { MimeType: { JSON: 'json' }, createTextOutput: function (t) { return { t: t, setMimeType: function () { return this; } }; } };
   g.Utilities = { formatDate: function (d, tz, f) { var q = function (n) { return ('0' + n).slice(-2); }; return f.replace('yyyy', d.getFullYear()).replace('MM', q(d.getMonth() + 1)).replace(/\bM\b/, d.getMonth() + 1).replace('dd', q(d.getDate())).replace('HH', q(d.getHours())).replace('mm', q(d.getMinutes())).replace('ss', q(d.getSeconds())); } };
+  var mail = []; g.MailApp = { sendEmail: function (a, b, c) { mail.push([a, b, c]); } };
   g.DriveApp = { getFileById: function () { throw new Error('không có Drive'); }, getFolderById: function () { throw new Error('không có Drive'); } };
   vm.createContext(g); vm.runInContext(fs.readFileSync(path.join(__dirname, '../../assign/apps-script.gs'), 'utf8'), g);
   var sec = (B[g.SECRET_ID] = new Book('BAO MAT')), a = sec.insertSheet('🔐 Tài khoản GV'); [['', ''], ['', ''], ['Tổng', 'thu'], ['Văn phòng', 'thu'], ['Doanh thu', 'thu'], ['Ms. Lan', 'thu']].forEach(function (r, i) { a.getRange(i + 1, 1, 1, 2).setValues([r]); });
   B[g.DSHS_ID] = new Book('DS HS'); var lich = (B[g.SCHED_ID] = new Book('LỊCH DẠY 2026(updated)'));
   var vp = (B[g.VP_ID] = new Book('LỊCH LÀM VIỆC TEAM VP'));
-  return { g: g, vp: vp, lich: lich, act: act, props: props, cache: cache, setNow: function (t) { T = t; }, post: function (o) { return JSON.parse(g.doPost({ postData: { contents: JSON.stringify(o) } }).t); }, list: function () { return JSON.parse(g.doGet({ parameter: { list: '1' } }).t); } };
+  return { mail: mail, pw: function (t, m) { for (var r = 1; r < 9; r++) if (a.get(r, 1) === t) a.getRange(r, 2).setValue(m); }, g: g, vp: vp, lich: lich, act: act, props: props, cache: cache, setNow: function (t) { T = t; }, post: function (o) { return JSON.parse(g.doPost({ postData: { contents: JSON.stringify(o) } }).t); }, list: function () { return JSON.parse(g.doGet({ parameter: { list: '1' } }).t); } };
 }
 /* tab tháng của Lịch văn phòng: mỗi ngày 5 cột, dòng 15 phút; ca = [[ngày, thứ tự người, [[vào, ra]], 'mau' nếu chỉ tô màu]] */
 var VPC = ['#00ff00', '#ff00ff', '#e06666', '#cfe2f3', '#ed7d31'], VPN = ['QUYNH', 'Ms Hoài', 'VY', 'V.ANH TA', 'N.ANH TA'];
@@ -66,4 +67,4 @@ function vpMonth(book, name, d0, n, ca) {
   (ca || []).forEach(function (c) { var k = Math.round((Date.parse(c[0]) - Date.parse(d0)) / 864e5); if (k < 0 || k >= n) return; var col = 2 + k * 5 + c[1]; c[2].forEach(function (g) { var a = (hm(g[0]) - 450) / 15 + 5, b = g[1] ? (hm(g[1]) - 450) / 15 + 5 : a; for (var r = a; r <= b; r++) s.f.bg[r + ',' + col] = VPC[c[1]]; if (!c[3]) { s.v[a + ',' + col] = hm(g[0]) / 1440; if (g[1]) s.v[b + ',' + col] = hm(g[1]) / 1440; } }); });
   return s;
 }
-module.exports = { vpMonth: vpMonth, make: make, month: month, CA: CA, CO: CO };
+module.exports = { VPN: VPN, vpMonth: vpMonth, make: make, month: month, CA: CA, CO: CO };

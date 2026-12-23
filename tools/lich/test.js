@@ -94,4 +94,26 @@ ok('lịch văn phòng: sửa ca, OFF, người lương tháng chỉ tô màu, t
 });
 ok('lịch văn phòng: hoàn tác trở về như cũ', function () { var r = call(v, { type: 'vp_undo', id: q.log[0].id }); assert(r.ok, r.error); var a = JSON.parse(dv(v)), b = JSON.parse(v0); assert.deepEqual(a[0], b[0]); assert.deepEqual(a[1], b[1]); assert(!call(v, { type: 'vp_undo', id: q.log[0].id }).ok); });
 ok('lịch văn phòng: ngày giáp tháng ghi cả 2 tab', function () { q = call(v, { type: 'vp' }); var r = call(v, { type: 'vp_save', ch: [put('2026-11-30', 'QUYNH', { g: [['15:00', '20:00']] })] }); assert(r.ok, r.error); assert.equal(v.vp.getSheetByName('THANG 11').get(35, 2 + 29 * 5), '15:00'); assert.equal(v.vp.getSheetByName('THANG 12').get(35, 2), '15:00'); });
+
+/* ---------- Chọn ca tuần ---------- */
+function vp(o) { return v.post(Object.assign({ gv: 'Văn phòng', pw: 'thu', tuan: '2026-12-28' }, o)); }
+var w = '2026-12-28', ngay = function (i) { return L.lcAdd(w, i); }, g1 = {}; g1[ngay(0)] = [['08:00', '11:30'], ['16:30', '21:00']]; g1[ngay(5)] = [['14:00', '17:30']];
+ok('chọn ca: lưu riêng, chưa đụng file; giờ sai, tuần khác, tên lạ không nhận', function () {
+  var f0 = dv(v), r = vp({ type: 'vc' }); assert(r.ok, r.error); assert.deepEqual(r.ten, G.VPN); assert.equal(v.post({ type: 'vc', gv: 'Văn phòng', pw: 'thu' }).tuan, w); assert(!v.post({ type: 'vc', gv: 'Ms. Lan', pw: 'thu' }).ok);
+  assert(!vp({ type: 'vc', tuan: '2026-12-29' }).ok); assert(!vp({ type: 'vc', tuan: '2026-12-14' }).ok); assert(!vp({ type: 'vc_luu', ten: 'AI ĐÓ', g: {} }).ok); var sai = {}; sai[ngay(1)] = [['14:05', '21:00']]; assert(!vp({ type: 'vc_luu', ten: 'VY', g: sai }).ok);
+  r = vp({ type: 'vc_luu', ten: 'V.ANH TA', g: g1, xong: 1 }); assert(r.ok, r.error); assert(r.c['V.ANH TA'].x); assert(!vp({ type: 'vc_luu', ten: 'V.ANH TA', g: {}, xong: 1 }).ok); assert.equal(dv(v), f0);
+});
+ok('chọn ca: đủ mọi người mới gửi mail, chỉ gửi 1 lần', function () {
+  var h = {}, r; h[ngay(1)] = [['08:00', '11:30']]; ['QUYNH', 'Ms Hoài', 'VY'].forEach(function (t) { r = vp({ type: 'vc_luu', ten: t, g: h, xong: 1 }); assert.equal(r.loi, ''); }); assert.equal(v.mail.length, 0);
+  r = vp({ type: 'vc_luu', ten: 'N.ANH TA', g: {}, xong: 1 }); assert(r.ok); assert.match(r.loi, /Chưa có Gmail/);
+  var c = v.act.insertSheet('⚙️ Cài đặt web'); c.appendRow(['Gmail nhận tin chọn ca', 'a@example.com, b@example.com']); r = vp({ type: 'vc_luu', ten: 'N.ANH TA', g: {}, xong: 1, v: 1 }); assert.equal(r.loi, ''); assert(r.mail); assert.equal(v.mail.length, 1); assert.equal(v.mail[0][0], 'a@example.com,b@example.com'); assert.match(v.mail[0][2], /V\.ANH TA \(11,5 giờ\)/); assert.match(v.mail[0][2], /Không trực/);
+  assert(vp({ type: 'vc_luu', ten: 'N.ANH TA', g: {}, xong: 1, v: 2 }).ok); assert.equal(v.mail.length, 1);
+});
+ok('chọn ca: chốt cần mật khẩu Tổng, ghi vào file, khoá lại, hoàn tác và mở lại được', function () {
+  var f0 = dv(v); v.pw('Tổng', 'khac'); assert(!vp({ type: 'vc_chot', mk: 'thu' }).ok); assert.equal(dv(v), f0); var r = vp({ type: 'vc_chot', mk: 'khac' }); assert(r.ok, r.error); assert(r.chot);
+  var K = function (i, t) { return r.file[ngay(i) + '|' + t]; }; assert.deepEqual(K(0, 'V.ANH TA').g, g1[w]); assert(!K(0, 'V.ANH TA').mau); assert.deepEqual(K(1, 'Ms Hoài').g, [['08:00', '11:30']]); assert(K(1, 'Ms Hoài').mau); assert(!K(2, 'Ms Hoài')); assert(!K(3, 'N.ANH TA'));
+  assert(!vp({ type: 'vc_luu', ten: 'VY', g: {}, v: 1 }).ok); assert(!vp({ type: 'vc_chot', mk: 'khac' }).ok);
+  var l = v.post({ type: 'vp', gv: 'Tổng', pw: 'khac' }); assert.match(l.log[0].viec, /^Chốt lịch tuần 28\/12/); r = v.post({ type: 'vp_undo', gv: 'Tổng', pw: 'khac', id: l.log[0].id }); assert(r.ok, r.error); assert(r.o.some(function (c) { return c.d === ngay(2) && c.ten === 'Ms Hoài'; }));
+  r = vp({ type: 'vc_chot', mk: 'khac', mo: 1 }); assert(r.ok); assert(!r.chot); assert(vp({ type: 'vc_luu', ten: 'VY', g: {}, v: 1 }).ok);
+});
 console.log(n + ' phần đều đạt');
