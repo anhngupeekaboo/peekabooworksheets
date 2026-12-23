@@ -145,6 +145,7 @@
   function paintResults(box) {
     var c = box._c, r = RES && RES[c.lop]; box.textContent = '';
     if (!r) return;
+    box.classList.add('has-kq');
     var d = r.d[r.d.length - 1];
     if (!d) { box.append(el('p', { class: 'nores' }, ['Chưa có bài tập được giao'])); return; }
     var idx = Object.keys(d.m), done = idx.length, tot = r.s.length, miss = r.s.filter(function (_, i) { return !d.m[i]; });
@@ -191,9 +192,16 @@
     document.body.append(d); d.showModal(); var tb = d.querySelector('.tb'); tb.scrollLeft = tb.scrollWidth;
   }
   /* bấm tên lớp trên ô lớp → bảng điểm của lớp */
+  /* bấm vào ô lớp (chỗ không phải nút / link) → danh sách học sinh + bảng điểm của lớp */
   document.addEventListener('click', function (e) {
-    var h = e.target.closest && e.target.closest('.cc h3'), b = h && h.closest('.cc').querySelector('.res.has-kq');
-    if (b && RES && RES[b._c.lop]) table(b._c, RES[b._c.lop]);
+    if (!e.target.closest || e.target.closest('a,button,select,input,label,dialog,.leg')) return;
+    var cc = e.target.closest('.cc'), b = cc && cc.querySelector('.res'); if (!b || !b._c) return;
+    var c = b._c, r = RES && RES[c.lop];
+    if (r) return table(c, r);
+    var d = el('dialog', { class: 'dlg' }), no = el('button', { class: 'pill', type: 'button' }, ['✕ Close']);
+    no.onclick = function () { d.close(); }; d.addEventListener('close', function () { d.remove(); });
+    d.append(el('div', { class: 'hd2' }, [el('h2', {}, [c.lop]), no]), el('p', {}, [RES ? 'No students or homework results for this class yet.' : 'Homework results are still loading. Please try again in a moment.']));
+    document.body.append(d); d.showModal();
   });
   function resBox(c) { var b = el('div', { class: 'res' }); b._c = c; paintResults(b); return b; }
   function loadResults(ep, gv, pw) {
@@ -216,7 +224,7 @@
       '.kq1 .sub{color:#5B5F80;font-weight:700;margin:0 0 12px}.kq1s{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}.kq1s>div{background:#F4F6FF;border-radius:16px;padding:10px 14px}.kq1s b{display:block;font:800 26px "Baloo 2",Nunito,sans-serif;color:#33479C}.kq1s small{font-weight:700;color:#5B5F80;font-size:13px}' +
       '.kq1 table{border-collapse:separate;border-spacing:4px}.kq1 td{border-radius:10px;font-weight:800;text-align:center;padding:7px 8px}.kq1 td.kg{background:#CDEBD9;color:#12512F}.kq1 td.ky{background:#FFE88A;color:#4A3A00}.kq1 td.kr{background:#FBD0CC;color:#8A1B12}.kq1 td.kn{background:#fff;color:#9a9db3;box-shadow:inset 0 0 0 2px #D5D7E2}.kq1 td small,.kq1 td em{display:block;font-size:11px;font-weight:700;font-style:normal;opacity:.8}' +
       '.kq1l{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;color:#5B5F80;font-weight:700;font-size:14px}.kq1l i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-3px}.kq1l .kg{background:#CDEBD9}.kq1l .ky{background:#FFE88A}.kq1l .kr{background:#FBD0CC}.kq1l .kn{background:#fff;box-shadow:inset 0 0 0 2px #D5D7E2}@media(max-width:700px){.kq1s{grid-template-columns:1fr 1fr}}' +
-      '.cc:has(.res.has-kq) h3{cursor:pointer}.cc:has(.res.has-kq) h3:hover{text-decoration:underline}' +
+      '.cc:has(.res){cursor:pointer}.cc:has(.res.has-kq) h3:hover{text-decoration:underline}' +
       '.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}.st3>div{background:rgba(255,255,255,.75);border-radius:10px;padding:6px 4px;text-align:center}.st3 b{display:block;font-size:17px;color:#33304a}.st3 small{display:block;font-size:11px;color:#8a7d55;line-height:1.2}' +
       '.st3b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mini{font:800 12.5px/1 "Nunito",system-ui,sans-serif;border:2px solid #33479C;background:#fff;color:#33479C;border-radius:99px;padding:6px 10px;cursor:pointer}.mini.warm{background:#F5931E;border-color:#F5931E;color:#fff}' +
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
