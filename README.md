@@ -130,6 +130,8 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 
 **Luyện Cambridge / Tự học ở nhà:** hai thẻ `PKC.study()` trong `giaovien/cls.js`; `lesson-plan/` và `office/` có thêm copy link, mã QR và poster (`share/`; poster tự học dựng bằng `tools/theme/poster.py`).
 
+**Lộ trình KET, PET 2026 (Prepare, lộ trình cũ):** thư mục `ket-a-2026-day…` đến `pet-c-2026-day…`, lesson plan `lesson-plan/<cấp>-2026.html`, nhãn xám 2026 trên thẻ cấp độ và thẻ lớp (danh sách lớp: `Y26` trong `giaovien/cls.js`). Cách dựng: `tools/prepare2026/README.md`.
+
 **Trang lesson plan của Flyers C, GRF, KET, PET A** sinh từ `python3 kids/_src/lpweb_extra.py`. Script tìm thư mục theo tiền tố của cấp (`grf-movers-a-day…`); Day nằm ở thư mục tên khác phải khai trong `EXTRA`, bài chỉ gửi sau khi thi thì khai trong `AFTER`. Nút Lesson plan trên thẻ lớp chỉ hiện cho cấp có trong `LPW` (`giaovien/index.html`).
 - Link Mock Test trong lesson plan: khai báo Day → số đề ở `kids/_src/mock.py` (chỉ link, không bao giờ ghi mật khẩu), rồi chạy lại `python3 kids/_src/lpweb.py`.
 

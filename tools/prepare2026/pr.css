@@ -1,0 +1,41 @@
+/* pr.css – bài KET / PET 2026 */
+.psg{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.75;font-size:calc(17px*var(--z,1))}
+.psg h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e}.psg p{margin:0 0 10px}
+.pr-q{flex:1;min-width:0;line-height:1.7}
+.pr-ntc{display:block;max-width:440px;background:#fff;border:2px solid #33479e;border-radius:12px;padding:10px 14px;margin:2px 0 8px;font-weight:700;white-space:pre-line;box-shadow:0 3px 0 #dfe5fb}
+.pr-note{background:#fff;border:2px dashed #9fbdf0;border-radius:14px;padding:10px 14px;margin:8px 0;line-height:1.6}
+.pr-au{width:100%;max-width:440px;height:40px;display:block;margin:4px 0 8px}
+.pr-top{position:sticky;top:0;z-index:4;background:#fff;border:2px solid #a8e6d2;border-radius:14px;padding:8px 12px;margin:0 0 10px}
+.pr-g{display:flex;gap:8px;align-items:flex-start}.pr-g .gn,.pr-g .gno{display:none}
+.pr-slot{display:inline-flex;min-width:96px;min-height:34px;padding:2px 10px;margin:2px 4px;vertical-align:middle;align-items:center;gap:6px}
+.pr-ans:not(:empty){margin-left:4px}
+.pr-bank{position:sticky;top:0;z-index:4;max-height:34vh;overflow:auto}
+.pr-cz{display:inline-flex;align-items:center;gap:6px;border:2px solid #7db8f0;border-radius:10px;background:#fff;color:#33304a;font:800 .95em Nunito,sans-serif;padding:2px 10px 2px 3px;margin:1px 3px;cursor:pointer;vertical-align:middle}
+.pr-cz b{background:#33479e;color:#fff;border-radius:7px;padding:1px 7px;font-size:.85em}.pr-cz.on{background:#eef6ff}
+.pr-cz.ok,.pr-cz.right{border-color:#1f9a55;background:#e3f7ea}.pr-cz.bad{border-color:#d9405e;background:#ffe8ee}
+.pr-many{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pr-uj .chip{margin:3px}
+.pr-wr{width:100%;min-height:210px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}
+.pr-model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0;white-space:pre-line}
+.pr-script{background:#f3fbf7;border:2px solid #a8e6d2;border-radius:14px;padding:10px 16px;margin:12px 0;line-height:1.6}.pr-script p{margin:4px 0}
+/* hai khung kéo riêng */
+body.pr-split .ws-top,body.pr-split .top{display:none}
+body.pr-split .wrap{padding-top:6px}
+.sp{--s:.5;display:flex;flex-direction:column;height:max(330px,calc(100vh - var(--off,150px)));height:max(330px,calc(100dvh - var(--off,150px)))}
+.spa,.spb{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;border:2px solid #f2e3a6;border-radius:16px;background:#fff;padding:8px 12px}
+.spa{flex:var(--s) 1 0;background:#fffdf4}.spa .psg{border:0;background:none;padding:0;margin:0}.spb{flex:calc(1 - var(--s)) 1 0}
+.spa h2{margin:0 0 6px;font-size:18px}
+.spg{flex:0 0 22px;display:grid;place-items:center;cursor:row-resize;touch-action:none}.spg i{width:64px;height:7px;border-radius:9px;background:#32469d}
+.spbar{position:sticky;bottom:0;z-index:6;padding:6px 8px;margin-top:6px;background:#fff1c2;border-radius:14px}
+.spbar .sbar{margin:0;padding:4px 6px;box-shadow:none;border:0;background:none;position:static}
+.spbar .msg:empty{display:none}
+@media (max-width:899px){.spbar .stage,.spbar .msg{font-size:12.5px;margin:2px 0}.spbar .btn{font-size:14px;padding:7px 12px}.spbar .pill{font-size:12px;padding:2px 8px}.spbar .scores{flex-wrap:nowrap}}
+@media (min-width:900px){.sp{flex-direction:row}.spg{flex:0 0 20px;cursor:col-resize}.spg i{width:7px;height:64px}body.pr-split .wrap,body.pr-split .page{max-width:1240px}}
+@media print{.sp{height:auto;display:block}.spa,.spb{overflow:visible}.spg,.spbar{display:none}.pr-top,.pr-bank{position:static}}
+/* bài nối từ trên điện thoại: khung chọn không đẩy trang tràn ngang */
+.ow-mlist,.ow-mrow>*{min-width:0;max-width:100%}.ow-mrow{overflow-wrap:anywhere}
+@media (max-width:560px){.ow-mrow{grid-template-columns:minmax(0,1fr)!important}.ow-mrow select{width:100%;max-width:100%}}
+h2 .tag{flex:none;white-space:nowrap}
+body.pr-split .ws-pinb{display:none!important}   /* bài đọc đã có khung riêng, không cần nút Ghim bài đọc */
+@media (max-width:899px){.spbar{padding:4px 6px 4px 56px}.spbar .sbar{flex-wrap:nowrap;gap:6px}.spbar .sbar .msg{display:none}.spbar .btns{flex-wrap:nowrap;gap:6px;margin-left:auto}}
+@media (max-width:480px){.zoom #zv,.zoom #zreset{display:none}.zbar a.home{overflow:hidden;text-overflow:ellipsis}}
