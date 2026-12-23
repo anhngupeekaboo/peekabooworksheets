@@ -22,12 +22,12 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;g
 .nav{flex:none;display:flex;align-items:center;gap:12px}#no{min-width:64px;text-align:center}
 .v{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.v:empty{display:none}.v a{display:inline-flex;align-items:center;background:#E8412C;color:#fff;text-decoration:none}
 [hidden]{display:none!important}
-@media(max-width:600px){h1{font-size:16px}header{padding:8px 10px;gap:8px}button{padding:0 14px}main{padding:8px}}
+@media(max-width:600px){h1{font-size:16px}header{padding:8px 10px;gap:8px}header img{display:none}button{padding:0 14px}main{padding:8px}}
 @media(max-height:480px){header{padding:4px 10px}header img{height:32px}main{padding:6px;gap:6px}.v{display:none}}
 </style>
 </head>
 <body>
-<header><img src="../../superkids/assets/logo-icon.png" alt="Peekaboo"><h1 id="t">Đang mở…</h1><button type="button" id="fs">Toàn màn hình</button></header>
+<header><button type="button" id="bk">← Quay lại</button><img src="../../superkids/assets/logo-icon.png" alt="Peekaboo"><h1 id="t">Đang mở…</h1><button type="button" id="fs">Toàn màn hình</button></header>
 <main>
 <div id="stage"><img id="im" alt="" hidden></div>
 <div class="nav" id="nav" hidden><button type="button" id="pv">← Trước</button><span id="no" aria-live="polite"></span><button type="button" id="nx">Tiếp →</button></div>
@@ -44,6 +44,16 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;g
     if (+location.hash.slice(1) !== n && (n > 1 || location.hash)) history.replaceState(null, '', '#' + n);
     if (n < D.n) new Image().src = src(n + 1);
   }
+  /* ← Quay lại: đóng khung nếu đang phủ trên trang bài; mở riêng thì về trang trước, đóng tab, hoặc về bài cô giao gần nhất */
+  var framed = window !== window.top;
+  function back() {
+    if (framed) return parent.postMessage('pk-slide-close', location.origin);
+    if (history.length > 1) return history.back();
+    window.close();
+    setTimeout(function () { var L = []; try { L = JSON.parse(localStorage.getItem('pka-my')) || []; } catch (e) {} location.href = L[0] && (L[0].href || L[0].r) || '../../'; }, 300);
+  }
+  $('bk').onclick = back;
+  if (framed) document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.fullscreenElement) back(); });
   fetch('data.json?v=1').then(function (r) { return r.json(); }).then(function (j) {
     D = Object.prototype.hasOwnProperty.call(j.decks, key) ? j.decks[key] : null;
     if (!D) { $('t').textContent = 'Chưa có poster hoặc slide cho bài này'; $('fs').hidden = true; return; }
@@ -68,6 +78,5 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;g
 })();
 </script>
 <script src="../../assign/drive-view.js?v=1"></script>
-<script src="../../assign/back.js?v=1" defer></script>
 </body>
 </html>
