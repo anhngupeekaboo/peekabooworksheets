@@ -19,13 +19,13 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
 td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
-NAV = [('Home', '../'), ('Teaching Map', './'), ('Kids exercises', '../kids/'), ('Teachers', '../giaovien/')]
+NAV = [('Home', '../'), ('Teachers', '../giaovien/')]  # bỏ Teaching Map, Kids exercises theo yêu cầu
 BOO = '../theme/boo/plan.png'
 FOOT = '''<footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>'''
 
 
 def page(title, body, css=''):
-    nav = ''.join(f'<a{' class="on"' if i == 1 else ''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
+    nav = ''.join(f'<a{''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
     return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
             f'<link rel="stylesheet" href="../theme/cam.css?v=4">{"<style>" + css + "</style>" if css else ""}</head><body>'
