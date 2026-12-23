@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../giaovien/cls.js?v=18"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=7"></script>
+<script src="../assign/pw.js?v=1"></script><script src="../giaovien/cls.js?v=18"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=7"></script>
 <script src="../office/pnx.js?v=2"></script>
 <script src="../office/ten-vp.js?v=1"></script>
 <script src="../office/center.js?v=11"></script>
@@ -49,7 +49,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: u, pw: p }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : 'Wrong password.'; return; }
+        if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : /^Sai tên/.test(j.error) ? 'Wrong password. Tap 👁 to see what you typed.' : 'The server is busy. Please try again in a minute.'; return; }
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
         if (back) { location.replace('/peekaboolessonplan/'); return; }   /* vào từ nút Center login của trang danh sách lesson plan */
