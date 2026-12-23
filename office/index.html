@@ -23,6 +23,7 @@
 <script src="../giaovien/cls.js?v=11"></script><script src="../assign/teach.js?v=1"></script><script src="board.js?v=1"></script>
 <script src="../office/pnx.js?v=2"></script>
 <script src="lich-core.js?v=1"></script><script src="lich.js?v=1"></script><script src="lichvp.js?v=1"></script>
+<script src="kq.js?v=1"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -42,7 +43,7 @@
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
         if (back) { location.replace('../lesson-plan/'); return; }
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; tabs(u, p); PKPnx(EP, u, p); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); tabs(u, p); PKPnx(EP, u, p); PKKq.nav(wb, { classes: x[0].classes, EP: EP, u: u, p: p }); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
@@ -58,7 +59,7 @@
       };
       return b;
     });
-    wb.firstChild.prepend(el('div', { class: 'flt', role: 'group', 'aria-label': 'Mục', style: 'margin:0 auto 0 0' }, bs)); wb.firstChild.style.alignItems = 'flex-start'; [].forEach.call(wb.firstChild.querySelectorAll('.pill'), function (b) { b.style.whiteSpace = 'nowrap'; }); wb.append(ds[1], ds[2]);
+    wb.firstChild.prepend(el('div', { class: 'flt', role: 'group', 'aria-label': 'Mục', style: 'margin:0 auto 0 0' }, bs)); wb.firstChild.style.alignItems = 'flex-start'; [].forEach.call(wb.firstChild.querySelectorAll('.pill'), function (b) { b.style.whiteSpace = 'nowrap'; b.style.flexShrink = 0; }); wb.append(ds[1], ds[2]);
   }
   function out() { sessionStorage.removeItem(OF); sessionStorage.removeItem(TK); }
   function slugOf(c) { return String(c.lop).toUpperCase().replace(/(\b[A-D])\d+\b.*$/, '$1').trim().toLowerCase().replace(/\s+/g, '-'); }
