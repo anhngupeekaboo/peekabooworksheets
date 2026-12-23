@@ -17,6 +17,9 @@
   function session() { try { return !!(sessionStorage.getItem('pk-office') || sessionStorage.getItem('pk-portal')); } catch (e) { return false; } }
   function rel(u) { return u.origin === location.origin && u.pathname.indexOf(ROOT) === 0 ? u.pathname.slice(ROOT.length) : null; }
   function isStaff(u) { var r = rel(u); return r !== null ? STAFF.test(r) : u.origin === location.origin && /^\/peekaboo(teacher|office|dashboard)\/?$/.test(u.pathname); }
+  /* tài khoản giáo viên và văn phòng (Dashboard vẫn mở được): không mở trang danh sách Teaching Map (lesson-plan/) và Kids exercises (kids/), về My classes */
+  function teacher() { return /peekaboo(teacher|office)|\/(giaovien|office)\//.test(location.pathname); }
+  function blocked(u) { var r = rel(u); return r !== null && teacher() && /^(lesson-plan|kids)\/(index\.html)?$/.test(r); }
   function cur() { try { var l = fr.contentWindow.location; return /^http/.test(l.href) ? l : null; } catch (e) { return null; } }
 
   /* phiếu nhận xét đang viết dở: hỏi trước khi đóng, giống khi rời trang */
@@ -52,7 +55,7 @@
   function fromHash() {
     var m = /^#\/(.+)$/.exec(location.hash); if (!m) return null;
     var u; try { u = new URL(SITE + m[1]); } catch (e) { return null; }
-    return rel(u) === null || isStaff(u) ? null : u;
+    return rel(u) === null || isStaff(u) || blocked(u) ? null : u;
   }
   window.addEventListener('popstate', function () {
     var u = fromHash();
@@ -76,7 +79,7 @@
     u = new URL(a.href);
     var dlg = !atTop && !inBox && W.frameElement && W.frameElement.closest('dialog');   /* khung nổi Report cards của Office: về Office = đóng khung */
     if (dlg && (isStaff(u) || rel(u) === '')) { e.preventDefault(); dlg.close(); return; }
-    if (isStaff(u)) { if (atTop || inBox) { e.preventDefault(); goHome(); } return; }
+    if (isStaff(u) || blocked(u)) { if (atTop || inBox) { e.preventDefault(); goHome(); } return; }
     if (rel(u) === null) { if (a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener'; } return; }
     if (FILE.test(u.pathname)) return;
     if (u.searchParams.has('b') || u.searchParams.has('giao')) { a.target = '_blank'; a.rel = 'noopener'; return; }
@@ -101,7 +104,7 @@
     if (signed && !session()) { history.replaceState(null, '', TOP); location.reload(); return; }   /* bấm Thoát ở trang con */
     signed = signed || session();
     var l = cur(); if (!l) return;
-    if (isStaff(l)) { goHome(); return; }
+    if (isStaff(l) || blocked(l)) { goHome(); return; }
     if (rel(l) === null) return;
     var t = fr.contentDocument.title || ''; if (cap.textContent !== t) { cap.textContent = t; document.title = t || title; }
     if (!wait && fr.contentDocument.readyState !== 'loading' && location.href !== mark(l)) history.replaceState({ pks: 1 }, '', mark(l));
