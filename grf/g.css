@@ -50,3 +50,8 @@
 @media (max-width:700px){.d4.three3{grid-template-columns:repeat(2,minmax(0,1fr))}.d4.three3 .g-num{font-size:44px}.d4 .slot{min-width:90px}.g-bin{padding:6px}}
 .d4 .q.np .ow-q{padding:0 36px;min-height:34px;justify-content:center}.d4 .q.np .mark{position:static;display:block;text-align:center}.d4 .q.np .mark:empty{display:none}
 @media (max-width:700px){.d4 .q.np .ow-q{padding:0 0 0 34px}}
+.d4 .gap{max-width:100%;box-sizing:border-box}
+.d4 .q .opts.pics.p4{grid-template-columns:repeat(4,minmax(0,1fr))}.opt.pic{align-self:stretch;display:flex;align-items:center;justify-content:center}
+.opt.pic .g-many{width:100%;flex-wrap:nowrap}.opt.pic .g-many img,.opt.pic .g-many.n2 img{flex:1 1 0;min-width:0;width:0;height:auto;aspect-ratio:1}
+.d4.three3 .g-many{width:100%}.d4.three3 .g-many img{height:auto;aspect-ratio:1;width:30%}.d4.three3 .g-many.n2 img,.d4.three3 .g-many.n4 img{width:44%}
+@media (max-width:700px){.d4 .q .opts.pics.p4{grid-template-columns:repeat(2,minmax(0,1fr))}.d4.three3 .g-many{padding-top:30px}}

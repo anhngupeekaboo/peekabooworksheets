@@ -164,7 +164,7 @@ FO=[('banana','banana','quả chuối'),('orange','orange','quả cam'),('lemon*
  ('potato','potato','củ khoai tây'),('carrot','carrot','củ cà rốt'),('onion','onion','củ hành tây'),('tomato','tomato','quả cà chua'),('pie','pie','bánh nướng nhân'),('egg*2','eggs','những quả trứng'),('sausages','sausages','xúc xích'),('fish-plate','fish','món cá'),
  ('meat','meat','thịt'),('burger*2','burgers','những cái bánh kẹp'),('chips','chips','khoai tây chiên'),('meatballs','meatballs','thịt viên')]
 def PICK(cards,i,step=5):
-    p,w,_=cards[i];n=len(cards);return dict(q=w,o=[{'p':p}]+[{'p':cards[(i+step*k)%n][0]} for k in (1,2,3)],say=w)
+    p,w,_=cards[i];n=len(cards);m='*2' if p.endswith('*2') else '';return dict(q=w,o=[{'p':p}]+[{'p':cards[(i+step*k)%n][0].split('*')[0]+m} for k in (1,2,3)],say=w)
 day('11',['day11'],
  ('Food flashcards','Flashcards','🍌','Nhìn tranh, đọc to tên món ăn, bấm vào thẻ để lật và nghe. Sau đó chơi lật thẻ tìm cặp.',[{'t':'flash','cards':[list(c) for c in FO]},{'t':'pairs','h':'Trò chơi: lật thẻ tìm cặp','cards':[[p,w] for p,w,_ in FO[12:20]]}]),
  ('Find the right food','Matching','🔎','Đọc hoặc nghe từ, rồi chọn đúng tranh.',[{'t':'choice','items':[PICK(FO,i) for i in range(28)]}]),

@@ -36,7 +36,7 @@ const T={
    const bs=ord.map((o,j)=>{const B=h('button',{class:'opt'+(o.p?' pic':''),type:'button','aria-pressed':'false'},o.p?pic(o.p):[h('b',{},'ABCD'[j]),h('span',{},o)]);
     if(o.p)B.setAttribute('aria-label','Tranh '+'ABCD'[j]);B.k=key(o);B.onclick=()=>{if(it.locked)return;sel=B;up()};return B});
    const up=()=>{bs.forEach(B=>B.setAttribute('aria-pressed',B===sel));if(bl)bl.textContent=sel?sel.k:''};
-   s.el.append(h('div',{class:'opts'+(ord.some(o=>o.p)?' pics':'')+(ord.length===2?' two2':'')},bs),s.fb);
+   s.el.append(h('div',{class:'opts'+(ord.some(o=>o.p)?' pics'+(ord.length===4?' p4':''):'')+(ord.length===2?' two2':'')},bs),s.fb);
    const it={ok:false,locked:false,el:s.el,answered:()=>!!sel,correct:()=>!!sel&&sel.k===right,focus:s.focus,mark:s.mark,lock:v=>{it.locked=v;bs.forEach(B=>B.disabled=v)},
     retry:()=>{sel=null;up();s.clear()},reveal:()=>{bs.forEach(B=>{B.classList.toggle('right',B.k===right);B.classList.toggle('wrong',B===sel&&B.k!==right)});const i=bs.findIndex(B=>B.k===right);s.show(ord[i].p?'tranh '+'ABCD'[i]:x.q&&x.q.includes('_')?x.q.replace('_','<u>'+right+'</u>'):right)},
     reset:()=>{sel=null;up();s.clear();it.ok=false;it.lock(false);s.fb.hidden=true;bs.forEach(B=>B.classList.remove('right','wrong'))}};return it})},
