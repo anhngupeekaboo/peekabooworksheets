@@ -8,14 +8,14 @@
   var CSS = '.lc{margin:16px 0 30px;color:#22264A}.lc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}.lc-top>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}' +
     '.lc h2{font-size:24px;color:#33479C;margin:0 4px}.lc-b{font:800 15px/1.2 Nunito,sans-serif;border:2px solid #33479C;background:#fff;color:#33479C;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}.lc-b:hover{background:#FFF1C2}.lc-b.on{background:#33479C;color:#fff}.lc-b.red{border-color:#c0392b;color:#c0392b}.lc-b.red.on{background:#c0392b;color:#fff}.lc-b:disabled{opacity:.45;cursor:default}' +
     '.lc-leg{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}.lc-leg button{all:unset;cursor:pointer;font-weight:800;font-size:14.5px;padding:4px 10px;border-radius:999px;border:2px solid transparent}.lc-leg button[aria-pressed=true]{border-color:currentColor;background:#fffbea}' +
-    '.lc-note{font-size:14px;font-weight:700;color:#6b6140;margin:0 0 8px}.lc-err{color:#c0392b;font-weight:800;margin:8px 0}.lc-scroll{overflow-x:auto;background:#fff;border:2px solid #f1dfa0;border-radius:18px}' +
-    '.lc table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1040px}.lc th{background:#fff3c4;padding:6px 4px;font-size:15px;text-align:center;color:#33479C}.lc th small{display:block;font-size:12.5px;color:#6b6140;font-weight:700}.lc tr>th:first-child{width:58px;font-size:13px;position:sticky;left:0;z-index:2}.lc th.td{background:#FFD84D}.lc th button{all:unset;cursor:pointer;display:block;width:100%}.lc th button:hover{text-decoration:underline}' +
+    '.lc-note{font-size:14px;font-weight:700;color:#6b6140;margin:0 0 8px}.lc-err{color:#c0392b;font-weight:800;margin:8px 0}.lc-dau{position:sticky;top:var(--dinh2,0);z-index:4;overflow:hidden;background:#fff;border:2px solid #f1dfa0;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 4px 8px -4px rgba(34,38,74,.25)}.lc-scroll{overflow-x:auto;background:#fff;border:2px solid #f1dfa0;border-top:0;border-radius:0 0 18px 18px}.lc .lc-dy{position:sticky;top:var(--dinh,0);z-index:4;background:#FFF9DE;padding-top:6px}' +
+    '.lc table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1040px}.lc th{background:#fff3c4;padding:6px 4px;font-size:15px;text-align:center;color:#33479C}.lc th small{display:block;font-size:12.5px;color:#6b6140;font-weight:700}.lc tr>th:first-child{width:58px;font-size:13px;position:sticky;left:0;z-index:2;box-shadow:-3px 0 0 #fff}.lc th.td{background:#FFD84D}.lc th button{all:unset;cursor:pointer;display:block;width:100%}.lc th button:hover{text-decoration:underline}' +
     '.lc td{vertical-align:top;padding:4px;border:1px solid #f4ecd0}.lc td.td{background:#fffbea}.lc td.ng,.lc th.ng{background:repeating-linear-gradient(135deg,#f3f3f3,#f3f3f3 8px,#e9e9e9 8px,#e9e9e9 16px)}' +
     '.lc-c{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:10px;padding:5px 7px;margin:0 0 4px;border-left:5px solid;line-height:1.22;color:#22264A}.lc-c:hover{filter:brightness(.96)}.lc-c:focus-visible,.lc-g:focus-visible{outline:3px solid #F7921D}.lc-c b{display:block;font-size:13.5px}.lc-c span{display:block;font-size:12px;font-weight:700}.lc-c em{display:inline-block;font-style:normal;font-size:11px;font-weight:800;border-radius:6px;padding:0 5px;margin-top:2px;background:#e74c3c;color:#fff}.lc-c em.m{background:#FFD84D;color:#5b3a00}.lc-c em.w{background:#fff;color:#c0392b;border:1px solid #c0392b}' +
     '.lc-c.off{background:#eee!important;border-color:#b5b5b5!important;color:#6f6f6f}.lc-c.off b,.lc-c.off span{text-decoration:line-through}.lc-c.off em{background:#8a8a8a;text-decoration:none}' +
     '.lc-g{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:1.5px dashed #e3d9b4;border-radius:10px;padding:4px 6px;font-size:11.5px;line-height:1.25;color:#8f8667;font-weight:600}.lc-g:hover{border-color:#33479C;color:#33479C;background:#fff}' +
     /* lưới giống file: 2 cột Time, cột phòng, vạch hồng giữa các ca */
-    '.lcf{font-family:Nunito,sans-serif}.lc table.lcf{min-width:1110px}.lcf .t{width:50px}.lcf .p{width:30px}.lc .lcf th,.lc .lcf tr>th:first-child{width:auto;color:#c2455a;background:#fffdf6;border:1px solid #d8d0bd;font-size:15px;padding:4px 1px}.lc .lcf .h th{background:#d5e6fd}.lc .lcf .h th.y{background:#fff0b5}.lc .lcf .h th.td{background:#c4f0cd;color:#1d5b2f}.lc .lcf .h th small{color:inherit;font-size:13px}.lc .lcf .h th.ng{background:#d9d9d9;color:#444}.lc .lcf th.t1,.lc .lcf th.t2{position:sticky;z-index:2}.lc .lcf th.t1,.lc .lcf th.t2{box-shadow:inset -1px -1px #d8d0bd}.lc .lcf th.bu{font-size:12px;position:sticky;left:0;z-index:2}.lc .lcf th.t1{left:0}.lc .lcf th.t2{left:50px}' +
+    '.lcf{font-family:Nunito,sans-serif}.lc table.lcf{min-width:1110px}.lcf .t{width:50px}.lcf .p{width:30px}.lc .lcf th,.lc .lcf tr>th:first-child{width:auto;color:#c2455a;background:#fffdf6;border:1px solid #d8d0bd;font-size:15px;padding:4px 1px}.lc .lcf .h th{background:#d5e6fd}.lc .lcf .h th.y{background:#fff0b5}.lc .lcf .h th.td{background:#c4f0cd;color:#1d5b2f}.lc .lcf .h th small{color:inherit;font-size:13px}.lc .lcf .h th.ng{background:#d9d9d9;color:#444}.lc .lcf th.t1,.lc .lcf th.t2{position:sticky;z-index:2}.lc .lcf th.t1,.lc .lcf th.t2{box-shadow:inset -1px -1px #d8d0bd,-3px 0 0 #fffdf6}.lc .lcf th.bu{font-size:12px;position:sticky;left:0;z-index:2}.lc .lcf th.t1{left:0}.lc .lcf th.t2{left:50px}' +
     '.lc .lcf td{border:1px solid #d8d0bd;padding:0;vertical-align:middle;text-align:center;background:#fff}.lc .lcf td.x:hover{filter:brightness(.95)}.lc .lcf td.p{font-size:13px;font-weight:700;color:#000}.lc .lcf td.ng{background:#eee}.lc .lcf tr.br td{background:#f7c9d3;height:8px;border-color:#f7c9d3}.lcf .lc-c{border:0;border-radius:0;background:none;margin:0;padding:3px 4px;text-align:center;color:#000;line-height:1.2;overflow-wrap:anywhere}.lcf .lc-c b,.lcf .lc-c span{font-size:13px;font-weight:700}.lcf .lc-c em{font-family:Nunito,sans-serif}.lcf .lc-c.off{background:none!important;color:#666}.lcf .lc-c.off em{background:#666}.lcf .lc-g{border:0;border-radius:0;text-align:center;font-size:12px;padding:5px 3px;color:#757575}.lc-leg i{display:inline-block;width:15px;height:15px;border:1px solid #b9b3a5;border-radius:5px;margin-right:6px;vertical-align:-2px}' +
     /* nút đổi kiểu xem + 3 kiểu: theo cô, theo phòng, danh sách */
     '.lc-v{display:flex;flex-wrap:wrap;gap:0;margin:0 0 10px}.lc-v button{all:unset;cursor:pointer;font-weight:800;font-size:14.5px;padding:7px 14px;border:2px solid #33479C;margin-left:-2px;background:#fff;color:#33479C}.lc-v button:first-child{border-radius:999px 0 0 999px;margin:0}.lc-v button:last-child{border-radius:0 999px 999px 0}.lc-v button[aria-pressed=true]{background:#33479C;color:#fff}.lc-v button:focus-visible,.lc-dy button:focus-visible{outline:3px solid #F7921D}' +
@@ -79,7 +79,7 @@
       box.append(el('div', { class: 'lc-v', role: 'group', 'aria-label': 'Kiểu xem' }, KIEU.map(function (k) { return el('button', { type: 'button', 'aria-pressed': String(V === k[0]), onclick: function () { V = k[0]; try { localStorage.setItem('pk_lich_kieu', V); } catch (e) {} paint(); } }, [k[1]]); })));
       box.append(el('div', { class: 'lc-leg' }, [''].concat(names).map(function (g) { return el('button', { type: 'button', 'aria-pressed': String(gvSel === g), onclick: function () { gvSel = g; paint(); } }, [g ? el('i', { style: 'background:' + gvCol(g) }) : null, g ? gvShow(g) : 'Tất cả']); })),
         el('p', { class: 'lc-note' }, ['Bấm vào một lớp để sửa hoặc cho OFF. Bấm ô chữ mờ để thêm lớp. Lịch đã có đến ' + dm(S.den) + ', mỗi tuần web tự thêm 1 tuần mới.']));
-      ({ file: xemFile, co: xemCo, phong: xemPhong, ds: xemDs })[V](days);
+      ({ file: xemFile, co: xemCo, phong: xemPhong, ds: xemDs })[V](days); dinh();
     }
     /* các lớp của ngày d trong ca (đã lọc theo cô đang chọn) */
     function lop(d, ca) { return S.o.filter(function (c) { return c.d === d && c.r >= ca.r0 && c.r <= ca.r1 && String(c.t).trim() && (!gvSel || same(lcParse(c.t).gv, gvSel)); }); }
@@ -110,9 +110,16 @@
     }
     function gop(a) { return a.filter(Boolean).join(' · '); }
     function bang(head, rows) {
-      var sc = el('div', { class: 'lc-scroll' }, [el('table', { class: 'lct' }, [head].concat(rows))]), td; box.append(sc);
-      if ((td = sc.querySelector('th.td'))) sc.scrollLeft = td.offsetLeft - 108;
+      cuon('lct', null, head, rows, 108);
     }
+    /* thanh thứ + ngày nằm ở bảng riêng, đứng yên dưới thanh đầu trang khi kéo dọc, chạy theo bảng khi kéo ngang */
+    function cuon(loai, cg, head, rows, le) {
+      var dau = el('div', { class: 'lc-dau' }, [el('table', { class: loai }, [cg && cg.cloneNode(true), head])]), sc = el('div', { class: 'lc-scroll' }, [el('table', { class: loai }, [cg].concat(rows))]), td = head.querySelector('th.td');
+      sc.addEventListener('scroll', function () { dau.scrollLeft = sc.scrollLeft; }); dau.addEventListener('scroll', function () { if (sc.scrollLeft !== dau.scrollLeft) sc.scrollLeft = dau.scrollLeft; });
+      box.append(dau, sc); if (td) { sc.scrollLeft = td.offsetLeft - le; dau.scrollLeft = sc.scrollLeft; }   /* điện thoại: mở ra thấy ngay cột hôm nay */
+    }
+    function dinh() { var b = document.querySelector('.bar1'), h = b && /sticky|fixed/.test(getComputedStyle(b).position) ? b.offsetHeight : 0, d = box.querySelector('.lc-dy'); box.style.setProperty('--dinh', h + 'px'); box.style.setProperty('--dinh2', h + (d ? d.offsetHeight : 0) + 'px'); }
+    addEventListener('resize', dinh);
 
     function xemCo(days) {
       var by = {}, key = S.gv.map(function (g) { return g.ten; });
@@ -172,8 +179,7 @@
         })(i);
         rows.push(el('tr', { class: 'br' }, [el('td', { colspan: 16 })]));
       });
-      var sc = el('div', { class: 'lc-scroll' }, [el('table', { class: 'lcf' }, [cg, head].concat(rows))]), td; box.append(sc);
-      if ((td = sc.querySelector('th.td'))) sc.scrollLeft = td.offsetLeft - 104;   /* điện thoại: mở ra thấy ngay cột hôm nay */
+      cuon('lcf', cg, head, rows, 104);
     }
     /* một ô lớp: ghi y như trong file (dòng lớp, dòng cô dạy) */
     function chip(c, q) {
