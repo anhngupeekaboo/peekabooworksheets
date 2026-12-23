@@ -7,10 +7,13 @@
     (k || []).forEach(function (c) { if (c != null) e.append(c.nodeType ? c : String(c)); });
     return e;
   };
-  /* giao diện kiểu Peekaboo CRM: thanh menu các mục ở trên, hàng thẻ số liệu màu (KPI), bảng lớp học trong ngày */
-  var css = '.pd-nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:16px 0 0;padding:8px 10px;border-radius:18px;background:linear-gradient(135deg,#33479C 0%,#F5931E 100%);box-shadow:0 4px 18px rgba(51,71,156,.22)}' +
-    '.pd-nav button{all:unset;cursor:pointer;color:rgba(255,255,255,.92);font-weight:800;font-size:15px;padding:7px 12px;border-radius:10px;white-space:nowrap}.pd-nav button:hover,.pd-nav button:focus-visible{background:rgba(255,255,255,.2);color:#fff}' +
-    '.pd-nav button[aria-current=true]{background:#FFD84D;color:#33479C;box-shadow:0 3px 8px rgba(0,0,0,.16)}.pd-nav .sep{width:2px;height:24px;background:rgba(255,255,255,.4);margin:0 4px}' +
+  /* giao diện kiểu Peekaboo CRM: thanh menu trắng trên cùng (mục đang mở màu vàng), hàng thẻ số liệu màu (KPI), bảng lớp học trong ngày */
+  var css = '.bar1.pd-top{z-index:40}.bar1.pd-top .wr{max-width:none;flex-wrap:nowrap;gap:6px 14px;padding-top:7px;padding-bottom:7px}.bar1.pd-top .logo{flex:none}.bar1.pd-top .logo img{height:42px;display:block}.pd-in .hero{display:none}.pd-in .wr.body{padding-top:16px}' +
+    '.bar1 .pd-nav{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:flex-start}' +
+    '.pd-nav button,.pd-bye{all:unset;box-sizing:border-box;cursor:pointer;color:#33479C;font-weight:800;font-size:15px;line-height:1.3;padding:7px 11px;border-radius:999px;white-space:nowrap;position:relative}.pd-nav button:hover{background:#FFF3C4}.pd-nav button:focus-visible,.pd-bye:focus-visible{outline:3px solid #0984e3;outline-offset:1px}' +
+    '.pd-nav button[aria-current=true]{background:#FFD84D}.pd-nav .sep{width:2px;height:22px;background:#E5E8F5;margin:0 4px}.pd-bye{flex:none;border:2px solid #33479C;padding:6px 14px}.pd-bye:hover{background:#33479C;color:#fff}' +
+    '@media(min-width:821px) and (max-width:1420px){.pd-nav button{font-size:14px;padding:6px 8px}.bar1 .pd-nav{gap:2px}.bar1.pd-top .wr{column-gap:10px;padding-left:12px}.pd-bye{font-size:14px;padding:5px 11px}}' +
+    '@media(max-width:820px){.bar1.pd-top .wr{flex-flow:row wrap;justify-content:space-between}.bar1.pd-top .logo img{height:34px}.bar1 .pd-nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;padding:9px 6px 3px 0;margin-top:-6px;scrollbar-width:none;justify-content:flex-start}.pd-nav::-webkit-scrollbar{display:none}.bar1 .pd-nav button{flex:none;padding:7px 12px}.pd-bye{margin-right:50px;font-size:14px;padding:5px 12px}}' +
     '.pd-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 18px}' +
     '.pd-tiles button{all:unset;cursor:pointer;border-radius:16px;padding:16px 18px;color:#fff;display:flex;align-items:center;gap:14px;box-shadow:0 6px 16px rgba(15,23,42,.12);transition:transform .1s}' +
     '.pd-tiles button:hover,.pd-tiles button:focus-visible{transform:translateY(-2px);outline:none}.pd-tiles i{font-style:normal;font-size:26px;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0}' +
@@ -47,6 +50,10 @@
     wb.append(back, home, wk, holder, fwrap, lg, vp);
     var kq = el('div', { hidden: '' }); wb.append(kq);   /* 📊 Kết quả: office/kq.js vẽ */
     fwrap.hidden = true; wk.hidden = true;
+    /* thanh mục nằm ngay trên thanh trên cùng (cạnh logo), kèm nút Đăng xuất */
+    var hd = document.querySelector('header.bar1 .wr'), bye = el('button', { class: 'pd-bye', type: 'button' }, ['Đăng xuất']);
+    bye.onclick = function () { sessionStorage.removeItem('pk-office'); sessionStorage.removeItem('pk-teacher'); location.reload(); };
+    if (hd) { hd.parentNode.classList.add('pd-top'); hd.append(back, bye); document.body.classList.add('pd-in'); }
     var C = PKCenter.mount(holder, EP, u, p, { onData: paintData,
       onThu: function (n, tre) { var b = back.querySelector('[data-k="Thu học phí"]'); if (b) { [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); b.append(PKCenter.bubble(n, tre)); } },
       cls: function (n) { return clsOf(n); }, all: (list && list.classes) || [],
@@ -65,14 +72,14 @@
     function goLuong() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('luong'); PKLuong.mount(lg, EP, u, p); scrollTo(0, 0); }
     function goKq() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('kq'); PKKq.mount(kq, { classes: (list && list.classes) || [], EP: EP, u: u, p: p }); scrollTo(0, 0); }
     var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['vp', '🕘 Lịch văn phòng'], ['kq', '📊 Kết quả'], ['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Thu học phí', '💰 Thu Học Phí'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
-      ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng']];
+      ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['../huong-dan/dashboard.html', '❓ Hướng dẫn']];
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
       b.onclick = function () { m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? frame(m[0]) : open(m[0]); };
       back.append(b);
     });
-    function mark(k) { vp.hidden = k !== 'vp'; kq.hidden = k !== 'kq'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-k') === k)); }); }
+    function mark(k) { vp.hidden = k !== 'vp'; kq.hidden = k !== 'kq'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); if (on && back.scrollWidth > back.clientWidth) back.scrollLeft = b.offsetLeft - 16; }); }
     /* mở trang Văn phòng / Giáo viên / Teaching Map ngay trong Dashboard (khung nhúng, không chuyển trang) */
     var frames = {};
     window.addEventListener('message', function (e) {
