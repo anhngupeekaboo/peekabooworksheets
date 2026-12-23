@@ -26,7 +26,8 @@
       ['chat', 'Nhắc bé nộp bài', ['Bấm **🔔 Nhắc bé chưa nộp**.', 'Dán vào nhóm Zalo của lớp.']],
       ['write', 'Viết phiếu nhận xét', ['Bấm **Report card**, viết cho từng bé.', 'Bấm **Save**.', 'Lớp kết khoá: bấm thêm **✔ Done**.']],
       ['laptop', 'Giao bài luyện thi', ['Mở **🎓 Cambridge**, chọn Part hoặc đề.', 'Bấm **📤 Giao bài**, chọn lớp, chọn bé.', 'Bấm **📋 Copy tin nhắn**, gửi Zalo.']],
-      ['road', 'Xem lịch dạy', ['Bấm **📅 Teaching schedule**.', '**My schedule**: lịch của cô.', '**Whole center**: cả trung tâm.']]
+      ['road', 'Xem lịch dạy', ['Bấm **📅 Teaching schedule**.', '**My schedule**: lịch của cô.', '**Whole center**: cả trung tâm.']],
+      ['wink', 'Đổi mật khẩu', ['Bấm **🔑 Change password** cạnh **Log out**.', 'Nhập mật khẩu cũ, rồi mật khẩu mới 2 lần.', 'Bấm **Save**. Quên mật khẩu thì nhắn quản lý.']]
     ]],
     hs: ['🧒 Học sinh, phụ huynh', [
       ['cute', 'Mở bài', ['Bấm link cô gửi trong Zalo.', 'Chọn **tên của con**.']],
