@@ -85,7 +85,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
         el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Peekaboo Center']), el('h1', {}, ['Peekaboo ', el('span', {}, ['Dashboard'])])]),
         el('img', { class: 'boo', src: '../theme/boo/center.png', alt: '', width: 200, height: 171 })])]),
-      el('div', { class: 'wr body' }, [PKC.study(true), mock(), el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
+      el('div', { class: 'wr body' }, [mock(), el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
         list]));
     function pick(t) {
       Array.prototype.forEach.call(flt.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === (t == null ? '*' : t))); });
