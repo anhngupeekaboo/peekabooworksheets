@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="cls.js?v=19"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=1"></script><script src="../office/huong-dan.js?v=3"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
+<script src="cls.js?v=20"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=1"></script><script src="../office/huong-dan.js?v=3"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -102,7 +102,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     function extra(c) {
       /* Lesson plan: trang Teaching Map trên web (chỉ xem), không mở thẳng file Google Sheet */
       var links = [], plan = PKC.planOf(c.level, c) || (c.plan ? '../lesson-plan/' : '');
-      if (plan) links.push(el('a', { class: 'pill solid', href: plan }, ['Lesson plan ' + c.level + (PKC.old(c) ? ' (new 30-day)' : '')]));
+      if (plan) links.push(el('a', { class: 'pill solid', href: plan }, ['Lesson plan ' + c.level + (PKC.old(c) ? ' (new 30-day)' : PKC.y26(c) ? ' (2026)' : '')]));
       /* bài tập online: nằm trong lesson plan (giáo viên bấm từ đó), không có nút riêng */
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
       /* Phiếu nhận xét: chỉ mở file Google của lớp (Drive); bản web không hiện cho giáo viên */

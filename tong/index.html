@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../assign/pw.js?v=1"></script><script src="../giaovien/cls.js?v=19"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=7"></script>
+<script src="../assign/pw.js?v=1"></script><script src="../giaovien/cls.js?v=20"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=7"></script>
 <script src="../office/pnx.js?v=2"></script>
 <script src="../office/ten-vp.js?v=1"></script>
 <script src="../office/center.js?v=11"></script>
@@ -112,7 +112,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   }
   function assignBtn(c, days) {
     var b = el('button', { class: 'pill solid', type: 'button' }, ['Assign homework']);
-    b.onclick = function () { assign(c, days[slugOf(c)]); };
+    b.onclick = function () { assign(c, days[slugOf(c) + (PKC.y26(c) ? '-2026' : '')]); };
     return b;
   }
   /* chọn sẵn lớp + giáo viên cho khung Giao bài trên trang bài tập */
