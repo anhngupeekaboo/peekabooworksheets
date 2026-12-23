@@ -148,7 +148,7 @@ def build():
             ls = ''.join(f'<li>{E_(b)} – {E_(n)}</li>' for b, n in names)
             rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
                      f'<td class=new><a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul>{pdf}</td></tr>')
-        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Teaching Map</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a></div>'
+        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Lesson plan</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a></div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
