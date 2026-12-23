@@ -42,7 +42,7 @@
           if (cur.canva) { var a = el('a', { href: cur.canva, target: '_blank', rel: 'noopener' }); a.textContent = '▶ Mở slide tự luyện'; po.appendChild(a); }
           bd.appendChild(po); return;
         }
-        if (!cur.video) { var u = drv(cur.vids[0] && cur.vids[0][1]); bd.appendChild(u ? el('iframe', { src: u, allow: 'autoplay', allowfullscreen: '' }) : el('div', { class: 'pkm-no' }, 'Chủ đề này chưa có video mẫu.')); return; }
+        if (!cur.video) { var u = drv(cur.vids[0] && cur.vids[0][1]); bd.appendChild(u ? el('iframe', { src: u, sandbox: 'allow-scripts allow-same-origin allow-presentation', allow: 'autoplay; fullscreen', allowfullscreen: '' }) : el('div', { class: 'pkm-no' }, 'Chủ đề này chưa có video mẫu.')); return; }
         var v = el('video', { src: cur.video, controls: '', playsinline: '', preload: 'metadata', poster: cur.thumb || '' }); bd.appendChild(v);
         if (mode !== 'sh') return;
         var rep = false, auto = false, idx = -1, L = cur.lines, ln = el('div', { class: 'pkm-ln' }), ct = el('div', { class: 'pkm-ct' });
