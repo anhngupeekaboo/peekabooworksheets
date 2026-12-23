@@ -55,3 +55,6 @@
 .opt.pic .g-many{width:100%;flex-wrap:nowrap}.opt.pic .g-many img,.opt.pic .g-many.n2 img{flex:1 1 0;min-width:0;width:0;height:auto;aspect-ratio:1}
 .d4.three3 .g-many{width:100%}.d4.three3 .g-many img{height:auto;aspect-ratio:1;width:30%}.d4.three3 .g-many.n2 img,.d4.three3 .g-many.n4 img{width:44%}
 @media (max-width:700px){.d4 .q .opts.pics.p4{grid-template-columns:repeat(2,minmax(0,1fr))}.d4.three3 .g-many{padding-top:30px}}
+
+/* nhãn dạng bài không bị bóp nhỏ trên điện thoại */
+@media(max-width:600px){.tag{flex:none;white-space:nowrap}}

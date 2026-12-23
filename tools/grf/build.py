@@ -106,5 +106,6 @@ def main():
         if jobs:asyncio.run(run())
         print(key,len(d['bai']),'bài',[count(e[4]) for e in d['bai']])
     open(lpf,'w').write(lp)
+    subprocess.run([sys.executable,f'{R}/kids/_src/lpweb_extra.py','--days'],check=True)  # tên bài ở nút Giao bài (office/days.json)
     for m,k in sorted(miss.items()):print('THIẾU TRANH',m,sorted(k))
 if __name__=='__main__':main()
