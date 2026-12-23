@@ -44,7 +44,7 @@
       var ds = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return lcAdd(W, i); }), ns = names(ds);
       box.append(el('div', { class: 'lc-top' }, [
         el('div', {}, [btn('◀', function () { W = lcAdd(W, -7); paint(); }, '', { 'aria-label': 'Tuần trước', disabled: W <= S.tu ? '' : null }), el('h2', {}, ['Tuần ' + dm(W) + ' – ' + dm(ds[6])]), btn('▶', function () { W = lcAdd(W, 7); paint(); }, '', { 'aria-label': 'Tuần sau', disabled: lcAdd(W, 7) > S.den ? '' : null }), W !== mon(today) ? btn('Tuần này', function () { W = mon(today); paint(); }) : null]),
-        S.sua ? el('div', {}, [btn('📋 Chép ca tuần trước', copy, 'on'), btn('🕘 Lịch sử', history)]) : null]),
+        el('div', {}, (S.sua ? [btn('📋 Chép ca tuần trước', copy, 'on'), btn('🕘 Lịch sử', history)] : []).concat([btn('🖨 In / Gửi nhóm', function () { PKIn.vp({ days: ds, ten: ns, o: function (d, n) { return S.at[d + '|' + n]; }, mau: function (n) { return S.mau[n] || '#ffe599'; }, show: show }); })]))]),
         el('p', { class: 'lc-note' }, [S.sua ? 'Bấm vào ô để nhập ca, sửa giờ hoặc cho OFF. Giờ ở đây dùng để tính công.' : 'Đây là lịch đã chốt. Muốn chọn ca cho tuần tới, bấm Chọn ca tuần.']));
       var head = el('tr', {}, [el('th', {}, ['Nhân viên'])].concat(ds.map(function (d) { return el('th', { class: d === today ? 'td' : '' }, [THU[dow(d)] + ' ' + dm(d), el('small', {}, [d === today ? 'Hôm nay' : '\u00a0'])]); }), [el('th', {}, ['Tuần'])]));
       var rows = ns.map(function (n) {

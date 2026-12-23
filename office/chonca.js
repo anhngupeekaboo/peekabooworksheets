@@ -26,7 +26,7 @@
   function mount(root, EP, u, p) {
     PKLich.css(); if (!document.getElementById('cc-css')) { var st = el('style', { id: 'cc-css' }); st.textContent = CSS; document.head.append(st); }
     root.textContent = '';
-    var box = el('div', { class: 'lc cc' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = '', G = {}, me = '', admin = u === 'Tổng', dirty = {}, dang = false, tin = '', loi = '';
+    var box = el('div', { class: 'lc lcc' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = '', G = {}, me = '', admin = u === 'Tổng', dirty = {}, dang = false, tin = '', loi = '';
     try { me = localStorage.getItem('pk_chonca_ten') || ''; } catch (e) {}
     root.append(box, dlg); box.append(el('p', { class: 'lc-note' }, ['Đang tải lịch chọn ca…']));
     function post(o) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p }, o)) }).then(function (r) { return r.json(); }); }
@@ -57,7 +57,7 @@
     function paint() {
       var ds = days(), xong = S.ten.filter(function (n) { return S.c[n] && S.c[n].x; }).length, y = scrollY; box.textContent = '';
       function toi(w) { if (Object.keys(dirty).length) { loi = 'Đợi lưu xong rồi chuyển tuần nhé.'; paint(); return; } tin = ''; load(w); }
-      box.append(el('div', { class: 'lc-top' }, [el('div', {}, [btn('◀', function () { toi(lcAdd(W, -7)); }, '', { 'aria-label': 'Tuần trước', disabled: W <= S.min ? '' : null }), el('h2', {}, ['Chọn ca tuần ' + dm(W) + ' – ' + dm(ds[6])]), btn('▶', function () { toi(lcAdd(W, 7)); }, '', { 'aria-label': 'Tuần sau', disabled: W >= lcAdd(S.min, 35) ? '' : null })]),
+      box.append(el('div', { class: 'lc-top' }, [el('div', {}, [btn('◀', function () { toi(lcAdd(W, -7)); }, '', { 'aria-label': 'Tuần trước', disabled: W <= S.min ? '' : null }), el('h2', {}, ['Chọn ca ' + dm(W) + ' – ' + dm(ds[6])]), btn('▶', function () { toi(lcAdd(W, 7)); }, '', { 'aria-label': 'Tuần sau', disabled: W >= lcAdd(S.min, 35) ? '' : null })]),
         el('div', { class: 'lc-note', style: 'margin:0' }, [S.chot ? '' : 'Hạn chọn: Chủ nhật ' + dm(lcAdd(W, -1))])]));
       box.append(el('div', { class: 'cc-st' }, S.ten.map(function (n) { var x = S.c[n] && S.c[n].x; return el('span', { class: x ? 'ok' : '', style: '--c:' + col(n) }, [(x ? '✓ ' : '… ') + show(n)]); }).concat([el('b', {}, ['Đã xong ' + xong + '/' + S.ten.length])])));
       if (S.chot) box.append(el('div', { class: 'cc-ok' }, ['🔒 Lịch tuần này đã chốt lúc ' + S.chot.slice(11) + ' ngày ' + dm(S.chot.slice(0, 10)) + '. Ca bên dưới là lịch chính thức.']));
