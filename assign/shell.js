@@ -11,8 +11,8 @@
   var box = null, fr = null, cap = null, signed = false, wait = 0, restored = '';
   var st = document.createElement('style');
   st.textContent = '.pks{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#fff}.pks-b{flex:none;height:60px;display:flex;align-items:center;gap:8px;padding:0 70px 0 12px;background:#33479C;color:#fff;font:800 15px/1.2 "Nunito",system-ui,sans-serif}' +
-    '.pks-b button{font:inherit;border:0;border-radius:99px;padding:0 16px;min-height:42px;cursor:pointer;background:#FFD204;color:#22264A;white-space:nowrap}.pks-b button+button{background:#ffffff22;color:#fff}.pks-b button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-    '.pks-b span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;opacity:.85}.pks iframe{flex:1;min-height:0;width:100%;border:0;display:block}html.pks-on,html.pks-on body{overflow:hidden}@media(max-width:480px){.pks-b span{visibility:hidden}}';
+    '.pks-b button{font:inherit;border:0;border-radius:99px;padding:0 16px;min-height:42px;cursor:pointer;background:#FFD204;color:#22264A;white-space:nowrap}.pks-b button+button{background:#ffffff22;color:#fff}.pks-b button.pks-s{background:#FFD204;color:#22264A}.pks-b button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+    '.pks-b span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;opacity:.85}.pks iframe{flex:1;min-height:0;width:100%;border:0;display:block}html.pks-on,html.pks-on body{overflow:hidden}@media(max-width:480px){.pks-b{gap:6px;padding-left:8px}.pks-b button{padding:0 10px;font-size:14px;flex:none}.pks-b span{visibility:hidden}}';
   document.head.append(st);
 
   function session() { try { return !!(sessionStorage.getItem('pk-office') || sessionStorage.getItem('pk-portal')); } catch (e) { return false; } }
@@ -43,6 +43,14 @@
     cap = document.createElement('span'); bar.className = 'pks-b'; bar.append(home, back, cap);
     fr = document.createElement('iframe'); fr.title = 'Peekaboo'; fr.allow = 'fullscreen; autoplay; microphone; camera; clipboard-read; clipboard-write'; fr.src = url;
     box = document.createElement('div'); box.className = 'pks'; box.append(bar, fr); document.body.append(box); document.documentElement.classList.add('pks-on');
+  }
+  /* văn phòng, Dashboard: đang xem Cambridge practice / Self-study thì có nút in poster, mã QR (giaovien/cls.js) */
+  var shr = null, shrAt = null;
+  function poster(p) {
+    if (shrAt === p && (!shr || shr.isConnected)) return;
+    if (shr) shr.remove(); shrAt = p; shr = null;
+    var o = null; try { o = sessionStorage.getItem('pk-office'); } catch (e) {}
+    if (o && window.PKC && PKC.shareBtn && (shr = PKC.shareBtn(p))) { shr.className = 'pks-s'; box.firstChild.append(shr); }
   }
   function mark(u) { return TOP + '#/' + rel(u) + u.search + u.hash; }
   function open(url) {
@@ -118,6 +126,7 @@
     if (isStaff(l) || blocked(l) || planHome(l)) { goHome(); return; }
     if (rel(l) === null) return;
     var t = fr.contentDocument.title || ''; if (cap.textContent !== t) { cap.textContent = t; document.title = t || title; }
+    poster(rel(l));
     if (!wait && fr.contentDocument.readyState !== 'loading' && location.href !== mark(l)) history.replaceState({ pks: 1 }, '', mark(l));
   }, 250);
 
