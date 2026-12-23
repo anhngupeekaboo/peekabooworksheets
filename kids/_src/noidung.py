@@ -84,6 +84,8 @@ def sentences(lines):
     return [x for x in out if re.search(r'[A-Za-z]', x)]
 
 
+# ảnh minh họa từng câu (cắt từ video mẫu, flashcard): {'<slug>/<chủ đề>': [[câu, tên ảnh], ...]}
+SHADOW_PICS = json.load(open(os.path.join(ROOT, 'kids', '_src', 'shadow_pics.json'), encoding='utf-8'))
 SHADOW_TTS = {}  # slug -> [{id,text}] còn thiếu audio
 
 
@@ -91,6 +93,7 @@ def shadow_page(slug, n, name, lines, pics):
     """Trang luyện Shadowing: tách bài thuyết trình mẫu thành từng câu, nghe – nói lại – thu giọng (dạng speak của sk.js)."""
     adir = os.path.join(ROOT, 'kids', slug, 'audio')
     words = sorted(pics, key=len, reverse=True)
+    own = list(SHADOW_PICS.get(f'{slug}/{n}', []))  # theo thứ tự câu: một câu có thể lặp lại với ảnh khác
     L = []
     for t in sentences(lines):
         aid = 'p-' + wslug(t)
@@ -105,7 +108,9 @@ def shadow_page(slug, n, name, lines, pics):
             else: b = [tok, 0, 0]
             ws.append([tok, b[1], b[2]])
         low = t.lower(); w = next((w for w in words if re.search(r'\b' + re.escape(w) + r'\b', low)), None)
-        L.append({'audio': aid, 'words': ws, **({'img': pics[w]} if w else {})})
+        k = next((k for k, (text, _) in enumerate(own) if text == t), None)
+        img = own.pop(k)[1] if k is not None else (pics[w] if w else '')
+        L.append({'audio': aid, 'words': ws, **({'img': img} if img else {})})
     if not L: return False
     SK = {'title': 'Shadowing – ' + name, 'root': '../../../superkids/', 'aud': f'../../../kids/{slug}/audio/', 'img': f'../../../kids/{slug}/img/',
           'ins': {'en': 'Listen and say. Read each sentence again.', 'vi': 'Con nghe từng câu của bài thuyết trình mẫu, rồi bấm 🎤 đọc lại thật to nhé.'},
@@ -208,7 +213,7 @@ def build():
                     f'<div class=ft>Peekaboo English Center · Hotline 0888 545 159 · {E(name)} · {E(dr)}</div>')
             doc = (f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                    f'<title>{E(name)} · Nội dung bài học · Peekaboo</title><link rel="icon" href="../../superkids/assets/logo-icon.png">'
-                   f'<style>{CSS}</style><script>function ps(){{var h=document.documentElement,sec=document.getElementById("presentation"),m=document.createElement("div");m.className="pm";m.appendChild(sec.cloneNode(true));document.body.appendChild(m);var k=1;for(var t=2.2;t>.74;t-=.05){{m.style.setProperty("--k",t);if(m.offsetHeight<=920){{k=t;break}}}}m.remove();h.style.setProperty("--k",k);h.classList.add("ps");print();setTimeout(function(){{h.classList.remove("ps");h.style.removeProperty("--k")}},500)}}</script></head><body>{body}</body></html>')
+                   f'<style>{CSS}</style><script src="../../assign/print-lock.js?v=1"></script><script>function ps(){{var h=document.documentElement,sec=document.getElementById("presentation"),m=document.createElement("div");m.className="pm";m.appendChild(sec.cloneNode(true));document.body.appendChild(m);var k=1;for(var t=2.2;t>.74;t-=.05){{m.style.setProperty("--k",t);if(m.offsetHeight<=920){{k=t;break}}}}m.remove();h.style.setProperty("--k",k);h.classList.add("ps");addEventListener("afterprint",function(){{h.classList.remove("ps");h.style.removeProperty("--k")}},{{once:true}});print()}}</script></head><body>{body}</body></html>')
             open(os.path.join(ROOT, 'noidung', slug, f'{n}.html'), 'w', encoding='utf-8').write(doc)
             MAP.setdefault(slug, []).append({'from': t['from'], 'to': t['to'], 'n': n, 'topic': t['topic'], 'pres': pres[:3], 'vids': vs, 'sh': has_sh})
             links += f'<a href="{slug}/{n}.html">Unit {n}: {E(t["topic"])}<small>Day {t["from"]}–{t["to"]}</small></a>'

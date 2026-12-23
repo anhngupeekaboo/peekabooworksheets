@@ -260,7 +260,7 @@ function gray(cv) {
   x.putImageData(d, 0, 0); return cv;
 }
 async function pdf(list, name) {
-  if (!office) return;
+  if (!office || !(await window.PKPrintLock.ask())) return;
   status('Creating PDF…');
   const out = [];
   for (const s of list) for (const cv of await pages(s, 2)) out.push(await jpeg($('ink').value ? gray(cv) : cv));
