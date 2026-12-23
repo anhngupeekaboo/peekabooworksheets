@@ -80,6 +80,29 @@ VIEW.wheel=(root,o,parts,fulls)=>{const N=parts.length,A=360/N;const col=['#ff8f
   root.append(h('div',{class:'hwp'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;return h('a',{href:'#/t/'+t.id,style:'--w:'+cl(i)},h('i',{},meta(t)[0]),h('strong',{},short(t)),h('em',{},meta(t)[1]),h('small',{},d+'/'+n))})))});
  if(fulls.length){root.append(h('h3',{class:'hh'},'🎟️ Full tests'));root.append(h('div',{class:'hf'},...fulls.map((t,i)=>h('a',{class:'hball c'+i%6+(o.done(t)?' ok':''),href:'#/t/'+t.id,title:t.title},num(t)))))}};
 
+/* G – bookshelf: every part is a book, full tests are the thin books on the bottom shelves */
+VIEW.shelf=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];
+ groups(parts).forEach(([s,ps])=>{root.append(h('h3',{class:'hbk'},SK[s]+' '+s));
+  root.append(h('div',{class:'hbs'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;
+   return h('a',{class:'hbo c'+i%6,href:'#/t/'+t.id},t===next?h('b',{class:'hbm'},'Read next'):'',h('span',{class:'hbc'},h('small',{},short(t)),h('i',{},meta(t)[0]),h('strong',{},meta(t)[1])),h('em',{},d>=n?'★ Finished':d+' / '+n))})))});
+ if(fulls.length){root.append(h('h3',{class:'hbk'},'🏆 Full tests'));
+  root.append(h('div',{class:'hbs th'},...fulls.map((t,i)=>h('a',{class:'hsn c'+i%6+(o.done(t)?' ok':''),href:'#/t/'+t.id,title:t.title,style:'--h:'+[104,92,110,98,88,106,95][i%7]+'px'},h('span',{},num(t)),o.done(t)?h('i',{},'★'):''))))}};
+
+/* H – comic page: panels, bursts and speech bubbles */
+VIEW.comic=(root,o,parts,fulls)=>{let k=0;const F=['cool','surprised','idea','fighting','music','glasses','hearteyes','thinking','laugh','wink','stars','cheer'];
+ groups(parts).forEach(([s,ps])=>{root.append(h('h3',{class:'hcm'},h('span',{},s+'!')));
+  root.append(h('div',{class:'hcg n'+ps.length},...ps.map((t,j)=>{const d=o.done(t),n=total(t),i=k++;const big=j===0||(ps.length%2===0&&j===ps.length-1);
+   return h('a',{class:'hcp c'+i%6+(big?' big':''),href:'#/t/'+t.id},h('b',{},short(t)),img(F[i%F.length]),h('q',{},meta(t)[1]+'!'),h('small',{},d?(d>=n?'DONE!':d+'/'+n):'NEW'))})))});
+ if(fulls.length){root.append(h('h3',{class:'hcm'},h('span',{},'Full tests!')));
+  root.append(h('div',{class:'hcf'},...fulls.map((t,i)=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},num(t)))))}};
+
+/* I – Peekaboo town: every part is a shop; its windows light up as the practices are done */
+VIEW.town=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];
+ groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'htw t'+g},h('h3',{},SK[s]+' '+s+' Street'));
+  w.append(h('div',{class:'hts'},...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;const lit=d?Math.max(1,Math.round(pct(d,n)/100*6)):0;
+   return h('a',{class:'hth c'+i%6+' r'+i%3,href:'#/t/'+t.id},t===next?img('cheer'):'',h('span',{class:'hro'}),h('span',{class:'hbd'},h('span',{class:'hsg'},short(t)),h('span',{class:'hwi'},...[1,2,3,4,5,6].map(x=>h('i',{class:x<=lit?'on':''}))),h('span',{class:'haw'}),h('span',{class:'hdo'},h('i',{},meta(t)[0]))),h('em',{},meta(t)[1]),h('small',{},d+'/'+n))})));root.append(w)});
+ if(fulls.length){const w=h('section',{class:'htw t9'},h('h3',{},'🏆 Test Tower'));w.append(h('div',{class:'htt'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},num(t)))));root.append(w)}};
+
 EX.homeStyle=EX.homeStyle||'';
 const pick=()=>{const q=new URLSearchParams(location.search).get('home');return VIEW[q]?q:EX.homeStyle};
 if(pick())EX.homeView=(root,o)=>{

@@ -2,12 +2,18 @@
    both on the screen together with Submit. One above the other on a phone (drag the bar between them to resize),
    side by side on a wide screen. Loaded last, after the add-on of the level.
      text + questions (KET R2, R3 · PET R2, R3 · Flyers R&W 5 · Movers R&W 5)
-     text with A/B/C choices for each gap (KET R4 · PET R5 · Flyers R&W 4 · Movers R&W 4) */
+     text with A/B/C choices for each gap (KET R4 · PET R5 · Flyers R&W 4 · Movers R&W 4)
+     text + box of words or sentences to drag (Starters R&W 4 · Movers R&W 3 · Flyers R&W 3 · PET R4)
+     text with gaps to type in (KET R5 · PET R6 · Flyers R&W 6): one box; the explanations open in the second box
+     words or picture + questions (Movers R&W 1, 6 · Flyers R&W 1) */
 (()=>{
 const h=PK.h,R0=EX.renderPart;
 EX.renderPart=async(V,part,mount,mode)=>{
  const r=await R0(V,part,mount,mode);
- try{const p=story(r)||cloze(part,r);if(p)split(r.card,p[0],p[1],p[2])}catch(e){console.error('split',e)}
+ const lv=(location.pathname.match(/cambridge\/([a-z]+)\//)||[])[1],pc=/^#\/t\/rw(\d)\//.exec(location.hash);
+ const no=pc?pc[1]:(/Part (\d)/.exec(part.name||'')||[])[1];
+ if((part.paperName||'').indexOf('Listening')<0){if(lv==='movers'&&(no==='1'||no==='6'))r.card.dataset.sp='pages';if(lv==='flyers'&&no==='1')r.card.dataset.sp='bank'}
+ try{const p=story(r)||cloze(part,r)||bank(part,r)||typed(part,r)||picture(r);if(p)split(r.card,p[0],p[1],p[2],p[3],p[4])}catch(e){console.error('split',e)}
  return r};
 
 function story(r){
@@ -46,10 +52,28 @@ function cloze(part,r){
  sheet.before(box);sheet.replaceChildren(qp);sheet.style.gridTemplateColumns='1fr';
  return [box,sheet,box]}
 
-function split(card,text,qs,at){
+/* put el in front of .sheet as the reading box */
+function lift(sheet,el){const box=h('div');sheet.before(box);box.append(el);sheet.style.gridTemplateColumns='1fr';return box}
+function bank(part,r){
+ const c=r.card,bk=c.querySelector('.czbank'),cz=c.querySelector('.cloze'),sheet=c.querySelector('.sheet');
+ if(part.type!=='cloze'||!bk||!cz||!sheet)return null;
+ bk.classList.remove('flstick');cz.classList.add('story');const box=lift(sheet,cz);
+ const ap=sheet.querySelector('.apanel');sheet.prepend(bk);if(ap&&!ap.children.length)ap.remove();
+ return [box,sheet,box,bk.classList.contains('fllong')?.5:.64]}
+function typed(part,r){
+ const c=r.card,cz=c.querySelector('.cloze'),fb=c.querySelector('.czfb'),sheet=c.querySelector('.sheet');
+ if(part.type!=='cloze'||!part.open||!cz||!fb||!sheet)return null;
+ cz.classList.add('story');const box=lift(sheet,cz);return [box,sheet,box,.58,'sp-one']}
+function picture(r){
+ const c=r.card,sheet=c.querySelector('.sheet');if(!sheet||c.querySelector('.rub audio'))return null;
+ const code=r.card.dataset.sp;if(!code)return null;
+ const top=c.querySelector(code==='bank'?'.bank':'.sheet > .pages');if(!top||sheet.querySelectorAll('.qa').length<4)return null;
+ top.classList.remove('flstick');const box=lift(sheet,top);return [box,sheet,box,code==='bank'?.36:.46]}
+
+function split(card,text,qs,at,s,cls){
  const a=h('div',{class:'spa',tabindex:'0','aria-label':'Text'}),b=h('div',{class:'spb',tabindex:'0','aria-label':'Questions'});
  const grip=h('div',{class:'spg',role:'separator','aria-label':'Drag to resize'},h('i'));
- const box=h('div',{class:'sp'},a,grip,b);at.before(box);a.append(text);b.append(qs);if(at!==text&&at.isConnected)at.remove();
+ const box=h('div',{class:'sp'+(cls?' '+cls:'')},a,grip,b);if(s)box.style.setProperty('--s',s);at.before(box);a.append(text);b.append(qs);if(at!==text&&at.isConnected)at.remove();
  card.classList.add('has-sp');document.body.classList.add('sp-page');
  /* drag the bar */
  let on=false;grip.addEventListener('pointerdown',e=>{on=true;grip.setPointerCapture(e.pointerId);e.preventDefault()});
