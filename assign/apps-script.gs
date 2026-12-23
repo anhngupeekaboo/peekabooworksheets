@@ -512,6 +512,7 @@ function doPost(e) {
   if (d.type === 'hs_pay') return json_(hsPay_(d));
   if (d.type === 'thu_hp') return json_(thuHp_(d));
   if (d.type === 'hs_nhac') return json_(hsNhac_(d));
+  if (d.type === 'hs_mode') return json_(hsMode_(d));
   if (d.type === 'hs_fee') return json_(hsFee_(d));
   if (d.type === 'hs_up') return json_(hsUp_(d));
   if (d.type === 'lop_end') return json_(lopEnd_(d));
@@ -1061,6 +1062,7 @@ function hsMove_(d) {
     [[9, 9], [16, 10], [17, 2]].forEach(function (c) {
       var r = sh.getRange(row, c[0]); if (!r.getFormula()) r.setFormula("=IFERROR(VLOOKUP(H" + row + ";'DS CHUONG TRINH'!A:K;" + c[1] + ';0);"")');
     });
+    try { var che = cheMap_()[clean_(old.ten, 120) + '|' + clean_(from, 80)]; if (che) cheAdd_(clean_(d.gv, 60), clean_(old.ten, 120), to, che); } catch (e) {}   /* đang thu theo tháng thì sang lớp mới vẫn thu theo tháng */
     return { from: from, to: to };
   });
 }
@@ -1158,7 +1160,32 @@ function thuHp_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NHAC_TAB), n = sh ? sh.getLastRow() - 1 : 0, nhac = {};
   (n > 0 ? sh.getRange(2, 1, n, 4).getDisplayValues() : []).forEach(function (r) { nhac[r[2] + '|' + r[3]] = r[0].slice(0, 10); });
-  return { ok: true, nay: ymd_(new Date()), kg: khaiGiang_(), nhac: nhac, hd: feeOf_(SpreadsheetApp.openById(DSHS_ID), '\u0000').hd };
+  return { ok: true, nay: ymd_(new Date()), kg: khaiGiang_(), nhac: nhac, che: cheMap_(), hd: feeOf_(SpreadsheetApp.openById(DSHS_ID), '\u0000').hd };
+}
+/* Chế độ thu của từng bé trong từng lớp: thu toàn bộ (mặc định) hoặc thu theo tháng, chia n kỳ, kỳ đầu ngày `tu`, các kỳ sau cùng ngày mỗi tháng.
+   Mỗi lần đổi ghi thêm 1 dòng, dòng dưới cùng là chế độ đang dùng. Số tiền từng kỳ do web tính từ số phải thu và đã thu của bé. */
+var CHE_TAB = '📆 Chế độ thu học phí', CHE_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Mã lớp', 'Chế độ', 'Số kỳ', 'Kỳ đầu'];
+function cheMap_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CHE_TAB), n = sh ? sh.getLastRow() - 1 : 0, m = {};
+  (n > 0 ? sh.getRange(2, 1, n, 7).getDisplayValues() : []).forEach(function (r) { var k = r[2] + '|' + r[3]; if (/tháng/.test(r[4])) m[k] = { n: +r[5], tu: r[6] }; else delete m[k]; });
+  return m;
+}
+function cheAdd_(gv, ten, lop, che) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(CHE_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(CHE_TAB, ss.getNumSheets());
+    sh.getRange(1, 1, 1, CHE_HEAD.length).setValues([CHE_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1); sh.getRange('A:A').setNumberFormat('@'); sh.getRange('G:G').setNumberFormat('@');
+  }
+  sh.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), gv, ten, lop, che ? 'Thu theo tháng' : 'Thu toàn bộ', che ? che.n : '', che ? che.tu : '']);
+}
+function hsMode_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var ten = clean_(d.ten, 120), lop = clean_(d.lop, 80), n = +d.n, che = d.che === 'thang' ? { n: n, tu: String(d.tu || '') } : null;
+  if (!ten || !lop) return { ok: false, error: 'Thiếu tên hoặc lớp.' };
+  if (che && !(n >= 2 && n <= 12 && n % 1 === 0)) return { ok: false, error: 'Số tháng từ 2 đến 12.' };
+  if (che && !day_(che.tu)) return { ok: false, error: 'Ngày thu kỳ đầu chưa đúng.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { cheAdd_(clean_(d.gv, 60), ten, lop, che); return { ok: true, che: che }; } finally { lock.releaseLock(); }
 }
 function hsNhac_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
