@@ -86,7 +86,7 @@
     if (dlg && (isStaff(u) || rel(u) === '')) { e.preventDefault(); dlg.close(); return; }
     if (planHome(u)) { e.preventDefault(); goHome(); return; }
     if (PLAN && isStaff(u)) { if (inBox) a.target = '_top'; return; }   /* nút Teachers, Center login: sang hẳn trang đó */
-    if (isStaff(u) || blocked(u)) { if (atTop || inBox) { e.preventDefault(); goHome(); } return; }
+    if (isStaff(u) || blocked(u)) { if (atTop || inBox || /^(\/peekabooworksheets\/tong|\/peekaboodashboard)\//.test(u.pathname)) { e.preventDefault(); goHome(); } return; }   /* Dashboard không tự mở lại trong khung con của nó */
     if (rel(u) === null) { if (a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener'; } return; }
     if (FILE.test(u.pathname)) return;
     if (u.searchParams.has('b') || u.searchParams.has('giao')) { a.target = '_blank'; a.rel = 'noopener'; return; }
