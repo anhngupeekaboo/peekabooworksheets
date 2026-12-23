@@ -9,10 +9,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from grammar_explain import X as GX
 from grammar_bank import G as GB
 from lpweb import video_scripts, tpl_rp
+import slides
 E = html.escape
 KIDS = ('TINYKIDS', 'SMARTKIDS', 'SUPERKIDS')
 CSS = """@page{size:A4;margin:8mm 10mm}
-.pm{position:absolute;left:-9999px;top:0;width:718px}.pm section{padding:8px 12px;border:1px solid #dfe4f3;box-shadow:none;margin:0}.pm h2{font-size:15pt;margin:0 0 4px}.pm h3{font-size:calc(12pt*var(--k,1));margin:calc(6px*var(--k,1)) 0 3px}.pm .vid,.pm .vg{display:none!important}
+.pm{position:absolute;left:-9999px;top:0;width:718px}.pm section{padding:8px 12px;border:1px solid #dfe4f3;box-shadow:none;margin:0}.pm h2{font-size:15pt;margin:0 0 4px}.pm h3{font-size:calc(12pt*var(--k,1));margin:calc(6px*var(--k,1)) 0 3px}.pm .vid,.pm .vg,.pm .psl{display:none!important}
 .pm .pls{columns:2;column-gap:18px}.pm .pl{padding:calc(2px*var(--k,1)) 0;gap:6px}.pm .pl img{width:calc(30px*var(--k,1));height:calc(30px*var(--k,1))}.pm .pl p{font-size:calc(10.5pt*var(--k,1));line-height:1.3}
 *{box-sizing:border-box}body{margin:0;background:#eef1f8;font:15px/1.5 'Nunito','Segoe UI',system-ui,sans-serif;color:#1d2340}
 .hd{position:sticky;top:0;z-index:5;background:#33479C;color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:4px solid #FFDF5A}
@@ -33,14 +34,14 @@ table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}td,th
 tr:nth-child(even) td{background:#f6f8ff}.rule{background:#fff8d8;border-left:5px solid #FFDF5A;padding:6px 10px;border-radius:8px;margin:4px 0 8px}
 .pre{white-space:pre-line}.pl{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #d8def0;break-inside:avoid}.pl img{width:62px;height:62px;object-fit:contain;border-radius:10px;border:2px solid #FFDF5A;background:#fff;flex:none}
 .pl p{margin:0;font-size:16px}.vid{display:inline-flex;align-items:center;gap:8px;background:#E8412C;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;text-decoration:none;margin:4px 0 10px}
-.vid.sh{background:#1d9e75}.vid.off{background:#b9bfd3}.vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;font-weight:700;color:#7a2a1d}.ft{text-align:center;color:#7a819c;font-size:12.5px;padding:10px 0 24px}
+.vid.sh{background:#1d9e75}.vid.sld{background:#33479C}.psl{display:block;max-width:560px;margin:0 0 10px}.psl img{width:100%;display:block;border-radius:14px;border:2px solid #FFDF5A}.vid.off{background:#b9bfd3}.vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;font-weight:700;color:#7a2a1d}.ft{text-align:center;color:#7a819c;font-size:12.5px;padding:10px 0 24px}
 @media print{body{background:#fff}.hd{position:fixed;top:0;left:0;right:0;border-radius:12px}.hd a,.hd button,.nav{display:none}
 .sp1{display:block;height:74px}.sp2{display:block;height:34px}.wm{width:120mm;max-width:none}
 .ft{position:fixed;bottom:0;left:0;right:0;padding:6px 0 0;border-top:2px solid #FFDF5A}main{margin:0;max-width:none;padding:0}section{box-shadow:none;border:1px solid #dfe4f3;padding:8px 12px;margin-bottom:8px;border-radius:10px}
 h2{font-size:15pt;margin:0 0 4px}h3{font-size:12pt;margin:6px 0 3px}
 .pls{columns:2;column-gap:18px}.pl{padding:calc(2px*var(--k,1)) 0;gap:6px}.pl img{width:calc(30px*var(--k,1));height:calc(30px*var(--k,1));border-width:1px;border-radius:6px}.pl p{font-size:calc(10.5pt*var(--k,1));line-height:1.3}html.ps h3{font-size:calc(12pt*var(--k,1));margin-top:calc(6px*var(--k,1))}
 .cards{grid-template-columns:repeat(8,1fr);gap:5px}.cd{padding:2px;border-width:1px;border-radius:8px}.cd span{font-size:9.5pt}
-.vid,.vg,.nav{display:none!important}html.ps #vocab,html.ps #grammar{display:none}
+.vid,.vg,.psl,.nav{display:none!important}html.ps #vocab,html.ps #grammar{display:none}
 .wm{position:fixed;opacity:.07}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}"""
 
 
@@ -180,7 +181,8 @@ def build():
             if sv.get('presentation'): pres = [l['text'].strip() for l in sv['presentation'] if l.get('text', '').strip()]
             rp = sv.get('role play') or tpl_rp(t)
             words = sorted(pics, key=len, reverse=True)
-            pb = ''
+            dk = slides.deck(slug, t['from'])
+            pb = f'<a class=psl href="../slides/?d={dk}" target=_blank rel=noopener><img src="../slides/{dk}/1.webp" alt="{E(slides.label(dk))} {E(slides.DECKS[dk][0])}" loading=lazy></a>' + slides.link(dk, '../../', 'vid') + ' ' if dk else ''
             vs = V.get(book + '|' + t['topic']) or []
             if isinstance(vs, str): vs = [['Xem video mẫu', vs]]
             vs = [[re.sub(r'\s*\b20\d\d\b', '', lb).strip(), u] for lb, u in vs]  # không ghi năm (2027) trên nhãn video

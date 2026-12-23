@@ -1,7 +1,9 @@
 """Trang Lesson plan (mẫu 1 · bảng cổ điển) cho từng cấp: lesson-plan/<slug>.html + lesson-plan/index.html.
 Dữ liệu: kids/_src/levels/<slug>.json (Day, tên bài), trang Day đã sinh (từ vựng, tên các bài), giaovien/pnx/templates.json (ngữ pháp, thuyết trình theo Unit).
 Chạy: python3 kids/_src/lpweb.py"""
-import html, json, os, re
+import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import slides
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E_ = html.escape
 # link sheet lesson plan không để ở đây (repo công khai): giáo viên mở từ cổng, lấy từ file bảo mật
@@ -17,7 +19,7 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 .h1{background:#33479C;color:#fff;font-weight:700;font-size:20pt;padding:0}.h1 div{display:flex;align-items:center;gap:16px;padding:10px 16px}.h1 img.lg{height:70px;border-radius:10px}.h1 .t{flex:1;text-align:center;padding-right:86px}.h1 .t small{display:block;font-size:13pt;color:#FFDF5A}
 .h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
-td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
+td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}td a.vd.sld{background:#33479C;color:#fff;padding:3px 14px;border-radius:99px;text-decoration:none}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
 NAV = [('Home', '../'), ('Teachers', '../giaovien/')]  # bỏ Teaching Map, Kids exercises theo yêu cầu
 BOO = '../theme/boo/plan.png'
@@ -93,11 +95,13 @@ def tpl_rp(u):
     return out
 
 
+OLD_VIDEO = re.compile(r'cũ|^MOVERS B\|Video B\d$')  # video bản cũ: không gắn vào lesson plan nữa
 LONG = 10  # script dài hơn số câu này: lesson plan chỉ hiện vài câu đầu + link mở toàn bộ script (trang in PDF có header, footer, logo chìm)
 
 
 def pres_cell(book, u, S, V, slug, n):
     if not u: return '—'
+    dk = slides.deck(slug, u['from'])
     sv = S.get((book, u['topic'])) or {}
     P = [l['text'] for l in sv.get('presentation') or []] or [l.strip() for l in str(u.get('presentation') or '').split('\n') if l.strip()]
     R = sv.get('role play') or tpl_rp(u)
@@ -114,10 +118,11 @@ def pres_cell(book, u, S, V, slug, n):
     for k, pt in enumerate(sv.get('parts') or [], 1):  # bài nói cả Unit: chỉ tên phần + link script + video (không lặp lời ở mọi chủ đề)
         out += f'<b class=st>{E_(pt["title"])}</b><a class=full href="{url}#part-{k}" target=_blank rel=noopener>📄 Script ({len(pt["lines"])} lines)</a>'
         if pt.get('url'): out += f'<a class=vd href="{E_(pt["url"])}" target=_blank rel=noopener>▶ Video</a><br>'
+    if dk: out = f'<div style="margin:0 0 8px">{slides.link(dk)}</div>' + out
     if not out: out = '—'
     vs = V.get(book + '|' + u['topic']) or []
     if isinstance(vs, str): vs = [['Sample video', vs]]
-    out += ''.join(f'<a class=vd href="{E_(v)}" target=_blank rel=noopener>▶ {E_(re.sub(r"\s*\b20\d\d\b", "", lb).strip())}</a> ' for lb, v in vs)
+    out += ''.join(f'<a class=vd href="{E_(v)}" target=_blank rel=noopener>▶ {E_(re.sub(r"\s*\b20\d\d\b", "", lb).strip())}</a> ' for lb, v in vs if not OLD_VIDEO.search(book + '|' + lb))
     return out
 
 
@@ -174,7 +179,7 @@ def build():
             '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../tong/?next=map">Center login</a></div></div>'
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
-            '<script src="../giaovien/cls.js?v=6"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
+            '<script src="../giaovien/cls.js?v=8"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
             'var o=0;try{o=sessionStorage.getItem("pk-office")}catch(e){}var a=document.getElementById("acc");if(o){a.textContent="Dashboard";a.href="../tong/"}})()</script>')
     h = page('Teaching Map', body).replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">' + GATE, 1).replace('<script src="../assign/assign.js" defer></script>', '<script src="../assign/shell.js?v=5"></script><script src="../assign/assign.js" defer></script>', 1)
     open(os.path.join(out, 'index.html'), 'w').write(h)

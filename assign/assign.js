@@ -77,6 +77,10 @@
     '.pka-pr{background:#f6f8ff;border-left:4px solid #33479C;border-radius:10px;padding:6px 12px;margin-bottom:8px}.pka-pr p{margin:3px 0;font-size:14px}.pka-pres .pka-row{flex-wrap:wrap;gap:6px}.pka-pres a.pka-b{text-decoration:none;display:inline-block}.pka-vd{background:#E8412C!important;color:#fff!important}' +
     '.pka-vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;margin:6px 0 8px;font-size:14px;font-weight:700;color:#7a2a1d}' +
     '.pka-shd{background:#1d9e75!important;color:#fff!important}' +
+    '.pka-bar a.pka-sld{font:800 13px/1 "Nunito",system-ui,sans-serif;background:#FFDF5A;color:#33479C;border-radius:999px;padding:7px 11px;text-decoration:none}' +
+    '.pka-deck{max-width:760px;width:calc(100% - 28px);box-sizing:border-box;margin:12px auto;padding:12px 14px;background:#fff;border-radius:24px;box-shadow:0 4px 16px #33479c22;display:flex;flex-wrap:wrap;gap:12px;align-items:center;text-align:left;font:700 15px/1.4 "Nunito",system-ui,sans-serif;color:#33304a}' +
+    '.pka-deck a.pka-dki{display:block;flex:none;width:210px;max-width:100%;margin:0;padding:0;border:0;background:none;box-shadow:none}.pka-deck a.pka-dki img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid #FFDF5A;box-sizing:border-box}.pka-dkt{flex:1;min-width:200px}.pka-dkt>b{display:block;font-size:18px;color:#33479C}' +
+    '.pka-dkt .pka-row{margin-top:8px;gap:6px}.pka-dkt .pka-b{display:inline-block;width:auto;margin:0;text-align:center;text-decoration:none;border:0;box-shadow:none;color:#fff;background:#33479C}.pka-dkt .pka-b.pka-vd{background:#E8412C}' +
     '.pka-past{margin:10px 0}.pka-past summary{cursor:pointer;font-weight:800;color:#33479C;font-size:15px}' +
     '.pka-myhub{max-width:760px;margin:20px auto;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 3px 14px #33479c22}.pka-myhub h3{margin:0;color:#33479C}.pka-myhub .pka-mybox{max-height:none}' +
     '@media(max-width:520px){.pka-lk{grid-template-columns:1fr}}' +
@@ -221,6 +225,10 @@
       '<button type="button" class="pka-snap2">📸 Chụp hình</button><button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var sn = bar.querySelector('.pka-snap2');
+    myDeck(function (k, d) {
+      var a = el('a', { class: 'pka-sld', href: deckUrl(k), target: '_blank', rel: 'noopener' }); a.textContent = deckLabel(d);
+      bar.insertBefore(a, bar.querySelector('.pka-fb'));
+    });
     if (norm(location.href) === A.root) sn.remove(); else sn.onclick = function () { snap(sn); };
     var who = bar.querySelector('.pka-who');
     var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
@@ -314,10 +322,40 @@
     presBox(box.querySelector('.pka-pres'));
     return box;
   }
+  /* poster / slide thuyết trình của Day đang mở (noidung/slides/data.json, do kids/_src/slides.py tạo) */
+  var deckP = null;
+  function deckData() { return deckP || (deckP = fetch(ROOT + 'noidung/slides/data.json?v=1').then(function (r) { return r.json(); }).catch(function () { return null; })); }
+  function deckUrl(k) { return ROOT + 'noidung/slides/?d=' + k; }
+  function deckLabel(d) { return d.k === 'poster' ? '🖼 Poster' : '🎞 Slide'; }
+  function deckKey(D) {
+    var p = (A && A.root) || location.pathname, site = new URL(ROOT, location.href).pathname, m = /\/kids\/([a-z-]+)\/day(\d+)/.exec(p);
+    if (m) return ((D.levels[m[1]] || []).filter(function (x) { return +m[2] >= x[0] && +m[2] <= x[1]; })[0] || [])[2];
+    if (p.indexOf(site) !== 0) return;
+    var s = p.slice(site.length).split('/'); return D.dirs[s[0] === 'superkids' ? s[0] + '/' + s[1] : s[0]];
+  }
+  function myDeck(cb) { deckData().then(function (D) { var k = D && deckKey(D); if (k && D.decks[k]) cb(k, D.decks[k]); }); }
+  function deckCard(k, d) {
+    var c = el('section', { class: 'pka-deck' });
+    c.innerHTML = '<a class="pka-dki" target="_blank" rel="noopener" href="' + deckUrl(k) + '"><img src="' + ROOT + 'noidung/slides/' + k + '/1.webp" alt=""></a><div class="pka-dkt"><b>🎤 Bài thuyết trình</b><span>' + esc(d.t) + '</span><div class="pka-row">' +
+      '<a class="pka-b" target="_blank" rel="noopener" href="' + deckUrl(k) + '">' + (d.k === 'poster' ? '🖼 Mở poster' : '🎞 Mở slide') + '</a>' +
+      (d.v || []).map(function (v) { return '<a class="pka-b pka-vd" target="_blank" rel="noopener" href="' + esc(v[1]) + '">▶ ' + esc(v[0]) + '</a>'; }).join('') + '</div></div>';
+    return c;
+  }
+  /* trang Day: thẻ poster / slide nằm ngay trên danh sách bài */
+  function hubDeck() {
+    if (/\/bai-\d+\//.test(location.pathname) || !lessonLinks().length) return;
+    if (A && norm(location.href) !== A.root) return;
+    myDeck(function (k, d) {
+      var at = document.querySelector('.lessons') || document.querySelector('a.ls[href], a[href^="bai-"], a[href^="./bai-"]');
+      if (at) at.parentNode.insertBefore(deckCard(k, d), at);
+    });
+  }
   /* thuyết trình mẫu + video mẫu của chủ đề đang học (noidung/map.json) */
   var mapP = null;
   function presBox(holder) {
-    var m = (A.root || location.pathname).match(/\/kids\/([a-z-]+)\/day(\d+)/); if (!m || !holder) return;
+    if (!holder) return;
+    myDeck(function (k, d) { holder.parentNode.insertBefore(deckCard(k, d), holder); });
+    var m = (A.root || location.pathname).match(/\/kids\/([a-z-]+)\/day(\d+)/); if (!m) return;
     (mapP || (mapP = fetch(ROOT + 'noidung/map.json').then(function (r) { return r.json(); }).catch(function () { return {}; }))).then(function (M) {
       var d = +m[2], u = (M[m[1]] || []).filter(function (x) { return d >= x.from && d <= x.to; })[0]; if (!u) return;
       var page = ROOT + 'noidung/' + m[1] + '/' + u.n + '.html';
@@ -1035,8 +1073,12 @@
       if (lv) PKMedia(KIDS, lv[1], 0, document.querySelector('.days'));
       else { var h = document.querySelector('.pka-home'); PKMedia(KIDS, dy[1], +dy[2], h ? h.nextSibling : null); }
     };
-    if (window.PKMedia) return go();
-    var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=2'; sc.onload = go; document.head.appendChild(sc);
+    if (dy && !lv) return deckData().then(function (D) { if (!(D && D.dirs[A.root.split('/').slice(-2)[0]])) load(); });   /* GRF: video đúng cấp đã có trong thẻ poster / slide */
+    load();
+    function load() {
+      if (window.PKMedia) return go();
+      var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=2'; sc.onload = go; document.head.appendChild(sc);
+    }
   }
   /* giáo viên vào từ cổng giáo viên (đăng nhập ở giaovien/ trong tab này): không có đường sang trang chủ, All levels, Kids exercises, Teaching Map chung
      – giáo viên chỉ đi theo lesson plan của lớp mình; vẫn giữ nút Teachers để quay về cổng giáo viên */
@@ -1072,7 +1114,7 @@
     try { swapBunny(); } catch (e) {}
     try { drivePreview(); } catch (e) {}
     try { portalOnly(); } catch (e) {}
-    setTimeout(function () { try { media(); } catch (e) {} }, 0);
+    setTimeout(function () { try { media(); } catch (e) {} try { hubDeck(); } catch (e) {} }, 0);
     addCss();
     watchDom(pdfLinks);
     if (/\/(lesson-plan|peekaboolessonplan)\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
