@@ -22,6 +22,9 @@
   function mount(root, EP, u, p) {
     PKLich.css(); if (!document.getElementById('lv-css')) { var st = el('style', { id: 'lv-css' }); st.textContent = CSS; document.head.append(st); }
     root.textContent = '';
+    /* 2 phần: lịch chính thức / chọn ca tuần tới (chonca.js) */
+    var goc = root, cho = el('div', { hidden: '' }), cc = null, tab = el('div', { class: 'lc-v', role: 'group', 'aria-label': 'Phần', style: 'margin:16px 0 0' }, ['🕘 Lịch chính thức', '🗓 Chọn ca tuần'].map(function (t, i) { return el('button', { type: 'button', 'aria-pressed': String(!i), onclick: function () { [].forEach.call(tab.children, function (b, k) { b.setAttribute('aria-pressed', String(k === i)); }); root.hidden = !!i; cho.hidden = !i; if (!i) load(); else if (cc) cc.reload(); else cc = PKChonCa.mount(cho, EP, u, p); } }, [t]); }));
+    root = el('div'); goc.append(tab, root, cho);
     var n0 = new Date(), today = n0.getFullYear() + '-' + ('0' + (n0.getMonth() + 1)).slice(-2) + '-' + ('0' + n0.getDate()).slice(-2);
     var box = el('div', { class: 'lc lv' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = mon(today), busy = false;
     root.append(box, dlg); box.append(el('p', { class: 'lc-note' }, ['Đang tải lịch văn phòng…']));
@@ -42,7 +45,7 @@
       box.append(el('div', { class: 'lc-top' }, [
         el('div', {}, [btn('◀', function () { W = lcAdd(W, -7); paint(); }, '', { 'aria-label': 'Tuần trước', disabled: W <= S.tu ? '' : null }), el('h2', {}, ['Tuần ' + dm(W) + ' – ' + dm(ds[6])]), btn('▶', function () { W = lcAdd(W, 7); paint(); }, '', { 'aria-label': 'Tuần sau', disabled: lcAdd(W, 7) > S.den ? '' : null }), W !== mon(today) ? btn('Tuần này', function () { W = mon(today); paint(); }) : null]),
         S.sua ? el('div', {}, [btn('📋 Chép ca tuần trước', copy, 'on'), btn('🕘 Lịch sử', history)]) : null]),
-        el('p', { class: 'lc-note' }, [S.sua ? 'Bấm vào ô để nhập ca, sửa giờ hoặc cho OFF. Giờ ở đây dùng để tính công.' : 'Bạn đang xem. Chỉ tài khoản Tổng sửa được lịch này.']));
+        el('p', { class: 'lc-note' }, [S.sua ? 'Bấm vào ô để nhập ca, sửa giờ hoặc cho OFF. Giờ ở đây dùng để tính công.' : 'Đây là lịch đã chốt. Muốn chọn ca cho tuần tới, bấm Chọn ca tuần.']));
       var head = el('tr', {}, [el('th', {}, ['Nhân viên'])].concat(ds.map(function (d) { return el('th', { class: d === today ? 'td' : '' }, [THU[dow(d)] + ' ' + dm(d), el('small', {}, [d === today ? 'Hôm nay' : '\u00a0'])]); }), [el('th', {}, ['Tuần'])]));
       var rows = ns.map(function (n) {
         return el('tr', {}, [el('th', { style: 'color:' + col(n) }, [show(n), S.thang[n] ? el('small', {}, ['lương tháng']) : null])].concat(ds.map(function (d) {
