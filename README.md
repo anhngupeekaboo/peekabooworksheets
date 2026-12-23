@@ -79,6 +79,8 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
   Speakable, **không thu âm** (`kids/_src/nospeak.py`): Pre Starters trở lên điền chữ cái còn thiếu / xếp từ thành câu
   (`build`), TinyKids và SuperKids A nghe rồi chọn ✔/✘ (`yesno`), SmartKids nghe rồi chạm tranh theo thứ tự (`hear`).
   Day cuối mỗi Unit có thêm bài thuyết trình cùng kiểu. Chỉ trang Shadowing trong `noidung/` còn thu âm.
+- **Submit:** mọi dạng bài trong `sk.js` có nút `✅ Submit (đã làm/tổng)`; bé chọn và đổi thoải mái, chỉ chấm sau khi bấm Submit.
+  Dạng mới dùng hàm `pager()` để có sẵn ◀ ▶ và Submit; không chấm ngay khi chạm. Starters C Day 15–24 theo cùng cách.
 - **Khoá theo Day** (`theme/theme.js`, `lock`): học sinh mở link Day nào thì chỉ xem Day đó và các Day trước, không có nút
   sang Day sau. Giáo viên (🔑) và văn phòng thấy đủ. Đây là ẩn giao diện, không phải bảo mật.
 - Nút **📄 Tải PDF bài tập in** trên trang Day: PDF A4 khung Peekaboo (header, footer,

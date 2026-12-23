@@ -152,3 +152,13 @@ html.pka-snap .gq.wrong .op button.ok{border-color:#dfe7f7;background:#f7faff}
 .bd-n{text-align:center;color:#8b6f86;margin-top:16px}
 .hr-row{display:flex;gap:10px}.hr-s{width:clamp(52px,12vw,84px);aspect-ratio:1;border:4px dashed #b9c9e6;border-radius:18px;display:grid;place-items:center;font-size:28px;color:#8fa3c8;overflow:hidden}
 .hr-s img{width:100%;height:100%;object-fit:contain}.hr-s.on{border-color:var(--pk);background:#fff0f6}.hr-s.ok{border-style:solid;border-color:var(--ok)}
+/* ---- nút Submit chung cho mọi dạng bài: chọn/đổi thoải mái, chỉ chấm khi bấm Submit ---- */
+.sbar{margin-top:14px}.sbar .pgn{font-size:20px;color:var(--navy);min-width:64px;text-align:center}
+.sbar .btn[disabled]{opacity:.35;cursor:default}.sbar+*{margin-top:0}.gmsg:empty{margin:0}
+.mi.lk{background:#f4f9ff}.mi,.tile{cursor:pointer}
+.yn.has button:not(.sel){opacity:.35}.yn button.sel{outline:7px solid #cfe3ff;outline-offset:4px}
+.slot,.gap,.hr-s{cursor:pointer}.slot.f,.hr-s.f{border-style:solid;border-color:#3d8bfd;background:#eaf2ff}
+.bd-w .gap.f,.bd-s .gap.f{border-color:#3d8bfd;background:#eaf2ff}
+.undo{text-align:center;font-size:15px;margin-top:12px}
+@media(max-width:640px){.gbar.sbar{gap:6px;padding:8px 0;flex-wrap:nowrap}.sbar .btn{font-size:15px;padding:8px 11px;white-space:nowrap}.sbar .pgn{font-size:15px;min-width:40px}
+ .mcol{gap:34px}.mi{padding:8px;gap:6px}.mcol .col:nth-child(2) .mi img{width:100%;max-width:110px;height:96px}.mcol .col:first-child .mi img{width:64px;height:64px}}
