@@ -44,8 +44,9 @@
   function bare(t) { return String(t || '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
   function shortLop(l) { var m = String(l || '').match(/^(.+?)_\d.*-([A-Z]{0,3}\d+)\s*$/i); return m ? m[1].replace(/[-_]+/g, ' ').trim() + ' ' + m[2] : String(l || ''); }
   function stText(t) { var f = fold(t).trim(); return f === 'not' ? 'Đang học' : f === 'done' ? 'Kết khoá' : /^ngh/.test(f) ? 'Nghỉ học' : t; }
-  /* Văn phòng sửa được trang chi tiết bé như Tổng khi Apps Script từ bản v5 */
-  function hsEdit(D) { return D.role === 'admin' || D.v >= 5; }
+  /* Văn phòng sửa được trang chi tiết bé như Tổng khi Apps Script từ bản v6 (có kiểm tra tên người sửa) */
+  var NS0 = 'Chưa chọn tên người sửa.';
+  function hsEdit(D) { return D.role === 'admin' || D.v >= 6; }
   function hsSt(h) { return h.off ? 'Nghỉ học' : stText(h.ttl); }
   function stKind(t) { t = fold(t); return /dang hoc|active/.test(t) ? 'ok' : /cho/.test(t) ? 'wait' : t ? 'stop' : ''; }
   var hcss = '.pkh-chips{display:flex;gap:6px;overflow:auto;margin:10px 0 4px;padding-bottom:2px}.pkh-chips button{all:unset;cursor:pointer;white-space:nowrap;background:#fff;border:2px solid #e5e8f5;border-radius:99px;padding:5px 13px;font-weight:800;font-size:13px;color:#33479C}.pkh-chips button[aria-pressed=true]{background:#33479C;color:#fff;border-color:#33479C}' +
@@ -202,16 +203,23 @@
       return { K: K, n: K.length, ky: no[0], den: den, tien: den.reduce(function (a, x) { return a + x.con; }, 0) };
     }
     function kyText(M) { return !M.ky ? 'đã đóng đủ' : M.den.length > 1 ? M.den.length + ' kỳ đến hạn' : 'kỳ ' + M.ky.k + '/' + M.n + (M.den.length ? ' đến hạn ' : ' thu ngày ') + vdate(M.ky.d).slice(0, 5); }
+    /* Văn phòng dùng chung 1 tài khoản nên lần nào sửa cũng phải chọn tên, không nhớ sẵn tên lần trước. Tài khoản Tổng: null */
+    function vpSel() { return el('select', { required: '' }, [el('option', { value: '' }, ['Chọn tên…'])].concat(D.vp.map(function (v) { return v.ten.trim(); }).filter(Boolean).map(function (t) { return el('option', { value: t }, [PKVP.full(t)]); }))); }
+    function nguoiSua() {
+      if (D.role === 'admin') return null;
+      var s = vpSel();
+      return { box: el('label', { class: 'pkd-f' }, [el('span', {}, ['Người sửa (bắt buộc)']), s]), ok: function () { if (!s.value) s.focus(); return !!s.value; }, add: function (o) { o.ns = s.value; o.nsTen = PKVP.full(s.value); return o; } };
+    }
     /* bảng chọn chế độ thu của 1 bé; dùng ở tab Thu Học Phí và trang chi tiết bé */
     function modeSheet(h, d0, done) {
       cssOnce('pkd-css', dcss); cssOnce('pkm-css', mcss);
-      var cu = cheOf(h), th = !!cu, L = lopOf(h.lop), nk = nick(h.ten) || bare(h.ten);
+      var ng = nguoiSua(), cu = cheOf(h), th = !!cu, L = lopOf(h.lop), nk = nick(h.ten) || bare(h.ten);
       var b1 = el('button', { type: 'button' }, ['💵 Thu toàn bộ']), b2 = el('button', { type: 'button' }, ['📆 Thu theo tháng']), box = el('div'), pre = el('ul', { class: 'pkm-k', 'aria-live': 'polite' }), msg = el('p', { class: 'pkc-no', role: 'alert' });
       var n = el('select', {}, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (x) { return el('option', { value: x }, [x + ' tháng']); })), tu = el('input', { type: 'date' });
       n.value = cu ? cu.n : Math.max(2, Math.ceil(((L && L.buoi) || 24) / 8)); tu.value = cu ? cu.tu : d0 || TH.nay;   /* 8 buổi = 1 tháng: khoá 24 buổi chia 3, khoá 30 buổi chia 4 */
       box.append(el('div', { class: 'pkd-2' }, [el('label', { class: 'pkd-f' }, [el('span', {}, ['Chia làm']), n]), el('label', { class: 'pkd-f' }, [el('span', {}, ['Ngày thu kỳ đầu']), tu])]), pre);
       var no = el('button', { class: 'no', type: 'button' }, ['Huỷ']), ok = el('button', { class: 'yes', type: 'button' }, ['Lưu']);
-      var sub = el('dialog', { class: 'pkd-s', 'aria-label': 'Chế độ thu của ' + nk }, [el('h3', {}, ['💰 Chế độ thu của ' + nk]), el('p', { class: 'pkc-m' }, [lopName(L, h.lop) + ' · phải thu ' + vnd(h.phai) + ' · còn ' + (h.con > 0 ? vnd(h.con) : '0 đ')]), el('div', { class: 'pkm-s' }, [b1, b2]), box, msg, el('div', { class: 'pkd-act' }, [no, ok])]);
+      var sub = el('dialog', { class: 'pkd-s', 'aria-label': 'Chế độ thu của ' + nk }, [el('h3', {}, ['💰 Chế độ thu của ' + nk]), el('p', { class: 'pkc-m' }, [lopName(L, h.lop) + ' · phải thu ' + vnd(h.phai) + ' · còn ' + (h.con > 0 ? vnd(h.con) : '0 đ')]), el('div', { class: 'pkm-s' }, [b1, b2]), box, ng && ng.box, msg, el('div', { class: 'pkd-act' }, [no, ok])]);
       function show() {
         b1.setAttribute('aria-pressed', String(!th)); b2.setAttribute('aria-pressed', String(th)); box.hidden = !th; msg.textContent = ''; pre.textContent = ''; ok.disabled = th && !tu.value; if (!th || !tu.value) return;
         planOf(h, { n: +n.value, tu: tu.value }).K.forEach(function (x) { pre.append(el('li', {}, [el('span', {}, ['Kỳ ' + x.k + ' · ' + vdate(x.d)]), el('span', { class: !x.con ? 'ok' : x.d <= TH.nay ? 'no' : '' }, [x.con ? vnd(x.con) + (x.con < x.tien ? ' (còn lại)' : '') : '✓ đã đóng'])])); });
@@ -219,8 +227,10 @@
       b1.onclick = function () { th = false; show(); }; b2.onclick = function () { th = true; show(); }; n.onchange = tu.onchange = show; show();
       no.onclick = function () { sub.close(); }; sub.addEventListener('close', function () { sub.remove(); });
       ok.onclick = function () {
+        if (ng && !ng.ok()) { msg.textContent = NS0; return; }
         ok.disabled = true; msg.textContent = 'Đang ghi…';
-        api({ type: 'hs_mode', ten: h.ten, lop: h.lop, che: th ? 'thang' : 'all', n: +n.value, tu: tu.value }).then(function (j) {
+        var o = { type: 'hs_mode', ten: h.ten, lop: h.lop, che: th ? 'thang' : 'all', n: +n.value, tu: tu.value };
+        api(ng ? ng.add(o) : o).then(function (j) {
           if (!j.ok) { ok.disabled = false; msg.textContent = j.error || 'Chưa ghi được.'; return; }
           var k = h.ten + '|' + h.lop; if (j.che) TH.che[k] = j.che; else delete TH.che[k]; sub.close(); thuCount(); done();
         }).catch(function () { ok.disabled = false; msg.textContent = 'Không kết nối được, thử lại nhé.'; });
@@ -368,21 +378,22 @@
       }
       function zero(n) { return n ? vnd(n) : '0 đ'; }
       function today() { var d = new Date(Date.now() + 7 * 36e5); return d.toISOString().slice(0, 10); }
-      function me(o) { o.ten = h.ten; o.lop = h.lop; o.row = h.row; return o; }
+      var ngS = null;   /* ô Người sửa của bảng đang mở */
+      function me(o) { o.ten = h.ten; o.lop = h.lop; o.row = h.row; return ngS ? ngS.add(o) : o; }
       function paySheet() {
         var c = cheOf(h), M = c && h.con > 0 ? planOf(h, c) : null, t = moneyField('Số tiền', M ? M.tien || M.ky.con : h.con > 0 ? h.con : ''), n = field('Ngày thu', { type: 'date', max: today() }), hd = field('Số hoá đơn', { type: 'text', inputmode: 'numeric', autocomplete: 'off' }), ng = field('Người nộp', { type: 'text' }), dc = field('Địa chỉ / ghi chú', { type: 'text' });
         n.i.value = today(); hd.i.value = fee ? fee.hd : ''; ng.i.value = (fee && fee.pays[0] && fee.pays[0].nguoi) || h.ph || ''; dc.i.value = ((fee && fee.dc) || h.dc || '').split(THANG).join('').trim(); if (c) dc.i.value = (dc.i.value + ' ' + THANG).trim();   /* ghi chú đi theo dòng KHOAN THU */
-        /* người nhập hoá đơn: danh sách DS VP trong tab SETTING; máy nhớ người chọn lần trước */
-        var vp = D.vp.map(function (v) { return v.ten.trim(); }).filter(Boolean), nh = el('select', { required: '' }, [el('option', { value: '' }, ['Chọn tên…'])].concat(vp.map(function (t) { return el('option', { value: t }, [PKVP.full(t)]); }))), KEY = 'pk-nguoi-nhap', last = '';
+        /* người nhập hoá đơn: danh sách DS VP trong tab SETTING; Dashboard nhớ người chọn lần trước, Office lần nào cũng phải chọn */
+        var vp = D.vp.map(function (v) { return v.ten.trim(); }).filter(Boolean), nh = vpSel(), KEY = 'pk-nguoi-nhap', last = '';
         try { last = localStorage.getItem(KEY) || ''; } catch (e) {}
-        if (vp.indexOf(last) >= 0) nh.value = last;
+        if (D.role === 'admin' && vp.indexOf(last) >= 0) nh.value = last;
         var left = el('p', { class: 'pkc-m', 'aria-live': 'polite' }), show = function () { var r = h.con - +t.val(); left.textContent = 'Sau khi ghi: ' + (r > 0 ? 'còn ' + vnd(r) : r < 0 ? 'dư ' + vnd(-r) : 'đã đóng đủ'); };
         t.i.addEventListener('input', show); show();
         sheet('➕ Thu tiền của ' + (nick(h.ten) || bare(h.ten)), [el('p', { class: 'pkc-m' }, ['Lớp ' + lopName(lopOf(h.lop), h.lop) + ' · còn phải thu ' + (h.con > 0 ? vnd(h.con) : '0 đ') + (M ? ' · thu theo tháng, ' + kyText(M) : '')]), t.box, el('div', { class: 'pkd-2' }, [n.box, hd.box]), ng.box, el('label', { class: 'pkd-f' }, [el('span', {}, ['Người nhập hoá đơn']), nh]), dc.box, left], 'Ghi vào KHOAN THU', 'yes', function (force) {
           if (!nh.value) { nh.focus(); return Promise.resolve({ ok: false, error: 'Chưa chọn người nhập hoá đơn.' }); }
           try { localStorage.setItem(KEY, nh.value); } catch (e) {}
           return api(me({ type: 'hs_pay', nhap: nh.value, nhapTen: PKVP.full(nh.value), tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 }));
-        }, function (j) { return '✅ Đã ghi thu ' + t.i.value + ' đ. ' + (j.hs.con > 0 ? 'Còn lại ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ.') + (j.note ? ' ⚠️ ' + j.note : ''); });
+        }, function (j) { return '✅ Đã ghi thu ' + t.i.value + ' đ. ' + (j.hs.con > 0 ? 'Còn lại ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ.') + (j.note ? ' ⚠️ ' + j.note : ''); }, true);
       }
       function feeSheet() {
         var L = lopOf(h.lop) || {}, hp = moneyField('Học phí', h.hp, 'theo lớp'), tl = moneyField('Sách', h.tl, 'theo lớp'), g = moneyField('Giảm giá', h.giam, 'theo lớp'), was = [hp.val(), tl.val(), g.val()];
@@ -455,15 +466,17 @@
       }
 
       /* bảng xác nhận trượt từ dưới lên */
-      function sheet(title, kids, okText, okCls, run, say) {
+      function sheet(title, kids, okText, okCls, run, say, coTen) {   /* coTen: bảng đã có ô chọn tên riêng (người nhập hoá đơn) */
+        var ng = ngS = coTen ? null : nguoiSua();
         var msg = el('p', { class: 'pkc-no', role: 'alert' }), no = el('button', { class: 'no', type: 'button' }, ['Huỷ']), ok = el('button', { class: okCls, type: 'button' }, [okText]);
-        var sub = el('dialog', { class: 'pkd-s', 'aria-label': title }, [el('h3', {}, [title])].concat(kids, [msg, el('div', { class: 'pkd-act' }, [no, ok])]));
+        var sub = el('dialog', { class: 'pkd-s', 'aria-label': title }, [el('h3', {}, [title])].concat(kids, [ng && ng.box, msg, el('div', { class: 'pkd-act' }, [no, ok])]));
         var busy = false, force = false;
         sub.addEventListener('input', function () { msg.textContent = ''; if (force) { force = false; ok.textContent = okText; } });
         no.onclick = function () { sub.close(); };
         sub.addEventListener('cancel', function (e) { if (busy) e.preventDefault(); });
         sub.addEventListener('close', function () { sub.remove(); });
         ok.onclick = function () {
+          if (ng && !ng.ok()) { msg.textContent = NS0; return; }
           busy = true; ok.disabled = no.disabled = true; ok.textContent = 'Đang ghi…'; msg.textContent = '';
           var fail = function (m) { busy = false; ok.disabled = no.disabled = false; ok.textContent = force ? 'Vẫn ghi' : okText; msg.textContent = m; };
           run(force).then(function (j) {

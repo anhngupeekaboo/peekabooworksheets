@@ -476,7 +476,8 @@ function alerts_(d) {
     o.s.push([r[G.nick] || (String(r[G.name]).split(' ').length < 3 ? r[G.name] : givenOf_(r[G.name])), r[G.done] instanceof Date ? +r[G.done] : 0, r[G.last], r[G.total]]);
   });
   out.sort(function (a, b) { return b.at - a.at; });
-  return { ok: true, items: out, sheet: all && ss ? ss.getUrl() : '' };
+  var hs = []; if (CENTER_ROLES[gv] === 'admin') try { hs = hsBao_(); } catch (e) {}
+  return { ok: true, items: out, sheet: all && ss ? ss.getUrl() : '', hs: hs };
 }
 
 function doGet(e) {
@@ -974,7 +975,7 @@ function center_(d) {
     if (r[6]) gvs.push({ ten: r[6], buoi: admin ? money_(r[7]) : '' });
     if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
   });
-  var out = { ok: true, v: 5, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  var out = { ok: true, v: 6, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
   if (admin) {
     var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
     /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
@@ -1003,14 +1004,31 @@ function hsRow_(r, row, lopSt) {
     hp: money_(r[9]), giam: money_(r[10]), tl: money_(r[11]), phai: money_(r[12]), da: money_(r[13]), con: money_(r[14]),
     ttl: lopSt[r[7].trim()] || r[15], ct: r[16], nam: r[17], note: r[18], tths: r[19], off: isOff_(r[19]), gt: r[20], dc: r[21] };
 }
-var LOG_TAB = '🔁 Nhật ký học sinh', LOG_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Việc', 'Từ', 'Sang', 'Phải thu trước', 'Phải thu sau', 'Đã thu', 'Dòng DS HS'];
+var LOG_TAB = '🔁 Nhật ký học sinh', LOG_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Việc', 'Từ', 'Sang', 'Phải thu trước', 'Phải thu sau', 'Đã thu', 'Dòng DS HS', 'Người sửa', 'Lớp'];
 function hsLog_(make) {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(LOG_TAB);
   if (!sh && make) {
     sh = ss.insertSheet(LOG_TAB, ss.getNumSheets());
     sh.getRange(1, 1, 1, LOG_HEAD.length).setValues([LOG_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1);
   }
+  if (sh && make && !sh.getRange(1, 11, 1, 1).getDisplayValues()[0][0]) sh.getRange(1, 11, 1, 2).setValues([LOG_HEAD.slice(10)]).setFontWeight('bold').setBackground('#FFDF5A');   /* tab tạo trước khi có 2 cột cuối */
   return sh;
+}
+/* tài khoản Văn phòng dùng chung cho nhiều người: mỗi lần sửa phải có tên trong DS VP (SETTING cột J). Trả về { ten } hoặc { error }; tài khoản Tổng không cần */
+function nguoiSua_(d, ss) {
+  if (CENTER_ROLES[clean_(d.gv, 60)] === 'admin') return { ten: 'Tổng' };
+  var n = String(d.ns || d.nhap || '').trim();
+  if (!n || !rowsOf_(ss, 'SETTING', 10, 2).some(function (r) { return r[9].trim() === n; })) return { error: 'Chưa chọn tên người sửa. Nếu chưa thấy ô chọn tên, tải lại trang rồi thử lại nhé.' };
+  return { ten: clean_(d.nsTen || d.nhapTen || n, 40) };
+}
+/* 🔔 chuông Dashboard: các lần tài khoản Văn phòng sửa / nhập thông tin học sinh trong 14 ngày, mới nhất trước */
+function hsBao_() {
+  var sh = hsLog_(false), n = sh ? sh.getLastRow() - 1 : 0; if (n < 1) return [];
+  var k = Math.min(n, 300), at0 = n - k + 2, from = Utilities.formatDate(new Date(+new Date() - 14 * 864e5), TZ, 'yyyy-MM-dd'), lopTen = function (x) { x = String(x); return dsLop_(x) || x; };
+  return sh.getRange(at0, 1, k, 12).getValues().map(function (r, i) {
+    var cl = /^(Chuyển lớp|Lên cấp độ mới)$/.test(r[3]);
+    return { id: at0 + i, at: r[0] instanceof Date ? Utilities.formatDate(r[0], TZ, 'yyyy-MM-dd HH:mm') : String(r[0]), tk: r[1], ten: String(r[2]), viec: String(r[3]), tu: cl ? lopTen(r[4]) : String(r[4]), sang: cl ? lopTen(r[5]) : String(r[5]), ng: String(r[10] || ''), lop: r[11] ? lopTen(r[11]) : '' };
+  }).filter(function (x) { return x.tk === 'Văn phòng' && x.at.slice(0, 10) >= from; }).reverse().slice(0, 60);
 }
 function hsAdmin_(d) { var err = auth_(d); if (err) return err; return CENTER_ROLES[clean_(d.gv, 60)] === 'admin' ? '' : 'Chỉ tài khoản Tổng dùng được phần này.'; }
 /* DS HS có thể vừa được sắp xếp lại: dòng phải đúng tên + lớp, không thì tìm lại; không chắc chắn 1 dòng thì không ghi */
@@ -1027,13 +1045,14 @@ function hsWrite_(d, viec, fn) {
   try {
     var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS HS'), row = hsFind_(sh, d);
     if (!row) return { ok: false, error: 'Danh sách học sinh vừa thay đổi. Tải lại trang rồi thử lại nhé.' };
+    var ng = nguoiSua_(d, ss); if (ng.error) return { ok: false, error: ng.error };
     var st = lopStatus_(ss), get = function () { return hsRow_(sh.getRange(row, 1, 1, 22).getDisplayValues()[0], row, st); };
     var log = hsLog_(true), old = get(), w = fn(sh, row, old, st);
     if (w.error || w.ask) return { ok: false, error: w.error, ask: w.ask };
     if (w.row) row = w.row;   /* lên cấp độ mới: trả về dòng vừa thêm */
     SpreadsheetApp.flush();
     var now = get();
-    log.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60), clean_(old.ten, 120), viec, w.from, w.to, old.phai, now.phai, now.da, row]);
+    log.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60), clean_(old.ten, 120), viec, w.from, w.to, old.phai, now.phai, now.da, row, ng.ten, now.lop]);
     CacheService.getScriptCache().removeAll(['roster2', 'classes']);
     return { ok: true, hs: now, old: { phai: old.phai, con: old.con }, note: w.note || '', fee: feeOf_(ss, now.ten) };
   } finally { lock.releaseLock(); }
@@ -1203,7 +1222,13 @@ function hsMode_(d) {
   if (che && !(n >= 2 && n <= 12 && n % 1 === 0)) return { ok: false, error: 'Số tháng từ 2 đến 12.' };
   if (che && !day_(che.tu)) return { ok: false, error: 'Ngày thu kỳ đầu chưa đúng.' };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
-  try { cheAdd_(clean_(d.gv, 60), ten, lop, che); return { ok: true, che: che }; } finally { lock.releaseLock(); }
+  try {
+    var ng = nguoiSua_(d, SpreadsheetApp.openById(DSHS_ID)); if (ng.error) return { ok: false, error: ng.error };
+    var cu = cheMap_()[ten + '|' + lop], chu = function (c) { return c ? 'Thu theo tháng, ' + c.n + ' kỳ từ ' + c.tu : 'Thu toàn bộ'; };
+    cheAdd_(clean_(d.gv, 60), ten, lop, che);
+    hsLog_(true).appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60), ten, 'Chế độ thu', chu(cu), chu(che), '', '', '', '', ng.ten, lop]);
+    return { ok: true, che: che };
+  } finally { lock.releaseLock(); }
 }
 function hsNhac_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
