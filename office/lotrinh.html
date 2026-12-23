@@ -177,7 +177,7 @@ function draw(){
   h+='<div class="yrs">'+Object.keys(Y).map(function(k){var r0=Y[k][0],g=P.filter(function(g){return g[1].indexOf(r0)>=0})[0][0],c=COL[g];
    return '<div class="yr" style="--p:'+c[0]+';--q:'+c[1]+'"><h3>'+k+'</h3><small>Xong '+Y[k].length+' cấp độ</small><ul>'+Y[k].map(function(r){return '<li class="'+(r.now?'now':'')+'">'+r.n+'<span>'+vn(r.d).slice(0,5)+'/'+String(r.d.getFullYear()).slice(2)+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
   var cam=all.filter(function(r){return /^GRF (STARTERS|MOVERS|FLYERS) A$|^GRF (KET|PET) A$/.test(r.n)});
-  if(cam.length)h+='<div class="goal"><img src="../cambridge/assets/mascot/stars.png" alt=""><div><b>Mốc thi Cambridge</b><br>'+cam.map(function(r){return r.n.replace('GRF ','').replace(' A','')+': '+r.lop+' ('+(r.d.getMonth()+1)+'/'+r.d.getFullYear()+')'}).join(' · ')+'</div></div>';
+  if(cam.length)h+='<div class="goal"><img src="../theme/boo/trophy.png" alt=""><div><b>Mốc thi Cambridge</b><br>'+cam.map(function(r){return r.n.replace('GRF ','').replace(' A','')+': '+r.lop+' ('+(r.d.getMonth()+1)+'/'+r.d.getFullYear()+')'}).join(' · ')+'</div></div>';
  }
  printPages(P,head());
  $('out').innerHTML=h+foot(P);

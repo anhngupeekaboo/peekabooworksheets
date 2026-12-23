@@ -9,7 +9,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <div id="app">
 <section class="hero"><div class="wr">
  <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Peekaboo <span>Office</span></h1><p class="chip">Classes, homework and printing</p></div>
- <div class="lgn"><img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171">
+ <div class="lgn"><img class="boo" src="../theme/boo/office.png" alt="" width="200" height="171">
  <form class="box" id="f">
   <label for="acc">Account</label>
   <select id="acc"><option value="Văn phòng">Office (Văn phòng)</option></select>
@@ -68,7 +68,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var est = el('div', { class: 'tst est' }, ['~ date']), sure = el('div', { class: 'tst' }, ['Date']);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
         el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Office']), el('h1', {}, ['All ', el('span', {}, ['classes'])])]),
-        el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]),
+        el('img', { class: 'boo', src: '../theme/boo/office.png', alt: '', width: 200, height: 171 })])]),
       /* văn phòng: bỏ thẻ Cambridge practice / Self-study / Mock tests, bỏ dòng số GV-lớp, nút lọc GV và chú thích; nút Log out nằm ở đầu trang */
       el('div', { class: 'wr body' }, [el('div', { style: 'display:flex;justify-content:flex-end;margin:6px 0 10px' }, [bye]), list]));
     function pick(t) {
