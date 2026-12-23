@@ -90,7 +90,7 @@ SHADOW_TTS = {}  # slug -> [{id,text}] còn thiếu audio
 
 
 def shadow_page(slug, n, name, lines, pics):
-    """Trang luyện Shadowing: tách bài thuyết trình mẫu thành từng câu, nghe – nói lại – thu giọng (dạng speak của sk.js)."""
+    """Trang luyện Shadowing: tách bài thuyết trình mẫu thành từng câu, nghe – đọc lại theo (dạng speak của sk.js; mic False: không có nút thu giọng Say it, My voice)."""
     adir = os.path.join(ROOT, 'kids', slug, 'audio')
     words = sorted(pics, key=len, reverse=True)
     own = list(SHADOW_PICS.get(f'{slug}/{n}', []))  # theo thứ tự câu: một câu có thể lặp lại với ảnh khác
@@ -113,8 +113,8 @@ def shadow_page(slug, n, name, lines, pics):
         L.append({'audio': aid, 'words': ws, **({'img': img} if img else {})})
     if not L: return False
     SK = {'title': 'Shadowing – ' + name, 'root': '../../../superkids/', 'aud': f'../../../kids/{slug}/audio/', 'img': f'../../../kids/{slug}/img/',
-          'ins': {'en': 'Listen and say. Read each sentence again.', 'vi': 'Con nghe từng câu của bài thuyết trình mẫu, rồi bấm 🎤 đọc lại thật to nhé.'},
-          'crumb': [['Nội dung bài học', '../' + str(n) + '.html#presentation']], 'emoji': '🎤', 'type': 'speak', 'lines': L}
+          'ins': {'en': 'Listen and say. Read each sentence again.', 'vi': 'Con nghe từng câu của bài thuyết trình mẫu, rồi đọc lại thật to nhé.'},
+          'crumb': [['Nội dung bài học', '../' + str(n) + '.html#presentation']], 'emoji': '🎧', 'mic': False, 'type': 'speak', 'lines': L}
     d = os.path.join(ROOT, 'noidung', slug, f'{n}-shadowing'); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
         '<!DOCTYPE html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'

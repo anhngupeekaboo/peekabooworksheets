@@ -35,7 +35,7 @@ async def one(text, vi, sem, upper=False, force=False):
 
 async def main():
     vi, en, up = set(), set(), set()
-    for f in glob.glob(os.path.join(ROOT, 'kids/**/index.html'), recursive=True) + glob.glob(os.path.join(ROOT, 'superkids/**/index.html'), recursive=True):
+    for f in glob.glob(os.path.join(ROOT, 'kids/**/index.html'), recursive=True) + glob.glob(os.path.join(ROOT, 'superkids/**/index.html'), recursive=True) + glob.glob(os.path.join(ROOT, 'noidung/*/*-shadowing/index.html')):
         m = re.search(r'"ins": (\{"en": .*?\})', open(f, encoding='utf-8').read())
         if not m: continue
         d = json.loads(m.group(1))

@@ -359,7 +359,7 @@
   }
 
   function speak() {
-    const L = C.lines; total = L.length; let i = 0;
+    const L = C.lines, useMic = C.mic !== false; total = L.length; let i = 0;   /* mic: false – chỉ nghe và đọc theo, không thu giọng */
     let rec = null, chunks = [], recUrl = null;
     const tries = L.map(() => 0), got = L.map(() => false);
     const show = () => {
@@ -403,12 +403,12 @@
       });
       me.addEventListener('click', () => recUrl && play(recUrl));
       put(l.img ? el('img', { class: 'big', src: I(l.img), style: 'height:min(36vh,300px)' }) : null, kara,
-        el('div', { class: 'nav', style: 'flex-wrap:wrap' }, listen, mic, me), fb,
+        el('div', { class: 'nav', style: 'flex-wrap:wrap' }, listen, useMic ? mic : null, useMic ? me : null), useMic ? fb : null,
         el('div', { class: 'nav' },
           el('button', { class: 'btn gray', on: { click: () => { if (i > 0) { i--; show(); } } } }, '◀'),
           el('span', { style: 'font-size:22px' }, `${i + 1} / ${L.length}`),
           i < L.length - 1 ? el('button', { class: 'btn', on: { click: () => { i++; show(); } } }, '▶')
-            : el('button', { class: 'btn green', on: { click: () => { if (SR) { score = got.filter(Boolean).length; finish(true); } else { score = total; finish(false); } } } }, '✔ Xong')));
+            : el('button', { class: 'btn green', on: { click: () => { if (SR && useMic) { score = got.filter(Boolean).length; finish(true); } else { score = total; finish(false); } } } }, '✔ Xong')));
       listen.click();
     };
     show();
