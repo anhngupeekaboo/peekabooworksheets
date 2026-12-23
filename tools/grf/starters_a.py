@@ -90,3 +90,110 @@ day('22',['day22'],
    ("I haven't got _ homework.",['much','many','some']),('Is there _ milk in the kitchen?',['any','many','a lot']),('There are _ children in the garden.',['a lot of','any','much']),('How _ windows are there in your house?',['many','much','some']),
    ('There is _ rice on the plate.',['a lot of','many','any']),("There aren't _ kites in the shop.",['many','much','some']),('Have you got _ crayons?',['any','much','a']))]}]),
 )
+def IT(q,yes,p):
+    a,b=('Yes, it is.',"No, it isn't.") if q.startswith('Is') else ('Yes, they are.',"No, they aren't.")
+    return dict(q=q,o=[a,b],a=a if yes else b,p=p)
+AN='Trước âm nguyên âm (a, e, i, o, u) dùng <b>an</b>. Còn lại dùng <b>a</b>.'
+ANQ=lambda items:[ch(f'_ {n}',['a','an'],p,x,a=a) for n,p,a,x in items]
+# ---------------------------------------------------------------- Day 2: a/an, singular and plural
+day('2',['day2'],
+ ('A or an?','Grammar','🍎','Đọc bảng, xếp từ vào đúng nhóm, rồi nhìn tranh chọn a hoặc an.',[
+  {'t':'note','html':AN+'<br>Nhìn vào <b>từ đứng ngay sau</b>: <b>an</b> orange, nhưng <b>a</b> big orange.'},
+  {'t':'sort','h':'Part 1. Put the words in the right box','groups':['a','an'],'items':[['robot',0],['house',0],['kite',0],['box',0],['watermelon',0],['donkey',0],['apple',1],['orange',1],['umbrella',1],['elephant',1],['armchair',1],['ice cream',1]]},
+  {'t':'choice','h':'Part 2. Look and choose','fix':1,'items':ANQ([('apple','apple','an','Apple bắt đầu bằng a.'),('kite','kite','a','Kite bắt đầu bằng k.'),('umbrella','umbrella','an','Umbrella bắt đầu bằng u.'),('robot','robot','a','Robot bắt đầu bằng r.'),
+   ('elephant','elephant','an','Elephant bắt đầu bằng e.'),('house','house','a','House bắt đầu bằng h.'),('green armchair','armchair','a','Từ đứng ngay sau là green.'),('orange robot','robot','an','Từ đứng ngay sau là orange.'),
+   ('big elephant','elephant','a','Từ đứng ngay sau là big.'),('old house','house','an','Từ đứng ngay sau là old.'),('ice cream','ice-cream','an','Ice cream bắt đầu bằng i.'),('nice orange','orange','a','Từ đứng ngay sau là nice.')])}]),
+ ('One cat, two cats','Type the answer','✍️','Đếm số con vật hoặc đồ vật rồi gõ từ ở dạng số nhiều.',[
+  {'t':'note','html':'Có từ hai trở lên thì thêm <b>s</b>: one cat, two cat<b>s</b>. Từ kết thúc bằng <b>x, s, ch, sh</b> thì thêm <b>es</b>: one box, two box<b>es</b>.'},
+  {'t':'type','items':[B(f'{n} _',w,p) for n,w,p in (('three','cats','cat*3'),('two','dogs','dog*2'),('four','boxes','box*4'),('five','ducks','duck*5'),('six','birds','bird*6'),('two','robots','robot*2'),('three','elephants','elephant*3'),
+   ('four','oranges','orange*4'),('five','kites','kite*5'),('two','watermelons','watermelon*2'),('three','donkeys','donkey*3'),('two','giraffes','giraffe*2'),('four','umbrellas','umbrella*4'))]}]),
+ ('Grammar quiz: a, an and plurals','Quiz','✅','Nhìn tranh và chọn đáp án đúng.',[{'t':'choice','items':[ch(q,o,p) for q,o,p in (
+   ('_ egg',['an','a'],'egg'),('two _',['cows','cow'],'cow*2'),('_ frog',['a','an'],'frog'),('five _',['apples','apple'],'apple*5'),('_ orange',['an','a'],'orange'),('three _',['boxes','box','boxs'],'box*3'),
+   ('_ goat',['a','an'],'goat'),('four _',['kites','kite'],'kite*4'),('_ armchair',['an','a'],'armchair'),('six _',['ducks','duck'],'duck*6'),('_ watermelon',['a','an'],'watermelon'),('two _',['mice','mouses','mouse'],'mouse*2'),
+   ('_ elephant',['an','a'],'elephant'),('one _',['horse','horses'],'horse'),('three _',['sheep','sheeps'],'sheep*3'))]},
+  {'t':'pairs','h':'Trò chơi: lật thẻ tìm cặp','cards':[['cat','a cat'],['cat*3','three cats'],['elephant','an elephant'],['elephant*2','two elephants'],['box','a box'],['box*4','four boxes']]}]),
+)
+# ---------------------------------------------------------------- Day 3: animals, this/these, irregular plurals
+AN1=[('chicken','chicken','con gà'),('cat','cat','con mèo'),('dog','dog','con chó'),('bird','bird','con chim'),('horse','horse','con ngựa'),('sheep','sheep','con cừu'),('duck','duck','con vịt'),('cow','cow','con bò sữa'),
+ ('fish','fish','con cá'),('frog','frog','con ếch'),('mouse','mouse','con chuột'),('goat','goat','con dê'),('bee','bee','con ong'),('donkey','donkey','con lừa'),('donkey*2','donkeys','những con lừa'),('mouse*3','mice','những con chuột')]
+day('3',['day3','day3-b'],
+ ('Animals flashcards','Flashcards','🐮','Nhìn tranh, đọc to tên con vật, bấm vào thẻ để lật và nghe. Sau đó chơi lật thẻ tìm cặp.',[{'t':'flash','cards':[list(c) for c in AN1]},{'t':'pairs','h':'Trò chơi: lật thẻ tìm cặp','cards':[[p,w] for p,w,_ in AN1[:8]]}]),
+ ('Match the animals','Matching','🧩','Bấm từ trong khung rồi bấm ô trống dưới tranh đúng.',[{'t':'match','h':'Part 1','pairs':[[p,w] for p,w,_ in AN1[:8]]},{'t':'match','h':'Part 2','pairs':[[p,w] for p,w,_ in AN1[8:]]}]),
+ ('Is this a cat? Are these dogs?','Quiz','✅','Nhìn tranh và chọn câu trả lời đúng.',[{'t':'note','html':'Một con: <b>Is this</b> a cat? Yes, <b>it is</b>. Nhiều con: <b>Are these</b> cats? No, <b>they aren\'t</b>.'},{'t':'choice','fix':1,'items':[IT(*z) for z in (
+   ('Is this a cow?',1,'cow'),('Is this a sheep?',0,'goat'),('Are these ducks?',1,'duck*3'),('Are these horses?',0,'donkey*2'),('Is this a mouse?',1,'mouse'),('Are these chickens?',1,'chicken*4'),('Is this a frog?',0,'fish'),
+   ('Are these mice?',0,'cat*2'),('Is this a bee?',1,'bee'),('Are these fish?',1,'fish*5'),('Is this a dog?',0,'horse'),('Are these sheep?',1,'sheep*3'),('Is this a donkey?',1,'donkey'),('Are these birds?',0,'bee*4'),('Are these goats?',1,'goat*2'))]}]),
+ ('Write the animal','Type the answer','✍️','Nhìn tranh rồi gõ tên con vật. Có hai con trở lên thì viết số nhiều.',[{'t':'type','three':1,'items':[B('_',w,p) for p,w,_ in [AN1[i] for i in (7,2,10,0,14,5,9,3,12,11,15,1,6,13,8,4)]]}]),
+ ('Animal riddles','Reading','🔎','Đọc hoặc nghe câu đố rồi chọn đúng con vật.',[{'t':'choice','items':[dict(q=q,o=[{'p':z} for z in o],say=q) for q,o in (
+   ('I am small. I have got a long tail. I say “meow”.',('cat','dog','mouse')),('I am big. I am black and white. I give you milk.',('cow','horse','sheep')),('I can swim and I can walk. I have got two legs. I say “quack”.',('duck','frog','fish')),
+   ('I am very small and grey. I like cheese.',('mouse','bee','goat')),('I am green. I can jump and swim.',('frog','duck','bird')),('I have got four long legs. I can run fast. People ride me.',('horse','sheep','dog')),
+   ('I am white. My coat is soft and warm.',('sheep','cow','cat')),('I am grey. I have got long ears.',('donkey','elephant','mouse')),('I am yellow and black. I can fly. I like flowers.',('bee','bird','chicken')),
+   ("I live in water. I can't walk and I can't fly.",('fish','duck','frog')),('I live on a farm. I give you eggs.',('chicken','goat','cow')),('I am your good friend. I say “woof”.',('dog','cat','donkey')))]}]),
+ ('One mouse, two mice','Grammar','📘','Đọc bảng danh từ số nhiều đặc biệt rồi làm bài.',[
+  {'t':'note','html':'<table><tr><th>Một</th><th>Nhiều</th><th>Một</th><th>Nhiều</th></tr><tr><td>mouse</td><td><b>mice</b></td><td>foot</td><td><b>feet</b></td></tr><tr><td>child</td><td><b>children</b></td><td>tooth</td><td><b>teeth</b></td></tr><tr><td>man</td><td><b>men</b></td><td>sheep</td><td><b>sheep</b></td></tr><tr><td>woman</td><td><b>women</b></td><td>fish</td><td><b>fish</b></td></tr></table>'},
+  {'t':'choice','h':'Part 1. Choose the right word','items':[ch(q,o) for q,o in (('one child, three _',['children','childs','child']),('one man, four _',['men','mans','man']),('one woman, two _',['women','womans','woman']),('one foot, two _',['feet','foots','foot']),
+   ('one tooth, six _',['teeth','tooths','tooth']),('one sheep, five _',['sheep','sheeps','sheepes']))]},
+  {'t':'type','h':'Part 2. Look and write','items':[B(f'{n} _',w,p) for n,w,p in (('two','mice','mouse*2'),('three','children','child*3'),('two','men','man*2'),('three','women','woman*3'),('two','feet','foot*2'),('five','teeth','tooth*5'),('four','sheep','sheep*4'),('three','fish','fish*3'))]}]),
+)
+# ---------------------------------------------------------------- Day 5: my house
+FU=[('television','television','ti vi'),('rug','rug','tấm thảm'),('window','window','cửa sổ'),('sofa','sofa','ghế sô pha'),('lamp','lamp','cái đèn'),('armchair','armchair','ghế bành'),('door','door','cửa ra vào'),('table','table','cái bàn'),('bookcase','bookcase','kệ sách'),
+ ('wall','wall','bức tường'),('mirror','mirror','cái gương'),('picture','picture','bức tranh'),('computer','computer','máy vi tính'),('clock','clock','đồng hồ'),('box','box','cái hộp'),('radio','radio','máy ra-đi-ô'),('cupboard','cupboard','tủ có cửa'),('phone','phone','điện thoại'),('mat','mat','thảm chùi chân')]
+RO=[('living-room','living room','phòng khách'),('bedroom','bedroom','phòng ngủ'),('dining-room','dining room','phòng ăn'),('hall','hall','sảnh vào nhà'),('bathroom','bathroom','phòng tắm'),('kitchen','kitchen','nhà bếp'),('garden','garden','khu vườn')]
+day('5',['day5'],
+ ('My house flashcards','Flashcards','🏠','Nhìn tranh, đọc to tên đồ vật, bấm vào thẻ để lật và nghe. Sau đó chơi lật thẻ tìm cặp.',[{'t':'flash','cards':[list(c) for c in FU+RO]},{'t':'pairs','h':'Trò chơi: lật thẻ tìm cặp','cards':[[p,w] for p,w,_ in FU[:8]]}]),
+ ('Label the things in the house','Matching','🧩','Bấm từ trong khung rồi bấm ô trống dưới tranh đúng.',[{'t':'match','h':'Part 1','pairs':[[p,w] for p,w,_ in FU[:10]]},{'t':'match','h':'Part 2','pairs':[[p,w] for p,w,_ in FU[10:]]}]),
+ ('Is this a sofa? Are these lamps?','Quiz','✅','Nhìn tranh và chọn câu trả lời đúng.',[{'t':'choice','fix':1,'items':[IT(*z) for z in (
+   ('Is this a sofa?',1,'sofa'),('Are these lamps?',1,'lamp*3'),('Is this a door?',0,'window'),('Are these clocks?',0,'mirror*2'),('Is this a radio?',1,'radio'),('Are these armchairs?',1,'armchair*2'),('Is this a bookcase?',0,'cupboard'),
+   ('Are these phones?',1,'phone*4'),('Is this a mirror?',1,'mirror'),('Are these boxes?',1,'box*3'),('Is this a television?',0,'computer'),('Are these pictures?',1,'picture*2'),('Is this a table?',1,'table'),('Are these computers?',0,'television*2'),('Is this a clock?',1,'clock'))]}]),
+ ('Which room is it?','Quiz','🚪','Đọc câu hỏi và chọn đúng căn phòng.',[
+  {'t':'choice','h':'Part 1. Choose the picture','items':[dict(q=q,o=[{'p':z} for z in o]) for q,o in (
+   ('We sleep in this room.',('bedroom','kitchen','bathroom')),('We cook in this room.',('kitchen','hall','bedroom')),('We can see flowers and trees here.',('garden','living-room','dining-room')),
+   ('We watch television in this room.',('living-room','bathroom','kitchen')),('We have a bath in this room.',('bathroom','garden','hall')))]},
+  {'t':'choice','h':'Part 2. Choose the word','items':[ch(q,o) for q,o in (('Mum is making lunch. She is in the _.',['kitchen','garden','bedroom']),('We eat dinner at the big table in the _.',['dining room','bathroom','hall']),
+   ('The front door is in the _.',['hall','garden','bathroom']),('Ben is in bed. He is in the _.',['bedroom','kitchen','hall']),('The sofa and the television are in the _.',['living room','bathroom','garden']))]}]),
+ ('Write the words: rooms and furniture','Type the answer','✍️','Nhìn tranh rồi gõ từ tiếng Anh.',[{'t':'type','h':'Part 1. Things in the house','three':1,'items':[B('_',w,p) for p,w,_ in [FU[i] for i in (4,13,3,2,16,0,10,7,5,17,1,8,12,6,15,11,14,18,9)]]},{'t':'type','h':'Part 2. Rooms','three':1,'items':[B('_',w,p) for p,w,_ in [RO[i] for i in (5,1,6,0,4,3,2)]]}]),
+ ('My house','Reading','📖','Đọc hoặc nghe đoạn văn rồi làm bài.',[
+  {'t':'audio','f':'my-house'},
+  {'t':'bank','h':'Part 1. Listen or read, then complete the text','words':['bedroom','sofa','kitchen','garden','lamp','television','bathroom'],'text':[
+   "Hello! I'm Alex and this is my house.",'In the living room there is a big green [sofa]. We sit there and watch [television].','My mum and dad cook in the [kitchen].','My bed and my computer are in my [bedroom]. There is a small [lamp] next to my bed.','We have got a [garden] with trees and flowers. I love my house!']},
+  {'t':'choice','h':'Part 2. Yes or no?','fix':1,'items':[YN('The sofa is green.','Yes'),YN('Alex watches television in the kitchen.','No',x='They watch television in the living room.'),YN('The computer is in the bedroom.','Yes'),YN('The lamp is next to the door.','No',x='The lamp is next to the bed.'),YN('There are trees in the garden.','Yes')]}],
+  {'my-house':[('B',"Hello! I'm Alex and this is my house."),('B','In the living room there is a big green sofa. We sit there and watch television.'),('B','My mum and dad cook in the kitchen.'),('B','My bed and my computer are in my bedroom. There is a small lamp next to my bed.'),('B','We have got a garden with trees and flowers. I love my house!')]}),
+)
+# ---------------------------------------------------------------- Day 11: food
+FO=[('banana','banana','quả chuối'),('orange','orange','quả cam'),('lemon*2','lemons','những quả chanh vàng'),('pineapple','pineapple','quả dứa'),('mango','mango','quả xoài'),('grapes','grapes','chùm nho'),('kiwi*2','kiwis','những quả kiwi'),('apple','apple','quả táo'),
+ ('lime*2','limes','những quả chanh xanh'),('pear*2','pears','những quả lê'),('watermelon','watermelon','quả dưa hấu'),('coconut','coconut','quả dừa'),('bread','bread','bánh mì'),('beans','beans','đậu que'),('peas','peas','đậu Hà Lan'),('rice','rice','cơm'),
+ ('potato','potato','củ khoai tây'),('carrot','carrot','củ cà rốt'),('onion','onion','củ hành tây'),('tomato','tomato','quả cà chua'),('pie','pie','bánh nướng nhân'),('egg*2','eggs','những quả trứng'),('sausages','sausages','xúc xích'),('fish-plate','fish','món cá'),
+ ('meat','meat','thịt'),('burger*2','burgers','những cái bánh kẹp'),('chips','chips','khoai tây chiên'),('meatballs','meatballs','thịt viên')]
+def PICK(cards,i,step=5):
+    p,w,_=cards[i];n=len(cards);return dict(q=w,o=[{'p':p}]+[{'p':cards[(i+step*k)%n][0]} for k in (1,2,3)],say=w)
+day('11',['day11'],
+ ('Food flashcards','Flashcards','🍌','Nhìn tranh, đọc to tên món ăn, bấm vào thẻ để lật và nghe. Sau đó chơi lật thẻ tìm cặp.',[{'t':'flash','cards':[list(c) for c in FO]},{'t':'pairs','h':'Trò chơi: lật thẻ tìm cặp','cards':[[p,w] for p,w,_ in FO[12:20]]}]),
+ ('Find the right food','Matching','🔎','Đọc hoặc nghe từ, rồi chọn đúng tranh.',[{'t':'choice','items':[PICK(FO,i) for i in range(28)]}]),
+ ('Food words: put the letters in order','Letters','🔤','Nhìn tranh, bấm các chữ cái theo đúng thứ tự.',[{'t':'letters','items':[L(w,p) for p,w,_ in FO if len(w)<9]}]),
+ ("Reading and Writing Part 4: At the market",'Reading','📖','Đọc đoạn văn, bấm từ trong khung rồi bấm chỗ trống đúng.',[
+  {'t':'bank','words':['bananas','watermelon','onions','bread','eggs','pineapple','sofa','clock'],'text':['<b>At the market</b>',"It's Saturday. Kim and her dad are at the market.",'They want some fruit. Kim gets six long yellow [bananas] and a big green [watermelon]. It is red inside!',
+   'Dad gets some carrots and three brown [onions] for the soup. The chickens on the farm give us [eggs], and Kim puts ten in a box.','Then Dad gets some [bread] for breakfast. “Look, Dad!” says Kim. “A [pineapple]! It is yellow inside and I love it!”']},
+  {'t':'choice','h':'Read again. Yes or no?','fix':1,'items':[YN('Kim is at the market with her mum.','No',x='Kim is with her dad.'),YN('The bananas are yellow.','Yes'),YN('The watermelon is small.','No',x='It is a big watermelon.'),YN('Kim likes pineapple.','Yes')]}]),
+ ('Is it a banana? Yes or no','Reading','✅','Nhìn tranh, đọc câu rồi chọn Yes hoặc No.',[{'t':'choice','fix':1,'items':[YN(q,a,p) for q,a,p in (('This is a banana.','Yes','banana'),('This is a mango.','No','lemon'),('These are eggs.','Yes','egg*3'),('This is an onion.','No','potato'),('These are carrots.','Yes','carrot*3'),
+   ('This is a coconut.','Yes','coconut'),('These are pears.','No','apple*3'),('This is rice.','No','bread'),('These are sausages.','Yes','sausages'),('This is a tomato.','Yes','tomato'),('These are chips.','No','beans'),('This is a pie.','Yes','pie'),('These are limes.','No','orange*3'),('This is meat.','No','fish-plate'),('This is a pineapple.','Yes','pineapple'))]}]),
+)
+# ---------------------------------------------------------------- Day 12: a/an food, like / don't like
+LK=lambda items:[ch(q,o,p,x) for q,o,p,x in items]
+day('12',['day12'],
+ ('A or an? Food and things','Grammar','🍏','Nhìn tranh rồi chọn a hoặc an.',[{'t':'note','html':AN},{'t':'choice','fix':1,'items':[ch(f'This is _ {w}.',['a','an'],p,a='an' if w[0] in 'aeiou' else 'a') for p,w in [(z,z) for z in 'apple banana onion watermelon orange pear egg tomato pineapple mango coconut potato carrot lemon lime'.split()]+[('ice-cream','ice cream'),('umbrella','umbrella'),('elephant','elephant'),('burger','burger'),('armchair','armchair')]]}]),
+ ('One or many?','Type the answer','✍️','Nhìn tranh. Một món thì viết a hoặc an kèm tên món. Nhiều món thì viết từ số nhiều.',[
+  {'t':'note','html':'Một quả: <b>an apple</b>. Nhiều quả: <b>apples</b>. Nhớ thêm <b>es</b>: tomato<b>es</b>, potato<b>es</b>, mango<b>es</b>.'},
+  {'t':'type','three':1,'items':[B('_',a,p) for a,p in (('apples','apple*3'),('an orange','orange'),('pears','pear*4'),('a kiwi','kiwi'),('carrots','carrot*3'),('a lemon','lemon'),('limes','lime*5'),('a mango','mango'),('pineapples','pineapple*2'),('a coconut','coconut'),('watermelons','watermelon*2'),('a burger','burger'),
+   ('onions','onion*4'),('a carrot','carrot'),('tomatoes','tomato*3'),('an egg','egg'),('potatoes','potato*4'),('an onion','onion'),('bananas','banana*2'),('a watermelon','watermelon'))]}]),
+ ("Listen: like or don't like?",'Listening','🎧','Bấm loa để nghe, rồi chọn người nói thích hay không thích món đó.',[{'t':'choice','fix':1,'items':[dict(q=f'{w}: _',o=['like',"don't like"],a=a,p=p,say=s,x=s) for w,p,a,s in (
+   ('bananas','banana*2','like','I like bananas.'),('onions','onion*3',"don't like","You don't like onions."),('burgers','burger*2','like','We like burgers.'),('peas','peas',"don't like","They don't like peas."),('rice','rice','like','My parents like rice.'),
+   ('tomatoes','tomato*3',"don't like","I don't like tomatoes."),('grapes','grapes','like','We like grapes.'),('fish','fish-plate',"don't like","My brothers don't like fish."),('watermelon','watermelon','like','They like watermelon.'),('beans','beans',"don't like","You don't like beans."),
+   ('eggs','egg*3','like','My parents like eggs.'),('lemons','lemon*2',"don't like","We don't like lemons."))]}]),
+ ('Like or likes?','Grammar','📘','Đọc bảng rồi chọn like hoặc likes.',[{'t':'note','html':'I, you, we, they: <b>like</b>. He, she, it, tên một người: <b>likes</b>.'},{'t':'choice','fix':1,'items':[ch(q,['like','likes'],p,a=a) for q,p,a in (
+   ('I _ bananas.','banana*2','like'),('She _ mangoes.','mango*2','likes'),('We _ chips.','chips','like'),('Tom _ burgers.','burger','likes'),('They _ carrots.','carrot*3','like'),('My sister _ grapes.','grapes','likes'),('You _ ice cream.','ice-cream','like'),
+   ('He _ meatballs.','meatballs','likes'),('Anna and Ben _ rice.','rice','like'),('My mum _ pears.','pear*2','likes'))]},
+  {'t':'order','h':'Put the words in order','items':[S('I like apples.'),S("She doesn't like onions."),S("We don't like peas."),S('My brother likes sausages.'),S('Do you like bananas?')]}]),
+ ("Likes or doesn't like?",'Grammar','🙂','Đọc về từng bạn rồi chọn đáp án đúng.',[
+  {'t':'note','html':'<b>Sam:</b> 😋 burgers, chips, bananas · 😖 onions, fish<br><b>Lucy:</b> 😋 mangoes, rice, eggs · 😖 peas, tomatoes<br><b>Hugo:</b> 😋 meatballs, grapes, bread · 😖 beans, lemons'},
+  {'t':'choice','fix':1,'items':[ch(q,['likes',"doesn't like"],p,a=a) for q,p,a in ((f'{n} _ {w}.',p,'likes' if y else "doesn't like") for n,w,p,y in (('Sam','burgers','burger',1),('Sam','onions','onion',0),('Lucy','mangoes','mango',1),('Lucy','peas','peas',0),('Hugo','grapes','grapes',1),('Hugo','beans','beans',0),
+   ('Sam','chips','chips',1),('Lucy','tomatoes','tomato',0),('Hugo','bread','bread',1),('Sam','fish','fish-plate',0),('Lucy','rice','rice',1),('Hugo','lemons','lemon',0),('Lucy','eggs','egg*2',1),('Sam','bananas','banana',1),('Hugo','meatballs','meatballs',1)))]}]),
+)
