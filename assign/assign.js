@@ -778,7 +778,8 @@
   }
   function hubMode() { return !EXAM_HUB.test(location.pathname) && lessonLinks().length >= 2; }
   function hubTitle() {
-    return pageTitle().replace(/\s*[–-]\s*/g, '-').replace(/^day\s*/i, 'DAY ').replace(/\s*·\s*/, ': ').replace(/\s*·\s*/g, ' · ');
+    /* "DAY 13-14: Review-Unit 9-12" (bỏ tên cấp độ ở cuối) */
+    return pageTitle().replace(/\s*[–-]\s*/g, '-').replace(/^day\s*/i, 'DAY ').replace(/\s*·\s*/, ': ').split(/\s*·\s*/)[0];
   }
   function endpoint() { return OK_URL.test(DEFAULT_ENDPOINT) ? DEFAULT_ENDPOINT : ''; }
   /* Giáo viên + lớp (kèm lịch học) đọc từ file LỊCH DẠY qua Apps Script (?list=1); lỗi thì vẫn chọn GV và gõ lớp. */
@@ -831,7 +832,7 @@
         var hp = new URLSearchParams(location.search), sph = shortParam(u, c, g, t, tDef); hp.delete('giao'); hp.delete('b'); hp.set(sph[0], sph[1]);
         var dayLink = location.origin + location.pathname + '?' + hp.toString();
         var names = lessonLinks().map(function (x) { return x.label; });
-        var text = t + ': ' + dayLink + '\n\n' + names.join('\n'), o2 = m.q('.pka-out');
+        var text = 'Nhập tên con và bắt đầu làm bài nhé!\n' + t + ': ' + dayLink + '\n\n' + names.join('\n'), o2 = m.q('.pka-out');
         o2.innerHTML = '<label>Tin nhắn gửi học sinh</label><div class="pka-link"></div><div class="pka-row"><button type="button" class="pka-b pka-cp">📋 Copy</button><a class="pka-b g" target="_blank" rel="noopener" style="text-decoration:none">👀 Thử như học sinh</a></div>';
         o2.querySelector('.pka-link').style.whiteSpace = 'pre-wrap';
         o2.querySelector('.pka-link').textContent = text;
