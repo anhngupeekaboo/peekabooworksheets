@@ -1,0 +1,383 @@
+// PET C 2026 · Prepare 5 Units 17–20 + luyện đề PET
+== 1-2.1 Reading Part 5 · Group chat
+T The group chat
+| Last month our English teacher asked us to work on a group project about communication. At first, everything went well, but some students started to {1} about the number of messages in our group chat.
+| Our teacher wanted to know {2} everyone was checking the messages regularly. She also {3} us to reply to our classmates' questions as soon as possible.
+| One student, Ben, wondered {4} nobody had answered his message. He had asked us to share our ideas, but nobody had replied. I apologised {5} not checking my phone earlier.
+| In the end, we finished the project on time. Our teacher was pleased because we had communicated well and promised {6} to each other's messages more quickly in the future.
+1 => warn / *complain / apologise / disagree
+2 => what / which / *whether / that
+3 => *reminded / wondered / disagreed / complained
+4 => whether / what / which / *why
+5 => to / *for / about / with
+6 => replying / reply / *to reply / replied
+== 1-2.2 Reading Part 6 · A message from my classmate
+T A message from my classmate
+| Hi Emma, Thanks for your message yesterday. I was wondering [[if|whether]] you could help me with our English project. I haven't finished it yet, and the deadline is next Monday.
+| Our teacher asked us [[what]] we thought about improving communication between students. I suggested creating an online forum, but I am not sure if [[there]] will be enough time to test it before our presentation.
+| Could you remind me [[to]] bring my notes to school tomorrow? I left them at home today. Also, I must apologise [[for]] not replying to your last message earlier because I was quite busy.
+| Please let me know [[when|if|whether]] you are free so that we can meet after class tomorrow. See you, Lucy
+== 1-2.3 Reported questions · Trắc nghiệm
+# asked + (người) + <b>từ để hỏi / if / whether</b> + S + V (lùi thì). Không đảo ngữ, không dùng do / does / did.
+? “Where do you usually get your news?” Emma asked me.<br>Emma asked me where I __ my news. => *usually got / do usually get / did usually get / usually get
+? “Are you using social media at the moment?” Ben asked Lucy.<br>Ben asked Lucy __ social media at that moment. => *whether she was using / whether was she using / that she was using / did she use
+? “Why did you delete my message?” Tom asked me.<br>Tom asked me why I __ his message. => delete / *had deleted / have deleted / did delete
+? “Can you send me the photo?” Anna asked Peter.<br>Anna asked Peter __ her the photo. => can he send / if he can send / that he could send / *if he could send
+? “When will the meeting start?” The students asked the teacher.<br>The students asked the teacher when the meeting __ => will start / did start / *would start / starts
+? “Do you know the answer?” My friend asked me.<br>My friend asked me __ the answer. => *if I knew / if did I know / that I knew / whether do I know
+? “Who sent you this email?” Dad asked me.<br>Dad asked me who __ me that email. => did send / has sent / *had sent / was send
+? “Have you replied to the message?” Sarah asked Jack.<br>Sarah asked Jack whether he __ to the message. => has replied / *had replied / did reply / replied
+? “What are you talking about?” The teacher asked the students.<br>The teacher asked the students what they __ about. => are talking / *were talking / did talk / have talked
+? “Will you keep in touch with us?” They asked me.<br>They asked me whether I __ in touch with them. => will keep / keep / *would keep / had kept
+? “Why can't you answer my call?” Lily asked me.<br>Lily asked me why I __ her call. => *couldn't answer / can't answer / don't answer / haven't answered
+? “Which app do you use most often?” The interviewer asked him.<br>The interviewer asked him which app he __ most often. => does use / had used / was use / *used
+? “Did you upload the video yesterday?” Mark asked me.<br>Mark asked me whether I __ the video the day before. => upload / *had uploaded / have uploaded / was uploading
+? “How long have you known Emma?” Peter asked me.<br>Peter asked me how long I __ Emma. => have known / knew / *had known / did know
+? “Could you explain how this website works?” Mia asked the technician.<br>Mia asked the technician __ how that website worked. => could he explain / if could he explain / that he could explain / *if he could explain
+== 1-2.4 Reported questions · Sắp xếp câu
+> Emma asked me where I usually got my news.
+> Ben asked Lucy whether she was using social media.
+> Tom asked me why I had deleted his message.
+> Anna asked Peter if he could send her the photo.
+> The students asked the teacher when the meeting would start.
+> My friend asked me if I knew the answer.
+> Dad asked me who had sent me that email.
+> Sarah asked Jack whether he had replied to the message.
+> The teacher asked the students what they were talking about.
+> They asked me whether I would keep in touch with them.
+== 3.1 Notices and messages · Reading Part 1 practice
+N WATCH REPAIRS\nUncollected items will be sold after three months. Please bring your receipt.
+? Why has the shop displayed this notice? => *To remind customers about collecting items they have left at the shop / To explain how customers can pay for a repair / To advertise a new range of watches
+N WATCH REPAIRS\nUncollected items will be sold after three months. Please bring your receipt.
+? What does the phrase "uncollected items" refer to? => Watches that the shop has already sold / *Things that customers have not come to pick up / Items that are waiting to be repaired
+N WATCH REPAIRS\nUncollected items will be sold after three months. Please bring your receipt.
+? Which customer is this notice most relevant to? => Someone looking for a job in a watch shop / Someone who wants to buy a new watch / *Someone who has left an item at the shop
+N HOTEL ENTRANCE\nIf the door is locked, press the red button to speak to reception.
+? Where would you most likely see this notice? => *Beside the entrance to a hotel / Inside a hotel bedroom / In the hotel dining room
+N HOTEL ENTRANCE\nIf the door is locked, press the red button to speak to reception.
+? Who can visitors contact by pressing the button? => A taxi driver / *The hotel reception staff / A member of the cleaning team
+N HOTEL ENTRANCE\nIf the door is locked, press the red button to speak to reception.
+? Which piece of information is NOT given in the notice? => What visitors should do if the door is locked / Which button visitors should press / *The name of the member of staff who will answer
+N Dear Mum\nWe're staying in the mountains longer than we intended because of storms on the coast. We'll go to the coast before returning home if the weather improves.\nRuth
+? Why is Ruth staying in the mountains longer than she planned? => She has decided to spend more time with her family / *Storms are affecting the weather on the coast / She has lost her travel tickets
+N Dear Mum\nWe're staying in the mountains longer than we intended because of storms on the coast. We'll go to the coast before returning home if the weather improves.\nRuth
+? Who is Ruth writing to? => *Her mother / Her teacher / A hotel manager
+N Dear Mum\nWe're staying in the mountains longer than we intended because of storms on the coast. We'll go to the coast before returning home if the weather improves.\nRuth
+? What will influence Ruth's decision about visiting the coast? => The cost of travelling there / The time her train leaves / *Whether the weather gets better
+N PARENTS\nPlease fill in the form about next month's school trip and send it back with your child by Friday.
+? Who is this notice mainly written for? => *Parents or guardians of schoolchildren / Students who drive the school bus / Teachers organising the school timetable
+N PARENTS\nPlease fill in the form about next month's school trip and send it back with your child by Friday.
+? What are parents asked to do? => Choose a destination for the school trip / *Complete and return their child's form / Take their child to school on Friday
+N PARENTS\nPlease fill in the form about next month's school trip and send it back with your child by Friday.
+? What event is the form connected with? => This week's sports competition / A parents' meeting next Friday / *A school trip planned for next month
+N Emily, the doctor's secretary called. Your appointment is now at 4.40, not 3.30. Same day. Sam
+? What has changed about Emily's doctor's appointment? => The day of the appointment has changed / *The appointment is at a different time / The appointment has been cancelled
+N Emily, the doctor's secretary called. Your appointment is now at 4.40, not 3.30. Same day. Sam
+? What time is Emily's appointment now? => *4.40 pm / 3.30 pm / 4.30 pm
+N Emily, the doctor's secretary called. Your appointment is now at 4.40, not 3.30. Same day. Sam
+? Who sent Emily this message? => The doctor / The doctor's secretary / *Sam
+== 3.2 Reading Part 1 · Short texts
+N CITY MUSEUM\nLarge bags must be left in the lockers by the entrance. Lockers take £1 coins, which are returned to you after use.
+? What does this notice tell visitors? => They have to pay £1 to enter the museum / *They get their money back when they collect their bags / They may take large bags into the museum if they pay
+N Hi Jack, I'm stuck in traffic, so start the film without me. Save me some popcorn! Order the pizza at 8, not before. Nick
+? What does Nick want Jack to do? => wait for him before starting the film / order a pizza immediately / *begin watching before he gets there
+N SWIMMING POOL\nChildren under 8 must be with an adult at all times. Lessons for beginners: ask at reception.
+? Which sentence is correct? => Adults can only swim with children / *A seven-year-old can't swim here alone / Beginners must be under eight
+N TO: Drama club members\nThe hall is being painted this week, so we're meeting in Room 12. Please bring your scripts as usual.
+? The email was written to => *tell people about a change of place / ask for help with painting / cancel this week's meeting
+N BOOK SWAP\nTake a book you like and leave one you've finished. Please don't leave old schoolbooks.
+? People who use the book swap should => pay for the books they take / *give a book in exchange for the one they take / bring their old schoolbooks
+== 3.3 Paragraph comprehension · On the rails
+T On the rails
+| <b>Andrea Thompson, newsreader</b> · I fell in love with the south of France a long time ago and try to get back there as often as I can. There's a local train from Cannes along the coast which crosses the border with Italy. It takes you past some of the most amazing seascapes. It never matters what the weather is like, or what time of the year it is, it is always enchanting. Out of the other window are some of the best back gardens and residences in the whole of France. You feel like someone peeping into the property of the rich and famous. The travellers themselves are always lively because there is an interesting mix of tourists and locals, all with different itineraries but all admirers of the breathtaking journey.
+| <b>Rod Simpson, explorer</b> · I have enjoyed so many rail journeys through the years, but if I had to pick a favourite it would be the Nile Valley Express, which runs across the desert of northern Sudan. The one misfortune in my youth, growing up in South Africa, was missing out on a family train journey from Cape Town to the Kruger National Park. I was regarded as being too young and troublesome and was sent off to an aunt. When I came to live in England as a teenager, I still hadn't travelled by train. London Waterloo was the first real station I ever saw and its great glass dome filled me with wonder.
+| <b>Betty Cooper, novelist</b> · I am indebted to one train in particular: the Blue Train, which took my husband and me on our honeymoon across France to catch a boat to Egypt. It was on the train that my husband gave me a pink dress, which I thought was absolutely wonderful. Someone happened to mention that pink was good for the brain, and I've never stopped wearing the colour since. What I remember about the journey itself, however, is how lovely it was to travel through France and then by boat up the Nile to Luxor. It was, without a doubt, the perfect way to wind down after all the wedding preparations.
+| <b>Jennifer Dickens, actress</b> · I imagine most people's favourite impressions of trains and railways are formed when they are young children, but that's not my case. I was brought up in Singapore and Cyprus, where I saw very few trains, let alone travelled on them. It wasn't until I was a teenager that trains began to dominate my life. I made a film which featured a railway in Yorkshire. Most of the filming took place on an old, disused stretch of the line which had been lovingly maintained by volunteers. That's where my passion for steam trains began. When we weren't filming, we took every opportunity to have a ride on the train, and, when I went back last year, it was as if time had stood still. Everything was the same, even the gas lights on the station platform!
+? What does Andrea enjoy most about the train journey? => *The chance to see beautiful coastal scenery / The opportunity to visit her relatives in Italy / The chance to travel in comfortable weather only
+? Why does Andrea find the other passengers interesting? => They are all travelling for the same reason / *They include both local people and tourists with different plans / They often invite her to visit their homes
+? What does Andrea suggest about this train journey? => It is best enjoyed during the summer / It is only attractive when the sea is calm / *It is enjoyable whatever the season or weather
+? Which railway journey is Rod's favourite? => The journey from Cape Town to the Kruger National Park / *The Nile Valley Express / The journey from London to northern Sudan
+? Why did Rod miss the family train journey when he was young? => *He was considered too young and difficult to take along / He did not want to travel with his family / He had already travelled to the Kruger National Park
+? What impressed Rod when he first saw London Waterloo? => The number of trains arriving there / The shops inside the station / *The station's large glass dome
+? Why does Betty feel grateful to the Blue Train? => It helped her find a job as a writer / *It was part of a memorable honeymoon with her husband / It took her to France for the first time as a child
+? What did Betty's husband give her during the journey? => *A pink dress / A book about Egypt / A ticket to another train journey
+? Why was the honeymoon journey especially enjoyable for Betty? => She was able to avoid travelling by boat / She had time to prepare for another wedding / *It gave her a chance to relax after the wedding preparations
+? Why did Jennifer have little experience of trains as a child? => Her family did not allow her to travel / *She grew up in places where there were very few trains / She preferred travelling by ship
+? How did Jennifer first develop a passion for steam trains? => *By working on a film that featured an old railway in Yorkshire / By travelling across Europe with her family / By becoming a volunteer at a modern railway station
+? What surprised Jennifer when she returned to the railway? => The railway had been replaced by a new station / The volunteers had stopped looking after the line / *The place looked almost unchanged, including the gas lights
+== 3.4 Reading Part 2 · On the rails
+# Mỗi câu ứng với một người. Có thể chọn một người nhiều lần.
+T On the rails · Celebrities tell their favourite memories of railway journeys
+| <b>Andrea Thompson, newsreader</b> · I fell in love with the south of France a long time ago and try to get back there as often as I can. There's a local train from Cannes along the coast which crosses the border with Italy. It takes you past some of the most amazing seascapes. It never matters what the weather is like, or what time of the year it is, it is always enchanting. Out of the other window are some of the best back gardens and residences in the whole of France. You feel like someone peeping into the property of the rich and famous. The travellers themselves are always lively because there is an interesting mix of tourists and locals, all with different itineraries but all admirers of the breathtaking journey.
+| <b>Rod Simpson, explorer</b> · I have enjoyed so many rail journeys through the years, but if I had to pick a favourite it would be the Nile Valley Express, which runs across the desert of northern Sudan. The one misfortune in my youth, growing up in South Africa, was missing out on a family train journey from Cape Town to the Kruger National Park. I was regarded as being too young and troublesome and was sent off to an aunt. When I came to live in England as a teenager, I still hadn't travelled by train. London Waterloo was the first real station I ever saw and its great glass dome filled me with wonder.
+| <b>Betty Cooper, novelist</b> · I am indebted to one train in particular: the Blue Train, which took my husband and me on our honeymoon across France to catch a boat to Egypt. It was on the train that my husband gave me a pink dress, which I thought was absolutely wonderful. Someone happened to mention that pink was good for the brain, and I've never stopped wearing the colour since. What I remember about the journey itself, however, is how lovely it was to travel through France and then by boat up the Nile to Luxor. It was, without a doubt, the perfect way to wind down after all the wedding preparations.
+| <b>Jennifer Dickens, actress</b> · I imagine most people's favourite impressions of trains and railways are formed when they are young children, but that's not my case. I was brought up in Singapore and Cyprus, where I saw very few trains, let alone travelled on them. It wasn't until I was a teenager that trains began to dominate my life. I made a film which featured a railway in Yorkshire. Most of the filming took place on an old, disused stretch of the line which had been lovingly maintained by volunteers. That's where my passion for steam trains began. When we weren't filming, we took every opportunity to have a ride on the train, and, when I went back last year, it was as if time had stood still. Everything was the same, even the gas lights on the station platform!
+O Andrea Thompson / Rod Simpson / Betty Cooper / Jennifer Dickens
+? Which person enjoyed the company of fellow passengers? => A :: The travellers themselves are always lively.
+? Which person welcomed a chance to relax on the trip? => C :: the perfect way to wind down after all the wedding preparations.
+? Which person was never disappointed by the journey? => A :: it is always enchanting.
+? Which person has a reason for feeling grateful to one special train? => C :: I am indebted to one train in particular.
+? Which person travelled for work on a railway which is no longer in regular service? => D :: an old, disused stretch of the line.
+? Which person regretted not going on a particular train trip? => B :: The one misfortune in my youth was missing out on a family train journey.
+? Which person used to travel on the railway whenever possible? => D :: we took every opportunity to have a ride on the train.
+== 4-5.1 Reading Part 5 · A celebrity with a big heart
+T A celebrity with a big heart
+| Many celebrities have millions of fans, but some use their popularity to make a real difference. A well-known singer, for example, once noticed a message from a fan who was having a difficult time. She decided to reach {1} to the young person and sent a care package containing a letter, a signed photograph and some money to help with their studies.
+| Other stars also find ways to support people. A footballer was so moved by the story of a young fan with a serious illness that he dedicated a goal to him. He later arranged for the boy's medical treatment to be {2} for. Actions like these can have a powerful effect on fans, who often feel delighted when their favourite celebrities show that they care.
+| However, being famous does not mean that people have no need for privacy. It is fine to ask for an autograph or a photograph, but it is important to behave {3} and accept it if a star is busy. Celebrities should also be treated with respect when they are spending time with family or friends.
+| In the end, a good relationship between stars and their fans benefits both sides. Supportive fans help celebrities build a strong fan {4}, while celebrities can use their influence to raise money for charities or encourage positive behaviour. Fame may bring attention, but using it to help others is what can make a person truly {5}. That is something every fan can admire, {6} the celebrity is a singer, an actor or a sportsperson.
+1 => *out / up / off / over
+2 => taken / *paid / spent / cost
+3 => rudely / carelessly / *politely / suddenly
+4 => group / club / team / *base
+5 => successful / *generous / wealthy / popular
+6 => *whether / despite / unless / because
+== 4-5.2 Reading Part 6 · Living in the public eye
+T Living in the public eye
+| Being a celebrity can bring many exciting opportunities. [[However]], it can also make everyday life difficult. Famous people may find it hard to go shopping or meet friends without being recognised.
+| Fans sometimes wait outside hotels or send messages [[to]] their favourite stars. Some celebrities enjoy meeting their fans, [[while|but|whereas|although|though]] others prefer to keep their private lives quiet. Both choices should be respected.
+| Even famous people need time to relax, just [[like]] everyone else. Many stars use their popularity to raise money for charities [[and|or]] support people who are ill. Fans should remember this [[when|if|whenever]] they meet a celebrity in public.
+== 4-5.3 Prepositions and conjunctions
+# <b>because of, despite, besides, instead of, according to</b> + danh từ / V-ing · <b>because, although, while, unless, so</b> + mệnh đề
+? __ the magazine, the singer often spends time talking to her fans after concerts. => *According to / Because of / Instead of
+? The actor had to leave the event early __ the large number of reporters outside. => *because of / because / despite
+? __ singing, the celebrity also supports several charities. => *Besides / Despite / Unless
+? __ feeling tired, the footballer stopped to sign autographs for the children. => *Despite / Although / Because of
+? __ taking photos of the star, the fans waited patiently to ask for an autograph. => *Instead of / According to / Unless
+? You should not share a celebrity's private information __ you have their permission. => *unless / despite / because
+? __ some celebrities enjoy meeting fans, others prefer to keep their private lives quiet. => *Although / Despite / Because of
+? The young fan was delighted __ the singer sent him a personal message. => *because / because of / unless
+? The actor was answering questions __ his assistant was speaking to the reporters. => *while / despite / besides
+? The singer wanted to help the young fan, __ she sent him a care package. => *so / although / unless
+? __ the article, the footballer helped pay for the boy's medical treatment. => *According to / Besides / Instead of
+? The celebrity cancelled the outdoor event __ the storm. => *because of / because / so
+? __ being famous, celebrities still need time to relax with their families. => *Despite / Although / Unless
+? Some fans prefer reading interviews __ following celebrities wherever they go. => *instead of / according to / because
+? Fans should respect a celebrity's decision __ he or she does not want to stop for a photograph. => *if / despite / so
+== 6.1 Dictation · Listening Part 1
+D< 6.2: chocolates, special offer, shop, cookery book, socks, different animals, dinosaurs, bones, alive, farm, art, vase, Friday, history essay, maths homework, sea, windsurfing, favourite, cycling, horse-riding, ferry, cost more, by air, hired a car, Driving around
+== 6.2 Listening Part 1
+? Which present has the boy already bought? => some socks / a cookery book / *a box of chocolates
+@@ Boy: Hi Sarah, it's Max. I need to talk to you about Dad's birthday present. I know you said you wanted to get him some chocolates. I hope you don't mind, but I saw some boxes of the ones he really likes on special offer in that shop near the school, so I just got one. Why don't you buy him the cookery book that I was going to get him instead? It probably costs about the same and he'll like that more than socks or whatever we usually get him.
+? Where did the students go on their school trip? => to a dinosaur museum / *to a zoo / to a farm
+@@ Boy: That was a great school trip. There were so many different animals.
+@@ Girl: Yes. I love dinosaurs, but even I got a bit tired of looking at bones after an hour on the trip last year.
+@@ Boy: I agree. At least this time they were alive!
+@@ Girl: Yes, and it's so nice to see creatures from all over the world. I'm glad the teacher didn't decide to do what she'd originally planned and go to the farm. You see sheep and cows all the time around here.
+@@ Boy: You do.
+? What homework does the girl have to do tonight? => art / maths / *history
+@@ Man: Have you got much homework?
+@@ Girl: I've got some art. I have to draw a vase or something like that, I think. It doesn't have to be handed in until Friday, so I can do it on Wednesday night. My history essay has to be in tomorrow, though, so I'd better finish that this evening. Oh, and Mr Havelock sent us some maths homework today and gave us a week to do it, so no need to do that until the weekend.
+@@ Man: Well, good luck with it.
+@@ Girl: Thanks.
+? Which activity did the boy enjoy most during his holiday? => horse-riding / cycling / *windsurfing
+@@ Girl: So how was your holiday?
+@@ Boy: Good, thanks. I didn't think I'd enjoy the mountains as much as the sea, but I did.
+@@ Girl: I bet you missed windsurfing, didn't you? You do that every year.
+@@ Boy: I got to do some, actually, on a lake near the hotel. It's still my favourite, but cycling on the paths through the mountains was nearly as exciting.
+@@ Girl: Didn't you say you wanted to go horse-riding, too?
+@@ Boy: I was going to, and I'd still love to try it, but we just ran out of time.
+? How did the girl and her family travel to Brightland? => by ferry / *by plane / by car
+@@ Boy: How was your holiday in Brightland?
+@@ Girl: Great! It was a lovely island. Mum and Dad enjoyed it too. It was our first time there.
+@@ Boy: Did you fly?
+@@ Girl: Well, the original plan was to put the car on the ferry. But it turned out that cost more. So we ended up going by air. And then we hired a car when we got there. Driving around is the best way to see as much as you can. Mum and Dad want to go back next year.
+== 6.3 Dictation · Listening Part 2
+D< 6.4: fell asleep, barely, earlier, mad, embarrassed, this year, made up my mind, at least ten, three schools, remotely interested, question, all right, covered in class, forgotten, something else, over the weekend, got lucky, write down, highest score, led the team to victory, really creative, idea, flash of inspiration, impressed, Keep up the good work
+== 6.4 Listening Part 2
+? Why does the girl mention Mrs Haught? => To remind the boy about some work to do in her class / *To comment on the boy's behaviour in her class / To claim that she often gets mad at her students / To mention how embarrassed she made the students
+@@ Girl: I can't believe you fell asleep in the middle of Mrs Haught's class.
+@@ Boy: Well, I was so tired I could barely keep my eyes open in her class.
+@@ Girl: You'd better start going to bed earlier.
+@@ Boy: I know. Could you believe how mad she got at me? I was so embarrassed when she started telling me off in front of everyone else.
+? How many schools is the girl going to apply to? => One / *Three / Seven / Ten
+@@ Girl: How many colleges are you planning to apply to this year?
+@@ Boy: I haven't made up my mind, but I'll probably apply to at least ten.
+@@ Girl: Why so many? I'm only applying to three schools.
+@@ Boy: I'm not sure where I want to go, so I want to apply to every place that I'm even remotely interested in.
+? What do we learn about the boy? => He has decided on his research topic / He enjoys taking Mr Jacobs' class / *He is not going to write about hyenas / He is doing well in Mr Jacobs' class
+@@ Boy: Mr Jacobs, I have a question about my research topic. Is it all right if I write about hyenas?
+@@ Man: Hyenas? Um, I don't believe we study them. And I specifically mentioned that your report should be about an animal we covered in class.
+@@ Boy: Oh, I had forgotten about that. I guess I'll come up with something else then.
+@@ Man: Thank you.
+? What are the speakers talking about? => *The girl's performance at the maths contest / When the maths contest is going to be held / How to prepare for the maths contest / Which answers the girl got right at the maths contest
+@@ Boy: Alice, I heard all about the maths contest over the weekend. Way to go!
+@@ Girl: Thanks for saying that. But I pretty much got lucky. I just happened to write down most of the answers before anyone else did.
+@@ Boy: Don't be so modest. You got the highest score at the contest. Everyone says you were incredible, and led the team to victory.
+? Why does the teacher mention the girl's poem? => To criticise how she wrote it / To tell her she got an A on it / To ask when she will submit it / *To praise its creativity
+@@ Man: Jacquelyn, I thought your poem was really creative. How did you come up with the idea for it?
+@@ Girl: Um, it just came to me in a flash of inspiration.
+@@ Man: Well, I hope you have more moments like that. I was impressed by what you wrote. Keep up the good work!
+@@ Girl: Thanks for saying that, Mr Duncan.
+== 7-8.1 Reading Part 5 · My first work experience
+T My first work experience
+| Many teenagers look forward to getting their first work experience. It gives them a chance to discover what working life is really like and learn useful skills. However, choosing the right workplace is important {1} students want to enjoy their experience.
+| Last summer, my school organised a work experience programme. I decided to work at a local delivery company {2} I wanted to learn more about how businesses operate.
+| On my first day, the manager showed me how to {3} customer enquiries and organise delivery schedules. I was also responsible for {4} packages to different parts of the city.
+| Although some tasks were quite difficult, I enjoyed working with the team. My manager explained everything carefully {5} I could understand what I had to do.
+| By the end of the two weeks, I had developed several useful skills. I worked {6} a delivery assistant, helping the team prepare orders and organise the daily schedule. It was an experience I will never forget!
+1 => unless / *if / although / despite
+2 => whereas / despite / *because / so that
+3 => *handle / produce / install / calculate
+4 => managing / dealing / updating / *delivering
+5 => because / whereas / *so that / although
+6 => *as / like / than / so
+== 7-8.2 Reading Part 6 · A week at the city museum
+T A week at the city museum
+| Hi Sam, Last month, I spent a week at the city museum as part of my school's work-experience programme. I chose this place [[because|as|since]] I wanted to learn more about local history.
+| On my first day, a member of staff showed me how to welcome visitors and answer their questions. I worked [[as]] a museum guide each morning.
+| My friend Leo had a placement at a delivery company, [[whereas|while|but|though|although]] I preferred a job where I could meet people face to face. At lunchtime, I helped organise activities for younger visitors.
+| I wrote down the instructions [[so]] I wouldn't forget any important details. Some visitors asked difficult questions, so I sometimes needed help from an experienced guide.
+| [[Although|While|Though]] I didn't know all the answers, I tried to help every visitor. The staff were patient and showed me what to do.
+| I became more confident as the week went on. I would recommend this kind of experience to other students in [[order]] to help them develop useful skills. See you soon, Alex
+== 9.1 Reading · Guidebook A and Guidebook B
+T London guidebooks
+| <b>Guidebook A</b> · This is the latest in the longest-standing series of budget guides and, unlike its competitors, it is still definitely aimed at young backpackers. Its description of the sights is less detailed than most and the accuracy of some of the information is surprisingly poor for such a regularly updated publication. However, it manages to cram in everything of significance, and is strongly weighted towards practicalities and entertainment.
+| <b>Guidebook B</b> · This book is beautifully illustrated, with cutaway diagrams of buildings and bird's-eye-view itineraries rather than plain maps. This is a model of the clear, professional design that is the recognisable trademark of this series. Its coverage of the main sights is strong, and visually it's a real treat – a delight to own as a practical guide. It's a bit pricey but well worth a look when you visit the bookshop.
+? According to the passage, what is one weakness of Guidebook A? => It gives very little practical advice / *Some of its information is not accurate / It focuses mainly on expensive attractions / It contains no information about entertainment
+? How does the description of sights in Guidebook A compare with most other guides? => It is more detailed / It is based entirely on personal experience / *It is less detailed / It includes maps of every area
+? What does the writer suggest about the amount of information in Guidebook A? => *It includes many important things despite its weaknesses / It only covers a small number of famous places / It avoids giving information about practical matters / It repeats information from competing guidebooks
+? Which pair of topics receives particular emphasis in Guidebook A? => History and architecture / Restaurants and shopping / Museums and art galleries / *Practical matters and entertainment
+? What can be inferred about Guidebook A's publication history? => It is the first book in a new travel series / *It belongs to a series that has existed for a long time / It is no longer being updated / It was written for people travelling on business
+? What is a cutaway diagram likely to help a reader see? => The route between two different cities / The prices of nearby restaurants / The outside appearance of a museum / *The inside structure of a building
+? Instead of ordinary maps, what does Guidebook B use to show routes? => Lists of street names / Photographs taken at ground level / *Bird's-eye-view itineraries / Written directions from local residents
+? What is the writer's overall impression of the book's visual presentation? => *It is attractive and professionally designed / It is old-fashioned and difficult to follow / It contains too many photographs / It is less useful than a simple map
+? What does the passage say about the guidebook's coverage of London's main attractions? => It leaves out most of the popular sights / *It provides strong coverage of the main sights / It is limited to places outside central London / It focuses only on buildings with free admission
+? Why does the writer still recommend taking a look at Guidebook B? => *Its illustrations and practical value make it appealing / It is the cheapest guidebook available / It contains a complete list of free attractions / It is designed especially for young backpackers
+== 9.2 Reading comprehension · Guidebook C and Guidebook D
+T London guidebooks
+| <b>Guidebook C</b> · Probably the best-suited for a longish stay in the city. This guide surpasses its competitors in its sheer depth of knowledge and in the detail it provides. It's particularly handy for the thorough stroller with plenty of time on his or her hands, covering virtually every building or monument of any interest – and with well-drawn maps of each area. Its coverage of all types of restaurants, which encourages you to go out and try them, can also be appreciated from the comfort of your armchair.
+| <b>Guidebook D</b> · It is astonishing – and perhaps the greatest tribute one can pay to London as a city – that it's possible to have a high-quality holiday there and scarcely spend anything on admission charges. In this guide, the obvious bargains (National Gallery, British Museum, etc.) are almost lost among an impressive range of places which cost nothing to visit. It should pay more attention to the numerous wonderful churches in the City of London but otherwise this is a must for the seriously budget-conscious or the Londoner who is looking for something different (like me). The book itself isn't quite free, but at £4.95 you have to admit it's not far off it.
+? For what kind of visitor is Guidebook C described as especially suitable? => Someone staying in London for only a few hours / A visitor who wants to spend as little as possible / *Someone planning to spend a fairly long time in the city / A traveller interested only in famous museums
+? What makes Guidebook C stand out from competing guides? => *Its depth of knowledge and the amount of detail it provides / Its unusually low price / Its focus on free admission attractions / Its simple design and few illustrations
+? Which visitor would find Guidebook C particularly useful? => A person who dislikes walking around cities / A visitor with very little time to explore / Someone who only wants a list of cheap hotels / *A person who enjoys exploring thoroughly and has plenty of time
+? How are the maps in Guidebook C described? => They show only the main roads into London / *They are well drawn and cover each area / They are difficult to read without a local guide / They are replaced by photographs of buildings
+? What does the guide's restaurant information encourage readers to do? => Avoid eating outside their hotels / Choose only the most expensive restaurants / *Go out and try different restaurants / Read about restaurants without visiting them
+? How are well-known attractions like the National Gallery and British Museum presented in Guidebook D? => They are the only places included in the guide / They are criticised for their high entrance fees / They are recommended exclusively for foreign tourists / *They are among a huge variety of free-entry places
+? What is the main focus of Guidebook D? => *Finding places to visit without paying an entrance fee / Reviewing luxury hotels in central London / Comparing London's most expensive attractions / Recommending shopping areas for tourists
+? What criticism does the writer make of Guidebook D? => It gives too much information about restaurants / *It should include more of the churches in the City of London / It recommends too many expensive attractions / It does not mention any well-known museums
+? Who might particularly appreciate Guidebook D besides tourists on a tight budget? => People who want to visit only paid attractions / Visitors who prefer luxury holidays / *London residents looking for something different to do / Travellers who are interested only in shopping
+? What does the writer imply about the price of Guidebook D itself? => It is free for London residents / It is more expensive than most other guidebooks / It costs much more than £10 / *At £4.95, it is relatively inexpensive
+== 9.3 Reading Part 3 · London guidebooks
+# Mỗi câu ứng với một cuốn sách. Có thể chọn một cuốn nhiều lần.
+T London guidebooks
+| Visitors to London, which has so much to offer, need all the help they can get. Alastair Bickley takes his pick of the capital's guidebooks.
+| <b>Guidebook A</b> · This is the latest in the longest-standing series of budget guides and, unlike its competitors, it is still definitely aimed at young backpackers. Its description of the sights is less detailed than most and the accuracy of some of the information is surprisingly poor for such a regularly updated publication. However, it manages to cram in everything of significance, and is strongly weighted towards practicalities and entertainment.
+| <b>Guidebook B</b> · This book is beautifully illustrated, with cutaway diagrams of buildings and bird's-eye-view itineraries rather than plain maps. This is a model of the clear, professional design that is the recognisable trademark of this series. Its coverage of the main sights is strong, and visually it's a real treat – a delight to own as a practical guide. It's a bit pricey but well worth a look when you visit the bookshop.
+| <b>Guidebook C</b> · Probably the best-suited for a longish stay in the city. This guide surpasses its competitors in its sheer depth of knowledge and in the detail it provides. It's particularly handy for the thorough stroller with plenty of time on his or her hands, covering virtually every building or monument of any interest – and with well-drawn maps of each area. Its coverage of all types of restaurants, which encourages you to go out and try them, can also be appreciated from the comfort of your armchair.
+| <b>Guidebook D</b> · It is astonishing – and perhaps the greatest tribute one can pay to London as a city – that it's possible to have a high-quality holiday there and scarcely spend anything on admission charges. In this guide, the obvious bargains (National Gallery, British Museum, etc.) are almost lost among an impressive range of places which cost nothing to visit. It should pay more attention to the numerous wonderful churches in the City of London but otherwise this is a must for the seriously budget-conscious or the Londoner who is looking for something different (like me). The book itself isn't quite free, but at £4.95 you have to admit it's not far off it.
+O Guidebook A / Guidebook B / Guidebook C / Guidebook D
+? Which guidebook is frequently revised? => A :: such a regularly updated publication.
+? Which guidebook is quite expensive? => B :: It's a bit pricey.
+? Which guidebook's appearance is similar to other books by the same publisher? => B :: the recognisable trademark of this series.
+? Which guidebook contains some errors? => A :: the accuracy of some of the information is surprisingly poor.
+? Which guidebook is reasonably priced? => D :: at £4.95 you have to admit it's not far off it.
+? Which guidebook has always been produced with a particular market in mind? => A :: still definitely aimed at young backpackers.
+? Which guidebook omits some sights which should be included? => D :: It should pay more attention to the numerous wonderful churches.
+? Which guidebook contains more information than other guides? => C :: surpasses its competitors in its sheer depth of knowledge.
+? Which guidebook might appeal to London residents? => D :: the Londoner who is looking for something different.
+? Which guidebook's information about places to eat is enjoyable to read? => C :: can also be appreciated from the comfort of your armchair.
+== 10-11.1 Reading Part 5 · A summer project
+T A summer project
+| This summer, a group of students at our school has decided {1} a project to help younger children in the neighbourhood. They want to organise games, art activities and sports sessions at the local leisure centre.
+| Their teacher {2} them to take part because she believes the experience will help them develop useful skills. She also gave some advice {3} the students about working as a team.
+| Each student has chosen a different job. Some will prepare activities {4} the children, while others will collect books and sports equipment. The group is also planning a sponsored run to raise money for a local charity.
+| The students hope {5} their goals before the end of the holidays. They believe that helping others is a meaningful way to spend the summer and that everyone can {6} a difference in the community.
+1 => organising / *to organise / organise / organised
+2 => imagined / admired / achieved / *encouraged
+3 => *to / for / with / about
+4 => to / with / *for / at
+5 => achieve / *to achieve / achieving / achieved
+6 => do / take / have / *make
+== 10-11.2 Reading Part 6 · The volunteer project
+T The volunteer project
+| Hi Daniel, I'm really looking forward to the summer holidays. This year, our school is organising a volunteer project at the local leisure centre. Our teacher has already sent the activity schedule [[to]] all the parents.
+| The students will prepare games and sports activities [[for]] younger children. My classmates and I are excited because we enjoy helping others.
+| We still need to work [[out]] the best way to use our budget. Our teacher says the final plan will depend [[on]] how much money we can raise.
+| Even if the work is difficult, we will keep on trying and support one another. We also need to check [[if|whether]] the centre can lend us extra equipment. We hope to finish the project [[during|before]] the summer holidays. Write back soon, Emily
+== 10-11.3 Verbs with two objects · to or for
+# <b>to</b>: give, send, show, tell, lend, offer, write · <b>for</b>: buy, make, cook, choose, get, find · My friend sent <b>me</b> a photo. = My friend sent a photo <b>to me</b>.
+_ I bought a notebook [[for]] my sister.
+_ The teacher gave the instructions [[to]] the students.
+_ Could you send this email [[to]] Mr Brown?
+_ Dad cooked dinner [[for]] the whole family.
+_ She showed her holiday photos [[to]] her friends.
+_ We chose a special present [[for]] our coach.
+_ My brother made a playlist [[for]] me.
+_ The school offered free tickets [[to]] the winners.
+_ Please lend your dictionary [[to]] Anna.
+_ They found a quiet place [[for]] the children.
+== 12.1 Listening Part 3 · A holiday in Sri Lanka
+# Viết 1–2 từ, một số, ngày hoặc giờ.
+T A holiday in Sri Lanka
+_ Visitors come to the west coast of Sri Lanka for the [[sandy beaches|beaches]] as well as the walks and bird life.
+_ In the hotel gardens there are more than [[70|seventy]] types of trees.
+_ Every hotel room has a [[fan]] on the ceiling.
+_ On one of the organised tours, visitors can learn how [[teabags|tea bags|tea-bags]] are made.
+_ There will be a visit to a country house where visitors can meet the [[owner]] and see works of art.
+_ The holiday price does not include either the [[flight|flights]] or the travel insurance.
+@ Man: Hello. My name is Peter Don and I'm here to tell you about a great holiday on the west coast of Sri Lanka. Sri Lanka is a lovely island in the Indian Ocean. Many visitors stay on the west coast because it's got everything they need: sandy beaches which are among the most beautiful in the world, wonderful nature walks and an incredible bird life.
+@ Man: The hotel we have chosen for you is in a very peaceful location. Behind the hotel, there are large tropical gardens with an amazing variety of trees, well over seventy of them, and about ninety types of bird. All the hotel rooms are light and airy, with both air conditioning and a ceiling fan for your comfort, and attractive furniture made locally.
+@ Man: The holiday we offer you includes several visits to interesting places, and I'll give you two examples now. As you know, tea is very important to Sri Lanka's economy, so we'll take you to a plantation, where tea is grown, to taste different teas and learn to tell the difference between high and low quality tea. And have you ever wondered what goes into teabags? Well, you'll have the opportunity to find out how they make them!
+@ Man: We have also planned a visit to a Sri Lankan country house where you'll be able to talk to the owner and admire her collection of paintings by local artists, as well as enjoy a typical meal served in great style.
+@ Man: A 12-night stay in Sri Lanka costs between 250 and 350 pounds, depending on the time of year. The price always includes the accommodation and the tours, but if you want me to arrange your flights or your travel insurance, you have to pay for that separately.
+== 12.2 Dictation · Listening Part 3
+D< 12.1: holiday, island, nature walks, peaceful, tropical, variety, air conditioning, comfort, furniture, economy, plantation, quality, opportunity, country house, collection, paintings, typical meal, accommodation, separately
+== 12.3 Listening Part 4 · Abby, teenage surfer
+? Abby first decided to go surfing when => her dad offered to teach her / *she saw some local competitions / her mother gave her money for a surfboard
+? What did Abby discover when she started surfing? => Her local surfing school was expensive / She needed more equipment than she'd expected / *It was good to try different surfboards
+? What does Abby say about surfing in the winter? => *The sea is warm enough where she lives / She wears a special suit for winter surfing / The beaches are very quiet then
+? How did Abby feel about surfing the enormous wave? => Disappointed that she didn't have the right board / *Worried at first by the size of the wave / Scared about falling off her board
+? What advice does Abby give to teenagers interested in surfing? => Don't start until you're a very strong swimmer / Find a good surfing teacher / *Learn to surf in different conditions
+@ Man: Today I'm talking to teenage surfer Abby Fielding. Abby, welcome. Tell us about how you started surfing.
+@ Abby: Well, my family have always loved going to our local beach, and my dad became keen on surfing. He wasn't very good, but he really wanted to show me how to do it. My mum offered to buy me a board. I still wasn't keen. But then I started watching surfing competitions near home. When I saw the standard of the surfers, I just felt I could do better.
+@ Man: Very confident. How easy was it to get started?
+@ Abby: Well, it's free to practise once you've got the equipment. I went to the local surfing school for a bit too. But it can cost quite a lot to buy what you need. I was lent some boards before I bought one, to see which type I liked best, and that was useful.
+@ Man: So do you go surfing all year round now?
+@ Abby: Yes, even in winter when it's cold. The sea is actually warmer than the land. I just wear the same wetsuit as I do in the summer, although sometimes I do add gloves. You'd be surprised how many people are out there surfing with me.
+@ Man: And your biggest achievement was surfing an enormous wave.
+@ Abby: Yeah, that kind of wave only comes along a couple of times a year. I borrowed a large board, as mine wasn't big enough. And I was nervous. The waves were a lot bigger than they look from the beach. People say it hurts if you fall off in those conditions, but I didn't have time to think about that.
+@ Man: So any advice for other teenagers taking up surfing?
+@ Abby: Well, you're never too young to start. No big waves, of course, in case you have to swim back to the beach. But you need to know how to surf whatever the waves are like, good and bad. Certain schools are OK, but watching other surfers is just as useful, and practising yourself, of course.
+@ Man: So you're still young. What next?
+@ Abby: Well, I'm going to miss the next big competition because I've injured my ankle, but my future is definitely in surfing. There's a course in surfing science you can do at the university here, but I'm not sure that's the right path for me at the moment.
+@ Man: Well, thank you, Abby.
+== 12.4 Dictation · Listening Part 4
+D< 12.3: beach, keen, competitions, standard, confident, equipment, school, boards, winter, warmer, wetsuit, gloves, achievement, borrowed, nervous, hurts, advice, too young, useful, ankle, university
+== 13-14.1 Reading Part 5 · A volunteering day
+T A volunteering day
+| Last month, our school organised a volunteering day at a local community garden. A group of students wanted to {1} in the clean-up activities because the garden had become untidy.
+| Our teacher was pleased with their idea and encouraged everyone {2} the project. Some students prepared posters, while others arranged the tools and plants.
+| On Saturday morning, more than thirty volunteers arrived. We worked in small groups and had to {3} a few problems, including a lack of gloves and some broken equipment. Fortunately, everyone helped each other.
+| At lunchtime, the organiser asked us to {4} a short report about the work we had done. We also took photographs to show our progress.
+| Some volunteers planted flowers, {5} others repaired the benches. Although it was quite hot, nobody wanted to stop.
+| By four o'clock, we had finished the work. We hope to {6} the garden further next year by adding more plants and a small seating area.
+1 => make part / do part / *take part / have part
+2 => *to join / joining / join / joined
+3 => develop / calculate / update / *handle
+4 => do / *write / make / take
+5 => because / so / *whereas / despite
+6 => *develop / arrange / admire / calculate
+== 13-14.2 Reading Part 6 · A charity event at school
+T A charity event at school
+| Hi Alex, Our school is organising a charity event next Friday, and everyone is busy getting ready. Yesterday, our teacher sent an invitation [[to]] all the parents and asked them to come.
+| The students are preparing games and making snacks [[for]] the visitors. We have also planned a small sale of books and toys. The success of the event depends [[on|upon]] how many people come and support us.
+| We are going to keep [[on]] working until everything is ready. There are still a few things to organise, so our teacher asked us to work [[out]] how many tables and chairs we need.
+| I hope you can come. I can save a seat [[for]] you! See you soon, Sam
+== 13-14.3 Grammar summary · Units 17–20
+# <b>Reported questions</b>: She asked where I was. · <b>have something done</b>: I had my nails painted. · <b>Linking</b>: because / as, although / whereas, in order to · <b>Two objects</b>: gave a book <b>to</b> me, bought a drink <b>for</b> me · <b>encourage / ask</b> + someone + to V, <b>enjoy</b> + V-ing
+_ The teacher asked us what we [[wanted]] (want) to do after school.
+_ I enjoy [[volunteering]] (volunteer) at the animal centre.
+_ They encouraged him [[to apply]] (apply) for the job.
+_ We had our classroom [[painted]] (paint) last summer.
+_ She apologised for [[forgetting]] (forget) my birthday.
+_ Mum gave a new dictionary [[to]] her son.
+_ The students made a welcome card [[for]] their new teacher.
+_ We kept [[on]] practising until everyone felt confident.
+_ The team worked [[out]] the answer to the final question.
+_ [[Although|Though|While]] the weather was cold, the volunteers continued working.
+> I wondered whether he enjoyed the film.
+> Jessica showed us her holiday photos.
+> The teacher asked me to explain the answer.
+> We checked in online in order to get better seats.
+> Although they were tired, they continued working.

@@ -1,0 +1,651 @@
+// KET A 2026 · Prepare 3 Units 1–8 + đề luyện KET. Cú pháp: README.md trong tools/prepare2026
+== 1-2.1 Vocabulary · Word bank
+! lazy
+_ Mia never does her homework late and she always joins in lessons. She is very [[active]].
+_ Tom writes songs and paints great pictures. He is really [[creative]].
+_ Our new neighbour always smiles and says hello. She is [[friendly]].
+_ Everyone laughs at Ben's jokes because he is so [[funny]].
+_ My brother is [[helpful]]. He always washes the dishes for Mum.
+_ Please be [[quiet]] in the library. People are reading.
+_ It is [[polite]] to say "please" and "thank you".
+_ Lots of students want to be Anna's friend. She is very [[popular]].
+== 1-2.2 Present simple
+# <b>Present simple</b>: thói quen, sự thật. He / she / it + V-s/es · don't / doesn't + V · Do / Does … + V?
+_ My best friend [[lives]] (live) next to the cinema.
+_ We [[don't have|do not have]] (not have) English lessons on Mondays.
+_ [[Does]] your sister speak Spanish?
+_ Leo always [[watches]] (watch) a film on Friday evening.
+_ My parents [[work]] (work) in a tourist information office.
+_ Emma [[doesn't like|does not like]] (not like) loud music.
+_ What time [[do]] you get up on Sundays?
+_ The boat trip [[starts]] (start) at ten o'clock every morning.
+== 1-2.3 Present simple or present continuous
+# <b>Present continuous</b>: đang xảy ra (now, at the moment, today, Look!) → am / is / are + V-ing.
+T An email from the safari park
+| Hi Sam! I [[am writing|'m writing]] (write) to you from the wildlife park. We [[come]] (come) here every summer because my dad [[loves]] (love) animals. At the moment it [[is raining|'s raining]] (rain), so we [[are sitting|'re sitting]] (sit) in the café. My sister [[is eating|'s eating]] (eat) a huge ice cream! She always [[chooses]] (choose) chocolate. Look, a monkey [[is climbing|'s climbing]] (climb) onto our car! What [[are]] you doing today? Write soon, Jack
+== 3.1 Reading Part 1 · Bài 1
+N SUMMER SHOW\nActors and musicians needed!\nPractice every Friday after school. No experience needed.
+? What does the notice say? => You can only join if you have acted before / *You can take part if you play an instrument / The summer show is on a Friday :: "musicians needed" = cần người chơi nhạc cụ; "No experience needed" = không cần kinh nghiệm.
+N Hi Lucy, I left my history book at your house at the weekend. Can you bring it to school tomorrow? I need it for Mr Hall's lesson. Ben
+? Ben wants Lucy to => help him with his history homework / lend him her history book / *return something that belongs to him :: Ben để quên sách của mình → Lucy mang trả.
+N LEISURE CENTRE\nTrain to be a lifeguard!\nCourse for over-16s only. Starts 4 May.
+? Who can do this course? => anyone who can swim / *people aged seventeen or more / lifeguards who want more practice :: over-16s = trên 16 tuổi.
+N APARTMENT FOR RENT\n2 bedrooms, near the library. Free in July and August only.
+? This apartment is => *for people who want a place for the summer / next to a big hotel / a good place to live all year :: Chỉ cho thuê tháng 7 và tháng 8.
+N HOSPITAL ENTRANCE\nAmbulances only.\nVisitors: please use the car park behind the building.
+? What must visitors do? => wait for an ambulance here / *leave their cars somewhere else / go in through the back door :: Khách đỗ xe ở phía sau toà nhà.
+== 3.2 Reading Part 1 · Bài 2
+N CHESS CLUB\nNo meeting this Tuesday – the room is being painted.\nSee you next week!
+? Why is there no chess club this week? => *The room can't be used / The teacher is ill / There are not enough players :: Phòng đang được sơn.
+N Dear customer, thank you for your message. We will send you an email when your trainers arrive in the shop.
+? The shop will => post the trainers to the customer / *contact the customer about the trainers / phone the customer tomorrow :: send you an email = contact.
+N SCHOOL HALL\nDance show tonight 7.30\nTickets: £3 at the door. Children under 10 free.
+? Which sentence is correct? => You must buy a ticket before tonight / Everyone has to pay £3 / *An eight-year-old child doesn't need to pay :: under 10 free.
+N Mum – I'm going to a talk about sharks at the library after school. It finishes at 5.30. Can you pick me up? I've got no money for the bus. Zoe
+? What does Zoe want her mum to do? => *drive her home / give her some information / go to the talk with her :: pick me up = đón về.
+N TOURIST INFORMATION\nFree city maps here.\nPostcards 50p each or 5 for £2.
+? At this place you can => get a free postcard / buy a map for £2 / *pay less if you buy more postcards :: 5 tấm chỉ £2, rẻ hơn mua lẻ.
+== 4-5.1 Vocabulary · Word bank
+! desert, whale
+_ A [[volcano]] is a mountain that can be very hot and dangerous.
+_ The Amazon is the longest [[river]] in South America.
+_ A [[giraffe]] has a very long neck and eats leaves from tall trees.
+_ [[Penguins|Penguin]] are birds that can swim but can't fly.
+_ We went for a walk in the [[forest]] and looked at the tall trees.
+_ The village is in a [[valley]] between two mountains.
+_ The [[parrot]] in the pet shop can say "Good morning"!
+_ Loch Ness is a famous [[lake]] in Scotland.
+== 4-5.2 Reading · The baby panda
+T A visit to the panda base
+| Last summer I visited a panda base [[in]] China. Giant pandas [[are]] special animals because there aren't many of them in the wild. They live in bamboo forests and spend most [[of]] the day eating. When a panda cub is born, it only weighs [[about|around]] 100 grams! The mother looks [[after]] her baby and it drinks her milk. Scientists at the base are helping pandas, and [[now|today]] the number of pandas is going up. I want to go back there again one day.
+== 4-5.3 Stative verbs · Choose
+# <b>Stative verbs</b> (like, love, know, want, need, believe, understand, belong, own…) thường <b>không</b> dùng ở thì tiếp diễn.
+? I __ the answer to this question. => *know / am knowing / knowing
+? Listen! The birds __. => *are singing / sing / sings
+? My sister __ a dolphin toy for her birthday. => *wants / is wanting / want
+? We __ in the river at the moment. => *are swimming / swim / swims
+? This boat __ to my uncle. => *belongs / is belonging / belong
+? Sorry, I __ what you mean. => *don't understand / am not understanding / not understand
+? What __ now? A polar bear? => *are you drawing / do you draw / you draw
+? Elephants __ a lot of water every day. => *need / are needing / needs
+== 4-5.4 Stative verbs · Complete the sentences
+_ Ssh! The tiger [[is sleeping|'s sleeping]] (sleep).
+_ I [[don't believe|do not believe]] (not believe) that story about the lake.
+_ My cousins [[own]] (own) a small house near the sea.
+_ Where's Dad? He [[is taking|'s taking]] (take) photos of the volcano.
+_ [[Do]] you [[remember]] (remember) our trip to the mountains?
+_ Pandas [[prefer]] (prefer) bamboo to other plants.
+_ Look at those monkeys! They [[are climbing|'re climbing]] (climb) the tree.
+_ She [[hates]] (hate) snakes.
+== 6.1 Dictation · Listening Part 1
+D< 6.2: watch, cooker, sofa, bedroom, tired, bus, tidy, swimming, cloudy, temperature, holiday, email, birthday party, invitations, jeans, trainers, sunglasses, bring
+== 6.2 Listening Part 1
+? Where will Henry put his mum's watch? => *on the table next to her bed / on the sofa / next to the cooker
+@@ Henry: Mum, is this your watch here next to the cooker?
+@@ Mum: Oh, yes! Thank you, Henry, I was looking for it a minute ago in the sitting room. I thought it was on the sofa.
+@@ Henry: Shall I leave it in the kitchen or put it in your bedroom?
+@@ Mum: On that little table next to my bed would be great.
+@@ Henry: OK.
+? How did Giri get home from school? => by bus / by car / *on foot
+@@ Giri: I think I'll go to bed early tonight.
+@@ Boy: Yeah, you look tired. Did you play tennis with Jane after school?
+@@ Girl: She played with someone else. I walked all the way home because the bus was late. It took an hour!
+@@ Boy: Wow! But can you help me tidy my bedroom?
+@@ Girl: Erm, sorry!
+? What will the weather be like on Sunday? => *cloudy and warm / sunny and hot / rainy and cold
+@@ Boy 1: I'm going swimming in the lake on Sunday with my mum and dad. Do you want to come?
+@@ Boy 2: Isn't it going to be cloudy on Sunday?
+@@ Boy 1: That doesn't matter because it'll be about 25 degrees. Mum checked the temperature.
+@@ Boy 2: Oh, OK then. I went swimming when it was raining on holiday. It was really funny!
+? How will Luciana invite her friends? => by phone / by post / *by email
+@@ Astrid: Luciana, are you going to email your friends to invite them to your birthday party?
+@@ Luciana: Or do you think I should phone them? Then I can find out quickly if they can come or not.
+@@ Astrid: You'll need a lot of time! Your sister sent her friends invitations by post - that was nice.
+@@ Luciana: Your first idea's best. I'll do that.
+? What does Charlie want to borrow? => trainers / *sunglasses / jeans
+@@ Charlie: James, I'm going to the park to meet some friends. I'm going to wear my new jeans.
+@@ James: Cool. Do you want to borrow my trainers, the ones that are a bit small for me now?
+@@ Charlie: Actually, I need some sunglasses ... and you've got two pairs.
+@@ James: OK, but make sure you bring them back.
+@@ Charlie: OK. Thanks.
+== 6.3 Listening Part 2 · Vocabulary
+! passport
+_ My favourite [[group]] is going to give a concert in our town.
+_ The [[ticket]] for the concert costs £37.
+_ To [[book]] a seat, call this telephone number.
+_ Those boots are really [[expensive]]. I can't buy them.
+_ Doctors and nurses work in a [[hospital]].
+_ Everybody knows this singer. She is very [[famous]].
+_ The concert [[hall]] is next to the station.
+_ We live at 12 Green [[Street]].
+== 6.4 Listening Part 2 · Pop concert
+@ Man: You are listening to Radio South. Here is some information about the pop concert. The group Red River will come to London soon. They will be in London from the 28th of October to the second of November. After that, they will be in Oxford from the fourth of November until the ninth. Tickets are quite expensive. They cost 37 pounds each, but half of that money will go to a children's hospital. Tickets will sell quickly for this famous band, so book early.
+@ Man: To book a ticket for a London concert, telephone 2 8 3 0 0 6 5 between 10 am and 10 pm. Have a credit card number ready. The London concerts will be in South Bank Hall, it's very easy to find. The best way to get there is to take the train. The concert hall is on Trinity Street. That's T, R, I, N, I, T, Y, Street. See you there.
+T POP CONCERT
+| Name of group: Red River
+| In London from 28th of October to 2nd of [[November]]
+| Price of the ticket: £ [[37|37.00|thirty-seven|thirty seven]]
+| Telephone number: [[2830065|283 0065]]
+| Place: [[South]] Bank Hall
+| In: [[Trinity]] Street
+== 7-8.1 Vocabulary · Word bank
+! motorbike, coach
+_ The [[receptionist]] at the hotel gave us our room key.
+_ I read about the museum in my [[guidebook]].
+_ My [[suitcase]] is too heavy. I've got too many clothes in it!
+_ In London you can travel under the city by [[underground]].
+_ The school is near my house, so I go there on [[foot]].
+_ We were lost, so we looked at the [[map]] on Dad's phone.
+_ The hotel has breakfast for every [[guest]].
+_ They crossed the sea by [[ship]]. It took three days.
+== 7-8.2 Reading Part 5 · A weekend in Moscow
+T A weekend in Moscow
+| Hi Kim! We're having [[a]] fantastic time in Moscow. Yesterday we travelled around the city [[by|on]] underground because it's quick and cheap. The stations are amazing – some of them are more [[than]] eighty years old! In the afternoon we went sightseeing on foot and took lots [[of]] photos. There [[were]] tourists everywhere, so it was very crowded. I bought a souvenir [[for]] you. I hope you like it! Love, Ella
+== 7-8.3 Past simple · Write the verbs
+# <b>Past simple</b>: V-ed hoặc động từ bất quy tắc (go → went, buy → bought). Phủ định: didn't + V. Câu hỏi: Did … + V?
+_ We [[went]] (go) to the aquarium last Saturday.
+_ My parents [[bought]] (buy) some postcards at the station.
+_ I [[didn't see|did not see]] (not see) any sharks.
+_ [[Did]] you [[enjoy]] (enjoy) the street food?
+_ Our plane [[left]] (leave) at six in the morning.
+_ The visitors [[took]] (take) photos of the oldest building.
+_ It [[was]] (be) very crowded on the tram.
+_ She [[spent]] (spend) all her money on presents.
+== 7-8.4 Past simple · Choose
+? How __ to the airport? => *did you get / you got / did you got
+? They __ by ship because they don't like flying. => *travelled / travel / did travelled
+? The guidebook __ in my bag. => *wasn't / weren't / didn't be
+? My dad __ us a funny story on the coach. => *told / telled / tell
+? We __ any Russian, so it was difficult. => *didn't speak / don't spoke / didn't spoke
+? What time __ the museum open yesterday? => *did / was / does
+? I __ my suitcase on the train! => *forgot / forget / forgetted
+? There __ a lot of tourists in the old town last week. => *were / was / did
+== 9.1 Vocabulary · Word bank
+! acrobat, hotel
+_ We watched a [[musical]] with lots of singing and dancing.
+_ The [[actors|actor]] in the play were very talented.
+_ My [[seat]] in the theatre was next to the door.
+_ This chair is soft and very [[comfortable]].
+_ We had to [[wait]] for an hour to get a table.
+_ The pizza was [[delicious]]. I ate three pieces!
+_ Our school [[trip]] to New York was great fun.
+_ Every person is different. You are [[unique]]!
+== 9.2 Reading · Choose the best word
+T Our trip to the theatre
+| Last Friday our class went to the theatre to {1} a musical. We {2} there by coach and the journey took two hours. Our seats were near the {3}, so we could see everything. The singers were {4} and the dancing was amazing. After the show, we went to a famous restaurant. We had to {5} for a table, but the food was delicious. Everybody had a {6} time and nobody wanted to go home!
+1 => *watch / look / listen
+2 => *travelled / visited / arrived
+3 => *stage / screen / page
+4 => *talented / delicious / crowded
+5 => *wait / stay / hope
+6 => *great / large / kind
+== 9.3 Reading · Write one word
+T New York weekend
+| My family went [[to]] New York last weekend. We stayed in [[a]] small hotel near Central Park. On Saturday evening we saw a show, and it [[was]] the best show I've ever seen! After [[that|this]] we had pizza. There were a lot [[of]] people in the restaurant. Next year we want [[to]] go there again.
+== 9.4 Reading Part 2 · A trip to Broadway
+| Last weekend, the seventh grade went to New York City and watched The Phantom of the Opera on Broadway. It was our school's first-ever trip to Broadway and was a really fun time.
+| The music was very well done. The actors were talented singers and very good dancers. The set itself was artistic and amazing. Being at a Broadway musical was a very unique experience. We had really good seats in the theater, so we could see everything perfectly. Plus, our seats were really comfortable.
+| After the musical was over, we went to eat pizza. New York pizza is very famous and it was delicious. At the restaurant, we had to wait a long time to sit down and eat. While we were waiting, we went outside of Central Park. There was a group of acrobats putting on a show for everyone to watch. They jumped and flipped so high and fast. It was almost as impressive as watching The Phantom of the Opera.
+| After we had pizza, we went to our hotel and had an awesome night together as a class. We played games in the hotel's recreation room. It was so much fun going to New York, and we are sad that our trip had to end. Next year, the sixth-graders will be going to New York to see a Broadway show. We hope they get to see The Phantom of the Opera, but we are sure any show they watch will be great.
+? What would be the best title for the article? => *The Seventh Grade Goes to New York / The Sixth Grade Goes to New York / Eating New York Pizza in Central Park
+? What is suggested about The Phantom of the Opera? => It was sad and scary / *It was the trip's main event / It was hard to watch from their seats
+? According to the passage, the restaurant was __. => not crowded / *really busy / empty
+? In paragraph 4, the word they refers to __. => the trips / Broadway shows / *the sixth-graders
+? According to the passage, what will the sixth-grade students do next year? => *They will go to a show in New York / They will go to see The Phantom of the Opera / They will go to New York and watch acrobats
+== 10-11.1 Vocabulary · Word bank
+! entrance, lamp
+_ We keep our car in the [[garage]].
+_ There are plants and two chairs on the [[balcony]] outside my bedroom.
+_ Dad washed the plates in the [[sink]].
+_ The [[ceiling]] is very high, so I can't touch it.
+_ Our flat is on the [[ground floor]], so we don't need the stairs.
+_ My room is [[tiny]]. There is only space for a bed!
+_ In winter I love our [[cosy]] living room with its warm fire.
+_ It's very [[peaceful]] here. There are no cars or noisy neighbours.
+== 10-11.2 Past continuous
+# <b>Past continuous</b>: was / were + V-ing – việc đang diễn ra tại một thời điểm trong quá khứ.
+_ At eight o'clock last night we [[were watching]] (watch) a film.
+_ Mum [[was cooking]] (cook) dinner at six o'clock.
+_ I [[wasn't sleeping|was not sleeping]] (not sleep) when you phoned.
+_ What [[were]] you [[doing]] (do) at five yesterday?
+_ The neighbours [[were painting]] (paint) their garage all day.
+_ It [[was raining]] (rain), so we stayed at home.
+_ My brothers [[weren't playing|were not playing]] (not play) in the garden this morning.
+_ [[Was]] your sister [[sitting]] (sit) on the balcony?
+== 10-11.3 Past continuous or past simple · Choose
+# Việc đang diễn ra (was / were + V-ing) thì việc khác xen vào (past simple): I was reading <b>when</b> the light went out.
+? I was having a shower when the phone __. => *rang / was ringing / rings
+? While we __ in the garden, it started to rain. => *were sitting / sat / sit
+? Dad __ his hand while he was cooking. => *burned / was burning / burns
+? She was looking for her keys when she __ some money under the sofa. => *found / was finding / finds
+? They __ home when they saw the fire. => *were walking / walked / walk
+? When I opened the cupboard, a mouse __ out! => *ran / was running / runs
+? What __ when I called you last night? => *were you doing / did you do / do you do
+? We __ into our new apartment in 2024. => *moved / were moving / move
+== 10-11.4 Past continuous or past simple · Story
+T A strange noise
+| Last night I [[was sleeping]] (sleep) in my new room when I [[heard]] (hear) a strange noise. It [[was coming]] (come) from the kitchen! I [[got]] (get) up and [[went]] (go) downstairs very quietly. Somebody [[was standing]] (stand) in front of the fridge. I [[turned]] (turn) on the light. It was my dad! He [[was eating]] (eat) my birthday cake.
+== 12.1 Dictation · Listening Part 3
+D< 12.2: plans, cinema, decided, action, fan, website, romantic, ill, sad, enjoy, choices, comedy, funny, cartoon, laugh, eight
+== 12.2 Listening Part 3 · Going to the cinema
+@ Jane: Hi David. Have you got any plans for this evening? Some of us are thinking of going to the cinema.
+@ David: Hello Jane. That sounds great. What are you going to see?
+@ Jane: Well, we haven't decided yet. There's a new action film out - a James Bond film. But Robert's coming and he isn't a fan of action films.
+@ David: What else is on?
+@ Jane: Let me try and remember what I saw on the website. There was a romantic film, two people fall in love, but one of them gets ill and dies young. It sounds good but really sad.
+@ Jane: Let me try and remember what I saw on the website. There was a romantic film - two people fall in love, but one of them gets ill and dies young. It sounds good but really sad.
+@ David: No ... I really don't enjoy films like that at all. Are there any other choices?
+@ Jane: There's a comedy, and people say it's very funny. And a cartoon for children.
+@ David: Well what about the funny one? Everyone likes a laugh, don't they?
+@ Jane: OK, yeah, why not? Shall we pick you up on our way there? About eight?
+@ David: That's a plan!
+? What does Jane want to see at the cinema? => *She doesn't have a clear idea / She wants to see the new James Bond film / She wants to see a love story
+? Robert __. => can't come to the cinema / likes action films / *prefers not to see the James Bond film
+? The sad film __. => is about two people who die / *doesn't sound good to David / is the only choice
+? David thinks __. => the comedy would be good for children / *the comedy is a good choice for everyone / not everyone likes comedies
+? Jane __. => will meet David at the cinema at about eight / says the film starts at about eight / *will go to David's house at about eight
+== 12.3 Dictation · Listening Part 4
+D< 12.4: computer game, loved, borrowed, save, magazines, lucky, trip, eighteen, form, sweater, clothes, popular, price, orders, competition, late, energy, drink, basketball, leg, Sunday, trainers
+== 12.4 Listening Part 4
+? Why doesn't he buy it now? => He's played it before / *He thinks it's too expensive / He can borrow it from his friend
+@@ Girl: How about this computer game? It's £45.
+@@ Boy: I really loved playing it at my friend's house. But that's too much.
+@@ Girl: But it's worth it! I borrowed it from my cousin and didn't want to give it back!
+@@ Boy: I'd love to get it, and then we can play it for as long as we like. But I'll have to save up for it.
+? What's Kate's father going to do? => book a holiday / *enter a competition / buy a magazine
+@@ Girl: Have you seen this advert, Dad?
+@@ Man: Which advert? ... No, I haven't. I hardly ever read magazines.
+@@ Girl: It says one lucky reader and their family can win a trip to Canada to see where they film my favourite TV series. You have to be over eighteen to take part.
+@@ Man: Then I'll put my name on the form. I'd love to visit Canada.
+? Why does Julia prefer to buy clothes from the website? => It offers the latest fashions / *The discounts are excellent / Orders always arrive quickly
+@@ Man: That's a nice sweater, Julia.
+@@ Woman: Thanks, it's from HighFashion.com - I always order from there.
+@@ Man: Their men's clothes are all right, if you don't mind wearing stuff that isn't very popular anymore.
+@@ Woman: I don't care about that because everything's at least halt-price. But orders can take a while before I get them in the mail.
+@@ Man: Yeah, other sites are faster that way.
+? Why didn't Alex do well in the competition? => He was thirsty / He was hungry / *He was tired
+@@ Woman: Hi Alex, how was the tennis competition?
+@@ Man: I didn't play very well - I went to bed really late the night before.
+@@ Woman: It's horrible playing when you don't have enough energy. I remember once I didn't eat all day and then I played a match.
+@@ Man: I know it's really important to have plenty to eat and drink before a competition.
+? What didn't the woman do at the weekend? => watch TV / *play sport / go shopping
+@@ Man: Did you play basketball this weekend, Katy?
+@@ Woman: I couldn't. I'd hurt my leg. But I watched an amazing game on TV on Sunday afternoon.
+@@ Man: I saw that too. So, were you at home all weekend?
+@@ Woman: No. I had a great time in town with a friend on Saturday morning. I got myself some great new trainers. They're really smart.
+== 13-14.1 Vocabulary review · Word bank
+! tram, sink
+_ My sister is very [[creative]]. She makes her own clothes.
+_ We saw a [[whale]] from the boat. It was bigger than a bus!
+_ You can't find much water in the [[desert]].
+_ The [[tourist]] asked me the way to the castle.
+_ They went to the island by [[helicopter]] because there was no bridge.
+_ We keep the plates in the kitchen [[cupboard]].
+_ My room is very [[bright]] because it has got big windows.
+_ He never does any work. He's so [[lazy]]!
+== 13-14.2 Grammar review · Correct form
+_ She usually [[walks]] (walk) to school, but today she [[is going|'s going]] (go) by bus.
+_ I [[know]] (know) the answer!
+_ They [[visited]] (visit) the panda base last summer.
+_ We [[were having]] (have) lunch when Uncle Bill arrived.
+_ [[Do]] you [[like]] (like) polar bears?
+_ He [[didn't take|did not take]] (not take) any photos yesterday.
+_ Be quiet! The baby [[is sleeping|'s sleeping]] (sleep).
+_ While I was running, I [[fell]] (fall) and hurt my knee.
+== 13-14.3 Four tenses · Choose
+? Look! It __ outside. => *is snowing / snows / snowed
+? My father __ coffee every morning. => *drinks / is drinking / was drinking
+? We __ in Paris two years ago. => *were / are / was being
+? At ten o'clock last night I __ in bed. => *was reading / read / am reading
+? She __ English very well. => *speaks / is speaking / speak
+? They were playing football when it __ to rain. => *started / was starting / starts
+? What __ at the moment? => *are you reading / do you read / did you read
+? Who __ that vase yesterday? => *broke / breaks / was breaking
+? I __ this bag. It's mine! => *own / am owning / owning
+? While Mum __, Dad was cleaning the garage. => *was cooking / cooked / cooks
+== 15.1 Vocabulary · Word bank
+! concert
+_ We're going to [[move]] to a new city next month.
+_ My brother and I [[share]] a bedroom.
+_ They buy their vegetables at the [[local]] market.
+_ Sixty thousand people can sit in this football [[stadium]].
+_ At the [[carnival]], people wear colourful clothes and dance in the street.
+_ We live in a [[flat]] on the third floor.
+_ I like being on my [[own]] when I read.
+_ The party was [[huge]]. There were 500 people!
+== 15.2 Reading · Choose the best word
+T My new home
+| My name's Ana and I'm fourteen. My family {1} to Lisbon last year because my dad got a new {2} there. We live in a flat {3} a park, so I often meet my friends there after school. I {4} a bedroom with my sister, and sometimes that's difficult! Lisbon is an {5} city with lots of cafés and shops. My favourite place is the beach. In summer we go there {6} weekend.
+1 => *moved / went / left
+2 => *job / work / business
+3 => *opposite / between / across
+4 => *share / divide / join
+5 => *exciting / excited / excitedly
+6 => *every / all / some
+== 15.3 Grammar · Write one word
+T My city
+| I live [[in]] a big city by the sea. There [[are]] a lot of things to do here. I like going to the stadium [[with]] my friends to watch football. My mum works [[as]] a nurse and my dad works at home. [[Every|Each]] year there is a carnival and people come from all over [[the]] world to see it.
+== 15.4 Reading Part 3 · Living in Rio
+T Living in Rio
+| My name's Paulo and I'm fifteen years old. I live in Rio de Janeiro and I'm a student. My family moved here when I was thirteen. Here in Rio, my dad works as a teacher and my mum has a job in a local hospital. I have a brother and a sister and we're all students. We live in a flat in the city. There are three bedrooms in our flat, so I share a room with my brother. We also have a kitchen, a living room and a bathroom. When I want to be on my own I go out. We live opposite a park. I often meet my friends there and we play football. Football is very important here. We have the Maracana stadium. It's famous around the world. It's not in my part of the city, but I go there to watch football of course and also to concerts. Rio is a very exciting city. It's also very busy. There are lots of shops and cafés. Every year there's a carnival. It's a huge street party with lots of music and dancing and it's very famous. I love the carnival, but my favourite thing about Rio is Copacabana beach. Everybody knows it!
+? Paulo moved to Rio __ => *two years ago / thirteen years ago / when he was fifteen
+? What is true about Paulo's family now? => His parents both work in a school / *His mother works in a hospital / His brother is a teacher
+? How many rooms are in his family's flat? => three / five / *six
+? Where is the football stadium? => close to Paulo's flat / *on the other side of the city / in a different city
+? What does Paulo like best about Rio? => the shops / *the beach / the carnival
+== 16-17.1 Reading Part 4 · Learning at home
+T Learning at home
+| Max is twelve and he doesn't go to school. He has all his {1} at home with his mum. "I was unhappy at my old school," he says, "so we {2} to try homeschooling." Max studies maths and science in the morning, and in the afternoon he can choose what to do. At the moment he's {3} a computer program. Last month he built a {4} of a rocket! Max still {5} his school friends, but he sees them at weekends. "I never find lessons {6} now," he says.
+1 => *lessons / classrooms / subjects
+2 => *decided / thought / agreed with
+3 => *writing / doing / telling
+4 => *model / design / map
+5 => *misses / loses / forgets
+6 => *boring / useful / happy
+== 16-17.2 Reading Part 5 · My exam
+T Exam week
+| Hi Oscar! How [[are]] you? I've got a maths exam [[on]] Monday and I'm studying very hard. Maths is harder [[than]] geography for me, and I don't always understand it. My brother is helping me because he's good [[at]] it. I also have [[to]] finish my history homework tonight! Do you want to meet [[after]] the exam? We could play computer games. Lily
+== 16-17.3 Comparative and superlative adverbs · Write
+# hard → hard<b>er</b> → the hard<b>est</b> · quickly → <b>more</b> quickly → the <b>most</b> quickly · well → <b>better</b> → the <b>best</b> · badly → <b>worse</b> → the <b>worst</b>
+_ Sara runs [[faster]] (fast) than her brother.
+_ Of all the students, Ben works the [[hardest]] (hard).
+_ I speak French [[better]] (well) than German.
+_ Please write [[more carefully]] (carefully) next time.
+_ Our team played the [[worst]] (badly) of all.
+_ Can you speak [[more slowly]] (slowly), please?
+_ Mia gets to school [[earlier]] (early) than the teacher!
+_ Who sings the [[most beautifully]] (beautifully) in your class?
+== 16-17.4 Comparative and superlative adverbs · Choose
+? Jack did __ in the test than Tim. => *better / best / well
+? She answered the question __ than I did. => *more quickly / quicklier / most quickly
+? Of all my friends, Leo lives the __ from school. => *farthest / farther / far
+? I did badly in chemistry, but I did __ in physics. => *worse / worst / badly
+? Who can jump the __? => *highest / higher / high
+? You should drive __ in the rain. => *more carefully / carefuller / most careful
+? He studied __ this year than last year. => *harder / more hard / hardest
+? My sister plays the piano the __ of all of us. => *best / better / well
+== 16-17.5 School subjects · Fill in the blank
+! drama
+_ In [[history]] we learn about people who lived long ago.
+_ We use maps and learn about countries in [[geography]].
+_ In [[biology]] we study plants and animals.
+_ We play basketball in our [[PE]] lesson.
+_ My favourite [[foreign languages]] are Spanish and Japanese.
+_ In [[maths]] we use a lot of numbers.
+_ We did an experiment in the [[chemistry]] lab.
+_ You learn how to use computers in [[ICT]].
+== 18.1 Reading Part 1 · Bài 1
+N CITY ZOO\nDANGEROUS ANIMALS\nPlease don't put your hands through the fence.
+? This notice tells visitors => to stay away from the zoo / not to feed the animals / *what they mustn't do near the animals :: Không được thò tay qua hàng rào.
+N PLAYCENTRE needs teenagers to help out on Saturdays.\nUniform given. Phone Mrs Lee, 4–6 pm.
+? What should you do if you want this job? => buy a uniform / go to the playcentre on Saturday / *call at the right time :: Phone Mrs Lee, 4–6 pm.
+N Dan, the DVD you lent me is great! I'll give it back on Friday. Is that OK? Rosa
+? Why did Rosa write this message? => to ask Dan to lend her a DVD / *to say when she will return something / to invite Dan to watch a DVD :: give it back = return.
+N SUNGLASSES\nHALF-PRICE\nThis week only
+? Which sentence is correct? => You can get two pairs for the price of three / *The sunglasses are cheaper than usual / The sale finished last week :: half-price = giảm một nửa.
+N Concert tickets\nMembers: £8 Visitors: £12\nStudents get a £2 discount.
+? How much does a student who isn't a member pay? => £8 / *£10 / £12 :: £12 − £2 = £10.
+== 18.2 Reading Part 1 · Bài 2
+N SWIMMING POOL\nShow your member's card to the receptionist before you go in.
+? What must you do here? => pay the receptionist / become a member today / *show something when you arrive :: Đưa thẻ thành viên cho lễ tân.
+N Thanks for the birthday present, Grandma! The jacket is lovely but a bit small. Can we change it? Love, Tim
+? Tim wants to => *get a bigger jacket / give his grandma a present / buy a different colour :: Áo hơi nhỏ → đổi áo to hơn.
+N LOST!\nBlack cat with white feet. Answers to "Socks".\nPlease contact Amy – 07700 900 123
+? Amy wants someone to => *phone if they see her cat / give her a cat / buy her cat some food :: contact = liên lạc.
+N TICKET OFFICE CLOSED\nBuy your tickets on the train today.
+? Passengers today should => *pay after they get on the train / wait until the office opens / travel by bus :: Mua vé trên tàu.
+N Teacher needed for Sunday swimming class.\nMust be good with young children.
+? The best person for this job => is a very fast swimmer / *likes working with kids / is free every day :: good with young children.
+== 19-20.1 Reading · My grandfather's box
+T My grandfather's box
+| When I was seven, my grandfather {1} me a wooden box for my birthday. He lived in the country, near a big {2}, and he made the box from an old tree. It was small and very {3} – I loved touching it. Inside there was a warm blanket. My grandmother made it from red and yellow {4}. I still have the box today. I keep all my letters in it, and it always makes me {5} about my grandparents. For me it's more {6} than gold!
+1 => *gave / took / brought to
+2 => *forest / desert / city
+3 => *smooth / heavy / loud
+4 => *wool / glass / paper
+5 => *think / remember / forget
+6 => *special / plastic / round
+== 19-20.2 Reading · A new kind of football
+T A special football
+| Most footballs are round and quiet, but this one [[is]] different. It's a football [[for]] blind people. There is something small inside the ball [[that|which]] makes a noise when it moves. Players listen [[to]] the noise and then they kick the ball. My brother can't see, but he plays football [[every]] Saturday with his team. He's [[a]] fantastic player!
+== 21.1 Dictation · Listening Part 1
+D< 21.2: drive, dance class, seven, walk, bus stop, passports, tickets, camera, holiday photos, shoes, sale, cheaper, tennis, rain, sunny, change, desk, drawers, shelves, upstairs
+== 21.2 Listening Part 1
+? How will Carol get to her dance class? => *on foot / by car / by bus
+@@ Carol: Dad, can you drive me to my dance class? It's at six thirty.
+@@ Dad: Oh, I won't be back from work until about seven. Sorry, Carol.
+@@ Carol: OK, I'll walk there with Tessa.
+@@ Dad: ... or take the bus?
+@@ Carol: That's not so good for Tessa. There isn't a bus stop near her house. Don't worry, it's not far.
+? What did they leave at home? => the passports / *the camera / the tickets
+@@ Male: I've got the passports here.
+@@ Female: And the tickets are in my bag.
+@@ Male: What about the camera?
+@@ Female: Oh no! I've left it at home. And I really wanted to take some holiday photos.
+? How much are the shoes now? => £10 / £25.60 / *£15.60
+@@ Female: Are these white shoes in the sale?
+@@ Male: Yes. They're £10 cheaper this week.
+@@ Female: So they're £15.60?
+@@ Male: That's right.
+@@ Female: OK. I'll take them.
+? What will the weather be like this afternoon? => *rainy / sunny / snowy
+@@ Male: Would you like to play tennis this afternoon?
+@@ Female: I don't think we'll be able to. It's going to rain.
+@@ Male: But it's very sunny at the moment.
+@@ Female: Yes, I know, but it's going to change later.
+@@ Male: That's a pity!
+? What does the boy's new desk have? => *drawers on the left and shelves on the right / four drawers and no shelves / only three shelves
+@@ Boy: Mum's bought me a desk for my bedroom, Aunt Barbara!
+@@ Aunt: Yes. She was looking at one online with four drawers. Did she get that one?
+@@ Boy: Mine's got two drawers on the left and three shelves on the right.
+@@ Aunt: That's good - you've got lots of books and things. Can I go upstairs and look at it?
+@@ Boy: Sure!
+== 21.3 Dictation · Listening Part 2
+D Emin: Hi. I'm phoning about the [[football]] match that we're going to. It's on Saturday.
+D Emin: But it isn't in the City [[Stadium]] like the last football match we went to. This one's in the Bridge Stadium. You know, near the [[river]]!
+D Emin: Can you come to my house at [[half-past two|half past two]]? Then we can go to the match together by [[bus]].
+D Emin: The tickets are usually [[ten]] pounds, but because my dad's a [[member]] of the football club, we only pay four fifty each.
+D Emin: It's going to be a bit [[cold]], so don't wear just a [[jacket]]. You'll need a coat.
+D Emin: I'm going to wear my red one because that's our team's [[colour|color]]!
+D Emin: Oh, and another thing, bring a snack because the cafés are [[expensive]]. You can get [[water]] there for free.
+== 21.4 Listening Part 2 · Football match
+@ Emin: Hi. I'm phoning about the football match that we're going to. It's on Saturday. But it isn't in the City Stadium like the last football match we went to. This one's in the Bridge Stadium. That's B, R, I, D, G, E. You know, near the river!
+@ Emin: Can you come to my house at half-past two? Then we can go to the match together by bus. Bus number two seven four only goes every thirty minutes, so it's better for us to get the three nine five, which is every ten minutes.
+@ Emin: The tickets are usually ten pounds, but because my dad's a member of the football club, we only pay four pounds fifty each. That's not bad, is it?
+@ Emin: It's going to be a bit cold, so don't wear just a jacket. You'll need a coat. I'm going to wear my red one because that's our team's colour!
+@ Emin: Oh, and another thing, bring a snack because the cafés are expensive. You can get water there for free, so don't bring water. I think that's everything. Bye!
+T Football match
+| Day: Saturday
+| Name of stadium: [[Bridge]]
+| Bus number: [[395|three nine five]]
+| Cost of ticket: £ [[4.50|4.5]]
+| Wear: [[coat|a coat]]
+| Bring: [[snack|a snack]]
+== 22-23.1 Reading Part 4 · Adventure weekend
+T Adventure weekend
+| Do you want to try something {1}? Come on our adventure weekend in the mountains! On Saturday we will {2} ten kilometres to our camp, and you will learn how to put up a {3}. In the evening we cook dinner together outside. The weather in the mountains can {4} quickly, so please bring warm clothes and a waterproof jacket. We {5} the school at 8 am on Saturday and return on Sunday evening. If you have any questions, please {6} Mr Hill.
+1 => *different / same / similar
+2 => *hike / ride / go
+3 => *tent / torch / backpack
+4 => *change / turn / move
+5 => *leave / go / travel
+6 => *contact / speak / write
+== 22-23.2 Reading Part 5 · A message from camp
+T A message from camp
+| Hi Mum and Dad! I'm having [[a]] great time here. We arrived [[at]] the camp yesterday evening. It was foggy, so we got lost for [[an]] hour! Today we're going [[to]] try zip wiring. I'm a bit afraid [[of]] it, but my friends say it's fun. I forgot my torch, but Ali has got two, so he gave me [[one]]. See you on Sunday! Noah
+== 22-23.3 Present continuous for future
+# Kế hoạch đã sắp xếp trong tương lai: am / is / are + V-ing + tomorrow, on Friday, next week…
+_ We [[are going|'re going]] (go) camping next weekend.
+_ My cousin [[is coming|'s coming]] (come) with us on Saturday.
+_ I [[am not working|'m not working]] (not work) tomorrow.
+_ What time [[are]] you [[leaving]] (leave) on Friday?
+_ They [[are staying|'re staying]] (stay) in a tent for two nights.
+_ Dad [[is driving|'s driving]] (drive) us to the station at 7 am.
+_ [[Is]] Eva [[bringing]] (bring) her sleeping bag?
+_ We [[aren't taking|are not taking|'re not taking]] (not take) the dog this time.
+== 24.1 Vocabulary · Word bank
+! pain, uniform
+_ Kelly was the first person to cross the [[finish line]].
+_ He fell and hurt his [[ankle]], so he couldn't walk.
+_ Our [[coach]] helps us to get better at running.
+_ Fast [[runners|runner]] need good shoes.
+_ If you want to win, you have to [[practise|practice]] every day.
+_ Four people run in a [[relay]] team.
+_ She finished in second [[place]] and got a silver prize.
+_ My [[teammates|teammate]] carried me on their shoulders.
+== 24.2 Vocabulary · Choose
+? Someone who runs or plays in the same team as you is your __. => *teammate / leader / coach
+? When you __, you are first in a race. => *win / lose / miss
+? The part of your body between your arm and your neck is your __. => *shoulder / ankle / knee
+? If you take someone's __, you do something for them. => *place / part / side
+? All the players wear the same __. => *uniform / pain / baton
+? Runners wait at the __ line before the race. => *start / finish / track
+? I feel __ in my leg. It hurts a lot. => *pain / victory / injury
+? You are __ when you can start now. => *ready / fast / proud
+== 24.3 Grammar · Write one word
+T Sports day
+| Last Friday was sports day [[at]] our school. I was [[in]] the relay team with three friends. When it was my turn, I ran [[as]] fast as I could. Our team [[didn't]] win, but we came second. My sister was [[the]] fastest runner in her class. We were tired but very happy [[after]] the race.
+== 24.4 Reading Part 2 · The fifth runner
+T The fifth runner
+| Eric was on his school's track team- kind of. He was the fifth-fastest runner. Only four runners could run on a relay team. Eric was the team's alternate. The alternate doesn't get to run in the race. He only fills in if another team member can't run.
+| Eric worked out with his teammates every day. He would practice at home, too. Eric wore the same uniform as the other runners, but he never felt like part of the team.
+| One Saturday morning, Eric's team attended a track meet. Eric went with them like he always did. As his team jogged toward the start line, Dan, the team's fastest runner, twisted his ankle. He cried out in pain. Coach looked at Dan's ankle. "Dan won't be able to run today. Eric will have to take his place," Coach said. Eric realized that he would finally get to run. He was ready.
+| The race started out well. Eric ran. He ran as he had never run before. He passed the runner in front of him. He ran even faster. He passed another runner. Eric kept running faster. The leader was only a few feet in front of him. Eric ran with everything he had. He shot out across the finish line - finishing in the first place. His team had won! He had brought them victory.
+| He looked down at the cold metal baton in his hand. Then he looked around at his teammates. They carried him out on their shoulders.
+? What is not true about Eric? => He practiced running daily with team members and at home as well / *He didn't try hard in the race but he still won the first place / If one of his teammates can't run, he will have a chance to run
+? Why was Eric only "kind of" on the track team? => He was on the junior varsity part of the track team / *As the fifth fastest runner, he was just an alternate for the relay team / He had an ankle injury that kept him from running
+? Why does Eric get the opportunity to run? => Another team member misses the bus to the meet / Another team member is suspended for making fun of an opposing runner / *Another team member twists his ankle
+? What happens when Eric finally gets an opportunity to run in a relay race? => He convinces his teammate to try to run with a broken ankle / He refuses to participate out of nervousness / *He eagerly accepts the opportunity to run in the race
+? How does the end of "The Fifth Runner" conclude the story? => Eric makes fun of an opposing runner that he beat in the last leg of the race / *Eric's teammates lift him on their shoulders for winning the race / Eric's teammates ignore him for taking all of the glory
+== 25-26.1 Will, may, might · Choose
+# <b>will / won't</b>: khá chắc chắn · <b>may / might (not)</b>: có thể (chưa chắc). Sau đó dùng V nguyên mẫu.
+? I'm not sure, but it __ rain later. => *might / will / won't
+? Don't worry. I __ forget to close the fridge. => *won't / may / might
+? In the future, people __ on the moon, but nobody knows. => *may live / will lives / might to live
+? I promise I __ you with the washing machine. => *will help / might / may helped
+? She __ be at home. Her lights are off. => *may not / will / wills
+? What do you think houses __ like in 2100? => *will be / might / are being
+? We __ have a barbecue tomorrow. It depends on the weather. => *might / won't / wills
+? I'm sure robots __ clean our homes one day. => *will / might not / may to
+== 25-26.2 Reading · A box for the future
+T A box for the future
+| Last week our class made a time capsule. It's a box full of things from today, and people [[will]] open it in fifty years! We put some letters, photos [[and]] a phone in the box. I wrote a letter [[to]] my grandchildren. My friend put in a picture [[of]] her family. Then we buried the box under a tree next [[to]] the school. I might [[be]] sixty-two years old when they find it!
+== 25-26.3 Will, may, might · Complete
+_ I think people [[will live]] (will / live) in smaller houses in the future.
+_ We're not sure, but we [[might buy|may buy]] (might / buy) a new fridge.
+_ It's very hot. I [[will turn|'ll turn]] (will / turn) on the air conditioning.
+_ My grandchildren [[won't use|will not use]] (will not / use) paper letters.
+_ Dad [[may not come|might not come]] (may not / come) to the barbecue because he's busy.
+_ [[Will]] cars [[fly]] (will / fly) in 2080?
+_ Take a jacket. It [[might be|may be]] (might / be) cold tonight.
+_ I'm sure you [[will love|'ll love]] (will / love) this picture.
+== 27.1 Dictation · Listening Part 3
+D< 27.2: holiday, beach, mountains, brilliant, far, half an hour, hotel, tennis courts, swimming pool, weather, warm, boring, longer, next year, foreign, June
+== 27.2 Listening Part 3 · Frank's holiday
+@ Girl: Hi Frank, I hear you've just come back. How was your holiday?
+@ Boy: It was amazing! I've always loved going to the beach or visiting other countries in summer, but the two weeks I spent in the mountains were absolutely brilliant.
+@ Girl: I'd love to go too. Is it far from here?
+@ Boy: No, actually it's quite close, just half an hour by car. There's a wonderful hotel with tennis courts and an indoor swimming pool. I'm sure you would love it.
+@ Girl: I'm really glad you had a great time. What was the weather like?
+@ Boy: It was mostly sunny and warm. I was afraid it would rain a lot, you know it may be a little boring when it rains in the mountains. I hope next time we'll stay longer. Two weeks isn't enough!
+@ Girl: You mean you're going there again next year?
+@ Boy: Actually, my parents told me they'd like to do something different next summer. They love visiting foreign towns, so we'll see what to do before June.
+@ Girl: That's the best thing to do. There's still a lot of time before next summer.
+? Where did Frank go? => *To the mountains / To the seaside / To the country
+? How long did it take to get there? => 1 hour and 30 minutes / *30 minutes / Almost an hour
+? Where did Frank stay? => *At a hotel / At a friend's house / In a campsite
+? Frank thinks the holiday was __. => boring / great fun / *too short
+? Where's Frank going next year? => to the same place / He'll visit a foreign city / *He hasn't decided yet
+== 27.3 Vocabulary · Matching meanings
+? a day when you do something special because you are happy, like a birthday => *celebration / course / topic
+? the subject where you learn about countries, rivers and mountains => *geography / chemistry / art
+? the place where planes land => *airport / station / tennis court
+? not at school today => *absent / foreign / busy
+? to use something that belongs to another person and give it back later => *borrow / lend / buy
+? words you write down in class to remember => *notes / prizes / flights
+? a journey by plane => *flight / train / business
+? from another country => *foreign / local / usual
+== 27.4 Listening Part 4
+? Where will Peter be this Saturday? => at a party / *in another country / on a boat
+@@ Woman: Hi Peter, there's a sailing course I'd like to do at Blue Water Lake on Saturday. Would you like to come?
+@@ Man: I'd love to, but I'm going on a foreign business trip... Oh! I've still got to change some money.
+@@ Woman: Oh, what about the following weekend?
+@@ Man: I'm really sorry, it's my mum's birthday and we've planned a celebration.
+@@ Woman: Never mind!
+? Which subject did they both enjoy at school? => *history / geography / science
+@@ Man: Was science your favourite lesson when we were at school?
+@@ Woman: Well, I loved those chemistry experiments we did.
+@@ Man: Oh? I didn't. I thought learning about life in Rome centuries ago was much more interesting.
+@@ Woman: I agree. All those amazing buildings they created. I thought the most boring lessons at school were when we had to draw maps of different countries.
+@@ Man: You're right!
+? Where are they planning to meet the woman's brother? => at the railway station / *at the airport / at their home
+@@ Woman: My brother's arriving from California tonight.
+@@ Man: Great. Are we going to pick him up or will he come to our flat by train?
+@@ Woman: He lands at ten and the trains aren't very frequent in the evenings. So let's go and get him.
+@@ Man: OK. We should leave home as soon as we get back from work. We mustn't be late for his flight.
+? What is her favourite subject? => history / *art / science
+@@ Steph: Hi Uncle Jamie.
+@@ Uncle: Hi Steph, how's school these days?
+@@ Steph: Well, science lessons have got really hard, so I'm losing interest in them. But art classes are the opposite. They give me a chance to relax, and are the best part of my week. I really like my history teacher, but I'm not so interested in this term's topic.
+@@ Uncle: I see!
+? What did the boy do? => He went shopping / *He stayed at home / He visited a classmate
+@@ Girl: How was your weekend? Did you buy that book you need for school?
+@@ Boy: I was going to, but Jack came to see me on Saturday. He was absent from school last week, so he needed to borrow my notes. It was too late to go out afterwards.
+@@ Girl: Never mind, I'm passing that shop later, so I can get it for you.
+@@ Boy: Thanks.
+== 28-29.1 Vocabulary review · Units 5–8
+! glass, stairs
+_ You need a [[torch]] to see in the tent at night.
+_ This jumper is made of [[wool]]. It's very warm.
+_ Put the milk back in the [[fridge]], please.
+_ We learn about famous kings and queens in [[history]].
+_ I carry my clothes and my lunch in a [[backpack]].
+_ This table is made of [[wood]] from an old tree.
+_ Throw that old paper in the [[bin]].
+_ Put on some [[sun cream]]. It's very hot today.
+== 28-29.2 Possession · Write one word
+# my → mine · your → yours · her → hers · our → ours · their → theirs · Tom's · Whose …?
+_ This isn't my jacket. [[Mine]] is blue.
+_ "[[Whose]] torch is this?" "It's Anna's."
+_ That is my [[parents'|parents]] (parents) car. They bought it last year.
+_ These boots belong to Sam. They're [[his]].
+_ Our tent is small, but [[theirs]] is huge. They've got a six-person tent!
+_ We made this cake. It's [[ours]].
+_ Is this [[your]] bag? No, my bag is over there.
+_ I like Lucy's room. [[Hers]] is brighter than mine.
+== 28-29.3 Grammar review · Choose
+? We __ our grandparents next Sunday. I've got the tickets! => *are visiting / visited / visit
+? Emma sings __ than me. => *better / best / the best
+? I'm not sure, but I __ go to the party. => *might / will / won't
+? "Whose bag is it?" "It's __." => *mine / my / me
+? He worked the __ of all the students. => *hardest / harder / most hard
+? They __ camping this weekend. The weather is bad. => *aren't going / don't going / not go
+? This is my __ bedroom. => *brother's / brothers / brother
+? In a hundred years, people __ travel in flying buses, I'm sure. => *will / might not / are
+== 30.1 Vocabulary · Word bank
+! topic
+_ The race takes [[place]] in Washington every year.
+_ A [[scientist]] is someone who works in science.
+_ She won first [[prize]] in the competition.
+_ My sister is studying medicine at [[university]].
+_ Would you like to take [[part]] in the show?
+_ Climate [[change]] makes the world hotter.
+_ I'm doing a three-day [[course]] to learn about computers.
+_ The [[winner]] of the race got a gold cup.
+== 30.2 Reading · Choose the best word
+T A school competition
+| Every year our school {1} a science competition. This year I decided to {2} part. I had to write about a scientific {3}, so I chose water. I {4} three weeks reading books and looking for information. Then I wrote 800 {5}. I didn't get first prize, but I came second and I {6} a new microscope. I was so happy!
+1 => *has / does / goes
+2 => *take / make / be
+3 => *topic / title / story
+4 => *spent / used / passed on
+5 => *words / letters / talks
+6 => *won / beat / earned to
+== 30.3 Reading Part 3 · The Young Scientist Award
+T The Young Scientist Award
+| Are you good at science? Are you planning to study science at university? If the answer is 'yes' to both these questions, then one day you may want to enter a science competition and win a lot of money. There are a number of different competitions you can enter. The Young Scientist Award is one of these. This competition takes place every year in Washington in the United States. People from all around the world can take part, but they must be students studying science. To enter the competition, you can write about any scientific topic. Last year, entrants had to write at least three thousand words. This year they've made it harden. You must write between four and five thousand words. The best and most interesting entry will win! There are a number of prizes which include day courses at some of the top universities around the world. The two top prizes are $2,000 and $5,000. Last year's top winner was Rosa Alvares. Rosa is from Brazil but is in her first year at Leeds University. At eighteen years old, she's the youngest person ever to win the top prize. The second top prize winner was another young woman: Lian Wang from China. At the time Lian was finishing her course at university. She now works as a scientist in the US. Both winners wrote about climate change.
+? Who can take part in the competition? => *any science student / any American student / any young person
+? If you want to take part you must write no more than => 3,000 words / 4,000 words / *5,000 words
+? Which of these is NOT a prize? => money / courses / *trips
+? What is true about Rosa? => *She's won a prize before / She's studying in London / She's left university
+? What is true about Lian? => She's given up science / *She's got a job / She's studying in the US

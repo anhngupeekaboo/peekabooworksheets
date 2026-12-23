@@ -4,6 +4,10 @@
   /* lớp còn học lộ trình cũ (24 buổi). Link lesson plan cũ ghi theo tên lớp ở tab "📚 Lesson plan" (file bảo mật) */
   var OLD = ['GRF MOVERS B32', 'GRF MOVERS B9'];
   function old(c) { return OLD.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
+  /* lớp KET, PET còn học lộ trình 2026 (giáo trình Prepare): thẻ lớp có nhãn xám "2026", link sang lesson plan và danh sách Day của lộ trình này.
+     Lớp nào học xong lộ trình cũ thì xoá khỏi danh sách. */
+  var Y26 = ['KET B5', 'KET B9', 'KET C6', 'PET C2', 'PET C3'];
+  function y26(c) { return Y26.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* tổng số buổi 1 khoá theo file Lịch dạy: Starters trở xuống 24 buổi, Movers trở lên 30 buổi */
   function total(c) {
     if (old(c)) return 24;
@@ -90,7 +94,7 @@
   /* opt.noSoon: trang giáo viên không hiện thông báo test (⏰ Tomorrow / 📍 Today) cho gọn */
   function card(c, links, opt) {
     var lite = opt && opt.noSoon;
-    return el('div', { class: 'cc' }, [el('div', { class: 'top tst-first' }, (lite ? [] : testTag(c)).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))]
+    return el('div', { class: 'cc' }, (y26(c) ? [el('span', { class: 'y26', title: 'Lộ trình 2026 (Prepare)' }, ['2026'])] : []).concat([el('div', { class: 'top tst-first' }, (lite ? [] : testTag(c)).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))])
       .concat(lite ? [] : soonTag(c), lessons(c, lite ? testMark(c) : null), ended(c), (opt && opt.pre) || [], resBox(c), links));
   }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
@@ -129,7 +133,7 @@
      Dữ liệu từ Apps Script (type: 'results'); số bài của mỗi Day từ office/days.json. */
   var DAYS = null, RES = null;
   function exOf(k) {   /* số bài tập của 1 Day: "kids/movers-a/day1-2" */
-    var m = k.match(/^kids\/([a-z0-9-]+)\/day([\d-]+)$/), l = m && DAYS && DAYS[m[1]], x = l && l.filter(function (y) { return y.d === m[2]; })[0];
+    var m = k.match(/^kids\/([a-z0-9-]+)\/day([\d-]+)$/) || k.match(/^([kp]et-[abc]-2026)-day([\d-]+)$/), l = m && DAYS && DAYS[m[1]], x = l && l.filter(function (y) { return y.d === m[2]; })[0];
     return x ? x.ex.length : 0;
   }
   function mark(v, k) {   /* [% lần 1, % tốt nhất, số bài đã nộp] */
@@ -215,7 +219,8 @@
   }
   (function () {   /* nhãn Speaking test đứng đầu tên lớp, màu vàng → cam → đỏ theo tiến độ khóa */
     var st = document.createElement('style');
-    st.textContent = '.top.tst-first{justify-content:flex-start;gap:12px}.top.tst-first .tst{margin:0;order:-1}' +
+    st.textContent = '.cc:has(>.y26){position:relative}.cc>.y26{position:absolute;top:10px;right:10px;background:#8b8f9c;color:#fff;border-radius:99px;padding:2px 10px;font-weight:800;font-size:12.5px;line-height:1.4}' +
+      '.top.tst-first{justify-content:flex-start;gap:12px}.top.tst-first .tst{margin:0;order:-1}' +
       '.tst.tst-y{background:#FFD84D;color:#33479C}.tst.tst-o{background:#F5931E;color:#fff}.tst.tst-r{background:#C8102E;color:#fff}' +
       '.cc .nx{align-self:flex-start;border-radius:99px;padding:5px 14px;font-weight:800;font-size:16px;margin:2px 0 8px;color:#fff}.nx-sp{background:#C8102E;animation:pkNx 1.6s infinite}.nx-mk{background:#7B3FE4;animation:pkNx 1.6s infinite}.nx-td{background:#0E8A4B}' +
       '@keyframes pkNx{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 8px rgba(200,16,46,0)}}@media (prefers-reduced-motion:reduce){.cc .nx{animation:none}}' +
@@ -230,5 +235,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { total: total, loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { total: total, loadResults: loadResults, study: study, printNote: printNote, el: el, old: old, y26: y26, card: card, soon: soon, nextTest: nextTest, isEnded: isEnded };
 })();
