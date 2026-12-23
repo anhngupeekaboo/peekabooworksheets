@@ -35,7 +35,7 @@ async function clips(V,part,r,card){
  for(const [i,q] of qs.entries()){
   if(!q.aud)continue;
   const box=boxes.find(b=>{const n=b.querySelector('.qn');return n&&n.textContent.trim()===String(q.no)});if(!box)continue;
-  const au=h('audio',{controls:true,preload:'none'});au.src=await V.url(q.aud);
+  const au=h('audio',{controls:true,preload:'none'});V.url(q.aud).then(u=>{au.src=u},()=>{});
   const el=h('div',{class:'kclip',hidden:true},h('span',{},L1?'🎧 Listen again: question '+q.no:'🎧 Listen again'),au);
   box.append(el);
   au.addEventListener('play',()=>card.querySelectorAll('audio').forEach(x=>{if(x!==au)x.pause()}));
