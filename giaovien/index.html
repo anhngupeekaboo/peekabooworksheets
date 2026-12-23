@@ -10,7 +10,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <div id="app" class="app">
 <section class="hero"><div class="wr">
  <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Teacher <span>portal</span></h1><p class="chip">Lesson plans and report cards</p><p class="say">Have a wonderful day of teaching!</p></div>
- <div class="lgn"><img class="boo" src="../cambridge/assets/mascot/glasses.png" alt="" width="200" height="171">
+ <div class="lgn"><img class="boo" src="../theme/boo/teacher.png" alt="" width="200" height="171">
  <form class="box" id="f">
   <label for="gv">Teacher</label>
   <select id="gv" required><option value="">– Choose your name –</option></select>
@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="cls.js?v=13"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=1"></script><script src="../office/board.js?v=1"></script><script src="lich.js?v=1"></script><script src="../theme/avatar.js?v=2"></script>
+<script src="cls.js?v=13"></script><script src="../assign/teach.js?v=1"></script><script src="../assign/shell.js?v=1"></script><script src="../office/board.js?v=1"></script><script src="lich.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -86,7 +86,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var main = el('div', { class: 'wr body' }, [el('div', { class: 'hd2' }, [el('h2', {}, ['My classes']), out])]);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr ph' }, [photo(j),
       el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Teacher portal']), el('h1', {}, ['Hello, ', el('span', {}, [j.gv])])]),
-      el('img', { class: 'boo', src: '../cambridge/assets/mascot/glasses.png', alt: '', width: 200, height: 171 })])]), main);
+      el('img', { class: 'boo', src: '../theme/boo/teacher.png', alt: '', width: 200, height: 171 })])]), main);
     var ALL = !j.classes.length && window.parent !== window;
     if (!j.classes.length && !ALL) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
     /* lớp có buổi học hôm nay lên đầu, sau đó các lớp theo buổi học kế tiếp gần nhất */
@@ -121,8 +121,8 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     webF.onload = function () { try { var dd = webF.contentDocument; webF.style.height = Math.max(700, dd.documentElement.scrollHeight) + 'px'; new ResizeObserver(function () { webF.style.height = Math.max(700, dd.documentElement.scrollHeight) + 'px'; }).observe(dd.body);
       var y = webF.getBoundingClientRect().top + scrollY - 90, cb = toCb && dd.getElementById('cambridge'); if (cb) y += cb.getBoundingClientRect().top; scrollTo(0, Math.max(0, y)); } catch (e) {} };
     webV.append(webF);
-    var WEB = { h: '../', cb: '../', tu: '../goc-tu-hoc/' }, toCb = false;
-    [['c', h2.textContent], ['l', '📅 Teaching schedule'], ['h', '🏠 Home page'], ['cb', '🎓 Cambridge'], ['tu', '📚 Góc tự học']].forEach(function (x, i) {
+    var WEB = { h: '../', cb: '../', tu: '../goc-tu-hoc/', hd: '../huong-dan/giao-vien.html' }, toCb = false;
+    [['c', h2.textContent], ['l', '📅 Teaching schedule'], ['h', '🏠 Home page'], ['cb', '🎓 Cambridge'], ['tu', '📚 Góc tự học'], ['hd', '❓ Hướng dẫn']].forEach(function (x, i) {
       var b = el('button', { type: 'button', class: i ? '' : 'on' }, [x[1]]); b.dataset.k = x[0];
       b.onclick = function () {
         tabs.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); });

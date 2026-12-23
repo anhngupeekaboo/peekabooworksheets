@@ -20,7 +20,7 @@ th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-ali
 td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
 NAV = [('Home', '../'), ('Teaching Map', './'), ('Kids exercises', '../kids/'), ('Teachers', '../giaovien/')]
-BOO = '../cambridge/assets/mascot/glasses.png'
+BOO = '../theme/boo/plan.png'
 FOOT = '''<footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>'''
 
 
@@ -47,7 +47,7 @@ def head(n, title, sub):
     return (f'<tr><td class=h1 colspan={n}><div><img class=lg src="{IMG}logo.jpg" alt="Peekaboo"><span class=t>{title}<small>{sub}</small></span></div></td></tr>')
 
 
-UNIT_DAYS = {'MOVERS A1': ('MOVERS A', 1, 15), 'MOVERS A2': ('MOVERS A', 16, 30), 'MOVERS B1': ('MOVERS B', 1, 15), 'MOVERS B2': ('MOVERS B', 16, 30), 'MOVERS C1': ('MOVERS C', 1, 15), 'MOVERS C2': ('MOVERS C', 16, 30)}  # Unit → (cấp, Day đầu, Day cuối), theo checklist TEACHING AIDS
+UNIT_DAYS = {'MOVERS A1': ('MOVERS A', 1, 15), 'MOVERS A2': ('MOVERS A', 16, 30), 'MOVERS B1': ('MOVERS B', 1, 15), 'MOVERS B2': ('MOVERS B', 16, 30), 'MOVERS C1': ('MOVERS C', 1, 15), 'MOVERS C2': ('MOVERS C', 16, 30), 'FLYERS A1': ('FLYERS A', 1, 15), 'FLYERS A2': ('FLYERS A', 16, 30), 'FLYERS B1': ('FLYERS B', 1, 15), 'FLYERS B2': ('FLYERS B', 16, 30)}  # Unit → (cấp, Day đầu, Day cuối), theo checklist TEACHING AIDS
 ALIAS = {'PRE STARTERS A|MYMONSTER': 'BODY', 'STARTERS C|CANCANT': 'VERBS'}
 nz = lambda s: re.sub('[^a-z]', '', str(s).lower())
 
