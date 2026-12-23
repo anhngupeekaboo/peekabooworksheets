@@ -19,6 +19,7 @@
     '.pd-tiles button{all:unset;cursor:pointer;border-radius:16px;padding:16px 18px;color:#fff;display:flex;align-items:center;gap:14px;box-shadow:0 6px 16px rgba(15,23,42,.12);transition:transform .1s}' +
     '.pd-tiles button:hover,.pd-tiles button:focus-visible{transform:translateY(-2px);outline:none}.pd-tiles i{font-style:normal;font-size:26px;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0}' +
     '.pd-tiles span{display:flex;flex-direction:column;min-width:0}.pd-tiles small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;opacity:.92}.pd-tiles b{font:900 22px "Baloo 2",sans-serif;line-height:1.2}.pd-tiles em{font-style:normal;font-size:12.5px;opacity:.9}' +
+    '.pd-2l{display:block;text-decoration:none;font-size:.92em;opacity:.95;margin-top:2px}' +
     '.pd-tiles .k1{background:linear-gradient(135deg,#33479C,#6c8cff)}.pd-tiles .k2{background:linear-gradient(135deg,#00a884,#55efc4)}.pd-tiles .k3{background:linear-gradient(135deg,#e17055,#fdcb6e)}.pd-tiles .k4{background:linear-gradient(135deg,#6c5ce7,#a29bfe)}' +
     '.pd-tiles .k5{background:linear-gradient(135deg,#d63031,#ff7675)}.pd-tiles .k6{background:linear-gradient(135deg,#0984e3,#74b9ff)}.pd-tiles .k7{background:linear-gradient(135deg,#636e72,#b2bec3)}.pd-tiles .k8{background:linear-gradient(135deg,#A65F00,#F5931E)}' +
     '.pd-flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}.pd-flt .pill[aria-pressed=true]{background:#33479C;color:#fff}' +
@@ -79,7 +80,8 @@
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
-      b.onclick = function () { m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'hd' ? goHd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? frame(m[0]) : open(m[0]); };
+      /* Cambridge practice, Self-study: bấm là hiện QR + poster; nút ← (shell.js bấm hộ) thì mở lại trang */
+      b.onclick = function (e) { m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'hd' ? goHd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? (e.isTrusted && PKC.shareTool(m[0].replace('../', ''), function () { frame(m[0]); })) || frame(m[0]) : open(m[0]); };
       back.append(b);
     });
     function mark(k) { vp.hidden = k !== 'vp'; kq.hidden = k !== 'kq'; hd.hidden = k !== 'hd'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); if (on && back.scrollWidth > back.clientWidth) back.scrollLeft = b.offsetLeft - 16; }); }
@@ -190,9 +192,18 @@
       var j = D;
       if (j) {
         /* chỉ đếm từ DS HS: lớp có tình trạng NOT, bỏ bé nghỉ, bé học 2 lớp tính 1 lần. Không cộng sĩ số trên lịch dạy: lớp sắp mở gõ sĩ số trước thì các bé đang học khoá hiện tại bị tính 2 lần */
-        var be = {}; j.hs.forEach(function (h) { if (!h.off && /^NOT$/i.test(String(h.ttl || '').trim())) be[String(h.ten).replace(/\s+/g, ' ').trim().toUpperCase()] = 1; });
-        T.hs.querySelector('b').textContent = String(Object.keys(be).length);
-        T.hs.querySelector('em').textContent = 'đang học · theo DS HS';
+        var be = {}, lop = {}, hai = [], tong = 0;   /* tên → các năm sinh: trùng tên mà khác năm sinh là 2 bé khác nhau */
+        j.hs.forEach(function (h) {
+          if (h.off || !/^NOT$/i.test(String(h.ttl || '').trim())) return;
+          var k = String(h.ten).replace(/\s+/g, ' ').trim().toUpperCase(), n = String(h.ns || '').trim(); be[k] = be[k] || {}; if (n) be[k][n] = 1; (lop[k] = lop[k] || {})[h.lop] = h;
+        });
+        Object.keys(be).forEach(function (k) {
+          var nam = Object.keys(be[k]).length, L = Object.keys(lop[k]); tong += Math.max(1, nam);
+          if (nam < 2 && L.length > 1) hai.push((String(lop[k][L[0]].ten).match(/\(([^)]+)\)/) || [0, lop[k][L[0]].ten])[1].trim());
+        });
+        T.hs.querySelector('b').textContent = String(tong);
+        var em = T.hs.querySelector('em'); em.textContent = 'đang học · theo DS HS';
+        if (hai.length) em.append(el('u', { class: 'pd-2l' }, [hai.length + ' bé học 2 lớp' + (hai.length < 4 ? ': ' + hai.join(', ') : '')]));   /* các bé này chỉ tính 1 lần trong tổng */
       } else {
         T.hs.querySelector('em').textContent = err === 'missing name' ? 'Chờ cập nhật Apps Script' : 'Chưa tải được';
       }

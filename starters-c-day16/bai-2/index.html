@@ -89,6 +89,7 @@ svg.lines line{stroke-width:6;stroke-linecap:round}
 .res{margin-top:16px;border:4px solid var(--y2);border-radius:22px;padding:16px}
 @media(max-width:700px){.board{grid-template-columns:minmax(0,1.15fr) 26px minmax(0,1fr)}.wbtn{padding:4px 4px 4px 10px;min-height:76px;font-size:18px}.ibtn{height:76px;min-height:76px}.ibtn img{max-height:66px}.wbtn .snd{min-width:32px;min-height:32px}}
 </style>
+<style>.subbar{position:sticky;bottom:0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;z-index:5;background:linear-gradient(transparent,#fffdf6 35%)}.subbar .btn.sb{background:#1f9d5b;box-shadow:0 4px 0 #14703f}.opt.sel,.wbtn.lk,.ibtn.lk{border-color:#3d8bfd;background:#eaf2ff}.opt.sel .L{background:#3d8bfd;color:#fff}.wbtn.good,.ibtn.good{border-color:#1f9d5b!important;background:#e5f8ee!important}.wbtn.no,.ibtn.no{border-color:#e2475f!important;background:#fde9ec!important}</style>
 </head>
 <body>
 <div class="page">
@@ -100,7 +101,7 @@ svg.lines line{stroke-width:6;stroke-linecap:round}
 </div></header>
 <main class="wrap">
 
-<div class="card" style="padding:10px 14px"><div class="rub" style="padding:8px 14px"><p>🔗 Chạm vào <b>một từ</b> ở cột trái, rồi chạm vào <b>hình đúng</b> ở cột phải · 🔊 nghe từ · <b>2 lượt × 10 từ</b> · hình được <b>đảo thứ tự</b> mỗi lượt.</p></div></div>
+<div class="card" style="padding:10px 14px"><div class="rub" style="padding:8px 14px"><p>🔗 Chạm vào <b>một từ</b> ở cột trái, rồi chạm vào <b>hình đúng</b> ở cột phải · 🔊 nghe từ · <b>2 lượt × 10 từ</b> · hình được <b>đảo thứ tự</b> mỗi lượt · nối xong bấm <b>Submit</b> để chấm.</p></div></div>
 <section class="card">
 <div class="ptabs" id="tabs"><button type="button" data-p="0" class="on">Phần 1 · từ 1–10</button><button type="button" data-p="1">Phần 2 · từ 11–20</button></div>
 <div class="bar"><span id="prog">Đã nối: 0 / 10</span><span id="miss">Sai: 0</span><button class="btn ghost" id="reset" type="button">↺ Làm lại phần này</button></div>
@@ -136,45 +137,45 @@ const beep=ok=>{try{actx=actx||new AC();const t=actx.currentTime;const notes=ok?
 
 const W=[{"w": "train", "img": "../assets/img/train.jpg", "vi": "tàu hỏa", "a": "../assets/audio/w01.mp3"}, {"w": "mirror", "img": "../assets/img/mirror.jpg", "vi": "cái gương", "a": "../assets/audio/w02.mp3"}, {"w": "balloon", "img": "../assets/img/balloon.jpg", "vi": "quả bóng bay", "a": "../assets/audio/w03.mp3"}, {"w": "trousers", "img": "../assets/img/trousers.jpg", "vi": "cái quần dài", "a": "../assets/audio/w04.mp3"}, {"w": "house", "img": "../assets/img/house.jpg", "vi": "ngôi nhà", "a": "../assets/audio/w05.mp3"}, {"w": "giraffe", "img": "../assets/img/giraffe.jpg", "vi": "con hươu cao cổ", "a": "../assets/audio/w06.mp3"}, {"w": "zebra", "img": "../assets/img/zebra.jpg", "vi": "con ngựa vằn", "a": "../assets/audio/w07.mp3"}, {"w": "elephant", "img": "../assets/img/elephant.jpg", "vi": "con voi", "a": "../assets/audio/w08.mp3"}, {"w": "crocodile", "img": "../assets/img/crocodile.jpg", "vi": "con cá sấu", "a": "../assets/audio/w09.mp3"}, {"w": "bread", "img": "../assets/img/bread.jpg", "vi": "bánh mì", "a": "../assets/audio/w10.mp3"}, {"w": "chips", "img": "../assets/img/chips.jpg", "vi": "khoai tây chiên", "a": "../assets/audio/w11.mp3"}, {"w": "tomato", "img": "../assets/img/tomato.jpg", "vi": "quả cà chua", "a": "../assets/audio/w12.mp3"}, {"w": "burger", "img": "../assets/img/burger.jpg", "vi": "bánh hamburger", "a": "../assets/audio/w13.mp3"}, {"w": "chair", "img": "../assets/img/chair.jpg", "vi": "cái ghế", "a": "../assets/audio/w14.mp3"}, {"w": "books", "img": "../assets/img/books.jpg", "vi": "những quyển sách", "a": "../assets/audio/w15.mp3"}, {"w": "drawings", "img": "../assets/img/drawings.jpg", "vi": "những bức vẽ", "a": "../assets/audio/w16.mp3"}, {"w": "guitar", "img": "../assets/img/guitar.jpg", "vi": "đàn ghi-ta", "a": "../assets/audio/w17.mp3"}, {"w": "teddy", "img": "../assets/img/teddy.jpg", "vi": "gấu bông", "a": "../assets/audio/w18.mp3"}, {"w": "skateboard", "img": "../assets/img/skateboard.jpg", "vi": "ván trượt", "a": "../assets/audio/w19.mp3"}, {"w": "tennis", "img": "../assets/img/tennis.jpg", "vi": "quần vợt (tennis)", "a": "../assets/audio/w20.mp3"}];
 
+const send=(s,t,el)=>{try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{el,label:document.title.split(' · ')[0],stage:'final',score:s,total:t}}))}catch(e){}};
 const COLS=['#ff8fb1','#4fc3a1','#6b8cff','#ffb84d','#b48cff','#3ab5e6','#ff7a59','#8bc34a','#e86fd3','#f5c400'];
-let P=0,sel=null,pairs={},miss=0,doneP=[false,false],wOrder=[],iOrder=[];
+/* nối và đổi thoải mái ở cả 2 phần, chỉ chấm khi bấm Submit */
+let P=0,sel=null,link={},sent=false,ord=[];
 const au=new Audio();
 const say=i=>{au.pause();au.src=W[i].a;au.play().catch(()=>{})};
-function build(){
- const ids=[...Array(10)].map((_,k)=>P*10+k);
- wOrder=shuffle(ids);iOrder=shuffle(ids);while(iOrder.some((x,k)=>x===wOrder[k])&&Math.random()<.9)iOrder=shuffle(ids);
- pairs={};miss=0;sel=null;
- $('cw').innerHTML=wOrder.map(i=>`<div class="wbtn" role="button" tabindex="0" data-w="${i}"><span>${esc(W[i].w)}</span><button class="snd" type="button" data-say="${i}" aria-label="Nghe ${esc(W[i].w)}">🔊</button></div>`).join('');
- $('ci').innerHTML=iOrder.map(i=>`<button class="ibtn" type="button" data-i="${i}" aria-label="Hình"><img src="${W[i].img}" alt=""></button>`).join('');
- $('res').classList.add('hidden');upd();draw();
- document.querySelectorAll('.ptabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===P));
-}
-function upd(){$('prog').textContent=`Đã nối: ${Object.keys(pairs).length} / 10`;$('miss').textContent=`Sai: ${miss}`}
+const ids=p=>[...Array(10)].map((_,k)=>p*10+k),cnt=p=>ids(p).filter(i=>i in link).length;
+const bar=document.createElement('div');bar.className='subbar';bar.innerHTML='<button class="btn sb" type="button"></button>';$('board').after(bar);const sb=bar.firstChild;$('miss').hidden=true;
+function fresh(){link={};sent=false;sel=null;ord=[0,1].map(p=>{const w=shuffle(ids(p));let im=shuffle(ids(p));while(im.some((x,k)=>x===w[k])&&Math.random()<.9)im=shuffle(ids(p));return{w,im}});$('res').classList.add('hidden');build()}
+function build(){sel=null;
+ $('cw').innerHTML=ord[P].w.map(i=>`<div class="wbtn" role="button" tabindex="0" data-w="${i}"><span>${esc(W[i].w)}</span><button class="snd" type="button" data-say="${i}" aria-label="Nghe ${esc(W[i].w)}">🔊</button></div>`).join('');
+ $('ci').innerHTML=ord[P].im.map(i=>`<button class="ibtn" type="button" data-i="${i}" aria-label="Hình"><img src="${W[i].img}" alt=""></button>`).join('');
+ document.querySelectorAll('.ptabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===P));upd()}
+const wEl=i=>document.querySelector(`.wbtn[data-w="${i}"]`),iEl=i=>document.querySelector(`.ibtn[data-i="${i}"]`);
+function upd(){const n=cnt(0)+cnt(1);$('prog').textContent=`Đã nối: ${cnt(P)} / 10`;sb.textContent=sent?'↺ Làm lại':`✅ Submit (${n}/20)`;$('reset').hidden=sent;
+ document.querySelectorAll('.ptabs button').forEach(b=>b.classList.toggle('done',cnt(+b.dataset.p)===10));
+ document.querySelectorAll('.wbtn,.ibtn').forEach(e=>{e.classList.remove('lk','good','no');e.style.borderColor=''});
+ ids(P).forEach(w=>{if(!(w in link))return;const a=wEl(w),b=iEl(link[w]),c=COLS[w%10];[a,b].forEach(e=>{if(sent)e.classList.add(link[w]===w?'good':'no');else{e.classList.add('lk');e.style.borderColor=c}})});draw()}
 function draw(){const svg=$('lines'),r=$('board').getBoundingClientRect(),z=r.width/$('board').offsetWidth||1;let h='';
- Object.entries(pairs).forEach(([w,c])=>{const a=document.querySelector(`.wbtn[data-w="${w}"]`).getBoundingClientRect(),b=document.querySelector(`.ibtn[data-i="${w}"]`).getBoundingClientRect();
-  h+=`<line x1="${(a.right-r.left)/z}" y1="${(a.top+a.height/2-r.top)/z}" x2="${(b.left-r.left)/z}" y2="${(b.top+b.height/2-r.top)/z}" stroke="${COLS[c]}"/><circle cx="${(a.right-r.left)/z}" cy="${(a.top+a.height/2-r.top)/z}" r="7" fill="${COLS[c]}"/><circle cx="${(b.left-r.left)/z}" cy="${(b.top+b.height/2-r.top)/z}" r="7" fill="${COLS[c]}"/>`});
+ ids(P).forEach(w=>{if(!(w in link))return;const a=wEl(w).getBoundingClientRect(),b=iEl(link[w]).getBoundingClientRect(),c=sent?(link[w]===w?'#1f9d5b':'#e2475f'):COLS[w%10],x1=(a.right-r.left)/z,y1=(a.top+a.height/2-r.top)/z,x2=(b.left-r.left)/z,y2=(b.top+b.height/2-r.top)/z;
+  h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/><circle cx="${x1}" cy="${y1}" r="7" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="7" fill="${c}"/>`});
  svg.innerHTML=h}
 addEventListener('resize',draw);try{new ResizeObserver(draw).observe($('board'))}catch(e){}
-function pick(el){if(el.classList.contains('matched'))return;
- const isW=el.classList.contains('wbtn');
- if(sel&&sel.classList.contains('wbtn')===isW){sel.classList.remove('sel');}
- else if(sel){const w=isW?el:sel,im=isW?sel:el;check(w,im);return}
- sel=el;el.classList.add('sel');if(isW)say(+el.dataset.w)}
-function check(w,im){const wi=+w.dataset.w,ii=+im.dataset.i;w.classList.remove('sel');im.classList.remove('sel');sel=null;
- if(wi===ii){const c=Object.keys(pairs).length%COLS.length;pairs[wi]=c;[w,im].forEach(e=>{e.classList.add('matched');e.style.borderColor=COLS[c];e.style.background=COLS[c]+'22'});beep(1);say(wi);upd();draw();
-  if(Object.keys(pairs).length===10)finish()}
- else{miss++;beep(0);[w,im].forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')});upd()}}
-function finish(){doneP[P]=true;document.querySelector(`.ptabs button[data-p="${P}"]`).classList.add('done');confetti();
- const st=miss===0?3:miss<=3?2:1;
- $('res').innerHTML=`<div class="score"><div class="big" style="--p:100"><div>10/10<small>đã nối</small></div></div><div><p class="big-msg">${miss===0?'Tuyệt vời! Không sai câu nào! 🌟':miss<=3?'Giỏi lắm! 👏':'Hoàn thành rồi! Cố gắng lần sau ít sai hơn nhé 💪'}</p><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="chips"><span class="chip n">Phần ${P+1}</span><span class="chip ${miss?'bad':'ok'}">Số lần sai: ${miss}</span></div>${P===0?'<button class="btn" type="button" id="toP2">Sang Phần 2 ▶</button>':doneP[0]?'<p>🎉 Em đã hoàn thành cả 2 phần!</p>':'<button class="btn" type="button" id="toP1">◀ Làm Phần 1</button>'} <button class="btn ghost" type="button" id="again">↺ Làm lại</button></div></div>`;
- $('res').classList.remove('hidden');$('res').scrollIntoView({behavior:'smooth',block:'center'});
- const t2=$('toP2')||$('toP1');t2&&(t2.onclick=()=>{P=1-P;build();window.scrollTo({top:0,behavior:'smooth'})});$('again').onclick=build}
+function pick(el){if(sent)return;const isW=el.classList.contains('wbtn');
+ if(sel&&sel.classList.contains('wbtn')!==isW){const w=+(isW?el:sel).dataset.w,im=+(isW?sel:el).dataset.i;sel.classList.remove('sel');sel=null;
+  Object.keys(link).forEach(k=>{if(link[k]===im)delete link[k]});link[w]=im;if(isW)say(w);upd();return}
+ if(sel)sel.classList.remove('sel');sel=el;el.classList.add('sel');if(isW)say(+el.dataset.w)}
+function submit(){const n=cnt(0)+cnt(1);
+ if(n<20){if(cnt(P)===10){P=1-P;build()}toast(`Em còn ${20-n} từ chưa nối nhé!`);$('board').scrollIntoView({behavior:'smooth',block:'start'});return}
+ sent=true;const all=[...ids(0),...ids(1)],bad=all.filter(i=>link[i]!==i),s=20-bad.length,p=s*5,st=p>=90?3:p>=60?2:1;upd();
+ $('res').innerHTML=`<div class="score"><div class="big" style="--p:${p}"><div>${s}/20<small>nối đúng</small></div></div><div><p class="big-msg">${p===100?'Tuyệt vời! Đúng hết rồi! 🌟':p>=60?'Giỏi lắm! 👏':'Hoàn thành rồi! Cùng làm lại nhé 💪'}</p><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="chips">${bad.map(i=>`<span class="chip bad">✘ ${esc(W[i].w)} = ${esc(W[i].vi)}</span>`).join('')||'<span class="chip ok">✔ 20 từ đúng</span>'}</div></div></div>`;
+ $('res').classList.remove('hidden');$('res').scrollIntoView({behavior:'smooth',block:'center'});if(p>=60)confetti();beep(p>=60);send(s,20,$('board'))}
 $('board').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(+s.dataset.say);return}const el=e.target.closest('.wbtn,.ibtn');if(el)pick(el)});
 $('board').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('wbtn')){e.preventDefault();pick(e.target)}});
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){P=+b.dataset.p;build()}};
-$('reset').onclick=build;
+$('reset').onclick=()=>{ids(P).forEach(i=>delete link[i]);build()};
+sb.onclick=()=>{if(sent){P=0;fresh();scrollTo({top:0,behavior:'smooth'})}else submit()};
 document.fonts&&document.fonts.ready.then(draw);
-build();
+fresh();
 
 }
 </script>

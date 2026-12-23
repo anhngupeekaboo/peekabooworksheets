@@ -79,6 +79,8 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
   Speakable, **không thu âm** (`kids/_src/nospeak.py`): Pre Starters trở lên điền chữ cái còn thiếu / xếp từ thành câu
   (`build`), TinyKids và SuperKids A nghe rồi chọn ✔/✘ (`yesno`), SmartKids nghe rồi chạm tranh theo thứ tự (`hear`).
   Day cuối mỗi Unit có thêm bài thuyết trình cùng kiểu. Chỉ trang Shadowing trong `noidung/` còn thu âm.
+- **Submit:** mọi dạng bài trong `sk.js` có nút `✅ Submit (đã làm/tổng)`; bé chọn và đổi thoải mái, chỉ chấm sau khi bấm Submit.
+  Dạng mới dùng hàm `pager()` để có sẵn ◀ ▶ và Submit; không chấm ngay khi chạm. Starters C Day 15–24 theo cùng cách.
 - **Khoá theo Day** (`theme/theme.js`, `lock`): học sinh mở link Day nào thì chỉ xem Day đó và các Day trước, không có nút
   sang Day sau. Giáo viên (🔑) và văn phòng thấy đủ. Đây là ẩn giao diện, không phải bảo mật.
 - Nút **📄 Tải PDF bài tập in** trên trang Day: PDF A4 khung Peekaboo (header, footer,
@@ -129,6 +131,7 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 **Lộ trình KET, PET 2026 (Prepare, lộ trình cũ):** thư mục `ket-a-2026-day…` đến `pet-c-2026-day…`, lesson plan `lesson-plan/<cấp>-2026.html`, nhãn xám 2026 trên thẻ cấp độ và thẻ lớp (danh sách lớp: `Y26` trong `giaovien/cls.js`). Cách dựng: `tools/prepare2026/README.md`.
 
 **Trang lesson plan của Flyers C, GRF, KET, PET A** sinh từ `python3 kids/_src/lpweb_extra.py`. Script tìm thư mục theo tiền tố của cấp (`grf-movers-a-day…`); Day nằm ở thư mục tên khác phải khai trong `EXTRA`, bài chỉ gửi sau khi thi thì khai trong `AFTER`. Nút Lesson plan trên thẻ lớp chỉ hiện cho cấp có trong `LPW` (`giaovien/index.html`).
+- Link Mock Test trong lesson plan: khai báo Day → số đề ở `kids/_src/mock.py` (chỉ link, không bao giờ ghi mật khẩu), rồi chạy lại `python3 kids/_src/lpweb.py`.
 
 **Link lesson plan** không ghi trong repo (repo công khai), chỉ ở tab "📚 Lesson plan" của file bảo mật. Dòng ghi đúng tên lớp (vd `GRF MOVERS B32`) được ưu tiên hơn dòng cấp độ.
 

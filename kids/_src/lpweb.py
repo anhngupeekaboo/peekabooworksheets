@@ -3,7 +3,7 @@ Dữ liệu: kids/_src/levels/<slug>.json (Day, tên bài), trang Day đã sinh 
 Chạy: python3 kids/_src/lpweb.py"""
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import slides
+import mock, slides
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E_ = html.escape
 # link sheet lesson plan không để ở đây (repo công khai): giáo viên mở từ cổng, lấy từ file bảo mật
@@ -38,7 +38,7 @@ if (window === window.top) (function () {
 
 def page(title, body, css=''):
     nav = ''.join(f'<a{''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
-    return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../assign/gate.js?v=1"></script>'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
             f'<link rel="stylesheet" href="../theme/cam.css?v=4">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
@@ -162,7 +162,10 @@ def build():
             pdf = f'{slug}-day{d["day"]}.pdf'; pdf = f'<a href="{base}{pdf}">PDF to print</a>' if os.path.exists(os.path.join(ROOT, rel, pdf)) else ''
             ls = ''.join(f'<li>{E_(b)} – {E_(n)}</li>' for b, n in names)
             rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
-                     f'<td class=new><a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul>{pdf}</td></tr>')
+                     f'<td class=new>{mock.links(slug, int(d["day"].split("-")[0]))}<a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul>{pdf}</td></tr>')
+        shown = {int(d['day'].split('-')[0]) for d in days}
+        for n in sorted(set(mock.MOCK.get(slug, {})) - shown):  # Day thi không có bài online
+            rows += f'<tr><td class=day>DAY<br>{n}</td><td><b>{E_(mock.MOCK[slug][n][0][0])}</b></td><td class=pre>—</td><td>—</td><td class=new>{mock.links(slug, n)}</td></tr>'
         body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Lesson plan</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a></div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
@@ -179,9 +182,9 @@ def build():
             '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../tong/?next=map">Center login</a></div></div>'
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
-            '<script src="../giaovien/cls.js?v=15"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
+            '<script src="../giaovien/cls.js?v=18"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
             'var o=0;try{o=sessionStorage.getItem("pk-office")}catch(e){}var a=document.getElementById("acc");if(o){a.textContent=/Tổng/.test(o)?"Dashboard":"Office";a.href="../tong/"}})()</script>')
-    h = page('Teaching Map', body).replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">' + GATE, 1).replace('<script src="../assign/assign.js" defer></script>', '<script src="../assign/shell.js?v=6"></script><script src="../assign/assign.js" defer></script>', 1)
+    h = page('Teaching Map', body).replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1">' + GATE, 1).replace('<script src="../assign/assign.js" defer></script>', '<script src="../assign/shell.js?v=7"></script><script src="../assign/assign.js" defer></script>', 1)
     open(os.path.join(out, 'index.html'), 'w').write(h)
     print('ok', len(LEVELS), 'levels')
 

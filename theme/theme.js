@@ -76,6 +76,8 @@
   var nav = el('nav', '', [], { 'aria-label': 'Main menu' });
   /* học sinh không có đường về trang chủ web: bỏ nút Home, logo dẫn về Day (trang bài) hoặc đứng yên */
   /* thanh trên: không còn nút Home / All levels / My homework (theo yêu cầu), chỉ còn ảnh của bé */
+  /* danh sách mọi cấp độ (kids/) chỉ dành cho tài khoản Peekaboo (assign/gate.js): học sinh không có link sang đó */
+  if (!staff && kind === 'list' && lvl) [].forEach.call(top.querySelectorAll('.cr a[href="../"]'), function (a) { a.replaceWith(document.createTextNode(a.textContent)); });
   var head = el('header', 'pk-h', el('div', 'pk-w', [el('a', 'pk-logo', el('img', '', [], { src: SITE + 'assets/home/logo.png', alt: 'Anh Ngữ Peekaboo', width: 440, height: 99 }), staff ? { href: SITE } : kind === 'ex' ? { href: '../' } : {}), nav]));
 
   var txt = top.querySelector('.t'), stars = top.querySelector('.stars'), h1 = txt.querySelector('h1');

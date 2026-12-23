@@ -5,7 +5,7 @@
 if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) location.replace('/peekaboooffice/' + location.search + location.hash);</script>
 <title>Office · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=5"><style>.bar1 .wr{flex-wrap:nowrap}.bar1 .logo{flex:none}.bar1 nav{flex-wrap:wrap!important;gap:2px 2px}.bar1 nav a{flex:none;white-space:nowrap;font-size:15px;padding:6px 10px}@media(max-width:900px){.bar1 .wr{flex-wrap:wrap}}.rcd{width:min(1100px,96vw);height:92vh;max-height:none;padding:0;border:0;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px #0004}.rcd::backdrop{background:#0006}.rcd iframe{width:100%;height:100%;border:0;display:block}.rcd .rcx{position:absolute;top:10px;right:14px;z-index:2}</style><script src="../assign/print-lock.js?v=1"></script></head><body>
-<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a class="on" href="./">Office</a><a href="lotrinh.html">🎯 Lộ trình của bé</a><a href="../lesson-plan/">📚 Lesson plan</a><a href="../">🎓 Cambridge practice</a><a href="../goc-tu-hoc/">🏡 Self-study at home</a></nav></div></header>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a href="../">Home</a><a class="on" href="./">Office</a><a href="lotrinh.html">🎯 Lộ trình của bé</a><a href="../" data-share="">🎓 Cambridge practice</a><a href="../goc-tu-hoc/" data-share="goc-tu-hoc/">🏡 Self-study at home</a></nav></div></header>
 <div id="app">
 <section class="hero"><div class="wr">
  <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Peekaboo <span>Office</span></h1><p class="chip">Classes, homework and printing</p></div>
@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../giaovien/cls.js?v=17"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=6"></script><script src="board.js?v=1"></script>
+<script src="../giaovien/cls.js?v=19"></script><script src="../assign/teach.js?v=2"></script><script src="../assign/shell.js?v=7"></script><script src="board.js?v=1"></script>
 <script src="../office/pnx.js?v=2"></script>
 <script src="ten-vp.js?v=1"></script><script src="center.js?v=11"></script>
 <script src="kq.js?v=1"></script><script src="huong-dan.js?v=2"></script>
@@ -91,7 +91,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       teachers.filter(function (x) { return t == null || x === t; }).forEach(function (x) {
         var mine = all.filter(function (c) { return x ? c.gv === x : teachers.indexOf(c.gv) < 0; });
         list.append(el('section', { class: 'tg' }, [el('h2', {}, [x || 'No teacher yet', el('small', {}, [mine.length + (mine.length === 1 ? ' class' : ' classes')])]),
-          el('div', { class: 'cls' }, mine.map(function (c) { return PKC.card(c, PKC.isEnded(c) ? [reportBtn(c), PKPnxTag(c)] : [assignBtn(c, days), reportBtn(c)]); }))]));
+          el('div', { class: 'cls' }, mine.map(function (c) { return PKC.card(c, PKC.isEnded(c) ? [planBtn(c), reportBtn(c), PKPnxTag(c)] : [planBtn(c), assignBtn(c, days), reportBtn(c)]); }))]));
       });
     }
     [null].concat(teachers).forEach(function (t) {
@@ -99,7 +99,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       b.onclick = function () { pick(t); }; flt.append(b);
     });
     /* giống Dashboard: lớp hôm nay theo ca ở trên, các lớp còn lại theo cô ở dưới, màu pastel theo cô */
-    PKBoard(list, all, { teachers: teachers.filter(Boolean), extra: function (c) { return PKC.isEnded(c) ? [reportBtn(c), PKPnxTag(c)] : [assignBtn(c, days), reportBtn(c)]; } });
+    PKBoard(list, all, { teachers: teachers.filter(Boolean), extra: function (c) { return PKC.isEnded(c) ? [planBtn(c), reportBtn(c), PKPnxTag(c)] : [planBtn(c), assignBtn(c, days), reportBtn(c)]; } });
   }
 
   /* 📤 Giao bài */
@@ -117,6 +117,11 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       document.body.append(d); d.showModal();
     };
     return a;
+  }
+  /* 📚 Lesson plan của cấp độ, giống ô lớp ở trang giáo viên */
+  function planBtn(c) {
+    var lv = c.level || slugOf(c).replace(/-/g, ' ').toUpperCase(), u = PKC.planOf(lv, c);
+    return u ? el('a', { class: 'pill solid', href: u }, ['Lesson plan ' + lv + (PKC.old(c) ? ' (new 30-day)' : PKC.y26(c) ? ' (2026)' : '')]) : el('span', { class: 'no' }, ['No lesson plan yet for ' + lv]);
   }
   function assignBtn(c, days) {
     var b = el('button', { class: 'pill solid', type: 'button' }, ['Assign homework']);
@@ -156,6 +161,10 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     dlg.showModal();
   }
 
+  /* Cambridge practice, Self-study trên thanh công cụ: hiện ngay QR + poster, không qua trang đó */
+  [].forEach.call(document.querySelectorAll('header nav a[data-share]'), function (a) {
+    a.onclick = function (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); PKC.shareTool(a.dataset.share, function () { window.PKShell ? PKShell.open(a.href) : location.assign(a.href); }); };
+  });
   document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); login(acc.value, pw.value.trim()); });
 
   /* mở trong Peekaboo Dashboard: trang tổng gửi phiên Tổng (chỉ trong bộ nhớ) để vào thẳng, không hỏi mật khẩu */

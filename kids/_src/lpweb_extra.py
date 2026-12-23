@@ -4,7 +4,7 @@ Không đọc file lesson plan gốc (có mật khẩu mock test / tài khoản)
 Chạy: python3 lpweb_extra.py <thư mục chứa video-scripts-*.json>"""
 import glob, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import slides
+import mock, slides
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 E = html.escape
 LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file video, nhóm
@@ -120,6 +120,22 @@ def days_of(prefixes):
     return sorted(out, key=lambda x: (x['p'], x['n'], x['dir']))
 
 
+def add_mock(slug, D, pre):
+    """thêm dòng cho Day có mock test mà chưa có bài online"""
+    for p in (pre if len(pre) > 1 else [D[0]['p'] if D else '']):
+        unit = next((d['unit'] for d in D if d['p'] == p), '')
+        for n, ts in mock.MOCK.get(slug, {}).items():
+            if not any(d['p'] == p and d['n'] == n for d in D):
+                D.append({'dir': None, 'n': n, 'h1': f'Day {n} · {ts[0][0]}', 'ex': [], 'unit': unit, 'p': p})
+    return sorted(D, key=lambda x: (x['p'], x['n']))
+
+
+def day_label(d):
+    t = d['h1'].split('·')[0].strip()
+    if not t.lower().startswith('day') and d['dir']: t = 'Day ' + re.search(r'-day([\d-]+)', d['dir']).group(1).replace('-', '–')
+    return t.replace('Day', 'DAY')
+
+
 def videos(src):
     V = []
     for f in sorted(glob.glob(os.path.join(src, 'video-scripts-*.json'))):
@@ -150,14 +166,16 @@ def count(D): return len({(d['p'], d['dir'] if d['p'] else d['n']) for d in D if
 def page(slug, name, D, VV):
     rows = ''
     last = None
+    done = set()  # Day có nhiều trang bài: link mock test chỉ hiện một lần
     for d in D:
+        k = (d['p'], d['n']); mk = '' if k in done else mock.links(slug, d['n']); done.add(k)
         if d['unit'] and d['unit'] != last:
             rows += f'<tr><td class=unit colspan=3>{E(name)} · {E(d["unit"])}</td></tr>'; last = d['unit']
         ex = ''.join(f'<li><a href="../{d["dir"]}/{a}" target=_blank rel=noopener>{E(t)}</a></li>' for a, t in d['ex'])
-        rows += (f'<tr><td class=day>{E(d["h1"].split("·")[0].replace("Day", "DAY").strip())}</td><td>{E(d["h1"])}</td>'
-                 + ('<td>' + ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER else '')
+        rows += (f'<tr><td class=day>{E(day_label(d))}</td><td>{E(d["h1"])}</td>'
+                 + ('<td>' + mk + ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER else '')
                     + (f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>' if d['dir'].startswith('movers-b3-') else '')
-                    + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Open Day page</a><ol class=ls>{ex}</ol></td></tr>' if d['dir'] else '<td>–</td></tr>'))
+                    + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Open Day page</a><ol class=ls>{ex}</ol></td></tr>' if d['dir'] else f'<td>{mk or "–"}</td></tr>'))
     if not rows: rows = '<tr><td colspan=3><p>Online exercises for this level are being added.</p></td></tr>'
     vrows, lastu = '', None
     for i, v in enumerate(VV, 1):
@@ -189,6 +207,7 @@ def build(src):
     for slug, name, pre, lv, grp in LEVELS:
         D = days_of(pre)
         if slug in EXTRA: D = sorted([dict(d, p='') for d in D] + extra_days(slug), key=lambda x: x['n'])
+        D = add_mock(slug, D, pre)
         dup = {d['dir'] for d in D if d['dir'] and sum(e['dir'] == d['dir'] for e in D) > 1}
         if dup: raise SystemExit(f'{slug}: trùng {dup}')
         VV = [v for v in V if v['lv'] == lv]
@@ -200,7 +219,7 @@ def build(src):
                 if not d['ex']: raise SystemExit(f'{d["dir"]}: không thấy bài nào')
                 if hw: days26[slug].append({'d': re.match(r'Day ([\d–-]+)', d['h1'])[1].replace('–', '-'), 't': d['h1'], 'ex': [t for _, t in hw], 'p': p})
         open(os.path.join(ROOT, 'lesson-plan', slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV))
-        cards.setdefault(grp, []).append(f'<div class="c">{Y26 if is26(slug) else ""}<h3>{E(name)}</h3><p>{(str(count(D)) + " Days") if D else ""}{" · Prepare" if is26(slug) else (" · " if D else "") + str(len(VV)) + " sample videos"}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
+        cards.setdefault(grp, []).append(f'<div class="c">{Y26 if is26(slug) else ""}<h3>{E(name)}</h3><p>{(str(count(D)) + " Days") if count(D) else ""}{" · Prepare" if is26(slug) else (" · " if count(D) else "") + str(len(VV)) + " sample videos"}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
         print(slug, count(D), 'days', len(VV), 'videos')
     ip = os.path.join(ROOT, 'lesson-plan', 'index.html'); s = open(ip, encoding='utf-8').read()
     s = re.sub(r'<!--extra-->.*?<!--/extra-->', '', s, flags=re.S)

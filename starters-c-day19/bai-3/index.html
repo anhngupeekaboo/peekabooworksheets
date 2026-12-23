@@ -92,6 +92,7 @@ h2{font:800 23px/1.25 "Baloo 2",sans-serif;color:var(--navy);margin:0 0 10px}
 .msg{min-height:34px;font:800 22px/1.3 "Baloo 2",sans-serif;color:var(--rose)}
 .msg.ok{color:var(--ok)}
 </style>
+<style>.subbar{position:sticky;bottom:0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;z-index:5;background:linear-gradient(transparent,#fffdf6 35%)}.subbar .btn.sb{background:#1f9d5b;box-shadow:0 4px 0 #14703f}.opt.sel,.wbtn.lk,.ibtn.lk{border-color:#3d8bfd;background:#eaf2ff}.opt.sel .L{background:#3d8bfd;color:#fff}.wbtn.good,.ibtn.good{border-color:#1f9d5b!important;background:#e5f8ee!important}.wbtn.no,.ibtn.no{border-color:#e2475f!important;background:#fde9ec!important}</style>
 </head>
 <body>
 <div class="page">
@@ -103,7 +104,7 @@ h2{font:800 23px/1.25 "Baloo 2",sans-serif;color:var(--navy);margin:0 0 10px}
 </div></header>
 <main class="wrap">
 
-<div class="card" style="padding:12px 16px"><div class="rub"><p>🔤 <b>Sắp xếp chữ cái thành từ đúng</b> theo hình. Chạm vào <b>chữ cái</b> để đặt vào ô trống (không cần gõ). Chạm vào ô đã có chữ để lấy chữ ra. Có 10 từ.</p></div></div>
+<div class="card" style="padding:12px 16px"><div class="rub"><p>🔤 <b>Sắp xếp chữ cái thành từ đúng</b> theo hình. Chạm vào <b>chữ cái</b> để đặt vào ô trống (không cần gõ). Chạm vào ô đã có chữ để lấy chữ ra. Có 10 từ. Làm xong bấm <b>Submit</b> để chấm.</p></div></div>
 <section class="card"><div class="game">
 <div class="top2"><span class="lvl" id="lvl">Từ 1 / 10</span><div class="trail" id="trail"></div><span class="lvl" id="pts">⭐ 0</span></div>
 <div class="picbox"><img id="img" alt=""><button class="snd" id="say" type="button" aria-label="Nghe từ">🔊</button></div>
@@ -144,36 +145,33 @@ const beep=ok=>{try{actx=actx||new AC();const t=actx.currentTime;const notes=ok?
 
 const W=[{"w": "cake", "img": "../assets/img/cake.jpg", "vi": "bánh ngọt", "a": "../assets/audio/w-cake.mp3"}, {"w": "meat", "img": "../assets/img/meat.jpg", "vi": "thịt", "a": "../assets/audio/w-meat.mp3"}, {"w": "onion", "img": "../assets/img/onion.jpg", "vi": "củ hành", "a": "../assets/audio/w-onion.mp3"}, {"w": "banana", "img": "../assets/img/banana.jpg", "vi": "quả chuối", "a": "../assets/audio/w-banana.mp3"}, {"w": "pineapple", "img": "../assets/img/pineapple.jpg", "vi": "quả dứa", "a": "../assets/audio/w-pineapple.mp3"}, {"w": "ruler", "img": "../assets/img/ruler.jpg", "vi": "thước kẻ", "a": "../assets/audio/w-ruler.mp3"}, {"w": "goats", "img": "../assets/img/goats.jpg", "vi": "những con dê", "a": "../assets/audio/w-goats.mp3"}, {"w": "apple", "img": "../assets/img/apple.jpg", "vi": "quả táo", "a": "../assets/audio/w-apple.mp3"}, {"w": "shop", "img": "../assets/img/shop.jpg", "vi": "cửa hàng", "a": "../assets/audio/w-shop.mp3"}, {"w": "trees", "img": "../assets/img/trees.jpg", "vi": "cây", "a": "../assets/audio/w-trees.mp3"}];
 
-let k=0,pts=0,fill=[],tiles=[],tries=0,hints=0,locked=false;const res=[];
+const send=(s,t,el)=>{try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{el,label:document.title.split(' · ')[0],stage:'final',score:s,total:t}}))}catch(e){}};
+/* xếp chữ và đổi thoải mái, qua lại giữa các từ, chỉ chấm khi bấm Submit */
+let k=0,S=[],sent=false;
 const au=new Audio();const say=()=>{au.pause();au.src=W[k].a;au.play().catch(()=>{})};
-function load(){const w=W[k].w.toUpperCase();locked=false;tries=0;hints=0;
- let t=shuffle(w.split(''));let g=0;while(t.join('')===w&&g++<20)t=shuffle(w.split(''));
- tiles=t.map((c,i)=>({c,i,used:false}));fill=Array(w.length).fill(null);
- $('img').src=W[k].img;$('img').alt='';$('vi').textContent='🇻🇳 '+W[k].vi;$('msg').textContent='';$('msg').className='msg';
- $('lvl').textContent=`Từ ${k+1} / ${W.length}`;$('next').classList.add('hidden');$('hint').disabled=false;$('clr').disabled=false;
- $('trail').innerHTML=W.map((_,i)=>`<i class="${i<k?'ok':i===k?'cur':''}">${i<k?'⭐':i+1}</i>`).join('');
- paint()}
-function paint(){const w=W[k].w;
- $('slots').className='slots';$('slots').innerHTML=fill.map((f,i)=>`<button class="slot${f!==null?' f':''}" type="button" data-s="${i}" aria-label="Ô ${i+1}">${f!==null?tiles[f].c:''}</button>`).join('');
- $('tiles').innerHTML=tiles.map((t,i)=>`<button class="tile${t.used?' used':''}" type="button" data-t="${i}">${t.c}</button>`).join('')}
-$('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||locked)return;const i=+b.dataset.t;const s=fill.indexOf(null);if(s<0)return;fill[s]=i;tiles[i].used=true;paint();if(!fill.includes(null))check()};
-$('slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||locked)return;const s=+b.dataset.s;if(fill[s]===null||b.dataset.h)return;if(s<hints)return;tiles[fill[s]].used=false;fill[s]=null;paint()};
-function check(){const w=W[k].w.toUpperCase(),got=fill.map(f=>tiles[f].c).join('');
- if(got===w){locked=true;const st=Math.max(1,3-tries-hints);pts+=st;res.push({w:W[k].w,st});$('pts').textContent='⭐ '+pts;$('slots').classList.add('ok');$('msg').textContent=['','Đúng rồi! 👍','Giỏi quá! 👏','Xuất sắc! 🌟'][st]+' '+W[k].w;$('msg').className='msg ok';beep(1);setTimeout(say,350);confetti();
-  $('hint').disabled=true;$('clr').disabled=true;
-  if(k<W.length-1){$('next').classList.remove('hidden');$('next').focus()}else setTimeout(finish,1400)}
- else{tries++;locked=true;$('slots').classList.add('bad');$('slots').classList.remove('shake');void $('slots').offsetWidth;$('slots').classList.add('shake');$('msg').textContent='Chưa đúng, thử lại nhé! 🙈';beep(0);
-  setTimeout(()=>{for(let s=hints;s<fill.length;s++){if(fill[s]!==null){tiles[fill[s]].used=false;fill[s]=null}}locked=false;paint()},900)}}
-$('clr').onclick=()=>{if(locked)return;for(let s=hints;s<fill.length;s++){if(fill[s]!==null){tiles[fill[s]].used=false;fill[s]=null}}paint()};
-$('hint').onclick=()=>{if(locked)return;const w=W[k].w.toUpperCase();if(hints>=w.length-1){toast('Em tự làm chữ cuối nhé!');return}
- for(let s=hints;s<fill.length;s++){if(fill[s]!==null){tiles[fill[s]].used=false;fill[s]=null}}
- const need=w[hints];const ti=tiles.findIndex(t=>!t.used&&t.c===need);fill[hints]=ti;tiles[ti].used=true;hints++;paint();toast('💡 Chữ cái thứ '+hints+': '+need)};
-$('next').onclick=()=>{k++;load()};
-$('say').onclick=say;
-function finish(){const max=W.length*3,p=Math.round(pts/max*100);
- $('res').innerHTML=`<div class="score"><div class="big" style="--p:${p}"><div>${pts}/${max}<small>ngôi sao</small></div></div><div><p class="big-msg">${p>=90?'Siêu sao chính tả! 🌟':p>=70?'Giỏi lắm! 👏':'Hoàn thành rồi! 💪'}</p><div class="chips">${res.map(r=>`<span class="chip ${r.st===3?'ok':'n'}">${esc(r.w)} ${'⭐'.repeat(r.st)}</span>`).join('')}</div><button class="btn" type="button" id="again">↺ Chơi lại</button></div></div>`;
- $('res').classList.remove('hidden');$('res').scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{k=0;pts=0;res.length=0;$('pts').textContent='⭐ 0';$('res').classList.add('hidden');load()}}
-load();
+const bar=document.createElement('div');bar.className='subbar';bar.innerHTML='<button class="btn ghost" type="button" aria-label="Từ trước">◀</button><button class="btn ghost" type="button" aria-label="Từ sau">▶</button><button class="btn sb" type="button"></button>';
+document.querySelector('.game').append(bar);const [bp,bn,sb]=bar.children;$('next').remove();$('pts').hidden=true;
+const full=i=>!S[i].fill.includes(null),got=i=>S[i].fill.map(f=>f===null?'':S[i].t[f]).join(''),good=i=>got(i)===W[i].w.toUpperCase();
+function fresh(){k=0;sent=false;S=W.map(x=>{const w=x.w.toUpperCase();let t=shuffle(w.split('')),g=0;while(t.join('')===w&&g++<20)t=shuffle(w.split(''));return{t,fill:Array(w.length).fill(null),hints:0}});$('res').classList.add('hidden');load()}
+function load(){$('img').src=W[k].img;$('img').alt='';$('vi').textContent='🇻🇳 '+W[k].vi;$('lvl').textContent=`Từ ${k+1} / ${W.length}`;paint()}
+function paint(){const s=S[k],n=W.filter((_,i)=>full(i)).length;
+ $('trail').innerHTML=W.map((_,i)=>`<i class="${i===k?'cur':full(i)?'ok':''}">${sent?(good(i)?'✔':'✘'):i+1}</i>`).join('');
+ $('slots').className='slots'+(sent?good(k)?' ok':' bad':'');$('slots').innerHTML=s.fill.map((f,i)=>`<button class="slot${f!==null?' f':''}" type="button" data-s="${i}" aria-label="Ô ${i+1}">${f!==null?s.t[f]:''}</button>`).join('');
+ $('tiles').innerHTML=sent?'':s.t.map((c,i)=>`<button class="tile${s.fill.includes(i)?' used':''}" type="button" data-t="${i}">${c}</button>`).join('');
+ $('msg').className='msg'+(sent&&good(k)?' ok':'');$('msg').textContent=!sent?'':good(k)?'✔ Đúng rồi!':'✘ Đáp án: '+W[k].w;
+ $('hint').hidden=$('clr').hidden=sent;bp.disabled=k===0;bn.disabled=k===W.length-1;sb.textContent=sent?'↺ Làm lại':`✅ Submit (${n}/${W.length})`}
+const clear=()=>{const s=S[k];for(let i=s.hints;i<s.fill.length;i++)s.fill[i]=null};
+$('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||sent)return;const s=S[k],i=+b.dataset.t,p=s.fill.indexOf(null);if(p<0||s.fill.includes(i))return;s.fill[p]=i;paint()};
+$('slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||sent)return;const i=+b.dataset.s;if(i<S[k].hints)return;S[k].fill[i]=null;paint()};
+$('clr').onclick=()=>{clear();paint()};
+$('hint').onclick=()=>{const s=S[k],w=W[k].w.toUpperCase();if(s.hints>=w.length-1){toast('Em tự làm chữ cuối nhé!');return}clear();const need=w[s.hints];s.fill[s.hints]=s.t.findIndex((c,i)=>c===need&&!s.fill.includes(i));s.hints++;paint();toast('💡 Chữ cái thứ '+s.hints+': '+need)};
+$('say').onclick=say;bp.onclick=()=>{k--;load()};bn.onclick=()=>{k++;load()};
+sb.onclick=()=>{if(sent){fresh();scrollTo({top:0,behavior:'smooth'});return}
+ const miss=W.map((_,i)=>i).filter(i=>!full(i));if(miss.length){k=miss[0];load();toast(`Em còn ${miss.length} từ chưa xếp xong nhé!`);return}
+ sent=true;paint();const n=W.length,s=W.filter((_,i)=>good(i)).length,p=Math.round(s/n*100);
+ $('res').innerHTML=`<div class="score"><div class="big" style="--p:${p}"><div>${s}/${n}<small>từ đúng</small></div></div><div><p class="big-msg">${p>=90?'Siêu sao chính tả! 🌟':p>=60?'Giỏi lắm! 👏':'Hoàn thành rồi! Cùng làm lại nhé 💪'}</p><div class="chips">${W.map((x,i)=>`<span class="chip ${good(i)?'ok':'bad'}">${good(i)?'✔':'✘ '+esc(got(i).toLowerCase())+' →'} ${esc(x.w)}${S[i].hints?' 💡':''}</span>`).join('')}</div></div></div>`;
+ $('res').classList.remove('hidden');$('res').scrollIntoView({behavior:'smooth',block:'center'});if(p>=60)confetti();beep(p>=60);send(s,n,document.querySelector('.game'))};
+fresh();
 
 }
 </script>

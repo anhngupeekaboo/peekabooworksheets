@@ -53,9 +53,26 @@
     d.addEventListener('close', function () { d.remove(); });
     document.body.appendChild(d); d.showModal();
   }
+  /* poster / slide thuyết trình (noidung/slides/): mở phủ lên trang đang xem, có nút ← Quay lại trong khung; không mở tab mới nên bài đang làm còn nguyên.
+     Nút Back của điện thoại cũng đóng khung. */
+  function slide(a) {
+    var d = document.createElement('dialog'), f = document.createElement('iframe'), pushed = false;
+    d.setAttribute('aria-label', 'Poster, slide'); d.style.cssText = 'border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#eef1f8';
+    f.title = 'Poster, slide'; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; f.style.cssText = 'width:100%;height:100%;border:0;display:block'; f.src = a.href;
+    function pop() { pushed = false; d.close(); }
+    function msg(e) { if (e.source === f.contentWindow && e.data === 'pk-slide-close') d.close(); }
+    d.addEventListener('close', function () {
+      window.removeEventListener('popstate', pop); window.removeEventListener('message', msg); d.remove();
+      if (pushed) history.back();
+    });
+    d.appendChild(f); document.body.appendChild(d); d.showModal();
+    try { history.pushState({ pkSlide: 1 }, ''); pushed = true; } catch (e) {}
+    window.addEventListener('popstate', pop); window.addEventListener('message', msg);
+  }
   document.addEventListener('click', function (e) {
     if (e.button) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    if (/\/noidung\/slides\/\?d=/.test(a.href) && window.HTMLDialogElement && !(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); e.stopImmediatePropagation(); slide(a); return; }
     /* web giáo viên: link Google Docs là phiếu nhận xét để cô nhập, vẫn mở bình thường */
     if (/\/giaovien\//.test(location.pathname) && /docs\.google\.com/.test(a.href)) return;
     var L = list(a); if (!L.length) return;

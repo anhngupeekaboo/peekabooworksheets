@@ -1,0 +1,22 @@
+/* Trang chỉ dành cho tài khoản Peekaboo: Lesson plan (lesson-plan/) và danh sách bài tập mọi cấp độ (kids/).
+   Nạp ở đầu <head>. Tab chưa đăng nhập Giáo viên / Văn phòng / Dashboard thì ẩn nội dung và hiện chỗ chọn nơi đăng nhập.
+   Link bài gửi học sinh (kids/<cấp>/day…/) không nạp file này. Đây là khoá trên giao diện: file vẫn nằm trên web công khai. */
+(function () {
+  function signed() { try { return ['pk-portal', 'pk-office', 'pk-teacher'].some(function (k) { return sessionStorage.getItem(k); }); } catch (e) { return false; } }
+  if (signed()) return;
+  var R = document.documentElement, st = document.createElement('style');
+  st.textContent = 'html.pk-gate{overflow:hidden}html.pk-gate body{visibility:hidden}.pk-gt{visibility:visible;position:fixed;inset:0;z-index:2147483600;overflow:auto;display:flex;background:#FFD204;font:700 17px/1.5 "Nunito",system-ui,sans-serif;color:#22264A}' +
+    '.pk-gt div{margin:auto;width:min(440px,calc(100vw - 32px));box-sizing:border-box;background:#fff;border-radius:28px;padding:28px 24px;text-align:center;box-shadow:0 8px 0 #E0A800}.pk-gt h1{font:800 28px/1.2 "Baloo 2","Nunito",sans-serif;color:#33479C;margin:0 0 6px}.pk-gt p{margin:0 0 16px}' +
+    '.pk-gt a{display:block;margin:10px 0 0;padding:13px 18px;border-radius:99px;background:#33479C;color:#fff;font-weight:800;text-decoration:none}.pk-gt a:focus-visible{outline:3px solid #F7931E;outline-offset:2px}';
+  R.classList.add('pk-gate'); (document.head || R).appendChild(st);
+  function show() {
+    var g = document.createElement('div'), b = document.createElement('div'), h = document.createElement('h1'), p = document.createElement('p');
+    g.className = 'pk-gt'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Đăng nhập');
+    h.textContent = 'Đăng nhập để xem'; p.textContent = 'Trang này dành cho giáo viên và văn phòng Peekaboo.'; b.append(h, p);
+    [['Teacher', '/peekabooteacher/'], ['Office', '/peekaboooffice/'], ['Dashboard', '/peekaboodashboard/?next=map']].forEach(function (x) {
+      var a = document.createElement('a'); a.href = x[1]; a.target = '_top'; a.textContent = x[0]; b.append(a);
+    });
+    g.append(b); document.body.append(g);
+  }
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
