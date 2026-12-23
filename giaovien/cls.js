@@ -119,7 +119,8 @@
   }
   /* trang lesson plan của cấp độ (nút Lesson plan trên ô lớp ở trang giáo viên và văn phòng); '' = cấp độ chưa có trang */
   var LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b', 'flyers-c',
-    'grf-starters-a', 'grf-starters-b', 'grf-starters-c', 'grf-movers-a', 'grf-movers-b', 'grf-movers-c', 'grf-flyers-a', 'grf-flyers-b', 'grf-flyers-c'];
+    'grf-starters-a', 'grf-starters-b', 'grf-starters-c', 'grf-movers-a', 'grf-movers-b', 'grf-movers-c', 'grf-flyers-a', 'grf-flyers-b', 'grf-flyers-c',
+    'ket-a', 'ket-b', 'ket-c', 'grf-ket-a', 'grf-ket-b', 'grf-ket-c', 'pet-a', 'pet-b', 'pet-c'];
   function planOf(level, c) { var g = String(level || '').toLowerCase().trim().replace(/\s+/g, '-'); if (c && y26(c)) return '../lesson-plan/' + g + '-2026.html'; return LPW.indexOf(g) >= 0 ? '../lesson-plan/' + g + '.html' : ''; }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
   var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';

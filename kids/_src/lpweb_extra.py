@@ -1,10 +1,10 @@
 """Trang lesson plan cho các cấp chưa có lesson plan web (GRF, KET, PET, Flyers C):
 bài tập theo Day (lấy từ trang Day đã có trên web) + video mẫu Speaking và script (file video-scripts-*.json).
-Không đọc file lesson plan gốc (có mật khẩu mock test / tài khoản), chỉ dùng nội dung đã công khai trên web.
+KET, GRF KET, PET: bảng đủ 30 buổi theo plans.json (plans_import.py đã bỏ link, mật khẩu của file gốc).
 Chạy: python3 lpweb_extra.py <thư mục chứa video-scripts-*.json>"""
 import glob, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mock, slides
+import lpplan, mock, slides
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 E = html.escape
 LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file video, nhóm
@@ -24,12 +24,15 @@ LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file vide
     ('grf-ket-a', 'GRF KET A', ['grf-ket-a1', 'grf-ket-a2', 'grf-ket-a3'], 'GRF KET A', 'KET'),
     ('grf-ket-b', 'GRF KET B', ['grf-ket-b1', 'grf-ket-b2', 'grf-ket-b3'], 'GRF KET B', 'KET'),
     ('grf-ket-c', 'GRF KET C', ['grf-ket-c1', 'grf-ket-c2', 'grf-ket-c3'], 'GRF KET C', 'KET'),
-    ('pet-a', 'PET A', [], 'PET A', 'PET'),
+    ('pet-a', 'PET A', ['pet-compact-a'], 'PET A', 'PET'),
+    ('pet-b', 'PET B', ['pet-compact-b'], 'PET B', 'PET'),
+    ('pet-c', 'PET C', ['pet-compact-c'], 'PET C', 'PET'),
 ] + [(f'{x}-{l}-2026', f'{x.upper()} {l.upper()}', [f'{x}-{l}-2026'], '-', x.upper()) for x in ('ket', 'pet') for l in 'abc']
 # Lộ trình 2026 = lộ trình KET, PET cũ (giáo trình Prepare, 30 buổi), có nhãn xám "2026". Trang Day sinh từ tools/prepare2026.
 def is26(slug): return slug.endswith('-2026')
 Y26 = '<span class="y26">2026</span>'
 Y26CSS = '.y26{background:#8b8f9c;color:#fff!important;border-radius:99px;padding:3px 12px;font:800 14px/1.4 Nunito,system-ui,sans-serif!important;vertical-align:middle}.c:has(>.y26){position:relative}.c>.y26{position:absolute;top:8px;right:8px;font-size:12px!important;padding:2px 8px}'
+LEVELS_PRE = [(x[0], x[2]) for x in LEVELS]
 # Trang Day đã có trên web nhưng thư mục không theo tiền tố của cấp (soạn trước khi có trang lesson plan).
 # Mỗi dòng: Day trong khoá, thư mục (None = buổi không có bài online), tên hiển thị (None = lấy h1 của trang).
 # GRF Movers B3 đánh số 11-20 trong lesson plan, là Day 21-30 của khoá 30 buổi; không đổi tên thư mục vì link đã gửi.
@@ -47,6 +50,7 @@ EXTRA = {
         + [(str(n + 10), f'movers-b3-day{n}', None) for n in range(11, 19)]
         + [('29', 'movers-b3-day19-listening', None), ('29', 'movers-b3-day19-reading', None), ('30', None, 'Speaking Test 6 · no online worksheet')],
     'grf-movers-c': [(str(n), f'movers-c-day{n:02d}', None) for n in range(1, 30)] + [('30', None, 'Speaking Test 3 · no online worksheet')],
+    'ket-a': [('17-18', 'ket-unit3', None)],
     'ket-c-2026': [('21', 'ket-c-test6', None), ('22', 'ket-c-test6-part2', None), ('23', 'ket-c-test6-part3', None), ('24', 'ket-c-test6-part4', None),
                    ('25', 'ket-c-test6-part5', None), ('26', 'ket-c-test7-reading', None), ('27', 'ket-c-test7-listening', None),
                    ('28', 'ket-c-test8-reading', None), ('29', 'ket-c-test8-listening', None), ('30', None, 'Speaking Test · no online worksheet')],
@@ -61,6 +65,8 @@ AFTER = {'grf-movers-a-day18', 'grf-movers-a-day19', 'movers-day28', 'movers-day
          'movers-b-day19-listening', 'movers-b-day19-reading', 'movers-b3-day19-listening', 'movers-b3-day19-reading',
          'movers-c-day08', 'movers-c-day09', 'movers-c-day18', 'movers-c-day19', 'movers-c-day28', 'movers-c-day29'} \
     | {f'movers-c-day{n}' for n in range(21, 27)} | {f'starters-c-day{n}' for n in range(15, 25)} | {f'flyers-c-day{n}' for n in range(24, 30)}
+# trang Day của lộ trình cũ (Prepare) nằm cùng tiền tố với lộ trình Compact: không đưa vào lesson plan Compact
+SKIP = {f'ket-c-day{n}' for n in range(22, 28)}
 BG = {'GRF': '#E6F4EA', 'KET': '#FDE7EF', 'PET': '#E3F2FB'}
 GROUPS = [('GRF', 'GRF · Flyers C'), ('KET', 'KET'), ('PET', 'PET')]
 
@@ -104,7 +110,7 @@ def extra_days(slug):
         h1, ex = read_day(d) if d else ('', [])
         if d and not ex and not is26(slug): raise SystemExit(f'{d}: không thấy bài nào')
         t = title or re.sub(r'^(GRF Movers B3? · )?(Day [\d–-]+ · )?', '', h1)
-        out.append({'dir': d, 'n': int(day.split('-')[0]), 'h1': f'Day {day} · {t}', 'ex': ex, 'unit': '', 'p': ''})
+        out.append({'dir': d, 'n': int(day.split('-')[0]), 'to': int(day.split('-')[-1]), 'h1': f'Day {day} · {t}', 'ex': ex, 'unit': '', 'p': ''})
     return out
 
 
@@ -113,7 +119,7 @@ def days_of(prefixes):
     for p in prefixes:
         for d in glob.glob(os.path.join(ROOT, p + '-day*')):
             n = os.path.basename(d); f = os.path.join(d, 'index.html')
-            if not os.path.exists(f) or not re.match(re.escape(p) + r'-day\d', n): continue
+            if not os.path.exists(f) or n in SKIP or not re.match(re.escape(p) + r'-day\d', n): continue
             h1, ex = read_day(n)
             m = re.match(r'.*-day(\d+)', n); unit = p.split('-')[-1].upper() if re.search(r'[abc]\d$', p) else ''
             out.append({'dir': n, 'n': int(m.group(1)), 'h1': h1, 'ex': ex, 'unit': unit, 'p': p})
@@ -164,6 +170,7 @@ def count(D): return len({(d['p'], d['dir'] if d['p'] else d['n']) for d in D if
 
 
 def page(slug, name, D, VV):
+    plan = slug in lpplan.PLANS
     rows = ''
     last = None
     done = set()  # Day có nhiều trang bài: link mock test chỉ hiện một lần
@@ -177,6 +184,7 @@ def page(slug, name, D, VV):
                     + (f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>' if d['dir'].startswith('movers-b3-') else '')
                     + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Open Day page</a><ol class=ls>{ex}</ol></td></tr>' if d['dir'] else f'<td>{mk or "–"}</td></tr>'))
     if not rows: rows = '<tr><td colspan=3><p>Online exercises for this level are being added.</p></td></tr>'
+    if plan: rows = lpplan.rows(slug, name, D, len(dict(LEVELS_PRE)[slug]) == 1)
     vrows, lastu = '', None
     for i, v in enumerate(VV, 1):
         if v['unit'] != lastu:
@@ -191,14 +199,19 @@ def page(slug, name, D, VV):
     head = head.replace('<title>FLYERS A – Lesson plan', f'<title>{E(name.upper())} – Lesson plan').replace('<h1>Flyers A</h1>', f'<h1>{E(name)}</h1>')
     head = re.sub(r'<a class="pill" href="../kids/flyers-a/">[^<]*</a>', '', head)
     head = head.replace('</style>', 'details summary{cursor:pointer;font-size:12pt;font-weight:700;color:#b85c00}</style>')
+    if plan: head = head.replace('</style>', lpplan.CSS + '</style>', 1)
     foot = tpl[tpl.index('</table></div></main>') + len('</table></div></main>'):]
-    sub = f'{count(D)} Days online · ' + ('Prepare · 30 lessons' if is26(slug) else f'{len(VV)} sample videos')
+    sub = f'{count(D)} Days online · Prepare · 30 lessons' if is26(slug) else ('30 lessons · ' if plan else f'{count(D)} Days online · ') + (f'{len(VV)} sample videos' if VV or not plan else 'sample videos coming soon')
     if is26(slug): head = head.replace(f'<h1>{E(name)}</h1>', f'<h1>{E(name)} {Y26}</h1>').replace(f'<title>{E(name.upper())}', f'<title>{E(name.upper())} 2026').replace('</style>', Y26CSS + '</style>', 1)
-    return (head + '<main class=frame><div class="lp"><table>'
+    out = (head + '<main class=frame><div class="lp"><table>'
             f'<tr><td class=h1 colspan=3><div><img class=lg src="../superkids/assets/logo-icon.png" alt=""><span class=t>{E(name.upper())} – LESSON PLAN{" " + Y26 if is26(slug) else ""}<small>{sub}</small></span></div></td></tr>'
-            '<tr><td class=h2 colspan=3>ONLINE EXERCISES BY DAY</td></tr><tr><th>DAY</th><th>CONTENT</th><th>WORKSHEETS</th></tr>' + rows +
+            + ('<tr><th>DAY</th><th>LESSON · BOOK PAGES</th><th>GRAMMAR · VOCABULARY</th><th>WORKSHEETS · TESTS</th></tr>' if plan else
+               '<tr><td class=h2 colspan=3>ONLINE EXERCISES BY DAY</td></tr><tr><th>DAY</th><th>CONTENT</th><th>WORKSHEETS</th></tr>') + rows +
             ('' if is26(slug) else '<tr><td class=h2 colspan=3 id="speaking">SPEAKING · SAMPLE VIDEOS</td></tr><tr><th>UNIT</th><th>PART · VIDEO</th><th>SCRIPT</th></tr>' + vrows) +
             '</table></div></main>' + foot)
+    if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
+        out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
+    return out
 
 
 def build(src):
@@ -219,7 +232,7 @@ def build(src):
                 if not d['ex']: raise SystemExit(f'{d["dir"]}: không thấy bài nào')
                 if hw: days26[slug].append({'d': re.match(r'Day ([\d–-]+)', d['h1'])[1].replace('–', '-'), 't': d['h1'], 'ex': [t for _, t in hw], 'p': p})
         open(os.path.join(ROOT, 'lesson-plan', slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV))
-        cards.setdefault(grp, []).append(f'<div class="c">{Y26 if is26(slug) else ""}<h3>{E(name)}</h3><p>{(str(count(D)) + " Days") if count(D) else ""}{" · Prepare" if is26(slug) else (" · " if count(D) else "") + str(len(VV)) + " sample videos"}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
+        cards.setdefault(grp, []).append(f'<div class="c">{Y26 if is26(slug) else ""}<h3>{E(name)}</h3><p>{"30 lessons" if slug in lpplan.PLANS else (str(count(D)) + " Days") if count(D) else ""}{" · Prepare" if is26(slug) else f" · {len(VV)} sample videos" if VV else ""}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
         print(slug, count(D), 'days', len(VV), 'videos')
     ip = os.path.join(ROOT, 'lesson-plan', 'index.html'); s = open(ip, encoding='utf-8').read()
     s = re.sub(r'<!--extra-->.*?<!--/extra-->', '', s, flags=re.S)
