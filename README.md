@@ -25,7 +25,7 @@ Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tậ
 - `theme.css`, `theme.js`: trang làm bài của học sinh, cùng kiểu với cổng giáo viên: thanh logo, khung vàng cong, thẻ nhiều màu, đồi ở cuối trang. `theme.js` còn thêm các nút (chọn bài, bài trước / tiếp, làm lại, về Day, Day trước / sau, nội dung và video từ `noidung/map.json`, mở lại bài được giao; học sinh không có nút sang Day sau Day được gửi)
   và nhớ điểm tốt nhất trên máy của bé (localStorage `pk-best`, không gửi đi đâu). Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
 - `cam.css`: trang chọn cấp độ, bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`), cổng giáo viên và phiếu nhận xét. Theo style trang chủ Cambridge, không dùng `theme.css`/`theme.js`.
-- Chỉ dùng mascot Boo, mỗi dạng bài một dáng, có chuyển động: `img/boo-*.svg`, vẽ bằng `python3 tools/theme/boo.py`. Phong cảnh SVG vẽ bằng `python3 tools/theme/scenery.py`.
+- Chỉ dùng mascot Boo, mỗi trang / dạng bài một dáng theo chủ đề, vẽ bằng `python3 tools/theme/boo.py` (bộ phận ở `boo_lib.py`): `theme/boo/*.png` cho mọi trang, `theme/img/boo-*.svg` có chuyển động cho trang làm bài, kèm các tên file cũ (danh sách COPY). Xem thử: `--xem anh.png [tên dáng]`. Phong cảnh SVG vẽ bằng `python3 tools/theme/scenery.py`.
 - Sau khi sửa: tăng `?v=` ở nơi nạp theme. Trang không muốn dùng theme: `<html data-no-theme>`.
 
 ## Giao bài (assignment mode)
