@@ -66,8 +66,14 @@ h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;color:var(--b);margin:0}
 .mdl .cir:after{content:"";position:absolute;bottom:-20px;left:50%;margin-left:-16px;border:16px solid transparent;border-top:18px solid var(--c);border-bottom:0;z-index:-1}
 .mdl p{margin:14px 0 0;font-weight:800;font-size:14px}.mdl p b{font-size:16px}.mdl .sv{display:inline-block;margin-top:8px;background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:900;color:#00a884}
 @media (max-width:700px){.form{grid-template-columns:1fr}}
-@media print{body{background:#fff}.form,.noprint{display:none!important}.wr{padding:0;max-width:none}.paper{box-shadow:none;margin:0;padding:6mm}@page{size:A4;margin:10mm}
- .t1 td,.mi,.yr{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph,.gt .sg,.gt .bar,.lg span,.t8 td,.mdl,.mdl .cir,.goal,.t1 tr.now td,.t4 td,.lane,.sum div,.cmp{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body{background:#fff}.form,.noprint{display:none!important}.wr{padding:0;max-width:none}.paper{box-shadow:none;margin:0;padding:0;border-radius:0}@page{size:A4;margin:10mm}
+ .t1 td,.mi,.yr{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph,.gt .sg,.gt .bar,.lg span,.t8 td,.mdl,.mdl .cir,.goal,.t1 tr.now td,.t4 td,.lane,.sum div,.cmp{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ /* bản in gọn trong 2 mặt A4 kể cả khi bắt đầu từ TINYKIDS A (42 cấp); mỗi chặng nằm trọn trên một mặt */
+ .ph{padding-bottom:6px;margin-bottom:8px}.ph img.logo{height:36px}.ph h2{font-size:21px;line-height:1.2}.ph img.boo{height:50px}.ph small{font-size:12px}.kid{margin-bottom:6px;font-size:14px;gap:2px 20px}
+ .foot{margin-top:6px;padding-top:5px;font-size:11.5px}.sum{margin-bottom:6px}.sum div{padding:4px 12px;font-size:13px}.sum b{font-size:16px;line-height:1.3}
+ .st{margin:0}.st h3{font-size:16px;line-height:1.2;margin:7px 0 3px}.mi{padding:3px 12px;margin:0 0 4px;font-size:14.5px;line-height:1.4}.mi:before{left:-27px;width:14px;height:14px}.mi .g{padding:1px 9px}.mi.now:after{top:4px;right:230px}
+ .t4{border-spacing:0 3px}.t4 th{padding:2px 8px}.t4 td{padding:3px 8px;font-size:14px;line-height:1.4}.t4 tr.grp td{padding:5px 4px 0;font-size:15.5px;line-height:1.25}
+ .mi,.st,.t4 tr,.t4 tbody,.foot{break-inside:avoid}.st h3,.t4 tr.grp{break-after:avoid}}
 </style><script src="../assign/print-lock.js?v=1"></script></head><body>
 <div class="wr">
  <a class="back noprint" id="bk" href="./" hidden>← Văn phòng</a>
@@ -171,9 +177,9 @@ function drawG(){
   h+='<div class="md">'+ex.map(function(e){var ra=D.fa.filter(function(r){return r.n===e[1]})[0],rb=D.mb[e[1]],c=COL[e[0]],m=mo(rb.d,ra.d);
    return '<div class="mdl" style="--p:'+c[0]+';--q:'+c[1]+';--c:'+c[2]+'"><div class="cir">'+e[0]+'</div><p>🐢 Thường: <b>'+ra.lop+'</b> · '+(ra.d.getMonth()+1)+'/'+ra.d.getFullYear()+'</p><p style="margin-top:4px">🚀 Nhanh: <b>'+rb.lop+'</b> · '+(rb.d.getMonth()+1)+'/'+rb.d.getFullYear()+'</p>'+(m>0?'<span class="sv">Sớm hơn '+m+' tháng</span>':'<span class="sv" style="color:#6b6784">Bằng nhau</span>')+'</div>'}).join('')+'</div>';
  } else if(MAU===4){
-  h+='<table class="t4"><thead><tr><th>Cấp độ</th><th class="A">Lộ trình thường</th><th class="B">Lộ trình nhanh</th></tr></thead><tbody>'+D.A.map(function(g){var c=COL[g[0]];
-   return '<tr class="grp"><td colspan="3" style="color:'+c[2]+'">● '+g[0]+'</td></tr>'+g[1].map(function(r){var b=D.mb[r.n];
-    return '<tr class="'+(r.now?'now':'')+'"><td>'+r.n+(r.now?' <span class="l">đang học</span>':'')+'</td><td class="A"><span class="d">'+vn(r.d)+'</span><span class="l">'+r.lop+'</span></td>'+(b?'<td class="B"><span class="d">'+vn(b.d)+'</span><span class="l">'+b.lop+'</span></td>':'<td class="x">bỏ qua</td>')+'</tr>'}).join('')}).join('')+'</tbody></table>';
+  h+='<table class="t4"><thead><tr><th>Cấp độ</th><th class="A">Lộ trình thường</th><th class="B">Lộ trình nhanh</th></tr></thead>'+D.A.map(function(g){var c=COL[g[0]];
+   return '<tbody><tr class="grp"><td colspan="3" style="color:'+c[2]+'">● '+g[0]+'</td></tr>'+g[1].map(function(r){var b=D.mb[r.n];
+    return '<tr class="'+(r.now?'now':'')+'"><td>'+r.n+(r.now?' <span class="l">đang học</span>':'')+'</td><td class="A"><span class="d">'+vn(r.d)+'</span><span class="l">'+r.lop+'</span></td>'+(b?'<td class="B"><span class="d">'+vn(b.d)+'</span><span class="l">'+b.lop+'</span></td>':'<td class="x">bỏ qua</td>')+'</tr>'}).join('')+'</tbody>'}).join('')+'</table>';
  } else if(MAU===5){
   var lane=function(P,k,t,all){return '<div class="lane '+k+'"><h3 class="c'+k+'">'+t+'</h3><div class="road">'+P.map(function(g){var c=COL[g[0]];return '<div class="st"><h3 style="color:'+c[2]+';font-size:15px;margin:8px 0 4px">'+g[0]+'</h3>'+g[1].map(function(r){return '<div class="mi'+(r.now?' now':'')+'" style="--c:'+c[2]+'"><b style="font-size:14px">'+r.n.replace('GRF ','GRF ')+'</b><span class="d" style="font-size:14px">'+vn(r.d).slice(0,6)+String(r.d.getFullYear()).slice(2)+'</span></div>'}).join('')+'</div>'}).join('')+'</div></div>'};
   h+='<div class="lanes">'+lane(D.A,'A','🐢 Lộ trình thường')+lane(D.B,'B','🚀 Lộ trình nhanh')+'</div>';
