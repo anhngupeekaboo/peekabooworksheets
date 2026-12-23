@@ -191,12 +191,12 @@ function clozePart(part,panel,items){
    const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+acc.join(' / ')+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
    const it=PK.gapItem(inp,{a:acc,ex:q.why||' '},{fb});const rs=it.reset;it.reset=()=>{rs();fb.hidden=true};items.push(it);return}
   const EMPTY=part.bank?'……':'choose ▾';
-  const ch=(q.options||part.bank).map((w,i)=>['ABCDEFGHIJ'[i],w]);let sel=null;
+  const ch=(q.options||part.bank).map((w,i)=>['ABCDEFGHIJ'[i],w]);let sel=null,it=null;
   const btn=h('button',{type:'button',class:'czbtn'},h('small',{},String(q.no)),h('span',{class:'gv'},EMPTY));sl.replaceWith(btn);
   const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+q.answer+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
-  const show=()=>{btn.querySelector('.gv').textContent=sel||EMPTY;btn.classList.toggle('set',!!sel)};
+  const show=()=>{btn.querySelector('.gv').textContent=sel||EMPTY;btn.classList.toggle('set',!!sel);it&&it.onsel&&it.onsel(sel)};
   btn.onclick=()=>{if(btn.disabled)return;openSheet('Question '+q.no+': choose a word',ch,ch.find(c=>c[1]===sel)?.[0],L=>{sel=ch.find(c=>c[0]===L)[1];show()})};
-  const it={ok:false,locked:false,el:btn,
+  it={ok:false,locked:false,el:btn,q,choices:ch.map(c=>c[1]),pick:w=>{if(!btn.disabled){sel=w;show()}},
    answered:()=>sel!=null,correct:()=>sel===q.answer,focus:()=>btn.focus(),
    mark:ok=>{btn.classList.toggle('ok',ok);btn.classList.toggle('bad',!ok)},
    lock:b=>{it.locked=b;btn.disabled=b},
@@ -480,6 +480,7 @@ EX.app=async(opt)=>{
  const isFull=t=>/Thi thử/.test(t.group||'');
  function home(only){
   const tests=only&&index.tests.some(isFull)?index.tests.filter(isFull):index.tests;
+  if(EX.homeView&&index.tests.some(isFull)){EX.homeView(root,{index,tests,only,isFull,done:t=>Object.keys(progGet(index.level,t.id)).length,papers:t=>Object.keys(progGet(index.level,t.id)).length});return}
   root.append(h('section',{class:'card'},h('h2',{},h('span',{class:'tag'},index.level),' ',only?'Luyện full đề':index.title||'Chọn đề'),
    h('p',{class:'sub'},index.note||'Chọn một đề để luyện từng part hoặc thi thử cả đề.'),
    only?h('p',{},link('→ Luyện từng Part','#/')):'',
