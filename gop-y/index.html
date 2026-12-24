@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Góp ý sau khóa học · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<meta property="og:title" content="Góp ý sau khóa học · Peekaboo"><meta property="og:description" content="Ba mẹ chạm để góp ý giúp Peekaboo nhé">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#FFD84A;color:#22264A;font:600 17px/1.45 Nunito,system-ui,sans-serif}
+main{width:100%;max-width:620px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:18px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:13px}
+h1,h2,p{margin:0}h1,h2{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.18;text-wrap:balance;outline:0}h1{font-size:32px}h2{font-size:27px;margin-top:8px}b,strong{font-weight:800}
+.lg{height:30px;width:auto;align-self:center}.bar{height:10px;border-radius:9px;background:#fff9;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:#22264A;transition:width .25s}
+.giua{flex:1;display:flex;flex-direction:column;justify-content:center;gap:15px;text-align:center}.giua>img{width:210px;height:auto;align-self:center}
+button,a.b{font:800 18px/1.3 Nunito,sans-serif;cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #32469D;outline-offset:2px}
+.b{display:block;border:0;border-radius:16px;min-height:54px;padding:14px 20px;background:#22264A;color:#fff;text-align:center;text-decoration:none}.b.w{background:#fff;color:#22264A}.b.t{background:none;color:#22264A;text-decoration:underline;font-size:16px;min-height:46px;padding:10px}.b:disabled{opacity:.6;cursor:default}
+.o{display:flex;align-items:center;gap:14px;border:0;border-radius:18px;padding:14px 18px;min-height:64px;background:#fff;color:#22264A;text-align:left;width:100%}.o span{font-size:28px;line-height:1;flex:none}.o[aria-pressed=true],.o[aria-checked=true]{background:#22264A;color:#fff}.o:disabled{cursor:default}
+textarea,input{width:100%;font:600 17px/1.45 Nunito,sans-serif;color:#22264A;border:3px solid #fff;border-radius:18px;padding:13px 16px;background:#fff}textarea{min-height:104px;resize:vertical}textarea::placeholder,input::placeholder{color:#5C6385}
+.the{background:#fff;border-radius:18px;padding:14px 18px;text-align:left}.the p{font-size:16px;color:#4A4F75}.the strong{font-size:20px;display:block}
+.er{background:#fff;color:#A3172B;font-weight:800;border-radius:14px;padding:10px 14px}.er:empty{display:none}.dem{font-weight:800}.nut{display:flex;gap:12px}.nut .b:last-child{flex:1}.nut .w{flex:none}
+@media(min-width:700px){main{justify-content:center;gap:15px;padding:30px 20px}h2{font-size:34px}.giua{flex:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body><main id="m"></main>
+<script>
+/* Phiếu góp ý sau khoá học (không đăng nhập): mỗi màn hình 1 câu, câu nào cũng có "Khác" để tự ghi.
+   Link riêng từng bé: gop-y/?b=<mã>; không có mã thì phụ huynh tìm tên con. Apps Script: gy_be, ph_tim, gy_gui.
+   Trả lời dở được giữ trên máy (localStorage) để mở lại link thì làm tiếp. */
+(function () {
+  var EP = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  var GM = 'https://maps.app.goo.gl/rAtnkJuTcmjN1b9B8', M = document.getElementById('m'), MA = (location.search.match(/[?&]b=([\w-]{16})(?=&|$)/) || [])[1] || '', BE = null, i = 0, S = null, KH = 'Khác', ghi = 0;
+  var CT = 'Cần cải thiện';
+  function co() { return BE.gv || 'giáo viên chủ nhiệm'; }
+  /* [khoá, câu hỏi, lựa chọn, nhiều]; không có lựa chọn = câu tự ghi */
+  var CAU = [
+    ['tuvan', function () { return 'Trước khi con nhập học, Peekaboo tư vấn lộ trình và phương pháp học có rõ không ạ?'; }, [['😍', 'Rõ ràng'], ['🙂', 'Muốn được giải thích thêm'], ['✍️', 'Chưa rõ']]],
+    ['noidung', function () { return 'Ba mẹ có nắm được nội dung và mục tiêu của khóa con vừa học không ạ?'; }, [['😍', 'Nắm rõ'], ['🙂', 'Nắm tương đối'], ['✍️', 'Chưa nắm rõ']]],
+    ['tinnhan', function () { return 'Trung tâm trả lời tin nhắn và hỗ trợ ba mẹ có kịp thời không ạ?'; }, [['😍', 'Luôn nhanh chóng'], ['🙂', 'Thỉnh thoảng chậm'], ['✍️', CT]]],
+    ['hotro', function () { return 'Ba mẹ muốn được hỗ trợ thêm về điều gì ạ?'; }, [['🏠', 'Cách học tại nhà cho bé'], ['🎯', 'Lộ trình thi Cambridge'], ['🌱', 'Định hướng lâu dài'], ['👌', 'Hiện tại chưa cần']], true],
+    ['gv', function () { return hoa(co()) + ' hỗ trợ ba mẹ thế nào khi trao đổi về việc học của con?'; }, [['😍', 'Rất nhiệt tình'], ['🙂', 'Tốt'], ['✍️', CT]]],
+    ['pnx', function () { return 'Phiếu nhận xét cuối khóa của giáo viên có dễ hiểu không ạ?'; }, [['😍', 'Rõ ràng, dễ hiểu'], ['🙂', 'Muốn chi tiết hơn'], ['✍️', 'Chưa rõ']]],
+    ['tienbo', function () { return 'Ba mẹ hài lòng thế nào về sự tiến bộ của con sau khóa học?'; }, [['😍', 'Rất hài lòng'], ['🙂', 'Hài lòng'], ['✍️', CT]]],
+    ['vp', function () { return 'Đội ngũ tư vấn và văn phòng phục vụ ba mẹ thế nào ạ?'; }, [['😍', 'Rất nhiệt tình'], ['🙂', 'Phù hợp'], ['✍️', CT]]],
+    ['thich', function () { return 'Điều ba mẹ hài lòng nhất sau khóa học là gì ạ?'; }],
+    ['mong', function () { return 'Ba mẹ có mong muốn gì cho khóa học tiếp theo không ạ?'; }],
+    ['them', function () { return 'Ba mẹ còn góp ý gì khác cho Peekaboo không ạ?'; }, null, false, 'Ba mẹ cần Peekaboo liên hệ thì ghi thêm số Zalo ở đây nhé.']
+  ];
+  function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) if (x === 'on') e.onclick = a[x]; else if (a[x] !== false && a[x] != null) e.setAttribute(x, a[x]); [].concat(k == null ? [] : k).forEach(function (c) { if (c != null) e.append(c); }); return e; }
+  function boo(n) { return el('img', { src: '../office/phieu/boo-' + n + '.png', alt: '' }); }
+  function logo() { return el('img', { class: 'lg', src: '../assets/home/logo.png', alt: 'Peekaboo English Center', width: 133, height: 30 }); }
+  function hoa(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function ten() { return BE.k || BE.n; }
+  function show(k) { M.replaceChildren.apply(M, k.filter(Boolean)); scrollTo(0, 0); var h = M.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  function post(o) {
+    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { throw 'Chưa kết nối được. Ba mẹ thử lại sau ít phút nhé.'; })
+      .then(function (j) { if (!j.ok) throw j.error === 'missing name' ? 'Phiếu góp ý sắp mở. Ba mẹ quay lại sau nhé.' : j.error || 'Chưa gửi được. Ba mẹ thử lại nhé.'; return j; });
+  }
+  var loi = function (e) { return typeof e === 'string' ? e : 'Có lỗi nhỏ. Ba mẹ tải lại trang giúp Peekaboo nhé.'; };
+  function luu() { try { localStorage.setItem('pk-gopy-' + MA, JSON.stringify(S)); } catch (e) {} }
+  function moi() { return { id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12), i: 0, tl: {} }; }
+  function doc() { try { S = JSON.parse(localStorage.getItem('pk-gopy-' + MA)); } catch (e) { S = null; } if (!S || !S.id || !S.tl) S = moi(); }
+
+  function tai() {
+    show([el('div', { class: 'giua' }, [boo('study'), el('p', { role: 'status' }, 'Đang mở phiếu của con…')])]);
+    post({ type: 'gy_be', ma: MA }).then(function (j) { BE = j.be; doc(); dau(); }, function (e) { tim(loi(e)); });
+  }
+  /* không có mã trong link: tìm tên con */
+  function tim(msg) {
+    var q = el('input', { 'aria-label': 'Tên hoặc nickname của con', placeholder: 'Tên hoặc nickname của con', autocomplete: 'off', maxlength: 50 }), ds = el('div', { style: 'display:contents' }), er = el('p', { class: 'er', role: 'alert' }, msg), t = 0, so = 0;
+    q.oninput = function () {
+      clearTimeout(t); er.textContent = ''; so++; ds.textContent = ''; var s = q.value.trim(); if (s.replace(/\s/g, '').length < 2) return;
+      t = setTimeout(function () {
+        var n = ++so; ds.replaceChildren(el('p', { role: 'status' }, 'Đang tìm…'));
+        post({ type: 'ph_tim', q: s }).then(function (j) {
+          if (n !== so) return; ds.replaceChildren.apply(ds, j.be.length ? j.be.map(function (b) { return el('button', { class: 'o', type: 'button', on: function () { MA = b.id; tai(); } }, el('div', {}, [el('strong', {}, b.k ? b.n + ' (' + b.k + ')' : b.n), el('br'), 'Lớp ' + b.lop])); }) : [el('p', {}, 'Chưa thấy tên này. Ba mẹ thử gõ nickname hoặc họ tên đầy đủ của con nhé.')]);
+        }, function (e) { if (n === so) { ds.textContent = ''; er.textContent = loi(e); } });
+      }, 350);
+    };
+    show([logo(), el('div', { class: 'giua' }, [boo('cheer'), el('h1', {}, 'Ba mẹ góp ý cho Peekaboo nhé'), el('p', {}, 'Ba mẹ nhập tên con để bắt đầu.'), q, ds, er])]);
+  }
+  function dau() {
+    if (S.xong) return cam();
+    var do_ = Object.keys(S.tl).length;
+    show([logo(), el('div', { class: 'giua' }, [boo('cheer'), el('h1', {}, 'Ba mẹ góp ý cho Peekaboo nhé'), el('p', {}, 'Mỗi màn hình một câu, ba mẹ chỉ cần chạm.'),
+      el('div', { class: 'the' }, [el('p', {}, 'Góp ý về lớp của bé'), el('strong', {}, BE.k ? BE.n + ' (' + BE.k + ')' : BE.n), el('p', {}, 'Lớp ' + BE.lop + (BE.gv ? ', giáo viên ' + BE.gv : ''))]),
+      el('button', { class: 'b', type: 'button', on: function () { i = Math.min(S.i || 0, CAU.length - 1); cau(); } }, do_ ? 'Làm tiếp' : 'Bắt đầu'), el('button', { class: 'b t', type: 'button', on: function () { tim(); } }, 'Không phải bé nhà mình')])]);
+  }
+  function chu(v) { return (v.c || []).map(function (x) { return x === KH ? KH + (v.g ? ': ' + v.g : '') : x === CT && v.g ? CT + ': ' + v.g : x; }).join(', ') || v.g || ''; }
+  function cau() {
+    S.i = i; luu(); var C = CAU[i], k = C[0], L = C[2] ? C[2].concat([['💬', KH]]) : null, nhieu = C[3], v = S.tl[k] || { c: [], g: '' }, cuoi = i === CAU.length - 1, luot = ++ghi;
+    var o = el('textarea', { 'aria-label': 'Ba mẹ tự ghi', maxlength: 900 }), er = el('p', { class: 'er', role: 'alert' }), nut = [], tiep = el('button', { class: 'b', type: 'button' }); o.value = v.g || '';
+    var can = function () { return !L || v.c.indexOf(KH) >= 0 || v.c.indexOf(CT) >= 0; };
+    function ve() {
+      nut.forEach(function (b, j) { b.setAttribute('aria-pressed', String(v.c.indexOf(L[j][1]) >= 0)); }); o.hidden = !can();
+      o.placeholder = !L ? 'Ba mẹ ghi ở đây nhé' : v.c.indexOf(CT) >= 0 ? 'Ba mẹ muốn Peekaboo cải thiện điều gì ạ?' : 'Ba mẹ ghi giúp Peekaboo nhé';
+      tiep.textContent = cuoi ? 'Gửi góp ý' : v.c.length || o.value.trim() ? 'Tiếp tục' : 'Bỏ qua câu này';
+    }
+    function ghiLai() { v.g = can() ? o.value.trim() : ''; if (v.c.length || v.g) S.tl[k] = v; else delete S.tl[k]; luu(); }
+    function sang() { ghiLai(); if (v.c.indexOf(KH) >= 0 && !v.g) { er.textContent = 'Ba mẹ ghi thêm vài chữ, hoặc chọn câu có sẵn nhé.'; o.focus(); return; } if (cuoi) return gui(tiep, er); i++; cau(); }
+    if (L) nut = L.map(function (x) {
+      return el('button', { class: 'o', type: 'button', on: function () {
+        var t = x[1], j = v.c.indexOf(t); er.textContent = '';
+        if (nhieu) { if (j >= 0) v.c.splice(j, 1); else if (t === 'Hiện tại chưa cần') v.c = [t]; else { v.c = v.c.filter(function (y) { return y !== 'Hiện tại chưa cần'; }); v.c.push(t); } } else v.c = [t];
+        ve(); ghiLai(); if (can() && (t === KH || t === CT) && v.c.indexOf(t) >= 0) return o.focus();
+        if (!nhieu) setTimeout(function () { if (luot === ghi && !can()) { i++; cau(); } }, 260);   /* chọn xong tự sang câu sau */
+      } }, [el('span', { 'aria-hidden': 'true' }, x[0]), x[1]]);
+    });
+    o.oninput = function () { er.textContent = ''; ve(); ghiLai(); }; tiep.onclick = sang;
+    show([el('div', { class: 'bar', role: 'progressbar', 'aria-label': 'Tiến độ', 'aria-valuemin': 0, 'aria-valuemax': CAU.length, 'aria-valuenow': i + 1 }, el('i', { style: 'width:' + Math.round((i + 1) / CAU.length * 100) + '%' })), el('p', { class: 'dem' }, 'Câu ' + (i + 1) + '/' + CAU.length + ' · Bé ' + ten() + ', lớp ' + BE.lop),
+      el('h2', {}, C[1]()), C[4] || nhieu ? el('p', {}, C[4] || 'Ba mẹ chọn được nhiều ý.') : null].concat(nut, [o, er, el('div', { class: 'nut' }, [el('button', { class: 'b w', type: 'button', on: function () { ghiLai(); if (i) { i--; cau(); } else dau(); } }, '‹ Trước'), tiep])])); ve();
+  }
+  function gui(b, er) {
+    var tl = {}; Object.keys(S.tl).forEach(function (k) { tl[k] = chu(S.tl[k]); }); if (!Object.keys(tl).length) { er.textContent = 'Ba mẹ trả lời ít nhất một câu giúp Peekaboo nhé.'; return; }
+    b.disabled = true; b.textContent = 'Đang gửi…'; er.textContent = '';
+    post({ type: 'gy_gui', ma: MA, id: S.id, tl: tl }).then(function () { S.xong = 1; S.tl = {}; luu(); cam(); }, function (e) { b.disabled = false; b.textContent = 'Gửi góp ý'; er.textContent = loi(e); });
+  }
+  function cam() {
+    show([logo(), el('div', { class: 'giua' }, [boo('rocket'), el('h1', {}, 'Peekaboo cảm ơn ba mẹ!'), el('p', {}, 'Góp ý của ba mẹ bé ' + ten() + ' đã gửi đến trung tâm.'), el('a', { class: 'b', href: GM, target: '_blank', rel: 'noopener' }, 'Đánh giá Peekaboo trên Google Maps'),
+      el('button', { class: 'b t', type: 'button', on: function () { S = moi(); i = 0; cau(); } }, 'Gửi thêm góp ý khác')])]);
+  }
+  MA ? tai() : tim();
+})();
+</script></body></html>
