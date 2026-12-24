@@ -108,6 +108,16 @@
     '.pka-ht{position:relative;margin-top:12px;font:700 12.5px/1.4 ui-monospace,monospace;color:#33479C}.pka-ft{position:relative;margin-top:6px;font-size:12px;color:#7a819c;text-align:center}' +
     '.pka-share{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff7d6;border:2px dashed #ffc83d;font-size:15px;text-align:left}' +
     '.pka-tags{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;font:800 14px/1.5 ui-monospace,Menlo,monospace;color:#30428f;white-space:pre-wrap;user-select:all}' +
+    '.pka-gb{display:flex;align-items:center;gap:8px;margin-bottom:8px}.pka-gb img{width:92px;height:84px;object-fit:contain;flex:none}.pka-gb p{position:relative;flex:1;margin:0!important;background:#fff;border:3px solid #FFDF5A;border-radius:18px;padding:9px 12px;font-weight:800;font-size:16px;line-height:1.35;color:#33479C;text-align:left}' +
+    '.pka-gb p::before{content:"";position:absolute;left:-10px;top:50%;width:14px;height:14px;margin-top:-8px;background:#fff;border:solid #FFDF5A;border-width:0 0 3px 3px;transform:rotate(45deg)}' +
+    '.pka-gd .pop{animation:pkaPop .5s ease-out,pkaBoo 1.6s ease-in-out .5s infinite}@keyframes pkaPop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}' +
+    '.pka-gd ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pka-gd li{position:relative;display:flex;align-items:center;gap:8px}' +
+    '.pka-gd li:not(.on){display:none}.pka-gd li{flex-direction:column}.pka-gd li .pka-b,.pka-gd li .btn{width:100%}.pka-fb2{display:block;margin:6px auto 0;color:#33479C!important}.pka-nx{border:0;background:none;color:#5a5f7d;font:800 14px/1 "Nunito",sans-serif;padding:8px 14px;cursor:pointer}' +
+    '.pka-dots{display:flex;justify-content:center;gap:7px;margin-top:8px}.pka-dots:empty{display:none}.pka-dots i{width:10px;height:10px;border-radius:9px;background:#e4dcb8}.pka-dots i.on{width:26px;background:#33479C}.pka-dots i.ok{background:#22a861}' +
+    '.pka-gd li .pka-b,.pka-gd li .btn{flex:1;margin:0;min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:900 17px/1.2 "Nunito",system-ui,sans-serif;color:#fff;border-radius:16px;padding:8px 12px;text-decoration:none;box-shadow:none;animation:none}' +
+    '' +
+    '.pka-gd li.on .pka-b,.pka-gd li.on .btn{outline:4px solid #FFDF5A;animation:pkaQ 1.1s ease-in-out infinite}@keyframes pkaQ{50%{transform:scale(1.03)}}.pka-gd li.on::after{content:"👆";position:absolute;right:14px;top:26px;font-size:32px;z-index:2;pointer-events:none;animation:pkaBoo .9s ease-in-out infinite}' +
+    '.pka-tgd{margin-top:10px;font-weight:800;color:#33479C}.pka-tgd summary{cursor:pointer}@media(prefers-reduced-motion:reduce){.pka-gd *{animation:none!important}}' +
     '.pka-snapb{margin-left:6px;background:#ff6fa5}' +
     '.pka-snapcard{box-sizing:border-box;width:calc(100% - 20px);display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px auto;max-width:1100px;padding:12px 16px;background:#fff;border:3px solid #ffd84d;border-radius:18px;font:700 16px/1.4 "Nunito",system-ui,sans-serif;color:#30428f}' +
     '.pka-snapcard img{height:46px}.pka-snapcard>div{flex:1;min-width:200px}.pka-snapcard .pka-tags{flex-basis:100%;margin:0}' +
@@ -414,25 +424,53 @@
   }
   /* mỗi lần nộp: nhắc chụp màn hình; xong hết các bài: hashtag + lời kêu gọi đăng nhóm */
   var GROUP = 'https://www.facebook.com/groups/childrenenglishclub.binhduong';
-  function shareBox(full) {
+  /* ---- Boo chỉ bước tiếp theo: từng nút theo thứ tự, mỗi lần chỉ hiện 1 nút, bấm xong (hoặc Bỏ qua) mới hiện nút kế ----
+     steps: [{ t: chữ trên nút, boo: dáng ở theme/boo, say: lời Boo, c: màu nút, href | run(btn, xong) | node: nút có sẵn, opt: không bắt buộc }] */
+  function guide(steps, bye, end) {
+    var g = el('div', { class: 'pka-gd' }), at = 0;
+    g.innerHTML = '<div class="pka-gb"><img alt="Boo"><p role="status"></p></div><ol></ol><div class="pka-dots" aria-hidden="true">' + (steps.length > 1 ? steps.map(function () { return '<i></i>'; }).join('') : '') + '</div>';
+    var img = g.querySelector('img'), say = g.querySelector('p'), ol = g.querySelector('ol');
+    var B = steps.map(function (s, i) {
+      var li = el('li'), b = s.node || (s.href ? el('a', { class: 'pka-b', href: s.href }) : el('button', { type: 'button', class: 'pka-b' }));
+      if (s.out) { b.target = '_blank'; b.rel = 'noopener'; }
+      if (!s.node) { b.textContent = s.t; b.style.background = s.c || '#17977a'; }
+      li.appendChild(b); ol.appendChild(li);
+      if (i < steps.length - 1 || s.opt) { var sk = el('button', { type: 'button', class: 'pka-nx' }, 'Bỏ qua ›'); sk.onclick = function () { ok(); }; li.appendChild(sk); }
+      var ok = function () { if (i >= at) { at = i + 1; paint(); } };
+      if (s.run) b.onclick = function () { s.run(b, ok); }; else b.addEventListener('click', ok);
+      return li;
+    });
+    function paint() {
+      B.forEach(function (li, i) { li.classList.toggle('on', i === at); });
+      Array.prototype.forEach.call(g.querySelectorAll('.pka-dots i'), function (d, i) { d.className = i < at ? 'ok' : i === at ? 'on' : ''; });
+      if (at >= steps.length && end) end();
+      var s = steps[at] || bye || { boo: 'love', say: 'Con làm xong hết rồi. Hẹn gặp con bài sau nha!' };
+      img.src = MASC + s.boo + '.png'; say.textContent = s.say;
+      img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
+    }
+    paint();
+    return g;
+  }
+  var snapped = false;   /* trang này đã chụp ảnh rồi thì màn kết không bắt chụp lại */
+  function shareBox(full, nextEl) {
     if (full === undefined) full = allDone();
-    var box = el('div', { class: 'pka-share' });
-    var sb = el('button', { type: 'button', class: 'pka-b pka-snapb' }); sb.textContent = '📸 Chụp ảnh kết quả';
-    sb.onclick = function () { snap(sb); };
+    var box = el('div', { class: 'pka-share' }), snapStep = { t: '📸 Chụp ảnh kết quả', c: '#e6457f', boo: 'camera', say: 'Chụp ảnh kết quả nào!', run: function (b, ok) { snap(b, function () { snapped = true; ok(); }); } };
     if (!full) {
-      var left = lessons().filter(function (l) { return !doneMap()[l.p] && l.p !== norm(location.href); }).length;
-      box.innerHTML = '<div class="pka-s1">📸 Nhớ chụp màn hình nhé!' + (left ? ' <span>Còn ' + left + ' bài</span>' : '') + '</div>';
-      box.appendChild(sb);
+      var rest = lessons().filter(function (l) { return !doneMap()[l.p] && l.p !== norm(location.href); }), nx = rest[0];
+      var st = [snapStep];
+      if (nextEl) st.push({ node: nextEl, boo: 'cheer', say: rest.length ? 'Còn ' + rest.length + ' bài nữa thôi!' : 'Báo cho cô biết nào!' });
+      else if (nextEl !== null && A && nx) st.push({ t: 'Bài tiếp theo ➜', href: nx.p, c: '#17874f', boo: 'cheer', say: 'Còn ' + rest.length + ' bài nữa thôi!' });
+      box.appendChild(guide(st, { boo: 'love', say: 'Đã lưu ảnh rồi. Con giỏi lắm!' }));
       return box;
     }
-    var tg = hashtags();
-    box.innerHTML = '<div class="pka-s1">🎉 Xong hết rồi! 📸 Chụp màn hình → đăng nhóm <b>Children English Club - Binh Duong</b></div>' +
-      (tg ? '<pre class="pka-tags"></pre>' : '') + '<div class="pka-row pka-sr"></div>';
-    var r = box.querySelector('.pka-sr');
-    if (tg) { box.querySelector('.pka-tags').textContent = tg; var cp = el('button', { type: 'button', class: 'pka-b pka-cp' }); cp.textContent = 'Copy hashtag'; cp.onclick = function () { copy(tg, cp); }; r.appendChild(cp); }
-    r.appendChild(sb);
-    var g = el('a', { class: 'pka-b g', href: GROUP, target: '_blank', rel: 'noopener' }); g.textContent = '👥 Mở nhóm'; r.appendChild(g);
-    box.appendChild(moreBox());
+    var tg = hashtags(), S = snapped ? [] : [snapStep];
+    if (tg) S.push({ t: '📋 Copy hashtag', c: '#17977a', boo: 'write', say: 'Copy hashtag nha!', run: function (b, ok) { copy(tg, b); setTimeout(ok, 700); } });
+    S.push({ t: '👥 Mở nhóm Facebook', href: GROUP, out: 1, c: '#33479C', boo: 'laptop', say: 'Dán hashtag, thêm ảnh rồi Đăng nhé!' });
+    /* đăng nhóm xong, con quay lại trang bài: Boo mời luyện thêm 1 trong 3 phần, kèm nút góp ý nhỏ */
+    box.appendChild(guide(S, { boo: 'love', say: 'Con quay lại rồi nè! Muốn học thêm thì chọn nhé!' }, function () {
+      box.appendChild(moreBox());
+      if (A && !fbSent) { var fb = el('button', { type: 'button', class: 'pka-nx pka-fb2' }, '💬 Bài khó hay bị lỗi? Nhắn cô'); fb.onclick = function () { ensureName(function () { feedbackDialog(true); }); }; box.appendChild(fb); }
+    }));
     return box;
   }
   /* xong hết bài: gợi ý luyện thêm (Kids A-Z, đề Cambridge, video mẫu) hoặc bỏ qua */
@@ -525,7 +563,7 @@
       '<div class="pka-ft">Peekaboo English Center · Children English Club - Binh Duong</div>';
     return d;
   }
-  function snap(btn) {
+  function snap(btn, ok) {
     /* bài chưa nộp thì chưa có kết quả: không tạo ảnh */
     if (window.SK && !lastRes) {
       var w0 = modal('<div style="text-align:center"><img src="' + BOO + '13.png" alt="Boo" class="pka-boo"><h3 style="text-align:center">Con chưa nộp bài này</h3>' +
@@ -572,14 +610,15 @@
       var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
       var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
       if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: 'Peekaboo – kết quả' }).then(function () { status('Đã lưu ảnh kết quả'); }, function () {});
+        return navigator.share({ files: [file], title: 'Peekaboo – kết quả' }).then(function () { status('Đã lưu ảnh kết quả'); if (ok) ok(); }, function () {});
       }
       var u = URL.createObjectURL(blob), a = el('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
       status('Đã lưu ảnh ' + name);
+      if (ok) ok();
     }
   }
-  window.PKA_SHARE = function () { return shareBox(); };
+  window.PKA_SHARE = function (nextEl) { return A && nextEl !== undefined ? shareBox(false, nextEl) : shareBox(); };
   var BOO = BASE + '../superkids/assets/mascot/e';
   function doneDialog(btn) {
     var m = doneMap(), L = lessons(), done = L.filter(function (l) { return m[l.p]; }), left = L.filter(function (l) { return !m[l.p]; });
@@ -592,11 +631,10 @@
     if (!left.length) {
       sendAll('Đã làm xong ' + (L.length > 1 ? 'cả ' + L.length + ' bài' : 'bài'));
       btn.textContent = '✓ Đã báo cô';
-      var w = modal(head('14', 'Hôm nay Boo thấy con làm tốt lắm nhé!') + '<p>Peekaboo đã gửi kết quả cho giáo viên rồi. Hẹn gặp con ở bài sau nha!</p></div>' +
-        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Yay!</button>' + (fbSent ? '' : '<button type="button" class="pka-b g pka-f">💬 Góp ý bài</button>') + '</div>');
+      var w = modal('<div style="text-align:center"><h3 style="text-align:center">Hôm nay Boo thấy con làm tốt lắm nhé!</h3>' + '</div>' +
+        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b g pka-x">Đóng</button></div>');
       w.box.insertBefore(shareBox(true), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
-      if (w.q('.pka-f')) w.q('.pka-f').onclick = function () { w.close(); feedbackDialog(true); };
       return;
     }
     var d = modal(head('13', done.length ? 'Con hoàn thành ' + done.length + ' bài rồi, còn ' + left.length + ' bài nữa thôi.' : 'Con chưa hoàn thành bài nào, còn ' + left.length + ' bài nữa nhé.') +
@@ -612,7 +650,7 @@
       btn.textContent = '✓ Đã báo cô';
       var w = modal(head('07', 'Vậy Peekaboo sẽ gửi ' + done.length + ' bài cho giáo viên trước nhé, con nhớ quay lại hoàn thành sớm nha.') + '<p>Còn lại: ' + left.map(function (l) { return esc(l.n); }).join(', ') + '</p></div>' +
         '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Dạ, con nhớ rồi!</button></div>');
-      w.box.insertBefore(shareBox(false), w.q('.pka-row'));
+      w.box.insertBefore(shareBox(false, null), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
     };
   }

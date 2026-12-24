@@ -77,7 +77,7 @@
     '.pkn-c{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:13px 16px}.pkn-c:focus-visible{outline:3px solid #33479C;outline-offset:-4px;border-radius:18px}.pkn-t,.pkn-f{display:flex;justify-content:space-between;gap:8px}.pkn-t b{display:block;font:800 19px/1.15 "Baloo 2",Nunito,sans-serif;color:#33479C}.pkn small{display:block;color:#6b6784;font-weight:700;font-size:13px}.pkn em{font:900 12.5px Nunito,sans-serif;background:var(--l);color:var(--t);border-radius:99px;padding:5px 10px;height:max-content;white-space:nowrap}' +
     '.pkn-p{display:block;height:9px;border-radius:9px;background:#ECEFF8;margin:12px 0 8px;overflow:hidden}.pkn-p i{display:block;height:100%;background:var(--c)}.pkn-f{font-weight:700}.pkn-f b{font-weight:900}.pkn-x{display:block;color:#33479C;font-weight:800;font-size:13.5px;margin-top:6px}.pkn ul{list-style:none;margin:0;padding:0 16px 10px}.pkn li{display:flex;align-items:center;gap:6px;border-top:1px dashed #e5e8f5;padding:8px 0}.pkn-w{all:unset;cursor:pointer;flex:1;min-width:0}.pkn-w b{font-weight:900}.pkn-w:focus-visible,.pkn-b:focus-visible{outline:3px solid #33479C;outline-offset:2px;border-radius:12px}.pkn-w .dn{color:#00694f}' +
     '.pkn-b{all:unset;cursor:pointer;background:#EAF2FF;color:#0668b8;border-radius:99px;padding:8px 11px;font-weight:900;font-size:13.5px;white-space:nowrap}.pkn-b.do{background:#d62828;color:#fff}.pkn-b.xa{background:#E3F7EF;color:#00694f}.pkd-s textarea{box-sizing:border-box;width:100%;font:600 15.5px/1.5 Nunito,sans-serif;color:#2b2840;border:2px solid #E5E8F5;border-radius:16px;background:#F7F8FE;padding:12px 14px;margin-bottom:10px;resize:vertical}.pkn-z{flex:1;box-sizing:border-box;text-align:center;border-radius:20px;padding:13px 10px;font-weight:900;background:#0068ff;color:#fff;text-decoration:none}' +
-    'h2.pkn-h small{display:inline-block;white-space:nowrap}.pkn-cu{margin-top:16px;padding:12px 16px}.pkn-cu summary{cursor:pointer;font-weight:900;font-size:17px;color:#33479C}.pkn-cu summary:focus-visible{outline:3px solid #33479C;outline-offset:3px;border-radius:8px}.pkn-cu ul{padding:0}.pkn-b[hidden]{display:none}';
+    'h2.pkn-h small{display:inline-block;white-space:nowrap}.pkn-cu{margin-top:16px;padding:12px 16px}.pkn-cu summary{cursor:pointer;font-weight:900;font-size:17px;color:#33479C}.pkn-cu summary:focus-visible{outline:3px solid #33479C;outline-offset:3px;border-radius:8px}.pkn-cu ul{padding:0}.pkn-b[hidden]{display:none}.pkn-2{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 22px;align-items:start}.pkn-2:has(.pkn-ben[hidden]){grid-template-columns:minmax(0,1fr)}.pkn-ben{position:sticky;top:12px}.pkn-ben[hidden]{display:none}.pkn-m{padding:4px 0 14px;font:16px/1.4 Nunito,sans-serif;color:#2b2840}.pkn-m ul{padding-bottom:4px;max-height:calc(100vh - var(--cao,12px) - 170px);overflow:auto}.pkn-m li{display:block;padding:10px 0}.pkn-m li:first-child{border:0}.pkn-m .pkn-w{display:block}.pkn-m>.pkn-b{margin:6px 0 0 16px}.pkn-dg{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.pkn-d{font-weight:900;font-size:13px;background:#ECEFF8;color:#33479C;border-radius:99px;padding:4px 10px}.pkn-d.nay{background:#E3F7EF;color:#00694f}.pkn-s{font-weight:900;color:#00694f;white-space:nowrap}@media(max-width:900px){.pkn-2{grid-template-columns:minmax(0,1fr)}.pkn-ben{position:static;order:-1}.pkn-m ul{max-height:270px}}';
   var mcss = '.pkn li{flex-wrap:wrap}.pkm{all:unset;cursor:pointer;flex:1 1 100%;box-sizing:border-box;font:800 13px/1.35 Nunito,sans-serif;border-radius:12px;padding:6px 11px;background:#F4F5FB;color:#5a5672}.pkm.th{background:#EFE9FF;color:#5533b8}.pkm:focus-visible{outline:3px solid #33479C;outline-offset:1px}.pkm i{font-style:normal;float:right;opacity:.75;margin-left:8px}' +
     '.pkm-s{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.pkm-s button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:2px solid #E5E8F5;border-radius:18px;padding:12px 8px;font-weight:900;color:#5a5672}.pkm-s button[aria-pressed=true]{border-color:#33479C;background:#33479C;color:#fff}.pkm-s button:focus-visible{outline:3px solid #0984e3;outline-offset:2px}' +
     '.pkm-k{list-style:none;margin:0 0 10px;padding:4px 14px;background:#F7F8FE;border-radius:16px}.pkm-k li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed #dfe3f3;font-weight:700}.pkm-k li:first-child{border:0}.pkm-k .ok{color:#00694f}.pkm-k .no{color:#c02626}.pkh .thg{background:#EFE9FF;color:#5533b8}.pkd-fee .pkm{display:block;margin-top:10px;padding:9px 13px;font-size:14.5px}';
@@ -197,6 +197,8 @@
     /* ---- 💰 Thu Học Phí: lớp đang mở còn bé chưa đóng đủ, đếm ngày từ buổi học đầu tiên; quá 10 ngày thì đỏ ---- */
     function lk(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
     function kgOf(l) { var k = lk(l), f = function (x) { return TH.kg.filter(function (c) { return lk(c.lop) === x; })[0]; }; return f(k) || f(k.replace(/^GRF/, '')) || f('GRF' + k); }
+    /* Hai lớp có thể trùng tên trên Lịch dạy (vd STARTERS C47 khoá trước của cô khác): Lịch dạy cho ngày sớm hơn hẳn Ngày học 1 trong DS CHUONG TRINH thì đó là buổi của lớp cũ, lấy Ngày học 1 */
+    function kgLop(L) { var g = kgOf(L.lich); return g && L.d1 && Date.parse(L.d1) - Date.parse(g.d) > 30 * 864e5 ? { lop: g.lop, d: L.d1, som: 0 } : g; }
     function thuLoad() {
       return api({ type: 'thu_hp' }).then(function (j) { if (!j.ok) return j.error === 'missing name' ? OLD : j.error || 'Không tải được.'; TH = j; thuCount(); return ''; })
         .catch(function () { return 'Không kết nối được. Thử lại sau ít phút.'; });
@@ -254,7 +256,7 @@
       D.hs.forEach(function (h) {
         if (h.off || !(h.con > 0)) return;
         var L = lopOf(h.lop); if (!L || !/^not$/i.test(L.tt.trim())) return;
-        var g = by[L.id]; if (!g) { var kg = kgOf(L.lich); g = by[L.id] = { L: L, kg: kg, hs: [], tien: 0, can: 0, n: null }; out.push(g); }
+        var g = by[L.id]; if (!g) { var kg = kgLop(L); g = by[L.id] = { L: L, kg: kg, hs: [], tien: 0, can: 0, n: null }; out.push(g); }
         var d = g.kg ? (h.dk > g.kg.d ? h.dk : g.kg.d) : '', n = d ? Math.round((Date.parse(TH.nay) - Date.parse(d)) / 864e5) : null;
         /* theo tháng: chỉ tính là cần thu khi có kỳ đến hạn, đếm ngày từ kỳ chưa đóng sớm nhất */
         var c = cheOf(h), M = c ? planOf(h, c) : null, can = !M || M.den.length > 0, d0 = d; if (M) { d = M.ky.d; n = Math.round((Date.parse(TH.nay) - Date.parse(d)) / 864e5); }
@@ -280,9 +282,21 @@
     function thuCount() { if (TH && opt.onThu) { var s = thuSum(thuList()), c = cuList().moi.length; opt.onThu(s.n + c, s.tre, c); } }
     function thuTab() {
       cssOnce('pkh-css', hcss); cssOnce('pkd-css', dcss); cssOnce('pkn-css', tcss); cssOnce('pkm-css', mcss);
-      var box = el('div'), mo = {}, loc = '', xem = 0, xuaMo = false; panel.append(box);
+      var box = el('div', { class: 'pkn-chinh' }), ben = el('aside', { class: 'pkn-ben', hidden: '', 'aria-label': 'Học phí mới thu' }), mo = {}, loc = '', xem = 0, xuaMo = false, thuN = 8; panel.append(el('div', { class: 'pkn-2' }, [box, ben]));
       if (TH) draw(); else { box.append(el('p', { class: 'pkc-m' }, ['Đang tìm bé cần thu học phí…'])); thuLoad().then(function (e) { if (!e) return draw(); box.textContent = ''; box.append(el('p', { class: 'pkc-no' }, [e])); }); }
-      function draw() { var C = cuList(); box.textContent = ''; veMoi(C); veCu(C); }
+      function draw() { var C = cuList(); box.textContent = ''; veThu(); veMoi(C); veCu(C); }
+      /* ✅ Mới thu: thanh dọc bên phải (điện thoại: nằm trên cùng), khoản mới nhất đứng đầu; không hiện tổng */
+      function veThu() {
+        var A = TH.moi; ben.textContent = ''; ben.hidden = !A || !A.length; if (ben.hidden) return; var dau = document.querySelector('header .bar1, .bar1'), cao = (dau ? dau.offsetHeight : 0); ben.style.top = cao + 'px'; ben.style.setProperty('--cao', cao + 'px');   /* thanh menu đầu trang luôn dính phía trên */
+        var ul = el('ul', {}, A.slice(0, thuN).map(function (x) {
+          var h = D.hs.filter(function (k) { return k.ten.trim() === x.ten && k.lop.trim() === x.lop; })[0], nk = nick(x.ten) || bare(x.ten), nay = x.ngay === TH.nay;
+          var w = el(h ? 'button' : 'div', h ? { type: 'button', class: 'pkn-w' } : { class: 'pkn-w', style: 'cursor:default' }, [el('b', {}, [nk]), el('small', {}, [(nk === bare(x.ten) ? '' : bare(x.ten) + ' · ') + lopName(lopOf(x.lop), x.lop)]), el('small', {}, [[x.hd && 'HĐ ' + x.hd, x.nhap && x.nhap + ' nhập'].filter(Boolean).join(' · ')])]);
+          if (h) w.onclick = function () { hsCard(h, xong); };
+          return el('li', {}, [el('div', { class: 'pkn-dg' }, [el('span', { class: 'pkn-d' + (nay ? ' nay' : '') }, [nay ? 'Hôm nay' : ngan(x.ngay)]), el('b', { class: 'pkn-s' }, ['+' + vnd(x.tien)])]), w]);
+        }));
+        var nut = A.length > 8 ? el('button', { type: 'button', class: 'pkn-b' }, [thuN > 8 ? 'Thu gọn ▴' : 'Xem ' + A.length + ' khoản gần nhất ▾']) : null; if (nut) nut.onclick = function () { thuN = thuN > 8 ? 8 : A.length; draw(); };
+        ben.append(el('h2', { class: 'pkn-h' }, ['✅ Mới thu', el('small', {}, ['mới nhất ở trên'])]), el('section', { class: 'pkn kg pkn-m' }, [ul, nut]));
+      }
       function dong(x) {
         var h = x.h, nk = nick(h.ten) || bare(h.ten), at = TH.nhac[h.ten + '|' + h.lop];
         var who = el('button', { type: 'button', class: 'pkn-w' }, [el('b', {}, [nk]), el('small', {}, [(nk === bare(h.ten) ? '' : bare(h.ten) + ' · ') + 'còn ' + vnd(h.con)]), el('small', {}, [lopName(x.L, h.lop) + (h.gv ? ' · ' + h.gv : '') + (x.L && x.L.kt ? ' · hết khoá ' + vdate(x.L.kt) : '')]), at ? el('small', { class: 'dn' }, ['✓ Đã nhắc ' + ngan(at)]) : null]);
@@ -395,7 +409,7 @@
         var line = function (a, b, c) { return el('div', c ? { class: c } : {}, [el('span', {}, [a]), el('b', {}, [b])]); };
         box.append(el('h3', {}, ['💰 Học phí & sách', st[1] ? el('em', { class: st[0] }, [st[1]]) : null]),
           el('div', { class: 'pkd-ln' }, [line('Học phí', zero(h.hp)), line('Sách', zero(h.tl)), h.giam ? line('Giảm giá', '−' + vnd(h.giam)) : null, line('Phải thu', zero(h.phai), 'sum'), line('Đã thu', zero(h.da))]));
-        if (TH && TH.che && !h.off) { var kg0 = TH.kg && L0() ? kgOf(L0().lich) : null; box.append(modeBtn(h, kg0 && kg0.d > h.dk ? kg0.d : h.dk, function () { changed = true; paint(); })); }
+        if (TH && TH.che && !h.off) { var kg0 = TH.kg && L0() ? kgLop(L0()) : null; box.append(modeBtn(h, kg0 && kg0.d > h.dk ? kg0.d : h.dk, function () { changed = true; paint(); })); }
         var debt = D.hs.filter(function (x) { return x !== h && x.ten.trim() === h.ten.trim() && x.con > 0; });
         if (debt.length) box.append(el('p', { class: 'pkd-debt' }, ['⚠️ Khoá khác còn nợ: ' + debt.map(function (x) { return lopName(lopOf(x.lop), x.lop) + ' ' + vnd(x.con); }).join(', ')]));
         if (fee && fee.pays.length) box.append(el('details', { class: 'pkd-pay' }, [el('summary', {}, ['Các lần đóng tiền (' + fee.pays.length + ')']), el('ul', { class: 'pkd-hw' }, fee.pays.map(function (x) {
@@ -433,7 +447,10 @@
         sheet('➕ Thu tiền của ' + (nick(h.ten) || bare(h.ten)), [el('p', { class: 'pkc-m' }, ['Lớp ' + lopName(lopOf(h.lop), h.lop) + ' · còn phải thu ' + (h.con > 0 ? vnd(h.con) : '0 đ') + (M ? ' · thu theo tháng, ' + kyText(M) : '')]), t.box, el('div', { class: 'pkd-2' }, [n.box, hd.box]), ng.box, el('label', { class: 'pkd-f' }, [el('span', {}, ['Người nhập hoá đơn']), nh]), dc.box, left], 'Ghi vào KHOAN THU', 'yes', function (force) {
           if (!nh.value) { nh.focus(); return Promise.resolve({ ok: false, error: 'Chưa chọn người nhập hoá đơn.' }); }
           try { localStorage.setItem(KEY, nh.value); } catch (e) {}
-          return api(me({ type: 'hs_pay', nhap: nh.value, nhapTen: PKVP.full(nh.value), tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 })).then(function (j) { if (j && j.ok) PKChi.phu(EP, u, p, 1); return j; });
+          return api(me({ type: 'hs_pay', nhap: nh.value, nhapTen: PKVP.full(nh.value), tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 })).then(function (j) { if (j && j.ok) {
+            if (TH && TH.moi) { TH.moi.push({ ngay: n.i.value, ten: h.ten.trim(), lop: h.lop.trim(), tien: +t.val(), hd: hd.i.value.trim(), nhap: PKVP.full(nh.value), m: 1 }); TH.moi = TH.moi.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return a[0].ngay < b[0].ngay ? 1 : a[0].ngay > b[0].ngay ? -1 : (b[0].m || 0) - (a[0].m || 0) || (a[0].m ? b[1] - a[1] : a[1] - b[1]); }).map(function (x) { return x[0]; }).slice(0, 30); }
+            PKChi.phu(EP, u, p, 1);
+          } return j; });
         }, function (j) { return '✅ Đã ghi thu ' + t.i.value + ' đ. ' + (j.hs.con > 0 ? 'Còn lại ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ.') + (j.note ? ' ⚠️ ' + j.note : ''); }, true);
       }
       function feeSheet() {
