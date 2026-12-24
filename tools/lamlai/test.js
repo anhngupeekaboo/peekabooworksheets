@@ -14,13 +14,13 @@ const plan=blocks=>{const o=[];let b=-1;const go=l=>l.forEach(x=>{
  (x.uj||[]).forEach(u=>o.push(['u',u[0].split(' ').map(w=>w.replace(/_/g,'\u00a0'))]));
  (x.order||[]).forEach(s=>o.push(['o',s]))});go(blocks);return o};
 (async()=>{const br=await chromium.launch();let bad=0;
- const run=async f=>{const s=fs.readFileSync(path.join(ROOT,f),'utf8');const dm=s.match(/LIVE\.dict\(document\.getElementById\('d'\),([\s\S]*?)\);\n/),DD=dm&&JSON.parse(dm[1]);const P=plan(JSON.parse(s.match(/LIVE\.page\(document\.getElementById\('m'\),([\s\S]*?)\);\n<\/script>/)[1]));
+ const run=async f=>{const s=fs.readFileSync(path.join(ROOT,f),'utf8');const dm=s.match(/LIVE\.dict\(document\.getElementById\('d'\),([\s\S]*?)\);\n/),DD=dm&&JSON.parse(dm[1]);for(const [,id,js] of s.matchAll(/LIVE\.page\(document\.getElementById\('(m[\w-]*)'\),([\s\S]*?)\);\n(?=<\/script>|LIVE)/g)){const P=plan(JSON.parse(js));
   for(const [w,h] of [[1280,800],[390,664]]){const pg=await br.newPage({viewport:{width:w,height:h}});const err=[];
    pg.on('pageerror',e=>err.push(String(e)));pg.on('response',r=>{if(r.status()>=400&&r.url().includes('localhost'))err.push(r.status()+' '+r.url())});
    await pg.route(u=>!/localhost/.test(u.host),r=>r.abort());
    await pg.goto('http://localhost:8123/'+f,{waitUntil:'load'});
-   const res=await pg.evaluate(async ([P,DD])=>{const $$=q=>[...document.querySelectorAll('#m '+q)];const out={};const N=P.length;
-    const cv=document.querySelector('#m canvas');for(let i=0;cv&&i<40&&!(cv.width>400);i++)await new Promise(r=>setTimeout(r,50));
+   const res=await pg.evaluate(async ([P,DD,id])=>{const $$=q=>[...document.querySelectorAll('#'+id+' '+q)];const out={};const N=P.length;
+    const cv=document.querySelector('#'+id+' canvas');for(let i=0;cv&&i<40&&!(cv.width>400);i++)await new Promise(r=>setTimeout(r,50));
     const fill=wrongFirst=>{const c={g:0,b:0,m:0,u:0};const last={};let first=wrongFirst;
      P.forEach(p=>{const k=p[0];
       if(k==='g'){const i=$$('input.gap')[c.g++];if(!i.disabled)i.value=first?'zzz':p[1]}
@@ -41,8 +41,8 @@ const plan=blocks=>{const o=[];let b=-1;const go=l=>l.forEach(x=>{
      out.d0=I[0].offsetHeight>0;I.forEach((x,i)=>x.value=i?A[i]:'zzz');b.click();out.d1=D.querySelector('.scores').textContent;out.dh=I[0].value===A[0][0];I[0].value=A[0];b.click();out.d2=D.querySelector('.scores').textContent.includes(A.length+'/'+A.length)&&out.d1.includes((A.length-1)+'/'+A.length)&&out.d0&&out.dh}
     out.over=document.documentElement.scrollWidth-innerWidth;out.N=N;
     const sp=document.querySelector('.sp');if(sp){const b=document.querySelector('.spbar').getBoundingClientRect();out.sp=[Math.round(sp.getBoundingClientRect().height),Math.round(b.height),b.bottom<=innerHeight+1]}
-    out.img=[...document.querySelectorAll('#m img')].filter(i=>i.loading!=='lazy'&&!i.naturalWidth).length;return out},[P,DD]).catch(e=>({err:String(e)}));
+    out.img=[...document.querySelectorAll('#'+id+' img')].filter(i=>i.loading!=='lazy'&&!i.naturalWidth).length;return out},[P,DD,id]).catch(e=>({err:String(e)}));
    const N=P.length,ok=!res.err&&!err.length&&res.s3===`${N}/${N}`&&(!res.s1||(res.s1===`${N-1}/${N}`&&res.s2===`${N-1}/${N} ${N}/${N}`))&&!res.fb0&&!res.leak&&!res.fbReset&&!res.fbAll&&res.over<=0&&!res.img&&(!DD||res.d2);
-   if(!ok)bad++;console.log(ok?'OK ':'SAI',f,w,ok?(res.sp?'sp '+res.sp:''):JSON.stringify(res)+err.slice(0,3).join(' | '));await pg.close()}};
+   if(!ok)bad++;console.log(ok?'OK ':'SAI',f+(id==='m'?'':' #'+id),w,ok?(res.sp?'sp '+res.sp:''):JSON.stringify(res)+err.slice(0,3).join(' | '));await pg.close()}}};
  const q=list.slice();await Promise.all([0,1,2,3].map(async()=>{while(q.length)await run(q.shift())}));
  console.log(list.length,'bài, lỗi:',bad);await br.close();process.exit(bad?1:0)})();

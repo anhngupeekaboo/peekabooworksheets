@@ -82,3 +82,5 @@ body.has-sp .wrap{padding-bottom:20px}
 .dln{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;font-size:17px;line-height:2.1}.dln>b{color:#e0567f}.hn{font-size:12.5px;font-weight:800;color:#8a5a00;margin-left:3px}
 @media (max-width:640px){.dln{grid-template-columns:1fr;gap:0;font-size:16px}.pmcq .opts{gap:6px}.pmcq .opt{padding:4px}.pin{width:28px;height:28px;font-size:14px;border-width:2px}.pin.ex{font-size:12px;padding:3px 8px}.lseg{padding:6px 8px}.lseg button{min-width:36px;height:36px}.lseg audio{flex-basis:100%;height:34px}.lpal{top:140px;gap:4px;padding:5px}.lpal button{min-width:0;font-size:12.5px;padding:3px 6px;min-height:34px}.lseg~.wbank.let{top:136px;max-height:none}.lseg~.wbank.let:not(.pic){position:sticky}}
 .q .qt .lnm{display:inline-block;margin:0 6px 0 0;max-width:none;border-radius:14px}
+.q .qt .lnm.big{width:120px;height:86px}
+.q .qt audio,.ex audio{vertical-align:middle;max-width:100%}.q .qt>div>audio:first-child{margin-bottom:4px}

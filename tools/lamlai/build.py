@@ -9,7 +9,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE / "data"))
 sys.dont_write_bytecode = True
 TOK = re.compile(r"\{\{([\s\S]+?)\}\}|\[\[([\s\S]+?)\]\]|\(\(([\s\S]+?)\)\)")
-VER = 3
+VER = 5
 
 def pages():
     out = {}
@@ -107,10 +107,33 @@ def shell(name, bl, n, s):
     v = dict(extra=extra, partb=partb, title=title, ver=VER, home=home, pill=pill, h1=h1, n=n, boo="listen" if dic else BOO[k], tag=tag, head=head, nav=nav, data=data)
     return re.sub(r"@(title|ver|home|pill|h1|boo|tag|head|nav|data|extra|partb|n(?!\w))", lambda m: str(v[m[1]]), SHELL)
 
+def them(name, bl, s):
+    """Trang đã có dictation tương tác: bỏ ảnh trang sách, thêm phần A phía trên."""
+    s = re.sub(r"<!--A-->.*?<!--/A-->\n?", "", s, flags=re.S)
+    s = re.sub(r'<p>(<img class="pic" src="img/l[^>]*>)+</p>', "", s)
+    part = re.search(r"Listening Part (\d)", s)[1]
+    s = s.replace("</head>", f'<!--A--><link rel="stylesheet" href="../../theme/live.css?v={VER}"><script src="../../theme/live.js?v={VER}"></script><!--/A-->\n</head>')
+    s = s.replace('<section class="card">', f'<!--A--><section class="card wide"><h2><span class="tag">Phần A</span> Listening Part {part}</h2><div id="m"></div></section><!--/A-->\n<section class="card">', 1)
+    s = s.replace('<span class="tag">Dictation</span> Listening', '<span class="tag">Phần B</span> Dictation · Listening')
+    return s.replace('<script src="../../lookup/', f"<!--A--><script>\nLIVE.page(document.getElementById('m'),{dump(bl)});\n</script><!--/A-->\n" + '<script src="../../lookup/')
+
+def tung_phan(name, parts, s):
+    """parts: {id vùng câu hỏi cũ: khối LIVE}. Giữ tiêu đề từng phần, thay ruột bằng bài tương tác."""
+    js = "".join(f"LIVE.page(document.getElementById('m-{k}'),{dump(b)});\n" for k, b in parts.items())
+    if "<!--A-->" not in s:
+        s = s.replace("</head>", f'<link rel="stylesheet" href="../../theme/live.css?v={VER}"><script src="../../theme/live.js?v={VER}"></script>\n</head>')
+        for k in parts:
+            s, n = re.subn(rf'(<section class="card)("><h2>(?:(?!</h2>).)*</h2>)(?:(?!</section>).)*<div id="{k}"></div>(?:(?!</section>).)*</section>', rf'\1 wide\2<div id="m-{k}"></div></section>', s, flags=re.S); assert n == 1, (name, k)
+            s, n = re.subn(rf"^\{{const it=PK\.mcq\(document\.getElementById\('{k}'\).*\n", "", s, flags=re.M); assert n == 1, (name, k)
+        s = s.replace('<script src="../../lookup/', '<!--A--><!--/A-->\n<script src="../../lookup/')
+    return re.sub(r"<!--A-->.*?<!--/A-->", lambda m: f"<!--A--><script>\n{js}</script><!--/A-->", re.sub(r"(theme/live\.(?:css|js)\?v=)\d+", rf"\g<1>{VER}", s), flags=re.S)
+
 def build(name, bl):
-    n = check(name, bl)
+    n = sum(check(name, b) for b in bl.values()) if isinstance(bl, dict) else check(name, bl)
     f = ROOT / name / "index.html"
     s = f.read_text(encoding="utf-8")
+    if name.startswith("grf-flyers"):
+        f.write_text((tung_phan if isinstance(bl, dict) else them)(name, bl, s), encoding="utf-8"); return n
     if name.startswith("movers-"):
         f.write_text(shell(name, bl, n, s), encoding="utf-8")
         return n
@@ -144,16 +167,17 @@ def tranh():
             im = Image.open(ROOT / d / "assets/lw" / (src + ".jpg")).convert("RGB").crop(box)
             im.resize((im.width * 2, im.height * 2), Image.LANCZOS).save(o / f"{k}.jpg", quality=88)
 
+THU = {125: "grf-flyers-c-day25"}
 def tranh_b(day=None):
     from PIL import Image
     from tranh_b import B
     for d, m in B.items():
         if day and d != day: continue
-        o = ROOT / f"movers-c-day{d}" / "tranh"; o.mkdir(exist_ok=True)
+        base = ROOT / THU.get(d, f"movers-c-day{d}"); o = base / "tranh"; o.mkdir(exist_ok=True)
         for (p, w), boxes in m.items():
-            im = Image.open(ROOT / f"movers-c-day{d}/img/p{p}.jpg").convert("RGB"); k = im.width / w
+            im = Image.open(base / (f"{p}.jpg" if "/" in str(p) else f"img/{p}.jpg" if isinstance(p, str) else f"img/p{p}.jpg")).convert("RGB"); k = im.width / w
             for f, b in boxes.items():
-                c = im.crop([round(x * k) for x in b]); c.resize((c.width * 2, c.height * 2), Image.LANCZOS).save(o / f"{f}.jpg", quality=86)
+                c = im.crop([round(x * k) for x in b]); z = 2 if d not in (16,) and f != "p5" or d in (21, 23, 25) else (1400 / c.width if f == "p5" else min(1, 1400 / c.width)); c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS).save(o / f"{f}.jpg", quality=86)
 
 def to_mau():
     """Bản đồ vùng tô màu: mỗi vật một số trong p5map.png; ghi điểm bấm thử vào tomau.json."""
@@ -161,15 +185,18 @@ def to_mau():
     from tranh_b import TO
     at = {}
     for d, m in TO.items():
-        o = ROOT / f"movers-c-day{d}" / "tranh"
-        g = Image.open(o / "p5.jpg").convert("L"); line = g.point(lambda v: 0 if v < 190 else 255).filter(ImageFilter.MinFilter(3))
+        o = ROOT / THU.get(d, f"movers-c-day{d}") / "tranh"
+        g = Image.open(o / "p5.jpg").convert("L"); k = g.width / {16: 1382, 125: 2084}.get(d, g.width); line = g.point(lambda v: 0 if v < 190 else 255).filter(ImageFilter.MinFilter(3))
         out = Image.new("L", g.size, 0); at[d] = {}
         for i, (name, spec) in enumerate(m.items(), 1):
             mask = Image.new("L", g.size, 0)
+            if k != 1: spec = [(round(x * k), round(y * k)) for x, y in spec]
             if isinstance(spec[0], list):
                 for poly in spec: ImageDraw.Draw(mask).polygon(poly, fill=255)
             else:
                 for pt in spec:
+                    if line.getpixel(pt) != 255:  # lỡ rơi vào nét vẽ: lấy điểm trống gần nhất
+                        pt = min(((pt[0] + a, pt[1] + b) for a in range(-14, 15) for b in range(-14, 15) if line.getpixel((pt[0] + a, pt[1] + b)) == 255), key=lambda q: (q[0] - pt[0]) ** 2 + (q[1] - pt[1]) ** 2, default=pt)
                     if line.getpixel(pt) != 255: print("điểm trên nét", d, name, pt); continue
                     f = line.copy(); ImageDraw.floodfill(f, pt, 128)
                     part = f.point(lambda v: 255 if v == 128 else 0); area = part.histogram()[255]

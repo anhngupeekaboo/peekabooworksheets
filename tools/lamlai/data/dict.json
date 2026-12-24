@@ -2504,5 +2504,751 @@
 ]
 ]
 ]
+],
+"16-2": [
+[
+"Example",
+"audio/seg0.mp3",
+[
+[
+"Girl",
+"Oh, look at all these children at {school}."
+],
+[
+"Boy",
+"Yes, it’s {playtime} and we’re all outside."
+],
+[
+"Girl",
+"Who’s that over there? The woman wearing a pink {sweater} and a green skirt."
+],
+[
+"Boy",
+"Oh, that’s the teacher."
+]
+]
+],
+[
+"Câu 1",
+"audio/seg1.mp3",
+[
+[
+"Girl",
+"I can see two girls {laughing} and jumping."
+],
+[
+"Boy",
+"The girl with the green {trousers} and pink shoes is Sally."
+],
+[
+"Girl",
+"Who’s her friend?"
+],
+[
+"Boy",
+"I don’t know. She’s a {new} girl in our class."
+]
+]
+],
+[
+"Câu 2",
+"audio/seg2.mp3",
+[
+[
+"Girl",
+"Who’s the boy {sitting} under the tree?"
+],
+[
+"Boy",
+"That’s Paul. He’s Jane’s {brother}."
+],
+[
+"Girl",
+"He’s {dreaming}, isn’t he?"
+],
+[
+"Boy",
+"Yes, but I don’t know what he’s dreaming about."
+]
+]
+],
+[
+"Câu 3",
+"audio/seg3.mp3",
+[
+[
+"Boy",
+"And that’s my friend, Fred, over there."
+],
+[
+"Girl",
+"Where?"
+],
+[
+"Boy",
+"He’s {carrying} a ball. He wants to play a {game}."
+],
+[
+"Girl",
+"Who does he want to play with?"
+],
+[
+"Boy",
+"He wants to play with the children who are eating {lunch}."
+]
+]
+],
+[
+"Câu 4",
+"audio/seg4.mp3",
+[
+[
+"Girl",
+"Which one is Peter?"
+],
+[
+"Boy",
+"He’s the boy who’s eating a {sandwich}. He’s sitting at the {table} with his friends."
+],
+[
+"Girl",
+"What is he wearing?"
+],
+[
+"Boy",
+"He’s wearing an {orange} T-shirt."
+],
+[
+"Girl",
+"Oh, yes. I can see him."
+]
+]
+],
+[
+"Câu 5",
+"audio/seg5.mp3",
+[
+[
+"Girl",
+"Who else is at the table?"
+],
+[
+"Boy",
+"My friend Mary."
+],
+[
+"Girl",
+"Which one is she?"
+],
+[
+"Boy",
+"She’s the one who’s wearing a blue T-shirt. She’s got long, {straight} brown hair."
+],
+[
+"Girl",
+"Yes, I can see her. She’s eating a nice {apple}."
+],
+[
+"Boy",
+"Yes, she loves {fruit}."
+]
+]
+]
+],
+"16-3": [
+[
+"Example",
+"audio/seg0.mp3",
+[
+[
+"Woman",
+"What are you doing, Fred?"
+],
+[
+"Fred",
+"I’m writing an {email}. I’m writing about my {birthday} party."
+],
+[
+"Woman",
+"Oh, when was it?"
+],
+[
+"Fred",
+"It was on {Saturday}."
+],
+[
+"Woman",
+"How old are you now?"
+],
+[
+"Fred",
+"{Nine}."
+]
+]
+],
+[
+"Câu 1",
+"audio/seg1.mp3",
+[
+[
+"Woman",
+"Where did you have your party? Did you have it at {home}?"
+],
+[
+"Fred",
+"We went to {Green} Park."
+],
+[
+"Woman",
+"How do you {spell} Green Park?"
+],
+[
+"Fred",
+"Capital G-R-E-E-N, capital P-A-R-K."
+],
+[
+"Woman",
+"Oh yes, that’s a {nice} park."
+]
+]
+],
+[
+"Câu 2",
+"audio/seg2.mp3",
+[
+[
+"Woman",
+"What was the {weather} like that day? Was it a nice day?"
+],
+[
+"Fred",
+"Yes, it was. It was {sunny}."
+]
+]
+],
+[
+"Câu 3",
+"audio/seg3.mp3",
+[
+[
+"Woman",
+"How many {children} came to your party?"
+],
+[
+"Fred",
+"Mmm, {three} boys and two girls and me."
+],
+[
+"Woman",
+"That’s {six} people."
+]
+]
+],
+[
+"Câu 4",
+"audio/seg4.mp3",
+[
+[
+"Woman",
+"And what did you do at the party? Did you eat some {cake}?"
+],
+[
+"Fred",
+"Yes, we did. We ate cake and we played {football}. It was {fun}."
+]
+]
+],
+[
+"Câu 5",
+"audio/seg5.mp3",
+[
+[
+"Woman",
+"And did you get lots of {presents}?"
+],
+[
+"Fred",
+"Oh yes, my friends gave me lots of presents. I got a new T-shirt, a {comic}, a CD…"
+],
+[
+"Woman",
+"What was your {favourite} present?"
+],
+[
+"Fred",
+"A {DVD} of my favourite film. My mum and dad gave it to me."
+],
+[
+"Woman",
+"What a great present."
+]
+]
+]
+],
+"16-4": [
+[
+"Example",
+"audio/seg0.mp3",
+[
+[
+"Man",
+"Hello Mary, did you have a good {weekend}?"
+],
+[
+"Mary",
+"Yes, Saturday was really {busy}. Nobody was at home."
+],
+[
+"Man",
+"What did you do?"
+],
+[
+"Mary",
+"Well, Mum went to visit my {Grandma} on Saturday morning."
+],
+[
+"Man",
+"Did she go to her house?"
+],
+[
+"Mary",
+"No, she’s in {hospital}. She went to visit her there. I gave her a {card} to take."
+]
+]
+],
+[
+"Câu 1",
+"audio/seg1.mp3",
+[
+[
+"Man",
+"Did your Dad go to the hospital too?"
+],
+[
+"Mary",
+"No, he didn’t. He {drove} into town."
+],
+[
+"Man",
+"What did he do there?"
+],
+[
+"Mary",
+"He went to the {market} and bought some {fruit} and vegetables."
+],
+[
+"Man",
+"Oh yes, there’s a market on Saturday morning."
+]
+]
+],
+[
+"Câu 2",
+"audio/seg2.mp3",
+[
+[
+"Man",
+"What did your brothers do?"
+],
+[
+"Mary",
+"Well, Jack went to town too."
+],
+[
+"Man",
+"Did he go to the {library}?"
+],
+[
+"Mary",
+"No, he didn’t. He went to the {swimming} pool. He met some friends there."
+],
+[
+"Man",
+"Does he like swimming?"
+],
+[
+"Mary",
+"Yes, it’s his {favourite} sport."
+]
+]
+],
+[
+"Câu 3",
+"audio/seg3.mp3",
+[
+[
+"Man",
+"And your other brother, Paul?"
+],
+[
+"Mary",
+"Paul doesn’t like swimming, but he plays {tennis} on Saturdays."
+],
+[
+"Man",
+"Did he go to the {park}?"
+],
+[
+"Mary",
+"No, he didn’t. He went to the {sports} centre with his friend."
+],
+[
+"Man",
+"The new sports centre in town?"
+],
+[
+"Mary",
+"Yes."
+]
+]
+],
+[
+"Câu 4",
+"audio/seg4.mp3",
+[
+[
+"Man",
+"Does your sister like sports?"
+],
+[
+"Mary",
+"Who? Lily? Yes, she does, but she has to {work} hard this month."
+],
+[
+"Man",
+"Oh, why?"
+],
+[
+"Mary",
+"She has exams soon, so she works in the library most days."
+],
+[
+"Man",
+"Does she go at the {weekend}?"
+],
+[
+"Mary",
+"Yes, she went to the library on Saturday. She likes working on the {computers} there because it’s {quiet}."
+]
+]
+],
+[
+"Câu 5",
+"audio/seg5.mp3",
+[
+[
+"Man",
+"What about you, Mary? What did you do?"
+],
+[
+"Mary",
+"Oh, I had a {lovely} time on Saturday."
+],
+[
+"Man",
+"Oh, why?"
+],
+[
+"Mary",
+"It was my friend’s birthday and we went to a {café} in town with her parents."
+],
+[
+"Man",
+"That sounds fun."
+],
+[
+"Mary",
+"Yes, we had a {pizza} and lemonade for lunch."
+],
+[
+"Man",
+"Oh, nice."
+]
+]
+]
+],
+"16-5": [
+[
+"Example",
+"audio/seg0.mp3",
+[
+[
+"Man",
+"What did you and your friends do yesterday, Jane?"
+],
+[
+"Jane",
+"We went for a {picnic}."
+],
+[
+"Man",
+"Oh, that’s nice. Did you go to the {park}?"
+],
+[
+"Jane",
+"No. We went to the {beach} and we had a picnic there."
+]
+]
+],
+[
+"Câu 1",
+"audio/seg1.mp3",
+[
+[
+"Man",
+"Did you take your food and drink?"
+],
+[
+"Jane",
+"Yes, we took a {bottle} of lemonade, some {sandwiches} and some fruit."
+],
+[
+"Man",
+"What else did you take? Did you take a comic or your {skates}?"
+],
+[
+"Jane",
+"No. We didn’t want to read or skate. But I took my {camera} because I wanted to take {photos}."
+]
+]
+],
+[
+"Câu 2",
+"audio/seg2.mp3",
+[
+[
+"Man",
+"What was the weather like? Was it a nice day?"
+],
+[
+"Jane",
+"Yes, it was very nice. It was {hot} and sunny."
+],
+[
+"Man",
+"Not too {windy}?"
+],
+[
+"Jane",
+"No, it wasn’t windy."
+]
+]
+],
+[
+"Câu 3",
+"audio/seg3.mp3",
+[
+[
+"Man",
+"What did you do after lunch? Did you go for a {walk}?"
+],
+[
+"Jane",
+"Yes, we did. Do you know what we found?"
+],
+[
+"Man",
+"No, what did you find?"
+],
+[
+"Jane",
+"An {old} map. It was in an old {box}. It showed us the way to a big {tree}."
+],
+[
+"Man",
+"How exciting! Did you go to the tree?"
+],
+[
+"Jane",
+"Yes, we did."
+]
+]
+],
+[
+"Câu 4",
+"audio/seg4.mp3",
+[
+[
+"Man",
+"What was in the tree?"
+],
+[
+"Jane",
+"There was a {beautiful} parrot in the tree."
+],
+[
+"Man",
+"Do you think it was a {pirate}’s parrot?"
+],
+[
+"Jane",
+"Yes, I think the pirate lived on an {island} near the beach."
+]
+]
+],
+[
+"Câu 5",
+"audio/seg5.mp3",
+[
+[
+"Man",
+"Did you go home after the picnic?"
+],
+[
+"Jane",
+"Yes, we did."
+],
+[
+"Man",
+"What did you do there?"
+],
+[
+"Jane",
+"We looked at our photos on the {computer} and we wrote an {email} about our fantastic day."
+],
+[
+"Man",
+"What a good idea. I’d like to {read} it."
+]
+]
+]
+],
+"16-6": [
+[
+"Example",
+"audio/seg0.mp3",
+[
+[
+"Woman",
+"Can you see the people in the {park}?"
+],
+[
+"Boy",
+"Yes, I can. They’re having a nice time."
+],
+[
+"Woman",
+"Yes, that’s right. Now, look at the {lake}. Colour the {water} blue."
+],
+[
+"Boy",
+"OK."
+]
+]
+],
+[
+"Câu 1",
+"audio/seg1.mp3",
+[
+[
+"Woman",
+"Now, let’s colour the girl’s {clothes}. What colour do you want to choose for the girl’s {trousers}?"
+],
+[
+"Boy",
+"Mmm, {pink}, I think. Can I colour her trousers pink?"
+],
+[
+"Woman",
+"Yes, OK. Colour them pink."
+]
+]
+],
+[
+"Câu 2",
+"audio/seg2.mp3",
+[
+[
+"Woman",
+"Now, I want you to colour the {dog}. Can you see him?"
+],
+[
+"Boy",
+"Yes, he’s {sleeping} on the grass. Can I colour him {brown}?"
+],
+[
+"Woman",
+"Yes, colour him brown."
+]
+]
+],
+[
+"Câu 3",
+"audio/seg3.mp3",
+[
+[
+"Woman",
+"What about the boy who is {climbing} the tree?"
+],
+[
+"Boy",
+"Can I colour his T-shirt?"
+],
+[
+"Woman",
+"Yes, colour his T-shirt {red}."
+]
+]
+],
+[
+"Câu 4",
+"audio/seg4.mp3",
+[
+[
+"Woman",
+"Now, I want you to {write} something for me."
+],
+[
+"Boy",
+"What would you like me to write?"
+],
+[
+"Woman",
+"Let’s write the {name} of the park. Write it on the {sign}."
+],
+[
+"Boy",
+"OK. What’s the name of the park?"
+],
+[
+"Woman",
+"{King’s} Park."
+],
+[
+"Boy",
+"How do you spell that?"
+],
+[
+"Woman",
+"Capital K-I-N-G-S, that’s King’s, and Park, that’s capital P-A-R-K."
+]
+]
+],
+[
+"Câu 5",
+"audio/seg5.mp3",
+[
+[
+"Woman",
+"Now, let’s colour something {else}. What else can we colour?"
+],
+[
+"Boy",
+"Can I colour the {football}?"
+],
+[
+"Woman",
+"Yes, of course."
+],
+[
+"Boy",
+"I’d like to colour it {green}."
+],
+[
+"Woman",
+"OK, well done. The picture looks really nice now."
+]
+]
+]
 ]
 }
