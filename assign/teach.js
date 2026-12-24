@@ -309,6 +309,7 @@
     document.body.append(pan); bl.setAttribute('aria-expanded', 'true');
     put(LS, 'pkt-seen', notices().slice(0, 300)); badge();
   }
+  function tell() { document.dispatchEvent(new CustomEvent('pkt:items')); }   /* ô lớp (giaovien/cls.js) vẽ lại checklist bài Cambridge */
   function bell() {
     var s = staff(); if (!s || window.parent !== window) return; addCss();
     if (!bl) {
@@ -319,8 +320,8 @@
       document.addEventListener('pkc:results', badge);
       if (s.all) setInterval(function () { if (!document.hidden && !pan) bell(); }, 18e4);   /* Dashboard, Văn phòng mở sẵn: 3 phút xem lại 1 lần */
     }
-    var hit = get(SS, 'pkt-al'); if (hit && hit.gv === s.gv && Date.now() - hit.at < 12e4) { AL = hit.d; badge(); return; }
-    post({ type: 'alerts' }).then(function (j) { AL = j.ok && j.items ? j : { off: 1 }; if (!AL.off) put(SS, 'pkt-al', { gv: s.gv, at: Date.now(), d: AL }); badge(); if (pan) { closePan(); open(); } }, function () { AL = { off: 1 }; if (pan) { closePan(); open(); } });
+    var hit = get(SS, 'pkt-al'); if (hit && hit.gv === s.gv && Date.now() - hit.at < 12e4) { AL = hit.d; badge(); tell(); return; }
+    post({ type: 'alerts' }).then(function (j) { AL = j.ok && j.items ? j : { off: 1 }; if (!AL.off) put(SS, 'pkt-al', { gv: s.gv, at: Date.now(), d: AL }); badge(); tell(); if (pan) { closePan(); open(); } }, function () { AL = { off: 1 }; if (pan) { closePan(); open(); } });
   }
-  window.PKTeach = { bell: bell, page: function () { bar(); bell(); }, assign: assign };
+  window.PKTeach = { items: function () { return AL && AL.items || []; }, bell: bell, page: function () { bar(); bell(); }, assign: assign };
 })();
