@@ -41,8 +41,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   var OF = 'pk-office', TK = 'pk-teacher', TH = 'b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
-  var acc = document.getElementById('acc'), back = new URLSearchParams(location.search).get('next') === 'map';
-  if (back) acc.value = 'Tổng';
+  var acc = document.getElementById('acc');
   var el = PKC.el, app = document.getElementById('app'), pw = document.getElementById('pw'), err = document.getElementById('err'), dlg = document.getElementById('dlg');
   var dash = null;
   var DAYS = fetch('../office/days.json').then(function (r) { return r.json(); }).catch(function () { return {}; });
@@ -55,7 +54,6 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
         if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : /^Sai tên/.test(j.error) ? 'Wrong password. Tap 👁 to see what you typed.' : 'The server is busy. Please try again in a minute.'; return; }
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
-        if (back) { location.replace('/peekaboolessonplan/'); return; }   /* vào từ nút Center login của trang danh sách lesson plan */
         return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true }); PKVD.init(EP, u, p); PKMT.init(EP, u, p, { vp: 1 }); show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); dash = PKDash(wb, x[0], EP, u, p, function (c) { return nut(c, x[1]); }); [].forEach.call(document.querySelectorAll('header nav a:not(.on)'), function (a) { a.onclick = function (e) { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(a.getAttribute('href')); } }; }); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
