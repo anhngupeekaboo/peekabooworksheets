@@ -79,7 +79,7 @@ G.page({json.dumps(bs,ensure_ascii=False)});
 </html>
 '''
 def main():
-    want=sys.argv[1:] or list(DAYS);lpf=f'{R}/lesson-plan/{SLUG}.html';lp=open(lpf).read();miss={}
+    want=sys.argv[1:] or list(DAYS);lpf=os.path.join(os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src'),'pages',SLUG+'.html');lp=open(lpf).read();miss={}
     for key in want:
         d=DAYS[key];jobs=[]
         for s in pics(d['bai'],set()):
@@ -115,6 +115,7 @@ def main():
         if jobs:asyncio.run(run())
         B_=d['bai'].values() if isinstance(d['bai'],dict) else d['bai'];print(key,len(B_),'bài',[count(e[4]) for e in B_])
     open(lpf,'w').write(lp)
+    subprocess.run([sys.executable,f'{R}/tools/lp_lock.py'],check=True)  # mã hoá vào lesson-plan/
     subprocess.run([sys.executable,f'{R}/kids/_src/lpweb_extra.py','--days'],check=True)  # tên bài ở nút Giao bài (office/days.json)
     for m,k in sorted(miss.items()):print('THIẾU TRANH',m,sorted(k))
 if __name__=='__main__':main()

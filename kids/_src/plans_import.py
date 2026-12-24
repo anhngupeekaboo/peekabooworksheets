@@ -1,9 +1,9 @@
-"""Lesson plan gốc của KET, GRF KET, PET (file .xlsx tải từ Google Sheets) → kids/_src/plans.json (30 buổi, chỉ nội dung dạy).
+"""Lesson plan gốc của KET, GRF KET, PET (file .xlsx tải từ Google Sheets) → lesson-plan-src/plans.json (30 buổi, chỉ nội dung dạy).
 Repo công khai: bỏ mọi link, mật khẩu, tài khoản, ghi chú mở đề; link bài online và Mock Test do lpweb_extra.py / mock.py gắn.
 Chạy: python3 kids/_src/plans_import.py ket-a=duong/dan/ket-a.xlsx pet-b=... (cấp không nêu thì giữ nguyên)"""
 import json, os, re, sys
 import openpyxl
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plans.json')
+OUT = os.path.join(os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src'), 'plans.json')  # bản gốc không để trong kho công khai (tools/lp_lock.py)
 HEAD = [('LESSONS', 'lesson'), ('SB', 'sb'), ('WB', 'wb'), ('VOCABULARY', 'voc'), ('GRAMMAR', 'gr'), ('TỪ VỰNG / NGỮ PHÁP', 'gr'), ('DAY', 'day')]
 SECRET = re.compile(r'(?i)mật khẩu|tài khoản|ilove|\bpass(word)?\s*[:=]|\bmk\s*[:=]')
 SKIP = re.compile(r'(?i)^(ws (day|full|cùng|sửa)|mô phỏng|đề mô phỏng|link |note\b|trong link|\+ (class|practice|có nút|writing)|handout\b(?! \d)|hd\b|\[hd\]|ngân hàng đề|audio)|\.docx?\b')

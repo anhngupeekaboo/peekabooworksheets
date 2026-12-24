@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lpplan, mock, slides
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 E = html.escape
+LP = os.path.join(lpplan.SRC, 'pages')  # trang gốc ngoài kho công khai; tools/lp_lock.py mã hoá vào lesson-plan/
 LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file video, nhóm
     ('grf-starters-a', 'GRF Starters A', ['grf-starters-a'], 'GRF STARTERS A', 'GRF'),
     ('grf-starters-b', 'GRF Starters B', ['grf-starters-b'], 'GRF STARTERS B', 'GRF'),
@@ -239,7 +240,7 @@ def page(slug, name, D, VV):
         vrows += (f'<tr id="v{i}"><td class=day>{E(v["unit"])}</td><td><b class=st>{E(v["title"])}</b>{links}</td>'
                   f'<td><details><summary>📄 Script ({len(v["lines"])} lines)</summary><ol class="sc rp">{sc}</ol></details></td></tr>')
     if not vrows: vrows = '<tr><td colspan=3><p>Sample videos for this level are being added.</p></td></tr>'
-    tpl = open(os.path.join(ROOT, 'lesson-plan', 'flyers-a.html'), encoding='utf-8').read()
+    tpl = open(os.path.join(LP, 'flyers-a.html'), encoding='utf-8').read()
     head = tpl[:tpl.index('<main class=frame>')]
     head = head.replace('<title>FLYERS A – Lesson plan', f'<title>{E(name.upper())} – Lesson plan').replace('<h1>Flyers A</h1>', f'<h1>{E(name)}</h1>')
     head = re.sub(r'<a class="pill" href="../kids/flyers-a/">[^<]*</a>', '', head)
@@ -288,10 +289,10 @@ def build(src):
                 if not d['ex']: raise SystemExit(f'{d["dir"]}: không thấy bài nào')
                 if hw: days[slug].append({'d': re.match(r'Day ([\d–-]+)', d['h1'])[1].replace('–', '-'), 't': d['h1'], 'ex': [t for _, t in hw], 'p': p})
         else: days[slug] = homework(D)
-        open(os.path.join(ROOT, 'lesson-plan', slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV))
+        open(os.path.join(LP, slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV))
         cards.setdefault(grp, []).append(f'<div class="c">{tag(slug)}<h3>{E(name)}</h3><p>{f"{total(slug)} lessons" if slug in lpplan.PLANS else (str(count(D)) + " Days") if count(D) else ""}{" · Prepare" if is26(slug) else " · tests at 8, 16, 24" if is24(slug) else f" · {len(VV)} sample videos" if VV else ""}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
         print(slug, count(D), 'days', len(VV), 'videos')
-    ip = os.path.join(ROOT, 'lesson-plan', 'index.html'); s = open(ip, encoding='utf-8').read()
+    ip = os.path.join(LP, 'index.html'); s = open(ip, encoding='utf-8').read()
     s = re.sub(r'<!--extra-->.*?<!--/extra-->', '', s, flags=re.S)
     blk = '<!--extra-->' + ''.join(f'<section class="g" style="background:{BG[g]}"><h2>{E(t)}</h2><div class="lv">{"".join(cards.get(g, []))}</div></section>' for g, t in GROUPS) + '<!--/extra-->'
     i = s.index('</div><h2 class="t">Practice for students'); s = s[:i] + blk + s[i:]
@@ -302,4 +303,6 @@ def build(src):
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--days']: save_days({x[0]: homework(level_days(x[0], x[2])) for x in LEVELS if not old_road(x[0])})
-    else: build(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/kids-posters/scripts')
+    else:
+        build(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/kids-posters/scripts')
+        import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'lp_lock.py')], check=True)

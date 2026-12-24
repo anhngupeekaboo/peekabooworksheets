@@ -6,6 +6,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mock, slides
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E_ = html.escape
+# trang gốc ghi ngoài kho công khai, tools/lp_lock.py mã hoá rồi mới ghi vào lesson-plan/
+LP = os.path.join(os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src'), 'pages')
 # link sheet lesson plan không để ở đây (repo công khai): giáo viên mở từ cổng, lấy từ file bảo mật
 LEVELS = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b',
           'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c',
@@ -38,7 +40,7 @@ if (window === window.top) (function () {
 
 def page(title, body, css=''):
     nav = ''.join(f'<a{''} href="{u}">{t}</a>' for i, (t, u) in enumerate(NAV))
-    return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../assign/gate.js?v=1"></script>'
+    return (f'<!doctype html><html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../assign/gate.js?v=2"></script>'
             f'<title>{E_(title)} · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">'
             f'<link rel="stylesheet" href="../theme/cam.css?v=4">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
@@ -140,7 +142,7 @@ def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json')))
     S = video_scripts(T)
     vp = os.path.join(ROOT, 'noidung', 'videos.json'); V = json.load(open(vp, encoding='utf-8')) if os.path.exists(vp) else {}
-    out = os.path.join(ROOT, 'lesson-plan'); os.makedirs(out, exist_ok=True)
+    out = LP; os.makedirs(out, exist_ok=True)
     cards = {}; daylist = {}
     for slug in LEVELS:
         spec = json.load(open(os.path.join(ROOT, 'kids/_src/levels', slug.replace('-', '_') + '.json')))
@@ -189,7 +191,7 @@ def build():
         lv = ''.join(c for sl, c in cards.items() if sl.startswith(pre))
         groups += f'<section id="{g.lower()}" class="g"><h2>{g}</h2><div class="lv">{lv}</div></section>'
     body = ('<section class="hero"><div class="wr"><div class="txt"><span class="tag">For Peekaboo teachers</span><h1>Peekaboo <span>Teaching Map</span></h1><p class="slo">Happy teachers, happy kids!</p>'
-            '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../tong/?next=map">Center login</a></div></div>'
+            '<p class="chip">Lesson plan · TinyKids to Flyers</p><div class="cta"><a class="btn" href="#cap-do">Choose a level</a><a class="btn white" href="../giaovien/">Teacher portal</a><a class="btn white" id="acc" href="../tong/">Center login</a></div></div>'
             f'<div class="pic"><img class="photo" src="../assets/home/hero.jpg" alt="Peekaboo students" width="1000" height="721"><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></div></section>'
             f'<main class="wr body" id="cap-do"><h2 class="t">Which level are you teaching today?</h2><div class="gg">{groups}</div><h2 class="t">Practice for students</h2><div id="std"></div></main>'
             '<script src="../giaovien/cls.js?v=25"></script><script>(function(){document.getElementById("std").append(PKC.study(true));'
@@ -205,3 +207,4 @@ if __name__ == '__main__':
     src = '/mnt/project-files/kids-posters/scripts'
     if os.path.isdir(src):
         import lpweb_extra; lpweb_extra.build(src)
+    import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'lp_lock.py')], check=True)
