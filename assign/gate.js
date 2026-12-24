@@ -19,7 +19,7 @@
     var g = document.createElement('div'), b = document.createElement('div'), h = document.createElement('h1'), p = document.createElement('p');
     g.className = 'pk-gt'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Đăng nhập');
     h.textContent = 'Đăng nhập để xem'; p.textContent = 'Trang này dành cho giáo viên và văn phòng Peekaboo.'; b.append(h, p);
-    [['Teacher', '/peekabooteacher/'], ['Office', '/peekaboooffice/'], ['Dashboard', '/peekaboodashboard/?next=map']].forEach(function (x) {
+    [['Teacher', '/peekabooteacher/'], ['Office', '/peekaboooffice/'], ['Dashboard', '/peekaboodashboard/']].forEach(function (x) {
       var a = document.createElement('a'); a.href = x[1]; a.target = '_top'; a.textContent = x[0]; b.append(a);
     });
     g.append(b); document.body.append(g);
