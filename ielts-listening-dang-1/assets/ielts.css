@@ -1,0 +1,28 @@
+.gv{max-width:none;margin:0 0 16px}
+.mt,.fl,.tq{display:grid;gap:10px}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mw{font-size:18px;color:#33479e;min-width:9em}
+.eq{color:#9a8a6a;font-weight:800}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.9}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tgrid.num{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.tcell{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fffdf4;border:2px solid #fbe9b0;border-radius:14px;padding:8px 10px}
+.tcell .lab{font-weight:800;color:#6b6784;font-size:15px}
+.grp{font:800 19px/1.2 "Baloo 2",sans-serif;color:#33479e;margin:14px 0 0;padding:6px 12px;background:#eef4ff;border-left:6px solid #33479e;border-radius:10px}
+.clip{font:800 15px Nunito,sans-serif;background:#33479e;color:#fff;border:0;border-radius:999px;padding:5px 14px;margin-right:6px;cursor:pointer;min-height:36px}
+.clip.on{background:#e05a86}
+/* dictionary popup */
+.dpop{position:absolute;z-index:9999;max-width:300px;background:#fff;border:3px solid #33479e;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font:16px/1.4 Nunito,sans-serif}
+.dpop .dw{font:800 20px/1.2 "Baloo 2",sans-serif;color:#33479e;display:flex;align-items:center;gap:8px}
+.dpop .dv{margin-top:4px;color:#33304a;font-weight:700}
+.dpop .dn{margin-top:4px;color:#6b6784;font-size:14px}
+.dpop button{border:0;background:#ffe680;border-radius:999px;padding:2px 10px;font-size:16px;cursor:pointer}
+.dpop .dx{margin-left:auto;background:#eee}
+.dhl{background:#fff1a8;border-radius:4px}
+.tblwrap .tbl th{position:static}
+.tqs .row{display:block;line-height:2.1}.tqs .row>*{vertical-align:middle;margin-right:4px}.tqs .qn{display:inline-grid}
+.tbl td.fam{font-size:14.5px;color:#33479e;font-weight:700;min-width:9em}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.steps a{background:#33479e;color:#fff;text-decoration:none;font:800 15px Nunito,sans-serif;border-radius:999px;padding:6px 14px}
+.stepH{font:800 26px/1.2 "Baloo 2",sans-serif;color:#33479e;margin:26px 0 10px;padding:10px 16px;background:#ffe680;border-radius:16px;scroll-margin-top:60px}
+.stepN{display:inline-block;background:#e05a86;color:#fff;border-radius:999px;padding:2px 12px;font-size:18px;margin-right:6px;vertical-align:middle}

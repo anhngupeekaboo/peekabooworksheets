@@ -1,5 +1,6 @@
 /* 🎤 Placement Test (Speaking đầu vào) cho Dashboard và Office:
    mỗi cấp độ một thẻ, có nút mở bản web và nút tải PDF (phiếu chấm, câu hỏi test, tranh).
+   Mục TEN gồm đề Mock test (trang làm bài trên web) và Placement Test: PKPlace.mount(div) (Office, Dashboard).
    Dùng: PKPlace.box(base) → trả về một <section>; base là đường dẫn tới thư mục speaking-test/ (vd '../speaking-test/'). */
 (function () {
   var L = [
@@ -33,6 +34,12 @@
     }
     return el('div', { class: 'plc' }, [el('h3', {}, [x.n, el('small', {}, [x.c])])].concat(rows));
   }
+  /* đề Mock test trên web: giáo viên đã có link từng đề trong lesson plan */
+  function mock() {
+    var B = [['Starters', 'starters'], ['Movers', 'movers'], ['Flyers', 'flyers'], ['KET', 'ket'], ['KET Compact', 'ket-compact'], ['PET', 'pet']];
+    return el('section', { class: 'plx' }, [el('h2', {}, ['📝 Mock test']), el('p', {}, ['Đề thi thử theo cấp độ, học sinh làm bài trên web.']),
+      el('div', { class: 'plr' }, B.map(function (b) { return el('a', { class: 'pill', href: '../cambridge/bank/' + b[1] + '/', target: '_blank', rel: 'noopener' }, [b[0]]); }))]);
+  }
   function css() {
     if (document.getElementById('pk-place-css')) return;
     var s = el('style', { id: 'pk-place-css' });
@@ -44,12 +51,13 @@
     document.head.append(s);
   }
   window.PKPlace = {
+    TEN: '📝 Đề kiểm tra',
     box: function (base) {
       css();
       return el('section', { class: 'plx' }, [el('h2', {}, ['🎤 Placement Test']),
         el('p', {}, ['Speaking test đầu vào 2027. Mở trên web để chấm trực tiếp, hoặc tải PDF để in.']),
         el('div', { class: 'plg' }, L.map(function (x) { return card(base, x); }))]);
     },
-    mount: function (div) { div.append(this.box('../speaking-test/')); }
+    mount: function (div) { if (!div.firstChild) { css(); div.append(mock(), this.box('../speaking-test/')); } }
   };
 })();
