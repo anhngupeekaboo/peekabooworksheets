@@ -1,8 +1,63 @@
-# Part III of the interactive Movers C handouts (Day 11-15, 27), in the exam format of the day.
+# Part III of the interactive Movers C handouts, in the exam format of the day.
+# paper: Part III on paper stays as it is in the .docx (Day 1-7); its title and text are read from there.
 # The theory and the multiple-choice questions live in the .docx files; build.py reads them from there.
 # mcq: {question number: (question or None, [A, B, C] or None, key letter)} - corrections applied to the .docx
 # text: {old text: new text} - theory corrections applied to the .docx
 H = {
+"day01-rw6-present-continuous": dict(
+  sub="Formula 9 + Formula 5 · House, actions · 15 câu trắc nghiệm + bài đọc",
+  mcq={}, text={},
+  part=dict(kind="text", paper=True, head="PART III – READING", how="Read the text. Answer questions 1–5 with full sentences. Then write ONE sentence about your house.",
+    ph="Write a full sentence", own="Write one sentence about YOUR house:",
+    items=[("Where is Tony?", ["(He is|He's|Tony is|Tony's) in the bathroom( upstairs|)"]),
+           ("What is Jill laughing at?", ["(She is|She's|Jill is|Jill's) laughing at a( funny|)( TV|) film"]),
+           ("What is Mum cooking?", ["(She is|She's|Mum is|Mum's) cooking pancakes( for breakfast|)"]),
+           ("What is Dad doing?", ["(He is|He's|Dad is|Dad's) planting( some|) flowers( in the garden|)"]),
+           ("Where is the cat?", ["(It is|It's|The cat is|The cat's|There is a cat) on the balcony"])])),
+"day02-l3-past-simple-weather": dict(
+  sub="Past simple + Formula 3 (was/were) · Transport, weather · 15 câu trắc nghiệm + bài đọc",
+  mcq={1: ("We ____ tennis last Saturday.", ["play", "played", "playing"], "B"),
+       2: ("After the game yesterday, we ____ TV.", ["watched", "watch", "watching"], "A"),
+       3: ("Yesterday evening, I ____ to my friend's house by bus.", ["go", "went", "goes"], "B"),
+       7: ("Last Monday, it ____ cold.", ["is", "was", "were"], "B"),
+       9: ("They ____ at the bus station at 8 o'clock yesterday.", ["was", "were", "are"], "B")}, text={},
+  part=dict(kind="tf", paper=True, head="PART III – READING", how="Read the text. Choose True or False.",
+    items=[("On Monday it was sunny.", "False"), ("Sam rode his bike on Tuesday.", "True"), ("The family went to the city by car.", "False"),
+           ("Sam flew a kite on Thursday.", "True"), ("On Friday Sam watched a film at home.", "True")])),
+"day03-rw5-past-story-because": dict(
+  sub="Past simple + Formula 8 · Feelings, opposites · 15 câu trắc nghiệm + bài đọc",
+  mcq={2: (None, ["when", "or", "but"], "A"), 3: (None, ["because", "but", "or"], "B"),
+       6: ("Jack was very tired yesterday. He ____ do the test.", ["couldn't", "can't", "didn't can"], "A"),
+       7: ("Amy ____ all the answers in the test yesterday.", ["know", "knew", "knows"], "B"),
+       11: ("It was raining and he didn't have an umbrella, so he was ____.", ["wet", "hungry", "thirsty"], "A")}, text={},
+  part=dict(kind="text", paper=True, head="PART III – READING", how="Read the story. Write 1, 2 or 3 words to complete the sentences.",
+    items=[("The children had a test on ____.", ["Monday( morning|)"]), ("The children couldn't use their ____.", ["books"]), ("Jack went to bed late on ____.", ["Sunday"]),
+           ("Amy thought the test was ____.", ["easy"]), ("Mr Brown gave Peter a ____.", ["glass of water"]), ("After the test, Sally read her ____.", ["favourite book", "favorite book"])])),
+"day04-l2-did-questions": dict(
+  sub="Formula 6 (did + V0) + Formula 4 · Places, days · 15 câu trắc nghiệm + bài đọc",
+  mcq={4: (None, ["at", "with", "on"], "B")}, text={},
+  part=dict(kind="text", paper=True, head="PART III – READING", how="Read the text and answer the questions. Write 1, 2 or 3 words.",
+    items=[("When did Vicky go to the farm?", ["(last |on |)Saturday"]), ("Who did she go with?", ["(with |)(her friend |)Paul", "her friend"]), ("How did they get there?", ["by bus", "bus", "a bus"]),
+           ("Where did they have lunch?", ["(in the |at the |the |)farm (café|cafe)", "(in the |at the |the )(café|cafe)"]), ("What did Vicky buy for her mum?", ["a cup", "cup"])])),
+"day05-rw3-comparisons": dict(
+  sub="Formula 7 + Formula 3 · Animals · 15 câu trắc nghiệm + bài đọc",
+  mcq={10: ("Look! There's a crocodile! I'm ____ of it.", ["afraid", "bear", "happy"], "A")}, text={},
+  part=dict(kind="box", paper=True, head="PART III – READING", how="Read the story. Choose the correct word from the box for numbers 1–5. There is one extra word.",
+    options=["bigger", "jungle", "afraid", "parrot", "photos", "cage"],
+    items=[("First they saw a green ____.", "parrot"), ("The lions came from the ____ in Africa.", "jungle"), ("A lion is ____ than a cat.", "bigger"),
+           ("Jim's sister was ____.", "afraid"), ("Jim took lots of ____ of the animals.", "photos")])),
+"day06-l5-havegot-prepositions": dict(
+  sub="Formula 2 + Formula 3 + Formula 9 · Appearance, clothes · 15 câu trắc nghiệm + bài đọc",
+  mcq={}, text={},
+  part=dict(kind="tf", paper=True, head="PART III – READING", how="Read the text. Choose True or False.",
+    items=[("Jim's dad has got a beard.", "True"), ("Jim's mum has got short hair.", "False"), ("Mum is standing between Jim and Mary.", "True"),
+           ("Mary is wearing a red scarf.", "False"), ("There is a fan above the ticket desk.", "True")])),
+"day07-review-c1": dict(
+  sub="Ôn ngữ pháp 6 buổi trước Mock Test 8 · 15 câu trắc nghiệm + bài đọc",
+  mcq={4: ("Last Friday it ____ cold and snowy.", ["is", "were", "was"], "C"), 13: (None, ["couldn't", "can't", "doesn't"], "A")}, text={},
+  part=dict(kind="text", paper=True, head="PART III – READING", how="Read the story. Write 1, 2 or 3 words to complete the sentences.",
+    items=[("The children went to the park on ____.", ["Saturday", "last Saturday"]), ("They went to the park by ____.", ["bus"]), ("Mary was wearing a ____.", ["red scarf"]),
+           ("The wind took the scarf up into ____.", ["a( tall|) tree"]), ("Sam couldn't get the scarf because the tree was ____.", ["too big"]), ("After that, the children had a picnic next to ____.", ["the lake", "a lake"])])),
 "day11-rw4-questions-numbers": dict(
   sub="Formula 2 + Formula 7 · Numbers, ordinals, the sky · 15 câu trắc nghiệm + Reading & Writing Part 4",
   mcq={2: (None, ["does", "can", "is"], "B")},

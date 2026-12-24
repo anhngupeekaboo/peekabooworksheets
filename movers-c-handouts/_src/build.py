@@ -3,7 +3,7 @@
 python3 build.py          docx + pdf (pdf.py) + index.html
 python3 build.py --audio  also re-record the listening parts (edge-tts, ffmpeg)
 """
-import asyncio, copy, glob, html, json, os, re, subprocess, sys, tempfile
+import asyncio, copy, glob, html, itertools, json, os, re, subprocess, sys, tempfile
 import docx
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.table import Table
@@ -86,6 +86,7 @@ def script_lines(p):
 
 def edit_docx(path, h):
     d = docx.Document(path)
+    before = d.element.xml
     for old, new in h["text"].items():
         for p in d.paragraphs:
             if p.text == old:
@@ -104,6 +105,14 @@ def edit_docx(path, h):
             keys[n] = k
     q_tpl, o_tpl, key_tpl = P[i2 + 2], P[i2 + 3], P[ik + 1]
     part = h["part"]
+    set_text(P[ik + 1], "Part II: " + "   ".join(f"{n}. {keys[n]}" for n in sorted(keys)))
+    if not part.get("paper"):
+        edit_part3(P, part, i3, ik, q_tpl, o_tpl, key_tpl)
+    if d.element.xml != before:
+        d.save(path)
+
+
+def edit_part3(P, part, i3, ik, q_tpl, o_tpl, key_tpl):
     set_text(P[i3], part["head"])
     set_text(P[i3 + 1], part["how"])
     for p in P[i3 + 2:ik - 1]:
@@ -119,7 +128,6 @@ def edit_docx(path, h):
         if style == "title":
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.runs[0].bold = True
-    set_text(P[ik + 1], "Part II: " + "   ".join(f"{n}. {keys[n]}" for n in sorted(keys)))
     for p in P[ik + 2:]:
         p._p.getparent().remove(p._p)
     anchor = key_tpl._p
@@ -128,7 +136,6 @@ def edit_docx(path, h):
         anchor.addnext(el)
         anchor = el
         set_text(Paragraph(el, P[ik]._parent), t)
-    d.save(path)
 
 
 def runs_html(p):
@@ -167,6 +174,12 @@ def read_docx(path):
     return th, qs
 
 
+def variants(a):
+    """All answers of "(He is|He's) in the bathroom( upstairs|)"."""
+    parts = [x.split("|") for x in re.split(r"[()]", a)]
+    return ["".join(c) for c in itertools.product(*parts)]
+
+
 def online_part(p):
     r = {k: p[k] for k in ("kind", "head", "how", "title")}
     if p["kind"] == "cloze":
@@ -176,9 +189,11 @@ def online_part(p):
     elif p["kind"] == "match":
         r.update(audio="audio/full.mp3", options=p["options"], items=[{"q": n, "a": p["options"][ABC.index(a)]} for n, a in p["items"]])
     elif p["kind"] == "box":
-        r.update(options=p["options"], items=[{"q": q, "a": a} for q, a in p["items"]])
-    else:
+        r.update(text=p.get("text", ""), options=p["options"], items=[{"q": q, "a": a} for q, a in p["items"]])
+    elif p["kind"] == "tf":
         r.update(text=p["text"], items=[{"q": q, "a": a} for q, a in p["items"]])
+    else:
+        r.update(text=p["text"], ph=p.get("ph", "1, 2 or 3 words"), own=p.get("own", ""), items=[{"q": q, "a": [v for x in a for v in variants(x)]} for q, a in p["items"]])
     return r
 
 
@@ -229,7 +244,7 @@ h2{color:#a35f00;font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:16px 0 6
 .bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 6px}.bank span{background:#fff3cd;border-radius:10px;padding:4px 12px;font-weight:800}
 select,input{font:inherit;font-size:16px;border:2px solid #ecd9a0;border-radius:12px;padding:8px 10px;background:#fff;color:#3d2f10;width:100%;max-width:420px}
 .a{color:#2b8a3e;font-weight:800;margin-top:4px}audio{width:100%;margin:2px 0 8px}
-.score{font-weight:900;font-size:18px;text-align:center;margin:12px 0}.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.own{border-top:1px solid #f3e3b0;padding:12px 0}.score{font-weight:900;font-size:18px;text-align:center;margin:12px 0}.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 @media(max-width:560px){.ops{grid-template-columns:1fr}.cz .ops{grid-template-columns:repeat(3,1fr)}.cz .ops button{text-align:center;padding:8px 4px}}
 @media print{.bar,.foot,audio{display:none}body{background:#fff}}"""
 
@@ -244,8 +259,9 @@ function pick(row){row.querySelectorAll('button').forEach(b=>b.onclick=()=>{row.
 function part(){$('#s3').textContent='';let h=`<div class="tt">${E(P.title)}</div>`;if(P.audio)h+=`<audio controls preload="none" src="${P.audio}"></audio>`;
  if(P.kind==='cloze'){let n=0,rows='';const t=E(P.text).replace(/\[([^\]]+)\]/g,(m,g)=>{n++;const o=g.split('|');rows+=`<div class="q cz" data-a="${o[0]}"><div class="ops" data-g="${n}">${mix(o).map(w=>`<button data-v="${w}">${w}</button>`).join('')}</div></div>`;return `<span class="gap" id="g${n}">${n}</span>`});h+=`<div class="tx">${t}</div>`+rows.replace(/<div class="ops" data-g="(\d+)">/g,'<div class="qt">$1.</div>$&')}
  else if(P.kind==='abc')h+=P.items.map((x,i)=>`<div class="q" data-a="${E(x.o[x.a])}"><div class="qt">${i+1}. ${E(x.q)}</div>${x.s?`<audio controls preload="none" src="${x.s}"></audio>`:''}<div class="ops${x.s?'':' one'}">${x.o.map((o,k)=>`<button data-v="${E(o)}">${'ABC'[k]}. ${E(o)}</button>`).join('')}</div></div>`).join('');
- else if(P.options){if(P.kind==='box')h+=`<div class="bank">${P.options.map(o=>`<span>${E(o)}</span>`).join('')}</div>`;h+=P.items.map((x,i)=>`<div class="q" data-a="${E(x.a)}"><div class="qt">${i+1}. ${E(x.q)}</div><select aria-label="${E(x.q)}"><option value="">Chọn đáp án…</option>${P.options.map(o=>`<option>${E(o)}</option>`).join('')}</select></div>`).join('')}
- else h+=`<div class="tx">${E(P.text)}</div>`+P.items.map((x,i)=>`<div class="q" data-a="${E(x.a.join('|'))}"><div class="qt">${i+1}. ${E(x.q)}</div><input aria-label="Câu ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1, 2 or 3 words"></div>`).join('');
+ else if(P.kind==='tf')h+=`<div class="tx">${E(P.text)}</div>`+P.items.map((x,i)=>`<div class="q" data-a="${x.a}"><div class="qt">${i+1}. ${E(x.q)}</div><div class="ops">${['True','False'].map(o=>`<button data-v="${o}">${o}</button>`).join('')}</div></div>`).join('');
+ else if(P.options){if(P.text)h+=`<div class="tx">${E(P.text)}</div>`;if(P.kind==='box')h+=`<div class="bank">${P.options.map(o=>`<span>${E(o)}</span>`).join('')}</div>`;h+=P.items.map((x,i)=>`<div class="q" data-a="${E(x.a)}"><div class="qt">${i+1}. ${E(x.q)}</div><select aria-label="${E(x.q)}"><option value="">Chọn đáp án…</option>${P.options.map(o=>`<option>${E(o)}</option>`).join('')}</select></div>`).join('')}
+ else h+=`<div class="tx">${E(P.text)}</div>`+P.items.map((x,i)=>`<div class="q" data-a="${E(x.a.join('|'))}"><div class="qt">${i+1}. ${E(x.q)}</div><input aria-label="Câu ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${E(P.ph)}"></div>`).join('')+(P.own?`<div class="own"><div class="qt">${P.items.length+1}. ${E(P.own)}</div><input aria-label="${E(P.own)}" autocomplete="off" placeholder="Viết một câu của em (câu này không chấm điểm)"></div>`:'');
  $('#part').innerHTML=h;document.querySelectorAll('#part .ops').forEach(pick)}
 const norm=s=>s.trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/[.!?]$/,'');
 function check(){const Q=[...document.querySelectorAll('#part .q')];let ok=0,left=0;
@@ -258,6 +274,15 @@ function check(){const Q=[...document.querySelectorAll('#part .q')];let ok=0,lef
 mcq();part();"""
 
 
+def paper_text(path):
+    """Title and reading text of Part III in the .docx."""
+    T = [p.text for p in docx.Document(path).paragraphs]
+    i = next(i for i, t in enumerate(T) if t.startswith("PART III")) + 2
+    i += T[i].startswith("Words:")
+    n = next(k for k in range(i, len(T)) if T[k].startswith("1. "))
+    return dict(title=T[i], text="\n".join(t for t in T[i + 1:n] if t.strip()))
+
+
 def page(slug, h):
     doc = os.path.basename(glob.glob(os.path.join(ROOT, slug, "*.docx"))[0])[:-5]
     d = docx.Document(os.path.join(ROOT, slug, doc + ".docx"))
@@ -265,7 +290,8 @@ def page(slug, h):
     skill = d.sections[0].header.paragraphs[0].text.split("•")[-1].strip()
     th, qs = read_docx(os.path.join(ROOT, slug, doc + ".docx"))
     e = html.escape
-    data = json.dumps({"qs": qs, "part": online_part(h["part"])}, ensure_ascii=False).replace("</", "<\\/")
+    part = {**h["part"], **(paper_text(os.path.join(ROOT, slug, doc + ".docx")) if h["part"].get("paper") else {})}
+    data = json.dumps({"qs": qs, "part": online_part(part)}, ensure_ascii=False).replace("</", "<\\/")
     open(os.path.join(ROOT, slug, "index.html"), "w").write(f"""<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Handout · {e(name)} · PEEKABOO GRF Movers C</title><style>{CSS}</style></head>
 <body><main><div class="b">🐰 PEEKABOO ENGLISH CENTER · GRF MOVERS C · {e(skill)} · HANDOUT</div><h1>{e(name)}</h1><p class="sub">{e(h["sub"])}</p>

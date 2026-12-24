@@ -4,8 +4,9 @@ import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(H, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'onday'))
 import vocab
-P = json.load(open(H + '/plans.json', encoding='utf-8')); J = json.load(open(ROOT + '/office/days.json', encoding='utf-8')); N = {}
-for l in open(H + '/plan_2026.txt', encoding='utf-8'):
+SRC = os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src')  # bản gốc không để trong kho công khai (tools/lp_lock.py)
+P = json.load(open(SRC + '/plans.json', encoding='utf-8')); J = json.load(open(ROOT + '/office/days.json', encoding='utf-8')); N = {}
+for l in open(SRC + '/plan_2026.txt', encoding='utf-8'):
     l = l.strip()
     if not l or l.startswith('//'): continue
     if l.startswith('== '): slug = l[3:]; N[slug] = []; continue
@@ -23,4 +24,4 @@ for l in open(H + '/plan_2026.txt', encoding='utf-8'):
             if w and 'day29' not in d['p'] and d['d'] != '30': x['voc'] = [', '.join(y[0] for y in w[:20])]
     N[slug].append(x)
 for k, v in N.items(): assert [x['day'] for x in v] == list(range(1, 31)), k; print(k, len(v), 'buổi ·', sum('voc' in x for x in v), 'buổi có từ vựng')
-P.update(N); json.dump(P, open(H + '/plans.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+P.update(N); json.dump(P, open(SRC + '/plans.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
