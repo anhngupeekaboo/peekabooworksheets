@@ -2,8 +2,8 @@
    PKHD.mount(root, 'tong' | 'van-phong' | 'giao-vien'): vẽ các trang của tài khoản đó
    PKHD.nav(wb): nút ❓ Hướng dẫn trên thanh menu Văn phòng
    S: mỗi trang là [tên, [[tên nhóm, [các việc]], …]]
-   Mỗi việc: [mascot theme/boo, tên việc, [các bước ngắn, tối đa 3], ngày thêm (không bắt buộc)]; **chữ** = tên nút trên web, nên gọi theo tên mục, không tả vị trí trên menu
-   Việc có ngày thêm thì hiện nhãn "Mới" trong MOI ngày */
+   Mỗi việc: [mascot theme/boo, tên việc, [các bước ngắn, tối đa 3]]; **chữ** = tên nút trên web, nên gọi theo tên mục, không tả vị trí trên menu
+   Mỗi lần chỉ hiện một nhóm; gõ ô tìm thì tìm trong mọi nhóm của trang đang mở */
 (function () {
   var S = {
     db: ['📊 Dashboard', [
@@ -94,16 +94,12 @@
   };
   var P = { tong: [['db'], ['vp'], ['gv', 'hs']], 'van-phong': [['vp'], ['hs']], 'giao-vien': [['gv'], ['hs']] };
   var BOO = new URL('../theme/boo/', document.currentScript.src).href;
-  var CSS = '.phd{padding:18px 0 8px;color:#22264A}.phd [hidden]{display:none!important}.phd button{font-family:inherit}.phd-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:20px}.phd-top h2{margin:0;font-size:30px;line-height:1.15}' +
-    '.phd-pg,.phd-nh{display:flex;flex-wrap:wrap;gap:8px}.phd-pg button,.phd-nh button,.phd-ve{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;background:#fff;border:2px solid #33479C;color:#33479C}.phd-pg button[aria-pressed=true],.phd-nh button[aria-pressed=true]{background:#33479C;color:#fff}.phd button:focus-visible,.phd-q:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
+  var CSS = '.phd{padding:18px 0 8px;color:#22264A}.phd button{font-family:inherit}.phd-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:20px}.phd-top h2{margin:0;font-size:30px;line-height:1.15}' +
+    '.phd-pg,.phd-nh{display:flex;flex-wrap:wrap;gap:8px}.phd-pg button,.phd-nh button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;background:#fff;border:2px solid #33479C;color:#33479C}.phd-pg button[aria-pressed=true],.phd-nh button[aria-pressed=true]{background:#33479C;color:#fff}.phd button:focus-visible,.phd-q:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.phd-q{box-sizing:border-box;width:270px;max-width:100%;height:46px;margin-left:auto;padding:0 18px;border:2px solid #33479C;border-radius:999px;background:#fff;color:#22264A;font:700 16px Nunito,sans-serif}.phd-0{font-weight:700}' +
-    '.phd .phd-gh{margin:24px 0 10px;font:800 20px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd h3 img{object-fit:contain;flex:none}' +
     '.phd ol{list-style:none;margin:0;padding:0;counter-reset:s}.phd li{counter-increment:s;position:relative;margin:0;padding:3px 0 0 46px;min-height:34px;font-size:17px;line-height:1.5}.phd li+li{margin-top:12px}.phd li b{color:#33479C}.phd li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#33479C;color:#fff;font:800 17px/32px "Baloo 2",Nunito,sans-serif;text-align:center}' +
-    /*A*/ '.phd-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.phd-o{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:10px 14px;min-height:76px;font-weight:800;font-size:17px;line-height:1.25}.phd-o:hover{box-shadow:0 0 0 2px #33479C}.phd-o img{width:52px;height:50px;object-fit:contain;flex:none}' +
-    '.phd-v{max-width:620px;margin:16px auto 0;background:#fff;border-radius:28px;padding:22px 28px 28px}.phd-v h3{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:800 26px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-v h3 img{width:92px;height:86px}.phd-v li{font-size:19px}' +
-    /*B*/ '.phd-w{max-width:760px;margin:18px auto 0}.phd-w article{background:#fff;border-radius:24px;padding:16px 24px 20px;margin-bottom:12px}.phd-w h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-w h3 img{width:52px;height:50px}.phd-nh{justify-content:center}.phd-nh button{border-color:transparent}.phd-nh button[aria-pressed=true]{background:#FFD400;color:#22264A}' +
-    '@media(max-width:1000px){.phd-g{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
-    '@media(max-width:760px){.phd-top h2{font-size:25px}.phd-q{margin-left:0;width:100%}.phd-pg button,.phd-nh button{font-size:15px;padding:8px 14px}.phd-nh{justify-content:flex-start}.phd-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phd-o{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:10px 8px;font-size:16px}.phd-v{padding:18px 18px 22px}.phd-v h3{font-size:23px}.phd-v h3 img{width:72px;height:68px}.phd-w article{padding:14px 16px 18px}}';
+    '.phd-w{max-width:760px;margin:18px auto 0}.phd-w article{background:#fff;border-radius:24px;padding:16px 24px 20px;margin-bottom:12px}.phd-w h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-w h3 img{width:52px;height:50px;object-fit:contain;flex:none}.phd-nh{justify-content:center;margin-top:16px}.phd-nh button{border-color:transparent}.phd-nh button[aria-pressed=true]{background:#FFD400;color:#22264A}' +
+    '@media(max-width:760px){.phd-top h2{font-size:25px}.phd-q{margin-left:0;width:100%}.phd-pg button,.phd-nh button{font-size:15px;padding:8px 14px}.phd-nh{justify-content:flex-start}.phd-w article{padding:14px 16px 18px}}';
   function css() { if (document.getElementById('phd-css')) return; var s = document.createElement('style'); s.id = 'phd-css'; s.textContent = CSS; document.head.append(s); }
   function bold(t) { return t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
   function boo(n) { return '<img src="' + BOO + n + '.png" alt="">'; }
@@ -111,29 +107,22 @@
   function fold(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
   function mount(root, who) {
     if (root.firstChild) return; css();
-    var B = window.PHD_K === 'b', pages = P[who], tr = 0, nh = 0, d = document.createElement('div'); d.className = 'phd';
+    var pages = P[who], tr = 0, nh = 0, d = document.createElement('div'); d.className = 'phd';
     d.innerHTML = '<div class="phd-top"><h2>Hướng dẫn sử dụng</h2><input class="phd-q" type="search" placeholder="Tìm việc, ví dụ: phụ đạo" aria-label="Tìm trong hướng dẫn"></div><div class="phd-pg" role="group" aria-label="Trang hướng dẫn">' +
       pages.map(function (p) { return '<button type="button">' + (p.length > 1 ? '👩‍🏫 Giáo viên, học sinh' : S[p[0]][0]) + '</button>'; }).join('') + '</div><div class="phd-b"></div>';
-    var o = d.querySelector('.phd-b'), q = d.querySelector('.phd-q'), bt = d.querySelectorAll('.phd-pg button'), ds;
+    var o = d.querySelector('.phd-b'), q = d.querySelector('.phd-q'), bt = d.querySelectorAll('.phd-pg button');
     function ve() {
       var w = fold(q.value).split(/\s+/).filter(Boolean), g = [];
       [].forEach.call(bt, function (x, i) { x.setAttribute('aria-pressed', String(i === tr)); });
       pages[tr].forEach(function (k) { S[k][1].forEach(function (n) { g.push([n[0] || (pages[tr].length > 1 ? S[k][0] : ''), n[1]]); }); });
-      var thanh = B && !w.length && g.length > 1 ? '<div class="phd-nh" role="group" aria-label="Nhóm việc" style="margin-top:16px">' + g.map(function (n, i) { return '<button type="button" data-n="' + i + '" aria-pressed="' + (i === nh) + '">' + n[0] + '</button>'; }).join('') + '</div>' : '';
-      if (B && !w.length) g = [g[nh]];
-      ds = [];
+      var thanh = !w.length && g.length > 1 ? '<div class="phd-nh" role="group" aria-label="Nhóm việc">' + g.map(function (n, i) { return '<button type="button" data-n="' + i + '" aria-pressed="' + (i === nh) + '">' + n[0] + '</button>'; }).join('') + '</div>' : '';
+      if (!w.length) g = [g[nh]];
       g = g.map(function (n) { return [n[0], n[1].filter(function (x) { var t = fold(x[1] + ' ' + x[2].join(' ')); return w.every(function (y) { return t.indexOf(y) >= 0; }); })]; }).filter(function (n) { return n[1].length; });
-      o.innerHTML = thanh + (!g.length ? '<p class="phd-0">Không thấy việc này. Thử từ khác nhé.</p>' : B ? '<div class="phd-w">' + g.map(function (n) { return n[1].map(function (x) { return '<article class="phd-k">' + buoc(x) + '</article>'; }).join(''); }).join('') + '</div>' :
-        g.map(function (n) { return (n[0] ? '<h3 class="phd-gh">' + n[0] + '</h3>' : '<br>') + '<div class="phd-g">' + n[1].map(function (x) { return '<button type="button" class="phd-o phd-k" data-x="' + (ds.push(x) - 1) + '">' + boo(x[0]) + '<span>' + x[1] + '</span></button>'; }).join('') + '</div>'; }).join(''));
+      o.innerHTML = thanh + (!g.length ? '<p class="phd-0">Không thấy việc này. Thử từ khác nhé.</p>' : '<div class="phd-w">' + g.map(function (n) { return n[1].map(function (x) { return '<article class="phd-k">' + buoc(x) + '</article>'; }).join(''); }).join('') + '</div>');
     }
     [].forEach.call(bt, function (x, i) { x.onclick = function () { tr = i; nh = 0; ve(); }; });
     q.oninput = ve;
-    o.onclick = function (e) {
-      var t = e.target.closest('button'); if (!t) return;
-      if (t.dataset.n) { nh = +t.dataset.n; ve(); }
-      else if (t.dataset.x) { o.innerHTML = '<br><button type="button" class="phd-ve">← Việc khác</button><article class="phd-v">' + buoc(ds[t.dataset.x]) + '</article>'; d.scrollIntoView(); }
-      else ve();
-    };
+    o.onclick = function (e) { var t = e.target.closest('button'); if (t) { nh = +t.dataset.n; ve(); o.querySelector('[data-n="' + nh + '"]').focus(); } };
     ve(); root.append(d);
   }
   function nav(wb) {
