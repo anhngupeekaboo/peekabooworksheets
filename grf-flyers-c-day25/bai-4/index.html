@@ -13,15 +13,17 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<!--A--><link rel="stylesheet" href="../../theme/live.css?v=6"><script src="../../theme/live.js?v=6"></script><!--/A-->
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Flyers C · Day 25</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
 <div class="page">
-<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS C · DAY 25 · FANTASTIC FLYERS PT – LISTENING</span><h1>Bài 4 · Dictation Listening Part 3</h1><p class="sub">Fantastic Flyers Practice Test · 6 đoạn · 17 chỗ trống</p></div><div class="mascot" aria-hidden="true">✍️</div></div></header>
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS C · DAY 25 · PRACTICE TEST – LISTENING</span><h1>Bài 4 · Dictation Listening Part 3</h1><p class="sub">Practice Test · 6 đoạn · 17 chỗ trống</p></div><div class="mascot" aria-hidden="true">✍️</div></div></header>
 <main class="wrap">
+<!--A--><section class="card wide"><h2><span class="tag">Phần A</span> Listening Part 3</h2><div id="m"></div></section><!--/A-->
 <section class="card">
-<h2><span class="tag">Dictation</span> Listening Part 3 – Listen and write a letter in each box</h2>
-<div class="rub"><p>Listen and write the missing word.</p><p><img class="pic" src="img/l3a.jpg" alt="Tranh đề" style="max-height:560px"><img class="pic" src="img/l3b.jpg" alt="Tranh đề" style="max-height:560px"></p></div>
+<h2><span class="tag">Phần B</span> Dictation · Listening Part 3 – Listen and write a letter in each box</h2>
+<div class="rub"><p>Listen and write the missing word.</p></div>
 <div class="ctrl" style="margin:12px 0"><label>Cả bài:</label><audio class="fullaudio" controls preload="none" src="audio/full.mp3"></audio>
 <label for="rate">Tốc độ:</label><select id="rate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></div>
 <div class="wbank" id="wb"><span class="lbl">🧩 Word Bank – 20 từ</span></div>
@@ -39,6 +41,9 @@ PK.flow(document.getElementById('fm'),it,{unit:'chỗ trống'});
 const rs=document.getElementById('rate');const setR=()=>document.querySelectorAll('audio').forEach(a=>a.playbackRate=parseFloat(rs.value));rs.onchange=setR;
 document.querySelectorAll('audio').forEach(a=>{a.addEventListener('play',()=>{setR();document.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause()})})});
 </script>
+<!--A--><script>
+LIVE.page(document.getElementById('m'),[{"rub":"<b>Part 3.<\/b> Daisy is talking about her holiday photos. Where was each photo? Listen and tap the letter."},{"segs":[["Ex","audio/s0.mp3"],["1","audio/s1.mp3"],["2","audio/s2.mp3"],["3","audio/s3.mp3"],["4","audio/s4.mp3"],["5","audio/s5.mp3"]]},{"ex":"Daisy and Jane on a boat → <b>the lake<\/b>"},{"bank":["A","B","D","E","F","G","H"],"keep":1,"t":"Tap a letter, then tap the gap","img":["../tranh/l-A.jpg","../tranh/l-B.jpg","../tranh/l-D.jpg","../tranh/l-E.jpg","../tranh/l-F.jpg","../tranh/l-G.jpg","../tranh/l-H.jpg"]},{"rows":["<img class=\"lnm big\" src=\"../tranh/n-1.jpg\" alt=\"Photo 1\"> [[G~~“That is at the <b>police station<\/b>. Jane lost her bag at the airport!”]]","<img class=\"lnm big\" src=\"../tranh/n-2.jpg\" alt=\"Photo 2\"> [[E~~“He’s outside the <b>hotel<\/b> in Como.”]]","<img class=\"lnm big\" src=\"../tranh/n-3.jpg\" alt=\"Photo 3\"> [[F~~“We are at the <b>circus<\/b>!”]]","<img class=\"lnm big\" src=\"../tranh/n-4.jpg\" alt=\"Photo 4\"> [[D~~“We went on a day trip to a <b>village<\/b> near the lake.”]]","<img class=\"lnm big\" src=\"../tranh/n-5.jpg\" alt=\"Photo 5\"> [[A~~“We went to an <b>island<\/b> for the day.”]]"]}]);
+</script><!--/A-->
 <script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>
