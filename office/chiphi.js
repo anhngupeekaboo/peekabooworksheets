@@ -66,7 +66,7 @@
   function ghiNote(c, hd, con) { return [c >= 0 ? CACH_GHI[c] : '', hd ? 'CÓ HOÁ ĐƠN' : '', con.trim()].filter(Boolean).join(' · '); }
   function mount(box, EP, u, p) {
     style(); box.textContent = '';
-    var goc = el('section', { class: 'cp' }), D = null, pin = '', thang = '', loc = '', tim = '', bao = ''; box.append(goc);
+    var goc = el('section', { class: 'cp' }), D = null, pin = '', thang = '', loc = '', tim = '', bao = '', dongBo = 0; box.append(goc);
     function goi(x) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p, pin: pin }, x)) }).then(function (r) { return r.json(); }); }
     var ic = function (t) { var n = D.nhom.filter(function (x) { return x.ten === t; })[0]; return n ? n.ic : '📦'; };
     goc.append(el('p', { class: 'cp-m' }, ['Đang tải chi phí…']));
@@ -92,7 +92,7 @@
       goc.append(el('div', { class: 'cp-2' }, [
         el('div', { class: 'cp-c' }, [el('div', { class: 'cp-hd' }, [el('h3', {}, ['Chi theo nhóm'])]), G.length ? thanh(G, ic, '#d9730d', function (k) { loc = loc === k ? '' : k; ve(); }, loc) : el('p', { class: 'cp-m' }, ['Tháng này chưa có khoản nào.']), G.length ? el('p', { class: 'cp-m' }, ['Bấm một nhóm để chỉ xem khoản của nhóm đó.']) : null]),
         el('div', { class: 'cp-c' }, [el('div', { class: 'cp-hd' }, [el('h3', {}, ['Các khoản chi']), bo, q]), ds])]));
-      veDs();
+      veDs(); if (D.role === 'admin') goc.append(phuBox());
       function veDs() {
         ds.textContent = ''; var k = fold(tim), L = A.filter(function (x) { return (!loc || x.nhom === loc) && (!k || fold([x.nd, x.nguoi, x.note, x.nhom, x.tien].join(' ')).indexOf(k) >= 0); }).sort(function (x, y) { return x.ngay < y.ngay ? 1 : x.ngay > y.ngay ? -1 : y.row - x.row; }), n = '';
         if (!L.length) ds.append(el('p', { class: 'cp-m' }, [A.length ? 'Không có khoản nào khớp.' : 'Bấm ＋ Ghi khoản chi để thêm khoản đầu tiên.']));
@@ -103,6 +103,12 @@
       var b = el('button', { class: 's', type: 'button', 'aria-label': 'Sửa khoản ' + (x.nd || vnd(x.tien)) }, ['✏️']); b.onclick = function () { bang(x); };
       var n = docNote(x.note);
       return el('div', { class: 'cp-r' }, [el('span', { class: 'ic', title: x.nhom }, [ic(x.nhom)]), el('div', { class: 't' }, [el('b', { class: x.nd ? null : 'th' }, [x.nd || 'Chưa ghi nội dung']), el('small', {}, [[/^20/.test(x.ngay) && x.ngay.slice(0, 7) === thang ? '' : dmy(x.ngay), x.nguoi, n.cach >= 0 ? CACH[n.cach] : '', n.hd ? 'có hoá đơn' : '', n.con, x.nhap ? x.nhap + ' ghi' : ''].filter(Boolean).join(' · ')])]), el('b', { class: x.tien ? null : 'th' }, [x.tien ? vnd(x.tien) : 'thiếu tiền']), b]);
+    }
+    function phuBox() {
+      var s = el('span', {}, ['📄 File phụ: đang kiểm tra…']), b = el('button', { class: 'cp-b nhat', type: 'button' }, ['Cập nhật ngay']), x = el('div', { class: 'cp-lk', role: 'status' }, [s, b]); b.style.marginLeft = 'auto';
+      var ra = function (j) { b.disabled = false; if (j.tat || j.error === 'missing name') { x.hidden = true; return; } s.textContent = j.ok ? '📄 File phụ có khoản thu và khoản chi, cập nhật lúc ' + j.luc.slice(11) + ' ngày ' + dmy(j.luc.slice(0, 10)).slice(0, 5) + '.' : '⚠️ ' + (j.error || 'Chưa ghi được vào file phụ.'); };
+      b.onclick = function () { b.disabled = true; s.textContent = '📄 Đang cập nhật file phụ…'; phu(EP, u, p, 1).then(ra); };
+      phu(EP, u, p, dongBo).then(ra); dongBo = 0; return x;
     }
     function khoa() {
       if (D.role !== 'admin') return el('div', { class: 'cp-lk' }, ['🔒 Lương, thưởng và ứng lợi nhuận không hiện ở đây.']);
@@ -136,6 +142,7 @@
           [luu, xoa].forEach(function (b) { if (b) b.disabled = false; });
           if (j.ask) { force = true; msg.textContent = j.ask; luu.textContent = 'Vẫn ghi'; return; }
           if (!j.ok) { msg.textContent = j.error || j.pinError || 'Chưa lưu được.'; return; }
+          dongBo = 1; if (D.role !== 'admin') { phu(EP, u, p, 1); dongBo = 0; }
           D = j; bao = xong; if (moi) thang = moi.ngay.slice(0, 7); d.close(); ve();
         }).catch(function () { [luu, xoa].forEach(function (b) { if (b) b.disabled = false; }); msg.textContent = 'Không kết nối được, chưa chắc đã lưu. Mở lại mục Chi phí để kiểm tra.'; });
       };
@@ -157,7 +164,7 @@
     var von = function (x) { return x.nhom ? x.nhom === 'Ứng lợi nhuận' : /lợi nhuận/i.test(x.nd); }, chiDu = D.chi.filter(function (x) { return !von(x); }), coNhom = D.chi.some(function (x) { return x.nhom; });
     var trong = function (a, m, den) { return a.filter(function (x) { return x.ngay.slice(0, 7) === m && (!den || x.ngay <= den); }); };
     var S = M.map(function (m) { return { m: m, thu: tong(trong(D.thu, m), 'da'), chi: tong(trong(chiDu, m), 'tien') }; });
-    var capCua = function (x) { var m = String(x.nd).match(/^\d{4}_(.+?)-\d/); return m ? m[1].replace(/_\d+$/, '').replace(/[-_]+/g, ' ').trim() : 'Khoản thu khác'; }, coCua = function (x) { var m = String(x.nd).match(/-(Ms\.?\s*[^-]+)-/i); return m ? m[1].trim() : 'Khoản thu khác'; };
+    var capCua = function (x) { var m = String(x.nd).match(/^(?:\d{4}_)?(.+?)-\d+-(?:MS|MR)/i); return m ? m[1].toUpperCase().replace(/_\d+$/, '').replace(/[-_]+/g, ' ').replace('TYNI', 'TINY').replace(/^(SMART|SUPER)$/, '$1KIDS').replace(/^PRE$/, 'PRE STARTERS').trim() : 'Khoản thu khác'; }, coCua = function (x) { var m = String(x.nd).match(/-(Ms\.?\s*[^-]+)-/i); return m ? m[1].trim().replace(/^ms\.?\s*/i, 'Ms ').replace(/^(Ms )(.+)$/, function (_, a, b) { return a + b.toLowerCase().replace(/(^|[\s.])(\S)/g, function (z, k, c) { return k + c.toUpperCase(); }); }) : 'Khoản thu khác'; };
     ve();
     function ve() {
       goc.textContent = '';
@@ -192,5 +199,7 @@
     function tb(h, rows) { var c = function (t) { return function (x) { return x && x.n != null ? el(t, { class: 'n' }, [x.n]) : el(t, {}, [x]); }; }; return el('table', { class: 'cp-t' }, [el('thead', {}, [el('tr', {}, h.map(c('th')))]), el('tbody', {}, rows.map(function (r) { return el('tr', {}, r.map(c('td'))); }))]); }
     function danhSach(ten, a, h, f) { return el('details', { class: 'cp-c' }, [el('summary', {}, [ten + ' trong tháng (' + a.length + ')']), el('div', { class: 'cp-sc' }, [tb(h, a.slice().sort(function (x, y) { return x.ngay < y.ngay ? 1 : -1; }).map(f))])]); }
   }
-  window.PKChi = { mount: mount, doanhThu: doanhThu };
+  /* 📄 file phụ: nhờ Apps Script chép khoản thu, khoản chi sang; chạy ngầm, lỗi thì thôi (mục Chi phí của Dashboard mới hiện kết quả) */
+  function phu(EP, u, p, force) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'phu', gv: u, pw: p, force: force ? 1 : 0 }) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: 'Không kết nối được.' }; }); }
+  window.PKChi = { mount: mount, doanhThu: doanhThu, phu: phu };
 })();

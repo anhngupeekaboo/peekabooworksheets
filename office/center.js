@@ -131,6 +131,8 @@
       var b = el('button', { class: 'pill', type: 'button', role: 'tab' }, [(t[2] ? '🔒 ' : '') + t[0]]);
       b.onclick = function () { go(i); }; tabs.append(b);
     });
+    /* mỗi lần mở trang: chép khoản thu, chi mới sang file phụ (chạy sau khi dữ liệu chính đã về) */
+    (loading || load()).then(function (j) { if (j.ok && j.v >= 8) PKChi.phu(EP, u, p); }, function () {});
     if (opt.onData) (loading || load()).then(function (j) { if (j.ok) { D = j; opt.onData(j); } else { loading = null; opt.onData(null, j.error); } }, function () { loading = null; opt.onData(null, 'net'); });
     if (opt.onThu) (loading || load()).then(function (j) { if (j.ok) { D = D || j; thuLoad(); } }, function () {});
     go(0);
@@ -395,7 +397,7 @@
         sheet('➕ Thu tiền của ' + (nick(h.ten) || bare(h.ten)), [el('p', { class: 'pkc-m' }, ['Lớp ' + lopName(lopOf(h.lop), h.lop) + ' · còn phải thu ' + (h.con > 0 ? vnd(h.con) : '0 đ') + (M ? ' · thu theo tháng, ' + kyText(M) : '')]), t.box, el('div', { class: 'pkd-2' }, [n.box, hd.box]), ng.box, el('label', { class: 'pkd-f' }, [el('span', {}, ['Người nhập hoá đơn']), nh]), dc.box, left], 'Ghi vào KHOAN THU', 'yes', function (force) {
           if (!nh.value) { nh.focus(); return Promise.resolve({ ok: false, error: 'Chưa chọn người nhập hoá đơn.' }); }
           try { localStorage.setItem(KEY, nh.value); } catch (e) {}
-          return api(me({ type: 'hs_pay', nhap: nh.value, nhapTen: PKVP.full(nh.value), tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 }));
+          return api(me({ type: 'hs_pay', nhap: nh.value, nhapTen: PKVP.full(nh.value), tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 })).then(function (j) { if (j && j.ok) PKChi.phu(EP, u, p, 1); return j; });
         }, function (j) { return '✅ Đã ghi thu ' + t.i.value + ' đ. ' + (j.hs.con > 0 ? 'Còn lại ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ.') + (j.note ? ' ⚠️ ' + j.note : ''); }, true);
       }
       function feeSheet() {

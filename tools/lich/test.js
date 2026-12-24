@@ -207,4 +207,23 @@ ok('chi phí: Văn phòng không thấy, không sửa được khoản lương; 
   assert.deepEqual([K.get(4, 8), K.get(4, 10), K.get(9, 8), K.get(3, 2)], ['a', 'c', 'd', 'Nguyễn Thị An Bình']); assert.equal(y.g.SpreadsheetApp.getActiveSpreadsheet().getSheetByName('💸 Nhật ký chi phí').getLastRow(), 5);
   var c = call(y, { type: 'center', pin: 'thu' }); assert(c.ok, c.error); assert.equal(c.chi.filter(function (q) { return q.nhom === 'Lương, thưởng'; }).length, 1); assert(!call(y, { type: 'center' }).chi);
 });
+ok('file phụ: chép đủ khoản thu, chi; lưu lương thay đúng tháng; không đụng tab khác', function () {
+  var y = file('2026-12-24T09:00:00+07:00'), LB = '2025_FLYERS-30-Ms Lan-A41'; G.dshs(y, [[LB, 'Ms Lan', 3500000, 0, 'NOT']], [['LÊ MINH (Leo)', '2016', 'Ba Minh', '0900 000 002', LB]], [['1/9/2026', 'LÊ MINH (Leo)', LB, 1000000], ['2/9/2026', '=HACK()', LB, 5]]);
+  var S = y.g.SpreadsheetApp, B = S.openById(y.g.DSHS_ID), K = B.insertSheet('KHOAN CHI'); B.getSheetByName('DS HS').getRange(2, 22).setValue('12 Đường A'); K.getRange(1, 1, 3, 3).setValues([['NGAY', 'NOI DUNG', 'SO TIEN'], ['3/11/2026', 'TIỀN SÁCH', '1.000.000 đ'], ['x', 'QUÀ', '70.000 đ']]);
+  assert(call(y, { type: 'phu' }).tat); assert.equal(y.g.PHU_DAU, null); y.g.PHU_DAU = 'PHU'; assert(!call(y, { type: 'phu' }).ok); var F = S.create('PHU'), T1 = F.insertSheet('Trang tính1'); T1.getRange(1, 1).setValue('giữ');
+  assert(!call(y, { type: 'phu', gv: 'Ms. Lan' }).ok); var r = call(y, { type: 'phu' }); assert(r.ok, r.error); assert.deepEqual([r.thu, r.chi], [2, 2]); var a = F.getSheetByName('KHOAN THU'), c = F.getSheetByName('KHOAN CHI');
+  assert.deepEqual([a.get(2, 2), a.get(2, 3), a.get(2, 4), a.get(2, 6)], ['LÊ MINH (Leo)', 'FLYERS A41', '12 Đường A', '1000000']); assert.equal(a.get(3, 2).charAt(0), "'"); assert.deepEqual([c.get(2, 2), c.get(2, 4), c.get(3, 1)], ['TIỀN SÁCH', 'Sách, tài liệu, photo', 'x']);
+  K.getRange(3, 1, 1, 3).clearContent(); call(y, { type: 'phu' }); assert.equal(c.get(3, 2), 'QUÀ'); call(y, { type: 'phu', force: 1 }); assert.equal(c.get(3, 2), ''); assert.equal(T1.get(1, 1), 'giữ');
+  var h = function (n, t) { return [n, 'Giáo viên', 2, 0, t, 0, 0, 0, 0, t]; }, L = function (m, rows, w) { return call(y, Object.assign({ type: 'luong_luu', pin: 'thu', thang: m, rows: rows }, w)); };
+  assert(L('2026-12', [h('A', 5)], { pin: 'sai' }).pinError); assert(!L('2026-12', [h('A', 5)], { gv: 'Ms. Lan' }).ok); assert(!L('2026-13', [h('A', 5)]).ok); assert(!L('2026-12', [['A', 'x', 1, 0, 5, 0, 0, 0, 0, 9]]).ok); assert(!B.getSheetByName('BANG LUONG'));
+  r = L('2026-12', [h('A', 500000), h('B', 700000)]); assert(r.ok && r.phu, r.error); L('2026-11', [h('A', 400000)]); L('2026-12', [h('A', 600000)]);
+  [B, F].forEach(function (b) { var s = b.getSheetByName('BANG LUONG'); assert.equal(s.getLastRow(), 3); assert.deepEqual([2, 3].map(function (i) { return [s.get(i, 1), s.get(i, 2), s.get(i, 11)]; }), [['11/2026', 'A', '400000'], ['12/2026', 'A', '600000']]); });
+});
+ok('lương tháng cố định cho người không có trong lịch văn phòng: hiện từ tháng có mức, sửa được, không đụng tháng trước', function () {
+  var y = file('2026-12-22T09:00:00+07:00'), ca = [['2026-12-01', 0, [['14:00', '21:00']]]]; G.dshs(y, [], [], []); G.vpMonth(y.vp, 'THANG 11', '2026-11-01', 35, [['2026-11-03', 0, [['14:00', '21:00']]]]); G.vpMonth(y.vp, 'THANG 12', '2026-11-30', 35, ca);
+  var D = y.g.SpreadsheetApp.openById(y.g.DSHS_ID); if (!D.getSheetByName('SETTING')) D.insertSheet('SETTING');
+  var vp = function (t, w) { return call(y, Object.assign({ type: 'luongVp', pin: 'thu', thang: t }, w)); }, gi = function (r) { assert(r.ok, r.error); return r.ds.filter(function (o) { return o.ten === 'MS GIANG'; })[0]; };
+  assert(!gi(vp('2026-12'))); y.g.LUONG_DAU = { ma: 'b', thang: '2026-12', muc: { GIANG: 9000000 } }; var o = gi(vp('2026-12')); assert.deepEqual([o.thang, o.tong, o.ngoai, o.ds.length], [9000000, 9000000, true, 0]); assert(!gi(vp('2026-11')));
+  assert.equal(gi(vp('2026-12', { dat: { ten: 'MS GIANG', muc: 8000000 } })).tong, 8000000); assert.equal(gi(vp('2026-12', { dat: { ten: 'MS GIANG', muc: 0 } })).tong, 0); assert(!vp('2026-12', { dat: { ten: 'MS LẠ', muc: 8000000 } }).ok);
+});
 console.log(n + ' phần đều đạt');

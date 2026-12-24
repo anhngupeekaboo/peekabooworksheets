@@ -217,12 +217,20 @@
     j.ds.sort(function (a, b) { return a.vt === b.vt ? b.tong - a.tong : a.vt === 'GV' ? -1 : 1; });
     return j;
   }
+  /* mỗi người 1 hàng để lưu vào Google Sheets: tên, vai trò, số buổi, giờ VP, lương dạy, lương TA, lương VP, bonus, cộng trừ, tổng */
+  function hangLuu(j, v) {
+    var hang = function (ten, D, n) {
+      var S = function (k, vt) { return D.reduce(function (a, o) { return a + (!vt || o.vt === vt ? o[k] : 0); }, 0); }, vai = (n ? [n.ngoai ? 'Lương tháng' : 'Văn phòng'] : []).concat(D.some(function (o) { return o.vt === 'GV'; }) ? ['Giáo viên'] : [], D.some(function (o) { return o.vt === 'TA'; }) ? ['Trợ giảng'] : []).join(' + ');
+      return [ten, vai, S('n'), n ? Math.round(n.gio * 100) / 100 : 0, S('tiet', 'GV'), S('tiet', 'TA'), n ? n.tong : 0, S('bonus'), S('ct'), S('tong') + (n ? n.tong : 0)];
+    };
+    return v.ds.map(function (n) { return hang(PKVP.full(n.ten), n.thang ? j.ds.filter(function (o) { return cung(o, n); }) : n.day || [], n); }).concat(j.ds.filter(function (o) { return !o.vp && !o.coDinh; }).map(function (o) { return hang(o.ten, [o], null); })).filter(function (r) { return r[9]; });
+  }
   function slipVp(o, thang) {
     if (o.day && o.day.length) return phieu(o.day, o, thang);
     var row = function (t, v, c) { return el('p', c ? { class: c } : {}, [el('span', {}, [t]), el('b', {}, [v])]); };
     return el('article', { class: 'lg-s lg-f' }, [dauPhieu(thang),
-      el('div', { class: 'lg-hi' }, [el('div', {}, ['Họ tên', el('b', {}, [PKVP.full(o.ten)]), 'Văn phòng · ' + o.ds.length + ' ca · ' + ngayLam(o) + ' ngày']), el('div', {}, ['Tổng thực lãnh', el('b', {}, [vnd(o.tong)]), el('i', {}, [chu(o.tong) + ' chẵn'])])]),
-      el('div', { class: 'lg-sum' }, [row('Tổng giờ làm theo lịch', so2(o.gio + (o.tru || 0)) + ' giờ'), o.tru ? row('Trừ giờ trùng lớp trợ giảng', '- ' + so2(o.tru) + ' giờ') : null, o.tru ? row('Giờ tính lương', so2(o.gio) + ' giờ') : null, o.thang ? row('Lương tháng cố định', vnd(o.thang)) : row('Đơn giá một giờ', vnd(o.gia)), row('TỔNG THỰC LÃNH', vnd(o.tong), 'big')]), ky2(),
+      el('div', { class: 'lg-hi' }, [el('div', {}, ['Họ tên', el('b', {}, [PKVP.full(o.ten)]), o.ngoai ? 'Lương tháng cố định' : 'Văn phòng · ' + o.ds.length + ' ca · ' + ngayLam(o) + ' ngày']), el('div', {}, ['Tổng thực lãnh', el('b', {}, [vnd(o.tong)]), el('i', {}, [chu(o.tong) + ' chẵn'])])]),
+      el('div', { class: 'lg-sum' }, [o.ngoai ? null : row('Tổng giờ làm theo lịch', so2(o.gio + (o.tru || 0)) + ' giờ'), o.tru ? row('Trừ giờ trùng lớp trợ giảng', '- ' + so2(o.tru) + ' giờ') : null, o.tru ? row('Giờ tính lương', so2(o.gio) + ' giờ') : null, o.thang ? row('Lương tháng cố định', vnd(o.thang)) : row('Đơn giá một giờ', vnd(o.gia)), row('TỔNG THỰC LÃNH', vnd(o.tong), 'big')]), ky2(),
       o.ds.length ? el('div', { class: 'lg-dt' }, [el('h4', {}, ['Chi tiết từng ca: ' + PKVP.full(o.ten) + ', tháng ' + ml(thang)]), hai(o.ds, function (a, from) { return partCa(o, a, from); })]) : null,
       foot()]);
   }
@@ -237,7 +245,7 @@
       el('div', { class: 'lg-tb lg-big' }, [el('table', { class: 'lg-t' }, [el('thead', {}, [el('tr', {}, [th('', 'Nhân viên'), th('', 'Ca / ngày'), th('', 'Giờ cả tháng'), th('', 'Đã làm đến nay'), th('n', 'Đơn giá'), th('n', 'Lương văn phòng')])]),
         el('tbody', {}, j.ds.map(function (o) {
           var b = null; if (open) { b = el('button', { class: 'lg-pb', type: 'button', 'aria-label': 'Phiếu lương ' + PKVP.full(o.ten) }, ['🖨 Phiếu lương']); b.onclick = function () { open(o); }; b = el('div', { class: 'lg-nut' }, [nutCt(o, thang), b]); }
-          return el('tr', {}, [td('', [el('span', { class: 'lg-nm' }, [PKVP.el(o.ten)]), !o.thang && !o.gia ? el('span', { class: 'lg-cx' }, ['Chưa có đơn giá']) : null, b]), cell('', 'Ca / ngày', [o.ds.length + ' ca / ' + ngayLam(o) + ' ngày']),
+          return el('tr', {}, [td('', [el('span', { class: 'lg-nm' }, [PKVP.el(o.ten)]), !o.thang && !o.gia ? el('span', { class: 'lg-cx' }, ['Chưa có đơn giá']) : null, b]), cell('', 'Ca / ngày', [o.ngoai ? 'Không theo ca' : o.ds.length + ' ca / ' + ngayLam(o) + ' ngày']),
             cell('lg-g', 'Giờ cả tháng', [so2(o.gio)]), cell('lg-b', 'Đã làm đến nay', [so2(o.daLam)]), cell('n', 'Đơn giá', [o.thang ? 'Lương tháng' : vnd(o.gia) + '/giờ']), cell('n g sumc', 'Lương văn phòng', [vnd(o.tong), o.them ? el('span', { class: 'lg-them2' }, ['+ trợ giảng ' + vnd(o.them)]) : null, o.them ? el('span', { class: 'lg-them2' }, ['Phiếu gộp: ', el('b', {}, [vnd(o.tong + o.them)])]) : null])]);
         }))])]), foot()]);
   }
@@ -249,7 +257,7 @@
     j.loi.forEach(function (x) { W.push(PKVP.full(x.ten) + ' ngày ' + dm(x.ngay) + ' chưa ghi đủ giờ vào và ra (' + x.o + '), chưa tính giờ này.'); });
     j.ds.forEach(function (o) {
       if (!o.thang && !o.gia && o.ds.length) W.push(PKVP.full(o.ten) + ' chưa có giá một giờ ở SETTING cột J-K, đang tính 0 đ.');
-      if (o.thang && (!o.ds.length || +o.ds[0].ngay.slice(8) > 7)) W.push(PKVP.full(o.ten) + (o.ds.length ? ' có ca đầu tiên ngày ' + dm(o.ds[0].ngay) : ' chưa có ca nào trong lịch') + ', đang tính đủ lương cả tháng.');
+      if (o.thang && !o.ngoai && (!o.ds.length || +o.ds[0].ngay.slice(8) > 7)) W.push(PKVP.full(o.ten) + (o.ds.length ? ' có ca đầu tiên ngày ' + dm(o.ds[0].ngay) : ' chưa có ca nào trong lịch') + ', đang tính đủ lương cả tháng.');
     });
     if (j.homNay.slice(0, 7) === thang) W.push('Tháng chưa hết: Thực lãnh đang tính cả các ca đã xếp sau ngày ' + dm(j.homNay) + '.');
     var b1 = el('button', { class: 'btn', type: 'button' }, ['🖨 In bảng lương']), b2 = el('button', { class: 'btn', type: 'button' }, ['🖨 In tất cả phiếu']);
@@ -348,10 +356,10 @@
       var m = thang, sai = function () { return null; };
       if (vp) return Promise.all([goi('luongVp', m, dat), goi('luong', m).catch(sai)]).then(function (a) {
         var v = truGio(a[0]), j = a[1]; if (!v.ok) return v;
-        if (j && j.ok) gop(coDinh(j, v), v); else v.dayLoi = (j && (j.error || j.pinError)) || 'Không kết nối được.';
+        if (j && j.ok) { gop(coDinh(j, v), v); v.luu = hangLuu(j, v); } else v.dayLoi = (j && (j.error || j.pinError)) || 'Không kết nối được.';
         return v;
       });
-      return goi('luong', m).then(function (j) { return j.ok ? goi('luongVp', m).catch(sai).then(function (v) { if (v) v = truGio(v); j = coDinh(j, v); gop(j, v); return j; }) : j; });
+      return goi('luong', m).then(function (j) { return j.ok ? goi('luongVp', m).catch(sai).then(function (v) { if (v) v = truGio(v); j = coDinh(j, v); gop(j, v); if (v && v.ok) j.luu = hangLuu(j, v); return j; }) : j; });
     }
     var inp = el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', name: 'lg-' + Date.now(), 'aria-label': 'Mã tính lương' }), msg = el('p', { class: 'lg-no', role: 'alert' });
     var f = el('form', { class: 'lg-lock', autocomplete: 'off' }, [el('h3', { style: 'margin-top:0' }, ['🔒 Tính lương']), el('p', {}, ['Nhập mã riêng để xem bảng lương. Mã này giống mã mục Doanh thu.']), inp, el('button', { class: 'btn', type: 'submit' }, ['Mở']), msg]);
@@ -369,7 +377,17 @@
       box.textContent = '';
       var sel = el('select', { 'aria-label': 'Tháng' }, months.map(function (m) { return el('option', { value: m }, ['Tháng ' + ml(m)]); })), body = el('div');
       var tabs = [['👩‍🏫 Giáo viên', false], ['🗂 Văn phòng', true]].map(function (t) { var b = el('button', { type: 'button', 'aria-pressed': String(vp === t[1]) }, [t[0]]); b.onclick = function () { if (vp === t[1]) return; vp = t[1]; tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); again(); }; return b; });
-      function ve(x) { if (vp) showVp(body, x, thang, save); else show(body, x, thang); }
+      function ve(x) { if (vp) showVp(body, x, thang, save); else show(body, x, thang); if (x.ok && x.luu && x.luu.length) luuBox(x.luu); }
+      function luuBox(R) {
+        var m = thang, b = el('button', { class: 'btn', type: 'button' }, ['📄 Lưu bảng lương']), s = el('p', { class: 'lg-m', role: 'status' }, ['Lưu tháng ' + ml(m) + ' vào tab BANG LUONG: ' + R.length + ' người, tổng ' + vnd(R.reduce(function (a, r) { return a + r[9]; }, 0)) + '. Lưu lại thì thay số cũ của tháng này.']);
+        b.onclick = function () {
+          b.disabled = true; s.textContent = 'Đang lưu…';
+          fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'luong_luu', gv: u, pw: p, pin: pin, thang: m, rows: R }) }).then(function (r) { return r.json(); }).then(function (j) {
+            b.disabled = false; s.textContent = j.ok ? '✅ Đã lưu ' + j.n + ' người, tháng ' + ml(m) + ', vào file Quản lý trung tâm' + (j.phu ? ' và file phụ.' : '. ' + (j.phuLoi || '')) : j.error === 'missing name' ? 'Apps Script chưa cập nhật bản mới, cần bấm Triển khai lại.' : j.error || 'Chưa lưu được.';
+          }).catch(function () { b.disabled = false; s.textContent = 'Không kết nối được, chưa chắc đã lưu.'; });
+        };
+        body.append(el('div', { class: 'lg-w lg-mt' }, [el('b', {}, ['📄 Lưu vào Google Sheets']), s, b]));
+      }
       function save(dat, bao) {
         var my = turn;
         load(dat).then(function (x) { if (box._run !== run || my !== turn) return; if (x.ok) ve(x); else bao(x.error || 'Chưa lưu được.'); }).catch(function () { if (box._run === run && my === turn) bao('Không kết nối được, chưa chắc đã lưu. Mở lại mục này để kiểm tra.'); });
