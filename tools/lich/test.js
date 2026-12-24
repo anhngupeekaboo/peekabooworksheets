@@ -257,6 +257,10 @@ ok('video trả bài: ghi Zalo, cộng với Facebook, giáo viên chỉ ghi l�
   assert.deepEqual(res().v, []);
   var a = t({}); assert(a.ok, a.error); assert.equal(a.ngay, '2026-12-24'); assert(t({ ngay: '2026-12-20', so: 2, loai: 'Kids A-Z' }).ok);
   [{ so: 0 }, { so: 1.5 }, { so: 99 }, { loai: 'abc' }, { ngay: '2026-12-25' }, { ngay: '2026-01-01' }, { ngay: 'x' }, { ten: '', nick: '' }, { pw: 'sai' }, { lop: 'MOVERS A95' }].forEach(function (o) { assert(!t(o).ok, JSON.stringify(o)); });
+  /* văn phòng ghi lại video cô đã ghi: hỏi trước, bấm cộng thêm mới ghi */
+  var vp = { gv: 'Văn phòng', so: 1, loai: 'Khác' }, dem = function () { return res().v.length; }, n0 = dem(), q = t(vp); assert(q.ok); assert.equal(q.trung[0].ai, 'Ms. Lan'); assert.equal(q.trung[0].so, 3); assert.equal(dem(), n0);
+  assert(t({}).trung); assert(!t({ loai: 'Khác', so: 1, ngay: '2026-12-10' }).trung); assert(!t(Object.assign({ them: true }, vp)).trung); assert.equal(dem(), n0 + 2);
+  y.act.getSheetByName('🎥 Video trả bài').deleteRow(5); y.act.getSheetByName('🎥 Video trả bài').deleteRow(4);
   /* dòng Facebook chép tay: chỉ có nickname, lớp ghi khác kiểu */
   var sh = y.act.getSheetByName('🎥 Video trả bài'); sh.appendRow(['2026-12-23', 'Mover B91', '', 'Ken', 'Facebook', '', '4', '', '', 'fb1']); sh.appendRow(['2026-12-23', 'MOVERS B91', '', 'Amy', 'Facebook', '', '1', '', '', 'fb2']); sh.appendRow(['2026-11-30', 'MOVERS B91', 'Tran Van An', 'Ken', 'Facebook', '', '9', '', '', 'fb3']);
   var r = res(), ken = r.s.findIndex(function (x) { return x[1] === 'Ken'; }), v = r.v.filter(function (x) { return x[0] === ken; }); assert.equal(r.s.length, 2); assert.equal(v.length, 4); assert.equal(v[0][2], 'z'); assert.equal(v[2][2], 'f');

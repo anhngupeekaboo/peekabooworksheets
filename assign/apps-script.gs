@@ -463,6 +463,15 @@ function vidSave_(d) {
   if (!ten) return { ok: false, error: 'Chưa chọn tên bé.' };
   var id = Utilities.getUuid().slice(0, 8);
   return pdKhoa_(function () {
+    /* văn phòng và cô cùng ghi một video: báo lại dòng đã có, bấm "Vẫn cộng thêm" (d.them) mới ghi.
+       Trùng = cùng bé, người khác ghi trong vòng 1 ngày, hoặc chính người này ghi cùng ngày cùng loại */
+    if (!d.them) {
+      var a = addDays_(ngay, -1), b = addDays_(ngay, 1), ai = clean_(d.gv, 60);
+      var cu = vidRows_().filter(function (r) {
+        return r[VD.ng] === 'Zalo' && sameClass_(r[VD.lop], c.lop) && vnKey_(r[VD.ten]) === vnKey_(ten) && (r[VD.ai] !== ai ? r[VD.ngay] >= a && r[VD.ngay] <= b : r[VD.ngay] === ngay && r[VD.loai] === loai);
+      }).map(function (r) { return { ai: r[VD.ai], ngay: r[VD.ngay], loai: r[VD.loai], so: +r[VD.v] || 0, id: r[VD.id] }; });
+      if (cu.length) return { ok: true, trung: cu };
+    }
     ddAdd_(vidSheet_(true), [[ngay, c.lop, ten, nick, 'Zalo', loai, String(so), clean_(d.gv, 60), pdLuc_(), id]]);
     return { ok: true, id: id, ngay: ngay };
   });
