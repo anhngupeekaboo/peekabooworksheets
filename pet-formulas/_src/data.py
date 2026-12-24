@@ -1,6 +1,7 @@
-# PET FORMULAS – condensed from the lesson-plan tab "PET FORMULAS" (rows 1–23, PET A + B + C).
-# F holds one entry per row of that tab (n = row number). FORMULAS at the end groups the rows
-# into the 10 formulas shown on the page plus "Extra", the way the Movers and Flyers lists are grouped.
+# PET FORMULAS – short version of the lesson-plan tab "PET FORMULAS" (rows 1–23, PET A + B + C).
+# full.txt holds that tab word for word; the page shows both. F has one entry per row of the tab (n = row number).
+# FORMULAS at the end lists the 13 formulas on the page: they keep the numbers 1–13 of the tab,
+# and rows 14–23 sit inside the formula they belong to.
 # pts: (pattern, note, example, error)
 # quiz: (question, correct, wrong, wrong) – the page shuffles the options
 # task: (part, title, text) – part 5: {correct|wrong|wrong|wrong} · part 6: [answer/alternative], one word per gap
@@ -346,18 +347,20 @@ dict(n=23, t="REPORTED SPEECH & COMMANDS (câu tường thuật)",
  task=(6, "A trip to the zoo", "Last week our class went to the zoo. Before we went in, our teacher told us [to] stay together. A keeper called Rob met us at the gate. He [said] that he had worked there for ten years. He told [us] that the baby elephant was only two weeks old, and he asked us [not] to make any noise near it. My friend Lily asked if she [could] take a photo, and he said yes! At the end of the visit, Rob said that he [would] send us a video of the elephant.")),
 ]
 
-# The formulas on the page: (title, group, [(row, section heading)]). The last one is shown as "Extra".
+# (title, group, [(row, section heading)]), in page order F1–F13
 FORMULAS = [
 ("S + V + O (hiện tại · quá khứ · câu hỏi · trạng từ)", "gram",
  [(1, "S + V + O"), (14, "Hiện tại"), (17, "Quá khứ"), (16, "Câu hỏi"), (18, "Trạng từ")]),
 ("HAVE / HAS / HAD (+ hoàn thành)", "gram", [(2, "")]),
 ("TO BE (+ bị động · tính từ -ED / -ING)", "gram", [(3, "To be & bị động"), (19, "Tính từ -ED / -ING")]),
 ("PREPOSITIONS", "vocab", [(4, "")]),
-("NOUNS & PRONOUNS", "gram", [(5, "Danh từ"), (12, "Đại từ")]),
+("NOUNS / NOUN PHRASES", "gram", [(5, "")]),
 ("VERB BARE / V0 (modals · tương lai · tường thuật)", "gram", [(6, "Modals & used to"), (20, "Tương lai"), (23, "Tường thuật")]),
-("COMPARISONS & ADJECTIVES", "gram", [(7, "")]),
+("COMPARISONS (+ thứ tự tính từ)", "gram", [(7, "")]),
 ("AND / BUT / OR (+ linking words · IF · email)", "gram", [(8, "Từ nối"), (21, "Câu IF"), (22, "Email")]),
-("V-ING / TO V0 (+ play · go · do)", "gram", [(9, "V-ing / to V0"), (15, "Play / go / do")]),
+("V-ING (+ to V0 · play / go / do)", "gram", [(9, "V-ing / to V0"), (15, "Play / go / do")]),
+("LOOK + PREPOSITION / PARTICLE", "vocab", [(10, "")]),
 ("RELATIVE WORDS (who · which · where)", "gram", [(11, "")]),
-("PHRASAL VERBS & COLLOCATIONS", "vocab", [(13, "Cụm từ hay gặp"), (10, "LOOK + giới từ")]),
+("PRONOUNS & POSSESSIVE ADJ", "gram", [(12, "")]),
+("PHRASAL VERBS & COLLOCATIONS", "vocab", [(13, "")]),
 ]

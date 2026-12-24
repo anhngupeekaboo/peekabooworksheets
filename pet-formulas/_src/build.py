@@ -10,16 +10,25 @@ G = {"gram": ("Ngữ pháp", "#1f6feb", "#e8f0fe"), "vocab": ("Từ & cụm từ
 ROW = {f["n"]: f for f in F}
 
 
-EXTRA = len(FORMULAS)
 
 
-def label(n):
-    return "Extra" if n == EXTRA else f"F{n}"
+def read_full():
+    """full.txt → {row number: [(detail, example)]}. '#n' opens a row, '--- unit' an entry, '>>' its example."""
+    with open(os.path.join(HERE, "full.txt"), encoding="utf-8") as fh:
+        text = fh.read()
+    rows = {}
+    for block in re.split(r"(?m)^#(?=\d)", text)[1:]:
+        n, _, body = block.partition("\n")
+        entries = re.split(r"(?m)^---.*\n", body)[1:]
+        rows[int(n)] = [tuple(x.strip() for x in (e.split("\n>> ", 1) + [""])[:2]) for e in entries]
+    return rows
 
 
+FULL = read_full()
+assert sorted(FULL) == sorted(ROW)
 items = []
 for n, (title, group, secs) in enumerate(FORMULAS, 1):
-    pts, quiz, tasks = [], [], []
+    pts, quiz, tasks, full = [], [], [], []
     for k, (s, head) in enumerate(secs):
         row = ROW[s]
         part, task_title, text = row["task"]
@@ -30,10 +39,11 @@ for n, (title, group, secs) in enumerate(FORMULAS, 1):
         pts += [{"h": head if i == 0 else "", "p": a, "nt": b, "e": c, "x": d}
                 for i, (a, b, c, d) in enumerate(row["pts"])]
         quiz += [{"q": q[0], "o": list(q[1:]), "a": 0, "s": k} for q in row["quiz"]]
+        full += [{"h": head if i == 0 else "", "d": d, "e": e} for i, (d, e) in enumerate(FULL[s])]
         tasks.append({"part": part, "title": task_title, "text": text})
-    # the lesson plans still use the row numbers of the PET FORMULAS tab
-    where = "Số trong giáo án: " + ", ".join(str(s) for s in sorted(s for s, _ in secs))
-    items.append({"n": n, "t": title, "g": group, "u": where, "p": pts, "q": quiz, "c": tasks})
+    rows = sorted(s for s, _ in secs)
+    where = "Số trong giáo án: " + ", ".join(map(str, rows)) if len(rows) > 1 else ""
+    items.append({"n": n, "t": title, "g": group, "u": where, "p": pts, "q": quiz, "c": tasks, "full": full})
 assert sorted(s for _, _, secs in FORMULAS for s, _ in secs) == sorted(ROW)
 DATA = json.dumps({"G": G, "F": items}, ensure_ascii=False)
 
@@ -67,6 +77,8 @@ body{font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif
 .pat .x{color:#c92a2a;font-size:13px;margin-top:3px}
 .sh{font-weight:800;font-size:14px;margin:12px 0 4px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.full{margin-top:8px}.full summary{cursor:pointer;font-weight:800;font-size:14px;color:#1f6feb;padding:6px 0}
+.fr{white-space:pre-line;border:1px solid #e3e7ef;border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}.fr i{display:block;color:#445;margin-top:4px}
 .empty{text-align:center;color:#8a93a6;padding:30px}
 /* practice */
 .ov{position:fixed;inset:0;background:#0007;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:12px}
@@ -97,11 +109,11 @@ const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>]/g,c=>
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 function render(){const L=$('#list');let h='';const nq=norm(q.trim());
  D.F.forEach(f=>{if(filt!=='all'&&f.g!==filt)return;
-  const txt=norm('f'+f.n+' '+f.t+' '+f.u+' '+f.p.map(p=>p.h+' '+p.p+' '+p.nt+' '+p.e).join(' '));
+  const txt=norm('f'+f.n+' '+f.t+' '+f.u+' '+f.p.map(p=>p.h+' '+p.p+' '+p.nt+' '+p.e).join(' ')+' '+f.full.map(x=>x.d+' '+x.e).join(' '));
   if(nq&&!txt.includes(nq))return;const g=G[f.g];
-  h+=`<div class="it" id="f${f.n}"><div class="ih" onclick="tog(${f.n},event)"><input type="checkbox" class="ck" ${sel.has(f.n)?'checked':''} onclick="pick(${f.n},this,event)"><span class="n" style="background:${g[1]}">${lb(f.n)}</span><span class="ttl">${esc(f.t)}</span><span class="chip" style="color:${g[1]};background:${g[2]}">${g[0]}</span><span class="ar">▸</span></div><div class="ib"><div class="u" style="margin-bottom:4px">📍 ${esc(f.u)}</div>`+
+  h+=`<div class="it" id="f${f.n}"><div class="ih" onclick="tog(${f.n},event)"><input type="checkbox" class="ck" ${sel.has(f.n)?'checked':''} onclick="pick(${f.n},this,event)"><span class="n" style="background:${g[1]}">${lb(f.n)}</span><span class="ttl">${esc(f.t)}</span><span class="chip" style="color:${g[1]};background:${g[2]}">${g[0]}</span><span class="ar">▸</span></div><div class="ib">${f.u?`<div class="u" style="margin-bottom:4px">📍 ${esc(f.u)}</div>`:''}`+
   f.p.map(p=>`${p.h?`<div class="sh">${esc(p.h)}</div>`:''}<div class="pat"><div class="p">${esc(p.p)}</div>${p.nt?`<div class="nt">${esc(p.nt)}</div>`:''}${p.e?`<div class="e">${esc(p.e)}</div>`:''}${p.x?`<div class="x">⚠ ${esc(p.x)}</div>`:''}</div>`).join('')+
-  `<div class="acts"><button class="btn y" onclick="openQuiz([${f.n}])">📝 Trắc nghiệm 10 câu</button><button class="btn o" onclick="openCloze([${f.n}])">✍️ Bài dạng đề PET</button></div></div></div>`});
+  `<details class="full"><summary>📖 Xem đầy đủ nội dung trong giáo án (${f.full.length} mục)</summary>${f.full.map(x=>`${x.h?`<div class="sh">${esc(x.h)}</div>`:''}<div class="fr">${esc(x.d)}${x.e?`<i>${esc(x.e)}</i>`:''}</div>`).join('')}</details><div class="acts"><button class="btn y" onclick="openQuiz([${f.n}])">📝 Trắc nghiệm 10 câu</button><button class="btn o" onclick="openCloze([${f.n}])">✍️ Bài dạng đề PET</button></div></div></div>`});
  L.innerHTML=h||'<div class="empty">Không tìm thấy công thức nào.</div>';
  document.body.classList.toggle('mix',mix);}
 function tog(n,e){if(e.target.classList.contains('ck'))return;if(mix){const c=document.querySelector('#f'+n+' .ck');c.checked=!c.checked;pick(n,c,e);return}document.getElementById('f'+n).classList.toggle('o')}
@@ -111,7 +123,7 @@ function alertMsg(t){const m=$('#toast');m.textContent=t;m.style.opacity=1;setTi
 function setMix(on){mix=on;$('#mixbar').classList.toggle('on',on);$('#mixbtn').classList.toggle('dark',on);if(!on){sel.clear()}upd();render()}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function byN(n){return D.F.find(f=>f.n===n)}
-function lb(n){return n===D.F.length?'Extra':'F'+n}
+function lb(n){return 'F'+n}
 function title(ns){return ns.map(lb).join(' + ')}
 // k questions spread evenly over the sections of a formula
 function take(f,k){const by=[];shuffle(f.q).forEach(x=>(by[x.s]=by[x.s]||[]).push(x));const out=[];for(let i=0;out.length<k;i++)shuffle(by).forEach(b=>{if(b[i]&&out.length<k)out.push(b[i])});return shuffle(out)}
@@ -159,7 +171,7 @@ HTML = f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name
 <title>PET FORMULAS – Peekaboo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><div class="wrap">
-<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>PET Formulas</h1><p>10 công thức PET + phrasal verbs · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
+<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>PET Formulas</h1><p>13 công thức PET · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
 <div class="tools"><input id="sr" class="sr" placeholder="🔍 Tìm: past perfect, although, F9…"><button id="exp" class="btn">➕ Mở hết</button><button id="mixbtn" class="btn" onclick="setMix(!mix)">🔀 Mix 2–3 công thức</button><a class="btn g" href="pet-formulas.pdf" download>⬇️ Tải PDF</a></div>
 <div class="tabs">{tabs}</div>
 <div id="mixbar" class="mixbar">Tick chọn 2–3 công thức · đã chọn <b id="mixn">0</b>/3 <button id="mixgo" class="btn y" onclick="openQuiz([...sel].sort((a,b)=>a-b))">📝 Trắc nghiệm Mix</button><button id="mixgo2" class="btn o" onclick="openCloze([...sel].sort((a,b)=>a-b))">✍️ Bài dạng đề Mix</button><button class="btn" onclick="setMix(false)">✕</button></div>
@@ -179,15 +191,21 @@ for f in items:
         (f'<div class="s">{p["h"]}</div>' if p["h"] else "") + f'<div class="r"><b>{p["p"]}</b>' + (f'<span class="nt">{p["nt"]}</span>' if p["nt"] else "")
         + (f'<i>{p["e"]}</i>' if p["e"] else "") + (f'<span class="x">⚠ {p["x"]}</span>' if p["x"] else "") + "</div>"
         for p in f["p"])
-    cards += f'<div class="card" style="border-top:5px solid {g[1]};background:{g[2]}"><div class="h"><span class="n" style="background:{g[1]}">{label(f["n"])}</span>{f["t"]}<span class="u">{f["u"]}</span></div>{rows}</div>'
+    cards += f'<div class="card" style="border-top:5px solid {g[1]};background:{g[2]}"><div class="h"><span class="n" style="background:{g[1]}">F{f["n"]}</span>{f["t"]}<span class="u">{f["u"]}</span></div>{rows}</div>'
+full_cards = ""
+for f in items:
+    g = G[f["g"]]
+    rows = "".join((f'<div class="s">{x["h"]}</div>' if x["h"] else "")
+                   + f'<div class="r full">{x["d"]}' + (f'<i>{x["e"]}</i>' if x["e"] else "") + "</div>" for x in f["full"])
+    full_cards += f'<div class="card" style="border-top:5px solid {g[1]};background:{g[2]}"><div class="h"><span class="n" style="background:{g[1]}">F{f["n"]}</span>{f["t"]}</div>{rows}</div>'
 PRINT = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"><style>
 @page{{size:A4;margin:9mm 9mm 10mm}}*{{box-sizing:border-box}}body{{margin:0;font-family:Nunito,Arial,sans-serif;color:#1d2433;font-size:11px}}
 .top{{display:flex;align-items:center;gap:10px;border-bottom:3px solid #f5b301;padding-bottom:6px;margin-bottom:8px}}.top img{{height:36px}}.top h1{{margin:0;font-size:19px}}.top p{{margin:0;color:#667;font-size:11px}}
-.grid{{columns:2;column-gap:8px}}.card{{-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
+h2{{font-size:14px;margin:4px 0 8px}}.p2{{break-before:page}}.r.full{{display:block;white-space:pre-line;font-size:10px}}.r.full i{{display:block;font-size:10px;margin-top:2px}}.grid{{columns:2;column-gap:8px}}.card{{-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
 .h{{break-after:avoid;break-inside:avoid;font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:4px}}.n{{color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}}.u{{margin-left:auto;flex:none;max-width:38%;text-align:right;font-weight:400;font-size:9.5px;color:#667}}
 .s{{font-weight:800;font-size:11px;margin:5px 0 2px;break-after:avoid}}.r{{break-inside:avoid;display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:3px 7px;margin:2px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
-</style></head><body><div class="top"><img src="logo.jpg"><div><h1>PET FORMULAS – Peekaboo English Center</h1><p>10 công thức PET + phrasal verbs · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/pet-formulas/</p></div></div>
-<div class="grid">{cards}</div></body></html>"""
+</style></head><body><div class="top"><img src="logo.jpg"><div><h1>PET FORMULAS – Peekaboo English Center</h1><p>13 công thức PET · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/pet-formulas/</p></div></div>
+<h2>Phần 1 · Tóm tắt 13 công thức</h2><div class="grid">{cards}</div><h2 class="p2">Phần 2 · Nội dung đầy đủ trong giáo án</h2><div class="grid">{full_cards}</div></body></html>"""
 if "--pdf" in sys.argv:
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, "print.html")
