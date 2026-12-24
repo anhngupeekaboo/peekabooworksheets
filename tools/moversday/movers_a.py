@@ -10,7 +10,7 @@ E = '<b>Example:</b> '
 
 DAYS = {'3': (1, 'Homework check + Movers practice: Reading Part 2, Listening Part 1', W1, [
     ('Matching – Words and countries', 'Matching', 'pairs', 'Nối từ', 'Bấm từ trong khung rồi bấm ô trống đúng.', [
-        {'t': 'match', 'h': 'Part 1. Match the pictures and the words', 'pairs': [['backpack', 'bag'], ['camera', 'camera'], ['chair', 'chair'], ['father', 'dad'], ['table', 'table'], ['twins', 'twins']]},
+        {'t': 'match', 'h': 'Part 1. Match the pictures and the words', 'pairs': [['ex-bag', 'bag'], ['ex-camera', 'camera'], ['ex-chair', 'chair'], ['ex-dad', 'dad'], ['ex-table', 'table'], ['ex-twins', 'twins']]},
         {'t': 'match', 'txt': 1, 'h': 'Part 2. Where are they from?', 'pairs': [['She’s from China. She’s …', 'Chinese'], ['He’s from Mexico. He’s …', 'Mexican'], ['They’re from Russia. They’re …', 'Russian'], ['We’re from Spain. We’re …', 'Spanish'], ['I’m from Turkey. I’m …', 'Turkish'], ['You’re from America. You’re …', 'American']]},
     ], {}),
     ('Grammar – This, that, these, those · a, an · be', 'Grammar', 'gram', 'Ngữ pháp Unit 1', 'Đọc câu và chọn từ đúng.', [
