@@ -39,6 +39,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   function thu(d) { return W[new Date(d + 'T00:00:00').getDay()]; }
   function truoc(d) { var x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - 1); return W[x.getDay()].replace('Thứ', 'thứ') + ' ' + x.getDate() + '/' + (x.getMonth() + 1); }
   function co(g) { return String(g || '').replace(/^Ms\.\s*/, 'Ms '); }
+  function ph(s) { return s.p ? 'Phòng ' + String(s.p).replace(/^\s*(phòng|p\.)\s*/i, '') : ''; }   /* phòng ở Lịch dạy; chưa ghi thì không hiện */
   function ten() { return BE.k || BE.n; }
   function hoa(s) { s = String(s).toLowerCase(); return s.replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
   function show() { V.replaceChildren.apply(V, [].slice.call(arguments).filter(Boolean)); scrollTo(0, 0); }
@@ -82,7 +83,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
       [].forEach.call(G.children, function (b) { b.setAttribute('aria-pressed', String(chon.indexOf(b.dataset.s) >= 0)); }); go.disabled = !chon.length && !giu().length;
     }
     I.ngay.forEach(function (s) {
-      var b = el('button', { class: 'dt', type: 'button', 'data-s': s.s, disabled: !!s.off }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d))].concat(s.off ? [el('span', {}, s.off)] : [el('span', {}, s.gio), el('span', {}, co(s.gv))]));
+      var b = el('button', { class: 'dt', type: 'button', 'data-s': s.s, disabled: !!s.off }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d))].concat(s.off ? [el('span', {}, s.off)] : [el('span', {}, s.gio), el('span', {}, co(s.gv)), s.p ? el('span', {}, ph(s)) : null]));
       b.onclick = function () {
         er.textContent = ''; var i = chon.indexOf(s.s); if (i >= 0) chon.splice(i, 1); else if (max === 1) chon = [s.s]; else if (chon.length < max) chon.push(s.s); else er.textContent = 'Đã đủ ' + max + ' ngày. Ba mẹ bấm bỏ 1 ngày trước rồi chọn ngày khác nhé.'; ve();
       }; G.append(b);
@@ -100,12 +101,12 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
       }, function (e) { ok.disabled = false; ok.textContent = 'Xác nhận'; er.textContent = loi(e); });
     } }, het ? 'Xác nhận hủy' : 'Xác nhận');
     show(hd(het ? 'cry' : 'trophy', het ? 'Hủy lịch của ' + ten() + '?' : 'Vé của ' + ten() + ' đây!'), het ? el('p', { class: 'bx' }, 'Buổi vắng vẫn được giữ, ba mẹ mở lại link này để chọn ngày khác bất cứ lúc nào.') : el('div', { class: 'tk' }, [el('div', {}, [el('strong', { style: 'color:#C23B4E' }, (L.length > 1 ? L.length + ' ' : '') + 'VÉ PHỤ ĐẠO'), el('h2', { style: 'font-size:32px' }, ten()), (BE.k && BE.n !== BE.k ? BE.n + ', ' : '') + 'lớp ' + BE.lop]), el('div', { class: 'ct' }, [el('i'), el('b'), el('i')]),
-      el('div', { class: 'in' }, [el('div', {}, L.map(function (s) { return el('div', { class: 'l' }, [el('h2', {}, thu(s.d) + ' ' + dm(s.d)), el('strong', {}, s.gio), ' · ' + co(s.gv)]); })), boo('tick')])]),
+      el('div', { class: 'in' }, [el('div', {}, L.map(function (s) { return el('div', { class: 'l' }, [el('h2', {}, thu(s.d) + ' ' + dm(s.d)), el('strong', {}, s.gio), ' · ' + co(s.gv), s.p ? el('br') : null, s.p ? el('strong', {}, ph(s)) : null]); })), boo('tick')])]),
       con > 0 && !het ? el('p', { class: 'sm' }, 'Còn ' + con + ' buổi chưa chọn. Ba mẹ mở lại link này để chọn sau cũng được nhé.') : null, er, ok, el('button', { class: 'b w', type: 'button', on: b2 }, 'Chọn lại ngày'), het ? null : el('p', { class: 'sm' }, 'Sau khi xác nhận, ba mẹ đổi hoặc hủy được đến hết ' + truoc(L[0].d) + '.'));
   }
   /* 4. lịch của con: đổi, huỷ, chọn tiếp */
   function b4(t) {
-    var n = I.cho.length + I.toi.length, doi = giu(), mv = function (x, kq) { return el('div', { class: 'mv' }, [el('div', {}, [el('h2', { style: 'font-size:22px' }, thu(x.d) + ' ' + dm(x.d)), el('strong', {}, x.gio), ' · ' + co(x.gv), x.vang ? el('br') : null, x.vang ? el('small', {}, 'Học bù ngày ' + dm(x.vang)) : null]), kq]); };
+    var n = I.cho.length + I.toi.length, doi = giu(), mv = function (x, kq) { return el('div', { class: 'mv' }, [el('div', {}, [el('h2', { style: 'font-size:22px' }, thu(x.d) + ' ' + dm(x.d)), el('strong', {}, x.gio), ' · ' + co(x.gv) + (x.p ? ' · ' + ph(x) : ''), x.vang ? el('br') : null, x.vang ? el('small', {}, 'Học bù ngày ' + dm(x.vang)) : null]), kq]); };
     show(hd('cheer', t || 'Lịch phụ đạo của ' + ten()), n + I.xong.length > 1 ? el('div', { class: 'bx' }, [el('strong', {}, n ? 'Còn ' + n + ' buổi cần phụ đạo' : 'Con đã phụ đạo đủ các buổi'), n + I.xong.length <= 8 ? cham(n + I.xong.length, I.xong.length) : null]) : null);
     I.xong.slice(-4).forEach(function (x) { V.append(mv(x, el('span', { class: 'ok' }, 'Đã học'))); });
     I.toi.forEach(function (x) { V.append(mv(x, x.doi ? el('button', { type: 'button', on: function () { chon = doi.filter(function (s) { return s !== x.s; }); if (!chon.length) chon = []; doiNgay(x); } }, 'Đổi') : el('span', { class: 'ok' }, 'Hôm nay'))); });
@@ -118,7 +119,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   /* đổi hoặc huỷ 1 buổi, các buổi khác giữ nguyên */
   function doiNgay(x) {
     var giuLai = giu().filter(function (s) { return s !== x.s; }), G = el('div', { class: 'gd' }), er = el('p', { class: 'er', role: 'alert' }), coi = function (L) { chon = L; b3(); };
-    I.ngay.forEach(function (s) { if (s.s === x.s || giuLai.indexOf(s.s) >= 0 || s.off) return; G.append(el('button', { class: 'dt', type: 'button', on: function () { coi(giuLai.concat([s.s])); } }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d)), el('span', {}, s.gio), el('span', {}, co(s.gv))])); });
+    I.ngay.forEach(function (s) { if (s.s === x.s || giuLai.indexOf(s.s) >= 0 || s.off) return; G.append(el('button', { class: 'dt', type: 'button', on: function () { coi(giuLai.concat([s.s])); } }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d)), el('span', {}, s.gio), el('span', {}, co(s.gv)), s.p ? el('span', {}, ph(s)) : null])); });
     show(hd('plan', 'Đổi buổi ' + thu(x.d) + ' ' + dm(x.d)), el('p', { class: 'bx' }, G.children.length ? 'Ba mẹ bấm vào ngày mới cho ' + ten() + '.' : 'Chưa có ngày nào khác. Ba mẹ gọi 0888 545 159 nhé.'), G.children.length ? lich() : null, G, er, el('button', { class: 'b w', type: 'button', on: function () {
       if (giuLai.length) { var b = this; b.disabled = true; post({ type: 'ph_dk', id: BE.id, chon: giuLai }).then(function (j) { I = mot(j); chon = []; b4('Đã hủy buổi ' + dm(x.d)); }, function (e) { b.disabled = false; er.textContent = loi(e); }); } else coi([]);
     } }, 'Hủy buổi này'), el('button', { class: 'b t', type: 'button', on: function () { chon = []; b4(); } }, 'Quay lại'));
