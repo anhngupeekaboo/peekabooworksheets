@@ -102,7 +102,7 @@
         .then(function (r) { return r.json(); });
       return loading;
     }
-    var T = [['Lớp & giao bài', function () { panel.append(first); }], ['Học sinh', hsTab], ['Lớp', lopTab], ['Giáo viên', gvTab], ['Chương trình', ctTab], ['Chấm công', ccTab, 1], ['Doanh thu', dtTab, 1], ['Thu học phí', thuTab]], TH = null;
+    var T = [['Lớp & giao bài', function () { panel.append(first); }], ['Học sinh', hsTab], ['Lớp', lopTab], ['Giáo viên', gvTab], ['Chương trình', ctTab], ['Chấm công', ccTab, 1], ['Doanh thu', dtTab, 1], ['Thu học phí', thuTab], ['Chi phí', chiTab]], TH = null;
     function go(i) {
       Array.prototype.forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', String(k === i)); });
       panel.textContent = '';
@@ -790,26 +790,9 @@
       draw();
     }
 
-    /* ---- Doanh thu (cần mã) ---- */
-    function dtTab() {
-      var ks = Object.keys(D.thang).sort().reverse(), last = ks.slice(0, 12).reverse(), max = 1;
-      last.forEach(function (k) { max = Math.max(max, D.thang[k].thu, D.thang[k].chi); });
-      var fm = el('select', { 'aria-label': 'Tháng' }, ks.filter(function (k) { return k >= months(D.thu.concat(D.chi)).slice(-1)[0]; }).map(function (m) { return el('option', { value: m }, ['Tháng ' + mlabel(m)]); }));
-      var box = el('div'); fm.onchange = draw;
-      panel.append(el('h3', {}, ['12 tháng gần nhất']), el('div', { class: 'pkc-bars' }, last.map(function (k) {
-        var t = D.thang[k];
-        return el('div', {}, [mlabel(k), el('i', { style: 'background:#2e9e5b;width:' + (100 * t.thu / max) + '%', title: 'Thu ' + vnd(t.thu) }), el('i', { style: 'background:#e67e22;width:' + (100 * t.chi / max) + '%', title: 'Chi ' + vnd(t.chi) })]);
-      })), el('p', { class: 'pkc-m' }, ['Xanh: đã thu · Cam: chi']), el('div', { class: 'pkc-bar' }, [fm]), box);
-      function draw() {
-        var m = fm.value, t = D.thang[m] || { thu: 0, chi: 0 };
-        var thu = D.thu.filter(function (x) { return x.ngay.slice(0, 7) === m; }), chi = D.chi.filter(function (x) { return x.ngay.slice(0, 7) === m; });
-        box.textContent = '';
-        box.append(el('div', { class: 'pkc-k' }, [el('div', {}, [el('b', {}, [vnd(t.thu)]), 'Đã thu']), el('div', {}, [el('b', {}, [vnd(t.chi)]), 'Chi']), el('div', {}, [el('b', {}, [vnd(t.thu - t.chi)]), 'Còn lại'])]),
-          el('h3', {}, ['Khoản thu (' + thu.length + ')']), table(['Ngày', 'Người nộp', 'Mã HS', 'Nội dung', 'Phải thu', 'Đã thu', 'Số HĐ'], thu.map(function (x) { return [vdate(x.ngay), x.nguoi, x.id, x.nd, { n: vnd(x.phai) }, { n: vnd(x.da) }, x.hd]; })),
-          el('h3', {}, ['Khoản chi (' + chi.length + ')']), table(['Ngày', 'Nội dung', 'Số tiền', 'Người nhận', 'Ghi chú'], chi.map(function (x) { return [vdate(x.ngay), x.nd, { n: vnd(x.tien) }, x.nguoi, x.note]; })));
-      }
-      draw();
-    }
+    /* ---- Doanh thu (cần mã), Chi phí: office/chiphi.js vẽ ---- */
+    function dtTab() { PKChi.doanhThu(panel, D); }
+    function chiTab() { PKChi.mount(panel, EP, u, p); }
   }
   function cssOnce(id, t) { if (!document.getElementById(id)) { var s = el('style', { id: id }); s.textContent = t; document.head.append(s); } }
   /* bong bóng đỏ trên tab: số bé cần thu học phí */
@@ -819,11 +802,11 @@
     var t = n + ' bé cần thu học phí' + (tre ? ', ' + tre + ' bé quá 10 ngày' : '');
     return el('span', { class: 'pk-bub' + (tre ? ' tre' : ''), title: t, 'aria-label': t }, [String(n)]);
   }
-  /* Office: các nút 👧 Học sinh, 📋 Danh sách lớp, 💰 Thu Học Phí trên thanh menu đầu trang, cạnh 📊 Kết quả */
+  /* Office: các nút 👧 Học sinh, 📋 Danh sách lớp, 💰 Thu Học Phí, 💸 Chi phí trên thanh menu đầu trang, cạnh 📊 Kết quả */
   function navThu(wb, EP, u, p, classes) {
     var menu = document.querySelector('header nav'), box = el('div', { class: 'wr body', hidden: '' }), hold = el('div'), last = menu.querySelector('a[href="lotrinh.html"]'), key = function (s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
     box.append(hold); wb.parentNode.append(box);
-    var A = [['Học sinh', '👧 Học sinh', '#hoc-sinh'], ['Lớp', '📋 Danh sách lớp', '#danh-sach-lop'], ['Thu học phí', '💰 Thu Học Phí', '#thu-hoc-phi']].map(function (m) {
+    var A = [['Học sinh', '👧 Học sinh', '#hoc-sinh'], ['Lớp', '📋 Danh sách lớp', '#danh-sach-lop'], ['Thu học phí', '💰 Thu Học Phí', '#thu-hoc-phi'], ['Chi phí', '💸 Chi phí', '#chi-phi']].map(function (m) {
       var a = el('a', { href: m[2] }, [m[1]]); if (last) last.before(a); else menu.append(a);
       a.onclick = function (e) {
         e.preventDefault(); [].forEach.call(wb.parentNode.children, function (x) { if (x !== box) x.hidden = true; }); [].forEach.call(menu.querySelectorAll('a'), function (x) { x.classList.toggle('on', x === a); });
