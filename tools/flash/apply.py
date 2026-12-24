@@ -152,7 +152,7 @@ def main():
     todo = []
     for f in fs:
         top = f.split('/')[0]
-        if not (top in pat if pat else re.match(r'(grf-)?(movers|flyers|ket|pet)|unit5$', top)): continue
+        if not (any(f.startswith(x + '/') for x in pat) if pat else re.match(r'(grf-)?(movers|flyers|ket|pet)|unit5$', top)): continue
         p = os.path.join(ROOT, f)
         if not os.path.exists(p): continue
         s = open(p, encoding='utf-8').read()
