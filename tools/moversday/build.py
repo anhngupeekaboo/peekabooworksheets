@@ -39,6 +39,8 @@ def main():
         out = f'kids/{slug}/day{day}'; full = os.path.join(ROOT, out); N = len(parts) + 1; rows = []; pages = []
         cards = [{'a': {'t': w}, 'b': {'t': f'{d} – {vi}'}} for w, d, vi in words]
         pages.append(deep(P.ww_page(slug, day, 1, N, 'Flashcards', 'flash', cards, len(cards)))); rows.append(('Flashcards', f'{len(cards)} thẻ', 'flash'))
+        for w, _, _ in words:   # ww_page viết thường chữ đầu: trả lại chữ hoa cho Chinese, Mexican...
+            if w[0].isupper(): pages[0] = re.sub(rf'"{w.lower()}(["\\ ])', rf'"{w}\1', pages[0])
         jobs = {}
         for n, (t, tag, boo, note, desc, bs, au) in enumerate(parts, 2):
             for L in au.values(): jobs[code(L)] = L
