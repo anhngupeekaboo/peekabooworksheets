@@ -5,7 +5,7 @@
    X: những hàm của office/center.js mà trang này dùng lại. */
 (function () {
   var KS = 'https://forms.gle/czGGmH8JoYW814Hf6', GM = 'https://maps.app.goo.gl/rAtnkJuTcmjN1b9B8', WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
-  /* [niêm yết, ưu đãi, [tài liệu khoá A, B, C]]; '' = trung tâm chưa có giá. Admin sửa được ở ⚙️ Mẫu phiếu */
+  /* [niêm yết, ưu đãi, [tài liệu khoá A, B, C]]; '' = trung tâm chưa có giá; ưu đãi '' = cấp độ không có giá ưu đãi (TinyKids), bé nào cũng tính niêm yết. Admin sửa được ở ⚙️ Mẫu phiếu */
   var GIA = { TINYKIDS: [3600000, '', [100000, '', '']], SMARTKIDS: [3600000, 3000000, [300000, 0, 0]], SUPERKIDS: [3600000, 3000000, [200000, 0, 0]], 'PRE STARTERS': [3600000, 3000000, [500000, 0, 0]], STARTERS: [3600000, 3000000, [0, 0, 0]], 'GRF STARTERS': [3600000, 3000000, [400000, 200000, 300000]],
     MOVERS: [4800000, 4125000, [500000, 0, 0]], 'GRF MOVERS': [4800000, 4125000, [450000, 200000, '']], FLYERS: [5100000, 4125000, [500000, 0, 0]], 'GRF FLYERS': [5100000, 4125000, [450000, 200000, '']], KET: [5400000, 4400000, [500000, 0, 0]], 'GRF KET': [5400000, 4400000, [100000, 100000, 100000]],
     PET: [5700000, 4400000, [500000, 0, 0]], 'GRF PET': [5700000, 4400000, ['', '', '']], FCE: [6000000, 5000000, [500000, 0, 0]], 'GRF FCE': [6000000, 5000000, ['', '', '']] };
@@ -85,10 +85,10 @@
     function phiOf(P, h) {
       var g = P.y ? giaOf(P.y.lv) : ['', '', []], s = P.S['be|' + h.ten] || {}, cu = X.cut(P.cu), gc = cu ? giaOf(cu.lv) : g, i = P.y ? 'ABC'.indexOf(P.y.a) : 0;
       var D0 = mucGia(h, gc), doan = D0.k, k = s.k || doan || 'ud', ny = g[0], tl0 = g[2][i < 0 ? 2 : i];
-      if (k === 'ud' && !g[1] && !s.k) k = 'ny';
+      var mot = !!g[0] && !g[1]; if (mot) k = 'ny';
       var hp = k === 'ud' ? g[1] : ny, tl = s.tl != null ? s.tl : tl0, giam = s.giam || 0;
       var nen = P.y && !/^GRF /.test(P.y.lv);
-      return { k: k, hoi: !s.k && !doan, theo: s.k || !D0.cu ? '' : D0.cu + ' (' + tien(D0.hp) + ')', ny: ny, ud: g[1], hp: hp || 0, tl: tl || 0, thieuTl: s.tl == null && tl0 === '', giam: giam, nhan: s.nhan || '', tong: Math.max(0, (hp || 0) + (tl || 0) - giam), chuTl: nen && i > 0 && !tl ? 'Đã đóng ở khóa A' : '', nd: khongDau(tenDu(h.ten)).replace(/[()]/g, '') + ' ' + P.moi };
+      return { k: k, hoi: !mot && !s.k && !doan, theo: s.k || !D0.cu ? '' : D0.cu + ' (' + tien(D0.hp) + ')', ny: ny, ud: g[1], hp: hp || 0, tl: tl || 0, thieuTl: s.tl == null && tl0 === '', giam: giam, nhan: s.nhan || '', tong: Math.max(0, (hp || 0) + (tl || 0) - giam), chuTl: nen && i > 0 && !tl ? 'Đã đóng ở khóa A' : '', nd: khongDau(tenDu(h.ten)).replace(/[()]/g, '') + ' ' + P.moi };
     }
     function chuPhi(f) {
       return ['Học phí: ' + tien(f.hp) + (f.k === 'ud' && f.ny ? ' (giá ưu đãi, giá niêm yết ' + tien(f.ny) + ')' : ''), 'Tài liệu: ' + (f.tl ? tien(f.tl) : f.chuTl ? 'đã đóng ở khóa A' : '0 đ'), f.giam ? 'Giảm thêm: ' + tien(f.giam) : '', 'Tổng cộng: ' + tien(f.tong), f.nhan].filter(Boolean).join('\n');
@@ -202,7 +202,7 @@
         if (!P.ds.length) { T.append(el('p', { class: 'm' }, ['Lớp này chưa có bé nào trong danh sách.'])); return; } if (be >= P.ds.length) be = 0;
         var h = P.ds[be], F = phiOf(P, h), t = tinBox(tinRieng(P, h), h.ten, ve), s = P.S['be|' + h.ten] || {}, doiBe = function (k, v) { var x = Object.assign({}, (KHO['lop:' + L.id.trim()] || {})['be|' + h.ten]); if (v === '' || v === null) delete x[k]; else x[k] = v; doi('be|' + h.ten, Object.keys(x).length ? x : null); ve(); };
         var ds = el('div', { class: 'pkq-k', role: 'group', 'aria-label': 'Chọn bé' }, P.ds.map(function (x, i) { var f = phiOf(P, x), g = daGui(P, x.ten), b = el('button', { type: 'button', class: g ? 'ok' : '', 'aria-pressed': String(i === be) }, [(g ? '✓ ' : '') + (X.nick(x.ten) || X.bare(x.ten)), el('em', { class: f.hoi ? 'q' : f.k === 'ud' ? 'u' : '' }, [f.hoi ? 'Chọn giá' : f.k === 'ud' ? 'Ưu đãi' : 'Niêm yết'])]); b.onclick = function () { xa().then(function () { be = i; ve(); }, function () {}); }; return b; }));
-        var muc = el('div', { class: 'pkq-m', role: 'group', 'aria-label': 'Mức học phí' }, [['ud', 'Ưu đãi', F.ud], ['ny', 'Niêm yết', F.ny]].map(function (m) { var b = el('button', { type: 'button', 'aria-pressed': String(!F.hoi && F.k === m[0]) }, [m[1], el('small', {}, [m[2] ? tien(m[2]) : 'chưa có giá'])]); b.disabled = !m[2]; b.onclick = function () { doiBe('k', m[0]); }; return b; }));
+        var muc = el('div', { class: 'pkq-m', role: 'group', 'aria-label': 'Mức học phí' }, [['ud', 'Ưu đãi', F.ud], ['ny', 'Niêm yết', F.ny]].map(function (m) { var b = el('button', { type: 'button', 'aria-pressed': String(!F.hoi && F.k === m[0]) }, [m[1], el('small', {}, [m[2] ? tien(m[2]) : m[0] === 'ud' ? 'không có' : 'chưa có giá'])]); b.disabled = !m[2]; b.onclick = function () { doiBe('k', m[0]); }; return b; }));
         var n = P.N && X.D().hs.filter(function (x) { return x.lop.trim() === P.N.id.trim() && kk(x.ten) === kk(h.ten) && !x.off; })[0], lech = n && n.phai !== F.tong ? el('p', { class: 'pkq-w' }, ['DS HS đang ghi phải thu ' + tien(n.phai) + ' cho lớp ' + P.N.lich + '. ']) : null;
         if (lech) { var u = el('button', { type: 'button' }, ['Sửa DS HS thành ' + tien(F.tong)]); lech.append(u); u.onclick = function () { if (ng && !ng.ok()) { bao.textContent = 'Chọn tên người gửi trước nhé.'; return; } u.disabled = true; var q = { type: 'hs_fee', ten: n.ten, lop: n.lop, row: n.row, hp: F.hp, tl: F.tl, giam: F.giam }; if (ng) ng.add(q); X.api(q).then(function (j) { if (!j.ok) throw new Error(j.error); Object.keys(j.hs).forEach(function (k) { n[k] = j.hs[k]; }); ve(); }).catch(function (e) { u.disabled = false; bao.textContent = '⚠️ ' + (e.message || 'Chưa sửa được.'); }); }; }
         var a = hop(function () { return anhRieng(tinh(L), h); }, function () { return khongDau((X.nick(h.ten) || X.bare(h.ten)) + ' ' + P.moi) + '.png'; }, function () { return t.ta.value; }), sdt = String(h.sdt || '').replace(/[^\d+]/g, '').match(/^(?:\+?84|0)\d{9}/);
@@ -223,7 +223,7 @@
         if (muc === 'gia') {
           var I = {}, i = function (v) { var x = el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off' }); x.value = v === '' ? '' : Number(v).toLocaleString('vi-VN'); return x; };
           var tb = el('table', { class: 'pkq-q' }, [el('tr', {}, ['Cấp độ', 'Niêm yết', 'Ưu đãi', 'Tài liệu A', 'Tài liệu B', 'Tài liệu C'].map(function (x) { return el('th', {}, [x]); }))].concat(Object.keys(GIA).map(function (lv) { var g = giaOf(lv); I[lv] = [i(g[0]), i(g[1]), i(g[2][0]), i(g[2][1]), i(g[2][2])]; return el('tr', {}, [el('td', {}, [lv])].concat(I[lv].map(function (x) { return el('td', {}, [x]); }))); })));
-          box.append(bar, el('section', { class: 'pkq-b' }, [el('p', { class: 'm' }, ['Ô tài liệu để trống = chưa có giá, web sẽ nhắc nhập ở phiếu của bé.']), el('div', { class: 'pkq-o' }, [tb]), el('div', { class: 'pkq-a' }, [luu, lai]), r]));
+          box.append(bar, el('section', { class: 'pkq-b' }, [el('p', { class: 'm' }, ['Ô tài liệu để trống = chưa có giá, web sẽ nhắc nhập ở phiếu của bé. Ô ưu đãi để trống = cấp độ đó không có ưu đãi.']), el('div', { class: 'pkq-o' }, [tb]), el('div', { class: 'pkq-a' }, [luu, lai]), r]));
           doc = function () { var o = {}; Object.keys(I).forEach(function (lv) { var v = I[lv].map(function (x) { return so(x.value); }); o[lv] = [v[0], v[1], v.slice(2)]; }); return o; };
         } else {
           var ta = el('textarea', { 'aria-label': TEN[muc], style: 'min-height:380px' }), xem = el('div', { style: 'white-space:pre-wrap;overflow-wrap:anywhere;background:#EEF2FF;border-radius:14px;padding:12px 14px;font-weight:600' }); ta.value = mauOf(muc);
