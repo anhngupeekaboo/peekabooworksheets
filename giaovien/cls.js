@@ -189,13 +189,12 @@
     if (!r) return;
     box.classList.add('has-kq');
     var d = r.d[r.d.length - 1];
-    if (!d) { box.append(el('p', { class: 'nores' }, ['Chưa có bài tập được giao'])); return; }
+    var b = el('button', { class: 'mini', type: 'button' }, ['📊 Xem kết quả']); b.onclick = function () { table(c, r); };
+    if (!d) { box.append(el('p', { class: 'nores' }, ['Chưa có bài tập được giao'])); if (r.v) box.append(el('div', { class: 'st3b' }, [b])); return; }
     var idx = Object.keys(d.m), done = idx.length, tot = r.s.length, miss = r.s.filter(function (_, i) { return !d.m[i]; });
     var avg = done ? idx.reduce(function (t, i) { return t + (d.m[i][1] || 0); }, 0) / done / 10 : 0;
     var st = function (big, small, col) { return el('div', {}, [el('b', col ? { style: 'color:' + col } : {}, [big]), el('small', {}, [small])]); };
     box.append(el('div', { class: 'st3', title: d.t }, [st(done + '/' + tot, 'nộp bài tuần này'), st(done ? avg.toFixed(1) : '–', 'điểm TB /10'), st(String(miss.length), 'bé chưa nộp', miss.length ? '#C8102E' : '#00a884')]));
-    var b = el('button', { class: 'mini', type: 'button' }, ['📊 Xem kết quả']); b.onclick = function () { table(c, r); };
-    box.classList.add('has-kq');
     var row = el('div', { class: 'st3b' }, [b]);
     if (miss.length) {
       var n = el('button', { class: 'mini warm', type: 'button' }, ['🔔 Nhắc bé chưa nộp']);
@@ -232,6 +231,7 @@
       el('div', { class: 'tb', tabindex: '0' }, [el('table', {}, [el('thead', {}, [head]), el('tbody', {}, rows)])]),
       el('div', { class: 'kq1l' }, [['kg', '8 or more'], ['ky', '5 – 7.9'], ['kr', 'below 5'], ['kn', 'not done yet']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); })),
       el('p', { class: 'tip' }, ['Scores are out of 10. "7 → 10" means 7 on the first try and 10 after trying again.']));
+    if (window.PKVideo) PKVideo.mount(c.lop, r, d.querySelector('table'), bar, d.querySelector('.tb'));   /* 🎥 video Facebook + Zalo (office/video.js) */
     if (window.PKC.dd) window.PKC.dd(c, d, r, bar);   /* tài khoản trung tâm: nút Điểm danh (office/phudao.js) */
     bar.append(no); document.body.append(d); d.showModal(); var tb = d.querySelector('.tb'); tb.scrollLeft = tb.scrollWidth;
   }
@@ -249,6 +249,7 @@
   });
   function resBox(c) { var b = el('div', { class: 'res' }); b._c = c; paintResults(b); return b; }
   function loadResults(ep, gv, pw) {
+    if (window.PKVideo) PKVideo.init(ep, gv, pw);
     return Promise.all([fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'results', gv: gv, pw: pw }) }).then(function (r) { return r.json(); }),
       fetch(ROOT + 'office/days.json').then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (x) {
       if (!x[0].ok || !x[0].res) return;   /* Apps Script bản cũ chưa có phần này: thẻ lớp giữ như trước */
