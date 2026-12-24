@@ -30,6 +30,7 @@ LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file vide
     ('pet-c', 'PET C', ['pet-compact-c'], 'PET C', 'PET'),
 ] + [(f'{x}-{l}-2026', f'{x.upper()} {l.upper()}', [f'{x}-{l}-2026'], '-', x.upper()) for x in ('ket', 'pet') for l in 'abc'] + [('grf-movers-b-24', 'GRF Movers B', ['grf-movers-b-24'], '-', 'GRF')]
 # Lộ trình 2026 = lộ trình KET, PET cũ (giáo trình Prepare, 30 buổi), có nhãn xám "2026". Trang Day sinh từ tools/prepare2026.
+def grp_of(slug): return next(x[4] for x in LEVELS if x[0] == slug)
 def is26(slug): return slug.endswith('-2026')
 # Lộ trình cũ 24 buổi (GRF Movers B), nhãn xám "24 lessons". Trang Day sinh từ tools/movers24, kịch bản nói ở speaking_24.json.
 def is24(slug): return slug.endswith('-24')
@@ -211,6 +212,7 @@ def slide_link(slug, v):
     return f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else ''
 
 
+def total(slug): return max(x.get('to', x['day']) for x in lpplan.PLANS[slug]) * (len({x['part'][0] + x['part'][1:] for x in lpplan.PLANS[slug]}) if slug.startswith('grf-ket') else 1)
 def count(D): return len({(d['p'], d['dir'] if d['p'] else d['n']) for d in D if d['dir']})
 
 
@@ -229,7 +231,7 @@ def page(slug, name, D, VV):
                     + (f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>' if d['dir'].startswith('movers-b3-') else '')
                     + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Open Day page</a><ol class=ls>{ex}</ol></td></tr>' if d['dir'] else f'<td>{mk or "–"}</td></tr>'))
     if not rows: rows = '<tr><td colspan=3><p>Online exercises for this level are being added.</p></td></tr>'
-    if plan: rows = lpplan.rows(slug, name, D, len(dict(LEVELS_PRE)[slug]) == 1)
+    if plan: rows = lpplan.rows(slug, name, D, len(dict(LEVELS_PRE)[slug]) < 2, AFTER if grp_of(slug) == 'GRF' and not is24(slug) else ())
     vrows, lastu = '', None
     for i, v in enumerate(VV, 1):
         if v['unit'] != lastu:
@@ -246,7 +248,7 @@ def page(slug, name, D, VV):
     head = head.replace('</style>', 'details summary{cursor:pointer;font-size:12pt;font-weight:700;color:#b85c00}</style>')
     if plan: head = head.replace('</style>', lpplan.CSS + '</style>', 1)
     foot = tpl[tpl.index('</table></div></main>') + len('</table></div></main>'):]
-    sub = f'{count(D)} Days online · Prepare · 30 lessons' if is26(slug) else f'24 lessons · {count(D)} Days online · tests at lessons 8, 16, 24' if is24(slug) else ('30 lessons · ' if plan else f'{count(D)} Days online · ') + (f'{len(VV)} sample videos' if VV or not plan else 'sample videos coming soon')
+    sub = f'{count(D)} Days online · Prepare · 30 lessons' if is26(slug) else f'24 lessons · {count(D)} Days online · tests at lessons 8, 16, 24' if is24(slug) else (f'{total(slug)} lessons · ' if plan else f'{count(D)} Days online · ') + (f'{len(VV)} sample videos' if VV or not plan else 'sample videos coming soon')
     if old_road(slug): head = head.replace(f'<h1>{E(name)}</h1>', f'<h1>{E(name)} {tag(slug)}</h1>').replace(f'<title>{E(name.upper())}', f'<title>{E(name.upper())} ' + ('2026' if is26(slug) else '24 lessons')).replace('</style>', Y26CSS + '</style>', 1)
     out = (head + '<main class=frame><div class="lp"><table>'
             f'<tr><td class=h1 colspan=3><div><img class=lg src="../superkids/assets/logo-icon.png" alt=""><span class=t>{E(name.upper())} – LESSON PLAN{" " + tag(slug) if old_road(slug) else ""}<small>{sub}</small></span></div></td></tr>'
@@ -289,7 +291,7 @@ def build(src):
                 if hw: days[slug].append({'d': re.match(r'Day ([\d–-]+)', d['h1'])[1].replace('–', '-'), 't': d['h1'], 'ex': [t for _, t in hw], 'p': p})
         else: days[slug] = homework(D)
         open(os.path.join(ROOT, 'lesson-plan', slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV))
-        cards.setdefault(grp, []).append(f'<div class="c">{tag(slug)}<h3>{E(name)}</h3><p>{f"{len(lpplan.PLANS[slug])} lessons" if slug in lpplan.PLANS else (str(count(D)) + " Days") if count(D) else ""}{" · Prepare" if is26(slug) else " · tests at 8, 16, 24" if is24(slug) else f" · {len(VV)} sample videos" if VV else ""}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
+        cards.setdefault(grp, []).append(f'<div class="c">{tag(slug)}<h3>{E(name)}</h3><p>{f"{total(slug)} lessons" if slug in lpplan.PLANS else (str(count(D)) + " Days") if count(D) else ""}{" · Prepare" if is26(slug) else " · tests at 8, 16, 24" if is24(slug) else f" · {len(VV)} sample videos" if VV else ""}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
         print(slug, count(D), 'days', len(VV), 'videos')
     ip = os.path.join(ROOT, 'lesson-plan', 'index.html'); s = open(ip, encoding='utf-8').read()
     s = re.sub(r'<!--extra-->.*?<!--/extra-->', '', s, flags=re.S)
