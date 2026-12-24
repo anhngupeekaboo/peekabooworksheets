@@ -62,10 +62,10 @@ function setup(part,r){
  const bk=B('✔ Kiểm tra',()=>check(),'y'),ba=B('💡 Đáp án',()=>show()),br=B('↺ Làm lại câu này',()=>redo()),bl=B('',()=>{const c=clipOf(cur);c&&listen(c.au,c.seg,bl)},'l'),
   bs=B('📜',()=>script()),bn=B('Câu sau ▶',()=>go(cur+1),'nx'),bn2=B('▶',()=>go(cur+1),'nx2');
  bs.append(h('span',{class:'tqw'},' Lời nghe'));bn2.setAttribute('aria-label','Câu sau');bs.setAttribute('aria-label','Lời nghe');
- let SG={};
+ let SG=null;
  const clipOf=i=>{const n=no[i],b=boxes.find(x=>x.contains(el[i]))||el[i],own=b!==card&&b.querySelector('.kclip audio');
   if(Q[i].aud&&own)return {au:own,seg:null};
-  const au=card.querySelector('.rub audio');if(!au)return null;
+  const au=card.querySelector('.rub audio');if(!au||!SG)return null;
   const m=card.querySelector('mark.ev[data-t0][data-q="'+n+'"]');
   const seg=SG[n]||Q[i].clip||(part.segs||{})[n]||(m&&[+m.dataset.t0,+m.dataset.t1]);return seg?{au,seg}:null};
  if(part.audio)clips().then(c=>{const k=String([].concat(part.audio)[0]).split('/').pop().replace(/\.\w+$/,'');SG=c[k]||{};if(on)paint()});
