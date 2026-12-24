@@ -153,6 +153,13 @@ Mọi bài flashcard từ Movers trở lên dùng chung `theme/flash.js` + `them
 - Audio còn thiếu tự tạo bằng edge-tts vào `theme/fc/a/`.
 - Sửa `flash.js` hoặc `flash.css` thì tăng `?v=` trên các trang và `VER` trong `apply.py`.
 
+## Báo cáo giáo viên 2027
+
+- `office/baocao.js`: mục 📋 Báo cáo GV trên Dashboard (mọi giáo viên, sửa từng ô rồi bấm Done) và 📋 Báo cáo 2027 trên trang giáo viên (chỉ xem báo cáo của mình, gửi phản hồi).
+- `assign/apps-script.gs`: nhóm `bc*` và `cc*`. Số lớp, sĩ số, ngày nghỉ lấy từ Lịch dạy; ngày nghỉ, đi trễ lấy thêm từ file trong folder CHẤM CÔNG GIÁO VIÊN; phiếu nhận xét lấy từ tab "Phiếu nhận xét". Học sinh đạt giải và hoạt động trung tâm nhập tay.
+- Ô đã sửa tay luôn thắng số tự động, bấm "↺ Số tự động" để bỏ sửa. Dữ liệu nằm trong file "BÁO CÁO GIÁO VIÊN 2027": tab `Sửa báo cáo`, `Phản hồi giáo viên`, `Số liệu tháng` (tháng đã qua 10 ngày thì chốt), `Chấm công đã đọc`.
+- File chấm công nhận hai kiểu: danh sách (cột tên, ngày, nghỉ / trễ / ghi chú) hoặc bảng mỗi cột một ngày (N, V, P là nghỉ; T, trễ là đi trễ). File tên bắt đầu bằng "MẪU" thì bỏ qua.
+
 ## Điểm danh và Lớp Phụ Đạo
 
 - `office/phudao.js`: nút Điểm danh trong bảng bài tập (văn phòng, dashboard), trang Phụ đạo, ô LỚP PHỤ ĐẠO của giáo viên. Dùng chung cho `office/`, `tong/`, `giaovien/`.
