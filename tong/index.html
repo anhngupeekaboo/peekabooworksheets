@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../assign/pw.js?v=1"></script><script src="../office/video.js?v=1"></script><script src="../giaovien/cls.js?v=27"></script><script src="../assign/teach.js?v=6"></script><script src="../assign/shell.js?v=7"></script>
+<script src="../assign/pw.js?v=1"></script><script src="../office/video.js?v=1"></script><script src="../giaovien/cls.js?v=28"></script><script src="../assign/teach.js?v=8"></script><script src="../assign/shell.js?v=8"></script>
 <script src="../office/pnx.js?v=2"></script>
 <script src="../office/ten-vp.js?v=2"></script>
 <script src="../office/chiphi.js?v=3"></script><script src="../office/phieu-ve.js?v=2"></script><script src="../office/phieu.js?v=3"></script><script src="../office/center.js?v=18"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/phudao.js?v=2"></script>
@@ -30,17 +30,17 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="../office/lich-core.js?v=3"></script>
 <script src="../office/lich.js?v=4"></script>
 <script src="../office/lichvp.js?v=1"></script><script src="../office/chonca.js?v=2"></script><script src="../office/inlich.js?v=3"></script>
-<script src="../office/kq.js?v=3"></script>
+<script src="../office/kq.js?v=4"></script>
 <script src="../office/huong-dan.js?v=10"></script>
 <script src="../office/baocao.js?v=3"></script>
 <script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script>
-<script src="../speaking-test/placement.js?v=1"></script><script src="dash.js?v=35"></script>
+<script src="../speaking-test/placement.js?v=1"></script><script src="dash.js?v=36"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
-  var OF = 'pk-office', TK = 'pk-teacher', TH = 'd0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
+  var OF = 'pk-office', TK = 'pk-teacher', TH = 'b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
   var acc = document.getElementById('acc'), back = new URLSearchParams(location.search).get('next') === 'map';
   if (back) acc.value = 'Tổng';
   var el = PKC.el, app = document.getElementById('app'), pw = document.getElementById('pw'), err = document.getElementById('err'), dlg = document.getElementById('dlg');

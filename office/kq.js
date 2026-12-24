@@ -1,7 +1,8 @@
 /* 📊 Kết quả: xem kết quả bài tập ngay trong Dashboard và Office, không cần mở Google Sheet.
    Số liệu lấy qua Apps Script bằng tài khoản đang đăng nhập (type 'results': bài lesson plan; type 'alerts': bài Cambridge / IELTS đã giao),
    trang không chứa link hay mã của file Sheet.
-   PKKq.mount(root, { classes, EP, u, p }): mục trong Dashboard · PKKq.nav(…): nút trên thanh menu Office */
+   PKKq.mount(root, { classes, EP, u, p }): mục trong Dashboard · PKKq.nav(…): nút trên thanh menu Office
+   Teacher: tab 📊 Kết quả (giaovien/index.html), moHet: true để mở sẵn danh sách tất cả học sinh của cô */
 (function () {
   var CSS = '.kq{padding-top:18px}.kq-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}.kq-top h2{font-size:30px;margin-right:auto}' +
     '.kq-seg{display:inline-flex;background:#fff;border:2px solid #33479C;border-radius:999px;padding:3px}.kq-seg button{all:unset;cursor:pointer;font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px;color:#33479C;white-space:nowrap}.kq-seg button[aria-pressed=true]{background:#33479C;color:#fff}' +
@@ -126,7 +127,7 @@
 
   function mount(root, o) {
     if (!document.getElementById('kq-css')) document.head.append(el('style', { id: 'kq-css' }, [CSS]));
-    var S = { src: 'bt', week: false, gv: '', lop: null, all: false, q: '', xep: 'lop' }, R = null, X = null, XE = '';
+    var S = { src: 'bt', week: false, gv: '', lop: null, all: !!o.moHet, q: '', xep: 'lop' }, R = null, X = null, XE = '';
     var body = el('div'), seg = function (k, opts) {
       var w = el('div', { class: 'kq-seg' }, opts.map(function (x) { return el('button', { type: 'button', 'aria-pressed': String(S[k] === x[0]), onclick: function (e) { S[k] = x[0]; [].forEach.call(w.children, function (b) { b.setAttribute('aria-pressed', String(b === e.currentTarget)); }); draw(); } }, [x[1]]); })); return w;
     };
@@ -136,7 +137,7 @@
     function nutXo() { xo.setAttribute('aria-expanded', String(S.all)); xo.textContent = S.all ? '▴ Thu gọn, xem theo lớp' : '👧 Tất cả học sinh ▾'; }
     nutXo();
     root.textContent = '';
-    root.append(el('div', { class: 'kq' }, [el('div', { class: 'kq-top' }, [el('h2', {}, ['📊 Kết quả']), seg('src', [['bt', 'Bài tập'], ['cam', 'Cambridge, IELTS']]), seg('week', [[true, 'Tuần này'], [false, 'Tất cả']]), sel, xo]), body]));
+    root.append(el('div', { class: 'kq' }, [el('div', { class: 'kq-top' }, [el('h2', {}, ['📊 Kết quả']), seg('src', [['bt', 'Bài tập'], ['cam', 'Cambridge, IELTS']]), seg('week', [[true, 'Tuần này'], [false, 'Tất cả']]), gvs.length > 1 ? sel : null, xo]), body]));
     function draw() {
       body.textContent = '';
       var msg = function (t) { body.append(el('div', { class: 'kq-box' }, [el('p', { class: 'kq-m' }, [t])])); };

@@ -35,13 +35,14 @@
   }
   function shut() { if (!box) return; box.remove(); box = fr = cap = null; document.documentElement.classList.remove('pks-on'); document.title = title; }
   var title = document.title;
-  function make(url) {
+  function make(url, ten) {
     shut(); title = document.title; [].forEach.call(document.querySelectorAll('dialog[open]'), function (d) { d.close(); }); signed = session();
     var home = document.createElement('button'), back = document.createElement('button'), bar = document.createElement('div');
     home.type = back.type = 'button'; home.textContent = '🏠 Home'; back.textContent = '← Back';
     home.onclick = goHome; back.onclick = function () { if (restored && location.href === restored) goHome(); else history.back(); };   /* vừa tải lại trang: khung mới không còn lịch sử cũ */
     cap = document.createElement('span'); bar.className = 'pks-b'; bar.append(home, back, cap);
-    fr = document.createElement('iframe'); fr.title = 'Peekaboo'; fr.allow = 'fullscreen; autoplay; microphone; camera; clipboard-read; clipboard-write'; fr.src = url;
+    fr = document.createElement('iframe'); fr.title = 'Peekaboo'; if (/^pk-xem\|/.test(ten || '')) fr.name = ten;   /* Dashboard đang xem màn hình giáo viên: trang mở ra cũng chỉ xem (giaovien/xem.js) */
+    fr.allow = 'fullscreen; autoplay; microphone; camera; clipboard-read; clipboard-write'; fr.src = url;
     box = document.createElement('div'); box.className = 'pks'; box.append(bar, fr); document.body.append(box); document.documentElement.classList.add('pks-on');
   }
   /* văn phòng, Dashboard: đang xem Cambridge practice / Self-study thì có nút in poster, mã QR (giaovien/cls.js) */
@@ -53,9 +54,9 @@
     if (o && window.PKC && PKC.shareBtn && (shr = PKC.shareBtn(p))) { shr.className = 'pks-s'; box.firstChild.append(shr); }
   }
   function mark(u) { return TOP + '#/' + rel(u) + u.search + u.hash; }
-  function open(url) {
+  function open(url, ten) {
     var u = new URL(url, document.baseURI);
-    history.pushState({ pks: 1 }, '', mark(u)); make(u.href);
+    history.pushState({ pks: 1 }, '', mark(u)); make(u.href, ten);
   }
   /* về trang chủ của tài khoản: Office → tất cả lớp, Dashboard → Tổng quan, Giáo viên → My classes */
   function goHome() {
@@ -97,6 +98,7 @@
     if (dlg && (isStaff(u) || rel(u) === '')) { e.preventDefault(); dlg.close(); return; }
     if (planHome(u)) { e.preventDefault(); goHome(); return; }
     if (PLAN && isStaff(u)) { if (inBox) a.target = '_top'; return; }   /* nút Teachers, Center login: sang hẳn trang đó */
+    if (inBox && isStaff(u) && fr.name) { e.preventDefault(); if (leaveOk()) { shut(); history.pushState({ pkt: tab }, '', TOP); } return; }   /* về lại màn hình giáo viên đang xem */
     if (isStaff(u) || blocked(u)) { if (atTop || inBox || /^(\/peekabooworksheets\/tong|\/peekaboodashboard)\//.test(u.pathname)) { e.preventDefault(); goHome(); } return; }   /* Dashboard không tự mở lại trong khung con của nó */
     if (rel(u) === null) { if (a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener'; } return; }
     if (FILE.test(u.pathname)) return;
@@ -104,7 +106,7 @@
     if (/^(index\.html)?$/.test(rel(u)) && (a.classList.contains('logo') || a.querySelector('img') && a.closest('header') || /home|trang chủ|🏠/i.test(a.textContent + (a.title || '') + (a.getAttribute('aria-label') || '')))) { e.preventDefault(); goHome(); return; }
     if (inBox) { if (a.target === '_blank' || a.target === '_top') a.target = '_self'; return; }
     e.preventDefault(); if (a.closest('header nav')) e.stopPropagation();
-    open(u.href);
+    open(u.href, atTop ? '' : W.name);
   }
   document.addEventListener('click', click, true);
 
