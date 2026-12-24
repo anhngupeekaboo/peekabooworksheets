@@ -835,7 +835,7 @@
       draw();
     }
 
-    /* ---- Doanh thu (cần mã), Chi phí: office/chiphi.js vẽ ---- */
+    /* ---- Doanh thu (cần mã), Thu - Chi: office/chiphi.js vẽ ---- */
     function dtTab() { PKChi.doanhThu(panel, D, { goi: goiMa }); }
     function goiMa(x) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p, pin: ma }, x)) }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok && x.type === 'chi_save') PKChi.phu(EP, u, p, 1); return j; }); }
     function chiTab() { PKChi.mount(panel, EP, u, p); }
@@ -848,11 +848,11 @@
     var t = n + ' bé cần thu học phí' + (tre ? ', ' + tre + ' bé quá 10 ngày' : '') + (cu ? ', ' + cu + ' bé nợ khoá cũ' : '');
     return el('span', { class: 'pk-bub' + (tre ? ' tre' : ''), title: t, 'aria-label': t }, [String(n)]);
   }
-  /* Office: các nút 👧 Học sinh, 📋 Danh sách lớp, 💰 Thu Học Phí, 💸 Chi phí trên thanh menu đầu trang, cạnh 📊 Kết quả */
+  /* Office: các nút 👧 Học sinh, 📋 Danh sách lớp, 💰 Thu Học Phí, 💸 Thu - Chi trên thanh menu đầu trang, cạnh 📊 Kết quả */
   function navThu(wb, EP, u, p, classes) {
     var menu = document.querySelector('header nav'), box = el('div', { class: 'wr body', hidden: '' }), hold = el('div'), last = menu.querySelector('a[href="lotrinh.html"]'), key = function (s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
     box.append(hold); wb.parentNode.append(box);
-    var A = [['Học sinh', '👧 Học sinh', '#hoc-sinh'], ['Lớp', '📋 Danh sách lớp', '#danh-sach-lop'], ['Thu học phí', '💰 Thu Học Phí', '#thu-hoc-phi'], ['Chi phí', '💸 Chi phí', '#chi-phi']].map(function (m) {
+    var A = [['Học sinh', '👧 Học sinh', '#hoc-sinh'], ['Lớp', '📋 Danh sách lớp', '#danh-sach-lop'], ['Thu học phí', '💰 Thu Học Phí', '#thu-hoc-phi'], ['Chi phí', '💸 Thu - Chi', '#chi-phi']].map(function (m) {
       var a = el('a', { href: m[2] }, [m[1]]); if (last) last.before(a); else menu.append(a);
       a.onclick = function (e) {
         e.preventDefault(); [].forEach.call(wb.parentNode.children, function (x) { if (x !== box) x.hidden = true; }); [].forEach.call(menu.querySelectorAll('a'), function (x) { x.classList.toggle('on', x === a); });
