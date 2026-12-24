@@ -22,10 +22,10 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../assign/pw.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=26"></script><script src="../assign/teach.js?v=4"></script><script src="../assign/shell.js?v=7"></script><script src="board.js?v=2"></script>
+<script src="../assign/pw.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=27"></script><script src="../assign/teach.js?v=5"></script><script src="../assign/shell.js?v=7"></script><script src="board.js?v=2"></script>
 <script src="../office/pnx.js?v=2"></script>
-<script src="ten-vp.js?v=2"></script><script src="chiphi.js?v=3"></script><script src="phieu-ve.js?v=2"></script><script src="phieu.js?v=3"></script><script src="center.js?v=17"></script><script src="phudao.js?v=2"></script>
-<script src="kq.js?v=2"></script><script src="huong-dan.js?v=8"></script>
+<script src="ten-vp.js?v=2"></script><script src="chiphi.js?v=3"></script><script src="phieu-ve.js?v=2"></script><script src="phieu.js?v=3"></script><script src="center.js?v=18"></script><script src="vinhdanh.js?v=1"></script><script src="phudao.js?v=2"></script>
+<script src="kq.js?v=2"></script><script src="huong-dan.js?v=10"></script>
 <script src="lich-core.js?v=3"></script><script src="lich.js?v=4"></script><script src="lichvp.js?v=1"></script><script src="chonca.js?v=2"></script><script src="inlich.js?v=3"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
@@ -45,7 +45,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
         if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : /^Sai tên/.test(j.error) ? 'Wrong password. Tap 👁 to see what you typed.' : 'The server is busy. Please try again in a minute.'; return; }
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true }); show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); tabs(u, p); PKPnx(EP, u, p); PKKq.nav(wb, { classes: x[0].classes, EP: EP, u: u, p: p }); PKCenter.navThu(wb, EP, u, p, x[0].classes); PKHD.nav(wb); PKPD.nav(wb); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true }); PKVD.init(EP, u, p); show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); tabs(u, p); PKPnx(EP, u, p); PKKq.nav(wb, { classes: x[0].classes, EP: EP, u: u, p: p }); PKCenter.navThu(wb, EP, u, p, x[0].classes); PKHD.nav(wb); PKPD.nav(wb); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }

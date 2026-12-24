@@ -56,7 +56,11 @@
       var v = [], t = 0; for (var i = 1; i <= 12; i++) { var c = x.o[muc + '|' + i]; if (c && typeof c.v === 'number') { v.push(c.v); t += c.v; } }
       return { n: v.length, tong: t, tb: v.length ? t / v.length : null };
     }
-    function hs(x) { return String((x.o['giai|0'] || {}).v || '').split('\n').filter(function (s) { return s.trim(); }); }
+    /* học sinh đạt giải = vinh danh đã lưu (tự động) + các dòng tài khoản Tổng ghi thêm */
+    function vd(x) { return (x.o['giai|0'] || {}).vd || []; }
+    function vdDong(r) { return r.be + ' – ' + r.nd + ' (' + r.lop + (r.ngay ? ', ' + dm(r.ngay) + '/' + r.ngay.slice(0, 4) : '') + ')'; }
+    function hs(x) { return vd(x).map(vdDong).concat(String((x.o['giai|0'] || {}).v || '').split('\n').filter(function (s) { return s.trim(); })); }
+    function soBe(x) { var be = {}; vd(x).forEach(function (r) { be[r.be] = 1; }); return hs(x).length - vd(x).length + Object.keys(be).length; }
     function dk() { return D.dk ? el('span', { class: 'bc-dk' }, ['dự kiến']) : null; }
     function phieu(x) { var ok = 0, xau = 0; for (var i = 1; i <= 12; i++) { var c = x.o['pnx|' + i]; if (c && c.v) c.xau ? xau++ : ok++; } return { ok: ok, xau: xau }; }
     function thamGia(x) { var n = 0; for (var i = 1; i <= 12; i++) if ((x.o['hd|' + i] || {}).v) n++; return n; }
@@ -78,7 +82,7 @@
       var L = tk(x, 'lop'), S = tk(x, 'siso'); return el('div', { class: 'to' }, [el('button', mo(x, 'lop'), [el('b', {}, [L.n ? so(L.tb) : '–']), 'lớp trung bình']), el('button', mo(x, 'siso'), [el('b', {}, [S.n ? so(S.tb) : '–']), 'bé mỗi lớp'])]);
     }
     function dong(x) {
-      var N = tk(x, 'nghi'), T = tk(x, 'tre'), p = phieu(x), h = thamGia(x), g = hs(x).length, C = 'chưa có';
+      var N = tk(x, 'nghi'), T = tk(x, 'tre'), p = phieu(x), h = thamGia(x), g = soBe(x), C = 'chưa có';
       return [['nghi', '🌴', 'Ngày nghỉ', N.n ? so(N.tong) + ' ngày' : C, !N.n ? 'o' : N.tong ? '' : 'ok'], ['tre', '⏰', 'Đi trễ', T.n ? so(T.tong) + ' lần' : C, !T.n ? 'o' : T.tong ? '' : 'ok'], ['pnx', '📝', 'Phiếu nhận xét', p.ok + p.xau ? (p.xau ? p.xau + ' tháng trễ' : 'Đúng hạn') : C, p.ok + p.xau ? (p.xau ? 'x' : 'ok') : 'o'], ['hd', '🎈', 'Hoạt động', h ? h + ' tháng' : C, h ? '' : 'o'], ['giai', '🏆', 'Học sinh đạt giải', g ? g + ' bé' : C, g ? 'ok' : 'o']].map(function (d) {
         return el('button', Object.assign({ class: 'dg' }, mo(x, d[0])), [el('i', { 'aria-hidden': 'true' }, [d[1]]), el('span', {}, [d[2]]), el('b', { class: d[4] }, [d[3]])]);
       });
@@ -145,7 +149,7 @@
         w.replaceChildren(el('h4', {}, ['Tháng ' + thg, D.dk && thg === 1 ? ' ' : null, D.dk && thg === 1 ? dk() : null]), el('div', { class: 'bc-ct' }, COT.map(function (c) { return el('div', {}, [el('span', {}, [c[1]])].concat(sua ? [oSua(x, c[0], thg, bar.dem)] : xem(x.o[c[0] + '|' + thg], c[0]))); })));
       }
       var cuon = el('div', { class: 'bc-sc' }, [tb]); ct(); setTimeout(function () { cuon.scrollLeft += nut[thg - 1].getBoundingClientRect().right - cuon.getBoundingClientRect().right + 8; }, 0); box.append(el('div', { class: 'bc-box bc-2' }, [cuon, w]), el('h3', {}, [el('img', { src: BOO + 'trophy.png', alt: '' }), 'Học sinh đạt giải']));
-      if (sua) box.append(el('div', { class: 'bc-box' }, [oSua(x, 'giai', 0, bar.dem)]), bar.el); else box.append(el('div', { class: 'bc-box' }, [el('p', { class: 'bc-tx', style: 'margin:4px 0;font-weight:700' }, [hs(x).join('\n') || 'Chưa có học sinh nào được ghi.'])]));
+      if (sua) box.append(el('div', { class: 'bc-box' }, [vd(x).length ? el('p', { class: 'bc-tx', style: 'margin:4px 0 10px;font-weight:700' }, [vd(x).map(vdDong).join('\n')]) : null, el('p', { class: 'bc-m', style: 'margin:0 0 6px' }, ['Bé được vinh danh tự hiện ở đây. Ghi thêm bé khác nếu cần:']), oSua(x, 'giai', 0, bar.dem)]), bar.el); else box.append(el('div', { class: 'bc-box' }, [el('p', { class: 'bc-tx', style: 'margin:4px 0;font-weight:700' }, [hs(x).join('\n') || 'Chưa có học sinh nào được ghi.'])]));
     }
     function lopCt(c) { return Array.isArray(c.ct) ? c.ct.map(function (l) { return l[0] + (l[1] ? ' (' + l[1] + ')' : ''); }).join('\n') : c.ct || ''; }
     function xem(c, muc) {
