@@ -13,7 +13,7 @@ def count(bs):
         if b['t']=='read':n+=count(b['parts'])
         elif b['t'] in('bank','cloze') and 'text' in b:n+=sum(len(re.findall(r'\[[^\]]+\]',l)) for l in b['text'])
         elif b['t']=='match':n+=len(b['pairs'])
-        elif b['t'] not in('note','audio','flash','pairs'):n+=len(b['items'])
+        elif b['t'] not in('note','audio','flash','pairs','scene'):n+=len(b['items'])
     return n
 def pics(o,s):
     if isinstance(o,dict):
@@ -87,8 +87,8 @@ def main():
             b=re.sub(r'\*\d+$','',s)
             if not os.path.exists(f'{R}/grf/pics/{b}.webp'):miss.setdefault(b,set()).add(key)
         for fo in d['folders']:
-            D=f'{R}/{SLUG}-{fo}';n=len(d['bai']);cards=''
-            for k,e in enumerate(d['bai'],1):
+            D=f'{R}/{SLUG}-{fo}';part=isinstance(d['bai'],dict);n=len(glob.glob(D+'/bai-*')) if part else len(d['bai']);cards=''
+            for k,e in (d['bai'].items() if part else enumerate(d['bai'],1)):  # dict = chỉ thay vài bài, giữ các bài khác
                 P=f'{D}/bai-{k}';os.makedirs(P,exist_ok=True);open(f'{P}/index.html','w').write(page(d['day'],k,n,e))
                 for a,l in (e[5] if len(e)>5 else {}).items():
                     o=f'{P}/audio/{a}.mp3'
@@ -98,6 +98,13 @@ def main():
                 pat=re.compile(r'(<a href="\.\./'+re.escape(f'{SLUG}-{fo}/bai-{k}/')+r'"[^>]*>)[^<]*(</a>)')
                 lp,z=pat.subn(lambda m:m.group(1)+f'{e[2]} Bài {k} · {html.escape(e[0],quote=False)} · {span}'+m.group(2),lp)
                 if not z:print('! không thấy trong lesson plan:',fo,k)
+            if part:
+                h=open(D+'/index.html').read()
+                for k,e in d['bai'].items():
+                    c=count(e[4]);h,z=re.subn(rf'<a href="bai-{k}/">.*?</a>',lambda m:f'<a href="bai-{k}/">{e[2]} Bài {k} · {html.escape(e[0],quote=False)}<span>{e[1]}{f" · {c} câu" if c else ""}</span></a>',h,flags=re.S);assert z==1,(fo,k)
+                open(D+'/index.html','w').write(h)
+                if not any('assets/lw' in open(x).read() for x in glob.glob(D+'/bai-*/index.html')):shutil.rmtree(f'{D}/assets/lw',ignore_errors=True)
+                continue
             for x in glob.glob(D+'/bai-*'):
                 if int(x.rsplit('-',1)[1])>n:print('! bài thừa',x)
             h=open(D+'/index.html').read();h=re.sub(r'(<p class="sub">.*?</p>\n).*?(\n</main>)',lambda m:m.group(1)+cards+m.group(2),h,flags=re.S);h=re.sub(r'Day r(\d+)',r'Review \1',h);open(D+'/index.html','w').write(h)
@@ -106,7 +113,7 @@ def main():
         async def run():
             for i in range(0,len(jobs),4):await asyncio.gather(*(tts(*j) for j in jobs[i:i+4]))
         if jobs:asyncio.run(run())
-        print(key,len(d['bai']),'bài',[count(e[4]) for e in d['bai']])
+        B_=d['bai'].values() if isinstance(d['bai'],dict) else d['bai'];print(key,len(B_),'bài',[count(e[4]) for e in B_])
     open(lpf,'w').write(lp)
     subprocess.run([sys.executable,f'{R}/kids/_src/lpweb_extra.py','--days'],check=True)  # tên bài ở nút Giao bài (office/days.json)
     for m,k in sorted(miss.items()):print('THIẾU TRANH',m,sorted(k))
