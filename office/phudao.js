@@ -51,7 +51,7 @@
   function days() { return DAYS || (DAYS = fetch(ROOT + 'office/days.json').then(function (r) { return r.json(); }).catch(function () { DAYS = null; return {}; })); }
   /* Day của buổi vắng trong danh sách worksheets: buổi 13 → "Day 13 – 14" */
   function dayOf(all, r) {
-    if (!r.buoi) return null; var c = { lop: r.lop }, g = level(r.lop).toLowerCase().replace(/\s+/g, '-'), l = PKC.old(c) ? null : all[g + (PKC.y26(c) ? '-2026' : '')];
+    if (!r.buoi) return null; var c = { lop: r.lop }, g = level(r.lop).toLowerCase().replace(/\s+/g, '-'), l = all[g + PKC.road(c)];
     var x = (l || []).filter(function (y) { var m = String(y.d).split('-'); return +m[0] <= r.buoi && r.buoi <= +(m[1] || m[0]); })[0];
     return x ? { t: 'Day ' + String(x.d).replace('-', ' – '), ex: x.ex, p: x.p || 'kids/' + g + '/day' + x.d + '/' } : null;
   }

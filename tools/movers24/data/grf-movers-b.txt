@@ -1,0 +1,597 @@
+// GRF Movers B lộ trình cũ 24 buổi · bài ngữ pháp theo lesson plan cũ. Cú pháp: tools/prepare2026/README.md
+== 1.1 Object pronouns · Choose
+# <b>Object pronouns</b> đứng sau động từ hoặc giới từ: I → me · you → you · he → him · she → her · it → it · we → us · they → them
+? This is my dad. I love __. => he / *him / his :: Sau động từ love dùng him.
+? Where are my shoes? I can't find __. => they / their / *them :: shoes là số nhiều → them.
+? My sister is hungry. Please give __ a sandwich. => she / *her / hers :: Sau động từ give dùng her.
+? We are lost! Can you help __, please? => we / our / *us :: we → us.
+? Look at that parrot! Can you see __? => *it / its / them :: Một con vẹt → it.
+? I'm here, Mum! Can you see __? => I / my / *me :: I → me.
+? Tom and Sue are my friends. I play with __ every day. => they / *them / him :: Sau giới từ with dùng them.
+? Peter, this present is for __. => *you / your / yours :: Sau giới từ for dùng you.
+== 1.2 Object pronouns · Write
+# Đọc câu đầu, viết đại từ tân ngữ thay cho phần <b>in đậm</b>.
+_ I like <b>this kitten</b>. I like [[it]].
+_ She is talking to <b>Daisy</b>. She is talking to [[her]].
+_ We can see <b>the bears</b>. We can see [[them]].
+_ He is waiting for <b>Uncle Jim</b>. He is waiting for [[him]].
+_ Grandma is cooking lunch for <b>my brother and me</b>. Grandma is cooking lunch for [[us]].
+_ Can you wash <b>your hands</b>? Can you wash [[them]]?
+_ The boy is feeding <b>the rabbit</b>. The boy is feeding [[it]].
+_ I am sitting next to <b>Mrs White</b>. I am sitting next to [[her]].
+== 1.3 A day at the zoo
+T A day at the zoo
+| Hi! I'm Jack. On Sunday, Dad took my sister and [[me]] to the zoo. My sister Lily loves pandas. We looked at two pandas and Lily took a photo of [[them]]. Then we saw a big bat. It was funny, but Lily didn't like [[it]].
+| We met our teacher, Mr Brown, there. We said hello to [[him]] and he gave [[us]] some ice cream. Lily was very happy, so Dad bought [[her]] a toy lion, too.
+== 2.1 was or were?
+# <b>Past simple of be</b>: I / he / she / it + <b>was</b> · you / we / they + <b>were</b> · phủ định: wasn't / weren't
+? I __ at my grandparents' house yesterday. => *was / were / am :: yesterday, chủ ngữ I → was.
+? My cousins __ at the party last night. => was / *were / are :: cousins là số nhiều → were.
+? __ your aunt at home this morning? => *Was / Were / Did :: your aunt = she → Was.
+? The T-shirts __ cheap, so Mum bought three. => was / *were / is :: T-shirts là số nhiều → were.
+? It __ cold last week, so I didn't wear my coat. => weren't / isn't / *wasn't :: last week, chủ ngữ It → wasn't.
+? Where __ you on Sunday afternoon? => was / *were / did :: you → were.
+? There __ a scarf on the chair. => *was / were / be :: a scarf là số ít → was.
+? Were your parents tired? – No, they __. => wasn't / didn't / *weren't :: Were they …? – No, they weren't.
+== 2.2 Past simple verbs · Word bank
+# Mỗi từ trong khung chỉ dùng một lần. Đây là quá khứ của: go, wear, buy, have, see, give, make, take.
+_ Last Saturday we [[went]] to my uncle's house.
+_ My aunt [[wore]] a beautiful blue dress.
+_ Dad [[bought]] a new pair of trousers at the shop.
+_ We all [[had]] lunch in the garden.
+_ My baby cousin [[saw]] a butterfly on a flower.
+_ Grandpa [[gave]] me a woolly hat for my birthday.
+_ Mum [[made]] a big chocolate cake.
+_ I [[took]] lots of photos with my camera.
+!
+== 2.3 Write the past simple
+_ Yesterday my brother [[put]] (put) on his boots and coat.
+_ I [[was]] (be) very happy at the weekend.
+_ My grandparents [[came]] (come) to see us last night.
+_ The children [[were]] (be) in the park after school.
+_ Aunt Mary [[phoned]] (phone) my mum yesterday.
+_ My sister [[lost]] (lose) her sweater on the bus.
+_ We [[ate]] (eat) pancakes for breakfast this morning.
+_ Dad [[cleaned]] (clean) his shoes last night.
+== 3.1 Regular or irregular?
+# <b>Past simple (+)</b>: động từ có quy tắc thêm <b>-ed</b> (play → played, carry → carried, stop → stopped). Động từ bất quy tắc phải học thuộc.
+? My sister __ three glasses of water yesterday. => drinked / *drank / drunk :: drink → drank.
+? The nurse __ me with my homework last week. => help / helps / *helped :: help → helped.
+? I __ a stomach-ache last night. => have / *had / haved :: have → had.
+? Dad __ to the supermarket on Friday. => *drove / drived / drives :: drive → drove.
+? We __ vegetables from Grandpa's garden for lunch. => eated / eat / *ate :: eat → ate.
+? The little boy __ the plates to the kitchen. => carryed / *carried / carry :: carry đổi y thành i rồi thêm ed.
+? The bus __ in front of the hospital. => stoped / *stopped / stops :: stop gấp đôi p rồi thêm ed.
+? I __ a letter to my doctor. => writed / write / *wrote :: write → wrote.
+== 3.2 A picnic · Write the past simple
+T A picnic by the lake
+| Last Sunday my family [[had]] (have) a picnic by the lake. Mum [[made]] (make) cheese sandwiches and Dad [[bought]] (buy) some lemonade. We [[sat]] (sit) under a big tree.
+| After lunch, my brother [[ran]] (run) to the lake and he [[fell]] (fall) in! He was OK, but he was very wet. Mum [[gave]] (give) him a towel and we all [[laughed]] (laugh).
+== 3.3 Put the words in order
+> We had chicken soup for dinner.
+> My cousin cooked pasta last night.
+> I went to the dentist on Monday.
+> She drank a cup of hot tea.
+> They bought some bread at the supermarket.
+> The doctor gave me some medicine.
+== 4.1 didn't or did?
+# <b>Past simple (−)</b>: didn't + V nguyên mẫu. <b>(?)</b>: Did + chủ ngữ + V nguyên mẫu? Với be: wasn't / weren't.
+? I didn't __ my homework yesterday. => did / *do / does :: didn't + V nguyên mẫu → do.
+? __ you see the film last night? => Were / Do / *Did :: last night → Did + you + see.
+? She __ go to school because she was ill. => wasn't / *didn't / doesn't :: Có động từ go, chuyện đã qua → didn't.
+? Did Ben __ his bike to the park? => rode / rides / *ride :: Did + V nguyên mẫu → ride.
+? They __ at home yesterday afternoon. => *weren't / didn't / wasn't :: Không có động từ thường, they → weren't.
+? Did you like the cake? – Yes, I __. => liked / *did / do :: Câu hỏi Did …? – Yes, I did.
+? What did you __ for breakfast? => had / has / *have :: did + V nguyên mẫu → have.
+? We didn't __ any sharks at the beach. => *see / saw / seeing :: didn't + see.
+== 4.2 Make the sentences negative
+# Viết câu phủ định, dùng <b>didn't</b>. Ví dụ: I played tennis. → I didn't play tennis.
+_ He went to the cinema. → He [[didn't go|did not go]] to the cinema.
+_ We saw a film. → We [[didn't see|did not see]] a film.
+_ Anna found her keys. → Anna [[didn't find|did not find]] her keys.
+_ I slept well. → I [[didn't sleep|did not sleep]] well.
+_ The dog ate its dinner. → The dog [[didn't eat|did not eat]] its dinner.
+_ They took the bus. → They [[didn't take|did not take]] the bus.
+_ Mum drank coffee. → Mum [[didn't drink|did not drink]] coffee.
+_ You came to my party. → You [[didn't come|did not come]] to my party.
+== 4.3 Put the words in order
+> Did you watch TV last night?
+> We didn't swim in the sea.
+> Where did you go on holiday?
+> She didn't wear her red scarf.
+> Did your dad cook dinner yesterday?
+> What did Tom buy at the shop?
+== 5.1 Verb + to + verb
+# <b>want, would like, need, learn, start, try, choose, help, like, love</b> + <b>to + V</b>
+? I want __ a pirate at the party. => be / *to be / being :: want + to V.
+? She would like __ some grapes. => *to have / have / having :: would like + to V.
+? My brother is learning __. => swim / swam / *to swim :: learn + to V.
+? We need __ some bread. => buying / *to buy / buy :: need + to V.
+? The baby is trying __. => walk / walks / *to walk :: try + to V.
+? It started __ , so we went home. => rained / *to rain / rain :: start + to V.
+? Sam chose __ the blue bike. => ride / rode / *to ride :: choose + to V.
+? I'd love __ to the moon! => *to go / go / going :: would love + to V.
+== 5.2 Word bank · to + verb
+_ I'm thirsty. I want [[to drink]] some juice.
+_ Vicky likes music. She is learning [[to play]] the guitar.
+_ My room is very dirty. I need [[to clean]] it.
+_ It's Mum's birthday. Dad would like [[to make]] a cake for her.
+_ I'm tired. I want [[to sleep]].
+_ My grandpa can't find his glasses. He needs [[to find]] them.
+_ This book is great. Would you like [[to read]] it?
+_ The mountain is very high, but we want [[to climb]] it.
+!
+== 5.3 Mixed tenses
+# Chia động từ đúng thì hoặc dùng <b>to + V</b>.
+_ Yesterday I [[wanted]] (want) to eat pizza.
+_ Look! The girl [[is trying|'s trying]] (try) to catch the ball.
+_ He always [[helps]] (help) his mum in the kitchen.
+_ I would like [[to visit]] (visit) the zoo this weekend.
+_ We [[started]] (start) to learn English last year.
+_ My sister [[doesn't want|does not want]] (not want) to go to bed now.
+_ They need [[to take]] (take) a bus to the city.
+_ She [[chose]] (choose) to wear a yellow dress last night.
+== 6.1 V-ing · go, do, play
+# <b>like / love / enjoy / hate + V-ing</b> · <b>go</b> + V-ing (go swimming) · <b>play</b> + môn bóng, trò chơi, nhạc cụ · <b>do</b> + hoạt động khác (do homework, do gymnastics)
+? I enjoy __ comics. => read / *reading / to reading :: enjoy + V-ing.
+? We go __ in the sea every summer. => swim / to swim / *swimming :: go + V-ing.
+? My cousin __ football on Saturdays. => goes / *plays / does :: football là môn bóng → play.
+? Dad hates __ the car. => wash / washes / *washing :: hate + V-ing.
+? Do you want to __ shopping with me? => *go / play / do :: go shopping.
+? She __ gymnastics after school. => plays / goes / *does :: do gymnastics.
+? They love __ photos of animals. => take / *taking / takes :: love + V-ing.
+? He is good at the piano. He __ it every day. => *plays / goes / does :: play the piano.
+== 6.2 Write the V-ing form
+_ My brother loves [[skating]] (skate) in the park.
+_ I hate [[getting]] (get) up early.
+_ Do you enjoy [[dancing]] (dance)?
+_ Grandma likes [[sitting]] (sit) in her garden.
+_ We went [[fishing]] (fish) with Uncle Bill.
+_ Paul enjoys [[running]] (run) on the beach.
+_ They like [[writing]] (write) funny stories.
+_ My friends love [[riding]] (ride) their bikes.
+== 6.3 go, do or play?
+# Viết <b>go</b>, <b>do</b> hoặc <b>play</b>.
+_ Let's [[go]] skating this afternoon!
+_ I [[do]] my homework before dinner.
+_ My friends [[play]] basketball at school.
+_ We often [[go]] camping in summer.
+_ Can you [[play]] the guitar?
+_ They [[do]] sport every Friday.
+_ I want to [[go]] sailing with my dad.
+_ The children [[play]] computer games on Sundays.
+== 7.1 Why? · to + verb
+# <b>to + V</b> trả lời câu hỏi <b>Why?</b> và cho biết <b>để làm gì</b>: I went to the shop <b>to buy</b> milk.
+? I went to the library __ a book. => *to get / get / getting :: Đến thư viện để lấy sách → to get.
+? She phoned her friend __ hello. => say / saying / *to say :: Gọi điện để chào → to say.
+? We went to the park __ a picnic. => have / *to have / had :: để đi dã ngoại → to have.
+? Dad used a map __ the way. => finds / find / *to find :: để tìm đường → to find.
+? I'm going to the kitchen __ my hands. => *to wash / wash / washed :: để rửa tay → to wash.
+? They climbed the hill __ the sunset. => watching / *to watch / watch :: để ngắm hoàng hôn → to watch.
+? He ran very fast __ the bus. => catch / caught / *to catch :: để bắt kịp xe buýt → to catch.
+? Mum went to the market __ some fish. => *to buy / buy / buying :: để mua cá → to buy.
+== 7.2 Match the reasons
+# Chọn lý do đúng cho mỗi câu.
+O to see the doctor. / to post a letter. / to borrow a story book. / to see the lions. / to swim. / to catch a train.
+? Lucy went to the zoo => D
+? I went to the hospital => A
+? We went to the station => F
+? He went to the library => C
+? They went to the swimming pool => E
+? Mum went to the post office => B
+== 7.3 Put the words in order
+> I went to the shop to buy some milk.
+> She opened the window to look outside.
+> We went to the cinema to watch a film.
+> He stopped to help the old man.
+> They are going to the farm to feed the cows.
+> I need a pencil to draw a picture.
+== 8.1 must / mustn't
+# <b>must + V</b>: phải · <b>mustn't + V</b>: không được (cấm)
+? You __ be quiet in the library. => *must / mustn't / can't :: Ở thư viện phải giữ yên lặng.
+? You __ run near the swimming pool. It's dangerous. => must / *mustn't / have to :: Nguy hiểm nên không được chạy.
+? It's late. We __ go home now. => mustn't / *must / must to :: Muộn rồi nên phải về; must không đi với to.
+? You __ shout in the hospital. => *mustn't / must / have to :: Ở bệnh viện không được la hét.
+? I __ do my homework before I watch TV. => mustn't / *must / must to :: Phải làm bài tập trước.
+? Children __ play with fire. => must / have to / *mustn't :: Không được nghịch lửa.
+? You must __ your teeth every day. => brushing / to brush / *brush :: must + V nguyên mẫu.
+? We mustn't __ food to the bears. => *give / gives / to give :: mustn't + V nguyên mẫu.
+== 8.2 have to / has to
+# I / you / we / they <b>have to</b> · he / she / it <b>has to</b> · phủ định: don't / doesn't have to (không cần) · quá khứ: had to
+_ My dad [[has to]] get up at five o'clock every day.
+_ We [[have to]] wear a uniform at school.
+_ It's Sunday today. I [[don't have to|do not have to]] go to school.
+_ My sister [[has to]] help Mum in the kitchen every evening.
+_ Nurses often [[have to]] work at night.
+_ Yesterday I was ill, so I [[had to]] stay in bed.
+_ Do you [[have to]] do homework every day?
+_ He's got a big lunch at school, so he [[doesn't have to|does not have to]] take a sandwich.
+== 8.3 Put the words in order
+> You must listen to your teacher.
+> She has to clean her room.
+> You mustn't swim in this river.
+> We have to go to bed early.
+> Do you have to wear a helmet?
+> He must take this medicine.
+== 9.1 Shall I …? · Offers
+# <b>Shall I + V?</b>: Để mình … nhé? (đề nghị giúp) · <b>Shall we + V?</b>: Chúng ta … nhé? (rủ rê)
+? I can't carry this bag. It's heavy! – __ => *Shall I help you? / Do I help you? / Can you help me? :: Đề nghị giúp → Shall I …?
+? It's hot in this classroom. – Shall I __ the window? => opening / to open / *open :: Shall I + V nguyên mẫu.
+? I'm hungry. – Shall I __ you a sandwich? => *make / made / makes :: Shall I + V nguyên mẫu.
+? It's a sunny day. __ go to the playground? => Shall you / *Shall we / Do we :: Rủ cùng đi → Shall we …?
+? I can't reach that book. – __ => Shall I read it to you? / *Shall I get it for you? / Shall I close it? :: Bạn không với tới sách → để mình lấy cho.
+? I don't understand this maths question. – __ => Shall I turn off the light? / Shall I drink it? / *Shall I ask the teacher? :: Không hiểu bài → để mình hỏi cô.
+== 9.2 can, can't, could, couldn't
+# <b>can / can't</b>: hiện tại · <b>could / couldn't</b>: quá khứ. Sau đó là V nguyên mẫu.
+_ My sister is only two. She [[can't|cannot]] read.
+_ I [[couldn't|could not]] swim when I was four, but now I can.
+_ Penguins [[can]] swim, but they can't fly.
+_ When Grandpa was young, he [[could]] run very fast. He won lots of races!
+_ I [[couldn't|could not]] sleep last night because it was too hot.
+_ It's very dark. I [[can't|cannot]] see anything!
+_ We got to the cinema late, so we [[couldn't|could not]] watch the film.
+_ Jane is great at music. She [[can]] play the piano and the guitar.
+== 9.3 Put the words in order
+> Shall I carry your school bag?
+> Could you ride a bike last year?
+> We couldn't find the bus station.
+> Shall we go to the library?
+> I could see the market from my window.
+> Can you help me with this lesson?
+== 10.1 Adverbs of frequency · Choose
+# always (luôn luôn) · usually (thường) · often (hay) · sometimes (thỉnh thoảng) · never (không bao giờ). Đứng <b>trước động từ thường</b>, <b>sau be</b>.
+? I clean my teeth every morning. I __ clean my teeth in the morning. => sometimes / *always / never :: every morning = always.
+? Dad doesn't like fish. He __ eats it. => always / often / *never :: Không thích và không ăn → never.
+? Which sentence is correct? => *She is always happy. / She always is happy. / Always she is happy. :: always đứng sau be.
+? Which sentence is correct? => He goes often to the park. / *He often goes to the park. / He goes to often the park. :: often đứng trước động từ thường.
+? We go to the cinema once or twice a year. We __ go to the cinema. => always / *sometimes / never :: Một, hai lần một năm → sometimes.
+? They __ late for school. They get up early every day. => *are never / never are / are always :: Dậy sớm nên không bao giờ trễ; never đứng sau be.
+? __ do you play tennis? – Every Friday. => How many / *How often / How long :: Hỏi mức độ thường xuyên → How often.
+? I __ my homework before dinner. => do usually / am usually do / *usually do :: usually đứng trước động từ thường.
+== 10.2 Put the adverb in the right place
+# Viết lại cụm từ với trạng từ trong ngoặc. Ví dụ: I go (never) by bus. → I never go by bus.
+_ He [[always gets]] (gets · always) up at seven o'clock.
+_ My bedroom [[is usually]] (is · usually) tidy.
+_ We [[sometimes have]] (have · sometimes) lunch in the garden.
+_ I [[am never|'m never]] (am · never) afraid of spiders.
+_ They [[often play]] (play · often) games in the afternoon.
+_ It [[is often]] (is · often) hot in summer.
+_ Mum [[never drinks]] (drinks · never) coffee at night.
+_ You [[are always]] (are · always) kind to your friends.
+== 10.3 Put the words in order
+> She usually walks to school.
+> We are never late for class.
+> How often do you go swimming?
+> My dad always drives slowly.
+> I sometimes help my grandma.
+> They often watch films at night.
+== 11.1 Adverbs of manner · Choose
+# <b>tính từ + ly</b>: slow → slowly, happy → happily, careful → carefully. Đặc biệt: good → <b>well</b>, fast → <b>fast</b>, hard → <b>hard</b>.
+? The old man is walking very __. => slow / *slowly / slowness :: Bổ nghĩa cho walking → slowly.
+? Anna sings __. She has a beautiful voice. => good / goodly / *well :: good → well.
+? Please talk __. The baby is sleeping. => *quietly / quiet / loudly :: Em bé đang ngủ → nói nhỏ nhẹ.
+? He is a __ driver. => carefully / *careful / care :: Trước danh từ driver dùng tính từ careful.
+? Our team played __ and we won! => bad / badly / *brilliantly :: Thắng vì chơi rất hay.
+? My brother can run very __. => fastly / *fast / faster :: fast không thêm ly.
+? The children are laughing __. => *happily / happy / happyly :: happy đổi y thành i rồi thêm ly.
+? She opened the box __ because it was very old. => careful / careless / *carefully :: Bổ nghĩa cho opened → carefully.
+== 11.2 Write the adverb
+_ The dog is barking [[loudly]] (loud).
+_ My mum cooks very [[well]] (good).
+_ It rained [[badly]] (bad) yesterday, so we stayed at home.
+_ The cat walked [[quietly]] (quiet) behind the mouse.
+_ She smiled [[happily]] (happy) at her friends.
+_ He finished his homework [[quickly]] (quick).
+_ We worked [[hard]] (hard) in the garden today.
+_ Turtles move [[slowly]] (slow).
+== 11.3 Put the words in order
+> My teacher speaks English very well.
+> He always rides his bike carefully.
+> The girls danced beautifully at the party.
+> Please close the door quietly.
+> My brother eats his breakfast quickly.
+> The boy shouted loudly in the garden.
+== 12.1 Adverbs of degree · Choose
+# <b>very</b> + tính từ: rất · <b>too</b> + tính từ: quá (nên không …) · V + <b>a lot</b>: nhiều · V + <b>a little</b>: một chút · <b>most / best</b>: nhất
+? This box is __ heavy. I can't carry it. => a lot / *too / much :: Nặng quá nên không mang được → too.
+? The film was __ good. We loved it! => too / a lot / *very :: Phim rất hay → very good.
+? My dad works __. He is always at the hospital. => very / *a lot / too :: Sau động từ dùng a lot.
+? I can speak French, but only __. => very / a lot / *a little :: but only → một chút.
+? Thank you very __! => *much / many / most :: Thank you very much.
+? I like tennis and football, but I like skating __. => very / *most / too :: So với tất cả → most (thích nhất).
+? The soup is __ hot. You can't eat it now. => a little of / much / *too :: Nóng quá nên chưa ăn được → too.
+? We laughed __ because the clown was very funny. => *a lot / very / too :: Sau động từ laughed dùng a lot.
+== 12.2 Word bank · very, too, a lot …
+! many
+_ Farmers work [[a lot]]. They get up at five every day.
+_ These shoes are [[too]] small. I can't wear them.
+_ Emma is a [[very]] good dancer.
+_ I'm only [[a little]] tired, so I can play one more game.
+_ How [[much]] is this helmet?
+_ I like all sports, but I like basketball the [[most]].
+== 12.3 Put the words in order
+> My brother is too young to drive.
+> The cook is very busy today.
+> I like playing chess a lot.
+> She is a very clever doctor.
+> This jacket is too big for me.
+> Thank you very much for your help.
+== 13.1 and, but, or, because, when
+# <b>and</b>: và · <b>but</b>: nhưng · <b>or</b>: hoặc · <b>because</b>: bởi vì · <b>when</b>: khi
+? I like apples __ I don't like pears. => and / *but / because :: Hai ý trái ngược → but.
+? She went to bed early __ she was tired. => *because / but / or :: Lý do → because.
+? Would you like milk __ juice? => but / because / *or :: Chọn một trong hai → or.
+? We went to the beach __ swam in the sea. => but / *and / or :: Hai việc nối tiếp → and.
+? I was very happy __ I opened the present. => or / but / *when :: Khi mở quà → when.
+? He can't play football today __ he has a bad leg. => when / *because / but :: Lý do → because.
+? The house is small, __ it has a big garden. => *but / because / or :: Trái ngược → but.
+? My mum was cooking dinner __ I got home. => or / *when / with :: Khi mình về nhà → when.
+== 13.2 Finish the sentences
+# Chọn phần còn lại đúng nghĩa.
+O because it was raining. / but he couldn't find them. / and a glass of milk. / or on Sunday? / when I was five. / because she was ill.
+? I learned to swim => E
+? We stayed at home => A
+? Do you want to come on Saturday => D
+? Ben looked for his glasses, => B
+? Sally didn't come to school => F
+? I had two biscuits => C
+== 13.3 A story · Word bank
+T The lost puppy
+| Last Friday, Kim was walking home [[when]] she saw a puppy. It was small [[and]] brown. It was sad [[because]] it was lost. Kim wanted to take it home, [[but]] her mum said, "No, we must find its family." "Shall we ask at the shop [[or]] at the school?" asked Kim. They went to the shop. The puppy's family was there!
+!
+== 14.1 in, on, at · Choose
+# <b>at</b> + giờ, at night, at the weekend · <b>on</b> + thứ, ngày · <b>in</b> + tháng, mùa, năm, in the morning / afternoon / evening
+? My birthday is __ July. => on / at / *in :: Tháng → in.
+? I get up __ half past six. => *at / in / on :: Giờ → at.
+? We have English __ Tuesday. => in / *on / at :: Thứ → on.
+? It's cold __ winter. => *in / on / at :: Mùa → in.
+? You can see the stars __ night. => in / on / *at :: at night.
+? The party is __ Saturday afternoon. => at / *on / in :: Có thứ trong tuần → on.
+? She does her homework __ the evening. => on / at / *in :: in the evening.
+? The film starts __ seven o'clock. => in / *at / on :: Giờ → at.
+== 14.2 Write in, on or at
+_ I was born [[in]] 2017.
+_ We go to the park [[on]] Sundays.
+_ Dad has lunch [[at]] twelve o'clock.
+_ It's very hot here [[in]] April.
+_ My sister drinks milk [[in]] the morning.
+_ Bats fly [[at]] night.
+_ My swimming lesson is [[on]] Friday morning.
+_ They went to the mountains [[in]] summer.
+== 14.3 before, after and more
+# <b>before</b>: trước · <b>after</b>: sau · <b>from … to …</b>: từ … đến …
+? I wash my hands __ dinner. Then I eat. => after / *before / at :: Rửa tay rồi mới ăn → before.
+? First we have lunch. Then we play. We play __ lunch. => *after / before / on :: Ăn xong mới chơi → after.
+? The shop is open from nine __ five. => at / in / *to :: from … to …
+? What do you do __ the weekend? => *at / in / from :: at the weekend.
+? Put on your pyjamas __ you go to bed. => after / *before / to :: Mặc đồ ngủ trước khi đi ngủ → before.
+? My school starts __ September. => at / on / *in :: Tháng → in.
+== 15.1 Question words · Choose
+# <b>What</b> cái gì · <b>Who</b> ai · <b>Where</b> ở đâu · <b>When</b> khi nào · <b>Why</b> tại sao · <b>Which</b> cái nào · <b>Whose</b> của ai · <b>How</b> thế nào · <b>How many / How much / How old / How often</b>
+? __ do you live? – In a small village. => *Where / When / Who :: Trả lời nơi chốn → Where.
+? __ is that man? – He's my uncle. => Whose / *Who / What :: Trả lời là người → Who.
+? __ is your birthday? – In May. => Where / How / *When :: Trả lời thời gian → When.
+? __ are you sad? – Because I lost my toy. => *Why / What / Who :: Because → Why.
+? __ coat is this? – It's Peter's. => Who / *Whose / Which :: Của Peter → Whose.
+? __ brothers have you got? – Two. => How much / How old / *How many :: Đếm được, trả lời số → How many.
+? __ do you go to school? – By bus. => *How / Where / What :: Trả lời phương tiện → How.
+? __ ice cream do you want, the chocolate one or the lemon one? => Whose / Why / *Which :: Chọn trong hai cái → Which.
+== 15.2 Match the answers
+# Chọn câu trả lời đúng cho mỗi câu hỏi.
+O At eight o'clock. / She's ten. / It's Jane's. / Because it's raining. / In the park. / Twice a week.
+? How old is your cousin? => B
+? Why have you got an umbrella? => D
+? What time does school start? => A
+? Whose kite is that? => C
+? How often do you play tennis? => F
+? Where are the children playing? => E
+== 15.3 Write the question word
+_ "[[What]] is your favourite colour?" "Blue."
+_ "[[Where]] did you go yesterday?" "To the zoo."
+_ "[[Who]] is your best friend?" "Daisy."
+_ "[[Why]] is she crying?" "Because she's hurt her leg."
+_ "How [[much]] is this T-shirt?" "Five pounds."
+_ "How [[many]] apples are there?" "Six."
+_ "How [[old]] are you?" "I'm nine."
+_ "[[Whose]] shoes are these?" "They're my dad's."
+== 16.1 who, which · Choose
+# <b>who</b> cho người · <b>which</b> cho con vật, đồ vật · <b>that</b> dùng được cho cả hai
+? A doctor is a person __ helps ill people. => which / *who / what :: a person → who.
+? A kitchen is a room __ has a cooker and a fridge. => *which / who / where :: a room là đồ vật, nơi chốn; sau đó là động từ has → which.
+? The girl __ is wearing a red hat is my sister. => which / she / *who :: The girl → who.
+? A parrot is a bird __ can talk. => who / it / *which :: a bird → which.
+? A pirate is a man __ sails on a ship. => *who / which / he :: a man → who.
+? This is the book __ I bought yesterday. => who / *that / it :: the book → that (hoặc which).
+? The dog __ lives next door is very noisy. => *that / who / it :: the dog → that (hoặc which).
+? The boy __ sits next to me is funny. => he / which / *that :: The boy → that (hoặc who).
+== 16.2 Write who or which
+_ A nurse is someone [[who|that]] works in a hospital.
+_ A kangaroo is an animal [[which|that]] can jump very well.
+_ That's the man [[who|that]] drives our school bus.
+_ A towel is a thing [[which|that]] you use after a shower.
+_ My aunt is the woman [[who|that]] has got long curly hair.
+_ I like stories [[which|that]] are funny.
+_ A farmer is a person [[who|that]] has cows and sheep.
+_ This is the cake [[which|that]] my mum made.
+== 16.3 What is it? Who is it?
+# Đọc câu mô tả rồi chọn từ đúng.
+? This is a person who cooks food in a restaurant. => a nurse / *a cook / a farmer :: cooks food → a cook.
+? This is an animal which lives in the sea and is very big. => *a whale / a kitten / a lion :: Sống ở biển, rất to → a whale.
+? This is a place which has lots of books. => a cinema / a market / *a library :: Có nhiều sách → a library.
+? This is a thing that you wear on your head. => a scarf / *a hat / a boot :: Đội trên đầu → a hat.
+? This is a person who looks at your teeth. => a teacher / a driver / *a dentist :: Khám răng → a dentist.
+? This is a room that has a bath or a shower. => *a bathroom / a bedroom / a balcony :: Có bồn tắm → a bathroom.
+== 17.1 What's the weather like?
+# Hỏi: <b>What's the weather like?</b> Trả lời: <b>It's + tính từ</b> (sunny, cloudy, windy, hot, cold) hoặc <b>It's raining / snowing</b>. Quá khứ: What <b>was</b> the weather like? – It <b>was</b> …
+? What's the weather like today? => I like the sun. / *It's cloudy. / It's Monday. :: Câu hỏi về thời tiết.
+? What __ the weather like yesterday? => is / were / *was :: yesterday → was.
+? Take your umbrella! It's __. => *raining / sunny / hot :: Cần ô → trời mưa.
+? Let's fly our kites! It's very __ today. => foggy / *windy / rain :: Thả diều cần gió → windy.
+? It's __. We can make a snowman! => *snowing / raining / sunny :: Làm người tuyết → snowing.
+? After the rain, we saw a __ in the sky. => star / moon / *rainbow :: Sau mưa có cầu vồng.
+? It's hot and __. Put on your sunglasses. => cloudy / *sunny / snowy :: Đeo kính mát → sunny.
+? What do you wear when it's cold? => A swimsuit. / Shorts. / *A coat and a scarf. :: Trời lạnh mặc áo khoác, quàng khăn.
+== 17.2 Weather · Word bank
+! moon
+_ The sky is grey today. It's very [[cloudy]].
+_ It was [[cold]] last night, so I wore two sweaters.
+_ I can't walk well because it's so [[windy]]. My hat is flying away!
+_ Look at the [[rain]]! Where's my umbrella?
+_ In some countries there is a lot of white [[snow]] in winter.
+_ It's [[sunny]], so we can go to the beach.
+_ There are seven colours in a [[rainbow]].
+_ It's very [[hot]] today. Let's have an ice cream.
+== 17.3 A holiday in the mountains
+T A holiday in the mountains
+| Last week we went to the {1}. On Monday, the weather {2} lovely. It was sunny and we walked next to a river. On Tuesday, it was cloudy and very {3}, so my hat blew into the lake!
+| On Wednesday, it {4} all day, so we stayed inside and played games. When the rain stopped, there was a beautiful {5} above the trees. What's the weather {6} today? It's sunny again!
+1 => beach / *mountains / city
+2 => *was / is / were
+3 => sun / *windy / hot
+4 => rains / raining / *rained
+5 => *rainbow / star / leaf
+6 => likes / *like / do
+== 18.1 What's the matter?
+# Hỏi: <b>What's the matter?</b> Trả lời: <b>I've got a headache / a cold …</b> · <b>My arm hurts.</b> · <b>My legs hurt.</b>
+? What's the matter? => I'm nine years old. / *I've got a cold. / It's my book. :: Hỏi: Bạn bị sao vậy?
+? I ate too many sweets. Now I've got a __. => *stomach-ache / cough / headache :: Ăn nhiều kẹo → đau bụng.
+? My tooth hurts. I need to go to the __. => teacher / cook / *dentist :: Đau răng → nha sĩ.
+? My feet __. My new shoes are too small. => hurts / *hurt / hurting :: feet là số nhiều → hurt.
+? She's very hot. She's got a __. => *temperature / toothache / shoulder :: Người rất nóng → sốt.
+? My back __. => hurt / hurting / *hurts :: back là số ít → hurts.
+? You've got a bad cough. You should __. => shout a lot / eat ice cream / *drink warm water :: Ho nên uống nước ấm.
+? What's the matter __ your leg? – I fell off my bike. => of / *with / at :: What's the matter with …?
+== 18.2 Health problems · Word bank
+! nurse
+_ The music was too loud. Now I've got a [[headache]].
+_ I can't eat this apple because I've got [[toothache]].
+_ Grandpa can't hear well. He's got an [[earache]].
+_ I need a tissue. I've got a [[cold]].
+_ Tom's shoulder [[hurts]]. He can't carry his bag.
+_ When you are ill, you must stay in [[bed]].
+_ The doctor gave me some [[medicine]].
+_ Bill ate six burgers, so he's got a [[stomach-ache|stomach ache]].
+== 18.3 At the doctor's
+T At the doctor's
+| <b>Doctor:</b> Good morning, Lily. What's the {1}?
+| <b>Lily:</b> I don't feel well. I've got a {2} and my legs {3}.
+| <b>Doctor:</b> Did you sleep well last night?
+| <b>Lily:</b> No, I {4}. I was very hot.
+| <b>Doctor:</b> You've got a temperature. You {5} to stay in bed today and drink lots of {6}.
+| <b>Lily:</b> OK. Thank you, Doctor. Goodbye!
+1 => problems / *matter / wrong
+2 => hurt / ill / *headache
+3 => *hurt / hurts / hurting
+4 => don't / *didn't / wasn't
+5 => must / can / *have
+6 => *water / bread / chocolate
+== 19.1 How about …? / What about …?
+# <b>How about / What about + V-ing?</b> hoặc <b>+ danh từ?</b> dùng để gợi ý, rủ rê: How about <b>going</b> swimming? What about <b>a game</b>?
+? I'm bored. – How about __ a film? => watch / *watching / to watch :: How about + V-ing.
+? What about __ to the park? => *going / go / goes :: What about + V-ing.
+? How about __ for dessert? => have an ice cream / to eat ice cream / *an ice cream :: How about + danh từ.
+? I'm hungry. – __ => What about sleeping? / *How about making a sandwich? / How about swimming? :: Đói → làm bánh mì.
+? It's Mum's birthday tomorrow. – __ => *How about buying her some flowers? / How about doing homework? / What about closing the door? :: Sinh nhật mẹ → mua hoa.
+? How about __ basketball? – Good idea! => play / to play / *playing :: How about + V-ing.
+? I like cats. __ about you? => How many / *What / Who :: What about you? = Còn bạn thì sao?
+? How about sailing? – __ => *No, I'm afraid of water. / Yes, I'm nine. / It's a boat. :: Trả lời cho lời rủ đi thuyền.
+== 19.2 Write the V-ing form
+_ How about [[playing]] (play) hide-and-seek?
+_ What about [[having]] (have) lunch in the garden?
+_ How about [[swimming]] (swim) in the lake?
+_ I'm tired. How about [[sitting]] (sit) down for five minutes?
+_ What about [[riding]] (ride) our bikes to school?
+_ How about [[making]] (make) a card for Grandma?
+_ What about [[listening]] (listen) to some music?
+_ How about [[visiting]] (visit) Uncle Tom this weekend?
+== 19.3 Feelings and suggestions
+# Bạn thấy thế nào? Chọn lời gợi ý phù hợp nhất.
+O How about drinking some water? / How about putting on a sweater? / What about going to bed? / How about eating some pasta? / What about playing a game? / How about asking the teacher?
+? I'm cold. => B
+? I'm hungry. => D
+? I'm bored. => E
+? I'm thirsty. => A
+? I'm very tired. => C
+? I don't understand this word. => F
+== 20.1 When clauses · Choose
+# <b>When + chủ ngữ + động từ, …</b> Quá khứ: When I <b>was</b> five, I <b>learned</b> to swim. Thói quen: When it <b>rains</b>, I <b>stay</b> at home. When đứng đầu câu thì có dấu phẩy.
+? When I __ five, I got my first bike. => am / *was / were :: Chuyện quá khứ, chủ ngữ I → was.
+? When it's hot, we __ to the swimming pool. => went / goes / *go :: Thói quen, we → go.
+? When she saw the snake, she __. => *screamed / screams / screaming :: saw là quá khứ → screamed.
+? I always wear my boots when it __. => rain / *rains / rained :: always, chủ ngữ it → rains.
+? When Dad came home, we __ dinner. => have / has / *had :: came là quá khứ → had.
+? What do you do when you __ sad? => are / *feel / feels :: you → feel.
+? He was very happy when he __ the race. => *won / wins / win :: was là quá khứ → won.
+? When my baby brother is hungry, he __. => cry / cried / *cries :: Thói quen, he → cries.
+== 20.2 Finish the sentences
+O I drink a lot of water. / she wore big sunglasses. / I put on my coat. / he couldn't walk. / I go to the dentist. / we clapped loudly.
+? When it's cold, => C
+? When I'm thirsty, => A
+? When I've got toothache, => E
+? When the band finished, => F
+? When my brother was a baby, => D
+? When Mum went to the beach yesterday, => B
+== 20.3 Numbers and when
+T Grandpa's birthday
+| Grandpa is {1} years old today: 70! When he {2} ten, he lived on a farm. There were fifty cows and a {3} chickens. That's 100! Every morning, when he {4} the cows, he said hello to {5}.
+| When I visit Grandpa, he always {6} me funny stories.
+1 => seventeen / *seventy / seven
+2 => is / were / *was
+3 => *hundred / thousand / hundreds
+4 => see / *saw / sees
+5 => *them / they / it
+6 => tell / *tells / telling
+== 21.1 be good at / be called / go for a …
+# <b>be good at + danh từ / V-ing</b>: giỏi về · <b>be called</b>: tên là, được gọi là · <b>go for a + danh từ</b>: go for a walk / swim / drive / ride
+? My sister is good __ maths. => in / *at / on :: be good at.
+? This animal is __ a panda. => call / calling / *called :: be called = được gọi là.
+? Let's go for a __ in the park. => walking / *walk / walks :: go for a + danh từ walk.
+? He is very good at __. => *drawing / draw / draws :: be good at + V-ing.
+? We went for a __ in the sea. => swimming / swam / *swim :: go for a swim.
+? What __ your dog called? – Spot. => are / *is / does :: What is … called?
+? Are you good at __ the guitar? => play / to play / *playing :: be good at + V-ing.
+? Dad has a new car. Let's go __ a drive! => *for / to / at :: go for a drive.
+== 21.2 good at, called, go for a … · Word bank
+_ I'm good at [[skating]]. I practise on the ice every week.
+_ This film is [[called]] "The Funny Monkey".
+_ It's a lovely evening. Shall we go for a [[walk]]?
+_ Lucy isn't good [[at]] cooking. Her cakes are terrible!
+_ On Sunday we got on our bikes and went [[for]] a ride.
+_ The little boy next door [[is]] called Fred.
+_ Are your parents [[good]] at singing?
+_ It's hot. I want to go for a [[swim]] in the lake.
+!
+== 21.3 Put the words in order
+> My brother is good at swimming.
+> Our teacher is called Mrs White.
+> We went for a walk after lunch.
+> Are you good at playing chess?
+> What is your new kitten called?
+> Let's go for a ride tomorrow.
+== 22.1 I think / I know
+# <b>I think (that) + câu</b>: mình nghĩ là … (không chắc) · <b>I know (that) + câu</b>: mình biết là … (chắc chắn) · phủ định: I <b>don't</b> think / I <b>don't</b> know
+? Where's Jim? – I'm not sure, but I __ he's in the garden. => know / *think / want :: not sure → think.
+? What's five and five? – I __ this! It's ten. => think not / *know / like :: Chắc chắn → know.
+? I don't think __ today. => rains / *it's cold / cold :: I don't think + câu đủ chủ ngữ, động từ.
+? What's the answer? – Sorry, I __. => *don't know / know / think it :: Sorry → không biết.
+? Do you think this film is good? – __ => Yes, I am. / *Yes, I do. / Yes, it does. :: Do you …? – Yes, I do.
+? She thinks that dogs __ better than cats. => is / be / *are :: dogs là số nhiều → are.
+? My brother __ my birthday is in June. => know / *knows / knowing :: My brother = he → knows.
+? I think __ is the best sport. => *football / play football / footballs :: Cần danh từ làm chủ ngữ.
+== 22.2 Write think, thinks, know, knows, don't …
+# Dùng <b>think</b> hoặc <b>know</b> ở đúng dạng, theo nghĩa trong ngoặc tiếng Việt.
+_ I [[think]] (nghĩ) this book is exciting.
+_ My mum [[knows]] (biết) how to make pizza.
+_ We [[don't know|do not know]] (không biết) where our cat is.
+_ Peter [[thinks]] (nghĩ) that maths is difficult.
+_ I [[don't think|do not think]] (không nghĩ) it's a good idea.
+_ Do you [[know]] (biết) the name of that girl?
+_ My grandparents [[think]] (nghĩ) the city is too noisy.
+_ She [[doesn't know|does not know]] (không biết) the answer.
+== 22.3 Put the words in order
+> I think this cake is delicious.
+> Do you know where Mum is?
+> I don't think he is angry.
+> She thinks that English is easy.
+> We know the way to the station.
+> What do you think about this picture?

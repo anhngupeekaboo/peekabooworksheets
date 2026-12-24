@@ -40,6 +40,9 @@ for lv, name, n in [('grf-movers-a', 'GRF Movers A', 3), ('grf-movers-b', 'GRF M
                     ('grf-flyers-a', 'GRF Flyers A', 3), ('grf-flyers-b', 'GRF Flyers B', 3), ('grf-flyers-c', 'GRF Flyers C', 3)]:
     for i in range(n): unit(lv, name, name[-1] + str(i + 1), 'slide', i * 10 + 1, i * 10 + 10)
 
+# Lộ trình cũ 24 buổi: B1 Day 1–8, B2 Day 9–16, B3 Day 17–24
+for i in range(3): DECKS[f'grf-movers-b-24-b{i + 1}'] = (f'GRF Movers B{i + 1} · 24 lessons', 'slide', 'grf-movers-b-24', i * 8 + 1, i * 8 + 8)
+
 
 def count(key):
     d = os.path.join(OUT, key)

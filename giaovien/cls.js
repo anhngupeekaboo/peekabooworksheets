@@ -1,13 +1,17 @@
 /* Thẻ lớp dùng chung cho cổng giáo viên (giaovien/) và trang văn phòng (office/). */
 (function () {
   function el(t, a, kids) { var e = document.createElement(t); for (var k in a || {}) e.setAttribute(k, a[k]); (kids || []).forEach(function (c) { e.append(c); }); return e; }
-  /* lớp còn học lộ trình cũ (24 buổi). Link lesson plan cũ ghi theo tên lớp ở tab "📚 Lesson plan" (file bảo mật) */
+  /* lớp còn học lộ trình cũ (24 buổi): mở lesson-plan/grf-movers-b-24.html và danh sách Day của lộ trình này.
+     Lớp nào học xong lộ trình cũ thì xoá khỏi danh sách. */
   var OLD = ['GRF MOVERS B32', 'GRF MOVERS B9'];
   function old(c) { return OLD.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* lớp KET, PET còn học lộ trình 2026 (giáo trình Prepare): thẻ lớp có nhãn xám "2026", link sang lesson plan và danh sách Day của lộ trình này.
      Lớp nào học xong lộ trình cũ thì xoá khỏi danh sách. */
   var Y26 = ['KET B5', 'KET B9', 'KET C6', 'PET C2', 'PET C3'];
   function y26(c) { return Y26.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
+  /* đuôi của lộ trình trong tên lesson plan và trong office/days.json, và nhãn ghi sau tên cấp */
+  function road(c) { return old(c) ? '-24' : y26(c) ? '-2026' : ''; }
+  function roadTag(c) { return old(c) ? ' (24 lessons)' : y26(c) ? ' (2026)' : ''; }
   /* tổng số buổi 1 khoá theo file Lịch dạy: Starters trở xuống 24 buổi, Movers trở lên 30 buổi */
   /* khoá đang học kết sớm hơn 30 buổi theo Lịch dạy (đánh lại số buổi 24/12/2026); kết khoá thì xoá khỏi danh sách */
   var END = { 'KET B5': 29, 'KET B9': 28 };
@@ -111,7 +115,7 @@
   var LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b', 'flyers-c',
     'grf-starters-a', 'grf-starters-b', 'grf-starters-c', 'grf-movers-a', 'grf-movers-b', 'grf-movers-c', 'grf-flyers-a', 'grf-flyers-b', 'grf-flyers-c',
     'ket-a', 'ket-b', 'ket-c', 'grf-ket-a', 'grf-ket-b', 'grf-ket-c', 'pet-a', 'pet-b', 'pet-c'];
-  function planOf(level, c) { var g = String(level || '').toLowerCase().trim().replace(/\s+/g, '-'); if (c && y26(c)) return '../lesson-plan/' + g + '-2026.html'; return LPW.indexOf(g) >= 0 ? '../lesson-plan/' + g + '.html' : ''; }
+  function planOf(level, c) { var g = String(level || '').toLowerCase().trim().replace(/\s+/g, '-'); if (c && road(c)) return '../lesson-plan/' + g + road(c) + '.html'; return LPW.indexOf(g) >= 0 ? '../lesson-plan/' + g + '.html' : ''; }
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
   var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
   var STUDY = [
@@ -270,5 +274,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, road: road, roadTag: roadTag, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
 })();
