@@ -231,8 +231,9 @@
       }
       function dong(P, k) { var g = daGui(P, k); return g ? el('p', { class: 'pkq-r' }, ['✓ Đã gửi · ' + [g.ng === 'Tổng' ? '' : g.ng, g.luc].filter(Boolean).join(' · ')]) : null; }
       function nhom(P) {
+        var khac = P.ds.map(function (h) { var Q = cua(P, h); return Q.khac ? (h.ten.match(/\(([^)]+)\)/) || [0, h.ten])[1] + ' (' + Q.khoa + ')' : ''; }).filter(Boolean);
         var t = tinBox(tinNhom(P), '', ve), h = hop(function () { return anhNhom(tinh(L)); }, function () { return 'Nhom lop ' + L.lich + '.png'; }, function () { return t.ta.value; });
-        T.append(dong(P, '') || '', el('div', { class: 'pkq-g' }, [el('div', {}, [el('section', { class: 'pkq-b' }, [el('h4', {}, ['Khoá mới']), khoaMoi(P, ve)]), t.box]),
+        T.append(dong(P, '') || '', el('div', { class: 'pkq-g' }, [el('div', {}, [el('section', { class: 'pkq-b' }, [el('h4', {}, ['Khoá mới']), khoaMoi(P, ve), khac.length ? el('p', { class: 'pkq-w' }, [khac.length + ' bé có khoá mới khác cả lớp: ' + khac.join(', ') + '. Xem lại câu “lên khóa mới” trong tin trước khi gửi nhóm nhé.']) : '']), t.box]),
           el('section', { class: 'pkq-b' }, [el('h4', {}, ['Ảnh gửi nhóm lớp']), h.img, el('div', { class: 'pkq-a' }, h.nut.concat([nutGui(P, '', '✓ Đã gửi nhóm lớp', function () { tab = 'rieng'; })])), h.msg])])); h.lai();
       }
       /* bảng nhập số câu đúng của cả lớp ôn thi; tin và ảnh từng bé tự đổi theo kết quả */
