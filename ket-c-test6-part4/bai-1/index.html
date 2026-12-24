@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 – Vocabulary · KET C Test 6 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+<style></style>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/ws.css?v=1">
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 6 · Part 4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">KET C · READY FOR A2 KEY · TEST 6 · BÀI 1</span><h1>Vocabulary – 25 từ quan trọng</h1><p>Từ vựng lấy từ Reading Part 4 (Leonardo da Vinci) và Listening Part 4 (5 đoạn hội thoại) của Test 6 · Giọng đọc en-US Jenny</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> (hoặc nút loa) để nghe phát âm, bấm 💬 để nghe câu trong đề. Nhãn cho biết từ xuất hiện ở đâu: <b>Đoạn 1–3</b> = đoạn trong bài đọc Reading Part 4, <b>L4 Q16–20</b> = đoạn hội thoại trong Listening Part 4.</p>
+<p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
+<table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 6</th></tr></thead><tbody id="vt"></tbody></table>
+</section>
+
+<section class="card" id="mcard">
+<h2><span class="tag">Phần 3</span> Matching</h2>
+<div class="rub"><p>👉 Bấm vào một <b>từ</b> ở cột trái rồi bấm vào <b>định nghĩa</b> đúng ở cột phải. 5 vòng, mỗi vòng 5 từ.</p><ul><li><b>Lần 1 – First Attempt:</b> làm tất cả rồi nộp → biết điểm và câu nào đúng ✓ / sai ✗ (chưa hiện đáp án).</li><li><b>Lần 2 – Retry:</b> chỉ làm lại những câu sai.</li><li><b>Lần 3 – Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="rounds"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 4</span> Listen &amp; Choose – Nghe và chọn từ</h2>
+<div class="rub"><p>🎧 Bấm ▶ để nghe từ, sau đó chọn từ đúng. 10 câu chọn ngẫu nhiên từ 25 từ – tải lại trang để có bộ câu mới.</p></div>
+<div class="qs" id="lq"></div>
+<div id="lqf"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 5</span> Complete the sentence – Điền từ vào câu trong đề</h2>
+<div class="rub"><p>✍️ Mỗi câu là câu thật trong đề Test 6, bị che mất 1 từ/cụm từ của bài. Bấm 💬 để nghe cả câu nếu cần, rồi gõ từ còn thiếu.</p></div>
+<div class="qs" id="fq"></div>
+<div id="fqf"></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 · Pre-reading →</a></nav>
+</main></div>
+<script>
+const V=[["artist", "noun", "a person who paints or draws pictures", "họa sĩ, nghệ sĩ", "Leonardo da Vinci was an Italian artist.", "Đoạn 1"], ["century", "noun", "a period of 100 years", "thế kỷ", "He was born in the 15th century.", "Đoạn 1"], ["famous for", "phrase", "known by many people because of something", "nổi tiếng vì", "He is most famous for his paintings.", "Đoạn 1"], ["painting", "noun", "a picture made with paint", "bức tranh", "He is most famous for his paintings.", "Đoạn 1"], ["intelligent", "adjective", "clever; able to learn and understand things quickly", "thông minh", "He was one of the most intelligent people of all time.", "Đoạn 1"], ["of all time", "phrase", "that has ever lived or existed", "mọi thời đại", "He was one of the most intelligent people of all time.", "Đoạn 1"], ["be interested in", "phrase", "to want to know more about something", "quan tâm, thích thú với", "He was interested in so many different things.", "Đoạn 1"], ["nature", "noun", "plants, animals, the weather and everything not made by people", "thiên nhiên", "He wanted to understand everything about nature.", "Đoạn 1"], ["spend (spent)", "verb", "to use time doing something", "dành (thời gian)", "He spent most of his life working for rich Italians.", "Đoạn 2"], ["rich", "adjective", "having a lot of money", "giàu có", "He spent most of his life working for rich Italians.", "Đoạn 2"], ["king", "noun", "a man who rules a country", "nhà vua", "He lived in a beautiful home which the King of France gave him.", "Đoạn 2"], ["best-known", "adjective", "most famous", "nổi tiếng nhất", "His best-known paintings are Mona Lisa and The Last Supper.", "Đoạn 3"], ["engineer", "noun", "a person who designs machines, bridges or roads", "kỹ sư", "He was also an engineer and an inventor.", "Đoạn 3"], ["inventor", "noun", "a person who makes something new for the first time", "nhà phát minh", "He was also an engineer and an inventor.", "Đoạn 3"], ["flying machine", "noun", "a machine that can fly in the air", "máy bay (cỗ máy biết bay)", "He had ideas for a flying machine.", "Đoạn 3"], ["invite", "verb", "to ask someone to come to a party or event", "mời", "She should have invited more people from our school.", "L4 Q16"], ["slice", "noun", "a thin flat piece cut from cake or bread", "lát, miếng (bánh)", "I just had a little slice.", "L4 Q16"], ["language", "noun", "the words people use to speak and write, like English or French", "ngôn ngữ", "She can speak four languages.", "L4 Q17"], ["term", "noun", "one of the periods the school year is divided into", "học kỳ", "The ones we did in the first term were much easier.", "L4 Q18"], ["hard", "adjective", "difficult", "khó", "I studied a lot for it, but it was still really hard.", "L4 Q18"], ["competition", "noun", "an event where people try to win a prize", "cuộc thi", "Do you like my photo for the competition?", "L4 Q19"], ["butterfly", "noun", "an insect with large colourful wings", "con bướm", "I think the one with the butterfly is much better.", "L4 Q19"], ["colourful", "adjective", "having many bright colours", "nhiều màu sắc, sặc sỡ", "It's more colourful.", "L4 Q19"], ["course", "noun", "a set of lessons about one subject", "khóa học", "Which course are you doing this year?", "L4 Q20"], ["actor", "noun", "a person who acts in plays or films", "diễn viên", "I'd really like to be an actor one day.", "L4 Q20"]];
+const h=PK.h,au=i=>'audio/w'+String(i+1).padStart(2,'0')+'.mp3',ae=i=>'audio/e'+String(i+1).padStart(2,'0')+'.mp3';
+/* table */
+const vt=document.getElementById('vt');
+V.forEach((v,i)=>vt.append(h('tr',{},
+ h('td',{class:'n'},i+1),
+ h('td',{class:'w'},h('button',{class:'say',type:'button','aria-label':'Nghe '+v[0],onclick:()=>PK.play(au(i))},'🔊'),h('span',{style:'cursor:pointer',onclick:()=>PK.play(au(i))},v[0])),
+ h('td',{class:'pos'},v[1]),h('td',{},v[2]),h('td',{class:'vi'},v[3]),
+ h('td',{},h('button',{class:'say',type:'button','aria-label':'Nghe câu ví dụ',onclick:()=>PK.play(ae(i))},'💬'),h('i',{},v[4]),' ',h('span',{class:'pill',style:'font-size:12px;padding:1px 8px'},v[5])))));
+/* play all */
+let chain=null;const pa=document.getElementById('playall');
+pa.onclick=()=>{if(chain!==null){chain=null;PK.player.pause();pa.textContent='▶ Tự động đọc cả 25 từ';return}
+ chain=0;pa.textContent='⏸ Dừng';const rows=[...vt.children];
+ const next=()=>{if(chain===null)return;if(chain>=V.length){chain=null;pa.textContent='▶ Tự động đọc cả 25 từ';rows.forEach(r=>r.style.outline='');return}
+  rows.forEach(r=>r.style.outline='');rows[chain].style.outline='3px solid #5fd3a9';rows[chain].scrollIntoView({block:'nearest',behavior:'smooth'});
+  PK.player.onended=()=>{PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(au(chain))};
+ next()};
+/* flashcards */
+PKFlash.v('pkfc',V,'audio/','1f3a8,1f3db-fe0f,1f31f,1f3a8,1f9e0,,1f913,1f343,1f4b0,1f4b0,1f451,1f3c6,2699-fe0f,1f9d1-200d-1f52c,2708-fe0f,2709-fe0f,1f35e,1f444,1f4c5,1f92f,1f3c6,1f98b,1f3a8,1f469-200d-1f3eb,1f3ac','6b92d73be8ee,0e808740024d,3d10d4387f65,032ac01df606,e497d4ef22f7,0a71cf089bab,0c80f1c113ca,e14f99da361a,0f7abe76733c,7cc6c433122d,54d9cc4b7972,9bb7ca2184d4,9477d5f600fe,d435da754b6f,4fdc1df6c5b7,678f256a5df7,e9df6cd8d8ab,4aa398c2fe4f,9959c015a1bd,d2a26f03aa5a,e2063bf1e8ad,97eb604fd139,bc2b14d89441,6ff47ed5ae32,ce83d677ceeb');
+/* matching: 5 rounds x 5, three-stage flow */
+const tabs=document.getElementById('tabs'),rounds=document.getElementById('rounds');
+const R=[0,1,2,3,4].map(r=>PK.shuffle(V.map((_,i)=>i),777).slice(r*5,r*5+5));
+const panes=R.map((ids,r)=>{
+ const pane=h('div',{hidden:r>0});const L='ABCDE';
+ const defs=PK.shuffle(ids,r*97+13);
+ const words=ids.map(i=>h('button',{class:'mi word',type:'button'},h('span',{class:'lt'},'?'),h('span',{},V[i][0]),h('span',{class:'pb',style:'display:none'})));
+ const dbtn=defs.map((i,k)=>h('button',{class:'mi',type:'button'},h('span',{class:'lt'},L[k]),h('span',{},V[i][2],h('span',{class:'cor',hidden:true},' → '+V[i][0]+' · '+V[i][3]))));
+ pane.append(h('div',{class:'mt'},h('div',{class:'mcol'},words),h('div',{class:'mcol'},dbtn)));
+ let sel=null;const pick=ids.map(()=>-1);
+ const items=ids.map((id,k)=>{const lt=words[k].querySelector('.lt'),pb=words[k].querySelector('.pb');
+  const it={ok:false,locked:false,
+   answered:()=>pick[k]>=0,correct:()=>defs[pick[k]]===id,focus:()=>words[k].focus(),
+   mark:ok=>{words[k].classList.toggle('ok',ok);words[k].classList.toggle('bad',!ok);pb.style.display='grid';pb.style.background=ok?'var(--ok)':'var(--bad)';pb.textContent=ok?'✓':'✗'},
+   lock:b=>{it.locked=b;words[k].disabled=b},
+   retry:()=>{pick[k]=-1;lt.textContent='?';words[k].classList.remove('bad');pb.style.display='none'},
+   reveal:()=>{lt.textContent=L[defs.indexOf(id)];if(!it.ok){words[k].classList.remove('bad');words[k].style.outline='3px dashed var(--ok)'}dbtn.forEach(d=>{d.querySelector('.cor').hidden=false;d.disabled=true})},
+   reset:()=>{pick[k]=-1;it.ok=false;it.locked=false;words[k].disabled=false;words[k].className='mi word';words[k].style.outline='';lt.textContent='?';pb.style.display='none';dbtn.forEach(d=>{d.querySelector('.cor').hidden=true;d.disabled=false})}};
+  return it});
+ words.forEach((w,k)=>w.onclick=()=>{if(items[k].locked)return;words.forEach(x=>x.classList.remove('sel'));sel=k;w.classList.add('sel');PK.play(au(ids[k]))});
+ dbtn.forEach((d,j)=>d.onclick=()=>{if(sel===null||d.disabled)return;const prev=pick.indexOf(j);
+  if(prev>=0&&prev!==sel){if(items[prev].locked){PK.toast('Định nghĩa này đã được nối đúng rồi!');return}pick[prev]=-1;words[prev].querySelector('.lt').textContent='?'}
+  pick[sel]=j;words[sel].querySelector('.lt').textContent=L[j];words[sel].classList.remove('sel');sel=null});
+ PK.flow(pane,items,{unit:'từ'});
+ rounds.append(pane);return pane});
+const tb=R.map((_,r)=>h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(r===0),onclick:()=>{panes.forEach((p,i)=>p.hidden=i!==r);tb.forEach((t,i)=>t.setAttribute('aria-selected',String(i===r)))}},'Vòng '+(r+1)));
+tabs.append(...tb);
+/* listen & choose (three-stage flow) */
+const lq=document.getElementById('lq');
+const pickIds=PK.shuffle(V.map((_,i)=>i)).slice(0,10);
+const LD=pickIds.map(id=>{const others=PK.shuffle(V.map((_,i)=>i).filter(i=>i!==id)).slice(0,2);const opts=PK.shuffle([id,...others]);
+ return {q:'<button class="play" type="button" data-src="'+au(id)+'" aria-label="Nghe" style="width:44px;height:44px;vertical-align:middle">▶</button> Nghe và chọn từ bạn nghe được.',opts:opts.map(o=>V[o][0]),a:opts.indexOf(id),ex:'<b>'+V[id][0]+'</b> – '+V[id][3]+' · <i>'+V[id][2]+'</i>'}});
+lq.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b)PK.play(b.dataset.src)});
+PK.flow(document.getElementById('lqf'),PK.mcq(lq,LD),{});
+/* complete the sentence (gap fill) */
+const FQ=[{"i": 1, "ans": "century", "pre": "He was born in the 15th ", "post": "."}, {"i": 2, "ans": "famous for", "pre": "He is most ", "post": " his paintings."}, {"i": 4, "ans": "intelligent", "pre": "He was one of the most ", "post": " people of all time."}, {"i": 6, "ans": "interested in", "pre": "He was ", "post": " so many different things."}, {"i": 7, "ans": "nature", "pre": "He wanted to understand everything about ", "post": "."}, {"i": 9, "ans": "rich", "pre": "He spent most of his life working for ", "post": " Italians."}, {"i": 12, "ans": "engineer", "pre": "He was also an ", "post": " and an inventor."}, {"i": 16, "ans": "slice", "pre": "I just had a little ", "post": "."}, {"i": 17, "ans": "languages", "pre": "She can speak four ", "post": "."}, {"i": 20, "ans": "competition", "pre": "Do you like my photo for the ", "post": "?"}, {"i": 22, "ans": "colourful", "pre": "It's more ", "post": "."}, {"i": 24, "ans": "actor", "pre": "I'd really like to be an ", "post": " one day."}];
+const fq=document.getElementById('fq');
+const fItems=FQ.map((d,k)=>{const v=V[d.i];
+ const inp=PK.mkGap(Math.max(6,d.ans.length*0.7+2));
+ const fb=h('div',{class:'fb',hidden:true,html:'<span class="k">'+d.ans+'</span> – '+v[3]+' · <i>'+v[2]+'</i>'});
+ const el=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},k+1),h('div',{},h('button',{class:'say',type:'button','aria-label':'Nghe câu',onclick:()=>PK.play(ae(d.i))},'💬'),' ',d.pre,inp,d.post)),fb);
+ fq.append(el);
+ return PK.gapItem(inp,{a:[d.ans],ex:1},{fb,hintOnRetry:true})});
+PK.flow(document.getElementById('fqf'),fItems,{unit:'câu'});
+
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

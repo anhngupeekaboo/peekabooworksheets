@@ -1,0 +1,267 @@
+{
+ "slug": "starters-a",
+ "book": "STARTERS A",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "CLOTHES",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "MY HOUSE",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "MY LUNCH BOX",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "fix": {},
+ "max": 18,
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "I am wearing a T-shirt",
+   "emoji": "👕",
+   "guids": [
+    "e719da99dfb544e6ab6459fedbc03977",
+    "1f1c07fe1d3e4948bd8c0334200e21b6",
+    "87d0358662d846419474674dbc75a96a",
+    "70e17bf66fdf4b38ab7a9eb6459ba31e",
+    "344c91842ca94ecea2481e99890e1717"
+   ],
+   "gram": [
+    "st_wearing"
+   ]
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "What color is this coat?",
+   "emoji": "🧥",
+   "guids": [
+    "f18a9c7bda754a62adfeebcbdbfa680a",
+    "27e0b9dd21164672937409c2efb98fbb",
+    "0c8a64bcf6c34f2193df352ed045f6fd",
+    "267cf7936cfa41f2bf95ecddbba0890f"
+   ],
+   "gram": [
+    "st_wearing"
+   ]
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "He is wearing a jacket",
+   "emoji": "👖",
+   "guids": [
+    "6d0ded942ff947faa16e52679c0e573b",
+    "f6dc838e72ce45e09b89e4323e81edb6",
+    "c3b37947cf654464944467251431eab3",
+    "33f2f6e9befd4d1abebd729d2b59718a"
+   ],
+   "gram": [
+    "st_wearing"
+   ]
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "What is Kelly wearing?",
+   "emoji": "🌟",
+   "guids": [
+    "3f0dff63de864083b7b5a9ffb1ccb68f",
+    "87eae2a8eed3478c9a0d630313ee16bf",
+    "a163f673b799433bbe36c4b3607d1423",
+    "939ac379b1b84adcba652c8519ab99f2"
+   ],
+   "pres": true,
+   "gram": [
+    "st_wearing"
+   ]
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "Rooms in my house",
+   "emoji": "🏠",
+   "guids": [
+    "a2a140c23328481088ddb9630dce6f01",
+    "0cf8b73044ed45a4b7a38e90da31a68c"
+   ],
+   "gram": [
+    "st_where"
+   ]
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "Things in my house",
+   "emoji": "🛋️",
+   "guids": [
+    "87c2b3be47c04685a59ba386fe3cb62b",
+    "9132d63f9b0649deb42270d7e84c7326",
+    "3feee6faa98e4bea914359015d07d097",
+    "f6702b58219347ea8eddb69fecba08db",
+    "a4610b0864ca4629bf16327c69efca72"
+   ],
+   "gram": [
+    "st_where"
+   ]
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "I can watch TV in the living room",
+   "emoji": "📺",
+   "guids": [
+    "c33294e23a1745738c9c4f3ea429c636",
+    "9ad638519c464c2e9110e9e78ec6a4d4",
+    "2130b1390a094c26baad8d9b2c6f1de4",
+    "96f1476b9ba148c8928b6be2d675442d"
+   ],
+   "gram": [
+    "st_where"
+   ]
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "Where is the sofa?",
+   "emoji": "🌟",
+   "guids": [
+    "8f76d3cf82a44c67b3ea9cfd2a3814bf",
+    "0c7d9e8e1c8a4044a08344cde35e3767",
+    "40c4653d7f9d428eba13fd533242cf83",
+    "3ed8c50b1eaf4d5dabeda9d02806ff82"
+   ],
+   "pres": true,
+   "gram": [
+    "st_where"
+   ]
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "My lunch box",
+   "emoji": "🍱",
+   "guids": [
+    "cc217574cb334f62a68add9075f090b8",
+    "970c501bdbdc4019bfcdc700adf454f4",
+    "af74c3c8882f4e428539f6d57b8f5326",
+    "2913cc9c800144549bd82ded527882b1"
+   ],
+   "gram": [
+    "st_havegot"
+   ]
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "Fresh, juicy and crunchy",
+   "emoji": "🍎",
+   "guids": [
+    "f85f283e4c794d139381f9ea5c2fbaeb",
+    "277a80f2c6404904886110905668ea8c",
+    "a42c268ffc1b49f0a05d90a64fd4e91a",
+    "b1a58f13ebd542459af74a0ab7b8ee69",
+    "e57b3a8251214d57a0fdaf99bed1a069",
+    "e6969999273f53b3152c6b101b377eae"
+   ],
+   "gram": [
+    "st_havegot"
+   ]
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "Review: my lunch box",
+   "emoji": "🥪",
+   "guids": [
+    "cc217574cb334f62a68add9075f090b8",
+    "970c501bdbdc4019bfcdc700adf454f4",
+    "af74c3c8882f4e428539f6d57b8f5326",
+    "2913cc9c800144549bd82ded527882b1",
+    "f85f283e4c794d139381f9ea5c2fbaeb",
+    "277a80f2c6404904886110905668ea8c",
+    "a42c268ffc1b49f0a05d90a64fd4e91a",
+    "b1a58f13ebd542459af74a0ab7b8ee69",
+    "e57b3a8251214d57a0fdaf99bed1a069",
+    "e6969999273f53b3152c6b101b377eae",
+    "d2ea93713c3941ab9f849fe286555c0d",
+    "f20801dd707046bf9ea0b7fd40087a19"
+   ],
+   "review": true,
+   "gram": [
+    "st_havegot"
+   ]
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "She has got an apple",
+   "emoji": "🌟",
+   "guids": [
+    "d2ea93713c3941ab9f849fe286555c0d",
+    "f20801dd707046bf9ea0b7fd40087a19"
+   ],
+   "pres": true,
+   "gram": [
+    "st_havegot"
+   ]
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hi, my name is Halley. I'm 7 years old.",
+   "I'm wearing a white T-shirt and blue shorts.",
+   "Today I will talk about clothes. What are my friends wearing?",
+   "This is Kelly. She is wearing a pink hoodie, a blue skirt, and pink shoes.",
+   "This is Lisa. She is wearing a pink coat, a red scarf, black pants, red shoes, and a pink hat.",
+   "This is Anna. She is wearing a white T-shirt, a green jacket, an orange skirt, and black shoes.",
+   "And this is Mr. Harry. He is wearing a cream shirt, a brown tie, and brown pants.",
+   "This is Alex. He is wearing a blue T-shirt with a white sun, red shorts, and red sneakers.",
+   "This is Tina. She is wearing a blue dress and red shoes.",
+   "Thank you for listening!"
+  ],
+  "2": [
+   "Hello everyone! My name is Sarah.",
+   "This is my house.",
+   "This is my living room. I can watch TV.",
+   "This is my bedroom. I can sleep.",
+   "This is my bathroom. I can brush my teeth.",
+   "This is my dining room. I can eat some food.",
+   "This is my kitchen. I can cook some food.",
+   "This is my garden. I can grow flowers.",
+   "The sofa is in the living room. The fridge is next to the cooker.",
+   "Thank you for listening!"
+  ],
+  "3": [
+   "Hello everyone!",
+   "My name is Hanah, and I'm 7 years old.",
+   "Today, I'm so happy to tell you about… my lunch box!.",
+   "Do you bring your lunch box to school? I do — every day!",
+   "And guess what's inside mine?",
+   "First, I've got a sandwich.",
+   "It has cheese, tomato, and a little bit of love from my mom!",
+   "It's soft, tasty, and my favorite food!",
+   "For fruit, I usually have an apple.",
+   "Sometimes I have a banana, a pear, an orange or even some grapes.",
+   "They are fresh and juicy.",
+   "And look! There's a biscuit, too!",
+   "I eat it after lunch — It's crunchy and delicious.",
+   "Don't forget the drink!",
+   "I've got a bottle of cold water. Water helps me stay strong and healthy.",
+   "Sometimes, I share my food with friends.",
+   "If someone says, \"Oh no! I haven't got my lunch box!\".",
+   "I say: \"Here you are. Please share my lunch!\".",
+   "That's all about my lunch box.",
+   "Thank you so much for listening!",
+   "What's in your lunch box today?."
+  ]
+ }
+}

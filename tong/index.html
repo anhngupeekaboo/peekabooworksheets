@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>/* địa chỉ mới: /peekaboodashboard/ (trang đó nạp lại chính file này). Mở trong khung của Dashboard thì giữ nguyên. */
+if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) location.replace('/peekaboodashboard/' + location.search + location.hash);</script>
+<title>Peekaboo Dashboard</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<link rel="stylesheet" href="../theme/cam.css?v=5"><style>.rcd{width:min(1100px,96vw);height:92vh;max-height:none;padding:0;border:0;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px #0004}.rcd::backdrop{background:#0006}.rcd iframe{width:100%;height:100%;border:0;display:block}.rcd .rcx{position:absolute;top:10px;right:14px;z-index:2}</style><script src="../assign/print-lock.js?v=1"></script></head><body>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a></div></header>
+<div id="app">
+<section class="hero"><div class="wr">
+ <div class="txt"><span class="tag">Peekaboo English Center</span><h1>Peekaboo <span>Dashboard</span></h1><p class="chip">Học sinh, lớp, giáo viên, chấm công, doanh thu</p></div>
+ <div class="lgn"><img class="boo" src="../theme/boo/center.png" alt="" width="200" height="171">
+ <form class="box" id="f">
+  <label for="acc">Account</label>
+  <select id="acc"><option value="Tổng">Center (Tổng)</option></select>
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="off" required>
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn" type="submit">Log in</button>
+ </form></div>
+</div></section>
+</div>
+<dialog class="dlg" id="dlg"></dialog>
+<footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
+<script src="../assign/pw.js?v=1"></script><script src="../office/video.js?v=1"></script><script src="../giaovien/cls.js?v=27"></script><script src="../assign/teach.js?v=5"></script><script src="../assign/shell.js?v=7"></script>
+<script src="../office/pnx.js?v=2"></script>
+<script src="../office/ten-vp.js?v=2"></script>
+<script src="../office/chiphi.js?v=3"></script><script src="../office/phieu-ve.js?v=2"></script><script src="../office/phieu.js?v=3"></script><script src="../office/center.js?v=18"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/phudao.js?v=2"></script>
+<script src="../office/luong.js?v=10"></script>
+<script src="../office/lich-core.js?v=3"></script>
+<script src="../office/lich.js?v=4"></script>
+<script src="../office/lichvp.js?v=1"></script><script src="../office/chonca.js?v=2"></script><script src="../office/inlich.js?v=3"></script>
+<script src="../office/kq.js?v=2"></script>
+<script src="../office/huong-dan.js?v=10"></script>
+<script src="../office/baocao.js?v=3"></script>
+<script src="dash.js?v=34"></script>
+<script>
+/* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
+   Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
+(function () {
+  var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  var OF = 'pk-office', TK = 'pk-teacher', TH = 'd0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
+  var acc = document.getElementById('acc'), back = new URLSearchParams(location.search).get('next') === 'map';
+  if (back) acc.value = 'Tổng';
+  var el = PKC.el, app = document.getElementById('app'), pw = document.getElementById('pw'), err = document.getElementById('err'), dlg = document.getElementById('dlg');
+  var dash = null;
+  var DAYS = fetch('../office/days.json').then(function (r) { return r.json(); }).catch(function () { return {}; });
+
+  function login(u, p) {
+    err.textContent = 'Checking…';
+    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: u, pw: p }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : /^Sai tên/.test(j.error) ? 'Wrong password. Tap 👁 to see what you typed.' : 'The server is busy. Please try again in a minute.'; return; }
+        /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
+        sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
+        if (back) { location.replace('/peekaboolessonplan/'); return; }   /* vào từ nút Center login của trang danh sách lesson plan */
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true }); PKVD.init(EP, u, p); show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); dash = PKDash(wb, x[0], EP, u, p, function (c) { return nut(c, x[1]); }); [].forEach.call(document.querySelectorAll('header nav a:not(.on)'), function (a) { a.onclick = function (e) { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(a.getAttribute('href')); } }; }); });
+      })
+      .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
+  }
+  /* trang tổng gom các trang: public, văn phòng, giáo viên, teaching map */
+  function links(dash) {
+    var L = [['🌐 Trang học sinh', '../'], ['🗺 Teaching Map', '../lesson-plan/'], ['🏢 Văn phòng', '../office/'], ['👩‍🏫 Giáo viên', '../giaovien/']];
+    return el('div', { style: 'display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0' }, L.map(function (x) {
+      var a = el('a', { class: 'pill', href: x[1] }, [x[0]]);
+      a.onclick = function (e) { if (dash && dash.frame && !e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(x[1]); } };
+      return a;
+    }));
+  }
+  function out() { sessionStorage.removeItem(OF); sessionStorage.removeItem(TK); }
+  function slugOf(c) { return String(c.lop).toUpperCase().replace(/(\b[A-D])\d+\b.*$/, '$1').trim().toLowerCase().replace(/\s+/g, '-'); }
+  function clsName(c) { return c.lop + (c.days ? ' · ' + c.days : ''); }
+
+  /* đề Mock test trên web (văn phòng, tổng): giáo viên đã có link từng đề trong lesson plan */
+  function mock() {
+    var B = [['Starters', 'starters'], ['Movers', 'movers'], ['Flyers', 'flyers'], ['KET', 'ket'], ['KET Compact', 'ket-compact'], ['PET', 'pet']];
+    return el('div', { class: 'mock', style: 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px' }, [el('h2', { style: 'margin:0 8px 0 0;font-size:24px' }, ['📝 Mock tests'])].concat(B.map(function (b) {
+      return el('a', { class: 'pill', href: '../cambridge/bank/' + b[1] + '/', target: '_blank', rel: 'noopener' }, [b[0]]); })));
+  }
+  function show(j, days) {
+    var all = j.classes, teachers = j.teachers.filter(function (t) { return all.some(function (c) { return c.gv === t; }); });
+    if (all.some(function (c) { return teachers.indexOf(c.gv) < 0; })) teachers.push('');
+    app.innerHTML = '';
+    var bye = el('button', { class: 'pill', type: 'button' }, ['Log out']); bye.onclick = function () { out(); location.reload(); };
+    var flt = el('div', { class: 'flt', role: 'group', 'aria-label': 'Teacher' }), list = el('div');
+    app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
+        el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Peekaboo Center']), el('h1', {}, ['Peekaboo ', el('span', {}, ['Dashboard'])])]),
+        el('img', { class: 'boo', src: '../theme/boo/center.png', alt: '', width: 200, height: 171 })])]),
+      el('div', { class: 'wr body' }, [mock(), el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
+        list]));
+    function pick(t) {
+      Array.prototype.forEach.call(flt.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === (t == null ? '*' : t))); });
+      list.textContent = '';
+      teachers.filter(function (x) { return t == null || x === t; }).forEach(function (x) {
+        var mine = all.filter(function (c) { return x ? c.gv === x : teachers.indexOf(c.gv) < 0; });
+        list.append(el('section', { class: 'tg' }, [el('h2', {}, [x || 'No teacher yet', el('small', {}, [mine.length + (mine.length === 1 ? ' class' : ' classes')])]),
+          el('div', { class: 'cls' }, mine.map(function (c) { return PKC.card(c, nut(c, days)); }))]));
+      });
+    }
+    [null].concat(teachers).forEach(function (t) {
+      var b = el('button', { class: 'pill', type: 'button', 'data-t': t == null ? '*' : t }, [t == null ? 'All' : t || 'No teacher yet']);
+      b.onclick = function () { pick(t); }; flt.append(b);
+    });
+    pick(null);
+  }
+
+  /* 📤 Giao bài */
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  var TEACHERS = ['Ms. Trang', 'Ms. Phương Anh', 'Ms. Trâm', 'Ms. Lan', 'Ms. Nguyệt', 'Ms. Phương', 'Ms. Giang'];  // thứ tự giống assign/assign.js
+  function reportBtn(c) {
+    var q = new URLSearchParams({ lop: c.lop, level: slugOf(c).replace(/-/g, ' ').toUpperCase(), days: c.days || '', buoi: c.buoi || 0, gv: c.gv || '' });
+    /* mở ngay trên Dashboard (khung nổi), không chuyển trang */
+    var a = el('a', { class: 'pill', href: '../giaovien/phieu.html?' + q }, ['Report cards']);
+    a.onclick = function (e) {
+      e.preventDefault();
+      var d = el('dialog', { class: 'rcd' }), x = el('button', { class: 'pill solid rcx', type: 'button' }, ['✕ Close']);
+      x.onclick = function () { d.close(); }; d.addEventListener('close', function () { d.remove(); });
+      d.append(x, el('iframe', { src: a.href, title: 'Report cards ' + c.lop }));
+      document.body.append(d); d.showModal();
+    };
+    return a;
+  }
+  /* 📚 Lesson plan: mở ngay trong Dashboard; Ctrl / ⌘ + bấm thì mở tab mới */
+  function planBtn(c) {
+    var lv = c.level || slugOf(c).replace(/-/g, ' ').toUpperCase(), u = PKC.planOf(lv, c); if (!u) return el('span', { class: 'no' }, ['No lesson plan yet for ' + lv]);
+    var a = el('a', { class: 'pill solid', href: u }, ['Lesson plan ' + lv + PKC.roadTag(c)]);
+    a.onclick = function (e) { if (dash && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); dash.frame(u); } };
+    return a;
+  }
+  function nut(c, days) { return PKC.isEnded(c) ? [planBtn(c), reportBtn(c), PKPnxTag(c)] : [planBtn(c), assignBtn(c, days), reportBtn(c)]; }   /* giống ô lớp ở trang Văn phòng */
+  function assignBtn(c, days) {
+    var b = el('button', { class: 'pill solid', type: 'button' }, ['Assign homework']);
+    b.onclick = function () { assign(c, days[slugOf(c) + PKC.road(c)]); };
+    return b;
+  }
+  /* chọn sẵn lớp + giáo viên cho khung Giao bài trên trang bài tập */
+  function remember(c) { try { localStorage.setItem('pka-class', clsName(c)); localStorage.setItem('pka-gvname', c.gv); } catch (e) {} }
+  function assign(c, list) {
+    dlg.textContent = '';
+    var close = el('button', { class: 'btn white', type: 'button' }, ['Close']); close.onclick = function () { dlg.close(); };
+    dlg.append(el('h2', {}, ['Homework for ' + c.lop]));
+    if (!list) {
+      var go = el('a', { class: 'btn', href: '../', target: '_blank', rel: 'opener' }, ['Choose an exercise']);
+      go.onclick = function () { remember(c); };
+      dlg.append(el('p', {}, ['Open the exercise you want, then press "📤 Giao bài" at the bottom left. The class and teacher are already chosen.']), el('div', { class: 'cta' }, [go, close]));
+      dlg.showModal(); return;
+    }
+    var sel = el('select', { id: 'dy' }, list.map(function (x, i) { return el('option', { value: i }, [x.t + (x.a ? ' ⚠️ after the test' : '')]); }));
+    /* gợi ý Day theo số buổi đã học */
+    var n = +c.buoi || 1, at = 0; list.forEach(function (x, i) { if (x.u === list[0].u && !/\(set 2\)/.test(x.t) && +x.d.split('-')[0] <= n) at = i; }); sel.value = at;
+    var msg = el('div', { class: 'msg' }), copy = el('button', { class: 'btn', type: 'button' }, ['Copy message']), see = el('a', { class: 'btn white', target: '_blank', rel: 'opener' }, ['Open this Day']);
+    function paint() {
+      var x = list[sel.value], gi = TEACHERS.indexOf(c.gv), dir = new URL('../' + (x.p || 'kids/' + slugOf(c) + '/day' + x.d + '/'), document.baseURI).href;
+      var title = x.t.replace(/\s*[–-]\s*/g, '-').replace(/^day\s*/i, 'DAY ').replace(/\s*·\s*/, ': ');
+      msg.textContent = 'Nhập tên con và bắt đầu làm bài nhé!\n' + title + ': ' + dir + '?b=' + enc([clsName(c), gi >= 0 ? gi : c.gv]) + '\n\n' + x.ex.join('\n');
+      see.href = dir; copy.textContent = 'Copy message';
+    }
+    sel.onchange = paint; paint();
+    see.onclick = function () { remember(c); };
+    copy.onclick = function () {
+      var ok = function () { copy.textContent = 'Copied'; };
+      var old = function () { var r = document.createRange(); r.selectNodeContents(msg); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) {} };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(msg.textContent).then(ok, old); else old();
+    };
+    dlg.append(el('label', { for: 'dy' }, ['Day']), sel, el('label', {}, ['Message for the class group']), msg, el('div', { class: 'cta' }, [copy, see, close]));
+    dlg.showModal();
+  }
+
+  document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); login(acc.value, pw.value.trim()); });
+  /* không tự đăng nhập lại: mỗi lần mở trang phải nhập mật khẩu (sessionStorage chỉ để 📤 Giao bài ở tab bài tập mở từ đây) */
+  try { var s = JSON.parse(sessionStorage.getItem(OF) || 'null'); if (s) acc.value = s.u; } catch (e) {}
+})();
+</script>
+</body></html>

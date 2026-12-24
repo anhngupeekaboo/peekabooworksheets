@@ -40,6 +40,7 @@ PK.flow=(mount,items,opt={})=>{
   if(blank&&!L.allowBlank){PK.toast(E?blank+' '+L.unit+' not answered yet!':'Bạn còn '+blank+' '+L.unit+' chưa làm nhé!');const f=open.find(i=>!i.answered());f&&f.focus&&f.focus();return}
   open.forEach(i=>{i.ok=i.correct();i.mark(i.ok);i.lock(true)});
   const sc=items.filter(i=>i.ok).length;
+  try{window.dispatchEvent(new CustomEvent('pk-score',{detail:{stage,score:sc,total:N}}))}catch(e){}
   pill(stage==='first'?L.first:L.retry,sc);bCheck.hidden=true;
   if(sc===N){msg.textContent=E?'🎉 Excellent! '+N+'/'+N+' correct. Tap “Show answers” to review the explanations.':'🎉 Tuyệt vời! Đúng hết '+N+'/'+N+'. Bấm Final Review để xem lại đáp án và giải thích.';bRetry.hidden=true;bFinal.hidden=false}
   else{const w=N-sc;

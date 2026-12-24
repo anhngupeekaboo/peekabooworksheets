@@ -1,0 +1,331 @@
+{
+ "slug": "smartkids-b",
+ "book": "SMARTKIDS B",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "FAMILY",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "FEELINGS",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "ANIMALS",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "fix": {},
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "My family",
+   "guid": "c69a3248e6544501a7bef26b35fb9949",
+   "emoji": "👪"
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "Who is this? This is my grandpa",
+   "emoji": "👴",
+   "extra": [
+    {
+     "word": "This is my grandpa",
+     "like": "grandpa"
+    },
+    {
+     "word": "This is my grandma",
+     "like": "grandma"
+    },
+    {
+     "word": "This is my dad",
+     "like": "dad"
+    },
+    {
+     "word": "This is my mom",
+     "like": "mom"
+    },
+    {
+     "word": "This is my brother",
+     "like": "brother"
+    },
+    {
+     "word": "This is my sister",
+     "like": "sister"
+    },
+    {
+     "word": "This is my baby brother",
+     "like": "baby brother"
+    },
+    {
+     "word": "This is my uncle",
+     "like": "uncle"
+    },
+    {
+     "word": "This is my aunt",
+     "like": "aunt"
+    }
+   ]
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "Tall – short, old – young",
+   "guids": [
+    "af2b3f34701d4deeb5a816d940c8fa2c",
+    "0d2c28a958df474190cef34859dc719d"
+   ],
+   "emoji": "📏"
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "My grandpa is old",
+   "emoji": "🌳",
+   "pres": true,
+   "extra": [
+    {
+     "word": "My grandpa is old",
+     "like": "old"
+    },
+    {
+     "word": "My grandma is old",
+     "like": "grandma"
+    },
+    {
+     "word": "My dad is tall",
+     "like": "tall"
+    },
+    {
+     "word": "My mom is short",
+     "like": "short"
+    },
+    {
+     "word": "My brother is handsome",
+     "like": "handsome"
+    },
+    {
+     "word": "My sister is beautiful",
+     "like": "beautiful"
+    },
+    {
+     "word": "My baby brother is young",
+     "like": "young"
+    }
+   ]
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "Feelings",
+   "guid": "0c829adbde0c476bb5d9259522da2d7e",
+   "emoji": "😊"
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "How are you? I am happy",
+   "emoji": "🙂",
+   "extra": [
+    {
+     "word": "I am happy",
+     "like": "happy"
+    },
+    {
+     "word": "I am sad",
+     "like": "sad"
+    },
+    {
+     "word": "I am hungry",
+     "like": "hungry"
+    },
+    {
+     "word": "I am thirsty",
+     "like": "thirsty"
+    },
+    {
+     "word": "I am hot",
+     "like": "hot"
+    },
+    {
+     "word": "I am cold",
+     "like": "cold"
+    },
+    {
+     "word": "I am angry",
+     "like": "angry"
+    },
+    {
+     "word": "I am great",
+     "like": "great"
+    }
+   ]
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "This is Anna. She is sad",
+   "emoji": "👧",
+   "extra": [
+    {
+     "word": "Anna is sad",
+     "like": "sad",
+     "sub": "This is Anna. She is sad."
+    },
+    {
+     "word": "My sister is angry",
+     "like": "angry",
+     "sub": "This is my sister. She is angry."
+    },
+    {
+     "word": "Tom is hungry",
+     "like": "hungry",
+     "sub": "This is Tom. He is hungry."
+    },
+    {
+     "word": "My brother is cold",
+     "like": "cold",
+     "sub": "This is my brother. He is cold."
+    },
+    {
+     "word": "My cat is hot",
+     "like": "hot",
+     "sub": "This is my cat. It is hot."
+    },
+    {
+     "word": "My friends are thirsty",
+     "like": "thirsty",
+     "sub": "These are my friends. They are thirsty."
+    },
+    {
+     "word": "My family is happy",
+     "like": "happy",
+     "sub": "This is my family. We are happy."
+    }
+   ]
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "He is hungry. They are thirsty",
+   "emoji": "🌟",
+   "pres": true,
+   "extra": [
+    {
+     "word": "I am great",
+     "like": "great"
+    },
+    {
+     "word": "She is sad",
+     "like": "sad"
+    },
+    {
+     "word": "She is angry",
+     "like": "angry"
+    },
+    {
+     "word": "He is hungry",
+     "like": "hungry"
+    },
+    {
+     "word": "He is cold",
+     "like": "cold"
+    },
+    {
+     "word": "It is hot",
+     "like": "hot"
+    },
+    {
+     "word": "They are thirsty",
+     "like": "thirsty"
+    },
+    {
+     "word": "We are happy",
+     "like": "happy"
+    }
+   ]
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "Wild animals",
+   "guid": "f6edf375a6774fb689ad81793b64244e",
+   "emoji": "🦁"
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "Pets and farm animals",
+   "guid": "e11878ac7d954f4584695ec78a2717d0",
+   "emoji": "🐶"
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "Crawl, run, fly, swim",
+   "guid": "fa7f90dd61b44a6a8f11543518e61965",
+   "emoji": "🐊"
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "The bird can fly",
+   "guid": "cfb593f83e00418ca0cc15e9f62d4038",
+   "emoji": "🐦",
+   "pres": true
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hello everyone! My name is Sarah.",
+   "I am five years old.",
+   "Today, I will talk about my family tree.",
+   "There are seven people in my family.",
+   "This is my grandpa. My grandpa is old.",
+   "This is my grandma. My grandma is old.",
+   "This is my dad. My dad is tall.",
+   "This is my mom. My mom is short.",
+   "This is my brother. My brother is handsome.",
+   "This is my sister. My sister is beautiful.",
+   "This is my baby brother. My baby brother is young.",
+   "Thank you for listening. Goodbye!"
+  ],
+  "2": [
+   "Hello everyone!",
+   "Today, I feel great.",
+   "I want to talk about feelings.",
+   "This is Anna. She is sad.",
+   "This is my sister. She is angry.",
+   "This is Tom. He is hungry.",
+   "This is my brother. He is cold.",
+   "This is my cat. It is hot.",
+   "These are my friends. They are thirsty.",
+   "This is my family. We are happy.",
+   "Thank you for listening!"
+  ],
+  "3": [
+   "Hello everyone! My name is Sarah.",
+   "I am five years old.",
+   "Today, I will talk about animals.",
+   "It's a lion. The lion can run and roar.",
+   "It's a panda. The panda can climb.",
+   "It's a tiger. The tiger can run and roar.",
+   "It's a butterfly. The butterfly can fly.",
+   "It's an elephant. The elephant can stomp.",
+   "It's a fish. The fish can swim.",
+   "It's a cat. The cat can climb.",
+   "It's a kangaroo. The kangaroo can jump.",
+   "It's a dog. The dog can run.",
+   "It's a bear. The bear can run.",
+   "It's a hippo. The hippo can run.",
+   "It's a crocodile. The crocodile can crawl.",
+   "It's a bird. The bird can fly.",
+   "Thank you for listening. Goodbye!"
+  ]
+ }
+}

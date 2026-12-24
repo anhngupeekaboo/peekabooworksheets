@@ -1,0 +1,69 @@
+"""Bảng lesson plan đủ các buổi (GRF, Flyers C, KET, PET): nội dung dạy lấy từ plans.json, bài online và Mock Test lấy từ lpweb_extra / mock."""
+import html, json, os, re, glob
+import mock
+E = html.escape
+PLANS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plans.json'), encoding='utf-8'))
+CSS = '.lp td.gv{font-size:12.5pt}.lp td.gv b{color:#33479C}@media(min-width:900px){.lp td:nth-child(2):not([colspan]){min-width:230px}}.lp .wbk{color:#b85c00;font-weight:700}'
+
+
+# Day ôn do tools/onday/build.py dựng: câu hỏi soạn riêng, không trùng đề, gửi lúc nào cũng được
+ONDAY = {re.match(r'== (\S+)', l)[1] for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'onday', 'data', '*.txt')) for l in open(f, encoding='utf-8') if l.startswith('== ')}
+
+
+def span(d):
+    """thư mục Day → (buổi đầu, buổi cuối)"""
+    m = re.search(r'-day(\d+)(?:-(\d+))?', d['dir'] or ''); a = d['n']
+    return a, int(m[2]) if m and m[2] and int(m[2]) > a else d.get('to', a)
+
+
+def tidy(ex):
+    """tên bài trên trang PET Compact kèm nút Bắt đầu, số thứ tự và dấu ›"""
+    return [(u, re.sub(r'^\d ', '', s).rstrip(' ›')) for u, s in ex if 'Bắt đầu' not in s]
+
+
+def lines(L): return '<br>'.join(E(x) for x in L)
+
+
+def rows(slug, name, D, single, AFTER=()):
+    """D: các Day có bài online (lpweb_extra); single: khoá chỉ một lượt 30 buổi (A1 Day 1–14, A2 Day 15–30)"""
+    out, part, skip = '', None, 0
+    note = {d['n']: d['h1'] for d in D if not d['dir']}   # buổi không có bài online: ghi rõ thay cho dấu –
+    L = PLANS[slug]
+    for i, x in enumerate(L):
+        p, n = x['part'], x['day']
+        if p != part:
+            same = [y['day'] for y in L if y['part'] == p]; skip = 0; part = p; up = {}
+            out += f'<tr><td class=h2 colspan=4 id="{p.lower()}">{E(name[:-1] + p)} · DAY {same[0]} – {max(y.get('to', y['day']) for y in L if y['part'] == p)}</td></tr>'
+        for k, r in x.get('span', {}).items(): up[k] = (n + r - 1, x[k], n)
+        les, sb = x.get('lesson', []), x.get('sb', [])
+        if not les and 'lesson' in up and n <= up['lesson'][0] and slug != 'flyers-c': les = up['lesson'][1]   # ô gộp trong file gốc: Unit học nhiều buổi
+        if les and re.match(r'(UNIT|HANDOUT) ?\d*', les[0]) and sb:
+            out += f'<tr><td class=unit colspan=4>{E(" ".join(les))}</td></tr>'; les = []
+        body = (f'<b class=st>{E(les[0])}</b>' + lines(les[1:]) if les else '')
+        if sb: body += ('<br>' if les[1:] else '') + (f'📖 {lines(sb)}' if les else lines(sb))
+        if x.get('wb'): body += f'<br><span class=wbk>✏️ Homework:</span> {lines(x["wb"])}'
+        if x.get('hd'): body += f'<br><span class=wbk>📄 Handout:</span> {lines(x["hd"])}'
+        if not x.get('gr') and 'gr' in up and n <= up['gr'][0]: x = {**x, 'gr': [f"Same as Day {up['gr'][2]}"]}
+        gv = '<br>'.join(f'<b>{t}</b><br>{lines(x[k])}' if x.get('voc') or x.get('sp') else lines(x[k]) for k, t in (('voc', 'Vocabulary'), ('gr', 'Grammar'), ('sp', 'Speaking')) if x.get(k))
+        cell = ''
+        if skip: skip -= 1
+        else:
+            here = [d for d in D if d['dir'] and (single or d['p'].lower().endswith(p.lower())) and (n <= d['n'] <= x.get('to', n) or d['n'] < n <= span(d)[1] and L[i - 1]['day'] < d['n'])]
+            last = max([span(d)[1] for d in here] or [n])
+            size = max(1, sum(1 for y in L if y['part'] == p and n <= y['day'] <= last)); skip = size - 1
+            # một ô bài tập cho cả cụm buổi: hàng tiêu đề Unit không được nằm giữa cụm
+            for y in L[i + 1:i + size]:
+                if y.get('lesson') and re.match(r'(UNIT|HANDOUT) ?\d*', y['lesson'][0]) and y.get('sb'): raise SystemExit(f'{slug} Day {n}: Unit mới nằm giữa cụm bài')
+            t = ''.join(mock.links(slug, k) for k in range(n, x.get('to', n) + 1))
+            for d in here:
+                a, b = span(d)
+                t += ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER or not AFTER and mock.links(slug, n) and d['dir'] not in ONDAY else '') \
+                    + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Worksheets Day {a}{f"–{b}" if b > a else ""}{" (set 2)" if d["dir"].endswith("-b") else ""}</a><ol class=ls>' \
+                    + ''.join(f'<li><a href="../{d["dir"]}/{u}" target=_blank rel=noopener>{E(s)}</a></li>' for u, s in tidy(d['ex'])) + '</ol>'
+                if d['dir'].startswith('movers-b3-'): t += f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>'
+            if not here and n in note and not t: t = E(re.sub(r'^Day [\d–-]+ · ', '', note[n]))
+            # đề của các buổi sau trong cùng cụm bài
+            t += ''.join(mock.links(slug, y['day']) for y in L[i + 1:i + size])
+            cell = f'<td rowspan={size}>{t or "–"}</td>'
+        out += f'<tr><td class=day>DAY<br>{n}{f" – {x['to']}" if x.get('to') else ''}</td><td>{body or "–"}</td><td class=gv>{gv or "–"}</td>{cell}</tr>'
+    return out

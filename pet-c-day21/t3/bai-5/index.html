@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 · Pre-listening 2 – Vocabulary · PET C Day 21 · Test 6 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day21.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day21.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/flash.css?v=1"><script src="../../../theme/flash.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/ws.css?v=1">
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 21 · Test 6</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET C · DAY 21 · HOMEWORK WORKSHEETS · TEST 6 · BÀI 5</span><h1>Pre-listening 2 – Vocabulary</h1><p>Ready for B1 Preliminary for Schools · Test 6 · Listening Part 1 · 25 từ cấp độ PET · giọng đọc en-US Jenny</p></div><img class="ws-boo" src="../../../theme/boo/flash.png" alt=""></div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 25 từ</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, bấm 💬 để nghe câu trong bài nghe. Nhãn <b>L1–L7</b> cho biết từ xuất hiện ở câu hỏi nào.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 6</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../bai-4/">← Bài 4 · Pre-listening 1</a><a href="../bai-6/">Bài 6 · Listening Part 1 →</a></nav>
+</main></div>
+<script>
+const V=[["be supposed to", "phrase", "to be expected or planned to do something", "đáng lẽ phải", "We were supposed to meet at the café.", "L1"], ["workshop", "noun", "a meeting where people learn about something by doing it", "buổi học thực hành", "There's no workshop because the teacher is sick.", "L1"], ["completely", "adverb", "totally", "hoàn toàn", "I had completely forgotten.", "L1"], ["announcement", "noun", "an official spoken message", "thông báo", "This is an announcement for all passengers…", "L2"], ["passenger", "noun", "a person who travels on a train, bus or plane", "hành khách", "…for all passengers travelling on the 11.35 train.", "L2"], ["regret", "verb", "to be sorry about something", "lấy làm tiếc", "We regret to inform you that…", "L2"], ["delay", "verb", "to make something late", "làm chậm, hoãn", "This train has been delayed by forty minutes.", "L2"], ["departure", "noun", "the act of leaving", "sự khởi hành", "The new departure time will be at quarter past twelve.", "L2"], ["platform", "noun", "the place where you get on and off a train", "sân ga", "…check the departures board for the platform.", "L2"], ["wardrobe", "noun", "a tall cupboard for clothes", "tủ quần áo", "It's in the wardrobe upstairs.", "L3"], ["sleeve", "noun", "the part of a piece of clothing that covers your arm", "tay áo", "Is it the one with short sleeves?", "L3"], ["collar", "noun", "the part of a shirt or dress around the neck", "cổ áo", "…the one with a dark collar and 3 buttons.", "L3"], ["blouse", "noun", "a shirt for women or girls", "áo sơ mi nữ", "…next to the blouse with flowers.", "L3"], ["scuba diving", "noun", "swimming under water with air in a tank on your back", "lặn bình dưỡng khí", "I did a lot of swimming and scuba diving.", "L4"], ["be into", "phrase", "to like something very much", "rất thích", "You know I'm really into water sports.", "L4"], ["relax", "verb", "to rest and feel calm", "thư giãn", "It really helps you to relax.", "L4"], ["straight", "adverb", "directly, without stopping", "thẳng (đến đâu)", "Are you going straight from school to the football pitch?", "L5"], ["dentist", "noun", "a doctor who looks after teeth", "nha sĩ", "I need to go to the dentist.", "L5"], ["shopping centre", "noun", "a large building with many shops", "trung tâm mua sắm", "I'm meeting Pete outside the shopping centre.", "L5"], ["too bad", "phrase", "what a pity", "tiếc quá", "Oh, too bad.", "L6"], ["online", "adverb", "on the internet", "trên mạng", "She wanted to buy a pair of jeans she saw online.", "L6"], ["niece", "noun", "the daughter of your brother or sister", "cháu gái", "I need to get a birthday present for my niece.", "L7"], ["soft toy", "noun", "a toy animal made of cloth and filled with soft material", "thú nhồi bông", "Children that age usually love soft toys.", "L7"], ["creative", "adjective", "using imagination to make new things", "sáng tạo", "…a puzzle or something creative.", "L7"], ["colouring booklet", "noun", "a small book with pictures for children to colour", "sách tô màu", "It includes a colouring booklet and pencils too.", "L7"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/',',1f469-200d-1f3eb,1f315,1f4e2,1f9f3,1f622,1f40c,1f6eb,1f686,1f5c4-fe0f,1f455,1f455,1f45a,1f93f,2764-fe0f,1f6cb-fe0f,1f487-200d-2640-fe0f,1f9b7,1f6cd-fe0f,1f44e,1f310,1f467,1f9f8,1f3a8,1f3a8','c08e1bfc57b6,c95c540eb3a1,59a3b207b36d,b028c039793b,14645f9eb0af,ca1c8a66f6c9,fbe82585b601,3f45ead1faac,4304ffab3f53,3d335880fc96,1b34e007b866,ca6751e0df92,0333c8123447,e97455143dca,58853bcb583a,f0bd7e354aa0,43135c1da148,6e2af94330a7,d1d16475a820,08891e1c09f7,ea0d861a63be,ff5891c520d7,6303d46b5fde,14de97f8ff23,e1e5924f838a');
+</script>
+<script src="../../../lookup/lookup.js" defer></script>
+</body>
+</html>

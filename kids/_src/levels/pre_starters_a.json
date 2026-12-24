@@ -1,0 +1,257 @@
+{
+ "slug": "pre-starters-a",
+ "book": "PRE STARTERS A",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "SCHOOL THINGS",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "TOYS",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "BODY",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "fix": {
+  "ballon": "balloon",
+  "dinorsaur": "dinosaur",
+  "Clap": "clap"
+ },
+ "max": 18,
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "School things",
+   "guids": [
+    "2c2a0f12aac644ae93d588460188099c",
+    "5870fddab0e74f01b89da38c4d827fd7",
+    "d03b7216acd6494194908e72dc951096",
+    "d3f304fd51024f0f84bb8832e918155d"
+   ],
+   "emoji": "✏️"
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "What can you do with a pencil?",
+   "guids": [
+    "7f96854603164e35a8ba9699cbfd2f73",
+    "ff607fd5763d40eaac31e3c0a5c4f6ee",
+    "b85bdbcf89db477ea8ec1bafd8574c6e",
+    "34c922348e82449e924a93e3bffdb8e1"
+   ],
+   "emoji": "📏",
+   "gram": [
+    "ps_this"
+   ]
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "Numbers and colors",
+   "guids": [
+    "aaa709a336e742dc8becfe756ac66ac5",
+    "8960efd2b21e4cb1a829603d8f0f8a0f",
+    "315a44e34a9a4e11977eb5d53bef59fd"
+   ],
+   "emoji": "🔢"
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "It's a notebook. I can write",
+   "guids": [
+    "ded247eadcbd4dba9e1e9518fd643fdd",
+    "f4dbfe3c892844d4a64e7733be0176d3",
+    "cfb1b29c09b74c1e9bea9d56cb6e43ae",
+    "62fd98312206406e95750e8f3160994a",
+    "ab26ea49bfef41e1a65a69fe43a7b2c1"
+   ],
+   "emoji": "📓",
+   "pres": true
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "Toys",
+   "guids": [
+    "bd4498397de141469a3795c29c36a55b",
+    "c98959e4cbd949d2a79348207cb68a89",
+    "029b11e68e484af8ab7d08d09a6bb722",
+    "1557904093234d1e842e24e3d85d0b14"
+   ],
+   "emoji": "🧸"
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "I can fly a kite",
+   "guids": [
+    "2bd982ee756a4b33a2943adb30a75ea7",
+    "13e742d8b03040599867672236f6fe46",
+    "ea8fc8a281964f46accdabf3e8a7c35e",
+    "2f1367ff3daf433887cc2b91858749cb",
+    "e45ba29dc45c42e7a85f38bb6eb5f27e"
+   ],
+   "emoji": "🪁",
+   "gram": [
+    "ps_toys"
+   ]
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "How many cars do you have?",
+   "guids": [
+    "f7d9c6c222c642b4a1d59e627b3c8360",
+    "7bebe4b0d40c4e36a1efa6279ac332d1",
+    "da6ad6e7942341ffaa8f6cda8663d466"
+   ],
+   "emoji": "🚗",
+   "gram": [
+    "ps_toys"
+   ]
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "My toy box",
+   "guids": [
+    "12828e182411422089068982b0b45f26",
+    "1dfac56ab62b44218d56ba3953883871",
+    "b9e296210e244fa8afb44787ad864f9f"
+   ],
+   "emoji": "🌟",
+   "pres": true,
+   "gram": [
+    "ps_toys"
+   ]
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "My body",
+   "guids": [
+    "1132aa8b41a847569953d4bef879ffea",
+    "65107ba59d8948baaec260affe93661a",
+    "510b65272cab4130a5246b27a0d2d55e",
+    "93d56f81d7de4bd7adfc67a3b16a89d0",
+    "49567b9547ae406d85955ef1b2ed92e4",
+    "4b772453da974f6aaabb0272deb17e1e"
+   ],
+   "emoji": "👃"
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "I can smell with my nose",
+   "guids": [
+    "5026d1f7382c46abacbf82b280188d89",
+    "bd5ac722dae24b0a9f61acef88d045c5",
+    "3bb6e9969ced40d4a74ad56cd77d71c6",
+    "b01393a7c9fa47d99e7be58c2e2ab40b"
+   ],
+   "emoji": "👂",
+   "gram": [
+    "ps_body"
+   ]
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "The monster has got four arms",
+   "guids": [
+    "3a276f7de0bb4e5596b685a4674d25c8",
+    "0fad028bbbe80cc258c1af4dea156f68",
+    "f0a120ae8b7645df8b073a9e548d7fa1"
+   ],
+   "emoji": "👾",
+   "gram": [
+    "ps_body"
+   ]
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "This is my head",
+   "guids": [
+    "1190a7ac32db4414b6daf5c5c2ce58a5",
+    "1c70ec33377746529dd948bbf5818e9a",
+    "0708a2746c014c2e8378f4d5675ba536",
+    "dfab5b5bd79646cc8cec326727c28c31"
+   ],
+   "emoji": "🌟",
+   "pres": true
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hello, Sarah.",
+   "Hi, Tom.",
+   "Can I ask you about school things?",
+   "Of course.",
+   "What is this?",
+   "It's a ruler.",
+   "What color is it?",
+   "It's yellow.",
+   "What can you do with a ruler?",
+   "I can measure.",
+   "It's a chair.",
+   "What color is the chair?",
+   "It's yellow and brown.",
+   "What can you do with a chair?",
+   "I can sit on the chair.",
+   "It's a pencil case.",
+   "What color is the pencil case?",
+   "It's blue.",
+   "What can you do with a pencil case?",
+   "I can put my pens in the pencil case.",
+   "Thank you for answering my questions.",
+   "You're welcome."
+  ],
+  "2": [
+   "Hello everyone, my name is Alice.",
+   "Today I will talk about TOY BOX.",
+   "It's a puppet. I can control the puppet. I have one puppet.",
+   "It's a dinosaur. I can play with the dinosaur. I have two dinosaurs.",
+   "It's a car. It's a rectangle. I can drive a car. I have three cars.",
+   "It's a truck. It's a rectangle. I can drive a truck. I have four trucks.",
+   "It's a balloon. It's a circle. I can blow the balloon. I have five balloons.",
+   "It's a train. It's a rectangle. I can control the train. I have six trains.",
+   "It's a teddy bear. I can hug the teddy bear. I have seven teddy bears.",
+   "It's a robot. It's a rectangle. I can control the robot. I have eight robots.",
+   "It's a ball. It's a circle. I can bounce the ball. I have nine balls.",
+   "It's a kite. It's a diamond. I can fly a kite. I have ten kites.",
+   "Thank you for listening!"
+  ],
+  "3": [
+   "Hi Alice.",
+   "Hi Hugo.",
+   "How are you today?",
+   "I'm great.",
+   "Can I ask you some questions?",
+   "Of course.",
+   "Where is your nose?",
+   "This is my nose.",
+   "What can you do with your nose?",
+   "I can smell.",
+   "Where is your mouth?",
+   "This is my mouth.",
+   "What can you do with your mouth?",
+   "I can eat food and talk.",
+   "Where is your head?",
+   "This is my head.",
+   "What can you do with your head?",
+   "I can shake my head.",
+   "Thank you for answering my questions."
+  ]
+ }
+}

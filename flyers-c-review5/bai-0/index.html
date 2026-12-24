@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 0 · Flashcards – Vocabulary · Flyers C · Day 13–14 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 13–14</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 13–14 · REVIEW 5 (UNIT 17–20)</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">30 từ ôn tập Unit 17–20 (Vocabulary list cuối sách Prepare 2) · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 30 từ</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, 📖 để nghe định nghĩa, 💬 để nghe câu ví dụ. Nhãn <b>Reading</b> / <b>Listening</b> cho biết từ nằm trong bài nào.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 30 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-1/">Bài 1 · Matching →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+const V=[["channel", "noun", "a TV station that shows programmes", "kênh truyền hình", "What's on channel 5 tonight?", "Unit 17"], ["remote control", "noun", "a small thing you use to change the channel on your TV", "điều khiển từ xa", "Where's the remote control? I want to watch cartoons.", "Unit 17"], ["the news", "noun", "a programme that tells you what is happening in the world", "chương trình thời sự", "My dad watches the news every evening.", "Unit 17"], ["live", "adjective", "happening now, not recorded before", "trực tiếp", "We watched the final live on TV.", "Unit 17"], ["on demand", "adverb", "when you want it, not at a fixed time", "theo yêu cầu (xem lúc nào cũng được)", "You can watch this programme on demand.", "Unit 17"], ["record", "verb", "to keep sounds or pictures so you can watch or hear them later", "ghi lại, thu", "Can you record the match for me?", "Unit 17"], ["audience", "noun", "the people who watch a show", "khán giả", "The audience clapped and cheered.", "Unit 17"], ["judge", "noun", "a person who decides who wins a competition", "giám khảo", "The judges liked her song very much.", "Unit 17"], ["performer", "noun", "a person who sings, dances or acts for an audience", "người biểu diễn", "There were ten performers in the show.", "Unit 17"], ["stage", "noun", "the place in a theatre where people perform", "sân khấu", "The singer walked onto the stage.", "Unit 17"], ["runner-up", "noun", "the person who comes second in a competition", "người về nhì", "Tom was the winner and Sara was the runner-up.", "Unit 17"], ["vote for", "verb phrase", "to choose someone, for example the winner of a show", "bình chọn cho", "Millions of people voted for their favourite singer.", "Unit 17"], ["studio", "noun", "a room where people make TV programmes or music", "phòng thu, trường quay", "The show is made in a big studio in London.", "Unit 17"], ["advertisement", "noun", "a picture or short film that tells you to buy something", "quảng cáo", "There's an advertisement for new trainers on page 4.", "Unit 18"], ["article", "noun", "a piece of writing in a magazine or newspaper", "bài báo", "I read an interesting article about sharks.", "Unit 18"], ["headline", "noun", "the title of a story in a newspaper, in big letters", "tiêu đề (bài báo)", "The headline said: 'Boy finds dinosaur bone!'", "Unit 18"], ["interview", "noun", "a meeting where someone asks a famous person questions", "bài phỏng vấn", "There's an interview with my favourite footballer.", "Unit 18"], ["review", "noun", "a piece of writing that says if a film or book is good or bad", "bài đánh giá, nhận xét", "The film got good reviews in the newspapers.", "Unit 18"], ["canoeing", "noun", "the sport of travelling in a small boat with a paddle", "chèo xuồng", "We went canoeing on the river.", "Unit 19"], ["sailing", "noun", "the sport of travelling on water in a boat with sails", "đi thuyền buồm", "Sailing is fun when it's windy.", "Unit 19"], ["aquarium", "noun", "a building where people can see fish and sea animals", "thủy cung", "We saw sharks at the aquarium.", "Unit 19"], ["amusement park", "noun", "a big park with rides and games", "công viên giải trí", "The amusement park has a huge roller coaster.", "Unit 19"], ["nature walk", "noun", "a walk where you learn about plants and animals", "đi bộ khám phá thiên nhiên", "We saw lots of birds on our nature walk.", "Unit 19"], ["take notes", "verb phrase", "to write down important things that you hear or read", "ghi chép", "Please take notes when the teacher is talking.", "Unit 19"], ["get marks", "verb phrase", "to get points for your answers in a test", "được điểm", "I got good marks in my maths test.", "Unit 19"], ["fail a test", "verb phrase", "to not pass a test", "trượt bài kiểm tra", "Study hard so you don't fail the test.", "Unit 19"], ["niece", "noun", "the daughter of your brother or sister", "cháu gái", "My aunt has got one niece – me!", "Unit 20"], ["nephew", "noun", "the son of your brother or sister", "cháu trai", "Uncle Phil's nephew is my brother.", "Unit 20"], ["probably", "adverb", "maybe; very likely", "có lẽ", "It will probably rain tomorrow.", "Unit 20"], ["certainly", "adverb", "100% true; with no doubt", "chắc chắn", "She's certainly the best singer in our class.", "Unit 20"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f4fa,1f4fa,1f4f0,1f4fa,1f4fa,1f3a4,1f465,1f9d1-200d-2696-fe0f,1f3ad,1f3a4,1f3c3,1f5f3-fe0f,1f399-fe0f,1f4e2,1f4f0,1f4f0,1f3a4,1f4dd,1f6f6,26f5,1f420,1f3a1,1f97e,1f4dd,1f4af,274c,1f467,1f466,1f914,2705');
+window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

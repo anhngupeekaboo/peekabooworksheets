@@ -1,0 +1,604 @@
+{
+ "TINYKIDS A": [
+  {
+   "topic": "NUMBERS",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\none\ntwo\nthree\nfour\nfive\nDAY 3-4\nsix\nseven\neight\nnine\nten\nDAY 5-6\neleven\ntwelve\nthirteen\nfourteen\nfifteen\nDAY 7-8\nsixteen\nseventeen\neighteen\nnineteen\ntwenty",
+   "grammar": "What's your name?\n+ My name is Kelly.\nHow old are you?\n+ I am four years old.\nHow many fish?\n+ Three fish.",
+   "presentation": "Hello everyone,\nMy name is Kelly.\nI am 4 years old.\nToday, I will talk about numbers.\nNumber one – one fish.\nNumber two – two fish.\nNumber three – three fish.\nNumber four – four fish.\nNumber five – five fish.\nNumber six – six fish.\nNumber seven – seven fish.\nNumber eight – eight fish.\nNumber nine – nine fish.\nNumber ten – ten fish.\nNumber eleven – eleven sheep.\nNumber twelve – twelve sheep.\nNumber thirteen – thirteen sheep.\nNumber fourteen – fourteen sheep.\nNumber fifteen – fifteen sheep.\nNumber sixteen – sixteen sheep.\nNumber seventeen – seventeen sheep.\nNumber eighteen – eighteen sheep.\nNumber nineteen – nineteen sheep.\nNumber twenty – twenty sheep.\nThank you for listening!",
+   "roleplay": "Teacher: Hello, Kelly. How many fish are there?\nKelly: (There are) three fish.\nTeacher: How many sheep are there?\nKelly: (There are) fourteen sheep.\nTeacher: Very good, Kelly!\nKelly: Thank you, teacher!"
+  },
+  {
+   "topic": "COLORS",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nred\nblue\npink\nblack\nyellow\ngreen\nDAY 11-12\npurple\nbrown\nwhite\ngray\norange\nrainbow\nDAY 13-14\na red car\na blue car\nan orange car…\nDAY 15-16\nI see a red car.\nI see a rainbow car.",
+   "grammar": "What do you see?\n+ I see a red car.\nWhat color do you like?\n+ I like red.\nWhat is your favourite color?\n+ My favourite color is red.",
+   "presentation": "Hello everyone!\nMy name is Kelly.\nI am four years old.\nToday, I will talk about colors.\nI see a red car.\nI see an orange car.\nI see a yellow car.\nI see a green car.\nI see a blue car.\nI see a purple car.\nI see a pink car.\nI see a brown car.\nI see a black car.\nI see a white car.\nI see a gray car.\nI see a rainbow car.\nI see many colorful cars!\nI love colors!\nThank you for listening!",
+   "roleplay": "Teacher: Hello, Kelly. What color is the car?\nKelly: It's red.\nTeacher: What do you see?\nKelly: I see a blue car.\nTeacher: Very good, Kelly!\nKelly: Thank you, teacher!"
+  },
+  {
+   "topic": "ALPHABET",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nA\nB\nC\nD\nE\nF\nG\nH\nDAY 19-20\nI\nJ\nK\nL\nM\nN\nO\nP\nDAY 21-22\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ\nDAY 23-24\nA – Z (26 letters)",
+   "grammar": "How can you spell your name?\n+ Yes, it's K-E-L-L-Y.\nHow many letters are there in your name?\n+ There are five letters.\nWhat letter is this?\n+ It's letter B.\nWhat color is letter F?\n+ It's yellow.",
+   "presentation": "Hello everyone!\nMy name is Kelly.\nI am four years old.\nToday, I will talk about the alphabet.\nA, B, C, D, E, F, G,\nH, I, J, K, L, M, N, O, P,\nQ, R, S, T, U, V,\nW, X, Y, and Z.\nNow I know my ABCs,\nNext time, won't you sing with me?\nI love the alphabet!\nMy name is Kelly — K-E-L-L-Y.\nThank you for listening!",
+   "roleplay": "Teacher: Hello, what's your name?\nKelly: My name is Kelly.\nTeacher: How can you spell your name?\nKelly: Yes, it's K-E-L-L-Y.\nTeacher: How many letters are there in your name?\nKelly: There are five letters.\nTeacher: Now, look at the poster. What letter is this?\nKelly: It's letter B.\nTeacher: Where is letter K?\nKelly: It's here.\nTeacher: What color is letter F?\nKelly: It's yellow.\nTeacher: How many letters are there?\nKelly: There are twenty-six letters.\nTeacher: Good job, Kelly!"
+  }
+ ],
+ "SMARTKIDS A": [
+  {
+   "topic": "ACTIONS",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nstand up\nsit down\nhug\nhop\nsing\nrun\nfly\njump\nclap\nsleep\nDAY 3-4\nlook up\nlook down\ntickle\nturn around\nswim\nstomp\nlisten\nkick\nplay the guitar\nfly a kite\nDAY 5-8\nI can stand up.\nI can look up.",
+   "grammar": "What color is it?\n+ It's blue.\nWhat can you do?\n+ I can stand up.\nWhat is your name?\n+ My name is Sarah.\nHow old are you?\n+ I'm five years old.\nHow are you today?\n+ I'm happy.",
+   "presentation": "Hello everyone,\nMy name is Sarah.\nI am 5 years old.\nToday, I will talk about actions.\nWhat can you do? I can stand up.\nWhat can you do? I can sit down.\nWhat can you do? I can clap.\nWhat can you do? I can look up.\nWhat can you do? I can look down.\nWhat can you do? I can turn around.\nWhat can you do? I can sing.\nWhat can you do? I can jump.\nWhat can you do? I can sleep.\nWhat can you do? I can hug.\nWhat can you do? I can fly a kite.\nWhat can you do? I can stomp.\nWhat can you do? I can listen.\nWhat can you do? I can kick.\nWhat can you do? I can hop.\nWhat can you do? I can tickle.\nWhat can you do? I can play the guitar.",
+   "roleplay": ""
+  },
+  {
+   "topic": "SCHOOL THINGS",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nnotebook\ndesk\npencil\ncrayon\nchair\nDAY 11-12\neraser\nbag\nbook\nruler\npencil case\npen\nsharpener\nDAY 13-14\nI can write.\nI can draw.\nI can read.\nDAY 15-16\nIt's a notebook. I can write.",
+   "grammar": "What is it?\n+ It's a notebook.\nWhat color is the book?\n+ It's blue.\nWhat can you do?\n+ I can read a book.",
+   "presentation": "Hello everyone, my name is …\nI'm 5 years old.\nToday I'll talk about \"School things\".\nIt's a notebook. I can write.\nIt's a desk. I can study.\nIt's a pencil. I can draw.\nIt's a crayon. I can color.\nIt's a chair. I can sit down.\nIt's an eraser. I can erase.\nIt's a bag. I can carry my bag.\nIt's a book. I can read.\nIt's a ruler. I can measure.\nIt's a pencil case. I can put my pens and pencils inside.\nIt's a pen. I can write.\nIt's a sharpener. I can sharpen my pencil.",
+   "roleplay": "Teacher: What is your name?\nTeacher: How old are you?\nTeacher: How are you today?\nTeacher: What is it?\nTeacher: What color is it?\nTeacher: What can you do?"
+  },
+  {
+   "topic": "TOYS",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nplane\nrobot\nballoon\nteddy bear\npuppet\nDAY 19-20\ncar\nkite\nball\ndoll\ntrain\ndinosaur\nDAY 21-22\nI can fly a kite.\nI can drive a car.\nDAY 23-24\nIt's a plane. I can control the plane.",
+   "grammar": "What is it?\n+ It's a robot.\nWhat color is it?\n+ It's grey.\nHow many robots do you have?\n+ I have seven robots.\nWhat can you do?\n+ I can control the robot.",
+   "presentation": "Hello everyone! My name is Sarah.\nI'm 5 years old.\nToday, I'll talk about \"MY TOYS\".\nIt's a dinosaur. It's blue. I can play with the dinosaur. I have one dinosaur.\nIt's a car. It's blue. I can drive the car. I have two cars.\nIt's a truck. It's blue and green. I can drive the truck. I have three trucks.\nIt's a balloon. It's red. I can blow up the balloon. I have four balloons.\nIt's a train. It's red, blue, and green. I can control the train. I have five trains.\nIt's a teddy bear. It's brown. I can hug the teddy bear. I have six teddy bears.\nIt's a robot. It's grey. I can control the robot. I have seven robots.\nIt's a ball. It's pink, yellow, and blue. I can bounce the ball. I have eight balls.\nIt's a kite. It's red and yellow. I can fly the kite. I have nine kites.\nIt's a doll. It's red and brown. I can hug the doll. I have ten dolls.\nThey are blocks. They are blue, red, and yellow. I can make a house with them. I have many blocks.\nIt's a plane. It's blue and yellow. I can control the plane. I have one plane.\nIt's a puppet. It's red and yellow. I can control the puppet. I have two puppets.",
+   "roleplay": "Teacher: What is your name?\nTeacher: How old are you?\nTeacher: How are you today?\nTeacher: What is it?\nTeacher: What color is it?\nTeacher: How many robots do you have?\nTeacher: What can you do?"
+  }
+ ],
+ "SMARTKIDS B": [
+  {
+   "topic": "FAMILY",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\ngrandpa\ngrandma\ndad\nmom\nbrother\nsister\nbaby brother\nuncle\naunt\nDAY 3-4\nThis is my grandpa\nThis is my grandma\nThis is my dad\nThis is my mom\nThis is my brother\nThis is my sister\nThis is my baby brother\nThis is my uncle\nThis is my aunt\nDAY 5-6\ntall\nshort\nold\nyoung\nbig\nsmall\nbeautiful\nhandsome\nThis is a man. He is old\nThis is a woman. She is old\nDAY 7-8\nMy grandpa is old\nMy grandma is old\nMy dad is tall\nMy mom is short\nMy brother is handsome\nMy sister is beautiful\nMy baby brother is young",
+   "grammar": "Who is this?\n+ This is my grandpa.\nWhat does he look like?\n+ He is old.\nHow many people are there in your family?\n+ There are four.\nWho are they?\n+ My dad, my mom, my baby brother and me.",
+   "presentation": "Hello everyone! My name is Sarah.\nI am five years old.\nToday, I will talk about my family tree.\nThere are seven people in my family.\nThis is my grandpa. My grandpa is old.\nThis is my grandma. My grandma is old.\nThis is my dad. My dad is tall.\nThis is my mom. My mom is short.\nThis is my brother. My brother is handsome.\nThis is my sister. My sister is beautiful.\nThis is my baby brother. My baby brother is young.\nThank you for listening. Goodbye!"
+  },
+  {
+   "topic": "FEELINGS",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nhappy\nsad\nhungry\nthirsty\nhot\ncold\nangry\ngreat\nDAY 11-12\nI am happy\nI am sad\nI am hungry\nI am thirsty\nI am hot\nI am cold\nI am angry\nI am great\nDAY 13-14\nAnna is sad\nMy sister is angry\nTom is hungry\nMy brother is cold\nMy cat is hot\nMy friends are thirsty\nMy family is happy\nDAY 15-16\nI am great\nShe is sad\nShe is angry\nHe is hungry\nHe is cold\nIt is hot\nThey are thirsty\nWe are happy",
+   "grammar": "How are you?\n+ I am happy.\nI am / You are / We are / They are\nHe is / She is / It is\nThis is Anna. She is sad.\nThese are my friends. They are thirsty.",
+   "presentation": "Hello everyone!\nToday, I feel great.\nI want to talk about feelings.\nThis is Anna. She is sad.\nThis is my sister. She is angry.\nThis is Tom. He is hungry.\nThis is my brother. He is cold.\nThis is my cat. It is hot.\nThese are my friends. They are thirsty.\nThis is my family. We are happy.\nThank you for listening!"
+  },
+  {
+   "topic": "ANIMALS",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\ncrocodile\nhippo\nbird\nbear\ntiger\nlion\nkangaroo\npanda\nDAY 19-20\ndog\ncat\nbutterfly\nfish\nhorse\nelephant\nDAY 21-22\ncrawl\nrun\nfly\nroar\njump\nclimb\nswim\nstomp\nDAY 23-24\ncrocodile\nhippo\nbird\nbear\ntiger\nlion\nkangaroo\npanda\ndog\ncat",
+   "grammar": "What animal is it?\n+ It is a hippo.\nWhat can the hippo do?\n+ The hippo can run.\nCan you run like a hippo?\n+ Yes, I can. / No, I can't.",
+   "presentation": "Hello everyone! My name is Sarah.\nI am five years old.\nToday, I will talk about animals.\nIt's a lion. The lion can run and roar.\nIt's a panda. The panda can climb.\nIt's a tiger. The tiger can run and roar.\nIt's a butterfly. The butterfly can fly.\nIt's an elephant. The elephant can stomp.\nIt's a fish. The fish can swim.\nIt's a cat. The cat can climb.\nIt's a kangaroo. The kangaroo can jump.\nIt's a dog. The dog can run.\nIt's a bear. The bear can run.\nIt's a hippo. The hippo can run.\nIt's a crocodile. The crocodile can crawl.\nIt's a bird. The bird can fly.\nThank you for listening. Goodbye!"
+  }
+ ],
+ "SMARTKIDS C": [
+  {
+   "topic": "JOBS",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nwaiters\npupils\nbuilders\nvets\nteachers\nDAY 3-4\nThey bring food and drinks\nThey go to school\nThey read and write\nThey build houses\nThey help animals\nThey teach ABC and numbers\nDAY 5-6\nThey are waiters\nThey are pupils\nThey are builders\nThey are vets\nThey are teachers\nDAY 7-8\nwaiters\npupils\nbuilders\nvets\nteachers",
+   "grammar": "Who are they?\n+ They are waiters.\nWhat do they do?\n+ They bring food and drinks.",
+   "presentation": "Hello everyone!\nToday, I will tell you about jobs.\nThey are waiters. They bring food and drinks.\nThey are pupils. They go to school. They read and write.\nThey are builders. They build houses.\nThey are vets. They help animals.\nThey are teachers. They teach us ABC and numbers.\nThank you for listening, goodbye!",
+   "roleplay": "A: Hello!\nB: Hi!\nA: What's your name?\nB: My name is Boo.\nA: My name is Anna. Look! Who are they?\nB: They are waiters.\nA: Are they teachers?\nB: No, they aren't. They are waiters.\nA: Thank you!\nB: You're welcome!"
+  },
+  {
+   "topic": "CLOTHES",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\njumper\nshirt\njacket\nhat\nbelt\nsock\nI put on my hat\nI take off my jacket\nI put on my shoes\nI take off my hat\nDAY 11-12\nThe jumper is red\nThe shirt is blue\nThe jacket is brown\nThe hat is yellow\nThe belt is black\nThe socks are white\nDAY 13-14\nI have got a jumper. It's red\nI have got a shirt. It's blue\nI have got a jacket. It's brown\nI have got a hat. It's yellow\nI have got a belt. It's black\nI have got socks. They are white\nDAY 15-16\nMy jumper is red\nMy shirt is blue\nMy jacket is brown\nMy hat is yellow\nMy belt is black\nMy socks are white",
+   "grammar": "What color is the hat?\n+ It's yellow.\nI have got a jumper. It's red.\nI put on my hat. / I take off my jacket.",
+   "presentation": "Hello everyone!\nMy name is Kelly.\nI am five years old.\nToday, I will talk about my clothes.\nI have got a jumper. It's red. I put on my jumper.\nI have got a shirt. It's blue. I put on my shirt.\nI have got a jacket. It's brown. I put on my jacket.\nI have got a hat. It's yellow. I take off my hat.\nI have got a belt. It's black. I take off my belt.\nI have got socks. They are white. I take off my socks.\nI like my clothes very much.\nThank you for listening!",
+   "roleplay": "Teacher: Hello, Kelly.\nKelly: Hello, teacher.\nTeacher: What clothes do you have?\nKelly: I have got a jacket.\nTeacher: What color is it?\nKelly: It's brown.\nTeacher: Good job!"
+  },
+  {
+   "topic": "FOOD AND DRINK",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nraisins\nplum\ncrisps\ncake\nmilkshake\nyogurt\nmango\napple\nDAY 19-20\nI like raisins\nI don't like plum\nI like crisps\nI like cake\nI like milkshake\nI don't like yogurt\nI like mango\nI like apple\nDAY 21-22\nDo you like mango?\nDo you like cake?\nDo you like plums?\nDo you like crisps?\nDo you like yogurt?\nDo you like raisins?\nDo you like milkshake?\nDo you like apples?\nDAY 23-24\nThis is a raisin\nThis is a plum\nThese are crisps\nThis is a cake\nThis is milkshake\nThis is yogurt\nThis is a mango\nThis is an apple",
+   "grammar": "Do you like mango?\n+ Yes, I do. / No, I don't.\nI like cake. / I don't like plums.\nWhat food do you like?",
+   "presentation": "Hello everyone!\nMy name is Kelly.\nI am five years old.\nToday, I will talk about food and drinks.\nThis is a raisin. I like raisins.\nThis is a plum. I don't like plums.\nThis is a crisp. I like crisps.\nThis is a cake. I like cakes.\nThis is milkshake. I like milkshake.\nThis is yogurt. I don't like yogurt.\nThis is a mango. I like mangos.\nThis is an apple. I like apples.\nWhat food do you like?\nThank you for listening!",
+   "roleplay": "A: Hi Kelly, what is this?\nKelly: This is a mango.\nA: Do you like mango?\nKelly: Yes, I do!\nA: What food do you like?\nKelly: I like cake and crisps!"
+  }
+ ],
+ "SUPERKIDS A": [
+  {
+   "topic": "SHAPES",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\ncircle\ntriangle\nrectangle\nsquare\noval\nstar\ndiamond\nheart\nDAY 3-4\npizza\nsandwich\nrobot\ndoor\npencil case\nbook\ndesk\nbag\nDAY 5-6\negg\nballoon\napple\nball\nhamburger\nwindow\nchair\nDAY 7-8\nheart\nstar\ndiamond\npizza\nsandwich\nrobot\ndoor\npencil case\nbook\ndesk",
+   "grammar": "What shape is it?\n+ It's a circle.\nWhat color is it?\n+ It's yellow.\nWhat can you see?\n+ I can see an apple, a ball and a hamburger.",
+   "presentation": "Hello everyone!\nMy name is Sofia, and I'm six years old.\nToday, I'll talk about shapes.\nThis is a rectangle. It's blue. I can see a robot, a door, a pencil case, a book, a desk, and a bag.\nThis is a triangle. It's green. I can see a pizza and a sandwich.\nThis is a square. It's red. I can see a window and a chair.\nThis is a circle. It's yellow. I can see an apple, a ball, and a hamburger.\nThis is an oval. It's green. I can see a balloon and two eggs.\nThis is a diamond. It's red. I can see a kite.\nThis is a star. It's yellow. I can see a starfish.\nThis is a heart. It's red. I can see a strawberry.\nMy favourite shape is a heart.\nThank you for listening to me. Goodbye!"
+  },
+  {
+   "topic": "ALL ABOUT ME",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\npencil\nbook\nnotebook\ncrayon\npen\nruler\npencil case\nrobot\nteddy bear\ncar\nDAY 11-12\nI have a pencil\nI have two books\nI have a notebook\nI have two crayons\nI have a pen\nI have a ruler\nI have a pencil case\nI have a robot\nI have a teddy bear\nI have a car\nDAY 13-14\nelephants\nmonkeys\nbirds\nbutterflies\nbears\ncrocodiles\nlions\nblue\nyellow\norange\nDAY 15-16\nI like elephants\nI like monkeys\nI like birds\nI like butterflies\nI like bears\nI like crocodiles\nI like lions\nI like many colors\nI like pizza\nI like chicken",
+   "grammar": "What do you have?\n+ I have a pencil. / I have two books.\nWhat animals do you like?\n+ I like elephants.\nWhat is your favorite food?\n+ My favorite food is pizza because it's yummy.",
+   "presentation": "Hello everyone, my name is Sarah.\nI'm five years old.\nToday, I'll talk all about me.\nThis is my bag. I have a pencil, two books, a notebook, two crayons, a pen, a ruler, and a pencil case.\nMy favorite school thing is a pencil because I can draw pictures.\nThis is my toy box. I have a robot, a teddy bear, a car, a ball, a balloon, and a kite.\nMy favorite toy is a teddy bear because I can hug it.\nI like many animals. I like elephants, monkeys, birds, butterflies, bears, crocodiles, and lions.\nMy favorite animal is a butterfly because it's beautiful.\nI like many colors. I like blue, yellow, orange, red, and pink.\nMy favorite color is blue. I have a blue pen, a blue robot, and a blue car.\nI like many kinds of food, like pizza, chicken, burgers, eggs, and apples.\nMy favorite food is pizza because it's yummy.\nThank you for listening!"
+  },
+  {
+   "topic": "ALPHABET",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nA – apple\nB – bat\nC – cat\nD – dog\nE – egg\nF – fish\nG – girl\nH – hat\nI – ill\nJ – juice\nDAY 19-20\nM – mom\nN – nose\nO – octopus\nP – pen\nQ – queen\nR – rainbow\nS – strawberry\nT – turtle\nU – umbrella\nV – violin\nDAY 21-22\nA – apple\nB – bat\nC – cat\nD – dog\nE – egg\nF – fish\nG – girl\nH – hat\nI – ill\nJ – juice\nDAY 23-24\nbat\ndog\nfish\npen\ncat\negg\nhat\nbox\nmom\nlion",
+   "grammar": "What letter is this?\n+ It's letter A. A – apple.\nHow do you spell your name?\n+ R – O – S – Y.",
+   "presentation": "Hello everyone, my name is Rosy.\nI am five years old.\nToday, I will talk about the alphabet.\nA – apple – A, A, A.\nB – bat – B, B, B.\nC – cat – C, C, C.\nD – dog – D, D, D.\nE – egg – E, E, E.\nF – fish – F, F, F.\nG – girl – G, G, G.\nH – hat – H, H, H.\nI – ill – I, I, I.\nJ – juice – J, J, J.\nK – kite – K, K, K.\nL – lion – L, L, L.\nM – mom – M, M, M.\nN – nose – N, N, N.\nO – octopus – O, O, O.\nP – pen – P, P, P.\nQ – queen – Q, Q, Q.\nR – rainbow – R, R, R.\nS – strawberry – S, S, S.\nT – turtle – T, T, T.\nU – umbrella – U, U, U.\nV – violin – V, V, V.\nW – wall – W, W, W.\nX – box – X, X, X.\nY – yo-yo – Y, Y, Y.\nZ – zebra – Z, Z, Z.\nMy name is Rosy. R – O – S – Y.\nThank you for listening!"
+  }
+ ],
+ "SUPERKIDS B": [
+  {
+   "topic": "CAN / CAN'T",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "",
+   "grammar": "What is it?\nIt's a bird.\nIs it a fish? Yes, it is. / No, it isn't.\nWhat can the bird do?\nThe bird can fly.\nCan it swim? Yes, it can. / No, it can't.\nWhat can you do? I can run but I can't swim.\nThe + animal + can't + V, but the + animal + can + V.",
+   "presentation": "Hello, everyone! Today, I will talk about can and can't.\nThe bird can't clap, but the bird can fly.\nThe elephant can't fly, but the elephant can stomp.\nThe fish can't stomp, but the fish can swim.\nThe monkey can't swim, but the monkey can climb.\nThe cow can't climb, but the cow can run.\nThe dolphin can't run, but the dolphin can swim.\nThe rabbit can't swim, but the rabbit can jump.\nThe turtle can't jump, but the turtle can walk.\nThank you for listening!"
+  },
+  {
+   "topic": "WEATHER",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "",
+   "grammar": "How's the weather?\nIt's sunny. It's hot.\nWhat can you do?\nI can eat ice cream / jump in puddles / ride my bike / make a snowman / fly a kite.\nWhen it's + sunny/rainy..., it's + hot/wet...\nI can + V.\nWhat can you do when it's ...?",
+   "presentation": "Hello, everyone! Today, I will talk about the weather.\nWhen it's sunny, it's hot. I can eat ice cream.\nWhen it's rainy, it's wet. I can wear a raincoat and jump in puddles.\nWhen it's cloudy, it's cool. I can ride my bike.\nWhen it's snowy, it's cold. I can make a snowman.\nWhen it's windy, it's cool. I can fly a kite.\nThank you for listening!"
+  },
+  {
+   "topic": "IN THE MORNING",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "",
+   "grammar": "What's this?\nIt's a comb. / It's an alarm clock.\nIt's my face. / They're my clothes.\nWhat do you do in the morning?\nIn the morning, I + V.",
+   "presentation": "Hello everyone! Today, I will talk about my morning.\nWhat do you do in the morning?\nIn the morning, I wake up.\nIn the morning, I get out of bed.\nIn the morning, I wash my face.\nIn the morning, I comb my hair.\nIn the morning, I eat breakfast.\nIn the morning, I brush my teeth.\nIn the morning, I get dressed.\nIn the morning, I go to school.\nThank you for listening!"
+  }
+ ],
+ "PRE STARTERS A": [
+  {
+   "topic": "SCHOOL THINGS",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nnotebook\ndesk\npencil\ncrayon\nchair\neraser\nbag\nbook\nruler\npencil case\nDAY 3-4\nwrite\ndraw\ncolor\nsit\nerase\nread\nmeasure\nsharpen\nplay\nopen\nDAY 5-6\none\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\nDAY 7-8\nIt's a notebook\nIt's a desk\nIt's a pencil\nIt's a crayon\nIt's a chair\nIt's an eraser\nIt's a bag\nIt's a book\nIt's a ruler\nIt's a pencil case",
+   "grammar": "What is this?\n+ It's a ruler.\nWhat color is it?\n+ It's yellow.\nWhat can you do with a ruler?\n+ I can measure.",
+   "presentation": "Hello, Sarah.\nHi, Tom.\nCan I ask you about school things?\nOf course.\nWhat is this?\nIt's a ruler.\nWhat color is it?\nIt's yellow.\nWhat can you do with a ruler?\nI can measure.\nIt's a chair.\nWhat color is the chair?\nIt's yellow and brown.\nWhat can you do with a chair?\nI can sit on the chair.\nIt's a pencil case.\nWhat color is the pencil case?\nIt's blue.\nWhat can you do with a pencil case?\nI can put my pens in the pencil case.\nThank you for answering my questions.\nYou're welcome."
+  },
+  {
+   "topic": "TOYS",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nplane\nrobot\nballoon\nteddy bear\npuppet\ncar\nkite\nball\ndoll\ntrain\nDAY 11-12\nI can control the plane\nI can control the robot\nI can blow the balloon\nI can hug the teddy bear\nI can play with a puppet\nI can drive a car\nI can fly a kite\nI can bounce the ball\nI can play with a doll\nI can control a train\nDAY 13-14\nIt's a circle\nIt's a square\nIt's a rectangle\nIt's a triangle\nIt's an oval\nHow many puppets do you have?\nHow many dinosaurs do you have?\nHow many cars do you have?\nHow many trucks do you have?\nHow many balloons do you have?\nDAY 15-16\nwhat is it?\nThe ball is a circle\nThe train is a rectangle\nThe balloon is an oval\nHow many robots are there?\nHow many kites are there?\nHow many dolls are there?\nHow many balls do you have?\nWhat can you do?\nI can control the plane",
+   "grammar": "What is this?\n+ It's a puppet.\nWhat can you do with a kite?\n+ I can fly a kite.\nHow many cars do you have?\n+ I have three cars.\nWhat shape is the ball?\n+ It's a circle.",
+   "presentation": "Hello everyone, my name is Alice.\nToday I will talk about TOY BOX.\nIt's a puppet. I can control the puppet. I have one puppet.\nIt's a dinosaur. I can play with the dinosaur. I have two dinosaurs.\nIt's a car. It's a rectangle. I can drive a car. I have three cars.\nIt's a truck. It's a rectangle. I can drive a truck. I have four trucks.\nIt's a balloon. It's a circle. I can blow the balloon. I have five balloons.\nIt's a train. It's a rectangle. I can control the train. I have six trains.\nIt's a teddy bear. I can hug the teddy bear. I have seven teddy bears.\nIt's a robot. It's a rectangle. I can control the robot. I have eight robots.\nIt's a ball. It's a circle. I can bounce the ball. I have nine balls.\nIt's a kite. It's a diamond. I can fly a kite. I have ten kites.\nThank you for listening!"
+  },
+  {
+   "topic": "BODY",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nhead\nnose\nmouth\neyes\nears\nface\nhands\nfingers\nlegs\nfeet\nDAY 19-20\nI can shake\nI can smell\nI can eat\nI can look\nI can listen\nI can wash\nI can clap\nI can touch\nI can run\nI can kick\nDAY 21-22\nThe monster has got four arms\nI have got two ears\nWe have got two eyes\nThe monster has got a tail\nI have got one nose\nWe have got two hands\nThe monster has got three eyes\nI have got two hands\nThe monster has got two feet\nWe have got two legs\nDAY 23-24\nA – apple\nB – bird\nC – cat\nD – dog\nE – egg\nF – fish\nG – goat\nH – hat\nI – ink\nJ – jam",
+   "grammar": "This is my nose. / These are my eyes.\nWhat can you do with your nose?\n+ I can smell.\nThe monster has got four arms.\nI have got two ears. / I haven't got a tail.",
+   "presentation": "Hi Alice.\nHi Hugo.\nHow are you today?\nI'm great.\nCan I ask you some questions?\nOf course.\nWhere is your nose?\nThis is my nose.\nWhat can you do with your nose?\nI can smell.\nWhere is your mouth?\nThis is my mouth.\nWhat can you do with your mouth?\nI can eat food and talk.\nWhere is your head?\nThis is my head.\nWhat can you do with your head?\nI can shake my head.\nThank you for answering my questions."
+  }
+ ],
+ "PRE STARTERS B": [
+  {
+   "topic": "JOBS",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nteacher\nhousewife\nfireman\npilot\npupil\ndoctor\npoliceman\nfarmer\nnurse\nHe is a fireman\nDAY 3-4\ngrandpa\ngrandma\ndad\nmom\nuncle\naunt\nsister\nbrother\nbaby\ncousin\nDAY 5-6\nIs she a teacher?\nIs he a doctor?\nIs he a pilot?\nIs she a nurse?\nIs he a fireman?\nIs he a policeman?\nIs she a housewife?\nAre you a pupil?\nare we pupils?\nare we doctors?\nDAY 7-8\nfarm\nhome\npolice station\nschool\nairport\nhospital\nfire station\non the farm\nat home\nAt the police station",
+   "grammar": "He is a fireman. / She is a teacher. / I am a pupil.\nIs she a teacher?\n+ Yes, she is. / No, she isn't.\nWhere does he work?\n+ He works on the farm.",
+   "presentation": "Hello everyone, my name is Annie. I am 7 years old.\nToday I will talk about JOBS.\nThis is my grandpa, he is a farmer.\nThis is my grandma, she is a housewife.\nThis is my dad, he is a policeman.\nThis is my mom, she is a teacher.\nThis is my uncle, he is a pilot.\nThis is my aunt, she is a doctor.\nThis is my sister, she is a nurse.\nThis is my brother, he is a fireman.\nThis is my friend and me, we are pupils.\nThank you for listening to me."
+  },
+  {
+   "topic": "THE PARK",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nseesaw\nslide\nnet\nswing\ntree\npool\nice-cream\nfrisbee\nWhat can you see?\nIs it a seesaw?\nDAY 11-12\nplay\nslide\nkick\nthrow\nclimb\ntake\neat\nWhat can you do with the seesaw?\nWhat can you do with the slide?\nWhat can you do with the ball?\nDAY 13-14\nWhere is the ball?\nWhere is the frisbee?\nWhere is the ice cream?\nWhere is the tree?\nWhere is the swing?\nWhere is the slide?\nWhere is the net?\nCan you play on the seesaw?\nI see the slide. I can slide down it\nCan you kick the ball into the net?\nDAY 15-16\nWhich day is missing?\nWhich day comes before Monday?\nWhich day comes after Wednesday?\nWhich day comes between Friday and Sunday\nIf today is Wednesday\nwhat day was it yesterday?\nWhich List shows day of the week in correct order\nIf today is Thursday\nwhat day will it  be tomorrow?\nIf today is Monday",
+   "grammar": "What can you see?\n+ I see the seesaw.\nWhat can you do?\n+ I can play on the seesaw.\nWhere is the ball?\n+ The ball is in the net.",
+   "presentation": "Hello everyone, My name is Annie. I am 7 years old. Today, I will talk about what I can see and do in the park.\nIn the park, I see the seesaw, I can play on the seesaw.\nIn the park, I see the slide, I can slide down the slide.\nIn the park, I see the net, I can kick the ball into the net.\nIn the park, I see the swing, I can swing.\nIn the park, I see the pool, I can swim in the pool.\nIn the park, I see the frisbee, I can throw the frisbee.\nIn the park, I see the tree, I can climb the tree.\nIn the park, I see the grass, I can sit on the grass.\nIn the park, I see the flowers, I can take pictures of the flowers.\nIn the park, I see the ice cream, I can eat the ice cream.\nThank you for listening to me. Goodbye."
+  },
+  {
+   "topic": "FAMILY",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\ngrandpa\ngrandma\ndad\nmom\nuncle\naunt\nsister\nbrother\nbaby\ncousin\nDAY 19-20\nold\nyoung\ntall\nshort\nhandsome\nbeautiful\ncute\nthin\nfat\ncurly hair\nDAY 21-22\nHe has a gray moustache\nShe has small eyes\nHe has a big nose\nShe has an oval face\nI have big eyes\nHe has a round face\nShe has a small nose\nHe has a big mouth\nShe has a ponytail\nHe has small eyes\nDAY 23-24\nv\nw\nx\ny\nz\na shirt\ntrousers\na T-shirt\nshorts\na tank top",
+   "grammar": "Who is this?\n+ This is my grandpa.\nHow old is he?\n+ He is 54 years old.\nHe is old and tall. / My grandpa's hair is gray.\nHe has a big nose. / She has small eyes.",
+   "presentation": "Hello everyone, my name is Linda.\nI'm 7 years old.\nToday, I will talk about my family.\nThis is my grandpa.\nHe is 54 years old.\nHe is old and tall.\nMy grandpa's hair is gray and straight.\nHe has a gray moustache, a big nose, and small eyes.\nHe is funny and kind.\nThis is my grandma.\nShe is 50 years old.\nShe is old and short.\nMy grandma's hair is curly and gray.\nShe has small eyes and a small nose.\nShe is kind and friendly.\nThis is my dad.\nHe is 35 years old.\nHe is tall and handsome.\nMy dad's hair is short and red.\nHe has big eyes and a big nose.\nHe is clever.\nThis is my mom.\nShe is 32 years old.\nShe is slim and beautiful.\nMy mom's hair is orange and tied in a ponytail.\nShe has big eyes and a small nose.\nShe is kind and nice.\nThank you for listening!"
+  }
+ ],
+ "STARTERS A": [
+  {
+   "topic": "CLOTHES",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nt-shirt\nshirt\nsweater\ncoat\nscarf\njacket\npants\nshorts\nDAY 3-4\nWhat color is this coat?\nWhat color is this hat?\nWhat color is this dress?\nWhat color is this jacket?\nWhat color is this scarf?\nWhat color are these socks?\nWhat color are these shoes?\nWhat color are these pants?\nDAY 5-6\nHe is wearing a T-shirt\nShe is wearing a shirt\nIt is wearing a sweater\nMy mom is wearing a coat\nMy teacher is wearing a scarf\nHe is wearing a jacket\nShe is wearing a dress\nIt is wearing a hat\nDAY 7-8\nYou are wearing a red T-shirt\nYou are wearing a blue shirt\nYou are wearing a green sweater\nWe are wearing a black coat\nWe are wearing a yellow scarf\nWe are wearing a brown jacket\nThey are wearing a pink dress\nThey are wearing a white hat",
+   "grammar": "1. 'What are you wearing?\n+ I’m wearing a T shirt\n+ I’m wearing Socks\nWhat are you wearing?\n+ I’m wearing a YELLOW T-shirt\nWhat is she wearing?\n+ SHE is wearing a YELLOW T-Shirt\nYOU/WE/THEY: are\nSHE/HE/IT: IS\nWHAT COLOR ARE THESE SHOES?",
+   "presentation": "Hi, my name is Halley. I'm 7 years old.\nI'm wearing a white T-shirt and blue shorts.\nToday I will talk about clothes. What are my friends wearing?\nThis is Kelly. She is wearing a pink hoodie, a blue skirt, and pink shoes.\nThis is Lisa. She is wearing a pink coat, a red scarf, black pants, red shoes, and a pink hat.\nThis is Anna. She is wearing a white T-shirt, a green jacket, an orange skirt, and black shoes.\nAnd this is Mr. Harry. He is wearing a cream shirt, a brown tie, and brown pants.\nThis is Alex. He is wearing a blue T-shirt with a white sun, red shorts, and red sneakers.\nThis is Tina. She is wearing a blue dress and red shoes.\nThank you for listening!"
+  },
+  {
+   "topic": "MY HOUSE",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nThis is my house\nThis is my living room\nThis is my bedroom\nThis is my bathroom\nThis is my dining room\nThis is my kitchen\nThis is my garden\nWhere is your family?\nDAY 11-12\nsofa\narmchair\npicture\nlamp\nmat\ncabinet\nbookcase\ntv\nDAY 13-14\nI can watch TV\nI can play with toys\nI can cook some food\nI can eat some food\nI can drink some water\nI can have a shower\nI can wash my face\nI can brush my teeth\nDAY 15-16\non\nin\nunder\nnext to\nin front of\nbehind\nbetween\nWhere is the living room?",
+   "grammar": "🔹 1. Asking and answering about a person’s location\nQuestion:\nWhere is your (family member)? → (singular)\nWhere are your (family members)? → (plural)\nHe/She is in the…\nThey are in the…\nUse \"is\" for he, she, it (singular)\nUse \"are\" for they, you, we (plural)\nWhere are you?\nI am in the…",
+   "presentation": "Hello everyone! My name is Sarah.\nThis is my house.\nThis is my living room. I can watch TV.\nThis is my bedroom. I can sleep.\nThis is my bathroom. I can brush my teeth.\nThis is my dining room. I can eat some food.\nThis is my kitchen. I can cook some food.\nThis is my garden. I can grow flowers.\nThe sofa is in the living room. The fridge is next to the cooker.\nThank you for listening!"
+  },
+  {
+   "topic": "MY LUNCH BOX",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nsandwich\napple\nbanana\nbiscuit\ndrinks\ntomato\npear\ngrapes\nDAY 19-20\nsoft\nfresh\njuicy\ncrunchy\ndelicious\ntasty\nThe pear is fresh\nThe banana is soft\nDAY 21-22\nI have got a banana\ntasty\nI've got some water\nThis is a drink\nsome bananas\nan orange\nsome apples\nThis is a pear\nDAY 23-24\nShe has got an apple\nHe hasn't got a lunch box\nThey have got some grapes\nMy dad has got some water\nShe hasn't got any biscuits\nHe has got a sandwich\nThey haven't got any drinks\nI have got a banana",
+   "grammar": "1. Grammar\nHave got/ Has got\nHaven't got/ Hasn't got\n✅ I’ve got two sandwiches.\n❌ I haven’t got my lunch box.\n✅ I’ve got an apple.\n📝 “I’ve got” = I have got\n📝 “I haven’t got” = I have not got\n3. A/AN/SOME\nA tomato - some potatoes",
+   "presentation": "Hello everyone!\nMy name is Hanah, and I'm 7 years old.\nToday, I'm so happy to tell you about… my lunch box!.\nDo you bring your lunch box to school? I do — every day!\nAnd guess what's inside mine?\nFirst, I've got a sandwich.\nIt has cheese, tomato, and a little bit of love from my mom!\nIt's soft, tasty, and my favorite food!\nFor fruit, I usually have an apple.\nSometimes I have a banana, a pear, an orange or even some grapes.\nThey are fresh and juicy.\nAnd look! There's a biscuit, too!\nI eat it after lunch — It's crunchy and delicious.\nDon't forget the drink!\nI've got a bottle of cold water. Water helps me stay strong and healthy.\nSometimes, I share my food with friends.\nIf someone says, \"Oh no! I haven't got my lunch box!\".\nI say: \"Here you are. Please share my lunch!\".\nThat's all about my lunch box.\nThank you so much for listening!\nWhat's in your lunch box today?."
+  }
+ ],
+ "STARTERS B": [
+  {
+   "topic": "MY FRIENDS + SHAPES",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nlong hair\nshort hair\nblond hair\nbrown hair\nblack hair\ncurly hair\nstraight hair\nblue eyes\nDAY 3-4\ncircle\nsquare\ntriangle\nrectangle\nstar\nheart\noval\ndiamond\nDAY 5-6\nbeautiful\npretty\nhandsome\nkind\nfunny\nclever\nfriendly\nDAY 7-8\nblue eyes\nshort\nblond hair\ncousin\nblack hair\nfriend\npretty\nstraight",
+   "grammar": "Hello everyone!\nThis is a picture of my friends. We are having a picnic together. It's a happy day!\nLet me tell you about my friends.\nThis is Annie. She has long black hair and big brown eyes. She's wearing a yellow sweater and a brown skirt. She is eating a big slice of watermelon. Annie is very cute and kind. She always shares her food and smiles a lot.",
+   "presentation": "Hello everyone!\nThis is a picture of my friends. We are having a picnic together. It's a happy day!\nLet me tell you about my friends.\nThis is Annie. She has long black hair and big brown eyes. She's wearing a yellow sweater and a brown skirt. She is eating a big slice of watermelon. Annie is very cute and kind. She always shares her food and smiles a lot.\nThis is Leo. He has short brown hair and black eyes. He is wearing an orange sweater and blue pants. He is eating a cupcake and smiling. Leo is handsome and funny. He tells funny stories and makes us laugh.\nThis is Alex. He has curly hair, a big smile, and brown eyes. He is wearing a blue sweater and brown trousers. He is eating watermelon too. Alex is handsome and clever. He helps me with my homework and knows many things.\nThis is Zoe. She has long brown hair, a pink headband, and brown eyes. She is wearing a pink T-shirt and white shorts. She is sitting and smiling. Zoe is pretty and friendly. She always says hello and smiles.\nAnd how about me? I'm happy! I have black eyes and long brown hair. I've got great friends. I love my friends very much.\nThank you for listening!"
+  },
+  {
+   "topic": "THE ZOO",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\ncrocodile\nhippo\nbird\nbear\ntiger\nlion\nkangaroo\npanda\nDAY 11-12\nwings\nlegs\neyes\nears\nbeak\nmouth\nteeth\ntrunk\nDAY 13-14\nin the zoo\nin the house\nin the tree\nin the water\non the farm\nDAY 15-16\nstomp\nThe tiger is black and white\ncrawl\nroar\nblack-and-white fur\nswim\nThe bird can fly\nflower nectar",
+   "grammar": "Hello everyone! My name is Sarah. I'm 7 years old. Today I'll talk about animals.\nIt's a crocodile. It's green. It has got four legs, two eyes, a long tail and big teeth. It can crawl. It eats fish.\nIt's a hippo. It's grey. It has got four legs, two ears and a big mouth. It can run. It eats grass.\nIt's a bird. It's yellow. It has got two wings, two legs, two eyes and a beak. It can fly. It eats worms.",
+   "presentation": "Hello everyone! My name is Sarah. I'm 7 years old. Today I'll talk about animals.\nIt's a crocodile. It's green. It has got four legs, two eyes, a long tail and big teeth. It can crawl. It eats fish.\nIt's a hippo. It's grey. It has got four legs, two ears and a big mouth. It can run. It eats grass.\nIt's a bird. It's yellow. It has got two wings, two legs, two eyes and a beak. It can fly. It eats worms.\nIt's a bear. It's brown. It has got four legs, two ears and sharp teeth. It can run. It eats fish.\nIt's a tiger. It's orange and black. It has got four legs, a long tail and sharp teeth. It can roar. It eats meat.\nIt's a lion. It's yellow. It has got four legs, a long tail and a big mane. It can roar. It eats meat.\nIt's a kangaroo. It's brown. It has got two long legs, two ears and a long tail. It can jump. It eats grass.\nIt's a panda. It's black and white. It has got four legs, two ears and a short tail. It can climb. It eats bamboo.\nIt's a dog. It's brown. It has got four legs, two ears and a tail. It can run. It eats meat.\nIt's a cat. It's white. It has got four legs, two ears and a tail. It can climb. It eats fish.\nIt's a butterfly. It's colourful. It has got two wings, six legs and two eyes. It can fly. It eats flower nectar.\nIt's a fish. It's orange. It has got two eyes, fins and a tail. It can swim. It eats worms.\nIt's a horse. It's brown. It has got four legs, a long tail and a mane. It can run. It eats grass.\nIt's an elephant. It's grey. It has got four legs, two big ears, a long trunk and a short tail. It can stomp. It eats grass and leaves.\nThank you for listening. Goodbye!\nHello everyone!\nMy name is Sarah.\nI'm 7 years old.\nToday I'll talk about animals.\nIt's a crocodile. It's green. It has got four legs, big teeth and a long tail. It can crawl so low. It eats fish. It lives in the water.\nIt's a hippo. It's grey. It has got four legs, two ears and a big mouth. It can run so fast. It eats grass. It lives in the water."
+  },
+  {
+   "topic": "FOOD AND DRINKS",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\nsandwich\nrice\neggs\nfish\nchicken\nhamburger\ncookies\ncake\nDAY 19-20\nrectangular\noval\nround\ntriangular\nlong\ncut\ncook\nfry\nDAY 21-22\nWhat do they look like?\ncut\nchicken\ncook\nwater\norange juice\nWhat color is it?\nonion\nDAY 23-24\ncarrot\ngrill\norange juice\nWhat color is it?\nbake\nlong\neggs\napple",
+   "grammar": "WHAT FOOD DO YOU LIKE?\nWHAT FRUIT DO YOU LIKE?\nWHAT IS YOUR FAVOURITE FOOD/DRINK?\nIS IT HEALTHY OR UNHEALTHY?\nWHAT DO YOU EAT FOR BREAKFAST?\n+ I eat… for breakfast\nWHAT CAN YOU DO?\n+ I CAN EAT\n+ I CAN DRINK\n** REVIEW SHAPES / COLORS",
+   "presentation": "Hello everyone!\nMy name is Sofia. I'm 6 years old.\nToday, I'll talk about Food Groups.\nFood Group.\nThis is the Food Group.\nI eat food when I feel hungry.\nMy favorite foods are sandwiches, rice, eggs, fish, chicken, hamburgers, cookies, and cake because they are healthy and delicious.\nLet me tell you about some foods.\nThis is a sandwich. It has many colors like brown, green, and yellow. It's rectangular. I can cut it.\nThese are eggs. They are brown and oval. I can fry or boil eggs.\nThis is fish. It's gray. I can grill or cook it.\nThis is a cake. It's yellow and pink. It's triangular. I can bake a cake.\nFruits Group.\nThis is the Fruits Group.\nThey are very healthy.\nMy favorite fruits are apples, bananas, oranges, pears, papayas, and pineapples because they give me energy.\nLet me tell you about some fruits.\nThis is an apple. It's red and round. I can chop apples and make apple juice.\nThis is a banana. It's yellow and long. I can peel it.\nThis is a pineapple. It's yellow and green. It's oval. I can chop it, cook pineapple soup, and make pineapple juice.\nVegetables Group.\nThis is the Vegetables Group."
+  }
+ ],
+ "STARTERS C": [
+  {
+   "topic": "MY BEDROOM",
+   "from": 1,
+   "to": 8,
+   "vocabulary": "DAY 1-2\nrug\nbed\ncabinet\nshelf\npillow\nblanket\nbedroom\ndesk\nDAY 3-4\nWhat color are the books?\nwindow\nwhat is white?\nwhat is red?\nwhat is pink?\nWhat do you do at the desk?\nWhat color is the chair?\nThere are eighteen notebooks on the desk\nDAY 5-6\non\nin\nunder\nnext to\nin front of\nbehind\nbetween\nDAY 7-8\nWhat color is the bed?\nWhere is the rug?\nHow many pillows are there on the bed?\nWhere is the desk?\nHow many notebooks are there on the desk?\nWhat color is the chair?\nWhere is the bag?\nWhere is the toy box?",
+   "grammar": "1. There's ...\n- There's a blanket\n- There's a cabinet\n- There's a shelf\n2. There are...\n- There are pillows\n- There are two beds\n- There are two rugs\n3. PREPOSITIONS",
+   "presentation": "Hello everyone!\nThis is my bedroom.\nThere is a big bed.\nThere are two pillows and one blanket on the bed.\nI sleep on the bed.\nThere is a brown desk next to the bed.\nThere are some notebooks and some pens on the desk.\nI study at the desk.\nThere is a black chair next to the desk.\nThere is a bag on the chair.\nI sit on the chair.\nThere is a toy box between the desk and the bed.\nThere are some toys in the toy box.\nI play with the toys.\nThere is a small shelf next to the picture.\nThere are some books on the shelf.\nI read the books.\nThere is a white cabinet next to the shelf.\nThere are some clothes in the cabinet.\nThere is a picture on the wall.\nThere is a rug under the bed.\nThere is a window next to the desk."
+  },
+  {
+   "topic": "VERBS",
+   "from": 9,
+   "to": 16,
+   "vocabulary": "DAY 9-10\nthe boy\nthe girl\nmonkey\ngiraffe\nseal\nduck\nlion\nsnake\nDAY 11-12\nThe duck can swim\nThe lion can't sing\nThe girl can read\nThe monkey can't swim\nThe snake can climb\nThe seal can't run\nThe boy can draw\nThe parrot can't write\nDAY 13-14\nThe monkey can climb\nThe girl can't fly\nCan the boy draw?\nThe seal can swim\nThe lion can't sing\nCan the duck swim?\nThe parrot can talk\nCan the snake climb?\nDAY 15-16\nThe boy can draw\nThe girl can't fly\nCan the monkey climb?\nThe seal can swim\nCan the duck dance?\nThe lion can't sing\ncan you sing?\nThe snake can't walk",
+   "grammar": "UNIT 14: CAN & CAN'T\nAffirmative (Can): Subject + can + Verb\nNegative (Can’t): Subject + can’t + Verb\nQuestions (Can...?):  Can + Subject + Verb?\n2. EXAMPLES\nA. Statements (Can / Can't)\nI can run, but I can't fly.\nThe boy can draw, but he can’t cook.\nThe snake can climb, but it can’t walk.\nThe parrot can talk, but it can’t write.",
+   "presentation": "Hello everyone, my name is Mimi. Today I will talk about what people and animals can and can't do.\nThe boy can draw, but he can't cook.\nThe girl can read, but she can't fly.\nThe monkey can climb, but it can't swim.\nThe giraffe can walk, but it can't jump.\nThe seal can swim, but it can't run.\nThe parrot can talk, but it can't write.\nThe lion can jump, but it can't sing.\nThe snake can climb, but it can't walk.\nThe duck can swim, but it can't dance.\nI can sing, but I can't fly.\nI can write, but I can't cook.\nThank you for listening!",
+   "roleplay": "BEN: Hi Mimi.\nMIMI: Hi Ben.\nBEN: Can the monkey fly?\nMIMI: No, it can't. The monkey can't fly.\nBEN: Can the duck swim?\nMIMI: Yes, it can. The duck can swim.\nBEN: Can you cook?\nMIMI: No, I can't. I can't cook.\nBEN: Can you dance?\nMIMI: Yes, I can. I can dance.\nBEN: Thank you.\nMIMI: You're welcome."
+  },
+  {
+   "topic": "THE BEACH",
+   "from": 17,
+   "to": 24,
+   "vocabulary": "DAY 17-18\ncrab\nshells\nboat\nice cream\nball\nhat\nbucket\nspade\nDAY 19-20\nThere is a crab on the beach\nThere are some shells on the beach\nThere is a boat on the sea\nThere is an ice cream on the beach\nThere is a ball on the beach\nThere is a hat on the beach\nThere are a bucket and a spade on the beach\nThere is a sandcastle on the beach\nDAY 21-22\nwhat is this?\nWhat can the child do?\nWhat can you make?\nwhat is it?\nThere is is a boat on the sea\nI can find the crabs\nThere are some shells on the beach\nI can eat the ice cream\nDAY 23-24\ncrab\nshells\nboat\nice cream\nball\nhat\nbucket\nspade",
+   "grammar": "There is/There are",
+   "presentation": "I go to the beach.\nThere are crabs on the beach.\nI can find the crabs.\nThere are shells on the beach.\nI can collect the shells.\nThere is a boat on the sea.\nI can sail the boat.\nThere is an ice cream on the beach.\nI can eat the ice cream.\nThere is a ball on the beach.\nI can play with the ball.\nThere is a hat on the beach.\nI can put on my hat.\nThere is a bucket and a spade on the beach.\nI can make a sandcastle."
+  }
+ ],
+ "MOVERS A": [
+  {
+   "topic": "COUNTRIES AND NATIONALITIES",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\nbag\ncamera\nchair\ndad\nphoto\ntable\ntwins\nChinese\nMexican\nRussian\nSpanish\nTurkish\nAmerican\nArgentina",
+   "grammar": "1. Determiners",
+   "presentation": ""
+  },
+  {
+   "topic": "FAMILIES",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\nbrother\nchild\nchildren\ndad\ndaughter\nfather\nmother\nmum\nparents\nsister\nsons\nwife\nbored\nclever",
+   "grammar": "1. Be - questions and short answers",
+   "presentation": ""
+  },
+  {
+   "topic": "ROOMS",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\nbath\nbedroom\ndining room\ndoor\nkitchen\nliving room\nbookcase\nclock\nposter\nlight brown\nlots of\nband\nsister\nbookshelf",
+   "grammar": "1. There is/there are,in/on\n2. have got",
+   "presentation": ""
+  },
+  {
+   "topic": "THINGS IN MY SCHOOL BAG",
+   "from": 10,
+   "to": 12,
+   "vocabulary": "DAY 10-11\nbanana\nchocolate\nfootball\nkeys\nscarf\nwallet\nwater bottle\nclean\ndark\ndirty\nschool bag\nschool books\npencil case\nmobile phone",
+   "grammar": "1. Have got(-)\n2. Have got(?)",
+   "presentation": ""
+  },
+  {
+   "topic": "ACTIVITIES AND SKILLS",
+   "from": 16,
+   "to": 18,
+   "vocabulary": "DAY 16-17\ncook\nremember\nsail\nspeak\nswim\nhair\nhead\nleg\nmouth\nRubberboy\nfamous\nput\nonly\nlaptop",
+   "grammar": "1. Can/can't\n2. Prepositions: in, on, behind,under",
+   "presentation": ""
+  },
+  {
+   "topic": "FOOD AND DRINKS",
+   "from": 19,
+   "to": 21,
+   "vocabulary": "DAY 19-20\nbutter\ncakes\ncheese\nchicken\nchips\ndrinks\njuice\nmilk\npotatoes\nsoup\nvegetables\no'clock\nfifty\nIt's two fifty",
+   "grammar": "1. Countable and uncountable nouns\n2. Prepositions: on,at,from,until",
+   "presentation": ""
+  },
+  {
+   "topic": "DAILY ACTIVITIES",
+   "from": 22,
+   "to": 24,
+   "vocabulary": "DAY 22-23\ncatch the bus to school\nget dressed\nget up\ngo to bed\nhave a shower\nhave breakfast\nhave dinner\nhave lunch\nwash your face\nstudy\nrainforest\nforest\nlook for\nnight animal",
+   "grammar": "1. Present simple(+)\n2. Present simple(-)",
+   "presentation": ""
+  },
+  {
+   "topic": "SCHOOL SUBJECTS",
+   "from": 25,
+   "to": 27,
+   "vocabulary": "DAY 25-26\nhistory\nmusic\ncatch\ncome\nmeet\nsee\nschool\nstart\nmorning\ncomputer screen\nhear\nproject\nholiday\ncamp",
+   "grammar": "1. Present simple(?)\n2. Wh_question",
+   "presentation": ""
+  }
+ ],
+ "MOVERS B": [
+  {
+   "topic": "SPORTS AND ACTIVITIES",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\nbaseball\nbasketball\ndancing\nfootball\nbread\nchocolate\ngood for\noranges\nvegetables\nwalking to school\ndoctor\nsport\nactivity\nhealthy",
+   "grammar": "1. Like (+)(-)\n2. Pronouns",
+   "presentation": ""
+  },
+  {
+   "topic": "AFTER SCHOOL ACTIVITIES",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\nathletics\ncoding\ncookery\ndrama\nhorse riding\nItalian\nclean the bath\ncook dinner\ndo the washing-up\nfeed the cat\nwalk the dog\nstudy\nhungry\nwait",
+   "grammar": "1. Present continuous(+)(-)\n2. Present continuous(?)",
+   "presentation": ""
+  },
+  {
+   "topic": "ENTERTAINMENT",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\nmovies\nsong\nlaptop\nsmart speaker\ntablet\nput on\nlife\nhelp with homework\nproject\ndifferent website\nfind information\nplay games\nsend texts\nlisten to music",
+   "grammar": "1. Adverbs of frequency: always,often,somtimes,never\n2. How much...?/How many...?",
+   "presentation": ""
+  },
+  {
+   "topic": "JOBS",
+   "from": 10,
+   "to": 12,
+   "vocabulary": "DAY 10-11\ndoctor\nfirefighter\nnurse\nwaitress\nfork\nglass\npepper\nsalt\nspoon\ncafé\nsoup\ntomato soup\ncheese sandwich\nchocolate",
+   "grammar": "1. Present simple and present continuous\n2. Can: request and permission",
+   "presentation": ""
+  },
+  {
+   "topic": "PLACES IN A TOWN",
+   "from": 16,
+   "to": 18,
+   "vocabulary": "DAY 16-17\nhospital\nmuseum\nstation\nuniversity\nbeautiful\nexpensive\ninteresting\nlittle\nsafe\nplace\nswimming pool\nclean\nfriend\nsafari park",
+   "grammar": "1. Is there a...?/ Are there any.....?\n2. Prepositions: inside,outside,above,below,near",
+   "presentation": ""
+  },
+  {
+   "topic": "TRANSPORT",
+   "from": 19,
+   "to": 21,
+   "vocabulary": "DAY 19-20\ncar\nplane\ntaxi\ntrain\ntram\nUnderground\ncontactless card\nriver boat\nline\nstation\npay for\nnever\neverywhere\ngreat",
+   "grammar": "1. Because, and , but, or\n2. Let's...,Shall we.....?",
+   "presentation": ""
+  },
+  {
+   "topic": "CLOTHES",
+   "from": 22,
+   "to": 24,
+   "vocabulary": "DAY 22-23\ndigital watch\njacket\nshirt\nbeautiful eyes\ndark hair\nfat\nold\nslim\nyoung\nfamily\ncostume\nsure\nblue skirt\nred dress",
+   "grammar": "1. Plurals:spelling\n2. Describing people",
+   "presentation": ""
+  },
+  {
+   "topic": "SHOPPING",
+   "from": 25,
+   "to": 27,
+   "vocabulary": "DAY 25-26\nbirthday card\ndiary\nperfume\nplant\nscissors\nsweets\ncent\neuro\nprice\ncredit card\nmedium\nhat\nexpensive\nperfect",
+   "grammar": "1. Need,want\n2. Too",
+   "presentation": ""
+  }
+ ],
+ "MOVERS C": [
+  {
+   "topic": "THE NATURAL WORLD",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\nbeach\ncountryside\nforest\ngarden\nriver\ntree\nEden Project\nfamily day out\nrainforest\nwebsite\nprice\ndifferent things\nactivity\nsafari park",
+   "grammar": "1. Comparatives: short adjectives\n2. Comparatives: long adjectives",
+   "presentation": ""
+  },
+  {
+   "topic": "WEATHER",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\ncold\nsummer\nsun\nwind\nwinter\nleave\nstay\ntent\nfavourite adjective/noun\nmessage\nholiday\nhorse\nnice\nread",
+   "grammar": "1. It\n2. Prepositions: with,for,until",
+   "presentation": ""
+  },
+  {
+   "topic": "ADJECTIVES(1)",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\ndifficult\nfun\nnew\nstrong\ntravel around the world\nband\ntour\nfavourite thing\nmusic\nlearn new things\ncome true\npack up\ndrive\nget ready",
+   "grammar": "1. Past simple:be\n2. Wh_question in the present and past",
+   "presentation": ""
+  },
+  {
+   "topic": "WILD ANIMALS",
+   "from": 10,
+   "to": 12,
+   "vocabulary": "DAY 10-11\nbear\nelephant\nsnake\nbird\nrabbit\nschool holiday\nbored\ndifferent\nstart work\ncarry\nwatch\nfinish\nquickly\nclean",
+   "grammar": "1. Past simple(+)\n2. Past simple (-)",
+   "presentation": ""
+  },
+  {
+   "topic": "10 GRAMMAR FORMULAS",
+   "from": 16,
+   "to": 25,
+   "vocabulary": "",
+   "grammar": "1. S + V + O\n2. Have / has / had\n3. To be (am/is/are – was/were)\n4. In / on / at + time\n5. Nouns / noun phrases\n6. Bare verb (V0)\n7. Comparisons\n8. And / but / or\n9. V-ing\n10. Relative words (who / which / where)\nReview: 10 formulas",
+   "presentation": ""
+  }
+ ],
+ "FLYERS A": [
+  {
+   "topic": "SPORTS",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\ndo athletics\ndo gymnastics\ngo cycling\ngo sailing\ngo skating\ngo snowboarding\ngo surfing\nplay badminton\nplay baseball\nplay hockey\nplay rugby\nplay table tennis\nplay volleyball\nball",
+   "grammar": "1. Adverbs of frequency",
+   "presentation": ""
+  },
+  {
+   "topic": "DAILY ROUTINES",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\nbrush your hair\ncheck your messages\nget dressed\nhave breakfast\nleave the house\nprepare your school bag\nput on your shoes\ntidy your room\nbread\ncabbage\ncereal\nfish\nfruit\nhoney",
+   "grammar": "1. Present continuous and present simple",
+   "presentation": ""
+  },
+  {
+   "topic": "MUSIC",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\ndrums\nhip-hop\nkeyboard\nopera\npiano\npop\nrock\nsaxophone\nsoul\ngo on tour\nmake a music video\nrecord an album\nteach music\nsongwriter",
+   "grammar": "1. Like, Don't like, Hate,Love+  V_ing",
+   "presentation": ""
+  },
+  {
+   "topic": "ADJECTIVES",
+   "from": 10,
+   "to": 12,
+   "vocabulary": "DAY 10-11\nawesome\nfine\ngreat\nperfect\ninterested\nactivity day\nindoor skydiving\nwind tunnel\nliving experience\nAston Martin\ndriver\nhelicopter\ntalk\nhistory",
+   "grammar": "1. Past simple of be",
+   "presentation": ""
+  },
+  {
+   "topic": "HISTORICAL EVENTS",
+   "from": 16,
+   "to": 18,
+   "vocabulary": "DAY 16-17\nclimb\ndie\nopen\nplay\ntravel\ncastle\nstairs\nstatue\nThe Great Fire of London\nmidnight\nbread shop\nchange everything\nfire\nburn down",
+   "grammar": "1. Dates with in and on",
+   "presentation": ""
+  },
+  {
+   "topic": "JOBS",
+   "from": 19,
+   "to": 21,
+   "vocabulary": "DAY 19-20\nartist\ncook\ndentist\nfarmer\nmanager\nmodel\nnurse\npolice officer\nboss\ncustomer\noffice\ntravel around\nstate\nearn money",
+   "grammar": "1. Past simple: Negative and Questions",
+   "presentation": ""
+  },
+  {
+   "topic": "HOLIDAYS",
+   "from": 22,
+   "to": 24,
+   "vocabulary": "DAY 22-23\nride a bike\ntake photos\ncoach\nferry\nflight\nstation\nticket\ntour guide\ntourist\ncafé — quán cà phê\nTV company — công ty truyền hình\nclean — lau dọn, làm sạch\nwash the floor — lau/rửa sàn nhà\nfriendly — thân thiện",
+   "grammar": "1. Past simple: Irregular verbs",
+   "presentation": ""
+  },
+  {
+   "topic": "BEDROOM FURNITURE",
+   "from": 25,
+   "to": 27,
+   "vocabulary": "DAY 25-26\narmchair\nblanket\nbookshelf\nchest of drawers\ncupboard\ncurtains\nmirror\ndraw pictures\npaint pictures\nplay the drums\nplay music\nread magazines\nwrite a diary\nwrite music",
+   "grammar": "1. Someone,anyone,etc...",
+   "presentation": ""
+  }
+ ],
+ "FLYERS B": [
+  {
+   "topic": "CLOTHES",
+   "from": 1,
+   "to": 3,
+   "vocabulary": "DAY 1-2\nscarf\nsuit\nswimming costume\ntrainers\nleather\nplastic\nclothes\nrecycle\nnoisy\noutside\nhandbags\ndesigner\namazing\nprize\nDAY 3\nphotographer\nyounger\nboat club\nkeep\nfishing\ncaught\nplanets\nastronaut\nscience\nfavourite\nholiday\nhills\nkite\nsunny",
+   "grammar": "1. Pronouns and determiners",
+   "presentation": ""
+  },
+  {
+   "topic": "BUYING AND SELLING",
+   "from": 4,
+   "to": 6,
+   "vocabulary": "DAY 4-5\ncash\npurse\nreceipt\nwallet\nbusiness\ntired\nsell\nhot chocolate\nlemonade\nrecipe\nperfect\nnatural\ncustomer\nholiday\nDAY 6\ngrandparents\nuncle\ncousin\nnephew\nhusband\nparents\nhobby\nfavorite\nexpress\nimpressive\nsound\nimprove\nskill\nawesome",
+   "grammar": "1. Some, any, a lot of, a few, a bit of",
+   "presentation": ""
+  },
+  {
+   "topic": "FOOD",
+   "from": 7,
+   "to": 9,
+   "vocabulary": "DAY 7-8\nchili\ncream\nfresh vegetables\nmineral water\nnoodles\npancakes\nsalad\nseafood\nsoft drinks\npopular\ndifferent kinds of\nchilli\nserved with\nbetter than\nDAY 9\ntake off\ntowards\nisland\naircraft\nsky\nshape\nstrange\nsilence\ntrace\nreport\nphotographer\nphoto / photograph\nobject\nscientist",
+   "grammar": "1. as...as",
+   "presentation": ""
+  },
+  {
+   "topic": "TECHNOLOGY",
+   "from": 10,
+   "to": 15,
+   "vocabulary": "DAY 10-11\ne-reader\nlaptop\nprinter\nscreen\nspeaker\ntablet\nchat (to) friends\ndownload videos\ngo online\nsave\nscientist\nteach\ndifficult\nhuman\nDAY 12\nhunter\nnet\nrope\nfree\nkind\nzoo\nput up a tent\ncampfire\ntell a story\nairport\nflight\nticket\ncoach\ncloudy\nDAY 15\nbeach\nmountain\ncastle\nmessage\nholiday\nsea\nnews\naccident\nflag\nfinish line\nchair\nwinner\nstripe\nshorts",
+   "grammar": "1. Superlative adjectives",
+   "presentation": ""
+  },
+  {
+   "topic": "ILLNESS",
+   "from": 16,
+   "to": 18,
+   "vocabulary": "DAY 16-17\ncold\nhurt\nhurts\na pain\nsick\na temperature\ntoothache\ndo a race\ndo some exercise\ndo some exercises in a gym\neat well\nenter a race\nfeel healthy\nget fit\nDAY 18\nswimming pool\ngo out\nbridge\nstation\nswimming things\nstriped\nsweater\ngrandfather\nhobby\nmake a lot of noise\nnaughty\nblonde hair\ncatch butterflies\nwings",
+   "grammar": "1. Should / shouldn't",
+   "presentation": ""
+  },
+  {
+   "topic": "JOBS",
+   "from": 19,
+   "to": 21,
+   "vocabulary": "DAY 19-20\nbank\nbus station\nhospital\nmuseum\npetrol station\nshop\nsports centre\nsupermarket\ntheatre\nguidebook\npostcard\nbeautiful\ncastle\nbusy\nDAY 21\nculture\ncountry\narticle\nnewspaper\nproject\nrestaurant\nstrawberry\ncustomer\ningredient\nbake\ncake\negg\nflour (unc. n.)\nrecipe",
+   "grammar": "1. Past simple: Negative and Questions",
+   "presentation": ""
+  },
+  {
+   "topic": "GEOGRAPHICAL FEATURES",
+   "from": 22,
+   "to": 24,
+   "vocabulary": "DAY 22-23\nfield\nhigh\nlake\nriver\nsnow\nwater\nrainy\nsnowy\nsunny\nScottish\nhide\nclouds\nstory\ngiant\nDAY 24\nhealthiest\nreport\ncountry\ninclude\nhealth problem\nlive\nreason\ndiet\nvegetable\nred meat\nexercise\nexpensive\nsailing\nfishing",
+   "grammar": "1. Past continuous",
+   "presentation": ""
+  },
+  {
+   "topic": "ANIMALS",
+   "from": 25,
+   "to": 30,
+   "vocabulary": "DAY 25-26\nbear\nchicken\nlion\nmonkey\nmouse\nrabbit\nget off\nlook after\nturn on\ndifferent ways\ndaily life\nsave\nmountains\nguide horse\nDAY 27\nseason\nhumid\nheavy rain\nfall\nclear\nmild\ncolorful\ntravel\nbuilding\ndelicious\npizza\nvegetable\nyucky\njuice\nDAY 30\ngenerous\nstable\nfeed\nslimy\ncalf\nhomework\nfirefighter\nfire station\nfire engine\nhelmet\ntruck\ncorner\nnotice\nabove",
+   "grammar": "1. Past simple and past continuous",
+   "presentation": ""
+  }
+ ]
+}

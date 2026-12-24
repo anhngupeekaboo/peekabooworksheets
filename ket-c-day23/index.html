@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KET C · Day 23 · Teacher Lesson – Ready for A2 Key (Test 4 &amp; Test 2) · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd43b;--y2:#ffe68a;--y3:#fff4c2;--y4:#fffbea;--deep:#7a4f00;--ink:#3a3245;--mute:#716a80;--pink:#ffe1ea;--pink2:#ff9fbd;--rose:#d94d7c;--mint:#dcf6ea;--mint2:#7fd6b0;--sky:#e1f0ff;--sky2:#7dbbf2;--lav:#efeaff;--ok:#1d8f4f;--okbg:#e2f6e9;--bad:#d23d5c;--badbg:#ffe8ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;color:var(--ink);font:600 17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#fff0a8 0,#fff8dc 260px,#fffdf7 100%);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
+.top{max-width:1100px;margin:0 auto;padding:22px 18px 8px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--y2);border-radius:999px;padding:5px 14px;font:800 13px/1 "Baloo 2",sans-serif;letter-spacing:.6px;color:var(--deep)}
+h1{font:800 clamp(26px,4vw,40px)/1.1 "Baloo 2",sans-serif;margin:10px 0 4px}
+.sub{margin:0;color:var(--mute);font-weight:600}
+.mascot{font-size:64px;line-height:1}
+nav.tabs{position:sticky;top:0;z-index:30;background:rgba(255,251,234,.95);backdrop-filter:blur(6px);border-bottom:2px solid var(--y2)}
+nav.tabs .in{max-width:1100px;margin:0 auto;padding:8px 14px;display:flex;gap:8px;overflow-x:auto}
+nav.tabs button{flex:0 0 auto;border:2px solid var(--y2);background:#fff;border-radius:999px;padding:8px 16px;font:800 15px/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+nav.tabs button.on{background:var(--y);border-color:#f2b705}
+.sub2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.sub2 button{border:2px dashed var(--y2);background:var(--y4);border-radius:12px;padding:6px 12px;font:800 14px/1.2 Nunito,sans-serif}
+.sub2 button.on{background:var(--y3);border-style:solid;border-color:#f2b705}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:2px solid var(--y2);border-radius:22px;padding:20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(201,150,0,.10)}
+.card h2{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card h3{font:800 19px/1.25 "Baloo 2",sans-serif;margin:16px 0 8px}
+.tag{background:var(--y);border-radius:10px;padding:2px 10px;font-size:15px}
+.rub{background:var(--y4);border:2px dashed var(--y2);border-radius:14px;padding:10px 14px;margin:0 0 14px;color:#5a4b2a}
+.rub p{margin:4px 0}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+/* vocab */
+.fc{display:grid;grid-template-columns:1fr;gap:12px;justify-items:center}
+.fcard{width:min(640px,100%);background:linear-gradient(160deg,#fff 0,#fff8d6 100%);border:3px solid var(--y);border-radius:26px;padding:26px 24px;text-align:center;position:relative;min-height:300px}
+.fcard .num{position:absolute;left:16px;top:12px;font:800 14px "Baloo 2";color:var(--mute)}
+.fcard .w{font:800 clamp(34px,6vw,52px)/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+.fcard .meta{color:var(--mute);margin:4px 0 12px}
+.fcard .df{font-size:20px;margin:6px 0}
+.fcard .vi{display:inline-block;background:var(--pink);border-radius:12px;padding:4px 14px;font-weight:800;color:#8a2347;margin:6px 0}
+.fcard .ex{font-style:italic;color:#4a4160;margin-top:10px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{text-decoration:none;color:var(--ink);display:inline-block;border:2px solid var(--y2);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
+.btn.p{background:var(--y);border-color:#f2b705}
+.btn.g{background:var(--mint);border-color:var(--mint2)}
+.btn:disabled{opacity:.45;cursor:default}
+.snd{border:0;background:var(--sky);border-radius:999px;width:38px;height:38px;font-size:18px;flex:0 0 auto}
+.snd.big{width:auto;height:auto;padding:6px 14px;font-size:15px;font-weight:800}
+.snd.play{background:var(--y)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+.tbl th{background:var(--y3);text-align:left;padding:8px;font:800 15px "Baloo 2"}
+.tbl td{border-top:1px solid #f3e7b8;padding:8px;vertical-align:top}
+.tbl tr.cur td{background:#fffbe3}
+.tw{overflow-x:auto}
+.sw{display:flex;align-items:center;gap:8px;font-weight:800}
+/* MCQ */
+.q{border:2px solid #f1e6bd;border-radius:18px;padding:14px;margin:0 0 14px;background:#fff}
+.q .qt{font-weight:800;margin:0 0 8px}
+.qn{display:inline-block;min-width:30px;height:30px;border-radius:50%;background:var(--y);text-align:center;line-height:30px;font:800 15px/30px "Baloo 2";margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid #eee2b8;background:var(--y4);border-radius:14px;padding:9px 12px;width:100%}
+.opt b.l{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--y2);text-align:center;line-height:24px}
+.opt:hover:not(:disabled){border-color:#f2b705}
+.opt.sel{border-color:var(--sky2);background:var(--sky)}
+.opt.ok{border-color:var(--mint2);background:var(--okbg)}
+.opt.ok b.l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{border-color:var(--pink2);background:var(--badbg)}
+.opt.no b.l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:10px;border-radius:14px;padding:10px 14px;background:var(--lav)}
+.fb.on{display:block}
+.fb .res{font-weight:900}
+.fb .res.ok{color:var(--ok)}.fb .res.no{color:var(--bad)}
+.score{display:inline-flex;gap:6px;align-items:center;background:var(--mint);border:2px solid var(--mint2);border-radius:999px;padding:4px 14px;font-weight:900}
+/* reading */
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.rq img{width:100%;max-width:460px;border-radius:12px;border:1px solid #eee;background:#fff;display:block;margin:0 auto}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--y2);background:#fff;font:800 16px "Baloo 2"}
+.dots button.on{background:var(--y);border-color:#f2b705}
+.dots button.ok{background:var(--okbg);border-color:var(--mint2)}
+.dots button.no{background:var(--badbg);border-color:var(--pink2)}
+.para{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.para th,.para td{border:1px solid #e6dcf5;padding:6px 8px;text-align:left}
+.para th{background:#f3eeff}
+/* pictures */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{border:2px solid #f1e6bd;border-radius:18px;padding:12px;background:#fff}
+.pcard img{width:100%;height:170px;object-fit:contain;display:block;margin:0 0 8px}
+.pcard .lab{font:800 14px "Baloo 2";color:var(--mute)}
+.lpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lpic{border:3px solid #eee2b8;border-radius:16px;background:#fff;padding:8px;text-align:center}
+.lpic img{width:100%;height:150px;object-fit:contain;display:block}
+.lpic b{display:block;font:800 18px "Baloo 2"}
+.lpic.sel{border-color:var(--sky2);background:var(--sky)}
+.lpic.ok{border-color:var(--ok);background:var(--okbg)}
+.lpic.no{border-color:var(--bad);background:var(--badbg)}
+.lpic:disabled{cursor:default}
+audio{width:100%;max-width:520px;height:40px;margin:4px 0 10px}
+.tr{background:#fffdf3;border:2px solid var(--y2);border-radius:14px;padding:10px 14px;margin-top:10px}
+.tr p{margin:4px 0}
+.tr .sp{display:inline-block;min-width:22px;font-weight:900;color:var(--deep)}
+mark.k{background:#ffe066;padding:0 3px;border-radius:4px;font-weight:800}
+mark.x{background:#ffd9e4;color:#a1284f;padding:0 3px;border-radius:4px;text-decoration:line-through;text-decoration-thickness:1px}
+.legend{font-size:14px;color:var(--mute)}
+/* dictation */
+.dline{margin:6px 0;line-height:2.2}
+.dline .sp{font-weight:900;color:var(--deep);margin-right:6px}
+.gap{width:120px;border:0;border-bottom:2.5px solid #d8b83a;background:#fffbe6;border-radius:6px 6px 0 0;padding:2px 6px;font:800 17px Nunito,sans-serif;color:#2b4fa0;text-align:center}
+.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.fix{font-size:14px;color:var(--ok);font-weight:900;margin-left:4px}
+.task{background:#fff;border:2px solid #c9dcf3;border-radius:14px;padding:14px 18px}
+.task h4{margin:0 0 4px;font:800 18px "Baloo 2";color:#4a79b8}
+.task ul{margin:4px 0 8px}
+.emailbox{border:2px solid #c9dcf3;border-radius:10px;margin-top:10px;overflow:hidden}
+.emailbox .hd{background:#c9dcf3;color:#fff;font-weight:900;padding:2px 10px}
+.emailbox .row{display:flex;gap:10px;padding:6px 10px;align-items:center}
+.emailbox .row span{display:inline-block;width:52px;font-weight:900}
+.emailbox .row i{flex:1;border:1.5px solid #888;height:24px;border-radius:3px}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}
+@media (max-width:760px){.rq{grid-template-columns:1fr}.lpic img{height:100px}.mascot{display:none}body{font-size:16px}.card{padding:14px}}
+
+.rp2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.texts{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+.ptext{display:grid;grid-template-columns:110px 1fr;gap:12px;border:2px solid #f1e6bd;border-radius:18px;padding:12px;margin:0 0 12px;background:#fff}
+.ptext img{width:110px;height:110px;object-fit:cover;border-radius:14px}
+.ptext h4{margin:0 0 4px;font:800 20px "Baloo 2";color:#d9472b;letter-spacing:.5px}
+.ptext p{margin:0 0 6px;font-size:16px}
+.ptitle{text-align:center;font:800 20px "Baloo 2";color:#5b8fd6;margin:0 0 10px}
+.mq{border:2px solid #f1e6bd;border-radius:16px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.mq .qt{margin:0 0 8px}
+.mopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mopt{border:2px solid #eee2b8;background:var(--y4);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800}
+.mopt img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.mopt b{font:800 15px "Baloo 2"}
+.mopt.ok{border-color:var(--ok);background:var(--okbg)}.mopt.no{border-color:var(--bad);background:var(--badbg)}
+.mopt:disabled{cursor:default}
+mark.ev{background:#c8f0d8;border-radius:4px;padding:0 2px}
+.form{border:2px solid #444;border-radius:6px;background:#fff;padding:16px 20px;max-width:640px;margin:10px auto}
+.form h4{text-align:center;font:900 18px Nunito;margin:0 0 12px;letter-spacing:.3px}
+.frow{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center;padding:6px 0}
+.frow .v{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.frow i{font-style:italic}
+.fin{width:150px;border:0;border-bottom:2.5px solid #d8b83a;background:#fffbe6;border-radius:6px 6px 0 0;padding:3px 6px;font:800 17px Nunito,sans-serif;color:#2b4fa0;text-align:center}
+.fin.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.fin.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.photo{max-width:640px;width:100%;border-radius:12px;display:block;margin:10px auto}
+sup.g{font-weight:900;color:var(--ok);margin-left:2px}
+.notes p{margin:6px 0}
+.wpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.wpics figure{margin:0;border:2px solid #c9dcf3;border-radius:12px;padding:6px;background:#fff;text-align:center}
+.wpics img{width:100%;display:block}
+.wpics figcaption{font:800 14px "Baloo 2";color:#4a79b8}
+.ptxt{border:2px solid #f1e6bd;border-radius:18px;padding:12px;margin:0 0 12px;background:#fffdf3;display:grid;grid-template-columns:110px 1fr;gap:12px}
+.ptxt img{width:110px;height:110px;object-fit:cover;border-radius:14px}
+@media (max-width:860px){.rp2{grid-template-columns:1fr}.texts{position:static;max-height:none}}
+@media (max-width:560px){.ptext,.ptxt{grid-template-columns:1fr}.ptext img,.ptxt img{width:90px;height:90px}.frow{grid-template-columns:1fr}.wpics{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<style>
+.r3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.r3 .art{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;border:2px solid #444;border-radius:6px;background:#fff;padding:16px 20px}
+.r3 .art h4{text-align:center;font:700 22px Georgia,serif;margin:0}.r3 .art .by{text-align:center;font-style:italic;font-family:Georgia,serif;margin:0 0 10px}
+.r3 .art p{font-family:Georgia,serif;font-size:17px;line-height:1.6;margin:0 0 12px}
+.r3 .art img{width:100%;border-radius:8px;display:block;margin-top:6px}
+.ptxt.full{grid-template-columns:1fr}
+.ptxt.full p{font-family:Georgia,serif;margin:0}
+@media (max-width:860px){.r3{grid-template-columns:1fr}.r3 .art{position:static;max-height:none}}
+</style>
+<header class="top"><div><span class="brand">🐰 PEEKABOO · KET C · DAY 23 · TEACHER LESSON</span><h1>Reading Part 3 · Listening Part 3 · Writing Part 6</h1><p class="sub">Nguồn: <b>Ready for A2 Key for Schools</b> – Test 4 (Reading Part 3 tr. 72–73, Listening Part 3 tr. 81, Track 18) · Test 2 (Writing Part 6, tr. 36)</p></div><div class="mascot" aria-hidden="true">🐣</div></header>
+<nav class="tabs" aria-label="Các phần bài học"><div class="in">
+<button class="on" data-t="vocab">1 · Vocabulary</button>
+<button data-t="reading">2 · Reading Part 3</button>
+<button data-t="listening">3 · Listening Part 3</button>
+<button data-t="writing">4 · Writing Part 6</button>
+</div></nav>
+<main>
+<section class="panel on" id="vocab">
+<div class="card"><h2><span class="tag">1</span> Vocabulary – 20 từ trong Test 4 (Reading Part 3 + Listening Part 3)</h2>
+<div class="rub"><p>🔊 Giọng đọc <b>en-US-JennyNeural</b>, tốc độ bình thường. Khi chuyển thẻ (nút <b>Tiếp →</b> hoặc phím ←/→), máy <b>tự động đọc từ + định nghĩa</b>. Nút <b>▶ Phát tự động</b> đọc lần lượt cả 20 từ.</p><p>Lưu ý: trình duyệt chỉ cho phát âm thanh sau lần bấm đầu tiên trên trang.</p></div>
+<div class="fc"><div class="fcard" id="fc" aria-live="polite"></div>
+<div class="ctrls"><button class="btn" id="vprev">← Trước</button><button class="snd big" id="vw">🔊 Từ</button><button class="snd big" id="vd">📖 Định nghĩa</button><button class="snd big" id="ve">💬 Ví dụ</button><button class="btn p" id="vnext">Tiếp →</button></div>
+<div class="ctrls"><label class="sw"><input type="checkbox" id="vauto" checked> Tự động phát khi chuyển thẻ</label><button class="btn g" id="vall">▶ Phát tự động cả 20 từ</button></div></div>
+<h3>Bảng từ vựng</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>#</th><th>Word</th><th>IPA</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Audio</th></tr></thead><tbody id="vt"></tbody></table></div>
+</div></section>
+
+<section class="panel" id="reading">
+<div class="card"><h2><span class="tag">2</span> Reading Part 3 · Questions 14 – 18 (Test 4)</h2>
+<div class="sub2"><button class="on" data-s="rpA">2.1 Pre-reading · Synonym &amp; paraphrase</button><button data-s="rpB">2.2 Reading (đề gốc)</button><button data-s="rpC">2.3 Post-reading · Từng đoạn</button></div>
+<div class="subp" id="rpA">
+<div class="rub"><p>🔍 12 câu: nhận ra <b>cách diễn đạt khác</b> (synonym / paraphrase) giữa bài đọc và câu hỏi, và các <b>bẫy</b> thường gặp. Làm trước khi đọc đề.</p></div>
+<p><span class="score">Điểm: <span id="prescore">0 / 12</span></span></p>
+<div id="preq"></div>
+</div>
+<div class="subp" id="rpB" style="display:none">
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p>Chọn A, B hoặc C. Sau khi chọn, hệ thống hiện <b>đáp án đúng</b>, <b>giải thích</b>, bảng <b>synonym / paraphrase</b> và <mark class="ev">tô xanh câu chứa đáp án</mark> trong bài.</p><p>💡 Mẹo Part 3: câu hỏi đi <b>theo thứ tự</b> bài đọc – mỗi đoạn thường có 1 câu hỏi.</p></div>
+<p><span class="score">Điểm: <span id="rscore">0 / 5</span></span></p>
+<div class="r3"><div class="art"><h4>A VISIT TO FLORENCE</h4><p class="by">by Jamal Mohamed, age 12</p><div id="rtext"></div><img src="img/r3.jpg" alt="Ponte Vecchio, Florence"></div><div id="rqs"></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 4 · Paper 1 Reading and Writing · Part 3 · pp. 72–73</p>
+</div>
+<div class="subp" id="rpC" style="display:none">
+<div class="rub"><p>📖 Đọc lại từng đoạn và trả lời câu hỏi hiểu nội dung (15 câu).</p></div>
+<p><span class="score">Điểm: <span id="postscore">0 / 15</span></span></p>
+<div id="postq"></div>
+</div>
+</div></section>
+
+<section class="panel" id="listening">
+<div class="card"><h2><span class="tag">3</span> Listening Part 3 · Questions 11 – 15 (Test 4)</h2>
+<div class="sub2"><button class="on" data-s="lpA">3.1 Pre-listening · Phân tích câu hỏi</button><button data-s="lpB">3.2 Listening (đề gốc)</button><button data-s="lpC">3.3 Post · Dictation</button></div>
+<div class="subp" id="lpA">
+<div class="rub"><p>🧠 Đọc câu hỏi trước khi nghe: xác định <b>từ khóa</b>, <b>thì</b> của câu hỏi và các <b>bẫy</b> (but, actually, I'm not sure, I wanted to…). Mẹo: không chọn ngay khi nghe thấy từ khóa – nghe đến thông tin được <b>xác nhận cuối cùng</b>. 10 câu trắc nghiệm.</p></div>
+<p><span class="score">Điểm: <span id="prelscore">0 / 10</span></span></p>
+<div id="prelq"></div>
+</div>
+<div class="subp" id="lpB" style="display:none">
+<div class="rub"><p><b>For each question, choose the correct answer.</b></p><p>You will hear Carol and her friend Richard talk about a film they have seen. (Track 18 – nghe 2 lần như đề thi)</p><p>Chọn đáp án cho cả 5 câu rồi bấm <b>Submit</b> để xem đáp án, giải thích và transcript có highlight.</p></div>
+<audio controls preload="none" src="audio/full.mp3"></audio>
+<div id="lq"></div>
+<div class="ctrls" style="justify-content:flex-start"><button class="btn p" id="lsub">📤 Submit</button><button class="btn" id="lreset">↺ Làm lại</button><span class="score">Điểm: <span id="lscore">– / 5</span></span><span id="lwarn" style="color:var(--bad);font-weight:800"></span></div>
+<div id="lres" style="display:none">
+<p class="legend">Chú thích transcript: <mark class="k">đáp án</mark> · <mark class="x">thông tin gây nhiễu (distractor)</mark></p>
+<div class="tr" id="ltr"></div>
+</div>
+<p class="src">Ready for A2 Key for Schools · Test 4 · Paper 2 Listening · Part 3 · p. 81 · Track 18</p>
+</div>
+<div class="subp" id="lpC" style="display:none">
+<div class="rub"><p>✍️ Nghe lại từng đoạn và điền từ còn thiếu. 4 đoạn × 5 chỗ trống = <b>20 chỗ trống</b>. Bấm <b>Kiểm tra</b> để chấm, <b>Hiện đáp án</b> để xem từ đúng.</p></div>
+<p><span class="score">Tổng: <span id="dscore">0 / 20</span></span></p>
+<div id="dict"></div>
+<div class="ctrls" style="justify-content:flex-start"><button class="btn p" id="dall">✔ Kiểm tra tất cả</button><button class="btn" id="dreset">↺ Xóa và làm lại</button></div>
+</div>
+</div></section>
+
+<section class="panel" id="writing">
+<div class="card"><h2><span class="tag">4</span> Writing Part 6 · Question 31 (Test 2) <span class="score">Điểm: <span id="wscore">0 / 15</span></span></h2>
+<div class="task"><h4>Writing – Part 6 · Question 31</h4><p>You want to go to the cinema on Sunday with your English friend, Sam.<br>Write an email to Sam.</p><p>In your email:</p><ul><li>ask Sam to go to the cinema with you on Sunday</li><li>say what type of film you want to see</li><li>say what time you will meet</li></ul><p>Write <b>25 words</b> or more.</p>
+<div class="emailbox"><div class="hd">EMAIL</div><div class="row"><span>From:</span><i></i></div><div class="row"><span>To:</span><i></i></div></div></div>
+<p class="src">Ready for A2 Key for Schools · Test 2 · Paper 1 Reading and Writing · p. 36</p>
+<div class="rub" style="margin-top:14px"><p>🧩 Read the task and answer 15 questions before you write: <b>A</b> – understanding the task · <b>B</b> – answering each point · <b>C</b> – email layout. (Giải thích đáp án bằng tiếng Việt.)</p></div>
+<div id="wq"></div>
+</div></section>
+<div class="card"><h2><span class="tag">📄</span> Handout (DOCX · A4)</h2><div class="ctrls" style="justify-content:flex-start"><a class="btn" href="handouts/KET-C-Day23_Handout-1_Writing-Part6_Test2.docx" download>1 · Writing Part 6 – Test 2</a><a class="btn" href="handouts/KET-C-Day23_Handout-2_Test5_Reading-Listening-Part3.docx" download>2 · Test 5 – Reading &amp; Listening Part 3</a><a class="btn" href="handouts/KET-C-Day23_Handout-3_Dictation_Test4.docx" download>3 · Dictation – Test 4</a></div><div class="ctrls" style="justify-content:flex-start;margin-top:10px"><span class="sw">🎧 Audio handout Test 5 (Track 23):</span><audio controls preload="none" src="audio/test5.mp3"></audio></div></div>
+<p class="foot">🐰 PEEKABOO ENGLISH CENTER · KET C · Day 23</p>
+</main>
+<script>
+const D={"vocab": [{"w": "abroad", "p": "adverb", "ipa": "/əˈbrɔːd/", "df": "in or to a foreign country", "vi": "ở nước ngoài, ra nước ngoài", "ex": "I often travel abroad with my parents."}, {"w": "painter", "p": "noun", "ipa": "/ˈpeɪntə(r)/", "df": "a person who paints pictures", "vi": "họa sĩ", "ex": "They're both painters so they really enjoy visiting museums."}, {"w": "museum", "p": "noun", "ipa": "/mjuˈziːəm/", "df": "a building where you can look at old, important or interesting things", "vi": "bảo tàng", "ex": "On the first day we went to the Uffizi Museum."}, {"w": "sightseeing", "p": "noun", "ipa": "/ˈsaɪtsiːɪŋ/", "df": "visiting interesting places as a tourist", "vi": "đi tham quan", "ex": "The lady who took us sightseeing was my father's art teacher."}, {"w": "interesting facts", "p": "noun", "ipa": "/ˈɪntrəstɪŋ fækts/", "df": "true pieces of information that people want to know", "vi": "những điều thú vị", "ex": "She knows a lot of interesting facts about the city."}, {"w": "painting", "p": "noun", "ipa": "/ˈpeɪntɪŋ/", "df": "a picture that someone has painted", "vi": "bức tranh", "ex": "There were a lot of beautiful paintings."}, {"w": "frightened", "p": "adjective", "ipa": "/ˈfraɪtnd/", "df": "afraid or scared", "vi": "sợ hãi", "ex": "I was a bit frightened when I saw Caravaggio's Medusa."}, {"w": "snake", "p": "noun", "ipa": "/sneɪk/", "df": "a long animal with no legs that moves along the ground", "vi": "con rắn", "ex": "This painting shows the head of a woman whose hair is actually snakes!"}, {"w": "cry", "p": "verb", "ipa": "/kraɪ/", "df": "to have tears coming from your eyes because you are sad or afraid", "vi": "khóc", "ex": "My little brother started crying when he saw it."}, {"w": "fortunately", "p": "adverb", "ipa": "/ˈfɔːtʃənətli/", "df": "luckily; used to say that something good happened", "vi": "may mắn thay", "ex": "Fortunately, it was sunny all the time."}, {"w": "city centre", "p": "noun", "ipa": "/ˌsɪti ˈsentə(r)/", "df": "the main part of a city, where the shops and important buildings are", "vi": "trung tâm thành phố", "ex": "We visited several wonderful buildings in the city centre."}, {"w": "bridge", "p": "noun", "ipa": "/brɪdʒ/", "df": "a structure that goes over a river or road so people can cross it", "vi": "cây cầu", "ex": "There are a lot of nice bridges."}, {"w": "amazing", "p": "adjective", "ipa": "/əˈmeɪzɪŋ/", "df": "very surprising and very good", "vi": "tuyệt vời, đáng kinh ngạc", "ex": "Ponte Vecchio is amazing because it's got real shops on it."}, {"w": "it's a shame", "p": "phrase", "ipa": "/ɪts ə ʃeɪm/", "df": "used to say that you are sorry about something", "vi": "thật đáng tiếc", "ex": "It's a shame we only stayed there for four days."}, {"w": "miss", "p": "verb", "ipa": "/mɪs/", "df": "to not see or do something that you wanted to", "vi": "bỏ lỡ", "ex": "We'll have time to visit what we missed."}, {"w": "history", "p": "noun", "ipa": "/ˈhɪstri/", "df": "the study of things that happened in the past", "vi": "lịch sử", "ex": "I don't usually enjoy watching films about history."}, {"w": "boring", "p": "adjective", "ipa": "/ˈbɔːrɪŋ/", "df": "not interesting", "vi": "nhàm chán", "ex": "I think they're boring."}, {"w": "actor", "p": "noun", "ipa": "/ˈæktə(r)/", "df": "a person who acts in films or plays", "vi": "diễn viên", "ex": "The actors were really good."}, {"w": "photography", "p": "noun", "ipa": "/fəˈtɒɡrəfi/", "df": "the way a film is filmed; the art of taking photos", "vi": "phần quay phim, nhiếp ảnh", "ex": "What I liked best was the photography."}, {"w": "horror film", "p": "noun", "ipa": "/ˈhɒrə fɪlm/", "df": "a film that is made to frighten people", "vi": "phim kinh dị", "ex": "Horror films are too scary!"}], "text": ["I often travel abroad with my parents. They're both painters so they really enjoy visiting museums all over the world. Last summer we went to Italy. We visited a lot of beautiful cities but the one I liked best was Florence. The lady who took us sightseeing was my father's art teacher. She's lived in Florence for over 30 years so she knows a lot of interesting facts about the city.", "Florence has a lot of things to see. On the first day we went to the Uffizi Museum. There were a lot of beautiful paintings, but I was a bit frightened when I saw Caravaggio's Medusa. This painting shows the head of a woman whose hair is actually snakes! My little brother started crying when he saw it, so we had to leave the room!", "We spent the next three days walking around the town. Fortunately, it was sunny all the time, so we visited several wonderful buildings in the city centre and had a nice walk along the Arno river. There are a lot of nice bridges, but one of the oldest ones, Ponte Vecchio, is amazing because it's got real shops on it.", "I never thought I would find Florence so interesting. It's a shame we only stayed there for four days, so we weren't able to see that much. However, my parents have decided we'll go back. We're going to spend a few weeks there next time so we'll have time to visit what we missed."], "pre": [{"q": "Question 14 asks: <b>They are interested in art.</b> Which phrase in the text means the same?", "o": ["They're both painters so they really enjoy visiting museums", "We visited a lot of beautiful cities", "The lady who took us sightseeing"], "a": 0, "ex": "<i>painters</i> (họa sĩ) + <i>enjoy visiting museums</i> → bố mẹ <b>quan tâm đến nghệ thuật</b> = <i>interested in art</i>."}, {"q": "<b>\"I was a bit frightened\"</b> means I was…", "o": ["a bit bored", "a bit scared", "a bit tired"], "a": 1, "ex": "<i>frightened</i> = <i>scared</i> = sợ hãi."}, {"q": "Question 15 option C says <b>Jamal's little brother was upset</b>. Which phrase in the text means the same?", "o": ["My little brother started crying", "My little brother saw snakes", "My little brother left the museum"], "a": 0, "ex": "<i>started crying</i> (bắt đầu khóc) → em trai <b>buồn / hoảng</b> = <i>upset</i>."}, {"q": "<b>\"so we had to leave the room\"</b> tells us…", "o": ["what Jamal liked", "why they went to Florence", "what happened because of the brother"], "a": 2, "ex": "<i>so</i> = vì vậy → chỉ <b>kết quả</b>: em khóc <b>nên</b> cả nhà phải rời phòng."}, {"q": "Question 16 asks: <b>What did Jamal and his family do in the following days?</b> Which phrase means <b>in the following days</b>?", "o": ["On the first day", "We spent the next three days", "next time"], "a": 1, "ex": "<i>the following days</i> = những ngày tiếp theo = <i>the next three days</i>."}, {"q": "<b>\"walking around the town\"</b> and <b>\"visited several wonderful buildings\"</b> together mean…", "o": ["sightseeing", "shopping", "sunbathing"], "a": 0, "ex": "Đi bộ quanh thị trấn, tham quan các tòa nhà đẹp = <b>sightseeing</b> (đi tham quan)."}, {"q": "<b>\"Fortunately, it was sunny\"</b> – does this mean they <b>went sunbathing</b>?", "o": ["Yes – sunny means sunbathing.", "No – it only tells us about the weather.", "Yes – they sat by the river all day."], "a": 1, "ex": "Đây là <b>bẫy</b>: <i>sunny</i> chỉ nói thời tiết đẹp. Bài không nói họ <i>sunbathing</i> (tắm nắng)."}, {"q": "<b>\"it's got real shops on it\"</b> means…", "o": ["it sells things to tourists", "it has buildings (shops) on it", "it is near a shopping centre"], "a": 1, "ex": "<i>has got shops on it</i> → trên cầu có <b>các cửa hàng (tòa nhà)</b> = <i>it has buildings on it</i>."}, {"q": "<b>\"one of the oldest ones\"</b> means Ponte Vecchio is…", "o": ["the oldest bridge", "one of several very old bridges", "a new bridge"], "a": 1, "ex": "<i>one of the oldest</i> = <b>một trong những</b> cây cầu cổ nhất – <b>không phải</b> cổ nhất. Bẫy của đáp án A câu 17."}, {"q": "<b>\"It's a shame we only stayed there for four days\"</b> means Jamal…", "o": ["is sorry the trip was short", "thinks the trip was boring", "wants to stay at home"], "a": 0, "ex": "<i>It's a shame</i> = thật tiếc; <i>only four days</i> = ngắn → <b>sorry that it was so short</b>."}, {"q": "<b>\"I never thought I would find Florence so interesting\"</b> means…", "o": ["Florence was boring", "Florence was more interesting than he expected", "He didn't want to go to Florence"], "a": 1, "ex": "Cậu ấy <b>không ngờ</b> Florence lại thú vị đến vậy → thú vị hơn mong đợi. Không phải <i>boring</i>."}, {"q": "<b>\"my parents have decided we'll go back\"</b> means…", "o": ["they will visit Florence again", "they will go home early", "they miss Florence"], "a": 0, "ex": "<i>go back</i> = quay lại (Florence) lần nữa."}], "rq": [{"n": 14, "q": "Why did Jamal's parents decide to visit Italy?", "o": ["They wanted to visit beautiful cities.", "They are interested in art.", "They wanted to see his father's art teacher."], "a": 1, "why": "Đoạn 1: <i>They're both <b>painters</b> so they really <b>enjoy visiting museums</b> all over the world.</i> → bố mẹ thích nghệ thuật.", "wrong": ["A sai: <i>beautiful cities</i> có trong bài nhưng đó là việc họ làm ở Ý, không phải lý do đi.", "C sai: cô giáo dạy vẽ chỉ là người <i>dẫn họ đi tham quan</i>, không phải lý do đến Ý."], "para": [["painters … enjoy visiting museums", "interested in art"]], "ev": ["They're both painters so they really enjoy visiting museums all over the world."]}, {"n": 15, "q": "Why did Jamal and his family leave the Uffizi Museum?", "o": ["Jamal was frightened by a picture.", "There were some snakes in the museum.", "Jamal's little brother was upset."], "a": 2, "why": "Đoạn 2: <i>My little brother <b>started crying</b> when he saw it, <b>so we had to leave the room</b>!</i>", "wrong": ["A sai: Jamal có <i>a bit frightened</i> nhưng không phải lý do cả nhà rời đi.", "B sai: con rắn chỉ là <b>tóc trong bức tranh</b>, không có rắn thật trong bảo tàng."], "para": [["started crying", "was upset"], ["had to leave the room", "leave the Uffizi Museum"]], "ev": ["My little brother started crying when he saw it, so we had to leave the room!"]}, {"n": 16, "q": "What did Jamal and his family do in the following days?", "o": ["They went sightseeing.", "They went shopping.", "They went sunbathing by the river."], "a": 0, "why": "Đoạn 3: <i>We spent the next three days <b>walking around the town</b> … we <b>visited several wonderful buildings</b> … and had a nice walk along the Arno river.</i> → đi tham quan.", "wrong": ["B sai: <i>shops</i> chỉ xuất hiện khi tả cầu Ponte Vecchio, không nói họ đi mua sắm.", "C sai: <i>sunny</i> và <i>river</i> có trong bài nhưng họ <b>đi dạo</b> dọc sông, không tắm nắng."], "para": [["the next three days", "the following days"], ["walking around the town, visited buildings", "went sightseeing"]], "ev": ["We spent the next three days walking around the town.", "so we visited several wonderful buildings in the city centre and had a nice walk along the Arno river."]}, {"n": 17, "q": "Why is Ponte Vecchio so special?", "o": ["because it's the oldest bridge", "because it's more beautiful than the other bridges", "because it has buildings on it"], "a": 2, "why": "Đoạn 3: <i>Ponte Vecchio, is amazing <b>because it's got real shops on it</b>.</i> → shops = buildings.", "wrong": ["A sai: <i>one of the oldest ones</i> = một trong những cây cầu cổ nhất, không phải cổ nhất.", "B sai: bài nói có nhiều cầu đẹp (<i>a lot of nice bridges</i>) nhưng không so sánh cầu nào đẹp hơn."], "para": [["amazing", "special"], ["it's got real shops on it", "it has buildings on it"]], "ev": ["There are a lot of nice bridges, but one of the oldest ones, Ponte Vecchio, is amazing because it's got real shops on it."]}, {"n": 18, "q": "What does Jamal say about his trip?", "o": ["He thought it was a bit boring.", "He is sorry that it was so short.", "He's sad because he misses Florence."], "a": 1, "why": "Đoạn 4: <i><b>It's a shame</b> we <b>only</b> stayed there for <b>four days</b>, so we weren't able to see that much.</i>", "wrong": ["A sai: ngược lại, Jamal thấy Florence <i>so interesting</i>.", "C sai: bài không nói Jamal nhớ Florence; <i>missed</i> ở cuối bài nghĩa là <b>bỏ lỡ</b> (những chỗ chưa xem)."], "para": [["It's a shame", "He is sorry"], ["only stayed there for four days", "it was so short"]], "ev": ["It's a shame we only stayed there for four days, so we weren't able to see that much."]}], "post": [{"title": "Paragraph 1 · Jamal's family", "items": [{"q": "Who does Jamal often travel abroad with?", "o": ["his friends", "his parents", "his art teacher"], "a": 1, "ex": "<i>I often travel abroad with <b>my parents</b>.</i>"}, {"q": "What are Jamal's parents' jobs?", "o": ["They are teachers.", "They are painters.", "They are tour guides."], "a": 1, "ex": "<i>They're both <b>painters</b>.</i>"}, {"q": "When did they go to Italy?", "o": ["last summer", "last winter", "last month"], "a": 0, "ex": "<i><b>Last summer</b> we went to Italy.</i>"}, {"q": "Which city did Jamal like best?", "o": ["Rome", "Venice", "Florence"], "a": 2, "ex": "<i>the one I liked best was <b>Florence</b>.</i>"}]}, {"title": "Paragraph 2 · The Uffizi Museum", "items": [{"q": "Where did they go on the first day?", "o": ["to the Uffizi Museum", "to Ponte Vecchio", "to the Arno river"], "a": 0, "ex": "<i>On the first day we went to <b>the Uffizi Museum</b>.</i>"}, {"q": "What is strange about the woman in Caravaggio's Medusa?", "o": ["She has no head.", "Her hair is snakes.", "She is crying."], "a": 1, "ex": "<i>a woman whose <b>hair is actually snakes</b>!</i>"}, {"q": "How did Jamal feel when he saw the painting?", "o": ["a bit frightened", "very happy", "bored"], "a": 0, "ex": "<i>I was <b>a bit frightened</b>.</i>"}, {"q": "What did his little brother do?", "o": ["He laughed.", "He started crying.", "He ran out of the museum alone."], "a": 1, "ex": "<i>My little brother <b>started crying</b>.</i>"}]}, {"title": "Paragraph 3 · The next three days", "items": [{"q": "What was the weather like?", "o": ["rainy", "sunny all the time", "cold and windy"], "a": 1, "ex": "<i>Fortunately, it was <b>sunny all the time</b>.</i>"}, {"q": "Where did they have a nice walk?", "o": ["along the Arno river", "in a park", "on the beach"], "a": 0, "ex": "<i>had a nice walk <b>along the Arno river</b>.</i>"}, {"q": "What is on Ponte Vecchio?", "o": ["restaurants", "real shops", "museums"], "a": 1, "ex": "<i>it's got <b>real shops</b> on it.</i>"}]}, {"title": "Paragraph 4 · The end of the trip", "items": [{"q": "How long did they stay in Florence?", "o": ["three days", "four days", "a few weeks"], "a": 1, "ex": "<i>we only stayed there for <b>four days</b>.</i> (3 ngày đi dạo là sau ngày đầu tiên.)"}, {"q": "What have Jamal's parents decided?", "o": ["to go back to Florence", "to move to Florence", "to visit Rome next time"], "a": 0, "ex": "<i>my parents have decided <b>we'll go back</b>.</i>"}, {"q": "How long will they stay next time?", "o": ["four days", "a weekend", "a few weeks"], "a": 2, "ex": "<i>We're going to spend <b>a few weeks</b> there next time.</i>"}, {"q": "Why do they want to stay longer next time?", "o": ["to visit what they missed", "to learn Italian", "to see the art teacher every day"], "a": 0, "ex": "<i>so we'll have time to <b>visit what we missed</b>.</i>"}]}], "prel": [{"q": "Question 11: <b>What do Carol and Richard <u>both</u> think about the film?</b> What must you listen for?", "o": ["what only Carol thinks", "an opinion that both people agree with", "the name of the film"], "a": 1, "ex": "<i>both</i> = cả hai → tìm ý kiến <b>cả hai</b> đều đồng ý. Ý kiến chỉ của một người là bẫy."}, {"q": "In Question 11, which phrase shows that someone <b>agrees</b>?", "o": ["I'm not so sure…", "I agree with you.", "Actually, …"], "a": 1, "ex": "<i>I agree with you</i> = tôi đồng ý. Còn <i>I'm not so sure / Actually</i> báo hiệu <b>không đồng ý</b>."}, {"q": "Question 12: <b>What is Carol doing <u>next</u>?</b> Which tense / time should you listen for?", "o": ["what she did before the film", "what she is doing right after the film (now)", "what she is doing next week"], "a": 1, "ex": "<i>next</i> = ngay sau đây. Cẩn thận: <i>tomorrow morning</i> là chuyện <b>ngày mai</b>, không phải <i>next</i>."}, {"q": "In Question 12, Carol says <b>\"I wanted to meet my friends\"</b>. What does <b>wanted</b> tell you?", "o": ["She will meet them.", "It was her plan, but now she can't.", "She met them yesterday."], "a": 1, "ex": "<i>I wanted to … but …</i> = đã muốn nhưng <b>không làm được</b> → bẫy đáp án C."}, {"q": "Question 13 asks about <b>the length</b> of the film. Which words will you probably hear?", "o": ["long / short / hours", "funny / scary", "actors / photography"], "a": 0, "ex": "<i>length</i> = độ dài → nghe <i>long, short, two and a half hours</i>."}, {"q": "Question 13 is about <b>Richard's</b> opinion. Why must you be careful?", "o": ["Carol may give a different opinion first.", "Richard doesn't speak.", "The answer is always A."], "a": 0, "ex": "Carol nói <i>It was a bit long</i> trước – đó là ý của <b>Carol</b>. Phải nghe Richard trả lời."}, {"q": "Question 14: <b>Carol and Richard agree that…</b> Option A says <b>the film taught them something</b>. Which phrase could mean the same?", "o": ["we've learnt something useful", "it was a bit long", "horror films are too scary"], "a": 0, "ex": "<i>learnt something useful</i> = <i>taught them something</i> (paraphrase)."}, {"q": "Question 15: <b>Which film are they going to see <u>next time</u>?</b> What should you listen for?", "o": ["the film they saw today", "the final decision at the end", "the first idea someone says"], "a": 1, "ex": "Người nói thường đưa vài gợi ý rồi mới <b>chốt</b>. Đáp án là quyết định <b>cuối cùng</b>."}, {"q": "In Question 15, which phrase shows the <b>final decision</b>?", "o": ["There's a film about Queen Victoria…", "Why not watch a horror or a comedy?", "Let's go see something funny."], "a": 2, "ex": "<i>Let's …</i> = chúng ta hãy… → quyết định cuối. <i>something funny</i> = <b>a comedy</b>."}, {"q": "<b>\"I'm not into historical films\"</b> means…", "o": ["I love films about history.", "I don't like films about history.", "I am in a history film."], "a": 1, "ex": "<i>be (not) into something</i> = (không) thích cái gì."}], "lq": [{"n": 11, "q": "What do Carol and Richard both think about the film?", "o": ["The actors were good.", "It was very interesting.", "They liked the photography."], "a": 1, "note": "Richard: <i>this time I found it <b>quite interesting</b></i> – Carol: <i><b>I agree with you</b></i>. ❌ A: chỉ Carol thích diễn viên, Richard nói <i>I'm not so sure</i>. ❌ C: chỉ Richard thích <i>photography</i>."}, {"n": 12, "q": "What is Carol doing next?", "o": ["She's going home.", "She's leaving for Cork.", "She's going to meet her friends."], "a": 0, "note": "Carol: <i>it's already 6 and <b>I have to go home now</b></i>. ❌ B: đi Cork là <b>sáng mai</b>. ❌ C: <i>I <b>wanted</b> to meet my friends</i> – muốn nhưng không đi được."}, {"n": 13, "q": "What does Richard think about the length of the film?", "o": ["The film was too long.", "The film was too short.", "The film wasn't too long or too short."], "a": 2, "note": "Richard: <i>it was <b>only</b> 2 and a half hours long. A film about the life of a queen <b>can't be shorter than that</b></i> → vừa đủ. ❌ A: <i>a bit long</i> là ý của Carol."}, {"n": 14, "q": "Carol and Richard agree that", "o": ["the film taught them something.", "they didn't know anything about the history.", "they didn't learn anything new."], "a": 0, "note": "Carol: <i>At least <b>we've learnt something useful</b></i> – Richard: <i>Yes, it will help us with the history test</i>. ❌ C: ngược nghĩa."}, {"n": 15, "q": "Which film are Carol and Richard going to see next time?", "o": ["another film about history", "a horror film", "a comedy"], "a": 2, "note": "Carol: <i>Horror films are too scary! <b>Let's go see something funny</b></i> → comedy. ❌ A: Richard <i>not into historical films</i>. ❌ B: Carol nói phim kinh dị <i>too scary</i>."}], "tr": [["Carol", "How did you like the film?"], ["Richard", "Well, I don't usually enjoy watching films about history, I think they're boring. But this time I found it {k:quite interesting|11}."], ["Carol", "{k:I agree with you|11}. I suppose it was because {x:the actors were really good}. I loved them, especially the girl playing young Queen Elizabeth."], ["Richard", "I'm not so sure… actually, what I liked best was {x:the photography}."], ["Carol", "It was {x:a bit long}. {x:I wanted to meet my friends} after the movie, but it's already 6 and {k:I have to go home now|12}. I'm going to {x:Cork tomorrow morning}."], ["Richard", "But it was {k:only 2 and a half hours long|13}. A film about the life of a queen {k:can't be shorter than that|13}!"], ["Carol", "Maybe you're right. At least {k:we've learnt something useful|14}. We're studying the life of Queen Elizabeth at school."], ["Richard", "Yes, {k:it will help us with the history test|14} we've got next week."], ["Carol", "True. So, what about going to the cinema again next Saturday? There's {x:a film about Queen Victoria}…"], ["Richard", "Well, as I told you, I'm not into historical films. Why not watch {x:a horror} or a comedy?"], ["Carol", "Horror films are too scary! {k:Let's go see something funny|15}."]], "dict": [[["Carol", "How did you like the [film]?"], ["Richard", "Well, I don't usually [enjoy] watching films about [history], I think they're [boring]. But this time I found it quite interesting."], ["Carol", "I agree with you. I suppose it was because the [actors] were really good. I loved them, especially the girl playing young Queen Elizabeth."]], [["Richard", "I'm not so sure… actually, what I liked best was the [photography]."], ["Carol", "It was a bit [long]. I wanted to [meet] my friends after the movie, but it's already 6 and I have to go [home] now. I'm going to Cork [tomorrow] morning."], ["Richard", "But it was only 2 and a half hours long. A film about the life of a queen can't be shorter than that!"]], [["Carol", "Maybe you're [right]. At least we've [learnt] something useful. We're [studying] the life of Queen Elizabeth at school."], ["Richard", "Yes, it will [help] us with the history [test] we've got next week."]], [["Carol", "True. So, what about going to the [cinema] again next [Saturday]? There's a film about Queen Victoria…"], ["Richard", "Well, as I told you, I'm not into [historical] films. Why not watch a horror or a [comedy]?"], ["Carol", "Horror films are too [scary]! Let's go see something funny."]]], "alt": {"learnt": ["learned"]}, "wmcq": [{"g": "A · Understanding the task", "q": "What do you need to write?", "o": ["A story", "An email", "A postcard"], "a": 1, "ex": "Đề: <i>Write an <b>email</b> to Sam.</i>"}, {"g": "A · Understanding the task", "q": "Who are you writing to?", "o": ["your English teacher", "your English friend, Sam", "your cousin"], "a": 1, "ex": "<i>your <b>English friend, Sam</b></i>."}, {"g": "A · Understanding the task", "q": "When do you want to go to the cinema?", "o": ["on Saturday", "on Sunday", "tonight"], "a": 1, "ex": "<i>You want to go to the cinema on <b>Sunday</b>.</i>"}, {"g": "A · Understanding the task", "q": "How many points must you write about?", "o": ["two", "three", "four"], "a": 1, "ex": "Có <b>3</b> gạch đầu dòng – phải viết đủ cả 3 ý, thiếu 1 ý sẽ bị trừ điểm."}, {"g": "A · Understanding the task", "q": "How many words must you write?", "o": ["15 words or more", "25 words or more", "35 words or more"], "a": 1, "ex": "<i>Write <b>25 words</b> or more.</i> (Part 7 mới là 35 từ.)"}, {"g": "B · Point 1 – ask Sam to go", "q": "Which sentence <b>asks</b> Sam to go to the cinema?", "o": ["I went to the cinema on Sunday.", "Would you like to come to the cinema with me on Sunday?", "The cinema is very big."], "a": 1, "ex": "Lời mời: <i>Would you like to…? / Do you want to…? / Shall we…?</i>"}, {"g": "B · Point 1 – ask Sam to go", "q": "Choose the correct sentence.", "o": ["Do you want come to the cinema?", "Do you want to come to the cinema?", "Do you want coming to the cinema?"], "a": 1, "ex": "<i>want <b>to</b> + V</i>: want to come."}, {"g": "B · Point 2 – type of film", "q": "Which sentence says <b>what type of film</b> you want to see?", "o": ["I want to see a comedy because it's funny.", "I want to go at 3 o'clock.", "The tickets are cheap."], "a": 0, "ex": "Thể loại phim: <i>comedy, action film, cartoon, horror film, science fiction film…</i>"}, {"g": "B · Point 2 – type of film", "q": "Which word is a <b>type of film</b>?", "o": ["popcorn", "an action film", "a ticket"], "a": 1, "ex": "<i>action film</i> = phim hành động."}, {"g": "B · Point 3 – meeting time", "q": "Which sentence says <b>what time</b> you will meet?", "o": ["Let's meet at the cinema.", "Let's meet at half past two.", "Let's meet on Sunday."], "a": 1, "ex": "Thời gian: <i>at half past two / at 2:30 / at 3 o'clock</i>. <i>at the cinema</i> là địa điểm, <i>on Sunday</i> là ngày."}, {"g": "B · Point 3 – meeting time", "q": "Choose the correct preposition: <b>We can meet ___ 4 o'clock.</b>", "o": ["in", "on", "at"], "a": 2, "ex": "Giờ dùng <b>at</b>: at 4 o'clock. Ngày dùng <b>on</b>: on Sunday."}, {"g": "C · Email layout", "q": "How should you start the email?", "o": ["Dear Sir,", "Hi Sam,", "To Sam:"], "a": 1, "ex": "Viết cho bạn thân → thân mật: <i>Hi Sam, / Dear Sam,</i>"}, {"g": "C · Email layout", "q": "How should you finish the email?", "o": ["See you on Sunday! / Your name", "Yours faithfully", "Goodbye Sir"], "a": 0, "ex": "Kết thúc thân mật: <i>See you soon! / Bye for now! / Love,</i> + tên của bạn."}, {"g": "C · Email layout", "q": "Which linking word gives a <b>reason</b>?", "o": ["because", "but", "then"], "a": 0, "ex": "<i>because</i> = bởi vì (lý do). Ví dụ: <i>I want to see a comedy <b>because</b> I love funny films.</i>"}, {"g": "C · Email layout", "q": "Which email answers <b>all three points</b>?", "o": ["Hi Sam, Would you like to go to the cinema with me on Sunday? I want to see a new comedy because it's really funny. Let's meet at the cinema at 3 pm. See you! Linh", "Hi Sam, I went to the cinema last Sunday. The film was great. Bye! Linh", "Hi Sam, Would you like to go to the cinema on Sunday? See you! Linh"], "a": 0, "ex": "Email A có đủ 3 ý: <b>mời</b> (Would you like…), <b>thể loại phim</b> (comedy), <b>giờ gặp</b> (3 pm) – và hơn 25 từ."}]};
+</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const L='ABC';
+let cur=null;
+function play(src,btn){ if(cur){cur.pause();} cur=new Audio(src); if(btn){btn.classList.add('play'); cur.onended=()=>btn.classList.remove('play');} return cur.play().catch(()=>{}); }
+function playSeq(list){ return new Promise(res=>{ let i=0; const nx=()=>{ if(i>=list.length) return res(); if(cur) cur.pause(); cur=new Audio(list[i++]); cur.onended=()=>setTimeout(nx,350); cur.play().catch(()=>res()); }; nx(); }); }
+$$('nav.tabs button').forEach(b=>b.onclick=()=>{ $$('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t)); if(cur) cur.pause(); $$('audio').forEach(a=>a.pause()); window.scrollTo({top:0}); history.replaceState(null,'','#'+b.dataset.t); });
+$$('.sub2').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>{ $$('button',g).forEach(x=>x.classList.toggle('on',x===b)); $$('.subp',g.parentNode).forEach(p=>p.style.display=p.id===b.dataset.s?'block':'none'); $$('audio').forEach(a=>a.pause()); }));
+const hs=location.hash.slice(1); if(hs){const b=$(`nav.tabs button[data-t="${hs}"]`); if(b) b.click();}
+// ---------- VOCAB
+const V=D.vocab; let vi=0; const n2=i=>String(i+1).padStart(2,'0');
+function showV(auto){ const v=V[vi];
+ $('#fc').innerHTML=`<div class="num">${vi+1} / ${V.length}</div><div class="w">${v.w}</div><div class="meta">${v.p} · ${v.ipa}</div><div class="df">${v.df}</div><div class="vi">${v.vi}</div><div class="ex">“${v.ex}”</div>`;
+ $$('#vt tr').forEach((r,i)=>r.classList.toggle('cur',i===vi)); $('#vprev').disabled=vi===0; $('#vnext').disabled=vi===V.length-1;
+ if(auto && $('#vauto').checked) playSeq(['vocab/w'+n2(vi)+'.mp3','vocab/d'+n2(vi)+'.mp3']); }
+$('#vt').innerHTML=V.map((v,i)=>`<tr><td>${i+1}</td><td><b>${v.w}</b><br><small>${v.p}</small></td><td>${v.ipa}</td><td>${v.df}</td><td>${v.vi}</td><td><button class="snd" aria-label="Nghe từ" data-a="vocab/w${n2(i)}.mp3">🔊</button> <button class="snd" aria-label="Nghe định nghĩa" data-a="vocab/d${n2(i)}.mp3">📖</button> <button class="snd" aria-label="Nghe ví dụ" data-a="vocab/e${n2(i)}.mp3">💬</button></td></tr>`).join('');
+$$('#vt .snd').forEach(b=>b.onclick=()=>play(b.dataset.a,b));
+$('#vprev').onclick=()=>{vi--;showV(true)}; $('#vnext').onclick=()=>{vi++;showV(true)};
+$('#vw').onclick=e=>play('vocab/w'+n2(vi)+'.mp3',e.currentTarget); $('#vd').onclick=e=>play('vocab/d'+n2(vi)+'.mp3',e.currentTarget); $('#ve').onclick=e=>play('vocab/e'+n2(vi)+'.mp3',e.currentTarget);
+let running=false;
+$('#vall').onclick=async e=>{ if(running){running=false; if(cur)cur.pause(); e.target.textContent='▶ Phát tự động cả 20 từ'; return;} running=true; e.target.textContent='⏸ Dừng'; for(;vi<V.length&&running;vi++){ showV(false); await playSeq(['vocab/w'+n2(vi)+'.mp3','vocab/d'+n2(vi)+'.mp3','vocab/w'+n2(vi)+'.mp3']); await new Promise(r=>setTimeout(r,600)); } if(vi>=V.length) vi=V.length-1; running=false; e.target.textContent='▶ Phát tự động cả 20 từ'; showV(false); };
+showV(false);
+document.addEventListener('keydown',e=>{ if(!$('#vocab').classList.contains('on')||e.target.tagName==='INPUT') return; if(e.key==='ArrowRight'&&vi<V.length-1){vi++;showV(true)} if(e.key==='ArrowLeft'&&vi>0){vi--;showV(true)} });
+// generic MCQ list
+function mcq(host,items,opts={}){ let sc=0; const tot=items.length; const sEl=opts.score; let qn=opts.start||1;
+ host.innerHTML=items.map((it,i)=>`${it.head||''}<div class="q" data-i="${i}">${it.group?`<div class="src">${it.group}</div>`:''}<p class="qt"><span class="qn">${qn+i}</span>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+ $$('.q',host).forEach(q=>{ const it=items[q.dataset.i]; $$('.opt',q).forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; $$('.opt',q).forEach((x,k)=>{x.disabled=true; if(k===it.a)x.classList.add('ok'); else if(k===j)x.classList.add('no');}); const ok=j===it.a; if(ok)sc++; const fb=$('.fb',q); fb.innerHTML=`<span class="res ${ok?'ok':'no'}">${ok?'✔ Correct!':'✘ Not quite.'}</span> Đáp án: <b>${L[it.a]}</b>${it.ex?' – '+it.ex:''}`; fb.classList.add('on'); if(sEl) sEl.textContent=`${sc} / ${tot}`; }); }); }
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// ---------- READING
+mcq($('#preq'),D.pre,{score:$('#prescore')});
+const shown=[];
+function drawText(){ $('#rtext').innerHTML=D.text.map(p=>{ let t=esc(p); shown.forEach(e=>{ t=t.replace(esc(e),`<mark class="ev">${esc(e)}</mark>`); }); return `<p>${t}</p>`; }).join(''); }
+drawText();
+let rsc=0;
+$('#rqs').innerHTML=D.rq.map((q,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="qn">${q.n}</span>${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$$('#rqs .q').forEach(m=>{ const q=D.rq[m.dataset.i]; $$('.opt',m).forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; $$('.opt',m).forEach((x,k)=>{x.disabled=true; if(k===q.a)x.classList.add('ok'); else if(k===j)x.classList.add('no');}); const ok=j===q.a; if(ok) rsc++; $('#rscore').textContent=`${rsc} / ${D.rq.length}`;
+  shown.push(...q.ev); drawText();
+  const fb=$('.fb',m); fb.innerHTML=`<p class="res ${ok?'ok':'no'}">${ok?'✔ Chính xác!':'✘ Chưa đúng.'} Đáp án đúng: ${L[q.a]}</p><p>💡 <b>Giải thích:</b> ${q.why}</p>${q.wrong.map(w=>`<p>• ${w}</p>`).join('')}<table class="para"><tr><th>Trong bài (text)</th><th>Trong câu hỏi / đáp án (synonym · paraphrase)</th></tr>${q.para.map(p=>`<tr><td><mark class="k">${p[0]}</mark></td><td><mark class="k">${p[1]}</mark></td></tr>`).join('')}</table>`; fb.classList.add('on'); }); });
+const pitems=[]; D.post.forEach((sec,s)=>{ sec.items.forEach((it,k)=>pitems.push(Object.assign({},it,k===0?{head:`<div class="ptxt full"><div><h3 style="margin:0 0 4px">${sec.title}</h3><p>${esc(D.text[s])}</p></div></div>`}:{}))); });
+mcq($('#postq'),pitems,{score:$('#postscore')});
+// ---------- LISTENING
+mcq($('#prelq'),D.prel,{score:$('#prelscore')});
+const la=D.lq.map(()=>null);
+$('#lq').innerHTML=D.lq.map((q,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="qn">${q.n}</span>${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$$('#lq .q').forEach(q=>{ const i=+q.dataset.i; $$('.opt',q).forEach(b=>b.onclick=()=>{ if(la.submitted) return; la[i]=+b.dataset.j; $$('.opt',q).forEach(x=>x.classList.toggle('sel',x===b)); }); });
+const fmt=s=>s.replace(/\{k:([^}|]*)\|(\d+)\}/g,'<mark class="k">$1</mark><sup class="g">($2)</sup>').replace(/\{x:([^}]*)\}/g,'<mark class="x">$1</mark>');
+$('#lsub').onclick=()=>{ const miss=la.filter(x=>x===null).length; if(miss && !la.warned){ la.warned=true; $('#lwarn').textContent=`⚠ Còn ${miss} câu chưa chọn. Bấm Submit lần nữa nếu vẫn muốn nộp.`; return;} $('#lwarn').textContent=''; la.submitted=true; let sc=0;
+ $$('#lq .q').forEach(q=>{ const i=+q.dataset.i, it=D.lq[i], j=la[i]; if(j===it.a) sc++;
+  $$('.opt',q).forEach((x,k)=>{x.disabled=true; x.classList.remove('sel'); if(k===it.a)x.classList.add('ok'); else if(k===j)x.classList.add('no');});
+  const fb=$('.fb',q); fb.innerHTML=`<p class="res ${j===it.a?'ok':'no'}">${j===it.a?'✔ Chính xác!':(j===null?'⚠ Chưa chọn.':'✘ Chưa đúng.')} Đáp án đúng: ${L[it.a]}</p><p>💡 ${it.note}</p>`; fb.classList.add('on'); });
+ $('#lscore').textContent=`${sc} / ${D.lq.length}`; $('#lsub').disabled=true; $('#ltr').innerHTML=D.tr.map(l=>`<p><span class="sp">${l[0]}:</span> ${fmt(l[1])}</p>`).join(''); $('#lres').style.display='block'; };
+$('#lreset').onclick=()=>{ la.fill(null); la.submitted=false; la.warned=false; $('#lwarn').textContent=''; $$('#lq .opt').forEach(x=>{x.disabled=false;x.className='opt'}); $$('#lq .fb').forEach(f=>{f.classList.remove('on');f.innerHTML=''}); $('#lsub').disabled=false; $('#lscore').textContent='– / 5'; $('#lres').style.display='none'; };
+// ---------- DICTATION
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+let gid=0;
+$('#dict').innerHTML=D.dict.map((part,p)=>`<div class="q" data-p="${p}"><p class="qt"><span class="qn">${p+1}</span>Đoạn ${p+1}</p><audio controls preload="none" src="audio/p${p+1}.mp3"></audio>${part.map(l=>`<div class="dline"><span class="sp">${l[0]}:</span>${l[1].replace(/\[([^\]]+)\]/g,(m,w)=>`<input class="gap" data-a="${w}" data-g="${++gid}" aria-label="Chỗ trống ${gid}" autocomplete="off" spellcheck="false" placeholder="(${gid})">`)}</div>`).join('')}<div class="ctrls" style="justify-content:flex-start;margin-top:8px"><button class="btn p dchk">✔ Kiểm tra đoạn ${p+1}</button><button class="btn dshow">👀 Hiện đáp án</button><span class="score dsc" style="display:none"></span></div></div>`).join('');
+const chk=(inp,show)=>{ const a=inp.dataset.a, ok=[a,...(D.alt[a]||[])].map(norm).includes(norm(inp.value)); inp.classList.remove('ok','no'); inp.classList.add(ok?'ok':'no'); const nx=inp.nextElementSibling; if(nx&&nx.classList.contains('fix')) nx.remove(); if(!ok&&show) inp.insertAdjacentHTML('afterend',`<span class="fix">→ ${a}</span>`); return ok; };
+$$('#dict .q').forEach(q=>{ $('.dchk',q).onclick=()=>{ const g=$$('.gap',q); const s=g.filter(x=>chk(x,false)).length; const el=$('.dsc',q); el.style.display='inline-flex'; el.textContent=`${s} / ${g.length}`; upd(); }; $('.dshow',q).onclick=()=>{ const g=$$('.gap',q); const s=g.filter(x=>chk(x,true)).length; const el=$('.dsc',q); el.style.display='inline-flex'; el.textContent=`${s} / ${g.length}`; upd(); }; });
+function upd(){ const g=$$('#dict .gap'); $('#dscore').textContent=`${g.filter(x=>x.classList.contains('ok')).length} / ${g.length}`; }
+$('#dall').onclick=()=>{ $$('#dict .q').forEach(q=>$('.dchk',q).click()); };
+$('#dreset').onclick=()=>{ $$('#dict .gap').forEach(x=>{x.value='';x.classList.remove('ok','no')}); $$('#dict .fix').forEach(x=>x.remove()); $$('#dict .dsc').forEach(x=>x.style.display='none'); upd(); };
+// ---------- WRITING
+mcq($('#wq'),D.wmcq.map(w=>({group:w.g,q:w.q,o:w.o,a:w.a,ex:w.ex})),{score:$('#wscore')});
+</script>
+<script src="../lookup/lookup.js" defer></script>
+</body></html>

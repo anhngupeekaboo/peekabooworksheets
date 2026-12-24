@@ -1,0 +1,189 @@
+// Nội dung dạy của lộ trình KET, PET cũ (nhãn 2026, giáo trình Prepare), gõ lại từ file lesson plan của trung tâm.
+// Day | Unit hoặc tên buổi | trang sách | Workbook | nội dung buổi học (;) | ngữ pháp (;) | câu hỏi Speaking (;)
+// Nạp vào plans.json: python3 kids/_src/plans_2026_import.py. Từ vựng lấy từ flashcard trên trang Day.
+== ket-a-2026
+1 | UNIT 1 · All about us | P10-11; Grammar P147 | P4-5 | A. Vocabulary (personality adjectives); B. Grammar (present simple and present continuous) | PRESENT SIMPLE: S + V / V-s, V-es (habits, facts); PRESENT CONTINUOUS: S + am / is / are + V-ing (now, at the moment) | Where do you live?; Who do you live with?; What do you usually do in your free time?; What is your favourite hobby?
+2 | | P12-13 | P6-7 | C. Reading; D. Listening + Speaking Part 1
+3 | CHECK HOMEWORK UNIT 1 | | | KET Test · Reading Part 1
+4 | UNIT 2 · The natural world | P14-15; Grammar P148 | P8-9 | A. Vocabulary (geographical features); B. Grammar (stative verbs) | STATIVE VERBS (no -ing); Thinking: know, think, understand, mean, hope; Liking: like, love, prefer, hate, want, need; Owning: have, own, belong; Senses: see, hear, smell, taste, feel | How much homework do you get?; What's your favourite subject?; Tell me something about what you did last weekend.
+5 | | P16-17 | P10-11 | C. Reading; D. Listening Part 5 + Speaking Part 1
+6 | CHECK HOMEWORK UNIT 2 | | | KET Test · Listening Parts 1 and 2
+7 | UNIT 3 · Travel | P20-21; Grammar P149 | P12-13 | A. Vocabulary (ways of travelling); B. Grammar (past simple) | PAST SIMPLE: S + V-ed / V2; S + didn't + V; Did + S + V? | Do you like these different ways of travelling?; Do you think riding a bike is difficult?; Do you think going in a boat or a ship is enjoyable?
+8 | | P22-23 | P14-15 | C. Reading Part 2; D. Listening
+9 | CHECK HOMEWORK UNIT 3 | | | KET Test · Reading Part 2
+10 | UNIT 4 · Homes | P24-25; Grammar P150 | P16-17 | A. Vocabulary (homes); B. Grammar (past continuous and past simple) | PAST CONTINUOUS: S + was / were + V-ing; WHEN + past simple, WHILE + past continuous
+11 | | P26-27 | P18-19 | C. Reading; D. Listening Part 1; E. Writing Part 7
+12 | CHECK HOMEWORK UNIT 4 | | | KET Test · Listening Parts 3 and 4
+13 | REVIEW 1 (UNITS 1–4) | | | Exam Booster A2: Listening Part 1 (P54-59), Reading Part 2 (P18-23)
+14 | REVIEW 1 (UNITS 1–4) | | | Exam Booster A2: Listening Part 5 (P78-83), Reading Part 2 (P18-23)
+15 | SPEAKING TEST KET A1 (UNITS 1–4) | | | KET Test · Reading Part 3
+16 | UNIT 5 · School | P32-33; Grammar P151 | P20-21 | A. Vocabulary (school subjects); B. Grammar (comparative and superlative adverbs) | ADVERBS: adjective + -ly (slowly, carefully); well, hard, fast, late; COMPARATIVE: more carefully, faster, better; SUPERLATIVE: the most carefully, the fastest, the best | How many different subjects do you study?; What do you like about going to school?; Would you like to study at home? Why or why not?
+17 | | P34-35 | P22-23 | C. Reading Part 3; D. Vocabulary + Listening + Speaking (describe your perfect school)
+18 | CHECK HOMEWORK UNIT 5 | | | KET Test · Reading Part 1
+19 | UNIT 6 · Materials and favourite things | P36-37; Grammar P152 | P24-25 | A. Vocabulary (materials); B. Grammar (possession) | POSSESSIVE 'S: Anna's bag, my parents' car; DETERMINERS: my, your, his, her, our, their + noun; PRONOUNS: mine, yours, his, hers, ours, theirs; a friend of mine | Do you have a favourite thing? What is it?; Where did you get it?; Why is it special?
+20 | | P38-39 | P26-27 | C. Reading + Vocabulary (adjectives for describing objects); D. Listening Part 5 + Writing (email) | ADJECTIVE ORDER: opinion, size, age, shape, colour, origin, material, purpose + noun
+21 | CHECK HOMEWORK UNIT 6 | | | KET Test · Listening Parts 1 and 2
+22 | UNIT 7 · Outdoor holidays | P42-43; Grammar P153 | P28-29 | A. Vocabulary (holiday activities) + Speaking Part 2; B. Grammar (present continuous for future) | PRESENT CONTINUOUS FOR FUTURE PLANS: I'm going camping on Saturday.; BE GOING TO: I'm going to visit my aunt. | Do you think going sailing is dangerous?; Do you think going camping is boring?; Do you think kite surfing is difficult?
+23 | | P44-45 | P30-31 | C. Reading; D. Listening Part 2
+24 | CHECK HOMEWORK UNIT 7 | | | KET Test · Reading Part 2
+25 | UNIT 8 · In the house | P46-47; Grammar P154 | P32-33 | A. Vocabulary (furniture and household appliances); B. Grammar (will, may, might) | WILL / WON'T + V (sure about the future); MAY / MIGHT + V (not sure)
+26 | | P48-49 | P34-35 | C. Reading Part 4; D. Writing an email (too, also, as well); E. Listening Part 4
+27 | CHECK HOMEWORK UNIT 8 | | | KET Test · Listening Parts 3 and 4
+28 | REVIEW 2 (UNITS 5–8) | | | Exam Booster A2: Listening Part 4 (P72-77), Reading Part 3 (P24-29)
+29 | REVIEW 2 (UNITS 5–8) | | | Exam Booster A2: Listening Part 2 (P60-65), Reading Part 4 (P30-35)
+30 | SPEAKING TEST KET A2 (UNITS 5–8) | | | KET Test · Reading Part 3
+== ket-b-2026
+1 | UNIT 9 · Sports and games | P54-55; Grammar P155 | P36-37 | A. Vocabulary (sports and activities); B. Grammar (must, mustn't, have to, don't have to) | MUST / HAVE TO + V (necessary); MUSTN'T + V (not allowed); DON'T HAVE TO + V (not necessary) | Which sports do you play at your school?; Do you play video games?; What board games do you have at home?; How often do you play board games?
+2 | | P56-57 | P38-39 | C. Reading Part 3; D. Listening
+3 | CHECK HOMEWORK UNIT 9 | | | KET Test · Reading Part 1
+4 | UNIT 10 · People and the internet | P58-59 | P40-41 | A. Vocabulary (relationships); B. Grammar (gerunds and infinitives) | VERB + V-ING: enjoy, finish, miss, don't mind; VERB + TO V: decide, choose, learn, hope, plan, want, need; BOTH: start, begin, like, love, prefer | What do you do when you have a problem with your friends?; How many contacts do you have online?; Are you friendly with your neighbours?
+5 | | P60-61 | P42-43 | C. Reading Part 4; D. Listening; E. Writing (email)
+6 | CHECK HOMEWORK UNIT 10 | | | KET Test · Listening Parts 1 and 2
+7 | UNIT 11 · Places in a city | P64-65 | | A. Vocabulary (places in a city); B. Grammar (determiners) | A / AN / THE; ALL / BOTH; OTHER / ANOTHER | What are the three biggest cities in your country?; What's your favourite city?; What places in your city do you go to regularly, and why?
+8 | | P66-67 | | C. Reading Part 1; D. Vocabulary (uncountable nouns); E. Listening
+9 | CHECK HOMEWORK UNIT 11 | | | KET Test · Reading Part 2
+10 | UNIT 12 · Films | P68-69 | | A. Vocabulary (types of film); B. Grammar (relative pronouns) | WHO: people; WHICH: things; THAT: people or things | How often do you go to the cinema?; What's your favourite film? Why do you like it?; Do you prefer watching films at home or at the cinema?
+11 | | P70-71 | | C. Reading Part 2; D. Vocabulary (conjunctions); E. Listening Part 3; F. Writing (email) | CONJUNCTIONS: and, but, or, so, because
+12 | CHECK HOMEWORK UNIT 12 | | | KET Test · Listening Parts 3 and 4
+13 | REVIEW 3 (UNITS 9–12)
+14 | REVIEW 3 (UNITS 9–12)
+15 | SPEAKING TEST KET B1 (UNITS 9–12) | | | KET Test · Reading Part 3
+16 | UNIT 13 · Outdoor activities | P76-77; Grammar P159 | | A. Vocabulary (outdoor activities); B. Grammar (present perfect with ever and never) | PRESENT PERFECT: S + have / has + V3; Have you ever + V3?; I've never + V3 | What's the most amazing thing you've ever done?; What's the most interesting place you've ever visited?
+17 | | P78-79 | | C. Reading Part 5; D. Listening + Speaking
+18 | CHECK HOMEWORK UNIT 13 | | | KET Test · Reading Part 1
+19 | UNIT 14 · Shops and money | P80-81 | | A. Vocabulary (shops); B. Grammar (present perfect with just, yet, already) | JUST / ALREADY: between have / has and V3; YET: at the end, in questions and negatives | Do you like shopping? Why or why not?; What shops do you go to the most?; Do you spend more of your pocket money on food or clothes?
+20 | | P82-83 | | C. Reading; D. Vocabulary (units of measurement and money); E. Listening; F. Writing (email)
+21 | CHECK HOMEWORK UNIT 14 | | | KET Test · Listening Parts 1 and 2
+22 | UNIT 15 · Free time | P86-87 | | A. Vocabulary (free time activities); B. Grammar (present perfect with for and since) | FOR + a period of time (for two years); SINCE + a point in time (since 2024); How long have you + V3? | Which free time activities do you like the most?; Do you think making things is useful?
+23 | | P88-89 | | C. Reading; D. Vocabulary (collocations about having fun)
+24 | CHECK HOMEWORK UNIT 15 | | | KET Test · Reading Part 2
+25 | UNIT 16 · Learning languages | P90-91 | | A. Vocabulary (languages of the world); B. Listening Part 4 | | How do you feel about learning English?; What languages do people in your country speak?; Tell me something about what you do in your English lessons.
+26 | | P92-93 | | C. Grammar (present perfect and past simple); D. Reading; E. Vocabulary (large numbers); F. Writing | PRESENT PERFECT: no exact time (ever, never, just, already, yet); PAST SIMPLE: finished time (yesterday, last week, in 2024)
+27 | CHECK HOMEWORK UNIT 16 | | | KET Test · Listening Parts 3 and 4
+28 | REVIEW 4 (UNITS 13–16)
+29 | REVIEW 4 (UNITS 13–16)
+30 | SPEAKING TEST KET B2 (UNITS 13–16) | | | KET Test · Reading Part 3
+== ket-c-2026
+1 | UNIT 17 · The body | P98-99; Grammar P163 | P68-69 | A. Vocabulary + Reading (body parts); B. Grammar (reflexive pronouns) | REFLEXIVE PRONOUNS: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves | Have you ever had an accident?; What do you do to stay healthy?; Do you think playing sport is important for young people?
+2 | | P100-101 | P70-71 | C. Reading; D. Vocabulary (adjectives to express emotion); E. Listening; F. Speaking
+3 | CHECK HOMEWORK UNIT 17 | | | KET Test · Reading Part 1
+4 | UNIT 18 · Books | P102-103; Grammar P164 | P72-73 | A. Vocabulary + Reading (books and reading); B. Grammar (first conditional) | FIRST CONDITIONAL: If + present simple, will + V | What kind of books do you enjoy reading?; Why do some people enjoy reading books?
+5 | | P104-105 | P74-75 | C. Reading; D. Vocabulary (words about books); E. Listening; F. Writing
+6 | CHECK HOMEWORK UNIT 18 | | | KET Test · Listening Parts 1 and 2
+7 | UNIT 19 · Cooking | P108-109; Grammar P165 | P76-77 | A. Vocabulary + Listening (words to describe cooking); B. Grammar (present simple passive) | PRESENT SIMPLE PASSIVE: S + am / is / are + V3 (+ by …) | What is your favourite food?; Do you enjoy cooking? Why or why not?; Do you think children should learn how to cook?
+8 | | P110-111 | P78-79 | C. Reading; D. Vocabulary (ingredients; make and do); E. Listening; F. Speaking
+9 | CHECK HOMEWORK UNIT 19 | | | KET Test · Reading Part 2
+10 | UNIT 20 · Life changes | P112-113; Grammar P166 | P80-81 | A. Vocabulary + Reading (change as a verb and noun); B. Grammar (past simple passive) | PAST SIMPLE PASSIVE: S + was / were + V3 (+ by …) | Have you ever moved house or changed schools?; Is it easy to make new friends when you change schools?
+11 | | P114-115 | P82-83 | C. Reading; D. Vocabulary (life changes); E. Listening; F. Writing
+12 | CHECK HOMEWORK UNIT 20 | | | KET Test · Listening Parts 3 and 4
+13 | REVIEW 5 (UNITS 17–20) | P118-119 | | Prepare for the exam: Reading and Writing P120-127
+14 | REVIEW 5 (UNITS 17–20) | | | Prepare for the exam: Listening P128-132
+15 | SPEAKING TEST KET C1 (UNITS 17–20) | | | KET Test · Reading Part 3
+16 | READING PART 1 · LISTENING PART 1 | | | Vocabulary and matching; Pre-reading (synonyms and paraphrase), Reading Part 1; Pre-listening, Listening Part 1, dictation | | Where do you come from?; What's your best subject at school?; Do you think going to a museum is boring?; Do you think going to the cinema is expensive?
+17 | READING PART 2 · LISTENING PART 2 | | | Vocabulary and matching; Pre-reading, Reading Part 2; Guess the answers, Listening Part 2, dictation
+18 | READING PART 3 · LISTENING PART 3 | | | Pre-reading: read two questions, find the place in the text, check paraphrases; Reading Part 3 + comprehension quiz; Pre-listening: key words, tense of the question, distractors (but, however, actually); Listening Part 3, dictation
+19 | READING PART 4 · LISTENING PART 4 | | | Vocabulary and matching; Pre-reading, Reading Part 4; Listening Part 4, dictation
+20 | READING PART 5 · LISTENING PART 5 | | | Vocabulary and matching; Pre-reading, Reading Part 5; Listening Part 5, dictation
+21 | TEST 6 · PART 1 | | | Reading Part 1 + Listening Part 1; Writing Part 6
+22 | TEST 6 · PART 2 | | | Reading Part 2 + Listening Part 2; Writing Part 7
+23 | TEST 6 · PART 3 | | | Reading Part 3 + Listening Part 3
+24 | TEST 6 · PART 4 | | | Reading Part 4 + Listening Part 4
+25 | TEST 6 · PART 5 | | | Reading Part 5 + Listening Part 5
+26 | TEST 7 · READING | | | Reading Parts 1 to 5
+27 | TEST 7 · LISTENING | | | Listening Parts 1 to 5
+28 | TEST 8 · READING AND WRITING | | | Reading and Writing Parts 1 to 7
+29 | TEST 8 · LISTENING | | | Listening Parts 1 to 5
+30 | FINAL REVIEW + SPEAKING TEST KET C2
+== pet-a-2026
+1 | UNIT 1 · Shopping | P10-11 | P4-5 | A. Vocabulary (going shopping); B. Reading Part 4 | | Where do you usually go shopping?; Which is your favourite shop?; Which is better: going to shops or shopping online?
+2 | | P12-13; Grammar P147 | P6-7 | C. Grammar (determiners); D. Writing (an article) | SOME / ANY; MANY / MUCH / A LOT OF; SEVERAL / PLENTY OF
+3 | CHECK HOMEWORK UNIT 1 | | | PET Test · Reading Parts 1 and 2
+4 | UNIT 2 · Personality | P14-15 | P8-9 | A. Vocabulary (personal adjectives); B. Reading | | How important are friends to you?; What makes a good friend, in your opinion?
+5 | | P16-17; Grammar P148 | P10-11 | C. Grammar (-ing forms); D. Listening Part 3 | -ING FORMS: subject (Swimming is fun.); after prepositions (good at drawing); after enjoy, finish, mind, avoid
+6 | CHECK HOMEWORK UNIT 2 | | | PET Test · Listening Parts 1 and 2
+7 | UNIT 3 · Sports | P20-21 | P12-13 | A. Vocabulary (sports phrases); B. Reading Part 3 | | Do you prefer team sports or individual sports? Why?; Which new sport or activity would you like to try?; How important is it to do sport regularly?
+8 | | P22-23; Grammar P149 | P14-15 | C. Grammar (present simple and continuous); D. Writing (an article) | PRESENT SIMPLE: habits, facts (always, usually, every day); PRESENT CONTINUOUS: now, temporary situations (at the moment, this week)
+9 | CHECK HOMEWORK UNIT 3 | | | PET Test · Reading Part 3
+10 | UNIT 4 · Extreme weather | P24-25; Grammar P150 | P16-17 | A. Vocabulary (extreme weather); B. Reading Part 5 | | What kinds of weather do you like or dislike?; How do you or your family check the weather forecast?
+11 | | P26-27 | P18-19 | C. Grammar (past simple); D. Listening Part 4 | PAST SIMPLE: S + V-ed / V2; S + didn't + V; Did + S + V?
+12 | CHECK HOMEWORK UNIT 4 | | | PET Test · Listening Parts 3 and 4
+13 | REVIEW 1 (UNITS 1–4)
+14 | REVIEW 1 (UNITS 1–4)
+15 | SPEAKING TEST PET A1 (UNITS 1–4) | | | PET Test · Reading Part 4
+16 | UNIT 5 · Making things | P32-33 | | A. Vocabulary (verbs for making things); B. Reading Part 4
+17 | | P34-35 | | C. Grammar (past simple and continuous); D. Time adverbs; E. Writing (a story) | PAST CONTINUOUS: S + was / were + V-ing; WHEN + past simple, WHILE + past continuous
+18 | CHECK HOMEWORK UNIT 5 | | | PET Test · Reading Parts 1 and 2
+19 | UNIT 6 · Health | P36-37 | | A. Vocabulary (health verbs); B. Reading | | Do you think it is important to recycle things? Why or why not?
+20 | | P38-39 | | C. Grammar (modals: obligation, necessity and advice); D. Listening Part 1 + Speaking Part 3 | HAVE TO / MUST (necessary); MUSTN'T (not allowed) / DON'T HAVE TO (not necessary); SHOULD / OUGHT TO (advice)
+21 | CHECK HOMEWORK UNIT 6 | | | PET Test · Listening Parts 1 and 2
+22 | UNIT 7 · Music | P42-43 | | A. Vocabulary (music); B. Reading | | Do you have a routine before going to sleep?
+23 | | P44-45; Grammar P153 | | C. Grammar (present perfect and past simple); D. Writing (an email, P45) | PRESENT PERFECT: S + have / has + V3 (no exact time); PAST SIMPLE: finished time (yesterday, last year)
+24 | CHECK HOMEWORK UNIT 7 | | | PET Test · Reading Part 3
+25 | UNIT 8 · Buildings | P46-47 | | A. Vocabulary (describing buildings); B. Reading Part 2
+26 | | P48-49; Grammar P154 | | C. Grammar (comparative and superlative adjectives); D. Listening Part 2 + Speaking (describing a picture) | COMPARATIVE: taller than, more modern than; SUPERLATIVE: the tallest, the most modern; (not) as … as
+27 | CHECK HOMEWORK UNIT 8 | | | PET Test · Listening Parts 3 and 4
+28 | REVIEW 2 (UNITS 5–8)
+29 | REVIEW 2 (UNITS 5–8)
+30 | SPEAKING TEST PET A2 (UNITS 5–8) | | | PET Test · Reading Part 4
+== pet-b-2026
+1 | UNIT 9 · Technology | P54-55 | P36-37 | A. Vocabulary (technology); B. Reading | | Which electronic device do you use the most? Why?; What do you usually use your phone for?; Do you think technology makes life easier? Why?
+2 | | P56-57; Grammar P155 | P38-39 | C. Grammar (future forms); D. Vocabulary (enough, too, very, not … enough); E. Writing (an article) | WILL + V: predictions, quick decisions; BE GOING TO + V: plans, signs now; PRESENT CONTINUOUS: arrangements; PRESENT SIMPLE: timetables
+3 | CHECK HOMEWORK UNIT 9 | | | PET Test · Reading Parts 1 and 2
+4 | UNIT 10 · Animals in danger | P58-59 | P40-41 | A. Vocabulary (animals in danger); B. Reading | | Do you have a favourite animal? Why?; How important are animals to people?; What can people do to protect endangered animals?
+5 | | P60-61; Grammar P156 | P42-43 | C. Grammar (conditional sentences); D. Vocabulary (phrases with at); E. Writing (a story) | ZERO: If + present, present; FIRST: If + present, will + V; SECOND: If + past simple, would + V
+6 | CHECK HOMEWORK UNIT 10 | | | PET Test · Listening Parts 1 and 2
+7 | UNIT 11 · School | P64-65 | P44-45 | A. Vocabulary (school); B. Reading | | How do you usually travel to school?; What do you like most about your school?; What do you think makes a good classroom?
+8 | | P66-67; Grammar P157 | P46-47 | C. Grammar (past perfect); D. Vocabulary (compound nouns) | PAST PERFECT: S + had + V3 (the earlier of two past actions)
+9 | CHECK HOMEWORK UNIT 11 | | | PET Test · Reading Part 3
+10 | UNIT 12 · Travel | P68-69 | P48-49 | A. Vocabulary (travel); B. Reading | | What's your favourite way to travel? Why?; Have you ever travelled alone?; Which place would you like to visit in the future? Why?
+11 | | P70-71; Grammar P158 | P50-51 | C. Grammar (modals: obligation, necessity and advice); D. Vocabulary (phrases with on); E. Listening; F. Speaking | MUST / HAVE TO / NEED TO; MUSTN'T / DON'T HAVE TO / NEEDN'T; SHOULD / OUGHT TO
+12 | CHECK HOMEWORK UNIT 12 | | | PET Test · Listening Parts 3 and 4
+13 | REVIEW 3 (UNITS 9–12)
+14 | REVIEW 3 (UNITS 9–12)
+15 | SPEAKING TEST PET B1 (UNITS 9–12) | | | PET Test · Reading Part 4
+16 | UNIT 13 · Social media | P76-77 | | A. Vocabulary (social media); B. Reading | | Where and when do you take selfies?; Do you live in a city, a town or the countryside?; Why do most young people prefer to live in cities?
+17 | | P78-79 | | C. Grammar (the passive); D. Vocabulary (phrases with in); E. Writing (an online review) | PRESENT PASSIVE: am / is / are + V3; PAST PASSIVE: was / were + V3; MODAL PASSIVE: can / must / should + be + V3
+18 | CHECK HOMEWORK UNIT 13 | | | PET Test · Reading Parts 1 and 2
+19 | UNIT 14 · Cooking | P80-81 | | A. Vocabulary (verbs for cooking); B. Reading | | Do you enjoy cooking? Why or why not?; Do you think teenagers should learn how to cook?; Is it better to cook at home or eat at a restaurant?
+20 | | P82-83; Grammar P160 | | C. Grammar (defining and non-defining relative clauses); D. Vocabulary (transitive and intransitive verbs); E. Listening; F. Speaking | DEFINING: no commas, who / which / that; NON-DEFINING: commas, who / which (not that)
+21 | CHECK HOMEWORK UNIT 14 | | | PET Test · Listening Parts 1 and 2
+22 | UNIT 15 · City and nature | P86-87 | | A. Vocabulary (the artificial and natural world); B. Reading
+23 | | P88-89; Grammar P161 | | C. Grammar (articles); D. Vocabulary (phrasal verbs); E. Writing | A / AN: first time, one of many; THE: known, only one; ZERO ARTICLE: general plurals, most countries and cities
+24 | CHECK HOMEWORK UNIT 15 | | | PET Test · Reading Part 3
+25 | UNIT 16 · Films | P90-91 | | A. Vocabulary (films); B. Reading | | How often do you watch films?; Do you prefer watching films at home or at the cinema? Why?; What kinds of films do young people enjoy watching?
+26 | | P92-93; Grammar P162 | | C. Grammar (reported speech); D. Vocabulary (reporting verbs); E. Listening; F. Speaking | REPORTED SPEECH: said (that) …, told me (that) …; present → past, past / present perfect → past perfect, will → would, can → could
+27 | CHECK HOMEWORK UNIT 16 | | | PET Test · Listening Parts 3 and 4
+28 | REVIEW 4 (UNITS 13–16)
+29 | REVIEW 4 (UNITS 13–16)
+30 | SPEAKING TEST PET B2 (UNITS 13–16) | | | PET Test · Reading Part 4
+== pet-c-2026
+1 | UNIT 17 · Communication | P98-99 | P68-69 | A. Vocabulary (verbs of communication); B. Reading | | How often do you send messages to your friends?; Do you prefer sending messages or making phone calls? Why?; What is the best way to learn a foreign language?
+2 | | P100-101; Grammar P163 | P70-71 | C. Grammar (reported questions); D. Vocabulary (adverbs of degree: fairly, pretty, quite, reasonably); E. Writing | REPORTED QUESTIONS: asked (me) if / whether + S + V; asked (me) what / where / why + S + V
+3 | CHECK HOMEWORK UNIT 17 | | | PET Test · Reading Parts 1 and 2
+4 | UNIT 18 · Celebrities | P102-103 | P72-73 | A. Vocabulary (personal feelings and qualities); B. Reading | | Who is your favourite famous person? Why do you like them?; Would you like to be famous? Why or why not?
+5 | | P104-105; Grammar P164 | P74-75 | C. Grammar (have something done); D. Vocabulary (prepositions and conjunctions); E. Listening; F. Speaking | HAVE + something + V3: I had my hair cut.
+6 | CHECK HOMEWORK UNIT 18 | | | PET Test · Listening Parts 1 and 2
+7 | UNIT 19 · Work experience | P108-109 | P76-77 | A. Vocabulary (work tasks); B. Reading | | What job would you like to do in the future? Why?; What qualities do you think a good teacher needs?
+8 | | P110-111; Grammar P165 | P78-79 | C. Grammar (different types of clause); D. Vocabulary (as and like); E. Writing | CLAUSES: although, because, so that, when, while, if, who / which; AS + job or role, LIKE = similar to
+9 | CHECK HOMEWORK UNIT 19 | | | PET Test · Reading Part 3
+10 | UNIT 20 · Plans and projects | P112-113 | P80-81 | A. Vocabulary (hopes and dreams); B. Reading | | What are you going to do this weekend?; What would you like to achieve next year?
+11 | | P114-115; Grammar P166 | P82-83 | C. Grammar (verbs with two objects); D. Vocabulary (phrasal verbs); E. Listening; F. Speaking | give / send / show / buy + somebody + something; give something to somebody, buy something for somebody
+12 | CHECK HOMEWORK UNIT 20 | | | PET Test · Listening Parts 3 and 4
+13 | REVIEW 5 (UNITS 17–20)
+14 | REVIEW 5 (UNITS 17–20)
+15 | SPEAKING TEST PET C1 (UNITS 17–20) | | | Reading Part 4
+16 | READING PART 1 · LISTENING PART 1 | | | Test 1 in class, Test 2 as the handout; Pre-reading and paraphrase, pre-listening, dictation
+17 | READING PART 2 · LISTENING PART 2 | | | Test 1 in class, Test 2 as the handout; Pre-reading and paraphrase, post-reading, pre-listening, dictation
+18 | READING PART 3 · LISTENING PART 3 | | | Test 1 in class, Test 2 as the handout; Pre-reading and paraphrase, post-reading, pre-listening, dictation
+19 | READING PART 4 · LISTENING PART 4 | | | Test 1 in class, Test 2 as the handout; Pre-reading and paraphrase, post-reading, pre-listening, dictation
+20 | READING PARTS 5 AND 6 | | | Test 1 in class, Test 2 as the handout; Pre-reading for each part
+21 | READING, LISTENING AND WRITING PART 1 | | | Test 4 in class, Test 5 as the handout
+22 | READING, LISTENING AND WRITING PART 2 | | | Test 4 in class, Test 5 as the handout
+23 | READING PART 3, LISTENING PART 3, WRITING PART 1 | | | Test 4 in class, Test 5 as the handout
+24 | READING PART 4, LISTENING PART 4, WRITING PART 2 | | | Test 4 in class, Test 5 as the handout
+25 | READING PARTS 5 AND 6, WRITING | | | Test 4 in class, Test 5 as the handout
+26 | TEST 7 · READING | | | Do the test in class; homework: vocabulary and post-reading
+27 | TEST 7 · LISTENING | | | Do the test in class; homework: vocabulary and dictation
+28 | TEST 8 · FULL TEST | | | Do the test in class; homework: vocabulary and dictation
+29 | FINAL REVIEW + SPEAKING PRACTICE
+30 | SPEAKING TEST PET C2

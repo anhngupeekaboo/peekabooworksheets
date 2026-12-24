@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 0 · Flashcards – Vocabulary · Flyers C · Day 10–11 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 10–11</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 10–11 · UNIT 20: FAMILIES</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">31 từ: Family + Adverbs of degree (Vocabulary list cuối sách Prepare 2) + 4 từ trong bài đọc · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 31 từ</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, 📖 để nghe định nghĩa, 💬 để nghe câu ví dụ. Nhãn <b>Reading</b> / <b>Listening</b> cho biết từ nằm trong bài nào.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 31 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-1/">Bài 1 · Matching →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+const V=[["aunt", "noun", "the sister of your mother or father, or the wife of your uncle", "cô, dì, bác gái, thím, mợ", "My aunt lives in London with my uncle.", "Unit 20"], ["uncle", "noun", "the brother of your mother or father, or the husband of your aunt", "chú, bác, cậu, dượng", "My uncle is a pilot.", "Unit 20"], ["cousin", "noun", "the child of your aunt or uncle", "anh / chị / em họ", "I've got four cousins and I love seeing them.", "Unit 20"], ["nephew", "noun", "the son of your brother or sister", "cháu trai (con của anh chị em mình)", "My mum's nephew is my cousin.", "Unit 20"], ["niece", "noun", "the daughter of your brother or sister", "cháu gái (con của anh chị em mình)", "Aunt Liz has got one niece – me!", "Unit 20"], ["grandfather", "noun", "the father of your mother or father", "ông", "My grandfather tells lots of interesting stories.", "Unit 20"], ["grandmother", "noun", "the mother of your mother or father", "bà", "My grandmother makes the best cakes.", "Unit 20"], ["grandparent", "noun", "the mother or father of your mother or father", "ông hoặc bà", "I live with my parents and one grandparent.", "Unit 20"], ["grandchild", "noun", "the child of your son or daughter (plural: grandchildren)", "cháu (của ông bà)", "Grandma has got ten grandchildren.", "Unit 20"], ["granddaughter", "noun", "the daughter of your son or daughter", "cháu gái (của ông bà)", "Kate is Tony's granddaughter.", "Unit 20"], ["grandson", "noun", "the son of your son or daughter", "cháu trai (của ông bà)", "Their grandson visits them every Sunday.", "Unit 20"], ["beautiful", "adjective", "very nice to look at", "đẹp", "My aunt is beautiful with short hair.", "Unit 20"], ["pretty", "adjective", "nice to look at (often for girls and women)", "xinh xắn", "My little sister is very pretty.", "Unit 20"], ["good-looking", "adjective", "nice to look at (for men and women)", "ưa nhìn, đẹp", "My uncle is tall and good-looking.", "Unit 20"], ["blonde", "adjective", "(hair) pale yellow", "(tóc) vàng hoe", "My cousin has got long blonde hair.", "Unit 20"], ["fair", "adjective", "(hair) light in colour", "(tóc) sáng màu, vàng nhạt", "The baby has got fair hair.", "Unit 20"], ["dark", "adjective", "(hair) black or brown", "(tóc) sẫm màu", "My mum has got long, dark hair.", "Unit 20"], ["tall", "adjective", "higher than most people", "cao", "My brother is really tall.", "Unit 20"], ["short", "adjective", "not tall", "thấp", "My grandma is short and slim.", "Unit 20"], ["slim", "adjective", "thin in a nice way", "mảnh khảnh, thon thả", "My sisters are both slim.", "Unit 20"], ["old", "adjective", "having lived for a long time; not young", "già, lớn tuổi", "My grandfather is 78. He's quite old.", "Unit 20"], ["young", "adjective", "not old; having lived for a short time", "trẻ", "My uncle is young – he's only 25.", "Unit 20"], ["really", "adverb", "very; very much", "thật sự, rất", "I really like my cousins.", "Unit 20"], ["nearly", "adverb", "almost; very close to", "gần như, gần", "It's nearly 8 o'clock.", "Unit 20"], ["quite", "adverb", "a bit, but not completely", "khá", "This dress is quite nice, I suppose.", "Unit 20"], ["certainly", "adverb", "100% true; with no doubt", "chắc chắn", "Tim is certainly coming to the party.", "Unit 20"], ["probably", "adverb", "maybe; very likely", "có lẽ", "Mum is probably driving at the moment.", "Unit 20"], ["normal", "adjective", "usual; not strange or different", "bình thường", "To me, my family is completely normal.", "Reading"], ["prize", "noun", "something you get when you win a competition", "giải thưởng", "Every shelf in our house is full of prizes.", "Reading"], ["share", "verb", "to have or use something together with other people", "chia sẻ, dùng chung", "My brother and I share a bedroom.", "Reading"], ["minibus", "noun", "a small bus for about 10–15 people", "xe buýt nhỏ", "Big families sometimes travel in a minibus.", "Reading"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f469,1f468,1f466,1f466,1f467,1f474,1f475,1f474,1f9d2,1f467,1f466,1f338,1f338,1f60d,1f471-200d-2640-fe0f,1f471-200d-2640-fe0f,1f311,2b06-fe0f,1f4cf,,1f474,1f9d2,,,,2705,1f914,,1f3c6,1f932,1f690');
+window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

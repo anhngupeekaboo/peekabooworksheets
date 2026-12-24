@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 · Vocabulary – Flashcards · PET C · Day 1–2 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<link rel="stylesheet" href="../assets/bank.css?v=1">
+<link rel="stylesheet" href="../../theme/ws.css?v=1">
+<style>.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}.psg{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.65}.psg h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e}.note{background:#fff;border:2px dashed #9fbdf0;border-radius:14px;padding:10px 14px;margin:8px 0}.ntc{display:inline-block;background:#fff;border:2px solid #33479e;border-radius:12px;padding:8px 12px;margin:4px 0 6px;font-weight:700}textarea.wr{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}.model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}.wc{font-weight:800}</style>
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 1–2</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET C · DAY 1–2 · BÀI 1</span><h1>Vocabulary – Flashcards</h1><p>12 từ · animals &amp; the natural world · audio giọng Anh</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 12 từ</h2>
+<div class="rub"><p>🔊 Bấm vào từ, 📖, 💬 để nghe.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 12 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge B1 Preliminary for Schools</p>
+</main></div>
+<script>
+PK.zoom&&PK.zoom();
+document.getElementById('prt').addEventListener('click',()=>window.print());
+const V=[["wildlife", "noun", "animals and plants that live in nature", "động vật hoang dã", "We must protect the wildlife in our forests.", "Nature"], ["species", "noun", "a group of animals or plants of the same type", "loài", "There are thousands of species of insect.", "Nature"], ["rare", "adjective", "not common, difficult to find", "hiếm", "The snow leopard is a rare animal.", "Nature"], ["endangered", "adjective", "in danger of disappearing for ever", "có nguy cơ tuyệt chủng", "Tigers are an endangered species.", "Nature"], ["protect", "verb", "to keep something safe", "bảo vệ", "The park protects elephants from hunters.", "Nature"], ["hunt", "verb", "to chase and kill animals for food", "săn", "Lions hunt in groups.", "Animals"], ["fur", "noun", "the thick soft hair on an animal", "bộ lông (thú)", "Polar bears have thick white fur.", "Animals"], ["wings", "noun", "the parts of a bird or bat used to fly", "cánh", "Bats have wings but they aren't birds.", "Animals"], ["cruel", "adjective", "causing pain to people or animals", "tàn nhẫn", "It's cruel to keep big animals in small cages.", "Nature"], ["zookeeper", "noun", "a person who looks after animals in a zoo", "người chăm sóc thú ở sở thú", "The zookeeper feeds the penguins at 3 p.m.", "Animals"], ["by the time", "phrase", "before or when something happened", "vào lúc mà", "By the time we arrived, the show had started.", "Past perfect"], ["already", "adverb", "before a certain time", "đã … rồi", "The tiger had already escaped when they came.", "Past perfect"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f43c,1f43c,1f43c,1f43c,1f6e1-fe0f,1f575-fe0f,1f43e,1fabd,1f608,1f98d,1f570-fe0f,');
+window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

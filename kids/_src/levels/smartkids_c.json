@@ -1,0 +1,335 @@
+{
+ "slug": "smartkids-c",
+ "book": "SMARTKIDS C",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "JOBS",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "CLOTHES",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "FOOD AND DRINK",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "fix": {
+  "jumber": "jumper",
+  "is belt": "is the belt",
+  "is the socks": "are the socks"
+ },
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "Jobs",
+   "guid": "5112428fe12d4d1fbaa9563359f2fd21",
+   "emoji": "👷"
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "What do they do?",
+   "emoji": "🏠",
+   "extra": [
+    {
+     "word": "They bring food and drinks",
+     "like": "waiters"
+    },
+    {
+     "word": "They go to school",
+     "like": "pupils"
+    },
+    {
+     "word": "They read and write",
+     "like": "pupils"
+    },
+    {
+     "word": "They build houses",
+     "like": "builders"
+    },
+    {
+     "word": "They help animals",
+     "like": "vets"
+    },
+    {
+     "word": "They teach ABC and numbers",
+     "like": "teachers"
+    }
+   ]
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "They are waiters",
+   "emoji": "🍽️",
+   "extra": [
+    {
+     "word": "They are waiters",
+     "like": "waiters"
+    },
+    {
+     "word": "They are pupils",
+     "like": "pupils"
+    },
+    {
+     "word": "They are builders",
+     "like": "builders"
+    },
+    {
+     "word": "They are vets",
+     "like": "vets"
+    },
+    {
+     "word": "They are teachers",
+     "like": "teachers"
+    }
+   ]
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "Jobs – review",
+   "guid": "5112428fe12d4d1fbaa9563359f2fd21",
+   "emoji": "🌟",
+   "pres": true
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "Clothes – put on, take off",
+   "guids": [
+    "365dd2ca731b4d99b220106884d1cc72",
+    "dc50c4a468f64b578fcef8e7b0d780c6"
+   ],
+   "emoji": "👕"
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "What color is the hat?",
+   "emoji": "🎨",
+   "extra": [
+    {
+     "word": "The jumper is red",
+     "like": "jumper",
+     "sub": "What color is the jumper?"
+    },
+    {
+     "word": "The shirt is blue",
+     "like": "shirt",
+     "sub": "What color is the shirt?"
+    },
+    {
+     "word": "The jacket is brown",
+     "like": "jacket",
+     "sub": "What color is the jacket?"
+    },
+    {
+     "word": "The hat is yellow",
+     "like": "hat",
+     "sub": "What color is the hat?"
+    },
+    {
+     "word": "The belt is black",
+     "like": "belt",
+     "sub": "What color is the belt?"
+    },
+    {
+     "word": "The socks are white",
+     "like": "sock",
+     "sub": "What color are the socks?"
+    }
+   ]
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "I have got a jumper. It's red",
+   "guid": "a267a94f4c29429b8752f799d78dee2d",
+   "emoji": "🧥"
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "My clothes",
+   "emoji": "🌟",
+   "pres": true,
+   "extra": [
+    {
+     "word": "My jumper is red",
+     "like": "jumper"
+    },
+    {
+     "word": "My shirt is blue",
+     "like": "shirt"
+    },
+    {
+     "word": "My jacket is brown",
+     "like": "jacket"
+    },
+    {
+     "word": "My hat is yellow",
+     "like": "hat"
+    },
+    {
+     "word": "My belt is black",
+     "like": "belt"
+    },
+    {
+     "word": "My socks are white",
+     "like": "sock"
+    }
+   ]
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "Food and drinks",
+   "guid": "16d20a428d094e20b4dee793f7ec40b0",
+   "emoji": "🍰"
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "I like – I don't like",
+   "guid": "85dc96e9f0c54d10a7eef91411fad447",
+   "emoji": "😋"
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "Do you like mango?",
+   "emoji": "🥭",
+   "extra": [
+    {
+     "word": "Do you like mango?",
+     "like": "mango",
+     "sub": "Yes, I do."
+    },
+    {
+     "word": "Do you like cake?",
+     "like": "cake",
+     "sub": "Yes, I do."
+    },
+    {
+     "word": "Do you like plums?",
+     "like": "plum",
+     "sub": "No, I don't."
+    },
+    {
+     "word": "Do you like crisps?",
+     "like": "crisps",
+     "sub": "Yes, I do."
+    },
+    {
+     "word": "Do you like yogurt?",
+     "like": "yogurt",
+     "sub": "No, I don't."
+    },
+    {
+     "word": "Do you like raisins?",
+     "like": "raisins",
+     "sub": "Yes, I do."
+    },
+    {
+     "word": "Do you like milkshake?",
+     "like": "milkshake",
+     "sub": "Yes, I do."
+    },
+    {
+     "word": "Do you like apples?",
+     "like": "apple",
+     "sub": "Yes, I do."
+    }
+   ]
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "This is a mango",
+   "emoji": "🌟",
+   "pres": true,
+   "extra": [
+    {
+     "word": "This is a raisin",
+     "like": "raisins"
+    },
+    {
+     "word": "This is a plum",
+     "like": "plum"
+    },
+    {
+     "word": "These are crisps",
+     "like": "crisps"
+    },
+    {
+     "word": "This is a cake",
+     "like": "cake"
+    },
+    {
+     "word": "This is milkshake",
+     "like": "milkshake"
+    },
+    {
+     "word": "This is yogurt",
+     "like": "yogurt"
+    },
+    {
+     "word": "This is a mango",
+     "like": "mango"
+    },
+    {
+     "word": "This is an apple",
+     "like": "apple"
+    }
+   ]
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hello everyone!",
+   "Today, I will tell you about jobs.",
+   "They are waiters. They bring food and drinks.",
+   "They are pupils. They go to school. They read and write.",
+   "They are builders. They build houses.",
+   "They are vets. They help animals.",
+   "They are teachers. They teach us ABC and numbers.",
+   "Thank you for listening!"
+  ],
+  "2": [
+   "Hello everyone! My name is Sarah.",
+   "I am five years old.",
+   "Today, I will talk about my clothes.",
+   "I have got a jumper. It's red.",
+   "I have got a shirt. It's blue.",
+   "I have got a jacket. It's brown.",
+   "I have got a hat. It's yellow.",
+   "I have got a belt. It's black.",
+   "I have got socks. They are white.",
+   "I put on my hat. I take off my jacket.",
+   "Thank you for listening!"
+  ],
+  "3": [
+   "Hello everyone!",
+   "My name is Kelly. I am five years old.",
+   "Today, I will talk about food and drinks.",
+   "This is a raisin. I like raisins.",
+   "This is a plum. I don't like plums.",
+   "These are crisps. I like crisps.",
+   "This is a cake. I like cakes.",
+   "This is milkshake. I like milkshake.",
+   "This is yogurt. I don't like yogurt.",
+   "This is a mango. I like mangoes.",
+   "This is an apple. I like apples.",
+   "What food do you like?",
+   "Thank you for listening!"
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4 · Post-reading Part 5 – Đọc hiểu từng đoạn · TEST 6 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+<style>
+.txt{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;background:#fff;border:2px solid var(--mint);border-radius:18px;padding:14px;margin:0 0 14px}
+.txt img{width:120px;height:120px;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 3px 0 var(--y)}
+.txt h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:var(--rose);letter-spacing:.5px;font-size:22px}
+.txt p{margin:0;line-height:1.65}
+.txt .lt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff6c7;border:2px solid #f2cf3d;font-weight:900;margin-right:6px;font-size:15px;color:#7a5b00}
+@media (max-width:560px){.txt{grid-template-columns:1fr}.txt img{width:100%;height:220px;object-position:center 25%}}
+.ev{border-radius:6px;transition:background .3s}
+body.fin .ev{background:#fff3b0;box-shadow:0 0 0 2px #fff3b0}
+body.fin .ev::before{content:"Q" attr(data-q);display:inline-block;background:var(--rose);color:#fff;border-radius:8px;font-size:12px;font-weight:900;padding:0 6px;margin-right:4px;vertical-align:1px}
+.title-r{font-family:"Baloo 2",sans-serif;color:#4a78c8;text-align:center;font-size:22px;letter-spacing:1px;margin:4px 0 14px}
+
+.ptx{background:#fff;border:2px solid var(--mint);border-radius:18px;padding:14px 18px;margin:0 0 14px;font-family:Georgia,serif;font-size:17px;line-height:1.65}</style><link rel="stylesheet" href="../../theme/ws.css?v=1">
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 6 · Part 5</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">KET C · READY FOR A2 KEY · TEST 6 · BÀI 4</span><h1>Post-reading Part 5 – Đọc hiểu từng đoạn</h1><p>Email của Cassie – 3 đoạn, 15 câu trắc nghiệm hiểu nội dung</p></div><img class="ws-boo" src="../../theme/boo/thinking.png" alt=""></div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">3 đoạn · 15 câu</span> Đọc hiểu từng đoạn</h2>
+<div class="rub"><p>👉 Email của <b>Cassie</b> (đã điền đủ đáp án, <b>in đậm</b>) được tách thành 3 đoạn. Đọc kỹ từng đoạn rồi trả lời các câu hỏi về nội dung của đoạn đó. Mỗi đoạn chấm riêng.</p><ul><li><b>Lần 1 – First Attempt:</b> làm tất cả rồi nộp → biết điểm và câu nào đúng ✓ / sai ✗ (chưa hiện đáp án).</li><li><b>Lần 2 – Retry:</b> chỉ làm lại những câu sai.</li><li><b>Lần 3 – Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+</section>
+<section class="card">
+<h2><span class="tag">Đoạn 1</span> The trip</h2>
+<div class="ptx">I've just come back <b>(0) from</b> my holiday in Canada. I must tell you about the amazing hotel <b>where</b> we stayed in Quebec City.</div>
+<div class="qs" id="qs0"></div>
+<div id="fm0"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Đoạn 2</span> The ice hotel</h2>
+<div class="ptx">Every year they have to build this hotel again because it's made out <b>of</b> ice – can you believe it? It's very cold inside, of course, but there were warm sleeping bags <b>in</b> every room.</div>
+<div class="qs" id="qs1"></div>
+<div id="fm1"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Đoạn 3</span> The birthday present</h2>
+<div class="ptx">We went to this hotel <b>for</b> my mother's birthday. She loves cold weather and snow, <b>so</b> Dad gave her this surprise present. Unfortunately, we <b>only</b> stayed there one night, because it's very expensive, but I'll never forget it!</div>
+<div class="qs" id="qs2"></div>
+<div id="fm2"></div>
+</section>
+
+<nav class="nav"><a href="../bai-3/">← Bài 3 · Reading Part 5</a><a href="../bai-5/">Bài 5 · Listening Part 5 →</a></nav>
+</main></div>
+<script>
+const P=[[{"q": "Where did Cassie go on holiday?", "opts": ["Canada", "the USA", "Norway"], "a": 0, "ex": "<i>my holiday in <b>Canada</b></i>"}, {"q": "In which city was the hotel?", "opts": ["Toronto", "Quebec City", "Montreal"], "a": 1, "ex": "<i>the amazing hotel where we stayed in <b>Quebec City</b></i>"}, {"q": "Who is Cassie writing to?", "opts": ["her mother", "Julia", "her teacher"], "a": 1, "ex": "<i>Hi <b>Julia</b>,</i>"}], [{"q": "What is the hotel made of?", "opts": ["wood", "ice", "glass"], "a": 1, "ex": "<i>it's made out of <b>ice</b></i>"}, {"q": "How often do they build the hotel?", "opts": ["every year", "every month", "once"], "a": 0, "ex": "<i><b>Every year</b> they have to build this hotel again</i>"}, {"q": "What was it like inside?", "opts": ["very warm", "very cold", "very dark"], "a": 1, "ex": "<i>It's <b>very cold</b> inside, of course</i>"}, {"q": "What was in every room?", "opts": ["a fire", "warm sleeping bags", "a TV"], "a": 1, "ex": "<i>there were <b>warm sleeping bags</b> in every room</i>"}], [{"q": "Why did they go to this hotel?", "opts": ["for Cassie's birthday", "for her mother's birthday", "for Christmas"], "a": 1, "ex": "<i>for <b>my mother's birthday</b></i>"}, {"q": "What does Cassie's mother love?", "opts": ["hot weather", "cold weather and snow", "swimming"], "a": 1, "ex": "<i>She loves <b>cold weather and snow</b></i>"}, {"q": "Who gave the present?", "opts": ["Cassie", "Dad", "Julia"], "a": 1, "ex": "<i><b>Dad</b> gave her this surprise present</i>"}, {"q": "How many nights did they stay?", "opts": ["one", "two", "a week"], "a": 0, "ex": "<i>we only stayed there <b>one night</b></i>"}, {"q": "Why didn't they stay longer?", "opts": ["It was too cold.", "It was very expensive.", "Mum didn't like it."], "a": 1, "ex": "<i>because it's <b>very expensive</b></i>"}, {"q": "How does Cassie feel about the hotel?", "opts": ["She will never forget it.", "She didn't like it.", "She wants to forget it."], "a": 0, "ex": "<i>I'll <b>never forget</b> it!</i> → rất ấn tượng."}, {"q": "Which word best describes the hotel for Cassie?", "opts": ["boring", "amazing", "cheap"], "a": 1, "ex": "<i>the <b>amazing</b> hotel</i>"}, {"q": "How does Cassie end her email?", "opts": ["Bye for now,", "Yours faithfully,", "Love from Mum"], "a": 0, "ex": "<i><b>Bye for now,</b> Cassie</i>"}]];
+P.forEach((D,i)=>PK.flow(document.getElementById('fm'+i),PK.mcq(document.getElementById('qs'+i),D,1),{}));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

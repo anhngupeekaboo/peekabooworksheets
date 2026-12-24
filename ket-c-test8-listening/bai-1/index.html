@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 – Vocabulary · KET C Test 8 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css">
+<script src="../assets/peek.js"></script>
+<style></style>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/ws.css?v=1">
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 KET C · Test 8 · Listening</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">KET C · READY FOR A2 KEY · TEST 8 · BÀI 1</span><h1>Vocabulary – 25 từ quan trọng</h1><p>18 từ trong Listening Test 8 (Parts 1–5) · Giọng đọc en-US Jenny</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> (hoặc nút loa) để nghe phát âm, bấm 💬 để nghe câu trong đề. Nhãn cho biết từ xuất hiện ở đâu: <b>Test 8</b> = từ xuất hiện trong bài nghe Test 8.</p>
+<p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
+<table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 8</th></tr></thead><tbody id="vt"></tbody></table>
+</section>
+
+<section class="card" id="mcard">
+<h2><span class="tag">Phần 3</span> Matching</h2>
+<div class="rub"><p>👉 Bấm vào một <b>từ</b> ở cột trái rồi bấm vào <b>định nghĩa</b> đúng ở cột phải. 5 vòng, mỗi vòng 5 từ.</p><ul><li><b>Lần 1 – First Attempt:</b> làm tất cả rồi nộp → biết điểm và câu nào đúng ✓ / sai ✗ (chưa hiện đáp án).</li><li><b>Lần 2 – Retry:</b> chỉ làm lại những câu sai.</li><li><b>Lần 3 – Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="rounds"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 4</span> Listen &amp; Choose – Nghe và chọn từ</h2>
+<div class="rub"><p>🎧 Bấm ▶ để nghe từ, sau đó chọn từ đúng. 10 câu chọn ngẫu nhiên từ 25 từ – tải lại trang để có bộ câu mới.</p></div>
+<div class="qs" id="lq"></div>
+<div id="lqf"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 5</span> Complete the sentence – Điền từ vào câu trong đề</h2>
+<div class="rub"><p>✍️ Mỗi câu là câu thật trong đề Test 8, bị che mất 1 từ/cụm từ của bài. Bấm 💬 để nghe cả câu nếu cần, rồi gõ từ còn thiếu.</p></div>
+<div class="qs" id="fq"></div>
+<div id="fqf"></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 · Pre-reading →</a></nav>
+</main></div>
+<script>
+const V=[["coffee shop", "noun", "a small restaurant that sells coffee, tea and cakes", "quán cà phê", "Shall we meet in the new coffee shop first?", "Test 8"], ["match", "noun", "a sports game between two teams or players", "trận đấu", "We'll be late for the basketball match!", "Test 8"], ["police officer", "noun", "a person who works for the police", "cảnh sát", "Isn't he a police officer?", "Test 8"], ["shame", "noun", "a sad or disappointing thing", "điều đáng tiếc", "Oh dear, that's a shame.", "Test 8"], ["order", "verb", "to ask for food or drink in a restaurant", "gọi món", "It's the easiest thing to order.", "Test 8"], ["double room", "noun", "a hotel room for two people", "phòng đôi", "The price for a double room is 120 pounds.", "Test 8"], ["single room", "noun", "a hotel room for one person", "phòng đơn", "A single room is 90 pounds a night.", "Test 8"], ["facilities", "noun", "places or equipment that you can use, like a gym or pool", "tiện nghi", "It's a very nice hotel with a lot of facilities.", "Test 8"], ["schedule", "noun", "a plan of what you will do and when", "lịch trình", "We've got a very busy schedule!", "Test 8"], ["painting", "noun", "a picture made with paint", "bức tranh; môn vẽ", "Here's a very lovely painting.", "Test 8"], ["furniture", "noun", "things like tables, chairs and beds", "đồ nội thất", "She thinks modern furniture is horrible!", "Test 8"], ["lamp", "noun", "a thing that gives light, often on a table", "đèn", "This table lamp is the best for Mum!", "Test 8"], ["try on", "phrasal verb", "to put on clothes to see if they fit", "mặc thử", "My grandfather's trying on a pair of trousers.", "Test 8"], ["select", "verb", "to choose", "chọn", "You need to select the number of tickets first.", "Test 8"], ["umbrella", "noun", "a thing you hold over your head when it rains", "cái ô", "I don't even have an umbrella.", "Test 8"], ["underground", "noun", "a train system that runs under a city", "tàu điện ngầm", "Take the underground and get off at the next stop.", "Test 8"], ["coach", "noun", "a comfortable bus for long trips", "xe khách", "The coach will be there at 7.30.", "Test 8"], ["ice skating", "noun", "moving on ice wearing special boots", "trượt băng", "She always goes ice skating on Sundays.", "Test 8"]];
+const h=PK.h,au=i=>'audio/w'+String(i+1).padStart(2,'0')+'.mp3',ae=i=>'audio/e'+String(i+1).padStart(2,'0')+'.mp3';
+/* table */
+const vt=document.getElementById('vt');
+V.forEach((v,i)=>vt.append(h('tr',{},
+ h('td',{class:'n'},i+1),
+ h('td',{class:'w'},h('button',{class:'say',type:'button','aria-label':'Nghe '+v[0],onclick:()=>PK.play(au(i))},'🔊'),h('span',{style:'cursor:pointer',onclick:()=>PK.play(au(i))},v[0])),
+ h('td',{class:'pos'},v[1]),h('td',{},v[2]),h('td',{class:'vi'},v[3]),
+ h('td',{},h('button',{class:'say',type:'button','aria-label':'Nghe câu ví dụ',onclick:()=>PK.play(ae(i))},'💬'),h('i',{},v[4]),' ',h('span',{class:'pill',style:'font-size:12px;padding:1px 8px'},v[5])))));
+/* play all */
+let chain=null;const pa=document.getElementById('playall');
+pa.onclick=()=>{if(chain!==null){chain=null;PK.player.pause();pa.textContent='▶ Tự động đọc cả 25 từ';return}
+ chain=0;pa.textContent='⏸ Dừng';const rows=[...vt.children];
+ const next=()=>{if(chain===null)return;if(chain>=V.length){chain=null;pa.textContent='▶ Tự động đọc cả 25 từ';rows.forEach(r=>r.style.outline='');return}
+  rows.forEach(r=>r.style.outline='');rows[chain].style.outline='3px solid #5fd3a9';rows[chain].scrollIntoView({block:'nearest',behavior:'smooth'});
+  PK.player.onended=()=>{PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(au(chain))};
+ next()};
+/* flashcards */
+PKFlash.v('pkfc',V,'audio/','2615,26bd,1f46e,1f633,1f37d-fe0f,1f6cf-fe0f,1f6cf-fe0f,1f3df-fe0f,23f0,1f3a8,1f6cb-fe0f,1f4a1,1f457,,2602-fe0f,1f687,1f68c,26f8-fe0f','b8615d576364,d6af5858b97f,035bf58a1033,926130e4cc9d,fe2489db5b37,1cd68512c2c6,6a977e39e59d,3b512075628e,259c55a5abce,032ac01df606,d8dfd4921ae0,25e6438adf5c,af9464ae6f17,1fdb64c14a19,793dde984625,2fe367c7d9d7,91a6c3d0cd75,836bf0be955c');
+/* matching: 5 rounds x 5, three-stage flow */
+const tabs=document.getElementById('tabs'),rounds=document.getElementById('rounds');
+const R=[0,1,2,3,4].map(r=>PK.shuffle(V.map((_,i)=>i),777).slice(r*5,r*5+5));
+const panes=R.map((ids,r)=>{
+ const pane=h('div',{hidden:r>0});const L='ABCDE';
+ const defs=PK.shuffle(ids,r*97+13);
+ const words=ids.map(i=>h('button',{class:'mi word',type:'button'},h('span',{class:'lt'},'?'),h('span',{},V[i][0]),h('span',{class:'pb',style:'display:none'})));
+ const dbtn=defs.map((i,k)=>h('button',{class:'mi',type:'button'},h('span',{class:'lt'},L[k]),h('span',{},V[i][2],h('span',{class:'cor',hidden:true},' → '+V[i][0]+' · '+V[i][3]))));
+ pane.append(h('div',{class:'mt'},h('div',{class:'mcol'},words),h('div',{class:'mcol'},dbtn)));
+ let sel=null;const pick=ids.map(()=>-1);
+ const items=ids.map((id,k)=>{const lt=words[k].querySelector('.lt'),pb=words[k].querySelector('.pb');
+  const it={ok:false,locked:false,
+   answered:()=>pick[k]>=0,correct:()=>defs[pick[k]]===id,focus:()=>words[k].focus(),
+   mark:ok=>{words[k].classList.toggle('ok',ok);words[k].classList.toggle('bad',!ok);pb.style.display='grid';pb.style.background=ok?'var(--ok)':'var(--bad)';pb.textContent=ok?'✓':'✗'},
+   lock:b=>{it.locked=b;words[k].disabled=b},
+   retry:()=>{pick[k]=-1;lt.textContent='?';words[k].classList.remove('bad');pb.style.display='none'},
+   reveal:()=>{lt.textContent=L[defs.indexOf(id)];if(!it.ok){words[k].classList.remove('bad');words[k].style.outline='3px dashed var(--ok)'}dbtn.forEach(d=>{d.querySelector('.cor').hidden=false;d.disabled=true})},
+   reset:()=>{pick[k]=-1;it.ok=false;it.locked=false;words[k].disabled=false;words[k].className='mi word';words[k].style.outline='';lt.textContent='?';pb.style.display='none';dbtn.forEach(d=>{d.querySelector('.cor').hidden=true;d.disabled=false})}};
+  return it});
+ words.forEach((w,k)=>w.onclick=()=>{if(items[k].locked)return;words.forEach(x=>x.classList.remove('sel'));sel=k;w.classList.add('sel');PK.play(au(ids[k]))});
+ dbtn.forEach((d,j)=>d.onclick=()=>{if(sel===null||d.disabled)return;const prev=pick.indexOf(j);
+  if(prev>=0&&prev!==sel){if(items[prev].locked){PK.toast('Định nghĩa này đã được nối đúng rồi!');return}pick[prev]=-1;words[prev].querySelector('.lt').textContent='?'}
+  pick[sel]=j;words[sel].querySelector('.lt').textContent=L[j];words[sel].classList.remove('sel');sel=null});
+ PK.flow(pane,items,{unit:'từ'});
+ rounds.append(pane);return pane});
+const tb=R.map((_,r)=>h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(r===0),onclick:()=>{panes.forEach((p,i)=>p.hidden=i!==r);tb.forEach((t,i)=>t.setAttribute('aria-selected',String(i===r)))}},'Vòng '+(r+1)));
+tabs.append(...tb);
+/* listen & choose (three-stage flow) */
+const lq=document.getElementById('lq');
+const pickIds=PK.shuffle(V.map((_,i)=>i)).slice(0,10);
+const LD=pickIds.map(id=>{const others=PK.shuffle(V.map((_,i)=>i).filter(i=>i!==id)).slice(0,2);const opts=PK.shuffle([id,...others]);
+ return {q:'<button class="play" type="button" data-src="'+au(id)+'" aria-label="Nghe" style="width:44px;height:44px;vertical-align:middle">▶</button> Nghe và chọn từ bạn nghe được.',opts:opts.map(o=>V[o][0]),a:opts.indexOf(id),ex:'<b>'+V[id][0]+'</b> – '+V[id][3]+' · <i>'+V[id][2]+'</i>'}});
+lq.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b)PK.play(b.dataset.src)});
+PK.flow(document.getElementById('lqf'),PK.mcq(lq,LD),{});
+/* complete the sentence (gap fill) */
+const FQ=[{"i": 0, "ans": "coffee shop", "pre": "Shall we meet in the new ", "post": " first?"}, {"i": 2, "ans": "police officer", "pre": "Isn't he a ", "post": "?"}, {"i": 5, "ans": "double", "pre": "The price for a ", "post": " room is 120 pounds."}, {"i": 7, "ans": "facilities", "pre": "It's a very nice hotel with a lot of ", "post": "."}, {"i": 8, "ans": "schedule", "pre": "We've got a very busy ", "post": "!"}, {"i": 10, "ans": "furniture", "pre": "She thinks modern ", "post": " is horrible!"}, {"i": 12, "ans": "trying on", "pre": "My grandfather's ", "post": " a pair of trousers."}, {"i": 13, "ans": "select", "pre": "You need to ", "post": " the number of tickets first."}, {"i": 14, "ans": "umbrella", "pre": "I don't even have an ", "post": "."}, {"i": 16, "ans": "coach", "pre": "The ", "post": " will be there at 7.30."}, {"i": 17, "ans": "ice skating", "pre": "She always goes ", "post": " on Sundays."}];
+const fq=document.getElementById('fq');
+const fItems=FQ.map((d,k)=>{const v=V[d.i];
+ const inp=PK.mkGap(Math.max(6,d.ans.length*0.7+2));
+ const fb=h('div',{class:'fb',hidden:true,html:'<span class="k">'+d.ans+'</span> – '+v[3]+' · <i>'+v[2]+'</i>'});
+ const el=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},k+1),h('div',{},h('button',{class:'say',type:'button','aria-label':'Nghe câu',onclick:()=>PK.play(ae(d.i))},'💬'),' ',d.pre,inp,d.post)),fb);
+ fq.append(el);
+ return PK.gapItem(inp,{a:[d.ans],ex:1},{fb,hintOnRetry:true})});
+PK.flow(document.getElementById('fqf'),fItems,{unit:'câu'});
+
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

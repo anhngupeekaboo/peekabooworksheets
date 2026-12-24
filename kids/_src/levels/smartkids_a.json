@@ -1,0 +1,176 @@
+{
+ "slug": "smartkids-a",
+ "book": "SMARTKIDS A",
+ "author": 33860666,
+ "units": {
+  "1": [
+   "ACTIONS",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "2": [
+   "SCHOOL THINGS",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "3": [
+   "TOYS",
+   "#1e88e5",
+   "#eaf4ff"
+  ]
+ },
+ "fix": {
+  "BALOON": "balloon",
+  "DINORSAUR": "dinosaur",
+  "books": "book"
+ },
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 1,
+   "title": "Actions 1",
+   "guid": "90ae9836b6104560b33bcfa7bb73339c",
+   "emoji": "🏃"
+  },
+  {
+   "day": "3-4",
+   "unit": 1,
+   "title": "Actions 2",
+   "guid": "41f92682d45c48b6b383cb1b4405b023",
+   "emoji": "🤸"
+  },
+  {
+   "day": "5-6",
+   "unit": 1,
+   "title": "I can stand up",
+   "guid": "bddbd31773fb44cfaa1b9f0903d855a7",
+   "emoji": "🙋"
+  },
+  {
+   "day": "7-8",
+   "unit": 1,
+   "title": "I can look up",
+   "guid": "8fa31b32f718491b8a378e0fc2f75fca",
+   "emoji": "👀",
+   "pres": true
+  },
+  {
+   "day": "9-10",
+   "unit": 2,
+   "title": "School things 1",
+   "guid": "4e73cd415e4348d8bdcedf81684e1f3d",
+   "emoji": "✏️"
+  },
+  {
+   "day": "11-12",
+   "unit": 2,
+   "title": "School things 2",
+   "guid": "00abe33e5437426ab5263599c4e2834f",
+   "emoji": "🎒"
+  },
+  {
+   "day": "13-14",
+   "unit": 2,
+   "title": "I can write",
+   "guid": "1f34a408f442419f98d4f5382baa354c",
+   "emoji": "📝"
+  },
+  {
+   "day": "15-16",
+   "unit": 2,
+   "title": "It's a notebook. I can write.",
+   "guid": "41db9c19a411435b93764a9f0d56802c",
+   "emoji": "📓",
+   "pres": true
+  },
+  {
+   "day": "17-18",
+   "unit": 3,
+   "title": "Toys 1",
+   "guid": "5194a440ec974422811de6e32baedbb6",
+   "emoji": "🧸"
+  },
+  {
+   "day": "19-20",
+   "unit": 3,
+   "title": "Toys 2",
+   "guid": "1398eb7b0d444f55b428e1b39ccfc362",
+   "emoji": "🚂"
+  },
+  {
+   "day": "21-22",
+   "unit": 3,
+   "title": "I can fly a kite",
+   "guid": "3e6f7a14a9b14ac48189c3c29b15e555",
+   "emoji": "🪁"
+  },
+  {
+   "day": "23-24",
+   "unit": 3,
+   "title": "It's a plane. I can control the plane.",
+   "guid": "b8d7192e74c343e0b6ed2f9d0c2aa7cd",
+   "emoji": "✈️",
+   "pres": true
+  }
+ ],
+ "pres": {
+  "1": [
+   "Hello everyone!",
+   "My name is Sarah. I am five years old.",
+   "Today, I will talk about actions.",
+   "What can you do? I can stand up.",
+   "What can you do? I can sit down.",
+   "What can you do? I can clap.",
+   "What can you do? I can look up.",
+   "What can you do? I can look down.",
+   "What can you do? I can turn around.",
+   "What can you do? I can sing.",
+   "What can you do? I can jump.",
+   "What can you do? I can sleep.",
+   "What can you do? I can hug.",
+   "What can you do? I can fly a kite.",
+   "What can you do? I can stomp.",
+   "What can you do? I can listen.",
+   "What can you do? I can kick.",
+   "What can you do? I can hop.",
+   "What can you do? I can tickle.",
+   "What can you do? I can play the guitar.",
+   "Thank you for listening!"
+  ],
+  "2": [
+   "Hello everyone!",
+   "My name is Sarah. I am five years old.",
+   "Today, I will talk about school things.",
+   "It's a notebook. I can write.",
+   "It's a desk. I can study.",
+   "It's a pencil. I can draw.",
+   "It's a crayon. I can color.",
+   "It's a chair. I can sit down.",
+   "It's an eraser. I can erase.",
+   "It's a bag. I can carry my bag.",
+   "It's a book. I can read.",
+   "It's a ruler. I can measure.",
+   "It's a pencil case. I can put my pens and pencils inside.",
+   "It's a pen. I can write.",
+   "It's a sharpener. I can sharpen my pencil.",
+   "Thank you for listening!"
+  ],
+  "3": [
+   "Hello everyone!",
+   "My name is Sarah. I am five years old.",
+   "Today, I will talk about my toys.",
+   "It's a dinosaur. It's blue. I can play with the dinosaur. I have one dinosaur.",
+   "It's a car. It's blue. I can drive the car. I have two cars.",
+   "It's a balloon. It's red. I can blow up the balloon. I have four balloons.",
+   "It's a train. It's red, blue, and green. I can control the train. I have five trains.",
+   "It's a teddy bear. It's brown. I can hug the teddy bear. I have six teddy bears.",
+   "It's a robot. It's grey. I can control the robot. I have seven robots.",
+   "It's a ball. It's pink, yellow, and blue. I can bounce the ball. I have eight balls.",
+   "It's a kite. It's red and yellow. I can fly the kite. I have nine kites.",
+   "It's a doll. It's red and brown. I can hug the doll. I have ten dolls.",
+   "It's a plane. It's blue and yellow. I can control the plane. I have one plane.",
+   "It's a puppet. It's red and yellow. I can control the puppet. I have two puppets.",
+   "Thank you for listening!"
+  ]
+ }
+}

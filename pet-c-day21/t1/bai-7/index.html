@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 7 · Post-listening – Dictation · PET C Day 21 · Test 4 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day21.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day21.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/ws.css?v=1">
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 21 · Test 4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET C · DAY 21 · TEACHER LESSON · TEST 4 · BÀI 7</span><h1>Post-listening – Dictation</h1><p>Ready for B1 Preliminary for Schools · Test 4 · Transcript Listening Part 1 · 7 đoạn · 34 chỗ trống</p></div><img class="ws-boo" src="../../../theme/boo/listen.png" alt=""></div></div></header>
+<main class="wrap">
+<div class="gv"><b>👩‍🏫 Hướng dẫn giáo viên</b><p>Nghe lại từng đoạn và điền từ. Có thể <b>in bản Dictation</b> (trang Handout) cho HS viết tay. Sau Lần 3, cho HS nghe lại cả bài một lần nữa.</p></div>
+<section class="card">
+<h2><span class="tag">Dictation</span> Listening Part 1 – Test 4</h2>
+<div class="rub"><p>🎧 Mỗi đoạn là 1 hội thoại của Part 1 (Question 1–7), audio đặt ngay trước đoạn. Bấm ▶ để nghe (nghe lại bao nhiêu lần cũng được), rồi điền <b>mỗi chỗ trống 1 từ</b>.</p>
+<ul><li><b>Lần 1:</b> không gợi ý – tự nghe và viết.</li><li><b>Lần 2:</b> chỗ sai được xóa và có <b>gợi ý chữ cái đầu</b>.</li><li><b>Lần 3:</b> hiển thị đáp án đúng.</li></ul></div>
+<div class="ctrl" style="margin-bottom:12px"><label>Cả bài:</label><audio class="fullaudio" controls preload="none" src="../bai-6/audio/full.mp3"></audio>
+<label for="rate">Tốc độ đoạn:</label><select id="rate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></div>
+<div class="lv" id="lv" style="margin-bottom:12px"><span class="on">Lần 1 · Không gợi ý</span><span>Lần 2 · Chữ cái đầu</span><span>Lần 3 · Đáp án</span></div>
+<div id="dict"></div>
+<div id="fm"></div>
+</section>
+<nav class="nav"><a href="../bai-6/">← Bài 6 · Listening Part 1</a><a href="../">Danh sách bài →</a></nav>
+</main></div>
+<script>
+const S=[{"audio": "audio/s1.mp3", "lines": [["Dad", "What shall we have for [[dinner]], Grace?"], ["Grace", "I don't know, Dad. I had a piece of [[cake]] and some tea an hour ago so I'm not so [[hungry]] now."], ["Dad", "How about ordering pizza?"], ["Grace", "Mmmmm, you know I love pizza – I could eat pizza every day! – but I think I'll just have some fruit [[salad]] this evening. What are you going to eat?"], ["Dad", "Well, I'll make a couple of [[hamburgers]] and chips. And maybe I'll have a little fruit, too."]]}, {"audio": "audio/s2.mp3", "lines": [["Tom", "I mustn't forget to get a [[souvenir]] for my sister Sally."], ["Eddie", "This black T-shirt with the Eiffel Tower's [[lovely]], isn't it? I think she might like it."], ["Tom", "Yeah, but she has [[loads]] of T-shirts and I wanted something more interesting. Do you think she'd like this scarf?"], ["Eddie", "Ugh! It's [[awful]]! Look: I got my sister this French perfume. Maybe you could get one for Sally, too."], ["Tom", "I don't know. I [[guess]] she'll get the usual T-shirt: she wears them all the time, so she'll probably enjoy having one from Paris."]]}, {"audio": "audio/s3.mp3", "lines": [["Mum", "Hi Dave. Is everything all right?"], ["Dave", "Hi, Mum. I'm afraid I [[missed]] the train back home. I was chatting with my [[coach]] at the football pitch when I realised it was late. I ran as fast as I could but I couldn't make it in [[time]]. Could you pick me up from the coach [[station]] when you leave the office? I'll be in front of the main [[entrance]] at 5.30."], ["Mum", "OK, don't worry. I'll pick you up."], ["Dave", "Thanks Mum!"]]}, {"audio": "audio/s4.mp3", "lines": [["Boy", "Excuse me, could you tell me the [[way]] to the town hall from here?"], ["Man", "Sure. It's not far so you can walk there. Just go past the [[hospital]] and take the first on the [[left]]."], ["Boy", "Is the hospital the building with the stone [[statue]] outside the front door?"], ["Man", "No, that's the History Museum. The hospital is the tall building over there. When you turn left you'll see the town hall with a [[flag]] above the entrance. You can't miss it."], ["Boy", "Thank you."]]}, {"audio": "audio/s5.mp3", "lines": [["Adam", "I can't [[wait]] to play this game!"], ["Matt", "You bought it?! I thought you said it was too [[expensive]]."], ["Adam", "Well, actually, I couldn't spend 50 pounds on a game, but last week there was a 40% [[discount]] at the shop I always go to and they took it down to 30 pounds, so I got it."], ["Matt", "That's great."], ["Adam", "Why don't you come over this [[afternoon]] so we can try it?"], ["Matt", "Sure, see you later then."]]}, {"audio": "audio/s6.mp3", "lines": [["Luke", "Hi, Carol. How's your mother's new job at the [[bakery]]?"], ["Carol", "It's great. She says she really loves the [[smell]] of the bread as she gets it out of the [[oven]]. The morning is the busiest time: they get calls from restaurant owners ordering bread or cakes that must be [[delivered]] before lunchtime."], ["Luke", "Well, I guess it's much more fun than sitting at a [[desk]] and staring at a computer all day. I'm sure she doesn't miss working at the office, does she?"], ["Carol", "No, that's for sure."]]}, {"audio": "audio/s7.mp3", "lines": [["Adele", "Aww, the little white one in the corner of the [[cage]] is so cute. Can we get it, Mum?"], ["Mum", "I don't know, Adele. Our cat Toby might not like it."], ["Adele", "But my friend Emma says there are no problems with her [[pets]]: she has a rabbit, a dog and a cat and they all get on [[well]]."], ["Mum", "OK, let's buy it. We'll need to get some [[food]] too, though. What do rabbits eat?"], ["Adele", "I know they eat [[carrots]], but I think we should ask the pet shop assistant: she'll suggest the best food for it."]]}];
+PK.dictation(document.getElementById('dict'),S);
+</script>
+<script src="../../../lookup/lookup.js" defer></script>
+</body>
+</html>

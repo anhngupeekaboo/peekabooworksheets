@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 7 · Post-listening – Dictation · PET C Day 22 · Test 5 · PEEKABOO</title>
+<link rel="icon" href="../../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/peek.css?v=1">
+<link rel="stylesheet" href="../../assets/day22.css?v=1">
+<script src="../../assets/peek.js?v=1"></script>
+<script src="../../assets/day22.js?v=1"></script>
+<link rel="stylesheet" href="../../../theme/ws.css?v=1">
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 PET C · Day 22 · Test 5</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET C · DAY 22 · HANDOUT · TEST 5 · BÀI 7</span><h1>Post-listening – Dictation</h1><p>Ready for B1 Preliminary for Schools · Test 5 · Transcript Listening Part 2 · 6 đoạn · 46 chỗ trống</p></div><img class="ws-boo" src="../../../theme/boo/listen.png" alt=""></div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Dictation</span> Listening Part 2 – Test 5</h2>
+<div class="rub"><p>🎧 Mỗi đoạn là 1 hội thoại của Part 2 (Question 8–13), audio đặt ngay trước đoạn. Bấm ▶ để nghe (nghe lại bao nhiêu lần cũng được), rồi điền <b>mỗi chỗ trống 1 từ</b>.</p>
+<ul><li><b>Lần 1:</b> không gợi ý – tự nghe và viết.</li><li><b>Lần 2:</b> chỗ sai được xóa và có <b>gợi ý chữ cái đầu</b>.</li><li><b>Lần 3:</b> hiển thị đáp án đúng.</li></ul></div>
+<div class="ctrl" style="margin-bottom:12px"><label>Cả bài:</label><audio class="fullaudio" controls preload="none" src="../bai-6/audio/full.mp3"></audio>
+<label for="rate">Tốc độ đoạn:</label><select id="rate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></div>
+<div class="lv" id="lv" style="margin-bottom:12px"><span class="on">Lần 1 · Không gợi ý</span><span>Lần 2 · Chữ cái đầu</span><span>Lần 3 · Đáp án</span></div>
+<div id="dict"></div>
+<div id="fm"></div>
+</section>
+<nav class="nav"><a href="../bai-6/">← Bài 6 · Listening Part 2</a><a href="../">Danh sách bài →</a></nav>
+</main></div>
+<script>
+const S=[{"audio": "audio/s1.mp3", "lines": [["Doctor", "Hello Sam, what seems to be the [[trouble]]?"], ["Boy", "Well, I've got a really bad [[cold]] and a [[headache]]."], ["Doctor", "I see. And how long have you been feeling like this?"], ["Boy", "Well, the headache only started [[yesterday]], but I've had a cold for a [[week]]. I didn't go to school for the last two days and my mum made me stay in [[bed]], but I still don't feel any better."], ["Doctor", "OK, let's have a look at you…"]]}, {"audio": "audio/s2.mp3", "lines": [["Girl", "So did you have a good [[weekend]], Dan?"], ["Boy", "It was OK. I went to the cinema with my friends on Sunday afternoon."], ["Girl", "Really? What did you see?"], ["Boy", "The new Shadowhunters film. I thought it was pretty [[cool]]."], ["Girl", "That's funny! I saw that on Sunday, too, but I didn't see you at the cinema. Was it the 3 o'clock [[showing]]?"], ["Boy", "Yes, but we got there a bit [[late]] and sat at the [[back]] of the cinema."], ["Girl", "Well, I was at the back of the [[Odeon]], too. How [[strange]]!"], ["Boy", "Ah, that [[explains]] it, Lizzie. I saw it at the Plaza. That's why we didn't see each other!"]]}, {"audio": "audio/s3.mp3", "lines": [["Boy", "How was your holiday at the water sports [[centre|center]]? Did you go windsurfing?"], ["Girl", "Yes, I did. I found that the windsurfing [[course]] I did last year was a big help because I could go [[straight]] out on the water. I tried [[sailing]] too, but I didn't really like it."], ["Boy", "Why not? I love sailing."], ["Girl", "Well, I [[expected]] it to be more exciting, but you spend most of your time just sitting in a [[boat]]…"], ["Boy", "Hmmm, I don't think that's quite true, Julia! Anyway, did you do any other water sports?"], ["Girl", "Well, lots of people were having lessons in waterskiing, but I didn't have [[enough]] time for that. I preferred to spend the week just windsurfing in the end, to be [[honest]]."]]}, {"audio": "audio/s4.mp3", "lines": [["Girl", "Look at these shoes, Ben. Do you like them? Are the [[heels]] too high?"], ["Boy", "I think the heels are OK, but I don't really like the [[colour|color]]. They are a bit [[boring]]: too much like school shoes. What about these [[silver]] ones?"], ["Girl", "Ben! Are you [[crazy]]? I can't go to the party in silver shoes! But you're right about the colour of the others. Oh dear, this is really [[annoying]]. Mum says that if I don't find something today, I'll have to wear the shoes I had at my sister's [[wedding]]…"], ["Boy", "Well, what about those [[blue]] ones over there?"], ["Girl", "Wow! I totally love those ones! You're [[brilliant]], Ben!"]]}, {"audio": "audio/s5.mp3", "lines": [["Girl", "Is that a photo of your new dog, Jim? He's so [[sweet]]!"], ["Boy", "Yeah, this is Zorro. He's a bit [[crazy]]!"], ["Girl", "Actually, I think he looks a lot like your [[old]] dog."], ["Boy", "Hmmm, maybe he looks [[similar]] in this photo, but Zorro's a lot [[bigger]] than Jasper was, and he's much [[friendlier]]. But I [[miss]] Jasper, of course. He wasn't very friendly and he was much [[lazier]] than Zorro, but for me he was the best dog ever!"]]}, {"audio": "audio/s6.mp3", "lines": [["Boy", "So have you thought about what you'll do when you [[leave]] school yet, Jessie?"], ["Girl", "No, not really. I [[suppose]] I'll go to [[university]], but I don't know what to study and I really don't know what job I'll end up doing. I'd quite like to work with [[animals]], but I really hate biology so I can't be a [[vet]] like my dad… What about you, Harry? What will you do?"], ["Boy", "Well, I want to do a gap [[year]] before university, then I'm going to study [[medicine]]. Both of my parents are doctors and it's such an important job. I hope that one day I'll do that too."]]}];
+PK.dictation(document.getElementById('dict'),S);
+</script>
+<script src="../../../lookup/lookup.js" defer></script>
+</body>
+</html>

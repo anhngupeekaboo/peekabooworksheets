@@ -1,0 +1,205 @@
+{
+ "slug": "movers-b",
+ "book": "MOVERS B",
+ "author": 33860666,
+ "mode": "text",
+ "units": {
+  "9": [
+   "UNIT 9: SPORTS AND ACTIVITIES",
+   "#f15a24",
+   "#fff1ea"
+  ],
+  "10": [
+   "UNIT 10: AFTER SCHOOL ACTIVITIES",
+   "#3bab4a",
+   "#eefaec"
+  ],
+  "11": [
+   "UNIT 11: ENTERTAINMENT",
+   "#1e88e5",
+   "#eaf4ff"
+  ],
+  "12": [
+   "UNIT 12: JOBS",
+   "#8e44ad",
+   "#f5ecfb"
+  ],
+  "13": [
+   "UNIT 13: PLACES IN A TOWN",
+   "#e91e63",
+   "#fdeaf1"
+  ],
+  "14": [
+   "UNIT 14: TRANSPORT",
+   "#00897b",
+   "#e6f6f4"
+  ],
+  "15": [
+   "UNIT 15: CLOTHES",
+   "#f39c12",
+   "#fff5e3"
+  ],
+  "16": [
+   "UNIT 16: SHOPPING",
+   "#5c6bc0",
+   "#eef0fb"
+  ]
+ },
+ "fix": {},
+ "max": 18,
+ "days": [
+  {
+   "day": "1-2",
+   "unit": 9,
+   "title": "Sports and activities & Health",
+   "emoji": "⚽",
+   "guids": [
+    "4feaad3f52e84dedb9d9e4c8b2ac48a9",
+    "1683e8f4be5f49d8b92c6b3db7f8241c",
+    "f32b9d061c8c45cca1fbb430bfd15148",
+    "7e316726b7ed4977a17fa88df03eb44e"
+   ],
+   "gram": [
+    "mv_like_ing"
+   ]
+  },
+  {
+   "day": "4-5",
+   "unit": 10,
+   "title": "After school activities & Jobs around the house",
+   "emoji": "🏠",
+   "guids": [
+    "6fdff027de264b96a93ad3f97c25f12a",
+    "f5640e8bb5ab40b1a9b93de1ee7043e4",
+    "b42450e58e874b139b9b8e8874fe5594",
+    "5bbe6b3d83f34ed4bfa8475055f2e19d",
+    "e8ec9e38f26a42d38ca3adf7ce429ee5"
+   ],
+   "gram": [
+    "mv_pres_cont"
+   ]
+  },
+  {
+   "day": "7-8",
+   "unit": 11,
+   "title": "Entertainment & Technology",
+   "emoji": "💻",
+   "guids": [
+    "e38b4a3daf9640fd823f480dabfa8254",
+    "83ea70cc9a7f4b2d9ea577083ca4e027",
+    "0b176fff3cef4d0abf5e2fb623e10b61"
+   ],
+   "gram": [
+    "mv_frequency"
+   ]
+  },
+  {
+   "day": "10-11",
+   "unit": 12,
+   "title": "Jobs & In a cafe)",
+   "emoji": "👷",
+   "guids": [
+    "3a913e922ef343438f3ceef9cc37d07a",
+    "d1069d9a3f5149688cbd33455ff78bc2",
+    "7f1b0d78bcaf4ae984388d323f5f502d"
+   ],
+   "gram": [
+    "mv_ps_pc"
+   ]
+  },
+  {
+   "day": "13-14",
+   "unit": 12,
+   "title": "Review – Unit 9-12",
+   "emoji": "⭐",
+   "guids": [
+    "d4be7482559948f6b10afde0785bd878",
+    "167aa80d52854f3a911a9b2ffacfdcdc"
+   ],
+   "review": true,
+   "gram": [
+    "mv_ps_pc"
+   ]
+  },
+  {
+   "day": "16-17",
+   "unit": 13,
+   "title": "Places in a town & Adjectives: places",
+   "emoji": "🏙️",
+   "guids": [
+    "148a16397131400591e3be89affd8706",
+    "79d07fe491de4ef0a90db71efd7389a6",
+    "2f68879904614498a072cda151b36a8f"
+   ],
+   "gram": [
+    "mv_isthere_prep"
+   ]
+  },
+  {
+   "day": "19-20",
+   "unit": 14,
+   "title": "Transport & Phrases: going out",
+   "emoji": "🚌",
+   "guids": [
+    "066b8e4f03224b0b87688c174d3db2fb",
+    "f858158ae6dc43179262daa5764cefcf"
+   ],
+   "gram": [
+    "mv_conj_lets"
+   ]
+  },
+  {
+   "day": "22-23",
+   "unit": 15,
+   "title": "Clothes & Phrases: people",
+   "emoji": "👕",
+   "guids": [
+    "66e311cc7e44483d904557d296ec1e07",
+    "b97222b8db84480fbe202e73898e9e78"
+   ],
+   "gram": [
+    "mv_plurals_people"
+   ]
+  },
+  {
+   "day": "25-26",
+   "unit": 16,
+   "title": "Shopping & Money and prices",
+   "emoji": "🛍️",
+   "guids": [
+    "0498d36656824d8eb0aa056796884aa5",
+    "8aecee6269a44b1b85d0e351137baf2e"
+   ],
+   "gram": [
+    "mv_need_too"
+   ]
+  },
+  {
+   "day": "28-29",
+   "unit": 16,
+   "title": "Review – Unit 13-16",
+   "emoji": "⭐",
+   "guids": [
+    "5ef28ea04c7047e4b34aa2d414bfb3f5"
+   ],
+   "review": true,
+   "gram": [
+    "mv_need_too"
+   ]
+  }
+ ],
+ "onday": [
+  {
+   "day": "15",
+   "unit": 12,
+   "title": "Review Units 9–12 + Speaking Test",
+   "emoji": "⭐"
+  },
+  {
+   "day": "30",
+   "unit": 16,
+   "title": "Final review + Speaking Test",
+   "emoji": "⭐"
+  }
+ ]
+}

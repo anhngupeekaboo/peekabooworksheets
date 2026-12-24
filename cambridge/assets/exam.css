@@ -148,3 +148,31 @@
 .clips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-top:6px}
 .clips>b{color:var(--deep);margin-right:4px}
 .clips .clip{padding:6px 10px;font-size:.92em}
+/* In đề: giống tờ đề gốc, part nhiều trang gộp vào 1 trang A4 */
+@media print{
+ html:has(body.printing),body.printing{background:#fff!important}
+ #printArea{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printArea .ph{border-bottom:0;font-size:11pt;margin-bottom:2mm}
+ #printArea h2{font:800 15pt/1.2 "Baloo 2",Arial,sans-serif;color:#000;margin:0 0 2mm}
+ #printArea .ppages{display:flex;flex-direction:column;align-items:center;gap:3mm;break-inside:avoid}
+ #printArea .ppages .pfig{margin:0;position:relative}
+ #printArea .ppages .pimg{margin:0;max-width:100%;width:auto;object-fit:contain}
+ #printArea .ppages.n1 .pimg{max-height:232mm}
+ #printArea .ppages.n2 .pimg{max-height:113mm}
+ #printArea .ppages.n3 .pimg{max-height:74mm}
+ #printArea .ppages.row{flex-direction:row;align-items:flex-start;justify-content:center}
+ #printArea .ppages.row .pfig{flex:1 1 0}
+ #printArea .ppages.row .pimg{width:100%;max-height:232mm}
+}
+@media print{
+ #printArea .pqn{display:inline-block;min-width:7mm;font-weight:800}
+ #printArea .popt{margin:1.5mm 0 0 7mm}
+ #printArea .popt>div{margin:.8mm 0}
+ #printArea .popt.inl{display:flex;flex-wrap:wrap;gap:1mm 9mm}
+ #printArea .popt.abc{margin-left:0;justify-content:space-around;width:70%}
+ #printArea .pL{display:inline-block;min-width:5mm}
+ #printArea li.pnot{display:grid!important;grid-template-columns:7mm 1fr 1fr;gap:4mm;align-items:center;margin:4mm 0!important}
+ #printArea li.pnot .popt{margin:0}
+ #printArea .pnbox>div{background:#fff!important;border:1.5px solid #000!important;border-radius:6px!important;padding:3mm 4mm!important;text-align:center}
+}
+@media print{#printArea mark{background:none!important;color:inherit!important;padding:0}}

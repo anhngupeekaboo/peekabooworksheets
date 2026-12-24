@@ -1,0 +1,56 @@
+.gv{max-width:none;margin:0 0 16px}
+.mt,.fl,.tq{display:grid;gap:10px}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mw{font-size:18px;color:#33479e;min-width:9em}
+.eq{color:#9a8a6a;font-weight:800}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.9}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tgrid.num{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.tcell{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fffdf4;border:2px solid #fbe9b0;border-radius:14px;padding:8px 10px}
+.tcell .lab{font-weight:800;color:#6b6784;font-size:15px}
+.grp{font:800 19px/1.2 "Baloo 2",sans-serif;color:#33479e;margin:14px 0 0;padding:6px 12px;background:#eef4ff;border-left:6px solid #33479e;border-radius:10px}
+.clip{font:800 15px Nunito,sans-serif;background:#33479e;color:#fff;border:0;border-radius:999px;padding:5px 14px;margin-right:6px;cursor:pointer;min-height:36px}
+.clip.on{background:#e05a86}
+/* dictionary popup */
+.dpop{position:absolute;z-index:9999;max-width:300px;background:#fff;border:3px solid #33479e;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font:16px/1.4 Nunito,sans-serif}
+.dpop .dw{font:800 20px/1.2 "Baloo 2",sans-serif;color:#33479e;display:flex;align-items:center;gap:8px}
+.dpop .dv{margin-top:4px;color:#33304a;font-weight:700}
+.dpop .dn{margin-top:4px;color:#6b6784;font-size:14px}
+.dpop button{border:0;background:#ffe680;border-radius:999px;padding:2px 10px;font-size:16px;cursor:pointer}
+.dpop .dx{margin-left:auto;background:#eee}
+.dhl{background:#fff1a8;border-radius:4px}
+.tblwrap .tbl th{position:static}
+.tqs .row{display:block;line-height:2.1}.tqs .row>*{vertical-align:middle;margin-right:4px}.tqs .qn{display:inline-grid}
+.tbl td.fam{font-size:14.5px;color:#33479e;font-weight:700;min-width:9em}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.steps a{background:#33479e;color:#fff;text-decoration:none;font:800 15px Nunito,sans-serif;border-radius:999px;padding:6px 14px}
+.stepH{font:800 26px/1.2 "Baloo 2",sans-serif;color:#33479e;margin:26px 0 10px;padding:10px 16px;background:#ffe680;border-radius:16px;scroll-margin-top:60px}
+.stepN{display:inline-block;background:#e05a86;color:#fff;border-radius:999px;padding:2px 12px;font-size:18px;margin-right:6px;vertical-align:middle}
+.tbl.fam td{vertical-align:top}
+.tbl.fam .pl2{margin-top:2px}.tbl.fam .lv{font-size:12px;padding:1px 8px}
+.tbl.fam .vi{color:#0f6e59;font-weight:800;margin-top:4px}
+.tbl.fam .syn{color:#33479e;font-size:14px;font-weight:700;margin-top:4px}
+.tbl.fam td.wf{font-size:15px;min-width:8.5em}
+.tbl.fam .wvi{font-size:13.5px;color:#6b6784;font-weight:600}
+.wf-n{background:#eef4ff}.wf-v{background:#fff1f5}.wf-a{background:#eefaf1}.wf-r{background:#fff7e0}
+th.wf-n{background:#cce3fd!important}th.wf-v{background:#fbd6e5!important}th.wf-a{background:#caecc8!important}th.wf-r{background:#f9dca4!important}
+td.wf.main{outline:3px solid #33479e;outline-offset:-3px;border-radius:6px}
+td.wf.empty{color:#bbb;text-align:center}
+.say.sm{width:28px;height:28px;font-size:13px;margin-right:4px}
+.btn.sm{padding:4px 10px;font-size:14px;min-height:34px}
+.tbl.fam tr.playing td{box-shadow:inset 0 0 0 3px #ffd23f}
+.frows{display:grid;gap:8px}
+.frow{display:block}
+.frow.ex{display:flex;gap:10px;padding:8px 12px;background:#f6f6f6;border-radius:12px;color:#555}
+.flab{font-weight:800;color:#33479e;min-width:11em;display:inline-block}
+.formcard{background:#fffdf4;border:3px solid #fbe9b0;border-radius:18px;padding:12px 14px}
+.formcard h3{margin:0 0 8px;font:800 20px/1.2 "Baloo 2",sans-serif;color:#33479e;text-align:center}
+.tbl.fam .wtag{display:inline-block;font-size:12px;font-weight:800;padding:0 6px;border-radius:8px;background:#fff;color:#33479e;border:1px solid #b9c6ef;vertical-align:1px}
+@media (max-width:760px){.tbl.fam td.wf.empty{display:none}}
+.bnote{background:#fffaf0;border:1px dashed #e8c97a;border-radius:12px;padding:10px 14px;line-height:1.6}
+.lbox{background:#eef3ff;border:2px solid #c9d5f5;border-radius:14px;padding:10px 14px;display:grid;gap:4px}
+.lbox .lbt{font-weight:800;color:#33479e;margin-bottom:2px}
+.lbox .lbi{display:flex;gap:10px;align-items:baseline}.lbox .lbi b{min-width:18px;color:#33479e}
+.mi{flex:1;min-width:140px;font-weight:700}
+
+.lmap{text-align:center}.mapimg{max-width:100%;height:auto;border-radius:10px;border:1px solid #eadfc4;background:#fff}

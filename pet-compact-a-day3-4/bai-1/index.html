@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 · Vocabulary – Flashcards · PET A · Day 3–4 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<link rel="stylesheet" href="../assets/bank.css?v=1">
+<link rel="stylesheet" href="../../theme/ws.css?v=1">
+<style>.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}.psg{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.65}.psg h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e}.note{background:#fff;border:2px dashed #9fbdf0;border-radius:14px;padding:10px 14px;margin:8px 0}.ntc{display:inline-block;background:#fff;border:2px solid #33479e;border-radius:12px;padding:8px 12px;margin:4px 0 6px;font-weight:700}textarea.wr{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}.model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}.wc{font-weight:800}</style>
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 PET A · Day 3–4</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">PET A · DAY 3–4 · BÀI 1</span><h1>Vocabulary – Flashcards</h1><p>14 từ · likes, dislikes &amp; daily life · audio giọng Anh</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 14 từ</h2>
+<div class="rub"><p>🔊 Bấm vào từ, 📖, 💬 để nghe.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 14 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge B1 Preliminary for Schools</p>
+</main></div>
+<script>
+PK.zoom&&PK.zoom();
+document.getElementById('prt').addEventListener('click',()=>window.print());
+const V=[["enjoy", "verb", "to like doing something", "thích, tận hưởng", "I enjoy reading comics.", "Likes"], ["can't stand", "phrase", "to hate something very much", "không chịu nổi, rất ghét", "I can't stand getting up early.", "Likes"], ["don't mind", "phrase", "to be happy to do something or not worry about it", "không phiền, không ngại", "I don't mind helping with the dishes.", "Likes"], ["look forward to", "phrasal verb", "to feel happy about something that is going to happen", "mong chờ", "I'm looking forward to the holidays.", "Likes"], ["be good at", "phrase", "to be able to do something well", "giỏi về", "She is good at drawing.", "Likes"], ["be worried about", "phrase", "to feel nervous because something bad may happen", "lo lắng về", "He's worried about the test.", "Likes"], ["routine", "noun", "the things you do every day, usually in the same order", "thói quen hằng ngày", "My morning routine starts at 6.30.", "Daily life"], ["at the moment", "phrase", "now", "hiện tại, lúc này", "I'm reading a great book at the moment.", "Daily life"], ["director", "noun", "the person who tells the actors what to do in a film", "đạo diễn", "Steven Spielberg is a famous film director.", "Films"], ["online", "adjective", "using the internet", "trực tuyến", "Online shopping is very popular.", "Shopping"], ["item", "noun", "one thing in a list or a group of things", "món hàng, mục", "I bought three items online.", "Shopping"], ["courier", "noun", "a person who delivers parcels", "người giao hàng", "The courier brought my parcel this morning.", "Shopping"], ["local", "adjective", "from the area near you", "địa phương", "We buy vegetables from local farmers.", "Shopping"], ["advantage", "noun", "something good that helps you", "ưu điểm, lợi thế", "One advantage of online shops is that they are open all day.", "Shopping"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f389,1f616,1f44c,1f603,1f44d,1f61f,1f501,23f0,1f3ac,1f4f1,1f4e6,1f4e6,1f4cd,1f44d');
+window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

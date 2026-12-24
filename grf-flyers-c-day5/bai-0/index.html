@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 0 · Flashcards – Vocabulary · GRF Flyers C · Day 5 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<style>.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}.pic{display:block;max-width:100%;margin:10px auto;border:2px solid #e6dcc4;border-radius:14px}.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pics figure{margin:0;text-align:center}.pics figcaption{font-weight:800}.pics img{width:100%;border:2px solid #e6dcc4;border-radius:12px}textarea.wr{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}.wc{font-weight:800}.model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}.lines{display:none}@media print{.prt{display:none}textarea.wr,.noprint{display:none!important}.lines{display:block}.lines div{border-bottom:1px dashed #999;height:34px}.model{display:none}.pic{max-height:150mm}}</style>
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 GRF Flyers C · Day 5</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS C · DAY 5 · R&W PART 5</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">25 từ Reading & Writing Part 5 (Practise & Pass Flyers trang 42–45) · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 25 từ</h2>
+<div class="rub"><p>🔊 Bấm vào <b>từ</b> để nghe phát âm, 📖 để nghe định nghĩa, 💬 để nghe câu ví dụ. Nhãn: <b>House</b> · <b>Adjectives</b> · <b>Story</b>.</p><p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-1/">Bài 1 · Matching →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · Cambridge A2 Flyers</p>
+</main></div>
+<script>
+document.getElementById('prt').addEventListener('click',()=>window.print());
+const V=[["bathroom", "noun", "a room where there is a bath or a shower", "phòng tắm", "It’s a room where there is a bath.", "House"], ["kitchen", "noun", "the room where you cook food", "nhà bếp", "The fridge is in the kitchen.", "House"], ["living room", "noun", "the room where you sit, relax and watch TV", "phòng khách", "The sofa is in the living room.", "House"], ["cooker", "noun", "a big machine that you cook food on", "bếp nấu", "It’s something that you cook food on: a cooker.", "House"], ["fridge", "noun", "a cold box in the kitchen where you keep food", "tủ lạnh", "There wasn’t any food in the fridge.", "House"], ["oven", "noun", "the hot box in a cooker where you bake food", "lò nướng", "We cooked the biscuits in the oven.", "House"], ["cupboard", "noun", "a piece of furniture with doors where you keep things", "tủ (chén, quần áo)", "It’s a place in the kitchen where you put food: a cupboard.", "House"], ["shelf", "noun", "a long flat board on a wall where you put books", "cái kệ", "It’s made of wood and you put books on it.", "House"], ["sofa", "noun", "a long soft seat for two or three people", "ghế sofa", "You sit on this when you watch TV.", "House"], ["comb", "noun", "a thing you use to make your hair tidy", "cái lược", "You use this to make your hair tidy.", "House"], ["light", "noun", "a thing that you turn on when it’s dark", "đèn", "You turn this on when it’s dark.", "House"], ["upstairs", "adverb", "to or on a higher floor", "lên lầu, trên lầu", "We went upstairs to my bedroom.", "House"], ["downstairs", "adverb", "to or on a lower floor", "xuống lầu, dưới lầu", "At midnight we went downstairs.", "House"], ["low", "adjective", "not high; near the floor", "thấp", "The television was on a low shelf.", "Adjectives"], ["soft", "adjective", "not hard; nice to sit on", "mềm", "The sofa was too hard. It wasn’t soft enough.", "Adjectives"], ["empty", "adjective", "with nothing inside", "trống rỗng", "There wasn’t any food in the fridge. It was empty.", "Adjectives"], ["dangerous", "adjective", "that can hurt you", "nguy hiểm", "Be careful! The stairs are very old and dangerous.", "Adjectives"], ["faster", "adjective", "more quickly (fast – faster – the fastest)", "nhanh hơn", "It’s faster to have a shower than a bath.", "Adjectives"], ["dark", "adjective", "with no light", "tối", "There wasn’t a window, so it was too dark.", "Adjectives"], ["untidy", "adjective", "not tidy; with things everywhere", "bừa bộn", "The bedroom is very untidy.", "Adjectives"], ["castle", "noun", "a big old building with strong walls", "lâu đài", "Last week I visited an old castle with my class.", "Story"], ["paintings", "noun", "pictures that someone has painted", "những bức tranh", "The rooms were full of old paintings.", "Story"], ["secret", "adjective", "that other people do not know about", "bí mật", "Harry saw a secret door.", "Story"], ["afraid", "adjective", "frightened", "sợ", "It was very dark and we were afraid.", "Story"], ["history teacher", "noun", "a teacher who teaches history", "giáo viên lịch sử", "We went by bus with our history teacher.", "Story"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f6c1,1f373,1f6cb-fe0f,1f373,1f9ca,1f373,1f5c4-fe0f,1f4da,1f6cb-fe0f,1f487,1f4a1,2b06-fe0f,2b07-fe0f,2b07-fe0f,1f9f8,1f4ed,26a0-fe0f,1f3c3,1f311,1f9e6,1f3f0,1f3a8,1f512,1f628,1f3db-fe0f');
+window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

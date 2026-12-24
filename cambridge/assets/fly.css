@@ -17,18 +17,10 @@
 .fl4z.right{border-color:#1e9e57;background:rgba(30,158,87,.1)}.fl4z.right .fl4t{display:flex;background:#1e9e57}
 .fl4z.wrong .fl4t{background:#d64545}
 .fl4z:disabled{cursor:default}
-/* bank chips: drag or tap */
-.flchip{cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .1s}
-.flchip.pick{outline:3px solid #2a6fdb;outline-offset:2px;transform:scale(1.06);background:#e8f0ff!important}
-.flchip.used{opacity:.45;text-decoration:line-through}
-.flghost{position:fixed;z-index:60;transform:translate(-50%,-120%);pointer-events:none;background:#2a6fdb;color:#fff;font:800 15px Nunito,sans-serif;padding:4px 12px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.picking input.gap:not(:disabled),.picking .gapbtn:not(:disabled),.picking .czbtn:not(:disabled){outline:3px dashed #ff8c1a;outline-offset:2px;cursor:copy}
-.flover{outline:3px solid #ff8c1a!important;outline-offset:2px;background:#fff4e0!important}
-.flstick{position:sticky;top:52px;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
 .fly-RW1 .bank.flstick{background:#fffdf4;border-radius:12px;padding:8px}
 .fly-RW2 .dopts.flstick{max-height:42vh;overflow:auto}
 .fly-RW2 .dopt.flchip{background:#fff;border-radius:10px;padding:4px 8px;border:1px solid #e5dcc0}
-@media(max-width:700px){.flstick{top:44px}.fly-RW2 .dopts.flstick{max-height:34vh}}
+@media(max-width:700px){.fly-RW2 .dopts.flstick{max-height:34vh}}
 /* RW4 option table */
 .fl4tab{display:grid;gap:6px;margin:12px 0 4px;border:2px solid var(--y2,#ffe08a);border-radius:14px;padding:10px;background:#fffdf4}
 .fl4row{display:grid;grid-template-columns:3.2em repeat(3,1fr);gap:6px;align-items:center;border-radius:10px;padding:2px}

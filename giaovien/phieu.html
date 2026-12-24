@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" class="cam"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Report card · Peekaboo teacher portal</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../superkids/assets/sk.css"><link rel="stylesheet" href="../superkids/assets/hub.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:18px;align-items:start}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 0 #ffd2e3;margin-bottom:14px}
+.card h2{margin:0 0 10px;color:var(--navy);font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>label{flex:1 1 160px}
+label{display:block;font-size:15px;color:#7a5a72;margin-top:8px}
+input,select,textarea{width:100%;box-sizing:border-box;font:16px/1.45 Nunito,system-ui,sans-serif;padding:8px 10px;border:2px solid #cfe9e0;border-radius:12px;background:#fff;color:#33264a}
+textarea{min-height:70px;resize:vertical}
+.stu{border:2px dashed #ffd2e3;border-radius:18px;padding:10px 12px;margin:10px 0}
+.stu.on{border-color:#ff7fae;background:#fff9fb}
+.stu h3{margin:0;display:flex;gap:8px;align-items:center;color:var(--navy);font-size:19px;cursor:pointer}
+.stu h3 .x{margin-left:auto;font-size:14px;color:#c0392b;background:none;border:0;cursor:pointer}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.wk input{font-size:14px}
+.muted{color:#8a7a92;font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.btn.sm{padding:6px 12px;font-size:15px}
+.prev{position:sticky;top:10px}
+.prev canvas{width:100%;border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.12);margin-bottom:10px;background:#fff}
+#st{min-height:22px;font-size:15px}
+.ok{color:#2e8b57}.bad{color:#c0392b}
+#mode{margin-bottom:12px}.seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{font:700 15px Nunito,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:2px solid #cfe9e0;background:#fff;color:var(--navy);cursor:pointer}.seg2 button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.m-drive #form{display:none}.m-drive .wrap{grid-template-columns:1fr}
+details summary{cursor:pointer;color:var(--navy);font-size:17px}
+[hidden]{display:none!important}
+</style><link rel="stylesheet" href="../theme/cam.css?v=4"></head><body>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
+<section class="hero s"><div class="wr"><div class="txt"><a class="tag" href="./" style="text-decoration:none">← Teacher portal</a><h1 id="ttl">Report card</h1></div><img class="boo" src="../theme/boo/report.png" alt="" width="200" height="171"></div></section>
+<div class="main">
+ <div class="mode card" id="mode">
+  <div class="seg2"><button type="button" data-m="drive">① Drive link</button><button type="button" data-m="web">② Type on the web</button></div>
+  <div id="dv" hidden>
+   <p class="muted" style="margin:8px 0">Paste the link of this class's report card file on Google Drive (Google Sheets or Excel, one tab per month). The web reads it and fills in the report card.</p>
+   <div class="bar" style="margin:0"><input id="durl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:220px"><button class="btn sm" id="dget" type="button">Get data from Drive</button></div>
+   <p id="dmsg" class="muted" style="margin:6px 0 0"></p>
+  </div>
+ </div>
+ <div class="bar">
+  <label style="margin:0">Month <select id="thang" style="width:auto"></select></label>
+  <button class="btn sm" id="save">Save</button>
+  <span id="st" class="muted">Loading…</span>
+ </div>
+ <div class="wrap">
+  <div id="form"></div>
+  <div class="prev card">
+   <h2>Preview</h2>
+   <div class="bar"><select id="who"></select></div>
+   <div class="bar" id="pdfs" hidden><select id="ink" aria-label="Print mode" style="width:auto"><option value="">Color</option><option value="bw">Black &amp; white</option></select><button class="btn sm" id="pdf1">PDF: this student</button><button class="btn sm" id="pdfall">PDF: whole class</button></div>
+   <p class="note" id="noprint">Giáo viên cần in tài liệu thì nhắn văn phòng hỗ trợ nhé</p>
+   <div id="cv"></div>
+  </div>
+ </div>
+</div>
+<footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
+<script src="../assign/print-lock.js?v=1"></script>
+<script type="module" src="pnx/app.js?v=5"></script>
+<script src="../assign/back.js?v=1" defer></script></body></html>
