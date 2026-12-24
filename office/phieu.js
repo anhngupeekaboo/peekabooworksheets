@@ -14,11 +14,11 @@
     nen: 'Peekaboo chúc mừng các con đã hoàn thành khóa học! Ba mẹ xem thông tin khóa mới trong ảnh nhé.\n\n[Trang tự học]',
     on: 'Peekaboo chúc mừng các con đã hoàn thành khóa học! Ba mẹ xem thông tin khóa ôn thi trong ảnh nhé.\n\n[Trang tự học]\n\n[Tài khoản luyện đề]',
     cap: 'Peekaboo chúc mừng các con được lên cấp độ mới! Ba mẹ xem lịch học và lộ trình trong ảnh nhé.\n\n[Trang tự học]\n\n[Tài khoản luyện đề]',
-    rieng: 'Peekaboo chào ba mẹ bé [Tên bé]. Peekaboo gửi ba mẹ thông báo kết khóa của con. Đóng học phí xong, ba mẹ chụp hình gửi giúp trung tâm nhé.\n\nBa mẹ góp ý sau khóa học giúp Peekaboo: ' + KS + '\nNếu hài lòng, ba mẹ đánh giá 5 sao trên Google Maps nhé: ' + GM + '\n\nPeekaboo cảm ơn ba mẹ^^',
+    rieng: 'Peekaboo chào ba mẹ bé [Tên bé]. Peekaboo gửi ba mẹ thông báo kết khóa của con. Đóng học phí xong, ba mẹ chụp hình gửi giúp trung tâm nhé.\n\n[Trang tự học]\n\nBa mẹ góp ý sau khóa học giúp Peekaboo: ' + KS + '\nNếu hài lòng, ba mẹ đánh giá 5 sao trên Google Maps nhé: ' + GM + '\n\nPeekaboo cảm ơn ba mẹ^^',
     tk: ''
   };
   var TEN = { nen: 'Lớp nền tảng', on: 'Lớp ôn thi', cap: 'Lên cấp độ mới', rieng: 'Riêng phụ huynh', tk: 'Tài khoản luyện đề', gia: 'Học phí' };
-  var CHEN = { nen: ['Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Trang tự học'], on: ['Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Lộ trình ôn thi', 'Trang tự học', 'Tài khoản luyện đề'], cap: ['Khóa cũ', 'Khóa mới', 'Cấp độ mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Kết quả', 'Lộ trình cấp độ', 'Lưu ý ôn thi', 'Trang tự học', 'Tài khoản luyện đề'], rieng: ['Tên bé', 'Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Học phí', 'Nội dung chuyển khoản'], tk: [] };
+  var CHEN = { nen: ['Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Trang tự học'], on: ['Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Lộ trình ôn thi', 'Trang tự học', 'Tài khoản luyện đề'], cap: ['Khóa cũ', 'Khóa mới', 'Cấp độ mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Kết quả', 'Lộ trình cấp độ', 'Lưu ý ôn thi', 'Trang tự học', 'Tài khoản luyện đề'], rieng: ['Tên bé', 'Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Học phí', 'Nội dung chuyển khoản', 'Trang tự học'], tk: [] };
   var css = '.pkq{border:0;padding:0;width:min(1120px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;background:#FFF8DC;color:#1f2a5a;font:16px/1.45 Nunito,sans-serif}.pkq::backdrop{background:#1a1a2e99}.pkq *{box-sizing:border-box}.pkq-i{padding:16px 16px 28px;display:grid;gap:14px}@media(min-width:900px){.pkq{height:auto;max-height:94vh;border-radius:28px}.pkq-i{padding:22px 26px 28px}}' +
     '.pkq h3{font:800 24px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C;margin:0;padding-right:44px}.pkq h4{font:800 18px/1.25 "Baloo 2",Nunito,sans-serif;color:#33479C;margin:0 0 10px}.pkq p{margin:0}.pkq .m{color:#5f5b78;font-weight:700;font-size:14.5px}.pkq-x{all:unset;cursor:pointer;position:absolute;right:16px;top:14px;width:36px;height:36px;border-radius:50%;background:#fff;text-align:center;line-height:36px;font-weight:900;color:#33479C}' +
     '.pkq-t{display:flex;flex-wrap:wrap;gap:8px}.pkq-t button,.pkq-k button,.pkq-c button{all:unset;cursor:pointer;background:#fff;border:2px solid #CDD5EE;border-radius:99px;padding:9px 16px;font-weight:800}.pkq-t button[aria-selected=true]{background:#FFDF5A;border-color:#33479C}.pkq button:focus-visible{outline:3px solid #0984e3;outline-offset:2px}.pkq button[disabled]{opacity:.45;cursor:default}' +
@@ -101,7 +101,7 @@
         'Kết quả': /^GRF /.test(P.khoaCu) ? 'xuất sắc bài thi chuyển cấp vừa rồi' : 'chương trình ' + P.khoaCu.replace(/ [A-D]$/, ''),
         'Lộ trình cấp độ': kids ? '' : 'Peekaboo xin gửi ba mẹ lộ trình học ' + (pre ? 'STARTERS' : g) + ' để ba mẹ theo dõi quá trình học của con. Chương trình gồm ' + (nen.length + 3) + ' khóa (' + nen.length + ' khóa nền tảng và 3 khóa ôn thi), mỗi khóa ' + P.buoi + ' buổi.\nKhóa nền tảng: ' + nen.join(', ') + '\nKhóa ôn thi: ' + on.join(', '),
         'Lưu ý ôn thi': kids ? '' : 'Lưu ý: các khóa ôn thi có bài test cuối khóa để đánh giá. Nếu đạt từ 80% trở lên, các con có thể vượt cấp độ. Vì vậy, các con duy trì đầy đủ bài tập về nhà kết hợp luyện đề trên web nhé.',
-        'Trang tự học': /^GRF /.test(y.lv) ? 'Luyện đề ở nhà: ' + WEB + 'cambridge/' : 'Tự học ở nhà: ' + WEB + 'goc-tu-hoc/',
+        'Trang tự học': /^GRF /.test(y.lv) ? 'Trang luyện đề Peekaboo Cambridge, ba mẹ bấm vào link: ' + WEB + 'cambridge/' : 'Góc tự học tại nhà cho con, ba mẹ bấm vào link: ' + WEB + 'goc-tu-hoc/',
         'Tài khoản luyện đề': tk && !kids ? 'Tài khoản luyện đề:\n' + tk : '' };
     }
     function tinNhom(P) { return dien(mauOf(P.kieu), bo(P)); }
@@ -116,8 +116,7 @@
     }
     function anhRieng(P, h) {
       var f = phiOf(P, h);
-      var gr = P.y && /^GRF /.test(P.y.lv);
-      return PKVe.rieng({ mau: 1, qr: gr ? 'cambridge' : 'tu-hoc', chuQr: gr ? ['Luyện đề', 'Peekaboo Cambridge'] : ['Tự học', 'Góc tự học tại nhà'], loiQr: gr ? 'Quét mã để con luyện đề thi mỗi ngày.' : 'Quét mã để con luyện tập thêm ở nhà.', ten: tenDu(h.ten), cu: P.cu, xong: daHoc(h.ten, P.khoa, P.L.id.trim()), moi: P.khoa, chuMoi: 'sắp học', phi: { lop: P.moi, ngay: P.ngay, lich: P.lich, buoi: P.buoi, ny: f.ny, hp: f.hp, uu: f.k === 'ud' && !!f.ny, tl: f.tl, chuTl: f.chuTl, giam: f.giam, tong: f.tong, nd: f.nd, nhan: f.nhan } });
+      return PKVe.rieng({ mau: 1, ten: tenDu(h.ten), cu: P.cu, xong: daHoc(h.ten, P.khoa, P.L.id.trim()), moi: P.khoa, chuMoi: 'sắp học', phi: { lop: P.moi, ngay: P.ngay, lich: P.lich, buoi: P.buoi, ny: f.ny, hp: f.hp, uu: f.k === 'ud' && !!f.ny, tl: f.tl, chuTl: f.chuTl, giam: f.giam, tong: f.tong, nd: f.nd, nhan: f.nhan } });
     }
 
     /* ---- khung ảnh + nút dùng chung ---- */

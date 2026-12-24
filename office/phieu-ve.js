@@ -58,7 +58,7 @@
   var NAVY = '#26367f', NAU = '#6b4a00', XAM = '#8b8577', TIEN = function (n) { return Number(n || 0).toLocaleString('vi-VN') + ' đ'; };
   /* o: { ten, cu (khoá vừa xong), duoi (dòng dưới tựa của ảnh chỉ có lộ trình), xong: { 'FLYERS A': 1 }, moi: 'FLYERS B', chuMoi: 'sắp học', phi: { lop, ngay, lich, buoi, ny, hp, uu, tl, chuTl, giam, tong, nd, nhan } } */
   function rieng(d) {
-    return Promise.all([nap(), anh('logo'), anh('boo-bag'), anh('qr-vcb'), d.phi ? anh('qr-' + d.qr) : null, d.phi ? anh('boo-cheer') : null]).then(function (I) {
+    return Promise.all([nap(), anh('logo'), anh('boo-bag'), anh('qr-vcb'), d.phi ? anh('boo-cheer') : null]).then(function (I) {
       if (d.phi) return [mauA, mauB, mauC][d.mau || 0](d, I);
       var c = giay(1920, 1080, '#FFFAEB'), g = c.g, at = capCua(d.moi); thang(g, d, I[2]);
       dan(g, I[1], 60, 38, 330 * I[1].naturalHeight / I[1].naturalWidth);
@@ -106,27 +106,24 @@
     dan(g, I[1], 60, 34, 300 * I[1].naturalHeight / I[1].naturalWidth); chu(g, 'Thông báo kết khóa', 58, 214, '800 92 Gs', NAVY, 960);
     chu(g, 'Chúc mừng bé', 62, 280, '600 36 Ma', den, w); chu(g, d.ten, 60, 332, '800 46 Gs', NAVY, 560); chu(g, 'đã hoàn thành khóa', 62, 380, '600 36 Ma', den, w); chu(g, d.cu, 60, 438, '800 54 Gs', NAVY, w);
     chu(g, 'Khóa tiếp theo', 62, 510, '600 36 Ma', den, w); chu(g, p.lop, 60, 568, '800 54 Gs', '#c62828', w); chu(g, buoiHoc(p), 62, 622, '600 36 Ma', den, w); chu(g, p.lich || '', 62, 666, '600 36 Ma', den, w);
-    var X = [[62, 812, '#fff'], [896, 600, '#FFE27A'], [1518, 342, '#fff']]; X.forEach(function (x) { net(g, pen([[x[0], T], [x[0] + x[1], T], [x[0] + x[1], T + H], [x[0], T + H]], 2.4, 1), NAU, 4, x[2]); });
-    chu(g, 'Học phí khóa ' + p.lop, 96, T + 70, '800 46 Gs', NAVY, 740); var y = tienPhi(g, p, 98, 838, T + 152, 74, '600 35 Ma', NAVY);
-    net(g, pen([[96, y - 30], [840, y - 30]], 2.4), '#c9b98a', 3); chu(g, 'Tổng cộng', 98, y + 34, '800 46 Gs', '#c62828'); chu(g, TIEN(p.tong), 838, y + 34, '800 56 Gs', '#c62828', 460, 'right'); if (p.nhan) chu(g, p.nhan, 98, T + H - 26, '600 28 Ma', den, 740);
-    anhQr(g, I[3], 938, T + 42, 210); chu(g, 'Chuyển khoản', 1178, T + 70, '800 36 Gs', NAVY, 300); chu(g, 'Vietcombank', 1178, T + 116, '600 31 Ma', den); chu(g, '1072457979', 1178, T + 170, '800 46 Gs', NAVY, 300); chu(g, 'CONG TY TNHH', 1178, T + 214, '600 26 Ma', den, 300); chu(g, 'GIAO DUC PEEKABOO', 1178, T + 248, '600 26 Ma', den, 300);
-    chu(g, 'Nội dung chuyển khoản', 928, T + 330, '600 28 Ma', '#5b4a16'); chu(g, p.nd, 928, T + 374, '800 36 Gs', NAVY, 545); chu(g, 'Hoặc đóng tại trung tâm', 928, T + 440, '600 28 Ma', den); chu(g, '85 Hoàng Hoa Thám, Phú Lợi', 928, T + 478, '600 28 Ma', den, 545);
-    chu(g, d.chuQr[0], 1689, T + 62, '800 34 Gs', NAVY, 310, 'center'); chu(g, d.chuQr[1], 1689, T + 104, '600 28 Ma', den, 315, 'center'); g.drawImage(I[4], 1569, T + 130, 240, 240);
-    doan(g, d.loiQr, 1548, T + 416, '600 26 Ma', den, 290, 36);
+    var X = [[62, 990, '#fff'], [1074, 786, '#FFE27A']]; X.forEach(function (x) { net(g, pen([[x[0], T], [x[0] + x[1], T], [x[0] + x[1], T + H], [x[0], T + H]], 2.4, 1), NAU, 4, x[2]); });
+    chu(g, 'Học phí khóa ' + p.lop, 96, T + 70, '800 46 Gs', NAVY, 900); var y = tienPhi(g, p, 98, 1016, T + 152, 74, '600 35 Ma', NAVY);
+    net(g, pen([[96, y - 30], [1018, y - 30]], 2.4), '#c9b98a', 3); chu(g, 'Tổng cộng', 98, y + 34, '800 46 Gs', '#c62828'); chu(g, TIEN(p.tong), 1016, y + 34, '800 56 Gs', '#c62828', 560, 'right'); if (p.nhan) chu(g, p.nhan, 98, T + H - 26, '600 28 Ma', den, 910);
+    anhQr(g, I[3], 1118, T + 44, 260); chu(g, 'Chuyển khoản', 1412, T + 78, '800 42 Gs', NAVY, 430); chu(g, 'Vietcombank', 1412, T + 130, '600 34 Ma', den); chu(g, '1072457979', 1412, T + 192, '800 54 Gs', NAVY, 430); chu(g, 'CONG TY TNHH', 1412, T + 240, '600 29 Ma', den, 430); chu(g, 'GIAO DUC PEEKABOO', 1412, T + 278, '600 29 Ma', den, 430);
+    chu(g, 'Nội dung chuyển khoản', 1108, T + 366, '600 29 Ma', '#5b4a16'); chu(g, p.nd, 1108, T + 412, '800 38 Gs', NAVY, 720); chu(g, 'Hoặc đóng tại 85 Hoàng Hoa Thám, Phú Lợi', 1108, T + 474, '600 29 Ma', den, 720);
     return c;
   }
   /* Mẫu 2: nền vàng, Boo to như ảnh nhóm lớp, ảnh đứng */
   function mauB(d, I) {
     var c = giay(1240, 1960, '#fff6cf'), g = c.g, p = d.phi, X = '#2a3b8f', D = '#33479C', M = '#1f2a5a';
     net(g, 'M0 0H1240V400Q1240 500 620 500Q0 500 0 400Z', null, 0, '#FFD84A'); dan(g, I[1], 64, 44, 360 * I[1].naturalHeight / I[1].naturalWidth);
-    var b = I[5]; g.drawImage(b, 812, 62, 366, 366 * b.naturalHeight / b.naturalWidth); chu(g, 'Thông báo', 64, 212, '800 88 Ba', X); chu(g, 'kết khóa', 64, 296, '800 88 Ba', X); chu(g, 'Chúc mừng bé', 66, 346, '500 33 Vn', M); chu(g, d.ten, 65, 396, '800 44 Ba', '#c62828', 735);
+    var b = I[4]; g.drawImage(b, 812, 62, 366, 366 * b.naturalHeight / b.naturalWidth); chu(g, 'Thông báo', 64, 212, '800 88 Ba', X); chu(g, 'kết khóa', 64, 296, '800 88 Ba', X); chu(g, 'Chúc mừng bé', 66, 346, '500 33 Vn', M); chu(g, d.ten, 65, 396, '800 44 Ba', '#c62828', 735);
     o(g, 56, 434, 1128, 100, 34, D); g.font = '800 48px "PK Ba"'; var a = g.measureText(d.cu).width, e = g.measureText(p.lop).width, s = Math.min(1, 940 / (a + e)), f = '800 ' + Math.floor(48 * s) + ' Ba', px = 620 - (a * s + e * s + 100) / 2, mx = px + a * s + 34;
     chu(g, d.cu, px, 501, f, '#dfe4f7'); net(g, 'M' + mx + ' 484h30m-13 -13l13 13l-13 13', '#FFD84A', 8); chu(g, p.lop, px + a * s + 100, 501, f, '#fff');
     [['Ngày học', p.ngay], ['Lịch học', p.lich], ['Thời lượng', p.buoi + ' buổi']].forEach(function (r, i) { var x = 56 + i * 382; o(g, x, 552, 364, 112, 24, '#fff'); chu(g, r[0], x + 182, 594, '500 27 Vn', '#5a6282', 330, 'center'); chu(g, r[1] || '…', x + 182, 642, '800 37 Ba', '#c2520a', 336, 'center'); });
     o(g, 56, 682, 1128, 524, 34, '#fff'); chu(g, 'Lộ trình của con', 92, 744, '800 42 Ba', D); thangNho(g, d, null, 76, 594, .566, 1);
     o(g, 56, 1224, 1128, 418, 34, '#fff'); chu(g, 'Học phí khóa mới', 92, 1286, '800 42 Ba', D); var y = tienPhi(g, p, 94, 1146, 1352, 60, '500 32 Vn', M); g.fillStyle = '#EFE2AE'; g.fillRect(92, y - 26, 1056, 3); chu(g, 'Tổng cộng', 94, y + 30, '800 46 Ba', '#c62828'); chu(g, TIEN(p.tong), 1146, y + 30, '800 56 Ba', '#c62828', 560, 'right'); if (p.nhan) chu(g, p.nhan, 94, 1622, '500 26 Vn', M, 1050);
-    o(g, 56, 1660, 742, 222, 34, '#FFE58A'); anhQr(g, I[3], 84, 1686, 170); chu(g, 'Chuyển khoản Vietcombank', 288, 1710, '700 30 Vn', M, 490); chu(g, '1072457979', 288, 1756, '800 48 Ba', X); chu(g, 'CONG TY TNHH GIAO DUC PEEKABOO', 288, 1790, '500 23 Vn', M, 490); chu(g, 'Nội dung:', 288, 1828, '500 25 Vn', M); chu(g, p.nd, 288, 1862, '700 27 Vn', X, 490);
-    o(g, 816, 1660, 368, 222, 34, '#fff'); g.drawImage(I[4], 830, 1686, 170, 170); chu(g, d.chuQr[0], 1010, 1728, '700 25 Vn', X, 164); doan(g, d.chuQr[1], 1010, 1766, '500 24 Vn', M, 164, 32);
+    o(g, 56, 1660, 1128, 222, 34, '#FFE58A'); anhQr(g, I[3], 88, 1680, 182); chu(g, 'Chuyển khoản Vietcombank', 306, 1708, '700 32 Vn', M); chu(g, '1072457979', 1150, 1712, '800 52 Ba', X, 400, 'right'); chu(g, 'CONG TY TNHH GIAO DUC PEEKABOO', 306, 1756, '500 30 Vn', M, 840); chu(g, 'Nội dung chuyển khoản', 306, 1808, '500 28 Vn', M); chu(g, p.nd, 306, 1852, '700 36 Vn', X, 844);
     g.fillStyle = D; g.fillRect(0, 1900, 1240, 60); chu(g, '85 Hoàng Hoa Thám, Phú Lợi', 64, 1940, '700 26 Vn', '#fff'); chu(g, 'Hotline 0888 545 159', 1176, 1940, '700 26 Vn', '#fff', 0, 'right');
     return c;
   }
@@ -143,8 +140,7 @@
     net(g, pen([[92, 1218], [1148, 1218]], 3), X, 3); chu(g, 'Học phí khóa ' + p.lop, 96, 1282, '800 42 Gs', X, 1040); var y = tienPhi(g, p, 98, 1142, 1342, 54, '600 33 Ma', X);
     net(g, pen([[96, y - 28], [1144, y - 28]], 2.4), '#c9b98a', 3); chu(g, 'Tổng cộng', 98, y + 30, '800 46 Gs', DO); chu(g, TIEN(p.tong), 1142, y + 30, '800 56 Gs', DO, 560, 'right'); if (p.nhan) chu(g, p.nhan, 98, y + 76, '600 27 Ma', M, 1040);
     net(g, pen([[92, 1624], [1148, 1624]], 3), X, 3);
-    anhQr(g, I[3], 104, 1658, 190); chu(g, 'Vietcombank', 322, 1682, '600 30 Ma', M); chu(g, '1072457979', 322, 1734, '800 48 Gs', X); chu(g, 'CONG TY TNHH GIAO DUC PEEKABOO', 322, 1772, '600 23 Ma', M, 470); chu(g, 'Nội dung: ', 322, 1814, '600 25 Ma', M); chu(g, p.nd, 322, 1850, '800 28 Gs', X, 470);
-    net(g, pen([[822, 1650], [822, 1862]], 2.4), '#c9b98a', 3); g.drawImage(I[4], 838, 1656, 184, 184); chu(g, d.chuQr[0], 1030, 1712, '800 25 Gs', X, 124); doan(g, d.chuQr[1], 1030, 1750, '600 22 Ma', M, 126, 30);
+    anhQr(g, I[3], 104, 1656, 196); chu(g, 'Chuyển khoản Vietcombank', 332, 1688, '600 32 Ma', M); chu(g, '1072457979', 1142, 1692, '800 52 Gs', X, 380, 'right'); chu(g, 'CONG TY TNHH GIAO DUC PEEKABOO', 332, 1738, '600 30 Ma', M, 810); chu(g, 'Nội dung chuyển khoản', 332, 1792, '600 28 Ma', M); chu(g, p.nd, 332, 1838, '800 38 Gs', X, 810);
     chu(g, '85 Hoàng Hoa Thám, Phú Lợi · Hotline 0888 545 159', 620, 1896, '600 24 Ma', M, 900, 'center');
     return c;
   }
