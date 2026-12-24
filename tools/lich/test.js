@@ -321,6 +321,16 @@ ok('báo cáo giáo viên: số lớp, sĩ số, lên khoá tính một lớp, n
   assert.match(a['pnx|1'].v, /^0\/1 lớp đúng hạn\nChưa nộp: GRF STARTERS A36$/); assert.match(t['pnx|1'].v, /KET C6/);
   y.g.pnxTab_().appendRow(['GRF STARTERS A36', 'Ms. Lan', '2027-01-14', '2027-01-21', '2027-01-20 09:00', 'Đúng hạn', '', '']); assert.equal(bcO(call(y, { type: 'bc' }), 'Ms. Lan')['pnx|1'].v, 'Đúng hạn 1 lớp');
 });
+ok('phiếu nhận xét: nhắc cô, báo thiếu, xác nhận thì cô nhận chuông', function () {
+  var y = bcFile('2027-01-20T09:00:00+07:00', bcC), lop = 'GRF STARTERS A36', gv = { gv: 'Ms. Lan', pw: 'thu' }, V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Văn phòng', pw: 'thu', lop: lop, teacher: 'Ms. Lan' }, o)); };
+  var due = function () { return V('pnx_list').due.filter(function (x) { return x.lop === lop; })[0]; }, px = function () { return y.post(Object.assign({ type: 'alerts' }, gv)).px; };
+  assert(due() && !due().nhac); assert.deepEqual(px(), []); assert(!V('pnx_nhac', gv).ok); assert(!V('pnx_nhac', { lop: 'KHONG CO' }).ok);
+  assert(V('pnx_nhac').ok); assert(V('pnx_nhac').ok); assert(due().nhac); assert.equal(px().length, 1); assert.deepEqual([px()[0].k, px()[0].han], ['nhac', '2027-01-21']); assert.deepEqual(y.post({ type: 'alerts', gv: 'Ms. Trang', pw: 'thu' }).px, []);
+  assert(!V('pnx_thieu').ok); assert(y.post(Object.assign({ type: 'pnx_done', lop: lop }, gv)).ok); assert(!due()); assert.deepEqual(px(), []);
+  assert(!V('pnx_thieu', gv).ok); assert(V('pnx_thieu', { nd: '=Bé Mía' }).ok); assert.equal(due().thieu, "'=Bé Mía"); assert.equal(px()[0].k, 'thieu'); assert.equal(V('pnx_list').wait.length, 0);
+  y.setNow(Date.parse('2027-01-22T09:00:00+07:00')); assert(due().late && !due().nhac); assert(y.post(Object.assign({ type: 'pnx_done', lop: lop }, gv)).ok); assert.equal(V('pnx_list').wait[0].ok, 'Trễ');
+  assert(V('pnx_confirm').ok); assert(V('pnx_confirm').ok); assert.deepEqual(px().map(function (x) { return x.k; }), ['nhan']); assert(!V('pnx_thieu').ok); assert.equal(V('pnx_list').wait.length, 0);
+});
 ok('báo cáo giáo viên: chốt tháng cũ, xem trước tháng 1, chỉ thấy báo cáo của mình', function () {
   var y = bcFile('2027-02-12T09:00:00+07:00', bcC), b = call(y, { type: 'bc' }); assert.equal(bcO(b, 'Ms. Lan')['lop|1'].v, 3); assert(bcO(b, 'Ms. Lan')['lop|2']); var s = y.g.bcTab_('Số liệu tháng', []); assert.equal(s.get(2, 1), '2027-01'); assert.equal(s.getLastRow(), 2);
   y = bcFile('2026-12-24T09:00:00+07:00', bcC); b = call(y, { type: 'bc' }); assert.equal(b.dk, 1); assert.equal(bcO(b, 'Ms. Lan')['lop|1'].v, 3); assert(!bcO(b, 'Ms. Lan')['nghi|1']);

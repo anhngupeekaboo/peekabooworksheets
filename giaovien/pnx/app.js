@@ -108,11 +108,26 @@ function driveMsg(dr, asked) {
   else if (dr && dr.url) { m.className = 'muted'; m.textContent = 'File found (' + dr.file + ') but no tab for this month yet. Name the tab with the month, e.g. "12.2026".'; }
   else { m.className = asked ? 'bad' : 'muted'; m.textContent = asked ? 'No data found in this link.' : 'No Drive file linked to this class yet.'; }
 }
+/* văn phòng xem phiếu trước khi xác nhận (kt=1, office/pnx.js): mở tháng gần nhất có phiếu, báo bé nào còn thiếu mục nào */
+const KT = !!office && Q.get('kt') === '1' && parent !== window, KTM = [['attendance', 'Chuyên cần'], ['presentation', 'Thuyết trình'], ['behaviour', 'Thái độ'], ['language', 'Khả năng ngôn ngữ'], ['assistance', 'Hướng hỗ trợ']];
+let ktDo = KT;
+if (KT) document.documentElement.classList.add('kt');
+function ktBao(co) {
+  if (!KT) return;
+  const L = D.students.filter((s) => s.name || s.nickname), ten = (s) => s.nickname || s.name.split(' ').slice(-2).join(' ');
+  parent.postMessage({ pnxKt: { thang, co: co && L.length > 0, n: L.length, thieu: L.map((s) => ({ ten: ten(s), muc: KTM.filter(([k]) => !String(s[k] || '').trim()).map((m) => m[1]) })).filter((x) => x.muc.length) } }, location.origin);
+}
 async function load(url) {
   thang = $('thang').value; status('Loading…');
   const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'The server needs an update (Apps Script). Please tell the manager.' : errEn(j.error) || 'Could not load the report card.', 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
+  const coPhieu = !!(j.saved || (j.drive && j.drive.students && j.drive.students.length));
+  if (ktDo && !coPhieu) {   /* lớp kết khoá cuối tháng trước: phiếu nằm ở tháng trước */
+    const o = $('thang'); if (o.selectedIndex < o.options.length - 1) { o.selectedIndex++; return load(); }
+    ktDo = false; o.selectedIndex = 0; return load();
+  }
+  ktDo = false;
   WS = j.ws || WS; HIST = j.hist || {}; DD = j.dd || {}; VID = j.vid || null;
   let msg = '';
   if (j.saved) { D = j.saved; msg = 'Saved report card opened.'; }
@@ -133,7 +148,7 @@ async function load(url) {
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false); fillDd(); D.students.forEach(fillVid);
   if (!D.students.length) D.students.push(newStu());
-  cur = 0; dirty = dirty || !j.saved; draw(); preview();
+  cur = 0; dirty = dirty || !j.saved; draw(); preview(); ktBao(coPhieu);
   if (url && dirty && !office && dr && dr.students && dr.students.length) save();
 }
 
