@@ -2163,11 +2163,16 @@ function gyTim_(ma) {
   var r = ddRows_(gyTab_(GYL_TAB), GYL_HEAD).filter(function (x) { return x[0] === ma; })[0]; if (r) return { ten: r[1], given: r[2], nick: r[3], lop: r[4], gv: r[5] };
   return phBe_(pdLich_(), ma);
 }
+/* link chung: phụ huynh tự ghi tên, lớp (bỏ trống được); đúng tên lớp đang học thì điền luôn giáo viên */
+function gyAi_(d) {
+  if (d.ma) return gyTim_(d.ma); var lop = clean_(d.lop, 60), c = null; if (lop) try { c = pdTim_(pdLich_().m, lop); } catch (e) {}
+  return { ten: clean_(d.ten, 60), nick: '', lop: c ? c.lop : lop, gv: c ? c.gv : '' };
+}
 function gyBe_(d) { var b = gyTim_(d.ma); return b ? { ok: true, be: { n: b.given, k: b.nick, lop: b.lop, gv: b.gv } } : { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ nhập tên con giúp Peekaboo nhé.' }; }
 function gyGui_(d) {
   var cache = CacheService.getScriptCache(), kk = 'gy-' + Math.floor(+new Date() / 6e4), n0 = +(cache.get(kk) || 0);
   if (n0 >= 40) return { ok: false, error: 'Đang có nhiều ba mẹ góp ý cùng lúc. Ba mẹ thử lại sau 1 phút nhé.' }; cache.put(kk, String(n0 + 1), 120);
-  var b = gyTim_(d.ma), id = String(d.id || ''), t = d.tl && typeof d.tl === 'object' ? d.tl : {}; if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ tải lại trang rồi chọn tên con nhé.' };
+  var b = gyAi_(d), id = String(d.id || ''), t = d.tl && typeof d.tl === 'object' ? d.tl : {}; if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ tải lại trang rồi gửi lại nhé.' };
   if (!/^[\w-]{8,40}$/.test(id)) return { ok: false, error: 'Ba mẹ tải lại trang rồi gửi lại nhé.' };
   var tl = GY_CAU.map(function (c) { return clean_(t[c[0]], 1000); }); if (!tl.some(Boolean)) return { ok: false, error: 'Ba mẹ trả lời ít nhất một câu giúp Peekaboo nhé.' };
   return gyKhoa_(function () {
@@ -2177,7 +2182,7 @@ function gyGui_(d) {
 }
 /* phụ huynh bấm nút tư vấn sau khi gửi góp ý: ghi thêm vào cột cuối, mỗi mục 1 dòng, bấm lại thì thay dòng cũ */
 function gyTv_(d) {
-  var b = gyTim_(d.ma), muc = clean_(d.muc, 60), kieu = { zalo: 'Tư vấn qua Zalo', hen: 'Hẹn tư vấn trực tiếp' }[d.kieu], cot = GY_HEAD.length - 1; if (!b || !muc || !kieu) return { ok: false, error: 'Ba mẹ tải lại trang rồi thử lại nhé.' };
+  var b = d.ma ? gyTim_(d.ma) : { ten: clean_(d.ten, 60) }, muc = clean_(d.muc, 60), kieu = { zalo: 'Tư vấn qua Zalo', hen: 'Hẹn tư vấn trực tiếp' }[d.kieu], cot = GY_HEAD.length - 1; if (!b || !muc || !kieu) return { ok: false, error: 'Ba mẹ tải lại trang rồi thử lại nhé.' };
   return gyKhoa_(function () {
     var sh = gyTab_(GY_TAB), rows = ddRows_(sh, GY_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.id) && r[2] === b.ten) i = j; }); if (i < 0) return { ok: false, error: 'Ba mẹ gửi góp ý trước rồi bấm lại nhé.' };
     var dau = kieu + ' · ' + muc, L = rows[i][cot].split('\n').filter(function (x) { return x && x.indexOf(dau) !== 0; }); if (L.length >= 12) return { ok: true };
