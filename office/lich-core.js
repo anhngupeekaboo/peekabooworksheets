@@ -23,7 +23,7 @@ function lcOn(t) { return String(t).replace(/^\s*OFF\s*·[^·]*·\s*/i, '').repl
 function lcWhy(t) { var m = String(t).match(/^\s*OFF\s*·\s*([^·]*?)\s*·/i); return m ? m[1] : ''; }
 var LC_HS = /^(\s*(?:\[[^\]]*\]\s*)?)(\d+)(\s*_|\s(?=\s*[A-ZÀ-Ỹ]))/;
 function lcParse(t) {
-  var off = lcIsOff(t), s = off ? lcOn(t) : String(t || ''), li = s.split('\n'), one = li[0], rest = li.slice(1).join(' ').trim(), o = { off: off, why: off ? lcWhy(t) : '', one: one, rest: rest, k: '', ten: '', hs: '', n: 0, cd: '', gv: '', ta: '', test: false };
+  var off = lcIsOff(t), s = off ? lcOn(t) : String(t || ''), li = s.split('\n'), one = li[0], rest = li.slice(1).join(' ').trim(), o = { off: off, why: off ? lcWhy(t) : '', one: one, rest: rest, k: '', ten: '', hs: '', n: 0, cd: '', gv: '', ta: '', tas: [], test: false };
   if (!s.trim()) return o;
   var m, h = one.match(LC_HS), nums = one.match(/\[(\d+)\]/g);
   if (/PHỤ ĐẠO/i.test(one)) o.k = 'pd';
@@ -34,10 +34,14 @@ function lcParse(t) {
   } else o.k = 'khac';
   var src = rest || (o.k === 'lop' ? '' : one), w = lcUp_(src).match(/\bMS\.?\s*[^\s\-+\[]+(?:\s+[^\s\-+\[]+)*/);
   o.gv = w ? w[0].replace(/\s*\bTEST\b.*$/, '').trim() : '';
-  var a = lcUp_(src).match(/([^\s\-+]+)\s+TA\s*$/); o.ta = a ? a[1] : '';
+  o.tas = lcTas_(src); o.ta = o.tas[o.tas.length - 1] || '';
   o.test = o.k === 'lop' && /\bTEST\b/i.test(rest);
   return o;
 }
+/* các trợ giảng ghi ở cuối ô: "MS LAN + QUỲNH TA + VY TA" → ['QUỲNH', 'VY'] */
+function lcTas_(s) { var o = [], m; s = lcUp_(s); while ((m = s.match(/(?:^|[\s+\-]+)([^\s\-+]+)\s+TA\s*$/))) { o.unshift(m[1]); s = s.slice(0, m.index); } return o; }
+/* ô phụ đạo: PHỤ ĐẠO - MS LAN + QUỲNH TA + VY TA */
+function lcPd(gv, tas) { return 'PHỤ ĐẠO - ' + lcUp_(gv) + (tas || []).map(function (t) { return ' + ' + lcUp_(t) + ' TA'; }).join(''); }
 /* dòng 2 của ô */
 function lcRest(gv, test, ta) { return (gv || '') + (test ? ' - TEST' : '') + (ta ? ' - ' + ta + ' TA' : ''); }
 /* ghép ô mới từ các ô nhập trên web */
@@ -78,7 +82,7 @@ function lcBump(t, had) {
   var cd = lcTopic(ten, n) || (moi ? '' : p.cd); if (!moi && p.n && Math.floor((p.n - 1) / 8) === Math.floor((n - 1) / 8)) cd = p.cd || cd;
   return lcSetOne(one, ten, cd, n) + '\n' + lcRest(p.gv, lcTests(ten, one, moi ? [] : had).indexOf(n) >= 0, '');
 }
-function lcRestNoTa_(s) { return s.replace(/\s*[+\-]\s*[^\s+\-]+\s+TA\s*$/i, ''); }
+function lcRestNoTa_(s) { return s.replace(/(?:\s*[+\-]\s*[^\s+\-]+\s+TA)+\s*$/i, ''); }
 function lcCmp_(a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.gio < b.gio ? -1 : a.gio > b.gio ? 1 : a.r - b.r; }
 function lcDay_(d) { return new Date(d + 'T00:00:00Z').getUTCDay(); }
 function lcAdd(d, n) { return new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
@@ -197,4 +201,46 @@ function lcEnd(cells, id) {
   return { ten: ten, d: d, sure: false };
 }
 /* LC-END */
-if (typeof module !== 'undefined') module.exports = { lcParse: lcParse, lcOff: lcOff, lcOn: lcOn, lcBump: lcBump, lcShift: lcShift, lcExtend: lcExtend, lcSeries: lcSeries, lcBuild: lcBuild, lcAdd: lcAdd, lcTotal: lcTotal, lcSetOne: lcSetOne, lcSetHs: lcSetHs, lcNextTen: lcNextTen, lcTopic: lcTopic, lcEnd: lcEnd };
+/* khoá đang học của ô `id`: { z, U: các buổi từ buổi đầu của khoá trở đi, dau: buổi đầu tiên có dạy } */
+function lcKhoa(cells, id) {
+  var z = lcSeries(cells).filter(function (x) { return x.k === 'lop' && x.ds.some(function (u) { return lcId(u.c) === id; }); })[0]; if (!z) return null;
+  var ten = z.ds.filter(function (u) { return lcId(u.c) === id; })[0].p.ten, U = lcUnits_(z.ds), i = 0; while (U[i][0].p.ten !== ten) i++;
+  U = U.slice(i); var dau = U.filter(function (u) { return !u[0].nghi; })[0];
+  return dau ? { z: z, ten: ten, U: U, dau: dau } : null;
+}
+/* đổi ngày bắt đầu khoá của lớp đang có trên lịch: buổi đầu dời sang ngày học đầu tiên từ `moi` trở đi, các buổi sau xếp nối theo.
+   Dời sớm hơn thì thêm buổi theo thứ, ca và phòng của lớp. nghi: { ngày: lý do }. Trả về { ch, tu: ngày cũ, den: ngày mới } hoặc { loi } */
+function lcStart(cells, id, moi, nghi) {
+  var k = lcKhoa(cells, id), out = [], them = []; if (!k) return { loi: 'Không tìm thấy lớp trên lịch.' };
+  var cu = k.dau[0].c.d, at = {}, bai = [], cho = [], last = null, loi = ''; nghi = nghi || {};
+  if (moi === cu) return { ch: [], tu: cu, den: cu };
+  cells.forEach(function (c) { at[lcId(c)] = c; });
+  k.U.forEach(function (u) { if (!u[0].nghi) bai.push(u[0].c.t); });
+  if (moi < cu) {
+    /* mỗi thứ trong tuần lấy theo buổi gần ngày bắt đầu cũ nhất */
+    var W = {}; k.U.forEach(function (u) { var w = lcDay_(u[0].c.d); if (!u[0].nghi && !W[w] && u[0].c.d < lcAdd(cu, 14)) W[w] = u; });
+    for (var d = moi; d < cu; d = lcAdd(d, 1)) {
+      var u0 = W[lcDay_(d)]; if (!u0 || nghi[d] != null) continue;
+      them.push(u0.map(function (x) {
+        var o = at[d + '|' + x.c.r] || { t: '', p: '' }; if (String(o.t).trim() && !loi) loi = 'Ngày ' + (+d.slice(8)) + '/' + (+d.slice(5, 7)) + ' chỗ của lớp đang có ' + (lcParse(o.t).ten || o.t.split('\n')[0]) + (lcParse(o.t).n ? ' [' + lcParse(o.t).n + ']' : '') + '. Chọn ngày bắt đầu sau ngày này.';
+        return { them: true, c: { d: d, r: x.c.r, gio: x.c.gio, t: o.t, p: o.p }, mau: x.c.t, p2: x.c.p };
+      }));
+    }
+    if (loi) return { loi: loi };
+  }
+  k.U.forEach(function (u) {
+    if (u[0].c.d < moi) u.forEach(function (x) { out.push({ d: x.c.d, r: x.c.r, cu: x.c.t, moi: '', p: x.c.p, p2: x.c.p }); });
+    else if (!u[0].nghi) cho.push(u);
+  });
+  cho = them.concat(cho); if (!cho.length) return { loi: 'Từ ngày này trở đi lớp chưa có buổi nào trên lịch. Chọn ngày sớm hơn.' };
+  var had = [], ten = k.ten;
+  cho.forEach(function (u, i) {
+    var src = bai[i] || lcBump(last, had), q = lcParse(src); if (q.ten !== ten) { ten = q.ten; had = []; } if (q.test) had.push(q.n);
+    u.forEach(function (x) {
+      if (x.them) out.push({ d: x.c.d, r: x.c.r, cu: x.c.t, moi: lcPut_(src, x.mau), p: x.c.p, p2: x.p2 }); else lcSet_(out, x.c, lcPut_(src, x.c.t));
+    });
+    last = src;
+  });
+  return { ch: out.sort(lcCmp2_), tu: cu, den: cho[0][0].c.d };
+}
+if (typeof module !== 'undefined') module.exports = { lcParse: lcParse, lcOff: lcOff, lcOn: lcOn, lcBump: lcBump, lcShift: lcShift, lcExtend: lcExtend, lcSeries: lcSeries, lcBuild: lcBuild, lcAdd: lcAdd, lcTotal: lcTotal, lcSetOne: lcSetOne, lcSetHs: lcSetHs, lcNextTen: lcNextTen, lcTopic: lcTopic, lcEnd: lcEnd, lcPd: lcPd, lcKhoa: lcKhoa, lcStart: lcStart };

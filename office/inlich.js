@@ -27,7 +27,7 @@
   /* một lớp. Thẻ thấp: "sĩ số_tên lớp [buổi]" + phòng / cô · chủ đề + TEST. Thẻ hẹp mà cao: tách mã lớp xuống dòng 2 để chữ không bị cắt. gio = ghi giờ thay tên cô */
   function the(x, p, c, a, b, w, h, gv, gio) {
     var q = lcParse(c.t), ph = c.p.trim(), ten = (q.hs ? q.hs + '_' : '') + (q.ten || q.one.replace(/\s*-\s*MS.*$/i, '')), n = q.n ? '[' + q.n + ']' : '', cao = w < 420 && h >= 78, L = [], f = Math.min(38, h * (cao ? .27 : .43)), f2 = Math.min(31, h * (cao ? .215 : .335));
-    var ai = q.off ? 'OFF · ' + q.why : gio || (q.gv ? p.show(q.gv) : ''), cd = q.off ? '' : q.cd, tag = !q.off && (q.test || q.ta) ? (q.test ? 'TEST' + (q.ta ? ' ' + q.ta : '') : '+ ' + q.ta) : '', dam = q.off ? '#777' : '#111', nhat = q.off ? '#a11d0c' : '#222', m = q.off ? '#dcdcdc' : p.mau(q), k = ten.match(/^(.*\S)\s+(\S*\d)$/);
+    var ai = q.off ? 'OFF · ' + q.why : gio || (q.gv ? p.show(q.gv) : ''), cd = q.off ? '' : q.cd, tag = !q.off && (q.test || q.ta) ? (q.test ? 'TEST' + (q.ta ? ' ' + q.tas.join(', ') : '') : '+ ' + q.tas.join(', ')) : '', dam = q.off ? '#777' : '#111', nhat = q.off ? '#a11d0c' : '#222', m = q.off ? '#dcdcdc' : p.mau(q), k = ten.match(/^(.*\S)\s+(\S*\d)$/);
     if (q.gv && !q.off) gv[p.show(q.gv)] = m;
     if (!cao) L = [[(ten + ' ' + n).trim(), f, 900, dam, ph], [[ai, cd].filter(Boolean).join(' · '), f2, 800, nhat, tag, 1]];
     else { L = [[k ? k[1] : ten, f, 900, dam], [((k ? k[2] + ' ' : '') + n).trim(), f, 900, dam, ph]]; if (!L[1][0] && !ph) L.pop(); if ((cd || tag) && h >= 165) L.push([ai, f2, 800, nhat], [cd, f2, 700, '#444', tag, 1]); else L.push([tag ? ai : [ai, cd].filter(Boolean).join(' · '), f2, 800, nhat, tag, 1]); }
