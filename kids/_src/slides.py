@@ -20,7 +20,9 @@ def unit(level, name, u, kind, a, b, topic=''):
 
 
 for lv, name, topics in [
+    ('smartkids-a', 'SmartKids A', ['Actions', 'School things', 'Toys']),
     ('smartkids-b', 'SmartKids B', ['Family', 'Feelings', 'Animals']),
+    ('smartkids-c', 'SmartKids C', ['Jobs', 'Clothes', 'Food and drink']),
     ('superkids-a', 'SuperKids A', ['Shapes', 'All about me', 'Alphabet']),
     ('superkids-b', 'SuperKids B', ["Can / Can't", 'Weather', 'In the morning']),
     ('pre-starters-a', 'Pre Starters A', ['School things', 'Toys', 'My body']),
