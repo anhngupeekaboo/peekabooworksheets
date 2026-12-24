@@ -199,6 +199,12 @@
  ],
  "onday": [
   {
+   "day": "3",
+   "unit": 1,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
    "day": "15",
    "unit": 4,
    "title": "Review Units 1–4 + Speaking Test",
