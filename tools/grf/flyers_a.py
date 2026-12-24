@@ -12,7 +12,7 @@ def TALK(au,items):
     return [ABC(au,[(q,o,x) for q,o,x,_ in items])],{au:[z for i,(q,o,x,ls) in enumerate(items) for z in [('N',f'{n[i]}. {q}')]+list(ls)]}
 # ---------------------------------------------------------------- Day 2: Unit 1 at home. every- / some- / no- / any-, before / after
 day('2',
- b4=('Story completion: The empty fridge','Reading','🧊',RB,[{'t':'read','p':'fridge','html':PS('<b>The empty fridge</b>','Who ate all the food? Read the story and find out.'),'parts':[BANK('stamp,necklace','On Sunday morning, Robert opened the [fridge]. There was nothing inside! No milk, no eggs and no cheese. It was completely [empty].',
+ b4=('Story completion: The empty fridge','Reading','🧊',RB,[{'t':'read','p':'fridge','html':PS('<b>The empty fridge</b>','This is Robert’s fridge on Saturday evening. What happened to all the food? Read the story and find out.'),'parts':[BANK('stamp,necklace','On Sunday morning, Robert opened the [fridge]. There was nothing inside! No milk, no eggs and no cheese. It was completely [empty].',
    '“Someone ate everything!” Robert shouted. He looked in the [oven], but there was nothing there either. Then he heard something. The kitchen was very [quiet], but there was a strange noise under the table.',
    'Robert looked down. It was Max, the neighbours’ big dog! There was an empty box and a [broken] plate next to him. “Now I know everything,” said Robert. After Max went home, Robert’s dad put a [letter] on the fridge door. It said: “Please close me!”'),
    TITLE('A Hungry Visitor','Robert’s New Oven','Breakfast in Bed')]}]),

@@ -71,7 +71,7 @@ day('4',
    ('You should _ your grandmother today.',['email','emails','emailing']),('_ your sister like cooking?',['Does','Do','Is']),("They didn't _ the bus.",['catch','caught','catching']),('Peter has to _ his room now.',['clean','cleans','cleaning']),('Would you like to _ a cup of tea?',['have','has','having']),
    ('I will _ you a photo tomorrow.',['send','sent','sending']),('_ you see the rainbow yesterday?',['Did','Do','Does']),("My dog can't _ this ball.",['find','finds','found']),('She needs to _ some milk.',['buy','buys','bought']),('What did Jack _ for breakfast?',['eat','ate','eats']))]),
  b6=('Love, enjoy, good at: V-ing','Quiz','🎨',GR,[{'t':'note','html':'Thêm <b>-ing</b> sau: am, is, are &nbsp;·&nbsp; like, love, enjoy &nbsp;·&nbsp; good at, bad at &nbsp;·&nbsp; How about …?'},
-  C3(('My grandfather enjoys _.',['fishing','fish','fishes'],'fishing'),('Look! The girl is _ a picture.',['painting','paints','paint'],'painting'),('He is good at _ the guitar.',['playing','plays','play'],'playing-guitar'),('How about _ board games?',['playing','play','played'],'board-games'),('The girl is _ a book.',['reading','read','reads'],'reading'),
+  C3(('My friend enjoys _.',['fishing','fish','fishes'],'fishing'),('Look! The girl is _ a picture.',['painting','paints','paint'],'painting'),('He is good at _ the guitar.',['playing','plays','play'],'playing-guitar'),('How about _ board games?',['playing','play','played'],'board-games'),('The girl is _ a book.',['reading','read','reads'],'reading'),
    ('My brother loves _ his kite.',['flying','fly','flies'],'flying-kite'),('She is bad at _ trees.',['climbing','climbs','climb'],'climbing'),('We are _ to our friends.',['talking','talk','talked'],'talking'),('They enjoy _ badminton.',['playing','plays','play'],'badminton'),('How about _ the window?',['cleaning','clean','cleans'],'cleaning-window'),
    ('Lucy is good at _.',['skating','skates','skate'],'skating'),('I love _ sandcastles.',['making','make','made'],'sandcastle'),('He is _ his teeth.',['brushing','brush','brushes'],'brushing-teeth'),('She likes _ for shells.',['looking','looks','look'],'finding-shells'),('How about _ an ice cream?',['having','have','has'],'ice-cream'))]),
  b7=('And, but or or?','Quiz','🔗',GR,[{'t':'note','html':'<b>and</b>: nối hai ý cùng loại &nbsp;·&nbsp; <b>but</b>: nối hai ý trái ngược &nbsp;·&nbsp; <b>or</b>: đưa ra lựa chọn'},
@@ -233,7 +233,7 @@ day('13',
   P5('father',PS('Ann laughed and laughed. After ten minutes, the clown went inside. Then Dad came into Ann’s room with some soup. “Are you feeling better?” he asked. Ann looked at his face. “Dad, why is your nose red?” she asked. Dad smiled!'),('Dad brought Ann some _.','soup'),('Dad’s nose was _ because he was the clown!','red'))]),
  b7=('Reading and Writing Part 6: Sports day','Reading','🏸',R6,[{'t':'read','p':'sports-day','html':PS('Look at the picture. Read and write.','<b>Examples</b><br>The tall boy is playing <u>basketball</u>.<br>What is the boy with glasses sitting on? <u>A bench</u>'),'parts':[
   {'t':'type','h':'Complete the sentences','items':[B('The teacher is _ with a rope.',['skipping','jumping']),B('The girl with two plaits is playing _.','badminton'),B('The teacher’s clothes are _.','red')]},
-  {'t':'type','h':'Answer the questions','items':[B('What is the girl in the orange T-shirt giving the boy? A bottle of _.','water'),B('What colour is the boy’s hair, the one who is playing basketball? _','black')]},
+  {'t':'type','h':'Answer the questions','items':[B('What is the girl in the orange T-shirt giving the boy? A bottle of _.','water'),B('What colour is the tall boy’s hair? _','black')]},
   {'t':'order','h':'Put the words in order','items':[S(x) for x in ('The boy with glasses has hurt his leg.','The girl is helping her friend.','The teacher is skipping with a rope.')]},
   {'t':'choice','fix':1,'h':'Yes or no?','items':[YN(q,a) for q,a in (('The children are playing outside.','Yes'),('The boy on the bench is skating.','No'),('The teacher is wearing a hat.','No'),('There are more than three people in the picture.','Yes'))]}]}]),
 )
@@ -276,7 +276,7 @@ CS=[('small','smaller','the smallest'),('happy','happier','the happiest'),('big'
 def cs(a,b,c):
     v=lambda x:[x,x[4:]] if x.startswith('the ') else [x]
     r=lambda x:[x]+(['more clever'] if a=='clever' and x==b else ['the most clever','most clever'] if a=='clever' else [])
-    return [B(f'{a}: _ than',r(b)),B(f'{a}: _ in the class' if a not in('dangerous','exciting','beautiful') else f'{a}: _ of all',v(c)+r(c)[1:])]
+    return [B(f'{a}: _ than',r(b)),B(f'{a}: _ of all',v(c)+r(c)[1:])]
 day('16',
  b3=('Comparatives and superlatives','Grammar','📏','Gõ dạng so sánh hơn và so sánh nhất của mỗi tính từ.',[{'t':'note','html':'fast: <b>faster</b> than, <b>the fastest</b> &nbsp;·&nbsp; funny: <b>funnier</b> than, <b>the funniest</b> &nbsp;·&nbsp; hot: <b>hotter</b> than, <b>the hottest</b> &nbsp;·&nbsp; famous: <b>more famous</b> than, <b>the most famous</b>'},
   {'t':'type','h':'Part 1: Short words','items':[z for w in CS[:7] for z in cs(*w)]},{'t':'type','h':'Part 2: Special and long words','items':[z for w in CS[7:] for z in cs(*w)]},
