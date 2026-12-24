@@ -10,8 +10,8 @@
       ['Xem nhanh', [
         ['center', 'Xem cả trung tâm', ['Mở **🏠 Tổng quan**.', 'Bấm ô màu để xem chi tiết.']],
         ['mega', 'Xem ai vừa sửa gì', ['Bấm chuông **🔔**.']],
-        ['stars', 'Xem điểm mọi lớp', ['Mở **📊 Kết quả**, bấm tên lớp.', 'Tìm một bé: **👧 Tất cả học sinh**.'], '2026-12-25'],
-        ['laptop', 'Xem màn hình giáo viên', ['Mở **👩‍🏫 Giáo viên**, bấm tên cô.', 'Chỉ xem, không sửa được.'], '2026-12-25']
+        ['stars', 'Xem điểm mọi lớp', ['Mở **📊 Kết quả**, bấm tên lớp.', 'Tìm một bé: **👧 Tất cả học sinh**.']],
+        ['laptop', 'Xem màn hình giáo viên', ['Mở **👩‍🏫 Giáo viên**, bấm tên cô.', 'Chỉ xem, không sửa được.']]
       ]],
       ['Lịch và lớp', [
         ['plan', 'Cho lớp nghỉ, đổi lịch', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Bấm **OFF**, hoặc sửa rồi **Lưu**.', 'Nghỉ nhiều lớp: **Trung tâm OFF**.']],
@@ -21,38 +21,38 @@
         ['trophy', 'Kết khoá, lên cấp cả lớp', ['Mở **📋 Danh sách lớp**, bấm lớp.', 'Bấm **🏁 Kết khoá** hoặc **⬆️ Lên cấp độ mới**.']]
       ]],
       ['Tiền và báo cáo', [
-        ['write', 'Ghi thu, chi', ['Mở **💸 Thu - Chi**.', 'Chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền rồi bấm **Dán vào sổ**.'], '2026-12-25'],
+        ['write', 'Ghi thu, chi', ['Mở **💸 Thu - Chi**.', 'Chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền rồi bấm **Dán vào sổ**.']],
         ['ket', 'Doanh thu, tính lương', ['Mở **🔒 Doanh thu** hoặc **🔒 Tính lương**.', 'Nhập mã, bấm **Mở**.', 'In lương: **🖨 Phiếu lương**.']],
         ['report', 'Báo cáo giáo viên', ['Mở **📋 Báo cáo GV**, bấm tên cô.', 'Sửa rồi bấm **Done**.', 'Trả lời phản hồi: **Đã xử lý**.']]
       ]]
     ]],
     vp: ['🏢 Văn phòng', [
       ['Học sinh', [
-        ['cute', 'Thêm học sinh mới', ['Mở **👧 Học sinh**, bấm **➕ Thêm học sinh mới**.', 'Chọn lớp, nhập thông tin.', 'Bấm **Thêm học sinh**.'], '2026-12-25'],
-        ['write', 'Sửa thông tin', ['Mở **👧 Học sinh**, bấm vào thẻ của bé.', 'Bấm **✏️ Sửa thông tin**, rồi **Lưu**.'], '2026-12-25'],
+        ['cute', 'Thêm học sinh mới', ['Mở **👧 Học sinh**, bấm **➕ Thêm học sinh mới**.', 'Chọn lớp, nhập thông tin.', 'Bấm **Thêm học sinh**.']],
+        ['write', 'Sửa thông tin', ['Mở **👧 Học sinh**, bấm vào thẻ của bé.', 'Bấm **✏️ Sửa thông tin**, rồi **Lưu**.']],
         ['match', 'Chuyển lớp, nghỉ học', ['Bấm vào thẻ của bé.', 'Bấm **🔁 Chuyển lớp** hoặc **⏸️ Nghỉ học**.', 'Xác nhận.']],
-        ['trophy', 'Vinh danh học sinh', ['Bấm vào thẻ của bé, bấm **🏆 Vinh danh**.', 'Chọn thành tích, bấm **Lưu**.', 'Chụp ảnh xong: **Đã chụp** ở ô lớp.'], '2026-12-25']
+        ['trophy', 'Vinh danh học sinh', ['Bấm vào thẻ của bé, bấm **🏆 Vinh danh**.', 'Chọn thành tích, bấm **Lưu**.', 'Chụp ảnh xong: **Đã chụp** ở ô lớp.']]
       ]],
       ['Điểm danh, phụ đạo', [
-        ['day', 'Điểm danh', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Bấm **Điểm danh**, chọn bé **Vắng**.', 'Bấm **Lưu điểm danh**.'], '2026-12-25'],
-        ['starters', 'Xếp lịch phụ đạo', ['Mở **🎟 Phụ đạo**.', 'Bấm **Copy link cho phụ huynh**, gửi Zalo.', 'Xếp giúp ba mẹ: **Nhập buổi**.'], '2026-12-25']
+        ['day', 'Điểm danh', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Bấm **Điểm danh**, chọn bé **Vắng**.', 'Bấm **Lưu điểm danh**.']],
+        ['starters', 'Xếp lịch phụ đạo', ['Mở **🎟 Phụ đạo**.', 'Bấm **Copy link cho phụ huynh**, gửi Zalo.', 'Xếp giúp ba mẹ: **Nhập buổi**.']]
       ]],
       ['Học phí, thu chi', [
-        ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm lớp.', 'Nhắc phụ huynh: **💬 Nhắc**.', 'Ghi tiền: **➕ Thu**.'], '2026-12-25'],
-        ['ket', 'Thu theo tháng, giảm giá', ['Bấm vào thẻ của bé, xem **💰 Học phí & sách**.', 'Bấm chế độ thu, chọn **📆 Thu theo tháng**.', 'Giảm giá: **✏️ Sửa**.'], '2026-12-25'],
-        ['write', 'Ghi thu, chi', ['Mở **💸 Thu - Chi**.', 'Chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền rồi bấm **Dán vào sổ**.'], '2026-12-25']
+        ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm lớp.', 'Nhắc phụ huynh: **💬 Nhắc**.', 'Ghi tiền: **➕ Thu**.']],
+        ['ket', 'Thu theo tháng, giảm giá', ['Bấm vào thẻ của bé, xem **💰 Học phí & sách**.', 'Bấm chế độ thu, chọn **📆 Thu theo tháng**.', 'Giảm giá: **✏️ Sửa**.']],
+        ['write', 'Ghi thu, chi', ['Mở **💸 Thu - Chi**.', 'Chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền rồi bấm **Dán vào sổ**.']]
       ]],
       ['Kết khoá, phiếu', [
-        ['mail', 'Gửi kết khoá: nhóm lớp', ['Mở **📋 Danh sách lớp**, bấm lớp, bấm **📣 Phiếu kết khoá**.', 'Chép tin nhắn, tải ảnh, gửi Zalo.', 'Bấm **✓ Đã gửi nhóm lớp**.'], '2026-12-25'],
-        ['hearteyes', 'Gửi kết khoá: phụ huynh', ['Trong **📣 Phiếu kết khoá**, mở **Riêng phụ huynh**.', 'Bấm tên bé cần gửi, chép tin nhắn của bé.', 'Bấm **✓ Đã gửi, sang bé tiếp**.'], '2026-12-25'],
-        ['pairs', 'Xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm**.', 'Bấm **Xem phiếu**.', 'Bấm **Đủ rồi, xác nhận** hoặc **Còn thiếu, báo cô**.'], '2026-12-25'],
+        ['mail', 'Gửi kết khoá: nhóm lớp', ['Mở **📋 Danh sách lớp**, bấm lớp, bấm **📣 Phiếu kết khoá**.', 'Chép tin nhắn, tải ảnh, gửi Zalo.', 'Bấm **✓ Đã gửi nhóm lớp**.']],
+        ['hearteyes', 'Gửi kết khoá: phụ huynh', ['Trong **📣 Phiếu kết khoá**, mở **Riêng phụ huynh**.', 'Bấm tên bé cần gửi, chép tin nhắn của bé.', 'Bấm **✓ Đã gửi, sang bé tiếp**.']],
+        ['pairs', 'Xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm**.', 'Bấm **Xem phiếu**.', 'Bấm **Đủ rồi, xác nhận** hoặc **Còn thiếu, báo cô**.']],
         ['report', 'In phiếu, lộ trình', ['Phiếu: **Report cards** ở ô lớp.', 'Lộ trình: **🎯 Lộ trình của bé**.']]
       ]],
       ['Bài tập, đề, tài liệu', [
         ['laptop', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào Zalo của lớp.']],
-        ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn đề.', 'Bấm **📤 Giao bài** hoặc **🖨 In đề**.', 'Xem **📊 Kết quả Placement Test**.'], '2026-12-25'],
-        ['tick', 'Nhận điểm Mock test', ['Xem ô **📝 Kết quả Mock test mới**.', 'Bấm **✓ Đã nhận kết quả**.'], '2026-12-25'],
-        ['read', 'Lấy sách, tài liệu', ['Mở **📚 Tài liệu giảng dạy**.', 'Bấm **📂 Mở thư mục**.'], '2026-12-25']
+        ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn đề.', 'Bấm **📤 Giao bài** hoặc **🖨 In đề**.', 'Xem **📊 Kết quả Placement Test**.']],
+        ['tick', 'Nhận điểm Mock test', ['Xem ô **📝 Kết quả Mock test mới**.', 'Bấm **✓ Đã nhận kết quả**.']],
+        ['read', 'Lấy sách, tài liệu', ['Mở **📚 Tài liệu giảng dạy**.', 'Bấm **📂 Mở thư mục**.']]
       ]],
       ['Lịch và góp ý', [
         ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: **🕘 Lịch sử**, **↶ Hoàn tác**.']],
@@ -63,19 +63,19 @@
     gv: ['👩‍🏫 Giáo viên', [
       ['Dạy học', [
         ['teacher', 'Dạy bài', ['Ở ô lớp, bấm **Lesson plan**.', 'Tìm Day, bấm **Online exercises**.']],
-        ['sign', 'Mở lesson plan lớp dạy thay', ['Tìm ô **🔁 Lớp dạy thay**.', 'Bấm **Lesson plan**.'], '2026-12-25'],
-        ['idea', 'Chữa Cambridge từng câu', ['Mở **🎓 Cambridge**, chọn Part.', 'Bấm **🎯 Từng câu**.', 'Bấm **✔ Kiểm tra**, rồi **Câu sau ▶**.'], '2026-12-25'],
-        ['starters', 'Dạy phụ đạo', ['Mở **🎟 Phụ đạo**, bấm buổi, bấm tên bé.', 'Chọn **Có mặt** hoặc **Vắng**.', 'Bấm **Lưu buổi phụ đạo**.'], '2026-12-25']
+        ['sign', 'Mở lesson plan lớp dạy thay', ['Tìm ô **🔁 Lớp dạy thay**.', 'Bấm **Lesson plan**.']],
+        ['idea', 'Chữa Cambridge từng câu', ['Mở **🎓 Cambridge**, chọn Part.', 'Bấm **🎯 Từng câu**.', 'Bấm **✔ Kiểm tra**, rồi **Câu sau ▶**.']],
+        ['starters', 'Dạy phụ đạo', ['Mở **🎟 Phụ đạo**, bấm buổi, bấm tên bé.', 'Chọn **Có mặt** hoặc **Vắng**.', 'Bấm **Lưu buổi phụ đạo**.']]
       ]],
       ['Bài tập và điểm', [
         ['stars', 'Xem điểm', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Xanh là tốt, đỏ là cần giúp.']],
         ['chat', 'Nhắc bé nộp bài', ['Bấm **🔔 Nhắc bé chưa nộp**.', 'Dán vào Zalo của lớp.']],
         ['laptop', 'Giao bài luyện thi', ['Mở **🎓 Cambridge**, chọn bài.', 'Bấm **📤 Giao bài**, chọn lớp.', 'Bấm **📋 Copy tin nhắn**, gửi Zalo.']],
-        ['spell', 'Chữa bài viết', ['Mở **✍️ Bài viết**, chọn bài.', 'Bấm **Sửa ngay**, chạm chữ sai để sửa.', 'Bấm **Gửi học sinh**.'], '2026-12-25'],
-        ['quiz', 'Gửi điểm Mock test', ['Ở ô lớp, bấm **Ghi điểm Mock test**.', 'Nhập số câu đúng.', 'Bấm **Gửi điểm cho văn phòng**.'], '2026-12-25']
+        ['spell', 'Chữa bài viết', ['Mở **✍️ Bài viết**, chọn bài.', 'Bấm **Sửa ngay**, chạm chữ sai để sửa.', 'Bấm **Gửi học sinh**.']],
+        ['quiz', 'Gửi điểm Mock test', ['Ở ô lớp, bấm **Ghi điểm Mock test**.', 'Nhập số câu đúng.', 'Bấm **Gửi điểm cho văn phòng**.']]
       ]],
       ['Phiếu, lịch, tài khoản', [
-        ['write', 'Viết phiếu nhận xét', ['Ở ô lớp, bấm **Report card**.', 'Viết xong bấm **Save**.', 'Lớp kết khoá: bấm thêm **✔ Done**.'], '2026-12-25'],
+        ['write', 'Viết phiếu nhận xét', ['Ở ô lớp, bấm **Report card**.', 'Viết xong bấm **Save**.', 'Lớp kết khoá: bấm thêm **✔ Done**.']],
         ['road', 'Xem lịch dạy', ['Bấm **📅 Teaching schedule**.', 'Chọn **My schedule** hoặc **Whole center**.']],
         ['report', 'Xem báo cáo', ['Bấm **📋 Báo cáo 2027**, bấm vào ô.', 'Có chỗ sai: **Gửi phản hồi**.']],
         ['trophy', 'Chụp ảnh vinh danh', ['Ô lớp nhắc tên bé cần chụp.', 'Chụp xong bấm **Đã chụp**.']],
@@ -88,67 +88,53 @@
         ['cute', 'Mở bài', ['Bấm link cô gửi.', 'Chọn **tên của con**.']],
         ['listen', 'Làm bài', ['Bật loa, bấm **Làm tiếp**.']],
         ['cheer', 'Nộp bài', ['Bấm **✅ Submit**, làm lại câu sai.', 'Bấm **Con làm xong rồi**.']],
-        ['starters', 'Chọn lịch phụ đạo', ['Mở link, gõ tên con.', 'Chọn buổi, bấm **Xác nhận**.'], '2026-12-25']
+        ['starters', 'Chọn lịch phụ đạo', ['Mở link, gõ tên con.', 'Chọn buổi, bấm **Xác nhận**.']]
       ]]
     ]]
   };
   var P = { tong: [['db'], ['vp'], ['gv', 'hs']], 'van-phong': [['vp'], ['hs']], 'giao-vien': [['gv'], ['hs']] };
-  var MOI = 14;
   var BOO = new URL('../theme/boo/', document.currentScript.src).href;
-  var COL = ['#FFE3EC', '#E0F0FF', '#E2F7E6', '#FFF0C9', '#ECE4FF', '#FFE6D5'], DOT = ['#C2185B', '#1565C0', '#1B7F3B', '#8A5A00', '#5E35B1', '#B3440B'];
-  /* mỗi việc là một con đường: Boo và tên việc ở đầu, mỗi bước một trạm, trạm cuối có cờ. Điện thoại: đường đi dọc */
-  var CSS = '.phd{padding:18px 0 8px}.phd [hidden]{display:none!important}.phd-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}.phd-top>img{width:92px;height:84px;object-fit:contain}.phd-top h2{margin:0;font-size:30px;line-height:1.15}.phd-top p{margin:2px 0 0;font-weight:700}' +
-    '.phd-pg{display:flex;flex-wrap:wrap;gap:8px}.phd-pg button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;background:#fff;border:2px solid #33479C;color:#33479C}.phd-pg button[aria-pressed=true]{background:#33479C;color:#fff}.phd-pg button:focus-visible,.phd-q:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
+  var CSS = '.phd{padding:18px 0 8px;color:#22264A}.phd [hidden]{display:none!important}.phd button{font-family:inherit}.phd-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:20px}.phd-top h2{margin:0;font-size:30px;line-height:1.15}' +
+    '.phd-pg,.phd-nh{display:flex;flex-wrap:wrap;gap:8px}.phd-pg button,.phd-nh button,.phd-ve{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;background:#fff;border:2px solid #33479C;color:#33479C}.phd-pg button[aria-pressed=true],.phd-nh button[aria-pressed=true]{background:#33479C;color:#fff}.phd button:focus-visible,.phd-q:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.phd-q{box-sizing:border-box;width:270px;max-width:100%;height:46px;margin-left:auto;padding:0 18px;border:2px solid #33479C;border-radius:999px;background:#fff;color:#22264A;font:700 16px Nunito,sans-serif}.phd-0{font-weight:700}' +
-    '.phd .phd-h{font-size:26px;margin:28px 0 4px}.phd .phd-h:first-child{margin-top:6px}.phd .phd-gh{margin:22px 0 10px;font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-m{display:inline-block;vertical-align:2px;background:#C8102E;color:#fff;border-radius:999px;padding:2px 10px;font:800 13px/1.4 Nunito,sans-serif}' +
-    '.phd-g{display:flex;flex-direction:column;gap:12px}.phd-k{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:center;border-radius:28px;padding:14px 20px;color:#22264A;text-align:left}' +
-    '.phd-t{display:flex;align-items:center;gap:10px}.phd-t img{width:80px;height:76px;object-fit:contain;flex:none}.phd-t h3{margin:0;font:800 20px/1.2 "Baloo 2",Nunito,sans-serif;color:var(--d)}' +
-    '.phd-k ol{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.phd-k li{counter-increment:s;position:relative;margin:0;padding:50px 10px 0;font-size:16px;line-height:1.4;text-align:center}.phd-k li b{color:var(--d)}' +
-    '.phd-k li:before{content:counter(s);position:absolute;z-index:1;left:50%;top:0;width:40px;height:40px;margin-left:-20px;box-sizing:border-box;border-radius:50%;background:#fff;border:4px solid var(--d);color:var(--d);font:800 18px/32px "Baloo 2",Nunito,sans-serif;text-align:center}' +
-    '.phd-k li:after{content:"";position:absolute;right:50%;top:12px;width:100%;height:16px;background:linear-gradient(90deg,#fff 60%,transparent 0) 0 50%/20px 3px repeat-x,var(--d)}.phd-k li:first-child:after{width:50%;border-radius:8px 0 0 8px}' +
-    '.phd-k li i{position:absolute;z-index:2;left:50%;top:-9px;margin-left:13px;font-style:normal;font-size:22px;line-height:1}' +
-    '.phd-n{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 18px;margin:18px 0 0;font-weight:700}.phd-n img{width:52px;height:48px;object-fit:contain}' +
-    '@media(max-width:1000px){.phd-k{grid-template-columns:220px minmax(0,1fr)}.phd-t img{width:64px;height:60px}.phd-t h3{font-size:18px}}' +
-    '@media(max-width:760px){.phd-top h2{font-size:25px}.phd-top>img{width:70px;height:64px}.phd-top>div:not(.phd-pg){flex:1}.phd-q{margin-left:0;width:100%}.phd-pg button{font-size:15px;padding:8px 14px}.phd-k{display:block;padding:12px 16px 14px}.phd-t h3{font-size:20px}.phd-k ol{display:block;padding-left:12px}' +
-      '.phd-k li{text-align:left;padding:7px 0 0 62px;min-height:68px;box-sizing:border-box;display:flow-root}.phd-k li:before{left:0;margin-left:0}.phd-k li:after,.phd-k li:first-child:after{right:auto;left:12px;width:16px;top:auto;bottom:calc(100% - 20px);height:72px;border-radius:0;background:linear-gradient(#fff 60%,transparent 0) 50% 0/3px 20px repeat-y,var(--d)}.phd-k li:first-child:after{height:22px;border-radius:8px 8px 0 0}.phd-k li:last-child{min-height:44px}.phd-k li i{left:31px;margin-left:0;top:-9px;font-size:22px}}';
+    '.phd .phd-gh{margin:24px 0 10px;font:800 20px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd h3 img{object-fit:contain;flex:none}' +
+    '.phd ol{list-style:none;margin:0;padding:0;counter-reset:s}.phd li{counter-increment:s;position:relative;margin:0;padding:3px 0 0 46px;min-height:34px;font-size:17px;line-height:1.5}.phd li+li{margin-top:12px}.phd li b{color:#33479C}.phd li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#33479C;color:#fff;font:800 17px/32px "Baloo 2",Nunito,sans-serif;text-align:center}' +
+    /*A*/ '.phd-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.phd-o{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:10px 14px;min-height:76px;font-weight:800;font-size:17px;line-height:1.25}.phd-o:hover{box-shadow:0 0 0 2px #33479C}.phd-o img{width:52px;height:50px;object-fit:contain;flex:none}' +
+    '.phd-v{max-width:620px;margin:16px auto 0;background:#fff;border-radius:28px;padding:22px 28px 28px}.phd-v h3{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:800 26px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-v h3 img{width:92px;height:86px}.phd-v li{font-size:19px}' +
+    /*B*/ '.phd-w{max-width:760px;margin:18px auto 0}.phd-w article{background:#fff;border-radius:24px;padding:16px 24px 20px;margin-bottom:12px}.phd-w h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-w h3 img{width:52px;height:50px}.phd-nh{justify-content:center}.phd-nh button{border-color:transparent}.phd-nh button[aria-pressed=true]{background:#FFD400;color:#22264A}' +
+    '@media(max-width:1000px){.phd-g{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
+    '@media(max-width:760px){.phd-top h2{font-size:25px}.phd-q{margin-left:0;width:100%}.phd-pg button,.phd-nh button{font-size:15px;padding:8px 14px}.phd-nh{justify-content:flex-start}.phd-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phd-o{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:10px 8px;font-size:16px}.phd-v{padding:18px 18px 22px}.phd-v h3{font-size:23px}.phd-v h3 img{width:72px;height:68px}.phd-w article{padding:14px 16px 18px}}';
   function css() { if (document.getElementById('phd-css')) return; var s = document.createElement('style'); s.id = 'phd-css'; s.textContent = CSS; document.head.append(s); }
   function bold(t) { return t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
   function boo(n) { return '<img src="' + BOO + n + '.png" alt="">'; }
-  function moi(d) { return d && Date.now() - new Date(d + 'T00:00:00+07:00') < MOI * 864e5; }
-  function cards(k) {
-    var n = 0;
-    return S[k][1].map(function (g) {
-      return '<section class="phd-s">' + (g[0] ? '<h3 class="phd-gh">' + g[0] + '</h3>' : '') + '<div class="phd-g">' + g[1].map(function (x) {
-        var i = n++ % 6;
-        return '<article class="phd-k" style="background:' + COL[i] + ';--d:' + DOT[i] + '"><div class="phd-t">' + boo(x[0]) + '<h3>' + x[1] + (moi(x[3]) ? ' <span class="phd-m">Mới</span>' : '') + '</h3></div><ol>' + x[2].map(function (s, j) { return '<li>' + bold(s) + (j === x[2].length - 1 ? '<i aria-hidden="true">🏁</i>' : '') + '</li>'; }).join('') + '</ol></article>';
-      }).join('') + '</div></section>';
-    }).join('');
-  }
+  function buoc(x) { return '<h3>' + boo(x[0]) + '<span>' + x[1] + '</span></h3><ol>' + x[2].map(function (t) { return '<li>' + bold(t) + '</li>'; }).join('') + '</ol>'; }
   function fold(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
-  /* ô tìm: lọc trong trang đang mở, gõ không dấu cũng được */
-  function loc(d, q) {
-    var w = fold(q).split(/\s+/).filter(Boolean);
-    [].forEach.call(d.querySelectorAll('.phd-p'), function (p) {
-      var co = 0;
-      [].forEach.call(p.querySelectorAll('.phd-s'), function (s) {
-        var c = 0; [].forEach.call(s.querySelectorAll('.phd-k'), function (k) { var t = fold(k.textContent), ok = w.every(function (x) { return t.indexOf(x) >= 0; }); k.hidden = !ok; if (ok) c++; });
-        s.hidden = !c; co += c;
-      });
-      [].forEach.call(p.querySelectorAll('.phd-h'), function (h) { h.hidden = !!w.length; });
-      p.querySelector('.phd-0').hidden = !!co;
-    });
-  }
   function mount(root, who) {
     if (root.firstChild) return; css();
-    var pages = P[who], d = document.createElement('div'); d.className = 'phd';
-    d.innerHTML = '<div class="phd-top">' + boo('idea') + '<div><h2>Hướng dẫn sử dụng</h2><p>Bạn muốn làm gì? Tìm việc đó rồi đi theo đường nhé!</p></div><input class="phd-q" type="search" placeholder="Tìm việc, ví dụ: phụ đạo" aria-label="Tìm trong hướng dẫn"><div class="phd-pg" role="group" aria-label="Trang hướng dẫn">' +
-      pages.map(function (p, i) { return '<button type="button" aria-pressed="' + !i + '">' + (p.length > 1 ? '👩‍🏫 Giáo viên, học sinh' : S[p[0]][0]) + '</button>'; }).join('') + '</div></div>' +
-      pages.map(function (p, i) { return '<div class="phd-p"' + (i ? ' hidden' : '') + '>' + p.map(function (k) { return (p.length > 1 ? '<h2 class="phd-h">' + S[k][0] + '</h2>' : '') + cards(k); }).join('') + '<p class="phd-0" hidden>Không thấy việc này. Thử từ khác, hoặc xem trang hướng dẫn bên cạnh nhé.</p></div>'; }).join('') +
-      '<p class="phd-n">' + boo('giggle') + '<span>Web chỉ soạn sẵn tin nhắn, mình tự dán và gửi trong Zalo nhé.</span></p>';
-    var b = d.querySelectorAll('.phd-pg button'), v = d.querySelectorAll('.phd-p');
-    [].forEach.call(b, function (x, i) { x.onclick = function () { [].forEach.call(b, function (y, k) { y.setAttribute('aria-pressed', String(k === i)); v[k].hidden = k !== i; }); }; });
-    var q = d.querySelector('.phd-q'); q.oninput = function () { loc(d, q.value); };
-    root.append(d);
+    var B = window.PHD_K === 'b', pages = P[who], tr = 0, nh = 0, d = document.createElement('div'); d.className = 'phd';
+    d.innerHTML = '<div class="phd-top"><h2>Hướng dẫn sử dụng</h2><input class="phd-q" type="search" placeholder="Tìm việc, ví dụ: phụ đạo" aria-label="Tìm trong hướng dẫn"></div><div class="phd-pg" role="group" aria-label="Trang hướng dẫn">' +
+      pages.map(function (p) { return '<button type="button">' + (p.length > 1 ? '👩‍🏫 Giáo viên, học sinh' : S[p[0]][0]) + '</button>'; }).join('') + '</div><div class="phd-b"></div>';
+    var o = d.querySelector('.phd-b'), q = d.querySelector('.phd-q'), bt = d.querySelectorAll('.phd-pg button'), ds;
+    function ve() {
+      var w = fold(q.value).split(/\s+/).filter(Boolean), g = [];
+      [].forEach.call(bt, function (x, i) { x.setAttribute('aria-pressed', String(i === tr)); });
+      pages[tr].forEach(function (k) { S[k][1].forEach(function (n) { g.push([n[0] || (pages[tr].length > 1 ? S[k][0] : ''), n[1]]); }); });
+      var thanh = B && !w.length && g.length > 1 ? '<div class="phd-nh" role="group" aria-label="Nhóm việc" style="margin-top:16px">' + g.map(function (n, i) { return '<button type="button" data-n="' + i + '" aria-pressed="' + (i === nh) + '">' + n[0] + '</button>'; }).join('') + '</div>' : '';
+      if (B && !w.length) g = [g[nh]];
+      ds = [];
+      g = g.map(function (n) { return [n[0], n[1].filter(function (x) { var t = fold(x[1] + ' ' + x[2].join(' ')); return w.every(function (y) { return t.indexOf(y) >= 0; }); })]; }).filter(function (n) { return n[1].length; });
+      o.innerHTML = thanh + (!g.length ? '<p class="phd-0">Không thấy việc này. Thử từ khác nhé.</p>' : B ? '<div class="phd-w">' + g.map(function (n) { return n[1].map(function (x) { return '<article class="phd-k">' + buoc(x) + '</article>'; }).join(''); }).join('') + '</div>' :
+        g.map(function (n) { return (n[0] ? '<h3 class="phd-gh">' + n[0] + '</h3>' : '<br>') + '<div class="phd-g">' + n[1].map(function (x) { return '<button type="button" class="phd-o phd-k" data-x="' + (ds.push(x) - 1) + '">' + boo(x[0]) + '<span>' + x[1] + '</span></button>'; }).join('') + '</div>'; }).join(''));
+    }
+    [].forEach.call(bt, function (x, i) { x.onclick = function () { tr = i; nh = 0; ve(); }; });
+    q.oninput = ve;
+    o.onclick = function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.n) { nh = +t.dataset.n; ve(); }
+      else if (t.dataset.x) { o.innerHTML = '<br><button type="button" class="phd-ve">← Việc khác</button><article class="phd-v">' + buoc(ds[t.dataset.x]) + '</article>'; d.scrollIntoView(); }
+      else ve();
+    };
+    ve(); root.append(d);
   }
   function nav(wb) {
     var menu = document.querySelector('header nav'), box = document.createElement('div'), a = document.createElement('a');
