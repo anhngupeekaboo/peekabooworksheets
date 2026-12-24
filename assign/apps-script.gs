@@ -558,6 +558,8 @@ function doPost(e) {
   if (d.type === 'hs_up') return json_(hsUp_(d));
   if (d.type === 'hs_new') return json_(hsNew_(d));
   if (d.type === 'hs_edit') return json_(hsEdit_(d));
+  if (d.type === 'phieu') return json_(phieu_(d));
+  if (d.type === 'phieu_luu') return json_(phieuLuu_(d));
   if (d.type === 'lop_end') return json_(lopEnd_(d));
   if (d.type === 'lop_up') return json_(lopUp_(d));
   if (d.type === 'luong') return json_(luong_(d));
@@ -1371,7 +1373,7 @@ function center_(d) {
     if (r[6]) gvs.push({ ten: r[6], buoi: admin ? money_(r[7]) : '' });
     if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
   });
-  var out = { ok: true, v: 8, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  var out = { ok: true, v: 9, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
   if (admin) {
     var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
     /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
@@ -1997,6 +1999,37 @@ function lopUp_(d) {
     if (d.done) sh.getRange(row, 10).setValue('DONE');
     return { viec: 'Lên cấp độ mới (cả lớp)', from: id, to: to + ' · ' + add.length + ' bé' + (d.done ? ' · lớp cũ DONE' : ''), moi: to, n: add.length, skip: skip, tao: !co.length };
   });
+}
+/* ===== 📣 Phiếu kết khoá (office/phieu.js) =====
+   Mỗi dòng 1 khoá: "mau" (mẫu dùng chung, chỉ tài khoản Tổng sửa), "lop:<mã lớp>" (khoá mới, học phí từng bé, ai đã gửi lúc nào), "be:<họ tên>" (dấu tích lộ trình sửa tay).
+   Cột B là JSON phẳng; phieu_luu chỉ gộp những ô vừa đổi (null = xoá ô đó) nên hai người cùng làm một lớp không ghi đè nhau. */
+var PH_TAB = '📣 Phiếu kết khoá', PH_HEAD = ['Khoá', 'Nội dung', 'Lúc', 'Người'];
+function phieuDoc_(sh) {
+  var n = sh ? sh.getLastRow() - 1 : 0, m = {}; (n > 0 ? sh.getRange(2, 1, n, 2).getDisplayValues() : []).forEach(function (r, i) { try { m[r[0]] = { row: i + 2, v: JSON.parse(r[1]) }; } catch (e) { m[r[0]] = { row: i + 2, v: {}, hong: true }; } }); return m;
+}
+function phieu_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var a = phieuDoc_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PH_TAB)), m = {}; Object.keys(a).forEach(function (k) { m[k] = a[k].v; }); return { ok: true, m: m };
+}
+function phieuLuu_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var k = String(d.khoa || '').trim(), v = d.v; if (!/^(mau$|(lop|be):.)/.test(k) || k.length > 200 || !v || typeof v !== 'object' || Array.isArray(v)) return { ok: false, error: 'Thiếu nội dung cần lưu.' };
+  if (k === 'mau') { err = hsAdmin_(d); if (err) return { ok: false, error: err }; }
+  var ng = nguoiSua_(d, SpreadsheetApp.openById(DSHS_ID)); if (ng.error) return { ok: false, error: ng.error };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(PH_TAB);
+    if (!sh) {
+      sh = ss.insertSheet(PH_TAB, ss.getNumSheets()); sh.getRange('A:D').setNumberFormat('@');
+      sh.getRange(1, 1, 1, PH_HEAD.length).setValues([PH_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1);
+    }
+    var cu = phieuDoc_(sh)[k], o = cu ? cu.v : {}, luc = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+    if (cu && cu.hong) return { ok: false, error: 'Dòng "' + k + '" ở tab ' + PH_TAB + ' bị sửa sai, cần xoá dòng đó trước.' };
+    Object.keys(v).forEach(function (x) { if (v[x] === null) delete o[x]; else o[x] = /^gui\|/.test(x) ? { ng: ng.ten, luc: Utilities.formatDate(new Date(), TZ, 'dd/MM HH:mm') } : v[x]; });
+    var t = JSON.stringify(o); if (t.length > 45000) return { ok: false, error: 'Nội dung quá dài, rút gọn bớt nhé.' };
+    sh.getRange(cu ? cu.row : sh.getLastRow() + 1, 1, 1, 4).setNumberFormat('@').setValues([[k, t, luc, ng.ten]]);
+    return { ok: true, v: o };
+  } finally { lock.releaseLock(); }
 }
 /* bài tập + phiếu nhận xét của 1 bé, gồm cả các lớp trước (khớp theo họ tên) */
 function hsCard_(d) {
