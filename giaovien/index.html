@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../office/video.js?v=1"></script><script src="cls.js?v=27"></script><script src="../assign/teach.js?v=5"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=2"></script><script src="../office/phudao.js?v=2"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/huong-dan.js?v=10"></script><script src="../office/baocao.js?v=3"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
+<script src="../office/video.js?v=1"></script><script src="cls.js?v=27"></script><script src="../assign/teach.js?v=6"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=2"></script><script src="../office/phudao.js?v=2"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/huong-dan.js?v=10"></script><script src="../office/baocao.js?v=3"></script><script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -125,13 +125,17 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var WEB = { h: '../', cb: '../', tu: '../goc-tu-hoc/' }, toCb = false;
     var hdV = el('div', { hidden: '' });   /* ❓ Hướng dẫn: office/huong-dan.js vẽ */
     var bcV = el('div', { hidden: '' });   /* 📋 Báo cáo của cô + Phản hồi giáo viên: office/baocao.js vẽ */
+    var bvV = el('div', { hidden: '' });   /* ✍️ Bài viết của học sinh: office/baiviet.js vẽ */
+    function bvO(id) { var s = JSON.parse(sessionStorage.getItem('pk-portal') || '[]'); return { EP: EP, u: s[0], p: s[1], onDem: bvDem, mo: id }; }
+    function bvDem(n) { var b = tabs.querySelector('[data-k=bv]'); if (b) b.textContent = '✍️ Bài viết' + (n ? ' (' + n + ')' : ''); }
+    if (!ALL) PKBV.open = function (id) { tabs.querySelector('[data-k=bv]').click(); PKBV.mount(bvV, bvO(id)); };
     tabs.setAttribute('data-pktabs', '');
-    [['c', h2.textContent], ['l', '📅 Teaching schedule'], ['pd', '🎟 Phụ đạo'], ['bc', '📋 Báo cáo 2027'], ['cb', '🎓 Cambridge'], ['hd', '❓ Hướng dẫn']].forEach(function (x, i) {
-      if (x[0] === 'bc' && ALL) return;   /* Dashboard có mục riêng cho mọi giáo viên */
+    [['c', h2.textContent], ['l', '📅 Teaching schedule'], ['pd', '🎟 Phụ đạo'], ['bv', '✍️ Bài viết'], ['bc', '📋 Báo cáo 2027'], ['cb', '🎓 Cambridge'], ['hd', '❓ Hướng dẫn']].forEach(function (x, i) {
+      if ((x[0] === 'bc' || x[0] === 'bv') && ALL) return;   /* Dashboard có mục riêng cho mọi giáo viên */
       var b = el('button', { type: 'button', class: i ? '' : 'on' }, [x[1]]); b.dataset.k = x[0];
       b.onclick = function () {
         tabs.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); });
-        classV.hidden = x[0] !== 'c'; lichV.hidden = x[0] !== 'l'; pdV.hidden = x[0] !== 'pd'; if (x[0] === 'pd') PKPD.page(pdV); if (x[0] === 'c' && !ALL && pdB.dataset.on) PKPD.box(pdB); webV.hidden = !WEB[x[0]]; bcV.hidden = x[0] !== 'bc'; if (x[0] === 'bc') { var ss = JSON.parse(sessionStorage.getItem('pk-portal') || '[]'); PKBC.mount(bcV, { EP: EP, u: ss[0], p: ss[1] }); } hdV.hidden = x[0] !== 'hd'; if (x[0] === 'hd') PKHD.mount(hdV, 'giao-vien');
+        classV.hidden = x[0] !== 'c'; lichV.hidden = x[0] !== 'l'; pdV.hidden = x[0] !== 'pd'; if (x[0] === 'pd') PKPD.page(pdV); if (x[0] === 'c' && !ALL && pdB.dataset.on) PKPD.box(pdB); webV.hidden = !WEB[x[0]]; bcV.hidden = x[0] !== 'bc'; bvV.hidden = x[0] !== 'bv'; if (x[0] === 'bv') PKBV.mount(bvV, bvO()); if (x[0] === 'bc') { var ss = JSON.parse(sessionStorage.getItem('pk-portal') || '[]'); PKBC.mount(bcV, { EP: EP, u: ss[0], p: ss[1] }); } hdV.hidden = x[0] !== 'hd'; if (x[0] === 'hd') PKHD.mount(hdV, 'giao-vien');
         if (WEB[x[0]]) { toCb = x[0] === 'cb'; webF.contentWindow.location.replace(new URL(WEB[x[0]] + (toCb ? '?cb=' + Date.now() : ''), document.baseURI).href);   /* replace: không thêm bước lùi thừa cho nút ← */ }
         if (x[0] === 'l' && LST && !lichBox.__done) { lichBox.__done = 1; PKLich(lichBox, LST.classes || [], { teachers: LST.teachers || [], me: ALL ? '' : j.gv }); }
       };
@@ -139,7 +143,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     });
     h2.replaceWith(tabs);
     lichV.append(lichBox); classV.append(pdB, board);
-    main.append(classV, lichV, pdV, bcV, webV, hdV);
+    main.append(classV, lichV, pdV, bvV, bcV, webV, hdV);
     PKVD.init(EP, j.gv, JSON.parse(sessionStorage.getItem('pk-portal') || '[]')[1]);
     PKPD.init(EP, j.gv, JSON.parse(sessionStorage.getItem('pk-portal') || '[]')[1], { vp: false }); if (!ALL) PKPD.box(pdB).then(function () { pdB.dataset.on = 1; });
     PKPD.open = function (id, day) { PKPD.focus(id); tabs.querySelector('[data-k=' + (day ? 'pd' : 'c') + ']').click(); scrollTo(0, Math.max(0, main.getBoundingClientRect().top + scrollY - 90)); };
