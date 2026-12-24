@@ -39,12 +39,22 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   function thu(d) { return W[new Date(d + 'T00:00:00').getDay()]; }
   function truoc(d) { var x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - 1); return W[x.getDay()].replace('Thứ', 'thứ') + ' ' + x.getDate() + '/' + (x.getMonth() + 1); }
   function co(g) { return String(g || '').replace(/^Ms\.\s*/, 'Ms '); }
+  function ph(s) { return s.p ? 'Phòng ' + String(s.p).replace(/^\s*(phòng|p\.)\s*/i, '') : ''; }   /* phòng ở Lịch dạy; chưa ghi thì không hiện */
   function ten() { return BE.k || BE.n; }
   function hoa(s) { s = String(s).toLowerCase(); return s.replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
   function show() { V.replaceChildren.apply(V, [].slice.call(arguments).filter(Boolean)); scrollTo(0, 0); }
   function hd(img, t) { return el('div', { class: 'hd' }, [boo(img), el('h1', { tabindex: '-1' }, t)]); }
   function nho() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch (e) { return []; } }
   function luu(b) { try { localStorage.setItem(LS, JSON.stringify([b].concat(nho().filter(function (x) { return x.id !== b.id; })).slice(0, 3))); } catch (e) {} }
+
+  /* chỉ hiện lịch 1 tuần (Thứ Hai đến Chủ nhật, giờ VN): tuần này; tuần này hết buổi còn chọn được thì sang tuần sau. Buổi con đã đặt ở tuần khác vẫn giữ để đổi, huỷ. */
+  function mot(j) {
+    var g = function (n) { return new Date(Date.now() + 252e5 + n * 864e5); }, t = 7 - (g(0).getUTCDay() || 7), cn = function (n) { return g(t + n).toISOString().slice(0, 10); };
+    var cua = function (s) { return j.toi.some(function (x) { return x.s === s.s; }); }, sau = !j.ngay.some(function (s) { return s.d <= cn(0) && !s.off && !cua(s); }), tu = sau ? cn(0) : '', den = cn(sau ? 7 : 0);
+    j.tuan = 'Lịch tuần ' + (sau ? 'sau' : 'này') + ' (' + dm(cn(sau ? 1 : -6)) + ' đến ' + dm(den) + ')';
+    j.ngay = j.ngay.filter(function (s) { return s.d > tu && s.d <= den || cua(s); }); return j;
+  }
+  function lich() { return el('p', { class: 'sm' }, el('strong', {}, I.tuan)); }
 
   /* 1. tên con: gõ từ 2 chữ thì hiện vài tên gần nhất, lớp tự có */
   function b1(msg) {
@@ -60,7 +70,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   }
   function mo(k) {
     show(hd('plan', 'Đang mở vé của ' + (k.k || k.n)), el('p', { class: 'sm' }, 'Ba mẹ đợi chút nhé…'));
-    post({ type: 'ph_be', id: k.id }).then(function (j) { BE = { id: k.id, n: j.be.n, k: j.be.k, lop: j.be.lop }; luu(BE); I = j; j.toi.length || j.xong.length && !j.cho.length ? b4() : b2(); }, function (e) { b1(loi(e)); });
+    post({ type: 'ph_be', id: k.id }).then(function (j) { BE = { id: k.id, n: j.be.n, k: j.be.k, lop: j.be.lop }; luu(BE); I = mot(j); j.toi.length || j.xong.length && !j.cho.length ? b4() : b2(); }, function (e) { b1(loi(e)); });
   }
   function cham(n, k) { var d = el('div', { class: 'dots', 'aria-hidden': 'true' }); for (var i = 0; i < n; i++) d.append(el('i', { class: i < k ? 'on' : '' }, i < k ? boo('face') : null)); return d; }
   function test() { return I.test ? el('div', { class: 'bx y' }, [el('strong', {}, ten()), ' có lịch test speaking'].concat(I.test.cd ? [' chủ đề ', el('strong', {}, hoa(I.test.cd))] : [], [' vào ', el('strong', {}, thu(I.test.d).replace('Thứ', 'thứ') + ' ' + dm(I.test.d)), '. Ba mẹ chọn lịch phụ đạo sớm để Peekaboo hỗ trợ con nhé!'])) : null; }
@@ -73,13 +83,13 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
       [].forEach.call(G.children, function (b) { b.setAttribute('aria-pressed', String(chon.indexOf(b.dataset.s) >= 0)); }); go.disabled = !chon.length && !giu().length;
     }
     I.ngay.forEach(function (s) {
-      var b = el('button', { class: 'dt', type: 'button', 'data-s': s.s, disabled: !!s.off }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d))].concat(s.off ? [el('span', {}, s.off)] : [el('span', {}, s.gio), el('span', {}, co(s.gv))]));
+      var b = el('button', { class: 'dt', type: 'button', 'data-s': s.s, disabled: !!s.off }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d))].concat(s.off ? [el('span', {}, s.off)] : [el('span', {}, s.gio), el('span', {}, co(s.gv)), s.p ? el('span', {}, ph(s)) : null]));
       b.onclick = function () {
         er.textContent = ''; var i = chon.indexOf(s.s); if (i >= 0) chon.splice(i, 1); else if (max === 1) chon = [s.s]; else if (chon.length < max) chon.push(s.s); else er.textContent = 'Đã đủ ' + max + ' ngày. Ba mẹ bấm bỏ 1 ngày trước rồi chọn ngày khác nhé.'; ve();
       }; G.append(b);
     });
     var trong = !I.ngay.some(function (s) { return !s.off; });
-    show(hd('plan', 'Chọn ngày cho ' + ten()), max > 1 ? dem : null, test(), max ? G : null, trong || !max ? el('p', { class: 'bx' }, !max ? 'Con đã có đủ lịch phụ đạo.' : 'Chưa có lịch phụ đạo mới. Ba mẹ gọi 0888 545 159 để Peekaboo xếp lịch giúp nhé.') : null, er, trong || !max ? null : go, el('button', { class: 'b t', type: 'button', on: function () { chon = []; I.toi.length ? b4() : b1(); } }, 'Quay lại')); ve();
+    show(hd('plan', 'Chọn ngày cho ' + ten()), max > 1 ? dem : null, test(), max && !trong ? lich() : null, max ? G : null, trong || !max ? el('p', { class: 'bx' }, !max ? 'Con đã có đủ lịch phụ đạo.' : 'Chưa có lịch phụ đạo mới. Ba mẹ gọi 0888 545 159 để Peekaboo xếp lịch giúp nhé.') : null, er, trong || !max ? null : go, el('button', { class: 'b t', type: 'button', on: function () { chon = []; I.toi.length ? b4() : b1(); } }, 'Quay lại')); ve();
   }
   /* 3. vé: xem lại rồi xác nhận */
   function b3() {
@@ -87,16 +97,16 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
     var ok = el('button', { class: 'b', type: 'button', on: function () {
       ok.disabled = true; ok.textContent = 'Đang giữ chỗ…'; er.textContent = '';
       post({ type: 'ph_dk', id: BE.id, chon: chon }).then(function (j) {
-        I = j; chon = []; b4(het ? 'Đã hủy lịch phụ đạo' : 'Đã giữ chỗ cho ' + ten() + '!');
+        I = mot(j); chon = []; b4(het ? 'Đã hủy lịch phụ đạo' : 'Đã giữ chỗ cho ' + ten() + '!');
       }, function (e) { ok.disabled = false; ok.textContent = 'Xác nhận'; er.textContent = loi(e); });
     } }, het ? 'Xác nhận hủy' : 'Xác nhận');
     show(hd(het ? 'cry' : 'trophy', het ? 'Hủy lịch của ' + ten() + '?' : 'Vé của ' + ten() + ' đây!'), het ? el('p', { class: 'bx' }, 'Buổi vắng vẫn được giữ, ba mẹ mở lại link này để chọn ngày khác bất cứ lúc nào.') : el('div', { class: 'tk' }, [el('div', {}, [el('strong', { style: 'color:#C23B4E' }, (L.length > 1 ? L.length + ' ' : '') + 'VÉ PHỤ ĐẠO'), el('h2', { style: 'font-size:32px' }, ten()), (BE.k && BE.n !== BE.k ? BE.n + ', ' : '') + 'lớp ' + BE.lop]), el('div', { class: 'ct' }, [el('i'), el('b'), el('i')]),
-      el('div', { class: 'in' }, [el('div', {}, L.map(function (s) { return el('div', { class: 'l' }, [el('h2', {}, thu(s.d) + ' ' + dm(s.d)), el('strong', {}, s.gio), ' · ' + co(s.gv)]); })), boo('tick')])]),
+      el('div', { class: 'in' }, [el('div', {}, L.map(function (s) { return el('div', { class: 'l' }, [el('h2', {}, thu(s.d) + ' ' + dm(s.d)), el('strong', {}, s.gio), ' · ' + co(s.gv), s.p ? el('br') : null, s.p ? el('strong', {}, ph(s)) : null]); })), boo('tick')])]),
       con > 0 && !het ? el('p', { class: 'sm' }, 'Còn ' + con + ' buổi chưa chọn. Ba mẹ mở lại link này để chọn sau cũng được nhé.') : null, er, ok, el('button', { class: 'b w', type: 'button', on: b2 }, 'Chọn lại ngày'), het ? null : el('p', { class: 'sm' }, 'Sau khi xác nhận, ba mẹ đổi hoặc hủy được đến hết ' + truoc(L[0].d) + '.'));
   }
   /* 4. lịch của con: đổi, huỷ, chọn tiếp */
   function b4(t) {
-    var n = I.cho.length + I.toi.length, doi = giu(), mv = function (x, kq) { return el('div', { class: 'mv' }, [el('div', {}, [el('h2', { style: 'font-size:22px' }, thu(x.d) + ' ' + dm(x.d)), el('strong', {}, x.gio), ' · ' + co(x.gv), x.vang ? el('br') : null, x.vang ? el('small', {}, 'Học bù ngày ' + dm(x.vang)) : null]), kq]); };
+    var n = I.cho.length + I.toi.length, doi = giu(), mv = function (x, kq) { return el('div', { class: 'mv' }, [el('div', {}, [el('h2', { style: 'font-size:22px' }, thu(x.d) + ' ' + dm(x.d)), el('strong', {}, x.gio), ' · ' + co(x.gv) + (x.p ? ' · ' + ph(x) : ''), x.vang ? el('br') : null, x.vang ? el('small', {}, 'Học bù ngày ' + dm(x.vang)) : null]), kq]); };
     show(hd('cheer', t || 'Lịch phụ đạo của ' + ten()), n + I.xong.length > 1 ? el('div', { class: 'bx' }, [el('strong', {}, n ? 'Còn ' + n + ' buổi cần phụ đạo' : 'Con đã phụ đạo đủ các buổi'), n + I.xong.length <= 8 ? cham(n + I.xong.length, I.xong.length) : null]) : null);
     I.xong.slice(-4).forEach(function (x) { V.append(mv(x, el('span', { class: 'ok' }, 'Đã học'))); });
     I.toi.forEach(function (x) { V.append(mv(x, x.doi ? el('button', { type: 'button', on: function () { chon = doi.filter(function (s) { return s !== x.s; }); if (!chon.length) chon = []; doiNgay(x); } }, 'Đổi') : el('span', { class: 'ok' }, 'Hôm nay'))); });
@@ -109,9 +119,9 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   /* đổi hoặc huỷ 1 buổi, các buổi khác giữ nguyên */
   function doiNgay(x) {
     var giuLai = giu().filter(function (s) { return s !== x.s; }), G = el('div', { class: 'gd' }), er = el('p', { class: 'er', role: 'alert' }), coi = function (L) { chon = L; b3(); };
-    I.ngay.forEach(function (s) { if (s.s === x.s || giuLai.indexOf(s.s) >= 0 || s.off) return; G.append(el('button', { class: 'dt', type: 'button', on: function () { coi(giuLai.concat([s.s])); } }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d)), el('span', {}, s.gio), el('span', {}, co(s.gv))])); });
-    show(hd('plan', 'Đổi buổi ' + thu(x.d) + ' ' + dm(x.d)), el('p', { class: 'bx' }, G.children.length ? 'Ba mẹ bấm vào ngày mới cho ' + ten() + '.' : 'Chưa có ngày nào khác. Ba mẹ gọi 0888 545 159 nhé.'), G, er, el('button', { class: 'b w', type: 'button', on: function () {
-      if (giuLai.length) { var b = this; b.disabled = true; post({ type: 'ph_dk', id: BE.id, chon: giuLai }).then(function (j) { I = j; chon = []; b4('Đã hủy buổi ' + dm(x.d)); }, function (e) { b.disabled = false; er.textContent = loi(e); }); } else coi([]);
+    I.ngay.forEach(function (s) { if (s.s === x.s || giuLai.indexOf(s.s) >= 0 || s.off) return; G.append(el('button', { class: 'dt', type: 'button', on: function () { coi(giuLai.concat([s.s])); } }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d)), el('span', {}, s.gio), el('span', {}, co(s.gv)), s.p ? el('span', {}, ph(s)) : null])); });
+    show(hd('plan', 'Đổi buổi ' + thu(x.d) + ' ' + dm(x.d)), el('p', { class: 'bx' }, G.children.length ? 'Ba mẹ bấm vào ngày mới cho ' + ten() + '.' : 'Chưa có ngày nào khác. Ba mẹ gọi 0888 545 159 nhé.'), G.children.length ? lich() : null, G, er, el('button', { class: 'b w', type: 'button', on: function () {
+      if (giuLai.length) { var b = this; b.disabled = true; post({ type: 'ph_dk', id: BE.id, chon: giuLai }).then(function (j) { I = mot(j); chon = []; b4('Đã hủy buổi ' + dm(x.d)); }, function (e) { b.disabled = false; er.textContent = loi(e); }); } else coi([]);
     } }, 'Hủy buổi này'), el('button', { class: 'b t', type: 'button', on: function () { chon = []; b4(); } }, 'Quay lại'));
   }
   b1();

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Không tìm thấy trang · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F5F7FC;color:#1B2147;font:500 17px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{width:100%;max-width:520px;background:#fff;border:2px solid #E6EAF5;border-radius:20px;padding:32px 28px;text-align:center}
+img{display:block;height:180px;width:auto;margin:0 auto 16px}
+h1{margin:0 0 10px;font-size:26px;font-weight:800;line-height:1.3}
+p{margin:0 0 22px;color:#5A6288}
+a{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:12px;background:#FFD204;color:#1B2147;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<img src="/peekabooworksheets/theme/boo/ielts.png" alt="">
+<h1 id="t">Không tìm thấy trang này</h1>
+<p id="m">Link có thể bị gõ thiếu hoặc bài đã được chuyển chỗ. Con hỏi lại cô giáo để lấy link mới nhé.</p>
+<a href="/peekabooworksheets/">Về trang chủ</a>
+</main>
+<script>
+/* Phần IELTS đang tạm gỡ: link cũ tới ielts/ và ielts-…/ hiện lời nhắn riêng */
+if (/\/ielts(-[a-z0-9-]+)?(\/|$)/.test(location.pathname)) {
+  document.title = 'Phần IELTS đang tạm ngưng · PEEKABOO';
+  document.getElementById('t').textContent = 'Phần IELTS đang tạm ngưng';
+  document.getElementById('m').textContent = 'Trung tâm đang cập nhật lại bài IELTS. Bạn hỏi cô giáo để nhận bài khác trong thời gian này nhé.';
+}
+</script>
+</body>
+</html>
