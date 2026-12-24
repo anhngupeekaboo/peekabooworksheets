@@ -47,13 +47,13 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   function nho() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch (e) { return []; } }
   function luu(b) { try { localStorage.setItem(LS, JSON.stringify([b].concat(nho().filter(function (x) { return x.id !== b.id; })).slice(0, 3))); } catch (e) {} }
 
-  /* mở lịch theo đợt 2 tuần, tính từ Thứ Hai 21/12/2026 (giờ VN): 21/12 đến 3/1, 4/1 đến 17/1… Đợt này hết buổi còn chọn được thì mở đợt sau.
-     Buổi con đã đặt ở đợt khác vẫn giữ để đổi, huỷ. */
+  /* luôn hiện 2 tuần: tuần này và tuần sau (Thứ Hai đến Chủ nhật, giờ VN), sang tuần mới thì tự thêm tuần kế tiếp. 2 tuần này hết buổi còn chọn được thì lùi thêm 1 tuần.
+     Buổi con đã đặt ở tuần khác vẫn giữ để đổi, huỷ. */
   function dot(j) {
-    var N = 864e5, G = Date.UTC(2026, 11, 21), k = Math.floor((Date.now() + 252e5 - G) / N / 14), ng = function (n) { return new Date(G + n * N).toISOString().slice(0, 10); };
-    var cua = function (s) { return j.toi.some(function (x) { return x.s === s.s; }); }, trong = function (s) { return s.d >= ng(k * 14) && s.d < ng(k * 14 + 14); };
+    var N = 864e5, G = Date.UTC(2026, 11, 21), k = Math.floor((Date.now() + 252e5 - G) / N / 7), ng = function (n) { return new Date(G + n * N).toISOString().slice(0, 10); };
+    var cua = function (s) { return j.toi.some(function (x) { return x.s === s.s; }); }, trong = function (s) { return s.d >= ng(k * 7) && s.d < ng(k * 7 + 14); };
     if (!j.ngay.some(function (s) { return trong(s) && !s.off && !cua(s); })) k++;
-    j.dot = 'Lịch phụ đạo ' + dm(ng(k * 14)) + ' đến ' + dm(ng(k * 14 + 13));
+    j.dot = 'Lịch phụ đạo ' + dm(ng(k * 7)) + ' đến ' + dm(ng(k * 7 + 13));
     j.ngay = j.ngay.filter(function (s) { return trong(s) || cua(s); }); return j;
   }
   function lich() { return el('p', { class: 'sm' }, el('strong', {}, I.dot)); }
