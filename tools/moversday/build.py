@@ -31,7 +31,7 @@ async def speak(jobs):
 
 
 def main():
-    mod = importlib.import_module(sys.argv[1]); slug = sys.argv[1].replace('_', '-'); only = sys.argv[2:]; NM = slug.replace('-', ' ').title(); up = 3; done = []
+    mod = importlib.import_module(sys.argv[1]); slug = sys.argv[1].replace('_', '-'); only = sys.argv[2:]; NM = slug.replace('-', ' ').title(); up = 3; done = []; caps = {}
     M.NAME = NM; P.NAME = {slug: NM}; P.lvname = lambda level: NM
     deep = lambda h: h.replace('../../', '../' * (up + 1))   # khung gốc dành cho trang sâu 2 cấp
     for day, (unit, title, words, parts) in mod.DAYS.items():
@@ -39,8 +39,6 @@ def main():
         out = f'kids/{slug}/day{day}'; full = os.path.join(ROOT, out); N = len(parts) + 1; rows = []; pages = []
         cards = [{'a': {'t': w}, 'b': {'t': f'{d} – {vi}'}} for w, d, vi in words]
         pages.append(deep(P.ww_page(slug, day, 1, N, 'Flashcards', 'flash', cards, len(cards)))); rows.append(('Flashcards', f'{len(cards)} thẻ', 'flash'))
-        for w, _, _ in words:   # ww_page viết thường chữ đầu: trả lại chữ hoa cho Chinese, Mexican...
-            if w[0].isupper(): pages[0] = re.sub(rf'"{w.lower()}(["\\ ])', rf'"{w}\1', pages[0])
         jobs = {}
         for n, (t, tag, boo, note, desc, bs, au) in enumerate(parts, 2):
             for L in au.values(): jobs[code(L)] = L
@@ -57,8 +55,12 @@ def main():
             os.makedirs(f'{full}/bai-{n}'); open(f'{full}/bai-{n}/index.html', 'w', encoding='utf-8').write(h)
         h = P.hub(slug, day, title, rows).replace('<span class="y26">2026</span>', '').replace('<p>Lộ trình 2026 · giáo trình Prepare</p>', f'<p>Chữa bài về nhà Unit {unit} và luyện dạng đề Movers</p>')
         h = re.sub(r'(theme/boo/)\w+(\.png" alt=""></div>\n</div></header>)', rf'\g<1>{slug.split("-")[0]}\2', h); h = re.sub(r'(href|src)="\.\./', rf'\1="' + '../' * up, h); assert 'giáo trình Prepare' not in h
-        open(f'{full}/index.html', 'w', encoding='utf-8').write(h); done.append(out); print(out, [r[1] for r in rows])
+        open(f'{full}/index.html', 'w', encoding='utf-8').write(h); done.append(out); caps[out] = [w for w, _, _ in words if w[0].isupper()]; print(out, [r[1] for r in rows])
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *done], capture_output=True, text=True, cwd=ROOT); print(r.stdout[-600:], r.stderr[-800:])
+    for out, W in caps.items():   # apply.py viết thường chữ đầu: trả lại chữ hoa cho Chinese, Mexican...
+        f = os.path.join(ROOT, out, 'bai-1', 'index.html'); h = open(f, encoding='utf-8').read()
+        for w in W: h = h.replace(f'{{"w": "{w.lower()}"', f'{{"w": "{w}"'); assert f'{{"w": "{w}"' in h, w
+        open(f, 'w', encoding='utf-8').write(h)
 
 
 if __name__ == '__main__': main()
