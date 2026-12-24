@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 N = len(F)
 G = {"tense": ("Thì", "#d9480f", "#fff1e6"), "gram": ("Ngữ pháp", "#1f6feb", "#e8f0fe"),
-     "vocab": ("Giới từ & trạng từ", "#7048e8", "#f0ebff"), "comm": ("Câu hỏi & giao tiếp", "#2b8a3e", "#e9f7ec")}
+     "vocab": ("Giới từ", "#7048e8", "#f0ebff")}
 items = []
 for f in F:
     assert len(f["quiz"]) == 10, f["n"]
@@ -165,9 +165,9 @@ for f in items:
 PRINT = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"><style>
 @page{{size:A4;margin:12mm 10mm 14mm}}*{{box-sizing:border-box}}body{{margin:0;font-family:Nunito,Arial,sans-serif;color:#1d2433;font-size:11px}}
 .top{{display:flex;align-items:center;gap:10px;border-bottom:3px solid #f5b301;padding-bottom:6px;margin-bottom:8px}}.top img{{height:36px}}.top h1{{margin:0;font-size:19px}}.top p{{margin:0;color:#667;font-size:11px}}
-.grid{{columns:2;column-gap:8px}}.card{{break-inside:avoid;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
-.h{{font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:4px}}.n{{color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}}.u{{margin-left:auto;font-weight:400;font-size:9.5px;color:#667}}
-.r{{display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:4px 7px;margin:3px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
+.grid{{columns:2;column-gap:8px}}.card{{-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
+.h{{break-after:avoid;font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:4px}}.n{{color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}}.u{{margin-left:auto;font-weight:400;font-size:9.5px;color:#667}}
+.r{{break-inside:avoid;display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:4px 7px;margin:3px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
 </style></head><body><div class="top"><img src="logo.jpg"><div><h1>MOVERS FORMULAS – Peekaboo English Center</h1><p>{N} công thức Movers · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/movers-formulas/</p></div></div>
 <div class="grid">{cards}</div></body></html>"""
 with tempfile.TemporaryDirectory() as tmp:
