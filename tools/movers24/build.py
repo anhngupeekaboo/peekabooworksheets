@@ -3,7 +3,7 @@ Bài ngữ pháp: data/grf-movers-b.txt (cú pháp ở tools/prepare2026/README.
 Bài luyện Part: chép từ trang movers-b đã có (plan.py), ảnh và audio vẫn dùng của trang gốc.
 Dùng: python3 tools/movers24/build.py
 Sau đó: python3 tools/flash/apply.py grf-movers-b-24-day{1,2,3,9,10,11,12,17,18,19,20}   (thẻ 2 mặt, audio)
-        python3 tools/movers24/build.py --plan   (ghi 24 buổi vào kids/_src/plans.json), rồi python3 kids/_src/lpweb_extra.py"""
+        python3 tools/movers24/build.py --plan   (ghi 24 buổi vào lesson-plan-src/plans.json), rồi python3 kids/_src/lpweb_extra.py"""
 import glob, html, json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
@@ -302,7 +302,7 @@ def main():
 
 def plans():
     """24 buổi cho kids/_src/lpplan.py"""
-    fp = os.path.join(ROOT, 'kids', '_src', 'plans.json'); J = json.load(open(fp, encoding='utf-8'))
+    fp = os.path.join(os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src'), 'plans.json'); J = json.load(open(fp, encoding='utf-8'))
     TEST = {8: 'TEST 1', 16: 'TEST 2', 24: 'TEST 3'}; L = []
     for d in range(1, 25):
         x = {'day': d, 'part': 'B1' if d < 9 else 'B2' if d < 17 else 'B3'}

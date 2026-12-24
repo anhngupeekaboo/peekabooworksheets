@@ -2,7 +2,8 @@
 import html, json, os, re, glob
 import mock
 E = html.escape
-PLANS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plans.json'), encoding='utf-8'))
+SRC = os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src')  # bản gốc lesson plan không để trong kho công khai (tools/lp_lock.py)
+PLANS = json.load(open(os.path.join(SRC, 'plans.json'), encoding='utf-8'))
 CSS = '.lp td.gv{font-size:12.5pt}.lp td.gv b{color:#33479C}@media(min-width:900px){.lp td:nth-child(2):not([colspan]){min-width:230px}}.lp .wbk{color:#b85c00;font-weight:700}'
 
 

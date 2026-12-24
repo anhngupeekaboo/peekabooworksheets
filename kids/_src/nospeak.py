@@ -141,7 +141,7 @@ def migrate():
             day = (x.get('p') or f'kids/{slug}/day{x["d"]}').strip('/')
             x['ex'] = [f'{e.split(" – ")[0]} – {names[(day, e.split(" – ")[0])][1]}' if (day, e.split(' – ')[0]) in names else e for e in x.get('ex', [])]
     open(p, 'w', encoding='utf-8').write(json.dumps(D, ensure_ascii=False, separators=(',', ':')) + ('\n' if raw.endswith('\n') else ''))
-    for p in glob.glob(os.path.join(ROOT, 'lesson-plan/*.html')):
+    for p in glob.glob(os.path.join(os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src'), 'pages/*.html')):
         s = open(p, encoding='utf-8').read(); o = s
         def row(m):
             t = m.group(0)
