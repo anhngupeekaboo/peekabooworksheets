@@ -3,6 +3,7 @@
 <meta name="robots" content="noindex">
 <script>/* địa chỉ mới: /peekabooteacher/ (trang đó nạp lại chính file này). Mở trong khung của Dashboard thì giữ nguyên. */
 if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) location.replace('/peekabooteacher/' + location.search + location.hash);</script>
+<script src="xem.js?v=1"></script>
 <title>Teacher portal · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=6">
 <style>body{-webkit-user-select:none;user-select:none}.gv-tabs{display:flex;gap:8px;flex-wrap:wrap}.gv-tabs button{font:800 18px "Baloo 2",Nunito,system-ui,sans-serif;padding:6px 18px;border-radius:999px;border:2px solid #d8dcef;background:#fff;color:#33479C;cursor:pointer}.gv-web{width:100%;min-height:700px;border:0;border-radius:18px;background:#fff;display:block;margin-top:14px}.gv-tabs button.on{background:#33479C;border-color:#33479C;color:#fff}.gv-acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.gv-acc .pill{margin:0;padding:5px 14px}@media(max-width:700px){.hd2{flex-direction:column-reverse;align-items:stretch}}</style></head><body>
@@ -22,7 +23,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../office/video.js?v=1"></script><script src="cls.js?v=27"></script><script src="../assign/teach.js?v=5"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=2"></script><script src="../office/phudao.js?v=2"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/huong-dan.js?v=10"></script><script src="../office/baocao.js?v=3"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
+<script src="../office/video.js?v=1"></script><script src="cls.js?v=27"></script><script src="../assign/teach.js?v=6"></script><script src="../assign/shell.js?v=7"></script><script src="../office/board.js?v=2"></script><script src="../office/phudao.js?v=2"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/huong-dan.js?v=10"></script><script src="../office/baocao.js?v=3"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -39,6 +40,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) { err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : !j.error || /mật khẩu/.test(j.error) ? 'Wrong name or password.' : j.error; sessionStorage.removeItem('pk-portal'); return; }
+        if (window.PK_XEM && j.gv !== PK_XEM) { err.textContent = 'Chờ cập nhật Apps Script mới xem được màn hình giáo viên.'; return; }
         sessionStorage.setItem('pk-portal', JSON.stringify([gv, p])); show(j); PKC.loadResults(EP, gv, p); PKTeach.bell();
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
@@ -84,12 +86,12 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var out = el('button', { class: 'pill', type: 'button' }, ['Log out']);
     out.onclick = function () { sessionStorage.removeItem('pk-portal'); location.reload(); };
     /* tự đổi mật khẩu: chỉ tài khoản giáo viên, không hiện khi mở từ Dashboard (phiên Tổng) */
-    var acc = el('div', { class: 'gv-acc' }, T.indexOf(j.gv) >= 0 && window.parent === window ? [PKPass(EP, j.gv, function (p) { sessionStorage.setItem('pk-portal', JSON.stringify([j.gv, p])); }), out] : [out]);
+    var acc = el('div', { class: 'gv-acc' }, T.indexOf(j.gv) >= 0 && window.parent === window ? [PKPass(EP, j.gv, function (p) { sessionStorage.setItem('pk-portal', JSON.stringify([j.gv, p])); }), out] : window.PK_XEM ? [] : [out]);   /* PK_XEM: Dashboard đang xem màn hình giáo viên (xem.js) */
     var main = el('div', { class: 'wr body' }, [el('div', { class: 'hd2' }, [el('h2', {}, ['My classes']), acc])]);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr ph' }, [photo(j),
       el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Teacher portal']), el('h1', {}, ['Hello, ', el('span', {}, [j.gv])])]),
       el('img', { class: 'boo', src: '../theme/boo/teacher.png', alt: '', width: 200, height: 171 })])]), main);
-    var ALL = !j.classes.length && window.parent !== window;
+    var ALL = !j.classes.length && window.parent !== window && !window.PK_XEM;
     if (!j.classes.length && !ALL) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
     /* lớp có buổi học hôm nay lên đầu, sau đó các lớp theo buổi học kế tiếp gần nhất */
     var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], t0 = new Date().getDay();
@@ -169,7 +171,8 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   f.addEventListener('submit', function (e) { e.preventDefault(); login(sel.value, pw.value.trim()); });
 
   /* mở trong Peekaboo Dashboard: trang tổng gửi phiên Tổng (chỉ trong bộ nhớ) để vào thẳng, không hỏi mật khẩu */
-  if (window.parent !== window) {
+  if (window.PK_XEM) { f.hidden = true; f.after(err); err.style.cssText = 'font-size:18px;font-weight:800'; login(PK_XEM, ''); }
+  else if (window.parent !== window) {
     window.addEventListener('message', function (e) {
       if (e.origin !== location.origin || e.source !== window.parent || !e.data || !e.data.pkAuto) return;
       login(e.data.pkAuto.u, e.data.pkAuto.p);
