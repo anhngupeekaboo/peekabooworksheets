@@ -698,6 +698,13 @@
   var seq = 0;
   function newId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '-' + (seq++); }
 
+  /* ô viết bài: nút "Gửi bài cho giáo viên" và bài đã chữa (viet.js) */
+  function viet() {
+    window.PKA = { A: A, ep: A.u, ten: function (f) { ensureName(function () { f(student); }); }, bai: function () { return A.t || pageTitle(); }, url: cleanUrl,
+      xong: function () { markDone(); send({ id: newId(), label: 'Đã gửi bài viết', first: '', latest: '', total: '' }, true); } };
+    var s = document.createElement('script'); s.src = BASE + 'viet.js?v=1'; document.head.appendChild(s);
+  }
+
   /* queue so nothing is lost when the network blips */
   function send(st, now) {
     if (!A || !student) return;
@@ -1157,6 +1164,7 @@
       watch();
       flush();
       hidePrint();
+      viet();
     } else if (!isTeacher()) {
       hidePrint();
       backHome();

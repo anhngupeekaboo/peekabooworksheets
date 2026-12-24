@@ -261,6 +261,14 @@
     go.onclick = function () { if (!ta.value.trim()) { err.textContent = 'Cô ghi nội dung trả lời trước nhé.'; ta.focus(); return; } gui(go, ta.value.trim()); };
     if (nut.children.length) c.append(nut); c.append(f, err); return c;
   }
+  /* ✍️ bài viết học sinh vừa nộp, chưa chữa xong (Apps Script bvBao_); mở bài ở office/baiviet.js */
+  function bvL() { return AL && AL.bv || []; }
+  function bvId(x) { return 'bv|' + x.id + (x.cach ? '|' + x.cach : ''); }
+  function bvCard(x, moi) {
+    var c = el('div', { class: 'pkt-n' + (moi ? ' late' : '') }, [el('strong', {}, gyBe(x.ten, x.nick) + ' · ' + x.lop), el('p', {}, x.bai), el('small', {}, 'Nộp lúc ' + gyLuc(x.at) + (x.gv ? ' · ' + x.gv : '')), el('p', { class: x.cach ? 'd' : 'm' }, x.cach ? x.ng + ' chọn "' + x.cach + '"' : 'Chưa chọn cách sửa')]);
+    if (window.PKBV && PKBV.open) c.append(el('button', { type: 'button', on: function () { closePan(); PKBV.open(x.id); } }, 'Mở bài'));
+    return c;
+  }
   /* 🏆 Vinh danh: chỉ giáo viên của lớp được báo (Apps Script vhDs_) */
   function vdL() { return AL && AL.vd || []; }
   function vdCard(x, moi) {
@@ -268,7 +276,7 @@
     return el('div', { class: 'pkt-n' + (moi ? ' late' : '') }, [el('strong', {}, 'Bé ' + gyBe(x.ten, x.nick)), el('small', {}, 'Lớp ' + x.lop + ' · ' + (x.ai === 'Tổng' ? 'Dashboard' : x.ai) + ' ghi lúc ' + gyLuc(x.at)), el('p', {}, el('b', {}, '🏆 ' + x.nd)),
       n ? el('p', {}, 'Ngày nhận giải: ' + +n[2] + '/' + +n[1] + '/' + n[0]) : '', el('p', { class: x.chup ? 'd' : 'm' }, x.chup ? '✓ Đã chụp ảnh vinh danh' : '📸 Chưa chụp ảnh vinh danh')]);
   }
-  function notices() { return gyIds().concat(vdL().map(function (x) { return 'vd|' + x.id; }), (AL && AL.hs || []).map(hsId), (AL && AL.pd || []).map(pdId), (AL && AL.items || []).filter(late).map(function (x) { return x.id; }), sheets().map(function (x) { return x.id; })); }
+  function notices() { return gyIds().concat(bvL().map(bvId), vdL().map(function (x) { return 'vd|' + x.id; }), (AL && AL.hs || []).map(hsId), (AL && AL.pd || []).map(pdId), (AL && AL.items || []).filter(late).map(function (x) { return x.id; }), sheets().map(function (x) { return x.id; })); }
   function badge() { var seen = get(LS, 'pkt-seen') || [], n = notices().filter(function (i) { return seen.indexOf(i) < 0; }).length; bl.firstElementChild.textContent = n ? (n > 99 ? '99+' : n) : ''; bl.setAttribute('aria-label', n ? 'Thông báo: ' + n + ' mới' : 'Thông báo'); }
   function remind(lop, t, miss) { var b = el('button', { type: 'button' }, '📋 Copy lời nhắc'); b.onclick = function () { copy('📣 ' + lop + ' · Bài "' + t + '": các con ' + miss.join(', ') + ' chưa nộp bài, ba mẹ nhắc con làm giúp cô nhé! Cảm ơn ba mẹ ❤️', b); }; return b; }
   function card(x) {
@@ -289,13 +297,14 @@
     var all = (staff() || {}).all, mo1 = gyY().filter(function (x) { return !gyG().some(function (g) { return g.y === x.id; }); })[0];
     if (all) sec('💌 Góp ý của phụ huynh', gyY(), function (x) { return gyCard(x, seen.indexOf(gyId(x)) < 0 || gyG().some(function (g) { return g.y === x.id && g.tl && seen.indexOf(gyGid(g, 1)) < 0; }), x === mo1); });
     else sec('💌 Góp ý của phụ huynh gửi cô', gyG(), function (x) { return gyGvCard(x, seen.indexOf(gyGid(x)) < 0); });
+    sec('✍️ Bài viết chưa chữa', bvL(), function (x) { return bvCard(x, seen.indexOf(bvId(x)) < 0); });
     sec('🏆 Vinh danh học sinh', vdL(), function (x) { return vdCard(x, seen.indexOf('vd|' + x.id) < 0); });
     sec('🎟 Lớp Phụ Đạo', AL && AL.pd || [], function (x) { return pdCard(x, seen.indexOf(pdId(x)) < 0); });
     sec('👧 Văn phòng sửa thông tin học sinh', hs, function (x) { return hsCard(x, seen.indexOf(hsId(x)) < 0); });
     sec('⏰ Luyện thi: quá hạn, chưa làm', a, card);
     sec('📚 Bài lesson plan: chưa nộp', sh, function (x) { return el('div', { class: 'pkt-n late' }, [el('strong', {}, x.lop + ' · ' + x.t), el('small', {}, 'Đã nộp ' + (x.n - x.miss.length) + '/' + x.n), el('p', { class: 'm' }, 'Chưa nộp: ' + x.miss.join(', ')), remind(x.lop, x.t, x.miss)]); });
     sec('🕒 Luyện thi: còn hạn', w, card); sec('✓ Luyện thi: đã làm đủ', f, card);
-    if (AL && !AL.off && !L.length && !sh.length && !hs.length && !(AL.pd || []).length && !(all ? gyY() : gyG()).length && !vdL().length) pan.append(el('p', { class: 'pkt-em' }, 'Chưa có thông báo nào.'));
+    if (AL && !AL.off && !L.length && !sh.length && !hs.length && !bvL().length && !(AL.pd || []).length && !(all ? gyY() : gyG()).length && !vdL().length) pan.append(el('p', { class: 'pkt-em' }, 'Chưa có thông báo nào.'));
     if (AL && AL.sheet) pan.append(el('p', {}, el('a', { href: AL.sheet, target: '_blank', rel: 'noopener' }, 'Mở bảng thống kê luyện thi')));
     document.body.append(pan); bl.setAttribute('aria-expanded', 'true');
     put(LS, 'pkt-seen', notices().slice(0, 300)); badge();
