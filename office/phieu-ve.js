@@ -58,7 +58,7 @@
   var NAVY = '#26367f', NAU = '#6b4a00', XAM = '#8b8577', TIEN = function (n) { return Number(n || 0).toLocaleString('vi-VN') + ' đ'; };
   /* o: { ten, cu (khoá vừa xong), duoi (dòng dưới tựa của ảnh chỉ có lộ trình), xong: { 'FLYERS A': 1 }, moi: 'FLYERS B', chuMoi: 'sắp học', phi: { lop, ngay, lich, buoi, ny, hp, uu, tl, chuTl, giam, tong, nd, nhan } } */
   function rieng(d) {
-    return Promise.all([nap(), anh('logo'), anh('boo-bag'), anh('qr-vcb'), d.phi ? anh('boo-cheer') : null]).then(function (I) {
+    return Promise.all([nap(), anh('logo'), anh('boo-bag'), anh('qr-vcb'), d.phi ? anh(d.dau ? 'boo-rocket' : d.diem ? 'boo-study' : 'boo-cheer') : null]).then(function (I) {
       if (d.phi) return anhRieng(d, I);
       var c = giay(1920, 1080, '#FFFAEB'), g = c.g, at = capCua(d.moi); thang(g, d, I[2]);
       dan(g, I[1], 60, 38, 330 * I[1].naturalHeight / I[1].naturalWidth);
@@ -98,14 +98,27 @@
   }
   function anhQr(g, i, x, y, w, nen) { o(g, x - 10, y - 10, w + 20, w + 20, 14, nen || '#fff'); g.imageSmoothingEnabled = false; g.drawImage(i, x, y, w, w); g.imageSmoothingEnabled = true; }
 
+  /* điểm bài test cuối khoá ôn thi: d.diem = [['Nghe', 18, 25], ['Đọc', 38, 44]]; phần trăm làm tròn xuống để 79,5% không thành 80% */
+  function bangDiem(g, d) {
+    o(g, 56, 682, 1128, 304, 34, '#fff'); chu(g, 'Bài test cuối khóa', 92, 744, '800 42 Ba', '#33479C'); chu(g, 'Mục tiêu 80% mỗi kĩ năng', 1146, 740, '500 27 Vn', '#5a6282', 500, 'right');
+    d.diem.forEach(function (k, i) {
+      var y = 806 + i * 64, p = Math.floor(k[1] / k[2] * 100), dat = k[1] / k[2] >= .8, m = dat ? '#187a3a' : '#c2520a';
+      chu(g, k[0], 94, y, '700 34 Vn', '#1f2a5a'); chu(g, k[1] + '/' + k[2], 336, y, '500 32 Vn', '#1f2a5a', 0, 'right');
+      o(g, 366, y - 26, 480, 28, 14, '#EDEFF7'); o(g, 366, y - 26, Math.max(28, 480 * p / 100), 28, 14, dat ? '#2c9a4b' : '#F08A24'); g.fillStyle = '#1f2a5a'; g.fillRect(366 + 384 - 2, y - 33, 4, 42);
+      chu(g, p + "%", 966, y + 2, '800 42 Ba', m, 0, 'right'); chu(g, dat ? 'Đạt' : 'Cần luyện', 1146, y - 1, '700 28 Vn', m, 160, 'right');
+    });
+    chu(g, d.nhanXet, 94, 948, '700 29 Vn', '#1f2a5a', 1050);
+  }
   /* thông báo kết khoá riêng phụ huynh: nền vàng, Boo to như ảnh nhóm lớp, ảnh đứng */
   function anhRieng(d, I) {
-    var c = giay(1240, 1960, '#fff6cf'), g = c.g, p = d.phi, X = '#2a3b8f', D = '#33479C', M = '#1f2a5a';
+    var K = d.diem ? 322 : 0, c = giay(1240, 1960 + K, '#fff6cf'), g = c.g, p = d.phi, X = '#2a3b8f', D = '#33479C', M = '#1f2a5a';
     net(g, 'M0 0H1240V400Q1240 500 620 500Q0 500 0 400Z', null, 0, '#FFD84A'); dan(g, I[1], 64, 44, 360 * I[1].naturalHeight / I[1].naturalWidth);
-    var b = I[4]; g.drawImage(b, 812, 62, 366, 366 * b.naturalHeight / b.naturalWidth); chu(g, 'Thông báo', 64, 212, '800 88 Ba', X); chu(g, 'kết khóa', 64, 296, '800 88 Ba', X); chu(g, 'Chúc mừng bé', 66, 346, '500 33 Vn', M); chu(g, d.ten, 65, 396, '800 44 Ba', '#c62828', 735);
-    o(g, 56, 434, 1128, 100, 34, D); g.font = '800 48px "PK Ba"'; var a = g.measureText(d.cu).width, e = g.measureText(p.lop).width, s = Math.min(1, 940 / (a + e)), f = '800 ' + Math.floor(48 * s) + ' Ba', px = 620 - (a * s + e * s + 100) / 2, mx = px + a * s + 34;
-    chu(g, d.cu, px, 501, f, '#dfe4f7'); net(g, 'M' + mx + ' 484h30m-13 -13l13 13l-13 13', '#FFD84A', 8); chu(g, p.lop, px + a * s + 100, 501, f, '#fff');
+    var b = I[4]; g.drawImage(b, 812, 62, 366, 366 * b.naturalHeight / b.naturalWidth); var tu = d.dau ? ['Lên cấp độ', d.dau + '!'] : d.diem ? ['Kết quả', 'ôn thi'] : ['Thông báo', 'kết khóa']; chu(g, tu[0], 64, 212, '800 88 Ba', X); chu(g, tu[1], 64, 296, '800 88 Ba', X); chu(g, d.dau || !d.diem ? 'Chúc mừng bé' : 'Bé', 66, 346, '500 33 Vn', M); chu(g, d.ten, 65, 396, '800 44 Ba', '#c62828', 735);
+    o(g, 56, 434, 1128, 100, 34, D); g.font = '800 48px "PK Ba"'; if (d.lai) chu(g, d.lai, 620, 501, '800 48 Ba', '#fff', 1060, 'center'); else {
+    var a = g.measureText(d.cu).width, e = g.measureText(p.lop).width, s = Math.min(1, 940 / (a + e)), f = '800 ' + Math.floor(48 * s) + ' Ba', px = 620 - (a * s + e * s + 100) / 2, mx = px + a * s + 34;
+    chu(g, d.cu, px, 501, f, '#dfe4f7'); net(g, 'M' + mx + ' 484h30m-13 -13l13 13l-13 13', '#FFD84A', 8); chu(g, p.lop, px + a * s + 100, 501, f, '#fff'); }
     [['Ngày học', p.ngay], ['Lịch học', p.lich], ['Thời lượng', p.buoi + ' buổi']].forEach(function (r, i) { var x = 56 + i * 382; o(g, x, 552, 364, 112, 24, '#fff'); chu(g, r[0], x + 182, 594, '500 27 Vn', '#5a6282', 330, 'center'); chu(g, r[1] || '…', x + 182, 642, '800 37 Ba', '#c2520a', 336, 'center'); });
+    if (d.diem) { bangDiem(g, d); g.translate(0, K); }
     o(g, 56, 682, 1128, 524, 34, '#fff'); chu(g, 'Lộ trình của con', 92, 744, '800 42 Ba', D); thangNho(g, d, null, 76, 594, .566, 1);
     o(g, 56, 1224, 1128, 418, 34, '#fff'); chu(g, 'Học phí khóa mới', 92, 1286, '800 42 Ba', D); var y = tienPhi(g, p, 94, 1146, 1352, 60, '500 32 Vn', M); g.fillStyle = '#EFE2AE'; g.fillRect(92, y - 26, 1056, 3); chu(g, 'Tổng cộng', 94, y + 30, '800 46 Ba', '#c62828'); chu(g, TIEN(p.tong), 1146, y + 30, '800 56 Ba', '#c62828', 560, 'right'); if (p.nhan) chu(g, p.nhan, 94, 1622, '500 26 Vn', M, 1050);
     o(g, 56, 1660, 1128, 222, 34, '#FFE58A'); anhQr(g, I[3], 88, 1680, 182); chu(g, 'Chuyển khoản Vietcombank', 306, 1708, '700 32 Vn', M); chu(g, '1072457979', 1150, 1712, '800 52 Ba', X, 400, 'right'); chu(g, 'CONG TY TNHH GIAO DUC PEEKABOO', 306, 1756, '500 30 Vn', M, 840); chu(g, 'Nội dung chuyển khoản', 306, 1808, '500 28 Vn', M); chu(g, p.nd, 306, 1852, '700 36 Vn', X, 844);
