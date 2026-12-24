@@ -117,7 +117,7 @@
     }
     function anhRieng(P, h) {
       var f = phiOf(P, h);
-      return PKVe.rieng({ mau: 1, ten: tenDu(h.ten), cu: P.cu, xong: daHoc(h.ten, P.khoa, P.L.id.trim()), moi: P.khoa, chuMoi: 'sắp học', phi: { lop: P.moi, ngay: P.ngay, lich: P.lich, buoi: P.buoi, ny: f.ny, hp: f.hp, uu: f.k === 'ud' && !!f.ny, tl: f.tl, chuTl: f.chuTl, giam: f.giam, tong: f.tong, nd: f.nd, nhan: f.nhan } });
+      return PKVe.rieng({ ten: tenDu(h.ten), cu: P.cu, xong: daHoc(h.ten, P.khoa, P.L.id.trim()), moi: P.khoa, chuMoi: 'sắp học', phi: { lop: P.moi, ngay: P.ngay, lich: P.lich, buoi: P.buoi, ny: f.ny, hp: f.hp, uu: f.k === 'ud' && !!f.ny, tl: f.tl, chuTl: f.chuTl, giam: f.giam, tong: f.tong, nd: f.nd, nhan: f.nhan } });
     }
 
     /* ---- khung ảnh + nút dùng chung ---- */
