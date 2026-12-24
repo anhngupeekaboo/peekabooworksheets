@@ -7,6 +7,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/user/peekabooworksheets/ket-f
 os.makedirs(OUT, exist_ok=True)
 G = {"tense": ("Thì", "#d9480f", "#fff1e6"), "gram": ("Ngữ pháp", "#1f6feb", "#e8f0fe"),
      "vocab": ("Từ & cụm từ", "#7048e8", "#f0ebff"), "comm": ("Giao tiếp & Writing", "#2b8a3e", "#e9f7ec")}
+import groups as _gr
+MODE = os.environ.get("MODE","23")
 items = []
 for f in F:
     n = f["n"]
@@ -17,6 +19,18 @@ for f in F:
     items.append({"n": n, "t": f["t"], "g": f["g"], "u": f["u"],
                   "p": [{"p": a, "nt": b, "e": c, "x": d} for a, b, c, d in f["pts"]],
                   "q": q, "c": {"title": title, "text": text, "n": len(gaps)}})
+if MODE == "12":
+    byn = {i["n"]: i for i in items}
+    new = []
+    for gn, gt, gg, mem in _gr.GROUPS:
+        ms = [byn[m] for m in mem]
+        pts = [p for m in ms for p in m["p"]]
+        qs = [q for m in ms for q in m["q"]]
+        txt = " ".join(m["c"]["text"] for m in ms)
+        ct = " · ".join(m["c"]["title"] for m in ms)
+        new.append({"n": gn, "t": gt, "g": gg, "u": " · ".join(m["u"] for m in ms) + " · (cũ: " + ", ".join("F%d" % x for x in mem) + ")",
+                    "p": pts, "q": qs, "c": {"title": ct, "text": txt, "n": len(re.findall(r"\[", txt))}})
+    items = new
 DATA = json.dumps({"G": G, "F": items}, ensure_ascii=False)
 
 CSS = r"""
@@ -93,7 +107,7 @@ function byN(n){return D.F.find(f=>f.n===n)}
 function title(ns){return ns.map(n=>'F'+n).join(' + ')}
 let cur=null;
 function openQuiz(ns){let qs=[];
- if(ns.length===1)qs=byN(ns[0]).q.map(x=>({...x,f:ns[0]}));
+ if(ns.length===1)qs=shuffle(byN(ns[0]).q).slice(0,10).map(x=>({...x,f:ns[0]}));
  else{const per=Math.floor(10/ns.length);let rest=10-per*ns.length;ns.forEach((n,i)=>{const k=per+(i<rest?1:0);qs=qs.concat(shuffle(byN(n).q).slice(0,k).map(x=>({...x,f:n})))});qs=shuffle(qs)}
  cur={qs,done:0,ok:0};
  let h=`<h2>📝 Trắc nghiệm – ${title(ns)}</h2><div class="sub">${ns.map(n=>esc(byN(n).t)).join(' · ')} · bấm chọn đáp án, máy chấm ngay</div>`;
@@ -123,14 +137,14 @@ $('#exp').onclick=()=>{const all=[...document.querySelectorAll('.it')];const ope
 render();upd();
 """
 
-tabs = '<button class="tab on" data-g="all">Tất cả (23)</button>' + "".join(
+tabs = f'<button class="tab on" data-g="all">Tất cả ({len(items)})</button>' + "".join(
     f'<button class="tab" data-g="{k}">{v[0]}</button>' for k, v in G.items())
 HTML = f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KET FORMULAS – Peekaboo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><div class="wrap">
-<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>KET Formulas</h1><p>23 công thức A2 Key · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
-<div class="tools"><input id="sr" class="sr" placeholder="🔍 Tìm: past simple, because, F17…"><button id="exp" class="btn">➕ Mở hết</button><button id="mixbtn" class="btn" onclick="setMix(!mix)">🔀 Mix 2–3 công thức</button><a class="btn g" href="ket-formulas.pdf" download>⬇️ Tải PDF</a></div>
+<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>KET Formulas</h1><p>{len(items)} công thức A2 Key · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
+<div class="tools"><input id="sr" class="sr" placeholder="🔍 Tìm: past simple, because, F3…"><button id="exp" class="btn">➕ Mở hết</button><button id="mixbtn" class="btn" onclick="setMix(!mix)">🔀 Mix 2–3 công thức</button><a class="btn g" href="ket-formulas.pdf" download>⬇️ Tải PDF</a></div>
 <div class="tabs">{tabs}</div>
 <div id="mixbar" class="mixbar">Tick chọn 2–3 công thức · đã chọn <b id="mixn">0</b>/3 <button id="mixgo" class="btn y" onclick="openQuiz([...sel].sort((a,b)=>a-b))">📝 Trắc nghiệm Mix</button><button id="mixgo2" class="btn o" onclick="openCloze([...sel].sort((a,b)=>a-b))">✍️ Bài dạng đề Mix</button><button class="btn" onclick="setMix(false)">✕</button></div>
 <div id="list"></div></div>
@@ -153,10 +167,11 @@ for f in items:
 PRINT = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"><style>
 @page{{size:A4;margin:12mm 10mm 14mm}}*{{box-sizing:border-box}}body{{margin:0;font-family:Nunito,Arial,sans-serif;color:#1d2433;font-size:11px}}
 .top{{display:flex;align-items:center;gap:10px;border-bottom:3px solid #f5b301;padding-bottom:6px;margin-bottom:8px}}.top img{{height:36px}}.top h1{{margin:0;font-size:19px}}.top p{{margin:0;color:#667;font-size:11px}}
-.grid{{columns:2;column-gap:8px}}.card{{break-inside:avoid;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
+.grid{{columns:2;column-gap:8px}}.card{{break-inside:auto;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
+.r{{break-inside:avoid}}.h{{break-after:avoid;flex-wrap:wrap}}
 .h{{font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:4px}}.n{{color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}}.u{{margin-left:auto;font-weight:400;font-size:9.5px;color:#667}}
 .r{{display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:4px 7px;margin:3px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
-</style></head><body><div class="top"><img src="logo.jpg"><div><h1>KET FORMULAS – Peekaboo English Center</h1><p>23 công thức A2 Key · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/ket-formulas/</p></div></div>
+</style></head><body><div class="top"><img src="logo.jpg"><div><h1>KET FORMULAS – Peekaboo English Center</h1><p>{len(items)} công thức A2 Key · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/ket-formulas/</p></div></div>
 <div class="grid">{cards}</div></body></html>"""
 open("/home/user/kf/print.html", "w").write(PRINT)
 print("ok", len(items), sum(len(i["q"]) for i in items), sum(i["c"]["n"] for i in items))
