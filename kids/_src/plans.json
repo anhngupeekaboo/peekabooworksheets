@@ -6042,5 +6042,297 @@
 "SỬA ĐỀ MOCK TEST 3 (chữa Listening + Reading & Writing)"
 ]
 }
+],
+"grf-movers-b-24": [
+{
+"day": 1,
+"part": "B1",
+"lesson": [
+"Object pronouns"
+],
+"gr": [
+"Objects",
+"Object pronouns"
+],
+"voc": [
+"Animals",
+"Face / Body"
+]
+},
+{
+"day": 2,
+"part": "B1",
+"lesson": [
+"Past simple: was, were and verbs"
+],
+"gr": [
+"Past simple (to be)",
+"Past simple (verbs)"
+],
+"voc": [
+"Clothes",
+"Family"
+]
+},
+{
+"day": 3,
+"part": "B1",
+"lesson": [
+"Past simple (+)"
+],
+"gr": [
+"Past simple (+)"
+],
+"voc": [
+"Food and drink",
+"Health"
+]
+},
+{
+"day": 4,
+"part": "B1",
+"lesson": [
+"Past simple (–) (?)"
+],
+"gr": [
+"Past simple (–) (?)"
+]
+},
+{
+"day": 5,
+"part": "B1",
+"lesson": [
+"Verb + to + verb"
+],
+"gr": [
+"Verb + to + verb: like, would like, love, would love, want, help, need, start, learn, try, choose"
+]
+},
+{
+"day": 6,
+"part": "B1",
+"lesson": [
+"Verb + -ing"
+],
+"gr": [
+"like / love / enjoy / hate + V-ing",
+"go / do / play"
+]
+},
+{
+"day": 7,
+"part": "B1",
+"lesson": [
+"To + verb (Why?)"
+],
+"gr": [
+"To + verb (purpose)"
+]
+},
+{
+"day": 8,
+"part": "B1",
+"lesson": [
+"TEST 1",
+"must and have to"
+],
+"gr": [
+"must",
+"have to"
+]
+},
+{
+"day": 9,
+"part": "B2",
+"lesson": [
+"Shall I …? · can and could"
+],
+"gr": [
+"Shall I …?",
+"can – could"
+],
+"voc": [
+"School",
+"Places"
+]
+},
+{
+"day": 10,
+"part": "B2",
+"lesson": [
+"Adverbs of frequency"
+],
+"gr": [
+"Adverbs of frequency: before main verbs, after the verb be"
+],
+"voc": [
+"Directions and positions",
+"Time"
+]
+},
+{
+"day": 11,
+"part": "B2",
+"lesson": [
+"Adverbs of manner"
+],
+"gr": [
+"Adverbs of manner"
+],
+"voc": [
+"Leisure activities",
+"Daily activities"
+]
+},
+{
+"day": 12,
+"part": "B2",
+"lesson": [
+"Adverbs of degree"
+],
+"gr": [
+"Adverbs of degree: a lot, a little, too, very, much, most"
+],
+"voc": [
+"Activities",
+"Work"
+]
+},
+{
+"day": 13,
+"part": "B2",
+"lesson": [
+"and, but, or, because, when"
+],
+"gr": [
+"Conjunctions: and, but, or, because, when"
+]
+},
+{
+"day": 14,
+"part": "B2",
+"lesson": [
+"Prepositions of time"
+],
+"gr": [
+"Prepositions of time"
+]
+},
+{
+"day": 15,
+"part": "B2",
+"lesson": [
+"Question words"
+],
+"gr": [
+"Question words"
+]
+},
+{
+"day": 16,
+"part": "B2",
+"lesson": [
+"TEST 2",
+"who, which, that"
+],
+"gr": [
+"Relative pronouns: who, which, that",
+"Relative clauses"
+]
+},
+{
+"day": 17,
+"part": "B3",
+"lesson": [
+"What's the weather like?"
+],
+"gr": [
+"What's the weather like?"
+],
+"voc": [
+"The world around us",
+"Nature"
+]
+},
+{
+"day": 18,
+"part": "B3",
+"lesson": [
+"What's the matter?"
+],
+"gr": [
+"What's the matter?",
+"Health problems"
+],
+"voc": [
+"Weather",
+"Daily language"
+]
+},
+{
+"day": 19,
+"part": "B3",
+"lesson": [
+"How about …? What about …?"
+],
+"gr": [
+"How about / What about …?"
+],
+"voc": [
+"Feelings",
+"Describing"
+]
+},
+{
+"day": 20,
+"part": "B3",
+"lesson": [
+"When clauses"
+],
+"gr": [
+"When clauses"
+],
+"voc": [
+"Adjectives and adverbs",
+"Cardinal numbers"
+]
+},
+{
+"day": 21,
+"part": "B3",
+"lesson": [
+"be good at, be called, go for a …"
+],
+"gr": [
+"be good at",
+"be called",
+"go for a + noun"
+]
+},
+{
+"day": 22,
+"part": "B3",
+"lesson": [
+"I think, I know"
+],
+"gr": [
+"I think / I know"
+]
+},
+{
+"day": 23,
+"part": "B3",
+"lesson": [
+"Review",
+"Speaking practice for Test 3"
+]
+},
+{
+"day": 24,
+"part": "B3",
+"lesson": [
+"TEST 3"
+]
+}
 ]
 }

@@ -28,9 +28,13 @@ LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file vide
     ('pet-a', 'PET A', ['pet-compact-a'], 'PET A', 'PET'),
     ('pet-b', 'PET B', ['pet-compact-b'], 'PET B', 'PET'),
     ('pet-c', 'PET C', ['pet-compact-c'], 'PET C', 'PET'),
-] + [(f'{x}-{l}-2026', f'{x.upper()} {l.upper()}', [f'{x}-{l}-2026'], '-', x.upper()) for x in ('ket', 'pet') for l in 'abc']
+] + [(f'{x}-{l}-2026', f'{x.upper()} {l.upper()}', [f'{x}-{l}-2026'], '-', x.upper()) for x in ('ket', 'pet') for l in 'abc'] + [('grf-movers-b-24', 'GRF Movers B', ['grf-movers-b-24'], '-', 'GRF')]
 # Lộ trình 2026 = lộ trình KET, PET cũ (giáo trình Prepare, 30 buổi), có nhãn xám "2026". Trang Day sinh từ tools/prepare2026.
 def is26(slug): return slug.endswith('-2026')
+# Lộ trình cũ 24 buổi (GRF Movers B), nhãn xám "24 lessons". Trang Day sinh từ tools/movers24, kịch bản nói ở speaking_24.json.
+def is24(slug): return slug.endswith('-24')
+def old_road(slug): return is26(slug) or is24(slug)
+def tag(slug): return Y26 if is26(slug) else Y26.replace('2026', '24 lessons') if is24(slug) else ''
 Y26 = '<span class="y26">2026</span>'
 Y26CSS = '.y26{background:#8b8f9c;color:#fff!important;border-radius:99px;padding:3px 12px;font:800 14px/1.4 Nunito,system-ui,sans-serif!important;vertical-align:middle}.c:has(>.y26){position:relative}.c>.y26{position:absolute;top:8px;right:8px;font-size:12px!important;padding:2px 8px}'
 LEVELS_PRE = [(x[0], x[2]) for x in LEVELS]
@@ -192,10 +196,18 @@ def videos(src):
     return out
 
 
+def speaking24():
+    """slide và kịch bản nói của lộ trình 24 buổi (không có video mẫu); trang 1 của slide là bìa, Part 1 ở trang 2"""
+    S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'speaking_24.json'), encoding='utf-8'))
+    return [dict(x, url='', slide='', page=int(x['title'][5]) + 1) for x in S]
+
+
 def slide_link(slug, v):
     """poster / slide đặt trên web (slides.py); cấp chưa có thì dùng link Canva trong file video"""
     u, _, part = v['unit'].partition('.'); k = slug[:-1] + u.lower()  # C1.2 = ảnh thứ 2 của bộ C1
     if k in slides.DECKS and slides.count(k): return slides.link(k, page=int(part or 0))
+    k = f'{slug}-{u.lower()}'  # lộ trình 24 buổi: mỗi phần B1, B2, B3 một bộ ảnh
+    if k in slides.DECKS and slides.count(k): return slides.link(k, page=v.get('page', 0))
     return f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else ''
 
 
@@ -223,7 +235,7 @@ def page(slug, name, D, VV):
         if v['unit'] != lastu:
             vrows += f'<tr><td class=unit colspan=3>{E(name)} · {E(v["unit"])}</td></tr>'; lastu = v['unit']
         sc = ''.join(f'<li><b>{E(l.get("speaker", ""))}:</b> {E(l.get("text", ""))}</li>' for l in v['lines'])
-        links = f'<a class=vd href="{E(v["url"])}" target=_blank rel=noopener>▶ Video</a>' + slide_link(slug, v)
+        links = (f'<a class=vd href="{E(v["url"])}" target=_blank rel=noopener>▶ Video</a>' if v['url'] else '') + slide_link(slug, v)
         vrows += (f'<tr id="v{i}"><td class=day>{E(v["unit"])}</td><td><b class=st>{E(v["title"])}</b>{links}</td>'
                   f'<td><details><summary>📄 Script ({len(v["lines"])} lines)</summary><ol class="sc rp">{sc}</ol></details></td></tr>')
     if not vrows: vrows = '<tr><td colspan=3><p>Sample videos for this level are being added.</p></td></tr>'
@@ -234,13 +246,13 @@ def page(slug, name, D, VV):
     head = head.replace('</style>', 'details summary{cursor:pointer;font-size:12pt;font-weight:700;color:#b85c00}</style>')
     if plan: head = head.replace('</style>', lpplan.CSS + '</style>', 1)
     foot = tpl[tpl.index('</table></div></main>') + len('</table></div></main>'):]
-    sub = f'{count(D)} Days online · Prepare · 30 lessons' if is26(slug) else ('30 lessons · ' if plan else f'{count(D)} Days online · ') + (f'{len(VV)} sample videos' if VV or not plan else 'sample videos coming soon')
-    if is26(slug): head = head.replace(f'<h1>{E(name)}</h1>', f'<h1>{E(name)} {Y26}</h1>').replace(f'<title>{E(name.upper())}', f'<title>{E(name.upper())} 2026').replace('</style>', Y26CSS + '</style>', 1)
+    sub = f'{count(D)} Days online · Prepare · 30 lessons' if is26(slug) else f'24 lessons · {count(D)} Days online · tests at lessons 8, 16, 24' if is24(slug) else ('30 lessons · ' if plan else f'{count(D)} Days online · ') + (f'{len(VV)} sample videos' if VV or not plan else 'sample videos coming soon')
+    if old_road(slug): head = head.replace(f'<h1>{E(name)}</h1>', f'<h1>{E(name)} {tag(slug)}</h1>').replace(f'<title>{E(name.upper())}', f'<title>{E(name.upper())} ' + ('2026' if is26(slug) else '24 lessons')).replace('</style>', Y26CSS + '</style>', 1)
     out = (head + '<main class=frame><div class="lp"><table>'
-            f'<tr><td class=h1 colspan=3><div><img class=lg src="../superkids/assets/logo-icon.png" alt=""><span class=t>{E(name.upper())} – LESSON PLAN{" " + Y26 if is26(slug) else ""}<small>{sub}</small></span></div></td></tr>'
+            f'<tr><td class=h1 colspan=3><div><img class=lg src="../superkids/assets/logo-icon.png" alt=""><span class=t>{E(name.upper())} – LESSON PLAN{" " + tag(slug) if old_road(slug) else ""}<small>{sub}</small></span></div></td></tr>'
             + ('<tr><th>DAY</th><th>LESSON · BOOK PAGES</th><th>GRAMMAR · VOCABULARY</th><th>WORKSHEETS · TESTS</th></tr>' if plan else
                '<tr><td class=h2 colspan=3>ONLINE EXERCISES BY DAY</td></tr><tr><th>DAY</th><th>CONTENT</th><th>WORKSHEETS</th></tr>') + rows +
-            ('' if is26(slug) else '<tr><td class=h2 colspan=3 id="speaking">SPEAKING · SAMPLE VIDEOS</td></tr><tr><th>UNIT</th><th>PART · VIDEO</th><th>SCRIPT</th></tr>' + vrows) +
+            ('' if is26(slug) else '<tr><td class=h2 colspan=3 id="speaking">SPEAKING · ' + ('SLIDES AND SCRIPTS' if is24(slug) else 'SAMPLE VIDEOS') + '</td></tr><tr><th>UNIT</th><th>PART · ' + ('SLIDE' if is24(slug) else 'VIDEO') + '</th><th>SCRIPT</th></tr>' + vrows) +
             '</table></div></main>' + foot)
     if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
         out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
@@ -267,8 +279,8 @@ def build(src):
         D = add_mock(slug, level_days(slug, pre), pre)
         dup = {d['dir'] for d in D if d['dir'] and sum(e['dir'] == d['dir'] for e in D) > 1}
         if dup: raise SystemExit(f'{slug}: trùng {dup}')
-        VV = [v for v in V if v['lv'] == lv]
-        if is26(slug):
+        VV = speaking24() if is24(slug) else [v for v in V if v['lv'] == lv]
+        if old_road(slug):
             days[slug] = []
             for d in D:
                 if not d['dir']: continue
@@ -277,7 +289,7 @@ def build(src):
                 if hw: days[slug].append({'d': re.match(r'Day ([\d–-]+)', d['h1'])[1].replace('–', '-'), 't': d['h1'], 'ex': [t for _, t in hw], 'p': p})
         else: days[slug] = homework(D)
         open(os.path.join(ROOT, 'lesson-plan', slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV))
-        cards.setdefault(grp, []).append(f'<div class="c">{Y26 if is26(slug) else ""}<h3>{E(name)}</h3><p>{"30 lessons" if slug in lpplan.PLANS else (str(count(D)) + " Days") if count(D) else ""}{" · Prepare" if is26(slug) else f" · {len(VV)} sample videos" if VV else ""}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
+        cards.setdefault(grp, []).append(f'<div class="c">{tag(slug)}<h3>{E(name)}</h3><p>{f"{len(lpplan.PLANS[slug])} lessons" if slug in lpplan.PLANS else (str(count(D)) + " Days") if count(D) else ""}{" · Prepare" if is26(slug) else " · tests at 8, 16, 24" if is24(slug) else f" · {len(VV)} sample videos" if VV else ""}</p><a class="pill solid" href="{slug}.html">Lesson plan</a></div>')
         print(slug, count(D), 'days', len(VV), 'videos')
     ip = os.path.join(ROOT, 'lesson-plan', 'index.html'); s = open(ip, encoding='utf-8').read()
     s = re.sub(r'<!--extra-->.*?<!--/extra-->', '', s, flags=re.S)
@@ -289,5 +301,5 @@ def build(src):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--days']: save_days({x[0]: homework(level_days(x[0], x[2])) for x in LEVELS if not is26(x[0])})
+    if sys.argv[1:] == ['--days']: save_days({x[0]: homework(level_days(x[0], x[2])) for x in LEVELS if not old_road(x[0])})
     else: build(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/kids-posters/scripts')
