@@ -117,7 +117,7 @@ textarea,input{width:100%;font:600 17px/1.45 Nunito,sans-serif;color:#22264A;bor
     }
     if (k === 'Lộ trình thi Cambridge') {
       var e = x.kid ? [be + ' đang học chương trình mầm non, tập nghe và nói để có nền tảng. Học xong Superkids, con lên Pre-Starters rồi Starters, là cấp độ thi Cambridge đầu tiên.'] : i >= 0 ? [be + ' đang ở cấp độ ' + x.c + ', có ' + (i === 0 ? '5 khóa nền tảng (Pre-Starters A, B và Starters A, B, C)' : '3 khóa nền tảng (A, B, C)') + ' và 3 khóa ôn thi (GRF A, B, C). Mỗi khóa ' + buoi + ' buổi.', 'Khóa ôn thi có bài test cuối khóa. Con đạt từ 80% các kỹ năng thì có thể lên cấp độ tiếp theo.'] : ['Mỗi cấp độ có các khóa nền tảng và 3 khóa ôn thi (GRF).'];
-      e.push('Mỗi năm Peekaboo hỗ trợ các con đủ điều kiện đăng ký thi Cambridge vào dịp Hè và trước Tết.');
+      e.push('Trung tâm tổ chức một đợt thi tập trung vào Hè. Giáo viên hỗ trợ trực tiếp cho các con vài buổi trước khi thi.', 'Nếu con cần thi gấp để lấy chứng chỉ, trung tâm sẽ hỗ trợ con đăng ký.');
       return { t: 'Lộ trình thi Cambridge', d: e, a: x.kid ? null : ['Luyện đề Peekaboo Cambridge', WEB + 'cambridge/'] };
     }
     if (k === 'Định hướng lâu dài') return { t: 'Định hướng lâu dài', d: ['Lộ trình tại Peekaboo: Mầm non, Starters, Movers, Flyers, KET, PET rồi FCE.' + (x.kid ? ' Chặng tiếp theo của con là Starters.' : i >= 0 && i < 5 ? ' Sau ' + x.c + ', chặng tiếp theo của con là ' + BAC[i + 1] + '.' : ''), x.kid ? 'Lớp mầm non tập trung nghe và nói, kết hợp thuyết trình, để con tự tin giao tiếp và có nền tảng khi lên lớp Cambridge.' : 'Con học đủ 4 kỹ năng nghe, nói, đọc, viết, kết hợp thuyết trình, để tự tin giao tiếp, học tốt ở trường và thi Cambridge.'] };
