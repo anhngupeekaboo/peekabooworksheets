@@ -1,0 +1,195 @@
+"""Build flyers-formulas/index.html and the printable sheet used for flyers-formulas.pdf.
+Usage: python3 build.py [out_dir] [print_html]"""
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from data import F, GROUPS, SLUGS
+from quiz import Q
+from exam import E
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
+PRINT_OUT = sys.argv[2] if len(sys.argv) > 2 else None
+G = {"gram": ("Ngữ pháp", "#1f6feb", "#e8f0fe"),
+     "vocab": ("Từ & cụm từ", "#7048e8", "#f0ebff")}
+SEC = {n: (title, group, where, pts) for n, title, group, where, pts in F}
+items = []
+for n in range(1, 14):
+    title, group, where, _ = SEC[n]
+    secs = [(n, "")]
+    if n in GROUPS:
+        title, where, secs = GROUPS[n]
+    pts, quiz, exams = [], [], []
+    for k, (s, head) in enumerate(secs):
+        for i, (a, b, c, d) in enumerate(SEC[s][3]):
+            pts.append({"h": head if i == 0 else "", "p": a, "nt": b, "e": c, "x": d, "s": k})
+        rows = [line.split("|") for line in Q[s].split("\n")]
+        assert len(rows) == 10 and all(len(x) == 4 and len(set(x[1:])) == 3 for x in rows), s
+        quiz += [{"q": x[0], "o": x[1:], "a": 0, "s": k} for x in rows]
+        part, ex_title, text = E[s]
+        gaps = re.findall(r"\[[^\]]+\]|\{[^}]+\}", text)
+        assert len(gaps) >= 5, s
+        exams.append({"part": part, "title": ex_title, "text": text, "n": len(gaps), "b": SLUGS.get(s, ""), "st": SEC[s][0], "su": SEC[s][2]})
+    items.append({"n": n, "t": title, "g": group, "u": where, "p": pts, "q": quiz, "c": exams})
+assert sorted(s for i in range(1, 14) for s, _ in (GROUPS[i][2] if i in GROUPS else [(i, "")])) == sorted(SEC)
+DATA = json.dumps({"G": G, "F": items}, ensure_ascii=False)
+
+CSS = r"""
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2433;background:#f4f6fb;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 80px}
+.hd{background:linear-gradient(135deg,#f5b301,#ff7a45);color:#fff;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.hd img{height:48px;border-radius:10px;background:#fff}
+.hd h1{margin:0;font-size:24px;font-weight:800}.hd p{margin:3px 0 0;font-size:13.5px;opacity:.95}
+.tools{display:flex;gap:8px;margin:12px 0 8px;flex-wrap:wrap}
+.sr{flex:1;min-width:200px;border:0;background:#fff;border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;box-shadow:0 1px 3px #0001;outline:none;-webkit-user-select:text;user-select:text}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:#fff;color:#1d2433;box-shadow:0 1px 3px #0001;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.dark{background:#1d2433;color:#fff}.btn.y{background:#f5b301;color:#1d2433}.btn.g{background:#2b8a3e;color:#fff}.btn.o{background:#fff1e6;color:#d9480f}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{padding:7px 13px;border-radius:20px;background:#fff;font-size:13.5px;font-weight:800;box-shadow:0 1px 3px #0001;cursor:pointer;border:0;font-family:inherit;color:#1d2433}
+.tab.on{background:#1d2433;color:#fff}
+.mixbar{display:none;position:sticky;top:0;z-index:5;background:#1d2433;color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.mixbar.on{display:flex}.mixbar b{color:#f5b301}
+.it{background:#fff;border-radius:14px;margin-bottom:8px;box-shadow:0 1px 3px #0001;overflow:hidden}
+.ih{display:flex;align-items:center;gap:8px;padding:12px;cursor:pointer}
+.n{color:#fff;border-radius:8px;padding:2px 7px;font-size:12.5px;font-weight:800;flex:none}
+.ttl{font-weight:800;font-size:15.5px;flex:1;line-height:1.25}
+.chip{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:800;flex:none}
+.u{font-size:11.5px;color:#8a93a6;flex:none}.ar{color:#8a93a6;flex:none;transition:transform .2s}
+.it.o .ar{transform:rotate(90deg)}
+.ck{width:22px;height:22px;flex:none;accent-color:#f5b301;display:none}.mix .ck{display:block}
+.ib{display:none;padding:0 12px 12px}.it.o .ib{display:block}
+.pat{border-left:4px solid #f5b301;background:#fffbea;border-radius:8px;padding:7px 10px;margin:6px 0;font-size:14px}
+.sh{font-weight:800;font-size:14px;margin:12px 0 4px;color:#1d2433}
+.pat .p{font-weight:800}.pat .nt{color:#4a5468;font-size:13px;margin-top:2px}.pat .e{color:#334;font-style:italic;font-size:13.5px;margin-top:3px}
+.pat .x{color:#c92a2a;font-size:13px;margin-top:3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.empty{text-align:center;color:#8a93a6;padding:30px}
+/* practice */
+.ov{position:fixed;inset:0;background:#0007;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:12px}
+.ov.on{display:flex}
+.pn{background:#fff;border-radius:18px;max-width:720px;width:100%;padding:16px;margin:auto 0;box-shadow:0 10px 40px #0003}
+.pn h2{margin:0 0 2px;font-size:19px}.pn .sub{color:#667;font-size:13px;margin-bottom:10px}
+.qq{border:1px solid #e3e7ef;border-radius:12px;padding:10px 12px;margin:8px 0}
+.qq .qt{font-weight:700;margin-bottom:6px;font-size:15px}.qq .tg{font-size:11px;color:#8a93a6;font-weight:800}
+.op{display:block;width:100%;text-align:left;border:2px solid #e3e7ef;background:#fff;border-radius:10px;padding:8px 10px;margin:5px 0;font:inherit;font-size:14.5px;cursor:pointer;color:#1d2433}
+.op.ok{border-color:#2b8a3e;background:#e9f7ec}.op.no{border-color:#c92a2a;background:#fff5f5}
+.cz{font-size:15.5px;line-height:2.1;background:#fbfcfe;border:1px solid #e3e7ef;border-radius:12px;padding:12px}
+.cz .ct{font-weight:800;margin-bottom:4px}
+.gap{display:inline-flex;align-items:center;gap:3px}.gap sup{font-size:10px;color:#8a93a6;font-weight:800}
+.gap input{width:92px;border:0;border-bottom:2px solid #1f6feb;background:#eef4ff;border-radius:6px 6px 0 0;padding:2px 6px;font:inherit;font-size:15px;text-align:center;outline:none;-webkit-user-select:text;user-select:text}
+.gap input.ok{border-color:#2b8a3e;background:#e9f7ec}.gap input.no{border-color:#c92a2a;background:#fff5f5}
+.gap select{max-width:100%;border:0;border-bottom:2px solid #1f6feb;background:#eef4ff;border-radius:6px 6px 0 0;padding:4px 6px;font:inherit;font-size:15px;color:#1d2433;outline:none}
+.gap select.ok{border-color:#2b8a3e;background:#e9f7ec}.gap select.no{border-color:#c92a2a;background:#fff5f5}
+.gap{max-width:100%;flex-wrap:wrap}.rule{font-size:12.5px;color:#4a5468;line-height:1.4;margin-bottom:6px}
+.ans{color:#2b8a3e;font-size:12.5px;font-weight:800}
+.score{font-size:18px;font-weight:800;margin:10px 0;text-align:center}
+.pfoot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+.howto{font-size:13px;color:#4a5468;background:#fffbea;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+@media print{body{display:none}}
+"""
+
+JS = r"""
+const D=__DATA__;const G=D.G;
+// ?bai=<slug>: only one grammar section, for the link inside a single lesson
+const BAI=new URLSearchParams(location.search).get('bai');
+if(BAI)for(const f of D.F){const k=f.c.findIndex(c=>c.b===BAI);if(k<0)continue;const c=f.c[k];
+ D.F=[{...f,t:c.st,u:c.su,p:f.p.filter(p=>p.s===k).map(p=>({...p,h:''})),q:f.q.filter(x=>x.s===k).map(x=>({...x,s:0})),c:[c],one:1}];
+ document.title=c.st+' – Peekaboo';document.querySelector('.hd h1').textContent=c.st;document.querySelector('.hd p').textContent='Ngữ pháp của buổi học · trắc nghiệm 10 câu + bài dạng đề';
+ document.querySelector('.tabs').style.display='none';document.querySelector('.tools').innerHTML='<a class="btn" href="./">← Tất cả 12 công thức Flyers</a><input id="sr" hidden><button id="exp" hidden></button><button id="mixbtn" hidden></button>';break}
+let filt='all',q='',mix=false;const sel=new Set();
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function render(){const L=$('#list');let h='';const nq=norm(q.trim());
+ D.F.forEach(f=>{if(filt!=='all'&&f.g!==filt)return;
+  const txt=norm('f'+f.n+' '+f.t+' '+f.u+' '+f.p.map(p=>p.h+' '+p.p+' '+p.nt+' '+p.e).join(' '));
+  if(nq&&!txt.includes(nq))return;const g=G[f.g];
+  h+=`<div class="it" id="f${f.n}"><div class="ih" onclick="tog(${f.n},event)"><input type="checkbox" class="ck" ${sel.has(f.n)?'checked':''} onclick="pick(${f.n},this,event)"><span class="n" style="background:${g[1]}">${lb(f.n)}</span><span class="ttl">${esc(f.t)}</span><span class="chip" style="color:${g[1]};background:${g[2]}">${g[0]}</span><span class="ar">▸</span></div><div class="ib"><div class="u" style="margin-bottom:4px">📍 ${esc(f.u)}</div>`+
+  f.p.map(p=>`${p.h?`<div class="sh">${esc(p.h)}</div>`:''}<div class="pat"><div class="p">${esc(p.p)}</div>${p.nt?`<div class="nt">${esc(p.nt)}</div>`:''}${p.e?`<div class="e">${esc(p.e)}</div>`:''}${p.x?`<div class="x">⚠ ${esc(p.x)}</div>`:''}</div>`).join('')+
+  `<div class="acts"><button class="btn y" onclick="openQuiz([${f.n}])">📝 Trắc nghiệm 10 câu</button><button class="btn o" onclick="openCloze([${f.n}])">✍️ Bài dạng đề Flyers</button></div></div></div>`});
+ L.innerHTML=h||'<div class="empty">Không tìm thấy công thức nào.</div>';
+ document.body.classList.toggle('mix',mix);}
+function tog(n,e){if(e.target.classList.contains('ck'))return;if(mix){const c=document.querySelector('#f'+n+' .ck');c.checked=!c.checked;pick(n,c,e);return}document.getElementById('f'+n).classList.toggle('o')}
+function pick(n,el,e){e.stopPropagation();if(el.checked){if(sel.size>=3){el.checked=false;alertMsg('Chọn tối đa 3 công thức');return}sel.add(n)}else sel.delete(n);upd()}
+function upd(){$('#mixn').textContent=sel.size;$('#mixgo').disabled=$('#mixgo2').disabled=sel.size<2}
+function alertMsg(t){const m=$('#toast');m.textContent=t;m.style.opacity=1;setTimeout(()=>m.style.opacity=0,1600)}
+function setMix(on){mix=on;$('#mixbar').classList.toggle('on',on);$('#mixbtn').classList.toggle('dark',on);if(!on){sel.clear()}upd();render()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function lb(n){if(D.F[0].one)return 'Ngữ pháp';return n>12?'Extra':'F'+n}
+function byN(n){return D.F.find(f=>f.n===n)}
+function title(ns){return ns.map(lb).join(' + ')}
+let cur=null;
+function take(f,k){const by=[];shuffle(f.q).forEach(x=>(by[x.s]=by[x.s]||[]).push(x));const out=[];for(let i=0;out.length<k;i++)by.forEach(b=>{if(b[i]&&out.length<k)out.push(b[i])});return shuffle(out)}
+const exI={};
+function openQuiz(ns){let qs=[];
+ if(ns.length===1)qs=take(byN(ns[0]),10).map(x=>({...x,f:ns[0]}));
+ else{const per=Math.floor(10/ns.length);let rest=10-per*ns.length;ns.forEach((n,i)=>{const k=per+(i<rest?1:0);qs=qs.concat(take(byN(n),k).map(x=>({...x,f:n})))});qs=shuffle(qs)}
+ cur={qs,done:0,ok:0};
+ let h=`<h2>📝 Trắc nghiệm – ${title(ns)}</h2><div class="sub">${ns.map(n=>esc(byN(n).t)).join(' · ')} · bấm chọn đáp án, máy chấm ngay</div>`;
+ qs.forEach((x,i)=>{const ord=shuffle(x.o.map((o,k)=>[o,k]));h+=`<div class="qq" id="q${i}"><div class="qt">${i+1}. ${esc(x.q)} ${ns.length>1?`<span class="tg">${lb(x.f)}</span>`:''}</div>`+ord.map(([o,k])=>`<button class="op" onclick="ans(${i},${k},this)">${esc(o)}</button>`).join('')+'</div>'});
+ h+=`<div class="score" id="sc"></div><div class="pfoot"><button class="btn" onclick="openQuiz([${ns}])">🔄 Làm 10 câu khác</button><button class="btn o" onclick="openCloze([${ns}])">✍️ Bài dạng đề</button><button class="btn dark" onclick="closeP()">Đóng</button></div>`;
+ show(h)}
+function ans(i,k,b){const box=document.getElementById('q'+i);if(box.dataset.d)return;box.dataset.d=1;const x=cur.qs[i];cur.done++;
+ box.querySelectorAll('.op').forEach(o=>{o.disabled=true});
+ if(k===x.a){b.classList.add('ok');cur.ok++}else{b.classList.add('no');box.querySelectorAll('.op').forEach(o=>{if(o.textContent===x.o[x.a])o.classList.add('ok')})}
+ if(cur.done===cur.qs.length)$('#sc').textContent=`Kết quả: ${cur.ok}/${cur.qs.length} ${cur.ok>=9?'🌟 Xuất sắc!':cur.ok>=7?'👍 Tốt lắm!':'💪 Ôn lại công thức nhé!'}`;}
+const PART={1:'Reading & Writing Part 1: đọc định nghĩa, chọn từ đúng',2:'Reading & Writing Part 2: chọn câu đúng cho đoạn hội thoại',4:'Reading & Writing Part 4: đọc bài, chọn từ đúng cho mỗi chỗ trống',6:'Reading & Writing Part 6: mỗi chỗ trống điền MỘT từ'};
+function openCloze(ns,nx){if(nx)ns.forEach(n=>exI[n]=((exI[n]||0)+1)%byN(n).c.length);
+ let h=`<h2>✍️ Bài dạng đề Flyers – ${title(ns)}</h2><div class="sub">${ns.map(n=>esc(byN(n).t)).join(' · ')}</div><div class="howto">Đọc cả bài trước, nhìn từ đứng trước và sau chỗ trống, áp dụng công thức ${title(ns)}. Làm xong bấm <b>Chấm bài</b>.</div>`;
+ let g=0;ns.forEach(n=>{const c=byN(n).c[exI[n]||0];h+=`<div class="cz" style="margin-bottom:10px"><div class="ct">${esc(c.title)} <span class="tg" style="font-size:11px;color:#8a93a6">${lb(n)}</span></div><div class="rule">${esc(PART[c.part])}</div>`+
+  esc(c.text).replace(/\n/g,'<br>').replace(/\[([^\]]+)\]|\{([^}]+)\}/g,(m,a,o)=>{g++;
+   if(a)return `<span class="gap"><sup>${g}</sup><input data-a="${a}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${g}"></span>`;
+   const os=o.split('|');return `<span class="gap"><sup>${g}</sup><select data-a="${os[0]}" aria-label="Câu ${g}"><option value="">— chọn —</option>${shuffle(os).map(x=>`<option>${x}</option>`).join('')}</select></span>`})+'</div>'});
+ h+=`<div class="score" id="sc"></div><div class="pfoot">${ns.some(n=>byN(n).c.length>1)?`<button class="btn" onclick="openCloze([${ns}],1)">🔄 Bài khác</button>`:''}<button class="btn" onclick="showAns()">👀 Xem đáp án</button><button class="btn g" onclick="grade()">✅ Chấm bài</button><button class="btn y" onclick="openQuiz([${ns}])">📝 Trắc nghiệm</button><button class="btn dark" onclick="closeP()">Đóng</button></div>`;show(h)}
+function clean(s){return s.trim().toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?]$/,'')}
+function grade(){let ok=0,all=0;document.querySelectorAll('.gap input,.gap select').forEach(i=>{all++;const as=(i.tagName==='SELECT'?[i.dataset.a]:i.dataset.a.split('/')).map(clean);const v=clean(i.value);i.classList.remove('ok','no');if(as.includes(v)){i.classList.add('ok');ok++}else i.classList.add('no')});$('#sc').textContent=`Kết quả: ${ok}/${all} ${ok===all?'🌟 Hoàn hảo!':ok>=all*0.7?'👍 Tốt lắm!':'💪 Xem lại công thức nhé!'}`}
+function showAns(){document.querySelectorAll('.gap').forEach(s=>{const i=s.querySelector('input,select');if(!s.querySelector('.ans')){const a=document.createElement('span');a.className='ans';a.textContent='('+i.dataset.a.replace(/\//g,' / ')+')';s.appendChild(a)}})}
+function show(h){$('#pn').innerHTML=h;$('#ov').classList.add('on');$('#ov').scrollTop=0;document.body.style.overflow='hidden'}
+function closeP(){$('#ov').classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
+document.addEventListener('copy',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeP()});
+$('#sr').addEventListener('input',e=>{q=e.target.value;render()});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filt=t.dataset.g;render()});
+$('#exp').onclick=()=>{const all=[...document.querySelectorAll('.it')];const open=all.some(x=>!x.classList.contains('o'));all.forEach(x=>x.classList.toggle('o',open));$('#exp').textContent=open?'➖ Thu gọn':'➕ Mở hết'};
+render();upd();if(D.F[0].one)document.querySelector('.it').classList.add('o');
+"""
+
+tabs = '<button class="tab on" data-g="all">Tất cả</button>' + "".join(
+    f'<button class="tab" data-g="{k}">{v[0]}</button>' for k, v in G.items())
+HTML = f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLYERS FORMULAS – Peekaboo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body><div class="wrap">
+<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>Flyers Formulas</h1><p>12 công thức Flyers + phrasal verbs · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
+<div class="tools"><input id="sr" class="sr" placeholder="🔍 Tìm: made of, than, F9…"><button id="exp" class="btn">➕ Mở hết</button><button id="mixbtn" class="btn" onclick="setMix(!mix)">🔀 Mix 2–3 công thức</button><a class="btn g" href="flyers-formulas.pdf" download>⬇️ Tải PDF</a></div>
+<div class="tabs">{tabs}</div>
+<div id="mixbar" class="mixbar">Tick chọn 2–3 công thức · đã chọn <b id="mixn">0</b>/3 <button id="mixgo" class="btn y" onclick="openQuiz([...sel].sort((a,b)=>a-b))">📝 Trắc nghiệm Mix</button><button id="mixgo2" class="btn o" onclick="openCloze([...sel].sort((a,b)=>a-b))">✍️ Bài dạng đề Mix</button><button class="btn" onclick="setMix(false)">✕</button></div>
+<div id="list"></div></div>
+<div id="ov" class="ov"><div id="pn" class="pn"></div></div>
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:9px 16px;border-radius:20px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60"></div>
+<script>{JS.replace('__DATA__', DATA)}</script>
+<script src="../lookup/lookup.js" defer></script>
+</body></html>"""
+open(os.path.join(OUT, "index.html"), "w").write(HTML)
+
+# printable sheet for PDF
+cards = ""
+for f in items:
+    g = G[f["g"]]
+    rows = "".join(
+        (f'<div class="s">{p["h"]}</div>' if p["h"] else "") + f'<div class="r"><b>{p["p"]}</b>' + (f'<span class="nt">{p["nt"]}</span>' if p["nt"] else "")
+        + (f'<i>{p["e"]}</i>' if p["e"] else "") + (f'<span class="x">⚠ {p["x"]}</span>' if p["x"] else "") + "</div>"
+        for p in f["p"])
+    cards += f'<div class="card" style="border-top:5px solid {g[1]};background:{g[2]}"><div class="h"><span class="n" style="background:{g[1]}">{"F%d" % f["n"] if f["n"] < 13 else "Extra"}</span>{f["t"]}<span class="u">{f["u"]}</span></div>{rows}</div>'
+PRINT = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"><style>
+@page{{size:A4;margin:12mm 10mm 14mm}}*{{box-sizing:border-box}}body{{margin:0;font-family:Nunito,Arial,sans-serif;color:#1d2433;font-size:11px}}
+.top{{display:flex;align-items:center;gap:10px;border-bottom:3px solid #f5b301;padding-bottom:6px;margin-bottom:8px}}.top img{{height:36px}}.top h1{{margin:0;font-size:19px}}.top p{{margin:0;color:#667;font-size:11px}}
+.grid{{columns:2;column-gap:8px}}.card{{break-inside:avoid;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
+.h{{font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:4px}}.n{{color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}}.u{{margin-left:auto;font-weight:400;font-size:9.5px;color:#667}}
+.s{{font-weight:800;font-size:11px;margin:5px 0 2px}}.r{{display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:4px 7px;margin:3px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
+</style></head><body><div class="top"><img src="logo.jpg"><div><h1>FLYERS FORMULAS – Peekaboo English Center</h1><p>12 công thức Flyers + phrasal verbs · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/flyers-formulas/</p></div></div>
+<div class="grid">{cards}</div></body></html>"""
+if PRINT_OUT:
+    open(PRINT_OUT, "w").write(PRINT)
+print("ok", len(items), sum(len(i["q"]) for i in items), sum(len(i["c"]) for i in items))

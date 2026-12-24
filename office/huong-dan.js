@@ -11,14 +11,14 @@
       ['plan', 'Đổi ngày bắt đầu, thêm phụ đạo', ['Mở **📅 Lịch dạy**, bấm vào lớp, bấm **Đổi ngày bắt đầu**.', 'Phụ đạo: bấm **＋ Lớp phụ đạo**, chọn cô, ca, lương.', 'Bấm **＋ Thêm TA** cho từng trợ giảng.']],
       ['tick', 'Chốt ca văn phòng', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Mọi người chọn xong, máy tự gửi Gmail báo bạn. Xem lại, sửa nếu cần.', 'Bấm **🔒 Chốt lịch**.']],
       ['trophy', 'Kết khoá, lên cấp cả lớp', ['Mở **📋 Danh sách lớp**, tìm lớp.', 'Bấm **🏁 Kết khoá** hoặc **⬆️ Lên cấp độ mới**.', 'Kiểm tra rồi bấm nút **Xác nhận**.']],
-      ['write', 'Ghi khoản chi', ['Mở **💸 Chi phí**, ghi ở trang bên trái của sổ.', 'Điền nội dung, số tiền, bấm **Dán vào sổ**.', 'Xem số tiền: mở **🔒 Doanh thu**.']],
+      ['write', 'Ghi khoản thu, khoản chi', ['Mở **💸 Thu - Chi**, chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền nội dung, số tiền, bấm **Dán vào sổ**.', 'Tổng thu, tổng chi của tháng ở đầu trang. Lương xem ở **🔒 Doanh thu**.']],
       ['ket', 'Doanh thu, tính lương', ['Mở **🔒 Doanh thu** hoặc **🔒 Tính lương**.', 'Nhập mã riêng, bấm **Mở**.', 'Doanh thu: chọn 1 trong 3 kiểu xem, hoặc **So sánh năm**.', 'In lương: bấm **🖨 Phiếu lương**.']],
       ['report', 'Báo cáo giáo viên', ['Mở **📋 Báo cáo GV**, bấm vào ô để xem chi tiết.', 'Bấm tên cô, chọn tháng, sửa rồi bấm **Done**. Trang của cô tự đổi theo.', 'Cô phản hồi: xem ở cuối trang, trả lời rồi bấm **Đã xử lý**.']]
     ]],
     vp: ['🏢 Văn phòng', [
       ['mail', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào nhóm Zalo của lớp.']],
       ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm ô lớp.', '**💬 Nhắc**: soạn tin nhắn cho phụ huynh.', '**➕ Thu**: ghi tiền vừa đóng.']],
-      ['write', 'Ghi khoản chi', ['Mở **💸 Chi phí**, ghi ở trang bên trái của sổ.', 'Điền nội dung, số tiền, cách trả.', 'Chọn **người ghi**, bấm **Dán vào sổ**. Ghi sai thì bấm **✏️**.', 'Ghi xong thì số tiền được ẩn, chỉ Dashboard xem được.']],
+      ['write', 'Ghi khoản thu, khoản chi', ['Mở **💸 Thu - Chi**, chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền nội dung, số tiền. Học phí thì ghi ở **💰 Thu Học Phí**.', 'Chọn **người ghi**, bấm **Dán vào sổ**. Ghi sai thì bấm **✏️**.', 'Khoản chi ghi xong thì ẩn số tiền, chỉ Dashboard xem được.']],
       ['cute', 'Thêm, sửa học sinh', ['Ở ô lớp, bấm **👧 Học sinh**.', 'Bấm **➕ Thêm học sinh**, hoặc **✏️** cạnh tên bé.', 'Điền thông tin, chọn **người sửa**, bấm **Lưu**.']],
       ['trophy', 'Vinh danh học sinh', ['Bấm tên bé ở **👧 Học sinh** hoặc ô lớp, bấm **🏆 Vinh danh**.', 'Chọn thành tích, ngày nhận giải (không bắt buộc), bấm **Lưu**.', 'Ngày bé có lớp, ô lớp nhắc chụp ảnh. Chụp xong bấm **Đã chụp**.', 'Vinh danh tự vào mục **Học sinh đạt giải** của Báo cáo giáo viên.']],
       ['match', 'Chuyển lớp, nghỉ học, lên cấp', ['Mở **👧 Học sinh**, tìm bé, bấm vào thẻ.', 'Bấm việc cần làm.', 'Chọn **người sửa** rồi xác nhận.']],
