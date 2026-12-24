@@ -104,7 +104,7 @@
   function card(c, links, opt) {
     var lite = opt && opt.noSoon;
     return el('div', { class: 'cc' }, (y26(c) ? [el('span', { class: 'y26', title: 'Lộ trình 2026 (Prepare)' }, ['2026'])] : []).concat([el('div', { class: 'top tst-first' }, (lite ? [] : testTag(c)).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))])
-      .concat(lite ? [] : soonTag(c), lessons(c, lite), ended(c), (opt && opt.pre) || [], tagOf(c), resBox(c), links));
+      .concat(lite ? [] : soonTag(c), lessons(c, lite), ended(c), (opt && opt.pre) || [], tagOf(c), resBox(c), window.PKC.hs ? [window.PKC.hs(c)] : [], links));   /* PKC.hs: nút 👧 Học sinh, chỉ có ở Văn phòng và Dashboard (office/center.js) */
   }
   function tagOf(c) { var t = window.PKC.tag && window.PKC.tag(c); return t ? [t] : []; }   /* nhãn điểm danh trong ngày: office/phudao.js */
   /* trang lesson plan của cấp độ (nút Lesson plan trên ô lớp ở trang giáo viên và văn phòng); '' = cấp độ chưa có trang */

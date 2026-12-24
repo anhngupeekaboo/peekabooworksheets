@@ -148,4 +148,35 @@ ok('chia TA: buổi đã có 2 TA giữ nguyên, cả hai đều tính là bận
   var ce = [C('2026-12-28', 21, L.lcPd('MS LAN', ['VY', 'QUỲNH'])), C('2026-12-28', 22, 'PHỤ ĐẠO - MS TRÂM')], vp = {}; ['VY', 'QUYNH', 'V.ANH TA'].forEach(function (n) { for (var i = 0; i < 7; i++) vp[L.lcAdd('2026-12-28', i) + '|' + n] = { g: [['08:00', '11:30']] }; });
   var r = x.g.taXep_(ce, vp, ['VY', 'QUYNH', 'V.ANH TA'], { '2026-12-28|21': 'QUYNH' }, '2026-12-28', '2026-12-24'); assert.equal(JSON.stringify(r.ch.map(function (z) { return [z.r, z.moi]; })), JSON.stringify([[22, 'PHỤ ĐẠO - MS TRÂM + V.ANH TA']]));
 });
+/* ---------- thêm, sửa học sinh ---------- */
+var LA = '2025_MOVERS-30-Ms Lan-B41', LB = '2025_FLYERS-30-Ms Lan-A41', LC = '2025_MOVERS-30-Ms Trang-B50', LD = '2025_KET-30-Ms Lan-A9';
+function truong() {
+  var y = file('2026-12-22T09:00:00+07:00'); y.f = G.dshs(y, [[LA, 'Ms Lan', 3000000, 200000, 'DONE'], [LB, 'Ms Lan', 3500000, 0, 'NOT'], [LC, 'Ms Trang', 3000000, 200000, 'NOT'], [LD, 'Ms Lan', 1, 0, 'DONE']],
+    [['TRẦN BẢO AN (Tom)', '2015', 'Mẹ An', '0900 000 001', LA], ['TRẦN BẢO AN (Tom)', '2015', 'Mẹ An', '0900 000 001', LB], ['LÊ MINH (Leo)', '2016', '', '', LB], ['TRẦN BẢO AN (Tom)', '2018', 'Ba Hai', '0900 000 009', LC]],
+    [['1/7/2026', 'TRẦN BẢO AN (Tom)', LA, 3200000], ['1/9/2026', 'TRẦN BẢO AN (Tom)', LB, 1000000], ['2/9/2026', 'TRẦN BẢO AN (Tom)', LC, 500000]]); return y;
+}
+var VPA = { gv: 'Văn phòng', ns: 'QUỲNH', nsTen: 'Quỳnh' };
+ok('thêm học sinh: đủ thông tin, học phí theo lớp, giữ số 0 đầu SĐT, chặn trùng và lớp đã đóng', function () {
+  var y = truong(), m = { ten: 'nguyễn  hà my', nick: 'Emma', ns: '2016', gt: 'Nữ', ph: 'Mẹ Hà', sdt: '0912345678', nghe: '', dc: '=1+1', note: '', dk: '2026-12-20' }, q = { type: 'hs_new', to: LC, moi: m };
+  assert.match(call(y, Object.assign({}, q, { gv: 'Văn phòng' })).error, /người sửa/); assert.match(y.post(Object.assign({}, q, { gv: 'Ms. Lan', pw: 'thu' })).error, /không xem được/); assert.match(call(y, Object.assign({}, q, { to: LA })).error, /không còn mở/);
+  [['ten', ''], ['ten', '=A1'], ['ns', '16'], ['ns', '31/2/2016'], ['sdt', '123'], ['dk', ''], ['gt', 'x']].forEach(function (c) { var z = Object.assign({}, m); z[c[0]] = c[1]; assert(call(y, Object.assign({}, q, { moi: z })).error, c.join()); }); assert.equal(y.f.ds.getLastRow(), 5);
+  var r = call(y, Object.assign({}, q, VPA)); assert(r.ok, r.error); assert.deepEqual([r.hs.row, r.hs.ten, r.hs.ns, r.hs.sdt, r.hs.lop, r.hs.gv, r.hs.dk, r.hs.gt, r.hs.phai, r.hs.con], [6, 'NGUYỄN HÀ MY (Emma)', '2016', '0912345678', LC, 'Ms Trang', '2026-12-20', 'Nữ', 3200000, 3200000]); assert.equal(r.hs.dc, '=1+1');
+  assert.match(call(y, q).error, /đã có tên/); r = call(y, Object.assign({}, q, { to: LB })); assert.match(r.ask, /MOVERS B50/); assert(call(y, Object.assign({}, q, { to: LB, force: 1 })).ok);
+  var c = call(y, { type: 'center' }); assert.equal(c.v, 7); assert.equal(c.lop.filter(function (l) { return l.id === LC; })[0].hs, 2); var b = y.g.hsBao_(); assert.equal(b.length, 1); assert.deepEqual([b[0].viec, b[0].sang, b[0].ng], ['Thêm học sinh mới', 'MOVERS B50', 'Quỳnh']);
+});
+ok('sửa học sinh: chỉ ghi ô thay đổi, sửa ở mọi khoá của bé, không đụng bé khác trùng tên', function () {
+  var y = truong(), id = { type: 'hs_edit', ten: 'TRẦN BẢO AN (Tom)', lop: LB, row: 3 }, D = y.f.ds;
+  assert.match(call(y, Object.assign({ moi: {} }, id)).error, /Chưa có gì/); assert.match(call(y, Object.assign({}, id, { gv: 'Văn phòng', moi: { ph: 'x' } })).error, /người sửa/);
+  var r = call(y, Object.assign({}, id, VPA, { moi: { sdt: '0988 777 666', note: 'dị ứng' } })); assert(r.ok, r.error); assert.deepEqual([2, 3, 5].map(function (i) { return D.get(i, 6); }), ['0988 777 666', '0988 777 666', '0900 000 009']); assert.deepEqual([D.get(2, 19), D.get(3, 19), D.get(3, 5)], ['', 'dị ứng', 'Mẹ An']); assert.equal(r.ds.length, 2);
+});
+ok('đổi tên: học phí, điểm danh, phụ đạo, phiếu, bài tập đi theo tên mới; bé trùng tên giữ nguyên', function () {
+  var y = truong(), g = y.g, cu = 'TRẦN BẢO AN (Tom)', kq = y.act, w = kq.insertSheet('Tuần 14.12 – 20.12.2026'), px = kq.insertSheet('📝 Phiếu nhận xét'); y.props.DD_BOOK = 'DDB'; var bk = g.SpreadsheetApp.create('DDB'), dd = bk.insertSheet('Điểm danh'), pd = bk.insertSheet('Phụ đạo');
+  w.getRange(4, 1, 2, 4).setValues([['Trần Bảo An', 'Tom', 'FLYERS A41 · T7', ''], ['Trần Bảo An', 'Tom', 'MOVERS B50', '']]); px.getRange(3, 1, 1, 5).setValues([['FLYERS A41', '2026-11', '', '', JSON.stringify({ students: [{ name: 'Trần Bảo An', nickname: 'Tom', ws: ['9'] }] })]]);
+  dd.getRange(2, 1, 2, 7).setValues([['2026-12-01', 'FLYERS A41', '3', '', 'Trần Bảo An', 'Tom', 'Có mặt'], ['2026-12-01', 'MOVERS B50', '3', '', 'Trần Bảo An', 'Tom', 'Vắng']]); pd.getRange(2, 1, 1, 8).setValues([['a', 'Trần Bảo An', 'Tom', 'FLYERS A41', '', '', '', 'Chờ lịch']]);
+  g.cheAdd_('Tổng', cu, LB, { n: 3, tu: '2026-09-01' });
+  var r = call(y, { type: 'hs_edit', ten: cu, lop: LB, row: 3, moi: { ten: 'Trần Bảo Ân', nick: 'Tommy' } }); assert(r.ok, r.error); assert.equal(r.note, ''); assert.deepEqual([r.hs.ten, r.hs.da, r.hs.con], ['TRẦN BẢO ÂN (Tommy)', 1000000, 2500000]);
+  assert.deepEqual([2, 3, 4].map(function (i) { return y.f.kt.get(i, 3); }), ['TRẦN BẢO ÂN (Tommy)', 'TRẦN BẢO ÂN (Tommy)', cu]); assert.equal(y.f.ds.get(5, 3), cu); assert(g.cheMap_()['TRẦN BẢO ÂN (Tommy)|' + LB]);
+  assert.deepEqual([w.get(4, 1), w.get(4, 2), w.get(5, 1), dd.get(2, 5), dd.get(3, 5), pd.get(2, 2)], ['Trần Bảo Ân', 'Tommy', 'Trần Bảo An', 'Trần Bảo Ân', 'Trần Bảo An', 'Trần Bảo Ân']); var s = JSON.parse(px.get(3, 5)).students[0]; assert.deepEqual([s.name, s.nickname, s.ws], ['Trần Bảo Ân', 'Tommy', ['9']]);
+  assert.match(call(y, { type: 'hs_edit', ten: 'LÊ MINH (Leo)', lop: LB, row: 4, moi: { ten: 'TRẦN BẢO ÂN', nick: 'Tommy' } }).error, /Trong lớp đã có/);
+});
 console.log(n + ' phần đều đạt');

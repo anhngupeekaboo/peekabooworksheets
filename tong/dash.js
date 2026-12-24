@@ -136,7 +136,7 @@
     function mini(c) {
       var r = PKC.resBox(c), sn = PKC.soon(c), t = PKC.tag && PKC.tag(c); r.hidden = true;
       return el('div', { class: 'cc pd-mc', tabindex: '0', role: 'button', style: 'background:' + pas(colOf(c.gv), .84) + ';border:2px solid ' + pas(colOf(c.gv), .6), onkeydown: function (e) { if (e.key === 'Enter' && e.target === e.currentTarget) e.currentTarget.click(); } },
-        [el('h3', {}, [c.lop]), el('p', { style: 'color:' + colOf(c.gv) + ';font-weight:800' }, [short(c.gv) + (c.hs ? ' · ' + c.hs + ' học sinh' : '')]), el('p', {}, ['Day ' + (c.buoi || 0) + '/' + (PKC.total(c) || 24)]), sn && sn.k !== 'mk' ? el('p', { class: 'pd-sn' }, [sn.t]) : null, t, r]);
+        [el('h3', {}, [c.lop]), el('p', { style: 'color:' + colOf(c.gv) + ';font-weight:800' }, [short(c.gv) + (c.hs ? ' · ' + c.hs + ' học sinh' : '')]), el('p', {}, ['Day ' + (c.buoi || 0) + '/' + (PKC.total(c) || 24)]), sn && sn.k !== 'mk' ? el('p', { class: 'pd-sn' }, [sn.t]) : null, t, PKC.hs ? PKC.hs(c) : null, r]);
     }
     /* ô vàng LỚP PHỤ ĐẠO trong ca của nó */
     function pdTile(s) {
