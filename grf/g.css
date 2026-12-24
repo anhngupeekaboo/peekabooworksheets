@@ -61,7 +61,7 @@
 
 /* tranh biểu tượng, đoạn văn gõ từ, ô chữ, tìm từ, bóng bay */
 .g-pic.g-emo{max-width:150px}.opt.pic .g-pic.g-emo{max-width:90px}
-.g-text .gno{font:800 14px Nunito,sans-serif;color:#e05a86;margin-right:3px}.g-mc .g-num{font-size:clamp(14px,2.4vw,24px)}
+.g-text .gno{font:800 14px Nunito,sans-serif;color:#fff;margin-right:3px}.g-mc .g-num{font-size:clamp(14px,2.4vw,24px)}
 .g-cwx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
 .g-cw,.g-ws{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:3px;width:100%;max-width:calc(var(--w)*52px)}
 .g-cw label{position:relative;aspect-ratio:1;display:block}.g-cw small{position:absolute;left:3px;top:1px;font:800 11px/1 Nunito,sans-serif;color:#e05a86;z-index:1}
@@ -77,3 +77,13 @@
 @media(prefers-reduced-motion:reduce){.g-bal{animation:none}}
 
 .g-hint{font-weight:600;margin:0 0 8px}
+
+/* nối tên với người trong tranh */
+.g-nm{position:relative}.g-nmr{display:flex;justify-content:space-around;flex-wrap:nowrap;gap:6px;margin:4px 0}.g-nmr .chip{position:relative;z-index:3;padding:6px 14px}.g-nmr .chip.used{opacity:1;text-decoration:none}.g-nmp{position:relative;margin:26px 0}.g-nmp img{display:block;width:100%;border:2px solid #26242b;border-radius:6px;background:#fff}
+.g-nmd{position:absolute;z-index:2;width:11%;min-width:40px;aspect-ratio:1/1.5;transform:translate(-50%,-50%);border:0;border-radius:14px;background:transparent;cursor:pointer;padding:0}.g-nm.pick .g-nmd{outline:2px dashed rgba(47,71,150,.55)}.g-nm svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.g-nm line{stroke:#26242b;stroke-width:3;stroke-linecap:round}.g-nm circle{fill:#26242b}.g-nm .ok,.g-nm .shown{stroke:#2e9e57;fill:#2e9e57}.g-nm .bad{stroke:#e8413c;fill:#e8413c}.g-nm .ex{stroke:#2f7fe0;fill:#2f7fe0}
+@media(max-width:700px){.g-nmr{gap:3px}.g-nmr .chip{padding:5px 8px;font-size:15px}}
+/* tranh có chữ cái A, B, C... (Listening Part 3) */
+.g-abc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.g-abc figure{margin:0;position:relative}.g-abc img{display:block;width:100%;border:2px solid #26242b;border-radius:6px;background:#fff}.g-abc b{position:absolute;left:0;top:0;z-index:1;background:#fff;border:2px solid #26242b;border-radius:6px 0 6px 0;min-width:30px;text-align:center;color:#26242b}
+@media(max-width:700px){.g-abc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.d4.one .opt.pic .g-pic{max-width:230px}
