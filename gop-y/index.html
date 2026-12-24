@@ -30,14 +30,14 @@ textarea,input{width:100%;font:600 17px/1.45 Nunito,sans-serif;color:#22264A;bor
   function co() { return BE.gv || 'giáo viên chủ nhiệm'; }
   /* [khoá, câu hỏi, lựa chọn, nhiều]; không có lựa chọn = câu tự ghi */
   var CAU = [
-    ['tuvan', function () { return 'Trước khi con nhập học, Peekaboo tư vấn lộ trình và phương pháp học có rõ không ạ?'; }, [['😍', 'Rõ ràng'], ['🙂', 'Muốn được giải thích thêm'], ['✍️', 'Chưa rõ']]],
-    ['noidung', function () { return 'Ba mẹ có nắm được nội dung và mục tiêu của khóa con vừa học không ạ?'; }, [['😍', 'Nắm rõ'], ['🙂', 'Nắm tương đối'], ['✍️', 'Chưa nắm rõ']]],
-    ['tinnhan', function () { return 'Trung tâm trả lời tin nhắn và hỗ trợ ba mẹ có kịp thời không ạ?'; }, [['😍', 'Luôn nhanh chóng'], ['🙂', 'Thỉnh thoảng chậm'], ['✍️', CT]]],
+    ['tuvan', function () { return 'Trước khi con nhập học, Peekaboo tư vấn lộ trình và phương pháp học có rõ không ạ?'; }, [['😍', 'Rõ ràng'], ['😊', 'Muốn được giải thích thêm'], ['✍️', 'Chưa rõ']]],
+    ['noidung', function () { return 'Ba mẹ có nắm được nội dung và mục tiêu của khóa con vừa học không ạ?'; }, [['😍', 'Nắm rõ'], ['😊', 'Nắm tương đối'], ['✍️', 'Chưa nắm rõ']]],
+    ['tinnhan', function () { return 'Trung tâm trả lời tin nhắn và hỗ trợ ba mẹ có kịp thời không ạ?'; }, [['😍', 'Luôn nhanh chóng'], ['😊', 'Thỉnh thoảng chậm'], ['✍️', CT]]],
     ['hotro', function () { return 'Ba mẹ muốn được hỗ trợ thêm về điều gì ạ?'; }, [['🏠', 'Cách học tại nhà cho bé'], ['🎯', 'Lộ trình thi Cambridge'], ['🌱', 'Định hướng lâu dài'], ['👌', 'Hiện tại chưa cần']], true],
-    ['gv', function () { return hoa(co()) + ' hỗ trợ ba mẹ thế nào khi trao đổi về việc học của con?'; }, [['😍', 'Rất nhiệt tình'], ['🙂', 'Tốt'], ['✍️', CT]]],
-    ['pnx', function () { return 'Phiếu nhận xét cuối khóa của giáo viên có dễ hiểu không ạ?'; }, [['😍', 'Rõ ràng, dễ hiểu'], ['🙂', 'Muốn chi tiết hơn'], ['✍️', 'Chưa rõ']]],
-    ['tienbo', function () { return 'Ba mẹ hài lòng thế nào về sự tiến bộ của con sau khóa học?'; }, [['😍', 'Rất hài lòng'], ['🙂', 'Hài lòng'], ['✍️', CT]]],
-    ['vp', function () { return 'Đội ngũ tư vấn và văn phòng phục vụ ba mẹ thế nào ạ?'; }, [['😍', 'Rất nhiệt tình'], ['🙂', 'Phù hợp'], ['✍️', CT]]],
+    ['gv', function () { return hoa(co()) + ' hỗ trợ ba mẹ thế nào khi trao đổi về việc học của con?'; }, [['😍', 'Rất nhiệt tình'], ['😊', 'Tốt'], ['✍️', CT]]],
+    ['pnx', function () { return 'Phiếu nhận xét cuối khóa của giáo viên có dễ hiểu không ạ?'; }, [['😍', 'Rõ ràng, dễ hiểu'], ['😊', 'Muốn chi tiết hơn'], ['✍️', 'Chưa rõ']]],
+    ['tienbo', function () { return 'Ba mẹ hài lòng thế nào về sự tiến bộ của con sau khóa học?'; }, [['😍', 'Rất hài lòng'], ['😊', 'Hài lòng'], ['✍️', CT]]],
+    ['vp', function () { return 'Đội ngũ tư vấn và văn phòng phục vụ ba mẹ thế nào ạ?'; }, [['😍', 'Rất nhiệt tình'], ['😊', 'Phù hợp'], ['✍️', CT]]],
     ['thich', function () { return 'Điều ba mẹ hài lòng nhất sau khóa học là gì ạ?'; }],
     ['mong', function () { return 'Ba mẹ có mong muốn gì cho khóa học tiếp theo không ạ?'; }],
     ['them', function () { return 'Ba mẹ còn góp ý gì khác cho Peekaboo không ạ?'; }, null, false, 'Ba mẹ cần Peekaboo liên hệ thì ghi thêm số Zalo ở đây nhé.']
