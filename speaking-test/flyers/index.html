@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 Flyers · Speaking Test đầu vào · PEEKABOO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../cambridge/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/spk.css?v=1">
+<script src="../assets/spk.js?v=2"></script>
+</head>
+<body>
+<script>
+var S0 = '../img/starters/';
+var PFV = {
+  id: 'pfv', title: 'Foundation Vocabulary (Starters Review)', vi: 'Ôn nền chủ đề Starters', time: '1–2 phút',
+  qt: { intro: ['D|Mở tranh ghi ở cột Topic. Mỗi nhóm hỏi 1–2 câu. Từ 3 nhóm Not yet trở lên → nên xếp lớp Starters / ôn lại nền.'], rows: [
+    ['People & Body <i>(tranh People & Body)</i>', 'Who is she? What does he look like?', 'Is she the grandmother? Has he got short hair?'],
+    ['Animals & Nature <i>(tranh Animals & Nature)</i>', 'What animal is this? Where does it live?', 'Is it a lion? Does it live in the water?'],
+    ['Food & Drinks', 'What do you usually eat for breakfast?', 'Do you eat bread? Do you drink milk?'],
+    ['Home & Daily Life <i>(tranh Home & Daily Life)</i>', 'What’s in your bedroom?', 'Is there a bed? A lamp?'],
+    ['School & Toys', 'What do you have in your school bag?', 'Have you got a ruler? A pencil?'],
+    ['Colors, Shapes & Activities <i>(tranh Colors, Shapes & Activities)</i>', 'What sport do you like? What shape is it?', 'Do you like football? Is it a circle?']
+  ] },
+  pics: [[S0 + 'birthday.jpg', 'People & Body'], [S0 + 'zoo.jpg', 'Animals & Nature'], [S0 + 'home.jpg', 'Home & Daily Life'], [S0 + 'beach.jpg', 'Colors, Shapes & Activities']]
+};
+var PPI = {
+  id: 'ppi', title: 'Personal Information', vi: 'Làm quen · hỏi đáp về bản thân', time: '2 phút',
+  qt: { head: 'Question', intro: ['S|Hello! My name is … . Now let’s talk about you.'], rows: [
+    ['What is your name? How old are you?', 'What’s your name? How old are you?', 'Are you 9? 10?'],
+    ['Tell me about your school / your family', 'Tell me about your school. Tell me about your family.', 'How many students are in your class? Have you got a brother?'],
+    ['What did you do last holiday?', 'What did you do last holiday? Where did you go?', 'Did you go to the beach?'],
+    ['What are you going to do next weekend?', 'What are you going to do next weekend?', 'Are you going to visit your grandparents?'],
+    ['Gives reasons and details (because…)', 'Why? Tell me more.', 'Because …?']
+  ] }
+};
+var PLU = {
+  id: 'plu', title: 'Language Use (Grammar & Functions)', vi: 'Ngữ pháp & chức năng', time: '2–3 phút',
+  qt: { head: 'Skill', intro: ['D|Dùng trang <b>Language Use</b> (đồng hồ · động từ) trong file tranh.'], rows: [
+    ['Present simple & present continuous', 'What do you usually do after school? What are you doing now?', 'Do you play games after school?'],
+    ['Past simple & past continuous (was / were + V-ing)', 'What were you doing at 8 o’clock last night?', 'Were you watching TV?'],
+    ['Future (going to / will)', 'What are you going to do this summer?', 'Are you going to visit your grandma?'],
+    ['Present perfect (Have you ever…?)', 'Have you ever been to the beach? Have you ever seen a snake?', 'Yes, I have / No, I haven’t?'],
+    ['Verb transformation (go → went)', 'go → ? eat → ? see → ? (ô động từ)', 'go … went?'],
+    ['Tell the time (quarter past / quarter to…)', 'What time is it? (chỉ đồng hồ)', 'Is it a quarter past nine?'],
+    ['Read money (five thousand dong / ten dollars)', 'How much is this? (đưa tờ tiền thật)', 'Is it fifty thousand dong?']
+  ] },
+  widget: 'lang'
+};
+var I = '../img/flyers/';
+function tbl(title, rows) {
+  return { html: '<table class="mini"><thead><tr><th colspan="2">' + title + '</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>' };
+}
+var IE = {
+  1: { ex: 'Tom’s house', st: 'Mary’s house', intro: 'Mary and Tom have both got houses. I don’t know anything about Mary’s house, but you do. So I’m going to ask you some questions.',
+       q: ['Is Mary’s house big or small?', 'How old is it?', 'How many people live there?', 'Where does Mary do her homework?', 'What colour is the front door?'],
+       stA: [['big / small', 'big'], ['age', '5 years'], ['how many people', '8'], ['where / homework', 'bedroom'], ['colour / front door', 'blue']],
+       exA: [['big / small', 'small'], ['age', '100 years'], ['how many people', '4'], ['where / homework', 'dining room'], ['colour / front door', 'white']] },
+  2: { ex: 'Emma’s magazine', st: 'Charlie’s magazine', intro: 'Charlie and Emma both get magazines. I don’t know anything about Charlie’s magazine, but you do. So I’m going to ask you some questions.',
+       q: ['What’s the name of Charlie’s magazine?', 'What’s it about?', 'Is it expensive?', 'What day does he get it?', 'Who buys it?'],
+       stA: [['name / magazine', 'Our Planet'], ['what / about', 'animals'], ['expensive', 'yes'], ['what day / get', 'Tuesday'], ['who buys', 'mother']],
+       exA: [['name / magazine', 'New Faces'], ['what / about', 'music'], ['expensive', 'no'], ['what day / get', 'Friday'], ['who buys', 'father']] },
+  3: { ex: 'David’s school', st: 'Betty’s school', intro: 'Betty and David go to different schools. I don’t know anything about Betty’s school, but you do. So I’m going to ask you some questions.',
+       q: ['What’s the name of Betty’s school?', 'Where is it?', 'How many children are there?', 'What time does it start?', 'What sport do they play?'],
+       stA: [['name', 'Park School'], ['where', 'near the post office'], ['how many children', '500'], ['what time / start', '8.30'], ['sport / play', 'tennis']],
+       exA: [['name', 'Greenhill School'], ['where', 'behind the cinema'], ['how many children', '450'], ['what time / start', '9.00'], ['sport / play', 'basketball']] }
+};
+function ieQt(t) {
+  var d = IE[t];
+  return { head: 'Skill', intro: ['S|' + d.intro], rows: [
+    ['Answers with the correct information', d.q.join(' · '), 'Chỉ vào ô trên tranh của HS'],
+    ['Asks questions correctly (What / Where / How many / Is it…?)', 'Now you don’t know anything about ' + d.ex + '. So you ask me some questions.', 'Gợi ý: What…? / How many…? / Is it…?'],
+    ['Makes questions from prompts', 'HS đặt câu hỏi từ gợi ý trên tranh (name / where / how many…)', 'What’s the name of …?'],
+    ['Understands and responds without help', 'GV quan sát: HS hiểu và trả lời không cần nhắc lại', '']
+  ], after: [tbl('✅ Đáp án HS cần nói · ' + d.st, d.stA), tbl('🗣️ GV trả lời · ' + d.ex, d.exA)] };
+}
+var fdQt = { head: 'Skill', intro: ['S|Here are two pictures. They are nearly the same, but some things are different. For example, in my picture … . In your picture … .', 'D|Mở tranh “Candidate’s copy” cho HS. Tranh “Examiner’s copy” 🔒 là của GV.'], rows: [
+  ['Understands the teacher’s sentences about the picture', 'In my picture, the … is … . (GV nói câu về tranh của GV)', 'Look at the … in your picture.'],
+  ['Says the correct difference', 'Now you tell me about the differences.', 'What colour is it in your picture?'],
+  ['Uses describing structures (The man who is… / The girl has…)', 'Tell me about the people in your picture.', 'What is the man wearing?'],
+  ['Speaks in full, accurate sentences', 'Khuyến khích câu dài với “but”: In my picture …, but in your picture …', '']
+] };
+var stQt = { head: 'Skill', intro: ['S|These pictures tell a story. Just look at the pictures first. (GV tả tranh 1 bằng 1–2 câu để mở đầu.) Now you tell the story.'], rows: [
+  ['Describe sequence (first, then, after that, finally)', 'Picture 2: What’s happening now?', 'What is she doing?'],
+  ['Use correct tense (past simple / past continuous)', 'Picture 3: What happened next?', 'Was she …-ing?'],
+  ['Use linking words (and, then, after that…)', 'And then? What happened after that?', 'Then …?'],
+  ['Logical story', 'Picture 4–5: What happened at the end?', 'Is everyone happy?'],
+  ['Speak in full sentences', 'Khuyến khích nói cả câu ở thì quá khứ', '']
+] };
+var tp = function (t, f) { return I + 't' + t + '-' + f + '.jpg'; };
+SPK.run({
+  id: 'flyers', name: 'A2 Flyers', tests: 3, mascot: 'stars', form: 'flyers',
+  sub: 'Kiểm tra đầu vào 1–1 · khoảng 9–10 phút · chọn Đề 1, 2 hoặc 3 ở thanh trên cùng',
+  intro: ['H|Trước khi bắt đầu', 'D|Chọn đề ở thanh trên cùng. Bấm vào tranh để phóng to cho học sinh. Tranh có 🔒 là bản của giáo viên. Chấm ngay Good / OK / Not yet ở mỗi dòng, kết quả tự lưu trên máy này.'],
+  parts: [
+    PFV,
+    PPI,
+    {
+      id: 'p1', title: 'Picture Differences', vi: 'Tìm điểm khác nhau giữa hai tranh', time: '2–3 phút',
+      qt: fdQt,
+      pics: { 1: [[tp(1, 'fd-candidate'), 'Picture Differences']], 2: [[tp(2, 'fd-candidate'), 'Picture Differences']], 3: [[tp(3, 'fd-candidate'), 'Picture Differences']] },
+      teacherPics: { 1: [[tp(1, 'fd-examiner'), 'Examiner’s copy']], 2: [[tp(2, 'fd-examiner'), 'Examiner’s copy']], 3: [[tp(3, 'fd-examiner'), 'Examiner’s copy']] }
+    },
+    {
+      id: 'p2', title: 'Information Exchange', vi: 'Hỏi – đáp trao đổi thông tin', time: '2–3 phút',
+      qt: { 1: ieQt(1), 2: ieQt(2), 3: ieQt(3) },
+      pics: { 1: [[tp(1, 'ie-candidate'), 'Information Exchange']], 2: [[tp(2, 'ie-candidate'), 'Information Exchange']], 3: [[tp(3, 'ie-candidate'), 'Information Exchange']] }
+    },
+    {
+      id: 'p3', title: 'Picture Story', vi: 'Kể chuyện theo tranh', time: '2–3 phút',
+      qt: stQt,
+      pics: { 1: [[tp(1, 'story'), 'Picture Story']], 2: [[tp(2, 'story'), 'Picture Story']], 3: [[tp(3, 'story'), 'Picture Story']] }
+    },
+    PLU
+  ]
+});
+</script>
+</body>
+</html>

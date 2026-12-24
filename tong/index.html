@@ -34,7 +34,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="../office/huong-dan.js?v=10"></script>
 <script src="../office/baocao.js?v=3"></script>
 <script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script>
-<script src="dash.js?v=36"></script>
+<script src="../speaking-test/placement.js?v=1"></script><script src="dash.js?v=36"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -88,7 +88,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
         el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Peekaboo Center']), el('h1', {}, ['Peekaboo ', el('span', {}, ['Dashboard'])])]),
         el('img', { class: 'boo', src: '../theme/boo/center.png', alt: '', width: 200, height: 171 })])]),
-      el('div', { class: 'wr body' }, [mock(), el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
+      el('div', { class: 'wr body' }, [mock(), window.PKPlace ? PKPlace.box('../speaking-test/') : null, el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
         list]));
     function pick(t) {
       Array.prototype.forEach.call(flt.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === (t == null ? '*' : t))); });

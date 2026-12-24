@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre A1 Starters · Speaking Test đầu vào · PEEKABOO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../cambridge/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/spk.css?v=1">
+<script src="../assets/spk.js?v=2"></script>
+</head>
+<body>
+<script>
+var I = '../img/starters/';
+SPK.run({
+  id: 'starters', name: 'Pre A1 Starters', mascot: 'cute', form: 'starters',
+  sub: 'Kiểm tra đầu vào 1–1 · khoảng 8–10 phút · tranh từ Pre A1 Starters Wordlist Picture Book',
+  intro: [
+    'H|Trước khi bắt đầu',
+    'D|Ngồi cạnh học sinh, mở tranh trên máy tính / TV. Chấm ngay khi học sinh trả lời: bấm Good / OK / Not yet ở mỗi dòng, ghi chú nếu cần. Kết quả tự lưu trên máy này.',
+    'D|Nếu học sinh im lặng: gợi ý bằng câu hỏi Yes/No hoặc chỉ tay vào tranh, rồi chấm "~".'
+  ],
+  parts: [
+    {
+      id: 'p1', title: 'Personal Information', vi: 'Làm quen · câu hỏi cá nhân', time: '1–2 phút',
+      qt: { head: 'Question', intro: ['S|Hello! My name is … . Come and sit down, please.'], rows: [
+        ['What is your name?', 'What’s your name?', 'Are you …?'],
+        ['How old are you?', 'How old are you?', 'Are you 6? 7?'],
+        ['Where do you live?', 'Where do you live?', 'Do you live in (district)?'],
+        ['What class are you in?', 'What class are you in?', 'Are you in class 1? 2?']
+      ] }
+    },
+    {
+      id: 'p2', title: 'Basic Vocabulary', vi: 'Chỉ tranh · gọi tên theo chủ đề', time: '3–4 phút',
+      qt: { intro: ['D|Mở đúng tranh ghi ở cột Topic. Mỗi chủ đề hỏi 1–2 câu.'], rows: [
+        ['Colors <i>(tranh Colors · Clothes)</i>', 'What colour is her dress? What colour are his shoes?', 'Is it red?'],
+        ['Shapes <i>(tranh Shapes · Sports · School things)</i>', 'What shape is the clock? Point to a square.', 'Is it a circle?'],
+        ['Animals <i>(tranh Animals)</i>', 'What’s this animal? Where is the monkey?', 'Is it a lion or a tiger?'],
+        ['Food <i>(tranh Food)</i>', 'What’s this? What is the boy eating?', 'Is it a banana?'],
+        ['Clothes <i>(tranh Colors · Clothes)</i>', 'What is he wearing? Point to the hat.', 'Is it a T-shirt?'],
+        ['Vehicles <i>(tranh Vehicles)</i>', 'What’s this? How many cars can you see?', 'Is it a bus or a bike?'],
+        ['Sports <i>(tranh Shapes · Sports · School things)</i>', 'What are the children playing?', 'Are they playing football?'],
+        ['Family <i>(tranh Family · Toys)</i>', 'Who is this? (chỉ ảnh gia đình trên tường)', 'Is she the grandmother?'],
+        ['Body parts <i>(tranh Body parts)</i>', 'Point to his nose. What’s this?', 'Is it an arm or a leg?'],
+        ['Parts of house <i>(tranh Parts of house · Furniture)</i>', 'Where is the boy? Where is the mother?', 'Is he in the bathroom?'],
+        ['School things <i>(tranh Shapes · Sports · School things)</i>', 'What’s this? What’s on the desk?', 'Is it a book or a ruler?'],
+        ['Furniture <i>(tranh Parts of house · Furniture)</i>', 'What’s in the living room? What’s in the bedroom?', 'Is it a sofa?'],
+        ['Toys <i>(tranh Family · Toys)</i>', 'What toys can you see?', 'Is it a robot? A teddy bear?']
+      ] },
+      pics: [[I + 'clothes.jpg', 'Colors · Clothes'], [I + 'school.jpg', 'Shapes · Sports · School things'], [I + 'zoo.jpg', 'Animals'], [I + 'food.jpg', 'Food'], [I + 'street.jpg', 'Vehicles'], [I + 'birthday.jpg', 'Family · Toys'], [I + 'body.jpg', 'Body parts'], [I + 'home.jpg', 'Parts of house · Furniture']]
+    },
+    {
+      id: 'p3', title: 'Language Use', vi: 'Câu hỏi Wh / Yes-No · giới từ · đang làm gì', time: '2–3 phút',
+      qt: { intro: ['D|Dùng tranh <b>Language Use</b> (bãi biển) và tranh <b>Prepositions</b> (Monkey).'], rows: [
+        ['WH questions (What / Where / How many)', 'How many children are swimming? Where is the ice cream shop?', 'Are there two?'],
+        ['Yes/No questions (Do / Can / Is)', 'Is the boy eating an ice cream? Can you swim?', 'Yes or no?'],
+        ['Prepositions <i>(tranh Prepositions)</i>', 'Where is Monkey? (chỉ lần lượt tranh 2 → 7)', 'Is he in the box? On the box?'],
+        ['Present continuous (-ing)', 'What is this boy doing? (chỉ cậu bé câu cá / chụp ảnh)', 'Is he fishing?'],
+        ['There is / There are', 'What can you see on the beach?', 'Is there a kite?'],
+        ['Possessive (my / his / her / ’s)', 'Whose camera is this?', 'Is it the boy’s camera?']
+      ], after: ['A|Đáp án Monkey: <b>2</b> next to · <b>3</b> behind · <b>4</b> in front of · <b>5</b> on · <b>6</b> in · <b>7</b> under']},
+      pics: [[I + 'beach.jpg', 'Language Use'], [I + 'monkey.jpg', 'Prepositions · Where is Monkey?']]
+    },
+    {
+      id: 'p4', title: 'Letters, Numbers & Spelling', vi: 'Chữ cái · số · đánh vần · đọc', time: '2 phút',
+      qt: { head: 'Task', rows: [
+        ['Spell your name', 'Can you spell your name?', 'Is it S-A-M?'],
+        ['Teacher spells → student writes', 'Listen and write. (GV đánh vần từ ở khung hồng, HS viết ra giấy)', 'Đánh vần chậm lại từng chữ'],
+        ['Teacher points → student reads letters', 'What letter is this? (chỉ chữ cái)', 'Is it B or D?'],
+        ['Teacher points → student reads words/sentences', 'Can you read this word? Can you read this sentence?', 'Đọc cùng HS từ đầu tiên']
+      ], after: ['D|<b>Phần 5 · Listening & Speaking Skills:</b> GV quan sát trong suốt bài test (hiểu lệnh, trả lời không cần nhắc, phát âm rõ, tự tin) rồi chấm trên phiếu.'] },
+      widget: 'letters'
+    }
+  ]
+});
+</script>
+</body>
+</html>
