@@ -414,7 +414,8 @@ EX.print=async(V,part,kind,level)=>{
  window.addEventListener('afterprint',done);
  window.print()};
 const TK='pk-teacher';const TH='b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
-EX.keyGate=async()=>{if(sessionStorage.getItem(TK)===TH)return true;
+EX.isTeacher=()=>{try{return sessionStorage.getItem(TK)===TH}catch(e){return false}};
+EX.keyGate=async()=>{if(EX.isTeacher())return true;
  const pw=window.prompt('Nhập mật khẩu giáo viên để in đáp án:');if(pw==null)return false;
  const d=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw.trim())))).map(b=>b.toString(16).padStart(2,'0')).join('');
  if(d===TH){sessionStorage.setItem(TK,TH);return true}PK.toast?PK.toast('Sai mật khẩu giáo viên'):alert('Sai mật khẩu giáo viên');return false};

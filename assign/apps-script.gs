@@ -255,14 +255,33 @@ function login_(d) {
 var LP_KHOA = null;
 function lpGoc_() { var P = PropertiesService.getScriptProperties(), k = P.getProperty('LP_KHOA'); if (LP_KHOA && k !== LP_KHOA) { P.setProperty('LP_KHOA', LP_KHOA); k = LP_KHOA; } return k; }
 function lpSlug_(lop) { return levelOfClass_(lop).toLowerCase().replace(/\s+/g, '-'); }
+/* buổi dạy thay và phụ đạo: lớp cô có tên trên Lịch dạy, bé được xếp vào buổi phụ đạo của cô. Từ 7 ngày trước đến 14 ngày tới, qua hạn tự đóng */
+function lpThem_(gv) {
+  var nay = ymd_(new Date()), tu = lcAdd(nay, -7), den = lcAdd(nay, 14), out = [];
+  lichCells_(lichTabs_(SpreadsheetApp.openById(SCHED_ID), tu, den), tu, den).forEach(function (c) {
+    var p = lcParse(c.t); if ((p.k !== 'lop' && p.k !== 'bt') || p.off || teacherOf_(p.gv) !== gv) return;
+    var m = p.k === 'lop' ? [0, p.ten] : p.one.match(LEVEL_RE); if (m) out.push({ lop: lcName_(m[1]), d: c.d, gio: String(c.gio).slice(0, 5), n: p.k === 'lop' ? p.n : 0 });
+  });
+  ddRows_(ddTab_(PD_TAB, PD_HEAD), PD_HEAD).forEach(function (r) {
+    if (r[PD.gvpd] === gv && (r[PD.st] === PD_DAT || r[PD.st] === PD_XONG) && r[PD.ngay] >= tu && r[PD.ngay] <= den) { var m = r[PD.lop].match(LEVEL_RE); out.push({ lop: m ? lcName_(m[1]) : r[PD.lop], d: r[PD.ngay], gio: r[PD.gio], n: +r[PD.buoi] || 0, pd: 1 }); }
+  });
+  return out;
+}
+/* trang giáo viên: các buổi dạy thay sắp tới (lớp không phải của cô) */
+function lpThay_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), nay = ymd_(new Date()), cua = {}; if (CENTER_ROLES[gv]) return { ok: true, thay: [] };
+  classList_(45).classes.forEach(function (c) { if (c.gv === gv) cua[c.lop] = 1; });
+  return { ok: true, thay: lpThem_(gv).filter(function (x) { return !x.pd && !cua[x.lop] && x.d >= nay; }).map(function (x) { x.level = levelOfClass_(x.lop); return x; }) };
+}
 function lpKey_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60), s = String(d.trang || ''), vai = CENTER_ROLES[gv], goc = lpGoc_();
   if (!/^[a-z0-9-]{3,40}$/.test(s)) return { ok: false, error: 'Không có trang này.' };
   if (!goc) return { ok: false, error: 'Lesson plan chưa sẵn sàng. Thử lại sau nhé.' };
   /* lộ trình cũ có đuôi -24, -2026: cùng cấp độ với lớp */
-  var cap = s.replace(/-(24|2026)$/, ''), duoc = vai === 'admin' || (s !== 'index' && (vai || classList_(45).classes.some(function (c) { return c.gv === gv && lpSlug_(c.lop) === cap; })));
-  if (!duoc) return { ok: false, khong: 1, error: 'Lesson plan này không thuộc lớp của bạn.' };
+  var cap = s.replace(/-(24|2026)$/, ''), duoc = vai === 'admin' || (s !== 'index' && (vai || classList_(45).classes.some(function (c) { return c.gv === gv && lpSlug_(c.lop) === cap; }) || lpThem_(gv).some(function (x) { return lpSlug_(x.lop) === cap; })));
+  if (!duoc) return { ok: false, khong: 1, error: 'Lesson plan này không thuộc lớp của bạn. Nếu bạn dạy thay hoặc dạy phụ đạo, nhờ văn phòng ghi tên bạn vào lịch rồi mở lại nhé.' };
   return { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature(s, goc)) };
 }
 /* ===== Hạn phiếu nhận xét khi lớp kết khoá =====
@@ -646,6 +665,7 @@ function doPost(e) {
   if (d.type === 'login') return json_(login_(d));
   if (d.type === 'pw_change') return json_(pwChange_(d));
   if (d.type === 'lp_key') return json_(lpKey_(d));
+  if (d.type === 'lp_thay') return json_(lpThay_(d));
   if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));
   if (d.type === 'vid_save') return json_(vidSave_(d));

@@ -35,6 +35,7 @@ function draggable(el,{ghost,over,drop,tap,touch}){
  el.addEventListener('click',e=>{if(el._dragged){e.preventDefault();e.stopImmediatePropagation()}},true);
  el.addEventListener('dragstart',e=>e.preventDefault())}
 EX.draggable=draggable;
+EX.wantGap=(card,t)=>card._want&&card._want(t);
 
 /* chips:[{el,val}] ; targets: inputs or buttons ; fill(target,val) ; usedVals(): Set of values in use
    opt.ghost(chip), opt.touch, opt.tap===false: the chip keeps its own tap */
@@ -47,7 +48,7 @@ EX.dragBank=(card,chips,targets,fill,usedVals,opt={})=>{
  const put=(t,v)=>{t.value=v;t.classList.remove('bad');t.dispatchEvent(new Event('input',{bubbles:true}))};
  const drop=(t,c)=>{if(!t||t.disabled)return;
   if(isInp(t))targets.forEach(o=>{if(o!==t&&!o.disabled&&PK.norm(o.value)===PK.norm(c.val))put(o,'')});
-  fill?fill(t,c.val):put(t,c.val);setSel(null);setWant(null);setTimeout(refresh,0)};
+  fill?fill(t,c.val):put(t,c.val);setSel(null);setWant(card._keep&&!t.disabled?t:null);setTimeout(refresh,0)};
  const find=e=>e&&targets.find(t=>!t.disabled&&(t===e||t.contains(e)||(isInp(t)&&t.parentElement.contains(e)&&t.closest('.flw,.mvw')===e.closest('.flw,.mvw')&&e.closest('.flw,.mvw'))||(isInp(t)&&e.closest('.qa')&&e.closest('.qa').contains(t))))||null;
  const hover=e=>{const t=find(e);if(t===hot)return;hot&&hot.classList.remove('flover');hot=t;hot&&hot.classList.add('flover')};
  chips.forEach(c=>{const el=c.el;el.classList.add('flchip');
@@ -62,6 +63,8 @@ EX.dragBank=(card,chips,targets,fill,usedVals,opt={})=>{
    if(sel){e.preventDefault();e.stopImmediatePropagation();drop(t,sel);return}
    if(isInp(t)&&opt.tap!==false){if(t.value){put(t,'');refresh()}setWant(want===t?null:t)}},true);
   if(isInp(t))t.addEventListener('keydown',e=>{if((e.key==='Backspace'||e.key==='Delete')&&!t.disabled){put(t,'');refresh()}})});
+ /* tungcau.js: chỗ trống của câu đang chữa, chạm một từ là điền vào đó */
+ card._want=t=>{card._keep=!!t;setSel(null);setWant(t&&targets.includes(t)?t:null)};
  card.addEventListener('input',refresh);let tm;
  new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(refresh,30)}).observe(card,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','disabled']});
  refresh();return {refresh}};

@@ -81,12 +81,12 @@ function split(card,text,qs,at,s,cls){
   const f=wide?(e.clientX-R.left)/R.width:(e.clientY-R.top)/R.height;box.style.setProperty('--s',Math.max(.2,Math.min(.8,f)))});
  ['pointerup','pointercancel'].forEach(n=>grip.addEventListener(n,()=>on=false));
  /* leave room for the bar on top and for Submit below */
- const fit=()=>{const s=card.querySelector('.sbar'),z=document.querySelector('.zbar');
+ const fit=()=>{const s=card.querySelector(card.classList.contains('tq')?'.tqbar':'.sbar'),z=document.querySelector('.zbar');
   const t=document.querySelector('.timer');
-  box.style.setProperty('--off',((z?z.offsetHeight:0)+(t?t.offsetHeight:0)+(s?s.offsetHeight+14:0)+16)+'px')};
+  box.style.setProperty('--off',((z?z.offsetHeight:0)+(t?t.offsetHeight:0)+(s?s.offsetHeight+(s.classList.contains('tqbar')?22:14):0)+16)+'px')};
  const ro=new ResizeObserver(fit);ro.observe(card);fit();
  /* first touch inside a box: bring both boxes fully onto the screen */
- const dock=()=>{const z=document.querySelector('.zbar'),t=document.querySelector('.timer');const y=box.getBoundingClientRect().top-(z?z.offsetHeight:0)-(t?t.offsetHeight:0)-6;if(Math.abs(y)>8)window.scrollBy({top:y,behavior:'smooth'})};
+ const dock=()=>{if(card.classList.contains('tq'))return;const z=document.querySelector('.zbar'),t=document.querySelector('.timer');const y=box.getBoundingClientRect().top-(z?z.offsetHeight:0)-(t?t.offsetHeight:0)-6;if(Math.abs(y)>8)window.scrollBy({top:y,behavior:'smooth'})};
  let t=0;[a,b].forEach(x=>x.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(!box.dataset.d){box.dataset.d=1;dock()}},160)},{passive:true}));
  /* after the answers are shown: tap a question number to see its sentence in the text */
  b.addEventListener('click',e=>{const n=e.target.closest('.qn');const m=n&&card.querySelector('.fb:not([hidden])')&&a.querySelector('mark[data-q="'+n.textContent.trim()+'"]');
