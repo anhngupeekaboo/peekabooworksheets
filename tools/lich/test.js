@@ -179,4 +179,10 @@ ok('đổi tên: học phí, điểm danh, phụ đạo, phiếu, bài tập đi
   assert.deepEqual([w.get(4, 1), w.get(4, 2), w.get(5, 1), dd.get(2, 5), dd.get(3, 5), pd.get(2, 2)], ['Trần Bảo Ân', 'Tommy', 'Trần Bảo An', 'Trần Bảo Ân', 'Trần Bảo An', 'Trần Bảo Ân']); var s = JSON.parse(px.get(3, 5)).students[0]; assert.deepEqual([s.name, s.nickname, s.ws], ['Trần Bảo Ân', 'Tommy', ['9']]);
   assert.match(call(y, { type: 'hs_edit', ten: 'LÊ MINH (Leo)', lop: LB, row: 4, moi: { ten: 'TRẦN BẢO ÂN', nick: 'Tommy' } }).error, /Trong lớp đã có/);
 });
+ok('lương tháng ghi sẵn: chỉ ghi một lần, tháng trước giữ nguyên, sửa tay sau đó không bị đè', function () {
+  var y = file('2026-12-22T09:00:00+07:00'), P = { v: {}, getProperty: function (k) { return this.v[k] || null; }, setProperty: function (k, t) { this.v[k] = t; } }; P.v.LUONG_VP = '{"HOAI":{"2026-11":5000000},"VY":{"2026-12":0}}';
+  assert.equal(y.g.LUONG_DAU, null); y.g.lvDau_(P); assert.equal(Object.keys(P.v).length, 1);
+  y.g.LUONG_DAU = { ma: 'a', thang: '2026-12', muc: { HOAI: 7000000 } }; y.g.lvDau_(P); var m = JSON.parse(P.v.LUONG_VP); assert.deepEqual(m, { HOAI: { '2026-11': 5000000, '2026-12': 7000000 }, VY: { '2026-12': 0 } }); assert.equal(y.g.lvMuc_(m.HOAI, '2026-11'), 5000000); assert.equal(y.g.lvMuc_(m.HOAI, '2027-02'), 7000000);
+  m.HOAI['2026-12'] = 8000000; P.v.LUONG_VP = JSON.stringify(m); y.g.lvDau_(P); assert.equal(JSON.parse(P.v.LUONG_VP).HOAI['2026-12'], 8000000);
+});
 console.log(n + ' phần đều đạt');
