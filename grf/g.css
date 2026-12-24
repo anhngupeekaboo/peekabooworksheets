@@ -58,3 +58,22 @@
 
 /* nhãn dạng bài không bị bóp nhỏ trên điện thoại */
 @media(max-width:600px){.tag{flex:none;white-space:nowrap}}
+
+/* tranh biểu tượng, đoạn văn gõ từ, ô chữ, tìm từ, bóng bay */
+.g-pic.g-emo{max-width:150px}.opt.pic .g-pic.g-emo{max-width:90px}
+.g-text .gno{font:800 14px Nunito,sans-serif;color:#e05a86;margin-right:3px}.g-mc .g-num{font-size:clamp(14px,2.4vw,24px)}
+.g-cwx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.g-cw,.g-ws{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:3px;width:100%;max-width:calc(var(--w)*52px)}
+.g-cw label{position:relative;aspect-ratio:1;display:block}.g-cw small{position:absolute;left:3px;top:1px;font:800 11px/1 Nunito,sans-serif;color:#e05a86;z-index:1}
+.g-cw input{width:100%;height:100%;box-sizing:border-box;border:2px solid #9fbdf0;border-radius:8px;text-align:center;padding:0;font:800 clamp(16px,2.6vw,24px)/1 Nunito,sans-serif;color:#33479e;background:#fff;text-transform:lowercase}.g-cw .on input{background:#fff3c4;border-color:#e0a800}
+.g-clue h4{font:800 18px "Baloo 2",sans-serif;color:#33479e;margin:4px 0}.g-cl{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:2px solid #dfe8fb;border-radius:14px;background:#fff;padding:6px 10px;margin-bottom:6px;font:700 16px/1.35 Nunito,sans-serif;color:#33479e;cursor:pointer;min-height:44px}
+.g-cl>b:first-child{color:#e05a86}.g-cl .g-pic{width:46px;border-radius:8px}.g-cl span{flex:1}.g-cl.on{background:#fff3c4;border-color:#e0a800}.g-cl.ok{border-color:var(--ok);background:var(--okbg)}.g-cl.bad{border-color:var(--bad);background:var(--badbg)}
+.g-ws button{aspect-ratio:1;border:0;border-radius:8px;background:#eef4ff;font:800 clamp(15px,2.4vw,22px)/1 Nunito,sans-serif;color:#33479e;padding:0;cursor:pointer}.g-ws .sel{background:#ffd84d}.g-ws .g-ok{background:#bfeccf}
+.g-wl{display:flex;flex-wrap:wrap;gap:8px}.g-wl>span{display:flex;flex-direction:column;align-items:center;border:2px solid #fbe9b0;border-radius:14px;padding:6px 10px;color:#33479e}.g-wl .g-pic{width:64px}.g-wl .g-ok{background:var(--okbg);border-color:var(--ok);text-decoration:line-through}
+.g-pop{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:16px 4px 22px;background:linear-gradient(#dff1ff,#f7fcff);border-radius:20px}
+.g-bal{border:0;background:var(--c);color:#22306f;width:112px;height:128px;border-radius:50% 50% 48% 48%;font:800 18px/1.15 Nunito,sans-serif;padding:8px;cursor:pointer;box-shadow:inset -10px -12px 0 #0001,inset 12px 12px 0 #fff5;animation:gfl 3s ease-in-out var(--d) infinite alternate}
+.g-bal.pop{visibility:hidden}.g-bal.no{animation:gno .25s 2}@keyframes gfl{to{transform:translateY(-8px)}}@keyframes gno{50%{transform:translateX(8px)}}
+@media(max-width:700px){.g-cwx{grid-template-columns:1fr}.g-bal{width:92px;height:106px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.g-bal{animation:none}}
+
+.g-hint{font-weight:600;margin:0 0 8px}
