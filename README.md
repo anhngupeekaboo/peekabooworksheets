@@ -166,3 +166,8 @@ Mọi bài flashcard từ Movers trở lên dùng chung `theme/flash.js` + `them
 - `phu-dao/`: link chung cho phụ huynh chọn, đổi, hủy buổi phụ đạo (không đăng nhập, không hiện họ của bé, ghi chú của cô và số bé trong buổi).
 - `assign/apps-script.gs`: nhóm `dd_*` (điểm danh), `pd_*` (phụ đạo), `ph_*` (phụ huynh). Dữ liệu nằm trong file Google Sheet riêng "ĐIỂM DANH VÀ PHỤ ĐẠO - PEEKABOO", tự tạo ở lần lưu đầu tiên. Buổi phụ đạo lấy từ ô `PHỤ ĐẠO` trên lịch dạy.
 - Bé vắng vào danh sách chờ; có mặt ở buổi phụ đạo thì xong 1 buổi vắng cũ nhất; vắng buổi phụ đạo thì vẫn nằm trong danh sách.
+
+## Vinh danh học sinh
+
+- `office/vinhdanh.js`: nút 🏆 Vinh danh trong thẻ của bé (văn phòng, dashboard) và lời nhắc chụp ảnh trên ô lớp (`PKC.vd`, cả trang giáo viên). Nhắc vào ngày lớp của bé có buổi học, tới khi có người bấm Đã chụp.
+- `assign/apps-script.gs`: nhóm `vh*`, dữ liệu ở tab "🏆 Vinh danh" của file kết quả. Giáo viên của lớp thấy trong chuông (`assign/teach.js`).

@@ -108,8 +108,9 @@
   function card(c, links, opt) {
     var lite = opt && opt.noSoon;
     return el('div', { class: 'cc' }, (y26(c) ? [el('span', { class: 'y26', title: 'Lộ trình 2026 (Prepare)' }, ['2026'])] : []).concat([el('div', { class: 'top tst-first' }, (lite ? [] : testTag(c)).concat([el('div', {}, [el('h3', {}, [c.lop]), el('p', {}, [daysEn(c.days)])])]))])
-      .concat(lite ? [] : soonTag(c), lessons(c, lite), ended(c), (opt && opt.pre) || [], tagOf(c), resBox(c), window.PKC.hs ? [window.PKC.hs(c)] : [], links));   /* PKC.hs: nút 👧 Học sinh, chỉ có ở Văn phòng và Dashboard (office/center.js) */
+      .concat(lite ? [] : soonTag(c), lessons(c, lite), ended(c), (opt && opt.pre) || [], tagOf(c), window.PKC.vd ? [window.PKC.vd(c)] : [], resBox(c), window.PKC.hs ? [window.PKC.hs(c)] : [], links));   /* PKC.hs: nút 👧 Học sinh, chỉ có ở Văn phòng và Dashboard (office/center.js) */
   }
+  /* PKC.vd: nhắc chụp ảnh vinh danh trong ngày bé có lớp (office/vinhdanh.js) */
   function tagOf(c) { var t = window.PKC.tag && window.PKC.tag(c); return t ? [t] : []; }   /* nhãn điểm danh trong ngày: office/phudao.js */
   /* trang lesson plan của cấp độ (nút Lesson plan trên ô lớp ở trang giáo viên và văn phòng); '' = cấp độ chưa có trang */
   var LPW = ['tinykids-a', 'smartkids-a', 'smartkids-b', 'smartkids-c', 'superkids-a', 'superkids-b', 'pre-starters-a', 'pre-starters-b', 'starters-a', 'starters-b', 'starters-c', 'movers-a', 'movers-b', 'movers-c', 'flyers-a', 'flyers-b', 'flyers-c',
@@ -238,7 +239,7 @@
   /* bấm tên lớp trên ô lớp → bảng điểm của lớp */
   /* bấm vào ô lớp (chỗ không phải nút / link) → danh sách học sinh + bảng điểm của lớp */
   document.addEventListener('click', function (e) {
-    if (!e.target.closest || e.target.closest('a,button,select,input,label,dialog,.leg')) return;
+    if (!e.target.closest || e.target.closest('a,button,select,input,label,dialog,.leg,.vd-n')) return;
     var cc = e.target.closest('.cc'), b = cc && cc.querySelector('.res'); if (!b || !b._c) return;
     var c = b._c, r = RES && RES[c.lop];
     if (r || window.PKC.dd) return table(c, r || { s: [], d: [] });
