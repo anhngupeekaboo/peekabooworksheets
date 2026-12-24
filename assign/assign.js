@@ -957,7 +957,7 @@
   /* =================== TEACHER MODE (password) vs STUDENT MODE (public) =================== */
   /* Same teacher password as the Cambridge answer keys (sha-256 below). Students never see
      Giao bài or any 🖨 print button; a teacher unlocks them once per browser. */
-  var GV = 'pk-gv', TK = 'pk-teacher', TH = 'd0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
+  var GV = 'pk-gv', TK = 'pk-teacher', TH = 'b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
   /* Teacher mode lasts only for this tab (sessionStorage): closing the tab or the browser
      asks for the password again. Clear the old remembered flag left by earlier versions. */
   try { LS.removeItem(GV); } catch (e) {}
