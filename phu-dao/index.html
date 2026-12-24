@@ -47,14 +47,16 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   function nho() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch (e) { return []; } }
   function luu(b) { try { localStorage.setItem(LS, JSON.stringify([b].concat(nho().filter(function (x) { return x.id !== b.id; })).slice(0, 3))); } catch (e) {} }
 
-  /* chỉ hiện lịch 1 tuần (Thứ Hai đến Chủ nhật, giờ VN): tuần này; tuần này hết buổi còn chọn được thì sang tuần sau. Buổi con đã đặt ở tuần khác vẫn giữ để đổi, huỷ. */
-  function mot(j) {
-    var g = function (n) { return new Date(Date.now() + 252e5 + n * 864e5); }, t = 7 - (g(0).getUTCDay() || 7), cn = function (n) { return g(t + n).toISOString().slice(0, 10); };
-    var cua = function (s) { return j.toi.some(function (x) { return x.s === s.s; }); }, sau = !j.ngay.some(function (s) { return s.d <= cn(0) && !s.off && !cua(s); }), tu = sau ? cn(0) : '', den = cn(sau ? 7 : 0);
-    j.tuan = 'Lịch tuần ' + (sau ? 'sau' : 'này') + ' (' + dm(cn(sau ? 1 : -6)) + ' đến ' + dm(den) + ')';
-    j.ngay = j.ngay.filter(function (s) { return s.d > tu && s.d <= den || cua(s); }); return j;
+  /* luôn hiện 2 tuần: tuần này và tuần sau (Thứ Hai đến Chủ nhật, giờ VN), sang tuần mới thì tự thêm tuần kế tiếp. 2 tuần này hết buổi còn chọn được thì lùi thêm 1 tuần.
+     Buổi con đã đặt ở tuần khác vẫn giữ để đổi, huỷ. */
+  function dot(j) {
+    var N = 864e5, G = Date.UTC(2026, 11, 21), k = Math.floor((Date.now() + 252e5 - G) / N / 7), ng = function (n) { return new Date(G + n * N).toISOString().slice(0, 10); };
+    var cua = function (s) { return j.toi.some(function (x) { return x.s === s.s; }); }, trong = function (s) { return s.d >= ng(k * 7) && s.d < ng(k * 7 + 14); };
+    if (!j.ngay.some(function (s) { return trong(s) && !s.off && !cua(s); })) k++;
+    j.dot = 'Lịch phụ đạo ' + dm(ng(k * 7)) + ' đến ' + dm(ng(k * 7 + 13));
+    j.ngay = j.ngay.filter(function (s) { return trong(s) || cua(s); }); return j;
   }
-  function lich() { return el('p', { class: 'sm' }, el('strong', {}, I.tuan)); }
+  function lich() { return el('p', { class: 'sm' }, el('strong', {}, I.dot)); }
 
   /* 1. tên con: gõ từ 2 chữ thì hiện vài tên gần nhất, lớp tự có */
   function b1(msg) {
@@ -70,7 +72,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   }
   function mo(k) {
     show(hd('plan', 'Đang mở vé của ' + (k.k || k.n)), el('p', { class: 'sm' }, 'Ba mẹ đợi chút nhé…'));
-    post({ type: 'ph_be', id: k.id }).then(function (j) { BE = { id: k.id, n: j.be.n, k: j.be.k, lop: j.be.lop }; luu(BE); I = mot(j); j.toi.length || j.xong.length && !j.cho.length ? b4() : b2(); }, function (e) { b1(loi(e)); });
+    post({ type: 'ph_be', id: k.id }).then(function (j) { BE = { id: k.id, n: j.be.n, k: j.be.k, lop: j.be.lop }; luu(BE); I = dot(j); j.toi.length || j.xong.length && !j.cho.length ? b4() : b2(); }, function (e) { b1(loi(e)); });
   }
   function cham(n, k) { var d = el('div', { class: 'dots', 'aria-hidden': 'true' }); for (var i = 0; i < n; i++) d.append(el('i', { class: i < k ? 'on' : '' }, i < k ? boo('face') : null)); return d; }
   function test() { return I.test ? el('div', { class: 'bx y' }, [el('strong', {}, ten()), ' có lịch test speaking'].concat(I.test.cd ? [' chủ đề ', el('strong', {}, hoa(I.test.cd))] : [], [' vào ', el('strong', {}, thu(I.test.d).replace('Thứ', 'thứ') + ' ' + dm(I.test.d)), '. Ba mẹ chọn lịch phụ đạo sớm để Peekaboo hỗ trợ con nhé!'])) : null; }
@@ -97,7 +99,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
     var ok = el('button', { class: 'b', type: 'button', on: function () {
       ok.disabled = true; ok.textContent = 'Đang giữ chỗ…'; er.textContent = '';
       post({ type: 'ph_dk', id: BE.id, chon: chon }).then(function (j) {
-        I = mot(j); chon = []; b4(het ? 'Đã hủy lịch phụ đạo' : 'Đã giữ chỗ cho ' + ten() + '!');
+        I = dot(j); chon = []; b4(het ? 'Đã hủy lịch phụ đạo' : 'Đã giữ chỗ cho ' + ten() + '!');
       }, function (e) { ok.disabled = false; ok.textContent = 'Xác nhận'; er.textContent = loi(e); });
     } }, het ? 'Xác nhận hủy' : 'Xác nhận');
     show(hd(het ? 'cry' : 'trophy', het ? 'Hủy lịch của ' + ten() + '?' : 'Vé của ' + ten() + ' đây!'), het ? el('p', { class: 'bx' }, 'Buổi vắng vẫn được giữ, ba mẹ mở lại link này để chọn ngày khác bất cứ lúc nào.') : el('div', { class: 'tk' }, [el('div', {}, [el('strong', { style: 'color:#C23B4E' }, (L.length > 1 ? L.length + ' ' : '') + 'VÉ PHỤ ĐẠO'), el('h2', { style: 'font-size:32px' }, ten()), (BE.k && BE.n !== BE.k ? BE.n + ', ' : '') + 'lớp ' + BE.lop]), el('div', { class: 'ct' }, [el('i'), el('b'), el('i')]),
@@ -121,7 +123,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
     var giuLai = giu().filter(function (s) { return s !== x.s; }), G = el('div', { class: 'gd' }), er = el('p', { class: 'er', role: 'alert' }), coi = function (L) { chon = L; b3(); };
     I.ngay.forEach(function (s) { if (s.s === x.s || giuLai.indexOf(s.s) >= 0 || s.off) return; G.append(el('button', { class: 'dt', type: 'button', on: function () { coi(giuLai.concat([s.s])); } }, [el('span', {}, thu(s.d)), el('b', {}, dm(s.d)), el('span', {}, s.gio), el('span', {}, co(s.gv)), s.p ? el('span', {}, ph(s)) : null])); });
     show(hd('plan', 'Đổi buổi ' + thu(x.d) + ' ' + dm(x.d)), el('p', { class: 'bx' }, G.children.length ? 'Ba mẹ bấm vào ngày mới cho ' + ten() + '.' : 'Chưa có ngày nào khác. Ba mẹ gọi 0888 545 159 nhé.'), G.children.length ? lich() : null, G, er, el('button', { class: 'b w', type: 'button', on: function () {
-      if (giuLai.length) { var b = this; b.disabled = true; post({ type: 'ph_dk', id: BE.id, chon: giuLai }).then(function (j) { I = mot(j); chon = []; b4('Đã hủy buổi ' + dm(x.d)); }, function (e) { b.disabled = false; er.textContent = loi(e); }); } else coi([]);
+      if (giuLai.length) { var b = this; b.disabled = true; post({ type: 'ph_dk', id: BE.id, chon: giuLai }).then(function (j) { I = dot(j); chon = []; b4('Đã hủy buổi ' + dm(x.d)); }, function (e) { b.disabled = false; er.textContent = loi(e); }); } else coi([]);
     } }, 'Hủy buổi này'), el('button', { class: 'b t', type: 'button', on: function () { chon = []; b4(); } }, 'Quay lại'));
   }
   b1();

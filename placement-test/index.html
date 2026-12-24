@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement Test · PEEKABOO</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cambridge/assets/peek.css?v=2">
+<link rel="stylesheet" href="../cambridge/assets/exam.css?v=4">
+<link rel="stylesheet" href="../cambridge/assets/bank.css?v=10">
+<style>
+.ptf{display:grid;gap:10px;max-width:520px;margin-left:auto;margin-right:auto}.ptf h3{margin:0}
+.ptf input{font:600 18px Nunito,sans-serif;padding:12px 14px;border:2px solid #F2E3A6;border-radius:14px}
+.ptf input:focus-visible{outline:3px solid #32469D;outline-offset:1px}
+.pths{font-weight:800;margin:8px 0 0}.pts{font-weight:800;margin:10px 0 0}
+.ptm .ptools,.ptm .fbm,.ptm .fb{display:none!important}
+.endc .res{margin:10px 0}
+</style>
+<script src="../cambridge/assets/peek.js?v=2"></script>
+<script src="../cambridge/assets/exam.js?v=4"></script>
+<script src="../cambridge/assets/bank.js?v=17"></script>
+<script src="tests.js?v=1"></script>
+</head>
+<body>
+<div class="zbar"><a class="gohome" href="../">🏠 Peekaboo</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button></div></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><img src="../theme/boo/face.png" alt="" style="height:30px;margin:-4px 0">PEEKABOO · PLACEMENT TEST</span><h1 id="ttl">Placement Test</h1><p class="sub">Listening · Reading &amp; Writing</p></div></div></header>
+<main class="wrap"><div id="app"><section class="card">Loading…</section></div>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">Compiled &amp; Designed by PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · 0888 545 159</p>
+</main></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), l = q.get('l'), d = +q.get('d'), t = window.PKPT && PKPT.test(l, d);
+  if (!t) { document.getElementById('app').innerHTML = '<section class="card">Không tìm thấy đề. Hỏi lại cô nhé.</section>'; return; }
+  BANK.app({ vault: '../cambridge/bank/' + l + '/', test: t, title: 'Placement Test', pt: true, level: l, no: d, inDe: q.get('in') === '1', assets: '../cambridge/assets/' });
+})();
+</script>
+</body>
+</html>

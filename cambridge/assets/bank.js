@@ -613,6 +613,89 @@ async function present(app){
  B.cleanup=()=>{end.cleanup();document.removeEventListener('keydown',key);document.body.classList.remove('pres');ctxs.forEach(c=>{c.tm.stop();c.au&&c.au.pause()})};
  go(0)}
 
+/* ---------------- Placement Test (opt.pt) ----------------
+ Một trang làm hết Listening rồi Reading & Writing, nộp một lần. Không hiện đáp án.
+ Nộp: chấm từng part, phân loại lỗi, chấm Writing tự động (LanguageTool) rồi gửi về Apps Script (type 'pt_gui'). */
+const PT_EP='https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+/* part nào tính là Writing theo cấp độ (còn lại: L = Listening, R = Reading) */
+const PT_W={starters:['R3','R5'],movers:['R6'],flyers:['R6','R7'],ket:['R6','R7'],pet:['R7','R8']};
+const PT_CAT={tickx:'Từ vựng',yesno:'Từ vựng',defs:'Từ vựng',spell:'Chính tả',story:'Đọc hiểu & từ vựng',cloze:'Ngữ pháp & từ vựng',abc:'Giao tiếp – hội thoại',dialogue:'Giao tiếp – hội thoại',sentences:'Đọc hiểu',lookwrite:'Đọc hiểu & viết câu trả lời',mcq:'Đọc hiểu',pmatch:'Đọc hiểu',match:'Đọc hiểu'};
+const LT_CAT={TYPOS:'Chính tả',GRAMMAR:'Ngữ pháp',PUNCTUATION:'Dấu câu',CASING:'Viết hoa',CONFUSED_WORDS:'Dùng từ',COLLOCATIONS:'Dùng từ',SEMANTICS:'Dùng từ',REDUNDANCY:'Văn phong',STYLE:'Văn phong',TYPOGRAPHY:'Dấu câu'};
+function lev(a,b){a=a.toLowerCase();b=b.toLowerCase();const m=a.length,n=b.length;let d=Array.from({length:n+1},(_,j)=>j);
+ for(let i=1;i<=m;i++){let p=d[0];d[0]=i;for(let j=1;j<=n;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[n]}
+function ptAns(it){const v=[...it.el.querySelectorAll('input,select,textarea')].map(x=>x.value.trim()).filter(Boolean);
+ if(v.length)return{t:v.join(' / '),typed:it.el.querySelector('input[type=text],input:not([type])')?v.join(' '):''};
+ const b=[...it.el.querySelectorAll('[aria-pressed=true]')].map(x=>(x.dataset.v||x.textContent).trim());return{t:b.join(' / '),typed:''}}
+function ptKey(it){const k=it.fb&&it.fb.querySelector('.k');return k?k.textContent.replace(/^✔\s*Answer:\s*/,'').trim():''}
+async function ltCheck(text){
+ const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+ try{const r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',body:new URLSearchParams({text,language:'en-GB'}),signal:ctl.signal});
+  const j=await r.json();return j.matches.map(m=>({cat:LT_CAT[m.rule.category.id]||'Khác',msg:m.message,bad:text.substr(m.offset,m.length),fix:(m.replacements[0]||{}).value||''}))}
+ finally{clearTimeout(tm)}}
+async function ptView(app){
+ const lv=OPT.level,SK='pt-hs';document.body.classList.add('ptm');
+ let hs=null;try{hs=JSON.parse(sessionStorage.getItem(SK))}catch(e){}
+ const top=h('section',{class:'card hero'},h('h2',{},h('img',{src:BOO+'trophy.png',class:'mh',alt:''}),'Placement Test · '+T.title.replace(/·\s*Mock Test\s*\d+/,'· Đề '+OPT.no)),
+  h('p',{class:'sub'},'Làm lần lượt Listening rồi Reading & Writing. Làm xong bấm Nộp bài ở cuối trang. Bài chỉ nộp được một lần.'));
+ app.append(top);
+ const dl=h('button',{type:'button',class:'dlb'},'🖨 In đề (PDF)');
+ dl.onclick=async()=>{dl.disabled=true;try{const u=await url(T.files.exam);const a=h('a',{href:u,download:'Placement-'+lv+'-de-'+OPT.no+'.pdf'});document.body.append(a);a.click();a.remove()}catch(e){PK.toast('Không tải được file')}dl.disabled=false};
+ top.append(h('div',{class:'dls'},dl));
+ if(OPT.inDe){dl.click();top.append(h('p',{class:'pths'},'Đề đang tải về. Bấm nút In đề nếu chưa thấy file.'));return}
+ if(!hs||!hs.name){
+  const nm=h('input',{type:'text',placeholder:'Họ và tên học sinh',autocomplete:'off'}),ag=h('input',{type:'text',inputmode:'numeric',placeholder:'Tuổi',autocomplete:'off'}),ph=h('input',{type:'text',inputmode:'tel',placeholder:'SĐT phụ huynh (không bắt buộc)',autocomplete:'off'});
+  const er=h('p',{class:'err'}),b=h('button',{type:'button',class:'btn'},'Bắt đầu làm bài');
+  const f=h('section',{class:'card ptf'},h('h3',{},'Thông tin học sinh'),nm,ag,ph,b,er);app.append(f);nm.focus();
+  await new Promise(ok=>{b.onclick=()=>{if(nm.value.trim().length<2){er.textContent='Con nhập họ và tên nhé.';nm.focus();return}
+   hs={name:nm.value.trim(),age:ag.value.trim(),phone:ph.value.trim()};sessionStorage.setItem(SK,JSON.stringify(hs));f.remove();ok()}});
+ }
+ top.append(h('p',{class:'pths'},'👤 '+hs.name+(hs.age?' · '+hs.age+' tuổi':'')));
+ const mount=h('div',{});app.append(mount);
+ const ctxs=[];for(const p of T.parts){const c=await partCard(p,'pt',mount);c.card.querySelectorAll('.model,.wr .btn.ghost').forEach(x=>x.remove());ctxs.push(c)}
+ const all=[];ctxs.forEach(c=>c.items.forEach(it=>{it.ctx=c;all.push(it)}));
+ const end=h('section',{class:'card endc'},h('h2',{},'🏁 Nộp bài'));app.append(end);
+ const sb=h('button',{type:'button',class:'btn'},'✔ Nộp bài');const st=h('p',{class:'pts'});end.append(sb,st);
+ sb.onclick=async()=>{
+  const blank=all.filter(i=>!i.answered()).length;
+  if(!confirm((blank?blank+' câu chưa làm. ':'')+'Nộp bài? Nộp rồi thì không sửa được nữa.'))return;
+  sb.disabled=true;st.textContent='Đang chấm bài…';
+  const W=PT_W[lv]||[],sec=c=>c.p.code[0]==='L'?'L':W.indexOf(c.p.code)>=0?'W':'R';
+  const parts=[],wrong=[],cats={},S={L:[0,0],R:[0,0],W:[0,0]};
+  ctxs.forEach(c=>{const s=sec(c);let ok=0;
+   c.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.lock(true);if(it.ok){ok++;return}
+    const a=ptAns(it),k=ptKey(it);let cat=c.p.code[0]==='L'?(c.p.type==='form'?'Nghe – ghi tên, số, chính tả':'Nghe hiểu chi tiết'):(PT_CAT[c.p.type]||'Đọc hiểu');
+    if(!a.t)cat='Bỏ trống';else if(a.typed&&k&&k.split(/\s*\/\s*/).some(x=>x.length>2&&lev(a.typed,x)<=2))cat='Chính tả';
+    cats[cat]=(cats[cat]||0)+1;wrong.push({p:c.p.code,no:it.no,a:a.t.slice(0,80),k:k.slice(0,80),cat})});
+   if(c.items.length){S[s][0]+=ok;S[s][1]+=c.items.length}
+   parts.push({p:c.p.code,n:c.p.paper+' '+c.p.name,s,c:ok,t:c.items.length})});
+  /* Writing (bài viết đoạn văn) */
+  const wr=[];
+  for(const c of ctxs.filter(c=>c.p.type==='write')){const ta=c.card.querySelector('textarea');const tx=(ta&&ta.value||'').trim();ta&&(ta.disabled=true);
+   const n=(tx.match(/\S+/g)||[]).length,min=c.p.min||20;let errs=null;
+   if(n){try{errs=await ltCheck(tx)}catch(e){errs=null}}
+   const e=errs?errs.filter(x=>x.cat!=='Văn phong').length:0;
+   const pc=!n?0:errs?Math.round(100*(.4*Math.min(1,n/min)+.6*Math.max(0,1-e/Math.max(1,n/8)))):null;
+   (errs||[]).forEach(x=>{cats[x.cat]=(cats[x.cat]||0)+1});
+   wr.push({p:c.p.code,n:c.p.paper+' '+c.p.name,text:tx.slice(0,3000),words:n,min,pct:pc,errs:(errs||[]).slice(0,40),auto:!!errs||!n})}
+  const pct=a=>a[1]?Math.round(100*a[0]/a[1]):null;
+  const wp=[];if(S.W[1])wp.push(pct(S.W));wr.forEach(w=>{if(w.pct!=null)wp.push(w.pct)});
+  const R={L:pct(S.L),R:pct(S.R),W:wp.length?Math.round(wp.reduce((x,y)=>x+y,0)/wp.length):null};
+  const sk=[R.L,R.R,R.W].filter(x=>x!=null),tot=sk.length?Math.round(sk.reduce((x,y)=>x+y,0)/sk.length):0;
+  const rep={type:'pt_gui',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:hs.name,age:hs.age,phone:hs.phone,level:lv,de:OPT.no,test:OPT.test,
+   S,pct:R,tot,parts,wrong,cats,wr,url:location.origin+location.pathname};
+  /* kết quả cho học sinh */
+  const row=(n,a,p)=>'<tr><td>'+n+'</td><td><b>'+a+'</b></td><td>'+(p==null?'–':p+'%')+'</td></tr>';
+  end.innerHTML='<h2>🎉 Con đã nộp bài!</h2><div class="sumhd"><img src="'+BOO+(tot>=80?'cheer':tot>=50?'wink':'fighting')+'.png"><b>'+tot+'%</b> '+esc(hs.name)+'</div>'+
+   '<table class="res"><tr><th>Kỹ năng</th><th>Đúng</th><th>%</th></tr>'+(S.L[1]?row('🎧 Listening',S.L[0]+'/'+S.L[1],R.L):'')+(S.R[1]?row('📖 Reading',S.R[0]+'/'+S.R[1],R.R):'')+
+   (R.W!=null?row('✍️ Writing',(S.W[1]?S.W[0]+'/'+S.W[1]:'')+(wr.length?(S.W[1]?' + ':'')+wr.length+' bài viết':''),R.W):'')+'</table>'+
+   '<table class="res"><tr><th>Part</th><th>Đúng</th></tr>'+parts.filter(p=>p.t).map(p=>'<tr><td>'+esc(p.n)+'</td><td><b>'+p.c+'/'+p.t+'</b></td></tr>').join('')+'</table>'+
+   '<p class="pts">Đang gửi kết quả về văn phòng…</p>';
+  end.scrollIntoView({behavior:'smooth'});
+  const ps=end.querySelector('.pts'),body=JSON.stringify(rep);
+  const send=()=>fetch(OPT.ep||PT_EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<6e4});
+  try{await send()}catch(e){try{await new Promise(r=>setTimeout(r,2500));await send()}catch(e2){ps.textContent='⚠️ Chưa gửi được kết quả. Con giữ nguyên trang này và báo cô nhé.';return}}
+  ps.textContent='✅ Đã gửi kết quả về văn phòng. Cô sẽ báo kết quả cho ba mẹ.';sessionStorage.removeItem(SK)};
+}
 /* ---------------- lock + router ---------------- */
 function lockView(app,done){
  const inp=h('input',{type:'password',placeholder:'Class password',autocomplete:'current-password'});const err=h('p',{class:'err'});
@@ -631,7 +714,8 @@ async function route(){
 B.app=async(opt)=>{
  OPT=opt;OPT.assets=opt.assets||'../../../assets/';BASE=opt.test+'/';V=new EX.Vault(opt.vault);
  const app=$('#app');
- const start=async()=>{T=await V.json(BASE+'test.json');document.title=T.title+' · PEEKABOO';const t=$('#ttl');if(t)t.textContent=T.title;window.addEventListener('hashchange',route);route()};
- try{if(await V.init())start();else{app.innerHTML='';lockView(app,start)}}
+ const start=async()=>{T=await V.json(BASE+'test.json');document.title=T.title+' · PEEKABOO';const t=$('#ttl');if(t)t.textContent=T.title;if(opt.pt){app.innerHTML='';try{await ptView(app)}catch(e){console.error(e);app.append(h('section',{class:'card'},'Could not load the test: '+e.message))}return}window.addEventListener('hashchange',route);route()};
+ const hk=(location.hash.match(/[#&]k=([^&]+)/)||[])[1];if(hk)history.replaceState(null,'',location.pathname+location.search);
+ try{let ok=await V.init();if(!ok&&hk){try{await V.unlock(decodeURIComponent(hk));ok=true}catch(e){}}if(ok)start();else{app.innerHTML='';lockView(app,start)}}
  catch(e){app.innerHTML='';app.append(h('section',{class:'card'},'Could not load the test data.'))}};
 })();
