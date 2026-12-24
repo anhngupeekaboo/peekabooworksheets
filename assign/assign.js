@@ -458,8 +458,8 @@
     if (!full) {
       var rest = lessons().filter(function (l) { return !doneMap()[l.p] && l.p !== norm(location.href); }), nx = rest[0];
       var st = [snapStep];
-      if (nextEl) st.push({ node: nextEl, boo: 'mega', say: rest.length ? 'Còn ' + rest.length + ' bài nữa thôi!' : 'Báo cho cô biết nào!' });
-      else if (nextEl !== null && A && nx) st.push({ t: 'Bài tiếp theo ➜', href: nx.p, c: '#17874f', boo: 'mega', say: 'Còn ' + rest.length + ' bài nữa thôi!' });
+      if (nextEl) st.push({ node: nextEl, boo: 'cheer', say: rest.length ? 'Còn ' + rest.length + ' bài nữa thôi!' : 'Báo cho cô biết nào!' });
+      else if (nextEl !== null && A && nx) st.push({ t: 'Bài tiếp theo ➜', href: nx.p, c: '#17874f', boo: 'cheer', say: 'Còn ' + rest.length + ' bài nữa thôi!' });
       box.appendChild(guide(st, { boo: 'love', say: 'Đã lưu ảnh rồi. Con giỏi lắm!' }));
       return box;
     }
