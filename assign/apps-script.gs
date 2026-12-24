@@ -248,6 +248,23 @@ function login_(d) {
   var photo = ''; try { photo = photoOf_(gv); } catch (e) {}
   return { ok: true, gv: gv, classes: list, photo: photo };
 }
+/* ===== Khoá trang lesson plan =====
+   Trang lesson-plan/ trên web là bản mã hoá (tools/lp_lock.py). Đăng nhập đúng thì trả chìa khoá của đúng trang đó:
+   Tổng mở mọi trang, Văn phòng mọi trang trừ danh sách (index), giáo viên chỉ các cấp độ mình đang dạy.
+   Trên GitHub để LP_KHOA = null vì kho code ai cũng xem được; khoá gốc nằm trong bản dán, ghi vào Script Properties một lần. */
+var LP_KHOA = null;
+function lpGoc_() { var P = PropertiesService.getScriptProperties(), k = P.getProperty('LP_KHOA'); if (LP_KHOA && k !== LP_KHOA) { P.setProperty('LP_KHOA', LP_KHOA); k = LP_KHOA; } return k; }
+function lpSlug_(lop) { return levelOfClass_(lop).toLowerCase().replace(/\s+/g, '-'); }
+function lpKey_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), s = String(d.trang || ''), vai = CENTER_ROLES[gv], goc = lpGoc_();
+  if (!/^[a-z0-9-]{3,40}$/.test(s)) return { ok: false, error: 'Không có trang này.' };
+  if (!goc) return { ok: false, error: 'Lesson plan chưa sẵn sàng. Thử lại sau nhé.' };
+  /* lộ trình cũ có đuôi -24, -2026: cùng cấp độ với lớp */
+  var cap = s.replace(/-(24|2026)$/, ''), duoc = vai === 'admin' || (s !== 'index' && (vai || classList_(45).classes.some(function (c) { return c.gv === gv && lpSlug_(c.lop) === cap; })));
+  if (!duoc) return { ok: false, khong: 1, error: 'Lesson plan này không thuộc lớp của bạn.' };
+  return { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature(s, goc)) };
+}
 /* ===== Hạn phiếu nhận xét khi lớp kết khoá =====
    Lớp kết khoá (buổi cuối trong lịch dạy) → cô có 7 ngày hoàn thành phiếu nhận xét, bấm "Hoàn thành" trên trang giáo viên.
    Văn phòng / Dashboard thấy thông báo, bấm "Xác nhận" thì dòng được ghi vào file "BÁO CÁO GIÁO VIÊN 2027"
@@ -628,6 +645,7 @@ function doPost(e) {
   if (d.xem) { var xl = xemMo_(d); if (xl) return json_({ ok: false, error: xl }); }
   if (d.type === 'login') return json_(login_(d));
   if (d.type === 'pw_change') return json_(pwChange_(d));
+  if (d.type === 'lp_key') return json_(lpKey_(d));
   if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));
   if (d.type === 'vid_save') return json_(vidSave_(d));

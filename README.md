@@ -17,6 +17,15 @@ alone, so exercises work as before.
   (database from skypediacode/english-vietnamese-dictionary, CC BY-SA 4.0;
   see `lookup/LICENSE.md`).
 
+## Lesson plan đã khoá
+
+Kho này công khai, nên `lesson-plan/*.html` chỉ là **bản mã hoá**: đăng nhập đúng thì Apps Script (`lp_key`) mới trả chìa khoá của trang (`assign/lpk.js`).
+Giáo viên chỉ mở được cấp độ đang dạy, trang danh sách chỉ tài khoản Tổng mở được.
+
+- **Không sửa tay `lesson-plan/*.html` và không đưa nội dung lesson plan vào kho.** Bản gốc ở `/mnt/project-files/lesson-plan-src/` (`pages/`, `plans.json`, `plan_2026.txt`, `plan_bosung.txt`).
+- Sửa bản gốc (hoặc chạy `lpweb.py`, `lpweb_extra.py`) rồi chạy `python3 tools/lp_lock.py`; kiểm tra bằng `python3 tools/lp_lock.py --check`.
+- `LP_KHOA` trong `assign/apps-script.gs` phải để `null`.
+
 ## Theme lesson plan
 
 Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tập `kids/` và `superkids/`.

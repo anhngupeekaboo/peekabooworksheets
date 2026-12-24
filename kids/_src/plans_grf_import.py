@@ -1,4 +1,4 @@
-"""Lesson plan gốc của GRF Starters, GRF Movers, GRF Flyers, Flyers C (file .xlsx tải từ Google Sheets) → kids/_src/plans.json.
+"""Lesson plan gốc của GRF Starters, GRF Movers, GRF Flyers, Flyers C (file .xlsx tải từ Google Sheets) → lesson-plan-src/plans.json.
 Chỉ lấy nội dung dạy: buổi, bài, trang sách, từ vựng, ngữ pháp. Link, mật khẩu, tài khoản bị bỏ (repo công khai);
 bài online, video mẫu và Mock Test do lpweb_extra.py / mock.py gắn.
 Chạy: python3 kids/_src/plans_grf_import.py grf-movers-a=duong/dan/a.xlsx flyers-c=... (cấp không nêu thì giữ nguyên)"""
