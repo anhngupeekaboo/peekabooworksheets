@@ -2,96 +2,93 @@
    PKHD.mount(root, 'tong' | 'van-phong' | 'giao-vien'): vẽ các trang của tài khoản đó
    PKHD.nav(wb): nút ❓ Hướng dẫn trên thanh menu Văn phòng
    S: mỗi trang là [tên, [[tên nhóm, [các việc]], …]]
-   Mỗi việc: [mascot theme/boo, tên việc, [các bước], ngày thêm (không bắt buộc)]; **chữ** = tên nút trên web, nên gọi theo tên mục, không tả vị trí trên menu
+   Mỗi việc: [mascot theme/boo, tên việc, [các bước ngắn, tối đa 3], ngày thêm (không bắt buộc)]; **chữ** = tên nút trên web, nên gọi theo tên mục, không tả vị trí trên menu
    Việc có ngày thêm thì hiện nhãn "Mới" trong MOI ngày */
 (function () {
   var S = {
     db: ['📊 Dashboard', [
       ['Xem nhanh', [
-        ['center', 'Xem nhanh cả trung tâm', ['Mở **🏠 Tổng quan**.', 'Bấm 4 ô màu để xem chi tiết: lớp hôm nay, lớp chưa điểm danh, bé vắng, bé chờ phụ đạo.', 'Đổi ngày để xem lớp ngày khác.']],
-        ['mega', 'Xem ai vừa sửa gì', ['Bấm chuông **🔔** góc phải.', 'Xem tên bé, người sửa và giờ sửa.']],
-        ['stars', 'Xem điểm mọi lớp', ['Mở **📊 Kết quả**, bấm tên lớp.', 'Bấm **👧 Tất cả học sinh** để tìm một bé hoặc xem bé nào thiếu nhiều bài.', 'Bấm tên bé để xem từng bài.'], '2026-12-25'],
-        ['laptop', 'Xem màn hình của giáo viên', ['Mở **👩‍🏫 Giáo viên**, bấm tên cô.', 'Bạn thấy đúng trang của cô. Chỉ xem, không lưu thay đổi.', 'Bấm lại tên cô để về màn hình đầu.'], '2026-12-25']
+        ['center', 'Xem cả trung tâm', ['Mở **🏠 Tổng quan**.', 'Bấm ô màu để xem chi tiết.']],
+        ['mega', 'Xem ai vừa sửa gì', ['Bấm chuông **🔔**.']],
+        ['stars', 'Xem điểm mọi lớp', ['Mở **📊 Kết quả**, bấm tên lớp.', 'Tìm một bé: **👧 Tất cả học sinh**.'], '2026-12-25'],
+        ['laptop', 'Xem màn hình giáo viên', ['Mở **👩‍🏫 Giáo viên**, bấm tên cô.', 'Chỉ xem, không sửa được.'], '2026-12-25']
       ]],
       ['Lịch và lớp', [
-        ['plan', 'Cho lớp nghỉ, đổi lịch', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Bấm **OFF** hoặc sửa rồi **Lưu**.', 'Nghỉ nhiều lớp: **Giáo viên OFF** hoặc **Trung tâm OFF**.']],
-        ['plan', 'Đổi ngày bắt đầu, thêm phụ đạo', ['Mở **📅 Lịch dạy**, bấm vào lớp, bấm **Đổi ngày bắt đầu**.', 'Phụ đạo: bấm **＋ Lớp phụ đạo**, chọn cô, ca, lương.', 'Bấm **＋ Thêm TA** cho từng trợ giảng.']],
-        ['tick', 'Chốt ca văn phòng', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Mọi người chọn xong, máy tự gửi Gmail báo bạn. Xem lại, sửa nếu cần.', 'Bấm **🔒 Chốt lịch**.']],
-        ['trophy', 'Kết khoá, lên cấp cả lớp', ['Mở **📋 Danh sách lớp**, tìm lớp.', 'Bấm **🏁 Kết khoá** hoặc **⬆️ Lên cấp độ mới**.', 'Kiểm tra rồi bấm nút **Xác nhận**.']]
+        ['plan', 'Cho lớp nghỉ, đổi lịch', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Bấm **OFF**, hoặc sửa rồi **Lưu**.', 'Nghỉ nhiều lớp: **Trung tâm OFF**.']],
+        ['day', 'Đổi ngày bắt đầu', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Bấm **📅 Đổi ngày bắt đầu**.']],
+        ['starters', 'Thêm lớp phụ đạo', ['Mở **📅 Lịch dạy**.', 'Bấm **＋ Lớp phụ đạo**, chọn cô, ca, lương.', 'Có trợ giảng: **＋ Thêm TA**.']],
+        ['tick', 'Chốt ca văn phòng', ['Mở **🕘 Lịch văn phòng**.', 'Bấm **🗓 Chọn ca tuần**, xem lại.', 'Bấm **🔒 Chốt lịch**.']],
+        ['trophy', 'Kết khoá, lên cấp cả lớp', ['Mở **📋 Danh sách lớp**, bấm lớp.', 'Bấm **🏁 Kết khoá** hoặc **⬆️ Lên cấp độ mới**.']]
       ]],
       ['Tiền và báo cáo', [
-        ['write', 'Ghi khoản thu, khoản chi', ['Mở **💸 Thu - Chi**, chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền nội dung, số tiền, bấm **Dán vào sổ**.', 'Tổng thu, tổng chi của tháng ở đầu trang. Lương xem ở **🔒 Doanh thu**.'], '2026-12-25'],
-        ['ket', 'Doanh thu, tính lương', ['Mở **🔒 Doanh thu** hoặc **🔒 Tính lương**.', 'Nhập mã riêng, bấm **Mở**.', 'Doanh thu: chọn 1 trong 3 kiểu xem, hoặc **So sánh năm**.', 'In lương: bấm **🖨 Phiếu lương**.']],
-        ['report', 'Báo cáo giáo viên', ['Mở **📋 Báo cáo GV**, bấm vào ô để xem chi tiết.', 'Bấm tên cô, chọn tháng, sửa rồi bấm **Done**. Trang của cô tự đổi theo.', 'Cô phản hồi: xem ở cuối trang, trả lời rồi bấm **Đã xử lý**.']]
+        ['write', 'Ghi thu, chi', ['Mở **💸 Thu - Chi**.', 'Chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền rồi bấm **Dán vào sổ**.'], '2026-12-25'],
+        ['ket', 'Doanh thu, tính lương', ['Mở **🔒 Doanh thu** hoặc **🔒 Tính lương**.', 'Nhập mã, bấm **Mở**.', 'In lương: **🖨 Phiếu lương**.']],
+        ['report', 'Báo cáo giáo viên', ['Mở **📋 Báo cáo GV**, bấm tên cô.', 'Sửa rồi bấm **Done**.', 'Trả lời phản hồi: **Đã xử lý**.']]
       ]]
     ]],
     vp: ['🏢 Văn phòng', [
-      ['Nhập thông tin học sinh', [
-        ['cute', 'Thêm học sinh mới', ['Mở **👧 Học sinh**, bấm **➕ Thêm học sinh mới**. Hoặc bấm **👧 Học sinh** ở ô lớp để thêm thẳng vào lớp đó.', 'Chọn **Lớp**, nhập **Họ và tên**. Hai ô này bắt buộc.', 'Nhập thêm tên tiếng Anh, ngày sinh, phụ huynh, số điện thoại, địa chỉ, ghi chú.', 'Chọn **người sửa**, bấm **Thêm học sinh**. Học phí và sách tự điền theo lớp.'], '2026-12-25'],
-        ['write', 'Sửa thông tin học sinh', ['Mở **👧 Học sinh**, tìm theo tên, số điện thoại hoặc lớp, bấm vào thẻ của bé.', 'Bấm **✏️ Sửa thông tin**, sửa ô cần đổi.', 'Chọn **người sửa**, bấm **Lưu**.', 'Đổi tên bé thì học phí, điểm danh, bài tập và phiếu cũ tự đổi theo.'], '2026-12-25'],
-        ['pairs', 'Xem hồ sơ của một bé', ['Mở **👧 Học sinh**, bấm vào thẻ của bé.', 'Thẻ có thông tin, học phí, điểm danh, bài tập về nhà và phiếu nhận xét.', 'Bấm **📞** để gọi phụ huynh.'], '2026-12-25'],
-        ['match', 'Chuyển lớp, nghỉ học, lên cấp', ['Mở **👧 Học sinh**, tìm bé, bấm vào thẻ.', 'Bấm **🔁 Chuyển lớp**, **⏸️ Nghỉ học** hoặc **⬆️ Lên cấp độ mới**.', 'Nghỉ học thì ghi lý do. Chọn **người sửa** rồi xác nhận.', 'Bé quay lại thì bấm **▶️ Học lại**.']]
-      ]],
-      ['Vinh danh và góp ý', [
-        ['trophy', 'Ghi vinh danh học sinh', ['Mở **👧 Học sinh**, bấm vào thẻ của bé, bấm **🏆 Vinh danh**.', 'Bấm một thành tích gợi ý, ví dụ Cambridge Movers 15 khiên, hoặc tự gõ.', 'Chọn ngày nhận giải (không bắt buộc), **người sửa**, rồi bấm **Lưu**.', 'Giáo viên của lớp nhận thông báo. Thành tích tự vào **Học sinh đạt giải** của Báo cáo giáo viên.'], '2026-12-25'],
-        ['camera', 'Chụp ảnh vinh danh', ['Ngày bé có lớp, ô lớp hiện **📸 Chụp ảnh vinh danh cho bé**.', 'Chụp xong bấm **Đã chụp**. Bấm nhầm thì bấm **Chưa chụp**.', 'Ghi sai thành tích: mở thẻ của bé, phần **🏆 Vinh danh**, bấm **Xoá** rồi ghi lại.'], '2026-12-25'],
-        ['chat', 'Chuyển góp ý của phụ huynh', ['Bấm chuông **🔔**, xem phần **💌 Góp ý của phụ huynh**.', 'Bấm **Gửi giáo viên**, sửa lời nếu cần rồi gửi.', 'Cô trả lời thì chuông báo lại.']]
+      ['Học sinh', [
+        ['cute', 'Thêm học sinh mới', ['Mở **👧 Học sinh**, bấm **➕ Thêm học sinh mới**.', 'Chọn lớp, nhập thông tin.', 'Bấm **Thêm học sinh**.'], '2026-12-25'],
+        ['write', 'Sửa thông tin', ['Mở **👧 Học sinh**, bấm vào thẻ của bé.', 'Bấm **✏️ Sửa thông tin**, rồi **Lưu**.'], '2026-12-25'],
+        ['match', 'Chuyển lớp, nghỉ học', ['Bấm vào thẻ của bé.', 'Bấm **🔁 Chuyển lớp** hoặc **⏸️ Nghỉ học**.', 'Xác nhận.']],
+        ['trophy', 'Vinh danh học sinh', ['Bấm vào thẻ của bé, bấm **🏆 Vinh danh**.', 'Chọn thành tích, bấm **Lưu**.', 'Chụp ảnh xong: **Đã chụp** ở ô lớp.'], '2026-12-25']
       ]],
       ['Điểm danh, phụ đạo', [
-        ['day', 'Điểm danh', ['Ở ô lớp, bấm **📊 Xem kết quả**, rồi bấm **Điểm danh**.', 'Bé nào vắng thì bấm **Vắng**.', 'Bấm **Lưu điểm danh**. Bé vắng tự vào danh sách chờ phụ đạo.'], '2026-12-25'],
-        ['starters', 'Xếp lịch phụ đạo', ['Mở **🎟 Phụ đạo**, bấm **Copy link cho phụ huynh**, gửi Zalo.', 'Ba mẹ tự chọn buổi trong lịch 2 tuần.', 'Ba mẹ gọi điện: tìm bé trong bảng, bấm **Nhập buổi**, chọn buổi rồi **Lưu**.', 'Có ô **Cần xác nhận tên** thì bấm **Đúng bé này**, hoặc **Nhập lại**.'], '2026-12-25']
+        ['day', 'Điểm danh', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Bấm **Điểm danh**, chọn bé **Vắng**.', 'Bấm **Lưu điểm danh**.'], '2026-12-25'],
+        ['starters', 'Xếp lịch phụ đạo', ['Mở **🎟 Phụ đạo**.', 'Bấm **Copy link cho phụ huynh**, gửi Zalo.', 'Xếp giúp ba mẹ: **Nhập buổi**.'], '2026-12-25']
       ]],
-      ['Thu tiền', [
-        ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm ô lớp.', '**💬 Nhắc**: chép tin nhắn cho phụ huynh, gửi Zalo xong bấm **✅ Đã gửi, ghi lại**.', '**➕ Thu**: ghi số tiền, ngày thu, số hoá đơn, chọn **Người nhập hoá đơn**, bấm **Ghi vào KHOAN THU**.', 'Khoản vừa ghi hiện trên cùng ở **✅ Mới thu**. Bấm tên bé để xem lại.'], '2026-12-25'],
-        ['ket', 'Thu theo tháng, giảm giá', ['Mở thẻ của bé, xem phần **💰 Học phí & sách**.', 'Bấm chế độ thu, chọn **📆 Thu theo tháng**, chọn số tháng và ngày thu kỳ đầu, rồi **Lưu**.', 'Giảm giá hoặc sửa số tiền: bấm **✏️ Sửa**, điền số rồi **Lưu**.', 'Lớp đã kết khoá mà còn thiếu tiền: xem ở **🕓 Khoá cũ còn nợ**.'], '2026-12-25'],
-        ['write', 'Ghi khoản thu, khoản chi', ['Mở **💸 Thu - Chi**, chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền nội dung, số tiền. Học phí thì ghi ở **💰 Thu Học Phí**.', 'Chọn **người ghi**, bấm **Dán vào sổ**. Ghi sai thì bấm **✏️**.', 'Khoản chi ghi xong thì ẩn số tiền, chỉ Dashboard xem được.'], '2026-12-25']
+      ['Học phí, thu chi', [
+        ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm lớp.', 'Nhắc phụ huynh: **💬 Nhắc**.', 'Ghi tiền: **➕ Thu**.'], '2026-12-25'],
+        ['ket', 'Thu theo tháng, giảm giá', ['Bấm vào thẻ của bé, xem **💰 Học phí & sách**.', 'Bấm chế độ thu, chọn **📆 Thu theo tháng**.', 'Giảm giá: **✏️ Sửa**.'], '2026-12-25'],
+        ['write', 'Ghi thu, chi', ['Mở **💸 Thu - Chi**.', 'Chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền rồi bấm **Dán vào sổ**.'], '2026-12-25']
       ]],
-      ['Bài tập, đề và tài liệu', [
-        ['mail', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào nhóm Zalo của lớp.']],
-        ['quiz', 'Cho bé mới làm Placement Test', ['Mở **📝 Đề kiểm tra**, tìm cấp độ và đề.', 'Làm ở nhà: bấm **📤 Giao bài** để chép link, dán vào Zalo. Làm trên giấy: bấm **🖨 In đề**.', 'Bé nộp xong, xem ở **📊 Kết quả Placement Test**. Chấm lại Writing, ghi chú xếp lớp rồi bấm **💾 Lưu**.', 'Test Speaking: tải **Phiếu chấm**, **Câu hỏi test** và **Tranh** cũng ở mục này.'], '2026-12-25'],
-        ['tick', 'Mở đề Mock test, nhận điểm', ['Mở **📝 Đề kiểm tra**, chọn cấp độ ở phần **Mock test**.', 'Cô gửi điểm thì trang các lớp hiện **📝 Kết quả Mock test mới**.', 'Xem điểm, chọn **người nhận**, bấm **✓ Đã nhận kết quả**.'], '2026-12-25'],
-        ['stars', 'Xem kết quả, bài viết', ['Mở **📊 Kết quả**, bấm tên lớp, hoặc **👧 Tất cả học sinh** để tìm một bé.', 'Mở **✍️ Bài viết** để xem bài nào chưa chữa.'], '2026-12-25'],
-        ['read', 'Lấy sách, audio, tài liệu', ['Mở **📚 Tài liệu giảng dạy**, tìm cấp độ.', 'Bấm **📂 Mở thư mục** để vào Drive, hoặc bấm tên sách.', 'Sách Kids chỉ xem, tài liệu khác tải về được.'], '2026-12-25'],
-        ['mega', 'Gửi link Cambridge, tự học', ['Bấm **🎓 Cambridge practice** hoặc **🏡 Self-study at home**.', 'Bảng hiện mã QR và poster. Tải về gửi phụ huynh, hoặc in ra dán ở lớp.']]
+      ['Kết khoá, phiếu', [
+        ['mail', 'Gửi kết khoá: nhóm lớp', ['Mở **📋 Danh sách lớp**, bấm lớp, bấm **📣 Phiếu kết khoá**.', 'Chép tin nhắn, tải ảnh, gửi Zalo.', 'Bấm **✓ Đã gửi nhóm lớp**.'], '2026-12-25'],
+        ['hearteyes', 'Gửi kết khoá: phụ huynh', ['Trong **📣 Phiếu kết khoá**, mở **Riêng phụ huynh**.', 'Bấm tên bé cần gửi, chép tin nhắn của bé.', 'Bấm **✓ Đã gửi, sang bé tiếp**.'], '2026-12-25'],
+        ['pairs', 'Xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm**.', 'Bấm **Xem phiếu**.', 'Bấm **Đủ rồi, xác nhận** hoặc **Còn thiếu, báo cô**.'], '2026-12-25'],
+        ['report', 'In phiếu, lộ trình', ['Phiếu: **Report cards** ở ô lớp.', 'Lộ trình: **🎯 Lộ trình của bé**.']]
       ]],
-      ['Lịch và phiếu', [
-        ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: vào **🕘 Lịch sử**, bấm **↶ Hoàn tác**.', 'Gửi lịch cho giáo viên: bấm **🖨 In / Gửi nhóm**.']],
-        ['wink', 'Chọn ca tuần tới', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Chọn tên mình, chọn ca từng ngày. Giống tuần trước thì bấm **📋 Chép ca tuần trước**.', 'Bấm **✓ Lưu, mình chọn xong**. Đủ mọi người thì máy tự báo quản lý.']],
-        ['pairs', 'Xem và xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm** ở mép phải.', 'Lớp chưa nộp: bấm **Nhắc cô**. Lớp đã nộp: bấm **Xem phiếu**.', 'Thấy đủ thì bấm **Đủ rồi, xác nhận**. Thiếu thì bấm **Còn thiếu, báo cô**.'], '2026-12-25'],
-        ['mail', 'Gửi kết khoá cho nhóm lớp', ['Mở **📋 Danh sách lớp**, bấm tên lớp, bấm **📣 Phiếu kết khoá**.', 'Chọn **người gửi**. Lớp ôn thi thì nhập điểm trước.', 'Ở **Nhóm lớp**, web soạn sẵn tin nhắn và ảnh. Bấm **📋 Chép tin nhắn** và **⬇️ Tải ảnh**, gửi vào Zalo nhóm.', 'Gửi xong bấm **✓ Đã gửi nhóm lớp**.'], '2026-12-25'],
-        ['love', 'Gửi kết khoá cho từng phụ huynh', ['Trong **📣 Phiếu kết khoá**, mở **Riêng phụ huynh**.', 'Web hiện tên các bé cần gửi. Bé đã gửi có dấu **✓**.', 'Bấm tên bé, web hiện tin nhắn và ảnh của bé đó. Xem lại học phí rồi chép tin, tải ảnh, gửi Zalo.', 'Bấm **✓ Đã gửi, sang bé tiếp** để tới bé chưa gửi.'], '2026-12-25'],
-        ['report', 'In phiếu, in lộ trình', ['Phiếu: bấm **Report cards** ở ô lớp, rồi **PDF**.', 'Lộ trình: mở **🎯 Lộ trình của bé**, nhập tên, lớp, cấp độ, ngày học, bấm **🖨 In để tư vấn**.', 'Nhập mật khẩu văn phòng.']]
+      ['Bài tập, đề, tài liệu', [
+        ['laptop', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào Zalo của lớp.']],
+        ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn đề.', 'Bấm **📤 Giao bài** hoặc **🖨 In đề**.', 'Xem **📊 Kết quả Placement Test**.'], '2026-12-25'],
+        ['tick', 'Nhận điểm Mock test', ['Xem ô **📝 Kết quả Mock test mới**.', 'Bấm **✓ Đã nhận kết quả**.'], '2026-12-25'],
+        ['read', 'Lấy sách, tài liệu', ['Mở **📚 Tài liệu giảng dạy**.', 'Bấm **📂 Mở thư mục**.'], '2026-12-25']
+      ]],
+      ['Lịch và góp ý', [
+        ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: **🕘 Lịch sử**, **↶ Hoàn tác**.']],
+        ['wink', 'Chọn ca tuần tới', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Chọn tên, chọn ca.', 'Bấm **✓ Lưu, mình chọn xong**.']],
+        ['chat', 'Góp ý của phụ huynh', ['Bấm chuông **🔔**.', 'Bấm **Gửi giáo viên**.']]
       ]]
     ]],
     gv: ['👩‍🏫 Giáo viên', [
-      ['Dạy trên lớp', [
-        ['teacher', 'Dạy bài', ['Ở ô lớp, bấm **Lesson plan**.', 'Tìm Day cần dạy.', 'Bấm **Online exercises** để mở bài tập.']],
-        ['sign', 'Lesson plan báo cần đăng nhập', ['Lesson plan đã khoá. Đăng nhập trang Teacher trước, rồi mở lesson plan từ ô lớp.', 'Cô mở được cấp độ mình đang dạy.', 'Dạy thay: mở từ ô **🔁 Lớp dạy thay**. Dạy phụ đạo: mở từ vé của bé ở **🎟 Phụ đạo**.', 'Dạy thay, phụ đạo mở được từ 14 ngày trước đến 7 ngày sau buổi dạy.'], '2026-12-25'],
-        ['idea', 'Chữa bài Cambridge từng câu', ['Mở **🎓 Cambridge**, chọn Part, bấm **🎯 Từng câu**.', 'Chọn đáp án rồi bấm **✔ Kiểm tra**, hoặc bấm **💡 Đáp án**.', 'Bấm **Câu sau ▶**. Muốn xem hết thì bấm **📄 Cả bài**.', 'Học sinh không thấy các nút này.'], '2026-12-25'],
-        ['starters', 'Dạy phụ đạo', ['Mở **🎟 Phụ đạo**, bấm buổi của cô, bấm tên bé.', 'Vé của bé ghi phần cần học, có link lesson plan và bài bé đã làm.', 'Học xong bấm **Có mặt** hoặc **Vắng**, ghi chú, rồi bấm **Lưu buổi phụ đạo**.', 'Bé của lớp cô cần phụ đạo: bấm tên bé ở ô **LỚP PHỤ ĐẠO** để ghi nội dung cần hỗ trợ.'], '2026-12-25']
+      ['Dạy học', [
+        ['teacher', 'Dạy bài', ['Ở ô lớp, bấm **Lesson plan**.', 'Tìm Day, bấm **Online exercises**.']],
+        ['sign', 'Mở lesson plan lớp dạy thay', ['Tìm ô **🔁 Lớp dạy thay**.', 'Bấm **Lesson plan**.'], '2026-12-25'],
+        ['idea', 'Chữa Cambridge từng câu', ['Mở **🎓 Cambridge**, chọn Part.', 'Bấm **🎯 Từng câu**.', 'Bấm **✔ Kiểm tra**, rồi **Câu sau ▶**.'], '2026-12-25'],
+        ['starters', 'Dạy phụ đạo', ['Mở **🎟 Phụ đạo**, bấm buổi, bấm tên bé.', 'Chọn **Có mặt** hoặc **Vắng**.', 'Bấm **Lưu buổi phụ đạo**.'], '2026-12-25']
       ]],
       ['Bài tập và điểm', [
-        ['stars', 'Xem điểm', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Xanh là tốt, đỏ là cần giúp thêm.', 'Xem mọi bé của cô: mở **📊 Kết quả**.']],
-        ['chat', 'Nhắc bé nộp bài', ['Bấm **🔔 Nhắc bé chưa nộp**.', 'Dán vào nhóm Zalo của lớp.']],
-        ['laptop', 'Giao bài luyện thi', ['Mở **🎓 Cambridge**, chọn Part hoặc đề.', 'Bấm **📤 Giao bài**, chọn lớp, chọn bé.', 'Bấm **📋 Copy tin nhắn**, gửi Zalo.']],
-        ['spell', 'Chữa bài viết', ['Mở **✍️ Bài viết**, chọn bài.', 'Bấm **Sửa ngay** hoặc **Sửa trên lớp**.', 'Bấm **Tìm lỗi**, hoặc chạm vào chữ sai để sửa. Bài chụp ảnh thì tải ảnh về sửa rồi up lên.', 'Ghi nhận xét, bấm **Gửi học sinh**.'], '2026-12-25'],
-        ['quiz', 'Gửi điểm Mock test', ['Hôm có Mock test, ô lớp hiện nút **Ghi điểm Mock test**.', 'Nhập số câu đúng, máy tự tính phần trăm. Bé vắng thì để trống.', 'Bấm **Gửi điểm cho văn phòng**.'], '2026-12-25']
+        ['stars', 'Xem điểm', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Xanh là tốt, đỏ là cần giúp.']],
+        ['chat', 'Nhắc bé nộp bài', ['Bấm **🔔 Nhắc bé chưa nộp**.', 'Dán vào Zalo của lớp.']],
+        ['laptop', 'Giao bài luyện thi', ['Mở **🎓 Cambridge**, chọn bài.', 'Bấm **📤 Giao bài**, chọn lớp.', 'Bấm **📋 Copy tin nhắn**, gửi Zalo.']],
+        ['spell', 'Chữa bài viết', ['Mở **✍️ Bài viết**, chọn bài.', 'Bấm **Sửa ngay**, chạm chữ sai để sửa.', 'Bấm **Gửi học sinh**.'], '2026-12-25'],
+        ['quiz', 'Gửi điểm Mock test', ['Ở ô lớp, bấm **Ghi điểm Mock test**.', 'Nhập số câu đúng.', 'Bấm **Gửi điểm cho văn phòng**.'], '2026-12-25']
       ]],
-      ['Phiếu, lịch và tài khoản', [
-        ['write', 'Viết phiếu nhận xét', ['Bấm **Report card**, viết cho từng bé.', 'Bấm **Save**.', 'Lớp kết khoá: viết đủ thì bấm **✔ Done**, hoặc bấm Boo **PNX cần làm** rồi **Nộp phiếu**.', 'Peekaboo xem xong, chuông **🔔** báo đã ghi nhận hoặc cần bổ sung.'], '2026-12-25'],
-        ['road', 'Xem lịch dạy', ['Bấm **📅 Teaching schedule**.', '**My schedule**: lịch của cô.', '**Whole center**: cả trung tâm.']],
-        ['report', 'Xem báo cáo, báo sai số liệu', ['Bấm **📋 Báo cáo 2027**.', 'Bấm vào ô để xem chi tiết, ví dụ ngày đi trễ.', 'Có chỗ sai: ghi ngay trong ô đó, bấm **Gửi phản hồi**.']],
-        ['trophy', 'Chụp ảnh vinh danh', ['Bấm chuông **🔔** để xem bé nào được vinh danh.', 'Ngày bé có lớp, ô lớp hiện lời nhắc chụp ảnh.', 'Chụp xong bấm **Đã chụp**.']],
-        ['love', 'Đọc góp ý của phụ huynh', ['Bấm chuông **🔔**, xem phần **💌 Góp ý của phụ huynh gửi cô**.', 'Bấm **Trả lời văn phòng**, ghi nội dung.', 'Bấm **Gửi trả lời**.']],
-        ['wink', 'Đổi mật khẩu', ['Bấm **🔑 Change password** cạnh **Log out**.', 'Nhập mật khẩu cũ, rồi mật khẩu mới 2 lần.', 'Bấm **Save**. Quên mật khẩu thì nhắn quản lý.']]
+      ['Phiếu, lịch, tài khoản', [
+        ['write', 'Viết phiếu nhận xét', ['Ở ô lớp, bấm **Report card**.', 'Viết xong bấm **Save**.', 'Lớp kết khoá: bấm thêm **✔ Done**.'], '2026-12-25'],
+        ['road', 'Xem lịch dạy', ['Bấm **📅 Teaching schedule**.', 'Chọn **My schedule** hoặc **Whole center**.']],
+        ['report', 'Xem báo cáo', ['Bấm **📋 Báo cáo 2027**, bấm vào ô.', 'Có chỗ sai: **Gửi phản hồi**.']],
+        ['trophy', 'Chụp ảnh vinh danh', ['Ô lớp nhắc tên bé cần chụp.', 'Chụp xong bấm **Đã chụp**.']],
+        ['love', 'Trả lời góp ý', ['Bấm chuông **🔔**.', 'Bấm **Trả lời văn phòng**.']],
+        ['wink', 'Đổi mật khẩu', ['Bấm **🔑 Change password**.', 'Nhập mật khẩu mới, bấm **Save**.']]
       ]]
     ]],
     hs: ['🧒 Học sinh, phụ huynh', [
       ['', [
-        ['cute', 'Mở bài', ['Bấm link cô gửi trong Zalo.', 'Chọn **tên của con**.']],
-        ['listen', 'Làm bài', ['Bật loa, bấm **Làm tiếp**.', 'Làm lần lượt từng Exercise.']],
-        ['cheer', 'Nộp bài', ['Bấm **✅ Submit**, làm lại câu sai.', 'Bấm **Con làm xong rồi**. Điểm tự gửi cho cô.']],
-        ['starters', 'Chọn lịch phụ đạo', ['Ba mẹ mở link phụ đạo Peekaboo gửi, gõ tên con.', 'Chọn buổi trong lịch 2 tuần, bấm **Xác nhận**.', 'Đổi hoặc huỷ được đến hết ngày trước buổi học.'], '2026-12-25']
+        ['cute', 'Mở bài', ['Bấm link cô gửi.', 'Chọn **tên của con**.']],
+        ['listen', 'Làm bài', ['Bật loa, bấm **Làm tiếp**.']],
+        ['cheer', 'Nộp bài', ['Bấm **✅ Submit**, làm lại câu sai.', 'Bấm **Con làm xong rồi**.']],
+        ['starters', 'Chọn lịch phụ đạo', ['Mở link, gõ tên con.', 'Chọn buổi, bấm **Xác nhận**.'], '2026-12-25']
       ]]
     ]]
   };
@@ -99,14 +96,21 @@
   var MOI = 14;
   var BOO = new URL('../theme/boo/', document.currentScript.src).href;
   var COL = ['#FFE3EC', '#E0F0FF', '#E2F7E6', '#FFF0C9', '#ECE4FF', '#FFE6D5'], DOT = ['#C2185B', '#1565C0', '#1B7F3B', '#8A5A00', '#5E35B1', '#B3440B'];
-  var CSS = '.phd{padding:18px 0 8px}.phd-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}.phd-top>img{width:92px;height:84px;object-fit:contain}.phd-top h2{margin:0;font-size:30px;line-height:1.15}.phd-top p{margin:2px 0 0;font-weight:700}' +
-    '.phd-pg{display:flex;flex-wrap:wrap;gap:8px}.phd-pg button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;background:#fff;border:2px solid #33479C;color:#33479C}.phd-pg button[aria-pressed=true]{background:#33479C;color:#fff}.phd-pg button:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
-    '.phd [hidden]{display:none!important}.phd-q{box-sizing:border-box;width:270px;max-width:100%;height:46px;margin-left:auto;padding:0 18px;border:2px solid #33479C;border-radius:999px;background:#fff;color:#22264A;font:700 16px Nunito,sans-serif}.phd-q:focus-visible{outline:3px solid #F7921D;outline-offset:2px}.phd-0{font-weight:700}' +
-    '.phd .phd-gh{margin:22px 0 10px;font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-m{display:inline-block;vertical-align:2px;background:#C8102E;color:#fff;border-radius:999px;padding:2px 10px;font:800 13px/1.4 Nunito,sans-serif}.phd .phd-h{font-size:24px;margin:24px 0 12px}.phd .phd-h:first-child{margin-top:6px}.phd-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.phd-k{border-radius:28px;padding:16px 20px 18px;color:#22264A;text-align:left}' +
-    '.phd-t{display:flex;align-items:center;gap:12px;margin-bottom:8px}.phd-t img{width:84px;height:80px;object-fit:contain;flex:none}.phd-t h3{margin:0;font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:var(--d)}' +
-    '.phd-k ol{list-style:none;margin:0;padding:0;counter-reset:s}.phd-k li{counter-increment:s;position:relative;margin:0;padding:5px 0 5px 36px;font-size:16.5px;line-height:1.45}.phd-k li:before{content:counter(s);position:absolute;left:0;top:5px;width:25px;height:25px;border-radius:50%;background:#fff;color:var(--d);font-weight:900;font-size:14px;line-height:25px;text-align:center}.phd-k li b{color:var(--d)}' +
+  /* mỗi việc là một con đường: Boo và tên việc ở đầu, mỗi bước một trạm, trạm cuối có cờ. Điện thoại: đường đi dọc */
+  var CSS = '.phd{padding:18px 0 8px}.phd [hidden]{display:none!important}.phd-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}.phd-top>img{width:92px;height:84px;object-fit:contain}.phd-top h2{margin:0;font-size:30px;line-height:1.15}.phd-top p{margin:2px 0 0;font-weight:700}' +
+    '.phd-pg{display:flex;flex-wrap:wrap;gap:8px}.phd-pg button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;background:#fff;border:2px solid #33479C;color:#33479C}.phd-pg button[aria-pressed=true]{background:#33479C;color:#fff}.phd-pg button:focus-visible,.phd-q:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
+    '.phd-q{box-sizing:border-box;width:270px;max-width:100%;height:46px;margin-left:auto;padding:0 18px;border:2px solid #33479C;border-radius:999px;background:#fff;color:#22264A;font:700 16px Nunito,sans-serif}.phd-0{font-weight:700}' +
+    '.phd .phd-h{font-size:26px;margin:28px 0 4px}.phd .phd-h:first-child{margin-top:6px}.phd .phd-gh{margin:22px 0 10px;font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-m{display:inline-block;vertical-align:2px;background:#C8102E;color:#fff;border-radius:999px;padding:2px 10px;font:800 13px/1.4 Nunito,sans-serif}' +
+    '.phd-g{display:flex;flex-direction:column;gap:12px}.phd-k{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:center;border-radius:28px;padding:14px 20px;color:#22264A;text-align:left}' +
+    '.phd-t{display:flex;align-items:center;gap:10px}.phd-t img{width:80px;height:76px;object-fit:contain;flex:none}.phd-t h3{margin:0;font:800 20px/1.2 "Baloo 2",Nunito,sans-serif;color:var(--d)}' +
+    '.phd-k ol{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.phd-k li{counter-increment:s;position:relative;margin:0;padding:50px 10px 0;font-size:16px;line-height:1.4;text-align:center}.phd-k li b{color:var(--d)}' +
+    '.phd-k li:before{content:counter(s);position:absolute;z-index:1;left:50%;top:0;width:40px;height:40px;margin-left:-20px;box-sizing:border-box;border-radius:50%;background:#fff;border:4px solid var(--d);color:var(--d);font:800 18px/32px "Baloo 2",Nunito,sans-serif;text-align:center}' +
+    '.phd-k li:after{content:"";position:absolute;right:50%;top:12px;width:100%;height:16px;background:linear-gradient(90deg,#fff 60%,transparent 0) 0 50%/20px 3px repeat-x,var(--d)}.phd-k li:first-child:after{width:50%;border-radius:8px 0 0 8px}' +
+    '.phd-k li i{position:absolute;z-index:2;left:50%;top:-9px;margin-left:13px;font-style:normal;font-size:22px;line-height:1}' +
     '.phd-n{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 18px;margin:18px 0 0;font-weight:700}.phd-n img{width:52px;height:48px;object-fit:contain}' +
-    '@media(max-width:1000px){.phd-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.phd-g{grid-template-columns:1fr;gap:14px}.phd-q{margin-left:0;width:100%}.phd-top h2{font-size:25px}.phd-top>img{width:70px;height:64px}.phd-top>div:not(.phd-pg){flex:1}.phd-pg button{font-size:15px;padding:8px 14px}}';
+    '@media(max-width:1000px){.phd-k{grid-template-columns:220px minmax(0,1fr)}.phd-t img{width:64px;height:60px}.phd-t h3{font-size:18px}}' +
+    '@media(max-width:760px){.phd-top h2{font-size:25px}.phd-top>img{width:70px;height:64px}.phd-top>div:not(.phd-pg){flex:1}.phd-q{margin-left:0;width:100%}.phd-pg button{font-size:15px;padding:8px 14px}.phd-k{display:block;padding:12px 16px 14px}.phd-t h3{font-size:20px}.phd-k ol{display:block;padding-left:12px}' +
+      '.phd-k li{text-align:left;padding:7px 0 0 62px;min-height:68px;box-sizing:border-box;display:flow-root}.phd-k li:before{left:0;margin-left:0}.phd-k li:after,.phd-k li:first-child:after{right:auto;left:12px;width:16px;top:auto;bottom:calc(100% - 20px);height:72px;border-radius:0;background:linear-gradient(#fff 60%,transparent 0) 50% 0/3px 20px repeat-y,var(--d)}.phd-k li:first-child:after{height:22px;border-radius:8px 8px 0 0}.phd-k li:last-child{min-height:44px}.phd-k li i{left:31px;margin-left:0;top:-9px;font-size:22px}}';
   function css() { if (document.getElementById('phd-css')) return; var s = document.createElement('style'); s.id = 'phd-css'; s.textContent = CSS; document.head.append(s); }
   function bold(t) { return t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
   function boo(n) { return '<img src="' + BOO + n + '.png" alt="">'; }
@@ -116,7 +120,7 @@
     return S[k][1].map(function (g) {
       return '<section class="phd-s">' + (g[0] ? '<h3 class="phd-gh">' + g[0] + '</h3>' : '') + '<div class="phd-g">' + g[1].map(function (x) {
         var i = n++ % 6;
-        return '<article class="phd-k" style="background:' + COL[i] + ';--d:' + DOT[i] + '"><div class="phd-t">' + boo(x[0]) + '<h3>' + x[1] + (moi(x[3]) ? ' <span class="phd-m">Mới</span>' : '') + '</h3></div><ol>' + x[2].map(function (s) { return '<li>' + bold(s) + '</li>'; }).join('') + '</ol></article>';
+        return '<article class="phd-k" style="background:' + COL[i] + ';--d:' + DOT[i] + '"><div class="phd-t">' + boo(x[0]) + '<h3>' + x[1] + (moi(x[3]) ? ' <span class="phd-m">Mới</span>' : '') + '</h3></div><ol>' + x[2].map(function (s, j) { return '<li>' + bold(s) + (j === x[2].length - 1 ? '<i aria-hidden="true">🏁</i>' : '') + '</li>'; }).join('') + '</ol></article>';
       }).join('') + '</div></section>';
     }).join('');
   }
@@ -137,7 +141,7 @@
   function mount(root, who) {
     if (root.firstChild) return; css();
     var pages = P[who], d = document.createElement('div'); d.className = 'phd';
-    d.innerHTML = '<div class="phd-top">' + boo('idea') + '<div><h2>Hướng dẫn sử dụng</h2><p>Bạn muốn làm gì? Tìm ô đó rồi làm theo số nhé!</p></div><input class="phd-q" type="search" placeholder="Tìm việc, ví dụ: phụ đạo" aria-label="Tìm trong hướng dẫn"><div class="phd-pg" role="group" aria-label="Trang hướng dẫn">' +
+    d.innerHTML = '<div class="phd-top">' + boo('idea') + '<div><h2>Hướng dẫn sử dụng</h2><p>Bạn muốn làm gì? Tìm việc đó rồi đi theo đường nhé!</p></div><input class="phd-q" type="search" placeholder="Tìm việc, ví dụ: phụ đạo" aria-label="Tìm trong hướng dẫn"><div class="phd-pg" role="group" aria-label="Trang hướng dẫn">' +
       pages.map(function (p, i) { return '<button type="button" aria-pressed="' + !i + '">' + (p.length > 1 ? '👩‍🏫 Giáo viên, học sinh' : S[p[0]][0]) + '</button>'; }).join('') + '</div></div>' +
       pages.map(function (p, i) { return '<div class="phd-p"' + (i ? ' hidden' : '') + '>' + p.map(function (k) { return (p.length > 1 ? '<h2 class="phd-h">' + S[k][0] + '</h2>' : '') + cards(k); }).join('') + '<p class="phd-0" hidden>Không thấy việc này. Thử từ khác, hoặc xem trang hướng dẫn bên cạnh nhé.</p></div>'; }).join('') +
       '<p class="phd-n">' + boo('giggle') + '<span>Web chỉ soạn sẵn tin nhắn, mình tự dán và gửi trong Zalo nhé.</span></p>';
