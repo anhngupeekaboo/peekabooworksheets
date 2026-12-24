@@ -1170,21 +1170,9 @@ function phDangKy_(d) {
   var L = pdLich_(), co = {}; phNgay_(L).forEach(function (s) { if (!s.off) co[s.s] = 1; });
   var chon = (Array.isArray(d.chon) ? d.chon : []).map(String).filter(function (s, i, a) { return a.indexOf(s) === i; }).slice(0, 12);
   if (chon.some(function (s) { return !co[s]; })) return { ok: false, error: 'Có buổi vừa thay đổi trên lịch. Ba mẹ tải lại trang và chọn lại giúp Peekaboo nhé.' };
-  var b = d.id ? phBe_(L, d.id) : null; if (d.id && !b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ nhập lại tên giúp Peekaboo nhé.' };
-  if (!b) {   /* không có tên trong danh sách: giữ đúng như ba mẹ nhập, văn phòng xác nhận sau */
-    var ten = titleVi_(clean_(d.ten, 60)), lop = clean_(d.lop, 40).toUpperCase(), nick = clean_(d.nick, 30);
-    if (vnKey_(ten).length < 2 || !lop) return { ok: false, error: 'Ba mẹ nhập tên và lớp của con nhé.' };
-    if (!chon.length || chon.length > 4) return { ok: false, error: 'Ba mẹ chọn từ 1 đến 4 buổi nhé.' };
-    return pdKhoa_(function () {
-      var sh = ddTab_(PD_TAB, PD_HEAD, true), rows = ddRows_(sh, PD_HEAD), k = vnKey_(ten + ' ' + nick), add = [];
-      if (rows.filter(function (r) { return r[PD.st] === PD_TEN; }).length >= 150) return { ok: false, error: 'Ba mẹ gọi 0888 545 159 để Peekaboo đăng ký giúp nhé.' };
-      chon.forEach(function (s) {
-        if (rows.some(function (r) { return r[PD.st] === PD_TEN && vnKey_(r[PD.ten] + ' ' + r[PD.nick]) === k && pdSlot_(r) === s; })) return;
-        var r = pdRow_({ ten: ten, nick: nick, lop: lop, st: PD_TEN }); pdSet_(r, s); add.push(r);
-      });
-      ddAdd_(sh, add); return { ok: true, tay: 1 };
-    });
-  }
+  /* chỉ nhận bé có trong danh sách lớp; phụ huynh không tự ghi tên được (trang cũ còn mở vẫn gửi d.ten thì báo lại) */
+  if (!d.id) return { ok: false, error: 'Ba mẹ tải lại trang rồi chọn tên con trong danh sách nhé. Không thấy tên con thì gọi 0888 545 159 để Peekaboo đăng ký giúp.' };
+  var b = phBe_(L, d.id); if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ nhập lại tên giúp Peekaboo nhé.' };
   return pdKhoa_(function () {
     var sh = ddTab_(PD_TAB, PD_HEAD, true), rows = ddRows_(sh, PD_HEAD), o = phTinh_(rows, b.ten), giu = {}, bo = [];
     if (chon.length > o.max) return { ok: false, error: 'Con chỉ cần phụ đạo ' + o.max + ' buổi, ba mẹ chọn bớt lại nhé.' };
