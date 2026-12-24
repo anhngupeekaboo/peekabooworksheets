@@ -192,10 +192,58 @@
  ],
  "onday": [
   {
+   "day": "3",
+   "unit": 1,
+   "title": "Homework check + Flyers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "6",
+   "unit": 2,
+   "title": "Homework check + Flyers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "9",
+   "unit": 3,
+   "title": "Homework check + Flyers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "12",
+   "unit": 4,
+   "title": "Homework check + Flyers practice",
+   "emoji": "📝"
+  },
+  {
    "day": "15",
    "unit": 4,
    "title": "Review Units 1–4 + Speaking Test",
    "emoji": "⭐"
+  },
+  {
+   "day": "18",
+   "unit": 5,
+   "title": "Homework check + Flyers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "21",
+   "unit": 6,
+   "title": "Homework check + Flyers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "24",
+   "unit": 7,
+   "title": "Homework check + Flyers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "27",
+   "unit": 8,
+   "title": "Homework check + Flyers practice",
+   "emoji": "📝"
   },
   {
    "day": "30",

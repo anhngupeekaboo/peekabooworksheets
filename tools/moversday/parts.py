@@ -68,13 +68,13 @@ def words(s):
     return [tuple(z.strip() for z in l.split('|')) for l in s.strip().split('\n')]
 
 
-MATCH = ('Matching', 'pairs', 'Nối từ', 'Bấm từ trong khung rồi bấm ô trống đúng.')
-GRAM = ('Grammar', 'gram', 'Ngữ pháp', 'Đọc câu và chọn từ đúng.')
-DICT = ('Dictation', 'write', 'Nghe chép', 'Nghe từng câu rồi gõ từ còn thiếu. Nghe lại được nhiều lần.')
-R = {2: 'Đọc hội thoại rồi chọn câu trả lời đúng nhất.', 3: 'Đọc truyện, chọn từ trong khung cho từng chỗ trống, rồi chọn tên truyện hay nhất.',
-     4: 'Đọc bài, chọn từ đúng cho từng chỗ trống.', 5: 'Đọc truyện rồi viết 1, 2 hoặc 3 từ để hoàn thành câu.'}
-LS = {1: 'Nghe rồi nối tên với đúng người: bấm vào tên, sau đó bấm vào người trong tranh. Đường màu xanh dương là ví dụ. Có một tên không dùng đến.',
-      2: 'Nghe rồi viết một từ hoặc một số vào từng chỗ trống.', 3: 'Nghe rồi chọn chữ cái của tranh đúng cho từng ô. Có tranh không dùng đến.', 4: 'Nghe rồi chọn tranh đúng cho từng câu hỏi.'}
+MATCH = ('Matching', 'pairs', 'Nối từ', 'Match the words with their meanings.')
+GRAM = ('Grammar', 'gram', 'Ngữ pháp', 'Choose the correct answer.')
+DICT = ('Dictation', 'write', 'Nghe chép', 'Listen and write the missing words.')
+R = {2: 'Read the conversation and choose the best answer.', 3: 'Read the story. Choose a word from the box. Then choose the best name for the story.',
+     4: 'Read the text. Choose the right words.', 5: 'Read the story. Write 1, 2 or 3 words to complete the sentences.'}
+LS = {1: 'Listen and draw lines. Tap a name, then tap the person. There is one extra name.',
+      2: 'Listen and write a word or a number.', 3: 'Listen and write a letter in each box. You do not need all the letters.', 4: 'Listen and choose the correct picture.'}
 
 
 def part(t, kind, bs, au=None):
@@ -83,6 +83,6 @@ def part(t, kind, bs, au=None):
     else:
         k, n, lv = kind; s = 'Reading' if k == 'R' else 'Listening'
         tag, boo, note, desc = f'{s} Part {n}', 'read' if k == 'R' else 'listen', f'Đề {lv} · {s} Part {n}', (R if k == 'R' else LS)[n]
-        if lv == 'Flyers' and s == 'Reading': desc = {2: 'Đọc hội thoại, chọn câu trả lời trong khung cho từng lượt nói. Có câu không dùng đến.', 5: desc.replace('1, 2 hoặc 3', '1, 2, 3 hoặc 4')}.get(n, desc)
+        if lv == 'Flyers' and s == 'Reading': desc = {2: 'Read the conversation and choose the best answers from the box. You do not need all the answers.', 5: desc.replace('1, 2 or 3', '1, 2, 3 or 4')}.get(n, desc)
         t = f'{lv} {s} Part {n} – {t}'
     return (t, tag, boo, note, desc, bs, au or {})

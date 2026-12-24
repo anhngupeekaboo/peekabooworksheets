@@ -46,19 +46,20 @@ def main():
                 if isinstance(o, list): return [fix(x) for x in o]
                 if not isinstance(o, dict): return o.replace('{pics}', '../' * (up + 1) + 'grf/pics/') if isinstance(o, str) else o
                 return {k: '../' * (up + 2) + 'grf/nghe/' + code(au[v]) if k == 'au' else fix(v) for k, v in o.items()}
-            h = M.g_page(day, n, N, t, tag, boo, desc, []); i = h.index('G.page('); j = h.index('</script>', i); c = M.count(bs)
+            h = re.sub(r'<div class="rub">.*?</div>', f'<div class="rub"><p>{desc}</p></div>', M.g_page(day, n, N, t, tag, boo, desc, []), count=1, flags=re.S); i = h.index('G.page('); j = h.index('</script>', i); c = M.count(bs)
             pages.append(deep(h[:i]).replace(f'{tag} · 0 câu', f'{tag} · {c} câu') + 'G.page(' + json.dumps(fix(copy.deepcopy(bs)), ensure_ascii=False).replace('</', '<\\/') + ');\n' + deep(h[j:])); rows.append((t, f'{note} · {c} câu', boo))
         todo = [(L, p) for k, L in jobs.items() if not os.path.exists(p := os.path.join(ROOT, 'grf', 'nghe', k + '.mp3'))]
         if todo: asyncio.run(speak(todo))
         if os.path.isdir(full): shutil.rmtree(full)   # thư mục do chính script này sinh
         for n, h in enumerate(pages, 1):
             os.makedirs(f'{full}/bai-{n}'); open(f'{full}/bai-{n}/index.html', 'w', encoding='utf-8').write(h)
-        h = P.hub(slug, day, title, rows).replace('<span class="y26">2026</span>', '').replace('<p>Lộ trình 2026 · giáo trình Prepare</p>', f'<p>Chữa bài về nhà Unit {unit} và luyện dạng đề Movers</p>')
+        h = P.hub(slug, day, title, rows).replace('<span class="y26">2026</span>', '').replace('<p>Lộ trình 2026 · giáo trình Prepare</p>', f'<p>Chữa bài về nhà Unit {unit} và luyện dạng đề {"Flyers" if "flyers" in slug else "Movers"}</p>')
         h = re.sub(r'(theme/boo/)\w+(\.png" alt=""></div>\n</div></header>)', rf'\g<1>{slug.split("-")[0]}\2', h); h = re.sub(r'(href|src)="\.\./', rf'\1="' + '../' * up, h); assert 'giáo trình Prepare' not in h
         open(f'{full}/index.html', 'w', encoding='utf-8').write(h); done.append(out); caps[out] = [w for w, _, _ in words if w[0].isupper()]; print(out, [r[1] for r in rows])
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *done], capture_output=True, text=True, cwd=ROOT); print(r.stdout[-600:], r.stderr[-800:])
-    for out, W in caps.items():   # apply.py viết thường chữ đầu: trả lại chữ hoa cho Chinese, Mexican...
+    for out, W in caps.items():   # apply.py viết thường chữ đầu: trả lại chữ hoa cho Chinese, Mexican...; câu lệnh rút gọn
         f = os.path.join(ROOT, out, 'bai-1', 'index.html'); h = open(f, encoding='utf-8').read()
+        h = re.sub(r'<div class="rub">.*?</div>', '<div class="rub"><p>Flip the cards and learn the words.</p></div>', h, count=1, flags=re.S)
         for w in W: h = h.replace(f'{{"w": "{w.lower()}"', f'{{"w": "{w}"'); assert f'{{"w": "{w}"' in h, w
         open(f, 'w', encoding='utf-8').write(h)
 

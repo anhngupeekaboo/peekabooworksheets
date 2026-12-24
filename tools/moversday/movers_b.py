@@ -241,7 +241,7 @@ Can you pass me the [salt] and [pepper], please?
 Dad [cooks] every day, but now he’s [cleaning] the kitchen.""", 'W')
 DAYS['12'] = (12, 'Homework check + Movers practice: Reading Part 5, Listening Part 4', W, [
     part('Matching – Jobs and in a café', MATCH, defs(W)),
-    part('Word order – Present simple, present continuous · can', ('Word order', 'gram', 'Xếp câu', 'Bấm các từ theo đúng thứ tự để thành câu đúng.'), [{'t': 'order', 'items': [{'s': s} for s in (
+    part('Word order – Present simple, present continuous · can', ('Word order', 'gram', 'Xếp câu', 'Put the words in the correct order.'), [{'t': 'order', 'items': [{'s': s} for s in (
         'She works in a hospital.', 'She isn’t working today.', 'What are you eating now?', 'Can I have some soup, please?', 'Do you often go to cafés?', 'The waiter is cleaning our table.', 'Can you help me, please?', 'My uncle doesn’t drive a bus.')]}]),
     part('Sue helps at the café', ('R', 5, 'Movers'), finish('A busy morning at the café', [
         'Sue’s mum has a small café next to the station. She works there every day, but this morning Mum has a problem. ‘Oh, Sue! The waitress is at home. She’s ill,’ she says. ‘Can you help me today?’ ‘Of course!’ says Sue. It’s Saturday, so she isn’t at school.',

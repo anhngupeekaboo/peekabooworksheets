@@ -11,11 +11,11 @@ W1 = [('bag', 'something you carry your things in', 'cái túi, cái cặp'), ('
 E = '<b>Example:</b> '
 
 DAYS = {'3': (1, 'Homework check + Movers practice: Reading Part 2, Listening Part 1', W1, [
-    ('Matching – Words and countries', 'Matching', 'pairs', 'Nối từ', 'Bấm từ trong khung rồi bấm ô trống đúng.', [
+    ('Matching – Words and countries', 'Matching', 'pairs', 'Nối từ', 'Match the words with their meanings.', [
         {'t': 'match', 'h': 'Part 1. Match the pictures and the words', 'pairs': [['ex-bag', 'bag'], ['ex-camera', 'camera'], ['ex-chair', 'chair'], ['ex-dad', 'dad'], ['ex-table', 'table'], ['ex-twins', 'twins']]},
         {'t': 'match', 'txt': 1, 'h': 'Part 2. Where are they from?', 'pairs': [['She’s from China. She’s …', 'Chinese'], ['He’s from Mexico. He’s …', 'Mexican'], ['They’re from Russia. They’re …', 'Russian'], ['We’re from Spain. We’re …', 'Spanish'], ['I’m from Turkey. I’m …', 'Turkish'], ['You’re from America. You’re …', 'American']]},
     ], {}),
-    ('Grammar – This, that, these, those · a, an · be', 'Grammar', 'gram', 'Ngữ pháp Unit 1', 'Đọc câu và chọn từ đúng.', [
+    ('Grammar – This, that, these, those · a, an · be', 'Grammar', 'gram', 'Ngữ pháp Unit 1', 'Choose the correct answer.', [
         {'t': 'choice', 'items': [
             {'q': 'Look at _ photo here! It’s my family.', 'o': ['this', 'these', 'those'], 'x': 'here + một bức ảnh → this'},
             {'q': '_ two girls over there are twins.', 'o': ['Those', 'That', 'This'], 'x': 'over there + số nhiều → those'},
@@ -28,7 +28,7 @@ DAYS = {'3': (1, 'Homework check + Movers practice: Reading Part 2, Listening Pa
             {'q': 'That camera _ my dad’s. It’s my brother’s.', 'o': ['isn’t', 'aren’t', '’m not'], 'x': 'that camera = it → isn’t'},
             {'q': 'We’re Mexican and this is _ house.', 'o': ['our', 'we', 'us'], 'x': 'của chúng tôi → our'}]},
     ], {}),
-    ('Movers Reading Part 2 – The new children', 'Reading Part 2', 'read', 'Đề Movers · Reading Part 2', 'Paul đang nói chuyện với bạn Vicky. Đọc rồi chọn câu trả lời đúng nhất cho Vicky.', [
+    ('Movers Reading Part 2 – The new children', 'Reading Part 2', 'read', 'Đề Movers · Reading Part 2', 'Read the conversation and choose the best answer.', [
         {'t': 'note', 'html': 'Read the text and choose the best answer. <b>Paul</b> is talking to his friend <b>Vicky</b> about the new children in her class.<br><br>' + E + '<b>Paul:</b> Hi, Vicky! How are you today?<br><b>Vicky:</b> <b>I’m fine, thanks.</b> ✓'},
         {'t': 'choice', 'one': 1, 'items': [
             {'q': '<b>Paul:</b> Are there any new children in your class?<br><b>Vicky:</b> _', 'o': ['Yes, there are three.', 'Yes, he is.', 'No, this is my class.'], 'x': '“Are there …?” → “Yes, there are.”'},
@@ -38,10 +38,10 @@ DAYS = {'3': (1, 'Homework check + Movers practice: Reading Part 2, Listening Pa
             {'q': '<b>Paul:</b> Whose camera is that on the table?<br><b>Vicky:</b> _', 'o': ['It’s my dad’s.', 'It’s black and white.', 'It’s under the chair.'], 'x': '“Whose …?” hỏi của ai.'},
             {'q': '<b>Paul:</b> Would you like to take a photo with me?<br><b>Vicky:</b> _', 'o': ['Yes, please! Let’s stand here.', 'Yes, I like this bag.', 'No, it isn’t a photo.'], 'x': '“Would you like to …?” là lời mời.'}]},
     ], {}),
-    ('Dictation – My new class', 'Dictation', 'write', 'Nghe chép', 'Nghe từng câu rồi gõ từ còn thiếu. Nghe lại được nhiều lần. Từ chỉ quốc tịch viết hoa chữ đầu.', [
+    ('Dictation – My new class', 'Dictation', 'write', 'Nghe chép', 'Listen and write the missing words.', [
         {'t': 'cloze', 'au': 'dic', 'text': ['Hi! My name is Lily and this is a [photo] of my new class.', 'The girl next to me is Anna. She is [Russian].', 'Those two boys are [twins]. They are from Mexico.', 'Their [dad] is a cook. He makes very good [Mexican] food.', 'The tall girl on the [chair] is Maria. She isn’t [American]. She is [Spanish].', 'That big [bag] on the [table] is my teacher’s.']},
     ], {'dic': [('G', 'Hi! My name is Lily, and this is a photo of my new class.', 3.5), ('G', 'The girl next to me is Anna. She is Russian.', 3.5), ('G', 'Those two boys are twins. They are from Mexico.', 3.5), ('G', 'Their dad is a cook. He makes very good Mexican food.', 4.5), ('G', 'The tall girl on the chair is Maria. She isn’t American. She is Spanish.', 5), ('G', 'That big bag on the table is my teacher’s.', 1)]}),
-    ('Movers Listening Part 1 – The garden party', 'Listening Part 1', 'listen', 'Đề Movers · Listening Part 1', 'Nghe rồi nối tên với đúng người: bấm vào tên, sau đó bấm vào người trong tranh. Đường màu xanh dương là ví dụ. Có một tên không dùng đến.', [
+    ('Movers Listening Part 1 – The garden party', 'Listening Part 1', 'listen', 'Đề Movers · Listening Part 1', 'Listen and draw lines. Tap a name, then tap the person. There is one extra name.', [
         {'t': 'names', 'au': 'par', 'img': 'garden-party', 'alt': 'Tám người trong vườn trường', 'ex': ['Sally', 0], 'people': [[10, 35], [14, 74], [32, 51], [45, 33], [62, 42], [85, 53], [94, 31], [84, 83]],
          'names': {'Jack': 2, 'Vicky': 5, 'Daisy': 6, 'Fred': 7, 'Mary': None, 'Peter': 1}},
     ], {'par': [
@@ -516,7 +516,7 @@ Do you [study] online in the [summer]?
 I don’t have any [maths] homework in the [holidays].""", 'B')
 DAYS['27'] = (8, 'Homework check + Movers practice: Reading Part 5, Listening Part 2', W, [
     part('Matching – School subjects', MATCH, defs(W)),
-    part('Word order – Present simple questions', ('Word order', 'gram', 'Xếp câu', 'Bấm các từ theo đúng thứ tự để thành câu hỏi hoặc câu trả lời.'), [{'t': 'order', 'items': [{'s': s} for s in (
+    part('Word order – Present simple questions', ('Word order', 'gram', 'Xếp câu', 'Put the words in the correct order.'), [{'t': 'order', 'items': [{'s': s} for s in (
         'Do you like history?', 'Does your school start at eight?', 'What do you study online?', 'Where does your teacher live?', 'When does the music lesson start?', 'He doesn’t have maths on Mondays.', 'Do they go to a summer camp?', 'What time do you get up?')]}]),
     part('The online school', ('R', 5, 'Movers'), finish('A school a long way from town', [
         'Lily is nine and she lives on a big farm in Australia. There aren’t any schools near her house. The nearest town is 300 kilometres away! So Lily doesn’t go to school by bus. She has all her lessons at home, on her computer.',
