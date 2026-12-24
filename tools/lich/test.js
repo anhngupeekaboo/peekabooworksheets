@@ -116,4 +116,36 @@ ok('chọn ca: chốt cần mật khẩu Tổng, ghi vào file, khoá lại, ho�
   var l = v.post({ type: 'vp', gv: 'Tổng', pw: 'khac' }); assert.match(l.log[0].viec, /^Chốt lịch tuần 28\/12/); r = v.post({ type: 'vp_undo', gv: 'Tổng', pw: 'khac', id: l.log[0].id }); assert(r.ok, r.error); assert(r.o.some(function (c) { return c.d === ngay(2) && c.ten === 'Ms Hoài'; }));
   r = vp({ type: 'vc_chot', mk: 'khac', mo: 1 }); assert(r.ok); assert(!r.chot); assert(vp({ type: 'vc_luu', ten: 'VY', g: {}, v: 1 }).ok);
 });
+/* đổi ngày bắt đầu + lớp phụ đạo nhiều TA, lương riêng */
+function ap(cells, ch) { var m = {}; ch.forEach(function (x) { m[x.d + '|' + x.r] = x; }); return cells.map(function (c) { var x = m[c.d + '|' + c.r]; if (x) delete m[c.d + '|' + c.r]; return x ? C(c.d, c.r, x.moi, x.p2) : c; }).concat(Object.keys(m).map(function (k) { return C(m[k].d, m[k].r, m[k].moi, m[k].p2); })).filter(function (c) { return c.t.trim(); }); }
+var kh = [C('2026-12-14', 40, '7_STARTERS A98 - CLOTHES [1]\nMS LAN', 'F3'), C('2026-12-17', 40, '7_STARTERS A98 - CLOTHES [2]\nMS TRÂM', 'F3')]; kh = kh.concat(L.lcExtend(kh, '2026-12-21', '2027-01-24'));
+var day = function (a) { return a.filter(function (c) { return !L.lcParse(c.t).off; }).sort(function (x, y) { return x.d < y.d ? -1 : 1; }).map(function (c) { var p = L.lcParse(c.t); return c.d.slice(5) + ':' + p.n + (p.test ? 'T' : '') + p.gv.slice(3, 5); }); };
+ok('đổi ngày bắt đầu: dời trễ, dời lại như cũ, dời sớm, ngày nghỉ, chỗ đã có lớp', function () {
+  var id = '2027-01-04|40', r = L.lcStart(kh, id, '2026-12-20', {}); assert.equal(r.den, '2026-12-21'); var a = ap(kh, r.ch);
+  assert.deepEqual(day(a).slice(0, 8), ['12-21:1LA', '12-24:2TR', '12-28:3LA', '12-31:4TR', '01-04:5LA', '01-07:6TR', '01-11:7LA', '01-14:8TTR']); assert.equal(L.lcParse(a[0].t).cd, 'CLOTHES');
+  var b = L.lcStart(a, id, '2026-12-14', {}); assert.deepEqual(day(ap(a, b.ch)), day(kh));
+  r = L.lcStart(kh, id, '2026-12-07', { '2026-12-10': 'nghỉ' }); assert.deepEqual(day(ap(kh, r.ch)).slice(0, 3), ['12-07:1LA', '12-14:2LA', '12-17:3TR']); assert(r.ch.every(function (x) { return x.d !== '2026-12-10'; }));
+  assert.match(L.lcStart(kh.concat([C('2026-12-07', 40, '9_MOVERS A97 [30]\nMS LAN')]), id, '2026-12-07', {}).loi, /MOVERS A97 \[30\]/); assert(L.lcStart(kh, id, '2027-03-01', {}).loi); assert.equal(L.lcStart(kh, id, '2026-12-14', {}).ch.length, 0);
+  /* khoá trước của cùng lớp không bị đụng tới */
+  var n = L.lcStart(dec, '2026-12-24|47', '2026-12-29', {}); assert.equal(n.tu, '2026-12-22'); assert(n.ch.every(function (x) { return x.d >= '2026-12-22'; }));
+});
+ok('phụ đạo nhiều TA: đọc đủ tên, tuần tự thêm để trống TA', function () {
+  var t = L.lcPd('MS LAN', ['QUỲNH', 'V.ANH', 'VY']); assert.equal(t, 'PHỤ ĐẠO - MS LAN + QUỲNH TA + V.ANH TA + VY TA'); var p = L.lcParse(t); assert.deepEqual([p.k, p.gv, p.tas, p.ta], ['pd', 'MS LAN', ['QUỲNH', 'V.ANH', 'VY'], 'VY']);
+  assert.equal(L.lcBump(t), 'PHỤ ĐẠO - MS LAN'); assert.deepEqual(L.lcParse('9_FLYERS A21 [30] \nMS TRANG - TEST QUỲNH TA').tas, ['QUỲNH']); assert.deepEqual(L.lcParse(L.lcOff(t, 'nghỉ')).tas, p.tas);
+});
+ok('phụ đạo: lương riêng vào bảng lương, giá chung cho buổi khác, hoàn tác bỏ cả lương', function () {
+  var y = file('2026-12-22T09:00:00+07:00'); call(y, { type: 'lich' }); var D = y.g.SpreadsheetApp.openById(y.g.DSHS_ID), G1 = D.insertSheet('LUONG GV'), S1 = D.insertSheet('SETTING');
+  G1.appendRow(['', 'GV', '', 'Cấp', 'hi', 'lo']); G1.appendRow(['', 'Ms Lan', '', 'Phụ đạo', '100000', '']); for (var i = 0; i < 1; i++) S1.appendRow(['', '', '', '', '', '', 'x', '']); S1.appendRow(['', '', '', '', '', '', 'QUỲNH TA', '50000']);
+  var t = L.lcPd('MS LAN', ['QUỲNH', 'VY']), ch = ['2026-12-23', '2026-12-30'].map(function (d) { return { d: d, r: 21, cu: '', moi: t, p: '', p2: 'F9' }; }), lg = [{ tu: '2026-12-30', den: '2026-12-30', ca: '14:00', vt: 'GV', ten: 'MS LAN', gia: 180000 }, { tu: '2026-12-23', den: '', ca: '14:00', vt: 'TA', ten: 'VY', gia: 70000 }, { tu: '2026-12-23', den: '', ca: '14:00', vt: 'TA', ten: 'QUỲNH', gia: 0 }];
+  assert(!y.post({ type: 'lich_save', gv: 'Văn phòng', pw: 'thu', viec: 'pd', ch: ch, luong: lg }).ok); assert(!call(y, { type: 'lich_save', viec: 'pd', ch: ch, luong: [Object.assign({}, lg[0], { gia: 9e9 })] }).ok); assert(!D.getSheetByName('LUONG PHU DAO'));
+  var r = call(y, { type: 'lich_save', viec: 'pd', ch: ch, luong: lg }); assert(r.ok, r.error); assert.equal(D.getSheetByName('LUONG PHU DAO').getLastRow(), 3);
+  var bang = function () { var o = {}, j = call(y, { type: 'luong', pin: 'thu', thang: '2026-12' }); assert(j.ok, j.error || j.pinError); j.ds.forEach(function (x) { x.ds.forEach(function (z) { if (/PHỤ ĐẠO - MS LAN/.test(z.lop)) (o[x.ten] = o[x.ten] || []).push(z.gia); }); }); return o; };
+  assert.deepEqual(bang(), { 'MS LAN': [100000, 180000], 'QUỲNH TA': [50000, 50000], 'VY TA': [70000, 70000] });
+  assert(call(y, { type: 'lich_undo', id: r.log[0].id }).ok); assert.deepEqual(bang(), {}); assert(call(y, { type: 'lich_save', viec: 'pd', ch: ch }).ok); assert.deepEqual(bang()['MS LAN'], [100000, 100000]); assert.deepEqual(bang()['VY TA'], [0, 0]);
+  r = call(y, { type: 'lich', tu: '2026-11-02' }); assert.equal(r.tu, '2026-11-02'); assert.equal(r.pdl, 1); assert(!JSON.stringify(r).match(/180000|70000/));
+});
+ok('chia TA: buổi đã có 2 TA giữ nguyên, cả hai đều tính là bận', function () {
+  var ce = [C('2026-12-28', 21, L.lcPd('MS LAN', ['VY', 'QUỲNH'])), C('2026-12-28', 22, 'PHỤ ĐẠO - MS TRÂM')], vp = {}; ['VY', 'QUYNH', 'V.ANH TA'].forEach(function (n) { for (var i = 0; i < 7; i++) vp[L.lcAdd('2026-12-28', i) + '|' + n] = { g: [['08:00', '11:30']] }; });
+  var r = x.g.taXep_(ce, vp, ['VY', 'QUYNH', 'V.ANH TA'], { '2026-12-28|21': 'QUYNH' }, '2026-12-28', '2026-12-24'); assert.equal(JSON.stringify(r.ch.map(function (z) { return [z.r, z.moi]; })), JSON.stringify([[22, 'PHỤ ĐẠO - MS TRÂM + V.ANH TA']]));
+});
 console.log(n + ' phần đều đạt');
