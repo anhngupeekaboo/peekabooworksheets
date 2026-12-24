@@ -706,6 +706,8 @@ function doPost(e) {
   if (d.type === 'dd_load') return json_(ddLoad_(d));
   if (d.type === 'dd_save') return json_(ddSave_(d));
   if (d.type === 'dd_day') return json_(ddDay_(d));
+  if (d.type === 'boo') return json_(boo_(d));
+  if (d.type === 'boo_gui') return json_(booGui_(d));
   if (d.type === 'pd') return json_(pdLoad_(d));
   if (d.type === 'pd_ghi') return json_(pdGhi_(d));
   if (d.type === 'pd_xep') return json_(pdXep_(d));
@@ -3708,4 +3710,60 @@ function taChia_(w, s, vp, ten) {
 function taSau_(ch) {
   var t = {}, m = lichMon_(ymd_(new Date())); ch.forEach(function (x) { t[lichMon_(x.d)] = 1; });
   Object.keys(t).forEach(function (w) { if (w < m) return; var s = vcGet_(w); if (!s.chot) return; var f = vcFile_(w); taChia_(w, s, f.o, f.ten); });
+}
+
+/* ===== 🐻 BOO NHẮC VIỆC (office/boo.js) =====
+   boo: việc trong ngày cho Văn phòng, Tổng: lớp có buổi hôm nay (giờ vào học, đã điểm danh, đã gửi bài), ca trực hôm nay,
+   Thứ Bảy và Chủ nhật thêm lịch chọn ca tuần sau + lịch phụ đạo 2 tuần tới. boo_gui: đánh dấu lớp đã gửi bài / hôm nay không có bài.
+   Lịch dạy và lịch văn phòng đọc lại 10 phút 1 lần; điểm danh, gửi bài luôn đọc mới. */
+var BG_TAB = 'Gửi bài', BG_HEAD = ['Ngày', 'Lớp', 'Trạng thái', 'Người trực', 'Người bấm', 'Lúc'], BG_ST = { gui: 'Đã gửi', khong: 'Không có bài', huy: '' };
+function booNhanh_(k, fn) { var c = CacheService.getScriptCache(), h = c.get(k); if (h) return JSON.parse(h); var o = fn(); try { c.put(k, JSON.stringify(o), 600); } catch (e) {} return o; }
+function booLop_(nay) {
+  return booNhanh_('boo_lop_' + nay, function () {
+    var co = {}, out = [];
+    lichCells_(lichTabs_(SpreadsheetApp.openById(SCHED_ID), nay, nay), nay, nay).forEach(function (c) {
+      var p = lcParse(c.t); if (p.k !== 'lop' || p.off) return;
+      var k = fbKey_(p.ten), gio = vpT_(c.gio); if (!gio) return;
+      if (co[k]) { if (gio < co[k].gio) co[k].gio = gio; return; }   /* lớp học 2 ca liền: tính từ ca đầu */
+      out.push(co[k] = { lop: p.ten, gv: teacherOf_(p.gv) || titleVi_(p.gv), gio: gio });
+    });
+    return out.sort(function (a, b) { return a.gio < b.gio ? -1 : a.gio > b.gio ? 1 : 0; });
+  });
+}
+function booCa_(nay) {
+  return booNhanh_('boo_ca_' + nay, function () {
+    var t = lichHome_(vpTabs_(SpreadsheetApp.openById(VP_ID), nay, nay), nay), out = []; if (!t) return out;
+    Object.keys(t.col[nay]).forEach(function (n) { var x = t.o[nay + '|' + n], g = x && x.off == null ? x.g.filter(function (a) { return a[1]; }) : []; if (g.length) out.push({ ten: n, g: g }); });
+    return out;
+  });
+}
+function booTuan_(nay) {
+  var w = lcAdd(lichMon_(nay), 7), s = vcGet_(w), sl = pdLich_().sl;
+  var ten = booNhanh_('boo_vp_' + w, function () { return vcFile_(w).ten; });
+  return { w: w, chot: !!s.chot, chua: s.chot ? [] : ten.filter(function (n) { return !(s.c[n] && s.c[n].x); }),
+    pd: [w, lcAdd(w, 7)].map(function (m) { return { w: m, n: sl.filter(function (x) { return !x.off && x.d >= m && x.d <= lcAdd(m, 6); }).length }; }) };
+}
+function boo_(d) {
+  var err = ddRole_(d); if (err) return { ok: false, error: err };
+  var nay = ymd_(new Date()), dd = {}, bg = {}, wd = lcDay_(nay), tuan = null, loi = [];
+  var lay = function (ten, fn) { try { return fn(); } catch (e) { loi.push(ten); return null; } };   /* hỏng 1 phần thì các phần khác vẫn nhắc */
+  var lop = lay('lop', function () { return booLop_(nay); }) || [], ca = lay('ca', function () { return booCa_(nay); }) || [];
+  var ok = lay('diem danh', function () {
+    ddRows_(ddTab_(DD_TAB, DD_HEAD), DD_HEAD).forEach(function (r) { if (r[DD.ngay] === nay) dd[fbKey_(r[DD.lop]).replace(/^GRF/, '')] = 1; });
+    ddRows_(ddTab_(BG_TAB, BG_HEAD), BG_HEAD).forEach(function (r) { if (r[0] === nay) bg[fbKey_(r[1]).replace(/^GRF/, '')] = r[2]; }); return 1;
+  });
+  if (wd === 6 || wd === 0) tuan = lay('tuan', function () { return booTuan_(nay); });
+  return { ok: true, nay: nay, luc: +new Date(), ca: ca, tuan: tuan, loi: loi,
+    lop: ok ? lop.map(function (x) { var k = fbKey_(x.lop).replace(/^GRF/, ''); return { lop: x.lop, gv: x.gv, gio: x.gio, dd: dd[k] || 0, bg: bg[k] || '' }; }) : [] };
+}
+function booGui_(d) {
+  var err = ddRole_(d); if (err) return { ok: false, error: err };
+  var nay = ymd_(new Date()), k = fbKey_(d.lop || '').replace(/^GRF/, ''), x = booLop_(nay).filter(function (y) { return fbKey_(y.lop).replace(/^GRF/, '') === k; })[0];
+  if (!x || !BG_ST.hasOwnProperty(d.st)) return { ok: false, error: 'Hôm nay lớp này không có buổi học trên lịch dạy.' };
+  pdKhoa_(function () {
+    var sh = ddTab_(BG_TAB, BG_HEAD, true), at = -1, row = [nay, x.lop, BG_ST[d.st], clean_(d.truc, 120), clean_(d.gv, 60), pdLuc_()];
+    ddRows_(sh, BG_HEAD).forEach(function (r, i) { if (r[0] === nay && sameClass_(r[1], x.lop)) at = i; });
+    if (at >= 0) ddPut_(sh, at, row); else ddAdd_(sh, [row]);
+  });
+  return boo_(d);
 }

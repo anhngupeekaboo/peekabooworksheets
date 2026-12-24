@@ -14,6 +14,11 @@
   var dm = function (s) { var p = String(s).split(/[-\s]/); return +p[2] + '/' + +p[1]; };
   function post(EP, o) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
   /* nhãn nhỏ trên thẻ lớp đã kết khoá (Văn phòng / Dashboard): hạn phiếu, GV đã xong + nút Xác nhận, hoặc đã xác nhận */
+  /* báo Boo (office/boo.js) các phiếu cô chưa bấm hoàn thành */
+  function baoBoo(due) {
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    document.dispatchEvent(new CustomEvent('pk:pnx', { detail: due.map(function (x) { var p = x.han.split('-'); return { lop: x.lop, gv: x.gv, left: Math.round((new Date(+p[0], p[1] - 1, +p[2]) - now) / 864e5) }; }) }));
+  }
   var D = null, tags = [], reload = null;
   function fill(t) {
     var c = t.c; t.el.textContent = ''; if (!D) return;
@@ -40,7 +45,7 @@
     function load() {
       post(EP, { type: 'pnx_list', gv: u, pw: p }).then(function (j) {
         box.textContent = '';
-        if (j.ok) { D = { wait: j.wait, due: j.due, EP: EP, u: u, p: p }; tags = tags.filter(function (t) { return t.el.isConnected || !D; }); tags.forEach(fill); }
+        if (j.ok) { D = { wait: j.wait, due: j.due, EP: EP, u: u, p: p }; tags = tags.filter(function (t) { return t.el.isConnected || !D; }); tags.forEach(fill); baoBoo(j.due); }
         if (!j.ok) { box.hidden = true; return; }
         var h = el('h3', {}, ['🔔 Phiếu nhận xét chờ xác nhận', j.wait.length ? el('span', { class: 'pnx-n' }, [j.wait.length]) : '']);
         box.append(h);

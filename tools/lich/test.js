@@ -360,4 +360,18 @@ ok('báo cáo giáo viên: đọc file chấm công dạng danh sách và dạng
   assert.deepEqual([o.cc.n, o.cc.den, o.cc.xau.length], [3, '2027-01-12', 1]); f[0].t = f[0].t.replace(',1,ốm', ',,'); f[0].upd = 2; y.cache.cc1 = null; o = call(y, { type: 'bc' }); assert.equal(bcO(o, 'Ms. Lan')['nghi|1'].v, 1); assert.deepEqual([f[0].doc, f[1].doc], [2, 1]);
   y.files = []; y.cache.cc1 = null; assert(!bcO(call(y, { type: 'bc' }), 'Ms. Lan')['tre|1']);
 });
+/* 🐻 Boo nhắc việc */
+ok('Boo: lớp hôm nay, ca trực, gửi bài, cuối tuần', function () {
+  var y = file('2026-12-12T18:05:00+07:00'), bo = function (o) { return y.post(Object.assign({ gv: 'Văn phòng', pw: 'thu' }, o)); }, o;
+  G.dshs(y, [], [], []); G.vpMonth(y.vp, 'THANG 12', '2026-11-30', 35, [['2026-12-12', 0, [['14:00', '21:00']]], ['2026-12-12', 4, [['17:30', '21:00']]]]);
+  assert(!y.post({ type: 'boo', gv: 'Ms. Lan', pw: 'thu' }).ok); assert(!y.post({ type: 'boo', gv: 'Văn phòng', pw: 'sai' }).ok);
+  o = bo({ type: 'boo' }); assert(o.ok, o.error); assert.deepEqual(o.loi, []); assert.equal(o.nay, '2026-12-12');
+  assert.deepEqual(o.lop.map(function (x) { return [x.lop, x.gio, x.dd, x.bg]; }), [['PET C94', '09:45', 0, ''], ['STARTERS A93', '17:30', 0, '']]);   /* PET C94 học 2 ca: tính ca đầu */
+  assert.deepEqual(o.ca, [{ ten: 'QUYNH', g: [['14:00', '21:00']] }, { ten: 'N.ANH TA', g: [['17:30', '21:00']] }]);
+  assert.equal(o.tuan.w, '2026-12-14'); assert.equal(o.tuan.chua.length, 5); assert.deepEqual(o.tuan.pd.map(function (x) { return [x.w, x.n]; }), [['2026-12-14', 1], ['2026-12-21', 1]]);
+  o = bo({ type: 'boo_gui', lop: 'Pet c94', st: 'gui', truc: 'Ngọc Anh' }); assert(o.ok, o.error); assert.equal(o.lop[0].bg, 'Đã gửi'); assert.equal(o.lop[1].bg, '');
+  o = bo({ type: 'boo_gui', lop: 'STARTERS A93', st: 'khong' }); assert.equal(o.lop[1].bg, 'Không có bài'); o = bo({ type: 'boo_gui', lop: 'STARTERS A93', st: 'huy' }); assert.equal(o.lop[1].bg, '');
+  assert(!bo({ type: 'boo_gui', lop: 'MOVERS B91', st: 'gui' }).ok); assert(!bo({ type: 'boo_gui', lop: 'PET C94', st: 'xyz' }).ok); assert(!y.post({ type: 'boo_gui', gv: 'Ms. Lan', pw: 'thu', lop: 'PET C94', st: 'gui' }).ok);
+  y.setNow(Date.parse('2026-12-14T18:05:00+07:00')); o = bo({ type: 'boo' }); assert.equal(o.tuan, null); assert.deepEqual(o.lop.map(function (x) { return x.lop; }), ['MOVERS B91']);
+});
 console.log(n + ' phần đều đạt');

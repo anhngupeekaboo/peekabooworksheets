@@ -81,5 +81,5 @@
     };
     menu.addEventListener('click', function (e) { var t = e.target.closest('a'); if (t && t !== a) { box.hidden = true; a.classList.remove('on'); } });
   }
-  window.PKHD = { mount: mount, nav: nav };
+  window.PKHD = { mount: mount, nav: nav, S: S };   /* S: Boo biết tuốt (office/boo-chat.js) đọc để chỉ cách làm */
 })();
