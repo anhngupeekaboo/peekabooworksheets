@@ -1,0 +1,482 @@
+// Cú pháp: == thư mục | tiêu đề | kịch bản hỏi đáp | kịch bản nghe | từ vựng (cấp:từ-đến ngày)
+// ? câu trắc nghiệm => đáp án (dấu * là đúng) :: giải thích   > câu để xếp từ   _ câu gõ từ [[đáp án|đáp án khác]]
+== grf-starters-a-day23 | Review for Mock Test 3 | GRF STARTERS A2 | GRF STARTERS A2 | grf-starters-a:9-20
+V mother | the woman who is your parent | mẹ
+V bedroom | you sleep in this room | phòng ngủ
+V kitchen | you cook in this room | nhà bếp
+V garden | flowers and trees grow here | khu vườn
+V bread | you eat this with eggs or jam | bánh mì
+V watermelon | a big green fruit that is red inside | quả dưa hấu
+V pineapple | a yellow fruit with green leaves on top | quả dứa
+V mango | a sweet orange and yellow fruit | quả xoài
+V onion | this vegetable can make you cry | củ hành tây
+V kite | you fly this toy on a windy day | con diều
+V doll | a toy that looks like a girl or a baby | búp bê
+V bookcase | you put your books on this | kệ sách
+V cupboard | you put cups and plates in this | tủ có cửa
+V horse | a big animal that people can ride | con ngựa
+V hand | it has five fingers | bàn tay
+V nose | you smell with this | cái mũi
+Q What's your name? | My name's Lucy.
+Q How many people are there in your family? | There are four people.
+Q What do you eat for breakfast? | I eat bread and eggs.
+Q What do you do at school? | I read and write.
+Q How many eyes have you got? | I've got two eyes.
+Q What can you do with your ears? | I can listen to music.
+Q What's your favourite colour? | My favourite colour is blue.
+? This is __ apple. => a / *an / two :: "apple" bắt đầu bằng nguyên âm nên dùng an.
+? I have got two __. => foot / foots / *feet :: Một foot, hai feet.
+? There __ three books on the desk. => is / *are / am :: "three books" là số nhiều nên dùng are.
+? The cat is __ the box. It is inside. => on / under / *in :: Ở bên trong là in.
+? She __ got long hair. => have / *has / is :: She / he / it đi với has got.
+? __ are my new shoes. => This / *These / It :: "shoes" là số nhiều nên dùng These.
+? This is __ ruler. It is Sam's. => *Sam's / Sam / Sams :: Đồ của Sam là Sam's ruler.
+? He __ carrots. => like / *likes / liking :: He đi với likes.
+? I don't __ onions. => *like / likes / liking :: Sau don't dùng động từ nguyên mẫu.
+? How __ pencils have you got? => much / *many / old :: "pencils" đếm được nên dùng How many.
+> I have got a blue pencil case.
+> There are two dogs under the tree.
+> She is wearing a red skirt.
+> This is my sister's teddy bear.
+> He doesn't like orange juice.
+> How many eyes has the monster got?
+== grf-starters-a-day24 | Review for the Speaking Test | GRF STARTERS A3 | GRF STARTERS A3 | grf-starters-a:15-22
+V teacher | this person helps you learn at school | giáo viên
+V spider | a small animal with eight legs | con nhện
+V frog | a green animal that can jump and swim | con ếch
+V snake | a long animal with no legs | con rắn
+V robot | a machine that can walk or talk | rô-bốt
+V teddy bear | a soft toy that looks like a bear | gấu bông
+V ears | you listen with these | đôi tai
+V eyes | you see with these | đôi mắt
+V trousers | you wear these on your legs | quần dài
+V socks | you wear these on your feet, in your shoes | đôi vớ
+V hat | you wear this on your head | cái mũ
+V handbag | a small bag for a woman's things | túi xách tay
+V sausages | long thin food made of meat | xúc xích
+V coconut | a big brown fruit with white food and water inside | quả dừa
+V ruler | you draw a straight line with this | cây thước
+V rubber | it cleans pencil lines off your paper | cục tẩy
+? __ colour is the frog? – It's green. => Who / *What / Where :: Hỏi màu: What colour.
+? __ is the teddy bear? – It's on the desk. => What / Who / *Where :: Trả lời bằng nơi chốn nên hỏi Where.
+? What's the girl doing? – She's __ a book. => read / *reading / reads :: is + động từ thêm -ing.
+? Have you got a pet? – Yes, I __. => am / do / *have :: Hỏi Have you got thì trả lời Yes, I have.
+? Has the snake got legs? – No, it __. => *hasn't / haven't / isn't :: Has it got? No, it hasn't.
+? Do you like elephants? – Yes, I __. => am / *do / like :: Hỏi Do you thì trả lời Yes, I do.
+? There are __ crayons in the box. => a / *some / an :: "crayons" số nhiều, câu khẳng định dùng some.
+? There aren't __ rulers on the desk. => some / a / *any :: Câu phủ định dùng any.
+? Put the pencil __ the book and the box. => *between / in / on :: Ở giữa hai vật là between.
+? How old are you? – I'm __. => fine / *seven / Lucy :: Hỏi tuổi thì trả lời bằng số.
+> Where is the red robot?
+> She is wearing a blue dress.
+> The spider is next to the snake.
+> I have got two big eyes.
+> There are some books on the desk.
+> What do you do at school?
+== grf-starters-c-day12 | Review 1–11 | GRF STARTERS C1.1 | GRF STARTERS C1.2 | grf-starters-c:1-11
+V hippo | a big grey animal that loves water | con hà mã
+V giraffe | a very tall animal with a long neck | hươu cao cổ
+V monkey | a funny animal that climbs trees | con khỉ
+V goat | a farm animal that gives milk | con dê
+V helicopter | it flies, and it has no wings | trực thăng
+V beach | you can play on the sand here | bãi biển
+V sea | fish live in this big blue water | biển
+V balloon | a party toy with air inside | bóng bay
+V classroom | you have lessons in this room | phòng học
+V window | you can look outside through this | cửa sổ
+V pear | a green or yellow fruit | quả lê
+V apple juice | a cold drink made from apples | nước táo
+V badminton | you play this sport with a racket | cầu lông
+V hockey | you play this sport with a long stick | khúc côn cầu
+V jeans | blue trousers | quần bò
+V glasses | you wear these to see better | mắt kính
+? __ you got a bike? – Yes, I have. => Do / *Have / Are :: Có "got" thì hỏi bằng Have.
+? __ you swim? – Yes, I can. => *Can / Do / Are :: Trả lời I can thì hỏi Can.
+? __ it a cat? – No, it isn't. => Has / Does / *Is :: Trả lời isn't thì hỏi Is.
+? There __ a clock on the wall. => are / *is / have :: "a clock" là số ít.
+? The ball is __ the table and the chair. => in / *between / on :: Ở giữa hai vật.
+? The boy is __ his bike. => ride / rides / *riding :: is + V-ing; ride bỏ e thêm ing.
+? This is my __ hat. It is Dad's. => *dad's / dad / dads :: Sở hữu thêm 's.
+? How __ apples are there? => much / old / *many :: "apples" đếm được.
+? __ are my grandparents. => This / *These / That :: Hai người trở lên dùng These.
+? __ they running? – Yes, they are. => *Are / Do / Can :: Trả lời they are thì hỏi Are.
+> There are four birds in the tree.
+> The dog is behind the sofa.
+> Have you got a yellow T-shirt?
+> The girls are playing tennis.
+> She has got short black hair.
+> Can your brother ride a horse?
+== grf-movers-a-day20 | Review + Speaking Test 2 | GRF MOVERS A2 | GRF MOVERS A2 | grf-movers-a:11-17
+? The woman __ is wearing a hat is my aunt. => which / *who / where :: who dùng cho người.
+? This is the shop __ I bought my scarf. => *where / who / that is :: where dùng cho nơi chốn.
+? My laptop is __ than your laptop. => new / *newer / newest :: So sánh hơn: adj-er + than.
+? It is the __ interesting film of the year. => more / *most / very :: So sánh nhất tính từ dài: the most.
+? She is one of the best __ in our school. => singer / *singers / sing :: one of the + số nhiều.
+? Yesterday we __ to the island by boat. => go / goed / *went :: go – went.
+? I __ see the film because I was ill. => don't / *didn't / wasn't :: Quá khứ phủ định: didn't + V0.
+? Would you like __ a comic? => read / reading / *to read :: would like to + V0.
+? There is a cup __ tea on the table. => *of / with / for :: a cup of tea.
+? He is good at __ pictures. => draw / *drawing / draws :: Sau giới từ at dùng V-ing.
+> My brother is taller than my dad.
+> The boy who is laughing is Peter.
+> We went to the cinema last Saturday.
+> I would like to be a doctor.
+> This is the most beautiful beach in the town.
+> Did you go on holiday last year?
+== grf-movers-a-day30 | Review + Speaking Test 3 | GRF MOVERS A3 | GRF MOVERS A3 | grf-movers-a:21-25
+? This is my __ car. => grandparents / *grandparents' / grandparent :: Danh từ số nhiều tận cùng s: thêm dấu ' phía sau.
+? She __ swim when she was four. => can / *could / is :: Quá khứ của can là could.
+? There isn't __ milk in the fridge. => some / a / *any :: Câu phủ định dùng any.
+? Can I have __ bread, please? => a / *some / many :: bread không đếm được; lời xin dùng some.
+? How __ water do you drink every day? => many / *much / often :: water không đếm được.
+? He plays football __ than me. => good / *better / best :: well – better.
+? The man __ lives next door is a clown. => *who / which / where :: who dùng cho người.
+? We __ to be quiet in the library. => must / *have / should :: have to + V0.
+? You __ eat too many sweets. => should / don't / *shouldn't :: Lời khuyên không nên.
+? My cousin enjoys __ in the sea. => swim / *swimming / to swim :: enjoy + V-ing.
+> My uncle's house has got a big balcony.
+> Is there any cheese in the kitchen?
+> She could ride a bike when she was five.
+> We need some eggs and some flour.
+> My aunt is the funniest person in my family.
+> What did you have for lunch yesterday?
+== grf-movers-b-day10 | Review + Speaking Test 4 | GRF MOVERS B1 | GRF MOVERS B1 | grf-movers-b:1-8
+? You __ feed the lions. It's dangerous! => must / *mustn't / can :: mustn't: không được làm.
+? Dolphins are __ than sharks. => clever / *cleverer / cleverest :: So sánh hơn có than.
+? The parrot flew __ the cage and into the garden. => *out of / onto / up :: Từ bên trong ra ngoài: out of.
+? __ do you like pandas? – Because they're cute. => What / Who / *Why :: Trả lời Because thì hỏi Why.
+? What's the weather like? – It's __. => rain / *rainy / rained :: It's + tính từ.
+? It __ a lot last night. => snow / snows / *snowed :: last night: quá khứ đơn.
+? We have our swimming lesson __ Friday. => in / *on / at :: on + thứ trong tuần.
+? The film starts __ six o'clock. => *at / on / in :: at + giờ.
+? It was cold, so she __ on her coat. => puts / putted / *put :: Quá khứ của put vẫn là put.
+? The snail moves very __. => slow / *slowly / slower :: Trạng từ bổ nghĩa cho moves.
+> You must wear a coat today.
+> The kangaroo is jumping over the snake.
+> What was the weather like yesterday?
+> My birthday is in July.
+> The whale is the biggest animal in the sea.
+> He took off his wet boots.
+== grf-movers-b-day18 | Full test review: Units 9–12 | MOVERS B2 - PART 2 | MOVERS C1 - PART 4 | grf-movers-b:11-17
+? What's the matter? – I've got __ headache. => an / *a / some :: a headache.
+? My __ hurts. I ate too much cake. => tooth / arm / *stomach :: Ăn quá nhiều thì đau bụng.
+? The dentist looked at my __. => tooth / *teeth / tooths :: Một tooth, nhiều teeth.
+? You need __ drink some water. => *to / for / at :: need to + V0.
+? I went to bed early __ I was tired. => but / *because / or :: because nêu lý do.
+? The village is at the __ of the mountain. => between / *bottom / behind :: at the bottom of: ở chân núi.
+? There is __ in the forest. It's quiet. => someone / everyone / *no one :: Yên tĩnh vì không có ai.
+? I'm thirsty. I want __ to drink. => *something / someone / nothing :: Đồ uống là vật nên dùng something.
+? The leaves __ from the trees last week. => fall / *fell / falling :: fall – fell.
+? The children sat __ the fire and sang. => *by / into / onto :: by the fire: cạnh đống lửa.
+> I have got a toothache and a cough.
+> You should see the doctor today.
+> The river is behind the forest.
+> Everyone in my family likes the countryside.
+> She hurt her foot when she fell.
+> There is a farm at the top of the hill.
+== grf-movers-b-day20 | Review + Speaking Test 5 | GRF MOVERS B2 | GRF MOVERS B2 | grf-movers-b:11-17
+? __ the matter with your leg? => Who's / *What's / Where's :: What's the matter?
+? She's got a cold, __ she can't go to school. => because / but / *so :: so nêu kết quả.
+? There are three __ in the hospital. => woman / womans / *women :: woman – women.
+? He needs __ new glasses. => to / *some / an :: need + danh từ; glasses số nhiều.
+? The lake is __ the mountain and the forest. => *between / into / up :: Ở giữa hai nơi.
+? Is __ at home? – Yes, my grandma is. => something / *anyone / nothing :: Hỏi về người: anyone.
+? The cows ate __ the grass in the field. => *all / every / each one :: all the + danh từ không đếm được.
+? Last weekend we __ a picnic in the field. => have / has / *had :: have – had.
+? The ducks are swimming __ the lake. => under of / *in / between :: Bơi trong hồ: in the lake.
+? You look ill. You __ go home. => mustn't / *should / can't :: Lời khuyên nên làm: should.
+> The nurse is helping the old man.
+> There is a waterfall behind those rocks.
+> I like the countryside because it is quiet.
+> We walked through the forest yesterday.
+> Someone is waiting for you outside.
+> My grandpa has got a pain in his back.
+== grf-movers-b-day30 | Final review + Speaking Test 6 | MOVERS C1 - PART 4 | MOVERS C2 - PART 4 | grf-movers-b:21-28
+? My sister is the __ in our family. => young / younger / *youngest :: So sánh nhất có the.
+? You __ run in the library. => must / *mustn't / should :: Nội quy: không được chạy.
+? The kitten jumped __ the box and ran away. => *out of / into / between :: Nhảy ra ngoài rồi chạy đi.
+? Yesterday I __ my homework before dinner. => do / *did / done :: do – did.
+? What's the matter? – My ear __. => hurt / *hurts / hurting :: My ear là số ít.
+? A library is a place __ you can read books. => who / which / *where :: where dùng cho nơi chốn.
+? Have you got __ brothers? => *any / a / much :: Câu hỏi với số nhiều: any.
+? I was hungry __ I made a sandwich. => but / *so / because :: so nêu kết quả.
+? He speaks English very __. => good / *well / better :: Trạng từ của good là well.
+? What __ you do last weekend? => do / are / *did :: last weekend: did.
+> The girl with curly hair is my cousin.
+> We must wash our hands before lunch.
+> It was very windy at the beach.
+> The farmer has got more sheep than cows.
+> Where did you go on holiday?
+> There is nothing in my bag.
+== grf-movers-c-day30 | Final review + Speaking Test 3 | GRF MOVERS C2 | GRF MOVERS C2 | grf-movers-c:11-17
+? Jill is laughing __ a funny film. => to / *at / on :: laugh at.
+? On Monday, it __ very cold. => is / were / *was :: it + was.
+? How did you go there? – We __ a bus. => *caught / catched / catch :: catch – caught.
+? A dictionary is a book __ helps you with words. => who / where / *which :: which dùng cho vật.
+? Elephants are __ than horses. => heavy / *heavier / heaviest :: heavy đổi y thành i, thêm er.
+? The boy __ got a towel is Tom. => *who's / whose / which :: who's = who has.
+? Would you like a __ of soup? => slice / *bowl / loaf :: a bowl of soup.
+? You've got a temperature. You must __ in bed. => *stay / to stay / staying :: must + V0.
+? December is the __ month of the year. => twelve / *twelfth / twelveth :: Số thứ tự: twelfth.
+? Jack was tired, __ he couldn't sleep. => so / because / *but :: Hai ý trái ngược: but.
+> The man who is reading is a teacher.
+> There are some bananas in the basket.
+> My sister got up at seven o'clock.
+> The puppy is sleeping under the chair.
+> We went to the farm by train.
+> She is wearing a scarf because it is cold.
+== flyers-c-day30 | Final review + Speaking Test | FLYERS C1 | FLYERS C1 | flyers-c:1-14
+? We __ going to watch a quiz show tonight. => is / *are / will :: we are going to.
+? What about __ a magazine? => read / to read / *reading :: What about + V-ing.
+? Let's __ on a nature walk. => going / *go / to go :: Let's + V0.
+? I took an umbrella __ it was raining. => so / *because / but :: because nêu lý do.
+? We __ to wear a uniform. It is the rule. => must / *have / should :: have to + V0.
+? Tomorrow is Sunday. I __ get up early. => mustn't / *don't have to / have to :: don't have to: không cần.
+? She sings __. => beautiful / *beautifully / beauty :: Trạng từ bổ nghĩa cho sings.
+? He drives too __. => slow and / *fast / fastly :: Trạng từ của fast vẫn là fast.
+? My uncle is __ tall. He is two metres! => *very / a bit / not :: Cao hai mét là rất cao.
+? Have you ever __ to an aquarium? => be / were / *been :: Have you ever been to.
+> My cousin is going to record the programme.
+> Why don't we visit the museum on Saturday?
+> We don't have to take notes today.
+> She answered the question very quietly.
+> I missed the bus so I walked home.
+> The tortoise is moving extremely slowly.
+== grf-flyers-a-day10 | Review + Speaking Test 1 | GRF FLYERS A1 | GRF FLYERS A1 | grf-flyers-a:2-7
+? Is there __ in the bathroom? – No, it's empty. => someone / *anyone / everyone :: Câu hỏi về người: anyone.
+? I looked __, but I couldn't find my comb. => somewhere / nowhere / *everywhere :: Tìm khắp nơi mà không thấy.
+? Brush your teeth before you __ to bed. => *go / going / went :: before + S + V.
+? You __ turn left at the chemist's. => to / *should / are :: should + V0.
+? The person __ works in a bank is my aunt. => which / *who / where :: who dùng cho người.
+? This soup tastes __ chicken. => as / than / *like :: taste like + danh từ.
+? The perfume smells __. => *lovely / beautifully / like nice :: smell + tính từ.
+? That song makes me __. => happily / *happy / to happy :: make sb + tính từ.
+? There is __ in the fridge. We must go shopping. => anything / *nothing / everything :: Tủ trống nên phải đi mua.
+? After we __ dinner, we washed the plates. => finish / *finished / finishing :: Câu chuyện quá khứ.
+> Everyone in my class likes pizza.
+> The film made my little sister cry.
+> This flower smells like honey.
+> A castle is a place where kings lived.
+> I washed my face after I got up.
+> Someone left an umbrella at the bus stop.
+== grf-flyers-a-day12 | Unit 4 practice: time and school | GRF FLYERS A2 - PART 4 | GRF FLYERS A1 - PART 2 | grf-flyers-a:11-11
+? 7.30 is __ seven. => quarter past / *half past / half to :: 30 phút: half past.
+? 8.45 is quarter __ nine. => past / *to / at :: Kém 15: quarter to.
+? Our geography lesson is __ Monday. => at / in / *on :: on + thứ.
+? School starts __ eight o'clock. => *at / on / in :: at + giờ.
+? My birthday is __ December. => on / at / *in :: in + tháng.
+? We have lunch at __. It's 12 o'clock. => midnight / *midday / evening :: 12 giờ trưa: midday.
+? You can look for a country on a map in the __ lesson. => maths / music / *geography :: Bản đồ học ở môn địa lý.
+? Quarter past ten is __. => 10.45 / 9.45 / *10.15 :: past: hơn 15 phút.
+? __ time does the film finish? => *What / Which / How :: What time.
+? I was born __ 2016. => on / *in / at :: in + năm.
+> My history lesson starts at half past nine.
+> What time do you get up on Sundays?
+> We learned about old castles in history.
+> The museum opens at quarter to ten.
+> I have art on Thursday afternoons.
+> She finished her homework before midnight.
+== grf-flyers-a-day13 | Revision 1: Units 1–4 | GRF FLYERS A1 - PART 4 | GRF FLYERS A1 - PART 1 | grf-flyers-a:2-11
+? __ was at the party. It was great! => No one / *Everyone / Anyone :: Vui vì mọi người đều đến.
+? I need a shelf __ I can put my books. => who / *where / which :: where dùng cho nơi đặt sách.
+? You look __. Are you ill? => terribly / *terrible / like terrible :: look + tính từ.
+? The cooker is in the __. => bathroom / bedroom / *kitchen :: Bếp nấu ở trong nhà bếp.
+? We __ to the airport by taxi yesterday. => go / *went / goes :: yesterday: quá khứ đơn.
+? The bank closes at quarter __ four. => *to / at / on :: quarter to four: 3.45.
+? Clean the table before you __ your homework. => did / doing / *do :: before + hiện tại đơn.
+? It __ like a dinosaur, but it's a lizard. => *looks / sees / watches :: look like: trông giống.
+? Rainy days make him __. => sadly / *sad / sadness :: make sb + tính từ.
+? You can buy medicine at the __. => bookshop / cinema / *chemist's :: Thuốc bán ở chemist's.
+> Is there anything in the cupboard?
+> My mum makes a cake that tastes like chocolate.
+> The bus stop is next to the bookshop.
+> We studied languages and science this morning.
+> You should wash your hands before dinner.
+> The man who drives the taxi is friendly.
+== grf-flyers-a-day14 | Unit 5: comparisons and plans | GRF FLYERS A3 - PART 4 | GRF FLYERS A2 - PART 1 | grf-flyers-a:15-15
+? Bananas are __ cheap as apples here. => so much / *as / than :: as + adj + as.
+? This market is __ than the supermarket. => busy / *busier / busiest :: So sánh hơn có than.
+? It is the __ shop in the street. => good / better / *best :: good – better – best.
+? A pineapple is __ expensive than a tomato. => most / *more / as :: Tính từ dài: more … than.
+? We are going __ a cake this afternoon. => make / making / *to make :: be going to + V0.
+? Shall we __ some fruit? => *buy / to buy / buying :: Shall we + V0.
+? Look at the clouds! It is __ rain. => going / *going to / will :: Có dấu hiệu: be going to.
+? My soup isn't as hot __ yours. => than / like / *as :: not as … as.
+? What are you __ to do at the weekend? => go / *going / will :: What are you going to do?
+? Your picture is __ than mine. => gooder / best / *better :: good – better.
+> My bag is as heavy as your bag.
+> Shall we meet at the market?
+> She is going to cook dinner tonight.
+> This is the most delicious cake in the shop.
+> Tomatoes are cheaper than strawberries.
+> They are not going to buy any bread.
+== grf-flyers-a-day20 | Review + Speaking Test 2 | GRF FLYERS A2 | GRF FLYERS A2 - PART 3 | grf-flyers-a:11-17
+? She has __ a famous photographer. => meet / *met / meeting :: has + V3: met.
+? Have you ever __ a horse? => rode / ride / *ridden :: ride – rode – ridden.
+? I'd like to __ an artist when I'm older. => *be / being / been :: would like to + V0.
+? I have never __ snow. => saw / *seen / see :: see – saw – seen.
+? My brother is as __ as my dad. => taller / *tall / tallest :: as + adj + as.
+? They __ going to visit a castle. => is / will / *are :: they are going to.
+? A person who paints pictures is a __. => singer / *painter / pilot :: paint + er.
+? The train leaves __ half past six. => in / on / *at :: at + giờ.
+? I wouldn't like to be a dentist __ it looks difficult. => so / *because / but :: because nêu lý do.
+? He has __ his homework. He can play now. => *finished / finish / finishing :: has + V3.
+> I would like to be an actor.
+> My aunt has worked in a theatre.
+> We have never flown in a plane.
+> She is the best tennis player in the team.
+> Are you going to take a photo?
+> A journalist writes for a newspaper.
+== grf-flyers-a-day30 | Final review + Speaking Test 3 | GRF FLYERS A3 | GRF FLYERS A3 - PART 3 | grf-flyers-a:21-27
+? That bag looks heavy. I __ carry it for you. => am / *will / going to :: Quyết định ngay lúc nói: will.
+? We __ going to visit the castle tomorrow. We have tickets. => will / *are / is :: Đã có kế hoạch: be going to.
+? The queen has __ a new crown. => buy / buying / *bought :: buy – bought – bought.
+? The boy __ is holding a cup won the race. => *who / which / where :: who dùng cho người.
+? Our team __ the match last Saturday. => win / *won / winning :: win – won.
+? She was __ than the other runners. => fast / fastest / *faster :: So sánh hơn có than.
+? You __ wear a helmet when you play hockey. => can't / *should / shouldn't :: Nên đội mũ bảo hiểm.
+? They have __ skiing twice. => go / went / *been :: have been skiing.
+? A knight is a man __ rode a horse and fought. => *who / where / which :: who dùng cho người.
+? I fell over __ I was running. => but / *when / so :: when: khi đang chạy.
+> The king lived in an enormous castle.
+> I think our team will win the match.
+> The girl who is wearing a medal is my cousin.
+> They are going to play volleyball after school.
+> Have you ever seen a real crown?
+> He was so tired that he sat down.
+== grf-flyers-b-day10 | Review + Speaking Test 4 | GRF FLYERS B1 | GRF FLYERS B1 | grf-flyers-b:1-7
+? We __ sleeping when we heard a noise. => are / was / *were :: we were + V-ing.
+? While Harry was __ his bike, he saw a bat. => ride / *riding / rode :: was + V-ing.
+? You __ take a torch. It's dark in the cave. => *should / shouldn't / might not :: Lời khuyên nên làm.
+? If it __, we stay in the tent. => rain / *rains / raining :: If + hiện tại đơn; it rains.
+? If you mix blue and yellow, you __ green. => got / getting / *get :: Điều luôn đúng: hiện tại đơn.
+? I love __ sandcastles in summer. => build / *building / built :: love + V-ing.
+? My sister is good at __ kites. => *flying / fly / flew :: good at + V-ing.
+? What __ you doing at eight o'clock last night? => are / *were / did :: Quá khứ tiếp diễn: were you doing.
+? In __, leaves fall from the trees. => spring / summer / *autumn :: Lá rụng vào mùa thu.
+? It was so __ that we couldn't see the road. => sunny / *foggy / warm :: Sương mù làm không thấy đường.
+> I was reading when the lights went out.
+> If it is sunny, we go to the beach.
+> You should not walk in the forest alone.
+> While we were camping, it started to rain.
+> She enjoys making snowmen in winter.
+> The stars were shining above our tent.
+== grf-flyers-b-day20 | Review + Speaking Test 5 | GRF FLYERS B2 | GRF FLYERS B2 | grf-flyers-b:11-17
+? Take a coat. It __ be cold tonight. => is / *might / has :: might + V0: có thể.
+? People first __ to the moon in 1969. => *went / have gone / go :: Có năm cụ thể: quá khứ đơn.
+? I have __ been to London, but I'd like to go. => ever / *never / yet :: Chưa bao giờ: never.
+? Have you packed your suitcase __? => already / never / *yet :: Câu hỏi: yet ở cuối câu.
+? In the future, robots __ do our homework. => were / *will / have :: Dự đoán tương lai: will.
+? She has __ in Paris since 2020. => live / living / *lived :: has + V3.
+? The astronaut __ a photo of the Earth yesterday. => has taken / *took / takes :: yesterday: took.
+? The boy __ the striped scarf is my cousin. => *with / who / which :: with + danh từ.
+? We might not __ enough time. => having / has / *have :: might not + V0.
+? Dinosaurs lived a long time __. => before / *ago / since :: a long time ago.
+> We might visit the pyramids next summer.
+> Have you ever seen a rocket?
+> My uncle has already bought the tickets.
+> People will live on the moon one day.
+> She forgot to pack her sunglasses.
+> The children have just arrived at the hotel.
+== grf-flyers-b-day30 | Final review + Speaking Test 6 | GRF FLYERS B3 | GRF FLYERS B3 - PART 3 | grf-flyers-b:21-27
+? I __ my leg while I was playing football. => hurted / was hurting / *hurt :: hurt – hurt – hurt.
+? If you are thirsty, __ some water. => drank / *drink / drinking :: Câu khuyên: V0.
+? There isn't __ in the classroom. => no one / *anyone / someone :: Đã có isn't nên dùng anyone.
+? The knife is made __ metal. => *of / from the / with :: be made of + chất liệu.
+? He has worked here __ five years. => since / ago / *for :: for + khoảng thời gian.
+? This is the __ mountain in the country. => higher / *highest / high :: So sánh nhất có the.
+? A firefighter is a person who __ out fires. => put / putting / *puts :: who thay cho một người.
+? You don't __ to bring any food. => *have / must / should :: don't have to.
+? The baby is asleep, __ please be quiet. => because / *so / but :: so nêu kết quả.
+? What __ if you put ice in the sun? => happen / *happens / happening :: Luôn đúng: hiện tại đơn.
+> The waiter was carrying four plates.
+> My grandparents have lived here since 1990.
+> You might need an umbrella this afternoon.
+> She was wearing the same shoes as me.
+> If I have time, I will help you.
+> The museum was closed when we arrived.
+== grf-flyers-c-day10 | Review + Speaking Test 1 | GRF FLYERS C1 | GRF FLYERS C1 | grf-flyers-c:1-7
+? Robert was __ a torch when he heard the noise. => carry / carried / *carrying :: was + V-ing.
+? The kite is __ the tree. It isn't touching it. => in / *above / on :: Ở phía trên, không chạm: above.
+? Go __ the bridge and turn left. => *over / between / inside :: Đi qua cầu: over the bridge.
+? The library is __ the corner of King Street. => in the / *at / to :: at the corner.
+? The sofa wasn't __ enough for four people. => biggest / bigger / *big :: tính từ + enough.
+? It was __ dark to see the path. => enough / *too / so that :: too + adj + to V0.
+? There __ be any cars in the future. People will fly. => will / *won't / aren't :: Sẽ không có: won't.
+? I'm __ to learn volleyball next term. => will / go / *going :: be going to.
+? The film finished __ midnight. => *at / on / in :: at midnight.
+? Last winter we __ skiing in the mountains. => go / *went / have gone :: last winter: went.
+> The museum is on the right.
+> He was too tired to finish the race.
+> People might live on another planet.
+> I did my geography project last night.
+> They heard a strange noise in the cave.
+> We are going to stay in a hotel.
+== grf-flyers-c-day20 | Review + Speaking Test 2 | GRF FLYERS C2 | GRF FLYERS C2 | grf-flyers-c:11-17
+? These gloves are made __ wool. => with / *of / by :: be made of + chất liệu.
+? Paper is made __ wood. => *from / of the / in :: Gỗ đã biến đổi thành giấy: made from.
+? The school play is __ the twentieth of June. => in / at / *on :: on + ngày.
+? The girl __ wearing a striped dress is Emma. => whose / *who's / which :: who's = who is.
+? Have you ever __ octopus? => ate / eat / *eaten :: eat – ate – eaten.
+? You __ put so much salt in the soup. => should / *shouldn't / mustn't to :: Không nên cho nhiều muối.
+? An airport is a place __ you catch a plane. => which / who / *where :: where dùng cho nơi chốn.
+? I waited at the station __ the train came. => *until / during / while :: until: cho đến khi.
+? Scissors are something __ you use to cut paper. => who / *which / where :: which dùng cho vật.
+? This belt is made of __. => leathers / a leather / *leather :: Chất liệu không đếm được, không dùng a.
+> The key is made of metal.
+> My birthday is on the first of October.
+> Have you ever eaten Italian food?
+> A dentist is someone who looks after teeth.
+> The boy who has a gold medal is John.
+> You should add some sugar to the flour.
+== grf-flyers-c-day30 | Final review + Speaking Test 3 | GRF FLYERS C3 | GRF FLYERS C3 | grf-flyers-c:1-26
+? By the time we arrived, everyone __ home. => goes / *had gone / going :: Việc xảy ra trước: had + V3.
+? She has __ eaten her lunch. She's not hungry. => yet / ever / *already :: Đã ăn rồi: already.
+? My suitcase is __ than yours. => heavy / *heavier / heaviest :: So sánh hơn có than.
+? The cake __ by my grandma. => made / *was made / makes :: Bị động: was made.
+? If it's windy, we __ fly our kites. => *can / were / had :: If + hiện tại, can + V0.
+? I don't know __ this pencil case belongs to. => where / when / *who :: belong to một người: who.
+? We had __ fun at the festival. => many / *a lot of / a few :: fun không đếm được.
+? He hurt __ when he fell off his bike. => him / his / *himself :: Tự làm mình đau: himself.
+? The shop __ sells comics is closed. => who / where / *which :: which dùng cho vật, làm chủ ngữ.
+? Neither my mum __ my dad can swim. => *nor / or not / and :: neither … nor.
+> The pilot was waiting for the passengers.
+> Have you finished your science project yet?
+> This is the oldest castle in the country.
+> We couldn't go out because of the storm.
+> My brother wants to be an engineer.
+> I have known my best friend for six years.
+== grf-movers-b-24-day23 | Review + Speaking practice for Test 3 | S24 B3 - Part 4 | GRF MOVERS C1 - PART 2 | grf-movers-b-24:17-20
+? What's the weather like? – It's __ and I need an umbrella. => sunny / *rainy / hot :: Cần ô vì trời mưa.
+? What's the matter? – I've __ a cough. => have / *got / has :: I've got a cough.
+? How about __ a picnic in the park? => have / to have / *having :: How about + V-ing.
+? What about __ to the cinema? => go / *going / goes :: What about + V-ing.
+? When I am sad, I __ to music. => *listen / listens / listening :: I đi với động từ nguyên mẫu.
+? When she __ home, she does her homework. => get / *gets / getting :: she + V-s.
+? My brother is good at __. => skate / skates / *skating :: be good at + V-ing.
+? My cat is __ Snowy. => call / calls / *called :: be called: có tên là.
+? Let's go for a __. => walking / *walk / walks :: go for a + danh từ.
+? I __ that whales are the biggest animals. => *know / knows / knowing :: I know.
+> What was the weather like yesterday?
+> I think this story is very funny.
+> When it rains, we play games at home.
+> She is good at drawing animals.
+> He has got a bad toothache.
+> How about going for a swim?
+== grf-movers-b-24-day24 | Review for Test 3: Days 17–23 | GRF MOVERS C1 - PART 4 | S24 B3 - Part 2 | grf-movers-b-24:17-20
+? It was __, so we made a snowman. => sunny / *snowy / rainy :: Có tuyết mới làm được người tuyết.
+? Her tooth hurts. She has got __. => headache / *toothache / a cough :: Đau răng: toothache.
+? How about __ some lemonade? => make / makes / *making :: How about + V-ing.
+? When I __ a bath, I sing. => has / *have / having :: I have a bath.
+? When Dad is tired, he __ to bed early. => go / *goes / going :: he + V-s.
+? We are good __ playing football. => in at / *at / to :: be good at.
+? There is a boy __ Tom in my class. => call / calling / *called :: a boy called Tom.
+? They went for a __ on their bikes. => rode / *ride / riding :: go for a ride.
+? I don't __ it is going to rain. => *think / thinks / thinking :: Sau don't dùng V0.
+? Does she __ your name? => knows / *know / knew :: Sau does dùng V0.
+> When I am ill, I stay in bed.
+> What about having pizza for dinner?
+> The puppy is called Max.
+> I know that bats sleep in the day.
+> There was a big rainbow in the sky.
+> We went for a walk by the lake.

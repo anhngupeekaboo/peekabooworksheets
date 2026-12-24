@@ -126,6 +126,16 @@ def pres_cell(book, u, S, V, slug, n):
     return out
 
 
+def all_days(spec):
+    """Day trong file cấp + Day ôn, thi nói (onday: do tools/onday/build.py dựng), theo thứ tự buổi"""
+    return sorted(spec['days'] + [dict(d, onday=1) for d in spec.get('onday', [])], key=lambda d: int(d['day'].split('-')[0]))
+
+
+def review_words(rel):
+    s = open(os.path.join(ROOT, rel, 'bai-1', 'index.html'), encoding='utf-8').read()
+    return ', '.join(re.findall(r'"w": "([^"]+)"', s)[:12])
+
+
 def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json')))
     S = video_scripts(T)
@@ -139,13 +149,13 @@ def build():
             a = int(d['day'].split('-')[0])
             return next((u for u in units if u['from'] <= a <= u['to']), None)
         rows, last = '', None
-        days = spec['days']
+        days = all_days(spec)
         rng_all = f"Day {days[0]['day'].split('-')[0]} – {days[-1]['day'].split('-')[-1]}"
         for k, d in enumerate(days):
             rel = d.get('path') or f"kids/{slug}/day{d['day']}/"  # SuperKids B: bài nằm ở superkids/<chủ đề>/day…/
             hub = open(os.path.join(ROOT, rel, 'index.html')).read()
-            m = re.search(r'<p class="lead">(.*?)</p>', hub); words = html.unescape(m.group(1)) if m else ''
-            names = [(f'Exercise {a}', b) for a, b in re.findall(r'<b>(?:Bài|Exercise <em>)(\d+)(?:</em>)?</b><span>([^<]*)</span>', hub)]
+            m = re.search(r'<p class="lead">(.*?)</p>', hub); words = html.unescape(m.group(1)) if m else review_words(rel) if d.get('onday') else ''
+            names = [(f'Exercise {a}', b) for a, b in re.findall(r'<b>(?:Bài|Exercise <em>|<em>Exercise </em>)(\d+)(?:</em>)?</b>(?:<img[^>]*><div>)?<span>([^<]*)</span>', hub)]
             daylist.setdefault(slug, []).append({**({'p': rel} if d.get('path') else {}), 'd': d['day'], 't': html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>', hub, re.S).group(1)), 'ex': [f'{html.unescape(a)} – {html.unescape(b)}' for a, b in names]})
             u = unit_of(d); uname = spec['units'][str(d['unit'])][0]
             if uname != last:

@@ -200,5 +200,19 @@
     "f_relative"
    ]
   }
+ ],
+ "onday": [
+  {
+   "day": "12-15",
+   "unit": 20,
+   "title": "Review Units 17–20 + Speaking Test",
+   "emoji": "⭐"
+  },
+  {
+   "day": "26-30",
+   "unit": 5,
+   "title": "Final review: 10 formulas + Speaking Test",
+   "emoji": "⭐"
+  }
  ]
 }

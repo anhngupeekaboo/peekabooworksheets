@@ -399,7 +399,93 @@ function results_(d) {
   var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0;
   var classes = classList_().classes.filter(function (c) { return all || c.gv === gv; });
   var rows = weekRows_().filter(function (r) { return !isExam_(r[C.url]); });   /* thẻ lớp: chỉ bài lesson plan, bài luyện thi xem ở chuông thông báo */
-  return { ok: true, res: resultsOf_(rows, classes, function (lop) { try { return rosterOf_(lop); } catch (e) { return []; } }) };
+  var res = resultsOf_(rows, classes, function (lop) { try { return rosterOf_(lop); } catch (e) { return []; } });
+  try { vidThem_(res); } catch (e) { console.error(e); }
+  return { ok: true, res: res };
+}
+
+/* ===== Video trả bài: nhóm Facebook + Zalo =====
+   Tab "🎥 Video trả bài" của file THỐNG KÊ, mỗi lần nộp 1 dòng. Dòng Zalo do cô / văn phòng bấm trong bảng Xem kết quả (office/video.js);
+   dòng Facebook được chép từ nhóm vào tab này. Số video trong tháng tự lên phiếu nhận xét. Giáo viên chỉ ghi được cho lớp mình. */
+var VID_TAB = '🎥 Video trả bài', VID_HEAD = ['Ngày nộp', 'Lớp', 'Họ tên', 'Nickname', 'Nguồn', 'Loại', 'Số video', 'Người ghi', 'Lúc ghi', 'Mã'];
+var VD = { ngay: 0, lop: 1, ten: 2, nick: 3, ng: 4, loai: 5, v: 6, ai: 7, at: 8, id: 9 }, VID_LOAI = ['Kids A-Z', 'Thuyết trình', 'Lồng tiếng', 'Khác'];
+function vidSheet_(make) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(VID_TAB); if (sh || !make) return sh;
+  sh = ss.insertSheet(VID_TAB);
+  sh.getRange(1, 1, sh.getMaxRows(), VID_HEAD.length).setNumberFormat('@');   /* giữ ngày dạng chữ 2026-12-24 */
+  sh.getRange(1, 1, 1, VID_HEAD.length).setValues([VID_HEAD]).setFontWeight('bold').setBackground('#DCE3FB'); sh.setFrozenRows(1);
+  return sh;
+}
+function vidRows_() { return ddRows_(vidSheet_(), VID_HEAD); }
+/* bé nào trong ds [[họ tên, …, nickname]]: khớp họ tên, không có thì nickname (chỉ khi đúng một bé); -1 = không thấy */
+function vidBe_(ds, ten, nick, iN) {
+  var k = vnKey_(ten), n = vnKey_(nick), a = [];
+  for (var i = 0; i < ds.length; i++) if (k && vnKey_(ds[i][0]) === k) return i;
+  ds.forEach(function (x, j) { if (n && vnKey_(x[iN]) === n) a.push(j); });
+  return a.length === 1 ? a[0] : -1;
+}
+/* thêm res[lớp].v = [[chỉ số bé, ngày, 'f' Facebook | 'z' Zalo, loại, số video, mã, người ghi]…] */
+function vidThem_(res) {
+  var rows = vidRows_(), tu = addDays_(ymd_(new Date()), -RESULT_WEEKS * 7);
+  Object.keys(res).forEach(function (lop) {
+    var o = res[lop]; o.v = [];
+    rows.forEach(function (r) {
+      if (r[VD.ngay] < tu || !(+r[VD.v] > 0) || !sameClass_(r[VD.lop], lop)) return;
+      var i = vidBe_(o.s, r[VD.ten], r[VD.nick], 1); if (i < 0) i = o.s.push([r[VD.ten] || r[VD.nick], r[VD.nick]]) - 1;
+      o.v.push([i, r[VD.ngay], r[VD.ng] === 'Zalo' ? 'z' : 'f', r[VD.loai], +r[VD.v] || 0, r[VD.id], r[VD.ai]]);
+    });
+  });
+  return res;
+}
+/* phiếu nhận xét: số video 1 lớp 1 tháng → { khoá họ tên: { f, z } } */
+function vidMonth_(lop, thang, roster) {
+  var out = {}, ds = roster.map(function (x) { return [x.name, x.nickname]; });
+  vidRows_().forEach(function (r) {
+    if (r[VD.ngay].slice(0, 7) !== thang || !sameClass_(r[VD.lop], lop)) return;
+    var i = vidBe_(ds, r[VD.ten], r[VD.nick], 1), k = vnKey_(i < 0 ? r[VD.ten] || r[VD.nick] : ds[i][0]), o = out[k] || (out[k] = { f: 0, z: 0 });
+    o[r[VD.ng] === 'Zalo' ? 'z' : 'f'] += +r[VD.v] || 0;
+  });
+  return out;
+}
+/* lớp mà tài khoản này được ghi: Văn phòng, Tổng = mọi lớp; giáo viên = lớp mình */
+function vidLop_(d) {
+  var gv = clean_(d.gv, 60), lop = clean_(d.lop, 60);
+  return classList_(45).classes.filter(function (c) { return sameClass_(c.lop, lop) && (CENTER_ROLES[gv] || c.gv === gv); })[0] || null;
+}
+function vidSave_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var c = vidLop_(d); if (!c) return { ok: false, error: 'Tài khoản này không ghi được cho lớp này.' };
+  var nay = ymd_(new Date()), ngay = d.ngay ? String(d.ngay) : nay, so = +d.so, loai = String(d.loai || '');
+  if (!lichDay_(ngay) || ngay > nay || ngay < addDays_(nay, -92)) return { ok: false, error: 'Ngày nhận không đúng.' };
+  if (!(so >= 1 && so <= 50 && so === Math.floor(so))) return { ok: false, error: 'Số video từ 1 đến 50.' };
+  if (VID_LOAI.indexOf(loai) < 0) return { ok: false, error: 'Chưa chọn loại video.' };
+  var ds = rosterOf_(c.lop), i = vidBe_(ds, d.ten, d.nick, 2), ten = i < 0 ? clean_(d.ten, 60) : ds[i][0], nick = i < 0 ? clean_(d.nick, 30) : ds[i][2];
+  if (!ten) return { ok: false, error: 'Chưa chọn tên bé.' };
+  var id = Utilities.getUuid().slice(0, 8);
+  return pdKhoa_(function () {
+    /* văn phòng và cô cùng ghi một video: báo lại dòng đã có, bấm "Vẫn cộng thêm" (d.them) mới ghi.
+       Trùng = cùng bé, người khác ghi trong vòng 1 ngày, hoặc chính người này ghi cùng ngày cùng loại */
+    if (!d.them) {
+      var a = addDays_(ngay, -1), b = addDays_(ngay, 1), ai = clean_(d.gv, 60);
+      var cu = vidRows_().filter(function (r) {
+        return r[VD.ng] === 'Zalo' && sameClass_(r[VD.lop], c.lop) && vnKey_(r[VD.ten]) === vnKey_(ten) && (r[VD.ai] !== ai ? r[VD.ngay] >= a && r[VD.ngay] <= b : r[VD.ngay] === ngay && r[VD.loai] === loai);
+      }).map(function (r) { return { ai: r[VD.ai], ngay: r[VD.ngay], loai: r[VD.loai], so: +r[VD.v] || 0, id: r[VD.id] }; });
+      if (cu.length) return { ok: true, trung: cu };
+    }
+    ddAdd_(vidSheet_(true), [[ngay, c.lop, ten, nick, 'Zalo', loai, String(so), clean_(d.gv, 60), pdLuc_(), id]]);
+    return { ok: true, id: id, ngay: ngay };
+  });
+}
+/* bấm nhầm: chỉ xoá được dòng Zalo của lớp mình */
+function vidDel_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var c = vidLop_(d); if (!c) return { ok: false, error: 'Tài khoản này không sửa được lớp này.' };
+  return pdKhoa_(function () {
+    var sh = vidSheet_(), at = -1;
+    ddRows_(sh, VID_HEAD).forEach(function (r, i) { if (r[VD.id] && r[VD.id] === String(d.id) && r[VD.ng] === 'Zalo' && sameClass_(r[VD.lop], c.lop)) at = i; });
+    if (at < 0) return { ok: false, error: 'Không tìm thấy dòng này.' };
+    sh.deleteRow(at + 2); return { ok: true };
+  });
 }
 
 /* ===== Bài luyện thi (web Cambridge, IELTS): kết quả ghi vào file riêng, tách khỏi bài lesson plan =====
@@ -530,6 +616,8 @@ function doPost(e) {
   if (d.type === 'pw_change') return json_(pwChange_(d));
   if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));
+  if (d.type === 'vid_save') return json_(vidSave_(d));
+  if (d.type === 'vid_del') return json_(vidDel_(d));
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
   if (d.type === 'pnx_save') return json_(pnxSave_(d));
   if (d.type === 'center') return json_(center_(d));
@@ -799,7 +887,8 @@ function pnxLoad_(d) {
   var names = roster.concat(prevStudents).concat(saved && saved.students ? saved.students : []).map(function (s) { return s.name; });
   var hist = {}; try { hist = histOf_(rows, names, lop, thang); } catch (e) {}
   var dd = {}; try { dd = ddMonth_(lop, thang); } catch (e) {}   /* chuyên cần tự lấy từ điểm danh */
-  return { ok: true, saved: saved, savedAt: savedAt, prevStudents: prevStudents, prevMonth: prevT, roster: roster, drive: drive, ws: wsStats_(ss, lop, thang), hist: hist, dd: dd };
+  var vid = null; try { vid = vidMonth_(lop, thang, roster.concat(prevStudents)); } catch (e) {}   /* video trả bài: Facebook + Zalo */
+  return { ok: true, vid: vid, saved: saved, savedAt: savedAt, prevStudents: prevStudents, prevMonth: prevT, roster: roster, drive: drive, ws: wsStats_(ss, lop, thang), hist: hist, dd: dd };
 }
 /* rows: các dòng tab Phiếu nhận xét → {vnKey(họ tên): [{lop, thang, gv, ...}]} (trừ phiếu lớp + tháng đang mở), mới nhất trước */
 function histOf_(rows, names, lop, thang) {

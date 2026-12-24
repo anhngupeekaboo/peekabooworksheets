@@ -354,7 +354,7 @@ def write_day(spec, d, items, L):
 
 def write_level(spec):
     days = ''.join(f'<a class="dy" href="day{d["day"]}/"><h3>Day {d["day"].replace("-", " – ")}</h3><p><b>{html.escape(d["title"])}</b>'
-                   f'<br>{html.escape(spec["units"][str(d["unit"])][0])}</p></a>' for d in spec['days'])
+                   f'<br>{html.escape(spec["units"][str(d["unit"])][0])}</p></a>' for d in sorted(spec['days'] + spec.get('onday', []), key=lambda d: int(d['day'].split('-')[0])))
     open(os.path.join(KIDS, spec['slug'], 'index.html'), 'w').write(HUB.format(
         title=spec['book'], book=spec['book'], sk='../../superkids/', rt='../../', crumb='<a href="../">Peekaboo Kids</a>',
         body=f'<h2 class="sec">Lessons</h2><div class="days">{days}</div>'))
