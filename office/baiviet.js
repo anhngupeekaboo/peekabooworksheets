@@ -9,7 +9,7 @@
     '.bv-l{display:grid;gap:10px}.bv-i,.bv-c{background:#fff;border:2px solid #F2E3A6;border-radius:20px;padding:14px 18px}.bv-i{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.bv-i>div:first-child{flex:1 1 280px;min-width:0}.bv-i .bv-x{color:#1f7a45;font-weight:800}.bv-i .bv-d{color:#b3261e;font-weight:800}.bv-i .bv-w{color:#8a5200;font-weight:800}' +
     '.bv-b{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font-weight:800;border:2px solid #33479C;color:#33479C;background:#fff;border-radius:13px;padding:9px 16px;min-height:44px}.bv-b.y{background:#FFD204;border-color:#FFD204;color:#22264A}.bv-b[aria-pressed=true]{background:#33479C;color:#fff}.bv-b:disabled{opacity:.55;cursor:default}.bv-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}' +
     '.bv-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}.bv-de{white-space:pre-line;overflow-wrap:anywhere;max-height:260px;overflow:auto}.bv-tx{white-space:pre-wrap;overflow-wrap:anywhere;background:#FFFBEA;border-radius:14px;padding:14px 16px;margin:10px 0;font-size:18px;line-height:1.9}.bv-tx span{cursor:pointer;border-radius:5px;padding:2px 1px}.bv-tx span:hover{background:#FFE88F}.bv-tx .ch{background:#FFD204}.bv-tx .lo{background:#FFE1DE;box-shadow:inset 0 -3px #d8402f}' +
-    '.bv-e{border-top:1px solid #F2E3A6;padding:9px 0;display:flex;gap:10px;align-items:flex-start}.bv-e>div{flex:1;min-width:0;overflow-wrap:anywhere}.bv-e del{color:#b3261e}.bv-e ins{color:#14663a;font-weight:800;text-decoration:none}.bv-e button{all:unset;cursor:pointer;font-weight:800;color:#33479C;text-decoration:underline;padding:6px 4px}.bv-s{background:#EEF1FB;border-radius:14px;padding:12px 14px;margin:10px 0;display:grid;gap:8px}.bv label{font-weight:800;display:block}.bv-er{color:#b3261e;font-weight:800}.bv-er:empty,.bv-ok:empty{display:none}.bv-ok{color:#1f7a45;font-weight:800}' +
+    '.bv-e{border-top:1px solid #F2E3A6;padding:9px 0;display:flex;gap:10px;align-items:flex-start}.bv-e>div{flex:1;min-width:0;overflow-wrap:anywhere}.bv-e del{color:#b3261e}.bv-e ins{color:#14663a;font-weight:800;text-decoration:none}.bv :is(.bv-e button,.bv-lk){all:unset;cursor:pointer;font-weight:800;color:#33479C;text-decoration:underline;padding:6px 4px}.bv-s{background:#EEF1FB;border-radius:14px;padding:12px 14px;margin:10px 0;display:grid;gap:8px}.bv label{font-weight:800;display:block}.bv-er{color:#b3261e;font-weight:800}.bv-er:empty,.bv-ok:empty{display:none}.bv-ok{color:#1f7a45;font-weight:800}' +
     '@media(max-width:820px){.bv-g{grid-template-columns:minmax(0,1fr)}.bv-n button{padding:9px 10px;font-size:14px}.bv-n b{font-size:24px}}';
   function addCss() { if (!document.getElementById('bv-css')) document.head.append(el('style', { id: 'bv-css' }, css)); PKViet.css(); }
   function luc(t) { return t ? PKViet.luc(t) : ''; }
@@ -20,6 +20,50 @@
   function linkCua(x) { return new URL('../bai-viet/?b=' + x.id, ROOT).href; }
   var ROOT = document.currentScript.src;
   function copy(t, b) { var cu = b.textContent, ok = function () { b.textContent = 'Đã copy'; setTimeout(function () { b.textContent = cu; }, 1800); }; navigator.clipboard && isSecureContext ? navigator.clipboard.writeText(t).then(ok, function () { prompt('Copy nội dung này:', t); }) : prompt('Copy nội dung này:', t); }
+
+  /* tìm lỗi miễn phí bằng LanguageTool (chỉ gửi bài viết, không gửi tên hay lớp). Chỉ gọi khi giáo viên bấm: API công khai không cho chạy tự động,
+     tối đa 20 lần / phút và phải có link về languagetool.org */
+  function boDau(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
+  var LT = 'https://api.languagetool.org/v2/check';
+  function ltGiai(m) {
+    var c = m.rule && m.rule.category && m.rule.category.id, t = m.message || '', r = (m.replacements || []).map(function (x) { return x.value; }), khac = r[1] ? ' Cũng có thể là "' + r[1] + '".' : '';
+    if (/past tense form/i.test(t)) return 'Quá khứ của động từ này là "' + r[0] + '".';
+    if (/third-person or a past tense/i.test(t)) return 'He, she, it đi với động từ thêm s hoặc es.' + khac;
+    if (/third-person verb form/i.test(t)) return 'He, she, it đi với động từ thêm s hoặc es.';
+    if (/third-person plural/i.test(t)) return 'They đi với are hoặc were.' + khac;
+    if (/cannot be used with the article/i.test(t)) return 'Sau a, an là danh từ số ít.' + khac;
+    if (/countable/i.test(t)) return 'Danh từ đếm được, nói về nhiều thì thêm s hoặc es.';
+    if (/modal verb/i.test(t)) return 'Sau can, must, should là động từ nguyên mẫu, không có to.';
+    if (/start with an uppercase/i.test(t)) return 'Đầu câu phải viết hoa.';
+    return ({ TYPOS: 'Lỗi chính tả.', CASING: 'Lỗi viết hoa.', PUNCTUATION: 'Lỗi dấu câu.', TYPOGRAPHY: 'Lỗi dấu câu hoặc khoảng trắng.', GRAMMAR: 'Lỗi ngữ pháp.', CONFUSED_WORDS: 'Dùng nhầm từ.' }[c] || 'Nên xem lại chỗ này.') + (c === 'GRAMMAR' ? khac : '');
+  }
+  function ltTim(txt, ten) {   /* ten: tên học sinh và đề bài, không tính là lỗi chính tả */
+    var bo = {}; boDau(ten).split(/[^a-z]+/).forEach(function (w) { bo[w] = 1; });
+    return fetch(LT, { method: 'POST', body: new URLSearchParams({ text: txt, language: 'en-GB', disabledCategories: 'STYLE' }) }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 429 ? 'Công cụ tìm lỗi đang bận. Đợi 1 phút rồi bấm lại nhé.' : 'Chưa tìm lỗi được. Thử lại sau ít phút nhé.'); return r.json();
+    }, function () { throw new Error('Chưa kết nối được công cụ tìm lỗi. Thử lại sau ít phút nhé.'); }).then(function (j) {
+      return (j.matches || []).filter(function (m) { return m.length > 0; }).map(function (m) {
+        /* mở rộng ra cả từ: "do" trong "don't" → "don't" */
+        var i = m.offset, k = i + m.length, d = m.replacements && m.replacements[0] ? m.replacements[0].value : '', chu = /[A-Za-z'’]/, a = i, b = k;
+        if (/[A-Za-z]/.test(txt[i])) while (a > 0 && chu.test(txt[a - 1])) a--; if (/[A-Za-z]/.test(txt[k - 1])) while (b < txt.length && chu.test(txt[b])) b++;
+        if (a < i || b > k) m.replacements = m.replacements.map(function (r) { return { value: txt.slice(a, i) + r.value + txt.slice(k, b) }; });   /* gợi ý khác cũng ra cả từ */
+        return { i: a, s: txt.slice(a, b), d: d ? txt.slice(a, i) + d + txt.slice(k, b) : '', g: ltGiai(m), t: m.rule && m.rule.category && m.rule.category.id === 'TYPOS' };
+      }).filter(function (l) { return !(l.t && /^[A-Z]/.test(l.s) && bo[boDau(l.s)]) && (l.d || !l.t); })
+        .map(function (l) { return { i: l.i, s: l.s, d: l.d || l.s, g: l.g }; });
+    });
+  }
+  /* bài sau khi sửa, kèm vị trí từng chỗ sửa trong bài mới: để kiểm tra chữ giáo viên sửa có đúng không */
+  function daSua(txt, loi) {
+    var o = '', p = 0, v = []; loi.forEach(function (l) { o += txt.slice(p, l.i); v.push([o.length, o.length + l.d.length, l]); o += l.d; p = l.i + l.s.length; });
+    return { txt: o + txt.slice(p), v: v };
+  }
+
+  function taiAnh(s, ten) {
+    var b = atob(s.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    var f = new File([a], ten, { type: 'image/jpeg' });
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function () {}); return; }
+    var u = URL.createObjectURL(f), l = el('a', { href: u, download: ten }); document.body.append(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 6e4);
+  }
 
   function mount(root, o) {
     addCss(); var DS = null, loc = 'c', gv = '', lop = '', moId = o.mo || ''; root.textContent = ''; var W = el('div', { class: 'bv' }, el('p', { role: 'status' }, 'Đang tải bài viết…')); root.append(W);
@@ -39,15 +83,15 @@
         var tt = x.xong ? [el('p', { class: 'bv-x' }, 'Đã chữa: ' + x.cach), el('small', {}, x.ngSua + ', ' + luc(x.xong) + (x.xem ? '. Học sinh đã xem.' : '. Học sinh chưa xem.'))]
           : x.cach ? [el('p', { class: 'bv-w' }, x.cach), el('small', {}, x.ngChon + ' chọn lúc ' + luc(x.luc))] : [el('p', { class: 'bv-d' }, 'Chưa chọn cách sửa'), el('small', {}, cho(x))];
         if (x.note) tt.push(el('p', {}, 'Ghi chú: ' + x.note));
-        return el('div', { class: 'bv-i' }, [el('div', {}, [el('h3', {}, be(x)), el('p', {}, x.bai), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.tu + ' từ'].filter(Boolean).join(' · '))]), el('div', {}, tt),
+        return el('div', { class: 'bv-i' }, [el('div', {}, [el('h3', {}, be(x)), el('p', {}, x.bai), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.txt.trim() ? x.tu + ' từ' : '', x.nBe ? x.nBe + ' ảnh' : ''].filter(Boolean).join(' · '))]), el('div', {}, tt),
           el('button', { type: 'button', class: 'bv-b' + (x.xong ? '' : ' y'), onclick: function () { chua(x); } }, x.xong ? 'Xem bài chữa' : 'Mở bài')]);
       })));
     }
 
     function chua(x) {
-      var cach = x.cach === 'Sửa trên lớp' ? 'lop' : x.cach ? 'ngay' : '', loi = x.loi.map(function (l) { return { i: l.i, s: l.s, d: l.d, g: l.g }; }), a = -1, b = -1, ban = false;
+      var cach = x.cach === 'Sửa trên lớp' ? 'lop' : x.cach ? 'ngay' : '', loi = x.loi.map(function (l) { return { i: l.i, s: l.s, d: l.d, g: l.g }; }), a = -1, b = -1, ban = false, coChu = !!x.txt.trim(), anh = [];
       W.textContent = ''; scrollTo(0, 0);
-      var tx = el('div', { class: 'bv-tx', lang: 'en' }), sua = el('div'), dsL = el('div'), err = el('p', { class: 'bv-er', role: 'alert' }), ok = el('p', { class: 'bv-ok', role: 'status' }), than = el('div');
+      var tx = el('div', { class: 'bv-tx', lang: 'en' }), sua = el('div'), dsL = el('div'), nhac = el('div'), err = el('p', { class: 'bv-er', role: 'alert' }), ok = el('p', { class: 'bv-ok', role: 'status' }), than = el('div');
       var tu = [], re = /\S+/g, m; while ((m = re.exec(x.txt))) { var t = m[0], d0 = t.match(/^[("'“‘\[]*/)[0].length, d1 = t.slice(d0).match(/[)"'”’\],.!?;:]*$/)[0].length; if (d0 + d1 >= t.length) { d0 = d1 = 0; } tu.push([m.index + d0, m.index + t.length - d1]); }
       function veBai() {
         tx.textContent = ''; var p = 0;
@@ -69,26 +113,54 @@
           co ? el('button', { type: 'button', class: 'bv-b', onclick: function () { loi = loi.filter(function (l) { return l !== co; }); xong(); } }, 'Bỏ lỗi này') : null, el('button', { type: 'button', class: 'bv-b', onclick: xong }, 'Đóng')])]));
       }
       function veLoi() {
-        dsL.textContent = ''; dsL.append(el('p', {}, el('b', {}, loi.length ? 'Đã đánh dấu ' + loi.length + ' lỗi' : 'Chưa đánh dấu lỗi nào')));
+        nhac.textContent = ''; dsL.textContent = ''; dsL.append(el('p', {}, el('b', {}, loi.length ? 'Đã đánh dấu ' + loi.length + ' lỗi' : 'Chưa có lỗi nào được đánh dấu')));
         loi.forEach(function (l) { dsL.append(el('div', { class: 'bv-e' }, [el('div', {}, [el('del', { lang: 'en' }, l.s), l.d ? ' → ' : '', l.d ? el('ins', { lang: 'en' }, l.d) : null, l.g ? el('div', {}, el('small', {}, l.g)) : null]), el('button', { type: 'button', onclick: function () { mo(l); sua.scrollIntoView({ block: 'center' }); } }, 'Sửa')])); });
+      }
+      function timLoi() {
+        var t = this; t.disabled = true; t.textContent = 'Đang tìm lỗi…'; err.textContent = ok.textContent = '';
+        ltTim(x.txt, x.ten + ' ' + x.nick + ' ' + x.de).then(function (a) {
+          var moi = a.filter(function (l) { return !loi.some(function (k) { return k.i < l.i + l.s.length && k.i + k.s.length > l.i; }); });
+          loi = loi.concat(moi).sort(function (p, q) { return p.i - q.i; }); veBai(); veLoi();
+          ok.textContent = moi.length ? 'Web tìm thêm ' + moi.length + ' lỗi. Giáo viên đọc lại từng lỗi giúp mình nhé.' : 'Web không thấy thêm lỗi nào. Giáo viên đọc lại bài giúp mình nhé.';
+        }).catch(function (e) { err.textContent = e.message; }).then(function () { t.disabled = false; t.textContent = 'Tìm lỗi'; });
+      }
+      /* kiểm tra bài sau khi sửa: chỗ nào vẫn còn lỗi thì nhắc, giáo viên quyết định */
+      function kiemTra() {
+        var S = daSua(x.txt, loi); if (!loi.length) return Promise.resolve([]);
+        return ltTim(S.txt, x.ten + ' ' + x.nick + ' ' + x.de).then(function (a) { return a.map(function (m) { var v = S.v.filter(function (k) { return k[2].d && m.i < k[1] && m.i + m.s.length > k[0]; })[0]; return v ? { l: v[2], m: m } : null; }).filter(function (k) { return k && k.l.d !== k.m.d; }); }, function () { return []; });
+      }
+      function nhacLai(a) {
+        nhac.textContent = ''; if (!a.length) return;
+        nhac.append(el('div', { class: 'bv-s', style: 'background:#FFF1D6;border:2px solid #F0A92C' }, [el('b', {}, 'Nên xem lại trước khi gửi')].concat(a.map(function (k) {
+          return el('p', {}, ['Chỗ sửa ', el('b', { lang: 'en' }, k.l.s + ' → ' + k.l.d), ' có thể chưa đúng.', k.m.d ? ' Gợi ý: ' : '', k.m.d ? el('b', { lang: 'en' }, k.m.d) : null, '. ', el('button', { type: 'button', class: 'bv-lk', onclick: function () { mo(k.l); sua.scrollIntoView({ block: 'center' }); } }, 'Sửa lại')]);
+        }), [el('p', {}, el('small', {}, 'Nếu giáo viên thấy đã đúng thì bấm gửi lần nữa.'))])));
+        nhac.scrollIntoView({ block: 'center' });
       }
       function luu(b, bam) { if (ban) return; ban = true; var cu = bam.textContent; bam.disabled = true; bam.textContent = 'Đang lưu…'; err.textContent = ok.textContent = ''; b.type = 'bv_luu'; b.id = x.id;
         return gui(o, b).then(function (j) { ban = false; x = j.item; thay(x); return x; }).catch(function (e) { ban = false; bam.disabled = false; bam.textContent = cu; err.textContent = e.message; }); }
       var nutC = {}, nx = el('textarea', { maxlength: '1500', placeholder: 'Viết lời khen và điều học sinh cần nhớ' }), note = el('input', { maxlength: '500', placeholder: 'Ví dụ: sửa chung cả lớp vào buổi 26/12' }); nx.value = x.nx; note.value = x.note;
       function chonCach(k) { return el('button', { type: 'button', class: 'bv-b', 'aria-pressed': String(cach === k), onclick: function () { var t = this; if (cach === k) return; luu({ cach: k, note: note.value }, t).then(function (r) { if (r) { chua(r); } }); } }, k === 'ngay' ? 'Sửa ngay' : 'Sửa trên lớp'); }
-      W.append(el('button', { type: 'button', class: 'bv-b', onclick: ds }, '← Danh sách bài'), el('div', { style: 'margin-top:12px' }, [el('h2', { style: 'margin:0' }, be(x)), el('p', {}, x.bai), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.tu + ' từ'].filter(Boolean).join(' · '))]),
+      W.append(el('button', { type: 'button', class: 'bv-b', onclick: ds }, '← Danh sách bài'), el('div', { style: 'margin-top:12px' }, [el('h2', { style: 'margin:0' }, be(x)), el('p', {}, x.bai), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.txt.trim() ? x.tu + ' từ' : '', x.nBe ? x.nBe + ' ảnh' : ''].filter(Boolean).join(' · '))]),
         el('div', { class: 'bv-r' }, [nutC.ngay = chonCach('ngay'), nutC.lop = chonCach('lop')]));
       if (x.cach) W.append(el('p', {}, el('small', {}, x.ngChon + ' chọn "' + x.cach + '" lúc ' + luc(x.luc) + (x.xong ? '. ' + x.ngSua + ' chữa xong lúc ' + luc(x.xong) + '.' : '.'))));
       W.append(err, ok, than);
       var trai = el('div', { class: 'bv-c' }, [el('h3', {}, 'Bài của học sinh')]), phai = el('div', { class: 'bv-c' });
-      if (cach) { trai.append(el('small', {}, 'Chạm vào chữ sai để sửa. Chạm thêm chữ bên cạnh để chọn cả cụm.'), tx, sua, dsL); veBai(); veLoi(); }
-      else trai.append(el('div', { class: 'bv-tx', lang: 'en', style: 'line-height:1.6' }, x.txt), el('p', {}, 'Chọn "Sửa ngay" hoặc "Sửa trên lớp" ở trên để bắt đầu chữa.'));
+      /* ảnh bài làm: tải về máy (điện thoại: mở bảng chia sẻ để lưu vào Ảnh), sửa bằng app quen dùng rồi up lại */
+      if (x.nBe) trai.append(PKViet.hienAnh(o.EP, x.id, 'be', x.nBe, function (s, k) { return el('div', { class: 'bv-r', style: 'margin:8px 0 12px' }, el('button', { type: 'button', class: 'bv-b', onclick: function () { taiAnh(s, [x.lop, x.nick || x.ten, k + 1].join(' - ') + '.jpg'); } }, 'Tải ảnh về để sửa')); }));
+      if (cach && coChu) { trai.append(el('small', {}, 'Chạm vào chữ sai để sửa. Chạm thêm chữ bên cạnh để chọn cả cụm.'), el('div', { class: 'bv-r' }, [el('button', { type: 'button', class: 'bv-b y', onclick: timLoi }, 'Tìm lỗi'), el('small', {}, ['Tìm lỗi bằng ', el('a', { href: 'https://languagetool.org', target: '_blank' }, 'LanguageTool')])]), tx, sua, dsL); veBai(); veLoi(); }
+      else if (coChu) trai.append(el('div', { class: 'bv-tx', lang: 'en', style: 'line-height:1.6' }, x.txt));
+      if (!cach) trai.append(el('p', {}, 'Chọn "Sửa ngay" hoặc "Sửa trên lớp" ở trên để bắt đầu chữa.'));
       if (x.de) trai.append(el('details', {}, [el('summary', { style: 'cursor:pointer;font-weight:800;color:#33479C' }, 'Xem đề bài'), el('p', { class: 'bv-de' }, x.de)]));
       if (cach) {
         if (cach === 'lop') phai.append(el('label', {}, ['Ghi chú sửa trên lớp', note]), el('div', { class: 'bv-r', style: 'margin:8px 0 14px' }, el('button', { type: 'button', class: 'bv-b', onclick: function () { var t = this; luu({ cach: 'lop', note: note.value }, t).then(function (r) { if (r) { t.disabled = false; t.textContent = 'Lưu ghi chú'; ok.textContent = 'Đã lưu ghi chú.'; } }); } }, 'Lưu ghi chú')));
         phai.append(el('label', {}, ['Nhận xét cho học sinh' + (cach === 'lop' ? ' (không bắt buộc)' : ''), nx]));
-        phai.append(el('div', { class: 'bv-r' }, el('button', { type: 'button', class: 'bv-b y', onclick: function () { var t = this; if (sua.firstChild) { err.textContent = 'Còn một chỗ đang sửa. Bấm "Lưu lỗi này" hoặc "Đóng" trước nhé.'; sua.scrollIntoView({ block: 'center' }); return; }
-          luu({ cach: cach, note: note.value, xong: 1, loi: loi, nx: nx.value }, t).then(function (r) { if (r) { chua(r); } }); } }, cach === 'lop' ? 'Đã sửa trên lớp' : x.xong ? 'Lưu và gửi lại học sinh' : 'Lưu và gửi học sinh')));
+        var CA = PKViet.chonAnh(anh, 'Up ảnh đã sửa', 'bv-b', function () {}, function (t) { err.textContent = t; });
+        phai.append(el('div', { style: 'margin-top:14px' }, [el('b', {}, 'Ảnh đã sửa cho học sinh'), el('div', { class: 'bv-r', style: 'margin-top:6px' }, [CA.nut, el('small', {}, x.nGv ? 'Up ảnh mới thì thay ảnh cũ.' : 'Không bắt buộc, tối đa 3 ảnh.')]), CA.chon, CA.o]));
+        if (x.nGv) phai.append(PKViet.hienAnh(o.EP, x.id, 'gv', x.nGv));
+        phai.append(nhac, el('div', { class: 'bv-r' }, el('button', { type: 'button', class: 'bv-b y', onclick: function () { var t = this; if (sua.firstChild) { err.textContent = 'Còn một chỗ đang sửa. Bấm "Lưu lỗi này" hoặc "Đóng" trước nhé.'; sua.scrollIntoView({ block: 'center' }); return; }
+          var gui1 = function () { luu({ cach: cach, note: note.value, xong: 1, loi: loi, nx: nx.value, anh: anh }, t).then(function (r) { if (r) { if (anh.length) PKViet.quen(x.id); chua(r); } }); };
+          if (nhac.firstChild) return gui1();   /* đã nhắc, giáo viên vẫn giữ */
+          var cu = t.textContent; t.disabled = true; t.textContent = 'Đang kiểm tra…'; kiemTra().then(function (a) { t.disabled = false; t.textContent = cu; if (a.length) nhacLai(a); else gui1(); }); } }, cach === 'lop' ? 'Đã sửa trên lớp' : x.xong ? 'Gửi lại học sinh' : 'Gửi học sinh')));
       }
       if (x.xong) phai.append(el('hr', { style: 'border:0;border-top:2px solid #F2E3A6;margin:16px 0' }), el('p', { class: 'bv-ok' }, 'Học sinh xem được bài chữa khi mở lại link bài tập.' + (x.xem ? ' Đã xem lúc ' + luc(x.xem) + '.' : '')), el('div', { class: 'bv-r' }, [
         el('button', { type: 'button', class: 'bv-b', onclick: function () { copy('Bài viết "' + x.bai + '" của ' + (x.nick || x.ten) + ' đã được chữa. Xem tại đây: ' + linkCua(x), this); } }, 'Copy link gửi Zalo'), el('a', { class: 'bv-b', href: linkCua(x), target: '_blank', rel: 'noopener' }, 'Xem như học sinh')]));

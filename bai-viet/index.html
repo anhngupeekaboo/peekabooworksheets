@@ -14,7 +14,7 @@
     var x = (j.items || [])[0];
     if (!x) { s.textContent = 'Không tìm thấy bài này. Nhờ giáo viên gửi lại link giúp mình nhé.'; return; }
     if (!x.xong) { s.textContent = 'Giáo viên chưa chữa xong bài này. Em quay lại sau nhé.'; return; }
-    t.textContent = 'Bài viết của ' + x.be; s.textContent = x.bai; b.append(PKViet.bai(x));
+    t.textContent = 'Bài viết của ' + x.be; s.textContent = x.bai; b.append(PKViet.bai(x, EP));
     if (/^https:\/\/anhngupeekaboo\.github\.io\//.test(x.url)) { var a = document.createElement('a'); a.className = 'go'; a.href = x.url; a.textContent = 'Mở lại đề bài'; b.append(a); }
   }, function () { s.textContent = 'Chưa kết nối được. Em tải lại trang sau ít phút nhé.'; });
 })();
