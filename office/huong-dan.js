@@ -26,31 +26,40 @@
       ]]
     ]],
     vp: ['🏢 Văn phòng', [
-      ['Bài tập, đề và tài liệu', [
-        ['mail', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào nhóm Zalo của lớp.']],
-        ['quiz', 'Cho bé mới làm Placement Test', ['Mở **📝 Đề kiểm tra**, tìm cấp độ và đề.', 'Làm ở nhà: bấm **📤 Giao bài** để chép link, dán vào Zalo. Làm trên giấy: bấm **🖨 In đề**.', 'Bé nộp xong, xem ở **📊 Kết quả Placement Test**. Chấm lại Writing, ghi chú xếp lớp rồi bấm **💾 Lưu**.', 'Test Speaking: tải **Phiếu chấm**, **Câu hỏi test** và **Tranh** cũng ở mục này.'], '2026-12-25'],
-        ['tick', 'Mở đề Mock test, nhận điểm', ['Mở **📝 Đề kiểm tra**, chọn cấp độ ở phần **Mock test**.', 'Cô gửi điểm thì trang các lớp hiện **📝 Kết quả Mock test mới**.', 'Xem điểm, chọn **người nhận**, bấm **✓ Đã nhận kết quả**.'], '2026-12-25'],
-        ['read', 'Lấy sách, audio, tài liệu', ['Mở **📚 Tài liệu giảng dạy**, tìm cấp độ.', 'Bấm **📂 Mở thư mục** để vào Drive, hoặc bấm tên sách.', 'Sách Kids chỉ xem, tài liệu khác tải về được.'], '2026-12-25']
+      ['Nhập thông tin học sinh', [
+        ['cute', 'Thêm học sinh mới', ['Mở **👧 Học sinh**, bấm **➕ Thêm học sinh mới**. Hoặc bấm **👧 Học sinh** ở ô lớp để thêm thẳng vào lớp đó.', 'Chọn **Lớp**, nhập **Họ và tên**. Hai ô này bắt buộc.', 'Nhập thêm tên tiếng Anh, ngày sinh, phụ huynh, số điện thoại, địa chỉ, ghi chú.', 'Chọn **người sửa**, bấm **Thêm học sinh**. Học phí và sách tự điền theo lớp.'], '2026-12-25'],
+        ['write', 'Sửa thông tin học sinh', ['Mở **👧 Học sinh**, tìm theo tên, số điện thoại hoặc lớp, bấm vào thẻ của bé.', 'Bấm **✏️ Sửa thông tin**, sửa ô cần đổi.', 'Chọn **người sửa**, bấm **Lưu**.', 'Đổi tên bé thì học phí, điểm danh, bài tập và phiếu cũ tự đổi theo.'], '2026-12-25'],
+        ['pairs', 'Xem hồ sơ của một bé', ['Mở **👧 Học sinh**, bấm vào thẻ của bé.', 'Thẻ có thông tin, học phí, điểm danh, bài tập về nhà và phiếu nhận xét.', 'Bấm **📞** để gọi phụ huynh.'], '2026-12-25'],
+        ['match', 'Chuyển lớp, nghỉ học, lên cấp', ['Mở **👧 Học sinh**, tìm bé, bấm vào thẻ.', 'Bấm **🔁 Chuyển lớp**, **⏸️ Nghỉ học** hoặc **⬆️ Lên cấp độ mới**.', 'Nghỉ học thì ghi lý do. Chọn **người sửa** rồi xác nhận.', 'Bé quay lại thì bấm **▶️ Học lại**.']]
+      ]],
+      ['Vinh danh và góp ý', [
+        ['trophy', 'Ghi vinh danh học sinh', ['Mở **👧 Học sinh**, bấm vào thẻ của bé, bấm **🏆 Vinh danh**.', 'Bấm một thành tích gợi ý, ví dụ Cambridge Movers 15 khiên, hoặc tự gõ.', 'Chọn ngày nhận giải (không bắt buộc), **người sửa**, rồi bấm **Lưu**.', 'Giáo viên của lớp nhận thông báo. Thành tích tự vào **Học sinh đạt giải** của Báo cáo giáo viên.'], '2026-12-25'],
+        ['camera', 'Chụp ảnh vinh danh', ['Ngày bé có lớp, ô lớp hiện **📸 Chụp ảnh vinh danh cho bé**.', 'Chụp xong bấm **Đã chụp**. Bấm nhầm thì bấm **Chưa chụp**.', 'Ghi sai thành tích: mở thẻ của bé, phần **🏆 Vinh danh**, bấm **Xoá** rồi ghi lại.'], '2026-12-25'],
+        ['chat', 'Chuyển góp ý của phụ huynh', ['Bấm chuông **🔔**, xem phần **💌 Góp ý của phụ huynh**.', 'Bấm **Gửi giáo viên**, sửa lời nếu cần rồi gửi.', 'Cô trả lời thì chuông báo lại.']]
       ]],
       ['Điểm danh, phụ đạo', [
         ['day', 'Điểm danh', ['Ở ô lớp, bấm **📊 Xem kết quả**, rồi bấm **Điểm danh**.', 'Bé nào vắng thì bấm **Vắng**.', 'Bấm **Lưu điểm danh**. Bé vắng tự vào danh sách chờ phụ đạo.'], '2026-12-25'],
         ['starters', 'Xếp lịch phụ đạo', ['Mở **🎟 Phụ đạo**, bấm **Copy link cho phụ huynh**, gửi Zalo.', 'Ba mẹ tự chọn buổi trong lịch 2 tuần.', 'Ba mẹ gọi điện: tìm bé trong bảng, bấm **Nhập buổi**, chọn buổi rồi **Lưu**.', 'Có ô **Cần xác nhận tên** thì bấm **Đúng bé này**, hoặc **Nhập lại**.'], '2026-12-25']
       ]],
-      ['Học sinh', [
-        ['cute', 'Thêm, sửa học sinh', ['Ở ô lớp, bấm **👧 Học sinh**.', 'Bấm **➕ Thêm học sinh**, hoặc **✏️** cạnh tên bé.', 'Điền thông tin, chọn **người sửa**, bấm **Lưu**.']],
-        ['match', 'Chuyển lớp, nghỉ học, lên cấp', ['Mở **👧 Học sinh**, tìm bé, bấm vào thẻ.', 'Bấm việc cần làm.', 'Chọn **người sửa** rồi xác nhận.']],
-        ['trophy', 'Vinh danh học sinh', ['Bấm tên bé ở **👧 Học sinh** hoặc ô lớp, bấm **🏆 Vinh danh**.', 'Chọn thành tích, ngày nhận giải (không bắt buộc), bấm **Lưu**.', 'Ngày bé có lớp, ô lớp nhắc chụp ảnh. Chụp xong bấm **Đã chụp**.', 'Vinh danh tự vào mục **Học sinh đạt giải** của Báo cáo giáo viên.']]
-      ]],
       ['Thu tiền', [
-        ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm ô lớp.', '**💬 Nhắc**: chép tin nhắn cho phụ huynh, gửi Zalo xong bấm **✅ Đã gửi, ghi lại**.', '**➕ Thu**: ghi tiền vừa đóng.', 'Khoản vừa ghi hiện trên cùng ở **✅ Mới thu**. Bấm tên bé để xem lại.'], '2026-12-25'],
+        ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm ô lớp.', '**💬 Nhắc**: chép tin nhắn cho phụ huynh, gửi Zalo xong bấm **✅ Đã gửi, ghi lại**.', '**➕ Thu**: ghi số tiền, ngày thu, số hoá đơn, chọn **Người nhập hoá đơn**, bấm **Ghi vào KHOAN THU**.', 'Khoản vừa ghi hiện trên cùng ở **✅ Mới thu**. Bấm tên bé để xem lại.'], '2026-12-25'],
+        ['ket', 'Thu theo tháng, giảm giá', ['Mở thẻ của bé, xem phần **💰 Học phí & sách**.', 'Bấm chế độ thu, chọn **📆 Thu theo tháng**, chọn số tháng và ngày thu kỳ đầu, rồi **Lưu**.', 'Giảm giá hoặc sửa số tiền: bấm **✏️ Sửa**, điền số rồi **Lưu**.', 'Lớp đã kết khoá mà còn thiếu tiền: xem ở **🕓 Khoá cũ còn nợ**.'], '2026-12-25'],
         ['write', 'Ghi khoản thu, khoản chi', ['Mở **💸 Thu - Chi**, chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền nội dung, số tiền. Học phí thì ghi ở **💰 Thu Học Phí**.', 'Chọn **người ghi**, bấm **Dán vào sổ**. Ghi sai thì bấm **✏️**.', 'Khoản chi ghi xong thì ẩn số tiền, chỉ Dashboard xem được.'], '2026-12-25']
       ]],
+      ['Bài tập, đề và tài liệu', [
+        ['mail', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào nhóm Zalo của lớp.']],
+        ['quiz', 'Cho bé mới làm Placement Test', ['Mở **📝 Đề kiểm tra**, tìm cấp độ và đề.', 'Làm ở nhà: bấm **📤 Giao bài** để chép link, dán vào Zalo. Làm trên giấy: bấm **🖨 In đề**.', 'Bé nộp xong, xem ở **📊 Kết quả Placement Test**. Chấm lại Writing, ghi chú xếp lớp rồi bấm **💾 Lưu**.', 'Test Speaking: tải **Phiếu chấm**, **Câu hỏi test** và **Tranh** cũng ở mục này.'], '2026-12-25'],
+        ['tick', 'Mở đề Mock test, nhận điểm', ['Mở **📝 Đề kiểm tra**, chọn cấp độ ở phần **Mock test**.', 'Cô gửi điểm thì trang các lớp hiện **📝 Kết quả Mock test mới**.', 'Xem điểm, chọn **người nhận**, bấm **✓ Đã nhận kết quả**.'], '2026-12-25'],
+        ['stars', 'Xem kết quả, bài viết', ['Mở **📊 Kết quả**, bấm tên lớp, hoặc **👧 Tất cả học sinh** để tìm một bé.', 'Mở **✍️ Bài viết** để xem bài nào chưa chữa.'], '2026-12-25'],
+        ['read', 'Lấy sách, audio, tài liệu', ['Mở **📚 Tài liệu giảng dạy**, tìm cấp độ.', 'Bấm **📂 Mở thư mục** để vào Drive, hoặc bấm tên sách.', 'Sách Kids chỉ xem, tài liệu khác tải về được.'], '2026-12-25'],
+        ['mega', 'Gửi link Cambridge, tự học', ['Bấm **🎓 Cambridge practice** hoặc **🏡 Self-study at home**.', 'Bảng hiện mã QR và poster. Tải về gửi phụ huynh, hoặc in ra dán ở lớp.']]
+      ]],
       ['Lịch và phiếu', [
-        ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: vào **Lịch sử** để hoàn tác.']],
-        ['wink', 'Chọn ca tuần tới', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Chọn tên mình, chọn ca từng ngày.', 'Bấm **✓ Lưu, mình chọn xong**. Đủ mọi người thì máy tự báo quản lý.']],
+        ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: vào **🕘 Lịch sử**, bấm **↶ Hoàn tác**.', 'Gửi lịch cho giáo viên: bấm **🖨 In / Gửi nhóm**.']],
+        ['wink', 'Chọn ca tuần tới', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Chọn tên mình, chọn ca từng ngày. Giống tuần trước thì bấm **📋 Chép ca tuần trước**.', 'Bấm **✓ Lưu, mình chọn xong**. Đủ mọi người thì máy tự báo quản lý.']],
         ['pairs', 'Xem và xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm** ở mép phải.', 'Lớp chưa nộp: bấm **Nhắc cô**. Lớp đã nộp: bấm **Xem phiếu**.', 'Thấy đủ thì bấm **Đủ rồi, xác nhận**. Thiếu thì bấm **Còn thiếu, báo cô**.'], '2026-12-25'],
-        ['report', 'In phiếu, in lộ trình', ['Phiếu: bấm **Report cards** ở ô lớp, rồi **PDF**.', 'Lộ trình: mở **🎯 Lộ trình của bé**, bấm **🖨 In để tư vấn**.', 'Nhập mật khẩu văn phòng.']],
-        ['chat', 'Chuyển góp ý của phụ huynh', ['Bấm chuông **🔔**, xem phần **💌 Góp ý của phụ huynh**.', 'Bấm **Gửi giáo viên**, sửa lời nếu cần rồi gửi.', 'Cô trả lời thì chuông báo lại.']]
+        ['mail', 'Gửi phiếu kết khoá', ['Mở **📋 Danh sách lớp**, bấm tên lớp, bấm **📣 Phiếu kết khoá**.', 'Chọn **người gửi**. Lớp ôn thi thì nhập điểm trước.', '**Nhóm lớp**: chép tin nhắn, tải ảnh, gửi Zalo rồi bấm **✓ Đã gửi nhóm lớp**.', '**Riêng phụ huynh**: chọn từng bé, làm như trên.'], '2026-12-25'],
+        ['report', 'In phiếu, in lộ trình', ['Phiếu: bấm **Report cards** ở ô lớp, rồi **PDF**.', 'Lộ trình: mở **🎯 Lộ trình của bé**, nhập tên, lớp, cấp độ, ngày học, bấm **🖨 In để tư vấn**.', 'Nhập mật khẩu văn phòng.']]
       ]]
     ]],
     gv: ['👩‍🏫 Giáo viên', [
@@ -72,6 +81,7 @@
         ['road', 'Xem lịch dạy', ['Bấm **📅 Teaching schedule**.', '**My schedule**: lịch của cô.', '**Whole center**: cả trung tâm.']],
         ['report', 'Xem báo cáo, báo sai số liệu', ['Bấm **📋 Báo cáo 2027**.', 'Bấm vào ô để xem chi tiết, ví dụ ngày đi trễ.', 'Có chỗ sai: ghi ngay trong ô đó, bấm **Gửi phản hồi**.']],
         ['trophy', 'Chụp ảnh vinh danh', ['Bấm chuông **🔔** để xem bé nào được vinh danh.', 'Ngày bé có lớp, ô lớp hiện lời nhắc chụp ảnh.', 'Chụp xong bấm **Đã chụp**.']],
+        ['love', 'Đọc góp ý của phụ huynh', ['Bấm chuông **🔔**, xem phần **💌 Góp ý của phụ huynh gửi cô**.', 'Bấm **Trả lời văn phòng**, ghi nội dung.', 'Bấm **Gửi trả lời**.']],
         ['wink', 'Đổi mật khẩu', ['Bấm **🔑 Change password** cạnh **Log out**.', 'Nhập mật khẩu cũ, rồi mật khẩu mới 2 lần.', 'Bấm **Save**. Quên mật khẩu thì nhắn quản lý.']]
       ]]
     ]],
