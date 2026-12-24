@@ -1,6 +1,6 @@
 """Update the .docx/.pdf of the Movers C handouts in data.py and build their interactive pages.
 
-python3 build.py          docx + pdf (LibreOffice) + index.html
+python3 build.py          docx + pdf (pdf.py) + index.html
 python3 build.py --audio  also re-record the listening parts (edge-tts, ffmpeg)
 """
 import asyncio, copy, glob, html, json, os, re, subprocess, sys, tempfile
@@ -9,6 +9,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 from data import H
+import pdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = {"dad": ("en-GB-RyanNeural", "Dad"), "grandpa": ("en-GB-RyanNeural", "Grandpa"), "mum": ("en-GB-SoniaNeural", "Mum"),
@@ -283,13 +284,7 @@ def main():
         if "--audio" in sys.argv and h["part"].get("script"):
             make_audio(slug, h["part"])
         page(slug, h)
-    with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp] +
-                       [glob.glob(os.path.join(ROOT, s, "*.docx"))[0] for s in H], check=True, stdout=subprocess.DEVNULL)
-        for s in H:
-            name = os.path.basename(glob.glob(os.path.join(ROOT, s, "*.docx"))[0])[:-5] + ".pdf"
-            data = open(os.path.join(tmp, name), "rb").read()
-            open(os.path.join(ROOT, s, name), "wb").write(data)
+    pdf.build(H)
     idx = os.path.join(ROOT, "index.html")
     t = open(idx).read()
     for slug, h in H.items():
