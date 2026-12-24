@@ -226,4 +226,11 @@ ok('lương tháng cố định cho người không có trong lịch văn phòng
   assert(!gi(vp('2026-12'))); y.g.LUONG_DAU = { ma: 'b', thang: '2026-12', muc: { GIANG: 9000000 } }; var o = gi(vp('2026-12')); assert.deepEqual([o.thang, o.tong, o.ngoai, o.ds.length], [9000000, 9000000, true, 0]); assert(!gi(vp('2026-11')));
   assert.equal(gi(vp('2026-12', { dat: { ten: 'MS GIANG', muc: 8000000 } })).tong, 8000000); assert.equal(gi(vp('2026-12', { dat: { ten: 'MS GIANG', muc: 0 } })).tong, 0); assert(!vp('2026-12', { dat: { ten: 'MS LẠ', muc: 8000000 } }).ok);
 });
+ok('link phụ đạo: chỉ bé có trong danh sách mới đăng ký được, không tự ghi tên', function () {
+  var y = G.make(Date.parse('2026-12-22T09:00:00+07:00')), LB = '2025_FLYERS-30-Ms Lan-A41'; G.month(y.lich, 'THANG 11', '2026-11-02', 37, []); G.month(y.lich, 'THANG 12', '2026-11-30', 37, [C('2026-12-26', 21, 'PHỤ ĐẠO - MS LAN', ''), C('2026-12-22', 40, '8_FLYERS A41 [10]\nMS LAN', 'F1')]); G.month(y.lich, 'THANG 1', '2026-01-01', 37, []);
+  G.dshs(y, [[LB, 'Ms Lan', 3500000, 0, 'NOT']], [['LÊ MINH (Leo)', '2016', 'Ba Minh', '0900 000 002', LB]], []);
+  var p = function (o) { return y.post(o); }, ng = p({ type: 'ph_be' }).ngay, be = p({ type: 'ph_tim', q: 'leo' }).be; assert.equal(ng.length, 1); assert.equal(be.length, 1);
+  var r = p({ type: 'ph_dk', ten: 'Bé Lạ', lop: 'FLYERS A41', chon: [ng[0].s] }); assert(!r.ok); assert.match(r.error, /danh sách/); assert(!p({ type: 'ph_dk', id: 'sai', chon: [ng[0].s] }).ok);
+  r = p({ type: 'ph_dk', id: be[0].id, chon: [ng[0].s] }); assert(r.ok, r.error); assert.equal(r.toi.length, 1);
+});
 console.log(n + ' phần đều đạt');
