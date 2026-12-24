@@ -276,7 +276,15 @@
     return el('div', { class: 'pkt-n' + (moi ? ' late' : '') }, [el('strong', {}, 'Bé ' + gyBe(x.ten, x.nick)), el('small', {}, 'Lớp ' + x.lop + ' · ' + (x.ai === 'Tổng' ? 'Dashboard' : x.ai) + ' ghi lúc ' + gyLuc(x.at)), el('p', {}, el('b', {}, '🏆 ' + x.nd)),
       n ? el('p', {}, 'Ngày nhận giải: ' + +n[2] + '/' + +n[1] + '/' + n[0]) : '', el('p', { class: x.chup ? 'd' : 'm' }, x.chup ? '✓ Đã chụp ảnh vinh danh' : '📸 Chưa chụp ảnh vinh danh')]);
   }
-  function notices() { return gyIds().concat(bvL().map(bvId), vdL().map(function (x) { return 'vd|' + x.id; }), (AL && AL.hs || []).map(hsId), (AL && AL.pd || []).map(pdId), (AL && AL.items || []).filter(late).map(function (x) { return x.id; }), sheets().map(function (x) { return x.id; })); }
+  /* 📝 phiếu nhận xét của lớp cô (Apps Script pnlBao_): tới hạn, còn thiếu, đã ghi nhận. Thanh "PNX cần làm" cũng đọc qua PKTeach.px */
+  function pxL() { return AL && AL.px || []; }
+  function pxId(x) { return 'px|' + x.k + '|' + x.lop + '|' + x.at; }
+  function pxCard(x, moi) {
+    var g = staff() || {}, n = function (s) { return Date.parse(String(s).slice(0, 10) + 'T00:00:00Z') / 864e5; }, left = n(x.han) - n(x.at);
+    var t = x.k === 'nhan' ? 'Phiếu nhận xét lớp ' + x.lop + ': dữ liệu đã được ghi nhận' : x.k === 'thieu' ? 'Phiếu nhận xét lớp ' + x.lop + ' cần bổ sung: ' + x.nd : window.PKThanhNhac ? PKThanhNhac(g.gv, { lop: x.lop, left: left }) : 'Lớp ' + x.lop + ' có phiếu nhận xét tới hạn ' + dm(Date.parse(x.han + 'T00:00:00+07:00'));
+    return el('div', { class: 'pkt-n' + (x.k === 'nhan' ? ' all' : moi ? ' late' : '') }, [el('strong', {}, (x.k === 'nhan' ? '✅ ' : '') + t), el('small', {}, 'Peekaboo, ' + gyLuc(x.at))]);
+  }
+  function notices() { return gyIds().concat(pxL().map(pxId), bvL().map(bvId), vdL().map(function (x) { return 'vd|' + x.id; }), (AL && AL.hs || []).map(hsId), (AL && AL.pd || []).map(pdId), (AL && AL.items || []).filter(late).map(function (x) { return x.id; }), sheets().map(function (x) { return x.id; })); }
   function badge() { var seen = get(LS, 'pkt-seen') || [], n = notices().filter(function (i) { return seen.indexOf(i) < 0; }).length; bl.firstElementChild.textContent = n ? (n > 99 ? '99+' : n) : ''; bl.setAttribute('aria-label', n ? 'Thông báo: ' + n + ' mới' : 'Thông báo'); }
   function remind(lop, t, miss) { var b = el('button', { type: 'button' }, '📋 Copy lời nhắc'); b.onclick = function () { copy('📣 ' + lop + ' · Bài "' + t + '": các con ' + miss.join(', ') + ' chưa nộp bài, ba mẹ nhắc con làm giúp cô nhé! Cảm ơn ba mẹ ❤️', b); }; return b; }
   function card(x) {
@@ -297,6 +305,7 @@
     var all = (staff() || {}).all, mo1 = gyY().filter(function (x) { return !gyG().some(function (g) { return g.y === x.id; }); })[0];
     if (all) sec('💌 Góp ý của phụ huynh', gyY(), function (x) { return gyCard(x, seen.indexOf(gyId(x)) < 0 || gyG().some(function (g) { return g.y === x.id && g.tl && seen.indexOf(gyGid(g, 1)) < 0; }), x === mo1); });
     else sec('💌 Góp ý của phụ huynh gửi cô', gyG(), function (x) { return gyGvCard(x, seen.indexOf(gyGid(x)) < 0); });
+    sec('📝 Phiếu nhận xét', pxL(), function (x) { return pxCard(x, seen.indexOf(pxId(x)) < 0); });
     sec('✍️ Bài viết chưa chữa', bvL(), function (x) { return bvCard(x, seen.indexOf(bvId(x)) < 0); });
     sec('🏆 Vinh danh học sinh', vdL(), function (x) { return vdCard(x, seen.indexOf('vd|' + x.id) < 0); });
     sec('🎟 Lớp Phụ Đạo', AL && AL.pd || [], function (x) { return pdCard(x, seen.indexOf(pdId(x)) < 0); });
@@ -304,7 +313,7 @@
     sec('⏰ Luyện thi: quá hạn, chưa làm', a, card);
     sec('📚 Bài lesson plan: chưa nộp', sh, function (x) { return el('div', { class: 'pkt-n late' }, [el('strong', {}, x.lop + ' · ' + x.t), el('small', {}, 'Đã nộp ' + (x.n - x.miss.length) + '/' + x.n), el('p', { class: 'm' }, 'Chưa nộp: ' + x.miss.join(', ')), remind(x.lop, x.t, x.miss)]); });
     sec('🕒 Luyện thi: còn hạn', w, card); sec('✓ Luyện thi: đã làm đủ', f, card);
-    if (AL && !AL.off && !L.length && !sh.length && !hs.length && !bvL().length && !(AL.pd || []).length && !(all ? gyY() : gyG()).length && !vdL().length) pan.append(el('p', { class: 'pkt-em' }, 'Chưa có thông báo nào.'));
+    if (AL && !AL.off && !L.length && !sh.length && !hs.length && !bvL().length && !(AL.pd || []).length && !(all ? gyY() : gyG()).length && !vdL().length && !pxL().length) pan.append(el('p', { class: 'pkt-em' }, 'Chưa có thông báo nào.'));
     if (AL && AL.sheet) pan.append(el('p', {}, el('a', { href: AL.sheet, target: '_blank', rel: 'noopener' }, 'Mở bảng thống kê luyện thi')));
     document.body.append(pan); bl.setAttribute('aria-expanded', 'true');
     put(LS, 'pkt-seen', notices().slice(0, 300)); badge();
@@ -318,10 +327,10 @@
       document.addEventListener('click', function (e) { if (pan && !pan.contains(e.target) && !bl.contains(e.target)) closePan(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePan(); });
       document.addEventListener('pkc:results', badge);
-      if (s.all) setInterval(function () { if (!document.hidden && !pan) bell(); }, 18e4);   /* Dashboard, Văn phòng mở sẵn: 3 phút xem lại 1 lần */
+      setInterval(function () { if (!document.hidden && !pan) bell(); }, s.all ? 18e4 : 3e5);   /* trang mở sẵn: Dashboard, Văn phòng 3 phút xem lại 1 lần, giáo viên 5 phút */
     }
     var hit = get(SS, 'pkt-al'); if (hit && hit.gv === s.gv && Date.now() - hit.at < 12e4) { AL = hit.d; badge(); tell(); return; }
     post({ type: 'alerts' }).then(function (j) { AL = j.ok && j.items ? j : { off: 1 }; if (!AL.off) put(SS, 'pkt-al', { gv: s.gv, at: Date.now(), d: AL }); badge(); tell(); if (pan) { closePan(); open(); } }, function () { AL = { off: 1 }; if (pan) { closePan(); open(); } });
   }
-  window.PKTeach = { items: function () { var h = !AL && get(SS, 'pkt-al'), g = staff(); return AL && AL.items || h && g && h.gv === g.gv && h.d.items || []; }, bell: bell, page: function () { bar(); bell(); }, assign: assign };
+  window.PKTeach = { px: pxL, items: function () { var h = !AL && get(SS, 'pkt-al'), g = staff(); return AL && AL.items || h && g && h.gv === g.gv && h.d.items || []; }, bell: bell, page: function () { bar(); bell(); }, assign: assign };
 })();
