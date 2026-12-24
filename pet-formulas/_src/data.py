@@ -1,5 +1,7 @@
-# PET FORMULAS – condensed from the lesson-plan tab "PET FORMULAS" (F1–F23, PET A + B + C)
-# g: tense | gram | vocab | comm
+# PET FORMULAS – condensed from the lesson-plan tab "PET FORMULAS" (rows 1–23, PET A + B + C)
+# The page shows the 12 grouped formulas (rows 1–12) plus phrasal verbs (row 13, shown as "Extra").
+# Rows 14–23 are tenses and other points; GROUPS at the end puts each one inside its formula.
+# g: gram | vocab, read from rows 1–13 only (rows 14–23 take the group of the formula they sit in)
 # pts: (pattern, note, example, error)
 # quiz: (question, correct, wrong, wrong) – the page shuffles the options
 # task: (part, title, text) – part 5: {correct|wrong|wrong|wrong} · part 6: [answer/alternative], one word per gap
@@ -19,7 +21,7 @@ dict(n=1, t="S + V + O", g="gram", u="Cơ bản",
        ("The people in this village ___ very friendly.", "are", "is", "be"),
        ("My brother always ___ his bike to school.", "rides", "ride", "riding")],
  task=(5, "My uncle's bakery", "My uncle {owns|own|owning|to own} a small bakery in the town centre. Every morning he {makes|make|making|made of} fresh bread before six o'clock. My cousins {help|helps|helping|helped by} him at the weekend. Everybody in our street {buys|buy|buying|to buy} cakes there. Last Sunday he gave {me a|a me|to me a|me to a} birthday cake with my name on it. I {like his cakes very much|like very much his cakes|very much his cakes like|his cakes like very much}!")),
-dict(n=2, t="HAVE / HAS / HAD · PRESENT PERFECT · PAST PERFECT", g="tense", u="PET B U4 · PET C U7",
+dict(n=2, t="HAVE / HAS / HAD (+ present perfect · past perfect)", g="gram", u="PET B U4 · PET C U7",
  pts=[("have / has + V3 (Present perfect)", "just / already / ever / never đứng GIỮA have và V3 · yet đứng CUỐI câu phủ định, câu hỏi", "I've already had lunch. Have you finished yet?", "✗ I've been to India last year → I went"),
       ("for + khoảng thời gian · since + mốc thời gian", "How long have you …?", "I've known her for six years / since 2020.", "✗ since three years → for three years"),
       ("been (đã đi và đã về) ≠ gone (đã đi, chưa về)", "", "She's gone to London, so she isn't here. I've been to London twice.", ""),
@@ -116,7 +118,7 @@ dict(n=7, t="COMPARISONS · ORDER OF ADJECTIVES", g="gram", u="PET A U3",
        ("I've got a ___ bag.", "big old leather", "leather old big", "old leather big"),
        ("Maths is ___ difficult than history for me.", "more", "most", "as")],
  task=(6, "Shopping online or in town?", "I think shopping online is easier [than] going to the shops. It's also cheaper, because the prices in town are a [lot/bit/little] higher. However, my mum says that looking at a photo isn't [as] good as trying clothes on. In our city we have one [of] the biggest markets in the country. It's the [most] interesting place to spend a Saturday, and the food there is the [best] I have ever eaten!")),
-dict(n=8, t="LINKING WORDS (time · reason · result · contrast)", g="comm", u="PET B U6 · Writing P2",
+dict(n=8, t="LINKING WORDS (time · reason · result · contrast)", g="gram", u="PET B U6 · Writing P2",
  pts=[("Thời gian: first, then, after that, later, when, while, as soon as, finally, in the end", "Dùng để kể chuyện (Writing Part 2)", "As soon as I opened the door, the dog ran out.", ""),
       ("Lý do: because, as, since · Kết quả: so, that's why", "because + mệnh đề · because of + danh từ", "It was raining, so we stayed in.", "✗ because of it rained → because it rained"),
       ("Đối lập: but, however, although, even though", "Although + mệnh đề, mệnh đề (KHÔNG thêm but) · However, đứng đầu câu + dấu phẩy", "Although it was cold, we went swimming.", "✗ Although it was cold, but we …"),
@@ -381,3 +383,17 @@ dict(n=23, t="REPORTED SPEECH & COMMANDS (câu tường thuật)", g="gram", u="
        ("'I live here.' → She said she lived ___.", "there", "here there", "that")],
  task=(6, "A trip to the zoo", "Last week our class went to the zoo. Before we went in, our teacher told us [to] stay together. A keeper called Rob met us at the gate. He [said] that he had worked there for ten years. He told [us] that the baby elephant was only two weeks old, and he asked us [not] to make any noise near it. My friend Lily asked if she [could] take a photo, and he said yes! At the end of the visit, Rob said that he [would] send us a video of the elephant.")),
 ]
+
+# formula: (title, [(row, section heading)])
+GROUPS = {
+1: ("S + V + O (các thì hiện tại, quá khứ · câu hỏi · trạng từ)",
+    [(1, "Cấu trúc S + V + O"), (14, "Hiện tại đơn ↔ hiện tại tiếp diễn"), (17, "Quá khứ đơn ↔ quá khứ tiếp diễn"),
+     (16, "Từ để hỏi"), (18, "S + V + O + trạng từ cách thức")]),
+3: ("TO BE (+ bị động · tính từ -ED / -ING)", [(3, "To be & câu bị động"), (19, "be + tính từ -ED / -ING")]),
+6: ("VERB BARE / V0 (modals · used to · tương lai · tường thuật)",
+    [(6, "Modals & used to"), (20, "Tương lai"), (23, "Câu tường thuật & mệnh lệnh")]),
+8: ("AND / BUT / OR (+ linking words · IF · email)",
+    [(8, "Từ nối"), (21, "Câu với IF (loại 1 & loại 2)"), (22, "Email: mời, gợi ý, đề nghị")]),
+9: ("V-ING (+ to V0 · prefer / would rather · go + V-ing)",
+    [(9, "V-ing / to V0"), (15, "PLAY / GO + V-ing / DO + thể thao")]),
+}
