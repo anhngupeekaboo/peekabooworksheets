@@ -106,7 +106,7 @@
         nut.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i + 1 === thg)); }); [].forEach.call(tb.querySelectorAll('td[data-t]'), function (d) { d.classList.toggle('on', +d.getAttribute('data-t') === thg); });
         w.replaceChildren(el('h4', {}, ['Tháng ' + thg, D.dk && thg === 1 ? ' ' : null, D.dk && thg === 1 ? dk() : null]), el('div', { class: 'bc-ct' }, COT.map(function (c) { return el('div', {}, [el('span', {}, [c[1]])].concat(sua ? [oSua(x, c[0], thg, bar.dem)] : xem(x.o[c[0] + '|' + thg], c[0]))); })));
       }
-      var cuon = el('div', { class: 'bc-sc' }, [tb]); ct(); setTimeout(function () { cuon.scrollLeft = nut[thg - 1].offsetLeft - cuon.clientWidth + 60; }, 0); box.append(el('div', { class: 'bc-box bc-2' }, [cuon, w]), el('h3', {}, ['🏆 Học sinh đạt giải']));
+      var cuon = el('div', { class: 'bc-sc' }, [tb]); ct(); setTimeout(function () { cuon.scrollLeft += nut[thg - 1].getBoundingClientRect().right - cuon.getBoundingClientRect().right + 8; }, 0); box.append(el('div', { class: 'bc-box bc-2' }, [cuon, w]), el('h3', {}, ['🏆 Học sinh đạt giải']));
       if (sua) box.append(el('div', { class: 'bc-box' }, [oSua(x, 'giai', 0, bar.dem)]), bar.el); else box.append(el('div', { class: 'bc-box' }, [el('p', { class: 'bc-tx', style: 'margin:4px 0;font-weight:700' }, [hs(x).join('\n') || 'Chưa có học sinh nào được ghi.'])]));
     }
     function the2() {
