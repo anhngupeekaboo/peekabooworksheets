@@ -1,16 +1,17 @@
-"""Sinh trang bài tập GRF tự soạn từ tools/grf/starters_a.py (nội dung) → grf-starters-a-dayN/bai-K/.
-Dùng: python3 tools/grf/build.py [ngày ...]   (không ghi ngày = tất cả)
+"""Sinh trang bài tập GRF tự soạn từ tools/grf/starters_a.py, starters_b.py, starters_c.py (nội dung) → grf-starters-*-dayN/bai-K/.
+Dùng: python3 tools/grf/build.py starters_b [ngày ...]   (không ghi tên file = starters_a, không ghi ngày = tất cả)
 Mỗi bài: (tên, loại, biểu tượng, hướng dẫn, [khối], {tên_audio: [(giọng, câu), ...]}). Khối: xem grf/g.js."""
-import sys,os,re,json,html,glob,shutil,asyncio,subprocess,tempfile
+import sys,os,re,json,html,glob,shutil,asyncio,subprocess,tempfile,importlib
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));sys.path.insert(0,os.path.dirname(__file__))
-from starters_a import DAYS,BOOK,SLUG
+MOD=sys.argv.pop(1) if len(sys.argv)>1 and re.match(r'[a-z]+_[a-z]$',sys.argv[1]) else 'starters_a'
+_m=importlib.import_module(MOD);DAYS,BOOK,SLUG=_m.DAYS,_m.BOOK,_m.SLUG
 V=os.environ.get('GRF_V','1')
 VOICE={'N':'en-US-GuyNeural','G':'en-GB-MaisieNeural','B':'en-US-AnaNeural','W':'en-GB-SoniaNeural','M':'en-GB-RyanNeural'}
 def count(bs):
     n=0
     for b in bs:
         if b['t']=='read':n+=count(b['parts'])
-        elif b['t']=='bank' and 'text' in b:n+=sum(len(re.findall(r'\[[^\]]+\]',l)) for l in b['text'])
+        elif b['t'] in('bank','cloze') and 'text' in b:n+=sum(len(re.findall(r'\[[^\]]+\]',l)) for l in b['text'])
         elif b['t']=='match':n+=len(b['pairs'])
         elif b['t'] not in('note','audio','flash','pairs'):n+=len(b['items'])
     return n
