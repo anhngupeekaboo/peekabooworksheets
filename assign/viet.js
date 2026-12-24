@@ -36,7 +36,7 @@
   }
   var nho = {};
   function layAnh(ep, id, ds, k) { var m = [id, ds, k].join('|'); return nho[m] || (nho[m] = post(ep, { type: 'bv_anh', id: id, ds: ds, k: k }).then(function (j) { if (!j.ok) throw new Error(j.error); return j.img; }).catch(function (e) { delete nho[m]; throw e; })); }
-  /* ảnh lớn đã lưu trên Drive; them(src, k): nút dưới mỗi ảnh */
+  /* ảnh lớn đã lưu ở hệ thống; them(src, k): nút dưới mỗi ảnh */
   function hienAnh(ep, id, ds, n, them) {
     var o = el('div'); for (var k = 0; k < n; k++) (function (k) {
       var c = el('div', {}, el('small', { role: 'status' }, 'Đang tải ảnh ' + (k + 1) + '…')); o.append(c);
