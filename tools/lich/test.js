@@ -312,7 +312,8 @@ ok('báo cáo giáo viên: số lớp, sĩ số, lên khoá tính một lớp, n
 ok('báo cáo giáo viên: chốt tháng cũ, xem trước tháng 1, chỉ thấy báo cáo của mình', function () {
   var y = bcFile('2027-02-12T09:00:00+07:00', bcC), b = call(y, { type: 'bc' }); assert.equal(bcO(b, 'Ms. Lan')['lop|1'].v, 3); assert(bcO(b, 'Ms. Lan')['lop|2']); var s = y.g.bcTab_('Số liệu tháng', []); assert.equal(s.get(2, 1), '2027-01'); assert.equal(s.getLastRow(), 2);
   y = bcFile('2026-12-24T09:00:00+07:00', bcC); b = call(y, { type: 'bc' }); assert.equal(b.dk, 1); assert.equal(bcO(b, 'Ms. Lan')['lop|1'].v, 3); assert(!bcO(b, 'Ms. Lan')['nghi|1']);
-  var l = y.post({ type: 'bc', gv: 'Ms. Lan', pw: 'thu' }); assert(l.ok, l.error); assert.deepEqual(l.gv.map(function (x) { return x.gv; }), ['Ms. Lan']); assert(!l.file && !l.folder && !l.cc.xau); assert(!y.post({ type: 'bc', gv: 'Ms. Lan', pw: 'sai' }).ok); assert(!y.post({ type: 'bc', gv: 'Văn phòng', pw: 'thu' }).ok); assert(!call(y, { type: 'bc', nam: 2026 }).ok);
+  var l = y.post({ type: 'bc', gv: 'Ms. Lan', pw: 'thu' }); assert(l.ok, l.error); assert.deepEqual([l.dk, l.cho, b.cho], [0, 1, 0]); assert.deepEqual(bcO(l, 'Ms. Lan'), {});   /* trước 1/1/2027 trang giáo viên chưa có số */
+  assert.deepEqual(l.gv.map(function (x) { return x.gv; }), ['Ms. Lan']); assert(!l.file && !l.folder && !l.cc.xau); assert(!y.post({ type: 'bc', gv: 'Ms. Lan', pw: 'sai' }).ok); assert(!y.post({ type: 'bc', gv: 'Văn phòng', pw: 'thu' }).ok); assert(!call(y, { type: 'bc', nam: 2026 }).ok);
 });
 ok('báo cáo giáo viên: Done thì trang giáo viên đổi theo, bỏ sửa thì về số tự động', function () {
   var y = bcFile('2027-01-28T09:00:00+07:00', bcC), luu = function (sua, them) { return call(y, Object.assign({ type: 'bc_luu', co: 'Ms. Lan', sua: sua }, them)); }, lan = function () { return bcO(y.post({ type: 'bc', gv: 'Ms. Lan', pw: 'thu' }), 'Ms. Lan'); };
@@ -328,9 +329,10 @@ ok('báo cáo giáo viên: vinh danh tự vào mục học sinh đạt giải, k
   assert.deepEqual(xem('Ms. Lan'), {});
   ghi('vd000001', '2027-05-02 09:00', 'Lê Minh', 'Ms. Lan', 'Giải Nhất', ''); ghi('vd000002', '2026-12-24 09:00', 'Trần An', 'Ms. Lan', 'Flyers 15 khiên', '2026-12-20'); ghi('vd000003', '2027-05-03 09:00', 'Bé Xoá', 'Ms. Lan', 'x', '', '2027-05-04 09:00');
   ghi('vd000004', '2028-01-05 09:00', 'Lê Minh', 'Ms. Lan', 'Movers', '2027-12-30'); ghi('vd000005', '2028-01-06 09:00', 'Năm Sau', 'Ms. Lan', 'KET', ''); ghi('vd000006', '2027-06-01 09:00', 'Lớp Khác', 'Ms. Trang', 'KET', '');
-  assert.deepEqual(xem('Ms. Lan').vd.map(function (r) { return r.be; }), ['Trần An (Bi)', 'Lê Minh (Bi)', 'Lê Minh (Bi)']); assert.deepEqual(xem('Ms. Lan').vd[0], { be: 'Trần An (Bi)', lop: 'FLYERS B13', nd: 'Flyers 15 khiên', ngay: '2026-12-20' }); assert.equal(xem('Ms. Lan').v, '');
+  assert.deepEqual(xem('Ms. Lan').vd.map(function (r) { return r.be; }), ['Lê Minh (Bi)', 'Lê Minh (Bi)']);   /* giải 2026 chỉ hiện trên Dashboard */
+  var D = bcO(call(y, { type: 'bc', nam: 2027 }), 'Ms. Lan')['giai|0'].vd; assert.equal(D.length, 3); assert.deepEqual(D[0], { be: 'Trần An (Bi)', lop: 'FLYERS B13', nd: 'Flyers 15 khiên', ngay: '2026-12-20' }); assert.equal(xem('Ms. Lan').v, '');
   assert.equal(xem('Ms. Trang').vd.length, 1); assert.deepEqual(xem('Ms. Lan', 2028).vd.map(function (r) { return r.nd; }), ['KET']);
-  assert(call(y, { type: 'bc_luu', co: 'Ms. Lan', sua: [{ muc: 'giai', thang: 0, v: 'Bé ghi tay' }] }).ok); assert.equal(xem('Ms. Lan').v, 'Bé ghi tay'); assert.equal(xem('Ms. Lan').vd.length, 3);
+  assert(call(y, { type: 'bc_luu', co: 'Ms. Lan', sua: [{ muc: 'giai', thang: 0, v: 'Bé ghi tay' }] }).ok); assert.equal(xem('Ms. Lan').v, 'Bé ghi tay'); assert.equal(xem('Ms. Lan').vd.length, 2);
 });
 ok('báo cáo giáo viên: phản hồi, trả lời, đếm việc chưa xử lý', function () {
   var y = bcFile('2027-01-28T09:00:00+07:00', bcC), gui = function (o) { return y.post(Object.assign({ type: 'bc_ph', gv: 'Ms. Lan', pw: 'thu', muc: 'nghi', thang: 1, nd: 'Ngày 13/1 em có dạy' }, o)); }, r = gui({}); assert(r.ok, r.error);

@@ -67,7 +67,7 @@
 
     function ve() {
       box.replaceChildren(el('div', { class: 'bc-top' }, [el('img', { src: BOO + 'report.png', alt: '' }), el('div', {}, [el('h2', {}, ['Báo cáo giáo viên ' + D.nam]),
-        el('p', { class: 'bc-m' }, [D.dk ? 'Số liệu tính từ 1/1/' + D.nam + '. Tháng 1 đang là số dự kiến theo lịch đã xếp.' : D.vp ? chon ? 'Bấm vào ô để xem chi tiết, bấm vào tháng để chỉnh sửa.' : 'Bấm vào từng ô để xem chi tiết, bấm tên cô để xem 12 tháng và chỉnh sửa.' : 'Số liệu tự cập nhật đến ' + dm(D.nay) + '. Bấm vào ô để xem chi tiết hoặc báo sai.'])])]));
+        el('p', { class: 'bc-m' }, [D.cho ? 'Báo cáo tính từ 1/1/' + D.nam + '. Số liệu sẽ tự hiện từ ngày đó.' : D.dk ? 'Số liệu tính từ 1/1/' + D.nam + '. Tháng 1 đang là số dự kiến theo lịch đã xếp.' : D.vp ? chon ? 'Bấm vào ô để xem chi tiết, bấm vào tháng để chỉnh sửa.' : 'Bấm vào từng ô để xem chi tiết, bấm tên cô để xem 12 tháng và chỉnh sửa.' : 'Số liệu tự cập nhật đến ' + dm(D.nay) + '. Bấm vào ô để xem chi tiết hoặc báo sai.'])])]));
       if (D.loi.length) box.append(el('p', { class: 'bc-er', style: 'margin:0 0 12px' }, ['Chưa đọc được: ' + D.loi.join(', ') + '. Các mục còn lại vẫn đúng.']));
       if (!D.vp) { var x = D.gv[0]; if (x) { tom(x); bang(x, false); } ganPh(); return; }
       var chip = el('div', { class: 'bc-chip', role: 'group', 'aria-label': 'Chọn giáo viên' }); [''].concat(D.gv.map(function (g) { return g.gv; })).forEach(function (g) {

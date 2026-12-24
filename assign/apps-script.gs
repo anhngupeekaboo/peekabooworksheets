@@ -2239,10 +2239,10 @@ function vhBe_(ten) {
   return vhRows_().filter(function (r) { return r[VH.id] && !r[VH.xoa] && vhKhoa_(r[VH.ten], r[VH.nick]) === k; }).reverse().map(function (r) { return vhOut_(r); });
 }
 /* cho báo cáo giáo viên: { 'Ms. Lan': [{ be, lop, nd, ngay }] }, tính cho cô dạy bé lúc ghi, theo ngày nhận giải (không có thì ngày ghi).
-   Báo cáo bắt đầu từ BC_NAM nên giải trước đó cũng nằm ở năm BC_NAM. */
-function vhNam_(nam) {
+   cu = true (Dashboard): giải trước BC_NAM cũng nằm ở năm BC_NAM; trang giáo viên chỉ có giải trong năm. */
+function vhNam_(nam, cu) {
   var o = {}, ngay = function (r) { return r[VH.ngay] || r[VH.at].slice(0, 10); };
-  vhRows_().filter(function (r) { return r[VH.id] && !r[VH.xoa] && Math.max(BC_NAM, +ngay(r).slice(0, 4)) === nam; }).sort(function (a, b) { return ngay(a) < ngay(b) ? -1 : ngay(a) > ngay(b) ? 1 : 0; }).forEach(function (r) {
+  vhRows_().filter(function (r) { return r[VH.id] && !r[VH.xoa] && Math.max(cu ? BC_NAM : 0, +ngay(r).slice(0, 4)) === nam; }).sort(function (a, b) { return ngay(a) < ngay(b) ? -1 : ngay(a) > ngay(b) ? 1 : 0; }).forEach(function (r) {
     (o[r[VH.gv]] = o[r[VH.gv]] || []).push({ be: r[VH.ten] + (r[VH.nick] ? ' (' + r[VH.nick] + ')' : ''), lop: r[VH.lop], nd: r[VH.nd], ngay: r[VH.ngay] });
   });
   return o;
@@ -2962,14 +2962,14 @@ function bc_(d) {
   var me = clean_(d.gv, 60), admin = CENTER_ROLES[me] === 'admin', nam = bcNam_(d), gvs = lichGvs_().map(function (g) { return g.web; });
   if (!admin && gvs.indexOf(me) < 0) return { ok: false, error: 'Tài khoản này không xem được báo cáo giáo viên.' };
   if (!nam) return { ok: false, error: 'Chưa có báo cáo năm này.' };
-  var nay = ymd_(new Date()), nayM = nay.slice(0, 7), yms = [], dk = '', loi = [];
+  var nay = ymd_(new Date()), nayM = nay.slice(0, 7), yms = [], dk = '', cho = 0, loi = [];
   for (var m = 1; m <= 12; m++) if (bcThang2_(nam, m) <= nayM) yms.push(bcThang2_(nam, m));
-  if (!yms.length && nayM === (nam - 1) + '-12') yms.push(dk = nam + '-01');   /* tháng 12 năm trước: cho xem trước tháng 1 theo lịch đã xếp */
+  if (!yms.length && nayM === (nam - 1) + '-12') { if (admin) yms.push(dk = nam + '-01'); else cho = 1; }   /* tháng 12 năm trước: Dashboard xem trước tháng 1 theo lịch đã xếp, trang giáo viên chưa hiện số */
   var L = {}, cc = []; if (yms.length) try { L = bcLich_([(nam - 1) + '-12'].concat(yms), nay); } catch (e) { console.error(e); loi.push('Lịch dạy'); }
   try { cc = ccNap_(); } catch (e) { console.error(e); loi.push('Chấm công'); }
   var phieu = []; try { phieu = pnxAll_(); } catch (e) { loi.push('Phiếu nhận xét'); }
   var sua = {}; ddRows_(bcTab_(BC_SUA, BC_SUA_HEAD), BC_SUA_HEAD).forEach(function (r) { if (+r[0] === nam) (sua[r[1]] = sua[r[1]] || {})[r[2] + '|' + r[3]] = BC_MUC[r[2]] === 'so' && r[4] !== '' ? +r[4] : r[4]; });
-  var vd = {}; try { vd = vhNam_(nam); } catch (e) { console.error(e); loi.push('Vinh danh'); }
+  var vd = {}; try { vd = vhNam_(nam, admin); } catch (e) { console.error(e); loi.push('Vinh danh'); }
   var phu = {}; cc.forEach(function (f) { (f.x.th || []).forEach(function (t) { phu[t] = 1; }); });
   var dm = function (x) { return pdDm_(x[0]) + (x[1] ? ' (' + x[1] + ')' : ''); };
   var out = gvs.filter(function (g) { return admin || g === me; }).map(function (g) {
@@ -2997,7 +2997,7 @@ function bc_(d) {
     return { gv: g, o: a };
   });
   var ph = ddRows_(bcTab_(BC_PH, BC_PH_HEAD), BC_PH_HEAD).filter(function (r) { return +r[3] === nam && (admin || r[2] === me); }).map(bcPhOut_).reverse();
-  var res = { ok: true, nam: nam, nay: nay, dk: dk ? 1 : 0, vp: admin, gv: out, ph: ph, loi: loi, cc: { den: cc.reduce(function (s, f) { return (f.x.den || '') > s ? f.x.den : s; }, ''), n: cc.length } };
+  var res = { ok: true, nam: nam, nay: nay, dk: dk ? 1 : 0, cho: cho, vp: admin, gv: out, ph: ph, loi: loi, cc: { den: cc.reduce(function (s, f) { return (f.x.den || '') > s ? f.x.den : s; }, ''), n: cc.length } };
   if (admin) { res.cc.xau = cc.filter(function (f) { return f.x.loi; }).map(function (f) { return [f.ten, f.x.loi]; }); res.file = pnxBook_().getUrl(); res.folder = 'https://drive.google.com/drive/folders/' + CC_FOLDER; }
   return res;
 }
