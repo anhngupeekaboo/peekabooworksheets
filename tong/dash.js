@@ -111,10 +111,11 @@
     function goPd(s) { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('pd'); PKPD.page(pdv, s); scrollTo(0, 0); }
     PKPD.open = function (id) { PKPD.focus(id); goPd(); };
     /* bảng xổ xuống nằm dưới cả thanh menu, thẳng mép trái của nhóm, nên không che nhóm khác khi thanh xuống 2 hàng */
+    /* Lớp & giao bài không có trên menu: Tổng quan đã hiện đủ các lớp với cùng các nút */
     /* thanh menu 1 hàng: Tổng quan, 5 nhóm xổ xuống, ❓. Thêm mục mới thì thêm vào nhóm phù hợp: [mã, tên]; nhóm: { t: tên nhóm, m: các mục } */
     var MENU = [['home', '🏠 Tổng quan'],
       { t: '📅 Lịch', m: [['lich', '📅 Lịch dạy'], ['vp', '🕘 Lịch văn phòng'], ['pd', '🎟 Phụ đạo']] },
-      { t: '👧 Học sinh & lớp', m: [['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['kq', '📊 Kết quả'], ['bv', '✍️ Bài viết'], ['de', PKPlace.TEN]] },
+      { t: '👧 Học sinh & lớp', m: [['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['kq', '📊 Kết quả'], ['bv', '✍️ Bài viết'], ['de', PKPlace.TEN]] },
       { t: '👩‍🏫 Giáo viên & VP', m: [['xem', '👩‍🏫 Giáo viên'], ['bc', '📋 Báo cáo GV'], ['../office/', '🏢 Văn phòng']] },
       { t: '💰 Tài chính', m: [['Thu học phí', '💰 Thu Học Phí'], ['Chi phí', '💸 Thu - Chi'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương']] },
       { t: '📚 Tài liệu', m: [['../lesson-plan/', '📚 Lesson plan'], ['tl', PKTL.TEN], ['../', '🎓 Cambridge practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé']] },
