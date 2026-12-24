@@ -3,7 +3,7 @@ Usage: python3 build.py [out_dir] [print_html]"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from data import F, GROUPS
+from data import F, GROUPS, SLUGS
 from quiz import Q
 from exam import E
 
@@ -21,14 +21,14 @@ for n in range(1, 14):
     pts, quiz, exams = [], [], []
     for k, (s, head) in enumerate(secs):
         for i, (a, b, c, d) in enumerate(SEC[s][3]):
-            pts.append({"h": head if i == 0 else "", "p": a, "nt": b, "e": c, "x": d})
+            pts.append({"h": head if i == 0 else "", "p": a, "nt": b, "e": c, "x": d, "s": k})
         rows = [line.split("|") for line in Q[s].split("\n")]
         assert len(rows) == 10 and all(len(x) == 4 and len(set(x[1:])) == 3 for x in rows), s
         quiz += [{"q": x[0], "o": x[1:], "a": 0, "s": k} for x in rows]
         part, ex_title, text = E[s]
         gaps = re.findall(r"\[[^\]]+\]|\{[^}]+\}", text)
         assert len(gaps) >= 5, s
-        exams.append({"part": part, "title": ex_title, "text": text, "n": len(gaps)})
+        exams.append({"part": part, "title": ex_title, "text": text, "n": len(gaps), "b": SLUGS.get(s, ""), "st": SEC[s][0], "su": SEC[s][2]})
     items.append({"n": n, "t": title, "g": group, "u": where, "p": pts, "q": quiz, "c": exams})
 assert sorted(s for i in range(1, 14) for s, _ in (GROUPS[i][2] if i in GROUPS else [(i, "")])) == sorted(SEC)
 DATA = json.dumps({"G": G, "F": items}, ensure_ascii=False)
@@ -89,7 +89,14 @@ body{font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif
 """
 
 JS = r"""
-const D=__DATA__;const G=D.G;let filt='all',q='',mix=false;const sel=new Set();
+const D=__DATA__;const G=D.G;
+// ?bai=<slug>: only one grammar section, for the link inside a single lesson
+const BAI=new URLSearchParams(location.search).get('bai');
+if(BAI)for(const f of D.F){const k=f.c.findIndex(c=>c.b===BAI);if(k<0)continue;const c=f.c[k];
+ D.F=[{...f,t:c.st,u:c.su,p:f.p.filter(p=>p.s===k).map(p=>({...p,h:''})),q:f.q.filter(x=>x.s===k).map(x=>({...x,s:0})),c:[c],one:1}];
+ document.title=c.st+' – Peekaboo';document.querySelector('.hd h1').textContent=c.st;document.querySelector('.hd p').textContent='Ngữ pháp của buổi học · trắc nghiệm 10 câu + bài dạng đề';
+ document.querySelector('.tabs').style.display='none';document.querySelector('.tools').innerHTML='<a class="btn" href="./">← Tất cả 12 công thức Flyers</a><input id="sr" hidden><button id="exp" hidden></button><button id="mixbtn" hidden></button>';break}
+let filt='all',q='',mix=false;const sel=new Set();
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 function render(){const L=$('#list');let h='';const nq=norm(q.trim());
@@ -107,7 +114,7 @@ function upd(){$('#mixn').textContent=sel.size;$('#mixgo').disabled=$('#mixgo2')
 function alertMsg(t){const m=$('#toast');m.textContent=t;m.style.opacity=1;setTimeout(()=>m.style.opacity=0,1600)}
 function setMix(on){mix=on;$('#mixbar').classList.toggle('on',on);$('#mixbtn').classList.toggle('dark',on);if(!on){sel.clear()}upd();render()}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function lb(n){return n>12?'Extra':'F'+n}
+function lb(n){if(D.F[0].one)return 'Ngữ pháp';return n>12?'Extra':'F'+n}
 function byN(n){return D.F.find(f=>f.n===n)}
 function title(ns){return ns.map(lb).join(' + ')}
 let cur=null;
@@ -145,7 +152,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeP()});
 $('#sr').addEventListener('input',e=>{q=e.target.value;render()});
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filt=t.dataset.g;render()});
 $('#exp').onclick=()=>{const all=[...document.querySelectorAll('.it')];const open=all.some(x=>!x.classList.contains('o'));all.forEach(x=>x.classList.toggle('o',open));$('#exp').textContent=open?'➖ Thu gọn':'➕ Mở hết'};
-render();upd();
+render();upd();if(D.F[0].one)document.querySelector('.it').classList.add('o');
 """
 
 tabs = '<button class="tab on" data-g="all">Tất cả</button>' + "".join(

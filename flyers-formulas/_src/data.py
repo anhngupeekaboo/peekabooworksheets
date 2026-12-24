@@ -123,3 +123,7 @@ GROUPS = {
     11: ("ADJ (make + O + adj · too / enough)", "A Day 6 · C Day 2, 5",
          [(11, "make + O + adj"), (21, "too / enough")]),
 }
+
+# Grammar taught on its own day: section -> slug. ../flyers-formulas/?bai=<slug> opens only that section.
+SLUGS = {14: "every-some-any-no", 15: "before-after-because-so", 16: "past-simple", 17: "past-continuous",
+         18: "present-perfect", 19: "will-might-going-to", 20: "if", 21: "too-enough", 22: "directions", 23: "question-words"}
