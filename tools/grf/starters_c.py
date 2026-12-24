@@ -39,8 +39,8 @@ day('3',['day3'],
  ('Reading and Writing Part 4: My street','Reading','📖','Đọc đoạn văn, bấm từ trong khung rồi bấm chỗ trống đúng. Có hai từ thừa.',[{'t':'bank','words':['shop','park','zoo','beach','house','clock','classroom'],'text':['<b>My street</b>','My name is May. I live in Orange Street. There is a small [shop] in my street. Mum buys bread and apples there.','In the afternoon, I go to the [park] with my friends. We fly our kites and sit under the trees.','There is a [zoo], too! At night I can hear the lions and the monkeys.','The sea is behind our street. We swim and find shells on the [beach].','My [house] has got a yellow door and a beautiful garden. I love my street!']}]),
 )
 # ---------------------------------------------------------------- Day 4: family, Listening Part 2
-FA=[('family','family','gia đình'),('mother','mum','mẹ'),('father','dad','bố'),('grandmother','grandma','bà'),('grandfather','grandpa','ông'),('boy','brother','anh trai, em trai'),('girl','sister','chị gái, em gái'),('boy*2','brothers','các anh em trai'),('man','man','người đàn ông'),('man*3','men','những người đàn ông'),
- ('woman','woman','người phụ nữ'),('woman*3','women','những người phụ nữ'),('dog','dog','con chó'),('cat','cat','con mèo'),('fish','fish','con cá'),('head','head','cái đầu'),('hair','hair','mái tóc'),('=1','one','số một'),('=3','three','số ba'),('=8','eight','số tám')]
+FA=[('family','family','gia đình'),('mother','mum','mẹ'),('father','dad','bố'),('grandmother','grandma','bà'),('grandfather','grandpa','ông'),('boy','brother','anh trai, em trai'),('girl','sister','chị gái, em gái'),('boy*2','brothers','các anh em trai'),('dog','dog','con chó'),('cat','cat','con mèo'),
+ ('man','man','người đàn ông'),('man*3','men','những người đàn ông'),('woman','woman','người phụ nữ'),('woman*3','women','những người phụ nữ'),('fish','fish','con cá'),('head','head','cái đầu'),('hair','hair','mái tóc'),('=1','one','số một'),('=3','three','số ba'),('=8','eight','số tám')]
 IN='Bấm nghe bài, rồi gõ một tên hoặc một con số. Có thể nghe lại nhiều lần.'
 day('4',['day4'],
  ('Family flashcards','Flashcards','👨‍👩‍👧‍👦',FL,FLASH(FA,0,8)),
