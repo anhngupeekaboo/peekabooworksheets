@@ -58,7 +58,8 @@
         ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: vào **🕘 Lịch sử**, bấm **↶ Hoàn tác**.', 'Gửi lịch cho giáo viên: bấm **🖨 In / Gửi nhóm**.']],
         ['wink', 'Chọn ca tuần tới', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Chọn tên mình, chọn ca từng ngày. Giống tuần trước thì bấm **📋 Chép ca tuần trước**.', 'Bấm **✓ Lưu, mình chọn xong**. Đủ mọi người thì máy tự báo quản lý.']],
         ['pairs', 'Xem và xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm** ở mép phải.', 'Lớp chưa nộp: bấm **Nhắc cô**. Lớp đã nộp: bấm **Xem phiếu**.', 'Thấy đủ thì bấm **Đủ rồi, xác nhận**. Thiếu thì bấm **Còn thiếu, báo cô**.'], '2026-12-25'],
-        ['mail', 'Gửi phiếu kết khoá', ['Mở **📋 Danh sách lớp**, bấm tên lớp, bấm **📣 Phiếu kết khoá**.', 'Chọn **người gửi**. Lớp ôn thi thì nhập điểm trước.', '**Nhóm lớp**: chép tin nhắn, tải ảnh, gửi Zalo rồi bấm **✓ Đã gửi nhóm lớp**.', '**Riêng phụ huynh**: chọn từng bé, làm như trên.'], '2026-12-25'],
+        ['mail', 'Gửi kết khoá cho nhóm lớp', ['Mở **📋 Danh sách lớp**, bấm tên lớp, bấm **📣 Phiếu kết khoá**.', 'Chọn **người gửi**. Lớp ôn thi thì nhập điểm trước.', 'Ở **Nhóm lớp**, web soạn sẵn tin nhắn và ảnh. Bấm **📋 Chép tin nhắn** và **⬇️ Tải ảnh**, gửi vào Zalo nhóm.', 'Gửi xong bấm **✓ Đã gửi nhóm lớp**.'], '2026-12-25'],
+        ['love', 'Gửi kết khoá cho từng phụ huynh', ['Trong **📣 Phiếu kết khoá**, mở **Riêng phụ huynh**.', 'Web hiện tên các bé cần gửi. Bé đã gửi có dấu **✓**.', 'Bấm tên bé, web hiện tin nhắn và ảnh của bé đó. Xem lại học phí rồi chép tin, tải ảnh, gửi Zalo.', 'Bấm **✓ Đã gửi, sang bé tiếp** để tới bé chưa gửi.'], '2026-12-25'],
         ['report', 'In phiếu, in lộ trình', ['Phiếu: bấm **Report cards** ở ô lớp, rồi **PDF**.', 'Lộ trình: mở **🎯 Lộ trình của bé**, nhập tên, lớp, cấp độ, ngày học, bấm **🖨 In để tư vấn**.', 'Nhập mật khẩu văn phòng.']]
       ]]
     ]],
