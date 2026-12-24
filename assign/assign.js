@@ -112,10 +112,11 @@
     '.pka-gb p::before{content:"";position:absolute;left:-10px;top:50%;width:14px;height:14px;margin-top:-8px;background:#fff;border:solid #FFDF5A;border-width:0 0 3px 3px;transform:rotate(45deg)}' +
     '.pka-gd .pop{animation:pkaPop .5s ease-out,pkaBoo 1.6s ease-in-out .5s infinite}@keyframes pkaPop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}' +
     '.pka-gd ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pka-gd li{position:relative;display:flex;align-items:center;gap:8px}' +
-    '.pka-gd li>i{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:2.5px solid #33479C;color:#33479C;font:900 16px/26px "Nunito",sans-serif;text-align:center;box-sizing:border-box}' +
+    '.pka-gd li:not(.on){display:none}.pka-gd li{flex-direction:column}.pka-gd li .pka-b,.pka-gd li .btn{width:100%}.pka-nx{border:0;background:none;color:#5a5f7d;font:800 14px/1 "Nunito",sans-serif;padding:8px 14px;cursor:pointer}' +
+    '.pka-dots{display:flex;justify-content:center;gap:7px;margin-top:8px}.pka-dots:empty{display:none}.pka-dots i{width:10px;height:10px;border-radius:9px;background:#e4dcb8}.pka-dots i.on{width:26px;background:#33479C}.pka-dots i.ok{background:#22a861}' +
     '.pka-gd li .pka-b,.pka-gd li .btn{flex:1;margin:0;min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:900 17px/1.2 "Nunito",system-ui,sans-serif;color:#fff;border-radius:16px;padding:8px 12px;text-decoration:none;box-shadow:none;animation:none}' +
-    '.pka-gd li:not(.on) .pka-b,.pka-gd li:not(.on) .btn{opacity:.55}.pka-gd li.ok>i{background:#22a861;border-color:#22a861;color:#fff}' +
-    '.pka-gd li.on .pka-b,.pka-gd li.on .btn{outline:4px solid #FFDF5A;animation:pkaQ 1.1s ease-in-out infinite}@keyframes pkaQ{50%{transform:scale(1.03)}}.pka-gd li.on::after{content:"👆";position:absolute;right:14px;bottom:-14px;font-size:30px;z-index:2;pointer-events:none;animation:pkaBoo .9s ease-in-out infinite}' +
+    '' +
+    '.pka-gd li.on .pka-b,.pka-gd li.on .btn{outline:4px solid #FFDF5A;animation:pkaQ 1.1s ease-in-out infinite}@keyframes pkaQ{50%{transform:scale(1.03)}}.pka-gd li.on::after{content:"👆";position:absolute;right:14px;top:26px;font-size:32px;z-index:2;pointer-events:none;animation:pkaBoo .9s ease-in-out infinite}' +
     '.pka-tgd{margin-top:10px;font-weight:800;color:#33479C}.pka-tgd summary{cursor:pointer}@media(prefers-reduced-motion:reduce){.pka-gd *{animation:none!important}}' +
     '.pka-snapb{margin-left:6px;background:#ff6fa5}' +
     '.pka-snapcard{box-sizing:border-box;width:calc(100% - 20px);display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px auto;max-width:1100px;padding:12px 16px;background:#fff;border:3px solid #ffd84d;border-radius:18px;font:700 16px/1.4 "Nunito",system-ui,sans-serif;color:#30428f}' +
@@ -409,23 +410,26 @@
   }
   /* mỗi lần nộp: nhắc chụp màn hình; xong hết các bài: hashtag + lời kêu gọi đăng nhóm */
   var GROUP = 'https://www.facebook.com/groups/childrenenglishclub.binhduong';
-  /* ---- Boo chỉ bước tiếp theo: từng nút theo thứ tự, làm xong nút nào thì Boo chỉ sang nút kế ----
+  /* ---- Boo chỉ bước tiếp theo: từng nút theo thứ tự, mỗi lần chỉ hiện 1 nút, bấm xong (hoặc Bỏ qua) mới hiện nút kế ----
      steps: [{ t: chữ trên nút, boo: dáng ở theme/boo, say: lời Boo, c: màu nút, href | run(btn, xong) | node: nút có sẵn, opt: không bắt buộc }] */
-  function guide(steps, bye) {
+  function guide(steps, bye, end) {
     var g = el('div', { class: 'pka-gd' }), at = 0;
-    g.innerHTML = '<div class="pka-gb"><img alt="Boo"><p role="status"></p></div><ol></ol>';
+    g.innerHTML = '<div class="pka-gb"><img alt="Boo"><p role="status"></p></div><ol></ol><div class="pka-dots" aria-hidden="true">' + (steps.length > 1 ? steps.map(function () { return '<i></i>'; }).join('') : '') + '</div>';
     var img = g.querySelector('img'), say = g.querySelector('p'), ol = g.querySelector('ol');
     var B = steps.map(function (s, i) {
       var li = el('li'), b = s.node || (s.href ? el('a', { class: 'pka-b', href: s.href }) : el('button', { type: 'button', class: 'pka-b' }));
       if (s.out) { b.target = '_blank'; b.rel = 'noopener'; }
       if (!s.node) { b.textContent = s.t; b.style.background = s.c || '#17977a'; }
-      li.innerHTML = '<i>' + (i + 1) + '</i>'; li.appendChild(b); ol.appendChild(li);
-      var ok = function () { li.classList.add('ok'); li.firstChild.textContent = '✔'; if (i >= at) { at = i + 1; paint(); } };
+      li.appendChild(b); ol.appendChild(li);
+      if (i < steps.length - 1 || s.opt) { var sk = el('button', { type: 'button', class: 'pka-nx' }, 'Bỏ qua ›'); sk.onclick = function () { ok(); }; li.appendChild(sk); }
+      var ok = function () { if (i >= at) { at = i + 1; paint(); } };
       if (s.run) b.onclick = function () { s.run(b, ok); }; else b.addEventListener('click', ok);
       return li;
     });
     function paint() {
       B.forEach(function (li, i) { li.classList.toggle('on', i === at); });
+      Array.prototype.forEach.call(g.querySelectorAll('.pka-dots i'), function (d, i) { d.className = i < at ? 'ok' : i === at ? 'on' : ''; });
+      if (at >= steps.length && end) end();
       var s = steps[at] || bye || { boo: 'love', say: 'Con làm xong hết rồi. Hẹn gặp con bài sau nha!' };
       img.src = MASC + s.boo + '.png'; say.textContent = s.say;
       img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
@@ -436,22 +440,20 @@
   var snapped = false;   /* trang này đã chụp ảnh rồi thì màn kết không bắt chụp lại */
   function shareBox(full, nextEl) {
     if (full === undefined) full = allDone();
-    var box = el('div', { class: 'pka-share' }), snapStep = { t: '📸 Chụp ảnh kết quả', c: '#e6457f', boo: 'camera', say: 'Con bấm nút hồng để chụp ảnh kết quả nhé!', run: function (b, ok) { snap(b, function () { snapped = true; ok(); }); } };
+    var box = el('div', { class: 'pka-share' }), snapStep = { t: '📸 Chụp ảnh kết quả', c: '#e6457f', boo: 'camera', say: 'Chụp ảnh kết quả nào!', run: function (b, ok) { snap(b, function () { snapped = true; ok(); }); } };
     if (!full) {
       var rest = lessons().filter(function (l) { return !doneMap()[l.p] && l.p !== norm(location.href); }), nx = rest[0];
       var st = [snapStep];
-      if (nextEl) st.push({ node: nextEl, boo: 'mega', say: 'Chụp xong rồi! ' + (rest.length ? 'Còn ' + rest.length + ' bài nữa thôi, mình đi tiếp nào!' : 'Con bấm nút xanh để báo cô nhé!') });
-      else if (nextEl !== null && A && nx) st.push({ t: 'Bài tiếp theo ➜', href: nx.p, c: '#17874f', boo: 'mega', say: 'Chụp xong rồi! Còn ' + rest.length + ' bài nữa thôi, mình đi tiếp nào!' });
+      if (nextEl) st.push({ node: nextEl, boo: 'mega', say: rest.length ? 'Còn ' + rest.length + ' bài nữa thôi!' : 'Báo cho cô biết nào!' });
+      else if (nextEl !== null && A && nx) st.push({ t: 'Bài tiếp theo ➜', href: nx.p, c: '#17874f', boo: 'mega', say: 'Còn ' + rest.length + ' bài nữa thôi!' });
       box.appendChild(guide(st, { boo: 'love', say: 'Đã lưu ảnh rồi. Con giỏi lắm!' }));
       return box;
     }
     var tg = hashtags(), S = snapped ? [] : [snapStep];
-    if (tg) S.push({ t: '📋 Copy hashtag', c: '#17977a', boo: 'write', say: 'Tiếp theo, con bấm copy hashtag nha!', run: function (b, ok) { copy(tg, b); setTimeout(ok, 700); } });
-    S.push({ t: '👥 Mở nhóm Facebook', href: GROUP, out: 1, c: '#33479C', boo: 'laptop', say: 'Con mở nhóm, dán hashtag, thêm ảnh rồi bấm Đăng nhé!' });
-    if (A && !fbSent) S.push({ t: '💬 Góp ý cho cô', c: '#b4570a', boo: 'mail', say: 'Bài có chỗ nào khó hay bị lỗi thì con nhắn cô ở đây. Không có thì thôi nha!', run: function (b, ok) { feedbackDialog(true); ok(); } });
-    box.appendChild(guide(S));
-    if (tg) { var d = el('details', { class: 'pka-tgd' }, '<summary>Xem hashtag</summary><pre class="pka-tags"></pre>'); d.querySelector('pre').textContent = tg; box.appendChild(d); }
-    box.appendChild(moreBox());
+    if (tg) S.push({ t: '📋 Copy hashtag', c: '#17977a', boo: 'write', say: 'Copy hashtag nha!', run: function (b, ok) { copy(tg, b); setTimeout(ok, 700); } });
+    S.push({ t: '👥 Mở nhóm Facebook', href: GROUP, out: 1, c: '#33479C', boo: 'laptop', say: 'Dán hashtag, thêm ảnh rồi Đăng nhé!' });
+    if (A && !fbSent) S.push({ t: '💬 Góp ý cho cô', c: '#b4570a', boo: 'mail', say: 'Bài có gì khó không con?', run: function (b, ok) { feedbackDialog(true); ok(); }, opt: 1 });
+    box.appendChild(guide(S, null, function () { box.appendChild(moreBox()); }));   /* gợi ý luyện thêm chỉ hiện khi xong hết các bước */
     return box;
   }
   /* xong hết bài: gợi ý luyện thêm (Kids A-Z, đề Cambridge, video mẫu) hoặc bỏ qua */
@@ -612,7 +614,7 @@
     if (!left.length) {
       sendAll('Đã làm xong ' + (L.length > 1 ? 'cả ' + L.length + ' bài' : 'bài'));
       btn.textContent = '✓ Đã báo cô';
-      var w = modal('<div style="text-align:center"><h3 style="text-align:center">Hôm nay Boo thấy con làm tốt lắm nhé!</h3>' + '<p>Peekaboo đã gửi kết quả cho giáo viên rồi. Hẹn gặp con ở bài sau nha!</p></div>' +
+      var w = modal('<div style="text-align:center"><h3 style="text-align:center">Hôm nay Boo thấy con làm tốt lắm nhé!</h3>' + '</div>' +
         '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b g pka-x">Đóng</button></div>');
       w.box.insertBefore(shareBox(true), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
