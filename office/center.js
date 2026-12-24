@@ -96,7 +96,7 @@
     var first = el('div'); while (wrap.firstChild) first.append(wrap.firstChild);
     var tabs = el('div', { class: 'pkc-tabs', role: 'tablist' }), panel = el('div');
     wrap.append(tabs, panel);
-    var D = null, loading = null;
+    var D = null, loading = null, ma = '';   /* ma: mã Doanh thu vừa nhập đúng, chỉ giữ trong lần mở trang này */
     function load(withPin) {
       loading = fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'center', gv: u, pw: p, pin: withPin || '' }) })
         .then(function (r) { return r.json(); });
@@ -120,9 +120,10 @@
       var f = el('form', { class: 'pkc-lock' }, [el('h3', {}, ['🔒 ' + T[i][0]]), el('p', {}, ['Mục này cần nhập mã riêng.']), inp, ' ', el('button', { class: 'btn', type: 'submit' }, ['Mở']), msg]);
       f.onsubmit = function (e) {
         e.preventDefault(); msg.textContent = 'Đang kiểm tra…';
-        load(inp.value.trim()).then(function (j) {
+        var thu = inp.value.trim();
+        load(thu).then(function (j) {
           if (!j.ok) { loading = null; msg.textContent = j.pinError ? (/quá 5 lần/.test(j.pinError) ? 'Sai quá 5 lần, đợi 15 phút rồi thử lại.' : 'Sai mã.') : (j.error || 'Lỗi.'); return; }
-          D = j; inp.value = ''; go(i);
+          D = j; ma = thu; inp.value = ''; go(i);
         }).catch(function () { loading = null; msg.textContent = 'Không kết nối được.'; });
       };
       panel.append(f); inp.focus();
@@ -793,7 +794,8 @@
     }
 
     /* ---- Doanh thu (cần mã), Chi phí: office/chiphi.js vẽ ---- */
-    function dtTab() { PKChi.doanhThu(panel, D); }
+    function dtTab() { PKChi.doanhThu(panel, D, { goi: goiMa }); }
+    function goiMa(x) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p, pin: ma }, x)) }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok && x.type === 'chi_save') PKChi.phu(EP, u, p, 1); return j; }); }
     function chiTab() { PKChi.mount(panel, EP, u, p); }
   }
   function cssOnce(id, t) { if (!document.getElementById(id)) { var s = el('style', { id: id }); s.textContent = t; document.head.append(s); } }
