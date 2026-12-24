@@ -1,0 +1,77 @@
+# Part III of the interactive Movers C handouts (Day 11-15, 27), in the exam format of the day.
+# The theory and the multiple-choice questions live in the .docx files; build.py reads them from there.
+# mcq: {question number: (question or None, [A, B, C] or None, key letter)} - corrections applied to the .docx
+# text: {old text: new text} - theory corrections applied to the .docx
+H = {
+"day11-rw4-questions-numbers": dict(
+  sub="Formula 2 + Formula 7 · Numbers, ordinals, the sky · 15 câu trắc nghiệm + Reading & Writing Part 4",
+  mcq={2: (None, ["does", "can", "is"], "B")},
+  text={},
+  part=dict(kind="cloze", head="PART III – READING & WRITING PART 4",
+    how="Read the text. Choose the right words and write them on the lines.", title="The Night Sky",
+    text='Last night Vicky and her dad [looked|look|looking] at the sky. There [were|was|is] hundreds of stars. Vicky saw the Moon, too. It [was|were|are] round and white.\n"Is the Moon [bigger|big|biggest] than the Earth?" asked Vicky. "No, it isn\'t. The Earth is bigger," said Dad. "Would you like [to go|go|going] to the Moon one day?" "Yes, I would!" said Vicky.')),
+"day12-l4-food-quantities": dict(
+  sub="Formula 5 + Formula 2 · Food and drink · 15 câu trắc nghiệm + bài nghe Listening Part 4",
+  mcq={2: (None, ["bottle", "bowl", "glass"], "B")},
+  text={"FORMULA 6 – WANT / WOULD LIKE · HOW MUCH / HOW MANY": "FORMULA 2 – HOW MUCH / HOW MANY · WANT / WOULD LIKE"},
+  part=dict(kind="abc", head="PART III – LISTENING PART 4",
+    how="Listen and tick the box. Choose A, B or C.", title="Food and Drink", script=True,
+    items=[
+     ("What did Vicky have for lunch today?", ["🥣 soup", "🥪 a sandwich", "🥗 salad"], "B",
+      [("dad", "Did you have soup for lunch today, Vicky?"), ("girl", "No, Dad. We had soup yesterday. Today I had a cheese sandwich."), ("dad", "And did you have some salad, too?"), ("girl", "No, I didn't. I don't like salad!")]),
+     ("What does Dad want to drink?", ["☕ a cup of coffee", "🍵 a cup of tea", "💧 a glass of water"], "C",
+      [("girl", "Would you like a cup of coffee, Dad?"), ("dad", "No, thank you. I had two cups this morning."), ("girl", "A cup of tea, then?"), ("dad", "No, it's very hot today. Can I have a glass of water, please?")]),
+     ("What must they buy?", ["🥚 eggs", "🥛 milk", "🍞 bread"], "A",
+      [("boy", "Mum, have we got any milk?"), ("mum", "Yes, there's some in the fridge."), ("boy", "How much bread is there?"), ("mum", "There's a lot of bread. But we haven't got any eggs."), ("boy", "OK. Let's go and buy some.")]),
+     ("How many apples are there now?", ["🍎 three", "🍎 five", "🍎 eight"], "A",
+      [("mum", "How many apples have we got? Are there eight?"), ("boy", "No, Mum. There were five this morning, but I ate two at breakfast."), ("mum", "So there are three now."), ("boy", "Yes. Sorry, Mum!")]),
+     ("What is Sally's favourite fruit?", ["🍌 bananas", "🍇 grapes", "🍍 pineapple"], "C",
+      [("dad", "Do you like bananas, Sally?"), ("girl", "They're OK, but I like grapes better."), ("dad", "Are grapes your favourite fruit?"), ("girl", "No, they aren't. Pineapple is my favourite because it's very sweet.")]),
+    ])),
+"day13-rw2-must-havegot": dict(
+  sub="Formula 6 + Formula 2 · Health · 15 câu trắc nghiệm + Reading & Writing Part 2",
+  mcq={3: (None, ["matter", "wrong", "weather"], "A")},
+  text={},
+  part=dict(kind="abc", head="PART III – READING & WRITING PART 2",
+    how="Read the text and choose the best answer. Robert is talking to the doctor.", title="Robert Is Ill",
+    items=[
+     ("Doctor: Hello, Robert. What's the matter?\nRobert:", ["I've got a bad cough.", "I'm Robert.", "It's a hospital."], "A", None),
+     ("Doctor: Have you got a temperature, too?\nRobert:", ["Yes, I am.", "Yes, I have.", "Yes, I can."], "B", None),
+     ("Doctor: Does your head hurt?\nRobert:", ["No, it isn't.", "No, it hasn't.", "No, it doesn't."], "C", None),
+     ("Doctor: You mustn't go to school tomorrow.\nRobert:", ["OK. I must stay in bed.", "Yes, I went to school.", "So does my teacher."], "A", None),
+     ("Doctor: Would you like a glass of water?\nRobert:", ["Yes, I like.", "Yes, please.", "Yes, it is."], "B", None),
+    ])),
+"day14-l1-whos-ving": dict(
+  sub="Formula 10 (who's = who is / who has) + Formula 9 V-ing · 15 câu trắc nghiệm + bài nghe Listening Part 1",
+  mcq={}, text={},
+  part=dict(kind="match", head="PART III – LISTENING PART 1",
+    how="Listen. Who is it? Match the names with the children. There is one extra child.", title="At the Sports Centre", script=True,
+    options=["the boy who's reading a comic", "the girl who's got a pink towel", "the boy who's eating a sandwich",
+             "the girl who's putting on red skates", "the boy who's listening to music", "the girl who's drinking lemonade"],
+    items=[("Daisy", "B"), ("Fred", "A"), ("Sally", "D"), ("John", "E"), ("Peter", "C")],
+    talk=[("grandpa", "Hello, Vicky. There are lots of children at the sports centre today!"), ("girl", "Yes, Grandpa. They're my friends."),
+          ("grandpa", "Who's the girl with the towel?"), ("girl", "The pink towel? That's Daisy. She's going to the swimming pool."),
+          ("grandpa", "And who's the boy who's reading?"), ("girl", "That's Fred. He loves comics about pirates."),
+          ("grandpa", "Look at that girl. She's putting on some red skates."), ("girl", "Oh, that's Sally. She's very good at skating."),
+          ("grandpa", "There's a boy who's got a new CD player."), ("girl", "Yes, he's listening to music. His name's John."),
+          ("grandpa", "Is the boy who's eating a sandwich your friend, too?"), ("girl", "Yes! That's Peter. He's always hungry."),
+          ("grandpa", "And the girl who's drinking lemonade?"), ("girl", "I don't know her name, Grandpa. Let's go and say hello!")])),
+"day15-rw1-relative-nouns": dict(
+  sub="Formula 10 + Formula 5 · Jobs, family, places · 15 câu trắc nghiệm + Reading & Writing Part 1",
+  mcq={12: (None, ["an", "some", "the"], "C")}, text={},
+  part=dict(kind="box", head="PART III – READING & WRITING PART 1",
+    how="Read. Choose the correct words and write them on the lines. There is one extra word.", title="What Is It? Who Is It?",
+    options=["a cage", "a clown", "a cousin", "a farm", "a hospital", "an island", "a bowl"],
+    items=[("You can keep a bird in this.", "a cage"), ("This is a place which has sea all around it.", "an island"),
+           ("This person wears funny clothes and makes children laugh.", "a clown"), ("This is a place where you can see cows and goats.", "a farm"),
+           ("This person is your aunt's son or daughter.", "a cousin"), ("You can put soup or salad in this.", "a bowl")])),
+"day27-review-10-formulas": dict(
+  sub="Ôn đủ 10 công thức Movers trước Mock Test 10 · 20 câu trắc nghiệm + Reading & Writing Part 5",
+  mcq={8: (None, ["bowl", "glass", "plate"], "B")}, text={},
+  part=dict(kind="text", head="PART III – READING & WRITING PART 5",
+    how="Read the story. Write 1, 2 or 3 words to complete the sentences.", title="A Holiday on the Island",
+    text="Last summer, Anna and her brother Jack went to stay with their aunt. Aunt Kate lives on an island where there are lots of beautiful beaches. They went there by boat on the first of August. The weather was hot and sunny, and the sea was bluer than the sky!\nEvery morning they went swimming, and in the afternoon they played on the beach. One day Jack found an old bottle in the sand. Inside the bottle there was a map! They walked to a big tree which was next to a lake, but there wasn't any treasure there – only a box of shells. Anna laughed. 'These shells are the best present for Mum!' she said.",
+    items=[("Aunt Kate lives on ____.", ["an island"]), ("The children went to the island by ____.", ["boat"]),
+           ("The sea was ____ than the sky.", ["bluer"]), ("Jack found an old bottle in ____.", ["the sand", "sand"]),
+           ("The big tree was next to ____.", ["a lake", "the lake"]), ("Anna wanted to give the shells to ____.", ["Mum", "her mum", "her mother"])])),
+}
