@@ -15,6 +15,8 @@ def arr(s, pat):
 def page(s):
     A = arr(s, r"PKFlash\('\w+',\s*(?=\[)")
     if A: return [(c['w'], c.get('d', ''), c.get('vi', ''), '') for c in A]
+    A = arr(s, r'const CARDS\s*=\s*(?=\[)')   # GRF Movers cũ
+    if A and isinstance(A[0], dict): return [(c['w'], c.get('d', ''), c.get('vi', ''), c.get('e', '')) for c in A if 'w' in c]
     A = arr(s, r'(?:const|var|let) [VW]\s*=\s*(?=\[)')
     if A and isinstance(A[0], list):
         out = []
@@ -32,6 +34,9 @@ def page(s):
         return out
     A = arr(s, r'"t": "flash", "cards": (?=\[)')
     if A: return [(c[1], '', c[2] if len(c) > 2 else '', '') for c in A]
+    A = arr(s, r'window\.SK = (?=\{)')   # kids/: thẻ có từ + nghĩa Việt, bài nối có định nghĩa Anh
+    if A and A['type'] == 'flash': return [(c['word'], c.get('sentText') or '', '', '') for c in A['cards']]
+    if A and A['type'] == 'match': return [(c['text'], c.get('rtext', ''), '', '') for c in A['pairs']]
     return []
 
 

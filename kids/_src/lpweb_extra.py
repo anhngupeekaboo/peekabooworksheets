@@ -43,28 +43,26 @@ LEVELS_PRE = [(x[0], x[2]) for x in LEVELS]
 # Mỗi dòng: Day trong khoá, thư mục (None = buổi không có bài online), tên hiển thị (None = lấy h1 của trang).
 # GRF Movers B3 đánh số 11-20 trong lesson plan, là Day 21-30 của khoá 30 buổi; không đổi tên thư mục vì link đã gửi.
 EXTRA = {
-    'grf-starters-c': [('12', None, 'Review · no online worksheet')] + [(str(n), f'starters-c-day{n}', None) for n in range(15, 25)],
-    'grf-movers-a': [('20', None, 'Speaking Test 2 · no online worksheet'), ('21', 'movers-unit7', None), ('22', 'movers-day22', None),
+    'grf-starters-c': [(str(n), f'starters-c-day{n}', None) for n in range(15, 25)],
+    'grf-movers-a': [('21', 'movers-unit7', None), ('22', 'movers-day22', None),
                      ('23', 'movers-day23', None), ('24', 'movers-day24', None), ('25', 'movers-day25', None), ('26', 'movers-day26', None),
-                     ('27', 'movers-day27', None), ('28', 'movers-day28', None), ('29', 'movers-day29', None),
-                     ('30', None, 'Speaking Test 3 · no online worksheet')],
+                     ('27', 'movers-day27', None), ('28', 'movers-day28', None), ('29', 'movers-day29', None)],
     'grf-movers-b': [(str(n), f'movers-b-day{n:02d}', None) for n in (1, 2, 3, 4, 5, 6, 7, 8)]
-        + [('9', 'movers-b-day09-listening', None), ('9', 'movers-b-day09-reading', None), ('10', None, 'Speaking Test 4 · no online worksheet')]
+        + [('9', 'movers-b-day09-listening', None), ('9', 'movers-b-day09-reading', None)]
         + [(str(n), f'movers-b-day{n}', None) for n in range(11, 18)]
-        + [('18', None, 'Full test · no online worksheet'), ('19', 'movers-b-day19-listening', None), ('19', 'movers-b-day19-reading', None),
-           ('20', None, 'Speaking Test 5 · no online worksheet')]
+        + [('19', 'movers-b-day19-listening', None), ('19', 'movers-b-day19-reading', None)]
         + [(str(n + 10), f'movers-b3-day{n}', None) for n in range(11, 19)]
-        + [('29', 'movers-b3-day19-listening', None), ('29', 'movers-b3-day19-reading', None), ('30', None, 'Speaking Test 6 · no online worksheet')],
-    'grf-movers-c': [(str(n), f'movers-c-day{n:02d}', None) for n in range(1, 30)] + [('30', None, 'Speaking Test 3 · no online worksheet')],
+        + [('29', 'movers-b3-day19-listening', None), ('29', 'movers-b3-day19-reading', None)],
+    'grf-movers-c': [(str(n), f'movers-c-day{n:02d}', None) for n in range(1, 30)],
     'ket-a': [('17-18', 'ket-unit3', None)],
     'ket-c-2026': [('21', 'ket-c-test6', None), ('22', 'ket-c-test6-part2', None), ('23', 'ket-c-test6-part3', None), ('24', 'ket-c-test6-part4', None),
                    ('25', 'ket-c-test6-part5', None), ('26', 'ket-c-test7-reading', None), ('27', 'ket-c-test7-listening', None),
-                   ('28', 'ket-c-test8-reading', None), ('29', 'ket-c-test8-listening', None), ('30', None, 'Speaking Test · no online worksheet')],
+                   ('28', 'ket-c-test8-reading', None), ('29', 'ket-c-test8-listening', None)],
     'pet-c-2026': [(str(n), f'pet-c-day{n}', None) for n in range(15, 29)] + [('30', 'pet-c-day30', None)],
     'flyers-c': [('1-2', 'flyers-c-day1-2', 'Unit 17'), ('3', 'flyers-c-day3', 'Practice · Unit 17'), ('4-5', 'flyers-c-day4-5', 'Unit 18'),
                  ('6', 'flyers-c-day6', None), ('7-8', 'flyers-c-unit19', None), ('9', 'flyers-c-day9', None), ('10-11', 'flyers-c-unit20', None),
                  ('12', 'flyers-c-day12', None), ('13-14', 'flyers-c-review5', None)]
-        + [(str(n), f'flyers-c-day{n}', None) for n in range(15, 30)] + [('30', None, 'Speaking Test · no online worksheet')],
+        + [(str(n), f'flyers-c-day{n}', None) for n in range(15, 31)],
 }
 # Bài ôn sau khi thi: gửi trước là lộ đề
 AFTER = {'grf-movers-a-day18', 'grf-movers-a-day19', 'movers-day28', 'movers-day29', 'movers-b-day09-listening', 'movers-b-day09-reading',

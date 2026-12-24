@@ -1,9 +1,13 @@
 """Bảng lesson plan đủ các buổi (GRF, Flyers C, KET, PET): nội dung dạy lấy từ plans.json, bài online và Mock Test lấy từ lpweb_extra / mock."""
-import html, json, os, re
+import html, json, os, re, glob
 import mock
 E = html.escape
 PLANS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plans.json'), encoding='utf-8'))
 CSS = '.lp td.gv{font-size:12.5pt}.lp td.gv b{color:#33479C}@media(min-width:900px){.lp td:nth-child(2):not([colspan]){min-width:230px}}.lp .wbk{color:#b85c00;font-weight:700}'
+
+
+# Day ôn do tools/onday/build.py dựng: câu hỏi soạn riêng, không trùng đề, gửi lúc nào cũng được
+ONDAY = {re.match(r'== (\S+)', l)[1] for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'onday', 'data', '*.txt')) for l in open(f, encoding='utf-8') if l.startswith('== ')}
 
 
 def span(d):
@@ -40,7 +44,7 @@ def rows(slug, name, D, single, AFTER=()):
         if x.get('wb'): body += f'<br><span class=wbk>✏️ Homework:</span> {lines(x["wb"])}'
         if x.get('hd'): body += f'<br><span class=wbk>📄 Handout:</span> {lines(x["hd"])}'
         if not x.get('gr') and 'gr' in up and n <= up['gr'][0]: x = {**x, 'gr': [f"Same as Day {up['gr'][2]}"]}
-        gv = '<br>'.join(f'<b>{t}</b><br>{lines(x[k])}' if x.get('voc') else lines(x[k]) for k, t in (('voc', 'Vocabulary'), ('gr', 'Grammar')) if x.get(k))
+        gv = '<br>'.join(f'<b>{t}</b><br>{lines(x[k])}' if x.get('voc') or x.get('sp') else lines(x[k]) for k, t in (('voc', 'Vocabulary'), ('gr', 'Grammar'), ('sp', 'Speaking')) if x.get(k))
         cell = ''
         if skip: skip -= 1
         else:
@@ -53,7 +57,7 @@ def rows(slug, name, D, single, AFTER=()):
             t = ''.join(mock.links(slug, k) for k in range(n, x.get('to', n) + 1))
             for d in here:
                 a, b = span(d)
-                t += ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER or not AFTER and mock.links(slug, n) else '') \
+                t += ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER or not AFTER and mock.links(slug, n) and d['dir'] not in ONDAY else '') \
                     + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Worksheets Day {a}{f"–{b}" if b > a else ""}{" (set 2)" if d["dir"].endswith("-b") else ""}</a><ol class=ls>' \
                     + ''.join(f'<li><a href="../{d["dir"]}/{u}" target=_blank rel=noopener>{E(s)}</a></li>' for u, s in tidy(d['ex'])) + '</ol>'
                 if d['dir'].startswith('movers-b3-'): t += f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>'

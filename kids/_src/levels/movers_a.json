@@ -196,5 +196,19 @@
     "mv_ps_question"
    ]
   }
+ ],
+ "onday": [
+  {
+   "day": "15",
+   "unit": 4,
+   "title": "Review Units 1–4 + Speaking Test",
+   "emoji": "⭐"
+  },
+  {
+   "day": "30",
+   "unit": 8,
+   "title": "Final review + Speaking Test",
+   "emoji": "⭐"
+  }
  ]
 }
