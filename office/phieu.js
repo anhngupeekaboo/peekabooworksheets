@@ -14,11 +14,11 @@
     nen: 'Peekaboo chúc mừng các con đã hoàn thành khóa học! Ba mẹ xem thông tin khóa mới trong ảnh nhé.\n\n[Trang tự học]',
     on: 'Peekaboo chúc mừng các con đã hoàn thành khóa học! Ba mẹ xem thông tin khóa ôn thi trong ảnh nhé.\n\n[Trang tự học]\n\n[Tài khoản luyện đề]',
     cap: 'Peekaboo chúc mừng các con được lên cấp độ mới! Ba mẹ xem lịch học và lộ trình trong ảnh nhé.\n\n[Trang tự học]\n\n[Tài khoản luyện đề]',
-    rieng: 'Peekaboo chào ba mẹ bé [Tên bé]. Peekaboo gửi ba mẹ thông báo kết khóa của con. Đóng học phí xong, ba mẹ chụp hình gửi giúp trung tâm nhé.\n\n[Trang tự học]\n\nBa mẹ góp ý sau khóa học giúp Peekaboo: ' + KS + '\nNếu hài lòng, ba mẹ đánh giá 5 sao trên Google Maps nhé: ' + GM + '\n\nPeekaboo cảm ơn ba mẹ^^',
-    tk: ''
+    rieng: 'Peekaboo chào ba mẹ bé [Tên bé]. Peekaboo gửi ba mẹ thông báo kết khóa của con. Đóng học phí xong, ba mẹ chụp hình gửi giúp trung tâm nhé.\n\n[Trang tự học]\n\nBa mẹ góp ý sau khóa học giúp Peekaboo, ba mẹ bấm vào link: [Link góp ý]\nNếu hài lòng, ba mẹ đánh giá 5 sao trên Google Maps nhé: ' + GM + '\n\nPeekaboo cảm ơn ba mẹ^^',
+    tk: 'TAK12: ' + WEB + 'goc-tu-hoc/#tak12\nFlyer: ' + WEB + 'goc-tu-hoc/#flyer'
   };
   var TEN = { nen: 'Lớp nền tảng', on: 'Lớp ôn thi', cap: 'Lên cấp độ mới', rieng: 'Riêng phụ huynh', tk: 'Tài khoản luyện đề', gia: 'Học phí' };
-  var CHEN = { nen: ['Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Trang tự học'], on: ['Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Lộ trình ôn thi', 'Trang tự học', 'Tài khoản luyện đề'], cap: ['Khóa cũ', 'Khóa mới', 'Cấp độ mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Kết quả', 'Lộ trình cấp độ', 'Lưu ý ôn thi', 'Trang tự học', 'Tài khoản luyện đề'], rieng: ['Tên bé', 'Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Học phí', 'Nội dung chuyển khoản', 'Trang tự học'], tk: [] };
+  var CHEN = { nen: ['Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Trang tự học'], on: ['Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Lộ trình ôn thi', 'Trang tự học', 'Tài khoản luyện đề'], cap: ['Khóa cũ', 'Khóa mới', 'Cấp độ mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Kết quả', 'Lộ trình cấp độ', 'Lưu ý ôn thi', 'Trang tự học', 'Tài khoản luyện đề'], rieng: ['Tên bé', 'Khóa cũ', 'Khóa mới', 'Ngày học mới', 'Số buổi', 'Thứ, giờ học', 'Học phí', 'Nội dung chuyển khoản', 'Trang tự học', 'Link góp ý'], tk: [] };
   var css = '.pkq{border:0;padding:0;width:min(1120px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;background:#FFF8DC;color:#1f2a5a;font:16px/1.45 Nunito,sans-serif}.pkq::backdrop{background:#1a1a2e99}.pkq *{box-sizing:border-box}.pkq-i{padding:16px 16px 28px;display:grid;gap:14px}@media(min-width:900px){.pkq{height:auto;max-height:94vh;border-radius:28px}.pkq-i{padding:22px 26px 28px}}' +
     '.pkq h3{font:800 24px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C;margin:0;padding-right:44px}.pkq h4{font:800 18px/1.25 "Baloo 2",Nunito,sans-serif;color:#33479C;margin:0 0 10px}.pkq p{margin:0}.pkq .m{color:#5f5b78;font-weight:700;font-size:14.5px}.pkq-x{all:unset;cursor:pointer;position:absolute;right:16px;top:14px;width:36px;height:36px;border-radius:50%;background:#fff;text-align:center;line-height:36px;font-weight:900;color:#33479C}' +
     '.pkq-t{display:flex;flex-wrap:wrap;gap:8px}.pkq-t button,.pkq-k button,.pkq-c button{all:unset;cursor:pointer;background:#fff;border:2px solid #CDD5EE;border-radius:99px;padding:9px 16px;font-weight:800}.pkq-t button[aria-selected=true]{background:#FFDF5A;border-color:#33479C}.pkq button:focus-visible{outline:3px solid #0984e3;outline-offset:2px}.pkq button[disabled]{opacity:.45;cursor:default}' +
@@ -36,7 +36,8 @@
   function goc(lv) { return lv.replace(/^GRF /, ''); }
 
   function tao(X) {
-    var el = X.el, KHO = null, WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    var el = X.el, KHO = null, GY = {},   /* GY[họ tên] = mã link góp ý riêng của bé */
+      WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
     function kho() { return KHO ? Promise.resolve(KHO) : X.api({ type: 'phieu' }).then(function (j) { if (!j.ok) throw new Error(j.error === 'missing name' ? X.OLD : j.error || 'Không tải được phiếu.'); return KHO = j.m; }); }
     function mauOf(k) { var a = KHO.mau || {}; return a[k] != null ? a[k] : MAU[k]; }
     function giaOf(lv) { var a = (KHO.mau || {}).gia; return (a && a[lv]) || GIA[lv] || ['', '', ['', '', '']]; }
@@ -102,10 +103,10 @@
         'Lộ trình cấp độ': kids ? '' : 'Peekaboo xin gửi ba mẹ lộ trình học ' + (pre ? 'STARTERS' : g) + ' để ba mẹ theo dõi quá trình học của con. Chương trình gồm ' + (nen.length + 3) + ' khóa (' + nen.length + ' khóa nền tảng và 3 khóa ôn thi), mỗi khóa ' + P.buoi + ' buổi.\nKhóa nền tảng: ' + nen.join(', ') + '\nKhóa ôn thi: ' + on.join(', '),
         'Lưu ý ôn thi': kids ? '' : 'Lưu ý: các khóa ôn thi có bài test cuối khóa để đánh giá. Nếu đạt từ 80% trở lên, các con có thể vượt cấp độ. Vì vậy, các con duy trì đầy đủ bài tập về nhà kết hợp luyện đề trên web nhé.',
         'Trang tự học': /^GRF /.test(y.lv) ? 'Trang luyện đề Peekaboo Cambridge, ba mẹ bấm vào link: ' + WEB + 'cambridge/' : 'Góc tự học tại nhà cho con, ba mẹ bấm vào link: ' + WEB + 'goc-tu-hoc/',
-        'Tài khoản luyện đề': tk && !kids ? 'Tài khoản luyện đề:\n' + tk : '' };
+        'Tài khoản luyện đề': tk && !kids ? 'Tài khoản luyện đề, ba mẹ bấm vào link:\n' + tk : '' };
     }
     function tinNhom(P) { return dien(mauOf(P.kieu), bo(P)); }
-    function tinRieng(P, h) { var f = phiOf(P, h), m = bo(P); m['Tên bé'] = tenDu(h.ten); m['Học phí'] = chuPhi(f); m['Nội dung chuyển khoản'] = f.nd; return dien(mauOf('rieng'), m); }
+    function tinRieng(P, h) { var f = phiOf(P, h), m = bo(P); m['Tên bé'] = tenDu(h.ten); m['Học phí'] = chuPhi(f); m['Nội dung chuyển khoản'] = f.nd; m['Link góp ý'] = WEB + 'gop-y/' + (GY[P.L.id.trim() + '|' + h.ten] ? '?b=' + GY[P.L.id.trim() + '|' + h.ten] : ''); return dien(String(mauOf('rieng')).split(KS).join('[Link góp ý]'), m); }
     /* ---- ảnh ---- */
     function anhNhom(P) {
       var y = P.y || { lv: '', a: '' }, g = goc(y.lv), i = tang(P.khoa), all = i < 0 ? [] : PKVe.LV[i][2], cung = all.filter(function (k) { return k.replace(/ [A-D]$/, '') === y.lv; }), pre = /^PRE /.test(y.lv), kids = /KIDS/.test(y.lv), hai = P.kieu === 'cap' && !pre && !kids, tk = String(mauOf('tk') || '').trim();
@@ -147,11 +148,16 @@
     }
 
     /* ===== Phiếu của 1 lớp ===== */
+    /* link góp ý riêng từng bé: phụ huynh mở ra thấy sẵn tên con, lớp, giáo viên. Chưa lấy được thì dùng link chung, phụ huynh tự tìm tên con */
+    function linkGy(L) {
+      var id = L.id.trim(), c = X.lopTT(L).c, be = X.hsOf(L).filter(function (h) { return !h.off && !GY[id + '|' + h.ten]; }); if (!be.length) return Promise.resolve();
+      return X.api({ type: 'gy_link', lop: L.lich, gvl: (c && c.gv) || '', be: be.map(function (h) { return { ten: h.ten, nick: X.nick(h.ten) }; }) }).then(function (j) { Object.keys(j.m || {}).forEach(function (t) { GY[id + '|' + t] = j.m[t]; }); }).catch(function () {});
+    }
     function mo(L) {
       var H = hopThoai('Phiếu kết khoá ' + L.lich), T = H.t, tab = 0, be = 0, ng = X.nguoiSua(), cho = null, choKhoa = null;
       var bo2 = false; H.x.onclick = function () { xa().then(function () { H.d.close(); }, function () { if (bo2) return H.d.close(); bo2 = true; bao.textContent = 'Phần vừa sửa chưa lưu được. Chọn tên người gửi rồi bấm ✕, hoặc bấm ✕ lần nữa để bỏ phần vừa sửa.'; }); }; H.d.addEventListener('cancel', function (e) { e.preventDefault(); H.x.onclick(); });
       T.append(el('h3', {}, ['📣 Phiếu kết khoá · ' + L.lich]), el('p', { class: 'm' }, ['Đang tải…']));
-      kho().then(ve, function (e) { T.lastChild.textContent = '⚠️ ' + e.message; T.lastChild.className = 'pkq-l'; });
+      Promise.all([kho(), linkGy(L)]).then(ve, function (e) { T.lastChild.textContent = '⚠️ ' + e.message; T.lastChild.className = 'pkq-l'; });
       var bao = el('p', { class: 'pkq-l', role: 'alert' });
       function gui(khoa, v) {
         if (ng && !ng.ok()) { bao.textContent = 'Chọn tên người gửi trước nhé.'; H.d.scrollTop = 0; return Promise.reject(new Error('ten')); }
@@ -223,7 +229,7 @@
           var ta = el('textarea', { 'aria-label': TEN[muc], style: 'min-height:380px' }), xem = el('div', { style: 'white-space:pre-wrap;overflow-wrap:anywhere;background:#EEF2FF;border-radius:14px;padding:12px 14px;font-weight:600' }); ta.value = mauOf(muc);
           var cap = function () { var P = tinh(L), cu = KHO.mau, h = P.ds[0]; KHO.mau = Object.assign({}, cu); KHO.mau[muc] = ta.value; try { P.kieu = muc === 'tk' ? 'on' : muc; xem.textContent = muc === 'rieng' ? h ? tinRieng(P, h) : '' : tinNhom(P); } finally { KHO.mau = cu; } }; ta.oninput = cap; cap();
           var chen = el('div', { class: 'pkq-k', style: 'margin-top:10px' }, CHEN[muc].map(function (c) { var b = el('button', { type: 'button' }, ['+ ' + c]); b.onclick = function () { var s = ta.selectionStart, e = ta.selectionEnd; ta.setRangeText('[' + c + ']', s, e, 'end'); ta.focus(); cap(); }; return b; }));
-          box.append(bar, el('div', { class: 'pkq-g' }, [el('section', { class: 'pkq-b' }, [el('h4', {}, ['Nội dung mẫu']), muc === 'tk' ? el('p', { class: 'm', style: 'margin-bottom:8px' }, ['Dán tài khoản tak12.com, flyer.vn và link hướng dẫn vào đây. Chỉ người đăng nhập Office, Dashboard xem được.']) : null, ta, CHEN[muc].length ? el('p', { class: 'm', style: 'margin-top:10px' }, ['Bấm để chèn ô tự điền:']) : null, chen, el('div', { class: 'pkq-a' }, [luu, lai]), r].filter(Boolean)), el('section', { class: 'pkq-b' }, [el('h4', {}, ['Xem thử với lớp ' + L.lich]), xem])]));
+          box.append(bar, el('div', { class: 'pkq-g' }, [el('section', { class: 'pkq-b' }, [el('h4', {}, ['Nội dung mẫu']), muc === 'tk' ? el('p', { class: 'm', style: 'margin-bottom:8px' }, ['Link mở trang tự học, có sẵn tài khoản TAK12, Flyer và cách đăng nhập. Phụ huynh bấm vào là xem được.']) : null, ta, CHEN[muc].length ? el('p', { class: 'm', style: 'margin-top:10px' }, ['Bấm để chèn ô tự điền:']) : null, chen, el('div', { class: 'pkq-a' }, [luu, lai]), r].filter(Boolean)), el('section', { class: 'pkq-b' }, [el('h4', {}, ['Xem thử với lớp ' + L.lich]), xem])]));
           doc = function () { return ta.value.trim(); };
         }
         luu.onclick = function () { luu.disabled = true; var v = {}; v[muc] = doc(); gui('mau', v).then(function () { ve('✅ Đã lưu mẫu.'); }, function () { luu.disabled = false; }); };
