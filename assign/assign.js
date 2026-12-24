@@ -120,6 +120,8 @@
     '.pka-home>img{width:84px;height:auto}.pka-hm{flex:1;min-width:180px}.pka-hm b{display:block;font-size:24px;color:#33479C}.pka-hm span{color:#6b6784;font-weight:700}' +
     '.pka-pb{height:12px;background:#fff1c2;border-radius:99px;margin:8px 0 2px;overflow:hidden}.pka-pb i{display:block;height:100%;background:linear-gradient(90deg,#20b486,#7bd88f);border-radius:99px}.pka-hm small{display:block;color:#0f6e59;font-weight:800}' +
     '.pka-go{display:inline-block;margin-top:8px;background:#e6537d;color:#fff!important;text-decoration:none;font-weight:900;border-radius:99px;padding:8px 16px;box-shadow:0 3px 0 #b93a5e}' +
+    '.pka-hd{display:flex;gap:8px}.pka-bar .pka-hd button{font-size:14px;padding:8px 13px;white-space:nowrap}@media(max-width:700px){.pka-hd{flex:1 0 100%}.pka-bar .pka-hd button{flex:1;padding:11px 4px}}' +
+    '.pka-hw2{position:relative;max-width:440px;text-align:center}.pka-hw2 h3{padding:0 34px}.pka-hw2 .pka-rx{width:44px;height:44px;font-size:26px;z-index:1}.pka-hw2 video{display:block;margin:10px auto 14px;height:min(70vh,680px);max-width:100%;aspect-ratio:9/16;border-radius:18px;background:#FFD204}.pka-hw2.po{max-width:760px}.pka-hw2 img{display:block;width:100%;height:auto;margin-top:10px;border-radius:14px;border:2px solid #FFDF5A}' +
     '.pka-old{flex-basis:100%;border-top:2px dashed #ffe28a;padding-top:8px}.pka-old b{color:#A65F00;font-size:14px}.pka-old a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;margin-top:6px;background:#fffbea;border-radius:12px;color:#33479C;text-decoration:none;font-weight:700;font-size:14px}.pka-old em{font-style:normal;color:#0f6e59}' +
     '.pka-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}' +
     '.pka-nm{border:2px solid #cfe9e0;background:#f4fffb;border-radius:14px;padding:10px 8px;cursor:pointer;font:inherit;text-align:center;color:#0f6e59}' +
@@ -230,6 +232,11 @@
       '<span class="pka-sp"></span><span class="pka-st"></span>' +
       '<button type="button" class="pka-snap2">📸 Chụp hình</button><button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
+    if (norm(location.href) === A.root) {
+      var hd = el('div', { class: 'pka-hd' }, '<button type="button">🎬 Video hướng dẫn</button><button type="button">📋 Poster hướng dẫn</button>');
+      hd.firstChild.onclick = function () { howTo(); }; hd.lastChild.onclick = function () { howTo(true); };
+      bar.insertBefore(hd, bar.firstChild);
+    }
     var sn = bar.querySelector('.pka-snap2');
     myDeck(function (k, d) {
       var a = el('a', { class: 'pka-sld', href: deckUrl(k), target: '_blank', rel: 'noopener' }); a.textContent = deckLabel(d);
@@ -275,6 +282,13 @@
     rec.n = lessons().length; rec.at = Date.now();
     if (i >= 0) L.splice(i, 1);
     L.unshift(rec); put(LS, 'pka-my', L.slice(0, 60));
+  }
+  /* video + poster hướng dẫn làm bài (lam-bai/): chỉ tải khi bấm */
+  function howTo(poster) {
+    var d = BASE + '../lam-bai/', m = modal('<button type="button" class="pka-rx" aria-label="Đóng">×</button><h3>' + (poster ? 'Poster' : 'Video') + ' hướng dẫn</h3>' + (poster ?
+      '<a href="' + d + 'poster.jpg" target="_blank" rel="noopener"><img src="' + d + 'poster.jpg" alt="Poster 7 bước làm bài online"></a>' :
+      '<video src="' + d + 'video.mp4" poster="' + d + 'bia.jpg" controls autoplay playsinline></video>'));
+    m.box.classList.add('pka-hw2'); if (poster) m.box.classList.add('po'); m.q('.pka-rx').onclick = m.close;
   }
   /* trang chủ của bé (trang Day mở từ link cô gửi): lời chào + tiến độ + làm tiếp + các ngày cô giao trước; không dẫn sang web luyện thi */
   function kidHome() {
