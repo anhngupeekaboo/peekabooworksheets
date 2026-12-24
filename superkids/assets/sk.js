@@ -74,15 +74,17 @@
     const conf = full ? el('div', { class: 'conf' }, Array.from({ length: 26 }, (_, i) => el('i', { style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s` }, rnd(['⭐', '✨', '🌟'])))) : null;
     const msg = full ? (lastLesson() ? 'Con làm xong bài cuối của Day rồi!' : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
       : `Con còn ${tot - sc} câu chưa đúng. Mình làm lại để đúng hết nhé!`;
+    /* bài được giao, đúng hết: Boo chỉ từng bước (chụp ảnh → bài tiếp / con làm xong rồi) */
+    const boo = full && nb && doneBtn() && window.PKA_SHARE ? window.PKA_SHARE(nb) : null;
     ov.append(conf || '', el('div', { class: 'cel-box' },
-      el('img', { class: 'cel-m', src: M(full ? rnd(['02', '14', '03']) : rnd(['13', '07', '01'])), alt: 'Boo' }),
+      boo ? null : el('img', { class: 'cel-m', src: M(full ? rnd(['02', '14', '03']) : rnd(['13', '07', '01'])), alt: 'Boo' }),
       el('div', { class: 'cel-t' }, full ? rnd(PRAISE) : rnd(CHEER)),
       tot ? el('div', { class: 'cel-s' }, `${sc} / ${tot}` + (full ? '' : '')) : null,
       window.PKA_HIST && window.PKA_HIST() ? el('div', { class: 'cel-h' }, window.PKA_HIST()) : null,
-      el('div', { class: 'cel-v' }, msg),
-      el('div', { class: 'cel-nav' }, main ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, main, alt),
+      boo ? null : el('div', { class: 'cel-v' }, msg),
+      boo || el('div', { class: 'cel-nav' }, main ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, main, alt),
       !full && C.next ? el('a', { class: 'skip', href: C.next }, 'Later, go to the next exercise ›') : null,
-      window.PKA_SHARE ? window.PKA_SHARE() : null));
+      boo ? alt : window.PKA_SHARE ? window.PKA_SHARE(full ? undefined : null) : null));
     document.body.append(ov);
   }
 
