@@ -31,7 +31,7 @@ Range.prototype = {
   getMergedRanges: function () { var t = this; return this.s.merge.filter(function (m) { return m[0] >= t.r && m[0] < t.r + t.h && m[1] >= t.c && m[1] < t.c + t.w; }).map(function (m) { return new Range(t.s, m[0], m[1], m[2], m[3]); }); }
 };
 function Book(id) { this.id = id; this.s = []; }
-Book.prototype = { getId: function () { return this.id; }, getName: function () { return this.id; }, getSheets: function () { return this.s; }, getNumSheets: function () { return this.s.length; },
+Book.prototype = { getId: function () { return this.id; }, getUrl: function () { return 'https://sheet/' + this.id; }, getName: function () { return this.id; }, getSheets: function () { return this.s; }, getNumSheets: function () { return this.s.length; },
   createTextFinder: function (t) { var b = this; return { matchEntireCell: function () { return this; }, findAll: function () { var o = []; b.s.forEach(function (s) { for (var k in s.v) if (String(s.v[k]).toLowerCase() === t.toLowerCase()) { var p = k.split(','); o.push(new Range(s, +p[0], +p[1], 1, 1)); } }); return o; } }; }, getSheetByName: function (n) { return this.s.filter(function (x) { return x.name === n; })[0] || null; },
   insertSheet: function (n, i) { var s = new Sheet(this, n, 1000, 26); this.s.splice(i == null ? this.s.length : i, 0, s); return s; }, setActiveSheet: function (s) { this.act = s; }, moveActiveSheet: function (i) { this.s.splice(this.s.indexOf(this.act), 1); this.s.splice(i - 1, 0, this.act); } };
 var CA = [[3, 7, '08:00', '09:30'], [11, 6, '`', '11:15'], [19, 8, '14H', '15H30'], [28, 7, '15H45', '17H15'], [37, 7, '17h30', '19h'], [45, 8, '19h15', '20h45']], CO = { 'MS TRANG': '#b7e1cd', 'MS LAN': '#6aa84f', 'MS TRÂM': '#fbbc04', 'MS P.ANH': '#ffff00', 'MS LÊ PHƯƠNG': '#9fc5e8' };
@@ -55,7 +55,7 @@ function make(now) {
   g.ContentService = { MimeType: { JSON: 'json' }, createTextOutput: function (t) { return { t: t, setMimeType: function () { return this; } }; } };
   g.Utilities = { getUuid: function () { return require('crypto').randomUUID(); }, DigestAlgorithm: {}, Charset: {}, computeDigest: function (a, t) { return require('crypto').createHash('sha256').update(t).digest(); }, base64EncodeWebSafe: function (b) { return Buffer.from(b).toString('base64url'); }, formatDate: function (d, tz, f) { var q = function (n) { return ('0' + n).slice(-2); }; return f.replace('yyyy', d.getFullYear()).replace('MM', q(d.getMonth() + 1)).replace(/\bM\b/, d.getMonth() + 1).replace('dd', q(d.getDate())).replace('HH', q(d.getHours())).replace('mm', q(d.getMinutes())).replace('ss', q(d.getSeconds())); } };
   var mail = []; g.MailApp = { sendEmail: function (a, b, c) { mail.push([a, b, c]); } };
-  g.DriveApp = { getFileById: function () { throw new Error('không có Drive'); }, getFolderById: function () { throw new Error('không có Drive'); } };
+  g.MimeType = { GOOGLE_SHEETS: 'gsheet' }; g.DriveApp = { getFileById: function () { throw new Error('không có Drive'); }, getFolderById: function () { throw new Error('không có Drive'); } };
   vm.createContext(g); vm.runInContext(fs.readFileSync(path.join(__dirname, '../../assign/apps-script.gs'), 'utf8'), g);
   var sec = (B[g.SECRET_ID] = new Book('BAO MAT')), a = sec.insertSheet('🔐 Tài khoản GV'); [['', ''], ['', ''], ['Tổng', 'thu'], ['Văn phòng', 'thu'], ['Doanh thu', 'thu'], ['Ms. Lan', 'thu']].forEach(function (r, i) { a.getRange(i + 1, 1, 1, 2).setValues([r]); });
   B[g.DSHS_ID] = new Book('DS HS'); var lich = (B[g.SCHED_ID] = new Book('LỊCH DẠY 2026(updated)'));
