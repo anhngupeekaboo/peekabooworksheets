@@ -43,6 +43,8 @@
     '.pkt-pan{position:fixed;top:60px;right:10px;z-index:2147483000;width:min(410px,calc(100vw - 20px));max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;background:#fff;color:#22264A;border-radius:20px;box-shadow:0 16px 44px #0004;padding:14px;font:600 15px/1.4 "Nunito",system-ui,sans-serif}' +
     '.pkt-pan h3{font:800 20px/1.2 "Baloo 2","Nunito",sans-serif;color:#32469D;margin:0 0 6px}.pkt-pan h4{font:800 15px/1.2 "Nunito",sans-serif;margin:14px 0 6px;color:#32469D}.pkt-n{border:2px solid #e3e8f7;border-radius:14px;padding:10px 12px;margin:0 0 8px}.pkt-n.late{border-color:#f0a5b0;background:#fff5f6}.pkt-n.all{border-color:#9ad8ad;background:#f3fbf5}' +
     '.pkt-n strong{display:block;font-size:16px}.pkt-n small{display:block;color:#5c6385;font-size:13.5px}.pkt-n p{margin:5px 0 0}.pkt-n .m{color:#C8102E;font-weight:800}.pkt-n .d{color:#1f7a45;font-weight:800}.pkt-n button{font:800 13.5px/1 "Nunito",sans-serif;border:0;border-radius:99px;background:#F5931E;color:#fff;padding:9px 13px;margin-top:8px;cursor:pointer}.pkt-em{color:#5c6385;margin:4px 0}.pkt-pan a{color:#32469D;font-weight:800}' +
+    '.pkt-n.gy p,.pkt-n.gy summary{overflow-wrap:anywhere}.pkt-n .nd,.pkt-n.gy p{white-space:pre-line}.pkt-n .tag{display:inline-block;background:#E3F5E8;color:#14532D;font-weight:800;font-size:13.5px;border-radius:99px;padding:4px 11px;margin-top:6px}.pkt-n summary{cursor:pointer;color:#32469D;font-weight:800;font-size:14px;margin-top:7px;padding:4px 0}.pkt-n button.lk{background:#E6EBFB;color:#22264A;min-height:40px;padding:10px 15px;font-size:14.5px}.pkt-n button.ok,.pkt-n button.go{background:#32469D;color:#fff;min-height:40px;padding:10px 15px;font-size:14.5px}.pkt-n button:disabled{opacity:.6}.pkt-n .pkt-row{margin-top:0}' +
+    '.pkt-gy{background:#EDF0FC;border-radius:13px;padding:12px;margin-top:9px;display:grid;gap:9px}.pkt-gy[hidden]{display:none}.pkt-gy label{display:block;font-size:14px;color:#4A4F75}.pkt-gy label.h{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px}.pkt-gy select,.pkt-gy textarea{display:block;width:100%;font:700 16px/1.35 "Nunito",sans-serif;color:#22264A;background:#fff;border:2px solid #cfd8f5;border-radius:12px;padding:9px 11px}.pkt-gy textarea{font-weight:600;resize:vertical;margin-top:4px}.pkt-gy select:focus,.pkt-gy textarea:focus{outline:3px solid #ffd204;border-color:#32469D}.pkt-n .pkt-gy .go{width:100%;border-radius:12px;min-height:46px;font-size:16px;margin:0}' +
     '@media(min-width:700px){body.pkt-fx .bar1 .wr{padding-right:70px}}@media(max-width:560px){body.pkt-on .zbar a.home{display:none}}@media print{.pkt-top,.pkt-bell,.pkt-pan,.pkt-bg{display:none!important}}html.pka-snap .pkt-top,html.pka-snap .pkt-pan{display:none!important}';
   function addCss() { if (!document.getElementById('pkt-css')) { var s = el('style', { id: 'pkt-css' }); s.textContent = css; document.head.append(s); } }
   function box(kids) {
@@ -197,7 +199,69 @@
     if (window.PKPD && PKPD.open && x.k !== 'huy') c.append(el('button', { type: 'button', on: function () { closePan(); PKPD.open(x.id, !nha); } }, nha ? (x.nd ? 'Xem ghi chú' : 'Ghi nội dung cần hỗ trợ') : 'Mở Lớp Phụ Đạo'));
     return c;
   }
-  function notices() { return (AL && AL.hs || []).map(hsId).concat((AL && AL.pd || []).map(pdId), (AL && AL.items || []).filter(late).map(function (x) { return x.id; }), sheets().map(function (x) { return x.id; })); }
+  /* 💌 Góp ý của phụ huynh sau khoá học (trang gop-y/, Apps Script gyBao_). y = phiếu phụ huynh gửi (Văn phòng, Tổng thấy); g = phần chuyển cho giáo viên */
+  function gyY() { return AL && AL.gy && AL.gy.y || []; }
+  function gyG() { return AL && AL.gy && AL.gy.g || []; }
+  function gyId(x) { return 'gy|' + x.id + '|' + (x.tv || []).length; }                       /* phụ huynh bấm thêm nút tư vấn thì báo lại */
+  function gyGid(x, all) { return 'gyg|' + x.id + (all ? '|' + x.tl.length : ''); }             /* Văn phòng, Tổng chỉ được báo khi giáo viên trả lời */
+  function gyIds() { var s = staff() || {}; return s.all ? gyY().map(gyId).concat(gyG().filter(function (x) { return x.tl; }).map(function (x) { return gyGid(x, 1); })) : gyG().map(function (x) { return gyGid(x); }); }
+  function gyLuc(t) { var m = String(t).match(/^\d+-(\d+)-(\d+) (\d+:\d+)/); return m ? m[3] + ' ngày ' + +m[2] + '/' + +m[1] : t; }
+  function gyBe(ten, nick) { return ten + (nick ? ' (' + nick + ')' : ''); }
+  function gyNhan(j) { if (!j.ok) throw new Error(j.error === 'missing name' ? 'Phần này chưa được bật.' : j.error || 'Chưa gửi được. Thử lại sau ít phút nhé.'); AL.gy = j.gy; var s = staff(); put(SS, 'pkt-al', { gv: s.gv, at: Date.now(), d: AL }); var y = pan ? pan.scrollTop : 0; if (pan) { closePan(); open(); pan.scrollTop = y; } }
+  function gyLoi(e) { return e instanceof TypeError ? 'Chưa kết nối được. Thử lại sau ít phút nhé.' : e.message; }
+  function gyDong(d) { return el('p', {}, [el('b', {}, d[0] + ': '), d[1]]); }
+  var gyLop = null;   /* danh sách lớp đang học, tải 1 lần */
+  function gyForm(x, nd) {
+    var gv = el('select', { 'aria-label': 'Giáo viên' }), lop = el('select', { 'aria-label': 'Lớp' }), hs = el('select', { 'aria-label': 'Học sinh' }), be = gyBe(x.ten, x.nick), L = [{ lop: x.lop, gv: x.gv }];
+    var noi = el('textarea', { rows: '3', maxlength: '1500' }), nhan = el('textarea', { rows: '2', maxlength: '600', placeholder: 'Ví dụ: Cô gọi bé nói nhiều hơn nhé', 'aria-label': 'Lời nhắn cho giáo viên' }), err = el('div', { class: 'pkt-err', role: 'alert' }), go = el('button', { type: 'button', class: 'go' }), id = 'gy' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    noi.value = nd;
+    function dien(se, a, v) { se.textContent = ''; a.filter(function (t, i) { return t && a.indexOf(t) === i; }).forEach(function (t) { se.append(el('option', { value: t }, t)); }); if (a.indexOf(v) >= 0) se.value = v; }
+    function nut() { go.textContent = 'Gửi cho ' + (gv.value || 'giáo viên'); }
+    function veLop() { var a = L.filter(function (c) { return c.gv === gv.value; }).map(function (c) { return c.lop; }); dien(lop, a.length ? a : [x.lop], x.lop); veHs(); }
+    function veHs() {
+      var l = lop.value, minh = l === x.lop; dien(hs, minh ? [be, 'Cả lớp'] : ['Cả lớp'], minh ? be : 'Cả lớp');
+      fetch(EP + '?roster=' + encodeURIComponent(l)).then(function (r) { return r.json(); }).then(function (j) {
+        if (lop.value !== l) return; var cu = hs.value, a = (j.students || []).map(function (k) { return gyBe(k.n, k.k); }).filter(function (t) { return !minh || !x.nick || t.toLowerCase().indexOf('(' + x.nick.toLowerCase() + ')') < 0; }); dien(hs, (minh ? [be] : []).concat(['Cả lớp'], a), cu);
+      }).catch(function () {});
+    }
+    dien(gv, [x.gv].concat(TEACHERS), x.gv); nut(); veLop(); gv.onchange = function () { nut(); veLop(); }; lop.onchange = veHs;
+    (gyLop || (gyLop = fetch(EP + '?list=1').then(function (r) { return r.json(); }).catch(function () { gyLop = null; return {}; }))).then(function (j) {
+      L = L.concat((j.classes || []).filter(function (c) { return c.lop !== x.lop; })); var v = gv.value; dien(gv, [x.gv].concat(j.teachers || TEACHERS, L.map(function (c) { return c.gv; })), v); nut(); var l = lop.value, a = L.filter(function (c) { return c.gv === gv.value; }).map(function (c) { return c.lop; }); if (a.length) { dien(lop, a, l); if (lop.value !== l) veHs(); }
+    });
+    go.onclick = function () {
+      err.textContent = ''; if (!noi.value.trim()) { err.textContent = 'Ghi nội dung góp ý gửi giáo viên trước nhé.'; noi.focus(); return; }
+      go.disabled = true; go.textContent = 'Đang gửi…';
+      post({ type: 'gy_gv', id: id, y: x.id, den: gv.value, lop: lop.value, hs: hs.value, nd: noi.value.trim(), nhan: nhan.value.trim() }).then(gyNhan).catch(function (e) { go.disabled = false; nut(); err.textContent = gyLoi(e); });
+    };
+    var hang = function (t, o) { return el('label', { class: 'h' }, [el('span', {}, t), o]); };
+    return el('div', { class: 'pkt-gy' }, [hang('Giáo viên', gv), hang('Lớp', lop), hang('Học sinh', hs), el('label', {}, ['Góp ý gửi giáo viên (sửa được)', noi]), el('label', {}, ['Lời nhắn cho giáo viên', nhan]), err, go]);
+  }
+  /* phiếu của phụ huynh: đưa câu chưa hài lòng và câu tự ghi lên trước, còn lại nằm trong "Xem cả phiếu" */
+  function gyCard(x, moi, mo) {
+    var GHI = ['Hài lòng nhất', 'Mong muốn khoá tới', 'Đóng góp khác'], yeu = function (d) { return d[0] !== 'Muốn hỗ trợ thêm' && /^(Cần cải thiện|Chưa |Khác|Thỉnh thoảng|Muốn )/.test(d[1]); }, chinh = x.tl.filter(function (d) { return yeu(d) || GHI.indexOf(d[0]) >= 0; }), gui = gyG().filter(function (g) { return g.y === x.id; }).reverse();
+    var tot = x.tl.filter(function (d) { return d[0] === 'Sự tiến bộ của con'; })[0], c = el('div', { class: 'pkt-n gy' + (moi ? ' late' : '') }, [el('strong', {}, 'Bé ' + gyBe(x.ten, x.nick)), el('small', {}, ['Lớp ' + x.lop, x.gv, gyLuc(x.at)].filter(Boolean).join(' · '))]);
+    if (tot && !yeu(tot)) c.append(el('span', { class: 'tag' }, tot[1] + ' về sự tiến bộ của con'));
+    (x.tv || []).forEach(function (t) { var a = t.split(' · '), l = a.pop().match(/^(\d+)-(\d+) (.+)$/); c.append(el('p', { class: 'm' }, '📞 ' + a[0] + ': ' + a.slice(1).join(', ') + (l ? ' (bấm lúc ' + l[3] + ' ngày ' + +l[2] + '/' + +l[1] + ')' : ''))); });
+    chinh.forEach(function (d) { c.append(gyDong(d)); });
+    if (x.tl.length > chinh.length) c.append(el('details', {}, [el('summary', {}, 'Xem cả phiếu')].concat(x.tl.filter(function (d) { return chinh.indexOf(d) < 0; }).map(gyDong))));
+    gui.forEach(function (g) { c.append(el('p', { class: 'd' }, '✓ Đã gửi ' + g.gv + ' lúc ' + gyLuc(g.at) + (g.tl || g.xem ? ', giáo viên đã nhận' : ', đợi giáo viên nhận'))); if (g.tl) c.append(el('p', {}, [el('b', {}, g.gv + ' trả lời: '), g.tl])); });
+    var nd = (chinh.length ? chinh : x.tl).map(function (d) { return d[0] + ': ' + d[1]; }).join('\n'), f = null, b = el('button', { type: 'button', class: 'lk', 'aria-expanded': 'false' }, gui.length ? 'Gửi thêm giáo viên' : 'Gửi giáo viên');
+    b.onclick = function () { if (!f) b.after(f = gyForm(x, nd)); else f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); };
+    c.append(b); if (mo) b.onclick(); return c;
+  }
+  /* giáo viên: góp ý Văn phòng, Dashboard chuyển tới */
+  function gyGvCard(x, moi) {
+    var c = el('div', { class: 'pkt-n gy' + (moi || !x.xem ? ' late' : '') }, [el('strong', {}, (x.hs === 'Cả lớp' || !x.hs ? 'Cả lớp ' + x.lop : 'Bé ' + x.hs)), el('small', {}, ['Lớp ' + x.lop, (x.ng === 'Tổng' ? 'Dashboard' : x.ng || 'Văn phòng') + ' gửi lúc ' + gyLuc(x.at)].join(' · ')), el('p', { class: 'nd' }, [el('b', {}, 'Ba mẹ góp ý: '), x.nd])]);
+    if (x.nhan) c.append(el('p', { class: 'nd' }, [el('b', {}, (x.ng === 'Tổng' ? 'Dashboard' : 'Văn phòng') + ' nhắn: '), x.nhan]));
+    if (x.tl) c.append(el('p', { class: 'd nd' }, '✓ Cô đã trả lời: ' + x.tl)); else if (x.xem) c.append(el('p', { class: 'd' }, '✓ Cô đã nhận lúc ' + gyLuc(x.xem)));
+    var err = el('div', { class: 'pkt-err', role: 'alert' }), ta = el('textarea', { rows: '3', maxlength: '800', 'aria-label': 'Trả lời văn phòng', placeholder: 'Trả lời văn phòng' }), go = el('button', { type: 'button', class: 'go' }, 'Gửi trả lời'), f = el('div', { class: 'pkt-gy', hidden: '' }, [ta, go]), nut = el('div', { class: 'pkt-row' });
+    function gui(b, tl) { var t = b.textContent; b.disabled = true; b.textContent = 'Đang gửi…'; err.textContent = ''; post({ type: 'gy_nhan', id: x.id, tl: tl }).then(gyNhan).catch(function (e) { b.disabled = false; b.textContent = t; err.textContent = gyLoi(e); }); }
+    if (!x.xem) nut.append(el('button', { type: 'button', class: 'ok', on: function () { gui(this, ''); } }, 'Đã nhận'));
+    if (!x.tl) nut.append(el('button', { type: 'button', class: 'lk', on: function () { f.hidden = !f.hidden; if (!f.hidden) ta.focus(); } }, 'Trả lời văn phòng'));
+    go.onclick = function () { if (!ta.value.trim()) { err.textContent = 'Cô ghi nội dung trả lời trước nhé.'; ta.focus(); return; } gui(go, ta.value.trim()); };
+    if (nut.children.length) c.append(nut); c.append(f, err); return c;
+  }
+  function notices() { return gyIds().concat((AL && AL.hs || []).map(hsId), (AL && AL.pd || []).map(pdId), (AL && AL.items || []).filter(late).map(function (x) { return x.id; }), sheets().map(function (x) { return x.id; })); }
   function badge() { var seen = get(LS, 'pkt-seen') || [], n = notices().filter(function (i) { return seen.indexOf(i) < 0; }).length; bl.firstElementChild.textContent = n ? (n > 99 ? '99+' : n) : ''; bl.setAttribute('aria-label', n ? 'Thông báo: ' + n + ' mới' : 'Thông báo'); }
   function remind(lop, t, miss) { var b = el('button', { type: 'button' }, '📋 Copy lời nhắc'); b.onclick = function () { copy('📣 ' + lop + ' · Bài "' + t + '": các con ' + miss.join(', ') + ' chưa nộp bài, ba mẹ nhắc con làm giúp cô nhé! Cảm ơn ba mẹ ❤️', b); }; return b; }
   function card(x) {
@@ -215,12 +279,15 @@
     var seen = get(LS, 'pkt-seen') || [], hs = AL && AL.hs || [], sec = function (t, xs, fn) { if (xs.length) { pan.append(el('h4', {}, t + ' (' + xs.length + ')')); xs.slice(0, 40).forEach(function (x) { pan.append(fn(x)); }); } };
     if (AL && AL.off) pan.append(el('p', { class: 'pkt-em' }, 'Chưa tải được phần bài luyện thi.'));
     else if (!AL) pan.append(el('p', { class: 'pkt-em' }, 'Đang tải…'));
+    var all = (staff() || {}).all, mo1 = gyY().filter(function (x) { return !gyG().some(function (g) { return g.y === x.id; }); })[0];
+    if (all) sec('💌 Góp ý của phụ huynh', gyY(), function (x) { return gyCard(x, seen.indexOf(gyId(x)) < 0 || gyG().some(function (g) { return g.y === x.id && g.tl && seen.indexOf(gyGid(g, 1)) < 0; }), x === mo1); });
+    else sec('💌 Góp ý của phụ huynh gửi cô', gyG(), function (x) { return gyGvCard(x, seen.indexOf(gyGid(x)) < 0); });
     sec('🎟 Lớp Phụ Đạo', AL && AL.pd || [], function (x) { return pdCard(x, seen.indexOf(pdId(x)) < 0); });
     sec('👧 Văn phòng sửa thông tin học sinh', hs, function (x) { return hsCard(x, seen.indexOf(hsId(x)) < 0); });
     sec('⏰ Luyện thi: quá hạn, chưa làm', a, card);
     sec('📚 Bài lesson plan: chưa nộp', sh, function (x) { return el('div', { class: 'pkt-n late' }, [el('strong', {}, x.lop + ' · ' + x.t), el('small', {}, 'Đã nộp ' + (x.n - x.miss.length) + '/' + x.n), el('p', { class: 'm' }, 'Chưa nộp: ' + x.miss.join(', ')), remind(x.lop, x.t, x.miss)]); });
     sec('🕒 Luyện thi: còn hạn', w, card); sec('✓ Luyện thi: đã làm đủ', f, card);
-    if (AL && !AL.off && !L.length && !sh.length && !hs.length && !(AL.pd || []).length) pan.append(el('p', { class: 'pkt-em' }, 'Chưa có thông báo nào.'));
+    if (AL && !AL.off && !L.length && !sh.length && !hs.length && !(AL.pd || []).length && !(all ? gyY() : gyG()).length) pan.append(el('p', { class: 'pkt-em' }, 'Chưa có thông báo nào.'));
     if (AL && AL.sheet) pan.append(el('p', {}, el('a', { href: AL.sheet, target: '_blank', rel: 'noopener' }, 'Mở bảng thống kê luyện thi')));
     document.body.append(pan); bl.setAttribute('aria-expanded', 'true');
     put(LS, 'pkt-seen', notices().slice(0, 300)); badge();
@@ -233,7 +300,7 @@
       document.addEventListener('click', function (e) { if (pan && !pan.contains(e.target) && !bl.contains(e.target)) closePan(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePan(); });
       document.addEventListener('pkc:results', badge);
-      if (s.gv === 'Tổng') setInterval(function () { if (!document.hidden && !pan) bell(); }, 18e4);   /* Dashboard mở sẵn: 3 phút xem lại 1 lần */
+      if (s.all) setInterval(function () { if (!document.hidden && !pan) bell(); }, 18e4);   /* Dashboard, Văn phòng mở sẵn: 3 phút xem lại 1 lần */
     }
     var hit = get(SS, 'pkt-al'); if (hit && hit.gv === s.gv && Date.now() - hit.at < 12e4) { AL = hit.d; badge(); return; }
     post({ type: 'alerts' }).then(function (j) { AL = j.ok && j.items ? j : { off: 1 }; if (!AL.off) put(SS, 'pkt-al', { gv: s.gv, at: Date.now(), d: AL }); badge(); if (pan) { closePan(); open(); } }, function () { AL = { off: 1 }; if (pan) { closePan(); open(); } });

@@ -1,0 +1,82 @@
+// Đề viết tự soạn cho các buổi luyện đề. "== thư mục | tên bài", min = số từ, tip = gợi ý, sau MODEL là bài mẫu (mỗi dòng một đoạn).
+== ket-c-test6 | Writing Part 6 · A weekend at the pool
+min 25
+tip Viết đủ 3 ý trong đề. Mở đầu bằng <b>Hi Tom,</b> và ký tên ở cuối.
+<p>You are going to go swimming with your English friend Tom.<br>Write an email to Tom.</p>
+<p>In your email:</p><ul><li>ask Tom to go swimming with you on Saturday</li><li>say where the swimming pool is</li><li>say what he should bring.</li></ul>
+<p>Write <b>25 words</b> or more.</p>
+MODEL
+Hi Tom,
+Would you like to go swimming with me on Saturday afternoon? The pool is next to the library, near my house. Please bring a towel and some water.
+See you soon,
+Minh
+== ket-c-test6-part2 | Writing Part 7 · A bike ride
+min 35
+tip Viết ít nhất 1–2 câu cho mỗi tranh. Dùng <b>thì quá khứ đơn</b>: rode, fell, took, visited.
+<p>Look at the three pictures.<br>Write the story shown in the pictures.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><img src="../../grf/pics/riding-bike.webp" alt="Picture 1: a child is riding a bike" style="width:30%;min-width:96px;max-width:190px;background:#fff;border:2px solid #F2E3A6;border-radius:16px"><img src="../../grf/pics/doctor.webp" alt="Picture 2: a doctor" style="width:30%;min-width:96px;max-width:190px;background:#fff;border:2px solid #F2E3A6;border-radius:16px"><img src="../../grf/pics/friends.webp" alt="Picture 3: friends" style="width:30%;min-width:96px;max-width:190px;background:#fff;border:2px solid #F2E3A6;border-radius:16px"></div>
+<p>Write <b>35 words</b> or more.</p>
+MODEL
+Last Sunday, Nam rode his new bike in the park. He was going too fast, so he fell off and hurt his arm. His mum took him to the doctor, and the doctor was very kind. The next day, his friends visited him. They talked and laughed together, and Nam felt much better.
+== pet-c-day21/t3 | Writing Part 1 · An email about a class trip
+min 100
+tip Trả lời đủ 4 ghi chú màu hồng, mỗi ghi chú 1–2 câu. Bài khoảng 100 từ.
+<p>Read this email from your English-speaking friend Alex and the notes you have made.</p>
+<div style="background:#fff;border:2px solid #F2E3A6;border-radius:16px;padding:12px 16px"><p>Hi!</p><p>My class is going to visit your city next month! <b style="color:#E0567A">(Great!)</b></p><p>We have one free day. Would you prefer to spend it in the city centre or in the countryside? <b style="color:#E0567A">(Say which I prefer)</b></p><p>I would like to try some local food too. What should we eat? <b style="color:#E0567A">(Suggest …)</b></p><p>Is there anything special I should bring with me? <b style="color:#E0567A">(Tell Alex)</b></p><p>Write soon,<br>Alex</p></div>
+<p>Write your <b>email</b> to Alex using <b>all the notes</b>. Write your answer in about <b>100 words</b>.</p>
+MODEL
+Hi Alex,
+I'm so happy that your class is going to visit my city! I can't wait to see you.
+I would prefer to spend your free day in the city centre because there are lots of things to do. We could visit the old market in the morning and take a boat trip on the river in the afternoon.
+As for food, you should try pho, which is a noodle soup with beef or chicken. It's delicious and it isn't expensive.
+Don't forget to bring a hat and sun cream because it's usually very hot. You should also bring comfortable shoes, as we'll walk a lot.
+See you soon,
+Linh
+== pet-c-day22/t3 | Writing Part 2 · An article about free time
+min 100
+tip Đặt tên cho bài viết, trả lời đủ các câu hỏi trong thông báo và nêu lý do.
+<p>You see this notice in an English-language magazine.</p>
+<div style="background:#fff;border:2px solid #F2E3A6;border-radius:16px;padding:12px 16px"><p style="text-align:center"><b>Articles wanted!</b></p><p style="text-align:center"><b>MY PERFECT FREE DAY</b></p><p>What would you do on a day with no school and no homework?<br>Who would you spend it with?<br>Why is free time important for young people?</p><p><b>The best articles will be in next month's magazine.</b></p></div>
+<p>Write your <b>article</b>. Write your answer in about <b>100 words</b>.</p>
+MODEL
+<b>My perfect free day</b>
+Imagine a whole day with no school and no homework! On my perfect free day, I would get up late and have a big breakfast with my family.
+After that, I would go to the beach with my two best friends. We would swim, play volleyball and take funny photos. In the evening, we would have a barbecue and listen to music.
+I think free time is important because young people work hard at school. When we relax, we feel happier and we can study better the next day. It also gives us time to try new hobbies. So put your phone away and enjoy your free time!
+== pet-c-day23/t3 | Writing Part 1 · An email about work experience
+min 100
+tip Trả lời đủ 4 ghi chú màu hồng. Dùng cấu trúc Unit 19: <b>because, so that, although</b>.
+<p>Read this email from your English teacher Mrs Green and the notes you have made.</p>
+<div style="background:#fff;border:2px solid #F2E3A6;border-radius:16px;padding:12px 16px"><p>Dear class,</p><p>Next month, every student will spend three days doing work experience. <b style="color:#E0567A">(Good idea!)</b></p><p>You can choose to work in an animal clinic or in a library. Which would you prefer, and why? <b style="color:#E0567A">(Explain)</b></p><p>Would you like to work alone or with a classmate? <b style="color:#E0567A">(Tell Mrs Green)</b></p><p>Is there anything you would like to ask me? <b style="color:#E0567A">(Ask about …)</b></p><p>Mrs Green</p></div>
+<p>Write your <b>email</b> to Mrs Green using <b>all the notes</b>. Write your answer in about <b>100 words</b>.</p>
+MODEL
+Dear Mrs Green,
+Thank you for your email. I think doing work experience is a really good idea because we can learn things that we don't learn in class.
+I would prefer to work in the animal clinic. I love animals, and I would like to be a vet in the future. Although the work may be hard, I'm sure it will be interesting.
+If possible, I would like to work with a classmate so that we can help each other. It would be more fun too.
+I also have a question. What time do we need to start in the morning, and should we wear our school uniform?
+Best wishes,
+Bao
+== pet-c-day24/t3 | Writing Part 2 · A story
+min 100
+tip Bắt đầu đúng bằng câu đề cho. Dùng <b>quá khứ đơn, quá khứ tiếp diễn</b> và từ nối: first, then, suddenly, in the end.
+<p>Your English teacher has asked you to write a story.</p>
+<p>Your story must begin with this sentence:</p>
+<div style="background:#fff;border:2px solid #F2E3A6;border-radius:16px;padding:12px 16px"><p style="text-align:center"><b><i>When Anna opened the door, she could not believe her eyes.</i></b></p></div>
+<p>Write your <b>story</b>. Write your answer in about <b>100 words</b>.</p>
+MODEL
+When Anna opened the door, she could not believe her eyes. A small brown puppy was sitting outside in the rain. It looked cold and hungry.
+Anna carried the puppy into the kitchen and gave it some milk. While it was drinking, she noticed a name and a phone number on its collar. She called the number at once.
+Twenty minutes later, an old man arrived. He was so happy that he started to cry. "Thank you," he said. "Lucky is my best friend."
+In the end, the man invited Anna to visit Lucky every weekend. She was sad to say goodbye, but she had made two new friends.
+== pet-c-day25/t3 | Writing Part 2 · An article about the environment
+min 100
+tip Đặt tên cho bài viết, trả lời đủ các câu hỏi và cho ví dụ của chính mình.
+<p>You see this notice on your school website.</p>
+<div style="background:#fff;border:2px solid #F2E3A6;border-radius:16px;padding:12px 16px"><p style="text-align:center"><b>Articles wanted!</b></p><p style="text-align:center"><b>A GREENER SCHOOL</b></p><p>What does your school do to help the environment?<br>What else could students do?<br>How can we get more people to join in?</p><p><b>We will put the best articles on our website.</b></p></div>
+<p>Write your <b>article</b>. Write your answer in about <b>100 words</b>.</p>
+MODEL
+<b>Small changes, a greener school</b>
+Does your school help the environment? Mine does! We have recycling bins in every classroom, and last year we planted twenty trees behind the library.
+However, I think students could do more. We could bring our own water bottles instead of buying plastic ones. We could also walk or cycle to school if we live near it, and turn off the lights when we leave a room.
+To get more people to join in, we could have a competition between classes. The greenest class could win a trip to the national park. Small changes are easy, so why don't we start today?
