@@ -207,6 +207,16 @@ ok('chi phí: Văn phòng không thấy, không sửa được khoản lương; 
   assert.deepEqual([K.get(4, 8), K.get(4, 10), K.get(9, 8), K.get(3, 2)], ['a', 'c', 'd', 'Nguyễn Thị An Bình']); assert.equal(y.g.SpreadsheetApp.getActiveSpreadsheet().getSheetByName('💸 Nhật ký chi phí').getLastRow(), 5);
   var c = call(y, { type: 'center', pin: 'thu' }); assert(c.ok, c.error); assert.equal(c.chi.filter(function (q) { return q.nhom === 'Lương, thưởng'; }).length, 1); assert(!call(y, { type: 'center' }).chi);
 });
+ok('chi phí: Văn phòng ghi được nhưng không bao giờ nhận số tiền; sửa để trống tiền thì giữ số cũ', function () {
+  var y = file('2026-12-24T09:00:00+07:00'); G.dshs(y, [], [], []); var K = y.g.SpreadsheetApp.openById(y.g.DSHS_ID).insertSheet('KHOAN CHI'); K.dmy = 1;
+  [['NGAY', 'NOI DUNG', 'SO TIEN'], ['3/12/2026', 'TIỀN SÁCH', '1.234.000 đ'], ['4/12/2026', 'QUÀ', ''], ['9/9/2029', 'TIỀN SIM', '1.234.000 đ']].forEach(function (r, i) { K.getRange(i + 1, 1, 1, 3).setValues([r]); });
+  var V = { gv: 'Văn phòng', ns: 'QUỲNH', nsTen: 'Quỳnh' }, g = function (a) { return call(y, Object.assign({}, V, a)); }, kin = function (r) { assert(r.ok, r.error); assert(!/1234000|765000|"tien"/.test(JSON.stringify(r))); return r; };
+  assert.deepEqual(kin(g({ type: 'chi' })).ds.map(function (x) { return x.thieu; }), [0, 1]); kin(g({ type: 'chi', pin: 'thu' }));
+  kin(g({ type: 'chi_save', viec: 'them', moi: { ngay: '2026-12-24', nd: 'Giấy A4', tien: 765000, nhom: 'Khác' } })); assert.equal(K.get(5, 3), '765000');
+  var S = function (row, ngay, nd, tien) { return g({ type: 'chi_save', viec: 'sua', row: row, cu: { ngay: ngay, nd: nd, nguoi: '', note: '' }, moi: { ngay: ngay, nd: nd + ' B', tien: tien, nhom: 'Khác' } }); };
+  kin(S(2, '2026-12-03', 'TIỀN SÁCH', 0)); assert.deepEqual([K.get(2, 2), K.get(2, 3)], ['TIỀN SÁCH B', '1234000']); assert(!S(3, '2026-12-04', 'QUÀ', 0).ok); kin(S(3, '2026-12-04', 'QUÀ', 5000)); assert.equal(K.get(3, 3), '5000');
+  kin(call(y, { type: 'chi' })); assert.equal(call(y, { type: 'chi', pin: 'thu' }).ds[0].tien, 1234000);
+});
 ok('file phụ: chép đủ khoản thu, chi; lưu lương thay đúng tháng; không đụng tab khác', function () {
   var y = file('2026-12-24T09:00:00+07:00'), LB = '2025_FLYERS-30-Ms Lan-A41'; G.dshs(y, [[LB, 'Ms Lan', 3500000, 0, 'NOT']], [['LÊ MINH (Leo)', '2016', 'Ba Minh', '0900 000 002', LB]], [['1/9/2026', 'LÊ MINH (Leo)', LB, 1000000], ['2/9/2026', '=HACK()', LB, 5]]);
   var S = y.g.SpreadsheetApp, B = S.openById(y.g.DSHS_ID), K = B.insertSheet('KHOAN CHI'); B.getSheetByName('DS HS').getRange(2, 22).setValue('12 Đường A'); K.getRange(1, 1, 3, 3).setValues([['NGAY', 'NOI DUNG', 'SO TIEN'], ['3/11/2026', 'TIỀN SÁCH', '1.000.000 đ'], ['x', 'QUÀ', '70.000 đ']]);
@@ -232,5 +242,11 @@ ok('link phụ đạo: chỉ bé có trong danh sách mới đăng ký được,
   var p = function (o) { return y.post(o); }, ng = p({ type: 'ph_be' }).ngay, be = p({ type: 'ph_tim', q: 'leo' }).be; assert.equal(ng.length, 1); assert.equal(be.length, 1);
   var r = p({ type: 'ph_dk', ten: 'Bé Lạ', lop: 'FLYERS A41', chon: [ng[0].s] }); assert(!r.ok); assert.match(r.error, /danh sách/); assert(!p({ type: 'ph_dk', id: 'sai', chon: [ng[0].s] }).ok);
   r = p({ type: 'ph_dk', id: be[0].id, chon: [ng[0].s] }); assert(r.ok, r.error); assert.equal(r.toi.length, 1);
+});
+ok('doanh thu: gửi từng khoản từ tháng 1 năm trước để so sánh hai năm; ứng lợi nhuận ghi riêng', function () {
+  var y = file('2026-12-24T09:00:00+07:00'); G.dshs(y, [], [], [['5/3/2025', 'LEO', 'X', 1000000], ['5/12/2024', 'LEO', 'X', 2000000]]); var K = y.g.SpreadsheetApp.openById(y.g.DSHS_ID).insertSheet('KHOAN CHI'); K.dmy = 1;
+  [['NGAY', 'NOI DUNG', 'SO TIEN'], ['3/3/2025', 'TIỀN SÁCH', '200.000 đ'], ['27/3/2025', 'ỨNG LỢI NHUẬN', '700.000 đ']].forEach(function (r, i) { K.getRange(i + 1, 1, 1, 3).setValues([r]); });
+  var c = call(y, { type: 'center', pin: 'thu' }), m = c.thang['2025-03']; assert.deepEqual([m.thu, m.chi, m.rut], [1000000, 900000, 700000]); assert.equal(c.thang['2024-12'].thu, 2000000);
+  assert.deepEqual([c.thu.length, c.chi.length], [1, 2]); var q = call(y, { type: 'chi', pin: 'thu' }); assert.equal(q.tu, '2025-01'); assert.equal(q.ds.length, 2);
 });
 console.log(n + ' phần đều đạt');
