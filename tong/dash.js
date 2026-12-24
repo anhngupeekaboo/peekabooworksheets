@@ -21,7 +21,7 @@
     '.pd-tiles span{display:flex;flex-direction:column;min-width:0}.pd-tiles small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;opacity:.92}.pd-tiles b{font:900 22px "Baloo 2",sans-serif;line-height:1.2}.pd-tiles em{font-style:normal;font-size:12.5px;opacity:.9}' +
     '.pd-t4{margin-bottom:10px}.pd-t4 button{border-radius:22px}.pd-t4 small{order:1}.pd-t4 em{order:2}.pd-t4 b{font-size:32px}.pd-tiles.pd-t4 small{text-transform:none;font-size:15px;letter-spacing:0;opacity:1}.pd-t4 .m1{background:#32469D}.pd-t4 .m2{background:#B8492C}.pd-t4 .m3{background:#0B5A8F}.pd-t4 .m4{background:#FFD84D;color:#3A2A00}.pd-t4 em:empty{display:none}' +
     '.pd-t3{grid-template-columns:repeat(3,1fr);margin-top:0}.pd-t3 button{background:#fff!important;color:#33479C;border:2px solid #f1dfa0;box-shadow:none;padding:8px 16px}.pd-t3 b{font-size:20px}.pd-tiles.pd-t3 small{text-transform:none;letter-spacing:0;font-size:14px}.pd-t3 em{color:#5B5F80}@media(max-width:900px){.pd-tiles.pd-t3{grid-template-columns:repeat(3,1fr);gap:8px}.pd-t3 button{padding:8px 10px}}' +
-    '.pd-mcs{margin:4px 0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}.pd-mc.pd-mc{border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;cursor:pointer;text-align:left;font:500 16px/1.4 Nunito,sans-serif;color:#22264A}.pd-mc h3{font-size:20px;margin:0;color:#33479C}.pd-mc p{margin:0}.pd-mc .dd-t{margin:4px 0 0}.pd-mc .pd-sn{color:#B3101F;font-weight:800;font-size:14px}.pd-mc.pd-pd{background:#FFD84D;border:2px solid #E0B21A}.pd-mc:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
+    '.cls.pd-mcs{margin:8px 0 16px}.pd-mc.pd-mc{border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;cursor:pointer;text-align:left;font:500 16px/1.4 Nunito,sans-serif;color:#22264A}.pd-mc h3{font-size:20px;margin:0;color:#33479C}.pd-mc p{margin:0}.pd-mc.pd-pd{align-self:start;background:#FFD84D;border:2px solid #E0B21A}.pd-mc:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.pd-2l{display:block;text-decoration:none;font-size:.92em;opacity:.95;margin-top:2px}' +
     '.pd-tiles .k1{background:linear-gradient(135deg,#33479C,#6c8cff)}.pd-tiles .k2{background:linear-gradient(135deg,#00a884,#55efc4)}.pd-tiles .k3{background:linear-gradient(135deg,#e17055,#fdcb6e)}.pd-tiles .k4{background:linear-gradient(135deg,#6c5ce7,#a29bfe)}' +
     '.pd-tiles .k5{background:linear-gradient(135deg,#d63031,#ff7675)}.pd-tiles .k6{background:linear-gradient(135deg,#0984e3,#74b9ff)}.pd-tiles .k7{background:linear-gradient(135deg,#636e72,#b2bec3)}.pd-tiles .k8{background:linear-gradient(135deg,#A65F00,#F5931E)}' +
@@ -47,7 +47,7 @@
   var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
 
   /* wb: phần thân trang (đã có Lớp & giao bài); list: kết quả ?list=1 (lớp đang dạy) */
-  window.PKDash = function (wb, list, EP, u, p) {
+  window.PKDash = function (wb, list, EP, u, p, extra) {   /* extra(c): các nút trên ô lớp, giống trang Văn phòng */
     var st = document.createElement('style'); st.textContent = css; document.head.append(st);
     var wk = el('div'), home = el('div'), back = el('nav', { class: 'pd-nav', 'aria-label': 'Mục' });
     var holder = el('div'), fwrap = el('div', { class: 'pd-frame' }), lg = el('div', { hidden: '' }), vp = el('div', { hidden: '' });
@@ -119,25 +119,20 @@
 
     /* trang chủ mẫu 3A-1: 4 thẻ số liệu, lớp hôm nay chia theo ca (các ca cạnh nhau); 📅 Lịch dạy do office/lich.js vẽ */
     var T = {}, PAL = ['#33479C', '#00a884', '#e17055', '#6c5ce7', '#0984e3', '#d63384', '#A65F00', '#2d3436'];
-    var allT = (list && list.teachers) || [];
+    var allT = ((list && list.teachers) || []).filter(function (t) { return classes.some(function (c) { return c.gv === t; }); });   /* cùng thứ tự với office/board.js để màu từng cô giống nhau */
+    classes.forEach(function (c) { if (c.gv && allT.indexOf(c.gv) < 0) allT.push(c.gv); });
     var colOf = function (g) { var i = allT.indexOf(g); return i < 0 ? '#8a7d55' : PAL[i % PAL.length]; };
     var short = function (g) { return String(g || 'Chưa rõ GV').replace(/^Ms\.\s*/, 'Ms '); };
     var pas = function (h, k) { var n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return 'rgb(' + [r, g, b].map(function (x) { return Math.round(x + (255 - x) * k); }).join(',') + ')'; };
     var todayL = [], all0 = classes, curDs = '', dds = {};
-    /* ô lớp giống trang giáo viên, nền pastel theo màu cô; lớp kết khoá có hạn phiếu nhận xét ngay trên ô */
+    /* ô lớp giống trang Văn phòng và Giáo viên (PKC.card), nền pastel theo màu cô; lớp hôm nay và các lớp còn lại dùng chung */
     function card(c) {
-      var x = PKC.card(c, [el('p', { class: 'pd-who', style: 'color:' + colOf(c.gv) }, ['● ' + short(c.gv) + (c.hs ? ' · ' + c.hs + ' HS' : '') + (c.gio ? ' · ' + Object.keys(c.gio).map(function (w) { return c.gio[w]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') : '')])].concat(PKC.isEnded(c) ? [PKPnxTag(c)] : []));
+      var x = PKC.card(c, extra(c), { pre: [el('p', { class: 'pd-who', style: 'color:' + colOf(c.gv) }, ['● ' + short(c.gv) + (c.hs ? ' · ' + c.hs + ' HS' : '') + (c.gio ? ' · ' + Object.keys(c.gio).map(function (w) { return c.gio[w]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') : '')])] });
       x.style.background = pas(colOf(c.gv), .84); x.style.border = '2px solid ' + pas(colOf(c.gv), .6);
       return x;
     }
     var gioOf = function (c, wd) { return (c.gio && c.gio[wd]) || ''; };
     var dayOf = function (c, wd, ds) { return String(c.days || '').split(/\s*–\s*/).indexOf(wd) >= 0 && !(c.last && c.last < ds); };
-    /* lớp hôm nay: ô gọn theo ca (tên lớp, cô, Day, nhãn điểm danh); bấm ô mở bảng bài tập + nút Điểm danh */
-    function mini(c) {
-      var r = PKC.resBox(c), sn = PKC.soon(c), t = PKC.tag && PKC.tag(c); r.hidden = true;
-      return el('div', { class: 'cc pd-mc', tabindex: '0', role: 'button', style: 'background:' + pas(colOf(c.gv), .84) + ';border:2px solid ' + pas(colOf(c.gv), .6), onkeydown: function (e) { if (e.key === 'Enter' && e.target === e.currentTarget) e.currentTarget.click(); } },
-        [el('h3', {}, [c.lop]), el('p', { style: 'color:' + colOf(c.gv) + ';font-weight:800' }, [short(c.gv) + (c.hs ? ' · ' + c.hs + ' học sinh' : '')]), el('p', {}, ['Day ' + (c.buoi || 0) + '/' + (PKC.total(c) || 24)]), sn && sn.k !== 'mk' ? el('p', { class: 'pd-sn' }, [sn.t]) : null, t, PKC.hs ? PKC.hs(c) : null, r]);
-    }
     /* ô vàng LỚP PHỤ ĐẠO trong ca của nó */
     function pdTile(s) {
       return el('button', { type: 'button', class: 'pd-mc pd-pd', onclick: function () { goPd(s.d + '|' + s.gio + '|' + s.gv); } }, [el('h3', {}, ['LỚP PHỤ ĐẠO']), el('p', { style: 'font-weight:800' }, [short(s.gv)]), el('p', {}, [s.off ? 'Nghỉ: ' + s.off : s.n + ' bé đăng ký'])]);
@@ -185,7 +180,7 @@
       keys.forEach(function (g) {
         var cs = ca[g].sort(function (a, b) { return (a.gv || '').localeCompare(b.gv || '') || a.lop.localeCompare(b.lop); }), n = cs.reduce(function (s, c) { return s + (+c.hs || 0); }, 0);
         box1.append(el('h3', { class: 'pd-cah' }, ['🕔 ' + (g === '—' ? 'Chưa rõ giờ' : 'Ca ' + g) + ' · ' + (cs.length ? cs.length + ' lớp' : 'Phụ đạo') + (n ? ' · ' + n + ' học sinh' : '')]),
-          el('div', { class: 'pd-mcs' }, cs.map(mini).concat((dd && dd.pd || []).filter(function (s) { return s.gio === g && (!gvSel || s.gv === gvSel); }).map(pdTile))));
+          el('div', { class: 'cls pd-mcs' }, cs.map(card).concat((dd && dd.pd || []).filter(function (s) { return s.gio === g && (!gvSel || s.gv === gvSel); }).map(pdTile))));
       });
       todayL = day;
       paintAll();
