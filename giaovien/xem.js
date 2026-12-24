@@ -9,7 +9,7 @@
   if (!m || window.parent === window) return;
   try { if (window.parent.location.origin !== location.origin) return; of = JSON.parse(sessionStorage.getItem('pk-office')); } catch (e) {}
   if (!of || of.u !== 'Tổng') return;
-  var gv = m[1], DOC = ['login', 'results', 'alerts', 'vd', 'pd', 'bc', 'pnx_load', 'bv_ds', 'bv_anh'];   /* giống XEM_DOC trong Apps Script */
+  var gv = m[1], DOC = ['mt', 'login', 'results', 'alerts', 'vd', 'pd', 'bc', 'pnx_load', 'bv_ds', 'bv_anh'];   /* giống XEM_DOC trong Apps Script */
   window.PK_XEM = gv;
 
   var P = Storage.prototype, get = P.getItem, SS = window.sessionStorage, tam = [{ 'pk-portal': JSON.stringify([gv, '']) }, {}];
