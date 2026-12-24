@@ -197,6 +197,8 @@
     /* ---- 💰 Thu Học Phí: lớp đang mở còn bé chưa đóng đủ, đếm ngày từ buổi học đầu tiên; quá 10 ngày thì đỏ ---- */
     function lk(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
     function kgOf(l) { var k = lk(l), f = function (x) { return TH.kg.filter(function (c) { return lk(c.lop) === x; })[0]; }; return f(k) || f(k.replace(/^GRF/, '')) || f('GRF' + k); }
+    /* Hai lớp có thể trùng tên trên Lịch dạy (vd STARTERS C47 khoá trước của cô khác): Lịch dạy cho ngày sớm hơn hẳn Ngày học 1 trong DS CHUONG TRINH thì đó là buổi của lớp cũ, lấy Ngày học 1 */
+    function kgLop(L) { var g = kgOf(L.lich); return g && L.d1 && Date.parse(L.d1) - Date.parse(g.d) > 30 * 864e5 ? { lop: g.lop, d: L.d1, som: 0 } : g; }
     function thuLoad() {
       return api({ type: 'thu_hp' }).then(function (j) { if (!j.ok) return j.error === 'missing name' ? OLD : j.error || 'Không tải được.'; TH = j; thuCount(); return ''; })
         .catch(function () { return 'Không kết nối được. Thử lại sau ít phút.'; });
@@ -254,7 +256,7 @@
       D.hs.forEach(function (h) {
         if (h.off || !(h.con > 0)) return;
         var L = lopOf(h.lop); if (!L || !/^not$/i.test(L.tt.trim())) return;
-        var g = by[L.id]; if (!g) { var kg = kgOf(L.lich); g = by[L.id] = { L: L, kg: kg, hs: [], tien: 0, can: 0, n: null }; out.push(g); }
+        var g = by[L.id]; if (!g) { var kg = kgLop(L); g = by[L.id] = { L: L, kg: kg, hs: [], tien: 0, can: 0, n: null }; out.push(g); }
         var d = g.kg ? (h.dk > g.kg.d ? h.dk : g.kg.d) : '', n = d ? Math.round((Date.parse(TH.nay) - Date.parse(d)) / 864e5) : null;
         /* theo tháng: chỉ tính là cần thu khi có kỳ đến hạn, đếm ngày từ kỳ chưa đóng sớm nhất */
         var c = cheOf(h), M = c ? planOf(h, c) : null, can = !M || M.den.length > 0, d0 = d; if (M) { d = M.ky.d; n = Math.round((Date.parse(TH.nay) - Date.parse(d)) / 864e5); }
@@ -395,7 +397,7 @@
         var line = function (a, b, c) { return el('div', c ? { class: c } : {}, [el('span', {}, [a]), el('b', {}, [b])]); };
         box.append(el('h3', {}, ['💰 Học phí & sách', st[1] ? el('em', { class: st[0] }, [st[1]]) : null]),
           el('div', { class: 'pkd-ln' }, [line('Học phí', zero(h.hp)), line('Sách', zero(h.tl)), h.giam ? line('Giảm giá', '−' + vnd(h.giam)) : null, line('Phải thu', zero(h.phai), 'sum'), line('Đã thu', zero(h.da))]));
-        if (TH && TH.che && !h.off) { var kg0 = TH.kg && L0() ? kgOf(L0().lich) : null; box.append(modeBtn(h, kg0 && kg0.d > h.dk ? kg0.d : h.dk, function () { changed = true; paint(); })); }
+        if (TH && TH.che && !h.off) { var kg0 = TH.kg && L0() ? kgLop(L0()) : null; box.append(modeBtn(h, kg0 && kg0.d > h.dk ? kg0.d : h.dk, function () { changed = true; paint(); })); }
         var debt = D.hs.filter(function (x) { return x !== h && x.ten.trim() === h.ten.trim() && x.con > 0; });
         if (debt.length) box.append(el('p', { class: 'pkd-debt' }, ['⚠️ Khoá khác còn nợ: ' + debt.map(function (x) { return lopName(lopOf(x.lop), x.lop) + ' ' + vnd(x.con); }).join(', ')]));
         if (fee && fee.pays.length) box.append(el('details', { class: 'pkd-pay' }, [el('summary', {}, ['Các lần đóng tiền (' + fee.pays.length + ')']), el('ul', { class: 'pkd-hw' }, fee.pays.map(function (x) {
