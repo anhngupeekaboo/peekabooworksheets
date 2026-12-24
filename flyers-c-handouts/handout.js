@@ -11,7 +11,7 @@
 .hi{font:inherit;font-size:16px;border:0;border-bottom:2px solid #33479e;background:#f1f4ff;border-radius:6px 6px 0 0;padding:4px 8px;max-width:100%;box-sizing:border-box}.hi.w{width:100%;margin:0 0 6px}.hi.ok{border-color:#2e7d32;background:#e3f5e4}.hi.no{border-color:#c62828;background:#fdeaea}
 .fbk{color:#2e7d32;font-weight:700;margin-left:6px}.sub{text-align:center;margin:18px 0 6px}.sub button{font:800 16px Nunito,Arial,sans-serif;border:0;border-radius:999px;padding:12px 24px;margin:4px;cursor:pointer;background:#ffc400;color:#33479e}.sub .re{background:#e8ecff}.scr{font:800 19px Nunito,Arial,sans-serif;color:#33479e;min-height:28px}
 @media(max-width:640px){.sheet{padding:16px 14px}.bar{position:static}h1{font-size:22px}.th{font-size:14.5px}}
-@media print{.sub,.fbk{display:none}.mq .op{margin-left:22px}.mq .op span,.mq .op span.sel,.mq .op span.ok,.mq .op span.no{border:0;padding:0;margin:0;background:none;font-weight:400;min-width:150px}.hi,.hi.ok,.hi.no{border-bottom:1px solid #555;background:none}.hi::placeholder{color:transparent}}`;
+@media print{.sub,.fbk{display:none}.mq .op{margin-left:22px}.mq .op span,.mq .op span.sel,.mq .op span.ok,.mq .op span.no{border:0;padding:0;margin:0 12px 0 0;background:none;font-weight:400;min-width:150px}.hi,.hi.ok,.hi.no{border-bottom:1px solid #555;background:none}.hi::placeholder{color:transparent}}`;
   document.head.appendChild(st);
   let done=false;
   mqs.forEach(m=>m.querySelectorAll('.op span').forEach(s=>{s.tabIndex=0;s.setAttribute('role','button');
