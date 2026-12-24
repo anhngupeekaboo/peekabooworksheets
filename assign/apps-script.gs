@@ -499,138 +499,6 @@ function vidDel_(d) {
   });
 }
 
-/* ===== ✍️ Bài viết (Writing) của học sinh: nộp nguyên bài, giáo viên chữa, gửi lại học sinh =====
-   Học sinh bấm "Gửi bài cho giáo viên" (assign/viet.js) → mỗi bài 1 dòng ở tab "✍️ Bài viết". Giáo viên chọn "Sửa ngay" hoặc "Sửa trên lớp"
-   (office/baiviet.js); người chọn, người sửa lấy từ tài khoản đang đăng nhập. Học sinh xem bài chữa bằng mã bài (chỉ máy đã nộp và link giáo viên gửi có mã này). */
-var BV_TAB = '✍️ Bài viết', BV_HEAD = ['Mã', 'Nộp lúc', 'Họ tên', 'Nickname', 'Lớp', 'Giáo viên', 'Bài', 'Link', 'Đề', 'Bài viết', 'Số từ', 'Cách sửa', 'Người chọn', 'Chọn lúc', 'Ghi chú', 'Lỗi', 'Nhận xét', 'Người sửa', 'Sửa lúc', 'Học sinh xem lúc', 'Ảnh học sinh', 'Ảnh đã chữa'];
-var BV = { id: 0, at: 1, ten: 2, nick: 3, lop: 4, gv: 5, bai: 6, url: 7, de: 8, txt: 9, tu: 10, cach: 11, ngChon: 12, luc: 13, note: 14, loi: 15, nx: 16, ngSua: 17, xong: 18, xem: 19, anhBe: 20, anhGv: 21 };
-var BV_CACH = { ngay: 'Sửa ngay', lop: 'Sửa trên lớp' }, BV_DAI = 6000, BV_NGAY = 60;
-function bvSheet_(make) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(BV_TAB); if (sh || !make) return sh;
-  sh = ss.insertSheet(BV_TAB);
-  sh.getRange(1, 1, sh.getMaxRows(), BV_HEAD.length).setNumberFormat('@');
-  sh.getRange(1, 1, 1, BV_HEAD.length).setValues([BV_HEAD]).setFontWeight('bold').setBackground('#fff1c2'); sh.setFrozenRows(1);
-  return sh;
-}
-function bvRows_() { return ddRows_(bvSheet_(), BV_HEAD); }
-/* như clean_ nhưng giữ xuống dòng; ký tự đầu = + - @ thì thêm dấu cách để Sheet không hiểu là công thức */
-function bvChu_(s, n) { s = String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').replace(/\s+$/, ''); return (/^[=+\-@']/.test(s) ? ' ' + s : s).slice(0, n); }
-/* ảnh bài làm: lưu thành chữ trong file Sheet riêng (không chia sẻ), mỗi ảnh 1 dòng, vì script chỉ có quyền đọc Drive. Ở tab bài viết chỉ ghi mã ảnh. Trang web lấy ảnh qua bv_anh bằng mã bài.
-   Trình duyệt đã thu nhỏ và đổi sang JPEG (assign/viet.js), mỗi lần tối đa 3 ảnh */
-var BV_ANH = 3;
-function bvAnhDung_(a) { return (Array.isArray(a) ? a : []).slice(0, BV_ANH).filter(function (s) { return typeof s === 'string' && s.length < 2200000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s); }); }
-function bvFileAnh_() {
-  var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('BV_FILE'), ss = null;
-  if (id) try { ss = SpreadsheetApp.openById(id); } catch (e) {}
-  if (ss && ss.getSheets()[0].getLastRow() < 200) return ss;   /* đủ 200 ảnh thì sang file mới cho nhẹ */
-  ss = SpreadsheetApp.create('Peekaboo – Ảnh bài viết học sinh 2027 (' + pdLuc_().slice(0, 10) + ')', 2, 60);
-  ss.getSheets()[0].appendRow(['Mã ảnh', 'Bài', 'Lúc', 'Dữ liệu ảnh (không sửa)']); pr.setProperty('BV_FILE', ss.getId()); return ss;
-}
-function bvLuuAnh_(a, ten) {
-  if (!a.length) return []; var ss = bvFileAnh_(), sh = ss.getSheets()[0];
-  return a.map(function (s, i) {
-    var k = Utilities.getUuid(), o = [k, ten + ' - ' + (i + 1), pdLuc_()]; s = s.slice(23);
-    for (var j = 0; j < s.length; j += 45000) o.push('x' + s.substr(j, 45000));   /* 1 ô tối đa 50.000 ký tự; chữ x để Sheet không hiểu là công thức */
-    sh.appendRow(o); return ss.getId() + ':' + k;
-  });
-}
-function bvDocAnh_(m) {
-  var p = m.split(':'), sh = SpreadsheetApp.openById(p[0]).getSheets()[0], c = sh.getRange('A:A').createTextFinder(p[1]).matchEntireCell(true).findNext();
-  return c ? sh.getRange(c.getRow(), 4, 1, sh.getLastColumn() - 3).getValues()[0].map(function (x) { return String(x).slice(1); }).join('') : '';
-}
-function bvIds_(s) { return String(s || '').split(',').filter(Boolean); }
-/* d.id mã bài, d.ds 'be' ảnh học sinh nộp | 'gv' ảnh đã chữa (chỉ khi đã gửi), d.k thứ tự */
-function bvAnh_(d) {
-  var id = bvMa_(d.id), r = id && bvRows_().filter(function (x) { return x[BV.id] === id; })[0]; if (!r) return { ok: false, error: 'Không tìm thấy ảnh.' };
-  var f = d.ds === 'gv' ? (r[BV.xong] ? bvIds_(r[BV.anhGv]) : []) : bvIds_(r[BV.anhBe]), m = f[+d.k]; if (!m) return { ok: false, error: 'Không tìm thấy ảnh.' };
-  var s = bvDocAnh_(m); return s ? { ok: true, img: 'data:image/jpeg;base64,' + s } : { ok: false, error: 'Không tìm thấy ảnh.' };
-}
-function bvMa_(id) { id = String(id || ''); return /^[a-z0-9]{24,40}$/.test(id) ? id : ''; }
-/* học sinh nộp bài (không đăng nhập). Bài trước của cùng link chưa ai chữa thì thay bằng bản mới, không thêm dòng */
-function bvGui_(d) {
-  var id = bvMa_(d.id), ten = clean_(d.name, 60), nick = clean_(d.nick, 30), txt = bvChu_(d.txt, BV_DAI), url = clean_(d.url, 500), anh = bvAnhDung_(d.anh);
-  if (!id || !ten || !(txt.trim() || anh.length) || url.indexOf(SITE_URL) !== 0) return { ok: false, error: 'Bài gửi chưa đủ thông tin.' };
-  var lop = clean_(d.cls, 60), gv = clean_(d.gv, 60);
-  try { rosterOf_(lop).some(function (x) { if (x[1] === ten && x[2] === nick) { ten = clean_(x[0], 60); return true; } }); } catch (e) {}
-  try { classList_(45).classes.some(function (c) { if (lop && sameClass_(c.lop, lop)) { gv = c.gv; return true; } }); } catch (e) {}
-  if (bvRows_().some(function (r) { return r[BV.id] === id; })) return { ok: true, id: id };   /* mạng chậm, gửi 2 lần: chỉ ghi 1 */
-  var fAnh = bvLuuAnh_(anh, [lop, nick || ten, pdLuc_().replace(':', 'h')].join(' - '));   /* lưu ảnh trước khi khoá vì Drive chậm */
-  return pdKhoa_(function () {
-    var sh = bvSheet_(true), rows = bvRows_(), nay = ymd_(new Date()), dem = 0, at = -1, u = urlKey_(url);
-    for (var i = 0; i < rows.length; i++) {
-      var r = rows[i]; if (r[BV.id] === id) return { ok: true, id: id };
-      if (vnKey_(r[BV.ten]) !== vnKey_(ten) || !sameClass_(r[BV.lop], lop) && r[BV.lop] !== lop) continue;
-      if (r[BV.at].slice(0, 10) === nay) dem++;
-      if (!r[BV.cach] && !r[BV.xong] && urlKey_(r[BV.url]) === u) at = i;
-    }
-    if (at < 0 && dem >= 30) return { ok: false, error: 'Hôm nay em đã gửi nhiều bài rồi.' };
-    var o = BV_HEAD.map(function () { return ''; });
-    o[BV.id] = id; o[BV.at] = pdLuc_(); o[BV.ten] = ten; o[BV.nick] = nick; o[BV.lop] = lop; o[BV.gv] = gv; o[BV.bai] = clean_(d.task, 200); o[BV.url] = url;
-    o[BV.de] = bvChu_(d.de, 1500); o[BV.txt] = txt; o[BV.tu] = String((txt.match(/\S+/g) || []).length);
-    o[BV.anhBe] = fAnh.join(',');
-    if (at < 0) ddAdd_(sh, [o]); else ddPut_(sh, at, o);
-    return { ok: true, id: id };
-  });
-}
-function bvLoi_(s) { try { return JSON.parse(s || '[]'); } catch (e) { return []; } }
-/* học sinh xem bài: chỉ theo mã bài; chưa chữa xong thì chỉ biết đang chờ */
-function bvXem_(d) {
-  var ids = (Array.isArray(d.ids) ? d.ids : []).slice(0, 20).map(bvMa_).filter(Boolean), rows = ids.length ? bvRows_() : [], out = [], moi = [];
-  rows.forEach(function (r, i) {
-    if (ids.indexOf(r[BV.id]) < 0) return;
-    if (!r[BV.xong]) { out.push({ id: r[BV.id], cho: r[BV.cach] ? 1 : 0, lop: r[BV.cach] === BV_CACH.lop ? 1 : 0 }); return; }
-    out.push({ id: r[BV.id], at: r[BV.at], be: r[BV.nick] || givenOf_(r[BV.ten]), bai: r[BV.bai], url: r[BV.url], txt: r[BV.txt], loi: bvLoi_(r[BV.loi]), nx: r[BV.nx], ng: r[BV.ngSua], xong: r[BV.xong], cach: r[BV.cach], nBe: bvIds_(r[BV.anhBe]).length, nGv: bvIds_(r[BV.anhGv]).length });
-    if (!r[BV.xem]) moi.push(i);
-  });
-  if (moi.length) try { var sh = bvSheet_(); moi.forEach(function (i) { sh.getRange(i + 2, BV.xem + 1).setValue(pdLuc_()); }); } catch (e) {}
-  return { ok: true, items: out };
-}
-function bvCua_(gv) {
-  if (CENTER_ROLES[gv]) return function () { return true; };
-  var L = classList_(45).classes.filter(function (c) { return c.gv === gv; });
-  return function (r) { return r[BV.gv] === gv || L.some(function (c) { return sameClass_(c.lop, r[BV.lop]); }); };
-}
-function bvOut_(r) {
-  return { id: r[BV.id], at: r[BV.at], ten: r[BV.ten], nick: r[BV.nick], lop: r[BV.lop], gv: r[BV.gv], bai: r[BV.bai], url: r[BV.url], de: r[BV.de], txt: r[BV.txt], tu: +r[BV.tu] || 0,
-    cach: r[BV.cach], ngChon: r[BV.ngChon], luc: r[BV.luc], note: r[BV.note], loi: bvLoi_(r[BV.loi]), nx: r[BV.nx], ngSua: r[BV.ngSua], xong: r[BV.xong], xem: r[BV.xem], nBe: bvIds_(r[BV.anhBe]).length, nGv: bvIds_(r[BV.anhGv]).length };
-}
-/* giáo viên: bài của lớp mình; Văn phòng, Tổng: mọi lớp. Bài chưa chữa luôn có, bài đã chữa lấy 60 ngày gần nhất */
-function bvDs_(d) {
-  var err = auth_(d); if (err) return { ok: false, error: err };
-  var cua = bvCua_(clean_(d.gv, 60)), tu = addDays_(ymd_(new Date()), -BV_NGAY);
-  var a = bvRows_().filter(function (r) { return r[BV.id] && cua(r) && (!r[BV.xong] || r[BV.xong].slice(0, 10) >= tu); }).reverse();
-  return { ok: true, items: a.filter(function (r) { return !r[BV.xong]; }).concat(a.filter(function (r) { return r[BV.xong]; }).slice(0, 200)).map(bvOut_) };
-}
-/* d.cach: 'ngay' | 'lop' (chọn cách sửa). Có d.xong thì lưu bài chữa: d.loi [{ i: vị trí, s: chữ gốc, d: sửa thành, g: giải thích }], d.nx nhận xét, d.anh ảnh đã chữa (có ảnh mới thì thay bộ ảnh chữa cũ) */
-function bvLuu_(d) {
-  var err = auth_(d); if (err) return { ok: false, error: err };
-  var me = clean_(d.gv, 60), cua = bvCua_(me), id = bvMa_(d.id), cach = BV_CACH[d.cach];
-  if (!cach) return { ok: false, error: 'Chưa chọn cách sửa.' };
-  var moi = d.xong ? bvAnhDung_(d.anh) : [], fAnh = null;
-  if (moi.length) { var r0 = bvRows_().filter(function (r) { return id && r[BV.id] === id; })[0]; if (r0 && cua(r0)) fAnh = bvLuuAnh_(moi, [r0[BV.lop], r0[BV.nick] || r0[BV.ten], pdLuc_().replace(':', 'h'), 'đã chữa'].join(' - ')); }
-  return pdKhoa_(function () {
-    var sh = bvSheet_(), rows = bvRows_(), i = -1; rows.forEach(function (r, j) { if (id && r[BV.id] === id) i = j; });
-    if (i < 0) return { ok: false, error: 'Không tìm thấy bài này. Học sinh có thể vừa gửi bản mới, tải lại danh sách nhé.' };
-    var r = rows[i]; if (!cua(r)) return { ok: false, error: 'Tài khoản này không chữa được lớp này.' };
-    if (r[BV.cach] !== cach) { r[BV.cach] = cach; r[BV.ngChon] = me; r[BV.luc] = pdLuc_(); }
-    if (d.note != null) r[BV.note] = bvChu_(d.note, 500);
-    if (d.xong) {
-      var het = 0, loi = (Array.isArray(d.loi) ? d.loi : []).slice(0, 80).map(function (x) { return { i: +x.i, s: String(x.s || '').slice(0, 300), d: bvChu_(x.d, 300).trim(), g: bvChu_(x.g, 300).trim() }; })
-        .sort(function (a, b) { return a.i - b.i; }).filter(function (x) { var ok = x.s && x.i >= het && r[BV.txt].substr(x.i, x.s.length) === x.s; if (ok) het = x.i + x.s.length; return ok; });
-      var nx = bvChu_(d.nx, 1500);
-      if (d.cach === 'ngay' && !loi.length && !nx.trim() && !fAnh && !r[BV.anhGv]) return { ok: false, error: 'Đánh dấu lỗi, viết nhận xét hoặc up ảnh đã sửa trước khi gửi nhé.' };
-      if (fAnh) r[BV.anhGv] = fAnh.join(',');
-      r[BV.loi] = JSON.stringify(loi); r[BV.nx] = nx; r[BV.ngSua] = me; r[BV.xong] = pdLuc_(); r[BV.xem] = '';
-    }
-    ddPut_(sh, i, r); return { ok: true, item: bvOut_(r) };
-  });
-}
-/* chuông: bài chưa chữa xong */
-function bvBao_(gv) {
-  var cua = bvCua_(gv);
-  return bvRows_().filter(function (r) { return r[BV.id] && !r[BV.xong] && cua(r); }).slice(-60).reverse().map(function (r) { return { id: r[BV.id], at: r[BV.at], ten: r[BV.ten], nick: r[BV.nick], lop: r[BV.lop], gv: r[BV.gv], bai: r[BV.bai], cach: r[BV.cach], ng: r[BV.ngChon] }; });
-}
-
 /* ===== Bài luyện thi (web Cambridge, IELTS): kết quả ghi vào file riêng, tách khỏi bài lesson plan =====
    File "Peekaboo – Kết quả luyện thi Cambridge" tự tạo lần đầu có bài giao hoặc bài nộp (mã file giữ trong Script Properties EXAM_BOOK).
    Các tab tuần và tab tổng hợp năm giống file cũ; thêm tab "📌 Bài đã giao": mỗi học sinh một dòng, Chưa làm → Đã làm khi em nộp. */
@@ -732,8 +600,7 @@ function alerts_(d) {
   var pd = []; try { pd = pdBao_(gv, all); } catch (e) {}
   var gy = { y: [], g: [] }; try { gy = gyBao_(gv, all); } catch (e) {}
   var vd = []; if (!all) try { vd = vhDs_(gv, false); } catch (e) {}   /* 🏆 báo cho giáo viên của lớp */
-  var bv = []; try { bv = bvBao_(gv); } catch (e) {}
-  return { ok: true, items: out, bv: bv, sheet: all && ss ? ss.getUrl() : '', hs: hs, pd: pd, gy: gy, vd: vd };
+  return { ok: true, items: out, sheet: all && ss ? ss.getUrl() : '', hs: hs, pd: pd, gy: gy, vd: vd };
 }
 
 function doGet(e) {
@@ -764,11 +631,6 @@ function doPost(e) {
   if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));
   if (d.type === 'vid_save') return json_(vidSave_(d));
-  if (d.type === 'bv_gui') return json_(bvGui_(d));
-  if (d.type === 'bv_xem') return json_(bvXem_(d));
-  if (d.type === 'bv_anh') return json_(bvAnh_(d));
-  if (d.type === 'bv_ds') return json_(bvDs_(d));
-  if (d.type === 'bv_luu') return json_(bvLuu_(d));
   if (d.type === 'vid_del') return json_(vidDel_(d));
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
   if (d.type === 'pnx_save') return json_(pnxSave_(d));
@@ -806,9 +668,6 @@ function doPost(e) {
   if (d.type === 'gy_tv') return json_(gyTv_(d));
   if (d.type === 'gy_gv') return json_(gyGv_(d));
   if (d.type === 'gy_nhan') return json_(gyNhan_(d));
-  if (d.type === 'mt') return json_(mt_(d));
-  if (d.type === 'mt_luu') return json_(mtLuu_(d));
-  if (d.type === 'mt_nhan') return json_(mtNhan_(d));
   if (d.type === 'vd') return json_(vh_(d));
   if (d.type === 'vd_luu') return json_(vhLuu_(d));
   if (d.type === 'vd_xoa') return json_(vhXoa_(d));
@@ -2323,16 +2182,11 @@ function gyTim_(ma) {
   var r = ddRows_(gyTab_(GYL_TAB), GYL_HEAD).filter(function (x) { return x[0] === ma; })[0]; if (r) return { ten: r[1], given: r[2], nick: r[3], lop: r[4], gv: r[5] };
   return phBe_(pdLich_(), ma);
 }
-/* link chung: phụ huynh tự ghi tên, lớp (bỏ trống được); đúng tên lớp đang học thì điền luôn giáo viên */
-function gyAi_(d) {
-  if (d.ma) return gyTim_(d.ma); var lop = clean_(d.lop, 60), c = null; if (lop) try { c = pdTim_(pdLich_().m, lop); } catch (e) {}
-  return { ten: clean_(d.ten, 60), nick: '', lop: c ? c.lop : lop, gv: c ? c.gv : '' };
-}
 function gyBe_(d) { var b = gyTim_(d.ma); return b ? { ok: true, be: { n: b.given, k: b.nick, lop: b.lop, gv: b.gv } } : { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ nhập tên con giúp Peekaboo nhé.' }; }
 function gyGui_(d) {
   var cache = CacheService.getScriptCache(), kk = 'gy-' + Math.floor(+new Date() / 6e4), n0 = +(cache.get(kk) || 0);
   if (n0 >= 40) return { ok: false, error: 'Đang có nhiều ba mẹ góp ý cùng lúc. Ba mẹ thử lại sau 1 phút nhé.' }; cache.put(kk, String(n0 + 1), 120);
-  var b = gyAi_(d), id = String(d.id || ''), t = d.tl && typeof d.tl === 'object' ? d.tl : {}; if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ tải lại trang rồi gửi lại nhé.' };
+  var b = gyTim_(d.ma), id = String(d.id || ''), t = d.tl && typeof d.tl === 'object' ? d.tl : {}; if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ tải lại trang rồi chọn tên con nhé.' };
   if (!/^[\w-]{8,40}$/.test(id)) return { ok: false, error: 'Ba mẹ tải lại trang rồi gửi lại nhé.' };
   var tl = GY_CAU.map(function (c) { return clean_(t[c[0]], 1000); }); if (!tl.some(Boolean)) return { ok: false, error: 'Ba mẹ trả lời ít nhất một câu giúp Peekaboo nhé.' };
   return gyKhoa_(function () {
@@ -2342,7 +2196,7 @@ function gyGui_(d) {
 }
 /* phụ huynh bấm nút tư vấn sau khi gửi góp ý: ghi thêm vào cột cuối, mỗi mục 1 dòng, bấm lại thì thay dòng cũ */
 function gyTv_(d) {
-  var b = d.ma ? gyTim_(d.ma) : { ten: clean_(d.ten, 60) }, muc = clean_(d.muc, 60), kieu = { zalo: 'Tư vấn qua Zalo', hen: 'Hẹn tư vấn trực tiếp' }[d.kieu], cot = GY_HEAD.length - 1; if (!b || !muc || !kieu) return { ok: false, error: 'Ba mẹ tải lại trang rồi thử lại nhé.' };
+  var b = gyTim_(d.ma), muc = clean_(d.muc, 60), kieu = { zalo: 'Tư vấn qua Zalo', hen: 'Hẹn tư vấn trực tiếp' }[d.kieu], cot = GY_HEAD.length - 1; if (!b || !muc || !kieu) return { ok: false, error: 'Ba mẹ tải lại trang rồi thử lại nhé.' };
   return gyKhoa_(function () {
     var sh = gyTab_(GY_TAB), rows = ddRows_(sh, GY_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.id) && r[2] === b.ten) i = j; }); if (i < 0) return { ok: false, error: 'Ba mẹ gửi góp ý trước rồi bấm lại nhé.' };
     var dau = kieu + ' · ' + muc, L = rows[i][cot].split('\n').filter(function (x) { return x && x.indexOf(dau) !== 0; }); if (L.length >= 12) return { ok: true };
@@ -2372,43 +2226,6 @@ function gyNhan_(d) {
     var sh = gyTab_(GYG_TAB), rows = ddRows_(sh, GYG_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.id)) i = j; });
     if (i < 0 || rows[i][3] !== me) return { ok: false, error: 'Không tìm thấy góp ý này.' };
     var r = rows[i]; r[9] = r[9] || pdLuc_(); if (d.tl) r[10] = clean_(d.tl, 800); ddPut_(sh, i, r); return { ok: true, gy: gyBao_(me, false) };
-  });
-}
-/* ===== Điểm Mock test (office/mock.js) =====
-   Tab "📝 Mock test": mỗi lớp 1 dòng, cột H giữ điểm từng bé (JSON). Giáo viên gửi lại điểm thì phần đã nhận được xoá để hai bên nhận lại. */
-var MT_TAB = '📝 Mock test', MT_HEAD = ['Lớp', 'Giáo viên', 'Gửi lúc', 'Số câu tối đa', 'Văn phòng nhận', 'Người nhận', 'Quản lý nhận', 'Điểm (đừng sửa tay)'];
-function mtDs_(gv, all) {
-  return ddRows_(gyTab_(MT_TAB), MT_HEAD).filter(function (r) { return r[0] && (all || r[1] === gv); }).map(function (r) {
-    var hs = []; try { hs = JSON.parse(r[7]); } catch (e) {}
-    return { lop: r[0], gv: r[1], at: r[2], max: r[3].split('/').map(Number), hs: hs, vp: r[4] ? { at: r[4], ai: r[5] } : null, tong: r[6] ? { at: r[6] } : null };
-  });
-}
-function mt_(d) {
-  var err = auth_(d); if (err) return { ok: false, error: err }; var gv = clean_(d.gv, 60), all = !!CENTER_ROLES[gv];
-  if (d.lop) { var c = pdTim_(pdLich_().m, clean_(d.lop, 60)); if (!all && (!c || c.gv !== gv)) return { ok: false, error: 'Lớp này không có trong lịch dạy của cô.' }; return { ok: true, be: rosterOf_(clean_(d.lop, 60)).map(function (x) { return { t: titleVi_(x[0]), k: x[2] }; }) }; }
-  var nv = []; if (all) try { nv = rowsOf_(SpreadsheetApp.openById(DSHS_ID), 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); } catch (e) {}
-  return { ok: true, mt: mtDs_(gv, all), nv: nv };
-}
-function mtLuu_(d) {
-  var err = auth_(d); if (err) return { ok: false, error: err }; var gv = clean_(d.gv, 60), lop = clean_(d.lop, 60), c = pdTim_(pdLich_().m, lop);
-  if (!c || c.gv !== gv) return { ok: false, error: 'Lớp này không có trong lịch dạy của cô.' };
-  var max = (Array.isArray(d.max) ? d.max : []).slice(0, 2).map(Number); if (max.length !== 2 || max.some(function (x) { return !(x > 0 && x <= 200) || x % 1; })) return { ok: false, error: 'Số câu tối đa chưa đúng.' };
-  var sai = '', diem = function (v, m, t) { if (v == null || v === '') return null; if (!(v >= 0 && v <= m) || v % 1) sai = sai || t; return +v; };
-  var hs = (Array.isArray(d.hs) ? d.hs : []).slice(0, 40).map(function (h) { var t = clean_(h.t, 60); return { t: t, k: clean_(h.k, 30), ng: diem(h.ng, max[0], t), doc: diem(h.doc, max[1], t), gy: clean_(h.gy, 160), gc: clean_(h.gc, 300) }; }).filter(function (h) { return h.t; });
-  if (sai) return { ok: false, error: 'Điểm của ' + sai + ' lớn hơn số câu tối đa.' };
-  if (!hs.some(function (h) { return h.ng != null || h.doc != null; })) return { ok: false, error: 'Nhập điểm ít nhất 1 bé trước nhé.' };
-  return gyKhoa_(function () {
-    var sh = gyTab_(MT_TAB, MT_HEAD), i = -1; ddRows_(sh, MT_HEAD).forEach(function (r, j) { if (fbKey_(r[0]) === fbKey_(c.lop)) i = j; });
-    var row = [c.lop, gv, pdLuc_(), max.join('/'), '', '', '', JSON.stringify(hs)]; if (i < 0) ddAdd_(sh, [row]); else ddPut_(sh, i, row);
-    return { ok: true, mt: mtDs_(gv, false) };
-  });
-}
-function mtNhan_(d) {
-  var err = thuStaff_(d); if (err) return { ok: false, error: err }; var qly = CENTER_ROLES[clean_(d.gv, 60)] === 'admin', ng = qly ? { ten: 'Tổng' } : nguoiSua_(d, SpreadsheetApp.openById(DSHS_ID)); if (ng.error) return { ok: false, error: 'Chọn tên người nhận trước nhé.' };
-  return gyKhoa_(function () {
-    var sh = gyTab_(MT_TAB, MT_HEAD), rows = ddRows_(sh, MT_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.lop)) i = j; }); if (i < 0) return { ok: false, error: 'Chưa thấy điểm của lớp này. Tải lại trang nhé.' };
-    if (rows[i][2] !== String(d.at)) return { ok: false, error: 'Giáo viên vừa gửi lại điểm. Tải lại trang để xem bản mới nhé.' };
-    var r = rows[i]; if (qly) r[6] = r[6] || pdLuc_(); else if (!r[4]) { r[4] = pdLuc_(); r[5] = ng.ten; } ddPut_(sh, i, r); return { ok: true, mt: mtDs_('', true) };
   });
 }
 /* ===== 🏆 Vinh danh học sinh =====
