@@ -40,7 +40,7 @@
     '.pd-bar{width:150px;flex-shrink:0}.pd-bar i{display:block;height:8px;border-radius:9px;background:#eee;overflow:hidden}.pd-bar i b{display:block;height:100%;border-radius:9px}.pd-bar small{font-size:12px;color:#8a7d55}' +
     '.pd-leg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.pd-leg button{all:unset;cursor:pointer;font-weight:800;padding:4px 10px;border-radius:999px;border:2px solid transparent}.pd-leg button[aria-pressed=true]{border-color:currentColor;background:#fffbea}' +
     '.pd-cah{margin:14px 0 8px;font-size:19px;color:#33479C}.pd-who{margin:4px 0 0;font-weight:800;font-size:14px}.pd-leg button{margin-bottom:4px}' +
-    '.pd-back{margin:18px 0 0}.pd-share{display:block;margin:14px 0 0 auto}.pd-frame iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:3px solid #ffe58a;border-radius:18px;margin:14px 0 0;background:#fff}.pd-frame iframe[hidden]{display:none}@media(max-width:900px){.pd-tiles{grid-template-columns:repeat(2,1fr)}.pd-ca{grid-template-columns:1fr}.pd-bar{width:96px}.pd-row{grid-template-columns:1fr}}';
+    '.pd-leg.pd-xem{margin:12px 0}.pd-xem button{font-size:17px;padding:9px 18px}.pd-back{margin:18px 0 0}.pd-share{display:block;margin:14px 0 0 auto}.pd-frame iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:3px solid #ffe58a;border-radius:18px;margin:14px 0 0;background:#fff}.pd-frame iframe[hidden]{display:none}@media(max-width:900px){.pd-tiles{grid-template-columns:repeat(2,1fr)}.pd-ca{grid-template-columns:1fr}.pd-bar{width:96px}.pd-row{grid-template-columns:1fr}}';
   var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   var key = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toUpperCase().replace(/^(MS|MR|MRS)\.?\s*/, '').replace(/[^A-Z]/g, ''); };
   var vnd = function (n) { return Number(n).toLocaleString('vi-VN') + ' đ'; };
@@ -81,6 +81,23 @@
     var bc = el('div', { hidden: '' }); wb.append(bc);   /* 📋 Báo cáo giáo viên: office/baocao.js vẽ */
     function bcDem(n) { var b = back.querySelector('[data-k="bc"]'); [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); if (n) { var x = PKCenter.bubble(n), t = n + ' phản hồi của giáo viên chưa xử lý'; x.title = t; x.setAttribute('aria-label', t); b.append(x); } }
     function goBc() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('bc'); PKBC.mount(bc, { EP: EP, u: u, p: p, onDem: bcDem }); scrollTo(0, 0); }
+    /* 👩‍🏫 Giáo viên: chọn tên → màn hình của giáo viên đó, chỉ xem (khung tên pk-xem|…, giaovien/xem.js đọc) */
+    var xem = el('div', { hidden: '' }), xemK = el('div', { class: 'pd-frame' }), xemN = el('p', { class: 'pd-m' }), xemC = el('div', { class: 'pd-leg pd-xem' }); wb.append(xem);
+    function moXem(t) {
+      [].forEach.call(xemC.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === t)); });
+      xemN.textContent = 'Đang xem màn hình của ' + short(t) + '. Chỉ xem, không lưu thay đổi. Bấm lại tên để về màn hình đầu.';
+      xemK.replaceChildren(el('iframe', { name: 'pk-xem|' + t, src: '../giaovien/', title: 'Màn hình của ' + t }));
+    }
+    function goXem() {
+      home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('xem'); scrollTo(0, 0);
+      if (xem.firstChild) return;
+      xemN.textContent = 'Chọn giáo viên để xem màn hình của giáo viên đó.';
+      ((list && list.teachers) || []).filter(Boolean).forEach(function (t) {
+        var b = el('button', { type: 'button', 'data-t': t, 'aria-pressed': 'false', style: 'color:' + colOf(t) + ';background:' + pas(colOf(t), .82) }, [short(t)]);
+        b.onclick = function () { moXem(t); }; xemC.append(b);
+      });
+      xem.append(el('h2', { class: 'pd-h' }, ['👩‍🏫 Màn hình giáo viên']), xemC, xemN, xemK);
+    }
     var bv = el('div', { hidden: '' }); wb.append(bv);   /* ✍️ Bài viết của học sinh: office/baiviet.js vẽ */
     function bvDem(n) { var b = back.querySelector('[data-k="bv"]'); [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); if (n) { var x = PKCenter.bubble(n), t = n + ' bài viết chưa chữa'; x.title = t; x.setAttribute('aria-label', t); b.append(x); } }
     function goBv(id) { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('bv'); PKBV.mount(bv, { EP: EP, u: u, p: p, onDem: bvDem, mo: id }); scrollTo(0, 0); }
@@ -88,17 +105,17 @@
     var pdv = el('div', { hidden: '' }); wb.append(pdv);   /* 🎟 Lớp Phụ Đạo: office/phudao.js vẽ */
     function goPd(s) { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('pd'); PKPD.page(pdv, s); scrollTo(0, 0); }
     PKPD.open = function (id) { PKPD.focus(id); goPd(); };
-    var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['vp', '🕘 Lịch văn phòng'], ['pd', '🎟 Phụ đạo'], ['kq', '📊 Kết quả'], ['bv', '✍️ Bài viết'], ['bc', '📋 Báo cáo GV'], ['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Thu học phí', '💰 Thu Học Phí'], ['Chi phí', '💸 Chi phí'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
+    var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['vp', '🕘 Lịch văn phòng'], ['pd', '🎟 Phụ đạo'], ['kq', '📊 Kết quả'], ['bv', '✍️ Bài viết'], ['bc', '📋 Báo cáo GV'], ['xem', '👩‍🏫 Giáo viên'], ['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Thu học phí', '💰 Thu Học Phí'], ['Chi phí', '💸 Chi phí'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
       ['../lesson-plan/', '📚 Lesson plan'], ['../', '🎓 Cambridge practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['hd', '❓ Hướng dẫn']];
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
       /* Cambridge practice, Self-study: bấm là hiện QR + poster; nút ← (shell.js bấm hộ) thì mở lại trang */
-      b.onclick = function (e) { m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'bc' ? goBc() : m[0] === 'bv' ? goBv() : m[0] === 'pd' ? goPd() : m[0] === 'hd' ? goHd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? (e.isTrusted && PKC.shareTool(m[0].replace('../', ''), function () { frame(m[0]); })) || frame(m[0]) : open(m[0]); };
+      b.onclick = function (e) { m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'bc' ? goBc() : m[0] === 'xem' ? goXem() : m[0] === 'bv' ? goBv() : m[0] === 'pd' ? goPd() : m[0] === 'hd' ? goHd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? (e.isTrusted && PKC.shareTool(m[0].replace('../', ''), function () { frame(m[0]); })) || frame(m[0]) : open(m[0]); };
       back.append(b);
     });
     PKBC.dem({ EP: EP, u: u, p: p }, bcDem); PKBV.dem({ EP: EP, u: u, p: p }, bvDem);
-    function mark(k) { vp.hidden = k !== 'vp'; pdv.hidden = k !== 'pd'; kq.hidden = k !== 'kq'; bc.hidden = k !== 'bc'; bv.hidden = k !== 'bv'; hd.hidden = k !== 'hd'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); if (on && back.scrollWidth > back.clientWidth) back.scrollLeft = b.offsetLeft - 16; }); }
+    function mark(k) { vp.hidden = k !== 'vp'; pdv.hidden = k !== 'pd'; kq.hidden = k !== 'kq'; bc.hidden = k !== 'bc'; xem.hidden = k !== 'xem'; bv.hidden = k !== 'bv'; hd.hidden = k !== 'hd'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); if (on && back.scrollWidth > back.clientWidth) back.scrollLeft = b.offsetLeft - 16; }); }
     /* mở trang Văn phòng / Giáo viên / Teaching Map ngay trong Dashboard (khung nhúng, không chuyển trang) */
     var frames = {}, shr = null;
     window.addEventListener('message', function (e) {
