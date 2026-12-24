@@ -4,19 +4,21 @@ import json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from data import F, GROUPS
+from data import F, FORMULAS
 
 G = {"gram": ("Ngữ pháp", "#1f6feb", "#e8f0fe"), "vocab": ("Từ & cụm từ", "#7048e8", "#f0ebff")}
 ROW = {f["n"]: f for f in F}
 
 
+EXTRA = len(FORMULAS)
+
+
 def label(n):
-    return "Extra" if n == 13 else f"F{n}"
+    return "Extra" if n == EXTRA else f"F{n}"
 
 
 items = []
-for n in range(1, 14):
-    title, secs = GROUPS.get(n, (ROW[n]["t"], [(n, "")]))
+for n, (title, group, secs) in enumerate(FORMULAS, 1):
     pts, quiz, tasks = [], [], []
     for k, (s, head) in enumerate(secs):
         row = ROW[s]
@@ -29,11 +31,10 @@ for n in range(1, 14):
                 for i, (a, b, c, d) in enumerate(row["pts"])]
         quiz += [{"q": q[0], "o": list(q[1:]), "a": 0, "s": k} for q in row["quiz"]]
         tasks.append({"part": part, "title": task_title, "text": text})
-    rows = sorted(s for s, _ in secs)
-    # grouped formulas show which rows of the lesson-plan table they cover
-    where = ROW[n]["u"] if rows == [n] and n != 13 else "Số trong giáo án: " + ", ".join(map(str, rows))
-    items.append({"n": n, "t": title, "g": ROW[n]["g"], "u": where, "p": pts, "q": quiz, "c": tasks})
-assert sorted(s for n in range(1, 14) for s, _ in GROUPS.get(n, ("", [(n, "")]))[1]) == list(range(1, 24))
+    # the lesson plans still use the row numbers of the PET FORMULAS tab
+    where = "Số trong giáo án: " + ", ".join(str(s) for s in sorted(s for s, _ in secs))
+    items.append({"n": n, "t": title, "g": group, "u": where, "p": pts, "q": quiz, "c": tasks})
+assert sorted(s for _, _, secs in FORMULAS for s, _ in secs) == sorted(ROW)
 DATA = json.dumps({"G": G, "F": items}, ensure_ascii=False)
 
 CSS = r"""
@@ -110,7 +111,7 @@ function alertMsg(t){const m=$('#toast');m.textContent=t;m.style.opacity=1;setTi
 function setMix(on){mix=on;$('#mixbar').classList.toggle('on',on);$('#mixbtn').classList.toggle('dark',on);if(!on){sel.clear()}upd();render()}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function byN(n){return D.F.find(f=>f.n===n)}
-function lb(n){return n===13?'Extra':'F'+n}
+function lb(n){return n===D.F.length?'Extra':'F'+n}
 function title(ns){return ns.map(lb).join(' + ')}
 // k questions spread evenly over the sections of a formula
 function take(f,k){const by=[];shuffle(f.q).forEach(x=>(by[x.s]=by[x.s]||[]).push(x));const out=[];for(let i=0;out.length<k;i++)shuffle(by).forEach(b=>{if(b[i]&&out.length<k)out.push(b[i])});return shuffle(out)}
@@ -158,7 +159,7 @@ HTML = f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name
 <title>PET FORMULAS – Peekaboo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><div class="wrap">
-<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>PET Formulas</h1><p>12 công thức PET + phrasal verbs · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
+<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>PET Formulas</h1><p>10 công thức PET + phrasal verbs · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
 <div class="tools"><input id="sr" class="sr" placeholder="🔍 Tìm: past perfect, although, F9…"><button id="exp" class="btn">➕ Mở hết</button><button id="mixbtn" class="btn" onclick="setMix(!mix)">🔀 Mix 2–3 công thức</button><a class="btn g" href="pet-formulas.pdf" download>⬇️ Tải PDF</a></div>
 <div class="tabs">{tabs}</div>
 <div id="mixbar" class="mixbar">Tick chọn 2–3 công thức · đã chọn <b id="mixn">0</b>/3 <button id="mixgo" class="btn y" onclick="openQuiz([...sel].sort((a,b)=>a-b))">📝 Trắc nghiệm Mix</button><button id="mixgo2" class="btn o" onclick="openCloze([...sel].sort((a,b)=>a-b))">✍️ Bài dạng đề Mix</button><button class="btn" onclick="setMix(false)">✕</button></div>
@@ -185,7 +186,7 @@ PRINT = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https:/
 .grid{{columns:2;column-gap:8px}}.card{{-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
 .h{{break-after:avoid;break-inside:avoid;font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:4px}}.n{{color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}}.u{{margin-left:auto;flex:none;max-width:38%;text-align:right;font-weight:400;font-size:9.5px;color:#667}}
 .s{{font-weight:800;font-size:11px;margin:5px 0 2px;break-after:avoid}}.r{{break-inside:avoid;display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:3px 7px;margin:2px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
-</style></head><body><div class="top"><img src="logo.jpg"><div><h1>PET FORMULAS – Peekaboo English Center</h1><p>12 công thức PET + phrasal verbs · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/pet-formulas/</p></div></div>
+</style></head><body><div class="top"><img src="logo.jpg"><div><h1>PET FORMULAS – Peekaboo English Center</h1><p>10 công thức PET + phrasal verbs · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/pet-formulas/</p></div></div>
 <div class="grid">{cards}</div></body></html>"""
 if "--pdf" in sys.argv:
     with tempfile.TemporaryDirectory() as tmp:
