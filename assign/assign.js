@@ -283,7 +283,6 @@
     if (i >= 0) L.splice(i, 1);
     L.unshift(rec); put(LS, 'pka-my', L.slice(0, 60));
   }
-  /* trang chủ của bé (trang Day mở từ link cô gửi): lời chào + tiến độ + làm tiếp + các ngày cô giao trước; không dẫn sang web luyện thi */
   /* video + poster hướng dẫn làm bài (lam-bai/): chỉ tải khi bấm */
   function howTo(poster) {
     var d = BASE + '../lam-bai/', m = modal('<button type="button" class="pka-rx" aria-label="Đóng">×</button><h3>' + (poster ? 'Poster' : 'Video') + ' hướng dẫn</h3>' + (poster ?
@@ -291,6 +290,7 @@
       '<video src="' + d + 'video.mp4" poster="' + d + 'bia.jpg" controls autoplay playsinline></video>'));
     m.box.classList.add('pka-hw2'); if (poster) m.box.classList.add('po'); m.q('.pka-rx').onclick = m.close;
   }
+  /* trang chủ của bé (trang Day mở từ link cô gửi): lời chào + tiến độ + làm tiếp + các ngày cô giao trước; không dẫn sang web luyện thi */
   function kidHome() {
     var L = lessons(), m = doneMap(), n = L.filter(function (l) { return m[l.p]; }).length, next = L.filter(function (l) { return !m[l.p]; })[0];
     Array.prototype.forEach.call(document.querySelectorAll('.crumb, .hd > a[href="../"]'), function (x) { if (x.tagName === 'A') x.removeAttribute('href'); else x.style.display = 'none'; });
