@@ -1171,7 +1171,7 @@ function phDangKy_(d) {
   var chon = (Array.isArray(d.chon) ? d.chon : []).map(String).filter(function (s, i, a) { return a.indexOf(s) === i; }).slice(0, 12);
   if (chon.some(function (s) { return !co[s]; })) return { ok: false, error: 'Có buổi vừa thay đổi trên lịch. Ba mẹ tải lại trang và chọn lại giúp Peekaboo nhé.' };
   /* chỉ nhận bé có trong danh sách lớp; phụ huynh không tự ghi tên được (trang cũ còn mở vẫn gửi d.ten thì báo lại) */
-  if (!d.id) return { ok: false, error: 'Ba mẹ tải lại trang rồi chọn tên con trong danh sách nhé. Không thấy tên con thì gọi 0888 545 159 để Peekaboo đăng ký giúp.' };
+  if (!d.id) return { ok: false, error: 'Ba mẹ tải lại trang rồi chọn tên con trong danh sách nhé. Nếu chưa thấy tên con, ba mẹ nhắn Zalo Anh Ngữ Peekaboo 0888545159 để Boo hỗ trợ ba mẹ nhé!' };
   var b = phBe_(L, d.id); if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ nhập lại tên giúp Peekaboo nhé.' };
   return pdKhoa_(function () {
     var sh = ddTab_(PD_TAB, PD_HEAD, true), rows = ddRows_(sh, PD_HEAD), o = phTinh_(rows, b.ten), giu = {}, bo = [];

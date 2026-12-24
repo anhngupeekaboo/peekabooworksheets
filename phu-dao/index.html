@@ -56,7 +56,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
       clearTimeout(t); er.textContent = ''; var s = q.value.trim(); if (s.replace(/\s/g, '').length < 2) { so++; ve(cu); return; }
       t = setTimeout(function () { var n = ++so; ds.replaceChildren(el('p', { class: 'sm' }, 'Đang tìm…')); post({ type: 'ph_tim', q: s }).then(function (j) { if (n === so) ve(j.be, j.be.length ? '' : 'Chưa thấy tên này. Ba mẹ thử gõ nickname hoặc họ tên đầy đủ của con nhé.'); }, function (e) { if (n === so) { ds.textContent = ''; er.textContent = loi(e); } }); }, 350);
     };
-    show(hd('starters', 'Vé phụ đạo của bé'), q, ds, er, el('p', { class: 'sm' }, ['Không thấy tên con? Ba mẹ gọi ', el('a', { href: 'tel:0888545159' }, '0888 545 159'), ' để Peekaboo đăng ký giúp nhé.']));
+    show(hd('starters', 'Vé phụ đạo của bé'), q, ds, er, el('p', { class: 'sm' }, ['Nếu ba mẹ chưa thấy tên con, ba mẹ nhắn Zalo Anh Ngữ Peekaboo ', el('a', { href: 'https://zalo.me/0888545159', target: '_blank', rel: 'noopener' }, '0888545159'), ' để Boo hỗ trợ ba mẹ nhé!']));
   }
   function mo(k) {
     show(hd('plan', 'Đang mở vé của ' + (k.k || k.n)), el('p', { class: 'sm' }, 'Ba mẹ đợi chút nhé…'));
