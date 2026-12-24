@@ -3,7 +3,7 @@ Dữ liệu: kids/_src/levels/<slug>.json (Day, tên bài), trang Day đã sinh 
 Chạy: python3 kids/_src/lpweb.py"""
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mock, slides
+import books, mock, slides
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E_ = html.escape
 # trang gốc ghi ngoài kho công khai, tools/lp_lock.py mã hoá rồi mới ghi vào lesson-plan/
@@ -178,7 +178,7 @@ def build():
         shown = {int(d['day'].split('-')[0]) for d in days}
         for n in sorted(set(mock.MOCK.get(slug, {})) - shown):  # Day thi không có bài online
             rows += f'<tr><td class=day>DAY<br>{n}</td><td><b>{E_(mock.MOCK[slug][n][0][0])}</b></td><td class=pre>—</td><td>—</td><td class=new>{mock.links(slug, n)}</td></tr>'
-        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Lesson plan</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a></div>'
+        body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Lesson plan</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a>{books.pills(slug)}</div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
