@@ -487,6 +487,7 @@ export function drawOne(ctx, data, T, imgs) {
   const checkRows = [];
   if (!parts.worksheets) checkRows.push({ label: 'Worksheets', value: st.worksheets });
   if (!parts.workbook) checkRows.push({ label: 'Workbook', value: st.workbook });
+  checkRows.push({ label: 'Video trả bài', value: st.video });
   if (!parts.shadowing && st.shadowing) checkRows.push({ label: 'Shadowing', value: st.shadowing });
   const rows = [];
   const PT = { worksheets: ['WORKSHEETS', 'Kết quả bài tập theo tuần'], workbook: ['WORKBOOK', 'Kết quả theo tuần'], shadowing: ['SHADOWING', 'Điểm lồng tiếng'] };

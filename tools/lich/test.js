@@ -249,4 +249,19 @@ ok('doanh thu: gửi từng khoản từ tháng 1 năm trước để so sánh h
   var c = call(y, { type: 'center', pin: 'thu' }), m = c.thang['2025-03']; assert.deepEqual([m.thu, m.chi, m.rut], [1000000, 900000, 700000]); assert.equal(c.thang['2024-12'].thu, 2000000);
   assert.deepEqual([c.thu.length, c.chi.length], [1, 2]); var q = call(y, { type: 'chi', pin: 'thu' }); assert.equal(q.tu, '2025-01'); assert.equal(q.ds.length, 2);
 });
+ok('video trả bài: ghi Zalo, cộng với Facebook, giáo viên chỉ ghi lớp mình', function () {
+  var y = file('2026-12-24T09:00:00+07:00'), M = '2025_MOVERS-30-Ms Lan-B91', L = { gv: 'Ms. Lan', pw: 'thu' };
+  G.dshs(y, [[M, 'Ms Lan', 1, 0, 'NOT']], [['TRAN VAN AN (Ken)', '2016', 'x', '0', M], ['LE THI BE (Amy)', '2016', 'x', '0', M]], []);
+  var t = function (o) { return y.post(Object.assign({ type: 'vid_save', lop: 'MOVERS B91', ten: 'Tran Van An', nick: 'Ken', so: 3, loai: 'Lồng tiếng' }, L, o)); };
+  var res = function () { return y.post(Object.assign({ type: 'results' }, L)).res['MOVERS B91']; };
+  assert.deepEqual(res().v, []);
+  var a = t({}); assert(a.ok, a.error); assert.equal(a.ngay, '2026-12-24'); assert(t({ ngay: '2026-12-20', so: 2, loai: 'Kids A-Z' }).ok);
+  [{ so: 0 }, { so: 1.5 }, { so: 99 }, { loai: 'abc' }, { ngay: '2026-12-25' }, { ngay: '2026-01-01' }, { ngay: 'x' }, { ten: '', nick: '' }, { pw: 'sai' }, { lop: 'MOVERS A95' }].forEach(function (o) { assert(!t(o).ok, JSON.stringify(o)); });
+  /* dòng Facebook chép tay: chỉ có nickname, lớp ghi khác kiểu */
+  var sh = y.act.getSheetByName('🎥 Video trả bài'); sh.appendRow(['2026-12-23', 'Mover B91', '', 'Ken', 'Facebook', '', '4', '', '', 'fb1']); sh.appendRow(['2026-12-23', 'MOVERS B91', '', 'Amy', 'Facebook', '', '1', '', '', 'fb2']); sh.appendRow(['2026-11-30', 'MOVERS B91', 'Tran Van An', 'Ken', 'Facebook', '', '9', '', '', 'fb3']);
+  var r = res(), ken = r.s.findIndex(function (x) { return x[1] === 'Ken'; }), v = r.v.filter(function (x) { return x[0] === ken; }); assert.equal(r.s.length, 2); assert.equal(v.length, 4); assert.equal(v[0][2], 'z'); assert.equal(v[2][2], 'f');
+  var p = y.post(Object.assign({ type: 'pnx_load', lop: 'MOVERS B91', thang: '2026-12' }, L)); assert(p.ok, p.error); assert.deepEqual(p.vid, { 'TRAN VAN AN': { f: 4, z: 5 }, 'LE THI BE': { f: 1, z: 0 } });
+  var del = function (id) { return y.post(Object.assign({ type: 'vid_del', lop: 'MOVERS B91', id: id }, L)); };
+  assert(!del('fb1').ok); assert(del(a.id).ok); assert(!del(a.id).ok); assert.equal(res().v.length, 4);
+});
 console.log(n + ' phần đều đạt');

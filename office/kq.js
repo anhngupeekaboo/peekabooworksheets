@@ -11,7 +11,7 @@
     '.kq-lop{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}.kq-l{display:flex;flex-direction:column;gap:6px;max-height:680px;overflow:auto;padding:12px}' +
     '.kq-l button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;border-radius:14px;padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:0 8px;color:#22264A}.kq-l button:hover{background:#FFF9DE}.kq-l button[aria-pressed=true]{background:#FFD204}' +
     '.kq-l b{font-size:16px}.kq-l small{color:#5B5F80;font-weight:700;font-size:13px}.kq-l button[aria-pressed=true] small{color:#22264A}.kq-l span{font-weight:800;font-size:15px;text-align:right}' +
-    '.kq-sc{overflow-x:auto}.kq table{border-collapse:separate;border-spacing:4px;width:100%}.kq th{font-weight:800;color:#33479C;font-size:14px;padding:6px 8px;text-align:center;vertical-align:bottom;max-width:150px}.kq th:first-child,.kq td:first-child{text-align:left;position:sticky;left:0;background:#fff}' +
+    '.kq-vb{margin:0 0 10px}.kq-sc{overflow-x:auto}.kq table{border-collapse:separate;border-spacing:4px;width:100%}.kq th{font-weight:800;color:#33479C;font-size:14px;padding:6px 8px;text-align:center;vertical-align:bottom;max-width:150px}.kq th:first-child,.kq td:first-child{text-align:left;position:sticky;left:0;background:#fff}' +
     '.kq td{padding:7px 8px;text-align:center;font-weight:700;font-size:15px}.kq td small{display:block;color:#5B5F80;font-size:13px;font-weight:700}.kq-v{border-radius:10px;font-weight:800;font-size:16px;white-space:nowrap}' +
     '.kq .kg{background:#CDEBD9;color:#12512F}.kq .ky{background:#FFE88A;color:#4A3A00}.kq .kr{background:#FBD0CC;color:#8A1B12}.kq .kn{background:#fff;color:#6B6F88;box-shadow:inset 0 0 0 2px #D5D7E2}' +
     '.kq-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;color:#5B5F80;font-weight:700;font-size:14px}.kq-leg i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-3px}' +
@@ -34,7 +34,7 @@
   function lessons(res, classes, from) {
     return classes.map(function (c) {
       var o = res[c.lop] || { s: [], d: [] }, d = o.d.filter(function (x) { return x.at >= from; });
-      return { lop: c.lop, gv: c.gv, cols: d, s: o.s.map(function (x, i) { return { name: x[0], nick: x[1], v: d.map(function (y) { var m = y.m[i]; return m ? { b: m[1], f: m[0] } : null; }) }; }) };
+      return { lop: c.lop, gv: c.gv, raw: o, cols: d, s: o.s.map(function (x, i) { return { name: x[0], nick: x[1], v: d.map(function (y) { var m = y.m[i]; return m ? { b: m[1], f: m[0] } : null; }) }; }) };
     });
   }
   function exams(items, res, from) {
@@ -64,7 +64,7 @@
       var n = 0, d = 0; x.s.forEach(function (s) { var t = stat(s); n += t.n; d += t.done; });
       return el('button', { type: 'button', 'aria-pressed': String(x === c), onclick: function () { S.lop = x.lop; redraw(); } }, [el('b', {}, [x.lop]), el('span', {}, [n ? Math.round(100 * d / n) + '%' : '–']), el('small', {}, [short(x.gv)]), el('small', {}, [n ? 'đã làm' : ''])]);
     }));
-    var tbl = !c.cols.length ? el('p', { class: 'kq-m' }, ['Lớp này chưa có bài nộp trong thời gian đang chọn.']) : el('div', { class: 'kq-sc' }, [el('table', {}, [
+    var tbl = !c.cols.length && !(c.raw && c.raw.v) ? el('p', { class: 'kq-m' }, ['Lớp này chưa có bài nộp trong thời gian đang chọn.']) : el('div', { class: 'kq-sc' }, [el('table', {}, [
       el('thead', {}, [el('tr', {}, [el('th', {}, ['Học sinh'])].concat(c.cols.map(function (d) { return el('th', {}, [d.t]); }), [el('th', {}, ['Đã làm']), el('th', {}, ['Điểm TB'])]))]),
       el('tbody', {}, c.s.map(function (s) {
         var t = stat(s);
@@ -74,6 +74,8 @@
         }), [el('td', {}, [t.done + '/' + t.n]), el('td', {}, [t.avg == null ? '–' : ten(t.avg)])]));
       }))])]);
     box.append(el('div', { class: 'kq-lop' }, [list, el('div', { class: 'kq-box' }, [el('h3', { style: 'font-size:24px' }, [c.lop]), el('p', { class: 'kq-m', style: 'margin-bottom:8px' }, [short(c.gv) + ' · ' + c.s.length + ' học sinh · 7 → 9: lần đầu 7, làm lại được 9']), tbl, legend()])]));
+    var tb0 = tbl.querySelector('table'), vb = el('div', { class: 'kq-vb' });
+    if (tb0 && c.raw && window.PKVideo) { tbl.before(vb); PKVideo.mount(c.lop, c.raw, tb0, vb, tbl); }   /* 🎥 video Facebook + Zalo */
   }
   function legend() { return el('div', { class: 'kq-leg' }, [['kg', 'Từ 8 điểm'], ['ky', '5 đến dưới 8'], ['kr', 'Dưới 5'], ['kn', 'Chưa làm']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); })); }
 
@@ -94,7 +96,7 @@
       if (S.src === 'cam' && !X) return msg(XE);
       var from = S.week ? monday() : 0;
       var data = (S.src === 'bt' ? lessons(R, o.classes, from) : exams(X, R, from)).filter(function (c) { return !S.gv || c.gv === S.gv; });
-      if (!data.length || !data.some(function (c) { return c.cols.length; })) return msg('Chưa có bài nào trong thời gian đang chọn.');
+      if (!data.length || !data.some(function (c) { return c.cols.length || (c.raw && c.raw.v); })) return msg('Chưa có bài nào trong thời gian đang chọn.');
       vLop(body, data, S, draw);
     }
     draw();
