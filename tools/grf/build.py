@@ -11,7 +11,7 @@ def count(bs):
     n=0
     for b in bs:
         if b['t']=='read':n+=count(b['parts'])
-        elif b['t']=='bank' and 'text' in b:n+=sum(len(re.findall(r'\[[^\]]+\]',l)) for l in b['text'])
+        elif b['t'] in('bank','cloze') and 'text' in b:n+=sum(len(re.findall(r'\[[^\]]+\]',l)) for l in b['text'])
         elif b['t']=='match':n+=len(b['pairs'])
         elif b['t'] not in('note','audio','flash','pairs'):n+=len(b['items'])
     return n
