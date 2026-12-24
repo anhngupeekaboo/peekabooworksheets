@@ -190,10 +190,58 @@
  ],
  "onday": [
   {
+   "day": "3",
+   "unit": 9,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "6",
+   "unit": 10,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "9",
+   "unit": 11,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "12",
+   "unit": 12,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
    "day": "15",
    "unit": 12,
    "title": "Review Units 9–12 + Speaking Test",
    "emoji": "⭐"
+  },
+  {
+   "day": "18",
+   "unit": 13,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "21",
+   "unit": 14,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "24",
+   "unit": 15,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "27",
+   "unit": 16,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
   },
   {
    "day": "30",

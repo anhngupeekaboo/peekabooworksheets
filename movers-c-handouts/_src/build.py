@@ -11,6 +11,8 @@ from docx.text.paragraph import Paragraph
 from data import H
 import pdf
 
+e = html.escape
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = {"dad": ("en-GB-RyanNeural", "Dad"), "grandpa": ("en-GB-RyanNeural", "Grandpa"), "mum": ("en-GB-SoniaNeural", "Mum"),
          "girl": ("en-GB-MaisieNeural", "Girl"), "boy": ("en-US-AnaNeural", "Boy"), "narrator": ("en-US-GuyNeural", "Narrator")}
@@ -226,51 +228,30 @@ def make_audio(slug, p):
             subprocess.run(cmd + ["-filter_complex", f, "-ac", "1", "-b:a", "64k", f"{out}/{name}.mp3"], check=True)
 
 
-CSS = """*{box-sizing:border-box}body{margin:0;font:17px/1.5 "Nunito","Segoe UI",system-ui,sans-serif;color:#3d2f10;background:linear-gradient(180deg,#ffe88c,#fff8de 30%,#fffdf6);min-height:100vh}
-main{max-width:900px;margin:0 auto;padding:24px 16px 60px}h1{font-size:28px;margin:6px 0 2px}.b{color:#a35f00;font-weight:900;font-size:13px;letter-spacing:.3px}.sub{color:#7a6a48;margin:0 0 14px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
-.btn{display:inline-block;background:#f5a300;color:#fff;font:inherit;font-weight:900;border:0;border-radius:14px;padding:10px 16px;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(190,120,0,.25)}.btn.alt{background:#fff;color:#a35f00;border:2px solid #f5c842}
-section{background:#fff;border:2px solid #f5c842;border-radius:18px;padding:16px;margin:0 0 18px;box-shadow:0 6px 20px rgba(190,140,0,.14)}
-h2{color:#a35f00;font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:16px 0 6px}.how{font-style:italic;margin:0 0 10px;color:#5d4c22}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th{background:#f5c842;text-align:left}th,td{border:1px solid #d9b95a;padding:6px 9px;vertical-align:top}
-.tip{background:#fff8de;border-radius:10px;padding:7px 10px;margin:8px 0;font-size:15.5px}
-.q{border-top:1px solid #f3e3b0;padding:12px 0}.q:first-of-type{border-top:0}.qt{font-weight:800;white-space:pre-line;margin-bottom:7px}
-.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ops.one{grid-template-columns:1fr}
-.ops button{font:inherit;text-align:left;border:2px solid #ecd9a0;background:#fff;color:#3d2f10;border-radius:12px;padding:8px 11px;cursor:pointer}
-.ops button.on{border-color:#f5a300;background:#fff3cd;font-weight:800}
-.ok{border-color:#2b8a3e!important;background:#e9f7ec!important}.no{border-color:#c92a2a!important;background:#fff0f0!important}
-.tt{text-align:center;font-weight:900;font-size:18px;margin:6px 0}.tx{white-space:pre-line;background:#fffdf4;border-radius:12px;padding:12px;margin-bottom:8px;line-height:1.9}
-.gap{display:inline-block;min-width:86px;text-align:center;border-bottom:2px solid #f5a300;background:#fff3cd;border-radius:6px 6px 0 0;padding:0 8px;font-weight:800;line-height:1.5}
-.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 6px}.bank span{background:#fff3cd;border-radius:10px;padding:4px 12px;font-weight:800}
-select,input{font:inherit;font-size:16px;border:2px solid #ecd9a0;border-radius:12px;padding:8px 10px;background:#fff;color:#3d2f10;width:100%;max-width:420px}
-.a{color:#2b8a3e;font-weight:800;margin-top:4px}audio{width:100%;margin:2px 0 8px}
-.own{border-top:1px solid #f3e3b0;padding:12px 0}.score{font-weight:900;font-size:18px;text-align:center;margin:12px 0}.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-@media(max-width:560px){.ops{grid-template-columns:1fr}.cz .ops{grid-template-columns:repeat(3,1fr)}.cz .ops button{text-align:center;padding:8px 4px}}
-@media print{.bar,.foot,audio{display:none}body{background:#fff}}"""
-
 JS = r"""const D=__DATA__,P=D.part,$=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const say=(k,n)=>`Kết quả: ${k}/${n} `+(k===n?'🌟 Hoàn hảo!':k>=n*.7?'👍 Tốt lắm!':'💪 Xem lại phần lý thuyết nhé!');
+const Q=(i,q)=>`<div class="qt"><i>${i}</i><span>${E(q)}</span></div>`;
+const say=(el,k,n)=>{const [b,m]=k===n?['trophy','Hoàn hảo!']:k>=n*.7?['cheer','Tốt lắm!']:['fighting','Cố lên! Xem lại phần Grammar rồi làm lại nhé.'];$(el).innerHTML=`<img src="../../theme/boo/${b}.png" alt="">${k}/${n} câu đúng. ${m}`};
 function mcq(){let done=0,ok=0;const n=D.qs.length;$('#s2').textContent='';
- $('#mcq').innerHTML=D.qs.map((x,i)=>`<div class="q"><div class="qt">${i+1}. ${E(x.q)}</div><div class="ops">${x.o.map((o,k)=>`<button data-k="${k}">${'ABC'[k]}. ${E(o)}</button>`).join('')}</div></div>`).join('');
+ $('#mcq').innerHTML=D.qs.map((x,i)=>`<div class="q">${Q(i+1,x.q)}<div class="ops">${x.o.map((o,k)=>`<button data-k="${k}"><b>${'ABC'[k]}.</b> ${E(o)}</button>`).join('')}</div></div>`).join('');
  document.querySelectorAll('#mcq .q').forEach((q,i)=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=D.qs[i].a,B=q.querySelectorAll('button');B.forEach(x=>x.disabled=true);
-  if(+b.dataset.k===a)ok++;else b.classList.add('no');B[a].classList.add('ok');if(++done===n)$('#s2').textContent=say(ok,n)}))}
+  if(+b.dataset.k===a)ok++;else b.classList.add('no');B[a].classList.add('ok');if(++done===n)say('#s2',ok,n)}))}
 function pick(row){row.querySelectorAll('button').forEach(b=>b.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.className=x===b?'on':'');const g=document.getElementById('g'+row.dataset.g);if(g){g.textContent=b.dataset.v;g.classList.remove('ok','no')}})}
 function part(){$('#s3').textContent='';let h=`<div class="tt">${E(P.title)}</div>`;if(P.audio)h+=`<audio controls preload="none" src="${P.audio}"></audio>`;
- if(P.kind==='cloze'){let n=0,rows='';const t=E(P.text).replace(/\[([^\]]+)\]/g,(m,g)=>{n++;const o=g.split('|');rows+=`<div class="q cz" data-a="${o[0]}"><div class="ops" data-g="${n}">${mix(o).map(w=>`<button data-v="${w}">${w}</button>`).join('')}</div></div>`;return `<span class="gap" id="g${n}">${n}</span>`});h+=`<div class="tx">${t}</div>`+rows.replace(/<div class="ops" data-g="(\d+)">/g,'<div class="qt">$1.</div>$&')}
- else if(P.kind==='abc')h+=P.items.map((x,i)=>`<div class="q" data-a="${E(x.o[x.a])}"><div class="qt">${i+1}. ${E(x.q)}</div>${x.s?`<audio controls preload="none" src="${x.s}"></audio>`:''}<div class="ops${x.s?'':' one'}">${x.o.map((o,k)=>`<button data-v="${E(o)}">${'ABC'[k]}. ${E(o)}</button>`).join('')}</div></div>`).join('');
- else if(P.kind==='tf')h+=`<div class="tx">${E(P.text)}</div>`+P.items.map((x,i)=>`<div class="q" data-a="${x.a}"><div class="qt">${i+1}. ${E(x.q)}</div><div class="ops">${['True','False'].map(o=>`<button data-v="${o}">${o}</button>`).join('')}</div></div>`).join('');
- else if(P.options){if(P.text)h+=`<div class="tx">${E(P.text)}</div>`;if(P.kind==='box')h+=`<div class="bank">${P.options.map(o=>`<span>${E(o)}</span>`).join('')}</div>`;h+=P.items.map((x,i)=>`<div class="q" data-a="${E(x.a)}"><div class="qt">${i+1}. ${E(x.q)}</div><select aria-label="${E(x.q)}"><option value="">Chọn đáp án…</option>${P.options.map(o=>`<option>${E(o)}</option>`).join('')}</select></div>`).join('')}
- else h+=`<div class="tx">${E(P.text)}</div>`+P.items.map((x,i)=>`<div class="q" data-a="${E(x.a.join('|'))}"><div class="qt">${i+1}. ${E(x.q)}</div><input aria-label="Câu ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${E(P.ph)}"></div>`).join('')+(P.own?`<div class="own"><div class="qt">${P.items.length+1}. ${E(P.own)}</div><input aria-label="${E(P.own)}" autocomplete="off" placeholder="Viết một câu của em (câu này không chấm điểm)"></div>`:'');
+ if(P.kind==='cloze'){let n=0,rows='';const t=E(P.text).replace(/\[([^\]]+)\]/g,(m,g)=>{n++;const o=g.split('|');rows+=`<div class="q cz" data-a="${o[0]}"><div class="ops" data-g="${n}">${mix(o).map(w=>`<button data-v="${w}">${w}</button>`).join('')}</div></div>`;return `<span class="gap" id="g${n}">${n}</span>`});h+=`<div class="tx">${t}</div>`+rows.replace(/<div class="ops" data-g="(\d+)">/g,'<div class="qt"><i>$1</i></div>$&')}
+ else if(P.kind==='abc')h+=P.items.map((x,i)=>`<div class="q" data-a="${E(x.o[x.a])}">${Q(i+1,x.q)}${x.s?`<audio controls preload="none" src="${x.s}"></audio>`:''}<div class="ops">${x.o.map((o,k)=>`<button data-v="${E(o)}"><b>${'ABC'[k]}.</b> ${E(o)}</button>`).join('')}</div></div>`).join('');
+ else if(P.kind==='tf')h+=`<div class="tx">${E(P.text)}</div>`+P.items.map((x,i)=>`<div class="q" data-a="${x.a}">${Q(i+1,x.q)}<div class="ops">${['True','False'].map(o=>`<button data-v="${o}">${o}</button>`).join('')}</div></div>`).join('');
+ else if(P.options){if(P.text)h+=`<div class="tx">${E(P.text)}</div>`;if(P.kind==='box')h+=`<div class="bank">${P.options.map(o=>`<span>${E(o)}</span>`).join('')}</div>`;h+=P.items.map((x,i)=>`<div class="q" data-a="${E(x.a)}">${Q(i+1,x.q)}<select aria-label="${E(x.q)}"><option value="">Chọn đáp án…</option>${P.options.map(o=>`<option>${E(o)}</option>`).join('')}</select></div>`).join('')}
+ else h+=`<div class="tx">${E(P.text)}</div>`+P.items.map((x,i)=>`<div class="q" data-a="${E(x.a.join('|'))}">${Q(i+1,x.q)}<input aria-label="Câu ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${E(P.ph)}"></div>`).join('')+(P.own?`<div class="q own">${Q(P.items.length+1,P.own)}<input aria-label="${E(P.own)}" autocomplete="off" placeholder="Viết một câu của em (câu này không chấm điểm)"></div>`:'');
  $('#part').innerHTML=h;document.querySelectorAll('#part .ops').forEach(pick)}
 const norm=s=>s.trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/[.!?]$/,'');
-function check(){const Q=[...document.querySelectorAll('#part .q')];let ok=0,left=0;
+function check(){const L=[...document.querySelectorAll('#part .q:not(.own)')];let ok=0,left=0;
  const val=q=>{const f=q.querySelector('select,input');if(f)return f.value;const b=q.querySelector('.on');return b?b.dataset.v:''};
- Q.forEach(q=>{if(!val(q).trim())left++});if(left){$('#s3').textContent=`Còn ${left} câu chưa làm`;return}
- Q.forEach(q=>{const good=q.dataset.a.split('|').map(norm).includes(norm(val(q)));if(good)ok++;const c=good?'ok':'no',f=q.querySelector('select,input')||q.querySelector('.on');f.classList.remove('ok','no');f.classList.add(c);
+ L.forEach(q=>{if(!val(q).trim())left++});if(left){$('#s3').textContent=`Còn ${left} câu chưa làm`;return}
+ L.forEach(q=>{const good=q.dataset.a.split('|').map(norm).includes(norm(val(q)));if(good)ok++;const c=good?'ok':'no',f=q.querySelector('select,input')||q.querySelector('.on');f.classList.remove('ok','no');f.classList.add(c);
   const r=q.querySelector('.ops'),g=r&&document.getElementById('g'+r.dataset.g);if(g){g.classList.remove('ok','no');g.classList.add(c)}
   let a=q.querySelector('.a');if(a)a.remove();if(!good){a=document.createElement('div');a.className='a';a.textContent='✓ '+q.dataset.a.split('|')[0];q.appendChild(a)}});
- $('#s3').textContent=say(ok,Q.length)}
+ say('#s3',ok,L.length)}
 mcq();part();"""
 
 
@@ -289,34 +270,64 @@ def page(slug, h):
     name = d.paragraphs[1].text
     skill = d.sections[0].header.paragraphs[0].text.split("•")[-1].strip()
     th, qs = read_docx(os.path.join(ROOT, slug, doc + ".docx"))
-    e = html.escape
     part = {**h["part"], **(paper_text(os.path.join(ROOT, slug, doc + ".docx")) if h["part"].get("paper") else {})}
     data = json.dumps({"qs": qs, "part": online_part(part)}, ensure_ascii=False).replace("</", "<\\/")
-    open(os.path.join(ROOT, slug, "index.html"), "w").write(f"""<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Handout · {e(name)} · PEEKABOO GRF Movers C</title><style>{CSS}</style></head>
-<body><main><div class="b">🐰 PEEKABOO ENGLISH CENTER · GRF MOVERS C · {e(skill)} · HANDOUT</div><h1>{e(name)}</h1><p class="sub">{e(h["sub"])}</p>
-<div class="bar"><a class="btn" href="{doc}.docx" download>⬇ Tải Word (.docx)</a><a class="btn" href="{doc}.pdf" download>⬇ Tải PDF</a><a class="btn alt" href="../../movers-formulas/">🧩 10 công thức Movers</a><a class="btn alt" href="../">← Tất cả handout</a></div>
-<section><h2>PART I – GRAMMAR THEORY</h2>{th}</section>
-<section><h2>PART II – MULTIPLE CHOICE</h2><p class="how">Choose the correct answer. Bấm chọn A, B hoặc C, máy chấm ngay.</p><div id="mcq"></div><div class="score" id="s2"></div><div class="foot"><button class="btn alt" onclick="mcq()">🔄 Làm lại</button></div></section>
-<section><h2>{e(h["part"]["head"])}</h2><p class="how">{e(h["part"]["how"])}</p><div id="part"></div><div class="score" id="s3"></div><div class="foot"><button class="btn" onclick="check()">✅ Chấm bài</button><button class="btn alt" onclick="part()">🔄 Làm lại</button></div></section>
-</main><script>{JS.replace("__DATA__", data)}</script><script src="../../lookup/lookup.js" defer></script>
-</body></html>""")
+    day, title = name.split(" – ", 1)
+    p3 = part["head"].split("–", 1)[1].strip().title()
+    boo = boo_of(part)
+    body = f"""<p class="lead">{e(h["sub"])}</p>
+<div class="go"><a class="pk-b solid" href="#p2">Làm bài ngay</a><a class="pk-b" href="#p3">{e(p3)}</a><a class="pk-b" href="{doc}.pdf" download>Tải PDF</a><a class="pk-b" href="{doc}.docx" download>Tải Word</a><a class="pk-b" href="../../movers-formulas/">10 công thức Movers</a><a class="pk-b" href="../">← Tất cả handout</a></div>
+{section("p1", "Part I", "Grammar", "gram", "Đọc lý thuyết trước rồi làm bài nhé.")}{th}</section>
+{section("p2", "Part II", "Multiple Choice", "quiz", "Choose the correct answer. Bấm chọn A, B hoặc C, máy chấm ngay.")}<div id="mcq"></div><div class="score" id="s2" aria-live="polite"></div><div class="foot"><button class="pk-b" onclick="mcq()">Làm lại</button></div></section>
+{section("p3", "Part III", p3, boo, part["how"])}<div id="part"></div><div class="score" id="s3" aria-live="polite"></div><div class="foot"><button class="pk-b solid" onclick="check()">Chấm bài</button><button class="pk-b" onclick="part()">Làm lại</button></div></section>"""
+    crumb = f'<a href="../">MOVERS C</a> › {e(skill)}'
+    open(os.path.join(ROOT, slug, "index.html"), "w").write(shell("../../", f"Handout · {name} · PEEKABOO GRF Movers C", crumb, day, title, boo, body, f"<script>{JS.replace('__DATA__', data)}</script>"))
+    return slug, h["sub"], day, title, skill, boo
+
+
+def boo_of(part):
+    """Boo's pose for Part III, also used on the cards of the list."""
+    return "listen" if part.get("script") else {"text": "write", "tf": "read", "cloze": "thinking", "box": "match", "abc": "chat"}[part["kind"]]
+
+
+def section(id_, small, title, boo, how):
+    return f'<section class="sec" id="{id_}"><div class="sh"><img src="../../theme/boo/{boo}.png" alt=""><div><h2><small>{small.upper()}</small>{e(title)}</h2><p class="how">{e(how)}</p></div></div>'
+
+
+def shell(root, tab, crumb, title, sub, boo, body, script=""):
+    """Page frame of theme/theme.css: white bar with the logo, yellow header with Boo, hills and footer."""
+    return f"""<!DOCTYPE html>
+<html lang="vi" class="pkt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(tab)}</title>
+<link rel="icon" href="{root}superkids/assets/logo-icon.png"><link rel="stylesheet" href="{root}theme/theme.css?v=8"><link rel="stylesheet" href="{root}movers-c-handouts/handout.css?v=1"></head>
+<body><header class="pk-h"><div class="pk-w"><span class="pk-logo"><img src="{root}assets/home/logo.png" alt="Anh Ngữ Peekaboo" width="440" height="99"></span></div></header>
+<div class="pk-hero"><div class="pk-w"><div class="t"><div class="cr">{crumb}</div><h1>{e(title)} <span class="pk-sub" style="display:block">{e(sub)}</span></h1></div><img class="pk-boo" src="{root}theme/boo/{boo}.png" alt=""></div></div>
+<main class="hw">{body}</main>
+<div class="pkt-hills" aria-hidden="true"></div><footer class="pkt-foot"><p>Địa chỉ: 85 Hoàng Hoa Thám, P Phú Lợi, TP HCM</p><p>Hotline: <a href="tel:0888545159">0888545159</a></p><p>Designed and compiled by Anhngupeekaboo</p></footer>
+{script}<script src="{root}lookup/lookup.js" defer></script>
+</body></html>"""
+
+
+def list_page(rows):
+    out = "<p class=\"lead\">Chọn buổi học. Mỗi handout có phần Grammar, trắc nghiệm máy chấm ngay và bài theo dạng đề.</p>"
+    for name, days in (("Movers C1", range(1, 11)), ("Movers C2", range(11, 21)), ("Movers C3", range(21, 31))):
+        out += f'<h2 class="grp">{name}</h2><div class="cards">'
+        for slug, sub, day, title, skill, boo in rows:
+            if int(day.split()[1]) in days:
+                out += f'<a class="hc" href="{slug}/"><img src="../theme/boo/{boo}.png" alt=""><div><b>{day}</b><em>{e(skill.split(" · ", 1)[1])}</em><strong>{e(title)}</strong><span>{e(sub)}</span></div></a>'
+        out += "</div>"
+    open(os.path.join(ROOT, "index.html"), "w").write(shell("../", "Handouts · PEEKABOO GRF Movers C", "GRF MOVERS C", "Handouts", "Grammar + bài theo dạng đề", "movers", out))
 
 
 def main():
+    rows = []
     for slug, h in H.items():
         path = glob.glob(os.path.join(ROOT, slug, "*.docx"))[0]
         edit_docx(path, h)
         if "--audio" in sys.argv and h["part"].get("script"):
             make_audio(slug, h["part"])
-        page(slug, h)
+        rows.append(page(slug, h))
     pdf.build(H)
-    idx = os.path.join(ROOT, "index.html")
-    t = open(idx).read()
-    for slug, h in H.items():
-        t, n = re.subn(rf'(<a href="{slug}/">.*?<span>)[^<]*', lambda m: m.group(1) + html.escape(h["sub"]) + " · làm online", t)
-        assert n == 1, slug
-    open(idx, "w").write(t)
+    list_page(rows)
 
 
 main()

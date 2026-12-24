@@ -203,6 +203,24 @@
  ],
  "onday": [
   {
+   "day": "3",
+   "unit": 17,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "6",
+   "unit": 18,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
+   "day": "9",
+   "unit": 19,
+   "title": "Homework check + Movers practice",
+   "emoji": "📝"
+  },
+  {
    "day": "12-15",
    "unit": 20,
    "title": "Review Units 17–20 + Speaking Test",

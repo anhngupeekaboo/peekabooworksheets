@@ -23,7 +23,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../office/video.js?v=1"></script><script src="cls.js?v=29"></script><script src="../assign/teach.js?v=9"></script><script src="../assign/shell.js?v=8"></script><script src="../office/board.js?v=2"></script><script src="../office/phudao.js?v=2"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/mock.js?v=1"></script><script src="../office/huong-dan.js?v=10"></script><script src="../office/kq.js?v=4"></script><script src="../office/baocao.js?v=3"></script><script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
+<script src="../office/video.js?v=1"></script><script src="cls.js?v=29"></script><script src="../assign/teach.js?v=10"></script><script src="../office/pnx-thanh.js?v=1"></script><script src="../assign/shell.js?v=8"></script><script src="../office/board.js?v=2"></script><script src="../office/phudao.js?v=2"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/mock.js?v=1"></script><script src="../office/huong-dan.js?v=14"></script><script src="../office/kq.js?v=4"></script><script src="../office/baocao.js?v=3"></script><script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script><script src="lich.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -41,7 +41,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       .then(function (j) {
         if (!j.ok) { err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : !j.error || /mật khẩu/.test(j.error) ? 'Wrong name or password.' : j.error; sessionStorage.removeItem('pk-portal'); return; }
         if (window.PK_XEM && j.gv !== PK_XEM) { err.textContent = 'Chờ cập nhật Apps Script mới xem được màn hình giáo viên.'; return; }
-        sessionStorage.setItem('pk-portal', JSON.stringify([gv, p])); show(j); PKC.loadResults(EP, gv, p); PKTeach.bell();
+        sessionStorage.setItem('pk-portal', JSON.stringify([gv, p])); show(j); PKC.loadResults(EP, gv, p); PKTeach.bell(); pnxThanh();
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
@@ -67,20 +67,43 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var t = x ? '✅ done ' + dm(x.done) + (x.xn ? ' · confirmed' : ' · waiting for office') : 'due ' + i.hs + ' · ' + (i.left < 0 ? -i.left + 'd late' : i.left === 0 ? 'today' : i.left + 'd left');
     return el('small', { style: 'display:block;font-size:11px;font-weight:700;line-height:1.1;color:' + (x ? '#00a884' : i.left < 0 ? '#d63031' : '#A65F00') }, [t]);
   }
-  function pnxBtn(c, pill) {
-    if (c.pnx) return null;
+  function pnxBtn(c) {
     var b = el('button', { class: 'pill', type: 'button', style: 'font-size:13px;padding:4px 12px;flex:0 0 auto;width:auto;margin:0', title: 'Mark report cards complete' }, ['✔ Done']);
-    b.onclick = function () {
-      if (!confirm('Have you finished all report cards for ' + c.lop + '?')) return;
-      b.disabled = true; b.textContent = '…';
-      var s = JSON.parse(sessionStorage.getItem('pk-portal') || '[]');
-      fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'pnx_done', gv: s[0], pw: s[1], lop: c.lop }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { if (!j.ok) throw j; c.pnx = { done: j.done || new Date().toISOString().slice(0, 10) }; pill.querySelector('small').replaceWith(pnxNote(c)); b.remove(); })
-        .catch(function () { b.disabled = false; b.textContent = '✔ Done'; alert('Could not send. Please try again.'); });
-    };
+    b.onclick = function () { pnxNop(c); };
     return b;
   }
+  /* cô bấm ✔ Done ở ô lớp hoặc Nộp phiếu ở thanh PNX cần làm */
+  function pnxNop(c) {
+    if (c.dangNop || !confirm('Have you finished all report cards for ' + c.lop + '?')) return;
+    c.dangNop = 1; var s = JSON.parse(sessionStorage.getItem('pk-portal') || '[]');
+    fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'pnx_done', gv: s[0], pw: s[1], lop: c.lop }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw r; c.pnx = { done: new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 16).replace('T', ' ') }; if (c.veNop) c.veNop(); pnxThanh(); })
+      .catch(function () { alert('Could not send. Please try again.'); }).then(function () { c.dangNop = 0; });
+  }
+  /* thanh "PNX cần làm" có Boo (office/pnx-thanh.js); lời nhắc và báo thiếu lấy cùng chuông (PKTeach.px).
+     Không hiện khi Dashboard đang xem màn hình của cô */
+  var LJ = null, TB = null;
+  function phieuUrl(c) { return 'phieu.html?' + new URLSearchParams({ lop: c.lop, level: String(c.level || '').toUpperCase(), days: c.days || '', buoi: c.buoi || 0, gv: c.gv || LJ.gv || '' }); }
+  function pnxThanh() {
+    if (!LJ || window.PK_XEM || window.parent !== window) return;
+    var px = PKTeach.px(), due = [], wait = [], moi = '';
+    LJ.classes.forEach(function (c) {
+      if (!c.last || !PKC.isEnded(c)) return;
+      var tin = px.filter(function (x) { return x.lop === c.lop && (!c.pnx || x.at > c.pnx.done); }), t = tin.filter(function (x) { return x.k === 'thieu'; })[0], n = tin.filter(function (x) { return x.k === 'nhac'; })[0];
+      if (c.pnx && t) { c.pnx = null; if (c.veNop) c.veNop(); }
+      if (c.pnx && !c.pnx.xn && px.some(function (x) { return x.lop === c.lop && x.k === 'nhan'; })) { c.pnx.xn = 1; if (c.veNop) c.veNop(); }
+      if (c.pnx) { if (!c.pnx.xn) wait.push({ lop: c.lop, gv: LJ.gv, done: dm(c.pnx.done) }); return; }
+      due.push({ lop: c.lop, gv: LJ.gv, left: pnxInfo(c).left, nhac: n && n.at, thieu: t && t.nd, c: c });
+      if (tin[0] && tin[0].at > moi) moi = tin[0].at;
+    });
+    if (!TB) TB = PKThanh({ vai: 'gv', ten: LJ.gv, lam: function (x) { TB.dong(); PKShell.open(phieuUrl(x.c)); }, nop: function (x) { pnxNop(x.c); } });
+    TB.ve({ due: due, wait: wait });
+    /* lời nhắc mới: tự mở một lần. Phiếu trễ thì lời nhắc đã đứng sẵn trên màn hình */
+    var K = 'pnx-mo:' + LJ.gv, cu = ''; try { cu = localStorage.getItem(K) || ''; } catch (e) {}
+    if (moi > cu) { try { localStorage.setItem(K, moi); } catch (e) {} if (!due.some(function (x) { return x.left < 0; }) && !document.querySelector('dialog[open],.pks')) TB.mo(); }
+  }
+  document.addEventListener('pkt:items', pnxThanh);
   function thay(root) {
     var s = JSON.parse(sessionStorage.getItem('pk-portal') || '[]');
     fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'lp_thay', gv: s[0], pw: s[1] }) }).then(function (r) { return r.json(); }).then(function (j) {
@@ -93,6 +116,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     }).catch(function () {});
   }
   function show(j) {
+    LJ = j;
     app.innerHTML = '';
     var out = el('button', { class: 'pill', type: 'button' }, ['Log out']);
     out.onclick = function () { sessionStorage.removeItem('pk-portal'); location.reload(); };
@@ -123,9 +147,8 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       if (!links.length) links.push(el('span', { class: 'no' }, ['No lesson plan yet for ' + c.level]));
       /* Phiếu nhận xét: chỉ mở file Google của lớp (Drive); bản web không hiện cho giáo viên */
       /* Report card: 2 chế độ nhập (① link Drive ② trên web) trong trang phieu.html */
-      var rq = new URLSearchParams({ lop: c.lop, level: String(c.level || '').toUpperCase(), days: c.days || '', buoi: c.buoi || 0, gv: c.gv || j.gv || '' });
-      var rp = el('a', { class: 'pill', href: 'phieu.html?' + rq }, ['Report card'].concat(PKC.isEnded(c) ? [pnxNote(c)] : []));
-      if (PKC.isEnded(c) && !ALL) { rp.style.flex = '1'; rp.style.margin = '0'; var bt = pnxBtn(c, rp); links.push(el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }, bt ? [rp, bt] : [rp])); }
+      var rp = el('a', { class: 'pill', href: phieuUrl(c) }, ['Report card']);
+      if (PKC.isEnded(c) && !ALL && c.last) { rp.style.flex = '1'; rp.style.margin = '0'; var hang = el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }); c.veNop = function () { rp.replaceChildren('Report card', pnxNote(c)); hang.replaceChildren.apply(hang, c.pnx ? [rp] : [rp, pnxBtn(c)]); }; c.veNop(); links.push(hang); }
       else links.push(rp);
       return links;
     }

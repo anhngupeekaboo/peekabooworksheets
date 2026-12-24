@@ -22,8 +22,8 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../assign/pw.js?v=1"></script><script src="../office/video.js?v=1"></script><script src="../giaovien/cls.js?v=29"></script><script src="../assign/teach.js?v=9"></script><script src="../assign/shell.js?v=8"></script>
-<script src="../office/pnx.js?v=2"></script>
+<script src="../assign/pw.js?v=1"></script><script src="../office/video.js?v=1"></script><script src="../giaovien/cls.js?v=29"></script><script src="../assign/teach.js?v=10"></script><script src="../assign/shell.js?v=8"></script>
+<script src="../office/pnx-thanh.js?v=1"></script><script src="../office/pnx.js?v=3"></script>
 <script src="../office/ten-vp.js?v=2"></script>
 <script src="../office/chiphi.js?v=4"></script><script src="../office/phieu-ve.js?v=3"></script><script src="../office/phieu.js?v=4"></script><script src="../office/center.js?v=21"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/mock.js?v=1"></script><script src="../office/phudao.js?v=2"></script>
 <script src="../office/luong.js?v=10"></script>
@@ -31,7 +31,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="../office/lich.js?v=4"></script>
 <script src="../office/lichvp.js?v=1"></script><script src="../office/chonca.js?v=2"></script><script src="../office/inlich.js?v=3"></script>
 <script src="../office/kq.js?v=4"></script>
-<script src="../office/huong-dan.js?v=11"></script>
+<script src="../office/huong-dan.js?v=14"></script>
 <script src="../office/baocao.js?v=3"></script>
 <script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script>
 <script src="../speaking-test/placement.js?v=3"></script><script src="../office/tailieu.js?v=1"></script><script src="dash.js?v=42"></script>
@@ -54,7 +54,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
         if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : /^Sai tên/.test(j.error) ? 'Wrong password. Tap 👁 to see what you typed.' : 'The server is busy. Please try again in a minute.'; return; }
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true }); PKVD.init(EP, u, p); PKMT.init(EP, u, p, { vp: 1 }); show(x[0], x[1]); PKC.loadResults(EP, u, p); PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); dash = PKDash(wb, x[0], EP, u, p, function (c) { return nut(c, x[1]); }); [].forEach.call(document.querySelectorAll('header nav a:not(.on)'), function (a) { a.onclick = function (e) { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(a.getAttribute('href')); } }; }); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true }); PKVD.init(EP, u, p); PKMT.init(EP, u, p, { vp: 1 }); show(x[0], x[1]); PKC.loadResults(EP, u, p); PKPnx.o = { classes: x[0].classes, url: function (c) { return reportBtn(c).href; } }; PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); dash = PKDash(wb, x[0], EP, u, p, function (c) { return nut(c, x[1]); }); [].forEach.call(document.querySelectorAll('header nav a:not(.on)'), function (a) { a.onclick = function (e) { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(a.getAttribute('href')); } }; }); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
