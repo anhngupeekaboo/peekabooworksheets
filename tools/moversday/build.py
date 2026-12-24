@@ -32,7 +32,7 @@ async def speak(jobs):
 
 def main():
     mod = importlib.import_module(sys.argv[1]); slug = sys.argv[1].replace('_', '-'); only = sys.argv[2:]; NM = slug.replace('-', ' ').title(); up = 3; done = []; caps = {}
-    M.NAME = NM; P.NAME = {slug: NM}; P.lvname = lambda level: NM
+    M.GV = 3; M.NAME = NM; P.NAME = {slug: NM}; P.lvname = lambda level: NM
     deep = lambda h: h.replace('../../', '../' * (up + 1))   # khung gốc dành cho trang sâu 2 cấp
     for day, (unit, title, words, parts) in mod.DAYS.items():
         if only and day not in only: continue

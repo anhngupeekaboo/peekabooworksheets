@@ -149,6 +149,7 @@ def count(bs):
         elif b['t'] in ('bank', 'cloze') and 'text' in b: n += sum(len(re.findall(r'\[[^\]]+\]', l)) for l in b['text'])
         elif b['t'] == 'match': n += len(b['pairs'])
         elif b['t'] == 'cross': n += len(b['words'])
+        elif b['t'] == 'names': n += sum(v is not None for v in b['names'].values())
         elif b['t'] not in ('note', 'audio', 'flash', 'pairs', 'pop', 'ws'): n += len(b['items'])
     return n
 

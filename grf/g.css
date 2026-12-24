@@ -77,3 +77,9 @@
 @media(prefers-reduced-motion:reduce){.g-bal{animation:none}}
 
 .g-hint{font-weight:600;margin:0 0 8px}
+
+/* nối tên với người trong tranh */
+.g-nm{position:relative}.g-nmr{display:flex;justify-content:space-around;flex-wrap:nowrap;gap:6px;margin:4px 0}.g-nmr .chip{position:relative;z-index:3;padding:6px 14px}.g-nmr .chip.used{opacity:1;text-decoration:none}.g-nmp{position:relative;margin:26px 0}.g-nmp img{display:block;width:100%;border:2px solid #26242b;border-radius:6px;background:#fff}
+.g-nmd{position:absolute;z-index:2;width:11%;min-width:40px;aspect-ratio:1/1.5;transform:translate(-50%,-50%);border:0;border-radius:14px;background:transparent;cursor:pointer;padding:0}.g-nm.pick .g-nmd{outline:2px dashed rgba(47,71,150,.55)}.g-nm svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.g-nm line{stroke:#26242b;stroke-width:3;stroke-linecap:round}.g-nm circle{fill:#26242b}.g-nm .ok,.g-nm .shown{stroke:#2e9e57;fill:#2e9e57}.g-nm .bad{stroke:#e8413c;fill:#e8413c}.g-nm .ex{stroke:#2f7fe0;fill:#2f7fe0}
+@media(max-width:700px){.g-nmr{gap:3px}.g-nmr .chip{padding:5px 8px;font-size:15px}}
