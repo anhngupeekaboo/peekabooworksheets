@@ -8,6 +8,7 @@ python3 tools/flash/apply.py *-2026-day*                                # bắt 
 python3 kids/_src/lpweb_extra.py                                        # lesson plan + danh sách Day để giao (office/days.json)
 ```
 
+- `nangcap.py`: nâng giao diện các buổi luyện đề (ket-c-test6…8, pet-c-day15…28) và gắn thêm bài Word games, Writing (`data/writing.txt`) cho KET C buổi 21–29, PET C buổi 4–28. Dựng lại PET C bằng `build.py` thì phải chạy lại script này.
 - `plan.json`: các bài của từng Day theo thứ tự. Mục có mã số là bài Wordwall cũ, `null` là bài lấy ở `data/`, `gh` là trang đã có sẵn trên web.
 - `data/<cấp>.txt`: bài đọc, nghe, ngữ pháp. `defs.txt`: định nghĩa, nghĩa bổ sung cho flashcard. `pr.js`, `pr.css`: phần chạy trên trang (build chép sang `prepare-2026/assets/`).
 - Dựng lại bài Wordwall cần bản tải về trong `/tmp/ww/cache` và `/tmp/lk` (xem `tools/oldlinks`). Không còn bản tải thì sửa thẳng trang bài.
