@@ -78,7 +78,7 @@
     var hd = el('div', { hidden: '' }); wb.append(hd);   /* ❓ Hướng dẫn: office/huong-dan.js vẽ */
     function goHd() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('hd'); PKHD.mount(hd, 'tong'); scrollTo(0, 0); }
     var de = el('div', { hidden: '' }); wb.append(de);   /* 📝 Đề Mock test, Placement Test: speaking-test/placement.js vẽ */
-    function goDe() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('de'); PKPlace.mount(de); scrollTo(0, 0); }
+    function goDe() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('de'); PKPlace.mount(de, EP, u, p); scrollTo(0, 0); }
     function goKq() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('kq'); PKKq.mount(kq, { classes: (list && list.classes) || [], EP: EP, u: u, p: p }); scrollTo(0, 0); }
     var bc = el('div', { hidden: '' }); wb.append(bc);   /* 📋 Báo cáo giáo viên: office/baocao.js vẽ */
     function bcDem(n) { var b = back.querySelector('[data-k="bc"]'); [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); if (n) { var x = PKCenter.bubble(n), t = n + ' phản hồi của giáo viên chưa xử lý'; x.title = t; x.setAttribute('aria-label', t); b.append(x); } }
