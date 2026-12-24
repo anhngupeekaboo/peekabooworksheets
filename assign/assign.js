@@ -112,7 +112,7 @@
     '.pka-gb p::before{content:"";position:absolute;left:-10px;top:50%;width:14px;height:14px;margin-top:-8px;background:#fff;border:solid #FFDF5A;border-width:0 0 3px 3px;transform:rotate(45deg)}' +
     '.pka-gd .pop{animation:pkaPop .5s ease-out,pkaBoo 1.6s ease-in-out .5s infinite}@keyframes pkaPop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}' +
     '.pka-gd ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pka-gd li{position:relative;display:flex;align-items:center;gap:8px}' +
-    '.pka-gd li:not(.on){display:none}.pka-gd li{flex-direction:column}.pka-gd li .pka-b,.pka-gd li .btn{width:100%}.pka-nx{border:0;background:none;color:#5a5f7d;font:800 14px/1 "Nunito",sans-serif;padding:8px 14px;cursor:pointer}' +
+    '.pka-gd li:not(.on){display:none}.pka-gd li{flex-direction:column}.pka-gd li .pka-b,.pka-gd li .btn{width:100%}.pka-fb2{display:block;margin:6px auto 0;color:#33479C!important}.pka-nx{border:0;background:none;color:#5a5f7d;font:800 14px/1 "Nunito",sans-serif;padding:8px 14px;cursor:pointer}' +
     '.pka-dots{display:flex;justify-content:center;gap:7px;margin-top:8px}.pka-dots:empty{display:none}.pka-dots i{width:10px;height:10px;border-radius:9px;background:#e4dcb8}.pka-dots i.on{width:26px;background:#33479C}.pka-dots i.ok{background:#22a861}' +
     '.pka-gd li .pka-b,.pka-gd li .btn{flex:1;margin:0;min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:900 17px/1.2 "Nunito",system-ui,sans-serif;color:#fff;border-radius:16px;padding:8px 12px;text-decoration:none;box-shadow:none;animation:none}' +
     '' +
@@ -466,8 +466,11 @@
     var tg = hashtags(), S = snapped ? [] : [snapStep];
     if (tg) S.push({ t: '📋 Copy hashtag', c: '#17977a', boo: 'write', say: 'Copy hashtag nha!', run: function (b, ok) { copy(tg, b); setTimeout(ok, 700); } });
     S.push({ t: '👥 Mở nhóm Facebook', href: GROUP, out: 1, c: '#33479C', boo: 'laptop', say: 'Dán hashtag, thêm ảnh rồi Đăng nhé!' });
-    if (A && !fbSent) S.push({ t: '💬 Góp ý cho cô', c: '#b4570a', boo: 'mail', say: 'Bài có gì khó không con?', run: function (b, ok) { feedbackDialog(true); ok(); }, opt: 1 });
-    box.appendChild(guide(S, null, function () { box.appendChild(moreBox()); }));   /* gợi ý luyện thêm chỉ hiện khi xong hết các bước */
+    /* đăng nhóm xong, con quay lại trang bài: Boo mời luyện thêm 1 trong 3 phần, kèm nút góp ý nhỏ */
+    box.appendChild(guide(S, { boo: 'love', say: 'Con quay lại rồi nè! Muốn học thêm thì chọn nhé!' }, function () {
+      box.appendChild(moreBox());
+      if (A && !fbSent) { var fb = el('button', { type: 'button', class: 'pka-nx pka-fb2' }, '💬 Bài khó hay bị lỗi? Nhắn cô'); fb.onclick = function () { ensureName(function () { feedbackDialog(true); }); }; box.appendChild(fb); }
+    }));
     return box;
   }
   /* xong hết bài: gợi ý luyện thêm (Kids A-Z, đề Cambridge, video mẫu) hoặc bỏ qua */
