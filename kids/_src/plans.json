@@ -583,7 +583,15 @@
 },
 {
 "day": 19,
-"part": "A2"
+"part": "A2",
+"lesson": [
+"MOCK TEST 3 – READING & WRITING",
+"Nhắn văn phòng in đề trước buổi test"
+],
+"voc": [
+"Ôn sau khi thi:",
+"geography, astronaut, timetable, torch, insect, traffic, motorway, surprise, swan, wing, dangerous, cushion, nest, silver, address, forest"
+]
 },
 {
 "day": 20,
@@ -7388,16 +7396,43 @@
 {
 "day": 17,
 "lesson": [
-"REVISION 1"
+"REVISION 1 (UNIT 1–5)",
+"SB tr. 36–37"
 ],
 "part": "A3",
-"span": {
-"lesson": 2
-}
+"voc": [
+"animals, rooms and things in the house, food, clothes (Unit 1–5)"
+],
+"gr": [
+"THERE IS / THERE ARE",
+"LIKE / DON'T LIKE",
+"THIS IS / THESE ARE",
+"HE'S / SHE'S WEARING …"
+],
+"sp": [
+"What can you see in the picture?",
+"How many differences can you find?"
+]
 },
 {
 "day": 18,
-"part": "A3"
+"part": "A3",
+"lesson": [
+"REVISION 1 (UNIT 1–5)",
+"SB tr. 38–39, Speaking preparation"
+],
+"voc": [
+"things in the living room: flowers, wall, door, dad, lizard, mirror, bookcase, table, fruit, dog, sister, sofa, chair, shoes, T-shirt, mat, bag"
+],
+"gr": [
+"PREPOSITIONS: IN / ON / UNDER / NEXT TO / IN FRONT OF / BEHIND / BETWEEN",
+"Put the orange on the table."
+],
+"sp": [
+"Tell me about your house.",
+"What's your favourite food?",
+"Tell me about your family."
+]
 },
 {
 "day": 19,
@@ -7516,10 +7551,26 @@
 {
 "day": 9,
 "lesson": [
-"REVISION 2"
+"REVISION 2 (UNIT 6–10)",
+"SB tr. 70–73"
 ],
 "part": "B2",
-"to": 10
+"to": 10,
+"voc": [
+"parts of the body, colours, school things, sports, hobbies",
+"kick, throw, catch, stand, ride, bounce, sit, jump"
+],
+"gr": [
+"HAVE GOT / HAS GOT",
+"CAN / CAN'T",
+"BE + V-ING: A girl is painting a picture."
+],
+"sp": [
+"What are the children doing?",
+"What colour is their hair?",
+"What sports can they play?",
+"What do they like doing?"
+]
 },
 {
 "day": 11,
@@ -7546,14 +7597,12 @@
 {
 "day": 13,
 "lesson": [
-"UNIT 12: MY GRANDPARENTS"
+"UNIT 12: MY GRANDPARENTS",
+"SB tr. 80–85"
 ],
 "part": "B2",
-"span": {
-"lesson": 2
-},
 "voc": [
-"polar bear, zebra, crocodile, tiger, snake, monkey, bear, giraffe, hippo, lizard, elephant, zoo, park, farm, forest"
+"grandma, grandpa, grandparents, mother, father, cousin, brother, sister, flat, house"
 ]
 },
 {
@@ -7590,41 +7639,104 @@
 {
 "day": 17,
 "lesson": [
-"UNIT 14"
+"UNIT 14: HAPPY BIRTHDAY!",
+"SB tr. 92–94"
 ],
 "part": "B3",
-"span": {
-"lesson": 2
-}
+"voc": [
+"camera, watch, tablet, balloon, skateboard, tennis racket, bat, chocolates, lizard, party, present, cake, lemonade, milk, water, orange juice"
+],
+"gr": [
+"WHOSE …?",
+"Whose is this? – It's mine / yours / his / hers / ours / theirs.",
+"Whose are these? – They're mine."
+],
+"sp": [
+"What presents do you want for your birthday?",
+"What do you eat and drink at a party?"
+]
 },
 {
 "day": 18,
-"part": "B3"
+"part": "B3",
+"lesson": [
+"UNIT 14: HAPPY BIRTHDAY!",
+"SB tr. 95–97, Starters practice test: R&W Part 3, Listening Part 2"
+],
+"voc": [
+"spelling: cake, sweet, juice, present, balloon, chocolate"
+],
+"gr": [
+"POSSESSIVE PRONOUNS: MINE, YOURS, HIS, HERS, OURS, THEIRS",
+"This is my camera. It is mine.",
+"This is Lucy's tablet. It is hers."
+],
+"sp": [
+"How old are you?",
+"What's your favourite toy?",
+"How many people are there in your family?"
+]
 },
 {
 "day": 19,
 "lesson": [
-"UNIT 15"
+"UNIT 15: AT THE BEACH",
+"SB tr. 98–100"
 ],
 "part": "B3",
-"span": {
-"lesson": 2
-},
 "voc": [
-"sea, sand, beach, water, jellyfish, shells, sun, badminton, tennis, bike, kite, ball, train, horse, ice cream, bananas, lemonade, burgers, sausages, fish and chips, fruit, to drink, to kick, to wear"
+"sea, sand, beach, water, jellyfish, shells, sun, badminton, tennis, bike, kite, ball, train, horse, ice cream, bananas, lemonade, burgers, sausages, fish and chips, fruit"
+],
+"gr": [
+"SOMETHING TO + V: a ball to kick, a hat to wear, a book to read, some lemonade to drink",
+"HAS GOT / HAVE GOT: Lucy's got a bike to ride."
+],
+"sp": [
+"What can you see on the beach?",
+"What do you like doing at the beach?"
 ]
 },
 {
 "day": 20,
-"part": "B3"
+"part": "B3",
+"lesson": [
+"UNIT 15: AT THE BEACH",
+"SB tr. 101–103, Starters practice test: R&W Part 1, Listening Part 1"
+],
+"voc": [
+"shell, hippo, board, mango, paper, beach, train, lorry, water, ruler, boots"
+],
+"gr": [
+"BE + V-ING: They're riding horses. We're playing tennis.",
+"THIS IS / THESE ARE: These are jellyfish."
+],
+"sp": [
+"What's the boy doing?",
+"What are they eating?",
+"What colour is the shell?"
+]
 },
 {
 "day": 21,
 "lesson": [
-"REVISION 3"
+"REVISION 3 (UNIT 11–15)",
+"SB tr. 104–107"
 ],
 "part": "B3",
-"to": 22
+"to": 22,
+"voc": [
+"adjectives: scary, small, big, new, old, clean, dirty, beautiful, ugly, happy, sad, angry, short, long, young"
+],
+"gr": [
+"BE + V-ING: He's riding his bike. The children are walking to school.",
+"WHICH / WHAT questions"
+],
+"sp": [
+"Where's the kite?",
+"What's the man on the beach doing?",
+"How many children are there on the beach?",
+"What colour is the car?"
+]
 },
 {
 "day": 23,
@@ -8035,6 +8147,13 @@
 "part": "A1",
 "sb": [
 "R&W Part 2 P7"
+],
+"voc": [
+"alone, aunt, boat, brother, child, cousin, curly, crowded, dad, dark, daughter, do homework, early, eye, fair, father, funny, get home, get up, go to bed"
+],
+"gr": [
+"HAVE GOT / HAS GOT (ôn Grammar 1)",
+"READING PART 2: 3 người, 7 câu hỏi. Đọc câu hỏi trước, gạch chân từ khóa, tìm câu cùng ý trong 3 đoạn"
 ]
 },
 {
@@ -8069,12 +8188,17 @@
 "part": "A1",
 "sb": [
 "Listening Part 3 P10"
+],
+"gr": [
+"PRESENT SIMPLE (ôn Grammar 2)",
+"LISTENING PART 3: đoạn hội thoại dài, 5 câu chọn A B C. Đọc câu hỏi trước, nghe cả câu trả lời của hai người"
 ]
 },
 {
 "day": 5,
 "gr": [
-"Listening:"
+"HAVE GOT / HAS GOT: She has got a brother. ✗ She have got",
+"PRESENT SIMPLE: he / she / it + V-s / es. ✗ He don't like → doesn't like"
 ],
 "part": "A1",
 "sb": [
@@ -8086,16 +8210,27 @@
 "part": "A1",
 "sb": [
 "UT 1 + UT_P1"
+],
+"gr": [
+"Ôn trước Unit Test 1:",
+"HAVE GOT / HAS GOT",
+"BE và PRESENT SIMPLE (+) (−) (?)",
+"Từ vựng: gia đình, thói quen hằng ngày"
 ]
 },
 {
 "day": 7,
 "gr": [
-"Listening:"
+"HAVE GOT / HAS GOT",
+"PRESENT SIMPLE (+) (−) (?)",
+"Sửa lỗi sai trong Unit Test 1"
 ],
 "part": "A1",
 "sb": [
 "REVISION UNIT 1 - P78"
+],
+"voc": [
+"holiday, mountain, campsite, weather, sunny, tennis court, swimming pool, indoor, foreign, amazing, brilliant, wonderful, close to, mostly, unfortunately, spend time, stay longer, fully booked, half an hour, by car"
 ]
 },
 {
@@ -8120,6 +8255,13 @@
 "part": "A1",
 "sb": [
 "Listening Part 4 p13"
+],
+"voc": [
+"actor, adventure, advice, afraid, attractive, be bad at, be brilliant at, be good at, be interested in, be terrible at, book, camping, club, collect things, comedy, competition, cook, correct, countryside, dance"
+],
+"gr": [
+"ADVERBS OF FREQUENCY: always, usually, often, sometimes, never. Đứng trước động từ thường, sau BE",
+"LISTENING PART 4: 5 đoạn ngắn, mỗi đoạn 1 câu A B C. Nghe ý chính, không chọn chỉ vì nghe được một từ giống"
 ]
 },
 {
@@ -8167,6 +8309,10 @@
 ],
 "wb": [
 "WB UNIT 1"
+],
+"gr": [
+"ADVERBS OF FREQUENCY: I usually get up early. ✗ I get up usually early",
+"DO YOU LIKE + V-ing? / WOULD YOU LIKE + to V? ✗ Would you like going?"
 ]
 },
 {
@@ -8175,6 +8321,12 @@
 "sb": [
 "UT 2",
 "REVISION 2"
+],
+"gr": [
+"Ôn trước Unit Test 2:",
+"ADVERBS OF FREQUENCY",
+"LIKE + V-ING, WOULD LIKE + TO V",
+"Tính từ + giới từ: good at, bad at, interested in"
 ]
 },
 {
@@ -8182,6 +8334,16 @@
 "part": "A1",
 "sb": [
 "SPEAKING TEST / UT_P2"
+],
+"voc": [
+"summer camp, be worried, by myself, flight, journey, make friends, drawing course, improve, skill, join, miss, promise, explain, capital city, history, favourite, get hurt, train, take something back, make sandwiches"
+],
+"sp": [
+"What's your name? How do you spell your surname?",
+"Who do you live with?",
+"What do you like doing in your free time?",
+"How often do you do sport?",
+"Tell me something about your best friend."
 ]
 },
 {
@@ -8206,6 +8368,13 @@
 "part": "A2",
 "sb": [
 "R&W Part 4 P19"
+],
+"voc": [
+"add, arrive, bake, barbecue, bathroom, bed, bedroom, boil, bookshelf, borrow, bowl, bread, break, bring, burger, classroom, chair, chat, cheese, chef"
+],
+"gr": [
+"THERE IS / THERE ARE, A / AN, SOME / ANY (ôn Grammar 1)",
+"READING PART 4: 1 bài đọc, 6 chỗ trống chọn A B C. Đọc cả câu, xem từ đứng trước và sau chỗ trống"
 ]
 },
 {
@@ -8226,6 +8395,14 @@
 "part": "A2",
 "sb": [
 "R&W Part 7 P23"
+],
+"voc": [
+"food and drink",
+"cook, bake, boil, cut, add, bowl, cooker, cupboard"
+],
+"gr": [
+"HAVE TO / DON'T HAVE TO (ôn Grammar 2)",
+"WRITING PART 7: nhìn 3 tranh, viết 35+ từ. Mỗi tranh ít nhất 1 câu, nối bằng then, but, so, because"
 ]
 },
 {
@@ -8233,6 +8410,12 @@
 "part": "A2",
 "sb": [
 "SỬA: WB UNIT 3"
+],
+"gr": [
+"THERE IS + số ít, THERE ARE + số nhiều",
+"SOME (+), ANY (−) (?)",
+"HAVE TO / HAS TO + V0: She has to cook. ✗ She have to cook",
+"DON'T HAVE TO = không cần"
 ]
 },
 {
@@ -8241,6 +8424,13 @@
 "sb": [
 "UT 3",
 "REVISION UNIT 3 - P80"
+],
+"gr": [
+"Ôn trước Unit Test 3:",
+"THERE IS / THERE ARE",
+"A / AN, SOME / ANY",
+"HAVE TO / DON'T HAVE TO",
+"Từ vựng: đồ ăn, nhà bếp, nhà cửa"
 ]
 },
 {
@@ -8248,6 +8438,13 @@
 "part": "A2",
 "sb": [
 "UT_P3"
+],
+"voc": [
+"talent, experience, a variety of, instrument, classical, practise, skill, show, trip, adult, full price, ill, collect, journey, bus station, camera"
+],
+"gr": [
+"Sửa lỗi sai trong Unit Test 3",
+"SOME / ANY, HAVE TO / HAS TO"
 ]
 },
 {
@@ -8275,6 +8472,13 @@
 "part": "A2",
 "sb": [
 "Listening Part 1 P25"
+],
+"voc": [
+"play football, play basketball, play golf, play ice hockey, play table tennis, play volleyball, go cycling, go fishing, go ice-skating, go skateboarding, go skiing, go surfing, go swimming, do aerobics, do athletics, do martial arts, player, team, pool, train"
+],
+"gr": [
+"PRESENT CONTINUOUS (ôn Grammar 1)",
+"LISTENING PART 1: 5 đoạn ngắn, chọn 1 trong 3 tranh. Xem tranh trước, nghe đến hết vì cả 3 tranh đều được nhắc"
 ]
 },
 {
@@ -8310,6 +8514,11 @@
 "part": "A2",
 "sb": [
 "SỬA: WB UNIT 4"
+],
+"gr": [
+"PRESENT SIMPLE (usually, every day) và PRESENT CONTINUOUS (now, at the moment)",
+"Động từ trạng thái không thêm -ing: ✗ I'm wanting",
+"PLAY football / GO swimming / DO athletics"
 ]
 },
 {
@@ -8319,6 +8528,15 @@
 "UT 4",
 "REVISION UNIT 4 - P81",
 "UT_P4"
+],
+"voc": [
+"clothes, sports (Unit 4)"
+],
+"gr": [
+"Ôn trước Unit Test 4:",
+"PRESENT CONTINUOUS",
+"PRESENT SIMPLE vs PRESENT CONTINUOUS",
+"PLAY / GO / DO + SPORTS"
 ]
 },
 {
@@ -8342,6 +8560,16 @@
 "part": "A2",
 "sb": [
 "SPEAKING TEST / TT_P1"
+],
+"voc": [
+"Ôn Unit 1–4: family, free time, food and home, sport and clothes"
+],
+"sp": [
+"What do you usually do at the weekend?",
+"What do you like to eat? Who cooks in your family?",
+"What sports do you play?",
+"What are you wearing today?",
+"Which free-time activity is the most fun? Why?"
 ]
 }
 ],
@@ -8906,6 +9134,11 @@
 "part": "B1",
 "sb": [
 "SỬA: WB UNIT 5"
+],
+"gr": [
+"PAST SIMPLE (+) (−) (?): didn't + V0. ✗ I didn't went",
+"Động từ bất quy tắc: go → went, buy → bought, see → saw",
+"IN / AT / ON, AGO: two days ago"
 ]
 },
 {
@@ -8914,6 +9147,15 @@
 "sb": [
 "UT 5",
 "REVISION UNIT 5 - P82"
+],
+"voc": [
+"bookshop, cinema, department store, library, museum, online shop, pharmacy, police station, sports centre, theatre, university, amazing, boring, brilliant, castle, capital city, factory, explore, tour, flight"
+],
+"gr": [
+"Ôn trước Unit Test 5:",
+"PAST SIMPLE (+) (−) (?)",
+"WAS / WERE",
+"Thời gian: in, at, on, ago, last"
 ]
 },
 {
@@ -8921,6 +9163,13 @@
 "part": "B1",
 "sb": [
 "UT_P5"
+],
+"voc": [
+"subject, useful, prepare, Geography, History, modern, brain, opinion, race, meeting point, shorts, sunglasses, take place, prize, surfboard, souvenir, take part in, sign up, homework, help sb with sth"
+],
+"gr": [
+"Sửa lỗi sai trong Unit Test 5",
+"PAST SIMPLE: động từ bất quy tắc, câu hỏi với did"
 ]
 },
 {
@@ -8952,6 +9201,13 @@
 "part": "B1",
 "sb": [
 "Listening Part 5 P37"
+],
+"voc": [
+"boat, ship, bus, coach, lorry, motorbike, taxi, tram, train, underground, plane, helicopter, cycle, drive, fly, ride, sail, walk, cheap, expensive"
+],
+"gr": [
+"COMPARATIVE ADJECTIVES (ôn Grammar 1)",
+"LISTENING PART 5: nối 5 người với 8 lựa chọn. Đọc hết danh sách trước, dùng mỗi chữ cái một lần"
 ]
 },
 {
@@ -8989,6 +9245,11 @@
 "part": "B1",
 "sb": [
 "SỬA: WB UNIT 6"
+],
+"gr": [
+"COMPARATIVE: cheaper than, more expensive than. ✗ more cheaper",
+"SUPERLATIVE: the biggest, the most famous. ✗ the most big",
+"good → better → the best, bad → worse → the worst"
 ]
 },
 {
@@ -8997,6 +9258,15 @@
 "sb": [
 "UT 6",
 "REVISION UNIT 6 - P83"
+],
+"voc": [
+"transport: boat, coach, lorry, tram, underground, plane, helicopter",
+"cheap, expensive, crowded, dangerous, safe, noisy"
+],
+"gr": [
+"Ôn trước Unit Test 6:",
+"COMPARATIVE ADJECTIVES",
+"SUPERLATIVE ADJECTIVES"
 ]
 },
 {
@@ -9004,6 +9274,16 @@
 "part": "B1",
 "sb": [
 "SPEAKING TEST / UT_P6"
+],
+"voc": [
+"set up, fair, project, experiment, find out, sugary, shell, similar, prize, pleased, pop star, miss, concert, address, bring, sandwich, omelette, potato, delicious, salad"
+],
+"sp": [
+"Where do you live? What can you do there?",
+"Where did you go last weekend?",
+"How do you travel to school?",
+"Which is better: travelling by bus or by train? Why?",
+"Tell me something about your last holiday."
 ]
 },
 {
@@ -9077,6 +9357,11 @@
 "part": "B2",
 "sb": [
 "SỬA: WB UNIT 7"
+],
+"gr": [
+"MUST / MUSTN'T / SHOULD / CAN + V0: You must be quiet. ✗ You must to be quiet",
+"DON'T HAVE TO = không cần, MUSTN'T = cấm",
+"ADVERBS OF MANNER: She runs fast. ✗ fastly"
 ]
 },
 {
@@ -9085,6 +9370,15 @@
 "sb": [
 "UT 7",
 "REVISION UNIT 7 - P84"
+],
+"voc": [
+"art, maths, science, history, geography, English, music, instrument, violin, drum, keyboard, playground, learn, teach, study, pass, take an exam, miss a class, worry, lend"
+],
+"gr": [
+"Ôn trước Unit Test 7:",
+"MUST / MUSTN'T, SHOULD / SHOULDN'T",
+"CAN / COULD",
+"ADVERBS OF MANNER: quickly, carefully, well, hard"
 ]
 },
 {
@@ -9092,6 +9386,14 @@
 "part": "B2",
 "sb": [
 "UT_P7"
+],
+"voc": [
+"beginner, front desk, pick up, equipment, take back, sick, condition, tyre, instead, platform, offer, book, last, weekday, borrow, collect, floor, discount, skateboard, return"
+],
+"gr": [
+"Sửa lỗi sai trong Unit Test 7",
+"MUST / HAVE TO / SHOULD",
+"adjective hay adverb: a careful driver, drive carefully"
 ]
 },
 {
@@ -9124,6 +9426,13 @@
 "part": "B2",
 "sb": [
 "Listening Part 5 P49"
+],
+"voc": [
+"explore somewhere new, visit capital cities, learn the language, speak a language, have a rest, stay at a campsite, stay with a family, stay in a comfortable hotel, build a fire, pack, sightseeing, suitcase, amazing, brilliant, excellent, exciting, wonderful, funny, interesting, boring"
+],
+"gr": [
+"PAST CONTINUOUS (ôn Grammar 1)",
+"LISTENING PART 5: nối 5 người với 8 lựa chọn. Người nói thường nhắc 2 lựa chọn, nghe xem chọn cái nào"
 ]
 },
 {
@@ -9163,6 +9472,11 @@
 "part": "B2",
 "sb": [
 "SỬA: WB UNIT 8"
+],
+"gr": [
+"PAST CONTINUOUS: was / were + V-ing",
+"PAST SIMPLE vs PAST CONTINUOUS: I was walking home when it started to rain.",
+"-ED / -ING: I'm bored. The film is boring."
 ]
 },
 {
@@ -9172,6 +9486,16 @@
 "UT 8",
 "REVISION UNIT 8 - P85",
 "UT_P8"
+],
+"voc": [
+"holidays: sightseeing, suitcase, campsite, pack, have a rest",
+"amazing, brilliant, exciting, wonderful, boring, terrible, tiring"
+],
+"gr": [
+"Ôn trước Unit Test 8:",
+"PAST CONTINUOUS",
+"WHEN / WHILE",
+"Tính từ -ED / -ING"
 ]
 },
 {
@@ -9195,6 +9519,16 @@
 "part": "B2",
 "sb": [
 "SPEAKING TEST / TT_P2"
+],
+"voc": [
+"Ôn Unit 5–8: places, transport, school, holidays"
+],
+"sp": [
+"What did you do yesterday evening?",
+"What subject do you like best? Why?",
+"What must you do at your school?",
+"What were you doing at 7 o'clock last night?",
+"Which is the best place for a holiday: the beach, the mountains or the city?"
 ]
 }
 ],
@@ -9727,6 +10061,11 @@
 "part": "C1",
 "sb": [
 "SỬA: WB UNIT 9"
+],
+"gr": [
+"BE GOING TO: She is going to sing. ✗ She going to sing",
+"want / hope / decide + TO V, enjoy / finish / mind + V-ING",
+"Danh từ chỉ người: singer, artist, musician, actor"
 ]
 },
 {
@@ -9735,6 +10074,15 @@
 "sb": [
 "UT 9",
 "REVISION UNIT 9 - P86"
+],
+"voc": [
+"cartoon, circus, clown, concert, dance, disco, exhibition, film, party, play, timetable, pity, music programme, quiz show, sports programme, the news, the weather, competition, photography, practise"
+],
+"gr": [
+"Ôn trước Unit Test 9:",
+"BE GOING TO (+) (−) (?)",
+"TO V hay V-ING",
+"WORD-BUILDING: sing → singer, art → artist"
 ]
 },
 {
@@ -9742,6 +10090,14 @@
 "part": "C1",
 "sb": [
 "UT_P9"
+],
+"voc": [
+"abroad, painter, go sightseeing, painting, frightened, fortunately, bridge, it's a shame, borrow, return, cousin, healthy, gym, shut, crowded, coach, height, mark, campsite, broken"
+],
+"gr": [
+"Sửa lỗi sai trong Unit Test 9",
+"BE GOING TO",
+"TO V hay V-ING"
 ]
 },
 {
@@ -9819,6 +10175,10 @@
 "part": "C1",
 "sb": [
 "SỬA: WB UNIT 10"
+],
+"gr": [
+"WILL / WON'T / MAY + V0: It may rain. ✗ It may rains",
+"FIRST CONDITIONAL: If it rains, we will stay at home. ✗ If it will rain"
 ]
 },
 {
@@ -9827,6 +10187,15 @@
 "sb": [
 "UT 10",
 "REVISION UNIT 10 - P87"
+],
+"voc": [
+"cloud, fog, ice, rain, snow, storm, sun, thunderstorm, wind, spring, summer, autumn, winter, cloudy, foggy, icy, rainy, snowy, sunny, windy"
+],
+"gr": [
+"Ôn trước Unit Test 10:",
+"WILL / WON'T / MAY",
+"FIRST CONDITIONAL",
+"Từ vựng: thiên nhiên, thời tiết"
 ]
 },
 {
@@ -9834,6 +10203,16 @@
 "part": "C1",
 "sb": [
 "SPEAKING TEST / UT_P10"
+],
+"voc": [
+"scarf, belong to, give back, share, delay, website, correct change, get on, ladder, police officer, worried, climb, striped, try on, beard, look like, celebrate, instead, bridge, imagine"
+],
+"sp": [
+"What kind of films do you like?",
+"What are you going to do this weekend?",
+"What is the weather like today?",
+"Do you prefer the countryside or the city? Why?",
+"What will you do if it rains tomorrow?"
 ]
 },
 {
@@ -9918,6 +10297,11 @@
 "part": "C2",
 "sb": [
 "SỬA: WB UNIT 11"
+],
+"gr": [
+"PRESENT PERFECT: have / has + V3",
+"JUST, ALREADY giữa have và V3. YET cuối câu",
+"FOR + khoảng thời gian, SINCE + mốc thời gian: for two weeks, since Monday"
 ]
 },
 {
@@ -9926,6 +10310,15 @@
 "sb": [
 "UT 11",
 "REVISION UNIT 11 - P88"
+],
+"voc": [
+"the body: arm, back, foot, hand, neck, stomach, tooth",
+"headache, toothache, medicine, plaster, have a temperature"
+],
+"gr": [
+"Ôn trước Unit Test 11:",
+"PRESENT PERFECT + JUST / YET / ALREADY / EVER",
+"FOR / SINCE"
 ]
 },
 {
@@ -9933,6 +10326,13 @@
 "part": "C2",
 "sb": [
 "UT_P11"
+],
+"voc": [
+"free time, hobby, invite, don't mind, prefer, keep fit, by myself, countryside, awful, popular, indoor, racket, net, score a point, ancient, rule, photography, useful, historical, scary"
+],
+"gr": [
+"Sửa lỗi sai trong Unit Test 11",
+"PRESENT PERFECT hay PAST SIMPLE: I have been there. I went there last year."
 ]
 },
 {
@@ -10013,6 +10413,11 @@
 "part": "C2",
 "sb": [
 "SỬA: WB UNIT 12"
+],
+"gr": [
+"THE PASSIVE: am / is / are + V3, was / were + V3",
+"made of (chất liệu), made by (người), made in (nơi)",
+"AS … AS, NOT AS … AS: ✗ as bigger as"
 ]
 },
 {
@@ -10022,6 +10427,15 @@
 "UT 12",
 "REVISION UNIT 12 - P89",
 "UT_P12"
+],
+"voc": [
+"alarm clock, case, cooker, fridge, lamp, washing machine, keyboard, mouse, DVD player, leather, dark, textbook, ICT, record player, portable, heavy, invent, be made of, skate"
+],
+"gr": [
+"Ôn trước Unit Test 12:",
+"THE PASSIVE (present simple, past simple)",
+"AS … AS / NOT AS … AS",
+"Từ vựng: công nghệ, đồ dùng trong nhà"
 ]
 },
 {
@@ -10045,6 +10459,16 @@
 "part": "C2",
 "sb": [
 "SPEAKING TEST / TT_P3"
+],
+"voc": [
+"Ôn Unit 9–12: entertainment, nature and weather, health, technology"
+],
+"sp": [
+"Have you ever been to a concert?",
+"What do you do to keep fit?",
+"How long have you studied English?",
+"How often do you use the internet?",
+"Which is the most useful: a phone, a tablet or a laptop? Why?"
 ]
 }
 ],
@@ -11551,7 +11975,7 @@
 "B. Reading"
 ],
 "wb": [
-"WB P4-5"
+"WB P36-37"
 ],
 "sp": [
 "Which electronic device do you use the most? Why?",
@@ -11572,7 +11996,7 @@
 "E. Writing (an article)"
 ],
 "wb": [
-"WB P6-7"
+"WB P38-39"
 ],
 "gr": [
 "WILL + V: predictions, quick decisions",
@@ -11606,7 +12030,7 @@
 "B. Reading"
 ],
 "wb": [
-"WB P8-9"
+"WB P40-41"
 ],
 "sp": [
 "Do you have a favourite animal? Why?",
@@ -11627,7 +12051,7 @@
 "E. Writing (a story)"
 ],
 "wb": [
-"WB P10-11"
+"WB P42-43"
 ],
 "gr": [
 "ZERO: If + present, present",
@@ -11660,7 +12084,7 @@
 "B. Reading"
 ],
 "wb": [
-"WB P12-13"
+"WB P44-45"
 ],
 "sp": [
 "How do you usually travel to school?",
@@ -11680,7 +12104,7 @@
 "D. Vocabulary (compound nouns)"
 ],
 "wb": [
-"WB P14-15"
+"WB P46-47"
 ],
 "gr": [
 "PAST PERFECT: S + had + V3 (the earlier of two past actions)"
@@ -11711,7 +12135,7 @@
 "B. Reading"
 ],
 "wb": [
-"WB P16-17"
+"WB P48-49"
 ],
 "sp": [
 "What's your favourite way to travel? Why?",
@@ -11733,7 +12157,7 @@
 "F. Speaking"
 ],
 "wb": [
-"WB P18-19"
+"WB P50-51"
 ],
 "gr": [
 "MUST / HAVE TO / NEED TO",
@@ -11927,6 +12351,7 @@
 "UNIT 16 · Films"
 ],
 "sb": [
+"SB P90-91",
 "A. Vocabulary (films)",
 "B. Reading"
 ],
@@ -11943,9 +12368,11 @@
 "part": "B2",
 "day": 26,
 "sb": [
+"SB P92-93 · Grammar P162",
 "C. Grammar (reported speech)",
-"D. Listening",
-"E. Speaking"
+"D. Vocabulary (reporting verbs)",
+"E. Listening",
+"F. Speaking"
 ],
 "gr": [
 "REPORTED SPEECH: said (that) …, told me (that) …",
