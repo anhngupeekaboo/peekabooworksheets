@@ -171,3 +171,4 @@ Mọi bài flashcard từ Movers trở lên dùng chung `theme/flash.js` + `them
 
 - `office/vinhdanh.js`: nút 🏆 Vinh danh trong thẻ của bé (văn phòng, dashboard) và lời nhắc chụp ảnh trên ô lớp (`PKC.vd`, cả trang giáo viên). Nhắc vào ngày lớp của bé có buổi học, tới khi có người bấm Đã chụp.
 - `assign/apps-script.gs`: nhóm `vh*`, dữ liệu ở tab "🏆 Vinh danh" của file kết quả. Giáo viên của lớp thấy trong chuông (`assign/teach.js`).
+- Vinh danh tự vào mục "Học sinh đạt giải" của Báo cáo giáo viên (`vhNam_`), tính cho cô dạy bé lúc ghi, theo năm của ngày nhận giải. Giải trước 2027 nằm ở báo cáo 2027. Các dòng tài khoản Tổng tự ghi vẫn giữ riêng.

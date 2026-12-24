@@ -20,7 +20,7 @@
       ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm ô lớp.', '**💬 Nhắc**: soạn tin nhắn cho phụ huynh.', '**➕ Thu**: ghi tiền vừa đóng.']],
       ['write', 'Ghi khoản chi', ['Mở **💸 Chi phí**, ghi ở trang bên trái của sổ.', 'Điền nội dung, số tiền, cách trả.', 'Chọn **người ghi**, bấm **Dán vào sổ**. Ghi sai thì bấm **✏️**.', 'Ghi xong thì số tiền được ẩn, chỉ Dashboard xem được.']],
       ['cute', 'Thêm, sửa học sinh', ['Ở ô lớp, bấm **👧 Học sinh**.', 'Bấm **➕ Thêm học sinh**, hoặc **✏️** cạnh tên bé.', 'Điền thông tin, chọn **người sửa**, bấm **Lưu**.']],
-      ['trophy', 'Vinh danh học sinh', ['Bấm tên bé ở **👧 Học sinh** hoặc ô lớp, bấm **🏆 Vinh danh**.', 'Chọn thành tích, ngày nhận giải (không bắt buộc), bấm **Lưu**.', 'Ngày bé có lớp, ô lớp nhắc chụp ảnh. Chụp xong bấm **Đã chụp**.']],
+      ['trophy', 'Vinh danh học sinh', ['Bấm tên bé ở **👧 Học sinh** hoặc ô lớp, bấm **🏆 Vinh danh**.', 'Chọn thành tích, ngày nhận giải (không bắt buộc), bấm **Lưu**.', 'Ngày bé có lớp, ô lớp nhắc chụp ảnh. Chụp xong bấm **Đã chụp**.', 'Vinh danh tự vào mục **Học sinh đạt giải** của Báo cáo giáo viên.']],
       ['match', 'Chuyển lớp, nghỉ học, lên cấp', ['Mở **👧 Học sinh**, tìm bé, bấm vào thẻ.', 'Bấm việc cần làm.', 'Chọn **người sửa** rồi xác nhận.']],
       ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: vào **Lịch sử** để hoàn tác.']],
       ['wink', 'Chọn ca tuần tới', ['Mở **🕘 Lịch văn phòng**, bấm **🗓 Chọn ca tuần**.', 'Chọn tên mình, chọn ca từng ngày.', 'Bấm **✓ Lưu, mình chọn xong**. Đủ mọi người thì máy tự báo quản lý.']],

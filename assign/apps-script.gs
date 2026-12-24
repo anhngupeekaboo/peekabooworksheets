@@ -2238,6 +2238,15 @@ function vhBe_(ten) {
   var k = vhKhoa_(hsBare_(ten), (String(ten).match(/\(([^)]*)\)/) || ['', ''])[1]);
   return vhRows_().filter(function (r) { return r[VH.id] && !r[VH.xoa] && vhKhoa_(r[VH.ten], r[VH.nick]) === k; }).reverse().map(function (r) { return vhOut_(r); });
 }
+/* cho báo cáo giáo viên: { 'Ms. Lan': [{ be, lop, nd, ngay }] }, tính cho cô dạy bé lúc ghi, theo ngày nhận giải (không có thì ngày ghi).
+   Báo cáo bắt đầu từ BC_NAM nên giải trước đó cũng nằm ở năm BC_NAM. */
+function vhNam_(nam) {
+  var o = {}, ngay = function (r) { return r[VH.ngay] || r[VH.at].slice(0, 10); };
+  vhRows_().filter(function (r) { return r[VH.id] && !r[VH.xoa] && Math.max(BC_NAM, +ngay(r).slice(0, 4)) === nam; }).sort(function (a, b) { return ngay(a) < ngay(b) ? -1 : ngay(a) > ngay(b) ? 1 : 0; }).forEach(function (r) {
+    (o[r[VH.gv]] = o[r[VH.gv]] || []).push({ be: r[VH.ten] + (r[VH.nick] ? ' (' + r[VH.nick] + ')' : ''), lop: r[VH.lop], nd: r[VH.nd], ngay: r[VH.ngay] });
+  });
+  return o;
+}
 function vh_(d) { var err = auth_(d); if (err) return { ok: false, error: err }; var gv = clean_(d.gv, 60); return { ok: true, vd: vhDs_(gv, !!CENTER_ROLES[gv]) }; }
 function vhLuu_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
@@ -2776,7 +2785,8 @@ function lcEnd(cells, id) {
 
 /* ===== 📋 Báo cáo giáo viên 2027 (office/baocao.js: mục trên Dashboard và trên trang giáo viên) =====
    Số tự động: số lớp, sĩ số, ngày nghỉ lấy từ Lịch dạy; ngày nghỉ và đi trễ lấy thêm từ file trong folder CHẤM CÔNG GIÁO VIÊN;
-   phiếu nhận xét lấy từ tab "Phiếu nhận xét". Học sinh đạt giải và hoạt động trung tâm do tài khoản Tổng ghi.
+   phiếu nhận xét lấy từ tab "Phiếu nhận xét". Hoạt động trung tâm do tài khoản Tổng ghi.
+   Học sinh đạt giải: tự lấy từ tab "🏆 Vinh danh" (vhNam_), kèm các dòng tài khoản Tổng ghi thêm.
    Tài khoản Tổng sửa ô nào thì ô đó dùng số sửa (tab "Sửa báo cáo"), bỏ sửa thì về số tự động. Giáo viên chỉ nhận báo cáo của mình.
    Tất cả nằm trong file BÁO CÁO GIÁO VIÊN 2027 (pnxBook_). Tháng đã qua 10 ngày thì số từ Lịch dạy được chốt ở tab "Số liệu tháng". */
 var BC_NAM = 2027, CC_FOLDER = '1mFh9nwAIQshA4xvgWm1zYSx9PTCQY0-Z';
@@ -2959,6 +2969,7 @@ function bc_(d) {
   try { cc = ccNap_(); } catch (e) { console.error(e); loi.push('Chấm công'); }
   var phieu = []; try { phieu = pnxAll_(); } catch (e) { loi.push('Phiếu nhận xét'); }
   var sua = {}; ddRows_(bcTab_(BC_SUA, BC_SUA_HEAD), BC_SUA_HEAD).forEach(function (r) { if (+r[0] === nam) (sua[r[1]] = sua[r[1]] || {})[r[2] + '|' + r[3]] = BC_MUC[r[2]] === 'so' && r[4] !== '' ? +r[4] : r[4]; });
+  var vd = {}; try { vd = vhNam_(nam); } catch (e) { console.error(e); loi.push('Vinh danh'); }
   var phu = {}; cc.forEach(function (f) { (f.x.th || []).forEach(function (t) { phu[t] = 1; }); });
   var dm = function (x) { return pdDm_(x[0]) + (x[1] ? ' (' + x[1] + ')' : ''); };
   var out = gvs.filter(function (g) { return admin || g === me; }).map(function (g) {
@@ -2982,6 +2993,7 @@ function bc_(d) {
       var n = p.length + chua.length; if (n) a['pnx|' + i] = { v: tre.length || chua.length ? (p.length - tre.length) + '/' + n + ' lớp đúng hạn' + (tre.length ? '\nTrễ: ' + tre.join(', ') : '') + (chua.length ? '\nChưa nộp: ' + chua.join(', ') : '') : 'Đúng hạn ' + n + ' lớp', xau: tre.length + chua.length };
     });
     Object.keys(thay).forEach(function (k) { if (admin) a[k] = Object.assign({ goc: a[k] ? a[k].v : null }, a[k] || {}, { v: thay[k], sua: 1 }); else a[k] = { v: thay[k], sua: 1 }; if (/^pnx/.test(k)) delete a[k].xau; });
+    if (vd[g]) a['giai|0'] = Object.assign({ v: '' }, a['giai|0'], { vd: vd[g] });   /* để riêng: Tổng ghi thêm dòng nào cũng không che mất vinh danh */
     return { gv: g, o: a };
   });
   var ph = ddRows_(bcTab_(BC_PH, BC_PH_HEAD), BC_PH_HEAD).filter(function (r) { return +r[3] === nam && (admin || r[2] === me); }).map(bcPhOut_).reverse();
