@@ -215,15 +215,20 @@ function draw() {
 }
 
 /* ---------- điểm Mock test: dùng chung bảng điểm với ô lớp (office/mock.js), phiếu tự hiện %, tổng và gợi ý ---------- */
+/* điểm chỉ lên phiếu của tháng thi; gửi trong 7 ngày đầu tháng thì lên cả phiếu tháng trước (lớp thi cuối tháng) */
+function mtThang(at) {
+  const t = String(at).slice(0, 7), y = +t.slice(0, 4), m = +t.slice(5, 7), truoc = m > 1 ? y + '-' + String(m - 1).padStart(2, '0') : y - 1 + '-12';
+  return thang === t || (thang === truoc && +String(at).slice(8, 10) <= 7);
+}
 function mtCua(s) {
   const r = window.PKMT && PKMT.cua(LOP), h = r && r.hs.find((x) => vnKey(x.t) === vnKey(s.name) || (x.k && vnKey(x.k) === vnKey(s.nickname)));
-  if (!h || (h.ng == null && h.doc == null)) return null;
+  if (!h || (h.ng == null && h.doc == null) || !mtThang(r.at)) return null;
   const a = PKMT.pt(h.ng, r.max[0]), b = PKMT.pt(h.doc, r.max[1]);
   return { rows: [['Nghe', h.ng, r.max[0], a], ['Đọc', h.doc, r.max[1], b]].filter((x) => x[1] != null), tong: PKMT.tong(a, b), gy: h.gy || '' };
 }
 function mtBox(s) {
   const c = { lop: LOP, level: LEVEL, days: DAYS, buoi: BUOI }, m = mtCua(s), co = window.PKMT && (PKMT.cua(LOP) || PKC.mocks(c).some((n) => n <= BUOI));
-  if (!co || (office && !PKMT.cua(LOP))) return '';
+  if (!co || (office && !PKMT.cua(LOP)) || (PKMT.cua(LOP) && !mtThang(PKMT.cua(LOP).at))) return '';
   const b = el('button', { type: 'button', class: 'btn sm', textContent: office ? 'Xem điểm cả lớp' : PKMT.cua(LOP) ? 'Xem hoặc sửa điểm' : 'Ghi điểm Mock test', on: { click: () => (office ? PKMT.xem(PKMT.cua(LOP)) : PKMT.nhap(c, PKMT.cua(LOP))) } });
   return el('div', { class: 'dd' }, [el('div', { class: 'ddh' }, [el('b', { textContent: 'Mock test' })].concat(m && m.tong != null ? [el('strong', { textContent: 'Tổng ' + m.tong + '%' })] : [])),
     el('p', { textContent: m ? m.rows.map((x) => x[0] + ' ' + x[1] + '/' + x[2] + ' (' + x[3] + '%)').join(' · ') + (m.gy ? '. Gợi ý: ' + m.gy : '') : 'Bé chưa có điểm Mock test.' }), b]);
