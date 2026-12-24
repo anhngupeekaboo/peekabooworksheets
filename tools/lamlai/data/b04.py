@@ -1,4 +1,4 @@
-"""GRF Flyers C (Practise & Pass): phần nghe còn dán ảnh chụp sách → chọn tranh, chấm chữ cái."""
+"""GRF Flyers C: phần nghe còn dán ảnh chụp sách → chọn tranh, chấm chữ cái."""
 P = {}
 D, X = "grf-flyers-c-day%d/bai-5", "img/x-%s.jpg"
 def au(f): return f'<audio controls preload="none" src="audio/{f}.mp3"></audio> '

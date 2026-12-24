@@ -6,6 +6,25 @@
    Đổi qua lại "Cả bài" / "Từng câu" không xoá bài đang làm: nộp cả bài xong vẫn chữa được từng câu. */
 (()=>{
 const h=PK.h,KEY='pk-tungcau',R0=EX.renderPart;let LIVE=null;
+/* ---------- nghe từng câu ----------
+   Mốc thời gian của câu lấy theo thứ tự: file riêng của câu (q.aud), clips-<cấp độ>.json, q.clip, part.segs, dấu mark.ev trong lời nghe. */
+let CL=null;
+const level=(location.pathname.match(/cambridge\/(\w+)/)||[])[1];
+const clips=()=>CL||(CL=fetch('../assets/clips-'+level+'.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})));
+let PL=null;
+const stop=()=>{if(PL)PL.end()};
+function listen(au,seg,btn){
+ if(PL){const same=PL.btn===btn;PL.end();if(same)return}
+ document.querySelectorAll('audio').forEach(a=>{if(!a.paused)a.pause()});
+ const [s,e]=seg||[0,1e9];let ready=false;
+ const seek=()=>{au.currentTime=s;ready=true};
+ const tick=()=>{if(ready&&(au.currentTime>=e||au.currentTime<s-1.5))end()};
+ const end=()=>{if(PL!==me)return;PL=null;au.removeEventListener('timeupdate',tick);au.removeEventListener('ended',end);au.removeEventListener('pause',paused);au.removeEventListener('loadedmetadata',seek);if(!au.paused)au.pause();btn.classList.remove('on')};
+ const paused=()=>{if(ready&&!au.seeking)end()};
+ const me=PL={au,seg,btn,end};btn.classList.add('on');
+ if(au.readyState>0)seek();else au.addEventListener('loadedmetadata',seek,{once:true});
+ au.addEventListener('timeupdate',tick);au.addEventListener('ended',end);au.addEventListener('pause',paused);
+ const p=au.play();p&&p.catch(()=>{end();PK.toast('Chưa phát được, bấm lại nhé')})}
 const teacher=()=>EX.isTeacher&&EX.isTeacher();
 
 EX.renderPart=async(V,part,mount,mode)=>{
@@ -40,9 +59,17 @@ function setup(part,r){
  const sw=h('div',{class:'tqsw pk-tonly',role:'group','aria-label':'Cách chữa bài'},h('button',{type:'button','aria-pressed':'true'},'📄 Cả bài'),h('button',{type:'button','aria-pressed':'false'},'🎯 Từng câu'));
  const nums=h('div',{class:'tqn'},...I.map((it,i)=>h('button',{type:'button','aria-label':'Câu '+no[i],onclick:()=>go(i)},String(no[i]))));
  const B=(s,f,c)=>{const b=h('button',{type:'button',class:c||''},s);b.onclick=f;return b};
- const bk=B('✔ Kiểm tra',()=>check(),'y'),ba=B('💡 Đáp án',()=>show()),br=B('↺ Làm lại câu này',()=>redo()),bl=B('🔊 Nghe đoạn này',()=>{const a=card.querySelector('.rub audio');if(a&&Q[cur].clip)EX.playClip(a,Q[cur].clip)}),
-  bs=B('📜 Lời nghe',()=>script()),bn=B('Câu sau ▶',()=>go(cur+1));
- const bar=h('div',{class:'tqbar'},nums,h('div',{class:'tqb'},bk,ba,br,bl,bs,bn));
+ const bk=B('✔ Kiểm tra',()=>check(),'y'),ba=B('💡 Đáp án',()=>show()),br=B('↺ Làm lại câu này',()=>redo()),bl=B('',()=>{const c=clipOf(cur);c&&listen(c.au,c.seg,bl)},'l'),
+  bs=B('📜',()=>script()),bn=B('Câu sau ▶',()=>go(cur+1),'nx'),bn2=B('▶',()=>go(cur+1),'nx2');
+ bs.append(h('span',{class:'tqw'},' Lời nghe'));bn2.setAttribute('aria-label','Câu sau');bs.setAttribute('aria-label','Lời nghe');
+ let SG=null;
+ const clipOf=i=>{const n=no[i],b=boxes.find(x=>x.contains(el[i]))||el[i],own=b!==card&&b.querySelector('.kclip audio');
+  if(Q[i].aud&&own)return {au:own,seg:null};
+  const au=card.querySelector('.rub audio');if(!au||!SG)return null;
+  const m=card.querySelector('mark.ev[data-t0][data-q="'+n+'"]');
+  const seg=SG[n]||Q[i].clip||(part.segs||{})[n]||(m&&[+m.dataset.t0,+m.dataset.t1]);return seg?{au,seg}:null};
+ if(part.audio)clips().then(c=>{const k=String([].concat(part.audio)[0]).split('/').pop().replace(/\.\w+$/,'');SG=c[k]||{};if(on)paint()});
+ const bar=h('div',{class:'tqbar'},h('div',{class:'tqr'},nums,bn2),h('div',{class:'tqb'},bl,bk,ba,br,bs,bn));
  const ex=h('div',{class:'tqex','aria-live':'polite'});
 
  const fbs=()=>[...card.querySelectorAll('.fb')];
@@ -61,8 +88,8 @@ function setup(part,r){
   if(one)card.querySelectorAll('.qa.ex0').forEach(e=>e.classList.add('tqhide'));
   [...nums.children].forEach((b,i)=>{b.className=st[i]+(i===cur?' on':'')});
   const d=I[cur].locked&&fbOf[cur]&&!fbOf[cur].hidden||st[cur]==='see'||(st[cur]&&!fbOf[cur]);
-  bk.hidden=!!st[cur];ba.hidden=!!d;br.hidden=!st[cur];bn.hidden=cur===N-1;
-  bl.hidden=!(Q[cur].clip&&card.querySelector('.rub audio'));bs.hidden=!card.querySelector('.tscript');
+  bk.hidden=!!st[cur];ba.hidden=!!d;br.hidden=!st[cur];bn.hidden=bn2.hidden=cur===N-1;
+  bl.hidden=!clipOf(cur);bl.replaceChildren('🔊 Nghe',h('span',{class:'tqw'},' câu '+no[cur]));bl.setAttribute('aria-label','Nghe câu '+no[cur]);bs.hidden=!card.querySelector('.tscript');
   card.querySelectorAll('mark[data-q]').forEach(m=>m.classList.toggle('tqm',!!st[cur]&&m.dataset.q===String(no[cur])));
   card.querySelectorAll('mark.flev').forEach(m=>m.classList.toggle('tqm',m.dataset.n===String(no[cur])));
   card.classList.toggle('tqdone',!!st[cur]);
@@ -90,7 +117,7 @@ function setup(part,r){
   const e=hl[cur];if(!e){if(!first)return;home();return}
   const R=area(e);if(R.top<top||R.bottom>innerHeight-10)window.scrollBy(0,R.top-top-(R.height>innerHeight-top?0:(innerHeight-top-R.height)/3));
   if(st[cur]&&f&&!f.hidden&&!ex.firstChild){const F=f.getBoundingClientRect();if(F.bottom>innerHeight-10)window.scrollBy(0,Math.min(F.bottom-innerHeight+14,F.top-top))}}
- function go(i){cur=Math.max(0,Math.min(N-1,i));paint();nums.children[cur].scrollIntoView({block:'nearest',inline:'center'});see(true)}
+ function go(i){if(i!==cur)stop();cur=Math.max(0,Math.min(N-1,i));paint();nums.children[cur].scrollIntoView({block:'nearest',inline:'center'});see(true)}
  function finish(res){const it=I[cur];it.lock(true);it.reveal();st[cur]=res;
   /* ô trống trong bài hiện luôn đáp án đúng */
   const g=gapOf[cur],v=g&&g.querySelector('.gv');if(v&&res!=='ok'){const a=[].concat(Q[cur].answer)[0],was=v.textContent.trim();v.replaceChildren(...(res==='bad'?[h('s',{},was),' ']:[]),h('b',{class:'tqk'},a))}
@@ -119,14 +146,14 @@ function setup(part,r){
    card.querySelectorAll('.ch:not(.words)').forEach(c=>{const b=[...c.children];if(b.length>1&&b.length<5&&b.every(x=>x.textContent.trim().length>1&&!/^(yes|no|true|false|right|wrong)$/i.test(x.textContent.trim())&&!x.classList.contains('sw')&&!x.querySelector('img,i,b')))c.classList.add('tqabc')});
    I.forEach((it,i)=>{fbOf[i]=fbOf[i]||findFb(i);st[i]=it.locked?(it.ok?'ok':st[i]==='see'?'see':'bad'):''});
    const k=st.findIndex(s=>s!=='ok');cur=k<0?0:k;dispatchEvent(new Event('resize'));paint();if(!quiet)see(true)}
-  else{back();ex.remove();bar.remove();EX.wantGap&&EX.wantGap(card,null);card.querySelectorAll('.tqon,.tqdim,.tqhide,.tqm').forEach(e=>e.classList.remove('tqon','tqdim','tqhide','tqm'))}}
+  else{stop();back();ex.remove();bar.remove();EX.wantGap&&EX.wantGap(card,null);card.querySelectorAll('.tqon,.tqdim,.tqhide,.tqm').forEach(e=>e.classList.remove('tqon','tqdim','tqhide','tqm'))}}
  sw.children[0].onclick=()=>{sessionStorage.removeItem(KEY);set(false)};
  sw.children[1].onclick=()=>{sessionStorage.setItem(KEY,'1');set(true)};
  /* chạm vào câu nào thì thanh nút theo câu đó */
- card.addEventListener('pointerdown',e=>{if(!on||e.target.closest('.tqbar,.flchip,.k5chip'))return;const i=I.findIndex((it,k)=>[hl[k],mate[k]].some(x=>x&&x.contains(e.target)));if(i>=0&&i!==cur){cur=i;paint()}},true);
+ card.addEventListener('pointerdown',e=>{if(!on||e.target.closest('.tqbar,.flchip,.k5chip'))return;const i=I.findIndex((it,k)=>[hl[k],mate[k]].some(x=>x&&x.contains(e.target)));if(i>=0&&i!==cur){stop();cur=i;paint()}},true);
  /* có khung từ: chạm vào chỗ trống chỉ để chọn chỗ, không mở bảng chọn */
  card.addEventListener('click',e=>{const b=e.target.closest('.czbtn');if(on&&b&&!b._flFilling&&!b._drop&&card.querySelector('.czbank .flchip')&&!card.classList.contains('picking')){e.preventDefault();e.stopImmediatePropagation()}},true);
- LIVE={card,on:()=>on,check:()=>st[cur]?go(cur+1):check(),go:d=>go(cur+d),I,st,no,goto:go,show,redo,set,one,shared,el,hl,mate,fbOf,cur:()=>cur};
+ LIVE={card,on:()=>on,check:()=>st[cur]?go(cur+1):check(),go:d=>go(cur+d),I,st,no,goto:go,show,redo,set,clipOf,one,shared,el,hl,mate,fbOf,cur:()=>cur};
  EX.tungCau=LIVE;
  /* EX.printBar gắn sau khi renderPart xong */
  setTimeout(()=>{const p=card.querySelector('.pbar');if(!p)return;p.append(sw);if(teacher()&&sessionStorage.getItem(KEY))set(true,true)},0)}

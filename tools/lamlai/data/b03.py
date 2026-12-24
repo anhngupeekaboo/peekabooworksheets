@@ -1,4 +1,4 @@
-"""Movers C Day 16 (Practise & Pass Practice Test, Listening) và Flyers C Day 25 (Fantastic Flyers PT, Listening).
+"""Movers C Day 16 (Practice Test, Listening) và Flyers C Day 25 (Practice Test, Listening).
    Flyers C Day 25: chỉ thêm phần A, giữ nguyên bài dictation sẵn có của trang."""
 import b02 as L
 from b02 import segs, letters, T
@@ -14,11 +14,11 @@ def pick(path, sg, ex, qs):
         {"mcq": [[q, *[("*" if i == a else "") + o for i, o in enumerate(opts)], "~" + e] for q, a, opts, e in qs], "imgs": [[T % f"q{i}{x}" for x in "abc"] for i in range(1, 6)]})
 def pins(box, m): return [[k, round(100 * (x - box[0]) / (box[2] - box[0]), 1), round(100 * (y - box[1]) / (box[3] - box[1]), 1)] for k, (x, y) in m.items()]
 
-bx = (22, 418, 2240, 2112)
-who(M % 2, segs(), pins(bx, {"A": (480, 1270), "B": (1040, 1195), "C": (1225, 1010), "D": (160, 1390), "E": (1905, 1165), "F": (2100, 1165), "G": (1700, 1490), "H": (1330, 1655), "I": (2010, 1585)}), pins(bx, {"the teacher": (440, 2080)}),
+bx = (937, 1072, 1763, 1690)
+who(M % 2, segs(), pins(bx, {"A": (1150, 1300), "B": (1412, 1314), "C": (1022, 1262), "D": (1290, 1206), "E": (1575, 1322), "F": (1692, 1322)}), pins(bx, {"the teacher": (1150, 1676)}),
     "The woman wearing a pink sweater and a green skirt → <b>the teacher</b>", [
- ("Sally", "F", "Hai bạn gái đang cười và nhảy, Sally mặc <b>green trousers and pink shoes</b>."), ("Paul", "C", "“Who’s the boy <b>sitting under the tree</b>? – That’s Paul.”"), ("Fred", "D", "“He’s <b>carrying a ball</b>.”"),
- ("Peter", "G", "“The boy who’s <b>eating a sandwich</b>… wearing an <b>orange T-shirt</b>.”"), ("Mary", "H", "“Wearing a <b>blue T-shirt</b>. She’s got long, straight brown hair”, đang ăn táo.")])
+ ("Sally", "A", "Hai bạn gái đang cười và nhảy, Sally mặc <b>green trousers and pink shoes</b>."), ("Paul", "C", "“Who’s the boy <b>sitting under the tree</b>? – That’s Paul.”"), ("Fred", "D", "“He’s <b>carrying a ball</b>.”"),
+ ("Peter", "E", "“The boy who’s <b>eating a sandwich</b>… wearing an <b>orange T-shirt</b>.”"), ("Mary", "F", "“Wearing a <b>blue T-shirt</b>. She’s got long, straight brown hair”, đang ăn táo.")])
 add(M % 3, {"rub": "<b>Part 2.</b> Listen and write <b>one word or a number</b>."}, segs(), {"pics": [[T % "p2", "Fred is writing an email about his birthday party."]]}, {"h": "Fred’s birthday party"}, {"ex": "When: <b>Saturday</b>"}, {"rows": [
  "Where: {{Green~~“Capital G-R-E-E-N”: <b>Green</b> Park.}} Park", "The weather: {{sunny~~“It was <b>sunny</b>.”}}", "How many children: {{six|6~~Three boys, two girls and me: “That’s <b>six</b> people.”}}",
  "Activities: eating cake and playing {{football~~“We ate cake and we played <b>football</b>.”}}", "Favourite present: a {{DVD~~“A <b>DVD</b> of my favourite film.”}}"]})

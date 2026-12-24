@@ -9,7 +9,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE / "data"))
 sys.dont_write_bytecode = True
 TOK = re.compile(r"\{\{([\s\S]+?)\}\}|\[\[([\s\S]+?)\]\]|\(\(([\s\S]+?)\)\)")
-VER = 5
+VER = 6
 
 def pages():
     out = {}
@@ -88,7 +88,7 @@ LIVE.page(document.getElementById('m'),@data);
 def dump(bl): return json.dumps(bl, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 def shell(name, bl, n, s):
-    """Trang Collins: dựng khung mới, giữ tên bài và tiêu đề cũ."""
+    """Trang Movers: dựng khung mới, giữ tên bài và tiêu đề cũ."""
     k = name[-1]; d = name.split("/")[0]
     if "LIVE.page" in s:
         pill = re.search(r'ws-pill">([^<]*)<', s)[1]
@@ -97,8 +97,10 @@ def shell(name, bl, n, s):
     title, h1 = re.search(r"<title>([^<]*)<", s)[1], re.search(r"<h1>([^<]*)</h1>", s)[1]
     home = " · ".join(pill.split(" · ")[:2]); head = re.sub(r"^Bài \d+ – (Dictation )?", "", h1)
     nav = '<nav class="nav">' + (f'<a href="../bai-{int(k)-1}/">← Bài {int(k)-1}</a>') + (f'<a href="../bai-{int(k)+1}/">Bài {int(k)+1} →</a>' if (ROOT / d / f"bai-{int(k)+1}").exists() else '<a href="../">🏠 Về trang Day</a>') + "</nav>"
-    data = dump(bl)
-    if d.startswith("movers-b3"): data = data.replace("../tranh/", f"../../movers-c-day{int(d[-2:]) + 8}/tranh/")
+    from tranh_b import moi
+    day = int(d[-2:]) + (8 if d.startswith("movers-b3") else 0)
+    data = re.sub(r"\.\./tranh/([\w-]+)\.jpg", lambda m: f"../{moi(day, m[1])}.jpg", dump(bl))
+    if d.startswith("movers-b3"): data = re.sub(r"\.\./(tranh|img)/", rf"../../movers-c-day{day}/\1/", data)
     if d.startswith("movers-b3"): d = f"movers-c-day{int(d[-2:]) + 8}"
     dic = DICT.get(f"{d[-2:]}-{k}")
     partb = '<section class="card wide"><h2><span class="tag">Phần B</span> Dictation</h2><div id="d"></div></section>\n' if dic else ""
@@ -177,36 +179,47 @@ def tranh_b(day=None):
         for (p, w), boxes in m.items():
             im = Image.open(base / (f"{p}.jpg" if "/" in str(p) else f"img/{p}.jpg" if isinstance(p, str) else f"img/p{p}.jpg")).convert("RGB"); k = im.width / w
             for f, b in boxes.items():
-                c = im.crop([round(x * k) for x in b]); z = 2 if d not in (16,) and f != "p5" or d in (21, 23, 25) else (1400 / c.width if f == "p5" else min(1, 1400 / c.width)); c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS).save(o / f"{f}.jpg", quality=86)
+                c = im.crop([round(x * k) for x in b]); z = 1400 / c.width if f == "p5" else 2 if d == 125 else min(1, 1400 / c.width); c.resize((round(c.width * z), round(c.height * z)), Image.LANCZOS).save(o / f"{f}.jpg", quality=86)
+
+def _vung(g, spec, k, ten=""):
+    """Vùng tô của một vật: đa giác, hoặc loang từ các điểm tới nét vẽ."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    o = spec if isinstance(spec, dict) else {"pts": spec}; pts = o["pts"]; thr = o.get("thr", 190)
+    mask = Image.new("L", g.size, 0)
+    if isinstance(pts[0], list):
+        for poly in pts: ImageDraw.Draw(mask).polygon([(x * k, y * k) for x, y in poly], fill=255)
+        return mask
+    line = g.point(lambda v: 0 if v < thr else 255).filter(ImageFilter.MinFilter(3))
+    for pt in [(round(x * k), round(y * k)) for x, y in pts]:
+        if line.getpixel(pt) != 255:  # lỡ rơi vào nét vẽ: lấy điểm trống gần nhất
+            pt = min(((pt[0] + a, pt[1] + b) for a in range(-14, 15) for b in range(-14, 15) if line.getpixel((pt[0] + a, pt[1] + b)) == 255), key=lambda q: (q[0] - pt[0]) ** 2 + (q[1] - pt[1]) ** 2, default=pt)
+        f = line.copy(); ImageDraw.floodfill(f, pt, 128)
+        part = f.point(lambda v: 255 if v == 128 else 0); area = part.histogram()[255]
+        if area > 260000 * g.width * g.height / 1.86e6: print("tràn", ten, pt, area); continue
+        mask = ImageChops.lighter(mask, part)
+    mask = mask.filter(ImageFilter.MaxFilter(5))
+    if o.get("holes"):
+        f = mask.copy(); ImageDraw.floodfill(f, (0, 0), 128); mask = f.point(lambda v: 0 if v == 128 else 255)
+    return mask
 
 def to_mau():
     """Bản đồ vùng tô màu: mỗi vật một số trong p5map.png; ghi điểm bấm thử vào tomau.json."""
-    from PIL import Image, ImageChops, ImageDraw, ImageFilter
-    from tranh_b import TO
+    from PIL import Image, ImageChops
+    from tranh_b import TO, P5, RONG, MAU
     at = {}
     for d, m in TO.items():
-        o = ROOT / THU.get(d, f"movers-c-day{d}") / "tranh"
-        g = Image.open(o / "p5.jpg").convert("L"); k = g.width / {16: 1382, 125: 2084}.get(d, g.width); line = g.point(lambda v: 0 if v < 190 else 255).filter(ImageFilter.MinFilter(3))
+        base = ROOT / THU.get(d, f"movers-c-day{d}"); o = base / "tranh"; o.mkdir(exist_ok=True)
+        if d in P5:  # tranh nét đen: tô sẵn vật ở câu ví dụ
+            im = Image.open(base / (P5[d] + ".jpg")).convert("RGB"); g = im.convert("L")
+            im.paste(ImageChops.multiply(im, Image.new("RGB", im.size, MAU[d][1])), (0, 0), _vung(g, MAU[d][0], g.width / RONG[d], f"{d} ví dụ")); im.save(o / "p5.jpg", quality=88)
+        g = Image.open(o / "p5.jpg").convert("L"); k = g.width / RONG[d]
         out = Image.new("L", g.size, 0); at[d] = {}
         for i, (name, spec) in enumerate(m.items(), 1):
-            mask = Image.new("L", g.size, 0)
-            if k != 1: spec = [(round(x * k), round(y * k)) for x, y in spec]
-            if isinstance(spec[0], list):
-                for poly in spec: ImageDraw.Draw(mask).polygon(poly, fill=255)
-            else:
-                for pt in spec:
-                    if line.getpixel(pt) != 255:  # lỡ rơi vào nét vẽ: lấy điểm trống gần nhất
-                        pt = min(((pt[0] + a, pt[1] + b) for a in range(-14, 15) for b in range(-14, 15) if line.getpixel((pt[0] + a, pt[1] + b)) == 255), key=lambda q: (q[0] - pt[0]) ** 2 + (q[1] - pt[1]) ** 2, default=pt)
-                    if line.getpixel(pt) != 255: print("điểm trên nét", d, name, pt); continue
-                    f = line.copy(); ImageDraw.floodfill(f, pt, 128)
-                    part = f.point(lambda v: 255 if v == 128 else 0); area = part.histogram()[255]
-                    if area > 260000: print("tràn", d, name, pt, area); continue
-                    mask = ImageChops.lighter(mask, part)
-                mask = mask.filter(ImageFilter.MaxFilter(5))
-            out.paste(i, (0, 0), ImageChops.multiply(mask, out.point(lambda v: 0 if v else 255)))
+            out.paste(i, (0, 0), ImageChops.multiply(_vung(g, spec, k, f"{d} {name}"), out.point(lambda v: 0 if v else 255)))
         px = out.load(); W, H = g.size
         for i, name in enumerate(m, 1):
             pts = [(x, y) for y in range(4, H - 4, 3) for x in range(4, W - 4, 3) if all(px[x + a, y + b] == i for a in (-4, 0, 4) for b in (-4, 0, 4))]
+            if not pts: print("trống", d, name); continue
             cx, cy = (sum(p[j] for p in pts) / len(pts) for j in (0, 1)); x, y = min(pts, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2)
             at[d][name] = [round(100 * x / W, 2), round(100 * y / H, 2)]
         out.save(o / "p5map.png", optimize=True)

@@ -1,4 +1,4 @@
-"""Collins Movers Test 1–3, Listening: Movers C Day 21, 23, 25 và Movers B3 Day 13, 15, 17.
+"""Movers Test 1–3, Listening: Movers C Day 21, 23, 25 và Movers B3 Day 13, 15, 17.
    Phần A làm đúng dạng đề; phần B (dict.json) là bài nghe chép chính tả cũ."""
 P = {}
 def add(day, n, *bl): P[f"movers-c-day{day}/bai-{n}"] = P[f"movers-b3-day{day - 8}/bai-{n}"] = list(bl)
@@ -25,17 +25,17 @@ def part5(day, ex, at, want, wq):
     add(day, 6, {"rub": "<b>Part 5.</b> Listen. Tap a colour, then tap the picture. Then write one word."}, segs(), {"ex": ex},
         {"paint": T % "p5", "zones": "../tranh/p5map.png", "at": at, "want": want}, {"rows": [wq]})
 
-part1(21, [["A", 24.5, 31], ["B", 46, 31], ["C", 54.5, 31], ["D", 6.5, 52], ["E", 23, 52.5], ["F", 41, 53], ["G", 63, 69], ["H", 80.5, 53.5]], [["Vicky", 50, 97]],
+part1(21, [["A", 5.9, 28.9], ["B", 45.6, 19.5], ["C", 62.9, 28.9], ["D", 78.4, 22.2], ["E", 92.8, 30.1], ["F", 43.9, 60.8]], [["Vicky", 26.5, 18.4]],
       "The girl drawing a house on the board → <b>Vicky</b>",
-      [("Nick", "H", "“He’s the boy who’s <b>painting a picture</b>… It’s a dolphin.”"), ("Sally", "B", "“The one with the longer hair who’s <b>wearing a sweater</b>”, đang chơi máy tính."),
-       ("Bill", "D", "“He’s next to the cupboard and he’s <b>reading a book</b>… he’s laughing.”"), ("Alex", "A", "“That boy with brown hair who’s <b>looking out of the window</b>.”"),
-       ("Tom", "G", "“That boy who’s <b>sitting under the desk</b>… eating an apple.”")])
-part1(23, [["A", 14, 24], ["B", 59.5, 6.5], ["C", 93.5, 8.5], ["D", 48, 28.5], ["E", 59, 32], ["F", 21, 60.5], ["G", 41.5, 57.5], ["H", 78, 69]], [["Mary", 32, 3]],
+      [("Nick", "B", "“He’s the boy who’s <b>painting a picture</b>… It’s a dolphin.”"), ("Sally", "C", "“The one with the longer hair who’s <b>wearing a sweater</b>”, đang chơi máy tính."),
+       ("Bill", "E", "“He’s next to the cupboard and he’s <b>reading a book</b>… he’s laughing.”"), ("Alex", "D", "“That boy with brown hair who’s <b>looking out of the window</b>.”"),
+       ("Tom", "F", "“That boy who’s <b>sitting under the desk</b>… eating an apple.”")])
+part1(23, [["A", 30.0, 15.0], ["B", 58.3, 16.2], ["C", 89.8, 12.3], ["D", 38.2, 48.8], ["E", 50.0, 50.6], ["F", 70.2, 54.5], ["G", 88.7, 59.0], ["H", 15.2, 75.1]], [["Mary", 16.6, 6.9]],
       "The girl playing basketball → <b>Mary</b>",
       [("Peter", "G", "“He’s wearing a <b>green T-shirt</b>. He’s got short black hair.”"), ("Ben", "F", "Bạn chơi bóng đá <b>mặc quần đỏ</b> (red trousers)."),
        ("Sue", "B", "“She’s playing tennis. She’s the tallest girl”, mặc <b>pink skirt</b>."), ("Anna", "H", "“That girl who’s <b>sitting under the tree</b>.”"),
        ("Kim", "D", "“The girl with the shorter hair”, đội <b>purple hat</b>, xem bóng rổ.")])
-part1(25, [["A", 22, 38], ["B", 53, 20.5], ["C", 74.5, 28], ["D", 86, 32], ["E", 37, 53.5], ["F", 17, 68.5], ["G", 89, 58.5]], [["May", 35, 3]],
+part1(25, [["A", 31.8, 7.0], ["B", 40.8, 26.2], ["C", 87.6, 24.4], ["D", 93.2, 17.2], ["E", 9.4, 40.4], ["F", 43.8, 63.9], ["G", 60.1, 32.3]], [["May", 83.9, 38.5]],
       "The woman giving food to the chickens → <b>May</b>",
       [("Tom", "B", "“He’s wearing a <b>green scarf</b>… carrying lots of bottles of milk.”"), ("Jane", "E", "“The girl with the <b>long blonde curly hair</b> who’s playing with the puppies.”"),
        ("Fred", "G", "“The boy who’s wearing the <b>red coat</b>”, đang chỉ vào đàn cừu."), ("Bill", "A", "Bạn đang <b>climbing the tree</b>, tóc nâu xoăn."),
@@ -86,4 +86,4 @@ part5(21, "the man who’s fishing → <b>red trousers</b>", AT[21], [["boy1", "
 part5(23, "the clock → <b>pink</b>", AT[23], [["coat1", "green", "Áo khoác của bạn gái <b>cao hơn</b> (the taller girl)."], ["dog1", "brown", "Chú chó ngồi <b>dưới ghế</b> (under the chair)."],
  ["dress", "orange", "Váy của cô tóc dài thẳng <b>đang nghe nhạc</b>."], ["flower", "yellow", "<b>Bông hoa</b> trên mũ của cô đang đọc sách."]], "Write this word on the man’s <b>big bag</b>: {{bag~~“Can you write the word ‘<b>bag</b>’ on it?”}}")
 part5(25, "the girl who’s eating the soup → <b>green sweater</b>", AT[25], [["lamp1", "yellow", "Cây đèn <b>cạnh kệ sách</b> (next to the bookcase)."], ["truck1", "blue", "Chiếc xe tải <b>to hơn</b> (the bigger one)."],
- ["pine", "grey", "Trái <b>pineapple</b> (khóm) trong tô trái cây."], ["dress1", "purple", "Váy của bạn gái <b>tóc dài thẳng</b> đang xem TV."]], "Write this word on the wall, under the <b>bottom picture</b>: {{sun~~“Can you write the word ‘<b>sun</b>’ on the wall under the picture?”}}")
+ ["pine", "grey", "Trái <b>pineapple</b> (khóm) trong tô trái cây."], ["dress1", "purple", "Đồ của bạn gái <b>tóc dài thẳng</b> đang xem TV."]], "Write this word on the wall, under the <b>bottom picture</b>: {{sun~~“Can you write the word ‘<b>sun</b>’ on the wall under the picture?”}}")

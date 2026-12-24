@@ -1,4 +1,4 @@
-"""Collins Movers Test 1–3, Reading & Writing: Movers C Day 22, 24, 26 và Movers B3 Day 14, 16, 18"""
+"""Movers Test 1–3, Reading & Writing: Movers C Day 22, 24, 26 và Movers B3 Day 14, 16, 18"""
 P = {}
 def add(day, b3, n, bl): P[f"movers-c-day{day}/bai-{n}"] = bl; P[f"movers-b3-day{b3}/bai-{n}"] = bl
 T = "../tranh/%s.jpg"
@@ -68,10 +68,10 @@ add(22, 14, 6, [
  {"rub": "<b>Part 6.</b> " + P6},
  {"split": [[{"p": top("p6", "A picture of a park")}], [
   {"ex": "There are four children in the <b>park</b>. · How many dogs are there? <b>two</b>"},
-  {"rows": ["The boy who is wearing a scarf is eating a {{burger|hamburger|sandwich~~Bạn trai quàng khăn đang ăn <b>burger</b>.}}.", "There are six ducks in the {{lake|water|pond~~Sáu con vịt bơi trong <b>lake</b> (hồ).}}.",
+  {"rows": ["The boy who is wearing a scarf is eating a {{cake|burger|hamburger|sandwich|cupcake|muffin|bread|bun~~Bạn trai quàng khăn đang ăn <b>cake</b>.}}.", "There are six ducks in the {{lake|water|pond~~Sáu con vịt bơi trong <b>lake</b> (hồ).}}.",
    "What is the man with the grey moustache doing?<br>{{He’s reading a book.|He is reading a book|reading a book|He’s reading|He is reading|reading|sitting|He’s sitting on a bench|He is sitting on a bench~~Hỏi “doing” nên trả lời bằng <b>is + V-ing</b>.}}",
    "What colour are the girls’ kites?<br>{{They’re red and yellow.|They are red and yellow|red and yellow|yellow and red|They are yellow and red|They’re yellow and red|red and orange|They are red and orange|They’re red and orange~~Một con diều đỏ, một con diều vàng: <b>red and yellow</b>.}}"]},
-  {"free": 2, "t": "Now write two sentences about the picture.", "s": ["There are two brown dogs on the path.", "The old man is sitting on a bench."]}]]},
+  {"free": 2, "t": "Now write two sentences about the picture.", "s": ["There are two brown dogs on the grass.", "The old man is sitting on a bench."]}]]},
 ])
 
 # ---------- Test 2 ----------
@@ -126,7 +126,7 @@ add(24, 16, 6, [
   {"rows": ["The woman who has got glasses is wearing a red {{dress~~Cô đeo kính mặc <b>red dress</b> (váy đầm đỏ).}}.", "The biggest bird is eating a {{sandwich|cake|piece of cake|piece of bread~~Con chim to nhất ngậm một miếng <b>sandwich</b>.}}.",
    "What is the girl in the blue dress doing?<br>{{She’s pointing at the bird.|She is pointing at the bird|She’s pointing at the birds|She is pointing at the birds|She’s pointing at a bird|She is pointing at a bird|pointing at the bird|pointing at the birds|pointing at a bird|She’s pointing|She is pointing|pointing|She’s pointing to the birds|She is pointing to the birds|She’s standing|She is standing~~<b>point at</b> = chỉ tay vào. Hỏi “doing” nên trả lời bằng is + V-ing.}}",
    "What food have they got in their picnic?<br>{{They’ve got sandwiches and cake.|They have got sandwiches and cake|They have sandwiches and cake|sandwiches and cake|sandwiches and cakes|cake and sandwiches|cakes and sandwiches|They have got sandwiches and cakes|They’ve got sandwiches and cakes|They have got cake and sandwiches|They’ve got cake and sandwiches~~Trên tấm trải có <b>sandwiches</b> và <b>cake</b>.}}"]},
-  {"free": 2, "t": "Now write two sentences about the picture.", "s": ["There are red apples in the tree.", "The little girl is sitting next to the basket."]}]]},
+  {"free": 2, "t": "Now write two sentences about the picture.", "s": ["There are red apples in the tree.", "The little girl is eating a sandwich."]}]]},
 ])
 
 # ---------- Test 3 ----------
@@ -178,5 +178,5 @@ add(26, 18, 6, [
   {"rows": ["The smallest boy is holding a {{helicopter|toy helicopter|toy~~Bạn nhỏ nhất cầm một chiếc <b>helicopter</b> (trực thăng) đồ chơi.}}.", "The woman with long brown hair is giving the baby a bottle of {{milk~~Em bé uống <b>milk</b> (sữa).}}.",
    "How many boys are there behind the woman with the baby?<br>{{There are three boys.|There are three|three|three boys|3|There are 3 boys|3 boys|There are 3~~Có <b>ba</b> bạn trai đứng phía sau.}}",
    "What’s the tallest boy doing?<br>{{He’s eating a banana.|He is eating a banana|eating a banana|He’s eating|He is eating|eating|a banana~~Bạn cao nhất đang ăn chuối. Hỏi “doing” nên trả lời bằng <b>is + V-ing</b>.}}"]},
-  {"free": 2, "t": "Now write two sentences about the picture.", "s": ["The woman in the pink jacket is listening to music.", "There are two buses at the bus station."]}]]},
+  {"free": 2, "t": "Now write two sentences about the picture.", "s": ["The woman in the pink jacket is talking on the phone.", "There are two buses at the bus station."]}]]},
 ])
