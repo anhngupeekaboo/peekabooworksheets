@@ -4,6 +4,7 @@
 (function () {
   var T = {
     HOAI: ['Ms. Hoai', 'Ms. Hoai'],
+    GIANG: ['Ms. Giang', 'Ms. Giang'],
     QUYNH: ['Truc Quynh TA', 'Quynh TA'],
     'V.ANH': ['Van Anh TA', 'V.Anh TA'],
     VY: ['Tuong Vy TA', 'Vy TA'],

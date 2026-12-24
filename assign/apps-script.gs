@@ -533,6 +533,10 @@ function doPost(e) {
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
   if (d.type === 'pnx_save') return json_(pnxSave_(d));
   if (d.type === 'center') return json_(center_(d));
+  if (d.type === 'phu') return json_(phu_(d));
+  if (d.type === 'luong_luu') return json_(luongLuu_(d));
+  if (d.type === 'chi') return json_(chi_(d));
+  if (d.type === 'chi_save') return json_(chiSave_(d));
   if (d.type === 'hs_card') return json_(hsCard_(d));
   if (d.type === 'hs_move') return json_(hsMove_(d));
   if (d.type === 'hs_off') return json_(hsOff_(d));
@@ -1379,7 +1383,7 @@ function center_(d) {
     if (r[6]) gvs.push({ ten: r[6], buoi: admin ? money_(r[7]) : '' });
     if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
   });
-  var out = { ok: true, v: 7, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  var out = { ok: true, v: 8, role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
   if (admin) {
     var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
     /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
@@ -1387,9 +1391,9 @@ function center_(d) {
       return { t: r[0], ngay: dmy_(r[1]), ca: r[2], lop: r[3], cd: r[4], buoi: r[5], gv: r[6], ss: +r[7] || 0, vang: +r[8] || 0,
         bonus: money_(r[9]), ct: money_(r[10]), ta: r[12], note: r[13] };
     }).filter(function (x) { return x.ngay && x.ngay.slice(0, 7) >= from; });
-    /* Thu: KHOAN THU A–G; Chi: KHOAN CHI A–E */
+    /* Thu: KHOAN THU A–G; Chi: KHOAN CHI A–G, có nhóm */
     var thu = rowsOf_(ss, 'KHOAN THU', 7, 2).map(function (r) { return { ngay: dmy_(r[0]), nguoi: r[1], id: r[2], nd: r[3], phai: money_(r[4]), da: money_(r[5]), hd: r[6] }; }).filter(function (x) { return x.ngay; });
-    var chi = rowsOf_(ss, 'KHOAN CHI', 5, 2).map(function (r) { return { ngay: dmy_(r[0]), nd: r[1], tien: money_(r[2]), nguoi: r[3], note: r[4] }; }).filter(function (x) { return x.ngay; });
+    var chi = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_).filter(function (x) { return x.ngay; });
     var mon = {};
     thu.forEach(function (x) { var m = mon[x.ngay.slice(0, 7)] || (mon[x.ngay.slice(0, 7)] = { thu: 0, chi: 0 }); m.thu += x.da; });
     chi.forEach(function (x) { var m = mon[x.ngay.slice(0, 7)] || (mon[x.ngay.slice(0, 7)] = { thu: 0, chi: 0 }); m.chi += x.tien; });
@@ -1398,6 +1402,141 @@ function center_(d) {
     out.chi = chi.filter(function (x) { return x.ngay.slice(0, 7) >= from; });
   }
   return out;
+}
+
+/* ===== 💸 Chi phí (Dashboard, Office): đọc và ghi tab KHOAN CHI =====
+   A–E giữ đúng như file đang dùng (ngày, nội dung, số tiền, người nhận, ghi chú); thêm F = nhóm, G = người nhập cho khoản ghi trên web.
+   H–J của tab có bảng lương tạm nên không bao giờ xoá cả dòng, chỉ xoá trắng A–G.
+   Khoản cũ chưa có nhóm thì tự xếp theo nội dung. Nhóm có kin = 1 (lương, ứng lợi nhuận) chỉ trả về khi đúng mã Doanh thu. */
+var CHI_TAB = 'KHOAN CHI', CHI_LOG = '💸 Nhật ký chi phí', CHI_LUONG = 'Lương, thưởng', CHI_VON = 'Ứng lợi nhuận', CHI_KHAC = 'Khác';
+var CHI_NHOM = [
+  { ten: CHI_LUONG, ic: '👛', kin: 1, re: '^luong\\b|\\bluong (thang|thoi gian|co|gv|giao vien|nhan vien|nv|ta|ms)\\b|\\btien luong\\b|\\b(tien|phi) thuong\\b|^thuong\\b|\\bthuong (tet|le|gv|giao vien|nhan vien)\\b' },
+  { ten: CHI_VON, ic: '🏦', kin: 1, re: 'loi nhuan|rut von|ung von' },
+  { ten: 'Hoàn học phí', ic: '↩️', re: 'hoan (tra )?hoc phi|hoan phi thi|thoi tien' },
+  { ten: 'BHXH, thuế, dịch vụ', ic: '🧾', re: 'bhxh|bao hiem|\\bthue\\b|ke toan|chu k[iy] so|dich vu|con dau|ngan hang|bao cao|suc khoe|nvsp|tap huan' },
+  { ten: 'Phần mềm, quảng cáo', ic: '📣', re: 'zalo|canva|google|\\bfb\\b|facebook|phan mem|excel|tai khoan|tienganh|prepare|kids a-z|content|to roi|bang hieu|quang cao|hashtag|gia han' },
+  { ten: 'Học sinh, sự kiện', ic: '🎁', re: '\\bqua\\b|nuoc uong|nuoc hoc sinh|nuoc loc|mua nuoc|do choi|\\bbanh\\b|bong bong|noel|trung thu|halloween|trang tri|decal|backdrop|\\bhbd\\b|\\bly (nhua|nuoc)|^coc |binh nuoc|gau bong|\\bchao\\b|the +hoc sinh|in bang|dong phuc|tien ao|ao thun|tu thien|\\brcv\\b|cau lac bo|sticker|capybara' },
+  { ten: 'Sách, tài liệu, photo', ic: '📚', re: 'sach|tai lieu|photo|fahasa|phonics|scan' },
+  { ten: 'Mặt bằng, điện nước', ic: '🏠', re: 'tien nha|\\bdien\\b|tien nuoc|\\brac\\b|\\bmang\\b|internet|bao ve|\\bsim\\b|cuoc|ve sinh|lau san' },
+  { ten: 'Văn phòng phẩm, thiết bị', ic: '🖨', re: 'giay|\\bmuc\\b|\\bbut\\b|\\bviet\\b|nam cham|van phong pham|hdmi|\\bmay (in|tinh|lanh)|\\bmic|\\bke\\b|tien ban\\b|khoa\\b|\\bsac\\b|tivi|\\bcam\\b|\\bpin\\b|lap dat|do dung|\\bkhan\\b|bi thu|hop luu tru|got but|dau doc|\\bsua\\b' },
+  { ten: CHI_KHAC, ic: '📦', re: '' }];
+function chiFold_(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/\s+/g, ' ').trim(); }
+/* họ viết đủ dấu, để "ĐỒ dùng", "PHẦN mềm", "HỖ trợ" không bị nhầm là họ Đỗ, Phan, Hồ */
+var CHI_HO = ' nguyễn trần lê phạm hoàng huỳnh phan vũ võ đặng bùi đỗ hồ ngô dương lý văn mai đàm đinh trịnh trương cao lưu tạ châu hà lâm tô kiều thái lương quách đoàn tống lục la nghiêm hứa triệu ';
+/* file ghi lương nhiều tháng chỉ bằng họ tên người nhận: "Nguyễn Thị A" */
+function chiTenNguoi_(nd) {
+  var s = String(nd || '').normalize('NFC').replace(/\s+/g, ' ').trim(), w = s.split(' '), ho = w[0].toLowerCase(), khongDau = !/đ/i.test(s) && s.normalize('NFD') === s;
+  return w.length >= 3 && w.length <= 5 && /^[^\d()\/,.+-]+$/.test(s) && (khongDau ? chiFold_(CHI_HO) : CHI_HO.trim()).split(' ').indexOf(ho) >= 0 && w.every(function (x) { return x.charAt(0) !== x.charAt(0).toLowerCase(); });
+}
+function chiNhom_(nd, nguoi, note, luu) {
+  luu = String(luu || '').trim(); if (CHI_NHOM.some(function (n) { return n.ten === luu; })) return luu;
+  var hop = function (n, s) { return n.re && new RegExp(n.re).test(chiFold_(s)); }, L = CHI_NHOM[0], i;
+  if (hop(L, nd) || hop(L, nguoi) || hop(L, note)) return CHI_LUONG;
+  if (chiTenNguoi_(nd) && !/van phong pham/.test(chiFold_(nd))) return CHI_LUONG;
+  for (i = 1; i < CHI_NHOM.length; i++) if (hop(CHI_NHOM[i], nd)) return CHI_NHOM[i].ten;
+  if (!String(nd || '').trim()) for (i = 1; i < CHI_NHOM.length; i++) if (hop(CHI_NHOM[i], chiFold_(note).replace(/tai khoan (ms|co) \S+|(cong ty|cty) giao duc \S+ chuyen tien/g, ''))) return CHI_NHOM[i].ten;
+  return CHI_KHAC;
+}
+function chiKin_(ten) { return CHI_NHOM.some(function (n) { return n.ten === ten && n.kin; }); }
+function chiRow_(r, i) { return { row: i + 2, ngay: dmy_(r[0].replace(/\/+/g, '/')), nd: r[1].trim(), tien: money_(r[2]), nguoi: r[3].trim(), note: r[4].trim(), nhom: chiNhom_(r[1], r[3], r[4], r[5]), nhap: r[6].trim() }; }
+/* { role, fin } hoặc { loi: câu trả lời } */
+function chiQuyen_(d) {
+  var err = thuStaff_(d); if (err) return { loi: { ok: false, error: err } };
+  if (d.pin == null || d.pin === '') return { fin: false };
+  var e2 = auth_({ gv: 'Doanh thu', pw: d.pin }); return e2 ? { loi: { ok: false, pinError: e2 } } : { fin: true };
+}
+function chiDoc_(ss, fin) {
+  var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM'); var nay = ymd_(new Date());
+  var A = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_).filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
+  return { ok: true, fin: fin, nay: nay, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
+    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }),
+    vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
+}
+function chi_(d) { var q = chiQuyen_(d); if (q.loi) return q.loi; var o = chiDoc_(SpreadsheetApp.openById(DSHS_ID), q.fin); o.role = CENTER_ROLES[clean_(d.gv, 60)]; return o; }
+/* viec: them | sua | xoa. Sửa, xoá: dòng phải còn đúng như lúc người dùng nhìn thấy (d.cu), không thì không ghi */
+function chiSave_(d) {
+  var q = chiQuyen_(d); if (q.loi) return q.loi;
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName(CHI_TAB); if (!sh) return { ok: false, error: 'Không thấy tab ' + CHI_TAB + '.' };
+    var ng = nguoiSua_(d, ss); if (ng.error) return { ok: false, error: ng.error };
+    var viec = d.viec, rows = rowsOf_(ss, CHI_TAB, 7, 2), cu = null, m = d.moi || {}, at;
+    if (viec === 'sua' || viec === 'xoa') {
+      var c = d.cu || {}, r = rows[Math.floor(+d.row || 0) - 2]; cu = r && chiRow_(r, +d.row - 2); at = +d.row;
+      if (!cu || cu.ngay !== c.ngay || cu.nd !== c.nd || cu.tien !== c.tien || cu.nguoi !== c.nguoi || cu.note !== c.note || (!q.fin && chiKin_(cu.nhom))) return { ok: false, error: 'Khoản này vừa thay đổi trong file. Tải lại mục Chi phí rồi thử lại nhé.' };
+    } else if (viec !== 'them') return { ok: false, error: 'Không rõ việc cần làm.' };
+    if (viec !== 'xoa') {
+      var ngay = day_(m.ngay), tien = amount_(m.tien), nd = clean_(m.nd, 160).trim(), nguoi = clean_(m.nguoi, 80).trim(), note = clean_(m.note, 200).trim(), nhom = CHI_NHOM.filter(function (n) { return n.ten === m.nhom && (q.fin || !n.kin); })[0];
+      if (!ngay || m.ngay < '2025-01-01' || m.ngay > ymd_(new Date())) return { ok: false, error: 'Ngày chi chưa đúng.' };
+      if (!(tien > 0)) return { ok: false, error: 'Số tiền chưa đúng.' };
+      if (!nd) return { ok: false, error: 'Chưa ghi nội dung chi.' };
+      if (!nhom) return { ok: false, error: 'Chưa chọn nhóm chi.' };
+      if (viec === 'them') {
+        if (!d.force && rows.some(function (r, i) { var x = chiRow_(r, i); return x.ngay === m.ngay && x.tien === tien && chiFold_(x.nd) === chiFold_(nd) && (q.fin || !chiKin_(x.nhom)); })) return { ok: false, ask: 'Ngày này đã có khoản "' + nd + '" ' + vnd_(tien) + ' rồi. Vẫn ghi thêm?' };
+        at = lastFilled_(rows, [0, 1, 2, 3, 4, 5, 6]) + 1; if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 100);
+        if (at > 2) sh.getRange(at - 1, 1, 1, 7).copyTo(sh.getRange(at, 1, 1, 7), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+      }
+      if (!sh.getRange(1, 6).getDisplayValue()) sh.getRange(1, 6, 1, 2).setValues([['Nhóm', 'Người nhập']]);
+      sh.getRange(at, 1).setNumberFormat('d/m/yyyy'); sh.getRange(at, 3).setNumberFormat('#,##0 "đ"');
+      sh.getRange(at, 1, 1, 7).setValues([[ngay, nd, tien, nguoi, note, nhom.ten, viec === 'them' ? ng.ten : cu.nhap || ng.ten]]);
+    } else sh.getRange(at, 1, 1, 7).clearContent();
+    var act = SpreadsheetApp.getActiveSpreadsheet(), log = act.getSheetByName(CHI_LOG), tom = function (x) { return x ? [x.ngay.split('-').reverse().join('/'), x.nd, vnd_(x.tien), x.nguoi, x.note, x.nhom].filter(Boolean).join(' · ') : ''; };
+    if (!log) { log = act.insertSheet(CHI_LOG, act.getNumSheets()); log.getRange(1, 1, 1, 7).setValues([['Lúc', 'Tài khoản', 'Người', 'Việc', 'Dòng KHOAN CHI', 'Trước', 'Sau']]).setFontWeight('bold').setBackground('#FFDF5A'); log.setFrozenRows(1); }
+    log.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60), ng.ten, { them: 'Thêm', sua: 'Sửa', xoa: 'Xoá' }[viec], at, tom(cu), viec === 'xoa' ? '' : tom({ ngay: m.ngay, nd: nd, tien: tien, nguoi: nguoi, note: note, nhom: nhom.ten })]);
+    SpreadsheetApp.flush(); var o = chiDoc_(ss, q.fin); o.role = CENTER_ROLES[clean_(d.gv, 60)]; return o;
+  } finally { lock.releaseLock(); }
+}
+
+/* ===== 📄 File phụ: bản sao khoản thu, khoản chi, bảng lương sang một Google Sheets riêng của trung tâm =====
+   File QUAN LY TRUNG TAM vẫn là bản chính. Tab KHOAN THU, KHOAN CHI ở file phụ được viết lại nguyên tab từ bản chính, kể cả khoản nhập tay trong file.
+   Trên GitHub để PHU_DAU = null vì kho code này ai cũng xem được; mã file nằm trong bản dán, ghi vào Script Properties một lần. */
+var PHU_DAU = null, LUONG_TAB = 'BANG LUONG', LUONG_COT = ['Tháng', 'Họ tên', 'Vai trò', 'Số buổi', 'Giờ văn phòng', 'Lương dạy', 'Lương trợ giảng', 'Lương văn phòng / cố định', 'Bonus', 'Cộng / trừ khác', 'Tổng thực lãnh', 'Lưu lúc'];
+function phuId_() { var P = PropertiesService.getScriptProperties(), id = P.getProperty('FILE_PHU'); if (PHU_DAU && id !== PHU_DAU) { P.setProperty('FILE_PHU', PHU_DAU); id = PHU_DAU; } return id; }
+function phuChu_(s) { s = String(s == null ? '' : s).trim(); return /^[=+\-@]/.test(s) ? "'" + s : s; }
+/* ghi cả tab: tiêu đề + rows, xoá phần thừa bên dưới. dang = { số cột: định dạng } */
+function phuGhi_(book, ten, cot, rows, dang) {
+  var sh = book.getSheetByName(ten) || book.insertSheet(ten, book.getNumSheets()), can = rows.length + 1, cu = sh.getLastRow(), w = cot.length;
+  if (sh.getMaxRows() < can) sh.insertRowsAfter(sh.getMaxRows(), can - sh.getMaxRows() + 200);
+  sh.getRange(1, 1, 1, w).setValues([cot]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1);
+  if (rows.length) { Object.keys(dang).forEach(function (c) { sh.getRange(2, +c, rows.length, 1).setNumberFormat(dang[c]); }); sh.getRange(2, 1, rows.length, w).setValues(rows); }
+  if (cu > can) sh.getRange(can + 1, 1, cu - can, w).clearContent();
+}
+function phuLoi_(e) { console.error(e); return 'Chưa ghi được vào file phụ. Kiểm tra tài khoản chạy Apps Script có quyền sửa file đó.'; }
+/* web gọi ngầm sau khi thu tiền, ghi khoản chi, hoặc mở trang; 10 phút một lần, trừ khi force */
+function phu_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var id = phuId_(), P = PropertiesService.getScriptProperties(), cache = CacheService.getScriptCache(); if (!id) return { ok: true, tat: true };
+  if (!d.force && cache.get('phu')) return { ok: true, luc: P.getProperty('PHU_LUC') || '' };
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(3000)) return { ok: false, error: 'Đang có người ghi, thử lại sau ít giây.' };
+  try {
+    var ss = SpreadsheetApp.openById(DSHS_ID), book = SpreadsheetApp.openById(id), dc = {}, vn = 'd/m/yyyy', dong = '#,##0 "đ"', ngay = function (y, goc) { return day_(y) || phuChu_(goc); };
+    rowsOf_(ss, 'DS HS', 22, 2).forEach(function (r) { if (r[2].trim() && r[21].trim()) dc[r[2].trim()] = r[21]; });
+    var thu = rowsOf_(ss, 'KHOAN THU', 8, 2).filter(function (r) { return r[2].trim() || money_(r[5]); }).map(function (r) { return [ngay(dmy_(r[0]), r[0]), phuChu_(r[2]), phuChu_(dsLop_(r[3])), phuChu_(r[7].trim() || dc[r[2].trim()]), money_(r[4]), money_(r[5]), phuChu_(r[6]), phuChu_(r[1])]; });
+    var chi = rowsOf_(ss, CHI_TAB, 7, 2).map(function (r, i) { return { goc: r[0], x: chiRow_(r, i) }; }).filter(function (o) { return o.x.nd || o.x.tien; }).map(function (o) { var x = o.x; return [ngay(x.ngay, o.goc), phuChu_(x.nd), x.tien, x.nhom, phuChu_(x.nguoi), phuChu_(x.note), phuChu_(x.nhap)]; });
+    phuGhi_(book, 'KHOAN THU', ['Ngày', 'Tên học sinh', 'Lớp', 'Địa chỉ', 'Phải thu', 'Đã thu', 'Số HĐ', 'Người nộp'], thu, { 1: vn, 5: dong, 6: dong });
+    phuGhi_(book, 'KHOAN CHI', ['Ngày', 'Nội dung', 'Số tiền', 'Nhóm', 'Người nhận', 'Ghi chú', 'Người nhập'], chi, { 1: vn, 3: dong });
+    var luc = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'); P.setProperty('PHU_LUC', luc); cache.put('phu', '1', 600); return { ok: true, luc: luc, thu: thu.length, chi: chi.length };
+  } catch (e) { return { ok: false, error: phuLoi_(e) }; } finally { lock.releaseLock(); }
+}
+/* bảng lương của một tháng do web tính xong gửi lên (cần mã Doanh thu); lưu lại tháng nào thì thay tháng đó, tháng khác giữ nguyên */
+function luongLuu_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var e2 = auth_({ gv: 'Doanh thu', pw: d.pin }); if (e2) return { ok: false, pinError: e2 };
+  var m = String(d.thang || '').match(/^(20\d\d)-(0[1-9]|1[0-2])$/), R = d.rows; if (!m || !Array.isArray(R) || !R.length || R.length > 100) return { ok: false, error: 'Bảng lương chưa đúng.' };
+  var so = function (v) { return typeof v === 'number' && isFinite(v) && Math.abs(v) < 1e9; };
+  if (R.some(function (r) { return !Array.isArray(r) || r.length !== 10 || !r.slice(2).every(so) || Math.abs(r[4] + r[5] + r[6] + r[7] + r[8] - r[9]) > 1; })) return { ok: false, error: 'Bảng lương chưa đúng.' };
+  var t = +m[2] + '/' + m[1], luc = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), moi = R.map(function (r) { return [t, clean_(r[0], 80), clean_(r[1], 60)].concat(r.slice(2), [luc]); });
+  var ghi = function (book) {
+    var sh = book.getSheetByName(LUONG_TAB), n = sh ? sh.getLastRow() - 1 : 0, cu = n > 0 ? sh.getRange(2, 1, n, LUONG_COT.length).getDisplayValues().filter(function (r) { return r[0] && r[0] !== t; }).map(function (r) { return r.map(function (v, i) { return i === 4 ? +v.replace(',', '.') || 0 : i > 2 && i < 11 ? money_(v) : v; }); }) : [];
+    var k = function (r) { var a = r[0].split('/'); return +a[1] * 12 + +a[0]; }, dang = { 1: '@', 5: '0.##', 12: '@' }; for (var c = 6; c <= 11; c++) dang[c] = '#,##0 "đ"';
+    phuGhi_(book, LUONG_TAB, LUONG_COT, cu.concat(moi).sort(function (a, b) { return k(a) - k(b); }), dang);
+  };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    ghi(SpreadsheetApp.openById(DSHS_ID)); var id = phuId_(), loi = '';
+    if (id) try { ghi(SpreadsheetApp.openById(id)); } catch (e) { loi = phuLoi_(e); }
+    return { ok: true, luc: luc, n: moi.length, phu: !!id && !loi, phuLoi: loi };
+  } finally { lock.releaseLock(); }
 }
 
 /* ===== Trang chi tiết bé trên Dashboard: bài tập, phiếu nhận xét, Chuyển lớp, Nghỉ học / Học lại =====
@@ -2087,6 +2226,8 @@ function luong_(d) {
 /* mức lương tháng ghi sẵn một lần khi dán code, vd { ma: '2026-12a', thang: '2026-12', muc: { HOAI: <số tiền> } }.
    Trên GitHub để null vì kho code này ai cũng xem được. Đã ghi rồi thì thôi, sau đó sửa ngay trong mục Tính lương. */
 var LUONG_DAU = null;
+/* người hưởng lương tháng cố định mà không có tên trong lịch làm việc văn phòng: hiện thêm một dòng từ tháng bắt đầu có mức lương */
+var LUONG_NGOAI = ['MS GIANG'];
 function lvDau_(P) {
   if (!LUONG_DAU || P.getProperty('LUONG_DAU') === LUONG_DAU.ma) return;
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -2149,16 +2290,19 @@ function luongVp_(d) {
   if (vm) { lich.ca = vm.ca.map(iso); lich.loi = vm.loi.map(iso); }
   if (!lich.ten.length) return { ok: false, error: 'Chưa có lịch làm việc văn phòng tháng ' + (+ym[2]) + '/' + ym[1] + '.' };
   var P = PropertiesService.getScriptProperties(), muc; lvDau_(P);
+  var ngoai = LUONG_NGOAI.filter(function (n) { return !lich.ten.some(function (t) { return lvKhoa_(t) === lvKhoa_(n); }); });
   if (d.dat) {
-    var ai = lich.ten.filter(function (n) { return n === d.dat.ten; })[0], so = Number(d.dat.muc);
+    var ai = lich.ten.concat(ngoai).filter(function (n) { return n === d.dat.ten; })[0], so = Number(d.dat.muc);
     if (!ai || !(so === 0 || (so >= 1e6 && so <= 1e8))) return { ok: false, error: 'Mức lương tháng phải từ 1 triệu đến 100 triệu, hoặc 0 để tính theo giờ.' };
     var lock = LockService.getScriptLock(); lock.waitLock(10000);
     try { muc = JSON.parse(P.getProperty('LUONG_VP') || '{}'); var k = lvKhoa_(ai); (muc[k] = muc[k] || {})[ym[0]] = Math.round(so); P.setProperty('LUONG_VP', JSON.stringify(muc)); } finally { lock.releaseLock(); }
   } else muc = JSON.parse(P.getProperty('LUONG_VP') || '{}');
+  ngoai = ngoai.filter(function (n) { return Object.keys(muc[lvKhoa_(n)] || {}).some(function (m) { return m <= ym[0]; }); }); lich.ten = lich.ten.concat(ngoai);
   var gia = {}; rowsOf_(SpreadsheetApp.openById(DSHS_ID), 'SETTING', 11, 2).forEach(function (r) { if (r[9]) gia[lvKhoa_(r[9])] = money_(r[10]); });
   var day = SpreadsheetApp.openById(SCHED_ID), nam = (day.getName().match(/20\d\d/) || [])[0], t = day.getSheetByName('THANG ' + (+ym[2]) + '.' + ym[1]) || ((!nam || nam === ym[1]) && day.getSheetByName('THANG ' + (+ym[2])));
   var homNay = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   var out = lvCalc_(lich, gia, muc, t ? lgSessions_(t.getDataRange().getDisplayValues(), +ym[1], +ym[2]) : [], ym[0], homNay);
+  out.ds.forEach(function (o) { if (ngoai.indexOf(o.ten) >= 0) o.ngoai = true; });
   out.ok = true; out.thang = ym[0]; out.homNay = homNay; return out;
 }
 
