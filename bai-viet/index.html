@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Bài viết đã chữa · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<link rel="stylesheet" href="../theme/cam.css?v=6">
+<style>body{background:#FFF9E3}.bv{max-width:720px;margin:0 auto;padding:18px 16px 40px;font:600 17px/1.6 Nunito,system-ui,sans-serif;color:#22264A}.bv h1{font:800 27px/1.25 "Baloo 2",Nunito,sans-serif;color:#32469D;margin:0}.bv .d{display:flex;align-items:center;gap:14px}.bv .d img{width:92px;height:auto;flex:none}.bv p{margin:4px 0}.bv .go{display:inline-block;background:#FFD204;color:#22264A;font-weight:800;border-radius:14px;padding:12px 20px;text-decoration:none}</style></head><body>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a></div></header>
+<main class="bv"><div class="d"><img src="../theme/boo/cheer.png" alt=""><div><h1 id="t">Bài viết của em</h1><p id="s" role="status">Đang tải bài…</p></div></div><div id="b"></div></main>
+<script src="../assign/viet.js?v=1"></script>
+<script>
+(function () {
+  var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  var id = new URLSearchParams(location.search).get('b') || '', t = document.getElementById('t'), s = document.getElementById('s'), b = document.getElementById('b');
+  PKViet.post(EP, { type: 'bv_xem', ids: [id] }).then(function (j) {
+    var x = (j.items || [])[0];
+    if (!x) { s.textContent = 'Không tìm thấy bài này. Nhờ giáo viên gửi lại link giúp mình nhé.'; return; }
+    if (!x.xong) { s.textContent = 'Giáo viên chưa chữa xong bài này. Em quay lại sau nhé.'; return; }
+    t.textContent = 'Bài viết của ' + x.be; s.textContent = x.bai; b.append(PKViet.bai(x));
+    if (/^https:\/\/anhngupeekaboo\.github\.io\//.test(x.url)) { var a = document.createElement('a'); a.className = 'go'; a.href = x.url; a.textContent = 'Mở lại đề bài'; b.append(a); }
+  }, function () { s.textContent = 'Chưa kết nối được. Em tải lại trang sau ít phút nhé.'; });
+})();
+</script></body></html>
