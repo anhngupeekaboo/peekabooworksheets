@@ -78,7 +78,7 @@
     var hd = el('div', { hidden: '' }); wb.append(hd);   /* ❓ Hướng dẫn: office/huong-dan.js vẽ */
     function goHd() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('hd'); PKHD.mount(hd, 'tong'); scrollTo(0, 0); }
     var de = el('div', { hidden: '' }); wb.append(de);   /* 📝 Đề Mock test, Placement Test: speaking-test/placement.js vẽ */
-    function goDe() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('de'); PKPlace.mount(de); scrollTo(0, 0); }
+    function goDe() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('de'); PKPlace.mount(de, EP, u, p); scrollTo(0, 0); }
     var tl = el('div', { hidden: '' }); wb.append(tl);   /* 📚 Tài liệu giảng dạy: office/tailieu.js vẽ */
     function goTl() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('tl'); PKTL.mount(tl); scrollTo(0, 0); }
     function goKq() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('kq'); PKKq.mount(kq, { classes: (list && list.classes) || [], EP: EP, u: u, p: p }); scrollTo(0, 0); }
