@@ -25,7 +25,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="../assign/pw.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=29"></script><script src="../assign/teach.js?v=9"></script><script src="../assign/shell.js?v=8"></script><script src="board.js?v=2"></script>
 <script src="../office/pnx.js?v=2"></script>
 <script src="ten-vp.js?v=2"></script><script src="chiphi.js?v=3"></script><script src="phieu-ve.js?v=3"></script><script src="phieu.js?v=4"></script><script src="center.js?v=19"></script><script src="vinhdanh.js?v=1"></script><script src="mock.js?v=1"></script><script src="phudao.js?v=2"></script>
-<script src="../assign/viet.js?v=1"></script><script src="baiviet.js?v=1"></script><script src="kq.js?v=4"></script><script src="../speaking-test/placement.js?v=1"></script><script src="huong-dan.js?v=10"></script>
+<script src="../assign/viet.js?v=1"></script><script src="baiviet.js?v=1"></script><script src="kq.js?v=4"></script><script src="../speaking-test/placement.js?v=2"></script><script src="huong-dan.js?v=10"></script>
 <script src="lich-core.js?v=3"></script><script src="lich.js?v=4"></script><script src="lichvp.js?v=1"></script><script src="chonca.js?v=2"></script><script src="inlich.js?v=3"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
@@ -52,7 +52,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   /* 4 mục: ✍️ Bài viết của học sinh, các lớp / 📅 Lịch dạy (sửa ngay trên web) / 🕘 Lịch văn phòng (chỉ xem) */
   function tabs(u, p) {
     var wb = app.querySelector('.wr.body'), list = wb.lastChild, h1 = app.querySelector('h1'), M = [['Các lớp', 'All ', 'classes', null], ['📅 Lịch dạy', 'Teaching ', 'schedule', window.PKLich], ['🕘 Lịch văn phòng', 'Office ', 'schedule', window.PKLichVP],
-      ['✍️ Bài viết', 'Student ', 'writing', { mount: function (r, EP, u, p) { PKBV.mount(r, { EP: EP, u: u, p: p }); } }], ['🎤 Placement Test', 'Placement ', 'test', window.PKPlace]];
+      ['✍️ Bài viết', 'Student ', 'writing', { mount: function (r, EP, u, p) { PKBV.mount(r, { EP: EP, u: u, p: p }); } }], [PKPlace.TEN, 'Test ', 'papers', window.PKPlace]];
     var ds = M.map(function (x) { return x[3] ? el('div', { hidden: '' }) : list; });
     var bs = M.map(function (x, i) {
       var b = el('button', { class: 'pill', type: 'button', 'aria-pressed': String(!i) }, [x[0]]);
@@ -62,19 +62,13 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       };
       return b;
     });
-    wb.firstChild.prepend(el('div', { class: 'flt', role: 'group', 'aria-label': 'Mục', style: 'margin:0 auto 0 0' }, bs)); wb.firstChild.style.alignItems = 'flex-start'; [].forEach.call(wb.firstChild.querySelectorAll('.pill'), function (b) { b.style.whiteSpace = 'nowrap'; b.style.flexShrink = 0; }); wb.append(ds[1], ds[2], ds[3]);
+    wb.firstChild.prepend(el('div', { class: 'flt', role: 'group', 'aria-label': 'Mục', style: 'margin:0 auto 0 0' }, bs)); wb.firstChild.style.alignItems = 'flex-start'; [].forEach.call(wb.firstChild.querySelectorAll('.pill'), function (b) { b.style.whiteSpace = 'nowrap'; b.style.flexShrink = 0; }); wb.append(ds[1], ds[2], ds[3], ds[4]);
     PKBV.open = function (id) { bs[3].click(); PKBV.mount(ds[3], { EP: EP, u: u, p: p, mo: id }); scrollTo(0, 0); };
   }
   function out() { sessionStorage.removeItem(OF); sessionStorage.removeItem(TK); }
   function slugOf(c) { return String(c.lop).toUpperCase().replace(/(\b[A-D])\d+\b.*$/, '$1').trim().toLowerCase().replace(/\s+/g, '-'); }
   function clsName(c) { return c.lop + (c.days ? ' · ' + c.days : ''); }
 
-  /* đề Mock test trên web (văn phòng, tổng): giáo viên đã có link từng đề trong lesson plan */
-  function mock() {
-    var B = [['Starters', 'starters'], ['Movers', 'movers'], ['Flyers', 'flyers'], ['KET', 'ket'], ['KET Compact', 'ket-compact'], ['PET', 'pet']];
-    return el('div', { class: 'mock', style: 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px' }, [el('h2', { style: 'margin:0 8px 0 0;font-size:24px' }, ['📝 Mock tests'])].concat(B.map(function (b) {
-      return el('a', { class: 'pill', href: '../cambridge/bank/' + b[1] + '/', target: '_blank', rel: 'noopener' }, [b[0]]); })));
-  }
   function show(j, days) {
     var all = j.classes, teachers = j.teachers.filter(function (t) { return all.some(function (c) { return c.gv === t; }); });
     if (all.some(function (c) { return teachers.indexOf(c.gv) < 0; })) teachers.push('');

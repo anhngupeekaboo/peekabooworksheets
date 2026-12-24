@@ -34,7 +34,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="../office/huong-dan.js?v=10"></script>
 <script src="../office/baocao.js?v=3"></script>
 <script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script>
-<script src="../speaking-test/placement.js?v=1"></script><script src="dash.js?v=37"></script>
+<script src="../speaking-test/placement.js?v=2"></script><script src="dash.js?v=38"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -73,12 +73,6 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   function slugOf(c) { return String(c.lop).toUpperCase().replace(/(\b[A-D])\d+\b.*$/, '$1').trim().toLowerCase().replace(/\s+/g, '-'); }
   function clsName(c) { return c.lop + (c.days ? ' · ' + c.days : ''); }
 
-  /* đề Mock test trên web (văn phòng, tổng): giáo viên đã có link từng đề trong lesson plan */
-  function mock() {
-    var B = [['Starters', 'starters'], ['Movers', 'movers'], ['Flyers', 'flyers'], ['KET', 'ket'], ['KET Compact', 'ket-compact'], ['PET', 'pet']];
-    return el('div', { class: 'mock', style: 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px' }, [el('h2', { style: 'margin:0 8px 0 0;font-size:24px' }, ['📝 Mock tests'])].concat(B.map(function (b) {
-      return el('a', { class: 'pill', href: '../cambridge/bank/' + b[1] + '/', target: '_blank', rel: 'noopener' }, [b[0]]); })));
-  }
   function show(j, days) {
     var all = j.classes, teachers = j.teachers.filter(function (t) { return all.some(function (c) { return c.gv === t; }); });
     if (all.some(function (c) { return teachers.indexOf(c.gv) < 0; })) teachers.push('');
@@ -88,7 +82,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr' }, [
         el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Peekaboo Center']), el('h1', {}, ['Peekaboo ', el('span', {}, ['Dashboard'])])]),
         el('img', { class: 'boo', src: '../theme/boo/center.png', alt: '', width: 200, height: 171 })])]),
-      el('div', { class: 'wr body' }, [mock(), window.PKPlace ? PKPlace.box('../speaking-test/') : null, el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
+      el('div', { class: 'wr body' }, [el('div', { class: 'hd2' }, [el('h2', {}, [teachers.filter(Boolean).length + ' teachers · ' + all.filter(function (c) { return !PKC.isEnded(c); }).length + ' classes']), bye]), flt,
         list]));
     function pick(t) {
       Array.prototype.forEach.call(flt.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === (t == null ? '*' : t))); });
