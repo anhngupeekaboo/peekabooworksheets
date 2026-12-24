@@ -44,7 +44,7 @@
     fr = document.createElement('iframe'); fr.title = 'Peekaboo'; fr.allow = 'fullscreen; autoplay; microphone; camera; clipboard-read; clipboard-write'; fr.src = url;
     box = document.createElement('div'); box.className = 'pks'; box.append(bar, fr); document.body.append(box); document.documentElement.classList.add('pks-on');
   }
-  /* văn phòng, Dashboard: đang xem Cambridge practice / Self-study thì có nút in poster, mã QR (giaovien/cls.js) */
+  /* văn phòng, Dashboard: đang xem Exam practice / Self-study thì có nút in poster, mã QR (giaovien/cls.js) */
   var shr = null, shrAt = null;
   function poster(p) {
     if (shrAt === p && (!shr || shr.isConnected)) return;

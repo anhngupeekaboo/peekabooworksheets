@@ -89,11 +89,11 @@
     function goPd(s) { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('pd'); PKPD.page(pdv, s); scrollTo(0, 0); }
     PKPD.open = function (id) { PKPD.focus(id); goPd(); };
     var MENU = [['home', '🏠 Tổng quan'], ['lich', '📅 Lịch dạy'], ['vp', '🕘 Lịch văn phòng'], ['pd', '🎟 Phụ đạo'], ['kq', '📊 Kết quả'], ['bv', '✍️ Bài viết'], ['bc', '📋 Báo cáo GV'], ['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['Lớp & giao bài', '🏫 Lớp & giao bài'], ['Thu học phí', '💰 Thu Học Phí'], ['Chi phí', '💸 Chi phí'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương'], null,
-      ['../lesson-plan/', '📚 Lesson plan'], ['../', '🎓 Cambridge practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['hd', '❓ Hướng dẫn']];
+      ['../lesson-plan/', '📚 Lesson plan'], ['../', '🎓 Exam practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé'], ['../office/', '🏢 Văn phòng'], ['hd', '❓ Hướng dẫn']];
     MENU.forEach(function (m) {
       if (!m) { back.append(el('span', { class: 'sep', 'aria-hidden': 'true' })); return; }
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
-      /* Cambridge practice, Self-study: bấm là hiện QR + poster; nút ← (shell.js bấm hộ) thì mở lại trang */
+      /* Exam practice, Self-study: bấm là hiện QR + poster; nút ← (shell.js bấm hộ) thì mở lại trang */
       b.onclick = function (e) { m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'bc' ? goBc() : m[0] === 'bv' ? goBv() : m[0] === 'pd' ? goPd() : m[0] === 'hd' ? goHd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? (e.isTrusted && PKC.shareTool(m[0].replace('../', ''), function () { frame(m[0]); })) || frame(m[0]) : open(m[0]); };
       back.append(b);
     });
@@ -108,7 +108,7 @@
     function frame(url) {
       home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = false; mark(url);
       Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== url; });
-      if (shr) shr.remove(); shr = PKC.shareBtn(url.replace('../', '')); if (shr) { shr.className = 'pill solid pd-share'; fwrap.prepend(shr); }   /* Cambridge practice, Self-study: in poster, mã QR */
+      if (shr) shr.remove(); shr = PKC.shareBtn(url.replace('../', '')); if (shr) { shr.className = 'pill solid pd-share'; fwrap.prepend(shr); }   /* Exam practice, Self-study: in poster, mã QR */
       if (!frames[url]) { frames[url] = el('iframe', { src: url, title: url }); fwrap.append(frames[url]); }
       scrollTo(0, 0);
     }

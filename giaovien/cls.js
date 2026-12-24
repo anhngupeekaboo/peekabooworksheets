@@ -120,7 +120,7 @@
   /* Luyện Cambridge + Góc tự học ở nhà. share = true: thêm copy link, mã QR, poster (Teaching Map, văn phòng) */
   var ROOT = new URL('../', document.currentScript.src).href, WEB = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
   var STUDY = [
-    { t: 'Cambridge practice', d: 'Starters · Movers · Flyers · KET · PET', p: '', k: 'cambridge', u: 'https://anhngupeekaboo.github.io/peekaboocambridge/' },
+    { t: 'Exam practice', d: 'Starters · Movers · Flyers · KET · PET', p: '', k: 'cambridge', u: 'https://anhngupeekaboo.github.io/peekaboocambridge/' },
     { t: 'Self-study at home', d: 'Razkids · Acellus · Little Fox · TAK12 · Tiếng Anh 123 · Flyer', p: 'goc-tu-hoc/', k: 'tu-hoc' }];
   function copyText(t, b) {
     var old = b.textContent, ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = old; }, 1800); };
@@ -149,9 +149,9 @@
     pr.onclick = function () { printPoster(po); };
     document.body.append(d); d.showModal();
   }
-  /* bấm Cambridge practice / Self-study trên thanh công cụ Office, Dashboard: hiện ngay QR + poster; nút Open (go) mới mở trang */
+  /* bấm Exam practice / Self-study trên thanh công cụ Office, Dashboard: hiện ngay QR + poster; nút Open (go) mới mở trang */
   function shareTool(path, go) { var x = STUDY.filter(function (s) { return s.p === path; })[0]; if (x) shareDialog(x, go); return !!x; }
-  /* nút 🖨 QR & poster cho trang Cambridge practice / Self-study đang mở trong Office, Dashboard; trang khác: null */
+  /* nút 🖨 QR & poster cho trang Exam practice / Self-study đang mở trong Office, Dashboard; trang khác: null */
   function shareBtn(path) {
     var x = STUDY.filter(function (s) { return s.p === String(path).replace(/index\.html$/, ''); })[0]; if (!x) return null;
     var b = el('button', { type: 'button' }, ['🖨 QR & poster']); b.onclick = function () { shareDialog(x); }; return b;

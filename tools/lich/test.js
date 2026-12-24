@@ -181,11 +181,11 @@ ok('đổi tên: học phí, điểm danh, phụ đạo, phiếu, bài tập đi
 });
 /* ---------- vinh danh ---------- */
 ok('vinh danh: ghi 1 lần, giáo viên của lớp được báo, nhắc tới khi bấm Đã chụp, đi theo lớp mới và tên mới', function () {
-  var y = truong(), leo = { ten: 'LÊ MINH (Leo)', lop: LB, row: 4 }, L = { gv: 'Ms. Lan', pw: 'thu' }, q = Object.assign({ type: 'vd_luu', id: 'vdtest00001', nd: 'Cambridge Flyers 15 khiên', ngay: '' }, leo), ds = function (u) { return y.post(Object.assign({ type: 'vd' }, u || L)).vd; };
+  var y = truong(), leo = { ten: 'LÊ MINH (Leo)', lop: LB, row: 4 }, L = { gv: 'Ms. Lan', pw: 'thu' }, q = Object.assign({ type: 'vd_luu', id: 'vdtest00001', nd: 'Flyers 15 khiên', ngay: '' }, leo), ds = function (u) { return y.post(Object.assign({ type: 'vd' }, u || L)).vd; };
   assert.deepEqual(ds(), []); assert.equal(call(y, { type: 'center' }).vd, 1);
   assert.match(y.post(Object.assign({}, q, L)).error, /không xem được/); assert.match(call(y, Object.assign({}, q, { gv: 'Văn phòng' })).error, /người sửa/); assert.match(call(y, Object.assign({}, q, { nd: ' ' })).error, /thành tích/); assert.match(call(y, Object.assign({}, q, { ngay: '1/2' })).error, /Ngày/); assert.match(call(y, Object.assign({}, q, { ten: 'AI ĐÓ' })).error, /vừa thay đổi/);
   var r = call(y, Object.assign({}, q, VPA)); assert(r.ok, r.error); assert(call(y, Object.assign({}, q, VPA)).ok); assert.equal(r.be.length, 1);
-  var a = ds(); assert.equal(a.length, 1); assert.deepEqual([a[0].ten, a[0].nick, a[0].lop, a[0].gv, a[0].nd, a[0].ngay, a[0].ai, a[0].chup, a[0].hoc], ['Lê Minh', 'Leo', 'FLYERS A41', 'Ms. Lan', 'Cambridge Flyers 15 khiên', '', 'Quỳnh', '', 1]);
+  var a = ds(); assert.equal(a.length, 1); assert.deepEqual([a[0].ten, a[0].nick, a[0].lop, a[0].gv, a[0].nd, a[0].ngay, a[0].ai, a[0].chup, a[0].hoc], ['Lê Minh', 'Leo', 'FLYERS A41', 'Ms. Lan', 'Flyers 15 khiên', '', 'Quỳnh', '', 1]);
   assert.equal(y.post(Object.assign({ type: 'alerts' }, L)).vd.length, 1); assert.equal(call(y, { type: 'alerts' }).vd.length, 0); assert.equal(call(y, { type: 'hs_card', ten: leo.ten, lop: LB }).vd.length, 1); assert.equal(call(y, { type: 'hs_card', ten: 'TRẦN BẢO AN (Tom)', lop: LB }).vd.length, 0);
   /* 40 ngày sau chưa ai bấm thì vẫn nhắc */
   y.setNow(Date.parse('2027-01-31T09:00:00+07:00')); Object.keys(y.cache).forEach(function (k) { delete y.cache[k]; }); assert.equal(ds().length, 1);
