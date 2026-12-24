@@ -9,11 +9,11 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE / "data"))
 sys.dont_write_bytecode = True
 TOK = re.compile(r"\{\{([\s\S]+?)\}\}|\[\[([\s\S]+?)\]\]|\(\(([\s\S]+?)\)\)")
-VER = 1
+VER = 3
 
 def pages():
     out = {}
-    for f in sorted((HERE / "data").glob("a*.py")):
+    for f in sorted((HERE / "data").glob("[ab][0-9]*.py")):
         out.update(importlib.import_module(f.stem).P)
     return out
 
@@ -45,21 +45,82 @@ def check(name, bl):
         for q, *o in b.get("mcq", []):
             n += 1; assert o[-1][0] == "~", f"{name}: thiếu giải thích: {q}"
             assert sum(x[0] == "*" for x in o[:-1]) == 1 and len(set(o)) == len(o), f"{name}: {q}"
+        n += len(b.get("want", []))
         n += len(b.get("uj", [])) + len(b.get("order", []))
     close()
     return n
+
+DICT = json.loads((HERE / "data/dict.json").read_text(encoding="utf-8"))
+BOO = {"2": "quiz", "3": "read", "4": "spell", "5": "pirate", "6": "write"}
+SHELL = """<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@title</title>
+<link rel="icon" href="../../theme/boo/movers.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../theme/peek.css?v=1">
+<link rel="stylesheet" href="../../theme/bank.css?v=1">
+<link rel="stylesheet" href="../../theme/ws.css?v=1">
+<link rel="stylesheet" href="../../theme/live.css?v=@ver">
+<script src="../../theme/peek.js?v=1"></script>
+<script src="../../theme/bank.js?v=1"></script>
+<script src="../../theme/live.js?v=@ver"></script>
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">🏠 @home</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
+<div class="page">
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">@pill</span><h1>@h1</h1><p>@n câu · làm trực tiếp trên trang</p></div><img class="ws-boo" src="../../theme/boo/@boo.png" alt=""></div></div></header>
+<main class="wrap">
+<section class="card wide"><h2><span class="tag">@tag</span> @head</h2><div id="m"></div></section>
+@partb@nav
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
+</main></div>
+<script>
+PK.zoom&&PK.zoom();
+LIVE.page(document.getElementById('m'),@data);
+</script>
+@extra<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
+"""
+def dump(bl): return json.dumps(bl, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+def shell(name, bl, n, s):
+    """Trang Collins: dựng khung mới, giữ tên bài và tiêu đề cũ."""
+    k = name[-1]; d = name.split("/")[0]
+    if "LIVE.page" in s:
+        pill = re.search(r'ws-pill">([^<]*)<', s)[1]
+    else:
+        pill = re.search(r"</i>Peekaboo GRF ([^<]*) · Bài \d</span>", s)[1]
+    title, h1 = re.search(r"<title>([^<]*)<", s)[1], re.search(r"<h1>([^<]*)</h1>", s)[1]
+    home = " · ".join(pill.split(" · ")[:2]); head = re.sub(r"^Bài \d+ – (Dictation )?", "", h1)
+    nav = '<nav class="nav">' + (f'<a href="../bai-{int(k)-1}/">← Bài {int(k)-1}</a>') + (f'<a href="../bai-{int(k)+1}/">Bài {int(k)+1} →</a>' if (ROOT / d / f"bai-{int(k)+1}").exists() else '<a href="../">🏠 Về trang Day</a>') + "</nav>"
+    data = dump(bl)
+    if d.startswith("movers-b3"): data = data.replace("../tranh/", f"../../movers-c-day{int(d[-2:]) + 8}/tranh/")
+    if d.startswith("movers-b3"): d = f"movers-c-day{int(d[-2:]) + 8}"
+    dic = DICT.get(f"{d[-2:]}-{k}")
+    partb = '<section class="card wide"><h2><span class="tag">Phần B</span> Dictation</h2><div id="d"></div></section>\n' if dic else ""
+    extra = f'<script src="../../theme/dict.js?v={VER}"></script>\n<script>\nLIVE.dict(document.getElementById(\'d\'),{dump(dic)});\n</script>\n' if dic else ""
+    tag = "Phần A" if dic else f"Bài {k}"
+    v = dict(extra=extra, partb=partb, title=title, ver=VER, home=home, pill=pill, h1=h1, n=n, boo="listen" if dic else BOO[k], tag=tag, head=head, nav=nav, data=data)
+    return re.sub(r"@(title|ver|home|pill|h1|boo|tag|head|nav|data|extra|partb|n(?!\w))", lambda m: str(v[m[1]]), SHELL)
 
 def build(name, bl):
     n = check(name, bl)
     f = ROOT / name / "index.html"
     s = f.read_text(encoding="utf-8")
+    if name.startswith("movers-"):
+        f.write_text(shell(name, bl, n, s), encoding="utf-8")
+        return n
     title = re.search(r"</span> ([^<]*)</h2>", s).group(1)
     s = re.sub(r'<p>[^<]*</p></div><img class="ws-boo"', f'<p>{n} câu · làm trực tiếp trên trang</p></div><img class="ws-boo"', s)
     s = re.sub(r'<section class="card.*?</section>', lambda m: f'<section class="card wide"><h2><span class="tag">Worksheet</span> {title}</h2><div id="m"></div></section>', s, flags=re.S)
     s = re.sub(r'<link rel="stylesheet" href="\.\./assets/ow\.css[^>]*>\n|<script src="\.\./assets/ow\.js[^>]*></script>\n', "", s)
     s = re.sub(r'<(link|script)[^>]*theme/live\.[^>]*>(</script>)?\n', "", s)
     s = s.replace("</head>", f'<link rel="stylesheet" href="../../theme/live.css?v={VER}">\n<script src="../../theme/live.js?v={VER}"></script>\n</head>')
-    data = json.dumps(bl, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = dump(bl)
     s = re.sub(r"<script>\nPK\.zoom.*?</script>", lambda m: "<script>\nPK.zoom&&PK.zoom();\nLIVE.page(document.getElementById('m')," + data + ");\n</script>", s, flags=re.S)
     assert "LIVE.page" in s and "OW." not in s and "/lw/" not in s, name
     f.write_text(s, encoding="utf-8")
@@ -82,6 +143,47 @@ def tranh():
         for k, (src, box) in m.items():
             im = Image.open(ROOT / d / "assets/lw" / (src + ".jpg")).convert("RGB").crop(box)
             im.resize((im.width * 2, im.height * 2), Image.LANCZOS).save(o / f"{k}.jpg", quality=88)
+
+def tranh_b(day=None):
+    from PIL import Image
+    from tranh_b import B
+    for d, m in B.items():
+        if day and d != day: continue
+        o = ROOT / f"movers-c-day{d}" / "tranh"; o.mkdir(exist_ok=True)
+        for (p, w), boxes in m.items():
+            im = Image.open(ROOT / f"movers-c-day{d}/img/p{p}.jpg").convert("RGB"); k = im.width / w
+            for f, b in boxes.items():
+                c = im.crop([round(x * k) for x in b]); c.resize((c.width * 2, c.height * 2), Image.LANCZOS).save(o / f"{f}.jpg", quality=86)
+
+def to_mau():
+    """Bản đồ vùng tô màu: mỗi vật một số trong p5map.png; ghi điểm bấm thử vào tomau.json."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    from tranh_b import TO
+    at = {}
+    for d, m in TO.items():
+        o = ROOT / f"movers-c-day{d}" / "tranh"
+        g = Image.open(o / "p5.jpg").convert("L"); line = g.point(lambda v: 0 if v < 190 else 255).filter(ImageFilter.MinFilter(3))
+        out = Image.new("L", g.size, 0); at[d] = {}
+        for i, (name, spec) in enumerate(m.items(), 1):
+            mask = Image.new("L", g.size, 0)
+            if isinstance(spec[0], list):
+                for poly in spec: ImageDraw.Draw(mask).polygon(poly, fill=255)
+            else:
+                for pt in spec:
+                    if line.getpixel(pt) != 255: print("điểm trên nét", d, name, pt); continue
+                    f = line.copy(); ImageDraw.floodfill(f, pt, 128)
+                    part = f.point(lambda v: 255 if v == 128 else 0); area = part.histogram()[255]
+                    if area > 260000: print("tràn", d, name, pt, area); continue
+                    mask = ImageChops.lighter(mask, part)
+                mask = mask.filter(ImageFilter.MaxFilter(5))
+            out.paste(i, (0, 0), ImageChops.multiply(mask, out.point(lambda v: 0 if v else 255)))
+        px = out.load(); W, H = g.size
+        for i, name in enumerate(m, 1):
+            pts = [(x, y) for y in range(4, H - 4, 3) for x in range(4, W - 4, 3) if all(px[x + a, y + b] == i for a in (-4, 0, 4) for b in (-4, 0, 4))]
+            cx, cy = (sum(p[j] for p in pts) / len(pts) for j in (0, 1)); x, y = min(pts, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2)
+            at[d][name] = [round(100 * x / W, 2), round(100 * y / H, 2)]
+        out.save(o / "p5map.png", optimize=True)
+    (HERE / "data/tomau.json").write_text(json.dumps(at))
 
 # bài nghe giọng máy: file -> (bài, câu dẫn, vai -> giọng)
 GIRL, BOY, WOMAN, GUY = "en-GB-MaisieNeural", "en-US-AnaNeural", "en-GB-SoniaNeural", "en-US-GuyNeural"
@@ -120,7 +222,7 @@ def nghe():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a == ["--tranh"]: tranh()
+    if a == ["--tranh"]: tranh(); tranh_b(); to_mau()
     elif a == ["--nghe"]: nghe()
     else:
         for k, v in pages().items():
