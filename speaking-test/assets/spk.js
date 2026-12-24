@@ -148,7 +148,8 @@
     var st;
     try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
     st.info = st.info || {}; st.mk = st.mk || {}; st.nt = st.nt || {}; st.sc = st.sc || {}; st.cm = st.cm || []; st.sg = st.sg || '';
-    st.test = st.test || 1;
+    var qt = /[?&]t=(\d)/.exec(location.search);
+    st.test = (qt ? +qt[1] : 0) || st.test || 1;
     if (!L.tests || st.test > L.tests) st.test = 1;
     var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
