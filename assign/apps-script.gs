@@ -336,7 +336,51 @@ function pnxList_(d) {
   var due = classList_(45).classes.filter(function (c) { return c.last && c.last < today && !have[c.gv + '|' + c.lop]; }).map(function (c) {
     var han = addDays_(c.last, PNX_DAYS); return { lop: c.lop, gv: c.gv, last: c.last, han: han, late: han < today };
   });
+  pnlRows_().forEach(function (r) {   /* lần nhắc hôm nay, lần báo thiếu gần nhất */
+    due.forEach(function (c) { if (r[2] !== c.lop || r[3] !== c.gv) return; if (r[1] === 'nhac' && r[0].slice(0, 10) === today) c.nhac = r[0]; if (r[1] === 'thieu') c.thieu = r[5]; });
+  });
   return { ok: true, wait: rows.filter(function (x) { return !x.xn; }), due: due, sheet: pnxBook_().getUrl() };
+}
+/* Lời báo cho giáo viên (chuông và Boo ở trang giáo viên), tab "Nhắc phiếu": nhac = tới hạn, thieu = phiếu còn thiếu, nhan = đã ghi nhận */
+var PNL_TAB = 'Nhắc phiếu', PNL_HEAD = ['Lúc', 'Loại', 'Lớp', 'Giáo viên', 'Hạn phiếu', 'Nội dung', 'Người gửi'];
+function pnlRows_() { return ddRows_(pnxBook_().getSheetByName(PNL_TAB), PNL_HEAD); }
+function pnlAdd_(k, lop, gv, han, nd, ai) {
+  var ss = pnxBook_(), sh = ss.getSheetByName(PNL_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(PNL_TAB); sh.getRange(1, 1, sh.getMaxRows(), PNL_HEAD.length).setNumberFormat('@');
+    sh.getRange(1, 1, 1, PNL_HEAD.length).setValues([PNL_HEAD]).setFontWeight('bold').setBackground('#fff3c4'); sh.setFrozenRows(1);
+  }
+  ddAdd_(sh, [[pdLuc_(), k, lop, gv, han, nd, ai]]);
+}
+/* giáo viên nhận: 14 ngày gần nhất; lớp đã nộp lại thì bỏ lời nhắc cũ */
+function pnlBao_(gv) {
+  var tu = addDays_(ymd_(new Date()), -14), co = pnxMine_(gv);
+  return pnlRows_().filter(function (r) { return r[3] === gv && r[0].slice(0, 10) >= tu && (r[1] === 'nhan' || !co[r[2]]); }).slice(-30).reverse()
+    .map(function (r) { return { at: r[0], k: r[1], lop: r[2], han: r[4], nd: r[5] }; });
+}
+/* Văn phòng bấm "Nhắc cô": mỗi lớp một lần một ngày */
+function pnxNhac_(d) {
+  var err = pnxStaff_(d); if (err) return { ok: false, error: err };
+  var lop = clean_(d.lop, 60), gv = clean_(d.teacher, 60), lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var c = pnxList_(d).due.filter(function (x) { return x.lop === lop && x.gv === gv; })[0];
+    if (!c) return { ok: false, error: 'Lớp này không còn trong danh sách chưa nộp phiếu.' };
+    if (!c.nhac) pnlAdd_('nhac', lop, gv, c.han, '', clean_(d.gv, 60));
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+/* Văn phòng xem phiếu thấy thiếu: lớp trở lại danh sách cần làm, lần nộp cũ giữ trong tab "Nhắc phiếu" */
+function pnxThieu_(d) {
+  var err = pnxStaff_(d); if (err) return { ok: false, error: err };
+  var lop = clean_(d.lop, 60), gv = clean_(d.teacher, 60), lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var x = pnxAll_().filter(function (r) { return r.lop === lop && r.gv === gv; })[0];
+    if (!x) return { ok: false, error: 'Không thấy lớp này.' };
+    if (x.xn) return { ok: false, error: 'Phiếu lớp này đã được xác nhận rồi.' };
+    pnlAdd_('thieu', lop, gv, x.han, clean_(d.nd, 300), clean_(d.gv, 60) + ', cô nộp lần trước ' + x.done);
+    pnxTab_().deleteRow(x.row);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
 }
 function pnxConfirm_(d) {
   var err = pnxStaff_(d); if (err) return { ok: false, error: err };
@@ -345,7 +389,7 @@ function pnxConfirm_(d) {
   try {
     var x = pnxAll_().filter(function (r) { return r.lop === lop && r.gv === gv; })[0];
     if (!x) return { ok: false, error: 'Không thấy lớp này.' };
-    if (!x.xn) pnxTab_().getRange(x.row, 7, 1, 2).setValues([[Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), who]]);
+    if (!x.xn) { pnxTab_().getRange(x.row, 7, 1, 2).setValues([[Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), who]]); try { pnlAdd_('nhan', lop, gv, x.han, '', who); } catch (e) {} }
     pnxSummary_();
     return { ok: true };
   } finally { lock.releaseLock(); }
@@ -636,7 +680,8 @@ function alerts_(d) {
   var pd = []; try { pd = pdBao_(gv, all); } catch (e) {}
   var gy = { y: [], g: [] }; try { gy = gyBao_(gv, all); } catch (e) {}
   var vd = []; if (!all) try { vd = vhDs_(gv, false); } catch (e) {}   /* 🏆 báo cho giáo viên của lớp */
-  return { ok: true, items: out, sheet: all && ss ? ss.getUrl() : '', hs: hs, pd: pd, gy: gy, vd: vd };
+  var px = []; if (!all) try { px = pnlBao_(gv); } catch (e) {}   /* 📝 phiếu nhận xét: tới hạn, còn thiếu, đã ghi nhận */
+  return { ok: true, items: out, sheet: all && ss ? ss.getUrl() : '', hs: hs, pd: pd, gy: gy, vd: vd, px: px };
 }
 
 function doGet(e) {
@@ -721,6 +766,8 @@ function doPost(e) {
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
   if (d.type === 'pnx_list') return json_(pnxList_(d));
   if (d.type === 'pnx_confirm') return json_(pnxConfirm_(d));
+  if (d.type === 'pnx_nhac') return json_(pnxNhac_(d));
+  if (d.type === 'pnx_thieu') return json_(pnxThieu_(d));
   if (d.type === 'assign') return json_(assign_(d));
   if (d.type === 'alerts') return json_(alerts_(d));
   if (d.type === 'dd_load') return json_(ddLoad_(d));
