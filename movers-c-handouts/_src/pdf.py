@@ -2,7 +2,7 @@
 
 python3 pdf.py            all handouts   (Andika-Regular/Bold.ttf in $PK_FONTS, default /tmp/fonts)
 python3 pdf.py day14      only the folders that start with day14
-The content is read from the .docx. Pages that show the handout as pictures (p-1.jpg, ...) get new pictures.
+The content is read from the .docx.
 """
 import glob, html, json, os, re, subprocess, sys, tempfile
 import docx
@@ -196,23 +196,6 @@ def build(slugs):
         for line in subprocess.run(["node", js, jf], check=True, capture_output=True, text=True).stdout.splitlines():
             out, r = json.loads(line)
             print(os.path.basename(out), r["pages"], "pages", r["fit"], r["bad"] or "")
-            pictures(out, r["pages"])
-
-
-def pictures(pdf, n):
-    """Handouts shown as pictures on the web: p-1.jpg, p-2.jpg, ... follow the PDF."""
-    folder = os.path.dirname(pdf)
-    old = glob.glob(os.path.join(folder, "p-*.jpg"))
-    if not old:
-        return
-    for f in old:
-        os.remove(f)
-    subprocess.run(["pdftoppm", "-r", "120", "-jpeg", "-jpegopt", "quality=82", pdf, os.path.join(folder, "p")], check=True)
-    idx = os.path.join(folder, "index.html")
-    t = open(idx).read()
-    imgs = "\n".join(f'<img class="pg" src="p-{i}.jpg" alt="Trang {i}" loading="lazy">' for i in range(1, n + 1))
-    t = re.sub(r'<img class="pg".*?(?=\n</main>)', lambda _: imgs, t, flags=re.S)
-    open(idx, "w").write(re.sub(r"\d+ trang A4", f"{n} trang A4", t))
 
 
 if __name__ == "__main__":

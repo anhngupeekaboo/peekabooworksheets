@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vẽ bộ mascot Boo cho mọi web Peekaboo: mỗi trang / dạng bài một dáng theo chủ đề.
 Chạy: python3 tools/theme/boo.py  ->  theme/boo/<tên>.png (cạnh dài 400px, nền trong, cắt sát) + các bản sao tên cũ (COPY) + theme/img/boo-*.svg (có chuyển động).
-Cần Playwright (node). Vẽ vài dáng: thêm tên sau lệnh. Thêm dáng: thêm một dòng vào POSES, dùng bộ phận trong boo_lib.py."""
+Cần Playwright (node). Thêm dáng: thêm một dòng vào POSES, dùng bộ phận trong boo_lib.py."""
 import base64, io, os, subprocess, sys, tempfile
 from boo_lib import *
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
@@ -118,30 +118,6 @@ POSES = {
     'sleepy': ('', e_closed() + m_o(), hold(94, 206, 'mitt', 72) + R(hold(94, 208, 'mitt', 72)) + ZZZ, 5),
     'cry': ('', e_sad() + m_sad(), TEARS + cheek(70, 214) + R(cheek(70, 214)), 0),
 }
-# ----- Boo hài: nhắc deadline (office/boo.js) -----
-def half(x, dx=0, cut=16): return ell(x, 104, 25, 26, W) + ell(x + dx, 108, 14, 15, G) + ell(x + dx + 5, 103, 4.6, 4.6, W) + path(f'M{x-28} {104-28}H{x+28}V{104-28+cut}Q{x} {104-28+cut+5} {x-28} {104-28+cut}Z', F) + line(f'M{x-26} {104-26+cut}Q{x} {104-22+cut} {x+26} {104-26+cut}', G, 6)
-def swirl(x): return ell(x, 104, 27, 28, W, 0, G, 4) + line('M' + 'L'.join(f'{n(x + math.cos(i*.42)*(1+i*.62))} {n(104 + math.sin(i*.42)*(1+i*.62))}' for i in range(34)), G, 4.6)
-YELL = path('M88 142Q132 136 176 142Q186 146 181 164C174 198 154 212 132 212S90 198 83 164Q78 146 88 142Z', G) + path('M98 190Q132 162 166 190Q152 212 132 212T98 190Z', O) + path('M98 145Q132 141 166 145L162 154Q132 150 102 154Z', W)
-ANGRY = line('M62 66L110 84', G, 8) + line('M202 66L154 84', G, 8)
-PUFF = lambda x, y, r, s=1: at(x, y, r, ell(0, 0, 15, 13, W, 0, '#B9C4E3', 4), ell(17, -9, 11, 10, W, 0, '#B9C4E3', 4), ell(-6, 0, 9, 8, W), ell(12, -5, 8, 7, W), s=s, c='q')
-SWEAT = lambda x, y, r=0, s=1: at(x, y, r, path('M0 -20Q20 4 0 16Q-20 4 0 -20Z', '#A8DDF7', SKY, 3), s=s)
-CLOCK = at(132, -8, -8, ell(-30, -34, 17, 13, RED, -36, REDD, 5), ell(30, -34, 17, 13, RED, 36, REDD, 5), path('M-24 32L-34 46M24 32L34 46', 'none', NAVYD, 9), ell(0, 0, 41, 41, W, 0, RED, 10), ell(0, 0, 45, 45, 'none', 0, REDD, 3), path('M0 0V-24M0 0L-20 -8', 'none', NAVYD, 7), ell(0, 0, 5, 5, NAVYD))
-ROSE = at(150, 158, 0, path('M-34 4Q0 -4 40 2', 'none', GRND, 8), path('M-34 4Q0 -4 40 2', 'none', GRN, 4), path('M8 0Q14 -18 28 -16Q24 0 8 0Z', GRN, GRND, 3), ell(56, -2, 19, 18, RED, 0, REDD, 4.5), path('M46 -4Q50 -16 60 -12Q70 -4 60 4Q50 8 52 -2Q56 -8 61 -3', 'none', REDD, 4))
-TURBAN = path('M38 58Q24 6 84 -14Q132 -46 180 -14Q240 6 226 58Q132 16 38 58Z', '#7B5CC9', '#573D9B', 5) + path('M60 40Q104 -16 176 -16M44 46Q70 -2 118 -24M96 26Q160 -2 210 26', 'none', '#A48BE6', 5) + ell(132, 14, 15, 17, RED, 0, ORGD, 6) + path('M132 -8Q120 -50 146 -66Q160 -40 138 -8Z', SKY, SKYD, 4)
-TURBAN = at(0, 6, 0, TURBAN)
-BALL = at(132, 206, 0, path('M-36 34H36L28 16H-28Z', '#7B5CC9', '#573D9B', 5), ell(0, -6, 40, 40, '#BFE6FF', 0, SKYD, 5), path('M-24 -14Q-18 -32 0 -34', 'none', W, 7), text(4, 10, '?', '#573D9B', 46), star4(-18, 8, .5), star4(22, -22, .5))
-CONF = ''.join(f'<rect x="{x}" y="{y}" width="11" height="17" rx="3" fill="{c}" transform="rotate({r} {x} {y})"/>' for x, y, r, c in ((-6, 30, 20, RED), (24, -10, -30, SKY), (66, -34, 40, GRN), (196, -34, -20, ORG), (240, -4, 30, PINK), (272, 40, -15, NAVY), (290, 88, 25, GRN)))
-PARTY = at(134, 16, 8, path('M-34 22L2 -62L38 22Q2 36 -34 22Z', PINK, REDD, 5), path('M-22 -4L22 -16M-30 14L32 4', 'none', W, 7), pom(2, -62, .45), s=.9)
-POSES.update({
-    'dieu': ('', f'<g class="ey">{half(91, 7, 20)}{half(173, 7, 20)}</g>' + line('M150 62Q176 46 200 60', G, 7) + line('M68 74Q90 66 110 74', G, 6) + line('M112 150Q134 160 154 146', G, 6), ROSE + fore(70, 196, 'mitt', 16) + R(up(4, 140, 'wave', -10, c='wv')) + heart(12, 60, .9, PINK, -16), -5),
-    'het': ('', e_tight() + ANGRY + YELL, up(0, 116, 'mitt', 20) + R(up(0, 116, 'mitt', 20)) + spark(-20, 60, -70, s=1.15) + spark(284, 60, 70, s=1.15) + spark(132, -28, 0), 0),
-    'boc': (PUFF(22, 22, -150, 1.15) + PUFF(242, 22, -30, 1.15), e_open(0, 5, 12) + ANGRY + ell(66, 141, 22, 14, '#F98A78') + ell(198, 141, 22, 14, '#F98A78') + path('M104 152Q132 142 160 152Q164 168 158 172Q132 164 106 172Q100 168 104 152Z', W, G, 5) + path('M118 149V169M132 147V167M146 149V169', 'none', G, 3.5), fore(62, 196, 'fist', 6) + R(fore(62, 196, 'fist', 6)) + PUFF(-14, -8, -150, .8) + PUFF(278, -8, -30, .8), 0),
-    'nan': ('', e_shine(0, -3) + line('M62 70Q78 56 98 60', G, 7) + line('M202 70Q186 56 166 60', G, 7) + path('M112 152Q122 144 132 152T152 152', 'none', G, 6), arm([(46, 214), (84, 224), (122, 196)], 'mitt', 8, 15, 12) + R(arm([(46, 214), (84, 224), (122, 196)], 'mitt', 8, 15, 12)) + SWEAT(228, 72, -12) + SWEAT(36, 78, 12, .8), 5),
-    'dongho': ('', e_open(0, 0, 8) + line('M66 68Q84 56 104 64', G, 6) + line('M198 68Q180 56 160 64', G, 6) + path('M100 154L110 146L120 156L132 146L144 156L154 146L164 154', 'none', G, 6), CLOCK + spark(56, -26, -50) + spark(208, -30, 50) + cheek(50, 176) + R(cheek(50, 176)) + SWEAT(232, 96, -14) + SWEAT(30, 100, 14, .85), 3),
-    'xiu': ('', f'<g class="ey">{swirl(91)}{swirl(173)}</g>' + path('M112 150Q132 142 152 150', 'none', G, 6) + path('M136 148Q150 146 152 144Q160 164 150 170Q138 170 136 148Z', O, G, 3.5), arm([(44, 196), (16, 200), (-6, 206)], 'mitt', 200, 16, 11) + R(arm([(44, 196), (16, 192), (-6, 188)], 'mitt', 250, 16, 11)) + star4(70, -8, .9) + star4(132, -24, 1.1) + star4(196, -8, .9), 9),
-    'bietuot': ('', e_wink() + m_big(144), TURBAN + low(BALL, .86) + arm([(44, 200), (30, 214), (62, 196)], 'wave', 40, 15, 11) + R(arm([(44, 200), (30, 214), (62, 196)], 'wave', 40, 15, 11)) + star4(-6, 60, 1.1) + star4(272, 50, 1.2), -2),
-    'quay': ('', path('M48 84Q90 78 126 88Q132 90 138 88Q174 78 216 84Q216 128 178 128Q148 128 140 100Q132 95 124 100Q116 128 86 128Q48 128 48 84Z', RED, REDD, 4) + path('M66 92L84 90L68 116ZM156 92L174 90L158 116Z', W, 'none', 0, 'opacity=".85"') + m_big(), PARTY + up(0, 116, 'wave', -20, c='wv') + R(arm([(40, 200), (60, 216), (88, 200)], 'mitt', 60, 15, 11)) + CONF, -7),
-})
 # tên cũ còn được các trang, video, PDF dùng -> dáng mới
 CAM = 'cambridge/assets/mascot/%s.png'
 COPY = {CAM % k: v for k, v in dict(cheer='cheer', cool='cool', cute='cute', fighting='fighting', glasses='read', hearteyes='hearteyes', idea='idea', laugh='laugh', love='love', music='listen', shocked='shocked', sleepy='sleepy', stars='stars', surprised='wow', thinking='thinking', wink='wink').items()}
@@ -192,12 +168,11 @@ for(const f of fs.readdirSync(process.argv[2]).filter(f=>f.endsWith('.svg'))){aw
     for k in names: put(f'theme/boo/{k}.png', k)
     for f, k in COPY.items():
         if k in names: put(f, k)
-    for k in KIDS:
-        if k in names: open(f'{ROOT}/theme/img/boo-{k}.svg', 'w').write(svg(k, True, box[k]))
+    for k in KIDS: open(f'{ROOT}/theme/img/boo-{k}.svg', 'w').write(svg(k, True, box[k]))
     print('ok', len(names))
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['--xem']: main(a[2:] or list(POSES), a[1])
-    else: main(a or list(POSES))
+    else: main(list(POSES))

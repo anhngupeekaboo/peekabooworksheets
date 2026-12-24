@@ -1,0 +1,43 @@
+/* tungcau.css – chế độ "Từng câu" cho giáo viên (tungcau.js) */
+.tqsw{display:inline-flex;border:2px solid #32469d;border-radius:99px;overflow:hidden;margin-left:auto}
+.tqsw button{border:0;background:#fff;color:#32469d;font:800 15px Nunito,sans-serif;padding:9px 16px;cursor:pointer;white-space:nowrap}
+.tqsw button[aria-pressed=true]{background:#32469d;color:#fff}
+.pbar:has(.tqsw){display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* the buttons keep their own row above the exercise: nothing floats over the text */
+.tqbar{position:sticky;top:var(--tqz,0);z-index:30;display:flex;gap:8px 10px;align-items:center;background:#32469d;border-radius:16px;padding:8px 10px;margin:12px 0 10px;box-shadow:0 0 0 6px #fff}
+.tqn{display:flex;gap:7px;flex:1 1 auto;min-width:0;overflow-x:auto;padding:4px;scrollbar-width:none}.tqn::-webkit-scrollbar{display:none}
+.tqn button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#32469d;font:900 15px Nunito,sans-serif;cursor:pointer}
+.tqn button.ok{background:#1f9d55;color:#fff}.tqn button.bad{background:#e25555;color:#fff}.tqn button.see{background:#ffd98a;color:#5b4300}.tqn button.on{box-shadow:0 0 0 4px #ffc72c}
+.tqb{display:flex;gap:7px;flex:none}
+.tqb button{flex:none;border:0;border-radius:99px;background:#fff;color:#32469d;font:900 15px Nunito,sans-serif;padding:9px 14px;cursor:pointer;white-space:nowrap}.tqb button.y{background:#ffc72c;color:#2b2b2b}
+.tqb button[hidden]{display:none}
+.tq .sbar{display:none!important}
+.tq .tqon.qa,.tq .tqon.sq,.tq .tqon.mvorow,.tq .dl>.tqon.qa{background:#fffbe6;box-shadow:0 0 0 3px #ffc72c;border-radius:12px;opacity:1}
+.tq .tqdim{opacity:.38;transition:opacity .15s}.tq .tqdim:hover{opacity:.8}
+.tq .tqhide{display:none!important}
+.tq .czbtn.tqon,.tq .czin.tqon,.tq .mvgap.tqon,.tq .odin.tqon,.tq .mvw.tqon,.tq .flw.tqon,.tq .lname.tqon,.tq .mvnm.tqon,.tq input.tqon{box-shadow:0 0 0 3px #ffc72c}
+.tq .cloze .czbtn,.tq .cloze .czin,.tq .cloze .mvgap{margin-left:5px;margin-right:5px;transform:none}
+/* explanation: large, in its own box */
+.tqex{margin:0 0 12px}.tqex:empty{display:none}
+/* trang tranh: khung giải thích đứng ngay dưới thanh nút, tranh cuộn đến câu ở phía dưới khung */
+.tqbar+.tqex{position:sticky;top:var(--tqt,110px);z-index:12;background:#fff;max-height:38vh;overflow:auto;box-shadow:0 0 0 4px #fff}.tqbar+.tqex .fb{margin:0!important}
+.tq .fb:not([hidden]){font-size:17.5px;line-height:1.65;border-radius:14px;padding:12px 15px;margin-top:10px}
+.tq.pet-rv mark.ev{background:none!important;box-shadow:none!important}.tq.pet-rv mark.ev::before{display:none!important}
+.tq.pet-rv mark.ev.tqm{background:#fff176!important;box-shadow:0 0 0 1px #f4d03f!important}
+/* words to drag: big buttons */
+.tq .flchip,.tq .k5chip{font-size:18px!important;padding:8px 15px!important;border-width:2px!important;box-shadow:0 3px 0 #d9c78f;cursor:grab}
+.tq .flchip.used,.tq .k5chip.used{box-shadow:none}
+.tq .ch.tqabc{counter-reset:a}.tq .ch.tqabc>button::before{counter-increment:a;content:counter(a,upper-alpha);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8f1ff;color:#32469d;margin-right:8px;font-size:13px;font-weight:900}
+.tq .tqdim .fb{display:none}
+.tq .czfb,.tq .lfb,.tq .odfb,.tq .flfb{display:none}
+.tq mark.flev:not(.tqm){background:none;box-shadow:none}.tq mark.flev:not(.tqm)::before{display:none}.tq mark.flev:not(.tqm) .flans{background:none;color:inherit;font-weight:inherit}
+.tq .odbtn.tqon{outline:3px solid #ffc72c;outline-offset:1px}
+.tq .mvgap .tqk{color:#1f7a45}.tq .mvgap s{color:#c33}
+/* khung từ, bảng màu dính ngay dưới thanh nút; chữa xong thì trả về chỗ cũ để không che bài */
+.tq .flstick,.tq .k5bank,.tq .flpal,.tq .odpal{top:var(--tqt,110px)}
+.tq.tqdone .flstick,.tq.tqdone .k5bank,.tq.tqdone .flpal,.tq.tqdone .odpal{position:static}
+.tq .pages{top:var(--tqt,110px);max-height:calc(100vh - var(--tqt,110px) - 12px)}
+@media (max-width:700px){.tq .pages{max-height:34vh}.tq.od .pages,.tq.mv .mvboard .pages{max-height:none;position:static}}
+@media (max-width:899px){.tqbar{flex-direction:column;align-items:stretch;padding:6px 8px;gap:4px;border-radius:14px}.tqb{overflow-x:auto;padding:2px;scrollbar-width:none}.tqb button{padding:8px 10px;font-size:13px}.tqn button{width:33px;height:33px}.tqsw{margin-left:0}
+ .tq .flchip,.tq .k5chip{font-size:16px!important;padding:6px 11px!important}.tq .fb:not([hidden]){font-size:16px}}
+@media print{.tqbar,.tqsw{display:none!important}}

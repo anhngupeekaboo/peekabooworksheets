@@ -266,7 +266,7 @@
       dem(); d.querySelector('.tb').scrollLeft = 0;
       luu.onclick = function () {
         luu.disabled = true; luu.textContent = 'Đang lưu…';
-        post({ type: 'dd_save', lop: c.lop, ngay: j.ngay, ds: j.ds.map(function (x) { return [x.t, V[x.t]]; }) }).then(function (k) { luu.disabled = false; luu.textContent = 'Lưu điểm danh'; dem(el('span', { class: 'okm' }, ['Đã lưu điểm danh ' + dmy(k.ngay) + '.'])); fetchDay(k.ngay); document.dispatchEvent(new CustomEvent('pk:dd')); },
+        post({ type: 'dd_save', lop: c.lop, ngay: j.ngay, ds: j.ds.map(function (x) { return [x.t, V[x.t]]; }) }).then(function (k) { luu.disabled = false; luu.textContent = 'Lưu điểm danh'; dem(el('span', { class: 'okm' }, ['Đã lưu điểm danh ' + dmy(k.ngay) + '.'])); fetchDay(k.ngay); },
           function (e) { luu.disabled = false; luu.textContent = 'Lưu điểm danh'; dem(el('span', { class: 'er' }, [loi(e)])); });
       };
     }

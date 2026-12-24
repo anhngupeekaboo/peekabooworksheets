@@ -581,102 +581,106 @@
 ],
 "smartkids-a/1": [
 [
-"Hello everyone,",
-"sh1-01.webp"
+"Hello everyone! My name is Sarah.",
+"sv-stand.webp"
 ],
 [
-"My name is Sarah.",
-"sh1-01.webp"
+"I'm 5 years old.",
+"sv-stand.webp"
 ],
 [
-"I am 5 years old.",
-"sh1-01.webp"
+"Today, I'll talk about actions.",
+"sv-poster-a1.webp"
 ],
 [
-"Today, I will talk about actions.",
-"sh1-02.webp"
-],
-[
-"What can you do? I can stand up.",
+"I can stand up.",
 "a12eab502223482b.jpg"
 ],
 [
-"What can you do? I can sit down.",
+"I can sit down.",
 "6287a2f34edd41f8.jpg"
 ],
 [
-"What can you do? I can clap.",
-"885b2a3c561343df.jpg"
-],
-[
-"What can you do? I can look up.",
-"eec4046bc6c74b14.jpg"
-],
-[
-"What can you do? I can look down.",
-"7baea8a920a24831.jpg"
-],
-[
-"What can you do? I can turn around.",
-"5d538182aab0484b.jpg"
-],
-[
-"What can you do? I can sing.",
-"3e337a9ebc524b0a.jpg"
-],
-[
-"What can you do? I can jump.",
-"e3defb013abc499a.jpg"
-],
-[
-"What can you do? I can sleep.",
-"7bcbe0bc9369444c.jpg"
-],
-[
-"What can you do? I can hug.",
+"I can hug.",
 "7f1c85fcfee54e3f.jpg"
 ],
 [
-"What can you do? I can fly a kite.",
-"99d9a8bf200b4847.jpg"
-],
-[
-"What can you do? I can stomp.",
-"47b571a34fe94939.jpg"
-],
-[
-"What can you do? I can listen.",
-"c00d2e57b6164407.jpg"
-],
-[
-"What can you do? I can kick.",
-"3cd8e732db784c32.jpg"
-],
-[
-"What can you do? I can hop.",
+"I can hop.",
 "2fbfad3203e548c3.jpg"
 ],
 [
-"What can you do? I can tickle.",
+"I can sing.",
+"3e337a9ebc524b0a.jpg"
+],
+[
+"I can fly.",
+"sv-fly.webp"
+],
+[
+"I can jump.",
+"e3defb013abc499a.jpg"
+],
+[
+"I can clap.",
+"885b2a3c561343df.jpg"
+],
+[
+"I can sleep.",
+"7bcbe0bc9369444c.jpg"
+],
+[
+"I can look up.",
+"eec4046bc6c74b14.jpg"
+],
+[
+"I can look down.",
+"7baea8a920a24831.jpg"
+],
+[
+"I can tickle.",
 "e9f94725b7a04526.jpg"
 ],
 [
-"What can you do? I can play the guitar.",
+"I can turn around.",
+"5d538182aab0484b.jpg"
+],
+[
+"I can stomp.",
+"47b571a34fe94939.jpg"
+],
+[
+"I can listen.",
+"c00d2e57b6164407.jpg"
+],
+[
+"I can kick.",
+"3cd8e732db784c32.jpg"
+],
+[
+"I can play the guitar.",
 "433382dc5e3e4a30.jpg"
+],
+[
+"I can fly a kite.",
+"99d9a8bf200b4847.jpg"
+],
+[
+"Thank you for listening. Goodbye!",
+"sv-poster-a1.webp"
 ]
 ],
 "smartkids-a/2": [
 [
-"Hello everyone, my name is …",
-"sh2-01.webp"
+"Hello everyone! My name is Sarah.",
+"sv-stand.webp"
 ],
 [
 "I'm 5 years old.",
-"sh2-01.webp"
+"sv-stand.webp"
 ],
 [
-"Today I'll talk about \"School things\".",
-"sh2-02.webp"
+"Today, I'll talk about school things.",
+"sv-poster-a2.webp"
 ],
 [
 "It's a notebook. I can write.",
@@ -725,228 +729,28 @@
 [
 "It's a sharpener. I can sharpen my pencil.",
 "a40853df1c0e489f.jpg"
+],
+[
+"Thank you for listening. Goodbye!",
+"sv-poster-a2.webp"
 ]
 ],
 "smartkids-a/3": [
 [
 "Hello everyone! My name is Sarah.",
-"sh3-01.webp"
+"sv-stand.webp"
 ],
 [
 "I'm 5 years old.",
-"sh3-01.webp"
+"sv-stand.webp"
 ],
 [
-"Today, I'll talk about \"MY TOYS\".",
-"sh3-02.webp"
+"Today, I'll talk about my toys.",
+"sv-poster-a3.webp"
 ],
 [
-"It's a dinosaur.",
-"sh3-03.webp"
-],
-[
-"It's blue.",
-"sh3-03.webp"
-],
-[
-"I can play with the dinosaur.",
-"sh3-03.webp"
-],
-[
-"I have one dinosaur.",
-"sh3-03.webp"
-],
-[
-"It's a car.",
-"sh3-04.webp"
-],
-[
-"It's blue.",
-"sh3-04.webp"
-],
-[
-"I can drive the car.",
-"sh3-04.webp"
-],
-[
-"I have two cars.",
-"sh3-05.webp"
-],
-[
-"It's a truck.",
-"sh3-06.webp"
-],
-[
-"It's blue and green.",
-"sh3-06.webp"
-],
-[
-"I can drive the truck.",
-"sh3-06.webp"
-],
-[
-"I have three trucks.",
-"sh3-07.webp"
-],
-[
-"It's a balloon.",
-"sh3-08.webp"
-],
-[
-"It's red.",
-"sh3-08.webp"
-],
-[
-"I can blow up the balloon.",
-"sh3-08.webp"
-],
-[
-"I have four balloons.",
-"sh3-09.webp"
-],
-[
-"It's a train.",
-"sh3-10.webp"
-],
-[
-"It's red, blue, and green.",
-"sh3-10.webp"
-],
-[
-"I can control the train.",
-"sh3-10.webp"
-],
-[
-"I have five trains.",
-"sh3-11.webp"
-],
-[
-"It's a teddy bear.",
-"sh3-12.webp"
-],
-[
-"It's brown.",
-"sh3-12.webp"
-],
-[
-"I can hug the teddy bear.",
-"sh3-12.webp"
-],
-[
-"I have six teddy bears.",
-"sh3-13.webp"
-],
-[
-"It's a robot.",
-"sh3-14.webp"
-],
-[
-"It's grey.",
-"sh3-14.webp"
-],
-[
-"I can control the robot.",
-"sh3-14.webp"
-],
-[
-"I have seven robots.",
-"sh3-15.webp"
-],
-[
-"It's a ball.",
-"sh3-16.webp"
-],
-[
-"It's pink, yellow, and blue.",
-"sh3-16.webp"
-],
-[
-"I can bounce the ball.",
-"sh3-16.webp"
-],
-[
-"I have eight balls.",
-"sh3-17.webp"
-],
-[
-"It's a kite.",
-"sh3-18.webp"
-],
-[
-"It's red and yellow.",
-"sh3-18.webp"
-],
-[
-"I can fly the kite.",
-"sh3-18.webp"
-],
-[
-"I have nine kites.",
-"sh3-19.webp"
-],
-[
-"It's a doll.",
-"sh3-20.webp"
-],
-[
-"It's red and brown.",
-"sh3-20.webp"
-],
-[
-"I can hug the doll.",
-"sh3-20.webp"
-],
-[
-"I have ten dolls.",
-"sh3-21.webp"
-],
-[
-"They are blocks.",
-"sh3-22.webp"
-],
-[
-"They are blue, red, and yellow.",
-"sh3-22.webp"
-],
-[
-"I can make a house with them.",
-"sh3-22.webp"
-],
-[
-"I have many blocks.",
-"sh3-23.webp"
-],
-[
-"It's a plane.",
-"sh3-24.webp"
-],
-[
-"It's blue and yellow.",
-"sh3-24.webp"
-],
-[
-"I can control the plane.",
-"sh3-24.webp"
-],
-[
-"I have one plane.",
-"sh3-24.webp"
-],
-[
-"It's a puppet.",
-"sh3-25.webp"
-],
-[
-"It's red and yellow.",
-"sh3-25.webp"
-],
-[
-"I can control the puppet.",
-"sh3-25.webp"
-],
-[
-"I have two puppets.",
-"sh3-26.webp"
+"Thank you for listening. Goodbye!",
+"sv-poster-a3.webp"
 ]
 ],
 "smartkids-b/1": [

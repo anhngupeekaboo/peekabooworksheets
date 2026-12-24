@@ -5,7 +5,7 @@ Chạy: python3 lpweb_extra.py <thư mục chứa video-scripts-*.json>
 Chỉ cập nhật danh sách bài để giao (office/days.json), không dựng lại trang: python3 lpweb_extra.py --days"""
 import glob, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import lpplan, mock, slides
+import books, lpplan, mock, slides
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 E = html.escape
 LP = os.path.join(lpplan.SRC, 'pages')  # trang gốc ngoài kho công khai; tools/lp_lock.py mã hoá vào lesson-plan/
@@ -257,7 +257,7 @@ def page(slug, name, D, VV):
             '</table></div></main>' + foot)
     if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
         out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
-    return out
+    return books.put(out, slug)
 
 
 def level_days(slug, pre):
