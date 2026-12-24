@@ -186,9 +186,9 @@
   }
   /* 🎓 bài Cambridge cô giao thêm (nút 📤 Giao bài trên web Cambridge), lấy từ danh sách của chuông (assign/teach.js: PKTeach.items).
      Mỗi bài: { lop, t, u, at, due, s: [[tên gọi, lúc nộp, số câu đúng, số câu]…] } */
-  var CAM_CSS = '.cam{background:#fff;border-radius:16px;padding:10px 12px;margin-top:10px;font:700 15px/1.35 Nunito,sans-serif;color:#22264A}.cam>b{display:flex;white-space:nowrap;justify-content:space-between;gap:8px;color:#33479C;font-size:15px;font-weight:800}' +
-    '.cam ul{list-style:none;margin:4px 0 0;padding:0}.cam li{display:grid;grid-template-columns:22px 1fr auto;gap:0 8px;padding:6px 0;border-top:1px solid #ECEBF3}.cam li:first-child{border:0}.cam li small{grid-column:2/4;font-size:13px;font-weight:700;color:#5B5F80}.cam li.tre small{color:#A3121F}' +
-    '.cam i{width:20px;height:20px;box-sizing:border-box;border-radius:6px;border:2px solid #9AA0BF;font:800 14px/16px Nunito,sans-serif;text-align:center;color:#fff}.cam li.du i{background:#1B7F4F;border-color:#1B7F4F}.cam em{font-style:normal;font-weight:800;white-space:nowrap}' +
+  var CAM_CSS = '.cgb{background:#fff;border-radius:16px;padding:10px 12px;margin-top:10px;font:700 15px/1.35 Nunito,sans-serif;color:#22264A}.cgb>b{display:flex;white-space:nowrap;justify-content:space-between;gap:8px;color:#33479C;font-size:15px;font-weight:800}' +
+    '.cgb ul{list-style:none;margin:4px 0 0;padding:0}.cgb li{display:grid;grid-template-columns:22px 1fr auto;gap:0 8px;padding:6px 0;border-top:1px solid #ECEBF3}.cgb li:first-child{border:0}.cgb li small{grid-column:2/4;font-size:13px;font-weight:700;color:#5B5F80}.cgb li.tre small{color:#A3121F}' +
+    '.cgb i{width:20px;height:20px;box-sizing:border-box;border-radius:6px;border:2px solid #9AA0BF;font:800 14px/16px Nunito,sans-serif;text-align:center;color:#fff}.cgb li.du i{background:#1B7F4F;border-color:#1B7F4F}.cgb em{font-style:normal;font-weight:800;white-space:nowrap}' +
     '.tb thead th.cg{background:#FFE3CC;color:#7A3A00;border-radius:12px;min-width:120px}.tb thead th.cg small{display:block;font-size:12px;font-weight:700}.tb thead th.cg.tre small{color:#A3121F}.tb td.cx{background:#fff}';
   function vn(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toUpperCase().replace(/\s+/g, ' ').trim(); }
   function dmy(t) { var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); }
@@ -202,7 +202,7 @@
   function camBox(c) {
     var L = camOf(c); if (!L.length) return null;
     if (!document.getElementById('cam-css')) document.head.append(el('style', { id: 'cam-css' }, [CAM_CSS]));
-    return el('div', { class: 'cam' }, [el('b', {}, [el('span', {}, ['🎓 Cambridge giao thêm']), el('span', {}, [L.filter(function (a) { return a.du; }).length + '/' + L.length + ' xong'])]),
+    return el('div', { class: 'cgb' }, [el('b', {}, [el('span', {}, ['🎓 Cambridge giao thêm']), el('span', {}, [L.filter(function (a) { return a.du; }).length + '/' + L.length + ' xong'])]),
       el('ul', {}, L.slice(0, 3).map(function (a) {
         return el('li', { class: a.du ? 'du' : a.tre ? 'tre' : '' }, [el('i', { 'aria-hidden': 'true' }, [a.du ? '✓' : '']), el('span', {}, [a.t]), el('em', {}, [a.done + '/' + a.x.s.length + ' bé']),
           el('small', {}, ['Giao ' + dmy(a.x.at) + (a.x.due ? (a.tre ? ' · quá hạn ' : ' · hạn ') + dmy(a.x.due) : '')])]);
@@ -213,10 +213,13 @@
     var L = camOf(c).reverse(), H = tb.tHead.rows[0], R = [].slice.call(tb.tBodies[0].rows); if (!L.length) return;
     L.forEach(function (a) {
       H.append(el('th', { scope: 'col', class: 'cg' + (a.tre ? ' tre' : '') }, ['🎓 ' + a.t, el('small', {}, [(a.x.due ? (a.tre ? 'quá hạn ' : 'hạn ') + dmy(a.x.due) : 'giao ' + dmy(a.x.at))])]));
+      var con = a.x.s.slice();   /* hai bé trùng tên gọi: lần lượt theo thứ tự danh sách lớp */
       R.forEach(function (tr, i) {
-        var y = a.x.s.filter(function (k) { return vn(k[0]) === vn(nick(r.s[i])) || vn(k[0]) === vn(r.s[i][0]); })[0], v = y && y[1] && +y[3] > 0 ? 100 * y[2] / y[3] : null;
+        var y = con.filter(function (k) { return vn(k[0]) === vn(nick(r.s[i])) || vn(k[0]) === vn(r.s[i][0]); })[0]; if (y) con.splice(con.indexOf(y), 1);
+        var v = y && y[1] && +y[3] > 0 ? 100 * y[2] / y[3] : null;
         tr.append(!y ? el('td', { class: 'cx', title: 'không giao cho bé này' }, ['']) : el('td', { class: !y[1] ? 'kn' : v == null ? 'kg' : v >= 80 ? 'kg' : v >= 50 ? 'ky' : 'kr' }, [y[1] ? '✓ ' + (v == null ? '' : (Math.floor(v + 1e-6) / 10).toFixed(1).replace(/\.0$/, '')) : 'chưa']));
       });
+      if (con.length) H.lastChild.append(el('small', {}, ['Ngoài danh sách: ' + con.map(function (y) { return y[0] + (y[1] ? ' ✓' : ' chưa'); }).join(', ')]));
     });
   }
   /* ô lớp mẫu 2: nộp bài tuần này · điểm TB · bé chưa nộp (bài giao gần nhất) + Xem kết quả + Nhắc bé chưa nộp */
