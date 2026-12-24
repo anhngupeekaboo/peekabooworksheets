@@ -195,7 +195,18 @@ function fbFind_(fb, lop) {
   var k = fbKey_(lop);                              // GRF MOVERS B19 ↔ MOVERS B19: thử cả có/không GRF
   return fb[k] || fb[k.replace(/^GRF/, '')] || fb['GRF' + k] || '';
 }
+/* Dashboard xem màn hình giáo viên (web: giaovien/xem.js): { gv: 'Tổng', pw, xem: 'Ms. …' }. Kiểm mật khẩu Tổng, chỉ cho các lệnh đọc trong XEM_DOC,
+   rồi chạy tiếp như chính giáo viên đó. XEM_ giữ đúng đối tượng của lần gọi này nên người ngoài không giả được. */
+var XEM_ = null, XEM_DOC = ['mt', 'login', 'results', 'alerts', 'vd', 'pd', 'bc', 'pnx_load', 'bv_ds', 'bv_anh'];
+function xemMo_(d) {
+  var gv = clean_(d.xem, 60), err = auth_(d); if (err) return err;
+  if (CENTER_ROLES[clean_(d.gv, 60)] !== 'admin') return 'Chỉ tài khoản Tổng xem được màn hình giáo viên.';
+  if (XEM_DOC.indexOf(d.type) < 0) return 'Đang xem màn hình giáo viên: chỉ xem, không lưu thay đổi.';
+  if (!lichGvs_().some(function (g) { return g.web === gv; })) return 'Không có giáo viên này.';
+  d.gv = gv; delete d.pw; delete d.url; XEM_ = d; return '';   /* url: pnx_load sẽ ghi link Drive mới */
+}
 function auth_(d) {
+  if (XEM_ && d === XEM_) return '';
   var gv = clean_(d.gv, 60), pw = String(d.pw || '').trim(), cache = CacheService.getScriptCache(), key = 'fail-' + gv;
   var fails = +(cache.get(key) || 0);
   if (fails >= 5) return 'Nhập sai quá 5 lần. Cô đợi 15 phút rồi thử lại nhé.';
@@ -614,6 +625,7 @@ function doGet(e) {
 function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
+  if (d.xem) { var xl = xemMo_(d); if (xl) return json_({ ok: false, error: xl }); }
   if (d.type === 'login') return json_(login_(d));
   if (d.type === 'pw_change') return json_(pwChange_(d));
   if (d.type === 'photo') return json_(photoSave_(d));
