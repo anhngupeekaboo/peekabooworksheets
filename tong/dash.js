@@ -60,7 +60,7 @@
     bye.onclick = function () { sessionStorage.removeItem('pk-office'); sessionStorage.removeItem('pk-teacher'); location.reload(); };
     if (hd) { hd.parentNode.classList.add('pd-top'); hd.append(back, bye); document.body.classList.add('pd-in'); }
     var C = PKCenter.mount(holder, EP, u, p, { onData: paintData,
-      onThu: function (n, tre) { var b = back.querySelector('[data-k="Thu học phí"]'); if (b) { [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); b.append(PKCenter.bubble(n, tre)); } },
+      onThu: function (n, tre, cu) { var b = back.querySelector('[data-k="Thu học phí"]'); if (b) { [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); b.append(PKCenter.bubble(n, tre, cu)); } },
       cls: function (n) { return clsOf(n); }, all: (list && list.classes) || [],
       /* chuyển lớp / nghỉ học: sĩ số trên Tổng quan + Lịch dạy đổi ngay, không cần tải lại trang */
       onSize: function (n, hs) { var c = clsOf(n); if (c) { c.hs = hs; paint(); paintTotal(); } } });
