@@ -2084,6 +2084,18 @@ function luong_(d) {
 /* ===== 🔒 Lương Văn phòng: giờ làm lấy từ file LỊCH LÀM VIỆC TEAM VP, giá một giờ ở SETTING cột J-K =====
    Ai hưởng lương tháng cố định thì mức lương do Văn phòng nhập ngay trong mục Tính lương (sau mã riêng),
    lưu trong Script Properties, không ghi vào code hay Google Sheet. Mức nhập cho tháng nào thì dùng từ tháng đó trở đi. */
+/* mức lương tháng ghi sẵn một lần khi dán code, vd { ma: '2026-12a', thang: '2026-12', muc: { HOAI: <số tiền> } }.
+   Trên GitHub để null vì kho code này ai cũng xem được. Đã ghi rồi thì thôi, sau đó sửa ngay trong mục Tính lương. */
+var LUONG_DAU = null;
+function lvDau_(P) {
+  if (!LUONG_DAU || P.getProperty('LUONG_DAU') === LUONG_DAU.ma) return;
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    if (P.getProperty('LUONG_DAU') === LUONG_DAU.ma) return;
+    var muc = JSON.parse(P.getProperty('LUONG_VP') || '{}'); Object.keys(LUONG_DAU.muc).forEach(function (k) { (muc[k] = muc[k] || {})[LUONG_DAU.thang] = LUONG_DAU.muc[k]; });
+    P.setProperty('LUONG_VP', JSON.stringify(muc)); P.setProperty('LUONG_DAU', LUONG_DAU.ma);
+  } finally { lock.releaseLock(); }
+}
 var VP_LICH_ID = '1l4YUAiAHo_k1ND0RXD79Km74JR0JvHA5tM1HbOlr8Lk';
 function lvPhut_(s) { var m = String(s || '').match(/^(\d{1,2}):(\d\d)/); return m ? +m[1] * 60 + +m[2] : -1; }
 /* "QUYNH", "QUỲNH TA" -> "QUYNH"; "Ms Hoài" -> "HOAI" */
@@ -2136,7 +2148,7 @@ function luongVp_(d) {
   var vm = lich.ten.length ? vpMonth_(+ym[1], +ym[2]) : null, iso = function (x) { return Object.assign({}, x, { ngay: dmy_(x.ngay) }); };
   if (vm) { lich.ca = vm.ca.map(iso); lich.loi = vm.loi.map(iso); }
   if (!lich.ten.length) return { ok: false, error: 'Chưa có lịch làm việc văn phòng tháng ' + (+ym[2]) + '/' + ym[1] + '.' };
-  var P = PropertiesService.getScriptProperties(), muc;
+  var P = PropertiesService.getScriptProperties(), muc; lvDau_(P);
   if (d.dat) {
     var ai = lich.ten.filter(function (n) { return n === d.dat.ten; })[0], so = Number(d.dat.muc);
     if (!ai || !(so === 0 || (so >= 1e6 && so <= 1e8))) return { ok: false, error: 'Mức lương tháng phải từ 1 triệu đến 100 triệu, hoặc 0 để tính theo giờ.' };
