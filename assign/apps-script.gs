@@ -652,6 +652,7 @@ function doPost(e) {
   if (d.type === 'gy_link') return json_(gyLink_(d));
   if (d.type === 'gy_be') return json_(gyBe_(d));
   if (d.type === 'gy_gui') return json_(gyGui_(d));
+  if (d.type === 'gy_tv') return json_(gyTv_(d));
   if (d.type === 'gy_gv') return json_(gyGv_(d));
   if (d.type === 'gy_nhan') return json_(gyNhan_(d));
   if (d.type === 'lop_end') return json_(lopEnd_(d));
@@ -2130,7 +2131,7 @@ function phieuLuu_(d) {
    gy_link: văn phòng lấy link riêng cho từng bé; gy_be: trang góp ý hỏi tên, lớp, giáo viên theo mã trong link; gy_gui: phụ huynh gửi góp ý.
    gy_gv: Văn phòng / Tổng chuyển góp ý cho 1 giáo viên (chuông của cô báo); gy_nhan: cô bấm đã nhận hoặc trả lời. */
 var GY_CAU = [['tuvan', 'Tư vấn lộ trình'], ['noidung', 'Nắm nội dung, mục tiêu khoá'], ['tinnhan', 'Trả lời tin nhắn, hỗ trợ'], ['hotro', 'Muốn hỗ trợ thêm'], ['gv', 'Giáo viên hỗ trợ ba mẹ'], ['pnx', 'Phiếu nhận xét cuối khoá'], ['tienbo', 'Sự tiến bộ của con'], ['vp', 'Thái độ phục vụ'], ['thich', 'Hài lòng nhất'], ['mong', 'Mong muốn khoá tới'], ['them', 'Đóng góp khác']];
-var GY_TAB = '💌 Góp ý phụ huynh', GY_HEAD = ['Mã', 'Thời gian', 'Họ tên', 'Nickname', 'Lớp', 'Giáo viên'].concat(GY_CAU.map(function (c) { return c[1]; }));
+var GY_TAB = '💌 Góp ý phụ huynh', GY_HEAD = ['Mã', 'Thời gian', 'Họ tên', 'Nickname', 'Lớp', 'Giáo viên'].concat(GY_CAU.map(function (c) { return c[1]; }), ['Cần tư vấn']);
 var GYL_TAB = '💌 Link góp ý', GYL_HEAD = ['Mã link', 'Họ tên', 'Tên', 'Nickname', 'Lớp', 'Giáo viên', 'Lúc'];
 var GYG_TAB = '💌 Gửi giáo viên', GYG_HEAD = ['Mã', 'Thời gian', 'Mã góp ý', 'Giáo viên', 'Lớp', 'Học sinh', 'Góp ý', 'Lời nhắn', 'Người gửi', 'Đã nhận lúc', 'Trả lời'];
 function gyTab_(name, head) {
@@ -2166,14 +2167,23 @@ function gyGui_(d) {
   var tl = GY_CAU.map(function (c) { return clean_(t[c[0]], 1000); }); if (!tl.some(Boolean)) return { ok: false, error: 'Ba mẹ trả lời ít nhất một câu giúp Peekaboo nhé.' };
   return gyKhoa_(function () {
     var sh = gyTab_(GY_TAB, GY_HEAD); if (ddRows_(sh, GY_HEAD).some(function (r) { return r[0] === id; })) return { ok: true };   /* mạng chậm, gửi 2 lần: chỉ ghi 1 */
-    ddAdd_(sh, [[id, pdLuc_(), b.ten, b.nick, b.lop, b.gv].concat(tl)]); return { ok: true };
+    ddAdd_(sh, [[id, pdLuc_(), b.ten, b.nick, b.lop, b.gv].concat(tl, [''])]); return { ok: true };
+  });
+}
+/* phụ huynh bấm nút tư vấn sau khi gửi góp ý: ghi thêm vào cột cuối, mỗi mục 1 dòng, bấm lại thì thay dòng cũ */
+function gyTv_(d) {
+  var b = gyTim_(d.ma), muc = clean_(d.muc, 60), kieu = { zalo: 'Tư vấn qua Zalo', hen: 'Hẹn tư vấn trực tiếp' }[d.kieu], cot = GY_HEAD.length - 1; if (!b || !muc || !kieu) return { ok: false, error: 'Ba mẹ tải lại trang rồi thử lại nhé.' };
+  return gyKhoa_(function () {
+    var sh = gyTab_(GY_TAB), rows = ddRows_(sh, GY_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.id) && r[2] === b.ten) i = j; }); if (i < 0) return { ok: false, error: 'Ba mẹ gửi góp ý trước rồi bấm lại nhé.' };
+    var dau = kieu + ' · ' + muc, L = rows[i][cot].split('\n').filter(function (x) { return x && x.indexOf(dau) !== 0; }); if (L.length >= 12) return { ok: true };
+    L.push([dau, clean_(d.nd, 200), pdLuc_().slice(5)].filter(Boolean).join(' · ')); sh.getRange(i + 2, cot + 1).setValue(L.join('\n')); return { ok: true };
   });
 }
 /* chuông: Văn phòng, Tổng thấy mọi góp ý 60 ngày qua; giáo viên chỉ thấy phần được chuyển cho mình */
 function gyBao_(gv, all) {
   var tu = lcAdd(ymd_(new Date()), -60), o = { y: [], g: [] };
   o.g = ddRows_(gyTab_(GYG_TAB), GYG_HEAD).filter(function (r) { return r[1].slice(0, 10) >= tu && (all || r[3] === gv); }).slice(-80).reverse().map(function (r) { return { id: r[0], at: r[1], y: r[2], gv: r[3], lop: r[4], hs: r[5], nd: r[6], nhan: r[7], ng: r[8], xem: r[9], tl: r[10] }; });
-  if (all) o.y = ddRows_(gyTab_(GY_TAB), GY_HEAD).filter(function (r) { return r[1].slice(0, 10) >= tu; }).slice(-80).reverse().map(function (r) { return { id: r[0], at: r[1], ten: r[2], nick: r[3], lop: r[4], gv: r[5], tl: GY_CAU.map(function (c, i) { return [c[1], r[6 + i]]; }).filter(function (x) { return x[1]; }) }; });
+  if (all) o.y = ddRows_(gyTab_(GY_TAB), GY_HEAD).filter(function (r) { return r[1].slice(0, 10) >= tu; }).slice(-80).reverse().map(function (r) { return { id: r[0], at: r[1], ten: r[2], nick: r[3], lop: r[4], gv: r[5], tl: GY_CAU.map(function (c, i) { return [c[1], r[6 + i]]; }).filter(function (x) { return x[1]; }), tv: r[6 + GY_CAU.length].split('\n').filter(Boolean) }; });
   return o;
 }
 function gyGv_(d) {

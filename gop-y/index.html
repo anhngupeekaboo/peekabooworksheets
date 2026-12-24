@@ -15,7 +15,7 @@ button,a.b{font:800 18px/1.3 Nunito,sans-serif;cursor:pointer}button:focus-visib
 .o{display:flex;align-items:center;gap:14px;border:0;border-radius:18px;padding:14px 18px;min-height:64px;background:#fff;color:#22264A;text-align:left;width:100%}.o span{font-size:28px;line-height:1;flex:none}.o[aria-pressed=true],.o[aria-checked=true]{background:#22264A;color:#fff}.o:disabled{cursor:default}
 textarea,input{width:100%;font:600 17px/1.45 Nunito,sans-serif;color:#22264A;border:3px solid #fff;border-radius:18px;padding:13px 16px;background:#fff}textarea{min-height:104px;resize:vertical}textarea::placeholder,input::placeholder{color:#5C6385}
 .the{background:#fff;border-radius:18px;padding:14px 18px;text-align:left}.the p{font-size:16px;color:#4A4F75}.the strong{font-size:20px;display:block}
-.tl{display:grid;gap:9px;padding:16px 18px 18px}.tl h3{margin:0;font:800 22px/1.2 "Baloo 2",Nunito,sans-serif}.tl p{font-size:17px;color:#22264A}.tl .b{margin-top:4px;background:#32469D}.giua.ds>img{width:130px}.er{background:#fff;color:#A3172B;font-weight:800;border-radius:14px;padding:10px 14px}.er:empty{display:none}.dem{font-weight:800}.nut{display:flex;gap:12px}.nut .b:last-child{flex:1}.nut .w{flex:none}
+.tl{display:grid;gap:9px;padding:16px 18px 18px}.tl h3{margin:0;font:800 22px/1.2 "Baloo 2",Nunito,sans-serif}.tl p{font-size:17px;color:#22264A}.tl .b{margin-top:4px;background:#32469D}.tl .b.w{background:#fff;color:#32469D;border:3px solid #32469D}.tl>.b{background:#FFF3C4;color:#22264A}.tv{border-top:2px solid #E6E8F3;margin-top:6px;padding-top:12px;display:grid;gap:8px}.the .tv strong{font-size:17px}.hai{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hai .b{font-size:16.5px;padding:12px 8px;display:grid;place-items:center}.hen{display:grid;gap:8px}.hen input{border-color:#CFD8F5}.the p.ok{background:#E8F6EC;color:#14532D;font-weight:800;border-radius:14px;padding:10px 14px}.ok:empty{display:none}.tv .er{background:#FFF0F1}.giua.ds>img{width:130px}.er{background:#fff;color:#A3172B;font-weight:800;border-radius:14px;padding:10px 14px}.er:empty{display:none}.dem{font-weight:800}.nut{display:flex;gap:12px}.nut .b:last-child{flex:1}.nut .w{flex:none}
 @media(min-width:700px){main{justify-content:center;gap:15px;padding:30px 20px}h2{font-size:34px}.giua{flex:none}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style></head><body><main id="m"></main>
@@ -112,15 +112,7 @@ textarea,input{width:100%;font:600 17px/1.45 Nunito,sans-serif;color:#22264A;bor
   function traLoi(k) {
     var x = cap(), i = BAC.indexOf(x.c), be = 'Bé ' + ten(), buoi = i > 0 ? 30 : 24;
     if (k === 'Cách học tại nhà cho bé') {
-      var d = ['Ba mẹ không cần dạy con, chỉ cần mở bài và quay video giúp con. Mỗi ngày 1 bài, ít mà đều là con tiến bộ rất nhanh.'];
-      if (x.kid) d.push('Mỗi ngày con xem 1 video Little Fox level 1, rồi hát hoặc nói theo video cô gửi trong nhóm lớp.');
-      else if (x.on) d.push('Con đang ôn thi nên mỗi tuần làm đề trên Peekaboo Cambridge, TAK12 hoặc Flyer. Phần nào sai nhiều, con làm lại đúng phần đó.');
-      else if (i === 0) d.push('Mỗi ngày con đọc 1 bài Razkids từ level AA: nghe vài lần, tự đọc, rồi làm 2 đến 3 bài luyện tập.');
-      else if (i === 1) d.push('Mỗi ngày con đọc 1 bài Razkids từ level C. Con xem thêm bài giảng Acellus rồi tập nói lại như cô giáo.');
-      else if (i === 2) d.push('Con xem bài giảng Acellus rồi tập nói lại như cô giáo, và làm thêm đề trên TAK12 hoặc Flyer.');
-      else if (i > 2) d.push('Mỗi ngày con xem 1 video Little Fox level 4 hoặc 5, và làm thêm đề trên Peekaboo Cambridge.');
-      else d.push('Ba mẹ mở Góc tự học, chọn app theo lớp của con.');
-      d.push('Con làm xong, ba mẹ gửi video hoặc ảnh kết quả lên nhóm Facebook Children English Club để cô sửa.');
+      var d = ['Boo cảm ơn phản hồi của ba mẹ về cách học tại nhà.', 'Hằng tuần, trung tâm gửi link bài tập cho con. Ba mẹ mở link để con làm bài. Làm xong, con bấm nút chụp, lưu ảnh lại rồi ba mẹ đăng lên nhóm Facebook Children English Club Bình Dương.', 'Trên trang bài tập có video thuyết trình và nội dung bài học. Con mở video để luyện thuyết trình, rồi ba mẹ quay video của con gửi lên nhóm.', 'Xong bài của Peekaboo, con luyện thêm Kids A-Z, Acellus hoặc các video YouTube cô gửi trong nhóm để tiến bộ nhanh hơn.'];
       return { t: 'Cách học tại nhà', d: d, a: ['Mở Góc tự học tại nhà', WEB + 'goc-tu-hoc/'] };
     }
     if (k === 'Lộ trình thi Cambridge') {
@@ -128,8 +120,21 @@ textarea,input{width:100%;font:600 17px/1.45 Nunito,sans-serif;color:#22264A;bor
       e.push('Mỗi năm Peekaboo hỗ trợ các con đủ điều kiện đăng ký thi Cambridge vào dịp Hè và trước Tết.');
       return { t: 'Lộ trình thi Cambridge', d: e, a: x.kid ? null : ['Luyện đề Peekaboo Cambridge', WEB + 'cambridge/'] };
     }
-    if (k === 'Định hướng lâu dài') return { t: 'Định hướng lâu dài', d: ['Lộ trình tại Peekaboo: Mầm non, Starters, Movers, Flyers, KET, PET rồi FCE.' + (x.kid ? ' Chặng tiếp theo của con là Starters.' : i >= 0 && i < 5 ? ' Sau ' + x.c + ', chặng tiếp theo của con là ' + BAC[i + 1] + '.' : ''), x.kid ? 'Lớp mầm non tập trung nghe và nói, kết hợp thuyết trình, để con tự tin giao tiếp và có nền tảng khi lên lớp Cambridge.' : 'Con học đủ 4 kỹ năng nghe, nói, đọc, viết, kết hợp thuyết trình, để tự tin giao tiếp, học tốt ở trường và thi Cambridge.', 'Peekaboo sẽ nhắn Zalo cho ba mẹ để tư vấn kỹ hơn theo mục tiêu của con.'] };
+    if (k === 'Định hướng lâu dài') return { t: 'Định hướng lâu dài', d: ['Lộ trình tại Peekaboo: Mầm non, Starters, Movers, Flyers, KET, PET rồi FCE.' + (x.kid ? ' Chặng tiếp theo của con là Starters.' : i >= 0 && i < 5 ? ' Sau ' + x.c + ', chặng tiếp theo của con là ' + BAC[i + 1] + '.' : ''), x.kid ? 'Lớp mầm non tập trung nghe và nói, kết hợp thuyết trình, để con tự tin giao tiếp và có nền tảng khi lên lớp Cambridge.' : 'Con học đủ 4 kỹ năng nghe, nói, đọc, viết, kết hợp thuyết trình, để tự tin giao tiếp, học tốt ở trường và thi Cambridge.'] };
+    if (k === KH) return { t: 'Nội dung ba mẹ cần hỗ trợ', d: ['Peekaboo đã nhận nội dung ba mẹ ghi. Ba mẹ chọn cách tư vấn bên dưới để trung tâm trả lời chi tiết nhé.'] };
     return null;
+  }
+  /* 2 nút tư vấn dưới mỗi câu trả lời: báo về chuông Văn phòng, Dashboard. Zalo thì mở luôn khung chat của trung tâm */
+  function tuVan(muc) {
+    var da = (S.tv || {})[muc], bao = el('p', { class: 'ok', role: 'status' }), er = el('p', { class: 'er', role: 'alert' }), khung = el('div', { class: 'hen', hidden: '' }), gio = el('input', { 'aria-label': 'Ngày giờ ba mẹ tiện', placeholder: 'Ví dụ: tối thứ Bảy, sau 18:00', maxlength: 200, autocomplete: 'off' });
+    var bz = el('a', { class: 'b', href: 'https://zalo.me/0888545159', target: '_blank', rel: 'noopener' }, 'Tư vấn qua Zalo'), bt = el('button', { class: 'b w', type: 'button', 'aria-expanded': 'false' }, 'Hẹn tư vấn trực tiếp'), ok = el('button', { class: 'b', type: 'button' }, 'Gửi yêu cầu hẹn');
+    var chuOk = { zalo: 'Trung tâm đã nhận yêu cầu. Ba mẹ nhắn Zalo Anh Ngữ Peekaboo 0888 545 159 nhé.', hen: 'Trung tâm đã nhận yêu cầu và sẽ nhắn ba mẹ để hẹn lịch.' }; if (da) bao.textContent = chuOk[da];
+    function bao_(kieu, nd) { er.textContent = ''; return post({ type: 'gy_tv', ma: MA, id: S.id, muc: muc, kieu: kieu, nd: nd || '' }).then(function () { (S.tv = S.tv || {})[muc] = kieu; luu(); bao.textContent = chuOk[kieu]; }); }
+    bz.onclick = function () { bao_('zalo').catch(function () {}); };   /* link vẫn mở Zalo ngay, không chờ máy chủ */
+    bt.onclick = function () { khung.hidden = !khung.hidden; bt.setAttribute('aria-expanded', String(!khung.hidden)); if (!khung.hidden) gio.focus(); };
+    ok.onclick = function () { ok.disabled = true; ok.textContent = 'Đang gửi…'; bao_('hen', gio.value.trim()).then(function () { khung.hidden = true; bt.setAttribute('aria-expanded', 'false'); }, function (e) { er.textContent = loi(e); }).then(function () { ok.disabled = false; ok.textContent = 'Gửi yêu cầu hẹn'; }); };
+    khung.append(el('strong', {}, 'Ba mẹ tiện ngày giờ nào ạ?'), gio, ok);
+    return el('div', { class: 'tv' }, [el('strong', {}, 'Ba mẹ cần tư vấn thêm?'), el('div', { class: 'hai' }, [bz, bt]), khung, er, bao]);
   }
   function gui(b, er) {
     var tl = {}; Object.keys(S.tl).forEach(function (k) { tl[k] = chu(S.tl[k]); }); if (!Object.keys(tl).length) { er.textContent = 'Ba mẹ trả lời ít nhất một câu giúp Peekaboo nhé.'; return; }
@@ -137,7 +142,7 @@ textarea,input{width:100%;font:600 17px/1.45 Nunito,sans-serif;color:#22264A;bor
     post({ type: 'gy_gui', ma: MA, id: S.id, tl: tl }).then(function () { S.xong = 1; S.ht = (S.tl.hotro || { c: [] }).c; S.tl = {}; luu(); cam(); }, function (e) { b.disabled = false; b.textContent = 'Gửi góp ý'; er.textContent = loi(e); });
   }
   function cam() {
-    var L = (S.ht || []).map(traLoi).filter(Boolean), the = L.map(function (x) { return el('section', { class: 'the tl' }, [el('h3', {}, x.t)].concat(x.d.map(function (d) { return el('p', {}, d); }), x.a ? [el('a', { class: 'b', href: x.a[1], target: '_blank', rel: 'noopener' }, x.a[0])] : [])); });
+    var L = (S.ht || []).map(traLoi).filter(Boolean), the = L.map(function (x) { return el('section', { class: 'the tl' }, [el('h3', {}, x.t)].concat(x.d.map(function (d) { return el('p', {}, d); }), x.a ? [el('a', { class: 'b', href: x.a[1], target: '_blank', rel: 'noopener' }, x.a[0])] : [], [tuVan(x.t)])); });
     show([logo(), el('div', { class: 'giua' + (L.length ? ' ds' : '') }, [boo('rocket'), el('h1', {}, 'Peekaboo cảm ơn ba mẹ!'), el('p', {}, 'Góp ý của ba mẹ bé ' + ten() + ' đã gửi đến trung tâm.' + (L.length ? ' Peekaboo gửi ba mẹ thông tin ba mẹ cần nhé.' : ''))].concat(the, [el('a', { class: L.length ? 'b w' : 'b', href: GM, target: '_blank', rel: 'noopener' }, 'Đánh giá Peekaboo trên Google Maps'),
       el('button', { class: 'b t', type: 'button', on: function () { S = moi(); i = 0; cau(); } }, 'Gửi thêm góp ý khác')]))]);
   }
