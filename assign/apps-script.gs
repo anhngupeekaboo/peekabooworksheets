@@ -1852,11 +1852,20 @@ function khaiGiang_() {
   try { cache.put('khaigiang', JSON.stringify(out), 3600); } catch (e) {}
   return out;
 }
+/* ✅ Mới thu: 30 khoản học phí gần nhất trong KHOAN THU, ngày thu mới nhất trước, cùng ngày thì dòng ghi sau đứng trước. Không trả tổng. */
+function thuMoi_(ss) {
+  var nay = ymd_(new Date()), sh = ss.getSheetByName('KHOAN THU'), a = thuRows_(ss).map(function (r, i) { return { row: i + 2, ngay: dmy_(r[0]), ten: r[2].trim(), lop: r[3].trim(), tien: money_(r[5]), hd: r[6].trim() }; })
+    .filter(function (x) { return x.ngay && x.ngay <= nay && x.ten && x.tien > 0 && x.lop.indexOf('Thu khác: ') !== 0; })
+    .sort(function (x, y) { return x.ngay < y.ngay ? 1 : x.ngay > y.ngay ? -1 : y.row - x.row; }).slice(0, 30);
+  var wc = a.length ? thuWho_(sh, false) : 0, who = wc ? sh.getRange(1, wc, sh.getLastRow(), 1).getDisplayValues() : [];
+  a.forEach(function (x) { x.nhap = who[x.row - 1] ? who[x.row - 1][0].trim() : ''; delete x.row; });
+  return a;
+}
 function thuHp_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NHAC_TAB), n = sh ? sh.getLastRow() - 1 : 0, nhac = {};
+  var ss = SpreadsheetApp.openById(DSHS_ID), sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NHAC_TAB), n = sh ? sh.getLastRow() - 1 : 0, nhac = {};
   (n > 0 ? sh.getRange(2, 1, n, 4).getDisplayValues() : []).forEach(function (r) { nhac[r[2] + '|' + r[3]] = r[0].slice(0, 10); });
-  return { ok: true, nay: ymd_(new Date()), kg: khaiGiang_(), nhac: nhac, che: cheMap_(), hd: feeOf_(SpreadsheetApp.openById(DSHS_ID), '\u0000').hd };
+  return { ok: true, nay: ymd_(new Date()), kg: khaiGiang_(), nhac: nhac, che: cheMap_(), hd: feeOf_(ss, '\u0000').hd, moi: thuMoi_(ss) };
 }
 /* Chế độ thu của từng bé trong từng lớp: thu toàn bộ (mặc định) hoặc thu theo tháng, chia n kỳ, kỳ đầu ngày `tu`, các kỳ sau cùng ngày mỗi tháng.
    Mỗi lần đổi ghi thêm 1 dòng, dòng dưới cùng là chế độ đang dùng. Số tiền từng kỳ do web tính từ số phải thu và đã thu của bé. */
