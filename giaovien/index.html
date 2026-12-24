@@ -6,7 +6,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="xem.js?v=1"></script>
 <title>Teacher portal · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=6">
-<style>body{-webkit-user-select:none;user-select:none}.gv-tabs{display:flex;gap:8px;flex-wrap:wrap}.gv-tabs button{font:800 18px "Baloo 2",Nunito,system-ui,sans-serif;padding:6px 18px;border-radius:999px;border:2px solid #d8dcef;background:#fff;color:#33479C;cursor:pointer}.gv-web{width:100%;min-height:700px;border:0;border-radius:18px;background:#fff;display:block;margin-top:14px}.gv-tabs button.on{background:#33479C;border-color:#33479C;color:#fff}.gv-acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.gv-acc .pill{margin:0;padding:5px 14px}@media(max-width:700px){.hd2{flex-direction:column-reverse;align-items:stretch}}</style></head><body>
+<style>.gv-thay{background:#FFF3C4;border-radius:24px;padding:14px 18px 18px;margin:14px 0}.gv-thay h3{margin:0 0 10px;color:#33479C;font:800 22px/1.2 "Baloo 2",Nunito,sans-serif}.gv-thay .ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.gv-thay .o{background:#fff;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;color:#22264A}.gv-thay .o b{font:800 19px/1.2 "Baloo 2",Nunito,sans-serif}.gv-thay .pill{margin:6px 0 0;text-align:center}body{-webkit-user-select:none;user-select:none}.gv-tabs{display:flex;gap:8px;flex-wrap:wrap}.gv-tabs button{font:800 18px "Baloo 2",Nunito,system-ui,sans-serif;padding:6px 18px;border-radius:999px;border:2px solid #d8dcef;background:#fff;color:#33479C;cursor:pointer}.gv-web{width:100%;min-height:700px;border:0;border-radius:18px;background:#fff;display:block;margin-top:14px}.gv-tabs button.on{background:#33479C;border-color:#33479C;color:#fff}.gv-acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.gv-acc .pill{margin:0;padding:5px 14px}@media(max-width:700px){.hd2{flex-direction:column-reverse;align-items:stretch}}</style></head><body>
 <header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
 <div id="app" class="app">
 <section class="hero"><div class="wr">
@@ -81,6 +81,17 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     };
     return b;
   }
+  function thay(root) {
+    var s = JSON.parse(sessionStorage.getItem('pk-portal') || '[]');
+    fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'lp_thay', gv: s[0], pw: s[1] }) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok || !j.thay || !j.thay.length) return;
+      root.append(el('section', { class: 'gv-thay', 'aria-label': 'Lớp dạy thay' }, [el('h3', {}, ['🔁 Lớp dạy thay']), el('div', { class: 'ds' }, j.thay.map(function (x) {
+        var p = x.d.split('-'), t = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(+p[0], p[1] - 1, +p[2]).getDay()], u = PKC.planOf(x.level, x);
+        return el('div', { class: 'o' }, [el('b', {}, [x.lop]), el('span', {}, [t + ' ' + dm(x.d) + ' · ' + x.gio + (x.n ? ' · Day ' + x.n : '')]),
+          u ? el('a', { class: 'pill solid', href: u + (x.n ? '#day=' + x.n : '') }, ['Lesson plan ' + x.level + PKC.roadTag(x)]) : el('span', { class: 'no' }, ['No lesson plan yet for ' + x.level])]);
+      }))]));
+    }).catch(function () {});
+  }
   function show(j) {
     app.innerHTML = '';
     var out = el('button', { class: 'pill', type: 'button' }, ['Log out']);
@@ -92,7 +103,10 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Teacher portal']), el('h1', {}, ['Hello, ', el('span', {}, [j.gv])])]),
       el('img', { class: 'boo', src: '../theme/boo/teacher.png', alt: '', width: 200, height: 171 })])]), main);
     var ALL = !j.classes.length && window.parent !== window && !window.PK_XEM;
-    if (!j.classes.length && !ALL) { main.append(el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
+    /* 🔁 buổi dạy thay sắp tới (tên cô trên Lịch dạy của lớp khác): mở được lesson plan của lớp đó */
+    var thayB = el('div');
+    if (!ALL && !window.PK_XEM) thay(thayB);
+    if (!j.classes.length && !ALL) { main.append(thayB, el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
     /* lớp có buổi học hôm nay lên đầu, sau đó các lớp theo buổi học kế tiếp gần nhất */
     var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], t0 = new Date().getDay();
     function wait(c) {
@@ -145,7 +159,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       tabs.append(b);
     });
     h2.replaceWith(tabs);
-    lichV.append(lichBox); classV.append(pdB, board);
+    lichV.append(lichBox); classV.append(thayB, pdB, board);
     main.append(classV, lichV, pdV, kqV, bvV, bcV, webV, hdV);
     if (!ALL) PKMT.init(EP, j.gv, JSON.parse(sessionStorage.getItem('pk-portal') || '[]')[1]);
     PKVD.init(EP, j.gv, JSON.parse(sessionStorage.getItem('pk-portal') || '[]')[1]);
