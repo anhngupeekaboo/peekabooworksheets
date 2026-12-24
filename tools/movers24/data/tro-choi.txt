@@ -1,0 +1,193 @@
+// Trò chơi mở đầu bài ngữ pháp 1 của từng buổi.
+// sort Tiêu đề / nhóm 1 / nhóm 2 …  rồi mỗi dòng "1 từ; từ" = từ thuộc nhóm 1
+// match Tiêu đề  rồi "= vế trái | đáp án"      pairs Tiêu đề  rồi "= thẻ | thẻ"      pop Câu hỏi  rồi "+ từ đúng; …" và "- từ sai; …"
+== 1
+sort Who does it? Who gets it? / Chủ ngữ (trước động từ) / Tân ngữ (sau động từ)
+1 I; he; she; we; they
+2 me; him; her; us; them
+pop Bắn những quả có tân ngữ (đứng sau động từ): I can see …
++ me; him; her; us; them
+- I; he; we; they
+== 2
+sort was or were? / was / were
+1 I; he; Aunt Mary; the scarf; it
+2 you; we; they; my cousins; the boots
+pairs Trò chơi: lật thẻ tìm cặp hiện tại – quá khứ
+= go | went
+= buy | bought
+= see | saw
+= give | gave
+= make | made
+= wear | wore
+== 3
+sort Regular or irregular? / Thêm -ed / Bất quy tắc
+1 helped; played; cooked; carried; stopped
+2 ate; drank; bought; drove; had
+pop Bắn những quả là động từ quá khứ!
++ ate; drank; fell; ran; gave; sat
+- eat; drink; run; sit
+== 4
+sort Did, was or were? / Did … ? / Was … ? / Were … ?
+1 ___ you see the film?; ___ she go home?; ___ they play chess?
+2 ___ he happy?; ___ it cold?; ___ the film good?
+3 ___ you tired?; ___ they late?; ___ the boys at home?
+pairs Trò chơi: lật thẻ tìm cặp câu hỏi – trả lời
+= Did you sleep well? | Yes, I did.
+= Was it cold? | No, it wasn't.
+= Were they at home? | Yes, they were.
+= Did she phone? | No, she didn't.
+== 5
+pop Bắn những động từ đi với “to + động từ” (want to go …)
++ want; need; learn; choose; would like; try
+- can; must; Let's; could
+sort to + verb / Đúng ✓ / Sai ✗
+1 I want to sleep.; She needs to go.; We'd like to eat.
+2 I want sleep.; She needs going.; We'd like eat.
+== 6
+sort go, play or do? / go / play / do
+1 swimming; fishing; skating; shopping
+2 football; chess; the piano; basketball
+3 homework; gymnastics; sport
+pop Bắn những từ đi với “enjoy”: I enjoy …
++ reading; dancing; cooking; riding; singing
+- read; to dance; cook; to sing
+== 7
+sort Where or why? / to + nơi chốn (Where?) / to + động từ (Why?)
+1 to the shop; to the zoo; to the park; to school
+2 to buy milk; to see lions; to play football; to learn English
+match Bấm từ rồi bấm ô: đến đó để làm gì?
+= Go to the library | to read books
+= Go to the market | to buy fruit
+= Go to the hospital | to see a doctor
+= Go to the cinema | to watch a film
+== 8
+sort In the classroom / You must … / You mustn't …
+1 listen to the teacher; do your homework; be kind; put up your hand
+2 shout; run; throw your books; sleep
+pop Bắn những việc phải làm để khoẻ mạnh: You must …
++ clean your teeth; wash your hands; drink water; go to bed early
+- eat ten cakes; play with fire; watch TV all night
+== 9
+match Nghe bạn nói rồi chọn lời đề nghị phù hợp
+= It's cold in here! | Shall I close the window?
+= This bag is very heavy. | Shall I carry it for you?
+= I'm thirsty. | Shall I get you some water?
+= I can't find my pencil. | Shall I give you mine?
+sort Now or then? / Bây giờ: can, can't / Lúc trước: could, couldn't
+1 I ___ swim now.; She ___ help you today.
+2 I ___ walk when I was one.; He ___ sleep last night.
+== 10
+match Bao nhiêu ngày trong một tuần? Chọn trạng từ đúng
+= Mon ✓ Tue ✓ Wed ✓ Thu ✓ Fri ✓ Sat ✓ Sun ✓ | always
+= Mon ✓ Tue ✓ Wed ✓ Thu ✓ Fri ✓ Sat ✓ Sun ✗ | usually
+= Mon ✗ Tue ✓ Wed ✗ Thu ✗ Fri ✗ Sat ✗ Sun ✗ | sometimes
+= Mon ✗ Tue ✗ Wed ✗ Thu ✗ Fri ✗ Sat ✗ Sun ✗ | never
+sort Trạng từ đứng đúng chỗ chưa? / Đúng ✓ / Sai ✗
+1 I am always happy.; He never eats fish.; We often play chess.
+2 I always am happy.; He eats never fish.; We play often chess.
+== 11
+match Bấm trạng từ của mỗi tính từ
+= good | well
+= happy | happily
+= careful | carefully
+= fast | fast
+= quiet | quietly
+= hard | hard
+pop Bắn những quả là trạng từ: She sings …
++ well; loudly; beautifully; quietly; badly
+- loud; quiet; bad; careful
+== 12
+sort Before or after? / very … / … a lot
+1 tall; happy; heavy; clever; noisy
+2 read; laugh; sleep; talk; run
+sort very or too? / very (rất, vẫn được) / too (quá, không được)
+1 It's ___ hot, but I can drink it.; She's ___ young, but she can swim.
+2 It's ___ hot. I can't drink it.; He's ___ young to drive.
+== 13
+sort because or but? / because (lý do) / but (trái ngược)
+1 I'm wet ___ it's raining.; I'm tired ___ I ran a lot.; She's sad ___ she lost her cat.
+2 It's old ___ it's good.; I'm small ___ I'm strong.; He's rich ___ he isn't happy.
+match Ghép hai nửa câu
+= I was asleep when | Dad came home.
+= Do you want tea or | juice?
+= I washed my hands and | had lunch.
+= He can't run because | his leg hurts.
+== 14
+sort in, on or at? / in / on / at
+1 July; winter; the morning; 2025
+2 Monday; Friday evening; 5th May; Sunday
+3 night; two o'clock; the weekend; half past six
+pop Bắn những quả đi với “on”
++ Tuesday; Saturday; Monday morning; 1st June
+- March; summer; six o'clock; night
+== 15
+match Bạn muốn hỏi về điều gì?
+= một người | Who
+= một nơi | Where
+= thời gian | When
+= lý do | Why
+= số lượng đếm được | How many
+= tuổi | How old
+sort Câu trả lời cho câu hỏi nào? / Where? / When? / Who?
+1 in the park; at school; next to the river
+2 at six o'clock; in May; last night
+3 my uncle; Daisy; our teacher
+== 16
+sort who or which? / … who (người) / … which (con vật, đồ vật)
+1 a nurse; a pirate; my aunt; a farmer; the boy
+2 a parrot; a helmet; the bus; a book; a shark
+match Bấm từ đúng cho mỗi câu đố
+= a person who helps ill people | a doctor
+= an animal which can jump very well | a kangaroo
+= a thing that you wear on your feet | a boot
+= a place which has lots of trees | a forest
+== 17
+sort What do you need? / Hot and sunny ☀️ / Cold and snowy ❄️
+1 swimsuit; shorts; sunglasses; ice cream
+2 coat; scarf; boots; hot soup
+pop Bắn những từ nói về thời tiết: It's …
++ sunny; cloudy; windy; raining; snowing; cold
+- hungry; clever; curly
+== 18
+match Bạn ấy bị sao vậy?
+= My head hurts. | I've got a headache.
+= My tooth hurts. | I've got toothache.
+= I ate too much. | I've got a stomach-ache.
+= My nose is red and wet. | I've got a cold.
+= I'm very, very hot. | I've got a temperature.
+sort hurts or hurt? / … hurts / … hurt
+1 My back; My arm; Her knee
+2 My legs; My feet; His eyes
+== 19
+sort Is it right? / Đúng ✓ / Sai ✗
+1 How about going out?; What about a game?; How about singing?
+2 How about go out?; What about to play?; How about sing?
+pop Bắn những từ nói về cảm xúc: I'm …
++ bored; angry; excited; afraid; surprised; tired
+- curly; fair; straight
+== 20
+sort Every day or in the past? / Thói quen / Chuyện quá khứ
+1 When it rains, I stay at home.; When I'm sad, I sing.; When he's hungry, he eats.
+2 When I was six, I had a cat.; When it rained, we ran.; When she fell, she cried.
+match Chọn số đúng
+= twenty + one | twenty-one
+= five x ten | fifty
+= ten x ten | a hundred
+= ten + seven | seventeen
+= seven x ten | seventy
+== 21
+sort good at or go for a …? / I'm good at … / Let's go for a …
+1 maths; drawing; cooking; singing
+2 walk; swim; drive; ride
+pop Bắn những quả đi với “good at”
++ swimming; dancing; music; running; chess
+- swim; dance; to run
+== 22
+sort I know or I think? / I know (chắc chắn) / I think (ý kiến riêng)
+1 Two and two is four.; Cows eat grass.; Fish live in water.; May is after April.
+2 Blue is the best colour.; Maths is boring.; Dogs are nicer than cats.; This song is great.
+pairs Trò chơi: lật thẻ tìm cặp
+= I | think
+= She | thinks
+= They | know
+= He | knows

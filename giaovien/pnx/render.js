@@ -242,7 +242,7 @@ function pageBase(ctx, T, imgs, title, sub, pageNo, footer) {
   // footer
   font(ctx, 11.5, 600); ctx.fillStyle = T.mute;
   ctx.fillText(footer, 32, H - 18);
-  const pg = `Trang ${pageNo}/2`; ctx.fillText(pg, W - 32 - ctx.measureText(pg).width, H - 18);
+  const pg = typeof pageNo === 'string' ? 'Trang ' + pageNo : `Trang ${pageNo}/2`; ctx.fillText(pg, W - 32 - ctx.measureText(pg).width, H - 18);
   ctx.strokeStyle = T.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(32, H - 36); ctx.lineTo(W - 32, H - 36); ctx.stroke();
 }
 
@@ -397,6 +397,26 @@ function partTable(ctx, title, sub, parts, T, color) {
   };
 }
 
+/** Kết quả Mock test: mỗi kĩ năng 1 thanh %, vạch mục tiêu 80%, tổng và gợi ý ôn tập */
+function mockBlock(ctx, m, T, color) {
+  return (s) => {
+    const st = Math.min(s, 1.2), pad = 16 * st, rh = 28 * st, size = 13.5 * st, lh = 1.35, box = m.tong == null ? 0 : 104 * st;
+    const L = (w) => m.gy ? layout(ctx, [{ runs: [{ t: 'Gợi ý: ' + m.gy }] }], w - pad * 2 - box, size, lh) : null;
+    const measure = (w) => { const l = L(w); return { h: pad * 2 + 34 * st + m.rows.length * rh + (l ? l.h + 6 * st : 0) }; };
+    return { measure, draw: (x, y, w, h) => {
+      const l = L(w); card(ctx, x, y, w, h, T, color); titlePill(ctx, x + pad, y + pad - 2 * st, 'MOCK TEST', 'Kết quả bài thi thử · mục tiêu 80% mỗi kĩ năng', color, 'star', T, st);
+      let ty = y + pad + 34 * st + Math.max(0, h - measure(w).h) / 2; const tx = x + pad, bx = tx + 142 * st, bw = w - pad * 2 - box - 142 * st - 58 * st - (box ? 14 * st : 0);
+      if (box) { const g = m.tong >= 80, bh = Math.min(76 * st, h - pad * 2), by = y + (h - bh) / 2; rrect(ctx, x + w - pad - box, by, box, bh, 14 * st); ctx.fillStyle = g ? '#DDF3E6' : '#FFEBD9'; ctx.fill(); ctx.fillStyle = g ? '#0B6B3A' : '#9A3A05'; ctx.textAlign = 'center'; font(ctx, 12.5 * st, 700); ctx.fillText('Tổng', x + w - pad - box / 2, by + bh * .32); font(ctx, 28 * st, 800, HEADF); ctx.fillText(m.tong + '%', x + w - pad - box / 2, by + bh * .75); ctx.textAlign = 'left'; }
+      m.rows.forEach((r) => {
+        const cy = ty + rh / 2, g = r[3] >= 80; font(ctx, 15 * st, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText(r[0], tx, cy + 5 * st); font(ctx, 13.5 * st, 700); ctx.fillText(r[1] + '/' + r[2] + ' câu', tx + 54 * st, cy + 5 * st);
+        rrect(ctx, bx, cy - 6 * st, bw, 12 * st, 6 * st); ctx.fillStyle = T.chip; ctx.fill(); if (r[3]) { rrect(ctx, bx, cy - 6 * st, Math.max(12 * st, bw * r[3] / 100), 12 * st, 6 * st); ctx.fillStyle = g ? '#2F9E5B' : '#F08A24'; ctx.fill(); }
+        ctx.fillStyle = T.ink; ctx.fillRect(bx + bw * .8, cy - 10 * st, 2, 20 * st); font(ctx, 16 * st, 800, HEADF); ctx.fillStyle = g ? '#0B6B3A' : '#9A3A05'; ctx.fillText(r[3] + '%', bx + bw + 10 * st, cy + 5.5 * st); ty += rh;
+      });
+      if (l) drawLines(ctx, l, tx, ty + 6 * st, w - pad * 2 - box, size, lh, T.ink, T.deep);
+    } };
+  };
+}
+
 function footerText(stu, c) {
   const who = [stu.nickname, stu.name].filter(Boolean).join(' – ');
   return `Peekaboo English Center${c.class ? ' · ' + c.class : ''}${who ? ' · Phiếu của ' + who : ''}`;
@@ -449,11 +469,88 @@ export function drawPage2(ctx, data, T, imgs) {
   return { overflow: f.overflow, scale: f.s };
 }
 
+/* ---------------- Phiếu 1 trang: kết quả cả tháng + ô "Nội dung học" có link chi tiết ---------------- */
+function linkTile(ctx, x, y, w, h, t, T, color) {
+  rrect(ctx, x, y, w, h, 14); ctx.fillStyle = T.chip; ctx.fill(); ctx.strokeStyle = color + '88'; ctx.lineWidth = 1.4; ctx.stroke();
+  iconCircle(ctx, x + 20, y + 20, 11, color, t.icon);
+  font(ctx, 14, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText(t.title, x + 38, y + 25);
+  const L = layout(ctx, [{ runs: [{ t: t.text || '—' }] }], w - 24, 11.5, 1.32);
+  const max = Math.max(1, Math.floor((h - 64) / (11.5 * 1.32)));
+  const lines = L.lines.slice(0, max);
+  drawLines(ctx, { lines }, x + 12, y + 40, w - 24, 11.5, 1.32, T.ink, color);
+  font(ctx, 11.5, 800); ctx.fillStyle = T.deep; const more = 'Xem chi tiết ›'; ctx.fillText(more, x + 12, y + h - 11);
+  ctx.save(); ctx.strokeStyle = T.deep; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 12, y + h - 8.5); ctx.lineTo(x + 12 + ctx.measureText(more).width, y + h - 8.5); ctx.stroke(); ctx.restore();
+}
+export function drawOne(ctx, data, T, imgs) {
+  const c = data.common; const st = data.student; const X = 32, CW = W - 64;
+  pageBase(ctx, T, imgs, 'MONTHLY REPORT CARD', 'Kết quả học tập & nhận xét trong tháng', '1/1', footerText(st, c));
+  if (imgs.mascot1) ctx.drawImage(imgs.mascot1, W - 172, 38, 62, 62 * imgs.mascot1.height / imgs.mascot1.width);
+  let y = 162;
+  // thẻ tên + thông tin lớp
+  rrect(ctx, X, y, CW, 70, 22); ctx.fillStyle = T.paper; ctx.fill(); ctx.strokeStyle = T.pink; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.stroke(); ctx.setLineDash([]);
+  iconCircle(ctx, X + 38, y + 35, 22, T.deep, 'heart');
+  const nick = st.nickname || st.name || '';
+  font(ctx, 28, 800, HEADF); ctx.fillStyle = T.deep; let nk = nick; while (ctx.measureText(nk).width > 250 && nk.length > 3) nk = nk.slice(0, -1);
+  ctx.fillText(nk, X + 72, y + 38);
+  font(ctx, 13.5, 700); ctx.fillStyle = T.ink; let nm = st.nickname ? st.name || '' : ''; while (ctx.measureText(nm).width > 250 && nm.length > 3) nm = nm.slice(0, -1);
+  ctx.fillText(nm, X + 73, y + 58);
+  const metas = [['CLASS', c.class], ['TEACHER', c.teacher], ['DAY', c.day], ['TIME', c.time], ['TOPIC', c.topic]].filter(([, v]) => v).slice(0, 4);
+  metas.forEach(([l, v], i) => {
+    const mx = X + 340 + (i % 2) * 196, my = y + 24 + Math.floor(i / 2) * 28;
+    font(ctx, 10, 800); ctx.fillStyle = T.mute; ctx.fillText(l, mx, my);
+    font(ctx, 13.5, 800, HEADF); ctx.fillStyle = T.ink; let vv = String(v).replace(/\s*\n\s*/g, ' '); while (ctx.measureText(vv).width > 120 && vv.length > 3) vv = vv.slice(0, -1);
+    ctx.fillText(vv, mx + ctx.measureText(l).width * 0 + 66, my);
+  });
+  y += 70 + 12;
+  // kết quả & nhận xét (như trang 2 cũ)
+  const parts = st.parts || {};
+  const checkRows = [];
+  if (!parts.worksheets) checkRows.push({ label: 'Worksheets', value: st.worksheets });
+  if (!parts.workbook) checkRows.push({ label: 'Workbook', value: st.workbook });
+  checkRows.push({ label: 'Video trả bài', value: st.video });
+  if (!parts.shadowing && st.shadowing) checkRows.push({ label: 'Shadowing', value: st.shadowing });
+  const rows = [];
+  const PT = { worksheets: ['WORKSHEETS', 'Kết quả bài tập theo tuần'], workbook: ['WORKBOOK', 'Kết quả theo tuần'], shadowing: ['SHADOWING', 'Điểm lồng tiếng'] };
+  ['worksheets', 'workbook', 'shadowing'].forEach((k, i) => { if (parts[k]) rows.push({ items: [{ w: CW, mk: partTable(ctx, PT[k][0], PT[k][1], parts[k], T, T.sec[i === 0 ? 0 : i === 1 ? 1 : 3]) }] }); });
+  if (st.mock) rows.push({ items: [{ w: CW, mk: mockBlock(ctx, st.mock, T, T.sec[3]) }] });
+  if (checkRows.length) rows.push({ items: [{ w: CW, mk: checklist(ctx, checkRows, T) }] });
+  if (st.presentation) rows.push({ items: [{ w: CW, mk: textBlock(ctx, { title: 'PRESENTATION', sub: 'Nhận xét phần thuyết trình', color: T.sec[2], icon: 'mic', paras: feedbackParas(st.presentation), T, size: 13.5 }) }] });
+  if (st.feedback) rows.push({ items: [{ w: CW, mk: textBlock(ctx, { title: 'TEACHER’S FEEDBACK', sub: 'Nhận xét chung của giáo viên', color: T.sec[3], icon: 'chat', paras: feedbackParas(st.feedback), T, size: 13.5 }) }] });
+  const LC = data.content; const lcH = LC ? 176 : 0;
+  const avail = H - 48 - y - lcH - (LC ? 12 : 0);
+  const f = rows.length ? fit(rows, avail, 10) : { s: 1, hs: [], overflow: false };
+  rows.forEach((row, i) => { row.items[0].mk(Math.min(f.s, 1.05)).draw(X, y, CW, f.hs[i]); y += f.hs[i] + 10; });
+  const links = [];
+  if (LC) {
+    y = H - 48 - lcH;
+    const color = T.sec[1];
+    card(ctx, X, y, CW, lcH, T, color);
+    titlePill(ctx, X + 14, y + 12, 'LESSON CONTENT', 'Nội dung học trong tháng · bấm hoặc quét mã để xem chi tiết', color, 'book', T, 0.9);
+    const q = LC.qr; const qs = q ? 118 : 0;
+    const tx = X + 14, ty = y + 48, th = lcH - 60, gap = 10;
+    const tw = (CW - 28 - (qs ? qs + 14 : 0) - gap * 2) / 3;
+    LC.items.forEach((it, i) => {
+      const xx = tx + i * (tw + gap);
+      linkTile(ctx, xx, ty, tw, th, it, T, T.sec[i % T.sec.length]);
+      if (it.url) links.push({ x: xx, y: ty, w: tw, h: th, url: it.url });
+    });
+    if (q) {
+      const qx = X + CW - 14 - qs, qy = ty;
+      rrect(ctx, qx - 4, qy - 4, qs + 8, qs + 8, 10); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = T.line; ctx.lineWidth = 1; ctx.stroke();
+      const n = q.length, cell = qs / n; ctx.fillStyle = '#1d2340';
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q[r][k]) ctx.fillRect(qx + k * cell, qy + r * cell, cell + 0.3, cell + 0.3);
+      font(ctx, 9.5, 700); ctx.fillStyle = T.mute; const cap = 'Quét mã xem chi tiết'; ctx.fillText(cap, qx + (qs - ctx.measureText(cap).width) / 2, qy + qs + 14);
+      if (LC.url) links.push({ x: qx, y: qy, w: qs, h: qs, url: LC.url });
+    }
+  }
+  return { overflow: f.overflow, scale: f.s, links };
+}
+
 /** Vẽ 1 trang lên canvas với tỉ lệ k (1 = 794×1123) */
 export function renderPage(canvas, page, data, theme, imgs, k) {
   canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
   const ctx = canvas.getContext('2d');
   ctx.setTransform(k, 0, 0, k, 0, 0); ctx.textBaseline = 'alphabetic';
   const T = THEMES[theme] || THEMES.pastel;
-  return page === 1 ? drawPage1(ctx, data, T, imgs) : drawPage2(ctx, data, T, imgs);
+  return page === 'one' ? drawOne(ctx, data, T, imgs) : page === 1 ? drawPage1(ctx, data, T, imgs) : drawPage2(ctx, data, T, imgs);
 }

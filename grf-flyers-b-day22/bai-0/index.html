@@ -11,6 +11,7 @@
 <style>.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}.pic{display:block;max-width:100%;margin:10px auto;border:2px solid #e6dcc4;border-radius:14px}.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pics figure{margin:0;text-align:center}.pics figcaption{font-weight:800}.pics img{width:100%;border:2px solid #e6dcc4;border-radius:12px}textarea.wr{width:100%;min-height:170px;font:18px/1.7 Nunito,sans-serif;padding:12px;border:2px solid #a8e6d2;border-radius:14px;box-sizing:border-box}.wc{font-weight:800}.model{background:#f3fbf7;border-left:5px solid #17977a;border-radius:10px;padding:10px 14px;margin:10px 0}.lines{display:none}@media print{.prt{display:none}textarea.wr,.noprint{display:none!important}.lines{display:block}.lines div{border-bottom:1px dashed #999;height:34px}.model{display:none}.pic{max-height:150mm}}</style>
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF Flyers B · Day 22</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
@@ -18,14 +19,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF FLYERS B · DAY 22 · COLLINS TEST 1 – LISTENING (POST-TEST)</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">23 từ trong bài nghe Collins Test 1 · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 23 từ</h2>
@@ -39,7 +35,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["striped", "adjective", "with long thin lines of different colours", "có sọc", "the boy in green and black striped shorts", "Listening P1"], ["sail", "verb", "to move a boat on water", "đi thuyền, thả thuyền", "The one who’s sailing his boat in the river?", "Listening P1"], ["kite", "noun", "a toy that flies in the wind on a long string", "con diều", "She’s flying the kite.", "Listening P1"], ["curly", "adjective", "with lots of round shapes, not straight (for hair)", "xoăn", "the boy with curly blonde hair", "Listening P1"], ["straight", "adjective", "not curly", "thẳng (tóc)", "the boy with straight brown hair", "Listening P1"], ["museum", "noun", "a building where you can see old or interesting things", "bảo tàng", "I’m going to visit three museums.", "Listening P2"], ["history", "noun", "the study of things that happened in the past", "lịch sử", "I love history.", "Listening P2"], ["hotel", "noun", "a building where you pay to sleep and eat when you are away from home", "khách sạn", "a lovely hotel next to a river", "Listening P2"], ["holiday", "noun", "a time when you do not go to school or work and often travel", "kỳ nghỉ", "I always go on holiday with her.", "Listening P2"], ["tidy", "adjective", "with everything in the right place", "gọn gàng", "Come and see how tidy it is!", "Listening P3"], ["rucksack", "noun", "a bag that you carry on your back", "ba lô", "It was in my rucksack.", "Listening P3"], ["castle", "noun", "a big old stone building with tall walls where kings and queens lived", "lâu đài", "the class visit to the castle", "Listening P3"], ["torch", "noun", "a small light that you hold in your hand", "đèn pin", "Here’s the torch that I got for my birthday.", "Listening P3"], ["armchair", "noun", "a comfortable chair with parts for your arms", "ghế bành", "It was behind the armchair.", "Listening P3"], ["supermarket", "noun", "a big shop where you can buy food and other things", "siêu thị", "I need to go to the supermarket.", "Listening P4"], ["library", "noun", "a place with lots of books that you can borrow", "thư viện", "I don’t want to go to the library.", "Listening P4"], ["grandmother", "noun", "the mother of your mother or father", "bà", "He’s gone to visit his grandmother.", "Listening P4"], ["spotted", "adjective", "with a pattern of small round marks", "có chấm bi", "my purple and pink spotted dress", "Listening P4"], ["cookie", "noun", "a small sweet flat cake; a biscuit", "bánh quy", "You can take the cookies we made.", "Listening P4"], ["pyramid", "noun", "a very old, big stone building with four sides that meet at the top", "kim tự tháp", "The pyramid.", "Listening P5"], ["flag", "noun", "a piece of cloth with colours and a picture on it", "lá cờ", "the two flags at the back of the picture", "Listening P5"], ["camel", "noun", "a big animal with one or two humps on its back that lives in the desert", "lạc đà", "There’s a man on a camel.", "Listening P5"], ["goat", "noun", "a farm animal with horns that gives milk", "con dê", "colour one of the goats", "Listening P5"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f993,26f5,1fa81,1f469-200d-1f9b1,1f487-200d-2640-fe0f,1f3db-fe0f,1f3db-fe0f,1f3e8,1f9f3,1f9f9,1f392,1f3f0,1f526,1f6cb-fe0f,1f6d2,1f4da,1f475,1f406,1f36a,1f42b,1f3c1,1f42a,1f410');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

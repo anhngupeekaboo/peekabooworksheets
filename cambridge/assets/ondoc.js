@@ -12,10 +12,10 @@ const h=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Objec
 const COL={red:'#e53935',blue:'#1e66d0',green:'#2e9d48',yellow:'#ffd600',orange:'#ff8c1a',pink:'#ff7eb6',purple:'#8e44ad',brown:'#8d5a2b',black:'#222',grey:'#9e9e9e',gray:'#9e9e9e'};
 const VI={red:'đỏ',blue:'xanh dương',green:'xanh lá',yellow:'vàng',orange:'cam',pink:'hồng',purple:'tím',brown:'nâu',black:'đen',grey:'xám',gray:'xám'};
 const HINT={
- tick:'👉 Bấm thẳng vào ô vuông trên đề để đánh dấu. Muốn đổi thì bấm ô khác.',
- write:'👉 Gõ từ vào ô ngay trên chỗ trống của đề.',
- under:'👉 Mỗi câu hỏi nằm ngay dưới bức tranh của nó.',
- paint:'👉 Chọn màu mực ở thanh màu, rồi chạm vào đồ vật trên tranh để tô. Chọn 🧽 để xoá màu đã tô.'};
+ tick:'👉 Tap a box on the page.',
+ write:'👉 Write on the page.',
+ under:'👉 Look at each picture. Answer the questions.',
+ paint:'👉 Drag a colour onto the picture.'};
 const place=(el,pg,x,y)=>{el.classList.add('odpos');el.style.left=x+'%';el.style.top=y+'%';pg.append(el)};
 const R0=EX.renderPart;
 EX.renderPart=async(V,part,mount,mode)=>{
@@ -73,10 +73,10 @@ async function paint(V,part,mount,mode){
  const ex=part.items.find(q=>q.example);const qs=part.items.filter(q=>!q.example);
  const exObj=part.exObj,exCol=part.exColour;
  let ink=null,paintMap={};
- const pal=h('div',{class:'odpal'},h('span',{class:'wc'},'Màu mực: '));
- const sw=[...(part.colours||Object.keys(COL)),'erase'].map(c=>{const b=h('button',{type:'button',class:'odsw'+(c==='erase'?' er':''),title:c==='erase'?'Xoá màu':c+' – '+(VI[c]||c),'aria-label':c,'aria-pressed':'false',style:c==='erase'?'':'background:'+(COL[c]||c)},c==='erase'?'🧽':'');
-  b.onclick=()=>{ink=c;sw.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));inkLab.textContent=c==='erase'?'đang xoá':(c+' ('+(VI[c]||c)+')')};return b});
- const inkLab=h('b',{class:'odink'},'chưa chọn');
+ const pal=h('div',{class:'odpal'},h('span',{class:'wc'},'Colours: '));
+ const sw=[...(part.colours||Object.keys(COL)),'erase'].map(c=>{const b=h('button',{type:'button',class:'odsw'+(c==='erase'?' er':''),title:c==='erase'?'Eraser':c+' – '+(VI[c]||c),'aria-label':c,'aria-pressed':'false',style:c==='erase'?'':'background:'+(COL[c]||c)},c==='erase'?'🧽':'');
+  b.onclick=()=>{ink=c;sw.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));inkLab.textContent=c==='erase'?'eraser':(c+' ('+(VI[c]||c)+')')};return b});
+ const inkLab=h('b',{class:'odink'},'choose a colour');
  pal.append(...sw,h('span',{class:'wc'},' → '),inkLab);sheet.before(pal);
  const spots={};
  Object.entries(part.objs||{}).forEach(([o,[im,x,y]])=>{const s=h('span',{class:'odspot'+(o===exObj?' ex':'')});place(s,pgs[im]||pgs[0],x,y);spots[o]=s});
@@ -89,16 +89,16 @@ async function paint(V,part,mount,mode){
  pgs.forEach(pg=>pg.addEventListener('click',e=>{
   if(allLocked())return;const R=pg.getBoundingClientRect();const x=(e.clientX-R.left)/R.width*100,y=(e.clientY-R.top)/R.height*100;
   let best=null,bd=1e9;Object.entries(spots).forEach(([o,s])=>{if(s.parentElement!==pg)return;const d=Math.hypot(parseFloat(s.style.left)-x,(parseFloat(s.style.top)-y)*R.height/R.width);if(d<bd){bd=d;best=o}});
-  if(!best||bd>9){PK.toast&&PK.toast('Chạm đúng vào đồ vật cần tô nhé!');return}
-  if(best===exObj){PK.toast&&PK.toast('Đồ vật này là ví dụ, đã tô sẵn rồi.');return}
-  if(okObj(best)&&items.some(i=>i.locked&&i.q.object===best)){PK.toast&&PK.toast('Chỗ này đã đúng rồi.');return}
-  if(!ink){PK.toast&&PK.toast('Hãy chọn màu mực trước nhé!');return}
+  if(!best||bd>9){PK.toast&&PK.toast('Tap the thing you want to colour!');return}
+  if(best===exObj){PK.toast&&PK.toast('This is the example.');return}
+  if(okObj(best)&&items.some(i=>i.locked&&i.q.object===best)){PK.toast&&PK.toast('This one is correct.');return}
+  if(!ink){PK.toast&&PK.toast('Choose a colour first!');return}
   if(ink==='erase')delete paintMap[best];else paintMap[best]=ink;
   spots[best].classList.remove('ok','bad');draw()}));
  const fbBox=h('div',{class:'odfb'});sheet.after(fbBox);
  const painted=()=>Object.keys(paintMap).filter(o=>o!==exObj).length;
  qs.forEach((q,k)=>{
-  const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>Câu '+q.no+':</b> <span class="k">'+q.keyText+'</span>'+(q.ex?'<br>'+q.ex:'');fbBox.append(fb);
+  const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>Question '+q.no+':</b> <span class="k">'+q.keyText+'</span>'+(q.ex?'<br>'+q.ex:'');fbBox.append(fb);
   const it={q,ok:false,locked:false,checked:false,el:pgs[0],
    answered:()=>painted()>k,correct:()=>paintMap[q.object]===q.colour,
    focus:()=>pgs[0].scrollIntoView({block:'center'}),
@@ -111,7 +111,7 @@ async function paint(V,part,mount,mode){
   items.push(it)});
  if(exObj)paintMap[exObj]=exCol;draw();
  if(mode==='practice'&&items.length){const fm=h('div',{style:'margin-top:14px'});(tb||fbBox).before(fm);
-  PK.flow(fm,items,{allowBlank:false,onStage:s=>{if(tb){tb.hidden=s!=='final';if(s!=='final')ts.hidden=true}}})}
+  PK.flow(fm,items,{...EX.FL,allowBlank:false,onStage:s=>{if(tb){tb.hidden=s!=='final';if(s!=='final')ts.hidden=true}}})}
  return {items,manual:null,card,showT:()=>{if(tb)tb.hidden=false}};
 }
 })();
@@ -126,7 +126,7 @@ PK.flow=(mount,items,opt={})=>{
  const o2=Object.assign({},opt,{
   onStage:s=>{opt.onStage&&opt.onStage(s);mount.dispatchEvent(new CustomEvent('pkstage',{detail:s,bubbles:true}))},
   onCheck:(st,sc)=>{opt.onCheck&&opt.onCheck(st,sc);
-   if(st==='first'&&sc===items.length){const b=mount.querySelector('.sbar .btns');const f=b&&b.children[2];if(f)setTimeout(()=>{f.click();PK.toast&&PK.toast('🎉 Đúng hết ngay lần đầu! Đọc giải thích bên dưới nhé.')},400)}}});
+   if(st==='first'&&sc===items.length){const b=mount.querySelector('.sbar .btns');const f=b&&b.children[2];if(f)setTimeout(()=>{f.click();PK.toast&&PK.toast('🎉 All correct! Read the explanations below.')},400)}}});
  return F0(mount,items,o2)};
 const R1=EX.renderPart;
 EX.renderPart=async(V,part,mount,mode)=>{
@@ -152,9 +152,9 @@ function spec(part,r,mode){
  /* transcript: replay per question + highlighted answer lines */
  const ts=card.querySelector('.tscript');
  if(ts&&au){ts.querySelectorAll('i').forEach(i=>{const m=i.textContent.trim().match(/^(\d+)|^Example/i);if(!m)return;const n=m[1]||'0';const sg=segs[n];if(!sg)return;
-   i.before(h('button',{type:'button',class:'odplay',title:'Nghe lại đoạn này',onclick:()=>play(sg[0],sg[1])},'🔁 Nghe lại '+(n==='0'?'ví dụ':'câu '+n)),' ')});
+   i.before(h('button',{type:'button',class:'odplay',title:'Listen again',onclick:()=>play(sg[0],sg[1])},'🔁 Listen again: '+(n==='0'?'example':'question '+n)),' ')});
   if(!ts.querySelector('i')&&segs['0']){}
-  ts.querySelectorAll('mark.tq').forEach(m=>{const sg=segs[m.dataset.q];if(sg){m.title='Bấm để nghe lại đoạn câu '+m.dataset.q;m.onclick=()=>play(sg[0],sg[1])}})}
+  ts.querySelectorAll('mark.tq').forEach(m=>{const sg=segs[m.dataset.q];if(sg){m.title='Listen again: question '+m.dataset.q;m.onclick=()=>play(sg[0],sg[1])}})}
  card.addEventListener('pkstage',e=>{const s=e.detail;
   if(s==='final'&&ts){ts.hidden=false;const tb=ts.previousElementSibling;if(tb)tb.hidden=false}});
 }

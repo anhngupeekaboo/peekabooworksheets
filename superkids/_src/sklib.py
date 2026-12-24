@@ -1,6 +1,6 @@
 """Thư viện dựng trang SuperKids: viết index.html cho từng bài + trang chủ đề.
 Mỗi bài là 1 thư mục .../<topic>/<day>/bai-N/index.html, nạp superkids/assets/sk.js."""
-import json, os, random, html
+import json, os, random, html, sys
 
 SK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../superkids
 
@@ -15,22 +15,30 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <script>window.SK = {cfg};</script>
-<script src="{root}assets/sk.js"></script>
+<script src="{root}assets/sk.js?v=2"></script>
 <script src="{root}../lookup/lookup.js" defer></script>
 </body>
 </html>
 """
 
 INS = {
-    'flash': ('Look, listen and say.', 'Nhìn tranh, nghe và nói theo. Chạm vào tranh để nghe lại.', 'i-flash'),
+    'flash': ('Look, listen and say.', 'Chạm vào thẻ để lật, mặt sau có nghĩa tiếng Việt. Trượt hoặc bấm mũi tên để sang thẻ khác.', 'i-flash'),
     'match': ('Listen and match.', 'Chạm loa nghe từ, rồi chạm vào tranh đúng.', 'i-match'),
     'quiz': ('Listen and touch.', 'Nghe và chạm vào tranh đúng.', 'i-listen'),
     'yesno': ('Listen. Yes or no?', 'Nhìn tranh, nghe câu hỏi. Đúng chạm ✔, sai chạm ✘.', 'i-yesno'),
     'pairs': ('Find the pairs.', 'Lật 2 thẻ giống nhau. Nghe và nói tên.', 'i-pairs'),
     'spell': ('Listen and spell.', 'Nghe đánh vần, chạm chữ cái theo đúng thứ tự (chữ mờ trong ô là gợi ý).', 'i-spell'),
     'order': ('Listen and put them in order.', 'Chạm tranh theo đúng thứ tự.', 'i-order'),
-    'speak': ('Listen and say.', 'Nghe, nói theo, rồi bấm 🎤 để thu giọng của bé.', 'i-say'),
+    'hear': ('Listen and put the pictures in order.', 'Nghe hết các câu, rồi chạm tranh theo thứ tự con nghe được.', ''),
 }
+
+
+def hear_talk(pres, day):
+    """Bài thuyết trình: nghe từng lượt 3 câu, chạm tranh theo thứ tự (thay 'Say it!' thu âm). pres: [(audio, câu, hình)]."""
+    sys.path.insert(0, os.path.join(os.path.dirname(SK), 'kids/_src'))
+    import nospeak
+    name, cfg = nospeak.convert('superkids-b', [{'audio': i, 'img': im, 'text': t} for i, t, im in pres], True, day)
+    return name, {k: v for k, v in cfg.items() if not k.startswith('ins_')}
 
 
 def write_lesson(topic_dir, day_slug, n, title, cfg, crumb, nxt=None, emoji='🌞'):

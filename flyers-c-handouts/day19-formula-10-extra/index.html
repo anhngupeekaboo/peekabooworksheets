@@ -20,7 +20,7 @@ table.th{width:100%;border-collapse:collapse;margin:4px 0}table.th th{background
 .key{border:2px dashed #2e7d32;border-radius:8px;padding:8px 12px;margin-top:16px;background:#f3fbf3}
 .ft{text-align:center;color:#8a5a00;font:700 11px Arial,sans-serif;margin-top:14px}
 @media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:auto;padding:0}@page{size:A4;margin:13mm 14mm}h3{break-after:avoid}}
-</style></head>
+</style><script src="../../assign/print-lock.js?v=1"></script></head>
 <body>
 <div class="bar"><a href="../">← Tất cả handout</a><span style="flex:1"></span>
 <button type="button" id="p1">🖨️ In đề (không đáp án)</button><button type="button" class="alt" id="p2">🖨️ In kèm đáp án</button><button type="button" class="alt" id="tk">👀 Hiện / ẩn đáp án</button></div>
@@ -41,4 +41,5 @@ document.getElementById('p1').addEventListener('click',()=>{sh.classList.remove(
 document.getElementById('p2').addEventListener('click',()=>{sh.classList.add('show-key');setTimeout(()=>print(),50)});
 document.getElementById('tk').addEventListener('click',()=>sh.classList.toggle('show-key'));
 </script>
-</body></html>
+<script src="../handout.js?v=1"></script>
+<script src="../../assign/back.js?v=1" defer></script></body></html>

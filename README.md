@@ -17,23 +17,36 @@ alone, so exercises work as before.
   (database from skypediacode/english-vietnamese-dictionary, CC BY-SA 4.0;
   see `lookup/LICENSE.md`).
 
+## Theme lesson plan
+
+Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tập `kids/` và `superkids/`.
+**Trang chủ và phần Cambridge giữ giao diện riêng, không áp theme này**; Góc tự học, IELTS và các trang Day khác cũng vậy.
+
+- `theme.css`, `theme.js`: trang làm bài của học sinh, cùng kiểu với cổng giáo viên: thanh logo, khung vàng cong, thẻ nhiều màu, đồi ở cuối trang. `theme.js` còn thêm các nút (chọn bài, bài trước / tiếp, làm lại, về Day, Day trước / sau, nội dung và video từ `noidung/map.json`, mở lại bài được giao; học sinh không có nút sang Day sau Day được gửi)
+  và nhớ điểm tốt nhất trên máy của bé (localStorage `pk-best`, không gửi đi đâu). Trang mới trong `kids/`, `superkids/` tự có theme qua `lookup/lookup.js`.
+- `cam.css`: trang chọn cấp độ, bảng lesson plan (HTML sinh từ `kids/_src/lpweb.py`), cổng giáo viên và phiếu nhận xét. Theo style trang chủ Cambridge, không dùng `theme.css`/`theme.js`.
+- Chỉ dùng mascot Boo, mỗi trang / dạng bài một dáng theo chủ đề, vẽ bằng `python3 tools/theme/boo.py` (bộ phận ở `boo_lib.py`): `theme/boo/*.png` cho mọi trang, `theme/img/boo-*.svg` có chuyển động cho trang làm bài, kèm các tên file cũ (danh sách COPY). Xem thử: `--xem anh.png [tên dáng]`. Phong cảnh SVG vẽ bằng `python3 tools/theme/scenery.py`.
+- Sau khi sửa: tăng `?v=` ở nơi nạp theme. Trang không muốn dùng theme: `<html data-no-theme>`.
+
 ## Giao bài (assignment mode)
 
 Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 
 - **Chế độ học sinh (mặc định, public):** không thấy nút Giao bài và mọi nút 🖨 in
   (Cambridge, IELTS, handout PET). Góc dưới trái chỉ có nút 🔑 nhỏ.
+- **Văn phòng (giao bài):** đăng nhập ở `office/` (tài khoản tên `Văn phòng` trong tab "🔐 Tài khoản GV") → trang hiện tất cả giáo viên + lớp, mỗi lớp có nút **Assign homework**
+  (chọn Day → copy tin nhắn; danh sách Day ở `office/days.json`, sinh từ `kids/_src/lpweb.py`; GRF, Flyers C, KET, PET: `kids/_src/lpweb_extra.py --days`). Trong tab đó mọi trang bài có **📤 Giao bài**. Giáo viên (🔑) **không có** nút này, chỉ làm trực tiếp.
 - **Chế độ giáo viên:** bấm 🔑 → nhập mật khẩu giáo viên (cùng mật khẩu in đáp án
   Cambridge, chỉ lưu dạng SHA-256 `TH`) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải nhập lại, hiện
-  📤 Giao bài, các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
+  các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
   Đây là ẩn giao diện, không phải bảo mật: nội dung vẫn nằm trên web công khai.
 - **Trang Day (nhiều bài):** bấm **📤 Giao bài** ra cả danh sách link, có tiêu đề dạng "DAY 1-2: Numbers 1-10", mỗi bài 1 dòng; copy 1 lần gửi nhóm lớp.
-- **Giáo viên:** bấm **📤 Giao bài** (góc dưới bên trái) → chọn Giáo viên, Lớp (danh sách lớp + lịch học đọc
+- **Tạo link trên trang bài (văn phòng):** bấm **📤 Giao bài** (góc dưới bên trái) → chọn Giáo viên, Lớp (danh sách lớp + lịch học đọc
   từ file LỊCH DẠY 2026, tab tháng hiện tại, qua `?list=1` của Apps Script), Day (tự điền theo bài) →
   **Tạo link giao bài** → link được copy để gửi học sinh. Hộp thoại không hiện
   hướng dẫn cài đặt hay link bảng kết quả. Nơi nhận kết quả là `DEFAULT_ENDPOINT`
   trong `assign/assign.js` (Apps Script ở `assign/apps-script.gs`).
-- **Học sinh:** mở link → nhập Họ tên Tiếng Việt + Nickname (nhớ trên máy) →
+- **Học sinh:** mở link → bảng tên hiện ngay: bấm tên mình trong danh sách lớp (hoặc nhập tay). Mỗi lần mở link hỏi 1 lần, tên lần trước đứng đầu →
   điểm Lần 1 và kết quả cuối tự gửi về Sheet. Đi tiếp sang các bài con trong
   cùng thư mục vẫn giữ chế độ giao bài.
 - **Google Sheet:** mỗi tuần (Thứ Hai → Chủ Nhật) một tab "Tuần 21.12 – 27.12.2026"
@@ -43,6 +56,10 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
   ket, pet, ielts…) và Part từ tên bài ("Reading Part 3", "Dạng 2").
 - **📅 Tổng hợp năm yyyy:** tab đầu tiên, mỗi học sinh một dòng cả năm (số tuần,
   số bài, điểm TB, số bài từng tháng T1…T12).
+- **📸 Chụp hình:** bài SK chỉ ra ảnh sau khi đã nộp (`lastRes` trong `assign.js`); ảnh và màn kết thúc ghi từng câu
+  con chọn gì, đáp án đúng (`SKLOG` trong `sk.js` → `PKA_DETAIL`). Bài grammar còn lượt sửa thì chưa ghi đáp án.
+  Trang Day ra bảng điểm từng bài.
+- **Học sinh không có nút Home** (`theme/theme.js`, `staff`); chỉ giáo viên và văn phòng thấy.
 - **💬 Góp ý bài:** học sinh bấm nút trên thanh "Bài được giao" (hoặc hiện sau khi
   bấm "Em làm xong rồi"), chọn cảm nhận + viết góp ý, không bắt buộc. Ghi vào tab
   "💬 Góp ý bài".
@@ -58,9 +75,14 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 `kids/<cấp>/day<a-b>/` là bài tập của từng buổi trong lesson plan cấp Kids, dựng lại từ
 bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
 
-- Mỗi Day: Flashcards · Matching · Find the pairs · Listen and touch · Luyện phát âm
-  (thay Speakable; máy nghe giọng bé và chấm ✔/✘, 3 lần mỗi câu). Day cuối mỗi Unit có
-  thêm bài luyện thuyết trình.
+- Mỗi Day: Flashcards · Matching · Find the pairs · Listen and touch · 1 bài thay
+  Speakable, **không thu âm** (`kids/_src/nospeak.py`): Pre Starters trở lên điền chữ cái còn thiếu / xếp từ thành câu
+  (`build`), TinyKids và SuperKids A nghe rồi chọn ✔/✘ (`yesno`), SmartKids nghe rồi chạm tranh theo thứ tự (`hear`).
+  Day cuối mỗi Unit có thêm bài thuyết trình cùng kiểu. Chỉ trang Shadowing trong `noidung/` còn thu âm.
+- **Submit:** mọi dạng bài trong `sk.js` có nút `✅ Submit (đã làm/tổng)`; bé chọn và đổi thoải mái, chỉ chấm sau khi bấm Submit.
+  Dạng mới dùng hàm `pager()` để có sẵn ◀ ▶ và Submit; không chấm ngay khi chạm. Starters C Day 15–24 theo cùng cách.
+- **Khoá theo Day** (`theme/theme.js`, `lock`): học sinh mở link Day nào thì chỉ xem Day đó và các Day trước, không có nút
+  sang Day sau. Giáo viên (🔑) và văn phòng thấy đủ. Đây là ẩn giao diện, không phải bảo mật.
 - Nút **📄 Tải PDF bài tập in** trên trang Day: PDF A4 khung Peekaboo (header, footer,
   số trang): Look and match · Trace the words · Look and circle.
 - Dựng lại: `python3 kids/_src/wwkids.py kids/_src/levels/<cấp>.json --audio --pdf`.
@@ -68,8 +90,85 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
   `authorUserId` trong `window.pageData` của trang `wordwall.net/play/...`), màu Unit và câu
   thuyết trình. Cần mở mạng tới `user.cdn.wordwall.net`.
 
+## Địa chỉ riêng cho Giáo viên, Văn phòng, Dashboard
+
+| Trang | Địa chỉ | File |
+|---|---|---|
+| Giáo viên | https://anhngupeekaboo.github.io/peekabooteacher/ | `giaovien/index.html` |
+| Văn phòng | https://anhngupeekaboo.github.io/peekaboooffice/ | `office/index.html` |
+| Dashboard | https://anhngupeekaboo.github.io/peekaboodashboard/ | `tong/index.html` |
+| Trang Cambridge (Cambridge practice) | https://anhngupeekaboo.github.io/peekaboocambridge/ | `index.html` (các trang bài tập vẫn ở `/peekabooworksheets/…`, **không đổi tên repo** vì link đã gửi và bảng thống kê dùng địa chỉ đó) |
+| Danh sách lesson plan | https://anhngupeekaboo.github.io/peekaboolessonplan/ | `lesson-plan/index.html` (sinh từ `kids/_src/lpweb.py`; tab đang đăng nhập Giáo viên / Văn phòng thì về trang chủ của tài khoản đó) |
+
+Repo `anhngupeekaboo.github.io` chỉ chứa trang nạp: nó đọc file ở cột cuối và đặt `<base>` về thư mục cũ, nên **chỉ sửa code ở repo này**.
+Địa chỉ cũ tự chuyển sang địa chỉ mới (trừ khi mở trong khung của Dashboard). Trong 3 trang này dùng `document.baseURI`, không dùng `location.href`, để dựng link; không dùng `href="#…"`.
+
+**Trang con** (`assign/shell.js`, chỉ 3 trang này nạp): bấm link nào của web cũng mở trong khung phủ ngay trên trang đang đăng nhập, có thanh **🏠 Home / ← Back**; địa chỉ thành `…/peekabooteacher/#/lesson-plan/…`.
+Link ngoài và link học sinh (`?b=`, `?giao=`) vẫn mở tab mới. Trang học sinh không có thanh này.
+
+**Nút ← quay lại** (`assign/back.js`): mọi trang có nút tròn ở góc dưới bên trái, nạp qua `assign.js` / `shell.js` (trang không có 2 file đó nạp thẳng). Chỉ lùi trong web Peekaboo; chưa có gì để lùi thì ẩn. Ở Giáo viên, Office, Dashboard, mỗi lần đổi mục trên menu cũng là một bước.
+
 ## Cổng giáo viên (`giaovien/`)
 
-https://anhngupeekaboo.github.io/peekabooworksheets/giaovien/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file THỐNG KÊ). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan") và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
+https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + nhập mật khẩu (tab "🔐 Tài khoản GV" trong file riêng ở folder "BẢO MẬT - WEB PEEKABOO", id `SECRET_ID` trong `assign/apps-script.gs`). Trang hiện các lớp của cô theo file LỊCH DẠY (tháng này + tháng trước), mỗi lớp có Lesson plan + Bài tập online (tab "📚 Lesson plan" cùng file bảo mật) và Phiếu nhận xét (file mang tên lớp trong folder PHIẾU NHẬN XÉT). Lớp đã qua buổi cuối quá 7 ngày tự ẩn.
+
+**Đổi mật khẩu** (`giaovien/doimk.js`, `pwChange_` trong `assign/apps-script.gs`): giáo viên bấm **🔑 Change password** cạnh Log out, nhập mật khẩu cũ và mật khẩu mới (6–30 ký tự, không dấu, không khoảng trắng). Mật khẩu mới ghi vào tab "🔐 Tài khoản GV"; cô quên thì quản lý xem hoặc sửa trong tab đó. Tài khoản Văn phòng, Tổng, Doanh thu chỉ đổi trong file.
+
+**Kết quả làm bài** (`PKC.loadResults` trong `giaovien/cls.js`, `results_` trong `assign/apps-script.gs`): thẻ lớp hiện chấm màu của Day mới nhất, bấm **Class results** xem bảng điểm theo Day. Lấy từ các tab tuần (20 tuần gần nhất) và danh sách lớp DS HS. Giáo viên chỉ nhận lớp mình, `Văn phòng` / `Tổng` nhận tất cả. Bài làm không qua link giao bài thì không được tính.
+
+**Ảnh đại diện** (`theme/avatar.js`): mặc định là mascot, bấm vào để tải ảnh lên. Ảnh giáo viên lưu theo tài khoản ở tab "🖼 Ảnh giáo viên" trong file bảo mật (`photoSave_`). Ảnh học sinh chỉ lưu trên máy của bé (localStorage `pk-ava`), không gửi đi đâu.
+
+**Xem và in tài liệu:** giáo viên và học sinh chỉ xem (`print-view/?f=…` mở PDF bằng pdf.js; nút 🖨 trên trang bài thành "Xem bản in"). Chỉ tài khoản `Văn phòng` và `Tổng` (đăng nhập ở `office/`, cờ `pk-office` trong sessionStorage) có in màu, in trắng đen và tải về. Đây là ẩn nút trên giao diện, không phải khoá file: ai có link trực tiếp tới file PDF vẫn mở được. Mã ở `assign/assign.js`.
+
+**Video và tài liệu Drive:** `assign/drive-view.js` mở link Drive (và link YouTube có class `vid`, `vd`, `pka-vd`) trong khung nổi ngay trên trang, không sang Drive. `assign.js` tự nạp; trang không dùng `lookup.js` phải tự thêm thẻ script. Link thư mục phải khai các video trong `FOLDERS`. File mới trên Drive phải tắt quyền tải của người xem (Chia sẻ → bánh răng).
+
+**Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; sai 3 lần thì máy đó đợi 15 phút. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
+
+**Poster / slide thuyết trình:** ảnh nằm ở `noidung/slides/<mã>/<n>.webp`, xem bằng `noidung/slides/?d=<mã>`. Không dùng link Canva / Drive vì link đó đòi quyền xem. `kids/_src/slides.py` ghi cấp độ và Day của từng bộ, `python3 kids/_src/slides.py add <mã> <pdf hoặc ảnh>` để thêm hoặc thay ảnh, rồi chạy lại `lpweb.py`, `lpweb_extra.py`, `noidung.py`. Nút hiện ở lesson plan, trang nội dung bài học, thẻ "Bài thuyết trình" trên trang Day và thanh "Bài được giao" (`assign/assign.js`).
+
+**Ảnh Shadowing:** `kids/_src/shadow_pics.json` ghi ảnh cho từng câu (`"<cấp độ>/<chủ đề>": [[câu, tên ảnh], …]`), ảnh `sh<chủ đề>-NN.webp` cắt từ video mẫu nằm ở `kids/<cấp độ>/img/`. `kids/_src/noidung.py` đọc file này; câu không có trong file thì lấy flashcard có từ trùng.
+
+**Luyện Cambridge / Tự học ở nhà:** hai thẻ `PKC.study()` trong `giaovien/cls.js`; `lesson-plan/` và `office/` có thêm copy link, mã QR và poster (`share/`; poster tự học dựng bằng `tools/theme/poster.py`).
+
+**Lộ trình KET, PET 2026 (Prepare, lộ trình cũ):** thư mục `ket-a-2026-day…` đến `pet-c-2026-day…`, lesson plan `lesson-plan/<cấp>-2026.html`, nhãn xám 2026 trên thẻ cấp độ và thẻ lớp (danh sách lớp: `Y26` trong `giaovien/cls.js`). Cách dựng: `tools/prepare2026/README.md`.
+
+**Trang lesson plan của Flyers C, GRF, KET, PET A** sinh từ `python3 kids/_src/lpweb_extra.py`. Script tìm thư mục theo tiền tố của cấp (`grf-movers-a-day…`); Day nằm ở thư mục tên khác phải khai trong `EXTRA`, bài chỉ gửi sau khi thi thì khai trong `AFTER`. Nút Lesson plan trên thẻ lớp chỉ hiện cho cấp có trong `LPW` (`giaovien/index.html`).
+- KET, GRF KET, PET có bảng đủ 30 buổi: nội dung ở `kids/_src/plans.json`. Khi lesson plan gốc đổi, tải file .xlsx rồi chạy `python3 kids/_src/plans_import.py ket-a=<file>` (tự bỏ link và mật khẩu), sau đó chạy lại `python3 kids/_src/lpweb.py`.
+- KET, PET Compact: Speaking Test buổi 14 và 30, Mock Test buổi 28 (Listening) và 29 (Reading & Writing). Lịch này nằm ở `compact()` trong `kids/_src/plans_import.py`, `_two()` trong `kids/_src/mock.py`, `tests()` và `mocks()` trong `giaovien/cls.js`, `lcTests()` trong `office/lich-core.js` (chép sang `assign/apps-script.gs`).
+- Link Mock Test trong lesson plan: khai báo Day → số đề ở `kids/_src/mock.py` (chỉ link, không bao giờ ghi mật khẩu), rồi chạy lại `python3 kids/_src/lpweb.py`.
+
+**Link lesson plan** không ghi trong repo (repo công khai), chỉ ở tab "📚 Lesson plan" của file bảo mật. Dòng ghi đúng tên lớp (vd `GRF MOVERS B32`) được ưu tiên hơn dòng cấp độ.
+
+**Thẻ lớp** (`giaovien/cls.js`, dùng chung với `office/`): số buổi đã học / tổng (24 buổi Starters trở xuống, 30 buổi Movers trở lên; lớp theo lộ trình cũ khai ở `OLD`). Góc phải là ngày test speaking: nền đỏ = ô có chữ TEST trong Lịch dạy, viền đỏ có dấu ~ = ước tính theo mốc buổi 8/16/24/30.
 
 **📝 Viết phiếu nhận xét** (`giaovien/phieu.html`): phiếu hằng tháng của lớp. Nội dung học (Vocabulary, Grammar, Presentation) điền sẵn từ `giaovien/pnx/templates.json` theo level + chủ đề (chọn theo số buổi đã học), Worksheets từng tuần tự điền từ các tab "Tuần …" của sheet THỐNG KÊ (khớp họ tên + lớp). Giáo viên ghi nhận xét, bấm Lưu (tự lưu mỗi phút) → tab "📝 Phiếu nhận xét". Xem trước và tải PDF từng bé hoặc cả lớp; bản vẽ phiếu (`pnx/render.js`, `pnx/pdfwriter.js`, font, hình) lấy từ Peekaboo Report Card Designer. Thêm mẫu cho level mới: thêm vào `templates.json`. Sau khi sửa `assign/apps-script.gs` cần dán lại và Deploy → New version.
+
+## Flashcard 2 mặt (Movers → PET)
+
+Mọi bài flashcard từ Movers trở lên dùng chung `theme/flash.js` + `theme/flash.css`: mặt trước là từ vựng, mặt sau là ảnh, định nghĩa tiếng Anh và nghĩa tiếng Việt; chỉ đọc tiếng Anh.
+**👆 Tự lật** (bấm thẻ) hoặc **🔁 Lật tự động** (đọc từ → lật → đọc định nghĩa → thẻ sau), tốc độ 0.6× / 0.8× / 1× / 1.2× nhớ trên máy.
+
+- Trang mới làm theo kiểu cũ (`PK.flashcards`, `OW.flash`, `fcw`): chạy `python3 tools/flash/apply.py <thư mục>` để đổi sang thẻ mới. `tools/petcompact` và `tools/grfket` tự chạy bước này.
+- Ảnh của từ: `tools/flash/pics.txt` (mỗi dòng: emoji, rồi các từ; `từ~chữ` khi một từ có nhiều nghĩa, chọn theo chữ trong nghĩa tiếng Việt). Ảnh là Fluent Emoji 3D của Microsoft (MIT), trong `theme/fc/i/`; ảnh chưa có thì thêm `--emoji <thư mục webp>`.
+- Audio còn thiếu tự tạo bằng edge-tts vào `theme/fc/a/`.
+- Sửa `flash.js` hoặc `flash.css` thì tăng `?v=` trên các trang và `VER` trong `apply.py`.
+
+## Báo cáo giáo viên 2027
+
+- `office/baocao.js`: mục 📋 Báo cáo GV trên Dashboard (mọi giáo viên, sửa từng ô rồi bấm Done) và 📋 Báo cáo 2027 trên trang giáo viên (chỉ xem báo cáo của mình, gửi phản hồi).
+- `assign/apps-script.gs`: nhóm `bc*` và `cc*`. Số lớp, sĩ số, ngày nghỉ lấy từ Lịch dạy; ngày nghỉ, đi trễ lấy thêm từ file trong folder CHẤM CÔNG GIÁO VIÊN; phiếu nhận xét lấy từ tab "Phiếu nhận xét". Học sinh đạt giải và hoạt động trung tâm nhập tay.
+- Ô đã sửa tay luôn thắng số tự động, bấm "↺ Số tự động" để bỏ sửa. Dữ liệu nằm trong file "BÁO CÁO GIÁO VIÊN 2027": tab `Sửa báo cáo`, `Phản hồi giáo viên`, `Số liệu tháng` (tháng đã qua 10 ngày thì chốt), `Chấm công đã đọc`.
+- File chấm công nhận hai kiểu: danh sách (cột tên, ngày, nghỉ / trễ / ghi chú) hoặc bảng mỗi cột một ngày (N, V, P là nghỉ; T, trễ là đi trễ). File tên bắt đầu bằng "MẪU" thì bỏ qua.
+
+## Điểm danh và Lớp Phụ Đạo
+
+- `office/phudao.js`: nút Điểm danh trong bảng bài tập (văn phòng, dashboard), trang Phụ đạo, ô LỚP PHỤ ĐẠO của giáo viên. Dùng chung cho `office/`, `tong/`, `giaovien/`.
+- `phu-dao/`: link chung cho phụ huynh chọn, đổi, hủy buổi phụ đạo (không đăng nhập, không hiện họ của bé, ghi chú của cô và số bé trong buổi).
+- `assign/apps-script.gs`: nhóm `dd_*` (điểm danh), `pd_*` (phụ đạo), `ph_*` (phụ huynh). Dữ liệu nằm trong file Google Sheet riêng "ĐIỂM DANH VÀ PHỤ ĐẠO - PEEKABOO", tự tạo ở lần lưu đầu tiên. Buổi phụ đạo lấy từ ô `PHỤ ĐẠO` trên lịch dạy.
+- Bé vắng vào danh sách chờ; có mặt ở buổi phụ đạo thì xong 1 buổi vắng cũ nhất; vắng buổi phụ đạo thì vẫn nằm trong danh sách.
+
+## Vinh danh học sinh
+
+- `office/vinhdanh.js`: nút 🏆 Vinh danh trong thẻ của bé (văn phòng, dashboard) và lời nhắc chụp ảnh trên ô lớp (`PKC.vd`, cả trang giáo viên). Nhắc vào ngày lớp của bé có buổi học, tới khi có người bấm Đã chụp.
+- `assign/apps-script.gs`: nhóm `vh*`, dữ liệu ở tab "🏆 Vinh danh" của file kết quả. Giáo viên của lớp thấy trong chuông (`assign/teach.js`).
+- Vinh danh tự vào mục "Học sinh đạt giải" của Báo cáo giáo viên (`vhNam_`), tính cho cô dạy bé lúc ghi, theo năm của ngày nhận giải. Giải trước 2027 nằm ở báo cáo 2027. Các dòng tài khoản Tổng tự ghi vẫn giữ riêng.

@@ -1,0 +1,166 @@
+// == Day Tên bộ thẻ · từ | định nghĩa tiếng Anh | nghĩa
+== 1 Animals · Face and body
+bat|a small animal that flies at night|con dơi
+bear|a big, strong animal with thick fur|con gấu
+dolphin|a clever sea animal that jumps out of the water|cá heo
+kangaroo|an animal from Australia that jumps very well|chuột túi
+panda|a black and white animal that eats bamboo|gấu trúc
+parrot|a colourful bird that can learn to talk|con vẹt
+shark|a big fish with lots of sharp teeth|cá mập
+whale|the biggest animal in the sea|cá voi
+beard|the hair on a man's chin|râu
+moustache|the hair above a man's mouth|ria mép
+neck|the part of your body under your head|cổ
+shoulder|the part of your body at the top of your arm|vai
+back|the part of your body behind your stomach|lưng
+tooth|a hard, white thing in your mouth that you bite with|răng
+== 2 Clothes · Family
+coat|you wear this over your clothes when it is cold|áo khoác
+scarf|you wear this around your neck|khăn quàng cổ
+sweater|a warm thing you wear on the top part of your body|áo len
+helmet|a hard hat that you wear when you ride a bike|mũ bảo hiểm
+swimsuit|you wear this when you go swimming|đồ bơi
+boots|big shoes that you wear in the rain or snow|đôi ủng
+aunt|the sister of your mum or dad|cô, dì
+uncle|the brother of your mum or dad|chú, bác, cậu
+cousin|your aunt and uncle's child|anh chị em họ
+daughter|a girl who is somebody's child|con gái
+son|a boy who is somebody's child|con trai
+grandparents|your grandma and grandpa|ông bà
+parents|your mum and dad|bố mẹ
+grown-up|a person who is not a child now|người lớn
+== 3 Food and drink · Health
+bottle|you put water or juice in this|cái chai
+cheese|yellow or white food that we make from milk|phô mai
+pasta|Italian food that you cook in hot water|mì Ý
+pancake|a thin, round, flat cake|bánh kếp
+salad|cold food made of vegetables|món rau trộn
+sandwich|two pieces of bread with food between them|bánh mì kẹp
+soup|hot food that you eat with a spoon|món súp
+vegetables|carrots, potatoes and beans are these|rau củ
+milkshake|a cold drink made of milk and fruit|sữa lắc
+hungry|you feel like this when you want to eat|đói bụng
+thirsty|you feel like this when you want to drink|khát nước
+doctor|a person who helps you when you are ill|bác sĩ
+nurse|a person who works with doctors in a hospital|y tá
+medicine|you take this when you are ill|thuốc
+== 9 School · Places
+classroom|a room where you have your lessons|phòng học
+homework|school work that you do at home|bài tập về nhà
+break|a short time to play between lessons|giờ ra chơi
+teacher|a person who helps you learn at school|giáo viên
+mistake|something that is wrong|lỗi sai
+website|a place on the internet|trang web
+bus station|a place where you get on a bus|bến xe buýt
+cinema|a place where you watch films|rạp chiếu phim
+library|a place where you can borrow books|thư viện
+hospital|a place where ill people go|bệnh viện
+market|a place outside where you buy food|chợ
+supermarket|a big shop with food and drinks|siêu thị
+swimming pool|a place where you can swim|hồ bơi
+town centre|the middle part of a town|trung tâm thị trấn
+== 10 Directions and positions · Time
+above|higher than something|ở phía trên
+below|lower than something|ở phía dưới
+near|not far from something|ở gần
+opposite|on the other side of the road from something|đối diện
+inside|in a house or a room|bên trong
+outside|not in a house or a room|bên ngoài
+upstairs|on a higher floor of a house|trên lầu
+downstairs|on a lower floor of a house|dưới nhà
+straight on|not left and not right|đi thẳng
+always|every time|luôn luôn
+sometimes|not always, but some days|thỉnh thoảng
+never|not at any time|không bao giờ
+weekend|Saturday and Sunday|cuối tuần
+yesterday|the day before today|hôm qua
+== 11 Leisure and daily activities
+get up|leave your bed in the morning|thức dậy
+get dressed|put on your clothes|mặc quần áo
+have a shower|stand under water to wash|tắm vòi sen
+wash the dishes|clean the plates and cups after dinner|rửa chén
+walk the dog|take your dog outside|dắt chó đi dạo
+listen to music|hear songs that you like|nghe nhạc
+watch a film|see a long story on a screen|xem phim
+read a comic|look at a story with lots of pictures|đọc truyện tranh
+send an email|write a message on a computer|gửi thư điện tử
+go shopping|go to the shops to buy things|đi mua sắm
+have a picnic|eat food outside in the park|đi dã ngoại
+play hide-and-seek|look for your friends in a game|chơi trốn tìm
+go to a party|have fun with friends on a birthday|đi dự tiệc
+go to bed|lie down to sleep at night|đi ngủ
+== 12 Activities · Work
+climb|go up a tree or a mountain|leo trèo
+dance|move your body to music|nhảy múa
+hop|jump on one foot|nhảy lò cò
+sail|go on water in a boat|đi thuyền buồm
+skate|move on ice in special shoes|trượt băng
+skip|jump over a rope again and again|nhảy dây
+throw|make a ball go through the air with your hand|ném
+cook|a person who makes food in a restaurant|đầu bếp
+clown|a funny person with a red nose|chú hề
+dentist|a person who looks after your teeth|nha sĩ
+driver|a person who drives a car or a bus|tài xế
+farmer|a person who grows food and has animals|nông dân
+film star|a famous person who is in films|ngôi sao điện ảnh
+pirate|a person who sails on a ship and looks for treasure|cướp biển
+== 17 The world around us · Nature
+beach|a place with sand next to the sea|bãi biển
+countryside|the land outside the city with farms and fields|miền quê
+field|a big, green place on a farm|cánh đồng
+forest|a place with lots of trees|khu rừng
+island|land with water all around it|hòn đảo
+jungle|a hot, wet place with lots of trees and wild animals|rừng nhiệt đới
+lake|a lot of water with land all around it|hồ nước
+mountain|a very, very high hill|ngọn núi
+river|a long line of water that goes to the sea|con sông
+waterfall|a place where water falls from a high place|thác nước
+leaf|a flat, green part of a tree|chiếc lá
+grass|green plants that cows eat|cỏ
+star|a small light in the sky at night|ngôi sao
+moon|the big, white light in the sky at night|mặt trăng
+== 18 Weather · Health problems · Daily language
+cloudy|when you can see lots of clouds in the sky|nhiều mây
+rainbow|lots of colours in the sky after the rain|cầu vồng
+snow|cold, white weather in winter|tuyết
+sunny|when the sun is in the sky|có nắng
+windy|when the wind is strong|có gió
+cold|when you have this, your nose is red and wet|cảm lạnh
+cough|you make this noise when your throat is ill|cơn ho
+headache|when your head hurts|đau đầu
+stomach-ache|when your stomach hurts|đau bụng
+toothache|when your tooth hurts|đau răng
+temperature|when you are ill and very hot, you have this|cơn sốt
+Well done!|you say this when somebody does something very well|Làm tốt lắm!
+Excuse me|you say this before you ask somebody a question|Xin lỗi, cho hỏi
+See you!|you say this when you leave a friend|Hẹn gặp lại!
+== 19 Feelings · Describing
+afraid|you feel like this when you see something scary|sợ hãi
+angry|you feel like this when somebody breaks your toy|tức giận
+bored|you feel like this when you have nothing to do|chán
+excited|you feel like this before a party|háo hức
+surprised|you feel like this when you see something you didn't know about|ngạc nhiên
+tired|you feel like this when you want to sleep|mệt mỏi
+brave|not afraid of dangerous things|dũng cảm
+clever|good at learning things|thông minh
+naughty|a child who does bad things is this|nghịch ngợm
+curly|hair that is not straight|xoăn
+straight|hair that is not curly|thẳng
+fair|hair that is light yellow|vàng hoe
+thin|not fat|gầy
+strong|a person who can carry heavy things is this|khoẻ mạnh
+== 20 Adjectives and adverbs · Numbers
+dangerous|not safe|nguy hiểm
+difficult|not easy|khó
+easy|not difficult|dễ
+exciting|something that is great fun is this|thú vị
+famous|when lots of people know you|nổi tiếng
+busy|when you have lots of things to do|bận rộn
+carefully|how you walk on ice|một cách cẩn thận
+quickly|how you run when you are late|một cách nhanh chóng
+slowly|how a snail moves|một cách chậm rãi
+loudly|how you shout|một cách ồn ào
+well|in a good way|giỏi, tốt
+twenty-one|the number after twenty|hai mươi mốt
+fifty|five times ten|năm mươi
+a hundred|ten times ten|một trăm

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="cam np"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Printable · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<link rel="stylesheet" href="../theme/cam.css?v=4"></head><body class="pv">
+<script src="../assign/print-lock.js?v=1"></script>
+<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><div class="tools" id="tools"></div></div></header>
+<main id="pages" aria-live="polite"><p id="msg">Loading…</p></main>
+<div id="sheet" aria-hidden="true"></div>
+<script type="module">
+/* Trang xem bản in: ?f=<đường dẫn PDF trong web>. Mọi người chỉ xem; văn phòng và tài khoản tổng (đăng nhập ở office/)
+   có in màu, in trắng đen và tải về. assign/assign.js đổi mọi link .pdf sang trang này. */
+import * as pdfjs from './vendor/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', import.meta.url).href;
+const $ = (id) => document.getElementById(id), root = new URL('../', location.href);
+const file = new URLSearchParams(location.search).get('f') || '';
+const url = new URL(file, root);
+const ok = url.origin === root.origin && url.pathname.startsWith(root.pathname) && /\.pdf$/i.test(url.pathname);
+let office = false; try { office = !!sessionStorage.getItem('pk-office'); } catch (e) {}
+const btn = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pill ' + cls; b.textContent = t; b.onclick = fn; $('tools').append(b); return b; };
+let doc = null, busy = false;
+if (office) {
+  btn('Print in color', 'solid', (e) => print(e.target, false));
+  btn('Print in black & white', '', (e) => print(e.target, true));
+  btn('Download', '', () => { const a = document.createElement('a'); a.href = url.href; a.download = url.pathname.split('/').pop(); document.body.append(a); a.click(); a.remove(); });
+} else {
+  const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Giáo viên cần in tài liệu thì nhắn văn phòng hỗ trợ nhé'; $('tools').append(n);
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && /^[sp]$/i.test(e.key)) e.preventDefault(); });
+}
+async function draw(i, scale) {
+  const p = await doc.getPage(i), v = p.getViewport({ scale }), c = document.createElement('canvas');
+  c.width = Math.round(v.width); c.height = Math.round(v.height);
+  await p.render({ canvasContext: c.getContext('2d'), viewport: v }).promise; return c;
+}
+function gray(c) {
+  const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+  for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114;
+  x.putImageData(d, 0, 0); return c;
+}
+async function print(b, bw) {
+  if (!doc || busy || !(await PKPrintLock.ask())) return; busy = true; const t = b.textContent, sheet = $('sheet'); sheet.textContent = '';
+  try {
+    const v = (await doc.getPage(1)).getViewport({ scale: 1 }), st = document.createElement('style');
+    st.textContent = `@page{size:${v.width}pt ${v.height}pt;margin:0}`; sheet.append(st);
+    for (let i = 1; i <= doc.numPages; i++) {
+      b.textContent = `Preparing ${i} / ${doc.numPages}…`;
+      const c = await draw(i, 2.6), im = new Image(); im.src = (bw ? gray(c) : c).toDataURL('image/jpeg', .92); c.width = 0; await im.decode(); sheet.append(im);
+    }
+    document.documentElement.classList.replace('np', 'pr'); window.print();
+  } finally { b.textContent = t; busy = false; }
+}
+window.addEventListener('afterprint', () => { document.documentElement.classList.replace('pr', 'np'); $('sheet').textContent = ''; });
+if (!ok) $('msg').textContent = 'This file cannot be opened.';
+else pdfjs.getDocument({ url: url.href }).promise.then(async (d) => {
+  doc = d; $('msg').remove();
+  const s = Math.min(2, (Math.min(innerWidth, 900) * Math.min(2, devicePixelRatio || 1)) / 595);
+  for (let i = 1; i <= d.numPages; i++) { const c = await draw(i, s); c.setAttribute('aria-label', 'Page ' + i); $('pages').append(c); }
+  document.body.dataset.ready = d.numPages;
+}).catch(() => { $('msg').textContent = 'Could not open this file. Please try again.'; });
+</script>
+</body></html>

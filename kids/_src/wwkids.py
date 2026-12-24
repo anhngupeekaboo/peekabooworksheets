@@ -6,9 +6,13 @@ Spec level (JSON): {"slug": "tinykids-a", "book": "TINYKIDS A", "author": 338606
   "days": [{"day": "1-2", "unit": 1, "title": "Numbers 1 – 10", "guid": "...", "pres": true}],
   "pres": {"1": ["Hello everyone!", ...]}}   # bài thuyết trình của Unit, gắn vào Day có "pres": true
 Mỗi Day sinh 4 bài như 4 link Wordwall cũ: Flashcards · Matching · Find the pairs · Listen and touch,
-cộng file PDF bài tập in (Look and match · Trace · Look and circle) có header/footer Peekaboo.
+cộng 1 bài nghe – viết / nghe – chọn không thu âm (nospeak.py, thay Speakable)
+và file PDF bài tập in (Look and match · Trace · Look and circle) có header/footer Peekaboo.
 """
 import html, io, json, shutil, os, random, re, subprocess, sys, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nospeak  # bài thay Speakable cũ (không thu âm)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo
 KIDS = os.path.join(ROOT, 'kids')
@@ -28,7 +32,7 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <script>window.SK = {cfg};</script>
-<script src="{sk}assets/sk.js"></script>
+<script src="{sk}assets/sk.js?v=2"></script>
 <script src="{rt}lookup/lookup.js" defer></script>
 </body>
 </html>
@@ -45,14 +49,13 @@ HUB = """<!DOCTYPE html>
 """
 
 INS = {
-    'speak': ('Listen and say.', 'Nghe, nói theo, rồi bấm 🎤 để thu giọng của bé và nghe lại.', 'i-say'),
-    'flash': ('Look, listen and say.', 'Nhìn tranh, nghe và nói theo. Chạm vào tranh để nghe lại.', 'i-flash'),
+    'flash': ('Look, listen and say.', 'Chạm vào thẻ để lật, mặt sau có nghĩa tiếng Việt. Trượt hoặc bấm mũi tên để sang thẻ khác.', 'i-flash'),
     'match': ('Listen and match.', 'Chạm loa nghe từ, rồi chạm vào tranh đúng.', 'i-match'),
     'pairs': ('Find the pairs.', 'Lật 2 thẻ giống nhau. Nghe và nói tên.', 'i-pairs'),
     'quiz': ('Listen and touch.', 'Nghe và chạm vào tranh đúng.', 'i-listen'),
     'gram': ('Read the grammar table, then do the exercise.', 'Đọc bảng lý thuyết rồi làm bài.', ''),
 }
-ICON = {'speak': '🎤', 'flash': '🃏', 'match': '🔗', 'pairs': '🎴', 'quiz': '👆', 'gram': '📘'}
+ICON = {**nospeak.ICON, 'flash': '🃏', 'match': '🔗', 'pairs': '🎴', 'quiz': '👆', 'gram': '📘'}
 
 
 def clean(t):
@@ -195,9 +198,9 @@ def load_text(spec, d):
     return items, mcq
 
 
-def lessons_text(items, mcq, rnd):
+def lessons_text(items, mcq, rnd, lv='movers', day=''):
     au = lambda it: ('w-' + slug(it['word'])) if len(it['word'].split()) <= 6 else None
-    L = [] if not items else [('Flashcards', {'type': 'flash', 'ins_en': 'Read, listen and say.', 'ins_vi': 'Đọc từ, nghe và nói theo; xem định nghĩa và nghĩa tiếng Việt.', 'ins_audio': '',
+    L = [] if not items else [('Flashcards', {'type': 'flash', 'ins_en': 'Read, listen and say.', 'ins_vi': 'Chạm vào thẻ để lật, mặt sau có nghĩa tiếng Việt. Trượt hoặc bấm mũi tên để sang thẻ khác.', 'ins_audio': '',
                          'cards': [{'word': it['word'], 'audio': au(it), **({'img': it['img']} if it.get('img') else {}),
                                     **({'sentText': it['def']} if it['def'] else {}), **({'vi': it['vi']} if it['vi'] else {})} for it in items]})]
     wd = [it for it in items if it['sub']]
@@ -218,7 +221,7 @@ def lessons_text(items, mcq, rnd):
         L.append(('Practice quiz', {'type': 'quiz', 'ins_en': 'Read and choose the correct answer.', 'ins_vi': 'Đọc câu hỏi và chọn đáp án đúng.', 'ins_audio': '', 'questions': qs}))
     sp = [it for it in items if au(it)][:12]
     if sp:
-        L.append(('Luyện phát âm', {'type': 'speak', 'lines': [{'audio': au(it), **({'img': it['img']} if it.get('img') else {}), 'text': it['word']} for it in sp]}))
+        L.append(nospeak.convert(lv, [{'audio': au(it), **({'img': it['img']} if it.get('img') else {}), 'text': it['word']} for it in sp], seed=day))
     return L
 
 
@@ -248,7 +251,7 @@ def gram_qs(d):
 def gram_lessons(d):
     import base64
     enc = lambda o: base64.b64encode(json.dumps(o, ensure_ascii=False).encode()).decode()[::-1]
-    return [('Grammar – ' + title, {'type': 'gram', 'ins_en': 'Read the grammar table first, then do the exercise.', 'ins_vi': '📌 Đọc bảng lý thuyết rồi bấm "Vào làm bài". Nộp bài → làm lại câu sai (có gợi ý) → xem đáp án và giải thích.', 'ins_audio': '',
+    return [('Grammar – ' + title, {'type': 'gram', 'ins_en': 'Read the grammar table first, then do the exercise.', 'ins_vi': 'Đọc bảng lý thuyết rồi bấm "Start the exercise". Bấm "Submit" để nộp → làm lại câu sai (có gợi ý) → xem đáp án và giải thích.', 'ins_audio': '',
                                      'theory': [list(r) for r in theory],
                                      'questions': [{'text': q['text'], 'options': [{'text': o} for o in q['options']],
                                                     'z': enc({'a': q['answer'], 'h': q['hint'], 'e': q['explain']})} for q in qs]})
@@ -288,7 +291,7 @@ def save_img(spec, it):
     return name
 
 
-def lessons(items, rnd):
+def lessons(items, rnd, lv, day):
     au = lambda it: 'w-' + slug(it['word'])
     cards = [{'img': it['img'], 'word': it['word'], 'audio': au(it),
               **({'sentText': it['sub']} if it['sub'] else {})} for it in items]
@@ -303,7 +306,7 @@ def lessons(items, rnd):
         rnd.shuffle(opts)
         qs.append({'audio': au(it), 'options': [{'img': o['img']} for o in opts], 'answer': opts.index(it)})
     L.append(('Listen and touch', {'type': 'quiz', 'questions': qs}))
-    L.append(('Luyện phát âm', {'type': 'speak', 'lines': [{'audio': au(it), 'img': it['img'], 'text': it['word']} for it in items]}))
+    L.append(nospeak.convert(lv, [{'audio': au(it), 'img': it['img'], 'text': it['word']} for it in items], seed=day))
     return L
 
 
@@ -320,21 +323,9 @@ def pres_lines(spec, d, allitems):
     return out
 
 
-def karaoke(spec, L):
-    """Điền mốc thời gian từng chữ (từ JSON của tts.py) cho bài speak."""
-    for _, cfg in L:
-        if cfg['type'] != 'speak': continue
-        for ln in cfg['lines']:
-            j = os.path.join(KIDS, spec['slug'], 'audio', ln['audio'] + '.json')
-            bounds = json.load(open(j))['words'] if os.path.exists(j) else []
-            words, wi = [], 0
-            for t in ln.pop('text').split():
-                core = re.sub(r"[^\w']", '', t).lower()
-                while wi < len(bounds) and re.sub(r"[^\w']", '', bounds[wi][0]).lower() != core: wi += 1
-                b = bounds[wi] if wi < len(bounds) else [t, 0, 0]; wi += 1
-                words.append([t, b[1], b[2]])
-            ln['words'] = words
-            if not ln.get('img'): ln.pop('img', None)
+def tp(t, topic):
+    """Dòng chủ đề dưới loại bài trên thẻ Exercise (bài Grammar đã có chủ đề trong tên)."""
+    return '' if t.startswith('Grammar –') else f'<small class="tp">({html.escape(topic)})</small>'
 
 
 def write_day(spec, d, items, L):
@@ -343,7 +334,7 @@ def write_day(spec, d, items, L):
     crumb = [[spec['book'], '../../'], ['Day ' + d['day'].replace('-', ' – '), '../']]
     for n, (t, cfg) in enumerate(L):
         en, vi, ia = INS[cfg['type']]; vi = cfg.pop('ins_vi', vi); en = cfg.pop('ins_en', en); ia = cfg.pop('ins_audio', ia)
-        c = {'title': f'Bài {n + 1} – {t}', 'root': '../../../../superkids/', 'aud': '../../audio/', 'img': '../../img/',
+        c = {'title': f'Exercise {n + 1} – {t}', 'root': '../../../../superkids/', 'aud': '../../audio/', 'img': '../../img/',
              'ins': {'en': en, 'vi': vi, 'audio': ia}, 'crumb': crumb, 'emoji': d.get('emoji', '⭐'),
              'next': f'../bai-{n + 2}/' if n + 1 < len(L) else '../'}
         c.update(cfg)
@@ -351,9 +342,9 @@ def write_day(spec, d, items, L):
         open(os.path.join(p, 'index.html'), 'w').write(PAGE.format(
             title=html.escape(c['title']), book=spec['book'], sk='../../../../superkids/', rt='../../../../',
             cfg=json.dumps(c, ensure_ascii=False)))
-    cards = ''.join(f'<a class="ls" href="bai-{n + 1}/"><span class="ic">{ICON[c["type"]]}</span><b>Bài {n + 1}</b><span>{t}</span></a>'
+    cards = ''.join(f'<a class="ls" href="bai-{n + 1}/"><span class="ic">{ICON[c["type"]]}</span><b>Exercise <em>{n + 1}</em></b><span>{t}</span>{tp(t, d["title"])}</a>'
                     for n, (t, c) in enumerate(L))
-    res = f'<div class="res"><a href="{spec["slug"]}-day{d["day"]}.pdf" download>📄 Tải PDF bài tập in</a></div>'
+    res = f'<div class="res"><a href="{spec["slug"]}-day{d["day"]}.pdf" download>Download worksheet (PDF)</a></div>'
     title = f'Day {d["day"].replace("-", " – ")} · {d["title"]}'
     open(os.path.join(base_dir, 'index.html'), 'w').write(HUB.format(
         title=html.escape(title), book=spec['book'], sk='../../../superkids/', rt='../../../',
@@ -363,10 +354,10 @@ def write_day(spec, d, items, L):
 
 def write_level(spec):
     days = ''.join(f'<a class="dy" href="day{d["day"]}/"><h3>Day {d["day"].replace("-", " – ")}</h3><p><b>{html.escape(d["title"])}</b>'
-                   f'<br>{html.escape(spec["units"][str(d["unit"])][0])}</p></a>' for d in spec['days'])
+                   f'<br>{html.escape(spec["units"][str(d["unit"])][0])}</p></a>' for d in sorted(spec['days'] + spec.get('onday', []), key=lambda d: int(d['day'].split('-')[0])))
     open(os.path.join(KIDS, spec['slug'], 'index.html'), 'w').write(HUB.format(
         title=spec['book'], book=spec['book'], sk='../../superkids/', rt='../../', crumb='<a href="../">Peekaboo Kids</a>',
-        body=f'<h2 class="sec">Bài tập theo buổi</h2><div class="days">{days}</div>'))
+        body=f'<h2 class="sec">Lessons</h2><div class="days">{days}</div>'))
 
 
 # ---------------------------------------------------------------- PDF (khung Peekaboo A4)
@@ -557,7 +548,7 @@ def shell(spec, d, body, num):
           f'<div class="nm"><span>Name:</span><span class="c">Class:</span></div></div>'
           f'<div class="day" style="background:{uc}"><small>DAY</small><b>{d["day"]}</b></div></div>')
     ft = (f'<div class="ft"><div class="bar"></div><span>PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</span>'
-          f'<span>{html.escape(spec["book"].title())} · 2027</span><span class="pn" style="background:{uc}">{num}</span></div>')
+          f'<span>{html.escape(spec["book"].title())}</span><span class="pn" style="background:{uc}">{num}</span></div>')
     return f'<section class="pg">{hd}<div class="bd">{body}</div>{ft}</section>'
 
 
@@ -644,12 +635,10 @@ def main():
             p = '/tmp/wwkids_items.json'; json.dump(todo, open(p, 'w'))
             subprocess.run([sys.executable, os.path.join(ROOT, 'superkids/_src/tts.py'), os.path.join(lv, 'audio'), p], check=True)
     for d, items in plan:
-        L = lessons(items, random.Random(spec['slug'] + d['day']))
+        L = lessons(items, random.Random(spec['slug'] + d['day']), spec['slug'], 'day' + d['day'])
         if d['day'] in pres:
-            L.append(('Presentation', {'type': 'speak', 'lines': [dict(x) for x in pres[d['day']]],
-                                       'ins_vi': 'Luyện bài thuyết trình: nghe từng câu, nói theo, bấm 🎤 thu giọng.'}))
+            L.append(nospeak.convert(spec['slug'], pres[d['day']], True, 'day' + d['day']))
         L += gram_lessons(d)
-        karaoke(spec, L)
         write_day(spec, d, items, L)
     write_level(spec)
     if '--pdf' in sys.argv:
@@ -672,8 +661,7 @@ def main_text(spec, lv):
             p = '/tmp/wwkids_items.json'; json.dump(todo, open(p, 'w'))
             subprocess.run([sys.executable, os.path.join(ROOT, 'superkids/_src/tts.py'), os.path.join(lv, 'audio'), p], check=True)
     for d, items, mcq in plan:
-        L = lessons_text(items, mcq, random.Random(spec['slug'] + d['day'])) + gram_lessons(d)
-        karaoke(spec, L)
+        L = lessons_text(items, mcq, random.Random(spec['slug'] + d['day']), spec['slug'], 'day' + d['day']) + gram_lessons(d)
         write_day(spec, d, items, L)
     write_level(spec)
     if '--pdf' in sys.argv:

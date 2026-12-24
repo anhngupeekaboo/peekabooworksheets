@@ -7,6 +7,12 @@
   if (window.__pkLookup) return; window.__pkLookup = 1;
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? me.replace(/[^\/]*$/, '') : 'lookup/';
+  /* theme lesson plan: chỉ các trang bài tập của lesson plan (Cambridge, IELTS… giữ giao diện riêng) */
+  if (/\/(kids|superkids)\//.test(location.pathname)) (function () { var h = document.head || document.documentElement, r = document.documentElement; if (r.hasAttribute('data-no-theme')) return;
+    if (!r.classList.contains('pkt')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + '../theme/theme.css?v=8'; h.appendChild(l); }
+    var s = document.createElement('script'); s.src = BASE + '../theme/theme.js?v=16'; s.async = false; h.appendChild(s); })();
+  /* mẫu A cho trang đề test + nút 📌 Ghim hình / Ghim bài đọc – theme/ws-pin.js */
+  (function () { var a = document.createElement('script'); a.src = BASE + '../theme/ws-pin.js?v=1'; a.defer = true; (document.head || document.documentElement).appendChild(a); })();
   /* assignment mode (📤 Giao bài) – assign/assign.js */
   (function () { var a = document.createElement('script'); a.src = BASE + '../assign/assign.js'; a.defer = true; (document.head || document.documentElement).appendChild(a); })();
   /* IELTS: thanh exercise trên đầu bài – ielts/topnav.js */

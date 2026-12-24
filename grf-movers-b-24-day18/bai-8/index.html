@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 8 · Dictation Listening Part 5 · GRF Movers B · Day 18 · PEEKABOO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mint:#c9f0e1;--mint2:#8fdcc2;--mint3:#e9f9f2;--deep:#1f7a65;--pink:#ffd9e4;--pink2:#ff9bb8;--rose:#e0567f;--lav:#e8e3fb;--peach:#ffe9d6;--sky:#dcefff;--ink:#263840;--ok:#1f9a55;--okbg:#e2f7ea;--bad:#d9405e;--badbg:#ffe6ec;--sun:#fff4c9;--blue:#4c9be8;--z:1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:linear-gradient(180deg,#c9f0e1 0,#e9f9f2 340px,#f6fcfa 100%);color:var(--ink);font:600 17px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.page{zoom:var(--z)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:4px solid #6bb8ff;outline-offset:2px}
+.top{padding:16px max(3vw,12px) 6px}
+.hd{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.brand{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 16px 4px 6px;font:800 15px/1.2 "Baloo 2",sans-serif;color:var(--rose);box-shadow:0 3px 0 var(--mint2)}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-style:normal;font-size:14px}
+h1{font:800 clamp(26px,4.6vw,40px)/1.08 "Baloo 2",sans-serif;margin:10px 0 2px;color:#17594a;text-wrap:balance}
+.sub{margin:0;font-size:16px;color:#2d6b5c}
+.bunny{width:clamp(70px,12vw,110px);height:auto}
+.wrap{padding:0 max(3vw,10px) 90px}
+.card{max-width:1080px;margin:0 auto 16px;background:#fff;border-radius:24px;padding:clamp(14px,2.6vw,26px);box-shadow:0 5px 0 var(--mint2)}
+h2{font:800 22px/1.25 "Baloo 2",sans-serif;color:var(--deep);margin:0 0 10px}
+h3{font:800 19px/1.3 "Baloo 2",sans-serif;color:var(--deep);margin:0 0 8px}
+.rub{background:var(--mint3);border-radius:18px;padding:12px 16px;margin:0}
+.rub p{margin:0 0 4px}.rub p:last-child{margin:0}
+.rub ol,.rub ul{margin:4px 0 0;padding-left:22px}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.who label{font-weight:800;color:var(--deep)}
+.who input{flex:1 1 200px;max-width:360px;border:3px solid var(--mint2);border-radius:14px;padding:8px 12px;font:inherit;font-size:16px;min-height:44px}
+.btn{border:0;border-radius:999px;padding:10px 22px;min-height:46px;font:800 18px/1.2 "Baloo 2",sans-serif;background:var(--rose);color:#fff;box-shadow:0 4px 0 #b23d62}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b23d62}
+.btn.alt{background:var(--deep);box-shadow:0 4px 0 #165846}
+.btn.gold{background:#f0a500;box-shadow:0 4px 0 #b57c00}
+.btn.ghost{background:#fff;color:var(--deep);box-shadow:0 4px 0 var(--mint2);border:2px solid var(--mint2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.snd{border:0;background:var(--pink);color:#a8305a;border-radius:999px;min-width:42px;min-height:42px;padding:4px 12px;font-size:17px;line-height:1;flex:none;font-weight:800}
+.snd.on{background:var(--rose);color:#fff}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#263840;color:#fff;border-radius:16px;padding:10px 18px;max-width:90vw;z-index:30;display:none;text-align:center}
+.q{border:3px solid #e3f4ee;border-radius:18px;padding:10px 12px;margin:0}
+.q.ok{border-color:#a9e2c0;background:#f4fcf7}
+.q.bad{border-color:var(--pink2);background:#fff6f9}
+.q.miss{border-color:#f0b429;background:#fffbea}
+.qt{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}
+.qn{flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:999px;background:var(--deep);color:#fff;display:grid;place-items:center;font:800 15px/1 "Baloo 2",sans-serif}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.col{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;width:100%;min-height:44px;background:var(--mint3);border:3px solid transparent;border-radius:14px;padding:6px 10px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--mint2);display:grid;place-items:center;font-family:"Baloo 2",sans-serif}
+.opt:hover:not(:disabled){border-color:var(--mint2)}
+.opt[aria-pressed=true]{background:#e4f1ff;border-color:var(--blue)}
+.opt[aria-pressed=true] b{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;background:#fff;border-radius:12px;padding:8px 12px;border:2px dashed var(--mint2);font-size:15.5px;line-height:1.5}
+.fb:empty{display:none}
+.fb .k{font-weight:800}.fb .k.ok{color:var(--ok)}.fb .k.bad{color:var(--bad)}
+.gap{display:inline-block;vertical-align:baseline;border:0;border-bottom:3px solid var(--mint2);background:#f6fffb;border-radius:8px 8px 0 0;padding:1px 8px;font:800 17px/1.4 Nunito,sans-serif;color:#1b4fa0;width:9.5em;max-width:60vw;text-align:center;min-height:34px}
+.gap:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.gap.shown{border-color:#f0b429;background:var(--sun);color:#8a5a00}
+.gn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font:800 14px/1 "Baloo 2",sans-serif;margin-right:3px;vertical-align:middle}
+.ex{color:var(--blue);font-weight:800;font-style:italic;border-bottom:3px dotted var(--blue);padding:0 8px}
+.sbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.85),#fff 30%);padding:10px 0 4px;z-index:5}
+.sbar .msg{flex:1 1 220px;font-weight:800;color:#8a5a00}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.steps span{border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;background:#eef4f2;color:#7a8d88}
+.steps span.on{background:var(--pink);color:#a8305a}
+.steps span.done{background:var(--okbg);color:var(--ok)}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.big{width:clamp(110px,20vw,140px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#ffe0e8 0);display:grid;place-items:center}
+.big div{width:76%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:800 clamp(26px,5vw,36px)/1 "Baloo 2",sans-serif;color:var(--deep)}
+.big small{display:block;font:700 13px/1.2 Nunito,sans-serif;color:#557}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:4px 14px;font-weight:800}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.n{background:var(--mint3);color:var(--deep)}
+.big-msg{font:800 22px/1.3 "Baloo 2",sans-serif;color:var(--rose);margin:0}
+.res{border:3px solid var(--mint2);border-radius:20px;padding:14px;margin-top:14px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--mint3);border-radius:18px;padding:12px}
+.wchip{border:3px solid var(--mint2);background:#fff;border-radius:14px;padding:4px 14px;font-weight:800;color:#17594a;min-height:40px}
+.wchip:hover{background:#eafaf4}
+.wchip.used{opacity:.45}
+.wchip.exw{text-decoration:line-through;color:#8aa;border-style:dashed}
+.passage{font-size:18px;line-height:2.05}
+.passage p{margin:0 0 10px}
+.ptitle{font:800 24px/1.2 "Baloo 2",sans-serif;text-align:center;color:#17594a;margin:0 0 8px}
+table.th{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px}
+.th th{background:var(--deep);color:#fff;text-align:left;padding:9px 10px;font-weight:800}
+.th th:first-child{border-radius:14px 0 0 0}.th th:last-child{border-radius:0 14px 0 0}
+.th td{padding:9px 10px;vertical-align:top;border-bottom:2px solid #e3f4ee}
+.th tr:nth-child(even) td{background:#f5fbf8}
+.th td:first-child{font-weight:800;color:var(--deep)}
+.th code{font-family:inherit;background:var(--lav);color:#4b3a9a;border-radius:8px;padding:1px 6px;font-weight:800;white-space:normal}
+.th .e{color:#1b4fa0}
+.th .e b{color:var(--rose)}
+.hidden{display:none!important}
+.zoom{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(31,122,101,.25);border:2px solid var(--mint2)}
+.zoom button{border:0;background:var(--mint3);color:var(--deep);border-radius:999px;min-width:38px;height:38px;font:800 18px/1 "Baloo 2",sans-serif}
+.zoom span{min-width:48px;text-align:center;font-weight:800;font-size:14px;color:var(--deep)}
+@media(max-width:700px){
+ body{font-size:16px}
+ .opts{grid-template-columns:1fr}
+ .th,.th thead,.th tbody,.th tr,.th td{display:block}
+ .th thead{display:none}
+ .th tr{margin-bottom:12px;border:3px solid #e3f4ee;border-radius:16px;overflow:hidden}
+ .th td{border:0;padding:6px 12px}
+ .th td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--rose);font-weight:800}
+ .score{grid-template-columns:1fr;justify-items:center;text-align:center}.chips{justify-content:center}
+ .passage{font-size:17px;line-height:2}
+ .gap{width:8em}
+ .zoom{top:8px;bottom:auto;right:8px;padding:3px}.zoom button{min-width:32px;height:32px;font-size:15px}.zoom span{min-width:40px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.ptabs{display:flex;gap:8px;flex-wrap:wrap}
+.ptabs button{border:3px solid var(--mint2);background:#fff;border-radius:999px;padding:6px 18px;font:800 17px/1.2 "Baloo 2",sans-serif;color:var(--deep)}
+.ptabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid4{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid3 .qimg{max-height:200px}
+.qimg{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:12px;border:2px solid #e3f4ee;margin:0 0 8px}
+.q .opts.col .opt{min-height:40px;padding:4px 10px}
+.say{border:0;background:var(--pink);color:#a8305a;border-radius:999px;min-width:34px;min-height:34px;padding:2px 9px;font-size:15px;line-height:1;flex:none}
+.say.on{background:var(--rose);color:#fff}
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.strip figure{margin:0;text-align:center;font:800 16px/1.2 "Baloo 2",sans-serif;color:var(--deep)}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:contain;border:2px solid #e3f4ee;border-radius:10px;background:#fff}
+.qh{font:800 19px/1.3 "Baloo 2",sans-serif;color:#17594a;margin:16px 0 8px;display:flex;gap:8px;align-items:center}
+.qh .qn{min-width:30px;height:30px}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--mint3);border-radius:16px;padding:8px 12px;margin:0 0 12px}
+.player audio{flex:1 1 260px;min-width:220px;height:40px}
+.player .lab{font-weight:800;color:var(--deep)}
+.rate{border:2px solid var(--mint2);background:#fff;border-radius:999px;padding:3px 10px;font-weight:800;font-size:14px;color:var(--deep)}
+.rate.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.book{font-weight:800;margin:0 0 10px}
+/* Part 3 layout */
+.p3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.kid{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:10px;align-items:center;border:3px solid #e3f4ee;border-radius:14px;padding:2px 10px;margin:0 0 5px;background:#fff}
+.kid img{width:50px;height:50px;object-fit:cover;border-radius:10px;border:2px solid #e3f4ee}
+.kid .nm{font:800 20px/1.1 "Baloo 2",sans-serif;color:#17594a}
+.box{width:48px;height:48px;border:3px solid #9bb;border-radius:10px;background:#fff;font:800 28px/1 "Baloo 2",sans-serif;color:#1b4fa0;display:grid;place-items:center}
+.box.sel{border-color:var(--blue);box-shadow:0 0 0 4px #bcdcfb;background:#e4f1ff}
+.box.exm{color:var(--blue);border-color:#bcd;font-style:italic;cursor:default}
+.kid.ok{border-color:#a9e2c0;background:#f4fcf7}.kid.ok .box{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.kid.bad{border-color:var(--pink2);background:#fff6f9}.kid.bad .box{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
+.kid.miss{border-color:#f0b429;background:#fffbea}
+.kid.shown .box{border-color:#f0b429;background:var(--sun);color:#8a5a00}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pic3{position:relative;border:3px solid #e3f4ee;border-radius:14px;background:#fff;padding:4px 4px 0;text-align:center;font:800 20px/1.3 "Baloo 2",sans-serif;color:#263840}
+.pic3 img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+button.pic3:hover:not(:disabled){border-color:var(--mint2)}
+.pic3.used{opacity:.55}
+.fbl{display:grid;gap:8px;margin-top:10px}
+/* Part 4 tick format */
+.p4q{border:3px solid #e3f4ee;border-radius:18px;padding:10px 12px;margin:0 0 12px}
+.p4q.ok{border-color:#a9e2c0;background:#f4fcf7}.p4q.bad{border-color:var(--pink2);background:#fff6f9}.p4q.miss{border-color:#f0b429;background:#fffbea}
+.p4q .opts{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+.tick{flex-direction:column;align-items:stretch!important;padding:6px!important;background:#fff!important;border-color:#e3f4ee!important}
+.tick img{width:100%;aspect-ratio:37/34;object-fit:contain;border-radius:10px}
+.tick .tb{display:flex;align-items:center;justify-content:center;gap:10px;font:800 20px/1 "Baloo 2",sans-serif;margin-top:6px}
+.tick .tb i{width:34px;height:34px;border:3px solid #9bb;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:24px;color:var(--rose)}
+.tick[aria-pressed=true]{border-color:var(--blue)!important;background:#e4f1ff!important}
+.tick[aria-pressed=true] .tb i::after{content:"✔"}
+.tick.right{border-color:var(--ok)!important;background:var(--okbg)!important}
+.tick.right .tb i{border-color:var(--ok);color:var(--ok)}.tick.right .tb i::after{content:"✔"}
+.tick.wrong{border-color:var(--bad)!important;background:var(--badbg)!important}
+.tick.exr .tb i::after{content:"✔";color:var(--blue)}
+.tick b{display:none!important}
+/* dictation */
+.dblk{border:3px solid #e3f4ee;border-radius:18px;padding:10px 14px;margin:0 0 12px}
+.dblk h3{margin:0 0 6px}
+.ln{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;margin:0 0 6px;line-height:2.1}
+.ln .sp{font-weight:800;color:var(--rose)}
+.dg{display:inline-flex;align-items:center;gap:3px;vertical-align:baseline}
+.dg input{width:calc(var(--w)*1ch + 26px);min-width:70px;max-width:62vw;border:0;border-bottom:3px solid var(--mint2);background:#f6fffb;border-radius:8px 8px 0 0;padding:1px 6px;font:800 17px/1.4 Nunito,sans-serif;color:#1b4fa0;text-align:center;min-height:34px}
+.dg input:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.dg.ok input{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.dg.bad input{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.dg.shown input{border-color:#f0b429;background:var(--sun);color:#8a5a00}
+.dg.hint input{border-color:#f0b429}
+.dg .hn{font-size:12px;color:#8a5a00;font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.legend span{border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.glist div{border:2px solid #e3f4ee;border-radius:12px;padding:6px 10px;font-size:15px}
+/* reading part 2 */
+.r2pic{display:block;width:100%;max-width:760px;margin:0 auto 12px;border-radius:16px;border:3px solid #e3f4ee}
+.dlg{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 10px;align-items:start}
+.dlg .who2{font-weight:800;color:var(--deep)}
+.exbox{background:var(--mint3);border-radius:16px;padding:10px 14px;margin:0 0 12px}
+.exbox .ans{display:inline-block;border:2px solid var(--blue);border-radius:6px;padding:0 6px;color:var(--blue);font-weight:800}
+.fit .book{font-size:15.5px;margin:0 0 6px}.fit h2{margin:0 0 4px}.fit .player{margin:0 0 6px;padding:4px 10px}.fit .steps{margin:0 0 6px}.fit .sbar{margin-top:6px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.p3{grid-template-columns:1fr}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}.ln{grid-template-columns:1fr;gap:0}.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.p4q .opts{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tick .tb{font-size:16px}.tick .tb i{width:28px;height:28px}.kid{grid-template-columns:52px minmax(0,1fr) 52px}.kid img{width:52px;height:52px}.box{width:48px;height:48px}}
+@media(max-width:480px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.zoom{top:auto!important;bottom:86px!important;right:8px}}
+
+
+.fit .top{padding-top:8px}.fit h1{font-size:clamp(24px,3.4vw,32px);margin:6px 0 0}.fit .bunny{width:64px}.fit .card{margin-bottom:8px}
+.l2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:18px;align-items:center}
+.l2pic{text-align:center}.l2pic img{width:100%;max-width:300px;max-height:34vh;object-fit:contain}
+.l2pic .ttl{font:800 22px/1.2 "Baloo 2",sans-serif;color:#3d6fb6;letter-spacing:.5px;margin-top:2px}
+.frm{display:grid;gap:6px}
+.frow{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;border:3px solid #e3f4ee;border-radius:14px;padding:4px 10px;background:#fff}
+.frow.q.ok,.frow.ok{border-color:#a9e2c0;background:#f4fcf7}.frow.bad{border-color:var(--pink2);background:#fff6f9}.frow.miss{border-color:#f0b429;background:#fffbea}
+.frow .lb{font-weight:800;font-size:18px}.frow .av{display:flex;align-items:baseline;gap:6px;font-size:18px;font-weight:800;flex-wrap:wrap}
+.frow .exa{color:var(--blue);font-style:italic}
+.frow .qn{background:#3d6fb6}.frow.exr .qn{background:#9bb}
+.fbl2{display:grid;gap:6px;margin-top:8px}
+.r1{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.r1pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.r1pics figure{margin:0;border:2px solid #e3f4ee;border-radius:12px;background:#fff;text-align:center;padding:4px 4px 2px;font:800 16px/1.2 "Baloo 2",sans-serif;color:#263840}
+.r1pics img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+.r1q{display:grid;gap:7px}
+.r1q .q{padding:6px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}.r1q .qt{margin:0;font-size:16.5px;line-height:1.4;align-items:center}.r1q .fb{grid-column:1/-1}
+.r1q .ansl{display:flex;justify-content:flex-end}
+.r1q .gap{width:9em}
+@media(max-width:700px){.r1q .q{grid-template-columns:1fr}}
+.r3pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.r3pics button,.r3pics div.cell{border:3px solid #e3f4ee;border-radius:14px;background:#fff;padding:4px 4px 2px;text-align:center;font:800 19px/1.3 "Baloo 2",sans-serif;color:#263840;width:100%}
+.r3pics img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+.r3pics button:hover:not(:disabled){border-color:var(--mint2);background:#f3fcf8}
+.r3pics .exw{color:var(--blue)}.r3pics .exw img{opacity:.7}
+.r3pics button.used{opacity:.5}
+.r3{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.r3>div:last-child{position:sticky;top:8px}
+.r3 .passage{font-size:17.5px;line-height:2.1}
+.r3 .passage p{margin:0 0 4px}
+.gap.act{box-shadow:0 0 0 3px #bcdcfb}
+.pa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pa .q{text-align:center}.pa .q img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:10px}
+.pa .opts{grid-template-columns:1fr}
+.pa .opt{justify-content:center;min-height:38px;padding:3px 8px}
+.pa .opt b{display:none}
+.sent{display:grid;gap:8px}.sent .q{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sent .q .qt{margin:0;flex:1 1 300px;align-items:center}
+.sent .fb{flex-basis:100%}
+@media(max-width:900px){.l2,.r1,.r3{grid-template-columns:1fr}.pa{grid-template-columns:repeat(2,minmax(0,1fr))}.l2pic img{max-height:22vh}}
+@media(max-width:700px){.frow{grid-template-columns:28px minmax(0,1fr)}.frow .av{grid-column:2}.r1pics{grid-template-columns:repeat(2,minmax(0,1fr))}.r3pics{grid-template-columns:repeat(3,minmax(0,1fr))}.r3pics button,.r3pics div.cell{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="hd">
+<div><span class="brand"><i>🐰</i>Peekaboo GRF Movers B · Day 18 · Bài 8</span>
+<h1>Bài 8 – Dictation Listening Part 5</h1>
+<p class="sub">Succeed Test 3 · Part 5 – Colour and write · 6 đoạn audio gốc</p></div>
+<svg class="bunny" viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="42" cy="32" rx="12" ry="30" fill="#fff" stroke="#263840" stroke-width="3"/><ellipse cx="42" cy="34" rx="5" ry="20" fill="#ffd9e4"/><ellipse cx="78" cy="32" rx="12" ry="30" fill="#fff" stroke="#263840" stroke-width="3"/><ellipse cx="78" cy="34" rx="5" ry="20" fill="#ffd9e4"/><ellipse cx="60" cy="88" rx="44" ry="38" fill="#fff" stroke="#263840" stroke-width="3"/><circle cx="45" cy="82" r="5" fill="#263840"/><circle cx="75" cy="82" r="5" fill="#263840"/><circle cx="47" cy="80" r="1.6" fill="#fff"/><circle cx="77" cy="80" r="1.6" fill="#fff"/><ellipse cx="60" cy="94" rx="5" ry="3.5" fill="#ff8fb1"/><path d="M53 101q7 6 14 0" fill="none" stroke="#263840" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="98" r="7" fill="#ffd9e4"/><circle cx="86" cy="98" r="7" fill="#ffd9e4"/></svg>
+</div></header>
+<main class="wrap">
+<div class="card" style="padding:12px 16px"><div class="rub"><p>Nghe lại <b>Listening Part 5 – Succeed Test 3</b> theo từng đoạn và điền từ còn thiếu. Sau đó tô màu tranh trong sách (trang 64) theo đúng bài nghe.</p><p>📌 <b>4 lần làm:</b> Lần 1 tự điền → Lần 2 chỗ sai có <b>gợi ý 1 chữ cái</b> → Lần 3 có <b>gợi ý 2–3 chữ cái</b> → Lần 4 <b>hiện đáp án</b>. Điểm hiện sau mỗi lần Kiểm tra.</p></div><div class="who"><label for="name">Tên em:</label><input id="name" autocomplete="off" placeholder="Nhập tên của em"></div></div><section class="card" id="dict"><div class="steps"><span>① Tự điền</span><span>② Gợi ý 1 chữ cái</span><span>③ Gợi ý 2–3 chữ cái</span><span>④ Hiện đáp án</span></div><div class="dblk"><h3>Example · The duck</h3><div class="player"><span class="lab">▶ Nghe đoạn này</span><audio controls preload="none" src="../../movers-b-day02/bai-4/audio/seg0.mp3"></audio><button class="rate" type="button" data-r="0.8">0.8×</button><button class="rate on" type="button" data-r="1">1×</button></div><div class="ln"><span class="sp">Man:</span><span>Hello. Look at this picture. Would you like to <span class="dg" data-ans="colour" data-acc="[&quot;colour&quot;]" data-vi="tô màu"><span class="gn">1</span><input style="--w:6" aria-label="Chỗ trống 1" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> it?</span></div><div class="ln"><span class="sp">Girl:</span><span>Yes, please. Can I colour the <span class="dg" data-ans="duck" data-acc="[&quot;duck&quot;]" data-vi="con vịt"><span class="gn">2</span><input style="--w:4" aria-label="Chỗ trống 2" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>?</span></div><div class="ln"><span class="sp">Man:</span><span>Yes. Colour the duck in the <span class="dg" data-ans="water" data-acc="[&quot;water&quot;]" data-vi="nước"><span class="gn">3</span><input style="--w:5" aria-label="Chỗ trống 3" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> green.</span></div><div class="ln"><span class="sp">Girl:</span><span>OK. It looks nice.</span></div></div><div class="dblk"><h3>Câu 1 · The flower</h3><div class="player"><span class="lab">▶ Nghe đoạn này</span><audio controls preload="none" src="../../movers-b-day02/bai-4/audio/seg1.mp3"></audio><button class="rate" type="button" data-r="0.8">0.8×</button><button class="rate on" type="button" data-r="1">1×</button></div><div class="ln"><span class="sp">Man:</span><span>Do you see the <span class="dg" data-ans="goat" data-acc="[&quot;goat&quot;]" data-vi="con dê"><span class="gn">4</span><input style="--w:4" aria-label="Chỗ trống 4" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> standing next to the <span class="dg" data-ans="tree" data-acc="[&quot;tree&quot;]" data-vi="cái cây"><span class="gn">5</span><input style="--w:4" aria-label="Chỗ trống 5" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>?</span></div><div class="ln"><span class="sp">Girl:</span><span>I see it. It's <span class="dg" data-ans="eating" data-acc="[&quot;eating&quot;]" data-vi="đang ăn"><span class="gn">6</span><input style="--w:6" aria-label="Chỗ trống 6" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> a flower.</span></div><div class="ln"><span class="sp">Man:</span><span>Please colour the <span class="dg" data-ans="flower" data-acc="[&quot;flower&quot;]" data-vi="bông hoa"><span class="gn">7</span><input style="--w:6" aria-label="Chỗ trống 7" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> red.</span></div><div class="ln"><span class="sp">Girl:</span><span>OK.</span></div></div><div class="dblk"><h3>Câu 2 · The cup</h3><div class="player"><span class="lab">▶ Nghe đoạn này</span><audio controls preload="none" src="../../movers-b-day02/bai-4/audio/seg2.mp3"></audio><button class="rate" type="button" data-r="0.8">0.8×</button><button class="rate on" type="button" data-r="1">1×</button></div><div class="ln"><span class="sp">Man:</span><span>Now do you see the <span class="dg" data-ans="farmer" data-acc="[&quot;farmer&quot;]" data-vi="người nông dân"><span class="gn">8</span><input style="--w:6" aria-label="Chỗ trống 8" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>?</span></div><div class="ln"><span class="sp">Girl:</span><span>Yes, he's wearing a <span class="dg" data-ans="long" data-acc="[&quot;long&quot;]" data-vi="dài"><span class="gn">9</span><input style="--w:4" aria-label="Chỗ trống 9" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> coat.</span></div><div class="ln"><span class="sp">Man:</span><span>That's right. And he's <span class="dg" data-ans="holding" data-acc="[&quot;holding&quot;]" data-vi="đang cầm"><span class="gn">10</span><input style="--w:7" aria-label="Chỗ trống 10" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> a cup.</span></div><div class="ln"><span class="sp">Girl:</span><span>Yes. I'm colouring his cup <span class="dg" data-ans="orange" data-acc="[&quot;orange&quot;]" data-vi="màu cam"><span class="gn">11</span><input style="--w:6" aria-label="Chỗ trống 11" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>.</span></div></div><div class="dblk"><h3>Câu 3 · The box</h3><div class="player"><span class="lab">▶ Nghe đoạn này</span><audio controls preload="none" src="../../movers-b-day02/bai-4/audio/seg3.mp3"></audio><button class="rate" type="button" data-r="0.8">0.8×</button><button class="rate on" type="button" data-r="1">1×</button></div><div class="ln"><span class="sp">Man:</span><span>Would you like to <span class="dg" data-ans="write" data-acc="[&quot;write&quot;]" data-vi="viết"><span class="gn">12</span><input style="--w:5" aria-label="Chỗ trống 12" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> something?</span></div><div class="ln"><span class="sp">Girl:</span><span>Yes, OK!</span></div><div class="ln"><span class="sp">Man:</span><span>Do you see the <span class="dg" data-ans="box" data-acc="[&quot;box&quot;]" data-vi="cái hộp"><span class="gn">13</span><input style="--w:3" aria-label="Chỗ trống 13" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> of vegetables?</span></div><div class="ln"><span class="sp">Girl:</span><span>Yes, it's on the <span class="dg" data-ans="ground" data-acc="[&quot;ground&quot;]" data-vi="mặt đất"><span class="gn">14</span><input style="--w:6" aria-label="Chỗ trống 14" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>, next to the goat.</span></div><div class="ln"><span class="sp">Man:</span><span>I want you to write 'VEGETABLES' on the box.</span></div><div class="ln"><span class="sp">Girl:</span><span>OK!</span></div></div><div class="dblk"><h3>Câu 4 · The chicken</h3><div class="player"><span class="lab">▶ Nghe đoạn này</span><audio controls preload="none" src="../../movers-b-day02/bai-4/audio/seg4.mp3"></audio><button class="rate" type="button" data-r="0.8">0.8×</button><button class="rate on" type="button" data-r="1">1×</button></div><div class="ln"><span class="sp">Girl:</span><span>What <span class="dg" data-ans="shall" data-acc="[&quot;shall&quot;]" data-vi="nên"><span class="gn">15</span><input style="--w:5" aria-label="Chỗ trống 15" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> I colour now?</span></div><div class="ln"><span class="sp">Man:</span><span>Colour the <span class="dg" data-ans="chicken" data-acc="[&quot;chicken&quot;]" data-vi="con gà"><span class="gn">16</span><input style="--w:7" aria-label="Chỗ trống 16" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> that's <span class="dg" data-ans="between" data-acc="[&quot;between&quot;]" data-vi="ở giữa"><span class="gn">17</span><input style="--w:7" aria-label="Chỗ trống 17" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> the wall and the plant.</span></div><div class="ln"><span class="sp">Girl:</span><span>OK. I'm colouring it <span class="dg" data-ans="yellow" data-acc="[&quot;yellow&quot;]" data-vi="màu vàng"><span class="gn">18</span><input style="--w:6" aria-label="Chỗ trống 18" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>.</span></div><div class="ln"><span class="sp">Man:</span><span>That's good.</span></div></div><div class="dblk"><h3>Câu 5 · The tomato</h3><div class="player"><span class="lab">▶ Nghe đoạn này</span><audio controls preload="none" src="../../movers-b-day02/bai-4/audio/seg5.mp3"></audio><button class="rate" type="button" data-r="0.8">0.8×</button><button class="rate on" type="button" data-r="1">1×</button></div><div class="ln"><span class="sp">Man:</span><span>Now find the <span class="dg" data-ans="tomatoes" data-acc="[&quot;tomatoes&quot;]" data-vi="quả cà chua"><span class="gn">19</span><input style="--w:8" aria-label="Chỗ trống 19" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>.</span></div><div class="ln"><span class="sp">Girl:</span><span>I see them. They're next to the farmer.</span></div><div class="ln"><span class="sp">Man:</span><span>Yes. Colour the one at the <span class="dg" data-ans="bottom" data-acc="[&quot;bottom&quot;]" data-vi="phía dưới cùng"><span class="gn">20</span><input style="--w:6" aria-label="Chỗ trống 20" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>, next to the <span class="dg" data-ans="dog" data-acc="[&quot;dog&quot;]" data-vi="con chó"><span class="gn">21</span><input style="--w:3" aria-label="Chỗ trống 21" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span>, blue.</span></div><div class="ln"><span class="sp">Girl:</span><span>OK. What a <span class="dg" data-ans="nice" data-acc="[&quot;nice&quot;]" data-vi="đẹp"><span class="gn">22</span><input style="--w:4" aria-label="Chỗ trống 22" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hn"></span></span> picture!</span></div></div><div class="res dres hidden"></div><div class="sbar"><span class="msg dmsg"></span><span class="chips dscore" style="margin:0"></span><button class="btn dsubmit" type="button">Kiểm tra ✔</button></div></section>
+</main>
+<nav style="max-width:1080px;margin:0 auto;padding:0 max(3vw,10px) 60px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><a href="../bai-7/" style="font:800 16px/1.2 'Baloo 2',sans-serif;text-decoration:none;background:#1f7a65;color:#fff;border-radius:999px;padding:12px 18px">← Bài 7</a><a href="../bai-9/" style="font:800 16px/1.2 'Baloo 2',sans-serif;text-decoration:none;background:#1f7a65;color:#fff;border-radius:999px;padding:12px 18px">Bài 9 →</a></nav>
+
+</div>
+<div class="zoom" aria-label="Phóng to / thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">A−</button><span id="zv" role="button" title="Về 100%">100%</span><button id="zin" type="button" aria-label="Phóng to">A+</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2800)};
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[–—]/g,'-').replace(/[.,!?;:"()]/g,' ').replace(/\s+/g,' ').trim();
+(function(){
+ const ZS=[.7,.8,.9,1,1.1,1.25,1.4,1.6];let zi=3;
+ try{const s=+localStorage.getItem('pk-zoom');if(ZS.includes(s))zi=ZS.indexOf(s)}catch(e){}
+ const ap=()=>{document.documentElement.style.setProperty('--z',ZS[zi]);$('zv').textContent=Math.round(ZS[zi]*100)+'%';try{localStorage.setItem('pk-zoom',ZS[zi])}catch(e){}};
+ $('zin').onclick=()=>{if(zi<ZS.length-1){zi++;ap()}};
+ $('zout').onclick=()=>{if(zi>0){zi--;ap()}};
+ $('zv').onclick=()=>{zi=3;ap()};
+ ap();
+ const n=$('name');if(n){try{n.value=localStorage.getItem('pk-name')||''}catch(e){};n.addEventListener('input',()=>{try{localStorage.setItem('pk-name',n.value)}catch(e){}})}
+})();
+/* Quiz engine. Step 1: submit all. Step 2: redo only wrong items. Step 3: show answers + Vietnamese explanations. Score after every submit. */
+function Quiz(o){
+ const root=o.root,items=o.items,N=items.length;
+ const S={step:1,ok:{},scores:[],done:false};
+ const el=id=>root.querySelector(`[data-q="${id}"]`);
+ const H=o.handlers||{};
+ const get=it=>{if(H.get)return H.get(it);if(it.type==='mcq'){const p=root.querySelector(`.opt[data-item="${it.id}"][aria-pressed=true]`);return p?+p.dataset.j:null}const i=root.querySelector(`input[data-item="${it.id}"]`);return i.value.trim()||null};
+ const right=it=>{const v=get(it);if(it.type==='text'){const n=norm(v);return it.ans.some(a=>norm(a)===n)}return v===it.ans};
+ const lockItem=it=>{if(H.lock)return H.lock(it);if(it.type==='mcq')root.querySelectorAll(`.opt[data-item="${it.id}"]`).forEach(b=>b.disabled=true);else root.querySelector(`input[data-item="${it.id}"]`).disabled=true};
+ const mark=(it,r)=>{const q=el(it.id);const inp=root.querySelector(`input[data-item="${it.id}"]`);if(q){q.classList.remove('ok','bad','miss');q.classList.add(r?'ok':'bad')}if(inp){inp.classList.remove('ok','bad');inp.classList.add(r?'ok':'bad')}H.mark&&H.mark(it,r)};
+ root.addEventListener('click',e=>{const b=e.target.closest('.opt[data-item]');if(!b||b.disabled||S.done)return;root.querySelectorAll(`.opt[data-item="${b.dataset.item}"]`).forEach(x=>{x.setAttribute('aria-pressed',x===b?'true':'false');x.classList.remove('wrong')});const q=el(b.dataset.item);q&&q.classList.remove('bad','miss');o.onChange&&o.onChange(b.dataset.item)});
+ root.addEventListener('input',e=>{const i=e.target.closest('input[data-item]');if(!i)return;i.classList.remove('bad','ok');const q=el(i.dataset.item);q&&q.classList.remove('bad','miss');o.onChange&&o.onChange(i.dataset.item)});
+ const msg=root.querySelector('.qmsg'),btn=root.querySelector('.qsubmit'),res=root.querySelector('.qres'),steps=root.querySelector('.steps');
+ const setMsg=t=>{msg.innerHTML=t};
+ const setSteps=()=>{if(!steps)return;const sp=steps.querySelectorAll('span');sp.forEach((s,k)=>{s.className=k+1<S.step||S.done&&k+1<=S.step?'done':k+1===S.step?'on':''})};
+ setMsg(`Lần 1: làm hết ${N} câu rồi bấm <b>Nộp bài</b>.`);setSteps();
+ const active=()=>items.filter(it=>!S.ok[it.id]);
+ btn.addEventListener('click',()=>{
+  if(S.done)return;
+  if(S.step===3){reveal();return}
+  const list=active();
+  const empty=list.filter(it=>get(it)===null);
+  if(empty.length){empty.forEach(it=>{const q=el(it.id);q&&q.classList.add('miss')});const f=el(empty[0].id);f&&f.scrollIntoView({behavior:'smooth',block:'center'});toast('Em còn '+empty.length+' câu chưa làm nhé!');return}
+  list.forEach(it=>{const r=right(it);S.ok[it.id]=r;mark(it,r);if(r)lockItem(it)});
+  const n=items.filter(it=>S.ok[it.id]).length;S.scores.push(n);
+  const nm=S.step;
+  if(n===N){S.step=nm;reveal();return}
+  if(nm===1){
+   S.step=2;setSteps();
+   setMsg(`📝 Lần 1: đúng <b>${n}/${N}</b>. Lần 2: chỉ sửa <b>${N-n}</b> câu sai (màu hồng) rồi bấm Nộp bài lần 2.`);
+   btn.textContent='Nộp bài lần 2 ✔';
+   const f=el(active()[0].id);f&&f.scrollIntoView({behavior:'smooth',block:'center'});
+   toast(`Lần 1: đúng ${n}/${N}. Em sửa câu sai nhé!`);
+  }else{
+   S.step=3;setSteps();items.forEach(lockItem);
+   setMsg(`📝 Lần 1: ${S.scores[0]}/${N} · Lần 2: <b>${n}/${N}</b>. Bấm nút để xem đáp án và giải thích.`);
+   btn.textContent='Lần 3: Xem đáp án & giải thích 📘';btn.classList.add('gold');
+   toast(`Lần 2: đúng ${n}/${N}.`);
+  }
+  o.onScore&&o.onScore(n);
+ });
+ function reveal(){
+  S.done=true;setSteps();btn.classList.add('hidden');
+  items.forEach(it=>{lockItem(it);const ok=S.ok[it.id];const fb=root.querySelector(`[data-fb="${it.id}"]`);
+   let yours='';
+   if(it.type==='mcq'){root.querySelectorAll(`.opt[data-item="${it.id}"]`).forEach(b=>{b.classList.remove('wrong');if(+b.dataset.j===it.ans)b.classList.add('right');else if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong')})}
+   else if(it.type==='text'&&!ok){const i=root.querySelector(`input[data-item="${it.id}"]`);yours=i.value;i.value=it.show;i.classList.remove('bad');i.classList.add('shown')}
+   if(H.reveal)yours=H.reveal(it,ok)||yours;
+   if(fb)fb.innerHTML=(ok?`<span class="k ok">✔ Đúng.</span> `:`<span class="k bad">✘ Chưa đúng${yours?` (em chọn: “${esc(yours)}”)`:''}.</span> Đáp án: <b>${esc(it.show)}</b>. `)+'<br>💡 '+(it.why||'');
+  });
+  const n=items.filter(it=>S.ok[it.id]).length,p=Math.round(n/N*100);
+  const nm=($('name')||{}).value||'';
+  const praise=p===100?'Xuất sắc! 🌟':p>=80?'Giỏi lắm! 👏':p>=50?'Cố gắng tốt! 💪':'Em đọc kỹ giải thích nhé! 📘';
+  res.innerHTML=`<div class="score"><div class="big" style="--p:${p}"><div>${n}/${N}<small>câu đúng</small></div></div><div><p class="big-msg">${nm?esc(nm)+' ơi, ':''}${praise}</p><div class="chips"><span class="chip n">Lần 1: ${S.scores[0]}/${N}</span>${S.scores.length>1?`<span class="chip ok">Lần 2: ${S.scores[1]}/${N}</span>`:''}${N-n?`<span class="chip bad">Còn sai: ${N-n}</span>`:''}</div><p style="margin:4px 0 10px">Xem đáp án và giải thích tiếng Việt dưới mỗi câu.</p><button class="btn ghost qreset" type="button">↺ Làm lại từ đầu</button></div></div>`;
+  res.classList.remove('hidden');
+  res.querySelector('.qreset').addEventListener('click',()=>o.reset?o.reset():location.reload());
+  setMsg(`✅ Kết quả: <b>${n}/${N}</b> câu đúng.`);
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+  o.onFinish&&o.onFinish(n);
+ }
+ return S;
+}
+
+const showPane=id=>{const t=document.getElementById(id);if(!t)return;const g=t.dataset.g;document.querySelectorAll(`.pane[data-g="${g}"]`).forEach(p=>p.classList.toggle('hidden',p!==t));document.querySelectorAll(`.ptabs button[data-p][data-g="${g}"]`).forEach(b=>b.classList.toggle('on',b.dataset.p===id))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;showPane(b.dataset.p);if(b.dataset.top){const n=document.querySelector('.ptabs');n&&window.scrollTo({top:n.getBoundingClientRect().top+scrollY-4,behavior:'smooth'})}});
+{const _si=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){let p=this.closest('.pane');while(p){if(p.classList.contains('hidden'))showPane(p.id);p=p.parentElement&&p.parentElement.closest('.pane')}return _si.apply(this,a)}}
+
+
+const sayAu=new Audio();let sayBtn=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;e.stopPropagation();e.preventDefault();
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ if(sayBtn===b&&!sayAu.paused){sayAu.pause();b.classList.remove('on');sayBtn=null;return}
+ if(sayBtn)sayBtn.classList.remove('on');sayBtn=b;b.classList.add('on');sayAu.src=b.dataset.a;sayAu.play().catch(()=>{});sayAu.onended=()=>{b.classList.remove('on');sayBtn=null}},true);
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'){document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()});sayAu.pause();if(sayBtn){sayBtn.classList.remove('on');sayBtn=null}}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.rate');if(!b)return;const p=b.closest('.player');p.querySelectorAll('.rate').forEach(x=>x.classList.toggle('on',x===b));p.querySelector('audio').playbackRate=+b.dataset.r});
+
+function Dict(root,BL){
+ const gaps=[...root.querySelectorAll('.dg')];const N=gaps.length;
+ const st=gaps.map(()=>({ok:false,lv:0}));const scores=[];let round=1,done=false;
+ const nrm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"()]/g,'').replace(/\s+/g,' ').trim();
+ const btn=root.querySelector('.dsubmit'),msg=root.querySelector('.dmsg'),res=root.querySelector('.dres'),steps=root.querySelector('.steps');
+ const hintOf=w=>w.slice(0,w.length<=5?2:3);
+ const setSteps=()=>steps.querySelectorAll('span').forEach((s,k)=>s.className=k+1<round||done&&k+1<=round?'done':k+1===round?'on':'');
+ const setMsg=()=>{msg.innerHTML=done?`✅ Hoàn thành!`:round===1?`Lần 1: tự nghe và điền ${N} chỗ trống rồi bấm <b>Kiểm tra</b>.`:round===2?`Lần 2: các chỗ sai đã có <b>gợi ý 1 chữ cái</b>. Nghe lại và sửa nhé!`:`Lần 3: các chỗ sai đã có <b>gợi ý 2–3 chữ cái</b>. Cố lên!`};
+ gaps.forEach(g=>{const i=g.querySelector('input');i.addEventListener('input',()=>{g.classList.remove('bad')})});
+ btn.addEventListener('click',()=>{
+  if(done)return;
+  const act=gaps.map((g,k)=>k).filter(k=>!st[k].ok);
+  const empty=act.filter(k=>{const i=gaps[k].querySelector('input');return nrm(i.value)===''||nrm(i.value)===nrm(i.dataset.pre||'')});
+  if(empty.length){const g=gaps[empty[0]];g.scrollIntoView({behavior:'smooth',block:'center'});g.querySelector('input').focus();toast('Em còn '+empty.length+' chỗ trống chưa điền nhé!');return}
+  act.forEach(k=>{const g=gaps[k],i=g.querySelector('input');const ok=JSON.parse(g.dataset.acc).some(a=>nrm(a)===nrm(i.value));
+   st[k].ok=ok;g.classList.remove('bad','hint');
+   if(ok){g.classList.add('ok');i.disabled=true;i.value=g.dataset.ans;g.querySelector('.hn').textContent=''}});
+  const n=st.filter(s=>s.ok).length;scores.push(n);
+  const wrong=gaps.map((g,k)=>k).filter(k=>!st[k].ok);
+  if(!wrong.length||round===3){finish();return}
+  round++;
+  wrong.forEach(k=>{const g=gaps[k],i=g.querySelector('input'),a=g.dataset.ans;const h=round===2?a[0]:hintOf(a);
+   g.classList.add('bad','hint');i.value=h;i.dataset.pre=h;g.querySelector('.hn').textContent=`(${a.length} chữ)`;});
+  setSteps();setMsg();btn.textContent=`Kiểm tra lần ${round} ✔`;
+  toast(`Lần ${round-1}: đúng ${n}/${N}. Sửa các chỗ màu hồng nhé!`);
+  root.querySelector('.dscore').innerHTML=scores.map((s,j)=>`<span class="chip ${j?'ok':'n'}">Lần ${j+1}: ${s}/${N}</span>`).join('');
+  gaps[wrong[0]].scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ function finish(){
+  done=true;round=Math.min(round+1,4);
+  gaps.forEach((g,k)=>{const i=g.querySelector('input');i.disabled=true;g.querySelector('.hn').textContent='';if(!st[k].ok){g.classList.remove('bad','hint');g.classList.add('shown');i.value=g.dataset.ans}});
+  setSteps();setMsg();btn.classList.add('hidden');
+  const n=st.filter(s=>s.ok).length,p=Math.round(n/N*100);const nm=($('name')||{}).value||'';
+  const praise=p===100?'Xuất sắc! 🌟':p>=80?'Giỏi lắm! 👏':p>=50?'Cố gắng tốt! 💪':'Em nghe lại từng đoạn nhé! 🎧';
+  const miss=gaps.filter((g,k)=>!st[k].ok);
+  root.querySelector('.dscore').innerHTML='';
+  res.innerHTML=`<div class="score"><div class="big" style="--p:${p}"><div>${n}/${N}<small>chỗ đúng</small></div></div><div><p class="big-msg">${nm?esc(nm)+' ơi, ':''}${praise}</p><div class="chips">${scores.map((s,j)=>`<span class="chip ${j?'ok':'n'}">Lần ${j+1}: ${s}/${N}</span>`).join('')}${miss.length?`<span class="chip bad">Lần 4 – xem đáp án: ${miss.length} chỗ</span>`:''}</div><p style="margin:4px 0 6px">Chỗ <b style="color:#8a5a00">màu vàng</b> là đáp án hiện ở lần 4. Nghĩa tiếng Việt của các từ:</p><div class="glist">${gaps.map((g,k)=>`<div><b style="color:${st[k].ok?'#1f9a55':'#8a5a00'}">${st[k].ok?'✔':'✎'} ${esc(g.dataset.ans)}</b> – ${esc(g.dataset.vi)}</div>`).join('')}</div><p style="margin-top:10px"><button class="btn ghost" type="button" onclick="location.reload()">↺ Làm lại từ đầu</button></p></div></div>`;
+  res.classList.remove('hidden');res.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ setSteps();setMsg();
+}
+Dict($('dict'));
+}
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

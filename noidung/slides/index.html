@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poster và slide thuyết trình · Peekaboo</title>
+<link rel="icon" href="../../superkids/assets/logo-icon.png">
+<!-- Xem poster / slide thuyết trình: ?d=<mã>#<trang>. Ảnh và data.json do kids/_src/slides.py tạo. -->
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:#eef1f8;color:#1d2340;font:700 16px/1.4 "Nunito","Segoe UI",system-ui,sans-serif}
+header{flex:none;display:flex;align-items:center;gap:12px;background:#33479C;color:#fff;padding:8px 14px;border-bottom:4px solid #FFDF5A}
+header img{height:42px;border-radius:10px;background:#fff}
+h1{flex:1;min-width:0;margin:0;font-size:19px;line-height:1.25}
+button,.v a{font:inherit;font-weight:800;border:0;border-radius:99px;min-height:44px;padding:0 18px;background:#FFDF5A;color:#33479C;cursor:pointer}
+button:focus-visible,.v a:focus-visible{outline:3px solid #F5931E;outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}
+#stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;background:#eef1f8}
+#stage img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 4px 18px #33479c33;background:#fff}
+#stage:fullscreen{background:#000}#stage:fullscreen img{width:100%;height:100%;object-fit:contain;border-radius:0;box-shadow:none;background:#000}
+.nav{flex:none;display:flex;align-items:center;gap:12px}#no{min-width:64px;text-align:center}
+.v{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.v:empty{display:none}.v a{display:inline-flex;align-items:center;background:#E8412C;color:#fff;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:600px){h1{font-size:16px}header{padding:8px 10px;gap:8px}header img{display:none}button{padding:0 14px}main{padding:8px}}
+@media(max-height:480px){header{padding:4px 10px}header img{height:32px}main{padding:6px;gap:6px}.v{display:none}}
+</style>
+</head>
+<body>
+<header><button type="button" id="bk">← Quay lại</button><img src="../../superkids/assets/logo-icon.png" alt="Peekaboo"><h1 id="t">Đang mở…</h1><button type="button" id="fs">Toàn màn hình</button></header>
+<main>
+<div id="stage"><img id="im" alt="" hidden></div>
+<div class="nav" id="nav" hidden><button type="button" id="pv">← Trước</button><span id="no" aria-live="polite"></span><button type="button" id="nx">Tiếp →</button></div>
+<div class="v" id="v"></div>
+</main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, key = new URLSearchParams(location.search).get('d') || '', D, n = 1;
+  var stage = $('stage'), im = $('im');
+  function src(i) { return key + '/' + i + '.webp'; }
+  function show(i) {
+    n = Math.min(Math.max(1, i || 1), D.n); im.src = src(n); im.hidden = false; im.alt = D.t + ' ' + n + '/' + D.n;
+    $('no').textContent = n + ' / ' + D.n; $('pv').disabled = n < 2; $('nx').disabled = n >= D.n;
+    if (+location.hash.slice(1) !== n && (n > 1 || location.hash)) history.replaceState(null, '', '#' + n);
+    if (n < D.n) new Image().src = src(n + 1);
+  }
+  /* ← Quay lại: đóng khung nếu đang phủ trên trang bài; mở riêng thì về trang trước, đóng tab, hoặc về bài cô giao gần nhất */
+  var framed = window !== window.top;
+  function back() {
+    if (framed) return parent.postMessage('pk-slide-close', location.origin);
+    if (history.length > 1) return history.back();
+    window.close();
+    setTimeout(function () { var L = []; try { L = JSON.parse(localStorage.getItem('pka-my')) || []; } catch (e) {} location.href = L[0] && (L[0].href || L[0].r) || '../../'; }, 300);
+  }
+  $('bk').onclick = back;
+  if (framed) document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.fullscreenElement) back(); });
+  fetch('data.json?v=1').then(function (r) { return r.json(); }).then(function (j) {
+    D = Object.prototype.hasOwnProperty.call(j.decks, key) ? j.decks[key] : null;
+    if (!D) { $('t').textContent = 'Chưa có poster hoặc slide cho bài này'; $('fs').hidden = true; return; }
+    $('t').textContent = (D.k === 'poster' ? 'Poster · ' : 'Slide · ') + D.t; document.title = D.t + ' · Peekaboo';
+    $('nav').hidden = D.n < 2;
+    (D.v || []).forEach(function (v) { var a = document.createElement('a'); a.className = 'vid'; a.href = v[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '▶ ' + v[0]; $('v').append(a); });
+    show(+location.hash.slice(1));
+  }).catch(function () { $('t').textContent = 'Không tải được. Bạn thử mở lại trang nhé.'; });
+  $('pv').onclick = function () { show(n - 1); }; $('nx').onclick = function () { show(n + 1); };
+  window.addEventListener('hashchange', function () { if (D) show(+location.hash.slice(1)); });
+  if (!stage.requestFullscreen) $('fs').hidden = true;
+  $('fs').onclick = function () { stage.requestFullscreen(); };
+  stage.onclick = function (e) { if (D && document.fullscreenElement && D.n > 1) show(e.clientX < innerWidth / 3 ? n - 1 : n + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (!D || D.n < 2) return;
+    if (/^(ArrowRight|PageDown| )$/.test(e.key) && !(e.key === ' ' && e.target.tagName === 'BUTTON')) { e.preventDefault(); show(n + 1); }
+    if (/^(ArrowLeft|PageUp)$/.test(e.key)) { e.preventDefault(); show(n - 1); }
+  });
+  var x0 = null;
+  stage.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  stage.addEventListener('touchend', function (e) { if (!D || x0 == null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(n + (d < 0 ? 1 : -1)); });
+})();
+</script>
+<script src="../../assign/drive-view.js?v=1"></script>
+</body>
+</html>

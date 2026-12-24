@@ -147,13 +147,14 @@ video{width:100%;border-radius:18px;background:#000;display:block;margin-top:12p
 #toast{display:flex;align-items:center;gap:10px}
 #toast img{width:46px;height:auto;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
 </style>
-</head>
+<script src="../assign/print-lock.js?v=1"></script></head>
 <body>
 
 <div class="mini" id="mini" hidden><div class="wrap"><img src="img/boo-mini.webp" alt=""><b>Góc tự học Peekaboo</b><a href="tel:0888545159">0888 545 159</a></div></div>
 
 <nav aria-label="Mục lục"><div class="wrap" id="tabs">
  <a href="#trang-chu">Trang chủ</a>
+ <a href="/peekaboocambridge/">Peekaboo Cambridge</a>
  <a href="#razkids">Razkids</a>
  <a href="#acellus">Acellus</a>
  <a href="#littlefox">Little Fox</a>
@@ -180,6 +181,7 @@ video{width:100%;border-radius:18px;background:#000;display:block;margin-top:12p
  <section>
   <div class="title"><img src="img/boo-chon.webp" alt=""><h2>Chọn app để xem hướng dẫn<small>Mỗi app một trang riêng, có tài khoản và các bước làm</small></h2></div>
   <div class="tiles">
+   <a class="tile" href="/peekaboocambridge/"><img src="img/boo-cambridge.webp" alt=""><div><b>Peekaboo Cambridge</b><span>Bài tập online Starters đến FCE</span></div></a>
    <a class="tile" href="#razkids"><img src="img/boo-razkids.webp" alt=""><div><b>Razkids</b><span>Luyện Đọc và Nghe mỗi ngày</span></div></a>
    <a class="tile" href="#acellus"><img src="img/boo-acellus.webp" alt=""><div><b>Acellus</b><span>Xem cô giảng, bé tập nói lại</span></div></a>
    <a class="tile" href="#littlefox"><img src="img/boo-littlefox.webp" alt=""><div><b>Little Fox</b><span>Nghe, xem truyện theo 5 level</span></div></a>
@@ -443,5 +445,5 @@ video{width:100%;border-radius:18px;background:#000;display:block;margin-top:12p
  document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{au.pause();setB(false)}));
 }
 </script>
-</body>
+<script src="../assign/back.js?v=1" defer></script></body>
 </html>

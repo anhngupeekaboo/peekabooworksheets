@@ -14,6 +14,7 @@
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
 <script src="../assets/bank.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 GRF KET A3 · Day 23–24</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài / Tải PDF</button></div>
@@ -21,14 +22,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET A3 · DAY 23–24 · EXAM BOOSTER WS3</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">20 từ R3-L3-R4-L4 · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 20 từ</h2>
@@ -42,7 +38,7 @@
 document.getElementById('prt').addEventListener('click',()=>window.print());
 const V=[["film", "noun", "a story you watch at the cinema or on TV", "bộ phim", "Let's watch a film tonight.", "R3-L3-R4-L4"], ["camera", "noun", "a machine for taking photos", "máy ảnh", "I took this photo with my new camera.", "R3-L3-R4-L4"], ["meal", "noun", "breakfast, lunch or dinner", "bữa ăn", "Dinner is my favourite meal.", "R3-L3-R4-L4"], ["video games", "noun", "games you play on a computer or TV", "trò chơi điện tử", "He plays video games every evening.", "R3-L3-R4-L4"], ["drums", "noun", "an instrument you hit with sticks", "bộ trống", "My brother plays the drums in a band.", "R3-L3-R4-L4"], ["channel", "noun", "a TV station", "kênh (TV)", "What's on the other channel?", "R3-L3-R4-L4"], ["article", "noun", "a piece of writing in a newspaper or magazine", "bài báo", "I read an article about sharks.", "R3-L3-R4-L4"], ["diary", "noun", "a book where you write plans or what happened", "nhật ký, sổ lịch hẹn", "I write in my diary every night.", "R3-L3-R4-L4"], ["form", "noun", "a paper with spaces to write information", "mẫu đơn", "Please fill in this form.", "R3-L3-R4-L4"], ["menu", "noun", "a list of food in a restaurant", "thực đơn", "Can I see the menu, please?", "R3-L3-R4-L4"], ["passport", "noun", "a document you need to travel to another country", "hộ chiếu", "Don't forget your passport!", "R3-L3-R4-L4"], ["textbook", "noun", "a book you use to study at school", "sách giáo khoa", "Open your textbook at page 20.", "R3-L3-R4-L4"], ["sightseeing", "noun", "visiting interesting places as a tourist", "đi tham quan", "We went sightseeing in Hoi An.", "R3-L3-R4-L4"], ["transport", "noun", "buses, trains, cars, etc.", "phương tiện giao thông", "Public transport is cheap here.", "R3-L3-R4-L4"], ["petrol", "noun", "what you put in a car to make it go", "xăng", "The car needs some petrol.", "R3-L3-R4-L4"], ["modern", "adj", "new, not old", "hiện đại", "They live in a modern flat.", "R3-L3-R4-L4"], ["popular", "adj", "liked by a lot of people", "phổ biến, được yêu thích", "This café is very popular with students.", "R3-L3-R4-L4"], ["fast", "adj", "quick", "nhanh", "This train is very fast.", "R3-L3-R4-L4"], ["plane", "noun", "a vehicle that flies in the sky", "máy bay", "We went to Ha Noi by plane.", "R3-L3-R4-L4"], ["rules", "noun", "what you must or must not do in a game", "luật chơi, quy tắc", "Do you know the rules of chess?", "R3-L3-R4-L4"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f3ac,1f4f7,1f37d-fe0f,1f3ae,1f941,1f4fa,1f4f0,1f4d4,1f4dd,1f4cb,1f6c2,1f4d6,1f5fd,1f68c,26fd,1f3d9-fe0f,1f31f,26a1,2708-fe0f,1f4dc');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

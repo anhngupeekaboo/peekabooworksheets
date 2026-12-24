@@ -1,0 +1,24 @@
+/* Tên hiển thị của nhân viên văn phòng: tên đầy đủ, chỗ hẹp (điện thoại, dòng nhỏ) dùng tên ngắn.
+   Tên gốc trong file (SETTING cột J, lịch làm việc) giữ nguyên vì phần tính lương dò theo tên đó: chỉ dùng PKVP khi hiện chữ, không dùng để so khớp.
+   Thêm người mới: thêm 1 dòng, khoá viết hoa không dấu, bỏ "Ms" và "TA". Người chưa có ở đây thì hiện tên gốc. */
+(function () {
+  var T = {
+    HOAI: ['Ms. Hoai', 'Ms. Hoai'],
+    GIANG: ['Ms. Giang', 'Ms. Giang'],
+    QUYNH: ['Truc Quynh TA', 'Quynh TA'],
+    'V.ANH': ['Van Anh TA', 'V.Anh TA'],
+    VY: ['Tuong Vy TA', 'Vy TA'],
+    'N.ANH': ['Ngoc Anh TA', 'N.Anh TA']
+  };
+  function key(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'D').toUpperCase().replace(/^\s*MS\.?\s+/, '').replace(/\s+TA\s*$/, '').replace(/\s+/g, ''); }
+  function find(s) { var k = key(s); if (T[k]) return T[k]; for (var x in T) if (key(T[x][0]) === k) return T[x]; return null; }
+  function full(s) { var t = find(s); return t ? t[0] : String(s || ''); }
+  function short(s) { var t = find(s); return t ? t[1] : String(s || ''); }
+  /* chữ tự đổi theo bề ngang màn hình; bản in luôn là tên đầy đủ */
+  function el(s) {
+    if (!document.getElementById('pkvp-css')) { var c = document.createElement('style'); c.id = 'pkvp-css'; c.textContent = '.pkvp i{font-style:normal}.pkvp .s{display:none}@media screen and (max-width:760px){.pkvp .f{display:none}.pkvp .s{display:inline}}'; document.head.append(c); }
+    var e = document.createElement('span'), f = document.createElement('i'), n = document.createElement('i');
+    e.className = 'pkvp'; f.className = 'f'; n.className = 's'; f.textContent = full(s); n.textContent = short(s); e.append(f, n); return e;
+  }
+  window.PKVP = { full: full, short: short, el: el };
+})();

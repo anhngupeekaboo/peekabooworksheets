@@ -13,13 +13,13 @@
 const h=PK.h;
 const R0=EX.renderPart;
 const HINT={
- L3:'👉 Gõ chữ cái của bức tranh (A–H) vào ô cạnh mỗi tên. Viết hoa hay viết thường đều được.',
- L4:'👉 Chạm thẳng vào bức tranh A, B hoặc C trên đề để chọn.',
- L5:'👉 Chọn màu ở thanh màu rồi dùng bút tô thẳng lên đồ vật trong tranh. Muốn gõ chữ vào ô trắng trên tranh thì bấm ✋ cất bút trước. Chọn 🧽 để tẩy.',
- RW1:'👉 Kéo từ trong khung thả vào chỗ trống (hoặc chạm vào từ rồi chạm vào chỗ trống). Vẫn có thể gõ trực tiếp.',
- RW2:'👉 Kéo câu trả lời A–H thả vào chỗ trống trong hội thoại (hoặc chạm vào câu rồi chạm vào chỗ trống).',
- RW3:'👉 Kéo từ trong khung thả vào chỗ trống trong truyện (hoặc chạm vào từ rồi chạm vào chỗ trống).',
- RW4:'👉 Chọn đáp án ngay trong bảng bên dưới đoạn văn: mỗi hàng là một chỗ trống.'};
+ L3:'👉 Write a letter (A–H) in each box.',
+ L4:'👉 Tap the correct picture.',
+ L5:'👉 Drag a colour or a word onto the picture.',
+ RW1:'👉 Drag the words onto the lines.',
+ RW2:'👉 Drag an answer into each gap.',
+ RW3:'👉 Drag a word into each gap.',
+ RW4:'👉 Choose one word in each row.'};
 const toast=m=>PK.toast&&PK.toast(m);
 EX.renderPart=async(V,part,mount,mode)=>{
  if(part.ui==='L5'&&part.objs)return paint(V,part,mount,mode);
@@ -48,7 +48,7 @@ function l3(part,r){
   const o={retry:it.retry,reset:it.reset,mark:it.mark,lock:it.lock,reveal:it.reveal};
   inp.addEventListener('input',()=>{const v=inp.value.trim().toUpperCase();inp.value=v;
    const b=btns.find(x=>x.textContent===v);
-   if(b)b.click();else{o.retry();if(v)toast('Chữ '+v+' không có trong các lựa chọn ('+btns.map(x=>x.textContent).join(', ')+').')}});
+   if(b)b.click();else{o.retry();if(v)toast('Choose from '+btns.map(x=>x.textContent).join(', ')+'.')}});
   it.focus=()=>inp.focus();
   it.mark=ok=>{o.mark(ok);inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok)};
   it.lock=b=>{o.lock(b);inp.disabled=b};
@@ -77,39 +77,8 @@ function l4(part,r){
   sync()});
 }
 /* ---------- drag / tap from a bank into gaps ---------- */
-// chips: [{el,val}] ; targets: elements ; fill(target,val) ; used(): Set of values in use
-function bank(card,chips,targets,fill,usedVals,opt={}){
- let sel=null;
- const setSel=c=>{sel=c;chips.forEach(x=>x.el.classList.toggle('pick',x===c));card.classList.toggle('picking',!!c)};
- const refresh=()=>{const u=usedVals();chips.forEach(c=>c.el.classList.toggle('used',u.has(c.val)))};
- const drop=(t,c)=>{if(!t||t.disabled){return false}fill(t,c.val);setSel(null);setTimeout(refresh,0);return true};
- const findT=(x,y)=>{const e=document.elementFromPoint(x,y);if(!e)return null;return targets.find(t=>t===e||t.contains(e))||null};
- chips.forEach(c=>{const el=c.el;el.classList.add('flchip');el.setAttribute('role','button');el.tabIndex=0;el.style.touchAction=opt.touch||'none';
-  let st=null,ghost=null,over=null;
-  el.addEventListener('pointerdown',e=>{if(e.button)return;st={x:e.clientX,y:e.clientY,id:e.pointerId};el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!st)return;
-   if(!ghost&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>8){ghost=h('div',{class:'flghost'},opt.ghost?opt.ghost(c):c.val);document.body.append(ghost)}
-   if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';const t=findT(e.clientX,e.clientY);if(t!==over){over&&over.classList.remove('flover');over=t;over&&over.classList.add('flover')}}});
-  const end=e=>{if(!st)return;const g=ghost;st=null;ghost=null;over&&over.classList.remove('flover');over=null;
-   if(g){g.remove();const t=findT(e.clientX,e.clientY);if(t)drop(t,c)}
-   else setSel(sel===c?null:c)};
-  el.addEventListener('pointerup',end);
-  el.addEventListener('pointercancel',()=>{ghost&&ghost.remove();ghost=null;st=null;over&&over.classList.remove('flover');over=null});
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSel(sel===c?null:c)}})});
- targets.forEach(t=>{
-  t.addEventListener('pointerdown',e=>{if(sel&&!t.disabled)e.preventDefault()},true);
-  t.addEventListener('click',e=>{if(!sel||t.disabled||t._flFilling)return;e.preventDefault();e.stopImmediatePropagation();drop(t,sel)},true)});
- card.addEventListener('input',refresh);
- new MutationObserver(()=>{clearTimeout(bank._t);bank._t=setTimeout(refresh,30)}).observe(card,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','disabled']});
- refresh();
- return {refresh};
-}
-// pick an option in the shared bottom sheet programmatically
-function viaSheet(btn,match){
- if(btn.disabled)return;btn._flFilling=true;btn.click();btn._flFilling=false;
- const sh=document.querySelector('.bsheet');if(!sh)return;
- const o=[...sh.querySelectorAll('.bopt')].find(match);
- if(o)o.click();else sh.hidden=true}
+// EX.dragBank and EX.viaSheet live in dnd.js
+const bank=(...a)=>EX.dragBank(...a),viaSheet=(...a)=>EX.viaSheet(...a);
 /* ---------- RW1 ---------- */
 function rw1(part,r,card){
  const bk=card.querySelector('.rub .bank');if(!bk)return;
@@ -131,13 +100,7 @@ function rw2(part,r,card){
   ()=>new Set(btns.map(cur).filter(Boolean)),{ghost:c=>c.el.textContent,touch:'pan-y'});
 }
 /* ---------- RW3 ---------- */
-function rw3(part,r,card){
- const bk=card.querySelector('.czbank');if(!bk)return;bk.classList.add('flstick');
- const chips=[...bk.querySelectorAll('.czw')].filter(w=>!w.classList.contains('ex')).map(el=>({el,val:el.textContent.trim()}));
- const btns=[...card.querySelectorAll('.czbtn')];
- const cur=b=>{const g=b.querySelector('.gv');if(!g||!b.classList.contains('set'))return null;const s=g.querySelector('s');return s?s.textContent.trim():g.textContent.trim()};
- bank(card,chips,btns,(t,v)=>viaSheet(t,o=>o.querySelector('span').textContent.trim()===v),()=>new Set(btns.map(cur).filter(Boolean)));
-}
+function rw3(part,r,card){EX.dragCloze(card)}
 /* ---------- RW4: option table under the text ---------- */
 function rw4(part,r,card){
  const cz=card.querySelector('.cloze');if(!cz)return;
@@ -182,18 +145,18 @@ async function paint(V,part,mount,mode){
  const pgs=[...card.querySelectorAll('.pg')];
  const ts=card.querySelector('.tscript');const tb=ts&&ts.previousElementSibling;if(tb){tb.hidden=true;ts.hidden=true}
  {const au=card.querySelector('audio');const cl=au&&tb?(part.items||[]).filter(q=>!q.example&&q.clip):[];
-  if(cl.length){const cb=h('div',{class:'clips'},h('b',{},'🎧 Nghe lại đoạn có đáp án:'));
-   cl.forEach(q=>{const lb=q.text||q.object||'';cb.append(h('button',{type:'button',class:'btn ghost clip',onclick:()=>EX.playClip(au,q.clip)},'🔊 Câu '+q.no+(lb&&lb.length<=24?' · '+lb:'')))});tb.append(cb)}}
+  if(cl.length){const cb=h('div',{class:'clips'},h('b',{},'🎧 Listen again:'));
+   cl.forEach(q=>{const lb=q.text||q.object||'';cb.append(h('button',{type:'button',class:'btn ghost clip',onclick:()=>EX.playClip(au,q.clip)},'🔊 Question '+q.no+(lb&&lb.length<=24?' · '+lb:'')))});tb.append(cb)}}
  const ex=part.items.find(q=>q.example);const qs=part.items.filter(q=>!q.example);
  const pts=o=>(part.objs[o]||[]).map(p=>p.length===2?[0,p[0],p[1]]:p);
  // palette
  let ink=null,size=1;
- const pal=h('div',{class:'flpal'},h('span',{class:'wc'},'Bút màu: '));
- const sw=[...(part.colours||Object.keys(COL)),'erase'].map(c=>{const b=h('button',{type:'button',class:'flsw'+(c==='erase'?' er':''),title:c==='erase'?'Tẩy':c+' – '+(VI[c]||c),'aria-label':c==='erase'?'Tẩy':c,'aria-pressed':'false',style:c==='erase'?'':'background:'+(COL[c]||c)},c==='erase'?'🧽':'');
-  b.onclick=()=>{ink=c;sw.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));lab.textContent=c==='erase'?'đang tẩy':(c+' ('+(VI[c]||c)+')');pgs.forEach(pg=>pg.classList.add('pen'))};return b});
- const lab=h('b',{class:'flink'},'chưa chọn màu');
+ const pal=h('div',{class:'flpal'},h('span',{class:'wc'},'Colours: '));
+ const sw=[...(part.colours||Object.keys(COL)),'erase'].map(c=>{const b=h('button',{type:'button',class:'flsw'+(c==='erase'?' er':''),title:c==='erase'?'Eraser':c+' – '+(VI[c]||c),'aria-label':c==='erase'?'Eraser':c,'aria-pressed':'false',style:c==='erase'?'':'background:'+(COL[c]||c)},c==='erase'?'🧽':'');
+  b.onclick=()=>{ink=c;sw.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));lab.textContent=c==='erase'?'eraser':(c+' ('+(VI[c]||c)+')');pgs.forEach(pg=>pg.classList.add('pen'))};return b});
+ const lab=h('b',{class:'flink'},'choose a colour');
  const szb=[['S',.6],['M',1],['L',1.7]].map(([t,v])=>{const b=h('button',{type:'button',class:'flsz','aria-pressed':String(v===1),title:'Cỡ bút '+t},t);b.onclick=()=>{size=v;szb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};return b});
- const off=h('button',{type:'button',class:'flsz',title:'Cất bút để cuộn trang'},'✋');off.onclick=()=>{ink=null;sw.forEach(x=>x.setAttribute('aria-pressed','false'));lab.textContent='đã cất bút';pgs.forEach(pg=>pg.classList.remove('pen'))};
+ const off=h('button',{type:'button',class:'flsz floff',title:'Put the pen away'},'✋');off.onclick=()=>{ink=null;sw.forEach(x=>x.setAttribute('aria-pressed','false'));lab.textContent='pen away';pgs.forEach(pg=>pg.classList.remove('pen'))};
  pal.append(...sw,h('span',{class:'wc'},' → '),lab,h('span',{class:'flsep'}),...szb,off);sheet.before(pal);
  // canvases
  const layers=pgs.map((pg,pi)=>{const cv=h('canvas',{class:'flcv'});pg.append(cv);const img=pg.querySelector('img');
@@ -202,7 +165,7 @@ async function paint(V,part,mount,mode){
   if(img.complete&&img.naturalWidth)fit();else img.addEventListener('load',fit);
   let cur=null;
   const P=e=>{const R=cv.getBoundingClientRect();return [(e.clientX-R.left)/R.width*100,(e.clientY-R.top)/R.height*100]};
-  cv.addEventListener('pointerdown',e=>{if(!ink){return}if(allLocked())return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+  cv.addEventListener('pointerdown',e=>{if(!ink){return}if(allLocked())return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
    cur={c:ink,w:size,p:[P(e)]};if(ink==='erase'){erase(L,cur.p[0],size)}else{L.strokes.push(cur)}redraw(L)});
   cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const p=P(e);if(cur.c==='erase'){erase(L,p,cur.w)}else cur.p.push(p);redraw(L)});
   const up=()=>{cur=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -235,7 +198,7 @@ async function paint(V,part,mount,mode){
  const items=[];const allLocked=()=>items.length&&items.every(i=>i.locked);
  if(ex&&ex.object&&ex.write){pts(ex.object).slice(0,1).forEach(([im,x,y])=>{const s=h('span',{class:'flw ex',style:'left:'+x+'%;top:'+y+'%'},h('b',{},[].concat(ex.write)[0]));(pgs[im]||pgs[0]).append(s)})}
  qs.forEach(q=>{
-  const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>Câu '+q.no+':</b> <span class="k">'+q.keyText+'</span>'+(q.ex?'<br>'+q.ex:'');fbBox.append(fb);
+  const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>Question '+q.no+':</b> <span class="k">'+q.keyText+'</span>'+(q.ex?'<br>'+q.ex:'');fbBox.append(fb);
   const marks=[];
   const it={q,ok:false,locked:false,el:pgs[0],
    lock:b=>{it.locked=b;inp&&(inp.disabled=b)},
@@ -265,7 +228,7 @@ async function paint(V,part,mount,mode){
  const anyCol=()=>layers.some(L=>L.strokes.some(s=>!s.fixed));
  colourQs.forEach(i=>{i.answered=()=>anyCol()});
  if(mode==='practice'&&items.length){const fm=h('div',{style:'margin-top:14px'});(tb||fbBox).before(fm);
-  PK.flow(fm,items,{allowBlank:false,onStage:s=>{if(tb){tb.hidden=s!=='final';if(s!=='final')ts.hidden=true}}})}
+  PK.flow(fm,items,{...EX.FL,allowBlank:false,onStage:s=>{if(tb){tb.hidden=s!=='final';if(s!=='final')ts.hidden=true}}})}
  return {items,manual:null,card,showT:()=>{if(tb)tb.hidden=false}};
 }
 })();

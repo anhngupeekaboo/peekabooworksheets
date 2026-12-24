@@ -2,7 +2,7 @@
 --audio: tạo mp3 giọng Ana cho mọi câu (cần mạng, dùng ../_src/tts.py)."""
 import json, os, random, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from sklib import SK, write_lesson, quiz_from
+from sklib import SK, write_lesson, quiz_from, hear_talk
 
 TOPIC = 'b3-morning'
 TITLE = 'In the Morning'
@@ -94,7 +94,7 @@ def day1718():
     out = []
     for n, (t, cfg) in enumerate(L):
         nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
-        write_lesson(TOPIC, dslug, n, f'Bài {n} – {t}', cfg, crumb, nxt, EMO)
+        write_lesson(TOPIC, dslug, n, f'Exercise {n + 1} – {t}', cfg, crumb, nxt, EMO)
         out.append((n, t, cfg['type']))
     return out
 
@@ -123,7 +123,7 @@ def day1920():
     out = []
     for n, (t, cfg) in enumerate(L):
         nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
-        write_lesson(TOPIC, dslug, n, f'Bài {n} – {t}', cfg, crumb, nxt, EMO)
+        write_lesson(TOPIC, dslug, n, f'Exercise {n + 1} – {t}', cfg, crumb, nxt, EMO)
         out.append((n, t, cfg['type']))
     return out
 
@@ -132,7 +132,7 @@ def _write(dslug, L, crumb):
     out = []
     for n, (t, cfg) in enumerate(L):
         nxt = f'../bai-{n+1}/' if n + 1 < len(L) else '../'
-        write_lesson(TOPIC, dslug, n, f'Bài {n} – {t}', cfg, crumb, nxt, EMO)
+        write_lesson(TOPIC, dslug, n, f'Exercise {n + 1} – {t}', cfg, crumb, nxt, EMO)
         out.append((n, t, cfg['type']))
     return out
 
@@ -189,28 +189,13 @@ def day2324():
         a = f'im-{ask}' if it['id'] in ids else f'isit-{ask}'
         yn.append({'img': it['id'], 'audio': a, 'yes': yes, 'after': it['a']})
     L.append(('Yes or no?', {'type': 'yesno', 'questions': yn}))
-    def words(i):
-        return json.load(open(os.path.join(SK, TOPIC, 'audio', i + '.json')))['words']
-    L.append(('Say it! (đọc theo bài thuyết trình)', {'type': 'speak', 'lines': [
-        {'audio': i, 'img': f.replace('.png', '') if f != 'poster.png' else 'poster', 'words': _kara(t, words(i))} for i, t, f in PRES]}))
+    L.append(hear_talk([(i, t, f.replace('.png', '')) for i, t, f in PRES], 'day23-24'))
     L.append(('Spelling', {'type': 'spell', 'words': [{'img': im, 'word': w, 'spell': f'sp-{w}'} for w, im in
         [('bed', 'bed'), ('comb', 'comb'), ('face', 'face'), ('wash', 'wash-my-face'), ('brush', 'brush-my-teeth'), ('school', 'go-to-school')]]}))
     return _write(dslug, L, crumb)
 
 
-def _kara(text, bounds):
-    """Ghép từng chữ hiển thị (có dấu câu) với mốc thời gian của giọng đọc."""
-    import re
-    out, wi = [], 0
-    for t in text.split():
-        core = re.sub(r"[^\w']", '', t).lower()
-        while wi < len(bounds) and re.sub(r"[^\w']", '', bounds[wi][0]).lower() != core: wi += 1
-        b = bounds[wi] if wi < len(bounds) else [t, 0, 0]; wi += 1
-        out.append([t, b[1], b[2]])
-    return out
-
-
-ICON = {'flash': '🃏', 'match': '🔗', 'quiz': '👆', 'yesno': '✅', 'pairs': '🎴', 'spell': '🔤', 'order': '🔢', 'speak': '🎤'}
+ICON = {'flash': '🃏', 'match': '🔗', 'quiz': '👆', 'yesno': '✅', 'pairs': '🎴', 'spell': '🔤', 'order': '🔢', 'hear': '🔢'}
 
 DAY_PAGE = """<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -223,7 +208,7 @@ DAY_PAGE = """<!DOCTYPE html>
 
 
 def write_day(dslug, dname, sub, lead, lessons):
-    cards = ''.join(f'<a class="ls" href="bai-{n}/"><span class="ic">{ICON[ty]}</span><b>Bài {n}</b><span>{t}</span></a>' for n, t, ty in lessons)
+    cards = ''.join(f'<a class="ls" href="bai-{n}/"><span class="ic">{ICON[ty]}</span><b>Exercise <em>{n + 1}</em></b><span>{t}</span><small class="tp">({sub})</small></a>' for n, t, ty in lessons)
     open(os.path.join(SK, TOPIC, dslug, 'index.html'), 'w').write(DAY_PAGE.format(dname=dname, title=TITLE, sub=sub, lead=lead, cards=cards))
 
 
@@ -243,8 +228,8 @@ TOPIC_PAGE = """<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · SuperKids B · Peekaboo</title><link rel="icon" href="../assets/logo-icon.png">
 <link rel="stylesheet" href="../assets/sk.css"><link rel="stylesheet" href="../assets/hub.css"></head><body>
-<div class="top"><img class="lg" src="../assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr"><a href="../">SuperKids</a> › SuperKids B</div><h1>{emo} {title} <small style="font-size:.55em;color:#a05a7a">Day 17 – 24</small></h1></div></div>
-<div class="main">{res}<h2 class="sec">Bài tập theo buổi</h2><div class="days">{days}</div></div>
+<div class="top"><img class="lg" src="../assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr"><a href="../">SuperKids</a> › SuperKids B</div><h1>{title} <small style="font-size:.55em;color:#a05a7a">Day 17 – 24</small></h1></div></div>
+<div class="main">{res}<h2 class="sec">Lessons</h2><div class="days">{days}</div></div>
 <script src="../../lookup/lookup.js" defer></script></body></html>
 """
 
@@ -256,4 +241,4 @@ def write_topic(ready, resources):
 
 
 if __name__ == '__main__':
-    write_topic({'day17-18', 'day19-20', 'day21-22', 'day23-24'}, [['🎬 Video mẫu thuyết trình', 'video/'], ['🖼 Poster', 'poster.jpg'], ['🃏 Flashcards in A4', 'flashcards.pdf']])
+    write_topic({'day17-18', 'day19-20', 'day21-22', 'day23-24'}, [['Model video', 'video/'], ['Poster', 'poster.jpg'], ['Printable flashcards (A4)', 'flashcards.pdf']])

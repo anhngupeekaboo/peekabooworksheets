@@ -187,5 +187,19 @@
     "mv_need_too"
    ]
   }
+ ],
+ "onday": [
+  {
+   "day": "15",
+   "unit": 12,
+   "title": "Review Units 9–12 + Speaking Test",
+   "emoji": "⭐"
+  },
+  {
+   "day": "30",
+   "unit": 16,
+   "title": "Final review + Speaking Test",
+   "emoji": "⭐"
+  }
  ]
 }

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/day6.css?v=1">
 <script src="../assets/peek.js?v=1"></script>
 <script src="../assets/day6.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
 </head>
 <body>
 <div class="zbar"><a class="home" href="../">🏠 Flyers C · Day 27</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
@@ -17,14 +18,9 @@
 <header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · FLYERS C · DAY 27 · TEST 4 – READING & WRITING (POST-TEST)</span><h1>Bài 0 · Flashcards – Vocabulary</h1><p class="sub">16 từ trong Test 4 Reading & Writing · English definition + nghĩa tiếng Việt · audio giọng Mỹ</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự đọc <b>từ</b>. Bấm vào thẻ để lật: audio đọc <b>định nghĩa tiếng Anh</b> rồi <b>câu ví dụ</b>; mặt sau có thêm <b>nghĩa tiếng Việt</b>. Dùng nút ← → hoặc phím mũi tên.</p></div>
-<div class="fc" style="margin-top:14px">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev" aria-label="Thẻ trước">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext" aria-label="Thẻ sau">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-<div class="fdots" id="fdots"></div>
-</div>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
 </section>
 <section class="card">
 <h2><span class="tag">Phần 2</span> Bảng từ vựng – 16 từ</h2>
@@ -37,7 +33,7 @@
 <script>
 const V=[["queen", "noun", "a woman who rules a country, or the wife of a king", "nữ hoàng", "Queens sometimes live in castles.", "Part 1"], ["belt", "noun", "a long thin piece of leather you wear around your waist", "thắt lưng", "You wear a belt so your trousers don’t fall down.", "Part 1"], ["secretary", "noun", "a person who works in an office and answers the phone", "thư ký", "A secretary often answers the phone.", "Part 1"], ["desert", "noun", "a large hot place where it doesn’t rain a lot", "sa mạc", "Deserts are large, hot places.", "Part 1"], ["cave", "noun", "a big hole in the side of a mountain", "hang động", "Bears live in caves.", "Part 1"], ["actor", "noun", "a person who acts in films or plays", "diễn viên", "You can see an actor in the cinema.", "Part 1"], ["village", "noun", "a very small town in the countryside", "ngôi làng", "She’s from a village in the mountains.", "Part 2"], ["museum", "noun", "a building where you can look at old or interesting things", "bảo tàng", "You should take it to the museum.", "Part 3"], ["manager", "noun", "a person who is in charge of a shop, office or museum", "người quản lý", "The manager looked very surprised.", "Part 3"], ["treasure", "noun", "gold, money or other things that are worth a lot", "kho báu", "I can’t wait to look for more old treasure!", "Part 3"], ["ocean", "noun", "a very big sea", "đại dương", "the bottom of our biggest oceans", "Part 4"], ["whale", "noun", "a very big animal that lives in the sea", "cá voi", "Blue whales are the biggest kind.", "Part 4"], ["shark", "noun", "a big dangerous fish with sharp teeth", "cá mập", "Most people are afraid of sharks.", "Part 4"], ["competition", "noun", "an event where people try to win", "cuộc thi", "There was a competition on the bag.", "Part 5"], ["factory", "noun", "a building where people make things with machines", "nhà máy", "They invited us to visit the factory.", "Part 5"], ["geography", "noun", "the subject where you learn about countries, rivers and mountains", "môn địa lý", "I met my new Geography teacher today.", "Part 6"]];
 PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
-PK.flashcards(V,'audio/');
+PKFlash.v('pkfc',V,'audio/','1f451,,1f9d1-200d-1f4bc,1f42a,1f573-fe0f,1f3ac,1f3e0,1f3db-fe0f,1f9d1-200d-1f4bc,1f4b0,1f30a,1f40b,1f988,1f3c6,1f3ed,1f30d');
 window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
 </script>
 <script src="../../lookup/lookup.js" defer></script>

@@ -1,0 +1,416 @@
+// Bài nghe tự soạn, mỗi buổi một đoạn. == Day Tên bài · G bé gái, B bé trai, W cô/mẹ, M bố/thầy
+// ? câu hỏi => đáp án đúng đứng đầu / sai / sai :: câu trong bài nghe     | đoạn tóm tắt, [từ] cần điền     ! từ thừa
+== 1 Our class photo
+G: Look, Ben! This is our class photo.
+B: Oh yes! Who's that tall girl? I don't know her.
+G: That's Sally. She's new. I sit next to her in English.
+B: And where's Mr Hill? I can't see him.
+G: He's behind us! Look, he's got a big parrot on his shoulder.
+B: Ha ha! Whose parrot is it?
+G: It's Jack's. He brought it to school to show us.
+B: Can you give me a copy of the photo? My mum wants to see it.
+G: Yes! I can send it to you tonight.
+? Who is Sally? => a new girl / a teacher / Ben's sister :: She's new.
+? Where does the girl sit in English? => next to Sally / next to Ben / behind Jack :: I sit next to her in English.
+? Where is Mr Hill in the photo? => behind the children / in front of the children / next to the door :: He's behind us!
+? What is on Mr Hill's shoulder? => a parrot / a bat / a kitten :: He's got a big parrot on his shoulder.
+? When can the girl send the photo? => tonight / tomorrow / on Sunday :: I can send it to you tonight.
+| Ben doesn't know Sally, but the girl sits next to [her] in English.
+| Ben can't see Mr Hill. The girl can see [him] behind the children.
+| Jack brought his parrot to school to show [them].
+| Ben's mum wants to see the photo, so the girl can send [it] to Ben tonight.
+! me
+== 2 Grandpa's birthday party
+W: Hello, Tom! Were you at home on Saturday?
+B: No, I wasn't. I was at my grandpa's house. It was his birthday.
+W: Oh, lovely! Was it a big party?
+B: Yes! My aunts and uncles were there, and all my cousins.
+W: What did you give him?
+B: I gave him a red scarf. Dad bought him some boots.
+W: Was he happy?
+B: Very happy! He wore the scarf all day. And Mum made a chocolate cake.
+W: How old is he now?
+B: He's seventy!
+? Where was Tom on Saturday? => at his grandpa's house / at home / at school :: I was at my grandpa's house.
+? What did Tom give Grandpa? => a red scarf / some boots / a red hat :: I gave him a red scarf.
+? Who bought the boots? => Dad / Mum / his uncle :: Dad bought him some boots.
+? What did Mum make? => a chocolate cake / a sweater / a lemon cake :: Mum made a chocolate cake.
+? How old is Grandpa? => seventy / seventeen / sixty :: He's seventy!
+| On Saturday Tom [was] at his grandpa's house. His aunts, uncles and cousins [were] there too.
+| Tom [gave] Grandpa a red scarf and Dad [bought] some boots.
+| Grandpa [wore] the scarf all day. Mum [made] a chocolate cake.
+== 3 A picnic lunch
+G: Dad, I made my lunch for the school trip!
+M: Well done, Vicky! What did you put in your bag?
+G: I put in a cheese sandwich and some salad.
+M: Did you take a drink?
+G: Yes, I took a bottle of water. Yesterday I forgot my drink and I was very thirsty.
+M: And what did your friend Sam have yesterday?
+G: He ate three big pancakes. Then he had a stomach-ache!
+M: Oh dear! What did the teacher do?
+G: She phoned his mum, and his mum drove him home.
+? What sandwich did Vicky make? => a cheese sandwich / an egg sandwich / a chicken sandwich :: a cheese sandwich and some salad.
+? What drink did she take? => water / milkshake / lemonade :: I took a bottle of water.
+? How did Vicky feel yesterday? => thirsty / hungry / tired :: I forgot my drink and I was very thirsty.
+? How many pancakes did Sam eat? => three / two / four :: He ate three big pancakes.
+? Who drove Sam home? => his mum / the teacher / Vicky's dad :: His mum drove him home.
+| Vicky [made] a cheese sandwich and [took] a bottle of water.
+| Yesterday she [forgot] her drink.
+| Sam [ate] three pancakes and he [had] a stomach-ache. His mum [drove] him home.
+== 4 The lost phone
+W: Paul, did you see my phone?
+B: No, I didn't, Mum. Where did you put it?
+W: I don't know! Did I take it to the supermarket?
+B: Yes, you did. You phoned Dad from there.
+W: That's right. Then I came home. I didn't go to the park, and I didn't stop at the café.
+B: Did you look in the shopping bag?
+W: Yes, I did. It wasn't there.
+B: Mum! I can hear it! It's in the fridge!
+W: In the fridge? Oh no! I put it there with the milk!
+? What did Mum lose? => her phone / her keys / her bag :: Did you see my phone?
+? Where did she go? => to the supermarket / to the park / to the café :: Did I take it to the supermarket? – Yes, you did.
+? Who did she phone? => Dad / Paul / Grandma :: You phoned Dad from there.
+? Was the phone in the shopping bag? => No, it wasn't. / Yes, it was. / No, it didn't. :: It wasn't there.
+? Where was the phone? => in the fridge / in the car / under the bed :: It's in the fridge!
+| Mum [lost] her phone. She [didn't] go to the park.
+| Paul asked, "Did you [look] in the shopping bag?" "Yes, I [did]," said Mum. The phone [wasn't] in the bag.
+| It was in the fridge! She [put] it there with the milk.
+== 5 What do you want to be?
+W: What do you want to be one day, Mary?
+G: I want to be a film star! I'm learning to sing and dance.
+W: Great! And you, Charlie?
+B: I'd like to be a pirate, but Dad says I need to choose a real job.
+W: Ha ha! What do you like doing?
+B: I love to cook. Last week I tried to make pancakes.
+W: Were they good?
+B: No! They were black. So now Grandma is helping me to cook.
+G: He started to make pizza yesterday, and it was very good!
+? What does Mary want to be? => a film star / a teacher / a cook :: I want to be a film star!
+? What is Mary learning to do? => sing and dance / swim and dive / draw and paint :: I'm learning to sing and dance.
+? What does Dad want Charlie to choose? => a real job / a new bike / a pirate film :: I need to choose a real job.
+? What colour were Charlie's pancakes? => black / brown / yellow :: They were black.
+? Who is helping Charlie to cook? => Grandma / Dad / Mary :: Grandma is helping me to cook.
+| Mary wants [to be] a film star. She is learning [to sing] and dance.
+| Charlie would like to be a pirate, but he needs [to choose] a real job.
+| Last week he tried [to make] pancakes. Grandma is helping him [to cook].
+! to swim
+== 6 Fun at the weekend
+B: Hi, Daisy! What do you like doing at the weekend?
+G: I love swimming. I go to the pool with my sister every Saturday.
+B: I don't like swimming, but I enjoy fishing. I go fishing with my uncle.
+G: Fishing? I hate getting up early!
+B: Me too! We go in the afternoon.
+G: Do you play any sports?
+B: Yes, I play basketball on Sundays. And you?
+G: I do gymnastics. It's hard, but it's great!
+B: Would you like to go skating next Saturday?
+G: Oh, yes! I love skating!
+? When does Daisy go swimming? => on Saturday / on Sunday / on Friday :: every Saturday.
+? Who does the boy go fishing with? => his uncle / his sister / his dad :: I go fishing with my uncle.
+? What does Daisy hate? => getting up early / fishing / playing basketball :: I hate getting up early!
+? What sport does the boy play? => basketball / football / tennis :: I play basketball on Sundays.
+? What do they want to do next Saturday? => go skating / go fishing / do gymnastics :: Would you like to go skating next Saturday?
+| Daisy loves [swimming]. She hates [getting] up early.
+| The boy enjoys [fishing]. He [plays] basketball on Sundays.
+| Daisy [does] gymnastics. Next Saturday they want to go [skating].
+== 7 Why did you go there?
+W: You were very busy today, Fred! Where did you go?
+B: First, I went to the library to get a book about whales.
+W: And then?
+B: Then I went to the market to buy some apples for Grandma.
+W: That's nice. How is she?
+B: She's got a cold, so I went to her house to help her. I washed the dishes.
+W: Good boy! And why are you wearing your trainers?
+B: I'm going to the park to play football with Jim. Bye, Mum!
+W: Wait! Come here to put on your coat. It's cold!
+? Why did Fred go to the library? => to get a book / to meet a friend / to do his homework :: to get a book about whales.
+? What did he buy at the market? => apples / flowers / fish :: to buy some apples for Grandma.
+? What is the matter with Grandma? => She's got a cold. / She's got a headache. / She's got toothache. :: She's got a cold.
+? What did Fred do at Grandma's house? => He washed the dishes. / He cooked lunch. / He cleaned the car. :: I washed the dishes.
+? Where is he going now? => to the park / to the market / to the library :: I'm going to the park to play football.
+| Fred went to the library [to get] a book. He went to the market [to buy] apples.
+| He went to Grandma's house [to help] her.
+| Now he is going to the park [to play] football. His mum wants him [to put on] his coat.
+! to read
+== 8 Rules at the swimming pool
+M: Good morning, children! Welcome to the swimming pool. Please listen to the rules.
+G: Do we have to wear a swimming hat?
+M: Yes, you do. Everybody has to wear a hat. And you must have a shower first.
+B: Can we run and jump into the water?
+M: No! You mustn't run here. The floor is wet.
+G: Can we eat our sandwiches next to the pool?
+M: No, you mustn't eat here. You have to go to the café.
+B: Do I have to bring a towel?
+M: No, you don't have to. We've got lots of towels here.
+? What does everybody have to wear? => a hat / a helmet / a T-shirt :: Everybody has to wear a hat.
+? What must the children do first? => have a shower / eat a sandwich / jump into the water :: You must have a shower first.
+? Why mustn't they run? => The floor is wet. / The floor is hot. / The pool is small. :: The floor is wet.
+? Where can they eat? => in the café / next to the pool / in the shower :: You have to go to the café.
+? Do they have to bring a towel? => No, they don't. / Yes, they do. / Yes, they have. :: No, you don't have to.
+| Everybody [has to] wear a hat. The children [must] have a shower first.
+| They [mustn't] run because the floor is wet.
+| They [have to] go to the café to eat. They [don't have to] bring a towel.
+== 9 Shall I help you?
+W: Oh dear! I've got so many books to take to the library.
+B: Shall I carry them for you, Miss Green?
+W: Thank you, Jim! Can you take these ten? They aren't heavy.
+B: Yes, I can. Last year I couldn't carry five books, but now I'm strong!
+W: You are! Oh, the door is closed.
+B: Shall I open it?
+W: Yes, please. Now, I can't find my glasses.
+B: They're on your head, Miss Green!
+W: Ha ha! Thank you. Shall we have some cake at break time?
+B: Yes, please! I love cake.
+? Where are the books going? => to the library / to the classroom / to the market :: books to take to the library.
+? How many books does Jim take? => ten / five / two :: Can you take these ten?
+? What does Jim open? => the door / the window / a book :: The door is closed. – Shall I open it?
+? Where are the teacher's glasses? => on her head / in her bag / on the table :: They're on your head.
+? What are they going to have at break time? => cake / fruit / ice cream :: Shall we have some cake at break time?
+| "[Shall] I carry them for you?" says Jim.
+| Last year he [couldn't] carry five books, but now he [can] carry ten.
+| Miss Green [can't] find her glasses. "Shall [we] have some cake?" she asks.
+! mustn't
+== 10 My sister's week
+B: Your sister Ann is always busy! What does she do every day?
+G: Well, she always gets up at six o'clock and walks the dog.
+B: Every day? Wow! I never get up at six!
+G: She usually goes to school by bike, but she sometimes takes the bus when it rains.
+B: What about after school?
+G: She often goes to the library. It's opposite our house.
+B: Does she ever watch TV?
+G: Sometimes, at the weekend. We usually watch a film on Saturday evening.
+B: Is she ever late for school?
+G: No, she's never late!
+? When does Ann get up? => at six o'clock / at seven o'clock / at eight o'clock :: She always gets up at six o'clock.
+? How does she usually go to school? => by bike / by bus / by car :: She usually goes to school by bike.
+? When does she take the bus? => when it rains / at the weekend / when she is late :: She sometimes takes the bus when it rains.
+? Where is the library? => opposite her house / next to her school / near the park :: It's opposite our house.
+? When do they usually watch a film? => on Saturday evening / on Sunday morning / after school :: on Saturday evening.
+| Ann [always] gets up at six o'clock. She [usually] goes to school by bike.
+| She [sometimes] takes the bus when it rains. After school she [often] goes to the library.
+| She is [never] late for school.
+== 11 The school show
+W: Well done, everybody! The school show was brilliant!
+G: Thank you, Mrs Bell! Did I sing well?
+W: You sang beautifully, Lucy! And Peter danced very well.
+B: I was afraid. I danced badly at first, and then I listened to the music carefully.
+W: You were great! Who played the drums so loudly?
+G: That was Nick! He practises hard every day.
+W: And the little children walked quietly behind the curtain. I was very happy with them.
+B: Can we go home now?
+W: Yes, but please put your clothes in the box quickly. It's late!
+? How did Lucy sing? => beautifully / badly / quietly :: You sang beautifully, Lucy!
+? What did Peter do in the show? => He danced. / He sang. / He played the drums. :: Peter danced very well.
+? Who played the drums? => Nick / Peter / Lucy :: That was Nick!
+? How did the little children walk? => quietly / loudly / quickly :: The little children walked quietly.
+? Where do they have to put their clothes? => in the box / on the chair / in the bag :: Put your clothes in the box quickly.
+| Lucy sang [beautifully]. At first Peter danced [badly], and then he listened to the music [carefully].
+| Nick played the drums [loudly]. He practises [hard] every day.
+| The children have to put their clothes in the box [quickly].
+== 12 At the circus
+B: Mum, the circus was very exciting! I liked it a lot!
+W: Me too! What did you like the most?
+B: The clown! He was so funny. I laughed a lot!
+W: He was too noisy for your little sister. She cried a little.
+B: And the man who climbed the rope! It was very high!
+W: Yes, too high for me! Did you see the girl skating?
+B: She was very good. Can I learn to skate too?
+W: OK, but skating lessons cost a lot. You must help me a little at home first!
+B: OK, Mum. Thank you very much!
+? What did the boy like the most? => the clown / the girl skating / the man on the rope :: What did you like the most? – The clown!
+? What did his little sister do? => She cried a little. / She laughed a lot. / She slept. :: She cried a little.
+? What did the man climb? => a rope / a tree / a mountain :: the man who climbed the rope.
+? What does the boy want to learn? => to skate / to sail / to climb :: Can I learn to skate too?
+? What does Mum want him to do first? => help at home / clean his bike / go to bed :: You must help me a little at home first!
+| The circus was [very] exciting. The boy laughed [a lot] at the clown.
+| The clown was [too] noisy for his sister, so she cried [a little].
+| He liked the clown the [most]. "Thank you very [much]!" he said.
+== 13 Tea or lemonade?
+W: Hello, Kim! Come in. Would you like tea or lemonade?
+G: Lemonade, please, Grandma, because I'm very hot!
+W: Did you walk here?
+G: Yes. I wanted to come by bus, but I didn't have any money.
+W: Oh dear! What are you carrying?
+G: I've got some eggs and a cake for you. Mum made it when I was at school.
+W: How kind! Do you want to play cards or watch TV?
+G: Can we play cards? I don't like TV very much, but I love cards.
+W: Good! And we can eat the cake when Grandpa comes home.
+? What does Kim want to drink? => lemonade / tea / water :: Lemonade, please, Grandma.
+? How did Kim come to Grandma's house? => She walked. / By bus. / By bike. :: Did you walk here? – Yes.
+? What didn't Kim have? => money / time / a bag :: I didn't have any money.
+? What is Kim carrying? => eggs and a cake / eggs and milk / cards and a cake :: some eggs and a cake for you.
+? When can they eat the cake? => when Grandpa comes home / when Mum comes home / after school :: when Grandpa comes home.
+| Kim wants lemonade [because] she is hot. She wanted to come by bus, [but] she didn't have any money.
+| She has got some eggs [and] a cake.
+| They can play cards [or] watch TV. They can eat the cake [when] Grandpa comes home.
+== 14 When is the match?
+M: Good morning, Peekaboo Sports Club!
+B: Hello! When is the next football match, please?
+M: It's on Saturday, the tenth of May.
+B: Great! Is it in the morning?
+M: No, it's in the afternoon. It starts at three o'clock.
+B: What time do we have to be there?
+M: At half past two, please. You need to get dressed before the match.
+B: And when do we finish?
+M: At half past four. After the match, there's a party!
+B: Fantastic! And do you have a swimming club, too?
+M: Yes, in June. We swim on Mondays from four to five.
+? When is the match? => on Saturday / on Sunday / on Monday :: It's on Saturday.
+? What time does the match start? => at 3.00 / at 2.30 / at 4.30 :: It starts at three o'clock.
+? What time must the boy be there? => at 2.30 / at 3.00 / at 5.00 :: At half past two, please.
+? What is there after the match? => a party / a film / a swimming lesson :: After the match, there's a party!
+? When do they swim? => on Mondays / on Saturdays / on Tuesdays :: We swim on Mondays from four to five.
+| The match is [on] Saturday, the tenth of May. It isn't in the morning. It's [in] the afternoon.
+| It starts [at] three o'clock. The boys must get dressed [before] the match.
+| There is a party [after] the match. The swimming club is on Mondays from four [to] five.
+== 15 A new friend
+G: Hi! What's your name?
+B: I'm Zack. I'm new here.
+G: Welcome, Zack! Where do you come from?
+B: I come from a small island. We moved here last week.
+G: Wow! How old are you?
+B: I'm nine. Who's your best friend?
+G: Clare. She's the girl with the curly hair. How do you come to school?
+B: By boat and then by bus!
+G: By boat? Why?
+B: Because our new house is next to the river. It's fun!
+G: How many brothers and sisters have you got?
+B: Two brothers and one sister.
+? Where does Zack come from? => a small island / a big city / a village in the mountains :: I come from a small island.
+? When did Zack move here? => last week / yesterday / last year :: We moved here last week.
+? Who is Clare? => the girl's best friend / Zack's sister / a teacher :: Who's your best friend? – Clare.
+? Why does Zack come by boat? => because his house is next to the river / because he loves the sea / because the bus is slow :: Our new house is next to the river.
+? How many brothers has Zack got? => two / one / three :: Two brothers and one sister.
+| "[Where] do you come from?" "A small island." "How [old] are you?" "I'm nine."
+| "[Who]'s your best friend?" "Clare." "[How] do you come to school?" "By boat and then by bus."
+| "[Why]?" "Because our house is next to the river." "How [many] brothers have you got?" "Two."
+== 16 Who is it?
+B: Let's play a game, Alice! I'm thinking of a person who works in a hospital.
+G: Is it a doctor?
+B: No. It's a person who helps the doctor.
+G: It's a nurse! My turn. I'm thinking of an animal which lives in the sea.
+B: Is it the animal that is very clever and jumps out of the water?
+G: Yes!
+B: It's a dolphin! OK, now a thing that you wear when you ride a bike.
+G: That's easy! A helmet. Now, a place which has lots of films.
+B: The cinema! Let's go there on Sunday!
+? Where does the first person work? => in a hospital / in a school / in a cinema :: a person who works in a hospital.
+? What is the first answer? => a nurse / a doctor / a dentist :: It's a nurse!
+? Which animal is it? => a dolphin / a shark / a whale :: It's a dolphin!
+? When do you wear a helmet? => when you ride a bike / when you swim / when you go to bed :: a thing that you wear when you ride a bike.
+? Where do they want to go on Sunday? => to the cinema / to the hospital / to the beach :: The cinema! Let's go there on Sunday!
+| A nurse is a [person] who helps the doctor. A dolphin is an [animal] which lives in the sea.
+| A helmet is a [thing] that you wear on your head. A cinema is a [place] which has lots of films.
+| The boy [who] is playing wants to go to the cinema on Sunday.
+! which
+== 17 Weather on the phone
+G: Hello, Grandpa! It's Eva. We're on holiday in the mountains!
+M: Hello, Eva! What's the weather like there?
+G: Today it's sunny, but it's cold. We walked to a waterfall this morning.
+M: How lovely! And what was the weather like yesterday?
+G: It was very windy. Dad's hat flew into the lake!
+M: Ha ha! Did you make a snowman?
+G: Yes, on Monday. It snowed all day. Now there is snow in the forest and on the fields.
+M: It's raining here. But I can see a rainbow above the town!
+G: Take a photo for me, Grandpa!
+? Where is Eva on holiday? => in the mountains / at the beach / on an island :: We're on holiday in the mountains!
+? What's the weather like today? => sunny and cold / sunny and hot / windy and wet :: Today it's sunny, but it's cold.
+? What did they see this morning? => a waterfall / a rainbow / a lion :: We walked to a waterfall this morning.
+? Where did Dad's hat go? => into the lake / into the river / into a tree :: Dad's hat flew into the lake!
+? What can Grandpa see? => a rainbow / a snowman / the moon :: I can see a rainbow above the town!
+| Today it is [sunny] but cold in the mountains. Yesterday it was very [windy].
+| On Monday it [snowed] all day, and Eva made a [snowman].
+| At Grandpa's house it is [raining]. He can see a [rainbow].
+== 18 Poor Jim!
+W: Good morning, Jim. What's the matter?
+B: I don't feel well, Nurse. I've got a stomach-ache.
+W: Oh dear. What did you eat?
+B: I ate two burgers and lots of chocolate at a party.
+W: I see! Have you got a temperature?
+B: No, but I've got a headache, too. The music was very loud.
+W: You have to drink some water and lie down for an hour.
+B: Can I go to football practice this afternoon?
+W: No, you can't. You must go home and rest. And no chocolate today!
+B: OK. Thank you, Nurse.
+? What's the matter with Jim? => He's got a stomach-ache. / He's got a cough. / He's got toothache. :: I've got a stomach-ache.
+? How many burgers did he eat? => two / three / four :: I ate two burgers.
+? Has he got a temperature? => No, he hasn't. / Yes, he has. / No, he isn't. :: Have you got a temperature? – No.
+? What does he have to drink? => water / milk / lemonade :: You have to drink some water.
+? What can't he do this afternoon? => play football / go home / sleep :: Can I go to football practice? – No, you can't.
+| "What's the [matter], Jim?" "I've got a [stomach-ache]."
+| He ate lots of [chocolate] at a party. He's got a [headache] because the music was loud.
+| He has to drink [water] and go home to [rest].
+== 19 A boring, rainy day
+B: I'm bored! It's raining and we can't go out.
+G: How about playing hide-and-seek?
+B: No, our house is too small. What about watching a film?
+G: Good idea! What about the film with the pirate?
+B: No! I'm afraid of that pirate. How about the film with the naughty monkey?
+G: OK. I love that monkey! Are you hungry?
+B: Yes, I am. How about making some sandwiches?
+G: Great! And I'm thirsty. What about some orange juice, too?
+B: Yes! Now I'm not bored. I'm excited!
+? How does the boy feel at first? => bored / angry / tired :: I'm bored!
+? Why don't they play hide-and-seek? => The house is too small. / It's too late. / They are too tired. :: Our house is too small.
+? What is the boy afraid of? => the pirate / the monkey / the rain :: I'm afraid of that pirate.
+? What do they want to eat? => sandwiches / pancakes / burgers :: How about making some sandwiches?
+? What do they want to drink? => orange juice / lemonade / milk :: What about some orange juice, too?
+| "How about [playing] hide-and-seek?" "No. What about [watching] a film?"
+| The boy is [afraid] of the pirate, so they choose the film with the [naughty] monkey.
+| "How about [making] some sandwiches?" Now the boy isn't bored. He's [excited]!
+== 20 When I was young
+G: Grandma, where did you live when you were young?
+W: I lived on a farm in the countryside.
+G: Was it exciting?
+W: Yes! When I was eight, I had a white horse. She was called Star.
+G: Wow! Did you ride her to school?
+W: Yes, I did. But when it snowed, we walked. We walked very slowly and carefully.
+G: What did you do when you came home?
+W: I helped my mum. We had a hundred chickens! What do you do when you come home?
+G: When I come home, I do my homework quickly, and then I play!
+? Where did Grandma live? => on a farm / in a city / on an island :: I lived on a farm in the countryside.
+? How old was she when she had a horse? => eight / eighteen / nine :: When I was eight, I had a white horse.
+? What was the horse called? => Star / Moon / Snow :: She was called Star.
+? What did they do when it snowed? => They walked. / They rode the horse. / They stayed at home. :: When it snowed, we walked.
+? How many chickens did they have? => 100 / 50 / 200 :: We had a hundred chickens!
+| When Grandma [was] young, she lived on a farm. When she was eight, she [had] a white horse.
+| When it [snowed], they walked slowly and [carefully].
+| When the girl [comes] home, she does her homework [quickly].
+== 21 The talent show
+M: Hello! What's your name?
+G: I'm Jane, and this is my dog. He's called Rocket.
+M: Hello, Rocket! What are you good at, Jane?
+G: I'm good at singing. And Rocket is good at dancing!
+M: A dancing dog! Is he good at jumping, too?
+G: Yes, but he's bad at waiting! After the show he wants to go for a run.
+M: Ha ha! What's your song called?
+G: It's called "My Funny Friend". My brother wrote it. He's very good at music.
+M: Lovely! After the show, let's all go for an ice cream!
+? What is the dog called? => Rocket / Jane / Funny :: He's called Rocket.
+? What is Jane good at? => singing / dancing / drawing :: I'm good at singing.
+? What is Rocket bad at? => waiting / jumping / dancing :: He's bad at waiting!
+? Who wrote the song? => Jane's brother / Jane / Jane's teacher :: My brother wrote it.
+? What do they want to go for after the show? => an ice cream / a swim / a drive :: Let's all go for an ice cream!
+| Jane is good at [singing]. Her dog is [called] Rocket and he is good at [dancing].
+| After the show, Rocket wants to go [for] a run.
+| Her brother is very good [at] music. He [wrote] the song.
+== 22 What do you think?
+W: Look at this picture, children. What do you think it is?
+B: I think it's a whale.
+G: I don't think it's a whale. It's too small. I think it's a dolphin.
+W: You're right, Zoe! Do you know where dolphins live?
+G: Yes, I know! They live in the sea.
+W: Very good. What do you think they eat, Hugo?
+B: I think they eat fish.
+W: Yes! And do you know why they jump out of the water?
+B: I don't know. I think they are playing!
+G: I think dolphins are the cleverest animals in the sea!
+? What does Hugo think the picture is? => a whale / a dolphin / a shark :: I think it's a whale.
+? What is the animal? => a dolphin / a whale / a penguin :: I think it's a dolphin. – You're right, Zoe!
+? Where do dolphins live? => in the sea / in a lake / in the jungle :: They live in the sea.
+? What do dolphins eat? => fish / grass / fruit :: I think they eat fish.
+? Why do dolphins jump? Hugo thinks they are … => playing / sleeping / angry :: I think they are playing!
+| Hugo [thinks] it is a whale. Zoe [doesn't] think it is a whale. It is too [small].
+| Zoe [knows] that dolphins live in the sea. Hugo thinks they eat [fish].
+| Hugo [doesn't know] why they jump out of the water.
+! think

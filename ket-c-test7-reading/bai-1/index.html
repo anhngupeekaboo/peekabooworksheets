@@ -4,35 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài 1 – Vocabulary · KET C Test 7 · PEEKABOO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/peek.css">
 <script src="../assets/peek.js"></script>
 <style></style>
+<link rel="stylesheet" href="../../theme/flash.css?v=1"><script src="../../theme/flash.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/ws.css?v=1">
 </head>
-<body>
+<body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">🏠 KET C · Test 7 · Reading</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div></div>
 <div class="page">
-<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · KET C · READY FOR A2 KEY · TEST 7</span><h1>Bài 1 · Vocabulary – 25 từ quan trọng</h1><p class="sub">25 từ trong Reading Test 7 (Parts 1–5) · Giọng đọc en-US Jenny</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">KET C · READY FOR A2 KEY · TEST 7 · BÀI 1</span><h1>Vocabulary – 25 từ quan trọng</h1><p>25 từ trong Reading Test 7 (Parts 1–5) · Giọng đọc en-US Jenny</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="wrap">
 <section class="card">
-<h2><span class="tag">Phần 1</span> Bảng từ vựng</h2>
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng</h2>
 <div class="rub"><p>🔊 Bấm vào <b>từ</b> (hoặc nút loa) để nghe phát âm, bấm 💬 để nghe câu trong đề. Nhãn cho biết từ xuất hiện ở đâu: <b>Part 1–5</b> = phần của bài Reading Test 7 nơi từ xuất hiện.</p>
 <p><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 25 từ</button></p></div>
 <table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu trong đề Test 7</th></tr></thead><tbody id="vt"></tbody></table>
 </section>
 
-<section class="card">
-<h2><span class="tag">Phần 2</span> Flashcards – tự động phát âm</h2>
-<div class="rub"><p>👉 Mỗi khi chuyển thẻ, audio tự động đọc từ. Bấm vào thẻ để lật xem nghĩa. Dùng nút ← → hoặc phím mũi tên trên bàn phím.</p></div>
-<div class="fc">
-<div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Lật thẻ"></div>
-<div class="fcbar"><button class="btn ghost" type="button" id="fprev">←</button><button class="btn" type="button" id="fsay">🔊 Nghe lại</button><span class="cnt" id="fcnt"></span><button class="btn ghost" type="button" id="fnext">→</button></div>
-<div class="fcbar"><label class="chk"><input type="checkbox" id="fauto" checked> Tự động phát âm</label><button class="btn ghost" type="button" id="fshuf">🔀 Trộn thẻ</button></div>
-</div>
-</section>
-
 <section class="card" id="mcard">
-<h2><span class="tag">Phần 3</span> Matching – Word ↔ Definition</h2>
+<h2><span class="tag">Phần 3</span> Matching</h2>
 <div class="rub"><p>👉 Bấm vào một <b>từ</b> ở cột trái rồi bấm vào <b>định nghĩa</b> đúng ở cột phải. 5 vòng, mỗi vòng 5 từ.</p><ul><li><b>Lần 1 – First Attempt:</b> làm tất cả rồi nộp → biết điểm và câu nào đúng ✓ / sai ✗ (chưa hiện đáp án).</li><li><b>Lần 2 – Retry:</b> chỉ làm lại những câu sai.</li><li><b>Lần 3 – Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="rounds"></div>
@@ -72,19 +70,7 @@ pa.onclick=()=>{if(chain!==null){chain=null;PK.player.pause();pa.textContent='�
   PK.player.onended=()=>{PK.player.onended=null;chain!==null&&(chain++,setTimeout(next,700))};PK.play(au(chain))};
  next()};
 /* flashcards */
-let order=V.map((_,i)=>i),fi=0,flipped=false;
-const fc=document.getElementById('fcard'),fcnt=document.getElementById('fcnt'),fauto=document.getElementById('fauto');
-const draw=(speak)=>{const i=order[fi],v=V[i];fc.innerHTML='';
- if(!flipped)fc.append(h('div',{class:'fw'},v[0]),h('div',{class:'fp'},v[1]),h('div',{class:'flip'},'Bấm để lật 🔄'));
- else fc.append(h('div',{class:'fw',style:'font-size:28px'},v[0]),h('div',{class:'fd'},v[2]),h('div',{class:'fv'},v[3]),h('div',{class:'fe'},'“'+v[4]+'”'),h('div',{class:'flip'},'Bấm để lật lại 🔄'));
- fcnt.textContent=(fi+1)+' / '+V.length;if(speak&&fauto.checked)PK.play(au(i))};
-const go=d=>{fi=(fi+d+V.length)%V.length;flipped=false;draw(true)};
-fc.onclick=()=>{flipped=!flipped;draw(false)};fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc.click()}};
-document.getElementById('fprev').onclick=()=>go(-1);document.getElementById('fnext').onclick=()=>go(1);
-document.getElementById('fsay').onclick=()=>PK.play(au(order[fi]));
-document.getElementById('fshuf').onclick=()=>{order=PK.shuffle(order);fi=0;flipped=false;draw(true)};
-document.addEventListener('keydown',e=>{if(e.target.closest('input,button'))return;const r=fc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-draw(false);
+PKFlash.v('pkfc',V,'audio/','1f3ad,1f3ad,23f0,1f39f-fe0f,1f4dd,2709-fe0f,1f9f9,1f955,1f9d7,1f469-200d-1f3eb,1f61f,1f6cb-fe0f,1f914,1f4aa,1f3a4,1f4bf,1f3c6,23f3,1f4fa,,1f4f1,1f3a8,1f4bb,1f4dd,1f3b8','e615bcd3d2f8,d1baca51618c,e48ccd76bcae,783fedf0b337,c808404efe4a,7fe69836bfe1,7e7048e82519,718c2f741434,c3ccbc14e03a,44a12ba66aaf,f22dd51bd999,f0bd7e354aa0,58943256eda8,3e0b04dfb97d,9342ad1dbfac,db01e86a7c74,d0e0700ede0d,f0c285f2305e,90e033b48007,69c602edc0b8,b2c44d26253a,6e690dcffbef,9f47dddffee3,78ec8163d8c3,89519da44f03');
 /* matching: 5 rounds x 5, three-stage flow */
 const tabs=document.getElementById('tabs'),rounds=document.getElementById('rounds');
 const R=[0,1,2,3,4].map(r=>PK.shuffle(V.map((_,i)=>i),777).slice(r*5,r*5+5));

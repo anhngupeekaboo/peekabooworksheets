@@ -5,6 +5,9 @@
 const h=PK.h,$=PK.$;
 const B=window.BANK={};
 let V,T,BASE,OPT;
+/* mascot Boo theo dạng bài (theme/boo, vẽ bằng tools/theme/boo.py) */
+const BOO=document.currentScript.src.replace(/cambridge\/assets\/[^\/]*$/,'theme/boo/');
+const booOf=p=>({lines:'match',form:'write',pics:'photo',colour:'colour',tickx:'tick',yesno:'wink',spell:'spell',story:'read',lookwrite:'photo',match:'match',pmatch:'match',defs:'idea',abc:'chat',dialogue:'chat',cloze:'spell',sentences:'pirate',write:'mail'})[p.type]||(p.paper==='Listening'?'listen':({R1:'sign',R2:'pairs',R3:'news'})[p.code]||'read');
 const url=n=>V.url(BASE+n);
 const MODES={present:'🎬 Class Mode',k1:'✍️ Practice Mode'};
 const LET='ABCDEFGHIJKL';
@@ -19,7 +22,7 @@ function wrap(box,core,keyHTML,exHTML,fbHost){
  const fbm=h('img',{class:'fbm',alt:'',hidden:true});fb.prepend(fbm);
  const it={ok:false,locked:false,el:box,fb,
   answered:core.answered,correct:core.correct,focus:()=>{box.scrollIntoView({behavior:'smooth',block:'center'});core.focus&&core.focus()},
-  mark:ok=>{box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok);core.markUI&&core.markUI(ok);fbm.src=OPT.assets+'mascot/'+(ok?'cheer':'thinking')+'.png';fbm.hidden=false},
+  mark:ok=>{box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok);core.markUI&&core.markUI(ok);fbm.src=BOO+(ok?'cheer':'thinking')+'.png';fbm.hidden=false},
   lock:b=>{it.locked=b;core.lock(b)},
   retry:()=>{box.classList.remove('bad');core.clear()},
   reveal:()=>{core.showKey();fb.hidden=false},
@@ -182,12 +185,20 @@ R.defs=async(p,c)=>{
  const items=[];
  const bank=h('div',{class:'wbank'});c.append(bank);
  p.words.forEach(w=>{const b=h('button',{type:'button',class:'wchip'+(w===p.example.answer?' used':'')},w);
-  b.onclick=()=>{const i=B.lastInput;if(i&&!i.disabled&&c.contains(i)){i.value=w;i.focus()}else PK.toast('Tap a gap first, then choose a word!')};bank.append(b)});
+  bank.append(b)});
  const list=h('div',{class:'dlist'});c.append(list);
  list.append(h('div',{class:'qa ex0'},h('div',{class:'row'},qn(0,1),h('span',{class:'dt'},p.example.text),h('b',{class:'exa'},p.example.answer))));
  p.items.forEach(q=>{const row=h('div',{class:'row'},qn(q.no),h('span',{class:'dt'},q.text));const box=h('div',{class:'qa'},row);list.append(box);
   const x=field(row,q.answer,10);const it=wrap(box,x,q.answer[0],q.ex);it.no=q.no;it.ckHost=row;items.push(it)});
+ wordDrag(c,bank);
  return items};
+/* word box: drag a word into a gap, or tap the word and then the gap (or the gap first) */
+function wordDrag(c,bank){
+ const chips=[...bank.querySelectorAll('.wchip:not(.used)')];chips.forEach(b=>{b.dataset.v=b.lastChild.textContent;b.style.touchAction='none';
+  b.addEventListener('click',e=>{const i=B.lastInput;if(!b.moved&&i&&!i.disabled&&!i.value&&c.contains(i)&&!c.classList.contains('picking')){e.stopImmediatePropagation();i.value=b.dataset.v;B.lastInput=null;dc.refresh()}})});
+ const inputs=[...c.querySelectorAll('input')].filter(i=>!bank.contains(i)&&/^(text|)$/.test(i.getAttribute('type')||''));
+ const slots=inputs.map(i=>({el:i,get:()=>i.value,drop:v=>{if(i.disabled)return;inputs.forEach(o=>{if(o!==i&&!o.disabled&&o.value===v)o.value=''});i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));dc.refresh()}}));
+ const dc=dragChips(c,chips,slots);c.addEventListener('input',()=>dc.refresh())}
 
 /* drag (mouse/touch) or tap-to-pick, then drop on a slot */
 function dragChips(root,chips,slots){
@@ -353,8 +364,8 @@ R.story=async(p,c)=>{
  const items=[];if(p.heading)c.append(h('h3',{class:'fh'},p.heading));
  c.append(h('div',{class:'pic mid'},await img(p.img)));
  const bx=h('div',{class:'wbank box'+(p.boxImgs?' pbox':'')},h('b',{class:'bl'},'Example'));c.append(bx);
- for(const [k,w] of p.box.entries()){const b=h('button',{type:'button',class:'wchip'+(w===p.exWord?' used':'')},w);if(p.boxImgs)b.prepend(await img(p.boxImgs[k],'',w));b.onclick=()=>{const i=B.lastInput;if(i&&!i.disabled&&c.contains(i)){i.value=w;i.focus()}else PK.toast('Tap a gap first, then choose a word!')};bx.append(b)}
- passage(c,p.text,p,items);
+ for(const [k,w] of p.box.entries()){const b=h('button',{type:'button',class:'wchip'+(w===p.exWord?' used':'')},w);if(p.boxImgs)b.prepend(await img(p.boxImgs[k],'',w));bx.append(b)}
+ passage(c,p.text,p,items);wordDrag(c,bx);
  const q=p.q6;if(!q)return items;const box=h('div',{class:'qa'});c.append(box);
  const head=h('div',{class:'row'},qn(q.no),h('b',{},q.q));box.append(head);
  const pk=picker(box,q.opts,{cls:'col',values:q.opts});
@@ -486,7 +497,7 @@ async function partCard(p,mode,mount){
  const card=h('section',{class:'card part',id:'part-'+p.code});mount.append(card);
  const tm=timer(p.time);
  const head=h('div',{class:'phead'},h('h2',{},h('span',{class:'tag'+(p.paper==='Listening'?' lis':'')},p.paper+' · '+p.name),h('span',{class:'pscore'})),tm.el);
- card.append(head,rub(p.rubric));if(p.intro)card.append(h('p',{class:'intro'},p.intro));head.prepend(h('img',{src:OPT.assets+'mascot/'+(p.paper==='Listening'?'music':({R1:'glasses',R2:'wink',R3:'cute',R4:'thinking',R5:'surprised',R6:'fighting',R7:'idea'}[p.code]||'stars'))+'.png',class:'pm',alt:''}));
+ card.append(head,rub(p.rubric));if(p.intro)card.append(h('p',{class:'intro'},p.intro));head.prepend(h('img',{src:BOO+booOf(p)+'.png',class:'pm',alt:''}));
  let au=null;
  if(p.audio){au=h('audio',{controls:true,preload:'none'});au.src=await url(p.audio);card.append(h('div',{class:'aud'},h('span',{},'🎧'),au))}
  const body=h('div',{class:'pbody t-'+p.type});card.append(body);
@@ -506,18 +517,18 @@ async function downloads(){
  L.forEach(([k,t])=>{if(!T.files[k])return;const b=h('button',{type:'button',class:'dlb'},t);
   b.onclick=async()=>{b.disabled=true;try{const u=await url(T.files[k]);const a=h('a',{href:u,download:T.slug+'-'+k+'.pdf'});document.body.append(a);a.click();a.remove()}catch(e){PK.toast('Could not download the file')}b.disabled=false};d.append(b)});
  return d}
-const PAPERS=[['L','🎧 Listening','music'],['R','📖 Reading & Writing','glasses']];
+const PAPERS=[['L','🎧 Listening','listen'],['R','📖 Reading & Writing','read']];
 const PNAME={L:'🎧 Listening',R:'📖 Reading & Writing'};
 let PAPER='L';const parts=()=>T.parts.filter(p=>p.code[0]===PAPER);
 function paperSwitch(mode){const d=h('div',{class:'psw'});PAPERS.forEach(([P,n])=>d.append(h('a',{href:'#/'+mode+'/'+P,class:P===PAPER?'on':''},n)));return d}
 async function home(app){
  app.append(h('section',{class:'card hero'},
-  h('h2',{},h('img',{src:OPT.assets+'mascot/stars.png',class:'mh',alt:''}),T.title),
+  h('h2',{},h('img',{src:BOO+'trophy.png',class:'mh',alt:''}),T.title),
   h('p',{class:'sub'},T.subtitle||''),
-  ...PAPERS.map(([P,name,mas,note])=>h('div',{class:'paper '+P},h('h3',{},h('img',{src:OPT.assets+'mascot/'+mas+'.png',class:'mh',alt:''}),name,h('small',{},' · '+T.parts.filter(p=>p.code[0]===P).length+' parts')),
+  ...PAPERS.map(([P,name,mas,note])=>h('div',{class:'paper '+P},h('h3',{},h('img',{src:BOO+mas+'.png',class:'mh',alt:''}),name,h('small',{},' · '+T.parts.filter(p=>p.code[0]===P).length+' parts')),
    h('div',{class:'modes two2'},
-   h('a',{class:'mode',href:'#/present/'+P},h('img',{src:OPT.assets+'mascot/cool.png',class:'mi',alt:''}),h('b',{},'🎬 Class Mode'),h('small',{},'Teachers show one part at a time'+(P==='L'?' with audio':'')+', a countdown timer and answers on demand. Move on anytime. Last page: submit all → redo wrong answers → submit again.')),
-   h('a',{class:'mode',href:'#/k1/'+P},h('img',{src:OPT.assets+'mascot/idea.png',class:'mi',alt:''}),h('b',{},'✍️ Practice Mode'),h('small',{},(P==='L'?'Every question has its own audio. ':'')+'Check each question and see the explanation'+(P==='L'?' and script':'')+' right away. Or finish everything and submit once.'))))),
+   h('a',{class:'mode',href:'#/present/'+P},h('img',{src:BOO+'cool.png',class:'mi',alt:''}),h('b',{},'🎬 Class Mode'),h('small',{},'Teachers show one part at a time'+(P==='L'?' with audio':'')+', a countdown timer and answers on demand. Move on anytime. Last page: submit all → redo wrong answers → submit again.')),
+   h('a',{class:'mode',href:'#/k1/'+P},h('img',{src:BOO+'idea.png',class:'mi',alt:''}),h('b',{},'✍️ Practice Mode'),h('small',{},(P==='L'?'Every question has its own audio. ':'')+'Check each question and see the explanation'+(P==='L'?' and script':'')+' right away. Or finish everything and submit once.'))))),
   h('h3',{},'⬇️ Downloads'),await downloads(),
   h('p',{class:'wc'},T.parts.length+' parts: '+T.parts.map(p=>p.code).join(' · ')+'.')));
 }
@@ -540,7 +551,7 @@ function endCard(app,ctxs,all,partScore,pres){
   PK.flow(fm,all,{allowBlank:true,lang:'en',unit:'questions',first:'Try',retry:'Redo wrong answers',final:'Answers',
    check:'✔ Submit',recheck:'✔ Submit again',retryBtn:'↻ Redo wrong answers',finalBtn:'👀 Show answers & explanations',reset:'⟲ Start again',
    onCheck:()=>{ctxs.forEach(partScore);
-    const tot=all.filter(i=>i.ok).length,pc=tot/all.length;sum.innerHTML='<div class="sumhd"><img src="'+OPT.assets+'mascot/'+(pc>=.8?'cheer':pc>=.5?'wink':'fighting')+'.png"><b>'+tot+'/'+all.length+'</b> '+(pc>=.8?'Excellent!':pc>=.5?'Good job, keep going!':'Keep trying – redo the wrong answers!')+'</div><table class="res"><tr><th>Part</th><th>Correct</th></tr>'+ctxs.filter(c=>c.items.length).map(c=>'<tr><td>'+c.p.paper+' '+c.p.name+'</td><td><b>'+c.items.filter(i=>i.ok).length+'/'+c.items.length+'</b></td></tr>').join('')+'</table>';upd()},
+    const tot=all.filter(i=>i.ok).length,pc=tot/all.length;sum.innerHTML='<div class="sumhd"><img src="'+BOO+(pc>=.8?'cheer':pc>=.5?'wink':'fighting')+'.png"><b>'+tot+'/'+all.length+'</b> '+(pc>=.8?'Excellent!':pc>=.5?'Good job, keep going!':'Keep trying – redo the wrong answers!')+'</div><table class="res"><tr><th>Part</th><th>Correct</th></tr>'+ctxs.filter(c=>c.items.length).map(c=>'<tr><td>'+c.p.paper+' '+c.p.name+'</td><td><b>'+c.items.filter(i=>i.ok).length+'/'+c.items.length+'</b></td></tr>').join('')+'</table>';upd()},
    onStage:s=>{if(s==='final'){ctxs.forEach(c=>{c.showScript();c.body.revealHook&&c.body.revealHook()})}
     if(s==='first'){ctxs.forEach(c=>{if(c.scr)c.scr.hidden=true;c.card.querySelector('.pscore').innerHTML='';c.body.resetHook&&c.body.resetHook()});sum.innerHTML=''}}});
   const fb=fm.querySelector('.sbar .btns');const bc=fb&&fb.firstChild;
@@ -608,7 +619,7 @@ function lockView(app,done){
  const b=h('button',{class:'btn',type:'button'},'🔓 Open');
  const go=async()=>{err.textContent='Opening…';try{await V.unlock(inp.value);done()}catch(e){err.textContent='Wrong password, please try again!'}};
  b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
- app.append(h('section',{class:'card lock'},h('img',{src:OPT.assets+'mascot/wink.png',class:'lockm',alt:''}),h('h2',{style:'justify-content:center'},OPT.title||'Peekaboo Test Bank'),h('p',{},'Enter the class password to open this test.'),inp,b,err));inp.focus()}
+ app.append(h('section',{class:'card lock'},h('img',{src:BOO+'wink.png',class:'lockm',alt:''}),h('h2',{style:'justify-content:center'},OPT.title||'Peekaboo Test Bank'),h('p',{},'Enter the class password to open this test.'),inp,b,err));inp.focus()}
 async function route(){
  const app=$('#app');B.cleanup&&B.cleanup();B.cleanup=null;app.innerHTML='';
  const hp=(location.hash.replace(/^#\/?/,'')||'').split('/');const r=hp[0];PAPER=hp[1]==='R'?'R':'L';stopClip();

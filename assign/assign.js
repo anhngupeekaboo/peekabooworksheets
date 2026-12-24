@@ -1,8 +1,8 @@
 /* Peekaboo – Giao bài (assignment mode).
    Loaded on every page by lookup/lookup.js.
 
-   Teacher: the 📤 Giao bài button makes a link to the current page to send to
-   students. The link carries the class, the assignment name and the teacher's
+   Office (signed in at office/): the 📤 Giao bài button makes a link to the current
+   page to send to students. Teachers (🔑) do not see it. The link carries the class, the assignment name and the teacher's
    Google Sheet (an Apps Script web app, see assign/apps-script.gs).
 
    Student: opening that link asks for the Vietnamese full name + nickname once,
@@ -19,6 +19,10 @@
   var BASE = me ? me.replace(/[^\/]*$/, '') : '';
   /* results go to the center's Google Sheet (Apps Script web app, see assign/apps-script.gs) */
   var DEFAULT_ENDPOINT = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  /* in và tải PDF / Word phải nhập mật khẩu */
+  if (!window.PKPrintLock) { var pl = document.createElement('script'); pl.src = BASE + 'print-lock.js?v=1'; pl.async = false; (document.head || document.documentElement).appendChild(pl); }
+  /* video, tài liệu Drive xem ngay trong trang */
+  if (!window.PKDrive) { var dv = document.createElement('script'); dv.src = BASE + 'drive-view.js?v=1'; (document.head || document.documentElement).appendChild(dv); }
   var OK_URL = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
   var LS = window.localStorage, SS = window.sessionStorage;
   function get(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
@@ -52,7 +56,7 @@
     '.pka-bar b{font-weight:900}.pka-bar .pka-sp{flex:1}' +
     '.pka-bar button{font:800 13px/1 "Nunito",system-ui,sans-serif;background:#fff;color:#0f6e59;border:0;border-radius:999px;padding:7px 11px;cursor:pointer}' +
     '.pka-bar button.l{background:transparent;color:#e7fff7;text-decoration:underline;padding:7px 4px}' +
-    '.pka-st{font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px}' +
+    '.pka-st{font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px}.pka-st:empty{display:none}' +
     '.pka-gv{position:fixed;left:12px;bottom:12px;z-index:2147482000;font:800 13px/1 "Nunito",system-ui,sans-serif;background:rgba(255,255,255,.85);color:#7a8a86;border:1.5px solid #dfe9e6;border-radius:999px;padding:7px 10px;cursor:pointer;opacity:.75}' +
     '.pka-gv:hover{opacity:1;color:#0f6e59;border-color:#a8e6d2}' +
     '.pka-tbar{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;gap:6px;align-items:center}' +
@@ -64,8 +68,79 @@
     '.pka-bar button.pka-all{background:#ffd84d;color:#30428f;animation:pkaP 1s ease-in-out infinite}' +
     '@keyframes pkaP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}' +
     'a.ls.pka-ok{position:relative;outline:3px solid #22a861}a.ls.pka-ok::after{content:"✔";position:absolute;top:6px;right:10px;font:900 22px/1 sans-serif;color:#22a861}' +
+    '.pka-mybox{text-align:left;max-height:60vh;overflow:auto;margin:6px 0}.pka-mybox h4{margin:12px 0 6px;color:#33479C;font-size:15px}' +
+    '.pka-mi{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:8px 12px;margin:5px 0;border-radius:12px;border:2px solid #ffd36b;background:#fffbea;color:#1d2340;text-decoration:none}' +
+    '.pka-mi b{font-size:14.5px}.pka-mi span{grid-column:1;font-size:12.5px;color:#6b7290}.pka-mi em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:800;color:#e8590c;font-size:13px}' +
+    '.pka-mi.ok{border-color:#9ad8ad;background:#effaf2}.pka-mi.ok em{color:#2b8a3e}.pka-mz{margin:2px 0 6px;color:#6b7290;font-size:13.5px}' +
+    '.pka-cl{display:flex;flex-wrap:wrap;gap:6px}.pka-ci{padding:5px 11px;border-radius:999px;background:#f1f4ff;border:1px solid #cfd8f5;color:#33479C;font-weight:700;font-size:13px;text-decoration:none}.pka-ci.ok{background:#e6f7ea;border-color:#9ad8ad;color:#2b8a3e}' +
+    '.pka-lk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pka-lk a{display:block;padding:10px 12px;border-radius:14px;background:#33479C;color:#fff;text-decoration:none}.pka-lk a b{display:block;font-size:14.5px;color:#FFDF5A}.pka-lk a span{font-size:12.5px}' +
+    '.pka-pr{background:#f6f8ff;border-left:4px solid #33479C;border-radius:10px;padding:6px 12px;margin-bottom:8px}.pka-pr p{margin:3px 0;font-size:14px}.pka-pres .pka-row{flex-wrap:wrap;gap:6px}.pka-pres a.pka-b{text-decoration:none;display:inline-block}.pka-vd{background:#E8412C!important;color:#fff!important}' +
+    '.pka-vg{background:#fff1ee;border:2px dashed #E8412C;border-radius:12px;padding:8px 12px;margin:6px 0 8px;font-size:14px;font-weight:700;color:#7a2a1d}' +
+    '.pka-shd{background:#1d9e75!important;color:#fff!important}' +
+    '.pka-bar a.pka-sld{font:800 13px/1 "Nunito",system-ui,sans-serif;background:#FFDF5A;color:#33479C;border-radius:999px;padding:7px 11px;text-decoration:none}' +
+    '.pka-deck{max-width:760px;width:calc(100% - 28px);box-sizing:border-box;margin:12px auto;padding:12px 14px;background:#fff;border-radius:24px;box-shadow:0 4px 16px #33479c22;display:flex;flex-wrap:wrap;gap:12px;align-items:center;text-align:left;font:700 15px/1.4 "Nunito",system-ui,sans-serif;color:#33304a}' +
+    '.pka-deck a.pka-dki{display:block;flex:none;width:210px;max-width:100%;margin:0;padding:0;border:0;background:none;box-shadow:none}.pka-deck a.pka-dki img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid #FFDF5A;box-sizing:border-box}.pka-dkt{flex:1;min-width:200px}.pka-dkt>b{display:block;font-size:18px;color:#33479C}' +
+    '.pka-dkt .pka-row{margin-top:8px;gap:6px}.pka-dkt .pka-b{display:inline-block;width:auto;margin:0;text-align:center;text-decoration:none;border:0;box-shadow:none;color:#fff;background:#33479C}.pka-dkt .pka-b.pka-vd{background:#E8412C}' +
+    '.pka-past{margin:10px 0}.pka-past summary{cursor:pointer;font-weight:800;color:#33479C;font-size:15px}' +
+    '.pka-myhub{max-width:760px;margin:20px auto;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:0 3px 14px #33479c22}.pka-myhub h3{margin:0;color:#33479C}.pka-myhub .pka-mybox{max-height:none}' +
+    '@media(max-width:520px){.pka-lk{grid-template-columns:1fr}}' +
+    '.pka-rem{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:2147483000;width:min(520px,calc(100% - 20px));max-height:70vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 8px 30px #0004;padding:12px 14px;border:3px solid #FFDF5A;font-family:inherit}' +
+    '.pka-rem .pka-share{margin:8px 0 0}.pka-rh{display:flex;align-items:center;gap:10px;color:#33479C;font-size:17px}.pka-rh img{width:54px;height:auto}.pka-rx{position:absolute;top:6px;right:8px;border:0;background:#eef1f8;border-radius:50%;width:30px;height:30px;font-size:20px;cursor:pointer;color:#33479C}' +
+    'html.pka-snap .pka-rem,html.pka-snap .pka-bar,html.pka-snap .pka-gv{display:none!important}' +
+    '.pka-s1{font-weight:800;color:#33479C;font-size:16px;margin-bottom:6px}.pka-s1 span{font-size:13px;color:#e8590c;margin-left:6px}.pka-sr{flex-wrap:wrap;gap:6px}.pka-sr a{text-decoration:none}' +
+    '.pka-more{margin-top:10px;padding-top:10px;border-top:2px dashed #ffd36b;text-align:center}.pka-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pka-mg a{display:block;background:#fff;border:2px solid #33479C;border-radius:14px;padding:8px 4px;text-decoration:none;color:#33479C;font-size:22px}' +
+    '.pka-mg b{display:block;font-size:13.5px}.pka-mg span{display:block;font-size:11.5px;color:#6b7290}.pka-skip{margin-top:8px;border:0;background:none;color:#6b7290;text-decoration:underline;font-weight:700;cursor:pointer;font-size:14px}' +
+    'html.pka-snap .pka-hide,html.pka-snap .zbar,html.pka-snap header.top,html.pka-snap nav.nav,html.pka-snap .rub,html.pka-snap .sbar,html.pka-snap #fm button{display:none!important}' +
+    '.pka-shotw{width:900px}.pka-pg{display:block;width:100%;border:2px solid #e3e8f7;border-radius:12px;margin:6px 0 8px;position:relative}' +
+    '.pka-shot{position:absolute;left:0;top:0;z-index:-1;width:720px;box-sizing:border-box;padding:18px 20px 14px;background:#fff;font:600 16px/1.35 "Nunito",system-ui,sans-serif;color:#1d2340;overflow:hidden}' +
+    '.pka-wm{position:absolute;left:50%;top:58%;width:560px;transform:translate(-50%,-50%) rotate(-18deg);opacity:.1;pointer-events:none;z-index:5}' +
+    '.pka-sh{position:relative;display:flex;align-items:center;gap:14px;background:#33479C;border-radius:20px;padding:12px 16px;color:#fff;border-bottom:5px solid #FFDF5A}.pka-sh>img{height:52px;background:#fff;border-radius:12px;padding:4px 8px}' +
+    '.pka-st2{flex:1}.pka-st2 small{display:block;color:#FFDF5A;font-weight:800;letter-spacing:.04em;font-size:13px}.pka-st2 b{display:block;font-size:21px}.pka-st2 i{display:block;font-style:normal;font-size:14px;opacity:.9}' +
+    '.pka-sc{background:#FFDF5A;color:#33479C;border-radius:18px;padding:6px 14px;text-align:center;min-width:96px}.pka-sc b{display:block;font-size:34px;line-height:1.05}.pka-sc span{font-size:20px;letter-spacing:2px}' +
+    '.pka-who2{position:relative;margin:10px 4px;font-weight:800;color:#33479C}' +
+    '.pka-it{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pka-it>div{position:relative;border:3px solid #9ad8ad;border-radius:14px;padding:6px;text-align:center;background:#ffffffd9}.pka-it>div.n{border-color:#f3a3a3}' +
+    '.pka-it img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px}.pka-it span{display:block;font-weight:800;color:#33479C;font-size:13px;line-height:1.2;margin-top:2px}.pka-it em{position:absolute;top:4px;right:6px;font-style:normal;font-weight:900;color:#2b8a3e;font-size:20px}.pka-it .n em{color:#d6336c}' +
+    '.pka-gl{position:relative;margin:0;padding:0}.pka-gl li{margin:5px 0;padding:6px 10px;border-radius:10px;background:#effaf2cc;display:flex;justify-content:space-between;gap:10px}.pka-gl li.n{background:#fff0f0cc}.pka-gl b{white-space:nowrap;color:#2b8a3e;font-size:20px}.pka-gl u{text-decoration:none;font-weight:900;color:#33479C;background:#FFDF5A;border-radius:6px;padding:0 5px}.pka-gl li.n b{color:#d6336c}' +
+    '.pka-gl small{display:block;font-size:14px;color:#5a5672;margin-top:2px}.pka-gl s{color:#d6336c;font-weight:800}.pka-gl img{height:44px;width:auto;vertical-align:middle;border-radius:6px}.pka-gl s img{height:32px}' +
+    '.pka-it>div.tx{padding:8px 26px 8px 8px}.pka-it small{display:block;font-size:12px;color:#d6336c}.pka-it small img{width:34px;display:inline-block;vertical-align:middle}' +
+    '.pka-dt{max-width:760px;margin:18px auto 0;text-align:left;font:600 16px/1.35 "Nunito",system-ui,sans-serif;color:#1d2340}@media(max-width:560px){.pka-dt .pka-it{grid-template-columns:repeat(3,1fr)!important}}' +
+    'html.pka-hw a.gohome,html.pka-hw a.it[href$="#cambridge"]{display:none!important}' +
+    '.pka-ht{position:relative;margin-top:12px;font:700 12.5px/1.4 ui-monospace,monospace;color:#33479C}.pka-ft{position:relative;margin-top:6px;font-size:12px;color:#7a819c;text-align:center}' +
+    '.pka-share{margin:12px 0 4px;padding:12px;border-radius:14px;background:#fff7d6;border:2px dashed #ffc83d;font-size:15px;text-align:left}' +
+    '.pka-tags{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;font:800 14px/1.5 ui-monospace,Menlo,monospace;color:#30428f;white-space:pre-wrap;user-select:all}' +
+    '.pka-gb{display:flex;align-items:center;gap:8px;margin-bottom:8px}.pka-gb img{width:92px;height:84px;object-fit:contain;flex:none}.pka-gb p{position:relative;flex:1;margin:0!important;background:#fff;border:3px solid #FFDF5A;border-radius:18px;padding:9px 12px;font-weight:800;font-size:16px;line-height:1.35;color:#33479C;text-align:left}' +
+    '.pka-gb p::before{content:"";position:absolute;left:-10px;top:50%;width:14px;height:14px;margin-top:-8px;background:#fff;border:solid #FFDF5A;border-width:0 0 3px 3px;transform:rotate(45deg)}' +
+    '.pka-gd .pop{animation:pkaPop .5s ease-out,pkaBoo 1.6s ease-in-out .5s infinite}@keyframes pkaPop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}' +
+    '.pka-gd ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pka-gd li{position:relative;display:flex;align-items:center;gap:8px}' +
+    '.pka-gd li:not(.on){display:none}.pka-gd li{flex-direction:column}.pka-gd li .pka-b,.pka-gd li .btn{width:100%}.pka-fb2{display:block;margin:6px auto 0;color:#33479C!important}.pka-nx{border:0;background:none;color:#5a5f7d;font:800 14px/1 "Nunito",sans-serif;padding:8px 14px;cursor:pointer}' +
+    '.pka-dots{display:flex;justify-content:center;gap:7px;margin-top:8px}.pka-dots:empty{display:none}.pka-dots i{width:10px;height:10px;border-radius:9px;background:#e4dcb8}.pka-dots i.on{width:26px;background:#33479C}.pka-dots i.ok{background:#22a861}' +
+    '.pka-gd li .pka-b,.pka-gd li .btn{flex:1;margin:0;min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:900 17px/1.2 "Nunito",system-ui,sans-serif;color:#fff;border-radius:16px;padding:8px 12px;text-decoration:none;box-shadow:none;animation:none}' +
+    '' +
+    '.pka-gd li.on .pka-b,.pka-gd li.on .btn{outline:4px solid #FFDF5A;animation:pkaQ 1.1s ease-in-out infinite}@keyframes pkaQ{50%{transform:scale(1.03)}}.pka-gd li.on::after{content:"👆";position:absolute;right:14px;top:26px;font-size:32px;z-index:2;pointer-events:none;animation:pkaBoo .9s ease-in-out infinite}' +
+    '.pka-tgd{margin-top:10px;font-weight:800;color:#33479C}.pka-tgd summary{cursor:pointer}@media(prefers-reduced-motion:reduce){.pka-gd *{animation:none!important}}' +
+    '.pka-snapb{margin-left:6px;background:#ff6fa5}' +
+    '.pka-snapcard{box-sizing:border-box;width:calc(100% - 20px);display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px auto;max-width:1100px;padding:12px 16px;background:#fff;border:3px solid #ffd84d;border-radius:18px;font:700 16px/1.4 "Nunito",system-ui,sans-serif;color:#30428f}' +
+    '.pka-snapcard img{height:46px}.pka-snapcard>div{flex:1;min-width:200px}.pka-snapcard .pka-tags{flex-basis:100%;margin:0}' +
+    'html.pka-snap .cel,html.pka-snap .pka-bg,html.pka-snap .pka-toast,html.pka-snap .pka-tbar,html.pka-snap .pka-gv{display:none!important}' +
+    'html.pka-snap *{animation:none!important}' +
+    '.pka-hi{display:block;width:96px;height:auto;margin:0 auto 2px;filter:drop-shadow(0 4px 6px #0002)}.pka-hit{text-align:center;margin:0 0 12px!important}.pka-his{text-align:center;margin:4px 0 12px!important;color:#6b6784}' +
+    '#pka-n,#pka-k{margin:0 0 10px}.pka-boo{object-fit:contain}' +
+    '.pka-back{position:fixed;right:12px;bottom:14px;z-index:9998;background:#20b486;color:#fff!important;text-decoration:none;font:900 15px/1 "Nunito",system-ui,sans-serif;border-radius:99px;padding:12px 16px;box-shadow:0 4px 0 #0f6e59,0 8px 20px #0003}' +
+    '.pka-home{max-width:760px;width:calc(100% - 28px);box-sizing:border-box;margin:10px auto 14px;padding:14px 16px;background:#fff;border-radius:24px;box-shadow:0 4px 16px #33479c22;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-family:"Nunito",system-ui,sans-serif}' +
+    '.pka-home>img{width:84px;height:auto}.pka-hm{flex:1;min-width:180px}.pka-hm b{display:block;font-size:24px;color:#33479C}.pka-hm span{color:#6b6784;font-weight:700}' +
+    '.pka-pb{height:12px;background:#fff1c2;border-radius:99px;margin:8px 0 2px;overflow:hidden}.pka-pb i{display:block;height:100%;background:linear-gradient(90deg,#20b486,#7bd88f);border-radius:99px}.pka-hm small{display:block;color:#0f6e59;font-weight:800}' +
+    '.pka-go{display:inline-block;margin-top:8px;background:#e6537d;color:#fff!important;text-decoration:none;font-weight:900;border-radius:99px;padding:8px 16px;box-shadow:0 3px 0 #b93a5e}' +
+    '.pka-hd{display:flex;gap:8px}.pka-bar .pka-hd button{font-size:14px;padding:8px 13px;white-space:nowrap}@media(max-width:700px){.pka-hd{flex:1 0 100%}.pka-bar .pka-hd button{flex:1;padding:11px 4px}}' +
+    '.pka-hw2{position:relative;max-width:440px;text-align:center}.pka-hw2 h3{padding:0 34px}.pka-hw2 .pka-rx{width:44px;height:44px;font-size:26px;z-index:1}.pka-hw2 video{display:block;margin:10px auto 14px;height:min(70vh,680px);max-width:100%;aspect-ratio:9/16;border-radius:18px;background:#FFD204}.pka-hw2.po{max-width:760px}.pka-hw2 img{display:block;width:100%;height:auto;margin-top:10px;border-radius:14px;border:2px solid #FFDF5A}' +
+    '.pka-old{flex-basis:100%;border-top:2px dashed #ffe28a;padding-top:8px}.pka-old b{color:#A65F00;font-size:14px}.pka-old a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;margin-top:6px;background:#fffbea;border-radius:12px;color:#33479C;text-decoration:none;font-weight:700;font-size:14px}.pka-old em{font-style:normal;color:#0f6e59}' +
+    '.pka-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}' +
+    '.pka-nm{border:2px solid #cfe9e0;background:#f4fffb;border-radius:14px;padding:10px 8px;cursor:pointer;font:inherit;text-align:center;color:#0f6e59}' +
+    '.pka-nm.pka-last{border-color:#17977a;background:#e2f8f0}.pka-nm:hover{border-color:#ff9bb8;background:#fff}.pka-nm b{display:block;font-size:18px}.pka-nm small{color:#6b6784}' +
+    '.pka-vbar{position:fixed;left:0;right:0;top:0;z-index:2147483200;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;background:#32469D;color:#fff;font:700 15px/1.3 "Nunito",system-ui,sans-serif;padding:9px 14px}.pka-vbar span{flex:1}.pka-vbar button{font:800 14px/1 "Nunito",sans-serif;background:#FFD204;color:#22264A;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}' +
+    'html.pka-view body{box-sizing:border-box;max-width:210mm!important;margin:0 auto!important;padding:70px 10mm 40px!important;background:#fff!important;-webkit-user-select:none;user-select:none}html.pka-view .pka-tbar{display:none!important}' +
+    '@media print{html.pka-np body{display:none!important}html.pka-bw{filter:grayscale(1)}.pka-vbar{display:none!important}}' +
     '@media print{.pka-fab,.pka-bar,.pka-bg,.pka-gv,.pka-tbar{display:none!important}}';
-  function addCss() { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
+  function addCss() { var s = document.createElement('style'); s.setAttribute('data-pka', ''); s.textContent = css; document.head.appendChild(s); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function modal(html) {
@@ -73,6 +148,44 @@
     bg.appendChild(box); document.body.appendChild(bg);
     bg.addEventListener('click', function (e) { if (e.target === bg && bg.dataset.lock !== '1') bg.remove(); });
     return { bg: bg, box: box, q: function (s) { return box.querySelector(s); }, close: function () { bg.remove(); } };
+  }
+  /* mascot Boo (thay con thỏ): chọn dáng theo loại trang; hình ở theme/boo, vẽ bằng tools/theme/boo.py */
+  var MASC = BASE + '../theme/boo/';
+  function mascotFor() {
+    var t = (document.title + ' ' + location.pathname + ' ' + ((document.querySelector('h1') || {}).textContent || '')).toLowerCase();
+    if (/dictation|chép chính tả/.test(t)) return 'write';
+    if (/listen|nghe/.test(t)) return 'listen';
+    if (/flash/.test(t)) return 'flash';
+    if (/match|nối/.test(t)) return 'match';
+    if (/anagram|spell|xếp chữ/.test(t)) return 'spell';
+    if (/speak|nói/.test(t)) return 'speak';
+    if (/writ|viết/.test(t) && !/read/.test(t)) return 'write';
+    if (/read|writ|đọc/.test(t)) return 'read';
+    if (/gramm|ngữ pháp/.test(t)) return 'gram';
+    if (/quiz|test|ôn/.test(t)) return 'quiz';
+    return 'cute';
+  }
+  function swapBunny() {
+    Array.prototype.forEach.call(document.querySelectorAll('svg.bunny'), function (b) {
+      var i = el('img', { class: 'bunny pka-boo', src: MASC + mascotFor() + '.png', alt: 'Boo', width: '92', height: '86' });
+      b.replaceWith(i);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.brand>i'), function (b) {
+      if (b.textContent.trim() !== '🐰') return;
+      b.replaceChildren(el('img', { src: MASC + 'face.png', alt: '', style: 'width:100%;height:100%;object-fit:contain;display:block' }));
+    });
+  }
+  /* bé đã nhập tên ở bảng chào → điền sẵn ô "Tên" trong bài và ẩn đi (chỉ nhập tên 1 lần) */
+  function fillName() {
+    if (!student || !student.name) return;
+    var nm = student.nick && student.nick !== student.name ? student.name + ' (' + student.nick + ')' : student.name;
+    try { localStorage.setItem('pk-name', nm); } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll('input#name'), function (n) {
+      if (n.__pkaName && n.value === nm) return; n.__pkaName = 1;   /* đổi tên thì điền lại */
+      n.value = nm; n.dispatchEvent(new Event('input', { bubbles: true }));
+      var box = n.parentNode, only = box && box.querySelectorAll('input,textarea,select,button').length === 1 && box.textContent.length < 40;
+      (only ? box : n).style.setProperty('display', 'none', 'important');
+    });
   }
   function copy(text, btn) {
     var done = function () { var t = btn.textContent; btn.textContent = '✓ Đã copy'; setTimeout(function () { btn.textContent = t; }, 1800); };
@@ -103,7 +216,7 @@
   /* Link ngắn ?b=…: chỉ mang [lớp, số thứ tự GV, tên bài nếu cô tự sửa]; nơi nhận là mặc định, tên bài tự lấy theo trang. */
   if (params.get('b')) {
     var bb = dec(params.get('b'));
-    if (bb && bb.length) A = { u: DEFAULT_ENDPOINT, c: bb[0] || '', g: typeof bb[1] === 'number' ? (TEACHERS[bb[1]] || '') : (bb[1] || ''), t: bb[2] || '', auto: !bb[2] };
+    if (bb && bb.length) A = { u: DEFAULT_ENDPOINT, c: bb[0] || '', g: typeof bb[1] === 'number' ? (TEACHERS[bb[1]] || '') : (bb[1] || ''), t: bb[2] || '', auto: !bb[2], w: Array.isArray(bb[3]) ? bb[3] : null, only: !!bb[4] };
   } else if (params.get('giao')) {
     A = dec(params.get('giao'));
   }
@@ -116,17 +229,33 @@
   var sentState = {};   // label -> state
   var explicit = false;
 
+  /* chọn tên xong: cập nhật thanh trên cùng, ô "Tên" trong bài và lời chào */
+  function named() {
+    var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + (student.nick ? ' (' + student.nick + ')' : '');
+    fillName();
+    var oh = document.querySelector('.pka-home'); if (oh) { oh.remove(); kidHome(); }
+  }
   function studentBar() {
     var bar = el('div', { class: 'pka-bar', role: 'status' });
     bar.innerHTML = '<span>📚 Bài được giao' + (A.c ? ' · <b>' + esc(A.c) + '</b>' : '') + '</span>' +
       '<span>👧 <b class="pka-who"></b></span><button type="button" class="l pka-chg">Đổi tên</button>' +
-      '<span class="pka-sp"></span><span class="pka-st">Kết quả sẽ tự gửi cho cô</span>' +
-      '<button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">✅ Con làm xong rồi</button>';
+      '<span class="pka-sp"></span><span class="pka-st"></span>' +
+      '<button type="button" class="pka-snap2">📸 Chụp hình</button><button type="button" class="pka-fb">💬 Góp ý bài</button><button type="button" class="pka-done">Con làm xong rồi</button>';
     document.body.insertBefore(bar, document.body.firstChild);
+    if (norm(location.href) === A.root) {
+      var hd = el('div', { class: 'pka-hd' }, '<button type="button">🎬 Video hướng dẫn</button><button type="button">📋 Poster hướng dẫn</button>');
+      hd.firstChild.onclick = function () { howTo(); }; hd.lastChild.onclick = function () { howTo(true); };
+      bar.insertBefore(hd, bar.firstChild);
+    }
+    var sn = bar.querySelector('.pka-snap2');
+    myDeck(function (k, d) {
+      var a = el('a', { class: 'pka-sld', href: deckUrl(k), target: '_blank', rel: 'noopener' }); a.textContent = deckLabel(d);
+      bar.insertBefore(a, bar.querySelector('.pka-fb'));
+    });
+    if (norm(location.href) === A.root) sn.remove(); else sn.onclick = function () { snap(sn); };
     var who = bar.querySelector('.pka-who');
-    var paint = function () { who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…'; };
-    paint();
-    bar.querySelector('.pka-chg').onclick = function () { askName(paint); };
+    who.textContent = student ? student.name + (student.nick ? ' (' + student.nick + ')' : '') : '…';
+    bar.querySelector('.pka-chg').onclick = function () { askName(named); };
     bar.querySelector('.pka-fb').onclick = function () { ensureName(feedbackDialog); };
     bar.querySelector('.pka-done').onclick = function () { var b = this; ensureName(function () { doneDialog(b); }); };
     return bar;
@@ -147,8 +276,349 @@
       if (m[norm(a.getAttribute('href'))]) a.classList.add('pka-ok');
     });
     var b = document.querySelector('.pka-done');
-    if (b) { b.classList.toggle('pka-all', n === L.length); b.textContent = '✅ Con làm xong rồi' + (L.length > 1 ? ' (' + n + '/' + L.length + ')' : ''); }
+    if (b) { b.classList.toggle('pka-all', n === L.length); b.textContent = 'Con làm xong rồi' + (L.length > 1 ? ' (' + n + '/' + L.length + ')' : ''); }
   }
+  /* ---- 📋 Bài của con: các link cô đã giao (đã xong / chưa xong) + web Cambridge + Góc tự học ---- */
+  var ROOT = BASE + '../';
+  /* tên lớp không kèm lịch học: "MOVERS A36 · T7 – CN" → "MOVERS A36" */
+  function clsName() { return String(A && A.c || '').split('·')[0].trim(); }
+  function myList() { return get(LS, 'pka-my') || []; }
+  function myRecord() {
+    var L = myList(), k = A.root + '|' + (A.c || ''), i = -1;
+    L.forEach(function (x, j) { if (x.k === k) i = j; });
+    var rec = i >= 0 ? L[i] : { k: k, r: A.root, c: A.c || '', first: Date.now() };
+    if (params.get('b') || params.get('giao') || !rec.href) rec.href = location.href;
+    if (norm(location.href) === A.root || !rec.t) rec.t = (A.t || pageTitle()).replace(/\s*·\s*Peekaboo\s*$/i, '');
+    rec.n = lessons().length; rec.at = Date.now();
+    if (i >= 0) L.splice(i, 1);
+    L.unshift(rec); put(LS, 'pka-my', L.slice(0, 60));
+  }
+  /* video + poster hướng dẫn làm bài (lam-bai/): chỉ tải khi bấm */
+  function howTo(poster) {
+    var d = BASE + '../lam-bai/', m = modal('<button type="button" class="pka-rx" aria-label="Đóng">×</button><h3>' + (poster ? 'Poster' : 'Video') + ' hướng dẫn</h3>' + (poster ?
+      '<a href="' + d + 'poster.jpg" target="_blank" rel="noopener"><img src="' + d + 'poster.jpg" alt="Poster 7 bước làm bài online"></a>' :
+      '<video src="' + d + 'video.mp4" poster="' + d + 'bia.jpg" controls autoplay playsinline></video>'));
+    m.box.classList.add('pka-hw2'); if (poster) m.box.classList.add('po'); m.q('.pka-rx').onclick = m.close;
+  }
+  /* trang chủ của bé (trang Day mở từ link cô gửi): lời chào + tiến độ + làm tiếp + các ngày cô giao trước; không dẫn sang web luyện thi */
+  function kidHome() {
+    var L = lessons(), m = doneMap(), n = L.filter(function (l) { return m[l.p]; }).length, next = L.filter(function (l) { return !m[l.p]; })[0];
+    Array.prototype.forEach.call(document.querySelectorAll('.crumb, .hd > a[href="../"]'), function (x) { if (x.tagName === 'A') x.removeAttribute('href'); else x.style.display = 'none'; });
+    var nm = student ? (student.nick || student.name) : '';
+    var h = el('section', { class: 'pka-home' });
+    h.innerHTML = '<img src="' + MASC + (n >= L.length ? 'stars' : 'cute') + '.png" alt="">' +
+      '<div class="pka-hm"><b>Hi ' + esc(nm || 'Boo') + '! 👋</b><span>' + (n >= L.length ? 'Con làm xong hết rồi, giỏi quá!' : 'Hôm nay con có ' + L.length + ' bài') + '</span>' +
+      '<div class="pka-pb"><i style="width:' + Math.round(n / L.length * 100) + '%"></i></div><small>Xong ' + n + '/' + L.length + ' bài</small>' +
+      (next ? '<a class="pka-go" href="' + esc(next.p) + '">▶ Làm tiếp: ' + esc(String(next.n || '').split('·')[0].trim()) + '</a>' : '') + '</div>';
+    var old = L.length && myList().filter(function (x) { return x.r !== A.root; }).slice(0, 4);
+    if (old && old.length) {
+      var o = el('div', { class: 'pka-old' }); o.innerHTML = '<b>Bài cô giao trước</b>';
+      old.forEach(function (x) { var a = el('a', { href: x.href || x.r }); var k = recProg(x); a.innerHTML = '<span></span><em>' + (k >= (x.n || 1) ? '✅' : k + '/' + (x.n || 1)) + '</em>'; a.querySelector('span').textContent = String(x.t || '').split('·').slice(0, 2).join('·'); o.appendChild(a); });
+      h.appendChild(o);
+    }
+    var at = document.querySelector('header.top') || document.querySelector('header');
+    if (at && at.parentNode) at.parentNode.insertBefore(h, at.nextSibling); else document.body.insertBefore(h, document.body.children[1]);
+  }
+  /* bé rời bài (sang web luyện thi, Góc tự học…): nút nổi quay lại trang bài của bé (link cô giao gần nhất, trong 30 ngày) */
+  function backHome() {
+    if (isOffice() || document.querySelector('.pka-back')) return;
+    var r = myList()[0]; if (!r || !r.href || Date.now() - (r.at || 0) > 30 * 864e5) return;
+    var st = get(LS, 'pka-student'), a = el('a', { class: 'pka-back', href: r.href });
+    a.textContent = '📚 Về bài của ' + (st && (st.nick || st.name) || 'con');
+    document.body.appendChild(a);
+  }
+  function recProg(x) { var m = get(LS, 'pka-prog:' + x.r + '|' + x.c) || {}; return Math.min(Object.keys(m).length, x.n || 1); }
+  function myPanel() {
+    var L = myList(), todo = [], done = [], past = [], ck = tagWord(clsName());
+    L.forEach(function (x) { if (ck && tagWord(String(x.c || '').split('·')[0]) !== ck) return past.push(x); (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
+    var d8 = function (t) { var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
+    var item = function (x) {
+      var n = recProg(x), all = x.n || 1, ok = n >= all;
+      return '<a class="pka-mi' + (ok ? ' ok' : '') + '" href="' + esc(x.href) + '"><b>' + esc(x.t || 'Bài được giao') + '</b>' +
+        '<span>' + (x.c ? esc(x.c) + ' · ' : '') + 'giao ' + d8(x.first) + '</span><em>' + (ok ? '✔ Xong' : (n ? n + '/' + all + ' bài' : 'Chưa làm')) + '</em></a>';
+    };
+    // các bài của link đang mở
+    var m = doneMap(), cur = lessons().map(function (l) {
+      return '<a class="pka-ci' + (m[l.p] ? ' ok' : '') + '" href="' + esc(l.p) + '">' + (m[l.p] ? '✔' : '○') + ' ' + esc(l.n || '') + '</a>';
+    }).join('');
+    var box = el('div', { class: 'pka-mybox' });
+    box.innerHTML = (lessons().length > 1 ? '<h4>Bài hôm nay</h4><div class="pka-cl">' + cur + '</div>' : '') +
+      '<h4>⏳ Chưa hoàn thành (' + todo.length + ')</h4>' + (todo.length ? todo.map(item).join('') : '<p class="pka-mz">Con đã làm hết bài được giao rồi. Giỏi quá!</p>') +
+      '<h4>✔ Đã hoàn thành (' + done.length + ')</h4>' + (done.length ? done.map(item).join('') : '<p class="pka-mz">Chưa có bài nào xong.</p>') +
+      (past.length ? '<details class="pka-past"><summary>📚 Lịch sử học tập ở lớp cũ (' + past.length + ' bài)</summary>' + past.map(item).join('') + '</details>' : '') +
+      '<div class="pka-pres"></div><h4>Tự học thêm ở nhà</h4><div class="pka-lk"><a href="' + ROOT + '#cambridge"><b>🌐 Web luyện thi Cambridge</b><span>Starters, Movers, Flyers, KET, PET</span></a>' +
+      '<a href="' + ROOT + 'goc-tu-hoc/"><b>🏠 Góc tự học tại nhà</b><span>Hướng dẫn tự học & đăng nhập</span></a></div>';
+    presBox(box.querySelector('.pka-pres'));
+    return box;
+  }
+  /* poster / slide thuyết trình của Day đang mở (noidung/slides/data.json, do kids/_src/slides.py tạo) */
+  var deckP = null;
+  function deckData() { return deckP || (deckP = fetch(ROOT + 'noidung/slides/data.json?v=1').then(function (r) { return r.json(); }).catch(function () { return null; })); }
+  function deckUrl(k) { return ROOT + 'noidung/slides/?d=' + k; }
+  function deckLabel(d) { return d.k === 'poster' ? '🖼 Poster' : '🎞 Slide'; }
+  function deckKey(D) {
+    var p = (A && A.root) || location.pathname, site = new URL(ROOT, location.href).pathname, m = /\/kids\/([a-z-]+)\/day(\d+)/.exec(p);
+    if (m) return ((D.levels[m[1]] || []).filter(function (x) { return +m[2] >= x[0] && +m[2] <= x[1]; })[0] || [])[2];
+    if (p.indexOf(site) !== 0) return;
+    var s = p.slice(site.length).split('/'); return D.dirs[s[0] === 'superkids' ? s[0] + '/' + s[1] : s[0]];
+  }
+  function myDeck(cb) { deckData().then(function (D) { var k = D && deckKey(D); if (k && D.decks[k]) cb(k, D.decks[k]); }); }
+  function deckCard(k, d) {
+    var c = el('section', { class: 'pka-deck' });
+    c.innerHTML = '<a class="pka-dki" target="_blank" rel="noopener" href="' + deckUrl(k) + '"><img src="' + ROOT + 'noidung/slides/' + k + '/1.webp" alt=""></a><div class="pka-dkt"><b>🎤 Bài thuyết trình</b><span>' + esc(d.t) + '</span><div class="pka-row">' +
+      '<a class="pka-b" target="_blank" rel="noopener" href="' + deckUrl(k) + '">' + (d.k === 'poster' ? '🖼 Mở poster' : '🎞 Mở slide') + '</a>' +
+      (d.v || []).map(function (v) { return '<a class="pka-b pka-vd" target="_blank" rel="noopener" href="' + esc(v[1]) + '">▶ ' + esc(v[0]) + '</a>'; }).join('') + '</div></div>';
+    return c;
+  }
+  /* trang Day: thẻ poster / slide nằm ngay trên danh sách bài */
+  function hubDeck() {
+    if (/\/bai-\d+\//.test(location.pathname) || !lessonLinks().length) return;
+    if (A && norm(location.href) !== A.root) return;
+    myDeck(function (k, d) {
+      var at = document.querySelector('.lessons') || document.querySelector('a.ls[href], a[href^="bai-"], a[href^="./bai-"]');
+      if (at) at.parentNode.insertBefore(deckCard(k, d), at);
+    });
+  }
+  /* thuyết trình mẫu + video mẫu của chủ đề đang học (noidung/map.json) */
+  var mapP = null;
+  function presBox(holder) {
+    if (!holder) return;
+    myDeck(function (k, d) { holder.parentNode.insertBefore(deckCard(k, d), holder); });
+    var m = (A.root || location.pathname).match(/\/kids\/([a-z-]+)\/day(\d+)/); if (!m) return;
+    (mapP || (mapP = fetch(ROOT + 'noidung/map.json').then(function (r) { return r.json(); }).catch(function () { return {}; }))).then(function (M) {
+      var d = +m[2], u = (M[m[1]] || []).filter(function (x) { return d >= x.from && d <= x.to; })[0]; if (!u) return;
+      var page = ROOT + 'noidung/' + m[1] + '/' + u.n + '.html';
+      holder.innerHTML = '<h4>🎤 Thuyết trình & video mẫu · ' + esc(u.topic) + '</h4><div class="pka-pr">' +
+        u.pres.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '<p>…</p></div>' +
+        '<div class="pka-vg">🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club - Binh Duong cho cô xem với nha. Cố gắng lên!</div><div class="pka-row">' +
+        '<a class="pka-b" href="' + page + '#presentation">📄 Xem cả bài thuyết trình</a>' +
+        (u.sh ? '<a class="pka-b pka-shd" href="' + ROOT + 'noidung/' + m[1] + '/' + u.n + '-shadowing/">🎤 Luyện Shadowing từng câu</a>' : '') +
+        (u.vids || []).map(function (v) { return '<a class="pka-b pka-vd" target="_blank" rel="noopener" href="' + esc(v[1]) + '">▶ ' + esc(v[0]) + '</a>'; }).join('') +
+        (u.vids && u.vids.length ? '' : '<span class="pka-mz">Video mẫu đang cập nhật</span>') + '</div>';
+    });
+  }
+  function myDialog() {
+    var w = modal('<h3>📋 Bài của con' + (student ? ' · ' + esc(student.nick || student.name) : '') + '</h3><div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Đóng</button></div>');
+    w.box.insertBefore(myPanel(), w.q('.pka-row'));
+    w.q('.pka-x').onclick = w.close;
+  }
+  /* ---- hướng dẫn chụp màn hình nộp nhóm Children English Club + hashtag tự động ---- */
+  function tagWord(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
+  /* #DAY_ theo lesson plan: day1-2 → #DAY_1_2, day16 → #DAY_16 */
+  function dayTag() {
+    var m = (location.pathname + ' ' + (A && A.root || '')).match(/[\/-]day[-_]?(\d+)(?:[-_](\d+))?\//i) || pageTitle().match(/\bday\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
+    return m ? '#DAY_' + m[1] + (m[2] ? '_' + m[2] : '') : '';
+  }
+  function hashtags() {
+    if (!A || !student || !student.name || !student.nick) return '';
+    var w = tagWord(student.given || student.name).split(' '), r = student.given ? w : (w.length > 1 ? w.slice(1) : w), given = r.slice(-2).join('');
+    var cls = tagWord(clsName()).replace(/ /g, '_');
+    return ['#NAME_' + given + '_' + tagWord(student.nick).replace(/ /g, ''), cls ? '#Class_' + cls : '', dayTag(),
+      '#PEEKABOOENGLISHCENTER', '#TrungtamngoainguTraGiang', '#Childrenenglishclub_BinhDuong'].filter(Boolean).join('\n');
+  }
+  /* đã xong hết các bài của link giao (tính cả bài đang mở vì vừa nộp) */
+  function allDone() {
+    if (!A || !(A.list && A.list.length)) return true;
+    var m = doneMap(), here = norm(location.href);
+    return lessons().every(function (l) { return m[l.p] || l.p === here; });
+  }
+  /* mỗi lần nộp: nhắc chụp màn hình; xong hết các bài: hashtag + lời kêu gọi đăng nhóm */
+  var GROUP = 'https://www.facebook.com/groups/childrenenglishclub.binhduong';
+  /* ---- Boo chỉ bước tiếp theo: từng nút theo thứ tự, mỗi lần chỉ hiện 1 nút, bấm xong (hoặc Bỏ qua) mới hiện nút kế ----
+     steps: [{ t: chữ trên nút, boo: dáng ở theme/boo, say: lời Boo, c: màu nút, href | run(btn, xong) | node: nút có sẵn, opt: không bắt buộc }] */
+  function guide(steps, bye, end) {
+    var g = el('div', { class: 'pka-gd' }), at = 0;
+    g.innerHTML = '<div class="pka-gb"><img alt="Boo"><p role="status"></p></div><ol></ol><div class="pka-dots" aria-hidden="true">' + (steps.length > 1 ? steps.map(function () { return '<i></i>'; }).join('') : '') + '</div>';
+    var img = g.querySelector('img'), say = g.querySelector('p'), ol = g.querySelector('ol');
+    var B = steps.map(function (s, i) {
+      var li = el('li'), b = s.node || (s.href ? el('a', { class: 'pka-b', href: s.href }) : el('button', { type: 'button', class: 'pka-b' }));
+      if (s.out) { b.target = '_blank'; b.rel = 'noopener'; }
+      if (!s.node) { b.textContent = s.t; b.style.background = s.c || '#17977a'; }
+      li.appendChild(b); ol.appendChild(li);
+      if (i < steps.length - 1 || s.opt) { var sk = el('button', { type: 'button', class: 'pka-nx' }, 'Bỏ qua ›'); sk.onclick = function () { ok(); }; li.appendChild(sk); }
+      var ok = function () { if (i >= at) { at = i + 1; paint(); } };
+      if (s.run) b.onclick = function () { s.run(b, ok); }; else b.addEventListener('click', ok);
+      return li;
+    });
+    function paint() {
+      B.forEach(function (li, i) { li.classList.toggle('on', i === at); });
+      Array.prototype.forEach.call(g.querySelectorAll('.pka-dots i'), function (d, i) { d.className = i < at ? 'ok' : i === at ? 'on' : ''; });
+      if (at >= steps.length && end) end();
+      var s = steps[at] || bye || { boo: 'love', say: 'Con làm xong hết rồi. Hẹn gặp con bài sau nha!' };
+      img.src = MASC + s.boo + '.png'; say.textContent = s.say;
+      img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
+    }
+    paint();
+    return g;
+  }
+  var snapped = false;   /* trang này đã chụp ảnh rồi thì màn kết không bắt chụp lại */
+  function shareBox(full, nextEl) {
+    if (full === undefined) full = allDone();
+    var box = el('div', { class: 'pka-share' }), snapStep = { t: '📸 Chụp ảnh kết quả', c: '#e6457f', boo: 'camera', say: 'Chụp ảnh kết quả nào!', run: function (b, ok) { snap(b, function () { snapped = true; ok(); }); } };
+    if (!full) {
+      var rest = lessons().filter(function (l) { return !doneMap()[l.p] && l.p !== norm(location.href); }), nx = rest[0];
+      var st = [snapStep];
+      if (nextEl) st.push({ node: nextEl, boo: 'cheer', say: rest.length ? 'Còn ' + rest.length + ' bài nữa thôi!' : 'Báo cho cô biết nào!' });
+      else if (nextEl !== null && A && nx) st.push({ t: 'Bài tiếp theo ➜', href: nx.p, c: '#17874f', boo: 'cheer', say: 'Còn ' + rest.length + ' bài nữa thôi!' });
+      box.appendChild(guide(st, { boo: 'love', say: 'Đã lưu ảnh rồi. Con giỏi lắm!' }));
+      return box;
+    }
+    var tg = hashtags(), S = snapped ? [] : [snapStep];
+    if (tg) S.push({ t: '📋 Copy hashtag', c: '#17977a', boo: 'write', say: 'Copy hashtag nha!', run: function (b, ok) { copy(tg, b); setTimeout(ok, 700); } });
+    S.push({ t: '👥 Mở nhóm Facebook', href: GROUP, out: 1, c: '#33479C', boo: 'laptop', say: 'Dán hashtag, thêm ảnh rồi Đăng nhé!' });
+    /* đăng nhóm xong, con quay lại trang bài: Boo mời luyện thêm 1 trong 3 phần, kèm nút góp ý nhỏ */
+    box.appendChild(guide(S, { boo: 'love', say: 'Con quay lại rồi nè! Muốn học thêm thì chọn nhé!' }, function () {
+      box.appendChild(moreBox());
+      if (A && !fbSent) { var fb = el('button', { type: 'button', class: 'pka-nx pka-fb2' }, '💬 Bài khó hay bị lỗi? Nhắn cô'); fb.onclick = function () { ensureName(function () { feedbackDialog(true); }); }; box.appendChild(fb); }
+    }));
+    return box;
+  }
+  /* xong hết bài: gợi ý luyện thêm (Kids A-Z, đề Cambridge, video mẫu) hoặc bỏ qua */
+  function moreBox() {
+    var m = el('div', { class: 'pka-more' });
+    m.innerHTML = '<div class="pka-s1">Con muốn luyện thêm không?</div><div class="pka-mg">' +
+      '<a href="https://www.kidsa-z.com/ng/" target="_blank" rel="noopener">📚<b>Kids A-Z</b><span>Đọc & viết</span></a>' +
+      '<a href="' + ROOT + '#cambridge">🏆<b>Đề Cambridge</b><span>Luyện thi</span></a>' +
+      '<a class="pka-mv" href="' + ROOT + 'noidung/">🎬<b>Video mẫu</b><span>Shadowing</span></a></div>' +
+      '<button type="button" class="pka-skip">Bỏ qua</button>';
+    m.querySelector('.pka-skip').onclick = function () { m.remove(); };
+    var mm = ((A && A.root) || location.pathname).match(/\/kids\/([a-z-]+)\/day(\d+)/);
+    if (mm) (mapP || (mapP = fetch(ROOT + 'noidung/map.json').then(function (r) { return r.json(); }).catch(function () { return {}; }))).then(function (M) {
+      var u = (M[mm[1]] || []).filter(function (x) { return +mm[2] >= x.from && +mm[2] <= x.to; })[0];
+      if (u) m.querySelector('.pka-mv').href = ROOT + 'noidung/' + mm[1] + '/' + (u.sh ? u.n + '-shadowing/' : u.n + '.html#presentation');
+    });
+    return m;
+  }
+  /* ---- sau mỗi lần Submit (trang không dùng màn chúc mừng của sk.js): nhắc chụp màn hình nộp nhóm Children English Club ---- */
+  var remT = null;
+  function remind(score, total) {
+    if (window.SK || isTeacher()) return;
+    clearTimeout(remT);
+    remT = setTimeout(function () {
+      var old = document.querySelector('.pka-rem'); if (old) old.remove();
+      var c = el('div', { class: 'pka-rem', role: 'status' });
+      c.innerHTML = '<button type="button" class="pka-rx" aria-label="Đóng">×</button><div class="pka-rh"><img src="' + BOO + (score >= total ? '14' : '13') + '.png" alt="Boo"><b>' +
+        (score >= total ? 'Excellent! ' : 'Good job! ') + '⭐ ' + score + '/' + total + '</b></div>';
+      c.appendChild(shareBox());
+      c.querySelector('.pka-rx').onclick = function () { c.remove(); };
+      document.body.appendChild(c);
+    }, 700);
+  }
+  /* ---- 📷 chụp cả trang (kết quả + bài làm + giao diện Peekaboo) và lưu ảnh về máy ---- */
+  var lastRes = null;
+  var libP = null;
+  function lib() {
+    if (window.modernScreenshot) return Promise.resolve(window.modernScreenshot);
+    return libP || (libP = new Promise(function (ok, no) { var sc = el('script', { src: BASE + 'vendor/modern-screenshot.js' }); sc.onload = function () { ok(window.modernScreenshot); }; sc.onerror = function () { libP = null; no(new Error('load')); }; document.head.appendChild(sc); }));
+  }
+  function slug(t) { return tagWord(t).replace(/ /g, '-').slice(0, 40) || 'BAI'; }
+  /* ---- ảnh kết quả gọn cho bài Kids/SuperKids: logo, Day + chủ đề, điểm to, bài làm từng câu ✔/✘, logo chìm ---- */
+  /* "ket-c-day1-2" → "KET C · Day 1 – 2" (trang không phải SK) */
+  function crumbOf() {
+    var seg = (location.pathname.replace(/\/(bai-\d+\/?|index\.html)?$/, '').split('/').filter(Boolean).pop() || '');
+    if (A && A.root) seg = String(A.root).replace(/\/+$/, '').split('/').pop() || seg;
+    var kd = String(A && A.root || location.pathname).match(/\/kids\/([a-z0-9-]+)\/(day[\d-]+)/); if (kd) seg = kd[1] + '-' + kd[2];   /* kids/movers-b/day13-14 */
+    var m = seg.match(/^(.*?)[-_]day[-_]?(\d+)(?:[-_](\d+))?$/i);
+    var lv = (m ? m[1] : seg).replace(/[-_]+/g, ' ').toUpperCase();
+    return m ? lv + ' · Day ' + m[2] + (m[3] ? ' – ' + m[3] : '') : lv;
+  }
+  /* chi tiết từng câu: câu có đáp án chữ → danh sách (con chọn gì, đáp án đúng); còn lại → lưới hình / từ */
+  function detailHtml(items) {
+    var mk = function (x) { return x.ok ? '✔' : '✘'; }, cl = function (x) { return x.ok ? 'y' : 'n'; };
+    if (items.some(function (x) { return x.ans || x.pick; })) return '<ol class="pka-gl">' + items.map(function (x, i) {
+      return '<li class="' + cl(x) + '"><span>' + (i + 1) + '. ' + (x.img ? '<img src="' + esc(x.img) + '" alt=""> ' : '') + esc(x.text) +
+        '<small>' + (x.ok ? 'Con chọn: <u>' + esc(x.pick || x.ans) + '</u>' : 'Con chọn: <s>' + (x.pickImg ? '<img src="' + esc(x.pickImg) + '" alt="">' : esc(x.pick || '…')) + '</s>' + (x.ans ? ' · Đáp án: <u>' + esc(x.ans) + '</u>' : '')) + '</small></span><b>' + mk(x) + '</b></li>';
+    }).join('') + '</ol>';
+    return '<div class="pka-it" style="grid-template-columns:repeat(' + (items.length > 12 ? 6 : items.length > 6 ? 5 : 4) + ',1fr)">' + items.map(function (x) {
+      return '<div class="' + cl(x) + (x.img ? '' : ' tx') + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="">' : '') + '<span>' + esc(x.text) + '</span>' +
+        (!x.ok && x.pickImg ? '<small>Con chọn: <img src="' + esc(x.pickImg) + '" alt=""></small>' : '') + '<em>' + mk(x) + '</em></div>';
+    }).join('') + '</div>';
+  }
+  window.PKA_DETAIL = function (items) { return el('div', { class: 'pka-dt' }, detailHtml(items)); };
+  /* trang Day của link giao: điểm từng bài, bài nào chưa làm thì ghi rõ */
+  function isHub() { return !!(A && A.list && A.list.length && norm(location.href) === A.root); }
+  function hubHtml() {
+    var m = doneMap(), all = get(LS, histKey()) || {};
+    return '<ol class="pka-gl">' + lessons().map(function (l) {
+      var ok = !!m[l.p], h = all[l.p];
+      return '<li class="' + (ok ? 'y' : 'n') + '"><span>' + esc(l.n) + (h ? '<small>' + esc(histText(h)) + '</small>' : '') + '</span><b>' + (ok ? '✔ Xong' : 'Chưa xong') + '</b></li>';
+    }).join('') + '</ol>';
+  }
+  function shotCard(pageImg) {
+    var C = window.SK || {}, now = new Date();
+    var crumb = window.SK ? (C.crumb || []).map(function (c) { return c[0]; }).join(' · ') : crumbOf();
+    var topic = '';
+    if (A && !isHub()) myList().forEach(function (x) { if (!topic && x.r === A.root) { var hp = (x.t || '').split(' · '); if (hp.length > 1 && !/^day\b/i.test(hp[1].trim())) topic = hp[1]; } });
+    var hub = isHub(), sc = hub ? { s: lessons().filter(function (l) { return doneMap()[l.p]; }).length, t: lessons().length } : lastRes || { s: 0, t: 0 }, pct = sc.t ? sc.s / sc.t : 1;
+    var who = student ? (student.nick || '') + (student.nick && student.name ? ' · ' : '') + (student.given || student.name || '') : '';
+    var d = el('div', { class: 'pka-shot' + (pageImg ? ' pka-shotw' : '') });
+    var items = (window.SKLOG || []).length ? window.SKLOG :
+      (C.cards || C.lines || []).map(function (c) { return { img: c.img ? C.img + c.img : '', text: c.word || c.text || (c.words ? c.words.map(function (w) { return w[0]; }).join(' ') : ''), ok: true }; });
+    var stars = sc.t ? (pct >= 1 ? '⭐⭐⭐' : pct >= .7 ? '⭐⭐' : pct > 0 ? '⭐' : '') : '';
+    d.innerHTML = '<img class="pka-wm" src="' + BASE + '../superkids/assets/logo.png" alt="">' +
+      '<div class="pka-sh"><img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div class="pka-st2"><small>' + esc(crumb) + '</small><b>' + esc(C.title || pageTitle()) + '</b>' + (topic ? '<i>' + esc(topic) + '</i>' : '') + '</div>' +
+      (sc.t ? '<div class="pka-sc"><b>' + sc.s + '/' + sc.t + '</b><span>' + (hub ? 'bài' : stars) + '</span></div>' : '') + '</div>' +
+      '<div class="pka-who2">' + (who ? '👧 ' + esc(who) : '') + (A && A.c ? ' · ' + esc(clsName()) : '') + ' · ' + now.toLocaleDateString('vi-VN') + '</div>' +
+      (pageImg ? '<img class="pka-pg" src="' + pageImg + '" alt="">' : hub ? hubHtml() : detailHtml(items)) +
+      '<div class="pka-ft">Peekaboo English Center · Children English Club - Binh Duong</div>';
+    return d;
+  }
+  function snap(btn, ok) {
+    /* bài chưa nộp thì chưa có kết quả: không tạo ảnh */
+    if (window.SK && !lastRes) {
+      var w0 = modal('<div style="text-align:center"><img src="' + BOO + '13.png" alt="Boo" class="pka-boo"><h3 style="text-align:center">Con chưa nộp bài này</h3>' +
+        '<p>Con làm xong hết các câu thì mới có kết quả để chụp hình nhé!</p></div><div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Làm tiếp</button></div>');
+      w0.q('.pka-x').onclick = w0.close;
+      return;
+    }
+    var old = btn.textContent; btn.textContent = '⏳ Đang chụp…'; btn.disabled = true;
+    var now = new Date(), restore;
+    if (window.SK || isHub()) {
+      var shot = shotCard(); document.body.appendChild(shot);
+      restore = function () { shot.remove(); btn.disabled = false; btn.textContent = old; };
+      var imgs = Array.prototype.map.call(shot.querySelectorAll('img'), function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); });
+      return lib().then(function (ms) { return Promise.all(imgs).then(function () { return ms.domToBlob(shot, { scale: 2, type: 'image/png', backgroundColor: '#ffffff' }); }); }).then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
+    }
+    var pgUrl = '', shot2 = null;
+    restore = function () { document.documentElement.classList.remove('pka-snap'); Array.prototype.forEach.call(document.querySelectorAll('.pka-hide'), function (c) { c.classList.remove('pka-hide'); }); if (shot2) shot2.remove(); if (pgUrl) URL.revokeObjectURL(pgUrl); btn.disabled = false; btn.textContent = old; };
+    lib().then(function (ms) {
+      document.documentElement.classList.add('pka-snap');
+      /* chỉ chụp phần bài làm: bỏ thanh trên, tiêu đề trang, lý thuyết, lời dẫn, nút, điều hướng */
+      var tgt = document.querySelector('main.wrap') || document.querySelector('main') || document.body;
+      var cards = tgt.querySelectorAll('section.card'), hid = 0;
+      Array.prototype.forEach.call(cards, function (c) { if (!c.querySelector('input:not([type=checkbox]),select,textarea,.q,.mi,.opt,.ok,.bad,.right,.wrong,.sel,[data-a],[contenteditable]')) { c.classList.add('pka-hide'); hid++; } });
+      if (hid === cards.length) Array.prototype.forEach.call(cards, function (c) { c.classList.remove('pka-hide'); });
+      var w, h, scale;
+      return new Promise(function (r) { setTimeout(r, 120); }).then(function () {
+        w = tgt === document.body ? document.documentElement.scrollWidth : tgt.offsetWidth; h = tgt === document.body ? document.body.scrollHeight : tgt.offsetHeight;
+        scale = Math.max(.5, Math.min(2, 1720 / w, Math.sqrt(12e6 / (w * h))));
+        return ms.domToBlob(tgt, { scale: scale, width: w, height: h, backgroundColor: '#ffffff', style: { margin: '0' }, type: 'image/png',
+          filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv') || n.classList.contains('pka-bar') || n.classList.contains('pka-rem'))); } });
+      }).then(function (pb) {
+        document.documentElement.classList.remove('pka-snap'); Array.prototype.forEach.call(document.querySelectorAll('.pka-hide'), function (c) { c.classList.remove('pka-hide'); });
+        pgUrl = URL.createObjectURL(pb); shot2 = shotCard(pgUrl); document.body.appendChild(shot2);
+        var ims = Array.prototype.map.call(shot2.querySelectorAll('img'), function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); });
+        return Promise.all(ims).then(function () {
+          var H = shot2.offsetHeight || 2000;
+          return ms.domToBlob(shot2, { scale: Math.max(.6, Math.min(2, Math.sqrt(15e6 / (900 * H)))), type: 'image/png', backgroundColor: '#ffffff' });
+        });
+      });
+    }).then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
+    function save(blob) {
+      restore();
+      var name = 'Peekaboo_' + slug(student && student.nick || 'HS') + '_' + slug(pageTitle()) + '_' + (now.getMonth() + 1) + ('0' + now.getDate()).slice(-2) + '.png';
+      var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+      var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+      if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: 'Peekaboo – kết quả' }).then(function () { status('Đã lưu ảnh kết quả'); if (ok) ok(); }, function () {});
+      }
+      var u = URL.createObjectURL(blob), a = el('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      status('Đã lưu ảnh ' + name);
+      if (ok) ok();
+    }
+  }
+  window.PKA_SHARE = function (nextEl) { return A && nextEl !== undefined ? shareBox(false, nextEl) : shareBox(); };
   var BOO = BASE + '../superkids/assets/mascot/e';
   function doneDialog(btn) {
     var m = doneMap(), L = lessons(), done = L.filter(function (l) { return m[l.p]; }), left = L.filter(function (l) { return !m[l.p]; });
@@ -159,27 +629,28 @@
     };
     var head = function (img, title) { return '<div style="text-align:center"><img src="' + BOO + img + '.png" alt="Boo" class="pka-boo"><h3 style="text-align:center">' + title + '</h3>'; };
     if (!left.length) {
-      sendAll('✅ Đã làm xong ' + (L.length > 1 ? 'cả ' + L.length + ' bài' : 'bài'));
+      sendAll('Đã làm xong ' + (L.length > 1 ? 'cả ' + L.length + ' bài' : 'bài'));
       btn.textContent = '✓ Đã báo cô';
-      var w = modal(head('14', '🎉 Hôm nay Boo thấy con làm tốt lắm nhé!') + '<p>Peekaboo đã gửi kết quả cho giáo viên rồi. Hẹn gặp con ở bài sau nha! 💖</p></div>' +
-        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Yay! 🥳</button>' + (fbSent ? '' : '<button type="button" class="pka-b g pka-f">💬 Góp ý bài</button>') + '</div>');
+      var w = modal('<div style="text-align:center"><h3 style="text-align:center">Hôm nay Boo thấy con làm tốt lắm nhé!</h3>' + '</div>' +
+        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b g pka-x">Đóng</button></div>');
+      w.box.insertBefore(shareBox(true), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
-      if (w.q('.pka-f')) w.q('.pka-f').onclick = function () { w.close(); feedbackDialog(true); };
       return;
     }
     var d = modal(head('13', done.length ? 'Con hoàn thành ' + done.length + ' bài rồi, còn ' + left.length + ' bài nữa thôi.' : 'Con chưa hoàn thành bài nào, còn ' + left.length + ' bài nữa nhé.') +
       '<p>Con muốn làm tiếp nữa không hay để hôm sau?</p></div>' +
-      '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-go">▶ Làm tiếp</button><button type="button" class="pka-b g pka-later">🌙 Để hôm sau</button></div>');
+      '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-go">Làm tiếp</button><button type="button" class="pka-b g pka-later">Để hôm sau</button></div>');
     d.q('.pka-go').onclick = function () {
       d.close(); var nx = left[0];
       if (nx.p !== norm(location.href)) location.href = nx.p; else window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     d.q('.pka-later').onclick = function () {
       d.close();
-      sendAll('🌙 Đã làm ' + done.length + '/' + L.length + ' bài, hẹn làm tiếp hôm sau');
+      sendAll('Đã làm ' + done.length + '/' + L.length + ' bài, hẹn làm tiếp hôm sau');
       btn.textContent = '✓ Đã báo cô';
       var w = modal(head('07', 'Vậy Peekaboo sẽ gửi ' + done.length + ' bài cho giáo viên trước nhé, con nhớ quay lại hoàn thành sớm nha.') + '<p>Còn lại: ' + left.map(function (l) { return esc(l.n); }).join(', ') + '</p></div>' +
-        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Dạ, con nhớ rồi! 👍</button></div>');
+        '<div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-x">Dạ, con nhớ rồi!</button></div>');
+      w.box.insertBefore(shareBox(false, null), w.q('.pka-row'));
       w.q('.pka-x').onclick = w.close;
     };
   }
@@ -192,11 +663,51 @@
     toastT = setTimeout(function () { toastEl.style.opacity = '0'; }, 3500);
   }
 
+  /* Danh sách lớp (DS HS, lớp đang học): con bấm tên của mình 1 lần là xong; không thấy tên thì nhập tay */
+  var rosterP = null;
+  function roster() {
+    if (!A || !A.c) return Promise.resolve([]);
+    return rosterP || (rosterP = fetch(A.u + '?roster=' + encodeURIComponent(A.c)).then(function (r) { return r.json(); })
+      .then(function (j) { return j && j.students || []; }).catch(function () { rosterP = null; return []; }));
+  }
+  /* mỗi lần mở link giao bài (mỗi tab) con xác nhận tên 1 lần; sang bài khác trong cùng link không hỏi lại */
+  function okKey() { return A.root + '|' + (A.c || ''); }
+  function nameOk() { return !!(student && student.name) && get(SS, 'pka-okname') === okKey(); }
+  function setStudent(s) { student = s; put(LS, 'pka-student', s); if (A) put(SS, 'pka-okname', okKey()); }
+  /* bảng tên hiện ngay (khóa trang), danh sách lớp tải xong thì điền vào; quá 6 giây hoặc lớp không có danh sách → nhập tay */
   function askName(after) {
-    var m = modal('<h3>👋 Peekaboo xin chào!</h3><p>Peekaboo đã giao bài' + (A.t ? ' <b>' + esc(A.t) + '</b>' : '') + '. Con nhập tên để cô biết Boo nào đang chăm chỉ luyện tập nhé!</p>' +
-      '<label for="pka-n">Họ và tên (Tiếng Việt)</label><input id="pka-n" autocomplete="name" placeholder="VD: Nguyễn Minh An">' +
-      '<label for="pka-k">Nickname (tên tiếng Anh)</label><input id="pka-k" placeholder="VD: Bin">' +
-      '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-ok">Bắt đầu làm bài ▶</button></div>');
+    var m = modal('<img class="pka-hi" src="' + MASC + 'cheer.png" alt=""><h3 class="pka-hit">Con là bạn nào nè? 👋</h3><div class="pka-names"></div><p class="pka-his pka-wait">Đang tìm tên các bạn trong lớp…</p>' +
+      '<div class="pka-row"><button type="button" class="pka-b g pka-man">Không thấy tên? ✏️</button></div>');
+    m.bg.dataset.lock = '1';
+    var box = m.q('.pka-names'), closed = false, last = student && student.name ? student : null;
+    var finish = function () { closed = true; m.close(); };
+    var manual = function () { finish(); askNameManual(after); };
+    var add = function (name, nick, sub, pick) {
+      var b = el('button', { type: 'button', class: 'pka-nm' + (sub ? ' pka-last' : '') });
+      b.innerHTML = '<b></b><small></small>'; b.querySelector('b').textContent = nick || name;
+      b.querySelector('small').textContent = [nick && nick !== name ? name : '', sub].filter(Boolean).join(' · ');
+      b.onclick = function () { setStudent(pick); finish(); after && after(); };
+      box.appendChild(b);
+    };
+    if (last) add(last.name, last.nick, 'Lần trước', last);   /* tên đã lưu trên máy: bấm 1 lần là vào bài */
+    m.q('.pka-man').onclick = manual;
+    Promise.race([roster(), new Promise(function (ok) { setTimeout(function () { ok([]); }, 6000); })]).then(function (list) {
+      if (closed) return;
+      if (A && A.w) list = A.w.map(function (n) { return { n: n, k: '' }; }).concat(list);   /* tên cô tự nhập khi giao bài */
+      if (!list.length && !last) return manual();
+      m.q('.pka-wait').remove();
+      list.forEach(function (x) {
+        var nick = x.k || (A && A.w && A.w.indexOf(x.n) >= 0 ? '' : x.n);
+        if (last && last.name === x.n && (last.nick || '') === nick) return;
+        add(x.n, x.k, '', { name: x.n, nick: nick, given: x.n, picked: 1 });
+      });
+    });
+  }
+  function askNameManual(after) {
+    var m = modal('<img class="pka-hi" src="' + MASC + 'cheer.png" alt=""><h3 class="pka-hit">Con tên gì nè? 👋</h3>' +
+      '<input id="pka-n" autocomplete="name" placeholder="Họ và tên">' +
+      '<input id="pka-k" placeholder="Nickname">' +
+      '<div class="pka-err"></div><div class="pka-row" style="justify-content:center"><button type="button" class="pka-b pka-ok">Bắt đầu thôi ▶</button></div>');
     m.bg.dataset.lock = '1';
     var n = m.q('#pka-n'), k = m.q('#pka-k');
     if (student) { n.value = student.name; k.value = student.nick; }
@@ -205,7 +716,7 @@
       var nv = n.value.replace(/\s+/g, ' ').trim(), kv = k.value.replace(/\s+/g, ' ').trim();
       if (nv.length < 2) { m.q('.pka-err').textContent = 'Em nhập họ và tên nhé!'; n.focus(); return; }
       if (!kv) { m.q('.pka-err').textContent = 'Em nhập nickname nhé!'; k.focus(); return; }
-      student = { name: nv.slice(0, 60), nick: kv.slice(0, 30) }; put(LS, 'pka-student', student);
+      setStudent({ name: nv.slice(0, 60), nick: kv.slice(0, 30) });
       m.close(); after && after();
     };
     m.q('.pka-ok').onclick = go;
@@ -238,6 +749,13 @@
 
   var seq = 0;
   function newId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '-' + (seq++); }
+
+  /* ô viết bài: nút "Gửi bài cho giáo viên" và bài đã chữa (viet.js) */
+  function viet() {
+    window.PKA = { A: A, ep: A.u, ten: function (f) { ensureName(function () { f(student); }); }, bai: function () { return A.t || pageTitle(); }, url: cleanUrl,
+      xong: function () { markDone(); send({ id: newId(), label: 'Đã gửi bài viết', first: '', latest: '', total: '' }, true); } };
+    var s = document.createElement('script'); s.src = BASE + 'viet.js?v=1'; document.head.appendChild(s);
+  }
 
   /* queue so nothing is lost when the network blips */
   function send(st, now) {
@@ -307,10 +825,32 @@
     return l.replace(/\s+/g, ' ').slice(0, 180);
   }
 
+  /* ---- lịch sử các lần làm của bài (trang 1 bài SK): Lần 1, Sửa 1, Sửa 2… lưu trên máy ---- */
+  var histPushed = false;
+  function histKey() { return 'pka-hist:' + (A ? A.root + '|' + (A.c || '') : 'free'); }
+  function histGet() { var all = get(LS, histKey()) || {}; return all[norm(location.href)] || null; }
+  function histRecord(stage, score, total) {
+    if (!window.SK) return null;
+    var all = get(LS, histKey()) || {}, here = norm(location.href), h = all[here];
+    if (!h || h.t !== total) h = { id: newId(), t: total, tries: [] };
+    if (stage === 'final' && histPushed) { /* lượt này đã ghi (Lần 1 / sửa) */ }
+    else { h.tries.push(score); histPushed = true; if (h.tries.length > 12) h.tries = [h.tries[0]].concat(h.tries.slice(-11)); }
+    h.at = Date.now(); all[here] = h;
+    var ks = Object.keys(all); if (ks.length > 150) { ks.sort(function (a, b) { return (all[a].at || 0) - (all[b].at || 0); }); delete all[ks[0]]; }
+    put(LS, histKey(), all); return h;
+  }
+  function histText(h) {
+    h = h || histGet(); if (!h || !h.tries.length) return '';
+    return h.tries.map(function (v, i) { return (i ? 'Sửa ' + i : 'Lần 1') + ': ' + v + '/' + h.t; }).join(' → ');
+  }
+  window.PKA_HIST = function () { return histText(); };
   function report(label, stage, score, total, fromDom, elKey) {
-    if (!A) return;
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
+    lastRes = { s: score, t: total };
+    var h = histRecord(stage, score, total);
+    remind(score, total);
+    if (!A) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
     if (!st) { st = sentState[key] = { id: newId(), label: label, first: '', latest: '', total: total }; }
@@ -321,6 +861,7 @@
       if (st.first === '') st.first = score;
       st.latest = score; st.firstDone = true;
     }
+    if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
     if (stage === 'final' || stage === 'exam') markDone();
     ensureName(function () { send(st); });
   }
@@ -380,14 +921,20 @@
   }
   /* Trang Day (vd kids/…/day1-2/) có nhiều thẻ bài (a.ls): Giao bài tạo cả danh sách link, mỗi bài 1 link. */
   function lessonLinks() {
-    return Array.prototype.map.call(document.querySelectorAll('a.ls[href]'), function (a) {
-      var b = a.querySelector('b'), sp = a.querySelectorAll('span'), name = sp.length ? sp[sp.length - 1].textContent.trim() : '';
+    var as = document.querySelectorAll('a.ls[href]');
+    // trang Day kiểu KET/PET/GRF: link thường tới bai-N/
+    if (!as.length) as = Array.prototype.filter.call(document.querySelectorAll('a[href]'), function (a) { return /^(\.\/)?bai-\d+\/?(index\.html)?$/.test(a.getAttribute('href')); })
+      .filter(function (a, i, arr) { return arr.findIndex(function (x) { return x.getAttribute('href') === a.getAttribute('href'); }) === i; });
+    return Array.prototype.map.call(as, function (a) {
+      if (!a.classList.contains('ls')) { var tx = ''; Array.prototype.forEach.call(a.childNodes, function (n) { if (n.nodeType === 3) tx += n.textContent; }); return { url: new URL(a.getAttribute('href'), location.href).toString(), label: (tx.trim() || a.textContent.trim()).slice(0, 80) }; }
+      var b = a.querySelector('b'), sp = a.querySelectorAll('span:not(.pk-sc)'), name = sp.length ? sp[sp.length - 1].textContent.trim() : '';
       return { url: new URL(a.getAttribute('href'), location.href).toString(), label: ((b ? b.textContent.trim() : a.textContent.trim()) + (name ? ' – ' + name : '')) };
     });
   }
   function hubMode() { return !EXAM_HUB.test(location.pathname) && lessonLinks().length >= 2; }
   function hubTitle() {
-    return pageTitle().replace(/\s*[–-]\s*/g, '-').replace(/^day\s*/i, 'DAY ').replace(/\s*·\s*/, ': ').replace(/\s*·\s*/g, ' · ');
+    /* "DAY 13-14: Review-Unit 9-12" (bỏ tên cấp độ ở cuối) */
+    return pageTitle().replace(/\s*[–-]\s*/g, '-').replace(/^day\s*/i, 'DAY ').replace(/\s*·\s*/, ': ').split(/\s*·\s*/)[0];
   }
   function endpoint() { return OK_URL.test(DEFAULT_ENDPOINT) ? DEFAULT_ENDPOINT : ''; }
   /* Giáo viên + lớp (kèm lịch học) đọc từ file LỊCH DẠY qua Apps Script (?list=1); lỗi thì vẫn chọn GV và gõ lớp. */
@@ -440,7 +987,7 @@
         var hp = new URLSearchParams(location.search), sph = shortParam(u, c, g, t, tDef); hp.delete('giao'); hp.delete('b'); hp.set(sph[0], sph[1]);
         var dayLink = location.origin + location.pathname + '?' + hp.toString();
         var names = lessonLinks().map(function (x) { return x.label; });
-        var text = t + ': ' + dayLink + '\n\n' + names.join('\n'), o2 = m.q('.pka-out');
+        var text = 'Nhập tên con và bắt đầu làm bài nhé!\n' + t + ': ' + dayLink + '\n\n' + names.join('\n'), o2 = m.q('.pka-out');
         o2.innerHTML = '<label>Tin nhắn gửi học sinh</label><div class="pka-link"></div><div class="pka-row"><button type="button" class="pka-b pka-cp">📋 Copy</button><a class="pka-b g" target="_blank" rel="noopener" style="text-decoration:none">👀 Thử như học sinh</a></div>';
         o2.querySelector('.pka-link').style.whiteSpace = 'pre-wrap';
         o2.querySelector('.pka-link').textContent = text;
@@ -462,10 +1009,27 @@
   /* =================== TEACHER MODE (password) vs STUDENT MODE (public) =================== */
   /* Same teacher password as the Cambridge answer keys (sha-256 below). Students never see
      Giao bài or any 🖨 print button; a teacher unlocks them once per browser. */
-  var GV = 'pk-gv', TK = 'pk-teacher', TH = 'd0c5c22b36d950052001ad74db49fd67c236bbefc94fe03e2e531942b814e2e2';
+  var GV = 'pk-gv', TK = 'pk-teacher', TH = 'b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
   /* Teacher mode lasts only for this tab (sessionStorage): closing the tab or the browser
      asks for the password again. Clear the old remembered flag left by earlier versions. */
   try { LS.removeItem(GV); } catch (e) {}
+  /* Giao bài chỉ dành cho văn phòng: đăng nhập ở office/ thì tab đó có cờ này. Giáo viên (🔑) chỉ mở bài làm trực tiếp, in và xem đáp án. */
+  var OF = 'pk-office';
+  /* trang lesson plan (Teaching Map): chỉ xem – không tải PDF/Word, không in, không chuột phải lưu */
+  var LP = /\/lesson-plan\/.+-/.test(location.pathname);
+  if (LP) {
+    var lps = document.createElement('style'); lps.textContent = '@media print{body{display:none!important}}'; (document.head || document.documentElement).appendChild(lps);
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && /^[ps]$/i.test(e.key)) e.preventDefault(); });
+  }
+  /* web luyện thi (Cambridge, IELTS): thanh giáo viên, giao bài theo lớp / tên học sinh và chuông nằm ở assign/teach.js */
+  var EXAM = /\/(cambridge\/(?!bank\/)|ielts[a-z0-9-]*\/)/.test(location.pathname);
+  function teachMode() {
+    var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
+    if (!EXAM || !on || window.PKTeach) return;
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=3'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+  }
+  function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
   function sha(t) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
@@ -503,26 +1067,159 @@
     inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
   }
   function logout() {
-    try { LS.removeItem(GV); sessionStorage.removeItem(TK); } catch (e) {}
+    try { LS.removeItem(GV); sessionStorage.removeItem(TK); sessionStorage.removeItem(OF); } catch (e) {}
     location.reload();
   }
 
+  /* =================== BẢN IN ===================
+     Mọi người chỉ xem; văn phòng và tài khoản tổng (office/) mới in (màu / trắng đen) và tải về.
+     Đây là ẩn giao diện, không phải bảo mật: file vẫn nằm trên web công khai. */
+  var NOTE = 'Giáo viên cần in tài liệu thì nhắn văn phòng hỗ trợ nhé';
+  function watchDom(fn) {
+    fn(); var t = null;
+    new MutationObserver(function () { if (!t) t = setTimeout(function () { t = null; fn(); }, 120); }).observe(document.body, { childList: true, subtree: true });
+  }
+  /* link .pdf → trang xem bản in print-view/; file Word chỉ văn phòng thấy */
+  function pdfLinks() {
+    var root = new URL('../', BASE).href, off = isOffice() && !LP;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (a.__pkaPdf) return;
+      var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+      if (u.href.indexOf(root) !== 0) return;
+      if (/\.(docx?|pptx?)$/i.test(u.pathname) && !off) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }
+      if (!/\.pdf$/i.test(u.pathname)) return;
+      if (LP || (A && !off)) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }   /* lesson plan, học sinh mở link giao bài: không hiện PDF */
+      a.__pkaPdf = 1; a.removeAttribute('download');
+      a.href = root + 'print-view/?f=' + encodeURIComponent(decodeURIComponent(u.href.slice(root.length)));
+      a.target = '_blank'; a.rel = 'opener';
+      if (!off) Array.prototype.forEach.call(a.childNodes, function (n) {
+        if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('Download worksheet', 'View worksheet').replace('PDF to print', 'View PDF').replace(/(?:⬇|📄)?\s*Tải PDF/, 'Xem PDF');
+      });
+    });
+  }
+  /* văn phòng: bấm nút in nào cũng hỏi in màu hay trắng đen */
+  function officePrint() {
+    var real = window.PKPrintLock ? PKPrintLock.native : window.print.bind(window);
+    window.print = function () {
+      var m = modal('<h3>🖨 In tài liệu</h3><p>Chọn kiểu in:</p><div class="pka-row"><button type="button" class="pka-b pka-c1">In màu</button><button type="button" class="pka-b g pka-c0">In trắng đen</button><button type="button" class="pka-b g pka-x">Đóng</button></div>');
+      var end = function () { document.documentElement.classList.remove('pka-bw'); };
+      m.bg.dataset.lock = '1';
+      m.q('.pka-x').onclick = function () { m.close(); window.dispatchEvent(new Event('afterprint')); };
+      m.q('.pka-c1').onclick = function () { m.close(); end(); real(); };
+      m.q('.pka-c0').onclick = function () { m.close(); document.documentElement.classList.add('pka-bw'); window.addEventListener('afterprint', end, { once: true }); real(); };
+    };
+  }
+  /* giáo viên (🔑): nút 🖨 thành nút xem – trang hiện đúng bố cục bản in ngay trên màn hình, không in được */
+  function teacherView() {
+    var R = document.documentElement; R.classList.add('pka-np');
+    watchDom(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('button,a'), function (b) {
+        if (b.children.length || !/^\s*🖨/.test(b.textContent)) return;
+        b.textContent = b.textContent.replace(/^\s*🖨\uFE0F?\s*(In\b|Bản in)?\s*/, 'Xem bản in ').replace(/\s*\/\s*Lưu PDF|\s*·\s*tải Word.*$/, '');
+      });
+    });
+    document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && /^p$/i.test(e.key)) e.preventDefault(); });
+    var view = function () {
+      if (R.classList.contains('pka-view')) return;
+      var undo = [], y = window.scrollY;
+      var walk = function (rules) {
+        Array.prototype.forEach.call(rules, function (r) {
+          if (!r.media) return; var t = r.media.mediaText;
+          var to = /\bprint\b/.test(t) ? 'all' : /^\s*(only )?screen/.test(t) ? 'not all' : '';
+          if (to) { undo.push([r.media, t]); r.media.mediaText = to; }
+        });
+      };
+      Array.prototype.forEach.call(document.styleSheets, function (s) {
+        if (s.ownerNode && s.ownerNode.hasAttribute('data-pka')) return;
+        if (s.media && /\bprint\b/.test(s.media.mediaText)) { undo.push([s.media, s.media.mediaText]); s.media.mediaText = 'all'; }
+        try { walk(s.cssRules); } catch (e) {}
+      });
+      var bar = el('div', { class: 'pka-vbar' }, '<b>Chỉ xem</b><span>' + NOTE + '</span><button type="button">Đóng</button>');
+      R.appendChild(bar); R.classList.add('pka-view'); window.scrollTo(0, 0);
+      bar.querySelector('button').onclick = function () {
+        undo.forEach(function (x) { x[0].mediaText = x[1]; }); bar.remove(); R.classList.remove('pka-view');
+        window.dispatchEvent(new Event('afterprint')); window.scrollTo(0, y);
+      };
+    };
+    view.pkFree = true; window.print = view;   /* chỉ xem trên màn hình: không hỏi mật khẩu */
+  }
+
   /* =================== start =================== */
+  /* 🎬 Video mẫu: trang cấp độ kids/<cấp độ>/ (mọi chủ đề) và trang chủ của bé (chủ đề của Day đang học) */
+  function media() {
+    var KIDS = BASE + '../kids/', lv = /\/kids\/([a-z-]+)\/(?:index\.html)?$/.exec(location.pathname), dy = A && /\/(?:grf-)?([a-z]+(?:-[a-z]+)*-[abc])-day(\d+)\//.exec(A.root || '');
+    if (!lv && !(dy && norm(location.href) === A.root)) return;
+    var go = function () {
+      if (lv) PKMedia(KIDS, lv[1], 0, document.querySelector('.days'));
+      else { var h = document.querySelector('.pka-home'); PKMedia(KIDS, dy[1], +dy[2], h ? h.nextSibling : null); }
+    };
+    if (dy && !lv) return deckData().then(function (D) { if (!(D && D.dirs[A.root.split('/').slice(-2)[0]])) load(); });   /* GRF: video đúng cấp đã có trong thẻ poster / slide */
+    load();
+    function load() {
+      if (window.PKMedia) return go();
+      var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=2'; sc.onload = go; document.head.appendChild(sc);
+    }
+  }
+  /* giáo viên vào từ cổng giáo viên (đăng nhập ở giaovien/ trong tab này): không có đường sang trang chủ, All levels, Kids exercises, Teaching Map chung
+     – giáo viên chỉ đi theo lesson plan của lớp mình; vẫn giữ nút Teachers để quay về cổng giáo viên */
+  function portalOnly() {
+    var on = false; try { on = !!SS.getItem('pk-portal'); } catch (e) {}
+    if (!on || isOffice() || A) return;
+    var root = new URL('../', BASE).href, bad = [root, root + 'index.html', root + 'kids/', root + 'kids/index.html', root + 'lesson-plan/', root + 'lesson-plan/index.html'];
+    watchDom(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+        if (a.__pkaP) return; var u; try { u = new URL(a.getAttribute('href'), location.href).href.split('#')[0]; } catch (e) { return; }
+        var lvl = /\/kids\/[a-z-]+\/(?:index\.html)?$/.test(u) && /\/lesson-plan\//.test(location.pathname);
+        if (bad.indexOf(u) < 0 && !lvl) return;
+        a.__pkaP = 1;
+        if (a.querySelector('img')) a.removeAttribute('href'); else a.style.setProperty('display', 'none', 'important');
+      });
+    });
+  }
+  /* link Drive / Google Docs: mở chế độ xem trước (/preview) – không có nút tải, không mở được bản chỉnh sửa.
+     Riêng web giáo viên giữ link file phiếu nhận xét để cô nhập (docs.google.com). */
+  function drivePreview() {
+    var gv = /\/giaovien\//.test(location.pathname);
+    watchDom(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('a[href*="drive.google.com"], a[href*="docs.google.com"], a[href*="drive.usercontent.google.com"]'), function (a) {
+        if (a.__pkaD) return; a.__pkaD = 1;
+        var h = a.getAttribute('href'), m;
+        if ((m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(h)) || (m = /[?&]id=([\w-]+)/.exec(h)) && /drive/.test(h)) { a.href = 'https://drive.google.com/file/d/' + m[1] + '/preview'; a.removeAttribute('download'); }
+        else if (!gv && (m = /docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]+)/.exec(h))) a.href = 'https://docs.google.com/' + m[1] + '/d/' + m[2] + '/preview';
+      });
+    });
+  }
   function start() {
+    try { teachMode(); } catch (e) {}
+    try { swapBunny(); } catch (e) {}
+    try { drivePreview(); } catch (e) {}
+    try { portalOnly(); } catch (e) {}
+    setTimeout(function () { try { media(); } catch (e) {} try { hubDeck(); } catch (e) {} }, 0);
     addCss();
+    watchDom(pdfLinks);
+    if (/\/(lesson-plan|peekaboolessonplan)\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
+    /* bài giao cho tên cô tự nhập: tên đã lưu trên máy không có trong danh sách thì hỏi lại */
+    if (A && A.w && A.only && student && A.w.indexOf(student.name) < 0) student = null;
     if (A) {
+      document.documentElement.classList.add('pka-hw');   /* bài được giao: không có nút về trang chủ */
       if (lessonLinks().length && norm(location.href) === A.root) {
         A.list = lessonLinks().map(function (l) { return { p: norm(l.url), n: l.label }; });
         put(SS, 'pka-assign', A);
       }
       studentBar();
       paintProg();
-      if (!student) askName(function () { var w = document.querySelector('.pka-who'); if (w) w.textContent = student.name + ' (' + student.nick + ')'; });
+      myRecord();
+      var isHome = norm(location.href) === A.root && lessonLinks().length;
+      if (!nameOk()) askName(named);
+      else fillName();
+      if (isHome) kidHome();
       watch();
       flush();
       hidePrint();
+      viet();
     } else if (!isTeacher()) {
       hidePrint();
+      backHome();
       if (!document.querySelector('.pka-gv')) {
         var k = el('button', { type: 'button', class: 'pka-gv', title: 'Chế độ giáo viên', 'aria-label': 'Chế độ giáo viên' }, '🔑');
         k.onclick = loginDialog;
@@ -537,7 +1234,11 @@
       b.onclick = teacherDialog;
       var o = el('button', { type: 'button', class: 'pka-out2', title: 'Thoát chế độ giáo viên (về chế độ học sinh)' }, '🔒 Thoát GV');
       o.onclick = logout;
-      bar.appendChild(b); bar.appendChild(o);
+      if (isOffice()) {
+        o.textContent = '🔒 Thoát VP';
+        if (!LP) { officePrint(); if (!EXAM) bar.appendChild(b); }   /* trang lesson plan: không giao bài, không in */
+      } else teacherView();
+      bar.appendChild(o);
       document.body.appendChild(bar);
       var show = function () { b.style.display = (assignable() || hubMode()) ? '' : 'none'; };
       show(); setTimeout(show, 800); setTimeout(show, 2500);
@@ -545,5 +1246,6 @@
       flush();
     }
   }
+  if (window === window.top && !window.PKBack) { var bk = document.createElement('script'); bk.src = BASE + 'back.js?v=1'; document.head.appendChild(bk); }   /* nút ← quay lại */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
