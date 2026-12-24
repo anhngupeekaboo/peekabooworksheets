@@ -656,6 +656,9 @@ function doPost(e) {
   if (d.type === 'gy_tv') return json_(gyTv_(d));
   if (d.type === 'gy_gv') return json_(gyGv_(d));
   if (d.type === 'gy_nhan') return json_(gyNhan_(d));
+  if (d.type === 'mt') return json_(mt_(d));
+  if (d.type === 'mt_luu') return json_(mtLuu_(d));
+  if (d.type === 'mt_nhan') return json_(mtNhan_(d));
   if (d.type === 'vd') return json_(vh_(d));
   if (d.type === 'vd_luu') return json_(vhLuu_(d));
   if (d.type === 'vd_xoa') return json_(vhXoa_(d));
@@ -2218,6 +2221,43 @@ function gyNhan_(d) {
     var sh = gyTab_(GYG_TAB), rows = ddRows_(sh, GYG_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.id)) i = j; });
     if (i < 0 || rows[i][3] !== me) return { ok: false, error: 'Không tìm thấy góp ý này.' };
     var r = rows[i]; r[9] = r[9] || pdLuc_(); if (d.tl) r[10] = clean_(d.tl, 800); ddPut_(sh, i, r); return { ok: true, gy: gyBao_(me, false) };
+  });
+}
+/* ===== Điểm Mock test (office/mock.js) =====
+   Tab "📝 Mock test": mỗi lớp 1 dòng, cột H giữ điểm từng bé (JSON). Giáo viên gửi lại điểm thì phần đã nhận được xoá để hai bên nhận lại. */
+var MT_TAB = '📝 Mock test', MT_HEAD = ['Lớp', 'Giáo viên', 'Gửi lúc', 'Số câu tối đa', 'Văn phòng nhận', 'Người nhận', 'Quản lý nhận', 'Điểm (đừng sửa tay)'];
+function mtDs_(gv, all) {
+  return ddRows_(gyTab_(MT_TAB), MT_HEAD).filter(function (r) { return r[0] && (all || r[1] === gv); }).map(function (r) {
+    var hs = []; try { hs = JSON.parse(r[7]); } catch (e) {}
+    return { lop: r[0], gv: r[1], at: r[2], max: r[3].split('/').map(Number), hs: hs, vp: r[4] ? { at: r[4], ai: r[5] } : null, tong: r[6] ? { at: r[6] } : null };
+  });
+}
+function mt_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err }; var gv = clean_(d.gv, 60), all = !!CENTER_ROLES[gv];
+  if (d.lop) { var c = pdTim_(pdLich_().m, clean_(d.lop, 60)); if (!all && (!c || c.gv !== gv)) return { ok: false, error: 'Lớp này không có trong lịch dạy của cô.' }; return { ok: true, be: rosterOf_(clean_(d.lop, 60)).map(function (x) { return { t: titleVi_(x[0]), k: x[2] }; }) }; }
+  var nv = []; if (all) try { nv = rowsOf_(SpreadsheetApp.openById(DSHS_ID), 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); } catch (e) {}
+  return { ok: true, mt: mtDs_(gv, all), nv: nv };
+}
+function mtLuu_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err }; var gv = clean_(d.gv, 60), lop = clean_(d.lop, 60), c = pdTim_(pdLich_().m, lop);
+  if (!c || c.gv !== gv) return { ok: false, error: 'Lớp này không có trong lịch dạy của cô.' };
+  var max = (Array.isArray(d.max) ? d.max : []).slice(0, 2).map(Number); if (max.length !== 2 || max.some(function (x) { return !(x > 0 && x <= 200) || x % 1; })) return { ok: false, error: 'Số câu tối đa chưa đúng.' };
+  var sai = '', diem = function (v, m, t) { if (v == null || v === '') return null; if (!(v >= 0 && v <= m) || v % 1) sai = sai || t; return +v; };
+  var hs = (Array.isArray(d.hs) ? d.hs : []).slice(0, 40).map(function (h) { var t = clean_(h.t, 60); return { t: t, k: clean_(h.k, 30), ng: diem(h.ng, max[0], t), doc: diem(h.doc, max[1], t), gy: clean_(h.gy, 160), gc: clean_(h.gc, 300) }; }).filter(function (h) { return h.t; });
+  if (sai) return { ok: false, error: 'Điểm của ' + sai + ' lớn hơn số câu tối đa.' };
+  if (!hs.some(function (h) { return h.ng != null || h.doc != null; })) return { ok: false, error: 'Nhập điểm ít nhất 1 bé trước nhé.' };
+  return gyKhoa_(function () {
+    var sh = gyTab_(MT_TAB, MT_HEAD), i = -1; ddRows_(sh, MT_HEAD).forEach(function (r, j) { if (fbKey_(r[0]) === fbKey_(c.lop)) i = j; });
+    var row = [c.lop, gv, pdLuc_(), max.join('/'), '', '', '', JSON.stringify(hs)]; if (i < 0) ddAdd_(sh, [row]); else ddPut_(sh, i, row);
+    return { ok: true, mt: mtDs_(gv, false) };
+  });
+}
+function mtNhan_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err }; var qly = CENTER_ROLES[clean_(d.gv, 60)] === 'admin', ng = qly ? { ten: 'Tổng' } : nguoiSua_(d, SpreadsheetApp.openById(DSHS_ID)); if (ng.error) return { ok: false, error: 'Chọn tên người nhận trước nhé.' };
+  return gyKhoa_(function () {
+    var sh = gyTab_(MT_TAB, MT_HEAD), rows = ddRows_(sh, MT_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.lop)) i = j; }); if (i < 0) return { ok: false, error: 'Chưa thấy điểm của lớp này. Tải lại trang nhé.' };
+    if (rows[i][2] !== String(d.at)) return { ok: false, error: 'Giáo viên vừa gửi lại điểm. Tải lại trang để xem bản mới nhé.' };
+    var r = rows[i]; if (qly) r[6] = r[6] || pdLuc_(); else if (!r[4]) { r[4] = pdLuc_(); r[5] = ng.ten; } ddPut_(sh, i, r); return { ok: true, mt: mtDs_('', true) };
   });
 }
 /* ===== 🏆 Vinh danh học sinh =====

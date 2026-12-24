@@ -397,6 +397,26 @@ function partTable(ctx, title, sub, parts, T, color) {
   };
 }
 
+/** Kết quả Mock test: mỗi kĩ năng 1 thanh %, vạch mục tiêu 80%, tổng và gợi ý ôn tập */
+function mockBlock(ctx, m, T, color) {
+  return (s) => {
+    const st = Math.min(s, 1.2), pad = 16 * st, rh = 28 * st, size = 13.5 * st, lh = 1.35, box = m.tong == null ? 0 : 104 * st;
+    const L = (w) => m.gy ? layout(ctx, [{ runs: [{ t: 'Gợi ý: ' + m.gy }] }], w - pad * 2 - box, size, lh) : null;
+    const measure = (w) => { const l = L(w); return { h: pad * 2 + 34 * st + m.rows.length * rh + (l ? l.h + 6 * st : 0) }; };
+    return { measure, draw: (x, y, w, h) => {
+      const l = L(w); card(ctx, x, y, w, h, T, color); titlePill(ctx, x + pad, y + pad - 2 * st, 'MOCK TEST', 'Kết quả bài thi thử · mục tiêu 80% mỗi kĩ năng', color, 'star', T, st);
+      let ty = y + pad + 34 * st + Math.max(0, h - measure(w).h) / 2; const tx = x + pad, bx = tx + 142 * st, bw = w - pad * 2 - box - 142 * st - 58 * st - (box ? 14 * st : 0);
+      if (box) { const g = m.tong >= 80, bh = Math.min(76 * st, h - pad * 2), by = y + (h - bh) / 2; rrect(ctx, x + w - pad - box, by, box, bh, 14 * st); ctx.fillStyle = g ? '#DDF3E6' : '#FFEBD9'; ctx.fill(); ctx.fillStyle = g ? '#0B6B3A' : '#9A3A05'; ctx.textAlign = 'center'; font(ctx, 12.5 * st, 700); ctx.fillText('Tổng', x + w - pad - box / 2, by + bh * .32); font(ctx, 28 * st, 800, HEADF); ctx.fillText(m.tong + '%', x + w - pad - box / 2, by + bh * .75); ctx.textAlign = 'left'; }
+      m.rows.forEach((r) => {
+        const cy = ty + rh / 2, g = r[3] >= 80; font(ctx, 15 * st, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText(r[0], tx, cy + 5 * st); font(ctx, 13.5 * st, 700); ctx.fillText(r[1] + '/' + r[2] + ' câu', tx + 54 * st, cy + 5 * st);
+        rrect(ctx, bx, cy - 6 * st, bw, 12 * st, 6 * st); ctx.fillStyle = T.chip; ctx.fill(); if (r[3]) { rrect(ctx, bx, cy - 6 * st, Math.max(12 * st, bw * r[3] / 100), 12 * st, 6 * st); ctx.fillStyle = g ? '#2F9E5B' : '#F08A24'; ctx.fill(); }
+        ctx.fillStyle = T.ink; ctx.fillRect(bx + bw * .8, cy - 10 * st, 2, 20 * st); font(ctx, 16 * st, 800, HEADF); ctx.fillStyle = g ? '#0B6B3A' : '#9A3A05'; ctx.fillText(r[3] + '%', bx + bw + 10 * st, cy + 5.5 * st); ty += rh;
+      });
+      if (l) drawLines(ctx, l, tx, ty + 6 * st, w - pad * 2 - box, size, lh, T.ink, T.deep);
+    } };
+  };
+}
+
 function footerText(stu, c) {
   const who = [stu.nickname, stu.name].filter(Boolean).join(' – ');
   return `Peekaboo English Center${c.class ? ' · ' + c.class : ''}${who ? ' · Phiếu của ' + who : ''}`;
@@ -492,6 +512,7 @@ export function drawOne(ctx, data, T, imgs) {
   const rows = [];
   const PT = { worksheets: ['WORKSHEETS', 'Kết quả bài tập theo tuần'], workbook: ['WORKBOOK', 'Kết quả theo tuần'], shadowing: ['SHADOWING', 'Điểm lồng tiếng'] };
   ['worksheets', 'workbook', 'shadowing'].forEach((k, i) => { if (parts[k]) rows.push({ items: [{ w: CW, mk: partTable(ctx, PT[k][0], PT[k][1], parts[k], T, T.sec[i === 0 ? 0 : i === 1 ? 1 : 3]) }] }); });
+  if (st.mock) rows.push({ items: [{ w: CW, mk: mockBlock(ctx, st.mock, T, T.sec[3]) }] });
   if (checkRows.length) rows.push({ items: [{ w: CW, mk: checklist(ctx, checkRows, T) }] });
   if (st.presentation) rows.push({ items: [{ w: CW, mk: textBlock(ctx, { title: 'PRESENTATION', sub: 'Nhận xét phần thuyết trình', color: T.sec[2], icon: 'mic', paras: feedbackParas(st.presentation), T, size: 13.5 }) }] });
   if (st.feedback) rows.push({ items: [{ w: CW, mk: textBlock(ctx, { title: 'TEACHER’S FEEDBACK', sub: 'Nhận xét chung của giáo viên', color: T.sec[3], icon: 'chat', paras: feedbackParas(st.feedback), T, size: 13.5 }) }] });

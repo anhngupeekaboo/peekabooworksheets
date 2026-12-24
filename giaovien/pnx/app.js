@@ -1,7 +1,7 @@
 // Phiếu nhận xét hằng tháng trên cổng giáo viên.
 // Nội dung học lấy sẵn từ templates.json (theo level + chủ đề), Worksheets lấy từ sheet THỐNG KÊ,
 // giáo viên ghi nhận xét, bấm Lưu (về tab "📝 Phiếu nhận xét"), xuất PDF bằng bản vẽ của Report Card Designer.
-import { renderPage } from './render.js?v=2';
+import { renderPage } from './render.js?v=3';
 import { makePdf } from './pdfwriter.js';
 
 const EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -203,7 +203,7 @@ function draw() {
       box.append(el('label', {}, ['Worksheets by week']), el('div', { class: 'wk' }, D.weeks.map((w, k) => bind(s.ws, k, 'input', w.replace(/\s*\(.*\)/, '')))));
       const ab = ddBox(s); if (ab) box.append(ab);
       FIELDS.filter(([k]) => !(ab && k === 'attendance')).forEach(([k, lab, kind]) => box.append(bind(s, k, kind, lab, kind === 'textarea' ? 3 : 0)));
-      box.append(bind(s, 'video', 'textarea', 'Video trả bài', 2)); const vn = vidNote(s); if (vn) box.append(vn);
+      box.append(mtBox(s)); box.append(bind(s, 'video', 'textarea', 'Video trả bài', 2)); const vn = vidNote(s); if (vn) box.append(vn);
       box.append(histBox(s));
     }
     list.append(box);
@@ -212,6 +212,21 @@ function draw() {
   const who = $('who'); who.textContent = '';
   D.students.forEach((s, i) => who.append(el('option', { value: i, textContent: (i + 1) + '. ' + ([s.nickname, s.name].filter(Boolean).join(' – ') || 'New student') })));
   who.value = cur;
+}
+
+/* ---------- điểm Mock test: dùng chung bảng điểm với ô lớp (office/mock.js), phiếu tự hiện %, tổng và gợi ý ---------- */
+function mtCua(s) {
+  const r = window.PKMT && PKMT.cua(LOP), h = r && r.hs.find((x) => vnKey(x.t) === vnKey(s.name) || (x.k && vnKey(x.k) === vnKey(s.nickname)));
+  if (!h || (h.ng == null && h.doc == null)) return null;
+  const a = PKMT.pt(h.ng, r.max[0]), b = PKMT.pt(h.doc, r.max[1]);
+  return { rows: [['Nghe', h.ng, r.max[0], a], ['Đọc', h.doc, r.max[1], b]].filter((x) => x[1] != null), tong: PKMT.tong(a, b), gy: h.gy || '' };
+}
+function mtBox(s) {
+  const c = { lop: LOP, level: LEVEL, days: DAYS, buoi: BUOI }, m = mtCua(s), co = window.PKMT && (PKMT.cua(LOP) || PKC.mocks(c).some((n) => n <= BUOI));
+  if (!co || (office && !PKMT.cua(LOP))) return '';
+  const b = el('button', { type: 'button', class: 'btn sm', textContent: office ? 'Xem điểm cả lớp' : PKMT.cua(LOP) ? 'Xem hoặc sửa điểm' : 'Ghi điểm Mock test', on: { click: () => (office ? PKMT.xem(PKMT.cua(LOP)) : PKMT.nhap(c, PKMT.cua(LOP))) } });
+  return el('div', { class: 'dd' }, [el('div', { class: 'ddh' }, [el('b', { textContent: 'Mock test' })].concat(m && m.tong != null ? [el('strong', { textContent: 'Tổng ' + m.tong + '%' })] : [])),
+    el('p', { textContent: m ? m.rows.map((x) => x[0] + ' ' + x[1] + '/' + x[2] + ' (' + x[3] + '%)').join(' · ') + (m.gy ? '. Gợi ý: ' + m.gy : '') : 'Bé chưa có điểm Mock test.' }), b]);
 }
 
 /* ---------- lịch sử học tập: phiếu các tháng trước của bé, ở mọi lớp và mọi giáo viên ---------- */
@@ -287,7 +302,7 @@ function cardData(s) {
   return {
     common: { class: c.class, topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
     content: contentBox(c),
-    student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', shadowing: sh, presentation: s.presentation, feedback: fb,
+    student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: mtCua(s), shadowing: sh, presentation: s.presentation, feedback: fb,
       parts: { worksheets: D.weeks.map((w, i) => ({ label: w.replace(/\s*\(.*\)/, ''), value: s.ws[i] || '' })) } },
   };
 }
@@ -320,4 +335,5 @@ const safe = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').r
 $('pdf1').addEventListener('click', () => { const s = D.students[cur]; pdf([s], safe(LOP + '_' + thang + '_' + (s.nickname || s.name || 'be'))); });
 $('pdfall').addEventListener('click', () => pdf(D.students, safe(LOP + '_' + thang + '_ca-lop')));
 
+if (window.PKMT) { PKMT.init(EP, cred[0], cred[1], { vp: !!office }); PKMT.khi(() => { if (D) { draw(); preview(); } }); }
 load();

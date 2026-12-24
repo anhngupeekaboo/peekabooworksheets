@@ -165,7 +165,7 @@
     function pickDate(v) { date.value = v; paint(); box1.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     var h1 = el('h2', { class: 'pd-h' }), box1 = el('div');
     var h3 = el('h2', { class: 'pd-h', style: 'font-size:22px;margin-top:20px' }), box3 = el('div');
-    PKPnx(EP, u, p); home.append(tiles, tiles2, el('div', { class: 'pd-hrow' }, [h1, el('label', { class: 'pd-m' }, ['📅 Xem ngày khác ', date])]), box1, h3, box3);
+    PKPnx(EP, u, p); home.append(tiles, tiles2, PKMT.hop(), el('div', { class: 'pd-hrow' }, [h1, el('label', { class: 'pd-m' }, ['📅 Xem ngày khác ', date])]), box1, h3, box3);
 
     function bar(c) {
       var total = (window.PKC && PKC.total(c)) || 24, pct = Math.min(100, Math.round(100 * (c.buoi || 0) / total));
