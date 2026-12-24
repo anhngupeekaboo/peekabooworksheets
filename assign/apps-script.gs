@@ -1011,11 +1011,11 @@ function pdDm_(d) { return +String(d).slice(8, 10) + '/' + +String(d).slice(5, 7
 
 /* từ Lịch dạy: m = { khoá lớp: { lop, gv, b: [[ngày, buổi]…] } } (40 ngày qua đến hôm nay), test = buổi test speaking sắp tới + chủ đề, sl = các buổi PHỤ ĐẠO */
 function pdLich_() {
-  var cache = CacheService.getScriptCache(), hit = cache.get('pdlich1'); if (hit) return JSON.parse(hit);
+  var cache = CacheService.getScriptCache(), hit = cache.get('pdlich2'); if (hit) return JSON.parse(hit);
   var nay = ymd_(new Date()), tu = lcAdd(nay, -40), den = lcAdd(nay, PD_TRUOC + 7), o = { m: {}, test: {}, sl: [] }, dem = {};
   lichCells_(lichTabs_(SpreadsheetApp.openById(SCHED_ID), tu, den), tu, den).forEach(function (c) {
     var p = lcParse(c.t), gio = String(c.gio).slice(0, 5);
-    if (p.k === 'pd') { var g = teacherOf_(p.gv) || titleVi_(p.gv); o.sl.push({ s: c.d + '|' + gio + '|' + g, d: c.d, gio: gio, gv: g, off: p.off ? p.why || 'Nghỉ' : '' }); return; }
+    if (p.k === 'pd') { var g = teacherOf_(p.gv) || titleVi_(p.gv); o.sl.push({ s: c.d + '|' + gio + '|' + g, d: c.d, gio: gio, gv: g, p: String(c.p || '').trim(), off: p.off ? p.why || 'Nghỉ' : '' }); return; }
     if (p.k !== 'lop' || p.off) return;
     var k = fbKey_(p.ten), x = o.m[k] || (o.m[k] = { lop: p.ten, gv: '', b: [] }), gv = teacherOf_(p.gv);
     if (gv) { dem[k] = dem[k] || {}; dem[k][gv] = (dem[k][gv] || 0) + 1; }
@@ -1024,7 +1024,7 @@ function pdLich_() {
   });
   Object.keys(dem).forEach(function (k) { o.m[k].gv = Object.keys(dem[k]).sort(function (a, b) { return dem[k][b] - dem[k][a]; })[0]; });
   o.sl.sort(function (a, b) { return a.s < b.s ? -1 : 1; });
-  try { cache.put('pdlich1', JSON.stringify(o), 600); } catch (e) {}
+  try { cache.put('pdlich2', JSON.stringify(o), 600); } catch (e) {}
   return o;
 }
 function pdTim_(m, lop) { var k = fbKey_(lop); return m[k] || m[k.replace(/^GRF/, '')] || m['GRF' + k] || null; }
@@ -1266,7 +1266,8 @@ function phTinh_(rows, ten) {
   return o;
 }
 function phXem_(L, b, rows) {
-  var o = phTinh_(rows, b.ten), c = pdTim_(L.test, b.lop), ra = function (x) { var r = x.r; return { s: pdSlot_(r), d: r[PD.ngay], gio: r[PD.gio], gv: r[PD.gvpd], vang: r[PD.vang], doi: !!x.doi }; }, xep = function (x, y) { return x.d < y.d ? -1 : 1; };
+  var o = phTinh_(rows, b.ten), c = pdTim_(L.test, b.lop), ph = {}, ra = function (x) { var r = x.r; return { s: pdSlot_(r), p: ph[pdSlot_(r)] || '', d: r[PD.ngay], gio: r[PD.gio], gv: r[PD.gvpd], vang: r[PD.vang], doi: !!x.doi }; }, xep = function (x, y) { return x.d < y.d ? -1 : 1; };
+  L.sl.forEach(function (s) { ph[s.s] = s.p; });   /* phòng lấy từ Lịch dạy lúc xem, nên đổi phòng trên lịch thì vé đổi theo */
   return { ok: true, be: { n: b.given, k: b.nick, lop: b.lop }, test: c, max: o.max, cho: o.cho.map(function (x) { return x.r[PD.vang]; }), toi: o.toi.map(ra).sort(xep), xong: o.xong.map(ra).sort(xep), ngay: phNgay_(L) };
 }
 function phInfo_(d) {
@@ -3219,7 +3220,7 @@ function lichWrite_(tabs, ch) {
       if (x.p2 !== x.p) { t.sh.getRange(x.r + 1, c + 1).setValue(x.p2); t.v[x.r][c] = x.p2; }
     });
   });
-  SpreadsheetApp.flush(); CacheService.getScriptCache().removeAll(['classes', 'khaigiang', 'pdlich1']);
+  SpreadsheetApp.flush(); CacheService.getScriptCache().removeAll(['classes', 'khaigiang', 'pdlich2']);
   return '';
 }
 function lichRole_(d) { var err = auth_(d); if (err) return err; return CENTER_ROLES[clean_(d.gv, 60)] ? '' : 'Tài khoản này không sửa được lịch dạy.'; }
