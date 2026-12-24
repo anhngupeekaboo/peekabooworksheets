@@ -595,3 +595,105 @@ _ She [[doesn't know|does not know]] (không biết) the answer.
 > She thinks that English is easy.
 > We know the way to the station.
 > What do you think about this picture?
+// == n.4: ngữ pháp + từ vựng cùng buổi trong lesson plan; dùng các từ của buổi chưa gặp ở 3 bài trên
+== 1.4 Animals and body · Object pronouns
+? The dolphin is jumping! Can you see __? => *it / its / them :: Một con dolphin → it.
+? Kangaroos have got strong legs. I like __. => they / *them / it :: Kangaroos là số nhiều → them.
+? That shark is very big. Don't swim near __! => *it / he / them :: Một con shark → it.
+? Whales are the biggest animals in the sea. We saw __ from the boat. => it / *them / they :: Whales là số nhiều → them.
+? Grandpa has got a white moustache. I love __! => them / *it / he :: a moustache → it.
+? My neck hurts. Can you help __, Mum? => I / my / *me :: Sau động từ help dùng me.
+? My brother has got a bad back. The nurse is helping __. => *him / he / his :: my brother → him.
+? Your teeth are dirty! Clean __ now, please. => it / they / *them :: teeth là số nhiều của tooth → them.
+== 2.4 Clothes and family · Past simple
+? My uncle __ a new helmet for his bike last week. => buys / *bought / buyed :: last week; buy → bought.
+? __ your swimsuit in the bag yesterday? => Were / Did / *Was :: your swimsuit = it → Was.
+? Their daughter __ a pretty scarf to school yesterday. => *wore / wears / weared :: wear → wore.
+? Mrs Hill's son __ very tired last night. => were / *was / is :: son = he → was.
+? The grown-ups __ in the garden, but the children were in the house. => *were / was / are :: grown-ups là số nhiều → were.
+? My aunt __ me a new sweater for my birthday. => gives / gived / *gave :: give → gave.
+? My boots __ dirty, so I cleaned them. => was / *were / did :: boots là số nhiều → were.
+? My parents __ my cousins at the station on Sunday. => *saw / seed / sees :: see → saw.
+== 5.4 like, love and help + to + verb
+? My little brother likes __ funny songs. => sing / *to sing / sang :: like + to V.
+? I love __ stories before bed. => *to read / read / reads :: love + to V.
+? Can you help me __ my kitten? => finding / found / *to find :: help somebody + to V.
+? They'd love __ a film with us. => *to watch / watch / watched :: would love + to V.
+? We started __ English last year. => learn / *to learn / learned :: start + to V.
+? Dad is helping my sister __ her bike. => *to ride / rides / rode :: help somebody + to V.
+== 9.4 School and places · Shall I …? can, could
+? Your homework is difficult. __ help you? => *Shall I / Do I / Am I :: Đề nghị giúp → Shall I …?
+? There's a mistake in this word. – Shall I __ the right word? => writing / *write / to write :: Shall I + V nguyên mẫu.
+? This is our school website. You __ see our class photos on it. => couldn't / *can / shall :: Khả năng ở hiện tại → can.
+? Uncle Bill had to go to hospital last week, so he __ play football with us. => *couldn't / can't / can :: last week, quá khứ → couldn't.
+? We need some milk. __ I go to the supermarket? => Did / Am / *Shall :: Đề nghị giúp → Shall I …?
+? It's very hot today! Shall __ go to the swimming pool? => you / *we / they :: Rủ cùng đi → Shall we …?
+? There were a lot of cars in the town centre, so we __ drive fast. => can't / can / *couldn't :: were, quá khứ → couldn't.
+? It was very quiet in the classroom. I __ hear a clock! => *could / can / shall :: was, quá khứ → could.
+== 10.4 Positions and time · Adverbs of frequency
+? My bedroom is upstairs. I __ upstairs at night. => sleep always / *always sleep / am always sleep :: always đứng trước động từ thường.
+? The kitchen is downstairs. Mum __ downstairs in the morning. => *is usually / usually is / usually be :: usually đứng sau be.
+? It's very cold outside in winter, so we __ our lunch outside. => always eat / *never eat / eat never :: Trời lạnh nên không bao giờ ăn ngoài trời.
+? It's raining. We __ inside when it rains. => play often / are often play / *often play :: often đứng trước động từ thường.
+? Our cat likes sitting on the chair below the window. It __ there. => *is often / often is / is never :: often đứng sau be.
+? There's a clock above the door. I __ at it in lessons. => look sometimes / *sometimes look / am sometimes look :: sometimes đứng trước động từ thường.
+? The school is straight on from our house. We __ late! => never are / are always / *are never :: Trường gần nên không bao giờ trễ; never đứng sau be.
+? Yesterday Dad went to work by bus, but he __ his car. => *usually drives / drives usually / is usually drive :: usually đứng trước động từ thường.
+== 11.4 Daily and leisure activities · Adverbs of manner
+? I got up late, so I got dressed __. => quick / *quickly / quicker :: Bổ nghĩa cho got dressed → quickly.
+? The baby is sleeping. Please listen to music __. => *quietly / quiet / loudly :: Em bé đang ngủ → quietly.
+? He washed the dishes __ and he didn't break any plates. => careful / badly / *carefully :: Không làm vỡ đĩa → carefully.
+? Grandpa walks the dog __ in the park because it is very old. => slow / *slowly / slowness :: Bổ nghĩa cho walks → slowly.
+? We had a picnic by the lake and the children played __. => happy / happyly / *happily :: happy đổi y thành i rồi thêm ly.
+? Lily is reading a comic. She is laughing __! => *loudly / loud / louder :: Bổ nghĩa cho laughing → loudly.
+? Dad sent the email __ because he had to go to work. => quick / *quickly / quicker :: Bổ nghĩa cho sent → quickly.
+? We went shopping and Mum drove home __ because it was dark. => careful / *carefully / care :: Bổ nghĩa cho drove → carefully.
+? We watched a film at the party. The actors sang __! => beautiful / badly / *beautifully :: Khen hát hay → beautifully.
+? The bus was coming, so we ran __. => fastly / *fast / faster :: fast không thêm ly.
+? I didn't sleep __ last night, so I want to go to bed now. => good / *well / goodly :: good → well.
+? We played hide-and-seek and Tom was in the garden. He sat very __. => *quietly / loudly / quiet :: Đang trốn → ngồi thật im.
+== 12.4 Activities and work · Adverbs of degree
+? The little rabbit can hop very __. => a lot / too / *well :: very + trạng từ → very well.
+? I like skipping __. I do it every day! => very / *a lot / too :: Sau động từ like dùng a lot.
+? I can't throw this ball. It's __ heavy. => *too / a lot / most :: Nặng quá nên không ném được → too.
+? The dentist is __ kind. I like her. => much / a lot / *very :: very + tính từ.
+? The film star works __. She makes four films every year. => very / *a lot / too :: Sau động từ works dùng a lot.
+? Which job do you like __: cook, farmer or driver? => much / too / *most :: Chọn trong nhiều nghề → most.
+? The pirate was __ tired, so he slept for only ten minutes. => a lot / *a little / most :: Chỉ ngủ mười phút → hơi mệt.
+? This tree is __ tall to climb. It's dangerous! => very / a lot / *too :: too … to: quá cao nên không trèo được.
+== 17.4 Nature · What's the weather like?
+? What's the weather __ in the countryside today? => *like / likes / look :: What's the weather like?
+? It's __ in the forest. The leaves are moving! => *windy / hot / sunny :: Lá cây lay động → windy.
+? It's always hot and __ in the jungle, so the trees are green and tall. => snowing / *wet / snowy :: Rừng nhiệt đới nóng và ẩm.
+? It's __ on the mountain. Everything is white! => raining / sunny / *snowing :: Mọi thứ trắng xoá → snowing.
+? The grass is wet because it __ last night. => *rained / rains / raining :: last night → rained.
+? It was __ yesterday, so the cows stood under a tree in the field. => snowing / *hot and sunny / like :: Bò đứng dưới bóng cây vì nắng nóng.
+? We can't see the moon or the stars tonight. It's __. => sunny / *cloudy / hot :: Nhiều mây nên không thấy trăng sao.
+? What was the weather like at the lake? – It __ sunny. => is / were / *was :: Hỏi was → trả lời was.
+== 18.4 Weather and daily language · What's the matter?
+? It's cloudy and cold today, and I've got a __. => rainbow / *cough / snow :: Vấn đề sức khỏe → a cough.
+? It was very __ and Dad lost his hat. Now his ears hurt. => sunny / hot / *windy :: Gió thổi bay mũ → windy.
+? We played in the snow for two hours. Now I've got a __. => *cold / sunny / snow :: Chơi tuyết lâu nên bị cảm lạnh.
+? It was very sunny and I didn't wear a hat. Now I've got a __. => rainbow / *headache / cloud :: Đi nắng không đội mũ → headache.
+? __, Doctor. Can you help me? I've got a temperature. => *Excuse me / Well done / See you :: Muốn gọi ai đó một cách lịch sự → Excuse me.
+? You took all your medicine today. __! => Excuse me / *Well done / What's the matter :: Khen → Well done!
+? I feel better now. Goodbye, Doctor! – __! => Well done / Excuse me / *See you :: Chào tạm biệt → See you!
+? Look, there's a rainbow! – I can't see it. My eyes __. => hurts / *hurt / hurting :: My eyes là số nhiều → hurt.
+== 19.4 Feelings and describing · How about …?
+? I'm bored. – How about __ a comic? => read / to read / *reading :: How about + V-ing.
+? My hair is too long and curly. – What about __ it? => *cutting / cut / to cut :: What about + V-ing.
+? This cat is very thin. – How about __ it some food? => give / *giving / gives :: How about + V-ing.
+? This box is heavy, and Dad is very strong. – What about __ him for help? => ask / to ask / *asking :: What about + V-ing.
+? Which kitten do you want? – __ the clever one? => How / *How about / What :: How about + danh từ.
+? I'm afraid of the dark. – Be brave! How about __ a small light on? => turn / *turning / turned :: How about + V-ing.
+? I'm tired and hungry. – __ having a sandwich? => What's / How / *What about :: What about + V-ing.
+? You're excited! How about __ your friends about the party? => *telling / tell / to tell :: How about + V-ing.
+== 20.4 Adjectives, adverbs and when
+? When a road is dangerous, my dad always __ slowly. => drove / drive / *drives :: Thói quen, chủ ngữ my dad → drives.
+? When the maths question is difficult, I __ my teacher. => asked / *ask / asking :: Thói quen → hiện tại đơn.
+? When the homework was easy, he finished it __. => slowly / quick / *quickly :: Bài dễ nên làm xong nhanh → quickly.
+? When the film was exciting, we __ very loudly. => shout / *shouted / shouting :: was, quá khứ → shouted.
+? When my mum is busy, I __ help her. => *often / am often / often am :: often đứng trước động từ help.
+? When the famous singer came to our town, a hundred people __ to see her. => goes / go / *went :: came, quá khứ → went.
+? When Grandma was twenty-one, she __ dance very well. => can / *could / shall :: was, quá khứ → could.
+? When you ride your bike, ride it __. => careful / *carefully / care :: Bổ nghĩa cho ride → carefully.

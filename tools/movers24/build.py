@@ -30,6 +30,7 @@ def slug(w): return re.sub(r"[^a-z]+", '-', w.lower()).strip('-')
 def guess(t):
     """tranh cho một câu: danh từ hoặc động từ cụ thể xuất hiện đầu tiên trong danh sách WORD; người chỉ dùng khi câu không có gì khác"""
     t = ' ' + re.sub(r"[^a-z' ]", ' ', re.sub(r'<[^>]+>|→.*|\[\[([^\]|]+)[^\]]*\]\]', r' \1 ', t).lower()) + ' '
+    t = t.replace(' glasses of ', ' ')   # ly nước, không phải mắt kính
     t = re.sub(r' (red|yellow|blue|green|purple|black|brown|pink|white|orange) \w+', ' ', t)   # câu có màu: tranh khác màu sẽ gây hiểu nhầm
     hit = [(t.index(f' {w} ') + 1000 * (n in PEOPLE), n) for w, n in WORD.items() if f' {w} ' in t and pic(n)]
     return pic(min(hit)[1]) if hit else None
@@ -258,9 +259,9 @@ def part_page(src, day, n, total):
     return s[:i] + '\n' + NAV % nav + s[i:], t, test
 
 
-def hub(day, topic, voc, rows):
+def hub(day, topic, gr, voc, rows):
     s = P.hub(LV, str(day), topic, rows)
-    s = s.replace('<span class="y26">2026</span>', '<span class="y26">24 lessons</span>').replace('<p>Lộ trình 2026 · giáo trình Prepare</p>', f'<p>{e("Từ vựng: " + ", ".join(voc)) if voc else "Ngữ pháp và luyện đề Movers"}</p>')
+    s = s.replace('<span class="y26">2026</span>', '<span class="y26">24 lessons</span>').replace('<p>Lộ trình 2026 · giáo trình Prepare</p>', '<p><b>Ngữ pháp:</b> ' + e(' · '.join(gr)) + (f'<br><b>Từ vựng:</b> {e(" · ".join(voc))}' if voc else '') + '</p>')
     s = re.sub(r'theme/boo/(ket|read)\.png" alt=""></div>\n</div></header>', 'theme/boo/movers.png" alt=""></div>\n</div></header>', s)
     assert '2026' not in s.replace('prepare-2026', ''), day
     return s
@@ -269,12 +270,13 @@ def hub(day, topic, voc, rows):
 def main():
     V, SEC, GAME, NGHE = vocab(), P.parse(LV), games(), listening(); total = 0; audio(NGHE)
     assert set(GAME) == set(NGHE) == set(DAYS)
-    assert set(SEC) == {(str(d), k) for d in DAYS for k in (1, 2, 3)}, set(SEC) ^ {(str(d), k) for d in DAYS for k in (1, 2, 3)}
+    X4 = {d for d in DAYS if (str(d), 4) in SEC}   # bài thứ 4: ngữ pháp + từ vựng cùng buổi
+    assert set(SEC) == {(str(d), k) for d in DAYS for k in (1, 2, 3)} | {(str(d), 4) for d in X4}
     for day, (topic, gr, voc, parts) in DAYS.items():
         assert (day in V) == bool(voc), day
         out = os.path.join(ROOT, f'{SLUG}-day{day}')
         if os.path.isdir(out): shutil.rmtree(out)   # thư mục do chính script này sinh
-        N = 2 * (day in V) + 4 + len(parts); rows, n = [], 0
+        N = 2 * (day in V) + 4 + (day in X4) + len(parts); rows, n = [], 0
         def save(h):
             os.makedirs(os.path.join(out, f'bai-{n}')); open(os.path.join(out, f'bai-{n}', 'index.html'), 'w', encoding='utf-8').write(h)
         if day in V:
@@ -282,7 +284,7 @@ def main():
             save(P.ww_page(LV, str(day), n, N, title, 'flash', cards, len(cards))); rows.append((title, f'{len(cards)} thẻ', 'flash'))
             n += 1; bs = words_page(day, cards); title = 'Word games – ' + t
             save(g_page(day, n, N, title, 'Word games', 'pairs', 'Nối từ với tranh, giải ô chữ, xếp chữ cái, rồi chơi tìm từ ẩn.', bs)); rows.append((title, f'Trò chơi từ vựng · {count(bs)} câu', 'pairs'))
-        for k in (1, 2, 3):
+        for k in (1, 2, 3, 4)[:3 + (day in X4)]:
             n += 1; sec = SEC[(str(day), k)]; bs, tag = g_section(sec); d = DESC[tag]
             if k == 1: i = int(bs[0]['t'] == 'note'); bs[i:i] = GAME[day]; bs[-1]['h'] = '✏️ Luyện tập'; d = 'Đọc bảng ngữ pháp, chơi trò chơi rồi làm phần luyện tập.'
             save(g_page(day, n, N, sec['title'], tag, BOO[tag], d, bs)); rows.append((sec['title'], ('Trò chơi và ' + tag if k == 1 else tag) + f' · {count(bs)} câu', BOO[tag]))
@@ -294,7 +296,7 @@ def main():
             n += 1; h, t, test = part_page(src, day, n, N); save(h)
             if same.count(t) > 1: t += f' ({test})'   # hai bài cùng Part: thêm số đề để phân biệt
             rows.append((t, f'Luyện đề · {test}', 'listen' if 'Listening' in t else 'read'))
-        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(hub(day, topic, voc, rows)); total += n
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(hub(day, topic, gr, voc, rows)); total += n
     print(len(DAYS), 'Day ·', total, 'bài')
 
 
