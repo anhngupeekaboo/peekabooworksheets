@@ -77,12 +77,12 @@ if (!document.getElementById('dd-css')) document.head.append(el('style', { id: '
 const vidOf = (s) => (VID && VID[vnKey(s.name)]) || { f: 0, z: 0 };
 function fillVid(s) {
   const x = vidOf(s), n = x.f + x.z; if (!n || (s.video && s.video !== s.videoAuto)) return;
-  s.video = s.videoAuto = 'Con đã quay ' + n + ' video luyện tập trong tháng này. Peekaboo rất tự hào về con!';
+  s.video = s.videoAuto = 'Cô có nhận được video luyện tập của con. Cố gắng duy trì và phát huy con nhé!';   /* phiếu không ghi số lượng */
 }
 function vidNote(s) {
   if (!VID) return null; const x = vidOf(s), n = x.f + x.z;
   return el('p', { style: 'margin:6px 0 0;padding:8px 12px;border-radius:12px;font-weight:700;font-size:14.5px;' + (n ? 'background:#E3F5EA;color:#12512F' : 'background:#FFF1C9;color:#6B4700'),
-    textContent: n ? 'Đã ghi nhận ' + n + ' video (Facebook ' + x.f + ', Zalo ' + x.z + '). Cô có thể sửa.' : 'Chưa có video của bé trong tháng này. Nếu bé nộp riêng qua Zalo, cô điền vào ô trên giúp nhé.' });
+    textContent: n ? 'Đã ghi nhận ' + n + ' video (Facebook ' + x.f + ', Zalo ' + x.z + '). Số lượng chỉ cô thấy, không ghi vào phiếu.' : 'Chưa có video của bé trong tháng này. Nếu bé nộp riêng qua Zalo, cô điền vào ô trên giúp nhé.' });
 }
 
 /* 2 chế độ nhập: ① link Drive (cô ghi trên file Drive, web đọc về) ② nhập trực tiếp trên web */
