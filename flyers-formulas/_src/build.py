@@ -3,25 +3,34 @@ Usage: python3 build.py [out_dir] [print_html]"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from data import F
+from data import F, GROUPS
 from quiz import Q
 from exam import E
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 PRINT_OUT = sys.argv[2] if len(sys.argv) > 2 else None
-G = {"tense": ("Thì", "#d9480f", "#fff1e6"), "gram": ("Ngữ pháp", "#1f6feb", "#e8f0fe"),
+G = {"gram": ("Ngữ pháp", "#1f6feb", "#e8f0fe"),
      "vocab": ("Từ & cụm từ", "#7048e8", "#f0ebff")}
+SEC = {n: (title, group, where, pts) for n, title, group, where, pts in F}
 items = []
-for n, title, group, where, pts in F:
-    quiz = [line.split("|") for line in Q[n].split("\n")]
-    assert len(quiz) == 10 and all(len(x) == 4 and len(set(x[1:])) == 3 for x in quiz), n
-    part, ex_title, text = E[n]
-    gaps = re.findall(r"\[[^\]]+\]|\{[^}]+\}", text)
-    assert len(gaps) >= 5, n
-    items.append({"n": n, "t": title, "g": group, "u": where,
-                  "p": [{"p": a, "nt": b, "e": c, "x": d} for a, b, c, d in pts],
-                  "q": [{"q": x[0], "o": x[1:], "a": 0} for x in quiz],
-                  "c": {"part": part, "title": ex_title, "text": text, "n": len(gaps)}})
+for n in range(1, 14):
+    title, group, where, _ = SEC[n]
+    secs = [(n, "")]
+    if n in GROUPS:
+        title, where, secs = GROUPS[n]
+    pts, quiz, exams = [], [], []
+    for k, (s, head) in enumerate(secs):
+        for i, (a, b, c, d) in enumerate(SEC[s][3]):
+            pts.append({"h": head if i == 0 else "", "p": a, "nt": b, "e": c, "x": d})
+        rows = [line.split("|") for line in Q[s].split("\n")]
+        assert len(rows) == 10 and all(len(x) == 4 and len(set(x[1:])) == 3 for x in rows), s
+        quiz += [{"q": x[0], "o": x[1:], "a": 0, "s": k} for x in rows]
+        part, ex_title, text = E[s]
+        gaps = re.findall(r"\[[^\]]+\]|\{[^}]+\}", text)
+        assert len(gaps) >= 5, s
+        exams.append({"part": part, "title": ex_title, "text": text, "n": len(gaps)})
+    items.append({"n": n, "t": title, "g": group, "u": where, "p": pts, "q": quiz, "c": exams})
+assert sorted(s for i in range(1, 14) for s, _ in (GROUPS[i][2] if i in GROUPS else [(i, "")])) == sorted(SEC)
 DATA = json.dumps({"G": G, "F": items}, ensure_ascii=False)
 
 CSS = r"""
@@ -50,6 +59,7 @@ body{font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif
 .ck{width:22px;height:22px;flex:none;accent-color:#f5b301;display:none}.mix .ck{display:block}
 .ib{display:none;padding:0 12px 12px}.it.o .ib{display:block}
 .pat{border-left:4px solid #f5b301;background:#fffbea;border-radius:8px;padding:7px 10px;margin:6px 0;font-size:14px}
+.sh{font-weight:800;font-size:14px;margin:12px 0 4px;color:#1d2433}
 .pat .p{font-weight:800}.pat .nt{color:#4a5468;font-size:13px;margin-top:2px}.pat .e{color:#334;font-style:italic;font-size:13.5px;margin-top:3px}
 .pat .x{color:#c92a2a;font-size:13px;margin-top:3px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -84,10 +94,10 @@ const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>]/g,c=>
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 function render(){const L=$('#list');let h='';const nq=norm(q.trim());
  D.F.forEach(f=>{if(filt!=='all'&&f.g!==filt)return;
-  const txt=norm('f'+f.n+' '+f.t+' '+f.u+' '+f.p.map(p=>p.p+' '+p.nt+' '+p.e).join(' '));
+  const txt=norm('f'+f.n+' '+f.t+' '+f.u+' '+f.p.map(p=>p.h+' '+p.p+' '+p.nt+' '+p.e).join(' '));
   if(nq&&!txt.includes(nq))return;const g=G[f.g];
-  h+=`<div class="it" id="f${f.n}"><div class="ih" onclick="tog(${f.n},event)"><input type="checkbox" class="ck" ${sel.has(f.n)?'checked':''} onclick="pick(${f.n},this,event)"><span class="n" style="background:${g[1]}">F${f.n}</span><span class="ttl">${esc(f.t)}</span><span class="chip" style="color:${g[1]};background:${g[2]}">${g[0]}</span><span class="ar">▸</span></div><div class="ib"><div class="u" style="margin-bottom:4px">📍 ${esc(f.u)}</div>`+
-  f.p.map(p=>`<div class="pat"><div class="p">${esc(p.p)}</div>${p.nt?`<div class="nt">${esc(p.nt)}</div>`:''}${p.e?`<div class="e">${esc(p.e)}</div>`:''}${p.x?`<div class="x">⚠ ${esc(p.x)}</div>`:''}</div>`).join('')+
+  h+=`<div class="it" id="f${f.n}"><div class="ih" onclick="tog(${f.n},event)"><input type="checkbox" class="ck" ${sel.has(f.n)?'checked':''} onclick="pick(${f.n},this,event)"><span class="n" style="background:${g[1]}">${lb(f.n)}</span><span class="ttl">${esc(f.t)}</span><span class="chip" style="color:${g[1]};background:${g[2]}">${g[0]}</span><span class="ar">▸</span></div><div class="ib"><div class="u" style="margin-bottom:4px">📍 ${esc(f.u)}</div>`+
+  f.p.map(p=>`${p.h?`<div class="sh">${esc(p.h)}</div>`:''}<div class="pat"><div class="p">${esc(p.p)}</div>${p.nt?`<div class="nt">${esc(p.nt)}</div>`:''}${p.e?`<div class="e">${esc(p.e)}</div>`:''}${p.x?`<div class="x">⚠ ${esc(p.x)}</div>`:''}</div>`).join('')+
   `<div class="acts"><button class="btn y" onclick="openQuiz([${f.n}])">📝 Trắc nghiệm 10 câu</button><button class="btn o" onclick="openCloze([${f.n}])">✍️ Bài dạng đề Flyers</button></div></div></div>`});
  L.innerHTML=h||'<div class="empty">Không tìm thấy công thức nào.</div>';
  document.body.classList.toggle('mix',mix);}
@@ -97,28 +107,32 @@ function upd(){$('#mixn').textContent=sel.size;$('#mixgo').disabled=$('#mixgo2')
 function alertMsg(t){const m=$('#toast');m.textContent=t;m.style.opacity=1;setTimeout(()=>m.style.opacity=0,1600)}
 function setMix(on){mix=on;$('#mixbar').classList.toggle('on',on);$('#mixbtn').classList.toggle('dark',on);if(!on){sel.clear()}upd();render()}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function lb(n){return n>12?'Extra':'F'+n}
 function byN(n){return D.F.find(f=>f.n===n)}
-function title(ns){return ns.map(n=>'F'+n).join(' + ')}
+function title(ns){return ns.map(lb).join(' + ')}
 let cur=null;
+function take(f,k){const by=[];shuffle(f.q).forEach(x=>(by[x.s]=by[x.s]||[]).push(x));const out=[];for(let i=0;out.length<k;i++)by.forEach(b=>{if(b[i]&&out.length<k)out.push(b[i])});return shuffle(out)}
+const exI={};
 function openQuiz(ns){let qs=[];
- if(ns.length===1)qs=byN(ns[0]).q.map(x=>({...x,f:ns[0]}));
- else{const per=Math.floor(10/ns.length);let rest=10-per*ns.length;ns.forEach((n,i)=>{const k=per+(i<rest?1:0);qs=qs.concat(shuffle(byN(n).q).slice(0,k).map(x=>({...x,f:n})))});qs=shuffle(qs)}
+ if(ns.length===1)qs=take(byN(ns[0]),10).map(x=>({...x,f:ns[0]}));
+ else{const per=Math.floor(10/ns.length);let rest=10-per*ns.length;ns.forEach((n,i)=>{const k=per+(i<rest?1:0);qs=qs.concat(take(byN(n),k).map(x=>({...x,f:n})))});qs=shuffle(qs)}
  cur={qs,done:0,ok:0};
  let h=`<h2>📝 Trắc nghiệm – ${title(ns)}</h2><div class="sub">${ns.map(n=>esc(byN(n).t)).join(' · ')} · bấm chọn đáp án, máy chấm ngay</div>`;
- qs.forEach((x,i)=>{const ord=shuffle(x.o.map((o,k)=>[o,k]));h+=`<div class="qq" id="q${i}"><div class="qt">${i+1}. ${esc(x.q)} ${ns.length>1?`<span class="tg">F${x.f}</span>`:''}</div>`+ord.map(([o,k])=>`<button class="op" onclick="ans(${i},${k},this)">${esc(o)}</button>`).join('')+'</div>'});
- h+=`<div class="score" id="sc"></div><div class="pfoot"><button class="btn" onclick="openQuiz([${ns}])">🔄 Làm lại (đảo câu)</button><button class="btn o" onclick="openCloze([${ns}])">✍️ Bài dạng đề</button><button class="btn dark" onclick="closeP()">Đóng</button></div>`;
+ qs.forEach((x,i)=>{const ord=shuffle(x.o.map((o,k)=>[o,k]));h+=`<div class="qq" id="q${i}"><div class="qt">${i+1}. ${esc(x.q)} ${ns.length>1?`<span class="tg">${lb(x.f)}</span>`:''}</div>`+ord.map(([o,k])=>`<button class="op" onclick="ans(${i},${k},this)">${esc(o)}</button>`).join('')+'</div>'});
+ h+=`<div class="score" id="sc"></div><div class="pfoot"><button class="btn" onclick="openQuiz([${ns}])">🔄 Làm 10 câu khác</button><button class="btn o" onclick="openCloze([${ns}])">✍️ Bài dạng đề</button><button class="btn dark" onclick="closeP()">Đóng</button></div>`;
  show(h)}
 function ans(i,k,b){const box=document.getElementById('q'+i);if(box.dataset.d)return;box.dataset.d=1;const x=cur.qs[i];cur.done++;
  box.querySelectorAll('.op').forEach(o=>{o.disabled=true});
  if(k===x.a){b.classList.add('ok');cur.ok++}else{b.classList.add('no');box.querySelectorAll('.op').forEach(o=>{if(o.textContent===x.o[x.a])o.classList.add('ok')})}
  if(cur.done===cur.qs.length)$('#sc').textContent=`Kết quả: ${cur.ok}/${cur.qs.length} ${cur.ok>=9?'🌟 Xuất sắc!':cur.ok>=7?'👍 Tốt lắm!':'💪 Ôn lại công thức nhé!'}`;}
 const PART={1:'Reading & Writing Part 1: đọc định nghĩa, chọn từ đúng',2:'Reading & Writing Part 2: chọn câu đúng cho đoạn hội thoại',4:'Reading & Writing Part 4: đọc bài, chọn từ đúng cho mỗi chỗ trống',6:'Reading & Writing Part 6: mỗi chỗ trống điền MỘT từ'};
-function openCloze(ns){let h=`<h2>✍️ Bài dạng đề Flyers – ${title(ns)}</h2><div class="sub">${ns.map(n=>esc(byN(n).t)).join(' · ')}</div><div class="howto">Đọc cả bài trước, nhìn từ đứng trước và sau chỗ trống, áp dụng công thức ${title(ns)}. Làm xong bấm <b>Chấm bài</b>.</div>`;
- let g=0;ns.forEach(n=>{const c=byN(n).c;h+=`<div class="cz" style="margin-bottom:10px"><div class="ct">${esc(c.title)} <span class="tg" style="font-size:11px;color:#8a93a6">F${n}</span></div><div class="rule">${esc(PART[c.part])}</div>`+
+function openCloze(ns,nx){if(nx)ns.forEach(n=>exI[n]=((exI[n]||0)+1)%byN(n).c.length);
+ let h=`<h2>✍️ Bài dạng đề Flyers – ${title(ns)}</h2><div class="sub">${ns.map(n=>esc(byN(n).t)).join(' · ')}</div><div class="howto">Đọc cả bài trước, nhìn từ đứng trước và sau chỗ trống, áp dụng công thức ${title(ns)}. Làm xong bấm <b>Chấm bài</b>.</div>`;
+ let g=0;ns.forEach(n=>{const c=byN(n).c[exI[n]||0];h+=`<div class="cz" style="margin-bottom:10px"><div class="ct">${esc(c.title)} <span class="tg" style="font-size:11px;color:#8a93a6">${lb(n)}</span></div><div class="rule">${esc(PART[c.part])}</div>`+
   esc(c.text).replace(/\n/g,'<br>').replace(/\[([^\]]+)\]|\{([^}]+)\}/g,(m,a,o)=>{g++;
    if(a)return `<span class="gap"><sup>${g}</sup><input data-a="${a}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${g}"></span>`;
    const os=o.split('|');return `<span class="gap"><sup>${g}</sup><select data-a="${os[0]}" aria-label="Câu ${g}"><option value="">— chọn —</option>${shuffle(os).map(x=>`<option>${x}</option>`).join('')}</select></span>`})+'</div>'});
- h+=`<div class="score" id="sc"></div><div class="pfoot"><button class="btn" onclick="showAns()">👀 Xem đáp án</button><button class="btn g" onclick="grade()">✅ Chấm bài</button><button class="btn y" onclick="openQuiz([${ns}])">📝 Trắc nghiệm</button><button class="btn dark" onclick="closeP()">Đóng</button></div>`;show(h)}
+ h+=`<div class="score" id="sc"></div><div class="pfoot">${ns.some(n=>byN(n).c.length>1)?`<button class="btn" onclick="openCloze([${ns}],1)">🔄 Bài khác</button>`:''}<button class="btn" onclick="showAns()">👀 Xem đáp án</button><button class="btn g" onclick="grade()">✅ Chấm bài</button><button class="btn y" onclick="openQuiz([${ns}])">📝 Trắc nghiệm</button><button class="btn dark" onclick="closeP()">Đóng</button></div>`;show(h)}
 function clean(s){return s.trim().toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?]$/,'')}
 function grade(){let ok=0,all=0;document.querySelectorAll('.gap input,.gap select').forEach(i=>{all++;const as=(i.tagName==='SELECT'?[i.dataset.a]:i.dataset.a.split('/')).map(clean);const v=clean(i.value);i.classList.remove('ok','no');if(as.includes(v)){i.classList.add('ok');ok++}else i.classList.add('no')});$('#sc').textContent=`Kết quả: ${ok}/${all} ${ok===all?'🌟 Hoàn hảo!':ok>=all*0.7?'👍 Tốt lắm!':'💪 Xem lại công thức nhé!'}`}
 function showAns(){document.querySelectorAll('.gap').forEach(s=>{const i=s.querySelector('input,select');if(!s.querySelector('.ans')){const a=document.createElement('span');a.className='ans';a.textContent='('+i.dataset.a.replace(/\//g,' / ')+')';s.appendChild(a)}})}
@@ -134,14 +148,14 @@ $('#exp').onclick=()=>{const all=[...document.querySelectorAll('.it')];const ope
 render();upd();
 """
 
-tabs = '<button class="tab on" data-g="all">Tất cả (23)</button>' + "".join(
+tabs = '<button class="tab on" data-g="all">Tất cả</button>' + "".join(
     f'<button class="tab" data-g="{k}">{v[0]}</button>' for k, v in G.items())
 HTML = f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FLYERS FORMULAS – Peekaboo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><div class="wrap">
-<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>Flyers Formulas</h1><p>23 công thức Flyers · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
-<div class="tools"><input id="sr" class="sr" placeholder="🔍 Tìm: past simple, because, F16…"><button id="exp" class="btn">➕ Mở hết</button><button id="mixbtn" class="btn" onclick="setMix(!mix)">🔀 Mix 2–3 công thức</button><a class="btn g" href="flyers-formulas.pdf" download>⬇️ Tải PDF</a></div>
+<div class="hd"><img src="logo.jpg" alt="Peekaboo"><div><h1>Flyers Formulas</h1><p>12 công thức Flyers + phrasal verbs · bấm vào công thức để xem · mỗi công thức có trắc nghiệm 10 câu + bài dạng đề</p></div></div>
+<div class="tools"><input id="sr" class="sr" placeholder="🔍 Tìm: made of, than, F9…"><button id="exp" class="btn">➕ Mở hết</button><button id="mixbtn" class="btn" onclick="setMix(!mix)">🔀 Mix 2–3 công thức</button><a class="btn g" href="flyers-formulas.pdf" download>⬇️ Tải PDF</a></div>
 <div class="tabs">{tabs}</div>
 <div id="mixbar" class="mixbar">Tick chọn 2–3 công thức · đã chọn <b id="mixn">0</b>/3 <button id="mixgo" class="btn y" onclick="openQuiz([...sel].sort((a,b)=>a-b))">📝 Trắc nghiệm Mix</button><button id="mixgo2" class="btn o" onclick="openCloze([...sel].sort((a,b)=>a-b))">✍️ Bài dạng đề Mix</button><button class="btn" onclick="setMix(false)">✕</button></div>
 <div id="list"></div></div>
@@ -157,18 +171,18 @@ cards = ""
 for f in items:
     g = G[f["g"]]
     rows = "".join(
-        f'<div class="r"><b>{p["p"]}</b>' + (f'<span class="nt">{p["nt"]}</span>' if p["nt"] else "")
+        (f'<div class="s">{p["h"]}</div>' if p["h"] else "") + f'<div class="r"><b>{p["p"]}</b>' + (f'<span class="nt">{p["nt"]}</span>' if p["nt"] else "")
         + (f'<i>{p["e"]}</i>' if p["e"] else "") + (f'<span class="x">⚠ {p["x"]}</span>' if p["x"] else "") + "</div>"
         for p in f["p"])
-    cards += f'<div class="card" style="border-top:5px solid {g[1]};background:{g[2]}"><div class="h"><span class="n" style="background:{g[1]}">F{f["n"]}</span>{f["t"]}<span class="u">{f["u"]}</span></div>{rows}</div>'
+    cards += f'<div class="card" style="border-top:5px solid {g[1]};background:{g[2]}"><div class="h"><span class="n" style="background:{g[1]}">{"F%d" % f["n"] if f["n"] < 13 else "Extra"}</span>{f["t"]}<span class="u">{f["u"]}</span></div>{rows}</div>'
 PRINT = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"><style>
 @page{{size:A4;margin:12mm 10mm 14mm}}*{{box-sizing:border-box}}body{{margin:0;font-family:Nunito,Arial,sans-serif;color:#1d2433;font-size:11px}}
 .top{{display:flex;align-items:center;gap:10px;border-bottom:3px solid #f5b301;padding-bottom:6px;margin-bottom:8px}}.top img{{height:36px}}.top h1{{margin:0;font-size:19px}}.top p{{margin:0;color:#667;font-size:11px}}
 .grid{{columns:2;column-gap:8px}}.card{{break-inside:avoid;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
 .h{{font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:4px}}.n{{color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}}.u{{margin-left:auto;font-weight:400;font-size:9.5px;color:#667}}
-.r{{display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:4px 7px;margin:3px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
-</style></head><body><div class="top"><img src="logo.jpg"><div><h1>FLYERS FORMULAS – Peekaboo English Center</h1><p>23 công thức Flyers · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/flyers-formulas/</p></div></div>
+.s{{font-weight:800;font-size:11px;margin:5px 0 2px}}.r{{display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:4px 7px;margin:3px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
+</style></head><body><div class="top"><img src="logo.jpg"><div><h1>FLYERS FORMULAS – Peekaboo English Center</h1><p>12 công thức Flyers + phrasal verbs · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/flyers-formulas/</p></div></div>
 <div class="grid">{cards}</div></body></html>"""
 if PRINT_OUT:
     open(PRINT_OUT, "w").write(PRINT)
-print("ok", len(items), sum(len(i["q"]) for i in items), sum(i["c"]["n"] for i in items))
+print("ok", len(items), sum(len(i["q"]) for i in items), sum(len(i["c"]) for i in items))

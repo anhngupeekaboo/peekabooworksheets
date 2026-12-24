@@ -1,6 +1,7 @@
-# FLYERS FORMULAS. F1-F12 follow the "FLYERS FORMULAS" tab of the GRF Flyers lesson plans,
-# F13 is that tab's unnumbered phrasal-verb block, F14-F23 are the other grammar points taught in GRF Flyers A/B/C.
-# F: (number, title, group, where taught, [(pattern, note, example, common error)])
+# FLYERS FORMULAS content, in sections. The page shows the 12 formulas of the "FLYERS FORMULAS" tab of the
+# GRF Flyers lesson plans plus its unnumbered phrasal-verb block (section 13, shown as "Extra").
+# Sections 14-23 are tenses and other grammar points; GROUPS puts each one inside the formula it belongs to.
+# F: (section, title, group, where taught, [(pattern, note, example, common error)])
 F = [
 (1, "S + V + O", "gram", "A Day 1", [
   ("Subject + Verb + Object", "Câu luôn có chủ ngữ + động từ, tân ngữ đứng sau động từ.", "Tom plays football.", "✗ Football Tom plays."),
@@ -104,3 +105,21 @@ F = [
   ("Which / What + N · Whose + N", "", "Which bowl did William buy? Whose hat is this?", ""),
   ("Từ hỏi + trợ động từ + S + V0?", "", "Where did you go?", "✗ Where you went?")]),
 ]
+
+# formula: (title, where taught, [(section, heading shown above its patterns)])
+GROUPS = {
+    1: ("S + V + O (hiện tại đơn · quá khứ đơn · câu hỏi)", "A Day 1, 21 · C Day 1, 4, 5, 6, 11, 15",
+        [(1, "Hiện tại đơn"), (16, "Quá khứ đơn"), (23, "Từ để hỏi")]),
+    2: ("HAVE / HAS / HAD (+ hiện tại hoàn thành)", "A Day 1, 16 · B Day 4, 13 · C Day 7, 14",
+        [(2, "have / has / had"), (18, "Hiện tại hoàn thành ↔ quá khứ đơn")]),
+    3: ("TO BE (+ tiếp diễn · bị động · nơi chốn)", "A Day 1, 21, 22 · B Day 1 · C Day 1, 2, 3, 11, 12",
+        [(3, "am / is / are – was / were"), (17, "Quá khứ tiếp diễn"), (22, "Giới từ nơi chốn · chỉ đường")]),
+    5: ("NOUNS / NOUN PHRASES", "A Day 1, 2, 3, 6, 11 · C Day 5, 11",
+        [(5, "Cụm danh từ"), (14, "every- / some- / any- / no-")]),
+    6: ("VERB BARE / V0 (+ tương lai)", "A Day 1, 4, 14, 21 · B Day 1, 11, 13 · C Day 6, 7",
+        [(6, "V0"), (19, "Tương lai: will / might / be going to")]),
+    8: ("AND / BUT / OR (+ because · so · before · after · if)", "A Day 1, 2, 3 · B Day 3 · C Day 1, 3, 5, 12",
+        [(8, "and / but / or"), (15, "Nối hai câu"), (20, "Câu với IF")]),
+    11: ("ADJ (make + O + adj · too / enough)", "A Day 6 · C Day 2, 5",
+         [(11, "make + O + adj"), (21, "too / enough")]),
+}
