@@ -287,7 +287,7 @@
       function draw() { var C = cuList(); box.textContent = ''; veThu(); veMoi(C); veCu(C); }
       /* ✅ Mới thu: thanh dọc bên phải (điện thoại: nằm trên cùng), khoản mới nhất đứng đầu; không hiện tổng */
       function veThu() {
-        var A = TH.moi; ben.textContent = ''; ben.hidden = !A || !A.length; if (ben.hidden) return; var dau = document.querySelector('header .bar1, .bar1'), cao = (dau ? dau.offsetHeight : 0) + 12; ben.style.top = cao + 'px'; ben.style.setProperty('--cao', cao + 'px');   /* thanh menu đầu trang luôn dính phía trên */
+        var A = TH.moi; ben.textContent = ''; ben.hidden = !A || !A.length; if (ben.hidden) return; var dau = document.querySelector('header .bar1, .bar1'), cao = (dau ? dau.offsetHeight : 0); ben.style.top = cao + 'px'; ben.style.setProperty('--cao', cao + 'px');   /* thanh menu đầu trang luôn dính phía trên */
         var ul = el('ul', {}, A.slice(0, thuN).map(function (x) {
           var h = D.hs.filter(function (k) { return k.ten.trim() === x.ten && k.lop.trim() === x.lop; })[0], nk = nick(x.ten) || bare(x.ten), nay = x.ngay === TH.nay;
           var w = el(h ? 'button' : 'div', h ? { type: 'button', class: 'pkn-w' } : { class: 'pkn-w', style: 'cursor:default' }, [el('b', {}, [nk]), el('small', {}, [(nk === bare(x.ten) ? '' : bare(x.ten) + ' · ') + lopName(lopOf(x.lop), x.lop)]), el('small', {}, [[x.hd && 'HĐ ' + x.hd, x.nhap && x.nhap + ' nhập'].filter(Boolean).join(' · ')])]);
