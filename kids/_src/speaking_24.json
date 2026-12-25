@@ -2,580 +2,988 @@
  {
   "unit": "B1",
   "title": "Part 1 · Find the differences",
+  "url": "https://drive.google.com/file/d/1nALy21ZQ_GxFM_z1mMTQa3pDN_8iGH26/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "In picture 1, the boy is wearing a red hat, but in picture 2, he is wearing a black hat."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, there isn't any dog next to the boy, but in picture 2, there is a dog next to the boy."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, there is a bush of flowers on the sidewalk, but in picture 2, there isn't any bush of flowers on the sidewalk."
+    "speaker": "Miss Lily",
+    "text": "Look at the two pictures. What differences can you see?"
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, the weather is cloudy, but in picture 2, the weather is sunny."
+    "speaker": "Anna",
+    "text": "In picture 1, the boy is wearing a red cap,"
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, the driver is wearing an orange shirt, but in picture 2, he is wearing a yellow shirt."
+    "speaker": "Anna",
+    "text": "but in picture 2, he is wearing a black cap."
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, the boy isn't carrying a bag, but in picture 2, he is carrying a bag."
+    "speaker": "Anna",
+    "text": "In picture 1, there are some flowers on the pavement,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, there aren't any flowers."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, there isn't a dog next to the boy,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, there is a dog."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, it is cloudy,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, it is sunny."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, the driver is wearing an orange shirt,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, he is wearing a yellow shirt."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, the boy isn't carrying a bag,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, he is carrying a bag."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B1",
   "title": "Part 2 · Picture story: Helpful Nick",
+  "url": "https://drive.google.com/file/d/1_4Yn__jbX9plSNoiEOQfyj4fd9l59d8u/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "Nick is walking home from school."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "In front of him, there is an old woman."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
-    "text": "She is carrying a lot of grocery bags."
+    "speaker": "Miss Lily",
+    "text": "These pictures show a story. It's called 'Helpful Nick'. Can you tell the story?"
    },
    {
-    "speaker": "Student",
-    "text": "Suddenly, she drops a bag of apples on the ground, and Nick comes to help her pick up the apples happily. Finally, the woman gives Nick an apple to thank him for his help. Nick receives the apple and says thank you."
+    "speaker": "Anna",
+    "text": "First, Nick is walking home from school."
+   },
+   {
+    "speaker": "Anna",
+    "text": "He sees an old woman with a lot of bags."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Then, the woman drops a bag."
+   },
+   {
+    "speaker": "Anna",
+    "text": "There are some apples on the ground."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Next, Nick helps her. He is picking up the apples."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Finally, the woman gives Nick an apple."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Nick is happy and says thank you."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B1",
   "title": "Part 3 · Odd one out",
+  "url": "https://drive.google.com/file/d/1lHtLfb6ezjEbFQoQWc6kRd3eU0mUENzJ/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "Picture 1 is different because in pictures 2, 3, and 4, they are running, but in picture 1, they are riding their bikes."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "Picture 2 is different because the hot air balloon, the bird, and the airplane can fly, but the dinosaur can't fly."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
-    "text": "Picture 1 is different because the CD, the pizza, and the mirror are round, but the clock is square."
+    "speaker": "Miss Lily",
+    "text": "Look at these pictures. Which one is different? Why?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The first picture is different because the other children are running,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but these children are riding bikes."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "And these pictures? Which one is different?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The dinosaur is different because the balloon, the bird and the plane can fly,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but the dinosaur can't fly."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "What about these pictures?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The clock is different because the CD, the pizza and the mirror are round,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but the clock is square."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B1",
   "title": "Part 4 · Ask and answer",
+  "url": "https://drive.google.com/file/d/17JXlKGToMbVLBTVunCYuDJLuygRq3I0B/view",
   "lines": [
    {
-    "speaker": "Teacher",
-    "text": "What is your favorite animal, and why do you like it?"
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "My favorite animal is a dog because it's friendly and loves to play."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Teacher",
-    "text": "Tell me about a time you saw an animal in the zoo."
+    "speaker": "Miss Lily",
+    "text": "I have some questions for you."
    },
    {
-    "speaker": "Student",
-    "text": "Last summer, I went to the zoo with my family, and I saw a big elephant. It was big and gray with a long trunk. When I was there, the elephant was eating leaves and walking around."
+    "speaker": "Miss Lily",
+    "text": "What is your favourite animal? Why?"
    },
    {
-    "speaker": "Teacher",
-    "text": "Can you point to your nose? What do you use your nose for?"
+    "speaker": "Anna",
+    "text": "My favourite animal is the dog because it is friendly."
    },
    {
-    "speaker": "Student",
-    "text": "I use my nose to smell things like flowers and food."
+    "speaker": "Miss Lily",
+    "text": "Tell me about an animal you saw at the zoo."
    },
    {
-    "speaker": "Teacher",
-    "text": "What color are your eyes?"
+    "speaker": "Anna",
+    "text": "I saw a big elephant. It was grey and it was eating leaves."
    },
    {
-    "speaker": "Student",
+    "speaker": "Miss Lily",
+    "text": "Can you point to your nose? What do you use it for?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Here it is! I use it to smell food and flowers."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "What colour are your eyes?"
+   },
+   {
+    "speaker": "Anna",
     "text": "My eyes are brown."
    },
    {
-    "speaker": "Teacher",
-    "text": "What do you like to wear when it is hot outside?"
+    "speaker": "Miss Lily",
+    "text": "What do you like wearing when it is hot?"
    },
    {
-    "speaker": "Student",
-    "text": "I like to wear shorts and a T-shirt when it's hot."
+    "speaker": "Anna",
+    "text": "I like wearing shorts and a T-shirt."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "Who buys clothes for you?"
    },
    {
-    "speaker": "Student",
-    "text": "My mom buys clothes for me."
+    "speaker": "Anna",
+    "text": "My mum buys clothes for me."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "Who do you live with?"
    },
    {
-    "speaker": "Student",
+    "speaker": "Anna",
     "text": "I live with my parents and my little sister."
    },
    {
-    "speaker": "Teacher",
-    "text": "What do you like to do with your family on the weekend?"
+    "speaker": "Miss Lily",
+    "text": "What do you like doing with your family at the weekend?"
    },
    {
-    "speaker": "Student",
-    "text": "I like to go to the park and have a picnic with my family."
+    "speaker": "Anna",
+    "text": "I like having a picnic in the park with my family."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "What do you usually have for breakfast?"
    },
    {
-    "speaker": "Student",
-    "text": "I usually have bread and milk for breakfast."
+    "speaker": "Anna",
+    "text": "I usually have bread and milk."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "Tell me about a drink you have every day."
    },
    {
-    "speaker": "Student",
-    "text": "I drink water every day to stay healthy."
+    "speaker": "Anna",
+    "text": "I drink water every day because it is good for me."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "How often do you go to the doctor?"
    },
    {
-    "speaker": "Student",
-    "text": "I go to the doctor once a year for a check-up."
+    "speaker": "Anna",
+    "text": "I go to the doctor once a year."
    },
    {
-    "speaker": "Teacher",
-    "text": "What do you do to stay healthy?"
+    "speaker": "Miss Lily",
+    "text": "What do you do to be healthy?"
    },
    {
-    "speaker": "Student",
-    "text": "I eat fruits, do exercise, and sleep early to stay healthy."
+    "speaker": "Anna",
+    "text": "I eat fruit, play sports and go to bed early."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B2",
   "title": "Part 1 · Find the differences",
+  "url": "https://drive.google.com/file/d/1aNDUirkbjtze11f0MwRguHmIBh85ZAMk/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "In picture 1, the car is red, but in picture 2, the car is green."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, the boy is riding a blue bike, but in picture 2, the boy is riding a red bike."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, the woman has a ponytail, but in picture 2, the woman has short hair."
+    "speaker": "Miss Lily",
+    "text": "Look at the two pictures. What differences can you see?"
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, the boy is wearing black shoes, but in picture 2, the boy is wearing red shoes."
+    "speaker": "Anna",
+    "text": "In picture 1, the car is red,"
    },
    {
-    "speaker": "Student",
-    "text": "In picture 1, the house has 3 windows, but in picture 2, the house has 2 windows."
+    "speaker": "Anna",
+    "text": "but in picture 2, the car is green."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, the boy is riding a blue bike,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, he is riding a red bike."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, the woman has got long hair,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, she has got short hair."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, the boy is wearing black shoes,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, he is wearing red shoes."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, the house has got three windows,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, it has got two windows."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B2",
   "title": "Part 2 · Picture story: A ride from the teacher",
+  "url": "https://drive.google.com/file/d/1HPVPyTnBLm0348T7Jyq95CrIY2ofAH-k/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "Jack ran very fast to the bus stop."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "But he still couldn't catch the bus."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
-    "text": "He has to wait for the next bus to go to school."
+    "speaker": "Miss Lily",
+    "text": "These pictures show a story. It's called 'A ride from the teacher'. Can you tell the story?"
    },
    {
-    "speaker": "Student",
-    "text": "Then, Jack waited at the bus stop, feeling worried. He thought his teacher would be angry if he was late."
+    "speaker": "Anna",
+    "text": "First, Jack is running to the bus stop."
    },
    {
-    "speaker": "Student",
-    "text": "While Jack was waiting, his teacher drove by. She saw Jack and stopped to help him."
+    "speaker": "Anna",
+    "text": "But he can't catch the bus."
    },
    {
-    "speaker": "Student",
-    "text": "Finally, Jack got into the car with his teacher. He was happy and said thank you to her."
+    "speaker": "Anna",
+    "text": "Then, Jack is waiting at the bus stop."
+   },
+   {
+    "speaker": "Anna",
+    "text": "He is worried because he is late for school."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Next, his teacher is driving past."
+   },
+   {
+    "speaker": "Anna",
+    "text": "She sees Jack and stops to help him."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Finally, Jack is in the car with his teacher."
+   },
+   {
+    "speaker": "Anna",
+    "text": "He is happy and says thank you."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B2",
   "title": "Part 3 · Odd one out",
+  "url": "https://drive.google.com/file/d/1cQgOa7DZol5AWjdPE5-wGZ_mWSnGhpIg/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "Picture 4 is different because the polar bear, the horse, and the kangaroo are animals, but the boat is a vehicle."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "Picture 1 is different because in pictures 2, 3, and 4, they are playing football, but in picture 1, they are playing badminton."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
-    "text": "Picture 2 is different because in pictures 1, 3, and 4, they are singing, but in picture 2, the girl is playing the piano."
+    "speaker": "Miss Lily",
+    "text": "Look at these pictures. Which one is different? Why?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The ship is different because the bear, the horse and the kangaroo are animals,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but the ship is transport."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "And these pictures? Which one is different?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The first picture is different because the other children are playing football,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but these children are playing badminton."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "What about these pictures?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The second picture is different because the other children are singing,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but this girl is playing the piano."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B2",
   "title": "Part 4 · Ask and answer",
+  "url": "https://drive.google.com/file/d/1xwnaFB9YYYyO0XBp1hAHiUKeEI_oLkIU/view",
   "lines": [
    {
-    "speaker": "Teacher",
-    "text": "What is your favorite subject at school?"
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "My favorite subject is English because I like learning new words and talking with people from around the world."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Teacher",
-    "text": "Tell me about your favorite teacher."
+    "speaker": "Miss Lily",
+    "text": "I have some questions for you."
    },
    {
-    "speaker": "Student",
-    "text": "My favorite teacher is Ms. Anna. She is very kind and beautiful. She teaches English and always makes the lessons fun."
+    "speaker": "Miss Lily",
+    "text": "What is your favourite subject at school?"
    },
    {
-    "speaker": "Teacher",
-    "text": "Where do you like to go with your friends?"
+    "speaker": "Anna",
+    "text": "My favourite subject is English because it is fun."
    },
    {
-    "speaker": "Student",
-    "text": "I like to go to the park with my friends. We play games and run around."
+    "speaker": "Miss Lily",
+    "text": "Tell me about your favourite teacher."
    },
    {
-    "speaker": "Teacher",
-    "text": "Describe your home. How many rooms are there?"
+    "speaker": "Anna",
+    "text": "My favourite teacher is Miss Hoa. She is very kind."
    },
    {
-    "speaker": "Student",
-    "text": "My home is small. There are three rooms: a living room, a bedroom, and a kitchen. The living room has a sofa and a TV where we watch movies together. My bedroom is where I sleep and keep my toys. The kitchen is where we eat dinner every day."
+    "speaker": "Miss Lily",
+    "text": "Where do you like going with your friends?"
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Anna",
+    "text": "I like going to the park with my friends."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Tell me about your home. How many rooms are there?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "My home is small. There are three rooms."
+   },
+   {
+    "speaker": "Miss Lily",
     "text": "Where is the library in your school?"
    },
    {
-    "speaker": "Student",
-    "text": "The library is on the first floor, near my classroom."
+    "speaker": "Anna",
+    "text": "It is on the first floor, next to my classroom."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "How do you go to school?"
    },
    {
-    "speaker": "Student",
-    "text": "I go to school by motorbike, but when it's raining, I go by car."
+    "speaker": "Anna",
+    "text": "I go to school by motorbike with my dad."
    },
    {
-    "speaker": "Teacher",
-    "text": "What time do you usually wake up in the morning?"
+    "speaker": "Miss Lily",
+    "text": "What time do you wake up in the morning?"
    },
    {
-    "speaker": "Student",
-    "text": "I usually wake up at 6:30 in the morning."
+    "speaker": "Anna",
+    "text": "I wake up at six o'clock."
    },
    {
-    "speaker": "Teacher",
-    "text": "What do you like to do before going to bed?"
+    "speaker": "Miss Lily",
+    "text": "What do you do before you go to bed?"
    },
    {
-    "speaker": "Student",
-    "text": "Before going to bed, I like to read a book. Sometimes, my mom reads to me, and I enjoy listening. I also brush my teeth and say good night to my family. Then, I turn off the lights and go to sleep at 9 o'clock."
+    "speaker": "Anna",
+    "text": "I brush my teeth and read a story."
    },
    {
-    "speaker": "Teacher",
-    "text": "What games do you like to play with your friends?"
+    "speaker": "Miss Lily",
+    "text": "What games do you like playing with your friends?"
    },
    {
-    "speaker": "Student",
-    "text": "I like to play hide-and-seek with my friends. It's fun to hide and find each other."
+    "speaker": "Anna",
+    "text": "I like playing hide-and-seek. It is great fun!"
    },
    {
-    "speaker": "Teacher",
-    "text": "Tell me about your favorite hobby."
+    "speaker": "Miss Lily",
+    "text": "Tell me about your favourite hobby."
    },
    {
-    "speaker": "Student",
-    "text": "My favorite hobby is drawing. I like to draw pictures of animals and flowers with my friends. It makes me happy and helps me relax."
+    "speaker": "Anna",
+    "text": "My favourite hobby is drawing. I draw animals and flowers."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "What do you usually do after school?"
    },
    {
-    "speaker": "Student",
-    "text": "After school, I go home and have a snack. Then, I do my homework and read a book."
+    "speaker": "Anna",
+    "text": "I have a snack and then I do my homework."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "What do you eat for breakfast?"
    },
    {
-    "speaker": "Student",
-    "text": "I usually eat rice and eggs for breakfast. Sometimes, I eat noodles."
+    "speaker": "Anna",
+    "text": "I usually eat rice and eggs."
    },
    {
-    "speaker": "Teacher",
-    "text": "What sports do you like to play?"
+    "speaker": "Miss Lily",
+    "text": "What sports do you like playing?"
    },
    {
-    "speaker": "Student",
-    "text": "I like to play soccer with my friends at school."
+    "speaker": "Anna",
+    "text": "I like playing football at school."
    },
    {
-    "speaker": "Teacher",
-    "text": "What fun activities do you do on the weekends?"
+    "speaker": "Miss Lily",
+    "text": "What do you do at the weekend?"
    },
    {
-    "speaker": "Student",
-    "text": "On the weekends, I like to ride my bike with my friends. We go to the park and play there. I also watch cartoons on TV, and sometimes I go to the coffee shop to drink smoothies with my family."
+    "speaker": "Anna",
+    "text": "I ride my bike and watch cartoons."
    },
    {
-    "speaker": "Teacher",
-    "text": "What job do you want to do in the future?"
+    "speaker": "Miss Lily",
+    "text": "What job do you want to do one day?"
    },
    {
-    "speaker": "Student",
-    "text": "I want to be a teacher. I like helping people learn new things."
+    "speaker": "Anna",
+    "text": "I want to be a teacher because I like helping people."
    },
    {
-    "speaker": "Teacher",
-    "text": "What do your parents do for their jobs?"
+    "speaker": "Miss Lily",
+    "text": "What do your parents do?"
    },
    {
-    "speaker": "Student",
-    "text": "My dad is a doctor, and he works at a hospital. My mom is a teacher, and she works at a school."
+    "speaker": "Anna",
+    "text": "My dad is a doctor and my mum is a teacher."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B3",
   "title": "Part 1 · Find the differences",
+  "url": "https://drive.google.com/file/d/1HR_vCCUrzdhPJhzfm1iSuZi0D5JEIjhT/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "In Picture 1, the lions are sleeping, but in Picture 2, the lions are walking."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "In Picture 1, the boy with red hair is holding a lollipop, but in Picture 2, he is taking photos."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
-    "text": "In Picture 1, the boy with red hair is wearing a striped sweater, but in Picture 2, the boy is wearing a red sweater."
+    "speaker": "Miss Lily",
+    "text": "Look at the two pictures. What differences can you see?"
    },
    {
-    "speaker": "Student",
-    "text": "In Picture 1, the weather is sunny, but in Picture 2, the weather is cloudy."
+    "speaker": "Anna",
+    "text": "In picture 1, the lions are sleeping,"
    },
    {
-    "speaker": "Student",
-    "text": "In Picture 1, there are two rabbits next to the giraffe, but in Picture 2, there are three rabbits next to the giraffe."
+    "speaker": "Anna",
+    "text": "but in picture 2, the lions are walking."
    },
    {
-    "speaker": "Student",
-    "text": "In Picture 1, the girl with long orange hair is wearing a brown skirt, but in Picture 2, she is wearing blue pants."
+    "speaker": "Anna",
+    "text": "In picture 1, the boy is holding a lollipop,"
    },
    {
-    "speaker": "Student",
-    "text": "In Picture 1, the girl with pink hair isn't carrying a handbag, but in Picture 2, she is carrying a handbag."
+    "speaker": "Anna",
+    "text": "but in picture 2, he is taking a photo."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, he is wearing a striped sweater,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, he is wearing a red sweater."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, it is sunny,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, it is cloudy."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, there are two rabbits,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, there are three rabbits."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, the girl with long hair is wearing a skirt,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, she is wearing trousers."
+   },
+   {
+    "speaker": "Anna",
+    "text": "In picture 1, the girl with pink hair hasn't got a handbag,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but in picture 2, she has got a handbag."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B3",
   "title": "Part 2 · Picture story: The quick cat",
+  "url": "https://drive.google.com/file/d/1CtOJnvnwbrK-X-NDosRwWGofPPpDMsNd/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "Alice is enjoying a delicious pizza in the kitchen."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "The window of the kitchen overlooks the garden."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
+    "speaker": "Miss Lily",
+    "text": "These pictures show a story. It's called 'The quick cat'. Can you tell the story?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "First, Alice is eating pizza in the kitchen."
+   },
+   {
+    "speaker": "Anna",
     "text": "A cat is sleeping on the wall."
    },
    {
-    "speaker": "Student",
-    "text": "Then, the phone rings, and Alice turns around to answer it."
+    "speaker": "Anna",
+    "text": "Then, the phone rings. Alice turns around to answer it."
    },
    {
-    "speaker": "Student",
-    "text": "After that, the cat quickly grabs the pizza and jumps back to the wall. When Alice comes back, she sees that her pizza is gone. The cat is happily eating the pizza on the wall."
+    "speaker": "Anna",
+    "text": "Next, Alice is talking on the phone."
    },
    {
-    "speaker": "Student",
-    "text": "Alice is surprised but can't do anything."
+    "speaker": "Anna",
+    "text": "The cat jumps in and takes the pizza!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Finally, Alice comes back. There is no pizza on the plate!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The cat is eating it on the wall."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B3",
   "title": "Part 3 · Odd one out",
+  "url": "https://drive.google.com/file/d/1y74HZvTNBsQvsdGDaCXvix2uCblCGZdO/view",
   "lines": [
    {
-    "speaker": "Student",
-    "text": "Picture 1 is different because the car, the tractor, and the bus are vehicles, but the crayons are school things."
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
    },
    {
-    "speaker": "Student",
-    "text": "Picture 4 is different because in Pictures 1, 2, and 3, they are inside, but in Picture 4, the girl is outside."
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
    },
    {
-    "speaker": "Student",
-    "text": "Picture 4 is different because lemonade, milk, and water are drinks, but the egg is food."
+    "speaker": "Miss Lily",
+    "text": "Look at these pictures. Which one is different? Why?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The crayons are different because the car, the tractor and the bus are transport,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but the crayons are for drawing."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "And these pictures? Which one is different?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The last picture is different because the other people are inside the house,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but this girl is outside."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "What about these pictures?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "The egg is different because the lemonade, the milk and the water are drinks,"
+   },
+   {
+    "speaker": "Anna",
+    "text": "but the egg is food."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  },
  {
   "unit": "B3",
   "title": "Part 4 · Ask and answer",
+  "url": "https://drive.google.com/file/d/1oStIvtM_FczW9hsrkoWd1KCMhLDFiAT4/view",
   "lines": [
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
+    "text": "Hello! I'm Miss Lily."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Hello, Miss Lily!"
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "I have some questions for you."
+   },
+   {
+    "speaker": "Miss Lily",
     "text": "Where do you live?"
    },
    {
-    "speaker": "Student",
-    "text": "I live in Thu Dau Mot city which is in Binh Duong province."
+    "speaker": "Anna",
+    "text": "I live in Ho Chi Minh City with my family."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "What can you see on your way to school?"
    },
    {
-    "speaker": "Student",
-    "text": "On my way to school, I can see shops, a park, and some tall buildings."
+    "speaker": "Anna",
+    "text": "I can see shops, a park and some tall buildings."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "Where do fish live?"
    },
    {
-    "speaker": "Student",
-    "text": "Fish live in the sea, rivers, and lakes."
+    "speaker": "Anna",
+    "text": "Fish live in seas, rivers and lakes."
    },
    {
-    "speaker": "Teacher",
-    "text": "What animals do you like to see in the zoo?"
+    "speaker": "Miss Lily",
+    "text": "What animals do you like seeing at the zoo?"
    },
    {
-    "speaker": "Student",
-    "text": "I like to see lions and elephants at the zoo."
+    "speaker": "Anna",
+    "text": "I like seeing lions and elephants."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "What do you do when you have a headache?"
    },
    {
-    "speaker": "Student",
-    "text": "When I have a headache, I rest and drink water."
+    "speaker": "Anna",
+    "text": "I drink some water and go to bed."
    },
    {
-    "speaker": "Teacher",
-    "text": "Why is it important to eat fruits and vegetables?"
+    "speaker": "Miss Lily",
+    "text": "Why is it good to eat fruit and vegetables?"
    },
    {
-    "speaker": "Student",
-    "text": "It's important to eat fruits and vegetables because they make us healthy and strong."
+    "speaker": "Anna",
+    "text": "Because they make us strong and healthy."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "What do you do when it's raining?"
    },
    {
-    "speaker": "Student",
-    "text": "When it's raining, I stay inside and read books or watch TV."
+    "speaker": "Anna",
+    "text": "I stay at home and read comics."
    },
    {
-    "speaker": "Teacher",
-    "text": "How is the weather today?"
+    "speaker": "Miss Lily",
+    "text": "What is the weather like today?"
    },
    {
-    "speaker": "Student",
-    "text": "Today, the weather is sunny and warm."
+    "speaker": "Anna",
+    "text": "It is sunny and hot today."
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "What do you say when you meet your friends?"
    },
    {
-    "speaker": "Student",
-    "text": "When I meet my friends, I say, 'Hello! How are you?'"
+    "speaker": "Anna",
+    "text": "I say, 'Hello! How are you?'"
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "What do you say when someone helps you?"
    },
    {
-    "speaker": "Student",
-    "text": "When someone helps me, I say, 'Thank you!'"
+    "speaker": "Anna",
+    "text": "I say, 'Thank you very much!'"
    },
    {
-    "speaker": "Teacher",
+    "speaker": "Miss Lily",
     "text": "How do you feel when you get a present?"
    },
    {
-    "speaker": "Student",
-    "text": "When I get a present, I feel happy and excited."
+    "speaker": "Anna",
+    "text": "I feel very happy."
    },
    {
-    "speaker": "Teacher",
-    "text": "How do you feel when you are sick?"
+    "speaker": "Miss Lily",
+    "text": "How do you feel when you are ill?"
    },
    {
-    "speaker": "Student",
-    "text": "When I am sick, I feel tired and sad."
+    "speaker": "Anna",
+    "text": "I feel tired and sad."
    },
    {
-    "speaker": "Teacher",
-    "text": "Describe your best friend."
+    "speaker": "Miss Lily",
+    "text": "Tell me about your best friend."
    },
    {
-    "speaker": "Student",
-    "text": "My best friend is kind and funny. She has long hair and loves to play games."
+    "speaker": "Anna",
+    "text": "My best friend is Mai. She is kind and funny."
    },
    {
-    "speaker": "Teacher",
-    "text": "Describe your favorite food."
+    "speaker": "Miss Lily",
+    "text": "Tell me about your favourite food."
    },
    {
-    "speaker": "Student",
-    "text": "My favorite food is pizza. It's delicious and has cheese and tomato on it."
+    "speaker": "Anna",
+    "text": "My favourite food is pizza. It has got lots of cheese on it."
+   },
+   {
+    "speaker": "Miss Lily",
+    "text": "Excellent, Anna! Thank you. Goodbye!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Thank you, Miss Lily. Goodbye!"
    }
   ]
  }

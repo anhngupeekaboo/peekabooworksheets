@@ -198,9 +198,9 @@ def videos(src):
 
 
 def speaking24():
-    """slide và kịch bản nói của lộ trình 24 buổi (không có video mẫu); trang 1 của slide là bìa, Part 1 ở trang 2"""
+    """slide và kịch bản nói của lộ trình 24 buổi kèm video mẫu; trang 1 của slide là bìa, Part 1 ở trang 2"""
     S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'speaking_24.json'), encoding='utf-8'))
-    return [dict(x, url='', slide='', page=int(x['title'][5]) + 1) for x in S]
+    return [dict(x, slide='', page=int(x['title'][5]) + 1) for x in S]
 
 
 def slide_link(slug, v):
@@ -254,7 +254,7 @@ def page(slug, name, D, VV):
             f'<tr><td class=h1 colspan=3><div><img class=lg src="../superkids/assets/logo-icon.png" alt=""><span class=t>{E(name.upper())} – LESSON PLAN{" " + tag(slug) if old_road(slug) else ""}<small>{sub}</small></span></div></td></tr>'
             + ('<tr><th>DAY</th><th>LESSON · BOOK PAGES</th><th>GRAMMAR · VOCABULARY</th><th>WORKSHEETS · TESTS</th></tr>' if plan else
                '<tr><td class=h2 colspan=3>ONLINE EXERCISES BY DAY</td></tr><tr><th>DAY</th><th>CONTENT</th><th>WORKSHEETS</th></tr>') + rows +
-            ('' if is26(slug) else '<tr><td class=h2 colspan=3 id="speaking">SPEAKING · ' + ('SLIDES AND SCRIPTS' if is24(slug) else 'SAMPLE VIDEOS') + '</td></tr><tr><th>UNIT</th><th>PART · ' + ('SLIDE' if is24(slug) else 'VIDEO') + '</th><th>SCRIPT</th></tr>' + vrows) +
+            ('' if is26(slug) else '<tr><td class=h2 colspan=3 id="speaking">SPEAKING · ' + 'SAMPLE VIDEOS' + '</td></tr><tr><th>UNIT</th><th>PART · ' + 'VIDEO' + '</th><th>SCRIPT</th></tr>' + vrows) +
             '</table></div></main>' + foot)
     if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
         out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
