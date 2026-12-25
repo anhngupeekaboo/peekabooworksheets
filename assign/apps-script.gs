@@ -1923,7 +1923,7 @@ function chiDoc_(ss, fin, role) {
   var tat = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_), A = tat.filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
   if (role !== 'admin') A.forEach(function (x) { x.thieu = x.tien ? 0 : 1; delete x.tien; });
   return { ok: true, role: role, fin: fin, nay: nay, tu: from, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
-    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), ao: AO, thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
+    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), be: 1, thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
     vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
 }
 /* lương, thưởng cho sổ Thu - Chi của Dashboard khi chưa nhập mã: mỗi đợt trả gộp thành một dòng, không có tên người và không có số tiền (cô dặn ẩn).
@@ -2035,9 +2035,9 @@ function thuSave_(d) {
 
 /* thu_be: ghi khoản thu của một bé có trong DS HS, một lần được nhiều món (d.mon), mỗi món một dòng KHOAN THU, các dòng chung ngày, số HĐ, người nộp:
    { k: 'hp', tien } học phí: ghi như hs_pay nên "Đã thu" của bé tự cộng;
-   { k: 'ao', gia, sz: [{ s, n }] } áo đồng phục; { k: 'khac', nhom, nd, tien } khoản khác: hai loại này ghi như thu_save, không trừ vào học phí.
+   { k: 'ao', sz: [{ s, n, gia }] } áo đồng phục, size và giá tự nhập; { k: 'khac', nhom, nd, tien } khoản khác: hai loại này ghi như thu_save, không trừ vào học phí.
    Kiểm tra đủ mọi món rồi mới ghi. Cách nhận của học phí nằm ở cột "Cách nhận", cạnh cột "Người nhập". */
-var AO = { gia: 120000, size: ['4', '6', '8', '10', '12', '14', '16', '18', '20'] }, THU_CACH = 'Cách nhận';
+var THU_CACH = 'Cách nhận';
 function thuBe_(d) {
   var q = chiQuyen_(d); if (q.loi) return q.loi;
   var r = hsWrite_(d, 'Thu tiền', function (sh, row, old) {
@@ -2054,9 +2054,9 @@ function thuBe_(d) {
         hp = tien; ghi.push([ngay, nguoi, sh.getRange(row, 3).getValue(), sh.getRange(row, 8).getValue(), Math.max(0, old.con), tien, hd ? +hd : '', (dc + (cheMap_()[old.ten + '|' + old.lop] ? ' (thu theo tháng)' : '')).trim()]); return;
       }
       if (m.k === 'ao') {
-        var gia = amount_(m.gia), n = 0, sz = Array.isArray(m.sz) ? m.sz : []; nhom = 'Đồng phục';
-        if (!(gia > 0) || gia > 5000000 || !sz.length || sz.length > 6 || sz.some(function (x) { return !x || !/^[0-9A-Z]{1,4}$/.test(String(x.s)) || !/^[1-9]\d?$/.test(String(x.n)); })) { loi = 'Size, số lượng hoặc giá áo chưa đúng.'; return; }
-        sz.forEach(function (x) { n += +x.n; }); tien = n * gia; nd = 'Áo đồng phục ' + sz.map(function (x) { return 'size ' + x.s + ' × ' + x.n; }).join(', ');
+        var sz = Array.isArray(m.sz) ? m.sz : []; nhom = 'Đồng phục';
+        if (!sz.length || sz.length > 6 || sz.some(function (x) { return !x || !/^[0-9A-Za-zÀ-ỹ .,\/-]{1,12}$/.test(String(x.s)) || !/^[1-9]\d?$/.test(String(x.n)) || !(amount_(x.gia) > 0) || amount_(x.gia) > 5000000; })) { loi = 'Size, số lượng hoặc giá áo chưa đúng.'; return; }
+        tien = 0; sz.forEach(function (x) { tien += x.n * x.gia; }); nd = 'Áo đồng phục ' + sz.map(function (x) { return 'size ' + String(x.s).trim() + ' × ' + x.n; }).join(', ');
       } else nd = clean_(m.nd, 80).trim();
       if (!THU_NHOM.some(function (g) { return g.ten === nhom; })) { loi = 'Chưa chọn nhóm thu.'; return; }
       if (!nd) { loi = 'Chưa ghi nội dung thu.'; return; }
