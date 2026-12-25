@@ -102,7 +102,8 @@ $('dget').addEventListener('click', () => {
 });
 /* chọn tab trong file Drive: khi web không nhận ra tab của tháng, hoặc nhận nhầm */
 /* chọn tab tay thì chưa tự lưu, để đổi tab khác không lẫn học sinh; cô xem rồi bấm Save */
-$('dtab').addEventListener('change', () => { const t = $('dtab').value; if (t) load($('durl').value.trim() || undefined, t); });
+$('dtab').addEventListener('change', () => { const t = $('dtab').value; if (t) { const u = $('durl').value.trim(); load(u === DURL ? undefined : u || undefined, t); } });   /* link do Boo tự điền thì không gửi lại, để không ghim file này cho lớp */
+let DURL = '';
 function driveTabs(dr) {
   const t = (dr && dr.tabs) || []; $('dtabs').hidden = !t.length;
   $('dtab').replaceChildren(el('option', { value: '', textContent: 'Choose a tab…' }), ...t.map((n) => el('option', { value: n, textContent: n.trim() })));
@@ -110,21 +111,48 @@ function driveTabs(dr) {
 }
 /* mục Drive: giáo viên đọc tiếng Anh, văn phòng đọc tiếng Việt */
 const T = (en, vi) => (office ? vi : en);
-if (office) Object.entries({ dttl: 'Boo lấy phiếu giáo viên viết trên Drive', dnow: 'Lấy phiếu từ Drive', dtabl: 'Tab trong file' }).forEach(([k, v]) => { $(k).textContent = v; });
+if (office) Object.entries({ dttl: 'Boo lấy phiếu giáo viên viết trên Drive', dnow: 'Lấy phiếu từ Drive', dtabl: 'Tab trong file', dlopl: 'Bạn muốn lấy dữ liệu của lớp nào?', dlopb: 'Lấy phiếu lớp này' }).forEach(([k, v]) => { $(k).textContent = v; });
 $('dnow').addEventListener('click', async () => {
   if (sua && !confirm(T('Your latest changes are not saved. Get data from Drive anyway?', 'Phiếu đang sửa chưa lưu. Vẫn lấy phiếu từ Drive?'))) return;
   const m = $('dmsg'); $('dnow').disabled = true; m.className = 'muted'; m.textContent = T('Boo is looking in the folder…', 'Boo đang tìm trong folder…');
   try { await load('', '', true); } finally { $('dnow').disabled = false; }
 });
+/* lớp vừa lên khoá chưa có file: hỏi lấy phiếu của lớp nào, gợi ý sẵn lớp trước */
+async function layLop(l) {
+  l = String(l || '').trim().toUpperCase().replace(/\s+/g, ' '); if (!l) { $('dlopt').focus(); return; }
+  if (sua && !confirm(T('Your latest changes are not saved. Get data from Drive anyway?', 'Phiếu đang sửa chưa lưu. Vẫn lấy phiếu từ Drive?'))) return;
+  const m = $('dmsg'), nut = $('dlop').querySelectorAll('button'); nut.forEach((b) => { b.disabled = true; }); m.className = 'muted'; m.textContent = T('Boo is opening ' + l + '…', 'Boo đang mở phiếu lớp ' + l + '…');
+  ktDo = KT;
+  try { await load('', '', false, l); } finally { $('dlop').querySelectorAll('button').forEach((b) => { b.disabled = false; }); }
+}
+$('dlopb').addEventListener('click', () => layLop($('dlopt').value));
+$('dlopt').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); layLop($('dlopt').value); } });
+function driveLop(dr) {
+  const hoi = !!dr && dr.error === 'hoi', g = (hoi && dr.goiY) || []; $('dlop').hidden = !(dr && dr.lops); $('dlop').classList.toggle('hoi', hoi); if (!dr || !dr.lops) return;
+  $('dlopt').value = hoi ? dr.khong || '' : dr.own ? '' : dr.khac || LOP;
+  LOPS = dr.lops; GOI = g; goiLop('');
+}
+/* gõ 1-2 từ là hiện các lớp có file khớp mọi từ đã gõ, thứ tự nào cũng được: "b47", "star 47", "grf mo". Chưa gõ thì hiện lớp gợi ý */
+let LOPS = [], GOI = [];
+function goiLop(v) {
+  const tu = String(v || '').toUpperCase().split(/\s+/).filter(Boolean), khop = (n) => tu.every((t) => n.includes(t) || n.replace(/ /g, '').includes(t));
+  const dau = (n) => (GOI.includes(n) ? 0 : n.startsWith(tu[0]) ? 1 : n.split(' ').some((x) => x.startsWith(tu[0])) ? 2 : 3);
+  const r = tu.length ? LOPS.filter(khop).sort((a, b) => dau(a) - dau(b)).slice(0, 8) : GOI;
+  $('dgoi').replaceChildren(...(tu.length && !r.length ? [el('span', { className: 'muted', textContent: T('No class file matches.', 'Chưa có file lớp nào khớp.') })] : r.map((n) => { const b = el('button', { type: 'button', textContent: n }); b.addEventListener('click', () => layLop(n)); return b; })));
+}
+$('dlopt').addEventListener('input', () => goiLop($('dlopt').value));
 function driveMsg(dr, asked, fold, cu) {
   const m = $('dmsg'), a = $('dfold');
   a.hidden = !fold; if (fold) { a.href = fold.url; a.textContent = 'Folder ' + fold.name + ' ↗'; }
-  if (dr && dr.url && !$('durl').value) $('durl').value = dr.url;
-  driveTabs(dr);
+  if ($('durl').value.trim() === DURL) $('durl').value = (dr && dr.url) || ''; DURL = (dr && dr.url) || '';
+  driveTabs(dr); driveLop(dr);
   const noi = (c, en, vi) => { m.className = c; m.textContent = T(en, vi); };
-  if (dr && dr.error === 'no-file') noi('bad', 'No file named ' + LOP + ' in this folder. Please name the file with the class name, or paste the link of the file.', 'Folder này chưa có file tên ' + LOP + '.');
+  if (dr && dr.error === 'hoi') {
+    const c = dr.khong || LOP, g = dr.goiY && dr.goiY.length;
+    noi('bad', 'No file named ' + c + ' on Drive yet. ' + (g ? 'Choose a class below, or type a class name.' : 'Type the class whose file you want to open.'), 'Chưa có file tên ' + c + ' trên Drive. ' + (g ? 'Bạn chọn lớp gợi ý bên dưới, hoặc nhập tên lớp khác nhé.' : 'Bạn nhập tên lớp muốn lấy phiếu nhé.'));
+  } else if (dr && dr.error === 'no-file') noi('bad', 'No file named ' + LOP + ' in this folder. Please name the file with the class name, or paste the link of the file.', 'Folder này chưa có file tên ' + LOP + '.');
   else if (dr && dr.error) noi('bad', 'Could not open this Drive file. Please share it with the center account (Editor or Viewer), then try again.', 'Chưa mở được file trên Drive. Nhờ giáo viên chia sẻ file cho tài khoản trung tâm nhé.');
-  else if (dr && dr.students && dr.students.length) { const t = dr.file + ' · tab ' + dr.tab.trim() + ' · ' + dr.students.length; noi('ok', '✔ ' + t + (dr.students.length === 1 ? ' student' : ' students') + (cu ? '. The web already has the latest version.' : '.') + (dr.doan ? ' Tab names have no month, so this is the last tab. You can choose another tab below.' : ''), '✔ ' + t + ' bé' + (cu ? '. Bản trên web đã mới nhất.' : '.') + (dr.doan ? ' Tên tab không ghi tháng nên Boo lấy tab cuối, bạn chọn tab khác bên dưới được nhé.' : '')); }
+  else if (dr && dr.students && dr.students.length) { const t = dr.file + ' · tab ' + dr.tab.trim() + ' · ' + dr.students.length; noi('ok', '✔ ' + t + (dr.students.length === 1 ? ' student' : ' students') + (cu ? '. The web already has the latest version.' : '.') + (dr.doan ? ' Tab names have no month, so this is the last tab. You can choose another tab below.' : '') + (dr.khac ? ' This is the file of ' + dr.khac + '.' : ''), '✔ ' + t + ' bé' + (cu ? '. Bản trên web đã mới nhất.' : '.') + (dr.doan ? ' Tên tab không ghi tháng nên Boo lấy tab cuối, bạn chọn tab khác bên dưới được nhé.' : '') + (dr.khac ? ' Đây là phiếu của lớp ' + dr.khac + ', bạn xem đúng rồi thì bấm lưu nhé.' : '')); }
   else if (dr && dr.tab) noi('bad', 'Tab ' + dr.tab.trim() + ' has no student list yet. You can choose another tab below.', 'Tab ' + dr.tab.trim() + ' chưa có tên bé nào. Bạn chọn tab khác bên dưới được nhé.');
   else if (dr && dr.url) noi(asked ? 'bad' : 'muted', 'File found (' + dr.file + ') but no tab for this month. Please choose the tab below.', 'Có file ' + dr.file + ' nhưng chưa thấy tab của tháng này. Bạn chọn tab bên dưới nhé.');
   else noi(asked ? 'bad' : 'muted', 'No file named ' + LOP + ' on Drive yet.', 'Chưa có file tên ' + LOP + ' trên Drive.');
@@ -139,16 +167,16 @@ function ktBao(co) {
   parent.postMessage({ pnxKt: { thang, co: co && L.length > 0, n: L.length, thieu: L.map((s) => ({ ten: ten(s), muc: KTM.filter(([k]) => !String(s[k] || '').trim()).map((m) => m[1]) })).filter((x) => x.muc.length) } }, location.origin);
 }
 /* moi: bấm nút lấy phiếu từ Drive. Bản web mới hơn file Drive thì giữ bản web */
-async function load(url, tab, moi) {
+async function load(url, tab, moi, tu) {
   if (moi) ktDo = KT;
   thang = $('thang').value; status('Loading…');
-  const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}, tab ? { tab } : {}, moi ? { moi: 1 } : {}, KT ? { kt: 1 } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
+  const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}, tab ? { tab } : {}, moi ? { moi: 1 } : {}, tu ? { tu } : {}, KT ? { kt: 1 } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'The server needs an update (Apps Script). Please tell the manager.' : errEn(j.error) || 'Could not load the report card.', 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
   const coPhieu = !!(j.saved || (j.drive && j.drive.students && j.drive.students.length));
   if (ktDo && !coPhieu) {   /* lớp kết khoá cuối tháng trước: phiếu nằm ở tháng trước */
-    const o = $('thang'); if (o.selectedIndex < o.options.length - 1) { o.selectedIndex++; return load(url, tab, moi); }
-    ktDo = false; o.selectedIndex = 0; return load(url, tab);
+    const o = $('thang'); if (o.selectedIndex < o.options.length - 1) { o.selectedIndex++; return load(url, tab, moi, tu); }
+    ktDo = false; o.selectedIndex = 0; return load(url, tab, false, tu);
   }
   ktDo = false;
   WS = j.ws || WS; HIST = j.hist || {}; DD = j.dd || {}; VID = j.vid || null;
@@ -164,11 +192,11 @@ async function load(url, tab, moi) {
     msg = topics().length ? 'New report card: lesson content filled in from the lesson plan (topic: ' + (t.topic || '') + '). You can edit it.' : 'New report card: no template for this level yet, please fill in the lesson content.';
   }
   // phiếu cô ghi trên Drive mới hơn bản web → lấy nội dung Drive
-  const dr = j.drive, coDr = !!(dr && dr.students && dr.students.length), layDr = coDr && !!(url || tab || !j.saved || dr.updated > (j.savedAt || 0));
+  const dr = j.drive, coDr = !!(dr && dr.students && dr.students.length), layDr = coDr && !!(url || tab || tu || !j.saved || dr.updated > (j.savedAt || 0));
   sua = false;
   if (layDr) { mergeDrive(dr); dirty = true; msg = 'Updated from the Drive report card (' + dr.file + ' · tab ' + dr.tab + ', edited ' + new Date(dr.updated).toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + '). Press Save to keep it on the web.'; }
   else if (dr && dr.tab) msg += ' Drive tab ' + dr.tab + ' is already on the web.';
-  status(msg, 'ok'); driveLink(dr); driveMsg(dr, !!(url || tab || moi), j.folder, moi && !layDr);
+  status(msg, 'ok'); driveLink(dr); driveMsg(dr, !!(url || tab || moi || tu), j.folder, moi && !layDr);
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false); fillDd(); D.students.forEach(fillVid);
   if (!D.students.length) D.students.push(newStu());

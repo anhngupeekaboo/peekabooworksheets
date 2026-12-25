@@ -59,10 +59,25 @@
     window.addEventListener('message', nhan); dong.onclick = function () { d.close(); }; d.addEventListener('close', function () { window.removeEventListener('message', nhan); d.remove(); });
     document.body.append(d); d.showModal();
   }
+  /* mục "📝 Phiếu nhận xét" trên thanh menu: bấm là mở danh sách ngay tại chỗ, số đỏ = phiếu cô đã nộp đang chờ xem.
+     Dashboard tự vẽ nút (tong/dash.js) rồi gán PKPnx.nut; Văn phòng thêm nút bằng PKPnx.nav() */
+  function menu() {
+    var b = PKPnx.nut; if (!b || !D) return; [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); });
+    var n = D.wait.length, t = n + ' lớp đã nộp phiếu nhận xét, chờ xem'; if (!n || !window.PKCenter) return;
+    var x = PKCenter.bubble(n); x.title = t; x.setAttribute('aria-label', t); b.append(x);
+  }
+  /* phiếu cô vừa nộp: bong bóng cạnh Boo, mỗi phiếu báo một lần trên máy này */
+  function baoMoi(W) {
+    var K = 'pnx-thay', cu = []; try { cu = JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) {}
+    var ma = function (x) { return x.lop + '|' + x.last + '|' + x.luc; };
+    TB.baoNop(W.filter(function (x) { return cu.indexOf(ma(x)) < 0; }), function () { try { localStorage.setItem(K, JSON.stringify(W.map(ma))); } catch (e) {} });
+  }
   function tai() {
     return post(O.EP, { type: 'pnx_list', gv: O.u, pw: O.p }).then(function (j) {
-      if (!j.ok) return; D = j; tags = tags.filter(function (t) { return t.el.isConnected; }); tags.forEach(fill);
-      if (TB) TB.ve({ due: j.due.map(function (x) { return { lop: x.lop, gv: x.gv, left: con(x.han), last: x.last, test: x.test !== false, nhac: x.nhac, thieu: x.thieu }; }), wait: j.wait.map(function (x) { return { lop: x.lop, gv: x.gv, done: dm(x.done), last: x.last }; }), sheet: j.sheet });
+      if (!j.ok) return; D = j; tags = tags.filter(function (t) { return t.el.isConnected; }); tags.forEach(fill); menu();
+      var W = j.wait.map(function (x) { return { lop: x.lop, gv: x.gv, done: dm(x.done), luc: x.done, last: x.last }; });
+      if (TB) TB.ve({ due: j.due.map(function (x) { return { lop: x.lop, gv: x.gv, left: con(x.han), last: x.last, test: x.test !== false, nhac: x.nhac, thieu: x.thieu }; }), wait: W, sheet: j.sheet });
+      if (TB) baoMoi(W);
     }).catch(function () {});
   }
   /* gọi sau khi đăng nhập. o.url(lớp) = link trang phiếu nhận xét của lớp, o.classes = danh sách lớp */
@@ -76,5 +91,12 @@
       setInterval(function () { if (!document.hidden) tai(); }, 3e5);
     }
     tai();
+  };
+  PKPnx.mo = function () { if (TB) TB.mo(); };
+  PKPnx.nav = function () {
+    var home = document.querySelector('header nav a.on'); if (!home || !TB) return;
+    var a = PKPnx.nut = el('a', { href: '#phieu-nhan-xet' }, ['📝 Phiếu nhận xét']); home.after(a);
+    /* nghe ở document trước các nút menu khác, để mục đang mở vẫn đứng yên phía sau danh sách */
+    document.addEventListener('click', function (e) { if (a.contains(e.target)) { e.preventDefault(); e.stopPropagation(); TB.mo(); } }, true); menu();
   };
 })();
