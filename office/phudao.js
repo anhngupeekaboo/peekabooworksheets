@@ -170,10 +170,10 @@
       if (!L.length) { wh.append(el('p', { style: 'padding:14px 4px' }, ['Chưa có bé nào. Bé vắng sẽ tự vào đây sau khi điểm danh.'])); return; }
       wh.append(el('table', {}, [el('thead', {}, [el('tr', {}, ['Bé', 'GV chủ nhiệm', 'Vắng', 'Lesson plan', 'Nội dung cần hỗ trợ', 'GV phụ đạo', 'Buổi phụ đạo', ''].map(function (x) { return el('th', { scope: 'col' }, [x]); }))]),
         el('tbody', {}, L.map(function (r) {
-          var dd = dayOf(D.all, r), tr = el('tr', {}, [el('td', {}, [el('strong', {}, [ten(r)]), el('br'), r.lop]), gvTd('GV chủ nhiệm', chuNhiem(r), 'Chưa rõ'), el('td', { 'data-l': 'Vắng', style: 'white-space:nowrap' }, r.vang ? [dmy(r.vang), el('br'), r.buoi ? 'Day ' + r.buoi : ''] : ['Chưa có']),
-            el('td', { 'data-l': 'Lesson plan' }, [planA(r, dd)]), el('td', { 'data-l': 'Cần hỗ trợ' }, r.nd ? [r.nd, el('br'), el('span', { class: 'mut' }, [co(r.ngnd) + ' ghi'])] : [el('span', { class: 'mut' }, ['Cô chưa ghi chú'])]),
+          var dd = dayOf(D.all, r), tr = el('tr', {}, [el('td', { 'data-loc': r.lop }, [el('strong', {}, [ten(r)]), el('br'), r.lop]), gvTd('GV chủ nhiệm', chuNhiem(r), 'Chưa rõ'), el('td', { 'data-l': 'Vắng', style: 'white-space:nowrap' }, r.vang ? [dmy(r.vang), el('br'), r.buoi ? 'Day ' + r.buoi : ''] : ['Chưa có']),
+            el('td', { 'data-l': 'Lesson plan' }, [planA(r, dd)]), el('td', { 'data-l': 'Cần hỗ trợ', 'data-loc': r.nd ? 'Đã ghi chú' : 'Chưa ghi chú' }, r.nd ? [r.nd, el('br'), el('span', { class: 'mut' }, [co(r.ngnd) + ' ghi'])] : [el('span', { class: 'mut' }, ['Cô chưa ghi chú'])]),
             gvTd('GV phụ đạo', r.gvpd, 'Chưa có lịch'),
-            el('td', { 'data-l': 'Buổi phụ đạo' }, [r.st === 'cho' ? '' : thu(r.ngay) + ' ' + dmy(r.ngay) + ', ' + r.gio, r.st === 'cho' ? '' : el('br'), el('span', { class: 'tag ' + { cho: 'k', dat: 'b', xong: 'g' }[r.st] }, [r.st === 'cho' ? (r.lv.length ? 'Vắng phụ đạo ' + dmy(r.lv[r.lv.length - 1]) + ', chờ lịch mới' : 'Chờ phụ huynh') : r.st === 'dat' ? 'Đã đăng ký' : 'Đã phụ đạo']), lechLich(r) ? el('br') : '', lechLich(r) ? el('span', { class: 'tag k' }, ['Lịch dạy đã đổi, bấm Sửa']) : '']),
+            el('td', { 'data-l': 'Buổi phụ đạo', 'data-loc': { cho: 'Chờ lịch', dat: 'Đã đặt lịch', xong: 'Đã phụ đạo' }[r.st] + (lechLich(r) ? '|Lịch dạy đã đổi' : '') }, [r.st === 'cho' ? '' : thu(r.ngay) + ' ' + dmy(r.ngay) + ', ' + r.gio, r.st === 'cho' ? '' : el('br'), el('span', { class: 'tag ' + { cho: 'k', dat: 'b', xong: 'g' }[r.st] }, [r.st === 'cho' ? (r.lv.length ? 'Vắng phụ đạo ' + dmy(r.lv[r.lv.length - 1]) + ', chờ lịch mới' : 'Chờ phụ huynh') : r.st === 'dat' ? 'Đã đăng ký' : 'Đã phụ đạo']), lechLich(r) ? el('br') : '', lechLich(r) ? el('span', { class: 'tag k' }, ['Lịch dạy đã đổi, bấm Sửa']) : '']),
             el('td', {}, [btn(r.st === 'cho' ? 'Nhập buổi' : r.st === 'dat' ? 'Sửa' : 'Xem', 'o', function () { r.st === 'xong' ? xem(pg, r) : xep(pg, r); })])]);
           return tr;
         }))]));
@@ -257,6 +257,7 @@
     }
     function ft() { var f = d.querySelector('.dd-ft'); if (!f) { f = el('div', { class: 'dd-ft' }); d.querySelector('.tb').after(f); } return f; }
     function ve(j) {
+      if (window.PKCot) PKCot.goc(tb);   /* bảng đang lọc / sắp xếp thì trả về thứ tự danh sách lớp trước khi ghép cột điểm danh */
       [].forEach.call(d.querySelectorAll('.ddc,.ddh,tr.ddn'), function (x) { x.remove(); });
       var V = {}, moi = !j.ds.some(function (x) { return x.v; }), hr = tb.tHead.rows[0], body = tb.tBodies[0], da = {}; j.ds.forEach(function (x) { V[x.t] = x.v || 'c'; });
       var sel = el('select', { 'aria-label': 'Ngày điểm danh' }, j.buois.map(function (x) { return el('option', { value: x[0] }, [(x[0] === j.nay ? 'Hôm nay ' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(x[0] + 'T00:00:00').getDay()] + ' ') + dmy(x[0]) + (x[1] ? ' · Day ' + x[1] : '')]); }));
