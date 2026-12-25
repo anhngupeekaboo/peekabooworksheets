@@ -321,6 +321,15 @@ ok('báo cáo giáo viên: số lớp, sĩ số, lên khoá tính một lớp, n
   assert.match(a['pnx|1'].v, /^0\/1 lớp đúng hạn\nChưa nộp: GRF STARTERS A36$/); assert.match(t['pnx|1'].v, /KET C6/);
   y.g.pnxTab_().appendRow(['GRF STARTERS A36', 'Ms. Lan', '2027-01-14', '2027-01-21', '2027-01-20 09:00', 'Đúng hạn', '', '']); assert.equal(bcO(call(y, { type: 'bc' }), 'Ms. Lan')['pnx|1'].v, 'Đúng hạn 1 lớp');
 });
+ok('phiếu trên Drive: nhận ra tab của tháng theo mọi kiểu tên các cô đang đặt', function () {
+  var y = bcFile('2026-12-25T09:00:00+07:00', bcC), T = function (n) { return y.g.tabThang_(n) && Array.from(y.g.tabThang_(n)); }, C = function (n, t) { return y.g.tabChon_(n, t); };
+  assert.deepEqual([T('12.26'), T('12. 2026'), T('4-5.26'), T('SMARTKIDS A51 + Tháng 92025'), T('SMARTKIDS B51 + Tháng 12026'), T('SMARTKIDS B51 + Tháng 122025')], [[12, 12, 2026], [12, 12, 2026], [4, 5, 2026], [9, 9, 2025], [1, 1, 2026], [12, 12, 2025]]);
+  assert.deepEqual([T('STARTERS C46 thang 11'), T(' MOVERS  B29-THANG 7-8'), T('FLYERS A21 T11-12'), T('DECEMBER')], [[11, 11, 0], [7, 8, 0], [11, 12, 0], [12, 12, 0]]);
+  ['DAY 1-8', 'FLYERS A21', 'PHIẾU NHẬN XÉT MẪU', 'TÊN LỚP + THÁNG', 'Bản sao của STARTERS C46 thang ', 'GRF MOVERS B32 9-16'].forEach(function (n) { assert.equal(T(n), null, n); });
+  var a46 = ['B46 thang 11', 'B46 thang 12', 'B46 thang 2', 'A46 thang 3', 'A46 thang 4', 'A46 thang 5', 'B46 thang 6', 'B46 thang 7', 'B46 thang 8', 'C46 thang 9', 'C46 thang 10', 'C46 thang 11'];
+  assert.equal(C(a46, '2026-11'), 'C46 thang 11'); assert.equal(C(a46, '2026-12'), '');   /* thang 12 là của năm trước */
+  assert.equal(C(['SMARTKIDS B51 + Tháng 122025', '8.2026', 'SEPTEMBER', 'DECEMBER', '1.2027'], '2026-12'), 'DECEMBER');
+});
 ok('phiếu nhận xét: nhắc cô, báo thiếu, xác nhận thì cô nhận chuông', function () {
   var y = bcFile('2027-01-20T09:00:00+07:00', bcC), lop = 'GRF STARTERS A36', gv = { gv: 'Ms. Lan', pw: 'thu' }, V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Văn phòng', pw: 'thu', lop: lop, teacher: 'Ms. Lan' }, o)); };
   var due = function () { return V('pnx_list').due.filter(function (x) { return x.lop === lop; })[0]; }, px = function () { return y.post(Object.assign({ type: 'alerts' }, gv)).px; };

@@ -1005,7 +1005,7 @@ function pnxLoad_(d) {
   var link = String(d.url || '').trim().slice(0, 300), pk = 'pnxurl-' + fbKey_(lop), props = PropertiesService.getScriptProperties();
   if (link === '-') props.deleteProperty(pk);
   else if (link) { if (!/^https:\/\/(docs|drive)\.google\.com\/.*[-\w]{25,}/.test(link)) return { ok: false, error: 'Link Drive không đúng.' }; props.setProperty(pk, link); }
-  var drive = null; try { drive = drivePnx_(lop, thang); } catch (e) { drive = { error: String(e).slice(0, 200), url: props.getProperty(pk) || '' }; }
+  var drive = null; try { drive = drivePnx_(lop, thang, String(d.tab || '').slice(0, 100)); } catch (e) { drive = { error: String(e).slice(0, 200), url: props.getProperty(pk) || '' }; }
   /* lịch sử học tập: phiếu các tháng trước của từng bé, ở mọi lớp (kể cả lớp cũ, giáo viên cũ), khớp theo họ tên */
   var names = roster.concat(prevStudents).concat(saved && saved.students ? saved.students : []).map(function (s) { return s.name; });
   var hist = {}; try { hist = histOf_(rows, names, lop, thang); } catch (e) {}
@@ -1439,13 +1439,6 @@ function xlsxGrids_(files, want, max) {
   });
   return out;
 }
-/* tab của tháng: "12.26" ↔ 2026-12; "4-5.26" gồm tháng 4 và 5 */
-function tabMatch_(name, thang) {
-  var m = String(name).trim().match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*[.\/]\s*(\d{2,4})$/); if (!m) return false;
-  var y = +m[3]; if (y < 100) y += 2000;
-  var a = +m[1], b = m[2] ? +m[2] : a, mo = +thang.slice(5, 7);
-  return y === +thang.slice(0, 4) && mo >= a && mo <= b;
-}
 /* "6/8" gõ vào Excel hay bị đổi thành ngày (số 46147) → đổi lại "d/m" */
 function frac_(v) {
   v = String(v == null ? '' : v).trim();
@@ -1500,23 +1493,44 @@ function parsePnxGrid_(g) {
 }
 
 /* file phiếu của lớp trên Drive (folder PHIẾU NHẬN XÉT) → nội dung tab tháng; đọc được cả .xlsx lẫn Google Sheet */
-function drivePnx_(lop, thang) {
+/* Tên tab phiếu các cô đang đặt: "12.2026", "4-5.26", "SMARTKIDS A51 + Tháng 92025", "STARTERS C46 thang 11", "MOVERS B29-THANG 7-8", "FLYERS A21 T11-12", "DECEMBER".
+   Trả về [tháng đầu, tháng cuối, năm hoặc 0], hoặc null nếu tên không ghi tháng */
+var THANG_EN = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+function tabThang_(name) {
+  var u = String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(), nam = function (y) { return y ? (+y < 100 ? 2000 + +y : +y) : 0; }, m;
+  if (!(m = u.match(/^(\d{1,2})(?: ?[-–] ?(\d{1,2}))? ?[.\/] ?(\d{4}|\d{2})$/)) && !(m = u.match(/(?:THANG|\bT) ?(\d{1,2}?)(?: ?[-–] ?(\d{1,2}))? ?[.\/]? ?(20\d\d)?$/))) {
+    m = u.match(/^([A-Z]{3,9})\.? ?(20\d\d)?$/); var e = m ? THANG_EN.map(function (x) { return x === m[1] || x.slice(0, 3) === m[1]; }).indexOf(true) + 1 : 0;
+    return e ? [e, e, nam(m[2])] : null;
+  }
+  var a = +m[1], b = m[2] ? +m[2] : a;
+  return a >= 1 && a <= 12 && b >= a && b <= 12 ? [a, b, nam(m[3])] : null;
+}
+/* tab của tháng cần lấy: ưu tiên tab ghi đúng năm. Tab không ghi năm chỉ nhận trong 6 tab có tháng cuối file (mỗi tháng một tab), để không lấy nhầm tháng này của năm trước */
+function tabChon_(names, thang) {
+  var y = +thang.slice(0, 4), mo = +thang.slice(5, 7), ds = names.map(function (n) { return { n: n, t: tabThang_(n) }; }).filter(function (x) { return x.t; });
+  var co = function (x) { return mo >= x.t[0] && mo <= x.t[1]; };
+  var dung = ds.filter(function (x) { return x.t[2] === y && co(x); }), gan = ds.slice(-6).filter(function (x) { return !x.t[2] && co(x); });
+  return dung.length ? dung[0].n : gan.length ? gan[gan.length - 1].n : '';
+}
+function drivePnx_(lop, thang, tab) {   /* tab: cô tự chọn tab trong file */
   var own = PropertiesService.getScriptProperties().getProperty('pnxurl-' + fbKey_(lop)) || '';
   var url = own || fbFind_(feedbackMap_(), lop), id = (String(url).match(/[-\w]{25,}/) || [])[0]; if (!id) return null;
   var f = DriveApp.getFileById(id), mt = f.getMimeType();
   if (mt === MimeType.SHORTCUT) { id = f.getTargetId(); f = DriveApp.getFileById(id); mt = f.getMimeType(); }
-  var upd = f.getLastUpdated().getTime(), ck = 'dpnx-' + id + '-' + thang + '-' + upd, cache = CacheService.getScriptCache(), hit = cache.get(ck);
+  var upd = f.getLastUpdated().getTime(), ck = 'dpnx2-' + id + '-' + thang + '-' + upd + (tab ? '-' + fbKey_(tab) : ''), cache = CacheService.getScriptCache(), hit = cache.get(ck);
   if (hit) return JSON.parse(hit);
-  var grids = {}, want = function (n) { return tabMatch_(n, thang); };
+  var grids = {}, ten = [], chon = '', want = function (n) { return n === chon; };
   if (mt === MimeType.GOOGLE_SHEETS) {
-    SpreadsheetApp.openById(id).getSheets().forEach(function (sh) { if (want(sh.getName())) grids[sh.getName()] = sh.getRange(1, 1, Math.min(sh.getMaxRows(), 80), Math.min(sh.getMaxColumns(), 20)).getDisplayValues(); });
+    var shs = SpreadsheetApp.openById(id).getSheets(); ten = shs.map(function (sh) { return sh.getName(); }); chon = ten.indexOf(tab) >= 0 ? tab : tabChon_(ten, thang);
+    shs.forEach(function (sh) { if (want(sh.getName())) grids[sh.getName()] = sh.getRange(1, 1, Math.min(sh.getMaxRows(), 80), Math.min(sh.getMaxColumns(), 20)).getDisplayValues(); });
   } else {
     var files = {}, blob = f.getBlob(); blob.setContentType('application/zip');
-    Utilities.unzip(blob).forEach(function (b) { var n = b.getName(); if (/^xl\/(workbook\.xml|sharedStrings\.xml|_rels\/workbook\.xml\.rels|worksheets\/[^\/]+\.xml)$/.test(n)) files[n] = b.getDataAsString('UTF-8'); });
-    grids = xlsxGrids_(files, want);
+    Utilities.unzip(blob).forEach(function (b) { var n = b.getName(); if (/^xl\/(workbook\.xml|sharedStrings\.xml|_rels\/workbook\.xml\.rels|worksheets\/[^\/]+\.xml)$/.test(n)) Object.defineProperty(files, n, { get: function () { return b.getDataAsString('UTF-8'); } }); });   /* chỉ đọc tab cần lấy, file lớp có tới 25 tab */
+    (files['xl/workbook.xml'] || '').replace(/<sheet\b[^>]*>/g, function (m) { ten.push(xmlText_((m.match(/name="([^"]*)"/) || [])[1] || '')); });
+    chon = ten.indexOf(tab) >= 0 ? tab : tabChon_(ten, thang); grids = xlsxGrids_(files, want);
   }
   var names = Object.keys(grids), p = names.length ? parsePnxGrid_(grids[names[0]]) : null;
-  var out = { url: f.getUrl(), own: !!own, file: f.getName(), tab: names[0] || '', updated: upd, common: p ? p.common : {}, students: p ? p.students : [] };
+  var out = { url: f.getUrl(), own: !!own, file: f.getName(), tab: names[0] || '', tabs: ten, updated: upd, common: p ? p.common : {}, students: p ? p.students : [] };
   try { cache.put(ck, JSON.stringify(out), 1800); } catch (e) {}
   return out;
 }
