@@ -348,7 +348,7 @@ function lpKey_(d) {
    Văn phòng / Dashboard thấy thông báo, bấm "Xác nhận" thì dòng được ghi vào file "BÁO CÁO GIÁO VIÊN 2027"
    (folder thông tin giáo viên 2027), tab "Phiếu nhận xét" (từng lớp) + tab "Tổng hợp" (mỗi cô 1 dòng, 12 tháng). */
 var PNX_FOLDER = '1aUfuo7e83r6LL27-FjRBTSan2jHHepg0', PNX_DAYS = 7;
-var PNX_BC = ['Lớp', 'Giáo viên', 'Buổi cuối', 'Hạn phiếu NX', 'GV bấm hoàn thành', 'Đúng hạn?', 'VP xác nhận', 'Người xác nhận'];
+var PNX_BC = ['Lớp', 'Giáo viên', 'Buổi cuối', 'Hạn phiếu NX', 'GV bấm hoàn thành', 'Đúng hạn?', 'VP xác nhận', 'Người xác nhận', 'Đã in', 'Người in'];
 function pnxBook_() {
   var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('PNX_BOOK'), ss = null;
   if (id) try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; }
@@ -395,7 +395,7 @@ function pnxCuaLop_(c, rows, th) {
 function pnxAll_() {
   var sh = pnxTab_(), n = sh.getLastRow() - 1;
   return (n > 0 ? sh.getRange(2, 1, n, PNX_BC.length).getDisplayValues() : []).map(function (r, i) {
-    return { row: i + 2, lop: r[0], gv: r[1], last: r[2], han: r[3], done: r[4], ok: r[5], xn: r[6], ai: r[7] };
+    return { row: i + 2, lop: r[0], gv: r[1], last: r[2], han: r[3], done: r[4], ok: r[5], xn: r[6], ai: r[7], daIn: r[8], aiIn: r[9] };
   });
 }
 function pnxDone_(d) {
@@ -423,7 +423,9 @@ function pnxList_(d) {
   pnlRows_().forEach(function (r) {   /* lần nhắc hôm nay, lần báo thiếu gần nhất */
     due.forEach(function (c) { if (r[2] !== c.lop || r[3] !== c.gv || r[4] !== c.han) return; if (r[1] === 'nhac' && r[0].slice(0, 10) === today) c.nhac = r[0]; if (r[1] === 'thieu') c.thieu = r[5]; });
   });
-  return { ok: true, wait: rows.filter(function (x) { return !x.xn; }), due: due, sheet: pnxBook_().getUrl() };
+  /* xong: đã xác nhận, trang Phiếu nhận xét chia thành Cần in và Đã in (in rồi thì giữ 60 ngày) */
+  var tu = addDays_(today, -60), xong = rows.filter(function (x) { return x.xn && (!x.daIn || x.daIn.slice(0, 10) >= tu); });
+  return { ok: true, wait: rows.filter(function (x) { return !x.xn; }), xong: xong, due: due, sheet: pnxBook_().getUrl() };
 }
 /* Lời báo cho giáo viên (chuông và Boo ở trang giáo viên), tab "Nhắc phiếu": nhac = tới hạn, thieu = phiếu còn thiếu, nhan = đã ghi nhận */
 var PNL_TAB = 'Nhắc phiếu', PNL_HEAD = ['Lúc', 'Loại', 'Lớp', 'Giáo viên', 'Hạn phiếu', 'Nội dung', 'Người gửi'];
@@ -475,6 +477,18 @@ function pnxConfirm_(d) {
     if (!x) return { ok: false, error: 'Không thấy lớp này.' };
     if (!x.xn) { pnxTab_().getRange(x.row, 7, 1, 2).setValues([[Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), who]]); try { pnlAdd_('nhan', lop, gv, x.han, '', who); } catch (e) {} }
     pnxSummary_();
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+/* Văn phòng in xong phiếu cả lớp; bo: 1 = bấm nhầm, đưa lại mục Cần in */
+function pnxIn_(d) {
+  var err = pnxStaff_(d); if (err) return { ok: false, error: err };
+  var lop = clean_(d.lop, 60), gv = clean_(d.teacher, 60), lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var x = pnxAll_().filter(function (r) { return r.xn && r.lop === lop && r.gv === gv && r.last === d.last; })[0], sh = pnxTab_();
+    if (!x) return { ok: false, error: 'Lớp này chưa được xác nhận phiếu.' };
+    if (!sh.getRange(1, 9).getDisplayValue()) sh.getRange(1, 9, 1, 2).setValues([PNX_BC.slice(8)]).setFontWeight('bold').setBackground('#fff3c4');   /* file tạo trước khi có hai cột này */
+    sh.getRange(x.row, 9, 1, 2).setValues([d.bo ? ['', ''] : [Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60)]]);
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
@@ -855,6 +869,7 @@ function doPost(e) {
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
   if (d.type === 'pnx_list') return json_(pnxList_(d));
   if (d.type === 'pnx_confirm') return json_(pnxConfirm_(d));
+  if (d.type === 'pnx_in') return json_(pnxIn_(d));
   if (d.type === 'pnx_nhac') return json_(pnxNhac_(d));
   if (d.type === 'pnx_thieu') return json_(pnxThieu_(d));
   if (d.type === 'assign') return json_(assign_(d));
