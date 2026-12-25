@@ -6,6 +6,7 @@
      wait = [{ lop, gv, done }] cô đã nộp, văn phòng chưa xác nhận
    Giáo viên có phiếu trễ: Boo khóc cầm lời nhắc đứng luôn trên trang chủ, không có nút đóng, tới khi nộp phiếu.
    Trang mở trong khung (bài tập, lesson plan) có thể đang chiếu cho học sinh nên chỉ còn nút Boo và số.
+   Boo kéo đi được bằng chuột hoặc ngón tay, máy nhớ chỗ đã đặt (PKKeo, trang viết phiếu giaovien/pnx/boo.js dùng chung).
    Sửa lời Boo ở phần LOI và loiNhac. */
 (function () {
   var LOI = {
@@ -19,7 +20,7 @@
   var IMG = new URL('../theme/boo/', document.currentScript.src).href;
   var HINH = { tre: 'cute', nay: 'write', sap: 'report', cho: 'office', xong: 'love', nhac: 'mail', buon: 'cry' };
   var CSS = '.pxt,.pxt *,.pxn,.pxn *,.pxg,.pxg *{box-sizing:border-box}.pxt [hidden],.pxt[hidden],.pxn[hidden],.pxg[hidden],html.pks-on .pxg{display:none!important}html:has(iframe.pk-bv) .pxn{display:none!important}.pxt button,.pxg button,.pxn{all:unset;box-sizing:border-box;cursor:pointer}.pxt button:focus-visible,.pxn:focus-visible{outline:3px solid #F5931E;outline-offset:2px}' +
-    '.pxn{position:fixed;right:0;bottom:22px;z-index:52;width:112px;text-align:center;font:800 15px/1.2 "Baloo 2",Nunito,system-ui,sans-serif}.pxn img{display:block;width:104px;height:96px;object-fit:contain;margin:0 0 -10px 8px;filter:drop-shadow(0 4px 6px rgba(34,38,74,.25))}.pxn span{position:relative;display:block;background:#33479C;color:#fff;border:2px solid #fff;border-right:0;border-radius:16px 0 0 16px;padding:7px 6px 8px;box-shadow:-2px 4px 12px rgba(34,38,74,.28)}.pxn b{position:absolute;top:4px;left:4px;min-width:32px;height:32px;border-radius:99px;background:#C8102E;border:2px solid #fff;color:#fff;font:800 17px/28px Nunito,system-ui,sans-serif;padding:0 6px}.pxn b:empty{display:none}' +
+    '.pxn{position:fixed;right:0;bottom:22px;z-index:52;width:112px;text-align:center;font:800 15px/1.2 "Baloo 2",Nunito,system-ui,sans-serif}.pxn img{display:block;width:104px;height:96px;object-fit:contain;margin:0 0 -10px 8px;filter:drop-shadow(0 4px 6px rgba(34,38,74,.25))}.pxn span{position:relative;display:block;background:#33479C;color:#fff;border:2px solid #fff;border-right:0;border-radius:16px 0 0 16px;padding:7px 6px 8px;box-shadow:-2px 4px 12px rgba(34,38,74,.28)}.pxn b{position:absolute;top:4px;left:4px;min-width:32px;height:32px;border-radius:99px;background:#C8102E;border:2px solid #fff;color:#fff;font:800 17px/28px Nunito,system-ui,sans-serif;padding:0 6px}.pxn b:empty{display:none}.pxn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pxn img{-webkit-user-drag:none;pointer-events:none}.pxn.roi span{border-right:2px solid #fff;border-radius:16px;padding-left:2px;padding-right:2px;white-space:nowrap}.pxn.keo{cursor:grabbing;opacity:.92}' +
     '.pxg{position:fixed;right:122px;bottom:26px;z-index:52;width:min(330px,calc(100vw - 132px));max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:8px;font:700 16px/1.4 Nunito,system-ui,sans-serif;color:#22264A}.pxg>div{background:#fff;border:3px solid #C8102E;border-radius:20px 20px 6px 20px;padding:12px 14px;box-shadow:0 8px 24px rgba(34,38,74,.24)}.pxg p{margin:0 0 9px}.pxg button{background:#C8102E;color:#fff;border-radius:99px;padding:8px 18px;font-weight:800;font-size:15px}.pxg button.w,.pxt li button.w{background:#fff;color:#33479C;border:2px solid #33479C;padding:6px 13px}.pxg button.w{margin-left:8px}.pxg>div.moi{border-color:#00754F}.pxg .moi button:not(.w){background:#00754F}.pxt li>div{display:flex;flex-direction:column;gap:6px;text-align:center}.pxt-e{margin:10px 0 0;color:#C8102E;font-weight:800}.pxt-s{display:inline-block;margin-top:16px;color:#33479C;font-weight:800}.pxg button:focus-visible{outline:3px solid #F5931E;outline-offset:2px}' +
     '.pxt{position:fixed;top:0;right:0;bottom:0;z-index:61;width:350px;background:#FFFCF2;box-shadow:-8px 0 28px rgba(34,38,74,.22);display:flex;flex-direction:column;font:600 15px/1.4 Nunito,system-ui,sans-serif;color:#22264A}' +
     '.pxt-h{flex:none;display:flex;align-items:center;gap:8px;background:#FFD84D;color:#22264A;padding:12px 14px}.pxt-h h2{margin:0;color:#22264A;font:800 20px/1.2 "Baloo 2",Nunito,system-ui,sans-serif}.pxt-h i{font-style:normal;background:#33479C;color:#fff;border-radius:99px;min-width:28px;text-align:center;padding:2px 8px;font-weight:800}.pxt .pxt-x{margin-left:auto;font-weight:800;padding:8px 10px;border-radius:99px;background:#fff;color:#22264A}' +
@@ -45,6 +46,40 @@
     g[3][2] = D.wait; if (vp) g.unshift(g.pop());   /* văn phòng: phiếu cô đã nộp lên đầu để xem và xác nhận */
     return g.filter(function (x) { return x[2].length; });
   }
+  /* Kéo Boo b đi chỗ khác. hop: khung đi theo Boo (lời nhắc, khung nhắn tin). Chỗ đặt nhớ trên máy theo tỉ lệ màn hình nên đổi cỡ màn hình Boo vẫn nằm trong khung */
+  window.PKKeo = function (b, hop, luon) {
+    var KHOA = 'pk-boo-cho', cho = null, bd = null, vuaKeo = 0;
+    try { cho = JSON.parse(localStorage.getItem(KHOA) || 'null'); } catch (e) {}
+    if (cho && !(cho.x >= 0 && cho.x <= 1 && cho.y >= 0 && cho.y <= 1)) cho = null;
+    function kep(v, a, c) { return Math.max(a, Math.min(v, Math.max(a, c))); }
+    function dat() {
+      if (cho && b.offsetWidth) { b.style.left = cho.x * (innerWidth - b.offsetWidth) + 'px'; b.style.top = cho.y * (innerHeight - b.offsetHeight) + 'px'; b.style.right = b.style.bottom = 'auto'; b.classList.toggle('roi', cho.x < 0.995); }
+      theo();
+    }
+    function theo() {
+      if (!hop || !hop.offsetWidth || !b.offsetWidth || !(cho || luon)) return;
+      var r = b.getBoundingClientRect(), w = hop.offsetWidth, h = hop.offsetHeight, x, y = r.bottom - h;
+      if (r.left >= w + 12) x = r.left - w - 8; else if (innerWidth - r.right >= w + 12) x = r.right + 8;
+      else { x = r.left + r.width / 2 - w / 2; y = r.top >= h + 12 ? r.top - h - 6 : r.bottom + 6; }
+      hop.style.left = kep(x, 8, innerWidth - w - 8) + 'px'; hop.style.top = kep(y, 8, innerHeight - h - 8) + 'px'; hop.style.right = hop.style.bottom = 'auto';
+    }
+    b.addEventListener('pointerdown', function (e) { if (e.button) return; var r = b.getBoundingClientRect(); vuaKeo = 0; bd = { x: e.clientX, y: e.clientY, l: r.left, t: r.top, id: e.pointerId, di: false }; try { b.setPointerCapture(e.pointerId); } catch (x) {} });
+    b.addEventListener('pointermove', function (e) {
+      if (!bd || e.pointerId !== bd.id) return; var dx = e.clientX - bd.x, dy = e.clientY - bd.y;
+      if (!bd.di) { if (Math.abs(dx) + Math.abs(dy) < 8) return; bd.di = true; b.classList.add('keo'); }
+      cho = { x: kep((bd.l + dx) / Math.max(1, innerWidth - b.offsetWidth), 0, 1), y: kep((bd.t + dy) / Math.max(1, innerHeight - b.offsetHeight), 0, 1) }; dat();
+    });
+    function tha() { if (!bd) return; if (bd.di) { vuaKeo = Date.now(); try { localStorage.setItem(KHOA, JSON.stringify(cho)); } catch (e) {} } bd = null; b.classList.remove('keo'); }
+    b.addEventListener('pointerup', tha); b.addEventListener('pointercancel', tha);
+    b.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    /* vừa kéo xong thì không tính là bấm */
+    b.addEventListener('click', function (e) { if (Date.now() - vuaKeo < 400) { vuaKeo = 0; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    window.addEventListener('resize', dat);
+    /* trang viết phiếu cũng có Boo này: kéo ở đó thì về đây Boo đứng đúng chỗ mới */
+    window.addEventListener('storage', function (e) { if (e.key === KHOA && e.newValue) { try { cho = JSON.parse(e.newValue); } catch (x) {} dat(); } });
+    if (window.ResizeObserver) { var ro = new ResizeObserver(dat); ro.observe(b); if (hop) ro.observe(hop); } else setTimeout(dat, 300);
+    dat(); return dat;
+  };
   window.PKThanhNhac = loiNhac;
   window.PKThanh = function (O) {
     if (!document.getElementById('pxt-css')) { var st = el('style', { id: 'pxt-css' }); st.textContent = CSS; document.head.append(st); }
@@ -55,7 +90,7 @@
     /* văn phòng: bong bóng "cô vừa nộp phiếu" hiện cạnh nút Boo (baoNop), xem hoặc bấm Để sau thì ẩn */
     /* giáo viên có phiếu trễ hạn: Boo buồn cầm lời nhắc đứng luôn trên màn hình, không có nút đóng, tới khi nộp phiếu */
     var treo = el('div', { class: 'pxg', role: 'status', hidden: '' }), tre = false, moiNop = false;
-    document.body.append(nut, treo, hop);
+    document.body.append(nut, treo, hop); window.PKKeo(nut, treo);
     function mo() { hop.hidden = false; nut.hidden = treo.hidden = true; nut.setAttribute('aria-expanded', 'true'); x.focus({ preventScroll: true }); }
     function dong() { hop.hidden = true; nut.hidden = false; treo.hidden = !tre && !moiNop; nut.setAttribute('aria-expanded', 'false'); }
     function nutNop(v) { return el('button', { type: 'button', class: 'w', title: 'Bấm khi đã viết xong phiếu cả lớp', onclick: function () { O.nop(v); } }, ['Nộp phiếu']); }

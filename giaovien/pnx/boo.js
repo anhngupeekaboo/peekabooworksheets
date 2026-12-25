@@ -1,4 +1,4 @@
-// 🐻 Boo giúp viết phiếu: soi lỗi (loi.js) và gợi ý câu cho từng ô (goi-y.js). Trang phiếu (app.js) gọi Boo(o).
+// 🐻 Boo giúp viết phiếu: soi lỗi (loi.js) và nhắn tin gợi ý câu cho từng ô (goi-y.js). Trang phiếu (app.js) gọi Boo(o).
 // o: { D(), hist(), thang(), lop, level, key, muc, vp, kt, chon(i), ve(), touch(), luu(), chuaLuu(), web(), bao(lỗi) }
 import { soi, cachViet, tuDien, RE_BE, tron, O } from './loi.js?v=1';
 import { cauCua, CAU, NHOM } from './goi-y.js?v=1';
@@ -6,14 +6,19 @@ const IMG = '../theme/boo/', TEN = Object.fromEntries([['attendance', 'Chuyên c
 const el = (t, a, k) => { const e = document.createElement(t); for (const x in a || {}) { if (x.slice(0, 2) === 'on') e[x] = a[x]; else if (a[x] != null) e.setAttribute(x, a[x]); } (k || []).forEach((c) => c != null && e.append(c)); return e; };
 const CSS = `.bl{background:#fff;border:2px solid #F2D36B;border-radius:20px;padding:12px 16px;margin:0 0 14px;font:600 16px/1.4 Nunito,system-ui,sans-serif;color:#22264A}.bl [hidden]{display:none!important}
 .bl-h{display:flex;align-items:center;gap:12px}.bl-h img{flex:none;width:60px;height:56px;object-fit:contain}.bl-h b{flex:1;font:800 19px/1.25 "Baloo 2",Nunito,sans-serif;color:#33479C}
-.bl button,.bg button{font:800 15px/1.2 Nunito,system-ui,sans-serif;border-radius:99px;padding:9px 16px;min-height:40px;cursor:pointer;border:2px solid #33479C;background:#fff;color:#33479C;white-space:nowrap}.bl button.c,.bg button.c{background:#33479C;color:#fff}.bl button.x{border-color:transparent;color:#4E5376;padding:9px 10px}.bl button:focus-visible,.bg button:focus-visible,.bg input:focus-visible,.bv button:focus-visible{outline:3px solid #F5931E;outline-offset:2px}
+.bl button{font:800 15px/1.2 Nunito,system-ui,sans-serif;border-radius:99px;padding:9px 16px;min-height:40px;cursor:pointer;border:2px solid #33479C;background:#fff;color:#33479C;white-space:nowrap}.bl button.c{background:#33479C;color:#fff}.bl button.x{border-color:transparent;color:#4E5376;padding:9px 10px}.bl button:focus-visible{outline:3px solid #F5931E;outline-offset:2px}
 .bl ul{list-style:none;margin:10px 0 0;padding:0;max-height:420px;overflow:auto}.bl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 2px;border-top:2px solid #FFF3C4}.bl li>p{flex:1 1 170px;min-width:0;margin:0;overflow-wrap:anywhere}.bl li small{display:block;font-size:14px;color:#4E5376}.bl del{color:#A5281A;text-decoration-thickness:2px}.bl ins{color:#0A5C43;font-weight:800;text-decoration:none}.bl .t{all:unset;cursor:pointer;font-weight:800;color:#33479C;text-decoration:underline;min-height:0}.bl .t:focus-visible{outline:3px solid #F5931E}
 .bl h4{margin:14px 0 0;font:800 16px/1.3 Nunito,sans-serif;color:#22264A}
-.bg{background:#FFF9E0;border:2px solid #F2D36B;border-radius:18px;padding:12px 14px;margin:8px 0 12px;font:600 15.5px/1.4 Nunito,system-ui,sans-serif;color:#22264A}.bg-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bg-h img{width:52px;height:48px;object-fit:contain}.bg-h b{flex:1 1 90px;font:800 17px/1.25 "Baloo 2",Nunito,sans-serif;color:#33479C}
-.bg .n{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.bg .n button{padding:7px 13px;min-height:38px}.bg button[aria-pressed=true]{background:#33479C;color:#fff}.bg input{box-sizing:border-box;width:100%;height:44px;margin:10px 0 0;border:2px solid #33479C;border-radius:14px;padding:0 14px;font:600 16px Nunito,system-ui,sans-serif;background:#fff;color:#22264A}
-.bg ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.bg li button{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;border-radius:14px;border-color:#F2D36B;color:#22264A;font-weight:700;line-height:1.4;padding:10px 14px}.bg li button:hover{background:#FFE88A}.bg p{margin:10px 0 0}
-.bv{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:flex-end;gap:8px;font:800 16px/1.35 Nunito,system-ui,sans-serif}.bv[hidden]{display:none}.bv button{font:inherit;cursor:pointer}.bv .b{all:unset;cursor:pointer}.bv img{display:block;width:104px;height:96px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(34,38,74,.25))}.bv div{position:relative;max-width:240px;background:#fff;color:#33479C;border:2px solid #33479C;border-radius:18px 18px 4px 18px;padding:12px 34px 12px 14px;margin-bottom:34px;box-shadow:0 6px 18px rgba(34,38,74,.18)}.bv .x{position:absolute;top:0;right:0;width:36px;height:36px;border:0;background:none;color:#4E5376;font-size:18px}
-@media(max-width:640px){.bv img{width:80px;height:74px}.bv div{max-width:200px;font-size:15px}.bg{padding:12px 10px}.bg .n button{padding:7px 10px;font-size:14px}}@media print{.bl,.bg,.bv{display:none!important}}`;
+.bt{position:fixed;right:132px;bottom:20px;z-index:45;width:360px;height:min(540px,calc(100vh - 40px));display:flex;flex-direction:column;overflow:hidden;background:#FFFCF2;border:2px solid #33479C;border-radius:22px;box-shadow:0 10px 32px rgba(34,38,74,.28);font:600 16px/1.4 Nunito,system-ui,sans-serif;color:#22264A}.bt[hidden]{display:none}
+.bt button,.bi{font:800 15px/1.2 Nunito,system-ui,sans-serif;border-radius:99px;padding:9px 14px;min-height:40px;cursor:pointer;border:2px solid #33479C;background:#fff;color:#33479C}.bt button:focus-visible,.bt input:focus-visible,.bi:focus-visible{outline:3px solid #F5931E;outline-offset:2px}
+.bt-h{flex:none;display:flex;align-items:center;gap:8px;background:#FFD84D;padding:8px 10px}.bt-h img{flex:none;width:50px;height:46px;object-fit:contain}.bt-h p{flex:1;min-width:0;margin:0;font:800 18px/1.2 "Baloo 2",Nunito,sans-serif;color:#22264A}.bt-h small{display:block;font:700 14px/1.3 Nunito,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bt-h button{flex:none;border-color:transparent}.bt-h .v{background:#C8102E;color:#fff}
+.bt-l{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:8px}.bt-l>*{flex:none}.bt-l>p{margin:0;max-width:86%;padding:9px 14px;border-radius:18px;overflow-wrap:anywhere;font-weight:700}.bt-l .b{align-self:flex-start;background:#fff;border:2px solid #F2D36B;border-bottom-left-radius:5px}.bt-l .m{align-self:flex-end;background:#33479C;color:#fff;border-bottom-right-radius:5px}
+.bt-l ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:94%}.bt-l li button{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;border-radius:16px;border-color:#F2D36B;color:#22264A;font-weight:700;line-height:1.4;padding:10px 14px}.bt-l li button:hover{background:#FFE88A}.bt-l li button[disabled]{background:#E3F5EA;border-color:#8CCBA6;color:#12512F;cursor:default}.bt-l .ht{align-self:flex-start;min-height:36px;padding:6px 14px}
+.bt-n{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0;border-top:2px solid #FFF3C4}.bt-n button{flex:none;white-space:nowrap;padding:7px 12px;min-height:38px;font-size:14.5px}.bt-f{flex:none;display:flex;gap:8px;padding:8px 10px 10px}.bt-f input{flex:1;min-width:0;box-sizing:border-box;height:44px;border:2px solid #33479C;border-radius:99px;padding:0 16px;font:600 16px Nunito,system-ui,sans-serif;background:#fff;color:#22264A}.bt-f button{background:#33479C;color:#fff}
+.bv{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;right:0;bottom:22px;z-index:40;width:112px;text-align:center;font:800 15px/1.2 "Baloo 2",Nunito,system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.bv[hidden]{display:none}.bv img{display:block;width:104px;height:96px;object-fit:contain;margin:0 0 -10px 8px;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 4px 6px rgba(34,38,74,.25))}.bv span{position:relative;display:block;background:#33479C;color:#fff;border:2px solid #fff;border-right:0;border-radius:16px 0 0 16px;padding:7px 4px 8px;box-shadow:-2px 4px 12px rgba(34,38,74,.28)}.bv.roi span{border-right:2px solid #fff;border-radius:16px}.bv.keo{cursor:grabbing;opacity:.92}.bv b{position:absolute;top:4px;left:4px;min-width:32px;height:32px;box-sizing:border-box;border-radius:99px;background:#C8102E;border:2px solid #fff;color:#fff;font:800 17px/28px Nunito,system-ui,sans-serif;padding:0 6px}.bv b:empty{display:none}.bv:focus-visible{outline:3px solid #F5931E;outline-offset:2px}
+.bn{position:fixed;right:122px;bottom:60px;z-index:41;box-sizing:border-box;max-width:240px;background:#fff;color:#33479C;border:2px solid #33479C;border-radius:18px;padding:12px 38px 12px 14px;font:800 16px/1.35 Nunito,system-ui,sans-serif;box-shadow:0 6px 18px rgba(34,38,74,.18)}.bn button{position:absolute;top:0;right:0;width:40px;height:40px;border:0;background:none;color:#4E5376;font-size:18px;cursor:pointer}
+.bi{display:flex;align-items:center;gap:8px;margin:6px 0 10px;padding:4px 16px 4px 8px;border-color:#F2D36B;background:#FFF9E0}.bi img{width:36px;height:34px;object-fit:contain}
+@media(max-width:640px){.bv{bottom:18px;width:92px;font-size:13.5px}.bv img{width:82px;height:76px}.bn{right:98px;max-width:200px;font-size:15px}.bt-n{flex-wrap:nowrap;overflow-x:auto}.bt{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto;height:min(74dvh,600px);border-radius:22px 22px 0 0;border-width:2px 0 0}}@media print{.bl,.bt,.bv,.bn,.bi{display:none!important}}`;
 
 export function Boo(o) {
   document.head.append(el('style', {}, [CSS]));
@@ -74,48 +79,82 @@ export function Boo(o) {
     return [el('ul', {}, r)];
   }
 
-  /* ---------- gợi ý câu ở ô đang viết ---------- */
-  const F = document.getElementById('form'), g = el('div', { class: 'bg', role: 'group', 'aria-label': 'Boo gợi ý câu' }), tim = el('input', { type: 'search', 'aria-label': 'Nhắn cho Boo', placeholder: 'Nhắn cho Boo, ví dụ: speaking' });
-  let o1 = null, nhom = 'khen', trang = 0;
-  const bs = () => o.D().students[+o1.dataset.i], chuan = (s) => tron(String(s).toLowerCase().normalize('NFC'));
+  /* ---------- nhắn tin với Boo: gợi ý câu cho ô đang viết ----------
+     Boo ở đây là Boo "PNX cần làm" của trang Giáo viên (cùng hình, cùng số, cùng chỗ đứng), kéo đi được (PKKeo trong office/pnx-thanh.js).
+     Đổi sang ô khác thì cuộc nhắn tin bắt đầu lại, để câu của bé này không lọt sang bé khác. */
+  const F = document.getElementById('form'), nhap = el('input', { type: 'text', 'aria-label': 'Nhắn cho Boo', placeholder: 'Nhắn cho Boo, ví dụ: speaking', autocomplete: 'off', enterkeyhint: 'send' });
+  let S1 = null, k1 = '', nhom = 'khen', trang = 0, hoiGi = '';
+  const chuan = (s) => tron(String(s).toLowerCase().normalize('NFC')), oViet = () => (S1 && F.querySelector('.stu.on [data-k="' + k1 + '"][data-i="' + o.D().students.indexOf(S1) + '"]')) || null, goi = () => S1.nickname || String(S1.name).split(' ').slice(-2).join(' ') || 'con';
   /* từ các cô hay nhắn mà trong câu viết khác */
   const DONG = [[/noi chuyen|on ao|mat trat tu/, 'noi chuyen rieng'], [/\bnoi\b|\bspeaking\b/, 'speaking'], [/\bdoc\b/, 'reading'], [/\bnghe\b|\blistening\b/, 'nghe'], [/\bviet\b|\bwriting\b/, 'viet'], [/nghi hoc|\bvang\b/, 'nghi'], [/btvn|bai tap/, 'bai'], [/long tieng|kidsaz|kids az/, 'long tieng'], [/cambridge|luyen de/, 'cambridge'], [/tu hoc/, 'tu hoc'], [/nhut nhat|rut re/, 'manh dan'], [/am cuoi|am duoi/, 'am cuoi']];
   function dsCau() {
-    const k = o1.dataset.k, t = xung === 'ten' ? bs().nickname || '' : '', q = chuan(tim.value).trim();
-    if (!q) return cauCua(k, o.level, t).filter((c) => c.n === nhom && !o1.value.includes(c.t));
-    const m = DONG.find(([r]) => r.test(q)), tu = (m ? m[1] : q).split(/\s+/), het1 = [k].concat(Object.keys(CAU).filter((x) => x !== k)).flatMap((x) => cauCua(x, o.level, t));
+    const t = xung === 'ten' ? S1.nickname || '' : '', q = chuan(hoiGi).trim(), da = String(S1[k1] || '');
+    if (!q) return cauCua(k1, o.level, t).filter((c) => c.n === nhom && !da.includes(c.t));
+    const m = DONG.find(([r]) => r.test(q)), tu = (m ? m[1] : q).split(/\s+/), het1 = [k1].concat(Object.keys(CAU).filter((x) => x !== k1)).flatMap((x) => cauCua(x, o.level, t));
     const diem = (c) => { const s = ' ' + chuan(c.t) + ' '; return tu.filter((w) => s.includes(w)).length + (s.includes(tu.join(' ')) ? 5 : 0); };
-    const co = het1.map((c) => [diem(c), c]).filter(([d]) => d >= tu.length); return co.sort((a, b) => b[0] - a[0]).map(([, c]) => c);
+    return het1.map((c) => [diem(c), c]).filter(([d, c]) => d >= tu.length && !da.includes(c.t)).sort((a, b) => b[0] - a[0]).map(([, c]) => c);
   }
-  function veG() {
-    const ds = dsCau(), q = tim.value.trim(), n = 4; if (trang * n >= ds.length) trang = 0; const S = bs(), nick = S.nickname;
-    const ul = el('ul', {}, ds.slice(trang * n, trang * n + n).map((c) => el('li', {}, [nut('', c.t, () => chen(c.t))])));
-    g.querySelector('.v').replaceChildren(...[
-      q ? null : el('div', { class: 'n' }, Object.entries(NHOM).map(([k, v]) => { const b = nut('', v, () => { nhom = k; trang = 0; veG(); }); b.setAttribute('aria-pressed', k === nhom); return b; })),
-      ds.length ? ul : el('p', {}, [q ? 'Boo chưa có câu cho ý này. Mình thử từ khác nhé, ví dụ: speaking, chính tả, tập trung.' : 'Mình đã dùng hết câu ở nhóm này rồi, xem nhóm khác nhé!']),
-      el('div', { class: 'n' }, [ds.length > n ? nut('', 'Câu khác', () => { trang++; veG(); }) : null].concat(nick ? [['con', 'Xưng con'], ['ten', 'Xưng ' + nick]].map(([k, v]) => { const b = nut('', v, () => { xung = k; veG(); }); b.setAttribute('aria-pressed', k === xung); return b; }) : []))].filter(Boolean));
+  const log = el('div', { class: 'bt-l', role: 'log', 'aria-label': 'Tin nhắn với Boo' }), chip = el('div', { class: 'bt-n' }), dang = el('small'), viec = nut('v', '', () => { dong1(); try { parent.document.querySelector('.pxn').click(); } catch (e) {} });
+  const hopT = el('section', { class: 'bt', role: 'dialog', 'aria-label': 'Nhắn tin với Boo', hidden: '' }, [
+    el('div', { class: 'bt-h' }, [el('img', { src: IMG + 'chat.png', alt: '' }), el('p', {}, ['Boo', dang]), viec, el('button', { type: 'button', 'aria-label': 'Đóng khung nhắn tin', onclick: () => { an = true; dong1(); hoi.focus({ preventScroll: true }); } }, ['✕'])]), log, chip,
+    el('form', { class: 'bt-f', onsubmit: (e) => { e.preventDefault(); const q = nhap.value.trim(); if (!q) return; nhap.value = ''; if (hep()) nhap.blur(); tin('m', q); hoiGi = q; trang = 0; traLoi(); } }, [nhap, el('button', { type: 'submit' }, ['Gửi'])])]);
+  const hep = () => innerWidth <= 980;   /* màn hình hẹp: khung nhắn tin che ô viết nên không tự mở */
+  function tin(c, chu) { const p = el('p', { class: c }, [chu]); log.append(p); while (log.children.length > 40) log.firstChild.remove(); return p; }
+  function cuon() { log.scrollTop = log.scrollHeight; }
+  function traLoi(loi) {
+    let ds = dsCau(); const n = 3; if (trang * n >= ds.length) trang = 0; ds = ds.slice(trang * n, trang * n + n);
+    const dau = tin('b', !ds.length ? (hoiGi ? 'Boo chưa có câu cho ý này. Bạn thử từ khác nhé, ví dụ: speaking, chính tả, tập trung.' : 'Mình đã dùng hết câu ở nhóm này rồi, bạn xem nhóm khác nhé!') : loi || (hoiGi ? 'Boo tìm được mấy câu nè, bấm câu nào là vào phiếu câu đó:' : 'Bạn thử câu này nhé:'));
+    if (ds.length) log.append(el('ul', {}, ds.map((c) => el('li', {}, [el('button', { type: 'button', onclick: (e) => chen(c.t, e.currentTarget) }, [c.t])]))));
+    veChip(); if (dau.previousSibling) cuon(); else log.scrollTop = 0;
   }
-  function chen(t) {
-    const v = o1.value.replace(/\s+$/, ''); o1.value = v + (v ? (/\/$/.test(v) ? '\n' : /[.!?:…]$/.test(v) ? ' ' : /[,;]$/.test(v) ? ' ' : '. ') : '') + t; o1.dispatchEvent(new Event('input', { bubbles: true }));
-    if (nhom === 'khen' && !tim.value) nhom = 'luyen'; tim.value = ''; trang = 0; veG();
+  function veChip() {
+    const b = (chu, f) => nut('', chu, () => { tin('m', chu); f(); }), nick = S1.nickname;
+    chip.replaceChildren(b('Câu khác', () => { trang++; traLoi(); }), ...Object.entries(NHOM).map(([k, v]) => b(v, () => { hoiGi = ''; nhom = k; trang = 0; traLoi(); })), ...(nick ? [b(xung === 'con' ? 'Xưng ' + nick : 'Xưng con', () => { xung = xung === 'con' ? 'ten' : 'con'; traLoi(); })] : []));
   }
-  tim.oninput = () => { trang = 0; veG(); };
-  function moG(t) {
-    if (t === o1 && g.isConnected) return; o1 = t; nhom = t.value.trim() ? 'luyen' : 'khen'; trang = 0; tim.value = '';
-    g.replaceChildren(el('div', { class: 'bg-h' }, [el('img', { src: IMG + 'idea.png', alt: '' }), el('b', {}, ['Boo gợi ý: ' + TEN[t.dataset.k]]), nut('', 'Ẩn', () => { an = true; g.remove(); if (hoi) hoi.hidden = false; })]), tim, el('div', { class: 'v' })); veG(); t.closest('label').after(g); if (hoi) hoi.hidden = true;
+  function chen(t, b) {
+    const x = oViet(); if (!x) return; const cu = x.value, v = cu.replace(/\s+$/, ''), ghi = (s) => { const y = oViet(); if (!y) return; y.value = s; y.dispatchEvent(new Event('input', { bubbles: true })); };
+    ghi(v + (v ? (/\/$/.test(v) ? '\n' : /[.!?:…,;]$/.test(v) ? ' ' : '. ') : '') + t); const moi = x.value; b.disabled = true; b.textContent = '✓ ' + t;
+    log.querySelectorAll('.ht').forEach((e) => e.remove());
+    tin('b', 'Boo thêm vào ô ' + TEN[k1] + ' của ' + goi() + ' rồi nè!');
+    log.append(nut('ht', 'Bỏ câu vừa thêm', (e) => { const y = oViet(); if (y && y.value === moi) { ghi(cu); b.disabled = false; b.textContent = t; tin('b', 'Boo bỏ câu đó ra rồi nha.'); } else tin('b', 'Ô này đã sửa thêm rồi, bạn xoá câu đó trong ô giúp Boo nhé.'); e.currentTarget.remove(); cuon(); }));
+    /* khen trước, rồi mới tới phần cần luyện */
+    if (nhom === 'khen' && !hoiGi) { nhom = 'luyen'; trang = 0; if (dsCau().length) return traLoi('Khen con rồi, giờ mình viết phần cần luyện thêm nhé:'); }
+    cuon();
   }
-  /* Boo đứng góc màn hình khi mở phiếu; bấm vào thì mở gợi ý ở ô đầu tiên chưa viết */
-  let an = false, hoi = null;
+  function sangO(S, k) {
+    if (S === S1 && k === k1) return; S1 = S; k1 = k; nhom = String(S[k] || '').trim() ? 'luyen' : 'khen'; trang = 0; hoiGi = ''; log.replaceChildren();
+    dang.textContent = goi() + ' · ' + TEN[k]; traLoi('Ô ' + TEN[k] + ' của ' + goi() + ', bạn thử câu này nhé. Cần ý nào thì nhắn cho Boo!');
+  }
+  /* ô đầu tiên chưa viết của bé đang mở */
+  function oDau() { const T = [...F.querySelectorAll('.stu.on [data-k]')].filter((t) => CAU[t.dataset.k]); return T.find((x) => !x.value.trim()) || T[0]; }
+  const cua = (t) => sangO(o.D().students[+t.dataset.i], t.dataset.k);
+  function mo1() { const t = oViet() || oDau(); if (!t) return; loiChao.remove(); cua(t); hopT.hidden = false; hoi.setAttribute('aria-expanded', 'true'); if (innerWidth <= 640) hoi.hidden = true; }
+  function dong1() { hopT.hidden = true; hoi.hidden = false; hoi.setAttribute('aria-expanded', 'false'); }
+  let an = false, hoi = null; const so = el('b'), anh = el('img', { src: IMG + 'write.png', alt: '' });
+  const loiChao = el('div', { class: 'bn', role: 'status' }, ['Nếu cần hỗ trợ viết phiếu thì nhắn cho Boo nhé!', el('button', { type: 'button', 'aria-label': 'Đóng lời nhắn', onclick: () => loiChao.remove() }, ['✕'])]);
+  const nutO = el('button', { type: 'button', class: 'bi', onclick: () => { if (document.activeElement) document.activeElement.blur(); an = false; mo1(); } }, [el('img', { src: IMG + 'idea.png', alt: '' }), 'Nhắn Boo gợi ý câu']);
   if (!o.kt) {
-    F.addEventListener('focusin', (e) => { const t = e.target; if (!an && t.dataset && CAU[t.dataset.k] && t.closest('.stu')) moG(t); });
-    const loi = el('div', {}, ['Nếu cần hỗ trợ viết phiếu thì nhắn cho Boo nhé!', el('button', { type: 'button', class: 'x', 'aria-label': 'Đóng lời nhắn', onclick: () => loi.remove() }, ['✕'])]);
-    hoi = el('aside', { class: 'bv', 'aria-label': 'Boo giúp viết phiếu' }, [loi, el('button', { type: 'button', class: 'b', 'aria-label': 'Nhắn cho Boo', onclick: () => {
-      an = false; loi.remove(); o.web(); const T = [...F.querySelectorAll('.stu.on [data-k]')].filter((t) => CAU[t.dataset.k]), t = T.find((x) => !x.value.trim()) || T[0]; if (!t) return;
-      moG(t); g.scrollIntoView({ block: 'center' }); tim.focus({ preventScroll: true });
-    } }, [el('img', { src: IMG + 'write.png', alt: '' })])]);
-    /* phiếu mở trong khung của trang Giáo viên: đánh dấu khung để Boo PNX cần làm (office/pnx-thanh.js) nhường chỗ, không che Boo này */
+    hoi = el('button', { type: 'button', class: 'bv', 'aria-expanded': 'false', 'aria-label': 'Nhắn cho Boo', onclick: () => { if (!hopT.hidden) { an = true; return dong1(); } an = false; o.web(); mo1(); if (!hep()) nhap.focus({ preventScroll: true }); } }, [anh, el('span', {}, ['Nhắn Boo']), so]);
+    F.addEventListener('focusin', (e) => {
+      const t = e.target; if (!t.dataset || !CAU[t.dataset.k] || !t.closest('.stu')) return; loiChao.remove();
+      cua(t); if (hep()) t.closest('label').after(nutO); else if (!an) mo1();
+    });
+    hopT.addEventListener('keydown', (e) => { if (e.key === 'Escape') { an = true; dong1(); hoi.focus({ preventScroll: true }); } });
+    document.body.append(hoi, loiChao, hopT); setTimeout(() => loiChao.remove(), 20000);
+    if (window.PKKeo) { window.PKKeo(hoi, hopT, true); new ResizeObserver(() => canhChao()).observe(hoi); hoi.addEventListener('pointermove', () => canhChao()); window.addEventListener('resize', () => canhChao()); }
+    /* phiếu mở trong khung của trang Giáo viên: đánh dấu khung để Boo ở ngoài nhường chỗ (office/pnx-thanh.js), lấy hình và số lớp cần làm phiếu của Boo đó */
     try { const kh = window.frameElement; if (kh) { kh.classList.add('pk-bv'); window.addEventListener('pagehide', () => kh.classList.remove('pk-bv')); window.addEventListener('pageshow', () => kh.classList.add('pk-bv')); } } catch (e) {}
-    document.body.append(hoi); setTimeout(() => loi.remove(), 20000);
+    laySo(); setInterval(laySo, 4000);
   }
-  return { soi: () => { clearTimeout(hen); hen = setTimeout(chay, 700); }, ngay: chay, mat: () => { if (hoi) hoi.hidden = false; } };
+  function laySo() {
+    let n = '', src = ''; try { const p = parent !== window && parent.document.querySelector('.pxn'); if (p) { n = p.querySelector('b').textContent; src = p.querySelector('img').src; } } catch (e) {}
+    so.textContent = n; viec.hidden = !n; viec.textContent = 'PNX: ' + n; viec.setAttribute('aria-label', 'Mở danh sách PNX cần làm, ' + n + ' lớp'); if (src && anh.src !== src) anh.src = src;
+  }
+  function canhChao() {
+    if (!loiChao.isConnected || !hoi.offsetWidth) return; const r = hoi.getBoundingClientRect(), w = loiChao.offsetWidth, h = loiChao.offsetHeight, x = r.left >= w + 12 ? r.left - w - 6 : innerWidth - r.right >= w + 12 ? r.right + 6 : Math.max(8, Math.min(r.left, innerWidth - w - 8)), ben = r.left >= w + 12 || innerWidth - r.right >= w + 12;
+    Object.assign(loiChao.style, { left: x + 'px', top: Math.max(8, ben ? r.top + 10 : r.top >= h + 12 ? r.top - h - 6 : r.bottom + 6) + 'px', right: 'auto', bottom: 'auto' });
+  }
+  /* phiếu vẽ lại (đổi bé, sửa lỗi): khung đang mở thì chuyển theo bé đang mở */
+  function veLai() { if (o.kt || hopT.hidden) return; if (oViet()) return; const t = oDau(); if (t) cua(t); else dong1(); }
+  return { soi: () => { clearTimeout(hen); hen = setTimeout(chay, 700); }, ngay: chay, mat: () => setTimeout(veLai, 0) };
 }
