@@ -1,5 +1,5 @@
-"""SuperKids B2 – WEATHER (Day 13-16). Chạy: python3 b2_weather.py [--audio]
-Day 9-12 cô đã làm trên Wordwall; ở đây làm Day 13-14 (ghép câu) và Day 15-16 (ôn thuyết trình)."""
+"""SuperKids B2 – WEATHER (Day 9-16). Chạy: python3 b2_weather.py [--audio]
+Day 9-10 (thời tiết, cảm giác), Day 11-12 (hoạt động), Day 13-14 (ghép câu), Day 15-16 (ôn thuyết trình)."""
 import json, os, random, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from sklib import SK, write_lesson, hear_talk
@@ -22,6 +22,8 @@ WEATHER = [
     ('windy', 'cool', 'fly-a-kite', 'fly a kite', 'có gió', 'mát', 'thả diều',
      "When it's windy, it's cool. I can fly a kite."),
 ]
+# hoạt động của Day 11-12: 5 hoạt động trong WEATHER + mặc áo mưa (có trong câu rainy của bài thuyết trình)
+ACTS = [(w[2], w[3], w[6]) for w in WEATHER] + [('raincoat', 'wear a raincoat', 'mặc áo mưa')]
 FEEL = {'hot': 'nóng', 'cold': 'lạnh', 'cool': 'mát', 'wet': 'ướt'}
 W = [w[0] for w in WEATHER]
 ACT = {w[0]: (w[2], w[3]) for w in WEATHER}
@@ -32,6 +34,8 @@ SPELL1 = [('hot', 'hot'), ('cold', 'cold'), ('cool', 'cool'), ('wet', 'wet'), ('
 SPELL2 = [(w, w) for w in W]
 
 DAYS = [
+    ('day9-10', 'Day 9 – 10', "How's the weather?", "Từ: thời tiết và cảm giác. It's sunny. It's hot."),
+    ('day11-12', 'Day 11 – 12', 'What can you do?', 'Động từ: I can eat ice cream / fly a kite / ride my bike…'),
     ('day13-14', 'Day 13 – 14', 'When it\'s sunny…', 'Ghép câu: When it\'s sunny, it\'s hot. I can eat ice cream.'),
     ('day15-16', 'Day 15 – 16', 'My weather talk', 'Ôn cả bài thuyết trình The Weather'),
 ]
@@ -53,6 +57,11 @@ def audio_items():
     for f in FEEL:
         add(f'w-{f}', cap(f) + '.', '-15%')
         add(f'its-{f}', f"It's {f}.")
+        add(f'isit-{f}', f"Is it {f}?", '-20%')
+    add('w-raincoat', 'Wear a raincoat.', '-15%')
+    add('ic-raincoat', 'I can wear a raincoat.')
+    add('q-weather', "How's the weather?")
+    add('q-do', 'What can you do?')
     for w, _ in SPELL1 + SPELL2:
         add(f'sp-{w}', f"{cap(w)}. " + ', '.join(w.upper()) + f". {cap(w)}.", '-30%')
     for i, t, _ in PRES:
@@ -78,9 +87,85 @@ def yn_list(rnd, pool, img_of, ask_audio, after, n, start_yes=True):
     return out
 
 
+# câu trả lời bằng chữ: mỗi câu một dòng, loa nằm bên phải, không đè lên chữ (điện thoại)
+TEXT_CSS = ('#stage .grid,.grid{grid-template-columns:1fr!important}.tile{min-height:64px!important;padding:8px 66px 8px 16px!important}'
+            '.tile .tsp{top:50%!important;right:10px!important;bottom:auto!important;transform:translateY(-50%)}')
+
+
+def others(rnd, pool, x, k):
+    """k tranh nhiễu cho x; áo mưa và nhảy vũng nước đều mặc áo mưa nên không đứng chung một câu."""
+    clash = {'raincoat': 'jump-in-puddles', 'jump-in-puddles': 'raincoat'}
+    return rnd.sample([y for y in pool if y != x and y != clash.get(x)], k)
+
+
+def pick(rnd, pool, x, audio):
+    """Câu nghe rồi chọn 1 trong 3 tranh."""
+    o = [x] + others(rnd, pool, x, 2)
+    if {'raincoat', 'jump-in-puddles'} <= set(o): o = [x] + rnd.sample([y for y in pool if y not in (x, 'raincoat')], 2)
+    rnd.shuffle(o)
+    return {'audio': audio, 'options': [{'img': y} for y in o], 'answer': o.index(x), 'after': audio}
+
+
+def day910():
+    rnd = random.Random(910)
+    dslug, dname = DAYS[0][0], DAYS[0][1]
+    crumb = [['SuperKids', '../../../'], [TITLE, '../../'], [dname, '../']]
+    feels = list(FEEL)
+    words = [(w[0], w[4]) for w in WEATHER] + list(FEEL.items())
+    L = []
+    L.append(('Flashcards', {'type': 'flash', 'cards': [
+        {'img': w, 'word': w, 'vi': vi, 'audio': f'w-{w}', 'sent': f'its-{w}', 'sentText': f"It's {w}."} for w, vi in words]}))
+    L.append(('Matching', {'type': 'match', 'per': 4, 'pairs': [
+        {'audio': f'w-{w}', 'text': w, 'img': w} for w, _ in words if w != 'cool']}))  # tranh cool giống tranh windy
+    # thời tiết chỉ so với thời tiết, cảm giác chỉ so với cảm giác (sunny và hot dễ lẫn nhau)
+    L.append(('Listen and touch', {'type': 'quiz', 'questions':
+        [pick(rnd, W, w, f'its-{w}') for w in rnd.sample(W, 5)] + [pick(rnd, feels, f, f'its-{f}') for f in rnd.sample(feels, 4)]}))
+    # tranh rainy, snowy cũng có mây nên không hỏi "Is it cloudy?"
+    yn = [{'img': x, 'audio': f'isit-{ask}', 'yes': x == ask, 'after': f'its-{x}'} for x, ask in [
+        ('sunny', 'sunny'), ('snowy', 'rainy'), ('windy', 'windy'), ('cloudy', 'snowy'), ('rainy', 'rainy'),
+        ('hot', 'cold'), ('wet', 'wet'), ('cold', 'hot'), ('cool', 'cool')]]
+    L.append(('Yes or no?', {'type': 'yesno', 'questions': yn}))
+    qa = []
+    for w in rnd.sample(W, 5):
+        o = [w] + rnd.sample([x for x in W if x != w], 2); rnd.shuffle(o)
+        qa.append({'audio': 'q-weather', 'text': "How's the weather?", 'img': w,
+                   'options': [{'text': f"It's {x}.", 'audio': f'its-{x}'} for x in o], 'answer': o.index(w), 'after': f'its-{w}'})
+    L.append(("How's the weather?", {'type': 'quiz', 'css': TEXT_CSS, 'questions': qa,
+        'ins_vi': 'Nhìn tranh, nghe câu hỏi. Chạm 🔊 nhỏ để nghe từng câu trả lời, rồi chạm câu đúng.'}))
+    L.append(('Spelling', {'type': 'spell', 'words': [{'img': im, 'word': w, 'spell': f'sp-{w}'} for w, im in SPELL2]}))
+    return _write(dslug, L, crumb)
+
+
+def day1112():
+    rnd = random.Random(1112)
+    dslug, dname = DAYS[1][0], DAYS[1][1]
+    crumb = [['SuperKids', '../../../'], [TITLE, '../../'], [dname, '../']]
+    ids = [a[0] for a in ACTS]; name = {a[0]: a[1] for a in ACTS}
+    L = []
+    L.append(('Flashcards', {'type': 'flash', 'cards': [
+        {'img': i, 'word': a, 'vi': vi, 'audio': f'w-{i}', 'sent': f'ic-{i}', 'sentText': f'I can {a}.'} for i, a, vi in ACTS]}))
+    L.append(('Matching', {'type': 'match', 'per': 3, 'pairs': [
+        {'audio': f'w-{i}', 'text': a, 'img': i} for i, a, _ in ACTS]}))
+    L.append(('Listen and touch', {'type': 'quiz', 'questions': [pick(rnd, ids, i, f'ic-{i}') for i in rnd.sample(ids, 6)]}))
+    yn = [{'img': x, 'audio': f'ic-{ask}', 'yes': x == ask, 'after': f'ic-{x}'} for x, ask in [
+        ('fly-a-kite', 'fly-a-kite'), ('eat-ice-cream', 'ride-my-bike'), ('raincoat', 'raincoat'),
+        ('ride-my-bike', 'make-a-snowman'), ('jump-in-puddles', 'jump-in-puddles'), ('make-a-snowman', 'eat-ice-cream')]]
+    L.append(('Tick or cross', {'type': 'yesno', 'questions': yn,
+        'ins_vi': 'Nhìn tranh, nghe câu. Đúng với tranh chạm ✔, sai chạm ✘.'}))
+    qa = []
+    for i in rnd.sample(ids, 6):
+        o = [i] + others(rnd, ids, i, 2); rnd.shuffle(o)
+        qa.append({'audio': 'q-do', 'text': 'What can you do?', 'img': i,
+                   'options': [{'text': f'I can {name[x]}.', 'audio': f'ic-{x}'} for x in o], 'answer': o.index(i), 'after': f'ic-{i}'})
+    L.append(('What can you do?', {'type': 'quiz', 'css': TEXT_CSS, 'questions': qa,
+        'ins_vi': 'Nhìn tranh, nghe câu hỏi. Chạm 🔊 nhỏ để nghe từng câu trả lời, rồi chạm câu đúng.'}))
+    L.append(('Find the pairs', {'type': 'pairs', 'cards': [{'img': i, 'audio': f'w-{i}'} for i in ids]}))
+    return _write(dslug, L, crumb)
+
+
 def day1314():
     rnd = random.Random(1314)
-    dslug, dname = DAYS[0][0], DAYS[0][1]
+    dslug, dname = DAYS[2][0], DAYS[2][1]
     crumb = [['SuperKids', '../../../'], [TITLE, '../../'], [dname, '../']]
     L = []
     L.append(('Flashcards', {'type': 'flash', 'cards': [
@@ -118,7 +203,7 @@ def day1314():
 
 def day1516():
     rnd = random.Random(1516)
-    dslug, dname = DAYS[1][0], DAYS[1][1]
+    dslug, dname = DAYS[3][0], DAYS[3][1]
     crumb = [['SuperKids', '../../../'], [TITLE, '../../'], [dname, '../']]
     L = []
     L.append(('Presentation flashcards', {'type': 'flash', 'cards': [
@@ -169,9 +254,7 @@ def write_day(dslug, dname, sub, lead, lessons):
 
 
 def write_topic(resources):
-    old = ('<div class="dy off"><h3>Day 9 – 12</h3><p><b>How\'s the weather? · What can you do?</b><br>'
-           'Bài tập Day 9-12 cô đã làm trên Wordwall.</p></div>')
-    days = old + ''.join(f'<a class="dy" href="{s}/"><h3>{n}</h3><p><b>{sub}</b><br>{lead}</p></a>' for s, n, sub, lead in DAYS)
+    days = ''.join(f'<a class="dy" href="{s}/"><h3>{n}</h3><p><b>{sub}</b><br>{lead}</p></a>' for s, n, sub, lead in DAYS)
     res = '<div class="res">' + ''.join(f'<a href="{h}">{t}</a>' for t, h in resources) + '</div>'
     open(os.path.join(SK, TOPIC, 'index.html'), 'w').write(TOPIC_PAGE.format(title=TITLE, emo=EMO, days=days, res=res))
 
@@ -182,7 +265,6 @@ if __name__ == '__main__':
         p = '/tmp/b2_items.json'; json.dump(audio_items(), open(p, 'w'))
         subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'tts.py'), os.path.join(SK, TOPIC, 'audio'), p], check=True)
     if '--audio-only' in sys.argv: sys.exit()
-    write_day(*DAYS[0][:3], DAYS[0][3], day1314())
-    write_day(*DAYS[1][:3], DAYS[1][3], day1516())
+    for d, make in zip(DAYS, (day910, day1112, day1314, day1516)): write_day(*d, make())
     write_topic([['Model video', 'video/'], ['Poster', 'poster.jpg'], ['Printable flashcards (A4)', 'flashcards.pdf']])
     print('ok')
