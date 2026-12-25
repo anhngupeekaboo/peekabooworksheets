@@ -1,7 +1,7 @@
 // Phiếu nhận xét hằng tháng trên cổng giáo viên.
 // Nội dung học lấy sẵn từ templates.json (theo level + chủ đề), Worksheets lấy từ sheet THỐNG KÊ,
 // giáo viên ghi nhận xét, bấm Lưu (về tab "📝 Phiếu nhận xét"), xuất PDF bằng bản vẽ của Report Card Designer.
-import { renderAll } from './render.js?v=7';
+import { renderAll, demChu } from './render.js?v=8';
 import { makePdf } from './pdfwriter.js';
 import { layBai } from './bai.js?v=1';
 import { makeZip } from './zip.js?v=1';
@@ -565,13 +565,19 @@ function tenLop(t) {
   if (!x || !y) return t || LOP; if (ma(x) !== ma(y) || x[0] !== y[0]) return t;
   const a = [...chu(x)], b = [...chu(y)]; let khac = 0; a.forEach((c) => { const i = b.indexOf(c); if (i < 0) khac++; else b.splice(i, 1); }); return khac + b.length <= 2 ? LOP : t;
 }
+/* loại phiếu người in tự chọn cho từng bé (1 hoặc 2 trang), nhớ trên máy này; không chọn thì render.js tự tính theo số chữ */
+const tkey = (s) => LOP + '|' + thang + '|' + vnKey(s.name || s.nickname || ''), TRANG = (() => { try { return JSON.parse(localStorage.getItem('pk-pnx-trang')) || {}; } catch (e) { return {}; } })();
+function chonTrang() {
+  const s = D.students[cur], c = el('select', { 'aria-label': 'Loại phiếu của bé này' }), ve = () => { const x = cardData(s).student; c.replaceChildren(...[[0, 'Tự động (' + demChu(x) + ' chữ)'], [1, 'Phiếu 1 trang'], [2, 'Phiếu 2 trang']].map(([v, t]) => el('option', { value: String(v), textContent: t }))); c.value = String(TRANG[tkey(s)] || 0); };
+  ve(); c.addEventListener('change', () => { if (+c.value) TRANG[tkey(s)] = +c.value; else delete TRANG[tkey(s)]; try { localStorage.setItem('pk-pnx-trang', JSON.stringify(TRANG)); } catch (e) {} preview(); }); return c;
+}
 /* m: phiếu mẫu { c, level, mock, att, weeks }, không có thì là phiếu của lớp */
 function cardData(s, m) {
   const c = m ? m.c : D.common;
   const fb = [[s.chung ? 'Nhận xét chung' : 'Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
     .filter(([, v]) => v).map(([k, v]) => '# ' + k + '\n' + String(v).trim().replace(new RegExp('^[-•*\\s]*' + k + '[^:\\n]{0,12}:\\s*', 'i'), '')).join('\n');
   const sh = [['Listening (Zalo)', s.listening], ['Kids A-Z', s.kidsaz]].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
-  return {
+  return { trang: m ? 0 : TRANG[tkey(s)] || 0,
     common: { class: m ? c.class : tenLop(c.class), topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
     content: contentBox(c, m ? m.level : LEVEL, m),
     student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: m ? m.mock : mtCua(s), att: m ? m.att : diemDanh(s), shadowing: sh, presentation: s.presentation, feedback: fb,
@@ -637,9 +643,10 @@ function inThanh(co) {
   if (thay) { D.students = D.students.filter((s) => VIET.some((k) => String(s[k] || '').trim())); cur = 0; preview(); }
   dirty = sua = false; status(thay ? (chua.length ? 'Chưa có nhận xét nên không in: ' + chua.join(', ') + '.' : '') : co ? 'Phiếu tháng này chưa có nhận xét của cô.' : 'Tháng này chưa có phiếu nào được lưu. Bạn chọn tháng khác nhé.', 'bad'); co = thay; $('cv').hidden = !co;
   const n = D.students.length, nut = (t, c, f) => { const b = el('button', { type: 'button', class: c, textContent: t, on: { click: async () => { const L = $('inb').querySelectorAll('button'); L.forEach((x) => { x.disabled = true; }); try { await f(); } catch (e) { status('Chưa làm được, bạn thử lại nhé.', 'bad'); } finally { L.forEach((x) => { x.disabled = false; }); } } } }); return b; }, ten = LOP + '_' + thang;
-  const be = el('div', { class: 'inb-t', role: 'group', 'aria-label': 'Chọn bé' }, D.students.map((s, i) => el('button', { type: 'button', textContent: tenBe(s, i), 'aria-pressed': String(i === cur), on: { click: (e) => { cur = i; preview(); be.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.target))); $('cv').scrollIntoView({ block: 'nearest' }); } } })));
+  const be = el('div', { class: 'inb-t', role: 'group', 'aria-label': 'Chọn bé' }, D.students.map((s, i) => el('button', { type: 'button', textContent: tenBe(s, i), 'aria-pressed': String(i === cur), on: { click: (e) => { cur = i; preview(); const m = chonTrang(); ct.replaceWith(m); ct = m; be.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.target))); $('cv').scrollIntoView({ block: 'nearest' }); } } })));
+  let ct = co ? chonTrang() : null;
   $('inb').replaceChildren(el('div', {}, [$('thang'), $('ink'), ...(co ? [nut('PDF cả lớp', '', () => pdf(D.students, safe(ten + '_ca-lop'))), nut('PDF từng bé', '', () => pdfTach(D.students, safe(ten + '_tung-be'))), nut('In cả lớp (' + n + ' bé)', 'c', () => inGiay(D.students, true))] : [])]),
-    ...(co ? [el('div', {}, [be, nut('In bé này', '', () => inGiay([D.students[cur]], false))])] : []), $('st'));
+    ...(co ? [el('div', {}, [be, ct, nut('In bé này', '', () => inGiay([D.students[cur]], false))])] : []), $('st'));
 }
 $('pdf1').addEventListener('click', () => { const s = D.students[cur]; pdf([s], safe(LOP + '_' + thang + '_' + (s.nickname || s.name || 'be'))); });
 $('pdftach').addEventListener('click', async () => { const b = $('pdftach'); b.disabled = true; try { await pdfTach(D.students, safe(LOP + '_' + thang + '_tung-be')); } catch (e) { status('Chưa tạo được file, bạn thử lại nhé.', 'bad'); } finally { b.disabled = false; } });
