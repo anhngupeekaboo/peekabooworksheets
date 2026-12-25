@@ -1165,7 +1165,7 @@
   function nghe() {
     var p = (A && norm(location.href) === A.root && A.root) || location.pathname, m = /\/kids\/([a-z-]+)\/day(\d+)[-\d]*\/(?:index\.html)?$/.exec(p), s = !m && /\/superkids\/b\d-[a-z-]+\/day(\d+)[-\d]*\/(?:index\.html)?$/.exec(p);
     if (!m && !s) return;
-    var sc = document.createElement('script'); sc.src = BASE + 'nghe.js?v=1';
+    var sc = document.createElement('script'); sc.src = BASE + 'nghe.js?v=2';
     sc.onload = function () { PKNghe(ROOT, m ? m[1] : 'superkids-b', +(m ? m[2] : s[1]), document.querySelector('.lessons') || document.querySelector('.pka-home')); };
     document.head.appendChild(sc);
   }
