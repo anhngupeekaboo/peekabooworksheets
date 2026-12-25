@@ -143,7 +143,7 @@ function footerText(stu, c) {
 /* ---------------- Phiếu gọn một trang A4 ----------------
    Đầu phiếu, điểm danh, bài tập và nội dung học thu gọn; phần còn lại dành hết cho nhận xét.
    A4 rộng 794 đơn vị nên 1 đơn vị = 0,75 pt. */
-const X1 = 32, CW1 = W - 64, PG = 12, LG = 1.32, NG = 22, TO = 16;   /* TO: cỡ chữ nhận xét lớn nhất (pt) */
+const X1 = 32, CW1 = W - 64, PG = 12, LG = 1.32, NG = 22, TO = 16, NHO = 10;   /* cỡ chữ nhận xét lớn nhất, nhỏ nhất (pt) */
 const doan = (ctx, t, w, size, lh = 1.3) => layout(ctx, String(t || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => ({ runs: [{ t: x }] })), w, size, lh);
 /* chiều cao; ve = true thì vẽ luôn */
 function dauGon(ctx, data, T, imgs, ve) {
@@ -216,14 +216,13 @@ function chim(ctx, imgs) { if (!imgs.chim) return; const w = 560, h = w * imgs.c
 function gian(t) { const dong = t.k.reduce((a, o) => a + o.lines.length * o.size, 0), lg = dong ? Math.min(1.75, LG + t.du / dong) : LG; return { lg, du: t.du - (lg - LG) * dong }; }
 /* trả về mỗi trang một canvas, canvas.links là các vùng bấm được trong PDF, canvas.pt là cỡ chữ nhận xét.
    Chữ to nhất (tối đa TO pt) còn vừa một trang; nhận xét dài thì in hai mặt, chữ chia đều cho kín giấy */
-export const MOT = 350;   /* nhận xét tới 350 chữ: phiếu 1 trang, dài hơn: phiếu 2 trang */
 export const demChu = (st) => (((st.presentation || '') + '\n' + String(st.feedback || '').replace(/^# .*$/gm, '')).match(/[\p{L}\d]+(?:[^\s]*[\p{L}\d])?/gu) || []).length;
 export function renderAll(data, theme, imgs, k) {
   const T = THEMES[theme] || THEMES.pastel, st = data.student, c = data.common, thu = document.createElement('canvas').getContext('2d');
   const thuXep = (pt, tach, bot) => xep(thu, data, T, imgs, pt, tach, bot), vua = (n, nho) => { for (let pt = TO; pt >= nho; pt -= 0.25) if (thuXep(pt).length <= n) return pt; return 0; };
-  /* data.trang = 1 hoặc 2 là người in tự chọn loại phiếu; không chọn thì theo số chữ, quá MOT chữ mà một trang vẫn được 12,5 pt thì giữ một trang */
+  /* data.trang = 1 hoặc 2 là người in tự chọn loại phiếu; không chọn thì một trang nếu chữ còn từ NHO pt, không thì hai trang */
   let pt0 = 0, pt = data.trang === 2 ? 0 : vua(1, 7), tr;
-  if (pt && (data.trang === 1 || demChu(st) <= MOT || pt >= 12.5)) tr = thuXep(pt);
+  if (pt && (data.trang === 1 || pt >= NHO)) tr = thuXep(pt);
   else {
     /* hai mặt đầy đều nhau: ưu tiên mặt trước thuyết trình, mặt sau nhận xét của giáo viên; lệch quá thì ngắt ở giữa phần dài */
     pt = vua(2, 7) || 11; const lech = (x) => (x.length === 2 ? Math.max(...x.map((t) => gian(t).lg)) - Math.min(...x.map((t) => gian(t).lg)) + Math.max(...x.map((t) => gian(t).du)) / 400 : 9);

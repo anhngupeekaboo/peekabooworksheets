@@ -565,7 +565,7 @@ function tenLop(t) {
   if (!x || !y) return t || LOP; if (ma(x) !== ma(y) || x[0] !== y[0]) return t;
   const a = [...chu(x)], b = [...chu(y)]; let khac = 0; a.forEach((c) => { const i = b.indexOf(c); if (i < 0) khac++; else b.splice(i, 1); }); return khac + b.length <= 2 ? LOP : t;
 }
-/* loại phiếu người in tự chọn cho từng bé (1 hoặc 2 trang), nhớ trên máy này; không chọn thì render.js tự tính theo số chữ */
+/* loại phiếu người in tự chọn cho từng bé (1 hoặc 2 trang), nhớ trên máy này; không chọn thì render.js tự tính theo cỡ chữ */
 const tkey = (s) => LOP + '|' + thang + '|' + vnKey(s.name || s.nickname || ''), TRANG = (() => { try { return JSON.parse(localStorage.getItem('pk-pnx-trang')) || {}; } catch (e) { return {}; } })();
 function chonTrang() {
   const s = D.students[cur], c = el('select', { 'aria-label': 'Loại phiếu của bé này' }), ve = () => { const x = cardData(s).student; c.replaceChildren(...[[0, 'Tự động (' + demChu(x) + ' chữ)'], [1, 'Phiếu 1 trang'], [2, 'Phiếu 2 trang']].map(([v, t]) => el('option', { value: String(v), textContent: t }))); c.value = String(TRANG[tkey(s)] || 0); };
