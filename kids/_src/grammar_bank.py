@@ -432,7 +432,7 @@ G = {
  'He ___ my best friend.|is|are|am',
  'It ___ cold yesterday.|was|is|were',
  'My parents ___ teachers.|are|is|am',
- 'Last year she ___ a short hair.|had|has|have',
+ 'Last year she ___ short hair.|had|has|have',
  'You ___ very kind!|are|is|am']),
 'f_inon_time': ('Formula 4 · IN / ON / AT + time', 'IN + năm/mùa/tháng/buổi (in 2025, in summer, in May, in the morning) · ON + thứ/ngày (on Monday, on 5th May) · AT + giờ (at 7 o\'clock), at night, at the weekend.', [
  'My birthday is ___ May.|in|on|at',

@@ -219,7 +219,7 @@ KEEP1 = {'16': 'Grammar – Formula 1 · S + V + O', '17': 'Grammar – Formula 
 
 def wrong(s):
     """mỗi dòng: câu sai | câu đúng | sai | giải thích (câu sai ban đầu cũng là một lựa chọn)"""
-    return [{'t': 'choice', 'one': 1, 'items': [{'q': f'❌ {a[0]}<br>✅ _', 'o': [a[1], a[2], a[0]], 'x': a[3]} for a in ([z.strip() for z in l.split('|')] for l in s.strip().split('\n'))]}]
+    return [{'t': 'choice', 'one': 1, 'items': [{'q': f'❌ {a[0]}<br>✅ _', 'o': [a[1], a[2], a[4]], 'x': a[3]} for a in ([z.strip() for z in l.split('|')] for l in s.strip().split('\n'))]}]
 
 
 def make(s):
@@ -245,14 +245,14 @@ build | make a house or a wall | xây
 drop | let something fall on the floor by mistake | làm rơi
 find | see something that you lost | tìm thấy
 feed | give food to an animal | cho ăn""", """
-Kicks the boy the ball. | The boy kicks the ball. | The boy the ball kicks. | S (The boy) + V (kicks) + O (the ball)
-My mum dinner cooks. | My mum cooks dinner. | Cooks my mum dinner. | S (My mum) + V (cooks) + O (dinner)
-Wash the children their hands. | The children wash their hands. | The children their hands wash. | S (The children) + V (wash) + O (their hands)
-A picture draws Lucy. | Lucy draws a picture. | Draws Lucy a picture. | Người vẽ (Lucy) đứng trước động từ
-Grandpa the ducks feeds. | Grandpa feeds the ducks. | The ducks feeds Grandpa. | S (Grandpa) + V (feeds) + O (the ducks)
-Some water I want. | I want some water. | Want I some water. | S (I) + V (want) + O (some water)
-English my sister speaks. | My sister speaks English. | My sister English speaks. | S (My sister) + V (speaks) + O (English)
-Tom a big bag carries. | Tom carries a big bag. | Carries Tom a big bag. | S (Tom) + V (carries) + O (a big bag)""", 'Who does what?', """
+Kicks the boy the ball. | The boy kicks the ball. | The boy the ball kicks. | S (The boy) + V (kicks) + O (the ball) | The ball kicks the boy.
+My mum dinner cooks. | My mum cooks dinner. | Cooks my mum dinner. | S (My mum) + V (cooks) + O (dinner) | My mum dinner is cooks.
+Wash the children their hands. | The children wash their hands. | The children their hands wash. | S (The children) + V (wash) + O (their hands) | Their hands the children wash.
+A picture draws Lucy. | Lucy draws a picture. | Draws Lucy a picture. | Người vẽ (Lucy) đứng trước động từ | Lucy a picture draws.
+Grandpa the ducks feeds. | Grandpa feeds the ducks. | The ducks feeds Grandpa. | S (Grandpa) + V (feeds) + O (the ducks) | Feeds Grandpa the ducks.
+Some water I want. | I want some water. | Want I some water. | S (I) + V (want) + O (some water) | I some water want.
+English my sister speaks. | My sister speaks English. | My sister English speaks. | S (My sister) + V (speaks) + O (English) | Speaks my sister English.
+Tom a big bag carries. | Tom carries a big bag. | Carries Tom a big bag. | S (Tom) + V (carries) + O (a big bag) | A big bag carries Tom.""", 'Who does what?', """
 My brother is drinking a glass of milk. | milk-glass
 The clown throws three red balls. | clown
 The children are making a big sandcastle. | sandcastle
@@ -285,19 +285,19 @@ hungry | you want to eat | đói
 thirsty | you want to drink | khát
 quiet | with no noise | yên tĩnh
 last year | the year before this one | năm ngoái""", """
-My cousin have a new bike. | My cousin has a new bike. | My cousin having a new bike. | My cousin = she / he → has
-I has two sisters. | I have two sisters. | I am two sisters. | I → have
-We was at the zoo last Sunday. | We were at the zoo last Sunday. | We are at the zoo last Sunday. | We + last Sunday → were
-Yesterday Paul has a headache. | Yesterday Paul had a headache. | Yesterday Paul have a headache. | Yesterday → had
-I hungry now. | I am hungry now. | I have hungry now. | I + am + hungry
-The dogs is very thirsty. | The dogs are very thirsty. | The dogs has very thirsty. | The dogs = they → are
-It were cold last night. | It was cold last night. | It is cold last night. | It + last night → was
-When she was young, Grandma has long hair. | When she was young, Grandma had long hair. | When she was young, Grandma have long hair. | Chuyện ngày xưa → had""", 'Now and then', """
-My uncle has a long black beard.
+My cousin have a new bike. | My cousin has a new bike. | My cousin having a new bike. | My cousin = she / he → has | My cousin is a new bike.
+I has two sisters. | I have two sisters. | I am two sisters. | I → have | I having two sisters.
+We was at the zoo last Sunday. | We were at the zoo last Sunday. | We are at the zoo last Sunday. | We + last Sunday → were | We was at the zoo last Sundays.
+Yesterday Paul has a headache. | Yesterday Paul had a headache. | Yesterday Paul have a headache. | Yesterday → had | Yesterday Paul having a headache.
+I hungry now. | I am hungry now. | I have hungry now. | I + am + hungry | I is hungry now.
+The dogs is very thirsty. | The dogs are very thirsty. | The dogs has very thirsty. | The dogs = they → are | The dogs am very thirsty.
+It were cold last night. | It was cold last night. | It is cold last night. | It + last night → was | It are cold last night.
+When she was young, Grandma has long hair. | When she was young, Grandma had long hair. | When she was young, Grandma have long hair. | Chuyện ngày xưa → had | When she was young, Grandma having long hair.""", 'Now and then', """
+My grandfather has short white hair. | grandfather
 The children were hungry after the match. | hungry
-I had a cold last week.
+I had a cold last week. | cold
 There are six horses on the farm. | horse
-She was very quiet in the library yesterday.
+She was very quiet in the library yesterday. | m-places-library
 My grandparents have a small house near the sea. | grandparents""",
     part('Grandpa’s farm', ('R', 4, 'Movers'), gaps('Grandpa’s farm', [
         'My grandpa is seventy years old and he _ a small farm in the countryside. There _ ten cows, two horses and lots of chickens on it.',
@@ -324,14 +324,14 @@ autumn | the time of year when leaves fall from the trees | mùa thu
 breakfast | the first food you eat in the day | bữa sáng
 early | before the usual time | sớm
 late | after the usual time | trễ, muộn""", """
-I get up in half past six. | I get up at half past six. | I get up on half past six. | giờ → at
-We have English at Mondays. | We have English on Mondays. | We have English in Mondays. | thứ → on
-My birthday is on July. | My birthday is in July. | My birthday is at July. | tháng → in
-The leaves fall at autumn. | The leaves fall in autumn. | The leaves fall on autumn. | mùa → in
-You can see the stars in night. | You can see the stars at night. | You can see the stars on night. | at night
-The show is in 10th May. | The show is on 10th May. | The show is at 10th May. | ngày cụ thể → on
-We watch TV on the evening. | We watch TV in the evening. | We watch TV at the evening. | buổi trong ngày → in
-Bats sleep at the day and fly at night. | Bats sleep in the day and fly at night. | Bats sleep on the day and fly at night. | in the day, at night""", 'When is it?', """
+I get up in half past six. | I get up at half past six. | I get up on half past six. | giờ → at | I get up of half past six.
+We have English at Mondays. | We have English on Mondays. | We have English in Mondays. | thứ → on | We have English of Mondays.
+My birthday is on July. | My birthday is in July. | My birthday is at July. | tháng → in | My birthday is of July.
+The leaves fall at autumn. | The leaves fall in autumn. | The leaves fall on autumn. | mùa → in | The leaves fall of autumn.
+You can see the stars in night. | You can see the stars at night. | You can see the stars on night. | at night | You can see the stars of night.
+The show is in 10th May. | The show is on 10th May. | The show is at 10th May. | ngày cụ thể → on | The show is of 10th May.
+We watch TV on the evening. | We watch TV in the evening. | We watch TV at the evening. | buổi trong ngày → in | We watch TV of the evening.
+Bats sleep at the day and fly at night. | Bats sleep in the day and fly at night. | Bats sleep on the day and fly at night. | in the day, at night | Bats sleep of the day and fly at night.""", 'When is it?', """
 We go swimming on Saturday mornings. | swimming
 My little sister goes to bed at eight o'clock. | go-to-bed
 It is very hot here in summer. | sunny
@@ -365,14 +365,14 @@ wooden | made from trees | bằng gỗ
 beautiful | very nice to look at | đẹp
 heavy | difficult to carry | nặng
 blanket | you put this on your bed when it’s cold | cái chăn""", """
-I’ve got a bag blue. | I’ve got a blue bag. | I’ve got blue a bag. | a + tính từ (blue) + danh từ (bag)
-She has hair long brown. | She has long brown hair. | She has brown hair long. | tính từ (long, brown) + danh từ (hair)
-There is a elephant in the picture. | There is an elephant in the picture. | There is an elephants in the picture. | elephant bắt đầu bằng e → an
-The baby has got two tooths. | The baby has got two teeth. | The baby has got two tooth. | tooth → teeth
-There are three mouses in the box. | There are three mice in the box. | There are three mouse in the box. | mouse → mice
-This is house my uncle’s. | This is my uncle’s house. | This is my house uncle’s. | my uncle’s + house
-We saw some birds beautifuls. | We saw some beautiful birds. | We saw some beautifuls birds. | tính từ đứng trước, không thêm s
-He bought two new comic. | He bought two new comics. | He bought two news comic. | two → danh từ số nhiều thêm s""", 'Big, small, old, new', """
+I’ve got a bag blue. | I’ve got a blue bag. | I’ve got blue a bag. | a + tính từ (blue) + danh từ (bag) | I’ve got bag a blue.
+She has hair long brown. | She has long brown hair. | She has brown hair long. | tính từ (long, brown) + danh từ (hair) | She has long hair brown.
+There is a elephant in the picture. | There is an elephant in the picture. | There is an elephants in the picture. | elephant bắt đầu bằng e → an | There is elephant an in the picture.
+The baby has got two tooths. | The baby has got two teeth. | The baby has got two tooth. | tooth → teeth | The baby has got two teeths.
+There are three mouses in the box. | There are three mice in the box. | There are three mouse in the box. | mouse → mice | There are three mices in the box.
+This is house my uncle’s. | This is my uncle’s house. | This is my house uncle’s. | my uncle’s + house | This is uncle’s my house.
+We saw some birds beautifuls. | We saw some beautiful birds. | We saw some beautifuls birds. | tính từ đứng trước, không thêm s | We saw beautiful some birds.
+He bought two new comic. | He bought two new comics. | He bought two news comic. | two → danh từ số nhiều thêm s | He bought new two comics.""", 'Big, small, old, new', """
 There is a big black spider on my bed. | spider
 I want a new pair of blue jeans. | jeans
 That is an old wooden boat. | boat
@@ -407,15 +407,15 @@ forget | not remember | quên
 borrow | take a thing from a friend and give it back later | mượn
 finish | come to the end of something | hoàn thành
 rule | it tells you what you can or can’t do | nội quy""", """
-She can swims very well. | She can swim very well. | She can swimming very well. | can + V0 (swim)
-Let’s going to the park. | Let’s go to the park. | Let’s goes to the park. | Let’s + V0 (go)
-He doesn’t likes onions. | He doesn’t like onions. | He doesn’t liking onions. | doesn’t + V0 (like)
-We must to wait here. | We must wait here. | We must waiting here. | must + V0 (wait), không có to
-Did you watched the film? | Did you watch the film? | Did you watching the film? | Did + S + V0 (watch)
-Don’t running in the hall! | Don’t run in the hall! | Don’t runs in the hall! | Don’t + V0 (run)
-I didn’t found my pencil. | I didn’t find my pencil. | I didn’t finding my pencil. | didn’t + V0 (find)
-Does your dad drives a bus? | Does your dad drive a bus? | Does your dad driving a bus? | Does + S + V0 (drive)""", 'Rules and plans', """
-You must wash your hands before dinner.
+She can swims very well. | She can swim very well. | She can swimming very well. | can + V0 (swim) | She cans swim very well.
+Let’s going to the park. | Let’s go to the park. | Let’s goes to the park. | Let’s + V0 (go) | Let’s to go to the park.
+He doesn’t likes onions. | He doesn’t like onions. | He doesn’t liking onions. | doesn’t + V0 (like) | He don’t likes onions.
+We must to wait here. | We must wait here. | We must waiting here. | must + V0 (wait), không có to | We must waits here.
+Did you watched the film? | Did you watch the film? | Did you watching the film? | Did + S + V0 (watch) | Did you watches the film?
+Don’t running in the hall! | Don’t run in the hall! | Don’t runs in the hall! | Don’t + V0 (run) | Don’t to run in the hall!
+I didn’t found my pencil. | I didn’t find my pencil. | I didn’t finding my pencil. | didn’t + V0 (find) | I didn’t finds my pencil.
+Does your dad drives a bus? | Does your dad drive a bus? | Does your dad driving a bus? | Does + S + V0 (drive) | Does your dad to drive a bus?""", 'Rules and plans', """
+You must wash your face before breakfast. | washing
 Let's have a picnic in the park. | picnic
 Don't touch the paintings in the museum. | museum
 Can your brother play the guitar? | guitar
@@ -448,14 +448,14 @@ thinner | not as fat as before | gầy hơn, mỏng hơn
 more expensive | you need more money to buy it | đắt hơn
 the most famous | everybody knows this person | nổi tiếng nhất
 than | we say this word after bigger, smaller, better | hơn (so với)""", """
-My dad is more tall than my mum. | My dad is taller than my mum. | My dad is tallest than my mum. | tính từ ngắn + er + than
-This is the bigger room in the house. | This is the biggest room in the house. | This is the most big room in the house. | so sánh nhất: the + adj-est
-Maths is difficulter than Art. | Maths is more difficult than Art. | Maths is most difficult than Art. | tính từ dài → more + adj + than
-Your picture is gooder than mine. | Your picture is better than mine. | Your picture is best than mine. | good → better
-A train is faster that a bike. | A train is faster than a bike. | A train is fastest than a bike. | so sánh hơn đi với than
-He is the more famous singer in my country. | He is the most famous singer in my country. | He is the famousest singer in my country. | tính từ dài → the most + adj
-Today is hoter than yesterday. | Today is hotter than yesterday. | Today is more hot than yesterday. | hot → hotter (gấp đôi t)
-That was the baddest film of the year. | That was the worst film of the year. | That was the worse film of the year. | bad → worse → the worst""", 'Bigger and better', """
+My dad is more tall than my mum. | My dad is taller than my mum. | My dad is tallest than my mum. | tính từ ngắn + er + than | My dad is tall than my mum.
+This is the bigger room in the house. | This is the biggest room in the house. | This is the most big room in the house. | so sánh nhất: the + adj-est | This is the big room in the house.
+Maths is difficulter than Art. | Maths is more difficult than Art. | Maths is most difficult than Art. | tính từ dài → more + adj + than | Maths is more difficulter than Art.
+Your picture is gooder than mine. | Your picture is better than mine. | Your picture is best than mine. | good → better | Your picture is more good than mine.
+A train is faster that a bike. | A train is faster than a bike. | A train is fastest than a bike. | so sánh hơn đi với than | A train is fast than a bike.
+He is the more famous singer in my country. | He is the most famous singer in my country. | He is the famousest singer in my country. | tính từ dài → the most + adj | He is the famouser singer in my country.
+Today is hoter than yesterday. | Today is hotter than yesterday. | Today is more hot than yesterday. | hot → hotter (gấp đôi t) | Today is hottest than yesterday.
+That was the baddest film of the year. | That was the worst film of the year. | That was the worse film of the year. | bad → worse → the worst | That was the bad film of the year.""", 'Bigger and better', """
 An elephant is heavier than a horse. | elephant
 This is the longest snake in the zoo. | snake-long
 My new phone is better than my old one. | phone
@@ -488,16 +488,16 @@ wet | with water on it | ướt
 dry | with no water on it | khô
 noisy | with a lot of noise | ồn ào
 cheap | you don’t need much money to buy it | rẻ""", """
-I like milk, and I don’t like tea. | I like milk, but I don’t like tea. | I like milk, or I don’t like tea. | hai ý ngược nhau → but
-Do you want an apple but a pear? | Do you want an apple or a pear? | Do you want an apple and a pear or? | lựa chọn → or
-She has a brother or a sister. She has two! | She has a brother and a sister. She has two! | She has a brother but a sister. She has two! | có cả hai → and
-The bag is cheap or it’s very good. | The bag is cheap but it’s very good. | But the bag is cheap it’s very good. | rẻ nhưng tốt → but
-Put your coat on but you’ll be cold! | Put your coat on or you’ll be cold! | Put your coat on, you’ll or be cold! | nếu không thì … → or
-We went home but had dinner there. | We went home and had dinner there. | We went home or had dinner there. | việc tiếp theo → and
-Is your birthday in May and June? | Is your birthday in May or June? | Is your birthday in May but June? | chọn một trong hai → or
-It rained, or we played outside. | It rained, but we played outside. | It rained, we but played outside. | mưa nhưng vẫn chơi → but""", 'Join the ideas', """
+I like milk, and I don’t like tea. | I like milk, but I don’t like tea. | I like milk, or I don’t like tea. | hai ý ngược nhau → but | I like milk, so I don’t like tea.
+Do you want an apple but a pear? | Do you want an apple or a pear? | Do you want an apple and a pear or? | lựa chọn → or | Do you want or an apple a pear?
+She has a brother or a sister. She has two! | She has a brother and a sister. She has two! | She has a brother but a sister. She has two! | có cả hai → and | She has or a brother a sister. She has two!
+The bag is cheap or it’s very good. | The bag is cheap but it’s very good. | But the bag is cheap it’s very good. | rẻ nhưng tốt → but | The bag is cheap very but good.
+Put your coat on but you’ll be cold! | Put your coat on or you’ll be cold! | Put your coat on, you’ll or be cold! | nếu không thì … → or | Or put your coat on you’ll be cold!
+We went home but had dinner there. | We went home and had dinner there. | We went home or had dinner there. | việc tiếp theo → and | We went home had and dinner there.
+Is your birthday in May and June? | Is your birthday in May or June? | Is your birthday in May but June? | chọn một trong hai → or | Is your birthday or in May June?
+It rained, or we played outside. | It rained, but we played outside. | It rained, we but played outside. | mưa nhưng vẫn chơi → but | It rained, or but we played outside.""", 'Join the ideas', """
 The puppy is small but it is very noisy. | puppy
-I was tired but I finished my homework.
+I was tired but I finished my homework. | m-daily-study
 Put on your gloves or your hands will be cold. | gloves
 She opened the box and found a kitten inside. | kitten
 Be quiet or the baby will wake up. | baby
@@ -528,14 +528,14 @@ hate | not like at all | ghét
 dangerous | not safe | nguy hiểm
 healthy | good for your body | tốt cho sức khỏe
 good at | you can do it well | giỏi về""", """
-She is dance in her bedroom now. | She is dancing in her bedroom now. | She dancing in her bedroom now. | be + V-ing (đang làm)
-I enjoy play chess. | I enjoy playing chess. | I enjoy plays chess. | enjoy + V-ing
-Swim is good for you. | Swimming is good for you. | Swims is good for you. | V-ing làm chủ ngữ
-They are run in the park. | They are running in the park. | They are runing in the park. | run → running (gấp đôi n)
-My brother is good at draw. | My brother is good at drawing. | My brother is good at draws. | good at + V-ing
-We are makeing a cake. | We are making a cake. | We are make a cake. | make → making (bỏ e)
-Do you like listen to music? | Do you like listening to music? | Do you like listens to music? | like + V-ing
-Climb trees are fun. | Climbing trees is fun. | Climbing trees are fun. | V-ing làm chủ ngữ → is""", 'Hobbies', """
+She is dance in her bedroom now. | She is dancing in her bedroom now. | She dancing in her bedroom now. | be + V-ing (đang làm) | She is dances in her bedroom now.
+I enjoy play chess. | I enjoy playing chess. | I enjoy plays chess. | enjoy + V-ing | I enjoy played chess.
+Swim is good for you. | Swimming is good for you. | Swims is good for you. | V-ing làm chủ ngữ | Swam is good for you.
+They are run in the park. | They are running in the park. | They are runing in the park. | run → running (gấp đôi n) | They running are in the park.
+My brother is good at draw. | My brother is good at drawing. | My brother is good at draws. | good at + V-ing | My brother is good at drew.
+We are makeing a cake. | We are making a cake. | We are make a cake. | make → making (bỏ e) | We making are a cake.
+Do you like listen to music? | Do you like listening to music? | Do you like listens to music? | like + V-ing | Do you like listened to music?
+Climb trees are fun. | Climbing trees is fun. | Climbing trees are fun. | V-ing làm chủ ngữ → is | Climbs trees is fun.""", 'Hobbies', """
 The boy is flying his kite on the beach. | flying-kite
 My mum enjoys listening to music. | listening-music
 Riding a bike is good for you. | riding-bike
@@ -567,17 +567,17 @@ kitchen | a room where people cook | nhà bếp
 umbrella | a thing which you need in the rain | cái dù
 kangaroo | an animal which jumps and has a baby in its pocket | chuột túi
 penguin | a black and white bird which can’t fly | chim cánh cụt""", """
-A nurse is a person which helps sick people. | A nurse is a person who helps sick people. | A nurse is a person where helps sick people. | a person → who
-A cinema is a place which you watch films. | A cinema is a place where you watch films. | A cinema is a place who you watch films. | a place + you watch … → where
-A parrot is a bird who can talk. | A parrot is a bird which can talk. | A parrot is a bird where can talk. | con vật → which
-This is the shop who we buy bread. | This is the shop where we buy bread. | This is the shop which we buy bread. | the shop + we buy bread → where
-I have an uncle where lives in Hue. | I have an uncle who lives in Hue. | I have an uncle which lives in Hue. | an uncle → who
-A towel is a thing where makes you dry. | A towel is a thing which makes you dry. | A towel is a thing who makes you dry. | đồ vật → which
-Lily is the girl which has curly hair. | Lily is the girl who has curly hair. | Lily is the girl where has curly hair. | the girl → who
-That’s the pool which we have swimming lessons. | That’s the pool where we have swimming lessons. | That’s the pool who we have swimming lessons. | the pool + we have … → where""", 'People, places and things', """
+A nurse is a person which helps sick people. | A nurse is a person who helps sick people. | A nurse is a person where helps sick people. | a person → who | A nurse is a person when helps sick people.
+A cinema is a place which you watch films. | A cinema is a place where you watch films. | A cinema is a place who you watch films. | a place + you watch … → where | A cinema is a place when you watch films.
+A parrot is a bird who can talk. | A parrot is a bird which can talk. | A parrot is a bird where can talk. | con vật → which | A parrot is a bird when can talk.
+This is the shop who we buy bread. | This is the shop where we buy bread. | This is the shop which we buy bread. | the shop + we buy bread → where | This is the shop when we buy bread.
+I have an uncle where lives in Hue. | I have an uncle who lives in Hue. | I have an uncle which lives in Hue. | an uncle → who | I have an uncle when lives in Hue.
+A towel is a thing where makes you dry. | A towel is a thing which makes you dry. | A towel is a thing who makes you dry. | đồ vật → which | A towel is a thing when makes you dry.
+Lily is the girl which has curly hair. | Lily is the girl who has curly hair. | Lily is the girl where has curly hair. | the girl → who | Lily is the girl when has curly hair.
+That’s the pool which we have swimming lessons. | That’s the pool where we have swimming lessons. | That’s the pool who we have swimming lessons. | the pool + we have … → where | That’s the pool when we have swimming lessons.""", 'People, places and things', """
 A dentist is a person who looks at your teeth. | dentist
 This is the park where we fly our kites. | park
-A camel is an animal which lives in hot places.
+A camel is an animal which lives in hot places. | m-holiday-camels
 She is the woman who drives our school bus. | driving-bus
 The library is a quiet place where you can read. | m-places-library
 I want a robot which can clean my room. | robot""",
