@@ -1667,11 +1667,23 @@ function chiQuyen_(d) {
 }
 function chiDoc_(ss, fin, role) {
   var from = tuThang_(), nay = ymd_(new Date());
-  var A = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_).filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
+  var tat = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_), A = tat.filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
   if (role !== 'admin') A.forEach(function (x) { x.thieu = x.tien ? 0 : 1; delete x.tien; });
   return { ok: true, role: role, fin: fin, nay: nay, tu: from, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
-    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM,
+    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined,
     vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
+}
+/* lương, thưởng cho sổ Thu - Chi của Dashboard khi chưa nhập mã: mỗi đợt trả gộp thành một dòng, không có tên và số tiền từng người.
+   Tên tháng lấy từ nội dung ("LUONG THANG 3"); không ghi thì trả từ ngày 1 đến 15 là lương của tháng trước. */
+function luongGop_(rows, from, nay) {
+  var g = {}; rows.forEach(function (x) {
+    if (x.nhom !== CHI_LUONG || !x.tien || x.ngay.slice(0, 7) < from || x.ngay > nay) return;
+    var s = chiFold_([x.nd, x.nguoi, x.note].join(' ')), t = s.match(/\bluong thang (1[0-2]|[1-9])\b/), m = +x.ngay.slice(5, 7);
+    if (t) m = +t[1]; else if (+x.ngay.slice(8) <= 15) m = m === 1 ? 12 : m - 1;
+    var ten = /\bthuong\b/.test(s) && !t && !chiTenNguoi_(x.nd) ? 'Tiền thưởng' : 'Lương tháng ' + m, k = x.ngay + ten;
+    (g[k] = g[k] || { ngay: x.ngay, nd: ten, tien: 0, n: 0, nhom: CHI_LUONG }).n++; g[k].tien += x.tien;
+  });
+  return Object.keys(g).map(function (k) { return g[k]; });
 }
 function chi_(d) { var q = chiQuyen_(d); if (q.loi) return q.loi; return chiDoc_(SpreadsheetApp.openById(DSHS_ID), q.fin, CENTER_ROLES[clean_(d.gv, 60)]); }
 /* viec: them | sua | xoa. Sửa, xoá: dòng phải còn đúng như lúc người dùng nhìn thấy (d.cu), không thì không ghi */
