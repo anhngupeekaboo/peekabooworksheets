@@ -1,4 +1,4 @@
-/* IELTS 4.0–5.0: khối thêm cho trang bài. Dùng cùng peek.js, bank.js */
+/* IELTS 4.0–5.5: khối thêm cho trang bài. Dùng cùng peek.js, bank.js */
 (function(){
 const $$=(s,r=document)=>[...r.querySelectorAll(s)],I=window.I45={};
 /* tìm chỗ gắn thanh điểm và chạy các khối trên trang */
@@ -24,6 +24,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   g.addEventListener('keydown',e=>{const d={ArrowLeft:-.05,ArrowUp:-.05,ArrowRight:.05,ArrowDown:.05}[e.key];if(d){e.preventDefault();set((parseFloat(getComputedStyle(box).getPropertyValue('--s'))||.5)+d)}});
   ['pointerup','pointercancel'].forEach(n=>g.addEventListener(n,()=>on=false));
   const bar=box.nextElementSibling,top=document.querySelector('.zbar'),fit=()=>box.style.setProperty('--off',(top.offsetHeight+bar.offsetHeight+24)+'px'),ro=new ResizeObserver(fit);[top,bar].forEach(x=>ro.observe(x));fit()});
+ $$('.tf').forEach(t=>{const i=t.querySelector('input'),b=$$('button',t),u=()=>b.forEach(x=>x.classList.toggle('on',x.dataset.v===i.value));
+  b.forEach(x=>x.onclick=()=>{if(i.disabled)return;i.value=x.dataset.v;i.dispatchEvent(new Event('input',{bubbles:true}));u()});
+  new MutationObserver(()=>{b.forEach(x=>x.disabled=i.disabled);u()}).observe(i,{attributes:true})});
  $$('.no').forEach(b=>b.onclick=()=>{const sp=b.closest('.sp');if(!sp||!sp.classList.contains('fin'))return;const v=sp.querySelector('.ev[data-q="'+b.dataset.q+'"]'),a=sp.querySelector('.spa');if(!v)return;$$('.ev',sp).forEach(x=>x.classList.remove('hot'));v.classList.add('hot');a.scrollTo({top:a.scrollTop+v.getBoundingClientRect().top-a.getBoundingClientRect().top-60,behavior:'smooth'})});
 });
 })();
