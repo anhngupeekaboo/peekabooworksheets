@@ -1673,7 +1673,7 @@ function chiDoc_(ss, fin, role) {
     sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined,
     vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
 }
-/* lương, thưởng cho sổ Thu - Chi của Dashboard khi chưa nhập mã: mỗi đợt trả gộp thành một dòng, không có tên và số tiền từng người.
+/* lương, thưởng cho sổ Thu - Chi của Dashboard khi chưa nhập mã: mỗi đợt trả gộp thành một dòng, không có tên người và không có số tiền (cô dặn ẩn).
    Tên tháng lấy từ nội dung ("LUONG THANG 3"); không ghi thì trả từ ngày 1 đến 15 là lương của tháng trước. */
 function luongGop_(rows, from, nay) {
   var g = {}; rows.forEach(function (x) {
@@ -1681,7 +1681,7 @@ function luongGop_(rows, from, nay) {
     var s = chiFold_([x.nd, x.nguoi, x.note].join(' ')), t = s.match(/\bluong thang (1[0-2]|[1-9])\b/), m = +x.ngay.slice(5, 7);
     if (t) m = +t[1]; else if (+x.ngay.slice(8) <= 15) m = m === 1 ? 12 : m - 1;
     var ten = /\bthuong\b/.test(s) && !t && !chiTenNguoi_(x.nd) ? 'Tiền thưởng' : 'Lương tháng ' + m, k = x.ngay + ten;
-    (g[k] = g[k] || { ngay: x.ngay, nd: ten, tien: 0, n: 0, nhom: CHI_LUONG }).n++; g[k].tien += x.tien;
+    (g[k] = g[k] || { ngay: x.ngay, nd: ten, n: 0, nhom: CHI_LUONG }).n++;
   });
   return Object.keys(g).map(function (k) { return g[k]; });
 }
