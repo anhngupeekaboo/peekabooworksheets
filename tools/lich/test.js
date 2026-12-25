@@ -331,6 +331,14 @@ ok('phiếu nhận xét: nhắc cô, báo thiếu, xác nhận thì cô nhận c
   y.setNow(Date.parse('2027-01-22T09:00:00+07:00')); assert(due().late && !due().nhac); assert(y.post(Object.assign({ type: 'pnx_done', lop: lop }, gv)).ok); assert.equal(V('pnx_list').wait[0].ok, 'Trễ');
   assert(V('pnx_confirm').ok); assert(V('pnx_confirm').ok); assert.deepEqual(px().map(function (x) { return x.k; }), ['nhan']); assert(!V('pnx_thieu').ok); assert.equal(V('pnx_list').wait.length, 0);
 });
+ok('phiếu nhận xét: hạn trước 25/12/2026 coi như đã xong, từ 25/12 vẫn nhắc', function () {
+  var cs = [].concat(lopT('8_[LTM] - GRF STARTERS A36', 'MS LAN', '2026-12-08', 4, 21, 40), lopT('8_[LTM] - GRF STARTERS A37', 'MS LAN', '2026-12-09', 4, 21, 47), lopT('8_[LTM] - GRF STARTERS A38', 'MS LAN', '2026-12-14', 4, 21, 41));
+  var y = bcFile('2026-12-26T09:00:00+07:00', cs), gv = { gv: 'Ms. Lan', pw: 'thu' }, V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Văn phòng', pw: 'thu', teacher: 'Ms. Lan' }, o)); };
+  var ten = function (a) { return a.map(function (x) { return x.lop.slice(-3); }).sort().join(); }, due = function () { return ten(V('pnx_list').due); }, cua = function () { return ten(y.post(Object.assign({ type: 'login' }, gv)).classes); };
+  assert.equal(due(), 'A37,A38'); assert.equal(cua(), 'A37,A38'); assert(!V('pnx_nhac', { lop: 'GRF STARTERS A36' }).ok);   /* A36 hạn 24/12, A37 hạn 25/12, A38 hạn 30/12 */
+  y.g.pnlAdd_('nhac', 'GRF STARTERS A36', 'Ms. Lan', '2026-12-24', '', 'Văn phòng'); assert.deepEqual(y.post(Object.assign({ type: 'alerts' }, gv)).px, []);
+  y.g.pnlAdd_('thieu', 'GRF STARTERS A36', 'Ms. Lan', '2026-12-24', 'Bé Na', 'Văn phòng'); assert.equal(due(), 'A36,A37,A38'); assert.equal(cua(), 'A36,A37,A38');
+});
 ok('báo cáo giáo viên: chốt tháng cũ, xem trước tháng 1, chỉ thấy báo cáo của mình', function () {
   var y = bcFile('2027-02-12T09:00:00+07:00', bcC), b = call(y, { type: 'bc' }); assert.equal(bcO(b, 'Ms. Lan')['lop|1'].v, 3); assert(bcO(b, 'Ms. Lan')['lop|2']); var s = y.g.bcTab_('Số liệu tháng', []); assert.equal(s.get(2, 1), '2027-01'); assert.equal(s.getLastRow(), 2);
   y = bcFile('2026-12-24T09:00:00+07:00', bcC); b = call(y, { type: 'bc' }); assert.equal(b.dk, 1); assert.equal(bcO(b, 'Ms. Lan')['lop|1'].v, 3); assert(!bcO(b, 'Ms. Lan')['nghi|1']);
