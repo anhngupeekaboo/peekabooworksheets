@@ -24,7 +24,7 @@ const CSS = `.bl{background:#fff;border:2px solid #F2D36B;border-radius:20px;pad
 export function Boo(o) {
   document.head.append(el('style', {}, [CSS]));
   let TD = null, L = [], C = [], het = false, moC = false, hen = 0, xung = 'con';
-  const hop = el('section', { class: 'bl', 'aria-label': 'Boo soi lỗi phiếu nhận xét', hidden: '' }); document.querySelector('.wrap').before(hop);
+  const hop = el('section', { class: 'bl', 'aria-label': 'Boo soi lỗi phiếu nhận xét', hidden: '' }); document.querySelector('.wrap').before(hop); let moL = !!o.kt, soL = 0;
   fetch('pnx/tu-dien.json?v=1').then((r) => r.json()).then((j) => { TD = tuDien(j); chay(); }).catch(() => {});
 
   const ten = (i) => { const s = o.D().students[i]; return s.nickname || String(s.name).split(' ').slice(-2).join(' ') || 'Bé ' + (i + 1); };
@@ -49,7 +49,7 @@ export function Boo(o) {
     o.touch(); o.ve(); chay();
   }
   function toi(x) {
-    o.web(); o.chon(x.i); const t = document.querySelector('.stu.on [data-k="' + x.k + '"]'); if (!t) return;
+    o.web(); o.chon(x.i); if (o.mo) o.mo(x.k); const t = document.querySelector('.stu.on [data-k="' + x.k + '"]'); if (!t) return;
     t.focus({ preventScroll: true }); if (x.vt != null && t.setSelectionRange) t.setSelectionRange(x.vt, x.vt + (x.tu || '').length); t.scrollIntoView({ block: 'center' });
   }
   const nut = (c, chu, f) => el('button', { type: 'button', class: c, onclick: f }, [chu]);
@@ -62,12 +62,12 @@ export function Boo(o) {
   }
   function ve(coChu) {
     const dau = L.filter((x) => x.loai === 'dau'), kh = L.filter((x) => x.loai !== 'dau' && x.loai !== 'thieu'), th = new Map(); L.filter((x) => x.loai === 'thieu').forEach((x) => th.set(x.i, (th.get(x.i) || []).concat(x)));
-    const n = kh.length + th.size + (dau.length ? 1 : 0), cuon = (hop.querySelector('ul') || {}).scrollTop || 0; hop.hidden = !coChu; if (!coChu) return;
+    const n = kh.length + th.size + (dau.length ? 1 : 0), cuon = (hop.querySelector('ul') || {}).scrollTop || 0; soL = coChu ? n : 0; if (o.dem) o.dem(soL); hop.hidden = !coChu || !moL; if (!coChu) return;
     const rows = [...th].map(([i, v]) => el('li', {}, [el('p', {}, [nut('t', ten(i), () => toi(v[0])), el('small', {}, ['Còn thiếu: ' + v.map((x) => TEN[x.k]).join(', ')])]), nut('', 'Xem', () => toi(v[0]))]));
     if (dau.length) rows.push(el('li', {}, [el('p', {}, ['Dấu câu và dấu cách', el('small', {}, [dau.length + ' chỗ, ví dụ: thiếu dấu cách sau dấu chấm'])]), nut('c', 'Sửa hết', () => thay(dau))]));
     rows.push(...kh.map(dong));
     const it = het ? rows : rows.slice(0, 5), cv = moC ? cach() : [];
-    hop.replaceChildren(el('div', { class: 'bl-h' }, [el('img', { src: IMG + (n ? 'thinking' : 'tick') + '.png', alt: '' }), el('b', { role: 'status' }, [n ? 'Boo thấy ' + n + ' chỗ cần xem lại' : 'Boo soi rồi, phiếu chưa thấy lỗi nào!']), o.chuaLuu() ? nut('c', 'Lưu phiếu', () => o.luu().then(() => ve(true))) : null]),
+    hop.replaceChildren(el('div', { class: 'bl-h' }, [el('img', { src: IMG + (n ? 'thinking' : 'tick') + '.png', alt: '' }), el('b', { role: 'status' }, [n ? 'Boo thấy ' + n + ' chỗ cần xem lại' : 'Boo soi rồi, phiếu chưa thấy lỗi nào!']), o.kt ? null : nut('x', 'Đóng', () => { moL = false; hop.hidden = true; })]),
       ...(rows.length ? [el('ul', {}, it)] : []), ...(rows.length > 5 ? [nut('x', het ? 'Thu gọn' : 'Xem tất cả ' + rows.length + ' chỗ', () => { het = !het; ve(true); })] : []),
       ...(C.length && !o.kt ? [nut('x', (moC ? 'Ẩn' : 'Xem') + ' gợi ý cách viết', () => { moC = !moC; ve(true); }), ...cv] : []));
     const u = hop.querySelector('ul'); if (u) u.scrollTop = cuon;
@@ -160,5 +160,7 @@ export function Boo(o) {
   }
   /* phiếu vẽ lại (đổi bé, sửa lỗi): khung đang mở thì chuyển theo bé đang mở */
   function veLai() { if (o.kt || hopT.hidden) return; if (oViet()) return; const t = oDau(); if (t) cua(t); else dong1(); }
-  return { soi: () => { clearTimeout(hen); hen = setTimeout(chay, 700); }, ngay: chay, mat: () => setTimeout(veLai, 0) };
+  /* nút Kiểm tra lỗi: soi ngay và mở bảng lỗi */
+  function kiem() { moL = true; chay(); if (!TD) return; if (hop.hidden) { hop.hidden = false; hop.replaceChildren(el('div', { class: 'bl-h' }, [el('img', { src: IMG + 'thinking.png', alt: '' }), el('b', { role: 'status' }, ['Phiếu chưa có nhận xét nào để kiểm tra.']), nut('x', 'Đóng', () => { moL = false; hop.hidden = true; })])); } hop.scrollIntoView({ block: 'center' }); }
+  return { kiem, soLoi: () => soL, soi: () => { clearTimeout(hen); hen = setTimeout(chay, 700); }, ngay: chay, mat: () => setTimeout(veLai, 0) };
 }

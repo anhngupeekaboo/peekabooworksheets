@@ -1,7 +1,7 @@
 // Phiếu nhận xét hằng tháng trên cổng giáo viên.
 // Nội dung học lấy sẵn từ templates.json (theo level + chủ đề), Worksheets lấy từ sheet THỐNG KÊ,
 // giáo viên ghi nhận xét, bấm Lưu (về tab "📝 Phiếu nhận xét"), xuất PDF bằng bản vẽ của Report Card Designer.
-import { renderPage } from './render.js?v=3';
+import { renderPage } from './render.js?v=4';
 import { makePdf } from './pdfwriter.js';
 
 const EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -64,12 +64,12 @@ function fillWs(force) {
 }
 
 /* chuyên cần: máy tự lấy từ điểm danh của văn phòng (Apps Script ddMonth_), cô không nhập. Tháng chưa có điểm danh thì vẫn nhập tay như trước */
-function fillDd() { D.students.forEach((s) => { const x = DD[vnKey(s.name)]; if (x) s.attendance = x.text; }); }
-function ddBox(s) {
-  const x = DD[vnKey(s.name)]; if (!x) return null; const dm = (d) => +d.slice(8) + '/' + +d.slice(5, 7);
-  return el('div', { class: 'dd' }, [el('div', { class: 'ddh' }, [el('b', { textContent: 'Attendance' }), el('span', { textContent: 'Filled in automatically' }), el('strong', { textContent: x.co + '/' + x.tong + ' buổi' })]),
-    el('div', { class: 'ddb' }, x.b.map((b) => el('div', { class: b[2] === 'c' ? 'c' : b[3] ? 'p' : 'v' }, [el('b', { textContent: dm(b[0]) }), b[2] === 'c' ? 'Có mặt' : b[3] ? 'Đã phụ đạo ' + dm(b[3]) : 'Vắng']))),
-    ...x.b.filter((b) => b[3]).map((b) => el('p', {}, ['Nghỉ ngày ' + dm(b[0]) + '. ', el('b', { textContent: 'Con đã phụ đạo ngày ' + dm(b[3]) + '.' })]))]);
+function fillDd() { D.students.forEach((s) => { const x = DD[vnKey(s.name)]; if (x && !s.attTay) s.attendance = x.text; }); }   /* attTay: cô đã bấm Sửa và ghi tay */
+/* hàng điểm danh trên phiếu: có từng buổi thì hiện ô ngày, cô sửa tay thì hiện chữ của cô */
+function diemDanh(s) {
+  const x = !s.attTay && DD[vnKey(s.name)], t = String(s.attendance || '').trim(), dm = (d) => +d.slice(8) + '/' + +d.slice(5, 7);
+  if (x) return { tong: x.co + '/' + x.tong + ' buổi', chu: '', days: x.b.map((b) => ({ d: dm(b[0]), k: b[2], bu: b[3] ? dm(b[3]) : '' })) };
+  const m = /^(\d+\s*\/\s*\d+)(\s*buổi)?$/.exec(t); return { tong: m ? m[1] + ' buổi' : '', chu: m ? 'Con đi học ' + m[1] + ' buổi' : t, days: [] };
 }
 if (!document.getElementById('dd-css')) document.head.append(el('style', { id: 'dd-css', textContent: '.dd{background:#fff;border:2px solid #F2E3A6;border-radius:16px;padding:12px 14px;margin:10px 0}.ddh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ddh span{background:#DCE3FB;color:#1F2D6E;border-radius:99px;padding:3px 11px;font-weight:800;font-size:13.5px}.ddh strong{margin-left:auto;font-size:18px}.ddb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:10px 0 0}.ddb div{border-radius:10px;padding:6px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.35}.ddb b{display:block}.ddb .c{background:#CDEFE0;color:#0A5C43}.ddb .v{background:#FBDAD2;color:#8A2A12}.ddb .p{background:#FFE9A8;color:#5A4300}.dd p{margin:8px 0 0}' }));
 
@@ -200,7 +200,7 @@ async function load(url, tab, moi, tu) {
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false); fillDd(); D.students.forEach(fillVid);
   if (!D.students.length) D.students.push(newStu());
-  cur = 0; dirty = dirty || !j.saved; draw(); preview(); ktCo = coPhieu; ktBao(coPhieu); if (BOO) BOO.ngay();
+  cur = 0; MO = {}; CHEP = LUI = null; dirty = dirty || !j.saved; draw(); preview(); ktCo = coPhieu; ktBao(coPhieu); if (BOO) BOO.ngay();
   if (layDr && !tab && (moi || (url && !office))) return save();
 }
 
@@ -233,56 +233,135 @@ function driveLink(dr) {
   a.href = dr.url; a.textContent = 'Report card (Drive)';
 }
 
-/* ---------- form ---------- */
-function bind(obj, key, kind, label, rows) {
-  const inp = el(kind, { value: obj[key] || '', on: { input: (e) => { obj[key] = e.target.value; touch(); } } });
-  if (rows) inp.rows = rows;
-  inp.dataset.k = key; const n = D.students.indexOf(obj); if (n >= 0) inp.dataset.i = n;
-  return el('label', {}, [label, inp]);
+/* ---------- phiếu: cô gõ thẳng lên phiếu (mẫu vàng kem, cùng thứ tự với bản in render.js) ----------
+   Ba phần máy điền sẵn (điểm danh, bài tập, nội dung học) khoá lại, có nút Sửa; bấm Hoàn thành thì nhắc xem lại ba phần này. */
+let MO = {};   /* phần đang mở để sửa: dd điểm danh, bt bài tập, nd nội dung học */
+const cao = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 3 + 'px'; };
+function o1(obj, key, nhan, kind, ph) {
+  const n = D.students.indexOf(obj), inp = el(kind || 'input', { value: obj[key] || '', placeholder: ph || '', on: { input: (e) => { obj[key] = e.target.value; if (kind) cao(e.target); touch(); } } });
+  if (kind) inp.rows = 1; else inp.type = 'text';
+  inp.dataset.k = key; if (n >= 0) inp.dataset.i = n;
+  return el('label', { class: 'o-' + key }, [el('span', { textContent: nhan }), inp]);
 }
-function draw() {
-  const f = $('form'); f.textContent = ''; if (BOO) BOO.mat();
+function phan(ma, ten, phu, than, mo, tong) {
+  const h = el('div', { class: 'ph-h' }, [el('h3', { textContent: ten }), el('small', { textContent: phu })]);
+  if (tong) h.append(el('b', { class: 'tong', textContent: tong }));
+  if (mo) h.append(el('em', { textContent: 'Điền sẵn' }), el('button', { type: 'button', class: 'sua', 'aria-label': (MO[mo] ? 'Xong phần ' : 'Sửa phần ') + phu.toLowerCase(), textContent: MO[mo] ? 'Xong' : 'Sửa', on: { click: () => { MO[mo] = !MO[mo]; draw(); const p = document.querySelector('.ph-' + ma), t = MO[mo] && p.querySelector('input,textarea'); if (t) t.focus({ preventScroll: true }); else p.querySelector('.sua').focus({ preventScroll: true }); } } }));
+  return el('section', { class: 'ph-s ph-' + ma }, [h].concat(than.filter(Boolean)));
+}
+function hangDd(s) {
+  const a = diemDanh(s), co = DD[vnKey(s.name)];
+  if (MO.dd) {
+    const l = o1(s, 'attendance', 'Số buổi đi học', '', 'Ví dụ: 7/8'); l.querySelector('input').addEventListener('input', () => { s.attTay = true; });
+    return [l, co ? el('button', { type: 'button', class: 'sua', textContent: 'Lấy lại điểm danh của văn phòng', on: { click: () => { delete s.attTay; fillDd(); MO.dd = false; touch(); draw(); } } }) : null];
+  }
+  if (!a.days.length) return [el('p', { class: a.chu ? '' : 'trong', textContent: a.chu || 'Chưa có điểm danh tháng này. Bấm Sửa để ghi số buổi.' })];
+  return [el('div', { class: 'ddn' }, a.days.map((d) => el('div', { class: d.k === 'c' ? 'c' : d.bu ? 'p' : 'v' }, [el('b', { textContent: d.d }), d.k === 'c' ? 'Có mặt' : d.bu ? 'Bù ' + d.bu : 'Vắng'])))];
+}
+function bangBt(s) {
+  return [el('div', { class: 'bt4' }, D.weeks.map((w, k) => {
+    const ten = w.replace(/\s*\(.*\)/, ''), v = s.ws[k];
+    return MO.bt ? o1w(s, k, ten) : el('div', { class: v ? 'co' : '' }, [el('b', { textContent: ten }), v || 'Chưa có bài']);
+  })), MO.bt ? el('button', { type: 'button', class: 'sua', textContent: 'Lấy lại điểm từ bài online', on: { click: () => { fillWs(true); MO.bt = false; touch(); draw(); } } }) : null];
+}
+function o1w(s, k, ten) { return el('label', {}, [el('span', { textContent: ten }), el('input', { type: 'text', value: s.ws[k] || '', on: { input: (e) => { s.ws[k] = e.target.value; touch(); } } })]); }
+function noiDung() {
   const c = D.common, ts = topics();
+  if (!MO.nd) {
+    const o = (t, v) => el('div', {}, [el('b', { textContent: t }), el('p', { class: v ? '' : 'trong', textContent: v || 'Chưa có, bấm Sửa để ghi' })]);
+    return [el('div', { class: 'nd3' }, [o('Nội dung bài học', [c.topic, c.vocabulary].filter(Boolean).join('\n')), o('Ngữ pháp', c.grammar), o('Thuyết trình', c.presentation)])];
+  }
   const tsel = el('select', { on: { change: (e) => {
     const t = ts.find((x) => x.topic === e.target.value); if (!t) return;
-    if ((c.vocabulary || c.grammar || c.presentation) && !confirm('Replace the lesson content with the template for ' + t.topic + '?')) { e.target.value = c.topic; return; }
+    if ((c.vocabulary || c.grammar || c.presentation) && !confirm('Thay nội dung học bằng bài mẫu ' + t.topic + '?')) { e.target.value = c.topic; return; }
     Object.assign(c, { topic: t.topic, vocabulary: t.vocabulary, grammar: t.grammar, presentation: t.presentation }); touch(); draw();
-  } } }, [el('option', { value: '', textContent: ts.length ? '– Topic template –' : 'No template for ' + LEVEL })].concat(ts.map((t) => el('option', { value: t.topic, textContent: t.topic + ' (Day ' + t.from + '–' + t.to + ')' }))));
+  } } }, [el('option', { value: '', textContent: ts.length ? 'Chọn bài trong lesson plan' : 'Chưa có bài mẫu cho ' + LEVEL })].concat(ts.map((t) => el('option', { value: t.topic, textContent: t.topic + ' (Day ' + t.from + '–' + t.to + ')' }))));
   tsel.value = ts.some((t) => t.topic === c.topic) ? c.topic : '';
-  f.append(el('div', { class: 'card' }, [
-    el('h2', { textContent: 'Lesson content' }),
-    el('div', { class: 'row' }, [bind(c, 'class', 'input', 'Class'), bind(c, 'teacher', 'input', 'Teacher'), bind(c, 'day', 'input', 'Days'), bind(c, 'time', 'input', 'Time')]),
-    el('div', { class: 'row' }, [el('label', {}, ['Topic template', tsel]), bind(c, 'topic', 'input', 'Topic')]),
-    bind(c, 'vocabulary', 'textarea', 'Vocabulary', 5), bind(c, 'grammar', 'textarea', 'Grammar', 5), bind(c, 'presentation', 'textarea', 'Presentation (sample)', 6),
-  ]));
-  const list = el('div', { class: 'card' }, [
-    el('h2', { textContent: 'Student feedback (' + D.students.length + ')' }),
-    el('div', { class: 'bar' }, [
-      el('button', { class: 'btn sm', textContent: '+ Add student', on: { click: () => { D.students.push(newStu()); cur = D.students.length - 1; fillWs(false); touch(); draw(); } } }),
-      el('button', { class: 'btn sm', textContent: '↻ Refill worksheets from results', on: { click: () => { fillWs(true); touch(); draw(); } } }),
-    ]),
-    el('p', { class: 'muted', textContent: 'Worksheets are filled in from the online exercises (THỐNG KÊ sheet, matched by full name). You can edit them.' }),
-  ]);
-  D.students.forEach((s, i) => {
-    const on = i === cur;
-    const head = el('h3', { on: { click: () => { cur = i; draw(); preview(); } } }, [(on ? '▾ ' : '▸ ') + (i + 1) + '. ' + ([s.nickname, s.name].filter(Boolean).join(' – ') || 'New student'),
-      el('button', { class: 'x', textContent: '✕ Remove', on: { click: (e) => { e.stopPropagation(); if (confirm('Remove ' + (s.name || 'this student') + ' from the report card?')) { D.students.splice(i, 1); cur = 0; touch(); draw(); preview(); } } } })]);
-    const box = el('div', { class: 'stu' + (on ? ' on' : '') }, [head]);
-    if (on) {
-      box.append(el('div', { class: 'row' }, [bind(s, 'name', 'input', 'Full name'), bind(s, 'nickname', 'input', 'Nickname')]));
-      box.append(el('label', {}, ['Worksheets by week']), el('div', { class: 'wk' }, D.weeks.map((w, k) => bind(s.ws, k, 'input', w.replace(/\s*\(.*\)/, '')))));
-      const ab = ddBox(s); if (ab) box.append(ab);
-      FIELDS.filter(([k]) => !(ab && k === 'attendance')).forEach(([k, lab, kind]) => box.append(bind(s, k, kind, lab, kind === 'textarea' ? 3 : 0)));
-      box.append(mtBox(s)); box.append(bind(s, 'video', 'textarea', 'Video trả bài', 2)); const vn = vidNote(s); if (vn) box.append(vn);
-      box.append(histBox(s));
-    }
-    list.append(box);
-  });
-  f.append(list);
-  const who = $('who'); who.textContent = '';
-  D.students.forEach((s, i) => who.append(el('option', { value: i, textContent: (i + 1) + '. ' + ([s.nickname, s.name].filter(Boolean).join(' – ') || 'New student') })));
-  who.value = cur;
+  return [el('p', { class: 'trong', textContent: 'Phần này dùng chung cho cả lớp.' }), el('div', { class: 'hai' }, [o1(c, 'class', 'Lớp'), o1(c, 'teacher', 'Giáo viên'), o1(c, 'day', 'Ngày học'), o1(c, 'time', 'Giờ học'), el('label', {}, [el('span', { textContent: 'Bài mẫu' }), tsel]), o1(c, 'topic', 'Chủ đề')]),
+    o1(c, 'vocabulary', 'Từ vựng', 'textarea'), o1(c, 'grammar', 'Ngữ pháp', 'textarea'), o1(c, 'presentation', 'Bài thuyết trình mẫu', 'textarea')];
 }
+function draw() {
+  const f = $('form'); if (BOO) BOO.mat(); if (cur >= D.students.length) cur = 0;
+  const c = D.common, s = D.students[cur], moi = !s.name && !s.nickname;
+  const tt = (t, v) => (v ? el('span', {}, [t + ' ', el('b', { textContent: v })]) : ''), vn = vidNote(s), g = 'Bấm vào đây để viết';
+  const ph = el('article', { class: 'ph stu on', 'aria-label': 'Phiếu nhận xét của ' + tenBe(s, cur) }, [
+    el('header', { class: 'ph-t' }, [el('img', { class: 'lg', src: '../superkids/assets/logo-icon.png', alt: '' }), el('div', {}, [el('small', { textContent: 'PEEKABOO ENGLISH CENTER' }), el('h2', { textContent: 'MONTHLY REPORT CARD' }), el('p', { textContent: 'Kết quả học tập & nhận xét trong tháng ' + +thang.slice(5) })]), el('img', { class: 'bo', src: '../theme/boo/report.png', alt: '' })]),
+    el('div', { class: 'ph-n' }, [el('div', { class: 'ten' }, [o1(s, 'nickname', 'Nickname', '', 'Nickname'), o1(s, 'name', 'Họ và tên', '', 'Họ và tên')]), el('p', {}, [tt('Lớp', c.class), tt('Giáo viên', c.teacher), tt('Ngày', c.day), tt('Giờ', c.time)])]),
+    phan('dd', 'ATTENDANCE', 'Điểm danh', hangDd(s), 'dd', !MO.dd && diemDanh(s).days.length ? diemDanh(s).tong : ''),
+    phan('bt', 'WORKSHEETS', 'Bài tập online theo tuần', bangBt(s), 'bt'),
+    phan('nh', 'HOMEWORK', 'Bài tập về nhà', [el('div', { class: 'hai' }, [o1(s, 'workbook', 'Workbook'), o1(s, 'listening', 'Lồng tiếng Listening (Zalo)'), o1(s, 'kidsaz', 'Lồng tiếng Kids A-Z')]), o1(s, 'video', 'Video trả bài', 'textarea'), vn]),
+    phan('tt', 'PRESENTATION', 'Nhận xét phần thuyết trình', [o1(s, 'presentation', 'Thuyết trình', 'textarea', g)]),
+    phan('nx', 'TEACHER’S FEEDBACK', 'Nhận xét của giáo viên', [o1(s, 'behaviour', 'Thái độ', 'textarea', g), o1(s, 'language', 'Khả năng ngôn ngữ', 'textarea', g), o1(s, 'assistance', 'Hướng hỗ trợ', 'textarea', g)]),
+    phan('nd', 'LESSON CONTENT', 'Nội dung học trong tháng', noiDung(), 'nd'),
+    D.students.length > 1 ? el('div', { class: 'ph-c' }, [-1, 1].map((n) => { const i = (cur + n + D.students.length) % D.students.length; return el('button', { type: 'button', class: 'sua', textContent: n < 0 ? '‹ ' + tenBe(D.students[i], i) : 'Bé tiếp theo: ' + tenBe(D.students[i], i) + ' ›', on: { click: () => { chon(i); document.querySelector('.ph').scrollIntoView(); } } }); })) : '',
+  ].filter(Boolean));
+  const mt = mtBox(s), ben = el('div', { class: 'ph-b' }, [mt, histBox(s), el('div', { class: 'ph-k' }, [
+    el('button', { type: 'button', class: 'sua', textContent: 'Thêm bé', on: { click: () => { D.students.push(newStu()); fillWs(false); chon(D.students.length - 1); touch(); document.querySelector('.ph .o-nickname input').focus(); } } }),
+    el('button', { type: 'button', class: 'sua', textContent: 'Xoá bé này khỏi phiếu', on: { click: () => { if (confirm('Xoá ' + tenBe(s, cur) + ' khỏi phiếu nhận xét?')) { D.students.splice(cur, 1); if (!D.students.length) D.students.push(newStu()); cur = 0; touch(); draw(); preview(); } } } })])].filter(Boolean));
+  f.replaceChildren(ph); $('ben').replaceChildren(ben);
+  f.querySelectorAll('textarea').forEach(cao); thanh();
+}
+const tenBe = (s, i) => s.nickname || String(s.name || '').split(' ').slice(-2).join(' ') || 'Bé ' + (i + 1);
+const VIET = ['presentation', 'behaviour', 'language', 'assistance'], xongBe = (s) => VIET.every((k) => String(s[k] || '').trim());
+function chon(i) { cur = (i + D.students.length) % D.students.length; MO = MO.nd ? { nd: true } : {}; draw(); preview(); }
+
+/* ---------- thanh nút: đổi bé, kiểm tra lỗi, chép và dán, hoàn thành ---------- */
+function thanh() {
+  const who = $('who'), n = D.students.length, x = D.students.filter(xongBe).length;
+  who.replaceChildren(...D.students.map((s, i) => el('option', { value: i, textContent: (xongBe(s) ? '✓ ' : '') + (i + 1) + '. ' + ([s.nickname, s.name].filter(Boolean).join(' – ') || 'Bé mới') }))); who.value = cur;
+  $('dem').textContent = 'Xong ' + x + '/' + n + ' bé'; $('truoc').disabled = $('sau').disabled = n < 2;
+  $('dan').hidden = !CHEP || CHEP.s === D.students[cur]; if (CHEP) $('dan').textContent = 'Dán của ' + CHEP.ten + ' cho ' + tenBe(D.students[cur], cur);
+  $('bodan').hidden = !LUI || LUI.s !== D.students[cur];
+}
+/* chép mọi phần cô viết; điểm danh, bài tập, điểm và video của từng bé thì không chép. Dán sang bé khác thì đổi tên bé cũ thành tên bé mới */
+let CHEP = null, LUI = null;
+const MUC = ['workbook', 'listening', 'kidsaz'].concat(VIET), MTEN = { workbook: 'Workbook', listening: 'Listening', kidsaz: 'Kids A-Z', presentation: 'Thuyết trình', behaviour: 'Thái độ', language: 'Khả năng ngôn ngữ', assistance: 'Hướng hỗ trợ' };
+function doiTen(t, a, b) {
+  const moi = b.nickname || String(b.name).trim().split(/\s+/).pop(); if (!moi) return t;
+  const cu = [a.name, String(a.name || '').trim().split(/\s+/).slice(-2).join(' '), a.nickname].map((x) => String(x || '').trim()).filter((x, i, m) => x.length > 1 && m.indexOf(x) === i).sort((x, y) => y.length - x.length);
+  return cu.reduce((r, x) => r.replace(new RegExp('(^|[^\\p{L}])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\p{L})', 'gu'), (m, p) => p + moi), String(t));
+}
+$('chep').addEventListener('click', () => {
+  const s = D.students[cur], co = MUC.filter((k) => String(s[k] || '').trim()); if (!co.length) { status('Phiếu của ' + tenBe(s, cur) + ' chưa có gì để chép.', 'bad'); return; }
+  CHEP = { s, ten: tenBe(s, cur), a: { name: s.name, nickname: s.nickname }, v: Object.fromEntries(co.map((k) => [k, s[k]])) };
+  try { navigator.clipboard.writeText(co.map((k) => MTEN[k] + ': ' + s[k]).join('\n')).catch(() => {}); } catch (e) {}
+  thanh(); status('Đã chép phiếu của ' + CHEP.ten + '. Qua bé khác rồi bấm Dán nhé.', 'ok');
+});
+$('dan').addEventListener('click', () => {
+  const s = D.students[cur], de = Object.keys(CHEP.v).filter((k) => String(s[k] || '').trim()); if (de.length && !confirm(tenBe(s, cur) + ' đã có ' + de.map((k) => MTEN[k]).join(', ') + '. Thay bằng nội dung vừa chép?')) return;
+  LUI = { s, v: Object.fromEntries(Object.keys(CHEP.v).map((k) => [k, s[k]])) };
+  Object.entries(CHEP.v).forEach(([k, v]) => { s[k] = doiTen(v, CHEP.a, s); }); touch(); draw(); preview(); status('Đã dán cho ' + tenBe(s, cur) + ' và đổi tên bé. Bạn sửa lại cho hợp với bé nhé.', 'ok');
+});
+$('bodan').addEventListener('click', () => { Object.assign(LUI.s, LUI.v); LUI = null; touch(); draw(); preview(); });
+$('truoc').addEventListener('click', () => chon(cur - 1)); $('sau').addEventListener('click', () => chon(cur + 1));
+$('loi').addEventListener('click', () => { if (BOO) BOO.kiem(); });
+
+/* Hoàn thành: nhắc xem lại ba phần điền sẵn, bé chưa viết xong và lỗi Boo thấy, rồi mới lưu và nộp phiếu.
+   last: ngày test của phiếu cần nộp, trang Giáo viên gửi qua địa chỉ. Không có last (phiếu đã nộp, mở từ chỗ khác) thì chỉ lưu */
+const LAST = /^\d{4}-\d{2}-\d{2}$/.test(Q.get('last') || '') ? Q.get('last') : ''; let daNop = false;
+$('xong').hidden = !!office; if (!LAST) $('xong').textContent = 'Xem lại và lưu';
+function hoiXong() {
+  const d = $('htd'), S = D.students, dong = () => d.close(), toi = (i, m) => { dong(); if (cur !== i) chon(i); if (m) { MO[m] = true; draw(); } const p = document.querySelector(m ? '.ph-' + m : '.ph-tt'); p.scrollIntoView({ block: 'center' }); const t = p.querySelector('input,textarea'); if (t) t.focus({ preventScroll: true }); };
+  const nut = (t, f, c) => el('button', { type: 'button', class: 'sua' + (c || ''), textContent: t, on: { click: f } }), ds = (L) => el('div', { class: 'tn' }, L.map((i) => nut(tenBe(S[i], i), () => toi(i))));
+  const hang = (t, chu, thieu, m, i) => el('li', {}, [el('div', {}, [el('b', { textContent: t }), el('p', { textContent: chu }), thieu ? el('p', { class: 'bad', textContent: thieu }) : '']), nut('Sửa', () => toi(i < 0 ? cur : i, m))]);
+  const kDd = S.map((s, i) => (String(s.attendance || '').trim() ? -1 : i)).filter((i) => i >= 0), kBt = S.map((s, i) => (s.ws.some((x) => String(x || '').trim()) ? -1 : i)).filter((i) => i >= 0), chua = S.map((s, i) => (xongBe(s) ? -1 : i)).filter((i) => i >= 0), n = BOO ? BOO.soLoi() : 0, ke = (L) => L.map((i) => tenBe(S[i], i)).join(', ');
+  const st = el('p', { role: 'status' }), ok = nut(LAST ? 'Đúng hết rồi, hoàn thành' : 'Đúng hết rồi, lưu phiếu', async () => {
+    ok.disabled = true; st.className = ''; st.textContent = 'Boo đang lưu phiếu…'; let r = await save(), j = { ok: r };
+    if (r && LAST) { st.textContent = 'Boo đang nộp phiếu…'; j = await post({ type: 'pnx_done', last: LAST }).catch(() => ({ ok: false })); }
+    if (!j.ok) { ok.disabled = false; st.className = 'bad'; st.textContent = r ? 'Phiếu đã lưu nhưng chưa nộp được, bạn bấm lại giúp Boo nhé.' : 'Chưa lưu được phiếu, bạn thử lại nhé.'; return; }
+    daNop = !!LAST; if (daNop) try { parent.pnxDaNop(LOP, LAST); } catch (e) {}
+    d.replaceChildren(el('img', { src: '../theme/boo/love.png', alt: '' }), el('h2', { textContent: LAST ? 'Boo nhận được phiếu rồi, cảm ơn cô nha!' : 'Phiếu đã lưu xong!' }), LAST ? el('p', { textContent: 'Văn phòng sẽ xem và xác nhận.' }) : '', el('div', { class: 'ct' }, [nut('Đóng', dong, ' c')]));
+  }, ' c');
+  d.replaceChildren(el('h2', { textContent: 'Mình xem lại trước khi hoàn thành nhé!' }), el('p', { textContent: 'Ba phần này máy điền sẵn, bạn nhìn lại giúp Boo:' }), el('ul', {}, [
+    hang('Điểm danh', S.length + ' bé. ' + S.slice(0, 3).map((s, i) => tenBe(s, i) + ' ' + (diemDanh(s).tong || s.attendance || 'chưa có')).join(', ') + (S.length > 3 ? '…' : ''), kDd.length ? 'Chưa có: ' + ke(kDd) : '', 'dd', kDd.length ? kDd[0] : -1),
+    hang('Bài tập online', S.length - kBt.length + '/' + S.length + ' bé có bài trong tháng', kBt.length ? 'Chưa có: ' + ke(kBt) : '', 'bt', kBt.length ? kBt[0] : -1),
+    hang('Nội dung học', D.common.topic || 'Chưa có chủ đề', '', 'nd', -1)]),
+    chua.length ? el('div', { class: 'cb' }, [el('b', { textContent: 'Còn ' + chua.length + ' bé chưa viết đủ nhận xét:' }), ds(chua)]) : '',
+    n ? el('div', { class: 'cb' }, [el('b', { textContent: 'Boo thấy ' + n + ' chỗ cần xem lại.' }), nut('Kiểm tra lỗi', () => { dong(); BOO.kiem(); })]) : '',
+    st, el('div', { class: 'ct' }, [nut('Để mình xem lại', dong), ok]));
+  d.showModal();
+}
+$('xong').addEventListener('click', hoiXong);
 
 /* ---------- điểm Mock test: dùng chung bảng điểm với ô lớp (office/mock.js), phiếu tự hiện %, tổng và gợi ý ---------- */
 /* điểm chỉ lên phiếu của tháng thi; gửi trong 7 ngày đầu tháng thì lên cả phiếu tháng trước (lớp thi cuối tháng) */
@@ -322,17 +401,18 @@ if (!document.getElementById('hist-css')) document.head.append(el('style', { id:
 
 /* ---------- lưu ---------- */
 let pvT = 0;
-function touch() { dirty = sua = true; status('Not saved yet…'); try { localStorage.setItem('pnx-' + LOP + '-' + thang, JSON.stringify(D)); } catch (e) {} clearTimeout(pvT); pvT = setTimeout(preview, 600); if (BOO) BOO.soi(); }
+function touch() { dirty = sua = true; status('Not saved yet…'); try { localStorage.setItem('pnx-' + LOP + '-' + thang, JSON.stringify(D)); } catch (e) {} clearTimeout(pvT); pvT = setTimeout(preview, 600); thanh(); if (BOO) BOO.soi(); }
 async function save() {
   status('Saving…');
   const j = await post({ type: 'pnx_save', thang, data: D }).catch(() => ({ ok: false, error: 'Could not reach the server.' }));
   if (j.ok) { dirty = sua = false; status('✔ Saved at ' + j.at, 'ok'); } else status('✘ ' + (errEn(j.error) || 'Could not save'), 'bad');
+  return !!j.ok;
 }
 $('save').addEventListener('click', save);
 if (!office) setInterval(() => { if (dirty && D) save(); }, 60000); // văn phòng chỉ lưu khi bấm Save
 window.addEventListener('beforeunload', (e) => { if (dirty && !office) { e.preventDefault(); e.returnValue = ''; } });
 $('thang').addEventListener('change', () => { if (dirty && !confirm('This report card is not saved. Change month anyway?')) return; load(); });
-$('who').addEventListener('change', (e) => { cur = +e.target.value; draw(); preview(); });
+$('who').addEventListener('change', (e) => chon(+e.target.value));
 
 /* ---------- xem trước & PDF (bản vẽ của Report Card Designer) ---------- */
 const imgs = {};
@@ -371,24 +451,27 @@ function contentBox(c) {
 }
 function cardData(s) {
   const c = D.common;
-  const fb = [['Chuyên cần', s.attendance && (/buổi/.test(s.attendance) ? s.attendance : s.attendance + ' buổi')], ['Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
+  const fb = [['Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
     .filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   const sh = [['Listening (Zalo)', s.listening], ['Kids A-Z', s.kidsaz]].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   return {
     common: { class: c.class, topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
     content: contentBox(c),
-    student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: mtCua(s), shadowing: sh, presentation: s.presentation, feedback: fb,
+    student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: mtCua(s), att: diemDanh(s), shadowing: sh, presentation: s.presentation, feedback: fb,
       parts: { worksheets: D.weeks.map((w, i) => ({ label: w.replace(/\s*\(.*\)/, ''), value: s.ws[i] || '' })) } },
   };
 }
 async function pages(s, k) {
   await assets; await qrLib;
   // phiếu gọn 1 trang: kết quả cả tháng ở trên, nội dung học (có link chi tiết) ở dưới
-  const cv = document.createElement('canvas'); const r = renderPage(cv, 'one', cardData(s), 'pastel', imgs, k); cv.links = (r && r.links) || [];
+  const cv = document.createElement('canvas'); const r = renderPage(cv, 'one', cardData(s), 'vang', imgs, k); cv.links = (r && r.links) || [];
   return [cv];
 }
+/* bản in chỉ vẽ khi mở khung Xem bản in */
+if (office && Q.get('kt') !== '1') $('bi').open = true;
+$('bi').addEventListener('toggle', () => preview());
 async function preview() {
-  if (!D || !D.students[cur]) return;
+  if (!D || !D.students[cur] || !$('bi').open) return;
   const cs = await pages(D.students[cur], 1); const box = $('cv'); box.textContent = ''; cs.forEach((c) => box.append(c));
 }
 const jpeg = (cv) => new Promise((ok) => cv.toBlob((b) => b.arrayBuffer().then((a) => ok({ jpeg: new Uint8Array(a), w: cv.width, h: cv.height, links: cv.links || [] })), 'image/jpeg', 0.9));
@@ -412,8 +495,8 @@ $('pdfall').addEventListener('click', () => pdf(D.students, safe(LOP + '_' + tha
 
 /* Boo soi lỗi và gợi ý câu (boo.js): giáo viên lúc viết, văn phòng lúc xem phiếu */
 /* tải riêng: máy quá cũ không chạy được Boo thì phiếu vẫn mở và lưu bình thường */
-import('./boo.js?v=2').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
-  chon: (i) => { if (cur !== i) { cur = i; draw(); preview(); } }, ve: () => { draw(); preview(); }, touch, luu: save, chuaLuu: () => sua, web: () => { if (!KT && MODE === 'drive') setMode('web'); },
+import('./boo.js?v=3').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
+  chon: (i) => { if (cur !== i) chon(i); }, mo: (k) => { if (k === 'attendance' && !MO.dd) { MO.dd = true; draw(); } }, dem: (n) => { $('loi').textContent = n ? 'Kiểm tra lỗi (' + n + ')' : 'Kiểm tra lỗi'; $('loi').classList.toggle('co', !!n); }, ve: () => { draw(); preview(); }, touch, luu: save, chuaLuu: () => sua, web: () => { if (!KT && MODE === 'drive') setMode('web'); },
   bao: KT ? (l, d) => { KTL = l; KTD = d; ktBao(ktCo); } : null }); if (D) { draw(); BOO.ngay(); } }).catch(() => {});
 if (window.PKMT) { PKMT.init(EP, cred[0], cred[1], { vp: !!office }); PKMT.khi(() => { if (D) { draw(); preview(); } }); }
 load();
