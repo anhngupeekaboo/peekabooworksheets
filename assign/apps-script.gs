@@ -113,9 +113,9 @@ function parseSchedule_(values, year, month, map) {
     var sm = lines[0].match(/^\s*(?:\[[^\]]*\]\s*)?(\d+)\s*_/), siso = sm ? +sm[1] : 0;
     var dm = String(dates[c] || '').match(/(\d+)\s*-\s*tháng\s*(\d+)/i), when = null;
     if (dm) { var mo = +dm[2], y = year + (mo < month - 6 ? 1 : mo > month + 6 ? -1 : 0); when = new Date(y, mo - 1, +dm[1]); }
-    var o = map[name] || (map[name] = { lop: name, gv: '', days: {}, gt: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0, hs: 0, _hw: -1 });
+    var o = map[name] || (map[name] = { lop: name, gv: '', _gv: {}, days: {}, gt: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0, hs: 0, _hw: -1 });
     if (siso && (when ? +when : 0) >= o._hw) { o.hs = siso; o._hw = when ? +when : 0; }
-    if (!o.gv) o.gv = gv;
+    if (gv) { o._gv[gv] = (o._gv[gv] || 0) + 1; if (!o.gv || o._gv[gv] > o._gv[o.gv]) o.gv = gv; }   /* cô của lớp = cô dạy nhiều buổi nhất, buổi dạy thay không tính */
     o.days[wd] = 1;
     if (rowT[r] && (!o.gt[wd] || (when ? +when : 0) >= (o.gt[wd][1] || 0))) o.gt[wd] = [rowT[r], when ? +when : 0];
     if (when) { if (!o.d0 || +when < o.d0) o.d0 = +when; if (n === 1 && (!o.d1 || +when < o.d1)) o.d1 = +when; }   /* buổi sớm nhất thấy trên lịch, buổi [1] */
