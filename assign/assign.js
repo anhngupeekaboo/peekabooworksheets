@@ -1161,6 +1161,14 @@
       var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=3'; sc.onload = go; document.head.appendChild(sc);
     }
   }
+  /* 🎵 Nghe và hát theo (YouTube theo chủ đề): chỉ trang của từng ngày ở cấp nhỏ, không hiện trong từng bài tập */
+  function nghe() {
+    var p = (A && norm(location.href) === A.root && A.root) || location.pathname, m = /\/kids\/([a-z-]+)\/day(\d+)[-\d]*\/(?:index\.html)?$/.exec(p), s = !m && /\/superkids\/b\d-[a-z-]+\/day(\d+)[-\d]*\/(?:index\.html)?$/.exec(p);
+    if (!m && !s) return;
+    var sc = document.createElement('script'); sc.src = BASE + 'nghe.js?v=1';
+    sc.onload = function () { PKNghe(ROOT, m ? m[1] : 'superkids-b', +(m ? m[2] : s[1]), document.querySelector('.lessons') || document.querySelector('.pka-home')); };
+    document.head.appendChild(sc);
+  }
   /* giáo viên vào từ cổng giáo viên (đăng nhập ở giaovien/ trong tab này): không có đường sang trang chủ, All levels, Kids exercises, Teaching Map chung
      – giáo viên chỉ đi theo lesson plan của lớp mình; vẫn giữ nút Teachers để quay về cổng giáo viên */
   function portalOnly() {
@@ -1195,7 +1203,7 @@
     try { swapBunny(); } catch (e) {}
     try { drivePreview(); } catch (e) {}
     try { portalOnly(); } catch (e) {}
-    setTimeout(function () { try { media(); } catch (e) {} try { hubDeck(); } catch (e) {} }, 0);
+    setTimeout(function () { try { media(); } catch (e) {} try { hubDeck(); } catch (e) {} try { nghe(); } catch (e) {} }, 0);
     addCss();
     watchDom(pdfLinks);
     if (/\/(lesson-plan|peekaboolessonplan)\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
