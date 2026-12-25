@@ -177,6 +177,7 @@ async function load(url, tab, moi, tu) {
   const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}, tab ? { tab } : {}, moi ? { moi: 1 } : {}, tu ? { tu } : {}, KT ? { kt: 1 } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'The server needs an update (Apps Script). Please tell the manager.' : errEn(j.error) || 'Could not load the report card.', 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
+  if (j.saved && !(j.saved.students || []).some((s) => s.name || s.nickname)) j.saved = null;   /* từng bấm Save lúc phiếu chưa có bé nào: coi như chưa lưu, để không che phiếu trên Drive */
   const coPhieu = !!(j.saved || (j.drive && j.drive.students && j.drive.students.length));
   if (ktDo && !coPhieu) {   /* lớp kết khoá cuối tháng trước: phiếu nằm ở tháng trước */
     const o = $('thang'); if (o.selectedIndex < o.options.length - 1) { o.selectedIndex++; return load(url, tab, moi, tu); }
@@ -449,6 +450,7 @@ if (!document.getElementById('hist-css')) document.head.append(el('style', { id:
 let pvT = 0;
 function touch() { dirty = sua = true; status('Not saved yet…'); try { localStorage.setItem('pnx-' + LOP + '-' + thang, JSON.stringify(D)); } catch (e) {} clearTimeout(pvT); pvT = setTimeout(preview, 600); thanh(); if (BOO) BOO.soi(); }
 async function save() {
+  if (!D.students.some((s) => s.name || s.nickname)) { status(T('Please add a student first.', 'Phiếu chưa có tên bé nào nên chưa lưu được.'), 'bad'); return false; }
   status('Saving…');
   const j = await post({ type: 'pnx_save', thang, data: D }).catch(() => ({ ok: false, error: 'Could not reach the server.' }));
   if (j.ok) { dirty = sua = false; status('✔ Saved at ' + j.at, 'ok'); } else status('✘ ' + (errEn(j.error) || 'Could not save'), 'bad');
@@ -563,7 +565,10 @@ async function inGiay(list, ca) {
 }
 /* thanh in: màu, tháng, tải PDF, in cả lớp; hàng tên các bé, in riêng bé đang xem */
 function inThanh(co) {
-  dirty = sua = false; status(co ? '' : 'Tháng này chưa có phiếu nào được lưu. Bạn chọn tháng khác nhé.', 'bad'); $('cv').hidden = !co;
+  /* chỉ in bé đã có nhận xét của cô; bé chưa có thì ghi tên ra để văn phòng biết */
+  const chua = D.students.filter((s) => !VIET.some((k) => String(s[k] || '').trim())).map(tenBe), thay = co && chua.length < D.students.length;
+  if (thay) { D.students = D.students.filter((s) => VIET.some((k) => String(s[k] || '').trim())); cur = 0; preview(); }
+  dirty = sua = false; status(thay ? (chua.length ? 'Chưa có nhận xét nên không in: ' + chua.join(', ') + '.' : '') : co ? 'Phiếu tháng này chưa có nhận xét của cô.' : 'Tháng này chưa có phiếu nào được lưu. Bạn chọn tháng khác nhé.', 'bad'); co = thay; $('cv').hidden = !co;
   const n = D.students.length, nut = (t, c, f) => { const b = el('button', { type: 'button', class: c, textContent: t, on: { click: async () => { const L = $('inb').querySelectorAll('button'); L.forEach((x) => { x.disabled = true; }); try { await f(); } catch (e) { status('Chưa làm được, bạn thử lại nhé.', 'bad'); } finally { L.forEach((x) => { x.disabled = false; }); } } } }); return b; }, ten = LOP + '_' + thang;
   const be = el('div', { class: 'inb-t', role: 'group', 'aria-label': 'Chọn bé' }, D.students.map((s, i) => el('button', { type: 'button', textContent: tenBe(s, i), 'aria-pressed': String(i === cur), on: { click: (e) => { cur = i; preview(); be.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.target))); $('cv').scrollIntoView({ block: 'nearest' }); } } })));
   $('inb').replaceChildren(el('div', {}, [$('thang'), $('ink'), ...(co ? [nut('PDF cả lớp', '', () => pdf(D.students, safe(ten + '_ca-lop'))), nut('PDF từng bé', '', () => pdfTach(D.students, safe(ten + '_tung-be'))), nut('In cả lớp (' + n + ' bé)', 'c', () => inGiay(D.students, true))] : [])]),
