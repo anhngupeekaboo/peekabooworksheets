@@ -40,7 +40,7 @@ for lv, name in [('movers-a', 'Movers A'), ('movers-b', 'Movers B'), ('movers-c'
     for i in (0, 1): unit(lv, name, name[-1] + str(i + 1), 'slide', i * 15 + 1, i * 15 + 15)
 unit('flyers-c', 'Flyers C', 'C1', 'slide', 1, 15)
 unit('flyers-c', 'Flyers C', 'C2', 'slide', 16, 30)
-for lv, name, n in [('grf-movers-a', 'GRF Movers A', 3), ('grf-movers-b', 'GRF Movers B', 2), ('grf-movers-c', 'GRF Movers C', 2),
+for lv, name, n in [('grf-movers-a', 'GRF Movers A', 3), ('grf-movers-b', 'GRF Movers B', 3), ('grf-movers-c', 'GRF Movers C', 2),
                     ('grf-flyers-a', 'GRF Flyers A', 3), ('grf-flyers-b', 'GRF Flyers B', 3), ('grf-flyers-c', 'GRF Flyers C', 3)]:
     for i in range(n): unit(lv, name, name[-1] + str(i + 1), 'slide', i * 10 + 1, i * 10 + 10)
 
