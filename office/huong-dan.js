@@ -24,7 +24,8 @@
       ['Tiền và báo cáo', [
         ['write', 'Ghi thu, chi', ['Mở **💸 Thu - Chi**.', 'Chọn **＋ Khoản thu** hoặc **－ Khoản chi**.', 'Điền rồi bấm **Dán vào sổ**.']],
         ['ket', 'Doanh thu, tính lương', ['Mở **🔒 Doanh thu** hoặc **🔒 Tính lương**.', 'Nhập mã, bấm **Mở**.', 'In lương: **🖨 Phiếu lương**.']],
-        ['report', 'Báo cáo giáo viên', ['Mở **📋 Báo cáo GV**, bấm tên cô.', 'Sửa rồi bấm **Done**.', 'Trả lời phản hồi: **Đã xử lý**.']]
+        ['report', 'Báo cáo giáo viên', ['Mở **📋 Báo cáo GV**, bấm tên cô.', 'Sửa rồi bấm **Done**.', 'Trả lời phản hồi: **Đã xử lý**.']],
+        ['read', 'Hồ sơ trung tâm', ['Mở **📁 Hồ sơ trung tâm**, nhập mã.', 'Bấm thư mục, rồi **＋ Tạo thư mục** hoặc **⬆ Tải lên**.', 'Bấm 🗑 để xóa khỏi web. Trên Drive vẫn còn.']]
       ]]
     ]],
     vp: ['🏢 Văn phòng', [
