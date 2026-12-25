@@ -344,7 +344,7 @@ function mauPhieu(i) {
   const a = m.mock && m.mock.length ? m.mock : null, pt = (x, y) => Math.floor(x / y * 100);
   return { s: { name: 'Học sinh mẫu', nickname: 'Boo', workbook: m.workbook, listening: m.listening, kidsaz: m.kidsaz, video: m.video, presentation: m.presentation, behaviour: m.behaviour, language: m.language, assistance: m.assistance, ws: m.ws },
     m: { c, noi: !!m.noi, level: lv, weeks: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], mock: a && { rows: [['Nghe', a[0], a[1], pt(a[0], a[1])], ['Đọc', a[2], a[3], pt(a[2], a[3])]], tong: Math.floor((pt(a[0], a[1]) + pt(a[2], a[3])) / 2), gy: a[4] },
-      att: { tong: '8/8 buổi', chu: '', days: ng.map((d, n) => ({ d, k: DDM[n], bu: DDM[n] === 'p' ? 13 + '/' + t : '' })) } } };
+      att: { tong: '7/8 buổi', chu: '', days: ng.map((d, n) => ({ d, k: DDM[n], bu: DDM[n] === 'p' ? 13 + '/' + t : '' })) } } };
 }
 function oDd(days) { return el('div', { class: 'ddn' }, days.map((d) => el('div', { class: d.k === 'c' ? 'c' : d.bu ? 'p' : 'v' }, [el('b', { textContent: d.d }), d.k === 'c' ? 'Có mặt' : d.bu ? 'Bù ' + d.bu : 'Vắng']))); }
 async function moMau(i) {
