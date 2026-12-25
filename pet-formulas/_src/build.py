@@ -204,7 +204,8 @@ PRINT = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https:/
 h2{{font-size:14px;margin:4px 0 8px}}.p2{{break-before:page}}.r.full{{display:block;white-space:pre-line;font-size:10px}}.r.full i{{display:block;font-size:10px;margin-top:2px}}.grid{{columns:2;column-gap:8px}}.card{{-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:9px;padding:7px 9px;margin-bottom:8px}}
 .h{{break-after:avoid;break-inside:avoid;font-weight:800;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:4px}}.n{{color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}}.u{{margin-left:auto;flex:none;max-width:38%;text-align:right;font-weight:400;font-size:9.5px;color:#667}}
 .s{{font-weight:800;font-size:11px;margin:5px 0 2px;break-after:avoid}}.r{{break-inside:avoid;display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:3px 7px;margin:2px 0}}.r .nt{{color:#4a5468;font-size:10px}}.r i{{color:#445;font-size:10.5px}}.r .x{{color:#c92a2a;font-size:10px}}
-</style></head><body><div class="top"><img src="logo.jpg"><div><h1>PET FORMULAS – Peekaboo English Center</h1><p>13 công thức PET · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/pet-formulas/</p></div></div>
+.wm{{position:fixed;left:50%;top:50%;width:62%;opacity:.08;transform:translate(-50%,-50%) rotate(-20deg);z-index:20}}
+</style></head><body><img class="wm" src="logo.jpg"><div class="top"><img src="logo.jpg"><div><h1>PET FORMULAS – Peekaboo English Center</h1><p>13 công thức PET · cấu trúc → ghi chú → ví dụ → ⚠ lỗi hay sai · luyện tập online: anhngupeekaboo.github.io/peekabooworksheets/pet-formulas/</p></div></div>
 <h2>Phần 1 · Tóm tắt 13 công thức</h2><div class="grid">{cards}</div><h2 class="p2">Phần 2 · Nội dung đầy đủ trong giáo án</h2><div class="grid">{full_cards}</div></body></html>"""
 if "--pdf" in sys.argv:
     with tempfile.TemporaryDirectory() as tmp:
