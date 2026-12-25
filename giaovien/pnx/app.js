@@ -124,7 +124,7 @@ function driveMsg(dr, asked, fold, cu) {
   const noi = (c, en, vi) => { m.className = c; m.textContent = T(en, vi); };
   if (dr && dr.error === 'no-file') noi('bad', 'No file named ' + LOP + ' in this folder. Please name the file with the class name, or paste the link of the file.', 'Folder này chưa có file tên ' + LOP + '.');
   else if (dr && dr.error) noi('bad', 'Could not open this Drive file. Please share it with the center account (Editor or Viewer), then try again.', 'Chưa mở được file trên Drive. Nhờ giáo viên chia sẻ file cho tài khoản trung tâm nhé.');
-  else if (dr && dr.students && dr.students.length) { const t = dr.file + ' · tab ' + dr.tab.trim() + ' · ' + dr.students.length; noi('ok', '✔ ' + t + (dr.students.length === 1 ? ' student' : ' students') + (cu ? '. The web already has the latest version.' : '.'), '✔ ' + t + ' bé' + (cu ? '. Bản trên web đã mới nhất.' : '.')); }
+  else if (dr && dr.students && dr.students.length) { const t = dr.file + ' · tab ' + dr.tab.trim() + ' · ' + dr.students.length; noi('ok', '✔ ' + t + (dr.students.length === 1 ? ' student' : ' students') + (cu ? '. The web already has the latest version.' : '.') + (dr.doan ? ' Tab names have no month, so this is the last tab. You can choose another tab below.' : ''), '✔ ' + t + ' bé' + (cu ? '. Bản trên web đã mới nhất.' : '.') + (dr.doan ? ' Tên tab không ghi tháng nên Boo lấy tab cuối, bạn chọn tab khác bên dưới được nhé.' : '')); }
   else if (dr && dr.tab) noi('bad', 'Tab ' + dr.tab.trim() + ' has no student list yet. You can choose another tab below.', 'Tab ' + dr.tab.trim() + ' chưa có tên bé nào. Bạn chọn tab khác bên dưới được nhé.');
   else if (dr && dr.url) noi(asked ? 'bad' : 'muted', 'File found (' + dr.file + ') but no tab for this month. Please choose the tab below.', 'Có file ' + dr.file + ' nhưng chưa thấy tab của tháng này. Bạn chọn tab bên dưới nhé.');
   else noi(asked ? 'bad' : 'muted', 'No file named ' + LOP + ' on Drive yet.', 'Chưa có file tên ' + LOP + ' trên Drive.');
@@ -142,7 +142,7 @@ function ktBao(co) {
 async function load(url, tab, moi) {
   if (moi) ktDo = KT;
   thang = $('thang').value; status('Loading…');
-  const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}, tab ? { tab } : {}, moi ? { moi: 1 } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
+  const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}, tab ? { tab } : {}, moi ? { moi: 1 } : {}, KT ? { kt: 1 } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'The server needs an update (Apps Script). Please tell the manager.' : errEn(j.error) || 'Could not load the report card.', 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
   const coPhieu = !!(j.saved || (j.drive && j.drive.students && j.drive.students.length));
@@ -189,7 +189,9 @@ function short(t) {
 function mergeDrive(dr) {
   const c = D.common; Object.entries(dr.common || {}).forEach(([k, v]) => { if (v && k in c) c[k] = v; });
   dr.students.forEach((x) => {
-    let s = D.students.find((y) => vnKey(y.name) === vnKey(x.name) || (x.nickname && vnKey(y.nickname) === vnKey(x.nickname)));
+    /* nickname trước, rồi họ tên; lớp có hai bé trùng tên thì nickname phải khớp */
+    const nk = vnKey(x.nickname), trung = dr.students.filter((y) => vnKey(y.name) === vnKey(x.name)).length > 1;
+    let s = (nk && D.students.find((y) => vnKey(y.nickname) === nk)) || D.students.find((y) => vnKey(y.name) === vnKey(x.name) && !(trung && nk && vnKey(y.nickname)));
     if (!s) { s = newStu(x.name, x.nickname); D.students.push(s); }
     if (!s.nickname && x.nickname) s.nickname = x.nickname;
     FIELDS.forEach(([k]) => { if (x[k]) s[k] = x[k]; });

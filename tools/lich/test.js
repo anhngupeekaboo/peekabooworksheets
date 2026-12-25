@@ -330,6 +330,13 @@ ok('phiếu trên Drive: nhận ra tab của tháng theo mọi kiểu tên các 
   assert.equal(C(a46, '2026-11'), 'C46 thang 11'); assert.equal(C(a46, '2026-12'), '');   /* thang 12 là của năm trước */
   assert.equal(C(['SMARTKIDS B51 + Tháng 122025', '8.2026', 'SEPTEMBER', 'DECEMBER', '1.2027'], '2026-12'), 'DECEMBER');
 });
+ok('phiếu trên Drive: tên tab ghi theo buổi thì lấy tab cuối, bé chỉ có nickname vẫn nhận', function () {
+  var y = bcFile('2026-12-25T09:00:00+07:00', bcC), C = y.g.tabCuoi_;
+  assert.equal(C(['STATERS C31 - D1-8 -MY BED ROOM', 'GRF STATERS B D9-16', 'GRF STATERS B D17-24', 'MẪU']), 'GRF STATERS B D17-24'); assert.equal(C(['DAY 1-8', '11.2026']), ''); assert.equal(C([]), '');
+  var H = ["STUDENT'S NAME", 'NICK NAME', 'PRESENTATION', 'FEEDBACK'], S = ['', '', '', 'BEHAVIOUR'];
+  var p = y.g.parsePnxGrid_([H, S, ['', 'VÍ DỤ BÉ HỌC TỐT', 'a', 'b'], ['Trần An', 'Bi', 'a', 'b'], ['', 'ICY', 'a', ''], ['', 'KEN', '', '']]);
+  assert.deepEqual(Array.from(p.students).map(function (s) { return s.name + '|' + s.nickname; }), ['Trần An|Bi', 'ICY|ICY']);
+});
 ok('phiếu trên Drive: dán link folder thì tìm file theo tên lớp, lớp lên khoá vẫn nhận file cũ', function () {
   var y = bcFile('2026-12-25T09:00:00+07:00', bcC), L1 = 'https://drive.google.com/file/d/1WM7LrUSR52HDKiejDKzSOPxnDmD3bllJ/view', hoi = [], P = function (lop, url) { return y.post({ type: 'pnx_load', gv: 'Ms. Lan', pw: 'thu', lop: lop, thang: '2026-12', url: url }); };
   y.g.feedbackMap_ = function (f) { hoi.push(f); return { STARTERB47: L1, GRFSTARTERA47: 'khac' }; }; y.g.drivePnx_ = function (lop) { return { url: y.g.PropertiesService.getScriptProperties().getProperty('pnxurl-' + y.g.fbKey_(lop)) }; };
