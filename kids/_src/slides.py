@@ -1,7 +1,8 @@
 """Poster / slide thuyết trình đặt trên web: ảnh trong noidung/slides/<mã>/<n>.webp, xem bằng noidung/slides/?d=<mã>.
 Dùng ảnh của web, không dùng link Canva / Drive: link đó đòi quyền xem nên cô và học sinh không mở được.
 Ra: noidung/slides/data.json
-  decks  {mã: {t: tên, k: poster|slide, n: số ảnh, v: [[nhãn, link video mẫu]]}}   (v chỉ có ở GRF, Flyers C)
+  decks  {mã: {t: tên, k: poster|slide|video, n: số ảnh, v: [[nhãn, link video mẫu]]}}   (v: GRF, Flyers C, SuperKids B, KET, PET;
+         các cấp trong kids/ lấy video từ noidung/map.json; k = video: chưa có ảnh slide, chỉ có video mẫu)
   levels {cấp độ: [[từ Day, tới Day, mã]]}   dirs {thư mục Day: mã}   (trang Day không nằm trong kids/)
 Thêm hoặc thay ảnh:  python3 kids/_src/slides.py add <mã> <file pdf | ảnh> [ảnh 2 ...]
 Sinh lại data.json:  python3 kids/_src/slides.py
@@ -46,6 +47,14 @@ for lv, name, n in [('grf-movers-a', 'GRF Movers A', 3), ('grf-movers-b', 'GRF M
 for i in range(3): DECKS[f'grf-movers-b-24-b{i + 1}'] = (f'GRF Movers B{i + 1} · 24 lessons', 'slide', 'grf-movers-b-24', i * 8 + 1, i * 8 + 8)
 
 
+# Cấp chưa có ảnh slide, chỉ có video mẫu: mã: (tên, cấp độ, từ Day, tới Day, tiền tố thư mục Day hoặc '')
+VIDEOS = {}
+for x in 'abc':
+    for lv in ('ket', 'pet'):
+        for i, (a, b) in enumerate([(1, 14), (15, 30)], 1): VIDEOS[f'{lv}-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i}', f'{lv}-{x}', a, b, '')
+    for i in (1, 2, 3): VIDEOS[f'grf-ket-{x}{i}'] = (f'GRF KET {x.upper()}{i}', f'grf-ket-{x}', 1, 30, f'grf-ket-{x}{i}')
+
+
 def count(key):
     d = os.path.join(OUT, key)
     return len([f for f in os.listdir(d) if f.endswith('.webp')]) if os.path.isdir(d) else 0
@@ -85,18 +94,30 @@ def build(videos=None):
     old = json.load(open(p, encoding='utf-8'))['decks'] if os.path.exists(p) else {}
     decks, levels, dirs = {}, {}, {}
     names = {slug: lv for slug, _, _, lv, _ in X.LEVELS}
+    names['superkids-b'] = 'SUPERKIDS B'
+
+    def vids(k, lv):
+        v = [[x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == k.split('-')[-1].upper()] if videos is not None else []
+        return sorted(v, key=lambda x: x[0] if re.match('Part|Test', x[0]) else '') or old.get(k, {}).get('v')
     for k, (t, kind, lv, a, b) in DECKS.items():
         if not count(k): continue
         decks[k] = {'t': t, 'k': kind, 'n': count(k)}
         if lv in names:
-            v = [[x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == k.split('-')[-1].upper()] if videos is not None else old.get(k, {}).get('v')
-            if v: decks[k]['v'] = sorted(v, key=lambda x: x[0] if x[0].startswith('Part') else '')
+            v = vids(k, lv)
+            if v: decks[k]['v'] = v
         levels.setdefault(lv, []).append([a, b, k])
     for slug, _, pre, _, _ in X.LEVELS:
         if slug not in levels: continue
         for d in X.days_of(pre) + X.extra_days(slug):
             k = deck(slug, d['n'])
             if d['dir'] and k: dirs[d['dir']] = k
+    pre = {slug: p for slug, _, p, _, _ in X.LEVELS}
+    for k, (t, lv, a, b, pf) in VIDEOS.items():
+        v = vids(k, lv)
+        if not v: continue
+        decks[k] = {'t': t, 'k': 'video', 'n': 0, 'v': v}
+        for d in X.days_of(pre[lv]) + X.extra_days(lv):
+            if d['dir'] and a <= d['n'] <= b and pf in ('', d['p']): dirs[d['dir']] = k
     for d in sorted(os.listdir(os.path.join(ROOT, 'superkids'))):  # bài SuperKids B nằm ở superkids/<chủ đề>/
         m = re.match(r'b(\d)-', d)
         if m and count('superkids-b' + m[1]): dirs['superkids/' + d] = 'superkids-b' + m[1]
