@@ -1,7 +1,7 @@
 // Phiếu nhận xét hằng tháng trên cổng giáo viên.
 // Nội dung học lấy sẵn từ templates.json (theo level + chủ đề), Worksheets lấy từ sheet THỐNG KÊ,
 // giáo viên ghi nhận xét, bấm Lưu (về tab "📝 Phiếu nhận xét"), xuất PDF bằng bản vẽ của Report Card Designer.
-import { renderAll } from './render.js?v=7';
+import { renderAll } from './render.js?v=8';
 import { makePdf } from './pdfwriter.js';
 import { layBai } from './bai.js?v=1';
 import { makeZip } from './zip.js?v=1';

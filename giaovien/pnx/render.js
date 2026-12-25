@@ -143,7 +143,7 @@ function footerText(stu, c) {
 /* ---------------- Phiếu gọn một trang A4 ----------------
    Đầu phiếu, điểm danh, bài tập và nội dung học thu gọn; phần còn lại dành hết cho nhận xét.
    A4 rộng 794 đơn vị nên 1 đơn vị = 0,75 pt. */
-const X1 = 32, CW1 = W - 64, PG = 12, LG = 1.32, NG = 22, NHO = 8.5;   /* NHO: cỡ chữ nhỏ nhất (pt) của phiếu một trang */
+const X1 = 32, CW1 = W - 64, PG = 12, LG = 1.32, NG = 22, TO = 16, NHO = 10;   /* cỡ chữ nhận xét lớn nhất, nhỏ nhất (pt) */
 const doan = (ctx, t, w, size, lh = 1.3) => layout(ctx, String(t || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => ({ runs: [{ t: x }] })), w, size, lh);
 /* chiều cao; ve = true thì vẽ luôn */
 function dauGon(ctx, data, T, imgs, ve) {
@@ -193,14 +193,14 @@ function ndGon(ctx, LC, T, y, links, ve) {
   return h;
 }
 /* xếp phiếu với cỡ chữ pt: mỗi trang là các khối nhận xét kèm vị trí; khối dài thì cắt theo dòng, mỗi phần ít nhất 2 dòng */
-function xep(ctx, data, T, imgs, pt) {
+function xep(ctx, data, T, imgs, pt, tach, bot = 0) {
   const st = data.student, G = 7, size = pt / 0.75, dau = dauGon(ctx, data, T, imgs, false), day = H - 26, vo = NG + PG + 8, cao = (l) => size * LG + (l.after ? l.after * size : 0);
   let y = dau; [ddGon(ctx, st.att, T, y, false), btGon(ctx, st, T, y, false), mtGon(ctx, st.mock, T, y, false)].forEach((h) => { if (h) y += h + G; });
   const tr = [{ y, k: [] }], cuoi = () => tr[tr.length - 1], moi = () => tr.push({ y: dau, k: [] });
   [['PRESENTATION', 'Nhận xét phần thuyết trình', BANG.ten, st.presentation], ['TEACHER’S FEEDBACK', 'Nhận xét của giáo viên', BANG.ten, st.feedback]].forEach((x) => {
-    if (!x[3]) return; let L = layout(ctx, feedbackParas(x[3]), CW1 - PG * 2, size, LG).lines, tiep = false;
+    if (!x[3]) return; if (tach && x[3] === st.feedback && tr.length === 1 && cuoi().k.length) moi(); let L = layout(ctx, feedbackParas(x[3]), CW1 - PG * 2, size, LG).lines, tiep = false;
     while (L.length) {
-      const t = cuoi(), cho = day - t.y - vo; let n = 0, h = 0; while (n < L.length && h + cao(L[n]) <= cho) h += cao(L[n++]);
+      const t = cuoi(), cho = day - (tr.length > 1 ? 0 : bot) - t.y - vo; let n = 0, h = 0; while (n < L.length && h + cao(L[n]) <= cho) h += cao(L[n++]);
       if (n < L.length && L.length - n < 2) n--; while (n < L.length && n > 1 && /^h/.test(L[n - 1].k || '')) n--;
       if (n < Math.min(2, L.length) && t.k.length) { moi(); continue; }
       n = Math.max(1, n); h = L.slice(0, n).reduce((a, l) => a + cao(l), 0) + vo;
@@ -212,18 +212,28 @@ function xep(ctx, data, T, imgs, pt) {
 }
 /* logo chìm, vẽ sau cùng để nền ô không che */
 function chim(ctx, imgs) { if (!imgs.chim) return; const w = 560, h = w * imgs.chim.height / imgs.chim.width; ctx.save(); ctx.globalAlpha = 0.09; ctx.translate(W / 2, H / 2); ctx.rotate(-0.35); ctx.drawImage(imgs.chim, -w / 2, -h / 2, w, h); ctx.restore(); }
+/* trang còn dư chỗ: giãn dòng tới 1.75, còn lại (du) chia vào các khối */
+function gian(t) { const dong = t.k.reduce((a, o) => a + o.lines.length * o.size, 0), lg = dong ? Math.min(1.75, LG + t.du / dong) : LG; return { lg, du: t.du - (lg - LG) * dong }; }
 /* trả về mỗi trang một canvas, canvas.links là các vùng bấm được trong PDF, canvas.pt là cỡ chữ nhận xét.
-   Chữ to nhất (tối đa 14 pt) còn vừa một trang; nhận xét quá dài thì in hai mặt */
+   Chữ to nhất (tối đa TO pt) còn vừa một trang; nhận xét dài thì in hai mặt, chữ chia đều cho kín giấy */
 export function renderAll(data, theme, imgs, k) {
   const T = THEMES[theme] || THEMES.pastel, st = data.student, c = data.common, thu = document.createElement('canvas').getContext('2d');
-  const vua = (n, nho) => { for (let pt = 14; pt >= nho; pt -= 0.25) if (xep(thu, data, T, imgs, pt).length <= n) return pt; return 0; };
-  const pt = vua(1, NHO) || vua(2, NHO) || 11, tr = xep(thu, data, T, imgs, pt);
+  const thuXep = (pt, tach, bot) => xep(thu, data, T, imgs, pt, tach, bot), vua = (n, nho) => { for (let pt = TO; pt >= nho; pt -= 0.25) if (thuXep(pt).length <= n) return pt; return 0; };
+  /* một trang nếu chữ còn từ NHO pt, không thì hai trang */
+  let pt0 = 0, pt = vua(1, NHO), tr;
+  if (pt) tr = thuXep(pt);
+  else {
+    /* hai mặt đầy đều nhau: ưu tiên mặt trước thuyết trình, mặt sau nhận xét của giáo viên; lệch quá thì ngắt ở giữa phần dài */
+    pt = vua(2, 7) || 11; const lech = (x) => (x.length === 2 ? Math.max(...x.map((t) => gian(t).lg)) - Math.min(...x.map((t) => gian(t).lg)) + Math.max(...x.map((t) => gian(t).du)) / 400 : 9);
+    let tot = 9; for (let p = pt; p >= Math.max(7, pt - 3); p -= 0.25) for (const [tach, bot] of [[true, 0], ...Array.from({ length: 24 }, (_, i) => [false, i * 25])]) { const x = thuXep(p, tach, bot), ngat = x.length === 2 && x[1].k[0] && x[1].k[0].tiep, le = ngat && [x[0].k[x[0].k.length - 1], x[1].k[0]].some((o) => o && o.lines.length < 4), d = lech(x) + (le ? 0.6 : ngat ? 0.2 : 0) + (pt - p) * 0.09; if (d < tot) { tot = d; tr = x; pt0 = p; } }
+    if (tr) pt = pt0; else tr = thuXep(pt);
+  }
   return tr.map((t, i) => {
-    const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); cv.width = Math.round(W * k); cv.height = Math.round(H * k); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.textBaseline = 'alphabetic'; cv.links = []; cv.pt = pt;
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); cv.width = Math.round(W * k); cv.height = Math.round(H * k); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.textBaseline = 'alphabetic'; cv.links = []; cv.pt = pt; cv.lg = gian(t).lg; cv.du = gian(t).du;
     ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H); let y = dauGon(ctx, data, T, imgs, true);
     if (!i) [(v) => ddGon(ctx, st.att, T, y, v), (v) => btGon(ctx, st, T, y, v), (v) => mtGon(ctx, st.mock, T, y, v)].forEach((f) => { const h = f(true); if (h) y += h + 7; });
     /* trang còn dư chỗ: giãn dòng trước, phần còn lại chia cho các khối để phiếu đầy trang */
-    const dong = t.k.reduce((a, o) => a + o.lines.length * o.size, 0), lg = dong ? Math.min(1.75, LG + t.du / dong) : LG, du = t.du - (lg - LG) * dong, them = t.k.length ? du / t.k.length : 0; let day = t.k.length ? t.k[0].y : 98;
+    const { lg, du } = gian(t), them = t.k.length ? du / t.k.length : 0; let day = t.k.length ? t.k[0].y : 98;
     t.k.forEach((o) => {
       const gian = (lg - LG) * o.lines.length * o.size, h = o.h + gian + them, [ten, sub, mau] = o.x; card(ctx, X1, day, CW1, h, T, BANG.vien); font(ctx, 14, 800, HEADF); ctx.fillStyle = mau; ctx.fillText(ten, X1 + PG, day + 24); const w = ctx.measureText(ten).width;
       font(ctx, 11, 700); ctx.fillStyle = T.mute; ctx.fillText(sub + (o.tiep ? ' (tiếp theo)' : ''), X1 + PG + w + 8, day + 23); drawLines(ctx, { lines: o.lines }, X1 + PG, day + NG + 9 + Math.min(16, them / 2), CW1 - PG * 2, o.size, lg, T.ink, mau); day += h + 7;
