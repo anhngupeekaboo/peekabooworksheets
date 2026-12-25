@@ -563,7 +563,7 @@ function contentBox(c, level, mau) {
 function cardData(s, m) {
   const c = m ? m.c : D.common;
   const fb = [[s.chung ? 'Nhận xét chung' : 'Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
-    .filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + String(v).trim().replace(new RegExp('^[-•*\\s]*' + k + '[^:\\n]{0,12}:\\s*', 'i'), '')).join('\n');
+    .filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + String(v).trim().replace(new RegExp('^[-•*\\s]*' + k + '[^:\\n]{0,12}:\\s*', 'i'), '').replace(/^[-–•*]\s+/, '')).join('\n');
   const sh = [['Listening (Zalo)', s.listening], ['Kids A-Z', s.kidsaz]].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   return {
     common: { class: c.class, topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },

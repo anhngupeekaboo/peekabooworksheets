@@ -108,7 +108,7 @@ function footerText(stu, c) {
 /* ---------------- Phiếu gọn một trang A4 ----------------
    Đầu phiếu, điểm danh, bài tập và nội dung học thu gọn; phần còn lại dành hết cho nhận xét.
    A4 rộng 794 đơn vị nên 1 đơn vị = 0,75 pt. */
-const X1 = 32, CW1 = W - 64, PG = 12, LG = 1.32, NG = 22, NHO = 9.5;   /* NHO: cỡ chữ nhỏ nhất (pt) của phiếu một trang */
+const X1 = 32, CW1 = W - 64, PG = 12, LG = 1.32, NG = 22, NHO = 9;   /* NHO: cỡ chữ nhỏ nhất (pt) của phiếu một trang */
 const doan = (ctx, t, w, size, lh = 1.3) => layout(ctx, String(t || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => ({ runs: [{ t: x }] })), w, size, lh);
 /* chiều cao; ve = true thì vẽ luôn */
 function dauGon(ctx, data, T, imgs, ve) {
@@ -187,11 +187,11 @@ export function renderAll(data, theme, imgs, k) {
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); cv.width = Math.round(W * k); cv.height = Math.round(H * k); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.textBaseline = 'alphabetic'; cv.links = []; cv.pt = pt;
     ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H); let y = dauGon(ctx, data, T, imgs, true);
     if (!i) [(v) => ddGon(ctx, st.att, T, y, v), (v) => btGon(ctx, st, T, y, v), (v) => mtGon(ctx, st.mock, T, y, v)].forEach((f) => { const h = f(true); if (h) y += h + 7; });
-    /* trang còn dư chỗ: chia thêm khoảng trống cho các khối nhận xét */
-    const them = t.k.length ? Math.min(36, t.du / t.k.length) : 0; let day = t.k.length ? t.k[0].y : 98;
+    /* trang còn dư chỗ: giãn dòng trước, phần còn lại chia cho các khối để phiếu đầy trang */
+    const dong = t.k.reduce((a, o) => a + o.lines.length * o.size, 0), lg = dong ? Math.min(1.75, LG + t.du / dong) : LG, du = t.du - (lg - LG) * dong, them = t.k.length ? du / t.k.length : 0; let day = t.k.length ? t.k[0].y : 98;
     t.k.forEach((o) => {
-      const h = o.h + them, [ten, sub, mau] = o.x; card(ctx, X1, day, CW1, h, T, mau); font(ctx, 14, 800, HEADF); ctx.fillStyle = mau; ctx.fillText(ten, X1 + PG, day + 24); const w = ctx.measureText(ten).width;
-      font(ctx, 11, 700); ctx.fillStyle = T.mute; ctx.fillText(sub + (o.tiep ? ' (tiếp theo)' : ''), X1 + PG + w + 8, day + 23); drawLines(ctx, { lines: o.lines }, X1 + PG, day + NG + 9 + them / 2, CW1 - PG * 2, o.size, LG, T.ink, mau); day += h + 7;
+      const gian = (lg - LG) * o.lines.length * o.size, h = o.h + gian + them, [ten, sub, mau] = o.x; card(ctx, X1, day, CW1, h, T, mau); font(ctx, 14, 800, HEADF); ctx.fillStyle = mau; ctx.fillText(ten, X1 + PG, day + 24); const w = ctx.measureText(ten).width;
+      font(ctx, 11, 700); ctx.fillStyle = T.mute; ctx.fillText(sub + (o.tiep ? ' (tiếp theo)' : ''), X1 + PG + w + 8, day + 23); drawLines(ctx, { lines: o.lines }, X1 + PG, day + NG + 9 + Math.min(16, them / 2), CW1 - PG * 2, o.size, lg, T.ink, mau); day += h + 7;
     });
     if (t.nd) ndGon(ctx, data.content, T, day, cv.links, true);
     font(ctx, 10, 600); ctx.fillStyle = T.mute; ctx.fillText(footerText(st, c), X1, H - 9); if (tr.length > 1) { const v = 'Trang ' + (i + 1) + '/' + tr.length; ctx.fillText(v, W - X1 - ctx.measureText(v).width, H - 9); }
