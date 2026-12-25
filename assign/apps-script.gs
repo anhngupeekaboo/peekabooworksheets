@@ -860,7 +860,7 @@ function moiTinh_() {
       var sh = ss.getSheetByName(t); if (sh) dataRows_(sh).forEach(function (r) {
         var at = r[C.date] instanceof Date ? +r[C.date] : 0, c = at >= tu && lopCua(r[C.cls]); if (!c) return;
         var x = the(lam, c, ymd_(r[C.date])), g = isExam_(r[C.url]) ? { k: r[C.task], t: String(r[C.task]).slice(0, 60) } : dayOf_(r[C.url], r[C.task]);
-        var k = vnKey_(r[C.name]) + '|' + g.k, s = x.s[k] || (x.s[k] = { n: ten(r[C.name], r[C.nick]), b: g.t, d: 0, t: 0, at: 0 });
+        var k = vnKey_(r[C.name]) + '|' + g.k, s = x.s[k] || (x.s[k] = { i: vnKey_(r[C.name]), n: ten(r[C.name], r[C.nick]), b: g.t, d: 0, t: 0, at: 0 });
         if (+r[C.total] > 0 && r[C.last] !== '') { s.d += +r[C.last]; s.t += +r[C.total]; }
         s.at = Math.max(s.at, at); x.at = Math.max(x.at, at);
       });
