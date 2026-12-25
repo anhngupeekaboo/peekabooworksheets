@@ -132,8 +132,14 @@ export function Boo(o) {
   /* ô đầu tiên chưa viết của bé đang mở */
   function oDau() { const T = [...F.querySelectorAll('.stu.on [data-k]')].filter((t) => CAU[t.dataset.k]); return T.find((x) => !x.value.trim()) || T[0]; }
   const cua = (t) => sangO(o.D().students[+t.dataset.i], t.dataset.k);
-  function mo1() { const t = oViet() || oDau(); if (!t) return; loiChao.remove(); cua(t); hopT.hidden = false; hoi.setAttribute('aria-expanded', 'true'); if (innerWidth <= 640) hoi.hidden = true; }
-  function dong1() { hopT.hidden = true; hoi.hidden = false; hoi.setAttribute('aria-expanded', 'false'); }
+  function mo1() { const t = oViet() || oDau(); if (!t) return; loiChao.remove(); cua(t); hopT.hidden = false; hoi.setAttribute('aria-expanded', 'true'); if (innerWidth <= 640) hoi.hidden = true; setTimeout(neCho, 0); }
+  /* phiếu rộng hết khung: khung nhắn tin mở bên nào thì phiếu thu lại bên đó, để không che chữ cô đang gõ */
+  function neCho() {
+    const w = document.querySelector('.wrap'), cu = w.style.padding; w.style.padding = ''; let p = '';
+    if (!hopT.hidden && !hep()) { const a = w.getBoundingClientRect(), b = hopT.getBoundingClientRect(), ph = a.right - b.left + 12, tr = b.right - a.left + 12; if (ph > 12 && tr > 12) p = ph <= tr ? (a.width - ph > 480 ? '0 ' + Math.round(ph) + 'px 0 0' : '') : a.width - tr > 480 ? '0 0 0 ' + Math.round(tr) + 'px' : ''; }
+    w.style.padding = p; if (p !== cu) o.cao();
+  }
+  function dong1() { hopT.hidden = true; setTimeout(neCho, 0); hoi.hidden = false; hoi.setAttribute('aria-expanded', 'false'); }
   let an = false, hoi = null; const so = el('b'), anh = el('img', { src: IMG + 'write.png', alt: '' });
   const loiChao = el('div', { class: 'bn', role: 'status' }, ['Nếu cần hỗ trợ viết phiếu thì nhắn cho Boo nhé!', el('button', { type: 'button', 'aria-label': 'Đóng lời nhắn', onclick: () => loiChao.remove() }, ['✕'])]);
   const nutO = el('button', { type: 'button', class: 'bi', onclick: () => { if (document.activeElement) document.activeElement.blur(); an = false; mo1(); } }, [el('img', { src: IMG + 'idea.png', alt: '' }), 'Nhắn Boo gợi ý câu']);
@@ -145,7 +151,7 @@ export function Boo(o) {
     });
     hopT.addEventListener('keydown', (e) => { if (e.key === 'Escape') { an = true; dong1(); hoi.focus({ preventScroll: true }); } });
     document.body.append(hoi, loiChao, hopT); setTimeout(() => loiChao.remove(), 20000);
-    if (window.PKKeo) { window.PKKeo(hoi, hopT, true); new ResizeObserver(() => canhChao()).observe(hoi); hoi.addEventListener('pointermove', () => canhChao()); window.addEventListener('resize', () => canhChao()); }
+    if (window.PKKeo) { window.PKKeo(hoi, hopT, true); new ResizeObserver(() => canhChao()).observe(hoi); hoi.addEventListener('pointermove', () => canhChao()); window.addEventListener('resize', () => { canhChao(); setTimeout(neCho, 0); }); hoi.addEventListener('pointerup', () => setTimeout(neCho, 0)); }
     /* phiếu mở trong khung của trang Giáo viên: đánh dấu khung để Boo ở ngoài nhường chỗ (office/pnx-thanh.js), lấy hình và số lớp cần làm phiếu của Boo đó */
     try { const kh = window.frameElement; if (kh) { kh.classList.add('pk-bv'); window.addEventListener('pagehide', () => kh.classList.remove('pk-bv')); window.addEventListener('pageshow', () => kh.classList.add('pk-bv')); } } catch (e) {}
     laySo(); setInterval(laySo, 4000);

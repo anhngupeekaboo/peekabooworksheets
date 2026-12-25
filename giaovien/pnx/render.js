@@ -426,6 +426,20 @@ function mockBlock(ctx, m, T, color) {
 }
 
 /** Hàng điểm danh: mỗi buổi một ô ngày; chưa có điểm danh từng buổi thì chỉ ghi số buổi cô nhập */
+/* bài tập theo tuần, phiếu 1 trang: 4 tới 5 ô nằm ngang cho gọn, nhường chỗ để chữ nhận xét to hơn */
+function weekBlock(ctx, parts, T, color) {
+  return (s) => {
+    const st = Math.min(s, 1.2), pad = 16 * st, g = 8 * st, size = 12.5 * s, lh = 1.35, n = parts.length;
+    const o = (w) => { const cw = (w - pad * 2 - g * (n - 1)) / n, Ls = parts.map((p) => layout(ctx, [{ runs: [{ t: p.value || 'Chưa có bài' }] }], cw - 20 * st, size, lh)); return { cw, Ls, ch: Math.max(...Ls.map((L) => L.h)) + 34 * st }; };
+    const measure = (w) => ({ h: pad + 34 * st + o(w).ch + pad });
+    return { measure, draw: (x, y, w, h) => {
+      const { cw, Ls, ch } = o(w), top = y + pad + 34 * st, hh = ch + Math.max(0, h - measure(w).h);
+      card(ctx, x, y, w, h, T, color); titlePill(ctx, x + pad, y + pad - 2 * st, 'WORKSHEETS', 'Kết quả bài tập theo tuần', color, 'book', T, st);
+      parts.forEach((p, i) => { const cx = x + pad + i * (cw + g); rrect(ctx, cx, top, cw, hh, 11 * st); ctx.fillStyle = T.chip; ctx.fill();
+        font(ctx, 13 * st, 800, HEADF); ctx.fillStyle = p.value ? T.ink : T.mute; ctx.fillText(p.label, cx + 10 * st, top + 19 * st); drawLines(ctx, Ls[i], cx + 10 * st, top + 25 * st, cw - 20 * st, size, lh, p.value ? T.ink : T.mute, color); });
+    } };
+  };
+}
 function attBlock(ctx, a, T, color) {
   return (s) => {
     const st = Math.min(s, 1.2), pad = 16 * st, cw = 70 * st, ch = 44 * st, g = 7 * st;
@@ -506,6 +520,7 @@ function linkTile(ctx, x, y, w, h, t, T, color) {
   const max = Math.max(1, Math.floor((h - 64) / (11.5 * 1.32)));
   const lines = L.lines.slice(0, max);
   drawLines(ctx, { lines }, x + 12, y + 40, w - 24, 11.5, 1.32, T.ink, color);
+  if (!t.url) return;
   font(ctx, 11.5, 800); ctx.fillStyle = T.deep; const more = 'Xem chi tiết ›'; ctx.fillText(more, x + 12, y + h - 11);
   ctx.save(); ctx.strokeStyle = T.deep; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 12, y + h - 8.5); ctx.lineTo(x + 12 + ctx.measureText(more).width, y + h - 8.5); ctx.stroke(); ctx.restore();
 }
@@ -540,7 +555,7 @@ export function drawOne(ctx, data, T, imgs) {
   const rows = [];
   if (st.att) rows.push({ items: [{ w: CW, mk: attBlock(ctx, st.att, T, T.sec[2]) }] });
   const PT = { worksheets: ['WORKSHEETS', 'Kết quả bài tập theo tuần'], workbook: ['WORKBOOK', 'Kết quả theo tuần'], shadowing: ['SHADOWING', 'Điểm lồng tiếng'] };
-  ['worksheets', 'workbook', 'shadowing'].forEach((k, i) => { if (parts[k]) rows.push({ items: [{ w: CW, mk: partTable(ctx, PT[k][0], PT[k][1], parts[k], T, T.sec[i === 0 ? 0 : i === 1 ? 1 : 3]) }] }); });
+  ['worksheets', 'workbook', 'shadowing'].forEach((k, i) => { if (parts[k]) rows.push({ items: [{ w: CW, mk: k === 'worksheets' && parts[k].length <= 5 ? weekBlock(ctx, parts[k], T, T.sec[0]) : partTable(ctx, PT[k][0], PT[k][1], parts[k], T, T.sec[i === 0 ? 0 : i === 1 ? 1 : 3]) }] }); });
   if (st.mock) rows.push({ items: [{ w: CW, mk: mockBlock(ctx, st.mock, T, T.sec[3]) }] });
   if (checkRows.length) rows.push({ items: [{ w: CW, mk: checklist(ctx, checkRows, T) }] });
   if (st.presentation) rows.push({ items: [{ w: CW, mk: textBlock(ctx, { title: 'PRESENTATION', sub: 'Nhận xét phần thuyết trình', color: T.sec[2], icon: 'mic', paras: feedbackParas(st.presentation), T, size: 13.5 }) }] });
@@ -554,7 +569,7 @@ export function drawOne(ctx, data, T, imgs) {
     y = H - 48 - lcH;
     const color = T.sec[1];
     card(ctx, X, y, CW, lcH, T, color);
-    titlePill(ctx, X + 14, y + 12, 'LESSON CONTENT', 'Nội dung học trong tháng · bấm hoặc quét mã để xem chi tiết', color, 'book', T, 0.9);
+    titlePill(ctx, X + 14, y + 12, 'LESSON CONTENT', LC.url ? 'Nội dung học trong tháng · bấm hoặc quét mã để xem chi tiết' : 'Nội dung học trong tháng', color, 'book', T, 0.9);
     const q = LC.qr; const qs = q ? 104 : 0;
     const tx = X + 14, ty = y + 48, th = lcH - 60, gap = 10;
     const tw = (CW - 28 - (qs ? qs + 14 : 0) - gap * 2) / 3;

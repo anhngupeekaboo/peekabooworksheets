@@ -14,3 +14,10 @@ assert.deepEqual(cachViet({ students: [b('Na', { presentation: 'Bé chưa thuộ
 for (const o of Object.keys(CAU)) for (const lv of ['TINYKIDS', 'STARTERS', 'MOVERS', 'KET', 'FCE']) for (const c of cauCua(o, lv, '')) { assert.ok(!/nhưng|[Bb]é |[{}]/.test(c.t), c.t); if (!/github/.test(c.t)) assert.deepEqual(S(c.t), [], c.t); }
 assert.ok(cauCua('assistance', 'KET', 'Na').some((c) => /cambridge\/ket\//.test(c.t) && /^Na luyện/.test(c.t))); assert.ok(!cauCua('assistance', 'SMARTKIDS', '').some((c) => /cambridge/.test(c.t)));
 console.log('phiếu nhận xét: đạt');
+/* phiếu mẫu: đủ cấp độ, viết đúng luật, không lỗi, nội dung học có trong templates.json */
+{ const { MAU, mauCua } = await import('../../giaovien/pnx/mau.js'), T = JSON.parse(fs.readFileSync(new URL('../../giaovien/pnx/templates.json', import.meta.url)));
+  [['TINYKIDS A', 'TINYKIDS'], ['PRE STARTERS B', 'PRE STARTERS'], ['STARTERS C', 'STARTERS'], ['GRF-MOVERS A', 'MOVERS'], ['flyers-b', 'FLYERS'], ['KET B 2026', 'KET'], ['PET C2', 'PET']].forEach(([l, m]) => assert.equal(MAU[mauCua(l)].ma, m, l)); assert.equal(mauCua(''), -1); Object.keys(T).forEach((l) => assert.ok(mauCua(l) >= 0, l));
+  MAU.forEach((m) => { if (m.tpl) assert.ok(T[m.tpl[0]].some((x) => x.topic === m.tpl[1]), m.ma); else assert.ok(m.nd.vocabulary); assert.equal(m.ws.length, 4);
+    const x = { name: 'Học Sinh Mẫu', nickname: 'Boo', attendance: '8/8', ...m }, D = { common: { teacher: '' }, students: [x] }; assert.deepEqual(cachViet(D), [], m.ma); assert.deepEqual(soi(D, TD, { muc: [['presentation'], ['behaviour'], ['language'], ['assistance']] }).map((y) => y.k + ':' + y.tu + '>' + y.sua), [], m.ma); });
+  const { makeZip, crc32 } = await import('../../giaovien/pnx/zip.js'); assert.equal(crc32(new TextEncoder().encode('123456789')), 0xcbf43926); const z = new Uint8Array(await makeZip([{ name: 'a.pdf', data: new Uint8Array([1, 2]) }]).arrayBuffer()); assert.equal(z.length, 30 + 5 + 2 + 46 + 5 + 22);
+  console.log('phiếu mẫu và zip: đạt'); }

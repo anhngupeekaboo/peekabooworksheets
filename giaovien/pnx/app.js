@@ -1,8 +1,10 @@
 // Phiếu nhận xét hằng tháng trên cổng giáo viên.
 // Nội dung học lấy sẵn từ templates.json (theo level + chủ đề), Worksheets lấy từ sheet THỐNG KÊ,
 // giáo viên ghi nhận xét, bấm Lưu (về tab "📝 Phiếu nhận xét"), xuất PDF bằng bản vẽ của Report Card Designer.
-import { renderPage } from './render.js?v=4';
+import { renderPage } from './render.js?v=5';
 import { makePdf } from './pdfwriter.js';
+import { makeZip } from './zip.js?v=1';
+import { MAU, mauCua } from './mau.js?v=1';
 
 const EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
 const $ = (id) => document.getElementById(id);
@@ -256,7 +258,7 @@ function hangDd(s) {
     return [l, co ? el('button', { type: 'button', class: 'sua', textContent: 'Lấy lại điểm danh của văn phòng', on: { click: () => { delete s.attTay; fillDd(); MO.dd = false; touch(); draw(); } } }) : null];
   }
   if (!a.days.length) return [el('p', { class: a.chu ? '' : 'trong', textContent: a.chu || 'Chưa có điểm danh tháng này. Bấm Sửa để ghi số buổi.' })];
-  return [el('div', { class: 'ddn' }, a.days.map((d) => el('div', { class: d.k === 'c' ? 'c' : d.bu ? 'p' : 'v' }, [el('b', { textContent: d.d }), d.k === 'c' ? 'Có mặt' : d.bu ? 'Bù ' + d.bu : 'Vắng'])))];
+  return [oDd(a.days)];
 }
 function bangBt(s) {
   return [el('div', { class: 'bt4' }, D.weeks.map((w, k) => {
@@ -333,6 +335,42 @@ $('dan').addEventListener('click', () => {
   Object.entries(CHEP.v).forEach(([k, v]) => { s[k] = doiTen(v, CHEP.a, s); }); touch(); draw(); preview(); status('Đã dán cho ' + tenBe(s, cur) + ' và đổi tên bé. Bạn sửa lại cho hợp với bé nhé.', 'ok');
 });
 $('bodan').addEventListener('click', () => { Object.assign(LUI.s, LUI.v); LUI = null; touch(); draw(); preview(); });
+/* ---------- PNX mẫu: mỗi cấp độ một phiếu viết sẵn (mau.js), chỉ để xem ---------- */
+const DDM = ['c', 'c', 'c', 'p', 'c', 'c', 'c', 'c'];
+function mauPhieu(i) {
+  const m = MAU[i], nay = new Date(), t = nay.getMonth() + 1, ng = [2, 4, 9, 11, 16, 18, 23, 25].map((d) => d + '/' + t);
+  const lv = m.tpl ? m.tpl[0] : '', t0 = m.tpl ? short((TPL[lv] || []).find((x) => x.topic === m.tpl[1])) : m.nd;
+  const c = Object.assign({ class: m.lop || lv, teacher: 'Ms. Peekaboo', day: 'T3 – T5', time: '17:30' }, t0 || {});
+  const a = m.mock && m.mock.length ? m.mock : null, pt = (x, y) => Math.floor(x / y * 100);
+  return { s: { name: 'Học sinh mẫu', nickname: 'Boo', workbook: m.workbook, listening: m.listening, kidsaz: m.kidsaz, video: m.video, presentation: m.presentation, behaviour: m.behaviour, language: m.language, assistance: m.assistance, ws: m.ws },
+    m: { c, level: lv, weeks: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], mock: a && { rows: [['Nghe', a[0], a[1], pt(a[0], a[1])], ['Đọc', a[2], a[3], pt(a[2], a[3])]], tong: Math.floor((pt(a[0], a[1]) + pt(a[2], a[3])) / 2), gy: a[4] },
+      att: { tong: '8/8 buổi', chu: '', days: ng.map((d, n) => ({ d, k: DDM[n], bu: DDM[n] === 'p' ? 13 + '/' + t : '' })) } } };
+}
+function oDd(days) { return el('div', { class: 'ddn' }, days.map((d) => el('div', { class: d.k === 'c' ? 'c' : d.bu ? 'p' : 'v' }, [el('b', { textContent: d.d }), d.k === 'c' ? 'Có mặt' : d.bu ? 'Bù ' + d.bu : 'Vắng']))); }
+async function moMau(i) {
+  const d = $('mau'); if (i < 0) i = 0; if (!Object.keys(TPL).length) TPL = await fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({}));
+  const { s, m } = mauPhieu(i), c = m.c, hop = (ma, ten, phu, than, tong) => el('section', { class: 'ph-s ph-' + ma }, [el('div', { class: 'ph-h' }, [el('h3', { textContent: ten }), el('small', { textContent: phu }), tong ? el('b', { class: 'tong', textContent: tong }) : '']), ...than]);
+  const chu = (t, v) => el('div', { class: 'mv' }, [el('b', { textContent: t }), el('p', { textContent: v })]), nd = (t, v) => el('div', {}, [el('b', { textContent: t }), el('p', { textContent: v })]);
+  const sel = el('select', { id: 'mausel', 'aria-label': 'Chọn cấp độ', on: { change: (e) => moMau(+e.target.value) } }, MAU.map((x, n) => el('option', { value: n, textContent: x.ten }))); sel.value = i;
+  const inn = el('details', { class: 'mi' }, [el('summary', { textContent: 'Xem bản in của phiếu mẫu' })]);
+  inn.addEventListener('toggle', async () => { if (inn.open && !inn.querySelector('canvas')) (await pages(s, 2, m)).forEach((v) => inn.append(v)); });
+  d.replaceChildren(el('div', { class: 'mh' }, [el('b', { textContent: 'PNX mẫu' }), sel, el('button', { type: 'button', textContent: 'Đóng', on: { click: () => d.close() } })]),
+    el('div', { class: 'mb' }, [el('p', { class: 'mg', textContent: 'Phiếu mẫu để tham khảo cách viết: khen trước, nêu lỗi cụ thể kèm câu đúng, rồi cách luyện ở nhà. Bạn viết lại theo từng bé nhé.' }),
+      el('article', { class: 'ph', 'aria-label': 'Phiếu mẫu ' + MAU[i].ten }, [
+        el('header', { class: 'ph-t' }, [el('img', { class: 'lg', src: '../superkids/assets/logo-icon.png', alt: '' }), el('div', {}, [el('small', { textContent: 'PEEKABOO ENGLISH CENTER' }), el('h2', { textContent: 'MONTHLY REPORT CARD' }), el('p', { textContent: 'Phiếu mẫu cấp độ ' + MAU[i].ten })]), el('img', { class: 'bo', src: '../theme/boo/report.png', alt: '' })]),
+        el('div', { class: 'ph-n' }, [el('div', { class: 'ten' }, [el('b', { class: 'mn', textContent: s.nickname }), s.name]), el('p', {}, [['Lớp', c.class], ['Giáo viên', c.teacher], ['Ngày', c.day], ['Giờ', c.time]].map(([t, v]) => el('span', {}, [t + ' ', el('b', { textContent: v })])))]),
+        hop('dd', 'ATTENDANCE', 'Điểm danh', [oDd(m.att.days)], m.att.tong),
+        m.mock ? hop('bt', 'MOCK TEST', 'Điểm thi thử', [el('div', { class: 'bt4' }, m.mock.rows.map((r) => el('div', { class: 'co' }, [el('b', { textContent: r[0] }), r[1] + '/' + r[2] + ' (' + r[3] + '%)'])).concat(el('div', { class: 'co' }, [el('b', { textContent: 'Gợi ý' }), m.mock.gy])))], 'Tổng ' + m.mock.tong + '%') : '',
+        hop('bt', 'WORKSHEETS', 'Bài tập online theo tuần', [el('div', { class: 'bt4' }, s.ws.map((v, k) => el('div', { class: 'co' }, [el('b', { textContent: 'Week ' + (k + 1) }), v])))]),
+        hop('nh', 'HOMEWORK', 'Bài tập về nhà', [el('div', { class: 'hai' }, [chu('Workbook', s.workbook), chu('Lồng tiếng Listening (Zalo)', s.listening), chu('Lồng tiếng Kids A-Z', s.kidsaz)]), chu('Video trả bài', s.video)]),
+        hop('tt', 'PRESENTATION', 'Nhận xét phần thuyết trình', [chu('Thuyết trình', s.presentation)]),
+        hop('nx', 'TEACHER’S FEEDBACK', 'Nhận xét của giáo viên', [chu('Thái độ', s.behaviour), chu('Khả năng ngôn ngữ', s.language), chu('Hướng hỗ trợ', s.assistance)]),
+        hop('nd', 'LESSON CONTENT', 'Nội dung học trong tháng', [el('div', { class: 'nd3' }, [nd('Nội dung bài học', [c.topic, c.vocabulary].filter(Boolean).join('\n')), nd('Ngữ pháp', c.grammar), c.presentation ? nd('Thuyết trình', c.presentation) : ''])]),
+      ].filter(Boolean)), inn]));
+  if (!d.open) d.showModal(); d.querySelector('.mb').scrollTop = 0;
+}
+$('maub').addEventListener('click', () => moMau(mauCua(LEVEL || LOP)));
+
 $('truoc').addEventListener('click', () => chon(cur - 1)); $('sau').addEventListener('click', () => chon(cur + 1));
 $('loi').addEventListener('click', () => { if (BOO) BOO.kiem(); });
 
@@ -428,43 +466,44 @@ const assets = (async () => {
 /* ---------- ô "Nội dung học" cuối phiếu: link tới trang chi tiết noidung/<level>/<unit>.html ---------- */
 const qrLib = new Promise((ok) => { if (window.qrcode) return ok(window.qrcode); const sc = document.createElement('script'); sc.src = 'pnx/vendor/qrcode.js'; sc.onload = () => ok(window.qrcode); sc.onerror = () => ok(null); document.head.append(sc); });
 let QR = null; qrLib.then((q) => { QR = q; });
-function contentUrl() {
-  const ts = topics(); if (!ts.length) return '';
-  const key = vnKey(D.common.topic);
+function contentUrl(c, level) {
+  const ts = TPL[level] || []; if (!ts.length) return '';
+  const key = vnKey(c.topic);
   let i = ts.findIndex((t) => vnKey(t.topic) === key);
   if (i < 0) i = ts.indexOf(topicFor(BUOI));
-  return new URL('../noidung/' + LEVEL.toLowerCase().replace(/\s+/g, '-') + '/' + (i + 1) + '.html', location.href).href;
+  return new URL('../noidung/' + level.toLowerCase().replace(/\s+/g, '-') + '/' + (i + 1) + '.html', location.href).href;
 }
 function qrMatrix(url) {
   if (!QR || !url) return null;
   try { const q = QR(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(); return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, k) => q.isDark(r, k))); } catch (e) { return null; }
 }
-function contentBox(c) {
-  const url = contentUrl(); if (!url) return null;
-  const vocab = String(c.vocabulary || '').split('\n').map((x) => x.trim()).filter((x) => x && !/^DAY\b/i.test(x)).join(', ');
+function contentBox(c, level, mau) {
+  const url = contentUrl(c, level); if (!url && !mau) return null;
+  const vocab = String(c.vocabulary || '').split('\n').map((x) => x.replace(/^\s*DAY\s*[\d\s–-]+:?/i, '').trim()).filter(Boolean).join(', ');
   const gram = String(c.grammar || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 4).join(' · ');
-  const pres = String(c.presentation || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 2).join(' ');
+  const pres = String(c.presentation || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 2).join(mau && !url ? ' · ' : ' ');
   return { url, qr: qrMatrix(url), items: [
     { title: 'Nội dung bài học', icon: 'book', text: (c.topic ? c.topic + ': ' : '') + vocab, url: url + '#vocab' },
     { title: 'Ngữ pháp', icon: 'star', text: gram, url: url + '#grammar' },
-    { title: 'Thuyết trình', icon: 'mic', text: pres + ' (có bài mẫu)', url: url + '#presentation' }] };
+    { title: 'Thuyết trình', icon: 'mic', text: pres ? pres + (url ? ' (có bài mẫu)' : '') : url ? 'Có bài mẫu trong trang chi tiết' : '', url: url + '#presentation' }].map((x) => (url ? x : { ...x, url: '' })) };
 }
-function cardData(s) {
-  const c = D.common;
+/* m: phiếu mẫu { c, level, mock, att, weeks }, không có thì là phiếu của lớp */
+function cardData(s, m) {
+  const c = m ? m.c : D.common;
   const fb = [['Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
     .filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   const sh = [['Listening (Zalo)', s.listening], ['Kids A-Z', s.kidsaz]].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   return {
     common: { class: c.class, topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
-    content: contentBox(c),
-    student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: mtCua(s), att: diemDanh(s), shadowing: sh, presentation: s.presentation, feedback: fb,
-      parts: { worksheets: D.weeks.map((w, i) => ({ label: w.replace(/\s*\(.*\)/, ''), value: s.ws[i] || '' })) } },
+    content: contentBox(c, m ? m.level : LEVEL, m),
+    student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: m ? m.mock : mtCua(s), att: m ? m.att : diemDanh(s), shadowing: sh, presentation: s.presentation, feedback: fb,
+      parts: { worksheets: (m ? m.weeks : D.weeks).map((w, i) => ({ label: w.replace(/\s*\(.*\)/, ''), value: s.ws[i] || '' })) } },
   };
 }
-async function pages(s, k) {
+async function pages(s, k, m) {
   await assets; await qrLib;
   // phiếu gọn 1 trang: kết quả cả tháng ở trên, nội dung học (có link chi tiết) ở dưới
-  const cv = document.createElement('canvas'); const r = renderPage(cv, 'one', cardData(s), 'vang', imgs, k); cv.links = (r && r.links) || [];
+  const cv = document.createElement('canvas'); const r = renderPage(cv, 'one', cardData(s, m), 'vang', imgs, k); cv.links = (r && r.links) || [];
   return [cv];
 }
 /* bản in chỉ vẽ khi mở khung Xem bản in */
@@ -480,23 +519,38 @@ function gray(cv) {
   for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114;
   x.putImageData(d, 0, 0); return cv;
 }
+const veBe = async (s) => { const out = []; for (const cv of await pages(s, 2)) out.push(await jpeg($('ink').value ? gray(cv) : cv)); return out; };
+function tai(blob, ten) {
+  const url = URL.createObjectURL(blob), a = el('a', { href: url, download: ten }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); status('✔ Created ' + ten, 'ok');
+}
 async function pdf(list, name) {
   if (!office || !(await window.PKPrintLock.ask())) return;
   status('Creating PDF…');
   const out = [];
-  for (const s of list) for (const cv of await pages(s, 2)) out.push(await jpeg($('ink').value ? gray(cv) : cv));
-  const url = URL.createObjectURL(new Blob([makePdf(out, 'Peekaboo Report Card ' + LOP)], { type: 'application/pdf' }));
-  const a = el('a', { href: url, download: name + '.pdf' }); document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000); status('✔ Created ' + name + '.pdf', 'ok');
+  for (const s of list) out.push(...await veBe(s));
+  tai(new Blob([makePdf(out, 'Peekaboo Report Card ' + LOP)], { type: 'application/pdf' }), name + '.pdf');
+}
+/* cả lớp, mỗi bé một file PDF riêng, gom trong một file .zip */
+async function pdfTach(list, name) {
+  if (!office || !(await window.PKPrintLock.ask())) return;
+  const files = [], co = new Set();
+  for (let i = 0; i < list.length; i++) {
+    status('Đang tạo phiếu ' + (i + 1) + '/' + list.length + '…'); const s = list[i];
+    const goc = String(i + 1).padStart(2, '0') + '_' + safe([s.nickname, s.name].filter(Boolean).join(' ') || 'be'); let ten = goc; for (let n = 2; co.has(ten); n++) ten = goc + '_' + n; co.add(ten);
+    files.push({ name: ten + '.pdf', data: new Uint8Array(await new Blob([makePdf(await veBe(s), 'Peekaboo Report Card ' + LOP)]).arrayBuffer()) });
+  }
+  tai(makeZip(files), name + '.zip');
 }
 const safe = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'D').replace(/[^\w-]+/g, '_');
 $('pdf1').addEventListener('click', () => { const s = D.students[cur]; pdf([s], safe(LOP + '_' + thang + '_' + (s.nickname || s.name || 'be'))); });
+$('pdftach').addEventListener('click', async () => { const b = $('pdftach'); b.disabled = true; try { await pdfTach(D.students, safe(LOP + '_' + thang + '_tung-be')); } catch (e) { status('Chưa tạo được file, bạn thử lại nhé.', 'bad'); } finally { b.disabled = false; } });
 $('pdfall').addEventListener('click', () => pdf(D.students, safe(LOP + '_' + thang + '_ca-lop')));
 
 /* Boo soi lỗi và gợi ý câu (boo.js): giáo viên lúc viết, văn phòng lúc xem phiếu */
 /* tải riêng: máy quá cũ không chạy được Boo thì phiếu vẫn mở và lưu bình thường */
-import('./boo.js?v=3').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
-  chon: (i) => { if (cur !== i) chon(i); }, mo: (k) => { if (k === 'attendance' && !MO.dd) { MO.dd = true; draw(); } }, dem: (n) => { $('loi').textContent = n ? 'Kiểm tra lỗi (' + n + ')' : 'Kiểm tra lỗi'; $('loi').classList.toggle('co', !!n); }, ve: () => { draw(); preview(); }, touch, luu: save, chuaLuu: () => sua, web: () => { if (!KT && MODE === 'drive') setMode('web'); },
+import('./boo.js?v=4').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
+  chon: (i) => { if (cur !== i) chon(i); }, mo: (k) => { if (k === 'attendance' && !MO.dd) { MO.dd = true; draw(); } }, dem: (n) => { $('loi').textContent = n ? 'Kiểm tra lỗi (' + n + ')' : 'Kiểm tra lỗi'; $('loi').classList.toggle('co', !!n); }, ve: () => { draw(); preview(); }, touch, cao: () => document.querySelectorAll('#form textarea').forEach(cao), luu: save, chuaLuu: () => sua, web: () => { if (!KT && MODE === 'drive') setMode('web'); },
   bao: KT ? (l, d) => { KTL = l; KTD = d; ktBao(ktCo); } : null }); if (D) { draw(); BOO.ngay(); } }).catch(() => {});
 if (window.PKMT) { PKMT.init(EP, cred[0], cred[1], { vp: !!office }); PKMT.khi(() => { if (D) { draw(); preview(); } }); }
 load();

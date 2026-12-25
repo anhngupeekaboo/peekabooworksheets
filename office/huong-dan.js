@@ -79,7 +79,7 @@
         ['quiz', 'Gửi điểm Mock test', ['Ở ô lớp, bấm **Ghi điểm Mock test**.', 'Nhập số câu đúng.', 'Bấm **Gửi điểm cho văn phòng**.']]
       ]],
       ['Phiếu, lịch, tài khoản', [
-        ['write', 'Viết phiếu nhận xét', ['Ở ô lớp, bấm **Report card** rồi gõ thẳng lên phiếu.', 'Bí ý: nhắn cho Boo, ví dụ **speaking**.', 'Bấm **Kiểm tra lỗi**, qua bé khác bằng nút **›**.', 'Xong cả lớp: bấm **Hoàn thành**, xem lại rồi nộp.']],
+        ['write', 'Viết phiếu nhận xét', ['Ở ô lớp, bấm **Report card** rồi gõ thẳng lên phiếu.', 'Bí ý: bấm **PNX mẫu** để xem phiếu mẫu, hoặc nhắn cho Boo.', 'Bấm **Kiểm tra lỗi**, qua bé khác bằng nút **›**.', 'Xong cả lớp: bấm **Hoàn thành**, xem lại rồi nộp.']],
         ['road', 'Xem lịch dạy', ['Bấm **📅 Teaching schedule**.', 'Chọn **My schedule** hoặc **Whole center**.']],
         ['report', 'Xem báo cáo', ['Bấm **📋 Báo cáo 2027**, bấm vào ô.', 'Có chỗ sai: **Gửi phản hồi**.']],
         ['trophy', 'Chụp ảnh vinh danh', ['Ô lớp nhắc tên bé cần chụp.', 'Chụp xong bấm **Đã chụp**.']],
