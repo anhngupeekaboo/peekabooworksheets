@@ -335,6 +335,13 @@ ok('phiếu trên Drive: dán link folder thì tìm file theo tên lớp, lớp 
   y.g.feedbackMap_ = function (f) { hoi.push(f); return { STARTERB47: L1, GRFSTARTERA47: 'khac' }; }; y.g.drivePnx_ = function (lop) { return { url: y.g.PropertiesService.getScriptProperties().getProperty('pnxurl-' + y.g.fbKey_(lop)) }; };
   var fo = 'https://drive.google.com/drive/folders/16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO';
   assert.equal(P('STARTERS C47', fo).drive.url, L1); assert.equal(hoi[0], '16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO'); assert.equal(P('MOVERS C15', fo).drive.error, 'no-file');
+  var it = function (a) { var i = 0; return { hasNext: function () { return i < a.length; }, next: function () { return a[i++]; } }; }, F = function (n) { return { getName: function () { return n; }, getUrl: function () { return 'u:' + n; } }; };
+  var X = function (n, t) { return Object.assign(F(n), { getMimeType: function () { return 'application/vnd.google-apps.spreadsheet'; }, getLastUpdated: function () { return new Date(t); } }); }, Z = bcFile('2026-12-25T09:00:00+07:00', bcC);
+  Z.g.DriveApp = { getFolderById: function () { return { getFolders: function () { return it([]); }, getFiles: function () { return it([X('FEEDBACK KET A4 ', 1), X('FLYERS C3 - MONTHLY STUDENT BEHAVIOUR & FEEDBACK  ', 1), X('SUPERKID A52', 1), X('GRF STATERS A36.xlsx', 1)]); } }; } };
+  var M = Z.g.feedbackMap_(); assert.deepEqual(Object.keys(M).sort(), ['FLYERC3', 'GRFSTARTERA36', 'KETA4', 'SUPERKIDSA52']);
+  y.g.DriveApp = { getFolderById: function () { return { getFolders: function () { return it(['MS JANE', 'MS LAN', 'MS PHƯƠNG ANH', 'MS PHƯƠNG', 'MS MINH NGUYỆT'].map(F)); } }; } };
+  assert.equal(P('STARTERS C47', '').folder.name, 'MS LAN'); assert.equal(y.g.fbFolderOf_('Ms. Phương').name, 'MS PHƯƠNG'); assert.equal(y.g.fbFolderOf_('Ms. Trang').name, 'MS JANE'); assert.equal(y.g.fbFolderOf_('Ms. Giang'), null);
+  assert.equal(y.post({ type: 'pnx_load', gv: 'Văn phòng', pw: 'thu', teacher: 'Ms. Nguyệt', lop: 'STARTERS C47', thang: '2026-12', moi: 1 }).folder.name, 'MS MINH NGUYỆT');
   assert.equal(y.g.fbFind_({ STARTERB47: 1, GRFSTARTERA47: 2 }, 'GRF STARTERS B47'), 2); assert.equal(y.g.fbFind_({ GRFSTARTERC29: 1 }, 'MOVERS C29'), '');
 });
 ok('phiếu nhận xét: nhắc cô, báo thiếu, xác nhận thì cô nhận chuông', function () {

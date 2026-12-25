@@ -170,6 +170,16 @@ function fbKey_(name) {
   return String(name).split('·')[0].toUpperCase().trim().replace(/\.XLSX?$/, '').replace(/TYNI/g, 'TINY')
     .replace(/\b(STARTER|MOVER|FLYER)S\b/g, '$1').replace(/[^A-Z0-9]/g, '');
 }
+/* Folder riêng của từng cô trong folder PHIẾU NHẬN XÉT, tên "MS LAN", "MS TRÂM"…; hai cô có tên folder khác tên trên web */
+var FB_GV = { 'Ms. Trang': 'MS JANE', 'Ms. Nguyệt': 'MS MINH NGUYỆT' };
+function fbFolderOf_(gv) {
+  var cache = CacheService.getScriptCache(), hit = cache.get('fbgv'), ds = hit ? JSON.parse(hit) : null;
+  if (!ds) {
+    ds = []; var it = DriveApp.getFolderById(FEEDBACK_FOLDER).getFolders(); while (it.hasNext()) { var f = it.next(); ds.push({ name: f.getName().trim(), url: f.getUrl() }); }
+    if (ds.length) try { cache.put('fbgv', JSON.stringify(ds), 1800); } catch (e) {}
+  }
+  var k = vnKey_(FB_GV[gv] || gv); return ds.filter(function (x) { return vnKey_(x.name) === k; })[0] || null;
+}
 function feedbackMap_(folder) {   /* folder: id folder khác cô dán vào, mặc định folder nhận xét của trung tâm */
   var cache = CacheService.getScriptCache(), ck = 'fbmap' + (folder && folder !== FEEDBACK_FOLDER ? '-' + folder : ''), hit = cache.get(ck);
   if (hit) return JSON.parse(hit);
@@ -179,7 +189,8 @@ function feedbackMap_(folder) {   /* folder: id folder khác cô dán vào, mặ
     while (files.hasNext()) {
       var x = files.next(), mt = x.getMimeType();
       if (!/spreadsheet|excel|sheet/i.test(mt) && mt !== MimeType.SHORTCUT) continue;
-      var k = fbKey_(x.getName()).replace(/STATER/, 'STARTER');
+      /* "FEEDBACK KET A4", "FLYERS C3 - MONTHLY STUDENT BEHAVIOUR & FEEDBACK", "Copy of GRF KET A3": bỏ chữ thừa, chỉ giữ tên lớp */
+      var k = fbKey_(x.getName().replace(/MONTHLY STUDENT BEHAVIOU?R|FEEDBACK|COPY OF|BẢN SAO CỦA/gi, ' ').replace(/\b(TINY|SMART|SUPER)KID\b/gi, '$1KIDS').replace(/\bSTATER/gi, 'STARTER'));
       var t = x.getLastUpdated().getTime(), url = x.getUrl();
       [k, k.replace(/^X(?=GRF|STARTER|MOVER|FLYER|KET|PET|PRE|TINY|SMART|SUPER)/, '')].forEach(function (kk, i) {
         var score = t - (i ? 1e12 : 0);                     // tên có X ở đầu (lớp cũ) chỉ dùng khi không có file khác
@@ -989,6 +1000,8 @@ function pnxSheet_(ss) {
 function vnKey_(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'D').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
 function sameClass_(a, b) { a = fbKey_(a); b = fbKey_(b); return !!a && (a === b || a.replace(/^GRF/, '') === b.replace(/^GRF/, '')); }
 function pnxRows_(sh) { var n = sh.getLastRow(); return n >= 3 ? sh.getRange(3, 1, n - 2, PNX_HEAD.length).getValues() : []; }
+/* giáo viên của phiếu: văn phòng mở phiếu thì trang gửi kèm teacher */
+function gvCua_(d) { var gv = clean_(d.gv, 60); return CENTER_ROLES[gv] && clean_(d.teacher, 60) || gv; }
 function pnxLoad_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var lop = clean_(d.lop, 60), thang = String(d.thang || '').replace(/[^0-9-]/g, '').slice(0, 7);
@@ -1003,7 +1016,9 @@ function pnxLoad_(d) {
   var prevStudents = prev && prev.students ? prev.students.map(function (s) { return { name: s.name, nickname: s.nickname }; }) : [];
   /* học sinh đang học của lớp (DS HS, file Quản Lý) */
   var roster = []; try { roster = rosterOf_(lop).map(function (x) { return { name: x[0], nickname: x[2] }; }); } catch (e) {}
-  /* phiếu cô ghi trên Drive (tab tháng này) */
+  /* phiếu cô ghi trên Drive (tab tháng này). moi: người dùng bấm "Lấy phiếu từ Drive", tìm lại trong folder để thấy cả file vừa tạo */
+  if (d.moi) CacheService.getScriptCache().remove('fbmap');
+  var fold = null; try { fold = fbFolderOf_(gvCua_(d)); } catch (e) {}
   /* chế độ "link Drive": cô dán link file nhận xét của lớp; lưu lại cho lớp này (url "-" = bỏ link, quay về tự tìm trong folder) */
   var link = String(d.url || '').trim().slice(0, 300), pk = 'pnxurl-' + fbKey_(lop), props = PropertiesService.getScriptProperties();
   var fo = (link.match(/\/folders\/([-\w]{25,})/) || [])[1], khong = null;   /* cô dán link folder: tìm file theo tên lớp trong folder đó */
@@ -1016,7 +1031,7 @@ function pnxLoad_(d) {
   var hist = {}; try { hist = histOf_(rows, names, lop, thang); } catch (e) {}
   var dd = {}; try { dd = ddMonth_(lop, thang); } catch (e) {}   /* chuyên cần tự lấy từ điểm danh */
   var vid = null; try { vid = vidMonth_(lop, thang, roster.concat(prevStudents)); } catch (e) {}   /* video trả bài: Facebook + Zalo */
-  return { ok: true, vid: vid, saved: saved, savedAt: savedAt, prevStudents: prevStudents, prevMonth: prevT, roster: roster, drive: drive, ws: wsStats_(ss, lop, thang), hist: hist, dd: dd };
+  return { ok: true, vid: vid, saved: saved, savedAt: savedAt, prevStudents: prevStudents, prevMonth: prevT, roster: roster, drive: drive, folder: fold, ws: wsStats_(ss, lop, thang), hist: hist, dd: dd };
 }
 /* rows: các dòng tab Phiếu nhận xét → {vnKey(họ tên): [{lop, thang, gv, ...}]} (trừ phiếu lớp + tháng đang mở), mới nhất trước */
 function histOf_(rows, names, lop, thang) {
@@ -1068,10 +1083,10 @@ function pnxSave_(d) {
   try {
     var sh = pnxSheet_(SpreadsheetApp.getActiveSpreadsheet()), rows = pnxRows_(sh), at = -1;
     rows.forEach(function (r, i) { if (sameClass_(r[0], lop) && String(r[1]) === thang) at = i; });
-    var row = [lop, "'" + thang, clean_(d.gv, 60), new Date(), data];
+    var row = [lop, "'" + thang, gvCua_(d), new Date(), data];
     if (at >= 0) sh.getRange(3 + at, 1, 1, row.length).setValues([row]);
     else sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
-    try { histWrite_(SpreadsheetApp.getActiveSpreadsheet(), lop, thang, clean_(d.gv, 60), d.data || {}); } catch (e) {}
+    try { histWrite_(SpreadsheetApp.getActiveSpreadsheet(), lop, thang, gvCua_(d), d.data || {}); } catch (e) {}
     return { ok: true, at: Utilities.formatDate(new Date(), TZ, 'HH:mm dd/MM') };
   } finally { lock.releaseLock(); }
 }
