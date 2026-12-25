@@ -70,7 +70,7 @@
         ['teacher', 'Dạy bài', ['Ở ô lớp, bấm **Lesson plan**.', 'Tìm Day, bấm **Online exercises**.']],
         ['sign', 'Mở lesson plan lớp dạy thay', ['Tìm ô **🔁 Lớp dạy thay**.', 'Bấm **Lesson plan**.']],
         ['idea', 'Chữa Cambridge từng câu', ['Mở **🎓 Cambridge**, chọn Part.', 'Bấm **🎯 Từng câu**.', 'Bấm **✔ Kiểm tra**, rồi **Câu sau ▶**.']],
-        ['starters', 'Dạy phụ đạo', ['Mở **🎟 Phụ đạo**, bấm buổi, bấm tên bé.', 'Chọn **Có mặt** hoặc **Vắng**.', 'Bấm **Lưu buổi phụ đạo**.']]
+        ['starters', 'Dạy phụ đạo', ['Mở **🎟 Phụ đạo**, bấm buổi. Bấm **Xem vé** để xem bài cần dạy.', 'Chọn **Có mặt** hoặc **Vắng** cho từng bé.', 'Bấm **Lưu điểm danh**.']]
       ]],
       ['Bài tập và điểm', [
         ['stars', 'Xem điểm', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Xanh là tốt, đỏ là cần giúp.']],
