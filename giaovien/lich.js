@@ -10,7 +10,7 @@
     '.lk-wk table{width:100%;min-width:760px;border-collapse:separate;border-spacing:4px;table-layout:fixed}.lk-wk col.t{width:62px}' +
     '.lk-wk th{padding:7px 4px;text-align:center;font-size:14px;border-radius:12px}.lk-wk th small{display:block;font-size:11.5px;font-weight:700;opacity:.8}.lk-wk td{vertical-align:top;padding:4px;border-radius:12px}.lk-wk tbody th{font-size:13.5px}' +
     '.lk-chip{border-radius:10px;padding:5px 6px;margin:0 0 4px;text-align:center;line-height:1.2}.lk-chip b{display:block;font-size:12.5px}.lk-chip small{font-size:10.5px;font-weight:700}' +
-    '.lk-leg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-weight:800;font-size:13px}.lk-leg span{padding:4px 10px;border-radius:999px}.lk-ro{color:#7a80a0;font-size:13px;margin:8px 2px 0}' +
+    '.lk-leg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-weight:800;font-size:13px}.lk-leg button{font:inherit;border:2px solid transparent;cursor:pointer;min-height:36px;padding:4px 12px;border-radius:999px}.lk-leg button[aria-pressed=true]{border-color:currentColor}.lk-leg button:focus-visible{outline:3px solid #F7921D}.lk-ro{color:#7a80a0;font-size:13px;margin:8px 2px 0}' +
     /* mẫu 1: ô pastel, viền trái đậm theo cô */
     '.lk1 th{background:#F4F1FF;color:#4A4080}.lk1 th.lk-today{background:#FFE9A8;color:#5A4300}.lk1 td{background:#FBFAFF}.lk1 td.lk-today{background:#FFF8DC}.lk1 .lk-chip{border-left:5px solid}' +
     /* mẫu 2: cột ngày pastel xen kẽ, ô trắng viền pastel */
@@ -43,11 +43,12 @@
     root.textContent = ''; root.append(seg, box, el('p', { class: 'lk-ro' }, ['View only. To change the schedule, please contact the office.']));
     var bar = document.querySelector('header.bar1'); if (bar) box.style.setProperty('--lk-top', bar.offsetHeight + 'px');
     function cols() { return el('colgroup', {}, [el('col', { class: 't' })].concat(COLS.map(function () { return el('col'); }))); }
+    var loc = '';   /* xem cả trung tâm: bấm tên cô để chỉ xem lịch của cô đó */
     function paint(all) {
       seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', (b.dataset.k === 'all') === all); });
       var slots = {}, cnt = COLS.map(function () { return 0; });
       classes.forEach(function (c) {
-        if (!all && c.gv !== me) return;
+        if (all ? loc && c.gv !== loc : c.gv !== me) return;
         var ds = String(c.days || '').split(/\s*[–-]\s*/).map(function (x) { return x.trim(); });
         COLS.forEach(function (w, i) {
           if (ds.indexOf(w) < 0 || (c.last && c.last < iso(dOf(i)))) return;
@@ -55,8 +56,9 @@
         });
       });
       box.textContent = '';
-      if (all) box.append(el('div', { class: 'lk-leg' }, allT.filter(function (t) { return classes.some(function (c) { return c.gv === t; }); }).map(function (t) {
-        var p = colOf(t); return el('span', { style: 'background:' + p[1] + ';color:' + p[0] }, [short(t)]);
+      if (all) box.append(el('div', { class: 'lk-leg', role: 'group', 'aria-label': 'Filter by teacher' }, [''].concat(allT.filter(function (t) { return classes.some(function (c) { return c.gv === t; }); })).map(function (t) {
+        var p = t ? colOf(t) : PAL[7], b = el('button', { type: 'button', 'aria-pressed': String(t === loc), style: 'background:' + p[1] + ';color:' + p[0] }, [t ? short(t) : 'All teachers']);
+        b.onclick = function () { loc = loc === t ? '' : t; paint(true); }; return b;
       })));
       var head = el('tr', {}, [el('th', {}, ['Time'])].concat(COLS.map(function (w, i) {
         var d = dOf(i); return el('th', { class: w === tw ? 'lk-today' : '' }, [EN[w] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + (w === tw ? ' · today' : ''), el('small', {}, [cnt[i] + (cnt[i] === 1 ? ' class' : ' classes')])]);
