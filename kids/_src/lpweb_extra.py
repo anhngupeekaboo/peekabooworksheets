@@ -73,7 +73,6 @@ AFTER = {'grf-movers-a-day18', 'grf-movers-a-day19', 'movers-day28', 'movers-day
 # trang Day của lộ trình cũ (Prepare) nằm cùng tiền tố với lộ trình Compact: không đưa vào lesson plan Compact
 SKIP = {f'ket-c-day{n}' for n in range(22, 28)}
 BG = {'GRF': '#E6F4EA', 'KET': '#FDE7EF', 'PET': '#E3F2FB'}
-IELTS = '<section class="g" style="background:#FFF4C4"><h2>IELTS</h2><div class="lv"><div class="c"><h3>IELTS 4.0–5.5</h3><p>72 lessons</p><a class="pill solid" href="ielts-45.html">Lesson plan</a></div></div></section>'  # trang gốc: ielts45_lp.py cạnh thư mục pages
 GROUPS = [('GRF', 'GRF · Flyers C'), ('KET', 'KET'), ('PET', 'PET')]
 
 
@@ -273,18 +272,10 @@ def level_days(slug, pre):
     return D
 
 
-def ielts_days():
-    """IELTS 4.0–5.5 (tools/ielts45): chỉ giao trang bài về nhà của từng buổi"""
-    D = sorted(glob.glob(os.path.join(ROOT, 'ielts-45-day*-ve-nha')), key=lambda d: int(re.search(r'day(\d+)', d)[1])); out = []
-    for d in map(os.path.basename, D):
-        n = re.search(r'day(\d+)', d)[1]; out.append({'d': n, 't': f'Day {n} · ' + re.sub(r'^Homework: ', '', read_day(d)[0]), 'ex': names_hw(d), 'p': d + '/'})
-    return out
-
-
 def save_days(new):
     """ghi danh sách Day cho nút Assign homework ở office/, tong/ (các cấp mầm non đến Flyers B do lpweb.py ghi)"""
     jp = os.path.join(ROOT, 'office', 'days.json'); J = json.load(open(jp, encoding='utf-8'))
-    J.update(new); J['ielts-45'] = ielts_days()
+    J.update(new)
     json.dump(J, open(jp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 
@@ -309,7 +300,7 @@ def build(src):
         print(slug, count(D), 'days', len(VV), 'videos')
     ip = os.path.join(LP, 'index.html'); s = open(ip, encoding='utf-8').read()
     s = re.sub(r'<!--extra-->.*?<!--/extra-->', '', s, flags=re.S)
-    blk = '<!--extra-->' + ''.join(f'<section class="g" style="background:{BG[g]}"><h2>{E(t)}</h2><div class="lv">{"".join(cards.get(g, []))}</div></section>' for g, t in GROUPS) + IELTS + '<!--/extra-->'
+    blk = '<!--extra-->' + ''.join(f'<section class="g" style="background:{BG[g]}"><h2>{E(t)}</h2><div class="lv">{"".join(cards.get(g, []))}</div></section>' for g, t in GROUPS) + '<!--/extra-->'
     i = s.index('</div><h2 class="t">Practice for students'); s = s[:i] + blk + s[i:]
     s = re.sub(r'<style id="y26">.*?</style>', '', s).replace('</head>', f'<style id="y26">{Y26CSS}</style></head>', 1)
     open(ip, 'w', encoding='utf-8').write(s)
