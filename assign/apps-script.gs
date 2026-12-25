@@ -838,10 +838,10 @@ function alerts_(d) {
 /* 🔔 chuông: bé vừa làm bài (lesson plan, Cambridge, IELTS) và video vừa ghi (Facebook, Zalo) trong 2 ngày qua.
    Tính chung mọi lớp rồi nhớ 2 phút cho nhẹ; giáo viên chỉ nhận lớp của mình. lam/vid = [{ lop, gv, d: ngày, at: lần mới nhất, s: [từng bé, mới nhất trước] }] */
 function moiBao_(gv, all) {
-  var cache = CacheService.getScriptCache(), hit = cache.get('moibao1'), o = hit ? JSON.parse(hit) : null;
+  var cache = CacheService.getScriptCache(), hit = cache.get('moibao2'), o = hit ? JSON.parse(hit) : null;
   if (!o) {
     o = moiTinh_();
-    try { cache.put('moibao1', JSON.stringify(o), 120); } catch (e) {}
+    try { cache.put('moibao2', JSON.stringify(o), 120); } catch (e) {}
   }
   var cua = function (x) { return all || x.gv === gv; };
   return { lam: o.lam.filter(cua), vid: o.vid.filter(cua) };
@@ -858,10 +858,14 @@ function moiTinh_() {
   sach.forEach(function (ss) {
     if (ss) tuan.forEach(function (t) {
       var sh = ss.getSheetByName(t); if (sh) dataRows_(sh).forEach(function (r) {
-        var at = r[C.date] instanceof Date ? +r[C.date] : 0, c = at >= tu && lopCua(r[C.cls]); if (!c) return;
+        var at = r[C.date] instanceof Date ? +r[C.date] : 0, c = at >= tu && lopCua(r[C.cls]); if (!c || /^Đã làm 0\//.test(r[C.sec])) return;   /* mới mở bài, hẹn làm sau: chưa tính */
         var x = the(lam, c, ymd_(r[C.date])), g = isExam_(r[C.url]) ? { k: r[C.task], t: String(r[C.task]).slice(0, 60) } : dayOf_(r[C.url], r[C.task]);
-        var k = vnKey_(r[C.name]) + '|' + g.k, s = x.s[k] || (x.s[k] = { i: vnKey_(r[C.name]), n: ten(r[C.name], r[C.nick]), b: g.t, d: 0, t: 0, at: 0 });
-        if (+r[C.total] > 0 && r[C.last] !== '') { s.d += +r[C.last]; s.t += +r[C.total]; }
+        var i = vnKey_(givenOf_(r[C.name])).split(' ').pop() + '|' + vnKey_(r[C.nick]);   /* bé gõ thiếu họ vẫn là một bé */
+        var k = i + '|' + g.k, s = x.s[k] || (x.s[k] = { i: i, e: {}, n: ten(r[C.name], r[C.nick]), b: g.t, d: 0, t: 0, at: 0 });
+        if (+r[C.total] > 0 && r[C.last] !== '') {   /* làm lại cùng một bài: lấy lần cao nhất, không cộng dồn (như resultsOf_) */
+          var ex = String(r[C.url]).replace(/\?.*$/, '') + '|' + (/\/bai-\d+\//.test(r[C.url]) ? '' : String(r[C.sec]).replace(/ · (Lần|Sửa) .*$/, '')), q = s.e[ex];
+          if (!q || +r[C.last] / +r[C.total] > q[0] / q[1]) { if (q) { s.d -= q[0]; s.t -= q[1]; } s.e[ex] = [+r[C.last], +r[C.total]]; s.d += +r[C.last]; s.t += +r[C.total]; }
+        }
         s.at = Math.max(s.at, at); x.at = Math.max(x.at, at);
       });
     });
@@ -873,7 +877,7 @@ function moiTinh_() {
     x.s[r[VD.id] || Object.keys(x.s).length] = { n: ten(r[VD.ten], r[VD.nick]), f: r[VD.ng] === 'Zalo' ? 0 : 1, l: r[VD.loai], v: +r[VD.v], ai: r[VD.ai], ng: r[VD.ngay], at: at }; x.at = Math.max(x.at, at);
   });
   var xong = function (m) {
-    return Object.keys(m).map(function (k) { var x = m[k]; x.s = Object.keys(x.s).map(function (i) { return x.s[i]; }).sort(function (a, b) { return b.at - a.at; }); return x; })
+    return Object.keys(m).map(function (k) { var x = m[k]; x.s = Object.keys(x.s).map(function (i) { delete x.s[i].e; return x.s[i]; }).sort(function (a, b) { return b.at - a.at; }); return x; })
       .sort(function (a, b) { return b.at - a.at; });
   };
   return { lam: xong(lam), vid: xong(vid) };
