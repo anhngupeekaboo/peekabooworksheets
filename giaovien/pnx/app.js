@@ -562,7 +562,7 @@ function contentBox(c, level, mau) {
 /* tên lớp gõ sai trong file (cùng mã lớp, cùng bộ chữ cái, thiếu hoặc đảo một hai chữ) thì in theo tên lớp trên web */
 function tenLop(t) {
   const x = String(t || '').toUpperCase().trim(), y = LOP.toUpperCase(), ma = (v) => (/[A-Z]?\d+$/.exec(v) || [''])[0], chu = (v) => [...v.replace(/[^A-Z]/g, '')].sort().join('');
-  if (!x || !y) return t || LOP; if (ma(x) !== ma(y) || x.slice(0, 2) !== y.slice(0, 2)) return t;
+  if (!x || !y) return t || LOP; if (ma(x) !== ma(y) || x[0] !== y[0]) return t;
   const a = [...chu(x)], b = [...chu(y)]; let khac = 0; a.forEach((c) => { const i = b.indexOf(c); if (i < 0) khac++; else b.splice(i, 1); }); return khac + b.length <= 2 ? LOP : t;
 }
 /* m: phiếu mẫu { c, level, mock, att, weeks }, không có thì là phiếu của lớp */
