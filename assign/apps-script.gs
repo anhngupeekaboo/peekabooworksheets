@@ -831,8 +831,56 @@ function alerts_(d) {
   var gy = { y: [], g: [] }; try { gy = gyBao_(gv, all); } catch (e) {}
   var vd = []; if (!all) try { vd = vhDs_(gv, false); } catch (e) {}   /* 🏆 báo cho giáo viên của lớp */
   var px = []; if (!all) try { px = pnlBao_(gv); } catch (e) {}   /* 📝 phiếu nhận xét: tới hạn, còn thiếu, đã ghi nhận */
-  return { ok: true, items: out, sheet: all && ss ? ss.getUrl() : '', hs: hs, pd: pd, gy: gy, vd: vd, px: px };
+  var moi = { lam: [], vid: [] }; try { moi = moiBao_(gv, all); } catch (e) { console.error(e); }
+  return { ok: true, items: out, sheet: all && ss ? ss.getUrl() : '', hs: hs, pd: pd, gy: gy, vd: vd, px: px, lam: moi.lam, vid: moi.vid };
 }
+
+/* 🔔 chuông: bé vừa làm bài (lesson plan, Cambridge, IELTS) và video vừa ghi (Facebook, Zalo) trong 2 ngày qua.
+   Tính chung mọi lớp rồi nhớ 2 phút cho nhẹ; giáo viên chỉ nhận lớp của mình. lam/vid = [{ lop, gv, d: ngày, at: lần mới nhất, s: [từng bé, mới nhất trước] }] */
+function moiBao_(gv, all) {
+  var cache = CacheService.getScriptCache(), hit = cache.get('moibao1'), o = hit ? JSON.parse(hit) : null;
+  if (!o) {
+    o = moiTinh_();
+    try { cache.put('moibao1', JSON.stringify(o), 120); } catch (e) {}
+  }
+  var cua = function (x) { return all || x.gv === gv; };
+  return { lam: o.lam.filter(cua), vid: o.vid.filter(cua) };
+}
+function moiTinh_() {
+  var now = new Date(), tu = +now - 2 * 864e5, nay = ymd_(now), by = {}, lam = {}, vid = {};
+  var hit = CacheService.getScriptCache().get('classes'), ds = (hit ? JSON.parse(hit) : classList_()).classes;
+  ds.forEach(function (c) { by[fbKey_(c.lop)] = c; });
+  var lopCua = function (t) { var k = fbKey_(t); return by[k] || by[k.replace(/^GRF/, '')] || by['GRF' + k] || null; };
+  var ten = function (n, nick) { return String(nick || (String(n).trim().split(/\s+/).length < 3 ? n : givenOf_(n))).trim(); };
+  var the = function (m, c, d) { var k = c.lop + '|' + d; return m[k] || (m[k] = { lop: c.lop, gv: c.gv, d: d, at: 0, s: {} }); };
+  var tuan = [weekTitle_(moiThu2_(now)), weekTitle_(moiThu2_(new Date(tu)))].filter(function (t, i, a) { return a.indexOf(t) === i; });
+  var sach = [SpreadsheetApp.getActiveSpreadsheet()]; try { sach.push(examBook_(false)); } catch (e) {}
+  sach.forEach(function (ss) {
+    if (ss) tuan.forEach(function (t) {
+      var sh = ss.getSheetByName(t); if (sh) dataRows_(sh).forEach(function (r) {
+        var at = r[C.date] instanceof Date ? +r[C.date] : 0, c = at >= tu && lopCua(r[C.cls]); if (!c) return;
+        var x = the(lam, c, ymd_(r[C.date])), g = isExam_(r[C.url]) ? { k: r[C.task], t: String(r[C.task]).slice(0, 60) } : dayOf_(r[C.url], r[C.task]);
+        var k = vnKey_(r[C.name]) + '|' + g.k, s = x.s[k] || (x.s[k] = { n: ten(r[C.name], r[C.nick]), b: g.t, d: 0, t: 0, at: 0 });
+        if (+r[C.total] > 0 && r[C.last] !== '') { s.d += +r[C.last]; s.t += +r[C.total]; }
+        s.at = Math.max(s.at, at); x.at = Math.max(x.at, at);
+      });
+    });
+  });
+  /* chỉ báo video nộp trong 7 ngày qua: chép bù video cũ thì không báo */
+  var cu = addDays_(nay, -7); vidRows_().slice(-600).forEach(function (r) {
+    var at = moiLuc_(r[VD.at]), c = at >= tu && r[VD.ngay] >= cu && +r[VD.v] > 0 && lopCua(r[VD.lop]); if (!c) return;
+    var x = the(vid, c, ymd_(new Date(at)));
+    x.s[r[VD.id] || Object.keys(x.s).length] = { n: ten(r[VD.ten], r[VD.nick]), f: r[VD.ng] === 'Zalo' ? 0 : 1, l: r[VD.loai], v: +r[VD.v], ai: r[VD.ai], ng: r[VD.ngay], at: at }; x.at = Math.max(x.at, at);
+  });
+  var xong = function (m) {
+    return Object.keys(m).map(function (k) { var x = m[k]; x.s = Object.keys(x.s).map(function (i) { return x.s[i]; }).sort(function (a, b) { return b.at - a.at; }); return x; })
+      .sort(function (a, b) { return b.at - a.at; });
+  };
+  return { lam: xong(lam), vid: xong(vid) };
+}
+function moiThu2_(d) { var s = Utilities.formatDate(d, TZ, 'yyyy-MM-dd u').split(' '), p = s[0].split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - (+s[1] - 1))); }
+/* "2026-12-25 16:30" (giờ Việt Nam) → mốc giờ; không đọc được = 0 */
+function moiLuc_(s) { var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +(m[4] || 0) - 7, +(m[5] || 0)) : 0; }
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.roster) {
