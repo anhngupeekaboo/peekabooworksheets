@@ -129,10 +129,18 @@ $('dlopb').addEventListener('click', () => layLop($('dlopt').value));
 $('dlopt').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); layLop($('dlopt').value); } });
 function driveLop(dr) {
   const hoi = !!dr && dr.error === 'hoi', g = (hoi && dr.goiY) || []; $('dlop').hidden = !(dr && dr.lops); $('dlop').classList.toggle('hoi', hoi); if (!dr || !dr.lops) return;
-  $('dlops').replaceChildren(...dr.lops.map((n) => el('option', { value: n })));
   $('dlopt').value = hoi ? dr.khong || '' : dr.own ? '' : dr.khac || LOP;
-  $('dgoi').replaceChildren(...g.map((n) => { const b = el('button', { type: 'button', textContent: n }); b.addEventListener('click', () => layLop(n)); return b; }));
+  LOPS = dr.lops; GOI = g; goiLop('');
 }
+/* gõ 1-2 từ là hiện các lớp có file khớp mọi từ đã gõ, thứ tự nào cũng được: "b47", "star 47", "grf mo". Chưa gõ thì hiện lớp gợi ý */
+let LOPS = [], GOI = [];
+function goiLop(v) {
+  const tu = String(v || '').toUpperCase().split(/\s+/).filter(Boolean), khop = (n) => tu.every((t) => n.includes(t) || n.replace(/ /g, '').includes(t));
+  const dau = (n) => (GOI.includes(n) ? 0 : n.startsWith(tu[0]) ? 1 : n.split(' ').some((x) => x.startsWith(tu[0])) ? 2 : 3);
+  const r = tu.length ? LOPS.filter(khop).sort((a, b) => dau(a) - dau(b)).slice(0, 8) : GOI;
+  $('dgoi').replaceChildren(...(tu.length && !r.length ? [el('span', { className: 'muted', textContent: T('No class file matches.', 'Chưa có file lớp nào khớp.') })] : r.map((n) => { const b = el('button', { type: 'button', textContent: n }); b.addEventListener('click', () => layLop(n)); return b; })));
+}
+$('dlopt').addEventListener('input', () => goiLop($('dlopt').value));
 function driveMsg(dr, asked, fold, cu) {
   const m = $('dmsg'), a = $('dfold');
   a.hidden = !fold; if (fold) { a.href = fold.url; a.textContent = 'Folder ' + fold.name + ' ↗'; }

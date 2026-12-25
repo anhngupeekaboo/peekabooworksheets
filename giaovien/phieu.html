@@ -47,8 +47,8 @@ html.kt :is(.bar1,.hero,.seg2,#dkhac){display:none!important}
     <div class="dbt"><b id="dttl">Boo reads your report card on Drive</b><a id="dfold" target="_blank" rel="noopener" hidden></a><p id="dmsg" class="muted"></p></div>
     <button id="dnow" type="button">Get data from Drive</button></div>
    <div id="dlop" hidden><label for="dlopt" id="dlopl">Which class file should Boo open?</label>
-    <div class="dlr"><input id="dlopt" list="dlops" autocomplete="off" placeholder="STARTERS B47"><datalist id="dlops"></datalist><button class="btn sm" id="dlopb" type="button">Open this class</button></div>
-    <div id="dgoi"></div></div>
+    <div class="dlr"><input id="dlopt" autocomplete="off" placeholder="STARTERS B47" aria-describedby="dgoi"><button class="btn sm" id="dlopb" type="button">Open this class</button></div>
+    <div id="dgoi" aria-live="polite"></div></div>
    <label id="dtabs" hidden><span id="dtabl">Tab in the file</span> <select id="dtab"></select></label>
    <details id="dkhac"><summary>Use another link</summary><p class="muted" id="dhuong">Paste the link of this class's file (Google Sheets or Excel, one tab per month), or of a folder where the file is named with the class name.</p>
     <div class="bar" style="margin:0"><input id="durl" type="url" aria-label="Google Drive link" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:220px"><button class="btn sm" id="dget" type="button">Use this link</button></div></details>
