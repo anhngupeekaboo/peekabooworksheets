@@ -45,7 +45,7 @@ const FIELDS = [
   ['presentation', 'Presentation feedback', 'textarea'], ['behaviour', 'Behaviour', 'textarea'],
   ['language', 'Language ability', 'textarea'], ['assistance', 'Assistance', 'textarea'],
 ];
-let VID = null, DD = {}, HIST = {}, TPL = {}, D = null, WS = { weeks: [], students: {} }, cur = 0, dirty = false, sua = false, thang = '';
+let BOO = null, VID = null, DD = {}, HIST = {}, TPL = {}, D = null, WS = { weeks: [], students: {} }, cur = 0, dirty = false, sua = false, thang = '';
 const newStu = (name, nickname) => { const s = { name: name || '', nickname: nickname || '', ws: [] }; FIELDS.forEach(([k]) => { s[k] = ''; }); return s; };
 const topics = () => TPL[LEVEL] || [];
 const topicFor = (n) => topics().find((t) => n >= t.from && n <= t.to) || topics()[0];
@@ -159,12 +159,12 @@ function driveMsg(dr, asked, fold, cu) {
 }
 /* văn phòng xem phiếu trước khi xác nhận (kt=1, office/pnx.js): mở tháng gần nhất có phiếu, báo bé nào còn thiếu mục nào */
 const KT = !!office && Q.get('kt') === '1' && parent !== window, KTM = [['attendance', 'Chuyên cần'], ['presentation', 'Thuyết trình'], ['behaviour', 'Thái độ'], ['language', 'Khả năng ngôn ngữ'], ['assistance', 'Hướng hỗ trợ']];
-let ktDo = KT;
+let ktDo = KT, ktCo = false, KTL = [], KTD = 0;   /* KTL, KTD: lỗi Boo thấy, số chỗ sai dấu câu */
 if (KT) { document.documentElement.classList.add('kt'); document.body.classList.remove('m-drive'); $('dv').hidden = false; }
 function ktBao(co) {
   if (!KT) return;
   const L = D.students.filter((s) => s.name || s.nickname), ten = (s) => s.nickname || s.name.split(' ').slice(-2).join(' ');
-  parent.postMessage({ pnxKt: { thang, co: co && L.length > 0, n: L.length, thieu: L.map((s) => ({ ten: ten(s), muc: KTM.filter(([k]) => !String(s[k] || '').trim()).map((m) => m[1]) })).filter((x) => x.muc.length) } }, location.origin);
+  parent.postMessage({ pnxKt: { thang, co: co && L.length > 0, n: L.length, thieu: L.map((s) => ({ ten: ten(s), muc: KTM.filter(([k]) => !String(s[k] || '').trim()).map((m) => m[1]) })).filter((x) => x.muc.length), loi: KTL, dau: KTD } }, location.origin);
 }
 /* moi: bấm nút lấy phiếu từ Drive. Bản web mới hơn file Drive thì giữ bản web */
 async function load(url, tab, moi, tu) {
@@ -200,7 +200,7 @@ async function load(url, tab, moi, tu) {
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false); fillDd(); D.students.forEach(fillVid);
   if (!D.students.length) D.students.push(newStu());
-  cur = 0; dirty = dirty || !j.saved; draw(); preview(); ktBao(coPhieu);
+  cur = 0; dirty = dirty || !j.saved; draw(); preview(); ktCo = coPhieu; ktBao(coPhieu); if (BOO) BOO.ngay();
   if (layDr && !tab && (moi || (url && !office))) return save();
 }
 
@@ -237,10 +237,11 @@ function driveLink(dr) {
 function bind(obj, key, kind, label, rows) {
   const inp = el(kind, { value: obj[key] || '', on: { input: (e) => { obj[key] = e.target.value; touch(); } } });
   if (rows) inp.rows = rows;
+  inp.dataset.k = key; const n = D.students.indexOf(obj); if (n >= 0) inp.dataset.i = n;
   return el('label', {}, [label, inp]);
 }
 function draw() {
-  const f = $('form'); f.textContent = '';
+  const f = $('form'); f.textContent = ''; if (BOO) BOO.mat();
   const c = D.common, ts = topics();
   const tsel = el('select', { on: { change: (e) => {
     const t = ts.find((x) => x.topic === e.target.value); if (!t) return;
@@ -321,7 +322,7 @@ if (!document.getElementById('hist-css')) document.head.append(el('style', { id:
 
 /* ---------- lưu ---------- */
 let pvT = 0;
-function touch() { dirty = sua = true; status('Not saved yet…'); try { localStorage.setItem('pnx-' + LOP + '-' + thang, JSON.stringify(D)); } catch (e) {} clearTimeout(pvT); pvT = setTimeout(preview, 600); }
+function touch() { dirty = sua = true; status('Not saved yet…'); try { localStorage.setItem('pnx-' + LOP + '-' + thang, JSON.stringify(D)); } catch (e) {} clearTimeout(pvT); pvT = setTimeout(preview, 600); if (BOO) BOO.soi(); }
 async function save() {
   status('Saving…');
   const j = await post({ type: 'pnx_save', thang, data: D }).catch(() => ({ ok: false, error: 'Could not reach the server.' }));
@@ -409,5 +410,10 @@ const safe = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').r
 $('pdf1').addEventListener('click', () => { const s = D.students[cur]; pdf([s], safe(LOP + '_' + thang + '_' + (s.nickname || s.name || 'be'))); });
 $('pdfall').addEventListener('click', () => pdf(D.students, safe(LOP + '_' + thang + '_ca-lop')));
 
+/* Boo soi lỗi và gợi ý câu (boo.js): giáo viên lúc viết, văn phòng lúc xem phiếu */
+/* tải riêng: máy quá cũ không chạy được Boo thì phiếu vẫn mở và lưu bình thường */
+import('./boo.js?v=1').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
+  chon: (i) => { if (cur !== i) { cur = i; draw(); preview(); } }, ve: () => { draw(); preview(); }, touch, luu: save, chuaLuu: () => sua, web: () => { if (!KT && MODE === 'drive') setMode('web'); },
+  bao: KT ? (l, d) => { KTL = l; KTD = d; ktBao(ktCo); } : null }); if (D) { draw(); BOO.ngay(); } }).catch(() => {});
 if (window.PKMT) { PKMT.init(EP, cred[0], cred[1], { vp: !!office }); PKMT.khi(() => { if (D) { draw(); preview(); } }); }
 load();

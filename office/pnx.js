@@ -44,7 +44,7 @@
     var u = new URL(O.url(lopCua(x))); u.searchParams.set('gv', x.gv); u.searchParams.set('kt', '1');
     var fr = el('iframe', { src: u.href, title: 'Phiếu nhận xét ' + x.lop }), pic = el('img', { src: IMG + 'pairs.png', alt: '' }), chu = el('p', { role: 'status' }, ['Boo đang mở phiếu…']), er = el('small');
     var o = el('input', { type: 'text', maxlength: '280', placeholder: 'Ví dụ: Bé Na (Thái độ)' }), dien = el('label', { hidden: '' }, ['Cần cô bổ sung gì', o]);
-    var ok = el('button', { type: 'button', class: 'ok' }, ['Đủ rồi, xác nhận']), no = el('button', { type: 'button' }, ['Còn thiếu, báo cô']), dong = el('button', { type: 'button' }, ['Đóng']);
+    var ok = el('button', { type: 'button', class: 'ok' }, ['Đủ rồi, xác nhận']), no = el('button', { type: 'button' }, ['Báo cô sửa phiếu']), dong = el('button', { type: 'button' }, ['Đóng']);
     var d = el('dialog', { class: 'pxd', 'aria-label': 'Phiếu nhận xét ' + x.lop }, [el('div', { class: 'pxd-h' }, [el('h2', {}, [x.lop + ' · ' + x.gv]), dong]), fr, el('div', { class: 'pxd-b' }, [pic, chu, dien, no, ok])]);
     function gui(o1) { ok.disabled = no.disabled = true; er.textContent = ''; goi(Object.assign({ lop: x.lop, teacher: x.gv, last: x.last }, o1)).then(function () { d.close(); return tai(); }).catch(function (e) { ok.disabled = no.disabled = false; er.textContent = loi(e); chu.append(er); }); }
     ok.onclick = function () { gui({ type: 'pnx_confirm' }); };
@@ -52,9 +52,10 @@
     function nhan(e) {
       var k = e.data && e.data.pnxKt; if (!k || e.source !== fr.contentWindow || e.origin !== location.origin) return;
       var t = k.thieu, ten = t.map(function (s) { return s.ten; });
-      if (dien.hidden) o.value = t.map(function (s) { return s.ten + ' (' + s.muc.join(', ') + ')'; }).join('; ').slice(0, 280);
-      pic.src = IMG + (k.co && !t.length ? 'tick' : 'pairs') + '.png';
-      chu.textContent = !k.co ? 'Boo chưa thấy phiếu nào được lưu cho lớp này. Mình hỏi lại cô nhé!' : (t.length ? 'Phiếu của ' + (ten.length > 4 ? ten.slice(0, 4).join(', ') + ' và ' + (ten.length - 4) + ' bé nữa' : ten.join(', ')) + ' còn thiếu, mình báo cô bổ sung nhé!' : 'Đủ ' + k.n + '/' + k.n + ' bé rồi. Mình xem lại rồi xác nhận nhé!') + ' (tháng ' + +k.thang.slice(5) + ')';
+      var L = k.loi || [];   /* lỗi Boo soi được: chính tả, nhầm tên, chép lại */
+      if (dien.hidden) o.value = t.map(function (s) { return s.ten + ' (' + s.muc.join(', ') + ')'; }).concat(L.map(function (l) { return l.ten + ', ' + l.muc + ': ' + l.chu; })).reduce(function (a, s) { var b = a ? a + '; ' + s : s; return b.length > 280 ? a || s.slice(0, 280) : b; }, '');
+      pic.src = IMG + (k.co && !t.length && !L.length ? 'tick' : 'pairs') + '.png';
+      chu.textContent = !k.co ? 'Boo chưa thấy phiếu nào được lưu cho lớp này. Mình hỏi lại cô nhé!' : (t.length ? 'Phiếu của ' + (ten.length > 4 ? ten.slice(0, 4).join(', ') + ' và ' + (ten.length - 4) + ' bé nữa' : ten.join(', ')) + ' còn thiếu' + (L.length ? ', thêm ' + L.length + ' chỗ cần sửa' : '') + ', mình báo cô bổ sung nhé!' : L.length ? 'Phiếu đủ mục, có ' + L.length + ' chỗ cần xem lại. Mình bấm Sửa ngay ở trên, hoặc báo cô nhé!' : 'Đủ ' + k.n + '/' + k.n + ' bé rồi. Mình xem lại rồi xác nhận nhé!') + ' (tháng ' + +k.thang.slice(5) + ')';
     }
     window.addEventListener('message', nhan); dong.onclick = function () { d.close(); }; d.addEventListener('close', function () { window.removeEventListener('message', nhan); d.remove(); });
     document.body.append(d); d.showModal();
