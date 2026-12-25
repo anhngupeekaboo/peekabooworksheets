@@ -49,7 +49,7 @@ function make(now) {
   D.prototype = Date.prototype; D.now = function () { return T; }; D.parse = Date.parse; D.UTC = Date.UTC;
   var act = new Book('KET QUA'), g = { console: console, Date: D };
   g.SpreadsheetApp = { CopyPasteType: { PASTE_FORMAT: 'F', PASTE_DATA_VALIDATION: 'D', PASTE_VALUES: 'V' }, openById: function (id) { if (!B[id]) throw new Error('không có file ' + id); return B[id]; }, getActiveSpreadsheet: function () { return act; }, flush: function () {}, create: function (n) { return (B[n] = new Book(n)); } };
-  g.PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return props[k] || null; }, setProperty: function (k, v) { props[k] = v; } }; } };
+  g.PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return props[k] || null; }, setProperty: function (k, v) { props[k] = v; }, deleteProperty: function (k) { delete props[k]; } }; } };
   g.CacheService = { getScriptCache: function () { return { get: function (k) { return cache[k] || null; }, put: function (k, v) { cache[k] = v; }, remove: function (k) { delete cache[k]; }, removeAll: function (a) { a.forEach(function (k) { delete cache[k]; }); } }; } };
   g.LockService = { getScriptLock: function () { return { waitLock: function () {}, tryLock: function () { return true; }, releaseLock: function () {} }; } };
   g.ContentService = { MimeType: { JSON: 'json' }, createTextOutput: function (t) { return { t: t, setMimeType: function () { return this; } }; } };
