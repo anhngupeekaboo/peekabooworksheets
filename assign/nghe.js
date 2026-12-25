@@ -12,7 +12,7 @@
     '.pkn-ct{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.pkn-ct>*{border:0;border-radius:99px;padding:10px 16px;font:800 14px "Nunito",sans-serif;cursor:pointer;background:#eef1fb;color:#33479C;text-decoration:none}.pkn-ct .on{background:#177a5c;color:#fff}@media print{.pkn{display:none!important}}';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   window.PKNghe = function (ROOT, level, day, before) {
-    fetch(ROOT + 'noidung/youtube.json?v=1').then(function (r) { return r.json(); }).then(function (D) {
+    fetch(ROOT + 'noidung/youtube.json?v=2').then(function (r) { return r.json(); }).then(function (D) {
       var ds = D[level] || {}, k = Object.keys(ds).filter(function (d) { var x = d.split('-'); return day >= +x[0] && day <= +x[1]; })[0], L = ds[k];
       if (!L || !L.length || !before || !before.parentNode || document.querySelector('.pkn')) return;
       var st = el('style'); st.textContent = CSS; document.head.appendChild(st);
