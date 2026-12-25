@@ -203,6 +203,12 @@ def speaking24():
     return [dict(x, slide='', page=int(x['title'][5]) + 1) for x in S]
 
 
+def speaking26(slug):
+    """video mẫu, kịch bản nói của lộ trình KET, PET 2026; mỗi phần A1, A2... một bộ slide <slug>-a1"""
+    S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'speaking_26.json'), encoding='utf-8'))
+    return [dict(x, slide='') for x in S if x['slug'] == slug]
+
+
 def slide_link(slug, v):
     """poster / slide đặt trên web (slides.py); cấp chưa có thì dùng link Canva trong file video"""
     u, _, part = v['unit'].partition('.'); k = slug[:-1] + u.lower()  # C1.2 = ảnh thứ 2 của bộ C1
@@ -248,13 +254,13 @@ def page(slug, name, D, VV):
     head = head.replace('</style>', 'details summary{cursor:pointer;font-size:12pt;font-weight:700;color:#b85c00}</style>')
     if plan: head = head.replace('</style>', lpplan.CSS + '</style>', 1)
     foot = tpl[tpl.index('</table></div></main>') + len('</table></div></main>'):]
-    sub = f'{count(D)} Days online · Prepare · 30 lessons' if is26(slug) else f'24 lessons · {count(D)} Days online · tests at lessons 8, 16, 24' if is24(slug) else (f'{total(slug)} lessons · ' if plan else f'{count(D)} Days online · ') + (f'{len(VV)} sample videos' if VV or not plan else 'sample videos coming soon')
+    sub = f'{count(D)} Days online · Prepare · 30 lessons' + (f' · {len(VV)} sample videos' if VV else '') if is26(slug) else f'24 lessons · {count(D)} Days online · tests at lessons 8, 16, 24' if is24(slug) else (f'{total(slug)} lessons · ' if plan else f'{count(D)} Days online · ') + (f'{len(VV)} sample videos' if VV or not plan else 'sample videos coming soon')
     if old_road(slug): head = head.replace(f'<h1>{E(name)}</h1>', f'<h1>{E(name)} {tag(slug)}</h1>').replace(f'<title>{E(name.upper())}', f'<title>{E(name.upper())} ' + ('2026' if is26(slug) else '24 lessons')).replace('</style>', Y26CSS + '</style>', 1)
     out = (head + '<main class=frame><div class="lp"><table>'
             f'<tr><td class=h1 colspan=3><div><img class=lg src="../superkids/assets/logo-icon.png" alt=""><span class=t>{E(name.upper())} – LESSON PLAN{" " + tag(slug) if old_road(slug) else ""}<small>{sub}</small></span></div></td></tr>'
             + ('<tr><th>DAY</th><th>LESSON · BOOK PAGES</th><th>GRAMMAR · VOCABULARY</th><th>WORKSHEETS · TESTS</th></tr>' if plan else
                '<tr><td class=h2 colspan=3>ONLINE EXERCISES BY DAY</td></tr><tr><th>DAY</th><th>CONTENT</th><th>WORKSHEETS</th></tr>') + rows +
-            ('' if is26(slug) else '<tr><td class=h2 colspan=3 id="speaking">SPEAKING · ' + 'SAMPLE VIDEOS' + '</td></tr><tr><th>UNIT</th><th>PART · ' + 'VIDEO' + '</th><th>SCRIPT</th></tr>' + vrows) +
+            ('' if is26(slug) and not VV else '<tr><td class=h2 colspan=3 id="speaking">SPEAKING · ' + 'SAMPLE VIDEOS' + '</td></tr><tr><th>UNIT</th><th>PART · ' + 'VIDEO' + '</th><th>SCRIPT</th></tr>' + vrows) +
             '</table></div></main>' + foot)
     if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
         out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
@@ -289,7 +295,7 @@ def build(src):
         D = add_mock(slug, level_days(slug, pre), pre)
         dup = {d['dir'] for d in D if d['dir'] and sum(e['dir'] == d['dir'] for e in D) > 1}
         if dup: raise SystemExit(f'{slug}: trùng {dup}')
-        VV = speaking24() if is24(slug) else [v for v in V if v['lv'] == lv]
+        VV = speaking24() if is24(slug) else speaking26(slug) if is26(slug) else [v for v in V if v['lv'] == lv]
         if old_road(slug):
             days[slug] = []
             for d in D:
