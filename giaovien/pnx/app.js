@@ -201,7 +201,7 @@ async function load(url, tab, moi, tu) {
   sua = false;
   if (layDr) { mergeDrive(dr); dirty = true; msg = 'Updated from the Drive report card (' + dr.file + ' · tab ' + dr.tab + ', edited ' + new Date(dr.updated).toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + '). Press Save to keep it on the web.'; }
   else if (dr && dr.tab) msg += ' Drive tab ' + dr.tab + ' is already on the web.';
-  status(msg, 'ok'); driveLink(dr); driveMsg(dr, !!(url || tab || moi || tu), j.folder, moi && !layDr);
+  gopBe(); status(msg, 'ok'); driveLink(dr); driveMsg(dr, !!(url || tab || moi || tu), j.folder, moi && !layDr);
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false); fillDd(); D.students.forEach(fillVid);
   if (!D.students.length) D.students.push(newStu());
@@ -219,12 +219,30 @@ function short(t) {
   return { topic: t.topic, vocabulary: voc.map((g) => { const head = g[0].endsWith(':') ? g[0] + ' ' : '', it = head ? g.slice(1) : g, sent = it.filter((x) => x.split(' ').length > 3).length > it.length / 2; return head + (sent && it.length > 2 ? it.slice(0, 2).join('; ') + '; …' : it.join(', ')); }).join('\n'), grammar: lines(t.grammar).join('\n'), presentation: keep.join('\n') };
 }
 /* gộp phiếu Drive vào phiếu web: ô Drive có chữ thì lấy, khớp bé theo họ tên hoặc nickname */
+/* file Drive hay ghi tên gọn ("VĂN A"), web có họ tên đủ ("Nguyễn Văn A"): coi là một bé khi phần cuối tên giống nhau (từ 2 chữ) và nickname không khác hẳn */
+const lech = (a, b) => { let d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const e = [i]; for (let j = 1; j <= b.length; j++) e[j] = Math.min(d[j] + 1, e[j - 1] + 1, d[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); d = e; } return d[b.length]; };
+function giongBe(x, y) {
+  const tu = (s) => String(s.name || '').trim().split(/\s+/).map(vnKey).filter(Boolean), a = tu(x), b = tu(y), n = Math.min(a.length, b.length), p = vnKey(x.nickname), q = vnKey(y.nickname);
+  return n >= 2 && a.slice(-n).join(' ') === b.slice(-n).join(' ') && (!p || !q || p === q || (Math.min(p.length, q.length) >= 5 && lech(p, q) <= 2));
+}
+/* phiếu đã lưu bị tách một bé thành hai dòng (một dòng trống, một dòng có nhận xét): gộp lại, giữ họ tên đủ */
+function gopBe() {
+  const co = (s) => VIET.some((k) => String(s[k] || '').trim());
+  D.students.filter((s) => !co(s)).forEach((s) => {
+    const g = D.students.filter((y) => y !== s && giongBe(s, y)); if (g.length !== 1 || !co(g[0])) return;
+    const y = g[0]; if (String(s.name).trim().split(/\s+/).length > String(y.name).trim().split(/\s+/).length) y.name = s.name;
+    if (s.nickname) y.nickname = s.nickname;
+    FIELDS.forEach(([k]) => { if (!y[k] && s[k]) y[k] = s[k]; }); y.ws = y.ws || []; (s.ws || []).forEach((v, i) => { if (v && !y.ws[i]) y.ws[i] = v; });
+    D.students[D.students.indexOf(s)] = y; D.students.splice(D.students.lastIndexOf(y), 1);
+  });
+}
 function mergeDrive(dr) {
   const c = D.common; Object.entries(dr.common || {}).forEach(([k, v]) => { if (v && k in c) c[k] = v; });
   dr.students.forEach((x) => {
     /* nickname trước, rồi họ tên; lớp có hai bé trùng tên thì nickname phải khớp */
     const nk = vnKey(x.nickname), trung = dr.students.filter((y) => vnKey(y.name) === vnKey(x.name)).length > 1;
     let s = (nk && D.students.find((y) => vnKey(y.nickname) === nk)) || D.students.find((y) => vnKey(y.name) === vnKey(x.name) && !(trung && nk && vnKey(y.nickname)));
+    if (!s) { const g = D.students.filter((y) => giongBe(x, y)); if (g.length === 1 && dr.students.filter((y) => giongBe(y, g[0])).length === 1) s = g[0]; }
     if (!s) { s = newStu(x.name, x.nickname); D.students.push(s); }
     if (!s.nickname && x.nickname) s.nickname = x.nickname;
     FIELDS.forEach(([k]) => { if (x[k]) s[k] = x[k]; });
