@@ -197,7 +197,7 @@ function feedbackMap_(folder) {   /* folder: id folder khác cô dán vào, mặ
         if (!seen[kk] || score > seen[kk]) { seen[kk] = score; map[kk] = url; }
       });
     }
-    if (depth < 3) { var sub = f.getFolders(); while (sub.hasNext()) walk(sub.next(), depth + 1); }
+    if (depth < 4) { var sub = f.getFolders(); while (sub.hasNext()) walk(sub.next(), depth + 1); }
   })(DriveApp.getFolderById(folder || FEEDBACK_FOLDER), 0);
   try { cache.put(ck, JSON.stringify(map), 1800); } catch (e) {}
   return map;
