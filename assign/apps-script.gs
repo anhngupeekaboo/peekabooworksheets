@@ -193,10 +193,10 @@ function feedbackMap_(folder) {   /* folder: id folder khác cô dán vào, mặ
 }
 function fbFind_(fb, lop) {
   var k = fbKey_(lop);                              // GRF MOVERS B19 ↔ MOVERS B19: thử cả có/không GRF
-  var u = fb[k] || fb[k.replace(/^GRF/, '')] || fb['GRF' + k]; if (u) return u;
-  /* lớp lên khoá mà file chưa đổi tên: STARTERS C47 ↔ file "STARTERS B47" (cùng cấp độ, cùng số, khác chữ A/B/C) */
+  if (fb[k]) return fb[k];
+  /* lớp lên khoá mà file chưa đổi tên: STARTERS C47 ↔ file "STARTERS B47" (cùng cấp độ, cùng số, khác chữ A/B/C). Tìm trước khi bỏ chữ GRF: GRF STARTERS B47 và STARTERS B47 là hai lớp khác nhau */
   var m = k.match(/^(.+)([A-C])(\d+)$/), c = m && ['C', 'B', 'A'].filter(function (x) { return fb[m[1] + x + m[3]]; })[0];
-  return c ? fb[m[1] + c + m[3]] : '';
+  return c ? fb[m[1] + c + m[3]] : fb[k.replace(/^GRF/, '')] || fb['GRF' + k] || '';
 }
 /* Dashboard xem màn hình giáo viên (web: giaovien/xem.js): { gv: 'Tổng', pw, xem: 'Ms. …' }. Kiểm mật khẩu Tổng, chỉ cho các lệnh đọc trong XEM_DOC,
    rồi chạy tiếp như chính giáo viên đó. XEM_ giữ đúng đối tượng của lần gọi này nên người ngoài không giả được. */
