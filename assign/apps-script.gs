@@ -255,7 +255,7 @@ function fbTim_(fb, lop, tu, ds) {
 }
 /* Dashboard xem màn hình giáo viên (web: giaovien/xem.js): { gv: 'Tổng', pw, xem: 'Ms. …' }. Kiểm mật khẩu Tổng, chỉ cho các lệnh đọc trong XEM_DOC,
    rồi chạy tiếp như chính giáo viên đó. XEM_ giữ đúng đối tượng của lần gọi này nên người ngoài không giả được. */
-var XEM_ = null, XEM_DOC = ['mt', 'login', 'results', 'alerts', 'vd', 'pd', 'bc', 'pnx_load', 'bv_ds', 'bv_anh'];
+var XEM_ = null, XEM_DOC = ['mt', 'login', 'results', 'vdnam', 'alerts', 'vd', 'pd', 'bc', 'pnx_load', 'bv_ds', 'bv_anh'];
 function xemMo_(d) {
   var gv = clean_(d.xem, 60), err = auth_(d); if (err) return err;
   if (CENTER_ROLES[clean_(d.gv, 60)] !== 'admin') return 'Chỉ tài khoản Tổng xem được màn hình giáo viên.';
@@ -549,7 +549,7 @@ function resultsOf_(rows, classes, roster, withAt) {
   var by = {}, res = {};
   classes.forEach(function (c) { by[fbKey_(c.lop)] = c.lop; });
   classes.forEach(function (c) { var k = fbKey_(c.lop), x = /^GRF/.test(k) ? k.slice(3) : 'GRF' + k; if (!by[x]) by[x] = c.lop; });
-  classes.forEach(function (c) { res[c.lop] = { s: roster(c.lop).map(function (x) { return [x[0], x[2]]; }), d: {} }; });
+  classes.forEach(function (c) { res[c.lop] = { s: roster(c.lop).map(function (x) { return [x[0], x[2]]; }), d: {}, th: {} }; res[c.lop].nr = res[c.lop].s.length; });
   rows.forEach(function (r) {
     var lop = by[fbKey_(r[C.cls])]; if (!lop || !(+r[C.total] > 0) || r[C.last] === '') return;
     var o = res[lop], n = vnKey_(r[C.name]), i = -1;
@@ -561,7 +561,11 @@ function resultsOf_(rows, classes, roster, withAt) {
     var ex = String(r[C.url] || '').replace(/[?#].*$/, '') + '|' + (String(r[C.url]).match(/#.*$/) || [''])[0] + '|' + (/\/bai-\d+\//.test(r[C.url]) ? '' : String(r[C.sec]).replace(/ · (Lần|Sửa) .*$/, ''));
     if (withAt && at) { d.w = d.w || {}; d.w[i] = Math.max(d.w[i] || 0, at); }   /* lần nộp gần nhất của từng bé */
     var p = d.m[i] || (d.m[i] = {}), q = p[ex], f = r[C.first] === '' ? +r[C.last] : +r[C.first], l = +r[C.last], t = +r[C.total];
-    if (!q) p[ex] = { f: f / t, b: Math.max(f, l) / t, t: t }; else q.b = Math.max(q.b, f / t, l / t);
+    if (!q) {
+      q = p[ex] = { f: f / t, b: Math.max(f, l) / t, t: t };
+      /* th[tháng][bé]: các bài bé nộp lần đầu trong tháng đó; chỉ tính bé có trong danh sách lớp */
+      if (at && (!o.nr || i < o.nr)) { var th = new Date(at + 252e5).toISOString().slice(0, 7), tm = o.th[th] || (o.th[th] = {}); (tm[i] = tm[i] || []).push(q); }
+    } else q.b = Math.max(q.b, f / t, l / t);
   });
   classes.forEach(function (c) {
     var o = res[c.lop];
@@ -575,6 +579,9 @@ function resultsOf_(rows, classes, roster, withAt) {
       });
       return { k: d.k, t: d.t, at: d.at, m: m };
     }).sort(function (x, y) { return x.at - y.at; });
+    /* → th[tháng][bé] = [số bài, điểm TB %] cho phần Vinh danh tháng */
+    Object.keys(o.th).forEach(function (k) { var m = o.th[k]; Object.keys(m).forEach(function (i) { var a = m[i]; m[i] = [a.length, Math.round(1000 * a.reduce(function (x, q) { return x + q.b; }, 0) / a.length) / 10]; }); });
+    delete o.nr;
   });
   return res;
 }
@@ -596,6 +603,46 @@ function results_(d) {
   var res = resultsOf_(rows, classes, function (lop) { try { return rosterOf_(lop); } catch (e) { return []; } });
   try { vidThem_(res); } catch (e) { console.error(e); }
   return { ok: true, res: res };
+}
+
+/* ===== 🏆 Bé làm nhiều bài nhất tháng + danh sách vinh danh cả năm (office/kq.js, type 'vdnam') =====
+   Xếp theo số bài lesson plan nộp lần đầu trong tháng, rồi điểm TB, rồi số video; vẫn bằng nhau thì cùng được vinh danh.
+   Hết tháng, lần mở danh sách đầu tiên ghi kết quả vào tab này rồi giữ nguyên. Tháng không có bài ghi một dòng trống tên. */
+var NB_TAB = '🏆 Làm nhiều bài nhất', NB_HEAD = ['Tháng', 'Họ tên', 'Nickname', 'Lớp', 'Giáo viên', 'Số bài', 'Điểm TB', 'Số video', 'Lúc ghi'];
+function nbTop_(res, thang) {   /* giống topThang trong office/kq.js: bé học 2 lớp thì cộng cả hai */
+  var by = {};
+  Object.keys(res).forEach(function (lop) {
+    var o = res[lop], m = (o.th || {})[thang] || {};
+    Object.keys(m).forEach(function (i) {
+      var s = o.s[i], k = vnKey_(s[0]) + '|' + vnKey_(s[1]), x = by[k] || (by[k] = { ten: s[0], nick: s[1], lop: lop, n: 0, d: 0, v: 0, max: 0 }), vid = 0;
+      (o.v || []).forEach(function (y) { if (y[0] === +i && y[1].slice(0, 7) === thang) vid += y[4]; });
+      x.n += m[i][0]; x.d += m[i][0] * m[i][1]; x.v = Math.max(x.v, vid); if (m[i][0] > x.max) { x.max = m[i][0]; x.lop = lop; }
+    });
+  });
+  var a = Object.keys(by).map(function (k) { var x = by[k]; x.tb = Math.round(10 * x.d / x.n) / 10; return x; }), ss = function (x, y) { return y.n - x.n || y.tb - x.tb || y.v - x.v; };
+  a.sort(ss); return a.filter(function (x) { return !ss(x, a[0]); });
+}
+function nbChot_() {   /* ghi các tháng đã hết mà chưa có trong tab */
+  var nay = ymd_(new Date()), tu = addDays_(nay, -RESULT_WEEKS * 7), thieu = function () {
+    var co = {}, out = []; ddRows_(gyTab_(NB_TAB), NB_HEAD).forEach(function (r) { co[r[0]] = 1; });
+    for (var i = 1; i < 6; i++) { var t = ymd_(new Date(+nay.slice(0, 4), +nay.slice(5, 7) - 1 - i, 1, 12)).slice(0, 7); if (t + '-01' >= tu && !co[t]) out.unshift(t); } return out;
+  };
+  if (!thieu().length) return;
+  gyKhoa_(function () {
+    var ds = thieu(); if (!ds.length) return;
+    var gv = {}, classes = classList_(40).classes; classes.forEach(function (c) { gv[c.lop] = c.gv; });
+    var res = resultsOf_(weekRows_().filter(function (r) { return !isExam_(r[C.url]); }), classes, rosterOf_); vidThem_(res);
+    var out = []; ds.forEach(function (t) { var a = nbTop_(res, t); (a.length ? a : [null]).forEach(function (x) { out.push(x ? [t, x.ten, x.nick, x.lop, gv[x.lop] || '', String(x.n), (x.tb / 10).toFixed(1), String(x.v), pdLuc_()] : [t, '', '', '', '', '', '', '', pdLuc_()]); }); });
+    ddAdd_(gyTab_(NB_TAB, NB_HEAD), out);
+  });
+}
+function vdNam_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0, nam = Math.max(BC_NAM, +ymd_(new Date()).slice(0, 4)), ds = [];
+  try { nbChot_(); } catch (e) { console.error(e); }   /* chưa chốt được thì lần mở sau làm lại */
+  ddRows_(gyTab_(NB_TAB), NB_HEAD).forEach(function (r) { if (r[1] && +r[0].slice(0, 4) === nam && (all || r[4] === gv)) ds.push({ th: +r[0].slice(5, 7), ten: r[1], nick: r[2], lop: r[3], n: +r[5], tb: +r[6] }); });
+  vhRows_().forEach(function (r) { var ng = r[VH.ngay] || r[VH.at].slice(0, 10); if (r[VH.id] && !r[VH.xoa] && +ng.slice(0, 4) === nam && (all || r[VH.gv] === gv)) ds.push({ th: +ng.slice(5, 7), ten: r[VH.ten], nick: r[VH.nick], lop: r[VH.lop], nd: r[VH.nd] }); });
+  return { ok: true, nam: nam, ds: ds };
 }
 
 /* ===== Video trả bài: nhóm Facebook + Zalo =====
@@ -816,6 +863,7 @@ function doPost(e) {
   if (d.type === 'lp_thay') return json_(lpThay_(d));
   if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));
+  if (d.type === 'vdnam') return json_(vdNam_(d));
   if (d.type === 'vid_save') return json_(vidSave_(d));
   if (d.type === 'vid_del') return json_(vidDel_(d));
   if (d.type === 'pnx_load') return json_(pnxLoad_(d));
