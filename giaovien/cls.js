@@ -132,9 +132,10 @@
     var f = el('iframe', { title: 'Poster', style: 'position:fixed;left:-9999px;width:800px;height:1100px;border:0' }), done = function () { f.remove(); };
     document.body.append(f);
     var d = f.contentDocument, i = d.createElement('img'), s = d.createElement('style');
-    s.textContent = '@page{margin:8mm}html,body{margin:0;height:100%}img{display:block;margin:0 auto;width:100%;height:100vh;object-fit:contain}';
+    s.textContent = '@page{margin:8mm}html,body{margin:0;height:100%}img{display:block;margin:0 auto;width:100%;height:100vh;object-fit:contain}img.wm{position:fixed;left:19%;top:50%;width:62%;height:auto;opacity:.08;transform:translateY(-50%) rotate(-20deg)}';
     d.head.append(s); f.contentWindow.onafterprint = function () { setTimeout(done, 500); };
-    i.onload = function () { f.contentWindow.focus(); f.contentWindow.print(); }; i.onerror = done; i.src = src; d.body.append(i);
+    var w = d.createElement('img'), cho = function () { f.contentWindow.focus(); f.contentWindow.print(); }; w.className = 'wm'; w.alt = '';   /* logo chìm như mọi trang in */
+    i.onload = function () { w.onload = w.onerror = cho; w.src = ROOT + 'superkids/assets/logo.png'; d.body.append(w); }; i.onerror = done; i.src = src; d.body.append(i);
   }
   function shareDialog(x, go) {
     var d = el('dialog', { class: 'dlg w' }), url = x.u || WEB + x.p, qr = ROOT + 'share/qr-' + x.k + '.png?v=2', po = ROOT + 'share/poster-' + x.k + '.jpg?v=2';

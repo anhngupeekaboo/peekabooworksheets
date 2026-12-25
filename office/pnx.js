@@ -45,7 +45,7 @@
 
   /* xem phiếu của lớp rồi xác nhận, hoặc báo cô bổ sung. Trang phiếu (giaovien/pnx/app.js, kt=1) báo về bé nào còn thiếu mục nào */
   function link(x, in1) {   /* in1: bản để in, mở đúng tháng cô nộp phiếu */
-    var u = new URL(O.url(lopCua(x))); u.searchParams.set('gv', x.gv); u.searchParams.set('kt', '1');
+    var u = new URL(O.url(lopCua(x))); u.searchParams.set('gv', x.gv); u.searchParams.set('kt', '1'); if (x.last) u.searchParams.set('test', String(x.last).slice(0, 10));   /* ngày test: để lấy đúng bài của kỳ đó */
     if (in1) { u.searchParams.set('in', '1'); u.searchParams.set('thang', String(x.done).slice(0, 7)); } return u.href;
   }
   function khung(x, sau) {
@@ -63,7 +63,7 @@
       if (dien.hidden) o.value = t.map(function (s) { return s.ten + ' (' + s.muc.join(', ') + ')'; }).concat(L.map(function (l) { return l.ten + ', ' + l.muc + ': ' + l.chu; })).reduce(function (a, s) { var b = a ? a + '; ' + s : s; return b.length > 280 ? a || s.slice(0, 280) : b; }, '');
       ok.disabled = !k.co;   /* chưa có phiếu nào thì không xác nhận được */
       pic.src = IMG + (k.co && !t.length && !L.length ? 'tick' : 'pairs') + '.png';
-      chu.textContent = !k.co ? 'Boo chưa thấy phiếu nào được lưu cho lớp này. Mình hỏi lại cô nhé!' : (t.length ? 'Phiếu của ' + (ten.length > 4 ? ten.slice(0, 4).join(', ') + ' và ' + (ten.length - 4) + ' bé nữa' : ten.join(', ')) + ' còn thiếu' + (L.length ? ', thêm ' + L.length + ' chỗ cần sửa' : '') + ', mình báo cô bổ sung nhé!' : L.length ? 'Phiếu đủ mục, có ' + L.length + ' chỗ cần xem lại. Mình bấm Sửa ngay ở trên, hoặc báo cô nhé!' : 'Đủ ' + k.n + '/' + k.n + ' bé rồi. Mình xem lại rồi xác nhận nhé!') + ' (tháng ' + +k.thang.slice(5) + ')';
+      chu.textContent = !k.co ? 'Boo chưa thấy phiếu nào được lưu cho lớp này. Mình hỏi lại cô nhé!' : (t.length ? 'Phiếu của ' + (ten.length > 4 ? ten.slice(0, 4).join(', ') + ' và ' + (ten.length - 4) + ' bé nữa' : ten.join(', ')) + ' còn thiếu' + (L.length ? ', thêm ' + L.length + ' chỗ cần sửa' : '') + ', mình báo cô bổ sung nhé!' : L.length ? 'Phiếu đủ mục, có ' + L.length + ' chỗ cần xem lại. Mình bấm Sửa ngay ở trên, hoặc báo cô nhé!' : 'Đủ ' + k.n + '/' + k.n + ' bé rồi. Mình xem lại rồi xác nhận nhé!') + ' (tháng ' + +k.thang.slice(5) + ')' + (k.tab ? '. File chưa có tab tháng này, Boo đang mở tab ' + k.tab + ', mình xem đúng phiếu mới chưa nhé!' : '');
     }
     window.addEventListener('message', nhan);
     return { el: d, tat: function () { window.removeEventListener('message', nhan); } };

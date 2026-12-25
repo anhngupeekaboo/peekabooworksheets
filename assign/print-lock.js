@@ -7,6 +7,7 @@
    - Đang đăng nhập văn phòng / Tổng (cờ pk-office): so với mật khẩu của phiên đăng nhập. Chưa đăng nhập:
      hỏi máy chủ như trang office/. Mỗi máy chỉ được sai 3 lần trong 15 phút, để không làm khoá
      tài khoản văn phòng trên máy chủ (giới hạn 5 lần).
+   - Mọi trang in có logo chìm giữa trang giấy (trang đã có sẵn img.wm thì giữ logo của trang đó).
    - In từ menu trình duyệt khi chưa mở khoá thì ra trang trắng.
    Đây là khoá trên giao diện: file vẫn nằm trên web công khai. */
 (function () {
@@ -15,11 +16,13 @@
   var R = document.documentElement, FAIL = 'pk-print-fail', MAX = 3, WAIT = 15 * 60000;
   var open = false, asking = null, orig = window.print, inner = function () { return orig.call(window); };
   inner.pkFree = orig.pkFree;   /* assign.js có thể đã thay window.print trước khi file này nạp xong */
+  var GOC = (document.currentScript && document.currentScript.src || new URL('/peekabooworksheets/assign/print-lock.js', location.href).href).replace(/assign\/print-lock\.js.*$/, '');
   var FILE = /\.(pdf|docx?|pptx?)$/i;
 
   var css = document.createElement('style');
   css.setAttribute('data-pka', '');
   css.textContent = '@media print{html.pk-lock body{display:none!important}}' +
+    'img.pk-wm{display:none!important}@media print{html:not(.pk-lock)>img.pk-wm{display:block!important;visibility:visible!important;position:fixed!important;z-index:2147483647;left:50%;top:50%;width:62%;max-width:none;height:auto;margin:0;border:0;opacity:.08;transform:translate(-50%,-50%) rotate(-20deg);pointer-events:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}' +
     '.pk-pl{border:0;border-radius:20px;padding:20px;width:min(400px,calc(100vw - 28px));box-sizing:border-box;background:#fff;color:#33304a;font:16px/1.5 "Nunito",system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.3);margin:auto}' +
     '.pk-pl::backdrop{background:rgba(30,30,50,.5)}.pk-pl h3{font:800 22px/1.25 "Baloo 2","Nunito",sans-serif;margin:0 0 4px;color:#0f6e59}.pk-pl p{margin:0 0 10px}' +
     '.pk-pl label{display:block;font-weight:800;font-size:15px;margin-bottom:4px}.pk-pl input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:2px solid #a8e6d2;border-radius:12px;background:#fff;color:inherit}' +
@@ -73,16 +76,25 @@
           busy = ok.disabled = false; ok.textContent = 'Mở khóa';
           if (!d.open) return;
           if (err) { e.textContent = err; i.select(); return; }
-          open = true; R.classList.remove('pk-lock'); d.close();
+          open = true; R.classList.remove('pk-lock'); chim(function () {}); d.close();
         });
       };
       document.body.appendChild(d); d.showModal(); i.focus();
     });
   }
 
+  /* logo chìm: ảnh nằm ngoài <body> để kiểu in riêng của từng trang không giấu mất; position:fixed nên lặp lại ở mọi trang giấy */
+  function chim(xong) {
+    var i = document.querySelector('html>img.pk-wm');
+    if (!i && document.querySelector('img.wm')) return xong();
+    if (!i) { i = document.createElement('img'); i.className = 'pk-wm'; i.alt = ''; i.src = GOC + 'superkids/assets/logo.png'; R.appendChild(i); }
+    if (i.complete) return xong();
+    var da = 0, di = function () { if (!da) { da = 1; xong(); } }; i.onload = i.onerror = di; setTimeout(di, 3000);   /* mạng chậm vẫn in được */
+  }
   function gate() {
-    if (open || inner.pkFree) return inner();
-    ask().then(function (ok) { if (ok) inner(); else window.dispatchEvent(new Event('afterprint')); });
+    if (inner.pkFree) return inner();
+    if (open) return chim(inner);
+    ask().then(function (ok) { if (ok) chim(inner); else window.dispatchEvent(new Event('afterprint')); });
   }
   /* trang nào thay window.print (chọn màu, chỉ xem) thì vẫn đi qua mật khẩu trước; hàm có pkFree = true chỉ để xem, không hỏi */
   Object.defineProperty(window, 'print', { configurable: true, get: function () { return gate; }, set: function (fn) { inner = fn; } });
