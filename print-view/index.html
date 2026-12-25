@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <title>Printable · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <link rel="stylesheet" href="../theme/cam.css?v=4"></head><body class="pv">
-<script src="../assign/print-lock.js?v=2"></script>
+<script src="../assign/print-lock.js?v=1"></script>
 <header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><div class="tools" id="tools"></div></div></header>
 <main id="pages" aria-live="polite"><p id="msg">Loading…</p></main>
 <div id="sheet" aria-hidden="true"></div>
@@ -15,37 +15,14 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', imp
 const $ = (id) => document.getElementById(id), root = new URL('../', location.href);
 const file = new URLSearchParams(location.search).get('f') || '';
 const url = new URL(file, root);
-const ok = url.origin === root.origin && url.pathname.startsWith(root.pathname) && /\.(pdf|docx?|pptx?)$/i.test(url.pathname), isPdf = /\.pdf$/i.test(url.pathname);
+const ok = url.origin === root.origin && url.pathname.startsWith(root.pathname) && /\.pdf$/i.test(url.pathname);
 let office = false; try { office = !!sessionStorage.getItem('pk-office'); } catch (e) {}
 const btn = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pill ' + cls; b.textContent = t; b.onclick = fn; $('tools').append(b); return b; };
-let doc = null, busy = false, data = null;
-/* file trên web là bản mã hoá .pk (tools/pdf/lock.py); đăng nhập đúng thì Apps Script (lp_key) trả chìa của cấp độ đó */
-const EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
-const say = (s) => { const e = new Error(s); e.say = s; return e; };
-function slugOf(p) {
-  const [a, b] = p.split('/'); if (a === 'kids') return b; if (a === 'superkids') return 'superkids-b';
-  let m = /^movers-([abc])-handouts$/.exec(a); if (m) return 'grf-movers-' + m[1];
-  m = /^(grf-)?(ket|pet|movers|flyers|starters)(?:-compact)?-([abc])\d?-(?:day|handouts)/.exec(a); return m ? (m[1] || '') + m[2] + '-' + m[3] : 'van-phong';
-}
-async function load() {
-  const S = (k) => { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } };
-  const o = S('pk-office'), t = S('pk-portal'), u = o ? o.u : t ? t[0] : '', p = o ? o.p : t ? t[1] : '';
-  if (!u || !p) throw say('Tài liệu này đã khoá. Đăng nhập ở trang Teachers rồi mở lại nhé.');
-  const slug = slugOf(decodeURIComponent(url.pathname.slice(root.pathname.length)));
-  let c = S('pk-lpk'); if (!c || c.u !== u) c = { u, k: {} };
-  if (!c.k[slug]) {
-    const j = await (await fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'lp_key', gv: u, pw: p, trang: slug }) })).json();
-    if (!j.ok || !j.key) throw say(j.khong ? 'Tài liệu này không thuộc lớp của bạn. Nhờ văn phòng hỗ trợ nhé.' : j.error || 'Chưa mở được tài liệu.');
-    c.k[slug] = j.key; try { sessionStorage.setItem('pk-lpk', JSON.stringify(c)); } catch (e) {}
-  }
-  const r = await fetch(url.href + '.pk'); if (!r.ok) throw say('Không tìm thấy tài liệu này.');
-  const b = new Uint8Array(await r.arrayBuffer()), k = await crypto.subtle.importKey('raw', Uint8Array.from(atob(c.k[slug]), (x) => x.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
-  return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12)));
-}
+let doc = null, busy = false;
 if (office) {
-  if (isPdf) btn('Print in color', 'solid', (e) => print(e.target, false));
-  if (isPdf) btn('Print in black & white', '', (e) => print(e.target, true));
-  btn('Download', '', async () => { if (!data || !(await PKPrintLock.ask())) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: isPdf ? 'application/pdf' : 'application/octet-stream' })); a.download = decodeURIComponent(url.pathname.split('/').pop()); PKPrintLock.free(a); setTimeout(() => URL.revokeObjectURL(a.href), 60000); });
+  btn('Print in color', 'solid', (e) => print(e.target, false));
+  btn('Print in black & white', '', (e) => print(e.target, true));
+  btn('Download', '', () => { const a = document.createElement('a'); a.href = url.href; a.download = url.pathname.split('/').pop(); document.body.append(a); a.click(); a.remove(); });
 } else {
   const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Giáo viên cần in tài liệu thì nhắn văn phòng hỗ trợ nhé'; $('tools').append(n);
   document.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -75,12 +52,11 @@ async function print(b, bw) {
 }
 window.addEventListener('afterprint', () => { document.documentElement.classList.replace('pr', 'np'); $('sheet').textContent = ''; });
 if (!ok) $('msg').textContent = 'This file cannot be opened.';
-else load().then((b) => { data = b; if (!isPdf) { $('msg').textContent = office ? 'File Word / PowerPoint: bấm Download để tải về.' : 'File này chỉ văn phòng tải được.'; return null; } return pdfjs.getDocument({ data: b.slice() }).promise; }).then(async (d) => {
-  if (!d) return;
+else pdfjs.getDocument({ url: url.href }).promise.then(async (d) => {
   doc = d; $('msg').remove();
   const s = Math.min(2, (Math.min(innerWidth, 900) * Math.min(2, devicePixelRatio || 1)) / 595);
   for (let i = 1; i <= d.numPages; i++) { const c = await draw(i, s); c.setAttribute('aria-label', 'Page ' + i); $('pages').append(c); }
   document.body.dataset.ready = d.numPages;
-}).catch((e) => { const m = $('msg'); if (m) m.textContent = e.say || 'Could not open this file. Please try again.'; });
+}).catch(() => { $('msg').textContent = 'Could not open this file. Please try again.'; });
 </script>
 </body></html>

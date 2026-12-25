@@ -19,6 +19,12 @@ const progGet=(lv,t)=>((progAll()[lv]||{})[t])||{};
 const progSet=(lv,t,code,d)=>{try{const a=progAll();a[lv]=a[lv]||{};a[lv][t]=a[lv][t]||{};const o=a[lv][t][code]||{};
  if(d.stage==='first'||o.first==null)o.first=d.score;o.best=Math.max(o.best||0,d.score);o.n=d.total;o.at=Date.now();a[lv][t][code]=o;localStorage.setItem(PROG_KEY,JSON.stringify(a))}catch(e){}};
 let progCur=null;window.addEventListener('pk-score',e=>{if(progCur)progSet(progCur.lv,progCur.t,progCur.code,e.detail)});
+/* Encrypted .bin files load from Hostinger first; GitHub (same folder as the page) is the fallback.
+   File names never get reused for new content, so an old copy cannot be served by mistake. */
+const KHO='https://anhngupeekaboo.com/tailieu/cambridge/',KHO_CHO=15000;let KHO_LOI=0;
+function khoUrl(u){
+ if(KHO_LOI>=2||!/\.github\.io$/.test(location.hostname))return null;   // after 2 failures stay on GitHub for this visit
+ const p=new URL(u,document.baseURI).pathname,i=p.indexOf('/cambridge/');return i<0?null:KHO+p.slice(i+11)}
 class Vault{
  constructor(base){this.base=base;this.key=null;this.cache={}}
  async init(){
@@ -37,9 +43,15 @@ class Vault{
  dec(u){return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},this.key,u.slice(12))}
  async raw(name){
   if(this.plain)return (await fetch(this.base+name)).arrayBuffer();
-  const r=await fetch(this.base+'v/'+(this.meta.files[name]||name)+'.bin');
-  if(!r.ok)throw new Error('missing '+name);
-  return this.dec(new Uint8Array(await r.arrayBuffer()))}
+  const f=(this.meta.files[name]||name)+'.bin',goc=this.base+'v/'+f;
+  const lay=async(u,opt)=>{const r=await fetch(u,opt);if(!r.ok)throw Object.assign(new Error('missing '+name),{status:r.status});
+   return this.dec(new Uint8Array(await r.arrayBuffer()))};
+  const kho=khoUrl(goc);
+  if(kho){const ctl=new AbortController(),hen=setTimeout(()=>ctl.abort(),KHO_CHO);
+   try{const d=await lay(kho,{signal:ctl.signal,credentials:'omit'});KHO_LOI=0;return d}
+   catch(e){if(e.status!==404)KHO_LOI++}
+   finally{clearTimeout(hen)}}
+  return lay(goc)}
  async json(name){return prac(JSON.parse(new TextDecoder().decode(await this.raw(name))))}
  async url(name){
   if(this.plain)return this.base+name;
