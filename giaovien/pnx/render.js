@@ -32,7 +32,7 @@ function layout(ctx, paras, width, size, lh) {
     const ind = (p.ind || 0) * size, indent = ind + (p.mark ? size * (p.mark.length > 1 ? 1.35 : 1) : 0);   /* lùi đầu dòng, chừa chỗ cho dấu */
     const maxW = width - indent;
     let cur = []; let curW = 0; let first = true;
-    const push = () => { lines.push({ segs: cur, w: curW, indent, ind, k: p.k, mark: first ? p.mark : '', center: p.center }); cur = []; curW = 0; first = false; };
+    const push = () => { lines.push({ segs: cur, w: curW, indent, ind, k: p.k, so: p.so, mark: first ? p.mark : '', center: p.center }); cur = []; curW = 0; first = false; };
     for (const run of p.runs) {
       for (const w of words(run.t)) {
         font(ctx, size, run.b ? 700 : 400, BODYF, run.i);
@@ -55,7 +55,10 @@ function layout(ctx, paras, width, size, lh) {
   const h = lines.reduce((n, l) => n + size * lh + (l.after ? l.after * size : 0), 0);
   return { lines, h };
 }
-const KIEU = 2;
+const KIEU = 3, BO = 1;
+/* bộ màu phần nhận xét: ten = tên khối, vien = viền khối, chu = đề mục, vach = vạch dọc (mỗi đề mục một màu nếu có nhiều) */
+const BANG = { 1: { ten: '#33479C', vien: '#F6C21C', chu: ['#33479C'], vach: ['#F6C21C'] }, 2: { ten: '#B4500A', vien: '#F5931E', chu: ['#B4500A'], vach: ['#F5931E'] },
+  3: { ten: '#33479C', vien: '#33479C', chu: ['#B4500A', '#1F7246', '#1F6799'], vach: ['#F5931E', '#3FA37C', '#5BB0E8'] } }[BO], mauMuc = (a, i) => a[(i || 0) % a.length];
 /* dấu đầu ý con: '-' gạch, '.' chấm, '+' ý nhỏ hơn, '>' kết luận, còn lại là số thứ tự */
 function dau(ctx, d, x, base, size, mau) {
   const y = base - size * 0.32; ctx.save(); ctx.strokeStyle = ctx.fillStyle = mau; ctx.lineWidth = size * 0.11; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath();
@@ -71,10 +74,10 @@ function deMuc(ctx, l, x, cy, base, size, lh, ink, mau) {
   const t = l.segs.map((s) => s.t).join(''), to = l.k === 'h1', x0 = x + l.ind; let xt = x0;
   if (to) font(ctx, size * (KIEU === 1 ? 1.2 : 1.08), 800, HEADF); else font(ctx, size, 800);
   if (to && KIEU === 2) { const w = ctx.measureText(t).width + size * 1.1; rrect(ctx, x0, cy + size * (lh - 1.32) / 2 + 1, w, size * 1.34, size * 0.67); ctx.fillStyle = mau; ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t, x0 + size * 0.55, base + size * 0.02 + 1); return; }
-  if (to && KIEU === 3) { rrect(ctx, x0, base - size * 0.86, size * 0.3, size * 1.08, size * 0.12); ctx.fillStyle = mau; ctx.fill(); xt += size * 0.62; }
+  if (to && KIEU === 3) { rrect(ctx, x0, base - size * 0.86, size * 0.3, size * 1.08, size * 0.12); ctx.fillStyle = mauMuc(BANG.vach, l.so); ctx.fill(); xt += size * 0.62; }
   const so = !to && KIEU === 2 && /^(\d+)[.)]\s*(.*)$/.exec(t);
   if (so) { ctx.fillStyle = mau + '2E'; ctx.beginPath(); ctx.arc(x0 + size * 0.6, base - size * 0.34, size * 0.62, 0, 7); ctx.fill(); ctx.fillStyle = ink; const f = ctx.font; font(ctx, size * 0.85, 800); ctx.fillText(so[1], x0 + size * 0.6 - ctx.measureText(so[1]).width / 2, base - size * 0.04); ctx.font = f; ctx.fillText(so[2], x0 + size * 1.5, base); return; }
-  ctx.fillStyle = to ? mau : ink; ctx.fillText(t, xt, base);
+  ctx.fillStyle = to ? mauMuc(BANG.chu, l.so) : ink; ctx.fillText(t, xt, base);
 }
 function drawLines(ctx, L, x, y, width, size, lh, color, markColor) {
   let cy = y;
@@ -82,8 +85,8 @@ function drawLines(ctx, L, x, y, width, size, lh, color, markColor) {
     let cx = x + l.indent + (l.center ? (width - l.indent - l.w) / 2 : 0);
     const base = cy + size * (lh - 1) / 2 + size * 0.82;
     if (l.k === 'h1' || l.k === 'h2') { deMuc(ctx, l, x, cy, base, size, lh, color, markColor); cy += size * lh + (l.after ? l.after * size : 0); continue; }
-    if (l.k && KIEU === 3 && l.ind) { ctx.fillStyle = markColor + '55'; ctx.fillRect(x + size * 0.12, cy - size * 0.1, 2, size * lh + (l.after || 0) * size); }
-    if (l.mark) dau(ctx, l.mark, x + l.ind, base, size, markColor);
+    if (l.k && KIEU === 3 && l.ind) { ctx.fillStyle = mauMuc(BANG.vach, l.so); ctx.fillRect(x + size * 0.09, cy - size * 0.1, 2, size * lh + (l.after || 0) * size); }
+    if (l.mark) dau(ctx, l.mark, x + l.ind, base, size, l.k ? mauMuc(BANG.chu, l.so) : markColor);
     for (const s of l.segs) { font(ctx, size, s.b ? 700 : 400, BODYF, s.i); ctx.fillStyle = s.b ? (s.color || color) : color; ctx.fillText(s.t, cx, base); cx += s.w; }
     cy += size * lh + (l.after ? l.after * size : 0);
   }
@@ -102,13 +105,13 @@ export function feedbackParas(text) {
     if (b.length <= 48 && /\p{L}/u.test(b) && (hoa(b) || ten !== b)) return { k: 'h2', t: ten };
     return so ? { k: 'li', mark: so[1], t: so[2] } : { k: m ? 'li' : 'p', mark: m ? (m[1] === '+' ? '+' : KIEU === 1 ? '-' : KIEU === 2 ? '.' : '') : '', t: b };
   }).filter((p) => p.t);
-  let muc = [], h1 = 0, h2 = 0; const nhom = []; R.forEach((p) => { if (/^h/.test(p.k)) nhom.push(muc = []); else { if (!nhom.length) nhom.push(muc); muc.push(p); } });
+  let muc = [], h1 = 0, h2 = 0, so = -1; const nhom = []; R.forEach((p) => { if (/^h/.test(p.k)) nhom.push(muc = []); else { if (!nhom.length) nhom.push(muc); muc.push(p); } });
   nhom.forEach((g) => { if (g.some((p) => p.k === 'li' && !/\d/.test(p.mark))) g.forEach((p) => { if (p.k === 'p') { p.k = 'li'; p.mark = KIEU === 1 ? '-' : KIEU === 2 ? '.' : ''; } }); });
   return R.map((p, i) => {
-    if (p.k === 'h1') { h1 = 1; h2 = 0; } if (p.k === 'h2') h2 = 1;
+    if (p.k === 'h1') { h1 = 1; h2 = 0; so++; } if (p.k === 'h2') h2 = 1;
     const sau = R[i + 1], lui = h1 ? 0.8 : 0, ind = p.k === 'h1' ? 0 : p.k === 'h2' ? lui : (h1 ? 0.8 : 0) + (h2 ? 0.7 : 0) + (p.mark === '+' ? 1 : 0);
     const lab = p.k === 'li' && /^([^:：]{1,40}[:：])(\s*)(.+)$/.exec(p.t);
-    return { k: p.k, mark: p.mark || '', ind, runs: lab ? [{ t: lab[1], b: true }, { t: ' ' + lab[3] }] : [{ t: p.t, b: /^h/.test(p.k) }], after: !sau ? 0 : sau.k === 'h1' ? 0.4 : sau.k === 'h2' ? 0.25 : p.k === 'h1' ? (KIEU === 2 ? 0.16 : 0.06) : KIEU === 3 ? 0.26 : 0.16 };
+    return { k: p.k, so: Math.max(0, so), mark: p.mark || '', ind, runs: lab ? [{ t: lab[1], b: true }, { t: ' ' + lab[3] }] : [{ t: p.t, b: /^h/.test(p.k) }], after: !sau ? 0 : sau.k === 'h1' ? 0.4 : sau.k === 'h2' ? 0.25 : p.k === 'h1' ? (KIEU === 2 ? 0.16 : 0.06) : KIEU === 3 ? 0.26 : 0.16 };
   });
 }
 
@@ -157,7 +160,7 @@ function dauGon(ctx, data, T, imgs, ve) {
 }
 function ddGon(ctx, a, T, y, ve) {
   if (!a) return 0; const co = a.days && a.days.length, L = co ? null : doan(ctx, a.chu, CW1 - 270, 12), h = co ? 46 : Math.max(32, L.h + 14); if (!ve) return h;
-  card(ctx, X1, y, CW1, h, T, T.sec[2]); font(ctx, 13, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText('ATTENDANCE', X1 + PG, y + h / 2 + 7); font(ctx, 13, 800); ctx.fillStyle = T.ok; ctx.fillText(a.tong || '', X1 + 112, y + h / 2 + 7);
+  card(ctx, X1, y, CW1, h, T, BANG.vien); font(ctx, 13, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText('ATTENDANCE', X1 + PG, y + h / 2 + 7); font(ctx, 13, 800); ctx.fillStyle = BANG.ten; ctx.fillText(a.tong || '', X1 + 112, y + h / 2 + 7);
   if (!co) { drawLines(ctx, L, X1 + 200, y + 10, CW1 - 270, 12, 1.3, T.ink, T.ok); return h; }
   const b = (CW1 - 212) / Math.max(8, a.days.length); a.days.forEach((d, i) => { const x = X1 + 200 + b * (i + 0.5), r = 8.5; dauDD(ctx, x, y + 17, r, d.k === 'v' && d.bu ? 'p' : d.k); font(ctx, 9.5, 700); ctx.fillStyle = T.ink; const t = d.d; ctx.fillText(t, x - ctx.measureText(t).width / 2, y + 38); });
   return h;
@@ -167,22 +170,22 @@ function btGon(ctx, st, T, y, ve) {
   const o = (dai ? [['WORKSHEETS', tuan(ws), 1.5]] : [['WORKSHEETS', tuan(ws.slice(0, g)), 0.72], ['', tuan(ws.slice(g)), 0.72]]).concat([['WORKBOOK', st.workbook || '–', 1], ['SHADOWING', String(st.shadowing || '–').replace(/^- /gm, ''), 1.1], ['VIDEO', st.video || '–', 1.3]]);
   const tong = o.reduce((a, x) => a + x[2], 0); let x0 = X1 + PG; o.forEach((x) => { x.w = (CW1 - PG * 2) * x[2] / tong; x.x = x0; x0 += x.w; x.L = doan(ctx, x[1], x.w - 12, 11.5); });
   const h = Math.max(...o.map((x) => x.L.h)) + 36; if (!ve) return h;
-  card(ctx, X1, y, CW1, h, T, T.sec[0]); o.forEach((x, i) => { font(ctx, 12, 800, HEADF); ctx.fillStyle = T.deep; ctx.fillText(x[0], x.x, y + 22); drawLines(ctx, x.L, x.x, y + 27, x.w - 12, 11.5, 1.3, T.ink, T.deep); if (i && x[0]) { ctx.strokeStyle = T.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x.x - 8, y + 12); ctx.lineTo(x.x - 8, y + h - 8); ctx.stroke(); } });
+  card(ctx, X1, y, CW1, h, T, BANG.vien); o.forEach((x, i) => { font(ctx, 12, 800, HEADF); ctx.fillStyle = T.deep; ctx.fillText(x[0], x.x, y + 22); drawLines(ctx, x.L, x.x, y + 27, x.w - 12, 11.5, 1.3, T.ink, T.deep); if (i && x[0]) { ctx.strokeStyle = T.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x.x - 8, y + 12); ctx.lineTo(x.x - 8, y + h - 8); ctx.stroke(); } });
   return h;
 }
 /* điểm thi thử: một hàng, mỗi kĩ năng một ô */
 function mtGon(ctx, m, T, y, ve) {
   if (!m) return 0; const L = m.gy ? doan(ctx, 'Gợi ý: ' + m.gy, CW1 - PG * 2, 11.5) : null, h = 40 + (L ? L.h + 6 : 0); if (!ve) return h;
-  card(ctx, X1, y, CW1, h, T, T.sec[3]); font(ctx, 13, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText('MOCK TEST', X1 + PG, y + 26);
+  card(ctx, X1, y, CW1, h, T, BANG.vien); font(ctx, 13, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText('MOCK TEST', X1 + PG, y + 26);
   const o = m.rows.map((r) => [r[0] + ' ' + r[1] + '/' + r[2], r[3]]).concat(m.tong == null ? [] : [['Tổng', m.tong]]), w = (CW1 - 112) / o.length;
   o.forEach(([t, pt], i) => { const x = X1 + 100 + i * w; font(ctx, 12, 700); ctx.fillStyle = T.ink; ctx.fillText(t, x, y + 26); const a = ctx.measureText(t).width; font(ctx, 13.5, 800, HEADF); ctx.fillStyle = pt >= 80 ? '#0B6B3A' : '#9A3A05'; ctx.fillText(pt + '%', x + a + 6, y + 26); });
   if (L) drawLines(ctx, L, X1 + PG, y + 36, CW1 - PG * 2, 11.5, 1.3, T.ink, T.deep); return h;
 }
 function ndGon(ctx, LC, T, y, links, ve) {
   if (!LC) return 0; const h = 102; if (!ve) return h; const q = LC.qr, qs = q ? 84 : 0, w = (CW1 - PG * 2 - (qs ? qs + 12 : 0)) / 3;
-  card(ctx, X1, y, CW1, h, T, T.sec[1]); font(ctx, 13, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText('LESSON CONTENT', X1 + PG, y + 23); font(ctx, 10.5, 700); ctx.fillStyle = T.mute; ctx.fillText('Nội dung học trong tháng' + (q ? ' · quét mã để xem chi tiết' : ''), X1 + 142, y + 22);
+  card(ctx, X1, y, CW1, h, T, BANG.vien); font(ctx, 13, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText('LESSON CONTENT', X1 + PG, y + 23); font(ctx, 10.5, 700); ctx.fillStyle = T.mute; ctx.fillText('Nội dung học trong tháng' + (q ? ' · quét mã để xem chi tiết' : ''), X1 + 142, y + 22);
   LC.items.forEach((it, i) => {
-    const x = X1 + PG + i * w; font(ctx, 11.5, 800); ctx.fillStyle = T.sec[i]; ctx.fillText(it.title, x, y + 41);
+    const x = X1 + PG + i * w; font(ctx, 11.5, 800); ctx.fillStyle = BANG.ten; ctx.fillText(it.title, x, y + 41);
     const L = layout(ctx, [{ runs: [{ t: it.text || '–' }] }], w - 12, 10.5, 1.28).lines, l3 = L.slice(0, 3); if (L.length > 3) { const g = l3[2].segs, d = g[g.length - 1]; l3[2] = { ...l3[2], segs: [...g.slice(0, -1), { ...d, t: d.t.replace(/[,;:\s]+$/, '') + '…' }] }; }
     drawLines(ctx, { lines: l3 }, x, y + 46, w - 12, 10.5, 1.28, T.ink, T.deep); if (it.url) links.push({ x, y: y + 28, w: w - 8, h: h - 32, url: it.url });
   });
@@ -194,7 +197,7 @@ function xep(ctx, data, T, imgs, pt) {
   const st = data.student, G = 7, size = pt / 0.75, dau = dauGon(ctx, data, T, imgs, false), day = H - 26, vo = NG + PG + 8, cao = (l) => size * LG + (l.after ? l.after * size : 0);
   let y = dau; [ddGon(ctx, st.att, T, y, false), btGon(ctx, st, T, y, false), mtGon(ctx, st.mock, T, y, false)].forEach((h) => { if (h) y += h + G; });
   const tr = [{ y, k: [] }], cuoi = () => tr[tr.length - 1], moi = () => tr.push({ y: dau, k: [] });
-  [['PRESENTATION', 'Nhận xét phần thuyết trình', T.sec[2], st.presentation], ['TEACHER’S FEEDBACK', 'Nhận xét của giáo viên', T.sec[3], st.feedback]].forEach((x) => {
+  [['PRESENTATION', 'Nhận xét phần thuyết trình', BANG.ten, st.presentation], ['TEACHER’S FEEDBACK', 'Nhận xét của giáo viên', BANG.ten, st.feedback]].forEach((x) => {
     if (!x[3]) return; let L = layout(ctx, feedbackParas(x[3]), CW1 - PG * 2, size, LG).lines, tiep = false;
     while (L.length) {
       const t = cuoi(), cho = day - t.y - vo; let n = 0, h = 0; while (n < L.length && h + cao(L[n]) <= cho) h += cao(L[n++]);
@@ -222,7 +225,7 @@ export function renderAll(data, theme, imgs, k) {
     /* trang còn dư chỗ: giãn dòng trước, phần còn lại chia cho các khối để phiếu đầy trang */
     const dong = t.k.reduce((a, o) => a + o.lines.length * o.size, 0), lg = dong ? Math.min(1.75, LG + t.du / dong) : LG, du = t.du - (lg - LG) * dong, them = t.k.length ? du / t.k.length : 0; let day = t.k.length ? t.k[0].y : 98;
     t.k.forEach((o) => {
-      const gian = (lg - LG) * o.lines.length * o.size, h = o.h + gian + them, [ten, sub, mau] = o.x; card(ctx, X1, day, CW1, h, T, mau); font(ctx, 14, 800, HEADF); ctx.fillStyle = mau; ctx.fillText(ten, X1 + PG, day + 24); const w = ctx.measureText(ten).width;
+      const gian = (lg - LG) * o.lines.length * o.size, h = o.h + gian + them, [ten, sub, mau] = o.x; card(ctx, X1, day, CW1, h, T, BANG.vien); font(ctx, 14, 800, HEADF); ctx.fillStyle = mau; ctx.fillText(ten, X1 + PG, day + 24); const w = ctx.measureText(ten).width;
       font(ctx, 11, 700); ctx.fillStyle = T.mute; ctx.fillText(sub + (o.tiep ? ' (tiếp theo)' : ''), X1 + PG + w + 8, day + 23); drawLines(ctx, { lines: o.lines }, X1 + PG, day + NG + 9 + Math.min(16, them / 2), CW1 - PG * 2, o.size, lg, T.ink, mau); day += h + 7;
     });
     if (t.nd) ndGon(ctx, data.content, T, day, cv.links, true);
