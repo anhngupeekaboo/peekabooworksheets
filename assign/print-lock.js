@@ -113,5 +113,7 @@
     ask().then(function (ok) { if (ok) { document.body.appendChild(c); c.click(); c.remove(); } });
   }, true);
 
-  window.PKPrintLock = { ask: ask, native: inner };
+  /* tải file đã hỏi mật khẩu xong: bấm link không qua bộ chặn ở trên */
+  function free(a) { a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); }
+  window.PKPrintLock = { ask: ask, native: inner, free: free };
 })();

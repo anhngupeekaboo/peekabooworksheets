@@ -20,7 +20,7 @@
   /* results go to the center's Google Sheet (Apps Script web app, see assign/apps-script.gs) */
   var DEFAULT_ENDPOINT = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   /* in và tải PDF / Word phải nhập mật khẩu */
-  if (!window.PKPrintLock) { var pl = document.createElement('script'); pl.src = BASE + 'print-lock.js?v=1'; pl.async = false; (document.head || document.documentElement).appendChild(pl); }
+  if (!window.PKPrintLock) { var pl = document.createElement('script'); pl.src = BASE + 'print-lock.js?v=2'; pl.async = false; (document.head || document.documentElement).appendChild(pl); }
   /* video, tài liệu Drive xem ngay trong trang */
   if (!window.PKDrive) { var dv = document.createElement('script'); dv.src = BASE + 'drive-view.js?v=1'; (document.head || document.documentElement).appendChild(dv); }
   var OK_URL = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
@@ -1080,7 +1080,7 @@
     fn(); var t = null;
     new MutationObserver(function () { if (!t) t = setTimeout(function () { t = null; fn(); }, 120); }).observe(document.body, { childList: true, subtree: true });
   }
-  /* link .pdf → trang xem bản in print-view/; file Word chỉ văn phòng thấy */
+  /* link .pdf, Word → trang xem bản in print-view/ (file trên web đã mã hoá); file Word chỉ văn phòng thấy */
   function pdfLinks() {
     var root = new URL('../', BASE).href, off = isOffice() && !LP;
     Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
@@ -1088,7 +1088,7 @@
       var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
       if (u.href.indexOf(root) !== 0) return;
       if (/\.(docx?|pptx?)$/i.test(u.pathname) && !off) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }
-      if (!/\.pdf$/i.test(u.pathname)) return;
+      if (!/\.(pdf|docx?|pptx?)$/i.test(u.pathname)) return;
       if (LP || (A && !off)) { a.__pkaPdf = 1; a.style.setProperty('display', 'none', 'important'); return; }   /* lesson plan, học sinh mở link giao bài: không hiện PDF */
       a.__pkaPdf = 1; a.removeAttribute('download');
       a.href = root + 'print-view/?f=' + encodeURIComponent(decodeURIComponent(u.href.slice(root.length)));
@@ -1161,6 +1161,14 @@
       var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=3'; sc.onload = go; document.head.appendChild(sc);
     }
   }
+  /* 🎵 Nghe và hát theo (YouTube theo chủ đề): chỉ trang của từng ngày ở cấp nhỏ, không hiện trong từng bài tập */
+  function nghe() {
+    var p = (A && norm(location.href) === A.root && A.root) || location.pathname, m = /\/kids\/([a-z-]+)\/day(\d+)[-\d]*\/(?:index\.html)?$/.exec(p), s = !m && /\/superkids\/b\d-[a-z-]+\/day(\d+)[-\d]*\/(?:index\.html)?$/.exec(p);
+    if (!m && !s) return;
+    var sc = document.createElement('script'); sc.src = BASE + 'nghe.js?v=1';
+    sc.onload = function () { PKNghe(ROOT, m ? m[1] : 'superkids-b', +(m ? m[2] : s[1]), document.querySelector('.lessons') || document.querySelector('.pka-home')); };
+    document.head.appendChild(sc);
+  }
   /* giáo viên vào từ cổng giáo viên (đăng nhập ở giaovien/ trong tab này): không có đường sang trang chủ, All levels, Kids exercises, Teaching Map chung
      – giáo viên chỉ đi theo lesson plan của lớp mình; vẫn giữ nút Teachers để quay về cổng giáo viên */
   function portalOnly() {
@@ -1195,7 +1203,7 @@
     try { swapBunny(); } catch (e) {}
     try { drivePreview(); } catch (e) {}
     try { portalOnly(); } catch (e) {}
-    setTimeout(function () { try { media(); } catch (e) {} try { hubDeck(); } catch (e) {} }, 0);
+    setTimeout(function () { try { media(); } catch (e) {} try { hubDeck(); } catch (e) {} try { nghe(); } catch (e) {} }, 0);
     addCss();
     watchDom(pdfLinks);
     if (/\/(lesson-plan|peekaboolessonplan)\//.test(location.pathname) && !isOffice()) document.documentElement.classList.add('np');
