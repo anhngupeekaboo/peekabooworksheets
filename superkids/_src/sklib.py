@@ -11,7 +11,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · SuperKids · Peekaboo</title>
 <link rel="icon" href="{root}assets/logo-icon.png">
-<link rel="stylesheet" href="{root}assets/sk.css">
+<link rel="stylesheet" href="{root}assets/sk.css">{css}
 </head>
 <body>
 <script>window.SK = {cfg};</script>
@@ -49,9 +49,10 @@ def write_lesson(topic_dir, day_slug, n, title, cfg, crumb, nxt=None, emoji='�
             'ins': {'en': cfg.pop('ins_en', en), 'vi': cfg.pop('ins_vi', vi), 'audio': au},
             'crumb': crumb, 'emoji': emoji}
     if nxt: base['next'] = nxt
+    css = cfg.pop('css', '')
     base.update(cfg)
     open(os.path.join(d, 'index.html'), 'w').write(
-        PAGE.format(title=html.escape(title), root='../../../', cfg=json.dumps(base, ensure_ascii=False)))
+        PAGE.format(title=html.escape(title), root='../../../', css=css and f'<style>{css}</style>', cfg=json.dumps(base, ensure_ascii=False)))
     return d
 
 
