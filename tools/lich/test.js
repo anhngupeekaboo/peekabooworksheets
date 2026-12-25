@@ -253,6 +253,15 @@ ok('thu - chi: khoản thu khác nằm trong KHOAN THU, không cộng vào học
   r = luu({ viec: 'sua', row: x.row, cu: x, moi: Object.assign({}, moi, { tien: 160000 }) }); assert(r.ok, r.error || r.ask); assert.equal(T.get(3, 6), '160000'); assert(!luu({ viec: 'xoa', row: x.row, cu: x }).ok);
   assert(call(y, { type: 'center', pin: 'thu' }).thang['2026-12'].thu === 1160000); r = luu({ viec: 'xoa', row: x.row, cu: Object.assign({}, x, { tien: 160000 }) }); assert(r.ok, r.error); assert.equal(T.get(3, 3), ''); assert.equal(r.thu.length, 1);
 });
+ok('khoản thu học phí: kèm địa chỉ, thiếu thì lấy ở DS HS, ghi chú không bị nhầm là địa chỉ', function () {
+  var y = file('2026-12-24T09:00:00+07:00'), LB = '2025_FLYERS-30-Ms Lan-A41', A = 'LÊ MINH (Leo)', N = 'AN NHIÊN (Mia)';
+  G.dshs(y, [[LB, 'Ms Lan', 3500000, 0, 'NOT']], [[A, '2016', 'Ba Minh', '0900 000 002', LB], [N, '2016', 'Mẹ Mia', '0900 000 003', LB]], [['1/12/2026', A, LB, 100], ['2/12/2026', A, LB, 200], ['3/12/2026', A, LB, 300], ['4/12/2026', N, LB, 400]]);
+  var B = y.g.SpreadsheetApp.openById(y.g.DSHS_ID), T = B.getSheetByName('KHOAN THU'), H = B.getSheetByName('DS HS'); H.getRange(2, 22).setValue('12/3 Đường A'); H.getRange(3, 22).setValue('lớp bổ trợ');
+  T.getRange(2, 8).setValue('9 Hẻm B, Phú Lợi (thu theo tháng)'); T.getRange(3, 8).setValue('CỌC LỚP PRE STARTERS A56');
+  var r = call(y, { type: 'chi', gv: 'Văn phòng' }).thu, f = function (t) { var x = r.filter(function (q) { return q.tien === t; })[0]; return [x.dc, x.note]; };
+  assert.deepEqual([100, 200, 300, 400].map(f), [['9 Hẻm B, Phú Lợi', ''], ['12/3 Đường A', 'CỌC LỚP PRE STARTERS A56'], ['12/3 Đường A', ''], ['', '']]);
+  assert.deepEqual(Array.from(y.g.thuMoi_(B)).map(function (x) { return x.dc; }), ['', '12/3 Đường A', '12/3 Đường A', '9 Hẻm B, Phú Lợi']);
+});
 ok('lương: tự chép từ file BẢNG LƯƠNG sang KHOAN CHI, không trùng, không ghi đè', function () {
   var y = file('2027-01-09T09:00:00+07:00'); G.dshs(y, [], [], []); var S = y.g.SpreadsheetApp, B = S.openById(y.g.DSHS_ID), K = B.insertSheet('KHOAN CHI'), P = y.g.PropertiesService.getScriptProperties(), chep = function () { y.g.CacheService.getScriptCache().remove('lgchep'); return call(y, { type: 'phu', force: 1 }); }; K.dmy = 1;
   K.getRange(1, 1, 3, 3).setValues([['NGAY', 'NOI DUNG', 'SO TIEN'], ['10/12/2026', 'Võ Thị Tám', '4.000.000 đ'], ['10/12/2026', 'Nguyễn Thị An Bình', '9.000.000 đ']]);

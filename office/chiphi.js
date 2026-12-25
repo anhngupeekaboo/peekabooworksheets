@@ -125,7 +125,7 @@
       goc.append(el('div', { class: 'cp-lat', role: 'group', 'aria-label': 'Trang sổ' }, lat), sot);
       veDs(); if (D.role === 'admin') goc.append(phuBox());
       function veDs() {
-        ds.textContent = ''; var k = fold(tim), L = B.filter(function (y) { var x = y.x; return (!loc || y.k === loc) && (!k || fold([x.nd, x.nguoi, x.note, x.nhom, x.lop, x.hd].join(' ')).indexOf(k) >= 0); }).sort(function (a, b) { return a.x.ngay < b.x.ngay ? 1 : a.x.ngay > b.x.ngay ? -1 : (a.thu || 0) - (b.thu || 0) || (b.x.row || 0) - (a.x.row || 0); });
+        ds.textContent = ''; var k = fold(tim), L = B.filter(function (y) { var x = y.x; return (!loc || y.k === loc) && (!k || fold([x.nd, x.nguoi, x.note, x.nhom, x.lop, x.hd, x.dc].join(' ')).indexOf(k) >= 0); }).sort(function (a, b) { return a.x.ngay < b.x.ngay ? 1 : a.x.ngay > b.x.ngay ? -1 : (a.thu || 0) - (b.thu || 0) || (b.x.row || 0) - (a.x.row || 0); });
         if (!L.length) ds.append(el('p', { class: 'cp-m' }, [B.length ? 'Không có khoản nào khớp.' : 'Tháng này chưa ghi khoản nào.']));
         L.forEach(function (y) { ds.append(y.thu ? dongThu(y.x) : y.luong ? dongLuong(y.x) : dong(y.x)); });
       }
@@ -145,7 +145,7 @@
     /* khoản thu: học phí chỉ xem (ghi và sửa ở Thu Học Phí), khoản thu khác bấm ✏️ để sửa */
     function dongThu(x) {
       var b = el('span', { class: 's0' }); if (x.khac) { b = el('button', { class: 's', type: 'button', 'aria-label': 'Sửa khoản ' + x.nd }, ['✏️']); b.onclick = function () { bangThu(x); }; }
-      return el('div', { class: 'cp-l thu' }, [el('span', { class: 'ic', title: x.nhom }, [icThu(x.nhom)]), el('div', { class: 't' }, [el('b', { class: x.nd ? null : 'th' }, [x.nd || 'Chưa ghi tên']), el('small', {}, [[x.khac ? x.nhom : 'Học phí ' + (x.lop || ''), x.nguoi, x.hd ? 'HĐ ' + x.hd : '', x.note, x.nhap ? (window.PKVP ? PKVP.short(x.nhap) : x.nhap) + ' ghi' : ''].filter(Boolean).join(' · ')])]), el('span', { class: 'tn' }, ['+' + vnd(x.tien)]), nhanNgay(x.ngay), b]);
+      return el('div', { class: 'cp-l thu' }, [el('span', { class: 'ic', title: x.nhom }, [icThu(x.nhom)]), el('div', { class: 't' }, [el('b', { class: x.nd ? null : 'th' }, [x.nd || 'Chưa ghi tên']), el('small', {}, [[x.khac ? x.nhom : 'Học phí ' + (x.lop || ''), x.nguoi, x.hd ? 'HĐ ' + x.hd : '', x.note, x.nhap ? (window.PKVP ? PKVP.short(x.nhap) : x.nhap) + ' ghi' : ''].filter(Boolean).join(' · ')]), x.dc ? el('small', { class: 'dc' }, ['📍 ' + x.dc]) : null]), el('span', { class: 'tn' }, ['+' + vnd(x.tien)]), nhanNgay(x.ngay), b]);
     }
     /* một đợt lương hoặc thưởng: ẩn số tiền; xem và sửa ở Doanh thu */
     function dongLuong(x) { return el('div', { class: 'cp-l chi' }, [el('span', { class: 'ic', title: x.nhom, style: 'background:' + MAU[x.nhom] }, ['👛']), el('div', { class: 't' }, [el('b', {}, [x.nd]), el('small', {}, [x.n + (x.nd === 'Tiền thưởng' ? ' khoản' : ' người') + ' · số tiền ở 🔒 Doanh thu'])]), el('span', { class: 'tn' }, ['Đã ẩn tiền']), nhanNgay(x.ngay), el('span', { class: 's0' })]); }

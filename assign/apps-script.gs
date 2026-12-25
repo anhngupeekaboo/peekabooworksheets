@@ -1850,9 +1850,14 @@ function thuRow_(r, i) {
   if (khac) { o.khac = 1; o.note = r[7].trim(); } else o.lop = dsLop_(lop);
   return o;
 }
+/* địa chỉ của khoản học phí: cột H của KHOAN THU; để trống hoặc là ghi chú ("CỌC LỚP …") thì lấy địa chỉ của bé trong DS HS */
+function laDc_(s) { return /\d\s*\/\s*\d|\b(phuong|duong|khu|hem|chung cu|kdc|kp|so nha|phu loi|phu hoa|thu dau|tp ?hcm|hcm|tdm)\b/.test(chiFold_(s)); }
+function dcMap_(ss) { var m = {}; rowsOf_(ss, 'DS HS', 22, 2).forEach(function (r) { var d = r[21].trim(); if (laDc_(d)) m[r[2].trim()] = d; }); return m; }
+function dcThu_(h, ten, map) { h = String(h || '').split('(thu theo tháng)').join('').trim(); return laDc_(h) ? { dc: h, note: '' } : { dc: map[ten] || '', note: h }; }
 function thuDs_(ss, from, nay) {
+  var map = dcMap_(ss);
   var rows = thuRows_(ss), sh = ss.getSheetByName('KHOAN THU'), wc = rows.length ? thuWho_(sh, false) : 0, who = wc ? sh.getRange(2, wc, rows.length, 1).getDisplayValues() : [];
-  return rows.map(function (r, i) { var x = thuRow_(r, i); x.nhap = who[i] ? who[i][0].trim() : ''; return x; }).filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay && (x.nd || x.tien); });
+  return rows.map(function (r, i) { var x = thuRow_(r, i); x.nhap = who[i] ? who[i][0].trim() : ''; if (!x.khac) { var c = dcThu_(r[7], x.nd, map); x.dc = c.dc; x.note = c.note; } return x; }).filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay && (x.nd || x.tien); });
 }
 /* viec: them | sua | xoa, chỉ cho khoản thu khác; dòng phải còn đúng như lúc người dùng nhìn thấy (d.cu) */
 function thuSave_(d) {
@@ -2192,11 +2197,11 @@ function khaiGiang_() {
 }
 /* ✅ Mới thu: 30 khoản học phí gần nhất trong KHOAN THU, ngày thu mới nhất trước, cùng ngày thì dòng ghi sau đứng trước. Không trả tổng. */
 function thuMoi_(ss) {
-  var nay = ymd_(new Date()), sh = ss.getSheetByName('KHOAN THU'), a = thuRows_(ss).map(function (r, i) { return { row: i + 2, ngay: dmy_(r[0]), ten: r[2].trim(), lop: r[3].trim(), tien: money_(r[5]), hd: r[6].trim() }; })
+  var nay = ymd_(new Date()), sh = ss.getSheetByName('KHOAN THU'), a = thuRows_(ss).map(function (r, i) { return { row: i + 2, ngay: dmy_(r[0]), ten: r[2].trim(), lop: r[3].trim(), tien: money_(r[5]), hd: r[6].trim(), h: r[7] }; })
     .filter(function (x) { return x.ngay && x.ngay <= nay && x.ten && x.tien > 0 && x.lop.indexOf('Thu khác: ') !== 0; })
     .sort(function (x, y) { return x.ngay < y.ngay ? 1 : x.ngay > y.ngay ? -1 : y.row - x.row; }).slice(0, 30);
   var wc = a.length ? thuWho_(sh, false) : 0, who = wc ? sh.getRange(1, wc, sh.getLastRow(), 1).getDisplayValues() : [];
-  a.forEach(function (x) { x.nhap = who[x.row - 1] ? who[x.row - 1][0].trim() : ''; delete x.row; });
+  var map = a.length ? dcMap_(ss) : {}; a.forEach(function (x) { x.nhap = who[x.row - 1] ? who[x.row - 1][0].trim() : ''; x.dc = dcThu_(x.h, x.ten, map).dc; delete x.h; delete x.row; });
   return a;
 }
 function thuHp_(d) {
