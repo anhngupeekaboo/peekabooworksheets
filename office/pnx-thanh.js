@@ -1,7 +1,8 @@
 /* 🐻 THANH "PNX CẦN LÀM": Boo ló ra ở mép phải, bấm vào mở danh sách phiếu nhận xét.
    Văn phòng, Dashboard: office/pnx.js gọi. Giáo viên: giaovien/index.html gọi, chỉ lớp của cô.
    PKThanh({ vai: 'vp' | 'gv', ten, nhac(x), xem(x), lam(x), nop(x) }) trả về { ve({ due, wait, sheet }), mo(), dong(), loi(chữ) }.
-     due  = [{ lop, gv, left, nhac, thieu }] lớp kết khoá cô chưa nộp (left: số ngày còn lại, âm là trễ)
+     due  = [{ lop, gv, left, last, nhac, thieu }] lớp kết khoá cô chưa nộp (left: số ngày còn lại, âm là trễ; last: buổi cuối yyyy-mm-dd)
+     Mỗi lớp có một timeline từ buổi cuối tới hạn cuối (buổi cuối + 7 ngày), chấm to là hôm nay.
      wait = [{ lop, gv, done }] cô đã nộp, văn phòng chưa xác nhận
    Giáo viên có phiếu trễ: Boo khóc cầm lời nhắc đứng luôn trên trang chủ, không có nút đóng, tới khi nộp phiếu.
    Trang mở trong khung (bài tập, lesson plan) có thể đang chiếu cho học sinh nên chỉ còn nút Boo và số.
@@ -23,13 +24,27 @@
     '.pxt{position:fixed;top:0;right:0;bottom:0;z-index:61;width:350px;background:#FFFBEA;box-shadow:-8px 0 28px rgba(34,38,74,.22);display:flex;flex-direction:column;font:600 15px/1.4 Nunito,system-ui,sans-serif;color:#22264A}' +
     '.pxt-h{flex:none;display:flex;align-items:center;gap:8px;background:#33479C;color:#fff;padding:12px 14px}.pxt-h h2{margin:0;color:#fff;font:800 20px/1.2 "Baloo 2",Nunito,system-ui,sans-serif}.pxt-h i{font-style:normal;background:#C8102E;border-radius:99px;min-width:28px;text-align:center;padding:2px 8px;font-weight:800}.pxt .pxt-x{margin-left:auto;font-weight:800;padding:8px 10px;border-radius:99px;background:#ffffff26}' +
     '.pxt-b{flex:none;display:flex;align-items:center;gap:6px;padding:12px 14px 12px 8px;background:#FFE88A}.pxt-b img{flex:none;width:104px;height:96px;object-fit:contain}.pxt-p{display:flex;flex-direction:column;gap:6px}.pxt-b p{position:relative;margin:0;background:#fff;border-radius:18px;padding:11px 14px;font:800 17px/1.3 "Baloo 2",Nunito,system-ui,sans-serif;color:#33479C}.pxt-b p:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0}' +
-    '.pxt-l{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 14px 18px}.pxt h3{margin:16px 0 4px;font:800 16px/1.3 Nunito,system-ui,sans-serif;color:#22264A;display:flex;justify-content:space-between}.pxt ul{list-style:none;margin:0;padding:0}.pxt li{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border-radius:14px;background:#EEF1FB}.pxt li>span{flex:1;min-width:0;font-weight:800;font-size:16px}.pxt small{display:block;font-weight:600;font-size:14px;color:#4E5376}.pxt .tre li{background:#FDE7E7}.pxt .nay li{background:#FFEFC2}.pxt .cho li{background:#DDF4EA}' +
+    '.pxt-l{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 14px 18px}.pxt h3{margin:16px 0 4px;font:800 16px/1.3 Nunito,system-ui,sans-serif;color:#22264A;display:flex;justify-content:space-between}.pxt ul{list-style:none;margin:0;padding:0}.pxt li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border-radius:14px;background:#EEF1FB}.pxt li>span{flex:1;min-width:0;font-weight:800;font-size:16px}.pxt small{display:block;font-weight:600;font-size:14px;color:#4E5376}.pxt .tre li{background:#FDE7E7}.pxt .nay li{background:#FFEFC2}.pxt .cho li{background:#DDF4EA}' +
     '.pxt li button{background:#33479C;color:#fff;border-radius:99px;padding:8px 14px;font-weight:800;font-size:14.5px;white-space:nowrap}.pxt .cho li button{background:#00754F}.pxt li button[disabled]{background:#fff;color:#00754F;cursor:default}' +
+    '.pxd-t{flex:0 0 100%;font-size:13px;font-weight:700;color:#4E5376;padding:0 2px}.pxd-n{position:relative;height:22px;margin:0 6px}.pxd-n b{position:absolute;top:0;white-space:nowrap;font-weight:800;color:#33479C}.pxd-c{position:relative;display:flex;justify-content:space-between;align-items:center;height:18px}.pxd-c:before{content:"";position:absolute;left:6px;right:6px;top:7px;height:4px;border-radius:9px;background:#fff}.pxd-c i{position:relative;width:12px;height:12px;border-radius:99px;background:#fff;border:2px solid #B9C0DC}.pxd-c i.qua{background:#33479C;border-color:#33479C}.pxd-c i.cuoi{width:16px;height:16px;border:3px solid #C8102E}.pxd-c i.cuoi.qua{background:#C8102E}.pxd-c i.nay{width:18px;height:18px;border:4px solid #fff;box-shadow:0 0 0 2px #33479C}.pxd-c i.cuoi.nay,.pxd-c i.sau{border-color:#fff;box-shadow:0 0 0 2px #C8102E}.pxd-c i.sau{background:#C8102E}.pxd-l{display:flex;justify-content:space-between;margin-top:3px}.pxd-l span:last-child{color:#C8102E;font-weight:800}.pxd-t.t .pxd-l span:last-child{margin-right:9%}.pxd-t.t .pxd-n b,.pxt .nay .pxd-n b{color:#C8102E}' +
     '@media(prefers-reduced-motion:no-preference){.pxt{animation:pxV .25s ease-out}.pxn.nhay img{animation:pxN .45s 4}}@keyframes pxV{from{transform:translateX(100%)}}@keyframes pxN{30%{transform:scale(1.08,.9)}60%{transform:translateY(-14px) scale(.96,1.06)}}' +
     '@media(max-width:640px){.pxg{right:98px;bottom:18px;width:calc(100vw - 108px);font-size:15px}.pxn{bottom:18px;width:92px;font-size:13.5px}.pxn img{width:82px;height:76px}.pxt{top:auto;left:0;width:auto;height:min(82dvh,640px);border-radius:24px 24px 0 0;overflow:hidden;animation-name:pxD}.pxt-b img{width:84px;height:78px}}@keyframes pxD{from{transform:translateY(100%)}}@media print{.pxt,.pxn,.pxg{display:none!important}}';
   function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) { if (x.slice(0, 2) === 'on') e[x] = a[x]; else if (a[x] != null) e.setAttribute(x, a[x]); } (k || []).forEach(function (c) { if (c != null) e.append(c.nodeType ? c : String(c)); }); return e; }
+  /* timeline: 8 chấm, từ buổi cuối (chấm 0) tới hạn cuối (chấm 7); trễ thì thêm chấm hôm nay ở sau hạn */
+  function ngay(s, n) { var p = s.split('-'), d = new Date(+p[0], p[1] - 1, +p[2] + n); return d.getDate() + '/' + (d.getMonth() + 1); }
+  function duong(v) {
+    if (!v.last) return null;
+    var qua = 7 - v.left, tre = v.left < 0, i, o = [], hc = ngay(v.last, 7);
+    for (i = 0; i < 8; i++) o.push(el('i', { class: (i <= qua ? 'qua' : '') + (i === qua ? ' nay' : '') + (i === 7 ? ' cuoi' : '') }));
+    if (tre) o.push(el('i', { class: 'qua nay sau' }));
+    var vt = tre ? 100 : qua / 7 * 100;
+    return el('div', { class: 'pxd-t' + (tre ? ' t' : ''), role: 'img', 'aria-label': 'Học xong ' + ngay(v.last, 0) + ', hạn cuối ' + hc + ', hôm nay ' + ngay(v.last, qua) }, [
+      el('div', { class: 'pxd-n' }, [el('b', { style: vt < 50 ? 'left:' + vt + '%;transform:translateX(' + (vt < 12 ? '0' : '-50%') + ')' : 'right:' + (100 - vt) + '%;transform:translateX(' + (vt > 88 ? '0' : '50%') + ')' }, ['Hôm nay ' + ngay(v.last, qua)])]),
+      el('div', { class: 'pxd-c' }, o),
+      el('div', { class: 'pxd-l' }, [el('span', {}, ['Học xong ' + ngay(v.last, 0)]), el('span', {}, ['Hạn cuối ' + hc])])]);
+  }
   function nhom(D) {
-    var g = [['tre', 'Trễ hạn', []], ['nay', 'Hạn hôm nay', []], ['sap', 'Sắp tới hạn', []], ['cho', 'Đã nộp, chờ xem phiếu', []]];
+    var g = [['tre', 'Trễ hạn', []], ['nay', 'Hôm nay là ngày cuối', []], ['sap', 'Sắp tới hạn', []], ['cho', 'Đã nộp, chờ xem phiếu', []]];
     D.due.slice().sort(function (a, b) { return a.left - b.left; }).forEach(function (x) { g[x.left < 0 ? 0 : x.left ? 2 : 1][2].push(x); });
     g[3][2] = D.wait; return g.filter(function (x) { return x[2].length; });
   }
@@ -47,11 +62,11 @@
     function dong() { hop.hidden = true; nut.hidden = false; treo.hidden = !tre; nut.setAttribute('aria-expanded', 'false'); }
     function nutNop(v) { return el('button', { type: 'button', class: 'w', title: 'Bấm khi đã viết xong phiếu cả lớp', onclick: function () { O.nop(v); } }, ['Nộp phiếu']); }
     function dongViec(k, v) {
-      var s = (O.vai === 'gv' ? '' : v.gv + ' · ') + (k === 'cho' ? 'nộp ' + v.done : v.left < 0 ? 'trễ ' + -v.left + ' ngày' : v.left ? 'còn ' + v.left + ' ngày' : 'hạn hôm nay'), b = null;
+      var s = (O.vai === 'gv' ? '' : v.gv + ' · ') + (k === 'cho' ? 'nộp ' + v.done : v.left < 0 ? 'trễ ' + -v.left + ' ngày' : v.left ? 'còn ' + v.left + ' ngày nữa' : 'hôm nay là ngày cuối'), b = null;
       if (O.vai === 'gv') { if (k !== 'cho') b = el('div', {}, [el('button', { type: 'button', onclick: function () { O.lam(v); } }, ['Làm phiếu']), nutNop(v)]); }
       else if (k === 'cho') b = el('button', { type: 'button', onclick: function () { O.xem(v); } }, ['Xem phiếu']);
       else b = el('button', v.nhac ? { type: 'button', disabled: '' } : { type: 'button', onclick: function () { O.nhac(v); } }, [v.nhac ? 'Đã nhắc ✓' : 'Nhắc cô']);
-      return el('li', {}, [el('span', {}, [v.lop, el('small', {}, [s, v.thieu ? el('br') : null, v.thieu ? 'Cần bổ sung: ' + v.thieu : null])]), b]);
+      return el('li', {}, [el('span', {}, [v.lop, el('small', {}, [s, v.thieu ? el('br') : null, v.thieu ? 'Cần bổ sung: ' + v.thieu : null])]), b, k === 'cho' ? null : duong(v)]);
     }
     function ve(D) {
       var G = nhom(D), n = O.vai === 'gv' ? D.due.length : D.due.length + D.wait.length, k = G.length ? G[0][0] : 'xong', L = LOI[O.vai], N = O.vai === 'gv' ? D.due.filter(function (v) { return v.nhac; }) : [];

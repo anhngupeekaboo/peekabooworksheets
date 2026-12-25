@@ -62,7 +62,7 @@
   function tai() {
     return post(O.EP, { type: 'pnx_list', gv: O.u, pw: O.p }).then(function (j) {
       if (!j.ok) return; D = j; tags = tags.filter(function (t) { return t.el.isConnected; }); tags.forEach(fill);
-      if (TB) TB.ve({ due: j.due.map(function (x) { return { lop: x.lop, gv: x.gv, left: con(x.han), nhac: x.nhac, thieu: x.thieu }; }), wait: j.wait.map(function (x) { return { lop: x.lop, gv: x.gv, done: dm(x.done) }; }), sheet: j.sheet });
+      if (TB) TB.ve({ due: j.due.map(function (x) { return { lop: x.lop, gv: x.gv, left: con(x.han), last: x.last, nhac: x.nhac, thieu: x.thieu }; }), wait: j.wait.map(function (x) { return { lop: x.lop, gv: x.gv, done: dm(x.done) }; }), sheet: j.sheet });
     }).catch(function () {});
   }
   /* gọi sau khi đăng nhập. o.url(lớp) = link trang phiếu nhận xét của lớp, o.classes = danh sách lớp */
