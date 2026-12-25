@@ -440,20 +440,32 @@ function weekBlock(ctx, parts, T, color) {
     } };
   };
 }
+const DD = { c: ['#E3F5EA', '#12512F', '#2F8F5B'], p: ['#FFF1C9', '#6B4700', '#E9A21B'], v: ['#FFE3DD', '#9B1C10', '#D8543F'] };
+// dấu của một buổi: c = có mặt (tích), p = học bù (vòng lại), v = vắng (gạch chéo, viền đứt)
+function dauDD(ctx, cx, cy, r, k) {
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7);
+  if (k === 'v') { ctx.fillStyle = '#fff'; ctx.fill(); ctx.setLineDash([r * 0.35, r * 0.28]); ctx.strokeStyle = DD.v[2]; ctx.lineWidth = r * 0.14; ctx.stroke(); ctx.setLineDash([]); } else { ctx.fillStyle = DD[k][2]; ctx.fill(); }
+  ctx.strokeStyle = k === 'v' ? DD.v[2] : '#fff'; ctx.lineWidth = r * 0.24; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath();
+  if (k === 'c') { ctx.moveTo(cx - r * 0.42, cy + r * 0.02); ctx.lineTo(cx - r * 0.1, cy + r * 0.34); ctx.lineTo(cx + r * 0.45, cy - r * 0.32); }
+  else if (k === 'p') { const X = cx + r * 0.42 * Math.cos(-0.6), Y = cy + r * 0.42 * Math.sin(-0.6); ctx.arc(cx, cy, r * 0.42, -0.6, 4.2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X - r * 0.3, Y - r * 0.02); ctx.lineTo(X, Y); ctx.lineTo(X + r * 0.05, Y - r * 0.34); }
+  else { const q = r * 0.3; ctx.moveTo(cx - q, cy - q); ctx.lineTo(cx + q, cy + q); ctx.moveTo(cx + q, cy - q); ctx.lineTo(cx - q, cy + q); }
+  ctx.stroke(); ctx.restore();
+}
 function attBlock(ctx, a, T, color) {
   return (s) => {
-    const st = Math.min(s, 1.2), pad = 16 * st, cw = 70 * st, ch = 44 * st, g = 7 * st;
-    const cot = (w) => Math.max(1, Math.floor((w - pad * 2 + g) / (cw + g)));
-    const measure = (w) => ({ h: pad + 34 * st + (a.days.length ? Math.ceil(a.days.length / cot(w)) * (ch + g) - g : 24 * st) + pad });
+    const st = Math.min(s, 1.2), pad = 16 * st, ch = 58 * st, g = 8 * st, sl = a.days.length;
+    const cot = (w) => Math.max(1, Math.min(sl, Math.floor((w - pad * 2 + g) / (66 * st + g))));
+    const measure = (w) => ({ h: pad + 36 * st + (sl ? Math.ceil(sl / cot(w)) * (ch + g) - g : 24 * st) + pad * 0.8 });
     return { measure, draw: (x, y, w, h) => {
       card(ctx, x, y, w, h, T, color); titlePill(ctx, x + pad, y + pad - 2 * st, 'ATTENDANCE', 'Điểm danh', color, 'check', T, st);
-      if (a.tong) { font(ctx, 18 * st, 800, HEADF); ctx.fillStyle = color; ctx.fillText(a.tong, x + w - pad - ctx.measureText(a.tong).width, y + pad + 18 * st); }
+      if (a.tong) { font(ctx, 18 * st, 800, HEADF); ctx.fillStyle = color; ctx.fillText(a.tong, x + w - pad - ctx.measureText(a.tong).width, y + pad + 17 * st); }
       const n = cot(w), top = y + pad + 36 * st + Math.max(0, h - measure(w).h) / 2;
-      if (!a.days.length) { font(ctx, 13.5 * st, 600); ctx.fillStyle = a.chu ? T.ink : T.mute; ctx.fillText(a.chu || 'Chưa có điểm danh tháng này', x + pad, top + 15 * st); return; }
+      if (!sl) { font(ctx, 13.5 * st, 600); ctx.fillStyle = a.chu ? T.ink : T.mute; ctx.fillText(a.chu || 'Chưa có điểm danh tháng này', x + pad, top + 15 * st); return; }
+      const cw = Math.min(130 * st, (w - pad * 2 - g * (n - 1)) / n);
       a.days.forEach((d, i) => {
-        const cx = x + pad + (i % n) * (cw + g), cy = top + Math.floor(i / n) * (ch + g), m = d.k === 'c' ? ['#E3F5EA', '#12512F', 'Có mặt'] : d.bu ? ['#FFF1C9', '#6B4700', 'Bù ' + d.bu] : ['#FFE3DD', '#9B1C10', 'Vắng'];
-        rrect(ctx, cx, cy, cw, ch, 11 * st); ctx.fillStyle = m[0]; ctx.fill(); ctx.fillStyle = m[1]; ctx.textAlign = 'center';
-        font(ctx, 14 * st, 800, HEADF); ctx.fillText(d.d, cx + cw / 2, cy + 19 * st); font(ctx, 11.5 * st, 700); ctx.fillText(m[2], cx + cw / 2, cy + 35 * st); ctx.textAlign = 'left';
+        const k = d.k === 'c' ? 'c' : d.bu ? 'p' : 'v', cx = x + pad + (i % n) * (cw + g), cy = top + Math.floor(i / n) * (ch + g), m = cx + cw / 2;
+        rrect(ctx, cx, cy, cw, ch, 13 * st); ctx.fillStyle = DD[k][0]; ctx.fill(); dauDD(ctx, m, cy + 14 * st, 9 * st, k); ctx.fillStyle = DD[k][1]; ctx.textAlign = 'center';
+        font(ctx, 13.5 * st, 800, HEADF); ctx.fillText(d.d, m, cy + 37 * st); font(ctx, 11 * st, 700); ctx.fillText(k === 'c' ? 'Có mặt' : k === 'p' ? 'Bù ' + d.bu : 'Vắng', m, cy + 51 * st); ctx.textAlign = 'left';
       });
     } };
   };
