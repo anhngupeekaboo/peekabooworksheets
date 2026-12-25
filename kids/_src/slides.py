@@ -98,6 +98,7 @@ def build(videos=None):
     names['superkids-b'] = 'SUPERKIDS B'
 
     def vids(k, lv):
+        if k.startswith('grf-movers-b-24-'): return [[x['title'], x['url']] for x in X.speaking24() if x['unit'].lower() == k[-2:]]
         v = [[x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == k.split('-')[-1].upper()] if videos is not None else []
         return sorted(v, key=lambda x: x[0] if re.match('Part|Test', x[0]) else '') or old.get(k, {}).get('v')
     for k, (t, kind, lv, a, b) in DECKS.items():
