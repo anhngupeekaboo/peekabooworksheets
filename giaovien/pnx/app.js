@@ -550,7 +550,7 @@ function qrMatrix(url) {
 }
 function contentBox(c, level, mau) {
   const url = contentUrl(c, level, mau); if (!url && !mau) return null;
-  const sach = (x) => x.replace(/^[\s\-–*•+#]+/, '').trim(), dai = String(c.topic || '').length > 40;   /* chủ đề dài đã có ở đầu phiếu */
+  const sach = (x) => x.replace(/^[\s\-–*•+#.]+|[\s"“”]+$/g, '').trim(), dai = String(c.topic || '').length > 40;   /* chủ đề dài đã có ở đầu phiếu */
   const vocab = String(c.vocabulary || '').split('\n').map((x) => sach(x.replace(/^\s*\[?DAY\s*[\d\s–-]+\]?:?/i, ''))).filter(Boolean).join(', ');
   const gram = String(c.grammar || '').split('\n').map(sach).filter(Boolean).slice(0, 4).join(' · ');
   const pres = String(c.presentation || '').split('\n').map(sach).filter((x) => x && !/^(INTRO|INTRODUCTION|PART \d.*)$/i.test(x)).slice(0, 2).join(mau && !url ? ' · ' : ' ');

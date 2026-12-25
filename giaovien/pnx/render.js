@@ -110,7 +110,7 @@ export function feedbackParas(text) {
   return R.map((p, i) => {
     if (p.k === 'h1') { h1 = 1; h2 = 0; so++; } if (p.k === 'h2') h2 = 1;
     const sau = R[i + 1], lui = h1 ? 0.8 : 0, ind = p.k === 'h1' ? 0 : p.k === 'h2' ? lui : (h1 ? 0.8 : 0) + (h2 ? 0.7 : 0) + (p.mark === '+' ? 1 : 0);
-    const lab = p.k === 'li' && /^([^:：]{1,40}[:：])(\s*)(.+)$/.exec(p.t);
+    const lab = p.k === 'li' && /^((?:[^:：()]|\([^()]*\)){1,40}[:：])(\s*)(.+)$/.exec(p.t);
     return { k: p.k, so: Math.max(0, so), mark: p.mark || '', ind, runs: lab ? [{ t: lab[1], b: true }, { t: ' ' + lab[3] }] : [{ t: p.t, b: /^h/.test(p.k) }], after: !sau ? 0 : sau.k === 'h1' ? 0.4 : sau.k === 'h2' ? 0.25 : p.k === 'h1' ? (KIEU === 2 ? 0.16 : 0.06) : KIEU === 3 ? 0.26 : 0.16 };
   });
 }
