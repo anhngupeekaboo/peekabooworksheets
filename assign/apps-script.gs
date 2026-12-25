@@ -113,7 +113,7 @@ function parseSchedule_(values, year, month, map) {
     var sm = lines[0].match(/^\s*(?:\[[^\]]*\]\s*)?(\d+)\s*_/), siso = sm ? +sm[1] : 0;
     var dm = String(dates[c] || '').match(/(\d+)\s*-\s*tháng\s*(\d+)/i), when = null;
     if (dm) { var mo = +dm[2], y = year + (mo < month - 6 ? 1 : mo > month + 6 ? -1 : 0); when = new Date(y, mo - 1, +dm[1]); }
-    var o = map[name] || (map[name] = { lop: name, gv: '', _gv: {}, days: {}, gt: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0, hs: 0, _hw: -1 });
+    var o = map[name] || (map[name] = { lop: name, gv: '', _gv: {}, days: {}, gt: {}, buoi: 0, last: 0, test: 0, lt: 0, _lt: 0, ts: [], hs: 0, _hw: -1 });
     if (siso && (when ? +when : 0) >= o._hw) { o.hs = siso; o._hw = when ? +when : 0; }
     if (gv) { o._gv[gv] = (o._gv[gv] || 0) + 1; if (!o.gv || o._gv[gv] > o._gv[o.gv]) o.gv = gv; }   /* cô của lớp = cô dạy nhiều buổi nhất, buổi dạy thay không tính */
     o.days[wd] = 1;
@@ -123,6 +123,7 @@ function parseSchedule_(values, year, month, map) {
     else if (n > o.buoi) o.buoi = n;
     /* ô có chữ TEST = buổi test speaking: giữ ngày sắp tới gần nhất, và số buổi của lần test gần nhất đã qua */
     if (when && /\bTEST\b/i.test(cell)) {
+      var tn = ymd_(when); if (o.ts.indexOf(tn) < 0) o.ts.push(tn);   /* mọi ngày test: mỗi lần test là một phiếu nhận xét */
       if (+when >= +today) { if (!o.test || +when < o.test) o.test = +when; }
       else if (+when > o._lt) { o._lt = +when; o.lt = n; }
     }
@@ -133,7 +134,7 @@ function finishClasses_(map) {
   return Object.keys(map).map(function (k) {
     var o = map[k], d = o.days;
     return { lop: o.lop, gv: o.gv, buoi: o.buoi, last: o.last ? Utilities.formatDate(new Date(o.last), TZ, 'yyyy-MM-dd') : '',
-      test: o.test ? Utilities.formatDate(new Date(o.test), TZ, 'yyyy-MM-dd') : '', lt: o.lt, hs: o.hs,
+      test: o.test ? Utilities.formatDate(new Date(o.test), TZ, 'yyyy-MM-dd') : '', lt: o.lt, ts: o.ts.sort(), hs: o.hs,
       days: WD_ORDER.filter(function (x) { return d[x]; }).join(' – '), _last: o.last,
       gio: WD_ORDER.reduce(function (g, x) { if (o.gt[x]) g[x] = o.gt[x][0]; return g; }, {}) };
   }).sort(function (a, b) { return a.lop.localeCompare(b.lop); });
@@ -254,10 +255,10 @@ function login_(d) {
   var lp = {}, t = secretTab_('📚 Lesson plan');
   (t ? t.getDataRange().getDisplayValues() : []).slice(2).forEach(function (r) { if (r[0]) lp[r[0].trim().toUpperCase()] = { plan: r[1].trim(), ws: r[2].trim() }; });
   var fb = {}; try { fb = feedbackMap_(); } catch (e) {}
-  var px = {}, th = {}; try { px = pnxMine_(gv); th = pnxThieuCo_(); } catch (e) {}
-  var list = classList_(45).classes.filter(function (c) { return c.gv === gv && (!pnxOld_(c) || !px[c.lop] && !pnxCu_(c, th)); }).map(function (c) {
+  var px = [], th = {}; try { px = pnxAll_(); th = pnxThieuCo_(); } catch (e) {}
+  var list = classList_(45).classes.filter(function (c) { return c.gv === gv && (!pnxOld_(c) || pnxNo_(c, px, th).length); }).map(function (c) {
     var lv = levelOfClass_(c.lop), own = lp[c.lop.trim().toUpperCase()] || {}, m = lp[lv] || {}; // dòng ghi đúng tên lớp (vd GRF MOVERS B32) được ưu tiên hơn dòng cấp độ
-    return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, test: c.test, lt: c.lt, level: lv, plan: own.plan || m.plan || '', ws: own.ws || m.ws || '', fb: fbFind_(fb, c.lop), pnx: px[c.lop] || null };
+    return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, test: c.test, lt: c.lt, level: lv, plan: own.plan || m.plan || '', ws: own.ws || m.ws || '', fb: fbFind_(fb, c.lop), ky: pnxCuaLop_(c, px, th) };
   });
   var photo = ''; try { photo = photoOf_(gv); } catch (e) {}
   return { ok: true, gv: gv, classes: list, photo: photo };
@@ -298,8 +299,9 @@ function lpKey_(d) {
   if (!duoc) return { ok: false, khong: 1, error: 'Lesson plan này không thuộc lớp của bạn. Nếu bạn dạy thay hoặc dạy phụ đạo, nhờ văn phòng ghi tên bạn vào lịch rồi mở lại nhé.' };
   return { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature(s, goc)) };
 }
-/* ===== Hạn phiếu nhận xét khi lớp kết khoá =====
-   Lớp kết khoá (buổi cuối trong lịch dạy) → cô có 7 ngày hoàn thành phiếu nhận xét, bấm "Hoàn thành" trên trang giáo viên.
+/* ===== Hạn phiếu nhận xét sau mỗi buổi TEST =====
+   Mỗi buổi có chữ TEST trong Lịch dạy (giữa khoá và cuối khoá) → cô có 7 ngày hoàn thành phiếu nhận xét, bấm "Hoàn thành" trên trang giáo viên.
+   Lớp kết khoá mà buổi cuối không ghi TEST thì tính từ buổi cuối. Cột "Buổi cuối" trong file báo cáo là ngày test đó.
    Văn phòng / Dashboard thấy thông báo, bấm "Xác nhận" thì dòng được ghi vào file "BÁO CÁO GIÁO VIÊN 2027"
    (folder thông tin giáo viên 2027), tab "Phiếu nhận xét" (từng lớp) + tab "Tổng hợp" (mỗi cô 1 dòng, 12 tháng). */
 var PNX_FOLDER = '1aUfuo7e83r6LL27-FjRBTSan2jHHepg0', PNX_DAYS = 7;
@@ -321,42 +323,62 @@ function pnxTab_() { return pnxBook_().getSheetByName('Phiếu nhận xét'); }
 function ymd_(t) { return Utilities.formatDate(new Date(t), TZ, 'yyyy-MM-dd'); }
 function addDays_(s, n) { var p = String(s).split('-'); return ymd_(new Date(+p[0], p[1] - 1, +p[2] + n)); }
 function pnxOld_(c) { return c.last && addDays_(c.last, PNX_DAYS) < ymd_(new Date()); }   /* quá hạn phiếu NX */
-/* Phiếu có hạn trước ngày này: Peekaboo báo đã làm xong hết từ trước khi có mục "PNX cần làm" (25/12/2026) nên không nhắc nữa,
-   trừ lớp văn phòng vừa báo còn thiếu */
-var PNX_TU = '2026-12-25';
-function pnxThieuCo_() { var m = {}; pnlRows_().forEach(function (r) { if (r[1] === 'thieu') m[r[3] + '|' + r[2]] = 1; }); return m; }
-function pnxCu_(c, th) { return c.last && addDays_(c.last, PNX_DAYS) < PNX_TU && !th[c.gv + '|' + c.lop]; }
+/* Phiếu có hạn trước ngày này đã làm xong từ trước khi có mục "PNX cần làm" nên không nhắc nữa, trừ lớp văn phòng vừa báo còn thiếu.
+   21/12/2026 = hạn sớm nhất trong danh sách Peekaboo gửi ngày 25/12/2026 */
+var PNX_TU = '2026-12-21';
+function pnxThieuCo_() { var m = {}; pnlRows_().forEach(function (r) { if (r[1] === 'thieu') m[r[3] + '|' + r[2] + '|' + r[4]] = 1; }); return m; }
+/* các ngày test đã qua của lớp, cũ trước */
+function pnxNgay_(c) {
+  var nay = ymd_(new Date()), ds = (c.ts || []).filter(function (d) { return d < nay; });
+  if (c.last && c.last < nay && !ds.some(function (d) { return addDays_(d, 13) >= c.last; })) ds.push(c.last);
+  return ds.sort();
+}
+/* lần nộp của đúng kỳ đó. Lịch dời buổi test vài ngày sau khi cô nộp thì vẫn là phiếu cũ */
+function pnxGan_(a, b) { return Math.abs(Date.parse(a) - Date.parse(b)) <= 6 * 864e5; }
+function pnxHang_(rows, lop, gv, ngay) { return rows.filter(function (x) { return x.lop === lop && x.gv === gv && pnxGan_(x.last, ngay); })[0]; }
+/* các ngày test cô chưa nộp phiếu */
+function pnxNo_(c, rows, th) {
+  return pnxNgay_(c).filter(function (d) { var han = addDays_(d, PNX_DAYS); return !pnxHang_(rows, c.lop, c.gv, d) && (han >= PNX_TU || th[c.gv + '|' + c.lop + '|' + han]); });
+}
+/* cho trang giáo viên: phiếu chưa nộp, và phiếu đã nộp trong 2 tuần gần đây hoặc đang chờ xác nhận */
+function pnxCuaLop_(c, rows, th) {
+  var no = pnxNo_(c, rows, th), tu = addDays_(ymd_(new Date()), -14);
+  return pnxNgay_(c).map(function (d) {
+    var x = pnxHang_(rows, c.lop, c.gv, d), o = { last: d, han: addDays_(d, PNX_DAYS), test: (c.ts || []).indexOf(d) >= 0 };
+    if (!x) return no.indexOf(d) >= 0 ? o : null;
+    o.han = x.han; o.done = x.done; o.xn = x.xn; return !x.xn || x.done.slice(0, 10) >= tu ? o : null;
+  }).filter(Boolean);
+}
 function pnxAll_() {
   var sh = pnxTab_(), n = sh.getLastRow() - 1;
   return (n > 0 ? sh.getRange(2, 1, n, PNX_BC.length).getDisplayValues() : []).map(function (r, i) {
     return { row: i + 2, lop: r[0], gv: r[1], last: r[2], han: r[3], done: r[4], ok: r[5], xn: r[6], ai: r[7] };
   });
 }
-function pnxMine_(gv) { var m = {}; pnxAll_().forEach(function (x) { if (!gv || x.gv === gv) m[x.lop] = { done: x.done, han: x.han, xn: x.xn }; }); return m; }
 function pnxDone_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60), lop = clean_(d.lop, 60);
   var c = classList_(45).classes.filter(function (x) { return x.gv === gv && x.lop === lop; })[0];
-  if (!c || !c.last) return { ok: false, error: 'Lớp này chưa có buổi cuối trong lịch dạy.' };
+  if (!c || !pnxNgay_(c).length) return { ok: false, error: 'Lớp này chưa có buổi test nào trong lịch dạy.' };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    if (pnxAll_().some(function (x) { return x.lop === lop && x.gv === gv; })) return { ok: true, already: true };
-    var now = ymd_(new Date()), han = addDays_(c.last, PNX_DAYS);
-    pnxTab_().appendRow([lop, gv, c.last, han, Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), now <= han ? 'Đúng hạn' : 'Trễ', '', '']);
+    var no = pnxNo_(c, pnxAll_(), pnxThieuCo_()), last = d.last ? no.filter(function (x) { return x === d.last; })[0] : no[0];   /* trang cũ không gửi ngày test: lấy phiếu lâu nhất */
+    if (!last) return { ok: true, already: true };
+    var now = ymd_(new Date()), han = addDays_(last, PNX_DAYS);
+    pnxTab_().appendRow([lop, gv, last, han, Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), now <= han ? 'Đúng hạn' : 'Trễ', '', '']);
     return { ok: true, done: now, han: han };
   } finally { lock.releaseLock(); }
 }
 function pnxStaff_(d) { var err = auth_(d); if (err) return err; return CENTER_ROLES[clean_(d.gv, 60)] ? '' : 'Tài khoản này không xác nhận được.'; }
 function pnxList_(d) {
   var err = pnxStaff_(d); if (err) return { ok: false, error: err };
-  var rows = pnxAll_(), have = {}, th = pnxThieuCo_(), today = ymd_(new Date());
-  rows.forEach(function (x) { have[x.gv + '|' + x.lop] = 1; });
-  /* lớp đã kết khoá nhưng cô chưa bấm hoàn thành: còn hạn hoặc đã trễ */
-  var due = classList_(45).classes.filter(function (c) { return c.last && c.last < today && !have[c.gv + '|' + c.lop] && !pnxCu_(c, th); }).map(function (c) {
-    var han = addDays_(c.last, PNX_DAYS); return { lop: c.lop, gv: c.gv, last: c.last, han: han, late: han < today };
+  var rows = pnxAll_(), th = pnxThieuCo_(), today = ymd_(new Date()), due = [];
+  /* lớp đã test nhưng cô chưa bấm hoàn thành: còn hạn hoặc đã trễ */
+  classList_(45).classes.forEach(function (c) {
+    pnxNo_(c, rows, th).forEach(function (t) { var han = addDays_(t, PNX_DAYS); due.push({ lop: c.lop, gv: c.gv, last: t, test: (c.ts || []).indexOf(t) >= 0, han: han, late: han < today }); });
   });
   pnlRows_().forEach(function (r) {   /* lần nhắc hôm nay, lần báo thiếu gần nhất */
-    due.forEach(function (c) { if (r[2] !== c.lop || r[3] !== c.gv) return; if (r[1] === 'nhac' && r[0].slice(0, 10) === today) c.nhac = r[0]; if (r[1] === 'thieu') c.thieu = r[5]; });
+    due.forEach(function (c) { if (r[2] !== c.lop || r[3] !== c.gv || r[4] !== c.han) return; if (r[1] === 'nhac' && r[0].slice(0, 10) === today) c.nhac = r[0]; if (r[1] === 'thieu') c.thieu = r[5]; });
   });
   return { ok: true, wait: rows.filter(function (x) { return !x.xn; }), due: due, sheet: pnxBook_().getUrl() };
 }
@@ -373,8 +395,8 @@ function pnlAdd_(k, lop, gv, han, nd, ai) {
 }
 /* giáo viên nhận: 14 ngày gần nhất; lớp đã nộp lại thì bỏ lời nhắc cũ */
 function pnlBao_(gv) {
-  var tu = addDays_(ymd_(new Date()), -14), co = pnxMine_(gv);
-  return pnlRows_().filter(function (r) { return r[3] === gv && r[0].slice(0, 10) >= tu && (r[1] === 'nhan' || !co[r[2]] && (r[1] !== 'nhac' || r[4] >= PNX_TU)); }).slice(-30).reverse()
+  var tu = addDays_(ymd_(new Date()), -14), co = {}; pnxAll_().forEach(function (x) { if (x.gv === gv) co[x.lop + '|' + x.han] = 1; });
+  return pnlRows_().filter(function (r) { return r[3] === gv && r[0].slice(0, 10) >= tu && (r[1] === 'nhan' || !co[r[2] + '|' + r[4]] && (r[1] !== 'nhac' || r[4] >= PNX_TU)); }).slice(-30).reverse()
     .map(function (r) { return { at: r[0], k: r[1], lop: r[2], han: r[4], nd: r[5] }; });
 }
 /* Văn phòng bấm "Nhắc cô": mỗi lớp một lần một ngày */
@@ -382,7 +404,7 @@ function pnxNhac_(d) {
   var err = pnxStaff_(d); if (err) return { ok: false, error: err };
   var lop = clean_(d.lop, 60), gv = clean_(d.teacher, 60), lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    var c = pnxList_(d).due.filter(function (x) { return x.lop === lop && x.gv === gv; })[0];
+    var c = pnxList_(d).due.filter(function (x) { return x.lop === lop && x.gv === gv && (!d.last || x.last === d.last); })[0];
     if (!c) return { ok: false, error: 'Lớp này không còn trong danh sách chưa nộp phiếu.' };
     if (!c.nhac) pnlAdd_('nhac', lop, gv, c.han, '', clean_(d.gv, 60));
     return { ok: true };
@@ -393,7 +415,7 @@ function pnxThieu_(d) {
   var err = pnxStaff_(d); if (err) return { ok: false, error: err };
   var lop = clean_(d.lop, 60), gv = clean_(d.teacher, 60), lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    var x = pnxAll_().filter(function (r) { return r.lop === lop && r.gv === gv; })[0];
+    var x = pnxDong_(lop, gv, d.last);
     if (!x) return { ok: false, error: 'Không thấy lớp này.' };
     if (x.xn) return { ok: false, error: 'Phiếu lớp này đã được xác nhận rồi.' };
     pnlAdd_('thieu', lop, gv, x.han, clean_(d.nd, 300), clean_(d.gv, 60) + ', cô nộp lần trước ' + x.done);
@@ -406,12 +428,17 @@ function pnxConfirm_(d) {
   var lop = clean_(d.lop, 60), gv = clean_(d.teacher, 60), who = clean_(d.gv, 60);
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    var x = pnxAll_().filter(function (r) { return r.lop === lop && r.gv === gv; })[0];
+    var x = pnxDong_(lop, gv, d.last);
     if (!x) return { ok: false, error: 'Không thấy lớp này.' };
     if (!x.xn) { pnxTab_().getRange(x.row, 7, 1, 2).setValues([[Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), who]]); try { pnlAdd_('nhan', lop, gv, x.han, '', who); } catch (e) {} }
     pnxSummary_();
     return { ok: true };
   } finally { lock.releaseLock(); }
+}
+/* dòng đã nộp mà văn phòng đang xem: đúng ngày test, không có thì dòng chưa xác nhận */
+function pnxDong_(lop, gv, last) {
+  var a = pnxAll_().filter(function (r) { return r.lop === lop && r.gv === gv && (!last || r.last === last); });
+  return a.filter(function (r) { return !r.xn; })[0] || a[0];
 }
 /* Tổng hợp: mỗi cô 1 dòng, 12 cột tháng (theo tháng của hạn phiếu), chỉ tính dòng VP đã xác nhận —
    giống mục 9 "DEADLINE PHIẾU NHẬN XÉT" trong file NHẬN XÉT GIÁO VIÊN */
@@ -3070,14 +3097,15 @@ function bcChu_(s, n) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n'
 function bcThang2_(y, m) { return y + '-' + ('0' + m).slice(-2); }
 
 /* cells: lichCells_ từ đầu tháng tới 35 ngày sau cuối tháng; trung = ngày trung tâm nghỉ.
-   Trả { gv: { 'Ms. Lan': { lop: [[tên, sĩ số]], nghi: [ngày] } }, het: [[lớp, cô, buổi cuối]] }.
+   Trả { gv: { 'Ms. Lan': { lop: [[tên, sĩ số]], nghi: [ngày] } }, het: [[lớp, cô, ngày test]] }.
    Lớp thuộc về cô dạy nhiều buổi nhất trong tháng. Lớp lên khoá giữa tháng (STARTERS B51 sau STARTERS A51) chỉ tính một lớp, như báo cáo 2026. */
 function bcTinh_(cells, ym, nay, trung) {
-  var lop = {}, cuoi = {}, ngay = {}, out = {}, het = [], thu = {};   /* thu: lớp|thứ → { cô: số buổi } */
+  var lop = {}, cuoi = {}, ngay = {}, out = {}, het = [], thu = {}, tst = {};   /* thu: lớp|thứ → { cô: số buổi } */
   cells.forEach(function (c) {
     var p = lcParse(c.t), gv = teacherOf_(p.gv), trongThang = c.d.slice(0, 7) === ym; if (!p.k) return;
     if (p.k === 'lop' && !p.off && (!cuoi[p.ten] || c.d > cuoi[p.ten])) cuoi[p.ten] = c.d;
     if (!trongThang) return;
+    if (p.k === 'lop' && !p.off && c.d < nay && /\bTEST\b/i.test(c.t)) (tst[p.ten] = tst[p.ten] || {})[c.d] = 1;
     if (p.k === 'lop') {
       var o = lop[p.ten] || (lop[p.ten] = { ten: p.ten, dem: {}, d0: c.d, d1: c.d, hs: 0 });
       if (c.d < o.d0) o.d0 = c.d; if (c.d >= o.d1) { o.d1 = c.d; if (+p.hs) o.hs = +p.hs; } else if (!o.hs) o.hs = +p.hs || 0;
@@ -3103,7 +3131,12 @@ function bcTinh_(cells, ym, nay, trung) {
       if (ds.some(function (x) { return x.off ? x.gv === g && /(^|\s)(cô|gv|ms\.?|giáo viên)(\s|$)|phép|ốm|bệnh/i.test(String(x.why).normalize('NFC')) : thay(x, d, g); })) out[g].nghi.push(d);
     });
   });
-  Object.keys(chu).forEach(function (k) { if (chu[k] && cuoi[k].slice(0, 7) === ym && cuoi[k] < nay) het.push([k, chu[k], cuoi[k]]); });
+  /* phiếu nhận xét phải nộp: mỗi buổi TEST, hoặc buổi cuối khoá không ghi TEST */
+  Object.keys(chu).forEach(function (k) {
+    if (!chu[k]) return; var ds = Object.keys(tst[k] || {}).sort();
+    if (cuoi[k] && cuoi[k].slice(0, 7) === ym && cuoi[k] < nay && !ds.some(function (d) { return addDays_(d, 13) >= cuoi[k]; })) ds.push(cuoi[k]);
+    ds.forEach(function (d) { het.push([k, chu[k], d]); });
+  });
   return { gv: out, het: het };
 }
 /* số liệu Lịch dạy của các tháng cần: tháng đã chốt đọc từ tab, tháng chưa chốt tính lại (nhớ 10 phút) */
@@ -3254,7 +3287,7 @@ function bc_(d) {
       /* phiếu nhận xét của lớp kết khoá, tính vào tháng của hạn nộp */
       var p = phieu.filter(function (r) { return r.gv === g && r.han.slice(0, 7) === ym; }), tre = p.filter(function (r) { return r.ok !== 'Đúng hạn'; }).map(function (r) { return r.lop; }), chua = [];
       var truoc = +ym.slice(5) === 1 ? (nam - 1) + '-12' : bcThang2_(nam, i - 1);
-      [truoc, ym].forEach(function (k) { ((L[k] || {}).het || []).forEach(function (h) { var han = addDays_(h[2], PNX_DAYS); if (h[1] === g && han.slice(0, 7) === ym && han < nay && !phieu.some(function (r) { return fbKey_(r.lop) === fbKey_(h[0]); })) chua.push(h[0]); }); });
+      [truoc, ym].forEach(function (k) { ((L[k] || {}).het || []).forEach(function (h) { var han = addDays_(h[2], PNX_DAYS); if (h[1] === g && han.slice(0, 7) === ym && han < nay && !phieu.some(function (r) { return fbKey_(r.lop) === fbKey_(h[0]) && pnxGan_(r.last, h[2]); })) chua.push(h[0]); }); });
       var n = p.length + chua.length; if (n) a['pnx|' + i] = { v: tre.length || chua.length ? (p.length - tre.length) + '/' + n + ' lớp đúng hạn' + (tre.length ? '\nTrễ: ' + tre.join(', ') : '') + (chua.length ? '\nChưa nộp: ' + chua.join(', ') : '') : 'Đúng hạn ' + n + ' lớp', xau: tre.length + chua.length };
     });
     Object.keys(thay).forEach(function (k) { if (admin) a[k] = Object.assign({ goc: a[k] ? a[k].v : null }, a[k] || {}, { v: thay[k], sua: 1 }); else a[k] = { v: thay[k], sua: 1 }; if (/^pnx/.test(k)) delete a[k].xau; });

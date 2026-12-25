@@ -1,8 +1,8 @@
 /* 🐻 THANH "PNX CẦN LÀM": Boo ló ra ở mép phải, bấm vào mở danh sách phiếu nhận xét.
    Văn phòng, Dashboard: office/pnx.js gọi. Giáo viên: giaovien/index.html gọi, chỉ lớp của cô.
    PKThanh({ vai: 'vp' | 'gv', ten, nhac(x), xem(x), lam(x), nop(x) }) trả về { ve({ due, wait, sheet }), mo(), dong(), loi(chữ) }.
-     due  = [{ lop, gv, left, last, nhac, thieu }] lớp kết khoá cô chưa nộp (left: số ngày còn lại, âm là trễ; last: buổi cuối yyyy-mm-dd)
-     Mỗi lớp có một timeline từ buổi cuối tới hạn cuối (buổi cuối + 7 ngày), chấm to là hôm nay.
+     due  = [{ lop, gv, left, last, nhac, thieu }] phiếu cô chưa nộp, mỗi buổi TEST một phiếu (left: số ngày còn lại, âm là trễ; last: ngày test yyyy-mm-dd; test false = lớp kết khoá không có buổi TEST)
+     Mỗi lớp có một timeline từ ngày test tới hạn cuối (ngày test + 7 ngày), chấm to là hôm nay.
      wait = [{ lop, gv, done }] cô đã nộp, văn phòng chưa xác nhận
    Giáo viên có phiếu trễ: Boo khóc cầm lời nhắc đứng luôn trên trang chủ, không có nút đóng, tới khi nộp phiếu.
    Trang mở trong khung (bài tập, lesson plan) có thể đang chiếu cho học sinh nên chỉ còn nút Boo và số.
@@ -30,14 +30,14 @@
     '@media(prefers-reduced-motion:no-preference){.pxt{animation:pxV .25s ease-out}.pxn.nhay img{animation:pxN .45s 4}}@keyframes pxV{from{transform:translateX(100%)}}@keyframes pxN{30%{transform:scale(1.08,.9)}60%{transform:translateY(-14px) scale(.96,1.06)}}' +
     '@media(max-width:640px){.pxg{right:98px;bottom:18px;width:calc(100vw - 108px);font-size:15px}.pxn{bottom:18px;width:92px;font-size:13.5px}.pxn img{width:82px;height:76px}.pxt{top:auto;left:0;width:auto;height:min(82dvh,640px);border-radius:24px 24px 0 0;overflow:hidden;animation-name:pxD}.pxt-b img{width:84px;height:78px}}@keyframes pxD{from{transform:translateY(100%)}}@media print{.pxt,.pxn,.pxg{display:none!important}}';
   function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) { if (x.slice(0, 2) === 'on') e[x] = a[x]; else if (a[x] != null) e.setAttribute(x, a[x]); } (k || []).forEach(function (c) { if (c != null) e.append(c.nodeType ? c : String(c)); }); return e; }
-  /* timeline: 8 chấm, từ buổi cuối (chấm 0) tới hạn cuối (chấm 7); trễ thì thêm chấm hôm nay ở sau hạn */
+  /* timeline: 8 chấm, từ ngày test (chấm 0) tới hạn cuối (chấm 7); trễ thì thêm chấm hôm nay ở sau hạn */
   function ngay(s, n) { var p = s.split('-'), d = new Date(+p[0], p[1] - 1, +p[2] + n); return d.getDate() + '/' + (d.getMonth() + 1); }
   function duong(v) {
     if (!v.last) return null;
-    var qua = 7 - v.left, tre = v.left < 0, i, o = [], hc = ngay(v.last, 7);
+    var qua = 7 - v.left, tre = v.left < 0, i, o = [], hc = ngay(v.last, 7), dau = (v.test === false ? 'Học xong ' : 'Test ') + ngay(v.last, 0);
     for (i = 0; i < 8; i++) o.push(el('i', { class: (i <= qua ? 'qua' : '') + (i === qua ? ' nay' : '') + (i === 7 ? ' cuoi' : '') }));
     if (tre) o.push(el('i', { class: 'qua nay sau' }));
-    return el('div', { class: 'pxd-t', role: 'img', 'aria-label': 'Học xong ' + ngay(v.last, 0) + ', hạn cuối ' + hc + ', hôm nay ' + ngay(v.last, qua) }, ['Học xong ' + ngay(v.last, 0), el('div', { class: 'pxd-c' }, o), el('b', {}, ['Hạn cuối ' + hc])]);
+    return el('div', { class: 'pxd-t', role: 'img', 'aria-label': dau + ', hạn cuối ' + hc + ', hôm nay ' + ngay(v.last, qua) }, [dau, el('div', { class: 'pxd-c' }, o), el('b', {}, ['Hạn cuối ' + hc])]);
   }
   function nhom(D) {
     var g = [['tre', 'Trễ hạn', []], ['nay', 'Hôm nay là ngày cuối', []], ['sap', 'Sắp tới hạn', []], ['cho', 'Đã nộp, chờ xem phiếu', []]];

@@ -373,13 +373,32 @@ ok('phiếu nhận xét: nhắc cô, báo thiếu, xác nhận thì cô nhận c
   y.setNow(Date.parse('2027-01-22T09:00:00+07:00')); assert(due().late && !due().nhac); assert(y.post(Object.assign({ type: 'pnx_done', lop: lop }, gv)).ok); assert.equal(V('pnx_list').wait[0].ok, 'Trễ');
   assert(V('pnx_confirm').ok); assert(V('pnx_confirm').ok); assert.deepEqual(px().map(function (x) { return x.k; }), ['nhan']); assert(!V('pnx_thieu').ok); assert.equal(V('pnx_list').wait.length, 0);
 });
-ok('phiếu nhận xét: hạn trước 25/12/2026 coi như đã xong, từ 25/12 vẫn nhắc', function () {
-  var cs = [].concat(lopT('8_[LTM] - GRF STARTERS A36', 'MS LAN', '2026-12-08', 4, 21, 40), lopT('8_[LTM] - GRF STARTERS A37', 'MS LAN', '2026-12-09', 4, 21, 47), lopT('8_[LTM] - GRF STARTERS A38', 'MS LAN', '2026-12-14', 4, 21, 41));
+ok('phiếu nhận xét: hạn trước 21/12/2026 coi như đã xong, từ 21/12 vẫn nhắc', function () {
+  var cs = [].concat(lopT('8_[LTM] - GRF STARTERS A36', 'MS LAN', '2026-12-04', 4, 21, 40), lopT('8_[LTM] - GRF STARTERS A37', 'MS LAN', '2026-12-05', 4, 21, 47), lopT('8_[LTM] - GRF STARTERS A38', 'MS LAN', '2026-12-14', 4, 21, 41));
   var y = bcFile('2026-12-26T09:00:00+07:00', cs), gv = { gv: 'Ms. Lan', pw: 'thu' }, V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Văn phòng', pw: 'thu', teacher: 'Ms. Lan' }, o)); };
   var ten = function (a) { return a.map(function (x) { return x.lop.slice(-3); }).sort().join(); }, due = function () { return ten(V('pnx_list').due); }, cua = function () { return ten(y.post(Object.assign({ type: 'login' }, gv)).classes); };
-  assert.equal(due(), 'A37,A38'); assert.equal(cua(), 'A37,A38'); assert(!V('pnx_nhac', { lop: 'GRF STARTERS A36' }).ok);   /* A36 hạn 24/12, A37 hạn 25/12, A38 hạn 30/12 */
-  y.g.pnlAdd_('nhac', 'GRF STARTERS A36', 'Ms. Lan', '2026-12-24', '', 'Văn phòng'); assert.deepEqual(y.post(Object.assign({ type: 'alerts' }, gv)).px, []);
-  y.g.pnlAdd_('thieu', 'GRF STARTERS A36', 'Ms. Lan', '2026-12-24', 'Bé Na', 'Văn phòng'); assert.equal(due(), 'A36,A37,A38'); assert.equal(cua(), 'A36,A37,A38');
+  assert.equal(due(), 'A37,A38'); assert.equal(cua(), 'A37,A38'); assert(!V('pnx_nhac', { lop: 'GRF STARTERS A36' }).ok);   /* A36 hạn 20/12, A37 hạn 21/12, A38 hạn 30/12 */
+  y.g.pnlAdd_('nhac', 'GRF STARTERS A36', 'Ms. Lan', '2026-12-20', '', 'Văn phòng'); assert.deepEqual(y.post(Object.assign({ type: 'alerts' }, gv)).px, []);
+  y.g.pnlAdd_('thieu', 'GRF STARTERS A36', 'Ms. Lan', '2026-12-20', 'Bé Na', 'Văn phòng'); assert.equal(due(), 'A36,A37,A38'); assert.equal(cua(), 'A36,A37,A38');
+});
+ok('phiếu nhận xét: mỗi buổi TEST một phiếu, đúng 18 lớp trong danh sách Peekaboo gửi 25/12/2026', function () {
+  var T = 'SUPERKIDS A1|MS TRANG|16|16;FLYERS A22|MS TRANG|17|15;FLYERS A21|MS TRANG|18|30;GRF MOVERS B9|MS TRANG|19|16;GRF STARTERS B37|MS TRANG|20|16;GRF STARTERS A36|MS LAN|14|24;PRE STARTERS A55|MS LÊ PHƯƠNG|16|8;MOVERS B15|MS P.ANH|16|30;PRE STARTERS A56|MS P.ANH|17|24;GRF STARTERS B43|MS P.ANH|19|24;GRF STARTERS A40|MS TRÂM|18|8;PRE STARTERS A54|MS MINH NGUYỆT|19|24;MOVERS C29|MS TRANG|26|15;FLYERS A20|MS TRANG|26|30;GRF MOVERS A28|MS LÊ PHƯƠNG|24|20;GRF STARTERS C29|MS LÊ PHƯƠNG|26|16;KET B5|MS LAN|26|29;PET C2|MS LAN|27|16'.split(';').map(function (x) { return x.split('|'); });
+  var cs = []; T.forEach(function (x, i) {
+    var d = '2026-12-' + x[2], n = +x[3], c = function (k, m, t) { cs.push(C(L.lcAdd(d, k), 40 + i, '8_[LTM] - ' + x[0] + ' [' + m + ']\n' + x[1] + (t || ''))); };
+    c(-7, n - 2); c(0, n, ' - TEST - VY TA'); if (n < 24) { c(3, n + 1); c(10, n + 3); }   /* lớp giữa khoá vẫn học tiếp */
+  });
+  cs.push(C('2026-12-30', 70, '9_SMARTKIDS B9 [6]\nMS LAN'), C('2027-01-06', 70, '9_SMARTKIDS B9 [8]\nMS LAN - TEST'));
+  var y = bcFile('2026-12-25T10:00:00+07:00', cs), V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Văn phòng', pw: 'thu' }, o)); }, han = function () { return V('pnx_list').due.map(function (x) { return x.lop + ' ' + x.han.slice(5); }).sort(); };
+  var dung = function (den) { return T.filter(function (x) { return +x[2] < den; }).map(function (x) { return x[0] + ' ' + L.lcAdd('2026-12-' + x[2], 7).slice(5); }).sort(); };
+  assert.equal(han().length, 13); assert.deepEqual(han(), dung(25)); y.setNow(Date.parse('2026-12-28T10:00:00+07:00')); assert.equal(han().length, 18); assert.deepEqual(han(), dung(28));
+  /* giữa khoá: nộp phiếu lần này, lần test sau vẫn nhắc lại; văn phòng xác nhận đúng phiếu */
+  var g = { gv: 'Ms. Lan', pw: 'thu' }, p = 'PET C2', cua = function () { return y.post(Object.assign({ type: 'login' }, g)).classes.filter(function (c) { return c.lop === p; })[0].ky.map(function (k) { return [k.last, !!k.done, !!k.xn]; }); };
+  assert.deepEqual(cua(), [['2026-12-27', false, false]]); assert(y.post(Object.assign({ type: 'pnx_done', lop: p, last: '2026-12-27' }, g)).ok); assert.deepEqual(cua(), [['2026-12-27', true, false]]); assert(han().join().indexOf(p) < 0);
+  assert.deepEqual(V('pnx_list').wait.map(function (x) { return x.last; }), ['2026-12-27']); assert(V('pnx_confirm', { lop: p, teacher: 'Ms. Lan', last: '2026-12-27' }).ok); assert.deepEqual(cua(), [['2026-12-27', true, true]]);
+  y.g.pnxTab_().appendRow(['SMARTKIDS B9', 'Ms. Lan', '2026-12-10', '2026-12-17', '2026-12-17 09:00', 'Đúng hạn', '2026-12-18 09:00', 'Văn phòng']);
+  y.setNow(Date.parse('2027-01-07T10:00:00+07:00')); assert(han().indexOf('SMARTKIDS B9 01-13') >= 0);
+  assert(V('pnx_nhac', { lop: 'SMARTKIDS B9', teacher: 'Ms. Lan', last: '2027-01-06' }).ok); assert.equal(y.post(Object.assign({ type: 'alerts' }, g)).px.filter(function (x) { return x.k === 'nhac'; })[0].han, '2027-01-13');
+  assert(y.post(Object.assign({ type: 'pnx_done', lop: 'SMARTKIDS B9' }, g)).ok); assert(V('pnx_thieu', { lop: 'SMARTKIDS B9', teacher: 'Ms. Lan', nd: 'Bé Na' }).ok); assert(han().indexOf('SMARTKIDS B9 01-13') >= 0); assert.equal(y.g.pnxAll_().filter(function (x) { return x.lop === 'SMARTKIDS B9'; }).length, 1);
 });
 ok('báo cáo giáo viên: chốt tháng cũ, xem trước tháng 1, chỉ thấy báo cáo của mình', function () {
   var y = bcFile('2027-02-12T09:00:00+07:00', bcC), b = call(y, { type: 'bc' }); assert.equal(bcO(b, 'Ms. Lan')['lop|1'].v, 3); assert(bcO(b, 'Ms. Lan')['lop|2']); var s = y.g.bcTab_('Số liệu tháng', []); assert.equal(s.get(2, 1), '2027-01'); assert.equal(s.getLastRow(), 2);
