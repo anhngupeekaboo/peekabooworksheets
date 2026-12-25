@@ -48,6 +48,11 @@
     var u = new URL(O.url(lopCua(x))); u.searchParams.set('gv', x.gv); u.searchParams.set('kt', '1'); if (x.last) u.searchParams.set('test', String(x.last).slice(0, 10));   /* ngày test: để lấy đúng bài của kỳ đó */
     if (in1) { u.searchParams.set('in', '1'); u.searchParams.set('thang', String(x.done).slice(0, 7)); } return u.href;
   }
+  /* phiếu tháng cũ trên Drive (x.fid, x.tab), xem và in được, không sửa */
+  function linkCu(x) {
+    var u = new URL(O.url({ lop: x.lop, gv: x.gv })); u.searchParams.set('gv', x.gv);
+    [['kt', '1'], ['in', '1'], ['fid', x.fid], ['tab', x.tab], ['thang', x.thang]].forEach(function (a) { u.searchParams.set(a[0], a[1]); }); return u.href;
+  }
   function khung(x, sau) {
     var fr = el('iframe', { src: link(x), title: 'Phiếu nhận xét ' + x.lop }), pic = el('img', { src: IMG + 'pairs.png', alt: '' }), chu = el('p', { role: 'status' }, ['Boo đang mở phiếu…']), er = el('small');
     var o = el('input', { type: 'text', maxlength: '280', placeholder: 'Ví dụ: Bé Na (Thái độ)' }), dien = el('label', { hidden: '' }, ['Cần cô bổ sung gì', o]);
@@ -105,7 +110,7 @@
     var st = el('style', { id: 'pnx-css' }); st.textContent = css; document.head.append(st);
     if (window.parent === window) {   /* trang Văn phòng mở trong Dashboard: Dashboard đã có thanh */
       TB = PKThanh({ vai: 'vp', xem: xem, nhac: function (x) { TB.loi(''); goi({ type: 'pnx_nhac', lop: x.lop, teacher: x.gv, last: x.last }).then(tai).catch(function (e) { TB.loi(loi(e)); }); } });
-      TB.an(); TR = PKTrang({ khung: khung, link: link, goi: goi, tai: tai, loi: loi });
+      TB.an(); TR = PKTrang({ khung: khung, link: link, linkCu: linkCu, goi: goi, tai: tai, loi: loi });
       setInterval(function () { if (!document.hidden) tai(); }, 3e5);
     }
     tai();

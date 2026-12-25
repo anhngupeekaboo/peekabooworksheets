@@ -37,6 +37,7 @@ function el(t, a, kids) {
 /* ---------- tháng ---------- */
 const now = new Date();
 const IN = !!office && Q.get('in') === '1' && parent !== window;   /* bản để in trong trang Phiếu nhận xét (office/pnx-trang.js): chỉ có phiếu, tên các bé và nút in */
+const CU = IN && Q.get('fid') ? { fid: Q.get('fid'), tab: Q.get('tab') || '' } : null;   /* phiếu tháng cũ trên Drive (cột Đã gửi): chỉ xem, in, tải PDF, không lưu gì */
 for (let i = 0; i < (IN ? 7 : 3); i++) {
   const d = new Date(now.getFullYear(), now.getMonth() - i, 1), v = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
   $('thang').append(el('option', { value: v, textContent: IN ? 'Phiếu tháng ' + (d.getMonth() + 1) : d.toLocaleString('en', { month: 'long' }) + ' ' + d.getFullYear() }));
@@ -172,15 +173,28 @@ function driveMsg(dr, asked, fold, cu) {
 /* văn phòng xem phiếu trước khi xác nhận (kt=1, office/pnx.js): mở tháng gần nhất có phiếu, báo bé nào còn thiếu mục nào */
 const KT = !!office && Q.get('kt') === '1' && parent !== window, KTM = [['attendance', 'Chuyên cần'], ['presentation', 'Thuyết trình'], ['behaviour', 'Thái độ'], ['language', 'Khả năng ngôn ngữ'], ['assistance', 'Hướng hỗ trợ']];
 let ktDo = KT, ktCo = false, KTL = [], KTD = 0, KTAB = '';   /* KTL, KTD: lỗi Boo thấy, số chỗ sai dấu câu */
-if (IN) { document.documentElement.classList.add('in'); $('inb').append($('st')); $('ink').options[0].textContent = 'In màu'; $('ink').options[1].textContent = 'Trắng đen'; $('bi').open = true; $('thang').value = Q.get('thang') || ''; if ($('thang').selectedIndex < 0) $('thang').selectedIndex = 0; }
+if (IN) { document.documentElement.classList.add('in'); $('inb').append($('st')); $('ink').options[0].textContent = 'In màu'; $('ink').options[1].textContent = 'Trắng đen'; $('bi').open = true; const t = Q.get('thang') || ''; if (/^\d{4}-\d{2}$/.test(t) && ![...$('thang').options].some((o) => o.value === t)) $('thang').append(el('option', { value: t, textContent: 'Phiếu tháng ' + +t.slice(5) + '/' + t.slice(0, 4) })); $('thang').value = t; if ($('thang').selectedIndex < 0) $('thang').selectedIndex = 0; }
 if (KT) { document.documentElement.classList.add('kt'); document.body.classList.remove('m-drive'); $('dv').hidden = false; }
 function ktBao(co) {
   if (!KT) return;
   const L = D.students.filter((s) => s.name || s.nickname), ten = (s) => s.nickname || s.name.split(' ').slice(-2).join(' ');
   parent.postMessage({ pnxKt: { thang, co: co && L.length > 0, n: L.length, thieu: L.map((s) => ({ ten: ten(s), muc: KTM.filter(([k]) => canMuc(s, k) && !String(s[k] || '').trim()).map((m) => m[1]) })).filter((x) => x.muc.length), loi: KTL, dau: KTD, tab: KTAB } }, location.origin);
 }
+/* phiếu cũ: đúng những gì cô viết trong tab đó, không trộn danh sách lớp, điểm danh, bài online của bây giờ */
+async function moCu() {
+  thang = Q.get('thang') || CU.tab.trim(); $('thang').hidden = true; status('Boo đang mở phiếu cũ…', '');
+  const [tpl, j] = await Promise.all([fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_cu_mo' }, CU)).catch(() => ({ ok: false, error: 'Chưa kết nối được. Bạn bấm lại lớp này nhé.' }))]);
+  TPL = tpl; if (!j.ok) { status(j.error === 'missing name' ? 'Phần này chưa được bật.' : j.error || 'Chưa mở được phiếu này.', 'bad'); return; }
+  D = { common: { class: LOP, teacher: GV, day: '', time: '', topic: '', vocabulary: '', grammar: '', presentation: '' }, students: [], weeks: [] };
+  mergeDrive({ common: j.common, students: j.students, tab: CU.tab }); D.common.class = LOP;
+  D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); }); fillWs(false);
+  if (!D.students.length) D.students.push(newStu());
+  cur = 0; draw(); preview(); inThanh(j.students.length > 0);
+  if ($('cv').hidden) status('Tab ' + CU.tab.trim() + ' chưa có nhận xét nào.', 'bad');
+}
 /* moi: bấm nút lấy phiếu từ Drive. Bản web mới hơn file Drive thì giữ bản web */
 async function load(url, tab, moi, tu) {
+  if (CU) return moCu();
   if (moi) ktDo = KT;
   thang = $('thang').value; status('Loading…');
   const [tpl, j] = await Promise.all([TPL[LEVEL] ? TPL : fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({})), post(Object.assign({ type: 'pnx_load', thang }, url ? { url } : {}, tab ? { tab } : {}, moi ? { moi: 1 } : {}, tu ? { tu } : {}, KT ? { kt: 1 } : {}))]).catch((e) => [null, { ok: false, error: 'Could not reach the server.' }]);
@@ -534,7 +548,7 @@ const baiMau = (c, level) => { const k = tenBai(c.topic); return k ? (TPL[level]
 /* bài có trong lesson plan của cấp độ thì mở trang bài đó; còn lại mở trang nội dung của lớp (noidung/lop.html, lấy từ phiếu đã lưu hoặc file Drive) */
 function contentUrl(c, level, mau) {
   const i = baiMau(c, level); if (i >= 0) return new URL('../noidung/' + level.toLowerCase().replace(/\s+/g, '-') + '/' + (i + 1) + '.html', location.href).href;
-  return mau || !(c.topic || c.vocabulary || c.grammar || c.presentation) ? '' : new URL('../noidung/lop.html?' + new URLSearchParams({ l: LOP, t: thang }), location.href).href;
+  return mau || CU || !(c.topic || c.vocabulary || c.grammar || c.presentation) ? '' : new URL('../noidung/lop.html?' + new URLSearchParams({ l: LOP, t: thang }), location.href).href;
 }
 /* nội dung bài học tự điền, cô không phải nhập: chỉ điền ô còn trống. Trả về true khi có điền thêm */
 async function dienBai() {
@@ -549,7 +563,7 @@ function qrMatrix(url) {
   try { const q = QR(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(); return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, k) => q.isDark(r, k))); } catch (e) { return null; }
 }
 function contentBox(c, level, mau) {
-  const url = contentUrl(c, level, mau); if (!url && !mau) return null;
+  const url = contentUrl(c, level, mau); if (!url && !mau && !(CU && c.topic)) return null;
   const sach = (x) => x.replace(/^[\s\-–*•+#.]+|[\s"“”]+$/g, '').trim(), dai = String(c.topic || '').length > 40;   /* chủ đề dài đã có ở đầu phiếu */
   const vocab = String(c.vocabulary || '').split('\n').map((x) => sach(x.replace(/^\s*\[?DAY\s*[\d\s–-]+\]?:?/i, ''))).filter(Boolean).join(', ');
   const gram = String(c.grammar || '').split('\n').map(sach).filter(Boolean).slice(0, 4).join(' · ');
@@ -574,7 +588,7 @@ function cardData(s, m) {
   return {
     common: { class: m ? c.class : tenLop(c.class), topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
     content: contentBox(c, m ? m.level : LEVEL, m),
-    student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: m ? m.mock : mtCua(s), att: m ? m.att : diemDanh(s), shadowing: sh, presentation: s.presentation, feedback: fb,
+    student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: m ? m.mock : CU ? null : mtCua(s), att: m ? m.att : diemDanh(s), shadowing: sh, presentation: s.presentation, feedback: fb,
       parts: { worksheets: (m ? m.weeks : D.weeks).map((w, i) => ({ label: w.replace(/\s*\(.*\)/, ''), value: s.ws[i] || '' })) } },
   };
 }
