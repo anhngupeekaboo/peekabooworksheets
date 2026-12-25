@@ -527,11 +527,11 @@ function gray(cv) {
 }
 const veBe = async (s) => { const out = []; for (const cv of await pages(s, 2)) out.push(await jpeg($('ink').value ? gray(cv) : cv)); return out; };
 function tai(blob, ten) {
-  const url = URL.createObjectURL(blob), a = el('a', { href: url, download: ten }); document.body.append(a); a.click(); a.remove();
+  const url = URL.createObjectURL(blob), a = el('a', { href: url, download: ten }); a.click(); // không gắn vào trang: văn phòng đã đăng nhập, print-lock.js khỏi hỏi lại mật khẩu
   setTimeout(() => URL.revokeObjectURL(url), 60000); status('✔ Created ' + ten, 'ok');
 }
 async function pdf(list, name) {
-  if (!office || !(await window.PKPrintLock.ask())) return;
+  if (!office) return;
   status('Creating PDF…');
   const out = [];
   for (const s of list) out.push(...await veBe(s));
@@ -539,7 +539,7 @@ async function pdf(list, name) {
 }
 /* cả lớp, mỗi bé một file PDF riêng, gom trong một file .zip */
 async function pdfTach(list, name) {
-  if (!office || !(await window.PKPrintLock.ask())) return;
+  if (!office) return;
   const files = [], co = new Set();
   for (let i = 0; i < list.length; i++) {
     status('Đang tạo phiếu ' + (i + 1) + '/' + list.length + '…'); const s = list[i];
