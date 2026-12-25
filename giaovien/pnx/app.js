@@ -340,10 +340,10 @@ const DDM = ['c', 'c', 'c', 'p', 'c', 'c', 'c', 'c'];
 function mauPhieu(i) {
   const m = MAU[i], nay = new Date(), t = nay.getMonth() + 1, ng = [2, 4, 9, 11, 16, 18, 23, 25].map((d) => d + '/' + t);
   const lv = m.tpl ? m.tpl[0] : '', t0 = m.tpl ? short((TPL[lv] || []).find((x) => x.topic === m.tpl[1])) : m.nd;
-  const c = Object.assign({ class: m.lop || lv, teacher: 'Ms. Peekaboo', day: 'T3 – T5', time: '17:30' }, t0 || {});
+  const c = Object.assign({ class: m.lop || lv, teacher: 'Ms. Peekaboo', day: 'T3 – T5', time: '17:30' }, t0 || {}, m.noi ? { presentation: m.noi } : {});
   const a = m.mock && m.mock.length ? m.mock : null, pt = (x, y) => Math.floor(x / y * 100);
   return { s: { name: 'Học sinh mẫu', nickname: 'Boo', workbook: m.workbook, listening: m.listening, kidsaz: m.kidsaz, video: m.video, presentation: m.presentation, behaviour: m.behaviour, language: m.language, assistance: m.assistance, ws: m.ws },
-    m: { c, level: lv, weeks: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], mock: a && { rows: [['Nghe', a[0], a[1], pt(a[0], a[1])], ['Đọc', a[2], a[3], pt(a[2], a[3])]], tong: Math.floor((pt(a[0], a[1]) + pt(a[2], a[3])) / 2), gy: a[4] },
+    m: { c, noi: !!m.noi, level: lv, weeks: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], mock: a && { rows: [['Nghe', a[0], a[1], pt(a[0], a[1])], ['Đọc', a[2], a[3], pt(a[2], a[3])]], tong: Math.floor((pt(a[0], a[1]) + pt(a[2], a[3])) / 2), gy: a[4] },
       att: { tong: '8/8 buổi', chu: '', days: ng.map((d, n) => ({ d, k: DDM[n], bu: DDM[n] === 'p' ? 13 + '/' + t : '' })) } } };
 }
 function oDd(days) { return el('div', { class: 'ddn' }, days.map((d) => el('div', { class: d.k === 'c' ? 'c' : d.bu ? 'p' : 'v' }, [el('b', { textContent: d.d }), d.k === 'c' ? 'Có mặt' : d.bu ? 'Bù ' + d.bu : 'Vắng']))); }
@@ -485,7 +485,7 @@ function contentBox(c, level, mau) {
   return { url, qr: qrMatrix(url), items: [
     { title: 'Nội dung bài học', icon: 'book', text: (c.topic ? c.topic + ': ' : '') + vocab, url: url + '#vocab' },
     { title: 'Ngữ pháp', icon: 'star', text: gram, url: url + '#grammar' },
-    { title: 'Thuyết trình', icon: 'mic', text: pres ? pres + (url ? ' (có bài mẫu)' : '') : url ? 'Có bài mẫu trong trang chi tiết' : '', url: url + '#presentation' }].map((x) => (url ? x : { ...x, url: '' })) };
+    { title: 'Thuyết trình', icon: 'mic', text: pres ? pres + (url && !(mau && mau.noi) ? ' (có bài mẫu)' : '') : c.topic ? 'Luyện nói theo chủ đề ' + c.topic : '', url: url + '#presentation' }].map((x) => (url ? x : { ...x, url: '' })) };
 }
 /* m: phiếu mẫu { c, level, mock, att, weeks }, không có thì là phiếu của lớp */
 function cardData(s, m) {
