@@ -9,6 +9,7 @@
     db: ['📊 Dashboard', [
       ['Xem nhanh', [
         ['center', 'Xem cả trung tâm', ['Mở **🏠 Tổng quan**.', 'Bấm ô màu để xem chi tiết.']],
+        ['match', 'Lọc theo cô, cấp độ', ['Mở **🏠 Tổng quan**.', 'Chọn **📅 Ngày**, **👩‍🏫 Giáo viên**, **🎓 Cấp độ**.', 'Xem lại tất cả: **✕ Xoá lọc**.']],
         ['mega', 'Xem ai vừa sửa gì', ['Bấm chuông **🔔**.']],
         ['stars', 'Xem điểm mọi lớp', ['Mở **📊 Kết quả**, bấm tên lớp.', 'Tìm một bé: **👧 Tất cả học sinh**.']],
         ['laptop', 'Xem màn hình giáo viên', ['Mở **👩‍🏫 Giáo viên**, bấm tên cô.', 'Chỉ xem, không sửa được.']]
@@ -27,6 +28,9 @@
       ]]
     ]],
     vp: ['🏢 Văn phòng', [
+      ['Xem lớp', [
+        ['match', 'Lọc theo cô, cấp độ', ['Mở **Các lớp**.', 'Chọn **📅 Ngày**, **👩‍🏫 Giáo viên**, **🎓 Cấp độ**.', 'Xem lại tất cả: **✕ Xoá lọc**.']]
+      ]],
       ['Học sinh', [
         ['cute', 'Thêm học sinh mới', ['Mở **👧 Học sinh**, bấm **➕ Thêm học sinh mới**.', 'Chọn lớp, nhập thông tin.', 'Bấm **Thêm học sinh**.']],
         ['write', 'Sửa thông tin', ['Mở **👧 Học sinh**, bấm vào thẻ của bé.', 'Bấm **✏️ Sửa thông tin**, rồi **Lưu**.']],
@@ -52,7 +56,7 @@
         ['laptop', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào Zalo của lớp.']],
         ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn đề.', 'Bấm **📤 Giao bài** hoặc **🖨 In đề**.', 'Xem **📊 Kết quả Placement Test**.']],
         ['tick', 'Nhận điểm Mock test', ['Xem ô **📝 Kết quả Mock test mới**.', 'Bấm **✓ Đã nhận kết quả**.']],
-        ['read', 'Lấy sách, tài liệu', ['Mở **📚 Tài liệu giảng dạy**.', 'Bấm **📂 Mở thư mục**.']]
+        ['read', 'Lấy sách, tài liệu', ['Mở **📚 Tài liệu giảng dạy**.', 'Bấm bìa sách, bấm tên file cần mở.', 'Sách Kids: bấm bìa là mở luôn.']]
       ]],
       ['Lịch và góp ý', [
         ['office', 'Sửa lịch dạy', ['Mở **📅 Lịch dạy**, bấm vào lớp.', 'Sửa rồi **Lưu**, hoặc bấm **OFF**.', 'Lỡ sai: **🕘 Lịch sử**, **↶ Hoàn tác**.']],

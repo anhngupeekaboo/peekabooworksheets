@@ -283,6 +283,6 @@
   }
   window.PKPD = {
     init: function (ep, u, p, o) { EP = ep; U = u; P = p; VP = !!(o && o.vp); css1(); PKC.tag = VP ? tag : null; PKC.dd = VP ? diemDanh : null; if (VP) fetchDay(ngay); },
-    setDay: setDay, onDay: function (f) { subs.push(f); if (DAY[ngay]) f(ngay, DAY[ngay]); }, page: page, box: box, nav: nav, focus: function (id) { opened = id; }, thuDm: thuDm, open: null
+    setDay: setDay, onDay: function (f) { subs.push(f); if (DAY[ngay]) f(ngay, DAY[ngay]); }, page: page, cho: function () { return post({ type: 'pd' }).then(function (j) { return j.rows.filter(function (r) { return r.st === 'cho'; }); }); }, box: box, nav: nav, focus: function (id) { opened = id; }, thuDm: thuDm, open: null
   };
 })();
