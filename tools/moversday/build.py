@@ -1,4 +1,5 @@
 """Dựng các Day "chữa bài về nhà + luyện đề Movers" (Day 3, 6, 9, ...) → kids/<cấp>/day<N>/, cùng khung với Day ôn (tools/onday).
+KEEP1 trong file dữ liệu: các Day đã có bài 1 dựng từ nơi khác (kids/_src/wwkids.py); bài 1 và file PDF giữ nguyên, bài mới đánh số từ 2.
 Dùng: python3 tools/moversday/build.py movers_a [day ...]   (cần edge-tts, ffmpeg khi có lời đọc mới)"""
 import asyncio, copy, hashlib, importlib, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); sys.path.insert(0, HERE)
@@ -36,11 +37,11 @@ def main():
     deep = lambda h: h.replace('../../', '../' * (up + 1))   # khung gốc dành cho trang sâu 2 cấp
     for day, (unit, title, words, parts) in mod.DAYS.items():
         if only and day not in only: continue
-        out = f'kids/{slug}/day{day}'; full = os.path.join(ROOT, out); N = len(parts) + 1; rows = []; pages = []
+        out = f'kids/{slug}/day{day}'; full = os.path.join(ROOT, out); keep = getattr(mod, 'KEEP1', {}).get(day); f = 2 if keep else 1; N = len(parts) + f; rows = [(keep, 'Bảng công thức · 10 câu', 'gram')] if keep else []; pages = []
         cards = [{'a': {'t': w}, 'b': {'t': f'{d} – {vi}'}} for w, d, vi in words]
-        pages.append(deep(P.ww_page(slug, day, 1, N, 'Flashcards', 'flash', cards, len(cards)))); rows.append(('Flashcards', f'{len(cards)} thẻ', 'flash'))
+        pages.append(deep(P.ww_page(slug, day, f, N, 'Flashcards', 'flash', cards, len(cards)))); rows.append(('Flashcards', f'{len(cards)} thẻ', 'flash'))
         jobs = {}
-        for n, (t, tag, boo, note, desc, bs, au) in enumerate(parts, 2):
+        for n, (t, tag, boo, note, desc, bs, au) in enumerate(parts, f + 1):
             for L in au.values(): jobs[code(L)] = L
             def fix(o):
                 if isinstance(o, list): return [fix(x) for x in o]
@@ -50,15 +51,22 @@ def main():
             pages.append(deep(h[:i]).replace(f'{tag} · 0 câu', f'{tag} · {c} câu') + 'G.page(' + json.dumps(fix(copy.deepcopy(bs)), ensure_ascii=False).replace('</', '<\\/') + ');\n' + deep(h[j:])); rows.append((t, f'{note} · {c} câu', boo))
         todo = [(L, p) for k, L in jobs.items() if not os.path.exists(p := os.path.join(ROOT, 'grf', 'nghe', k + '.mp3'))]
         if todo: asyncio.run(speak(todo))
-        if os.path.isdir(full): shutil.rmtree(full)   # thư mục do chính script này sinh
-        for n, h in enumerate(pages, 1):
+        if keep:
+            for n in range(2, 12): shutil.rmtree(f'{full}/bai-{n}', ignore_errors=True)
+            b1 = f'{full}/bai-1/index.html'; h = open(b1, encoding='utf-8').read(); assert keep.split(' · ')[0] in h, day
+            h = h.replace('"next": "../"', '"next": "../bai-2/"'); assert '"next": "../bai-2/"' in h; open(b1, 'w', encoding='utf-8').write(h)
+        elif os.path.isdir(full): shutil.rmtree(full)   # thư mục do chính script này sinh
+        for n, h in enumerate(pages, f):
             os.makedirs(f'{full}/bai-{n}'); open(f'{full}/bai-{n}/index.html', 'w', encoding='utf-8').write(h)
         h = P.hub(slug, day, title, rows).replace('<span class="y26">2026</span>', '').replace('<p>Lộ trình 2026 · giáo trình Prepare</p>', f'<p>Chữa bài về nhà Unit {unit} và luyện dạng đề {"Flyers" if "flyers" in slug else "Movers"}</p>')
+        if keep:
+            h = re.sub(r'<p>Chữa bài về nhà Unit [^<]*</p>', '<p>10 công thức ngữ pháp và luyện dạng đề Movers</p>', h); pdf = f'{slug}-day{day}.pdf'; assert os.path.exists(f'{full}/{pdf}')
+            h = h.replace('▶ Bắt đầu</a></div>', f'▶ Bắt đầu</a><a class="ws-btn" href="{pdf}" download>Download worksheet (PDF)</a></div>')
         h = re.sub(r'(theme/boo/)\w+(\.png" alt=""></div>\n</div></header>)', rf'\g<1>{slug.split("-")[0]}\2', h); h = re.sub(r'(href|src)="\.\./', rf'\1="' + '../' * up, h); assert 'giáo trình Prepare' not in h
-        open(f'{full}/index.html', 'w', encoding='utf-8').write(h); done.append(out); caps[out] = [w for w, _, _ in words if w[0].isupper()]; print(out, [r[1] for r in rows])
+        open(f'{full}/index.html', 'w', encoding='utf-8').write(h); done.append(out); caps[out, f] = [w for w, _, _ in words if w[0].isupper()]; print(out, [r[1] for r in rows])
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *done], capture_output=True, text=True, cwd=ROOT); print(r.stdout[-600:], r.stderr[-800:])
-    for out, W in caps.items():   # apply.py viết thường chữ đầu: trả lại chữ hoa cho Chinese, Mexican...; câu lệnh rút gọn
-        f = os.path.join(ROOT, out, 'bai-1', 'index.html'); h = open(f, encoding='utf-8').read()
+    for (out, n), W in caps.items():   # apply.py viết thường chữ đầu: trả lại chữ hoa cho Chinese, Mexican...; câu lệnh rút gọn
+        f = os.path.join(ROOT, out, f'bai-{n}', 'index.html'); h = open(f, encoding='utf-8').read()
         h = re.sub(r'<div class="rub">.*?</div>', '<div class="rub"><p>Flip the cards and learn the words.</p></div>', h, count=1, flags=re.S)
         for w in W: h = h.replace(f'{{"w": "{w.lower()}"', f'{{"w": "{w}"'); assert f'{{"w": "{w}"' in h, w
         open(f, 'w', encoding='utf-8').write(h)
