@@ -48,6 +48,12 @@ for lv, name, n in [('grf-movers-a', 'GRF Movers A', 3), ('grf-movers-b', 'GRF M
 for i in range(3): DECKS[f'grf-movers-b-24-b{i + 1}'] = (f'GRF Movers B{i + 1} · 24 lessons', 'slide', 'grf-movers-b-24', i * 8 + 1, i * 8 + 8)
 
 
+# Lộ trình KET, PET 2026 (Prepare): Speaking Test buổi 15 và 30
+for lv in ('ket', 'pet'):
+    for x in 'abc':
+        for i, (a, b) in enumerate([(1, 15), (16, 30)], 1): DECKS[f'{lv}-{x}-2026-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i} · 2026', 'slide', f'{lv}-{x}-2026', a, b)
+
+
 # Cấp chưa có ảnh slide, chỉ có video mẫu: mã: (tên, cấp độ, từ Day, tới Day, tiền tố thư mục Day hoặc '')
 VIDEOS = {}
 for x in 'abc':
@@ -99,6 +105,7 @@ def build(videos=None):
 
     def vids(k, lv):
         if k.startswith('grf-movers-b-24-'): return [[x['title'], x['url']] for x in X.speaking24() if x['unit'].lower() == k[-2:]]
+        if '-2026-' in k: return [[x['title'], x['url']] for x in X.speaking26(lv) if x['unit'].lower() == k[-2:]]
         v = [[x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == k.split('-')[-1].upper()] if videos is not None else []
         return sorted(v, key=lambda x: x[0] if re.match('Part|Test', x[0]) else '') or old.get(k, {}).get('v')
     for k, (t, kind, lv, a, b) in DECKS.items():
