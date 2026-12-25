@@ -290,7 +290,7 @@
         var A = TH.moi; ben.textContent = ''; ben.hidden = !A || !A.length; if (ben.hidden) return; var dau = document.querySelector('header .bar1, .bar1'), cao = (dau ? dau.offsetHeight : 0); ben.style.top = cao + 'px'; ben.style.setProperty('--cao', cao + 'px');   /* thanh menu đầu trang luôn dính phía trên */
         var ul = el('ul', {}, A.slice(0, thuN).map(function (x) {
           var h = D.hs.filter(function (k) { return k.ten.trim() === x.ten && k.lop.trim() === x.lop; })[0], nk = nick(x.ten) || bare(x.ten), nay = x.ngay === TH.nay;
-          var w = el(h ? 'button' : 'div', h ? { type: 'button', class: 'pkn-w' } : { class: 'pkn-w', style: 'cursor:default' }, [el('b', {}, [nk]), el('small', {}, [(nk === bare(x.ten) ? '' : bare(x.ten) + ' · ') + lopName(lopOf(x.lop), x.lop)]), el('small', {}, [[x.hd && 'HĐ ' + x.hd, x.nhap && x.nhap + ' nhập'].filter(Boolean).join(' · ')])]);
+          var w = el(h ? 'button' : 'div', h ? { type: 'button', class: 'pkn-w' } : { class: 'pkn-w', style: 'cursor:default' }, [el('b', {}, [nk]), el('small', {}, [(nk === bare(x.ten) ? '' : bare(x.ten) + ' · ') + lopName(lopOf(x.lop), x.lop)]), el('small', {}, [[x.hd && 'HĐ ' + x.hd, x.nhap && x.nhap + ' nhập'].filter(Boolean).join(' · ')]), x.dc ? el('small', { class: 'dc' }, ['📍 ' + x.dc]) : null]);
           if (h) w.onclick = function () { hsCard(h, xong); };
           return el('li', {}, [el('div', { class: 'pkn-dg' }, [el('span', { class: 'pkn-d' + (nay ? ' nay' : '') }, [nay ? 'Hôm nay' : ngan(x.ngay)]), el('b', { class: 'pkn-s' }, ['+' + vnd(x.tien)])]), w]);
         }));
@@ -448,7 +448,7 @@
           if (!nh.value) { nh.focus(); return Promise.resolve({ ok: false, error: 'Chưa chọn người nhập hoá đơn.' }); }
           try { localStorage.setItem(KEY, nh.value); } catch (e) {}
           return api(me({ type: 'hs_pay', nhap: nh.value, nhapTen: PKVP.full(nh.value), tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 })).then(function (j) { if (j && j.ok) {
-            if (TH && TH.moi) { TH.moi.push({ ngay: n.i.value, ten: h.ten.trim(), lop: h.lop.trim(), tien: +t.val(), hd: hd.i.value.trim(), nhap: PKVP.full(nh.value), m: 1 }); TH.moi = TH.moi.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return a[0].ngay < b[0].ngay ? 1 : a[0].ngay > b[0].ngay ? -1 : (b[0].m || 0) - (a[0].m || 0) || (a[0].m ? b[1] - a[1] : a[1] - b[1]); }).map(function (x) { return x[0]; }).slice(0, 30); }
+            if (TH && TH.moi) { TH.moi.push({ ngay: n.i.value, ten: h.ten.trim(), lop: h.lop.trim(), tien: +t.val(), hd: hd.i.value.trim(), nhap: PKVP.full(nh.value), dc: dc.i.value.split(THANG).join('').trim(), m: 1 }); TH.moi = TH.moi.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return a[0].ngay < b[0].ngay ? 1 : a[0].ngay > b[0].ngay ? -1 : (b[0].m || 0) - (a[0].m || 0) || (a[0].m ? b[1] - a[1] : a[1] - b[1]); }).map(function (x) { return x[0]; }).slice(0, 30); }
             PKChi.phu(EP, u, p, 1);
           } return j; });
         }, function (j) { return '✅ Đã ghi thu ' + t.i.value + ' đ. ' + (j.hs.con > 0 ? 'Còn lại ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ.') + (j.note ? ' ⚠️ ' + j.note : ''); }, true);
@@ -855,7 +855,10 @@
     /* ---- Doanh thu (cần mã), Thu - Chi: office/chiphi.js vẽ ---- */
     function dtTab() { PKChi.doanhThu(panel, D, { goi: goiMa }); }
     function goiMa(x) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p, pin: ma }, x)) }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok && x.type === 'chi_save') PKChi.phu(EP, u, p, 1); return j; }); }
-    function chiTab() { PKChi.mount(panel, EP, u, p); }
+    function chiTab() { PKChi.mount(panel, EP, u, p, {
+      hs: function () { return D.hs; }, lop: function (h) { return lopName(lopOf(h.lop), h.lop); }, mo: function (h) { var L = lopOf(h.lop); return !!L && /^not$/i.test(L.tt.trim()); },
+      ky: function (h) { var c = cheOf(h), M = c && h.con > 0 ? planOf(h, c) : null; return M && M.ky ? { tien: M.tien || M.ky.con, chu: 'thu theo tháng, ' + kyText(M) } : null; },
+      cap: function (n) { var h = D.hs.filter(function (x) { return x.row === n.row; })[0]; if (h) Object.keys(n).forEach(function (k) { h[k] = n[k]; }); if (TH) thuLoad(); } }); }
   }
   function cssOnce(id, t) { if (!document.getElementById(id)) { var s = el('style', { id: id }); s.textContent = t; document.head.append(s); } }
   /* bong bóng đỏ trên tab: số bé cần thu học phí */
