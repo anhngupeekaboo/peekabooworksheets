@@ -49,8 +49,9 @@
       ['Kết khoá, phiếu', [
         ['mail', 'Gửi kết khoá: nhóm lớp', ['Mở **📋 Danh sách lớp**, bấm lớp, bấm **📣 Phiếu kết khoá**.', 'Chép tin nhắn, tải ảnh, gửi Zalo.', 'Bấm **✓ Đã gửi nhóm lớp**.']],
         ['hearteyes', 'Gửi kết khoá: phụ huynh', ['Trong **📣 Phiếu kết khoá**, mở **Riêng phụ huynh**.', 'Bấm tên bé cần gửi, chép tin nhắn của bé.', 'Bấm **✓ Đã gửi, sang bé tiếp**.']],
-        ['pairs', 'Xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm**.', 'Bấm **Xem phiếu**.', 'Bấm **Đủ rồi, xác nhận** hoặc **Báo cô sửa phiếu**.']],
-        ['report', 'In phiếu, lộ trình', ['Phiếu: **Report cards** ở ô lớp.', 'Lộ trình: **🎯 Lộ trình của bé**.']]
+        ['pairs', 'Xác nhận phiếu nhận xét', ['Mở **📝 Phiếu nhận xét**.', 'Bấm lớp ở mục **Chờ mình xem**.', 'Bấm **Đủ rồi, xác nhận** hoặc **Báo cô sửa phiếu**.']],
+        ['report', 'In phiếu nhận xét', ['Mở **📝 Phiếu nhận xét**.', 'Bấm lớp ở mục **Cần in**.', 'Bấm **In cả lớp** hoặc **In bé này**.']],
+        ['road', 'In lộ trình', ['Mở **🎯 Lộ trình của bé**.']]
       ]],
       ['Bài tập, đề, tài liệu', [
         ['laptop', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào Zalo của lớp.']],

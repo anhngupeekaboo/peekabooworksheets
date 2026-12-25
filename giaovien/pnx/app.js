@@ -35,9 +35,10 @@ function el(t, a, kids) {
 
 /* ---------- tháng ---------- */
 const now = new Date();
-for (let i = 0; i < 3; i++) {
+const IN = !!office && Q.get('in') === '1' && parent !== window;   /* bản để in trong trang Phiếu nhận xét (office/pnx-trang.js): chỉ có phiếu, tên các bé và nút in */
+for (let i = 0; i < (IN ? 7 : 3); i++) {
   const d = new Date(now.getFullYear(), now.getMonth() - i, 1), v = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-  $('thang').append(el('option', { value: v, textContent: d.toLocaleString('en', { month: 'long' }) + ' ' + d.getFullYear() }));
+  $('thang').append(el('option', { value: v, textContent: IN ? 'Phiếu tháng ' + (d.getMonth() + 1) : d.toLocaleString('en', { month: 'long' }) + ' ' + d.getFullYear() }));
 }
 
 /* ---------- dữ liệu ---------- */
@@ -57,7 +58,7 @@ function fillWs(force) {
   // điền cột Worksheets từ thống kê; ô giáo viên đã sửa tay thì giữ (trừ khi bấm cập nhật lại)
   const seen = new Set(D.students.map((s) => vnKey(s.name)));
   Object.values(WS.students).forEach((x) => { if (!seen.has(vnKey(x.name))) { D.students.push(newStu(x.name, x.nick)); seen.add(vnKey(x.name)); } });
-  D.weeks = WS.weeks.length ? WS.weeks : D.weeks || ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+  D.weeks = WS.weeks.length ? WS.weeks : D.weeks && D.weeks.length ? D.weeks : ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
   D.students.forEach((s) => {
     const x = WS.students[vnKey(s.name)];
     if (!s.nickname && x && x.nick) s.nickname = x.nick;
@@ -162,6 +163,7 @@ function driveMsg(dr, asked, fold, cu) {
 /* văn phòng xem phiếu trước khi xác nhận (kt=1, office/pnx.js): mở tháng gần nhất có phiếu, báo bé nào còn thiếu mục nào */
 const KT = !!office && Q.get('kt') === '1' && parent !== window, KTM = [['attendance', 'Chuyên cần'], ['presentation', 'Thuyết trình'], ['behaviour', 'Thái độ'], ['language', 'Khả năng ngôn ngữ'], ['assistance', 'Hướng hỗ trợ']];
 let ktDo = KT, ktCo = false, KTL = [], KTD = 0;   /* KTL, KTD: lỗi Boo thấy, số chỗ sai dấu câu */
+if (IN) { document.documentElement.classList.add('in'); $('inb').append($('st')); $('ink').options[0].textContent = 'In màu'; $('ink').options[1].textContent = 'Trắng đen'; $('bi').open = true; $('thang').value = Q.get('thang') || ''; if ($('thang').selectedIndex < 0) $('thang').selectedIndex = 0; }
 if (KT) { document.documentElement.classList.add('kt'); document.body.classList.remove('m-drive'); $('dv').hidden = false; }
 function ktBao(co) {
   if (!KT) return;
@@ -202,7 +204,7 @@ async function load(url, tab, moi, tu) {
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false); fillDd(); D.students.forEach(fillVid);
   if (!D.students.length) D.students.push(newStu());
-  cur = 0; MO = {}; CHEP = LUI = null; dirty = dirty || !j.saved; draw(); preview(); ktCo = coPhieu; ktBao(coPhieu); if (BOO) BOO.ngay();
+  cur = 0; MO = {}; CHEP = LUI = null; dirty = dirty || !j.saved; draw(); preview(); ktCo = coPhieu; ktBao(coPhieu); if (BOO) BOO.ngay(); if (IN) inThanh(coPhieu);
   if (layDr && !tab && (moi || (url && !office))) return save();
 }
 
@@ -528,11 +530,11 @@ function gray(cv) {
 const veBe = async (s) => { const out = []; for (const cv of await pages(s, 2)) out.push(await jpeg($('ink').value ? gray(cv) : cv)); return out; };
 function tai(blob, ten) {
   const url = URL.createObjectURL(blob), a = el('a', { href: url, download: ten }); a.click(); // không gắn vào trang: văn phòng đã đăng nhập, print-lock.js khỏi hỏi lại mật khẩu
-  setTimeout(() => URL.revokeObjectURL(url), 60000); status('✔ Created ' + ten, 'ok');
+  setTimeout(() => URL.revokeObjectURL(url), 60000); status((IN ? '✔ Đã tải ' : '✔ Created ') + ten, 'ok');
 }
 async function pdf(list, name) {
   if (!office) return;
-  status('Creating PDF…');
+  status(IN ? 'Đang tạo PDF…' : 'Creating PDF…');
   const out = [];
   for (const s of list) out.push(...await veBe(s));
   tai(new Blob([makePdf(out, 'Peekaboo Report Card ' + LOP)], { type: 'application/pdf' }), name + '.pdf');
@@ -549,13 +551,31 @@ async function pdfTach(list, name) {
   tai(makeZip(files), name + '.zip');
 }
 const safe = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'D').replace(/[^\w-]+/g, '_');
+/* ---------- in thẳng ra máy in: vẽ các phiếu vào một khung ẩn, mỗi bé một trang A4 ---------- */
+async function inGiay(list, ca) {
+  status('Đang chuẩn bị ' + list.length + ' phiếu để in…');
+  const f = el('iframe', { title: 'Bản in', style: 'position:fixed;left:-9999px;top:0;width:794px;height:1123px;border:0' }); document.body.append(f);
+  const d = f.contentDocument, W = f.contentWindow; d.title = LOP + ' ' + thang;
+  d.head.append(Object.assign(d.createElement('style'), { textContent: '@page{size:A4 portrait;margin:0}html,body{margin:0}img{display:block;width:210mm;height:296.8mm;break-after:page}img:last-child{break-after:auto}' }));
+  for (const s of list) for (const cv of await pages(s, 2)) { const i = d.createElement('img'); i.src = ($('ink').value ? gray(cv) : cv).toDataURL('image/jpeg', 0.92); d.body.append(i); await i.decode().catch(() => {}); }
+  W.addEventListener('afterprint', () => { status(''); if (ca) parent.postMessage({ pnxIn: 1 }, location.origin); setTimeout(() => f.remove(), 1000); }, { once: true });
+  status('Đang mở hộp thoại in…'); W.focus(); W.print();
+}
+/* thanh in: màu, tháng, tải PDF, in cả lớp; hàng tên các bé, in riêng bé đang xem */
+function inThanh(co) {
+  dirty = sua = false; status(co ? '' : 'Tháng này chưa có phiếu nào được lưu. Bạn chọn tháng khác nhé.', 'bad'); $('cv').hidden = !co;
+  const n = D.students.length, nut = (t, c, f) => { const b = el('button', { type: 'button', class: c, textContent: t, on: { click: async () => { const L = $('inb').querySelectorAll('button'); L.forEach((x) => { x.disabled = true; }); try { await f(); } catch (e) { status('Chưa làm được, bạn thử lại nhé.', 'bad'); } finally { L.forEach((x) => { x.disabled = false; }); } } } }); return b; }, ten = LOP + '_' + thang;
+  const be = el('div', { class: 'inb-t', role: 'group', 'aria-label': 'Chọn bé' }, D.students.map((s, i) => el('button', { type: 'button', textContent: tenBe(s, i), 'aria-pressed': String(i === cur), on: { click: (e) => { cur = i; preview(); be.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.target))); $('cv').scrollIntoView({ block: 'nearest' }); } } })));
+  $('inb').replaceChildren(el('div', {}, [$('thang'), $('ink'), ...(co ? [nut('PDF cả lớp', '', () => pdf(D.students, safe(ten + '_ca-lop'))), nut('PDF từng bé', '', () => pdfTach(D.students, safe(ten + '_tung-be'))), nut('In cả lớp (' + n + ' bé)', 'c', () => inGiay(D.students, true))] : [])]),
+    ...(co ? [el('div', {}, [be, nut('In bé này', '', () => inGiay([D.students[cur]], false))])] : []), $('st'));
+}
 $('pdf1').addEventListener('click', () => { const s = D.students[cur]; pdf([s], safe(LOP + '_' + thang + '_' + (s.nickname || s.name || 'be'))); });
 $('pdftach').addEventListener('click', async () => { const b = $('pdftach'); b.disabled = true; try { await pdfTach(D.students, safe(LOP + '_' + thang + '_tung-be')); } catch (e) { status('Chưa tạo được file, bạn thử lại nhé.', 'bad'); } finally { b.disabled = false; } });
 $('pdfall').addEventListener('click', () => pdf(D.students, safe(LOP + '_' + thang + '_ca-lop')));
 
 /* Boo soi lỗi và gợi ý câu (boo.js): giáo viên lúc viết, văn phòng lúc xem phiếu */
 /* tải riêng: máy quá cũ không chạy được Boo thì phiếu vẫn mở và lưu bình thường */
-import('./boo.js?v=4').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
+if (!IN) import('./boo.js?v=4').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
   chon: (i) => { if (cur !== i) chon(i); }, mo: (k) => { if (k === 'attendance' && !MO.dd) { MO.dd = true; draw(); } }, dem: (n) => { $('loi').textContent = n ? 'Kiểm tra lỗi (' + n + ')' : 'Kiểm tra lỗi'; $('loi').classList.toggle('co', !!n); }, ve: () => { draw(); preview(); }, touch, cao: () => document.querySelectorAll('#form textarea').forEach(cao), luu: save, chuaLuu: () => sua, web: () => { if (!KT && MODE === 'drive') setMode('web'); },
   bao: KT ? (l, d) => { KTL = l; KTD = d; ktBao(ktCo); } : null }); if (D) { draw(); BOO.ngay(); } }).catch(() => {});
 if (window.PKMT) { PKMT.init(EP, cred[0], cred[1], { vp: !!office }); PKMT.khi(() => { if (D) { draw(); preview(); } }); }
