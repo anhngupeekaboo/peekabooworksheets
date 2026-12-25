@@ -1772,7 +1772,7 @@ function chiDoc_(ss, fin, role) {
   var tat = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_), A = tat.filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
   if (role !== 'admin') A.forEach(function (x) { x.thieu = x.tien ? 0 : 1; delete x.tien; });
   return { ok: true, role: role, fin: fin, nay: nay, tu: from, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
-    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined,
+    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
     vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
 }
 /* lương, thưởng cho sổ Thu - Chi của Dashboard khi chưa nhập mã: mỗi đợt trả gộp thành một dòng, không có tên người và không có số tiền (cô dặn ẩn).
@@ -1892,6 +1892,54 @@ function phuGhi_(book, ten, cot, rows, dang) {
   if (cu > can) sh.getRange(can + 1, 1, cu - can, w).clearContent();
 }
 function phuLoi_(e) { console.error(e); return 'Chưa ghi được vào file phụ. Kiểm tra tài khoản chạy Apps Script có quyền sửa file đó.'; }
+/* ===== 👛 Lương thật trả: tự chép từ file "[PEEKABOO] BẢNG LƯƠNG" (kế toán làm, web chỉ đọc) sang tab KHOAN CHI =====
+   Mỗi tháng một tab "12.26"; lấy cột Họ và tên và cột Thực nhận, ngày chi là mùng 10 tháng sau, tới ngày đó mới chép.
+   Người đã có dòng lương trong tháng trả thì không chép nữa. Script Properties LUONG_CHEP nhớ ai đã chép, số bao nhiêu:
+   dòng cô đã xoá thì không tự hiện lại; file lương đổi số thì dòng tự chép đổi theo, trừ khi dòng đó đã được sửa tay.
+   Trên GitHub để BLUONG_DAU = null như PHU_DAU. */
+var BLUONG_DAU = null, BLUONG_NHAP = 'Tự chép từ BẢNG LƯƠNG', BLUONG_NOTE = 'CÔNG TY GIÁO DỤC PEEKABOO CHUYỂN TIỀN';
+function bangLuongId_() { var P = PropertiesService.getScriptProperties(), id = P.getProperty('FILE_LUONG'); if (BLUONG_DAU && id !== BLUONG_DAU) { P.setProperty('FILE_LUONG', BLUONG_DAU); id = BLUONG_DAU; } return id; }
+/* [{ ten, tien }]; tổng từng người phải khớp dòng TỔNG của file, không khớp thì báo lỗi chứ không chép */
+function bangLuongDoc_(sh) {
+  var rows = sh.getRange(1, 1, Math.min(sh.getLastRow(), 200), sh.getLastColumn()).getDisplayValues(), cT = -1, cN = -1, tong = null, o = [];
+  rows.forEach(function (r) {
+    if (cT < 0 || cN < 0) { r.forEach(function (x, i) { x = chiFold_(x); if (cT < 0 && x === 'ho va ten') cT = i; if (cN < 0 && x === 'thuc nhan') cN = i; }); return; }
+    var ten = r[cT].replace(/\s+/g, ' ').trim(), tien = money_(r[cN].trim().replace(/,\d+$/, '')); if (tong != null || !ten) return;
+    if (/^tong\b/.test(chiFold_(ten))) tong = tien; else if (/^\d+$/.test(r[0].trim()) && tien > 0) o.push({ ten: ten, tien: tien });
+  });
+  if (!o.length || tong == null) throw new Error('Không đọc được tab ' + sh.getName() + ' của file BẢNG LƯƠNG.');
+  if (Math.abs(o.reduce(function (a, x) { return a + x.tien; }, 0) - tong) > o.length) throw new Error('Tab ' + sh.getName() + ' của file BẢNG LƯƠNG: cộng từng người không khớp dòng TỔNG.');
+  return o;
+}
+/* gọi khi đang giữ khoá ghi; xem lương của hai tháng gần nhất. Lỗi thì ghi lại để Dashboard báo, không làm hỏng việc khác */
+function luongChep_(ss) {
+  var P = PropertiesService.getScriptProperties(), id = bangLuongId_(), cache = CacheService.getScriptCache(), sh = ss.getSheetByName(CHI_TAB); if (!id || !sh || cache.get('lgchep')) return 0;
+  try {
+    var nay = ymd_(new Date()), y = +nay.slice(0, 4), m = +nay.slice(5, 7), cu = JSON.parse(P.getProperty('LUONG_CHEP') || '{}'), nho = {}, them = 0, thieu = '', book = null, p2 = function (n) { return ('0' + n).slice(-2); };
+    [2, 1].forEach(function (lui) {
+      var t = y * 12 + m - 1 - lui, ty = Math.floor(t / 12), tm = t % 12 + 1, k = ty + '-' + p2(tm), tra = Math.floor((t + 1) / 12) + '-' + p2((t + 1) % 12 + 1), ngay = tra + '-10';
+      if (ngay > nay) return;
+      var da = nho[k] = cu[k] || {}; book = book || SpreadsheetApp.openById(id);
+      var tab = book.getSheets().filter(function (x) { var q = x.getName().match(/^\s*(\d{1,2})\s*[.\/]\s*(\d{2}|\d{4})\s*$/); return q && +q[1] === tm && +q[2] % 100 === ty % 100; })[0];
+      if (!tab) { thieu = 'File BẢNG LƯƠNG chưa có tab ' + tm + '.' + ty % 100 + '.'; return; }
+      var rows = rowsOf_(ss, CHI_TAB, 7, 2), L = rows.map(chiRow_).filter(function (x) { return x.nhom === CHI_LUONG && x.ngay.slice(0, 7) === tra; }), moi = [];
+      if (L.some(function (x) { return new RegExp('\\bluong thang 0?' + tm + '\\b').test(chiFold_(x.nd)); })) return;   /* tháng này đã ghi tay kiểu "LUONG THANG 12 ..." */
+      bangLuongDoc_(tab).forEach(function (x) {
+        var key = chiFold_(x.ten), co = L.filter(function (l) { return chiFold_(l.nd) === key; })[0];
+        if (co) { if (!(key in da)) da[key] = 0; else if (da[key] && da[key] !== x.tien && co.tien === da[key] && co.nhap === BLUONG_NHAP) { sh.getRange(co.row, 3).setValue(x.tien); da[key] = x.tien; } }
+        else if (!(key in da)) { moi.push([day_(ngay), x.ten, x.tien, '', BLUONG_NOTE, CHI_LUONG, BLUONG_NHAP]); da[key] = x.tien; }
+      });
+      if (!moi.length) return;
+      var at = lastFilled_(rows, [0, 1, 2, 3, 4, 5, 6]) + 1, n = moi.length; if (at + n - 1 > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), n + 100);
+      if (!sh.getRange(1, 6).getDisplayValue()) sh.getRange(1, 6, 1, 2).setValues([['Nhóm', 'Người nhập']]);
+      if (at > 2) sh.getRange(at - 1, 1, 1, 7).copyTo(sh.getRange(at, 1, n, 7), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+      sh.getRange(at, 1, n, 1).setNumberFormat('d/m/yyyy'); sh.getRange(at, 3, n, 1).setNumberFormat('#,##0 "đ"');
+      sh.getRange(at, 1, n, 7).setValues(moi); them += n; P.setProperty('LUONG_CHEP', JSON.stringify(Object.assign({}, cu, nho)));
+    });
+    SpreadsheetApp.flush(); P.setProperty('LUONG_CHEP', JSON.stringify(nho)); if (thieu) P.setProperty('LUONG_LOI', thieu); else P.deleteProperty('LUONG_LOI');
+    cache.put('lgchep', '1', 600); return them;
+  } catch (e) { console.error(e); P.setProperty('LUONG_LOI', /BẢNG LƯƠNG/.test(e.message) ? e.message : 'Chưa đọc được file BẢNG LƯƠNG. Kiểm tra file còn chia sẻ cho tài khoản của trung tâm.'); return 0; }
+}
 /* web gọi ngầm sau khi thu tiền, ghi khoản chi, hoặc mở trang; 10 phút một lần, trừ khi force */
 function phu_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
@@ -1899,7 +1947,8 @@ function phu_(d) {
   if (!d.force && cache.get('phu')) return { ok: true, luc: P.getProperty('PHU_LUC') || '' };
   var lock = LockService.getScriptLock(); if (!lock.tryLock(3000)) return { ok: false, error: 'Đang có người ghi, thử lại sau ít giây.' };
   try {
-    var ss = SpreadsheetApp.openById(DSHS_ID), book = SpreadsheetApp.openById(id), dc = {}, vn = 'd/m/yyyy', dong = '#,##0 "đ"', ngay = function (y, goc) { return day_(y) || phuChu_(goc); };
+    var ss = SpreadsheetApp.openById(DSHS_ID); luongChep_(ss);
+    var book = SpreadsheetApp.openById(id), dc = {}, vn = 'd/m/yyyy', dong = '#,##0 "đ"', ngay = function (y, goc) { return day_(y) || phuChu_(goc); };
     rowsOf_(ss, 'DS HS', 22, 2).forEach(function (r) { if (r[2].trim() && r[21].trim()) dc[r[2].trim()] = r[21]; });
     var thu = rowsOf_(ss, 'KHOAN THU', 8, 2).filter(function (r) { return r[2].trim() || money_(r[5]); }).map(function (r) { return [ngay(dmy_(r[0]), r[0]), phuChu_(r[2]), phuChu_(dsLop_(r[3])), phuChu_(r[7].trim() || dc[r[2].trim()]), money_(r[4]), money_(r[5]), phuChu_(r[6]), phuChu_(r[1])]; });
     var chi = rowsOf_(ss, CHI_TAB, 7, 2).map(function (r, i) { return { goc: r[0], x: chiRow_(r, i) }; }).filter(function (o) { return o.x.nd || o.x.tien; }).map(function (o) { var x = o.x; return [ngay(x.ngay, o.goc), phuChu_(x.nd), x.tien, x.nhom, phuChu_(x.nguoi), phuChu_(x.note), phuChu_(x.nhap)]; });
