@@ -826,6 +826,7 @@ function doPost(e) {
   if (d.type === 'chi') return json_(chi_(d));
   if (d.type === 'chi_save') return json_(chiSave_(d));
   if (d.type === 'thu_save') return json_(thuSave_(d));
+  if (d.type === 'thu_be') return json_(thuBe_(d));
   if (d.type === 'hs_card') return json_(hsCard_(d));
   if (d.type === 'hs_move') return json_(hsMove_(d));
   if (d.type === 'hs_off') return json_(hsOff_(d));
@@ -1787,7 +1788,7 @@ function chiDoc_(ss, fin, role) {
   var tat = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_), A = tat.filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
   if (role !== 'admin') A.forEach(function (x) { x.thieu = x.tien ? 0 : 1; delete x.tien; });
   return { ok: true, role: role, fin: fin, nay: nay, tu: from, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
-    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
+    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), ao: AO, thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
     vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
 }
 /* lương, thưởng cho sổ Thu - Chi của Dashboard khi chưa nhập mã: mỗi đợt trả gộp thành một dòng, không có tên người và không có số tiền (cô dặn ẩn).
@@ -1856,8 +1857,8 @@ function dcMap_(ss) { var m = {}; rowsOf_(ss, 'DS HS', 22, 2).forEach(function (
 function dcThu_(h, ten, map) { h = String(h || '').split('(thu theo tháng)').join('').trim(); return laDc_(h) ? { dc: h, note: '' } : { dc: map[ten] || '', note: h }; }
 function thuDs_(ss, from, nay) {
   var map = dcMap_(ss);
-  var rows = thuRows_(ss), sh = ss.getSheetByName('KHOAN THU'), wc = rows.length ? thuWho_(sh, false) : 0, who = wc ? sh.getRange(2, wc, rows.length, 1).getDisplayValues() : [];
-  return rows.map(function (r, i) { var x = thuRow_(r, i); x.nhap = who[i] ? who[i][0].trim() : ''; if (!x.khac) { var c = dcThu_(r[7], x.nd, map); x.dc = c.dc; x.note = c.note; } return x; }).filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay && (x.nd || x.tien); });
+  var rows = thuRows_(ss), sh = ss.getSheetByName('KHOAN THU'), wc = rows.length ? thuWho_(sh, false) : 0, who = wc ? sh.getRange(2, wc, rows.length, 1).getDisplayValues() : [], cc = rows.length ? thuCot_(sh, THU_CACH, false) : 0, cach = cc ? sh.getRange(2, cc, rows.length, 1).getDisplayValues() : [];
+  return rows.map(function (r, i) { var x = thuRow_(r, i); x.nhap = who[i] ? who[i][0].trim() : ''; if (!x.khac) { var c = dcThu_(r[7], x.nd, map); x.dc = c.dc; x.note = c.note; x.cach = cach[i] ? cach[i][0].trim() : ''; } return x; }).filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay && (x.nd || x.tien); });
 }
 /* viec: them | sua | xoa, chỉ cho khoản thu khác; dòng phải còn đúng như lúc người dùng nhìn thấy (d.cu) */
 function thuSave_(d) {
@@ -1881,7 +1882,7 @@ function thuSave_(d) {
       if (!d.force) {
         var hoi = [];
         if (viec === 'them' && rows.some(function (r, i) { var x = thuRow_(r, i); return x.khac && x.ngay === m.ngay && x.tien === tien && chiFold_(x.nd) === chiFold_(nd); })) hoi.push('Ngày này đã có khoản "' + nd + '" ' + vnd_(tien) + ' rồi.');
-        if (hd && rows.some(function (r, i) { return r[6].trim() === hd && i + 2 !== at; })) hoi.push('Số HĐ ' + hd + ' đã dùng rồi.');
+        if (hd && rows.some(function (r, i) { return r[6].trim() === hd && i + 2 !== at; }) && !(cu && cu.hd === hd)) hoi.push('Số HĐ ' + hd + ' đã dùng rồi.');
         if (hoi.length) return { ok: false, ask: hoi.join(' ') + ' Vẫn ghi?' };
       }
       if (viec === 'them') {
@@ -1895,6 +1896,59 @@ function thuSave_(d) {
     chiLog_(d, ng.ten, { them: 'Thêm thu', sua: 'Sửa thu', xoa: 'Xoá thu' }[viec], 'KHOAN THU ' + at, cu, sau);
     SpreadsheetApp.flush(); return chiDoc_(ss, q.fin, CENTER_ROLES[clean_(d.gv, 60)]);
   } finally { lock.releaseLock(); }
+}
+
+/* thu_be: ghi khoản thu của một bé có trong DS HS, một lần được nhiều món (d.mon), mỗi món một dòng KHOAN THU, các dòng chung ngày, số HĐ, người nộp:
+   { k: 'hp', tien } học phí: ghi như hs_pay nên "Đã thu" của bé tự cộng;
+   { k: 'ao', gia, sz: [{ s, n }] } áo đồng phục; { k: 'khac', nhom, nd, tien } khoản khác: hai loại này ghi như thu_save, không trừ vào học phí.
+   Kiểm tra đủ mọi món rồi mới ghi. Cách nhận của học phí nằm ở cột "Cách nhận", cạnh cột "Người nhập". */
+var AO = { gia: 120000, size: ['4', '6', '8', '10', '12', '14', '16', '18', '20'] }, THU_CACH = 'Cách nhận';
+function thuBe_(d) {
+  var q = chiQuyen_(d); if (q.loi) return q.loi;
+  var r = hsWrite_(d, 'Thu tiền', function (sh, row, old) {
+    var ss = sh.getParent(), ngay = day_(d.ngay), hd = String(d.hd == null ? '' : d.hd).trim(), nguoi = clean_(d.nguoi, 80).trim(), dc = clean_(d.dc, 120).trim(), cach = clean_(d.cach, 20).trim(), ten = old.ten.trim(), lop = old.lop.trim(), mon = Array.isArray(d.mon) ? d.mon : [];
+    if (!ngay || d.ngay < '2025-01-01' || d.ngay > ymd_(new Date())) return { error: 'Ngày thu chưa đúng.' };
+    if (hd && !/^\d{1,6}$/.test(hd)) return { error: 'Số hoá đơn chỉ gồm chữ số.' };
+    if (!mon.length || mon.length > 6) return { error: 'Chưa chọn nội dung thu.' };
+    var ghi = [], loi = '', hp = 0, note = [cach, dsLop_(lop), dc ? '📍 ' + dc : ''].filter(Boolean).join(' · ');
+    mon.forEach(function (m) {
+      m = m || {}; var tien = amount_(m.tien), nd = '', nhom = m.nhom;
+      if (m.k === 'hp') {
+        if (hp) { loi = 'Học phí chỉ ghi được một lần trong một phiếu.'; return; }
+        if (!(tien > 0) || tien > 50000000) { loi = 'Số tiền học phí chưa đúng.'; return; }
+        hp = tien; ghi.push([ngay, nguoi, sh.getRange(row, 3).getValue(), sh.getRange(row, 8).getValue(), Math.max(0, old.con), tien, hd ? +hd : '', (dc + (cheMap_()[old.ten + '|' + old.lop] ? ' (thu theo tháng)' : '')).trim()]); return;
+      }
+      if (m.k === 'ao') {
+        var gia = amount_(m.gia), n = 0, sz = Array.isArray(m.sz) ? m.sz : []; nhom = 'Đồng phục';
+        if (!(gia > 0) || gia > 5000000 || !sz.length || sz.length > 6 || sz.some(function (x) { return !x || !/^[0-9A-Z]{1,4}$/.test(String(x.s)) || !/^[1-9]\d?$/.test(String(x.n)); })) { loi = 'Size, số lượng hoặc giá áo chưa đúng.'; return; }
+        sz.forEach(function (x) { n += +x.n; }); tien = n * gia; nd = 'Áo đồng phục ' + sz.map(function (x) { return 'size ' + x.s + ' × ' + x.n; }).join(', ');
+      } else nd = clean_(m.nd, 80).trim();
+      if (!THU_NHOM.some(function (g) { return g.ten === nhom; })) { loi = 'Chưa chọn nhóm thu.'; return; }
+      if (!nd) { loi = 'Chưa ghi nội dung thu.'; return; }
+      if (!(tien > 0)) { loi = 'Số tiền của ' + nd + ' chưa đúng.'; return; }
+      ghi.push([ngay, nguoi, nd + ' · ' + ten, THU_KHAC + nhom, tien, tien, hd ? +hd : '', note]);
+    });
+    if (loi) return { error: loi };
+    var th = ss.getSheetByName('KHOAN THU'), rows = thuRows_(ss);
+    if (!d.force) {
+      var hoi = [];
+      ghi.forEach(function (g) { if (rows.some(function (r) { return chiFold_(r[2]) === chiFold_(g[2]) && r[3].trim() === String(g[3]).trim() && money_(r[5]) === g[5] && dmy_(r[0]) === d.ngay; })) hoi.push('Ngày này đã có khoản ' + (String(g[3]).indexOf(THU_KHAC) ? 'học phí' : '"' + g[2] + '"') + ' ' + vnd_(g[5]) + ' rồi.'); });
+      if (hd && rows.some(function (r) { return r[6].trim() === hd; })) hoi.push('Số HĐ ' + hd + ' đã dùng rồi.');
+      if (hp > Math.max(0, old.con)) hoi.push('Học phí nhiều hơn số còn lại (' + vnd_(Math.max(0, old.con)) + ').');
+      if (hoi.length) return { ask: hoi.join(' ') + ' Vẫn ghi?' };
+    }
+    var who = nguoiSua_(d, ss).ten, at = lastFilled_(rows, [0, 1, 2, 3, 4, 5, 6, 7]) + 1, n = ghi.length;
+    if (at + n - 1 > th.getMaxRows()) th.insertRowsAfter(th.getMaxRows(), 100);
+    if (at > 2) for (var i = 0; i < n; i++) th.getRange(at - 1, 1, 1, 8).copyTo(th.getRange(at + i, 1, 1, 8), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+    th.getRange(at, 1, n, 8).setValues(ghi);
+    th.getRange(at, thuWho_(th, true), n, 1).setValues(ghi.map(function () { return [who]; }));
+    if (cach) th.getRange(at, thuCot_(th, THU_CACH, true), n, 1).setValues(ghi.map(function () { return [cach]; }));
+    ghi.forEach(function (g, i) { if (String(g[3]).indexOf(THU_KHAC) === 0) chiLog_(d, who, 'Thêm thu', 'KHOAN THU ' + (at + i), null, { ngay: d.ngay, nd: g[2], tien: g[5], nguoi: nguoi, note: g[7], nhom: g[3].slice(THU_KHAC.length) }); });
+    var hand = hp ? daThu_(sh, row) : false;
+    return { from: '', to: ghi.map(function (g) { return (String(g[3]).indexOf(THU_KHAC) ? 'học phí' : g[2].split(' · ')[0]) + ' ' + vnd_(g[5]); }).join(', ') + (hd ? ' · HĐ ' + hd : '') + ' · KHOAN THU dòng ' + at + (n > 1 ? '–' + (at + n - 1) : '') + ' · ' + who + ' nhập', note: hand ? 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự cộng.' : '' };
+  });
+  if (!r.ok) return r;
+  var o = chiDoc_(SpreadsheetApp.openById(DSHS_ID), q.fin, CENTER_ROLES[clean_(d.gv, 60)]); o.hs = r.hs; o.luuY = r.note; return o;
 }
 
 /* ===== 📄 File phụ: bản sao khoản thu, khoản chi, bảng lương sang một Google Sheets riêng của trung tâm =====
@@ -2129,12 +2183,13 @@ function feeFormula_(row) {
 }
 /* cột "Người nhập" của KHOAN THU: tìm theo tiêu đề; chưa có thì tạo từ cột P trở đi (I–O là ô tìm tên và công thức có sẵn) */
 var THU_WHO = 'Người nhập';
-function thuWho_(sh, make) {
-  var h = sh.getRange(1, 9, 1, 18).getDisplayValues()[0], i = h.map(function (x) { return x.trim(); }).indexOf(THU_WHO);
+function thuWho_(sh, make) { return thuCot_(sh, THU_WHO, make); }
+function thuCot_(sh, ten, make) {
+  var h = sh.getRange(1, 9, 1, 18).getDisplayValues()[0], i = h.map(function (x) { return x.trim(); }).indexOf(ten);
   if (i >= 0) return i + 9;
   if (!make) return 0;
   for (i = 7; i < h.length && h[i].trim(); i++);
-  sh.getRange(1, i + 9).setValue(THU_WHO); return i + 9;
+  sh.getRange(1, i + 9).setValue(ten); return i + 9;
 }
 function thuRows_(ss) { return rowsOf_(ss, 'KHOAN THU', 8, 2); }
 function feeOf_(ss, ten) {
@@ -2151,6 +2206,13 @@ function lastFilled_(rows, cols) { for (var i = rows.length - 1; i >= 0; i--) if
 function amount_(v) { return /^\d{1,9}$/.test(String(v == null ? '' : v).trim()) ? +v : NaN; }
 function day_(s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
 function vnd_(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.') + ' đ'; }
+/* đặt công thức Đã thu, Còn lại cho dòng của bé nếu đang trống; trả true khi Đã thu là số gõ tay */
+function daThu_(sh, row) {
+  var N = sh.getRange(row, 14), O = sh.getRange(row, 15), F = feeFormula_(row), hand = !N.getFormula() && String(N.getValue()) !== '';
+  if (!N.getFormula() && !hand) N.setFormula(F[14]);
+  if (!O.getFormula() && String(O.getValue()) === '') O.setFormula(F[15]);
+  return hand;
+}
 function hsPay_(d) {
   return hsWrite_(d, 'Thu tiền', function (sh, row, old) {
     var tien = amount_(d.tien), ngay = day_(d.ngay), hd = String(d.hd == null ? '' : d.hd).trim(), lop = old.lop.trim();
@@ -2174,9 +2236,7 @@ function hsPay_(d) {
     if (at > 2) th.getRange(at - 1, 1, 1, 8).copyTo(th.getRange(at, 1, 1, 8), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
     th.getRange(at, 1, 1, 8).setValues([[ngay, clean_(d.nguoi, 80), sh.getRange(row, 3).getValue(), sh.getRange(row, 8).getValue(), Math.max(0, old.con), tien, hd ? +hd : '', clean_(d.dc, 200)]]);
     th.getRange(at, thuWho_(th, true)).setValue(nhapTen);
-    var N = sh.getRange(row, 14), O = sh.getRange(row, 15), F = feeFormula_(row), hand = !N.getFormula() && String(N.getValue()) !== '';
-    if (!N.getFormula() && !hand) N.setFormula(F[14]);
-    if (!O.getFormula() && String(O.getValue()) === '') O.setFormula(F[15]);
+    var hand = daThu_(sh, row);
     return { from: '', to: vnd_(tien) + (hd ? ' · HĐ ' + hd : '') + ' · KHOAN THU dòng ' + at + ' · ' + nhapTen + ' nhập', note: hand ? 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự cộng.' : '' };
   });
 }

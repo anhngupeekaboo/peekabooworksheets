@@ -855,7 +855,10 @@
     /* ---- Doanh thu (cần mã), Thu - Chi: office/chiphi.js vẽ ---- */
     function dtTab() { PKChi.doanhThu(panel, D, { goi: goiMa }); }
     function goiMa(x) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p, pin: ma }, x)) }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok && x.type === 'chi_save') PKChi.phu(EP, u, p, 1); return j; }); }
-    function chiTab() { PKChi.mount(panel, EP, u, p); }
+    function chiTab() { PKChi.mount(panel, EP, u, p, {
+      hs: function () { return D.hs; }, lop: function (h) { return lopName(lopOf(h.lop), h.lop); }, mo: function (h) { var L = lopOf(h.lop); return !!L && /^not$/i.test(L.tt.trim()); },
+      ky: function (h) { var c = cheOf(h), M = c && h.con > 0 ? planOf(h, c) : null; return M && M.ky ? { tien: M.tien || M.ky.con, chu: 'thu theo tháng, ' + kyText(M) } : null; },
+      cap: function (n) { var h = D.hs.filter(function (x) { return x.row === n.row; })[0]; if (h) Object.keys(n).forEach(function (k) { h[k] = n[k]; }); if (TH) thuLoad(); } }); }
   }
   function cssOnce(id, t) { if (!document.getElementById(id)) { var s = el('style', { id: id }); s.textContent = t; document.head.append(s); } }
   /* bong bóng đỏ trên tab: số bé cần thu học phí */
