@@ -1,4 +1,4 @@
-/* IELTS 4.0–5.0: phần thêm cho trang bài (đi cùng peek.css, theme/ws.css) */
+/* IELTS 4.0–5.5: phần thêm cho trang bài (đi cùng peek.css, theme/ws.css) */
 .stp{max-width:1100px;margin:12px auto 4px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;list-style:none;padding:0}
 .stp a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;border:3px solid #ffe58a;color:#33479e;font:800 16px/1 "Baloo 2",sans-serif;text-decoration:none}
 .stp .d a{background:#ffe58a}.stp .c a{background:#33479e;border-color:#33479e;color:#fff;transform:scale(1.14)}
@@ -58,15 +58,23 @@ textarea.wr{width:100%;font:600 18px/1.7 Nunito,sans-serif;padding:12px 14px;bor
 .exs{display:grid;gap:6px;margin:12px 0 0}.exs[hidden]{display:none}.exs p{margin:0;background:#fffbea;border-radius:10px;padding:6px 10px;font-size:15.5px;line-height:1.5}
 .ts p{margin:4px 0}.ts b{color:#6246c9}.ts mark{background:#fff0a8;border-radius:5px;padding:0 3px;font-weight:900;color:inherit}
 .fin2[hidden],.model[hidden]{display:none}
+.flow{display:grid;gap:20px;justify-items:stretch;margin:6px 0 16px}.flow div{position:relative;background:#eaf5ff;border:2px solid #9fcdf5;border-radius:14px;padding:7px 12px;line-height:1.9;text-align:center;break-inside:avoid}
+.flow div:not(:last-child):after{content:"⬇";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);line-height:20px;font-size:15px}
+.tfq{border-top:2px dashed #f1dfa0;padding:9px 0}.tfq p{margin:0 0 6px;font-weight:700}.tf{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.tf button{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid #9fcdf5;border-radius:999px;padding:4px 13px;min-height:38px;display:inline-flex;align-items:center;font:800 14px Nunito,sans-serif;color:#33479e;background:#fff}.tf button.on{background:#33479e;border-color:#33479e;color:#fff}.tf button:disabled{cursor:default;opacity:.75}.tf button:focus-visible{outline:3px solid #7dbbf2}
+.tf input.gap{width:6.6em!important;order:2;pointer-events:none}.tf input.gap:not(.ok):not(.no):not(:disabled){display:none}
+.ai.D{background:#eaf5ff}.ai.D>b{background:#2468b8}.ai.Ex{background:#fff5cc}.ai.Ex>b{background:#8a5a00}.ai.Eg{background:#e9faf2}.ai.Eg>b{background:#137a52}
 @media (min-width:900px){.sp{flex-direction:row}.spg{flex:0 0 20px;cursor:col-resize}.spg i{width:7px;height:64px}.card.wide{max-width:1320px}}
 @media (max-width:640px){.pie ul{grid-template-columns:repeat(2,auto)}.pie li{font-size:16px}.bars{grid-template-columns:1fr;gap:4px}.bars span{text-align:left}.bars div{margin-bottom:8px}.two{grid-template-columns:1fr}.bub{gap:10px}.bub img{width:58px}.bub p{font-size:15.5px;padding:8px 12px}
 .up button{grid-template-columns:1fr;gap:4px}.up i{transform:rotate(90deg);justify-self:start}.up button:not(.on) .b:before{position:static}.up button:not(.on) .b span{display:none}
 .qt2 thead{display:none}.qt2,.qt2 tbody,.qt2 tr,.qt2 td,.qt2 tbody th{display:block;width:auto}.qt2 tbody th{font-size:18px;line-height:1.4}.qt2 td{border:0;padding:3px 10px}.qt2 td:before{content:attr(data-l);display:block;font:800 13px/1.3 Nunito,sans-serif;color:#6b6480}
 .spbar .sbar{font-size:14px}.spbar .btn{font-size:14px;padding:6px 12px;min-height:40px}.spbar .stage,.spbar .msg,.spbar .pill{font-size:12.5px}.spbar .pill{padding:2px 8px}.spa,.spb{padding:6px 10px}.spg{flex-basis:18px}}
 @media (prefers-reduced-motion:no-preference){.bub img{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}}
-@media print{th,thead{position:static!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff!important}.stp,.bub,.abar,.ts,.wbar,.tm,.spg,.spbar,.sbar,.nav,.zbar,.fullaudio,.ctrl,.lv,.hintbtn{display:none!important}.sp{height:auto;display:block}.spa,.spb{overflow:visible;margin-bottom:10px}.card{box-shadow:none;margin-bottom:10px;padding:10px 14px}.wbank{position:static;box-shadow:none}.q,.mrow,.uj,.seg{break-inside:avoid}textarea.wr{height:220px;border:1px solid #bbb}.ws-boo{height:60px!important;width:auto!important}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff!important}.stp,.bub,.abar,.ts,.wbar,.tm,.spg,.spbar,.sbar,.nav,.zbar,.fullaudio,.ctrl,.lv,.hintbtn{display:none!important}.sp{height:auto;display:block}.spa,.spb{overflow:visible;margin-bottom:10px}.card{box-shadow:none;margin-bottom:10px;padding:10px 14px}.wbank{position:static;box-shadow:none}.q,.mrow,.uj,.seg{break-inside:avoid}textarea.wr{height:220px;border:1px solid #bbb}.ws-boo{height:60px!important;width:auto!important}}
 /* hub */
 .pth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 4px;padding:0;list-style:none}
 .pth li{background:#fff;border:2px solid var(--ws-line);border-radius:18px;padding:10px 12px;font-size:14px;line-height:1.4}.pth li b{display:block;color:var(--ws-navy);font:800 15px/1.3 "Baloo 2",sans-serif}
 .pth .t{background:#fff1a8;border-color:#f0c400;font-weight:800}.pth a{color:inherit}
 @media (max-width:560px){.pth{grid-template-columns:1fr}}
+/* đầu bảng từ vựng đứng yên: dạng sticky che mất từ số 1 trên máy tính */
+.tbl th{position:static!important}

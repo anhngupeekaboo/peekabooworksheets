@@ -400,7 +400,7 @@ DAYS.append(dict(
     dict(b='gap', tag='Phần B', title='Ôn ngữ pháp Day 1 và Day 2', items=[
       ['More people [[are moving]] (move) to Bellmont these days.', 'these days cho biết sự thay đổi đang diễn ra; people là số nhiều nên dùng <b>are moving</b>.'],
       ['Every citizen [[has]] (have) access to free health care.', 'every citizen là số ít: has.'],
-      ['Schools account [[for]] 30% of the money.', 'account luôn đi với <b>for</b> rồi đến con số: account for 30%.'],
+      ['Schools account [[for]] 30% of the money.', 'account luôn đi với <b>for</b> rồi đến con số.'],
       ['Food accounts for 45%, [[which is]] the highest figure.', '<b>which is</b> thay cho This is để ghép lời nhận xét vào cùng một câu.']])]),
   dict(t='page', boo='write', group='Writing + Grammar', title='Writing – Brookfield (phần 1)', sub='Mở bài và Overview cho biểu đồ mới',
    say='Giữ bài này lại nhé. Ngày mai em viết tiếp thân bài cho chính biểu đồ này.',
@@ -626,13 +626,13 @@ DAYS.append(dict(
       ['The town [[is becoming]] (become) more crowded these days.', 'these days cho biết sự thay đổi đang diễn ra: <b>is becoming</b>.'],
       ['Tourists [[love]] (love) the spectacular scenery.', 'love chỉ cảm xúc nên không dùng -ing; chủ ngữ số nhiều nên viết <b>love</b>.']]),
     dict(b='gap', tag='Phần C', title='Công thức Writing', items=[
-      ['Parks account [[for]] 20%.', 'account luôn đi với <b>for</b> rồi đến con số: account for 30%.'],
+      ['Parks account [[for]] 20%.', 'account luôn đi với <b>for</b> rồi đến con số.'],
       ['The percentage of people who cycle [[is]] 15%.', 'Chủ ngữ là the percentage nên luôn dùng <b>is</b>.'],
       ['Hotels account for 50%, [[followed]] by campsites at 30%.', 'Hạng mục xếp sau đi với <b>followed by</b>, con số đi với at.'],
       ['The figure for hotels is 50%, [[compared]] with 30% for campsites.', 'So sánh hai con số: <b>compared with</b> 30% for campsites.'],
       ['[[Overall]], hotels are the most popular choice.', 'Câu nêu ý chung và không có con số nên mở đầu bằng <b>Overall</b>.'],
       ['Campsites account for 30%, [[while]] hotels account for 50%.', 'Hai số liệu trái ngược nhau được nối bằng <b>while</b>, phía trước có dấu phẩy.'],
-      ['Hotels have the highest percentage, [[at]] 50%.', 'at.']])]),
+      ['Hotels have the highest percentage, [[at]] 50%.', 'Con số đi sau highest percentage dùng giới từ <b>at</b>.']])]),
   dict(t='page', boo='write', group='Writing + Grammar', title='Writing – Fairview (trọn bài)', sub='Tự viết trọn bài thứ hai, 20 phút',
    say='Lần này không có gợi ý. Em làm được mà!',
    blocks=[

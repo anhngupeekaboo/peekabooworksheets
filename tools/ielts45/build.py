@@ -53,7 +53,8 @@ def mcq_card(i, tag, title, qs, r='✅ Chọn một đáp án.'):
 def marked(t, mk):
     return f'<mark>{e(mk)}</mark>{e(t[len(mk):])}' if mk and t.startswith(mk) else e(t)
 
-NAMES = {'A': 'Answer: trả lời thẳng', 'I': 'Describe IT: tả nơi đó, việc đó', 'M': 'Talk about ME: nói về bản thân', 'E': 'Extend: mở rộng thêm'}
+NAMES = {'A': 'Answer: trả lời thẳng', 'I': 'Describe IT: tả nơi đó, việc đó', 'M': 'Talk about ME: nói về bản thân', 'E': 'Extend: mở rộng thêm',
+         'D': 'Direct answer: trả lời thẳng', 'Ex': 'Explanation: giải thích vì sao', 'Eg': 'Example: ví dụ cụ thể'}
 
 def aime_rows(rows):
     out = ''
@@ -94,11 +95,11 @@ def block(b, i, ctx):
                      f'<div class="wbar"><i id="{i}p"></i></div><p class="wc" id="{i}c"></p><b>✅ Tự kiểm tra trước khi nộp</b><ul class="chkl">{chk}</ul>'
                      f'<button class="btn ghost hintbtn" type="button" id="{i}s">👀 Xem bài mẫu</button><div class="model" id="{i}m" hidden>{b["model"]}</div>'), f'I45.write("{i}",{b["min"]});\n')
     if k == 'aime':
-        q = ''
+        q = ''; p3 = b['items'][0][1][0][0] == 'D'
         for j, (t, rows) in enumerate(b['items']):
-            f = f'audio/a{j+1}.mp3'; ctx['say'].append((f, ' '.join(r[2] for r in rows)))
+            f = f'audio/a{len(ctx["say"])+1}.mp3'; ctx['say'].append((f, ' '.join(r[2] for r in rows)))
             q += f'<div class="aq"><h3><span class="qn">{j+1}</span>{e(t)}</h3>{aime_rows(rows)}{abar(f)}</div>'
-        return card('Nói', 'Em nói trước, xem câu mẫu sau', rub('🎤 Nói theo A, I, M, E. Bấm nút để xem và nghe câu mẫu.') + q), ''
+        return card('Nói', b.get('title', 'Em nói trước, xem câu mẫu sau'), rub('🎤 Nói theo ' + ('Direct answer, Explanation, Example' if p3 else 'A, I, M, E') + '. Bấm nút để xem và nghe câu mẫu.') + q), ''
     if k == 'cue':
         f = 'audio/cue.mp3'; ctx['say'].append((f, ' '.join(r[2] for r in b['rows'])))
         li = ''.join(f'<li>{e(p)}</li>' for p in b['points'])
@@ -120,6 +121,11 @@ def inputs(t, ans):
         a = ans[int(m[1]) - 1]
         return (f'<span style="white-space:nowrap"><button class="no" type="button" data-q="{m[1]}" aria-label="Xem chỗ chứa đáp án câu {m[1]}">{m[1]}</button>'
                 f'<input class="gap" data-a="{e("|".join(a))}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:{max(6, len(a[0])*.66+2.4):.1f}em" aria-label="Câu {m[1]}"></span>')
+    def tfng(m):   # True / False / Not Given: bấm nút để chọn
+        b = ''.join(f'<button type="button" data-v="{v}">{v}</button>' for v in ('TRUE', 'FALSE', 'NOT GIVEN'))
+        return f'<div class="tf"><input class="gap" data-a="{e(ans[int(m[1]) - 1][0])}" type="text" readonly tabindex="-1" aria-label="Câu {m[1]}">{b}</div>'
+    t = re.sub(r'\{(\d+):tf\}', tfng, t)
+    t = re.sub(r'\{(\d+):no\}', r'<button class="no" type="button" data-q="\1" aria-label="Xem chỗ chứa đáp án câu \1">\1</button>', t)
     return re.sub(r'\{(\d+)\}', f, t)
 
 def labels(t):
