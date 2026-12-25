@@ -1,5 +1,5 @@
 /* Thông báo phiếu nhận xét cho Văn phòng / Dashboard: cô bấm "Hoàn thành" trên trang giáo viên → hiện ở đây,
-   văn phòng bấm "Xem phiếu", thấy đủ thì xác nhận → Apps Script ghi vào file BÁO CÁO GIÁO VIÊN 2027, cô nhận chuông. Kèm các lớp đã kết khoá cô chưa bấm.
+   văn phòng bấm "Xem phiếu", thấy đủ thì xác nhận → Apps Script ghi vào file BÁO CÁO GIÁO VIÊN 2027, cô nhận chuông. Kèm các lớp đã test (giữa khoá, cuối khoá) cô chưa bấm.
    Danh sách nằm trong thanh "PNX cần làm" có Boo (office/pnx-thanh.js). */
 (function () {
   var el = function (t, a, k) {
@@ -46,7 +46,7 @@
     var o = el('input', { type: 'text', maxlength: '280', placeholder: 'Ví dụ: Bé Na (Thái độ)' }), dien = el('label', { hidden: '' }, ['Cần cô bổ sung gì', o]);
     var ok = el('button', { type: 'button', class: 'ok' }, ['Đủ rồi, xác nhận']), no = el('button', { type: 'button' }, ['Còn thiếu, báo cô']), dong = el('button', { type: 'button' }, ['Đóng']);
     var d = el('dialog', { class: 'pxd', 'aria-label': 'Phiếu nhận xét ' + x.lop }, [el('div', { class: 'pxd-h' }, [el('h2', {}, [x.lop + ' · ' + x.gv]), dong]), fr, el('div', { class: 'pxd-b' }, [pic, chu, dien, no, ok])]);
-    function gui(o1) { ok.disabled = no.disabled = true; er.textContent = ''; goi(Object.assign({ lop: x.lop, teacher: x.gv }, o1)).then(function () { d.close(); return tai(); }).catch(function (e) { ok.disabled = no.disabled = false; er.textContent = loi(e); chu.append(er); }); }
+    function gui(o1) { ok.disabled = no.disabled = true; er.textContent = ''; goi(Object.assign({ lop: x.lop, teacher: x.gv, last: x.last }, o1)).then(function () { d.close(); return tai(); }).catch(function (e) { ok.disabled = no.disabled = false; er.textContent = loi(e); chu.append(er); }); }
     ok.onclick = function () { gui({ type: 'pnx_confirm' }); };
     no.onclick = function () { if (dien.hidden) { dien.hidden = false; no.textContent = 'Gửi cho cô'; o.focus(); return; } if (!o.value.trim()) { er.textContent = 'Ghi phần cần bổ sung trước nhé.'; chu.append(er); o.focus(); return; } gui({ type: 'pnx_thieu', nd: o.value.trim() }); };
     function nhan(e) {
@@ -62,7 +62,7 @@
   function tai() {
     return post(O.EP, { type: 'pnx_list', gv: O.u, pw: O.p }).then(function (j) {
       if (!j.ok) return; D = j; tags = tags.filter(function (t) { return t.el.isConnected; }); tags.forEach(fill);
-      if (TB) TB.ve({ due: j.due.map(function (x) { return { lop: x.lop, gv: x.gv, left: con(x.han), last: x.last, nhac: x.nhac, thieu: x.thieu }; }), wait: j.wait.map(function (x) { return { lop: x.lop, gv: x.gv, done: dm(x.done) }; }), sheet: j.sheet });
+      if (TB) TB.ve({ due: j.due.map(function (x) { return { lop: x.lop, gv: x.gv, left: con(x.han), last: x.last, test: x.test !== false, nhac: x.nhac, thieu: x.thieu }; }), wait: j.wait.map(function (x) { return { lop: x.lop, gv: x.gv, done: dm(x.done), last: x.last }; }), sheet: j.sheet });
     }).catch(function () {});
   }
   /* gọi sau khi đăng nhập. o.url(lớp) = link trang phiếu nhận xét của lớp, o.classes = danh sách lớp */
@@ -71,7 +71,7 @@
     if (!moi) { tai(); return; }
     var st = el('style', { id: 'pnx-css' }); st.textContent = css; document.head.append(st);
     if (window.parent === window) {   /* trang Văn phòng mở trong Dashboard: Dashboard đã có thanh */
-      TB = PKThanh({ vai: 'vp', xem: xem, nhac: function (x) { TB.loi(''); goi({ type: 'pnx_nhac', lop: x.lop, teacher: x.gv }).then(tai).catch(function (e) { TB.loi(loi(e)); }); } });
+      TB = PKThanh({ vai: 'vp', xem: xem, nhac: function (x) { TB.loi(''); goi({ type: 'pnx_nhac', lop: x.lop, teacher: x.gv, last: x.last }).then(tai).catch(function (e) { TB.loi(loi(e)); }); } });
       TB.an();
       setInterval(function () { if (!document.hidden) tai(); }, 3e5);
     }
