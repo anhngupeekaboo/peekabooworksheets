@@ -1,7 +1,7 @@
 // Phiếu nhận xét hằng tháng trên cổng giáo viên.
 // Nội dung học lấy sẵn từ templates.json (theo level + chủ đề), Worksheets lấy từ sheet THỐNG KÊ,
 // giáo viên ghi nhận xét, bấm Lưu (về tab "📝 Phiếu nhận xét"), xuất PDF bằng bản vẽ của Report Card Designer.
-import { renderPage } from './render.js?v=5';
+import { renderPage } from './render.js?v=6';
 import { makePdf } from './pdfwriter.js';
 import { makeZip } from './zip.js?v=1';
 import { MAU, mauCua } from './mau.js?v=1';
@@ -346,7 +346,13 @@ function mauPhieu(i) {
     m: { c, noi: !!m.noi, level: lv, weeks: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], mock: a && { rows: [['Nghe', a[0], a[1], pt(a[0], a[1])], ['Đọc', a[2], a[3], pt(a[2], a[3])]], tong: Math.floor((pt(a[0], a[1]) + pt(a[2], a[3])) / 2), gy: a[4] },
       att: { tong: '7/8 buổi', chu: '', days: ng.map((d, n) => ({ d, k: DDM[n], bu: DDM[n] === 'p' ? 13 + '/' + t : '' })) } } };
 }
-function oDd(days) { return el('div', { class: 'ddn' }, days.map((d) => el('div', { class: d.k === 'c' ? 'c' : d.bu ? 'p' : 'v' }, [el('b', { textContent: d.d }), d.k === 'c' ? 'Có mặt' : d.bu ? 'Bù ' + d.bu : 'Vắng']))); }
+const DAU = { c: 'M7 12.4l3.4 3.6L17 8.6', p: 'M16.4 9.5A5 5 0 1 0 17 13M16.8 6.2v3.6h-3.6', v: 'M8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6' };
+function oDd(days) {
+  return el('div', { class: 'ddn' }, days.map((d) => {
+    const k = d.k === 'c' ? 'c' : d.bu ? 'p' : 'v', o = el('div', { class: k }, [el('b', { textContent: d.d }), k === 'c' ? 'Có mặt' : k === 'p' ? 'Bù ' + d.bu : 'Vắng']);
+    o.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="${DAU[k]}"/></svg>`); return o;
+  }));
+}
 async function moMau(i) {
   const d = $('mau'); if (i < 0) i = 0; if (!Object.keys(TPL).length) TPL = await fetch('pnx/templates.json').then((r) => r.json()).catch(() => ({}));
   const { s, m } = mauPhieu(i), c = m.c, hop = (ma, ten, phu, than, tong) => el('section', { class: 'ph-s ph-' + ma }, [el('div', { class: 'ph-h' }, [el('h3', { textContent: ten }), el('small', { textContent: phu }), tong ? el('b', { class: 'tong', textContent: tong }) : '']), ...than]);
