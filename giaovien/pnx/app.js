@@ -112,7 +112,8 @@ function driveMsg(dr, asked) {
   const m = $('dmsg'); if (!m) return;
   if (dr && dr.url && !$('durl').value) $('durl').value = dr.url;
   driveTabs(dr);
-  if (dr && dr.error) { m.className = 'bad'; m.textContent = 'Could not open this Drive file. Please share it with the center account (Editor or Viewer), then try again.'; }
+  if (dr && dr.error === 'no-file') { m.className = 'bad'; m.textContent = 'No file named ' + LOP + ' in this folder. Please name the file with the class name, or paste the link of the file.'; }
+  else if (dr && dr.error) { m.className = 'bad'; m.textContent = 'Could not open this Drive file. Please share it with the center account (Editor or Viewer), then try again.'; }
   else if (dr && dr.students && dr.students.length) { m.className = 'ok'; m.textContent = '✔ ' + dr.file + ' · tab ' + dr.tab + ' · ' + dr.students.length + ' students.'; }
   else if (dr && dr.tab) { m.className = 'bad'; m.textContent = 'Tab ' + dr.tab.trim() + ' has no student list. Please choose another tab below.'; }
   else if (dr && dr.url) { m.className = asked ? 'bad' : 'muted'; m.textContent = 'File found (' + dr.file + ') but no tab for this month. Please choose the tab below.'; }

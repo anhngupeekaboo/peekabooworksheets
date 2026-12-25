@@ -330,6 +330,13 @@ ok('phiếu trên Drive: nhận ra tab của tháng theo mọi kiểu tên các 
   assert.equal(C(a46, '2026-11'), 'C46 thang 11'); assert.equal(C(a46, '2026-12'), '');   /* thang 12 là của năm trước */
   assert.equal(C(['SMARTKIDS B51 + Tháng 122025', '8.2026', 'SEPTEMBER', 'DECEMBER', '1.2027'], '2026-12'), 'DECEMBER');
 });
+ok('phiếu trên Drive: dán link folder thì tìm file theo tên lớp, lớp lên khoá vẫn nhận file cũ', function () {
+  var y = bcFile('2026-12-25T09:00:00+07:00', bcC), L1 = 'https://drive.google.com/file/d/1WM7LrUSR52HDKiejDKzSOPxnDmD3bllJ/view', hoi = [], P = function (lop, url) { return y.post({ type: 'pnx_load', gv: 'Ms. Lan', pw: 'thu', lop: lop, thang: '2026-12', url: url }); };
+  y.g.feedbackMap_ = function (f) { hoi.push(f); return { STARTERB47: L1, GRFSTARTERA47: 'khac' }; }; y.g.drivePnx_ = function (lop) { return { url: y.g.PropertiesService.getScriptProperties().getProperty('pnxurl-' + y.g.fbKey_(lop)) }; };
+  var fo = 'https://drive.google.com/drive/folders/16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO';
+  assert.equal(P('STARTERS C47', fo).drive.url, L1); assert.equal(hoi[0], '16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO'); assert.equal(P('MOVERS C15', fo).drive.error, 'no-file');
+  assert.equal(y.g.fbFind_({ STARTERB47: 1, GRFSTARTERA47: 2 }, 'GRF STARTERS B47'), 2); assert.equal(y.g.fbFind_({ GRFSTARTERC29: 1 }, 'MOVERS C29'), '');
+});
 ok('phiếu nhận xét: nhắc cô, báo thiếu, xác nhận thì cô nhận chuông', function () {
   var y = bcFile('2027-01-20T09:00:00+07:00', bcC), lop = 'GRF STARTERS A36', gv = { gv: 'Ms. Lan', pw: 'thu' }, V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Văn phòng', pw: 'thu', lop: lop, teacher: 'Ms. Lan' }, o)); };
   var due = function () { return V('pnx_list').due.filter(function (x) { return x.lop === lop; })[0]; }, px = function () { return y.post(Object.assign({ type: 'alerts' }, gv)).px; };

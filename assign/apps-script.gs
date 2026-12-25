@@ -170,8 +170,8 @@ function fbKey_(name) {
   return String(name).split('·')[0].toUpperCase().trim().replace(/\.XLSX?$/, '').replace(/TYNI/g, 'TINY')
     .replace(/\b(STARTER|MOVER|FLYER)S\b/g, '$1').replace(/[^A-Z0-9]/g, '');
 }
-function feedbackMap_() {
-  var cache = CacheService.getScriptCache(), hit = cache.get('fbmap');
+function feedbackMap_(folder) {   /* folder: id folder khác cô dán vào, mặc định folder nhận xét của trung tâm */
+  var cache = CacheService.getScriptCache(), ck = 'fbmap' + (folder && folder !== FEEDBACK_FOLDER ? '-' + folder : ''), hit = cache.get(ck);
   if (hit) return JSON.parse(hit);
   var map = {}, seen = {};
   (function walk(f, depth) {
@@ -179,7 +179,7 @@ function feedbackMap_() {
     while (files.hasNext()) {
       var x = files.next(), mt = x.getMimeType();
       if (!/spreadsheet|excel|sheet/i.test(mt) && mt !== MimeType.SHORTCUT) continue;
-      var k = fbKey_(x.getName());
+      var k = fbKey_(x.getName()).replace(/STATER/, 'STARTER');
       var t = x.getLastUpdated().getTime(), url = x.getUrl();
       [k, k.replace(/^X(?=GRF|STARTER|MOVER|FLYER|KET|PET|PRE|TINY|SMART|SUPER)/, '')].forEach(function (kk, i) {
         var score = t - (i ? 1e12 : 0);                     // tên có X ở đầu (lớp cũ) chỉ dùng khi không có file khác
@@ -187,13 +187,16 @@ function feedbackMap_() {
       });
     }
     if (depth < 3) { var sub = f.getFolders(); while (sub.hasNext()) walk(sub.next(), depth + 1); }
-  })(DriveApp.getFolderById(FEEDBACK_FOLDER), 0);
-  try { cache.put('fbmap', JSON.stringify(map), 1800); } catch (e) {}
+  })(DriveApp.getFolderById(folder || FEEDBACK_FOLDER), 0);
+  try { cache.put(ck, JSON.stringify(map), 1800); } catch (e) {}
   return map;
 }
 function fbFind_(fb, lop) {
   var k = fbKey_(lop);                              // GRF MOVERS B19 ↔ MOVERS B19: thử cả có/không GRF
-  return fb[k] || fb[k.replace(/^GRF/, '')] || fb['GRF' + k] || '';
+  var u = fb[k] || fb[k.replace(/^GRF/, '')] || fb['GRF' + k]; if (u) return u;
+  /* lớp lên khoá mà file chưa đổi tên: STARTERS C47 ↔ file "STARTERS B47" (cùng cấp độ, cùng số, khác chữ A/B/C) */
+  var m = k.match(/^(.+)([A-C])(\d+)$/), c = m && ['C', 'B', 'A'].filter(function (x) { return fb[m[1] + x + m[3]]; })[0];
+  return c ? fb[m[1] + c + m[3]] : '';
 }
 /* Dashboard xem màn hình giáo viên (web: giaovien/xem.js): { gv: 'Tổng', pw, xem: 'Ms. …' }. Kiểm mật khẩu Tổng, chỉ cho các lệnh đọc trong XEM_DOC,
    rồi chạy tiếp như chính giáo viên đó. XEM_ giữ đúng đối tượng của lần gọi này nên người ngoài không giả được. */
@@ -1003,9 +1006,11 @@ function pnxLoad_(d) {
   /* phiếu cô ghi trên Drive (tab tháng này) */
   /* chế độ "link Drive": cô dán link file nhận xét của lớp; lưu lại cho lớp này (url "-" = bỏ link, quay về tự tìm trong folder) */
   var link = String(d.url || '').trim().slice(0, 300), pk = 'pnxurl-' + fbKey_(lop), props = PropertiesService.getScriptProperties();
+  var fo = (link.match(/\/folders\/([-\w]{25,})/) || [])[1], khong = null;   /* cô dán link folder: tìm file theo tên lớp trong folder đó */
+  if (fo) { link = ''; try { link = fbFind_(feedbackMap_(fo), lop); if (!link) khong = { error: 'no-file', url: '' }; } catch (e) { khong = { error: String(e).slice(0, 200), url: '' }; } }
   if (link === '-') props.deleteProperty(pk);
   else if (link) { if (!/^https:\/\/(docs|drive)\.google\.com\/.*[-\w]{25,}/.test(link)) return { ok: false, error: 'Link Drive không đúng.' }; props.setProperty(pk, link); }
-  var drive = null; try { drive = drivePnx_(lop, thang, String(d.tab || '').slice(0, 100)); } catch (e) { drive = { error: String(e).slice(0, 200), url: props.getProperty(pk) || '' }; }
+  var drive = khong; if (!khong) try { drive = drivePnx_(lop, thang, String(d.tab || '').slice(0, 100)); } catch (e) { drive = { error: String(e).slice(0, 200), url: props.getProperty(pk) || '' }; }
   /* lịch sử học tập: phiếu các tháng trước của từng bé, ở mọi lớp (kể cả lớp cũ, giáo viên cũ), khớp theo họ tên */
   var names = roster.concat(prevStudents).concat(saved && saved.students ? saved.students : []).map(function (s) { return s.name; });
   var hist = {}; try { hist = histOf_(rows, names, lop, thang); } catch (e) {}
