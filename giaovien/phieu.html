@@ -31,7 +31,11 @@ textarea{min-height:70px;resize:vertical}
 .m-drive #form{display:none}.m-drive .wrap{grid-template-columns:1fr}
 details summary{cursor:pointer;color:var(--navy);font-size:17px}
 [hidden]{display:none!important}
-html.kt :is(.bar1,.hero,#mode){display:none!important}html.kt .main{padding-top:12px}
+html.kt :is(.bar1,.hero,.seg2,#dkhac){display:none!important}
+.dbx{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#FFF6CF;border-radius:20px;padding:12px 16px;margin-top:10px}html.kt .dbx{margin-top:0}.dbx img{flex:none;object-fit:contain}.dbt{flex:1 1 220px;min-width:0}.dbt b{display:block;color:var(--navy);font:800 19px/1.25 "Baloo 2",Nunito,sans-serif}.dbt p{margin:4px 0 0;font-size:15px;overflow-wrap:anywhere}.dbt .muted{color:#5c4d66}.dbt .ok{color:#12613a;font-weight:700}.dbt .bad{color:#a5281a;font-weight:700}
+#dfold{display:inline-block;margin-top:4px;background:#fff;border:2px solid #F2D36B;border-radius:99px;padding:3px 12px;color:var(--navy);font-weight:800;font-size:14.5px;text-decoration:none}#dfold:hover{background:#FFE88A}
+#dnow{font:800 17px/1.2 Nunito,system-ui,sans-serif;background:#C2456F;color:#fff;border:0;border-radius:99px;padding:13px 22px;min-height:48px;cursor:pointer}#dnow:hover{background:#A93760}#dnow[disabled]{opacity:.6;cursor:default}#dnow:focus-visible,#dfold:focus-visible{outline:3px solid #33479C;outline-offset:2px}
+#dtabs{margin:10px 0 0}#dtab{width:auto;max-width:100%}#dkhac{margin-top:10px}#dkhac summary{font-size:15px}@media(max-width:560px){.dbx img{width:64px;height:62px}.dbt{flex-basis:180px}#dnow{flex:1 1 100%}}html.kt .main{padding-top:12px}
 </style><link rel="stylesheet" href="../theme/cam.css?v=4"></head><body>
 <header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a><nav aria-label="Main menu"><a class="on" href="../giaovien/">Teachers</a></nav></div></header>
 <section class="hero s"><div class="wr"><div class="txt"><a class="tag" href="./" style="text-decoration:none">← Teacher portal</a><h1 id="ttl">Report card</h1></div><img class="boo" src="../theme/boo/report.png" alt="" width="200" height="171"></div></section>
@@ -39,10 +43,12 @@ html.kt :is(.bar1,.hero,#mode){display:none!important}html.kt .main{padding-top:
  <div class="mode card" id="mode">
   <div class="seg2"><button type="button" data-m="drive">① Drive link</button><button type="button" data-m="web">② Type on the web</button></div>
   <div id="dv" hidden>
-   <p class="muted" style="margin:8px 0">Paste the link of this class's report card file on Google Drive (Google Sheets or Excel, one tab per month). The web reads it and fills in the report card.</p>
-   <div class="bar" style="margin:0"><input id="durl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:220px"><button class="btn sm" id="dget" type="button">Get data from Drive</button></div>
-   <p id="dmsg" class="muted" style="margin:6px 0 0"></p>
-   <label id="dtabs" hidden style="margin:8px 0 0">Tab in the file <select id="dtab" style="width:auto;max-width:100%"></select></label>
+   <div class="dbx"><img src="../theme/boo/pairs.png" alt="" width="92" height="88">
+    <div class="dbt"><b id="dttl">Boo reads your report card on Drive</b><a id="dfold" target="_blank" rel="noopener" hidden></a><p id="dmsg" class="muted"></p></div>
+    <button id="dnow" type="button">Get data from Drive</button></div>
+   <label id="dtabs" hidden><span id="dtabl">Tab in the file</span> <select id="dtab"></select></label>
+   <details id="dkhac"><summary>Use another link</summary><p class="muted" id="dhuong">Paste the link of this class's file (Google Sheets or Excel, one tab per month), or of a folder where the file is named with the class name.</p>
+    <div class="bar" style="margin:0"><input id="durl" type="url" aria-label="Google Drive link" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:220px"><button class="btn sm" id="dget" type="button">Use this link</button></div></details>
   </div>
  </div>
  <div class="bar">
@@ -63,5 +69,5 @@ html.kt :is(.bar1,.hero,#mode){display:none!important}html.kt .main{padding-top:
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
 <script src="../assign/print-lock.js?v=1"></script>
-<script src="cls.js?v=29"></script><script src="../office/mock.js?v=1"></script><script type="module" src="pnx/app.js?v=8"></script>
+<script src="cls.js?v=29"></script><script src="../office/mock.js?v=1"></script><script type="module" src="pnx/app.js?v=11"></script>
 <script src="../assign/back.js?v=1" defer></script></body></html>
