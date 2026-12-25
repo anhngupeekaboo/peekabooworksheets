@@ -559,6 +559,12 @@ function contentBox(c, level, mau) {
     { title: 'Ngữ pháp', icon: 'star', text: gram, url: url + '#grammar' },
     { title: 'Thuyết trình', icon: 'mic', text: pres ? pres + (url && !(mau && mau.noi) ? ' (có bài mẫu)' : '') : c.topic ? 'Luyện nói theo chủ đề ' + c.topic : '', url: url + '#presentation' }].map((x) => (url ? x : { ...x, url: '' })) };
 }
+/* tên lớp gõ sai trong file (cùng mã lớp, cùng bộ chữ cái, thiếu hoặc đảo một hai chữ) thì in theo tên lớp trên web */
+function tenLop(t) {
+  const x = String(t || '').toUpperCase().trim(), y = LOP.toUpperCase(), ma = (v) => (/[A-Z]?\d+$/.exec(v) || [''])[0], chu = (v) => [...v.replace(/[^A-Z]/g, '')].sort().join('');
+  if (!x || !y) return t || LOP; if (ma(x) !== ma(y) || x.slice(0, 2) !== y.slice(0, 2)) return t;
+  const a = [...chu(x)], b = [...chu(y)]; let khac = 0; a.forEach((c) => { const i = b.indexOf(c); if (i < 0) khac++; else b.splice(i, 1); }); return khac + b.length <= 2 ? LOP : t;
+}
 /* m: phiếu mẫu { c, level, mock, att, weeks }, không có thì là phiếu của lớp */
 function cardData(s, m) {
   const c = m ? m.c : D.common;
@@ -566,7 +572,7 @@ function cardData(s, m) {
     .filter(([, v]) => v).map(([k, v]) => '# ' + k + '\n' + String(v).trim().replace(new RegExp('^[-•*\\s]*' + k + '[^:\\n]{0,12}:\\s*', 'i'), '')).join('\n');
   const sh = [['Listening (Zalo)', s.listening], ['Kids A-Z', s.kidsaz]].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   return {
-    common: { class: c.class, topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
+    common: { class: m ? c.class : tenLop(c.class), topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
     content: contentBox(c, m ? m.level : LEVEL, m),
     student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: m ? m.mock : mtCua(s), att: m ? m.att : diemDanh(s), shadowing: sh, presentation: s.presentation, feedback: fb,
       parts: { worksheets: (m ? m.weeks : D.weeks).map((w, i) => ({ label: w.replace(/\s*\(.*\)/, ''), value: s.ws[i] || '' })) } },
