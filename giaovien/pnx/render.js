@@ -2,6 +2,8 @@
 export const W = 794, H = 1123; // A4 ở 96 dpi (đơn vị logic)
 
 export const THEMES = {
+  vang: { name: 'Vàng kem Peekaboo', deco: 'cau', bg: '#FFFCF1', paper: '#FFFFFF', head: '#FFE17A', th: '#FFF0B8', logo: '#FFCB3D', headDeep: '#33479C', headInk: '#22264A', headMute: '#5A4A12', pink: '#F2CF5B', deep: '#33479C', ink: '#22264A', mute: '#6B6A80', cream: '#FFF3C4', chip: '#FFFAE6', line: '#F1E3B0', ok: '#2F8F5B', icon: 'star',
+    accents: ['#F5931E', '#FFFFFF', '#5BB0E8', '#3FA37C', '#33479C', '#F5931E'], sec: ['#33479C', '#E07B0C', '#2F8F5B', '#2A83BD'] },
   pastel: { name: 'Pastel', bg: '#FFF8F1', paper: '#FFFFFF', head: '#FDE4EC', pink: '#F5BACB', deep: '#D24F7C', ink: '#4A3342', mute: '#9A7F8E', cream: '#FFF1D9', chip: '#FFF0F4', line: '#F6D7E1', ok: '#47A77A',
     accents: ['#F48FB1', '#F9B47D', '#F3CF55', '#8FD3B0', '#86BDEB', '#B59BE6'], sec: ['#F48FB1', '#F9B47D', '#8FD3B0', '#B59BE6'] },
   kawaii: { name: 'Kawaii', bg: '#F4FBF8', paper: '#FFFFFF', head: '#DDF4EA', pink: '#F7C1D2', deep: '#E0679A', ink: '#3E4A45', mute: '#7F948B', cream: '#FFF3DC', chip: '#EEF9F4', line: '#D6EFE5', ok: '#3FA37C',
@@ -222,6 +224,12 @@ function vocabBlock(ctx, text, T, color) {
 }
 
 /* ---------------- Khung trang ---------------- */
+/* mẫu vàng kem: cầu vồng ở góc phải đầu phiếu */
+function decoCau(ctx) {
+  const x = W - 118;
+  ctx.fillStyle = '#FFF3C4'; ctx.beginPath(); ctx.arc(x + 10, 170, 120, 0, Math.PI * 2); ctx.fill();
+  rainbow(ctx, x + 10, 132, 62, ['#F5931E', '#FFFFFF', '#3FA37C', '#5BB0E8', '#33479C'], 8);
+}
 function pageBase(ctx, T, imgs, title, sub, pageNo, footer) {
   ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
   // chấm bi nền
@@ -230,15 +238,15 @@ function pageBase(ctx, T, imgs, title, sub, pageNo, footer) {
   // header
   rrect(ctx, 24, 22, W - 48, 128, 26); ctx.fillStyle = T.head; ctx.fill();
   ctx.save(); rrect(ctx, 24, 22, W - 48, 128, 26); ctx.clip();
-  ctx.fillStyle = '#ffffff55'; ctx.beginPath(); ctx.arc(W - 70, 150, 120, 0, Math.PI * 2); ctx.fill();
-  rainbow(ctx, W - 118, 128, 62, T.accents, 8);
+  if (T.deco) decoCau(ctx);
+  else { ctx.fillStyle = '#ffffff55'; ctx.beginPath(); ctx.arc(W - 70, 150, 120, 0, Math.PI * 2); ctx.fill(); rainbow(ctx, W - 118, 128, 62, T.accents, 8); }
   ctx.restore();
-  rrect(ctx, 44, 40, 92, 92, 24); ctx.fillStyle = '#FFDF5D'; ctx.fill();
-  if (imgs.logo) ctx.drawImage(imgs.logo, 52, 52, 76, 76 * (imgs.logo.height / imgs.logo.width));
-  font(ctx, 13, 800); ctx.fillStyle = T.deep; ctx.fillText('PEEKABOO ENGLISH CENTER', 156, 62);
-  font(ctx, 34, 800, HEADF); ctx.fillStyle = T.ink; ctx.fillText(title, 154, 100);
-  font(ctx, 14.5, 600); ctx.fillStyle = T.mute; ctx.fillText(sub, 156, 126);
-  star(ctx, W - 210, 46, 7, T.accents[2], 0.2); star(ctx, W - 48, 44, 6, T.accents[0], -0.3); sparkle(ctx, W - 236, 92, 6, T.accents[4]); sparkle(ctx, 146, 36, 5, T.accents[1]);
+  rrect(ctx, 44, 40, 92, 92, 24); ctx.fillStyle = T.logo || '#FFDF5D'; ctx.fill();
+  if (imgs.logo) ctx.drawImage(imgs.logo, 52, 86 - 38 * (imgs.logo.height / imgs.logo.width), 76, 76 * (imgs.logo.height / imgs.logo.width));
+  font(ctx, 13, 800); ctx.fillStyle = T.headDeep || T.deep; ctx.fillText('PEEKABOO ENGLISH CENTER', 156, 62);
+  font(ctx, 34, 800, HEADF); ctx.fillStyle = T.headInk || T.ink; ctx.fillText(title, 154, 100);
+  font(ctx, 14.5, 600); ctx.fillStyle = T.headMute || T.mute; ctx.fillText(sub, 156, 126);
+  star(ctx, W - 210, 46, 7, T.accents[2], 0.2); if (!T.deco) star(ctx, W - 48, 44, 6, T.accents[0], -0.3); if (!T.deco) sparkle(ctx, W - 236, 92, 6, T.accents[4]); sparkle(ctx, 146, 36, 5, T.accents[1]);
   // footer
   font(ctx, 11.5, 600); ctx.fillStyle = T.mute;
   ctx.fillText(footer, 32, H - 18);
@@ -333,7 +341,7 @@ function checklist(ctx, rowsData, T) {
         titlePill(ctx, x + pad, y + pad - 2 * st, 'HOMEWORK CHECKLIST', 'Bài tập về nhà & trên lớp', color, 'check', T, st);
         let ty = y + pad + 42 * st; const tx = x + pad; const tw = w - pad * 2;
         const extra = Math.max(0, h - m.h); const rowAdd = extra / Math.max(1, m.rs.length);
-        rrect(ctx, tx, ty, tw, 34 * st, 10 * st); ctx.fillStyle = T.head; ctx.fill();
+        rrect(ctx, tx, ty, tw, 34 * st, 10 * st); ctx.fillStyle = T.th || T.head; ctx.fill();
         font(ctx, 11.5 * st, 800); ctx.fillStyle = T.ink;
         ctx.fillText('HẠNG MỤC', tx + 14 * st, ty + 22 * st); ctx.fillText('TRẠNG THÁI', tx + col1 + 8 * st, ty + 22 * st); ctx.fillText('GHI NHẬN CỦA GIÁO VIÊN', tx + col1 + col2 + 10 * st, ty + 22 * st);
         ty += 34 * st;
@@ -373,7 +381,7 @@ function partTable(ctx, title, sub, parts, T, color) {
         titlePill(ctx, x + pad, y + pad - 2 * st, title, sub, color, 'book', T, st);
         let ty = y + pad + 42 * st; const tx = x + pad; const tw = w - pad * 2;
         const add = Math.max(0, h - m.h) / Math.max(1, m.rs.length);
-        rrect(ctx, tx, ty, tw, hh, 10 * st); ctx.fillStyle = T.head; ctx.fill();
+        rrect(ctx, tx, ty, tw, hh, 10 * st); ctx.fillStyle = T.th || T.head; ctx.fill();
         font(ctx, 11.5 * st, 800); ctx.fillStyle = T.ink;
         ctx.fillText(head1, tx + 14 * st, ty + 22 * st); ctx.fillText('TRẠNG THÁI', tx + col1 + 10 * st, ty + 22 * st); ctx.fillText('ĐIỂM SỐ / GHI CHÚ CỦA GIÁO VIÊN', tx + col1 + col2 + 10 * st, ty + 22 * st);
         const top = ty; ty += hh;
@@ -413,6 +421,40 @@ function mockBlock(ctx, m, T, color) {
         ctx.fillStyle = T.ink; ctx.fillRect(bx + bw * .8, cy - 10 * st, 2, 20 * st); font(ctx, 16 * st, 800, HEADF); ctx.fillStyle = g ? '#0B6B3A' : '#9A3A05'; ctx.fillText(r[3] + '%', bx + bw + 10 * st, cy + 5.5 * st); ty += rh;
       });
       if (l) drawLines(ctx, l, tx, ty + 6 * st, w - pad * 2 - box, size, lh, T.ink, T.deep);
+    } };
+  };
+}
+
+/** Hàng điểm danh: mỗi buổi một ô ngày; chưa có điểm danh từng buổi thì chỉ ghi số buổi cô nhập */
+/* bài tập theo tuần, phiếu 1 trang: 4 tới 5 ô nằm ngang cho gọn, nhường chỗ để chữ nhận xét to hơn */
+function weekBlock(ctx, parts, T, color) {
+  return (s) => {
+    const st = Math.min(s, 1.2), pad = 16 * st, g = 8 * st, size = 12.5 * s, lh = 1.35, n = parts.length;
+    const o = (w) => { const cw = (w - pad * 2 - g * (n - 1)) / n, Ls = parts.map((p) => layout(ctx, [{ runs: [{ t: p.value || 'Chưa có bài' }] }], cw - 20 * st, size, lh)); return { cw, Ls, ch: Math.max(...Ls.map((L) => L.h)) + 34 * st }; };
+    const measure = (w) => ({ h: pad + 34 * st + o(w).ch + pad });
+    return { measure, draw: (x, y, w, h) => {
+      const { cw, Ls, ch } = o(w), top = y + pad + 34 * st, hh = ch + Math.max(0, h - measure(w).h);
+      card(ctx, x, y, w, h, T, color); titlePill(ctx, x + pad, y + pad - 2 * st, 'WORKSHEETS', 'Kết quả bài tập theo tuần', color, 'book', T, st);
+      parts.forEach((p, i) => { const cx = x + pad + i * (cw + g); rrect(ctx, cx, top, cw, hh, 11 * st); ctx.fillStyle = T.chip; ctx.fill();
+        font(ctx, 13 * st, 800, HEADF); ctx.fillStyle = p.value ? T.ink : T.mute; ctx.fillText(p.label, cx + 10 * st, top + 19 * st); drawLines(ctx, Ls[i], cx + 10 * st, top + 25 * st, cw - 20 * st, size, lh, p.value ? T.ink : T.mute, color); });
+    } };
+  };
+}
+function attBlock(ctx, a, T, color) {
+  return (s) => {
+    const st = Math.min(s, 1.2), pad = 16 * st, cw = 70 * st, ch = 44 * st, g = 7 * st;
+    const cot = (w) => Math.max(1, Math.floor((w - pad * 2 + g) / (cw + g)));
+    const measure = (w) => ({ h: pad + 34 * st + (a.days.length ? Math.ceil(a.days.length / cot(w)) * (ch + g) - g : 24 * st) + pad });
+    return { measure, draw: (x, y, w, h) => {
+      card(ctx, x, y, w, h, T, color); titlePill(ctx, x + pad, y + pad - 2 * st, 'ATTENDANCE', 'Điểm danh', color, 'check', T, st);
+      if (a.tong) { font(ctx, 18 * st, 800, HEADF); ctx.fillStyle = color; ctx.fillText(a.tong, x + w - pad - ctx.measureText(a.tong).width, y + pad + 18 * st); }
+      const n = cot(w), top = y + pad + 36 * st + Math.max(0, h - measure(w).h) / 2;
+      if (!a.days.length) { font(ctx, 13.5 * st, 600); ctx.fillStyle = a.chu ? T.ink : T.mute; ctx.fillText(a.chu || 'Chưa có điểm danh tháng này', x + pad, top + 15 * st); return; }
+      a.days.forEach((d, i) => {
+        const cx = x + pad + (i % n) * (cw + g), cy = top + Math.floor(i / n) * (ch + g), m = d.k === 'c' ? ['#E3F5EA', '#12512F', 'Có mặt'] : d.bu ? ['#FFF1C9', '#6B4700', 'Bù ' + d.bu] : ['#FFE3DD', '#9B1C10', 'Vắng'];
+        rrect(ctx, cx, cy, cw, ch, 11 * st); ctx.fillStyle = m[0]; ctx.fill(); ctx.fillStyle = m[1]; ctx.textAlign = 'center';
+        font(ctx, 14 * st, 800, HEADF); ctx.fillText(d.d, cx + cw / 2, cy + 19 * st); font(ctx, 11.5 * st, 700); ctx.fillText(m[2], cx + cw / 2, cy + 35 * st); ctx.textAlign = 'left';
+      });
     } };
   };
 }
@@ -478,6 +520,7 @@ function linkTile(ctx, x, y, w, h, t, T, color) {
   const max = Math.max(1, Math.floor((h - 64) / (11.5 * 1.32)));
   const lines = L.lines.slice(0, max);
   drawLines(ctx, { lines }, x + 12, y + 40, w - 24, 11.5, 1.32, T.ink, color);
+  if (!t.url) return;
   font(ctx, 11.5, 800); ctx.fillStyle = T.deep; const more = 'Xem chi tiết ›'; ctx.fillText(more, x + 12, y + h - 11);
   ctx.save(); ctx.strokeStyle = T.deep; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 12, y + h - 8.5); ctx.lineTo(x + 12 + ctx.measureText(more).width, y + h - 8.5); ctx.stroke(); ctx.restore();
 }
@@ -488,7 +531,7 @@ export function drawOne(ctx, data, T, imgs) {
   let y = 162;
   // thẻ tên + thông tin lớp
   rrect(ctx, X, y, CW, 70, 22); ctx.fillStyle = T.paper; ctx.fill(); ctx.strokeStyle = T.pink; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.stroke(); ctx.setLineDash([]);
-  iconCircle(ctx, X + 38, y + 35, 22, T.deep, 'heart');
+  iconCircle(ctx, X + 38, y + 35, 22, T.deep, T.icon || 'heart');
   const nick = st.nickname || st.name || '';
   font(ctx, 28, 800, HEADF); ctx.fillStyle = T.deep; let nk = nick; while (ctx.measureText(nk).width > 250 && nk.length > 3) nk = nk.slice(0, -1);
   ctx.fillText(nk, X + 72, y + 38);
@@ -510,8 +553,9 @@ export function drawOne(ctx, data, T, imgs) {
   checkRows.push({ label: 'Video trả bài', value: st.video });
   if (!parts.shadowing && st.shadowing) checkRows.push({ label: 'Shadowing', value: st.shadowing });
   const rows = [];
+  if (st.att) rows.push({ items: [{ w: CW, mk: attBlock(ctx, st.att, T, T.sec[2]) }] });
   const PT = { worksheets: ['WORKSHEETS', 'Kết quả bài tập theo tuần'], workbook: ['WORKBOOK', 'Kết quả theo tuần'], shadowing: ['SHADOWING', 'Điểm lồng tiếng'] };
-  ['worksheets', 'workbook', 'shadowing'].forEach((k, i) => { if (parts[k]) rows.push({ items: [{ w: CW, mk: partTable(ctx, PT[k][0], PT[k][1], parts[k], T, T.sec[i === 0 ? 0 : i === 1 ? 1 : 3]) }] }); });
+  ['worksheets', 'workbook', 'shadowing'].forEach((k, i) => { if (parts[k]) rows.push({ items: [{ w: CW, mk: k === 'worksheets' && parts[k].length <= 5 ? weekBlock(ctx, parts[k], T, T.sec[0]) : partTable(ctx, PT[k][0], PT[k][1], parts[k], T, T.sec[i === 0 ? 0 : i === 1 ? 1 : 3]) }] }); });
   if (st.mock) rows.push({ items: [{ w: CW, mk: mockBlock(ctx, st.mock, T, T.sec[3]) }] });
   if (checkRows.length) rows.push({ items: [{ w: CW, mk: checklist(ctx, checkRows, T) }] });
   if (st.presentation) rows.push({ items: [{ w: CW, mk: textBlock(ctx, { title: 'PRESENTATION', sub: 'Nhận xét phần thuyết trình', color: T.sec[2], icon: 'mic', paras: feedbackParas(st.presentation), T, size: 13.5 }) }] });
@@ -525,8 +569,8 @@ export function drawOne(ctx, data, T, imgs) {
     y = H - 48 - lcH;
     const color = T.sec[1];
     card(ctx, X, y, CW, lcH, T, color);
-    titlePill(ctx, X + 14, y + 12, 'LESSON CONTENT', 'Nội dung học trong tháng · bấm hoặc quét mã để xem chi tiết', color, 'book', T, 0.9);
-    const q = LC.qr; const qs = q ? 118 : 0;
+    titlePill(ctx, X + 14, y + 12, 'LESSON CONTENT', LC.url ? 'Nội dung học trong tháng · bấm hoặc quét mã để xem chi tiết' : 'Nội dung học trong tháng', color, 'book', T, 0.9);
+    const q = LC.qr; const qs = q ? 104 : 0;
     const tx = X + 14, ty = y + 48, th = lcH - 60, gap = 10;
     const tw = (CW - 28 - (qs ? qs + 14 : 0) - gap * 2) / 3;
     LC.items.forEach((it, i) => {
