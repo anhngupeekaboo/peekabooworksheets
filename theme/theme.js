@@ -148,7 +148,7 @@
       var page = SITE + 'noidung/' + k[1] + '/' + u.n;
       res.append(pill('Lesson content', page + '.html'), pill('Presentation', page + '.html#presentation'));
       if (u.sh) res.append(pill('Shadowing', page + '-shadowing/'));
-      (u.vids || []).slice(0, 1).forEach(function (v) { var a = pill('Video', v[1]); a.target = '_blank'; a.rel = 'noopener'; res.append(a); });
+      (u.vids || []).filter(function (v) { return !/cũ/.test(v[0]); }).forEach(function (v, i, L) { var a = pill(L.length > 1 ? '▶ ' + v[0] : 'Video', v[1]); a.target = '_blank'; a.rel = 'noopener'; res.append(a); });
     }).catch(function () {});
     /* Day trước / Day sau, theo thứ tự ở trang cấp độ */
     getDoc('../').then(function (d) {

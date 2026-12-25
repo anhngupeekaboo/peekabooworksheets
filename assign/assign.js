@@ -249,6 +249,7 @@
     }
     var sn = bar.querySelector('.pka-snap2');
     myDeck(function (k, d) {
+      if (d.k === 'video') return;
       var a = el('a', { class: 'pka-sld', href: deckUrl(k), target: '_blank', rel: 'noopener' }); a.textContent = deckLabel(d);
       bar.insertBefore(a, bar.querySelector('.pka-fb'));
     });
@@ -353,7 +354,7 @@
   }
   /* poster / slide thuyết trình của Day đang mở (noidung/slides/data.json, do kids/_src/slides.py tạo) */
   var deckP = null;
-  function deckData() { return deckP || (deckP = fetch(ROOT + 'noidung/slides/data.json?v=1').then(function (r) { return r.json(); }).catch(function () { return null; })); }
+  function deckData() { return deckP || (deckP = fetch(ROOT + 'noidung/slides/data.json?v=2').then(function (r) { return r.json(); }).catch(function () { return null; })); }
   function deckUrl(k) { return ROOT + 'noidung/slides/?d=' + k; }
   function deckLabel(d) { return d.k === 'poster' ? '🖼 Poster' : '🎞 Slide'; }
   function deckKey(D) {
@@ -364,9 +365,9 @@
   }
   function myDeck(cb) { deckData().then(function (D) { var k = D && deckKey(D); if (k && D.decks[k]) cb(k, D.decks[k]); }); }
   function deckCard(k, d) {
-    var c = el('section', { class: 'pka-deck' });
-    c.innerHTML = '<a class="pka-dki" target="_blank" rel="noopener" href="' + deckUrl(k) + '"><img src="' + ROOT + 'noidung/slides/' + k + '/1.webp" alt=""></a><div class="pka-dkt"><b>🎤 Bài thuyết trình</b><span>' + esc(d.t) + '</span><div class="pka-row">' +
-      '<a class="pka-b" target="_blank" rel="noopener" href="' + deckUrl(k) + '">' + (d.k === 'poster' ? '🖼 Mở poster' : '🎞 Mở slide') + '</a>' +
+    var c = el('section', { class: 'pka-deck' }), pic = d.k !== 'video';   /* video: cấp chưa có ảnh slide, chỉ có video mẫu */
+    c.innerHTML = (pic ? '<a class="pka-dki" target="_blank" rel="noopener" href="' + deckUrl(k) + '"><img src="' + ROOT + 'noidung/slides/' + k + '/1.webp" alt=""></a>' : '') + '<div class="pka-dkt"><b>' + (pic ? '🎤 Bài thuyết trình' : '🎬 Video mẫu Speaking') + '</b><span>' + esc(d.t) + '</span><div class="pka-row">' +
+      (pic ? '<a class="pka-b" target="_blank" rel="noopener" href="' + deckUrl(k) + '">' + (d.k === 'poster' ? '🖼 Mở poster' : '🎞 Mở slide') + '</a>' : '') +
       (d.v || []).map(function (v) { return '<a class="pka-b pka-vd" target="_blank" rel="noopener" href="' + esc(v[1]) + '">▶ ' + esc(v[0]) + '</a>'; }).join('') + '</div></div>';
     return c;
   }
@@ -376,7 +377,7 @@
     if (A && norm(location.href) !== A.root) return;
     myDeck(function (k, d) {
       var at = document.querySelector('.lessons') || document.querySelector('a.ls[href], a[href^="bai-"], a[href^="./bai-"]');
-      if (at) at.parentNode.insertBefore(deckCard(k, d), at);
+      if (at) { at = at.closest('.ws-acts') || at; at.parentNode.insertBefore(deckCard(k, d), at); }
     });
   }
   /* thuyết trình mẫu + video mẫu của chủ đề đang học (noidung/map.json) */
@@ -1157,7 +1158,7 @@
     load();
     function load() {
       if (window.PKMedia) return go();
-      var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=2'; sc.onload = go; document.head.appendChild(sc);
+      var sc = document.createElement('script'); sc.src = KIDS + 'media.js?v=3'; sc.onload = go; document.head.appendChild(sc);
     }
   }
   /* giáo viên vào từ cổng giáo viên (đăng nhập ở giaovien/ trong tab này): không có đường sang trang chủ, All levels, Kids exercises, Teaching Map chung

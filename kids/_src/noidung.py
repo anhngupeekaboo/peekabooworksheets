@@ -186,6 +186,7 @@ def build():
             vs = V.get(book + '|' + t['topic']) or []
             if isinstance(vs, str): vs = [['Xem video mẫu', vs]]
             vs = [[re.sub(r'\s*\b20\d\d\b', '', lb).strip(), u] for lb, u in vs]  # không ghi năm (2027) trên nhãn video
+            vs = [[pt['title'].split(' · ', 1)[-1], pt['url']] for pt in sv.get('parts') or [] if pt.get('url')] or vs  # Movers, Flyers: mỗi phần thi một video, thay link video cũ
             pb += (' '.join(f'<a class=vid href="{E(u)}" target=_blank rel=noopener>▶ {E(lb)}</a>' for lb, u in vs) if vs else '<span class="vid off">▶ Video mẫu: đang cập nhật</span>')
             pb += '<p class=vg>🎬 Con xem video mẫu và nghe thật nhiều lần nhé. Sau đó con quay video thuyết trình của mình rồi gửi lên nhóm Children English Club - Binh Duong cho cô xem với nha. Cố gắng lên!</p>'
             pb += '<div class=pls>'
