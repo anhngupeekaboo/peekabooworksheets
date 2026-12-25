@@ -49,7 +49,7 @@
       ['Kết khoá, phiếu', [
         ['mail', 'Gửi kết khoá: nhóm lớp', ['Mở **📋 Danh sách lớp**, bấm lớp, bấm **📣 Phiếu kết khoá**.', 'Chép tin nhắn, tải ảnh, gửi Zalo.', 'Bấm **✓ Đã gửi nhóm lớp**.']],
         ['hearteyes', 'Gửi kết khoá: phụ huynh', ['Trong **📣 Phiếu kết khoá**, mở **Riêng phụ huynh**.', 'Bấm tên bé cần gửi, chép tin nhắn của bé.', 'Bấm **✓ Đã gửi, sang bé tiếp**.']],
-        ['pairs', 'Xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm**.', 'Bấm **Xem phiếu**.', 'Bấm **Đủ rồi, xác nhận** hoặc **Còn thiếu, báo cô**.']],
+        ['pairs', 'Xác nhận phiếu nhận xét', ['Bấm Boo **PNX cần làm**.', 'Bấm **Xem phiếu**.', 'Bấm **Đủ rồi, xác nhận** hoặc **Báo cô sửa phiếu**.']],
         ['report', 'In phiếu, lộ trình', ['Phiếu: **Report cards** ở ô lớp.', 'Lộ trình: **🎯 Lộ trình của bé**.']]
       ]],
       ['Bài tập, đề, tài liệu', [
@@ -79,7 +79,7 @@
         ['quiz', 'Gửi điểm Mock test', ['Ở ô lớp, bấm **Ghi điểm Mock test**.', 'Nhập số câu đúng.', 'Bấm **Gửi điểm cho văn phòng**.']]
       ]],
       ['Phiếu, lịch, tài khoản', [
-        ['write', 'Viết phiếu nhận xét', ['Ở ô lớp, bấm **Report card**.', 'Viết xong bấm **Save**.', 'Lớp kết khoá: bấm thêm **✔ Done**.']],
+        ['write', 'Viết phiếu nhận xét', ['Ở ô lớp, bấm **Report card**.', 'Bí ý: bấm Boo để lấy câu gợi ý. Có lỗi: bấm **Sửa**.', 'Viết xong bấm **Save**.', 'Lớp kết khoá: bấm thêm **✔ Done**.']],
         ['road', 'Xem lịch dạy', ['Bấm **📅 Teaching schedule**.', 'Chọn **My schedule** hoặc **Whole center**.']],
         ['report', 'Xem báo cáo', ['Bấm **📋 Báo cáo 2027**, bấm vào ô.', 'Có chỗ sai: **Gửi phản hồi**.']],
         ['trophy', 'Chụp ảnh vinh danh', ['Ô lớp nhắc tên bé cần chụp.', 'Chụp xong bấm **Đã chụp**.']],
