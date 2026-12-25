@@ -333,7 +333,7 @@ EX.printHTML=async(V,part,kind,level)=>{
    for(const [i,s2] of part.images.entries()){o+='<div class="pfig"><img class="pimg" src="'+await V.url(s2)+'">';
      if(i===0)(part.names||[]).forEach(nm=>{o+='<span class="pnm" style="left:'+nm.x+'%;top:'+nm.y+'%">'+esc(nm.t)+'</span>'});o+='</div>'}
    o+='</div>';
-   if(/^(choice|colour|cloze)$/.test(part.type)||(part.type==='gap'&&items.every(q=>/^\s*(Example:|Picture\s*\d+)/i.test(q.before||''))))return o}
+   if(!part.printText&&/^(choice|colour|cloze)$/.test(part.type)||(part.type==='gap'&&items.every(q=>/^\s*(Example:|Picture\s*\d+)/i.test(q.before||''))))return o}
   if(part.names)o+='<ol class="pq">'+items.map(q=>'<li><b>'+esc(q.text)+'</b> → '+(q.example?'<u><i>'+esc(q.answer)+'</i></u> (example)':LINE)+'</li>').join('')+'</ol>';
   if(part.type==='cloze'){
    const ex=items.find(q=>q.example);
