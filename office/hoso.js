@@ -2,7 +2,7 @@
    "Xoá" chỉ ẩn trên web, Drive vẫn còn nguyên. Mỗi lần mở đều hỏi mã; rời mục là xoá hết khỏi trang (dash.js gọi clear).
    Máy chủ: assign/hoso.gs (dự án Apps Script riêng). Tên và mã hồ sơ chỉ có sau khi nhập đúng mã, không ghi trong file này. */
 window.PKHS = (function () {
-  var API = 'HOSO_API', KHUC = 6291456, TOI_DA = 209715200;
+  var API = 'https://script.google.com/macros/s/AKfycbwCobnll2pBKUUsTtDcY690JkI59slpgNZUHGfwwBgp46iK0JWELcoGr31QLT8kzgpP/exec', KHUC = 6291456, TOI_DA = 209715200;
   var el = PKC.el, st, tk = '', up = null, dangTai = 0;
   var MAU = ['#32469D', '#A65300', '#1B7F4F', '#B3203A', '#6B4FBF', '#0B5A8F'];
   var css = '.hs{margin:18px 0 10px}.hs-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px}.hs-top h2{font-size:clamp(25px,4vw,34px);flex:1 1 auto;margin:0}.hs-top input{font:700 16px Nunito,sans-serif;border:2px solid #33479C;border-radius:999px;padding:8px 16px;color:#22264A;background:#fff;width:230px}' +
