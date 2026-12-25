@@ -1,6 +1,6 @@
 /* 🐻 THANH "PNX CẦN LÀM": Boo ló ra ở mép phải, bấm vào mở danh sách phiếu nhận xét.
    Văn phòng, Dashboard: office/pnx.js gọi. Giáo viên: giaovien/index.html gọi, chỉ lớp của cô.
-   PKThanh({ vai: 'vp' | 'gv', ten, nhac(x), xem(x), lam(x), nop(x) }) trả về { ve({ due, wait, sheet }), baoNop(phiếu mới nộp, sau()), mo(), dong(), loi(chữ) }.
+   PKThanh({ vai: 'vp' | 'gv', ten, nhac(x), xem(x), lam(x), nop(x) }) trả về { ve({ due, wait, file }), baoNop(phiếu mới nộp, sau()), mo(), dong(), loi(chữ) }.
      due  = [{ lop, gv, left, last, nhac, thieu }] phiếu cô chưa nộp, mỗi buổi TEST một phiếu (left: số ngày còn lại, âm là trễ; last: ngày test yyyy-mm-dd; test false = lớp kết khoá không có buổi TEST)
      Mỗi lớp có một timeline từ ngày test tới hạn cuối (ngày test + 7 ngày), chấm to là hôm nay.
      wait = [{ lop, gv, done }] cô đã nộp, văn phòng chưa xác nhận
@@ -25,6 +25,7 @@
     '.pxt-h{flex:none;display:flex;align-items:center;gap:8px;background:#33479C;color:#fff;padding:12px 14px}.pxt-h h2{margin:0;color:#fff;font:800 20px/1.2 "Baloo 2",Nunito,system-ui,sans-serif}.pxt-h i{font-style:normal;background:#C8102E;border-radius:99px;min-width:28px;text-align:center;padding:2px 8px;font-weight:800}.pxt .pxt-x{margin-left:auto;font-weight:800;padding:8px 10px;border-radius:99px;background:#ffffff26}' +
     '.pxt-b{flex:none;display:flex;align-items:center;gap:6px;padding:12px 14px 12px 8px;background:#FFE88A}.pxt-b img{flex:none;width:104px;height:96px;object-fit:contain}.pxt-p{display:flex;flex-direction:column;gap:6px}.pxt-b p{position:relative;margin:0;background:#fff;border-radius:18px;padding:11px 14px;font:800 17px/1.3 "Baloo 2",Nunito,system-ui,sans-serif;color:#33479C}.pxt-b p:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0}' +
     '.pxt-l{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 14px 18px}.pxt h3{margin:16px 0 4px;font:800 16px/1.3 Nunito,system-ui,sans-serif;color:#22264A;display:flex;justify-content:space-between}.pxt ul{list-style:none;margin:0;padding:0}.pxt li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border-radius:14px;background:#EEF1FB}.pxt li>span{flex:1;min-width:0;font-weight:800;font-size:16px}.pxt small{display:block;font-weight:600;font-size:14px;color:#4E5376}.pxt .tre li{background:#FDE7E7}.pxt .nay li{background:#FFEFC2}.pxt .cho li{background:#DDF4EA}' +
+    '.pxt button.pxt-s{text-decoration:underline}.pxt-f form{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pxt-f input{flex:1;min-width:0;box-sizing:border-box;height:44px;border:2px solid #33479C;border-radius:14px;padding:0 14px;font:600 16px Nunito,system-ui,sans-serif;background:#fff;color:#22264A}.pxt-f input:focus-visible{outline:3px solid #F5931E}.pxt .pxt-f form button{background:#33479C;color:#fff;border-radius:99px;padding:10px 20px;font-weight:800}.pxt-f form button[disabled]{opacity:.55}.pxt-k{flex:1 0 100%;margin:0;color:#C8102E;font-weight:800}' +
     '.pxt li button{background:#33479C;color:#fff;border-radius:99px;padding:8px 14px;font-weight:800;font-size:14.5px;white-space:nowrap}.pxt .cho li button{background:#00754F}.pxt li button[disabled]{background:#fff;color:#00754F;cursor:default}' +
     '.pxt li>.pxd-t{flex:0 0 100%;flex-direction:row;align-items:center;gap:8px;margin-top:-4px;font-size:12.5px;line-height:1.2;font-weight:700;color:#4E5376;white-space:nowrap}.pxd-t b{color:#C8102E;font-weight:800}.pxd-c{flex:1;position:relative;display:flex;justify-content:space-between;align-items:center;height:14px}.pxd-c:before{content:"";position:absolute;left:3px;right:3px;top:6px;height:2px;background:#B9C0DC}.pxd-c i{position:relative;width:6px;height:6px;border-radius:99px;background:#B9C0DC}.pxd-c i.qua{background:#33479C}.pxd-c i.cuoi{width:8px;height:8px;background:#C8102E}.pxd-c i.nay{width:12px;height:12px;border:2px solid #fff;box-shadow:0 0 0 2px #33479C}.pxd-c i.cuoi.nay,.pxd-c i.sau{box-shadow:0 0 0 2px #C8102E}.pxd-c i.sau{background:#C8102E}' +
     '@media(prefers-reduced-motion:no-preference){.pxt{animation:pxV .25s ease-out}.pxn.nhay img{animation:pxN .45s 4}}@keyframes pxV{from{transform:translateX(100%)}}@keyframes pxN{30%{transform:scale(1.08,.9)}60%{transform:translateY(-14px) scale(.96,1.06)}}' +
@@ -74,6 +75,14 @@
         el('button', { type: 'button', onclick: function () { tat(); if (L.length === 1) O.xem(L[0]); else mo(); } }, [L.length === 1 ? 'Xem phiếu' : 'Xem danh sách']), el('button', { type: 'button', class: 'w', onclick: tat }, ['Để sau'])]));
       treo.hidden = !hop.hidden;
     }
+    /* mở file báo cáo: hỏi mật khẩu, máy chủ kiểm rồi mới trả link. Mở tab trống ngay lúc bấm để trình duyệt không chặn */
+    var mk = el('input', { type: 'password', autocomplete: 'off', 'aria-label': 'Mật khẩu mở file báo cáo', placeholder: 'Mật khẩu' }), mkB = el('button', { type: 'submit' }, ['Mở']), mkE = el('p', { role: 'alert', class: 'pxt-k', hidden: '' }), mkF = el('form', { hidden: '' }, [mk, mkB, mkE]);
+    var moFile = el('div', { class: 'pxt-f' }, [el('button', { type: 'button', class: 'pxt-s', onclick: function () { mkF.hidden = !mkF.hidden; if (!mkF.hidden) { mk.focus(); mkF.scrollIntoView({ block: 'nearest' }); } } }, ['🔒 Mở file báo cáo phiếu nhận xét']), mkF]);
+    mkF.onsubmit = function (e) {
+      e.preventDefault(); mkE.hidden = true; if (!mk.value) { mk.focus(); return; }
+      var w = window.open('', '_blank'); mkB.disabled = true;
+      O.file(mk.value).then(function (u) { mk.value = ''; mkF.hidden = true; if (w) { w.opener = null; w.location.replace(u); } else location.href = u; }, function (x) { if (w) w.close(); mkE.textContent = x.message; mkE.hidden = false; mk.select(); mkE.scrollIntoView({ block: 'nearest' }); }).then(function () { mkB.disabled = false; });
+    };
     function ve(D) {
       var G = nhom(D, O.vai !== 'gv'), n = O.vai === 'gv' ? D.due.length : D.due.length + D.wait.length, k = G.length ? G[0][0] : 'xong', L = LOI[O.vai], N = O.vai === 'gv' ? D.due.filter(function (v) { return v.nhac; }) : [];
       if (N.length) k = 'nhac';   /* văn phòng vừa nhắc: Boo nói tên lớp */
@@ -85,7 +94,7 @@
       nut.setAttribute('aria-label', 'PNX cần làm' + (n ? ', ' + n + ' lớp' : ', đã xong hết'));
       dau.className = 'pxt-b ' + k; dau.replaceChildren(el('img', { src: IMG + HINH[k] + '.png', alt: '' }), el('div', { class: 'pxt-p' }, tre || N.length ? T.concat(N.filter(function (v) { return v.left >= 0; })).map(function (v) { return el('p', {}, [loiNhac(O.ten, v)]); }) : [el('p', {}, [(L[k] || L.tre).replace('{ten}', O.ten || 'Cô').replace('{n}', G.length ? G[0][2].length : 0)])]));
       ds.replaceChildren.apply(ds, G.map(function (g) { return el('section', { class: g[0] }, [el('h3', {}, [el('span', {}, [g[1]]), g[2].length]), el('ul', {}, g[2].map(function (v) { return dongViec(g[0], v); }))]); }));
-      if (D.sheet) ds.append(el('a', { class: 'pxt-s', href: D.sheet, target: '_blank', rel: 'noopener' }, ['Mở file báo cáo phiếu nhận xét']));
+      if (D.file) ds.append(moFile);
       ds.scrollTop = y;
       if (n > cu) { nut.classList.remove('nhay'); void nut.offsetWidth; nut.classList.add('nhay'); } cu = n;
     }

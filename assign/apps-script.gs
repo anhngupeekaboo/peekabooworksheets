@@ -423,7 +423,17 @@ function pnxList_(d) {
   pnlRows_().forEach(function (r) {   /* lần nhắc hôm nay, lần báo thiếu gần nhất */
     due.forEach(function (c) { if (r[2] !== c.lop || r[3] !== c.gv || r[4] !== c.han) return; if (r[1] === 'nhac' && r[0].slice(0, 10) === today) c.nhac = r[0]; if (r[1] === 'thieu') c.thieu = r[5]; });
   });
-  return { ok: true, wait: rows.filter(function (x) { return !x.xn; }), due: due, sheet: pnxBook_().getUrl() };
+  return { ok: true, wait: rows.filter(function (x) { return !x.xn; }), due: due, file: true };   /* link file báo cáo: chỉ trả khi nhập đúng mật khẩu (pnxFile_) */
+}
+/* nút "Mở file báo cáo phiếu nhận xét" hỏi mật khẩu riêng. Trên GitHub để null vì kho code ai cũng xem được, mật khẩu thật nằm trong bản dán */
+var PNX_MK = null;
+function pnxFile_(d) {
+  var err = pnxStaff_(d); if (err) return { ok: false, error: err };
+  if (!PNX_MK) return { ok: false, error: 'Phần này chưa được bật.' };
+  var cache = CacheService.getScriptCache(), k = 'pnxmk-' + clean_(d.gv, 60), n = +cache.get(k) || 0;
+  if (n >= 5) return { ok: false, error: 'Nhập sai 5 lần rồi. Mình đợi 15 phút rồi thử lại nhé.' };
+  if (String(d.mk || '') !== PNX_MK) { cache.put(k, String(n + 1), 900); return { ok: false, error: 'Mật khẩu chưa đúng. Mình nhập lại nhé.' }; }
+  cache.remove(k); return { ok: true, url: pnxBook_().getUrl() };
 }
 /* Lời báo cho giáo viên (chuông và Boo ở trang giáo viên), tab "Nhắc phiếu": nhac = tới hạn, thieu = phiếu còn thiếu, nhan = đã ghi nhận */
 var PNL_TAB = 'Nhắc phiếu', PNL_HEAD = ['Lúc', 'Loại', 'Lớp', 'Giáo viên', 'Hạn phiếu', 'Nội dung', 'Người gửi'];
@@ -855,6 +865,7 @@ function doPost(e) {
   if (d.type === 'pnx_done') return json_(pnxDone_(d));
   if (d.type === 'pnx_list') return json_(pnxList_(d));
   if (d.type === 'pnx_confirm') return json_(pnxConfirm_(d));
+  if (d.type === 'pnx_file') return json_(pnxFile_(d));
   if (d.type === 'pnx_nhac') return json_(pnxNhac_(d));
   if (d.type === 'pnx_thieu') return json_(pnxThieu_(d));
   if (d.type === 'assign') return json_(assign_(d));

@@ -392,6 +392,12 @@ ok('phiếu trên Drive: lớp lên khoá chưa có file thì hỏi lấy của 
   var d = y.g.drivePnx_('MOVERS A36', '2026-12', '', true); assert.deepEqual([d.error, Array.from(d.goiY), Array.from(d.lops)], ['hoi', ['GRF STARTERS A36'], ['GRF STARTERS A36']]);
   d = y.g.drivePnx_('MOVERS A36', '2026-12', '', true, 'GRF STARTERS A36'); assert.deepEqual([d.khac, d.tab, d.doan, d.students[0].presentation], ['GRF STARTERS A36', 'A2', false, 'A2']); d = y.g.drivePnx_('GRF STARTERS A36', '2026-12', '', true); assert.deepEqual([d.khac, d.tab], ['', 'A2']); assert.equal(y.g.drivePnx_('GRF STARTERS A36', '2026-12', '', false).tab, '');
 });
+ok('phiếu nhận xét: file báo cáo chỉ mở khi đúng mật khẩu, sai 5 lần thì chờ, giáo viên không mở được', function () {
+  var y = bcFile('2026-12-25T09:00:00+07:00', bcC), P = function (mk, gv) { return y.post({ type: 'pnx_file', gv: gv || 'Văn phòng', pw: 'thu', mk: mk }); }; y.g.pnxBook_ = function () { return { getUrl: function () { return 'link'; } }; };
+  assert.equal(P('').ok, false); y.g.PNX_MK = 'mk-thu'; assert.equal(P('mk-thu', 'Ms. Lan').ok, false); assert.equal(P('mk-thu').url, 'link');
+  for (var i = 0; i < 5; i++) assert.equal(P('sai').url, undefined); assert.match(P('mk-thu').error, /15 phút/);
+  assert.equal(/getUrl/.test(String(y.g.pnxList_)), false);   /* danh sách phiếu không kèm link file */
+});
 ok('phiếu nhận xét: nhắc cô, báo thiếu, xác nhận thì cô nhận chuông', function () {
   var y = bcFile('2027-01-20T09:00:00+07:00', bcC), lop = 'GRF STARTERS A36', gv = { gv: 'Ms. Lan', pw: 'thu' }, V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Văn phòng', pw: 'thu', lop: lop, teacher: 'Ms. Lan' }, o)); };
   var due = function () { return V('pnx_list').due.filter(function (x) { return x.lop === lop; })[0]; }, px = function () { return y.post(Object.assign({ type: 'alerts' }, gv)).px; };
