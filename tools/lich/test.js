@@ -337,6 +337,11 @@ ok('phiếu trên Drive: tên tab ghi theo buổi thì lấy tab cuối, bé ch�
   var p = y.g.parsePnxGrid_([H, S, ['', 'VÍ DỤ BÉ HỌC TỐT', 'a', 'b'], ['Trần An', 'Bi', 'a', 'b'], ['', 'ICY', 'a', ''], ['', 'KEN', '', '']]);
   assert.deepEqual(Array.from(p.students).map(function (s) { return s.name + '|' + s.nickname; }), ['Trần An|Bi', 'ICY|ICY']);
 });
+ok('phiếu trên Drive: link folder lưu nhầm từ bản cũ không chặn việc tự tìm file', function () {
+  var y = bcFile('2026-12-25T09:00:00+07:00', bcC), mo = []; y.g.PropertiesService.getScriptProperties().setProperty('pnxurl-STARTERB47', 'https://drive.google.com/drive/folders/16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO');
+  y.g.feedbackMap_ = function () { return { STARTERB47: 'https://drive.google.com/file/d/1WM7LrUSR52HDKiejDKzSOPxnDmD3bllJ/view' }; }; y.g.DriveApp = { getFileById: function (id) { mo.push(id); throw new Error('dừng'); } };
+  assert.throws(function () { y.g.drivePnx_('STARTERS B47', '2026-12', ''); }); assert.deepEqual(mo, ['1WM7LrUSR52HDKiejDKzSOPxnDmD3bllJ']);
+});
 ok('phiếu trên Drive: dán link folder thì tìm file theo tên lớp, lớp lên khoá vẫn nhận file cũ', function () {
   var y = bcFile('2026-12-25T09:00:00+07:00', bcC), L1 = 'https://drive.google.com/file/d/1WM7LrUSR52HDKiejDKzSOPxnDmD3bllJ/view', hoi = [], P = function (lop, url) { return y.post({ type: 'pnx_load', gv: 'Ms. Lan', pw: 'thu', lop: lop, thang: '2026-12', url: url }); };
   y.g.feedbackMap_ = function (f) { hoi.push(f); return { STARTERB47: L1, GRFSTARTERA47: 'khac' }; }; y.g.drivePnx_ = function (lop) { return { url: y.g.PropertiesService.getScriptProperties().getProperty('pnxurl-' + y.g.fbKey_(lop)) }; };

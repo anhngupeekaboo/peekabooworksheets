@@ -1538,7 +1538,7 @@ function tabChon_(names, thang) {
 function tabCuoi_(names) { return names.some(tabThang_) ? '' : names.filter(function (n) { return !/M[ẪẦA]U/i.test(String(n).normalize('NFC')); }).pop() || ''; }
 /* tab: cô tự chọn tab trong file; cuoi: văn phòng xem phiếu hoặc bấm nút lấy phiếu, được lấy tab cuối khi tên tab không ghi tháng */
 function drivePnx_(lop, thang, tab, cuoi) {
-  var own = PropertiesService.getScriptProperties().getProperty('pnxurl-' + fbKey_(lop)) || '';
+  var own = PropertiesService.getScriptProperties().getProperty('pnxurl-' + fbKey_(lop)) || ''; if (/\/folders\//.test(own)) own = '';   /* bản cũ từng lưu nhầm link folder: bỏ qua, tự tìm file theo tên lớp */
   var url = own || fbFind_(feedbackMap_(), lop), id = (String(url).match(/[-\w]{25,}/) || [])[0]; if (!id) return null;
   var f = DriveApp.getFileById(id), mt = f.getMimeType();
   if (mt === MimeType.SHORTCUT) { id = f.getTargetId(); f = DriveApp.getFileById(id); mt = f.getMimeType(); }
