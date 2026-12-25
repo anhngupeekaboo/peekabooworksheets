@@ -209,7 +209,7 @@
     var date = el('input', { type: 'date', 'aria-label': 'Ngày học', value: iso(today) });
     date.onchange = paint;
     /* thanh lọc đầu trang: ngày, giáo viên, cấp độ (office/loc.js); lọc cả thẻ số liệu lẫn các ô lớp */
-    var F = PKLoc({ classes: classes, teachers: allT, date: date, short: short, onChange: function () { paint(); paintTotal(); } });
+    var F = PKLoc({ classes: classes, teachers: allT, date: date, short: short, color: colOf, onChange: function () { paint(); paintTotal(); } });
     function pickDate(v) { date.value = v; paint(); box1.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     var h1 = el('h2', { class: 'pd-h' }), box1 = el('div');
     var h3 = el('h2', { class: 'pd-h', style: 'font-size:22px;margin-top:20px' }), box3 = el('div');

@@ -21,7 +21,7 @@
     var todayL = [], E = o.en;
     var DN = E ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : null;
     var date = el('input', { type: 'date', 'aria-label': 'Ngày học', value: iso(today) }); date.onchange = paint;
-    var F = o.loc ? PKLoc({ classes: classes, teachers: allT.filter(function (t) { return classes.some(function (c) { return c.gv === t; }); }), date: date, short: short, onChange: paint })
+    var F = o.loc ? PKLoc({ classes: classes, teachers: allT.filter(function (t) { return classes.some(function (c) { return c.gv === t; }); }), date: date, short: short, color: colOf, onChange: paint })
       : { gv: '', ok: function (c) { return !F.gv || c.gv === F.gv; }, on: function () { return !!F.gv; }, text: function () { return F.gv ? ' của ' + short(F.gv) : ''; }, setGv: function (t) { F.gv = t || ''; paint(); } };
     var h1 = el('h2', { class: 'pb-h' }), box1 = el('div'), h3 = el('h2', { class: 'pb-h', style: 'margin-top:20px' }), box3 = el('div');
     root.textContent = '';
