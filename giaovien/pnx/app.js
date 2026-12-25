@@ -412,7 +412,7 @@ $('pdfall').addEventListener('click', () => pdf(D.students, safe(LOP + '_' + tha
 
 /* Boo soi lỗi và gợi ý câu (boo.js): giáo viên lúc viết, văn phòng lúc xem phiếu */
 /* tải riêng: máy quá cũ không chạy được Boo thì phiếu vẫn mở và lưu bình thường */
-import('./boo.js?v=1').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
+import('./boo.js?v=2').then(({ Boo }) => { BOO = Boo({ D: () => D, hist: () => HIST, thang: () => thang, lop: LOP, level: LEVEL, key: vnKey, muc: KTM, kt: KT,
   chon: (i) => { if (cur !== i) { cur = i; draw(); preview(); } }, ve: () => { draw(); preview(); }, touch, luu: save, chuaLuu: () => sua, web: () => { if (!KT && MODE === 'drive') setMode('web'); },
   bao: KT ? (l, d) => { KTL = l; KTD = d; ktBao(ktCo); } : null }); if (D) { draw(); BOO.ngay(); } }).catch(() => {});
 if (window.PKMT) { PKMT.init(EP, cred[0], cred[1], { vp: !!office }); PKMT.khi(() => { if (D) { draw(); preview(); } }); }

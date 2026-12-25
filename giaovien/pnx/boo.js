@@ -113,6 +113,8 @@ export function Boo(o) {
       an = false; loi.remove(); o.web(); const T = [...F.querySelectorAll('.stu.on [data-k]')].filter((t) => CAU[t.dataset.k]), t = T.find((x) => !x.value.trim()) || T[0]; if (!t) return;
       moG(t); g.scrollIntoView({ block: 'center' }); tim.focus({ preventScroll: true });
     } }, [el('img', { src: IMG + 'write.png', alt: '' })])]);
+    /* phiếu mở trong khung của trang Giáo viên: đánh dấu khung để Boo PNX cần làm (office/pnx-thanh.js) nhường chỗ, không che Boo này */
+    try { const kh = window.frameElement; if (kh) { kh.classList.add('pk-bv'); window.addEventListener('pagehide', () => kh.classList.remove('pk-bv')); window.addEventListener('pageshow', () => kh.classList.add('pk-bv')); } } catch (e) {}
     document.body.append(hoi); setTimeout(() => loi.remove(), 20000);
   }
   return { soi: () => { clearTimeout(hen); hen = setTimeout(chay, 700); }, ngay: chay, mat: () => { if (hoi) hoi.hidden = false; } };
