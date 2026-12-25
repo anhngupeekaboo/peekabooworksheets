@@ -1,0 +1,23 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nội dung bài học · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<!-- Nội dung học trong tháng của một lớp: mã QR trên phiếu nhận xét mở trang này (?l=lớp&t=2026-12). Chỉ có chủ đề, từ vựng, ngữ pháp, bài thuyết trình, không có tên học sinh. -->
+<script src="../assign/print-lock.js?v=1"></script>
+<style>@page{size:A4;margin:10mm}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eef1f8;font:17px/1.55 'Nunito','Segoe UI',system-ui,sans-serif;color:#1d2340}
+.hd{background:#33479C;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:4px solid #FFDF5A}.hd img{height:46px;border-radius:10px;background:#fff}.hd b{font-size:12px;letter-spacing:.08em;color:#FFDF5A;display:block}.hd h1{margin:0;font-size:21px;line-height:1.25}
+main{max-width:900px;margin:18px auto;padding:0 14px}.wm{position:fixed;left:50%;top:52%;width:62vmin;max-width:420px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:20}
+section{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:16px}h2{margin:0 0 10px;color:#33479C;font-size:21px}h2 small{font-size:14px;color:#5a617c}section p{margin:0;white-space:pre-line;overflow-wrap:anywhere}#m{text-align:center;font-weight:700;padding:30px 0}</style></head>
+<body><img class="wm" src="../superkids/assets/logo.png" alt=""><div class="hd"><img src="../superkids/assets/logo-icon.png" alt=""><div><b>PEEKABOO ENGLISH CENTER · NỘI DUNG BÀI HỌC</b><h1 id="h">Nội dung học trong tháng</h1></div></div>
+<main><p id="m" role="status">Đang mở nội dung bài học…</p>
+<section id="vocab" hidden><h2>📚 Nội dung bài học <small id="cd"></small></h2><p></p></section><section id="grammar" hidden><h2>📘 Ngữ pháp</h2><p></p></section><section id="presentation" hidden><h2>🎤 Thuyết trình <small>bài mẫu</small></h2><p></p></section></main>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search), l = (Q.get('l') || '').trim(), t = Q.get('t') || '', $ = function (i) { return document.getElementById(i); };
+  var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  $('h').textContent = l + (/^\d{4}-\d{2}$/.test(t) ? ' · Tháng ' + +t.slice(5) + '/' + t.slice(0, 4) : '');
+  fetch(EP + '?' + new URLSearchParams({ nd: l, t: t })).then(function (r) { return r.json(); }).then(function (j) {
+    var co = 0; $('cd').textContent = j.topic || '';
+    [['vocab', j.vocabulary || j.topic], ['grammar', j.grammar], ['presentation', j.presentation]].forEach(function (x) { if (!x[1]) return; co = 1; $(x[0]).hidden = false; $(x[0]).querySelector('p').textContent = x[1]; });
+    if (!co) { $('m').textContent = 'Nội dung của lớp này chưa được cập nhật. Ba mẹ nhắn Peekaboo giúp nhé.'; return; }
+    $('m').remove(); var a = location.hash && document.getElementById(location.hash.slice(1)); if (a) a.scrollIntoView();
+  }).catch(function () { $('m').textContent = 'Mạng đang chậm, ba mẹ tải lại trang giúp nhé.'; });
+})();
+</script></body></html>

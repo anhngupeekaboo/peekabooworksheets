@@ -1,8 +1,9 @@
 // Phiếu nhận xét hằng tháng trên cổng giáo viên.
 // Nội dung học lấy sẵn từ templates.json (theo level + chủ đề), Worksheets lấy từ sheet THỐNG KÊ,
 // giáo viên ghi nhận xét, bấm Lưu (về tab "📝 Phiếu nhận xét"), xuất PDF bằng bản vẽ của Report Card Designer.
-import { renderPage } from './render.js?v=6';
+import { renderAll } from './render.js?v=7';
 import { makePdf } from './pdfwriter.js';
+import { layBai } from './bai.js?v=1';
 import { makeZip } from './zip.js?v=1';
 import { MAU, mauCua } from './mau.js?v=1';
 
@@ -51,16 +52,24 @@ const FIELDS = [
 let BOO = null, VID = null, DD = {}, HIST = {}, TPL = {}, D = null, WS = { weeks: [], students: {} }, cur = 0, dirty = false, sua = false, thang = '';
 const newStu = (name, nickname) => { const s = { name: name || '', nickname: nickname || '', ws: [] }; FIELDS.forEach(([k]) => { s[k] = ''; }); return s; };
 const topics = () => TPL[LEVEL] || [];
-const topicFor = (n) => topics().find((t) => n >= t.from && n <= t.to) || topics()[0];
+const topicFor = (n) => topics().filter((t) => t.from <= n).pop() || topics()[0];
+/* số buổi đã học tới ngày test: lớp học tiếp sau test thì trừ các buổi sau ngày đó; lớp đã sang khoá mới (số buổi đếm lại từ đầu) thì là buổi cuối khoá */
+const NGAY = [Q.get('last'), Q.get('test')].find((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '')) || '';
+const BAI = (() => {
+  if (!NGAY) return BUOI; const T0 = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], on = DAYS.toUpperCase().match(/CN|T[2-7]/g) || [], d = new Date(NGAY + 'T00:00'), nay = new Date(); let n = 0;
+  for (d.setDate(d.getDate() + 1); d <= nay; d.setDate(d.getDate() + 1)) if (on.includes(T0[d.getDay()])) n++;
+  return BUOI && BUOI > n ? BUOI - n : 99;
+})();
 
 function wsText(c) { return c ? c.n + ' bài online' + (c.pct != null ? ' · đúng ' + c.pct + '%' : '') : ''; }
 function fillWs(force) {
   // điền cột Worksheets từ thống kê; ô giáo viên đã sửa tay thì giữ (trừ khi bấm cập nhật lại)
-  const seen = new Set(D.students.map((s) => vnKey(s.name)));
-  Object.values(WS.students).forEach((x) => { if (!seen.has(vnKey(x.name))) { D.students.push(newStu(x.name, x.nick)); seen.add(vnKey(x.name)); } });
+  /* bé làm bài online ghi tên gọn hoặc khác nickname vẫn là bé trong lớp; văn phòng xem phiếu thì không thêm bé mới */
+  const co = new Map(), W = Object.values(WS.students);
+  W.forEach((x) => { const y = { name: x.name, nickname: x.nick }, g = D.students.filter((s) => vnKey(s.name) === vnKey(x.name)), h = g.length ? g : D.students.filter((s) => giongBe(s, y)); if (h.length) h.forEach((s) => { if (!co.has(s)) co.set(s, x); }); else if (!KT) { const s = newStu(x.name, x.nick); D.students.push(s); co.set(s, x); } });
   D.weeks = WS.weeks.length ? WS.weeks : D.weeks && D.weeks.length ? D.weeks : ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
   D.students.forEach((s) => {
-    const x = WS.students[vnKey(s.name)];
+    const x = co.get(s);
     if (!s.nickname && x && x.nick) s.nickname = x.nick;
     D.weeks.forEach((_, i) => { if (force || !s.ws[i]) s.ws[i] = wsText(x && x.w[i]); });
   });
@@ -155,20 +164,20 @@ function driveMsg(dr, asked, fold, cu) {
     noi('bad', 'No file named ' + c + ' on Drive yet. ' + (g ? 'Choose a class below, or type a class name.' : 'Type the class whose file you want to open.'), 'Chưa có file tên ' + c + ' trên Drive. ' + (g ? 'Bạn chọn lớp gợi ý bên dưới, hoặc nhập tên lớp khác nhé.' : 'Bạn nhập tên lớp muốn lấy phiếu nhé.'));
   } else if (dr && dr.error === 'no-file') noi('bad', 'No file named ' + LOP + ' in this folder. Please name the file with the class name, or paste the link of the file.', 'Folder này chưa có file tên ' + LOP + '.');
   else if (dr && dr.error) noi('bad', 'Could not open this Drive file. Please share it with the center account (Editor or Viewer), then try again.', 'Chưa mở được file trên Drive. Nhờ giáo viên chia sẻ file cho tài khoản trung tâm nhé.');
-  else if (dr && dr.students && dr.students.length) { const t = dr.file + ' · tab ' + dr.tab.trim() + ' · ' + dr.students.length; noi('ok', '✔ ' + t + (dr.students.length === 1 ? ' student' : ' students') + (cu ? '. The web already has the latest version.' : '.') + (dr.doan ? ' Tab names have no month, so this is the last tab. You can choose another tab below.' : '') + (dr.khac ? ' This is the file of ' + dr.khac + '.' : ''), '✔ ' + t + ' bé' + (cu ? '. Bản trên web đã mới nhất.' : '.') + (dr.doan ? ' Tên tab không ghi tháng nên Boo lấy tab cuối, bạn chọn tab khác bên dưới được nhé.' : '') + (dr.khac ? ' Đây là phiếu của lớp ' + dr.khac + ', bạn xem đúng rồi thì bấm lưu nhé.' : '')); }
+  else if (dr && dr.students && dr.students.length) { const t = dr.file + ' · tab ' + dr.tab.trim() + ' · ' + dr.students.length; noi('ok', '✔ ' + t + (dr.students.length === 1 ? ' student' : ' students') + (cu ? '. The web already has the latest version.' : '.') + (dr.lech ? ' There is no tab for this month yet, so this is the last tab. Please check it before you save.' : '') + (dr.doan ? ' Tab names have no month, so this is the last tab. You can choose another tab below.' : '') + (dr.khac ? ' This is the file of ' + dr.khac + '.' : ''), '✔ ' + t + ' bé' + (cu ? '. Bản trên web đã mới nhất.' : '.') + (dr.lech ? ' File chưa có tab tháng ' + +thang.slice(5) + ' nên Boo lấy tab cuối. Bạn xem đúng phiếu tháng này chưa rồi mới lưu nhé.' : '') + (dr.doan ? ' Tên tab không ghi tháng nên Boo lấy tab cuối, bạn chọn tab khác bên dưới được nhé.' : '') + (dr.khac ? ' Đây là phiếu của lớp ' + dr.khac + ', bạn xem đúng rồi thì bấm lưu nhé.' : '')); }
   else if (dr && dr.tab) noi('bad', 'Tab ' + dr.tab.trim() + ' has no student list yet. You can choose another tab below.', 'Tab ' + dr.tab.trim() + ' chưa có tên bé nào. Bạn chọn tab khác bên dưới được nhé.');
   else if (dr && dr.url) noi(asked ? 'bad' : 'muted', 'File found (' + dr.file + ') but no tab for this month. Please choose the tab below.', 'Có file ' + dr.file + ' nhưng chưa thấy tab của tháng này. Bạn chọn tab bên dưới nhé.');
   else noi(asked ? 'bad' : 'muted', 'No file named ' + LOP + ' on Drive yet.', 'Chưa có file tên ' + LOP + ' trên Drive.');
 }
 /* văn phòng xem phiếu trước khi xác nhận (kt=1, office/pnx.js): mở tháng gần nhất có phiếu, báo bé nào còn thiếu mục nào */
 const KT = !!office && Q.get('kt') === '1' && parent !== window, KTM = [['attendance', 'Chuyên cần'], ['presentation', 'Thuyết trình'], ['behaviour', 'Thái độ'], ['language', 'Khả năng ngôn ngữ'], ['assistance', 'Hướng hỗ trợ']];
-let ktDo = KT, ktCo = false, KTL = [], KTD = 0;   /* KTL, KTD: lỗi Boo thấy, số chỗ sai dấu câu */
+let ktDo = KT, ktCo = false, KTL = [], KTD = 0, KTAB = '';   /* KTL, KTD: lỗi Boo thấy, số chỗ sai dấu câu */
 if (IN) { document.documentElement.classList.add('in'); $('inb').append($('st')); $('ink').options[0].textContent = 'In màu'; $('ink').options[1].textContent = 'Trắng đen'; $('bi').open = true; $('thang').value = Q.get('thang') || ''; if ($('thang').selectedIndex < 0) $('thang').selectedIndex = 0; }
 if (KT) { document.documentElement.classList.add('kt'); document.body.classList.remove('m-drive'); $('dv').hidden = false; }
 function ktBao(co) {
   if (!KT) return;
   const L = D.students.filter((s) => s.name || s.nickname), ten = (s) => s.nickname || s.name.split(' ').slice(-2).join(' ');
-  parent.postMessage({ pnxKt: { thang, co: co && L.length > 0, n: L.length, thieu: L.map((s) => ({ ten: ten(s), muc: KTM.filter(([k]) => !String(s[k] || '').trim()).map((m) => m[1]) })).filter((x) => x.muc.length), loi: KTL, dau: KTD } }, location.origin);
+  parent.postMessage({ pnxKt: { thang, co: co && L.length > 0, n: L.length, thieu: L.map((s) => ({ ten: ten(s), muc: KTM.filter(([k]) => canMuc(s, k) && !String(s[k] || '').trim()).map((m) => m[1]) })).filter((x) => x.muc.length), loi: KTL, dau: KTD, tab: KTAB } }, location.origin);
 }
 /* moi: bấm nút lấy phiếu từ Drive. Bản web mới hơn file Drive thì giữ bản web */
 async function load(url, tab, moi, tu) {
@@ -178,7 +187,8 @@ async function load(url, tab, moi, tu) {
   if (tpl) TPL = tpl;
   if (!j.ok) { status(j.error === 'missing name' ? 'The server needs an update (Apps Script). Please tell the manager.' : errEn(j.error) || 'Could not load the report card.', 'bad'); if (/mật khẩu/.test(j.error || '')) setTimeout(() => location.replace('./'), 1500); return; }
   if (j.saved && !(j.saved.students || []).some((s) => s.name || s.nickname)) j.saved = null;   /* từng bấm Save lúc phiếu chưa có bé nào: coi như chưa lưu, để không che phiếu trên Drive */
-  const coPhieu = !!(j.saved || (j.drive && j.drive.students && j.drive.students.length));
+  const svNx = !!j.saved && j.saved.students.some(coNx);   /* từng lưu lúc chưa có nhận xét nào: phiếu trên Drive vẫn được lấy */
+  const coPhieu = !!((KT ? svNx : j.saved) || (j.drive && j.drive.students && j.drive.students.length));
   if (ktDo && !coPhieu) {   /* lớp kết khoá cuối tháng trước: phiếu nằm ở tháng trước */
     const o = $('thang'); if (o.selectedIndex < o.options.length - 1) { o.selectedIndex++; return load(url, tab, moi, tu); }
     ktDo = false; o.selectedIndex = 0; return load(url, tab, false, tu);
@@ -188,7 +198,7 @@ async function load(url, tab, moi, tu) {
   let msg = '';
   if (j.saved) { D = j.saved; msg = 'Saved report card opened.'; }
   else {
-    const t = short(topicFor(BUOI) || {});
+    const t = short(topicFor(BAI) || {});
     // học sinh: danh sách lớp đang học (DS HS) + các bé của phiếu tháng trước
     const seen = new Set(), list = [];
     (j.roster || []).concat(j.prevStudents || []).forEach((s) => { const k = vnKey(s.name); if (s.name && !seen.has(k)) { seen.add(k); list.push(newStu(s.name, s.nickname)); } });
@@ -197,16 +207,20 @@ async function load(url, tab, moi, tu) {
     msg = topics().length ? 'New report card: lesson content filled in from the lesson plan (topic: ' + (t.topic || '') + '). You can edit it.' : 'New report card: no template for this level yet, please fill in the lesson content.';
   }
   // phiếu cô ghi trên Drive mới hơn bản web → lấy nội dung Drive
-  const dr = j.drive, coDr = !!(dr && dr.students && dr.students.length), layDr = coDr && !!(url || tab || tu || !j.saved || dr.updated > (j.savedAt || 0));
+  const dr = j.drive, coDr = !!(dr && dr.students && dr.students.length), layDr = coDr && !!(url || tab || tu || !svNx || dr.updated > (j.savedAt || 0));
   sua = false;
   if (layDr) { mergeDrive(dr); dirty = true; msg = 'Updated from the Drive report card (' + dr.file + ' · tab ' + dr.tab + ', edited ' + new Date(dr.updated).toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + '). Press Save to keep it on the web.'; }
-  else if (dr && dr.tab) msg += ' Drive tab ' + dr.tab + ' is already on the web.';
+  else if (coDr) { mergeDrive(dr, true); msg += ' Drive tab ' + dr.tab + ' is already on the web.'; }
+  KTAB = coDr && dr.lech ? dr.tab.trim() : '';
+  const tuDien = await dienBai(); if (tuDien) dirty = true;
   gopBe(); status(msg, 'ok'); driveLink(dr); driveMsg(dr, !!(url || tab || moi || tu), j.folder, moi && !layDr);
   D.students.forEach((s) => { s.ws = s.ws || []; FIELDS.forEach(([k]) => { if (s[k] == null) s[k] = ''; }); });
   fillWs(false); fillDd(); D.students.forEach(fillVid);
   if (!D.students.length) D.students.push(newStu());
-  cur = 0; MO = {}; CHEP = LUI = null; dirty = dirty || !j.saved; draw(); preview(); ktCo = coPhieu; ktBao(coPhieu); if (BOO) BOO.ngay(); if (IN) inThanh(coPhieu);
-  if (layDr && !tab && (moi || (url && !office))) return save();
+  cur = 0; MO = {}; CHEP = LUI = null; dirty = dirty || !j.saved; draw(); preview(); ktCo = coPhieu; ktBao(coPhieu); if (BOO) BOO.ngay();
+  if (office && tuDien && svNx && !layDr) await save();   /* lưu nội dung bài vừa tự điền để mã QR trên phiếu mở ra đúng bài */
+  if (IN) inThanh(coPhieu);
+  if (layDr && !tab && !dr.lech && (moi || (url && !office))) return save();
 }
 
 /* nội dung bài học từ lesson plan: ghi ngắn gọn – từ vựng gộp theo DAY, bỏ dòng trống, bài mẫu giữ các câu chính */
@@ -236,17 +250,34 @@ function gopBe() {
     D.students[D.students.indexOf(s)] = y; D.students.splice(D.students.lastIndexOf(y), 1);
   });
 }
-function mergeDrive(dr) {
-  const c = D.common; Object.entries(dr.common || {}).forEach(([k, v]) => { if (v && k in c) c[k] = v; });
+/* khớp từng bé trong file Drive với bé trên web: họ tên trước, nickname sau cùng. Mỗi bé chỉ khớp một lần, để lớp có hai bé cùng nickname không bị ghi đè nhận xét của nhau */
+function khopBe(ds) {
+  const con = new Set(D.students), kq = new Map(), tu = (s) => String(s.name || '').trim().split(/\s+/).map(vnKey).filter(Boolean);
+  const nk = (s) => vnKey(s.nickname), hop = (x, y) => !nk(x) || !nk(y) || nk(x) === nk(y);
+  const khac = (x, y) => { const a = tu(x), b = tu(y); return a.length > 1 && b.length > 1 && !a.some((t) => b.includes(t)); };   /* cùng nickname nhưng họ tên không chung chữ nào: hai bé khác nhau */
+  const vong = (ok) => ds.forEach((x) => {
+    if (kq.has(x)) return; const g = [...con].filter((y) => ok(x, y)); if (g.length !== 1 || ds.filter((z) => !kq.has(z) && ok(z, g[0])).length !== 1) return;
+    kq.set(x, g[0]); con.delete(g[0]);
+  });
+  const ten = (x, y) => !!vnKey(x.name) && vnKey(x.name) === vnKey(y.name);
+  vong((x, y) => ten(x, y) && nk(x) === nk(y)); vong((x, y) => ten(x, y) && hop(x, y)); vong(ten); vong(giongBe);
+  vong((x, y) => !!nk(x) && nk(x) === nk(y) && !khac(x, y));
+  return kq;
+}
+/* trong = true: phiếu trên web mới hơn file Drive, chỉ điền vào ô còn trống, không ghi đè chữ đã có và không thêm bé */
+function mergeDrive(dr, trong) {
+  const c = D.common; Object.entries(dr.common || {}).forEach(([k, v]) => { if (v && k in c && !(trong && c[k])) c[k] = v; });
+  const kd = (/\bD(?:AY)?\s*(\d+)\s*[-–]\s*(\d+)/i.exec(dr.tab || '') || /^\s*(\d+)\s*[-–]\s*(\d+)\s*$/.exec(c.day || '')); if (kd) c.den = +kd[2];   /* phần đang học, để tự điền đúng bài */
+  if (/^[\d\s–-]+$/.test(c.day || '')) c.day = DAYS || c.day;   /* cô ghi DAY 17-24 (số buổi) thay cho thứ học */
+  if (dr.cot && dr.cot.length) D.cot = dr.cot;
+  const kq = khopBe(dr.students);
   dr.students.forEach((x) => {
-    /* nickname trước, rồi họ tên; lớp có hai bé trùng tên thì nickname phải khớp */
-    const nk = vnKey(x.nickname), trung = dr.students.filter((y) => vnKey(y.name) === vnKey(x.name)).length > 1;
-    let s = (nk && D.students.find((y) => vnKey(y.nickname) === nk)) || D.students.find((y) => vnKey(y.name) === vnKey(x.name) && !(trung && nk && vnKey(y.nickname)));
-    if (!s) { const g = D.students.filter((y) => giongBe(x, y)); if (g.length === 1 && dr.students.filter((y) => giongBe(y, g[0])).length === 1) s = g[0]; }
-    if (!s) { s = newStu(x.name, x.nickname); D.students.push(s); }
+    let s = kq.get(x);
+    if (!s) { if (trong) return; s = newStu(x.name, x.nickname); D.students.push(s); }
     if (!s.nickname && x.nickname) s.nickname = x.nickname;
-    FIELDS.forEach(([k]) => { if (x[k]) s[k] = x[k]; });
-    (x.ws || []).forEach((v, i) => { if (v) s.ws[i] = v; });
+    if (x.chung) s.chung = true;
+    FIELDS.forEach(([k]) => { if (x[k] && !(trong && s[k])) s[k] = x[k]; });
+    s.ws = s.ws || []; (x.ws || []).forEach((v, i) => { if (v && !(trong && s.ws[i])) s.ws[i] = v; });
   });
 }
 function driveLink(dr) {
@@ -314,7 +345,7 @@ function draw() {
     phan('bt', 'WORKSHEETS', 'Bài tập online theo tuần', bangBt(s), 'bt'),
     phan('nh', 'HOMEWORK', 'Bài tập về nhà', [el('div', { class: 'hai' }, [o1(s, 'workbook', 'Workbook'), o1(s, 'listening', 'Lồng tiếng Listening (Zalo)'), o1(s, 'kidsaz', 'Lồng tiếng Kids A-Z')]), o1(s, 'video', 'Video trả bài', 'textarea'), vn]),
     phan('tt', 'PRESENTATION', 'Nhận xét phần thuyết trình', [o1(s, 'presentation', 'Thuyết trình', 'textarea', g)]),
-    phan('nx', 'TEACHER’S FEEDBACK', 'Nhận xét của giáo viên', [o1(s, 'behaviour', 'Thái độ', 'textarea', g), o1(s, 'language', 'Khả năng ngôn ngữ', 'textarea', g), o1(s, 'assistance', 'Hướng hỗ trợ', 'textarea', g)]),
+    phan('nx', 'TEACHER’S FEEDBACK', 'Nhận xét của giáo viên', [o1(s, 'behaviour', s.chung ? 'Nhận xét chung' : 'Thái độ', 'textarea', g), o1(s, 'language', 'Khả năng ngôn ngữ', 'textarea', g), o1(s, 'assistance', 'Hướng hỗ trợ', 'textarea', g)]),
     phan('nd', 'LESSON CONTENT', 'Nội dung học trong tháng', noiDung(), 'nd'),
     D.students.length > 1 ? el('div', { class: 'ph-c' }, [-1, 1].map((n) => { const i = (cur + n + D.students.length) % D.students.length; return el('button', { type: 'button', class: 'sua', textContent: n < 0 ? '‹ ' + tenBe(D.students[i], i) : 'Bé tiếp theo: ' + tenBe(D.students[i], i) + ' ›', on: { click: () => { chon(i); document.querySelector('.ph').scrollIntoView(); } } }); })) : '',
   ].filter(Boolean));
@@ -325,7 +356,9 @@ function draw() {
   f.querySelectorAll('textarea').forEach(cao); thanh();
 }
 const tenBe = (s, i) => s.nickname || String(s.name || '').split(' ').slice(-2).join(' ') || 'Bé ' + (i + 1);
-const VIET = ['presentation', 'behaviour', 'language', 'assistance'], xongBe = (s) => VIET.every((k) => String(s[k] || '').trim());
+const VIET = ['presentation', 'behaviour', 'language', 'assistance'], coNx = (s) => VIET.some((k) => String(s[k] || '').trim());
+/* mục phải có của một bé: file gộp chung một cột nhận xét thì chỉ cần cột đó, file không có cột nào thì không tính cột đó là thiếu */
+const canMuc = (s, k) => !VIET.includes(k) || (s.chung ? k === 'behaviour' : !D.cot || D.cot.includes(k)), xongBe = (s) => VIET.every((k) => !canMuc(s, k) || String(s[k] || '').trim());
 function chon(i) { cur = (i + D.students.length) % D.students.length; MO = MO.nd ? { nd: true } : {}; draw(); preview(); }
 
 /* ---------- thanh nút: đổi bé, kiểm tra lỗi, chép và dán, hoàn thành ---------- */
@@ -489,40 +522,57 @@ const assets = (async () => {
   await Promise.all(faces.map((x) => x.load().then((ff) => document.fonts.add(ff)).catch(() => null)));
   await Promise.race([Promise.all(['800 20px "Baloo 2"', '400 14px "Nunito"', '700 14px "Nunito"'].map((x) => document.fonts.load(x, 'Aă').catch(() => null))), new Promise((r) => setTimeout(r, 3500))]);
   const [logo, m1, m2, m3] = await Promise.all(['logo', 'glasses', 'happy', 'laugh'].map((n) => loadImg('pnx/img/' + n + '.webp')));
-  Object.assign(imgs, { logo, mascot1: m1, mascot2: m2, mascot3: m3 });
+  const chim = await loadImg('../superkids/assets/logo.png');
+  Object.assign(imgs, { logo, chim, mascot1: m1, mascot2: m2, mascot3: m3 });
 })();
 /* ---------- ô "Nội dung học" cuối phiếu: link tới trang chi tiết noidung/<level>/<unit>.html ---------- */
 const qrLib = new Promise((ok) => { if (window.qrcode) return ok(window.qrcode); const sc = document.createElement('script'); sc.src = 'pnx/vendor/qrcode.js'; sc.onload = () => ok(window.qrcode); sc.onerror = () => ok(null); document.head.append(sc); });
 let QR = null; qrLib.then((q) => { QR = q; });
-function contentUrl(c, level) {
-  const ts = TPL[level] || []; if (!ts.length) return '';
-  const key = vnKey(c.topic);
-  let i = ts.findIndex((t) => vnKey(t.topic) === key);
-  if (i < 0) i = ts.indexOf(topicFor(BUOI));
-  return new URL('../noidung/' + level.toLowerCase().replace(/\s+/g, '-') + '/' + (i + 1) + '.html', location.href).href;
+/* tên bài ghi trên Drive hay lệch chút ("MY BODY" / "BODY", "COLOR" / "COLORS") vẫn là một bài */
+const tenBai = (t) => vnKey(t).split(' ').filter((w) => !/^(MY|THE|A|AN|OUR|AND)$/.test(w)).map((w) => w.replace(/S$/, '')).join(' ');
+const baiMau = (c, level) => { const k = tenBai(c.topic); return k ? (TPL[level] || []).findIndex((t) => tenBai(t.topic) === k) : -1; };
+/* bài có trong lesson plan của cấp độ thì mở trang bài đó; còn lại mở trang nội dung của lớp (noidung/lop.html, lấy từ phiếu đã lưu hoặc file Drive) */
+function contentUrl(c, level, mau) {
+  const i = baiMau(c, level); if (i >= 0) return new URL('../noidung/' + level.toLowerCase().replace(/\s+/g, '-') + '/' + (i + 1) + '.html', location.href).href;
+  return mau || !(c.topic || c.vocabulary || c.grammar || c.presentation) ? '' : new URL('../noidung/lop.html?' + new URLSearchParams({ l: LOP, t: thang }), location.href).href;
+}
+/* nội dung bài học tự điền, cô không phải nhập: chỉ điền ô còn trống. Trả về true khi có điền thêm */
+async function dienBai() {
+  const c = D.common, K = ['topic', 'vocabulary', 'grammar', 'presentation'], trong = () => K.filter((k) => !String(c[k] || '').trim()); if (!trong().length) return false;
+  let t = null; const i = baiMau(c, LEVEL), g = LEVEL.toLowerCase().replace(/\s+/g, '-');
+  if (i >= 0) t = short(topics()[i]); else if (topics().length) t = c.topic ? null : short(topicFor(c.den || BAI));
+  else if (window.PKC && PKC.planOf(LEVEL, { lop: LOP })) t = await layBai(PKC.planOf(LEVEL, { lop: LOP }).replace(/^.*\/|\.html$/g, '') || g, c.den || BAI, post);
+  let co = false; if (t) trong().forEach((k) => { if (t[k]) { c[k] = t[k]; co = true; } }); return co;
 }
 function qrMatrix(url) {
   if (!QR || !url) return null;
   try { const q = QR(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(); return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, k) => q.isDark(r, k))); } catch (e) { return null; }
 }
 function contentBox(c, level, mau) {
-  const url = contentUrl(c, level); if (!url && !mau) return null;
-  const vocab = String(c.vocabulary || '').split('\n').map((x) => x.replace(/^\s*DAY\s*[\d\s–-]+:?/i, '').trim()).filter(Boolean).join(', ');
-  const gram = String(c.grammar || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 4).join(' · ');
-  const pres = String(c.presentation || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 2).join(mau && !url ? ' · ' : ' ');
+  const url = contentUrl(c, level, mau); if (!url && !mau) return null;
+  const sach = (x) => x.replace(/^[\s\-–*•+#.]+|[\s"“”]+$/g, '').trim(), dai = String(c.topic || '').length > 40;   /* chủ đề dài đã có ở đầu phiếu */
+  const vocab = String(c.vocabulary || '').split('\n').map((x) => sach(x.replace(/^\s*\[?DAY\s*[\d\s–-]+\]?:?/i, ''))).filter(Boolean).join(', ');
+  const gram = String(c.grammar || '').split('\n').map(sach).filter(Boolean).slice(0, 4).join(' · ');
+  const pres = String(c.presentation || '').split('\n').map(sach).filter((x) => x && !/^(INTRO|INTRODUCTION|PART \d.*)$/i.test(x)).slice(0, 2).join(mau && !url ? ' · ' : ' ');
   return { url, qr: qrMatrix(url), items: [
-    { title: 'Nội dung bài học', icon: 'book', text: (c.topic ? c.topic + ': ' : '') + vocab, url: url + '#vocab' },
+    { title: 'Nội dung bài học', icon: 'book', text: (c.topic && !(dai && vocab) ? c.topic + (vocab ? ': ' : '') : '') + vocab, url: url + '#vocab' },
     { title: 'Ngữ pháp', icon: 'star', text: gram, url: url + '#grammar' },
     { title: 'Thuyết trình', icon: 'mic', text: pres ? pres + (url && !(mau && mau.noi) ? ' (có bài mẫu)' : '') : c.topic ? 'Luyện nói theo chủ đề ' + c.topic : '', url: url + '#presentation' }].map((x) => (url ? x : { ...x, url: '' })) };
+}
+/* tên lớp gõ sai trong file (cùng mã lớp, cùng bộ chữ cái, thiếu hoặc đảo một hai chữ) thì in theo tên lớp trên web */
+function tenLop(t) {
+  const x = String(t || '').toUpperCase().trim(), y = LOP.toUpperCase(), ma = (v) => (/[A-Z]?\d+$/.exec(v) || [''])[0], chu = (v) => [...v.replace(/[^A-Z]/g, '')].sort().join('');
+  if (!x || !y) return t || LOP; if (ma(x) !== ma(y) || x[0] !== y[0]) return t;
+  const a = [...chu(x)], b = [...chu(y)]; let khac = 0; a.forEach((c) => { const i = b.indexOf(c); if (i < 0) khac++; else b.splice(i, 1); }); return khac + b.length <= 2 ? LOP : t;
 }
 /* m: phiếu mẫu { c, level, mock, att, weeks }, không có thì là phiếu của lớp */
 function cardData(s, m) {
   const c = m ? m.c : D.common;
-  const fb = [['Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
-    .filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
+  const fb = [[s.chung ? 'Nhận xét chung' : 'Thái độ', s.behaviour], ['Khả năng ngôn ngữ', s.language], ['Hướng hỗ trợ', s.assistance]]
+    .filter(([, v]) => v).map(([k, v]) => '# ' + k + '\n' + String(v).trim().replace(new RegExp('^[-•*\\s]*' + k + '[^:\\n]{0,12}:\\s*', 'i'), '')).join('\n');
   const sh = [['Listening (Zalo)', s.listening], ['Kids A-Z', s.kidsaz]].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v).join('\n');
   return {
-    common: { class: c.class, topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
+    common: { class: m ? c.class : tenLop(c.class), topic: c.topic, teacher: c.teacher, day: c.day, time: c.time, vocabulary: c.vocabulary, grammar: c.grammar, presentation: c.presentation, shadowing: '' },
     content: contentBox(c, m ? m.level : LEVEL, m),
     student: { name: s.name, nickname: s.nickname, worksheets: '', workbook: s.workbook, video: s.video || '', mock: m ? m.mock : mtCua(s), att: m ? m.att : diemDanh(s), shadowing: sh, presentation: s.presentation, feedback: fb,
       parts: { worksheets: (m ? m.weeks : D.weeks).map((w, i) => ({ label: w.replace(/\s*\(.*\)/, ''), value: s.ws[i] || '' })) } },
@@ -530,9 +580,8 @@ function cardData(s, m) {
 }
 async function pages(s, k, m) {
   await assets; await qrLib;
-  // phiếu gọn 1 trang: kết quả cả tháng ở trên, nội dung học (có link chi tiết) ở dưới
-  const cv = document.createElement('canvas'); const r = renderPage(cv, 'one', cardData(s, m), 'vang', imgs, k); cv.links = (r && r.links) || [];
-  return [cv];
+  /* chữ nhận xét từ 12 pt; nhận xét dài thì phiếu có trang 2, trang 3 */
+  return renderAll(cardData(s, m), 'vang', imgs, k);
 }
 /* bản in chỉ vẽ khi mở khung Xem bản in */
 if (office && Q.get('kt') !== '1') $('bi').open = true;
