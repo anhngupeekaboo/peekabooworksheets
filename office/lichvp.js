@@ -24,7 +24,7 @@
     var goc = root, cho = el('div', { hidden: '' }), cc = null, tab = el('div', { class: 'lc-v', role: 'group', 'aria-label': 'Phần', style: 'margin:16px 0 0' }, ['🕘 Lịch chính thức', '🗓 Chọn ca tuần'].map(function (t, i) { return el('button', { type: 'button', 'aria-pressed': String(!i), onclick: function () { [].forEach.call(tab.children, function (b, k) { b.setAttribute('aria-pressed', String(k === i)); }); root.hidden = !!i; cho.hidden = !i; if (!i) load(); else if (cc) cc.reload(); else cc = PKChonCa.mount(cho, EP, u, p); } }, [t]); }));
     root = el('div'); goc.append(tab, root, cho);
     var n0 = new Date(), today = n0.getFullYear() + '-' + ('0' + (n0.getMonth() + 1)).slice(-2) + '-' + ('0' + n0.getDate()).slice(-2);
-    var box = el('div', { class: 'lc lv' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = mon(today), busy = false;
+    var box = el('div', { class: 'lc lv' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = mon(today), busy = false, loc = '';
     root.append(box, dlg); box.append(el('p', { class: 'lc-note' }, ['Đang tải lịch văn phòng…']));
     function post(o) { o.gv = u; o.pw = p; return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
     function fail(t) { box.textContent = ''; box.append(el('p', { class: 'lc-err' }, [t])); }
@@ -39,18 +39,20 @@
 
     function paint() {
       box.textContent = '';
-      var ds = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return lcAdd(W, i); }), ns = names(ds);
+      var ds = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return lcAdd(W, i); }), tat = names(ds), ns;
+      if (tat.indexOf(loc) < 0) loc = ''; ns = loc ? [loc] : tat;   /* lọc theo nhân viên */
       box.append(el('div', { class: 'lc-top' }, [
         el('div', {}, [btn('◀', function () { W = lcAdd(W, -7); paint(); }, '', { 'aria-label': 'Tuần trước', disabled: W <= S.tu ? '' : null }), el('h2', {}, ['Tuần ' + dm(W) + ' – ' + dm(ds[6])]), btn('▶', function () { W = lcAdd(W, 7); paint(); }, '', { 'aria-label': 'Tuần sau', disabled: lcAdd(W, 7) > S.den ? '' : null }), W !== mon(today) ? btn('Tuần này', function () { W = mon(today); paint(); }) : null]),
-        el('div', {}, (S.sua ? [btn('📋 Chép ca tuần trước', copy, 'on'), btn('🕘 Lịch sử', history)] : []).concat([btn('🖨 In / Gửi nhóm', function () { PKIn.vp({ days: ds, ten: ns, o: function (d, n) { return S.at[d + '|' + n]; }, mau: function (n) { return PKLich.VP[Math.max(0, ns.indexOf(n)) % PKLich.VP.length]; }, show: show, ngan: window.PKVP ? PKVP.short : show }); })]))]),
+        el('div', {}, (S.sua ? [btn('📋 Chép ca tuần trước', copy, 'on'), btn('🕘 Lịch sử', history)] : []).concat([btn('🖨 In / Gửi nhóm', function () { PKIn.vp({ days: ds, ten: tat, o: function (d, n) { return S.at[d + '|' + n]; }, mau: function (n) { return PKLich.VP[Math.max(0, tat.indexOf(n)) % PKLich.VP.length]; }, show: show, ngan: window.PKVP ? PKVP.short : show }); })]))]),
         el('p', { class: 'lc-note' }, [S.sua ? 'Bấm vào hàng của từng người để nhập ca, sửa giờ hoặc cho OFF. Giờ ở đây dùng để tính công.' : 'Đây là lịch đã chốt. Muốn chọn ca cho tuần tới, bấm Chọn ca tuần.']));
+      box.append(el('div', { class: 'lc-leg', role: 'group', 'aria-label': 'Lọc theo nhân viên' }, [''].concat(tat).map(function (n) { return el('button', { type: 'button', 'aria-pressed': String(n === loc), style: n ? 'color:' + col(n) : null, onclick: function () { loc = n === loc ? '' : n; paint(); } }, [n ? show(n) : 'Tất cả']); })));
       box.append(PKChonCa.luoi(ds, ns, function (n, d) {
         if (S.nguoi[d] && S.nguoi[d].indexOf(n) < 0) return null; var c = S.at[d + '|' + n];
         return { g: c ? c.g : [], off: c && c.off != null ? c.off : null, nhac: c && thieu(c) ? (c.mau ? 'Chưa ghi giờ' : 'Thiếu giờ ra') : '', bam: S.sua ? function () { edit(d, n); } : null };
       }, true, today));
       /* tổng tháng của tuần đang xem (tháng chứa Thứ 5) */
       var ym = lcAdd(W, 3).slice(0, 7), T = {}; S.o.forEach(function (c) { if (c.d.slice(0, 7) !== ym) return; var t = T[c.ten] = T[c.ten] || { p: 0, n: 0, off: 0, thieu: [] }; if (c.off != null) t.off++; else { t.p += tinh(c); if (tinh(c)) t.n++; if (thieu(c)) t.thieu.push(dm(c.d)); } });
-      box.append(el('h2', { style: 'margin:18px 0 0' }, ['Tổng tháng ' + +ym.slice(5)]), el('div', { class: 'lv-sum' }, names(ds).concat(Object.keys(T)).filter(function (n, i, a) { return a.indexOf(n) === i; }).map(function (n) {
+      box.append(el('h2', { style: 'margin:18px 0 0' }, ['Tổng tháng ' + +ym.slice(5)]), el('div', { class: 'lv-sum' }, tat.concat(Object.keys(T)).filter(function (n, i, a) { return a.indexOf(n) === i && (!loc || n === loc); }).map(function (n) {
         var t = T[n] || { p: 0, n: 0, off: 0, thieu: [] }, tuan = ds.reduce(function (a, d) { return a + tinh(S.at[d + '|' + n]); }, 0); return el('div', { style: 'border-left-color:' + col(n) }, [el('b', { style: 'color:' + col(n) }, [show(n)]), el('strong', {}, [gio(t.p)]), el('small', {}, ['Tuần này ' + gio(tuan)]), el('small', {}, [t.n + ' ngày làm' + (t.off ? ' · OFF ' + t.off : '') + (S.thang[n] ? ' · lương tháng' : '')]), t.thieu.length ? el('small', { style: 'color:#c0392b' }, ['Thiếu giờ: ' + t.thieu.join(', ')]) : null]);
       })));
     }
