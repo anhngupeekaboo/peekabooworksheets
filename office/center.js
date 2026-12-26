@@ -145,8 +145,20 @@
     addEventListener('pk-lop-moi', function () { if (D) taiLai(); else loading = null; });   /* Lịch dạy vừa tạo lớp bổ trợ */
     if (opt.onThu) (loading || load()).then(function (j) { if (j.ok) { D = D || j; thuLoad(); } }, function () {});
     go(0);
-    return dang = { hs: tuO, go: go, tabs: tabs, panel: panel, names: T.map(function (t) { return t[0]; }) };
+    return dang = { tim: tim, nguoi: nguoi, hs: tuO, go: go, tabs: tabs, panel: panel, names: T.map(function (t) { return t[0]; }) };
 
+    /* 🔍 học sinh cho kính lúp (search/search.js): bấm tên bé thì mở thẻ của bé */
+    function nguoi() {   /* giáo viên, nhân viên văn phòng và các lớp không còn trong danh sách đang dạy */
+      return tim().then(function (x) { return x && { gv: uniq(D.gv.map(function (g) { return g.ten.trim(); }).filter(Boolean)), vp: uniq(D.vp.map(function (v) { return v.ten.trim(); }).filter(Boolean)), lop: D.lop }; });
+    }
+    function tim() {
+      return (D ? Promise.resolve(D) : loading || load()).then(function (j) {
+        if (!j.ok) return null; D = D || j;
+        return D.hs.slice().reverse().map(function (h) {
+          return { t: h.ten, s: [lopName(lopOf(h.lop), h.lop), h.gv, hsSt(h)].filter(Boolean).join(' · '), k: [h.sdt, h.ph, h.lop].join(' '), f: function () { cssHs(); hsCard(h, function () {}); } };
+        });
+      });
+    }
     /* ---- Học sinh: thẻ từng bé (nickname to, lớp · cô, nhãn tình trạng, nút gọi phụ huynh) ---- */
     function hsTags(h) {
       var t = hsSt(h), tags = [];
@@ -976,5 +988,5 @@
     cssOnce('pke-o', '.pke-o{all:unset;box-sizing:border-box;cursor:pointer;align-self:flex-start;font:800 14px/1.2 Nunito,sans-serif;background:#fff;color:#33479C;border:2px solid #33479C;border-radius:99px;padding:6px 13px;margin:6px 0 2px}.pke-o:hover{background:#33479C;color:#fff}');
     PKC.hs = function (c) { var b = PKC.el('button', { type: 'button', class: 'pke-o', 'aria-label': 'Học sinh lớp ' + c.lop }, ['👧 Học sinh']); b.onclick = function (e) { e.stopPropagation(); if (dang) dang.hs(c); }; return b; };
   }
-  window.PKCenter = { mount: mount, bubble: bubble, navThu: navThu };
+  window.PKCenter = { tim: function () { return dang ? dang.tim() : Promise.resolve(null); }, nguoi: function () { return dang ? dang.nguoi() : Promise.resolve(null); }, mount: mount, bubble: bubble, navThu: navThu };
 })();
