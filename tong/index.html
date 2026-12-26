@@ -29,12 +29,12 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="../office/luong.js?v=10"></script>
 <script src="../office/lich-core.js?v=3"></script>
 <script src="../office/lich.js?v=7"></script>
-<script src="../office/lichvp.js?v=2"></script><script src="../office/chonca.js?v=2"></script><script src="../office/inlich.js?v=3"></script>
+<script src="../office/ghichu.js?v=1"></script><script src="../office/lichvp.js?v=2"></script><script src="../office/chonca.js?v=2"></script><script src="../office/inlich.js?v=3"></script>
 <script src="../office/kq.js?v=5"></script><script src="../office/loc-cot.js?v=1"></script>
 <script src="../office/huong-dan.js?v=22"></script>
 <script src="../office/baocao.js?v=3"></script>
 <script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script>
-<script src="../speaking-test/placement.js?v=3"></script><script src="../office/tailieu.js?v=3"></script><script src="../office/loc.js?v=1"></script><script src="../office/hoso.js?v=1"></script><script src="dash.js?v=47"></script>
+<script src="../speaking-test/placement.js?v=3"></script><script src="../office/tailieu.js?v=3"></script><script src="../office/loc.js?v=1"></script><script src="../office/hoso.js?v=1"></script><script src="dash.js?v=48"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -54,7 +54,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
         if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : /^Sai tên/.test(j.error) ? 'Wrong password. Tap 👁 to see what you typed.' : 'The server is busy. Please try again in a minute.'; return; }
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true, classes: x[0].classes }); PKVD.init(EP, u, p); PKMT.init(EP, u, p, { vp: 1 }); show(x[0], x[1]); if (window.PKSearch) PKSearch.staff({ role: 'tong', classes: x[0].classes }); PKC.loadResults(EP, u, p); PKPnx.o = { classes: x[0].classes, url: function (c) { return new URL(phieuUrl(c), document.baseURI).href; } }; PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); dash = PKDash(wb, x[0], EP, u, p, function (c) { return nut(c, x[1]); }); [].forEach.call(document.querySelectorAll('header nav a:not(.on)'), function (a) { a.onclick = function (e) { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(a.getAttribute('href')); } }; }); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true, classes: x[0].classes }); PKVD.init(EP, u, p); PKMT.init(EP, u, p, { vp: 1 }); show(x[0], x[1]); if (window.PKSearch) PKSearch.staff({ role: 'tong', classes: x[0].classes }); PKC.loadResults(EP, u, p); PKPnx.o = { classes: x[0].classes, url: function (c) { return new URL(phieuUrl(c), document.baseURI).href; } }; PKTeach.bell(); PKNote.init(EP, u, p); pw.value = ''; var wb = app.querySelector('.wr.body'); dash = PKDash(wb, x[0], EP, u, p, function (c) { return nut(c, x[1]); }); [].forEach.call(document.querySelectorAll('header nav a:not(.on)'), function (a) { a.onclick = function (e) { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); dash.frame(a.getAttribute('href')); } }; }); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
