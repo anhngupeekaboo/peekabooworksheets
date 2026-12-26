@@ -36,6 +36,7 @@ for lv, name, topics in [
     ('grf-starters-c', 'GRF Starters C', ['Classroom, animals, beach', 'Classroom, transport, food', 'Garden, bedroom, park']),
 ]:
     for i, t in enumerate(topics): unit(lv, name, name[-1] + str(i + 1), 'slide' if lv.startswith('grf-') else 'poster', i * 8 + 1, i * 8 + 8, t)
+unit('tinykids-a', 'TinyKids A', 'A3', 'poster', 17, 24, 'Alphabet')
 for lv, name in [('movers-a', 'Movers A'), ('movers-b', 'Movers B'), ('movers-c', 'Movers C'), ('flyers-a', 'Flyers A'), ('flyers-b', 'Flyers B')]:
     for i in (0, 1): unit(lv, name, name[-1] + str(i + 1), 'slide', i * 15 + 1, i * 15 + 15)
 unit('flyers-c', 'Flyers C', 'C1', 'slide', 1, 15)
