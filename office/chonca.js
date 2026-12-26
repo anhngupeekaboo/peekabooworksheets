@@ -51,6 +51,7 @@
 css();
     root.textContent = '';
     var box = el('div', { class: 'lc lcc' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = '', G = {}, me = '', admin = u === 'Tổng', dirty = {}, dang = false, tin = '', loi = '';
+    var rieng = u !== 'Tổng' && window.PKVP && PKVP.toi;   /* tài khoản riêng: chỉ chọn ca của mình */
     try { me = localStorage.getItem('pk_chonca_ten') || ''; } catch (e) {}
     root.append(box, dlg); box.append(el('p', { class: 'lc-note' }, ['Đang tải lịch chọn ca…']));
     function post(o) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p }, o)) }).then(function (r) { return r.json(); }); }
@@ -61,7 +62,7 @@ css();
     function take(j) {
       S = j; W = j.tuan; var g = {};
       S.ten.forEach(function (n) { g[n] = dirty[n] && G[n] ? G[n] : S.c[n] && !S.chot ? JSON.parse(JSON.stringify(S.c[n].g)) : tuFile(n, 0); });
-      G = g; if (S.ten.indexOf(me) < 0) me = ''; loi = j.loi || ''; paint();
+      G = g; if (rieng) me = S.ten.filter(PKVP.cung)[0] || ''; if (S.ten.indexOf(me) < 0) me = ''; loi = j.loi || ''; paint();
     }
     function load(w) { dirty = {}; return post({ type: 'vc', tuan: w || undefined }).then(function (j) { if (!j.ok) throw j.error; take(j); }).catch(function (e) { box.textContent = ''; box.append(el('p', { class: 'lc-err' }, [e === 'missing name' ? 'Mục Chọn ca tuần cần bản Apps Script mới. Sau khi bấm Triển khai, tải lại trang.' : typeof e === 'string' ? e : 'Chưa tải được. Kiểm tra mạng rồi tải lại trang.'])); }); }
     /* mỗi lần đổi ca là tự lưu; đang lưu dở thì đợi xong rồi lưu tiếp */
@@ -87,7 +88,7 @@ css();
       if (S.chot) box.append(el('div', { class: 'cc-ok' }, ['🔒 Lịch tuần này đã chốt lúc ' + S.chot.slice(11) + ' ngày ' + dm(S.chot.slice(0, 10)) + '. Ca bên dưới là lịch chính thức.']), lichTa(S.ta));
       else {
         var s = el('select', { id: 'cc-ai', onchange: function () { if (s.value === '*') { vaoAdmin(); return; } if (u !== 'Tổng') admin = false; me = s.value; try { localStorage.setItem('pk_chonca_ten', me); } catch (e) {} paint(); } }, [el('option', { value: '' }, ['Chọn tên của bạn'])].concat(S.ten.map(function (n) { return el('option', { value: n }, [show(n)]); }), [el('option', { value: '*' }, ['🔒 Admin, sửa tất cả'])]));
-        s.value = admin ? '*' : me;
+        s.value = admin ? '*' : me; if (rieng && PKVP.ta()) { s.value = me; s.disabled = true; }
         box.append(el('div', { class: 'cc-me' }, [el('label', { for: 'cc-ai' }, ['Bạn là']), s, admin ? 'Bấm vào hàng của ai cũng sửa được.' : me ? 'Bấm vào hàng có viền để chọn ca.' : 'Chọn tên trước, rồi bấm vào hàng của mình.', tin ? el('i', { role: 'status' }, [tin]) : null]));
       }
       if (loi) box.append(el('p', { class: 'lc-err', role: 'alert' }, [loi]));
