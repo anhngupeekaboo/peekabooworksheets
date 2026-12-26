@@ -17,11 +17,14 @@ def alt(c):
     return c['title'] + ': ' + ', '.join(t for _, t in c.get('steps', []))
 
 def legend(c, pr):
+    HUE = ['#222', '#666', '#222', '#666', '#222'] if pr else globals()['HUE']
     return '<ul class="lg">' + ''.join(f'<li><svg viewBox="0 0 34 14" width="34" height="14">' + (f'<path d="M1 7H33" stroke="{HUE[i]}" stroke-width="3.5" stroke-dasharray="{DASH[i]}"/>' if c['kind'] == 'line' else f'<rect x="4" width="26" height="14" rx="3" fill="{HUE[i]}" fill-opacity="{[1, .45, .75, .25][i] if pr else 1}"/>') + f'</svg>{e(n)}</li>' for i, (n, _) in enumerate(c['series'])) + '</ul>'
 
 def plot(c, pr):
     W, H, L, B, T, R = 560, 300, 46, 34, 14, 14; X, S = c['x'], c['series']; u = c.get('unit', '%'); f = 14
     mx = nice(max(v for _, vs in S for v in vs) * 1.02); y = lambda v: T + (H - T - B) * (1 - v / mx); n = 5 if mx / 5 == int(mx / 5) else 4
+    if pr: HUE = ['#222', '#666', '#222', '#666', '#222']   # bản in: chỉ dùng đen, xám và nét khác nhau
+    else: HUE = globals()['HUE']
     s = ''.join(f'<path d="M{L} {y(mx*i/n):.1f}H{W-R}" stroke="#d9d3c0"/><text x="{L-7}" y="{y(mx*i/n)+5:.1f}" text-anchor="end" font-size="{f}" fill="#555">{num(int(mx*i/n) if mx*i/n == int(mx*i/n) else mx*i/n)}{u if u == "%" else ""}</text>' for i in range(n + 1))
     if c['kind'] == 'line':
         px = lambda i: L + 26 + (W - L - R - 60) * i / (len(X) - 1)
