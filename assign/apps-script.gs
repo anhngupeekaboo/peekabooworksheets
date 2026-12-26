@@ -266,17 +266,14 @@ function xemMo_(d) {
 }
 function auth_(d) {
   if (XEM_ && d === XEM_) return '';
-  var gv = clean_(d.gv, 60), pw = String(d.pw || '').trim(), cache = CacheService.getScriptCache(), key = 'fail-' + gv;
-  var fails = +(cache.get(key) || 0);
-  if (fails >= 5) return 'Nhập sai quá 5 lần. Cô đợi 15 phút rồi thử lại nhé.';
+  var gv = clean_(d.gv, 60), pw = String(d.pw || '').trim();
   var acc = secretTab_('🔐 Tài khoản GV');
   var rows = acc ? acc.getDataRange().getDisplayValues() : [], ok = false;
   for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && rows[i][1].trim() !== '' && rows[i][1].trim() === pw) ok = true;
-  if (!ok) { cache.put(key, String(fails + 1), 900); return 'Sai tên hoặc mật khẩu.'; }
-  cache.remove(key);
+  if (!ok) { Utilities.sleep(1000); return 'Sai tên hoặc mật khẩu.'; }   /* nhập sai bao nhiêu lần cũng không khoá (mọi tài khoản), chỉ chờ 1 giây */
   return '';
 }
-/* Cô tự đổi mật khẩu trên trang giáo viên (giaovien/doimk.js): phải nhập đúng mật khẩu đang dùng (sai 5 lần thì khoá 15 phút như đăng nhập).
+/* Cô tự đổi mật khẩu trên trang giáo viên (giaovien/doimk.js): phải nhập đúng mật khẩu đang dùng (nhập sai không bị khoá, xem auth_).
    Ghi thẳng vào tab "🔐 Tài khoản GV" nên quản lý vẫn xem và đặt lại được. Tài khoản quản lý (Văn phòng, Tổng, Doanh thu…) chỉ sửa trong file. */
 function pwBad_(p) { return !/^[A-Za-z0-9!@#$%&*_.?-]{6,30}$/.test(p) || /^[@-]/.test(p); }
 function pwChange_(d) {
