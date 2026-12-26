@@ -8,6 +8,8 @@
     var o = [].filter.call(document.querySelectorAll('td.day'), function (t) { var m = t.textContent.match(/(\d+)(?:\s*[-–]\s*(\d+))?/); return m && +m[1] <= +dm[1] && +dm[1] <= +(m[2] || m[1]); })[0];
     if (o) { o.style.boxShadow = 'inset 0 0 0 4px #C23B4E'; o.scrollIntoView({ block: 'center' }); }
   });
+  /* kính lúp 🔍 (search/search.js) cho trang lesson plan mở thẳng; mở trong khung thì dùng kính lúp của trang ngoài */
+  if (window === window.top && !document.querySelector('script[src*="search/search.js"]')) { var ks = document.createElement('script'); ks.src = new URL('../search/search.js?v=1', document.currentScript.src).href; ks.defer = true; (document.head || document.documentElement).appendChild(ks); }
   function signed() { try { return ['pk-portal', 'pk-office', 'pk-teacher'].some(function (k) { return sessionStorage.getItem(k); }); } catch (e) { return false; } }
   /* trang lesson plan đã khoá (assign/lpk.js) tự gọi PKGate() khi chưa đăng nhập */
   var lock = document.documentElement.hasAttribute('data-lpk');

@@ -283,13 +283,16 @@
   document.addEventListener('click', function (e) {
     if (!e.target.closest || e.target.closest('a,button,select,input,label,dialog,.leg,.vd-n,.mt-c')) return;
     var cc = e.target.closest('.cc'), b = cc && cc.querySelector('.res'); if (!b || !b._c) return;
-    var c = b._c, r = RES && RES[c.lop];
+    bang(b._c);
+  });
+  function bang(c) {   /* bảng điểm của lớp; kính lúp (search/search.js) cũng mở bằng hàm này */
+    var r = RES && RES[c.lop];
     if (r || window.PKC.dd) return table(c, r || { s: [], d: [] });
     var d = el('dialog', { class: 'dlg' }), no = el('button', { class: 'pill', type: 'button' }, ['✕ Close']);
     no.onclick = function () { d.close(); }; d.addEventListener('close', function () { d.remove(); });
     d.append(el('div', { class: 'hd2' }, [el('h2', {}, [c.lop]), no]), el('p', {}, [RES ? 'No students or homework results for this class yet.' : 'Homework results are still loading. Please try again in a moment.']));
     document.body.append(d); d.showModal();
-  });
+  }
   function resBox(c) { var b = el('div', { class: 'res' }); b._c = c; paintResults(b); return b; }
   function loadResults(ep, gv, pw) {
     if (window.PKVideo) PKVideo.init(ep, gv, pw);
@@ -318,5 +321,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, road: road, roadTag: roadTag, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { bang: bang, planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, road: road, roadTag: roadTag, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
 })();

@@ -192,6 +192,12 @@
   }
   window.PKTL = {
     TEN: '📚 Tài liệu giảng dạy',
+    /* danh sách file cho kính lúp (search/search.js) */
+    tim: function () {
+      var A = [];
+      L.forEach(function (g) { g[1].forEach(function (x) { A.push({ t: x[0], s: 'Thư mục trên Drive', k: 'tai lieu', u: thuMuc(x[1]), moi: 1 }); x[3].forEach(function (f) { A.push({ t: x[0] + ' · ' + f[1], s: f[2] || 'Mở trên Drive', k: 'tai lieu sach', u: duong(f), moi: 1 }); }); }); });
+      return A;
+    },
     mount: function (div) {
       if (div.firstChild) return;
       css();
