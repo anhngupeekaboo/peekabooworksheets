@@ -20,6 +20,8 @@ UNITS = [importlib.import_module(os.path.basename(f)[:-3]) for f in sorted(glob.
 DAYS = [dict(d, unit=u.UNIT) for u in UNITS for d in u.DAYS]
 assert [d['day'] for d in DAYS] == list(range(1, len(DAYS) + 1)), 'thiếu hoặc lặp Day'
 LEFT = extra.fill(DAYS)   # số bài luyện chưa giao
+for d in DAYS:   # bài nghe luyện thêm: bài cuối của phần về nhà
+    if 'lis' in d: d['hw'] = d['hw'] + [d['lis']]
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
@@ -248,7 +250,7 @@ HEAD = '''<!DOCTYPE html>
 def page(d, part, n, x, items, body, js, sub):
     g, title, boo = info(x); N = len(items)
     crumb = f'IELTS 4.0–5.5 · Day {d["day"]}' + ('' if part == 'cls' else ' · Homework')
-    TAB = {'Vocabulary + Grammar': 'Vocabulary', 'Vocabulary + Reading': 'Vocabulary', 'Writing + Grammar': 'Writing', 'Writing Task 1': 'Writing', 'Writing Task 2': 'Writing', 'Speaking Part 1': 'Speaking', 'Speaking Part 2': 'Speaking'}
+    TAB = {'Vocabulary + Grammar': 'Vocabulary', 'Vocabulary + Reading': 'Vocabulary', 'Writing + Grammar': 'Writing', 'Writing Task 1': 'Writing', 'Writing Task 2': 'Writing', 'Speaking Part 1': 'Speaking', 'Speaking Part 2': 'Speaking', 'Extra practice': 'Extra listening'}
     tab = lambda y: info(y)[1] if y['t'] in ('flash', 'match') else TAB.get(info(y)[0], info(y)[0])
     dots = ''.join(f'<li class="{"c" if i == n else "d" if i < n else ""}"><a href="../bai-{i}/" title="{e(info(y)[1])}"{" aria-current=page" if i == n else ""}><b>{i}</b>{e(tab(y))}</a></li>' for i, y in enumerate(items, 1))
     prev = ('../', '← All lessons') if n == 1 else (f'../bai-{n-1}/', f'← Part {n-1}')
@@ -285,14 +287,14 @@ def hub(d, part, items, subs):
     def row(u, n, t, small, right='', boo='', out=''):
         im = f'<img src="../theme/boo/{boo}.png" alt="">' if boo else ''; tag = f'a href="{e(u)}"{out}' if u else 'div'
         return f'<{tag} class="rw"><b>{n}</b>{im}<span>{e(t)}<small>{e(small)}</small></span>{f"<em>{right}</em>" if right else ""}{"<i>›</i>" if u else ""}</{"a" if u else "div"}>\n'
-    on = ''.join(row(f'bai-{n}/', n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1))
+    on = ''.join(row(f'bai-{n}/', n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1) if x is not d.get('lis'))
     if home:
         on += row('', '🎤', d['app'].replace('Speaking app: ', 'Speaking: '), 'Record and submit in the Speaking app')
         bk = ''.join(row('', '✏️', t, 'Write in the book and bring it to the next lesson') for t in d['book'].split(' · '))
         ex = ''
         for m in range(0, len(d['extra']), 2):
             ex += f'<h3>Set {m//2+1}</h3>\n' + ''.join(row(u, '🎧' if k == 'L' else '📖', t, 'Listening' if k == 'L' else 'Reading', '', '', ' target="_blank" rel="noopener"' if u.startswith('http') else '') for k, t, u in d['extra'][m:m+2])
-        rows = f'<div class="d3"><section class="s1"><h2>💻 Online worksheets</h2>\n{on}</section>\n<section class="s2"><h2>📗 Workbook</h2>\n{bk}</section>\n<section class="s3"><h2>🎧 Extra practice</h2>\n<p>Do one set a day.</p>{ex}</section></div>\n'
+        rows = f'<div class="d3"><section class="s1"><h2>💻 Online worksheets</h2>\n{on}</section>\n<section class="s2"><h2>📗 Workbook</h2>\n{bk}</section>\n<section class="s3"><h2>🎧 Extra practice</h2>\n<p>{"Do these two lessons on different days." if "lis" in d else "Do one set a day."}</p>{ex if "lis" not in d else re.sub("<h3>.*?</h3>", "", ex)}</section></div>\n'
     else:
         a, b, c = d['path']
         rows = f'<div class="aim"><p><b>Remember</b>{e(a)}</p><p class="t"><b>Today</b>{e(b)}</p></div>\n<section class="s1 one"><h2>💻 In-class worksheets <small>{sum(d["mins"])} minutes</small></h2>\n{on}</section>\n'
@@ -325,7 +327,8 @@ def lines_audio(jobs, joins, out, name, lines, gap):
 def concat(ps, dst, gap):
     sil = f'/tmp/i45_tts/sil{gap}.mp3'
     if not os.path.exists(sil): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(gap), '-b:a', '48k', sil], check=True)
-    lst = '/tmp/i45_tts/list.txt'; open(lst, 'w').write(''.join((f"file '{sil}'\n" if k else '') + f"file '{p}'\n" for k, p in enumerate(ps)))
+    lst = f'/tmp/i45_tts/list{os.getpid()}.txt'   # mỗi tiến trình một file, để dựng nhiều Day cùng lúc không lẫn tiếng
+    open(lst, 'w').write(''.join((f"file '{sil}'\n" if k else '') + f"file '{p}'\n" for k, p in enumerate(ps)))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-ar', '24000', '-ac', '1', '-b:a', '48k', dst], check=True)
 
 def prints(d, part, items):   # trang in A4: chọn phần, kiểu, màu, xem trước rồi in
