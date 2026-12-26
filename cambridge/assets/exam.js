@@ -481,7 +481,9 @@ EX.app=async(opt)=>{
    else ts.forEach(t=>{const k=Object.keys(progGet(index.level,t.id)).length;const m=/(\d+) bài/.exec(t.sub||'');
     sideEl.append(h('a',{href:'#/t/'+t.id,class:'it'+(t.id===cur?' on':'')},h('span',{},t.title),h('small',{},m?k+'/'+m[1]:(k?'✓ '+k:''))))})})}
  window.addEventListener('pk-score',()=>setTimeout(side,50));
- async function route(){
+ const veXong=()=>document.dispatchEvent(new CustomEvent('pk:parts'));   /* assign/mon-boo.js gắn món ăn vào góc các ô Part */
+ async function route(){await veTrang();veXong()}
+ async function veTrang(){
   if(!V.plain&&!V.key)return showLock();
   index=index||await V.json('index.json');
   const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
@@ -517,7 +519,7 @@ EX.app=async(opt)=>{
     const b1=h('button',{class:'btn ghost',type:'button'},'🖨 Print '+p.name);b1.onclick=()=>EX.print(V,pp,'ws',index.level+' · '+test.title);
     const b2=h('button',{class:'btn ghost',type:'button'},'🖨 Print answers: '+p.name);b2.onclick=()=>EX.printKey(V,pp,index.level+' · '+test.title);
     pb.append(b1,b2);c.append(pb)}
-   if(!test.practiceOnly)c.append(h('p',{},h('a',{class:'btn gold',href:'#/t/'+test.id+'/full/'+p.code,style:'text-decoration:none;display:inline-block'},'⏱ Start full '+p.name)))});document.dispatchEvent(new CustomEvent('pk:parts'))}   /* assign/mon-boo.js gắn món ăn vào góc từng Part */
+   if(!test.practiceOnly)c.append(h('p',{},h('a',{class:'btn gold',href:'#/t/'+test.id+'/full/'+p.code,style:'text-decoration:none;display:inline-block'},'⏱ Start full '+p.name)))})}
  async function practicePart(test,code){
   const all=flat(test);const i=all.findIndex(x=>x.code===code);const part=all[i];if(!part)return testHome(test);
   root.append(crumb(link('🏠 '+index.level,'#/'),link(test.title,'#/t/'+test.id),part.paperName+' '+part.name));
