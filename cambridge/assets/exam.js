@@ -20,7 +20,7 @@ const progSet=(lv,t,code,d)=>{try{const a=progAll();a[lv]=a[lv]||{};a[lv][t]=a[l
  if(d.stage==='first'||o.first==null)o.first=d.score;o.best=Math.max(o.best||0,d.score);o.n=d.total;o.at=Date.now();a[lv][t][code]=o;localStorage.setItem(PROG_KEY,JSON.stringify(a))}catch(e){}};
 /* 🏅 huy hiệu Boo của bé đang dùng máy, theo từng Part (assign/khen.js ghi); null: khách hoặc giáo viên */
 const huyBe=()=>{try{if(sessionStorage.getItem('pk-teacher')||sessionStorage.getItem('pk-office')||sessionStorage.getItem('pk-portal')||localStorage.getItem('pk-gv')||!(localStorage.getItem('pka-hs')||sessionStorage.getItem('pka-assign')))return null;const s=JSON.parse(localStorage.getItem('pka-student'));return s?(JSON.parse(localStorage.getItem('pk-huy-hieu'))||{})[s.nick||s.given||s.name]||{}:null}catch(e){return null}};
-const huyO=n=>h('span',{class:'hh',role:'img','aria-label':n+'/3 huy hiệu'},...[1,2,3].map(i=>h('img',{src:'../../assign/khen/huy-hieu.png',alt:'',class:i>n?'k':''})));
+const huyO=n=>h('span',{class:'huy-boo',role:'img','aria-label':n+' huy hiệu'},h('img',{src:'../../assign/khen/huy-hieu.png',alt:''}),h('b',{},String(n)));
 let progCur=null;window.addEventListener('pk-score',e=>{if(progCur)progSet(progCur.lv,progCur.t,progCur.code,e.detail)});
 /* Encrypted .bin files load from Hostinger first; GitHub (same folder as the page) is the fallback.
    File names never get reused for new content, so an old copy cannot be served by mistake. */
@@ -514,7 +514,7 @@ EX.app=async(opt)=>{
   c.append(h('h2',{},h('span',{class:'tag'},index.level),' ',test.title));
   test.papers.forEach(p=>{
    c.append(h('h3',{},p.name+(p.minutes?' · '+p.minutes+' minutes':'')));if(test.note)c.append(h('p',{class:'sub'},test.note));
-   const pg=progGet(index.level,test.id),hb=huyBe(),lvp=location.pathname.split('/').filter(Boolean).pop();c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}if(hb)a.append(huyO(hb[lvp+'#/t/'+test.id+'/p/'+x.code]||0));return a})));
+   const pg=progGet(index.level,test.id),hb=huyBe(),lvp=location.pathname.split('/').filter(Boolean).pop();c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}const hn=hb&&hb[lvp+'#/t/'+test.id+'/p/'+x.code];if(hn){a.classList.add('co-hh');a.append(huyO(hn))}return a})));
    const pp=p.parts.map(x=>Object.assign({paperName:p.name},x));
    if(!test.practiceOnly){const pb=h('div',{class:'btns pbar'});
     const b1=h('button',{class:'btn ghost',type:'button'},'🖨 Print '+p.name);b1.onclick=()=>EX.print(V,pp,'ws',index.level+' · '+test.title);

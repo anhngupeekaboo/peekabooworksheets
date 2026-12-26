@@ -176,4 +176,4 @@
  #printArea .pnbox>div{background:#fff!important;border:1.5px solid #000!important;border-radius:6px!important;padding:3mm 4mm!important;text-align:center}
 }
 @media print{#printArea mark{background:none!important;color:inherit!important;padding:0}}
-.plist a .hh{display:inline-flex;gap:1px;margin-left:8px;vertical-align:-5px}.plist a .hh img{width:22px;height:22px}.plist a .hh .k{opacity:.18;filter:grayscale(1)}
+.plist a.co-hh{position:relative;margin:6px 8px 0 0}.plist a .huy-boo{position:absolute;top:-13px;right:-12px;width:30px;height:30px}.plist a .huy-boo img{width:30px;height:30px;display:block}.plist a .huy-boo b{position:absolute;right:-5px;bottom:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#C2410C;border:2px solid #fff;box-sizing:border-box;color:#fff;font:800 11px/14px Nunito,sans-serif;text-align:center}
