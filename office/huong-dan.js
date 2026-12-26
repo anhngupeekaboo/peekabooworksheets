@@ -12,6 +12,8 @@
         ['match', 'Lọc theo cô, cấp độ', ['Mở **🏠 Tổng quan**.', 'Chọn **📅 Ngày**, **👩‍🏫 Giáo viên**, **🎓 Cấp độ**.', 'Xem lại tất cả: **✕ Xoá lọc**.']],
         ['mega', 'Xem có gì mới', ['Bấm chuông **🔔**: bé vừa làm bài, video vừa ghi, ai vừa sửa gì.']],
         ['stars', 'Xem điểm mọi lớp', ['Mở **📊 Kết quả**, gõ tên lớp hoặc tên bé vào ô tìm.', 'Xem điểm từng bài: bấm tên bé.']],
+        ['spell', 'Chữa bài viết', ['Mở **📊 Kết quả**, bấm **✍️ Bài viết**, chọn bài.', 'Bấm **Sửa ngay**, chạm chữ sai để sửa.', 'Bấm **Gửi học sinh**.']],
+        ['quiz', 'Đề kiểm tra', ['Mở **📝 Đề kiểm tra** trong nhóm **📚 Tài liệu**, chọn cấp độ.', 'Dưới tờ đề, bấm **Giao bài** hoặc **In đề**.', 'Xem điểm: bấm **Kết quả đã nộp**.']],
         ['office', 'Xem mật khẩu', ['Mở **👥 Tài khoản**, chọn **🔑 Dashboard**, **🏢 Văn phòng** hoặc **👩‍🏫 Giáo viên**.', 'Bấm **👁 Hiện** để xem, **🙈 Ẩn** để ẩn lại.', 'Cô nào quên: **Đặt lại mật khẩu**.']],
         ['office', 'Xem ai đã làm gì', ['Mở **🧾 Nhật ký thao tác** trong nhóm **👩‍🏫 Giáo viên & VP**.', 'Chọn tên hoặc ngày để lọc.']],
         ['office', 'Cấp tài khoản Văn phòng', ['Mở **👥 Tài khoản**, bấm **＋ Thêm tài khoản**.', 'Chọn tên, nhóm quyền, rồi gửi mật khẩu cho người đó. Tạo một lần cho cả nhóm: **👥 Tạo sẵn cho nhiều người**.', 'Có người nghỉ việc: bấm **Khoá**.']],
@@ -62,7 +64,7 @@
       ]],
       ['Bài tập, đề, tài liệu', [
         ['laptop', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào Zalo của lớp.']],
-        ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn đề.', 'Bấm **📤 Giao bài** hoặc **🖨 In đề**.', 'Xem **📊 Kết quả Placement Test**.']],
+        ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn cấp độ.', 'Dưới tờ đề, bấm **Giao bài** hoặc **In đề**.', 'Xem điểm: bấm **Kết quả đã nộp**.']],
         ['tick', 'Nhận điểm Mock test', ['Xem ô **📝 Kết quả Mock test mới**.', 'Bấm **✓ Đã nhận kết quả**.']],
         ['read', 'Lấy sách, tài liệu', ['Mở **📚 Tài liệu giảng dạy**.', 'Bấm bìa sách, bấm tên file cần mở.', 'Sách Kids: bấm bìa là mở luôn.']]
       ]],
