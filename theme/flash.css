@@ -1,4 +1,4 @@
-/* Flashcard 2 mặt dùng chung (Movers → PET). Cùng tông mẫu A: vàng Peekaboo, chữ navy. */
+/* Flashcard 2 mặt dùng chung (Movers → IELTS): hai mẫu Boo ló đầu (.peek) và Boo nói (.talk). */
 .pkf{--y:#FFD204;--navy:#1F2D6E;--navy2:#32469D;--pink:#E0567A;--line:#F2E3A6;--ink:#2B2F45;--mute:#6B6F86;max-width:680px;margin:14px auto 0;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif}
 .pkf *{box-sizing:border-box}
 .pkf button{font:800 16px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;margin:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -15,23 +15,64 @@
 .pkf-in{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1)}
 .pkf-card.back .pkf-in{transform:rotateY(180deg)}
 .pkf-in.now{transition:none}
-.pkf-f{grid-area:1/1;min-width:0;min-height:390px;border-radius:26px;padding:22px 24px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.pkf-a{background:linear-gradient(165deg,#fff 0,#FFF6C9 100%);border:4px solid var(--y);box-shadow:0 6px 0 #F0C400}
-.pkf-b{background:#fff;border:4px solid var(--navy2);box-shadow:0 6px 0 #1F2D6E;transform:rotateY(180deg)}
-.pkf-w{font:800 clamp(34px,8vw,60px)/1.1 "Baloo 2",Nunito,sans-serif;color:var(--navy);overflow-wrap:anywhere;text-wrap:balance}
-.pkf-w.m{font-size:clamp(28px,6vw,44px)}
-.pkf-w.l{font-size:clamp(23px,4.8vw,34px)}
-.pkf-ipa{font:500 20px/1.3 "Lucida Sans Unicode","Segoe UI",Arial,sans-serif;color:#6a4fb0;margin-top:6px}
-.pkf-p{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 14px;font-size:14px;font-weight:800}
-.pkf-pic{display:flex;justify-content:center;gap:6px;height:150px;margin-bottom:10px}
-.pkf-pic img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.pkf-f{grid-area:1/1;min-width:0;min-height:380px;display:grid;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pkf-b{transform:rotateY(180deg)}
+.pkf-pan{min-width:0;border-radius:40px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pkf-w{font-weight:800;color:var(--navy);overflow-wrap:anywhere;text-wrap:balance;position:relative}
+.pkf-ipa{font:400 23px/1.4 Andika,"Lucida Sans Unicode","Segoe UI",Arial,sans-serif;color:#5d43a5;margin-top:4px;position:relative}
+.pkf-p{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 14px;font-size:14px;font-weight:800;position:relative}
+.pkf-pic{display:flex;justify-content:center;gap:6px;height:146px}
+.pkf-pic img{height:100%;width:auto;max-width:100%;min-width:0;object-fit:contain}
 .pkf-pic svg{height:100%;width:auto;max-width:220px}
 .pkf-pic img.ph{border-radius:14px}
-.pkf-pic .emo{font-size:110px;line-height:150px;white-space:nowrap}
-.pkf-d{font:800 clamp(19px,3.6vw,25px)/1.35 Nunito,sans-serif;color:var(--navy);text-wrap:balance}
-.pkf-v{margin-top:10px;font:800 clamp(19px,3.4vw,24px)/1.3 "Baloo 2",Nunito,sans-serif;color:#C93A62}
-.pkf-e{margin-top:10px;font-size:15.5px;color:#4a4f68;font-style:italic}
-.pkf-hint{position:absolute;left:0;right:0;bottom:11px;font-size:13.5px;color:var(--mute);font-weight:700}
+.pkf-pic .emo{font-size:108px;line-height:146px;white-space:nowrap}
+.pkf-d{color:var(--navy);text-wrap:balance}
+.pkf-v{margin-top:6px;color:#C93A62}
+.pkf-e{margin-top:7px;font-size:15.5px;color:#4a4f68;font-style:italic}
+.pkf-hint{position:absolute;left:0;right:0;bottom:9px;font-size:13.5px;color:#565b75;font-weight:700}
+.pkf-hint:empty{display:none}
+/* khung nền và hai mẫu Boo */
+.pkf-stage{position:relative;isolation:isolate;border-radius:34px;padding:16px 22px 20px;overflow:hidden;transition:background-color .3s}
+.pkf-card{position:relative;z-index:2}
+.pkf-boo img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.pkf-bit{position:absolute;left:calc(50% - 17px);top:42%;width:34px;height:34px;z-index:5;pointer-events:none}.pkf-bit svg{display:block}
+.pkf-sk button{display:flex;align-items:center;gap:7px;padding:3px 14px 3px 8px}.pkf-sk img{width:34px;height:34px;object-fit:contain}
+.pkf-set>.pkf-sk{margin:0 auto}
+.pkf-rb,.pkf-cl,.pkf-sc,.pkf-tail,.pkf-paw{display:none}
+/* Boo ló đầu: chữ mập tròn */
+.peek{background:radial-gradient(circle at 5% 17%,#ffffffa8 0 26px,transparent 27px),radial-gradient(circle at 10% 14%,#ffffffa8 0 36px,transparent 37px),radial-gradient(circle at 95% 20%,#ffffffa8 0 34px,transparent 35px),#CBE9FF;padding-top:126px}
+.peek .pkf-pan{border:7px solid #fff;background:var(--a)}
+.peek.k0{--a:#A9DBFF}.peek.k1{--a:#FFC9DA}.peek.k2{--a:#FFE48A}.peek.k3{--a:#B5EBCB}
+.peek>.pkf-boo{position:absolute;top:10px;left:calc(50% - 95px);width:190px;height:186px;z-index:1}
+.peek>.pkf-boo img{object-position:50% 0}
+.peek .pkf-paw{display:block;position:absolute;top:112px;width:40px;height:33px;border-radius:20px 20px 17px 17px;background:#FCE985;border:3.5px solid #C99412;z-index:3;pointer-events:none}
+.pkf-paw:before,.pkf-paw:after{content:"";position:absolute;bottom:1px;width:3px;height:10px;border-radius:2px;background:#C99412;left:9px}.pkf-paw:after{left:21px}
+.pkf-paw.l{left:calc(50% - 122px)}.pkf-paw.r{left:calc(50% + 82px)}
+.peek .pkf-a .pkf-pan{padding:26px 20px 92px}
+.peek .pkf-rb{display:block;position:absolute;width:190px;left:-62px;bottom:30px;fill:none;stroke-width:15}
+.peek .pkf-cl{display:block;position:absolute;left:0;bottom:-2px;width:100%;height:84px;fill:#fff}
+.peek .pkf-w{font:900 clamp(44px,10.5vw,78px)/1.12 Grandstander,"Baloo 2",Nunito,sans-serif;color:#C93A62;-webkit-text-stroke:11px #fff;paint-order:stroke fill;stroke-linejoin:round}
+.peek .pkf-w.m{font-size:clamp(32px,7.4vw,52px);-webkit-text-stroke-width:9px}.peek .pkf-w.l{font-size:clamp(25px,5.4vw,37px);-webkit-text-stroke-width:7px}
+.peek .pkf-b .pkf-pan{justify-content:flex-start}
+.peek .pkf-top{padding:14px 12px 28px;flex:none}.peek .pkf-top.no{padding:0 0 46px}
+.peek .pkf-low{flex:1;align-self:stretch;background:#fff;position:relative;padding:10px 22px 36px;display:flex;flex-direction:column;justify-content:center}
+.peek .pkf-sc{display:block;position:absolute;left:0;top:-23px;width:100%;height:24px;fill:#fff}
+.peek .pkf-d{font:700 clamp(18px,3.5vw,23px)/1.32 Grandstander,Nunito,sans-serif}.peek .pkf-v{font:900 clamp(21px,4vw,27px)/1.25 Grandstander,"Baloo 2",sans-serif}
+/* Boo nói: chữ viết tay */
+.talk{background:radial-gradient(150px 46px at 112px calc(100% - 30px),#9BD97F 0 99%,transparent),#FFF3C2}
+.talk .pkf-pan{border:6px solid var(--navy);border-radius:54px;background:#fff;padding:24px 22px 38px}
+.talk .pkf-a .pkf-pan{background:var(--q)}
+.talk.k0{--q:#FFE27A}.talk.k1{--q:#FFC9DA}.talk.k2{--q:#BFE3FF}.talk.k3{--q:#C5EFCF}
+.talk .pkf-tail{display:block;position:absolute;z-index:2;left:80px;bottom:-57px;width:80px;height:66px;fill:#fff;stroke:var(--navy);stroke-width:6;stroke-linejoin:round;overflow:visible;pointer-events:none}
+.talk .pkf-a .pkf-tail{fill:var(--q)}
+.talk .pkf-w{font:800 clamp(42px,10vw,72px)/1.2 "Playpen Sans",Nunito,cursive}
+.talk .pkf-w.m{font-size:clamp(30px,7vw,48px)}.talk .pkf-w.l{font-size:clamp(24px,5.2vw,35px)}
+.talk .pkf-top{width:min(100%,250px);margin:0 auto 10px;padding:12px;border-radius:58% 42% 55% 45%/50% 56% 44% 50%;background:var(--q);display:grid;place-items:center}.talk .pkf-top.no{display:none}
+.talk .pkf-d{font:500 clamp(18px,3.4vw,22px)/1.42 "Playpen Sans",Nunito,cursive}.talk .pkf-v{font:700 clamp(20px,3.8vw,26px)/1.32 "Playpen Sans",Nunito,cursive}
+.talk .pkf-hint{bottom:12px}
+.talk .pkf-row{display:flex;align-items:flex-end;gap:16px;margin-top:22px}
+.talk .pkf-boo{width:180px;height:150px;flex:none}
+.talk .pkf-ctl{flex:1;margin:0 0 30px}
 .pkf-ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:20px}
 .pkf-ctl button{border:0;border-radius:999px;min-height:52px;background:var(--navy);color:#fff;padding:0 22px;box-shadow:0 4px 0 #141E4E}
 .pkf-ctl button:active{transform:translateY(2px)}
@@ -51,8 +92,20 @@
 .pkf-list button{border:0;background:#FFF3B0;border-radius:50%;width:38px;height:38px;font-size:15px;cursor:pointer;margin-right:7px;vertical-align:middle}
 @media(max-width:600px){
  .pkf-set{justify-content:center}
- .pkf-f{min-height:390px;padding:18px 14px 38px}
- .pkf-pic{height:128px}.pkf-pic .emo{font-size:94px;line-height:128px}
+ .pkf-stage{padding-left:10px;padding-right:10px;border-radius:28px}
+ .pkf-f{min-height:356px}
+ .pkf-pic{height:124px}.pkf-pic .emo{font-size:90px;line-height:124px}
+ .pkf-sub{gap:8px}.pkf-sub button{padding:4px 12px;white-space:nowrap;font-size:14.5px}.pkf-cnt{min-width:64px;font-size:17px}
+ .pkf-stage .pkf-w.t:not(.l){font-size:31px;-webkit-text-stroke-width:8px}.pkf-stage .pkf-w.tt{font-size:24px;-webkit-text-stroke-width:7px}.talk .pkf-w{-webkit-text-stroke-width:0!important}
+ .pkf-set{gap:8px}.pkf-spd{font-size:0;gap:0}.pkf-spd .pkf-seg button{padding:6px 8px}
+ .pkf-set>.pkf-sk{margin:0}.pkf-sk button{padding:3px 9px}.pkf-sk span{display:none}.pkf-sk img{width:32px;height:32px}
+ .peek{padding-top:118px}.peek>.pkf-boo{width:170px;height:166px;left:calc(50% - 85px);top:12px}.peek .pkf-paw{top:104px}
+ .pkf-paw.l{left:calc(50% - 112px)}.pkf-paw.r{left:calc(50% + 72px)}
+ .peek .pkf-low{padding:8px 14px 34px}
+ .talk{background:radial-gradient(110px 38px at 74px calc(100% - 28px),#9BD97F 0 99%,transparent),#FFF3C2}
+ .talk .pkf-pan{border-radius:44px;padding:20px 14px 36px}.talk .pkf-tail{left:46px}
+ .talk .pkf-row{gap:8px}.talk .pkf-boo{width:116px;height:112px}
+ .talk .pkf-ctl{gap:6px;margin-bottom:18px}.talk .pkf-ctl .ar{width:46px;min-height:46px}.talk .pkf-ctl .go{flex:1 1 0;min-width:0;padding:0 6px;font-size:14.5px;min-height:46px;white-space:normal}
  .pkf-list tr{display:grid;grid-template-columns:54px minmax(0,1fr);border-bottom:2px solid #F2E3A6;padding:8px 0}
  .pkf-list td{border:0;padding:3px 4px;width:auto!important}
  .pkf-list .i{grid-row:1/4}
