@@ -58,7 +58,20 @@
    "review": true,
    "gram": [
     "st_thereis"
-   ]
+   ],
+   "pics": {
+    "What color are the books?": "pk-red-books.jpg",
+    "window": "pk-window.jpg",
+    "What do you do at the desk?": "pk-study.jpg",
+    "What color is the chair?": "pk-black-chair.jpg",
+    "There are eighteen notebooks on the desk": "pk-eighteen-notebooks.jpg",
+    "books": "pk-books.jpg",
+    "There are twelve books on the shelf": "pk-twelve-books.jpg",
+    "How many toys are there in the toy box?": "pk-how-many-toys.jpg",
+    "cabinet": "pk-cabinet.jpg",
+    "what is brown?": "pk-brown-cabinet.jpg",
+    "How many books are there on the shelf?": "pk-how-many-books.jpg"
+   }
   },
   {
    "day": "5-6",
@@ -138,7 +151,24 @@
    "pres": true,
    "gram": [
     "st_can"
-   ]
+   ],
+   "pics": {
+    "The boy can draw": "pk-can-boy-draw.jpg",
+    "The girl can't fly": "pk-can-girl-fly.jpg",
+    "Can the monkey climb?": "pk-can-monkey-climb.jpg",
+    "The seal can swim": "pk-can-seal-swim.jpg",
+    "Can the duck dance?": "pk-can-duck-dance.jpg",
+    "The lion can't sing": "pk-can-lion-sing.jpg",
+    "can you sing?": "pk-can-you-sing.jpg",
+    "The snake can't walk": "pk-can-snake-walk.jpg",
+    "Can the girl read?": "pk-can-girl-read.jpg",
+    "I can't fly": "pk-can-i-fly.jpg",
+    "Can the parrot talk?": "pk-can-parrot-talk.jpg",
+    "The giraffe can't jump": "pk-can-giraffe-jump.jpg",
+    "Can the monkey swim?": "pk-can-monkey-swim.jpg",
+    "The parrot can't write": "pk-can-parrot-write.jpg",
+    "can you cook?": "pk-can-you-cook.jpg"
+   }
   },
   {
    "day": "17-18",
@@ -251,5 +281,17 @@
    "There is a bucket and a spade on the beach.",
    "I can make a sandcastle."
   ]
+ },
+ "pres_pics": {
+  "The boy can draw, but he can't cook.": "pk-can2-boy.jpg",
+  "The girl can read, but she can't fly.": "pk-can2-girl.jpg",
+  "The monkey can climb, but it can't swim.": "pk-can2-monkey.jpg",
+  "The giraffe can walk, but it can't jump.": "pk-can2-giraffe.jpg",
+  "The seal can swim, but it can't run.": "pk-can2-seal.jpg",
+  "The parrot can talk, but it can't write.": "pk-can2-parrot.jpg",
+  "The lion can jump, but it can't sing.": "pk-can2-lion.jpg",
+  "The snake can climb, but it can't walk.": "pk-can2-snake.jpg",
+  "The duck can swim, but it can't dance.": "pk-can2-duck.jpg",
+  "I can sing, but I can't fly.": "pk-can2-i.jpg"
  }
 }
