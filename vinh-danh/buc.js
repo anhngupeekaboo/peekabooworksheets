@@ -63,6 +63,7 @@
   var hetCho = Date.now() + 6000, daChao = false;
   document.addEventListener('pk:vao', function () { hetCho = Date.now() + 6000; chao(); });   /* đợi bé nhập tên xong (assign/vao-web.js) */
   function chao() {
+    if (!window.PKVao && !NUT && !window.PKBUC_DATA && Date.now() < hetCho - 3000) { setTimeout(chao, 200); return; }   /* pop-up hỏi tên chưa nạp xong */
     var o = D && D[ky]; if (daChao || NUT || document.querySelector('.vw') || !o || !o.ds.length || Date.now() > hetCho) return;
     daChao = true;
     try { if (!window.PKBUC_DATA && sessionStorage.getItem('pk-buc-c')) return; sessionStorage.setItem('pk-buc-c', '1'); } catch (e) {}

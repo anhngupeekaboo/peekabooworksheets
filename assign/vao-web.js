@@ -2,7 +2,7 @@
    Teacher → trang giáo viên. Student → cấp độ, mã lớp, tên, nickname. Khớp một bé trong lớp → "Học sinh Peekaboo", bài tự luyện được gửi về cho cô;
    không khớp hoặc bỏ qua → "Khách đang truy cập", vẫn xem web nhưng bài không được ghi nhận.
    Máy nhớ bé trong localStorage pka-hs { name, nick, cls }, khách trong pka-khach (6 giờ). Máy chủ: hs_lop, hs_vao trong apps-script.
-   Chỉ tự hỏi ở trang chủ, Góc tự học, Cambridge, IELTS; trang bài tập khác không hỏi, assign.js tự điền tên bé đã nhớ vào ô Tên. */
+   Chỉ tự hỏi ở trang chủ, Góc tự học, Cambridge (IELTS không có); trang bài tập khác không hỏi, assign.js tự điền tên bé đã nhớ vào ô Tên. */
 (function () {
   if (window.PKVao || window !== window.top) return; window.PKVao = 1;
   var BASE = document.currentScript.src.replace(/[^\/]*$/, ''), ROOT = BASE + '../', BOO = ROOT + 'theme/boo/';
@@ -14,7 +14,7 @@
   if (SS.getItem('pk-office') || SS.getItem('pk-portal') || SS.getItem('pk-teacher') || LS.getItem('pk-gv') || SS.getItem('pka-assign') || /[?&](giao|b)=/.test(location.search)) return;
   var duong = new URL(location.href).pathname, goc = new URL(ROOT, location.href).pathname, con = duong.slice(goc.length).replace(/index\.html$/, '');
   var HOI = /^\/peekaboocambridge\/(index\.html)?$/.test(duong) ||   /* trang chủ có địa chỉ riêng, nạp lại index.html của repo này */
-    duong.indexOf(goc) === 0 && (con === '' || /^(goc-tu-hoc|cambridge|ielts[a-z0-9-]*)\//.test(con));
+    duong.indexOf(goc) === 0 && (con === '' || /^(goc-tu-hoc|cambridge)\//.test(con));
   if (!HOI) return;
   var CAP = [['Kids', ['TinyKids', 'SmartKids', 'SuperKids']], ['Starters', ['Pre Starters', 'Starters', 'GRF Starters']], ['Movers', ['Movers', 'GRF Movers']], ['Flyers', ['Flyers', 'GRF Flyers']], ['KET', ['KET', 'GRF KET']], ['PET', ['PET', 'GRF PET']]];
   var css = '.vw{position:fixed;inset:0;z-index:2147483200;background:#1F2D6EB3;overflow-y:auto;overscroll-behavior:contain;display:flex;padding:16px;box-sizing:border-box;font:600 16px/1.45 Nunito,"Trebuchet MS",sans-serif;color:#22264A}.vw *{box-sizing:border-box;min-width:0}' +

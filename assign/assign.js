@@ -228,7 +228,7 @@
   var student = get(LS, 'pka-student');
   /* bé đã nhập tên ở pop-up vao-web.js và đang tự luyện (không mở từ link cô giao): bài cũng gửi về, ghi theo lớp của bé */
   function hocSinh() {
-    if (A) return null;
+    if (A || /\/ielts[a-z0-9-]*\//.test(location.pathname)) return null;   /* IELTS không có pop-up, không ghi bài tự luyện */
     try { if (SS.getItem('pk-office') || SS.getItem('pk-portal') || SS.getItem('pk-teacher') || LS.getItem('pk-gv')) return null; } catch (e) { return null; }
     var h = get(LS, 'pka-hs'); return h && h.name && h.cls ? h : null;
   }
@@ -1230,7 +1230,7 @@
       var isHome = norm(location.href) === A.root && lessonLinks().length;
       if (!nameOk()) askName(named);
       else fillName();
-      if (isHome) kidHome();
+      if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=1'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
       watch();
       flush();
       hidePrint();
