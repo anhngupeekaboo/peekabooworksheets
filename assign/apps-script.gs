@@ -366,7 +366,7 @@ function tkDs_(d) { var err = tkAdmin_(d); return err ? { ok: false, error: err 
 function tkLuu_(d) {
   var err = tkAdmin_(d); if (err) return { ok: false, error: err };
   var ten = clean_(d.ten, 40), vp = String(d.vp || '').trim(), mk = String(d.mk || ''), loi = function (t) { return { ok: false, error: t }; };
-  if (mk && pwBad_(mk)) return loi('Mật khẩu cần 6 đến 30 chữ hoặc số, không dấu, không khoảng trắng.');
+  if (mk && (mk.length < 5 || pwBad_(mk + '0'))) return loi('Mật khẩu cần 5 đến 29 chữ hoặc số, không dấu, không khoảng trắng.');   /* mật khẩu đầu tiên do quản lý đặt: từ 5 chữ; lúc tự đổi thì từ 6 (pwBad_) */
   if (d.nhom != null && !Object.prototype.hasOwnProperty.call(TK_NHOM, d.nhom)) return loi('Chọn nhóm quyền trước nhé.');
   return gyKhoa_(function () {
     var rows = tkRows_(), m = Utilities.getUuid(), i = -1, o = {};
