@@ -1,0 +1,69 @@
+"""Bản tiếng Anh của khung bài dùng chung (peek.js, day6.js, bank.js, flash.js, trang Flashcards, Matching, Dictation).
+Web IELTS dùng tiếng Anh hoàn toàn, chỉ phần giải thích đáp án giữ tiếng Việt. check() dừng lại nếu còn chữ Việt ngoài phần giải thích."""
+import glob, json, os, re
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+VI = re.compile(r'[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', re.I)
+OK = re.compile(r'\b(?:cafés?|Cafés?|fiancée?)\b')
+
+# file js của khung chung
+JS = [
+ ("'✔ Nộp bài'", "'✔ Submit'"), ("'✔ Nộp lại câu sai'", "'✔ Submit again'"), ("'↻ Retry – làm lại câu sai'", "'↻ Retry the wrong answers'"), ("'👀 Final Review – xem đáp án'", "'👀 Final Review'"), ("'⟲ Làm lại từ đầu'", "'⟲ Start again'"),
+ ("unit:'câu'", "unit:'questions'"), ("unit:'chỗ trống'", "unit:'gaps'"), ("'📝 Lần 1 · '+L.first+' – làm tất cả các '+L.unit", "'📝 '+L.first+': answer all the '+L.unit"),
+ ("'Bạn còn '+blank+' '+L.unit+' chưa làm nhé!'", "'You still have '+blank+' '+L.unit+' to answer.'"),
+ ("'🎉 Tuyệt vời! Đúng hết '+N+'/'+N+'. Bấm Final Review để xem lại đáp án và giải thích.'", "'🎉 Excellent! '+N+'/'+N+' correct. Tap Final Review to read the explanations.'"),
+ ("'Bạn đúng '+sc+'/'+N+'. Có '+w+' '+L.unit+' sai (đánh dấu ✗). Đáp án chưa được hiện – hãy bấm Retry để làm lại chỉ những '+L.unit+' sai.'", "'You got '+sc+'/'+N+'. Tap Retry to try the wrong ones again (marked ✗).'"),
+ ("'Sau Retry: đúng '+sc+'/'+N+'. Bấm Final Review để xem đáp án đúng và giải thích.'", "'After Retry: '+sc+'/'+N+'. Tap Final Review to see the answers and explanations.'"),
+ ("'🔁 Lần 2 · '+L.retry+' – chỉ làm lại '+wrong.length+' '+L.unit+' sai'", "'🔁 '+L.retry+': '+wrong.length+' to try again'"), ("'👀 Lần 3 · '+L.final+' – đáp án & giải thích'", "'👀 '+L.final+': answers and explanations'"),
+ ("'Đáp án đúng đã hiện màu xanh. Đọc phần giải thích để hiểu vì sao nhé!'", "'The correct answers are green. Read the explanations to see why.'"),
+ ("'✓ Đúng'", "'✓ Correct'"), ("'✗ Sai'", "'✗ Wrong'"), ("Đáp án: ", "Answer: "), ("'gợi ý: '", "'hint: '"), ("'aria-label':'chỗ trống'", "'aria-label':'gap'"), ("'Trình duyệt không hỗ trợ đọc từ'", "'This browser cannot read the word aloud'"),
+ ("'Nghe đoạn '", "'Play part '"), ("'Không phát được audio'", "'The audio could not play'"), ("'Chỗ trống '", "'Gap '"), ("'Đoạn '", "'Part '"),
+ ("first:'Lần 1 (không gợi ý)',retry:'Lần 2 (gợi ý chữ cái đầu)',final:'Lần 3 (đáp án)'", "first:'Try 1 (no hints)',retry:'Try 2 (first letters)',final:'Try 3 (answers)'"),
+ ("'✔ Kiểm tra Lần 1'", "'✔ Check'"), ("'✔ Kiểm tra Lần 2'", "'✔ Check again'"), ("'🔤 Lần 2 – làm lại với gợi ý chữ cái đầu'", "'🔤 Try again with the first letters'"), ("'👀 Lần 3 – hiện đáp án đúng'", "'👀 Show the answers'"),
+ ("'✔ Submit – nộp bài'", "'✔ Submit'"), ("'⟲ Làm lại'", "'⟲ Start again'"), ("'📝 Làm tất cả '+N+' câu rồi bấm Submit'", "'📝 Answer all '+N+' questions, then tap Submit'"), ("'Bạn còn '+blank+' câu chưa chọn đáp án nhé!'", "'You still have '+blank+' questions to answer.'"),
+ ("'🎯 Kết quả: <b", "'🎯 Score: <b"), ("'🎉 Tuyệt vời! Đúng hết. Đọc lại giải thích để ghi nhớ nhé.'", "'🎉 Excellent! All correct.'"),
+ ("'Đáp án đúng hiện màu xanh, đáp án bạn chọn sai hiện màu hồng. Đọc phần giải thích bên dưới mỗi câu nhé!'", "'Correct answers are green. Read the explanation under each question.'"),
+ ("'Nghe '+", "'Listen: '+"), ("'Nghe định nghĩa'", "'Listen to the definition'"), ("'Nghe câu ví dụ'", "'Listen to the example'"), ("'⏸ Dừng'", "'⏸ Stop'"), ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip'"), ("h('div',{class:'fv'},'🇻🇳 '+v[3]),", ""),
+ ("  h('td',{class:'vi'},v[3]),\n", ""), ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"), ("'Thẻ '+", "'Card '+"), ("'🔀 Đã trộn thẻ!'", "'🔀 Cards shuffled!'"), ("'👆 Bấm các từ bên dưới theo đúng thứ tự'", "'👆 Tap the words below in the correct order'"),
+]
+FLASH = [("'Tốc độ đọc'", "'Reading speed'"), ("'Tốc độ đọc ' +", "'Reading speed ' +"), ("'👆 Tự lật'", "'👆 I flip'"), ("'🔁 Lật tự động'", "'🔁 Auto flip'"), ("'Thẻ trước'", "'Previous card'"), ("'Thẻ sau'", "'Next card'"), ("'⏮ Từ đầu'", "'⏮ Start'"), ("'🔀 Trộn thẻ'", "'🔀 Shuffle'"),
+ ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip'"), ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"), ("'Mặt sau: '", "'Back: '"), ("'Mặt trước: '", "'Front: '"), ("'🔊 Nghe lại'", "'🔊 Listen again'"), ("'⏸ Tạm dừng'", "'⏸ Pause'"), ("'↺ Học lại từ đầu'", "'↺ Start again'"), ("'▶ Tiếp tục'", "'▶ Continue'"),
+ (", el('div', 'pkf-v', c.vi)", ""), ("cur().vi.length", "cur().d.length"), ("'Nghe ' + c.w", "'Listen: ' + c.w"), ("'Nghe định nghĩa'", "'Listen to the definition'")]
+# trang Flashcards, Matching, Dictation do tools/petcompact và tools/flash dựng
+HTML = [(r'<span class="tag">Phần (\d)</span>', r'<span class="tag">Part \1</span>'), ('Flashcards 2 mặt', 'Flashcards'),
+ (r'👉 <b>Tự lật:</b>.*?ở phía trên thẻ\.', '👉 <b>I flip:</b> tap the card to turn it over and hear the definition. <b>Auto flip:</b> the cards read and turn by themselves. Choose the <b>reading speed</b> above the card.'),
+ (r'Bảng từ vựng – (\d+) từ', r'Word list: \1 words'), ('🔊 Bấm vào từ, 📖, 💬 để nghe\\.', '🔊 Tap a word, 📖 or 💬 to listen.'), (r'▶ Tự động đọc cả (\d+) từ', r'▶ Play all \1 words'),
+ ('<th>Loại từ</th>', '<th>Part of speech</th>'), ('<th>English definition</th>', '<th>Definition</th>'), ('<th>Nghĩa tiếng Việt</th>', ''), ('<th>Câu ví dụ</th>', '<th>Example</th>'),
+ (r'<span class="tag">Lượt (\d)</span> Matching – (\d+) từ', r'<span class="tag">Match</span> \2 words'), ('👉 Chọn từ rồi bấm vào ô trống cạnh định nghĩa đúng\\.', '👉 Tap a word, then tap the box next to its definition.'), (r'🧩 Word Bank – (\d+) từ', r'🧩 Word bank: \1 words'), ("unit:'từ'", "unit:'words'"),
+ ('🎧 Bấm ▶ nghe từng đoạn rồi điền từ còn thiếu\\.', '🎧 Tap ▶ to hear each part, then type the missing words.'), ('<label>Cả bài:</label>', '<label>Full audio:</label>'), ('Tốc độ đoạn:', 'Speed:'),
+ ('First Attempt · Không gợi ý', 'Try 1 · No hints'), ('Retry · Chữ cái đầu', 'Try 2 · First letters'), ('Final Review · Đáp án', 'Try 3 · Answers'), ('aria-label="chỗ trống"', 'aria-label="gap"')]
+
+def english_js(t):
+    for a, b in JS: t = t.replace(a, b)
+    return t
+
+def novi(m):   # bỏ nghĩa Việt khỏi danh sách từ trên trang Flashcards (ảnh minh họa đã chọn xong)
+    V = json.loads(m[1]); return 'const V=' + json.dumps([v[:3] + [''] + v[4:] for v in V], ensure_ascii=False) + ';\n'
+
+def english(dirs):
+    t = open(ROOT + '/theme/flash.js', encoding='utf-8').read()
+    for a, b in FLASH: assert a in t, a; t = t.replace(a, b)
+    t = re.sub(r"flash\\\.js", r"flash-en\\.js", t)
+    open(ROOT + '/theme/flash-en.js', 'w', encoding='utf-8').write('/* Tạo tự động từ flash.js bằng tools/ielts45/build.py, không sửa tay */\n' + t)
+    for f in [f for d in dirs for f in glob.glob(f'{ROOT}/{d}/*/index.html')]:
+        s = open(f, encoding='utf-8').read()
+        for a, b in HTML: s = re.sub(a, b, s)
+        s = re.sub(r'const V=(\[\[.*?\]\]);\n', novi, s).replace('window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));', '').replace('theme/flash.js?v=1', 'theme/flash-en.js?v=1')
+        open(f, 'w', encoding='utf-8').write(s)
+
+def check(dirs):
+    bad = []
+    for f in [f for d in dirs for f in glob.glob(f'{ROOT}/{d}/**/index.html', recursive=True)]:
+        s = open(f, encoding='utf-8').read()
+        s = re.sub(r'"ex": "(?:[^"\\]|\\.)*"', '', s); s = re.sub(r'<div class="fb" hidden.*?</div>', '', s, flags=re.S); s = re.sub(r'<div class="exs".*?</div>', '', s, flags=re.S)
+        bad += [(f.replace(ROOT + '/', ''), x.strip()[:90]) for x in re.split(r'[<>"\n]', s) if VI.search(OK.sub('', x)) and not x.startswith('//')]
+    for f in [ROOT + '/theme/flash-en.js'] + [f for d in dirs[:1] for f in glob.glob(f'{ROOT}/{d}/assets/*.js')]:
+        s = re.sub(r'/\*.*?\*/', '', open(f, encoding='utf-8').read(), flags=re.S)
+        bad += [(f.replace(ROOT + '/', ''), m) for m in re.findall(r"'[^'\n]*'", s) if VI.search(m)]
+    for b in bad[:60]: print('  còn chữ Việt:', *b)
+    if bad: print('  tổng', len(bad), 'chỗ còn chữ Việt')
+    return bad
