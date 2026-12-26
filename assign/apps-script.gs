@@ -272,6 +272,7 @@ function auth_(d) {
   var rows = acc ? acc.getDataRange().getDisplayValues() : [], ok = false;
   for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && rows[i][1].trim() !== '' && rows[i][1].trim() === pw) ok = true;
   if (ok && gv === 'Văn phòng' && !d.inMk && !tkChung_()) return 'Tài khoản dùng chung đã khoá. Bạn đăng nhập bằng tài khoản của mình nhé.';
+  if (ok && gv === 'Tổng' && d.type && !/^vc/.test(d.type) && !tkTong_()) return 'Tài khoản dùng chung đã khoá. Bạn đăng nhập bằng tài khoản của mình nhé.';
   if (!ok) { Utilities.sleep(1000); return 'Sai tên hoặc mật khẩu.'; }   /* nhập sai bao nhiêu lần cũng không khoá (mọi tài khoản), chỉ chờ 1 giây */
   return '';
 }
@@ -296,9 +297,9 @@ function pwChange_(d) {
    Tab "🔐 Tài khoản VP" trong file bảo mật, mỗi người một dòng; chỉ tài khoản Tổng tạo, xem và đặt lại mật khẩu, khoá (tong/taikhoan.js).
    Giáo viên vẫn ở tab "🔐 Tài khoản GV". Danh sách (tk_ds) không kèm mật khẩu; bấm Hiện thì web mới hỏi từng mật khẩu (tk_mk).
    Web gửi gv = 'VP:<mã>'. tkMo_ kiểm mật khẩu rồi chạy tiếp như tài khoản "Văn phòng", nên mọi phần cũ dùng nguyên; tên người sửa lấy từ tài khoản, không lấy từ web.
-   Nhóm: 'vp' = nhân viên văn phòng, đủ quyền Văn phòng; 'ta' = trợ giảng, chỉ các lệnh trong TK_TA. Thêm lệnh mới cho trợ giảng thì phải ghi vào TK_TA. */
+   Nhóm: 'ad' = quản lý, chạy như tài khoản "Tổng" (vào Dashboard và Văn phòng, mỗi người một tên trong nhật ký); 'vp' = nhân viên văn phòng, đủ quyền Văn phòng; 'ta' = trợ giảng, chỉ các lệnh trong TK_TA. Thêm lệnh mới cho trợ giảng thì phải ghi vào TK_TA. */
 var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Mật khẩu', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
-var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
+var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { ad: 'Quản lý', vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
 var TK_TA = ['login', 'lp_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
   'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo'];
 function tkRows_() { var sh = secretTab_(TK_TAB), n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, TK_HEAD.length).getDisplayValues() : []; }
@@ -313,9 +314,9 @@ function tkMo_(d) {
   if (r[TK.khoa]) return { ok: false, khoa: 1, error: 'Tài khoản này đã khoá. Bạn liên hệ quản lý nhé.' };
   if (d.type === 'pw_change') return tkDoi_(i, d);
   if (d.type === 'photo') return { ok: false, error: 'Tài khoản này không đổi ảnh được.' };
-  if (r[TK.nhom] !== 'vp' && TK_TA.indexOf(d.type) < 0) return { ok: false, quyen: 1, error: 'Tài khoản trợ giảng không dùng được phần này.' };
-  TK_ = { d: d, id: ma, ten: clean_(r[TK.ten], 40), vp: r[TK.vp], nhom: r[TK.nhom] === 'vp' ? 'vp' : 'ta' };
-  d.gv = 'Văn phòng'; delete d.pw; d.ns = d.nhap = TK_.vp; d.nsTen = d.nhapTen = TK_.ten; if (TK_.nhom === 'ta') { delete d.pin; delete d.url; }
+  if (r[TK.nhom] !== 'vp' && r[TK.nhom] !== 'ad' && TK_TA.indexOf(d.type) < 0) return { ok: false, quyen: 1, error: 'Tài khoản trợ giảng không dùng được phần này.' };
+  TK_ = { d: d, id: ma, ten: clean_(r[TK.ten], 40), vp: r[TK.vp], nhom: r[TK.nhom] === 'vp' || r[TK.nhom] === 'ad' ? r[TK.nhom] : 'ta' };
+  d.gv = TK_.nhom === 'ad' ? 'Tổng' : 'Văn phòng'; delete d.pw; d.ns = d.nhap = TK_.vp; d.nsTen = d.nhapTen = TK_.ten; if (TK_.nhom === 'ta') { delete d.pin; delete d.url; }
   if (d.type === 'nt_tat') d.ten = [ntCa_().ng.filter(tkLa_)[0] || TK_.vp];
   if (d.type === 'vc_luu' && laTa_() && !tkLa_(d.ten)) return { ok: false, error: 'Bạn chỉ chọn ca của mình nhé.' };
   if (d.type === 'login') try { tkGhi_(i, { vao: pdLuc_() }); } catch (e) {}
@@ -326,9 +327,11 @@ function tkDoi_(i, d) {
   var moi = String(d.moi || ''); if (pwBad_(moi)) return { ok: false, error: 'Please use 6 to 30 letters or numbers, with no spaces or accents.' };
   tkGhi_(i, { mk: moi }); SpreadsheetApp.flush(); return { ok: true };
 }
-/* tên cho ô đăng nhập (công khai, không kèm nhóm); chung = tài khoản dùng chung còn mở không */
-function tkTen_() { return { ok: true, ds: tkRows_().filter(function (r) { return r[TK.id] && !r[TK.khoa]; }).map(function (r) { return { id: r[TK.id], ten: r[TK.ten] }; }), chung: tkChung_() }; }
+/* tên cho ô đăng nhập (công khai); ad = vào được Dashboard; tong, chung = tài khoản dùng chung còn mở không */
+function tkTen_() { return { ok: true, ds: tkRows_().filter(function (r) { return r[TK.id] && !r[TK.khoa]; }).map(function (r) { return { id: r[TK.id], ten: r[TK.ten], ad: r[TK.nhom] === 'ad' ? 1 : undefined }; }), chung: tkChung_(), tong: tkTong_() }; }
 function tkChung_() { return PropertiesService.getScriptProperties().getProperty('VP_CHUNG') !== '0'; }
+/* tài khoản Tổng dùng chung: khoá đăng nhập khi quản lý đã có tài khoản riêng. Mật khẩu Tổng vẫn dùng để vào sửa, chốt lịch chọn ca (vc) */
+function tkTong_() { return PropertiesService.getScriptProperties().getProperty('TONG_CHUNG') !== '0'; }
 function tkAdmin_(d) { var err = auth_(d); if (err) return err; return !d.xem && CENTER_ROLES[clean_(d.gv, 60)] === 'admin' ? '' : 'Chỉ tài khoản Tổng quản lý được tài khoản.'; }
 /* tài khoản giáo viên: các cô trong Lịch dạy và mọi dòng "Ms." / "Mr." của tab 🔐 Tài khoản GV; dong = dòng trong tab (0: chưa có mật khẩu) */
 function tkGvs_() {
@@ -355,7 +358,7 @@ function tkGv_(d) {
   });
 }
 function tkRa_() {
-  return { ok: true, chung: tkChung_(), gv: tkGvs_().ds.map(function (g) { return { ten: g.ten, co: g.mk ? 1 : 0 }; }), vp: rowsOf_(SpreadsheetApp.openById(DSHS_ID), 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }),
+  return { ok: true, chung: tkChung_(), tong: tkTong_(), toi: TK_ ? TK_.id : '', gv: tkGvs_().ds.map(function (g) { return { ten: g.ten, co: g.mk ? 1 : 0 }; }), vp: rowsOf_(SpreadsheetApp.openById(DSHS_ID), 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }),
     ds: tkRows_().filter(function (r) { return r[TK.id]; }).map(function (r) { return { id: r[TK.id], ten: r[TK.ten], vp: r[TK.vp], nhom: r[TK.nhom], khoa: r[TK.khoa], vao: r[TK.vao], tao: r[TK.tao] }; }) };
 }
 function tkDs_(d) { var err = tkAdmin_(d); return err ? { ok: false, error: err } : tkRa_(); }
@@ -377,16 +380,22 @@ function tkLuu_(d) {
     } else {
       rows.forEach(function (r, j) { if (r[TK.id] === String(d.id)) i = j; }); if (i < 0) return loi('Không thấy tài khoản này. Tải lại trang nhé.');
       if (ten) o.ten = ten; if (d.nhom) o.nhom = d.nhom; if (mk) { o.mk = mk; } if (d.khoa != null) o.khoa = +d.khoa ? pdLuc_() : '';
-      if (!tkChung_() && (+d.khoa || d.nhom === 'ta') && !rows.some(function (r, j) { return j !== i && r[TK.nhom] === 'vp' && !r[TK.khoa]; })) return loi('Phải còn ít nhất một nhân viên văn phòng đang mở. Mở lại tài khoản chung trước nhé.');
+      if (!tkChung_() && (+d.khoa || d.nhom === 'ta') && !rows.some(function (r, j) { return j !== i && r[TK.nhom] !== 'ta' && !r[TK.khoa]; })) return loi('Phải còn ít nhất một nhân viên văn phòng đang mở. Mở lại tài khoản chung trước nhé.');
+      if (TK_ && TK_.id === rows[i][TK.id] && (+d.khoa || d.nhom && d.nhom !== 'ad')) return loi('Bạn không tự khoá hoặc đổi nhóm của mình được.');
+      if (!tkTong_() && rows[i][TK.nhom] === 'ad' && (+d.khoa || d.nhom && d.nhom !== 'ad') && !rows.some(function (r, j) { return j !== i && r[TK.nhom] === 'ad' && !r[TK.khoa]; })) return loi('Phải còn ít nhất một tài khoản quản lý đang mở. Mở lại tài khoản Tổng trước nhé.');
       tkGhi_(i, o);
     }
     SpreadsheetApp.flush(); return tkRa_();
   });
 }
-/* mở hoặc khoá tài khoản "Văn phòng" dùng chung */
+/* mở hoặc khoá tài khoản dùng chung: "Văn phòng", hoặc "Tổng" (tong: 1; phải đang vào bằng tài khoản quản lý riêng để không ai bị khoá ở ngoài) */
 function tkChungDat_(d) {
   var err = tkAdmin_(d); if (err) return { ok: false, error: err };
-  if (!+d.mo && !tkRows_().some(function (r) { return r[TK.nhom] === 'vp' && !r[TK.khoa]; })) return { ok: false, error: 'Tạo ít nhất một tài khoản nhân viên văn phòng trước nhé.' };
+  if (d.tong) {
+    if (!+d.mo && !(TK_ && TK_.nhom === 'ad')) return { ok: false, error: 'Đăng nhập Dashboard bằng tài khoản riêng của mình rồi mới khoá tài khoản Tổng nhé.' };
+    PropertiesService.getScriptProperties().setProperty('TONG_CHUNG', +d.mo ? '1' : '0'); return tkRa_();
+  }
+  if (!+d.mo && !tkRows_().some(function (r) { return r[TK.id] && r[TK.nhom] !== 'ta' && !r[TK.khoa]; })) return { ok: false, error: 'Tạo ít nhất một tài khoản nhân viên văn phòng trước nhé.' };
   PropertiesService.getScriptProperties().setProperty('VP_CHUNG', +d.mo ? '1' : '0'); return tkRa_();
 }
 /* mở khoá in, tải (assign/print-lock.js): vẫn là mật khẩu Văn phòng cũ, kể cả khi tài khoản chung đã khoá đăng nhập */
@@ -422,7 +431,7 @@ function nkChi_(d, o) {
   if (t === 'tk_luu') return d.id ? [tkRows_().filter(function (r) { return r[TK.id] === String(d.id); }).map(function (r) { return r[TK.ten]; })[0], d.khoa != null ? (+d.khoa ? 'Khoá' : 'Mở lại') : d.mk ? 'Đặt lại mật khẩu' : 'Đổi nhóm quyền'] : ['Tạo cho ' + c(d.ten)];
   if (t === 'khoa_muc') return [c(d.lop), d.muc ? 'Đã múc' : 'Bỏ dấu'];
   if (t === 'tk_gv') return [c(d.gv2)];
-  if (t === 'tk_chung') return [+d.mo ? 'Mở' : 'Khoá'];
+  if (t === 'tk_chung') return [d.tong ? 'Tổng' : 'Văn phòng', +d.mo ? 'Mở' : 'Khoá'];
   if (t === 'nt_luu') return [d.id ? 'Sửa' : 'Thêm'];   /* không chép nội dung: ghi chú có thể là riêng */
   if (t === 'phieu_luu') return [c(d.khoa).replace(/^(lop|be):/, '').replace(/^mau$/, 'Mẫu tin nhắn')];
   if (t === 'assign') return [c(d.lop), (Array.isArray(d.items) ? d.items : []).slice(0, 3).map(function (x) { return c(x && x.t); }).filter(Boolean).join(', ')];
@@ -432,7 +441,7 @@ function nkChi_(d, o) {
 }
 /* gọi sau khi trả lời xong; lỗi nhật ký không được làm hỏng việc đã lưu */
 function nkGhi_() {
-  var n = NK_, o = KQ_; NK_ = KQ_ = null; if (!n || !o || o.ok !== true || o.loi || !Object.prototype.hasOwnProperty.call(NK_VIEC, n.type) || !n.ai || (n.type === 'login' && n.nhom === 'Dashboard')) return;
+  var n = NK_, o = KQ_; NK_ = KQ_ = null; if (!n || !o || o.ok !== true || o.loi || !Object.prototype.hasOwnProperty.call(NK_VIEC, n.type) || !n.ai || (n.type === 'login' && n.ai === 'Tổng')) return;
   try {
     NK_ = n; var ve = nkChi_(n.d, o).filter(Boolean).join(' · ').slice(0, 300); NK_ = null;
     if (NK_GOP.indexOf(n.type) >= 0) { var ca = CacheService.getScriptCache(), k = 'nk' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, [n.ai, n.type, ve].join('|'), Utilities.Charset.UTF_8)); if (ca.get(k)) return; ca.put(k, '1', 1800); }
@@ -3333,7 +3342,7 @@ function hsLog_(make) {
 }
 /* tài khoản Văn phòng dùng chung cho nhiều người: mỗi lần sửa phải có tên trong DS VP (SETTING cột J). Trả về { ten } hoặc { error }; tài khoản Tổng không cần */
 function nguoiSua_(d, ss) {
-  if (CENTER_ROLES[clean_(d.gv, 60)] === 'admin') return { ten: 'Tổng' };
+  if (CENTER_ROLES[clean_(d.gv, 60)] === 'admin') return { ten: TK_ ? TK_.ten : 'Tổng' };
   var n = String(d.ns || d.nhap || '').trim();
   if (!n || !rowsOf_(ss, 'SETTING', 10, 2).some(function (r) { return r[9].trim() === n; })) return { error: 'Chưa chọn tên người sửa. Nếu chưa thấy ô chọn tên, tải lại trang rồi thử lại nhé.' };
   return { ten: clean_(d.nsTen || d.nhapTen || n, 40) };
@@ -4070,7 +4079,7 @@ function mtLuu_(d) {
   });
 }
 function mtNhan_(d) {
-  var err = thuStaff_(d); if (err) return { ok: false, error: err }; var qly = CENTER_ROLES[clean_(d.gv, 60)] === 'admin', ng = qly ? { ten: 'Tổng' } : nguoiSua_(d, SpreadsheetApp.openById(DSHS_ID)); if (ng.error) return { ok: false, error: 'Chọn tên người nhận trước nhé.' };
+  var err = thuStaff_(d); if (err) return { ok: false, error: err }; var qly = CENTER_ROLES[clean_(d.gv, 60)] === 'admin', ng = qly ? { ten: TK_ ? TK_.ten : 'Tổng' } : nguoiSua_(d, SpreadsheetApp.openById(DSHS_ID)); if (ng.error) return { ok: false, error: 'Chọn tên người nhận trước nhé.' };
   return gyKhoa_(function () {
     var sh = gyTab_(MT_TAB, MT_HEAD), rows = ddRows_(sh, MT_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.lop)) i = j; }); if (i < 0) return { ok: false, error: 'Chưa thấy điểm của lớp này. Tải lại trang nhé.' };
     if (rows[i][2] !== String(d.at)) return { ok: false, error: 'Giáo viên vừa gửi lại điểm. Tải lại trang để xem bản mới nhé.' };
@@ -5355,7 +5364,7 @@ function vcLuu_(d) {
 /* mk: mật khẩu tài khoản Tổng, hỏi lại mỗi lần chốt hoặc mở lại */
 function vcChot_(d) {
   var err = vpRole_(d); if (err) return { ok: false, error: err };
-  if (auth_({ gv: 'Tổng', pw: d.mk })) return { ok: false, error: 'Mật khẩu Tổng chưa đúng.' };
+  if (!(TK_ && TK_.nhom === 'ad') && auth_({ gv: 'Tổng', pw: d.mk })) return { ok: false, error: 'Mật khẩu Tổng chưa đúng.' };
   var w = vcTuan_(d); if (!w) return { ok: false, error: 'Tuần này không mở để chọn ca.' };
   var lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {

@@ -96,7 +96,7 @@
   }
 
   /* ---------- Văn phòng, Dashboard: nhận kết quả ---------- */
-  function TOI() { return U === 'Tổng' ? 'tong' : 'vp'; }
+  function TOI() { return (window.PKVP ? PKVP.tong(U) : U === 'Tổng') ? 'tong' : 'vp'; }
   function daNhan(r) { return !!r[TOI()]; }
   function nutNhan(r) {
     var b = el('button', { type: 'button', class: 'mt-b y' }, ['✓ Đã nhận kết quả']);

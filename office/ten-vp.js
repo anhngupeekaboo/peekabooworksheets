@@ -20,7 +20,7 @@
     var e = document.createElement('span'), f = document.createElement('i'), n = document.createElement('i');
     e.className = 'pkvp'; f.className = 'f'; n.className = 's'; f.textContent = full(s); n.textContent = short(s); e.append(f, n); return e;
   }
-  /* tài khoản riêng: PKVP.toi = { ten, vp, nhom: 'vp' | 'ta' } lấy từ lần đăng nhập; tài khoản chung và Dashboard thì null.
+  /* tài khoản riêng: PKVP.toi = { ten, vp, nhom: 'ad' | 'vp' | 'ta' } lấy từ lần đăng nhập; tài khoản dùng chung thì null. tong(u): có quyền Tổng không.
      cung(a): a có phải là mình không. khoa(ô chọn tên): chọn sẵn tên mình rồi ẩn cả ô lẫn nhãn, không ai phải ghi tên (máy chủ cũng tự ghi tên theo tài khoản) */
   function cung(a) { return !!PKVP.toi && key(a) === key(PKVP.toi.vp); }
   function khoa(s) {
@@ -29,5 +29,5 @@
     if (!document.getElementById('pkvp-an')) { var c = document.createElement('style'); c.id = 'pkvp-an'; c.textContent = '.pkvp-an,label:has(>.pkvp-an),div:has(>label:only-child>.pkvp-an){display:none!important}'; document.head.append(c); }
     return s;
   }
-  window.PKVP = { full: full, short: short, el: el, toi: null, cung: cung, khoa: khoa, ta: function () { return !!PKVP.toi && PKVP.toi.nhom === 'ta'; } };
+  window.PKVP = { full: full, short: short, el: el, toi: null, cung: cung, khoa: khoa, tong: function (u) { return u === 'Tổng' || !!PKVP.toi && PKVP.toi.nhom === 'ad'; }, ta: function () { return !!PKVP.toi && PKVP.toi.nhom === 'ta'; } };
 })();
