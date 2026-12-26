@@ -146,3 +146,4 @@ body.ws.day,body.ws-ex{background:var(--bg)!important;color:var(--ink)}
 @media print{.hd img,.sy{display:none!important}.ws-ex .q{padding:7px 0!important}.prt{display:none!important}}
 .ws-ex .opts .opt b,.ws-ex .opts .opt .l,.ws-ex .opts .opt>span:first-child{border-color:#b9c3dc}.ws-ex .bt button,.ws-ex .btn.ghost{border:1.5px solid #b9c3dc;box-shadow:none}.ws-ex .t4 tbody th .qn{background:var(--nv);color:#fff}
 .ws-ex{padding-bottom:70px}
+@media print{.bmau{display:none!important}}

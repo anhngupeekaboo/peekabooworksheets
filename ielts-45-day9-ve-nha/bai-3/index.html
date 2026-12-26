@@ -38,7 +38,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 const S=[{"audio": "audio/s1.mp3", "lines": [["Mai", "In my [[childhood]], my best friend was a girl called [[Rose]]."]]}, {"audio": "audio/s2.mp3", "lines": [["Mai", "We got [[on]] with each other from the first [[day]]."]]}, {"audio": "audio/s3.mp3", "lines": [["Mai", "She was [[funny]], and she was never [[angry]]."]]}, {"audio": "audio/s4.mp3", "lines": [["Mai", "When I was ten, her father had a job [[opportunity]] in another [[city]]."]]}, {"audio": "audio/s5.mp3", "lines": [["Mai", "We [[wrote]] letters for a year, but then we lost [[touch]]."]]}, {"audio": "audio/s6.mp3", "lines": [["Mai", "Last week, she found me on the [[internet]], and we [[talked]] for hours."]]}];
 PK.dictation(document.getElementById('dict'),S);
 </script>

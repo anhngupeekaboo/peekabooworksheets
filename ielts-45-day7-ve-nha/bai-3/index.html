@@ -38,7 +38,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 const S=[{"audio": "audio/s1.mp3", "lines": [["Tom", "My grandfather was a [[guide]] in the mountains."]]}, {"audio": "audio/s2.mp3", "lines": [["Tom", "He was very [[experienced]], and he knew every [[road]]."]]}, {"audio": "audio/s3.mp3", "lines": [["Tom", "In 1980, he joined an [[expedition]] to a remote [[lake]]."]]}, {"audio": "audio/s4.mp3", "lines": [["Tom", "They set [[off]] in May and came back in [[August]]."]]}, {"audio": "audio/s5.mp3", "lines": [["Tom", "Although the trip was [[difficult]], he never gave [[up]]."]]}, {"audio": "audio/s6.mp3", "lines": [["Tom", "He told us his [[stories]] by the fire every [[winter]]."]]}];
 PK.dictation(document.getElementById('dict'),S);
 </script>

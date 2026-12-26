@@ -38,7 +38,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 const S=[{"audio": "audio/s1.mp3", "lines": [["Reporter", "Good evening. Today, we are talking about [[happiness]]."]]}, {"audio": "audio/s2.mp3", "lines": [["Reporter", "Every spring, the island of Lumera does a [[survey]] of its [[citizens]]."]]}, {"audio": "audio/s3.mp3", "lines": [["Rosa", "We ask people about their [[sleep]], their families and the [[trees]] in their street."]]}, {"audio": "audio/s4.mp3", "lines": [["Reporter", "And what makes people [[happy]]?"], ["Rosa", "Not a high [[income]]! Good friends are more [[important]]."]]}, {"audio": "audio/s5.mp3", "lines": [["Rosa", "Everyone here has [[access]] to free health [[care]]."]]}, {"audio": "audio/s6.mp3", "lines": [["Reporter", "So the answer is simple. Eat [[dinner]] with your family tonight!"]]}];
 PK.dictation(document.getElementById('dict'),S);
 </script>

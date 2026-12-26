@@ -34,7 +34,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 I45.mcq("pre",[{"q": "Text: “Tom has two sons.” Statement: “Tom has two daughters.”", "opts": ["TRUE", "FALSE", "NOT GIVEN"], "a": 2, "ex": "Bài chỉ nói về con trai, không nói Tom có con gái hay không: <b>NOT GIVEN<\/b>."}, {"q": "Text: “Tom has never been abroad.” Statement: “Tom went to Japan last year.”", "opts": ["TRUE", "FALSE", "NOT GIVEN"], "a": 1, "ex": "never been abroad nói ngược với went to Japan: <b>FALSE<\/b>."}, {"q": "Text: “Tom learned to swim when he was four.” Statement: “Tom could swim as a child.”", "opts": ["TRUE", "FALSE", "NOT GIVEN"], "a": 0, "ex": "Bốn tuổi là còn nhỏ, cùng ý nghĩa: <b>TRUE<\/b>."}]);
 I45.gaps("r",{onStage:s=>{const f=s==="final";document.getElementById("rx").hidden=!f;document.getElementById("rt").hidden=!f;document.getElementById("sp").classList.toggle("fin",f)}});
 </script>

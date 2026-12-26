@@ -34,7 +34,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 I45.mcq("pre",[{"q": "the time when you are a child", "opts": ["childhood", "career", "community"], "a": 0, "ex": "the time when you are a child = <b>childhood<\/b>."}, {"q": "a chance to do something", "opts": ["a research", "an opportunity", "an award"], "a": 1, "ex": "a chance = <b>an opportunity<\/b>."}, {"q": "the work you do for many years", "opts": ["career", "pollution", "housework"], "a": 0, "ex": "the work you do for many years = <b>career<\/b>."}]);
 I45.timer("tm",12);
 I45.gaps("r",{onStage:s=>{const f=s==="final";document.getElementById("rx").hidden=!f;document.getElementById("rt").hidden=!f;document.getElementById("sp").classList.toggle("fin",f)}});

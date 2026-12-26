@@ -34,7 +34,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=4');
 I45.mcq("pre",[{"q": "a list of questions", "opts": ["a questionnaire", "a campus", "a score"], "a": 0, "ex": "a list of questions = <b>questionnaire<\/b>."}, {"q": "happy with something", "opts": ["available", "satisfied", "diverse"], "a": 1, "ex": "happy with something = <b>satisfied<\/b>."}, {"q": "the area where you live", "opts": ["neighbourhood", "accommodation", "scenery"], "a": 0, "ex": "the area where you live = <b>neighbourhood<\/b>."}]);
 I45.timer("tm",12);
 I45.gaps("r",{onStage:s=>{const f=s==="final";document.getElementById("rx").hidden=!f;document.getElementById("rt").hidden=!f;document.getElementById("sp").classList.toggle("fin",f)}});

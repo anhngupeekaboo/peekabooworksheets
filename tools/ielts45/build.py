@@ -2,6 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
+import inprint
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -266,7 +267,7 @@ def page(d, part, n, x, items, body, js, sub):
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p={n}');
 {js}</script>
 <script src="../../lookup/lookup.js" defer></script>
 </body>
@@ -297,7 +298,7 @@ def hub(d, part, items, subs):
 <body class="ws day">
 <header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>
 <main class="ws-in ws-main">
-<div class="dh"><img src="../theme/boo/{"cheer" if home else d["boo"]}.png" alt=""><div><p class="k">IELTS 4.0–5.5 · Unit {d["unit"][0]}: {e(d["unit"][1])}</p><h1>Day {dn} · {e(d["en"])}</h1><p>{e("Finish each part and submit it to your teacher." if home else d["pages"])}</p></div><a class="prt" href="{name}.pdf" download title="Download PDF to print" aria-label="Download PDF to print">🖨</a></div>
+<div class="dh"><img src="../theme/boo/{"cheer" if home else d["boo"]}.png" alt=""><div><p class="k">IELTS 4.0–5.5 · Unit {d["unit"][0]}: {e(d["unit"][1])}</p><h1>Day {dn} · {e(d["en"])}</h1><p>{e("Finish each part and submit it to your teacher." if home else d["pages"])}</p></div><a class="prt" href="print/" title="Print" aria-label="Print">🖨</a></div>
 {rows}<p class="ws-foot">PEEKABOO ENGLISH CENTER</p>
 </main>
 <script src="../lookup/lookup.js" defer></script>
@@ -321,11 +322,33 @@ def concat(ps, dst, gap):
     lst = '/tmp/i45_tts/list.txt'; open(lst, 'w').write(''.join((f"file '{sil}'\n" if k else '') + f"file '{p}'\n" for k, p in enumerate(ps)))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-ar', '24000', '-ac', '1', '-b:a', '48k', dst], check=True)
 
+def prints(d, part, items):   # trang in A4: chọn phần, kiểu, màu, xem trước rồi in
+    name = f'Day {d["day"]}' + ('' if part == 'cls' else ' · Homework')
+    rad = lambda n, v, t: f'<label><input type="radio" name="{n}" value="{v}"><span>{t}</span></label>'
+    ps = ''.join(f'<label title="{e(info(x)[1])}"><input type="checkbox" name="p" value="{i}" checked><span>{i}</span></label>' for i, x in enumerate(items, 1))
+    return HEAD.format(t=f'Print · {name} · IELTS 4.0–5.5', a='../') + f'''<link rel="stylesheet" href="../assets/in45.css?v=1">
+</head>
+<body class="inp">
+<form class="ipb" onsubmit="return false"><a href="../">← {e(name)}</a>
+<fieldset><legend>Layout</legend>{rad('mode', 'book', 'Booklet')}{rad('mode', 'sheet', 'One part per sheet')}</fieldset>
+<fieldset><legend>Ink</legend>{rad('bw', '1', 'Black and white')}{rad('bw', '0', 'Colour')}</fieldset>
+<fieldset><legend>Parts</legend>{ps}</fieldset>
+<fieldset class="tch"><label><input type="checkbox" name="key"><span>Answer key</span></label></fieldset>
+<span id="ipn" role="status"></span><button class="go" id="ipgo" type="button">🖨 Print</button></form>
+<div id="is" hidden>
+{inprint.part_html(d, part, lambda x: 'Words' if x['t'] == 'flash' else info(x)[1])}</div>
+<div id="ih"></div>
+<script src="../assets/in45.js?v=1"></script>
+<script>IN45.ui({{title:{json.dumps('IELTS 4.0–5.5 · ' + name, ensure_ascii=False)},logo:'../../assets/home/logo.png',logobw:'../../theme/logo-bw.png'}});</script>
+</body>
+</html>
+'''
+
 def build(d, part, jobs, joins):
     out = os.path.join(ROOT, folder(d, part)); shutil.rmtree(out, ignore_errors=True) if '--clean' in sys.argv else None
     os.makedirs(out + '/assets', exist_ok=True)
     for a in PC.ASSETS: (open(out + '/assets/' + a, 'w', encoding='utf-8').write(english_js(open(os.path.join(PC.SRC_ASSETS, a), encoding='utf-8').read())) if a.endswith('.js') else shutil.copy(os.path.join(PC.SRC_ASSETS, a), out + '/assets/' + a))
-    for a in ('i45.css', 'i45.js'): shutil.copy(os.path.join(HERE, a), out + '/assets/' + a)
+    for a in ('i45.css', 'i45.js', 'in45.css', 'in45.js'): shutil.copy(os.path.join(HERE, a), out + '/assets/' + a)
     items, ctx, subs = d[part], {}, []
     for n, x in enumerate(items, 1):
         ctx['say'], ctx['meta'] = [], ''
@@ -343,6 +366,7 @@ def build(d, part, jobs, joins):
             for i, s in enumerate(x['segs'], 1): lines_audio(jobs, joins, p + '/audio', f's{i}', s, .6)
             joins.append(([f'{p}/audio/s{i}.mp3' for i in range(1, len(x['segs']) + 1)], p + '/audio/full.mp3', 1.5))
     open(out + '/index.html', 'w', encoding='utf-8').write(hub(d, part, items, subs))
+    os.makedirs(out + '/print', exist_ok=True); open(out + '/print/index.html', 'w', encoding='utf-8').write(prints(d, part, items))
     return folder(d, part)
 
 if __name__ == '__main__':
@@ -355,11 +379,5 @@ if __name__ == '__main__':
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *made] + (['--emoji', '/tmp/emo/package/assets'] if os.path.isdir('/tmp/emo/package/assets') else []), check=True)
     english(made); check(made)
     print(len(made), 'thư mục,', len(jobs), 'câu audio')
-    if '--pdf' in sys.argv:   # in từng trang bài (có logo chìm) rồi ghép; cần web chạy ở localhost:8123 (python3 -m http.server 8123)
-        from pypdf import PdfWriter
-        shutil.rmtree('/tmp/pdf45', ignore_errors=True)
+    if '--pdf' in sys.argv:   # PDF booklet đen trắng của cả Day từ trang print/; cần web chạy ở localhost:8123 (python3 -m http.server 8123)
         subprocess.run(['node', os.path.join(HERE, 'pdf.js'), '^(' + '|'.join(made) + ')$'], check=True)
-        for n in made:
-            w = PdfWriter(); k = 1
-            while os.path.exists(f'/tmp/pdf45/{n}/bai-{k}.pdf'): w.append(f'/tmp/pdf45/{n}/bai-{k}.pdf'); k += 1
-            w.compress_identical_objects(remove_identicals=True, remove_orphans=True); w.write(os.path.join(ROOT, n, n + '.pdf'))

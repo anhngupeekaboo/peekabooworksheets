@@ -38,7 +38,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 I45.mcq("pre",[{"q": "not expensive", "opts": ["affordable", "cultural", "satisfied"], "a": 0, "ex": "not expensive = <b>affordable<\/b>."}, {"q": "the usual weather", "opts": ["campus", "climate", "culture"], "a": 1, "ex": "the usual weather = <b>climate<\/b>."}, {"q": "too many people", "opts": ["relaxed", "crowded", "available"], "a": 1, "ex": "too many people = <b>crowded<\/b>."}]);
 I45.timer("tm",12);
 I45.gaps("r",{onStage:s=>{const f=s==="final";document.getElementById("rx").hidden=!f;document.getElementById("rt").hidden=!f;document.getElementById("sp").classList.toggle("fin",f)}});

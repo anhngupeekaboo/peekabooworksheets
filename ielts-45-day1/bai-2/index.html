@@ -36,7 +36,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=2');
 {const b=PK.wordBank(document.getElementById('wb0'),["lifestyle", "reputation", "crime rate", "outskirts", "locals", "lively", "crowded", "industrial", "historic", "scenery", "spectacular", "public transport"]);
 const it=[...document.querySelectorAll('.slot[data-k="0"]')].map(s=>b.slot(s,[s.dataset.a],s.parentElement.querySelector('.fb')));
 PK.flow(document.getElementById('fm0'),it,{unit:'words',onStage:s=>{if(s==='first')b.unpick()}});}

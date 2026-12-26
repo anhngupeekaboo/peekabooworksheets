@@ -34,7 +34,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=4');
 I45.mcq("pre",[{"q": "dirty things in the water", "opts": ["pollution", "research", "community"], "a": 0, "ex": "dirty things in the water = <b>pollution<\/b>."}, {"q": "The question is “What did she study?”. What do you look for?", "opts": ["a subject", "a place", "a year"], "a": 0, "ex": "study + môn học."}, {"q": "The text says nothing about a statement. What do you choose?", "opts": ["FALSE", "NOT GIVEN", "TRUE"], "a": 1, "ex": "Không có thông tin là NOT GIVEN, không phải FALSE."}]);
 I45.timer("tm",12);
 I45.gaps("r",{onStage:s=>{const f=s==="final";document.getElementById("rx").hidden=!f;document.getElementById("rt").hidden=!f;document.getElementById("sp").classList.toggle("fin",f)}});

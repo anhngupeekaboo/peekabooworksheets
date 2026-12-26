@@ -1,6 +1,6 @@
 /* Xếp các khối .b vào trang A4. o: {parts:[1,2],mode:'book'|'sheet',bw,key:false} */
 window.IN45=function(src,host,o){
-const LOGO=o.logo,HB=266*96/25.4,el=(t,c,h)=>{const x=document.createElement(t);if(c)x.className=c;if(h!=null)x.innerHTML=h;return x},H=x=>x.getBoundingClientRect().height;
+const LOGO=o.bw&&o.logobw||o.logo,HB=266*96/25.4,el=(t,c,h)=>{const x=document.createElement(t);if(c)x.className=c;if(h!=null)x.innerHTML=h;return x},H=x=>x.getBoundingClientRect().height;
 const secs=[...src.querySelectorAll('.ip')].filter(s=>!o.parts||o.parts.includes(+s.dataset.n));
 function run(box,list,fs){box.innerHTML='';const P=[];let body;
  const page=()=>{const g=el('div','gp');g.style.setProperty('--fs',fs+'pt');g.innerHTML='<div class="gp-t"><img src="'+LOGO+'"><b>'+o.title+'</b><span>'+(P.length?'':'Name: ______________________&nbsp; Date: _________')+'</span></div><div class="gp-b"></div><div class="gp-f"><span>Peekaboo English Center · 0888 545 159</span><span class="no"></span></div><img class="gp-w" src="'+LOGO+'">';box.append(g);P.push(g);body=g.querySelector('.gp-b')};
@@ -37,3 +37,18 @@ const groups=o.mode==='sheet'?secs.reduce((a,s)=>{const t=s.querySelector('h2').
 groups.forEach(l=>{const b=el('div');host.append(b);const r=o.mode==='sheet'?fit(b,l,10.5,12,15):fit(b,l,9.5,10.5,12);info.push([r.n,+r.fill.toFixed(2),b.dataset.fs])});
 if(o.key){const it=[el('h2','','Answer key')];secs.forEach(s=>{const k=s.querySelector('.key');if(k&&k.children.length){it.push(el('h3','b hh',s.querySelector('h2').textContent),...k.children)}});const b=el('div');host.append(b);fit(b,[{key:1,items:it.map(x=>x.cloneNode(true))}],8.5,9.5,11)}
 const all=[...host.querySelectorAll('.gp')];all.forEach((g,i)=>g.querySelector('.no').textContent='Page '+(i+1)+'/'+all.length);return {pages:all.length,info}};
+
+/* trang chọn cách in: IN45.ui({title,logo,logobw}) */
+IN45.ui=function(c){
+const $=s=>document.querySelector(s),src=$('#is'),host=$('#ih'),q=new URLSearchParams(location.search),one=+q.get('p');
+let m={};try{m=JSON.parse(localStorage.getItem('pk-in45')||'{}')}catch(e){}
+const pick=(n,v)=>{const x=document.querySelector('[name="'+n+'"][value="'+v+'"]');if(x)x.checked=true};
+pick('mode',one?'sheet':q.get('mode')||m.mode||'book');pick('bw',q.get('bw')||m.bw||'1');
+if(one)document.querySelectorAll('[name=p]').forEach(x=>x.checked=+x.value===one);
+const val=n=>$('[name='+n+']:checked').value;
+function draw(ev){let P=[...document.querySelectorAll('[name=p]:checked')].map(x=>+x.value);if(!P.length){ev&&ev.target&&(ev.target.checked=true);P=ev&&ev.target?[+ev.target.value]:[1]}
+ const mode=val('mode'),bw=val('bw')==='1';if(ev)try{localStorage.setItem('pk-in45',JSON.stringify({mode,bw:bw?'1':'0'}))}catch(e){}
+ host.style.zoom=1;const r=IN45(src,host,{...c,parts:P,mode,bw,key:$('[name=key]').checked});
+ const w=document.documentElement.clientWidth-20;host.style.zoom=Math.min(1,w/794);$('#ipn').textContent=r.pages+(r.pages>1?' pages':' page');document.body.dataset.ok=r.pages;return r}
+$('.ipb').addEventListener('change',draw);$('#ipgo').addEventListener('click',()=>window.print());
+(document.fonts?Promise.all([document.fonts.load('800 16px "Baloo 2"'),document.fonts.load('700 16px Nunito'),document.fonts.load('900 16px Nunito')]).catch(()=>{}):Promise.resolve()).then(()=>document.fonts&&document.fonts.ready).then(()=>draw())};

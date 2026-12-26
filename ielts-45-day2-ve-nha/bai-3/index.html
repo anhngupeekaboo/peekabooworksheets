@@ -38,7 +38,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 const S=[{"audio": "audio/s1.mp3", "lines": [["Tom", "Hello. Is the [[flat]] on Hill Road still [[available]]?"], ["Mrs Green", "Yes, it is. Can I have your [[name]], please?"]]}, {"audio": "audio/s2.mp3", "lines": [["Tom", "It’s Tom Fraser. That’s F, R, A, [[S]], E, R."]]}, {"audio": "audio/s3.mp3", "lines": [["Mrs Green", "And your phone number?"], ["Tom", "Oh, seven, double eight, [[three|3]], double [[one|1]], six, four."]]}, {"audio": "audio/s4.mp3", "lines": [["Tom", "Does the flat have a fully [[equipped]] kitchen?"], ["Mrs Green", "Yes, and it has a parking [[space]] too."]]}, {"audio": "audio/s5.mp3", "lines": [["Tom", "Great. How much is it per [[week]]?"], ["Mrs Green", "It’s [[ninety|90]] pounds."]]}, {"audio": "audio/s6.mp3", "lines": [["Tom", "Can I see it on [[Thursday]]?"], ["Mrs Green", "Of course. Come at [[half]] past four."]]}];
 PK.dictation(document.getElementById('dict'),S);
 </script>

@@ -38,7 +38,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 const S=[{"audio": "audio/s1.mp3", "lines": [["Nam", "Which city do you want to [[study]] in?"], ["Lucy", "I like Port Dale because it has a warm [[climate]]."]]}, {"audio": "audio/s2.mp3", "lines": [["Nam", "But the [[cost]] of living is lower in Norwick."]]}, {"audio": "audio/s3.mp3", "lines": [["Lucy", "That’s true. Rooms near the [[campus]] are very [[affordable]]."]]}, {"audio": "audio/s4.mp3", "lines": [["Nam", "And the [[library]] is open all night. It’s great for [[exams]]."]]}, {"audio": "audio/s5.mp3", "lines": [["Lucy", "Halden has the best [[museums]], but the [[rent]] is too high."]]}, {"audio": "audio/s6.mp3", "lines": [["Nam", "So let’s make a list and [[compare]] all [[three|3]] cities."]]}];
 PK.dictation(document.getElementById('dict'),S);
 </script>

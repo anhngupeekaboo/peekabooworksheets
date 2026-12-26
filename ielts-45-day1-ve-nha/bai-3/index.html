@@ -38,7 +38,7 @@
 </main></div>
 <script>
 PK.zoom&&PK.zoom();
-document.getElementById('prt').addEventListener('click',()=>window.print());
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=3');
 const S=[{"audio": "audio/s1.mp3", "lines": [["Mai", "I live on the [[outskirts]] of a busy city."]]}, {"audio": "audio/s2.mp3", "lines": [["Mai", "My [[neighbourhood]] is quiet, but the centre is very [[lively]]."]]}, {"audio": "audio/s3.mp3", "lines": [["Mai", "Most [[locals]] go to work by [[motorbike]]."]]}, {"audio": "audio/s4.mp3", "lines": [["Mai", "At the moment, they are [[building]] a new bridge over the [[river]]."]]}, {"audio": "audio/s5.mp3", "lines": [["Mai", "About [[forty|40]] percent of visitors come for the [[food]]."]]}, {"audio": "audio/s6.mp3", "lines": [["Mai", "I think my city has a good [[reputation]]."]]}];
 PK.dictation(document.getElementById('dict'),S);
 </script>
