@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>English Club · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<meta property="og:title" content="English Club · Peekaboo"><meta property="og:description" content="Ba mẹ đăng ký cho con tham gia Câu lạc bộ Tiếng Anh">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--r:#33479C;--r2:#26367C;--pk:#FFF3C4;--ink:#22264A}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#FFD204;color:var(--ink);font:500 17px/1.45 Nunito,system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start}
+main{width:100%;max-width:460px;background:var(--pk);min-height:100vh;min-height:100dvh;padding:18px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+@media(min-width:560px){body{padding:28px 16px}main{min-height:0;border-radius:32px;padding:24px 24px 30px}}
+.lg{height:34px;width:auto;align-self:center}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:30px;color:var(--r)}h2{font-size:24px}p{margin:0}
+.hd{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.hd img{height:98px;width:auto}
+input{font:700 18px Nunito,sans-serif;color:var(--ink);padding:14px 18px;border:3px solid var(--r);border-radius:999px;background:#fff;width:100%}input::placeholder{color:#7A6A78;font-weight:500}
+button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #32469D;outline-offset:2px}
+.b{min-height:54px;border:0;border-radius:999px;width:100%;background:var(--r);color:#fff;padding:10px 18px}.b.w{background:#fff;color:var(--r)}.b.t{background:none;color:var(--r2);text-decoration:underline;min-height:46px}.b:disabled{opacity:.6;cursor:default}
+.kd{display:flex;align-items:center;gap:12px;text-align:left;font:500 16px/1.35 Nunito,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:20px;padding:10px 14px;min-height:64px;width:100%}.kd img{width:42px;height:auto}.kd strong{font-size:18px}
+.bx{background:#fff;border-radius:22px;padding:14px 16px}
+.sm{font-size:15px;text-align:center}.er{color:#8A1C10;font-weight:800;text-align:center}.er:empty{display:none}label{font-weight:800}a{color:var(--r2);font-weight:800}
+.bx b{font:800 24px/1.2 "Baloo 2",Nunito,sans-serif;color:var(--r);display:block}.bx p+p{margin-top:6px}
+</style></head><body><main id="m"><img class="lg" src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"><div id="v" style="display:contents"></div></main>
+<script>
+/* Phiếu đăng ký English Club cho ba mẹ (không đăng nhập), mở bằng ?id=<mã buổi>. Cô tạo buổi ở office/club.js.
+   Apps Script: ec_buoi (ngày giờ, cô, chủ đề; không trả danh sách bé), ph_tim (gợi ý tên bé đang học), ec_dk (đăng ký). */
+(function () {
+  var EP = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  var V = document.getElementById('v'), ID = new URLSearchParams(location.search).get('id') || '', B = null, W = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) if (x === 'on') e.onclick = a[x]; else if (a[x] !== false) e.setAttribute(x, a[x] === true ? '' : a[x]); [].concat(k == null ? [] : k).forEach(function (c) { if (c != null) e.append(c); }); return e; }
+  function boo(n) { return el('img', { src: '../theme/boo/' + n + '.png', alt: '' }); }
+  function post(o) {
+    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { throw 'Chưa kết nối được. Ba mẹ thử lại sau ít phút nhé.'; })
+      .then(function (j) { if (!j.ok) throw j.error === 'missing name' ? 'Phiếu đăng ký sắp mở. Ba mẹ quay lại sau nhé.' : j.error || 'Chưa lưu được. Ba mẹ thử lại nhé.'; return j; });
+  }
+  var loi = function (e) { return typeof e === 'string' ? e : 'Có lỗi nhỏ. Ba mẹ tải lại trang giúp Peekaboo nhé.'; };
+  function gio(s) { return +s.slice(0, 2) + 'h' + s.slice(3); }
+  function show() { V.replaceChildren.apply(V, [].slice.call(arguments).filter(Boolean)); scrollTo(0, 0); }
+  function hd(img, t) { return el('div', { class: 'hd' }, [boo(img), el('h1', {}, t)]); }
+  function zalo(t) { return el('p', { class: 'sm' }, [t, el('a', { href: 'https://zalo.me/0888545159', target: '_blank', rel: 'noopener' }, '0888545159'), ' để Boo hỗ trợ ba mẹ nhé!']); }
+  function buoi() { return el('div', { class: 'bx' }, [el('b', {}, B.cd), el('p', {}, el('strong', {}, W[new Date(B.d + 'T00:00:00').getDay()] + ', ngày ' + +B.d.slice(8) + '/' + +B.d.slice(5, 7) + ', ' + gio(B.tu) + ' - ' + gio(B.den))), el('p', {}, B.gv.replace(/^Ms\.\s*/, 'Ms ') + (B.cap ? ' · ' + B.cap : '')), B.dp ? el('p', {}, 'Đồng phục: ' + B.dp) : null]); }
+  function ten(k) { return k.k || k.n; }
+
+  /* 1. tên con: gõ từ 2 chữ thì hiện vài tên gần nhất */
+  function chon() {
+    var q = el('input', { 'aria-label': 'Tên hoặc nickname của con', placeholder: 'Tên hoặc nickname của con', autocomplete: 'off', maxlength: 50 }), ds = el('div', { style: 'display:contents' }), er = el('p', { class: 'er', role: 'alert' }), t = 0, so = 0;
+    q.oninput = function () {
+      clearTimeout(t); er.textContent = ''; var s = q.value.trim(), n = ++so; if (s.replace(/\s/g, '').length < 2) { ds.replaceChildren(); return; }
+      t = setTimeout(function () { ds.replaceChildren(el('p', { class: 'sm' }, 'Đang tìm…')); post({ type: 'ph_tim', q: s }).then(function (j) {
+        if (n !== so) return;
+        ds.replaceChildren.apply(ds, j.be.length ? j.be.map(function (k) { return el('button', { class: 'kd', type: 'button', on: function () { xem(k); } }, [boo('face'), el('span', {}, [el('strong', {}, k.k ? k.k + ' (' + k.n + ')' : k.n), el('br'), 'Lớp ' + k.lop])]); }) : [el('p', { class: 'sm' }, 'Chưa thấy tên này. Ba mẹ thử gõ nickname hoặc họ tên đầy đủ của con nhé.')]);
+      }, function (e) { if (n === so) { ds.replaceChildren(); er.textContent = loi(e); } }); }, 350);
+    };
+    show(hd('cheer', 'Câu lạc bộ Tiếng Anh'), buoi(), el('p', {}, el('strong', {}, 'Ba mẹ chọn tên con để đăng ký:')), q, ds, er, zalo('Nếu ba mẹ chưa thấy tên con, ba mẹ nhắn Zalo Anh Ngữ Peekaboo '));
+  }
+  /* 2. xác nhận */
+  function xem(k) {
+    var er = el('p', { class: 'er', role: 'alert' }), ok = el('button', { class: 'b', type: 'button', on: function () {
+      ok.disabled = true; ok.textContent = 'Đang đăng ký…'; er.textContent = '';
+      post({ type: 'ec_dk', id: ID, be: k.id }).then(function (j) { xong(k, j.da); }, function (e) { ok.disabled = false; ok.textContent = 'Đăng ký cho ' + ten(k); er.textContent = loi(e); });
+    } }, 'Đăng ký cho ' + ten(k));
+    show(hd('plan', 'Đăng ký cho ' + ten(k) + '?'), el('div', { class: 'kd' }, [boo('face'), el('span', {}, [el('strong', {}, k.n + (k.k && k.k !== k.n ? ' (' + k.k + ')' : '')), el('br'), 'Lớp ' + k.lop])]), buoi(), er, ok, el('button', { class: 'b w', type: 'button', on: chon }, 'Chọn tên khác'));
+  }
+  function xong(k, da) {
+    show(hd('trophy', da ? ten(k) + ' đã có trong danh sách!' : 'Đã đăng ký cho ' + ten(k) + '!'), buoi(), el('p', { class: 'sm' }, 'Hẹn gặp con ở buổi Câu lạc bộ nhé!'), zalo('Nếu con bận không đến được, ba mẹ nhắn Zalo '), el('button', { class: 'b w', type: 'button', on: chon }, 'Đăng ký cho bé khác'));
+  }
+  function mo() {
+    show(hd('plan', 'Câu lạc bộ Tiếng Anh'), el('p', { class: 'sm' }, 'Đang mở phiếu đăng ký…'));
+    post({ type: 'ec_buoi', id: ID }).then(function (j) {
+      B = j; if (B.mo) chon(); else show(hd('cute', 'Buổi này đã kết thúc'), buoi(), el('p', { class: 'sm' }, 'Hẹn con ở buổi sau nhé!'));
+    }, function (e) { show(hd('cry', 'Chưa mở được phiếu'), el('p', { class: 'er', role: 'alert' }, loi(e)), el('button', { class: 'b', type: 'button', on: mo }, 'Thử lại')); });
+  }
+  mo();
+})();
+</script></body></html>

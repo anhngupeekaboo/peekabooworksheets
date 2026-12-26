@@ -1,5 +1,5 @@
 /* 🗓 Lịch ghi chú và nhắc việc: một tab nằm trong mục Lịch dạy của Dashboard, Văn phòng, Giáo viên.
-   PKNote.chung(root, veLich): vẽ 2 tab "Lịch dạy" | "Lịch ghi chú" trong root; veLich(khung) vẽ lịch dạy như cũ
+   PKNote.chung(root, veLich): vẽ 3 tab "Lịch dạy" | "Lịch ghi chú" | "English Club" (office/club.js, nạp trước file này) trong root; veLich(khung) vẽ lịch dạy như cũ
    PKNote.init(EP, u, p): gọi sau khi đăng nhập, tải ghi chú và hiện lời nhắc
    Dữ liệu: Apps Script nt, nt_luu, nt_xoa, nt_tat. Máy chủ chỉ trả phần tài khoản đó được thấy: sinh nhật (mọi người),
    báo cáo (Dashboard, Văn phòng), ghi chú (người viết và người được nhắc thêm).
@@ -242,15 +242,15 @@
   window.PKNote = {
     due: due, has: has,
     init: function (ep, u, p) {
-      if (NHUNG) return; var lan1 = !EP; EP = ep; U = u; P = p; addCss(); tai();
+      if (NHUNG) return; var lan1 = !EP; EP = ep; U = u; P = p; addCss(); tai(); PKClub.init(ep, u, p);
       if (lan1) setInterval(function () { if (!document.hidden && !(dlg && dlg.open)) tai(); }, 3e5);   /* trang mở sẵn: 5 phút xem lại 1 lần */
     },
     chung: function (root, veDay) {
       if (NHUNG) { veDay(root); return; } addCss();
-      var a = el('div'), b = el('div', { class: 'nt', hidden: '' }), bar = el('div', { class: 'nt-tabs', role: 'group', 'aria-label': 'Lịch' }, ['📅 Lịch dạy', '🗓 Lịch ghi chú'].map(function (t, i) {
-        return el('button', { type: 'button', 'aria-pressed': String(!i), onclick: function () { a.hidden = !!i; b.hidden = !i; [].forEach.call(bar.children, function (x, k) { x.setAttribute('aria-pressed', String(k === i)); }); } }, t);
+      var a = el('div'), b = el('div', { class: 'nt', hidden: '' }), c = el('div', { hidden: '' }), day = el('div'), dai = el('div'), K = [a, b, c], bar = el('div', { class: 'nt-tabs', role: 'group', 'aria-label': 'Lịch' }, ['📅 Lịch dạy', '🗓 Lịch ghi chú', '🎈 English Club'].map(function (t, i) {
+        return el('button', { type: 'button', 'aria-pressed': String(!i), onclick: function () { K.forEach(function (x, k) { x.hidden = k !== i; bar.children[k].setAttribute('aria-pressed', String(k === i)); }); } }, t);
       }));
-      root.append(bar, a, b); roots.push(b); veDay(a); veLich(b);
+      root.append(bar, a, b, c); a.append(dai, day); roots.push(b); PKClub.dai(dai); PKClub.mount(c); veDay(day); veLich(b);   /* English Club: office/club.js */
     }
   };
 })();

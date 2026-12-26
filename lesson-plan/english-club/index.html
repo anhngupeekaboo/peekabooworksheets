@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><script src="../../assign/gate.js?v=2"></script><title>English Club · Peekaboo</title><link rel="icon" href="../../superkids/assets/logo-icon.png"><link rel="stylesheet" href="../../theme/cam.css?v=4">
+<style>.lc{max-width:900px}.lc .ec{margin:20px 0 40px}.ve{display:inline-block;margin-top:16px;font-weight:800;color:#33479C}</style></head>
+<body><header class="bar1"><div class="wr"><a class="logo" href="../../"><img src="../../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a></div></header>
+<main class="wr lc"><a class="ve" href="../">← Lesson plan</a><div id="ds"></div></main>
+<!-- Nội dung từng buổi nằm ở Apps Script, chỉ tải sau khi đăng nhập; không viết bài học vào file này (kho công khai) -->
+<script src="../../office/club.js?v=1"></script>
+<script>
+(function () {
+  var get = function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, o = get('pk-office'), t = get('pk-portal'), u = o ? o.u : t && t[0], p = o ? o.p : t && t[1];
+  if (o && o.u !== 'Tổng' || !o) document.querySelector('.ve').remove();   /* trang danh sách lesson plan chỉ Dashboard xem */
+  if (!u || !p) { if (window.PKGate) PKGate(); else document.getElementById('ds').textContent = 'Cô đăng nhập ở trang giáo viên hoặc Dashboard rồi mở lại trang này nhé.'; return; }
+  PKClub.mount(document.getElementById('ds'), { bai: 1 });
+  PKClub.init(window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec', u, p);
+})();
+</script></body></html>
