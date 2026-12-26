@@ -45,8 +45,8 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
   (Cambridge, IELTS, handout PET). Góc dưới trái chỉ có nút 🔑 nhỏ.
 - **Văn phòng (giao bài):** đăng nhập ở `office/` (tài khoản tên `Văn phòng` trong tab "🔐 Tài khoản GV") → trang hiện tất cả giáo viên + lớp, mỗi lớp có nút **Assign homework**
   (chọn Day → copy tin nhắn; danh sách Day ở `office/days.json`, sinh từ `kids/_src/lpweb.py`; GRF, Flyers C, KET, PET: `kids/_src/lpweb_extra.py --days`). Trong tab đó mọi trang bài có **📤 Giao bài**. Giáo viên (🔑) **không có** nút này, chỉ làm trực tiếp.
-- **Chế độ giáo viên:** bấm 🔑 → nhập mật khẩu giáo viên (cùng mật khẩu in đáp án
-  Cambridge, chỉ lưu dạng SHA-256 `TH`) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải nhập lại, hiện
+- **Chế độ giáo viên:** bấm 🔑 → chọn tên, nhập mật khẩu tài khoản của mình (tab "🔐 Tài khoản GV", như web giáo viên; không còn mật khẩu
+  chung) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải đăng nhập lại, hiện
   các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
   Đây là ẩn giao diện, không phải bảo mật: nội dung vẫn nằm trên web công khai.
 - **Trang Day (nhiều bài):** bấm **📤 Giao bài** ra cả danh sách link, có tiêu đề dạng "DAY 1-2: Numbers 1-10", mỗi bài 1 dòng; copy 1 lần gửi nhóm lớp.

@@ -1008,8 +1008,8 @@
 
 
   /* =================== TEACHER MODE (password) vs STUDENT MODE (public) =================== */
-  /* Same teacher password as the Cambridge answer keys (sha-256 below). Students never see
-     Giao bài or any 🖨 print button; a teacher unlocks them once per browser. */
+  /* 🔑: giáo viên / văn phòng đăng nhập bằng tài khoản của mình (Apps Script type 'login', như giaovien/ và office/), không còn mật khẩu chung.
+     TH chỉ là dấu "đã đăng nhập" trong tab (office/, tong/, exam.js ghi cùng giá trị). Học sinh không thấy nút Giao bài và nút 🖨. */
   var GV = 'pk-gv', TK = 'pk-teacher', TH = 'b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
   /* Teacher mode lasts only for this tab (sessionStorage): closing the tab or the browser
      asks for the password again. Clear the old remembered flag left by earlier versions. */
@@ -1032,11 +1032,6 @@
   }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
-  function sha(t) {
-    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
-      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
-    });
-  }
   function hidePrint() {
     document.documentElement.classList.add('pk-hs');
     var mark = function () {
@@ -1049,26 +1044,41 @@
     new MutationObserver(function () { if (!t) t = setTimeout(function () { t = null; mark(); }, 120); })
       .observe(document.body, { childList: true, subtree: true });
   }
-  function loginDialog() {
-    var m = modal('<h3>🔑 Chế độ giáo viên</h3><p>Peekaboo xin chào! Giáo viên nhập mật khẩu ở đây nhé!</p>' +
+  var STAFF = ['Văn phòng', 'Tổng'];   /* tài khoản quản lý; giống OFFICE trong assign/teach.js */
+  /* done: có thì gọi khi đăng nhập xong (in đáp án Cambridge), không có thì tải lại trang */
+  function loginDialog(done) {
+    var fin = function () { if (typeof done === 'function') { teachMode(); done(); } else location.reload(); };
+    var had = false; try { had = !!(SS.getItem('pk-portal') || SS.getItem(OF)); if (had) SS.setItem(TK, TH); } catch (e) {}
+    if (had) { fin(); return; }   /* tab này đã đăng nhập ở web giáo viên / văn phòng: không hỏi lại */
+    var m = modal('<form><h3>🔑 Chế độ giáo viên</h3><p>Peekaboo xin chào! Cô đăng nhập bằng tài khoản web giáo viên của mình nhé!</p>' +
+      '<label for="pka-us">Tên</label><select id="pka-us" autocomplete="username"><option value="">– Chọn tên –</option>' + TEACHERS.concat(STAFF).map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select>' +
       '<label for="pka-pw">Mật khẩu</label><input id="pka-pw" type="password" autocomplete="current-password">' +
-      '<div class="pka-err"></div><div class="pka-row"><button type="button" class="pka-b pka-ok">Mở chế độ giáo viên</button>' +
-      '<button type="button" class="pka-b g pka-x">Đóng</button></div>');
-    var inp = m.q('#pka-pw'), err = m.q('.pka-err');
-    setTimeout(function () { inp.focus(); }, 50);
+      '<div class="pka-err" role="alert"></div><div class="pka-row"><button type="submit" class="pka-b pka-ok">Đăng nhập</button>' +
+      '<button type="button" class="pka-b g pka-x">Đóng</button></div></form>');
+    var us = m.q('#pka-us'), inp = m.q('#pka-pw'), err = m.q('.pka-err'), ok = m.q('.pka-ok');
+    setTimeout(function () { us.focus(); }, 50);
     m.q('.pka-x').onclick = m.close;
-    var go = function () {
-      sha(inp.value.trim()).then(function (h) {
-        if (h !== TH) { err.textContent = 'Sai mật khẩu giáo viên.'; return; }
-        try { sessionStorage.setItem(TK, TH); } catch (e) { err.textContent = 'Trình duyệt này chưa hỗ trợ, cô thử Chrome nhé.'; return; }
-        location.reload();
-      }, function () { err.textContent = 'Trình duyệt này chưa hỗ trợ, cô thử Chrome nhé.'; });
+    m.q('form').onsubmit = function (e) {
+      e.preventDefault();
+      var u = us.value, p = inp.value.trim();
+      if (ok.disabled) return;
+      if (!u || !p) { err.textContent = 'Cô chọn tên và nhập mật khẩu nhé.'; return; }
+      ok.disabled = true; err.textContent = 'Đang kiểm tra…';
+      fetch(DEFAULT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: u, pw: p }) }).then(function (r) { return r.json(); }).then(function (j) {
+        ok.disabled = false;
+        if (!m.bg.isConnected) return;   /* cô đã bấm Đóng */
+        if (!j.ok) { err.textContent = j.error || 'Sai tên hoặc mật khẩu.'; return; }
+        try {
+          if (STAFF.indexOf(u) >= 0) SS.setItem(OF, JSON.stringify({ u: u, p: p })); else SS.setItem('pk-portal', JSON.stringify([u, p]));
+          SS.setItem(TK, TH);
+        } catch (x) { err.textContent = 'Trình duyệt này chưa hỗ trợ, cô thử Chrome nhé.'; return; }
+        m.close(); fin();
+      }).catch(function () { ok.disabled = false; err.textContent = 'Chưa kết nối được. Cô thử lại sau ít phút nhé.'; });
     };
-    m.q('.pka-ok').onclick = go;
-    inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
   }
+  window.PKGVLogin = loginDialog;   /* cambridge/assets/exam.js: in đáp án */
   function logout() {
-    try { LS.removeItem(GV); sessionStorage.removeItem(TK); sessionStorage.removeItem(OF); } catch (e) {}
+    try { LS.removeItem(GV); [TK, OF, 'pk-portal', 'pkt-al'].forEach(function (k) { SS.removeItem(k); }); } catch (e) {}
     location.reload();
   }
 
@@ -1232,7 +1242,7 @@
       backHome();
       if (!document.querySelector('.pka-gv')) {
         var k = el('button', { type: 'button', class: 'pka-gv', title: 'Chế độ giáo viên', 'aria-label': 'Chế độ giáo viên' }, '🔑');
-        k.onclick = loginDialog;
+        k.onclick = function () { loginDialog(); };
         document.body.appendChild(k);
       }
       flush();
