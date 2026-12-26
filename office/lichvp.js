@@ -24,12 +24,17 @@
     var goc = root, cho = el('div', { hidden: '' }), cc = null, tab = el('div', { class: 'lc-v', role: 'group', 'aria-label': 'Phần', style: 'margin:16px 0 0' }, ['🕘 Lịch chính thức', '🗓 Chọn ca tuần'].map(function (t, i) { return el('button', { type: 'button', 'aria-pressed': String(!i), onclick: function () { [].forEach.call(tab.children, function (b, k) { b.setAttribute('aria-pressed', String(k === i)); }); root.hidden = !!i; cho.hidden = !i; if (!i) load(); else if (cc) cc.reload(); else cc = PKChonCa.mount(cho, EP, u, p); } }, [t]); }));
     root = el('div'); goc.append(tab, root, cho);
     var n0 = new Date(), today = n0.getFullYear() + '-' + ('0' + (n0.getMonth() + 1)).slice(-2) + '-' + ('0' + n0.getDate()).slice(-2);
-    var box = el('div', { class: 'lc lv' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = mon(today), busy = false, loc = '';
+    var box = el('div', { class: 'lc lv' }), dlg = el('dialog', { class: 'lc-d' }), S = null, TA = {}, W = mon(today), busy = false, loc = '';
     root.append(box, dlg); box.append(el('p', { class: 'lc-note' }, ['Đang tải lịch văn phòng…']));
     function post(o) { o.gv = u; o.pw = p; return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
     function fail(t) { box.textContent = ''; box.append(el('p', { class: 'lc-err' }, [t])); }
-    function take(j) { S = j; S.at = {}; j.o.forEach(function (c) { S.at[c.d + '|' + c.ten] = c; }); paint(); }
+    function take(j) { S = j; TA = {}; S.at = {}; j.o.forEach(function (c) { S.at[c.d + '|' + c.ten] = c; }); paint(); }
     function load() { return post({ type: 'vp' }).then(function (j) { j.ok ? take(j) : fail(j.error === 'missing name' ? 'Mục Lịch văn phòng cần bản Apps Script mới. Sau khi bấm Triển khai, tải lại trang.' : j.error); }).catch(function () { fail('Chưa tải được lịch văn phòng. Kiểm tra mạng rồi tải lại trang.'); }); }
+    /* lịch TA của tuần đã chốt (từ tuần này trở đi) để đánh dấu ca trực bị trùng; không tải được thì lịch vẫn hiện như thường */
+    function layTa(w) {
+      if (TA[w] || w < mon(today) || w > lcAdd(mon(today), 35)) return; var K = TA; K[w] = {};
+      post({ type: 'vc', tuan: w }).then(function (j) { if (!j.ok || !j.chot || !j.ta) return; K[w] = j.ta; if (K === TA && w === W) paint(); }).catch(function () {});
+    }
     function names(ds) { var a = []; ds.forEach(function (d) { (S.nguoi[d] || S.mac).forEach(function (n) { if (a.indexOf(n) < 0) a.push(n); }); }); return a; }
     function col(n) { var i = S.mac.indexOf(n); return PKLich.VP[(i < 0 ? 5 : i) % PKLich.VP.length][1]; }
     function show(n) { return window.PKVP ? PKVP.full(n) : n.replace(/^MS\s/i, 'Ms ').replace(/\s+TA$/, ' (TA)'); }
@@ -38,7 +43,7 @@
     function thieu(c) { return c.off == null && ((c.mau && !S.thang[c.ten]) || c.g.some(function (x) { return !x[1]; })); }
 
     function paint() {
-      box.textContent = '';
+      box.textContent = ''; layTa(W);
       var ds = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return lcAdd(W, i); }), tat = names(ds), ns;
       if (tat.indexOf(loc) < 0) loc = ''; ns = loc ? [loc] : tat;   /* lọc theo nhân viên */
       box.append(el('div', { class: 'lc-top' }, [
@@ -48,7 +53,7 @@
       box.append(el('div', { class: 'lc-leg', role: 'group', 'aria-label': 'Lọc theo nhân viên' }, [''].concat(tat).map(function (n) { return el('button', { type: 'button', 'aria-pressed': String(n === loc), style: n ? 'color:' + col(n) : null, onclick: function () { loc = n === loc ? '' : n; paint(); } }, [n ? show(n) : 'Tất cả']); })));
       box.append(PKChonCa.luoi(ds, ns, function (n, d) {
         if (S.nguoi[d] && S.nguoi[d].indexOf(n) < 0) return null; var c = S.at[d + '|' + n];
-        return { g: c ? c.g : [], off: c && c.off != null ? c.off : null, nhac: c && thieu(c) ? (c.mau ? 'Chưa ghi giờ' : 'Thiếu giờ ra') : '', bam: S.sua ? function () { edit(d, n); } : null };
+        return { g: c ? c.g : [], ta: c ? PKChonCa.trungTa(TA[W], n, d, c.g) : null, off: c && c.off != null ? c.off : null, nhac: c && thieu(c) ? (c.mau ? 'Chưa ghi giờ' : 'Thiếu giờ ra') : '', bam: S.sua ? function () { edit(d, n); } : null };
       }, true, today));
       /* tổng tháng của tuần đang xem (tháng chứa Thứ 5) */
       var ym = lcAdd(W, 3).slice(0, 7), T = {}; S.o.forEach(function (c) { if (c.d.slice(0, 7) !== ym) return; var t = T[c.ten] = T[c.ten] || { p: 0, n: 0, off: 0, thieu: [] }; if (c.off != null) t.off++; else { t.p += tinh(c); if (tinh(c)) t.n++; if (thieu(c)) t.thieu.push(dm(c.d)); } });
