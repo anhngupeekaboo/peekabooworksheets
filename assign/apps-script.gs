@@ -291,16 +291,16 @@ function pwChange_(d) {
   } finally { lock.releaseLock(); }
   return { ok: true };
 }
-/* ===== 👥 Tài khoản riêng của Văn phòng =====
-   Tab "🔐 Tài khoản VP" trong file bảo mật, mỗi người một dòng; chỉ tài khoản Tổng tạo, đặt lại mật khẩu, khoá (tong/taikhoan.js). Mật khẩu chỉ lưu dạng băm.
+/* ===== 👥 Tài khoản: Văn phòng (mỗi người một tài khoản) và Giáo viên =====
+   Tab "🔐 Tài khoản VP" trong file bảo mật, mỗi người một dòng; chỉ tài khoản Tổng tạo, xem và đặt lại mật khẩu, khoá (tong/taikhoan.js).
+   Giáo viên vẫn ở tab "🔐 Tài khoản GV". Danh sách (tk_ds) không kèm mật khẩu; bấm Hiện thì web mới hỏi từng mật khẩu (tk_mk).
    Web gửi gv = 'VP:<mã>'. tkMo_ kiểm mật khẩu rồi chạy tiếp như tài khoản "Văn phòng", nên mọi phần cũ dùng nguyên; tên người sửa lấy từ tài khoản, không lấy từ web.
    Nhóm: 'vp' = nhân viên văn phòng, đủ quyền Văn phòng; 'ta' = trợ giảng, chỉ các lệnh trong TK_TA. Thêm lệnh mới cho trợ giảng thì phải ghi vào TK_TA. */
-var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Muối', 'Mật khẩu (đã mã hoá)', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
-var TK = { id: 0, ten: 1, vp: 2, nhom: 3, muoi: 4, bam: 5, khoa: 6, vao: 7, tao: 8 }, TK_ = null, TK_NHOM = { vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
+var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Mật khẩu', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
+var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
 var TK_TA = ['login', 'lp_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
   'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo'];
 function tkRows_() { var sh = secretTab_(TK_TAB), n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, TK_HEAD.length).getDisplayValues() : []; }
-function tkBam_(muoi, pw) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, muoi + '|' + pw, Utilities.Charset.UTF_8)); }
 function tkGhi_(i, o) { var sh = secretTab_(TK_TAB); Object.keys(o).forEach(function (k) { sh.getRange(i + 2, TK[k] + 1).setNumberFormat('@').setValue(o[k]); }); }
 function laTa_() { return !!TK_ && TK_.nhom === 'ta'; }
 /* tên ghi vào nhật ký: tài khoản riêng thì tên người đó */
@@ -308,7 +308,7 @@ function ai_(d) { return TK_ ? TK_.ten : clean_(d.gv, 60); }
 /* trả về null để chạy tiếp, hoặc câu trả lời luôn */
 function tkMo_(d) {
   var ma = String(d.gv).slice(0, 60), pw = String(d.pw || '').trim(), rows = tkRows_(), i = -1; rows.forEach(function (r, j) { if (r[TK.id] === ma) i = j; });
-  var r = rows[i]; if (!r || !pw || !r[TK.bam] || tkBam_(r[TK.muoi], pw) !== r[TK.bam]) { Utilities.sleep(1000); return { ok: false, error: 'Sai tên hoặc mật khẩu.' }; }
+  var r = rows[i]; if (!r || !pw || r[TK.mk] !== pw) { Utilities.sleep(1000); return { ok: false, error: 'Sai tên hoặc mật khẩu.' }; }
   if (r[TK.khoa]) return { ok: false, khoa: 1, error: 'Tài khoản này đã khoá. Bạn liên hệ quản lý nhé.' };
   if (d.type === 'pw_change') return tkDoi_(i, d);
   if (d.type === 'photo') return { ok: false, error: 'Tài khoản này không đổi ảnh được.' };
@@ -323,14 +323,38 @@ function tkMo_(d) {
 function tkLa_(ten) { return !!TK_ && lvKhoa_(ten) === lvKhoa_(TK_.vp); }
 function tkDoi_(i, d) {
   var moi = String(d.moi || ''); if (pwBad_(moi)) return { ok: false, error: 'Please use 6 to 30 letters or numbers, with no spaces or accents.' };
-  var m = Utilities.getUuid(); tkGhi_(i, { muoi: m, bam: tkBam_(m, moi) }); SpreadsheetApp.flush(); return { ok: true };
+  tkGhi_(i, { mk: moi }); SpreadsheetApp.flush(); return { ok: true };
 }
 /* tên cho ô đăng nhập (công khai, không kèm nhóm); chung = tài khoản dùng chung còn mở không */
 function tkTen_() { return { ok: true, ds: tkRows_().filter(function (r) { return r[TK.id] && !r[TK.khoa]; }).map(function (r) { return { id: r[TK.id], ten: r[TK.ten] }; }), chung: tkChung_() }; }
 function tkChung_() { return PropertiesService.getScriptProperties().getProperty('VP_CHUNG') !== '0'; }
 function tkAdmin_(d) { var err = auth_(d); if (err) return err; return !d.xem && CENTER_ROLES[clean_(d.gv, 60)] === 'admin' ? '' : 'Chỉ tài khoản Tổng quản lý được tài khoản.'; }
+/* tài khoản giáo viên: các cô trong Lịch dạy và mọi dòng "Ms." / "Mr." của tab 🔐 Tài khoản GV; dong = dòng trong tab (0: chưa có mật khẩu) */
+function tkGvs_() {
+  var sh = secretTab_('🔐 Tài khoản GV'), rows = sh ? sh.getDataRange().getDisplayValues() : [], o = {}, ds = [];
+  rows.forEach(function (r, i) { var t = r[0].trim(); if (i > 1 && t && !o[t]) o[t] = { dong: i + 1, mk: r[1].trim() }; });
+  lichGvs_().map(function (g) { return g.web; }).concat(Object.keys(o).filter(function (t) { return /^M[sr]\. /.test(t); })).forEach(function (t) { if (!ds.some(function (x) { return x.ten === t; })) ds.push({ ten: t, dong: o[t] ? o[t].dong : 0, mk: o[t] ? o[t].mk : '' }); });
+  return { sh: sh, ds: ds, chung: o['Văn phòng'] };
+}
+/* xem một mật khẩu: { id } của Văn phòng, { gv2 } của giáo viên, { chung: 1 } tài khoản dùng chung. Tài khoản Tổng và mã Doanh thu không xem được ở đây */
+function tkMk_(d) {
+  var err = tkAdmin_(d); if (err) return { ok: false, error: err };
+  var x = d.id ? tkRows_().filter(function (r) { return r[TK.id] === String(d.id); }).map(function (r) { return r[TK.mk]; })[0] : d.chung ? (tkGvs_().chung || {}).mk : (tkGvs_().ds.filter(function (g) { return g.ten === String(d.gv2); })[0] || {}).mk;
+  return x ? { ok: true, mk: x } : { ok: false, error: 'Tài khoản này chưa có mật khẩu.' };
+}
+/* đặt lại mật khẩu của giáo viên; cô chưa có dòng trong tab thì thêm dòng */
+function tkGv_(d) {
+  var err = tkAdmin_(d); if (err) return { ok: false, error: err }; var mk = String(d.mk || ''), ten = String(d.gv2 || '');
+  if (pwBad_(mk)) return { ok: false, error: 'Mật khẩu cần 6 đến 30 chữ hoặc số, không dấu, không khoảng trắng.' };
+  return gyKhoa_(function () {
+    var T = tkGvs_(), g = T.ds.filter(function (x) { return x.ten === ten; })[0]; if (!g) return { ok: false, error: 'Không thấy giáo viên này. Tải lại trang nhé.' };
+    if (g.dong) T.sh.getRange(1, 1, T.sh.getLastRow(), 1).getDisplayValues().forEach(function (r, i) { if (i > 1 && r[0].trim() === ten) T.sh.getRange(i + 1, 2).setNumberFormat('@').setValue(mk); });
+    else { var at = Math.max(2, T.sh.getLastRow()) + 1; T.sh.getRange(at, 1, 1, 2).setNumberFormat('@').setValues([[ten, mk]]); }
+    SpreadsheetApp.flush(); return tkRa_();
+  });
+}
 function tkRa_() {
-  return { ok: true, chung: tkChung_(), vp: rowsOf_(SpreadsheetApp.openById(DSHS_ID), 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }),
+  return { ok: true, chung: tkChung_(), gv: tkGvs_().ds.map(function (g) { return { ten: g.ten, co: g.mk ? 1 : 0 }; }), vp: rowsOf_(SpreadsheetApp.openById(DSHS_ID), 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }),
     ds: tkRows_().filter(function (r) { return r[TK.id]; }).map(function (r) { return { id: r[TK.id], ten: r[TK.ten], vp: r[TK.vp], nhom: r[TK.nhom], khoa: r[TK.khoa], vao: r[TK.vao], tao: r[TK.tao] }; }) };
 }
 function tkDs_(d) { var err = tkAdmin_(d); return err ? { ok: false, error: err } : tkRa_(); }
@@ -348,10 +372,10 @@ function tkLuu_(d) {
       if (rows.some(function (r) { return r[TK.vp] === vp; })) return loi('Người này đã có tài khoản rồi.');
       var sh = secretTab_(TK_TAB);
       if (!sh) { sh = SpreadsheetApp.openById(SECRET_ID).insertSheet(TK_TAB); sh.getRange(1, 1, 1, TK_HEAD.length).setValues([TK_HEAD]).setFontWeight('bold').setBackground('#fff1c2'); sh.setFrozenRows(1); }
-      sh.getRange(rows.length + 2, 1, 1, TK_HEAD.length).setNumberFormat('@').setValues([['VP:' + m.replace(/-/g, '').slice(0, 10), ten, vp, d.nhom, m, tkBam_(m, mk), '', '', pdLuc_()]]);
+      sh.getRange(rows.length + 2, 1, 1, TK_HEAD.length).setNumberFormat('@').setValues([['VP:' + m.replace(/-/g, '').slice(0, 10), ten, vp, d.nhom, mk, '', '', pdLuc_()]]);
     } else {
       rows.forEach(function (r, j) { if (r[TK.id] === String(d.id)) i = j; }); if (i < 0) return loi('Không thấy tài khoản này. Tải lại trang nhé.');
-      if (ten) o.ten = ten; if (d.nhom) o.nhom = d.nhom; if (mk) { o.muoi = m; o.bam = tkBam_(m, mk); } if (d.khoa != null) o.khoa = +d.khoa ? pdLuc_() : '';
+      if (ten) o.ten = ten; if (d.nhom) o.nhom = d.nhom; if (mk) { o.mk = mk; } if (d.khoa != null) o.khoa = +d.khoa ? pdLuc_() : '';
       if (!tkChung_() && (+d.khoa || d.nhom === 'ta') && !rows.some(function (r, j) { return j !== i && r[TK.nhom] === 'vp' && !r[TK.khoa]; })) return loi('Phải còn ít nhất một nhân viên văn phòng đang mở. Mở lại tài khoản chung trước nhé.');
       tkGhi_(i, o);
     }
@@ -1679,6 +1703,8 @@ function doPost(e) {
   if (d.type === 'buc_luu') return json_(bucLuu_(d));
   if (d.type === 'pw_change') return json_(pwChange_(d));
   if (d.type === 'tk_ds') return json_(tkDs_(d));
+  if (d.type === 'tk_mk') return json_(tkMk_(d));
+  if (d.type === 'tk_gv') return json_(tkGv_(d));
   if (d.type === 'tk_luu') return json_(tkLuu_(d));
   if (d.type === 'tk_chung') return json_(tkChungDat_(d));
   if (d.type === 'in_mk') return json_(inMk_(d));

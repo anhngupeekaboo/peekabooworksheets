@@ -1,6 +1,6 @@
-/* 👥 Tài khoản Văn phòng (Dashboard, chỉ tài khoản Tổng). Dữ liệu: assign/apps-script.gs (type tk_ds, tk_luu, tk_chung).
-   PKTKhoan.mount(root, { EP, u, p }): tạo tài khoản cho từng người, chọn nhóm quyền, đặt lại mật khẩu, khoá và mở lại.
-   Mật khẩu chỉ hiện một lần lúc tạo hoặc đặt lại; máy chủ chỉ giữ bản mã hoá nên không xem lại được. */
+/* 👥 Tài khoản (Dashboard, chỉ tài khoản Tổng): hai mục Văn phòng và Giáo viên. Dữ liệu: assign/apps-script.gs (type tk_ds, tk_mk, tk_luu, tk_gv, tk_chung).
+   PKTKhoan.mount(root, { EP, u, p }): xem, đặt lại mật khẩu; với Văn phòng thì tạo tài khoản, chọn nhóm quyền, khoá và mở lại.
+   PKTKhoan.an(root): rời mục thì ẩn hết mật khẩu. Mật khẩu luôn ẩn sẵn, bấm Hiện mới tải từ máy chủ. */
 (function () {
   var BOO = new URL('../theme/boo/', document.currentScript.src).href;
   var NHOM = { vp: ['Nhân viên văn phòng', 'Làm đủ mọi việc của trang Văn phòng.'], ta: ['Trợ giảng', 'Không thấy học phí, thu chi, số điện thoại. Không sửa học sinh, lịch dạy.'] };
@@ -10,7 +10,8 @@
     '.tk-c{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#FFF6D6;border-radius:22px;padding:16px 18px}.tk-c>div{flex:1 1 320px}.tk-e{color:#B3261E;font-weight:800;margin:0 0 10px!important}.tk-e:empty{display:none}' +
     '.tk-d{border:0;border-radius:24px;padding:22px;width:min(470px,calc(100vw - 24px));box-sizing:border-box;color:#22264A;font-size:16px;box-shadow:0 16px 50px #22264a66}.tk-d::backdrop{background:#22264a80}.tk-d h2{font-size:25px;margin:0 0 12px}.tk-d p{margin:0 0 12px}.tk-d label.f{display:block;font-weight:800;margin:0 0 14px}.tk-d label.f :is(input,select){display:block;box-sizing:border-box;width:100%;height:48px;margin-top:5px;font:700 17px Nunito,sans-serif;color:#22264A;background:#fff;border:2px solid #9AA3CC;border-radius:12px;padding:0 12px}' +
     '.tk-r{border:0;padding:0;margin:0 0 14px}.tk-r legend{font-weight:800;padding:0;margin-bottom:5px}.tk-r label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer}.tk-r input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#33479C}.tk-r small{display:block;font-size:14.5px;color:#5B5F80;font-weight:600}.tk-a{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.tk-m{white-space:pre-line;background:#F1F3FC;border-radius:14px;padding:13px 15px;font-weight:700;user-select:all;overflow-wrap:anywhere}' +
-    '@media(max-width:760px){.tk-l li{grid-template-columns:minmax(0,1fr)}.tk-l .n{justify-content:flex-start}.tk-top{flex-wrap:wrap}.tk-top img{width:62px;height:58px}}';
+    '.tk-t{display:flex;gap:8px;margin:0 0 14px}.tk-t button[aria-pressed=true]{background:#33479C;color:#fff}.tk-p{display:flex;align-items:center;gap:10px;min-width:0}.tk-p code{font:800 17px/1.3 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}.tk-p button.b{padding:7px 13px;font-size:14.5px;min-height:40px;flex:none}@media(min-width:761px){.tk-l li,.tk-l li.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 400px}}.tk-c .tk-p{margin-top:8px}' +
+    '@media(max-width:760px){.tk-l li,.tk-l li.g{grid-template-columns:minmax(0,1fr)}.tk-l .n{justify-content:flex-start}.tk-top{flex-wrap:wrap}.tk-top img{width:62px;height:58px}}';
   function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) { if (x.slice(0, 2) === 'on') e[x] = a[x]; else if (a[x] != null) e.setAttribute(x, a[x]); } (k || []).forEach(function (c) { if (c != null && c !== '') e.append(c.nodeType ? c : String(c)); }); return e; }
   function nut(t, f, c) { return el('button', { type: 'button', class: 'b ' + (c || ''), onclick: f }, [t]); }
   function luc(s) { return s ? s.slice(11, 16) + ' ngày ' + +s.slice(8, 10) + '/' + +s.slice(5, 7) : ''; }
@@ -20,12 +21,21 @@
   function mount(root, o) {
     if (root.__tk) return root.__tk();
     if (!document.getElementById('tk-css')) document.head.append(el('style', { id: 'tk-css' }, [KIEU]));
-    var D = null, box = el('div', { class: 'tk' }); root.append(box);
+    var D = null, muc = 'vp', box = el('div', { class: 'tk' }); root.append(box);
     function goi(d) {
       return fetch(o.EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: o.u, pw: o.p }, d)) }).then(function (r) { return r.json(); }, function () { throw 'Chưa kết nối được. Thử lại sau ít phút nhé.'; })
         .then(function (j) { if (!j.ok) throw j.error === 'missing name' ? 'Mục này chưa được bật trên máy chủ.' : j.error || 'Chưa lưu được. Thử lại nhé.'; D = j; ve(); return j; });
     }
     function tai() { if (!D) box.replaceChildren(el('p', { role: 'status' }, ['Đang tải danh sách tài khoản…'])); goi({ type: 'tk_ds' }).catch(function (e) { if (!D) box.replaceChildren(el('p', { class: 'tk-e', role: 'alert' }, [e]), nut('Tải lại', tai)); }); }
+    /* mật khẩu ẩn sẵn, nút Hiện / Ẩn */
+    function matKhau(hoi, ai) {
+      var c = el('code', {}, ['••••••••']), mo = false, b = nut('👁 Hiện', function () {
+        if (mo) { an(); return; } b.disabled = true; b.textContent = 'Đang mở…';
+        fetch(o.EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ type: 'tk_mk', gv: o.u, pw: o.p }, hoi)) }).then(function (r) { return r.json(); }).then(function (j) { b.disabled = false; if (!j.ok) { an(); alertLoi(b, j.error || 'Chưa xem được.'); return; } mo = true; c.textContent = j.mk; b.textContent = '🙈 Ẩn'; b.setAttribute('aria-label', 'Ẩn mật khẩu của ' + ai); }, function () { b.disabled = false; an(); alertLoi(b, 'Chưa kết nối được.'); });
+      });
+      function an() { mo = false; c.textContent = '••••••••'; b.textContent = '👁 Hiện'; b.setAttribute('aria-label', 'Hiện mật khẩu của ' + ai); } an();
+      return el('div', { class: 'tk-p' }, [c, b]);
+    }
     function hien(n) { return window.PKVP ? PKVP.full(n) : n; }
 
     function hop(ten, k, luu, chu, mau) {
@@ -38,11 +48,11 @@
       return { el: f, v: function () { var i = f.querySelector('input:checked'); return i ? i.value : ''; } };
     }
     /* báo mật khẩu mới: chỉ hiện lần này, có tin nhắn để chép gửi riêng cho từng người */
-    function bao(ten, mk) {
-      var tin = 'Tài khoản web Văn phòng Peekaboo của ' + ten + ':\nTrang: ' + location.origin + '/peekaboooffice/\nChọn tên: ' + ten + '\nMật khẩu: ' + mk + '\nVào rồi bấm 🔑 Change password để đổi mật khẩu riêng nhé.';
+    function bao(ten, mk, gv) {
+      var tin = 'Tài khoản web ' + (gv ? 'Giáo viên' : 'Văn phòng') + ' Peekaboo của ' + ten + ':\nTrang: ' + location.origin + (gv ? '/peekabooteacher/' : '/peekaboooffice/') + '\nChọn tên: ' + ten + '\nMật khẩu: ' + mk + '\nVào rồi bấm 🔑 Change password để đổi mật khẩu riêng nhé.';
       var m = el('p', { class: 'tk-m' }, [tin]), c = nut('Chép tin nhắn', function () { var ok = function () { c.textContent = 'Đã chép'; }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(tin).then(ok, chon); else chon(); }, 'y');
       function chon() { var r = document.createRange(); r.selectNodeContents(m); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); c.textContent = 'Đã chép'; } catch (e) {} }
-      var d = el('dialog', { class: 'tk-d', 'aria-label': 'Mật khẩu của ' + ten }, [el('h2', {}, ['Gửi riêng cho ' + ten]), el('p', {}, ['Mật khẩu chỉ hiện lần này. Quên thì đặt lại mật khẩu mới.']), m, el('div', { class: 'tk-a' }, [nut('Đóng', function () { d.close(); }), c])]);
+      var d = el('dialog', { class: 'tk-d', 'aria-label': 'Mật khẩu của ' + ten }, [el('h2', {}, ['Gửi riêng cho ' + ten]), m, el('div', { class: 'tk-a' }, [nut('Đóng', function () { d.close(); }), c])]);
       d.addEventListener('close', function () { d.remove(); }); document.body.append(d); d.showModal();
     }
     function them() {
@@ -55,23 +65,31 @@
       }, 'Tạo tài khoản');
     }
     function doiNhom(x) { var n = chonNhom(x.nhom); hop('Nhóm quyền của ' + x.ten, [n.el], function () { return goi({ type: 'tk_luu', id: x.id, nhom: n.v() }); }, 'Lưu'); }
-    function datLai(x) { var mk = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: 30 }); mk.value = sinh(); hop('Đặt lại mật khẩu của ' + x.ten, [el('p', {}, ['Mật khẩu cũ hết dùng được ngay.']), el('label', { class: 'f' }, ['Mật khẩu mới', mk])], function () { var m = mk.value.trim(); if (!m) return 'Nhập mật khẩu mới nhé.'; return goi({ type: 'tk_luu', id: x.id, mk: m }).then(function () { bao(x.ten, m); }); }, 'Đặt lại'); }
+    function datLai(x, gv) { var mk = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: 30 }); mk.value = sinh(); hop((gv && !x.co ? 'Tạo mật khẩu cho ' : 'Đặt lại mật khẩu của ') + x.ten, [gv && !x.co ? null : el('p', {}, ['Mật khẩu cũ hết dùng được ngay.']), el('label', { class: 'f' }, ['Mật khẩu mới', mk])], function () { var m = mk.value.trim(); if (!m) return 'Nhập mật khẩu mới nhé.'; return goi(gv ? { type: 'tk_gv', gv2: x.ten, mk: m } : { type: 'tk_luu', id: x.id, mk: m }).then(function () { bao(x.ten, m, gv); }); }, gv && !x.co ? 'Tạo mật khẩu' : 'Đặt lại'); }
     function khoa(x) { hop('Khoá tài khoản của ' + x.ten + '?', [el('p', {}, [x.ten + ' sẽ không vào được trang Văn phòng nữa. Những gì đã ghi vẫn giữ nguyên, và mở lại lúc nào cũng được.'])], function () { return goi({ type: 'tk_luu', id: x.id, khoa: 1 }); }, 'Khoá tài khoản', 'r'); }
     function chung() {
       var mo = D.chung; hop(mo ? 'Khoá tài khoản dùng chung?' : 'Mở lại tài khoản dùng chung?', [el('p', {}, [mo ? 'Từ lúc này ai cũng phải vào bằng tài khoản của mình. Mật khẩu in và tải tài liệu vẫn như cũ.' : 'Ai biết mật khẩu chung sẽ vào được trang Văn phòng với đủ quyền.'])], function () { return goi({ type: 'tk_chung', mo: mo ? 0 : 1 }); }, mo ? 'Khoá tài khoản chung' : 'Mở lại', mo ? 'r' : 'y');
     }
     function ve() {
       var A = D.ds.slice().sort(function (a, b) { return !!a.khoa - !!b.khoa || (a.nhom === 'ta') - (b.nhom === 'ta'); });
-      box.replaceChildren(el('div', { class: 'tk-top' }, [el('img', { src: BOO + 'office.png', alt: '' }), el('div', {}, [el('h2', {}, ['👥 Tài khoản Văn phòng']), el('p', {}, ['Mỗi người một tài khoản, web tự ghi đúng tên người làm.'])]), nut('＋ Thêm tài khoản', them, 'y')]),
-        A.length ? el('ul', { class: 'tk-l' }, A.map(function (x) {
+      var G = D.gv || [], tab = el('div', { class: 'tk-t', role: 'group', 'aria-label': 'Loại tài khoản' }, [['vp', '🏢 Văn phòng', D.ds.length], ['gv', '👩‍🏫 Giáo viên', G.length]].map(function (t) {
+        var b = nut(t[1] + ' (' + t[2] + ')', function () { muc = t[0]; ve(); }); b.setAttribute('aria-pressed', String(muc === t[0])); return b;
+      }));
+      box.replaceChildren.apply(box, [el('div', { class: 'tk-top' }, [el('img', { src: BOO + (muc === 'vp' ? 'office' : 'teacher') + '.png', alt: '' }), el('div', {}, [el('h2', {}, ['👥 Tài khoản']), el('p', {}, ['Mật khẩu ẩn sẵn, bấm Hiện để xem.'])]), muc === 'vp' ? nut('＋ Thêm tài khoản', them, 'y') : '']), tab].concat(muc === 'vp' ? veVp(A) : [
+        el('ul', { class: 'tk-l' }, G.map(function (x) {
+          return el('li', { class: 'g' }, [el('b', {}, [x.ten]), x.co ? matKhau({ gv2: x.ten }, x.ten) : el('small', {}, ['Chưa có mật khẩu']), el('div', { class: 'n' }, [nut(x.co ? 'Đặt lại mật khẩu' : 'Tạo mật khẩu', function () { datLai(x, 1); }, x.co ? '' : 'y')])]);
+        })), el('p', {}, ['Giáo viên mới: thêm ở 📅 Lịch dạy, nút ＋ Thêm giáo viên, rồi quay lại đây tạo mật khẩu.'])]));
+    }
+    function veVp(A) {
+      return [A.length ? el('ul', { class: 'tk-l' }, A.map(function (x) {
           var moLai = nut('Mở lại', function () { moLai.disabled = true; goi({ type: 'tk_luu', id: x.id, khoa: 0 }).catch(function (e) { moLai.disabled = false; alertLoi(moLai, e); }); }, 'y');
-          return el('li', { class: x.khoa ? 'k' : '' }, [el('div', {}, [el('b', {}, [x.ten]), el('small', {}, [NHOM[x.nhom] ? NHOM[x.nhom][0] : x.nhom])]), el('small', {}, [x.khoa ? '🔒 Đã khoá lúc ' + luc(x.khoa) : x.vao ? 'Vào lần cuối lúc ' + luc(x.vao) : 'Chưa vào lần nào']),
+          return el('li', { class: x.khoa ? 'k' : '' }, [el('div', {}, [el('b', {}, [x.ten]), el('small', {}, [(NHOM[x.nhom] ? NHOM[x.nhom][0] : x.nhom)]), el('small', {}, [x.khoa ? '🔒 Đã khoá lúc ' + luc(x.khoa) : x.vao ? 'Vào lần cuối lúc ' + luc(x.vao) : 'Chưa vào lần nào'])]), matKhau({ id: x.id }, x.ten),
             el('div', { class: 'n' }, x.khoa ? [moLai] : [nut('Đổi nhóm', function () { doiNhom(x); }), nut('Đặt lại mật khẩu', function () { datLai(x); }), nut('Khoá', function () { khoa(x); }, 'r')])]);
         })) : el('p', { style: 'margin:0 0 18px' }, ['Chưa có tài khoản riêng nào. Bấm ＋ Thêm tài khoản để tạo cho từng người.']),
-        el('div', { class: 'tk-c' }, [el('div', {}, [el('h3', {}, ['Tài khoản dùng chung']), el('p', {}, [D.chung ? 'Đang mở. Khi mọi người đã quen tài khoản riêng thì khoá lại.' : 'Đã khoá. Mọi người vào bằng tài khoản của mình.'])]), nut(D.chung ? 'Khoá tài khoản chung' : 'Mở lại', chung, D.chung ? 'r' : '')]));
+        el('div', { class: 'tk-c' }, [el('div', {}, [el('h3', {}, ['Tài khoản dùng chung']), el('p', {}, [D.chung ? 'Đang mở. Khi mọi người đã quen tài khoản riêng thì khoá lại.' : 'Đã khoá đăng nhập. Mật khẩu này vẫn dùng để in và tải.']), matKhau({ chung: 1 }, 'tài khoản dùng chung')]), nut(D.chung ? 'Khoá tài khoản chung' : 'Mở lại', chung, D.chung ? 'r' : '')])];
     }
     function alertLoi(b, e) { var p = el('p', { class: 'tk-e', role: 'alert' }, [String(e)]); b.after(p); setTimeout(function () { p.remove(); }, 6000); }
-    root.__tk = tai; tai();
+    root.__tk = tai; root.__an = function () { if (D) ve(); }; tai();
   }
-  window.PKTKhoan = { mount: mount };
+  window.PKTKhoan = { mount: mount, an: function (root) { if (root.__an) root.__an(); } };
 })();
