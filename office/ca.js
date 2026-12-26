@@ -4,7 +4,7 @@
    Lịch chỉ ghi giờ bắt đầu thì tính ca dài 90 phút (giống cột giờ trên lịch dạy). */
 (function () {
   var DAI = 90, MO = {}, so = 0;   /* MO: ca người xem đã bấm { 'ngày|giờ': đang mở } */
-  var CSS = '.ca-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;max-width:100%;min-height:44px;color:inherit;font:inherit}.ca-h:focus-visible{outline:3px solid #F7921D;outline-offset:2px;border-radius:14px}' +
+  var CSS = '.ca-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;max-width:100%;min-height:44px;padding:6px 0;line-height:1.3;color:inherit;font:inherit}.ca-h:focus-visible{outline:3px solid #F7921D;outline-offset:2px;border-radius:14px}' +
     '.ca-b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0}.ca-t{min-width:0}.ca-m{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #33479C;color:#33479C;display:grid;place-items:center;box-sizing:border-box}.ca-m svg{width:16px;height:16px;transition:transform .15s}.ca-h[aria-expanded=false] .ca-m svg{transform:rotate(-90deg)}.ca-h:hover .ca-m{background:#FFF3C4}' +
     '.ca-n{font:800 14px/1.3 Nunito,sans-serif;border-radius:99px;padding:4px 12px}.ca-n:empty{display:none}.ca-dang .ca-n.tt{background:#0E7A5A;color:#fff}.ca-het .ca-n.tt{background:#E3E5EA;color:#4A4F60}.ca-n.dd{background:#FFE3DA;color:#8A2A12}' +
     '.ca-het .ca-t{color:#626779}.ca-het .ca-m{border-color:#8B90A0;color:#626779}.ca-o[hidden]{display:none!important}' +
