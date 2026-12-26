@@ -889,10 +889,12 @@ function moiThu2_(d) { var s = Utilities.formatDate(d, TZ, 'yyyy-MM-dd u').split
 function moiLuc_(s) { var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +(m[4] || 0) - 7, +(m[5] || 0)) : 0; }
 
 /* ===== 🗓 Lịch ghi chú (office/ghichu.js): nằm trong mục Lịch dạy của Dashboard, Văn phòng, Giáo viên =====
-   Tab "🗓 Lịch ghi chú" trong file bảo mật, mỗi việc một dòng. Loại: sn = sinh nhật (mọi tài khoản thấy), bc = báo cáo (Tổng, Văn phòng),
+   Tab "🗓 Lịch ghi chú" trong file bảo mật, mỗi việc một dòng. Loại: sn = sinh nhật (mọi tài khoản thấy), bc = báo cáo, việc văn phòng (Tổng, Văn phòng),
    gc = ghi chú (chỉ người viết và các tài khoản được nhắc thêm). Máy chủ chỉ trả đúng phần tài khoản đó được thấy, kể cả Tổng.
    Sinh nhật và báo cáo quý ghi vào Sheet một lần từ NT_DAU. Trên GitHub để NT_DAU = null vì kho code này ai cũng xem được (ngày sinh nhân viên). */
 var NT_DAU = null;
+/* việc mỗi thứ Bảy của Văn phòng và Dashboard, cũng ghi vào Sheet một lần */
+var NT_TUAN = ['Cập nhật best students tuần này', 'Xếp lịch văn phòng', 'Cập nhật lịch phụ đạo'].map(function (t) { return ['bc', t, '2026-12-26', 'w']; });
 var NT_TAB = '🗓 Lịch ghi chú', NT_HEAD = ['Mã', 'Người viết', 'Loại', 'Nội dung', 'Ngày', 'Lặp lại', 'Nhắc trước', 'Nhắc thêm', 'Ngày bỏ', 'Ẩn riêng', 'Đã tắt nhắc', 'Tạo lúc', 'Xoá lúc'];
 var NT = { id: 0, by: 1, c: 2, t: 3, d: 4, rep: 5, pre: 6, to: 7, skip: 8, an: 9, off: 10, tao: 11, xoa: 12 }, NT_MAX = 300;
 function ntJ_(s) { try { return JSON.parse(s) || {}; } catch (e) { return {}; } }
@@ -904,13 +906,14 @@ function ntSheet_() {
     sh = ss.insertSheet(NT_TAB); sh.getRange(1, 1, sh.getMaxRows(), NT_HEAD.length).setNumberFormat('@');
     sh.getRange(1, 1, 1, NT_HEAD.length).setValues([NT_HEAD]).setFontWeight('bold').setBackground('#fff1c2'); sh.setFrozenRows(1);
   }
-  var P = PropertiesService.getScriptProperties();
-  if (NT_DAU && !P.getProperty('NT_DAU')) {
-    ntGhi_(sh, sh.getLastRow() + 1, NT_DAU.map(function (x, i) { return ['cd' + (i + 1), '', x[0], x[1], ymd_(new Date()).slice(0, 4) + '-' + x[2], 'y', '1', '', '', '', '', ymd_(new Date()), '']; }));
-    P.setProperty('NT_DAU', ymd_(new Date()));
-  }
+  ntThieu_().forEach(function (lo) {
+    ntGhi_(sh, sh.getLastRow() + 1, lo[2].map(function (x, i) { return [lo[1] + (i + 1), '', x[0], x[1], x[2].length === 5 ? ymd_(new Date()).slice(0, 4) + '-' + x[2] : x[2], x[3] || 'y', '1', '', '', '', '', ymd_(new Date()), '']; }));
+    PropertiesService.getScriptProperties().setProperty(lo[0], ymd_(new Date()));
+  });
   return sh;
 }
+/* các lô ngày cố định chưa ghi vào Sheet: [tên thuộc tính, đầu mã, các việc [loại, nội dung, ngày, lặp]] */
+function ntThieu_() { var P = PropertiesService.getScriptProperties(); return [['NT_DAU', 'cd', NT_DAU], ['NT_TUAN', 'tv', NT_TUAN]].filter(function (lo) { return lo[2] && !P.getProperty(lo[0]); }); }
 function ntGhi_(sh, row, rows) {
   if (row + rows.length - 1 > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), rows.length + 50);
   sh.getRange(row, 1, rows.length, NT_HEAD.length).setNumberFormat('@').setValues(rows.map(function (r) { return r.map(function (x) { return /^[=+\-@']/.test(x) ? "'" + x : x; }); }));   /* ' : Sheet không hiểu thành công thức */
@@ -931,7 +934,7 @@ function ntRa_(rows, gv) {
 function ntXem_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var sh = SpreadsheetApp.openById(SECRET_ID).getSheetByName(NT_TAB);
-  if (!sh || NT_DAU && !PropertiesService.getScriptProperties().getProperty('NT_DAU')) sh = pdKhoa_(ntSheet_);
+  if (!sh || ntThieu_().length) sh = pdKhoa_(ntSheet_);
   return ntRa_(ddRows_(sh, NT_HEAD), clean_(d.gv, 60));
 }
 /* fn(r, gv) sửa dòng r tại chỗ, trả chữ nếu có lỗi */
@@ -944,9 +947,9 @@ function ntSua_(d, fn) {
     ntGhi_(sh, i + 2, [rows[i]]); return ntRa_(rows, gv);
   });
 }
-/* thêm (không có id) hoặc sửa: { t, d, rep: '0'|'m'|'y', pre, to: [tài khoản được nhắc thêm] } */
+/* thêm (không có id) hoặc sửa: { t, d, rep: '0'|'w'|'m'|'y', pre, to: [tài khoản được nhắc thêm] } */
 function ntLuu_(d) {
-  var t = clean_(d.t, 160).replace(/^'/, ''), ngay = ntNgay_(d.d), rep = /^[0my]$/.test(d.rep) ? String(d.rep) : '0', pre = String(Math.max(0, Math.min(14, Math.floor(+d.pre) || 0)));
+  var t = clean_(d.t, 160).replace(/^'/, ''), ngay = ntNgay_(d.d), rep = /^[0wmy]$/.test(d.rep) ? String(d.rep) : '0', pre = String(Math.max(0, Math.min(14, Math.floor(+d.pre) || 0)));
   if (!t) return { ok: false, error: 'Cô ghi nội dung trước nhé.' }; if (!ngay) return { ok: false, error: 'Cô chọn ngày nhé.' };
   var to = function (gv) { var xin = Array.isArray(d.to) ? d.to : []; return ntAcc_().filter(function (a) { return a !== gv && xin.indexOf(a) >= 0; }).join(', '); };
   if (d.id) return ntSua_(d, function (r, gv) {
