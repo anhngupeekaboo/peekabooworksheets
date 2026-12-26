@@ -17,16 +17,17 @@
     ['Bubble tea', '<path d="M38 18 44 3" fill="none" stroke="#E8508A" stroke-width="6"/><path d="M14 22h36l-5 36q0 3-4 3H23q-4 0-4-3z" fill="#E9BE94"/><path d="M14 22h36l-1 9H15z" fill="#fff"/><g fill="#5A3217" stroke="none"><circle cx="25" cy="54" r="3.6"/><circle cx="33" cy="55" r="3.6"/><circle cx="40" cy="53" r="3.6"/><circle cx="29" cy="47" r="3.6"/><circle cx="37" cy="46" r="3.6"/></g><path d="M10 16h44v7H10z" fill="#FFD204"/>'],
     ['Ice cream', '<path d="M18 34h28L32 61z" fill="#F0A94B"/><path d="m24 36 12 17M40 36 28 53" fill="none" stroke="#B96A00" stroke-width="2"/><circle cx="22" cy="28" r="10" fill="#FF9DBB"/><circle cx="42" cy="28" r="10" fill="#FFE58A"/><circle cx="32" cy="17" r="11" fill="#fff"/><path d="M14 34q4 5 9 1 4 5 9 1 5 4 9-1 5 4 9-1" fill="none"/><circle cx="33" cy="5.5" r="3.5" fill="#E5484D"/>']
   ];
-  /* Boo lớn dần theo cân nặng (1 điểm = 1gr), không giới hạn: lớn tới tròn vo, từ 1000gr giữ cỡ và thêm dần phụ kiện, sau 3000gr cứ thêm 1000gr được một ngôi sao.
-     Hình: theme/boo/lon/1.svg … 10.svg, theo đúng thứ tự này. [từ bao nhiêu gr, tên hoặc phụ kiện, cỡ khung khi chỉ hiện Boo] */
-  var MUC = [[0, 'Tiny Boo', 74], [50, 'Baby Boo', 88], [150, 'Little Boo', 102], [300, 'Chubby Boo', 126], [600, 'Round Boo', 154], [1000, 'áo đồng phục', 156], [1500, 'nón logo', 160], [2000, 'cờ Việt Nam', 160], [2500, 'kính tròn', 160], [3000, 'huy chương', 160]];
+  /* Boo lớn dần theo cân nặng (1 điểm = 1gr), không giới hạn: lớn tới tròn vo, từ 1000gr giữ cỡ và thêm dần phụ kiện rồi xe, sau 10000gr cứ thêm 1000gr được một ngôi sao.
+     Hình: theme/boo/lon/1.svg … 16.svg, theo đúng thứ tự này. [từ bao nhiêu gr, tên hoặc phụ kiện, cỡ khung khi chỉ hiện Boo] */
+  var MUC = [[0, 'Tiny Boo', 74], [50, 'Baby Boo', 88], [150, 'Little Boo', 102], [300, 'Chubby Boo', 126], [600, 'Round Boo', 154], [1000, 'áo đồng phục', 156], [1500, 'nón logo', 160], [2000, 'cờ Việt Nam', 160], [2500, 'kính tròn', 160], [3000, 'vòng xích vàng', 160], [3500, 'huy chương', 160],
+    [4000, 'xe đạp', 226], [5000, 'xe máy', 226], [6000, 'xe hơi', 226], [8000, 'máy bay', 226], [10000, 'tên lửa', 226]];
   function muc(n) { var m = 0; MUC.forEach(function (x, i) { if (n >= x[0]) m = i; }); return m; }
   /* Boo ngồi trên cân, mặt cân ghi n gr; mat: chỉ có Boo, cho thẻ tên */
   function boo(n, mat) {
-    var i = document.createElement('i'), m = muc(n), k = MUC[m][2], sao = Math.floor(n / 1000) - 3; i.className = 'mb-b'; i.setAttribute('role', 'img'); i.setAttribute('aria-label', 'Boo nặng ' + n + ' gr');
+    var i = document.createElement('i'), m = muc(n), k = MUC[m][2], sao = Math.floor(n / 1000) - 10; i.className = 'mb-b'; i.setAttribute('role', 'img'); i.setAttribute('aria-label', 'Boo nặng ' + n + ' gr');
     i.innerHTML = '<svg viewBox="' + (mat ? 100 - k / 2 + ' ' + (166 - k) + ' ' + k + ' ' + k : '-16 14 236 182') + '">' + (mat ? '' : '<path d="M46 162H154l7 24q1 6-5 6H44q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="38" y="158" width="124" height="7" rx="3.5" fill="#8FA3E8"/>') +
       '<image href="' + LON + (m + 1) + '.svg" x="-16" y="14" width="236" height="152"/>' + (mat ? '' : '<rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + n + 'gr</text>' +
-      (sao < 1 ? '' : '<path d="M8 30l7 14.5 16 2-12 11.2 3 16-14-7.7-14 7.7 3-16-12-11.2 16-2z" fill="#FFD204" stroke="#C98F0A" stroke-width="2.5" stroke-linejoin="round"/><text x="8" y="62" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="' + (sao < 10 ? 17 : 13) + '" fill="#C2410C">' + sao + '</text>')) + '</svg>'; return i;
+      (sao < 1 ? '' : '<g transform="translate(188 0)"><path d="M8 30l7 14.5 16 2-12 11.2 3 16-14-7.7-14 7.7 3-16-12-11.2 16-2z" fill="#FFD204" stroke="#C98F0A" stroke-width="2.5" stroke-linejoin="round"/><text x="8" y="62" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="' + (sao < 10 ? 17 : 13) + '" fill="#C2410C">' + sao + '</text></g>')) + '</svg>'; return i;
   }
   /* câu nhắc mức kế tiếp */
   function len(n) { var m = muc(n) + 1, k = MUC[m]; return 'Thêm ' + ((k ? k[0] : (Math.floor(n / 1000) + 1) * 1000) - n) + 'gr nữa là ' + (!k ? 'Boo có thêm 1 ngôi sao' : m < 5 ? 'thành ' + k[1] : 'Boo có ' + k[1]); }
