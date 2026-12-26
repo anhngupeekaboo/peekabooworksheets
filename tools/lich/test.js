@@ -440,6 +440,25 @@ ok('phiếu nhận xét: nhắc cô, báo thiếu, xác nhận thì cô nhận c
   y.setNow(Date.parse('2027-01-22T09:00:00+07:00')); assert(due().late && !due().nhac); assert(y.post(Object.assign({ type: 'pnx_done', lop: lop }, gv)).ok); assert.equal(V('pnx_list').wait[0].ok, 'Trễ');
   assert(V('pnx_confirm').ok); assert(V('pnx_confirm').ok); assert.deepEqual(px().map(function (x) { return x.k; }), ['nhan']); assert(!V('pnx_thieu').ok); assert.equal(V('pnx_list').wait.length, 0);
 });
+ok('phiếu nhận xét trễ hạn: nhập lý do, Dashboard gia hạn, quá ngày thì khoá lại', function () {
+  var y = bcFile('2027-01-22T09:00:00+07:00', bcC), lop = 'GRF STARTERS A36', gv = { gv: 'Ms. Lan', pw: 'thu' }, V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Tổng', pw: 'thu', lop: lop, teacher: 'Ms. Lan' }, o)); };
+  var ky = function () { return y.post(Object.assign({ type: 'login' }, gv)).classes.filter(function (c) { return c.lop === lop; })[0].ky.filter(function (k) { return !k.done; })[0]; }, last = ky().last;
+  var X = function (o) { return y.post(Object.assign({ type: 'pnx_xin', lop: lop, last: last, ld: 'Tuần này em dạy thay hai lớp nên còn năm bé chưa xong', hen: '2027-01-25' }, gv, o)); };
+  var due = function () { return V('pnx_list').due.filter(function (x) { return x.lop === lop; })[0]; }, D = function (o) { return V('pnx_duyet', Object.assign({ last: last, ok: 1, toi: '2027-01-26', luc: due().xin && due().xin.luc }, o)); };
+  assert(y.g.pngKhoa_(ky())); assert.equal(ky().xin, null); assert(!D().ok);
+  assert.match(X({ ld: 'một hai ba bốn năm sáu bảy tám chín mười' }).error, /trên 10 từ/); assert(!X({ hen: '2027-01-21' }).ok); assert(!X({ hen: '2027-03-01' }).ok); assert(!X({ gv: 'Ms. Trang' }).ok); assert(!X({ pw: 'sai' }).ok);
+  assert.equal(y.g.pngDem_('Tuần này em bận'.normalize('NFD')), 4);
+  var r = X(); assert(r.ok, r.error); assert.equal(due().xin.tt, 'cho'); assert(y.g.pngKhoa_(ky())); y.setNow(Date.parse('2027-01-22T09:05:00+07:00')); var cu = due().xin.luc; assert(X({ hen: '2027-01-24' }).ok); assert.equal(y.g.pngRows_().length, 1);
+  assert.match(D({ luc: cu }).error, /vừa sửa/); assert(!D({ gv: 'Văn phòng' }).ok); assert(!D({ gv: 'Ms. Lan' }).ok); assert(!D({ toi: '' }).ok); assert(D().ok); assert(!y.g.pngKhoa_(ky()));
+  assert.deepEqual(y.post(Object.assign({ type: 'alerts' }, gv)).xin.map(function (q) { return [q.lop, q.tt, q.toi]; }), [[lop, 'ok', '2027-01-26']]); assert.deepEqual(y.post({ type: 'alerts', gv: 'Ms. Trang', pw: 'thu' }).xin, []);
+  y.setNow(Date.parse('2027-01-26T23:00:00+07:00')); assert(!y.g.pngKhoa_(ky())); y.setNow(Date.parse('2027-01-27T00:10:00+07:00')); assert(y.g.pngKhoa_(ky()));
+  assert(X({ hen: '2027-01-28' }).ok); assert.equal(y.g.pngRows_().length, 2); assert(D({ ok: 0 }).ok); assert.equal(due().xin.tt, 'khong'); assert(y.g.pngKhoa_(ky()));
+  /* lesson plan: chìa khoá không trả khi mọi lớp của cấp độ đó đang khoá */
+  y.g.lpGoc_ = function () { return 'goc'; }; var K = function () { return y.g.pngKhoaCap_('Ms. Lan', 'grf-starters-a'); }; assert.equal(K(), true); assert.match(y.post(Object.assign({ type: 'lp_key', trang: 'grf-starters-a' }, gv)).error, /đang khoá/);
+  assert.equal(y.post(Object.assign({ type: 'login' }, gv)).classes.filter(function (c) { return c.lop === 'GRF STARTERS B36'; })[0].cu, lop); assert.equal(y.g.pngKhoaCap_('Ms. Lan', 'grf-starters-b'), true); assert(!y.g.pngKhoaCap_('Ms. Lan', 'flyers-b'));
+  /* nộp phiếu thì mở ngay; văn phòng trả lại để sửa thì không khoá */
+  assert(y.post(Object.assign({ type: 'pnx_done', lop: lop, last: last }, gv)).ok); assert(!X().ok); assert(!K()); assert(V('pnx_thieu', { nd: 'Bé Na' }).ok); assert.equal(ky().sua, 1); assert(!y.g.pngKhoa_(ky()));
+});
 ok('phiếu nhận xét: hạn trước 21/12/2026 coi như đã xong, từ 21/12 vẫn nhắc', function () {
   var cs = [].concat(lopT('8_[LTM] - GRF STARTERS A36', 'MS LAN', '2026-12-04', 4, 21, 40), lopT('8_[LTM] - GRF STARTERS A37', 'MS LAN', '2026-12-05', 4, 21, 47), lopT('8_[LTM] - GRF STARTERS A38', 'MS LAN', '2026-12-14', 4, 21, 41));
   var y = bcFile('2026-12-26T09:00:00+07:00', cs), gv = { gv: 'Ms. Lan', pw: 'thu' }, V = function (t, o) { return y.post(Object.assign({ type: t, gv: 'Văn phòng', pw: 'thu', teacher: 'Ms. Lan' }, o)); };

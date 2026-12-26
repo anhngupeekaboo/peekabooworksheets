@@ -28,7 +28,8 @@
     var D = null, dang = null, kh = null, mo1 = {}, cu = null, fr = null;   /* dang: lớp đang mở { ma, muc }, kh: khung xác nhận, fr: khung in, mo1: tháng đang mở ở mục Đã gửi, cu: phiếu cũ máy chủ trả về */
     var gv = el('select', { 'aria-label': 'Giáo viên', onchange: danh }), th = el('select', { 'aria-label': 'Tháng test', onchange: danh }), file = el('a', { class: 'nut', target: '_blank', rel: 'noopener', hidden: '' }, ['File báo cáo']);
     var trai = el('div', {}, ['Đang tải danh sách…']), phai = el('div', { class: 'pnp-r' }), bao = el('p', { class: 'pnp-b', role: 'status', hidden: '' }), tim = el('input', { type: 'search', placeholder: 'Tìm lớp', 'aria-label': 'Tìm lớp', oninput: danh }), tin = el('p', { role: 'status', hidden: '' }), so = el('span'), ds = el('div'), cot = el('div', { class: 'pnp-l' }, [el('div', { class: 'pnp-cd' }, [tim]), trai, el('div', { class: 'pnp-dg' }, [el('h3', {}, ['Đã gửi', so]), tin, ds])]), m = el('div', { class: 'pnp-m' }, [phai, cot]);
-    var root = el('div', { class: 'pnp' }, [el('div', { class: 'pnp-h' }, [el('h2', {}, ['Phiếu nhận xét']), gv, th, file]), m]);
+    var xinB = el('div');   /* Dashboard: giáo viên xin gia hạn phiếu trễ (office/pnx-han.js) */
+    var root = el('div', { class: 'pnp' }, [el('div', { class: 'pnp-h' }, [el('h2', {}, ['Phiếu nhận xét']), gv, th, file]), xinB, m]);
     function noi(t, xau) { bao.hidden = !t; bao.textContent = t || ''; bao.classList.toggle('e', !!xau); }
     function trong(t) { phai.replaceChildren(el('div', { class: 'pnp-0' }, [el('img', { src: IMG + 'report.png', alt: '' }), t])); }
     function nhom() {
@@ -43,7 +44,7 @@
     function phu(k, x) {
       var n = x.gv + ' · ';
       if (k === 'cho') return [n + 'nộp ' + dm(x.done)]; if (k === 'can') return [n + 'xác nhận ' + dm(x.xn)]; if (k === 'da') return [n + 'gửi ' + dm(x.daIn)]; if (k === 'cu') return [n + (x.thang ? 'từ Drive' : 'tab ' + x.tab.trim())];
-      return [n, x.con < 0 ? el('b', {}, ['trễ ' + -x.con + ' ngày']) : x.con ? 'còn ' + x.con + ' ngày' : 'hạn hôm nay', x.thieu ? el('br') : null, x.thieu ? 'Cần bổ sung: ' + x.thieu : null];
+      return [n, x.con < 0 ? el('b', {}, ['trễ ' + -x.con + ' ngày']) : x.con ? 'còn ' + x.con + ' ngày' : 'hạn hôm nay', x.thieu ? el('br') : null, x.thieu ? 'Cần bổ sung: ' + x.thieu : null, D.png && PKHan.chu(x) ? el('br') : null, D.png ? PKHan.chu(x) : null];
     }
     function dong(k, x) {
       var chu = el('span', {}, [x.lop, el('small', {}, phu(k, x))]), on = dang && dang.ma === ma(x);
@@ -112,7 +113,7 @@
       if (dang.muc === 'can') danhDau(false);
     });
     function ve(d) {
-      D = d; var A = D.wait.concat(D.xong || [], D.due), g = {}, t = {};
+      D = d; if (O.duyet && D.png) xinB.replaceChildren(PKHan.duyet(D.due, O.duyet)); var A = D.wait.concat(D.xong || [], D.due), g = {}, t = {};
       A.forEach(function (x) { g[x.gv] = 1; t[String(x.last).slice(0, 7)] = 1; });
       chonLoc(gv, 'Mọi giáo viên', Object.keys(g).sort().map(function (n) { return [n, n]; })); chonLoc(th, 'Mọi tháng', Object.keys(t).sort().reverse().map(function (n) { return [n, 'Test tháng ' + +n.slice(5)]; }));
       file.hidden = !D.sheet; if (D.sheet) file.href = D.sheet;

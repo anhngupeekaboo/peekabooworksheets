@@ -4,7 +4,7 @@
      due  = [{ lop, gv, left, last, nhac, thieu }] phiếu cô chưa nộp, mỗi buổi TEST một phiếu (left: số ngày còn lại, âm là trễ; last: ngày test yyyy-mm-dd; test false = lớp kết khoá không có buổi TEST)
      Mỗi lớp có một timeline từ ngày test tới hạn cuối (ngày test + 7 ngày), chấm to là hôm nay.
      wait = [{ lop, gv, done }] cô đã nộp, văn phòng chưa xác nhận
-   Giáo viên có phiếu trễ: Boo khóc cầm lời nhắc đứng luôn trên trang chủ, không có nút đóng, tới khi nộp phiếu.
+   Giáo viên có phiếu trễ: Boo khóc; lời cảnh báo và khoá ô lớp nằm ở đầu trang giáo viên (office/pnx-han.js).
    Trang mở trong khung (bài tập, lesson plan) có thể đang chiếu cho học sinh nên chỉ còn nút Boo và số.
    Boo kéo đi được bằng chuột hoặc ngón tay, máy nhớ chỗ đã đặt (PKKeo, trang viết phiếu giaovien/pnx/boo.js dùng chung).
    Sửa lời Boo ở phần LOI và loiNhac. */
@@ -88,18 +88,17 @@
     var hop = el('aside', { class: 'pxt', 'aria-label': 'PNX cần làm', hidden: '' }, [el('div', { class: 'pxt-h' }, [el('h2', {}, ['PNX cần làm']), dem, x]), dau, ds]), cu = -1;
     hop.addEventListener('keydown', function (e) { if (e.key === 'Escape') { dong(); nut.focus(); } });
     /* văn phòng: bong bóng "cô vừa nộp phiếu" hiện cạnh nút Boo (baoNop), xem hoặc bấm Để sau thì ẩn */
-    /* giáo viên có phiếu trễ hạn: Boo buồn cầm lời nhắc đứng luôn trên màn hình, không có nút đóng, tới khi nộp phiếu */
     var treo = el('div', { class: 'pxg', role: 'status', hidden: '' }), tre = false, moiNop = false;
     document.body.append(nut, treo, hop); window.PKKeo(nut, treo);
     function mo() { hop.hidden = false; nut.hidden = treo.hidden = true; nut.setAttribute('aria-expanded', 'true'); x.focus({ preventScroll: true }); }
-    function dong() { hop.hidden = true; nut.hidden = false; treo.hidden = !tre && !moiNop; nut.setAttribute('aria-expanded', 'false'); }
+    function dong() { hop.hidden = true; nut.hidden = false; treo.hidden = !moiNop; nut.setAttribute('aria-expanded', 'false'); }
     function nutNop(v) { return el('button', { type: 'button', class: 'w', title: 'Bấm khi đã viết xong phiếu cả lớp', onclick: function () { O.nop(v); } }, ['Nộp phiếu']); }
     function dongViec(k, v) {
       var s = (O.vai === 'gv' ? '' : v.gv + ' · ') + (k === 'cho' ? 'nộp ' + v.done : v.left < 0 ? 'trễ ' + -v.left + ' ngày' : v.left ? 'còn ' + v.left + ' ngày' : 'ngày cuối'), b = null;
       if (O.vai === 'gv') { if (k !== 'cho') b = el('div', {}, [el('button', { type: 'button', onclick: function () { O.lam(v); } }, ['Làm phiếu']), nutNop(v)]); }
       else if (k === 'cho') b = el('button', { type: 'button', onclick: function () { O.xem(v); } }, ['Xem phiếu']);
       else b = el('button', v.nhac ? { type: 'button', disabled: '' } : { type: 'button', onclick: function () { O.nhac(v); } }, [v.nhac ? 'Đã nhắc ✓' : 'Nhắc cô']);
-      return el('li', {}, [el('span', {}, [v.lop, el('small', {}, [s, v.thieu ? el('br') : null, v.thieu ? 'Cần bổ sung: ' + v.thieu : null])]), b, k === 'cho' ? null : duong(v)]);
+      return el('li', {}, [el('span', {}, [v.lop, el('small', {}, [s, v.thieu ? el('br') : null, v.thieu ? 'Cần bổ sung: ' + v.thieu : null, v.ghi ? el('br') : null, v.ghi])]), b, k === 'cho' ? null : duong(v)]);
     }
     /* L: các phiếu cô vừa nộp mà văn phòng chưa thấy; sau(): đã thấy, lần sau không hiện lại */
     function baoNop(L, sau) {
@@ -109,13 +108,18 @@
         el('button', { type: 'button', onclick: function () { tat(); if (L.length === 1) O.xem(L[0]); else mo(); } }, [L.length === 1 ? 'Xem phiếu' : 'Xem danh sách']), el('button', { type: 'button', class: 'w', onclick: tat }, ['Để sau'])]));
       treo.hidden = !hop.hidden;
     }
+    /* Dashboard: giáo viên vừa gửi lý do trễ phiếu. L: [{ lop, gv }], xem(): mở trang có lý do */
+    function baoXin(L, xem, sau) {
+      function tat() { moiNop = false; treo.hidden = true; sau(); } moiNop = true;
+      treo.replaceChildren(el('div', {}, [el('p', {}, [L.length === 1 ? L[0].gv.replace('.', '') + ' xin gia hạn phiếu nhận xét lớp ' + L[0].lop + '. Mình xem lý do giúp Boo nhé!' : 'Có ' + L.length + ' lớp xin gia hạn phiếu nhận xét. Mình xem lý do giúp Boo nhé!']), el('button', { type: 'button', onclick: function () { tat(); xem(); } }, ['Xem lý do']), el('button', { type: 'button', class: 'w', onclick: tat }, ['Để sau'])]));
+      treo.hidden = !hop.hidden;
+    }
     function ve(D) {
       var G = nhom(D, O.vai !== 'gv'), n = O.vai === 'gv' ? D.due.length : D.due.length + D.wait.length, k = G.length ? G[0][0] : 'xong', L = LOI[O.vai], N = O.vai === 'gv' ? D.due.filter(function (v) { return v.nhac; }) : [];
       if (N.length) k = 'nhac';   /* văn phòng vừa nhắc: Boo nói tên lớp */
       var T = O.vai === 'gv' ? D.due.filter(function (v) { return v.left < 0; }) : []; tre = !!T.length;
       if (tre) k = 'buon';
-      if (O.vai === 'gv') treo.replaceChildren.apply(treo, T.map(function (v) { return el('div', {}, [el('p', {}, [loiNhac(O.ten, v)]), el('button', { type: 'button', onclick: function () { O.lam(v); } }, ['Làm phiếu']), nutNop(v)]); }));
-      treo.hidden = !tre && !moiNop || !hop.hidden; nut.hidden = !hop.hidden;
+      treo.hidden = !moiNop || !hop.hidden; nut.hidden = !hop.hidden;
       var y = ds.scrollTop; so.textContent = dem.textContent = n || ''; dem.hidden = !n; pic.src = IMG + HINH[k] + '.png';
       nut.setAttribute('aria-label', 'PNX cần làm' + (n ? ', ' + n + ' lớp' : ', đã xong hết'));
       dau.className = 'pxt-b ' + k; dau.replaceChildren(el('img', { src: IMG + HINH[k] + '.png', alt: '' }), el('div', { class: 'pxt-p' }, tre || N.length ? T.concat(N.filter(function (v) { return v.left >= 0; })).map(function (v) { return el('p', {}, [loiNhac(O.ten, v)]); }) : [el('p', {}, [(L[k] || L.tre).replace('{ten}', O.ten || 'Cô').replace('{n}', G.length ? G[0][2].length : 0)])]));
@@ -125,6 +129,6 @@
       if (n > cu) { nut.classList.remove('nhay'); void nut.offsetWidth; nut.classList.add('nhay'); } cu = n;
     }
     function loi(t) { var e = ds.querySelector('.pxt-e'); if (e) e.remove(); if (t) { ds.prepend(el('p', { class: 'pxt-e', role: 'alert' }, [t])); ds.scrollTop = 0; } }
-    return { ve: ve, baoNop: baoNop, mo: mo, dong: dong, loi: loi, an: function () { nut.hidden = true; }, bo: function () { nut.remove(); treo.remove(); hop.remove(); } };
+    return { ve: ve, baoNop: baoNop, baoXin: baoXin, mo: mo, dong: dong, loi: loi, an: function () { nut.hidden = true; }, bo: function () { nut.remove(); treo.remove(); hop.remove(); } };
   };
 })();
