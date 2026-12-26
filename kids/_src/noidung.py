@@ -46,10 +46,10 @@ h2{font-size:15pt;margin:0 0 4px}h3{font-size:12pt;margin:6px 0 3px}
 
 
 def grf_starters():
-    """GRF Starters chưa có trang nội dung riêng: mỗi phần mở poster kèm video mẫu (noidung/slides/)"""
+    """GRF Starters chưa có trang nội dung riêng: mỗi phần mở slide kèm video mẫu (noidung/slides/)"""
     out = ''
     for x in 'abc':
-        a = ''.join(f'<a href="slides/?d={k}">{E(t.split(" · ")[0].split()[-1])}: {E(t.split(" · ")[1].upper())}<small>Day {f}–{to} · poster, video</small></a>'
+        a = ''.join(f'<a href="slides/?d={k}">{E(t.split(" · ")[0].split()[-1])}: {E(t.split(" · ")[1].upper())}<small>Day {f}–{to} · slide, video</small></a>'
                     for k, (t, _, lv, f, to) in slides.DECKS.items() if lv == f'grf-starters-{x}' and slides.count(k))
         out += f'<section><h2>GRF STARTERS {x.upper()}</h2><div class=nav>{a}</div></section>'
     return out

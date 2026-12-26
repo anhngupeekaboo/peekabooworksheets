@@ -211,7 +211,7 @@ def speaking26(slug):
 def slide_link(slug, v):
     """poster / slide đặt trên web (slides.py); cấp chưa có thì dùng link Canva trong file video"""
     u, _, part = v['unit'].partition('.'); k = slug[:-1] + u.lower()  # C1.2 = ảnh thứ 2 của bộ C1
-    if k in slides.DECKS and slides.count(k): return slides.link(k, page=int(part or 0))
+    if k in slides.DECKS and slides.count(k): return slides.link(k, page=(slide_page(v['unit']) if slug.startswith('grf-starters-') else int(part)) if part else 0)
     k = f'{slug}-{u.lower()}'  # lộ trình 24 buổi: mỗi phần B1, B2, B3 một bộ ảnh
     if k in slides.DECKS and slides.count(k): return slides.link(k, page=v.get('page', 0))
     return f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else ''
@@ -263,41 +263,54 @@ def page(slug, name, D, VV):
             '</table></div></main>' + foot)
     if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
         out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
-    return books.put(extra_questions(top_media(out, slug, VV), slug), slug)
+    return books.put(top_media(out, slug, VV), slug)
 
 
 TOPCSS = '.pv{display:flex;flex-wrap:wrap;gap:14px;background:#FFFBEA}.pv>div{flex:1 1 230px;max-width:340px}.pv img{width:100%;height:auto;display:block;border:2px solid #FFDF5A;border-radius:10px;margin:0 0 4px}.pv b{display:block;color:#33479C}'
-PHU = '/mnt/project-files/grf-starters/cau-hoi-phu/cau-hoi-phu.json'  # câu hỏi phụ Part 4 kèm câu trả lời mẫu: {"A1": [[hỏi, đáp], ...]}; không để trong repo công khai
-PHUCSS = '.pv>div.cp{max-width:none;flex:2 1 300px}.cp ol{margin:4px 0 0;padding-left:20px}.cp li{margin:0 0 6px}.cp i{display:block;font-style:normal;color:#1F7A45}.pv>div>.cp{margin-top:10px}@media(max-width:700px){.pv{flex-direction:column}.pv>div,.pv>div.cp{flex:none;width:290px}}'
+PARTCSS = '.sp{margin:6px 0 10px;border:1px solid #cfdcf3;border-radius:12px;overflow:hidden}.sp h4{margin:0;padding:5px 12px;background:#2467d1;color:#fff;font-size:13pt}.sp.x h4{background:#eaf2ff;color:#33479C}.sp h4 a{float:right;color:#fff;font-size:11.5pt}.sp ol.sc{margin:6px 12px 8px}.sp .mr{color:#b85c00;font-size:11pt;font-weight:700}'
+# GRF Starters, Part 4: {"A1": [[hỏi, đáp, 1 nếu có trong video mẫu], ...]}; để ngoài repo công khai như các script khác
+ASK = '/mnt/project-files/grf-starters/cau-hoi-phu/ask-and-answer.json'
+PARTS = ['Hello', 'Part 1 · Point and put', 'Part 2 · Look and say', 'Part 3 · Look at the card', 'Part 4 · Ask and Answer', 'Goodbye']
+PART_AT = [0, 4, 10, 18, 26, 32, 34]  # video mẫu GRF Starters nào cũng có 34 lời theo khuôn này
+
+
+def slide_page(unit, part=1):
+    """trang slide GRF Starters: bìa, rồi mỗi chủ đề 4 trang Part 1–4 (C1.2 = chủ đề thứ 2 của bộ C1)"""
+    return 1 + part + 4 * (int(unit.partition('.')[2] or 1) - 1)
+
+
+def part_script(v, k):
+    """script chia theo phần thi; Part 4 gồm câu hỏi trong video và câu hỏi thêm"""
+    L = v['lines']
+    if len(L) != 34 or not L[4]['text'].startswith('Where') or not L[32]['text'].startswith('Very good'): raise SystemExit(f'{v["unit"]}: script không đúng khuôn 34 lời')
+    qa = json.load(open(ASK, encoding='utf-8'))[v['unit']]
+    li = lambda who, t, more='': f'<li><b>{E(who)}:</b> {E(t)}{more}</li>'
+    out = ''
+    for n, t in enumerate(PARTS):
+        if n == 4: body = ''.join(li('Miss Anna', q, '' if vid else ' <span class=mr>＋ câu hỏi thêm</span>') + li('Lucy', a) for q, a, vid in qa)
+        else: body = ''.join(li(l['speaker'], l['text']) for l in L[PART_AT[n]:PART_AT[n + 1]])
+        a = f'<a href="../noidung/slides/?d={k}#{slide_page(v["unit"], n)}" target=_blank rel=noopener>🎞 Slide</a>' if 1 <= n <= 4 else ''
+        out += f'<div class="sp{"" if a else " x"}"><h4>{a}{t}</h4><ol class="sc rp">{body}</ol></div>'
+    return f'<details><summary>📄 Script · Part 1–4</summary>{out}</details>'
 
 
 def top_media(out, slug, VV):
-    """GRF Starters: poster, video mẫu, script ngay dưới tiêu đề từng phần A1, A2... (bảng Speaking ở cuối trang vẫn giữ)"""
+    """GRF Starters: slide, video mẫu, script ngay dưới tiêu đề từng phần A1, A2...; script ở cuối trang chia theo phần thi"""
     if not slug.startswith('grf-starters-') or 'class=pv' in out: return out
     for u in sorted({v['unit'].split('.')[0] for v in VV}):
         k = f'{slug[:-1]}{u.lower()}'; box = ''
         topics = [t.strip() for t in slides.DECKS[k][0].split('·')[1:]]
         for i, v in enumerate(VV, 1):
             if v['unit'].split('.')[0] != u: continue
-            n = int(v['unit'].partition('.')[2] or 1)
+            n = slide_page(v['unit'])
             t = topics[0] if v['title'] == 'Sample video' and topics else v['title']
-            box += (f'<div><a href="../noidung/slides/?d={k}#{n}" target=_blank rel=noopener><img src="../noidung/slides/{k}/{n}.webp" alt="Poster {E(v["unit"])}" loading=lazy></a>'
+            box += (f'<div><a href="../noidung/slides/?d={k}#{n}" target=_blank rel=noopener><img src="../noidung/slides/{k}/{n}.webp" alt="Slide {E(v["unit"])}" loading=lazy></a>'
                     f'<b>{E(v["unit"])} · {E(t)}</b>{slide_link(slug, v)} <a class=vd href="{E(v["url"])}" target=_blank rel=noopener>▶ Sample video</a> <a class=vd href="#v{i}">📄 Script</a></div>')
+            out, c = re.subn(rf'(<tr id="v{i}">.*?)<details>.*?</details>', lambda m: m[1] + part_script(v, k), out, count=1)
+            if not c: raise SystemExit(f'{slug}: không thấy script {v["unit"]}')
         out, c = re.subn(rf'(<td class=h2 colspan=4 id="{u.lower()}">.*?</tr>)', lambda m: m[1] + f'<tr><td colspan=4><div class=pv>{box}</div></td></tr>', out, count=1)
         if not c: raise SystemExit(f'{slug}: không thấy tiêu đề phần {u}')
-    return out.replace('</style>', TOPCSS + '</style>', 1)
-
-
-def extra_questions(out, slug):
-    """GRF Starters: câu hỏi phụ (Part 4) và câu trả lời mẫu, cạnh poster nếu phần có 1 chủ đề, dưới từng poster nếu có 3 chủ đề"""
-    if not slug.startswith('grf-starters-') or 'class=cp' in out: return out
-    Q = {k: v for k, v in json.load(open(PHU, encoding='utf-8')).items() if k.startswith(slug[-1].upper())}
-    for k, qa in Q.items():
-        box = '<div class=cp><b>❓ Câu hỏi phụ · Part 4</b><ol>' + ''.join(f'<li>{E(q)}<i>{E(a)}</i></li>' for q, a in qa) + '</ol></div>'
-        end = box + '</div>' if '.' in k else '</div>' + box
-        out, c = re.subn(rf'(<b>{re.escape(k)} · (?:(?!</div>).)*)</div>', lambda m: m[1] + end, out, count=1)
-        if not c: raise SystemExit(f'{slug}: không thấy poster {k}')
-    return out.replace('</style>', PHUCSS + '</style>', 1)
+    return out.replace('</style>', TOPCSS + PARTCSS + '</style>', 1)
 
 
 def level_days(slug, pre):
