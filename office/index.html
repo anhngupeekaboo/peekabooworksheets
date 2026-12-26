@@ -87,7 +87,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       teachers.filter(function (x) { return t == null || x === t; }).forEach(function (x) {
         var mine = all.filter(function (c) { return x ? c.gv === x : teachers.indexOf(c.gv) < 0; });
         list.append(el('section', { class: 'tg' }, [el('h2', {}, [x || 'No teacher yet', el('small', {}, [mine.length + (mine.length === 1 ? ' class' : ' classes')])]),
-          el('div', { class: 'cls' }, mine.map(function (c) { return PKC.card(c, PKC.isEnded(c) ? [planBtn(c), PKPnxTag(c)] : [planBtn(c), assignBtn(c, days)]); }))]));
+          el('div', { class: 'cls' }, mine.map(function (c) { return PKC.card(c, PKC.isEnded(c) ? (/BỔ TRỢ/i.test(c.lop) ? [planBtn(c)] : [planBtn(c), PKPnxTag(c)]) : [planBtn(c), assignBtn(c, days)]); }))]));
       });
     }
     [null].concat(teachers).forEach(function (t) {
@@ -95,7 +95,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       b.onclick = function () { pick(t); }; flt.append(b);
     });
     /* giống Dashboard: lớp hôm nay theo ca ở trên, các lớp còn lại theo cô ở dưới, màu pastel theo cô */
-    PKBoard(list, all, { loc: true, teachers: teachers.filter(Boolean), extra: function (c) { return PKC.isEnded(c) ? [planBtn(c), PKPnxTag(c)] : [planBtn(c), assignBtn(c, days)]; } });
+    PKBoard(list, all, { loc: true, teachers: teachers.filter(Boolean), extra: function (c) { return PKC.isEnded(c) ? (/BỔ TRỢ/i.test(c.lop) ? [planBtn(c)] : [planBtn(c), PKPnxTag(c)]) : [planBtn(c), assignBtn(c, days)]; } });
   }
 
   /* 📤 Giao bài */

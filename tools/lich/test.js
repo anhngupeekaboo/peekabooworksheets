@@ -510,7 +510,7 @@ ok('báo cáo giáo viên: đọc file chấm công dạng danh sách và dạng
 var BTN = 'BỔ TRỢ STARTERS B1', BTI = 'BỔ TRỢ STARTERS-Ms Lan-B1';
 function btFile() { var y = truong(), g0 = y.f.ct.get; y.f.ct.get = function (r, c) { var v = g0.call(this, r, c); return c === 1 && !v && g0.call(this, r, 2) ? [2, 9, 11].map(function (k) { return g0.call(y.f.ct, r, k); }).join('-') : v; };
   var ds = y.f.ds, c0 = ds.calc, so = function (r, k) { return +String(ds.get(r, k)).replace(/\D/g, '') || 0; }; ds.calc = function (r, c) { return !/^BỔ TRỢ/.test(ds.get(r, 8)) || c === 14 ? c0(r, c) : { 9: 'Ms Lan', 13: c === 13 && so(r, 10) - so(r, 11) + so(r, 12), 15: c === 15 && so(r, 13) - so(r, 14), 16: 'NOT' }[c]; }; return y; }
-function btCh(y) { var o = call(y, { type: 'lich' }), t = BTN + ' [1]\nMS LAN', out = []; for (var d = '2026-12-26'; d <= o.den; d = L.lcAdd(d, 7)) { out.push({ d: d, r: 14, cu: '', moi: t, p: '', p2: 'F3' }); t = L.lcBump(t, []); } return out; }
+function btCh(y) { var o = call(y, { type: 'lich' }), t = '2_' + BTN + ' [1]\nMS LAN', out = []; for (var d = '2026-12-26'; d <= o.den; d = L.lcAdd(d, 7)) { out.push({ d: d, r: 14, cu: '', moi: t, p: '', p2: 'F3' }); t = L.lcBump(t, []); } return out; }
 function btTao(y, them) { return call(y, Object.assign({ type: 'lich_save', viec: 'Thêm lớp', ch: btCh(y) }, { bt: Object.assign({ cap: 'STARTERS', so: 'B1', cogiao: 'Ms Lan', ngay: '2026-12-26', nhac: 'ket', be: [{ ten: 'TRẦN BẢO AN (Tom)', lop: LB, row: 3, n: '8', gia: '150000', t: '' }, { ten: 'LÊ MINH (Leo)', lop: LB, row: 4, n: '', gia: '150000', t: '' }] }, them) })); }
 ok('lớp bổ trợ: tạo lớp, xếp bé, học phí từng bé, để trống số buổi', function () {
   var y = btFile(); call(y, { type: 'lich' }); var a = dump(y), n0 = y.f.ds.getLastRow();
@@ -534,7 +534,7 @@ ok('lớp bổ trợ: nhập số buổi sau, tự gõ tiền, xoá trống, đ�
 ok('lớp bổ trợ: điểm danh có lớp, vắng không tạo phụ đạo, không lẫn với lớp chính cùng số', function () {
   var y = btFile(); assert(btTao(y).ok); y.setNow(Date.parse('2026-12-26T18:00:00+07:00')); delete y.cache.pdlich3; var m = y.g.pdLich_().m, k = y.g.fbKey_(BTN); assert(m[k], 'có trong lịch điểm danh'); assert.equal(m[k].lop, BTN);
   assert.equal(y.g.levelOfClass_(BTN), y.g.levelOfClass_('STARTERS B1'));
-  assert(y.g.parseSchedule_ && y.g.dsLop_(BTI) === BTN);
+  assert.equal(y.g.dsLop_(BTI), BTN); assert(y.g.classList_(45).classes.some(function (c) { return c.lop === BTN && c.gv === 'Ms. Lan'; })); assert.deepEqual(y.g.lpThem_('Ms. Lan').filter(function (x) { return x.lop === 'STARTERS B1'; }), []); assert(!y.post({ type: 'lp_thay', gv: 'Ms. Lan', pw: 'thu' }).thay.some(function (x) { return /STARTERS B1$/.test(x.lop); }));
 });
 ok('lớp bổ trợ: hoàn tác thì gỡ khỏi lịch, học phí về 0; đã đóng tiền thì không hoàn tác', function () {
   var y = btFile(); assert(btTao(y).ok); var l = call(y, { type: 'lich' }).log[0]; var r = call(y, { type: 'lich_undo', id: l.id }); assert(r.ok, r.error);

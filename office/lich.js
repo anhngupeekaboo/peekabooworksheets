@@ -466,7 +466,7 @@
         var at = {}; S.o.forEach(function (c) { at[id(c)] = c; });
         var r = -1; for (var i = C.r0; i <= C.r1 && r < 0; i++) if (ds.every(function (x) { return !at[x + '|' + i] || !at[x + '|' + i].t.trim(); })) r = i;
         if (r < 0) { err.textContent = 'Ca này đã kín chỗ vào các ngày đó. Chọn ca hoặc ngày khác.'; return; }
-        var t = T.ten + ' [1]\n' + lcUp_(gv.value), pp = lcUp_(ph.value), first = true, out = ds.map(function (x) {
+        var t = B.length + '_' + T.ten + ' [1]\n' + lcUp_(gv.value), pp = lcUp_(ph.value), first = true, out = ds.map(function (x) {
           var c = at[x + '|' + r] || { t: '', p: '' }, off = S.nghi[x] != null; if (!off) { if (!first) t = lcBump(t, []); first = false; }
           return { d: x, r: r, cu: c.t, moi: off ? lcOff(first ? t : lcBump(t, []), S.nghi[x]) : t, p: c.p, p2: pp || c.p };
         });
@@ -481,16 +481,16 @@
         el('b', { class: 'bt-h' }, ['Nhắc học phí']), nh.e, ns ? el('div', { class: 'lc-f' }, [fld('Người sửa (bắt buộc)', ns, 'w6')]) : null, err, el('div', { class: 'lc-a' }, [btn('Xem trước', save, 'on'), btn('Huỷ', close)])]);
     }
     function editBt(c, q, ca, kv) {
-      kv = kv || {}; var gv = gvSelBox(kv.gv || q.gv), ph = inp(kv.p != null ? kv.p : c.p.trim(), 'VD: F3', { list: 'lc-ph' }), one = el('input', { type: 'radio', name: 'lcb' }), all = el('input', { type: 'radio', name: 'lcb' }), err = el('p', { class: 'lc-err', role: 'alert' }); one.checked = !kv.sau; all.checked = !!kv.sau;
-      var back = function () { editBt(c, q, ca, { gv: gv.value, p: ph.value, sau: all.checked }); };
+      kv = kv || {}; var hs0 = +(q.one.match(LC_HS) || [])[2] || '', hs = inp(kv.hs != null ? kv.hs : hs0, 'VD: 3', { inputmode: 'numeric' }), gv = gvSelBox(kv.gv || q.gv), ph = inp(kv.p != null ? kv.p : c.p.trim(), 'VD: F3', { list: 'lc-ph' }), one = el('input', { type: 'radio', name: 'lcb' }), all = el('input', { type: 'radio', name: 'lcb' }), err = el('p', { class: 'lc-err', role: 'alert' }); one.checked = !kv.sau; all.checked = !!kv.sau;
+      var back = function () { editBt(c, q, ca, { hs: hs.value, gv: gv.value, p: ph.value, sau: all.checked }); };
       function cac() { return all.checked ? S.o.filter(function (x) { return x.d >= c.d && lcParse(x.t).ten === q.ten; }) : [c]; }
       function save() {
-        if (!gv.value) { err.textContent = 'Chọn cô dạy.'; return; } var p2 = lcUp_(ph.value), doi = !same(gv.value, q.gv);
-        confirm('Sửa ' + q.ten + (all.checked ? ' từ ' : ' ') + dm(c.d), cac().map(function (x) { var y = lcParse(x.t); return { d: x.d, r: x.r, cu: x.t, moi: doi && !y.off ? y.one + '\n' + lcUp_(gv.value) : x.t, p: x.p, p2: p2 !== c.p.trim() && x.p.trim() === c.p.trim() ? p2 : x.p }; }).filter(function (x) { return x.moi !== x.cu || x.p2 !== x.p; }), back, { qua: true });
+        if (!gv.value) { err.textContent = 'Chọn cô dạy.'; return; } var p2 = lcUp_(ph.value), doi = !same(gv.value, q.gv), so = +hs.value.replace(/\D/g, '') || hs0;
+        confirm('Sửa ' + q.ten + (all.checked ? ' từ ' : ' ') + dm(c.d), cac().map(function (x) { var y = lcParse(x.t); return { d: x.d, r: x.r, cu: x.t, moi: !y.off && (doi || so !== hs0) ? lcSetHs(y.one, so) + '\n' + (doi ? lcUp_(gv.value) : y.rest) : x.t, p: x.p, p2: p2 !== c.p.trim() && x.p.trim() === c.p.trim() ? p2 : x.p }; }).filter(function (x) { return x.moi !== x.cu || x.p2 !== x.p; }), back, { qua: true });
       }
       function off() { var m = {}; m[id(c)] = 'nghỉ'; confirm('OFF ' + q.ten + ' ' + dm(c.d), lcShift(S.o, m), back); }
       function xoa() { confirm('Xoá ' + q.ten + (all.checked ? ' từ ' : ' ') + dm(c.d), cac().map(function (x) { return { d: x.d, r: x.r, cu: x.t, moi: '', p: x.p, p2: x.p }; }), back, { qua: true, kt: 1 }); }
-      open([el('h2', {}, [q.ten + ' · buổi ' + q.n]), el('p', {}, [thu(c.d) + ' · ca ' + ca.gio]), list('lc-ph', phong()), el('div', { class: 'lc-f' }, [fld('Cô dạy', gv, 'w3'), fld('Phòng', ph, 'w3')]),
+      open([el('h2', {}, [q.ten + ' · buổi ' + q.n]), el('p', {}, [thu(c.d) + ' · ca ' + ca.gio]), list('lc-ph', phong()), el('div', { class: 'lc-f' }, [fld('Sĩ số', hs), fld('Cô dạy', gv), fld('Phòng', ph)]),
         el('div', { class: 'lc-ck' }, [el('label', {}, [one, 'Chỉ buổi này']), el('label', {}, [all, 'Từ buổi này về sau'])]), el('p', { class: 'lc-note' }, ['Lớp học xong: chọn Từ buổi này về sau rồi bấm Xoá, sau đó Kết khoá ở mục Danh sách lớp. Học phí và danh sách bé cũng sửa ở đó.']), err,
         el('div', { class: 'lc-a' }, [btn('Lưu', save, 'on'), btn('🚫 OFF', off, 'red'), btn('Xoá', xoa, 'red'), btn('Đóng', close)])]);
     }

@@ -177,7 +177,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       /* Report card: 2 chế độ nhập (① link Drive ② trên web) trong trang phieu.html */
       var rp = el('a', { class: 'pill', href: phieuUrl(c) }, ['Report card']);
       if (pnxKy(c) && !ALL) { rp.style.flex = '1'; rp.style.margin = '0'; var hang = el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }); c.veNop = function () { rp.replaceChildren('Report card', pnxNote(c)); hang.replaceChildren.apply(hang, pnxKy(c).done ? [rp] : [rp, pnxBtn(c)]); }; c.veNop(); links.push(hang); }
-      else links.push(rp);
+      else if (!/BỔ TRỢ/i.test(c.lop)) links.push(rp);
       return links;
     }
     var board = el('div'), classV = el('div'), lichV = el('div', { hidden: '' }), lichBox = el('div', {}, [el('p', { class: 'no' }, ['Loading schedule…'])]), LST = null;

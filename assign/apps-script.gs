@@ -319,7 +319,7 @@ function lpThem_(gv) {
   var nay = ymd_(new Date()), tu = lcAdd(nay, -7), den = lcAdd(nay, 14), out = [];
   lichCells_(lichTabs_(SpreadsheetApp.openById(SCHED_ID), tu, den), tu, den).forEach(function (c) {
     var p = lcParse(c.t); if ((p.k !== 'lop' && p.k !== 'bt') || p.off || teacherOf_(p.gv) !== gv) return;
-    var m = p.k === 'lop' ? [0, p.ten] : p.one.match(LEVEL_RE); if (m) out.push({ lop: lcName_(m[1]), d: c.d, gio: String(c.gio).slice(0, 5), n: p.k === 'lop' ? p.n : 0 });
+    var m = p.k === 'lop' ? [0, p.ten] : p.one.match(LEVEL_RE); if (m) out.push({ lop: (p.k === 'bt' ? 'BỔ TRỢ ' : '') + lcName_(m[1]), d: c.d, gio: String(c.gio).slice(0, 5), n: p.k === 'lop' ? p.n : 0 });
   });
   ddRows_(ddTab_(PD_TAB, PD_HEAD), PD_HEAD).forEach(function (r) {
     if (r[PD.gvpd] === gv && (r[PD.st] === PD_DAT || r[PD.st] === PD_XONG) && r[PD.ngay] >= tu && r[PD.ngay] <= den) { var m = r[PD.lop].match(LEVEL_RE); out.push({ lop: m ? lcName_(m[1]) : r[PD.lop], d: r[PD.ngay], gio: r[PD.gio], n: +r[PD.buoi] || 0, pd: 1 }); }

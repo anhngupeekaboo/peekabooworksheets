@@ -110,7 +110,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     a.onclick = function (e) { if (dash && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); dash.frame(u); } };
     return a;
   }
-  function nut(c, days) { return PKC.isEnded(c) ? [planBtn(c), PKPnxTag(c)] : [planBtn(c), assignBtn(c, days)]; }   /* giống ô lớp ở trang Văn phòng */
+  function nut(c, days) { return PKC.isEnded(c) ? (/BỔ TRỢ/i.test(c.lop) ? [planBtn(c)] : [planBtn(c), PKPnxTag(c)]) : [planBtn(c), assignBtn(c, days)]; }   /* giống ô lớp ở trang Văn phòng */
   function assignBtn(c, days) {
     var b = el('button', { class: 'pill solid', type: 'button' }, ['Assign homework']);
     b.onclick = function () { assign(c, days[slugOf(c) + PKC.road(c)]); };
