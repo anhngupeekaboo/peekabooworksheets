@@ -18,6 +18,9 @@ const progAll=()=>{try{return JSON.parse(localStorage.getItem(PROG_KEY))||{}}cat
 const progGet=(lv,t)=>((progAll()[lv]||{})[t])||{};
 const progSet=(lv,t,code,d)=>{try{const a=progAll();a[lv]=a[lv]||{};a[lv][t]=a[lv][t]||{};const o=a[lv][t][code]||{};
  if(d.stage==='first'||o.first==null)o.first=d.score;o.best=Math.max(o.best||0,d.score);o.n=d.total;o.at=Date.now();a[lv][t][code]=o;localStorage.setItem(PROG_KEY,JSON.stringify(a))}catch(e){}};
+/* 🏅 huy hiệu Boo của bé đang dùng máy, theo từng Part (assign/khen.js ghi); null: khách hoặc giáo viên */
+const huyBe=()=>{try{if(sessionStorage.getItem('pk-teacher')||sessionStorage.getItem('pk-office')||sessionStorage.getItem('pk-portal')||localStorage.getItem('pk-gv')||!(localStorage.getItem('pka-hs')||sessionStorage.getItem('pka-assign')))return null;const s=JSON.parse(localStorage.getItem('pka-student'));return s?(JSON.parse(localStorage.getItem('pk-huy-hieu'))||{})[s.nick||s.given||s.name]||{}:null}catch(e){return null}};
+const huyO=n=>h('span',{class:'hh',role:'img','aria-label':n+'/3 huy hiệu'},...[1,2,3].map(i=>h('img',{src:'../../assign/khen/huy-hieu.png',alt:'',class:i>n?'k':''})));
 let progCur=null;window.addEventListener('pk-score',e=>{if(progCur)progSet(progCur.lv,progCur.t,progCur.code,e.detail)});
 /* Encrypted .bin files load from Hostinger first; GitHub (same folder as the page) is the fallback.
    File names never get reused for new content, so an old copy cannot be served by mistake. */
@@ -511,7 +514,7 @@ EX.app=async(opt)=>{
   c.append(h('h2',{},h('span',{class:'tag'},index.level),' ',test.title));
   test.papers.forEach(p=>{
    c.append(h('h3',{},p.name+(p.minutes?' · '+p.minutes+' minutes':'')));if(test.note)c.append(h('p',{class:'sub'},test.note));
-   const pg=progGet(index.level,test.id);c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}return a})));
+   const pg=progGet(index.level,test.id),hb=huyBe(),lvp=location.pathname.split('/').filter(Boolean).pop();c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}if(hb)a.append(huyO(hb[lvp+'#/t/'+test.id+'/p/'+x.code]||0));return a})));
    const pp=p.parts.map(x=>Object.assign({paperName:p.name},x));
    if(!test.practiceOnly){const pb=h('div',{class:'btns pbar'});
     const b1=h('button',{class:'btn ghost',type:'button'},'🖨 Print '+p.name);b1.onclick=()=>EX.print(V,pp,'ws',index.level+' · '+test.title);
@@ -545,12 +548,12 @@ EX.app=async(opt)=>{
    const iv=setInterval(tick,1000);tick();
    let done=false;
    const grade=()=>{if(done)return;done=true;clearInterval(iv);sub.remove();
-    let tot=0,n=0;const rows=[];
+    let tot=0,n=0;const rows=[],phan=[];
     rendered.forEach(r=>{let s=0;r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
-     r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;
+     r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;if(r.items.length)phan.push([r.part.name,s,r.items.length,r.part.code]);
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Checked by teacher')))});
     const sh=EX.shields(tot,n);
-    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n}}))}catch(e){}
+    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n,parts:phan}}))}catch(e){}
     box.append(h('h2',{},'🎉 Your score: '+tot+'/'+n),h('p',{class:'shield'},'🛡️'.repeat(sh)+'▫️'.repeat(5-sh),' ',h('small',{},'(about '+sh+'/5 shields)')),
      h('table',{class:'res'},h('tr',{},h('th',{},'Part'),h('th',{},'Score')),...rows),
      h('p',{},'Read the answers and explanations above. Practise again: ',link(test.title,'#/t/'+test.id),'.'));

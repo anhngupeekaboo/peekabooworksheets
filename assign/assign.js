@@ -502,17 +502,17 @@
   /* ---- sau mỗi lần Submit (trang không dùng màn chúc mừng của sk.js): nhắc chụp màn hình nộp nhóm Children English Club ---- */
   var remT = null;
   var CAM = /\/cambridge\/(starters|movers|flyers|ket|pet)\//, khP = null;
-  function phieuKhen(score, total, label) {   /* web Cambridge, bé đã nhập tên: assign/khen.js */
+  function phieuKhen(score, total, label, parts) {   /* web Cambridge, bé đã nhập tên: assign/khen.js */
     khP.then(function () {
-      PKKhen.hien({ key: location.pathname + location.hash + '|' + label, score: score, total: total, nick: student.nick || student.given || student.name, name: student.given || (student.nick ? student.name : ''), cls: lopBe(),
+      PKKhen.hien({ key: location.pathname + location.hash + '|' + label, bk: location.pathname.split('/').filter(Boolean).pop() + location.hash, parts: parts, score: score, total: total, nick: student.nick || student.given || student.name, name: student.given || (student.nick ? student.name : ''), cls: lopBe(),
         bai: [levelOf(), String(label || pageTitle()).slice(0, 70)].filter(function (x, i, a) { return x && !(i === 0 && a[1].indexOf(x) >= 0); }).join(' '), tags: hashtags(), group: GROUP, boo: MASC, logo: BASE + '../superkids/assets/logo.png', chup: chupTrang, luu: luuAnh });
     }).catch(function () {});
   }
-  function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=1' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); }); khP.catch(function () {}); } }
-  function remind(score, total, label) {
+  function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=2' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); }); khP.catch(function () {}); } }
+  function remind(score, total, label, parts) {
     if (window.SK || isTeacher()) return;
     clearTimeout(remT);
-    if (CAM.test(location.pathname) && student && (A || hocSinh())) { remT = setTimeout(function () { phieuKhen(score, total, label); }, 500); return; }
+    if (CAM.test(location.pathname) && student && (A || hocSinh())) { remT = setTimeout(function () { phieuKhen(score, total, label, parts); }, 500); return; }
     remT = setTimeout(function () {
       var old = document.querySelector('.pka-rem'); if (old) old.remove();
       var c = el('div', { class: 'pka-rem', role: 'status' });
@@ -871,12 +871,12 @@
   window.PKA_HIST = function () { return histText(); };
   /* mốc bắt đầu làm: lúc mở bài, hoặc lúc nộp bài trước đó. Gửi kèm số giây của lần làm đầu và kết quả từng lần cho cách tính vinh danh (assign/apps-script.gs: bucNgo_) */
   var mocLam = Date.now(); window.addEventListener('hashchange', function () { mocLam = Date.now(); });
-  function report(label, stage, score, total, fromDom, elKey) {
+  function report(label, stage, score, total, fromDom, elKey, parts) {
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
     lastRes = { s: score, t: total };
     var h = histRecord(stage, score, total);
-    remind(score, total, label);
+    remind(score, total, label, parts);
     if (!A && !hocSinh()) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
@@ -900,7 +900,7 @@
     var d = e.detail || {}; explicit = true;
     var k = null;
     if (d.el) { if (!d.el.__pkaKey) d.el.__pkaKey = 'el' + (seq++); k = d.el.__pkaKey; }
-    report(labelFor(d), d.stage || 'first', d.score, d.total, false, k);
+    report(labelFor(d), d.stage || 'first', d.score, d.total, false, k, d.parts);
   });
 
   /* ---- read scores from pages with their own scripts ---- */
