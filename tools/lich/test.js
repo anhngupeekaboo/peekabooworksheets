@@ -576,7 +576,7 @@ function otN(o) { return Object.assign({ cap: 'FLYERS', gv: 'Ms. Trâm', p: 'F3'
 ok('ôn thi: chỉ Dashboard, Văn phòng tạo được; thiếu hoặc sai thì báo, không ghi', function () {
   var y = otFile(), S = y.g.SpreadsheetApp.openById(y.g.SECRET_ID), q = function (o, u) { return y.post(Object.assign({ type: 'ot_luu', nhom: otN(o) }, U, u)); };
   assert.match(q({}, TRAM).error, /Chỉ Dashboard/); assert(!q({}, { pw: 'sai' }).ok); assert(!y.post({ type: 'ot', gv: 'Ms. Lan', pw: 'sai' }).ok);
-  [[{ cap: 'IELTS' }, /cấp độ/], [{ gv: 'Ms. Lạ' }, /hỗ trợ/], [{ thu: [] }, /ngày học/], [{ gio: 'x' }, /ca học/], [{ thi: '' }, /ngày thi/], [{ thi: '2026-12-22' }, /sau ngày bắt đầu/], [{ thi: '2027-02-30' }, /ngày thi/], [{ be: [] }, /một bé/], [{ be: [{ n: 'Ai Đó', k: '', lop: 'FLYERS A41' }] }, /Không tìm thấy/], [{ kn: [{ d: '2026-12-01' }] }, /kĩ năng/]].forEach(function (c) { assert.match(q(c[0]).error, c[1]); });
+  [[{ cap: 'IELTS' }, /cấp độ/], [{ gv: 'Ms. Lạ' }, /hỗ trợ/], [{ gio: 'x' }, /ca học/], [{ thi: '' }, /ngày thi/], [{ thi: '2026-12-22' }, /sau ngày bắt đầu/], [{ thi: '2027-02-30' }, /ngày thi/], [{ be: [] }, /một bé/], [{ be: [{ n: 'Ai Đó', k: '', lop: 'FLYERS A41' }] }, /Không tìm thấy/], [{ kn: [{ d: '2026-12-01' }] }, /kĩ năng/]].forEach(function (c) { assert.match(q(c[0]).error, c[1]); });
   assert(!y.g.ddRows_(S.getSheetByName('🎓 Ôn thi Cambridge'), y.g.OT_HEAD).length); assert.deepEqual(call(y, { type: 'ot' }).nhom, []);
 });
 ok('ôn thi: ai thấy bé nào, ngày thi và timeline lên lịch ghi chú, tắt nhắc riêng từng người, lịch dạy giữ nguyên', function () {
@@ -592,6 +592,11 @@ ok('ôn thi: ai thấy bé nào, ngày thi và timeline lên lịch ghi chú, t�
   assert.deepEqual(nt(LANG).filter(function (x) { return x.id === t.id; })[0].off, ['t2027-01-31']); assert.deepEqual(nt(TRAM).filter(function (x) { return x.id === t.id; })[0].off, []);
   r = call(y, { type: 'ot_luu', id: id, nhom: otN({ thi: '2027-02-14', t2: '', kn: [], be: otN().be.slice(0, 1) }) }); assert(r.ok, r.error); assert.equal(r.nhom.length, 1); assert.equal(nt(LANG).filter(function (x) { return x.t === 'Thi Flyers: Tom'; })[0].off.length, 0);
   assert.match(y.post(Object.assign({ type: 'ot_xoa', id: id }, TRAM)).error, /Chỉ Dashboard/); assert.equal(call(y, { type: 'ot_xoa', id: id }).nhom.length, 0); assert.equal(nt(U).length, 0); assert.match(call(y, { type: 'ot_luu', id: id, nhom: otN() }).error, /không còn nữa/);
+});
+ok('ôn thi: chưa xếp lịch, chưa chọn cô vẫn lưu được, ngày thi vẫn lên lịch ghi chú', function () {
+  var y = otFile(), r = call(y, { type: 'ot_luu', nhom: otN({ gv: '', thu: [], gio: '', t1: '', t2: '', kn: [], be: otN().be.slice(0, 1) }) }), nt = function (u) { return y.post(Object.assign({ type: 'nt', ot: 1 }, u)).items.filter(function (e) { return e.c === 'ot'; }).map(function (x) { return x.d + ' ' + x.t; }); };
+  assert(r.ok, r.error); assert.deepEqual([r.nhom[0].gv, r.nhom[0].gio, r.nhom[0].thu.length], ['', '', 0]); assert.deepEqual(nt(U), ['2027-01-30 Dặn dò ba mẹ, mai thi Flyers: Tom', '2027-01-31 Thi Flyers: Tom']); assert.equal(nt(LANG).length, 2); assert.equal(nt(TRAM).length, 0);
+  r = call(y, { type: 'ot_luu', id: r.id, nhom: otN({ gv: '', be: otN().be.slice(0, 1) }) }); assert(r.ok, r.error); assert(nt(U).some(function (t) { return /Bắt đầu ôn/.test(t); }));
 });
 ok('ôn thi: cô hỗ trợ giao bài, bé nộp thì hiện ở nhóm, cô chủ nhiệm được báo, chỉ thấy bé lớp mình', function () {
   var y = otFile(), P = y.g.SITE_URL + 'cambridge/flyers/#/t/p1/p/L1', be = otN().be.slice(1).map(function (b) { return Object.assign({}, b, { thi: '' }); }); be[1] = { n: 'Trần Bảo An', k: 'Tom', lop: 'MOVERS B50' };

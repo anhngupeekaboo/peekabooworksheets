@@ -1391,12 +1391,17 @@ function otRa_(gv, nhe) {
 function otLuu_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err }; var ai = clean_(d.gv, 60), loi = function (t) { return { ok: false, error: t }; };
   if (!CENTER_ROLES[ai]) return loi('Chỉ Dashboard và Văn phòng tạo, sửa được nhóm ôn thi.');
+  return otGhi_(d, ai);
+}
+/* cô hỗ trợ để trống = chưa chọn cô; không có thứ nào = chưa xếp lịch ôn (chỉ theo dõi ngày thi) */
+function otGhi_(d, ai) {
+  var loi = function (t) { return { ok: false, error: t }; };
   var x = d.nhom || {}, chu = function (s, n) { return clean_(s, n).replace(/^'/, ''); }, cap = String(x.cap), KN = OT_KN[cap];
   if (!KN) return loi('Chọn cấp độ ôn thi.');
-  var gv = clean_(x.gv, 60); if (!lichGvs_().some(function (g) { return g.web === gv; })) return loi('Chọn giáo viên hỗ trợ.');
+  var gv = clean_(x.gv, 60); if (gv && !lichGvs_().some(function (g) { return g.web === gv; })) return loi('Chọn giáo viên hỗ trợ.');
   var tu = ntNgay_(x.tu), thi = ntNgay_(x.thi), thu = (Array.isArray(x.thu) ? x.thu : []).map(Number).filter(function (t, i, a) { return t >= 0 && t <= 6 && t % 1 === 0 && a.indexOf(t) === i; });
-  if (!tu) return loi('Chọn ngày bắt đầu.'); if (!thu.length) return loi('Chọn ít nhất một ngày học trong tuần.');
-  var gio = String(x.gio || ''); if (!/^\d{1,2}:\d{2} - \d{1,2}:\d{2}$/.test(gio)) return loi('Chọn ca học.');
+  if (!tu) return loi('Chọn ngày bắt đầu.');
+  var gio = thu.length ? String(x.gio || '') : ''; if (thu.length && !/^\d{1,2}:\d{2} - \d{1,2}:\d{2}$/.test(gio)) return loi('Chọn ca học.');
   if (!thi) return loi('Chọn ngày thi.'); if (thi <= tu) return loi('Ngày thi phải sau ngày bắt đầu.');
   var kn = KN.map(function (k, i) { var o = (Array.isArray(x.kn) ? x.kn[i] : null) || {}, ng = ntNgay_(o.d); return { d: ng && ng !== thi ? ng : '', g: /^([01]\d|2[0-3]):[0-5]\d$/.test(o.g) ? String(o.g) : '', n: chu(o.n, 120) }; });
   if (kn.some(function (k) { return k.d && k.d <= tu; })) return loi('Ngày thi từng kĩ năng phải sau ngày bắt đầu.');
@@ -1417,7 +1422,7 @@ function otLuu_(d) {
     if (sai) return loi(sai);
     var TH = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], j = { cap: cap, gv: gv, p: chu(x.p, 20), tu: tu, thu: thu, gio: gio, thi: thi, t1: moc(x.t1), t2: moc(x.t2), kn: kn, ghi: chu(x.ghi, 400), be: be }, luc = pdLuc_();
     var r = i < 0 ? ['ot' + Utilities.getUuid().replace(/-/g, '').slice(0, 14), '', '', '', '', '', '', '', ai, luc, '', '', ''] : rows[i];
-    r[OT.cap] = cap; r[OT.gv] = gv; r[OT.lich] = thu.map(function (t) { return TH[t]; }).join(', ') + ' · ' + gio + ' · từ ' + tu; r[OT.thi] = thi; r[OT.hs] = be.map(otGoi_).join(', '); r[OT.j] = JSON.stringify(j); if (i >= 0) r[OT.sua] = luc + ' ' + ai;
+    r[OT.cap] = cap; r[OT.gv] = gv; r[OT.lich] = thu.length ? thu.map(function (t) { return TH[t]; }).join(', ') + ' · ' + gio + ' · từ ' + tu : 'Chưa xếp lịch'; r[OT.thi] = thi; r[OT.hs] = be.map(otGoi_).join(', '); r[OT.j] = JSON.stringify(j); if (i >= 0) r[OT.sua] = luc + ' ' + ai;
     if (i < 0) ddAdd_(sh, [r]); else ddPut_(sh, i, r);
     SpreadsheetApp.flush(); var o = otRa_(ai); o.id = r[OT.id]; return o;
   });
@@ -1466,7 +1471,7 @@ function otViec_(gv) {
     var ten = function (ds) { return ds.map(otGoi_).join(', '); }, gio = function (ng) { return g.kn.map(function (k, i) { return (k.d || g.thi) === ng && (k.g || k.n) ? KN[i] + [k.g ? ' ' + k.g : '', k.n].filter(Boolean).join(' · ') : ''; }).filter(Boolean); };
     var them = function (k, ng, t, pre, nd) { k += '-' + ng; var xem = {}; if (daXem[k]) xem[gv] = daXem[k]; out.push({ id: 'ot:' + g.id + ':' + k, c: 'ot', t: t, d: ng, rep: '0', pre: pre, by: g.by, to: [], chu: 0, tu: String(g.tao).slice(0, 10), skip: [], off: off.filter(function (x) { return x.indexOf(k + '|') === 0; }).map(function (x) { return x.slice(k.length + 1); }), xem: xem, g: g.id, thi: /^(thi|kn)/.test(k) ? 1 : 0, nd: nd }); };
     c.be.forEach(function (b) { var t = otThi_(g, b); (thi[t.thi] = thi[t.thi] || []).push(b); (dau[t.dau] = dau[t.dau] || []).push(b); });
-    them('bd', g.tu, 'Bắt đầu ôn ' + C + ': ' + ten(c.be), 1, [g.gv + ' · ' + g.gio + (g.p ? ' · Phòng ' + g.p : '')]);
+    if (g.thu.length) them('bd', g.tu, 'Bắt đầu ôn ' + C + ': ' + ten(c.be), 1, [(g.gv || 'Chưa chọn cô hỗ trợ') + ' · ' + g.gio + (g.p ? ' · Phòng ' + g.p : '')]);
     if (g.t1) them('t1', g.t1, 'Thi thử lần 1 · ' + C, 2, ['Làm trọn 1 đề', ten(c.be)]); if (g.t2) them('t2', g.t2, 'Thi thử lần ' + (g.t1 ? 2 : 1) + ' · ' + C, 2, ['Làm trọn 1 đề', ten(c.be)]);
     Object.keys(dau).forEach(function (ng) { var t = addDays_(ng, -1); if (t > g.tu) them('dd', t, 'Dặn dò ba mẹ, mai thi ' + C + ': ' + ten(dau[ng]), 0, chung.some(function (b) { return dau[ng].indexOf(b) >= 0; }) ? gio(ng) : []); });
     if (chung.length) g.kn.forEach(function (k, i) { if (k.d && k.d !== g.thi) them('kn' + i, k.d, 'Thi ' + C + ' ' + KN[i] + ': ' + ten(chung), 7, gio(k.d)); });
@@ -1493,7 +1498,7 @@ function otTat_(d) {
   return e ? { ok: false, error: e.error || e } : r;
 }
 /* chuông: mã nhóm → cô hỗ trợ, cấp độ */
-function otBao_() { var m = {}; otNhom_().forEach(function (g) { m[g.id] = { gv: g.gv, cap: g.cap }; }); return m; }
+function otBao_() { var m = {}; otNhom_().forEach(function (g) { m[g.id] = { gv: g.gv || 'chưa chọn', cap: g.cap }; }); return m; }
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.nd) return json_(ndLop_(e.parameter.nd, e.parameter.t));
