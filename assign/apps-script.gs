@@ -256,7 +256,7 @@ function fbTim_(fb, lop, tu, ds) {
 }
 /* Dashboard xem màn hình giáo viên (web: giaovien/xem.js): { gv: 'Tổng', pw, xem: 'Ms. …' }. Kiểm mật khẩu Tổng, chỉ cho các lệnh đọc trong XEM_DOC,
    rồi chạy tiếp như chính giáo viên đó. XEM_ giữ đúng đối tượng của lần gọi này nên người ngoài không giả được. */
-var XEM_ = null, XEM_DOC = ['mt', 'login', 'results', 'vdnam', 'alerts', 'vd', 'pd', 'bc', 'pnx_load', 'bv_ds', 'bv_anh'];
+var XEM_ = null, XEM_DOC = ['mt', 'login', 'results', 'vdnam', 'alerts', 'vd', 'pd', 'bc', 'pnx_load', 'bv_ds', 'bv_anh', 'ot'];
 function xemMo_(d) {
   var gv = clean_(d.xem, 60), err = auth_(d); if (err) return err;
   if (CENTER_ROLES[clean_(d.gv, 60)] !== 'admin') return 'Chỉ tài khoản Tổng xem được màn hình giáo viên.';
@@ -821,10 +821,12 @@ function giaoDone_(ss, row) {
 function alerts_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0, ss = examBook_(false), by = {}, out = [], from = +new Date() - GIAO_DAYS * 864e5;
+  var on = {}; try { on = otBao_(); } catch (e) { console.error(e); }   /* 🎓 bài của nhóm ôn thi: cô hỗ trợ cũng nhận */
   giaoRows_(ss && ss.getSheetByName(GIAO_TAB)).forEach(function (r) {
-    if (!(r[G.at] instanceof Date) || +r[G.at] < from || !(all || r[G.gv] === gv)) return;
+    var h = on[(String(r[G.id]).match(/^ot:([^:]+):/) || [])[1]];
+    if (!(r[G.at] instanceof Date) || +r[G.at] < from || !(all || r[G.gv] === gv || h && h.gv === gv)) return;
     var k = r[G.id] + '|' + r[G.cls], o = by[k];
-    if (!o) { o = by[k] = { id: k, at: +r[G.at], due: r[G.due] instanceof Date ? +r[G.due] : 0, lop: r[G.cls], gv: r[G.gv], t: r[G.task], u: r[G.url], s: [] }; out.push(o); }
+    if (!o) { o = by[k] = { id: k, at: +r[G.at], due: r[G.due] instanceof Date ? +r[G.due] : 0, lop: r[G.cls], gv: r[G.gv], t: r[G.task], u: r[G.url], s: [] }; if (h) o.ot = h.gv; out.push(o); }
     o.s.push([r[G.nick] || (String(r[G.name]).split(' ').length < 3 ? r[G.name] : givenOf_(r[G.name])), r[G.done] instanceof Date ? +r[G.done] : 0, r[G.last], r[G.total]]);
   });
   out.sort(function (a, b) { return b.at - a.at; });
@@ -1117,6 +1119,180 @@ function ntTat_(d) {
   });
 }
 
+/* ===== 🎓 Ôn thi Cambridge (office/onthi.js): nhóm ôn thi trong mục Lịch dạy, không gắn lesson plan =====
+   Tab "🎓 Ôn thi Cambridge" trong file bảo mật, mỗi nhóm một dòng; cột Dữ liệu (JSON) là phần web đọc, các cột trước để xem cho dễ.
+   Dashboard, Văn phòng tạo và sửa nhóm. Cô hỗ trợ xem cả nhóm và giao bài. Cô chủ nhiệm chỉ thấy bé lớp mình.
+   Bài giao cho nhóm nằm chung tab "📌 Bài đã giao", ghi theo lớp chính của từng bé, mã giao bắt đầu bằng "ot:<mã nhóm>:" nên chuông của cô chủ nhiệm cũng có.
+   Buổi ôn không ghi vào file Lịch dạy, nên không tính vào bảng lương và không tự nhân tuần. */
+var OT_TAB = '🎓 Ôn thi Cambridge', OT_HEAD = ['Mã', 'Cấp độ', 'Cô hỗ trợ', 'Lịch ôn', 'Ngày thi', 'Học sinh', 'Dữ liệu', 'Đã tắt nhắc', 'Người tạo', 'Tạo lúc', 'Sửa lúc', 'Xoá lúc', 'Đã xem'];
+var OT = { id: 0, cap: 1, gv: 2, lich: 3, thi: 4, hs: 5, j: 6, off: 7, by: 8, tao: 9, sua: 10, xoa: 11, xem: 12 }, OT_CU = 400;
+/* kĩ năng của từng cấp độ, thứ tự giống office/onthi.js */
+var OT_KN = { STARTERS: ['Listening', 'Reading & Writing', 'Speaking'], MOVERS: ['Listening', 'Reading & Writing', 'Speaking'], FLYERS: ['Listening', 'Reading & Writing', 'Speaking'], KET: ['Reading & Writing', 'Listening', 'Speaking'], PET: ['Reading', 'Writing', 'Listening', 'Speaking'] };
+function otSheet_(make) {
+  var ss = SpreadsheetApp.openById(SECRET_ID), sh = ss.getSheetByName(OT_TAB);
+  if (!sh && make) {
+    sh = ss.insertSheet(OT_TAB); sh.getRange(1, 1, sh.getMaxRows(), OT_HEAD.length).setNumberFormat('@');
+    sh.getRange(1, 1, 1, OT_HEAD.length).setValues([OT_HEAD]).setFontWeight('bold').setBackground('#D2F1F2'); sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function otGoi_(b) { return b.k || (String(b.n).split(' ').length < 3 ? b.n : givenOf_(b.n)); }
+/* ngày thi của một bé: { thi: ngày chính, dau: ngày thi đầu tiên } (Speaking có thể thi trước) */
+function otThi_(g, b) {
+  if (b.thi && b.thi !== g.thi) return { thi: b.thi, dau: b.thi };
+  return { thi: g.thi, dau: g.kn.reduce(function (a, k) { return k.d && k.d < a ? k.d : a; }, g.thi) };
+}
+function otCuoi_(g) { return g.be.reduce(function (a, b) { var t = otThi_(g, b).thi; return t > a ? t : a; }, g.kn.reduce(function (a, k) { return k.d > a ? k.d : a; }, g.thi)); }
+/* các nhóm còn dùng. Lớp và cô chủ nhiệm lấy theo danh sách lớp hiện tại: bé chuyển lớp thì thông báo theo cô mới */
+function otNhom_() {
+  var sh = otSheet_(false); if (!sh) return [];
+  var cu = addDays_(ymd_(new Date()), -OT_CU), L = ddRows_(sh, OT_HEAD).map(function (r, i) { var g = ntJ_(r[OT.j]); g.id = r[OT.id]; g.row = i + 2; g.by = r[OT.by]; g.tao = r[OT.tao]; g.off = ntJ_(r[OT.off]); g.xoa = r[OT.xoa]; g.xem = ntJ_(r[OT.xem]); return g; })
+    .filter(function (g) { return g.id && !g.xoa && g.be && g.kn && otCuoi_(g) >= cu; });
+  if (!L.length) return L;
+  var ro = {}, by = {}; try { ro = roster_(); } catch (e) {}
+  var hit = CacheService.getScriptCache().get('classes'); try { (hit ? JSON.parse(hit) : classList_()).classes.forEach(function (c) { by[fbKey_(c.lop)] = c; }); } catch (e) {}
+  var lopK = function (k) { return by[k] || by[k.replace(/^GRF/, '')] || by['GRF' + k]; };
+  L.forEach(function (g) { g.be.forEach(function (b) {
+    var co = function (ds) { return (ds || []).some(function (x) { return x[0] === b.n && x[2] === b.k; }); }, k = fbKey_(b.lop);
+    if (!co(rosterOf_(b.lop))) { var m = Object.keys(ro).filter(function (x) { return lopK(x) && !/^BTR/.test(x) && co(ro[x]); }); if (m.length) k = m[0]; }
+    var c = lopK(k); if (c) { b.lop = c.lop; b.gv = c.gv; b.days = c.days; }
+  }); });
+  return L;
+}
+/* phần tài khoản gv được thấy: { ql: Dashboard, Văn phòng; ht: cô hỗ trợ của nhóm; be: các bé được xem } hoặc null */
+function otCua_(g, gv) {
+  var ql = !!CENTER_ROLES[gv], ht = g.gv === gv, be = ql || ht ? g.be : g.be.filter(function (b) { return b.gv === gv; });
+  return be.length ? { ql: ql, ht: ht, be: be } : null;
+}
+function ot_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  return otRa_(clean_(d.gv, 60), d.nhe);
+}
+function otRa_(gv, nhe) {
+  var L = otNhom_().map(function (g) { return [g, otCua_(g, gv)]; }).filter(function (x) { return x[1]; }), kq = {};
+  if (!nhe && L.length) {
+    var ss = examBook_(false);
+    giaoRows_(ss && ss.getSheetByName(GIAO_TAB)).forEach(function (r) {
+      var m = String(r[G.id]).match(/^ot:([^:]+):/); if (!m) return;
+      var o = kq[m[1]] || (kq[m[1]] = { by: {}, ds: [] }), x = o.by[r[G.id]];
+      if (!x) { x = o.by[r[G.id]] = { id: r[G.id], t: r[G.task], u: r[G.url], at: +new Date(r[G.at]) || 0, due: r[G.due] instanceof Date ? +r[G.due] : 0, s: [] }; o.ds.push(x); }
+      x.s.push([r[G.name], r[G.done] instanceof Date ? +r[G.done] : 0, r[G.last], r[G.total]]);
+    });
+  }
+  return { ok: true, v: 1, me: gv, ql: CENTER_ROLES[gv] ? 1 : 0, nhom: L.map(function (y) {
+    var g = y[0], c = y[1], ten = {}; c.be.forEach(function (b) { ten[b.n] = 1; });
+    var ds = (kq[g.id] ? kq[g.id].ds : []).map(function (x) { x.s = x.s.filter(function (s) { return ten[s[0]]; }); return x; }).filter(function (x) { return x.s.length; }).sort(function (a, b) { return b.at - a.at; });
+    return { id: g.id, cap: g.cap, gv: g.gv, p: g.p, tu: g.tu, thu: g.thu, gio: g.gio, thi: g.thi, t1: g.t1, t2: g.t2, kn: g.kn, ghi: g.ghi, si: g.be.length, be: c.be, by: g.by, sua: c.ql ? 1 : 0, giao: c.ql || c.ht ? 1 : 0, ht: c.ht ? 1 : 0, kq: ds };
+  }) };
+}
+/* tạo (không có id) hoặc sửa nhóm: { cap, gv, p, tu, thu: [0–6], gio, thi, t1, t2, kn: [{ d, g, n }], ghi, be: [{ n, k, lop, thi }] } */
+function otLuu_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err }; var ai = clean_(d.gv, 60), loi = function (t) { return { ok: false, error: t }; };
+  if (!CENTER_ROLES[ai]) return loi('Chỉ Dashboard và Văn phòng tạo, sửa được nhóm ôn thi.');
+  var x = d.nhom || {}, chu = function (s, n) { return clean_(s, n).replace(/^'/, ''); }, cap = String(x.cap), KN = OT_KN[cap];
+  if (!KN) return loi('Chọn cấp độ ôn thi.');
+  var gv = clean_(x.gv, 60); if (!lichGvs_().some(function (g) { return g.web === gv; })) return loi('Chọn giáo viên hỗ trợ.');
+  var tu = ntNgay_(x.tu), thi = ntNgay_(x.thi), thu = (Array.isArray(x.thu) ? x.thu : []).map(Number).filter(function (t, i, a) { return t >= 0 && t <= 6 && t % 1 === 0 && a.indexOf(t) === i; });
+  if (!tu) return loi('Chọn ngày bắt đầu.'); if (!thu.length) return loi('Chọn ít nhất một ngày học trong tuần.');
+  var gio = String(x.gio || ''); if (!/^\d{1,2}:\d{2} - \d{1,2}:\d{2}$/.test(gio)) return loi('Chọn ca học.');
+  if (!thi) return loi('Chọn ngày thi.'); if (thi <= tu) return loi('Ngày thi phải sau ngày bắt đầu.');
+  var kn = KN.map(function (k, i) { var o = (Array.isArray(x.kn) ? x.kn[i] : null) || {}, ng = ntNgay_(o.d); return { d: ng && ng !== thi ? ng : '', g: /^([01]\d|2[0-3]):[0-5]\d$/.test(o.g) ? String(o.g) : '', n: chu(o.n, 120) }; });
+  if (kn.some(function (k) { return k.d && k.d <= tu; })) return loi('Ngày thi từng kĩ năng phải sau ngày bắt đầu.');
+  var xin = (Array.isArray(x.be) ? x.be : []).slice(0, 40), be = [], sai = '', moc = function (s) { s = ntNgay_(s); return s && s > tu && s < thi ? s : ''; };
+  if (!xin.length) return loi('Chọn ít nhất một bé.');
+  return pdKhoa_(function () {
+    var sh = otSheet_(true), rows = ddRows_(sh, OT_HEAD), i = d.id ? rows.map(function (r) { return r[OT.id]; }).indexOf(String(d.id)) : -1;
+    if (d.id && (i < 0 || rows[i][OT.xoa])) return loi('Nhóm ôn thi này không còn nữa. Cô tải lại trang nhé.');
+    var cu = i < 0 ? [] : ntJ_(rows[i][OT.j]).be || [];
+    xin.forEach(function (b) {
+      var n = clean_(b && b.n, 80), k = clean_(b && b.k, 30), lop = clean_(b && b.lop, 60), r = ntNgay_(b && b.thi);
+      if (be.some(function (y) { return y.n === n && y.k === k; })) return;
+      /* bé phải có trong danh sách lớp; bé đã ở sẵn trong nhóm thì giữ, kể cả khi vừa nghỉ học */
+      if (!rosterOf_(lop).some(function (y) { return y[0] === n && y[2] === k; }) && !cu.some(function (y) { return y.n === n && y.k === k; })) { sai = sai || 'Không tìm thấy bé ' + (k || n) + ' trong lớp ' + lop + '. Cô tải lại trang nhé.'; return; }
+      if (r && r <= tu) { sai = sai || 'Ngày thi của bé ' + (k || n) + ' phải sau ngày bắt đầu.'; return; }
+      be.push({ n: n, k: k, lop: lop, thi: r && r !== thi ? r : '' });
+    });
+    if (sai) return loi(sai);
+    var TH = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], j = { cap: cap, gv: gv, p: chu(x.p, 20), tu: tu, thu: thu, gio: gio, thi: thi, t1: moc(x.t1), t2: moc(x.t2), kn: kn, ghi: chu(x.ghi, 400), be: be }, luc = pdLuc_();
+    var r = i < 0 ? ['ot' + Utilities.getUuid().replace(/-/g, '').slice(0, 14), '', '', '', '', '', '', '', ai, luc, '', '', ''] : rows[i];
+    r[OT.cap] = cap; r[OT.gv] = gv; r[OT.lich] = thu.map(function (t) { return TH[t]; }).join(', ') + ' · ' + gio + ' · từ ' + tu; r[OT.thi] = thi; r[OT.hs] = be.map(otGoi_).join(', '); r[OT.j] = JSON.stringify(j); if (i >= 0) r[OT.sua] = luc + ' ' + ai;
+    if (i < 0) ddAdd_(sh, [r]); else ddPut_(sh, i, r);
+    SpreadsheetApp.flush(); var o = otRa_(ai); o.id = r[OT.id]; return o;
+  });
+}
+function otXoa_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err }; var ai = clean_(d.gv, 60);
+  if (!CENTER_ROLES[ai]) return { ok: false, error: 'Chỉ Dashboard và Văn phòng xoá được nhóm ôn thi.' };
+  return pdKhoa_(function () {
+    var sh = otSheet_(false), g = otNhom_().filter(function (x) { return x.id === String(d.id); })[0]; if (!g) return { ok: false, error: 'Nhóm ôn thi này không còn nữa. Cô tải lại trang nhé.' };
+    sh.getRange(g.row, OT.xoa + 1).setValue(pdLuc_() + ' ' + ai); SpreadsheetApp.flush(); return otRa_(ai);
+  });
+}
+/* giao bài cho nhóm (assign kèm ot = mã nhóm): d.who = [[họ tên, tên tiếng Anh]…], trống = cả nhóm. Trả về từng lớp để web tạo link đúng lớp của bé */
+function otGiao_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err }; var gv = clean_(d.gv, 60);
+  var g = otNhom_().filter(function (x) { return x.id === String(d.ot); })[0], c = g && otCua_(g, gv);
+  if (!c || !(c.ql || c.ht)) return { ok: false, error: 'Tài khoản này không giao bài cho nhóm ôn thi này được.' };
+  var items = (Array.isArray(d.items) ? d.items : []).slice(0, 20).map(function (x) { return { t: clean_(x.t, 200), u: clean_(x.u, 500) }; }).filter(function (x) { return x.u.indexOf(SITE_URL) === 0 && isExam_(x.u); });
+  if (!items.length) return { ok: false, error: 'Chưa có bài nào để giao.' };
+  var want = (Array.isArray(d.who) ? d.who : []).map(function (x) { return clean_(x && x[0], 80) + '|' + clean_(x && x[1], 30); });
+  var kids = g.be.filter(function (b) { return !want.length || want.indexOf(b.n + '|' + b.k) >= 0; }); if (!kids.length) return { ok: false, error: 'Cô chọn ít nhất một bé nhé.' };
+  var due = ntNgay_(d.due) ? Utilities.parseDate(d.due + ' 23:59', TZ, 'yyyy-MM-dd HH:mm') : '';
+  return pdKhoa_(function () {
+    var sh = giaoSheet_(examBook_(true)), rows = giaoRows_(sh), now = new Date(), add = [], again = 0, pre = 'ot:' + g.id + ':';
+    items.forEach(function (it, n) {
+      var id = pre + Utilities.formatDate(now, TZ, 'yyMMddHHmmss') + '-' + n + Math.random().toString(36).slice(2, 7), u = urlKey_(it.u);
+      kids.forEach(function (b) {
+        for (var i = 0; i < rows.length; i++) if (!rows[i][G.done] && String(rows[i][G.id]).indexOf(pre) === 0 && rows[i][G.name] === b.n && urlKey_(rows[i][G.url]) === u) { sh.getRange(i + 2, G.due + 1).setValue(due); again++; return; }
+        var r = []; r[G.at] = now; r[G.due] = due; r[G.cls] = b.lop; r[G.gv] = b.gv || g.gv; r[G.by] = gv; r[G.name] = b.n; r[G.nick] = b.k; r[G.task] = it.t; r[G.st] = 'Chưa làm';
+        r[G.done] = r[G.first] = r[G.last] = r[G.total] = r[G.pct] = ''; r[G.url] = it.u; r[G.id] = id; add.push(r);
+      });
+    });
+    if (add.length) sh.getRange(Math.max(sh.getLastRow(), 1) + 1, 1, add.length, GIAO_HEAD.length).setValues(add);
+    var lop = []; kids.forEach(function (b) { var o = lop.filter(function (x) { return x.lop === b.lop; })[0]; if (!o) lop.push(o = { lop: b.lop, days: b.days || '', gv: b.gv || g.gv, be: [] }); o.be.push(otGoi_(b)); });
+    return { ok: true, n: kids.length, added: add.length, again: again, lop: lop };
+  });
+}
+/* việc trên Lịch ghi chú, tính từ các nhóm (không lưu riêng): đổi ngày thi là lịch đổi theo.
+   Web gửi ot: 1 mới trả, để trang bản cũ còn trong bộ nhớ máy không gặp loại việc lạ */
+function otNt_(o, d) { if (o.ok && d.ot) try { o.items = o.items.concat(otViec_(clean_(d.gv, 60))); } catch (e) { console.error(e); } return o; }
+function otViec_(gv) {
+  var out = [];
+  otNhom_().forEach(function (g) {
+    var c = otCua_(g, gv); if (!c) return;
+    var C = g.cap === 'KET' || g.cap === 'PET' ? g.cap : titleVi_(g.cap), KN = OT_KN[g.cap], off = g.off[gv] || [], daXem = g.xem[gv] || {}, thi = {}, dau = {}, chung = c.be.filter(function (b) { return !b.thi || b.thi === g.thi; });
+    var ten = function (ds) { return ds.map(otGoi_).join(', '); }, gio = function (ng) { return g.kn.map(function (k, i) { return (k.d || g.thi) === ng && (k.g || k.n) ? KN[i] + [k.g ? ' ' + k.g : '', k.n].filter(Boolean).join(' · ') : ''; }).filter(Boolean); };
+    var them = function (k, ng, t, pre, nd) { k += '-' + ng; var xem = {}; if (daXem[k]) xem[gv] = daXem[k]; out.push({ id: 'ot:' + g.id + ':' + k, c: 'ot', t: t, d: ng, rep: '0', pre: pre, by: g.by, to: [], chu: 0, tu: String(g.tao).slice(0, 10), skip: [], off: off.filter(function (x) { return x.indexOf(k + '|') === 0; }).map(function (x) { return x.slice(k.length + 1); }), xem: xem, g: g.id, thi: /^(thi|kn)/.test(k) ? 1 : 0, nd: nd }); };
+    c.be.forEach(function (b) { var t = otThi_(g, b); (thi[t.thi] = thi[t.thi] || []).push(b); (dau[t.dau] = dau[t.dau] || []).push(b); });
+    them('bd', g.tu, 'Bắt đầu ôn ' + C + ': ' + ten(c.be), 1, [g.gv + ' · ' + g.gio + (g.p ? ' · Phòng ' + g.p : '')]);
+    if (g.t1) them('t1', g.t1, 'Thi thử lần 1 · ' + C, 2, ['Làm trọn 1 đề', ten(c.be)]); if (g.t2) them('t2', g.t2, 'Thi thử lần ' + (g.t1 ? 2 : 1) + ' · ' + C, 2, ['Làm trọn 1 đề', ten(c.be)]);
+    Object.keys(dau).forEach(function (ng) { var t = addDays_(ng, -1); if (t > g.tu) them('dd', t, 'Dặn dò ba mẹ, mai thi ' + C + ': ' + ten(dau[ng]), 0, chung.some(function (b) { return dau[ng].indexOf(b) >= 0; }) ? gio(ng) : []); });
+    if (chung.length) g.kn.forEach(function (k, i) { if (k.d && k.d !== g.thi) them('kn' + i, k.d, 'Thi ' + C + ' ' + KN[i] + ': ' + ten(chung), 7, gio(k.d)); });
+    Object.keys(thi).forEach(function (ng) { them('thi', ng, 'Thi ' + C + ': ' + ten(thi[ng]), 7, ng === g.thi ? gio(ng) : []); });
+  });
+  return out;
+}
+/* tắt lời nhắc: hộp Boo gửi chung một danh sách, mốc ôn thi (mã "ot:<nhóm>:<mốc>-<ngày>") ghi ở tab này, còn lại ở tab ghi chú. Quy tắc giống ntTat_ */
+function otTat_(d) {
+  var ds = Array.isArray(d.ds) ? d.ds.slice(0, 60) : [], la = function (x) { return /^ot:/.test(x && x.id); }, L = ds.filter(la); if (!L.length) return ntTat_(d);
+  d.ds = ds.filter(function (x) { return !la(x); }); var r = ntTat_(d); if (!r.ok) return r;   /* kiểm tra tài khoản và tên người đã xem */
+  var gv = clean_(d.gv, 60), ten = OFFICE_ACC.indexOf(gv) >= 0 ? d.ten.map(function (x) { return clean_(x, 40).replace(/^'/, ''); }).filter(Boolean).slice(0, 12) : [gv];
+  var e = pdKhoa_(function () {
+    var sh = otSheet_(false), N = {}, sua = {}, luc = pdLuc_(); otNhom_().forEach(function (g) { if (otCua_(g, gv)) N[g.id] = g; });
+    L.forEach(function (x) {
+      var m = String(x.id).match(/^ot:([^:]+):([a-z0-9]+-(\d{4}-\d\d-\d\d))$/), g = m && N[m[1]]; if (!g) return;   /* nhóm vừa xoá: khỏi nhắc nữa */
+      var key = (x.k === 't' ? 't' : 'n') + m[3], a = g.xem[gv] = g.xem[gv] || {}, b = a[m[2]] = a[m[2]] || {}, o = b[key] = b[key] || {}; ten.forEach(function (n) { o[n] = o[n] || luc; });
+      if (gv !== 'Văn phòng') { var off = g.off[gv] = g.off[gv] || []; if (off.indexOf(m[2] + '|' + key) < 0) off.push(m[2] + '|' + key); }
+      sua[g.id] = g;
+    });
+    Object.keys(sua).forEach(function (i) { sh.getRange(sua[i].row, OT.off + 1).setValue(JSON.stringify(sua[i].off)); sh.getRange(sua[i].row, OT.xem + 1).setValue(JSON.stringify(sua[i].xem)); });
+    SpreadsheetApp.flush(); return '';
+  });
+  return e ? { ok: false, error: e.error || e } : r;
+}
+/* chuông: mã nhóm → cô hỗ trợ, cấp độ */
+function otBao_() { var m = {}; otNhom_().forEach(function (g) { m[g.id] = { gv: g.gv, cap: g.cap }; }); return m; }
+
 function doGet(e) {
   if (e && e.parameter && e.parameter.nd) return json_(ndLop_(e.parameter.nd, e.parameter.t));
   if (e && e.parameter && e.parameter.roster) {
@@ -1210,18 +1386,21 @@ function doPost(e) {
   if (d.type === 'pnx_in') return json_(pnxIn_(d));
   if (d.type === 'pnx_nhac') return json_(pnxNhac_(d));
   if (d.type === 'pnx_thieu') return json_(pnxThieu_(d));
-  if (d.type === 'assign') return json_(assign_(d));
+  if (d.type === 'assign') return json_(d.ot ? otGiao_(d) : assign_(d));
+  if (d.type === 'ot') return json_(ot_(d));
+  if (d.type === 'ot_luu') return json_(otLuu_(d));
+  if (d.type === 'ot_xoa') return json_(otXoa_(d));
   if (d.type === 'alerts') return json_(alerts_(d));
+  if (d.type === 'nt') return json_(otNt_(ntXem_(d), d));
+  if (d.type === 'nt_luu') return json_(otNt_(ntLuu_(d), d));
+  if (d.type === 'nt_xoa') return json_(otNt_(ntXoa_(d), d));
+  if (d.type === 'nt_tat') return json_(otNt_(otTat_(d), d));
   if (d.type === 'ec') return json_(ecXem_(d));
   if (d.type === 'ec_luu') return json_(ecLuu_(d));
   if (d.type === 'ec_xoa') return json_(ecXoa_(d));
   if (d.type === 'ec_kq') return json_(ecKq_(d));
   if (d.type === 'ec_buoi') return json_(ecBuoi_(d));
   if (d.type === 'ec_dk') return json_(ecDk_(d));
-  if (d.type === 'nt') return json_(ntXem_(d));
-  if (d.type === 'nt_luu') return json_(ntLuu_(d));
-  if (d.type === 'nt_xoa') return json_(ntXoa_(d));
-  if (d.type === 'nt_tat') return json_(ntTat_(d));
   if (d.type === 'dd_load') return json_(ddLoad_(d));
   if (d.type === 'dd_save') return json_(ddSave_(d));
   if (d.type === 'dd_day') return json_(ddDay_(d));
@@ -2929,6 +3108,7 @@ function hsDoiTen_(ss, all, ds, ct, cu, moi) {
   var hop = function (ten, lop) { if (vnKey_(ten) !== k0) return false; if (!k2.length) return true; var co = function (a) { return a.some(function (x) { return sameClass_(x, lop); }); }; return co(my) && !co(k2); };
   lam('điểm danh', function () { var sh = ddTab_(DD_TAB, DD_HEAD); ddRows_(sh, DD_HEAD).forEach(function (r, i) { if (hop(r[DD.ten], r[DD.lop])) sh.getRange(i + 2, DD.ten + 1, 1, 2).setValues([[b1, nk]]); }); });
   lam('phụ đạo', function () { var sh = ddTab_(PD_TAB, PD_HEAD); ddRows_(sh, PD_HEAD).forEach(function (r, i) { if (r[PD.st] !== PD_TEN && hop(r[PD.ten], r[PD.lop])) sh.getRange(i + 2, PD.ten + 1, 1, 2).setValues([[b1, nk]]); }); });
+  lam('ôn thi Cambridge', function () { var sh = otSheet_(false); ddRows_(sh, OT_HEAD).forEach(function (r, i) { var j = ntJ_(r[OT.j]), co = false; (j.be || []).forEach(function (b) { if (hop(b.n, b.lop)) { b.n = b1; b.k = nk; co = true; } }); if (co) { sh.getRange(i + 2, OT.j + 1).setValue(JSON.stringify(j)); sh.getRange(i + 2, OT.hs + 1).setValue(j.be.map(otGoi_).join(', ')); } }); });
   lam('vinh danh', function () { var sh = gyTab_(VH_TAB); ddRows_(sh, VH_HEAD).forEach(function (r, i) { if (hop(r[VH.ten], r[VH.lop])) sh.getRange(i + 2, VH.ten + 1, 1, 2).setValues([[b1, nk]]); }); });
   lam('phiếu nhận xét', function () {
     var sh = kq.getSheetByName(PNX_TAB); if (sh) pnxRows_(sh).forEach(function (r, i) {

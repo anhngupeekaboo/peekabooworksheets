@@ -44,14 +44,16 @@
     var bar = document.querySelector('header.bar1'); if (bar) box.style.setProperty('--lk-top', bar.offsetHeight + 'px');
     function cols() { return el('colgroup', {}, [el('col', { class: 't' })].concat(COLS.map(function () { return el('col'); }))); }
     var loc = '';   /* xem cả trung tâm: bấm tên cô để chỉ xem lịch của cô đó */
+    var xemAll = false; addEventListener('pk-ot', function () { if (box.isConnected) paint(xemAll); });   /* nhóm ôn thi Cambridge vừa tải xong hoặc đổi */
     function paint(all) {
+      xemAll = all;
       seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', (b.dataset.k === 'all') === all); });
       var slots = {}, cnt = COLS.map(function () { return 0; });
-      classes.forEach(function (c) {
+      classes.concat(window.PKOnThi ? PKOnThi.lop() : []).forEach(function (c) {
         if (all ? loc && c.gv !== loc : c.gv !== me) return;
         var ds = String(c.days || '').split(/\s*[–-]\s*/).map(function (x) { return x.trim(); });
         COLS.forEach(function (w, i) {
-          if (ds.indexOf(w) < 0 || (c.last && c.last < iso(dOf(i)))) return;
+          if (ds.indexOf(w) < 0 || (c.last && c.last < iso(dOf(i))) || (c.first && c.first > iso(dOf(i)))) return;
           var g = (c.gio && c.gio[w]) || '—'; ((slots[g] = slots[g] || {})[w] = slots[g][w] || []).push(c); cnt[i]++;
         });
       });
@@ -67,6 +69,7 @@
       var rows = keys.map(function (g) {
         return el('tr', {}, [el('th', {}, [g === '—' ? '?' : g])].concat(COLS.map(function (w) {
           return el('td', { class: w === tw ? 'lk-today' : '' }, (slots[g][w] || []).sort(function (a, b) { return (a.gv || '').localeCompare(b.gv || '') || a.lop.localeCompare(b.lop); }).map(function (c) {
+            if (c.ot) return PKOnThi.chip(c.ot, iso(dOf(COLS.indexOf(w))));
             var p = colOf(c.gv), dn = dayNo(c, w), t = (c.hs ? '[' + c.hs + '] ' : '') + c.lop + (dn ? ' [Day ' + dn + ']' : '');
             return el('div', { class: 'lk-chip', style: 'background:' + p[1] + ';color:' + p[0] + ';border-color:' + p[0], title: t + ' - ' + short(c.gv) }, [el('b', {}, [t]), el('small', {}, ['- ' + short(c.gv)])]);
           }));
