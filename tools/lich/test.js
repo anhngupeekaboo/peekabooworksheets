@@ -650,4 +650,47 @@ ok('English Club: tạo, ba mẹ đăng ký, giáo viên chỉ sửa buổi củ
   y.setNow('2026-12-26T16:31:00+07:00'); assert.equal(ph({ type: 'ec_buoi', id: id }).mo, 0); assert.match(ph({ type: 'ec_dk', id: id, be: tom.id }).error, /đã kết thúc/);
   assert.equal(call(y, { type: 'ec_xoa', id: id }).items.length, 0); assert.equal(ph({ type: 'ec_buoi', id: id }).ok, false); assert.equal(y.g.rosterOf_('ENGLISH CLUB').length, 0);
 });
+ok('tài khoản riêng Văn phòng: tạo, đăng nhập, ghi đúng tên, khoá, đặt lại mật khẩu, chỉ Tổng quản lý', function () {
+  var y = truong(), S = y.g.SpreadsheetApp.openById(y.g.DSHS_ID), st = S.getSheetByName('SETTING'), ten = function () { return JSON.parse(y.g.doGet({ parameter: { tk: '1' } }).t); };
+  if (!st) { G.dshs(y, [['2025_MOVERS-30-MsLan', 'Ms Lan', 2000000, 0, 'NOT']], [['TRAN VAN AN (Tom)', '2017', 'Ba An', '0900000001', '2025_MOVERS-30-MsLan']]); st = S.getSheetByName('SETTING'); }
+  st.getRange(2, 10).setValue('Ms Hoài'); st.getRange(3, 10).setValue('QUỲNH');
+  var tao = function (o) { return call(y, Object.assign({ type: 'tk_luu' }, o)); };
+  assert.match(y.post({ type: 'tk_ds', gv: 'Văn phòng', pw: 'thu' }).error, /Chỉ tài khoản Tổng/); assert.match(y.post({ type: 'tk_luu', gv: 'Ms. Lan', pw: 'thu', ten: 'a', vp: 'QUỲNH', nhom: 'vp', mk: 'abcdef1' }).error, /Chỉ tài khoản Tổng/);
+  assert.match(call(y, { type: 'tk_chung', mo: 0 }).error, /Tạo ít nhất/);
+  assert.match(tao({ ten: 'Ai', vp: 'AI ĐÓ', nhom: 'vp', mk: 'abcdef1' }).error, /chưa có trong danh sách/); assert.match(tao({ ten: 'Ms. Hoai', vp: 'Ms Hoài', nhom: 'vp', mk: '123' }).error, /6 đến 30/); assert.match(tao({ ten: 'Ms. Hoai', vp: 'Ms Hoài', nhom: 'admin', mk: 'hoai2026' }).error, /nhóm quyền/);
+  assert(tao({ ten: 'Ms. Hoai', vp: 'Ms Hoài', nhom: 'vp', mk: 'hoai2026' }).ok); var r = tao({ ten: 'Truc Quynh TA', vp: 'QUỲNH', nhom: 'ta', mk: 'quynh2026' }); assert.equal(r.ds.length, 2); assert.match(tao({ ten: 'X', vp: 'QUỲNH', nhom: 'ta', mk: 'quynh2026' }).error, /đã có tài khoản/);
+  var hoai = r.ds[0].id, quynh = r.ds[1].id, H = { gv: hoai, pw: 'hoai2026' }, Q = { gv: quynh, pw: 'quynh2026' }, p = function (U, o) { return y.post(Object.assign({}, U, o)); };
+  assert.equal(JSON.stringify(r).indexOf('hoai2026'), -1);
+  assert.deepEqual(ten().ds, [{ id: hoai, ten: 'Ms. Hoai' }, { id: quynh, ten: 'Truc Quynh TA' }]);
+  assert.equal(p(H, { type: 'login' }).tk.nhom, 'vp'); assert.equal(p(Q, { type: 'login' }).tk.ten, 'Truc Quynh TA'); assert.match(p({ gv: hoai, pw: 'sai' }, { type: 'login' }).error, /^Sai tên/); assert.match(p({ gv: hoai }, { type: 'center' }).error, /^Sai tên/); assert.match(p({ gv: hoai, pw: 'quynh2026' }, { type: 'login' }).error, /^Sai tên/);
+  /* nhân viên văn phòng: đủ quyền Văn phòng, không quyền Tổng, tên người sửa lấy từ tài khoản dù web gửi tên khác */
+  var c = p(H, { type: 'center' }); assert(c.ok, c.error); assert.equal(c.role, 'office'); assert(c.hs.length); assert.match(p(H, { type: 'tk_ds' }).error, /Chỉ tài khoản Tổng/); assert.match(p(H, { type: 'login', xem: 'Ms. Lan' }).error, /Chỉ tài khoản Tổng/);
+  y.g.TK_ = null; y.g.tkMo_(Object.assign({ type: 'hs_edit', ns: 'QUỲNH', nsTen: 'Quynh' }, H)); assert.equal(y.g.TK_.ten, 'Ms. Hoai');
+  var d = Object.assign({ type: 'hs_edit', ns: 'QUỲNH', nsTen: 'Quynh' }, H); y.g.tkMo_(d); assert.equal(JSON.stringify(y.g.nguoiSua_(d, S)), '{"ten":"Ms. Hoai"}');
+  assert.match(y.post({ type: 'center', gv: 'Văn phòng' }).error, /^Sai tên/);   /* lượt gọi sau không dùng nhờ được phiên trước */
+  /* trợ giảng: không thấy tiền, học sinh; mọi lệnh ngoài danh sách đều bị chặn ở máy chủ */
+  ['center', 'chi', 'chi_save', 'thu_save', 'thu_be', 'thu_hp', 'hs_card', 'hs_pay', 'hs_move', 'hs_off', 'hs_new', 'hs_edit', 'hs_fee', 'hs_mode', 'hs_up', 'phieu', 'phieu_luu', 'luong', 'luongVp', 'luong_luu', 'lich_save', 'lich_undo', 'lich_gv', 'vp_save', 'vc_chot', 'pnx_confirm', 'pnx_thieu', 'pt_cham', 'vd_luu', 'vd_xoa', 'lop_end', 'lop_up', 'bt_phi', 'gy_nhan', 'ot_luu', 'ot_xoa', 'ec_luu', 'phu', 'bc', 'tk_ds', 'tk_luu', 'tk_chung', 'lenh_moi'].forEach(function (t) { var j = p(Q, { type: t }); assert.equal(j.ok, false, t); assert.equal(j.quyen, 1, t); });
+  var l = p(Q, { type: 'lich' }); assert(l.ok, l.error); assert.equal(l.xem, 1); assert.equal(l.log.length, 0); assert.equal(p(H, { type: 'lich' }).xem, undefined);
+  var a = p(Q, { type: 'alerts' }); assert(a.ok, a.error); assert.deepEqual(a.gy, { y: [], g: [] }); assert.match(p(Q, { type: 'vc_luu', ten: 'VY' }).error, /ca của mình/);
+  /* đổi mật khẩu, đặt lại, khoá */
+  assert.match(p(H, { type: 'pw_change', moi: 'có dấu' }).error, /6 to 30/); assert(p(H, { type: 'pw_change', moi: 'moi12345' }).ok); assert.match(p(H, { type: 'login' }).error, /^Sai tên/); H.pw = 'moi12345'; assert(p(H, { type: 'login' }).ok);
+  assert(call(y, { type: 'tk_luu', id: quynh, mk: 'datlai99' }).ok); assert.match(p(Q, { type: 'login' }).error, /^Sai tên/); Q.pw = 'datlai99'; assert(p(Q, { type: 'login' }).ok);
+  assert(call(y, { type: 'tk_luu', id: quynh, khoa: 1 }).ok); assert.match(p(Q, { type: 'login' }).error, /đã khoá/); assert.match(p(Q, { type: 'lich' }).error, /đã khoá/); assert.equal(ten().ds.length, 1); assert(call(y, { type: 'tk_luu', id: quynh, khoa: 0 }).ok); assert(p(Q, { type: 'login' }).ok);
+  /* xem mật khẩu, tài khoản giáo viên: chỉ Tổng; danh sách không kèm mật khẩu */
+  var L = call(y, { type: 'tk_ds' }), kin = JSON.stringify(L); assert.equal(kin.indexOf('datlai99') + kin.indexOf('"thu"'), -2); assert.equal(L.gv.filter(function (g) { return g.ten === 'Ms. Lan'; })[0].co, 1); assert.equal(L.gv.filter(function (g) { return g.ten === 'Ms. Trang'; })[0].co, 0); assert(!L.gv.some(function (g) { return /Tổng|Doanh thu|Văn phòng/.test(g.ten); }));
+  assert.equal(call(y, { type: 'tk_mk', id: quynh }).mk, 'datlai99'); assert.equal(call(y, { type: 'tk_mk', gv2: 'Ms. Lan' }).mk, 'thu'); assert.equal(call(y, { type: 'tk_mk', chung: 1 }).mk, 'thu'); ['Tổng', 'Doanh thu'].forEach(function (t) { assert.equal(call(y, { type: 'tk_mk', gv2: t }).ok, false); assert.match(call(y, { type: 'tk_gv', gv2: t, mk: 'abcdef1' }).error, /Không thấy/); });
+  [H, Q, { gv: 'Văn phòng', pw: 'thu' }, { gv: 'Ms. Lan', pw: 'thu' }].forEach(function (U) { ['tk_mk', 'tk_gv'].forEach(function (t) { var j = p(U, { type: t, gv2: 'Ms. Lan', mk: 'abcdef1' }); assert.equal(j.ok, false); assert.equal(j.mk, undefined); }); });
+  assert(call(y, { type: 'tk_gv', gv2: 'Ms. Lan', mk: 'lan2026' }).ok); assert.match(y.post({ type: 'login', gv: 'Ms. Lan', pw: 'thu' }).error, /^Sai tên/); assert(y.post({ type: 'login', gv: 'Ms. Lan', pw: 'lan2026' }).ok); assert(call(y, { type: 'tk_gv', gv2: 'Ms. Trang', mk: 'trang2026' }).ok); assert(y.post({ type: 'login', gv: 'Ms. Trang', pw: 'trang2026' }).ok); assert(call(y, { type: 'login' }).ok);
+  /* nhật ký thao tác: tên theo tài khoản, chỉ Tổng xem, lệnh sai hoặc chỉ đọc không ghi, không lộ mật khẩu và nội dung ghi chú */
+  var nk = function () { var j = call(y, { type: 'nk_ds' }); assert(j.ok, j.error); return j.nk; }, moi = function (f) { var a = nk().length; f(); var b = nk(); return b.slice(0, b.length - a); }, HM = Object.assign({}, H);
+  assert(nk().some(function (r) { return r[1] === 'Ms. Hoai' && r[3] === 'Đăng nhập'; })); assert(nk().some(function (r) { return r[1] === 'Tổng' && r[3] === 'Đặt lại mật khẩu giáo viên' && r[4] === 'Ms. Lan'; })); assert(!/hoai2026|datlai99|lan2026|trang2026/.test(JSON.stringify(nk())));
+  [H, Q, { gv: 'Văn phòng', pw: 'thu' }, { gv: 'Ms. Lan', pw: 'lan2026' }].forEach(function (U) { assert.equal(p(U, { type: 'nk_ds' }).ok, false); });
+  var be = p(H, { type: 'center' }).hs[0], L1 = moi(function () { var j = p(H, { type: 'hs_nhac', ten: be.ten, lop: be.lop, ns: 'QUỲNH', nsTen: 'Quynh' }); assert(j.ok, j.error); }); assert.equal(L1.length, 1); assert.equal(L1[0][1], 'Ms. Hoai'); assert.equal(L1[0][2], 'Nhân viên văn phòng'); assert(L1[0][4].indexOf(be.ten) === 0);
+  assert.equal(moi(function () { p(H, { type: 'center' }); p(Q, { type: 'hs_nhac', ten: be.ten, lop: be.lop }); p({ gv: hoai, pw: 'sai' }, { type: 'hs_nhac', ten: 'a', lop: 'b' }); y.post({ type: 'ec_dk', gv: 'Ms. Hoai' }); y.post({ type: 'hs_nhac', gv: 'Ms. Hoai', ten: 'a', lop: 'b' }); p(H, { type: 'login' }); }).length, 0);
+  var ng = moi(function () { var j = p(H, { type: 'nt_luu', id: '', t: 'BIMAT', d: '2026-12-28', rep: '0', pre: 0, to: [] }); assert(j.ok, j.error); }); assert.equal(ng.length, 1); assert.equal(ng[0][1], 'Ms. Hoai'); assert(!/BIMAT/.test(JSON.stringify(ng)));
+  /* khoá tài khoản dùng chung: không vào được nữa, mật khẩu in vẫn dùng được */
+  assert(y.post({ type: 'login', gv: 'Văn phòng', pw: 'thu' }).ok); assert(call(y, { type: 'tk_chung', mo: 0 }).ok); assert.match(y.post({ type: 'login', gv: 'Văn phòng', pw: 'thu' }).error, /dùng chung đã khoá/); assert.equal(ten().chung, false);
+  assert(y.post({ type: 'in_mk', pw: 'thu' }).ok); assert.match(y.post({ type: 'in_mk', pw: 'x' }).error, /^Sai/); assert.match(call(y, { type: 'tk_luu', id: hoai, khoa: 1 }).error, /ít nhất một nhân viên/); assert.match(call(y, { type: 'tk_luu', id: hoai, nhom: 'ta' }).error, /ít nhất một nhân viên/);
+  assert(call(y, { type: 'login' }).ok); assert(p(H, { type: 'center' }).ok); assert(call(y, { type: 'tk_chung', mo: 1 }).ok); assert(y.post({ type: 'login', gv: 'Văn phòng', pw: 'thu' }).ok);
+});
 console.log(n + ' phần đều đạt');

@@ -8,13 +8,15 @@
   var EP = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   var SITE = 'https://anhngupeekaboo.github.io/peekabooworksheets/', ROOT = new URL('../', document.currentScript.src).href;
   var TEACHERS = ['Ms. Trang', 'Ms. Phương Anh', 'Ms. Trâm', 'Ms. Lan', 'Ms. Nguyệt', 'Ms. Phương', 'Ms. Giang'];   /* thứ tự giống assign/assign.js */
+  /* tài khoản quản lý; tài khoản riêng của từng người ở Văn phòng có mã 'VP:…', tên lấy ở Apps Script ?tk=1 */
+  function vpRieng(u) { return /^VP:/.test(u); }
   var OFFICE = ['Văn phòng', 'Tổng'], SS = sessionStorage, LS = localStorage;
   function get(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
   function put(st, k, v) { try { st.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function el(t, a, kids) { var e = document.createElement(t); for (var k in a || {}) if (k === 'on') e.onclick = a[k]; else e.setAttribute(k, a[k]); [].concat(kids || []).forEach(function (c) { e.append(c); }); return e; }
   /* tài khoản đang đăng nhập trong tab này */
   function staff() {
-    var o = get(SS, 'pk-office'); if (o && o.u) return { gv: o.u, pw: o.p, all: true };
+    var o = get(SS, 'pk-office'); if (o && o.u) return { gv: o.u, pw: o.p, all: true, ten: o.ten };
     var t = get(SS, 'pk-portal'); return t && t[0] ? { gv: t[0], pw: t[1], all: OFFICE.indexOf(t[0]) >= 0 } : null;
   }
   function post(b) {
@@ -58,19 +60,27 @@
     bg.onclick = function (e) { if (e.target === bg) b.close(); }; document.addEventListener('keydown', esc); document.body.append(bg); return b;
   }
 
+  /* thêm tên từng người ở Văn phòng vào ô chọn; tài khoản dùng chung đã khoá thì bỏ khỏi danh sách */
+  function tenVp(s) {
+    fetch(EP + '?tk=1').then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ds) return; j.ds.forEach(function (x) { s.append(el('option', { value: x.id }, x.ten)); });
+      if (j.chung === false) [].forEach.call(s.options, function (o) { if (o.value === 'Văn phòng') o.remove(); });
+    }).catch(function () {});
+  }
+
   /* ---------- đăng nhập ngay trên trang (khi mở bằng 🔑 hoặc hết phiên) ---------- */
   function login(after) {
     var who = el('select', { id: 'pkt-u' }, [el('option', { value: '' }, '– Chọn tên –')].concat(TEACHERS.concat(OFFICE).map(function (t) { return el('option', { value: t }, t); })));
     var pw = el('input', { id: 'pkt-p', type: 'password', autocomplete: 'current-password' }), err = el('div', { class: 'pkt-err', role: 'alert' }), go = el('button', { class: 'pkt-b', type: 'submit' }, 'Đăng nhập');
     var f = el('form', {}, [el('h3', {}, '🔑 Đăng nhập để giao bài'), el('div', {}, 'Dùng tên và mật khẩu của web giáo viên hoặc văn phòng.'), el('label', { for: 'pkt-u' }, 'Tên'), who, el('label', { for: 'pkt-p' }, 'Mật khẩu'), pw, err,
       el('div', { class: 'pkt-row' }, [go, el('button', { class: 'pkt-b g', type: 'button', on: function () { b.close(); } }, 'Đóng')])]);
-    var b = box([f]);
+    var b = box([f]); tenVp(who);
     f.onsubmit = function (e) {
       e.preventDefault(); var u = who.value, p = pw.value.trim(); if (!u || !p) { err.textContent = 'Cô chọn tên và nhập mật khẩu nhé.'; return; }
       go.disabled = true; err.textContent = '';
       post({ type: 'login', gv: u, pw: p }).then(function (j) {
         go.disabled = false; if (!j.ok) { err.textContent = j.error || 'Sai tên hoặc mật khẩu.'; return; }
-        if (OFFICE.indexOf(u) >= 0) put(SS, 'pk-office', { u: u, p: p }); else put(SS, 'pk-portal', [u, p]);
+        if (OFFICE.indexOf(u) >= 0 || vpRieng(u)) put(SS, 'pk-office', { u: u, p: p, ten: j.tk && j.tk.ten, vp: j.tk && j.tk.vp, nhom: j.tk && j.tk.nhom }); else put(SS, 'pk-portal', [u, p]);
         b.close(); bar(); bell(); after && after();
       }, function () { go.disabled = false; err.textContent = 'Chưa kết nối được. Cô thử lại sau ít phút nhé.'; });
     };
@@ -230,7 +240,7 @@
   /* ---------- thanh giáo viên trên trang luyện thi ---------- */
   function bar() {
     var old = document.querySelector('.pkt-top'); if (old) old.remove(); addCss(); document.body.classList.add('pkt-on');
-    var s = staff(), t = el('div', { class: 'pkt-top' }, [el('span', {}, '👩‍🏫 ' + (s ? s.gv : 'Chế độ giáo viên')), el('button', { type: 'button', on: assign }, '📤 Giao bài'),
+    var s = staff(), t = el('div', { class: 'pkt-top' }, [el('span', {}, '👩‍🏫 ' + (s ? s.ten || s.gv : 'Chế độ giáo viên')), el('button', { type: 'button', on: assign }, '📤 Giao bài'),
       el('button', { type: 'button', class: 'l', on: function () { ['pk-office', 'pk-portal', 'pk-teacher', 'pkt-al'].forEach(function (k) { SS.removeItem(k); }); location.reload(); } }, 'Thoát')]);
     document.body.prepend(t);
   }

@@ -5,7 +5,7 @@
    - window.print(), Ctrl/⌘+P và link tải .pdf/.docx/.pptx hỏi mật khẩu văn phòng trước. Nhập đúng thì dùng
      được tới khi đóng hoặc tải lại trang đó.
    - Đang đăng nhập văn phòng / Tổng (cờ pk-office): so với mật khẩu của phiên đăng nhập. Chưa đăng nhập:
-     hỏi máy chủ như trang office/. Nhập sai bao nhiêu lần cũng không bị khoá hay phải đợi.
+     hỏi máy chủ (type in_mk: mật khẩu Văn phòng, vẫn dùng được khi tài khoản chung đã khoá đăng nhập). Nhập sai bao nhiêu lần cũng không bị khoá hay phải đợi.
    - Mọi trang in có logo chìm giữa trang giấy (trang đã có sẵn img.wm thì giữ logo của trang đó).
    - In từ menu trình duyệt khi chưa mở khoá thì ra trang trắng.
    - Riêng cambridge/ starters, movers, flyers, ket, pet: tab đang đăng nhập Văn phòng / Tổng (kể cả mở từ Dashboard, Văn phòng) thì không hỏi mật khẩu.
@@ -43,7 +43,7 @@
       if (pw === String(off.p).trim()) return Promise.resolve('');
       return Promise.resolve('Sai mật khẩu.');
     }
-    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: 'Văn phòng', pw: pw }) })
+    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'in_mk', pw: pw }) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (r && r.ok) return '';

@@ -195,10 +195,13 @@
   }
   function canNhac(now) {
     var L = due(S.items, iso(now)); if (S.me !== 'Văn phòng') return L;
-    return L.filter(function (x) { x.con = conCho(x, S.ca, now); return x.con; });
+    return L.filter(function (x) { x.con = conCho(x, S.ca, now); if (toi() && x.con && ((x.e.xem[S.me] || {})[x.k + x.s] || {})[tenToi()]) x.con = null; return x.con; });
   }
   function hoanLai(L) { L.forEach(function (x) { deSau[khoa(x)] = Date.now() + GIO; }); }
+  function toi() { return S.me === 'Văn phòng' && window.PKVP && PKVP.toi ? PKVP.toi : null; }   /* tài khoản riêng: không hỏi tên */
+  function tenToi() { return (S.ca ? S.ca.ng : []).filter(PKVP.cung)[0] || PKVP.toi.vp; }
   function tat(L, xong) { return function () {
+    if (toi()) chonTen = [tenToi()];
     var vp = S.me === 'Văn phòng' || S.me === 'Tổng', ten = vp ? chonTen.concat(tenKhac.trim() ? [tenKhac.trim()] : []) : [S.me];
     if (!ten.length) { thieuTen = true; veNhac(); return; }
     if (S.me === 'Tổng') try { localStorage.setItem('pk-nt-ten', JSON.stringify(chonTen)); } catch (e) {}
@@ -242,7 +245,7 @@
     }).filter(Boolean);
     var cu = nhac.querySelector('.nt-cot'), y = cu ? cu.scrollTop : 0;
     nhac.replaceChildren(el('div', { class: 'nt-hop' }, [el('div', { class: 'nt-dau' }, [el('img', { src: BOO, alt: '' }), el('h2', {}, 'Boo nhắc ' + L.length + ' việc')]),
-      el('div', { class: 'nt-cot' }, (S.me === 'Tổng' || S.me === 'Văn phòng' ? [hangTen(L)] : []).concat(nhom)),
+      el('div', { class: 'nt-cot' }, (S.me === 'Tổng' || S.me === 'Văn phòng' && !toi() ? [hangTen(L)] : []).concat(nhom)),
       el('div', { class: 'nt-act' }, [el('button', { type: 'button', class: 'nt-b', onclick: function () { hoanLai(L); chonTen = S.me === 'Tổng' ? chonTen : []; tenKhac = ''; thieuTen = false; veNhac(); } }, 'Để sau, 1 tiếng nữa nhắc'), L.length > 1 ? el('button', { type: 'button', class: 'nt-b w', onclick: tat(L) }, 'Tắt tất cả') : null])]));
     nhac.querySelector('.nt-cot').scrollTop = y;
   }
