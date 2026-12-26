@@ -25,7 +25,7 @@ JS = [
  ("'Nghe '+", "'Listen: '+"), ("'Nghe định nghĩa'", "'Listen to the definition'"), ("'Nghe câu ví dụ'", "'Listen to the example'"), ("'⏸ Dừng'", "'⏸ Stop'"), ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip'"), ("h('div',{class:'fv'},'🇻🇳 '+v[3]),", ""),
  ("  h('td',{class:'vi'},v[3]),\n", ""), ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"), ("'Thẻ '+", "'Card '+"), ("'🔀 Đã trộn thẻ!'", "'🔀 Cards shuffled!'"), ("'👆 Bấm các từ bên dưới theo đúng thứ tự'", "'👆 Tap the words below in the correct order'"),
 ]
-FLASH = [("'Tốc độ đọc'", "'Reading speed'"), ("'Tốc độ đọc ' +", "'Reading speed ' +"), ("'👆 Tự lật'", "'👆 I flip'"), ("'🔁 Lật tự động'", "'🔁 Auto flip'"), ("'Thẻ trước'", "'Previous card'"), ("'Thẻ sau'", "'Next card'"), ("'⏮ Từ đầu'", "'⏮ Start'"), ("'🔀 Trộn thẻ'", "'🔀 Shuffle'"),
+FLASH = [("'Boo ló đầu'", "'Peeking Boo'"), ("'Boo nói'", "'Talking Boo'"), ("'Mẫu '", "'Style: '"), ("'Tốc độ đọc'", "'Reading speed'"), ("'Tốc độ đọc ' +", "'Reading speed ' +"), ("'👆 Tự lật'", "'👆 I flip'"), ("'🔁 Lật tự động'", "'🔁 Auto flip'"), ("'Thẻ trước'", "'Previous card'"), ("'Thẻ sau'", "'Next card'"), ("'⏮ Từ đầu'", "'⏮ Start'"), ("'🔀 Trộn thẻ'", "'🔀 Shuffle'"),
  ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip'"), ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"), ("'Mặt sau: '", "'Back: '"), ("'Mặt trước: '", "'Front: '"), ("'🔊 Nghe lại'", "'🔊 Listen again'"), ("'⏸ Tạm dừng'", "'⏸ Pause'"), ("'↺ Học lại từ đầu'", "'↺ Start again'"), ("'▶ Tiếp tục'", "'▶ Continue'"),
  (", el('div', 'pkf-v', c.vi)", ""), ("cur().vi.length", "cur().d.length"), ("'Nghe ' + c.w", "'Listen: ' + c.w"), ("'Nghe định nghĩa'", "'Listen to the definition'")]
 # trang Flashcards, Matching, Dictation do tools/petcompact và tools/flash dựng
@@ -52,7 +52,8 @@ def english(dirs):
     for f in [f for d in dirs for f in glob.glob(f'{ROOT}/{d}/*/index.html')]:
         s = open(f, encoding='utf-8').read()
         for a, b in HTML: s = re.sub(a, b, s)
-        s = re.sub(r'const V=(\[\[.*?\]\]);\n', novi, s).replace('window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));', '').replace('theme/flash.js?v=1', 'theme/flash-en.js?v=1')
+        s = re.sub(r'const V=(\[\[.*?\]\]);\n', novi, s).replace('window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));', '')
+        s = re.sub(r'theme/flash\.js\?v=', 'theme/flash-en.js?v=', s)
         open(f, 'w', encoding='utf-8').write(s)
 
 def check(dirs):

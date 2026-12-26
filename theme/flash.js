@@ -1,8 +1,10 @@
-/* Flashcard 2 mặt dùng chung cho Movers, Flyers, KET, PET.
+/* Flashcard 2 mặt dùng chung cho Movers, Flyers, KET, PET, IELTS.
    Mặt trước: từ vựng. Mặt sau: ảnh + định nghĩa tiếng Anh + nghĩa tiếng Việt. Chỉ đọc tiếng Anh.
    - Tự lật: học sinh bấm thẻ, mỗi mặt đọc một lần.
    - Lật tự động: đọc từ → lật → đọc định nghĩa → sang thẻ sau.
+   - Hai mẫu Boo, học sinh tự đổi (nhớ trên máy): peek = Boo ló đầu, talk = Boo nói. Hình Boo trong theme/fc/boo/.
    PKFlash(el, cards, {list:el2}); card = {w,p,ipa,d,vi,e,pic:'1f436+1f3e0',img:'<svg…>',a,ad}
+   ipa: để trống thì lấy phiên âm trong theme/fc/ipa.json (trừ trang Starters trở xuống).
    a / ad: file mp3, hoặc mã 12 ký tự trong theme/fc/a/. pic: tên file trong theme/fc/i/. */
 (function () {
   var BASE = document.currentScript.src.replace(/flash\.js.*$/, '') + 'fc/';
@@ -17,12 +19,41 @@
     return (c.img || '').replace(/<img /, '<img class="ph" draggable="false" ');
   };
 
+  /* hai mẫu Boo: [mặt trước, mặt sau] đổi theo từng thẻ */
+  var SKINS = { peek: ['Boo ló đầu', 'photo'], talk: ['Boo nói', 'mega'] };
+  var BOO = { peek: [['photo', 'mail'], ['gram', 'laugh'], ['laptop', 'tick'], ['read', 'plan']], talk: [['mega', 'stars'], ['speak', 'idea'], ['chat', 'cheer'], ['teacher', 'wink']] };
+  var boo = function (n) { return BASE + 'boo/' + n + '.webp' };
+  var svg = function (cls, box, body, more) { return '<svg class="' + cls + '" viewBox="' + box + '" aria-hidden="true" ' + (more || '') + '>' + body + '</svg>' };
+  var RAINBOW = svg('pkf-rb', '0 0 210 110', '<path d="M10 110a95 95 0 0 1 190 0" stroke="#FF8FA8"/><path d="M25 110a80 80 0 0 1 160 0" stroke="#FFD95E"/><path d="M40 110a65 65 0 0 1 130 0" stroke="#fff"/>');
+  var CLOUDS = svg('pkf-cl', '0 0 600 92', '<path d="M0 92V50Q38 8 84 40q40-54 96-8 48-22 78 22 40-32 80 0 28-54 88-26 60-36 92 18 46-20 82 10v36z"/>', 'preserveAspectRatio="none"');
+  var SCALLOP = svg('pkf-sc', '0 0 600 24', '<path d="M0 25V14' + 'q25-22 50 0'.repeat(12) + 'V25z"/>', 'preserveAspectRatio="none"');
+  var TAIL = svg('pkf-tail', '0 0 80 66', '<path d="M10 0Q14 40 2 60 48 48 66 0"/>');
+  var BITS = ['<path d="m37 6 9 20 22 3-16 15 4 22-19-11-19 11 4-22L6 29l22-3z" fill="#FFD204"/>', '<path d="M37 66C-6 38 12 6 37 23c25-17 43 15 0 43z" fill="#FF7FA3"/>', '<g fill="#A996F2"><circle cx="37" cy="18" r="13"/><circle cx="56" cy="32" r="13"/><circle cx="49" cy="54" r="13"/><circle cx="25" cy="54" r="13"/><circle cx="18" cy="32" r="13"/></g><circle cx="37" cy="38" r="12" fill="#FFE27A"/>'];
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var fonts = function () {
+    if (document.getElementById('pkf-font')) return;
+    var l = document.createElement('link'); l.id = 'pkf-font'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Andika&family=Baloo+2:wght@700;800&family=Grandstander:wght@700;900&family=Playpen+Sans:wght@500;700;800&display=swap';
+    document.head.append(l);
+  };
+
+  /* phiên âm dùng chung: {từ: '/…/'} hoặc {từ: [[chữ có trong nghĩa Việt, '/…/'], …, ['', '/…/']]} */
+  var IPA = null;
+  var needIpa = function (cards) { return !/starters|tinykids|smartkids|superkids/.test(location.pathname) && cards.some(function (c) { return !c.ipa }) };
+  var loadIpa = function () { return IPA = IPA || fetch(BASE + 'ipa.json?v=1').then(function (r) { return r.ok ? r.json() : {} }).catch(function () { return {} }) };
+  var ipaOf = function (D, w, vi) {
+    var k = (w || '').replace(/[’‘]/g, "'").trim().toLowerCase(), r = Object.prototype.hasOwnProperty.call(D, k) ? D[k] : '';
+    return typeof r === 'string' ? r : r.filter(function (x) { return (vi || '').toLowerCase().indexOf(x[0]) >= 0 })[0][1];
+  };
+
   window.PKFlash = function (root, cards, opt) {
     if (typeof root === 'string') root = document.getElementById(root);
     opt = opt || {};
     var N = cards.length, order = cards.map(function (_, i) { return i }), at = 0, back = false, auto = false, playing = false, done = false, run = 0;
     var speed = +get('pk-fc-speed') || 1;
     if (!SPEEDS.some(function (s) { return s[0] === speed })) speed = 1;
+    var skin = SKINS[get('pk-fc-boo')] ? get('pk-fc-boo') : 'peek';
+    fonts();
     var au = new Audio(), ahead = new Audio(); ahead.preload = 'auto';
     var cur = function () { return cards[order[at]] };
 
@@ -31,15 +62,33 @@
     var mHand = btn('', '👆 Tự lật', '', function () { setAuto(false) }), mAuto = btn('', '🔁 Lật tự động', '', function () { setAuto(true) });
     mode.append(mHand, mAuto);
     var sb = SPEEDS.map(function (s) { var b = btn('', s[1], 'Tốc độ đọc ' + s[1], function () { speed = s[0]; put('pk-fc-speed', speed); rate(); paint() }); ss.append(b); return b });
-    spd.append(ss); set.append(mode, spd);
+    var sk = el('div', 'pkf-seg pkf-sk'), kb = Object.keys(SKINS).map(function (k) {
+      var b = btn('', '', 'Mẫu ' + SKINS[k][0], function () { if (skin === k) return; skin = k; put('pk-fc-boo', k); paint(); hop() }), i = el('img');
+      i.src = boo(SKINS[k][1]); i.alt = ''; b.append(i, el('span', '', SKINS[k][0])); sk.append(b); return [k, b];
+    });
+    spd.append(ss); set.append(mode, spd, sk);
     var bar = el('div', 'pkf-bar'), fill = el('i'); bar.append(fill);
-    var card = el('div', 'pkf-card'), inn = el('div', 'pkf-in'), A = el('div', 'pkf-f pkf-a'), B = el('div', 'pkf-f pkf-b');
-    card.tabIndex = 0; card.setAttribute('role', 'button'); inn.append(A, B); card.append(inn);
+    var card = el('div', 'pkf-card'), inn = el('div', 'pkf-in'), FA = el('div', 'pkf-f pkf-a'), FB = el('div', 'pkf-f pkf-b'), A = el('div', 'pkf-pan'), B = el('div', 'pkf-pan');
+    card.tabIndex = 0; card.setAttribute('role', 'button');
+    FA.innerHTML = FB.innerHTML = TAIL; FA.append(A); FB.append(B); inn.append(FA, FB); card.append(inn);
+    var stage = el('div', 'pkf-stage'), pal = el('div', 'pkf-boo'), face = el('img'); face.alt = ''; face.draggable = false; pal.append(face);
     var main = btn('go', '', '', function () { auto ? (playing ? pause() : start()) : side() });
     var ctl = el('div', 'pkf-ctl'); ctl.append(btn('ar', '◀', 'Thẻ trước', function () { go(-1) }), main, btn('ar', '▶', 'Thẻ sau', function () { go(1) }));
     var sub = el('div', 'pkf-sub'), cnt = el('span', 'pkf-cnt');
     sub.append(btn('', '⏮ Từ đầu', '', function () { jump(0) }), cnt, btn('', '🔀 Trộn thẻ', '', shuffle));
-    root.append(set, bar, card, ctl, sub);
+    var row = el('div', 'pkf-row'); row.append(pal, ctl);
+    stage.append(el('i', 'pkf-paw l'), el('i', 'pkf-paw r'), card, row);
+    root.append(set, bar, stage, sub);
+
+    function hop() { if (calm || !pal.animate) return; pal.animate([{ transform: 'translateY(30px) scale(1.06,.9)' }, { transform: 'translateY(-10px) scale(.97,1.05)', offset: .55 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' }) }
+    function burst() {
+      if (calm || !card.animate) return;
+      for (var i = 0; i < 9; i++) (function (i) {
+        var b = el('i', 'pkf-bit'), a = i / 9 * 6.283, d = 130 + Math.random() * 60, x = Math.cos(a) * d, y = Math.sin(a) * d;
+        b.innerHTML = svg('', '0 0 74 74', BITS[i % 3]); stage.append(b);
+        b.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + i * 40 + 'deg)', opacity: 1, offset: .6 }, { transform: 'translate(' + x * 1.1 + 'px,' + (y * 1.1 + 30) + 'px) scale(.6)', opacity: 0 }], { duration: 850, easing: 'ease-out' }).onfinish = function () { b.remove() };
+      })(i);
+    }
 
     function rate() { au.defaultPlaybackRate = au.playbackRate = speed; au.preservesPitch = au.webkitPreservesPitch = true }
     function hush() { run++; au.onended = au.onerror = null; au.pause(); try { speechSynthesis.cancel() } catch (e) { } }
@@ -66,24 +115,31 @@
     function side(next) { var c = cur(); back ? read(c.ad, c.d, next) : read(c.a, c.w, next) }
 
     function draw(jumped) {
-      var c = cur(), n = c.w.length;
+      var c = cur(), n = c.w.length, t = Math.max.apply(0, c.w.split(/[\s\/-]+/).map(function (x) { return x.length })); /* t: từ dài nhất, để chữ không bị ngắt giữa từ trên điện thoại */
       if (jumped) { inn.classList.add('now'); card.classList.remove('back'); void inn.offsetWidth }
-      A.innerHTML = ''; B.innerHTML = '';
-      A.append(el('div', 'pkf-w' + (n > 22 ? ' l' : n > 12 ? ' m' : ''), c.w));
+      A.innerHTML = RAINBOW + CLOUDS; B.innerHTML = '';
+      A.append(el('div', 'pkf-w' + (n > 22 ? ' l' : n > 12 ? ' m' : '') + (t > 13 ? ' tt' : t > 9 ? ' t' : ''), c.w));
       if (c.ipa) A.append(el('div', 'pkf-ipa', c.ipa));
       if (c.p) A.append(el('div', 'pkf-p', c.p));
       A.append(el('div', 'pkf-hint', auto ? '' : '👆 Bấm để lật thẻ'));
-      var pic = pics(c); if (pic) { var d = el('div', 'pkf-pic'); d.innerHTML = pic; B.append(d) }
-      B.append(el('div', 'pkf-d', c.d), el('div', 'pkf-v', c.vi));
-      if (c.e) B.append(el('div', 'pkf-e', c.e));
-      B.append(el('div', 'pkf-hint', auto ? '' : '👆 Bấm để lật lại'));
+      var pic = pics(c), top = el('div', 'pkf-top' + (pic ? '' : ' no')), d = el('div', 'pkf-pic'), low = el('div', 'pkf-low');
+      if (pic) { d.innerHTML = pic; top.append(d) }
+      low.innerHTML = SCALLOP; B.append(top, low);
+      low.append(el('div', 'pkf-d', c.d), el('div', 'pkf-v', c.vi));
+      if (c.e) low.append(el('div', 'pkf-e', c.e));
+      low.append(el('div', 'pkf-hint', auto ? '' : '👆 Bấm để lật lại'));
       if (jumped) { void inn.offsetWidth; inn.classList.remove('now') }
       var nx = cards[order[(at + 1) % N]]; ahead.src = url(back ? nx.a : c.ad) || '';
+      new Image().src = boo(BOO[skin][at % 4][1]);
       paint();
     }
     function paint() {
       card.classList.toggle('back', back);
-      A.setAttribute('aria-hidden', back); B.setAttribute('aria-hidden', !back);
+      FA.setAttribute('aria-hidden', back); FB.setAttribute('aria-hidden', !back);
+      stage.className = 'pkf-stage ' + skin + ' k' + at % 4;
+      (skin === 'peek' ? stage : row).prepend(pal);
+      var f = boo(BOO[skin][at % 4][+back]); if (face.src !== f) { face.src = f; hop() }
+      kb.forEach(function (x) { x[1].setAttribute('aria-pressed', x[0] === skin) });
       card.setAttribute('aria-label', back ? 'Mặt sau: ' + cur().d : 'Mặt trước: ' + cur().w);
       cnt.textContent = (at + 1) + ' / ' + N; fill.style.width = (at + 1) / N * 100 + '%';
       mHand.setAttribute('aria-pressed', !auto); mAuto.setAttribute('aria-pressed', auto);
@@ -91,7 +147,7 @@
       main.textContent = !auto ? '🔊 Nghe lại' : playing ? '⏸ Tạm dừng' : done ? '↺ Học lại từ đầu' : '▶ Tiếp tục';
       main.classList.toggle('on', auto && playing);
     }
-    function flip() { back = !back; paint() }
+    function flip() { back = !back; paint(); if (back) burst() }
 
     /* chế độ tự động */
     function step() {
@@ -129,17 +185,27 @@
     /* bấm loa ở bảng từ thì thẻ dừng đọc */
     document.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !root.contains(b) && /say|snd|playall|pkf-s/.test(b.className + b.id)) { hush(); if (playing) { playing = false; lock(false) } paint() } }, true);
 
+    var rows = null;
     if (opt.list) {
-      var tb = el('table', 'pkf-list'), rows = cards.map(function (c) {
+      var tb = el('table', 'pkf-list'); rows = cards.map(function (c) {
         var tr = el('tr'), i = el('td', 'i'), w = el('td', 'w'), d = el('td', 'd'), v = el('td', 'v', c.vi);
         i.innerHTML = c.pic ? '<img loading="lazy" src="' + BASE + 'i/' + c.pic.split('+')[0] + '.webp" alt="">' : '';
         var hear = function (s, t) { return function () { rows.forEach(function (x) { x.classList.toggle('on', x === tr) }); read(s, t) } };
-        w.append(btn('pkf-s', '🔊', 'Nghe ' + c.w, hear(c.a, c.w)), c.w); d.append(btn('pkf-s', '📖', 'Nghe định nghĩa', hear(c.ad, c.d)), c.d);
+        w.append(btn('pkf-s', '🔊', 'Nghe ' + c.w, hear(c.a, c.w)), c.w); if (c.ipa) w.append(el('div', 'pkf-li', c.ipa)); d.append(btn('pkf-s', '📖', 'Nghe định nghĩa', hear(c.ad, c.d)), c.d);
         tr.append(i, w, d, v); tb.append(tr); return tr;
       });
       (typeof opt.list === 'string' ? document.getElementById(opt.list) : opt.list).append(tb);
     }
     draw(true);
+    /* thẻ chưa có phiên âm: tải xong thì điền vào, không vẽ lại thẻ đang học */
+    if (needIpa(cards)) loadIpa().then(function (D) {
+      cards = cards.map(function (c, i) {
+        var p = c.ipa ? '' : ipaOf(D, c.w, c.vi); if (!p) return c;
+        if (rows) rows[i].querySelector('.w').append(el('div', 'pkf-li', p));
+        return Object.assign({}, c, { ipa: p });
+      });
+      if (cur().ipa && !A.querySelector('.pkf-ipa')) A.querySelector('.pkf-w').after(el('div', 'pkf-ipa', cur().ipa));
+    });
   };
 
   /* Dữ liệu có sẵn trên trang → thẻ. pic, a, ad: chuỗi ngăn bằng dấu phẩy, bỏ trống khi không có. */
