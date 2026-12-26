@@ -1,6 +1,6 @@
 /* 🎓 ÔN THI CAMBRIDGE: nhóm ôn thi trong Lịch dạy, dùng chung cho Dashboard, Văn phòng, Giáo viên. Không gắn lesson plan.
    PKOnThi.init(EP, u, p) · tai() tải lại · o(d, ca, cas) các ô ôn thi của một ca (office/lich.js) · lop() dạng lớp cho lịch giáo viên (giaovien/lich.js)
-   chip(g, d) ô trên lịch · form(g, ctx) tạo, sửa · xem(id) timeline, giờ thi, kết quả từng bé. Dữ liệu đổi thì trang nhận sự kiện 'pk-ot'.
+   chip(g, d) ô trên lịch · ngay(d, F), the(g, d) ô trong mục Lớp học hôm nay · form(g, ctx) tạo, sửa · xem(id) timeline, giờ thi, kết quả từng bé. Dữ liệu đổi thì trang nhận sự kiện 'pk-ot'.
    Apps Script: ot, ot_luu, ot_xoa; giao bài: assign kèm ot (assign/teach.js, trên trang luyện thi). */
 (function () {
   if (window.PKOnThi) return;
@@ -23,6 +23,7 @@
     '.ot-kid{border-top:1px solid #e8eaf5;padding:12px 0}.ot-kid .t{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between}.ot-bai{display:grid;grid-template-columns:minmax(0,1fr) 130px 78px;gap:10px;align-items:center;font-size:15px;padding:4px 0;line-height:1.35}.ot-bai i{display:block;height:10px;border-radius:9px;background:#E9ECF7;overflow:hidden}.ot-bai i u{display:block;height:100%;background:#0B6E78}.ot-bai.lo i u{background:#D9600B}.ot-bai em{font-style:normal;text-align:right;font-weight:900}.ot-bai em.chua{white-space:nowrap;font-size:14px;color:#5B5F80;font-weight:700}.ot-bai em.qua{color:#B3203A}' +
     /* ô trên lịch */
     '.ot-o{display:block;width:100%;border:2px solid #0B6E78;border-left-width:6px;border-radius:10px;background:#D2F1F2;color:#07484F;padding:5px 7px;margin:0 0 4px;text-align:left;font:700 13px/1.25 Nunito,sans-serif;cursor:pointer}.ot-o:hover{filter:brightness(.96)}.ot-o b,.ot-o span{display:block}.ot-o b{font-size:13.5px;font-weight:900}.ot-o .k{background:#fff;border-radius:7px;padding:2px 6px;margin-top:3px}.lcf .ot-o{border:0;border-radius:0;background:none;margin:0;padding:4px 5px 5px 10px;text-align:center}' +
+    '.ot-the{border:2px solid #0B6E78;background:#D2F1F2;color:#07484F;border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;align-items:flex-start;align-self:start;gap:3px;min-width:0;cursor:pointer;text-align:left;font:500 16px/1.4 Nunito,"Segoe UI",sans-serif}.ot-the h3{font:800 20px/1.25 "Baloo 2",Nunito,sans-serif;margin:0;color:#07484F}.ot-the p{margin:0;max-width:100%;overflow-wrap:anywhere}.ot-the .b{font-weight:800}.ot-the .k{background:#fff;border-radius:9px;padding:2px 9px;margin-top:4px;font-weight:700}.ot-the:hover{filter:brightness(.97)}.ot-the:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.ot-cho{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font:700 15px/1.3 Nunito,sans-serif;color:#07484F}.ot-cho button{border:2px solid #0B6E78;border-radius:12px;background:#D2F1F2;color:#07484F;padding:7px 13px;min-height:42px;font:inherit;text-align:left;cursor:pointer}.ot-cho button:hover{filter:brightness(.96)}.ot-d label.ot-chua{display:flex;gap:9px;align-items:center;min-height:42px;margin-bottom:6px;font-weight:800;cursor:pointer}' +
     '.lc-b.ot{background:#0B6E78;border-color:#0B6E78;color:#fff;box-shadow:0 0 0 3px #FFD204}.lc-b.ot:hover{background:#07484F}.lc-top>div:has(.lc-b.ot){row-gap:11px}' +
     '@media(max-width:640px){.ot-d{padding:16px}.ot-d .ot-f{grid-template-columns:1fr 1fr!important}.ot-kn .s{grid-template-columns:1fr 1fr}.ot-kn .s>b,.ot-kn .s label:last-child{grid-column:1/-1}.ot-be>div{grid-template-columns:minmax(0,1fr) 46px}.ot-be>div>span{grid-column:1/-1}.ot-tl{grid-auto-flow:row;gap:12px}.ot-tl:before{left:8px;right:auto;top:8px;bottom:20px;width:6px;height:auto}.ot-tl li{padding:0 0 0 34px}.ot-tl li:before{top:0}.ot-bai{grid-template-columns:minmax(0,1fr) 56px 66px}.ot-gio li{grid-template-columns:1fr 1fr}.ot-gio small{grid-column:1/-1}.ot-gio small:empty{display:none}}';
@@ -66,6 +67,14 @@
   function chip(g, d) {
     css(); var c = g.be.map(function (b) { return thiCua(g, b); }).filter(function (t) { return t > d; }).sort()[0] || cuoi(g);
     return el('button', { type: 'button', class: 'ot-o', title: 'Bấm để xem timeline và kết quả', onclick: function (e) { e.stopPropagation(); xem(g.id); } }, [el('b', {}, ten(g) + ' [' + g.si + ' bé]'), el('span', {}, co(g) + (g.p ? ' · ' + g.p : '')), el('span', {}, 'Còn ' + gap(d, c) + ' ngày là thi'), el('span', { class: 'k' }, kq(g))]);
+  }
+  /* mục Lớp học hôm nay (office/board.js, tong/dash.js): các buổi ôn của ngày d theo bộ lọc F (office/loc.js); trang giáo viên chỉ có nhóm cô đang hỗ trợ */
+  function ngay(d, F) { return L.filter(function (g) { return coBuoi(g, d) && (g.sua || g.ht) && (!F.lv || F.lv === g.cap) && (!F.gv || F.gv === g.gv); }); }
+  /* tên ca trong bảng keys của trang: trùng giờ bắt đầu thì nằm chung ca với các lớp */
+  function gioCa(g, keys) { return keys.filter(function (k) { return phut(k) && phut(k) === phut(g.gio); })[0] || g.gio; }
+  function the(g, d) {
+    css(); var c = g.be.map(function (b) { return thiCua(g, b); }).filter(function (t) { return t > d; }).sort()[0] || cuoi(g);
+    return el('button', { type: 'button', class: 'ot-the', onclick: function () { xem(g.id); } }, [el('h3', {}, '🎓 ' + ten(g)), el('p', { class: 'b' }, co(g) + (g.p ? ' · Phòng ' + g.p : '')), el('p', {}, g.si + ' bé: ' + g.be.map(goi).join(', ')), el('p', {}, 'Thi ' + thu(c) + ' · còn ' + gap(d, c) + ' ngày'), el('p', { class: 'k' }, kq(g))]);
   }
   /* lịch giáo viên: chỉ nhóm cô đang hỗ trợ. Cô chủ nhiệm nhận kết quả ở chuông và Lịch ghi chú */
   function lop() { return L.filter(function (g) { return g.ht; }).map(function (g) { var gio = {}, w = g.thu.map(function (t) { return TH[t]; }), m = phut(g.gio); w.forEach(function (t) { gio[t] = ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }); return { lop: ten(g), gv: g.gv, days: w.join(' – '), gio: gio, hs: g.si, first: g.tu, last: add(cuoi(g), -1), ot: g }; }); }
@@ -195,6 +204,6 @@
   }
   window.PKOnThi = {
     init: function (ep, u, p) { var lan1 = !EP; EP = ep; ME = u; PW = p; css(); tai(); if (lan1) { setInterval(function () { if (!document.hidden && !(dlg && dlg.open)) tai(); }, 3e5); addEventListener('popstate', function () { if (san) tai(); }); } },   /* popstate: vừa đóng kho đề sau khi giao bài */
-    ctx: function (c) { CTX = c; }, form: form, xem: xem, chip: chip, cho: cho, o: o, lop: lop, phong: function () { return L.map(function (g) { return g.p; }).filter(Boolean); }, hs: hs, tai: tai, loi: function () { return loi; }
+    ctx: function (c) { CTX = c; }, form: form, xem: xem, chip: chip, cho: cho, ngay: ngay, gioCa: gioCa, the: the, theo: function (r, cb) { addEventListener('pk-ot', function f() { if (r.isConnected) cb(); else if (r.dataset.ot) removeEventListener('pk-ot', f); r.dataset.ot = 1; }); }, o: o, lop: lop, phong: function () { return L.map(function (g) { return g.p; }).filter(Boolean); }, hs: hs, tai: tai, loi: function () { return loi; }
   };
 })();
