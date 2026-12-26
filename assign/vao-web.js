@@ -17,14 +17,16 @@
     duong.indexOf(goc) === 0 && (con === '' || /^(goc-tu-hoc|cambridge)\//.test(con));
   if (!HOI) return;
   var CAP = [['Kids', ['TinyKids', 'SmartKids', 'SuperKids']], ['Starters', ['Pre Starters', 'Starters', 'GRF Starters']], ['Movers', ['Movers', 'GRF Movers']], ['Flyers', ['Flyers', 'GRF Flyers']], ['KET', ['KET', 'GRF KET']], ['PET', ['PET', 'GRF PET']]];
-  var css = '.vw{position:fixed;inset:0;z-index:2147483200;background:#1F2D6EB3;overflow-y:auto;overscroll-behavior:contain;display:flex;padding:16px;box-sizing:border-box;font:600 16px/1.45 Nunito,"Trebuchet MS",sans-serif;color:#22264A}.vw *{box-sizing:border-box;min-width:0}' +
+  var css = '.vw .vw-loa{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:52px;margin:2px auto 14px;padding:6px 20px 6px 12px;border:3px solid #F7921D;border-radius:999px;background:#FFF9DE;color:#1F2D6E}.vw .vw-loa:hover{background:#FFF3B8}.vw .vw-loa span{font-size:27px;line-height:1}.vw .vw-loa[aria-pressed=true]{background:#F7921D;color:#1F2D6E}.vw .vw-loa[aria-pressed=true] span{animation:vw-loa .7s ease-in-out infinite alternate}@keyframes vw-loa{to{transform:scale(1.22)}}@media(prefers-reduced-motion:reduce){.vw .vw-loa span{animation:none!important}}' +
+    '.vw .vw-nb{background:#FFF9DE;border-radius:18px;padding:2px 12px 12px;margin-top:12px}.vw .vw-nd{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,128px));justify-content:center;gap:12px;max-height:310px;overflow-y:auto}.vw .vw-nd>div{display:grid;justify-items:center;gap:2px}.vw .vw-nd .mb-b{width:84px;height:84px}.vw .vw-nd b{color:#C2410C;font:800 17px/1.2 "Baloo 2",Nunito,sans-serif}.vw .vw-nd input{min-height:44px;padding:6px 8px;text-align:center;font-size:16px;text-transform:none}' +
+    '.vw{position:fixed;inset:0;z-index:2147483200;background:#1F2D6EB3;overflow-y:auto;overscroll-behavior:contain;display:flex;padding:16px;box-sizing:border-box;font:600 16px/1.45 Nunito,"Trebuchet MS",sans-serif;color:#22264A}.vw *{box-sizing:border-box;min-width:0}' +
     '.vw-o{margin:auto;width:100%;max-width:440px;text-align:center}.vw-o>img{display:block;width:150px;height:auto;margin:0 auto -22px;position:relative}.vw-h{background:#fff;border-radius:28px;padding:34px 20px 16px}.vw h2{font:800 27px/1.12 "Baloo 2",Nunito,sans-serif;color:#32469D;margin:0 0 14px;text-wrap:balance}.vw p{margin:0 0 14px}' +
     '.vw button,.vw input,.vw .vw-a{font:800 17px/1.2 Nunito,sans-serif;border-radius:16px;min-height:48px;width:100%}.vw button,.vw .vw-a{cursor:pointer;border:2px solid #32469D;background:#fff;color:#32469D;padding:8px 6px;text-decoration:none}.vw button:hover,.vw .vw-a:hover{background:#FFF1C2}.vw button[aria-pressed=true]{background:#FFD204}' +
     '.vw .vw-c{background:#C2410C;border-color:#C2410C;color:#fff;border-radius:999px;margin-top:14px}.vw .vw-c:hover{background:#A33509}.vw .vw-x{background:#32469D;color:#fff;border-radius:999px;margin-top:10px}.vw .vw-x:hover{background:#1F2D6E}.vw button:disabled{opacity:.45;cursor:default}.vw .vw-l{border:0;background:none;text-decoration:underline;font-size:15px;min-height:44px;width:auto;padding:8px 14px;margin-top:6px}' +
     '.vw .vw-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vw .vw-2>*{display:grid;justify-items:center;gap:6px;padding:12px 6px;font:800 21px/1.1 "Baloo 2",Nunito,sans-serif;border-radius:20px;background:#DCEBFF}.vw .vw-2 .s{background:#FFD204}.vw .vw-2 img{width:96px;height:82px;object-fit:contain}' +
     '.vw .vw-n{text-align:left;font-weight:800;margin:12px 0 6px;display:block}.vw .vw-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vw .vw-g.b{grid-template-columns:repeat(3,minmax(0,1fr))}.vw .vw-g button{overflow-wrap:anywhere}.vw input{border:2px solid #32469D;padding:8px 14px;background:#fff;color:#22264A;text-transform:uppercase}' +
     '.vw .vw-d{display:flex;align-items:center;justify-content:space-between;background:#DCEBFF;border-radius:16px;padding:0 6px 0 14px;font-weight:800;text-align:left}.vw .vw-d .vw-l{margin:0}.vw .vw-e{color:#B3261E;font-weight:800;margin:8px 0 0}.vw .vw-e:empty{display:none}.vw .vw-t{background:#FFF1C2;border-radius:16px;padding:12px}' +
-    '.vw h2:focus-visible{outline:0}.vw button:focus-visible,.vw input:focus-visible,.vw a:focus-visible,.vw-k:focus-visible{outline:3px solid #F7921D;outline-offset:2px}.vw-k{position:fixed;left:58px;bottom:10px;z-index:2147481000;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 190px);border:2px solid #32469D;background:#fff;color:#32469D;border-radius:999px;padding:3px 12px 3px 4px;min-height:40px;font:800 14px/1.15 Nunito,sans-serif;text-align:left;cursor:pointer}.vw-k small{display:block;font-size:11.5px;color:#5B5F80}.vw-k img{width:30px;height:auto;flex:none}@media print{.vw,.vw-k{display:none!important}}';
+    '.vw h2:focus-visible{outline:0}.vw button:focus-visible,.vw input:focus-visible,.vw a:focus-visible,.vw-k:focus-visible{outline:3px solid #F7921D;outline-offset:2px}.vw-k{position:fixed;left:58px;bottom:10px;z-index:2147481000;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 190px);border:2px solid #32469D;background:#fff;color:#32469D;border-radius:999px;padding:3px 12px 3px 4px;min-height:40px;font:800 14px/1.15 Nunito,sans-serif;text-align:left;cursor:pointer}.vw-k small{display:block;font-size:11.5px;color:#5B5F80}.vw-k img{width:30px;height:auto;flex:none}.vw-m{display:flex;align-items:center;gap:4px;background:#FFF3B8;border-radius:99px;padding:2px 9px 2px 5px;margin-right:-6px}.vw-m b{font:800 18px/1 "Baloo 2",Nunito,sans-serif;color:#C2410C}.vw-m .mb-b{width:36px;height:36px;margin:-6px 0 -3px}.co-m>img{display:none}.vw-k.co-m{padding-left:14px}@media(max-width:480px){.vw-k.co-m small{display:none}}@media print{.vw,.vw-k{display:none!important}}';
   function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) if (x === 'on') e.addEventListener('click', a.on); else e.setAttribute(x, a[x]); (k || []).forEach(function (c) { if (c != null) e.append(c); }); return e; }
   function nut(t, f, c) { return el('button', { type: 'button', class: c || '', on: f }, [t]); }
   function boo(k) { return el('img', { src: BOO + k + '.png', alt: '' }); }
@@ -37,10 +39,20 @@
   var man = null, truoc = null, S = {}, LUOT = 0;   /* S: { cap, nhanh, lop, ten[], nick[], trong, n, k } */
   function hs() { var h = get('pka-hs'); return h && h.name && h.cls ? h : null; }
   function lopDep(s) { return String(s).split(' ').map(function (w) { return /^(GRF|KET|PET)$/.test(w) || /\d/.test(w) ? w : ({ TINYKIDS: 'TinyKids', SMARTKIDS: 'SmartKids', SUPERKIDS: 'SuperKids' })[w] || w.charAt(0) + w.slice(1).toLowerCase(); }).join(' '); }
-  function ve(anh, tieu, k) {
+  /* 🔊 giọng cô đọc từng bước, cho các bé chưa biết chữ (assign/khen/co-N.mp3, N = số câu trong script thu giọng). Chỉ đọc khi bé bấm nút loa, bấm lần nữa thì dừng */
+  var loa = null;
+  function imCo() { if (loa) loa.pause(); }
+  function nutCo(n) {
+    var b = el('button', { type: 'button', class: 'vw-loa', 'aria-pressed': 'false', on: function () {
+      if (loa && !loa.paused) return imCo();
+      loa = new Audio(BASE + 'khen/co-' + n + '.mp3'); loa.onplay = function () { b.setAttribute('aria-pressed', 'true'); }; loa.onpause = loa.onended = loa.onerror = function () { b.setAttribute('aria-pressed', 'false'); };
+      var p = loa.play(); if (p) p.catch(function () {});
+    } }, [el('span', { 'aria-hidden': 'true' }, ['🔊']), 'Nghe cô đọc']); return b;
+  }
+  function ve(anh, tieu, k, co) {
     LUOT++;
     if (!man) { truoc = document.activeElement; man = el('div', { class: 'vw', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'vw-h' }); document.body.append(man); document.documentElement.style.overflow = 'hidden'; man.addEventListener('keydown', phim); }
-    man.replaceChildren(el('div', { class: 'vw-o' }, [boo(anh), el('div', { class: 'vw-h' }, [el('h2', { id: 'vw-h', tabindex: '-1' }, [tieu])].concat(k))]));
+    man.replaceChildren(el('div', { class: 'vw-o' }, [boo(anh), el('div', { class: 'vw-h' }, [el('h2', { id: 'vw-h', tabindex: '-1' }, [tieu]), co ? nutCo(co) : null].concat(k))])); imCo();
     man.querySelector('h2').focus({ preventScroll: true });
   }
   /* giữ phím Tab trong hộp; Esc như nút Bỏ qua */
@@ -51,16 +63,17 @@
     if (e.shiftKey ? a === L[0] || a.tagName === 'H2' : a === L[L.length - 1]) { e.preventDefault(); L[e.shiftKey ? L.length - 1 : 0].focus(); }
   }
   function dong() {
+    imCo();
     if (man) { man.remove(); man = null; document.documentElement.style.overflow = ''; if (truoc && truoc.focus) truoc.focus({ preventScroll: true }); }
     nhan(); document.dispatchEvent(new CustomEvent('pk:vao'));
   }
   function khach() { try { LS.removeItem('pka-hs'); } catch (e) {} put('pka-khach', Date.now()); dong(); }
   function hoi() {
     S = {};
-    ve('wow', 'Peekaboo! Ai đang truy cập vậy nhỉ?', [el('div', { class: 'vw-2' }, [el('a', { class: 'vw-a', href: ROOT + 'giaovien/' }, [boo('teacher'), 'Teacher']), el('button', { type: 'button', class: 's', on: buoc }, [boo('read'), 'Student'])]), nut('Bỏ qua', boQua, 'vw-l')]);
+    ve('wow', 'Peekaboo! Ai đang truy cập vậy nhỉ?', [el('div', { class: 'vw-2' }, [el('a', { class: 'vw-a', href: ROOT + 'giaovien/' }, [boo('co-giao'), 'Teacher']), el('button', { type: 'button', class: 's', on: buoc }, [boo('read'), 'Student'])]), nut('Bỏ qua', boQua, 'vw-l')], 1);
   }
   function boQua() {
-    ve('shocked', 'Khoan đã!', [el('p', { class: 'vw-t' }, ['Nếu con là học sinh Peekaboo thì đừng bỏ qua nhé. Con nhập tên để cô ghi nhận bài của con.']), nut('Con là học sinh Peekaboo', buoc, 'vw-c'), nut('Vào web với tư cách khách', khach, 'vw-l')]);
+    ve('shocked', 'Khoan đã!', [el('p', { class: 'vw-t' }, ['Nếu con là học sinh Peekaboo thì đừng bỏ qua nhé. Con nhập tên để cô ghi nhận bài của con.']), nut('Con là học sinh Peekaboo', buoc, 'vw-c'), nut('Vào web với tư cách khách', khach, 'vw-l')], 3);
   }
   function da(chu, f) { return el('div', { class: 'vw-d' }, [chu, nut('Đổi', f, 'vw-l')]); }
   function chon(ds, dang, f, c) { return el('div', { class: 'vw-g ' + (c || '') }, ds.map(function (t) { var b = nut(t, function () { f(t); }); b.setAttribute('aria-pressed', String(t === dang)); return b; })); }
@@ -96,16 +109,16 @@
         k.push(da(S.n, xoaTen), nhanO('Nickname của con'), chon(S.nick.concat(S.trong ? [KHONG] : []), S.k, function (t) { S.k = t; buoc(); }), loi2, vao);
       }
     }
-    ve('read', S.lop ? 'Con là bạn nào nè?' : 'Chào con! Con học lớp nào nè?', k.concat(cuoi));
+    ve('read', S.lop ? 'Con là bạn nào nè?' : 'Chào con! Con học lớp nào nè?', k.concat(cuoi), 2);
     var i = man.querySelector('input'); if (i) i.focus({ preventScroll: true });
   }
   function dung(r) {
     put('pka-hs', { name: r.n, nick: r.k, cls: r.lop, at: Date.now() }); put('pka-student', { name: r.n, nick: r.k || r.n, given: r.n, picked: 1 });
     try { LS.removeItem('pka-khach'); } catch (e) {}
-    ve('love', 'Chào ' + (r.k || r.n) + '!', [el('p', { class: 'vw-t' }, ['Học sinh Peekaboo', el('br'), el('b', {}, [r.n + (r.k ? ' (' + r.k + ')' : '')]), el('br'), 'Lớp ' + lopDep(r.lop)]), el('p', {}, ['Từ giờ, bài con tự luyện trên web sẽ được gửi cho cô.']), nut('Vào web', dong, 'vw-c')]);
+    ve('love', 'Chào ' + (r.k || r.n) + '!', [el('p', { class: 'vw-t' }, ['Học sinh Peekaboo', el('br'), el('b', {}, [r.n + (r.k ? ' (' + r.k + ')' : '')]), el('br'), 'Lớp ' + lopDep(r.lop)]), el('p', {}, ['Từ giờ, bài con tự luyện trên web sẽ được gửi cho cô.']), nut('Vào web', dong, 'vw-c')], 4);
   }
   function sai() {
-    ve('wink', 'Khách đang truy cập', [el('p', { class: 'vw-t' }, ['Tên và nickname chưa khớp. Bài của khách không được ghi nhận.']), nut('Con nhập lại', function () { S.n = S.k = null; buoc(); }, 'vw-c'), nut('Vào web với tư cách khách', khach, 'vw-l')]);
+    ve('wink', 'Khách đang truy cập', [el('p', { class: 'vw-t' }, ['Tên và nickname chưa khớp. Bài của khách không được ghi nhận.']), nut('Con nhập lại', function () { S.n = S.k = null; buoc(); }, 'vw-c'), nut('Vào web với tư cách khách', khach, 'vw-l')], 14);
   }
   /* nhãn góc dưới trái: đang là ai, bấm để đổi */
   function nhan() {
@@ -113,10 +126,31 @@
     var h = hs();
     var ten = h ? h.nick || h.name : '';
     document.body.append(el('button', { type: 'button', class: 'vw-k', 'aria-label': (h ? 'Học sinh Peekaboo: ' + ten : 'Khách đang truy cập') + '. Bấm để đổi', on: h ? doi : hoi }, [boo('face'), el('span', {}, h ? [el('small', {}, ['Học sinh Peekaboo']), ten] : ['Khách đang truy cập'])]));
+    if (h) mon(ten);
+  }
+  /* 🍓 món vừa được và tổng điểm đồ ăn của Boo, ngay trên thẻ tên (assign/mon-boo.js) */
+  var chayBoo = 0;
+  function mon(ten) {
+    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=1' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
+    var the = document.querySelector('.vw-k'), n = PKMon.tong(ten), cu = the && the.querySelector('.vw-m'); if (cu) cu.remove(); if (!the) return;
+    if (!chayBoo) { chayBoo = 1; document.head.append(el('script', { src: BASE + 'boo-chay.js?v=1' })); }
+    the.classList.add('co-m'); the.append(el('span', { class: 'vw-m', 'aria-label': PKMon.ke(n) }, [PKMon.boo(n, 1), el('b', {}, [n + 'gr'])]));
+  }
+  document.addEventListener('pk:mon', function () { var h = hs(); if (h) mon(h.nick || h.name); });
+  /* 🐻 Boo của con: tất cả Boo đang nuôi (mới nhất trước), bé đặt tên cho từng Boo */
+  function nhaBoo(b) {
+    if (!window.PKMon) return null; var n = PKMon.tong(b), k = PKMon.so(n), L = [], i;
+    var o = function (i) {
+      var g = i === k - 1 ? n % PKMon.DAY : PKMon.DAY - 1, v = el('input', { type: 'text', maxlength: '12', placeholder: 'Đặt tên', 'aria-label': 'Tên của Boo ' + (i + 1), value: PKMon.docTen(b)[i] || '', autocomplete: 'off' });
+      v.addEventListener('change', function () { var D = PKMon.docTen(b).slice(); while (D.length < k) D.push(''); D[i] = v.value = v.value.replace(/[<>&"]/g, '').trim().slice(0, 12); PKMon.datTen(b, D, 1); });
+      return el('div', {}, [PKMon.boo(g, 1), el('b', {}, [(i === k - 1 ? g : PKMon.DAY) + 'gr']), v]);
+    };
+    for (i = k - 1; i >= 0 && L.length < 40; i--) L.push(o(i));
+    return el('div', { class: 'vw-nb' }, [el('b', { class: 'vw-n' }, [k > 1 ? 'Boo của con (' + k + ' bé)' : 'Boo của con']), el('div', { class: 'vw-nd' }, L)]);
   }
   function doi() {
     var h = hs(); if (!h) return hoi();
-    ve('love', 'Chào ' + (h.nick || h.name) + '!', [el('p', { class: 'vw-t' }, ['Học sinh Peekaboo', el('br'), el('b', {}, [h.name + (h.nick ? ' (' + h.nick + ')' : '')]), el('br'), 'Lớp ' + lopDep(h.cls)]), nut('Đúng rồi, học tiếp', dong, 'vw-c'), nut('Không phải con, đổi tên', function () { S = {}; buoc(); }, 'vw-l')]);
+    ve('love', 'Chào ' + (h.nick || h.name) + '!', [el('p', { class: 'vw-t' }, ['Học sinh Peekaboo', el('br'), el('b', {}, [h.name + (h.nick ? ' (' + h.nick + ')' : '')]), el('br'), 'Lớp ' + lopDep(h.cls)]), nhaBoo(h.nick || h.name), nut('Đúng rồi, học tiếp', dong, 'vw-c'), nut('Không phải con, đổi tên', function () { S = {}; buoc(); }, 'vw-l')]);
   }
   function chay() {
     var st = el('style'); st.textContent = css; document.head.append(st);

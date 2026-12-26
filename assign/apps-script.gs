@@ -1163,10 +1163,33 @@ function hsLop_(d) {
   var nick = mot(2); for (var i = nick.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = nick[i]; nick[i] = nick[j]; nick[j] = t; }
   return { ok: true, lop: o.lop, ten: mot(1).sort(function (a, b) { return a.localeCompare(b); }), nick: nick, trong: o.ds.some(function (x) { return !x[2]; }) };
 }
+function vwBe_(o, d) { var n = clean_(d.n, 60), k = clean_(d.k, 30); return o && o.ds.filter(function (x) { return x[1] === n && clean_(x[2], 30) === k; })[0]; }
 function hsVao_(d) {
-  var o = vwLop_(d.lop), n = clean_(d.n, 60), k = clean_(d.k, 30);
-  var b = o && o.ds.filter(function (x) { return x[1] === n && clean_(x[2], 30) === k; })[0];
+  var o = vwLop_(d.lop), b = vwBe_(o, d);
   return b ? { ok: true, lop: o.lop, n: b[1], k: b[2] } : { ok: false };
+}
+
+/* ===== Nuôi Boo (assign/mon-boo.js) =====
+   boo_nuoi: { lop, n, k, mon: { mã bài: 1–10 } } của một bé có trong lớp → gộp với bản đã lưu (mỗi bài giữ lần cao nhất), trả lại bản gộp. ten: tên bé đặt cho từng Boo (chỉ gửi khi vừa đổi). Tab "🍰 Nuôi Boo", mỗi bé 1 dòng
+   theo họ tên + nickname, nên lên lớp vẫn còn. Không có đăng nhập: chỉ là trò chơi, không dùng để tính điểm hay vinh danh. */
+var BOO_TAB = '🍰 Nuôi Boo', BOO_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Cân nặng (gr)', 'Cập nhật', 'Các bài (đừng sửa tay)', 'Tên các Boo'];
+function booNuoi_(d) {
+  var o = vwLop_(d.lop), b = vwBe_(o, d); if (!b) return { ok: false };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(BOO_TAB);
+    if (!sh) { sh = ss.insertSheet(BOO_TAB, ss.getNumSheets()); sh.getRange(1, 1, 1, BOO_HEAD.length).setValues([BOO_HEAD]).setFontWeight('bold').setBackground('#fff1c2'); sh.setFrozenRows(1); }
+    var n = sh.getLastRow() - 1, ten = n > 0 ? sh.getRange(2, 1, n, 2).getValues() : [], khoa = vnKey_(b[0]) + '|' + vnKey_(b[2]), r = -1;
+    for (var i = 0; i < ten.length; i++) if (vnKey_(ten[i][0]) + '|' + vnKey_(ten[i][1]) === khoa) { r = i + 2; break; }
+    var cu = {}, ten2 = [], moi = d.mon && typeof d.mon === 'object' ? d.mon : {}, doi = false, nang = 0;
+    if (r > 0) try { var hai = sh.getRange(r, 6, 1, 2).getValues()[0]; cu = JSON.parse(hai[0]) || {}; ten2 = JSON.parse(hai[1] || '[]'); } catch (e) { return { ok: false }; }
+    Object.keys(moi).slice(0, 2000).forEach(function (k) { var v = Math.floor(+moi[k]); if (/^[\w\/#.%-]{1,140}$/.test(k) && k !== '__proto__' && v >= 1 && v <= 10 && v > (cu[k] || 0)) { cu[k] = v; doi = true; } });
+    if (Array.isArray(d.ten)) { var t3 = d.ten.slice(0, 200).map(function (x) { return clean_(x, 12).replace(/[<>&"]/g, ''); }); if (JSON.stringify(t3) !== JSON.stringify(ten2)) { ten2 = t3; doi = true; } }
+    var s = JSON.stringify(cu); if (s.length > 48000) return { ok: false };   /* một ô chỉ chứa 50.000 ký tự */
+    Object.keys(cu).forEach(function (k) { nang += cu[k]; });
+    if (doi) sh.getRange(r > 0 ? r : sh.getLastRow() + 1, 1, 1, BOO_HEAD.length).setValues([[b[0], b[2], o.lop, nang, new Date(), s, JSON.stringify(ten2)]]);
+    return { ok: true, mon: cu, ten: ten2 };
+  } finally { lock.releaseLock(); }
 }
 
 /* ===== Video trả bài: nhóm Facebook + Zalo =====
@@ -1922,6 +1945,7 @@ function traLoi_(e) {
   if (d.type === 'login') return json_(login_(d));
   if (d.type === 'hs_lop') return json_(hsLop_(d));
   if (d.type === 'hs_vao') return json_(hsVao_(d));
+  if (d.type === 'boo_nuoi') return json_(booNuoi_(d));
   if (d.type === 'buc_cd') return json_(bucCd_(d));
   if (d.type === 'buc_luu') return json_(bucLuu_(d));
   if (d.type === 'khoa_ds') return json_(khoaDs_(d));

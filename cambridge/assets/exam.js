@@ -481,7 +481,9 @@ EX.app=async(opt)=>{
    else ts.forEach(t=>{const k=Object.keys(progGet(index.level,t.id)).length;const m=/(\d+) bài/.exec(t.sub||'');
     sideEl.append(h('a',{href:'#/t/'+t.id,class:'it'+(t.id===cur?' on':'')},h('span',{},t.title),h('small',{},m?k+'/'+m[1]:(k?'✓ '+k:''))))})})}
  window.addEventListener('pk-score',()=>setTimeout(side,50));
- async function route(){
+ const veXong=()=>document.dispatchEvent(new CustomEvent('pk:parts'));   /* assign/mon-boo.js gắn món ăn vào góc các ô Part */
+ async function route(){await veTrang();veXong()}
+ async function veTrang(){
   if(!V.plain&&!V.key)return showLock();
   index=index||await V.json('index.json');
   const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
@@ -545,12 +547,12 @@ EX.app=async(opt)=>{
    const iv=setInterval(tick,1000);tick();
    let done=false;
    const grade=()=>{if(done)return;done=true;clearInterval(iv);sub.remove();
-    let tot=0,n=0;const rows=[];
+    let tot=0,n=0;const rows=[],phan=[];
     rendered.forEach(r=>{let s=0;r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
-     r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;
+     r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;if(r.items.length)phan.push([r.part.name,s,r.items.length,r.part.code]);
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Checked by teacher')))});
     const sh=EX.shields(tot,n);
-    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n}}))}catch(e){}
+    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n,parts:phan}}))}catch(e){}
     box.append(h('h2',{},'🎉 Your score: '+tot+'/'+n),h('p',{class:'shield'},'🛡️'.repeat(sh)+'▫️'.repeat(5-sh),' ',h('small',{},'(about '+sh+'/5 shields)')),
      h('table',{class:'res'},h('tr',{},h('th',{},'Part'),h('th',{},'Score')),...rows),
      h('p',{},'Read the answers and explanations above. Practise again: ',link(test.title,'#/t/'+test.id),'.'));
