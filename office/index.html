@@ -26,7 +26,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 <script src="../office/pnx-thanh.js?v=6"></script><script src="../office/pnx-trang.js?v=2"></script><script src="../office/pnx.js?v=11"></script>
 <script src="ten-vp.js?v=2"></script><script src="chiphi.js?v=8"></script><script src="phieu-ve.js?v=3"></script><script src="phieu.js?v=4"></script><script src="indd.js?v=1"></script><script src="botro.js?v=3"></script><script src="center.js?v=24"></script><script src="vinhdanh.js?v=1"></script><script src="mock.js?v=1"></script><script src="phudao.js?v=6"></script>
 <script src="../assign/viet.js?v=1"></script><script src="baiviet.js?v=1"></script><script src="kq.js?v=5"></script><script src="loc-cot.js?v=1"></script><script src="../speaking-test/placement.js?v=3"></script><script src="tailieu.js?v=2"></script><script src="huong-dan.js?v=21"></script>
-<script src="lich-core.js?v=3"></script><script src="lich.js?v=7"></script><script src="lichvp.js?v=2"></script><script src="chonca.js?v=2"></script><script src="inlich.js?v=3"></script>
+<script src="lich-core.js?v=3"></script><script src="lich.js?v=7"></script><script src="ghichu.js?v=1"></script><script src="lichvp.js?v=2"></script><script src="chonca.js?v=2"></script><script src="inlich.js?v=3"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
    Đăng nhập bằng tài khoản "Văn phòng" hoặc "Tổng" trong tab "🔐 Tài khoản GV" của file bảo mật. */
@@ -45,13 +45,13 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
         if (!j.ok) { out(); err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : /^Sai tên/.test(j.error) ? 'Wrong password. Tap 👁 to see what you typed.' : 'The server is busy. Please try again in a minute.'; return; }
         /* assign.js: cờ văn phòng → có 📤 Giao bài trên mọi trang bài tập mở từ tab này */
         sessionStorage.setItem(OF, JSON.stringify({ u: u, p: p })); sessionStorage.setItem(TK, TH);
-        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true, classes: x[0].classes }); PKVD.init(EP, u, p); PKMT.init(EP, u, p, { vp: 1 }); show(x[0], x[1]); PKC.loadResults(EP, u, p); PKPnx.o = { classes: x[0].classes, url: function (c) { return new URL(phieuUrl(c), document.baseURI).href; } }; PKTeach.bell(); pw.value = ''; var wb = app.querySelector('.wr.body'); tabs(u, p); PKPnx(EP, u, p); PKKq.nav(wb, { classes: x[0].classes, EP: EP, u: u, p: p }); PKCenter.navThu(wb, EP, u, p, x[0].classes); PKHD.nav(wb); PKPD.nav(wb); PKPnx.nav(); });
+        return Promise.all([fetch(EP + '?list=1').then(function (r) { return r.json(); }), DAYS]).then(function (x) { PKPD.init(EP, u, p, { vp: true, classes: x[0].classes }); PKVD.init(EP, u, p); PKMT.init(EP, u, p, { vp: 1 }); show(x[0], x[1]); PKC.loadResults(EP, u, p); PKPnx.o = { classes: x[0].classes, url: function (c) { return new URL(phieuUrl(c), document.baseURI).href; } }; PKTeach.bell(); PKNote.init(EP, u, p); pw.value = ''; var wb = app.querySelector('.wr.body'); tabs(u, p); PKPnx(EP, u, p); PKKq.nav(wb, { classes: x[0].classes, EP: EP, u: u, p: p }); PKCenter.navThu(wb, EP, u, p, x[0].classes); PKHD.nav(wb); PKPD.nav(wb); PKPnx.nav(); });
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
   }
   /* 4 mục: ✍️ Bài viết của học sinh, các lớp / 📅 Lịch dạy (sửa ngay trên web) / 🕘 Lịch văn phòng (chỉ xem) */
   function tabs(u, p) {
-    var wb = app.querySelector('.wr.body'), list = wb.lastChild, h1 = app.querySelector('h1'), M = [['Các lớp', 'All ', 'classes', null], ['📅 Lịch dạy', 'Teaching ', 'schedule', window.PKLich], ['🕘 Lịch văn phòng', 'Office ', 'schedule', window.PKLichVP],
+    var wb = app.querySelector('.wr.body'), list = wb.lastChild, h1 = app.querySelector('h1'), M = [['Các lớp', 'All ', 'classes', null], ['📅 Lịch dạy', 'Teaching ', 'schedule', { mount: function (r, EP, u, p) { PKNote.chung(r, function (x) { PKLich.mount(x, EP, u, p); }); } }], ['🕘 Lịch văn phòng', 'Office ', 'schedule', window.PKLichVP],
       ['✍️ Bài viết', 'Student ', 'writing', { mount: function (r, EP, u, p) { PKBV.mount(r, { EP: EP, u: u, p: p }); } }], [PKPlace.TEN, 'Test ', 'papers', window.PKPlace], [PKTL.TEN, 'Teaching ', 'materials', window.PKTL]];
     var ds = M.map(function (x) { return x[3] ? el('div', { hidden: '' }) : list; });
     var bs = M.map(function (x, i) {

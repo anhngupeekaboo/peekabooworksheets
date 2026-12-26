@@ -72,7 +72,7 @@
       home.hidden = true; wk.hidden = true; fwrap.hidden = true; holder.hidden = false; mark(name); C.go(nm.indexOf(name)); scrollTo(0, 0);
       if (then) setTimeout(then, 50);
     }
-    function goWeek() { home.hidden = true; holder.hidden = true; fwrap.hidden = true; wk.hidden = false; mark('lich'); if (!wk.firstChild) PKLich.mount(wk, EP, u, p); scrollTo(0, 0); }
+    function goWeek() { home.hidden = true; holder.hidden = true; fwrap.hidden = true; wk.hidden = false; mark('lich'); if (!wk.firstChild) PKNote.chung(wk, function (r) { PKLich.mount(r, EP, u, p); }); scrollTo(0, 0); }
     function goVp() { home.hidden = true; holder.hidden = true; fwrap.hidden = true; wk.hidden = true; mark('vp'); if (!vp.firstChild) PKLichVP.mount(vp, EP, u, p); scrollTo(0, 0); }
     function goHome() { wk.hidden = true; home.hidden = false; holder.hidden = true; fwrap.hidden = true; mark('home'); scrollTo(0, 0); }
     /* 🔒 Tính lương: mỗi lần mở đều hỏi mã, rời mục là xoá hết số liệu lương khỏi trang (xem mark) */
