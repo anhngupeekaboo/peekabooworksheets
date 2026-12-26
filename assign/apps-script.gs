@@ -873,7 +873,7 @@ function bucTinh_(now, rieng) {
    Kết quả nằm ở tab KH_TAB (có họ tên, chỉ trung tâm xem). Trang học sinh chỉ nhận nickname và điểm của hạng 1, 2, 3 (khWeb_).
    Hạng tự chốt sau 3 ngày (chờ nhập nốt video), hoặc ngay khi bấm "Đã múc scoops". Trang văn phòng và Dashboard: office/khoahoc.js (khoa_ds, khoa_muc). */
 var KH_TAB = '🏆 Vinh danh khoá', KH_HEAD = ['Lớp', 'Từ', 'Đến', 'Số buổi', 'Thứ hạng (đừng sửa tay)', 'Chốt lúc', 'Múc scoops lúc', 'Người ghi'];
-var KH = { lop: 0, tu: 1, den: 2, buoi: 3, ds: 4, chot: 5, muc: 6, ng: 7 }, KH_CHO = 3, KH_SAP = 14, KH_WEB = 90;
+var KH = { lop: 0, tu: 1, den: 2, buoi: 3, ds: 4, chot: 5, muc: 6, ng: 7 }, KH_CHO = 3, KH_SAP = 14, KH_WEB = 90, KH_TU = '2027-01-01';   /* KH_TU: chỉ tính lớp kết khoá từ ngày này */
 function khSheet_(make) {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(KH_TAB); if (sh || !make) return sh;
   sh = ss.insertSheet(KH_TAB, ss.getNumSheets()); sh.getRange(1, 1, sh.getMaxRows(), KH_HEAD.length).setNumberFormat('@');
@@ -887,7 +887,7 @@ function khLop_(now) {
   return Object.keys(map).map(function (x) {
     var o = map[x], tot = lcTotal(o.lop); if (/^BỔ TRỢ/.test(o.lop) || !o.nd || !o.d0) return null;
     return { lop: o.lop, tu: ymd_(o.d1 || o.d0), den: ymd_(o.nd), buoi: tot, da: o.buoi, du: o.nx >= tot };
-  }).filter(function (o) { if (!o || !o.du) return false; o.xong = o.den <= nay; return o.den >= addDays_(nay, -KH_SAP) && o.den <= addDays_(nay, KH_SAP); });
+  }).filter(function (o) { if (!o || !o.du) return false; o.xong = o.den <= nay; return o.den >= KH_TU && o.den >= addDays_(nay, -KH_SAP) && o.den <= addDays_(nay, KH_SAP); });
 }
 /* các bé của những lớp đang xét, kể cả lớp văn phòng đã bấm kết khoá (roster_ chỉ giữ lớp đang học) */
 function khRo_(L) {
