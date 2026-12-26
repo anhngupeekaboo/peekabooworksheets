@@ -45,6 +45,16 @@ h2{font-size:15pt;margin:0 0 4px}h3{font-size:12pt;margin:6px 0 3px}
 .wm{position:fixed;opacity:.07}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}"""
 
 
+def grf_starters():
+    """GRF Starters chưa có trang nội dung riêng: mỗi phần mở poster kèm video mẫu (noidung/slides/)"""
+    out = ''
+    for x in 'abc':
+        a = ''.join(f'<a href="slides/?d={k}">{E(t.split(" · ")[0].split()[-1])}: {E(t.split(" · ")[1].upper())}<small>Day {f}–{to} · poster, video</small></a>'
+                    for k, (t, _, lv, f, to) in slides.DECKS.items() if lv == f'grf-starters-{x}' and slides.count(k))
+        out += f'<section><h2>GRF STARTERS {x.upper()}</h2><div class=nav>{a}</div></section>'
+    return out
+
+
 def lesson_cards(slug, day):
     """Ảnh flashcard (từ + ảnh) của 1 Day, lấy từ các trang bài đã sinh."""
     out, seen = [], set()
@@ -221,6 +231,7 @@ def build():
             MAP.setdefault(slug, []).append({'from': t['from'], 'to': t['to'], 'n': n, 'topic': t['topic'], 'pres': pres[:3], 'vids': vs, 'sh': has_sh})
             links += f'<a href="{slug}/{n}.html">Unit {n}: {E(t["topic"])}<small>Day {t["from"]}–{t["to"]}</small></a>'
         idx += f'<section><h2>{E(book)}</h2><div class=nav>{links}</div></section>'
+        if slug == 'starters-c': idx += grf_starters()
     json.dump(MAP, open(os.path.join(ROOT, 'noidung', 'map.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(ROOT, 'noidung', 'index.html'), 'w', encoding='utf-8').write(
         f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nội dung bài học · Peekaboo</title>'

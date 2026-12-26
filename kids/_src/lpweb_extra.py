@@ -263,7 +263,27 @@ def page(slug, name, D, VV):
             '</table></div></main>' + foot)
     if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
         out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
-    return books.put(out, slug)
+    return books.put(top_media(out, slug, VV), slug)
+
+
+TOPCSS = '.pv{display:flex;flex-wrap:wrap;gap:14px;background:#FFFBEA}.pv>div{flex:1 1 230px;max-width:340px}.pv img{width:100%;height:auto;display:block;border:2px solid #FFDF5A;border-radius:10px;margin:0 0 4px}.pv b{display:block;color:#33479C}'
+
+
+def top_media(out, slug, VV):
+    """GRF Starters: poster, video mẫu, script ngay dưới tiêu đề từng phần A1, A2... (bảng Speaking ở cuối trang vẫn giữ)"""
+    if not slug.startswith('grf-starters-') or 'class=pv' in out: return out
+    for u in sorted({v['unit'].split('.')[0] for v in VV}):
+        k = f'{slug[:-1]}{u.lower()}'; box = ''
+        topics = [t.strip() for t in slides.DECKS[k][0].split('·')[1:]]
+        for i, v in enumerate(VV, 1):
+            if v['unit'].split('.')[0] != u: continue
+            n = int(v['unit'].partition('.')[2] or 1)
+            t = topics[0] if v['title'] == 'Sample video' and topics else v['title']
+            box += (f'<div><a href="../noidung/slides/?d={k}#{n}" target=_blank rel=noopener><img src="../noidung/slides/{k}/{n}.webp" alt="Poster {E(v["unit"])}" loading=lazy></a>'
+                    f'<b>{E(v["unit"])} · {E(t)}</b>{slide_link(slug, v)} <a class=vd href="{E(v["url"])}" target=_blank rel=noopener>▶ Sample video</a> <a class=vd href="#v{i}">📄 Script</a></div>')
+        out, c = re.subn(rf'(<td class=h2 colspan=4 id="{u.lower()}">.*?</tr>)', lambda m: m[1] + f'<tr><td colspan=4><div class=pv>{box}</div></td></tr>', out, count=1)
+        if not c: raise SystemExit(f'{slug}: không thấy tiêu đề phần {u}')
+    return out.replace('</style>', TOPCSS + '</style>', 1)
 
 
 def level_days(slug, pre):
