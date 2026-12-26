@@ -50,8 +50,8 @@
   function mount(root, EP, u, p) {
 css();
     root.textContent = '';
-    var box = el('div', { class: 'lc lcc' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = '', G = {}, me = '', admin = u === 'Tổng', dirty = {}, dang = false, tin = '', loi = '';
-    var rieng = u !== 'Tổng' && window.PKVP && PKVP.toi;   /* tài khoản riêng: chỉ chọn ca của mình */
+    var box = el('div', { class: 'lc lcc' }), dlg = el('dialog', { class: 'lc-d' }), S = null, W = '', G = {}, me = '', ql = window.PKVP ? PKVP.tong(u) : u === 'Tổng', admin = ql, dirty = {}, dang = false, tin = '', loi = '';
+    var rieng = !ql && window.PKVP && PKVP.toi;   /* tài khoản riêng: chỉ chọn ca của mình */
     try { me = localStorage.getItem('pk_chonca_ten') || ''; } catch (e) {}
     root.append(box, dlg); box.append(el('p', { class: 'lc-note' }, ['Đang tải lịch chọn ca…']));
     function post(o) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p }, o)) }).then(function (r) { return r.json(); }); }
@@ -87,7 +87,7 @@ css();
       box.append(el('div', { class: 'cc-st' }, S.ten.map(function (n) { var x = S.c[n] && S.c[n].x; return el('span', { class: x ? 'ok' : '', style: col(n) }, [(x ? '✓ ' : '… ') + show(n)]); }).concat([el('b', {}, ['Đã xong ' + xong + '/' + S.ten.length])])));
       if (S.chot) box.append(el('div', { class: 'cc-ok' }, ['🔒 Lịch tuần này đã chốt lúc ' + S.chot.slice(11) + ' ngày ' + dm(S.chot.slice(0, 10)) + '. Ca bên dưới là lịch chính thức.']), lichTa(S.ta));
       else {
-        var s = el('select', { id: 'cc-ai', onchange: function () { if (s.value === '*') { vaoAdmin(); return; } if (u !== 'Tổng') admin = false; me = s.value; try { localStorage.setItem('pk_chonca_ten', me); } catch (e) {} paint(); } }, [el('option', { value: '' }, ['Chọn tên của bạn'])].concat(S.ten.map(function (n) { return el('option', { value: n }, [show(n)]); }), [el('option', { value: '*' }, ['🔒 Admin, sửa tất cả'])]));
+        var s = el('select', { id: 'cc-ai', onchange: function () { if (s.value === '*') { vaoAdmin(); return; } if (!ql) admin = false; me = s.value; try { localStorage.setItem('pk_chonca_ten', me); } catch (e) {} paint(); } }, [el('option', { value: '' }, ['Chọn tên của bạn'])].concat(S.ten.map(function (n) { return el('option', { value: n }, [show(n)]); }), [el('option', { value: '*' }, ['🔒 Admin, sửa tất cả'])]));
         s.value = admin ? '*' : me; if (rieng && PKVP.ta()) { s.value = me; s.disabled = true; }
         box.append(el('div', { class: 'cc-me' }, [el('label', { for: 'cc-ai' }, ['Bạn là']), s, admin ? 'Bấm vào hàng của ai cũng sửa được.' : me ? 'Bấm vào hàng có viền để chọn ca.' : 'Chọn tên trước, rồi bấm vào hàng của mình.', tin ? el('i', { role: 'status' }, [tin]) : null]));
       }
@@ -140,13 +140,13 @@ css();
       paint(); open([el('h2', {}, ['Admin sửa lịch']), el('p', {}, ['Nhập mật khẩu tài khoản Tổng để sửa ca của mọi người.']), f]);
     }
     function khungAdmin(xong) {
-      var i = el('input', { type: 'password', placeholder: 'Mật khẩu Tổng', 'aria-label': 'Mật khẩu Tổng', autocomplete: 'off' }), err = el('p', { class: 'lc-err', role: 'alert' }), chua = S.ten.filter(function (n) { return !S.c[n]; }), ok = btn(S.chot ? '🔓 Mở lại để sửa' : '🔒 Chốt lịch', null, 'on', { type: 'submit' });
+      var i = el('input', { type: 'password', placeholder: 'Mật khẩu Tổng', 'aria-label': 'Mật khẩu Tổng', autocomplete: 'off' }), err = el('p', { class: 'lc-err', role: 'alert' }), chua = S.ten.filter(function (n) { return !S.c[n]; }), mien = ql && u !== 'Tổng', ok = btn(S.chot ? '🔓 Mở lại để sửa' : '🔒 Chốt lịch', null, 'on', { type: 'submit' });
       return el('div', { class: 'cc-ad' }, [S.chot ? 'Cần đổi lịch đã chốt thì mở lại, sửa xong chốt lần nữa, lịch TA cũng tự cập nhật.' : 'Chốt xong, ca được ghi vào file lịch văn phòng và nhân viên không sửa được nữa. TA cho các buổi test, phụ đạo trong tuần cũng tự chia luôn.' + (chua.length ? ' Chưa chọn: ' + chua.map(show).join(', ') + ', giữ nguyên lịch đang có trong file.' : '') + (S.mail ? ' Đã gửi mail báo lúc ' + S.mail.slice(11) + ' ngày ' + dm(S.mail.slice(0, 10)) + '.' : ''),
         el('form', { onsubmit: function (e) {
-          e.preventDefault(); if (Object.keys(dirty).length || dang) { err.textContent = 'Đợi lưu xong rồi bấm lại nhé.'; return; } if (!i.value.trim()) { err.textContent = 'Nhập mật khẩu Tổng.'; return; }
+          e.preventDefault(); if (Object.keys(dirty).length || dang) { err.textContent = 'Đợi lưu xong rồi bấm lại nhé.'; return; } if (!mien && !i.value.trim()) { err.textContent = 'Nhập mật khẩu Tổng.'; return; }
           ok.disabled = true; ok.textContent = 'Đang ghi…'; err.textContent = '';
           post({ type: 'vc_chot', tuan: W, mk: i.value.trim(), mo: S.chot ? 1 : 0 }).then(function (j) { if (!j.ok) { ok.disabled = false; ok.textContent = 'Thử lại'; err.textContent = j.error; return; } tin = ''; take(j); var b = box.querySelector('.cc-ta'); if (b) b.scrollIntoView({ block: 'center' }); }).catch(function () { err.textContent = 'Mất kết nối, chưa biết đã ghi hay chưa. Tải lại trang để xem.'; });
-        } }, [i, ok]), err]);
+        } }, mien ? [ok] : [i, ok]), err]);
     }
     load();
     return { reload: function () { if (!Object.keys(dirty).length) load(W); } };

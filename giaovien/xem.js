@@ -1,5 +1,5 @@
 /* Xem màn hình giáo viên từ Dashboard (mục 👩‍🏫 Giáo viên, tong/dash.js): chỉ xem, không cần mật khẩu của giáo viên.
-   Chỉ chạy khi trang nằm trong khung tên "pk-xem|<tên giáo viên>" của Dashboard và tab đó đang đăng nhập tài khoản Tổng.
+   Chỉ chạy khi trang nằm trong khung tên "pk-xem|<tên giáo viên>" của Dashboard và tab đó đang đăng nhập tài khoản Tổng hoặc tài khoản quản lý riêng.
    - Mọi lệnh gửi Apps Script đổi thành { gv: 'Tổng', pw: mật khẩu Tổng, xem: tên giáo viên }; máy chủ kiểm quyền Tổng rồi trả dữ liệu của giáo viên (xemMo_).
    - Lệnh ghi (lưu phiếu, bấm Done, đổi ảnh…) bị chặn ở đây và cả ở máy chủ.
    - sessionStorage, localStorage trong khung là bản tạm: không đụng tới phiên Dashboard.
@@ -8,7 +8,7 @@
   var m = /^pk-xem\|(.+)$/.exec(window.name || ''), of = null;
   if (!m || window.parent === window) return;
   try { if (window.parent.location.origin !== location.origin) return; of = JSON.parse(sessionStorage.getItem('pk-office')); } catch (e) {}
-  if (!of || of.u !== 'Tổng') return;
+  if (!of || of.u !== 'Tổng' && of.nhom !== 'ad') return;
   var gv = m[1], DOC = ['mt', 'login', 'results', 'vdnam', 'alerts', 'vd', 'pd', 'bc', 'pnx_load', 'bv_ds', 'bv_anh', 'ot'];   /* giống XEM_DOC trong Apps Script */
   window.PK_XEM = gv;
 

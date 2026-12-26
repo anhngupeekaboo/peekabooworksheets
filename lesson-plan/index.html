@@ -1,7 +1,7 @@
 <!doctype html><html lang="vi" data-lpk><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><script>/* địa chỉ riêng: /peekaboolessonplan/ (trang đó nạp lại chính file này). Tài khoản Giáo viên, Văn phòng không xem trang danh sách này: về trang chủ của mình. */
 if (window === window.top) (function () {
   var o = null, t = null; try { o = JSON.parse(sessionStorage.getItem('pk-office')); t = sessionStorage.getItem('pk-portal'); } catch (e) {}
-  if (o ? o.u !== 'Tổng' : t) location.replace(o ? '/peekaboooffice/' : '/peekabooteacher/');
+  if (o ? o.u !== 'Tổng' && o.nhom !== 'ad' : t) location.replace(o ? '/peekaboooffice/' : '/peekabooteacher/');
   else if (/^\/peekabooworksheets\//.test(location.pathname)) location.replace('/peekaboolessonplan/' + location.search + location.hash);
 })();</script><script src="../assign/gate.js?v=2"></script><title>Teaching Map · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
 <style>body{margin:0;background:#FFF9DB;color:#22264A;font:700 18px/1.5 Nunito,system-ui,sans-serif;text-align:center;padding:18vh 16px 0}img{width:150px;height:auto}button{margin-top:14px;font:inherit;border:0;border-radius:99px;padding:11px 26px;min-height:44px;background:#33479C;color:#fff;cursor:pointer}</style></head><body>
