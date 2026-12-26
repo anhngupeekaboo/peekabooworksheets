@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
-import inprint
+import inprint, charts, extra
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,8 +16,10 @@ PC.rounds = lambda V: [V]   # Matching: một bài đủ 10–20 từ
 _gap = PC.gap_html
 PC.gap_html = lambda *a: _gap(*a).replace('chỗ trống', 'gap')
 import glob, importlib
-UNITS = [importlib.import_module(os.path.basename(f)[:-3]) for f in sorted(glob.glob(os.path.join(HERE, "data_u*.py")), key=lambda f: int(re.search(r"\d+", os.path.basename(f))[0]))]
+UNITS = [importlib.import_module(os.path.basename(f)[:-3]) for f in sorted(glob.glob(os.path.join(HERE, "data_u*.py")), key=lambda f: (int(re.search(r"\d+", os.path.basename(f))[0]), f))]
 DAYS = [dict(d, unit=u.UNIT) for u in UNITS for d in u.DAYS]
+assert [d['day'] for d in DAYS] == list(range(1, len(DAYS) + 1)), 'thiếu hoặc lặp Day'
+LEFT = extra.fill(DAYS)   # số bài luyện chưa giao
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
@@ -28,7 +30,10 @@ folder = lambda d, part: f'ielts-45-day{d["day"]}' + ('' if part == 'cls' else '
 HUE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac']
 
 def chart(c):
-    D = c['data']; alt = c['title'] + ': ' + ', '.join(f'{n} {v}%' for n, v, _ in D)
+    if c['kind'] == 'multi': return ''.join(chart(x) for x in c['charts'])
+    x = charts.extra(c)
+    if x: return f'<div class="cht"><h3>{e(c["title"])}</h3>{x}</div>'
+    D = c['data']; u = c.get('unit', '%'); alt = c['title'] + ': ' + ', '.join(f'{n} {v}{u}' for n, v, _ in D)
     if c['kind'] == 'pie':
         C, R, a, seg, leg = 160, 152, -90.0, '', ''
         for (n, v, ic), h in zip(D, HUE):
@@ -41,7 +46,7 @@ def chart(c):
         body = f'<div class="pie"><svg viewBox="0 0 320 320" role="img" aria-label="{e(alt)}">{seg}</svg><ul>{leg}</ul></div>'
     else:
         mx = max(v for _, v, _ in D)
-        body = f'<div class="bars" role="img" aria-label="{e(alt)}">' + ''.join(f'<span>{ic} {e(n)}</span><div title="{e(n)}: {v}%"><i style="width:{v/mx*86:.1f}%"></i><b>{v}%</b></div>' for n, v, ic in D) + '</div>'
+        body = f'<div class="bars" role="img" aria-label="{e(alt)}">' + ''.join(f'<span>{ic} {e(n)}</span><div title="{e(n)}: {v}{u}"><i style="width:{v/mx*86:.1f}%"></i><b>{v}{u}</b></div>' for n, v, ic in D) + '</div>'
     return f'<div class="cht"><h3>{e(c["title"])}</h3>{body}</div>'
 
 # ------------------------------------------------------------ các khối trong một trang
@@ -166,6 +171,7 @@ def inputs(t, ans):
         b = ''.join(f'<button type="button" data-v="{v}">{v}</button>' for v in ('TRUE', 'FALSE', 'NOT GIVEN'))
         return f'<div class="tf"><input class="gap" data-a="{e(ans[int(m[1]) - 1][0])}" type="text" readonly tabindex="-1" aria-label="Question {m[1]}">{b}</div>'
     t = re.sub(r'\{(\d+):tf\}', tfng, t)
+    t = re.sub(r'\{(\d+):abc\}', lambda m: '<div class="tf">' + f'<input class="gap" data-a="{e(ans[int(m[1]) - 1][0])}" type="text" readonly tabindex="-1" aria-label="Question {m[1]}">' + ''.join(f'<button type="button" data-v="{v}">{v}</button>' for v in 'ABC') + '</div>', t)
     t = re.sub(r'\{(\d+):no\}', r'<button class="no" type="button" data-q="\1" aria-label="Show where answer \1 is">\1</button>', t)
     return re.sub(r'\{(\d+)\}', f, t)
 
@@ -249,7 +255,7 @@ def page(d, part, n, x, items, body, js, sub):
     nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=4">
+<link rel="stylesheet" href="../assets/i45.css?v=5">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
@@ -293,7 +299,7 @@ def hub(d, part, items, subs):
     base = folder(d, 'cls'); sw = f'<nav class="dsw" aria-label="Day {dn}"><a href="../{base}/"{"" if home else " aria-current=page"}>In class</a><a href="../{base}-ve-nha/"{" aria-current=page" if home else ""}>Homework</a></nav>'
     assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
     return HEAD.format(t=f'IELTS 4.0–5.5 · Day {dn}{" · Homework" if home else ""} · {e(d["title"])}', a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
-<link rel="stylesheet" href="assets/i45.css?v=4">
+<link rel="stylesheet" href="assets/i45.css?v=5">
 </head>
 <body class="ws day">
 <header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>
@@ -308,7 +314,7 @@ def hub(d, part, items, subs):
 
 # ------------------------------------------------------------ audio
 F, M = 'en-GB-SoniaNeural', 'en-GB-RyanNeural'
-VOICE = {'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural'}
+VOICE = {'Woman': F, 'Man': M, 'Teacher': F, 'Student': 'en-GB-LibbyNeural', 'Captain': F, 'Ada': F, 'Announcer': 'en-GB-ThomasNeural', 'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural'}
 
 def lines_audio(jobs, joins, out, name, lines, gap):
     tmp = os.path.join('/tmp/i45_tts', out.replace(ROOT + '/', '').replace('/', '_')); os.makedirs(tmp, exist_ok=True); ps = []
@@ -326,7 +332,7 @@ def prints(d, part, items):   # trang in A4: chọn phần, kiểu, màu, xem tr
     name = f'Day {d["day"]}' + ('' if part == 'cls' else ' · Homework')
     rad = lambda n, v, t: f'<label><input type="radio" name="{n}" value="{v}"><span>{t}</span></label>'
     ps = ''.join(f'<label title="{e(info(x)[1])}"><input type="checkbox" name="p" value="{i}" checked><span>{i}</span></label>' for i, x in enumerate(items, 1))
-    return HEAD.format(t=f'Print · {name} · IELTS 4.0–5.5', a='../') + f'''<link rel="stylesheet" href="../assets/in45.css?v=1">
+    return HEAD.format(t=f'Print · {name} · IELTS 4.0–5.5', a='../') + f'''<link rel="stylesheet" href="../assets/in45.css?v=2">
 </head>
 <body class="inp">
 <form class="ipb" onsubmit="return false"><a href="../">← {e(name)}</a>

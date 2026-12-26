@@ -1,6 +1,6 @@
 """Bản in của một Day: dựng các khối nội dung nhẹ mực cho in45.js xếp vào trang A4.
 part_html(d, 'cls'|'hw') -> html các <section class="ip">, mỗi khối .b không bị cắt ngang; .w = trải hết chiều ngang."""
-import html, math, random, re
+import html, math, random, re, charts
 e = lambda s: re.sub(r'&lt;(/?[bu])&gt;', r'<\1>', html.escape(str(s), quote=False))
 bold = lambda s: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', e(s))
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
@@ -9,7 +9,10 @@ rule = lambda n: '<div class="rl"></div>' * n
 B = lambda h, c='': f'<div class="b {c}">{h}</div>'
 
 def chart(c):
-    D = c['data']; HUE = ['#8ab8ee', '#f8b493', '#8fdcc6', '#f8d583', '#f6bbd4']
+    if c['kind'] == 'multi': return ''.join(chart(x) for x in c['charts'])
+    x = charts.extra(c, True)
+    if x: return f'<div class="ch"><b>{e(c["title"])}</b>{x}</div>'
+    D = c['data']; un = c.get('unit', '%'); HUE = ['#8ab8ee', '#f8b493', '#8fdcc6', '#f8d583', '#f6bbd4']
     if c['kind'] == 'pie':
         C, R, a, s = 100, 78, -90.0, ''
         for (n, v, _), h in zip(D, HUE):
@@ -17,7 +20,7 @@ def chart(c):
             s += f'<path d="M{C} {C}L{p[0]:.1f} {p[1]:.1f}A{R} {R} 0 {int(v > 50)} 1 {p[2]:.1f} {p[3]:.1f}Z" fill="{h}" class="hu"/><text x="{C+R*.6*math.cos(m):.0f}" y="{C+R*.6*math.sin(m)+5:.0f}" text-anchor="middle" font-size="14">{v}%</text>'; a = b
         g = f'<div class="pi"><svg viewBox="20 20 160 160">{s}</svg><ul>' + ''.join(f'<li><i style="background:{h}" class="hu"></i>{e(n)}: {v}%</li>' for (n, v, _), h in zip(D, HUE)) + '</ul></div>'
     else:
-        mx = max(v for _, v, _ in D); g = '<div class="ba">' + ''.join(f'<span>{e(n)}</span><div><i style="width:{v/mx*80:.0f}%" class="hu"></i>{v}%</div>' for n, v, _ in D) + '</div>'
+        mx = max(v for _, v, _ in D); g = '<div class="ba">' + ''.join(f'<span>{e(n)}</span><div><i style="width:{v/mx*80:.0f}%" class="hu"></i>{v}{un}</div>' for n, v, _ in D) + '</div>'
     return f'<div class="ch"><b>{e(c["title"])}</b>{g}</div>'
 
 def qs(Q, key, long=False):
@@ -42,7 +45,7 @@ note = lambda t: B(e(t), 'nt')
 tf = '<span class="tf"><span>TRUE</span><span>FALSE</span><span>NOT GIVEN</span></span>'
 def ins(t, n0=1):
     t = re.sub(r'<button[^>]*>.*?</button>', '', t)
-    t = re.sub(r'\{(\d+):tf\}', tf, t); t = re.sub(r'\{(\d+):no\}', r'<b class="n">\1</b> ', t)
+    t = re.sub(r'\{(\d+):abc\}', '<span class="tf"><span>A</span><span>B</span><span>C</span></span>', t); t = re.sub(r'\{(\d+):tf\}', tf, t); t = re.sub(r'\{(\d+):no\}', r'<b class="n">\1</b> ', t)
     return re.sub(r'\{(\d+)\}', lambda m: f'<b class="n">{m[1]}</b>{line(20)}', t)
 def paras(t): return ''.join(B(p, 'ps') for p in re.findall(r'<p[^>]*>.*?</p>', t, re.S)) or B(t)
 
