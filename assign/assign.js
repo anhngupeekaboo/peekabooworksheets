@@ -297,7 +297,7 @@
     var rec = i >= 0 ? L[i] : { k: k, r: A.root, c: A.c || '', first: Date.now() };
     if (params.get('b') || params.get('giao') || !rec.href) rec.href = location.href;
     if (norm(location.href) === A.root || !rec.t) rec.t = (A.t || pageTitle()).replace(/\s*·\s*Peekaboo\s*$/i, '');
-    rec.n = lessons().length; rec.at = Date.now();
+    rec.n = lessons().length; rec.at = Date.now(); if (A.list && A.list.length || !rec.l) rec.l = lessons().map(function (l) { return l.p; });   /* assign/qua.js: biết khi nào đã làm hết */
     if (i >= 0) L.splice(i, 1);
     L.unshift(rec); put(LS, 'pka-my', L.slice(0, 60));
   }
@@ -510,13 +510,13 @@
   }
   /* 🍓 món ăn cho Boo: assign/mon-boo.js (vao-web.js cũng nạp) */
   var monP = null;
-  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=1' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
+  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=2' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
   /* 🐻 Boo của bé chạy trên trang bài tập (assign/boo-chay.js); trang chủ, Góc tự học, Cambridge thì vao-web.js nạp */
   function booChay() {
     if (window.SK || LP || isTeacher() || window !== window.top || !(A || hocSinh())) return;
     var con = location.pathname.slice(new URL(BASE + '../', location.href).pathname.length); if (/^(index\.html)?$|^(goc-tu-hoc|cambridge)\//.test(con) || /^\/peekaboocambridge\//.test(location.pathname)) return;
     window.PKBAI = 1;
-    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=1' })); }).catch(function () {});
+    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=2' })); }).catch(function () {});
   }
   function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=2' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
   function remind(score, total, label, parts) {
@@ -527,11 +527,11 @@
       var old = document.querySelector('.pka-rem'); if (old) old.remove();
       var c = el('div', { class: 'pka-rem', role: 'status' });
       c.innerHTML = '<button type="button" class="pka-rx" aria-label="Đóng">×</button><div class="pka-rh"><img src="' + BOO + (score >= total ? '14' : '13') + '.png" alt="Boo"><b>' +
-        (score >= total ? 'Excellent! ' : 'Good job! ') + '⭐ ' + score + '/' + total + '</b></div>';
+        (score >= total ? 'Excellent! ' : score / total >= .8 ? 'Good job! ' : 'Nice try! ') + '⭐ ' + score + '/' + total + '</b></div>';
       if (student && (A || hocSinh())) monSan().then(function () {   /* bài tập trên web học sinh cũng được một món */
         var M = PKMon, d = M.diem(score, total), r = M.cong(student.nick || student.given || student.name, [[location.pathname + location.hash, score, total]]), x = el('div', { style: 'display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF9DE;border-radius:14px;padding:7px 12px;margin:8px 0;text-align:left;font:700 15px/1.3 Nunito,sans-serif;color:#1F2D6E' });
         var t = el('span', { lang: 'en' }); t.style.cssText = 'color:#C2410C;font-weight:800;font-size:18px'; t.textContent = r.them ? '+' + M.chu(r.them, d) : 'Yummy!';
-        x.appendChild(M.hinh(d)); x.appendChild(t); x.firstChild.style.cssText = 'width:44px;height:44px'; var bo = M.boo(r.co); bo.style.cssText = 'width:' + (bo.classList.contains('hai') ? 156 : 80) + 'px;height:80px;margin:-4px 0'; x.appendChild(bo); c.querySelector('.pka-rh').after(x); var mua = M.mua(r.co); mua.style.cssText = 'margin:14px 0 0'; x.before(mua); M.roi([d]); M.noi([score >= total ? 'excellent' : 'good-job', 'mon-' + d]);
+        x.appendChild(M.hinh(d)); x.appendChild(t); x.firstChild.style.cssText = 'width:44px;height:44px'; var bo = M.boo(r.co); bo.style.cssText = 'width:' + (bo.classList.contains('hai') ? 156 : 80) + 'px;height:80px;margin:-4px 0'; x.appendChild(bo); c.querySelector('.pka-rh').after(x); var mua = M.mua(r.co); mua.style.cssText = 'margin:14px 0 0'; x.before(mua); M.roi([d]); M.noi([score >= total ? 'excellent' : score / total >= .8 ? 'good-job' : 'noi/w2', 'mon-' + d]);   /* noi/w2: "Almost! You can do it!" */
       }).catch(function () {});
       c.appendChild(shareBox());
       c.querySelector('.pka-rx').onclick = function () { c.remove(); if (window.PKMon) PKMon.im(); };
@@ -792,7 +792,7 @@
   /* ô viết bài: nút "Gửi bài cho giáo viên" và bài đã chữa (viet.js) */
   function viet() {
     window.PKA = { A: A, ep: A.u, ten: function (f) { ensureName(function () { f(student); }); }, bai: function () { return A.t || pageTitle(); }, url: cleanUrl,
-      xong: function () { markDone(); send({ id: newId(), label: 'Đã gửi bài viết', first: '', latest: '', total: '' }, true); } };
+      xong: function () { markDone(); send({ id: newId(), label: 'Đã gửi bài viết', first: '', latest: '', total: '' }, true); document.dispatchEvent(new CustomEvent('pk:xong')); } };
     var s = document.createElement('script'); s.src = BASE + 'viet.js?v=1'; document.head.appendChild(s);
   }
 
@@ -886,6 +886,22 @@
   window.PKA_HIST = function () { return histText(); };
   /* mốc bắt đầu làm: lúc mở bài, hoặc lúc nộp bài trước đó. Gửi kèm số giây của lần làm đầu và kết quả từng lần cho cách tính vinh danh (assign/apps-script.gs: bucNgo_) */
   var mocLam = Date.now(); window.addEventListener('hashchange', function () { mocLam = Date.now(); });
+  /* cả trang đã làm xong chưa. Bài SK và Thi thử: xong khi có điểm cuối. Trang nhiều phần (mỗi phần một thanh .sbar): xong khi phần nào cũng đã nộp ít nhất một lần, nhớ trên máy để bé làm hai buổi vẫn tính */
+  function xongTrang(stage, elKey, fromDom) {
+    if (stage === 'final' || stage === 'exam') return true; if (window.SK) return false;
+    var B = document.querySelectorAll('.sbar'), i = -1; if (fromDom || !elKey || B.length < 2) return true;
+    Array.prototype.forEach.call(B, function (b, j) { for (var n = b; n; n = n.parentElement) if (n.__pkaKey === elKey) { i = j; break; } }); if (i < 0) return false;
+    var all = get(LS, 'pka-phan') || {}, k = norm(location.href), m = all[k] || {}; m[i] = Date.now(); delete all[k]; all[k] = m; Object.keys(all).slice(0, -60).forEach(function (x) { delete all[x]; }); put(LS, 'pka-phan', all);
+    return Object.keys(m).length >= B.length;
+  }
+  /* trang chỉ để xem (thẻ từ, bài mẫu, phiếu in): không có gì để nộp, nên mở xem 15 giây là xong. Ghi pka-ko để assign/qua.js không chờ điểm của trang này */
+  function trangXem() {
+    if (!A || window.SK || hubMode() || EXAM_HUB.test(location.pathname)) return; var t = 0, k = norm(location.href);
+    var h = setInterval(function () {
+      if (document.hidden) return; if (lastRes || document.querySelector('.sbar,.vt,textarea') || [].some.call(document.querySelectorAll('button'), function (b) { return /nộp|gửi bài|check|kiểm tra|chấm|submit/i.test(b.textContent); })) return clearInterval(h);
+      if (++t < 15) return; clearInterval(h); var m = get(LS, 'pka-ko') || {}; m[k] = 1; put(LS, 'pka-ko', m); markDone();
+    }, 1000);
+  }
   function report(label, stage, score, total, fromDom, elKey, parts) {
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
@@ -907,8 +923,9 @@
     if (!st.lan) st.lan = [score]; if (st.tg == null) st.tg = Math.round((Date.now() - mocLam) / 1000); if (stage !== 'final') mocLam = Date.now();
     if (h) { if (h.tg == null) { h.tg = h.tries.length > 1 ? 86400 : st.tg; var all = get(LS, histKey()) || {}; all[norm(location.href)] = h; put(LS, histKey(), all); } st.tg = h.tg; st.lan = h.tries.slice(); }
     if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
-    if (stage === 'final' || stage === 'exam') markDone();
+    var du = xongTrang(stage, elKey, fromDom); if (du) markDone();
     if (A) ensureName(function () { send(st); }); else send(st);
+    if (du) { put(LS, 'pk-noi-cho', Date.now()); if (stage !== 'first' || score === total) document.dispatchEvent(new CustomEvent('pk:xong')); }   /* assign/boo-noi.js đố 3 câu, assign/qua.js xem có lượt mở quà */
   }
 
   document.addEventListener('pk:score', function (e) {
@@ -1287,7 +1304,7 @@
       if (!nameOk()) askName(named);
       else fillName();
       if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=4'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
-      watch();
+      watch(); trangXem();
       flush();
       hidePrint();
       viet();
@@ -1301,7 +1318,7 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=2'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=3'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;

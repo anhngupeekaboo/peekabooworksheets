@@ -411,7 +411,7 @@ var NK_VIEC = { login: 'Đăng nhập', photo: 'Đổi ảnh', pw_change: 'Đổ
   lop_end: 'Kết khoá lớp', lop_up: 'Mở khoá mới', phieu_luu: 'Lưu phiếu kết khoá', assign: 'Giao bài', dd_save: 'Điểm danh', ot_luu: 'Lưu nhóm ôn thi', ot_xoa: 'Xoá nhóm ôn thi', ec_luu: 'Lưu buổi English Club', ec_xoa: 'Xoá buổi English Club',
   pd_ghi: 'Ghi nội dung phụ đạo', pd_xep: 'Xếp lịch phụ đạo', pd_ten: 'Xác nhận tên phụ đạo', pd_hoc: 'Điểm danh phụ đạo', pnx_save: 'Viết phiếu nhận xét', pnx_done: 'Báo xong phiếu nhận xét', pnx_confirm: 'Xác nhận phiếu nhận xét', pnx_in: 'Đánh dấu đã in phiếu', pnx_nhac: 'Nhắc giáo viên nộp phiếu', pnx_xin: 'Gửi lý do nộp trễ', pnx_duyet: 'Trả lời xin gia hạn',
   bv_luu: 'Chữa bài viết', pt_cham: 'Chấm Placement Test', mt_luu: 'Nhập điểm Mock Test', mt_nhan: 'Nhận điểm Mock Test', vid_save: 'Ghi video trả bài', vid_del: 'Xoá video trả bài', vd_luu: 'Lưu vinh danh', vd_xoa: 'Xoá vinh danh', vd_chup: 'Chụp ảnh vinh danh',
-  gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
+  gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', qua_phat: 'Phát quà', qua_kho: 'Sửa kho quà', qua_cho: 'Cho bé lượt quay quà', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
 /* web lưu liên tục trong lúc gõ: cùng người, cùng việc, cùng chi tiết thì 30 phút ghi một dòng */
 var NK_GOP = ['login', 'pnx_save', 'phieu_luu', 'pd_ghi', 'bv_luu', 'mt_luu', 'dd_save', 'pt_cham', 'nt_luu'];
 /* gọi trước xemMo_: ai = người đang giữ mật khẩu thật */
@@ -430,6 +430,9 @@ function nkChi_(d, o) {
   if (t === 'bt_nhac' || t === 'bt_them') return [c(d.id)];
   if (t === 'tk_luu') return d.id ? [tkRows_().filter(function (r) { return r[TK.id] === String(d.id); }).map(function (r) { return r[TK.ten]; })[0], d.khoa != null ? (+d.khoa ? 'Khoá' : 'Mở lại') : d.mk ? 'Đặt lại mật khẩu' : 'Đổi nhóm quyền'] : ['Tạo cho ' + c(d.ten)];
   if (t === 'khoa_muc') return [c(d.lop), d.muc ? 'Đã múc' : 'Bỏ dấu'];
+  if (t === 'qua_kho') return [c(d.mon), 'còn ' + c(d.con)];
+  if (t === 'qua_phat') return [(Array.isArray(d.ds) ? d.ds : []).slice(0, 5).map(function (x) { return c(x && (x.nick || x.ten)); }).join(', '), +d.st < 0 ? 'Huỷ lượt' : +d.st ? 'Đã phát' : 'Bỏ dấu'];
+  if (t === 'qua_cho') return [(Array.isArray(d.be) ? d.be : []).slice(0, 5).map(function (x) { return c(x && (x[1] || x[0])); }).join(', '), c(d.lop)];
   if (t === 'tk_gv') return [c(d.gv2)];
   if (t === 'tk_chung') return [d.tong ? 'Tổng' : 'Văn phòng', +d.mo ? 'Mở' : 'Khoá'];
   if (t === 'nt_luu') return [d.id ? 'Sửa' : 'Thêm'];   /* không chép nội dung: ghi chú có thể là riêng */
@@ -1192,6 +1195,161 @@ function booNuoi_(d) {
   } finally { lock.releaseLock(); }
 }
 
+/* ===== 🎁 Quay quà (assign/qua.js trên trang học sinh, office/qua.js ở Văn phòng và Dashboard) =====
+   Kho: tab "🎁 Kho quà", mỗi món một dòng, cột File quà ghi các nhóm 1 đến 4. Lượt quay: tab "🎁 Lượt quay", mỗi lượt một dòng: Chờ quay → Chưa phát → Đã phát (hoặc Đã huỷ).
+   Bé có lượt khi: ws = làm hết bài được giao, bài nào lần đầu cũng từ 50% và lần cao nhất từ 90% (quà nhóm 1); vid = làm hết bài, lần đầu từ 50%, và cô đã ghi nhận video (nhóm 1, 2);
+   tuan = top 3 vinh danh tuần đã chốt (nhóm 2, 3); thang = vinh danh tháng đã chốt (nhóm 3, 4); hoặc văn phòng bấm Cho quay. Mỗi phần bài được giao một lượt, mỗi video tính cho một lượt.
+   Bốc quà trên máy chủ, trừ kho trong khoá nên hai bé không trúng trùng món cuối. Món hết không còn trong danh sách bốc; món còn ít thì khó trúng hơn (theo căn bậc hai số còn lại). */
+var QK_TAB = '🎁 Kho quà', QK_HEAD = ['Mã', 'Món quà', 'Đơn vị', 'File quà', 'Ban đầu', 'Đã trúng', 'Còn lại'], QK = { ma: 0, mon: 1, dv: 2, file: 3, dau: 4, trung: 5, con: 6 };
+var QL_TAB = '🎁 Lượt quay', QL_HEAD = ['Khoá (đừng sửa)', 'Có lượt lúc', 'Lớp', 'Họ tên', 'Nickname', 'Loại', 'Lý do', 'Tính từ', 'Mã quà', 'Món quà', 'Quay lúc', 'Trạng thái', 'Phát lúc', 'Người ghi', 'Mã video'];
+var QL = { khoa: 0, at: 1, lop: 2, ten: 3, nick: 4, loai: 5, ly: 6, tu: 7, ma: 8, mon: 9, quay: 10, st: 11, phat: 12, ng: 13, vid: 14 };
+var QUA_TU = '2026-12-27', QUA_FILE = { ws: '1', vid: '12', tuan: '23', thang: '34' }, QUA_TUANS = 8;   /* QUA_TU: bài làm xong từ ngày này mới có lượt */
+var QUA_KHO = 'tay,Cục tẩy,cục,1234,84|note,Giấy note,cái,1234,18|stnoel,Sticker Noel,tờ,134,47|capy,Sticker Capy lớn,tờ,134,16|sticker,Sticker,tờ,124,396|cottoc,Cột tóc,cái,124,17|dap,Đồ chơi đập đập,cái,24,13|kep,Set kẹp,bịch,234,48|got,Gọt bút chì,cái,234,13|butdb,Bút đặc biệt,cái,24,1|tuimu,Túi mù,túi,234,8|lego,Lego lắp ráp,hộp,234,9|rubic,Rubic,cái,23,20|thuoc,Thước tạo hình,cái,34,1|latdat,Con lật đật,cái,34,44|baby,Thẻ Labubu / Baby Three,thẻ,34,53|theden,Tranh đen,cái,34,19|mau,Màu vẽ,cái,34,22|zoo,Thẻ Zootopia,thẻ,34,28|treo,Đồ treo Noel,cái,34,2|ga,Gà chip chip,con,4,14|totuong,Tô tượng,cái,4,1|moc,Móc khoá bí ẩn,cái,4,1|buom,Bươm bướm,cái,4,1|dau,Dấu in,cái,4,1|rubic2,Rubic đặc biệt,cái,4,2|covua,Cờ vua mini,bộ,4,2|tranh,Tranh giấy,cái,4,1|matna,Mặt nạ,cái,4,20|spider,Set bút Spider,set,4,4|tocat,Tranh tô cát,cái,4,1|huyhieu,Huy hiệu,cái,4,23|butnoel,Bút bi Noel,cái,4,32|conquay,Con quay,cái,4,2|natra,Đồ chơi Natra,cái,4,1|ho,Hồ khô,cái,4,22|datset,Đất sét,cái,4,36|hoa,Bông hoa lò xo,cái,4,1|legodb,Lego đặc biệt,cái,4,1';
+function quaKho_() {
+  var sh = gyTab_(QK_TAB); if (sh) return ddRows_(sh, QK_HEAD);
+  pdKhoa_(function () { if (!gyTab_(QK_TAB)) ddAdd_(gyTab_(QK_TAB, QK_HEAD), QUA_KHO.split('|').map(function (x) { var a = x.split(','); return [a[0], a[1], a[2], a[3], a[4], '0', a[4]]; })); });
+  return ddRows_(gyTab_(QK_TAB), QK_HEAD);
+}
+function quaLuot_() { return ddRows_(gyTab_(QL_TAB), QL_HEAD); }
+function quaCua_(r, be) { return vnKey_(r[QL.ten]) + '|' + vnKey_(r[QL.nick]) === be.k; }
+/* bé trên trang học sinh: đúng tên và nickname trong lớp. Không trả họ tên đầy đủ về trang */
+function quaBe_(d) { var o = vwLop_(d.lop), b = vwBe_(o, d); return b ? { lop: o.lop, ten: b[0], goi: b[1], nick: b[2], k: vnKey_(b[0]) + '|' + vnKey_(b[2]), ds: o.ds } : null; }
+/* các dòng kết quả của một bài → { xong, f: lần đầu thấp nhất, b: lần cao nhất thấp nhất (0 đến 1, theo từng bài con), tu, den: ngày làm } */
+function quaCham_(rows, lam) {
+  var by = {}, o = { xong: false, f: 1, b: 1, tu: '9', den: '' };
+  rows.forEach(function (r) {
+    if (/^Đã làm 0\//.test(r[C.sec]) || !(r[C.date] instanceof Date)) return;
+    var T = +r[C.total], ng = ymd_(r[C.date]), at = +r[C.date]; o.xong = true; if (ng < o.tu) o.tu = ng; if (ng > o.den) o.den = ng;
+    if (!(T > 0) || r[C.last] === '') return;   /* bài viết, bài không chấm điểm: chỉ cần đã gửi */
+    var L = lam[String(r[C.id])], cu = String(r[C.sec]).match(/(?:Lần 1|Sửa \d+): \d+\/\d+/g), f = r[C.first] === '' ? +r[C.last] : +r[C.first];
+    var lan = (L ? L.lan : cu ? cu.map(function (x) { return +x.match(/: (\d+)/)[1]; }) : [f]).concat(f, +r[C.last]);
+    var ex = /Lần 1: /.test(r[C.sec]) && /\/bai-\d+\//.test(r[C.url]) ? '' : T + (String(r[C.url]).match(/#.*$/) || [''])[0] + '|' + String(r[C.sec]).replace(/ · (Lần|Sửa) .*$/, ''), q = by[ex] || (by[ex] = { at: Infinity, f: 0, b: 0 });
+    if (at < q.at) { q.at = at; q.f = lan[0] / T; } q.b = Math.max(q.b, Math.max.apply(null, lan) / T);
+  });
+  Object.keys(by).forEach(function (x) { o.f = Math.min(o.f, by[x].f); o.b = Math.min(o.b, by[x].b); }); return o;
+}
+function quaDong_(ss, be) {   /* các dòng kết quả gần đây của bé */
+  var out = [], now = +new Date(); if (!ss) return out;
+  for (var w = QUA_TUANS - 1; w >= 0; w--) {
+    var sh = ss.getSheetByName(weekTitle_(moiThu2_(new Date(now - w * 7 * 864e5)))); if (!sh) continue;
+    dataRows_(sh).forEach(function (r) { var n = vnKey_(r[C.name]); if (n === vnKey_(be.ten) || n === vnKey_(be.goi) && vnKey_(r[C.nick]) === vnKey_(be.nick) && sameClass_(r[C.cls], be.lop)) out.push(r); });
+  }
+  return out;
+}
+function quaDuong_(u) { return String(u || '').replace(/^https?:\/\/[^\/]+/, '').replace(/[?#].*$/, '').replace(/index\.html$/, '').toLowerCase(); }
+/* d.bai: các phần bài cô giao mà máy của bé đã làm xong: [{ r: địa chỉ, t: tên, l: [địa chỉ từng bài] }]; d.cam = 1: xem cả bài luyện thi được giao (tab Bài đã giao).
+   Trả về luot: lượt đang chờ quay, qua: các món đã trúng, kho: các món còn trong kho, bai: từng phần còn thiếu gì */
+function quaXem_(d) {
+  var be = quaBe_(d); if (!be) return { ok: false };
+  var L = quaLuot_().filter(function (r) { return quaCua_(r, be); }), co = {}, them = [], len = [], bai = [], vidDa = {};
+  L.forEach(function (r) { co[r[QL.khoa]] = r; if (r[QL.vid]) vidDa[r[QL.vid]] = 1; });
+  var vid = vidRows_().filter(function (r) { return +r[VD.v] > 0 && !vidDa[r[VD.id]] && (vnKey_(r[VD.ten]) === vnKey_(be.ten) || be.nick && vnKey_(r[VD.nick]) === vnKey_(be.nick) && sameClass_(r[VD.lop], be.lop) && vnKey_(r[VD.ten]) === vnKey_(be.goi)); });
+  var layVid = function (tu) { for (var i = 0; i < vid.length; i++) if (vid[i][VD.ngay] >= tu) return vid.splice(i, 1)[0][VD.id]; return ''; };
+  var moi = function (khoa, loai, ly, tu, v) { if (co[khoa]) return; var r = [khoa, pdLuc_(), be.lop, be.ten, be.nick, loai, ly, tu, '', '', '', 'Chờ quay', '', '', v || '']; co[khoa] = r; them.push(r); };
+  /* vinh danh: bảng đã chốt chỉ có nickname và lớp, nên trong lớp phải chỉ có một bé mang tên đó */
+  var goi = vnKey_(be.nick || be.goi), mot = be.ds.filter(function (x) { return vnKey_(x[2] || x[1]) === goi; }).length === 1, kho = PropertiesService.getScriptProperties();
+  var coTen = function (ds, n) { return mot && (ds || []).slice(0, n).some(function (x) { return vnKey_(x[0]) === goi && sameClass_(x[1], be.lop); }); };
+  try { var t = JSON.parse(kho.getProperty('BUC_TCHOT') || 'null'); if (t && t.den >= QUA_TU && coTen(t.ds, 3)) moi('tuan|' + t.den, 'tuan', 'Top 3 vinh danh tuần tới ' + ddmm_(t.den), t.tu); } catch (e) { console.error(e); }
+  try { var T = JSON.parse(kho.getProperty('BUC_THANG') || '{}'); Object.keys(T).forEach(function (m) { if (m >= QUA_TU.slice(0, 7) && coTen(T[m], 5)) moi('thang|' + m, 'thang', 'Vinh danh tháng ' + +m.slice(5) + '/' + m.slice(0, 4), m + '-01'); }); } catch (e) { console.error(e); }
+  /* một phần bài: P = [{ xong, f, b, tu, den }…] theo thứ tự từng bài */
+  var lam = null, lay = function () { return lam || (lam = tgMap_()); };
+  var xet = function (khoa, ten, P, r) {
+    var so = function (f) { return P.map(function (p, i) { return f(p) ? i : -1; }).filter(function (i) { return i >= 0; }); }, chua = so(function (p) { return !p.xong; });
+    var o = { r: r, t: ten, n: P.length, chua: chua, con: so(function (p) { return p.xong && p.b < 0.9 - 1e-9; }), hong: so(function (p) { return p.xong && p.f < 0.5 - 1e-9; }) };
+    if (co[khoa]) { o.co = co[khoa][QL.st] === 'Chờ quay' ? 1 : 2; bai.push(o); return; }
+    var den = P.reduce(function (a, p) { return p.den > a ? p.den : a; }, ''), tu = P.reduce(function (a, p) { return p.tu < a ? p.tu : a; }, '9');
+    if (!chua.length && den < QUA_TU) return;   /* làm xong trước khi có trò này */
+    if (!chua.length && !o.hong.length) { var v = layVid(tu); if (v || !o.con.length) { moi(khoa, v ? 'vid' : 'ws', ten, tu, v); o.co = 1; } }
+    bai.push(o);
+  };
+  var sach = function (p) { p = String(p || ''); return /^\/peekabooworksheets\/[\w\-\/.%]{1,200}$/.test(p) && !isExam_(SITE_URL.replace(/\/peekabooworksheets\/$/, '') + p) ? quaDuong_(p) : ''; };
+  var B = (Array.isArray(d.bai) ? d.bai : []).slice(0, 12).map(function (x) { return { r: sach(x && x.r), t: clean_(x && x.t, 90), l: (Array.isArray(x && x.l) ? x.l : []).slice(0, 40).map(sach) }; }).filter(function (x) { return x.r && x.l.length && x.l.every(Boolean); });
+  if (B.length) {
+    var D = B.every(function (x) { return co['bai|' + x.r]; }) ? [] : quaDong_(SpreadsheetApp.getActiveSpreadsheet(), be).filter(function (r) { return !isExam_(r[C.url]) && String(r[C.gv]).trim(); });
+    B.forEach(function (x) { xet('bai|' + x.r, x.t, x.l.map(function (p) { return quaCham_(D.filter(function (r) { return quaDuong_(r[C.url]) === p; }), D.length ? lay() : {}); }), x.r); });
+  }
+  if (d.cam) try {
+    var ss = examBook_(false), nhom = {}, E = null;
+    giaoRows_(ss && ss.getSheetByName(GIAO_TAB)).forEach(function (r) {
+      if (!(vnKey_(r[G.name]) === vnKey_(be.ten) || sameClass_(r[G.cls], be.lop) && be.nick && vnKey_(r[G.nick]) === vnKey_(be.nick))) return;
+      if (!(r[G.at] instanceof Date) || +r[G.at] < +new Date() - 45 * 864e5) return; var k = String(r[G.id]).replace(/-[^-]*$/, ''); if (k) (nhom[k] = nhom[k] || []).push(r);
+    });
+    Object.keys(nhom).slice(-8).forEach(function (k) {
+      var N = nhom[k], khoa = 'giao|' + k; if (!N.some(function (r) { return r[G.done]; })) return;
+      if (!E && !co[khoa]) E = quaDong_(ss, be);
+      xet(khoa, clean_(N[0][G.task], 90) + (N.length > 1 ? ' và ' + (N.length - 1) + ' bài nữa' : ''), N.map(function (r) {
+        if (!(r[G.done] instanceof Date)) return { xong: false, f: 1, b: 1, tu: '9', den: '' };
+        var o = quaCham_((E || []).filter(function (x) { return +x[C.date] >= +r[G.at] - 6e4 && urlIn_(x[C.url], r[G.url]); }), lay()); if (o.xong) return o;
+        var q = +r[G.total] > 0 && r[G.last] !== ''; return { xong: true, f: q ? +r[G.first] / +r[G.total] : 1, b: q ? Math.max(+r[G.first], +r[G.last]) / +r[G.total] : 1, tu: ymd_(r[G.done]), den: ymd_(r[G.done]) };
+      }), '');
+    });
+  } catch (e) { console.error(e); }
+  /* đã có lượt quà nhóm 1 mà chưa quay, nay cô ghi nhận thêm video: đổi thành lượt nhóm 1 và 2 */
+  L.forEach(function (r) { if (r[QL.st] === 'Chờ quay' && r[QL.loai] === 'ws' && /^(bai|giao)\|/.test(r[QL.khoa])) { var v = layVid(r[QL.tu]); if (v) { r[QL.loai] = 'vid'; r[QL.vid] = v; len.push(r); } } });
+  if (them.length || len.length) pdKhoa_(function () {
+    var sh = gyTab_(QL_TAB, QL_HEAD), R = quaLuot_(), da = {}; R.forEach(function (r, i) { if (quaCua_(r, be)) da[r[QL.khoa]] = i; });
+    ddAdd_(sh, them.filter(function (r) { return da[r[QL.khoa]] == null; }));
+    len.forEach(function (r) { var i = da[r[QL.khoa]]; if (i != null && R[i][QL.st] === 'Chờ quay') ddPut_(sh, i, r); });
+  });
+  L = L.concat(them);
+  return { ok: true, luot: L.filter(function (r) { return r[QL.st] === 'Chờ quay'; }).map(function (r) { return { k: r[QL.khoa], loai: r[QL.loai], ly: r[QL.ly] }; }),
+    qua: L.filter(function (r) { return r[QL.ma] && r[QL.st] !== 'Đã huỷ'; }).slice(-30).reverse().map(function (r) { return [r[QL.ma], r[QL.mon], r[QL.quay].slice(0, 10), r[QL.st] === 'Đã phát' ? 1 : 0]; }),
+    kho: quaKho_().filter(function (r) { return +r[QK.con] > 0; }).map(function (r) { return [r[QK.ma], r[QK.mon], r[QK.file], +r[QK.con] <= 3 ? 1 : 0]; }), bai: bai };
+}
+function ddmm_(s) { return +s.slice(8, 10) + '/' + +s.slice(5, 7); }
+/* bốc quà cho một lượt đang chờ. Lượt đã quay rồi thì trả lại đúng món cũ (bé mất mạng, bấm lại) */
+function quaQuay_(d) {
+  var be = quaBe_(d); if (!be) return { ok: false }; quaKho_();
+  return pdKhoa_(function () {
+    var sh = gyTab_(QL_TAB), R = quaLuot_(), i = -1, khoa = String(d.khoa || ''); R.forEach(function (r, j) { if (r[QL.khoa] === khoa && quaCua_(r, be)) i = j; });
+    if (i < 0 || R[i][QL.st] === 'Đã huỷ') return { ok: false, error: 'Lượt này không còn.' };
+    var r = R[i]; if (r[QL.st] !== 'Chờ quay') return { ok: true, ma: r[QL.ma], mon: r[QL.mon], lai: 1 };
+    var ks = gyTab_(QK_TAB), K = ddRows_(ks, QK_HEAD), f = QUA_FILE[r[QL.loai]] || '1', ds = [], tong = 0;
+    K.forEach(function (x, j) { if (+x[QK.con] > 0 && x[QK.file].split('').some(function (c) { return f.indexOf(c) >= 0; })) { tong += Math.sqrt(+x[QK.con]); ds.push([j, tong]); } });
+    if (!ds.length) return { ok: false, het: 1, error: 'Quà nhóm này vừa hết. Con giữ lượt, cô thêm quà rồi con quay nhé.' };
+    var s = Math.random() * tong, j = ds.filter(function (x) { return s < x[1]; })[0]; j = (j || ds[ds.length - 1])[0]; var x = K[j];
+    x[QK.con] = String(+x[QK.con] - 1); x[QK.trung] = String((+x[QK.trung] || 0) + 1); ddPut_(ks, j, x);
+    r[QL.ma] = x[QK.ma]; r[QL.mon] = x[QK.mon]; r[QL.quay] = pdLuc_(); r[QL.st] = 'Chưa phát'; ddPut_(sh, i, r);
+    return { ok: true, ma: x[QK.ma], mon: x[QK.mon] };
+  });
+}
+/* --- Văn phòng, Dashboard --- */
+function quaTra_() {
+  return { ok: true, luot: quaLuot_().slice(-600).reverse().map(function (r) { return { k: r[QL.khoa], at: r[QL.at], lop: r[QL.lop], ten: r[QL.ten], nick: r[QL.nick], loai: r[QL.loai], ly: r[QL.ly], ma: r[QL.ma], mon: r[QL.mon], quay: r[QL.quay], st: r[QL.st], phat: r[QL.phat], ng: r[QL.ng] }; }),
+    kho: quaKho_().map(function (r) { return { ma: r[QK.ma], mon: r[QK.mon], dv: r[QK.dv], file: r[QK.file], dau: +r[QK.dau] || 0, trung: +r[QK.trung] || 0, con: +r[QK.con] || 0 }; }) };
+}
+function quaDs_(d) { var err = thuStaff_(d); return err ? { ok: false, error: err } : quaTra_(); }
+/* d.ds [{ k, ten, nick }], d.st: 1 đã phát, 0 bỏ dấu đã phát, -1 huỷ lượt chưa quay */
+function quaPhat_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err }; var n = 0;
+  pdKhoa_(function () {
+    var sh = gyTab_(QL_TAB), can = {}, tu = { '1': 'Chưa phát', '0': 'Đã phát', '-1': 'Chờ quay' }[String(d.st)], toi = { '1': 'Đã phát', '0': 'Chưa phát', '-1': 'Đã huỷ' }[String(d.st)]; if (!toi) return;
+    (Array.isArray(d.ds) ? d.ds : []).slice(0, 100).forEach(function (x) { can[x.k + '|' + x.ten + '|' + x.nick] = 1; });
+    quaLuot_().forEach(function (r, i) { if (!can[r[QL.khoa] + '|' + r[QL.ten] + '|' + r[QL.nick]] || r[QL.st] !== tu) return; r[QL.st] = toi; r[QL.phat] = +d.st === 1 ? pdLuc_() : ''; r[QL.ng] = ai_(d); ddPut_(sh, i, r); n++; });
+  });
+  return n ? quaTra_() : { ok: false, error: 'Danh sách vừa thay đổi. Tải lại rồi thử lại nhé.' };
+}
+/* d.ma trống = thêm món mới. con: số còn lại hiện có trong tủ */
+function quaKhoLuu_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var mon = clean_(d.mon, 60), file = '1234'.split('').filter(function (c) { return String(d.file || '').indexOf(c) >= 0; }).join(''), con = Math.round(+d.con); if (!mon || !file || !(con >= 0 && con <= 9999)) return { ok: false, error: 'Cần tên quà, ít nhất một nhóm và số lượng.' };
+  quaKho_();
+  var e = pdKhoa_(function () {
+    var sh = gyTab_(QK_TAB), K = ddRows_(sh, QK_HEAD), i = -1; if (d.ma) { K.forEach(function (r, j) { if (r[QK.ma] === String(d.ma)) i = j; }); if (i < 0) return 'Không thấy món này.'; }
+    if (i >= 0 && d.cu != null && +K[i][QK.con] !== +d.cu) return 'Số lượng vừa thay đổi, có bé vừa trúng món này. Tải lại rồi sửa lại nhé.';
+    var tr = i >= 0 ? +K[i][QK.trung] || 0 : 0, r = [i >= 0 ? K[i][QK.ma] : 'q' + Date.now().toString(36), mon, clean_(d.dv, 12) || 'cái', file, String(tr + con), String(tr), String(con)];
+    if (i >= 0) ddPut_(sh, i, r); else ddAdd_(sh, [r]); return '';
+  });
+  return e ? { ok: false, error: e } : quaTra_();
+}
+/* văn phòng tặng lượt: d.lop, d.be [[tên gọi, nickname]…], d.loai ws | vid | tuan | thang, d.ly */
+function quaCho_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var o = vwLop_(d.lop), ds = o && QUA_FILE[d.loai] ? (Array.isArray(d.be) ? d.be : []).slice(0, 40).map(function (x) { return vwBe_(o, { n: x[0], k: x[1] }); }).filter(Boolean) : []; if (!ds.length) return { ok: false, error: 'Chọn lớp, bé và loại quà trước nhé.' };
+  pdKhoa_(function () { var m = 'cho|' + Date.now().toString(36); ddAdd_(gyTab_(QL_TAB, QL_HEAD), ds.map(function (b) { return [m, pdLuc_(), o.lop, b[0], b[2], d.loai, clean_(d.ly, 90) || 'Cô tặng lượt quay', ymd_(new Date()), '', '', '', 'Chờ quay', '', ai_(d), '']; })); });
+  return quaTra_();
+}
+
 /* ===== Video trả bài: nhóm Facebook + Zalo =====
    Tab "🎥 Video trả bài" của file THỐNG KÊ, mỗi lần nộp 1 dòng. Dòng Zalo do cô / văn phòng bấm trong bảng Xem kết quả (office/video.js);
    dòng Facebook được chép từ nhóm vào tab này. Số video trong tháng tự lên phiếu nhận xét. Giáo viên chỉ ghi được cho lớp mình. */
@@ -1946,6 +2104,12 @@ function traLoi_(e) {
   if (d.type === 'hs_lop') return json_(hsLop_(d));
   if (d.type === 'hs_vao') return json_(hsVao_(d));
   if (d.type === 'boo_nuoi') return json_(booNuoi_(d));
+  if (d.type === 'qua_xem') return json_(quaXem_(d));
+  if (d.type === 'qua_quay') return json_(quaQuay_(d));
+  if (d.type === 'qua_ds') return json_(quaDs_(d));
+  if (d.type === 'qua_phat') return json_(quaPhat_(d));
+  if (d.type === 'qua_kho') return json_(quaKhoLuu_(d));
+  if (d.type === 'qua_cho') return json_(quaCho_(d));
   if (d.type === 'buc_cd') return json_(bucCd_(d));
   if (d.type === 'buc_luu') return json_(bucLuu_(d));
   if (d.type === 'khoa_ds') return json_(khoaDs_(d));

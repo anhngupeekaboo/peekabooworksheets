@@ -119,6 +119,8 @@
       b.onclick = function () { [].forEach.call(vdT.children, function (y) { y.setAttribute('aria-pressed', String(y === b)); }); kh.hidden = x[1] !== kh; ct.hidden = x[1] !== ct; x[2].mount(x[1], { EP: EP, u: u, p: p }); };
     });
     function goVd() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('vd'); vdT.firstChild.click(); scrollTo(0, 0); }
+    var qv = el('div', { hidden: '' }); wb.append(qv);   /* 🎁 Quà của bé: office/qua.js vẽ */
+    function goQv() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('qv'); PKQV.mount(qv, { EP: EP, u: u, p: p }); scrollTo(0, 0); }
     var tk = el('div', { hidden: '' }); wb.append(tk);   /* 👥 Tài khoản Văn phòng, Giáo viên: tong/taikhoan.js vẽ, chỉ tài khoản Tổng */
     function goTk() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('tk'); PKTKhoan.mount(tk, { EP: EP, u: u, p: p }); scrollTo(0, 0); }
     var nk = el('div', { hidden: '' }); wb.append(nk);   /* 🧾 Nhật ký thao tác: tong/nhatky.js vẽ, chỉ tài khoản Tổng */
@@ -134,7 +136,7 @@
     /* thanh menu 1 hàng: Tổng quan, 5 nhóm xổ xuống, ❓. Thêm mục mới thì thêm vào nhóm phù hợp: [mã, tên]; nhóm: { t: tên nhóm, m: các mục } */
     var MENU = [['home', '🏠 Tổng quan'], ['pnx', '📝 Phiếu nhận xét'],
       { t: '📅 Lịch', m: [['lich', '📅 Lịch dạy'], ['vp', '🕘 Lịch văn phòng'], ['pd', '🎟 Phụ đạo']] },
-      { t: '👧 Học sinh & lớp', m: [['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['kq', '📊 Kết quả'], ['vd', '🏆 Vinh danh']] },
+      { t: '👧 Học sinh & lớp', m: [['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['kq', '📊 Kết quả'], ['vd', '🏆 Vinh danh'], ['qv', '🎁 Quà của bé']] },
       { t: '👩‍🏫 Giáo viên & VP', m: [['xem', '👩‍🏫 Giáo viên'], ['bc', '📋 Báo cáo GV'], ['../office/', '🏢 Văn phòng'], ['tk', '👥 Tài khoản'], ['nk', '🧾 Nhật ký thao tác']] },
       { t: '💰 Tài chính', m: [['Thu học phí', '💰 Thu Học Phí'], ['Chi phí', '💸 Thu - Chi'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương']] },
       { t: '📚 Tài liệu', m: [['../lesson-plan/', '📚 Lesson plan'], ['tl', PKTL.TEN], ['de', PKPlace.TEN], ['../', '🎓 Cambridge practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé']] },
@@ -159,12 +161,12 @@
     function nutMuc(m) {
       var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]); if (m[0] === 'hd') { b.title = 'Hướng dẫn'; b.setAttribute('aria-label', 'Hướng dẫn'); }
       /* Cambridge practice, Self-study: bấm là hiện QR + poster; nút ← (shell.js bấm hộ) thì mở lại trang */
-      b.onclick = function (e) { dong(); m[0] === 'hs' ? goHs() : m[0] === 'pnx' ? goPnx() : m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'de' ? goDe() : m[0] === 'tl' ? goTl() : m[0] === 'bc' ? goBc() : m[0] === 'xem' ? goXem() : m[0] === 'vd' ? goVd() : m[0] === 'tk' ? goTk() : m[0] === 'nk' ? goNk() : m[0] === 'pd' ? goPd() : m[0] === 'hd' ? goHd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? (e.isTrusted && PKC.shareTool(m[0].replace('../', ''), function () { frame(m[0]); })) || frame(m[0]) : open(m[0]); };
+      b.onclick = function (e) { dong(); m[0] === 'hs' ? goHs() : m[0] === 'pnx' ? goPnx() : m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'de' ? goDe() : m[0] === 'tl' ? goTl() : m[0] === 'bc' ? goBc() : m[0] === 'xem' ? goXem() : m[0] === 'vd' ? goVd() : m[0] === 'qv' ? goQv() : m[0] === 'tk' ? goTk() : m[0] === 'nk' ? goNk() : m[0] === 'pd' ? goPd() : m[0] === 'hd' ? goHd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? (e.isTrusted && PKC.shareTool(m[0].replace('../', ''), function () { frame(m[0]); })) || frame(m[0]) : open(m[0]); };
       return b;
     }
     MENU.forEach(function (m) { if (m.m) nhom(m); else back.append(nutMuc(m)); }); PKPnx.nut = back.querySelector('[data-k=pnx]');
     PKBC.dem({ EP: EP, u: u, p: p }, bcDem); PKBV.dem({ EP: EP, u: u, p: p }, bvDem);
-    function mark(k) { vp.hidden = k !== 'vp'; pnx.hidden = k !== 'pnx'; pdv.hidden = k !== 'pd'; kq.hidden = k !== 'kq'; de.hidden = k !== 'de'; tl.hidden = k !== 'tl'; bc.hidden = k !== 'bc'; xem.hidden = k !== 'xem'; vd.hidden = k !== 'vd'; nk.hidden = k !== 'nk'; tk.hidden = k !== 'tk'; if (tk.hidden) PKTKhoan.an(tk); hd.hidden = k !== 'hd'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); hs.hidden = k !== 'hs'; if (hs.hidden) PKHS.clear(hs); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); }); [].forEach.call(back.querySelectorAll('.pd-gr'), function (g) { g.firstChild.setAttribute('aria-current', String(!!g.lastChild.querySelector('[aria-current=true]'))); }); }
+    function mark(k) { vp.hidden = k !== 'vp'; pnx.hidden = k !== 'pnx'; pdv.hidden = k !== 'pd'; kq.hidden = k !== 'kq'; de.hidden = k !== 'de'; tl.hidden = k !== 'tl'; bc.hidden = k !== 'bc'; xem.hidden = k !== 'xem'; vd.hidden = k !== 'vd'; qv.hidden = k !== 'qv'; nk.hidden = k !== 'nk'; tk.hidden = k !== 'tk'; if (tk.hidden) PKTKhoan.an(tk); hd.hidden = k !== 'hd'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); hs.hidden = k !== 'hs'; if (hs.hidden) PKHS.clear(hs); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); }); [].forEach.call(back.querySelectorAll('.pd-gr'), function (g) { g.firstChild.setAttribute('aria-current', String(!!g.lastChild.querySelector('[aria-current=true]'))); }); }
     /* mở trang Văn phòng / Giáo viên / Teaching Map ngay trong Dashboard (khung nhúng, không chuyển trang) */
     var frames = {}, shr = null;
     window.addEventListener('message', function (e) {

@@ -4,14 +4,17 @@
    bé bắt đầu bấm, gõ, nghe thì Boo trốn, và không tự phát tiếng. Chỉ khi bé đã nhập tên. Đang mở một bài, có hộp thoại, in, hoặc máy bật giảm chuyển động: Boo trốn đi.
    Boo không chặn nút nào (pointer-events:none; chạm trúng nút ở dưới thì nút chạy như thường). Nạp từ vao-web.js, cần PKMon (mon-boo.js). */
 (function () {
+  var NOI = document.currentScript.src.replace(/[^\/]*$/, '');
   if (window.PKChay || !window.PKMon) return; window.PKChay = 1;
+  /* 🎁 quà của con, 💬 Boo nói và thách đố: nạp cùng chỗ với Boo */
+  ['qua.js?v=1', 'boo-noi.js?v=1'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
   var giam = matchMedia('(prefers-reduced-motion:reduce)'), CO = 58, hop = null, chay = [], cho = 0, buoc = 0, lan = 0, noiLuc = 0, cau = Math.floor(Math.random() * 8), daNgu = 0, bai = window.PKBAI, lam = 0;
   var CAU = [['Hello!', 'hello'], ['Hee hee hee!', 'hihi'], ['I love you!', 'love'], ["Let's play!", 'play'], ["You're so smart!", 'smart'], ['High five!', 'five'], ['Give me a hug!', 'hug'], ['I love English!', 'english']];
   var st = document.createElement('style');
   st.textContent = '.bc{position:fixed;inset:0;z-index:2147480000;pointer-events:none;overflow:hidden}.bc-c{position:absolute;left:0;top:0;width:' + CO + 'px;height:' + CO + 'px}.bc-c>div{width:100%;height:100%;transform-origin:50% 100%;animation:bc-lon .42s ease-in-out infinite}.bc-c .mb-b{width:100%;height:100%;filter:drop-shadow(0 2px 2px #1F2D6E40)}.bc.nghi .bc-c>div{animation:bc-tho 1.6s ease-in-out infinite}.bc.ngu .bc-c>div{animation-duration:3.4s}' +
     '.bc-n{position:absolute;bottom:calc(100% + 4px);right:0;background:#fff;border:2px solid #32469D;border-radius:14px 14px 3px 14px;padding:5px 11px;font:800 16px/1.2 "Baloo 2",Nunito,sans-serif;color:#1F2D6E;white-space:nowrap}.bc-n.trai{right:auto;left:0;border-radius:14px 14px 14px 3px}.bc-n.duoi{bottom:auto;top:calc(100% + 4px)}@keyframes bc-lon{0%,100%{transform:rotate(-7deg)}25%,75%{transform:translateY(-5px)}50%{transform:rotate(7deg)}}@keyframes bc-tho{0%,100%{transform:none}50%{transform:scale(1.05,.95)}}@media print{.bc{display:none}}';
   document.head.append(st);
-  function duoc() { return !lam && PKMon.be() && !giam.matches && !document.hidden && !/^#\/t\/.*\/(p|full)\//.test(location.hash) && !document.querySelector('.vw,.kh-p,[role=dialog][aria-modal=true],dialog[open]'); }
+  function duoc() { return !lam && PKMon.be() && !giam.matches && !document.hidden && !/^#\/t\/.*\/(p|full)\//.test(location.hash) && !document.querySelector('.vw,.kh-p,.bn,[role=dialog][aria-modal=true],dialog[open]'); }
   function khuya() { var h = window.PKGIO == null ? new Date().getHours() : window.PKGIO; return h >= 21 || h < 5; }   /* PKGIO: giờ giả cho bản xem thử */
   function xoa() { clearTimeout(cho); chay.forEach(function (a) { a.onfinish = null; a.cancel(); }); chay = []; if (hop) hop.remove(); hop = null; }
   function rong() { return document.documentElement.clientWidth; }
