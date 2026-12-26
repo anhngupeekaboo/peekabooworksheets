@@ -708,13 +708,13 @@ var BUC_TUAN = 10, BUC_MAX = 5, BUC_CHAT = 40;
 /* Cách tính riêng của Peekaboo (Dashboard → Cách tính vinh danh, office/cachtinh.js). Chỉ tài khoản Tổng đọc và sửa được; trang học sinh không nhận các số này.
    Lưu ở Script Properties BUC_CACH = [{ tu: ngày bắt đầu, c: cách tính | null = mỗi bài 1 điểm như cũ }…], ngày nào tính theo cách của ngày đó.
    c: điểm mỗi bài { dv: video, dw: worksheet theo lịch lớp, dg: bài cô giao, fl: đủ kĩ năng Listening, fr: đủ kĩ năng Reading, fb: cả đề (Listening + Reading của cùng một đề, thay cho fl + fr),
-   doc: part đọc dài, ngan: part ngắn và các bài luyện khác }, pt: % đúng ít nhất, cau: số câu ít nhất của bài tự luyện, cap: 1 = bài tự luyện phải đúng cấp độ của lớp trở lên,
+   doc: part đọc dài, viet: bài writing đã gửi giáo viên, ngan: part ngắn và các bài luyện khác }, pt: % đúng ít nhất, cau: số câu ít nhất của bài tự luyện, cap: 1 = bài tự luyện phải đúng cấp độ của lớp trở lên,
    max: số bài tự luyện được tính mỗi ngày (0 = không giới hạn), hien: 1 = bục hiện tổng điểm }.
    Trên GitHub để BUC_DAU = null (số gợi ý lần đầu nằm trong bản dán) vì kho code này ai cũng xem được. */
-var BUC_DAU = null, BUC_CO = { dv: [0, 50], dw: [0, 50], dg: [0, 50], fl: [0, 50], fr: [0, 50], fb: [0, 100], doc: [0, 50], ngan: [0, 50], pt: [0, 100], cau: [0, 50], cap: [0, 1], max: [0, 50], hien: [0, 1] };
+var BUC_DAU = null, BUC_CO = { dv: [0, 50], dw: [0, 50], dg: [0, 50], fl: [0, 50], fr: [0, 50], fb: [0, 100], doc: [0, 50], viet: [0, 50], ngan: [0, 50], pt: [0, 100], cau: [0, 50], cap: [0, 1], max: [0, 50], hien: [0, 1] };
 function bucCach_() {
   var L; try { L = JSON.parse(PropertiesService.getScriptProperties().getProperty('BUC_CACH') || '[]'); } catch (e) { return []; }
-  L.forEach(function (x) { var c = x.c; if (c && c.dl != null) { ['dw', 'fl', 'fr', 'doc', 'ngan'].forEach(function (k) { c[k] = c.dl; }); c.fb = 2 * c.dl; delete c.dl; } });   /* bản lưu cũ chỉ có một mức cho mọi bài tự luyện */
+  L.forEach(function (x) { var c = x.c; if (c && c.dl != null) { ['dw', 'fl', 'fr', 'doc', 'viet', 'ngan'].forEach(function (k) { c[k] = c.dl; }); c.fb = 2 * c.dl; delete c.dl; } });   /* bản lưu cũ chỉ có một mức cho mọi bài tự luyện */
   return L;
 }
 function bucCap_(s) { var m = String(s).toLowerCase().replace(/[\s_]+/g, '-').match(/(?:^|[\/-])(pre-starters|starters|movers|flyers|ket|pet|fce)(?=$|[\/\-\d])/); return m ? ['pre-starters', 'starters', 'movers', 'flyers', 'ket', 'pet', 'fce'].indexOf(m[1]) + 1 : 0; }
@@ -732,7 +732,7 @@ function bucLoai_(u) {
 function bucCham_(viec, cachNgay) {
   var by = {}, dem = {}, du = {}, cap2 = {};
   var diem = function (x) {
-    var c = cachNgay(x.d); if (!c) return 1; if (x.o === 'v') return c.dv; if (x.di * 100 + 1e-6 < c.pt) return 0;
+    var c = cachNgay(x.d); if (!c) return x.loai === 'viet' ? 0 : 1; if (x.o === 'v') return c.dv; if (x.di * 100 + 1e-6 < c.pt) return 0;
     if (!x.giao && (x.so < c.cau || (c.cap && x.cap && x.cap < x.l))) return 0;
     var p = x.loai ? c[x.loai] : c.dw; return x.giao ? Math.max(c.dg, p) : p;
   };
@@ -758,7 +758,7 @@ function bucCd_(d) {
 function bucLuu_(d) {
   var err = bucAdmin_(d); if (err) return { ok: false, error: err };
   var now = new Date(), nay = ymd_(now), t2 = ymd_(moiThu2_(now)), tu = { thang: nay.slice(0, 7) + '-01', tuan: t2, sau: addDays_(t2, 7) }[d.tu]; if (!tu) return { ok: false, error: 'Chưa chọn ngày bắt đầu.' };
-  var c = d.c ? bucSach_(d.c) : null; if (c && !(c.dv + c.dw + c.dg + c.fl + c.fr + c.doc + c.ngan)) return { ok: false, error: 'Cần ít nhất một loại bài có điểm.' };
+  var c = d.c ? bucSach_(d.c) : null; if (c && !(c.dv + c.dw + c.dg + c.fl + c.fr + c.doc + c.viet + c.ngan)) return { ok: false, error: 'Cần ít nhất một loại bài có điểm.' };
   return gyKhoa_(function () {
     var L = bucCach_().filter(function (x) { return x.tu < tu; }), cu = L.filter(function (x) { return x.tu < addDays_(nay, -100); });
     if (cu.length > 1) L = L.slice(cu.length - 1);
@@ -805,6 +805,12 @@ function bucTinh_(now, rieng) {
   };
   doc(SpreadsheetApp.getActiveSpreadsheet()); try { doc(examBook_(false)); } catch (e) { console.error(e); }
   vidRows_().forEach(function (r) { if (r[VD.ngay] < ky.thangT[0] || !(+r[VD.v] > 0)) return; var id = beCua(r[VD.lop], r[VD.ten], r[VD.nick]); if (!id) return; viec.push({ id: id, d: r[VD.ngay], o: 'v', n: +r[VD.v] }); if (r[VD.ngay] >= ymd_(new Date(cu))) noi(id, 'v', String(r[VD.loai] || ''), r[VD.id] || r[VD.at], +r[VD.v], moiLuc_(r[VD.at])); });
+  /* bài writing: mỗi đề viết tính một lần, từ lần gửi đầu (tab "✍️ Bài viết"; phần này chỉ có trong bản đang chạy) */
+  var daViet = {}; if (typeof bvRows_ === 'function') bvRows_().forEach(function (r) {
+    var d = String(r[BV.at]).slice(0, 10); if (!r[BV.id] || !(d >= ky.thangT[0]) || (!r[BV.anhBe] && +r[BV.tu] < 5)) return;
+    var id = beCua(r[BV.lop], r[BV.ten], r[BV.nick]), k = id + '|' + urlKey_(r[BV.url]); if (!id || daViet[k]) return; daViet[k] = 1;
+    viec.push({ id: id, d: d, o: 'x', n: 1, di: 1, so: 99, giao: 1, cap: 0, l: 0, loai: 'viet', de: '', kn: '' });
+  });
   viec.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
   if (rieng) {   /* Dashboard: đủ dữ liệu để xem thử ngay trên máy */
     var ids = Object.keys(ten), so = {}; ids.forEach(function (i, n) { so[i] = n; });

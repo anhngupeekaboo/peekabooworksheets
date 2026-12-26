@@ -2,7 +2,7 @@
    PKCT.mount(root, { EP, u, p }): sửa điểm từng loại bài, xem thử thứ hạng ngay trên máy, bấm Lưu thì bục trên trang học sinh mới đổi theo.
    Trang học sinh không nhận cách tính này. */
 (function () {
-  var BOO = new URL('../theme/boo/', document.currentScript.src).href, CU = { dv: 1, dw: 1, dg: 1, fl: 1, fr: 1, fb: 2, doc: 1, ngan: 1, pt: 0, cau: 0, cap: 0, max: 0, hien: 1 };
+  var BOO = new URL('../theme/boo/', document.currentScript.src).href, CU = { dv: 1, dw: 1, dg: 1, fl: 1, fr: 1, fb: 2, doc: 1, viet: 1, ngan: 1, pt: 0, cau: 0, cap: 0, max: 0, hien: 1 };
   var KIEU = '.ct{padding-top:18px;color:#22264A;font-size:16px}.ct h2{font-size:30px;line-height:1.15}.ct h3{font-size:21px;margin:0 0 8px;color:#33479C}.ct p{margin:0}.ct-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}.ct-top img{width:84px;height:78px;object-fit:contain;flex:none}.ct-top p{color:#5B5F80;font-weight:700}' +
     '.ct-l{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}.ct-b{background:#fff;border:2px solid #F2E3A6;border-radius:22px;padding:16px 18px;margin:0 0 16px}.ct-r{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #f4ecd0;font-weight:800}.ct-r:last-child{border:0;padding-bottom:0}.ct-r small{display:block;font-weight:600;font-size:14px;line-height:1.4;color:#5B5F80}' +
     '.ct-n{display:flex;align-items:center;gap:6px;flex:none}.ct-n button{all:unset;box-sizing:border-box;cursor:pointer;width:42px;height:42px;border-radius:50%;background:#FFF3C4;color:#33479C;text-align:center;font:800 24px/40px Nunito,sans-serif}.ct-n button:hover{background:#FFD84D}.ct-n b{min-width:34px;text-align:center;font:800 24px/1 "Baloo 2",Nunito,sans-serif;color:#1F2D6E}' +
@@ -18,7 +18,7 @@
   function cham(viec, cachNgay) {
     var by = {}, dem = {}, du = {}, cap2 = {};
     var diem = function (x) {
-      var c = cachNgay(x.d); if (!c) return 1; if (x.o === 'v') return c.dv; if (x.di * 100 + 1e-6 < c.pt) return 0;
+      var c = cachNgay(x.d); if (!c) return x.loai === 'viet' ? 0 : 1; if (x.o === 'v') return c.dv; if (x.di * 100 + 1e-6 < c.pt) return 0;
       if (!x.giao && (x.so < c.cau || (c.cap && x.cap && x.cap < x.l))) return 0;
       var p = x.loai ? c[x.loai] : c.dw; return x.giao ? Math.max(c.dg, p) : p;
     };
@@ -105,7 +105,7 @@
       var ve0 = el('button', { type: 'button', class: 've', onclick: function () { luu(null); } }, ['Về cách cũ (mỗi bài 1 điểm)']); ve0.disabled = !theo(D.cach)('9999-12-31');
       box.replaceChildren(el('div', { class: 'ct-top' }, [el('img', { src: BOO + 'trophy.png', alt: '' }), el('div', {}, [el('h2', {}, ['Cách tính vinh danh']), el('p', {}, ['Chỉ tài khoản Tổng thấy trang này. ' + dangDung()])])]),
         el('div', { class: 'ct-l' }, [el('div', {}, [
-          el('section', { class: 'ct-b' }, [el('h3', {}, ['Điểm mỗi bài']), so('dv', 'Video', 'Mỗi video bé đã nộp'), so('dw', 'Worksheet theo lịch lớp', 'Mỗi bài trong các Day'), so('dg', 'Bài cô giao', 'Mỗi bài mở từ link cô giao')]),
+          el('section', { class: 'ct-b' }, [el('h3', {}, ['Điểm mỗi bài']), so('dv', 'Video', 'Mỗi video bé đã nộp'), so('dw', 'Worksheet theo lịch lớp', 'Mỗi bài trong các Day'), so('dg', 'Bài cô giao', 'Mỗi bài mở từ link cô giao'), so('viet', 'Bài writing', 'Mỗi bài viết bé đã gửi cho giáo viên')]),
           el('section', { class: 'ct-b' }, [el('h3', {}, ['Điểm web Cambridge']), so('fl', 'Đủ kĩ năng Listening', 'Làm hết phần Listening của một đề thi thử'), so('fr', 'Đủ kĩ năng Reading', 'Làm hết phần Reading của một đề thi thử'), so('fb', 'Đủ cả đề', 'Tổng điểm khi làm đủ Listening và Reading của cùng một đề'),
             so('doc', 'Part đọc dài', 'Movers, Flyers: Part 3, 5. KET: Part 2, 3. PET: Part 2, 3, 4'), so('ngan', 'Part ngắn', 'Use of English và các part còn lại, kể cả Listening từng part')]),
           el('section', { class: 'ct-b' }, [el('h3', {}, ['Bài nào được tính']),
