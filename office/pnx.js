@@ -85,20 +85,26 @@
      Dashboard tự vẽ nút và khung trang (tong/dash.js) rồi gán PKPnx.nut, PKPnx.hien; Văn phòng làm bằng PKPnx.nav() */
   function dem() {
     var b = PKPnx.nut; if (!b || !D) return; [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); });
-    var c = (D.xong || []).filter(function (x) { return !x.daIn; }).length, n = D.wait.length + c, t = D.wait.length + ' lớp chờ xem phiếu, ' + c + ' lớp cần in'; if (!n || !window.PKCenter) return;
+    var c = (D.xong || []).filter(function (x) { return !x.daIn; }).length, xg = dsXin().length, n = D.wait.length + c + xg, t = D.wait.length + ' lớp chờ xem phiếu, ' + c + ' lớp cần in' + (xg ? ', ' + xg + ' lớp xin gia hạn' : ''); if (!n || !window.PKCenter) return;
     var x = PKCenter.bubble(n); x.title = t; x.setAttribute('aria-label', t); b.append(x);
   }
+  /* gia hạn hoặc chưa đồng ý; lỗi thì trả câu báo */
+  function duyet(x, b) { return goi(Object.assign({ type: 'pnx_duyet', lop: x.lop, teacher: x.gv, last: x.last }, b)).then(tai, function (e) { if (/vừa sửa/.test(e.message)) tai(); throw loi(e); }); }
+  function dsXin() { return D && D.png && O.u === 'Tổng' ? D.due.filter(function (x) { return PKHan.tt(x) === 'cho'; }) : []; }
   /* phiếu cô vừa nộp: bong bóng cạnh Boo, mỗi phiếu báo một lần trên máy này */
   function baoMoi(W) {
     var K = 'pnx-thay', cu = []; try { cu = JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) {}
     var ma = function (x) { return x.lop + '|' + x.last + '|' + x.luc; };
+    var KX = 'pnx-thay-xin', cx = []; try { cx = JSON.parse(localStorage.getItem(KX) || '[]'); } catch (e) {}
+    var X = dsXin(), mx = function (x) { return x.lop + '|' + x.xin.luc; }, XM = X.filter(function (x) { return cx.indexOf(mx(x)) < 0; });
+    if (XM.length) { TB.baoXin(XM, function () { PKPnx.mo(); }, function () { try { localStorage.setItem(KX, JSON.stringify(X.map(mx))); } catch (e) {} baoMoi(W); }); return; }
     TB.baoNop(W.filter(function (x) { return cu.indexOf(ma(x)) < 0; }), function () { try { localStorage.setItem(K, JSON.stringify(W.map(ma))); } catch (e) {} });
   }
   function tai() {
     return post(O.EP, { type: 'pnx_list', gv: O.u, pw: O.p }).then(function (j) {
-      if (!j.ok) return; D = j; tags = tags.filter(function (t) { return t.el.isConnected; }); tags.forEach(fill); dem();
+      if (!j.ok) return; D = j; j.due.forEach(function (x) { x.sua = x.thieu || !j.png ? 1 : 0; }); PKHan.dat(j.due, true); tags = tags.filter(function (t) { return t.el.isConnected; }); tags.forEach(fill); dem();
       var W = j.wait.map(function (x) { return { lop: x.lop, gv: x.gv, done: dm(x.done), luc: x.done, last: x.last }; });
-      if (TB) TB.ve({ due: j.due.map(function (x) { return { lop: x.lop, gv: x.gv, left: con(x.han), last: x.last, test: x.test !== false, nhac: x.nhac, thieu: x.thieu }; }), wait: W, sheet: j.sheet });
+      if (TB) TB.ve({ due: j.due.map(function (x) { return { lop: x.lop, gv: x.gv, left: con(x.han), last: x.last, test: x.test !== false, nhac: x.nhac, thieu: x.thieu, ghi: j.png ? PKHan.chu(x) || null : null }; }), wait: W, sheet: j.sheet });
       if (TB) baoMoi(W);
       j.due.forEach(function (x) { x.con = con(x.han); }); if (TR) TR.ve(j);
     }).catch(function () {});
@@ -110,7 +116,7 @@
     var st = el('style', { id: 'pnx-css' }); st.textContent = css; document.head.append(st);
     if (window.parent === window) {   /* trang Văn phòng mở trong Dashboard: Dashboard đã có thanh */
       TB = PKThanh({ vai: 'vp', xem: xem, nhac: function (x) { TB.loi(''); goi({ type: 'pnx_nhac', lop: x.lop, teacher: x.gv, last: x.last }).then(tai).catch(function (e) { TB.loi(loi(e)); }); } });
-      TB.an(); TR = PKTrang({ khung: khung, link: link, linkCu: linkCu, goi: goi, tai: tai, loi: loi });
+      TB.an(); TR = PKTrang({ khung: khung, link: link, linkCu: linkCu, goi: goi, tai: tai, loi: loi, duyet: O.u === 'Tổng' ? duyet : null });
       setInterval(function () { if (!document.hidden) tai(); }, 3e5);
     }
     tai();
