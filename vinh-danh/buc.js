@@ -50,13 +50,16 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hasAttribute('data-dong') && box.contains(document.activeElement)) dat(false, 1); });
   nut.onclick = function () { S.chat = S.chat ? 0 : 1; nho('pk-buc', S); veChat(); };
   function trong(k, t) { return el('div', { class: 'trong' }, [boo(k), el('p', {}, [t])]); }
+  /* có cách tính riêng thì máy chủ gửi thêm tổng điểm ở x[5] ('' = không hiện số), không gửi số từng loại bài */
+  function tong(x) { return x.length > 5 ? x[5] : x[2] + x[3] + x[4]; }
+  function donVi(x) { return x.length > 5 ? ' điểm' : ' bài'; }
   function podium(ds) {
-    var L = ds.slice(0, 5).map(function (x, i) { return { h: i + 1, k: x[0], l: lop(x[1]), n: x[2] + x[3] + x[4], x: x }; });
+    var L = ds.slice(0, 5).map(function (x, i) { return { h: i + 1, k: x[0], l: lop(x[1]), n: tong(x), x: x }; });
     /* hạng 1 đứng giữa: 4 2 1 3 5 */
     return el('ol', {}, [4, 2, 1, 3, 5].map(function (h) {
       var x = L[h - 1]; if (!x) return null;
       var c = [x.x[2] && x.x[2] + ' worksheet', x.x[3] && x.x[3] + ' video', x.x[4] && x.x[4] + ' luyện thêm'].filter(Boolean).join(', ');
-      return el('li', { class: 'n' + h, title: c, 'aria-label': 'Hạng ' + h + ': ' + x.k + ', ' + x.l + ', ' + x.n + ' bài (' + c + ')' }, [boo(DANG[h - 1]), el('b', {}, [x.k]), el('small', {}, [x.l]), el('span', { style: '--h:' + [104, 84, 70, 56, 46][h - 1] + 'px' }, [String(h), el('i', {}, [x.n + ' bài'])])]);
+      return el('li', { class: 'n' + h, title: c, 'aria-label': 'Hạng ' + h + ': ' + x.k + ', ' + x.l + (x.n === '' ? '' : ', ' + x.n + donVi(x.x)) + (c ? ' (' + c + ')' : '') }, [boo(DANG[h - 1]), el('b', {}, [x.k]), el('small', {}, [x.l]), el('span', { style: '--h:' + [104, 84, 70, 56, 46][h - 1] + 'px' }, [String(h), x.n === '' ? null : el('i', {}, [x.n + donVi(x.x)])])]);
     }));
   }
   /* vừa mở web: bục hiện lớn 3 giây rồi tự thu vào thanh bên phải. Mỗi lần vào web một lần, chạm đâu cũng đóng được */
@@ -85,7 +88,7 @@
   function veCac() {
     var C = D.cac || []; if (!C.length) { buc.replaceChildren(trong('stars', 'Hết tháng này, Boo sẽ lưu tên các bạn cao nhất ở đây.')); return; }
     buc.replaceChildren(el('p', { class: 'ng' }, ['Bạn cao nhất từng tháng']), el('div', { class: 'cac' }, C.map(function (t) {
-      var x = t.ds[0], b = el('button', { type: 'button' }, [boo('trophy'), el('span', {}, [el('small', {}, [tenThang(t.th).replace('t', 'T')]), el('b', {}, [x[0]]), el('small', {}, [lop(x[1]) + ', ' + (x[2] + x[3] + x[4]) + ' bài'])]), 'Xem']);
+      var x = t.ds[0], b = el('button', { type: 'button' }, [boo('trophy'), el('span', {}, [el('small', {}, [tenThang(t.th).replace('t', 'T')]), el('b', {}, [x[0]]), el('small', {}, [lop(x[1]) + (tong(x) === '' ? '' : ', ' + tong(x) + donVi(x))])]), 'Xem']);
       b.onclick = function () { thg = t; ve(); }; return b;
     })));
   }
