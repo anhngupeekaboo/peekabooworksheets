@@ -17,27 +17,45 @@
     ['Bubble tea', '<path d="M38 18 44 3" fill="none" stroke="#E8508A" stroke-width="6"/><path d="M14 22h36l-5 36q0 3-4 3H23q-4 0-4-3z" fill="#E9BE94"/><path d="M14 22h36l-1 9H15z" fill="#fff"/><g fill="#5A3217" stroke="none"><circle cx="25" cy="54" r="3.6"/><circle cx="33" cy="55" r="3.6"/><circle cx="40" cy="53" r="3.6"/><circle cx="29" cy="47" r="3.6"/><circle cx="37" cy="46" r="3.6"/></g><path d="M10 16h44v7H10z" fill="#FFD204"/>'],
     ['Ice cream', '<path d="M18 34h28L32 61z" fill="#F0A94B"/><path d="m24 36 12 17M40 36 28 53" fill="none" stroke="#B96A00" stroke-width="2"/><circle cx="22" cy="28" r="10" fill="#FF9DBB"/><circle cx="42" cy="28" r="10" fill="#FFE58A"/><circle cx="32" cy="17" r="11" fill="#fff"/><path d="M14 34q4 5 9 1 4 5 9 1 5 4 9-1 5 4 9-1" fill="none"/><circle cx="33" cy="5.5" r="3.5" fill="#E5484D"/>']
   ];
-  /* Boo lớn dần theo cân nặng (1 điểm = 1gr), không giới hạn: tới 1000gr thì tròn vo và giữ cỡ đó; đủ DAY gr thì được nuôi thêm Boo 2, Boo 1 vẫn ở lại, điểm sau đó nuôi Boo 2 lớn.
-     Hình: theme/boo/lon/1.svg … 5.svg, theo đúng thứ tự này. [từ bao nhiêu gr, tên, cỡ khung khi chỉ hiện Boo] */
+  /* Boo lớn dần theo cân nặng (1 điểm = 1gr), không giới hạn: tới 1000gr thì tròn vo và giữ cỡ đó; cứ đủ DAY gr thì được nuôi thêm một Boo, các Boo trước vẫn ở lại.
+     Hình: theme/boo/lon/1.svg … 5.svg, theo đúng thứ tự này; 1n.svg … 5n.svg là lúc ngủ. [từ bao nhiêu gr, tên, cỡ khung khi chỉ hiện Boo] */
   var MUC = [[0, 'Tiny Boo', 74], [100, 'Baby Boo', 88], [300, 'Little Boo', 102], [600, 'Chubby Boo', 126], [1000, 'Round Boo', 154]], DAY = 2500;
   function muc(n) { var m = 0; MUC.forEach(function (x, i) { if (n >= x[0]) m = i; }); return m; }
-  /* cân nặng từng Boo: [n] hoặc [DAY, phần của Boo 2] */
-  function chia(n) { return n < DAY ? [n] : [DAY, n - DAY]; }
-  function ke(n) { var c = chia(n); return 'Boo nặng ' + c[0] + 'gr' + (c.length > 1 ? ', Boo 2 nặng ' + c[1] + 'gr' : ''); }
-  function anh(n) { return '<image href="' + LON + (muc(n) + 1) + '.svg" x="-16" y="14" width="236" height="152"/>'; }
-  /* Boo ngồi trên cân, mặt cân ghi số gr, hai Boo thì hai cân; mat: chỉ có Boo, cho thẻ tên */
-  function boo(n, mat) {
-    var i = document.createElement('i'), c = chia(n), k = MUC[muc(c[0])][2]; i.className = 'mb-b' + (!mat && c.length > 1 ? ' hai' : ''); i.setAttribute('role', 'img'); i.setAttribute('aria-label', ke(n));
-    i.innerHTML = mat ? '<svg viewBox="' + (100 - k / 2) + ' ' + (166 - k) + ' ' + k + ' ' + k + '">' + anh(c[0]) + '</svg>' :
+  /* số Boo bé đang nuôi, không giới hạn; các Boo trước đều đã đủ DAY gr */
+  function so(n) { return Math.floor(n / DAY) + 1; }
+  /* cân nặng các Boo, tối đa toi (mặc định 2) Boo mới nhất */
+  function chia(n, toi) { var a = [n % DAY], t = Math.min(so(n), toi || 2); while (a.length < t) a.unshift(DAY); return a; }
+  /* tên bé đặt cho từng Boo (thẻ tên → Boo của con); chưa đặt: Boo, Boo 2, Boo 3… */
+  var TEN = 'pk-mon-ten';
+  function docTen(b) { try { return (JSON.parse(localStorage.getItem(TEN)) || {})[b] || []; } catch (e) { return []; } }
+  function tenBoo(k) { return docTen(be())[k] || (k ? 'Boo ' + (k + 1) : 'Boo'); }
+  function datTen(b, L, gi) { try { var D = JSON.parse(localStorage.getItem(TEN)) || {}; D[b] = L; localStorage.setItem(TEN, JSON.stringify(D)); if (gi) { localStorage.setItem('pk-mon-tend', b); gui(b); } } catch (e) {} }
+  function ke(n) { var k = so(n); return (k > 1 ? 'Nhà có ' + k + ' Boo. ' : '') + tenBoo(k - 1) + ' nặng ' + n % DAY + 'gr'; }
+  function anh(n, ngu) { return '<image href="' + LON + (muc(n) + 1) + (ngu ? 'n' : '') + '.svg" x="-16" y="14" width="236" height="152"/>'; }
+  /* Boo ngồi trên cân, mặt cân ghi số gr, từ hai Boo thì hai cân (cân đầu ghi ×số Boo đã nuôi xong); mat: chỉ có Boo mới nhất, cho thẻ tên; ngu: đang ngủ */
+  function boo(n, mat, ngu) {
+    var i = document.createElement('i'), c = chia(n), g1 = c[c.length - 1], k = MUC[muc(g1)][2], truoc = so(n) - 1; i.className = 'mb-b' + (!mat && c.length > 1 ? ' hai' : ''); i.setAttribute('role', 'img'); i.setAttribute('aria-label', ke(n));
+    i.innerHTML = mat ? '<svg viewBox="' + (100 - k / 2) + ' ' + (166 - k) + ' ' + k + ' ' + k + '">' + anh(g1, ngu) + '</svg>' :
       '<svg viewBox="24 44 ' + (c.length * 158 - 6) + ' 152">' + c.map(function (g, x) {
         return '<g transform="translate(' + x * 158 + ' 0)"><path d="M46 162H154l7 24q1 6-5 6H44q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="38" y="158" width="124" height="7" rx="3.5" fill="#8FA3E8"/>' + anh(g) +
-          '<rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + g + 'gr</text></g>';
+          '<rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + g + 'gr</text>' +
+          (x || truoc < 2 ? '' : '<rect x="26" y="46" width="' + (truoc > 9 ? 54 : 42) + '" height="28" rx="14" fill="#C2410C" stroke="#fff" stroke-width="2.5"/><text x="' + (truoc > 9 ? 53 : 47) + '" y="67" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="20" fill="#fff">×' + truoc + '</text>') + '</g>';
       }).join('') + '</svg>'; return i;
+  }
+  /* Boo của bé ăn mừng (nhiều Boo thì tối đa 3): mỗi bài một kiểu, bài sau kiểu khác. 0 nhảy tưng tưng, 1 xoay vòng vòng, 2 dance, 3 múa ba lê, 4 shake */
+  function mua(n, kieu) {
+    var o = document.createElement('i'), t = 0; try { t = +localStorage.getItem('pk-mon-mua') || 0; if (kieu == null) localStorage.setItem('pk-mon-mua', (t + 1) % 5); } catch (e) {} if (kieu == null) kieu = t % 5;
+    o.className = 'mb-mua k' + kieu; o.setAttribute('role', 'img'); o.setAttribute('aria-label', 'Boo ăn mừng'); chia(n, 3).forEach(function (g) {
+      var u = document.createElement('u'), k = MUC[muc(g)][2], s = '<svg viewBox="22 6 156 160"><g transform="translate(100 160) scale(' + Math.min(1.5, 150 / k).toFixed(2) + ') translate(-100 -160)">' + anh(g) +
+        (kieu === 3 ? '<path transform="translate(100 146) scale(' + (k / 154).toFixed(2) + ')" d="M-60-10Q0 4 60-10Q82 0 84 12Q74 20 64 12Q54 22 42 14Q30 25 16 16Q0 26-16 16Q-30 25-42 14Q-54 22-64 12Q-74 20-84 12Q-82 0-60-10Z" fill="#FF9DBB" stroke="#fff" stroke-width="3"/>' : '') + '</g></svg>'; u.innerHTML = s; o.append(u);
+    });
+    if (kieu === 2) ['♪', '♫'].forEach(function (x) { var b = document.createElement('b'); b.textContent = x; o.append(b); });
+    return o;
   }
   /* câu nhắc mức kế tiếp */
   function len(n) {
-    var c = chia(n), g = c[c.length - 1], k = MUC[muc(g) + 1], b = c.length > 1 ? 'Boo 2' : 'Boo';
-    return k ? 'Thêm ' + (k[0] - g) + 'gr nữa là ' + b + ' thành ' + k[1] : c.length > 1 ? 'Làm bài tiếp là Boo 2 nặng thêm nữa' : 'Thêm ' + (DAY - n) + 'gr nữa là được nuôi thêm Boo 2';
+    var g = n % DAY, k = MUC[muc(g) + 1];
+    return 'Thêm ' + ((k ? k[0] : DAY) - g) + 'gr nữa là ' + (k ? tenBoo(so(n) - 1) + ' thành ' + k[1] : 'được nuôi thêm Boo ' + (so(n) + 1));
   }
   function doc() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
   function diem(s, t) { return Math.max(1, Math.min(10, Math.round(s / t * 10))); }
@@ -50,7 +68,7 @@
   function cong(be, P) {
     var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1; P.forEach(function (p) { var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
     try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(C, JSON.stringify([be, cuoi])); } catch (e) {}
-    var co = 0; for (var k in B) co += B[k]; if (them) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them) gui(be); return { them: them, co: co };
+    var co = 0; for (var k in B) co += B[k]; if (them) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them) gui(be); try { localStorage.setItem('pk-mon-an', Date.now()); } catch (e) {} return { them: them, co: co };
   }
   /* lưu cân nặng: gửi các bài đã làm của bé lên, nhận về bản đã gộp (mỗi bài giữ lần cao nhất). Gửi khi vừa được thêm đồ ăn, và mỗi 30 phút khi mở trang.
      Chưa gửi được (mất mạng) thì lần mở trang sau gửi lại. Khách, giáo viên: không gửi */
@@ -59,9 +77,9 @@
     if (window.PKBOO_LON || !b || be() !== b) return; if (dang) { nua = 1; return; }
     var h, s, a; try { h = JSON.parse(localStorage.getItem('pka-hs')); s = JSON.parse(localStorage.getItem('pka-student')) || {}; a = JSON.parse(sessionStorage.getItem('pka-assign')) || {}; localStorage.removeItem(L); } catch (e) { return; }
     h = h && (h.nick || h.name) === b ? h : { name: s.given || s.name, nick: s.nick, cls: a.c }; if (!h.name || !h.cls) return;
-    dang = 1;
-    fetch(EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'boo_nuoi', lop: h.cls, n: h.name, k: h.nick && h.nick !== h.name ? h.nick : '', mon: doc()[b] || {} }) }).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r.ok) return; var D = doc(), B = D[b] || (D[b] = {}), doi = 0; for (var k in r.mon) if (r.mon[k] > (B[k] || 0)) { B[k] = r.mon[k]; doi = 1; }
+    var dat = localStorage.getItem('pk-mon-tend') === b, cuTen = JSON.stringify(docTen(b)); dang = 1;
+    fetch(EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'boo_nuoi', lop: h.cls, n: h.name, k: h.nick && h.nick !== h.name ? h.nick : '', mon: doc()[b] || {}, ten: dat ? docTen(b) : null }) }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) return; if (dat && cuTen === JSON.stringify(docTen(b))) localStorage.removeItem('pk-mon-tend'); else if (!dat && r.ten && r.ten.length) datTen(b, r.ten); var D = doc(), B = D[b] || (D[b] = {}), doi = 0; for (var k in r.mon) if (r.mon[k] > (B[k] || 0)) { B[k] = r.mon[k]; doi = 1; }
       try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(L, JSON.stringify([b, Date.now()])); } catch (e) {}
       if (doi) { goc(); document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: b, co: tong(b) } })); }
     }).catch(function () {}).then(function () { dang = 0; if (nua) { nua = 0; gui(b); } });
@@ -106,9 +124,12 @@
       var g = document.createElement('span'), s = document.createElement('span'); g.className = 'mb-g'; s.className = 'mb-n'; g.title = MON[top - 1][0] + ', ' + n + 'gr'; s.textContent = n; g.append(hinh(top), s); a.append(g);
     });
   }
-  var st = document.createElement('style'); st.textContent = '.mb-b{display:block;font-style:normal;flex:none}.mb-b svg{display:block;width:100%;height:100%}.mb-roi{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483640}@media print{.mb-roi{display:none}}.mb-i{display:block;width:30px;height:30px;flex:none}.mb-i svg{display:block;width:100%;height:100%}' +
+  var st = document.createElement('style'); st.textContent = '.mb-mua{display:flex;justify-content:center;gap:2px;position:relative;font-style:normal}.mb-mua u{display:block;text-decoration:none;width:112px;height:115px;transform-origin:50% 96%}.mb-mua u:nth-of-type(2){animation-delay:.22s!important}.mb-mua u:nth-of-type(3){animation-delay:.44s!important}.mb-mua svg{display:block;width:100%;height:100%}.mb-mua b{position:absolute;top:26px;left:calc(50% - 84px);font:800 30px/1 "Baloo 2",Nunito,sans-serif;color:#C2410C;animation:mb-not 1.1s ease-in-out 8 both}.mb-mua b+b{left:auto;right:calc(50% - 84px);color:#32469D;animation-delay:.5s}' +
+    '@keyframes mb-tung{0%,100%{transform:scale(1.08,.88)}45%,55%{transform:translateY(-24px) scale(.95,1.06)}}@keyframes mb-xoay{0%{transform:rotate(0)}70%,100%{transform:rotate(360deg)}}@keyframes mb-dance{0%,100%{transform:translateX(-12px) rotate(-11deg)}25%{transform:translateY(-8px)}50%{transform:translateX(12px) rotate(11deg)}75%{transform:translateY(-8px)}}@keyframes mb-bale{0%{transform:scaleX(1)}25%{transform:translateY(-9px) scaleX(.12)}50%{transform:translateY(-13px) scaleX(-1)}75%{transform:translateY(-9px) scaleX(.12)}100%{transform:scaleX(1)}}@keyframes mb-shake{0%,100%{transform:translateX(-6px) rotate(-5deg)}50%{transform:translateX(6px) rotate(5deg)}}@keyframes mb-not{0%{opacity:0;transform:translateY(14px)}40%{opacity:1}100%{opacity:0;transform:translateY(-22px) rotate(14deg)}}' +
+    '.mb-mua.k0 u{animation:mb-tung .62s ease-in-out 13}.mb-mua.k1 u{animation:mb-xoay 1.3s ease-in-out 6;transform-origin:50% 60%}.mb-mua.k2 u{animation:mb-dance 1s ease-in-out 8}.mb-mua.k3 u{animation:mb-bale 1.5s linear 5}.mb-mua.k4 u{animation:mb-shake .17s ease-in-out 46 alternate}@media(prefers-reduced-motion:reduce){.mb-mua u,.mb-mua b{animation:none!important}}' +
+    '.mb-b{display:block;font-style:normal;flex:none}.mb-b svg{display:block;width:100%;height:100%}.mb-roi{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483640}@media print{.mb-roi{display:none}}.mb-i{display:block;width:30px;height:30px;flex:none}.mb-i svg{display:block;width:100%;height:100%}' +
     '.mb-g{position:absolute;top:-15px;right:-13px;width:30px;height:30px}.mb-n{position:absolute;right:-7px;bottom:-3px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#C2410C;border:2px solid #fff;box-sizing:border-box;color:#fff;font:800 11px/14px Nunito,sans-serif;text-align:center}.plist a.mb-co{position:relative;margin:8px 10px 2px 0}.hwa.mb-co,.htk a.mb-co{position:relative}.hwa .mb-g{top:-12px;right:-4px;width:36px;height:36px;z-index:2}.hwa.me .mb-g{right:auto;left:-15px}.hwa .mb-i{width:36px;height:36px}.htk .mb-g{top:-10px;right:-4px;z-index:2}.lst .mb-g{top:-11px;right:-7px;width:32px;height:32px;z-index:3}.lst .mb-i{width:32px;height:32px}.lcw .mb-g{top:1px;right:6px;width:26px;height:26px;z-index:2}.lcw .mb-i{width:26px;height:26px}'; document.head.append(st);
-  window.PKMon = { MON: MON, diem: diem, ten: function (d) { return MON[d - 1][0]; }, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, be: be };
+  window.PKMon = { MON: MON, diem: diem, ten: function (d) { return MON[d - 1][0]; }, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be };
   document.addEventListener('pk:parts', goc); document.addEventListener('pk:vao', moGui); goc(); moGui();
   var cho; addEventListener('resize', function () { clearTimeout(cho); cho = setTimeout(goc, 200); });   /* đường ray vẽ lại khi đổi cỡ màn hình */
 })();

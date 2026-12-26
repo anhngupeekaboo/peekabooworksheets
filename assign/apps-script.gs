@@ -1170,9 +1170,9 @@ function hsVao_(d) {
 }
 
 /* ===== Nuôi Boo (assign/mon-boo.js) =====
-   boo_nuoi: { lop, n, k, mon: { mã bài: 1–10 } } của một bé có trong lớp → gộp với bản đã lưu (mỗi bài giữ lần cao nhất), trả lại bản gộp. Tab "🍰 Nuôi Boo", mỗi bé 1 dòng
+   boo_nuoi: { lop, n, k, mon: { mã bài: 1–10 } } của một bé có trong lớp → gộp với bản đã lưu (mỗi bài giữ lần cao nhất), trả lại bản gộp. ten: tên bé đặt cho từng Boo (chỉ gửi khi vừa đổi). Tab "🍰 Nuôi Boo", mỗi bé 1 dòng
    theo họ tên + nickname, nên lên lớp vẫn còn. Không có đăng nhập: chỉ là trò chơi, không dùng để tính điểm hay vinh danh. */
-var BOO_TAB = '🍰 Nuôi Boo', BOO_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Cân nặng (gr)', 'Cập nhật', 'Các bài (đừng sửa tay)'];
+var BOO_TAB = '🍰 Nuôi Boo', BOO_HEAD = ['Họ tên', 'Nickname', 'Lớp', 'Cân nặng (gr)', 'Cập nhật', 'Các bài (đừng sửa tay)', 'Tên các Boo'];
 function booNuoi_(d) {
   var o = vwLop_(d.lop), b = vwBe_(o, d); if (!b) return { ok: false };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
@@ -1181,13 +1181,14 @@ function booNuoi_(d) {
     if (!sh) { sh = ss.insertSheet(BOO_TAB, ss.getNumSheets()); sh.getRange(1, 1, 1, BOO_HEAD.length).setValues([BOO_HEAD]).setFontWeight('bold').setBackground('#fff1c2'); sh.setFrozenRows(1); }
     var n = sh.getLastRow() - 1, ten = n > 0 ? sh.getRange(2, 1, n, 2).getValues() : [], khoa = vnKey_(b[0]) + '|' + vnKey_(b[2]), r = -1;
     for (var i = 0; i < ten.length; i++) if (vnKey_(ten[i][0]) + '|' + vnKey_(ten[i][1]) === khoa) { r = i + 2; break; }
-    var cu = {}, moi = d.mon && typeof d.mon === 'object' ? d.mon : {}, doi = false, nang = 0;
-    if (r > 0) try { cu = JSON.parse(sh.getRange(r, 6).getValue()) || {}; } catch (e) { return { ok: false }; }
+    var cu = {}, ten2 = [], moi = d.mon && typeof d.mon === 'object' ? d.mon : {}, doi = false, nang = 0;
+    if (r > 0) try { var hai = sh.getRange(r, 6, 1, 2).getValues()[0]; cu = JSON.parse(hai[0]) || {}; ten2 = JSON.parse(hai[1] || '[]'); } catch (e) { return { ok: false }; }
     Object.keys(moi).slice(0, 2000).forEach(function (k) { var v = Math.floor(+moi[k]); if (/^[\w\/#.%-]{1,140}$/.test(k) && k !== '__proto__' && v >= 1 && v <= 10 && v > (cu[k] || 0)) { cu[k] = v; doi = true; } });
+    if (Array.isArray(d.ten)) { var t3 = d.ten.slice(0, 200).map(function (x) { return clean_(x, 12).replace(/[<>&"]/g, ''); }); if (JSON.stringify(t3) !== JSON.stringify(ten2)) { ten2 = t3; doi = true; } }
     var s = JSON.stringify(cu); if (s.length > 48000) return { ok: false };   /* một ô chỉ chứa 50.000 ký tự */
     Object.keys(cu).forEach(function (k) { nang += cu[k]; });
-    if (doi) sh.getRange(r > 0 ? r : sh.getLastRow() + 1, 1, 1, BOO_HEAD.length).setValues([[b[0], b[2], o.lop, nang, new Date(), s]]);
-    return { ok: true, mon: cu };
+    if (doi) sh.getRange(r > 0 ? r : sh.getLastRow() + 1, 1, 1, BOO_HEAD.length).setValues([[b[0], b[2], o.lop, nang, new Date(), s, JSON.stringify(ten2)]]);
+    return { ok: true, mon: cu, ten: ten2 };
   } finally { lock.releaseLock(); }
 }
 
