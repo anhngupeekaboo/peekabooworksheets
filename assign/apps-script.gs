@@ -708,7 +708,50 @@ function vdNam_(d) {
    Trang này công khai: chỉ tính bé có trong DS HS, chỉ trả nickname (hoặc tên gọi) và lớp, không trả họ tên đầy đủ, không trả điểm.
    chat: các bạn vừa làm bài trong 3 ngày qua, mới nhất trước, mỗi bé mỗi Day một dòng: [tên, lớp, loại, tên bài, số bài, lúc làm]. */
 var BUC_TUAN = 10, BUC_MAX = 5, BUC_CHAT = 40;
-function bucTinh_(now) {
+/* Cách tính riêng của Peekaboo (Dashboard → Cách tính vinh danh, office/cachtinh.js). Chỉ tài khoản Tổng đọc và sửa được; trang học sinh không nhận các số này.
+   Lưu ở Script Properties BUC_CACH = [{ tu: ngày bắt đầu, c: cách tính | null = mỗi bài 1 điểm như cũ }…], ngày nào tính theo cách của ngày đó.
+   c: { dg: điểm bài cô giao, dl: bài tự luyện, dv: video, pt: % đúng ít nhất, cau: số câu ít nhất của bài tự luyện, cap: 1 = bài tự luyện phải đúng cấp độ của lớp trở lên,
+   max: số bài tự luyện được tính mỗi ngày (0 = không giới hạn), hien: 1 = bục hiện tổng điểm }.
+   Trên GitHub để BUC_DAU = null (số gợi ý lần đầu nằm trong bản dán) vì kho code này ai cũng xem được. */
+var BUC_DAU = null, BUC_CO = { dg: [0, 20], dl: [0, 20], dv: [0, 20], pt: [0, 100], cau: [0, 50], cap: [0, 1], max: [0, 50], hien: [0, 1] };
+function bucCach_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('BUC_CACH') || '[]'); } catch (e) { return []; } }
+function bucCap_(s) { var m = String(s).toLowerCase().replace(/[\s_]+/g, '-').match(/(?:^|[\/-])(pre-starters|starters|movers|flyers|ket|pet|fce)(?=$|[\/\-\d])/); return m ? ['pre-starters', 'starters', 'movers', 'flyers', 'ket', 'pet', 'fce'].indexOf(m[1]) + 1 : 0; }
+/* chấm một danh sách việc { id, d, o, n, di, so, giao, cap, l } theo cách của từng ngày → { bé: { t: điểm, w, v, x: số bài được tính, bo: số bài không tính, tb } }. office/cachtinh.js có bản giống hệt để xem thử, sửa thì sửa cả hai */
+function bucCham_(viec, cachNgay) {
+  var by = {}, dem = {};
+  viec.forEach(function (x) {
+    var b = by[x.id] || (by[x.id] = { t: 0, w: 0, v: 0, x: 0, bo: 0, s: 0, m: 0 }), c = cachNgay(x.d), p = 1;
+    if (c && x.o === 'v') p = c.dv;
+    else if (c) {
+      p = x.giao ? c.dg : c.dl; if (x.di * 100 + 1e-6 < c.pt) p = 0;
+      if (!x.giao) { if (x.so < c.cau || (c.cap && x.cap && x.cap < x.l)) p = 0; if (p && c.max) { var k = x.id + '|' + x.d; dem[k] = (dem[k] || 0) + 1; if (dem[k] > c.max) p = 0; } }
+    }
+    if (!p) { b.bo += x.n; return; }
+    b.t += p * x.n; b[x.o] += x.n; if (x.o !== 'v') { b.s += x.di; b.m++; }
+  });
+  Object.keys(by).forEach(function (i) { var b = by[i]; b.tb = b.m ? b.s / b.m : 0; });
+  return by;
+}
+function bucAdmin_(d) { var err = auth_(d); return err || (CENTER_ROLES[clean_(d.gv, 60)] === 'admin' && !d.xem ? '' : 'Chỉ tài khoản Tổng xem được phần này.'); }
+function bucSach_(c) { var o = {}; Object.keys(BUC_CO).forEach(function (k) { var n = Math.round(+(c || {})[k]); o[k] = Math.max(BUC_CO[k][0], Math.min(BUC_CO[k][1], n || 0)); }); return o; }
+function bucCd_(d) {
+  var err = bucAdmin_(d); if (err) return { ok: false, error: err };
+  var now = new Date(), o = bucTinh_(now, true), t2 = ymd_(moiThu2_(now));
+  return { ok: true, nay: ymd_(now), t2: t2, cach: bucCach_(), dau: BUC_DAU, ky: o.ky, be: o.be, viec: o.viec };
+}
+function bucLuu_(d) {
+  var err = bucAdmin_(d); if (err) return { ok: false, error: err };
+  var now = new Date(), nay = ymd_(now), t2 = ymd_(moiThu2_(now)), tu = { thang: nay.slice(0, 7) + '-01', tuan: t2, sau: addDays_(t2, 7) }[d.tu]; if (!tu) return { ok: false, error: 'Chưa chọn ngày bắt đầu.' };
+  var c = d.c ? bucSach_(d.c) : null; if (c && !(c.dg + c.dl + c.dv)) return { ok: false, error: 'Cần ít nhất một loại bài có điểm.' };
+  return gyKhoa_(function () {
+    var L = bucCach_().filter(function (x) { return x.tu < tu; }), cu = L.filter(function (x) { return x.tu < addDays_(nay, -100); });
+    if (cu.length > 1) L = L.slice(cu.length - 1);
+    L.push({ tu: tu, c: c }); PropertiesService.getScriptProperties().setProperty('BUC_CACH', JSON.stringify(L));
+    CacheService.getScriptCache().removeAll(['buc1t', 'bucdang']);   /* lượt mở web kế tiếp tính lại ngay */
+    return { ok: true, cach: L };
+  });
+}
+function bucTinh_(now, rieng) {
   var nay = ymd_(now), t2 = ymd_(moiThu2_(now)), th = nay.slice(0, 7), thT = addDays_(th + '-01', -1).slice(0, 7);
   var ky = { tuan: [t2, addDays_(t2, 6)], tuanT: [addDays_(t2, -7), addDays_(t2, -1)], thang: [th + '-01', addDays_(ymd_(new Date(+th.slice(0, 4), +th.slice(5, 7), 1, 12)), -1)], thangT: [thT + '-01', addDays_(th + '-01', -1)] };
   var ro = roster_(), ten = {}, lopCua = function (t) { var k = fbKey_(t); return [k, k.replace(/^GRF/, ''), 'GRF' + k].filter(function (x) { return ro[x]; })[0] || ''; };
@@ -738,24 +781,27 @@ function bucTinh_(now) {
         if (!(r[C.date] instanceof Date) || !(+r[C.total] > 0) || r[C.last] === '' || !(+r[C.last] > 0 || +r[C.first] > 0) || /^Đã làm 0\//.test(r[C.sec])) return;
         var id = beCua(r[C.cls], r[C.name], r[C.nick]); if (!id) return;
         var u = String(r[C.url]), ex = id + '|' + u.replace(/[?#].*$/, '') + '|' + (u.match(/#.*$/) || [''])[0] + '|' + (/\/bai-\d+\//.test(u) ? '' : String(r[C.sec]).replace(/ · (Lần|Sửa) .*$/, ''));
-        var d = ymd_(r[C.date]), q = bai[ex], di = Math.min(1, Math.max(+r[C.first] || 0, +r[C.last]) / +r[C.total]);
+        var d = ymd_(r[C.date]), q = bai[ex], giao = String(r[C.gv]).trim() ? 1 : 0, di = Math.min(1, Math.max(+r[C.first] || 0, +r[C.last]) / +r[C.total]);
         noi(id, isExam_(u) ? 'x' : 'w', tenBai(r, u), ex, 1, +r[C.date]);
-        if (!q) { q = bai[ex] = { id: id, d: d, o: isExam_(u) ? 'x' : 'w', n: 1, di: di }; viec.push(q); } else { if (d < q.d) q.d = d; q.di = Math.max(q.di, di); }
+        if (!q) { q = bai[ex] = { id: id, d: d, o: isExam_(u) ? 'x' : 'w', n: 1, di: di, so: +r[C.total], giao: giao, cap: bucCap_(u.replace(/^.*?\/peekabooworksheets/, '').replace(/[?#].*$/, '')), l: bucCap_(String(r[C.cls]).trim()) }; viec.push(q); } else { if (d < q.d) q.d = d; q.di = Math.max(q.di, di); q.so = Math.max(q.so, +r[C.total]); q.giao = q.giao || giao; }
       });
     }
   };
   doc(SpreadsheetApp.getActiveSpreadsheet()); try { doc(examBook_(false)); } catch (e) { console.error(e); }
   vidRows_().forEach(function (r) { if (r[VD.ngay] < ky.thangT[0] || !(+r[VD.v] > 0)) return; var id = beCua(r[VD.lop], r[VD.ten], r[VD.nick]); if (!id) return; viec.push({ id: id, d: r[VD.ngay], o: 'v', n: +r[VD.v] }); if (r[VD.ngay] >= ymd_(new Date(cu))) noi(id, 'v', String(r[VD.loai] || ''), r[VD.id] || r[VD.at], +r[VD.v], moiLuc_(r[VD.at])); });
+  viec.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  if (rieng) {   /* Dashboard: đủ dữ liệu để xem thử ngay trên máy */
+    var ids = Object.keys(ten), so = {}; ids.forEach(function (i, n) { so[i] = n; });
+    return { ky: ky, be: ids.map(function (i) { return [ten[i].k, ten[i].l]; }), viec: viec.filter(function (x) { return x.d >= ky.thangT[0]; }).map(function (x) { return [so[x.id], x.d, x.o, x.n, x.di == null ? 1 : Math.round(x.di * 1000) / 1000, x.so || 0, x.giao || 0, x.cap || 0, x.l || 0]; }) };
+  }
+  var cach = bucCach_(), cachNgay = function (d) { var c = null; cach.forEach(function (x) { if (x.tu <= d) c = x.c; }); return c; };
   var ra = { ok: true, luc: Utilities.formatDate(now, TZ, 'HH:mm dd/MM') };
   Object.keys(ky).forEach(function (k) {
-    var by = {};
-    viec.forEach(function (x) {
-      if (x.d < ky[k][0] || x.d > ky[k][1]) return;
-      var b = by[x.id] || (by[x.id] = { k: ten[x.id].k, l: ten[x.id].l, w: 0, v: 0, x: 0, s: 0, m: 0 }); b[x.o] += x.n; if (x.di != null) { b.s += x.di; b.m++; }
-    });
-    var ds = Object.keys(by).map(function (i) { var b = by[i]; b.t = b.w + b.v + b.x; b.tb = b.m ? b.s / b.m : 0; return b; })
+    /* có cách tính riêng thì chỉ gửi tổng điểm (hoặc không gửi số nào), không gửi số từng loại để không lộ cách tính */
+    var by = bucCham_(viec.filter(function (x) { return x.d >= ky[k][0] && x.d <= ky[k][1]; }), cachNgay), c = cachNgay(ky[k][1] < nay ? ky[k][1] : nay);
+    var ds = Object.keys(by).filter(function (i) { return by[i].t > 0; }).map(function (i) { var b = by[i]; b.k = ten[i].k; b.l = ten[i].l; return b; })
       .sort(function (a, b) { return b.t - a.t || b.tb - a.tb || b.v - a.v || String(a.k).localeCompare(String(b.k)); });
-    ra[k] = { tu: ky[k][0], den: ky[k][1], n: ds.length, ds: ds.slice(0, BUC_MAX).map(function (b) { return [b.k, b.l, b.w, b.v, b.x]; }) };
+    ra[k] = { tu: ky[k][0], den: ky[k][1], n: ds.length, ds: ds.slice(0, BUC_MAX).map(function (b) { return c ? [b.k, b.l, 0, 0, 0, c.hien ? b.t : ''] : [b.k, b.l, b.w, b.v, b.x]; }) };
   });
   ra.chat = Object.keys(chat).map(function (k) { return chat[k]; }).sort(function (a, b) { return b.at - a.at; }).slice(0, BUC_CHAT)
     .map(function (x) { return [ten[x.id].k, ten[x.id].l, x.o, x.t, Object.keys(x.e).reduce(function (s, e) { return s + x.e[e]; }, 0), x.at]; });
@@ -1480,6 +1526,8 @@ function doPost(e) {
   if (d.type === 'login') return json_(login_(d));
   if (d.type === 'hs_lop') return json_(hsLop_(d));
   if (d.type === 'hs_vao') return json_(hsVao_(d));
+  if (d.type === 'buc_cd') return json_(bucCd_(d));
+  if (d.type === 'buc_luu') return json_(bucLuu_(d));
   if (d.type === 'pw_change') return json_(pwChange_(d));
   if (d.type === 'lp_key') return json_(lpKey_(d));
   if (d.type === 'lp_thay') return json_(lpThay_(d));
