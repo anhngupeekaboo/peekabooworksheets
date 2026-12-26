@@ -125,7 +125,7 @@
     var thi = ngayO(F.thi, function (v) { var cu = F.thi; F.thi = v; F.be.forEach(function (b) { if (b.thi === v) b.thi = ''; }); if (cu !== v) F.kn.forEach(function (k) { if (k.d === v) k.d = ''; }); goiY(F); veKn(); veMoc(); veBe(); veTl(); }, add(F.tu || nay(), 1));
     var ghi = I(F.ghi, { maxlength: 400, placeholder: 'VD: Mang giấy khai sinh, bút chì 2B' }); ghi.onchange = function () { F.ghi = ghi.value.trim(); };
     /* 🔍 tìm bé: theo tên, tên tiếng Anh hoặc lớp. Chưa gõ gì thì gợi ý bé đang học đúng cấp độ thi */
-    var q = el('input', { type: 'search', placeholder: 'Tìm học sinh: gõ tên bé hoặc lớp', 'aria-label': 'Tìm học sinh', autocomplete: 'off', maxlength: 60 });
+    var q = el('input', { type: 'search', placeholder: 'Gõ tên bé hoặc lớp', 'aria-label': 'Tìm học sinh', autocomplete: 'off', maxlength: 60 });
     q.oninput = q.onfocus = function () { xin = '1'; timBe(); }; q.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = kqO.querySelector('button'); if (b && q.value.trim()) b.click(); } else if (e.key === 'Escape' && kqO.firstChild) { e.preventDefault(); e.stopPropagation(); xin = ''; timBe(); } };
     var timO = el('div', { class: 'ot-tim' }, q);
     function chon(x) { return F.be.some(function (b) { return b.n === x.n && b.k === x.k; }); }
