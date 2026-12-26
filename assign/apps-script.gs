@@ -272,11 +272,14 @@ function auth_(d) {
   var acc = secretTab_('🔐 Tài khoản GV');
   var rows = acc ? acc.getDataRange().getDisplayValues() : [], ok = false;
   for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && rows[i][1].trim() !== '' && rows[i][1].trim() === pw) ok = true;
-  if (!ok) { cache.put(key, String(fails + 1), 900); return 'Sai tên hoặc mật khẩu.'; }
+  if (!ok) {   /* giáo viên nhập sai bao nhiêu lần cũng không bị khoá, chỉ chờ 1 giây; tài khoản quản lý (Văn phòng, Tổng…) vẫn khoá 15 phút sau 5 lần */
+    if (lichGvs_().some(function (g) { return g.web === gv; })) Utilities.sleep(1000); else cache.put(key, String(fails + 1), 900);
+    return 'Sai tên hoặc mật khẩu.';
+  }
   cache.remove(key);
   return '';
 }
-/* Cô tự đổi mật khẩu trên trang giáo viên (giaovien/doimk.js): phải nhập đúng mật khẩu đang dùng (sai 5 lần thì khoá 15 phút như đăng nhập).
+/* Cô tự đổi mật khẩu trên trang giáo viên (giaovien/doimk.js): phải nhập đúng mật khẩu đang dùng (giáo viên nhập sai không bị khoá, xem auth_).
    Ghi thẳng vào tab "🔐 Tài khoản GV" nên quản lý vẫn xem và đặt lại được. Tài khoản quản lý (Văn phòng, Tổng, Doanh thu…) chỉ sửa trong file. */
 function pwBad_(p) { return !/^[A-Za-z0-9!@#$%&*_.?-]{6,30}$/.test(p) || /^[@-]/.test(p); }
 function pwChange_(d) {
