@@ -173,6 +173,7 @@ def inputs(t, ans):
         b = ''.join(f'<button type="button" data-v="{v}">{v}</button>' for v in ('TRUE', 'FALSE', 'NOT GIVEN'))
         return f'<div class="tf"><input class="gap" data-a="{e(ans[int(m[1]) - 1][0])}" type="text" readonly tabindex="-1" aria-label="Question {m[1]}">{b}</div>'
     t = re.sub(r'\{(\d+):tf\}', tfng, t)
+    t = re.sub(r'\{(\d+):yn\}', lambda m: tfng(m).replace('TRUE', 'YES').replace('FALSE', 'NO'), t)
     t = re.sub(r'\{(\d+):abc\}', lambda m: '<div class="tf">' + f'<input class="gap" data-a="{e(ans[int(m[1]) - 1][0])}" type="text" readonly tabindex="-1" aria-label="Question {m[1]}">' + ''.join(f'<button type="button" data-v="{v}">{v}</button>' for v in 'ABC') + '</div>', t)
     t = re.sub(r'\{(\d+):no\}', r'<button class="no" type="button" data-q="\1" aria-label="Show where answer \1 is">\1</button>', t)
     return re.sub(r'\{(\d+)\}', f, t)

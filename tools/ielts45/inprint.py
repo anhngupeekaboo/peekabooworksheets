@@ -45,7 +45,7 @@ note = lambda t: B(e(t), 'nt')
 tf = '<span class="tf"><span>TRUE</span><span>FALSE</span><span>NOT GIVEN</span></span>'
 def ins(t, n0=1):
     t = re.sub(r'<button[^>]*>.*?</button>', '', t)
-    t = re.sub(r'\{(\d+):abc\}', '<span class="tf"><span>A</span><span>B</span><span>C</span></span>', t); t = re.sub(r'\{(\d+):tf\}', tf, t); t = re.sub(r'\{(\d+):no\}', r'<b class="n">\1</b> ', t)
+    t = re.sub(r'\{(\d+):abc\}', '<span class="tf"><span>A</span><span>B</span><span>C</span></span>', t); t = re.sub(r'\{(\d+):tf\}', tf, t); t = re.sub(r'\{(\d+):yn\}', tf.replace('TRUE', 'YES').replace('FALSE', 'NO'), t); t = re.sub(r'\{(\d+):no\}', r'<b class="n">\1</b> ', t)
     return re.sub(r'\{(\d+)\}', lambda m: f'<b class="n">{m[1]}</b>{line(20)}', t)
 def paras(t): return ''.join(B(p, 'ps') for p in re.findall(r'<p[^>]*>.*?</p>', t, re.S)) or B(t)
 
