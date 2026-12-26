@@ -477,9 +477,9 @@ DAYS = [
        ('Hotels account for 52%, which is just over [[half]].', '52% cao hơn một nửa một chút.'),
        ('~Hotels account for 52%, which is the highest figure.', 'Câu chính, which is + nhận xét.'),
        ('~Campsites account for 15%, while hotels account for 52%.', 'Câu 1, while câu 2.'),]},
-     {'b': 'write', 'tag': 'Step 2', 'title': 'Write four sentences', 'min': 40, 
+     {'b': 'write', 'tag': 'Step 2', 'title': 'Write four sentences', 'min': 36, 
       'chart': {'kind': 'pie', 'title': 'Where visitors to Hilltop stay', 'data': [['Hotels', 52, '🏨'], ['Holiday apartments', 22, '🏢'], ['Campsites', 15, '⛺'], ['Friends’ homes', 11, '🏠']]}, 'task': '<p>Write FOUR sentences about the pie chart. Use each formula once.</p>', 
-      'steps': [('Formula 4', 'N + **account for** + X%', 8), ('Formula 5', 'N + **have the highest percentage, at** X%', 8), ('Formula 6', '…, **while** …', 12), ('Formula 7', '…, **which is** the lowest figure', 10)], 'check': ['<b>account for</b>: don’t forget “for”', '<b>have / has</b> matches the subject', 'Use <b>while</b> or <b>which is</b> to join sentences, not only a comma'], 'model': '<p>Holiday apartments account for 22% of visitors’ choices.</p><p>Hotels have the highest percentage, at 52%.</p><p>Campsites account for 15%, while holiday apartments account for 22%.</p><p>Friends’ homes account for only 11%, which is the lowest figure.</p>'},]},
+      'steps': [('Formula 4', 'N + **account for** + X%', 8), ('Formula 5', 'N + **have the highest percentage, at** X%', 8), ('Formula 6', '…, **while** …', 11), ('Formula 7', '…, **which is** the lowest figure', 9)], 'check': ['<b>account for</b>: don’t forget “for”', '<b>have / has</b> matches the subject', 'Use <b>while</b> or <b>which is</b> to join sentences, not only a comma'], 'model': '<p>Holiday apartments account for 22% of visitors’ choices.</p><p>Hotels have the highest percentage, at 52%.</p><p>Campsites account for 15%, while holiday apartments account for 22%.</p><p>Friends’ homes account for only 11%, which is the lowest figure.</p>'},]},
    {'t': 'dict', 'title': 'Calling about a flat', 
     'segs': [
      [['Tom', 'Hello. Is the [[flat]] on Hill Road still [[available]]?'], ['Mrs Green', 'Yes, it is. Can I have your [[name]], please?']],

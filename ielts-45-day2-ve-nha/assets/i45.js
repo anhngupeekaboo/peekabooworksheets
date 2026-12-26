@@ -41,6 +41,14 @@ I.write=(id,mn)=>{const sp=document.getElementById(id),ft=sp.nextElementSibling,
  bs.onclick=()=>{if(few()){PK.toast('Write at least '+Math.ceil(mn/2)+' words before you submit.');return}
   const d={ex,text:T.map(x=>x.value.trim()).filter(Boolean).join('\n\n'),words:all(),done:(ok,msg)=>{st.textContent=(ok?'✔ ':'⚠ ')+msg;bs.disabled=false;if(ok)bs.textContent='✔ Submit again'}};
   bs.disabled=true;if(document.dispatchEvent(new CustomEvent('pk:write',{detail:d,cancelable:true})))d.done(false,'Not sent. Log in as a student to send your writing.')}};
+/* bài thi thử: cộng số câu đúng lần đầu của các phần, đổi ra band ước lượng (theo thang 40 câu) */
+const BT={L:[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3]],R:[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3]]};
+I.band=(k,day,part,all)=>{const box=document.getElementById('band'),key='i45b:'+day+k,N=all.reduce((a,x)=>a+x[1],0),cut=BT[k].map(([m,b])=>[Math.ceil(m*N/40),b]).filter((r,i,a)=>!i||r[0]!==a[i-1][0]);let S={};try{S=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+ const draw=()=>{const got=all.filter(x=>S[x[0]]!=null),s=got.reduce((a,x)=>a+S[x[0]],0),full=got.length===all.length,hit=full?cut.find(r=>s>=r[0]):null;
+  box.querySelector('.bdp').innerHTML=all.map(x=>'<li><span>'+x[2]+'</span><b>'+(S[x[0]]!=null?S[x[0]]+'/'+x[1]:'–')+'</b></li>').join('')+'<li class="t"><span>Total</span><b>'+s+'/'+N+'</b></li>';
+  box.querySelector('.bdr').innerHTML=full?'Your '+(k==='L'?'Listening':'Reading')+' band is about <b>'+(hit?hit[1].toFixed(1):'below 3.0')+'</b>':'Finish the other '+(all.length-got.length>1?'parts':'part')+' to see your band.';
+  box.querySelector('.bdt').innerHTML='<tr><th>Correct answers</th>'+cut.map((r,i)=>'<td'+(hit===r?' class="on"':'')+'>'+(i?(cut[i-1][0]-1>r[0]?r[0]+'–'+(cut[i-1][0]-1):r[0]):(r[0]<N?r[0]+'–'+N:N))+'</td>').join('')+'</tr><tr><th>Band</th>'+cut.map(r=>'<td'+(hit===r?' class="on"':'')+'>'+r[1].toFixed(1)+'</td>').join('')+'</tr>'};
+ const main=document.getElementById('rf');document.addEventListener('pk:score',e=>{if(e.detail.el===main&&e.detail.stage==='first'){S[part]=e.detail.score;try{localStorage.setItem(key,JSON.stringify(S))}catch(x){}draw();box.hidden=false}});draw()};
 I.timer=(id,mins)=>{const b=document.getElementById(id),o=b.querySelector('output');let h,left;const show=()=>{o.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
  const run=(s)=>{clearInterval(h);b.classList.remove('end');left=s;show();const end=Date.now()+s*1000;h=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){clearInterval(h);b.classList.add('end');PK.toast('⏰ Time is up!')}},250)};
  $$('button[data-s]',b).forEach(x=>x.onclick=()=>run(+x.dataset.s));b.querySelector('[data-x]').onclick=()=>{clearInterval(h);left=mins*60;b.classList.remove('end');show()};left=mins*60;show()};

@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
-import inprint, charts, extra
+import inprint, charts, extra, ontu
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +22,7 @@ assert [d['day'] for d in DAYS] == list(range(1, len(DAYS) + 1)), 'thiếu hoặ
 LEFT = extra.fill(DAYS)   # số bài luyện chưa giao
 for d in DAYS:   # bài nghe luyện thêm: bài cuối của phần về nhà
     if 'lis' in d: d['hw'] = d['hw'] + [d['lis']]
+ontu.add(DAYS)   # thẻ ôn từ sau 1 tuần và 1 tháng
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
@@ -78,6 +79,13 @@ def qset(qs):
             assert q[0].count('[[') == 1, 'mỗi câu một ô: ' + q[0]
             out.append({'g': PC.gap_html(q[0]), 'ex': q[1]})
     return out
+
+def band_card(x, d, part):   # bài thi thử: đổi số câu đúng ra band
+    k = next((s for s in ('Listening', 'Reading') if x['title'].startswith('Test – ' + s)), None)
+    if part != 'cls' or not k: return '', ''
+    P = [(i, len(y['ans']), y['title'].replace('Test – ', '')) for i, y in enumerate(d['cls'], 1) if y['t'] in ('read', 'listen') and y['title'].startswith('Test – ' + k)]
+    return (f'<section class="card bnd" id="band" hidden><h2><span class="tag">Band</span> Your {k} band</h2><ul class="bdp"></ul><p class="bdr" role="status"></p><div class="gbw"><table class="bdt"></table></div><p class="bdn">This is a guide. It counts your first try only.</p></section>\n',
+            f'I45.band("{k[0]}",{d["day"]},{next(i for i, y in enumerate(d["cls"], 1) if y is x)},{J(P)});\n')
 
 KIND = dict(A=('Answer', 'Give a direct answer', ''), I=('Describe IT', 'Talk about the topic', 'It is… · It has… · There are… · It helps…'), M=('Talk about ME', 'Talk about yourself', 'I like… · I enjoy… · I feel… · In my opinion…'),
             E=('Extend', 'Say more', 'For example… · Nowadays… · In the past… · In the future… · According to…'),
@@ -200,6 +208,12 @@ def body_of(x, d, part, ctx):
         o = x.get('old', 0); ctx['meta'] = f'{len(V)} words' + (f' · {o} words you know' if 0 < o < len(V) else ' · Unit review' if o else '')
         h = PC.bai1('a', dict(vocab=V, days='1', vtopic='', read=[]))
         return re.search(r'<main class="wrap">\n(.*?)\n<nav', h, re.S)[1] + '\n', re.search(r"window\.print\(\)\);\n(.*?)\n</script>", h, re.S)[1] + '\n'
+    if t == 'review':
+        n = len(x['quiz']); return ('<link rel="stylesheet" href="../../theme/flash.css?v=3"><script src="../../theme/flash.js?v=3"></script>\n'
+            + card('Step 1', f'Flashcards · {len(x["words"])} words', rub('👉 Say the word, then tap the card to check. Tap 🔊 to listen.') + '<div id="pkfc"></div>')
+            + card('Step 2', f'Check yourself · {n} questions', rub('✍️ Choose the right word or type the missing word. The first letter of each word helps you.') + '<div class="qs" id="rv"></div><div id="rvf"></div>')
+            + card('Step 3', 'Word list', '<div id="ml"></div>'),
+            f'PKFlash("pkfc",{J(ontu.cards(x["words"]))},{{list:"ml"}});\nI45.set("rv",{J(qset(x["quiz"]))});\n')
     if t == 'match':
         V = ctx['V']; h = PC.bai2('a', dict(vocab=V, days=str(d['day']), vtopic='', read=[]))
         ctx['meta'] = 'Match each word with its definition'
@@ -217,6 +231,7 @@ def body_of(x, d, part, ctx):
         B = pre + card('While', 'Read and answer', tm + f'<div class="sp" id="sp"><div class="spa" tabindex="0" aria-label="Passage"><h3>{e(x["ptitle"])}</h3>{x["text"]}</div><div class="spg" role="separator" tabindex="0" aria-label="Drag to resize"><i></i></div>'
                        f'<div class="spb" tabindex="0" aria-label="Questions" id="r"><h3>{e(x["qtitle"])}</h3><p style="margin:0 0 8px">{e(x["rub"])}</p>{labels(inputs(x["qs"], x["ans"]))}{exs(x, "r")}{post(x, "r")}</div></div><div class="spbar" id="rf"></div>', ' wide')
         js += 'I45.gaps("r",' + shows('rx', 'rt') + 'document.getElementById("sp").classList.toggle("fin",f)}});\n'
+        h, s = band_card(x, d, part); B += h; js += s
         return B, js
     if t == 'listen':
         A = ''.join(f'<p><b>{e(w)}:</b> {e(s)}</p>' for w, s in x['audio'])
@@ -225,6 +240,7 @@ def body_of(x, d, part, ctx):
         B = pre + card('While', 'Listen and complete', f'<div class="ctrl" style="margin:0 0 12px"><audio class="fullaudio" controls preload="none" src="audio/full.mp3"></audio></div><p style="margin:0 0 10px">{e(x["rub"])}</p><div id="r">{inputs(x["form"], x["ans"])}</div><div id="rf"></div>{exs(x, "r")}{post(x, "r")}')
         B += f'<section class="card ts fin2" id="ts" hidden><h2><span class="tag">After</span> Transcript</h2>{A}</section>\n'
         js += 'I45.gaps("r",' + shows('rx', 'rt', 'ts') + '}});\n'
+        h, s = band_card(x, d, part); B += h; js += s
         return B, js
     if t == 'dict':
         h = PC.bai5('a', dict(days='1', read=[], dict=dict(title=x['title'], short='', segs=x['segs'])))
@@ -258,11 +274,11 @@ def page(d, part, n, x, items, body, js, sub):
     nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=5">
+<link rel="stylesheet" href="../assets/i45.css?v=6">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
-<script src="../assets/i45.js?v=4"></script>
+<script src="../assets/i45.js?v=5"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">← {e(f"Day {d['day']}" + ("" if part == "cls" else " · Homework"))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
@@ -288,21 +304,19 @@ def hub(d, part, items, subs):
     def row(u, n, t, small, right='', boo='', out=''):
         im = f'<img src="../theme/boo/{boo}.png" alt="">' if boo else ''; tag = f'a href="{e(u)}"{out}' if u else 'div'
         return f'<{tag} class="rw"><b>{n}</b>{im}<span>{e(t)}<small>{e(small)}</small></span>{f"<em>{right}</em>" if right else ""}{"<i>›</i>" if u else ""}</{"a" if u else "div"}>\n'
-    on = ''.join(row(f'bai-{n}/', n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1) if x is not d.get('lis'))
+    on = ''.join(row(f'bai-{n}/', '🔁' if x['t'] == 'review' else n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1) if x is not d.get('lis'))
     if home:
         on += row('', '🎤', d['app'].replace('Speaking app: ', 'Speaking: '), 'Record and submit in the Speaking app')
         bk = ''.join(row('', '✏️', t, 'Write in the book and bring it to the next lesson') for t in d['book'].split(' · '))
-        ex = ''
-        for m in range(0, len(d['extra']), 2):
-            ex += f'<h3>Set {m//2+1}</h3>\n' + ''.join(row(u, '🎧' if k == 'L' else '📖', t, 'Listening' if k == 'L' else 'Reading', '', '', ' target="_blank" rel="noopener"' if u.startswith('http') else '') for k, t, u in d['extra'][m:m+2])
-        rows = f'<div class="d3"><section class="s1"><h2>💻 Online worksheets</h2>\n{on}</section>\n<section class="s2"><h2>📗 Workbook</h2>\n{bk}</section>\n<section class="s3"><h2>🎧 Extra practice</h2>\n<p>{"Do these two lessons on different days." if "lis" in d else "Do one set a day."}</p>{ex if "lis" not in d else re.sub("<h3>.*?</h3>", "", ex)}</section></div>\n'
+        ex = ''.join(row(u, '🎧' if k == 'L' else '📖', t, 'Listening' if k == 'L' else 'Reading', '', '', ' target="_blank" rel="noopener"' if u.startswith('http') else '') for k, t, u in d['extra'])
+        rows = f'<div class="d3"><section class="s1"><h2>💻 Online worksheets</h2>\n{on}</section>\n<section class="s2"><h2>📗 Workbook</h2>\n{bk}</section>\n<section class="s3"><h2>🎧 Extra practice</h2>\n<p>{f"Do these {'two' if len(d['extra']) == 2 else 'three'} lessons on different days."}</p>{ex}</section></div>\n'
     else:
         a, b, c = d['path']
         rows = f'<div class="aim"><p><b>Remember</b>{e(a)}</p><p class="t"><b>Today</b>{e(b)}</p></div>\n<section class="s1 one"><h2>💻 In-class worksheets <small>{sum(d["mins"])} minutes</small></h2>\n{on}</section>\n'
     base = folder(d, 'cls'); sw = f'<nav class="dsw" aria-label="Day {dn}"><a href="../{base}/"{"" if home else " aria-current=page"}>In class</a><a href="../{base}-ve-nha/"{" aria-current=page" if home else ""}>Homework</a></nav>'
     assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
     return HEAD.format(t=f'IELTS 4.0–5.5 · Day {dn}{" · Homework" if home else ""} · {e(d["title"])}', a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
-<link rel="stylesheet" href="assets/i45.css?v=5">
+<link rel="stylesheet" href="assets/i45.css?v=6">
 </head>
 <body class="ws day">
 <header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>

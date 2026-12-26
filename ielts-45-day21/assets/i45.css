@@ -153,3 +153,6 @@ body.ws.day,body.ws-ex{background:var(--bg)!important;color:var(--ink)}
 .sx .dt3,.wsp .dt3{font-size:15px}.sx .dt3 th,.sx .dt3 td,.wsp .dt3 th,.wsp .dt3 td{padding:7px 6px}
 .sxp .cht .plt text,.wsp .cht .plt text,.sxp .cht .plt rect,.wsp .cht .plt rect,.sxp .cht .lg rect,.wsp .cht .lg rect{display:inline!important}
 @media(max-width:899px){.sxp .dt3,.wsp .dt3{font-size:13px}.sxp .dt3 th,.sxp .dt3 td,.wsp .dt3 th,.wsp .dt3 td{padding:3px 5px}.sxp .pfl,.wsp .pfl{grid-template-columns:repeat(3,1fr);gap:5px}.sxp .pfl li,.wsp .pfl li{padding:3px;font-size:12px}.sxp .pfl i,.wsp .pfl i{font-size:20px}}
+/* band thi thử */
+.bnd .bdp{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.bnd .bdp li{display:flex;gap:10px;align-items:baseline;background:#fff6d0;border-radius:12px;padding:7px 14px;font-weight:700}.bnd .bdp .t{background:#1F2B6B;color:#fff}.bnd .bdr{font-size:20px;font-weight:800;margin:0 0 10px}.bnd .bdr b{background:#FFD204;border-radius:10px;padding:2px 12px;font-size:26px}
+.gbw{overflow-x:auto}.bdt{border-collapse:collapse;width:100%;font-size:14.5px}.bdt th,.bdt td{border:1px solid #d9d2bd;padding:6px 7px;text-align:center;white-space:nowrap;font-weight:700}.bdt th{text-align:left;background:#fbf7ea}.bdt .on{background:#FFD204}.bdn{margin:8px 0 0;font-size:14px;color:#6b624c}
