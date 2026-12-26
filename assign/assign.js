@@ -1261,7 +1261,7 @@
       khenSan();
       if (!nameOk()) askName(named);
       else fillName();
-      if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=1'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
+      if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=3'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
       watch();
       flush();
       hidePrint();

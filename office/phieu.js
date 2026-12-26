@@ -46,8 +46,15 @@
   function goc(lv) { return lv.replace(/^GRF /, ''); }
 
   function tao(X) {
-    var el = X.el, KHO = null, GY = {},   /* GY[họ tên] = mã link góp ý riêng của bé */
+    var el = X.el, KHO = null, HANG = null, GY = {},   /* GY[họ tên] = mã link góp ý riêng của bé */
       WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    function taiHang() { return X.api({ type: 'khoa_ds' }).then(function (j) { HANG = {}; (j.ok ? j.xong : []).forEach(function (o) { HANG[X.lk(o.lop)] = o; }); }).catch(function () { HANG = {}; }); }
+    /* câu báo hạng của bé trong lớp (office/khoahoc.js), chỉ có trong tin riêng từng phụ huynh. Bé chưa có điểm hoặc lớp chưa xếp hạng thì không có câu này */
+    function cauHang(P, h) {
+      var o = HANG && HANG[X.lk(P.L.lich)], t = khongDau(kk(X.bare(h.ten))), n = khongDau(kk(X.nick(h.ten))), b = o && o.be.filter(function (x) { return khongDau(kk(x.ten)) === t && khongDau(kk(x.nick)) === n; })[0];
+      return b && b.t > 0 ? 'Trong khóa này, con được ' + b.t + ' điểm luyện tập, đứng hạng ' + b.h + ' trên ' + o.be.length + ' bạn của lớp.' + (b.h === 1 ? ' Con được múc scoops tại trung tâm.' : '') : '';
+    }
+    function themHang(P, h, tin) { var c = cauHang(P, h), a = tin.split('\n\n'); if (c) a.splice(Math.min(2, a.length), 0, c); return a.join('\n\n'); }
     function kho() { return KHO ? Promise.resolve(KHO) : X.api({ type: 'phieu' }).then(function (j) { if (!j.ok) throw new Error(j.error === 'missing name' ? X.OLD : j.error || 'Không tải được phiếu.'); return KHO = j.m; }); }
     function mauOf(k) { var a = KHO.mau || {}; return a[k] != null ? a[k] : MAU[k]; }
     function giaOf(lv) { var a = (KHO.mau || {}).gia; return (a && a[lv]) || GIA[lv] || ['', '', ['', '', '']]; }
@@ -143,7 +150,7 @@
       var a = P.y ? P.y.a : '';
       return (a === 'C' ? 'Con đã tiến thêm một chặng trong chương trình ôn thi. Con tiếp tục lên khóa C, khóa cuối của chương trình,' : 'Con tiếp tục học theo chương trình, lên khóa ' + a) + ' để cải thiện kĩ năng ' + q.kem + '. Ngoài việc hoàn thành chương trình học, con cố gắng vào website luyện thi của Peekaboo để luyện thêm phần ' + q.kem + ' nhé:';
     }
-    function tinRieng(P, h) { var q = P.q, f = phiOf(P, h), m = bo(P); if (q) { m['Cấp độ thi'] = q.cap; m['Điểm Nghe'] = chuDiem(q.d[0]); m['Điểm Đọc'] = chuDiem(q.d[1]); var len = CAPS[CAPS.indexOf(q.cap) + 1]; m['Đích đến'] = len ? 'lên cấp độ ' + len : 'hoàn thành chương trình'; m['Tên cấp độ'] = tenCap(q.cap); m['Kĩ năng cần luyện'] = q.kem; m['Hỗ trợ tài liệu'] = f.ho ? 'Ở khóa học này, Peekaboo sẽ hỗ trợ chi phí tài liệu: ' + tien(f.ho) + '.' : ''; m['Lời nhắn kết quả'] = q.dat ? '' : loiKq(P, q); } m['Tên bé'] = tenDu(h.ten); m['Học phí'] = chuPhi(f); m['Nội dung chuyển khoản'] = f.nd; m['Link góp ý'] = WEB + 'gop-y/' + (GY[P.L.id.trim() + '|' + h.ten] ? '?b=' + GY[P.L.id.trim() + '|' + h.ten] : ''); return dien(String(mauOf(!q ? 'rieng' : !q.dat ? P.lai ? 'lai' : 'duoi' : q.len ? 'dau' : 'rieng')).split(KS).join('[Link góp ý]'), m); }
+    function tinRieng(P, h) { var q = P.q, f = phiOf(P, h), m = bo(P); if (q) { m['Cấp độ thi'] = q.cap; m['Điểm Nghe'] = chuDiem(q.d[0]); m['Điểm Đọc'] = chuDiem(q.d[1]); var len = CAPS[CAPS.indexOf(q.cap) + 1]; m['Đích đến'] = len ? 'lên cấp độ ' + len : 'hoàn thành chương trình'; m['Tên cấp độ'] = tenCap(q.cap); m['Kĩ năng cần luyện'] = q.kem; m['Hỗ trợ tài liệu'] = f.ho ? 'Ở khóa học này, Peekaboo sẽ hỗ trợ chi phí tài liệu: ' + tien(f.ho) + '.' : ''; m['Lời nhắn kết quả'] = q.dat ? '' : loiKq(P, q); } m['Tên bé'] = tenDu(h.ten); m['Học phí'] = chuPhi(f); m['Nội dung chuyển khoản'] = f.nd; m['Link góp ý'] = WEB + 'gop-y/' + (GY[P.L.id.trim() + '|' + h.ten] ? '?b=' + GY[P.L.id.trim() + '|' + h.ten] : ''); return themHang(P, h, dien(String(mauOf(!q ? 'rieng' : !q.dat ? P.lai ? 'lai' : 'duoi' : q.len ? 'dau' : 'rieng')).split(KS).join('[Link góp ý]'), m)); }
     /* ---- ảnh ---- */
     function anhNhom(P) {
       var y = P.y || { lv: '', a: '' }, g = goc(y.lv), i = tang(P.khoa), all = i < 0 ? [] : PKVe.LV[i][2], cung = all.filter(function (k) { return k.replace(/ [A-D]$/, '') === y.lv; }), pre = /^PRE /.test(y.lv), kids = /KIDS/.test(y.lv), hai = P.kieu === 'cap' && !pre && !kids, tk = String(mauOf('tk') || '').trim();
@@ -194,7 +201,7 @@
       var H = hopThoai('Phiếu kết khoá ' + L.lich), T = H.t, tab = '', be = 0, ng = X.nguoiSua(), cho = null, choKhoa = null;
       var bo2 = false; H.x.onclick = function () { xa().then(function () { H.d.close(); }, function () { if (bo2) return H.d.close(); bo2 = true; bao.textContent = 'Phần vừa sửa chưa lưu được. Chọn tên người gửi rồi bấm ✕, hoặc bấm ✕ lần nữa để bỏ phần vừa sửa.'; }); }; H.d.addEventListener('cancel', function (e) { e.preventDefault(); H.x.onclick(); });
       T.append(el('h3', {}, ['📣 Phiếu kết khoá · ' + L.lich]), el('p', { class: 'm' }, ['Đang tải…']));
-      Promise.all([kho(), linkGy(L)]).then(ve, function (e) { T.lastChild.textContent = '⚠️ ' + e.message; T.lastChild.className = 'pkq-l'; });
+      Promise.all([kho(), linkGy(L), HANG ? null : taiHang()]).then(ve, function (e) { T.lastChild.textContent = '⚠️ ' + e.message; T.lastChild.className = 'pkq-l'; });
       var bao = el('p', { class: 'pkq-l', role: 'alert' });
       function gui(khoa, v) {
         if (ng && !ng.ok()) { bao.textContent = 'Chọn tên người gửi trước nhé.'; H.d.scrollTop = 0; return Promise.reject(new Error('ten')); }

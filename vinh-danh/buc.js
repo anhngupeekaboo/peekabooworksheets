@@ -6,13 +6,14 @@
   if (window.PKBuc || window !== window.top && !window.PKBUC_DATA) return; window.PKBuc = 1;
   var EP = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
   var BOO = window.PKBUC_BOO || new URL('../theme/boo/', document.currentScript.src).href, RONG = 1200;
+  var SCOOP = new URL('scoop.svg', document.currentScript.src).href;
   var NUT = document.currentScript.hasAttribute('data-nut');   /* trang làm bài: chỉ có nút, không tự mở, không màn chào */
   var DANG = ['cool', 'love', 'wow', 'wink', 'cheer', 'cute', 'laugh', 'stars', 'fighting', 'giggle'];
   var css = '.bk{--n:#32469D;--n2:#1F2D6E;--y:#FFD204;--o:#C2410C;position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(320px,88vw);background:#FFF9DE;color:#22264A;border-left:3px solid #F2E3A6;display:flex;flex-direction:column;font:600 15px/1.4 Nunito,"Trebuchet MS",sans-serif;transition:transform .25s,visibility .25s;box-sizing:border-box}' +
     '.bk *{box-sizing:border-box;min-width:0}.bk p,.bk h2,.bk h3,.bk ol,.bk ul{margin:0;padding:0}.bk[data-dong]{transform:translateX(100%);visibility:hidden}' +
     '.bk h2,.bk h3,.bk b{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.1}.bk button{font:800 14px/1.2 Nunito,sans-serif;min-height:40px;border:0;border-radius:999px;background:#fff;color:var(--n);padding:4px 12px;cursor:pointer}.bk button:hover{background:#FFF1C2}.bk :focus-visible,.bk-t:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.bk .dau{background:var(--y);padding:12px 14px 10px;flex:none}.bk .dau div{display:flex;align-items:center;gap:8px}.bk .dau img{width:46px}.bk .dau h2{flex:1;font-size:24px;color:var(--n)}' +
-    '.bk .tab{gap:4px!important;margin-top:8px}.bk .tab button{flex:1;padding:4px 2px;font-size:12.5px;white-space:nowrap}.bk .cac{display:grid;gap:6px;padding:2px 0 12px;max-height:270px;overflow-y:auto}.bk .cac button{display:flex;align-items:center;gap:8px;width:100%;border-radius:16px;text-align:left;padding:6px 10px}.bk .cac img{width:40px;flex:none}.bk .cac span{flex:1}.bk .cac b{display:block;font-size:17px;color:var(--o);overflow-wrap:anywhere}.bk .cac small{font-size:12px;color:#5B5F80}.bk .ve{display:block;margin:0 auto 4px}.bk button[aria-pressed=true]{background:var(--n);color:#fff}' +
+    '.bk .tab{gap:4px!important;flex-wrap:wrap;margin-top:8px}.bk .tab button{flex:1 1 30%;padding:4px 2px;font-size:12.5px;white-space:nowrap}.bk .cac{display:grid;gap:6px;padding:2px 0 12px;max-height:270px;overflow-y:auto}.bk .cac button{display:flex;align-items:center;gap:8px;width:100%;border-radius:16px;text-align:left;padding:6px 10px}.bk .cac img{width:40px;flex:none}.bk .cac span{flex:1}.bk .cac b{display:block;font-size:17px;color:var(--o);overflow-wrap:anywhere}.bk .cac small{font-size:12px;color:#5B5F80}.bk .khoa{max-height:340px}.bk .khoa>div{background:#fff;border-radius:16px;padding:7px 12px}.bk .khoa>div>div{display:flex;align-items:center;gap:8px}.bk .khoa>div>div b{font-size:19px}.bk .khoa strong{color:var(--n);font-size:14px}.bk .cac img.sc{width:46px}.bk .khoa p{display:flex;gap:8px;align-items:baseline;font-size:14px;color:#5B5F80;padding-top:3px}.bk .khoa p span{color:var(--n2);font-weight:800;overflow-wrap:anywhere}.bk .khoa p i{flex:none;width:40px;text-align:center;font:800 16px/1 "Baloo 2",sans-serif;color:var(--n)}.bk-c .kh{padding-bottom:22px}.bk-c .kh .hai{display:flex;justify-content:center;align-items:flex-end;gap:14px}.bk-c .kh .hai img{width:min(150px,34%);margin:0}.bk-c .kh strong{display:block;font:800 clamp(40px,11vw,68px)/1.1 "Baloo 2",Nunito,sans-serif;color:var(--o);overflow-wrap:anywhere}.bk-c .kh .ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding:10px 16px 0}.bk-c .kh .ds div{background:#fff;border-radius:14px;padding:6px}.bk-c .kh .ds b{color:var(--o)}.bk-c .kh p{margin:8px 16px 0;font-size:20px;color:var(--n2)}.bk .ve{display:block;margin:0 auto 4px}.bk button[aria-pressed=true]{background:var(--n);color:#fff}' +
     '.bk .buc{padding:10px 10px 0;flex:none;border-bottom:3px solid #F2E3A6}.bk .ng{text-align:center;font-size:13px;color:#5B5F80}.bk ol{list-style:none;display:flex;align-items:flex-end;gap:4px;margin-top:6px!important}.bk ol li{flex:1;text-align:center}.bk ol img{width:48px;max-width:100%;display:block;margin:0 auto}' +
     '.bk ol b{display:block;font-size:15px;color:var(--n2);overflow-wrap:anywhere}.bk ol small{display:block;font-size:11px;line-height:1.2;color:#5B5F80;margin:1px 0 3px}.bk ol span{display:block;height:var(--h);background:var(--n);color:#fff;border-radius:10px 10px 0 0;font:800 20px/1 "Baloo 2",sans-serif;padding-top:6px}.bk ol span i{display:block;font:800 12px/1.2 Nunito,sans-serif;margin-top:3px}.bk ol .n1 span{background:var(--o)}' +
     '.bk .trong{text-align:center;padding:14px 8px 18px}.bk .trong img{width:92px;display:block;margin:0 auto 4px}' +
@@ -34,7 +35,7 @@
   var thu = new Date().getDay(), D = window.PKBUC_DATA || nho('pk-buc-d'), S = nho('pk-buc') || {};
   /* thứ Sáu tới Chủ Nhật xem tuần này; đầu tuần còn ít bài nên mở tuần trước */
   var ky = thu >= 1 && thu <= 4 ? 'tuanT' : 'tuan', loi = false, thg = null;
-  var KY = [['tuan', 'Tuần này'], ['tuanT', 'Tuần trước'], ['thang', 'Tháng này'], ['cac', 'Các tháng']];
+  var KY = [['tuan', 'Tuần này'], ['tuanT', 'Tuần trước'], ['thang', 'Tháng này'], ['cac', 'Các tháng'], ['khoa', 'Khóa học']];
   var st = el('style'); st.textContent = css; document.head.append(st);
   var tab = el('div', { class: 'tab', role: 'group', 'aria-label': 'Thời gian' }, KY.map(function (k) { var b = el('button', { type: 'button', 'data-k': k[0] }, [k[1]]); b.onclick = function () { ky = k[0]; thg = null; ve(); }; return b; }));
   var luc = el('p', {}, ['Tự cập nhật']), daCo = null, an = el('button', { type: 'button' }, ['Ẩn']), buc = el('div', { class: 'buc' }), chat = el('ul', { class: 'chat', id: 'bk-chat', tabindex: '0', 'aria-label': 'Các bạn đang làm bài' }), nut = el('button', { type: 'button', 'aria-controls': 'bk-chat' });
@@ -67,21 +68,40 @@
   document.addEventListener('pk:vao', function () { hetCho = Date.now() + 6000; chao(); });   /* đợi bé nhập tên xong (assign/vao-web.js) */
   function chao() {
     if (!window.PKVao && !NUT && !window.PKBUC_DATA && Date.now() < hetCho - 3000) { setTimeout(chao, 200); return; }   /* pop-up hỏi tên chưa nạp xong */
-    var o = D && D[ky]; if (daChao || NUT || document.querySelector('.vw') || !o || !o.ds.length || Date.now() > hetCho) return;
+    var o = D && D[ky], xongK = D && (D.khoa || []).filter(function (k) { return k.moi; }) || []; if (daChao || NUT || document.querySelector('.vw') || !xongK.length && (!o || !o.ds.length) || Date.now() > hetCho) return;
     daChao = true;
     try { if (!window.PKBUC_DATA && sessionStorage.getItem('pk-buc-c')) return; sessionStorage.setItem('pk-buc-c', '1'); } catch (e) {}
-    var x = el('button', { type: 'button', 'aria-label': 'Đóng' }, ['×']), c = el('div', { class: 'bk-c', role: 'dialog', 'aria-label': 'Vinh danh học sinh' }, [el('div', {}, [el('h2', {}, ['Vinh danh ' + { tuan: 'tuần này', tuanT: 'tuần trước', thang: 'tháng này' }[ky]]), podium(o.ds), x])]);
+    var x = el('button', { type: 'button', 'aria-label': 'Đóng' }, ['×']), c = el('div', { class: 'bk-c', role: 'dialog', 'aria-label': 'Vinh danh học sinh' }, [xongK.length ? el('div', {}, [chaoKhoa(xongK), x]) : el('div', {}, [el('h2', {}, ['Vinh danh ' + { tuan: 'tuần này', tuanT: 'tuần trước', thang: 'tháng này' }[ky]]), podium(o.ds), x])]);
     var dong = function () { c.classList.add('het'); setTimeout(function () { c.remove(); }, 400); };
     c.onclick = dong; document.body.append(c); setTimeout(dong, 3300);
   }
   function ve() {
     [].forEach.call(tab.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === ky)); });
     if (D && ky === 'cac' && !thg) { veCac(); return; }
+    if (D && ky === 'khoa') { veKhoa(); return; }
     var o = ky === 'cac' ? thg : D && D[ky]; if (!o) { buc.replaceChildren(trong('thinking', loi ? 'Chưa tải được bảng vinh danh. Con mở lại sau nhé.' : 'Boo đang đếm bài của các bạn…')); return; }
     buc.replaceChildren(el('p', { class: 'ng' }, [o.th ? 'Vinh danh ' + tenThang(o.th) : 'Từ ' + ng(o.tu) + ' đến ' + ng(o.den)]));
     if (o.th) { var ve0 = el('button', { type: 'button', class: 've' }, ['Xem các tháng khác']); ve0.onclick = function () { thg = null; ve(); }; buc.prepend(ve0); }
     if (!o.ds.length) { buc.append(trong('fighting', 'Chưa có bạn nào. Con làm bài đầu tiên nhé!')); return; }
     buc.append(podium(o.ds));
+  }
+  /* mỗi lớp học xong một khóa: hạng 1, 2, 3 của lớp, khóa mới xong nằm trên. k: { l: lớp, den: ngày kết khóa, moi, ds: [[tên, hạng, điểm]] } */
+  function hangK(k, h) { return k.ds.filter(function (x) { return x[1] === h; }); }
+  function tenK(L) { return L.map(function (x) { return x[0]; }).join(', '); }
+  function diemK(L) { return L.length && L[0][2] !== '' ? L[0][2] + ' điểm' : ''; }
+  function veKhoa() {
+    var C = D.khoa || []; if (!C.length) { buc.replaceChildren(trong('stars', 'Lớp nào học xong khóa, 3 bạn cao nhất sẽ có tên ở đây.')); return; }
+    buc.replaceChildren(el('p', { class: 'ng' }, ['Top 3 của từng lớp khi hết khóa']), el('div', { class: 'cac khoa' }, C.map(function (k) {
+      return el('div', {}, [el('small', {}, [el('strong', {}, [lop(k.l)]), ' kết khóa ' + ng(k.den)]), el('div', {}, [boo('trophy'), el('span', {}, [el('b', {}, [tenK(hangK(k, 1))]), el('small', {}, [diemK(hangK(k, 1))])]), el('img', { src: SCOOP, alt: 'Được múc scoops', class: 'sc' })])].concat([2, 3].map(function (h) {
+        var L = hangK(k, h); return L.length ? el('p', {}, [el('i', {}, [String(h)]), el('span', {}, [tenK(L)]), diemK(L)]) : null;
+      })));
+    })));
+  }
+  /* khóa vừa xong trong 3 ngày: chúc mừng bạn hạng 1 của các lớp đó thay cho bục tuần */
+  function chaoKhoa(L) {
+    var mot = L.length === 1;
+    return el('div', { class: 'kh' }, [el('h2', {}, [mot ? 'Hạng 1 khóa ' + lop(L[0].l) : 'Hạng 1 khóa học']), el('div', { class: 'hai' }, [boo('trophy'), el('img', { src: SCOOP, alt: '' })]),
+      mot ? el('strong', {}, [tenK(hangK(L[0], 1))]) : el('div', { class: 'ds' }, L.slice(0, 6).map(function (k) { return el('div', {}, [el('b', {}, [tenK(hangK(k, 1))]), el('small', {}, [lop(k.l)])]); })), el('p', {}, [mot && hangK(L[0], 1).length === 1 ? 'Con được múc scoops. Chúc mừng con!' : 'Các con được múc scoops. Chúc mừng các con!'])]);
   }
   function tenThang(t) { return 'tháng ' + +t.slice(5) + '/' + t.slice(0, 4); }
   /* các tháng đã chốt: bạn cao nhất từng tháng, bấm để xem đủ 5 bạn */
