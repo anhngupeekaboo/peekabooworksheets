@@ -395,7 +395,10 @@ EX.printHTML=async(V,part,kind,level)=>{
   if(part.transcript)o+='<h3>Transcript</h3><div class="ptr">'+part.transcript+'</div>';
  }
  return o};
+/* văn phòng, Dashboard: mở bảng chọn in có xem trước (ingon.js) */
+const office=()=>{try{return !sessionStorage.getItem('pka-assign')&&!!sessionStorage.getItem('pk-office')}catch(e){return false}};
 EX.print=async(V,part,kind,level)=>{
+ if(EX.ingon&&office())return EX.ingon.panel(V,[].concat(part),{title:level,level,key:kind==='key'?'full':'no'});
  let pa=document.getElementById('printArea');if(!pa){pa=h('div',{id:'printArea'});document.body.append(pa)}
  const list=[].concat(part);let html='';
  for(const [i,x] of list.entries())html+='<section class="psec'+(i?' pbrk':'')+'">'+await EX.printHTML(V,x,kind,level)+'</section>';
@@ -427,7 +430,7 @@ EX.print=async(V,part,kind,level)=>{
  window.print()};
 const TK='pk-teacher';const TH='b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
 EX.isTeacher=()=>{try{return sessionStorage.getItem(TK)===TH}catch(e){return false}};
-EX.keyGate=async()=>{if(EX.isTeacher())return true;
+EX.keyGate=async()=>{if(EX.isTeacher()||EX.ingon&&office())return true;
  const pw=window.prompt('Nhập mật khẩu giáo viên để in đáp án:');if(pw==null)return false;
  const d=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw.trim())))).map(b=>b.toString(16).padStart(2,'0')).join('');
  if(d===TH){sessionStorage.setItem(TK,TH);return true}PK.toast?PK.toast('Sai mật khẩu giáo viên'):alert('Sai mật khẩu giáo viên');return false};
@@ -519,7 +522,7 @@ EX.app=async(opt)=>{
   root.append(crumb(link('🏠 '+index.level,'#/'),link(test.title,'#/t/'+test.id),part.paperName+' '+part.name));
   progCur={lv:index.level,t:test.id,code};
   const r=await EX.renderPart(V,part,root,'practice');
-  r.card.querySelector('.rub').after(EX.printBar(V,part,index.level));
+  r.card.querySelector('.rub').after(EX.printBar(V,part,index.level+' · '+test.title.split(' · ')[0]));
   const nav=h('nav',{class:'nav'});
   if(all[i-1])nav.append(link('← '+all[i-1].paperName+' '+all[i-1].name,'#/t/'+test.id+'/p/'+all[i-1].code));
   if(all[i+1])nav.append(link(all[i+1].paperName+' '+all[i+1].name+' →','#/t/'+test.id+'/p/'+all[i+1].code));

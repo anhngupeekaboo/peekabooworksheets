@@ -1,10 +1,10 @@
 /* Peekaboo Cambridge – bản in gọn.
    EX.ingon.pages(V, parts, opt) dựng các trang A4: các Part nối tiếp nhau, tranh và chữ tự co để không thừa giấy, trang nào cũng có logo chìm.
-   EX.ingon.quick(…) in ngay; EX.ingon.panel(…) mở bảng chọn có xem trước.
-   opt: { title, size: 'auto'|'s'|'m'|'l', cols: 'auto'|1|2, each: mỗi Part sang trang mới, key: 'no'|'yes'|'only', bw } */
+   EX.ingon.panel(…) mở bảng chọn có xem trước (EX.print gọi khi đang đăng nhập Văn phòng / Dashboard).
+   opt: { title, size: 'auto'|'s'|'m'|'l', cols: 'auto'|1|2, each: mỗi Part sang trang mới, key: 'no'|'yes'|'only'|'full' (đáp án có giải thích, transcript), bw } */
 (function(){
 const h=PK.h,mm=96/25.4,LOGO=new URL('../../assets/home/logo.png',document.currentScript.src).href;
-const YLE=/starters|movers|flyers/i,ABC='ABCDEFGH',LINE='<span class="pl sh"></span>';
+const YLE=/starters|movers|flyers/i,LINE='<span class="pl sh"></span>';
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 /* câu hỏi không nằm sẵn trong tranh thì phải in kèm chữ */
 const textToo=p=>(p.images||[]).length&&!p.names&&p.ondoc!=='tick'&&(p.type==='cloze'||p.type==='choice');
@@ -25,17 +25,25 @@ async function build(V,part,level){
 function blocks(box){
  const out=[],wrap=(par,el)=>{const w=par.cloneNode(false);w.append(el);return w};
  const go=(el,up)=>{
+  /* bài chữ xuống dòng bằng <br>: tách từng dòng để không dồn cả khối sang trang sau */
+  if(el.matches('.ptr,.pstory,.ptext,p')&&el.querySelectorAll(':scope>br').length>(el.tagName==='P'?5:0)&&el.querySelector(':scope>br')&&!el.querySelector(':scope>p,:scope>div,:scope>table')){
+   const ls=[[]];[...el.childNodes].forEach(n=>n.nodeName==='BR'?ls.push([]):/^H\d$/.test(n.nodeName)?ls.push([n],[]):ls[ls.length-1].push(n));
+   let last=null;ls.forEach(l=>{if(!l.some(n=>n.textContent.trim()||n.nodeType===1)){if(last)last.style.marginBottom='1.8mm';return}
+    const d=h('div');d.append(...l);last=d;d.dataset.dong=1;out.push(up(el.tagName==='P'?d:wrap(el,d)))});return}
   const kids=[...el.childNodes].filter(n=>n.nodeType===1||n.textContent.trim());
-  const split=/^(OL|DIV)$/.test(el.tagName)&&!el.matches('.ppages,.pbank,.pdopts,.pnbox,.popt')&&kids.length>1&&kids.every(n=>n.nodeType===1&&/^(P|DIV|LI|H3|OL|TABLE)$/.test(n.tagName));
+  const split=/^(OL|DIV)$/.test(el.tagName)&&!el.matches('.ppages,.pbank,.pdopts,.pnbox,.popt')&&kids.length>(el.matches('.ptr,.pstory,.ptext')?0:1)&&kids.every(n=>n.nodeType===1&&/^(P|DIV|LI|H3|OL|TABLE)$/.test(n.tagName));
   if(split)kids.forEach(k=>go(k,x=>up(wrap(el,x))));else if(el.textContent.trim()||el.querySelector('img,.pl')||el.matches('.pl'))out.push(up(el))};
  [...box.children].forEach(e=>go(e,x=>x));
  /* tựa bài, dòng ngắn đi liền với đoạn sau; lời chào cuối thư đi liền với đoạn trước */
- const ngan=x=>x.textContent.trim().length<45&&!x.querySelector('img,.pl,li,td')&&!x.matches('.pl,li,.pbank'),gom=(a,b)=>{const d=h('div');d.append(a,b);return d},res=[];
+ const ngan=x=>x.textContent.trim().length<45&&!x.querySelector('img,.pl,li,td')&&!x.matches('.pl,li,.pbank')&&(!x.querySelector('[data-dong]')||!!x.querySelector('h3')),gom=(a,b)=>{const d=h('div');d.append(a,b);return d},res=[];
  for(let i=0;i<out.length;i++){let x=out[i];if(ngan(x)&&i<out.length-1){out[i+1]=gom(x,out[i+1]);continue}
   if(ngan(x)&&res.length&&!res[res.length-1].querySelector('li,img')&&!res[res.length-1].matches('.ppages'))x=gom(res.pop(),x);res.push(x)}
  return res}
 function keyBlocks(parts){
- const ans=(p,q)=>p.type==='colour'?q.keyText:[].concat(q.answer).join(' / ');
+ const ans=(p,q)=>{if(p.type==='colour')return q.keyText;
+  const a=[].concat(q.answer),op=(q.options||p.options||[]).filter(x=>typeof x==='string'),i=op.length<=8?op.indexOf(a[0]):-1;
+  if(i>=0&&a[0].length>1&&!/^(yes|no)$/i.test(a[0]))return 'ABCDEFGH'[i]+(a[0].length<=16?' '+a[0]:'');
+  return a.slice(0,3).join(' / ')};
  return parts.map(p=>{const it=(p.items||[]).filter(q=>!q.example&&(q.answer!=null||q.keyText));if(!it.length)return null;
   const d=h('div');d.innerHTML='<h3>'+esc((p.paperName?p.paperName+' · ':'')+p.name)+'</h3><div class="gk">'+it.map(q=>'<span><b>'+esc(p.names?q.text:q.no)+'</b> '+esc(ans(p,q))+'</span>').join('')+(p.titleQ?'<span><b>'+(p.titleQ.no||6)+'</b> '+esc(p.titleQ.answer)+'</span>':'')+'</div>';return d}).filter(Boolean)}
 const HB=266*mm;
@@ -71,15 +79,17 @@ function lay(host,src,o,fs){
    const full=Math.max(H(b.children[0]),H(b.children[1]))+1;let lo=full/2,hi=full;for(let q=0;q<9;q++){const m=(lo+hi)/2;put(m)?hi=m:lo=m}put(hi)}});
  pages.forEach((g,i)=>g.querySelector('.no').textContent='Page '+(i+1)+'/'+pages.length);
  const last=body.lastElementChild;return {pages,fill:last?(top(last)+H(last))/HB:0}}
-const cache=new Map();
+const cache=new WeakMap();
 async function pages(V,parts,o){
  const yle=YLE.test(o.level||''),src=[];
- if(o.key!=='only')for(const p of parts){
-  const id=o.id+'|'+(p.paper||p.paperName)+p.code;if(!cache.has(id))cache.set(id,build(V,p,o.level));
-  const box=(await cache.get(id)).cloneNode(true),head=[...box.querySelectorAll(':scope>h2,:scope>.prub')];head.forEach(x=>x.remove());
+ if(o.key==='no'||o.key==='yes')for(const p of parts){
+  if(!cache.has(p))cache.set(p,build(V,p,o.level));
+  const box=(await cache.get(p)).cloneNode(true),head=[...box.querySelectorAll(':scope>h2,:scope>.prub')];head.forEach(x=>x.remove());
   const two=p.type!=='write'&&!(p.images||[]).length&&(!yle||(p.items||[]).some(q=>typeof q.img==='string'));
   src.push({big:/^(tick|write)$/.test(p.ondoc||''),head,blocks:blocks(box),cols:p.type==='write'||(p.images||[]).length?1:o.cols==='auto'?(two?2:1):+o.cols})}
- if(o.key!=='no'){const t=h('h2');t.textContent='Answer key';src.push({head:[t],blocks:keyBlocks(parts),cols:2,newPage:true})}
+ if(o.key==='full')for(const p of parts){const box=h('div');box.innerHTML=await EX.printHTML(V,p,'key',o.level);box.querySelector('.ph')?.remove();
+  const t=box.querySelector('h2');t.remove();src.push({head:[t],blocks:blocks(box),cols:o.cols===2?2:1})}
+ if(o.key==='yes'||o.key==='only'){const t=h('h2');t.textContent='Answer key';src.push({head:[t],blocks:keyBlocks(parts),cols:2,newPage:true})}
  const host=h('div',{class:'ig-h'});document.body.append(host);await document.fonts.ready;
  const im=new Image();im.src=LOGO;await im.decode().catch(()=>{});
  const F={s:[10.5],m:[12],l:[14],auto:yle?[13,12.5,12,11.5,11]:[11.5,11,10.5,10]}[o.size||'auto'];
@@ -90,21 +100,20 @@ function print(list,bw){
  let st=document.getElementById('pkPageStyle');if(!st){st=h('style',{id:'pkPageStyle'});document.head.append(st)}st.textContent='@media print{@page{size:A4;margin:0}}';
  document.body.classList.add('ig-in');
  window.addEventListener('afterprint',()=>{document.body.classList.remove('ig-in');a.remove()},{once:true});
- return Promise.all([...a.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>window.print())}
+ return Promise.all([...a.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>window.PKPrintLock?PKPrintLock.print():window.print()).then(ok=>{if(ok===false)window.dispatchEvent(new Event('afterprint'))})}
 const DEF={size:'auto',cols:'auto',each:false,key:'no',bw:false};
-async function quick(V,parts,o){const r=await pages(V,parts,Object.assign({},DEF,o));await print(r.pages,o.bw);return r}
 function panel(V,parts,o0){
- const o=Object.assign({},DEF,o0),on=new Set(parts),d=h('div',{class:'ig-d',role:'dialog','aria-label':'Chọn cách in'}),s=h('div',{class:'ig-s'}),v=h('div',{class:'ig-v'}),n=h('div',{class:'ig-n'});let list=[],run=0;
+ const o=Object.assign({},DEF,o0),on=new Set(parts),d=h('div',{class:'ig-d',role:'dialog','aria-modal':'true','aria-label':'Chọn cách in'}),s=h('div',{class:'ig-s'}),v=h('div',{class:'ig-v'}),n=h('div',{class:'ig-n'});let list=[],run=0;
  const draw=async()=>{const me=++run;const sel=parts.filter(p=>on.has(p));go.disabled=!sel.length;if(!sel.length){v.replaceChildren();n.textContent='Chọn ít nhất 1 Part.';return}
   const r=await pages(V,sel,o);if(me!==run)return;list=r.pages;v.className='ig-v'+(o.bw?' ig-bw':'');v.replaceChildren(...list);n.innerHTML='<b>'+list.length+' trang</b> · in 2 mặt hết '+Math.ceil(list.length/2)+' tờ A4'};
  const group=(t,opts,get,set)=>{const g=h('div',{class:'ig-g'});const paint=()=>[...g.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(get(opts[i][0]))));
   opts.forEach(([val,lab])=>g.append(h('button',{type:'button',onclick:()=>{set(val);paint();draw()}},lab)));paint();return h('div',{},h('h4',{},t),g)};
  const pick=(t,k,opts)=>group(t,opts,x=>o[k]===x,x=>{o[k]=x});
- const go=h('button',{type:'button',class:'go',onclick:()=>print(list,o.bw)},'🖨 In'),close=h('button',{type:'button',onclick:()=>d.remove()},'Đóng');
+ const go=h('button',{type:'button',class:'go',onclick:()=>print(list,o.bw)},'🖨 In'),shut=()=>{d.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')shut()},close=h('button',{type:'button',onclick:shut},'Đóng');
  s.append(h('h2',{},'In '+o.title));
  [...new Set(parts.map(p=>p.paperName||''))].forEach(pn=>s.append(group(pn||'Chọn Part',parts.filter(p=>(p.paperName||'')===pn).map(p=>[p,p.name]),p=>on.has(p),p=>{on.has(p)?on.delete(p):on.add(p)})));
  s.append(pick('Cỡ chữ','size',[['auto','Tự vừa trang'],['s','Nhỏ'],['m','Vừa'],['l','Lớn']]),pick('Cột','cols',[['auto','Tự động'],[1,'1 cột'],[2,'2 cột']]),
-  pick('Sắp xếp','each',[[false,'Nối liền, ít giấy'],[true,'Mỗi Part một trang']]),pick('Đáp án','key',[['no','Không'],['yes','Kèm cuối đề'],['only','Chỉ đáp án']]),pick('Màu','bw',[[false,'In màu'],[true,'Trắng đen']]),n,h('div',{class:'ig-r'},close,go));
- d.append(s,v);document.body.append(d);return draw()}
-EX.ingon={pages,quick,panel};
+  pick('Sắp xếp','each',[[false,'Nối liền, ít giấy'],[true,'Mỗi Part một trang']]),pick('Đáp án','key',[['no','Không'],['yes','Kèm cuối đề'],['only','Chỉ đáp án'],['full','Đáp án + giải thích']]),pick('Màu','bw',[[false,'In màu'],[true,'Trắng đen']]),n,h('div',{class:'ig-r'},close,go));
+ d.append(s,v);document.querySelector('.ig-d')?.remove();document.body.append(d);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',esc);n.textContent='Đang xếp trang…';return draw()}
+EX.ingon={pages,panel};
 })();

@@ -9,6 +9,7 @@
      tài khoản văn phòng trên máy chủ (giới hạn 5 lần).
    - Mọi trang in có logo chìm giữa trang giấy (trang đã có sẵn img.wm thì giữ logo của trang đó).
    - In từ menu trình duyệt khi chưa mở khoá thì ra trang trắng.
+   - Riêng cambridge/ starters, movers, flyers, ket, pet: tab đang đăng nhập Văn phòng / Tổng (kể cả mở từ Dashboard, Văn phòng) thì không hỏi mật khẩu.
    Đây là khoá trên giao diện: file vẫn nằm trên web công khai. */
 (function () {
   if (window.PKPrintLock) return;
@@ -30,6 +31,11 @@
     '.pk-pl button{font:800 15px/1 "Nunito",system-ui,sans-serif;border:2px solid #17977a;background:#17977a;color:#fff;border-radius:999px;padding:12px 18px;cursor:pointer}.pk-pl button.g{background:#fff;color:#0f6e59;border-color:#a8e6d2}.pk-pl button:disabled{opacity:.6;cursor:default}';
   (document.head || R).appendChild(css);
   R.classList.add('pk-lock');
+  function mien() {
+    try { return /\/cambridge\/(starters|movers|flyers|ket|pet)\//.test(location.pathname) && !sessionStorage.getItem('pka-assign') && !!(JSON.parse(sessionStorage.getItem('pk-office')) || {}).p; } catch (e) { return false; }
+  }
+  /* mở khoá không hỏi (đăng nhập ngay trên trang thì tới lúc in mới biết) */
+  function tuMo() { if (!open && mien()) { open = true; R.classList.remove('pk-lock'); chim(function () {}); } return open; }
 
   function fails() {
     try { var f = JSON.parse(localStorage.getItem(FAIL)); return f && Date.now() - f.t < WAIT ? f : { n: 0, t: 0 }; } catch (e) { return { n: 0, t: 0 }; }
@@ -57,7 +63,7 @@
 
   /* hỏi mật khẩu; Promise trả về true khi đã mở khoá, false khi đóng hộp thoại */
   function ask() {
-    if (open) return Promise.resolve(true);
+    if (tuMo()) return Promise.resolve(true);
     if (asking) return asking;
     return asking = new Promise(function (done) {
       var d = document.createElement('dialog'); d.className = 'pk-pl'; d.setAttribute('aria-labelledby', 'pk-pl-h');
@@ -93,7 +99,7 @@
   }
   function gate() {
     if (inner.pkFree) return inner();
-    if (open) return chim(inner);
+    if (tuMo()) return chim(inner);
     ask().then(function (ok) { if (ok) chim(inner); else window.dispatchEvent(new Event('afterprint')); });
   }
   /* trang nào thay window.print (chọn màu, chỉ xem) thì vẫn đi qua mật khẩu trước; hàm có pkFree = true chỉ để xem, không hỏi */
@@ -104,7 +110,7 @@
     e.preventDefault(); gate();
   });
   document.addEventListener('click', function (e) {
-    var a = !open && e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var a = !tuMo() && e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
     if (!FILE.test(a.getAttribute('download') || '') && !FILE.test(u.pathname)) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -113,5 +119,8 @@
     ask().then(function (ok) { if (ok) { document.body.appendChild(c); c.click(); c.remove(); } });
   }, true);
 
-  window.PKPrintLock = { ask: ask, native: inner };
+  tuMo();
+
+  /* print: in thẳng, vẫn qua mật khẩu nhưng không hỏi lại màu / trắng đen (bảng chọn in của Cambridge đã có) */
+  window.PKPrintLock = { ask: ask, native: inner, print: function () { return ask().then(function (ok) { if (ok) chim(function () { (orig.goc || orig).call(window); }); return ok; }); } };
 })();
