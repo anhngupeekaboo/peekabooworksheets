@@ -330,7 +330,7 @@
   function bvL() { return AL && AL.bv || []; }
   function bvId(x) { return 'bv|' + x.id + (x.cach ? '|' + x.cach : ''); }
   function bvCard(x, moi) {
-    var c = el('div', { class: 'pkt-n' + (moi ? ' late' : '') }, [el('strong', {}, gyBe(x.ten, x.nick) + ' · ' + x.lop), el('p', {}, x.bai), el('small', {}, 'Nộp lúc ' + gyLuc(x.at) + (x.gv ? ' · ' + x.gv : '')), el('p', { class: x.cach ? 'd' : 'm' }, x.cach ? x.ng + ' chọn "' + x.cach + '"' : 'Chưa chọn cách sửa')]);
+    var c = el('div', { class: 'pkt-n' + (moi ? ' late' : '') }, [el('strong', {}, gyBe(x.ten, x.nick) + ' · ' + x.lop), el('p', {}, String(x.bai || '').replace(/\s*·\s*PEEKABOO(\s+Compact\b[^·]*)?\s*$/i, '')), el('small', {}, 'Nộp lúc ' + gyLuc(x.at) + (x.gv ? ' · ' + x.gv : '')), el('p', { class: x.cach ? 'd' : 'm' }, x.cach ? x.ng + ' chọn "' + x.cach + '"' : 'Chưa chọn cách sửa')]);
     if (window.PKBV && PKBV.open) c.append(el('button', { type: 'button', on: function () { closePan(); PKBV.open(x.id); } }, 'Mở bài'));
     return c;
   }

@@ -61,7 +61,9 @@
     return c;
   }
   function post(u, b) { return fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); }
-  window.PKViet = { bai: bai, chu: chu, luc: luc, post: post, css: addCss, chonAnh: chonAnh, hienAnh: hienAnh, quen: function (id) { Object.keys(nho).forEach(function (k) { if (k.indexOf(id + '|gv|') === 0) delete nho[k]; }); } };
+  /* tên bài để hiện: bỏ đuôi "· PEEKABOO Compact KET" lấy từ tên trang bài tập */
+  function tenBai(s) { return String(s || '').replace(/\s*·\s*PEEKABOO(\s+Compact\b[^·]*)?\s*$/i, ''); }
+  window.PKViet = { tenBai: tenBai, bai: bai, chu: chu, luc: luc, post: post, css: addCss, chonAnh: chonAnh, hienAnh: hienAnh, quen: function (id) { Object.keys(nho).forEach(function (k) { if (k.indexOf(id + '|gv|') === 0) delete nho[k]; }); } };
 
   var P = window.PKA; if (!P) return;   /* bai-viet/ và trang quản lý chỉ cần phần vẽ */
   function kho() { try { return JSON.parse(localStorage.getItem(LSK)) || {}; } catch (e) { return {}; } }

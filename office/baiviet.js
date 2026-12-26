@@ -83,7 +83,7 @@
         var tt = x.xong ? [el('p', { class: 'bv-x' }, 'Đã chữa: ' + x.cach), el('small', {}, x.ngSua + ', ' + luc(x.xong) + (x.xem ? '. Học sinh đã xem.' : '. Học sinh chưa xem.'))]
           : x.cach ? [el('p', { class: 'bv-w' }, x.cach), el('small', {}, x.ngChon + ' chọn lúc ' + luc(x.luc))] : [el('p', { class: 'bv-d' }, 'Chưa chọn cách sửa'), el('small', {}, cho(x))];
         if (x.note) tt.push(el('p', {}, 'Ghi chú: ' + x.note));
-        return el('div', { class: 'bv-i' }, [el('div', {}, [el('h3', {}, be(x)), el('p', {}, x.bai), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.txt.trim() ? x.tu + ' từ' : '', x.nBe ? x.nBe + ' ảnh' : ''].filter(Boolean).join(' · '))]), el('div', {}, tt),
+        return el('div', { class: 'bv-i' }, [el('div', {}, [el('h3', {}, be(x)), el('p', {}, PKViet.tenBai(x.bai)), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.txt.trim() ? x.tu + ' từ' : '', x.nBe ? x.nBe + ' ảnh' : ''].filter(Boolean).join(' · '))]), el('div', {}, tt),
           el('button', { type: 'button', class: 'bv-b' + (x.xong ? '' : ' y'), onclick: function () { chua(x); } }, x.xong ? 'Xem bài chữa' : 'Mở bài')]);
       })));
     }
@@ -140,7 +140,7 @@
         return gui(o, b).then(function (j) { ban = false; x = j.item; thay(x); return x; }).catch(function (e) { ban = false; bam.disabled = false; bam.textContent = cu; err.textContent = e.message; }); }
       var nutC = {}, nx = el('textarea', { maxlength: '1500', placeholder: 'Viết lời khen và điều học sinh cần nhớ' }), note = el('input', { maxlength: '500', placeholder: 'Ví dụ: sửa chung cả lớp vào buổi 26/12' }); nx.value = x.nx; note.value = x.note;
       function chonCach(k) { return el('button', { type: 'button', class: 'bv-b', 'aria-pressed': String(cach === k), onclick: function () { var t = this; if (cach === k) return; luu({ cach: k, note: note.value }, t).then(function (r) { if (r) { chua(r); } }); } }, k === 'ngay' ? 'Sửa ngay' : 'Sửa trên lớp'); }
-      W.append(el('button', { type: 'button', class: 'bv-b', onclick: ds }, '← Danh sách bài'), el('div', { style: 'margin-top:12px' }, [el('h2', { style: 'margin:0' }, be(x)), el('p', {}, x.bai), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.txt.trim() ? x.tu + ' từ' : '', x.nBe ? x.nBe + ' ảnh' : ''].filter(Boolean).join(' · '))]),
+      W.append(el('button', { type: 'button', class: 'bv-b', onclick: ds }, '← Danh sách bài'), el('div', { style: 'margin-top:12px' }, [el('h2', { style: 'margin:0' }, be(x)), el('p', {}, PKViet.tenBai(x.bai)), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.txt.trim() ? x.tu + ' từ' : '', x.nBe ? x.nBe + ' ảnh' : ''].filter(Boolean).join(' · '))]),
         el('div', { class: 'bv-r' }, [nutC.ngay = chonCach('ngay'), nutC.lop = chonCach('lop')]));
       if (x.cach) W.append(el('p', {}, el('small', {}, x.ngChon + ' chọn "' + x.cach + '" lúc ' + luc(x.luc) + (x.xong ? '. ' + x.ngSua + ' chữa xong lúc ' + luc(x.xong) + '.' : '.'))));
       W.append(err, ok, than);
@@ -163,7 +163,7 @@
           var cu = t.textContent; t.disabled = true; t.textContent = 'Đang kiểm tra…'; kiemTra().then(function (a) { t.disabled = false; t.textContent = cu; if (a.length) nhacLai(a); else gui1(); }); } }, cach === 'lop' ? 'Đã sửa trên lớp' : x.xong ? 'Gửi lại học sinh' : 'Gửi học sinh')));
       }
       if (x.xong) phai.append(el('hr', { style: 'border:0;border-top:2px solid #F2E3A6;margin:16px 0' }), el('p', { class: 'bv-ok' }, 'Học sinh xem được bài chữa khi mở lại link bài tập.' + (x.xem ? ' Đã xem lúc ' + luc(x.xem) + '.' : '')), el('div', { class: 'bv-r' }, [
-        el('button', { type: 'button', class: 'bv-b', onclick: function () { copy('Bài viết "' + x.bai + '" của ' + (x.nick || x.ten) + ' đã được chữa. Xem tại đây: ' + linkCua(x), this); } }, 'Copy link gửi Zalo'), el('a', { class: 'bv-b', href: linkCua(x), target: '_blank', rel: 'noopener' }, 'Xem như học sinh')]));
+        el('button', { type: 'button', class: 'bv-b', onclick: function () { copy('Bài viết "' + PKViet.tenBai(x.bai) + '" của ' + (x.nick || x.ten) + ' đã được chữa. Xem tại đây: ' + linkCua(x), this); } }, 'Copy link gửi Zalo'), el('a', { class: 'bv-b', href: linkCua(x), target: '_blank', rel: 'noopener' }, 'Xem như học sinh')]));
       than.append(cach ? el('div', { class: 'bv-g' }, [trai, phai]) : trai);
     }
     tai();
