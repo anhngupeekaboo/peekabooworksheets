@@ -168,6 +168,7 @@ Mọi bài flashcard từ Movers trở lên dùng chung `theme/flash.js` + `them
 - Trang mới làm theo kiểu cũ (`PK.flashcards`, `OW.flash`, `fcw`): chạy `python3 tools/flash/apply.py <thư mục>` để đổi sang thẻ mới. `tools/petcompact` và `tools/grfket` tự chạy bước này.
 - Ảnh của từ: `tools/flash/pics.txt` (mỗi dòng: emoji, rồi các từ; `từ~chữ` khi một từ có nhiều nghĩa, chọn theo chữ trong nghĩa tiếng Việt). Ảnh là Fluent Emoji 3D của Microsoft (MIT), trong `theme/fc/i/`; ảnh chưa có thì thêm `--emoji <thư mục webp>`.
 - Audio còn thiếu tự tạo bằng edge-tts vào `theme/fc/a/`.
+- **Phiên âm (IPA, giọng Anh):** thẻ không khai `ipa` thì `flash.js` (và `sk.js` ở `kids/movers-*`, `kids/flyers-*`) lấy trong `theme/fc/ipa.json`; Starters trở xuống không hiện. Thêm bài mới thì chạy `python3 tools/flash/ipa.py`, từ nào báo THIẾU thì ghi vào `tools/flash/ipa-words.txt` rồi chạy lại. Không sửa tay `ipa.json`; đổi file này thì tăng `ipa.json?v=` trong `flash.js` và `sk.js`.
 - Sửa `flash.js` hoặc `flash.css` thì tăng `?v=` trên các trang và `VER` trong `apply.py`.
 
 ## Báo cáo giáo viên 2027

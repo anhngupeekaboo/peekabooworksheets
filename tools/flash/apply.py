@@ -9,7 +9,7 @@ import asyncio, glob, hashlib, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT_I, OUT_A = os.path.join(ROOT, 'theme/fc/i'), os.path.join(ROOT, 'theme/fc/a')
-VER = 1
+VER = 2
 HELP = '👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.'
 
 # ---------- ảnh minh họa ----------

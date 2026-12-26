@@ -46,6 +46,7 @@
 .pkf-list tr.on td{background:#FFF3B0}
 .pkf-list .i{width:58px}.pkf-list .i img{width:42px;height:42px;display:block}
 .pkf-list .w{font-weight:800;color:#1F2D6E;width:27%}
+.pkf-li{font:500 15px/1.35 "Lucida Sans Unicode","Segoe UI",Arial,sans-serif;color:#6a4fb0;margin-top:3px}
 .pkf-list .v{color:#C93A62;font-weight:800;width:25%}
 .pkf-list button{border:0;background:#FFF3B0;border-radius:50%;width:38px;height:38px;font-size:15px;cursor:pointer;margin-right:7px;vertical-align:middle}
 @media(max-width:600px){
