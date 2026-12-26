@@ -1009,7 +1009,7 @@
 
   /* =================== TEACHER MODE (password) vs STUDENT MODE (public) =================== */
   /* 🔑: giáo viên / văn phòng đăng nhập bằng tài khoản của mình (Apps Script type 'login', như giaovien/ và office/), không còn mật khẩu chung.
-     TH chỉ là dấu "đã đăng nhập" trong tab (office/, tong/, exam.js ghi cùng giá trị). Học sinh không thấy nút Giao bài và nút 🖨. */
+     Ở đây TH chỉ là dấu "đã đăng nhập" trong tab (office/, tong/ ghi cùng giá trị); cambridge/assets/exam.js vẫn dùng nó làm mật khẩu in đáp án. Học sinh không thấy nút Giao bài và nút 🖨. */
   var GV = 'pk-gv', TK = 'pk-teacher', TH = 'b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
   /* Teacher mode lasts only for this tab (sessionStorage): closing the tab or the browser
      asks for the password again. Clear the old remembered flag left by earlier versions. */
@@ -1045,11 +1045,9 @@
       .observe(document.body, { childList: true, subtree: true });
   }
   var STAFF = ['Văn phòng', 'Tổng'];   /* tài khoản quản lý; giống OFFICE trong assign/teach.js */
-  /* done: có thì gọi khi đăng nhập xong (in đáp án Cambridge), không có thì tải lại trang */
-  function loginDialog(done) {
-    var fin = function () { if (typeof done === 'function') { teachMode(); done(); } else location.reload(); };
+  function loginDialog() {
     var had = false; try { had = !!(SS.getItem('pk-portal') || SS.getItem(OF)); if (had) SS.setItem(TK, TH); } catch (e) {}
-    if (had) { fin(); return; }   /* tab này đã đăng nhập ở web giáo viên / văn phòng: không hỏi lại */
+    if (had) { location.reload(); return; }   /* tab này đã đăng nhập ở web giáo viên / văn phòng: không hỏi lại */
     var m = modal('<form><h3>🔑 Chế độ giáo viên</h3><p>Peekaboo xin chào! Cô đăng nhập bằng tài khoản web giáo viên của mình nhé!</p>' +
       '<label for="pka-us">Tên</label><select id="pka-us" autocomplete="username"><option value="">– Chọn tên –</option>' + TEACHERS.concat(STAFF).map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select>' +
       '<label for="pka-pw">Mật khẩu</label><input id="pka-pw" type="password" autocomplete="current-password">' +
@@ -1072,11 +1070,10 @@
           if (STAFF.indexOf(u) >= 0) SS.setItem(OF, JSON.stringify({ u: u, p: p })); else SS.setItem('pk-portal', JSON.stringify([u, p]));
           SS.setItem(TK, TH);
         } catch (x) { err.textContent = 'Trình duyệt này chưa hỗ trợ, cô thử Chrome nhé.'; return; }
-        m.close(); fin();
+        location.reload();
       }).catch(function () { ok.disabled = false; err.textContent = 'Chưa kết nối được. Cô thử lại sau ít phút nhé.'; });
     };
   }
-  window.PKGVLogin = loginDialog;   /* cambridge/assets/exam.js: in đáp án */
   function logout() {
     try { LS.removeItem(GV); [TK, OF, 'pk-portal', 'pkt-al'].forEach(function (k) { SS.removeItem(k); }); } catch (e) {}
     location.reload();
@@ -1242,7 +1239,7 @@
       backHome();
       if (!document.querySelector('.pka-gv')) {
         var k = el('button', { type: 'button', class: 'pka-gv', title: 'Chế độ giáo viên', 'aria-label': 'Chế độ giáo viên' }, '🔑');
-        k.onclick = function () { loginDialog(); };
+        k.onclick = loginDialog;
         document.body.appendChild(k);
       }
       flush();
