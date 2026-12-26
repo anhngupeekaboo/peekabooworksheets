@@ -705,17 +705,17 @@ function vdNam_(d) {
    luyện thêm (web Cambridge, IELTS). Làm lại cùng một bài chỉ tính một lượt, ở lần đầu. Bài mới mở, 0 câu đúng thì chưa tính.
    Trang này công khai: chỉ tính bé có trong DS HS, chỉ trả nickname (hoặc tên gọi) và lớp, không trả họ tên đầy đủ, không trả điểm.
    chat: các bạn vừa làm bài trong 3 ngày qua, mới nhất trước, mỗi bé mỗi Day một dòng: [tên, lớp, loại, tên bài, số bài, lúc làm]. */
-var BUC_TUAN = 10, BUC_MAX = 5, BUC_CHAT = 40;
+var BUC_TUAN = 10, BUC_MAX = 10, BUC_CHAT = 80;
 /* Cách tính riêng của Peekaboo (Dashboard → Cách tính vinh danh, office/cachtinh.js). Chỉ tài khoản Tổng đọc và sửa được; trang học sinh không nhận các số này.
    Lưu ở Script Properties BUC_CACH = [{ tu: ngày bắt đầu, c: cách tính | null = mỗi bài 1 điểm như cũ }…], ngày nào tính theo cách của ngày đó.
    c: điểm mỗi bài { dv: video, dw: worksheet theo lịch lớp, dg: bài cô giao, fl: đủ kĩ năng Listening, fr: đủ kĩ năng Reading, fb: cả đề (Listening + Reading của cùng một đề, thay cho fl + fr),
    doc: part đọc dài, viet: bài writing đã gửi giáo viên, ngan: part ngắn và các bài luyện khác }, pt: % đúng ít nhất, cau: số câu ít nhất của bài tự luyện, cap: 1 = bài tự luyện phải đúng cấp độ của lớp trở lên,
-   max: số bài tự luyện được tính mỗi ngày (0 = không giới hạn), hien: 1 = bục hiện tổng điểm }.
+   max: số bài tự luyện được tính mỗi ngày (0 = không giới hạn), tru: % điểm bị trừ khi bài bất thường (bucNgo_), hien: 1 = bục hiện tổng điểm }.
    Trên GitHub để BUC_DAU = null (số gợi ý lần đầu nằm trong bản dán) vì kho code này ai cũng xem được. */
-var BUC_DAU = null, BUC_CO = { dv: [0, 50], dw: [0, 50], dg: [0, 50], fl: [0, 50], fr: [0, 50], fb: [0, 100], doc: [0, 50], viet: [0, 50], ngan: [0, 50], pt: [0, 100], cau: [0, 50], cap: [0, 1], max: [0, 50], hien: [0, 1] };
+var BUC_DAU = null, BUC_CO = { dv: [0, 50], dw: [0, 50], dg: [0, 50], fl: [0, 50], fr: [0, 50], fb: [0, 100], doc: [0, 50], viet: [0, 50], ngan: [0, 50], pt: [0, 100], cau: [0, 50], cap: [0, 1], max: [0, 50], tru: [0, 100], hien: [0, 1] };
 function bucCach_() {
   var L; try { L = JSON.parse(PropertiesService.getScriptProperties().getProperty('BUC_CACH') || '[]'); } catch (e) { return []; }
-  L.forEach(function (x) { var c = x.c; if (c && c.dl != null) { ['dw', 'fl', 'fr', 'doc', 'viet', 'ngan'].forEach(function (k) { c[k] = c.dl; }); c.fb = 2 * c.dl; delete c.dl; } });   /* bản lưu cũ chỉ có một mức cho mọi bài tự luyện */
+  L.forEach(function (x) { var c = x.c; if (c && c.dl != null) { ['dw', 'fl', 'fr', 'doc', 'viet', 'ngan'].forEach(function (k) { c[k] = c.dl; }); c.fb = 2 * c.dl; delete c.dl; } if (c && c.tru == null) c.tru = 0; });   /* bản lưu cũ chỉ có một mức cho mọi bài tự luyện */
   return L;
 }
 function bucCap_(s) { var m = String(s).toLowerCase().replace(/[\s_]+/g, '-').match(/(?:^|[\/-])(pre-starters|starters|movers|flyers|ket|pet|fce)(?=$|[\/\-\d])/); return m ? ['pre-starters', 'starters', 'movers', 'flyers', 'ket', 'pet', 'fce'].indexOf(m[1]) + 1 : 0; }
@@ -728,6 +728,28 @@ function bucLoai_(u) {
   if (m[3].toLowerCase() === 'full') return [kn === 'L' ? 'fl' : kn === 'R' ? 'fr' : 'ngan', de, kn];
   return [(BUC_DOC[m[1].toLowerCase()] || []).indexOf(ma) >= 0 ? 'doc' : 'ngan', de, kn === 'W' ? 'R' : kn];
 }
+/* Mỗi lần nộp, trang làm bài gửi kèm số giây của lần làm đầu và kết quả từng lần (assign/assign.js: tg, lan). Lưu riêng ở TG_TAB, dòng sau cùng của mỗi mã lượt là dòng đúng. */
+var TG_TAB = '⏱ Cách làm bài', TG_HEAD = ['Mã lượt làm', 'Giây (lần đầu)', 'Đúng từng lần', 'Lúc'], TG_MAX = 40000;
+function tgGhi_(ss, d) {
+  var lan = String(d.lan || ''), tg = Math.round(+d.tg); if (!d.id || !(tg >= 0) || !/^\d{1,3}(,\d{1,3}){0,29}$/.test(lan)) return;
+  var sh = ss.getSheetByName(TG_TAB);
+  if (!sh) { sh = ss.insertSheet(TG_TAB, ss.getNumSheets()); sh.getRange(1, 1, sh.getMaxRows(), TG_HEAD.length).setNumberFormat('@'); sh.getRange(1, 1, 1, TG_HEAD.length).setValues([TG_HEAD]).setFontWeight('bold').setBackground('#fff3c4'); sh.setFrozenRows(1); }
+  ddAdd_(sh, [[clean_(d.id, 80), String(Math.min(tg, 86400)), lan, pdLuc_()]]);
+}
+function tgMap_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TG_TAB), n = sh ? sh.getLastRow() - 1 : 0, k = Math.min(n, TG_MAX), m = {};
+  (k > 0 ? sh.getRange(2 + n - k, 1, k, 3).getDisplayValues() : []).forEach(function (r) { m[r[0]] = { tg: +r[1], lan: r[2].split(',').map(Number) }; }); return m;
+}
+/* số giây ít nhất cho một câu; nhanh hơn là bất thường. Phần nghe phải chờ hết băng nên cần lâu hơn */
+function bucGiay_(q) { return q.kn === 'L' ? (q.loai === 'fl' ? 15 : 10) : q.loai === 'fr' || q.loai === 'doc' ? 8 : 3; }
+/* q.lan = kết quả các lần làm (0 đến 1) theo thứ tự → q.di: kết quả để tính điểm, q.ngo: 1 = bất thường.
+   Bài cô giao: lấy lần tốt nhất, được sửa thoải mái. Bài tự luyện: lần đầu từ 90% xét thêm 1 lần làm lại, từ 80% xét thêm 2 lần, dưới 80% thì làm lại tới khi đạt 80%, lúc đó tính như 80 đến 90%.
+   Bất thường: làm nhanh quá, hoặc (tự luyện) lần đầu dưới 50% mà lần 2 đúng hết. */
+function bucNgo_(q) {
+  var a = q.lan, d = a[0], tot = function (n) { return Math.max.apply(null, a.slice(0, n)); };
+  if (q.giao) q.di = tot(a.length); else if (d >= 0.9) q.di = tot(2); else if (d >= 0.8) q.di = tot(3); else q.di = tot(a.length) >= 0.8 ? Math.min(0.89, tot(a.length)) : d;
+  q.ngo = q.nhanh || (!q.giao && q.ro && d < 0.5 && a[1] >= 1) ? 1 : 0;
+}
 /* chấm một danh sách việc { id, d, o, n, di, so, giao, cap, l, loai, de, kn } theo cách của từng ngày → { bé: { t: điểm, w, v, x: số bài được tính, bo: số bài không tính, tb } }.
    Đã làm đủ kĩ năng của một đề thì các part lẻ của chính đề đó không cộng thêm; bài cô giao mà là đề Cambridge thì lấy điểm cao hơn. office/cachtinh.js có bản giống hệt để xem thử, sửa thì sửa cả hai */
 function bucCham_(viec, cachNgay) {
@@ -735,15 +757,16 @@ function bucCham_(viec, cachNgay) {
   var diem = function (x) {
     var c = cachNgay(x.d); if (!c) return x.loai === 'viet' ? 0 : 1; if (x.o === 'v') return c.dv; if (x.di * 100 + 1e-6 < c.pt) return 0;
     if (!x.giao && (x.so < c.cau || (c.cap && x.cap && x.cap < x.l))) return 0;
-    var p = x.loai ? c[x.loai] : c.dw; return x.giao ? Math.max(c.dg, p) : p;
+    var p = x.loai ? c[x.loai] : c.dw; return x.giao ? Math.max(c.dg, p) : p;   /* điểm chưa trừ */
   };
   viec.forEach(function (x) { if ((x.loai === 'fl' || x.loai === 'fr') && cachNgay(x.d) && diem(x)) du[x.id + '|' + x.de + '|' + x.kn] = 1; });
   viec.forEach(function (x) {
-    var b = by[x.id] || (by[x.id] = { t: 0, w: 0, v: 0, x: 0, bo: 0, s: 0, m: 0 }), c = cachNgay(x.d), p = diem(x), full = x.loai === 'fl' || x.loai === 'fr', k = x.id + '|' + x.d;
+    var b = by[x.id] || (by[x.id] = { t: 0, w: 0, v: 0, x: 0, bo: 0, ng: 0, s: 0, m: 0 }), c = cachNgay(x.d), p = diem(x), full = x.loai === 'fl' || x.loai === 'fr', k = x.id + '|' + x.d;
     if (c && p && !full && x.de && du[x.id + '|' + x.de + '|' + x.kn]) p = 0;
     if (c && p && c.max && x.o !== 'v' && !x.giao && !full) { dem[k] = (dem[k] || 0) + 1; if (dem[k] > c.max) p = 0; }
     if (!p) { b.bo += x.n; return; }
     if (c && full) { var e = x.id + '|' + x.de, q = cap2[e] || (cap2[e] = {}); if (!q[x.kn]) q[x.kn] = p; if (q.L && q.R && !q.xong) { q.xong = 1; p = c.fb - (x.kn === 'L' ? q.R : q.L); } }
+    if (c && x.ngo) { b.ng++; if (c.tru) p = Math.round(p * (100 - c.tru) / 100); }
     b.t += p * x.n; b[x.o] += x.n; if (x.o !== 'v') { b.s += x.di; b.m++; }
   });
   Object.keys(by).forEach(function (i) { var b = by[i]; b.tb = b.m ? b.s / b.m : 0; });
@@ -785,6 +808,7 @@ function bucTinh_(now, rieng) {
     if (!ten[id]) ten[id] = { k: hop[0][2] || hop[0][1], l: String(lop).trim() };
     return id;
   };
+  var lam = {}; try { lam = tgMap_(); } catch (e) { console.error(e); }
   var viec = [], bai = {}, chat = {}, cu = +now - 3 * 864e5;
   var noi = function (id, o, t, ex, n, at) {
     if (!(at >= cu) || at > +now + 36e5) return;
@@ -799,14 +823,17 @@ function bucTinh_(now, rieng) {
         if (!(r[C.date] instanceof Date) || !(+r[C.total] > 0) || r[C.last] === '' || !(+r[C.last] > 0 || +r[C.first] > 0) || /^Đã làm 0\//.test(r[C.sec])) return;
         var id = beCua(r[C.cls], r[C.name], r[C.nick]); if (!id) return;
         var u = String(r[C.url]), ex = id + '|' + u.replace(/[?#].*$/, '') + '|' + (u.match(/#.*$/) || [''])[0] + '|' + (/\/bai-\d+\//.test(u) ? '' : String(r[C.sec]).replace(/ · (Lần|Sửa) .*$/, ''));
-        var d = ymd_(r[C.date]), q = bai[ex], giao = String(r[C.gv]).trim() ? 1 : 0, di = Math.min(1, Math.max(+r[C.first] || 0, +r[C.last]) / +r[C.total]), dau = Math.min(1, (r[C.first] === '' ? +r[C.last] : +r[C.first]) / +r[C.total]);
+        var d = ymd_(r[C.date]), q = bai[ex], giao = String(r[C.gv]).trim() ? 1 : 0, di = Math.min(1, Math.max(+r[C.first] || 0, +r[C.last]) / +r[C.total]), T = +r[C.total], L = lam[String(r[C.id])], cu = String(r[C.sec]).match(/(?:Lần 1|Sửa \d+): \d+\/\d+/g);
+        /* các lần làm: theo tab TG_TAB, hoặc dòng "Lần 1 … Sửa 1 …" của bài lesson plan, hoặc chỉ biết lần đầu và lần cuối (bài nộp trước khi có tab này) */
+        var lan = (L ? L.lan : cu ? cu.map(function (x) { return +x.match(/: (\d+)/)[1]; }) : [r[C.first] === '' ? +r[C.last] : +r[C.first], +r[C.last]]).map(function (x) { return Math.min(1, x / T); });
         noi(id, isExam_(u) ? 'x' : 'w', tenBai(r, u), ex, 1, +r[C.date]);
-        if (!q) { q = bai[ex] = { id: id, d: d, at: +r[C.date], dau: dau, max: di, o: isExam_(u) ? 'x' : 'w', n: 1, di: di, so: +r[C.total], giao: giao, cap: bucCap_(u.replace(/^.*?\/peekabooworksheets/, '').replace(/[?#].*$/, '')), l: bucCap_(String(r[C.cls]).trim()) }; var lo = bucLoai_(u); q.loai = lo[0]; q.de = lo[1]; q.kn = lo[2]; viec.push(q); } else { if (d < q.d) q.d = d; if (+r[C.date] < q.at) { q.at = +r[C.date]; q.dau = dau; } q.max = Math.max(q.max, di); q.so = Math.max(q.so, +r[C.total]); q.giao = q.giao || giao; }
+        if (!q) { q = bai[ex] = { id: id, d: d, ds: [],  o: isExam_(u) ? 'x' : 'w', n: 1, di: di, so: +r[C.total], giao: giao, cap: bucCap_(u.replace(/^.*?\/peekabooworksheets/, '').replace(/[?#].*$/, '')), l: bucCap_(String(r[C.cls]).trim()) }; q.ro = 1; var lo = bucLoai_(u); q.loai = lo[0]; q.de = lo[1]; q.kn = lo[2]; viec.push(q); } else { if (d < q.d) q.d = d;  q.so = Math.max(q.so, +r[C.total]); q.giao = q.giao || giao; }
+        var idL = String(r[C.id]) || r[C.date], cuL = q.ds.filter(function (y) { return y[2] === idL; })[0]; if (cuL) { cuL[0] = Math.min(cuL[0], +r[C.date]); if (lan.length >= cuL[1].length) cuL[1] = lan; } else q.ds.push([+r[C.date], lan, idL]);   /* bài lesson plan làm tiếp ở tuần sau vẫn cùng một mã lượt */ if (!L && !cu) q.ro = 0; if (L && T >= 4 && L.tg < T * bucGiay_(q)) q.nhanh = 1;
       });
     }
   };
   doc(SpreadsheetApp.getActiveSpreadsheet()); try { doc(examBook_(false)); } catch (e) { console.error(e); }
-  viec.forEach(function (q) { q.di = q.giao ? q.max : q.dau; });   /* bài tự luyện: chỉ lần làm đầu, để xem đáp án rồi làm lại không được điểm. Bài cô giao: sửa lại vẫn tính */
+  viec.forEach(function (q) { q.lan = q.ds.sort(function (a, b) { return a[0] - b[0]; }).reduce(function (a, x) { return a.concat(x[1]); }, []); bucNgo_(q); });
   vidRows_().forEach(function (r) { if (r[VD.ngay] < tuCu || !(+r[VD.v] > 0)) return; var id = beCua(r[VD.lop], r[VD.ten], r[VD.nick]); if (!id) return; viec.push({ id: id, d: r[VD.ngay], o: 'v', n: +r[VD.v] }); if (r[VD.ngay] >= ymd_(new Date(cu))) noi(id, 'v', String(r[VD.loai] || ''), r[VD.id] || r[VD.at], +r[VD.v], moiLuc_(r[VD.at])); });
   /* bài writing: mỗi đề viết tính một lần, từ lần gửi đầu (tab "✍️ Bài viết"; phần này chỉ có trong bản đang chạy) */
   var daViet = {}; if (typeof bvRows_ === 'function') bvRows_().forEach(function (r) {
@@ -818,7 +845,7 @@ function bucTinh_(now, rieng) {
   if (khoa) return viec;
   if (rieng) {   /* Dashboard: đủ dữ liệu để xem thử ngay trên máy */
     var ids = Object.keys(ten), so = {}; ids.forEach(function (i, n) { so[i] = n; });
-    return { ky: ky, be: ids.map(function (i) { return [ten[i].k, ten[i].l]; }), viec: viec.filter(function (x) { return x.d >= ky.thangT[0]; }).map(function (x) { return [so[x.id], x.d, x.o, x.n, x.di == null ? 1 : Math.round(x.di * 1000) / 1000, x.so || 0, x.giao || 0, x.cap || 0, x.l || 0, x.loai || '', x.de || '', x.kn || '']; }) };
+    return { ky: ky, be: ids.map(function (i) { return [ten[i].k, ten[i].l]; }), viec: viec.filter(function (x) { return x.d >= ky.thangT[0]; }).map(function (x) { return [so[x.id], x.d, x.o, x.n, x.di == null ? 1 : Math.round(x.di * 1000) / 1000, x.so || 0, x.giao || 0, x.cap || 0, x.l || 0, x.loai || '', x.de || '', x.kn || '', x.ngo || 0]; }) };
   }
   var cach = bucCach_(), cachNgay = function (d) { var c = null; cach.forEach(function (x) { if (x.tu <= d) c = x.c; }); return c; };
   var ra = { ok: true, luc: Utilities.formatDate(now, TZ, 'HH:mm dd/MM') };
@@ -836,7 +863,7 @@ function bucTinh_(now, rieng) {
   var kho = PropertiesService.getScriptProperties(), cu5 = {};
   try { cu5 = JSON.parse(kho.getProperty('BUC_THANG') || '{}'); } catch (e) { cu5 = null; }
   if (cu5) {
-    if (!cu5[thT] && ra.thangT.ds.length) { cu5[thT] = ra.thangT.ds; if (+nay.slice(8) >= 4) kho.setProperty('BUC_THANG', JSON.stringify(cu5)); }
+    if (!cu5[thT] && ra.thangT.ds.length) { cu5[thT] = ra.thangT.ds.slice(0, 5); if (+nay.slice(8) >= 4) kho.setProperty('BUC_THANG', JSON.stringify(cu5)); }
     ra.cac = Object.keys(cu5).sort().reverse().slice(0, 24).map(function (t) { return { th: t, ds: cu5[t] }; });
   } else ra.cac = [];
   return ra;
@@ -884,7 +911,7 @@ function khTinh_(now, L) {
   return L.map(function (o) {
     var k = fbKey_(o.lop), ds = ro[k] || ro[k.replace(/^GRF/, '')] || ro['GRF' + k] || [], trong = viec.filter(function (x) { return x.d >= o.tu && x.d <= o.den; }), by = bucCham_(trong, function () { return c; }), viet = {};
     if (c && c.viet) trong.forEach(function (x) { if (x.loai === 'viet') viet[x.id] = (viet[x.id] || 0) + 1; });
-    var be = ds.map(function (x) { var id = vnKey_(x[0]) + '|' + vnKey_(x[2]), b = by[id] || { t: 0, w: 0, v: 0, x: 0 }, vi = viet[id] || 0; return { ten: x[0], nick: x[2], goi: x[2] || x[1], t: b.t, bai: b.w + b.x - vi, v: b.v, vi: vi }; })
+    var be = ds.map(function (x) { var id = vnKey_(x[0]) + '|' + vnKey_(x[2]), b = by[id] || { t: 0, w: 0, v: 0, x: 0 }, vi = viet[id] || 0; return { ten: x[0], nick: x[2], goi: x[2] || x[1], t: b.t, bai: b.w + b.x - vi, v: b.v, vi: vi, ng: b.ng || 0 }; })
       .sort(function (a, b) { return b.t - a.t || String(a.goi).localeCompare(String(b.goi)); });
     be.forEach(function (b, i) { b.h = i && be[i - 1].t === b.t ? be[i - 1].h : i + 1; });
     return Object.assign({ be: be }, o);
@@ -1844,6 +1871,7 @@ function doPost(e) {
     if (isExam_(row[C.url])) { ss = examBook_(true); try { giaoDone_(ss, row); } catch (err) {} }   /* bài luyện thi: file riêng */
     var sh = weekSheet_(ss, now);
     upsert_(sh, row);
+    try { tgGhi_(SpreadsheetApp.getActiveSpreadsheet(), d); } catch (err) { console.error(err); }   /* phần phụ, lỗi thì bài vẫn được ghi */
     summary_(sh);
     yearSummary_(ss, +Utilities.formatDate(now, TZ, 'yyyy'));
     return json_({ ok: true });

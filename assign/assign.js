@@ -786,7 +786,7 @@
     var h = hocSinh(), G = A || h && { c: h.cls, u: endpoint() }, who = A ? student : h;
     if (!G || !who || !G.u) return;
     var row = { id: st.id, name: who.name, nick: who.nick || '', cls: G.c || '', gv: G.g || '', task: G.t || pageTitle(), part: st.label,
-      first: st.first, latest: st.latest, total: st.total, url: cleanUrl(),
+      first: st.first, latest: st.latest, total: st.total, url: cleanUrl(), tg: st.tg, lan: st.lan && st.lan.join(','),
       level: st.level || (st.level = levelOf()), ppart: st.ppart != null ? st.ppart : (st.ppart = partOf(st.label)) };
     var q = get(LS, 'pka-q') || [];
     q = q.filter(function (r) { return r.row.id !== row.id; });
@@ -869,6 +869,8 @@
     return h.tries.map(function (v, i) { return (i ? 'Sửa ' + i : 'Lần 1') + ': ' + v + '/' + h.t; }).join(' → ');
   }
   window.PKA_HIST = function () { return histText(); };
+  /* mốc bắt đầu làm: lúc mở bài, hoặc lúc nộp bài trước đó. Gửi kèm số giây của lần làm đầu và kết quả từng lần cho cách tính vinh danh (assign/apps-script.gs: bucNgo_) */
+  var mocLam = Date.now(); window.addEventListener('hashchange', function () { mocLam = Date.now(); });
   function report(label, stage, score, total, fromDom, elKey) {
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
@@ -886,6 +888,9 @@
       if (st.first === '') st.first = score;
       st.latest = score; st.firstDone = true;
     }
+    if (stage !== 'final' && !(fromDom && st.lan && st.lan[st.lan.length - 1] === score)) st.lan = (st.lan || []).concat(score).slice(0, 30);
+    if (!st.lan) st.lan = [score]; if (st.tg == null) st.tg = Math.round((Date.now() - mocLam) / 1000); if (stage !== 'final') mocLam = Date.now();
+    if (h) { if (h.tg == null) { h.tg = h.tries.length > 1 ? 86400 : st.tg; var all = get(LS, histKey()) || {}; all[norm(location.href)] = h; put(LS, histKey(), all); } st.tg = h.tg; st.lan = h.tries.slice(); }
     if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
     if (stage === 'final' || stage === 'exam') markDone();
     if (A) ensureName(function () { send(st); }); else send(st);

@@ -2,7 +2,7 @@
    PKCT.mount(root, { EP, u, p }): sửa điểm từng loại bài, xem thử thứ hạng ngay trên máy, bấm Lưu thì bục trên trang học sinh mới đổi theo.
    Trang học sinh không nhận cách tính này. */
 (function () {
-  var BOO = new URL('../theme/boo/', document.currentScript.src).href, CU = { dv: 1, dw: 1, dg: 1, fl: 1, fr: 1, fb: 2, doc: 1, viet: 1, ngan: 1, pt: 0, cau: 0, cap: 0, max: 0, hien: 1 };
+  var BOO = new URL('../theme/boo/', document.currentScript.src).href, CU = { dv: 1, dw: 1, dg: 1, fl: 1, fr: 1, fb: 2, doc: 1, viet: 1, ngan: 1, pt: 0, cau: 0, cap: 0, max: 0, tru: 0, hien: 1 };
   var KIEU = '.ct{padding-top:18px;color:#22264A;font-size:16px}.ct h2{font-size:30px;line-height:1.15}.ct h3{font-size:21px;margin:0 0 8px;color:#33479C}.ct p{margin:0}.ct-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}.ct-top img{width:84px;height:78px;object-fit:contain;flex:none}.ct-top p{color:#5B5F80;font-weight:700}' +
     '.ct-l{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}.ct-b{background:#fff;border:2px solid #F2E3A6;border-radius:22px;padding:16px 18px;margin:0 0 16px}.ct-r{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #f4ecd0;font-weight:800}.ct-r:last-child{border:0;padding-bottom:0}.ct-r small{display:block;font-weight:600;font-size:14px;line-height:1.4;color:#5B5F80}' +
     '.ct-n{display:flex;align-items:center;gap:6px;flex:none}.ct-n button{all:unset;box-sizing:border-box;cursor:pointer;width:42px;height:42px;border-radius:50%;background:#FFF3C4;color:#33479C;text-align:center;font:800 24px/40px Nunito,sans-serif}.ct-n button:hover{background:#FFD84D}.ct-n b{min-width:34px;text-align:center;font:800 24px/1 "Baloo 2",Nunito,sans-serif;color:#1F2D6E}' +
@@ -20,15 +20,16 @@
     var diem = function (x) {
       var c = cachNgay(x.d); if (!c) return x.loai === 'viet' ? 0 : 1; if (x.o === 'v') return c.dv; if (x.di * 100 + 1e-6 < c.pt) return 0;
       if (!x.giao && (x.so < c.cau || (c.cap && x.cap && x.cap < x.l))) return 0;
-      var p = x.loai ? c[x.loai] : c.dw; return x.giao ? Math.max(c.dg, p) : p;
+      var p = x.loai ? c[x.loai] : c.dw; return x.giao ? Math.max(c.dg, p) : p;   /* điểm chưa trừ */
     };
     viec.forEach(function (x) { if ((x.loai === 'fl' || x.loai === 'fr') && cachNgay(x.d) && diem(x)) du[x.id + '|' + x.de + '|' + x.kn] = 1; });
     viec.forEach(function (x) {
-      var b = by[x.id] || (by[x.id] = { t: 0, w: 0, v: 0, x: 0, bo: 0, s: 0, m: 0 }), c = cachNgay(x.d), p = diem(x), full = x.loai === 'fl' || x.loai === 'fr', k = x.id + '|' + x.d;
+      var b = by[x.id] || (by[x.id] = { t: 0, w: 0, v: 0, x: 0, bo: 0, ng: 0, s: 0, m: 0 }), c = cachNgay(x.d), p = diem(x), full = x.loai === 'fl' || x.loai === 'fr', k = x.id + '|' + x.d;
       if (c && p && !full && x.de && du[x.id + '|' + x.de + '|' + x.kn]) p = 0;
       if (c && p && c.max && x.o !== 'v' && !x.giao && !full) { dem[k] = (dem[k] || 0) + 1; if (dem[k] > c.max) p = 0; }
       if (!p) { b.bo += x.n; return; }
       if (c && full) { var e = x.id + '|' + x.de, q = cap2[e] || (cap2[e] = {}); if (!q[x.kn]) q[x.kn] = p; if (q.L && q.R && !q.xong) { q.xong = 1; p = c.fb - (x.kn === 'L' ? q.R : q.L); } }
+      if (c && x.ngo) { b.ng++; if (c.tru) p = Math.round(p * (100 - c.tru) / 100); }
       b.t += p * x.n; b[x.o] += x.n; if (x.o !== 'v') { b.s += x.di; b.m++; }
     });
     Object.keys(by).forEach(function (i) { var b = by[i]; b.tb = b.m ? b.s / b.m : 0; });
@@ -45,7 +46,7 @@
       box.replaceChildren(el('p', { class: 'ct-g', role: 'status' }, ['Đang tải bài của các bé, khoảng 10 giây…']));
       return post(o, { type: 'buc_cd' }).then(function (j) {
         if (!j.ok) throw j.error || 0;
-        D = j; D.viec = j.viec.map(function (x) { return { id: x[0], d: x[1], o: x[2], n: x[3], di: x[4], so: x[5], giao: x[6], cap: x[7], l: x[8], loai: x[9], de: x[10], kn: x[11] }; });
+        D = j; D.viec = j.viec.map(function (x) { return { id: x[0], d: x[1], o: x[2], n: x[3], di: x[4], so: x[5], giao: x[6], cap: x[7], l: x[8], loai: x[9], de: x[10], kn: x[11], ngo: x[12] }; });
         var cuoi = D.cach[D.cach.length - 1]; c = Object.assign({}, CU, cuoi ? cuoi.c : D.dau); ve();
       }).catch(function (e) {
         var b = el('button', { type: 'button', class: 'pill solid', onclick: tai }, ['Thử lại']); D = null;
@@ -88,7 +89,7 @@
         el('tbody', {}, L.map(function (x, i) {
           var h = i + 1, q = cu[x.id], doi = !q ? ['ln', 'mới lên'] : q > h ? ['ln', 'trước hạng ' + q] : q < h ? ['xg', 'trước hạng ' + q] : null;
           return el('tr', h <= 5 ? { class: 't5' } : {}, [el('td', {}, [h]), el('td', {}, [el('b', {}, [x.k]), el('small', {}, [x.l.split('·')[0].trim()]), doi ? el('small', { class: doi[0] }, [doi[1]]) : null]), el('td', {}, [x.v]), el('td', {}, [x.w + x.x]), el('td', { class: x.bo ? '' : 'bo' }, [x.bo]), el('td', {}, [el('b', {}, [x.t])])]);
-        }))]), el('p', { class: 'ct-g' }, ['Từ ' + dm(D.ky[xem][0]) + ' đến ' + dm(D.ky[xem][1]) + '. Năm bé đầu lên bục. ' + (t > D.ky[xem][1] ? 'Cách tính này bắt đầu từ ' + dm(t) + ' nên thời gian này chưa đổi.' : t > D.ky[xem][0] ? 'Bài trước ngày ' + dm(t) + ' vẫn tính theo cách trước đó.' : '')]));
+        }))]), el('p', { class: 'ct-g' }, ['Từ ' + dm(D.ky[xem][0]) + ' đến ' + dm(D.ky[xem][1]) + '. Mười bé đầu có hạng trên web. ' + (t > D.ky[xem][1] ? 'Cách tính này bắt đầu từ ' + dm(t) + ' nên thời gian này chưa đổi.' : t > D.ky[xem][0] ? 'Bài trước ngày ' + dm(t) + ' vẫn tính theo cách trước đó.' : '')]));
     }
     function luu(q) {
       if (dang) return; dang = true; bao.className = 'ct-m'; bao.textContent = 'Đang lưu…';
@@ -113,6 +114,7 @@
             bat('cap', 'Tự luyện đúng cấp độ của lớp', 'Bé Movers làm đề Starters thì không có điểm'),
             chon('cau', 'Tự luyện có ít nhất', 'Bài ngắn hơn không có điểm', [[0, 'Không cần'], [5, '5 câu'], [6, '6 câu'], [8, '8 câu'], [10, '10 câu'], [15, '15 câu']]),
             chon('max', 'Tự luyện tính mỗi ngày', 'Không tính các đề làm đủ kĩ năng', [[0, 'Không giới hạn'], [3, '3 bài'], [5, '5 bài'], [10, '10 bài'], [15, '15 bài']]),
+            chon('tru', 'Trừ điểm bài bất thường', 'Làm nhanh quá, hoặc tự luyện lần đầu dưới 50% mà lần 2 đúng hết', [[0, 'Không trừ'], [50, 'Trừ 50%'], [70, 'Trừ 70%'], [100, 'Trừ hết']]),
             bat('hien', 'Hiện tổng điểm trên bục', 'Tắt thì bục chỉ hiện tên và thứ hạng')])]),
         el('div', {}, [
           el('section', { class: 'ct-b' }, [el('h3', {}, ['Xem thử thứ hạng']), nhom('Thời gian xem thử', [['tuan', 'Tuần này'], ['tuanT', 'Tuần trước'], ['thang', 'Tháng này']], xem, function (v) { xem = v; }), bang]),
