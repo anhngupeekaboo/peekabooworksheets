@@ -117,15 +117,26 @@
         ['k', 'Handout Simply PET: đáp án (Self Study Guide)', '', '1iTuV9343414N8UczYaGMqPoHoKV1k5ik']]]
     ]]
   ];
+  /* 🖨️ Bộ poster, flashcard A5 để in: [tên, id thư mục, [[loại, tên, ghi chú, id thư mục con], …]] */
+  var IN = [
+    ['Poster', '13RKwcnygmcwtPj6uTf0UEAY6iIsJcBQQ', [
+      ['p', 'Poster có từ vựng', '35 ảnh, in A4 hoặc A3', '1q-mxyitSVCi2bVW83XmI2NguY3ayjtGo'],
+      ['p', 'Poster không có từ vựng', '35 ảnh, in A4 hoặc A3', '1Tnxv8u-pxtsjLI260SVSL0ebTiBgd67p']]],
+    ['Flashcard A5', '1bYYZBwu0tNTOYwljAdBD021GotkgOJPd', [
+      ['c', 'Flashcard từ vựng mặt trước', '35 file, in 1 mặt', '1zTzIp_0H3IwI-UJtkvpaufyxdWViZtpb'],
+      ['c', 'Flashcard từ vựng mặt sau', '35 file, in 2 mặt, lật cạnh ngắn', '1fWAyIBCigBCKJnCv3V7jWGcjeuNAHTLf']]]
+  ];
   var MAU = { Starters: '#2563B8', Movers: '#C2410C', Flyers: '#6B4FBF', 'KET, PET': '#1B7F4F' };
-  var LOAI = { s: 'Sách', h: 'Handout', t: 'Đề test', a: 'Audio', k: 'Đáp án', v: 'Poster, video' };
+  var LOAI = { s: 'Sách', h: 'Handout', t: 'Đề test', a: 'Audio', k: 'Đáp án', v: 'Poster, video', p: 'Poster', c: 'Flashcard' };
   var HINH = {
     s: 'M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14',
     h: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7',
     t: 'M9 4H5v17h14V4h-4M9 2.5h6v4H9zM8.5 14l2.5 2.5 4.5-5',
     a: 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z',
     k: 'M4 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 12l9-9M16 7l3 3',
-    v: 'M3 5h18v14H3zM10 9l5 3-5 3z'
+    v: 'M3 5h18v14H3zM10 9l5 3-5 3z',
+    p: 'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M15.5 8.5h.01',
+    c: 'M8 3h12v13H8zM4 8v13h12M11.5 12l2.5-6 2.5 6M12.4 10h3.2'
   };
   function el(t, a, kids) {
     var e = document.createElement(t);
@@ -169,6 +180,13 @@
       [].concat.apply([], g[1].map(function (x) { return x[3].filter(function (f) { return f[0] === 'v'; }).map(function (f) { return link(duong(f), 'pill', ['🎬 ' + f[1]]); }); })))));
     return s;
   }
+  function boIn() {
+    var f = [].concat.apply([], IN.map(function (x) { return x[2]; }));
+    return el('section', { class: 'tl-dr tl-in' }, [
+      el('div', { class: 'tl-r' }, [el('h3', {}, ['🖨️ Poster, flashcard để in']), el('div', { class: 'tl-kd' }, IN.map(function (x) { return link(thuMuc(x[1]), 'pill', ['📂 ' + x[0]], 'Mở thư mục ' + x[0]); }))]),
+      el('p', {}, ['Đủ các cấp độ TinyKids, SmartKids, SuperKids, Pre Starters, Starters. Mở thư mục rồi bấm Tải xuống trên Drive.']),
+      el('div', { class: 'tl-fs' }, f.map(function (x) { return dong(x.concat('thu-muc')); }))]);
+  }
   function css() {
     if (document.getElementById('pk-tl-css')) return;
     var s = el('style', { id: 'pk-tl-css' });
@@ -184,7 +202,7 @@
       '.tl-dr{background:#fff;border:2px solid #F2E3A6;border-radius:20px;grid-column:1/-1;margin:-4px 0 26px;padding:16px 18px;scroll-margin-bottom:12px}.tl-dr h3{margin:0}.tl-dr .tl-r{margin-bottom:8px}' +
       '.tl-fs{display:grid;gap:2px 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}.tl-f{display:flex;align-items:center;gap:11px;padding:7px 9px;border-radius:12px;font-weight:700;line-height:1.25;color:#22264A;text-decoration:none}.tl-f:hover{background:#FFF3C4}.tl-f small{display:block;font-weight:600;font-size:13.5px;color:#5B5F80}' +
       '.tl-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff}.tl-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
-      '.tl-s{background:#32469D}.tl-h{background:#A65300}.tl-t{background:#B3203A}.tl-a{background:#1B7F4F}.tl-k{background:#6B4FBF}.tl-v{background:#0B6E99}.tl-kd{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}' +
+      '.tl-s{background:#32469D}.tl-h{background:#A65300}.tl-t{background:#B3203A}.tl-a{background:#1B7F4F}.tl-k{background:#6B4FBF}.tl-v{background:#0B6E99}.tl-p{background:#0B6E99}.tl-c{background:#B3203A}.tl-kd{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tl-in{margin:0 0 26px}.tl-in .tl-kd{margin:0}.tl-in p{margin:0 0 8px}.tl-in .tl-fs{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}' +
       '@media(max-width:1000px){.tl-two{grid-template-columns:minmax(0,1fr)}}' +
       '@media(max-width:700px){.tl-bk,.tl-bk.tl-six{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;padding:0 10px}.tl-bk::after{margin:0 -10px}.tl-six>:nth-child(-n+3){margin-bottom:16px}.tl-dr{padding:12px}}' +
       '@media(prefers-reduced-motion:reduce){.tl-b{transition:none}}';
@@ -196,6 +214,7 @@
     tim: function () {
       var A = [];
       L.forEach(function (g) { g[1].forEach(function (x) { A.push({ t: x[0], s: 'Thư mục trên Drive', k: 'tai lieu', u: thuMuc(x[1]), moi: 1 }); x[3].forEach(function (f) { A.push({ t: x[0] + ' · ' + f[1], s: f[2] || 'Mở trên Drive', k: 'tai lieu sach', u: duong(f), moi: 1 }); }); }); });
+      IN.forEach(function (x) { A.push({ t: x[0] + ' để in', s: 'Thư mục trên Drive', k: 'tai lieu in', u: thuMuc(x[1]), moi: 1 }); x[2].forEach(function (f) { A.push({ t: f[1], s: f[2], k: 'tai lieu in', u: thuMuc(f[3]), moi: 1 }); }); });
       return A;
     },
     mount: function (div) {
@@ -203,7 +222,7 @@
       css();
       div.append(el('section', { class: 'tlx' }, [
         el('div', { class: 'tl-r' }, [el('h2', {}, ['📚 Tài liệu giảng dạy']), link(thuMuc(ALL), 'pill', ['📂 Mở tất cả trên Drive'])]),
-        ke(L[0]), el('div', { class: 'tl-two' }, L.slice(1).map(ke))]));
+        ke(L[0]), boIn(), el('div', { class: 'tl-two' }, L.slice(1).map(ke))]));
     }
   };
 })();
