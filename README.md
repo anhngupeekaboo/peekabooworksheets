@@ -141,6 +141,8 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 
 **Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; sai 3 lần thì máy đó đợi 15 phút. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
 
+**Bảng chọn in của Cambridge** (`cambridge/assets/ingon.js`, `ingon.css`): Starters, Movers, Flyers, KET, PET; tab đăng nhập `Văn phòng` / `Tổng` bấm 🖨 Print thì ra bảng chọn Part, cỡ chữ, cột, màu, đáp án, có xem trước, mọi trang có logo chìm. Riêng 5 trang này không hỏi mật khẩu in khi đã đăng nhập (`mien()` trong `assign/print-lock.js`).
+
 **Poster / slide thuyết trình:** ảnh nằm ở `noidung/slides/<mã>/<n>.webp`, xem bằng `noidung/slides/?d=<mã>`. Không dùng link Canva / Drive vì link đó đòi quyền xem. `kids/_src/slides.py` ghi cấp độ và Day của từng bộ, `python3 kids/_src/slides.py add <mã> <pdf hoặc ảnh>` để thêm hoặc thay ảnh, rồi chạy lại `lpweb.py`, `lpweb_extra.py`, `noidung.py`. Nút hiện ở lesson plan, trang nội dung bài học, thẻ "Bài thuyết trình" trên trang Day và thanh "Bài được giao" (`assign/assign.js`).
 
 **Ảnh Shadowing:** `kids/_src/shadow_pics.json` ghi ảnh cho từng câu (`"<cấp độ>/<chủ đề>": [[câu, tên ảnh], …]`), ảnh `sh<chủ đề>-NN.webp` cắt từ video mẫu nằm ở `kids/<cấp độ>/img/`. `kids/_src/noidung.py` đọc file này; câu không có trong file thì lấy flashcard có từ trùng.
