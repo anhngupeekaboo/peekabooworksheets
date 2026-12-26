@@ -192,3 +192,10 @@ Mọi bài flashcard từ Movers trở lên dùng chung `theme/flash.js` + `them
 - `office/vinhdanh.js`: nút 🏆 Vinh danh trong thẻ của bé (văn phòng, dashboard) và lời nhắc chụp ảnh trên ô lớp (`PKC.vd`, cả trang giáo viên). Nhắc vào ngày lớp của bé có buổi học, tới khi có người bấm Đã chụp.
 - `assign/apps-script.gs`: nhóm `vh*`, dữ liệu ở tab "🏆 Vinh danh" của file kết quả. Giáo viên của lớp thấy trong chuông (`assign/teach.js`).
 - Vinh danh tự vào mục "Học sinh đạt giải" của Báo cáo giáo viên (`vhNam_`), tính cho cô dạy bé lúc ghi, theo năm của ngày nhận giải. Giải trước 2027 nằm ở báo cáo 2027. Các dòng tài khoản Tổng tự ghi vẫn giữ riêng.
+
+## Tìm kiếm (kính lúp)
+
+- `search/search.js`: nút 🔍 và khung tìm trên trang chủ, Cambridge, Góc tự học, IELTS, Giáo viên, Văn phòng, Dashboard, Lesson plan (phím tắt Ctrl/⌘ K). Tìm không phân biệt dấu và chữ hoa. Bé đang làm bài được giao thì không hiện.
+- Trang nội bộ chỉ hiện nút sau khi đăng nhập: gọi `PKSearch.staff({role: 'gv' | 'vp' | 'tong', classes})`. Giáo viên chỉ tìm được lớp, học sinh và cấp độ của mình. Học sinh, phụ huynh, SĐT lấy từ dữ liệu đã tải sau đăng nhập, không nằm trong file tĩnh.
+- Trang của học sinh không tìm ra bài tập theo Day, vì Day mở theo từng lớp. Nội dung lesson plan đã mã hoá nên chỉ tìm được chữ trong trang đang mở.
+- `search/cambridge.json` (tên bài) và `search/words.json` (tên Day và từ vựng trong bài) do `python3 tools/search_index.py` tạo. Chạy lại sau khi thêm Day hoặc bài Cambridge. Đổi `search.js` thì tăng `?v=` ở các trang nạp nó.
