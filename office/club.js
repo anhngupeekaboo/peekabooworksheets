@@ -2,6 +2,7 @@
    PKClub.init(EP, u, p): tải các buổi (máy chủ chỉ trả buổi của mình cho giáo viên; Dashboard, Văn phòng thấy hết)
    PKClub.mount(root, { bai: 1 }): danh sách buổi; bai = hiện luôn nội dung bài học (trang lesson-plan/english-club/)
    PKClub.dai(root): dải các buổi sắp tới, nằm trên Lịch dạy · PKClub.tao(): mở ô tạo buổi mới
+   PKClub.ngay(d, F): các buổi của ngày d theo bộ lọc F (office/loc.js) · PKClub.o(x): ô buổi trong mục Lớp học hôm nay · PKClub.theo(cb): gọi lại khi các buổi thay đổi
    Apps Script: ec, ec_luu, ec_xoa, ec_kq; tìm bé bằng ph_tim. Trang ba mẹ đăng ký: cau-lac-bo/ */
 (function () {
   if (window.PKClub) return;
@@ -12,6 +13,7 @@
     '.ec-c{background:#fff;border:2px solid #f1dfa0;border-radius:22px;padding:14px 18px;margin-bottom:12px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:6px 16px;align-items:start}.ec-d{width:78px;height:78px;border-radius:18px;background:#FFD204;display:grid;place-content:center;text-align:center;font:800 28px/1 "Baloo 2",Nunito,sans-serif}.ec-d small{font:700 14px/1.2 Nunito,sans-serif;display:block}.ec-c.cu .ec-d{background:#ECEEF6;color:#5B5F80}' +
     '.ec-c h3{font-size:23px;overflow-wrap:anywhere}.ec-c p{margin:2px 0 0}.ec-c .ec-act{margin-top:10px}.ec-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ec-bai{grid-column:1/-1;border-top:1px solid #f4ecd0;margin-top:8px;padding-top:10px}.ec-tx{white-space:pre-wrap;overflow-wrap:anywhere}.ec-tx a{color:#0B5FA5;font-weight:800}.ec-h{color:#5B5F80;font-size:15px;margin:4px 0}' +
     '.ec-dai{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.ec-dai:empty{display:none}.ec .ec-ch{border:2px solid #F7921D;background:#FFF1DC;color:#6B3500;border-radius:14px;padding:7px 14px;min-height:44px;font-weight:800;text-align:left}' +
+    '.ec-o{border:2px solid #F7921D;background:#FFF1DC;color:#22264A;border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;align-items:flex-start;align-self:start;gap:3px;min-width:0;cursor:pointer;text-align:left;font:500 16px/1.4 Nunito,"Segoe UI",sans-serif}.ec-o h3{font:800 20px/1.25 "Baloo 2",Nunito,sans-serif;margin:0;color:#6B3500}.ec-o p{margin:0;max-width:100%;overflow-wrap:anywhere}.ec-o:focus-visible{outline:3px solid #32469D;outline-offset:2px}' +
     '.ec-dlg{border:0;border-radius:24px;padding:22px;width:min(620px,94vw);max-height:92vh;max-height:92dvh;overflow:auto;box-shadow:0 14px 50px #0005}.ec-dlg::backdrop{background:#1F2D6E88}.ec-dlg h2{font-size:25px;margin-bottom:8px;overflow-wrap:anywhere}.ec-dlg h3{font-size:20px;margin:18px 0 6px}.ec-dlg label.ec-l{display:block;font-weight:800;margin:12px 0 5px}' +
     '.ec-dlg input:not([type=checkbox]),.ec-dlg select,.ec-dlg textarea{width:100%;height:48px;border:2px solid #F2E3A6;border-radius:14px;padding:0 13px;background:#fff;color:#22264A;font:700 16px/1.45 Nunito,sans-serif;-webkit-user-select:text;user-select:text}.ec-dlg textarea{height:auto;padding:10px 13px;resize:vertical;font-weight:600}' +
     '.ec-3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}.ec-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ec-er{color:#B3203A;font-weight:800;margin:10px 0 0}.ec-er:empty{display:none}' +
@@ -21,7 +23,7 @@
   var GOC = new URL('../', document.currentScript.src).href, LOP = 'ENGLISH CLUB', DP = 'Đồng phục Peekaboo hoặc đồng phục Câu lạc bộ';
   var CO = ['Ms. Trang', 'Ms. Phương Anh', 'Ms. Trâm', 'Ms. Lan', 'Ms. Nguyệt', 'Ms. Phương', 'Ms. Giang'];   /* cùng thứ tự với TEACHERS trong assign/assign.js: link ngắn ghi số thứ tự */
   var TH = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'], CAP = ['', 'Tất cả cấp độ', 'Mầm non', 'Starters', 'Movers', 'Flyers', 'KET', 'PET'];
-  var EP, U, P, S = null, loi = '', roots = [], dais = [], dlg = null, dem = 0, tai0 = false;
+  var EP, U, P, S = null, loi = '', roots = [], dais = [], theo = [], cu = '', dlg = null, dem = 0, tai0 = false;
   function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) if (x.slice(0, 2) === 'on') e[x] = a[x]; else if (a[x] != null && a[x] !== false) e.setAttribute(x, a[x]); [].concat(k == null ? [] : k).forEach(function (c) { if (c != null) e.append(c); }); return e; }
   function p2(n) { return ('0' + n).slice(-2); }
   function luc() { var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
@@ -42,7 +44,9 @@
   function gui(b) { dem++; return rieng(b).then(nhan, function () { return MANG; }); }
   function tai() { var n = dem; return rieng({ type: 'ec' }).then(function (j) { if (n !== dem) return; var e = nhan(j); if (e && !S) { loi = e; ve(); } }, function () { if (!S) { loi = MANG; ve(); } }); }
   function con(L) { return L.filter(function (r) { return r[0].isConnected; }); }
-  function ve() { roots = con(roots); dais = con(dais); roots.forEach(function (r) { veDs(r[0], r[1]); }); dais.forEach(function (r) { veDai(r[0]); }); }
+  function ve() { roots = con(roots); dais = con(dais); roots.forEach(function (r) { veDs(r[0], r[1]); }); dais.forEach(function (r) { veDai(r[0]); });
+    var moi = S ? JSON.stringify(S.items) : ''; if (moi !== cu) { cu = moi; theo.forEach(function (cb) { cb(); }); }
+  }
 
   /* ---------- link và tin nhắn ---------- */
   function linkDk(x) { return GOC + 'cau-lac-bo/?id=' + x.id; }
@@ -175,6 +179,9 @@
     },
     mount: function (root, o) { addCss(); root.classList.add('ec'); roots.push([root, o || {}]); veDs(root, o || {}); },
     dai: function (root) { addCss(); root.classList.add('ec', 'ec-dai'); dais.push([root]); veDai(root); },
+    ngay: function (d, F) { return S ? S.items.filter(function (x) { return x.d === d && !F.lv && (!F.gv || x.gv === F.gv); }).sort(sap) : []; },   /* Club gộp nhiều cấp độ: đang lọc cấp độ thì không hiện */
+    o: function (x) { return el('button', { type: 'button', class: 'ec-o', onclick: function () { hocSinh(x); } }, [el('h3', {}, '🎈 ENGLISH CLUB'), el('p', { style: 'font-weight:800' }, ms(x.gv)), el('p', {}, 'Chủ đề: ' + x.cd), el('p', {}, x.hs.length + ' bé đăng ký')]); },
+    theo: function (cb) { addCss(); theo.push(cb); },
     tao: function () { form(); }, tinDk: tinDk, linkBt: linkBt
   };
 })();
