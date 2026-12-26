@@ -6,16 +6,24 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/flash'))
 import apply as FL                       # giọng đọc, ảnh thẻ từ dùng chung của flashcard
 MAU = ROOT / 'ket-c-2026-day16-lop'
-CSS = '<style>.pr-ntc.tx{max-width:none;font-weight:600}.bw{display:inline-block;background:#fff;border:2px solid #7db8f0;border-radius:10px;padding:2px 10px;margin:3px;font-weight:800}</style>'
+CSS = '<style>.pr-ntc.tx{max-width:none;font-weight:600}.pr-note p{margin:0 0 8px}.bw{display:inline-block;background:#fff;border:2px solid #7db8f0;border-radius:10px;padding:2px 10px;margin:3px;font-weight:800}</style>'
 
 
-def M(q, o, a, **k): return dict(t='mcq', q=q, o=o, a='ABC'.index(a), **k)
+def bang(rows):
+    """bảng ngữ pháp trước bài trắc nghiệm: [(trọng tâm, quy tắc, ví dụ)]"""
+    return '<div class="pr-note">' + ''.join(f'<p><b>{a}</b><br>{b}<br><i>{c}</i></p>' for a, b, c in rows) + '</div>'
+
+
+def tu(text): return [l.split('|') for l in text.strip().split('\n')]
+
+
+def M(q, o, a, **k): return dict(t='mcq', q=q, o=o, a='ABCDEFGH'.index(a), **k)
 
 
 def quiz(text, key):
     """mỗi dòng: câu hỏi|A|B|C ; key: chuỗi đáp án 'ABC…'"""
     rows = [l.split('|') for l in text.strip().split('\n')]
-    assert len(rows) == len(key) and all(len(r) == 4 for r in rows), (len(rows), len(key))
+    assert len(rows) == len(key) and all(len(r) >= 4 for r in rows), (len(rows), len(key))
     return [M(r[0], r[1:], a) for r, a in zip(rows, key)]
 
 
@@ -60,7 +68,7 @@ def build(day, title, vocab, pages):
             ghep = [{'a': {'t': w}, 'b': {'t': d}} for w, d, _ in vocab]
             s = re.sub(r"OW\.match\(document\.getElementById\('m'\),\[.*?\],document", lambda _: "OW.match(document.getElementById('m')," + J(ghep) + ',document', khuon(2), flags=re.S).replace('20 câu', f'{n} câu')
         else:
-            s, S, x = khuon(3), p['S'], p.get('extra', '')
+            s, S, x = khuon(3), p['S'], p.get('extra', '')   # extra: Word bank (đặt trên bài dictation) hoặc lời thoại (hiện sau khi nộp bài)
             head = f'<h2><span class="tag">{p["tag"]}</span> {p["t"]}</h2>'
             if p.get('split'):
                 S = {**S, 'split': True}
@@ -68,7 +76,7 @@ def build(day, title, vocab, pages):
                 s = s.replace('<body class="ws ws-ex">', '<body class="ws ws-ex pr-split">')
             else:
                 truoc = x if S.get('kind') == 'dict' else ''
-                body = f'<section class="card">{head}<div class="rub"><p>{p["rub"]}</p></div>{truoc}<div id="m"></div>{"" if truoc else x}<div id="fm"></div></section>'
+                body = f'<section class="card">{head}<div class="rub"><p>{p["rub"]}</p></div>{truoc}{p.get("pre", "")}<div id="m"></div>{"" if truoc else x}<div id="fm"></div></section>'
             s = re.sub(r'<title>.*?</title>', f'<title>Bài {i} · {p["t"]} · KET C 2026 · Day {day} · PEEKABOO</title>', s)
             s = re.sub(r'<style>\.pr-ntc\{.*?</style>', CSS, s, flags=re.S)
             s = s.replace(f'DAY {day} · BÀI 3', f'DAY {day} · BÀI {i}')
