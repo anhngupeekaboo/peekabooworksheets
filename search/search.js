@@ -2,6 +2,7 @@
    Nạp ở trang chủ Cambridge, Góc tự học, cambridge/<cấp>/, ielts/, giaovien/, office/, tong/; trang lesson plan nạp qua assign/gate.js.
    - Trang học sinh: bài Cambridge, Góc tự học, Speaking Test, chữ trên trang. Không hiện bài tập theo Day (Day khoá theo lớp) và không hiện khi đang làm bài được giao.
    - IELTS: chỉ bài IELTS.
+   - Mỗi web chỉ tìm trong web đó. Riêng Dashboard tìm được mọi web (cả Cambridge, Góc tự học, Speaking Test), trừ IELTS.
    - Giáo viên, Văn phòng, Dashboard: nút chỉ hiện sau khi đăng nhập, trang gọi PKSearch.staff({ role: 'gv' | 'vp' | 'tong', classes }). Học sinh, lớp lấy từ dữ liệu trang
      đã tải bằng tài khoản đang đăng nhập, không ghi ra file nào. Giáo viên chỉ thấy lớp, học sinh, lesson plan, Day của cấp độ mình đang dạy.
    Dữ liệu tạo sẵn: search/cambridge.json, search/words.json (tools/search_index.py). Trang mở trong khung thì dùng kính lúp của trang ngoài. */
@@ -113,9 +114,28 @@
     });
   }
   function lop() {
-    return S.classes.map(function (c) {
+    var A = S.classes.map(function (c) {
       return { t: c.lop, s: [String(c.gv || '').replace(/^Ms\.\s*/, 'Ms '), c.days, c.hs ? c.hs + ' học sinh' : '', c.buoi ? 'buổi ' + c.buoi : ''].filter(Boolean).join(' · '), k: 'lop ' + (c.level || ''), f: function () { PKC.bang(c); } };
     });
+    if (S.role !== 'tong') return A;
+    var co = {}; A.forEach(function (r) { co[fold(r.t)] = 1; });   /* Dashboard: thêm các lớp đã kết khoá, bấm thì mở Danh sách lớp */
+    return PKCenter.nguoi().then(function (x) {
+      return A.concat(x ? x.lop.filter(function (l) { return !co[fold(l.lich || '')] && !co[fold(l.id)]; }).map(function (l) { return { t: l.lich || l.id, s: [l.gv, /done/i.test(l.tt) ? 'Đã kết khoá' : ''].filter(Boolean).join(' · '), k: 'lop ' + l.id, f: function () { bamMuc('Lớp'); } }; }) : []);
+    }, function () { return A; });
+  }
+  /* Dashboard: giáo viên và nhân viên văn phòng */
+  function nguoi() {
+    return PKCenter.nguoi().then(function (x) {
+      if (!x) return [];
+      return x.gv.map(function (t) {
+        var L = S.classes.filter(function (c) { return fold(c.gv).replace(/^ms\.? */, '') === fold(t).replace(/^ms\.? */, ''); }).map(function (c) { return c.lop; });
+        return { t: t, s: 'Giáo viên' + (L.length ? ' · ' + L.join(', ') : ''), f: function () { bamMuc('xem'); } };
+      }).concat(x.vp.map(function (t) { var d = window.PKVP ? PKVP.full(t) : t; return { t: d, s: 'Văn phòng', k: t, f: function () { bamMuc('vp'); } }; }));
+    });
+  }
+  function bamMuc(k) {
+    if (document.querySelector('.pks') && window.PKShell) { PKShell.home(); if (document.querySelector('.pks')) return; }
+    var b = document.querySelector('.pd-nav button[data-k="' + k + '"]'); if (b) b.click();
   }
   function hocSinh() {
     if (window.PKCenter && PKCenter.tim) return PKCenter.tim().then(function (L) { return L || []; }, function () { return null; });
@@ -219,8 +239,14 @@
   function nhom() {   /* [tên nhóm, nguồn(q, ca) → danh sách hoặc Promise, số dòng hiện trước] */
     var L = function (f) { return function (q, ca) { return Promise.resolve(f()).then(function (x) { return x && loc(x, q, ca); }); }; }, day = function (q, ca) { return ngay().then(function (x) { return x && locNgay(x, q, ca); }); };
     var chuT = ['👀 Chữ trên trang đang mở', function (q) { return trang(q); }, 6];
-    if (S) return [['👧 Học sinh', L(hocSinh), 6], ['🏫 Lớp', L(lop), 5], ['📌 Mục trên web', L(muc), 5], ['📚 Lesson plan', L(giaoAn), 4], ['📝 Bài tập theo Day', day, 6], ['🎓 Cambridge', L(cam), 5]]
-      .concat(window.PKTL && PKTL.tim ? [['📂 Tài liệu giảng dạy', L(PKTL.tim), 4]] : [], [['🎧 IELTS', L(ielts), 4], ['🏡 Góc tự học', L(tuHoc), 4], chuT]);
+    if (S) {   /* giáo viên, văn phòng: chỉ những gì thuộc trang của mình; Dashboard: tìm mọi web, trừ IELTS */
+      var T = S.role === 'tong', N = [['👧 Học sinh', L(hocSinh), 6], ['🏫 Lớp', L(lop), 5]];
+      if (T) N.push(['👩‍🏫 Giáo viên & Văn phòng', L(nguoi), 5]);
+      N.push(['📌 Mục trên web', L(muc), 5], ['📚 Lesson plan', L(giaoAn), 4], ['📝 Bài tập theo Day', day, 6]);
+      if (window.PKTL && PKTL.tim) N.push(['📂 Tài liệu giảng dạy', L(PKTL.tim), 4]);
+      if (T) N.push(['🎓 Cambridge', L(cam), 5], ['🏡 Góc tự học', L(tuHoc), 4], ['🗣 Speaking Test', L(speaking), 5]);
+      return N.concat([chuT]);
+    }
     if (LP) return [chuT];
     if (IE) return [['🎧 Bài IELTS', L(ielts), 10], chuT];
     var a = ['🎓 Bài Cambridge', L(cam), 8], b = ['🏡 Góc tự học', L(tuHoc), 6], c = ['🗣 Speaking Test', L(speaking), 5];
