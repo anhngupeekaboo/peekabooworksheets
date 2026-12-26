@@ -45,7 +45,27 @@
     "ca9c19a52e1b455fa066ec77a5444e81",
     "a6f2cb7bf03b47f5b2978590a7b7d39d"
    ],
-   "emoji": "👨‍👩‍👧"
+   "emoji": "👨‍👩‍👧",
+   "pics": {
+    "grandpa": "pk-fam-grandpa.jpg",
+    "grandma": "pk-fam-grandma.jpg",
+    "dad": "pk-fam-dad.jpg",
+    "mom": "pk-fam-mom.jpg",
+    "uncle": "pk-fam-uncle.jpg",
+    "aunt": "pk-fam-aunt.jpg",
+    "sister": "pk-fam-sister.jpg",
+    "brother": "pk-fam-brother.jpg",
+    "baby": "pk-fam-baby.jpg",
+    "cousin": "pk-fam-cousin.jpg",
+    "This is my grandpa": "pk-fam-my-grandpa.jpg",
+    "This is my grandma": "pk-fam-my-grandma.jpg",
+    "This is my dad": "pk-fam-my-dad.jpg",
+    "This is my mom": "pk-fam-my-mom.jpg",
+    "This is my uncle": "pk-fam-my-uncle.jpg",
+    "This is my aunt": "pk-fam-my-aunt.jpg",
+    "This is my sister": "pk-fam-my-sister.jpg",
+    "This is my brother": "pk-fam-my-brother.jpg"
+   }
   },
   {
    "day": "5-6",

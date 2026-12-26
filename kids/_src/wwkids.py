@@ -124,6 +124,9 @@ def load_day(spec, d):
         if '_' in word or '/' in word or len(word) > 60 or any(x['word'].lower() == word.lower() for x in items):
             continue
         items.append({'word': word, 'sub': sub, 'src': img})
+    for x in items:  # hình tự vẽ thay hình Wordwall không khớp câu: "pics" = {từ: tên file trong img/}
+        if x['word'] in d.get('pics', {}):
+            x['src'] = x['img'] = d['pics'][x['word']]
     items = [x for x in items if x['src']] + [x for x in items if not x['src']]
     if d.get('review'):  # buổi ôn tập: trộn ngẫu nhiên các mục của cả Unit
         random.Random(d['day']).shuffle(items)
@@ -190,6 +193,8 @@ def load_text(spec, d):
             for it in gr.get('items', []):
                 t = rich(it.get('text')).replace('\n', ' ')
                 if t: mcq.append({'text': t, 'options': heads, 'answer': heads.index(rich((gr.get('header') or {}).get('text')))})
+    for q in mcq:  # đáp án Wordwall chọn sai: "key" = {câu hỏi: đáp án đúng}
+        if q['text'] in d.get('key', {}): q['answer'] = q['options'].index(d['key'][q['text']])
     items = [v for v in (vocab[k] for k in order) if v['def'] or v['vi'] or len(v['word'].split()) <= 6]
     rnd = random.Random(spec['slug'] + d['day'])
     if len(items) > 20: items = sorted(rnd.sample(items, 20), key=items.index)
@@ -277,6 +282,7 @@ def tidy(spec, t):
 
 def save_img(spec, it):
     """Tải hình gốc, thu nhỏ còn tối đa 640px, lưu JPEG trong kids/<level>/img/."""
+    if it.get('img'): return it['img']  # hình riêng của Peekaboo, đã có sẵn
     from PIL import Image
     name = it['src'].split('/')[-1][:16] + '.jpg'
     out = os.path.join(KIDS, spec['slug'], 'img', name)
@@ -320,7 +326,7 @@ def pres_lines(spec, d, allitems):
             for k in (it['sub'], it['word']):
                 if k and len(k) > 1 and re.search(r'\b' + re.escape(k.lower()) + r'\b', low) and (not best or len(k) > best[0]):
                     best = (len(k), it['img'])
-        out.append({'audio': 'p-' + slug(t), 'img': best[1] if best else None, 'text': t})
+        out.append({'audio': 'p-' + slug(t), 'img': spec.get('pres_pics', {}).get(t) or (best[1] if best else None), 'text': t})
     return out
 
 
@@ -394,6 +400,7 @@ html,body {{ margin:0; padding:0; font-family: Andika, sans-serif; color:#333; }
 .rows {{ flex:1; display:flex; flex-direction:column; justify-content:space-around; }}
 .mrow {{ display:flex; align-items:center; justify-content:space-between; }}
 .mw {{ width:72mm; font-family:Andika; font-weight:700; color:#1e4f9c; display:flex; align-items:center; justify-content:space-between; }}
+.mw.wr span {{ max-width:62mm; line-height:1.25; }}
 .mi {{ width:72mm; display:flex; align-items:center; justify-content:space-between; }}
 .mi img {{ height:100%; max-width:58mm; object-fit:contain; border-radius:2mm; }}
 .bul {{ width:4.5mm; height:4.5mm; border-radius:50%; background:#333; flex:none; }}
@@ -404,6 +411,7 @@ html,body {{ margin:0; padding:0; font-family: Andika, sans-serif; color:#333; }
 .cc img {{ height:62%; max-width:90%; object-fit:contain; }}
 .opts {{ display:flex; flex-wrap:wrap; gap:3mm; justify-content:center; font-family:Andika; font-weight:700; color:#1e4f9c; }}
 .opts.col {{ flex-direction:column; align-items:center; gap:1.5mm; }}
+.opts.col span {{ text-align:center; line-height:1.2; }}
 .opts span {{ border:1.5px solid #ccc; border-radius:3mm; padding:1mm 3mm; }}
 """
 
@@ -459,8 +467,9 @@ def pdf_pages(spec, d, items, imgdir, rnd):
     for grp in chunks(cap(12), 6):
         right = rnd.sample(grp, len(grp))
         rh = min(38, 200 / len(grp))
-        fs = fsize([g['word'] for g in grp], 58, 26)
-        rows = ''.join(f'<div class="mrow" style="height:{rh}mm"><div class="mw" style="font-size:{fs:.1f}pt">{html.escape(a["word"])}<i class="bul"></i></div>'
+        wrap = max(len(g['word']) for g in grp) > 22  # câu dài: cho xuống 2 dòng để chữ đủ lớn
+        fs = 14 if wrap else fsize([g['word'] for g in grp], 58, 26)
+        rows = ''.join(f'<div class="mrow" style="height:{rh}mm"><div class="mw{" wr" if wrap else ""}" style="font-size:{fs:.1f}pt"><span>{html.escape(a["word"])}</span><i class="bul"></i></div>'
                        f'<div class="mi" style="height:{rh - 3}mm"><i class="bul"></i><img src="{imgdir}/{b["img"]}"></div></div>'
                        for a, b in zip(grp, right))
         P.append(f'<div class="tt">{ctitle("Look and match")}</div><div class="ins">Match the words to the pictures.</div><div class="rows">{rows}</div>')
@@ -477,8 +486,11 @@ def pdf_pages(spec, d, items, imgdir, rnd):
             cells = ''
             rows = -(-len(grp) // 2)
             for it in grp:
-                o = [it] + rnd.sample([x for x in items if x is not it], 2); rnd.shuffle(o)
-                fs = min(fsize([x['word'] for x in o], 72, 18), 15 if rows >= 3 else 18)
+                w = it['word'].lower()  # không để "aunt" và "This is my aunt" cùng một ô: cả hai đều đúng
+                other = [x for x in items if x['word'].lower() not in w and w not in x['word'].lower()]
+                if len(other) < 2: other = [x for x in items if x is not it]
+                o = [it] + rnd.sample(other, 2); rnd.shuffle(o)
+                fs = max(10.5, min(fsize([x['word'] for x in o], 72, 18), 15 if rows >= 3 else 18))
                 cells += (f'<div class="cc"><img src="{imgdir}/{it["img"]}" style="height:44%"><div class="opts col" style="font-size:{fs:.1f}pt">'
                           + ''.join(f'<span>{html.escape(x["word"])}</span>' for x in o) + '</div></div>')
             P.append(f'<div class="tt">{ctitle("Look and circle", 1)}</div><div class="ins">Look and circle the correct word.</div>'

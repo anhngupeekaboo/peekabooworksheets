@@ -3,5 +3,6 @@
 .gv p{margin:6px 0 0}
 .note{margin:8px 0 0;font-size:14.5px;background:#fff3f7;border:1px dashed var(--pink2);border-radius:12px;padding:6px 10px}
 .tblwrap{overflow-x:auto}
+.tblwrap .tbl th{position:static}
 .mh{font:800 14px/1.2 Nunito,sans-serif;color:var(--mute);margin:0 0 6px}
 @media print{.zbar,.nav,.gv{display:none}}
