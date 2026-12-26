@@ -455,8 +455,9 @@
       var ten = el('p', { class: 'bt-ten', 'aria-live': 'polite' }), T, gv = gvSelBox(kv.gv), ph = inp(kv.p != null ? kv.p : o.p, 'VD: F3', { list: 'lc-ph' }), d = el('input', { type: 'date', value: kv.d || (d0 < today ? today : d0), min: today, max: S.den }), ca = sel(S.ca.map(function (c) { return [c.r0, c.gio]; }), kv.ca != null ? kv.ca : ca0.r0), w = {}, err = el('p', { class: 'lc-err', role: 'alert' });
       var ck = el('div', { class: 'lc-ck' }, WD7.map(function (k) { var i = el('input', { type: 'checkbox' }); i.checked = kv.w ? !!kv.w[k] : k === dow(d0); w[k] = i; return el('label', {}, [i, TH[k]]); }));
       var be = PKBoTro.chon({ D: D, cap: cap, giu: kv.be }), nh = PKBoTro.nhac(kv.nhac || 'ket'), ns = D.role === 'admin' ? null : sel([['', 'Chọn tên…']].concat(D.vp.map(function (v) { return [v.ten.trim(), PKVP.full(v.ten.trim())]; }).filter(function (v) { return v[0]; })), kv.ns || '');
-      var CB = PKBoTro.CAP.map(function (x) { return el('button', { type: 'button', onclick: function () { cap = x[0]; be.capMoi(cap); veTen(); } }, [x[1]]); });
-      function veTen() { T = PKBoTro.ten(cap, co); ten.textContent = T.ten; CB.forEach(function (b, i) { b.setAttribute('aria-pressed', String(PKBoTro.CAP[i][0] === cap)); }); } veTen();
+      var c0 = cap.replace(/ [ABC]$/, ''), k0 = cap.slice(-1), doi = function () { cap = c0 + ' ' + k0; be.capMoi(cap); veTen(); };
+      var CB = PKBoTro.CAP.map(function (x) { return el('button', { type: 'button', onclick: function () { c0 = x[0]; doi(); } }, [x[1]]); }), KB = PKBoTro.KHOA.map(function (x) { return el('button', { type: 'button', onclick: function () { k0 = x; doi(); } }, [x]); });
+      function veTen() { T = PKBoTro.ten(cap, co); ten.textContent = T.ten; CB.forEach(function (b, i) { b.setAttribute('aria-pressed', String(PKBoTro.CAP[i][0] === c0)); }); KB.forEach(function (b, i) { b.setAttribute('aria-pressed', String(PKBoTro.KHOA[i] === k0)); }); } veTen();
       function save() {
         var st = d.value, C = S.ca.filter(function (c) { return c.r0 === +ca.value; })[0], W2 = WD7.filter(function (k) { return w[k].checked; }), B = be.val(), cg = gvSetting(D, gv.value);
         var fail = !gv.value ? 'Chọn cô dạy.' : !cg ? 'Chưa thấy ' + gvShow(gv.value) + ' trong SETTING, cần thêm tên cô vào cột giáo viên trước.' : !st || st < today || st > S.den ? 'Ngày bắt đầu cần nằm từ hôm nay đến ' + dm(S.den) + '.' : !W2.length ? 'Chọn ít nhất một ngày học trong tuần.' : !B.length ? 'Chọn ít nhất một bé.' : ns && !ns.value ? 'Chọn tên người sửa.' : '';
@@ -476,7 +477,7 @@
           note: [B.length + ' bé, vẫn giữ lớp chính: ' + B.map(function (b) { var m = b.ten.match(/\(([^)]+)\)/); return m ? m[1] : b.ten; }).join(', '), 'Học phí: ' + tong.toLocaleString('vi-VN') + ' đ' + (chua ? ' · ' + chua + ' bé chưa tính' : ''), 'Nhắc học phí: ' + (nh.v === 'ket' ? 'sau khi lớp kết' : 'nhắc ngay')],
           xong: function () { TT = null; dispatchEvent(new Event('pk-lop-moi')); } });
       }
-      open([el('h2', {}, ['Thêm lớp bổ trợ']), tabThem(2, o), list('lc-ph', phong()), el('b', { class: 'bt-h' }, ['Cấp độ']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Cấp độ' }, CB), ten,
+      open([el('h2', {}, ['Thêm lớp bổ trợ']), tabThem(2, o), list('lc-ph', phong()), el('b', { class: 'bt-h' }, ['Cấp độ']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Cấp độ' }, CB), el('b', { class: 'bt-h' }, ['Khoá (lesson plan mở theo khoá này)']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Khoá' }, KB), ten,
         el('div', { class: 'lc-f' }, [fld('Cô dạy', gv, 'w3'), fld('Phòng', ph, 'w3'), fld('Ngày bắt đầu', d, 'w3'), fld('Ca học', ca, 'w3')]), el('b', {}, ['Ngày học trong tuần']), ck, be.e,
         el('b', { class: 'bt-h' }, ['Nhắc học phí']), nh.e, ns ? el('div', { class: 'lc-f' }, [fld('Người sửa (bắt buộc)', ns, 'w6')]) : null, err, el('div', { class: 'lc-a' }, [btn('Xem trước', save, 'on'), btn('Huỷ', close)])]);
     }

@@ -2,7 +2,7 @@
    Học phí = số buổi × giá một buổi; chưa biết số buổi thì để trống; gõ thẳng thành tiền cũng được.
    Apps Script: lich_save kèm bt (tạo lớp), bt_them (thêm bé), bt_phi (học phí 1 bé), bt_nhac (lúc nhắc học phí). */
 (function () {
-  var CAP = [['STARTERS A', 'Starters A'], ['STARTERS B', 'Starters B'], ['STARTERS C', 'Starters C'], ['MOVERS', 'Movers'], ['FLYERS', 'Flyers'], ['KET', 'KET'], ['PET', 'PET']], LOP = '(cả lớp)';
+  var CAP = [['STARTERS', 'Starters'], ['MOVERS', 'Movers'], ['FLYERS', 'Flyers'], ['KET', 'KET'], ['PET', 'PET']], KHOA = ['A', 'B', 'C'], LOP = '(cả lớp)';
   var CSS = '.bt-ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.bt-ch button{border:2px solid #33479C;background:#fff;color:#33479C;border-radius:99px;min-height:42px;padding:4px 14px;font:800 15px Nunito,sans-serif;cursor:pointer}.bt-ch button[aria-pressed=true]{background:#33479C;color:#fff}' +
     '.bt-ten{background:#FFF3B8;border-radius:14px;padding:10px 14px;margin:0 0 6px;font-weight:900;font-size:20px;color:#33479C}.bt-h{display:block;color:#33479C;margin:14px 0 4px;font-weight:900}' +
     '.bt-q{box-sizing:border-box;width:100%;height:44px;border:2px solid #d5d9ee;border-radius:12px;padding:0 12px;font:700 16px Nunito,sans-serif}.bt-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0;max-height:300px;overflow:auto}.bt-ds label{display:flex;gap:10px;align-items:center;border:2px solid #d5d9ee;border-radius:14px;padding:7px 11px;cursor:pointer;font-weight:800}.bt-ds label:has(:checked){border-color:#00805f;background:#E3F7EF}.bt-ds input{width:21px;height:21px;accent-color:#00805f;flex:none}.bt-ds small,.bt-b small{display:block;font-size:13.5px;font-weight:700;color:#5f5b78}' +
@@ -16,8 +16,8 @@
   function bare(t) { return String(t || '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
   function so(v, max) { v = String(v == null ? '' : v).replace(/\D/g, ''); return v === '' ? null : Math.min(max, +v); }
   function mo(L) { return /^not$/i.test(String(L.tt).trim()); }
-  /* cấp độ của một lớp chính: STARTERS chia A, B, C; các cấp khác gộp chung */
-  function capOf(lich) { var m = String(lich || '').toUpperCase().match(/(PRE STARTERS|STARTERS|MOVERS|FLYERS|KET|PET)\s+([A-D])\d+/); return !m ? '' : m[1] === 'STARTERS' ? 'STARTERS ' + m[2] : m[1]; }
+  /* cấp độ của một lớp, kèm khoá A, B, C: 'MOVERS B' (lesson plan của lớp bổ trợ mở theo chữ này) */
+  function capOf(lich) { var m = String(lich || '').toUpperCase().match(/(PRE STARTERS|STARTERS|MOVERS|FLYERS|KET|PET)\s+([A-D])\d+/); return m ? m[1] + ' ' + m[2] : ''; }
   /* giá gợi ý một buổi = học phí khoá đang áp dụng chia số buổi (SETTING), làm tròn nghìn */
   function gia(D, cap) {
     var c = cap.replace(/ [ABC]$/, ''), a = (D.ct || []).filter(function (x) { return x.hp && x.buoi && !/^2024_/.test(x.id) && String(x.id).toUpperCase().replace(/^\d{4}_/, '').replace(/[-_]\d+$/, '').replace(/[-_ ]+/g, ' ').trim().replace(/ [ABC]$/, '') === c; }), w = c === 'STARTERS' ? 24 : 30;
@@ -71,5 +71,5 @@
     css(); var o = { v: v }, B = [['ngay', 'Nhắc ngay'], ['ket', '🔔 Sau khi lớp kết']].map(function (x) { return el('button', { type: 'button', onclick: function () { if (o.v === x[0]) return; o.v = x[0]; ve(); if (doi) doi(o.v); } }, [x[1]]); });
     function ve() { B.forEach(function (b, i) { b.setAttribute('aria-pressed', String((i ? 'ket' : 'ngay') === o.v)); }); } o.ve = ve; ve(); o.e = el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Nhắc học phí' }, B); return o;
   }
-  window.PKBoTro = { CAP: CAP, LOP: LOP, css: css, la: la, gia: gia, ten: ten, capOf: capOf, phi: phi, gui: gui, tu: tu, chon: chon, nhac: nhac };
+  window.PKBoTro = { CAP: CAP, KHOA: KHOA, LOP: LOP, css: css, la: la, gia: gia, ten: ten, capOf: capOf, phi: phi, gui: gui, tu: tu, chon: chon, nhac: nhac };
 })();
