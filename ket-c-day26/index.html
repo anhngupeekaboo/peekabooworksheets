@@ -133,7 +133,7 @@ mark.x{background:#ffd9e4;color:#a1284f;padding:0 3px;border-radius:4px;text-dec
 .ptitle{text-align:center;font:800 20px "Baloo 2";color:#5b8fd6;margin:0 0 10px}
 .mq{border:2px solid #f1e6bd;border-radius:16px;padding:10px 12px;margin:0 0 10px;background:#fff}
 .mq .qt{margin:0 0 8px}
-.mopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
 .mopt{border:2px solid #eee2b8;background:var(--y4);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800}
 .mopt img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .mopt b{font:800 15px "Baloo 2"}
@@ -173,7 +173,7 @@ sup.g{font-weight:900;color:var(--ok);margin-left:2px}
 .ptxt.full p{font-family:Georgia,serif;margin:0}
 .rg{display:inline-block;min-width:90px;border-bottom:2px solid #999;text-align:center;font-weight:800;color:#2b4fa0}.rg.ok{color:var(--ok);background:var(--okbg)}.rg.no{color:var(--bad);background:var(--badbg)}
 .r3 .art p{font-family:Nunito,sans-serif!important;font-size:17px}
-@media (max-width:860px){.r3{grid-template-columns:1fr}.r3 .art{position:static;max-height:none}}
+@media (max-width:860px){.r3{grid-template-columns:minmax(0,1fr)}.r3 .art{position:static;max-height:none}}
 .p1{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 16px;padding:0 0 16px;border-bottom:2px dashed #eee}.p1 img{width:100%;max-width:380px;display:block;border-radius:8px}
 .p2t{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;background:#fff;border:2px solid #c9dcf3;border-radius:14px;padding:10px;margin:0 0 10px}.p2t img{width:110px;border-radius:10px}.p2t h4{margin:0;font:900 18px "Baloo 2";color:#c0392b}.p2t p{margin:4px 0 0;line-height:1.6}
 mark.ev{background:#ffe066;border-radius:4px;padding:0 2px}mark.ev sup{color:#b3261e;font-weight:900}
@@ -187,7 +187,7 @@ mark.ev{background:#ffe066;border-radius:4px;padding:0 2px}mark.ev sup{color:#b3
 <main>
 <div class="card" style="padding:10px 16px"><div class="ctrls" style="justify-content:flex-start;margin:0"><span class="sw">⏱ Đồng hồ làm bài (Reading Parts 1–5 ≈ 30 phút):</span><span class="timer" id="tm">30:00</span><button class="btn p" id="tgo">▶ Bắt đầu</button><button class="btn" id="trs">↺</button><span class="score">Tổng điểm: <span id="tot">0 / 30</span></span></div></div>
 <section class="panel on" id="vocab">
-<div class="card"><h2><span class="tag">1</span> Vocabulary – 25 từ trong %TEST% (Reading Parts 1–5)</h2>
+<div class="card"><h2><span class="tag">1</span> Vocabulary – 25 từ trong Test 7 (Reading Parts 1–5)</h2>
 <div class="rub"><p>Listen and learn the words.</p></div>
 <div class="fc"><div class="fcard" id="fc" aria-live="polite"></div>
 <div class="ctrls"><button class="btn" id="vprev">← Trước</button><button class="snd big" id="vw">🔊 Từ</button><button class="snd big" id="vd">📖 Định nghĩa</button><button class="snd big" id="ve">💬 Ví dụ</button><button class="btn p" id="vnext">Tiếp →</button></div>
@@ -273,7 +273,7 @@ mcq($('#q3'),D.P3.map(q=>({q:q.q,o:q.o,a:q.a,ex:q.ex})),{start:14,score:$('#s3')
 const ch={};
 function draw4(){ $('#t4').innerHTML=D.P4TEXT.map(p=>'<p>'+p.replace(/\((\d+)\)/g,(m,n)=>{ const c=ch[n]; return `<b>(${n})</b> <span class="rg ${c?c.cls:''}">${c?c.w:'__________'}</span>`; })+'</p>').join(''); }
 draw4(); let rsc=0;
-$('#q4').innerHTML=D.P4.map((q,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="qn">${q.n}</span>Choose the word for gap (${q.n}).</p><div class="opts" style="grid-template-columns:repeat(3,1fr)">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$('#q4').innerHTML=D.P4.map((q,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="qn">${q.n}</span>Choose the word for gap (${q.n}).</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b class="l">${L[j]}</b><span>${o}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
 $$('#q4 .q').forEach(m=>{ const q=D.P4[m.dataset.i]; $$('.opt',m).forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; $$('.opt',m).forEach((x,k)=>{x.disabled=true; if(k===q.a)x.classList.add('ok'); else if(k===j)x.classList.add('no');}); const ok=j===q.a; if(ok) rsc++; $('#s4').textContent=`${rsc} / 6`; total();
   ch[q.n]={w:ok?q.o[q.a]:q.o[j]+' → '+q.o[q.a],cls:ok?'ok':'no'}; draw4();
   const fb=$('.fb',m); fb.innerHTML=`<p class="res ${ok?'ok':'no'}">${ok?'✔ Chính xác!':'✘ Chưa đúng.'} Đáp án đúng: ${L[q.a]} – ${q.o[q.a]}</p><p>💡 ${q.why}</p>`; fb.classList.add('on'); }); });
