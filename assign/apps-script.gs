@@ -1029,7 +1029,7 @@ function ntChu_(r, gv) { return r[NT.c] === 'gc' ? r[NT.by] === gv : CENTER_ROLE
 function ntRa_(rows, gv) {
   return { ok: true, me: gv, acc: ntAcc_(), ca: OFFICE_ACC.indexOf(gv) >= 0 ? ntCa_() : null, items: rows.filter(function (r) { return ntThay_(r, gv); }).map(function (r) {
     var chu = ntChu_(r, gv), an = ntJ_(r[NT.an])[gv], xem = ntJ_(r[NT.xem]), rieng = {}; if (xem[gv]) rieng[gv] = xem[gv];
-    return { id: r[NT.id], c: r[NT.c], t: r[NT.t], d: r[NT.d], rep: r[NT.rep], pre: +r[NT.pre] || 0, by: r[NT.by], to: chu ? ntTo_(r) : [], chu: chu ? 1 : 0, tu: r[NT.tao].slice(0, 10), skip: r[NT.skip].split(',').filter(Boolean).concat(Array.isArray(an) ? an : []), off: ntJ_(r[NT.off])[gv] || [], xem: chu ? xem : rieng };
+    return { id: r[NT.id], c: r[NT.c], t: r[NT.t], d: r[NT.d], rep: r[NT.rep], pre: +r[NT.pre] || 0, by: r[NT.by], to: chu ? ntTo_(r) : [], chu: chu ? 1 : 0, tu: r[NT.tao].slice(0, 10), skip: r[NT.skip].split(',').filter(Boolean).concat(Array.isArray(an) ? an : []), off: ntJ_(r[NT.off])[gv] || [], xem: chu || r[NT.c] === 'bc' ? xem : rieng };
   }) };
 }
 function ntXem_(d) {
@@ -1088,21 +1088,31 @@ function ntCa_() {
   return out;
 }
 /* tắt lời nhắc: { ds: [{ id, ngay, k }], ten: [người đã xem] }; k = 't' (nhắc trước) hoặc 'n' (đúng ngày trở đi). Cột "Đã xem" ghi ai, lúc nào.
-   Giáo viên: tên là chính tài khoản. Dashboard: phải có tên, tắt luôn. Văn phòng dùng chung một tài khoản: chỉ ghi tên, web tự nhắc tiếp tới khi đủ người trong ca */
+   Giáo viên: tên là chính tài khoản. Dashboard: phải có tên, tắt luôn. Văn phòng dùng chung một tài khoản: chỉ ghi tên, web tự nhắc tiếp tới khi đủ người trong ca.
+   xong = 1: việc đã làm xong, ghi tên người hoàn thành (khoá 'x' + ngày) và tắt hẳn lần đó; việc văn phòng thì tắt cho cả Tổng và Văn phòng. xong = -1: bỏ đánh dấu, nhắc lại */
 function ntTat_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60), vp = OFFICE_ACC.indexOf(gv) >= 0, ten = vp ? (Array.isArray(d.ten) ? d.ten : []).map(function (x) { return clean_(x, 40).replace(/^'/, ''); }).filter(Boolean).slice(0, 12) : [gv];
   var trangCu = !Array.isArray(d.ds); if (trangCu) { d.ds = [d]; ten = []; }   /* trang còn mở bản cũ, chưa gửi tên: tắt như trước */
-  if (!ten.length && !trangCu) return { ok: false, error: 'Cô chọn tên người đã xem trước nhé.' };
+  var xong = +d.xong || 0; if (!ten.length && !trangCu && xong >= 0) return { ok: false, error: 'Cô chọn tên trước nhé.' };
   var ds = d.ds.slice(0, 60), luc = pdLuc_(), cu = addDays_(luc.slice(0, 10), -400), cuXem = addDays_(luc.slice(0, 10), -60);
   return pdKhoa_(function () {
     var sh = ntSheet_(), rows = ddRows_(sh, NT_HEAD), sua = {};
     ds.forEach(function (x) {
       var ngay = ntNgay_(x && x.ngay), i = rows.map(function (r) { return r[NT.id]; }).indexOf(String(x && x.id || '')); if (!ngay || i < 0 || !ntThay_(rows[i], gv)) return;
-      var r = rows[i], key = (x.k === 't' ? 't' : 'n') + ngay, xem = ntJ_(r[NT.xem]), m = xem[gv] = xem[gv] || {}; m[key] = m[key] || {};
+      var r = rows[i], key = (xong ? 'x' : x.k === 't' ? 't' : 'n') + ngay, xem = ntJ_(r[NT.xem]), m = xem[gv] = xem[gv] || {}, chung = r[NT.c] === 'bc' ? OFFICE_ACC : [gv];
+      if (xong < 0) {
+        chung.forEach(function (a) { if (xem[a]) delete xem[a][key]; }); r[NT.xem] = JSON.stringify(xem);
+        var b = ntJ_(r[NT.off]); chung.forEach(function (a) { b[a] = (b[a] || []).filter(function (y) { return y.slice(1) !== ngay; }); }); r[NT.off] = JSON.stringify(b); sua[i] = 1; return;
+      }
+      m[key] = m[key] || {};
       ten.forEach(function (n) { m[key][n] = m[key][n] || luc; });
       Object.keys(xem).forEach(function (a) { Object.keys(xem[a]).forEach(function (k) { if (k.slice(1) < cuXem && k !== key) delete xem[a][k]; }); }); r[NT.xem] = JSON.stringify(xem);
-      if (gv !== 'Văn phòng' || trangCu) { var o = ntJ_(r[NT.off]), L = (o[gv] || []).filter(function (y) { return y.slice(1) >= cu; }); if (L.indexOf(key) < 0) L.push(key); o[gv] = L; r[NT.off] = JSON.stringify(o); }
+      if (xong || gv !== 'Văn phòng' || trangCu) {
+        var o = ntJ_(r[NT.off]); (xong ? chung : [gv]).forEach(function (a) {
+          var L = (o[a] || []).filter(function (y) { return y.slice(1) >= cu; }); (xong ? ['t' + ngay, 'n' + ngay] : [key]).forEach(function (k) { if (L.indexOf(k) < 0) L.push(k); }); o[a] = L;
+        }); r[NT.off] = JSON.stringify(o);
+      }
       sua[i] = 1;
     });
     Object.keys(sua).forEach(function (i) { ntGhi_(sh, +i + 2, [rows[i]]); }); return ntRa_(rows, gv);
