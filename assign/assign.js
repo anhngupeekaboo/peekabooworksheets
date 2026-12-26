@@ -417,10 +417,12 @@
     var m = (location.pathname + ' ' + (A && A.root || '')).match(/[\/-]day[-_]?(\d+)(?:[-_](\d+))?\//i) || pageTitle().match(/\bday\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
     return m ? '#DAY_' + m[1] + (m[2] ? '_' + m[2] : '') : '';
   }
+  function lopBe() { var h = A ? null : hocSinh(); return h ? String(h.cls).split('·')[0].trim() : clsName(); }
   function hashtags() {
-    if (!A || !student || !student.name || !student.nick) return '';
+    if (!A && !hocSinh() || !student || !student.name || !student.nick) return '';
+    if (!A && !student.given) student.given = student.name;   /* pop-up đã cho chọn tên gọi */
     var w = tagWord(student.given || student.name).split(' '), r = student.given ? w : (w.length > 1 ? w.slice(1) : w), given = r.slice(-2).join('');
-    var cls = tagWord(clsName()).replace(/ /g, '_');
+    var cls = tagWord(lopBe()).replace(/ /g, '_');
     return ['#NAME_' + given + '_' + tagWord(student.nick).replace(/ /g, ''), cls ? '#Class_' + cls : '', dayTag(),
       '#PEEKABOOENGLISHCENTER', '#TrungtamngoainguTraGiang', '#Childrenenglishclub_BinhDuong'].filter(Boolean).join('\n');
   }
@@ -499,9 +501,18 @@
   }
   /* ---- sau mỗi lần Submit (trang không dùng màn chúc mừng của sk.js): nhắc chụp màn hình nộp nhóm Children English Club ---- */
   var remT = null;
-  function remind(score, total) {
+  var CAM = /\/cambridge\/(starters|movers|flyers|ket|pet)\//, khP = null;
+  function phieuKhen(score, total, label) {   /* web Cambridge, bé đã nhập tên: assign/khen.js */
+    khP.then(function () {
+      PKKhen.hien({ key: location.pathname + location.hash + '|' + label, score: score, total: total, nick: student.nick || student.given || student.name, name: student.given || (student.nick ? student.name : ''), cls: lopBe(),
+        bai: [levelOf(), String(label || pageTitle()).slice(0, 70)].filter(function (x, i, a) { return x && !(i === 0 && a[1].indexOf(x) >= 0); }).join(' '), tags: hashtags(), group: GROUP, boo: MASC, logo: BASE + '../superkids/assets/logo.png', chup: chupTrang, luu: luuAnh });
+    }).catch(function () {});
+  }
+  function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=1' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); }); khP.catch(function () {}); } }
+  function remind(score, total, label) {
     if (window.SK || isTeacher()) return;
     clearTimeout(remT);
+    if (CAM.test(location.pathname) && student && (A || hocSinh())) { remT = setTimeout(function () { phieuKhen(score, total, label); }, 500); return; }
     remT = setTimeout(function () {
       var old = document.querySelector('.pka-rem'); if (old) old.remove();
       var c = el('div', { class: 'pka-rem', role: 'status' });
@@ -566,7 +577,7 @@
     d.innerHTML = '<img class="pka-wm" src="' + BASE + '../superkids/assets/logo.png" alt="">' +
       '<div class="pka-sh"><img src="' + BASE + '../superkids/assets/logo.png" alt="Peekaboo"><div class="pka-st2"><small>' + esc(crumb) + '</small><b>' + esc(C.title || pageTitle()) + '</b>' + (topic ? '<i>' + esc(topic) + '</i>' : '') + '</div>' +
       (sc.t ? '<div class="pka-sc"><b>' + sc.s + '/' + sc.t + '</b><span>' + (hub ? 'bài' : stars) + '</span></div>' : '') + '</div>' +
-      '<div class="pka-who2">' + (who ? '👧 ' + esc(who) : '') + (A && A.c ? ' · ' + esc(clsName()) : '') + ' · ' + now.toLocaleDateString('vi-VN') + '</div>' +
+      '<div class="pka-who2">' + (who ? '👧 ' + esc(who) : '') + (lopBe() ? ' · ' + esc(lopBe()) : '') + ' · ' + now.toLocaleDateString('vi-VN') + '</div>' +
       (pageImg ? '<img class="pka-pg" src="' + pageImg + '" alt="">' : hub ? hubHtml() : detailHtml(items)) +
       '<div class="pka-ft">Peekaboo English Center · Children English Club - Binh Duong</div>';
     return d;
@@ -580,16 +591,22 @@
       return;
     }
     var old = btn.textContent; btn.textContent = '⏳ Đang chụp…'; btn.disabled = true;
-    var now = new Date(), restore;
+    var restore;
     if (window.SK || isHub()) {
       var shot = shotCard(); document.body.appendChild(shot);
       restore = function () { shot.remove(); btn.disabled = false; btn.textContent = old; };
       var imgs = Array.prototype.map.call(shot.querySelectorAll('img'), function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); });
       return lib().then(function (ms) { return Promise.all(imgs).then(function () { return ms.domToBlob(shot, { scale: 2, type: 'image/png', backgroundColor: '#ffffff' }); }); }).then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
     }
+    restore = function () { btn.disabled = false; btn.textContent = old; };
+    chupTrang().then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
+    function save(blob) { restore(); luuAnh(blob, ok); }
+  }
+  /* chụp phần bài làm trên trang rồi ghép vào khung có logo, điểm, tên bé → Promise(blob) */
+  function chupTrang() {
     var pgUrl = '', shot2 = null;
-    restore = function () { document.documentElement.classList.remove('pka-snap'); Array.prototype.forEach.call(document.querySelectorAll('.pka-hide'), function (c) { c.classList.remove('pka-hide'); }); if (shot2) shot2.remove(); if (pgUrl) URL.revokeObjectURL(pgUrl); btn.disabled = false; btn.textContent = old; };
-    lib().then(function (ms) {
+    var don = function () { document.documentElement.classList.remove('pka-snap'); Array.prototype.forEach.call(document.querySelectorAll('.pka-hide'), function (c) { c.classList.remove('pka-hide'); }); if (shot2) shot2.remove(); if (pgUrl) URL.revokeObjectURL(pgUrl); };
+    return lib().then(function (ms) {
       document.documentElement.classList.add('pka-snap');
       /* chỉ chụp phần bài làm: bỏ thanh trên, tiêu đề trang, lý thuyết, lời dẫn, nút, điều hướng */
       var tgt = document.querySelector('main.wrap') || document.querySelector('main') || document.body;
@@ -601,7 +618,7 @@
         w = tgt === document.body ? document.documentElement.scrollWidth : tgt.offsetWidth; h = tgt === document.body ? document.body.scrollHeight : tgt.offsetHeight;
         scale = Math.max(.5, Math.min(2, 1720 / w, Math.sqrt(12e6 / (w * h))));
         return ms.domToBlob(tgt, { scale: scale, width: w, height: h, backgroundColor: '#ffffff', style: { margin: '0' }, type: 'image/png',
-          filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv') || n.classList.contains('pka-bar') || n.classList.contains('pka-rem'))); } });
+          filter: function (n) { return !(n.classList && (n.classList.contains('cel') || n.classList.contains('pka-bg') || n.classList.contains('pka-toast') || n.classList.contains('pka-tbar') || n.classList.contains('pka-gv') || n.classList.contains('pka-bar') || n.classList.contains('pka-rem') || n.classList.contains('kh-p'))); } });
       }).then(function (pb) {
         document.documentElement.classList.remove('pka-snap'); Array.prototype.forEach.call(document.querySelectorAll('.pka-hide'), function (c) { c.classList.remove('pka-hide'); });
         pgUrl = URL.createObjectURL(pb); shot2 = shotCard(pgUrl); document.body.appendChild(shot2);
@@ -611,20 +628,19 @@
           return ms.domToBlob(shot2, { scale: Math.max(.6, Math.min(2, Math.sqrt(15e6 / (900 * H)))), type: 'image/png', backgroundColor: '#ffffff' });
         });
       });
-    }).then(save).catch(function () { restore(); status('⚠️ Chưa chụp được – con chụp màn hình bằng điện thoại nhé'); });
-    function save(blob) {
-      restore();
-      var name = 'Peekaboo_' + slug(student && student.nick || 'HS') + '_' + slug(pageTitle()) + '_' + (now.getMonth() + 1) + ('0' + now.getDate()).slice(-2) + '.png';
-      var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
-      var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
-      if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: 'Peekaboo – kết quả' }).then(function () { status('Đã lưu ảnh kết quả'); if (ok) ok(); }, function () {});
-      }
-      var u = URL.createObjectURL(blob), a = el('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-      status('Đã lưu ảnh ' + name);
-      if (ok) ok();
+    }).then(function (b) { don(); return b; }, function (e) { don(); throw e; });
+  }
+  function luuAnh(blob, ok) {
+    var now = new Date(), name = 'Peekaboo_' + slug(student && student.nick || 'HS') + '_' + slug(pageTitle()) + '_' + (now.getMonth() + 1) + ('0' + now.getDate()).slice(-2) + '.png';
+    var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+    var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+    if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], title: 'Peekaboo – kết quả' }).then(function () { status('Đã lưu ảnh kết quả'); if (ok) ok(); }, function () {});
     }
+    var u = URL.createObjectURL(blob), a = el('a', { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    status('Đã lưu ảnh ' + name);
+    if (ok) ok();
   }
   window.PKA_SHARE = function (nextEl) { return A && nextEl !== undefined ? shareBox(false, nextEl) : shareBox(); };
   var BOO = BASE + '../superkids/assets/mascot/e';
@@ -770,7 +786,7 @@
     var h = hocSinh(), G = A || h && { c: h.cls, u: endpoint() }, who = A ? student : h;
     if (!G || !who || !G.u) return;
     var row = { id: st.id, name: who.name, nick: who.nick || '', cls: G.c || '', gv: G.g || '', task: G.t || pageTitle(), part: st.label,
-      first: st.first, latest: st.latest, total: st.total, url: cleanUrl(),
+      first: st.first, latest: st.latest, total: st.total, url: cleanUrl(), tg: st.tg, lan: st.lan && st.lan.join(','),
       level: st.level || (st.level = levelOf()), ppart: st.ppart != null ? st.ppart : (st.ppart = partOf(st.label)) };
     var q = get(LS, 'pka-q') || [];
     q = q.filter(function (r) { return r.row.id !== row.id; });
@@ -853,12 +869,14 @@
     return h.tries.map(function (v, i) { return (i ? 'Sửa ' + i : 'Lần 1') + ': ' + v + '/' + h.t; }).join(' → ');
   }
   window.PKA_HIST = function () { return histText(); };
+  /* mốc bắt đầu làm: lúc mở bài, hoặc lúc nộp bài trước đó. Gửi kèm số giây của lần làm đầu và kết quả từng lần cho cách tính vinh danh (assign/apps-script.gs: bucNgo_) */
+  var mocLam = Date.now(); window.addEventListener('hashchange', function () { mocLam = Date.now(); });
   function report(label, stage, score, total, fromDom, elKey) {
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
     lastRes = { s: score, t: total };
     var h = histRecord(stage, score, total);
-    remind(score, total);
+    remind(score, total, label);
     if (!A && !hocSinh()) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
@@ -870,6 +888,9 @@
       if (st.first === '') st.first = score;
       st.latest = score; st.firstDone = true;
     }
+    if (stage !== 'final' && !(fromDom && st.lan && st.lan[st.lan.length - 1] === score)) st.lan = (st.lan || []).concat(score).slice(0, 30);
+    if (!st.lan) st.lan = [score]; if (st.tg == null) st.tg = Math.round((Date.now() - mocLam) / 1000); if (stage !== 'final') mocLam = Date.now();
+    if (h) { if (h.tg == null) { h.tg = h.tries.length > 1 ? 86400 : st.tg; var all = get(LS, histKey()) || {}; all[norm(location.href)] = h; put(LS, histKey(), all); } st.tg = h.tg; st.lan = h.tries.slice(); }
     if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
     if (stage === 'final' || stage === 'exam') markDone();
     if (A) ensureName(function () { send(st); }); else send(st);
@@ -1246,9 +1267,10 @@
       paintProg();
       myRecord();
       var isHome = norm(location.href) === A.root && lessonLinks().length;
+      khenSan();
       if (!nameOk()) askName(named);
       else fillName();
-      if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=1'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
+      if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=3'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
       watch();
       flush();
       hidePrint();
@@ -1261,6 +1283,7 @@
         k.onclick = loginDialog;
         document.body.appendChild(k);
       }
+      khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
       var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=1'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();

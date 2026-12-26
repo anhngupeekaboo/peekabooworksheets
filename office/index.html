@@ -22,10 +22,10 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../assign/pw.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=33"></script><script src="../assign/teach.js?v=17"></script><script src="../giaovien/doimk.js?v=1"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=9"></script><script src="loc.js?v=1"></script><script src="ca.js?v=1"></script><script src="board.js?v=6"></script>
+<script src="../assign/pw.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=34"></script><script src="../assign/teach.js?v=17"></script><script src="../giaovien/doimk.js?v=1"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=9"></script><script src="loc.js?v=1"></script><script src="ca.js?v=1"></script><script src="board.js?v=6"></script>
 <script src="../office/pnx-han.js?v=2"></script><script src="../office/pnx-thanh.js?v=7"></script><script src="../office/pnx-trang.js?v=3"></script><script src="../office/pnx.js?v=14"></script>
-<script src="ten-vp.js?v=4"></script><script src="chiphi.js?v=9"></script><script src="phieu-ve.js?v=3"></script><script src="phieu.js?v=4"></script><script src="indd.js?v=1"></script><script src="botro.js?v=3"></script><script src="center.js?v=26"></script><script src="vinhdanh.js?v=1"></script><script src="mock.js?v=3"></script><script src="phudao.js?v=6"></script>
-<script src="../assign/viet.js?v=2"></script><script src="baiviet.js?v=2"></script><script src="kq.js?v=5"></script><script src="loc-cot.js?v=1"></script><script src="../speaking-test/placement.js?v=3"></script><script src="tailieu.js?v=4"></script><script src="huong-dan.js?v=24"></script>
+<script src="ten-vp.js?v=4"></script><script src="chiphi.js?v=9"></script><script src="phieu-ve.js?v=3"></script><script src="phieu.js?v=5"></script><script src="indd.js?v=1"></script><script src="botro.js?v=3"></script><script src="center.js?v=26"></script><script src="vinhdanh.js?v=1"></script><script src="khoa-o.js?v=1"></script><script src="mock.js?v=3"></script><script src="phudao.js?v=6"></script>
+<script src="../assign/viet.js?v=2"></script><script src="baiviet.js?v=2"></script><script src="khoahoc.js?v=1"></script><script src="kq.js?v=5"></script><script src="loc-cot.js?v=1"></script><script src="../speaking-test/placement.js?v=3"></script><script src="tailieu.js?v=4"></script><script src="huong-dan.js?v=24"></script>
 <script src="lich-core.js?v=3"></script><script src="onthi.js?v=3"></script><script src="lich.js?v=12"></script><script src="club.js?v=2"></script><script src="ghichu.js?v=8"></script><script src="lichvp.js?v=2"></script><script src="chonca.js?v=4"></script><script src="inlich.js?v=3"></script>
 <script>
 /* Trang văn phòng: tất cả giáo viên + lớp đang dạy (Apps Script ?list=1), giao bài cho từng lớp.
@@ -64,7 +64,8 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   /* 4 mục: ✍️ Bài viết của học sinh, các lớp / 📅 Lịch dạy (sửa ngay trên web) / 🕘 Lịch văn phòng (chỉ xem) */
   function tabs(u, p) {
     var wb = app.querySelector('.wr.body'), list = wb.lastChild, h1 = app.querySelector('h1'), M = [['Các lớp', 'All ', 'classes', null], ['📅 Lịch dạy', 'Teaching ', 'schedule', { mount: function (r, EP, u, p) { PKNote.chung(r, function (x) { PKLich.mount(x, EP, u, p); }); } }], ['🕘 Lịch văn phòng', 'Office ', 'schedule', window.PKLichVP],
-      ['✍️ Bài viết', 'Student ', 'writing', { mount: function (r, EP, u, p) { PKBV.mount(r, { EP: EP, u: u, p: p }); } }], [PKPlace.TEN, 'Test ', 'papers', window.PKPlace], [PKTL.TEN, 'Teaching ', 'materials', window.PKTL]];
+      ['✍️ Bài viết', 'Student ', 'writing', { mount: function (r, EP, u, p) { PKBV.mount(r, { EP: EP, u: u, p: p }); } }], [PKPlace.TEN, 'Test ', 'papers', window.PKPlace], [PKTL.TEN, 'Teaching ', 'materials', window.PKTL], ['🥇 Vinh danh khóa học', 'Course ', 'ranking', { mount: function (r, EP, u, p) { PKKH.mount(r, { EP: EP, u: u, p: p }); } }]];
+    if (PKVP.ta()) M.pop();   /* trợ giảng: không có Vinh danh khóa học (máy chủ cũng chặn) */
     var ds = M.map(function (x) { return x[3] ? el('div', { hidden: '' }) : list; });
     var bs = M.map(function (x, i) {
       var b = el('button', { class: 'pill', type: 'button', 'aria-pressed': String(!i) }, [x[0]]);
@@ -74,7 +75,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       };
       return b;
     });
-    wb.firstChild.prepend(el('div', { class: 'flt', role: 'group', 'aria-label': 'Mục', style: 'margin:0 auto 0 0' }, bs)); wb.firstChild.style.alignItems = 'flex-start'; [].forEach.call(wb.firstChild.querySelectorAll('.pill'), function (b) { b.style.whiteSpace = 'nowrap'; b.style.flexShrink = 0; }); wb.append(ds[1], ds[2], ds[3], ds[4], ds[5]);
+    wb.firstChild.prepend(el('div', { class: 'flt', role: 'group', 'aria-label': 'Mục', style: 'margin:0 auto 0 0' }, bs)); wb.firstChild.style.alignItems = 'flex-start'; [].forEach.call(wb.firstChild.querySelectorAll('.pill'), function (b) { b.style.whiteSpace = 'nowrap'; b.style.flexShrink = 0; }); wb.append.apply(wb, ds.slice(1));
     PKBV.open = function (id) { bs[3].click(); PKBV.mount(ds[3], { EP: EP, u: u, p: p, mo: id }); scrollTo(0, 0); };
   }
   function out() { sessionStorage.removeItem(OF); sessionStorage.removeItem(TK); }
