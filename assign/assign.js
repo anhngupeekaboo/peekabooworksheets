@@ -524,7 +524,7 @@
       if (student && (A || hocSinh())) monSan().then(function () {   /* bài tập trên web học sinh cũng được một món */
         var M = PKMon, d = M.diem(score, total), r = M.cong(student.nick || student.given || student.name, [[location.pathname + location.hash, score, total]]), x = el('div', { style: 'display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF9DE;border-radius:14px;padding:7px 12px;margin:8px 0;text-align:left;font:700 15px/1.3 Nunito,sans-serif;color:#1F2D6E' });
         var t = el('span', { lang: 'en' }); t.style.cssText = 'color:#C2410C;font-weight:800;font-size:18px'; t.textContent = r.them ? '+' + M.chu(r.them, d) : 'Yummy!';
-        x.appendChild(M.hinh(d)); x.appendChild(t); x.firstChild.style.cssText = 'width:44px;height:44px'; var bo = M.boo(r.co); bo.style.cssText = 'width:74px;height:80px;margin:-8px 0 -4px 8px'; x.appendChild(bo); c.querySelector('.pka-rh').after(x); M.roi([d]); M.noi([score >= total ? 'excellent' : 'good-job', 'mon-' + d]);
+        x.appendChild(M.hinh(d)); x.appendChild(t); x.firstChild.style.cssText = 'width:44px;height:44px'; var bo = M.boo(r.co); bo.style.cssText = 'width:104px;height:80px;margin:-4px 0 -4px'; x.appendChild(bo); c.querySelector('.pka-rh').after(x); M.roi([d]); M.noi([score >= total ? 'excellent' : 'good-job', 'mon-' + d]);
       }).catch(function () {});
       c.appendChild(shareBox());
       c.querySelector('.pka-rx').onclick = function () { c.remove(); if (window.PKMon) PKMon.im(); };
