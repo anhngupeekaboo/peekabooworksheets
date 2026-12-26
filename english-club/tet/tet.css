@@ -1,0 +1,65 @@
+/* Giao diện Tết cho bài về nhà English Club: trang chủ đề (bao lì xì) và 5 bài. Nền, cành hoa, lồng đèn do tet.js thêm vào. */
+:root{--pk:#D92B2B;--pk2:#A3161D;--navy:#8E1B1B;--sun:#FFD204;--bad:#7A2E8E}
+body{background:#FFF3D6}
+.tet-nen{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.tet-nen img{position:absolute;display:block}
+.tet-nen .c1{width:min(300px,34vw);top:30px;left:0}
+.tet-nen .c2{width:min(300px,34vw);top:30px;right:0;transform:scaleX(-1)}
+.tet-nen .roi{top:-40px;width:22px;animation:tet-roi 14s linear infinite}
+@keyframes tet-roi{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(200deg)}100%{transform:translate(-20px,112vh) rotate(420deg)}}
+@keyframes tet-dua{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes tet-nhun{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* thanh bài được giao và ô tên của bé (assign/assign.js) */
+.pka-bar.pka-bar{background:#A3161D}.pka-bar.pka-bar button:not(.l){color:#8E1B1B}.pka-bar.pka-bar button.l{color:#FFE98A}
+.pka-home.pka-home{border:3px solid #FFD204;box-shadow:0 6px 0 #F3C987;position:relative;z-index:2}.pka-home .pka-hm b{color:#A3161D;font-family:"Baloo Club",Nunito,sans-serif}
+.pka-home .pka-pb i{background:linear-gradient(90deg,#FFB02E,#D92B2B)}.pka-home .pka-hm small{color:#8E1B1B}
+.pka-home a.pka-go.pka-go{background:#D92B2B;box-shadow:0 4px 0 #A3161D}
+.pka-box .pka-hit.pka-hit{color:#A3161D;font-family:"Baloo Club",Nunito,sans-serif}.pka-box .pka-hi{content:url(boo-tet.webp);width:170px}.pka-box .pka-ok.pka-ok{background:#D92B2B;color:#fff}
+
+/* ---- trang chủ đề ---- */
+.tet-h{position:relative;overflow:hidden;background:#D92B2B;color:#fff;padding:0 16px 40px}
+.tet-h .in{position:relative;max-width:900px;margin:0 auto;padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:10px 30px;align-items:center;min-height:310px}
+.tet-h .lg{height:44px;background:#fff;border-radius:14px;padding:5px 10px;margin-bottom:12px}
+.tet-h p{margin:0;font-size:21px;line-height:1.4}.tet-h .cr{color:#FFE98A;font-size:19px}
+.tet-h h1{margin:0 0 4px;color:#FFD204;font-size:clamp(50px,8vw,88px);line-height:1.15}
+.tet-h .boo{display:block;width:100%;height:auto;animation:tet-nhun 3s ease-in-out infinite}
+.tet-h .hoa{position:absolute;top:0;width:min(250px,max(110px,50vw - 440px))}.tet-h .hoa.l{left:0}.tet-h .hoa.r{right:0;transform:scaleX(-1)}
+.tet-h .den{position:absolute;top:-6px;width:58px;transform-origin:50% 0;animation:tet-dua 4s ease-in-out infinite}.tet-h .d1{left:47%}.tet-h .d2{left:54%;width:42px;animation-delay:-2s}
+.tet-h::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:radial-gradient(circle at 26px 27px,#FFF3D6 25px,transparent 26px) 0 0/52px 26px repeat-x}
+.tet-h2{color:#A3161D;font-size:28px;line-height:1.25;margin:24px 0 12px;text-align:center}
+.tet .lessons{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.tet .ls{position:relative;overflow:hidden;width:180px;min-height:270px;padding:98px 12px 14px;gap:2px;border-radius:18px;background:var(--b);color:#fff;border:4px solid #fff;box-shadow:0 7px 0 #F3C987;isolation:isolate}
+.tet .ls:nth-child(1),.tet .ls:nth-child(4){--b:#D92B2B;--n:#A3161D}.tet .ls:nth-child(2),.tet .ls:nth-child(5){--b:#C2336A;--n:#96204D}.tet .ls:nth-child(3){--b:#BF4A0B;--n:#8F3406}
+.tet .ls::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:-70px;height:128px;border-radius:0 0 50% 50%;background:var(--n)}
+.tet .ls:hover{transform:translateY(-6px) rotate(-1.5deg)}.tet .ls:focus-visible{outline:4px solid #32469D;outline-offset:3px}
+.tet .ls b{font-size:22px;line-height:1.25}
+.tet .ls b em{position:absolute;top:22px;left:50%;width:70px;height:70px;margin:0 0 0 -35px;border-radius:50%;background:#FFD204;border:4px solid #FFF1A8;color:#A3161D;font-size:40px;display:grid;place-items:center;line-height:1;padding-top:6px}
+.tet .ls span{color:#fff;font-size:18px;line-height:1.3}.tet .ls .ic{order:3;margin-top:auto;padding-top:8px;line-height:0}.tet .ls .ic img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 2px 3px #0005)}
+.tet-tu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tet-tu button{background:#fff;border:3px solid #FFDF8A;border-radius:20px;padding:10px 8px;color:#8E1B1B;font-size:18px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tet-tu button:hover{border-color:#F7921D}.tet-tu button:focus-visible{outline:4px solid #32469D}.tet-tu button.on{background:#FFE98A;border-color:#D92B2B}
+.tet-tu img{height:92px;width:92px;object-fit:contain}
+
+/* ---- trong từng bài ---- */
+.top img.lg{box-shadow:0 3px 0 #F3C987}.top .cr{color:#A3161D}.ins{border:3px solid #FFDF8A;box-shadow:0 4px 0 #F3C987}.ins .vi,.vi,.lead{color:#6B4A2A}
+.stage{border:4px solid #FFD204;box-shadow:0 7px 0 #F3C987}
+.prog{background:#FFE4B0}.prog i{background:linear-gradient(90deg,#FFD204,#D92B2B)}
+.tile,.mi,.gq,.flip .fr{border-color:#FFE4B0}.fc.back,.mi.lk{background:#FFF6DD}.gth td{border-color:#FFE4B0}
+.btn.gray{box-shadow:0 5px 0 #F3C987;border-color:#FFDF8A}.gbar{background:linear-gradient(transparent,#FFF3D6 30%)}.stage .gbar{background:linear-gradient(transparent,#fff 30%)}
+.gq .op button{border-color:#FFDF8A;background:#FFFBEE}.flip .bk{background:repeating-linear-gradient(45deg,#D92B2B 0 14px,#E5484A 14px 28px)}
+.fc-v,.fc-h,.bd-vi,.bd-n{color:#6B4A2A}.bd-w .gap,.bd-s .gap,.slot,.hr-s{border-color:#E3B25A}
+.cel-m{content:url(boo-tet.webp);width:210px}.cel-s{color:#A3161D}.cel-h{background:#FFF3D6}
+
+@media(max-width:700px){
+ .tet-h .in{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:18px;gap:4px}.tet-h .lg{margin:0 auto 8px}.tet-h .boo{width:min(270px,74vw);margin:0 auto}
+ .tet-h .hoa{width:33vw}.tet-h .d1,.tet-h .d2{display:none}.tet-h h1{font-size:54px}.tet-h p{font-size:19px}
+ .tet .lessons{gap:14px}.tet .ls{width:calc(50% - 7px)}.tet-tu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tet-tu button{font-size:16px;padding:8px 4px;border-radius:16px}.tet-tu img{width:70px;height:70px}
+ .tet-nen .roi{width:16px}
+}
+@media(prefers-reduced-motion:reduce){.tet-h .boo,.tet-h .den{animation:none}.tet-nen .roi{display:none}}
+@media print{.tet-nen{display:none}}
+/* đang đọc câu hướng dẫn: Boo đứng chờ thay cho khung trống */
+.stage:empty{background:#fff url(boo-tet.webp) center/min(300px,70%) no-repeat}
+/* bài đã làm xong */
+.tet .ls.pka-ok.pka-ok{outline:4px solid #FFB02E}.tet .ls.pka-ok.pka-ok::after{color:#A3161D;background:#FFF1A8;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;top:8px;right:8px}
