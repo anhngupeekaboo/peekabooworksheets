@@ -83,7 +83,7 @@
       bang.replaceChildren(el('table', {}, [el('thead', {}, [el('tr', {}, ['Hạng', 'Bé', 'Video', 'Bài', 'Không tính', 'Điểm'].map(function (h) { return el('th', { scope: 'col' }, [h]); }))]),
         el('tbody', {}, L.map(function (x, i) {
           var h = i + 1, q = cu[x.id], doi = !q ? ['ln', 'mới lên'] : q > h ? ['ln', 'trước hạng ' + q] : q < h ? ['xg', 'trước hạng ' + q] : null;
-          return el('tr', h <= 5 ? { class: 't5' } : {}, [el('td', {}, [h]), el('td', {}, [el('b', {}, [x.k]), el('small', {}, [x.l]), doi ? el('small', { class: doi[0] }, [doi[1]]) : null]), el('td', {}, [x.v]), el('td', {}, [x.w + x.x]), el('td', { class: x.bo ? '' : 'bo' }, [x.bo]), el('td', {}, [el('b', {}, [x.t])])]);
+          return el('tr', h <= 5 ? { class: 't5' } : {}, [el('td', {}, [h]), el('td', {}, [el('b', {}, [x.k]), el('small', {}, [x.l.split('·')[0].trim()]), doi ? el('small', { class: doi[0] }, [doi[1]]) : null]), el('td', {}, [x.v]), el('td', {}, [x.w + x.x]), el('td', { class: x.bo ? '' : 'bo' }, [x.bo]), el('td', {}, [el('b', {}, [x.t])])]);
         }))]), el('p', { class: 'ct-g' }, ['Từ ' + dm(D.ky[xem][0]) + ' đến ' + dm(D.ky[xem][1]) + '. Năm bé đầu lên bục. ' + (t > D.ky[xem][1] ? 'Cách tính này bắt đầu từ ' + dm(t) + ' nên thời gian này chưa đổi.' : t > D.ky[xem][0] ? 'Bài trước ngày ' + dm(t) + ' vẫn tính theo cách trước đó.' : '')]));
     }
     function luu(q) {
