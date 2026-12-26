@@ -67,7 +67,7 @@ def block(b, K):
     if k == 'chart': return B(chart(b['chart']), 'w')
     if k == 'text': return B(b['html'], 'w')
     if k == 'write':
-        st = b.get('steps') or []; h = H(t or 'Writing') + B((f'<div class="{"tk" if (b.get("chart") or {}).get("kind") != "flow" else "tf1"}"><div>{b["task"]}' + '</div>' + (chart(b['chart']) if b.get('chart') else '') + '</div>'), 'w')
+        st = b.get('steps') or []; h = H(t or 'Writing') + B((f'<div class="{"tf1" if "flow" in [(b.get("chart") or {}).get("kind")] + [c["kind"] for c in (b.get("chart") or {}).get("charts", [])] else "tk"}"><div>{b["task"]}' + '</div>' + (chart(b['chart']) if b.get('chart') else '') + '</div>'), 'w')
         if st: h += ''.join(B(f'<b>{e(s[0])}:</b> {bold(s[1])}' + rule(max(1, math.ceil(s[2] / 9))), 'w') for s in st)
         else: h += ''.join(B(rule(2), 'w rr') for _ in range(math.ceil(b['min'] / 20)))
         K.append((t or 'Writing', [('Sample', strip(re.sub(r'</p>\s*<p>', ' ', b['model'])))])); return h + B('<b>Check:</b> ' + ' '.join(f'<span class="ck">☐ {c}</span>' for c in b['check']), 'w nt')
