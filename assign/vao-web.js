@@ -17,7 +17,7 @@
     duong.indexOf(goc) === 0 && (con === '' || /^(goc-tu-hoc|cambridge)\//.test(con));
   if (!HOI) return;
   var CAP = [['Kids', ['TinyKids', 'SmartKids', 'SuperKids']], ['Starters', ['Pre Starters', 'Starters', 'GRF Starters']], ['Movers', ['Movers', 'GRF Movers']], ['Flyers', ['Flyers', 'GRF Flyers']], ['KET', ['KET', 'GRF KET']], ['PET', ['PET', 'GRF PET']]];
-  var css = '.vw .vw-h{position:relative}.vw .vw-loa{position:absolute;top:10px;right:10px;width:44px;min-height:44px;padding:0;border-radius:50%;border-color:#F2E3A6;background:#FFF9DE;font-size:19px}' +
+  var css = '.vw .vw-loa{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:52px;margin:2px auto 14px;padding:6px 20px 6px 12px;border:3px solid #F7921D;border-radius:999px;background:#FFF9DE;color:#1F2D6E}.vw .vw-loa:hover{background:#FFF3B8}.vw .vw-loa span{font-size:27px;line-height:1}.vw .vw-loa[aria-pressed=true]{background:#F7921D;color:#1F2D6E}.vw .vw-loa[aria-pressed=true] span{animation:vw-loa .7s ease-in-out infinite alternate}@keyframes vw-loa{to{transform:scale(1.22)}}@media(prefers-reduced-motion:reduce){.vw .vw-loa span{animation:none!important}}' +
     '.vw .vw-nb{background:#FFF9DE;border-radius:18px;padding:2px 12px 12px;margin-top:12px}.vw .vw-nd{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,128px));justify-content:center;gap:12px;max-height:310px;overflow-y:auto}.vw .vw-nd>div{display:grid;justify-items:center;gap:2px}.vw .vw-nd .mb-b{width:84px;height:84px}.vw .vw-nd b{color:#C2410C;font:800 17px/1.2 "Baloo 2",Nunito,sans-serif}.vw .vw-nd input{min-height:44px;padding:6px 8px;text-align:center;font-size:16px;text-transform:none}' +
     '.vw{position:fixed;inset:0;z-index:2147483200;background:#1F2D6EB3;overflow-y:auto;overscroll-behavior:contain;display:flex;padding:16px;box-sizing:border-box;font:600 16px/1.45 Nunito,"Trebuchet MS",sans-serif;color:#22264A}.vw *{box-sizing:border-box;min-width:0}' +
     '.vw-o{margin:auto;width:100%;max-width:440px;text-align:center}.vw-o>img{display:block;width:150px;height:auto;margin:0 auto -22px;position:relative}.vw-h{background:#fff;border-radius:28px;padding:34px 20px 16px}.vw h2{font:800 27px/1.12 "Baloo 2",Nunito,sans-serif;color:#32469D;margin:0 0 14px;text-wrap:balance}.vw p{margin:0 0 14px}' +
@@ -39,14 +39,20 @@
   var man = null, truoc = null, S = {}, LUOT = 0;   /* S: { cap, nhanh, lop, ten[], nick[], trong, n, k } */
   function hs() { var h = get('pka-hs'); return h && h.name && h.cls ? h : null; }
   function lopDep(s) { return String(s).split(' ').map(function (w) { return /^(GRF|KET|PET)$/.test(w) || /\d/.test(w) ? w : ({ TINYKIDS: 'TinyKids', SMARTKIDS: 'SmartKids', SUPERKIDS: 'SuperKids' })[w] || w.charAt(0) + w.slice(1).toLowerCase(); }).join(' '); }
-  /* 🔊 giọng cô đọc từng bước (assign/khen/co-N.mp3, N = số câu trong script thu giọng). Máy chặn tự phát tiếng thì bé bấm nút loa để nghe */
-  var loa = null, daDoc = '';
-  function docCo(n, lai) { if (!lai && daDoc === n) return; daDoc = n; imCo(); loa = loa || new Audio(); loa.src = BASE + 'khen/co-' + n + '.mp3'; var p = loa.play(); if (p) p.catch(function () { daDoc = ''; }); }
+  /* 🔊 giọng cô đọc từng bước, cho các bé chưa biết chữ (assign/khen/co-N.mp3, N = số câu trong script thu giọng). Chỉ đọc khi bé bấm nút loa, bấm lần nữa thì dừng */
+  var loa = null;
   function imCo() { if (loa) loa.pause(); }
+  function nutCo(n) {
+    var b = el('button', { type: 'button', class: 'vw-loa', 'aria-pressed': 'false', on: function () {
+      if (loa && !loa.paused) return imCo();
+      loa = new Audio(BASE + 'khen/co-' + n + '.mp3'); loa.onplay = function () { b.setAttribute('aria-pressed', 'true'); }; loa.onpause = loa.onended = loa.onerror = function () { b.setAttribute('aria-pressed', 'false'); };
+      var p = loa.play(); if (p) p.catch(function () {});
+    } }, [el('span', { 'aria-hidden': 'true' }, ['🔊']), 'Nghe cô đọc']); return b;
+  }
   function ve(anh, tieu, k, co) {
     LUOT++;
     if (!man) { truoc = document.activeElement; man = el('div', { class: 'vw', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'vw-h' }); document.body.append(man); document.documentElement.style.overflow = 'hidden'; man.addEventListener('keydown', phim); }
-    man.replaceChildren(el('div', { class: 'vw-o' }, [boo(anh), el('div', { class: 'vw-h' }, [co ? el('button', { type: 'button', class: 'vw-loa', 'aria-label': 'Nghe cô đọc', on: function () { docCo(co, 1); } }, ['🔊']) : null, el('h2', { id: 'vw-h', tabindex: '-1' }, [tieu])].concat(k))])); if (co) docCo(co); else { imCo(); daDoc = ''; }
+    man.replaceChildren(el('div', { class: 'vw-o' }, [boo(anh), el('div', { class: 'vw-h' }, [el('h2', { id: 'vw-h', tabindex: '-1' }, [tieu]), co ? nutCo(co) : null].concat(k))])); imCo();
     man.querySelector('h2').focus({ preventScroll: true });
   }
   /* giữ phím Tab trong hộp; Esc như nút Bỏ qua */
@@ -57,7 +63,7 @@
     if (e.shiftKey ? a === L[0] || a.tagName === 'H2' : a === L[L.length - 1]) { e.preventDefault(); L[e.shiftKey ? L.length - 1 : 0].focus(); }
   }
   function dong() {
-    if (daDoc !== 4) imCo(); daDoc = '';   /* câu chào mừng thì đọc cho hết */
+    imCo();
     if (man) { man.remove(); man = null; document.documentElement.style.overflow = ''; if (truoc && truoc.focus) truoc.focus({ preventScroll: true }); }
     nhan(); document.dispatchEvent(new CustomEvent('pk:vao'));
   }
