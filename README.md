@@ -139,7 +139,7 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 
 **Video và tài liệu Drive:** `assign/drive-view.js` mở link Drive (và link YouTube có class `vid`, `vd`, `pka-vd`) trong khung nổi ngay trên trang, không sang Drive. `assign.js` tự nạp; trang không dùng `lookup.js` phải tự thêm thẻ script. Link thư mục phải khai các video trong `FOLDERS`. File mới trên Drive phải tắt quyền tải của người xem (Chia sẻ → bánh răng).
 
-**Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; sai 3 lần thì máy đó đợi 15 phút. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
+**Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; nhập sai không bị khoá. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
 
 **Bảng chọn in của Cambridge** (`cambridge/assets/ingon.js`, `ingon.css`): Starters, Movers, Flyers, KET, PET; tab đăng nhập `Văn phòng` / `Tổng` bấm 🖨 Print thì ra bảng chọn Part, cỡ chữ, cột, màu, đáp án, có xem trước, mọi trang có logo chìm. Riêng 5 trang này không hỏi mật khẩu in khi đã đăng nhập (`mien()` trong `assign/print-lock.js`).
 
