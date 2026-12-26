@@ -1,6 +1,6 @@
 /* Bảng lớp dùng chung cho web giáo viên và văn phòng (giống Dashboard):
    lớp hôm nay ở trên, chia theo ca giờ; các lớp còn lại ở dưới, chia theo cô; mỗi cô 1 màu pastel (cùng màu lịch dạy).
-   PKBoard(root, classes, { teachers: [...], extra: function (c) { return [nút…]; }, filter: true, loc: true }) · loc: thanh lọc ngày, giáo viên, cấp độ ở đầu bảng (office/loc.js) */
+   PKBoard(root, classes, { teachers: [...], extra: function (c) { return [nút…]; }, filter: true, loc: true, club: true }) · loc: thanh lọc ngày, giáo viên, cấp độ ở đầu bảng (office/loc.js) · club: thêm ô English Club của ngày đang xem (office/club.js) */
 (function () {
   var PAL = ['#33479C', '#00a884', '#e17055', '#6c5ce7', '#0984e3', '#d63384', '#A65F00', '#2d3436'];
   var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
@@ -43,14 +43,16 @@
       h1.textContent = E ? '📅 ' + (isT ? 'Today · ' : '') + DN[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1)
         : '📅 Lớp học ' + (isT ? 'hôm nay · ' : '') + (wd === 'CN' ? 'Chủ nhật' : 'Thứ ' + ['', '', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy'][+wd.slice(1)]) + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + (o.loc && F.on() ? ' ·' + F.text() : '');
       var ca = {}; day.forEach(function (c) { var g = (c.gio && c.gio[wd]) || '—'; (ca[g] = ca[g] || []).push(c); });
+      var ecs = o.club ? PKClub.ngay(ds, F) : [], ecG = function (x) { return x.tu + ' - ' + x.den; };   /* hiện ô, không tính vào số lớp */
+      ecs.forEach(function (x) { ca[ecG(x)] = ca[ecG(x)] || []; });
       box1.textContent = '';
       var keys = Object.keys(ca).sort();
       if (!keys.length) box1.append(el('p', { class: 'pb-no' }, [E ? 'No classes on this day.' : 'Không có lớp' + (F.text() || ' nào') + ' trong ngày này.']));
       keys.forEach(function (g) {
         var cs = ca[g].sort(function (a, b) { return (a.gv || '').localeCompare(b.gv || '') || a.lop.localeCompare(b.lop); }), n = cs.reduce(function (s, c) { return s + (+c.hs || 0); }, 0);
         box1.append(el('h3', { class: 'pb-cah' }, [E ? '🕔 ' + (g === '—' ? 'Time not set' : g) + ' · ' + cs.length + (cs.length > 1 ? ' classes' : ' class') + (n ? ' · ' + n + ' students' : '')
-          : '🕔 ' + (g === '—' ? 'Chưa rõ giờ' : 'Ca ' + g) + ' · ' + cs.length + ' lớp' + (n ? ' · ' + n + ' học sinh' : '')]),
-          el('div', { class: 'cls' }, cs.map(function (c) { return card(c, wd); })));
+          : '🕔 ' + (g === '—' ? 'Chưa rõ giờ' : 'Ca ' + g) + ' · ' + (cs.length ? cs.length + ' lớp' : 'English Club') + (n ? ' · ' + n + ' học sinh' : '')]),
+          el('div', { class: 'cls' }, cs.map(function (c) { return card(c, wd); }).concat(ecs.filter(function (x) { return ecG(x) === g; }).map(PKClub.o))));
       });
       todayL = isT ? day : [];
       paintAll();
@@ -71,7 +73,7 @@
           el('div', { class: 'cls' }, g[1].map(card))]));
       });
     }
-    paint();
+    paint(); if (o.club) PKClub.theo(paint);
     return { repaint: paint };
   };
 })();
