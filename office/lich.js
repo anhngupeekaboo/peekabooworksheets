@@ -72,7 +72,7 @@
       box.append(el('div', { class: 'lc-top' }, [
         el('div', {}, [btn('◀', function () { W = lcAdd(W, -7); D = lcAdd(D, -7); paint(); }, '', { 'aria-label': 'Tuần trước', disabled: W <= mon(S.tu) ? '' : null }), el('h2', {}, ['Tuần ' + dm(W) + ' – ' + dm(lcAdd(W, 6))]),
           btn('▶', function () { W = lcAdd(W, 7); D = lcAdd(D, 7); paint(); }, '', { 'aria-label': 'Tuần sau', disabled: lcAdd(W, 7) > S.den ? '' : null }), W !== mon(today) ? btn('Tuần này', function () { W = mon(today); D = today; paint(); }) : null]),
-        el('div', {}, [btn('＋ Thêm lớp', function () { addClass({}); }, 'on'), btn('＋ Lớp phụ đạo', function () { addPd({}); }, 'on'), btn('＋ Thêm giáo viên', addGv), btn('👩‍🏫 Giáo viên OFF', function () { offGv(); }, 'red'), btn('🏖 Trung tâm OFF', function () { offAll(); }, 'red'), btn('🕘 Lịch sử', history), btn('🖨 In / Gửi nhóm', function () { PKIn.lich({ days: days, ca: S.ca, lop: lop, mau: mau, show: gvShow, nghi: S.nghi }); })])]));
+        el('div', {}, [btn('＋ Thêm lớp', function () { addClass({}); }, 'on'), btn('＋ Lớp phụ đạo', function () { addPd({}); }, 'on'), btn('＋ Lớp bổ trợ', function () { addBt({}); }, 'on'), btn('＋ Thêm giáo viên', addGv), btn('👩‍🏫 Giáo viên OFF', function () { offGv(); }, 'red'), btn('🏖 Trung tâm OFF', function () { offAll(); }, 'red'), btn('🕘 Lịch sử', history), btn('🖨 In / Gửi nhóm', function () { PKIn.lich({ days: days, ca: S.ca, lop: lop, mau: mau, show: gvShow, nghi: S.nghi }); })])]));
       var names = S.gv.map(function (g) { return g.ten; }).filter(function (g) { return seen[g]; }).concat(Object.keys(seen).filter(function (g) { return gvIdx(g) < 0; }));
       box.append(el('div', { class: 'lc-v', role: 'group', 'aria-label': 'Kiểu xem' }, KIEU.map(function (k) { return el('button', { type: 'button', 'aria-pressed': String(V === k[0]), onclick: function () { V = k[0]; try { localStorage.setItem('pk_lich_kieu', V); } catch (e) {} paint(); } }, [k[1]]); })));
       box.append(el('div', { class: 'lc-leg' }, [''].concat(names).map(function (g) { return el('button', { type: 'button', 'aria-pressed': String(gvSel === g), style: g ? 'background:' + gvPal(g)[1] + ';color:' + gvPal(g)[0] : null, onclick: function () { gvSel = g; paint(); } }, [g ? gvShow(g) : 'Tất cả']); })),
@@ -248,9 +248,9 @@
       var qua = more.qua ? ch.filter(function (x) { return x.d < today && (lcParse(x.cu).k || lcParse(x.moi).k); }).length : 0;
       var cl = clash(ch), err = el('p', { class: 'lc-err', role: 'alert' }), ok = btn('Đồng ý, ghi vào lịch', function () {
         if (busy) return; busy = true; ok.disabled = true; ok.textContent = 'Đang ghi…'; err.textContent = '';
-        post({ type: 'lich_save', viec: viec, ch: ch, luong: more.luong || [], nghi: more.nghi || null, mo: more.mo || null }).then(function (j) {
+        post({ type: 'lich_save', viec: viec, ch: ch, luong: more.luong || [], nghi: more.nghi || null, mo: more.mo || null, bt: more.bt || undefined, ns: more.ns, nsTen: more.nsTen }).then(function (j) {
           busy = false; if (!j.ok) { ok.disabled = false; ok.textContent = 'Thử lại'; err.textContent = j.error; return; }
-          S.o = after.filter(function (c) { return c.d >= S.tu; }); if (j.log) S.log = j.log; if (j.nghi) S.nghi = j.nghi; close(); paint();
+          S.o = after.filter(function (c) { return c.d >= S.tu; }); if (j.log) S.log = j.log; if (j.nghi) S.nghi = j.nghi; close(); paint(); if (more.xong) more.xong();
         }).catch(function () { busy = false; ok.disabled = true; err.textContent = 'Mất kết nối, chưa biết đã ghi hay chưa. Tải lại trang để xem lịch mới nhất.'; });
       }, 'on');
       open([el('h2', {}, [viec]), el('p', {}, [ch.length ? 'Xem lại trước khi ghi: ' + key.length + ' lớp, ' + ch.length + ' ô lịch thay đổi.' : (more.luong || []).length ? 'Lịch giữ nguyên, chỉ đổi lương.' : 'Lịch những ngày này chưa xếp. Web sẽ nhớ ngày nghỉ và tự gạch khi xếp tới.']),
@@ -269,6 +269,7 @@
         return;
       }
       if (q.k === 'pd' && q.gv && /^PHỤ ĐẠO - /.test(lcPd(q.gv)) && lcPd(q.gv, q.tas) === lcUp_(q.one + ' ' + q.rest)) return editPd(c, q, ca);
+      if (q.k === 'bt' && LC_NAME.test(q.ten)) return editBt(c, q, ca);
       if (q.k !== 'lop') return editOther(c, q, ca);
       var F = { hs: inp(q.hs, 'VD: 9', { inputmode: 'numeric' }), ten: inp(q.ten, 'VD: STARTERS A57'), n: inp(q.n, 'VD: 1', { inputmode: 'numeric' }), cd: inp(q.cd, 'VD: MY HOUSE'), gv: gvSelBox(q.gv), p: inp(c.p.trim(), 'VD: F3', { list: 'lc-ph' }), ta: inp(q.ta, 'VD: QUỲNH'), test: el('input', { type: 'checkbox' }) };
       F.test.checked = q.test;
@@ -385,7 +386,10 @@
       return ['Lương: ' + [gvShow(gv) + ' ' + f(gia)].concat(tas.map(function (t) { return t.ten + ' ' + f(t.gia); })).join(' · ')];
     }
     function chuLuong(moi) { return !sep ? null : el('p', { class: 'lc-note' }, [!S.pdl ? 'Lương riêng và từ 2 trợ giảng trở lên cần bản Apps Script mới.' : (moi ? 'Để trống ô lương thì tính theo giá chung (LUONG GV, SETTING).' : 'Để trống ô lương thì giữ mức đang dùng, ghi 0 thì quay về giá chung.') + ' Xem số tiền ở mục 🔒 Tính lương.']); }
-    function tabThem(pd, o) { var p0 = o.p || (o.kv && o.kv.p) || ''; return el('div', { class: 'lc-v', role: 'group', 'aria-label': 'Loại lớp' }, [['Lớp học', 0], ['Lớp phụ đạo', 1]].map(function (x) { return el('button', { type: 'button', 'aria-pressed': String(!!x[1] === pd), onclick: function () { if (!!x[1] !== pd) (x[1] ? addPd : addClass)({ d: o.d, ca: o.ca, p: p0, kv: x[1] || !p0 ? null : { p: p0 } }); } }, [x[0]]); })); }
+    function tabThem(k, o) {   /* k: 0 lớp học, 1 phụ đạo, 2 bổ trợ */
+      var p0 = o.p || (o.kv && o.kv.p) || '', F = [addClass, addPd, addBt];
+      return el('div', { class: 'lc-v', role: 'group', 'aria-label': 'Loại lớp' }, ['Lớp học', 'Phụ đạo', 'Bổ trợ'].map(function (t, i) { return el('button', { type: 'button', 'aria-pressed': String(i === k), onclick: function () { if (i !== k) F[i]({ d: o.d, ca: o.ca, p: p0, kv: i || !p0 ? null : { p: p0 } }); } }, [t]); }));
+    }
     function addPd(o) {
       var kv = o.kv || {}, d0 = o.d || (today < S.den ? today : S.den), ca0 = o.ca || S.ca[S.ca.length - 2] || S.ca[0];
       var gv = gvSelBox(kv.gv), ph = inp(kv.p != null ? kv.p : o.p, 'VD: F3', { list: 'lc-ph' }), d = el('input', { type: 'date', value: kv.d || d0, min: today, max: S.den }), ca = sel(S.ca.map(function (c) { return [c.r0, c.gio]; }), kv.ca != null ? kv.ca : ca0.r0), l = luongInp(kv.l), T = taBox(kv.tas);
@@ -412,7 +416,7 @@
         confirm('Thêm lớp phụ đạo ' + gvShow(gv.value), out, function () { addPd({ kv: keep }); }, { luong: goiLuong(Object.keys(dau).map(function (k) { return dau[k]; }), le.checked, C, gv.value, gia, tas, true),
           note: [le.checked ? thu(st) + ' · ' + C.gio : 'Mỗi ' + W2.map(function (k) { return TH[k]; }).join(', ') + ' · ' + C.gio + ' · từ ' + thu(ds[0]), 'Trợ giảng: ' + (tas.map(function (y) { return y.ten; }).join(', ') || 'chưa có')].concat(noiLuong(gv.value, gia, tas, true)) });
       }
-      open([el('h2', {}, ['Thêm lớp phụ đạo']), tabThem(true, o), list('lc-ph', phong()), el('div', { class: 'lc-f' }, [fld('Cô dạy', gv, 'w3'), sep ? fld('Lương cô 1 buổi', l, 'w3') : null, fld('Ca học', ca, 'w3'), fld('Phòng', ph, 'w3'), fld('Ngày bắt đầu', d, 'w3')]),
+      open([el('h2', {}, ['Thêm lớp phụ đạo']), tabThem(1, o), list('lc-ph', phong()), el('div', { class: 'lc-f' }, [fld('Cô dạy', gv, 'w3'), sep ? fld('Lương cô 1 buổi', l, 'w3') : null, fld('Ca học', ca, 'w3'), fld('Phòng', ph, 'w3'), fld('Ngày bắt đầu', d, 'w3')]),
         el('div', { class: 'lc-ck' }, [el('label', {}, [lap, 'Lặp lại hằng tuần']), el('label', {}, [le, 'Chỉ một buổi'])]), thu7, T.e, chuLuong(true),
         el('p', { class: 'lc-note' }, ['Lịch đã có đến ' + dm(S.den) + '. Các tuần web tự thêm sau đó để trống trợ giảng và tự chia khi chốt lịch văn phòng.']), err, el('div', { class: 'lc-a' }, [btn('Xem trước', save, 'on'), btn('Huỷ', close)])]);
     }
@@ -432,6 +436,63 @@
       function xoa() { confirm('Xoá ' + ten + (all.checked ? ' từ ' : ' ') + dm(c.d), cac().map(function (x) { return { d: x.d, r: x.r, cu: x.t, moi: '', p: x.p, p2: x.p }; }), back, { qua: true }); }
       open([el('h2', {}, ['Phụ đạo · ' + gvShow(q.gv)]), el('p', {}, [thu(c.d) + ' · ca ' + ca.gio]), list('lc-ph', phong()), el('div', { class: 'lc-f' }, [fld('Cô dạy', gv, 'w3'), sep ? fld('Lương cô 1 buổi', l, 'w3') : null, fld('Phòng', ph, 'w3')]), T.e, chuLuong(false),
         el('div', { class: 'lc-ck' }, [el('label', {}, [one, 'Chỉ buổi này']), el('label', {}, [all, 'Từ buổi này về sau'])]), err, el('div', { class: 'lc-a' }, [btn('Lưu', save, 'on'), btn('🚫 OFF', off, 'red'), btn('Xoá', xoa, 'red'), btn('Đóng', close)])]);
+    }
+
+    /* ---------- lớp bổ trợ: chọn các bé đang học ở lớp khác, học phí riêng từng bé (office/botro.js) ---------- */
+    var TT = null;   /* dữ liệu trung tâm: danh sách bé, lớp, giáo viên, văn phòng */
+    function trungTam() { return TT || (TT = post({ type: 'center' }).then(function (j) { if (!j.ok) throw j.error; if (!(j.v >= 10)) throw 'Lớp bổ trợ cần bản Apps Script mới.'; return j; }).catch(function (e) { TT = null; throw typeof e === 'string' ? e : 'Mất kết nối, chưa tải được danh sách bé.'; })); }
+    function addBt(o) {
+      open([el('h2', {}, ['Thêm lớp bổ trợ']), tabThem(2, o), el('p', { role: 'status' }, ['Đang tải danh sách bé đang học…']), el('div', { class: 'lc-a' }, [btn('Huỷ', close)])]);
+      var cho = dlg.lastChild; trungTam().then(function (D) { if (dlg.open && cho.isConnected) btForm(D, o); }, function (e) { if (cho.isConnected) open([el('h2', {}, ['Thêm lớp bổ trợ']), tabThem(2, o), el('p', { class: 'lc-err' }, [e]), el('div', { class: 'lc-a' }, [btn('Thử lại', function () { addBt(o); }, 'on'), btn('Đóng', close)])]); });
+    }
+    /* tên cô ghi ở SETTING (dùng trong mã lớp) ứng với cô trên lịch */
+    function gvSetting(D, ten) {
+      var g = S.gv[gvIdx(ten)] || {}, k = function (x) { return lcUp_(String(x || '')).replace(/[.\s]+/g, ' ').trim(); }, a = [g.web, g.ten].concat(g.khac || []).filter(Boolean).map(k);
+      return ((D.gv || []).filter(function (x) { return a.indexOf(k(x.ten)) >= 0; })[0] || { ten: '' }).ten.trim();
+    }
+    function btForm(D, o) {
+      var kv = o.kv || {}, d0 = o.d || (today < S.den ? today : S.den), ca0 = o.ca || S.ca[S.ca.length - 2] || S.ca[0], cap = kv.cap || 'STARTERS A', co = D.lop.map(function (l) { return l.lich; }).concat(S.o.map(function (c) { return lcParse(c.t).ten; }));
+      var ten = el('p', { class: 'bt-ten', 'aria-live': 'polite' }), T, gv = gvSelBox(kv.gv), ph = inp(kv.p != null ? kv.p : o.p, 'VD: F3', { list: 'lc-ph' }), d = el('input', { type: 'date', value: kv.d || (d0 < today ? today : d0), min: today, max: S.den }), ca = sel(S.ca.map(function (c) { return [c.r0, c.gio]; }), kv.ca != null ? kv.ca : ca0.r0), w = {}, err = el('p', { class: 'lc-err', role: 'alert' });
+      var ck = el('div', { class: 'lc-ck' }, WD7.map(function (k) { var i = el('input', { type: 'checkbox' }); i.checked = kv.w ? !!kv.w[k] : k === dow(d0); w[k] = i; return el('label', {}, [i, TH[k]]); }));
+      var be = PKBoTro.chon({ D: D, cap: cap, giu: kv.be }), nh = PKBoTro.nhac(kv.nhac || 'ket'), ns = D.role === 'admin' ? null : sel([['', 'Chọn tên…']].concat(D.vp.map(function (v) { return [v.ten.trim(), PKVP.full(v.ten.trim())]; }).filter(function (v) { return v[0]; })), kv.ns || '');
+      var CB = PKBoTro.CAP.map(function (x) { return el('button', { type: 'button', onclick: function () { cap = x[0]; be.capMoi(cap); veTen(); } }, [x[1]]); });
+      function veTen() { T = PKBoTro.ten(cap, co); ten.textContent = T.ten; CB.forEach(function (b, i) { b.setAttribute('aria-pressed', String(PKBoTro.CAP[i][0] === cap)); }); } veTen();
+      function save() {
+        var st = d.value, C = S.ca.filter(function (c) { return c.r0 === +ca.value; })[0], W2 = WD7.filter(function (k) { return w[k].checked; }), B = be.val(), cg = gvSetting(D, gv.value);
+        var fail = !gv.value ? 'Chọn cô dạy.' : !cg ? 'Chưa thấy ' + gvShow(gv.value) + ' trong SETTING, cần thêm tên cô vào cột giáo viên trước.' : !st || st < today || st > S.den ? 'Ngày bắt đầu cần nằm từ hôm nay đến ' + dm(S.den) + '.' : !W2.length ? 'Chọn ít nhất một ngày học trong tuần.' : !B.length ? 'Chọn ít nhất một bé.' : ns && !ns.value ? 'Chọn tên người sửa.' : '';
+        if (fail) { err.textContent = fail; return; }
+        var ds = []; for (var x = st; x <= S.den; x = lcAdd(x, 1)) if (W2.indexOf(dow(x)) >= 0) ds.push(x);
+        if (!ds.length) { err.textContent = 'Không có ngày học nào từ ' + dm(st) + ' đến ' + dm(S.den) + '.'; return; }
+        var at = {}; S.o.forEach(function (c) { at[id(c)] = c; });
+        var r = -1; for (var i = C.r0; i <= C.r1 && r < 0; i++) if (ds.every(function (x) { return !at[x + '|' + i] || !at[x + '|' + i].t.trim(); })) r = i;
+        if (r < 0) { err.textContent = 'Ca này đã kín chỗ vào các ngày đó. Chọn ca hoặc ngày khác.'; return; }
+        var t = T.ten + ' [1]\n' + lcUp_(gv.value), pp = lcUp_(ph.value), first = true, out = ds.map(function (x) {
+          var c = at[x + '|' + r] || { t: '', p: '' }, off = S.nghi[x] != null; if (!off) { if (!first) t = lcBump(t, []); first = false; }
+          return { d: x, r: r, cu: c.t, moi: off ? lcOff(first ? t : lcBump(t, []), S.nghi[x]) : t, p: c.p, p2: pp || c.p };
+        });
+        var keep = { cap: cap, gv: gv.value, p: ph.value, d: st, ca: C.r0, w: {}, be: be.F, nhac: nh.v, ns: ns && ns.value }; WD7.forEach(function (k) { keep.w[k] = w[k].checked; });
+        var tong = B.reduce(function (s, b) { return s + (+b.t || (+b.n || 0) * (+b.gia || 0)); }, 0), chua = B.filter(function (b) { return b.t === '' && b.n === ''; }).length;
+        confirm('Thêm lớp ' + T.ten, out, function () { btForm(D, { d: o.d, ca: o.ca, kv: keep }); }, { bt: { cap: T.cap, so: T.so, cogiao: cg, ngay: ds[0], nhac: nh.v, be: B }, ns: ns ? ns.value : undefined, nsTen: ns ? PKVP.full(ns.value) : undefined,
+          note: [B.length + ' bé, vẫn giữ lớp chính: ' + B.map(function (b) { var m = b.ten.match(/\(([^)]+)\)/); return m ? m[1] : b.ten; }).join(', '), 'Học phí: ' + tong.toLocaleString('vi-VN') + ' đ' + (chua ? ' · ' + chua + ' bé chưa tính' : ''), 'Nhắc học phí: ' + (nh.v === 'ket' ? 'sau khi lớp kết' : 'nhắc ngay')],
+          xong: function () { TT = null; dispatchEvent(new Event('pk-lop-moi')); } });
+      }
+      open([el('h2', {}, ['Thêm lớp bổ trợ']), tabThem(2, o), list('lc-ph', phong()), el('b', { class: 'bt-h' }, ['Cấp độ']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Cấp độ' }, CB), ten,
+        el('div', { class: 'lc-f' }, [fld('Cô dạy', gv, 'w3'), fld('Phòng', ph, 'w3'), fld('Ngày bắt đầu', d, 'w3'), fld('Ca học', ca, 'w3')]), el('b', {}, ['Ngày học trong tuần']), ck, be.e,
+        el('b', { class: 'bt-h' }, ['Nhắc học phí']), nh.e, ns ? el('div', { class: 'lc-f' }, [fld('Người sửa (bắt buộc)', ns, 'w6')]) : null, err, el('div', { class: 'lc-a' }, [btn('Xem trước', save, 'on'), btn('Huỷ', close)])]);
+    }
+    function editBt(c, q, ca, kv) {
+      kv = kv || {}; var gv = gvSelBox(kv.gv || q.gv), ph = inp(kv.p != null ? kv.p : c.p.trim(), 'VD: F3', { list: 'lc-ph' }), one = el('input', { type: 'radio', name: 'lcb' }), all = el('input', { type: 'radio', name: 'lcb' }), err = el('p', { class: 'lc-err', role: 'alert' }); one.checked = !kv.sau; all.checked = !!kv.sau;
+      var back = function () { editBt(c, q, ca, { gv: gv.value, p: ph.value, sau: all.checked }); };
+      function cac() { return all.checked ? S.o.filter(function (x) { return x.d >= c.d && lcParse(x.t).ten === q.ten; }) : [c]; }
+      function save() {
+        if (!gv.value) { err.textContent = 'Chọn cô dạy.'; return; } var p2 = lcUp_(ph.value), doi = !same(gv.value, q.gv);
+        confirm('Sửa ' + q.ten + (all.checked ? ' từ ' : ' ') + dm(c.d), cac().map(function (x) { var y = lcParse(x.t); return { d: x.d, r: x.r, cu: x.t, moi: doi && !y.off ? y.one + '\n' + lcUp_(gv.value) : x.t, p: x.p, p2: p2 !== c.p.trim() && x.p.trim() === c.p.trim() ? p2 : x.p }; }).filter(function (x) { return x.moi !== x.cu || x.p2 !== x.p; }), back, { qua: true });
+      }
+      function off() { var m = {}; m[id(c)] = 'nghỉ'; confirm('OFF ' + q.ten + ' ' + dm(c.d), lcShift(S.o, m), back); }
+      function xoa() { confirm('Xoá ' + q.ten + (all.checked ? ' từ ' : ' ') + dm(c.d), cac().map(function (x) { return { d: x.d, r: x.r, cu: x.t, moi: '', p: x.p, p2: x.p }; }), back, { qua: true, kt: 1 }); }
+      open([el('h2', {}, [q.ten + ' · buổi ' + q.n]), el('p', {}, [thu(c.d) + ' · ca ' + ca.gio]), list('lc-ph', phong()), el('div', { class: 'lc-f' }, [fld('Cô dạy', gv, 'w3'), fld('Phòng', ph, 'w3')]),
+        el('div', { class: 'lc-ck' }, [el('label', {}, [one, 'Chỉ buổi này']), el('label', {}, [all, 'Từ buổi này về sau'])]), el('p', { class: 'lc-note' }, ['Lớp học xong: chọn Từ buổi này về sau rồi bấm Xoá, sau đó Kết khoá ở mục Danh sách lớp. Học phí và danh sách bé cũng sửa ở đó.']), err,
+        el('div', { class: 'lc-a' }, [btn('Lưu', save, 'on'), btn('🚫 OFF', off, 'red'), btn('Xoá', xoa, 'red'), btn('Đóng', close)])]);
     }
 
     /* ---------- thêm lớp ---------- */
@@ -468,7 +529,7 @@
         var keep = { hs: F.hs.value, ten: F.ten.value, n: F.n.value, cd: F.cd.value, gv: F.gv.value, p: F.p.value, d: st, ca: ca.r0, w: {} }; WD7.forEach(function (k) { keep.w[k] = w[k].checked; });
         confirm('Thêm lớp ' + v.ten, out, function () { addClass({ kv: keep }); }, { qua: true });
       }
-      open([el('h2', {}, ['Thêm lớp mới']), tabThem(false, o), el('p', {}, ['Nhập theo chữ mờ trong ô. Web tự đánh số buổi và chủ đề cho các tuần sau.']), list('lc-ph', phong()), list('lc-cap', ['TINYKIDS A', 'SMARTKIDS A', 'SUPERKIDS A', 'PRE STARTERS A', 'STARTERS A', 'GRF STARTERS A', 'MOVERS A', 'GRF MOVERS A', 'FLYERS A', 'GRF FLYERS A', 'KET A', 'PET A']),
+      open([el('h2', {}, ['Thêm lớp mới']), tabThem(0, o), el('p', {}, ['Nhập theo chữ mờ trong ô. Web tự đánh số buổi và chủ đề cho các tuần sau.']), list('lc-ph', phong()), list('lc-cap', ['TINYKIDS A', 'SMARTKIDS A', 'SUPERKIDS A', 'PRE STARTERS A', 'STARTERS A', 'GRF STARTERS A', 'MOVERS A', 'GRF MOVERS A', 'FLYERS A', 'GRF FLYERS A', 'KET A', 'PET A']),
         el('div', { class: 'lc-f' }, [fld('Sĩ số', F.hs), fld('Mã lớp', F.ten), fld('Bắt đầu từ buổi', F.n), fld('Chủ đề', F.cd), fld('Cô dạy', F.gv), fld('Phòng', F.p), fld('Ngày bắt đầu', F.d, 'w3'), fld('Ca học', F.ca, 'w3')]),
         el('b', {}, ['Ngày học trong tuần']), el('div', { class: 'lc-ck' }, ck), see, err, el('div', { class: 'lc-a' }, [btn('Xem trước', save, 'on'), btn('Huỷ', close)])]);
     }

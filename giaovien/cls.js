@@ -17,6 +17,7 @@
   var END = { 'KET B5': 29, 'KET B9': 28 };
   function total(c) {
     var e = END[String(c.lop).toUpperCase().trim()]; if (e) return e;
+    if (/BỔ TRỢ/i.test(c.lop)) return 0;   /* lớp bổ trợ: không có số buổi cố định, không có buổi test */
     if (old(c)) return 24;
     var l = String(c.level || c.lop).toUpperCase();
     return /STARTERS|KIDS/.test(l) ? 24 : /MOVERS|FLYERS|KET|PET/.test(l) ? 30 : 0;

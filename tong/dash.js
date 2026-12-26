@@ -222,6 +222,7 @@
     PKPnx(EP, u, p); home.append(F.el, tiles, tiles2, PKMT.hop(), el('div', { class: 'pd-hrow' }, [h1]), box1, h3, box3);
 
     function bar(c) {
+      if (PKBoTro.la(c.lop)) return el('div', { class: 'pd-bar' }, [el('small', {}, ['Bổ trợ · buổi ' + (c.buoi || 0)])]);
       var total = (window.PKC && PKC.total(c)) || 24, pct = Math.min(100, Math.round(100 * (c.buoi || 0) / total));
       return el('div', { class: 'pd-bar' }, [el('i', {}, [el('b', { style: 'width:' + pct + '%;background:' + colOf(c.gv) })]), el('small', {}, ['Buổi ' + (c.buoi || 0) + '/' + total])]);
     }
