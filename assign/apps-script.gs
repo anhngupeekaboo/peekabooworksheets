@@ -1002,6 +1002,73 @@ function assign_(d) {
     return { ok: true, extra: extra, n: kids.length, added: add.length, again: again };
   } finally { lock.releaseLock(); }
 }
+/* 💡 nhắc trước khi giao (assign/teach.js: PKTeach.nhac): bài trong d.items (link) từng bé đã làm chưa, được bao nhiêu %.
+   d.lop hoặc d.ot (nhóm ôn thi), d.extra [tên tự nhập…]. Chỉ để nhắc, không chặn giao bài.
+   Trả về be [{ i, n, k }] và kq[bài] = { i: [% lần 1, % cao nhất, số phần đã nộp, lần nộp gần nhất, ngày giao mà chưa làm] }; bài không chấm điểm: % = null */
+function bkKhop_(done, giao) {
+  if (urlIn_(done, giao)) return true;
+  /* cả đề và từng part của cùng một đề: /t/r3/full/rw và /t/r3/p/r2 */
+  var a = urlKey_(done).match(/^(.*#\/t\/[^\/]+)\/(p|full)\/([a-z0-9-]+)/), b = urlKey_(giao).match(/^(.*#\/t\/[^\/]+)\/(p|full)\/([a-z0-9-]+)/);
+  if (!a || !b || a[1] !== b[1] || a[2] === b[2]) return false;
+  var de = a[2] === 'full' ? a[3] : b[3], part = a[2] === 'full' ? b[3] : a[3];
+  return part.indexOf(de) === 0 || de === 'rw' && /^[rw]/.test(part);
+}
+function baiKq_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), all = OFFICE_ACC.indexOf(gv) >= 0, k = fbKey_(d.lop || ''), be = [], goc = function (t) { return fbKey_(t).replace(/^GRF/, ''); };
+  if (d.ot) {
+    var g = otNhom_().filter(function (x) { return x.id === String(d.ot); })[0], c = g && otCua_(g, gv);
+    if (!c || !(c.ql || c.ht)) return { ok: false, error: 'Tài khoản này không xem được nhóm ôn thi này.' };
+    be = g.be.map(function (b) { return { i: b.n + '|' + b.k, n: b.n, k: b.k, ten: vnKey_(b.n), nick: vnKey_(b.k), lop: goc(b.lop) }; });
+  } else {
+    var L = classList_().classes.filter(function (x) { return fbKey_(x.lop) === k; });
+    if (!all && L.length && !L.some(function (x) { return x.gv === gv; })) return { ok: false, error: 'Lớp này không phải lớp của cô.' };
+    if (L.length || all) be = rosterOf_(d.lop || '').map(function (x) { return { i: x[1] + '|' + x[2], n: x[1], k: x[2], ten: vnKey_(x[0]), nick: vnKey_(x[2]), lop: goc(d.lop) }; });
+    (Array.isArray(d.extra) ? d.extra : []).slice(0, 60).forEach(function (n) { n = clean_(n, 60); if (n) be.push({ i: n + '|', n: n, k: '', ten: vnKey_(n), nick: '', lop: goc(d.lop), go: 1 }); });
+  }
+  var bai = (Array.isArray(d.items) ? d.items : []).slice(0, 80).map(function (u) { return clean_(u, 500); }), kq = bai.map(function () { return {}; }), tam = {};
+  var ra = function () { return { ok: true, be: be.map(function (b) { return { i: b.i, n: b.n, k: b.k }; }), kq: kq }; };
+  if (!be.length || !bai.some(function (u) { return u.indexOf(SITE_URL) === 0; })) return ra();
+  /* tên bé trên một dòng → bé trong danh sách. Đủ họ tên: nhận cả khi bé làm bài lúc còn học lớp khác; tên ngắn: chỉ nhận trong lớp và chỉ khi khớp đúng 1 bé */
+  var nho = {}, aiLam = function (ten, nick, lop) {
+    var id = ten + '|' + nick + '|' + lop; if (id in nho) return nho[id];
+    var n = vnKey_(ten), h = vnKey_(nick), l = goc(lop), hit = be.filter(function (b) { return b.ten === n && (b.lop === l || !b.go && n.split(' ').length > 2 && (!h || !b.nick || h === b.nick)); });
+    if (!hit.length) hit = be.filter(function (b) {
+      if (b.lop !== l) return false; if (b.go) { var w = (n + ' ' + h).split(' '); return b.ten.split(' ').every(function (x) { return w.indexOf(x) >= 0; }); }
+      return n.indexOf(' ') < 0 ? n === b.nick || n === vnKey_(givenOf_(b.ten)) : h && h === b.nick && n.split(' ').pop() === b.ten.split(' ').pop();
+    });
+    return nho[id] = hit.length === 1 ? hit[0].i : '';
+  };
+  var khop = {}, baiNao = function (u) { u = String(u); if (!(u in khop)) khop[u] = bai.map(function (b, i) { return bkKhop_(u, b) ? i : -1; }).filter(function (i) { return i >= 0; }); return khop[u]; };
+  var ghi = function (r) {   /* r = { u, sec, i: bé, f, l, t, at }; r.bo: bài đã có dòng kết quả thì thôi */
+    baiNao(r.u).forEach(function (j) {
+      if (r.bo && r.bo[j + '|' + r.i]) return;
+      var x = tam[j + '|' + r.i] = tam[j + '|' + r.i] || { p: {}, at: 0 }, ex = r.u.replace(/[?#].*$/, '') + '|' + (r.u.match(/#.*$/) || [''])[0] + '|' + (/\/bai-\d+\//.test(r.u) ? '' : r.sec.replace(/ · (Lần|Sửa) .*$/, '')), q = x.p[ex];
+      x.at = Math.max(x.at, r.at); if (!q) q = x.p[ex] = { f: null, b: 0, t: 0 };
+      if (r.t > 0 && r.l !== '') { if (q.f == null) { q.f = (r.f === '' ? +r.l : +r.f) / r.t; q.t = r.t; } q.b = Math.max(q.b, +r.f / r.t, +r.l / r.t); }
+    });
+  };
+  var thi = bai.some(isExam_), rows = bai.every(isExam_) ? [] : weekRows_().filter(function (r) { return !isExam_(r[C.url]); }), giao = [], ss = thi ? examBook_(false) : null;
+  if (ss) { rows = rows.concat(weekRows_(ss)); giao = giaoRows_(ss.getSheetByName(GIAO_TAB)); }
+  var moc = function (x) { return x instanceof Date ? +x : 0; };
+  rows.forEach(function (r) {
+    if (/^Đã làm 0\//.test(r[C.sec]) || !baiNao(r[C.url]).length) return;
+    var i = aiLam(r[C.name], r[C.nick], r[C.cls]); if (i) ghi({ u: String(r[C.url]), sec: String(r[C.sec]), i: i, f: r[C.first], l: r[C.last], t: +r[C.total], at: moc(r[C.date]) });
+  });
+  /* tab Bài đã giao: giữ cả bài cũ hơn 20 tuần, và bài đã giao mà bé chưa làm */
+  var cho = {}, cu = {}; Object.keys(tam).forEach(function (x) { cu[x] = 1; });
+  giao.forEach(function (r) {
+    var js = baiNao(r[G.url]); if (!js.length) return; var i = aiLam(r[G.name], r[G.nick], r[G.cls]); if (!i) return;
+    if (!r[G.done]) js.forEach(function (j) { if (urlKey_(r[G.url]) === urlKey_(bai[j])) cho[j + '|' + i] = moc(r[G.at]); });
+    else ghi({ bo: cu, u: String(r[G.url]), sec: '', i: i, f: r[G.first], l: r[G.last], t: +r[G.total], at: moc(r[G.done]) });
+  });
+  Object.keys(tam).concat(Object.keys(cho)).forEach(function (x) {
+    var a = x.indexOf('|'), j = +x.slice(0, a), i = x.slice(a + 1), o = tam[x], f = 0, b = 0, t = 0, n = 0;
+    if (o) Object.keys(o.p).forEach(function (e) { var q = o.p[e]; n++; if (q.t) { f += q.f * q.t; b += q.b * q.t; t += q.t; } });
+    kq[j][i] = [t ? Math.floor(100 * f / t + 1e-6) : null, t ? Math.floor(100 * b / t + 1e-6) : null, n, o ? o.at : 0, cho[x] || 0];
+  });
+  return ra();
+}
 /* học sinh nộp bài: đổi dòng đã giao sang "Đã làm" + điểm (gọi trong khoá của doPost) */
 function giaoDone_(ss, row) {
   var sh = ss.getSheetByName(GIAO_TAB); if (!sh) return;
@@ -1601,6 +1668,7 @@ function doPost(e) {
   if (d.type === 'pnx_xin') return json_(pnxXin_(d));
   if (d.type === 'pnx_duyet') return json_(pnxDuyet_(d));
   if (d.type === 'assign') return json_(d.ot ? otGiao_(d) : assign_(d));
+  if (d.type === 'bai_kq') return json_(baiKq_(d));
   if (d.type === 'ot') return json_(ot_(d));
   if (d.type === 'ot_luu') return json_(otLuu_(d));
   if (d.type === 'ot_xoa') return json_(otXoa_(d));
