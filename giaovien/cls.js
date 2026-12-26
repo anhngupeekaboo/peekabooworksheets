@@ -245,17 +245,15 @@
     }
     box.append(row); if (cam) box.append(cam);
   }
-  /* tuần của khoá: mỗi tuần 2 buổi, nên Day 1-2 = Week 1, Day 3 = Week 2, Day 4-5 = Week 2 – 3.
-     Tên khoá lấy theo link bài (k): "kids/movers-a/day1-2" → MOVERS A, "grf-ket-a1-day1-2" → GRF KET A1. Bài không có số Day: null */
+  /* tuần của khoá: mỗi tuần 2 buổi, nên Day 1-2 = Week 1, Day 3 = Week 2, Day 4-5 = Week 2 – 3. Bài không có số Day: '' */
   function weekOf(x) {
-    var n = String(x.t).match(/^Day (\d+)(?:-(\d+))?$/i); if (!n) return null;
+    var n = String(x.t).match(/^Day (\d+)(?:-(\d+))?$/i); if (!n) return '';
     var w = function (d) { return Math.ceil(d / 2); }, a = w(+n[1]), b = w(+(n[2] || n[1]));
-    var m = String(x.k).match(/(?:^|\/)(grf-)?(tinykids|smartkids|superkids|pre-starters|starters|movers|flyers|ket|pet)(?:-compact)?[-\/]([a-d])(\d?)(?=-|\/)/);
-    return { w: 'Week ' + a + (b > a ? ' – ' + b : ''), c: m ? ((m[1] || '') + m[2] + ' ' + m[3] + (m[1] && m[2] === 'ket' ? m[4] : '')).replace(/-/g, ' ').toUpperCase() : '' };
+    return 'Week ' + a + (b > a ? ' – ' + b : '');
   }
   function dayHead(x) {
     var w = weekOf(x);
-    return el('th', { scope: 'col' }, w ? [el('small', { class: 'wk' }, [w.w]), x.t].concat(w.c ? [el('small', { class: 'wc' }, [w.c])] : []) : [x.t]);
+    return el('th', { scope: 'col' }, w ? [el('small', { class: 'wk' }, [w]), x.t] : [x.t]);
   }
   /* ---------- 🔁 link làm lại cho bé dưới 70% (bấm vào ô điểm) ----------
      Link là link giao bài thường (?b=): bé làm lại thì điểm tự cập nhật vào bảng, giữ lần cao nhất. */
@@ -340,7 +338,7 @@
       return el('tr', {}, [el('th', { class: 'n', scope: 'row', title: s[0] }, [nick(s), el('small', {}, [s[1] ? s[0] : ''])])].concat(r.d.map(function (x) {
         var v = x.m[i], k = mark(v, x.k);
         var td = el('td', { class: col(v ? v[1] : null), title: k.w }, [k.f ? el('small', {}, [k.f + ' → ']) : '', v ? ten(v[1]) : '–', k.p ? el('em', {}, [k.p + ' exercises']) : '']), dir = v && v[1] < LAI && dayDir(x.k);
-        return dir ? oLai(td, c, s, { ten: x.t, sub: (weekOf(x) || {}).w, p: v[1], dir: dir }) : td;
+        return dir ? oLai(td, c, s, { ten: x.t, sub: weekOf(x), p: v[1], dir: dir }) : td;
       }), [el('td', { class: col(a) + ' av' }, [a == null ? '–' : ten(a)])]));
     });
     var ca = avgOf(all), tot = PKC.total(c);
@@ -397,7 +395,7 @@
       '.kq1 .sub{color:#5B5F80;font-weight:700;margin:0 0 12px}.kq1s{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}.kq1s>div{background:#F4F6FF;border-radius:16px;padding:10px 14px}.kq1s b{display:block;font:800 26px "Baloo 2",Nunito,sans-serif;color:#33479C}.kq1s small{font-weight:700;color:#5B5F80;font-size:13px}' +
       '.kq1 table{border-collapse:separate;border-spacing:4px}.kq1 td{border-radius:10px;font-weight:800;text-align:center;padding:7px 8px}.kq1 td.kg{background:#CDEBD9;color:#12512F}.kq1 td.ky{background:#FFE88A;color:#4A3A00}.kq1 td.kr{background:#FBD0CC;color:#8A1B12}.kq1 td.kn{background:#fff;color:#9a9db3;box-shadow:inset 0 0 0 2px #D5D7E2}.kq1 td small,.kq1 td em{display:block;font-size:11px;font-weight:700;font-style:normal;opacity:.8}' +
       '.kq1l{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;color:#5B5F80;font-weight:700;font-size:14px}.kq1l i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-3px}.kq1l .kg{background:#CDEBD9}.kq1l .ky{background:#FFE88A}.kq1l .kr{background:#FBD0CC}.kq1l .kn{background:#fff;box-shadow:inset 0 0 0 2px #D5D7E2}@media(max-width:700px){.kq1s{grid-template-columns:1fr 1fr}}' +
-      '.kq1 th small.wk{display:block;width:max-content;margin:0 auto 3px;background:#33479C;color:#fff;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:800;white-space:nowrap}.kq1 th small.wc{display:block;font-size:11px;font-weight:700;color:#5B5F80;white-space:nowrap}' +
+      '.kq1 th small.wk{display:block;width:max-content;margin:0 auto 3px;background:#33479C;color:#fff;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:800;white-space:nowrap}' +
       '.kq1 td.lai-o{cursor:pointer}.lai-b{display:block;margin:4px auto 0;font:800 12.5px/1 Nunito,sans-serif;white-space:nowrap;background:#fff;color:#33479C;border:2px solid #33479C;border-radius:99px;padding:5px 9px;cursor:pointer}.lai-o:hover .lai-b{background:#33479C;color:#fff}.lai-b:focus-visible{outline:3px solid #F5931E;outline-offset:2px}' +
       '.lai .cta .btn.white{border:2px solid #33479C;box-shadow:none}.lai .sub{color:#5B5F80;font-weight:700;margin:0 0 10px}.lai ul{list-style:none;margin:0 0 12px;padding:0}.lai li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ECEBF3;font-weight:700}.lai li b{color:#A3121F}.lai .msg{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#FFFBE8;border:2px dashed #FFD36B;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0 0 12px}' +
       '.cc:has(.res){cursor:pointer}.cc:has(.res.has-kq) h3:hover{text-decoration:underline}' +
