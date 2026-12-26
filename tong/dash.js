@@ -239,12 +239,14 @@
       day.forEach(function (c) { var g = gioOf(c, wd) || '—'; (ca[g] = ca[g] || []).push(c); });
       box1.textContent = '';
       pds.forEach(function (s) { ca[s.gio] = ca[s.gio] || []; });
+      var ecs = PKClub.ngay(ds, F), ecG = function (x) { return x.tu + ' - ' + x.den; };   /* English Club: hiện ô, không tính vào số lớp */
+      ecs.forEach(function (x) { ca[ecG(x)] = ca[ecG(x)] || []; });
       var keys = Object.keys(ca).sort();
       if (!keys.length) box1.append(el('div', { class: 'pd-box' }, [el('p', { class: 'pd-m' }, ['Không có lớp' + (F.text() || ' nào') + ' trong ngày này.'])]));
       keys.forEach(function (g) {
         var cs = ca[g].sort(function (a, b) { return (a.gv || '').localeCompare(b.gv || '') || a.lop.localeCompare(b.lop); }), n = cs.reduce(function (s, c) { return s + (+c.hs || 0); }, 0);
-        box1.append(el('h3', { class: 'pd-cah' }, ['🕔 ' + (g === '—' ? 'Chưa rõ giờ' : 'Ca ' + g) + ' · ' + (cs.length ? cs.length + ' lớp' : 'Phụ đạo') + (n ? ' · ' + n + ' học sinh' : '')]),
-          el('div', { class: 'cls pd-mcs' }, cs.map(card).concat(pds.filter(function (s) { return s.gio === g; }).map(pdTile))));
+        box1.append(el('h3', { class: 'pd-cah' }, ['🕔 ' + (g === '—' ? 'Chưa rõ giờ' : 'Ca ' + g) + ' · ' + (cs.length ? cs.length + ' lớp' : pds.some(function (s) { return s.gio === g; }) ? 'Phụ đạo' : 'English Club') + (n ? ' · ' + n + ' học sinh' : '')]),
+          el('div', { class: 'cls pd-mcs' }, cs.map(card).concat(pds.filter(function (s) { return s.gio === g; }).map(pdTile), ecs.filter(function (x) { return ecG(x) === g; }).map(PKClub.o))));
       });
       todayL = day;
       paintAll();
@@ -313,7 +315,7 @@
       }
       T.vang.querySelector('small').textContent = 'Bé vắng ' + (isT ? 'hôm nay' : 'ngày ' + (+d.slice(8)) + '/' + (+d.slice(5, 7)));
     }
-    paint();
+    paint(); PKClub.theo(paint);
     return { frame: frame, open: open };
   };
 })();
