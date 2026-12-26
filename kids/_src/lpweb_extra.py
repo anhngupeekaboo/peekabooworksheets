@@ -263,10 +263,12 @@ def page(slug, name, D, VV):
             '</table></div></main>' + foot)
     if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
         out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
-    return books.put(top_media(out, slug, VV), slug)
+    return books.put(extra_questions(top_media(out, slug, VV), slug), slug)
 
 
 TOPCSS = '.pv{display:flex;flex-wrap:wrap;gap:14px;background:#FFFBEA}.pv>div{flex:1 1 230px;max-width:340px}.pv img{width:100%;height:auto;display:block;border:2px solid #FFDF5A;border-radius:10px;margin:0 0 4px}.pv b{display:block;color:#33479C}'
+PHU = '/mnt/project-files/grf-starters/cau-hoi-phu/cau-hoi-phu.json'  # câu hỏi phụ Part 4 kèm câu trả lời mẫu: {"A1": [[hỏi, đáp], ...]}; không để trong repo công khai
+PHUCSS = '.pv>div.cp{max-width:none;flex:2 1 300px}.cp ol{margin:4px 0 0;padding-left:20px}.cp li{margin:0 0 6px}.cp i{display:block;font-style:normal;color:#1F7A45}.pv>div>.cp{margin-top:10px}@media(max-width:700px){.pv{flex-direction:column}.pv>div,.pv>div.cp{flex:none;width:290px}}'
 
 
 def top_media(out, slug, VV):
@@ -284,6 +286,18 @@ def top_media(out, slug, VV):
         out, c = re.subn(rf'(<td class=h2 colspan=4 id="{u.lower()}">.*?</tr>)', lambda m: m[1] + f'<tr><td colspan=4><div class=pv>{box}</div></td></tr>', out, count=1)
         if not c: raise SystemExit(f'{slug}: không thấy tiêu đề phần {u}')
     return out.replace('</style>', TOPCSS + '</style>', 1)
+
+
+def extra_questions(out, slug):
+    """GRF Starters: câu hỏi phụ (Part 4) và câu trả lời mẫu, cạnh poster nếu phần có 1 chủ đề, dưới từng poster nếu có 3 chủ đề"""
+    if not slug.startswith('grf-starters-') or 'class=cp' in out: return out
+    Q = {k: v for k, v in json.load(open(PHU, encoding='utf-8')).items() if k.startswith(slug[-1].upper())}
+    for k, qa in Q.items():
+        box = '<div class=cp><b>❓ Câu hỏi phụ · Part 4</b><ol>' + ''.join(f'<li>{E(q)}<i>{E(a)}</i></li>' for q, a in qa) + '</ol></div>'
+        end = box + '</div>' if '.' in k else '</div>' + box
+        out, c = re.subn(rf'(<b>{re.escape(k)} · (?:(?!</div>).)*)</div>', lambda m: m[1] + end, out, count=1)
+        if not c: raise SystemExit(f'{slug}: không thấy poster {k}')
+    return out.replace('</style>', PHUCSS + '</style>', 1)
 
 
 def level_days(slug, pre):
