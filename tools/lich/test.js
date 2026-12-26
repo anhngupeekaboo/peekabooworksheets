@@ -576,7 +576,7 @@ function otN(o) { return Object.assign({ cap: 'FLYERS', gv: 'Ms. Trâm', p: 'F3'
 ok('ôn thi: chỉ Dashboard, Văn phòng tạo được; thiếu hoặc sai thì báo, không ghi', function () {
   var y = otFile(), S = y.g.SpreadsheetApp.openById(y.g.SECRET_ID), q = function (o, u) { return y.post(Object.assign({ type: 'ot_luu', nhom: otN(o) }, U, u)); };
   assert.match(q({}, TRAM).error, /Chỉ Dashboard/); assert(!q({}, { pw: 'sai' }).ok); assert(!y.post({ type: 'ot', gv: 'Ms. Lan', pw: 'sai' }).ok);
-  [[{ cap: 'IELTS' }, /cấp độ/], [{ gv: 'Ms. Lạ' }, /hỗ trợ/], [{ thu: [] }, /ngày học/], [{ gio: 'x' }, /ca học/], [{ thi: '' }, /ngày thi/], [{ thi: '2026-12-22' }, /sau ngày bắt đầu/], [{ thi: '2027-02-30' }, /ngày thi/], [{ be: [] }, /một bé/], [{ be: [{ n: 'Ai Đó', k: '', lop: 'FLYERS A41' }] }, /Không tìm thấy/], [{ kn: [{ d: '2026-12-01' }] }, /kĩ năng/]].forEach(function (c) { assert.match(q(c[0]).error, c[1]); });
+  [[{ cap: 'IELTS' }, /cấp độ/], [{ gv: 'Ms. Lạ' }, /hỗ trợ/], [{ gio: 'x' }, /ca học/], [{ thi: '' }, /ngày thi/], [{ thi: '2026-12-22' }, /sau ngày bắt đầu/], [{ thi: '2027-02-30' }, /ngày thi/], [{ be: [] }, /một bé/], [{ be: [{ n: 'Ai Đó', k: '', lop: 'FLYERS A41' }] }, /Không tìm thấy/], [{ kn: [{ d: '2026-12-01' }] }, /kĩ năng/]].forEach(function (c) { assert.match(q(c[0]).error, c[1]); });
   assert(!y.g.ddRows_(S.getSheetByName('🎓 Ôn thi Cambridge'), y.g.OT_HEAD).length); assert.deepEqual(call(y, { type: 'ot' }).nhom, []);
 });
 ok('ôn thi: ai thấy bé nào, ngày thi và timeline lên lịch ghi chú, tắt nhắc riêng từng người, lịch dạy giữ nguyên', function () {
@@ -593,6 +593,11 @@ ok('ôn thi: ai thấy bé nào, ngày thi và timeline lên lịch ghi chú, t�
   r = call(y, { type: 'ot_luu', id: id, nhom: otN({ thi: '2027-02-14', t2: '', kn: [], be: otN().be.slice(0, 1) }) }); assert(r.ok, r.error); assert.equal(r.nhom.length, 1); assert.equal(nt(LANG).filter(function (x) { return x.t === 'Thi Flyers: Tom'; })[0].off.length, 0);
   assert.match(y.post(Object.assign({ type: 'ot_xoa', id: id }, TRAM)).error, /Chỉ Dashboard/); assert.equal(call(y, { type: 'ot_xoa', id: id }).nhom.length, 0); assert.equal(nt(U).length, 0); assert.match(call(y, { type: 'ot_luu', id: id, nhom: otN() }).error, /không còn nữa/);
 });
+ok('ôn thi: chưa xếp lịch, chưa chọn cô vẫn lưu được, ngày thi vẫn lên lịch ghi chú', function () {
+  var y = otFile(), r = call(y, { type: 'ot_luu', nhom: otN({ gv: '', thu: [], gio: '', t1: '', t2: '', kn: [], be: otN().be.slice(0, 1) }) }), nt = function (u) { return y.post(Object.assign({ type: 'nt', ot: 1 }, u)).items.filter(function (e) { return e.c === 'ot'; }).map(function (x) { return x.d + ' ' + x.t; }); };
+  assert(r.ok, r.error); assert.deepEqual([r.nhom[0].gv, r.nhom[0].gio, r.nhom[0].thu.length], ['', '', 0]); assert.deepEqual(nt(U), ['2027-01-30 Dặn dò ba mẹ, mai thi Flyers: Tom', '2027-01-31 Thi Flyers: Tom']); assert.equal(nt(LANG).length, 2); assert.equal(nt(TRAM).length, 0);
+  r = call(y, { type: 'ot_luu', id: r.id, nhom: otN({ gv: '', be: otN().be.slice(0, 1) }) }); assert(r.ok, r.error); assert(nt(U).some(function (t) { return /Bắt đầu ôn/.test(t); }));
+});
 ok('ôn thi: cô hỗ trợ giao bài, bé nộp thì hiện ở nhóm, cô chủ nhiệm được báo, chỉ thấy bé lớp mình', function () {
   var y = otFile(), P = y.g.SITE_URL + 'cambridge/flyers/#/t/p1/p/L1', be = otN().be.slice(1).map(function (b) { return Object.assign({}, b, { thi: '' }); }); be[1] = { n: 'Trần Bảo An', k: 'Tom', lop: 'MOVERS B50' };
   var id = call(y, { type: 'ot_luu', nhom: otN({ be: be }) }).id, giao = function (u, o) { return y.post(Object.assign({ type: 'assign', ot: id, items: [{ t: 'Flyers · Practice 1 · Listening Part 1', u: P }], due: '2026-12-28' }, u, o)); };
@@ -606,6 +611,22 @@ ok('ôn thi: cô hỗ trợ giao bài, bé nộp thì hiện ở nhóm, cô ch�
   assert.deepEqual(bao(LANG), ['FLYERS A41|Ms. Trâm|Leo 4/5']); assert.deepEqual(bao(TRANG), ['MOVERS B50|Ms. Trâm|Tom']); assert.equal(bao(TRAM).length, 2); assert.equal(bao(U).length, 2);
   /* đổi tên bé: nhóm và kết quả đi theo tên mới */
   r = call(y, { type: 'hs_edit', ten: 'LÊ MINH (Leo)', lop: LB, row: 4, moi: { ten: 'Lê Minh Khôi', nick: 'Leo' } }); assert(r.ok && !r.note, r.error || r.note); k = call(y, { type: 'ot' }).nhom[0]; assert.equal(k.be[0].n, 'Lê Minh Khôi'); assert(k.kq[0].s.some(function (s) { return s[0] === 'Lê Minh Khôi' && s[1]; }));
+});
+ok('nhắc trước khi giao: bé nào đã làm bài, được bao nhiêu %, lớp mình mới xem được', function () {
+  var y = otFile(), S = y.g.SITE_URL, D = S + 'kids/flyers-a/day1-2/', T = S + 'cambridge/flyers/#/t/p1', C = y.g.C, G2 = y.g.G, t0 = new Date('2026-12-20T10:00:00+07:00');
+  var dong = function (n, k, lop, u, sec, f, l, t) { var r = []; r[C.name] = n; r[C.nick] = k; r[C.cls] = lop; r[C.date] = t0; r[C.task] = 'x'; r[C.sec] = sec; r[C.first] = f; r[C.last] = l; r[C.total] = t; r[C.url] = u; return r; };
+  var bai = [dong('Lê Minh', 'Leo', 'FLYERS A41 · T3 – T5', D + 'bai-1/?b=1', 'Bài 1 · Lần 1', 4, 8, 10), dong('Lê Minh', 'Leo', 'FLYERS A41', D + 'bai-2/', 'Bài 2', 6, 6, 10), dong('Bảo An', '', 'FLYERS A41', D + 'bai-1/', 'Bài 1', 5, 5, 10),
+    dong('Trần Bảo An', 'Tom', 'STARTERS A1', S + 'kids/flyers-a/day3-4/bai-1/', 'Bài 1', 9, 9, 10), dong('Lê Minh', 'Leo', 'FLYERS A41', S + 'kids/flyers-a/day10-11/bai-1/', 'Đã làm 0/5', '', '', 0)];
+  var thi = [dong('Lê Minh', 'Leo', 'FLYERS A41', T.replace('#', '?b=2#') + '/full/RW', 'R&W', 20, 20, 40)], giao = [];
+  y.g.weekRows_ = function (b) { return b ? thi : bai; }; y.g.examBook_ = function () { return { getSheetByName: function () { return {}; } }; }; y.g.giaoRows_ = function () { return giao; };
+  var gr = function (n, k, u, xong, l) { var r = []; r[G2.at] = t0; r[G2.cls] = 'FLYERS A41'; r[G2.name] = n; r[G2.nick] = k; r[G2.done] = xong ? t0 : ''; r[G2.first] = r[G2.last] = l; r[G2.total] = xong ? 10 : ''; r[G2.url] = u; return r; };
+  var hoi = function (u, o) { return y.post(Object.assign({ type: 'bai_kq', lop: 'FLYERS A41' }, u, o)); }, gon = function (r) { assert(r.ok, r.error); return r.kq.map(function (m) { return Object.keys(m).map(function (i) { return i.split('|')[1] + ' ' + m[i].slice(0, 3).join('/') + (m[i][4] ? ' cho' : ''); }).sort().join(', '); }); };
+  assert.deepEqual(gon(hoi(LANG, { items: [D, D + 'bai-2/', S + 'kids/flyers-a/day3-4/', S + 'kids/flyers-a/day1/', S + 'kids/flyers-a/day10-11/'] })), ['Leo 50/70/2, Tom 50/50/1', 'Leo 60/60/1', 'Tom 90/90/1', '', '']);
+  giao = [gr('Trần Bảo An', 'Tom', T + '/p/R2', 0, ''), gr('Trần Bảo An', 'Tom', T + '/p/L1', 1, 8), gr('Lê Minh', 'Leo', T + '/full/RW', 1, 5)];
+  assert.deepEqual(gon(hoi(U, { items: [T + '/p/R2', T + '/full/RW', T + '/p/L1', T + '/full/L'] })), ['Leo 50/50/1, Tom //0 cho', 'Leo 50/50/1', 'Tom 80/80/1', 'Tom 80/80/1']);
+  assert.match(hoi(TRANG, { items: [D] }).error, /không phải lớp của cô/); assert.equal(hoi({ gv: 'Ms. Lan', pw: 'sai' }, { items: [D] }).ok, false);
+  var r = hoi(TRANG, { lop: 'IELTS', extra: ['Minh'], items: [T + '/full/RW'] }); assert.deepEqual([r.be.length, Object.keys(r.kq[0]).length], [1, 0]);
+  var id = call(y, { type: 'ot_luu', nhom: otN() }).id; assert.match(gon(hoi(TRAM, { lop: '', ot: id, items: [T + '/full/RW'] }))[0], /Leo 50/); assert.equal(hoi(LANG, { lop: '', ot: id, items: [T] }).ok, false);
 });
 ok('English Club: tạo, ba mẹ đăng ký, giáo viên chỉ sửa buổi của mình, bé chọn tên và xem điểm', function () {
   var y = file('2026-12-26T09:00:00+07:00'), LB = '2025_FLYERS-30-Ms Lan-A41', LA = '2025_STARTERS-24-Ms Lan-A93';

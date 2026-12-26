@@ -979,7 +979,7 @@
       '<input id="pka-c2" placeholder="Gõ tên lớp, VD: Flyers C2 · T3 – T5" style="display:none">' +
       '<label for="pka-t">Tên bài giao</label><input id="pka-t" value="' + esc(hubMode() ? hubTitle() : pageTitle()) + '">' +
       (hubMode() ? '<p style="margin:6px 0 0;font-size:14px;color:#7a5a72">Tạo link cho cả ' + lessonLinks().length + ' bài của Day này.</p>' : '') +
-      '<div class="pka-row"><button type="button" class="pka-b pka-mk">🔗 Tạo link giao bài</button>' +
+      '<div class="pka-nho" aria-live="polite"></div><div class="pka-row"><button type="button" class="pka-b pka-mk">🔗 Tạo link giao bài</button>' +
       '<button type="button" class="pka-b g pka-x">Đóng</button></div>' +
       '<div class="pka-err"></div><div class="pka-out"></div>');
     var selG = m.q('#pka-g'), selC = m.q('#pka-c'), txtC = m.q('#pka-c2'), list = null;
@@ -990,9 +990,16 @@
         var v = c.lop + (c.days ? ' · ' + c.days : ''); return [v, v + (c.buoi ? ' (đã học ' + c.buoi + ' buổi)' : '')];
       }), cls) + '<option value="*">Lớp khác (gõ tên)…</option>';
     };
-    selG.onchange = fill;
-    selC.onchange = function () { txtC.style.display = selC.value === '*' ? '' : 'none'; if (selC.value === '*') txtC.focus(); };
-    loadClasses(endpoint()).then(function (j) { list = j; fill(); }).catch(function () {
+    /* 💡 nhắc lớp / bé nào đã làm bài này (assign/teach.js); không tải được thì vẫn tạo link bình thường */
+    var nhac = function () {
+      if (!isOffice() || !(hubMode() || assignable())) return;
+      var o = m.q('.pka-nho'), lop = selC.value && selC.value !== '*' ? selC.value.split(' · ')[0] : '', u = hubMode() ? location.origin + location.pathname : cleanUrl(), ve = function () { if (m.bg.isConnected) PKTeach.nhac(o, lop ? { lop: lop, bai: [{ t: '', u: u }], xem: [u] } : null); };
+      if (window.PKTeach) return ve(); if (!lop) return;
+      var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=15'; sc.onload = nhac; document.head.appendChild(sc);
+    };
+    selG.onchange = function () { fill(); nhac(); };
+    selC.onchange = function () { txtC.style.display = selC.value === '*' ? '' : 'none'; if (selC.value === '*') txtC.focus(); nhac(); };
+    loadClasses(endpoint()).then(function (j) { list = j; fill(); nhac(); }).catch(function () {
       selC.style.display = 'none'; txtC.style.display = ''; txtC.value = cls;
     });
     m.q('.pka-x').onclick = m.close;
@@ -1052,7 +1059,7 @@
   function teachMode() {
     var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
     if (!EXAM || !on || window.PKTeach) return;
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=13'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=15'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
   }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
