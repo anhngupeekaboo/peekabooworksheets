@@ -46,7 +46,7 @@
       box.replaceChildren(el('p', { class: 'ct-g', role: 'status' }, ['Đang tải bài của các bé, khoảng 10 giây…']));
       return post(o, { type: 'buc_cd' }).then(function (j) {
         if (!j.ok) throw j.error || 0;
-        D = j; D.viec = j.viec.map(function (x) { return { id: x[0], d: x[1], o: x[2], n: x[3], di: x[4], so: x[5], giao: x[6], cap: x[7], l: x[8], loai: x[9], de: x[10], kn: x[11], ngo: x[12] }; });
+        D = j; D.viec = j.viec.map(function (x) { return { id: x[0], d: x[1], o: x[2], n: x[3], di: x[4], so: x[5], giao: x[6], cap: x[7], l: x[8], loai: x[9], de: x[10], kn: x[11], ngo: x[12], w: x[13] || x[1] }; });
         var cuoi = D.cach[D.cach.length - 1]; c = Object.assign({}, CU, cuoi ? cuoi.c : D.dau); ve();
       }).catch(function (e) {
         var b = el('button', { type: 'button', class: 'pill solid', onclick: tai }, ['Thử lại']); D = null;
@@ -54,11 +54,11 @@
       });
     }
     function hang(viec, L, k) {
-      var by = cham(viec.filter(function (x) { return x.d >= D.ky[k][0] && x.d <= D.ky[k][1]; }), theo(L));
+      var by = cham(viec.filter(function (x) { var d = /^tuan/.test(k) ? x.w : x.d; return d >= D.ky[k][0] && d <= D.ky[k][1]; }), theo(L));
       return Object.keys(by).map(function (i) { return Object.assign(by[i], { id: i, k: D.be[i][0], l: D.be[i][1] }); })
         .sort(function (a, b) { return b.t - a.t || b.tb - a.tb || b.v - a.v || String(a.k).localeCompare(String(b.k)); });
     }
-    function ngayTu(t) { return t === 'thang' ? D.nay.slice(0, 7) + '-01' : t === 'tuan' ? D.t2 : cong7(D.t2); }
+    function ngayTu(t) { return t === 'thang' ? D.nay.slice(0, 7) + '-01' : t === 'tuan' ? D.t2 : D.sau || cong7(D.t2); }
     function cong7(s) { var p = s.split('-'), d = new Date(Date.UTC(+p[0], p[1] - 1, +p[2] + 7)); return d.toISOString().slice(0, 10); }
     function so(k, ten, ghi) {
       var b = el('b', { 'aria-live': 'polite' }, [String(c[k])]), nut = function (d, t, a) { return el('button', { type: 'button', 'aria-label': a + ' điểm ' + ten.toLowerCase(), onclick: function () { c[k] = Math.max(0, Math.min(k === 'fb' ? 100 : 50, c[k] + d)); b.textContent = c[k]; veBang(); } }, [t]); };
@@ -118,7 +118,7 @@
             bat('hien', 'Hiện tổng điểm trên bục', 'Tắt thì bục chỉ hiện tên và thứ hạng')])]),
         el('div', {}, [
           el('section', { class: 'ct-b' }, [el('h3', {}, ['Xem thử thứ hạng']), nhom('Thời gian xem thử', [['tuan', 'Tuần này'], ['tuanT', 'Tuần trước'], ['thang', 'Tháng này']], xem, function (v) { xem = v; }), bang]),
-          el('section', { class: 'ct-b' }, [el('h3', {}, ['Áp dụng từ']), nhom('Áp dụng từ', [['tuan', 'Đầu tuần này, ' + dm(D.t2)], ['thang', 'Đầu tháng này, 1/' + +D.nay.slice(5, 7)], ['sau', 'Tuần sau, ' + dm(cong7(D.t2))]], tu, function (v) { tu = v; }),
+          el('section', { class: 'ct-b' }, [el('h3', {}, ['Áp dụng từ']), nhom('Áp dụng từ', [['tuan', 'Đầu tuần này, ' + dm(D.t2)], ['thang', 'Đầu tháng này, 1/' + +D.nay.slice(5, 7)], ['sau', 'Tuần sau, ' + dm(ngayTu('sau'))]], tu, function (v) { tu = v; }),
             el('div', { class: 'ct-s' }, [el('button', { type: 'button', class: 'ok', onclick: function () { luu(c); } }, ['Lưu cách tính']), ve0, bao])])])]));
       veBang();
     }
