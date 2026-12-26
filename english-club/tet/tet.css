@@ -3,8 +3,8 @@
 body{background:#FFF3D6}
 .tet-nen{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .tet-nen img{position:absolute;display:block}
-.tet-nen .c1{width:min(300px,34vw);top:30px;left:0}
-.tet-nen .c2{width:min(300px,34vw);top:30px;right:0;transform:scaleX(-1)}
+.tet-nen .c1{width:min(200px,30vw);top:30px;left:0}
+.tet-nen .c2{width:min(260px,34vw);top:30px;right:0;transform:scaleX(-1)}
 .tet-nen .roi{top:-40px;width:22px;animation:tet-roi 14s linear infinite}
 @keyframes tet-roi{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(200deg)}100%{transform:translate(-20px,112vh) rotate(420deg)}}
 @keyframes tet-dua{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
