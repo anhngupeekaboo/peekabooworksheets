@@ -75,7 +75,7 @@ function roster_() {
   try { cache.put('roster2', JSON.stringify(map), 600); } catch (e) {}
   return map;
 }
-function rosterOf_(cls) { var r = roster_(), k = fbKey_(cls); return r[k] || r[k.replace(/^GRF/, '')] || r['GRF' + k] || []; }
+function rosterOf_(cls) { var k = fbKey_(cls); if (k === 'ENGLISHCLUB') return ecRoster_(); var r = roster_(); return r[k] || r[k.replace(/^GRF/, '')] || r['GRF' + k] || []; }
 
 var SCHED_ID = '1AyWpcYKxkWo9dnqEHAqVMhN5cRRsY37YyO1zhxWyESA';
 var TEACHERS = [['Ms. Trang', /TRANG/], ['Ms. Phương Anh', /P\.\s*ANH|PHƯƠNG ANH/], ['Ms. Trâm', /TRÂM/], ['Ms. Lan', /\bLAN\b/],
@@ -888,6 +888,104 @@ function moiThu2_(d) { var s = Utilities.formatDate(d, TZ, 'yyyy-MM-dd u').split
 /* "2026-12-25 16:30" (giờ Việt Nam) → mốc giờ; không đọc được = 0 */
 function moiLuc_(s) { var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +(m[4] || 0) - 7, +(m[5] || 0)) : 0; }
 
+/* ===== 🎈 English Club (office/club.js, english-club/, dang-ky-club/) =====
+   Mỗi buổi 1 dòng ở tab "🎈 English Club" trong file Điểm danh. Giờ tự chọn, không theo ca của Lịch dạy, không tính vào bảng lương.
+   Tổng, Văn phòng: xem, tạo, sửa, xoá mọi buổi. Giáo viên: xem buổi của mình, sửa chủ đề, tài liệu, bài về nhà, học sinh và điểm danh.
+   Cột Học sinh: JSON [{ id: phMa_, t: họ tên, n: tên gọi, k: nickname, l: lớp, dk: 1 = ba mẹ đăng ký, co: 1 = có mặt }] */
+var EC_TAB = '🎈 English Club', EC_HEAD = ['Mã', 'Ngày', 'Từ', 'Đến', 'Giáo viên', 'Chủ đề', 'Cấp độ', 'Đồng phục', 'Tài liệu lớp', 'Bài về nhà', 'Học sinh (đừng sửa tay)', 'Người tạo', 'Tạo lúc', 'Xoá lúc'];
+var EC = { id: 0, d: 1, tu: 2, den: 3, gv: 4, cd: 5, cap: 6, dp: 7, tl: 8, bt: 9, hs: 10, by: 11, tao: 12, xoa: 13 }, EC_MAX = 120;
+function ecHs_(r) { try { var a = JSON.parse(r[EC.hs]); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function ecCua_(r, gv) { return !!r[EC.id] && !r[EC.xoa] && (!!CENTER_ROLES[gv] || r[EC.gv] === gv); }
+function ecRa_(rows, gv) {
+  var tu = lcAdd(ymd_(new Date()), -180);
+  return { ok: true, me: gv, vp: CENTER_ROLES[gv] ? 1 : 0, gvs: lichGvs_().map(function (g) { return g.web; }), items: rows.filter(function (r) { return ecCua_(r, gv) && r[EC.d] >= tu; }).map(function (r) {
+    return { id: r[EC.id], d: r[EC.d], tu: r[EC.tu], den: r[EC.den], gv: r[EC.gv], cd: r[EC.cd], cap: r[EC.cap], dp: r[EC.dp], tl: r[EC.tl], bt: r[EC.bt], hs: ecHs_(r).map(function (h) { return { id: h.id, n: h.n, k: h.k, lop: h.l, dk: h.dk ? 1 : 0, co: h.co ? 1 : 0 }; }) };
+  }) };
+}
+function ecRows_() { return ddRows_(ddTab_(EC_TAB, EC_HEAD), EC_HEAD); }
+function ecGhi_(sh, row, r) {
+  if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);
+  sh.getRange(row, 1, 1, EC_HEAD.length).setNumberFormat('@').setValues([r]);
+}
+function ecXem_(d) { var err = auth_(d); return err ? { ok: false, error: err } : ecRa_(ecRows_(), clean_(d.gv, 60)); }
+/* tạo (không có id) hoặc sửa. d.hs = [{ id, co }]: danh sách sau khi cô thêm, bớt; bé ba mẹ vừa đăng ký mà màn hình cô chưa thấy (không có trong d.cu) thì giữ lại */
+function ecLuu_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), vp = !!CENTER_ROLES[gv], ngay = ntNgay_(d.d), gio = /^([01]\d|2[0-3]):[0-5]\d$/;
+  if (!d.id && !vp) return { ok: false, error: 'Văn phòng tạo buổi English Club. Cô nhắn văn phòng nhé.' };
+  if (vp && !ngay) return { ok: false, error: 'Cô chọn ngày nhé.' };
+  if (vp && (!gio.test(d.tu) || !gio.test(d.den) || d.tu >= d.den)) return { ok: false, error: 'Giờ kết thúc phải sau giờ bắt đầu.' };
+  if (vp && !lichGvs_().some(function (g) { return g.web === d.co; })) return { ok: false, error: 'Cô chọn giáo viên nhé.' };
+  var chu = function (s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().replace(/^[=+@]+/, '').slice(0, n); };
+  var xin = Array.isArray(d.hs) ? d.hs.slice(0, EC_MAX) : null, cu = Array.isArray(d.cu) ? d.cu.map(String) : [];
+  var L = xin && xin.length ? pdBe_(pdLich_()) : [], be = {}; L.forEach(function (b) { be[phMa_(b.ten, b.lop)] = b; });
+  return pdKhoa_(function () {
+    var sh = ddTab_(EC_TAB, EC_HEAD, true), rows = ddRows_(sh, EC_HEAD), i = d.id ? rows.map(function (r) { return r[EC.id]; }).indexOf(String(d.id)) : -1;
+    if (d.id && (i < 0 || !ecCua_(rows[i], gv))) return { ok: false, error: 'Buổi này không còn nữa. Cô tải lại trang nhé.' };
+    var r = d.id ? rows[i] : EC_HEAD.map(function () { return ''; });
+    if (!d.id) { r[EC.id] = Utilities.getUuid().replace(/-/g, '').slice(0, 12); r[EC.by] = gv; r[EC.tao] = pdLuc_(); }
+    if (vp) { r[EC.d] = ngay; r[EC.tu] = d.tu; r[EC.den] = d.den; r[EC.gv] = clean_(d.co, 60); }
+    r[EC.cd] = chu(d.cd, 80); r[EC.cap] = chu(d.cap, 40); r[EC.dp] = chu(d.dp, 120); r[EC.tl] = chu(d.tl, 1500); r[EC.bt] = chu(d.bt, 500);
+    if (xin) {
+      var co = {}, gi = ecHs_(r), m = {}; gi.forEach(function (h) { m[h.id] = h; });
+      var ds = xin.map(function (x) {
+        var id = String(x && x.id || ''), h = m[id], b = be[id]; if (co[id] || !h && !b) return null; co[id] = 1;
+        h = h || { id: id, t: b.ten, n: b.given, k: b.nick, l: b.lop }; if (x.co) h.co = 1; else delete h.co; return h;
+      }).filter(Boolean);
+      r[EC.hs] = JSON.stringify(ds.concat(gi.filter(function (h) { return !co[h.id] && h.dk && cu.indexOf(h.id) < 0; })));
+    }
+    ecGhi_(sh, i >= 0 ? i + 2 : sh.getLastRow() + 1, r); if (i < 0) rows.push(r);
+    var o = ecRa_(rows, gv); o.moi = r[EC.id]; return o;
+  });
+}
+function ecXoa_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60); if (!CENTER_ROLES[gv]) return { ok: false, error: 'Văn phòng mới xoá được buổi Club.' };
+  return pdKhoa_(function () {
+    var sh = ddTab_(EC_TAB, EC_HEAD), rows = ddRows_(sh, EC_HEAD), i = rows.map(function (r) { return r[EC.id]; }).indexOf(String(d.id || ''));
+    if (i >= 0 && !rows[i][EC.xoa]) { rows[i][EC.xoa] = pdLuc_(); ecGhi_(sh, i + 2, rows[i]); }
+    return ecRa_(rows, gv);
+  });
+}
+/* trang đăng ký của ba mẹ (không đăng nhập): chỉ trả ngày giờ, cô, chủ đề; không trả danh sách bé */
+function ecTim_(rows, id) { for (var i = 0; i < rows.length; i++) if (id && rows[i][EC.id] === String(id) && !rows[i][EC.xoa]) return i; return -1; }
+function ecMo_(r) { return r[EC.d] + ' ' + r[EC.den] > pdLuc_(); }
+function ecBuoi_(d) {
+  var rows = ecRows_(), i = ecTim_(rows, d.id); if (i < 0) return { ok: false, error: 'Buổi English Club này không còn nữa. Ba mẹ xem lại thông báo mới nhất nhé.' };
+  var r = rows[i]; return { ok: true, d: r[EC.d], tu: r[EC.tu], den: r[EC.den], gv: r[EC.gv], cd: r[EC.cd], cap: r[EC.cap], dp: r[EC.dp], mo: ecMo_(r) ? 1 : 0 };
+}
+function ecDk_(d) {
+  var cache = CacheService.getScriptCache(), kk = 'ecdk-' + Math.floor(+new Date() / 6e4), n0 = +(cache.get(kk) || 0);
+  if (n0 >= 40) return { ok: false, error: 'Đang có nhiều ba mẹ đăng ký cùng lúc. Ba mẹ thử lại sau 1 phút nhé.' }; cache.put(kk, String(n0 + 1), 120);
+  var b = d.be ? phBe_(pdLich_(), d.be) : null; if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ nhập lại tên giúp Peekaboo nhé.' };
+  return pdKhoa_(function () {
+    var sh = ddTab_(EC_TAB, EC_HEAD), rows = ddRows_(sh, EC_HEAD), i = ecTim_(rows, d.id); if (i < 0) return { ok: false, error: 'Buổi English Club này không còn nữa. Ba mẹ xem lại thông báo mới nhất nhé.' };
+    if (!ecMo_(rows[i])) return { ok: false, error: 'Buổi này đã kết thúc. Hẹn con ở buổi sau nhé!' };
+    var hs = ecHs_(rows[i]), h = hs.filter(function (x) { return x.id === String(d.be); })[0];
+    if (!h && hs.length >= EC_MAX) return { ok: false, error: 'Buổi này đã đủ chỗ. Ba mẹ nhắn Zalo 0888545159 giúp Peekaboo nhé.' };
+    if (!h || !h.dk) { if (h) h.dk = 1; else hs.push({ id: String(d.be), t: b.ten, n: b.given, k: b.nick, l: b.lop, dk: 1 }); rows[i][EC.hs] = JSON.stringify(hs); ecGhi_(sh, i + 2, rows[i]); }
+    return { ok: true, da: h ? 1 : 0 };
+  });
+}
+/* link bài về nhà mang lớp ENGLISH CLUB: bé chọn tên trong các bé của những buổi 45 ngày gần đây */
+function ecRoster_() {
+  var tu = lcAdd(ymd_(new Date()), -45), co = {}, out = [];
+  ecRows_().forEach(function (r) { if (r[EC.id] && !r[EC.xoa] && r[EC.d] >= tu) ecHs_(r).forEach(function (h) { if (!co[h.id]) { co[h.id] = 1; out.push([h.t, h.n, h.k]); } }); });
+  return out;
+}
+/* kết quả bài về nhà của 1 buổi: điểm lần cuối từng bài của từng bé */
+function ecKq_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), rows = ecRows_(), i = ecTim_(rows, d.id); if (i < 0 || !ecCua_(rows[i], gv)) return { ok: false, error: 'Buổi này không còn nữa. Cô tải lại trang nhé.' };
+  var bai = String(rows[i][EC.bt]).trim().replace(/[?#].*$/, '').replace(/index\.html$/, ''), m = {}, thu = []; if (!bai) return { ok: true, kq: [] };
+  weekRows_().forEach(function (r) {
+    if (fbKey_(r[C.cls]) !== 'ENGLISHCLUB' || String(r[C.url]).indexOf(bai) !== 0) return;
+    var k = vnKey_(r[C.name]), o = m[k]; if (!o) { o = m[k] = { t: r[C.name], n: givenOf_(String(r[C.name])), k: r[C.nick], bai: [] }; thu.push(o); }
+    o.bai.push({ t: String(r[C.sec] || r[C.task]), b: r[C.last], n: r[C.total] });
+  });
+  return { ok: true, kq: thu };
+}
+
 /* ===== 🗓 Lịch ghi chú (office/ghichu.js): nằm trong mục Lịch dạy của Dashboard, Văn phòng, Giáo viên =====
    Tab "🗓 Lịch ghi chú" trong file bảo mật, mỗi việc một dòng. Loại: sn = sinh nhật (mọi tài khoản thấy), bc = báo cáo, việc văn phòng (Tổng, Văn phòng),
    gc = ghi chú (chỉ người viết và các tài khoản được nhắc thêm). Máy chủ chỉ trả đúng phần tài khoản đó được thấy, kể cả Tổng.
@@ -1104,6 +1202,12 @@ function doPost(e) {
   if (d.type === 'pnx_thieu') return json_(pnxThieu_(d));
   if (d.type === 'assign') return json_(assign_(d));
   if (d.type === 'alerts') return json_(alerts_(d));
+  if (d.type === 'ec') return json_(ecXem_(d));
+  if (d.type === 'ec_luu') return json_(ecLuu_(d));
+  if (d.type === 'ec_xoa') return json_(ecXoa_(d));
+  if (d.type === 'ec_kq') return json_(ecKq_(d));
+  if (d.type === 'ec_buoi') return json_(ecBuoi_(d));
+  if (d.type === 'ec_dk') return json_(ecDk_(d));
   if (d.type === 'nt') return json_(ntXem_(d));
   if (d.type === 'nt_luu') return json_(ntLuu_(d));
   if (d.type === 'nt_xoa') return json_(ntXoa_(d));
