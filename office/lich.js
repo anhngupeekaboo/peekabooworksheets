@@ -477,7 +477,7 @@
           note: [B.length + ' bé, vẫn giữ lớp chính: ' + B.map(function (b) { var m = b.ten.match(/\(([^)]+)\)/); return m ? m[1] : b.ten; }).join(', '), 'Học phí: ' + tong.toLocaleString('vi-VN') + ' đ' + (chua ? ' · ' + chua + ' bé chưa tính' : ''), 'Nhắc học phí: ' + (nh.v === 'ket' ? 'sau khi lớp kết' : 'nhắc ngay')],
           xong: function () { TT = null; dispatchEvent(new Event('pk-lop-moi')); } });
       }
-      open([el('h2', {}, ['Thêm lớp bổ trợ']), tabThem(2, o), list('lc-ph', phong()), el('b', { class: 'bt-h' }, ['Cấp độ']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Cấp độ' }, CB), el('b', { class: 'bt-h' }, ['Khoá (lesson plan mở theo khoá này)']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Khoá' }, KB), ten,
+      open([el('h2', {}, ['Thêm lớp bổ trợ']), tabThem(2, o), list('lc-ph', phong()), el('b', { class: 'bt-h' }, ['Cấp độ bổ trợ']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Cấp độ bổ trợ' }, CB), el('b', { class: 'bt-h' }, ['Khoá bổ trợ (lesson plan mở theo khoá này)']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Khoá' }, KB), ten,
         el('div', { class: 'lc-f' }, [fld('Cô dạy', gv, 'w3'), fld('Phòng', ph, 'w3'), fld('Ngày bắt đầu', d, 'w3'), fld('Ca học', ca, 'w3')]), el('b', {}, ['Ngày học trong tuần']), ck, be.e,
         el('b', { class: 'bt-h' }, ['Nhắc học phí']), nh.e, ns ? el('div', { class: 'lc-f' }, [fld('Người sửa (bắt buộc)', ns, 'w6')]) : null, err, el('div', { class: 'lc-a' }, [btn('Xem trước', save, 'on'), btn('Huỷ', close)])]);
     }

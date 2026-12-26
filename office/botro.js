@@ -45,16 +45,17 @@
   function tu(x, g) { x = x || {}; var n = x.n == null ? null : x.n, p = x.gia == null ? g : x.gia, t = x.tien == null ? null : x.tien; return { n: n, gia: p, t: t != null && n != null && p != null && n * p === t ? null : t }; }
   /* danh sách chọn bé + học phí. o = { D, cap, giu: { row: f } (giữ lựa chọn khi quay lại sửa), tru: { tên: 1 } bé đã có trong lớp } */
   function chon(o) {
-    css(); var D = o.D, cap = o.cap, tat = false, F = o.giu || {}, L = {}; D.lop.forEach(function (l) { L[l.id.trim()] = l; });
+    css(); var D = o.D, cap = o.cap, F = o.giu || {}, L = {}; D.lop.forEach(function (l) { L[l.id.trim()] = l; });
     var HS = D.hs.filter(function (h) { var l = L[h.lop.trim()]; return !h.off && l && mo(l) && !la(l.lich) && !(o.tru || {})[h.ten.trim()]; }).map(function (h) { var l = L[h.lop.trim()]; return { h: h, l: l, cap: capOf(l.lich), ten: nick(h.ten) || bare(h.ten) }; }).sort(function (a, b) { return a.l.lich.localeCompare(b.l.lich, 'vi', { numeric: true }) || a.ten.localeCompare(b.ten, 'vi'); });
     var fold = function (s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); };
-    var b1 = el('button', { type: 'button', onclick: function () { tat = false; veDs(); } }, ['Cùng cấp độ']), b2 = el('button', { type: 'button', onclick: function () { tat = true; veDs(); } }, ['Tất cả các lớp']), q = el('input', { type: 'search', class: 'bt-q', placeholder: '🔍 Tìm tên bé hoặc lớp', 'aria-label': 'Tìm bé', oninput: function () { veDs(); } });
+    /* lọc theo cấp độ bé đang học ở lớp chính; mở ra là cấp của lớp bổ trợ, chọn cấp khác được (bé KET bổ trợ Flyers) */
+    var goc = function (c) { return c.replace(/ [A-D]$/, ''); }, loc = goc(cap), tay = false, LC = [['', 'Tất cả']].concat(CAP), LB = LC.map(function (x) { return el('button', { type: 'button', onclick: function () { loc = x[0]; tay = true; veDs(); } }, [x[1]]); }), q = el('input', { type: 'search', class: 'bt-q', placeholder: '🔍 Tìm tên bé hoặc lớp', 'aria-label': 'Tìm bé', oninput: function () { veDs(); } });
     var ds = el('div', { class: 'bt-ds' }), be = el('div'), sum = el('p', { class: 'bt-s', 'aria-live': 'polite' }), P = [];
     function veDs() {
-      b1.setAttribute('aria-pressed', String(!tat)); b2.setAttribute('aria-pressed', String(tat)); ds.textContent = ''; var k = fold(q.value.trim());
-      var A = HS.filter(function (x) { return k ? fold(x.h.ten + ' ' + x.l.lich).indexOf(k) >= 0 : tat || x.cap === cap || F[x.h.row]; });
+      LB.forEach(function (b, i) { b.setAttribute('aria-pressed', String(LC[i][0] === loc)); }); ds.textContent = ''; var k = fold(q.value.trim());
+      var A = HS.filter(function (x) { return k ? fold(x.h.ten + ' ' + x.l.lich).indexOf(k) >= 0 : !loc || goc(x.cap) === loc || F[x.h.row]; });
       A.forEach(function (x) { var i = el('input', { type: 'checkbox' }); i.checked = !!F[x.h.row]; i.onchange = function () { if (i.checked) F[x.h.row] = { n: null, gia: gia(D, cap), t: null }; else delete F[x.h.row]; veBe(); }; ds.append(el('label', {}, [i, el('span', {}, [x.ten, el('small', {}, [x.l.lich])])])); });
-      if (!A.length) ds.append(el('p', {}, [k ? 'Không tìm thấy bé nào.' : 'Cấp độ này chưa có bé đang học. Bấm Tất cả các lớp.']));
+      if (!A.length) ds.append(el('p', {}, [k ? 'Không tìm thấy bé nào.' : 'Cấp độ này chưa có bé đang học. Bấm Tất cả.']));
     }
     function cong() { var t = 0, c = 0; P.forEach(function (p) { var v = p.tien(); if (v == null) c++; else t += v; }); sum.textContent = P.length + ' bé · ' + vnd(t) + (c ? ' · ' + c + ' bé chưa tính' : ''); }
     function veBe() {
@@ -62,8 +63,8 @@
       if (!P.length) be.append(el('p', {}, ['Chưa chọn bé nào.'])); cong();
     }
     veDs(); veBe();
-    return { e: el('div', {}, [el('b', { class: 'bt-h' }, ['Chọn bé đang học']), el('div', { class: 'bt-ch' }, [b1, b2]), q, ds, el('b', { class: 'bt-h' }, ['Học phí từng bé']), el('small', {}, ['Chưa biết số buổi thì để trống, nhập sau. Thành tiền tự tính, sửa tay được.']), be, sum]),
-      F: F, capMoi: function (c) { var cu = gia(D, cap), m = gia(D, c); Object.keys(F).forEach(function (r) { if (F[r].gia === cu) F[r].gia = m; }); cap = c; veDs(); veBe(); },
+    return { e: el('div', {}, [el('b', { class: 'bt-h' }, ['Chọn bé, theo cấp độ bé đang học']), el('div', { class: 'bt-ch', role: 'group', 'aria-label': 'Cấp độ bé đang học' }, LB), q, ds, el('b', { class: 'bt-h' }, ['Học phí từng bé']), el('small', {}, ['Chưa biết số buổi thì để trống, nhập sau. Thành tiền tự tính, sửa tay được.']), be, sum]),
+      F: F, capMoi: function (c) { var cu = gia(D, cap), m = gia(D, c); Object.keys(F).forEach(function (r) { if (F[r].gia === cu) F[r].gia = m; }); cap = c; if (!tay) loc = goc(c); veDs(); veBe(); },
       val: function () { return HS.filter(function (x) { return F[x.h.row]; }).map(function (x) { return Object.assign({ ten: x.h.ten, lop: x.h.lop, row: x.h.row }, gui(F[x.h.row])); }); } };
   }
   /* chọn lúc nhắc: v 'ngay' | 'ket' */
