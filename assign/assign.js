@@ -979,7 +979,7 @@
       if (!isOffice() || !(hubMode() || assignable())) return;
       var o = m.q('.pka-nho'), lop = selC.value && selC.value !== '*' ? selC.value.split(' · ')[0] : '', u = hubMode() ? location.origin + location.pathname : cleanUrl(), ve = function () { if (m.bg.isConnected) PKTeach.nhac(o, lop ? { lop: lop, bai: [{ t: '', u: u }], xem: [u] } : null); };
       if (window.PKTeach) return ve(); if (!lop) return;
-      var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=15'; sc.onload = nhac; document.head.appendChild(sc);
+      var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=17'; sc.onload = nhac; document.head.appendChild(sc);
     };
     selG.onchange = function () { fill(); nhac(); };
     selC.onchange = function () { txtC.style.display = selC.value === '*' ? '' : 'none'; if (selC.value === '*') txtC.focus(); nhac(); };
@@ -1043,7 +1043,7 @@
   function teachMode() {
     var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
     if (!EXAM || !on || window.PKTeach) return;
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=15'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=17'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
   }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
@@ -1068,6 +1068,10 @@
       '<label for="pka-pw">Mật khẩu</label><input id="pka-pw" type="password" autocomplete="current-password">' +
       '<div class="pka-err" role="alert"></div><div class="pka-row"><button type="submit" class="pka-b pka-ok">Đăng nhập</button>' +
       '<button type="button" class="pka-b g pka-x">Đóng</button></div></form>');
+    fetch(DEFAULT_ENDPOINT + '?tk=1').then(function (r) { return r.json(); }).then(function (j) {   /* tài khoản riêng của từng người ở Văn phòng */
+      if (!j.ds) return; var s = m.q('#pka-us'); j.ds.forEach(function (x) { s.add(new Option(x.ten, x.id)); });
+      if (j.chung === false) Array.prototype.forEach.call(s.options, function (o) { if (o.value === 'Văn phòng') o.remove(); });
+    }).catch(function () {});
     var us = m.q('#pka-us'), inp = m.q('#pka-pw'), err = m.q('.pka-err'), ok = m.q('.pka-ok');
     setTimeout(function () { us.focus(); }, 50);
     m.q('.pka-x').onclick = m.close;
@@ -1082,7 +1086,7 @@
         if (!m.bg.isConnected) return;   /* cô đã bấm Đóng */
         if (!j.ok) { err.textContent = j.error || 'Sai tên hoặc mật khẩu.'; return; }
         try {
-          if (STAFF.indexOf(u) >= 0) SS.setItem(OF, JSON.stringify({ u: u, p: p })); else SS.setItem('pk-portal', JSON.stringify([u, p]));
+          if (STAFF.indexOf(u) >= 0 || j.tk) SS.setItem(OF, JSON.stringify({ u: u, p: p, ten: j.tk && j.tk.ten, vp: j.tk && j.tk.vp, nhom: j.tk && j.tk.nhom })); else SS.setItem('pk-portal', JSON.stringify([u, p]));
           SS.setItem(TK, TH);
         } catch (x) { err.textContent = 'Trình duyệt này chưa hỗ trợ, cô thử Chrome nhé.'; return; }
         location.reload();

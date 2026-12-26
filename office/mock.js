@@ -101,13 +101,13 @@
   function nutNhan(r) {
     var b = el('button', { type: 'button', class: 'mt-b y' }, ['✓ Đã nhận kết quả']);
     b.onclick = function () {
-      var s = b.parentNode.querySelector('select'), ng = s ? s.value : SS.getItem('pkmt-ng') || ''; if (TOI() === 'vp' && NV.length && !ng) { if (s) s.focus(); else xem(r); return; }
+      var s = b.parentNode.querySelector('select'), ng = window.PKVP && PKVP.toi ? PKVP.toi.vp : s ? s.value : SS.getItem('pkmt-ng') || ''; if (TOI() === 'vp' && NV.length && !ng) { if (s) s.focus(); else xem(r); return; }
       if (ng) SS.setItem('pkmt-ng', ng); b.disabled = true; b.textContent = 'Đang ghi…'; var dl = b.closest('dialog');
       post({ type: 'mt_nhan', lop: r.lop, at: r.at, ns: ng, nsTen: window.PKVP ? PKVP.full(ng) : ng }).then(function (j) { if (!j.ok) throw j.error; if (dl) dl.close(); dat(j.mt); }).catch(function (e) { b.disabled = false; b.textContent = '✓ Đã nhận kết quả'; b.after(el('p', { class: 'mt-e', role: 'alert' }, [loi(e)])); });
     }; return b;
   }
   function chonTen() {
-    if (TOI() !== 'vp' || !NV.length) return null; var s = el('select', { 'aria-label': 'Người nhận' }, ['Người nhận'].concat(NV).map(function (n, i) { return el('option', { value: i ? n : '' }, [i && window.PKVP ? PKVP.full(n) : n]); })); s.value = SS.getItem('pkmt-ng') || ''; return s;
+    if (TOI() !== 'vp' || !NV.length) return null; var s = el('select', { 'aria-label': 'Người nhận' }, ['Người nhận'].concat(NV).map(function (n, i) { return el('option', { value: i ? n : '' }, [i && window.PKVP ? PKVP.full(n) : n]); })); s.value = SS.getItem('pkmt-ng') || ''; return window.PKVP ? PKVP.khoa(s) : s;
   }
   function xem(r) {
     var H = hopThoai('📝 Điểm Mock test · ' + r.lop), d = H.d; H.x.onclick = function () { d.close(); };

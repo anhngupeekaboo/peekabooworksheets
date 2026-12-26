@@ -12,6 +12,7 @@
         ['match', 'Lọc theo cô, cấp độ', ['Mở **🏠 Tổng quan**.', 'Chọn **📅 Ngày**, **👩‍🏫 Giáo viên**, **🎓 Cấp độ**.', 'Xem lại tất cả: **✕ Xoá lọc**.']],
         ['mega', 'Xem có gì mới', ['Bấm chuông **🔔**: bé vừa làm bài, video vừa ghi, ai vừa sửa gì.']],
         ['stars', 'Xem điểm mọi lớp', ['Mở **📊 Kết quả**, gõ tên lớp hoặc tên bé vào ô tìm.', 'Xem điểm từng bài: bấm tên bé.']],
+        ['office', 'Cấp tài khoản Văn phòng', ['Mở **👥 Tài khoản VP**, bấm **＋ Thêm tài khoản**.', 'Chọn tên, nhóm quyền, rồi gửi mật khẩu cho người đó.', 'Có người nghỉ việc: bấm **Khoá**.']],
         ['laptop', 'Xem màn hình giáo viên', ['Mở **👩‍🏫 Giáo viên**, bấm tên cô.', 'Chỉ xem, không sửa được.']]
       ]],
       ['Lịch và lớp', [
@@ -29,6 +30,9 @@
       ]]
     ]],
     vp: ['🏢 Văn phòng', [
+      ['Tài khoản', [
+        ['office', 'Vào bằng tài khoản riêng', ['Chọn tên mình, nhập mật khẩu.', 'Đổi mật khẩu: **🔑 Change password**.', 'Quên mật khẩu: nhờ quản lý đặt lại.']]
+      ]],
       ['Xem lớp', [
         ['match', 'Lọc theo cô, cấp độ', ['Mở **Các lớp**.', 'Chọn **📅 Ngày**, **👩‍🏫 Giáo viên**, **🎓 Cấp độ**.', 'Xem lại tất cả: **✕ Xoá lọc**.']]
       ]],

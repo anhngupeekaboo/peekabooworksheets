@@ -57,7 +57,7 @@
     var fr = el('iframe', { src: link(x), title: 'Phiếu nhận xét ' + x.lop }), pic = el('img', { src: IMG + 'pairs.png', alt: '' }), chu = el('p', { role: 'status' }, ['Boo đang mở phiếu…']), er = el('small');
     var o = el('input', { type: 'text', maxlength: '280', placeholder: 'Ví dụ: Bé Na (Thái độ)' }), dien = el('label', { hidden: '' }, ['Cần cô bổ sung gì', o]);
     var ok = el('button', { type: 'button', class: 'ok', disabled: '' }, ['Đủ rồi, xác nhận']), no = el('button', { type: 'button' }, ['Báo cô sửa phiếu']);
-    var d = el('div', { class: 'pxd-k' }, [fr, el('div', { class: 'pxd-b' }, [pic, chu, dien, no, ok])]);
+    var d = el('div', { class: 'pxd-k' }, [fr, el('div', { class: 'pxd-b' }, [pic, chu].concat(window.PKVP && PKVP.ta() ? [] : [dien, no, ok]))]);
     function gui(o1) { ok.disabled = no.disabled = true; er.textContent = ''; goi(Object.assign({ lop: x.lop, teacher: x.gv, last: x.last }, o1)).then(sau).catch(function (e) { ok.disabled = no.disabled = false; er.textContent = loi(e); chu.append(er); }); }
     ok.onclick = function () { gui({ type: 'pnx_confirm' }); };
     no.onclick = function () { if (dien.hidden) { dien.hidden = false; no.textContent = 'Gửi cho cô'; o.focus(); return; } if (!o.value.trim()) { er.textContent = 'Ghi phần cần bổ sung trước nhé.'; chu.append(er); o.focus(); return; } gui({ type: 'pnx_thieu', nd: o.value.trim() }); };
