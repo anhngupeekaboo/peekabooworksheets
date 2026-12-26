@@ -19,19 +19,16 @@
   ];
   /* Boo lớn dần theo cân nặng (1 điểm = 1gr), không giới hạn: lớn tới tròn vo, từ 1000gr giữ cỡ và thêm dần phụ kiện rồi xe, sau 10000gr cứ thêm 1000gr được một ngôi sao.
      Hình: theme/boo/lon/1.svg … 16.svg, theo đúng thứ tự này. [từ bao nhiêu gr, tên hoặc phụ kiện, cỡ khung khi chỉ hiện Boo] */
-  var MUC = [[0, 'Tiny Boo', 74], [50, 'Baby Boo', 88], [150, 'Little Boo', 102], [300, 'Chubby Boo', 126], [600, 'Round Boo', 154], [1000, 'áo đồng phục', 156], [1500, 'nón logo', 160], [2000, 'cờ Việt Nam', 160], [2500, 'kính tròn và thêm 1 Boo em', 160], [3000, 'vòng xích vàng', 160], [3500, 'huy chương', 160],
+  var MUC = [[0, 'Tiny Boo', 74], [50, 'Baby Boo', 88], [150, 'Little Boo', 102], [300, 'Chubby Boo', 126], [600, 'Round Boo', 154], [1000, 'áo đồng phục', 156], [1500, 'nón logo', 160], [2000, 'cờ Việt Nam', 160], [2500, 'kính tròn', 160], [3000, 'vòng xích vàng', 160], [3500, 'huy chương', 160],
     [4000, 'xe đạp', 226], [5000, 'xe máy', 226], [6000, 'xe hơi', 226], [8000, 'máy bay', 226], [10000, 'tên lửa', 226]];
   function muc(n) { var m = 0; MUC.forEach(function (x, i) { if (n >= x[0]) m = i; }); return m; }
-  /* Từ EM gr có thêm Boo em ngồi cùng cân: lớn dần theo phần cân nặng sau EM gr, tới lúc có áo và nón thì giữ nguyên */
-  var EM = 2500;
-  /* Boo ngồi trên cân, mặt cân ghi n gr (cả hai Boo); mat: chỉ có Boo, cho thẻ tên */
+  /* Boo ngồi trên cân, mặt cân ghi n gr; mat: chỉ có Boo, cho thẻ tên */
   function boo(n, mat) {
-    var i = document.createElement('i'), m = muc(n), k = MUC[m][2], sao = Math.floor(n / 1000) - 10, em = !mat && n >= EM; i.className = em ? 'mb-b hai' : 'mb-b'; i.setAttribute('role', 'img'); i.setAttribute('aria-label', ai(n) + ' nặng ' + n + ' gr');
-    i.innerHTML = '<svg viewBox="' + (mat ? 100 - k / 2 + ' ' + (166 - k) + ' ' + k + ' ' + k : em ? '-98 14 318 190' : '-16 14 236 182') + '">' + (mat ? '' : '<g transform="translate(' + (em ? -39 : 0) + ' 0)"><path d="' + (em ? 'M-4 162H204' : 'M46 162H154') + (em ? 'l7 32' : 'l7 24') + 'q1 6-5 6H' + (em ? -6 : 44) + 'q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="' + (em ? -52 : 38) + '" y="158" width="' + (em ? 304 : 124) + '" height="7" rx="3.5" fill="#8FA3E8"/></g>') +
-      '<image href="' + LON + (m + 1) + '.svg" x="-16" y="14" width="236" height="152"/>' + (em ? '<image href="' + LON + (Math.min(muc(n - EM), 6) + 1) + '.svg" x="-116" y="68.7" width="146.3" height="94.2"/>' : '') + (mat ? '' : '<g transform="' + (em ? 'translate(-64 -42) scale(1.25)' : '') + '"><rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + n + 'gr</text></g>' +
+    var i = document.createElement('i'), m = muc(n), k = MUC[m][2], sao = Math.floor(n / 1000) - 10; i.className = 'mb-b'; i.setAttribute('role', 'img'); i.setAttribute('aria-label', 'Boo nặng ' + n + ' gr');
+    i.innerHTML = '<svg viewBox="' + (mat ? 100 - k / 2 + ' ' + (166 - k) + ' ' + k + ' ' + k : '-16 14 236 182') + '">' + (mat ? '' : '<path d="M46 162H154l7 24q1 6-5 6H44q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="38" y="158" width="124" height="7" rx="3.5" fill="#8FA3E8"/>') +
+      '<image href="' + LON + (m + 1) + '.svg" x="-16" y="14" width="236" height="152"/>' + (mat ? '' : '<rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + n + 'gr</text>' +
       (sao < 1 ? '' : '<g transform="translate(188 0)"><path d="M8 30l7 14.5 16 2-12 11.2 3 16-14-7.7-14 7.7 3-16-12-11.2 16-2z" fill="#FFD204" stroke="#C98F0A" stroke-width="2.5" stroke-linejoin="round"/><text x="8" y="62" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="' + (sao < 10 ? 17 : 13) + '" fill="#C2410C">' + sao + '</text></g>')) + '</svg>'; return i;
   }
-  function ai(n) { return n >= EM ? 'Hai Boo' : 'Boo'; }
   /* câu nhắc mức kế tiếp */
   function len(n) { var m = muc(n) + 1, k = MUC[m]; return 'Thêm ' + ((k ? k[0] : (Math.floor(n / 1000) + 1) * 1000) - n) + 'gr nữa là ' + (!k ? 'Boo có thêm 1 ngôi sao' : m < 5 ? 'thành ' + k[1] : 'Boo có ' + k[1]); }
   function doc() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
@@ -88,7 +85,7 @@
   }
   var st = document.createElement('style'); st.textContent = '.mb-b{display:block;font-style:normal;flex:none}.mb-b svg{display:block;width:100%;height:100%}.mb-roi{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483640}@media print{.mb-roi{display:none}}.mb-i{display:block;width:30px;height:30px;flex:none}.mb-i svg{display:block;width:100%;height:100%}' +
     '.mb-g{position:absolute;top:-15px;right:-13px;width:30px;height:30px}.mb-n{position:absolute;right:-7px;bottom:-3px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#C2410C;border:2px solid #fff;box-sizing:border-box;color:#fff;font:800 11px/14px Nunito,sans-serif;text-align:center}.plist a.mb-co{position:relative;margin:8px 10px 2px 0}.hwa.mb-co,.htk a.mb-co{position:relative}.hwa .mb-g{top:-12px;right:-4px;width:36px;height:36px;z-index:2}.hwa.me .mb-g{right:auto;left:-15px}.hwa .mb-i{width:36px;height:36px}.htk .mb-g{top:-10px;right:-4px;z-index:2}.lst .mb-g{top:-11px;right:-7px;width:32px;height:32px;z-index:3}.lst .mb-i{width:32px;height:32px}.lcw .mb-g{top:1px;right:6px;width:26px;height:26px;z-index:2}.lcw .mb-i{width:26px;height:26px}'; document.head.append(st);
-  window.PKMon = { MON: MON, diem: diem, ten: function (d) { return MON[d - 1][0]; }, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ai: ai, be: be };
+  window.PKMon = { MON: MON, diem: diem, ten: function (d) { return MON[d - 1][0]; }, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, be: be };
   document.addEventListener('pk:parts', goc); goc();
   var cho; addEventListener('resize', function () { clearTimeout(cho); cho = setTimeout(goc, 200); });   /* đường ray vẽ lại khi đổi cỡ màn hình */
 })();
