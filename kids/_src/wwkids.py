@@ -116,6 +116,7 @@ def load_day(spec, d):
             continue  # mục không có hình: mượn hình của từ khớp ở Day khác (xem main)
         if (d.get('join') or len(word) == 1) and sub:  # VD chữ cái: "A – apple"
             word, sub = f"{word.upper()} – {sub}", ''
+        sub = re.sub(r'^Illustration: A yell', '', sub)  # chữ thừa dính vào câu ví dụ của "between"
         if sub.lower() == word.lower():
             sub = ''
         if sub:
@@ -588,6 +589,9 @@ def build_pdfs(spec, plan):
                             '-dColorImageResolution=200', out])
         if r.returncode == 0 and os.path.getsize(t) < os.path.getsize(out): os.replace(t, out)
         elif os.path.exists(t): os.remove(t)
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from pdf_watermark import mark
+    for _, out in jobs: mark(out)
 
 
 def main():
