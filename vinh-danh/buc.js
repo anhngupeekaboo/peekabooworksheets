@@ -61,8 +61,9 @@
   }
   /* vừa mở web: bục hiện lớn 3 giây rồi tự thu vào thanh bên phải. Mỗi lần vào web một lần, chạm đâu cũng đóng được */
   var hetCho = Date.now() + 6000, daChao = false;
+  document.addEventListener('pk:vao', function () { hetCho = Date.now() + 6000; chao(); });   /* đợi bé nhập tên xong (assign/vao-web.js) */
   function chao() {
-    var o = D && D[ky]; if (daChao || NUT || !o || !o.ds.length || Date.now() > hetCho) return;
+    var o = D && D[ky]; if (daChao || NUT || document.querySelector('.vw') || !o || !o.ds.length || Date.now() > hetCho) return;
     daChao = true;
     try { if (!window.PKBUC_DATA && sessionStorage.getItem('pk-buc-c')) return; sessionStorage.setItem('pk-buc-c', '1'); } catch (e) {}
     var x = el('button', { type: 'button', 'aria-label': 'Đóng' }, ['×']), c = el('div', { class: 'bk-c', role: 'dialog', 'aria-label': 'Vinh danh học sinh' }, [el('div', {}, [el('h2', {}, ['Vinh danh ' + { tuan: 'tuần này', tuanT: 'tuần trước', thang: 'tháng này' }[ky]]), podium(o.ds), x])]);

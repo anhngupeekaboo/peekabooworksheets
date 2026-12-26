@@ -226,6 +226,12 @@
   if (A && !OK_URL.test(A.u || '')) A = null;
 
   var student = get(LS, 'pka-student');
+  /* bé đã nhập tên ở pop-up vao-web.js và đang tự luyện (không mở từ link cô giao): bài cũng gửi về, ghi theo lớp của bé */
+  function hocSinh() {
+    if (A) return null;
+    try { if (SS.getItem('pk-office') || SS.getItem('pk-portal') || SS.getItem('pk-teacher') || LS.getItem('pk-gv')) return null; } catch (e) { return null; }
+    var h = get(LS, 'pka-hs'); return h && h.name && h.cls ? h : null;
+  }
   var sentState = {};   // label -> state
   var explicit = false;
 
@@ -267,6 +273,7 @@
   function progKey() { return 'pka-prog:' + A.root + '|' + (A.c || ''); }
   function doneMap() { return get(LS, progKey()) || {}; }
   function markDone() {
+    if (!A) return;
     var m = doneMap(), here = norm(location.href);
     if (!lessons().some(function (l) { return l.p === here; })) return;
     m[here] = Date.now(); put(LS, progKey(), m); paintProg();
@@ -760,13 +767,14 @@
 
   /* queue so nothing is lost when the network blips */
   function send(st, now) {
-    if (!A || !student) return;
-    var row = { id: st.id, name: student.name, nick: student.nick, cls: A.c || '', gv: A.g || '', task: A.t || pageTitle(), part: st.label,
+    var h = hocSinh(), G = A || h && { c: h.cls, u: endpoint() }, who = A ? student : h;
+    if (!G || !who || !G.u) return;
+    var row = { id: st.id, name: who.name, nick: who.nick || '', cls: G.c || '', gv: G.g || '', task: G.t || pageTitle(), part: st.label,
       first: st.first, latest: st.latest, total: st.total, url: cleanUrl(),
       level: st.level || (st.level = levelOf()), ppart: st.ppart != null ? st.ppart : (st.ppart = partOf(st.label)) };
     var q = get(LS, 'pka-q') || [];
     q = q.filter(function (r) { return r.row.id !== row.id; });
-    q.push({ u: A.u, row: row });
+    q.push({ u: G.u, row: row });
     put(LS, 'pka-q', q.slice(-50));
     clearTimeout(st.t);
     st.t = setTimeout(flush, now ? 0 : 1200);
@@ -851,7 +859,7 @@
     lastRes = { s: score, t: total };
     var h = histRecord(stage, score, total);
     remind(score, total);
-    if (!A) return;
+    if (!A && !hocSinh()) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
     if (!st) { st = sentState[key] = { id: newId(), label: label, first: '', latest: '', total: total }; }
@@ -864,7 +872,7 @@
     }
     if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
     if (stage === 'final' || stage === 'exam') markDone();
-    ensureName(function () { send(st); });
+    if (A) ensureName(function () { send(st); }); else send(st);
   }
 
   document.addEventListener('pk:score', function (e) {
@@ -1235,6 +1243,8 @@
         k.onclick = loginDialog;
         document.body.appendChild(k);
       }
+      if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=1'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;

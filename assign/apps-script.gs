@@ -777,6 +777,34 @@ function buc_() {
   cache.remove('bucdang'); return out;
 }
 
+/* ===== Pop-up "Ai đang truy cập" (assign/vao-web.js) =====
+   hs_lop: mã lớp đúng → tên gọi các bé và nickname đã xáo trộn (hai danh sách rời, không ghép cặp). hs_vao: tên + nickname khớp một bé → học sinh Peekaboo.
+   Không trả họ tên đầy đủ. Mỗi máy sai 5 mã thì đợi 15 phút; cả web sai quá 200 mã trong 1 giờ thì tạm khoá 1 giờ, để không ai dò lớp được. */
+var VW_SAI = 5, VW_SAI_TONG = 200;
+function vwDem_(k, giay) { var c = CacheService.getScriptCache(), n = (+c.get(k) || 0) + 1; c.put(k, String(n), giay); return n; }
+function vwLop_(lop) {
+  lop = clean_(lop, 40).toUpperCase(); var k = fbKey_(lop); if (!/\d$/.test(k) || k === 'ENGLISHCLUB') return null;
+  var ds = rosterOf_(lop); if (!ds.length) return null;
+  var c = CacheService.getScriptCache(), hit = c.get('classes'), L = [];
+  try { L = (hit ? JSON.parse(hit) : classList_()).classes || []; } catch (e) {}
+  var x = L.filter(function (y) { return fbKey_(y.lop) === k; })[0] || L.filter(function (y) { return sameClass_(y.lop, lop); })[0];
+  return { lop: x ? x.lop : lop, ds: ds };
+}
+function hsLop_(d) {
+  var c = CacheService.getScriptCache(), may = 'vw' + String(d.may || '').replace(/[^\w-]/g, '').slice(0, 40);
+  if (+c.get(may) >= VW_SAI || +c.get('vwtong') >= VW_SAI_TONG) return { ok: false, doi: 1 };
+  var o = vwLop_(d.lop);
+  if (!o) { vwDem_('vwtong', 3600); return { ok: false, doi: vwDem_(may, 900) >= VW_SAI ? 1 : 0 }; }
+  var mot = function (i) { var co = {}; return o.ds.map(function (x) { return x[i]; }).filter(function (v) { if (!v || co[v]) return false; co[v] = 1; return true; }); };
+  var nick = mot(2); for (var i = nick.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = nick[i]; nick[i] = nick[j]; nick[j] = t; }
+  return { ok: true, lop: o.lop, ten: mot(1).sort(function (a, b) { return a.localeCompare(b); }), nick: nick, trong: o.ds.some(function (x) { return !x[2]; }) };
+}
+function hsVao_(d) {
+  var o = vwLop_(d.lop), n = clean_(d.n, 60), k = clean_(d.k, 30);
+  var b = o && o.ds.filter(function (x) { return x[1] === n && clean_(x[2], 30) === k; })[0];
+  return b ? { ok: true, lop: o.lop, n: b[1], k: b[2] } : { ok: false };
+}
+
 /* ===== Video trả bài: nhóm Facebook + Zalo =====
    Tab "🎥 Video trả bài" của file THỐNG KÊ, mỗi lần nộp 1 dòng. Dòng Zalo do cô / văn phòng bấm trong bảng Xem kết quả (office/video.js);
    dòng Facebook được chép từ nhóm vào tab này. Số video trong tháng tự lên phiếu nhận xét. Giáo viên chỉ ghi được cho lớp mình. */
@@ -1450,6 +1478,8 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (d.xem) { var xl = xemMo_(d); if (xl) return json_({ ok: false, error: xl }); }
   if (d.type === 'login') return json_(login_(d));
+  if (d.type === 'hs_lop') return json_(hsLop_(d));
+  if (d.type === 'hs_vao') return json_(hsVao_(d));
   if (d.type === 'pw_change') return json_(pwChange_(d));
   if (d.type === 'lp_key') return json_(lpKey_(d));
   if (d.type === 'lp_thay') return json_(lpThay_(d));
