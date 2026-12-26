@@ -33,8 +33,8 @@
   /* lớp trên web viết hoa hết: "GRF MOVERS A31" → "GRF Movers A31" */
   function lop(s) { return String(s).split('·')[0].trim().split(/\s+/).map(function (w) { return /^(GRF|KET|PET|FCE|CAE|IELTS)$/i.test(w) || /\d/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(' '); }
   var thu = new Date().getDay(), D = window.PKBUC_DATA || nho('pk-buc-d'), S = nho('pk-buc') || {};
-  /* thứ Sáu tới Chủ Nhật xem tuần này; đầu tuần còn ít bài nên mở tuần trước */
-  var ky = thu >= 1 && thu <= 4 ? 'tuanT' : 'tuan', loi = false, thg = null;
+  /* tuần chốt 16h thứ Bảy: từ lúc đó tới thứ Tư mở kết quả tuần vừa chốt, sau đó mở tuần này. Tới 16h ngày 2/1/2027 cộng dồn hai tuần (BUC_DON trong apps-script.gs) nên mở tuần này */
+  var ky = (thu <= 3 || thu === 6 && new Date().getHours() >= 16) && Date.now() >= Date.UTC(2027, 0, 2, 9) ? 'tuanT' : 'tuan', loi = false, thg = null;
   var KY = [['tuan', 'Tuần này'], ['tuanT', 'Tuần trước'], ['thang', 'Tháng này'], ['cac', 'Các tháng'], ['khoa', 'Khóa học']];
   var st = el('style'); st.textContent = css; document.head.append(st);
   var tab = el('div', { class: 'tab', role: 'group', 'aria-label': 'Thời gian' }, KY.map(function (k) { var b = el('button', { type: 'button', 'data-k': k[0] }, [k[1]]); b.onclick = function () { ky = k[0]; thg = null; ve(); }; return b; }));
@@ -80,7 +80,7 @@
     if (D && ky === 'cac' && !thg) { veCac(); return; }
     if (D && ky === 'khoa') { veKhoa(); return; }
     var o = ky === 'cac' ? thg : D && D[ky]; if (!o) { buc.replaceChildren(trong('thinking', loi ? 'Chưa tải được bảng vinh danh. Con mở lại sau nhé.' : 'Boo đang đếm bài của các bạn…')); return; }
-    buc.replaceChildren(el('p', { class: 'ng' }, [o.th ? 'Vinh danh ' + tenThang(o.th) : 'Từ ' + ng(o.tu) + ' đến ' + ng(o.den)]));
+    buc.replaceChildren(el('p', { class: 'ng' }, [o.th ? 'Vinh danh ' + tenThang(o.th) : 'Từ ' + ng(o.tu) + ' đến ' + (/^tuan/.test(ky) && new Date(o.den + 'T12:00').getDay() === 6 ? '16h thứ Bảy ' : '') + ng(o.den)]));
     if (o.th) { var ve0 = el('button', { type: 'button', class: 've' }, ['Xem các tháng khác']); ve0.onclick = function () { thg = null; ve(); }; buc.prepend(ve0); }
     if (!o.ds.length) { buc.append(trong('fighting', 'Chưa có bạn nào. Con làm bài đầu tiên nhé!')); return; }
     buc.append(podium(o.ds)); if (o.ds.length > 5) buc.append(el('div', { class: 'sau' }, o.ds.slice(5, 10).map(function (x, i) { return el('p', {}, [el('i', {}, [String(i + 6)]), el('span', {}, [x[0], ' ', el('small', {}, [lop(x[1])])]), tong(x) === '' ? null : tong(x) + donVi(x)]); })));
