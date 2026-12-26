@@ -18,9 +18,6 @@ const progAll=()=>{try{return JSON.parse(localStorage.getItem(PROG_KEY))||{}}cat
 const progGet=(lv,t)=>((progAll()[lv]||{})[t])||{};
 const progSet=(lv,t,code,d)=>{try{const a=progAll();a[lv]=a[lv]||{};a[lv][t]=a[lv][t]||{};const o=a[lv][t][code]||{};
  if(d.stage==='first'||o.first==null)o.first=d.score;o.best=Math.max(o.best||0,d.score);o.n=d.total;o.at=Date.now();a[lv][t][code]=o;localStorage.setItem(PROG_KEY,JSON.stringify(a))}catch(e){}};
-/* 🏅 huy hiệu Boo của bé đang dùng máy, theo từng Part (assign/khen.js ghi); null: khách hoặc giáo viên */
-const huyBe=()=>{try{if(sessionStorage.getItem('pk-teacher')||sessionStorage.getItem('pk-office')||sessionStorage.getItem('pk-portal')||localStorage.getItem('pk-gv')||!(localStorage.getItem('pka-hs')||sessionStorage.getItem('pka-assign')))return null;const s=JSON.parse(localStorage.getItem('pka-student'));return s?(JSON.parse(localStorage.getItem('pk-huy-hieu'))||{})[s.nick||s.given||s.name]||{}:null}catch(e){return null}};
-const huyO=n=>h('span',{class:'huy-boo',role:'img','aria-label':n+' huy hiệu'},h('img',{src:'../../assign/khen/huy-hieu.png',alt:''}),h('b',{},String(n)));
 let progCur=null;window.addEventListener('pk-score',e=>{if(progCur)progSet(progCur.lv,progCur.t,progCur.code,e.detail)});
 /* Encrypted .bin files load from Hostinger first; GitHub (same folder as the page) is the fallback.
    File names never get reused for new content, so an old copy cannot be served by mistake. */
@@ -514,13 +511,13 @@ EX.app=async(opt)=>{
   c.append(h('h2',{},h('span',{class:'tag'},index.level),' ',test.title));
   test.papers.forEach(p=>{
    c.append(h('h3',{},p.name+(p.minutes?' · '+p.minutes+' minutes':'')));if(test.note)c.append(h('p',{class:'sub'},test.note));
-   const pg=progGet(index.level,test.id),hb=huyBe(),lvp=location.pathname.split('/').filter(Boolean).pop();c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}const hn=hb&&hb[lvp+'#/t/'+test.id+'/p/'+x.code];if(hn){a.classList.add('co-hh');a.append(huyO(hn))}return a})));
+   const pg=progGet(index.level,test.id);c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}return a})));
    const pp=p.parts.map(x=>Object.assign({paperName:p.name},x));
    if(!test.practiceOnly){const pb=h('div',{class:'btns pbar'});
     const b1=h('button',{class:'btn ghost',type:'button'},'🖨 Print '+p.name);b1.onclick=()=>EX.print(V,pp,'ws',index.level+' · '+test.title);
     const b2=h('button',{class:'btn ghost',type:'button'},'🖨 Print answers: '+p.name);b2.onclick=()=>EX.printKey(V,pp,index.level+' · '+test.title);
     pb.append(b1,b2);c.append(pb)}
-   if(!test.practiceOnly)c.append(h('p',{},h('a',{class:'btn gold',href:'#/t/'+test.id+'/full/'+p.code,style:'text-decoration:none;display:inline-block'},'⏱ Start full '+p.name)))})}
+   if(!test.practiceOnly)c.append(h('p',{},h('a',{class:'btn gold',href:'#/t/'+test.id+'/full/'+p.code,style:'text-decoration:none;display:inline-block'},'⏱ Start full '+p.name)))});document.dispatchEvent(new CustomEvent('pk:parts'))}   /* assign/mon-boo.js gắn món ăn vào góc từng Part */
  async function practicePart(test,code){
   const all=flat(test);const i=all.findIndex(x=>x.code===code);const part=all[i];if(!part)return testHome(test);
   root.append(crumb(link('🏠 '+index.level,'#/'),link(test.title,'#/t/'+test.id),part.paperName+' '+part.name));
