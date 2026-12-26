@@ -366,7 +366,7 @@
 
     /* ---------- lớp phụ đạo ---------- */
     /* lương chỉ tài khoản Tổng nhập; chỉ ghi, không hiện lại mức đang dùng (xem ở mục Tính lương) */
-    var sep = u === 'Tổng';
+    var sep = window.PKVP ? PKVP.tong(u) : u === 'Tổng';
     function tien(v) { var t = String(v || '').trim().toLowerCase(), m; if (!t) return null; m = t.match(/^(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(k|đ|d)?$/); if (!m) return NaN; var n = +m[1].replace(/[.,]/g, ''); return m[2] === 'k' || (n > 0 && n < 1000) ? n * 1000 : n; }
     function luongInp(v) {
       var i = inp(v, 'VD: 150.000', { inputmode: 'numeric', disabled: S.pdl ? null : '' }); i.onblur = function () { var n = tien(i.value); if (n) i.value = n.toLocaleString('vi-VN'); }; return i;

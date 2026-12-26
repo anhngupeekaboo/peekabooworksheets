@@ -8,7 +8,7 @@
 <script>
 (function () {
   var get = function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, o = get('pk-office'), t = get('pk-portal'), u = o ? o.u : t && t[0], p = o ? o.p : t && t[1];
-  if (o && o.u !== 'Tổng' || !o) document.querySelector('.ve').remove();   /* trang danh sách lesson plan chỉ Dashboard xem */
+  if (o && o.u !== 'Tổng' && o.nhom !== 'ad' || !o) document.querySelector('.ve').remove();   /* trang danh sách lesson plan chỉ Dashboard xem */
   if (!u || !p) { if (window.PKGate) PKGate(); else document.getElementById('ds').textContent = 'Cô đăng nhập ở trang giáo viên hoặc Dashboard rồi mở lại trang này nhé.'; return; }
   PKClub.mount(document.getElementById('ds'), { bai: 1 });
   PKClub.init(window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec', u, p);

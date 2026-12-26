@@ -58,7 +58,7 @@
     var kq = el('div', { hidden: '' }); wb.append(kq);   /* 📊 Kết quả: office/kq.js vẽ */
     fwrap.hidden = true; wk.hidden = true;
     /* thanh mục nằm ngay trên thanh trên cùng (cạnh logo), kèm nút Đăng xuất */
-    var hd = document.querySelector('header.bar1 .wr'), bye = el('button', { class: 'pd-bye', type: 'button' }, ['Đăng xuất']);
+    var hd = document.querySelector('header.bar1 .wr'), bye = el('button', { class: 'pd-bye', type: 'button' }, ['Đăng xuất' + (PKVP.toi ? ' · ' + PKVP.toi.ten : '')]);
     bye.onclick = function () { sessionStorage.removeItem('pk-office'); sessionStorage.removeItem('pk-teacher'); location.reload(); };
     if (hd) { hd.parentNode.classList.add('pd-top'); hd.append(back, bye); document.body.classList.add('pd-in'); }
     var C = PKCenter.mount(holder, EP, u, p, { onData: paintData,
