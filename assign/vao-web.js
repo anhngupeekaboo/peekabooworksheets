@@ -64,7 +64,7 @@
   function khach() { try { LS.removeItem('pka-hs'); } catch (e) {} put('pka-khach', Date.now()); dong(); }
   function hoi() {
     S = {};
-    ve('wow', 'Peekaboo! Ai đang truy cập vậy nhỉ?', [el('div', { class: 'vw-2' }, [el('a', { class: 'vw-a', href: ROOT + 'giaovien/' }, [boo('teacher'), 'Teacher']), el('button', { type: 'button', class: 's', on: buoc }, [boo('read'), 'Student'])]), nut('Bỏ qua', boQua, 'vw-l')], 1);
+    ve('wow', 'Peekaboo! Ai đang truy cập vậy nhỉ?', [el('div', { class: 'vw-2' }, [el('a', { class: 'vw-a', href: ROOT + 'giaovien/' }, [boo('co-giao'), 'Teacher']), el('button', { type: 'button', class: 's', on: buoc }, [boo('read'), 'Student'])]), nut('Bỏ qua', boQua, 'vw-l')], 1);
   }
   function boQua() {
     ve('shocked', 'Khoan đã!', [el('p', { class: 'vw-t' }, ['Nếu con là học sinh Peekaboo thì đừng bỏ qua nhé. Con nhập tên để cô ghi nhận bài của con.']), nut('Con là học sinh Peekaboo', buoc, 'vw-c'), nut('Vào web với tư cách khách', khach, 'vw-l')], 3);
