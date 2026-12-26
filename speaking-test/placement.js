@@ -105,7 +105,7 @@
     return box;
   }
   function results(o, st) {
-    var s = el('section', { class: 'plx' }, [el('h2', {}, ['📊 Kết quả Placement Test'])]), body = el('div', {}, ['Đang tải…']); s.append(body);
+    var s = el('section', { class: 'plx' }, [el('h2', {}, ['Kết quả Placement Test'])]), body = el('div', {}, ['Đang tải…']); s.append(body);
     if (!o || !o.EP) { body.textContent = 'Đăng nhập Văn phòng hoặc Tổng để xem kết quả.'; return s; }
     fetch(o.EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'pt_ds', gv: o.u, pw: o.p }) })
       .then(function (x) { return x.json(); }).then(function (j) {
@@ -118,7 +118,7 @@
         function draw() {
           list.textContent = ''; var k = q.value.trim().toLowerCase();
           j.items.filter(function (r) { return (!f.value || r.lv === f.value) && (!k || r.ten.toLowerCase().indexOf(k) >= 0); }).forEach(function (r) {
-            var d = el('details', { class: 'ptr' }), sm = el('summary', {}, [el('b', {}, [r.ten]), ' · ' + (r.tuoi ? r.tuoi + ' tuổi · ' : '') + (LVN[r.lv] || r.lv) + ' Đề ' + r.de + ' · ' + r.at,
+            var d = el('details', { class: 'ptr' }), sm = el('summary', {}, [el('span', { class: 'pt1' }, [el('b', {}, [r.ten]), el('small', {}, [(r.tuoi ? r.tuoi + ' tuổi · ' : '') + (LVN[r.lv] || r.lv) + ' Đề ' + r.de + ' · ' + r.at])]),
               el('span', { class: 'pts2' }, ['L ' + pc(r.l) + ' · R ' + pc(r.r) + ' · W ' + pc(r.wgv !== '' && r.wgv != null ? r.wgv : r.w) + ' · Tổng ' + pc(r.tot)])]);
             d.append(sm); if (r.sdt) d.append(el('p', { class: 'ptm2' }, ['SĐT phụ huynh: ' + r.sdt]));
             d.addEventListener('toggle', function () { if (d.open && !d.dataset.v) { d.dataset.v = 1; d.append(detail(r, o)); } });
@@ -142,8 +142,53 @@
       '.ptd h4{margin:12px 0 4px}.ptt{border-collapse:collapse;width:100%;margin:4px 0}.ptt th,.ptt td{border-bottom:1px solid #F2E3A6;padding:5px 8px;text-align:left;vertical-align:top}' +
       '.ptc{background:#FFF1C2;border-radius:999px;padding:4px 12px;font-weight:700}.ptw{white-space:pre-wrap;background:#FFFBEA;border-radius:12px;padding:10px 12px}.pte{margin:6px 0;padding-left:18px}.pte del{color:#b3261e}.pte ins{color:#14663a;text-decoration:none;font-weight:800}.pte span{color:#5B5F80}' +
       '.ptm2{color:#5B5F80;font-size:14px}.plx select,.plx input,.plx textarea{font:600 15px Nunito,sans-serif;padding:8px 12px;border:2px solid #F2E3A6;border-radius:12px}.plx input[type=number]{width:120px}.plx textarea{width:100%;box-sizing:border-box;margin-top:6px}';
-    document.head.append(s);
+    s.textContent += CSS2; document.head.append(s);
   }
+
+  /* ===== Mục Đề kiểm tra (Dashboard, Văn phòng): kiểu tờ đề thi ===== */
+  var LV = [['starters', 'Starters', 'Pre A1', '#2563B8'], ['movers', 'Movers', 'A1', '#C2410C'], ['flyers', 'Flyers', 'A2', '#6B4FBF'], ['ket', 'KET', 'A2 Key', '#1B7F4F'], ['pet', 'PET', 'B1 Preliminary', '#B3203A']];
+  var BASE = '../speaking-test/';
+  function a(href, t, cls) { return el('a', { class: cls || 'pill', href: href, target: '_blank', rel: 'noopener' }, [t]); }
+  function spk(s) { return L.filter(function (x) { return x.s === s; })[0]; }
+  /* nút của 1 đề viết · 1 đề Speaking (d = 0: cấp độ chỉ có 1 đề) · Mock test */
+  function nutViet(st, s, d) { return [a(ptLink(s, d, st.key), 'Làm online', 'pill solid'), a(ptLink(s, d, st.key, 1), 'In đề'), btn('Giao bài', function (b) { copy(ptLink(s, d, st.key), b); })]; }
+  function nutNoi(s, d) {
+    var x = spk(s); if (d) return [a(BASE + s + '/?t=' + d, 'Mở trên web', 'pill solid'), pdf(BASE, s + '-de' + d + '-cau-hoi', 'Câu hỏi'), pdf(BASE, s + '-de' + d + '-tranh', 'Tranh')];
+    return [a(BASE + s + '/', 'Mở trên web', 'pill solid')].concat(x.f.filter(function (f) { return f[1] !== 'phieu-cham'; }).map(function (f) { return pdf(BASE, s + '-' + f[1], f[0].replace(/ \(.*| test$/, '')); }));
+  }
+  function phieu(s) { return pdf(BASE, s + '-phieu-cham', 'Phiếu chấm'); }
+  function soNoi(s) { return spk(s).de ? [1, 2, 3] : [0]; }
+  function nutMock(s) { return [a('../cambridge/bank/' + s + '/', 'Mở 12 đề', 'pill solid')].concat(s === 'ket' ? [a('../cambridge/bank/ket-compact/', 'KET Compact')] : []); }
+  function dau(o) { return el('div', { class: 'dk-h' }, [el('h2', {}, ['Đề kiểm tra']), o || null]); }
+
+  /* tờ đề thu nhỏ: logo, cấp độ, tên bài, số đề; tranh: ảnh trang tranh Speaking */
+  var ANH = { starters: 'zoo', ket: 'hobbies', pet: 'part3' };
+  function to(x, ten, so, dong, cls, anh) { return el('div', { class: 'dk-to ' + (cls || ''), style: '--c:' + x[3], 'aria-hidden': 'true' }, [el('img', { src: '../assets/home/logo.png', alt: '' }), el('i', {}, [x[2]]), el('b', {}, [x[1]]), el('span', {}, [ten]), el('u', {}, dong.map(function (d) { return el('s', {}, [d]); })), so ? el('em', {}, [so]) : null, anh ? el('img', { class: 'dk-anh', src: BASE + 'img/' + x[0] + '/' + anh + '.jpg', alt: '' }) : null]); }
+  function o4(t, k) { return el('section', { class: 'dk-kh' }, [el('h3', {}, [t[0], el('small', {}, [t[1]])]), k]); }
+
+  /* mỗi đề là một tờ giấy có bìa, nút ngay bên dưới */
+  function trang(div, o, st) {
+    var tab = el('div', { class: 'dk-tab', role: 'group', 'aria-label': 'Cấp độ' }), than = el('div'), chon = 'starters', kq = results(o, st), len = btn('Kết quả đã nộp', function () { kq.scrollIntoView({ behavior: 'smooth' }); });
+    function mot(t, nut) { return el('div', { class: 'dk-mot' }, [t, el('div', { class: 'plr' }, nut)]); }
+    function ve() {
+      [].forEach.call(tab.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === chon)); });
+      var x = LV.filter(function (y) { return y[0] === chon; })[0];
+      than.replaceChildren(el('div', { class: 'dk-doi' }, [
+        o4(['Placement Test viết', 'Nộp xong tự chấm'], el('div', { class: 'dk-ds' }, [1, 2, 3].map(function (d) { return mot(to(x, 'Placement Test', 'Đề ' + d, ['Listening', 'Reading', 'Writing']), nutViet(st, chon, d)); }))),
+        o4(['Mock test', 'Làm trên web'], el('div', { class: 'dk-ds' }, [mot(to(x, 'Mock test', '12 đề', ['Listening', 'Reading', 'Writing'], 'chong'), nutMock(chon))]))]),
+        o4(['Placement Test Speaking', 'Chấm trên web hoặc in ra giấy'], el('div', { class: 'dk-ds' }, soNoi(chon).map(function (d) { return mot(to(x, 'Speaking', d ? 'Đề ' + d : '', [], 'tranh', d ? 't' + d + '-story' : ANH[chon]), nutNoi(chon, d)); }).concat([mot(to(x, 'Phiếu chấm', '', ['Good', 'OK', 'Not yet'], 'bang'), [phieu(chon)])]))));
+    }
+    LV.forEach(function (x) { var b = el('button', { type: 'button', 'data-s': x[0], style: '--c:' + x[3] }, [x[1], el('small', {}, [x[2]])]); b.onclick = function () { chon = x[0]; ve(); }; tab.append(b); });
+    st.redraw = ve; ve(); div.append(dau(len), tab, than, kq);
+  }
+
+  var CSS2 = '.dk{padding:14px 0 24px}.dk :is(h2,h3,h4,p){margin:0}.dk-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:4px 0 16px}.dk-h h2{font-size:clamp(28px,4vw,36px)}.dk .plx{margin-top:32px}.dk .plx>h2{margin-bottom:10px}.dk .plx select{background:#fff;color:#22264A}.dk .ptl{margin-top:12px}.dk :is(button,a):focus-visible{outline:3px solid #F7921D;outline-offset:2px}.dk .plr{margin:0}.dk .plr b{min-width:0}.dk .pill{min-height:44px;white-space:nowrap}' +
+    '.dk .ptr{padding:12px 16px}.dk .ptr summary{list-style:none;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}.dk .ptr summary::-webkit-details-marker{display:none}.dk .pt1{flex:1 1 200px;min-width:0}.dk .pt1 b{display:block;font-size:17px}.dk .pt1 small{font-size:14.5px;font-weight:600;color:#5B5F80}' +
+    '.dk-tab{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.dk-tab button{all:unset;box-sizing:border-box;cursor:pointer;font:800 20px/1.1 "Baloo 2",Nunito,sans-serif;color:var(--c);background:#fff;border-radius:14px;padding:10px 20px;min-height:48px;box-shadow:inset 0 0 0 2px #F2E3A6}.dk-tab small{font:700 14px Nunito,sans-serif;margin-left:8px;color:#5B5F80}.dk-tab button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:none}.dk-tab button[aria-pressed=true] small{color:#fff}' +
+    '.dk-kh{margin-bottom:34px}.dk-kh>h3{font-size:24px;margin-bottom:14px}.dk-kh>h3 small{font:600 15px Nunito,sans-serif;color:#5B5F80;margin-left:12px}.dk-ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}.dk-mot .plr{margin-top:14px}.dk-mot .plr .pill{padding:5px 12px}' +
+    '.dk-to{position:relative;background:#fff;aspect-ratio:210/250;padding:9% 10%;box-sizing:border-box;box-shadow:0 1px 2px #22264a26,0 8px 20px #22264a1f;border-top:9px solid var(--c);display:flex;flex-direction:column;container-type:inline-size}.cam .dk-to img{width:42%;height:auto;align-self:flex-start}.dk-to i{font:700 max(6.5cqw,13px)/1.2 Nunito,sans-serif;color:#5B5F80;margin-top:13cqw}.dk-to b{font:800 19cqw/1 "Baloo 2",Nunito,sans-serif;color:var(--c)}.dk-to span{font:800 9cqw/1.2 "Baloo 2",Nunito,sans-serif;color:#22264A}.dk-to u{text-decoration:none;margin-top:auto;display:grid;gap:3cqw;padding-right:34cqw}.dk-to s{text-decoration:none;font:600 max(6cqw,12px)/1.25 Nunito,sans-serif;color:#5B5F80;border-bottom:1px solid #D9DCEA;padding-bottom:1cqw}.dk-to em{position:absolute;right:8%;bottom:8%;font:800 10.5cqw/1 "Baloo 2",Nunito,sans-serif;color:#fff;background:var(--c);padding:3.5cqw 5cqw 2.5cqw;border-radius:8px}.dk-to.chong{box-shadow:6px 6px 0 -1px #fff,7px 7px 0 0 #D9DCEA,13px 13px 0 -1px #fff,14px 14px 0 0 #D9DCEA,0 1px 2px #22264a26}.dk-to.bang u{padding-right:0}.cam .dk-to .dk-anh{order:9;position:static;width:100%;height:42%;object-fit:cover;margin-top:auto;border-radius:6px}.dk-to.tranh em{bottom:auto;top:7%;font-size:9cqw}.dk-to.tranh i{margin-top:9cqw}.dk-doi{display:grid;grid-template-columns:3fr 1fr;gap:0 28px}.dk-doi>:first-child .dk-ds{grid-template-columns:repeat(3,minmax(0,1fr))}.dk-doi>:last-child .dk-ds{grid-template-columns:minmax(0,1fr)}' +
+    '@media(max-width:1100px){.dk-ds{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
+    '@media(max-width:700px){.dk-doi{grid-template-columns:minmax(0,1fr)}.dk-doi>:first-child .dk-ds{grid-template-columns:minmax(0,1fr)}.dk-to.tranh em{font-size:12cqw}.dk-to i{display:none}.dk-to b{margin-top:8cqw}.dk-to s{font-size:10px}.dk-tab{gap:6px}.dk-tab button{font-size:17px;padding:8px 13px;min-height:44px}.dk-tab small{display:none}.dk-ds{grid-template-columns:minmax(0,1fr);gap:14px}.dk-kh>h3 small{display:block;margin:0}.dk-mot{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center}.dk-mot .plr{margin:0}.dk-to.chong{margin-right:10px}}';
   window.PKPlace = {
     TEN: '📝 Đề kiểm tra',
     box: function (base) {
@@ -152,6 +197,6 @@
         el('p', {}, ['Speaking test đầu vào 2027. Mở trên web để chấm trực tiếp, hoặc tải PDF để in.']),
         el('div', { class: 'plg' }, L.map(function (x) { return card(base, x); }))]);
     },
-    mount: function (div, EP, u, p) { if (!div.firstChild) { css(); var st = {}, o = EP ? { EP: EP, u: u, p: p } : null; div.append(mock(), written(st), this.box('../speaking-test/'), results(o, st)); } }
+    mount: function (div, EP, u, p) { if (!div.firstChild) { css(); var st = {}, o = EP ? { EP: EP, u: u, p: p } : null; var w = el('div', { class: 'dk' }); trang(w, o, st); div.append(w); } }
   };
 })();
