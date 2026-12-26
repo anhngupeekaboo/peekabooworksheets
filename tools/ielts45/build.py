@@ -241,25 +241,26 @@ HEAD = '''<!DOCTYPE html>
 def page(d, part, n, x, items, body, js, sub):
     g, title, boo = info(x); N = len(items)
     crumb = f'IELTS 4.0–5.5 · Day {d["day"]}' + ('' if part == 'cls' else ' · Homework')
-    dots = ''.join(f'<li class="{"c" if i == n else "d" if i < n else ""}"><a href="../bai-{i}/" title="{e(info(y)[1])}"{" aria-current=page" if i == n else ""}>{i}</a></li>' for i, y in enumerate(items, 1))
+    TAB = {'Vocabulary + Grammar': 'Vocabulary', 'Vocabulary + Reading': 'Vocabulary', 'Writing + Grammar': 'Writing', 'Writing Task 1': 'Writing', 'Writing Task 2': 'Writing', 'Speaking Part 1': 'Speaking', 'Speaking Part 2': 'Speaking'}
+    tab = lambda y: info(y)[1] if y['t'] in ('flash', 'match') else TAB.get(info(y)[0], info(y)[0])
+    dots = ''.join(f'<li class="{"c" if i == n else "d" if i < n else ""}"><a href="../bai-{i}/" title="{e(info(y)[1])}"{" aria-current=page" if i == n else ""}><b>{i}</b>{e(tab(y))}</a></li>' for i, y in enumerate(items, 1))
     prev = ('../', '← All lessons') if n == 1 else (f'../bai-{n-1}/', f'← Part {n-1}')
     nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=3">
-<style>.prt{{border:0;border-radius:999px;padding:6px 14px;min-height:38px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}}</style>
+<link rel="stylesheet" href="../assets/i45.css?v=4">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
-<script src="../assets/i45.js?v=3"></script>
+<script src="../assets/i45.js?v=4"></script>
 </head>
 <body class="ws ws-ex">
-<div class="zbar"><a class="home" href="../">🏠 {e(f"Day {d['day']}" + ("" if part == "cls" else " · Homework"))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 Print</button></div>
+<div class="zbar"><a class="home" href="../">← {e(f"Day {d['day']}" + ("" if part == "cls" else " · Homework"))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
 <div class="page">
-<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{e(crumb.upper())} · PART {n}</span><h1>{e(title)}</h1><p>{e(sub)}</p></div><img class="ws-boo" src="../../theme/boo/{boo}.png" alt=""></div></div></header>
 <ol class="stp" aria-label="Parts of this lesson">{dots}</ol>
+<header class="hd"><img src="../../theme/boo/{boo}.png" alt=""><div><h1>{e(title)}</h1><p>{e(sub)}</p></div></header>
 <main class="wrap">
-<div class="bub"><img src="../../theme/boo/chat.png" alt=""><p>{e(x.get("say", SAY.get(x["t"], "")))}</p></div>
+<p class="sy">💬 {e(x.get("say", SAY.get(x["t"], "")))}</p>
 {body}<nav class="nav"><a href="{prev[0]}">{prev[1]}</a><a href="{nxt[0]}">{nxt[1]}</a></nav>
 <p style="text-align:center;color:#75694d;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com</p>
 </main></div>
@@ -274,36 +275,30 @@ document.getElementById('prt').addEventListener('click',()=>window.print());
 
 def hub(d, part, items, subs):
     dn = d['day']; home = part != 'cls'; name = folder(d, part)
-    rows, last = '', None
-    for n, x in enumerate(items, 1):
-        g, t, boo = info(x)
-        if g != last: rows += f'<h2 class="ws-h">{e(g)}</h2>\n'; last = g
-        rows += f'<a class="ws-row" href="bai-{n}/"><b>{n}</b><img src="../theme/boo/{boo}.png" alt=""><span>{e(t)}<small>{e(subs[n-1])}{"" if home else f" · ⏱ {d["mins"][n-1]} min"}</small></span><i>›</i></a>\n'
-    a, b, c = d['path']
-    path = f'<ol class="pth"><li><b>⏪ {"Before Unit 1" if dn == 1 else f"Day {dn-1}"}</b>{e(a)}</li><li class="t"><b>⭐ Today</b>{e(b)}</li><li><b>⏩ {f"Day {dn+1}"}</b>{e(c)}</li></ol>'
+    def row(u, n, t, small, right='', boo='', out=''):
+        im = f'<img src="../theme/boo/{boo}.png" alt="">' if boo else ''; tag = f'a href="{e(u)}"{out}' if u else 'div'
+        return f'<{tag} class="rw"><b>{n}</b>{im}<span>{e(t)}<small>{e(small)}</small></span>{f"<em>{right}</em>" if right else ""}{"<i>›</i>" if u else ""}</{"a" if u else "div"}>\n'
+    on = ''.join(row(f'bai-{n}/', n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1))
     if home:
+        on += row('', '🎤', d['app'].replace('Speaking app: ', 'Speaking: '), 'Record and submit in the Speaking app')
+        bk = ''.join(row('', '✏️', t, 'Write in the book and bring it to the next lesson') for t in d['book'].split(' · '))
         ex = ''
         for m in range(0, len(d['extra']), 2):
-            ex += f'<h2 class="ws-h">Extra practice · Home day {m//2+1}</h2>\n'
-            for k, t, u in d['extra'][m:m+2]:
-                out = ' target="_blank" rel="noopener"' if u.startswith('http') else ''
-                ex += f'<a class="ws-row" href="{e(u)}"{out}><b>{k}</b><img src="../theme/boo/{"listen" if k == "L" else "read"}.png" alt=""><span>{e(t)}<small>{"Listening" if k == "L" else "Reading"}</small></span><i>›</i></a>\n'
-        rows += f'<h2 class="ws-h">Speaking and books</h2>\n<div class="ws-row" style="cursor:default"><b>🎤</b><img src="../theme/boo/speak.png" alt=""><span>{e(d["app"])}<small>Record and submit in the app</small></span><i></i></div>\n<div class="ws-row" style="cursor:default"><b>✏️</b><img src="../theme/boo/write.png" alt=""><span>{e(d["book"])}<small>Write in the book and bring it to the next lesson</small></span><i></i></div>\n' + ex
-    links = f'<a class="ws-btn ws-ghost" href="{name}.pdf" download>📄 Download PDF</a>'
-    sub = 'Finish each part, then submit it to your teacher!' if home else d['pages']
+            ex += f'<h3>Set {m//2+1}</h3>\n' + ''.join(row(u, '🎧' if k == 'L' else '📖', t, 'Listening' if k == 'L' else 'Reading', '', '', ' target="_blank" rel="noopener"' if u.startswith('http') else '') for k, t, u in d['extra'][m:m+2])
+        rows = f'<div class="d3"><section class="s1"><h2>💻 Online worksheets</h2>\n{on}</section>\n<section class="s2"><h2>📗 Workbook</h2>\n{bk}</section>\n<section class="s3"><h2>🎧 Extra practice</h2>\n<p>Do one set a day.</p>{ex}</section></div>\n'
+    else:
+        a, b, c = d['path']
+        rows = f'<div class="aim"><p><b>Remember</b>{e(a)}</p><p class="t"><b>Today</b>{e(b)}</p></div>\n<section class="s1 one"><h2>💻 In-class worksheets <small>{sum(d["mins"])} minutes</small></h2>\n{on}</section>\n'
+    base = folder(d, 'cls'); sw = f'<nav class="dsw" aria-label="Day {dn}"><a href="../{base}/"{"" if home else " aria-current=page"}>In class</a><a href="../{base}-ve-nha/"{" aria-current=page" if home else ""}>Homework</a></nav>'
     assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
     return HEAD.format(t=f'IELTS 4.0–5.5 · Day {dn}{" · Homework" if home else ""} · {e(d["title"])}', a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
-<link rel="stylesheet" href="assets/i45.css?v=3">
+<link rel="stylesheet" href="assets/i45.css?v=4">
 </head>
-<body class="ws">
-<header class="ws-top"><div class="ws-in">
-<div class="ws-bar"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a></div>
-<div class="ws-hero"><div class="ws-txt"><span class="ws-pill">IELTS 4.0–5.5 · UNIT {d["unit"][0]} · DAY {dn}{" · HOMEWORK" if home else ""}</span><h1>{e(d["en"] if not home else "Homework: " + d["en"])}</h1><p>{e(sub)}</p></div><img class="ws-boo" src="../theme/boo/{"cheer" if home else d["boo"]}.png" alt=""></div>
-</div></header>
+<body class="ws day">
+<header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>
 <main class="ws-in ws-main">
-<div class="ws-acts"><a class="ws-btn" href="bai-1/">▶ Start</a>{links}</div>
-{path}
-{rows}<p class="ws-foot">PEEKABOO ENGLISH CENTER · Unit {d["unit"][0]}: {e(d["unit"][1])}</p>
+<div class="dh"><img src="../theme/boo/{"cheer" if home else d["boo"]}.png" alt=""><div><p class="k">IELTS 4.0–5.5 · Unit {d["unit"][0]}: {e(d["unit"][1])}</p><h1>Day {dn} · {e(d["en"])}</h1><p>{e("Finish each part and submit it to your teacher." if home else d["pages"])}</p></div><a class="prt" href="{name}.pdf" download title="Download PDF to print" aria-label="Download PDF to print">🖨</a></div>
+{rows}<p class="ws-foot">PEEKABOO ENGLISH CENTER</p>
 </main>
 <script src="../lookup/lookup.js" defer></script>
 </body>
