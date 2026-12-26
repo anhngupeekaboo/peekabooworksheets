@@ -23,7 +23,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../office/video.js?v=1"></script><script src="cls.js?v=32"></script><script src="../assign/teach.js?v=13"></script><script src="../office/pnx-thanh.js?v=6"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=9"></script><script src="../office/board.js?v=2"></script><script src="../office/phudao.js?v=6"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/mock.js?v=1"></script><script src="../office/huong-dan.js?v=21"></script><script src="../office/kq.js?v=5"></script><script src="../office/loc-cot.js?v=1"></script><script src="../office/baocao.js?v=3"></script><script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script><script src="../office/onthi.js?v=1"></script><script src="lich.js?v=5"></script><script src="../office/ghichu.js?v=3"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
+<script src="../office/video.js?v=1"></script><script src="cls.js?v=32"></script><script src="../assign/teach.js?v=13"></script><script src="../office/pnx-thanh.js?v=6"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=9"></script><script src="../office/board.js?v=2"></script><script src="../office/phudao.js?v=6"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/mock.js?v=1"></script><script src="../office/huong-dan.js?v=21"></script><script src="../office/kq.js?v=5"></script><script src="../office/loc-cot.js?v=1"></script><script src="../office/baocao.js?v=3"></script><script src="../assign/viet.js?v=1"></script><script src="../office/baiviet.js?v=1"></script><script src="../office/onthi.js?v=1"></script><script src="lich.js?v=5"></script><script src="../office/club.js?v=1"></script><script src="../office/ghichu.js?v=4"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
 <script>
 (function () {
   var EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
@@ -158,7 +158,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     /* 🔁 buổi dạy thay sắp tới (tên cô trên Lịch dạy của lớp khác): mở được lesson plan của lớp đó */
     var thayB = el('div');
     if (!ALL && !window.PK_XEM) thay(thayB);
-    if (!j.classes.length && !ALL) { main.append(thayB, el('p', {}, ['You have no classes in the teaching schedule this month.']), PKC.study(false)); return; }
+    if (!j.classes.length && !ALL) { var ecB = el('div'); main.append(thayB, el('p', {}, ['You have no classes in the teaching schedule this month.']), ecB, PKC.study(false)); PKClub.mount(ecB); return; }   /* cô chưa có lớp vẫn thấy buổi English Club của mình */
     /* lớp có buổi học hôm nay lên đầu, sau đó các lớp theo buổi học kế tiếp gần nhất */
     var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], t0 = new Date().getDay();
     function wait(c) {

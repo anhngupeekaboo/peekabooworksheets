@@ -588,4 +588,26 @@ ok('ôn thi: cô hỗ trợ giao bài, bé nộp thì hiện ở nhóm, cô ch�
   /* đổi tên bé: nhóm và kết quả đi theo tên mới */
   r = call(y, { type: 'hs_edit', ten: 'LÊ MINH (Leo)', lop: LB, row: 4, moi: { ten: 'Lê Minh Khôi', nick: 'Leo' } }); assert(r.ok && !r.note, r.error || r.note); k = call(y, { type: 'ot' }).nhom[0]; assert.equal(k.be[0].n, 'Lê Minh Khôi'); assert(k.kq[0].s.some(function (s) { return s[0] === 'Lê Minh Khôi' && s[1]; }));
 });
+ok('English Club: tạo, ba mẹ đăng ký, giáo viên chỉ sửa buổi của mình, bé chọn tên và xem điểm', function () {
+  var y = file('2026-12-26T09:00:00+07:00'), LB = '2025_FLYERS-30-Ms Lan-A41', LA = '2025_STARTERS-24-Ms Lan-A93';
+  G.dshs(y, [[LB, 'Ms Lan', 3500000, 0, 'NOT'], [LA, 'Ms Lan', 1, 0, 'NOT']], [['LÊ MINH (Leo)', '2016', 'Ba Minh', '0900 000 002', LB], ['TRẦN BẢO AN (Tom)', '2016', 'Mẹ An', '0900 000 003', LA]], []);
+  var ph = function (o) { return y.post(o); }, moi = { type: 'ec_luu', d: '2026-12-26', tu: '15:30', den: '16:30', co: 'Ms. Giang', cd: 'Từ vựng Tết', dp: 'Áo Club', bt: 'https://x.test/english-club/movers-tet/' };
+  assert.match(call(y, Object.assign({}, moi, { den: '15:00' })).error, /Giờ kết thúc/); assert.match(call(y, Object.assign({}, moi, { co: 'Ai đó' })).error, /chọn giáo viên/); assert.equal(call(y, { type: 'ec' }).items.length, 0);
+  var tom = ph({ type: 'ph_tim', q: 'tom' }).be[0], leo = ph({ type: 'ph_tim', q: 'leo' }).be[0], o = call(y, Object.assign({ hs: [{ id: tom.id }, { id: 'bịa' }] }, moi)); assert(o.ok, o.error); assert.equal(o.items[0].hs.length, 1); var id = o.moi;
+  /* trang ba mẹ: không có danh sách bé */
+  var b = ph({ type: 'ec_buoi', id: id }); assert.deepEqual(Object.keys(b).sort(), ['cap', 'cd', 'd', 'den', 'dp', 'gv', 'mo', 'ok', 'tu']); assert.equal(b.mo, 1);
+  assert.equal(ph({ type: 'ec_dk', id: id, be: 'bịa' }).ok, false); assert.equal(ph({ type: 'ec_buoi', id: '' }).ok, false);
+  assert.equal(ph({ type: 'ec_dk', id: id, be: leo.id }).da, 0); assert.equal(ph({ type: 'ec_dk', id: id, be: leo.id }).da, 1);
+  /* cô lưu khi chưa thấy Leo vừa đăng ký: vẫn giữ Leo; đã thấy mà bỏ ra thì mất */
+  o = call(y, Object.assign({}, moi, { id: id, cu: [tom.id], hs: [{ id: tom.id, co: 1 }] })); assert.deepEqual(Array.from(o.items[0].hs).map(function (h) { return h.k + h.co + h.dk; }), ['Tom10', 'Leo01']);
+  y.pw('Ms. Giang', 'g'); y.pw('Ms. Lan', 'l'); var gi = function (a) { return y.post(Object.assign({ gv: 'Ms. Giang', pw: 'g' }, a)); }, lan = function (a) { return y.post(Object.assign({ gv: 'Ms. Lan', pw: 'l' }, a)); };
+  assert.equal(gi({ type: 'ec' }).items.length, 1); assert.equal(lan({ type: 'ec' }).items.length, 0); assert.equal(lan(Object.assign({}, moi, { id: id })).ok, false); assert.equal(lan({ type: 'ec_kq', id: id }).ok, false); assert.equal(gi(Object.assign({}, moi)).ok, false); assert.equal(gi({ type: 'ec_xoa', id: id }).ok, false); assert.equal(y.post({ type: 'ec', gv: 'Ms. Giang', pw: 'sai' }).ok, false);
+  o = gi(Object.assign({}, moi, { id: id, d: '2027-01-01', co: 'Ms. Lan', tl: '- Dòng 1\nDòng 2' })); assert.equal(o.items[0].d, '2026-12-26'); assert.equal(o.items[0].tl, '- Dòng 1\nDòng 2'); assert.equal(o.items[0].hs.length, 2);
+  assert.deepEqual(Array.from(y.g.rosterOf_('ENGLISH CLUB')).map(function (x) { return x[2]; }), ['Tom', 'Leo']);
+  var bai = function (u, b) { var r = []; r[y.g.C.name] = 'Lê Minh'; r[y.g.C.nick] = 'Leo'; r[y.g.C.cls] = 'ENGLISH CLUB'; r[y.g.C.sec] = 'Bài 1'; r[y.g.C.last] = b; r[y.g.C.total] = 15; r[y.g.C.url] = 'https://x.test/english-club/' + u; return r; };
+  y.g.weekRows_ = function () { return [bai('movers-tet/bai-1/?b=1', 14), bai('noel/bai-1/', 1)]; };
+  var kq = gi({ type: 'ec_kq', id: id }).kq; assert.equal(kq.length, 1); assert.equal(kq[0].t, 'Lê Minh'); assert.equal(kq[0].bai.length, 1); assert.equal(kq[0].bai[0].b, 14);
+  y.setNow('2026-12-26T16:31:00+07:00'); assert.equal(ph({ type: 'ec_buoi', id: id }).mo, 0); assert.match(ph({ type: 'ec_dk', id: id, be: tom.id }).error, /đã kết thúc/);
+  assert.equal(call(y, { type: 'ec_xoa', id: id }).items.length, 0); assert.equal(ph({ type: 'ec_buoi', id: id }).ok, false); assert.equal(y.g.rosterOf_('ENGLISH CLUB').length, 0);
+});
 console.log(n + ' phần đều đạt');
