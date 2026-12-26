@@ -1,5 +1,5 @@
 /* 🍓 Đồ ăn cho Boo: mỗi Part (hoặc bài) làm xong đổi ra một món theo điểm quy về thang 10: 1 điểm Candy … 5 điểm Strawberry … 10 điểm Ice cream.
-   Mỗi bài giữ lần cao nhất, làm lại chỉ cộng phần hơn. Lưu trên máy của bé (localStorage pk-mon-boo), tách khỏi điểm vinh danh.
+   Mỗi bài giữ lần cao nhất, làm lại chỉ cộng phần hơn. Lưu trên máy của bé (localStorage pk-mon-boo) và trên hệ thống (lệnh boo_nuoi trong apps-script, theo lớp + tên + nickname), đổi máy vẫn còn; tách khỏi điểm vinh danh.
    Dùng ở: phiếu khen (khen.js), thẻ nhắc nộp bài (assign.js remind), góc từng Part của đề thi thử (exam.js báo pk:parts), thẻ tên góc trái (vao-web.js). */
 (function () {
   if (window.PKMon) return;
@@ -17,20 +17,28 @@
     ['Bubble tea', '<path d="M38 18 44 3" fill="none" stroke="#E8508A" stroke-width="6"/><path d="M14 22h36l-5 36q0 3-4 3H23q-4 0-4-3z" fill="#E9BE94"/><path d="M14 22h36l-1 9H15z" fill="#fff"/><g fill="#5A3217" stroke="none"><circle cx="25" cy="54" r="3.6"/><circle cx="33" cy="55" r="3.6"/><circle cx="40" cy="53" r="3.6"/><circle cx="29" cy="47" r="3.6"/><circle cx="37" cy="46" r="3.6"/></g><path d="M10 16h44v7H10z" fill="#FFD204"/>'],
     ['Ice cream', '<path d="M18 34h28L32 61z" fill="#F0A94B"/><path d="m24 36 12 17M40 36 28 53" fill="none" stroke="#B96A00" stroke-width="2"/><circle cx="22" cy="28" r="10" fill="#FF9DBB"/><circle cx="42" cy="28" r="10" fill="#FFE58A"/><circle cx="32" cy="17" r="11" fill="#fff"/><path d="M14 34q4 5 9 1 4 5 9 1 5 4 9-1 5 4 9-1" fill="none"/><circle cx="33" cy="5.5" r="3.5" fill="#E5484D"/>']
   ];
-  /* Boo lớn dần theo cân nặng (1 điểm = 1gr), không giới hạn: lớn tới tròn vo, từ 1000gr giữ cỡ và thêm dần phụ kiện rồi xe, sau 10000gr cứ thêm 1000gr được một ngôi sao.
-     Hình: theme/boo/lon/1.svg … 16.svg, theo đúng thứ tự này. [từ bao nhiêu gr, tên hoặc phụ kiện, cỡ khung khi chỉ hiện Boo] */
-  var MUC = [[0, 'Tiny Boo', 74], [50, 'Baby Boo', 88], [150, 'Little Boo', 102], [300, 'Chubby Boo', 126], [600, 'Round Boo', 154], [1000, 'áo đồng phục', 156], [1500, 'nón logo', 160], [2000, 'cờ Việt Nam', 160], [2500, 'kính tròn', 160], [3000, 'vòng xích vàng', 160], [3500, 'huy chương', 160],
-    [4000, 'xe đạp', 226], [5000, 'xe máy', 226], [6000, 'xe hơi', 226], [8000, 'máy bay', 226], [10000, 'tên lửa', 226]];
+  /* Boo lớn dần theo cân nặng (1 điểm = 1gr), không giới hạn: tới 1000gr thì tròn vo và giữ cỡ đó; đủ DAY gr thì được nuôi thêm Boo 2, Boo 1 vẫn ở lại, điểm sau đó nuôi Boo 2 lớn.
+     Hình: theme/boo/lon/1.svg … 5.svg, theo đúng thứ tự này. [từ bao nhiêu gr, tên, cỡ khung khi chỉ hiện Boo] */
+  var MUC = [[0, 'Tiny Boo', 74], [100, 'Baby Boo', 88], [300, 'Little Boo', 102], [600, 'Chubby Boo', 126], [1000, 'Round Boo', 154]], DAY = 2500;
   function muc(n) { var m = 0; MUC.forEach(function (x, i) { if (n >= x[0]) m = i; }); return m; }
-  /* Boo ngồi trên cân, mặt cân ghi n gr; mat: chỉ có Boo, cho thẻ tên */
+  /* cân nặng từng Boo: [n] hoặc [DAY, phần của Boo 2] */
+  function chia(n) { return n < DAY ? [n] : [DAY, n - DAY]; }
+  function ke(n) { var c = chia(n); return 'Boo nặng ' + c[0] + 'gr' + (c.length > 1 ? ', Boo 2 nặng ' + c[1] + 'gr' : ''); }
+  function anh(n) { return '<image href="' + LON + (muc(n) + 1) + '.svg" x="-16" y="14" width="236" height="152"/>'; }
+  /* Boo ngồi trên cân, mặt cân ghi số gr, hai Boo thì hai cân; mat: chỉ có Boo, cho thẻ tên */
   function boo(n, mat) {
-    var i = document.createElement('i'), m = muc(n), k = MUC[m][2], sao = Math.floor(n / 1000) - 10; i.className = 'mb-b'; i.setAttribute('role', 'img'); i.setAttribute('aria-label', 'Boo nặng ' + n + ' gr');
-    i.innerHTML = '<svg viewBox="' + (mat ? 100 - k / 2 + ' ' + (166 - k) + ' ' + k + ' ' + k : '-16 14 236 182') + '">' + (mat ? '' : '<path d="M46 162H154l7 24q1 6-5 6H44q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="38" y="158" width="124" height="7" rx="3.5" fill="#8FA3E8"/>') +
-      '<image href="' + LON + (m + 1) + '.svg" x="-16" y="14" width="236" height="152"/>' + (mat ? '' : '<rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + n + 'gr</text>' +
-      (sao < 1 ? '' : '<g transform="translate(188 0)"><path d="M8 30l7 14.5 16 2-12 11.2 3 16-14-7.7-14 7.7 3-16-12-11.2 16-2z" fill="#FFD204" stroke="#C98F0A" stroke-width="2.5" stroke-linejoin="round"/><text x="8" y="62" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="' + (sao < 10 ? 17 : 13) + '" fill="#C2410C">' + sao + '</text></g>')) + '</svg>'; return i;
+    var i = document.createElement('i'), c = chia(n), k = MUC[muc(c[0])][2]; i.className = 'mb-b' + (!mat && c.length > 1 ? ' hai' : ''); i.setAttribute('role', 'img'); i.setAttribute('aria-label', ke(n));
+    i.innerHTML = mat ? '<svg viewBox="' + (100 - k / 2) + ' ' + (166 - k) + ' ' + k + ' ' + k + '">' + anh(c[0]) + '</svg>' :
+      '<svg viewBox="24 44 ' + (c.length * 158 - 6) + ' 152">' + c.map(function (g, x) {
+        return '<g transform="translate(' + x * 158 + ' 0)"><path d="M46 162H154l7 24q1 6-5 6H44q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="38" y="158" width="124" height="7" rx="3.5" fill="#8FA3E8"/>' + anh(g) +
+          '<rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + g + 'gr</text></g>';
+      }).join('') + '</svg>'; return i;
   }
   /* câu nhắc mức kế tiếp */
-  function len(n) { var m = muc(n) + 1, k = MUC[m]; return 'Thêm ' + ((k ? k[0] : (Math.floor(n / 1000) + 1) * 1000) - n) + 'gr nữa là ' + (!k ? 'Boo có thêm 1 ngôi sao' : m < 5 ? 'thành ' + k[1] : 'Boo có ' + k[1]); }
+  function len(n) {
+    var c = chia(n), g = c[c.length - 1], k = MUC[muc(g) + 1], b = c.length > 1 ? 'Boo 2' : 'Boo';
+    return k ? 'Thêm ' + (k[0] - g) + 'gr nữa là ' + b + ' thành ' + k[1] : c.length > 1 ? 'Làm bài tiếp là Boo 2 nặng thêm nữa' : 'Thêm ' + (DAY - n) + 'gr nữa là được nuôi thêm Boo 2';
+  }
   function doc() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
   function diem(s, t) { return Math.max(1, Math.min(10, Math.round(s / t * 10))); }
   function hinh(d) { var i = document.createElement('i'); i.className = 'mb-i'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = '<svg viewBox="0 0 64 64"><g stroke="' + V + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' + MON[d - 1][1] + '</g></svg>'; return i; }
@@ -42,8 +50,23 @@
   function cong(be, P) {
     var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1; P.forEach(function (p) { var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
     try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(C, JSON.stringify([be, cuoi])); } catch (e) {}
-    var co = 0; for (var k in B) co += B[k]; if (them) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); return { them: them, co: co };
+    var co = 0; for (var k in B) co += B[k]; if (them) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them) gui(be); return { them: them, co: co };
   }
+  /* lưu cân nặng: gửi các bài đã làm của bé lên, nhận về bản đã gộp (mỗi bài giữ lần cao nhất). Gửi khi vừa được thêm đồ ăn, và mỗi 30 phút khi mở trang.
+     Chưa gửi được (mất mạng) thì lần mở trang sau gửi lại. Khách, giáo viên: không gửi */
+  var EP = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec', L = 'pk-mon-luu', dang = 0, nua = 0;
+  function gui(b) {
+    if (window.PKBOO_LON || !b || be() !== b) return; if (dang) { nua = 1; return; }
+    var h, s, a; try { h = JSON.parse(localStorage.getItem('pka-hs')); s = JSON.parse(localStorage.getItem('pka-student')) || {}; a = JSON.parse(sessionStorage.getItem('pka-assign')) || {}; localStorage.removeItem(L); } catch (e) { return; }
+    h = h && (h.nick || h.name) === b ? h : { name: s.given || s.name, nick: s.nick, cls: a.c }; if (!h.name || !h.cls) return;
+    dang = 1;
+    fetch(EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'boo_nuoi', lop: h.cls, n: h.name, k: h.nick && h.nick !== h.name ? h.nick : '', mon: doc()[b] || {} }) }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) return; var D = doc(), B = D[b] || (D[b] = {}), doi = 0; for (var k in r.mon) if (r.mon[k] > (B[k] || 0)) { B[k] = r.mon[k]; doi = 1; }
+      try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(L, JSON.stringify([b, Date.now()])); } catch (e) {}
+      if (doi) { goc(); document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: b, co: tong(b) } })); }
+    }).catch(function () {}).then(function () { dang = 0; if (nua) { nua = 0; gui(b); } });
+  }
+  function moGui() { var b = be(), l; try { l = JSON.parse(localStorage.getItem(L)); } catch (e) {} if (b && !(l && l[0] === b && Date.now() - l[1] < 18e5)) gui(b); }
   /* đọc lần lượt các file trong assign/khen/, ví dụ ['good-job', 'mon-8'] = "Good job! 8 cupcakes!" (diem-N: cả đề được thêm N gr, "44 grams!").
      iPhone chỉ cho phát tiếng khi đã có một lần chạm: chạm đầu tiên thì mở sẵn, sau đó dùng lại đúng thẻ audio này */
   function san() { document.removeEventListener('click', san, true); if (au) return; may(); au.src = GOC + 'awesome.mp3'; au.preload = 'auto'; au.muted = true; var p = au.play(); if (p) p.then(function () { if (au.muted) { au.pause(); au.muted = false; } }, function () { au.muted = false; }); }
@@ -85,7 +108,7 @@
   }
   var st = document.createElement('style'); st.textContent = '.mb-b{display:block;font-style:normal;flex:none}.mb-b svg{display:block;width:100%;height:100%}.mb-roi{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483640}@media print{.mb-roi{display:none}}.mb-i{display:block;width:30px;height:30px;flex:none}.mb-i svg{display:block;width:100%;height:100%}' +
     '.mb-g{position:absolute;top:-15px;right:-13px;width:30px;height:30px}.mb-n{position:absolute;right:-7px;bottom:-3px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#C2410C;border:2px solid #fff;box-sizing:border-box;color:#fff;font:800 11px/14px Nunito,sans-serif;text-align:center}.plist a.mb-co{position:relative;margin:8px 10px 2px 0}.hwa.mb-co,.htk a.mb-co{position:relative}.hwa .mb-g{top:-12px;right:-4px;width:36px;height:36px;z-index:2}.hwa.me .mb-g{right:auto;left:-15px}.hwa .mb-i{width:36px;height:36px}.htk .mb-g{top:-10px;right:-4px;z-index:2}.lst .mb-g{top:-11px;right:-7px;width:32px;height:32px;z-index:3}.lst .mb-i{width:32px;height:32px}.lcw .mb-g{top:1px;right:6px;width:26px;height:26px;z-index:2}.lcw .mb-i{width:26px;height:26px}'; document.head.append(st);
-  window.PKMon = { MON: MON, diem: diem, ten: function (d) { return MON[d - 1][0]; }, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, be: be };
-  document.addEventListener('pk:parts', goc); goc();
+  window.PKMon = { MON: MON, diem: diem, ten: function (d) { return MON[d - 1][0]; }, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, be: be };
+  document.addEventListener('pk:parts', goc); document.addEventListener('pk:vao', moGui); goc(); moGui();
   var cho; addEventListener('resize', function () { clearTimeout(cho); cho = setTimeout(goc, 200); });   /* đường ray vẽ lại khi đổi cỡ màn hình */
 })();

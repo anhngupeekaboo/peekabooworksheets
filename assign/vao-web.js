@@ -119,7 +119,7 @@
   function mon(ten) {
     if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=1' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
     var the = document.querySelector('.vw-k'), n = PKMon.tong(ten), cu = the && the.querySelector('.vw-m'); if (cu) cu.remove(); if (!the || !n) return;
-    the.classList.add('co-m'); the.append(el('span', { class: 'vw-m', 'aria-label': 'Boo nặng ' + n + ' gr' }, [PKMon.boo(n, 1), el('b', {}, [n + 'gr'])]));
+    the.classList.add('co-m'); the.append(el('span', { class: 'vw-m', 'aria-label': PKMon.ke(n) }, [PKMon.boo(n, 1), el('b', {}, [n + 'gr'])]));
   }
   document.addEventListener('pk:mon', function () { var h = hs(); if (h) mon(h.nick || h.name); });
   function doi() {
