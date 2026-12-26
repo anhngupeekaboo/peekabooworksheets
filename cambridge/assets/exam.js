@@ -430,10 +430,11 @@ EX.print=async(V,part,kind,level)=>{
  window.print()};
 const TK='pk-teacher';const TH='b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
 EX.isTeacher=()=>{try{return sessionStorage.getItem(TK)===TH}catch(e){return false}};
-EX.keyGate=async()=>{if(EX.isTeacher()||EX.ingon&&office())return true;
+/* mật khẩu in đáp án chỉ mở phần in (cờ pk-in), không mở chế độ giáo viên: chế độ đó đăng nhập bằng tài khoản ở nút 🔑 */
+EX.keyGate=async()=>{if(EX.isTeacher()||sessionStorage.getItem('pk-in')===TH||EX.ingon&&office())return true;
  const pw=window.prompt('Nhập mật khẩu giáo viên để in đáp án:');if(pw==null)return false;
  const d=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw.trim())))).map(b=>b.toString(16).padStart(2,'0')).join('');
- if(d===TH){sessionStorage.setItem(TK,TH);return true}PK.toast?PK.toast('Sai mật khẩu giáo viên'):alert('Sai mật khẩu giáo viên');return false};
+ if(d===TH){sessionStorage.setItem('pk-in',TH);return true}PK.toast?PK.toast('Sai mật khẩu giáo viên'):alert('Sai mật khẩu giáo viên');return false};
 EX.printKey=async(V,part,level)=>{if(await EX.keyGate())EX.print(V,part,'key',level)};
 EX.printBar=(V,part,level)=>{
  const b1=h('button',{class:'btn ghost',type:'button'},'🖨 Print');const b2=h('button',{class:'btn ghost',type:'button'},'🖨 Print answers');

@@ -45,8 +45,8 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
   (Cambridge, IELTS, handout PET). Góc dưới trái chỉ có nút 🔑 nhỏ.
 - **Văn phòng (giao bài):** đăng nhập ở `office/` (tài khoản tên `Văn phòng` trong tab "🔐 Tài khoản GV") → trang hiện tất cả giáo viên + lớp, mỗi lớp có nút **Assign homework**
   (chọn Day → copy tin nhắn; danh sách Day ở `office/days.json`, sinh từ `kids/_src/lpweb.py`; GRF, Flyers C, KET, PET: `kids/_src/lpweb_extra.py --days`). Trong tab đó mọi trang bài có **📤 Giao bài**. Giáo viên (🔑) **không có** nút này, chỉ làm trực tiếp.
-- **Chế độ giáo viên:** bấm 🔑 → nhập mật khẩu giáo viên (cùng mật khẩu in đáp án
-  Cambridge, chỉ lưu dạng SHA-256 `TH`) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải nhập lại, hiện
+- **Chế độ giáo viên:** bấm 🔑 → chọn tên, nhập mật khẩu tài khoản của mình (tab "🔐 Tài khoản GV", như web giáo viên; không còn mật khẩu
+  chung; mật khẩu in đáp án Cambridge giữ nguyên, chỉ để in) → chế độ giáo viên chỉ giữ trong tab đang mở (sessionStorage), đóng tab là phải đăng nhập lại, hiện
   các nút 🖨 In và mở thẳng đáp án Cambridge. **🔒 Thoát GV** để quay về.
   Đây là ẩn giao diện, không phải bảo mật: nội dung vẫn nằm trên web công khai.
 - **Trang Day (nhiều bài):** bấm **📤 Giao bài** ra cả danh sách link, có tiêu đề dạng "DAY 1-2: Numbers 1-10", mỗi bài 1 dòng; copy 1 lần gửi nhóm lớp.
@@ -139,7 +139,7 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 
 **Video và tài liệu Drive:** `assign/drive-view.js` mở link Drive (và link YouTube có class `vid`, `vd`, `pka-vd`) trong khung nổi ngay trên trang, không sang Drive. `assign.js` tự nạp; trang không dùng `lookup.js` phải tự thêm thẻ script. Link thư mục phải khai các video trong `FOLDERS`. File mới trên Drive phải tắt quyền tải của người xem (Chia sẻ → bánh răng).
 
-**Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; sai 3 lần thì máy đó đợi 15 phút. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
+**Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; nhập sai không bị khoá. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
 
 **Bảng chọn in của Cambridge** (`cambridge/assets/ingon.js`, `ingon.css`): Starters, Movers, Flyers, KET, PET; tab đăng nhập `Văn phòng` / `Tổng` bấm 🖨 Print thì ra bảng chọn Part, cỡ chữ, cột, màu, đáp án, có xem trước, mọi trang có logo chìm. Riêng 5 trang này không hỏi mật khẩu in khi đã đăng nhập (`mien()` trong `assign/print-lock.js`).
 

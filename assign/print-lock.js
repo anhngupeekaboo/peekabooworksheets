@@ -5,8 +5,7 @@
    - window.print(), Ctrl/⌘+P và link tải .pdf/.docx/.pptx hỏi mật khẩu văn phòng trước. Nhập đúng thì dùng
      được tới khi đóng hoặc tải lại trang đó.
    - Đang đăng nhập văn phòng / Tổng (cờ pk-office): so với mật khẩu của phiên đăng nhập. Chưa đăng nhập:
-     hỏi máy chủ như trang office/. Mỗi máy chỉ được sai 3 lần trong 15 phút, để không làm khoá
-     tài khoản văn phòng trên máy chủ (giới hạn 5 lần).
+     hỏi máy chủ như trang office/. Nhập sai bao nhiêu lần cũng không bị khoá hay phải đợi.
    - Mọi trang in có logo chìm giữa trang giấy (trang đã có sẵn img.wm thì giữ logo của trang đó).
    - In từ menu trình duyệt khi chưa mở khoá thì ra trang trắng.
    - Riêng cambridge/ starters, movers, flyers, ket, pet: tab đang đăng nhập Văn phòng / Tổng (kể cả mở từ Dashboard, Văn phòng) thì không hỏi mật khẩu.
@@ -14,7 +13,7 @@
 (function () {
   if (window.PKPrintLock) return;
   var EP = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
-  var R = document.documentElement, FAIL = 'pk-print-fail', MAX = 3, WAIT = 15 * 60000;
+  var R = document.documentElement;
   var open = false, asking = null, orig = window.print, inner = function () { return orig.call(window); };
   inner.pkFree = orig.pkFree;   /* assign.js có thể đã thay window.print trước khi file này nạp xong */
   var GOC = (document.currentScript && document.currentScript.src || new URL('/peekabooworksheets/assign/print-lock.js', location.href).href).replace(/assign\/print-lock\.js.*$/, '');
@@ -37,27 +36,20 @@
   /* mở khoá không hỏi (đăng nhập ngay trên trang thì tới lúc in mới biết) */
   function tuMo() { if (!open && mien()) { open = true; R.classList.remove('pk-lock'); chim(function () {}); } return open; }
 
-  function fails() {
-    try { var f = JSON.parse(localStorage.getItem(FAIL)); return f && Date.now() - f.t < WAIT ? f : { n: 0, t: 0 }; } catch (e) { return { n: 0, t: 0 }; }
-  }
-  function addFail() { try { localStorage.setItem(FAIL, JSON.stringify({ n: fails().n + 1, t: Date.now() })); } catch (e) {} }
-
   /* trả về '' nếu đúng, ngược lại là câu báo lỗi */
   function check(pw) {
-    if (fails().n >= MAX) return Promise.resolve('Nhập sai quá ' + MAX + ' lần. Cô đợi 15 phút rồi thử lại nhé.');
     var off = null; try { off = JSON.parse(sessionStorage.getItem('pk-office')); } catch (e) {}
     if (off && off.p) {
       if (pw === String(off.p).trim()) return Promise.resolve('');
-      addFail(); return Promise.resolve('Sai mật khẩu.');
+      return Promise.resolve('Sai mật khẩu.');
     }
     return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: 'Văn phòng', pw: pw }) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (r && r.ok) return '';
         var m = (r && r.error) || '';
-        if (/quá \d+ lần/.test(m)) return m;
         if (!/^Sai/.test(m)) return 'Chưa kiểm tra được mật khẩu, cô thử lại nhé.';
-        addFail(); return 'Sai mật khẩu.';
+        return 'Sai mật khẩu.';
       }, function () { return 'Mạng đang chậm, cô thử lại nhé.'; });
   }
 
