@@ -615,7 +615,7 @@ ok('ôn thi: cô hỗ trợ giao bài, bé nộp thì hiện ở nhóm, cô ch�
 ok('nhắc trước khi giao: bé nào đã làm bài, được bao nhiêu %, lớp mình mới xem được', function () {
   var y = otFile(), S = y.g.SITE_URL, D = S + 'kids/flyers-a/day1-2/', T = S + 'cambridge/flyers/#/t/p1', C = y.g.C, G2 = y.g.G, t0 = new Date('2026-12-20T10:00:00+07:00');
   var dong = function (n, k, lop, u, sec, f, l, t) { var r = []; r[C.name] = n; r[C.nick] = k; r[C.cls] = lop; r[C.date] = t0; r[C.task] = 'x'; r[C.sec] = sec; r[C.first] = f; r[C.last] = l; r[C.total] = t; r[C.url] = u; return r; };
-  var bai = [dong('Lê Minh', 'Leo', 'FLYERS A41 · T3 – T5', D + 'bai-1/?b=1', 'Bài 1 · Lần 1', 4, 8, 10), dong('Lê Minh', 'Leo', 'FLYERS A41', D + 'bai-2/', 'Bài 2', 6, 6, 10), dong('Tom', '', 'FLYERS A41', D + 'bai-1/', 'Bài 1', 5, 5, 10),
+  var bai = [dong('Lê Minh', 'Leo', 'FLYERS A41 · T3 – T5', D + 'bai-1/?b=1', 'Bài 1 · Lần 1', 4, 8, 10), dong('Lê Minh', 'Leo', 'FLYERS A41', D + 'bai-2/', 'Bài 2', 6, 6, 10), dong('Bảo An', '', 'FLYERS A41', D + 'bai-1/', 'Bài 1', 5, 5, 10),
     dong('Trần Bảo An', 'Tom', 'STARTERS A1', S + 'kids/flyers-a/day3-4/bai-1/', 'Bài 1', 9, 9, 10), dong('Lê Minh', 'Leo', 'FLYERS A41', S + 'kids/flyers-a/day10-11/bai-1/', 'Đã làm 0/5', '', '', 0)];
   var thi = [dong('Lê Minh', 'Leo', 'FLYERS A41', T.replace('#', '?b=2#') + '/full/RW', 'R&W', 20, 20, 40)], giao = [];
   y.g.weekRows_ = function (b) { return b ? thi : bai; }; y.g.examBook_ = function () { return { getSheetByName: function () { return {}; } }; }; y.g.giaoRows_ = function () { return giao; };

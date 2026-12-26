@@ -1035,7 +1035,9 @@ function baiKq_(d) {
     var n = vnKey_(ten), h = vnKey_(nick), l = goc(lop), hit = be.filter(function (b) { return b.ten === n && (b.lop === l || !b.go && n.split(' ').length > 2 && (!h || !b.nick || h === b.nick)); });
     if (!hit.length) hit = be.filter(function (b) {
       if (b.lop !== l) return false; if (b.go) { var w = (n + ' ' + h).split(' '); return b.ten.split(' ').every(function (x) { return w.indexOf(x) >= 0; }); }
-      return n.indexOf(' ') < 0 ? n === b.nick || n === vnKey_(givenOf_(b.ten)) : h && h === b.nick && n.split(' ').pop() === b.ten.split(' ').pop();
+      var tu = n.split(' '), co = b.ten.split(' ').concat(b.nick.split(' '));   /* bé gõ thiếu họ: "Minh Anh", "Tom Bảo An" */
+      if (tu.length < 2) return n === b.nick || n === b.ten.split(' ').pop();
+      return tu.every(function (x) { return co.indexOf(x) >= 0; }) || h && h === b.nick && tu.pop() === b.ten.split(' ').pop();
     });
     return nho[id] = hit.length === 1 ? hit[0].i : '';
   };
