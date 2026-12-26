@@ -1101,7 +1101,7 @@
   /* văn phòng: bấm nút in nào cũng hỏi in màu hay trắng đen */
   function officePrint() {
     var real = window.PKPrintLock ? PKPrintLock.native : window.print.bind(window);
-    window.print = function () {
+    var hoi = function () {
       var m = modal('<h3>🖨 In tài liệu</h3><p>Chọn kiểu in:</p><div class="pka-row"><button type="button" class="pka-b pka-c1">In màu</button><button type="button" class="pka-b g pka-c0">In trắng đen</button><button type="button" class="pka-b g pka-x">Đóng</button></div>');
       var end = function () { document.documentElement.classList.remove('pka-bw'); };
       m.bg.dataset.lock = '1';
@@ -1109,6 +1109,7 @@
       m.q('.pka-c1').onclick = function () { m.close(); end(); real(); };
       m.q('.pka-c0').onclick = function () { m.close(); document.documentElement.classList.add('pka-bw'); window.addEventListener('afterprint', end, { once: true }); real(); };
     };
+    hoi.goc = real; window.print = hoi;   /* goc: hàm in của trình duyệt, cho PKPrintLock.print */
   }
   /* giáo viên (🔑): nút 🖨 thành nút xem – trang hiện đúng bố cục bản in ngay trên màn hình, không in được */
   function teacherView() {
