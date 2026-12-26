@@ -255,9 +255,9 @@
     var w = weekOf(x);
     return el('th', { scope: 'col' }, w ? [el('small', { class: 'wk' }, [w]), x.t] : [x.t]);
   }
-  /* ---------- 🔁 link làm lại cho bé dưới 70% (bấm vào ô điểm) ----------
+  /* ---------- 🔁 link làm lại cho bé dưới 80% (bấm vào ô điểm) ----------
      Link là link giao bài thường (?b=): bé làm lại thì điểm tự cập nhật vào bảng, giữ lần cao nhất. */
-  var LAI = 70, TOI = null, GVS = ['Ms. Trang', 'Ms. Phương Anh', 'Ms. Trâm', 'Ms. Lan', 'Ms. Nguyệt', 'Ms. Phương', 'Ms. Giang'];   /* thứ tự giống assign/assign.js */
+  var LAI = 80, TOI = null, GVS = ['Ms. Trang', 'Ms. Phương Anh', 'Ms. Trâm', 'Ms. Lan', 'Ms. Nguyệt', 'Ms. Phương', 'Ms. Giang'];   /* thứ tự giống assign/assign.js */
   function linkGiao(c, u, t) {
     var g = GVS.indexOf(c.gv), a = [c.lop + (c.days ? ' · ' + c.days : ''), g >= 0 ? g : c.gv || ''], p = u.split('#'); if (t) a.push(t);
     return p[0] + '?b=' + btoa(unescape(encodeURIComponent(JSON.stringify(a)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + (p[1] ? '#' + p[1] : '');
@@ -317,7 +317,7 @@
       });
     }).catch(function () { if (d.isConnected) ve([caDay], null, 'Chưa xem được điểm từng bài, nên đây là link cả ' + o.ten + '.'); });
   }
-  /* ô điểm dưới 70%: thêm nút 🔁 Link, bấm cả ô cũng được */
+  /* ô điểm dưới 80%: thêm nút 🔁 Link, bấm cả ô cũng được */
   function oLai(td, c, s, o) {
     var b = el('button', { class: 'lai-b', type: 'button', 'aria-label': 'Lấy link làm lại ' + o.ten + ' cho ' + nick(s) }, ['🔁 Link']);
     td.classList.add('lai-o'); td.append(b); td.onclick = function () { lamLai(c, s, o); }; return td;
@@ -350,7 +350,7 @@
         tile(String(low), 'students need help (below 5)'), tile(String(r.d.length), 'homework days assigned')]),
       el('div', { class: 'tb', tabindex: '0' }, [el('table', {}, [el('thead', {}, [head]), el('tbody', {}, rows)])]),
       el('div', { class: 'kq1l' }, [['kg', '8 or more'], ['ky', '5 – 7.9'], ['kr', 'below 5'], ['kn', 'not done yet']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); })),
-      el('p', { class: 'tip' }, ['Scores are out of 10. "7 → 10" means 7 on the first try and 10 after trying again. Below 70%: press 🔁 Link to get the link for the student to try again.']));
+      el('p', { class: 'tip' }, ['Scores are out of 10. "7 → 10" means 7 on the first try and 10 after trying again. Below 80%: press 🔁 Link to get the link for the student to try again.']));
     camCols(c, r, d.querySelector('table'));
     if (window.PKVideo) PKVideo.mount(c.lop, r, d.querySelector('table'), bar, d.querySelector('.tb'));   /* 🎥 video Facebook + Zalo (office/video.js) */
     if (window.PKC.dd) window.PKC.dd(c, d, r, bar);   /* tài khoản trung tâm: nút Điểm danh (office/phudao.js) */
