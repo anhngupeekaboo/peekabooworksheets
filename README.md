@@ -99,6 +99,14 @@ bài Wordwall cũ bằng engine SuperKids (`superkids/assets/sk.js`):
   `authorUserId` trong `window.pageData` của trang `wordwall.net/play/...`), màu Unit và câu
   thuyết trình. Cần mở mạng tới `user.cdn.wordwall.net`.
 
+## Audio `.mp3` nằm ở Hostinger
+
+Trang bài tập vẫn ở github.io, audio lấy từ `https://anhngupeekaboo.com/tailieu/audio/<đường dẫn như trong repo>`. Đoạn đầu `lookup/lookup.js` tự đổi địa chỉ khi phát; Hostinger lỗi hoặc chưa có file thì lấy ở GitHub.
+
+- **Viết trang mới:** cứ dùng đường dẫn tương đối như cũ (`audio/s01.mp3`), trang phải có `lookup/lookup.js`. Chỉ phát bằng `<audio>` / `new Audio()`; không `fetch` file mp3.
+- **Audio mới hoặc sửa:** commit `.mp3` vào đúng thư mục trong repo như trước. Máy chủ tự chép sang trong 30 phút (`~/audio-peekaboo/capnhat.sh`, chỉ thêm và thay, không xoá). File sửa mà giữ nguyên tên thì máy đã nghe bản cũ có thể nghe lại bản cũ tối đa 1 ngày; cần thay ngay thì đặt tên mới.
+- **File đã gỡ khỏi repo** vẫn còn ở Hostinger (`~/audio-peekaboo/phucvu`) và trong bản sao lưu mỗi đêm (`~/sao-luu-web`). Không thấy mp3 trong repo không có nghĩa là bài thiếu audio: kiểm tra bằng địa chỉ ở trên.
+
 ## Địa chỉ riêng cho Giáo viên, Văn phòng, Dashboard
 
 | Trang | Địa chỉ | File |

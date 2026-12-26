@@ -7,6 +7,48 @@
   if (window.__pkLookup) return; window.__pkLookup = 1;
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? me.replace(/[^\/]*$/, '') : 'lookup/';
+  /* Audio .mp3 của bài tập nằm ở Hostinger, địa chỉ trang vẫn là github.io. Trang cứ viết đường dẫn như cũ (audio/s01.mp3):
+     đoạn này đổi sang KHO khi trang phát tiếng; Hostinger lỗi hoặc chưa có file thì lấy lại ở GitHub.
+     File mới đưa vào repo tự chép sang Hostinger trong 30 phút (~/audio-peekaboo/capnhat.sh trên máy chủ). */
+  (function () {
+    if (!me || !/\.github\.io$/.test(new URL(me).hostname) || window.__pkKho) return; window.__pkKho = 1;
+    var KHO = 'https://anhngupeekaboo.com/tailieu/audio/', GOC = new URL('../', BASE).href;
+    var P = HTMLMediaElement.prototype, S = Object.getOwnPropertyDescriptor(P, 'src'), phat = P.play, ghi = P.setAttribute, doc = P.getAttribute, A = window.Audio;
+    function kho(u) {
+      try { u = new URL(u, document.baseURI).href; } catch (e) { return null; }
+      return u.indexOf(GOC) === 0 && /\.mp3([?#]|$)/i.test(u) ? { goc: u, moi: KHO + u.slice(GOC.length) } : null;
+    }
+    /* đang lấy ở Hostinger mà lỗi: quay về GitHub, đang phát dở thì phát tiếp */
+    function lui(el, k) {
+      if (el.__kho !== k) return k.sau;
+      el.__kho = null; el.__khoLui = 1; S.set.call(el, k.goc);
+      return k.sau = k.phat ? phat.call(el) : Promise.resolve();
+    }
+    function dat(el, u) {
+      var k = kho(u); el.__kho = k; el.__khoLui = 0;
+      if (!k) return false;
+      if (!el.__khoNghe) { el.__khoNghe = 1; el.addEventListener('error', function (e) { var c = el.__kho; if (c && e.target === el) { e.stopImmediatePropagation(); var p = lui(el, c); if (p) p.catch(function () {}); } }, true); }
+      S.set.call(el, k.moi); return true;
+    }
+    Object.defineProperty(P, 'src', { configurable: true, enumerable: true, get: function () { return this.__kho ? this.__kho.goc : S.get.call(this); }, set: function (u) { if (!dat(this, u)) S.set.call(this, u); } });
+    P.setAttribute = function (n, v) { if (String(n).toLowerCase() !== 'src' || !dat(this, v)) ghi.call(this, n, v); };
+    P.getAttribute = function (n) { return this.__kho && String(n).toLowerCase() === 'src' ? this.__kho.goc : doc.call(this, n); };
+    P.play = function () {
+      var el = this, u = S.get.call(el);
+      if (!el.__kho && !el.__khoLui && u && el.paused && !el.currentTime) dat(el, u);   /* src đã đặt trước khi file này chạy */
+      var k = el.__kho; if (!k) return phat.call(el);
+      k.phat = 1;
+      return phat.call(el).catch(function (e) { if (e && e.name === 'AbortError' && el.__kho === k) throw e; var p = lui(el, k); if (p) return p; throw e; });
+    };
+    P.pause = (function (dung) { return function () { if (this.__kho) this.__kho.phat = 0; return dung.call(this); }; })(P.pause);
+    window.Audio = function (u) { var a = new A(); if (arguments.length) a.src = u; return a; }; window.Audio.prototype = A.prototype;
+    function quet(n) {
+      if (n.nodeType !== 1) return;
+      (n.tagName === 'AUDIO' ? [n] : [].slice.call(n.getElementsByTagName('audio'))).forEach(function (a) { if (!a.__kho && !a.__khoLui && a.paused && !a.currentTime && doc.call(a, 'src')) dat(a, doc.call(a, 'src')); });
+    }
+    quet(document.documentElement);
+    new MutationObserver(function (l) { l.forEach(function (m) { [].forEach.call(m.addedNodes, quet); }); }).observe(document, { childList: true, subtree: true });
+  })();
   /* theme lesson plan: chỉ các trang bài tập của lesson plan (Cambridge, IELTS… giữ giao diện riêng) */
   if (/\/(kids|superkids)\//.test(location.pathname)) (function () { var h = document.head || document.documentElement, r = document.documentElement; if (r.hasAttribute('data-no-theme')) return;
     if (!r.classList.contains('pkt')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + '../theme/theme.css?v=8'; h.appendChild(l); }
