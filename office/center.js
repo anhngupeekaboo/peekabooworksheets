@@ -231,7 +231,7 @@
       return { K: K, n: K.length, ky: no[0], den: den, tien: den.reduce(function (a, x) { return a + x.con; }, 0) };
     }
     function kyText(M) { return !M.ky ? 'đã đóng đủ' : M.den.length > 1 ? M.den.length + ' kỳ đến hạn' : 'kỳ ' + M.ky.k + '/' + M.n + (M.den.length ? ' đến hạn ' : ' thu ngày ') + vdate(M.ky.d).slice(0, 5); }
-    /* Tài khoản riêng: tên có sẵn, không đổi được. Tài khoản Văn phòng dùng chung: lần nào sửa cũng phải chọn tên. Tài khoản Tổng: null */
+    /* Tài khoản riêng: không hiện ô tên, tự lấy theo tài khoản. Tài khoản Văn phòng dùng chung: lần nào sửa cũng phải chọn tên. Tài khoản Tổng: null */
     function vpSel() { return PKVP.khoa(el('select', { required: '' }, [el('option', { value: '' }, ['Chọn tên…'])].concat(D.vp.map(function (v) { return v.ten.trim(); }).filter(Boolean).map(function (t) { return el('option', { value: t }, [PKVP.full(t)]); })))); }
     function nguoiSua() {
       if (D.role === 'admin') return null;
