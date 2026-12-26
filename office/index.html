@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../assign/pw.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=32"></script><script src="../assign/teach.js?v=14"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=9"></script><script src="loc.js?v=1"></script><script src="board.js?v=5"></script>
+<script src="../assign/pw.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=32"></script><script src="../assign/teach.js?v=15"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=9"></script><script src="loc.js?v=1"></script><script src="board.js?v=5"></script>
 <script src="../office/pnx-han.js?v=2"></script><script src="../office/pnx-thanh.js?v=7"></script><script src="../office/pnx-trang.js?v=3"></script><script src="../office/pnx.js?v=12"></script>
 <script src="ten-vp.js?v=2"></script><script src="chiphi.js?v=8"></script><script src="phieu-ve.js?v=3"></script><script src="phieu.js?v=4"></script><script src="indd.js?v=1"></script><script src="botro.js?v=3"></script><script src="center.js?v=25"></script><script src="vinhdanh.js?v=1"></script><script src="mock.js?v=1"></script><script src="phudao.js?v=6"></script>
 <script src="../assign/viet.js?v=1"></script><script src="baiviet.js?v=1"></script><script src="kq.js?v=5"></script><script src="loc-cot.js?v=1"></script><script src="../speaking-test/placement.js?v=3"></script><script src="tailieu.js?v=4"></script><script src="huong-dan.js?v=21"></script>
@@ -128,12 +128,15 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     var sel = el('select', { id: 'dy' }, list.map(function (x, i) { return el('option', { value: i }, [x.t + (x.a ? ' ⚠️ after the test' : '')]); }));
     /* gợi ý Day theo số buổi đã học */
     var n = +c.buoi || 1, at = 0; list.forEach(function (x, i) { if (x.u === list[0].u && !/\(set 2\)/.test(x.t) && +x.d.split('-')[0] <= n) at = i; }); sel.value = at;
+    /* 💡 nhắc bé nào đã làm Day đang chọn (assign/teach.js) */
+    var nho = el('div', { 'aria-live': 'polite' }), dirOf = function (x) { return new URL('../' + (x.p || 'kids/' + slugOf(c) + '/day' + x.d + '/'), document.baseURI).href; };
     var msg = el('div', { class: 'msg' }), copy = el('button', { class: 'btn', type: 'button' }, ['Copy message']), see = el('a', { class: 'btn white', target: '_blank', rel: 'opener' }, ['Open this Day']);
     function paint() {
-      var x = list[sel.value], gi = TEACHERS.indexOf(c.gv), dir = new URL('../' + (x.p || 'kids/' + slugOf(c) + '/day' + x.d + '/'), document.baseURI).href;
+      var x = list[sel.value], gi = TEACHERS.indexOf(c.gv), dir = dirOf(x);
       var title = x.t.replace(/\s*[–-]\s*/g, '-').replace(/^day\s*/i, 'DAY ').replace(/\s*·\s*/, ': ');
       msg.textContent = 'Nhập tên con và bắt đầu làm bài nhé!\n' + title + ': ' + dir + '?b=' + enc([clsName(c), gi >= 0 ? gi : c.gv]) + '\n\n' + x.ex.join('\n');
       see.href = dir; copy.textContent = 'Copy message';
+      if (window.PKTeach && PKTeach.nhac) PKTeach.nhac(nho, { lop: c.lop, bai: list.map(function (y) { return { t: y.t, u: dirOf(y) }; }), xem: [dir] });
     }
     sel.onchange = paint; paint();
     see.onclick = function () { remember(c); };
@@ -142,7 +145,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       var old = function () { var r = document.createRange(); r.selectNodeContents(msg); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) {} };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(msg.textContent).then(ok, old); else old();
     };
-    dlg.append(el('label', { for: 'dy' }, ['Day']), sel, el('label', {}, ['Message for the class group']), msg, el('div', { class: 'cta' }, [copy, see, close]));
+    dlg.append(el('label', { for: 'dy' }, ['Day']), sel, nho, el('label', {}, ['Message for the class group']), msg, el('div', { class: 'cta' }, [copy, see, close]));
     dlg.showModal();
   }
 
