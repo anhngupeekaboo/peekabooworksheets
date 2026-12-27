@@ -333,10 +333,12 @@ def hub(d, part, items, subs):
 F, M = 'en-GB-SoniaNeural', 'en-GB-RyanNeural'
 VOICE = {'Marco': M, 'Woman': F, 'Man': M, 'Teacher': F, 'Student': 'en-GB-LibbyNeural', 'Captain': F, 'Ada': F, 'Announcer': 'en-GB-ThomasNeural', 'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural'}
 
-def lines_audio(jobs, joins, out, name, lines, gap):
+RATE = lambda d, x: '+0%' if d['day'] >= 25 or x['title'].startswith('Test – ') else '-10%'   # bài nghe: chậm ở Day 1–24, tốc độ thường từ Day 25 và trong mọi bài thi thử
+
+def lines_audio(jobs, joins, out, name, lines, gap, rate='-10%'):
     tmp = os.path.join('/tmp/i45_tts', out.replace(ROOT + '/', '').replace('/', '_')); os.makedirs(tmp, exist_ok=True); ps = []
     for i, (w, t) in enumerate(lines):
-        p = f'{tmp}/{name}_{i:02d}_{hashlib.sha1((w + t).encode()).hexdigest()[:8]}.mp3'; jobs.append((PC.clean_line(t), VOICE[w], p, '-10%')); ps.append(p)
+        p = f'{tmp}/{name}_{i:02d}_{hashlib.sha1((w + t).encode()).hexdigest()[:8]}{"" if rate == "-10%" else "n"}.mp3'; jobs.append((PC.clean_line(t), VOICE[w], p, rate)); ps.append(p)
     joins.append((ps, f'{out}/{name}.mp3', gap))
 
 def concat(ps, dst, gap):
@@ -385,7 +387,7 @@ def build(d, part, jobs, joins):
         for old in glob.glob(p + '/audio/a[0-9]*.mp3') + glob.glob(p + '/audio/cue.mp3') + glob.glob(p + '/audio/a????????.mp3'):
             if 'audio/' + os.path.basename(old) not in [f for f, _ in ctx['say']]: os.remove(old)
         jobs += [(t, F if k % 2 else M, f'{p}/{f}', '-10%') for k, (f, t) in enumerate(ctx['say'])]
-        if x['t'] == 'listen': lines_audio(jobs, joins, p + '/audio', 'full', x['audio'], .6)
+        if x['t'] == 'listen': lines_audio(jobs, joins, p + '/audio', 'full', x['audio'], .6, RATE(d, x))
         if x['t'] == 'dict':
             for i, s in enumerate(x['segs'], 1): lines_audio(jobs, joins, p + '/audio', f's{i}', s, .6)
             joins.append(([f'{p}/audio/s{i}.mp3' for i in range(1, len(x['segs']) + 1)], p + '/audio/full.mp3', 1.5))
