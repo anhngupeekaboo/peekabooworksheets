@@ -4,6 +4,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 import khoa, mk, ontu
 K = importlib.import_module(khoa.DIR + '.charts')   # CHARTS, UNITS {Day: (số, tên)}, LABEL {Unit: tên công thức}, SKIP, EXTRA
 OLD = {v[0]: v for v in json.load(open(os.path.join(HERE, 'tu72.json'), encoding='utf8'))}   # từ đã học ở 72 Day
+if khoa.N > 4:   # khóa sau: từ của các khóa trước cũng là từ đã học
+    for k in range(4, khoa.N):
+        for f in sorted(glob.glob(os.path.join(HERE, f'k{k}', 'd[0-9]*.txt'))):
+            for x in re.findall(r'^@flash.*?(?=^@)', open(f, encoding='utf8').read(), re.S | re.M):
+                for l in x.split('\n'):
+                    v = [y.strip() for y in l.split(' | ')]
+                    if len(v) >= 8: OLD.setdefault(v[0], v[:6])
 
 def unit(n): return K.UNITS[max(k for k in K.UNITS if k <= n)]
 
