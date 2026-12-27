@@ -110,7 +110,7 @@ def cao(kieu, dong, R):
             assert len(s) == 2 and len({d, *s}) == 3, (c, d, s)
             o, k = mix(R, d, s); out.append({'audio': a(nghe, VO[i % 2]), 'text': c, 'options': [{'text': z} for z in o], 'answer': k})
         return {'type': 'quiz', 'questions': out}
-    if kieu in 'mh': assert len({d for _, d in dong}) == len(dong); return {'type': 'match', 'per': 4, 'pairs': [{'text': c, 'rtext': d} for c, d in dong]}
+    if kieu in 'mh': assert len({d for _, d in dong}) == len(dong); return {'type': 'match', 'per': 3 if len(dong) == 6 else 4, 'pairs': [{'text': c, 'rtext': d} for c, d in dong]}
     return {'type': 'build', 'lines': [{'text': c, 'audio': a(c, VO[i % 2])} for i, (c,) in enumerate(dong)]}
 
 def doc(muc):

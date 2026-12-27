@@ -1,0 +1,560 @@
+# 3/around-the-world | r
+Where is your pen friend from? | She's from Turkey. | She's very nice. | It's a pen.
+What colour is the Chinese flag? | Red and yellow. | It's very big. | In China.
+Can you speak Spanish? | Only a few words. | Yes, it is. | From Spain.
+Is Russia a big country? | Yes, it's huge! | Yes, I can. | No, she isn't.
+Who lives in that house? | An American family. | On the hill. | It's white.
+When are you going to Mexico? | In the summer. | By plane. | With Dad.
+# 3/family-tree | r
+Is he your brother? | No, he's my cousin. | No, I'm not. | Yes, she is.
+How old is your baby sister? | She's six months old. | She's asleep. | She's fine, thanks.
+Who is taller, you or your mum? | My mum is. | Yes, I am. | She's a nurse.
+What's your aunt doing? | She's making a cake. | She's a teacher. | She's my aunt.
+Whose photo is this? | It's my grandpa's. | It's in the book. | He's old.
+Have you got any cousins? | Yes, lots of them! | Yes, I am. | They're at home.
+# 3/home-sweet-home | a
+Where's Mum? | She's upstairs. | She's my mum. | It's downstairs.
+Is there a lift here? | No, but there are stairs. | No, I don't. | Yes, they are.
+What's behind the sofa? | My ball! | It's blue. | On the floor.
+How many floors has your house got? | Two. | It's clean. | Yes, it has.
+Can you close the window? | Yes, of course. | It's a window. | No, it isn't.
+Which is your bedroom? | The one next to the bathroom. | I'm sleeping. | At nine o'clock.
+# 3/pack-your-bag | a
+Have you got your keys? | Yes, they're in my pocket. | Yes, it is. | No, you can't.
+What's in that big bag? | My football clothes. | It's heavy. | On Monday.
+Do we need an umbrella? | Yes, look at those clouds! | It's very big. | No, he doesn't.
+Whose water bottle is this? | It's Sam's. | It's empty. | Water, please.
+Where did you put my phone? | On your desk. | Last night. | It's new.
+Shall I take a sweater? | Yes, it's cold outside. | Yes, you did. | It's green.
+# 3/im-good-at-it | a
+Can you swim? | Yes, but not very fast. | Yes, I am. | In the sea.
+Who taught you to cook? | My grandma. | A pizza. | In the kitchen.
+Are you good at drawing? | No, I'm terrible! | Yes, it does. | It's a picture.
+How high can you jump? | About one metre. | Very happy. | Every day.
+What instrument do you play? | The guitar. | Football. | At school.
+Can your baby brother walk? | Not yet. | Yes, she does. | He's one.
+# 3/at-the-table | a
+Are you hungry? | Yes, I'd like a sandwich. | Yes, you are. | It's lunch.
+Would you like some more soup? | No, thank you. I'm full. | I like you. | It's a bowl.
+What did you have for breakfast? | An egg and some toast. | At seven. | In the kitchen.
+Can you pass me the salt? | Here you are. | It's salty. | No, I didn't.
+Is there any juice? | Yes, it's in the fridge. | Yes, there are. | I'm thirsty.
+What's your favourite food? | Noodles. | I'm eating. | It's on the plate.
+# 3/my-busy-day | a
+Do you get up early? | Yes, at half past five! | On Tuesday. | In my bed.
+Do you walk to school? | No, I go by bus. | Yes, I am. | It's my school.
+Have you got a lot of homework? | No, only one page. | With a pen. | At my desk.
+Who gets up first in your family? | My mum does. | In her bed. | At six.
+Are you ready for bed? | Nearly! I'm brushing my teeth. | It's a big bed. | Yes, you did.
+How do you feel after a long day? | Really tired. | At nine o'clock. | By car.
+# 3/class-time | a
+Do you like science? | Yes, we do fun things. | On Fridays. | Mr Green.
+Can I borrow your ruler? | Sure, here it is. | It's a ruler. | Thirty centimetres long.
+How do you spell "beautiful"? | B-E-A-U-T-I-F-U-L. | It's nice. | Yes, I can.
+Who is your new teacher? | Miss Lee. | In Room 5. | English.
+Is this answer right? | No, try again. | Turn right. | Yes, I do.
+What page are we on? | Page twenty. | It's a book. | On the table.
+# 3/get-active | r
+Do you like tennis? | Yes, it's my favourite sport. | Yes, he does. | It's a ball.
+How often do you swim? | Twice a week. | In the pool. | For fun.
+Who won the game? | Our team did! | Four players. | At three o'clock.
+Shall we go for a run? | Good idea! | He's running. | It's a park.
+Where's the ball? | It's behind that tree. | It's round. | You kick it.
+Why are you so hot? | I ran all the way home. | It's summer school. | No, I'm not.
+# 3/after-the-bell | a
+What are you going to do after school? | Visit my grandma. | At four. | It's over.
+Do you want to come to my house? | Yes, please! | It's a house. | No, you don't.
+What's on TV? | A cartoon. | It's old. | In the living room.
+Did you feed the cat? | Yes, she's had her dinner. | It's a cat. | Yes, I am.
+Can I use your computer? | Yes, when I finish my game. | It's a mouse. | No, it can't.
+Where's your homework? | I left it at school! | It was hard. | In the evening.
+# 3/show-time | r
+Did you enjoy the film? | Yes, it was really funny. | Yes, I am. | At the cinema.
+What time does the show start? | At eight. | Two hours. | On stage.
+How much are the tickets? | Five pounds each. | Two, please. | In my bag.
+Do you know this singer? | Yes, my sister loves her. | It's a song. | She sings.
+Where are we sitting? | In the front row. | At seven. | On Sunday.
+Can you hear the music? | No, it's too quiet. | Yes, I like it here. | It's a piano.
+# 3/at-work | a
+What's your sister's job? | She's a waitress. | She's fine. | She's at home.
+Where does he work? | In a hospital. | At nine o'clock. | With a computer.
+Do you want to be a pilot? | No, I'm afraid of flying! | Yes, you do. | It's a plane.
+What time does Dad finish work? | At about six. | In an office. | He's a driver.
+Is your job difficult? | Sometimes, but I love it. | Yes, he is. | It's on Monday.
+Who's that man in the white hat? | He's the cook. | It's a hat. | It's white.
+# 3/out-in-town | r
+Excuse me, where's the bank? | It's next to the market. | It's Monday. | Yes, please.
+Is there a park near here? | Yes, it's over there. | Yes, I am. | I'm parking.
+What are you doing in town? | I'm buying shoes. | It's a big town. | On Saturday.
+Is the library open today? | No, it closes on Sundays. | Yes, it's a book. | At the library.
+Would you like to go to the zoo? | Yes, I love animals! | It's a lion. | At the zoo.
+Is it a long way to the station? | No, just five minutes. | By train. | It's old.
+# 3/on-the-road | a
+How do you go to work? | By motorbike. | At eight. | In a bank.
+When's the next bus? | In ten minutes. | It's yellow. | To the city.
+Can you drive? | No, I'm only nine! | Yes, it's a car. | On the road.
+Where does this train go? | To the seaside. | It's fast. | At noon.
+Can I sit here? | Yes, sit down. | It's ten dollars. | No, thanks.
+Why are we stopping? | The light is red. | By car. | On Monday.
+# 3/wardrobe | r
+What are you wearing to the party? | My new blue dress. | At six o'clock. | It was fun.
+Whose jacket is this? | It's mine. | It's warm. | On the chair.
+Do these shoes fit? | No, they're too small. | Yes, I am. | They're shoes.
+Where are my socks? | Under your bed. | They're dirty. | Two, please.
+Do you like my hat? | Yes, it looks great! | Yes, you do. | On my head.
+What size is that T-shirt? | It's a medium. | It's red. | It's Tom's.
+# 3/at-the-shops | a
+What do you want to buy? | A gift for my mum. | Yes, you help. | No, I can't.
+How much is this? | It's three dollars. | It's a toy. | There are two.
+Do you have this in red? | Sorry, only in blue. | It's red. | Yes, I do like it.
+Did you buy anything nice? | Yes, a new game. | It's a shop. | At the market.
+When does the shop close? | At nine tonight. | Next to the bank. | It's a big shop.
+Do you need a bag for those? | No, I've got one. | It's in the bag. | Yes, you do.
+# 3/rivers-and-hills | a
+Where did you go last weekend? | To the mountains. | With a bike. | Next Sunday.
+Is the water cold? | Yes, it's freezing! | Yes, there is. | I drink water.
+What can you see from the hill? | The whole town. | Very high. | With my friends.
+Did you see any stars? | Yes, hundreds of them. | Yes, I am. | At the top.
+Shall we sit under that tree? | Yes, it's nice and cool there. | It's a tall tree. | No, we didn't.
+How long is this river? | About fifty kilometres. | It's blue. | In the forest.
+# 3/rain-or-shine | r
+Is it windy outside? | Yes, hold your hat! | Yes, I am. | It's a window.
+Is it still raining? | No, it stopped an hour ago. | No, I'm not. | It's a raincoat.
+Do you like winter? | No, I like hot days. | Yes, it does. | It's snowing.
+Are you cold? | A little. Can I have my coat? | Yes, it is cold. | In winter.
+Shall we go to the beach? | No, it's too windy. | It's sand. | Yes, we went.
+When does it snow here? | In January. | It's white. | With my gloves.
+# 3/describe-it | a
+What's your new house like? | It's small but pretty. | I like it. | It's in Green Street.
+Is your bag heavy? | Yes, it's full of books. | Yes, I have. | It's on my back.
+What does your dog look like? | He's big and brown. | He likes meat. | He's in the garden.
+Was the test easy? | No, it was very hard. | No, I wasn't. | On Friday.
+Which cake is better? | The chocolate one. | It's a cake. | Yes, please.
+How was the party? | It was wonderful! | At my house. | Ten friends.
+# 3/into-the-jungle | r
+What's the biggest animal here? | The elephant. | It's grey. | In the zoo.
+Is that snake dangerous? | No, it's quite safe. | It's a long one. | Yes, there is.
+What are those bears eating? | Leaves, I think. | They're black and white. | In China.
+Can parrots really talk? | Yes, some of them can. | They're green. | Yes, I do.
+Where do hippos live? | Near rivers. | They're heavy. | Grass.
+Did you feed the monkeys? | No, it's not allowed. | Bananas. | They're monkeys.
+# 4/game-on | a
+Who are you playing against today? | The team from Oak School. | In the rain. | Since Monday.
+What's the score? | It's two all. | It's a goal. | Two hours.
+Have you ever tried skiing? | No, but I'd love to. | Yes, it is. | It's snowing.
+How long is the match? | About ninety minutes. | A hundred metres. | At the stadium.
+Do I need a racket? | Yes, but you can borrow mine. | It's a noise. | No, you aren't.
+Why didn't you play yesterday? | I hurt my foot. | I play well. | With my team.
+# 4/day-by-day | r
+How often do you tidy your room? | Once a week. | It's tidy. | For an hour.
+What do you usually do before bed? | I read for a while. | I go at ten. | It's comfortable.
+Why are you late? | I missed the bus. | At nine o'clock. | I'm not ready.
+Have you had breakfast? | Yes, I've just finished. | Yes, it was. | At the table.
+Could you set the alarm for six? | Sure, no problem. | It's ringing. | It was six.
+Do you ever sleep in the afternoon? | Hardly ever. | In my bed. | Last night.
+# 4/turn-it-up | a
+Do you prefer rock or pop? | Mostly pop. | Yes, I do. | At the disco.
+Can you play anything on the piano? | Just one song. | It's a black piano. | Yes, you can.
+Did you enjoy the festival? | Yes, we danced all night. | It starts at eight. | Two tickets.
+Who wrote this song? | I think it was the drummer. | It's called "Boo". | Three minutes.
+Can you hear me over the music? | No, could you turn it down? | It's a radio. | Yes, I do.
+How long have you had singing lessons? | For two years. | Every Tuesday. | My teacher.
+# 4/how-does-it-feel | r
+Why are you crying? | I've lost my cat. | It's a cat. | It doesn't.
+Are you nervous about the test? | A bit, but I've studied. | It's on Friday. | Yes, it is.
+Why is Lily smiling? | She got a letter from her friend. | She's got long hair. | She's Lily.
+Were you happy with your prize? | Yes, I couldn't stop smiling! | It's a cup. | Last year.
+Is Dad angry with me? | No, he's just tired. | No, he won't. | He's in the car.
+Don't be scared! | But I don't like the dark. | It's a scarf. | Yes, please.
+# 4/back-in-time | a
+When was this castle built? | About 800 years ago. | Of stone. | By the river.
+Who lived here? | A rich king. | For fifty years. | It was cold.
+What was your school like, Grandad? | It was very strict. | I liked football. | It was in 1960.
+Did people have cars then? | No, they used horses. | Yes, I drive. | It was red.
+What happened to the old bridge? | It fell into the river. | It's long. | They're building it.
+Is this vase very old? | Yes, please don't touch it! | It's for flowers. | I'm ten.
+# 4/dream-careers | r
+Which job sounds the most fun? | Working with animals. | I'd like some tea. | I'm eleven.
+Why do you want to be a chef? | Because I love cooking. | In a hotel. | Next year.
+Does an actor work every day? | Not always. | In a theatre. | Yes, he's acting.
+What does a mechanic do? | He repairs cars. | He's in the garage. | He's very tall.
+Is it hard to become a doctor? | Yes, you study for many years. | No, I'm not ill. | In a hospital.
+How long has she been a teacher? | Since 2015. | Every morning. | At my school.
+# 4/time-to-travel | a
+Was it a good trip? | Long, but quite comfortable. | By plane. | At Gate 6.
+How many bags have you got? | Only one. | They're heavy. | At home.
+Where are you staying? | At a hotel near the beach. | For a week. | On Monday.
+Have you ever been to Italy? | Yes, twice. | By train. | It's a country.
+What time do we arrive? | Just after midnight. | At the airport. | Three hours.
+Have you got your boarding pass? | Of course. Here it is. | It was cheap. | To London.
+# 4/my-space | a
+Do you share your bedroom? | Yes, with my sister. | It's blue. | Yes, it's shared.
+Where shall I put this lamp? | On the table by the bed. | It's bright. | Turn it on.
+What colour are you going to paint the walls? | Light green. | With a brush. | On Sunday.
+Why is your room so messy? | I haven't had time to tidy it. | It's a big room. | Under the bed.
+Is that a new chair? | Yes, we bought it last week. | Sit down. | It's by the window.
+What's in that drawer? | Just some old letters. | It's open. | Next to the shelf.
+# 4/style-and-fabric | a
+Is this shirt made of cotton? | Yes, and it's very soft. | It's made in May. | Yes, I made it.
+Does this tie go with my jacket? | Yes, they look good together. | It's going now. | It's a tie.
+What are you going to wear tonight? | I haven't decided yet. | At eight. | I wore a skirt.
+Where did you get those boots? | From the new shop in town. | They're brown. | In the rain.
+Where are the changing rooms? | At the back of the shop. | Yes, it's on. | No, it's raining.
+Do you prefer stripes or spots? | Stripes. | Yes, I do. | They're pretty.
+# 4/the-market | r
+Do you take cards? | Sorry, only cash. | It's expensive. | Tomorrow.
+Are these oranges fresh? | Yes, they came this morning. | They're orange. | A kilo.
+Can I have my money back? | Yes, if you have the receipt. | It's in my back. | No, I haven't.
+How much did it cost? | Nearly fifty pounds. | Two of them. | Last week.
+Is this the queue for the cash desk? | Yes, it starts here. | It's a desk. | No, I'm not.
+What are you looking for? | A present for my teacher. | I can see you. | At the market.
+# 4/in-the-kitchen | a
+Can I help you with dinner? | Yes, please wash the salad. | It's delicious. | At seven.
+How much milk do we need? | Half a litre. | Six. | From the shop.
+Does it need more salt? | No, it's perfect. | It's in the cupboard. | Yes, I need it.
+What's that lovely smell? | I'm baking bread. | It's my nose. | I can smell.
+Is dinner ready? | It needs five more minutes. | It's chicken. | I'm ready.
+Did you bake these biscuits? | Yes, all by myself. | With eggs. | They're for you.
+# 4/smart-world | a
+What's wrong with your phone? | The screen is broken. | It's in my bag. | It's new.
+Did you get my message? | Yes, I've just read it. | It's a message. | I'll send it.
+How do I open this file? | Click on it twice. | It's open. | On the desk.
+Do you play computer games? | Only at weekends. | It's my computer. | It's a mouse.
+Can you help me print this? | Sure. Turn the printer on first. | It's two pages. | It's on paper.
+Have you got the Wi-Fi password? | Yes, it's on the wall. | It's very fast. | I lost my phone.
+# 4/feel-better-soon | a
+How are you feeling today? | Much better, thanks. | I'm a doctor. | It's Tuesday.
+Where does it hurt? | Here, on my left arm. | Since yesterday. | Very much.
+Have you got a temperature? | Yes, I feel really hot. | It's sunny. | It's on the wall.
+What should I do? | Go home and rest. | I did it. | Yes, you should.
+How often should I take this medicine? | Three times a day. | With a spoon. | For my cough.
+What happened to your knee? | I fell off my bike. | It's my left one. | It's better now.
+# 4/work-it-out | r
+How do I get to the museum? | Go straight on and turn right. | It's very old. | At ten.
+How long does it take to walk there? | Only two minutes. | Yes, please. | It's a car.
+Is there a chemist's near here? | Yes, opposite the bank. | They're small. | For my letter.
+Are we lost? | Yes, let's ask that man. | No, we won. | Yes, I lost it.
+Which bus goes to the hospital? | Number twelve. | In ten minutes. | She's a nurse.
+Shall we meet outside the theatre? | Yes, see you at six. | It's a good play. | We met there.
+# 4/planet-earth | a
+Why is the river so brown? | It rained a lot last night. | It's a long river. | Fish live there.
+Has anyone climbed that mountain? | Yes, but it's very hard. | It's far. | Covered in snow.
+Can you see the moon? | No, there are too many clouds. | It's round. | At night.
+What can we do to help the planet? | Use less plastic. | It's the Earth. | Yes, we can.
+Have you ever seen a desert? | Only on TV. | It's hot. | With sand.
+What's in that cave? | Nothing, just rocks. | It's dark outside. | Under the hill.
+# 4/creature-corner | a
+Is that a real spider? | No, it's just a toy. | It has eight. | Yes, I am.
+What does your rabbit eat? | Carrots and grass. | In a cage. | He's white.
+Why are the birds so noisy? | They're calling their babies. | They've got wings. | In the tree.
+Have you got any pets? | Yes, a tortoise. | It's a pet shop. | No, it doesn't.
+Can I touch the horse? | Yes, but be gentle. | It's brown. | It can run.
+How long do elephants live? | Up to seventy years. | In Africa. | They're heavy.
+# 4/on-the-screen | r
+What time is the film on? | Straight after the news. | It's a comedy. | On the sofa.
+Which act did the judges like best? | The boy with the dancing dog. | On Channel 5. | Next Saturday.
+Is there anything good on tonight? | Yes, there's a new comedy. | It's off. | Tonight at home.
+Can you turn over, please? | Why? I like this show. | Yes, I turned left. | It's under the TV.
+What was the ending like? | A bit sad. | At ten. | I like endings.
+Did you see the news? | No, what happened? | It's new. | Yes, I'll see.
+# 4/read-all-about-it | a
+Is there anything interesting in the paper? | Yes, a story about space. | In the library. | Every day.
+Did they catch the thief? | Yes, last night. | He stole a car. | It's a thief.
+Is this story true? | No, somebody made it up. | It's long. | Yes, I read it.
+Who took this photo? | A local reporter. | With a camera. | It's on page two.
+Do you buy a newspaper? | No, I read the news online. | It costs a pound. | It's paper.
+What did the woman see? | A man running away. | At midnight. | With her eyes.
+# 4/school-days | a
+What do you have to wear? | A white shirt and grey trousers. | At school. | I've worn it.
+Did you do the homework? | Yes, but I found it hard. | It's for Monday. | At my house.
+Can we use our phones in class? | No, it's against the rules. | It's my phone. | Yes, we could.
+Who's your maths teacher this year? | Mrs Brown again. | It's numbers. | Twice a week.
+How did you do in the exam? | I passed! | By pen. | On Thursday.
+What's for school lunch? | Pasta and salad. | At noon. | In the hall.
+# 4/close-to-me | a
+How did you two meet? | We were in the same class. | We're meeting now. | By bus.
+Do you get on with your brother? | Most of the time. | On the bus. | He's getting it.
+What's your best friend like? | She's funny and kind. | She likes sport. | She's at school.
+Who do you look like? | My dad, I think. | In the photo. | I like Mum.
+Are they married? | Yes, since last June. | It was a wedding. | Yes, she is.
+When will I see you again? | Next weekend, I hope. | I saw you. | With my glasses.
+# 5/meet-the-class | a
+What does the new girl look like? | She's tall with dark hair. | She likes music. | She's in Class 5.
+Is Peter always so quiet? | Only until you know him. | Yes, it's quiet. | He's in Class 5.
+Who's the funniest person in your class? | Definitely Max! | It was a joke. | He laughed.
+Do you think I'm lazy? | No, you work really hard. | It's too late. | You're thinking.
+What do you like most about Anna? | She's so honest. | She likes me. | Since last year.
+Have you made any new friends? | Yes, two already. | They're made. | Friends are nice.
+# 5/wild-places | r
+Have you ever been inside a cave? | Yes, and it was very dark. | It's a big hole. | No, I wasn't.
+What's the weather like in the rainforest? | Hot and wet. | Full of trees. | In Brazil.
+Shall we go for a swim in the sea? | No, the waves are too big. | I can swim. | It's the sea.
+Did you see any wild animals? | Only a fox. | They're wild. | At the zoo shop.
+How did you get to the island? | We took a small boat. | It's lovely. | For three days.
+Why is the desert so cold at night? | There are no clouds to keep it warm. | It's sandy. | Because of the camels.
+# 5/tickets-please | a
+When are you coming back? | On Sunday evening. | Yes, please. | To the station.
+How many nights would you like? | Three, please. | At the hotel. | With my parents.
+Has the train left yet? | Yes, five minutes ago. | On platform 2. | It turned left.
+Would you like a window seat? | Yes, if there's one free. | It's closed. | I'm sitting.
+Where is breakfast served? | In the restaurant downstairs. | Eggs, please. | I've had it.
+Have you packed your passport? | Yes, it's in my jacket. | It's a photo. | It's an old bag.
+# 5/where-we-live | r
+Do you like living here? | Yes, it's bright and modern. | It's a flat. | On the sixth floor.
+Are the people next door friendly? | Yes, they often invite us in. | They're next. | Yes, I live there.
+How many rooms are there? | Four, and a big balcony. | It's a room. | Upstairs.
+Why did you move? | We needed more space. | Last month. | By lorry.
+Is there anywhere to park? | Yes, behind the building. | It's a green park. | I'm parked.
+Would you rather live in a town or a village? | A village, because it's peaceful. | Yes, I would. | I live here.
+# 5/learning-life | a
+Which subject do you find hardest? | Physics. | In Room 12. | It's a subject.
+Have you started revising yet? | Not yet, but I will tonight. | It starts at nine. | Yes, I'll start.
+What mark did you get? | Eight out of ten. | With a red pen. | On the test.
+Can you explain this to me? | OK, which part don't you understand? | It's plain. | On the board.
+When do the exams begin? | The week after next. | For two hours. | In the hall.
+Did you hand in your project? | Yes, just in time. | It's in my hand. | About dinosaurs.
+# 5/what-is-it-made-of | a
+What's this statue made of? | Bronze, I think. | By an artist. | In the square.
+Is it real gold? | No, it just looks like it. | It's really old. | Yes, I am.
+What do you use this for? | Opening bottles. | It's metal. | From the shop.
+Why are you keeping those boxes? | I'm going to make something with them. | They're empty. | In the garage.
+Will it break if I drop it? | No, it's plastic. | I dropped it. | It's broken.
+Who invented the light bulb? | Several people worked on it. | It's bright. | With electricity.
+# 5/under-the-stars | r
+Have you put the tent up yet? | Almost. Can you hold this rope? | It's up to you. | It's green.
+What was that noise? | Just an owl. | It's too quiet. | I'm listening.
+Did you bring a torch? | Yes, but the batteries are dead. | It's dark. | Turn it off.
+How did you sleep? | Badly. The ground was hard. | In a sleeping bag. | At eleven.
+Who's going to light the fire? | Dad said he would. | It's heavy. | We cooked.
+Are you afraid of the dark? | I used to be. | It's midnight. | Yes, it is.
+# 5/house-rules | a
+Can I go out tonight? | Yes, but be back by nine. | I went out. | It's outside.
+Did you wash up yesterday? | Yes, so it's your turn today. | It's turning. | In the sink.
+Why can't I watch TV? | You haven't done your homework. | It's a TV. | On the sofa.
+Is it all right if I use the washing machine? | Of course, go ahead. | It's closed now. | I washed.
+Did you lock the door? | Oh no, I forgot! | It's a key. | It's outdoors.
+Do your parents pay you to help at home? | Yes, a little each week. | In my pocket. | It's five.
+# 5/play-to-win | a
+How did the match go? | We lost, but it was close. | By bus. | It went away.
+Who's going to win? | It's hard to say. | I won. | They're players.
+When's your next training session? | Tomorrow after school. | By train. | At platform one.
+Why was the game stopped? | One of the players was hurt. | At half time. | It's a game.
+Congratulations on your medal! | Thanks, I can't believe it! | It's round. | You're welcome.
+Fancy a game of chess? | Why not? I'll get the board. | It's a wooden table. | It's fancy.
+# 5/online-world | r
+How many hours are you online each day? | About two. | At my desk. | It's online.
+Have you seen this video? | Yes, it's hilarious! | It's three minutes. | I'll see.
+What's your username? | I can't tell you that! | It's used. | My laptop.
+Why isn't this page loading? | The connection is slow today. | It's page six. | I'm waiting.
+Is it OK to share this photo? | Ask your friend first. | It's a nice camera. | I share a room.
+Did you back up your files? | Yes, I saved them twice. | They're at the back. | I'm back.
+# 5/city-guide | a
+What's worth seeing here? | You must visit the old palace. | It's worth ten pounds. | I can see.
+Is the tower open to visitors? | Yes, until five o'clock. | It's 90 metres high. | I'm a visitor.
+Could you take a photo of us? | Of course. Say cheese! | It's my photo. | I took it.
+How old is this cathedral? | Nearly a thousand years old. | It's tall. | I'm twelve.
+What's the best way to get around? | By tram. | It's round. | In the centre.
+Was your guide good? | Yes, she knew everything. | For two hours. | It's a tour.
+# 5/big-screen | r
+What's the film about? | A girl who can talk to animals. | About two hours. | At the Odeon.
+Do you know any of the actors? | No, nobody famous. | It's inside. | On screen two.
+Is it suitable for children? | No, it's too scary. | They're children. | It's a blue suit.
+Shall we get some popcorn? | Yes, a large one. | It popped. | It's corn.
+Were you surprised by the ending? | Yes, I didn't expect it! | At half past ten. | I'm thinking.
+Has it got subtitles? | Yes, in English. | It has a title. | It's a book.
+# 5/fresh-air | a
+Have you ever slept in a tent? | Yes, loads of times. | It's my tent. | I sleep at ten.
+How far did you walk? | More than ten kilometres. | For exercise. | Very slowly.
+What shall we take for the picnic? | Sandwiches and fruit. | By the river. | On Sunday.
+Did you catch any fish? | Not a single one. | With a net. | Fish and chips.
+Isn't the view beautiful? | Yes, it's incredible. | I viewed it. | No, I don't.
+Why are your boots so dirty? | The path was muddy. | They're new. | In the hall.
+# 5/spend-or-save | r
+Do you get a discount with this card? | Yes, ten per cent. | It's a birthday card. | I count on it.
+What are you saving up for? | A new skateboard. | In the bank. | Fifty pounds.
+Does it come in a larger size? | I'll just check for you. | It's coming. | It's too long.
+Have you got any change? | Sorry, only a twenty-pound note. | I lent it. | It's heavy.
+Was it expensive? | No, it was in the sale. | It was blue. | By card.
+Where's the changing room? | At the back, on the left. | It's changing. | I've changed.
+# 5/weekend-plans | a
+What are you up to this weekend? | Nothing much. How about you? | I'm up here. | Last weekend.
+Would you like to go bowling with us? | I'd love to! | It's a bowl. | I went there.
+Are you into photography? | Yes, I take pictures all the time. | It's in the photo. | I'm in it.
+Where should I wait for you? | In front of the cinema. | At half past two. | We've met.
+Can Sarah come too? | Of course, the more the better. | She came. | There are two.
+How was your weekend? | Too short, as always! | On Saturday. | Two days.
+# 5/say-it-another-way | r
+What's this in English? | It's called a spanner. | It's English. | I'm learning.
+Sorry, could you repeat that? | Yes, I said it's at six. | I'm sorry too. | It's a repeat.
+Where did you learn French? | I lived in Paris for a year. | Very well. | It's a language.
+How do you pronounce this word? | I'm not sure. Look it up. | It's a noun. | With a pen.
+What did she say? | She asked if we were hungry. | She's my aunt. | It's hers.
+Do you understand? | Not really. Can you say it slowly? | I'm standing. | Yes, it does.
+# 5/fit-and-well | a
+You look tired. | I didn't sleep well. | I'm looking. | It's tidy.
+How long have you had this cough? | Since the weekend. | It's a cough. | In my throat.
+Should I put a plaster on it? | Yes, but clean it first. | It's on it. | Yes, you did.
+Do you do any exercise? | I cycle to school every day. | Exercise five. | It's healthy.
+Is your ankle still painful? | Only when I run. | It's my ankle. | On my foot.
+Did the doctor give you any advice? | Yes, she told me to rest. | She's a doctor. | Tomorrow.
+# 5/page-turner | r
+What's your book about? | A boy who finds a magic map. | Two hundred pages. | By a famous author.
+Did this really happen? | No, it's all made up. | It's true love. | Yes, I read.
+Who's your favourite character? | The old wizard. | It's a good book. | The writer.
+Have you nearly finished that book? | Yes, I'm on the last chapter. | I borrowed it. | It's a long one.
+Why did you stop reading it? | It was so boring. | At page ten. | I read it slowly.
+Would you recommend it? | Definitely! | It's a comment. | In the library.
+# 5/recipe-time | a
+How do you like your eggs? | Boiled, please. | I like them. | Two eggs.
+What goes into this sauce? | Tomatoes, garlic and oil. | With pasta. | In a pan.
+How long should I bake it? | For about forty minutes. | In the oven. | At 180 degrees.
+Is it too spicy for you? | No, I love hot food. | It's cold. | It's a spice.
+Have we got any flour? | No, we've run out. | They're in a vase. | Yes, a rose.
+May I have the recipe? | Of course, I'll write it down. | It's tasty. | It's for four.
+# 5/new-chapter | a
+How do you like your new school? | I'm starting to enjoy it. | It's like a school. | By bike.
+When's the baby due? | In September. | It's a boy. | At the hospital.
+Have you unpacked yet? | No, there are boxes everywhere. | It's my bag. | We packed.
+Congratulations on your wedding! | Thank you very much! | It's in May. | You look nice.
+Do you miss your old friends? | Yes, but we talk online. | I missed the bus. | They're old.
+What will you do after university? | I'd like to work abroad. | I studied art. | After lunch.
+# 6/smart-shopper | r
+Would you like to exchange it or have a refund? | A refund, please. | Yes, I would. | It's too tight.
+Is there anything wrong with it? | Yes, the zip is broken. | It's not left. | Yes, I'm wrong.
+Do you usually shop online? | Yes, it saves me time. | It's a good shop. | In the queue.
+Isn't that a bit expensive? | Yes, but it's good quality. | It's a bit. | I spent it.
+Can somebody help me, please? | Yes, I'll be with you in a minute. | It's dinner. | I'm somebody.
+Shall I put the receipt in the bag? | Yes, please. | I receive it. | It's paper.
+# 6/what-are-you-like | a
+How would you describe yourself? | Fairly shy, but friendly. | By writing. | I describe it.
+Is she always this bossy? | Only when she's stressed. | She's my boss. | She's at work.
+Why don't you trust him? | He's lied to me before. | He's at school. | He's twelve.
+Do you take after your father? | Yes, we're both stubborn. | After dinner. | I take him.
+What makes you angry? | People who are unfair. | I'm not angry now. | I make it.
+Are you a morning person? | Not at all! I love sleeping in. | Good morning. | I'm a person.
+# 6/push-your-limits | r
+How did you get into climbing? | A friend took me once. | With a rope. | Up the wall.
+Weren't you scared? | Terrified, but I loved it. | It's a wall. | I will be.
+What's your personal best? | Just under five minutes. | My best friend. | Personally, yes.
+Are you taking part in the race? | No, I've injured my leg. | It's my part. | Apart from me.
+What did the coach tell you? | Not to give up. | He's a coach. | By coach.
+How do you stay so fit? | I swim before school. | I'm staying here. | It fits me.
+# 6/storm-watch | a
+Have you heard the forecast? | Yes, there's a storm coming. | I can hear you. | It's four.
+Was anyone hurt? | Luckily, no. | It hurts. | At midnight.
+What should we do if there's a flood? | Move to higher ground. | It was wet. | There's water.
+Is the road still closed? | Yes, there's a tree across it. | It's near. | I closed it.
+How strong was the wind? | It blew our fence down! | From the north. | All night.
+Did you lose power? | Yes, for six hours. | I'm powerful. | We won.
+# 6/hands-on | a
+How long did it take you to make this? | Almost a week. | It's made. | I'm myself.
+Could you show me how to do it? | Sure. First, fold the paper. | I showed it. | It's a show.
+What are you going to do with that old tyre? | Turn it into a swing. | It's tired. | From a car.
+Have you got any glue? | There's some in the drawer. | It's sticky. | Yes, I glue.
+Can this be mended? | I doubt it. | It's a man. | I mended yours.
+Why don't we paint it? | Great idea! What colour? | Because we do. | It's a painter.
+# 6/healthy-habits | r
+How can I sleep better? | Try turning off your phone earlier. | I slept. | On my back.
+Do you eat enough vegetables? | Probably not. | They're green. | In the garden.
+You ought to see a doctor. | I know, I'll call tomorrow. | I saw a film. | He's a doctor.
+How do you calm down after a bad day? | I listen to music. | I'm on time. | At home.
+How much water do you drink? | About two litres a day. | From the tap. | It's cold.
+Have you given up sweets? | Yes, and I feel great. | I gave him one. | They're sweet.
+# 6/sound-track | a
+Have you heard their new single? | Yes, I can't stop singing it. | I'm single. | It's heard.
+Is the concert sold out? | I'm afraid so. | It's outside. | I sold it.
+What are they like live? | Even better than on the album. | They live here. | They like it.
+Have you ever been in a band? | Yes, at school. | It's a rubber band. | In the garage.
+Who inspired you to sing? | My grandfather. | At a festival. | By singing.
+Could you turn that down? | Oh, sorry. Is it too loud? | It fell down. | Turn left.
+# 6/built-to-last | r
+What's the building used for now? | It's a hotel. | It's huge. | Since 1900.
+How long did it take to build? | Over twenty years. | It's long. | With stones.
+Who designed it? | A local architect. | In glass and steel. | It's a sign.
+Are they going to knock it down? | No, they're restoring it. | Knock, knock. | It's down there.
+Is the flat furnished? | Only the bedroom. | It's finished. | It's flat.
+What's the view like? | You can see the whole harbour. | I like it too. | From the roof.
+# 6/future-tech | a
+Why has my laptop stopped working? | The battery's flat. | It's at work. | It stopped a bus.
+Do you think robots will replace teachers? | I hope not! | They're placed. | It's a robot.
+What does this button do? | It switches on the light. | It's on my shirt. | Do it.
+Have you installed the update? | It's downloading now. | It's a date. | I'm up.
+Could you live without your phone? | For a day, perhaps. | I live there. | It's mine.
+How does it work? | You just speak to it. | At nine to five. | It's hard work.
+# 6/save-them | r
+What's the biggest threat to these animals? | They're losing their forests. | They're dangerous. | It's very big.
+How many are left in the wild? | Fewer than a hundred. | They turned left. | In Asia.
+Can I adopt a panda? | Yes, through a charity. | It's an adult. | It eats bamboo.
+What's being done to protect them? | New laws have been passed. | I've done it. | They're animals.
+Do you agree with zoos? | It depends on the zoo. | Yes, I agree to go. | At the zoo.
+Is there anything we can do? | You could raise money. | Help yourself. | We helped.
+# 6/study-matters | a
+What are you studying? | Engineering. | For three years. | At my desk.
+Did you pass? | Yes, with top marks! | I passed the salt. | It's past six.
+When's the deadline? | Friday at noon. | It's a line. | It's dead.
+Are you going to apply for the course? | I already have. | It was yesterday. | It's a main course.
+How do you remember everything? | I make cards and test myself. | I forgot. | Everything is here.
+Why did you miss the lecture? | I overslept. | I miss you. | It's a lecturer.
+# 6/far-from-home | r
+Do you have anything to declare? | No, nothing. | I'm clear. | It's a flight.
+Were you homesick? | Only in the first week. | I was ill at home. | I'm at home.
+Is this your first time in Japan? | No, I came here in 2019. | It's time. | At first.
+How do you deal with jet lag? | I stay awake until night. | It's a jet. | It's a good deal.
+What did you miss most? | My mum's cooking. | At the airport. | Most of it.
+Would you go back there? | Without a doubt. | At the back. | I went.
+# 6/share-and-like | a
+Why did you delete your post? | People were being rude. | At the post office. | I posted it.
+Do you know all your followers? | Of course not! | They follow me. | It's a fan.
+Is your account private? | Yes, only friends can see it. | It's a bank. | I count it.
+Can I tag you in this? | Go ahead. | It's a price tag. | I'm it.
+Have you two made up? | Yes, she said sorry. | It's make-up. | We're two.
+What should I do about this troll? | Block and report him. | It's under a bridge. | You do.
+# 6/master-chef | r
+How was your steak? | A bit overcooked. | I'd like it. | Well done, chef!
+Is there anything you can't eat? | Nuts. They make me ill. | It's an allergy. | I'm cooking.
+What's for starters? | Mushroom soup. | At the start. | I'm starting.
+Shall I chop the onions? | Yes, as finely as you can. | I'm crying. | They're chopped.
+Does this taste sour to you? | A little. Add some sugar. | It's my taste. | At four.
+Can you give me the recipe? | Sorry, it's a family secret. | I ate it. | Here's the receipt.
+# 6/green-or-grey | a
+What's the worst thing about city life? | The traffic. | It's a big city. | It's worse.
+Don't you get bored in the country? | Never. There's so much to do. | It's my country. | I'm boring.
+Is there good public transport? | Yes, buses run all night. | It's public. | I drive.
+Would you ever move to a farm? | Yes, if I could keep horses. | It moved. | It's a farm.
+Why is the air so bad here? | There are too many factories. | It's windy. | I breathe it.
+How do you get to work? | I cycle through the park. | It works. | At eight.
+# 6/behind-the-scenes | r
+Where did they shoot the beach scenes? | Mostly in New Zealand. | Last winter. | With a camera.
+Did you do your own stunts? | Some of them. | It's my own. | I'm stunned.
+How long does the make-up take? | Nearly three hours. | I made it up. | It's red.
+Has the film come out yet? | It's released next Friday. | It's outside. | I came out.
+What was the hardest scene? | The one in the snow. | I've seen it. | On Monday.
+Did it win any awards? | Yes, for best costumes. | It's afterwards. | The first one.
+# 6/get-the-message | a
+Could I speak to Mr Hall? | I'm afraid he's out. | I speak English. | It's a hall.
+Why didn't you text me back? | My phone had died. | It's a textbook. | At the back.
+Do you promise not to tell? | You have my word. | It's a promise. | I told her.
+Are you still there? | Yes, sorry, the line's bad. | It's over there. | Stand still.
+I'm really sorry I'm late. | Don't worry about it. | It's lately. | You're sorry.
+What did he mean by that? | I haven't got a clue. | He's mean. | By the door.
+# 6/in-the-spotlight | r
+Were you nervous on stage? | Yes, my hands were shaking. | It's a stage. | On time.
+Do you enjoy being a star? | It's harder than you think. | It's in the sky. | They're famous.
+Can I have your autograph? | Sure. What's your name? | It's my photo. | I'm a fan.
+How do you handle bad reviews? | I try to ignore them. | With my hands. | They're bad.
+When did you start acting? | At the age of six. | In a play. | Because I love it.
+Do people recognise you in the street? | All the time! | It's a street. | I know them.
+# 6/first-job | a
+Why do you want this job? | I enjoy working with people. | On Mondays. | It's a job.
+When can you start? | As soon as you like. | At the office. | I started it.
+Have you got any experience? | I've worked in a shop before. | It's expensive. | I'm experiencing.
+How much will I earn? | Nine pounds an hour. | You'll learn a lot. | Every Friday.
+Do I have to work weekends? | Only on Saturdays. | It works. | In an office.
+What are your colleagues like? | Really helpful. | I like college. | They like tea.
+# 6/next-steps | r
+What are your plans for next year? | I'm hoping to travel. | It was planned. | It's a map.
+Do you regret leaving? | Not for a moment. | I left it there. | It's great.
+What if you don't get in? | I'll try again next year. | I got out. | It's in there.
+Have you made up your mind? | No, I need more time. | I don't mind. | It's my mind.
+Any advice for younger students? | Follow your dreams. | They're young. | It's advice.
+What's your biggest dream? | To run my own business. | In my bed. | At ten.
