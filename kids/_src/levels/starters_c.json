@@ -36,7 +36,16 @@
    ],
    "gram": [
     "st_thereis"
-   ]
+   ],
+   "pics": {
+    "cabinet": "pk-cabinet.jpg",
+    "books": "pk-books.jpg",
+    "picture": "pk-picture.jpg",
+    "bedroom": "pk-bedroom.jpg",
+    "blanket": "pk-blanket.jpg",
+    "notebooks": "pk-three-notebooks.jpg",
+    "pens": "pk-three-pens.jpg"
+   }
   },
   {
    "day": "3-4",
@@ -99,7 +108,24 @@
    "pres": true,
    "gram": [
     "st_thereis"
-   ]
+   ],
+   "pics": {
+    "What color is the bed?": "pk-q-bed-color.jpg",
+    "Where is the rug?": "pk-q-rug-where.jpg",
+    "How many pillows are there on the bed?": "pk-q-pillows-many.jpg",
+    "Where is the desk?": "pk-q-desk-where.jpg",
+    "How many notebooks are there on the desk?": "pk-q-notebooks-many.jpg",
+    "What color is the chair?": "pk-q-chair-color.jpg",
+    "Where is the bag?": "pk-q-bag-where.jpg",
+    "Where is the toy box?": "pk-q-toybox-where.jpg",
+    "How many toys are there in the toy box?": "pk-q-toys-many.jpg",
+    "Where are the books?": "pk-q-books-where.jpg",
+    "How many books are there on the shelf?": "pk-q-shelf-books-many.jpg",
+    "What color is the cabinet?": "pk-q-cabinet-color.jpg",
+    "Where are the clothes?": "pk-q-clothes-where.jpg",
+    "Where is the picture?": "pk-q-picture-where.jpg",
+    "What do you do at the desk?": "pk-q-desk-do.jpg"
+   }
   },
   {
    "day": "9-10",
@@ -138,7 +164,22 @@
    ],
    "gram": [
     "st_can"
-   ]
+   ],
+   "pics": {
+    "The monkey can climb": "pk-can3-monkey-climb.jpg",
+    "The girl can't fly": "pk-can3-girl-fly.jpg",
+    "Can the boy draw?": "pk-can3-boy-draw.jpg",
+    "The seal can swim": "pk-can3-seal-swim.jpg",
+    "The lion can't sing": "pk-can3-lion-sing.jpg",
+    "Can the duck swim?": "pk-can3-duck-swim.jpg",
+    "The parrot can talk": "pk-can3-parrot-talk.jpg",
+    "Can the snake climb?": "pk-can3-snake-climb.jpg",
+    "The giraffe can't jump": "pk-can3-giraffe-jump.jpg",
+    "The boy can't cook": "pk-can3-boy-cook.jpg",
+    "Can the parrot write?": "pk-can3-parrot-write.jpg",
+    "The duck can't dance": "pk-can3-duck-dance.jpg",
+    "Can the monkey swim?": "pk-can3-monkey-swim.jpg"
+   }
   },
   {
    "day": "15-16",
@@ -195,7 +236,15 @@
    ],
    "gram": [
     "st_thereis"
-   ]
+   ],
+   "pics": {
+    "There is a crab on the beach": "pk-crab-one.jpg",
+    "There is a ball on the beach": "pk-ball-beach.jpg",
+    "There is a hat on the beach": "pk-hat-beach.jpg",
+    "There are a bucket and a spade on the beach": "pk-bucket-spade.jpg",
+    "There are some crabs on the beach": "pk-some-crabs.jpg",
+    "There are some boats on the sea": "pk-boats.jpg"
+   }
   },
   {
    "day": "21-22",
@@ -207,7 +256,14 @@
    ],
    "gram": [
     "st_thereis"
-   ]
+   ],
+   "pics": {
+    "There are are crabs on the beach": "pk-crabs-2.jpg"
+   },
+   "fix": {
+    "There is is a boat on the sea": "There is a boat on the sea",
+    "There are are crabs on the beach": "There are crabs on the beach"
+   }
   },
   {
    "day": "23-24",

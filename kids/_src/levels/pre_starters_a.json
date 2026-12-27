@@ -88,7 +88,16 @@
     "029b11e68e484af8ab7d08d09a6bb722",
     "1557904093234d1e842e24e3d85d0b14"
    ],
-   "emoji": "🧸"
+   "emoji": "🧸",
+   "pics": {
+    "It's a plane": "pk-its-plane.jpg",
+    "It's a robot": "pk-its-robot.jpg",
+    "It's a balloon": "pk-its-balloon.jpg",
+    "It's a teddy bear": "pk-its-teddy-bear.jpg",
+    "It's a puppet": "pk-its-puppet.jpg",
+    "It's a car": "pk-its-car.jpg",
+    "It's a kite": "pk-its-kite.jpg"
+   }
   },
   {
    "day": "11-12",
@@ -147,7 +156,17 @@
     "49567b9547ae406d85955ef1b2ed92e4",
     "4b772453da974f6aaabb0272deb17e1e"
    ],
-   "emoji": "👃"
+   "emoji": "👃",
+   "pics": {
+    "This is my head": "pk-my-head.jpg",
+    "This is my nose": "pk-my-nose.jpg",
+    "This is my mouth": "pk-my-mouth.jpg",
+    "This is my face": "pk-my-face.jpg",
+    "These are my eyes": "pk-my-eyes.jpg",
+    "These are my ears": "pk-my-ears.jpg",
+    "These are my hands": "pk-my-hands.jpg",
+    "These are my fingers": "pk-my-fingers.jpg"
+   }
   },
   {
    "day": "19-20",
