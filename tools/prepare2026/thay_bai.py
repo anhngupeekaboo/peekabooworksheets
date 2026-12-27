@@ -25,6 +25,15 @@ for n, (pid, _) in enumerate(blk['items'], 1):
     else: h = re.sub(r'(<div class="rub"><p>).*?(</p>)', lambda m: m[1] + r + m[2], h, count=1)
     os.makedirs(f'{out}/bai-{n}', exist_ok=True)
     open(f'{out}/bai-{n}/index.html', 'w', encoding='utf-8').write(h)
+    if f'href="bai-{n}/"' not in hub:      # bài mới thêm ở cuối: thêm dòng danh sách và nối nút của bài trước
+        row = re.search(rf'<a class="ls ws-row" href="bai-{n-1}/">.*?</a>\n', hub, re.S)[0]
+        hub = hub.replace(row, row + row.replace(f'bai-{n-1}/', f'bai-{n}/').replace(f'</em>{n-1}</b>', f'</em>{n}</b>'))
+        f = f'{out}/bai-{n-1}/index.html'; p = open(f, encoding='utf-8').read()
+        p, c = re.subn(r'<a href="\.\./">Danh sách bài →</a></nav>', f'<a href="../bai-{n}/">Bài {n} →</a></nav>', p); assert c or f'>Bài {n} →<' in p
+        open(f, 'w', encoding='utf-8').write(p)
+        if lp:
+            li = re.search(rf'<li><a href="\.\./{re.escape(folder)}/bai-{n-1}/".*?</li>', lpt)[0]
+            lpt = lpt.replace(li, li + li.replace(f'bai-{n-1}/', f'bai-{n}/').replace(f'Exercise {n-1} ', f'Exercise {n} '))
     hub, c = re.subn(rf'(href="bai-{n}/">.*?<img src="\.\./theme/boo/)\w+(\.png" alt=""><div><span>).*?(</span><small>).*?(</small>)',
                      lambda m: f'{m[1]}{boo}{m[2]}{B.e(sec["title"])}{m[3]}{tag} · {x[1]} câu{m[4]}', hub, count=1); assert c == 1, n
     if lp:

@@ -36,50 +36,92 @@ R Make correct sentences.
 > She had to get up early yesterday because of school.
 > They didn't have to bring their own lunch.
 > Students had to wear uniforms on Sports Day.
-== 3.1 Reading Part 1 · Bài 1
-N LAKESIDE CAFÉ\nFree picnic tables outside for customers only.
-? You can sit at the picnic tables if you => bring your own food / book first / *buy something from the café :: customers only = chỉ dành cho khách mua hàng.
-N SPORTS DAY\nBecause of the rain, sports day will now be next Thursday.\nParents welcome.
-? Why did the school write this notice? => *to give a new date / to ask parents to help / to say that sports day is cancelled :: Chuyển sang thứ Năm tuần sau.
-N Hi Mark, football practice starts at 4 today, not 5. The coach has a meeting later. See you there! Joe
-? Joe is telling Mark => to meet the coach at 5 / *to come earlier than usual / that there's no practice today :: 4 giờ, sớm hơn 5 giờ.
-N COLLEGE LIBRARY\nReturn books here when the library is closed.
-? What can students do here? => borrow a book at night / ask the staff for help / *give back books at any time :: Trả sách cả khi thư viện đóng cửa.
-N HOTEL GUESTS\nPlease leave your key at reception when you go out.
-? Hotel guests must => *give their key to the hotel staff / always keep their key with them / ask reception for a new key :: leave your key at reception.
-== 3.2 Reading Part 1 · Bài 2
-N Dentist appointments\nTo cancel, phone the secretary at least one day before.
-? What should you do if you can't come? => *call before the day of your appointment / send the dentist an email / come one day later :: at least one day before.
-N FIELD HOUSE CONCERT\nBook online and save £3!
-? It costs less if you => buy tickets at the hall / go with friends / *get your ticket on the website :: Đặt trên mạng giảm £3.
-N Mrs Green, there's a message from your son. He left his laptop on your desk. Can he come to your office to get it at lunchtime? Reception
-? What does Mrs Green's son want to do? => have lunch with his mum / *collect something he forgot / use his mum's computer :: Để quên laptop, muốn đến lấy.
-N CASTLE VISITORS\nLast tour 4 pm. Castle closes at 5 pm.
-? Which sentence is correct? => The castle is open all evening / *You can't start a tour at 4.30 / Tours take two hours :: Chuyến cuối lúc 4 giờ.
-N DANCE CLUB\nNew term starts 10 September. Cost: £25 a term.\nNew members: first lesson free.
-? New members of the club => pay £25 for the first lesson / *can try a class without paying / must start before 10 September :: first lesson free.
-== 4-5.1 Reading Part 4 · A class project
-T Our science project
-| My class is doing a project about the human {1} at the moment. We have to make a short film and {2} it to the school website next week. I'm {3} with my best friend, Jade. She is really interested {4} biology, so she has got lots of good ideas. I like using my smartphone to {5} videos. Yesterday we went to the science museum to {6} for more information. We enjoyed learning about the heart the most!
-1 => *body / face / person
-2 => *upload / download / search
-3 => *working / making / doing
-4 => *in / on / about
-5 => *record / write / draw
-6 => *look / see / watch
-== 4-5.2 Reading Part 5 · My blog
-T Welcome to my blog
-| Hello! My name's Finn and this is my first blog. I started it [[because]] I love wildlife. Every week I'm going to write [[about]] a different animal. If you know a good story, please send [[it]] to me! I live near a forest, so I often see foxes and birds. Last night there [[was]] a deer in our garden! You can look [[at]] my photos on this page. Do you want [[to]] share your pictures too? Click on the link!
-== 4-5.3 Verb + to-infinitive or -ing
-# <b>+ to V</b>: want, decide, hope, plan, learn, need, would like · <b>+ V-ing</b>: enjoy, finish, mind, stop, practise, keep, don't mind
-_ I enjoy [[chatting]] (chat) with my friends online.
-_ We decided [[to make]] (make) a short film.
-_ My penfriend wants [[to visit]] (visit) me next summer.
-_ Have you finished [[using]] (use) the computer?
-_ She hopes [[to become]] (become) a writer.
-_ Do you mind [[sharing]] (share) your book with me?
-_ I'd like [[to meet]] (meet) your relatives.
-_ He's learning [[to write]] (write) a blog.
+== 3.1 Reading Part 1 · Reading 1
+K
+R Choose the correct answer that goes with this text.
+N <img src="../assets/img/c446d794a279.jpg" alt="Tin nhắn của Rachel gửi Adam">
+? Why did Rachel send this message? => *to offer to buy a concert ticket for Adam. / to find out more about the concert from Adam. / to tell Adam what the concert tickets cost.
+N <img src="../assets/img/a71357cb4fb6.jpg" alt="Email của Jack gửi huấn luyện viên bóng đá">
+? Choose the correct answer that goes with this text. => Jack doesn't want to go to football practice today. / *Jack won't be on time for today's football practice. / Jack can't go to football practice today because he's at the dentist's.
+N <img src="../assets/img/15276874bad5.jpg" alt="Tin nhắn của Leo gửi Ollie">
+? Leo wrote this message __ => to ask Ollie what time they need to do something. / to thank Ollie for doing something for him. / *to explain to Ollie why he has done something.
+N <img src="../assets/img/bc010beda370.jpg" alt="Thông báo Castle Restaurant">
+? Choose the correct answer that goes with this text. => People must buy their food and drinks inside before they choose a table. / *People may sit here if they are eating food bought in this place. / If you have brought your own sandwiches, you can eat them here.
+N <img src="../assets/img/e034ea8e28f2.jpg" alt="Thông báo College Clubs">
+? Choose the correct answer that goes with this text. => Students can check the cost of joining a club by going online. / *Students must decide what they want to do by the end of the week. / Students must not book a club before speaking to the college secretary.
+== 3.2 Reading Part 1 · Reading 2
+K
+R Choose the correct answer that goes with this text.
+N <img src="../assets/img/ca4cebc4075b.jpg" alt="Thông báo School Library">
+? Choose the correct answer that goes with this text. => Library staff won't have much time to help you next week. / Arrive early at the library if you would like to book a school laptop. / *The times when you can visit the library will change soon.
+N <img src="../assets/img/7af65ec091cd.jpg" alt="Thông báo School Sports Day">
+? Choose the correct answer that goes with this text. => If the weather is bad, we will cancel sports day. / All students should come to the hall at 9.00 a.m. on Friday. / *Students can invite visitors to come and enjoy the day.
+N <img src="../assets/img/b469fa4ae3ea.jpg" alt="Tin nhắn của mẹ gửi Joe">
+? Mum is asking if Joe's teacher => has changed his homework. / *helped him to understand his homework. / needs to speak to her about his homework.
+N <img src="../assets/img/0c8559d1182e.jpg" alt="Bảng GUESTS ở khách sạn">
+? Choose the correct answer that goes with this text. => Guests should only return room keys on the last day of their visit. / If there's no one at reception, guests should keep their room keys with them. / *The hotel looks after the room keys when guests go out for the day.
+N <img src="../assets/img/b9c7dcec99e5.jpg" alt="Giấy nhắn về sports centre">
+? Choose the correct answer that goes with this text. => *The sports centre manager is looking for students to do reception work. / There are summer jobs in the sports centre café starting from next week. / The sports centre has holiday jobs for students to work as sports coaches.
+== 4-5.1 Reading Part 4 · My Favourite Website
+K
+R Read the article and choose the correct answer (A, B or C) for each space.
+T My Favourite Website
+| I enjoy using websites to learn new things after school. My favourite website is called Science World. It helps me learn about animals, space, and the environment.
+| I decided to {1} this website after my Science teacher told me about it. There are lots of interesting articles and short videos, so learning is never boring. I also enjoy {2} quizzes because they help me remember new information.
+| The website is easy to use, and I can {3} for information very quickly. Sometimes I download pictures for my school projects, {4} I always check if I can use them.
+| I often visit the website with my best friend, and we enjoy discussing the articles together. It is much more interesting {5} studying alone.
+| Last month, I {6} a short article about my favourite animal. Many students read it and left kind comments.
+| I think websites like this help teenagers learn new things, {7} they also make studying more enjoyable. I hope I {8} continue using it for many years.
+1 => visiting / *visit / visited
+2 => *doing / do / did
+3 => *search / upload / save
+4 => because / *but / so
+5 => *than / from / of
+6 => *posted / searched / downloaded
+7 => because / but / *and
+8 => am / *will / were
+== 4-5.2 Reading Part 5 · My Favourite App
+K
+R Read the email. Write ONE word for each space.
+T My Favourite App
+| Hi Ben,
+| I want to tell you about my favourite app. It is called Tune-In, and I use it almost every day. I like listening [[to]] music when I do my homework because it helps me relax.
+| There are millions of songs, and I can also make my own playlists. The app is very easy to use, [[so]] I enjoy using it every day.
+| My friends like it too. They often share [[their]] favourite songs with me, and we sometimes listen together after school.
+| I think this app is fun [[and]] useful. You can listen to music [[on]] your phone or computer. I hope you will download it and tell me what you think [[about]] it.
+| See you soon,
+| Sam
+== 4-5.3 Verb patterns
+K
+R A. Complete the table. Write the verbs into the correct column. B. Complete the sentences with the correct form of the verb in brackets.
+O Verb + to V / Verb + V-ing / Verb + to V/V-ing
+? <b>decide</b> => A
+? <b>choose</b> => A
+? <b>learn</b> => A
+? <b>help</b> => A
+? <b>hope</b> => A
+? <b>need</b> => A
+? <b>plan</b> => A
+? <b>want</b> => A
+? <b>enjoy</b> => B
+? <b>finish</b> => B
+? <b>don't mind</b> => B
+? <b>miss</b> => B
+? <b>start</b> => C
+? <b>begin</b> => C
+? <b>like</b> => C
+? <b>love</b> => C
+? <b>prefer</b> => C
+_ My brother decided [[to buy]] (buy) a new laptop.
+_ I enjoy [[playing]] (play) basketball after school.
+_ We hope [[to visit]] (visit) Ha Long Bay next summer.
+_ My sister doesn't mind [[waiting]] (wait) for a few minutes.
+_ They started [[learning|to learn]] (learn) French last year.
+_ My parents plan [[to travel]] (travel) to Da Nang this holiday.
+_ The teacher helped us [[understand|to understand]] (understand) the lesson.
+_ I'm interested in [[learning]] (learn) new languages.
+_ I like [[reading|to read]] (read) comic books before bed.
+_ Thank you for [[helping]] (help) me with my homework.
 == 6.1 Dictation · Listening Part 1
 D< 6.2: train, quarter, early, catch, stay, space, cousin, weekend, car, tree, thunderstorm, walk, dance class, friends, actors, books, expensive, cheaper
 == 6.2 Listening Part 1
@@ -131,49 +173,91 @@ T Dance competition
 | Website address: www.[[jittersea]].com
 | Place: [[college|the college]]
 | First prize: £ [[175|one hundred and seventy-five]]
-== 7-8.1 Reading · A day in the old town
-T A day in the old town
-| Last month I visited my aunt in Istanbul. On the first day we walked around the old {1}. We saw a beautiful mosque and an old {2} where kings lived many years ago. Then we had lunch in a small café next to a {3}. I put my feet in the water because it was so hot! In the afternoon we went to the shopping {4}. I didn't have much {5}, but I bought some cheap jewellery for my mum. I got back to the airport late because there was so much {6} on the roads!
-1 => *town / country / village
-2 => *palace / stadium / skyscraper
-3 => *fountain / statue / temple
-4 => *area / field / space
-5 => *money / news / luggage
-6 => *traffic / staff / electricity
-== 7-8.2 Reading · Write one word
-T Wildlife park trip
-| Hi Ben! Do you want to go [[to]] the wildlife park next Saturday? It's open [[from]] ten to six. Children under fourteen [[are]] free, so we don't need much money. There's a boat trip too, but we have to book it [[on]] the website first. My mum can take [[us]] in the car. Bring [[some]] food for a picnic! Write back soon, Harry
-== 7-8.3 Some, any, much, many, a lot of, a few, a little
-# <b>many / a few</b> + danh từ đếm được số nhiều · <b>much / a little</b> + danh từ không đếm được · <b>a lot of / some / any</b> + cả hai · <b>any</b>: câu hỏi, phủ định
-! few
-_ How [[many]] statues are there in the square?
-_ How [[much]] luggage have you got?
-_ There isn't [[any]] furniture in this room. It's empty!
-_ I'd like [[some]] information about the art gallery, please.
-_ We only have a [[little]] time, so let's hurry.
-_ There are a [[lot]] of skyscrapers in Dubai.
-== 9.1 Vocabulary · Word bank
-! advice
-_ This [[cookery book]] shows you how to make cakes and bread.
-_ His new film was a huge [[success]]. Millions of people watched it.
-_ Can you [[explain]] this exercise? I don't understand it.
-_ Kangaroo is an [[unusual]] thing to eat in my country!
-_ Collecting stamps is a popular [[hobby]].
-_ This soup is really [[tasty]]. Can I have some more?
-_ You need to eat [[healthy]] food like fruit and vegetables.
-_ The [[author]] of this book lives in Scotland.
-== 9.2 Reading · Choose the best word
-T Learning to cook
-| When I was ten, my grandmother taught me how to {1} simple meals. The first dish I {2} was cheese on toast! Now I'm fourteen and I can cook meals from many {3} countries. Last year I {4} a cooking competition at school and I won first {5}. I got a big book of Italian {6}. My family loves it because I make pizza every Friday!
-1 => *prepare / do / repair
-2 => *made / did / went
-3 => *different / difference / same
-4 => *entered / went / competed
-5 => *prize / price / present
-6 => *recipes / activities / names
-== 9.3 Reading · Write one word
-T A great cookbook
-| I got a cookbook [[for]] my birthday. It's the [[best|nicest]] present I've ever had! There are a lot [[of]] photos in it, so it's easy [[to]] understand. Yesterday I made vegetable soup for my family. They liked it [[very]] much. Tomorrow I'm [[going]] to make a chocolate cake.
+== 7-8.1 Reading Part 4 · An Amazing Holiday
+K
+R For each question, choose the correct answer.
+T An Amazing Holiday
+| Last summer, my family went on holiday to Da Nang. There are many different ways to travel, but we decided to go by plane because it is the fastest {19} to get there.
+| During the holiday, we tried lots of exciting activities. We went on a boat trip to a small island and spent the afternoon {20} in the sea. My brother also wanted to try waterskiing, but it looked too difficult for me.
+| One day, we rented some bikes and {21} around the city. It was a great way to see the beautiful streets and enjoy the fresh air. In the evening, we had dinner at a restaurant and {22} some delicious seafood.
+| I think travelling is one of the best ways to {23} new places and meet different people. I hope we can {24} another holiday there next summer.
+19 => road / *way / street
+20 => *swimming / playing / walking
+21 => *rode / drove / flew
+22 => *ate / drank / cooked
+23 => *discover / arrive / invite
+24 => *have / make / do
+== 7-8.2 Reading Part 5 · Email from Ben
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T Email
+| From: Ben
+| To: Emma
+| Hi Emma,
+| Last weekend, my family and I went [[on]] holiday to Da Nang.
+| We travelled there [[by]] plane because it was the fastest way to get there.
+| We stayed in a hotel near the beach. There [[were]] many interesting things to do.
+| My favourite activity was travelling on [[a]] boat to a small island.
+| The weather was sunny, [[so]] we spent the whole afternoon on the beach.
+| I'd like to go there again [[next]] summer.
+| See you soon!
+| Ben
+== 7-8.3 A, an, the, another, other, the other, both, all
+K
+R Complete the sentences with ONE word.
+# <b>Word Bank</b>: a • an • the • another • other • the other • both • all<br>(You may use each word more than once.)
+_ I visited [[an]] art gallery yesterday.
+_ The gallery was very interesting, so I stayed in [[the]] building for nearly two hours.
+_ My brother and I [[both]] enjoy taking photos.
+_ We wanted to visit the museum, but it was closed, so we went to [[another]] place.
+_ I have two tickets. One is for me and [[the other]] is for my friend.
+_ [[All]] my classmates enjoy going on school trips.
+_ I've already finished my glass of water. Can I have [[another]] glass, please?
+_ There are many restaurants near our hotel. We decided to try [[another]] one for dinner.
+_ My parents work from Monday to Friday, so they relax on [[both]] days of the weekend.
+_ We visited the castle and some [[other]] famous buildings in the city.
+_ There are only two cinemas in our town. We watched a film in one last week, so we'll go to [[the other]] one this weekend.
+_ This is [[the]] most interesting museum I've ever visited.
+_ I bought [[an]] orange and a sandwich for lunch.
+_ There were only two restaurants in the street. We didn't eat in this one because [[the other]] restaurant was cheaper.
+_ There are three parks near my house. We visited one yesterday, so I'd like to visit [[another]] one this weekend.
+== 9.1 Vocabulary Review · Learning to Cook
+K
+R Fill in each blank with a word from the Word Bank.
+!
+T Learning to Cook
+| Emma loves cooking, so her parents gave her a new [[cookery book]] for her birthday. The [[author]] wrote the book especially for beginners and used simple language to [[explain]] every step clearly.
+| Each [[recipe]] is easy to follow, so Emma can [[prepare]] delicious meals without any problems. She enjoys trying different dishes because they are both [[healthy]] and good for her health.
+| Cooking has now become her favourite [[hobby]]. She spends time in the kitchen every weekend because she thinks it is a fun [[activity]] to do with her family.
+| Last month, Emma entered a school cooking [[competition]]. Although she didn't win, she learned a lot and hopes to do even better next year. She believes that practising every week is the best way to become a better cook and create every [[tasty]] meal.
+== 9.2 Reading Part 4 · The Perfect Cookery Book
+K
+R For each question, choose the correct answer.
+T The Perfect Cookery Book
+| Last month, I bought a new cookery book because I wanted to learn how to cook. The book is very easy to read, and the meals are simple to {1}. Every recipe has colourful pictures, so it is easy to follow each step.
+| The book also explains how to {2} safely in the kitchen and prepare healthy meals for the whole family. After trying a few recipes, I discovered that cooking is much easier than I thought.
+| The author became famous after winning a national {3} for writing the best cookery book of the year. I really like this book because it teaches useful skills in a fun way.
+| Next weekend, my cousin is coming to my house and we are going to cook together. We can't {4} to try some new recipes. I hope our parents will {5} the food we make. I think cooking is one of the {6} hobbies for young people.
+1 => *prepare / build / collect
+2 => *cook / travel / exercise
+3 => lesson / *prize / ticket
+4 => hope / *wait / think
+5 => *enjoy / borrow / carry
+6 => good / better / *best
+== 9.3 Reading Part 5 · Email from Lucy
+K
+R For each question, write ONE word for each gap.
+T Email
+| From: Lucy
+| To: Emma
+| Hi Emma,
+| Yesterday, I bought [[a]] new cookery book from a bookshop near my school. It has lots of easy recipes for beginners, so I started reading it as soon as I got home.
+| I like the book [[because]] it explains every step very clearly with colourful pictures. Last night, my brother and I decided [[to]] make a vegetable pizza. It was delicious!
+| Next weekend, my parents are going to help us cook another meal. I think cooking is [[an]] interesting hobby because everyone can learn something useful.
+| The pizza was so tasty that I'm sure you'll enjoy [[it]] too.
+| Write [[back]] soon!
+| Best wishes,
+| Lucy
 == 9.4 Reading Part 2 · Cookery books for young people
 T Cookery books for young people
 | This week, we look at three books about cooking for young people.
@@ -185,28 +269,53 @@ T Cookery books for young people
 ? Which book shows that cooking can be fun? => *My First Cookbook / Cooking for Students / Everybody Can Cook
 ? Which book has dishes from different countries? => My First Cookbook / Cooking for Students / *Everybody Can Cook
 ? Which book teaches words to talk about food? => *My First Cookbook / Cooking for Students / Everybody Can Cook
-== 10-11.1 Reading · Film reviews
-T Stolen!
-| This week I saw a great new {1} film called <i>Stolen!</i> Fourteen-year-old Tom is on holiday {2} his family. They visit an old castle, and Tom sees two men {3} a painting. The men come after him, and soon he is in big {4}! The film gets really {5} when Tom finds out why they want the painting. I don't want to tell you what happens at the {6}, but you'll love it!
-1 => *adventure / musical / horror story
-2 => *with / to / for
-3 => *steal / buy / paint
-4 => *trouble / problem / fear
-5 => *exciting / excited / bored
-6 => *end / last / finish
-== 10-11.2 Reading · Write one word
-T A night at the cinema
-| Hi Mia! Last night I went to the cinema [[with]] my brother. We saw a comedy [[about]] two girls who wake up in each other's bodies! It was [[so|really|very]] funny that I cried! The actor [[who|that]] plays the mum was brilliant. The film finished at nine [[and]] then we had a burger. Have you seen [[any]] good films this month? Jo
-== 10-11.3 Relative pronouns · Join the sentences
-# <b>who / that</b>: người · <b>which / that</b>: vật · <b>where</b>: nơi chốn
-_ That's the actor [[who|that]] won the prize.
-_ This is the cinema [[where]] we saw the musical.
-_ I like films [[which|that]] make me laugh.
-_ The girl [[who|that]] sits next to me loves horror films.
-_ A thriller is a film [[which|that]] is very exciting.
-_ The castle [[where]] they made the film is in Scotland.
-_ She is the coach [[who|that]] helped Carly.
-_ The painting [[which|that]] the men stole was very old.
+== 10-11.1 Reading Part 4 · A Trip to the Cinema
+K
+R For each question, choose the correct answer.
+T A Trip to the Cinema
+| Last Saturday, my friends and I went to the cinema to watch a new adventure film. We decided to see it because we had read many good {19} on the internet.
+| The story was about a young boy who travelled around the world looking for hidden treasure. It was exciting from the beginning to the {20}, and everyone in the cinema enjoyed it.
+| The actors were excellent, and the special effects looked very {21}. Some scenes were amazing, and they made the film much more exciting.
+| After the film, we spent an hour talking about our favourite parts. Going to the cinema is a great way to {22} time with friends because everyone can share their ideas.
+| Another adventure film is coming out next month, and I can't {23} to watch it. I hope it will be even {24} than this one.
+19 => *reviews / messages / newspapers
+20 => finish / *end / ending
+21 => *real / popular / exciting
+22 => *spend / pass / use
+23 => *wait / hope / wish
+24 => *better / best / good
+== 10-11.2 Reading Part 5 · Email from Emma
+K
+R For each question, write ONE word for each gap.
+T Email
+| From: Emma
+| To: Lucy
+| Hi Lucy,
+| Would you like to come to the cinema with me this Saturday?
+| There's a new adventure film [[which|that]] looks really interesting. My brother watched it yesterday, and he said it was funny [[and]] exciting.
+| The film starts [[at]] 6.30 p.m., so let's meet outside the cinema at six o'clock.
+| I love adventure films because they always make [[me]] laugh.
+| Please tell me [[before]] Friday if you can come.
+| I hope to see you [[soon]]!
+| Emma
+== 10-11.3 Who, which or that
+K
+R Complete the sentences with who, which or that.
+_ A scientist is a person [[who]] studies science.
+_ This is the film [[which|that]] won several awards last year.
+_ My brother is someone [[who]] enjoys playing the guitar.
+_ We visited a café [[which|that]] serves delicious cakes.
+_ A pilot is a person [[who]] flies a plane.
+_ The book [[which|that]] I'm reading is really interesting.
+_ I know a girl [[who]] wants to become an actress.
+_ That is the restaurant [[which|that]] my parents like best.
+_ A smartphone is something [[that|which]] helps people communicate.
+_ The teacher [[who]] teaches us English is very kind.
+_ We watched a programme [[which|that]] was about wild animals.
+_ My neighbour has a cat [[which|that]] sleeps all day.
+_ I met a boy [[who]] plays basketball for our school team.
+_ This is the museum [[which|that]] has many dinosaur skeletons.
+_ A photographer is someone [[who]] takes beautiful pictures.
 == 12.1 Dictation · Listening Part 3
 D< 12.2: decided, course, mother, interesting, chef, half an hour, opportunity, food, spend, morning, experience, simple, eggs, happy, large, space, desserts, tests, grandmother, dishes, invite
 == 12.2 Listening Part 3 · A cooking course
@@ -248,31 +357,95 @@ D< 12.4: room, useful, flat, dinner parties, six, chairs, sales, swimming costum
 @@ Girl: No, I wanted to watch the documentary about bears after my dad watched the news.
 @@ Boy: Oh, the news is so boring. My older brother always watches it. My mum and I laughed a lot during the show. It was called Crazy Cookies.
 @@ Girl: That's an interesting name... The photography was amazing in the documentary.
-== 13-14.1 Reading · Choose the best word
-T My cousin the champion
-| My cousin Eva is a {1} golfer. She started playing when she was six, and now she takes {2} in tournaments all over the world. Last week we watched her on TV. She was playing {3} the best golfers in Europe! Eva has to practise every day, {4} she doesn't have much free time. Sometimes she writes a {5} about her life, and thousands of people read it. I think she'll be a big {6} one day!
-1 => *professional / popular with / possible
-2 => *part / place / care
-3 => *against / between / opposite
-4 => *so / but / because
-5 => *blog / menu / link
-6 => *star / player of / group
-== 13-14.2 Reading · Write one word
-T A film festival
-| Last weekend there was a film festival [[in]] our city. My friends and I saw three films. [[The]] first one was an animated film [[which|that]] everybody loved. The second film wasn't [[as]] good as the first. We didn't [[have]] to pay for the last one [[because|as]] it was free for students!
-== 15.1 Reading Part 4 · A family business
-T A family business
-| My uncle and aunt have a small farm {1} they keep forty goats. They {2} the goats' milk to make cheese and yoghurt. At first they only sold it to their neighbours, but then a {3} in the city wanted to buy some for its menu. Last year their cheese {4} a prize, and now they have {5} from all over the country. I help them in the holidays. It's hard {6}, but I really enjoy it!
-1 => *where / which / who
-2 => *use / do / take
-3 => *restaurant / kitchen / recipe
-4 => *won / beat / earned up
-5 => *customers / visitors to / guests at
-6 => *work / job / working in
-== 15.2 Reading Part 5 · My hobby
-T An unusual hobby
-| I have a hobby that's a bit unusual – I make cheese! I learned how to do it [[from]] my mum when I was ten. At first my cheese was terrible, but now it's much better [[than]] before. I keep it [[in]] a cool room for two weeks. I sometimes give [[it]] to my teachers! My friends often ask [[me]] for some too. One day I'd like [[to]] have my own shop.
-== 15.3 Reading Part 3 · A young cheesemaker
+== 13-14.1 Reading Part 4 · An Exciting Holiday
+K
+R For each question, choose the correct answer.
+T An Exciting Holiday
+| Last summer, my family and I went on holiday to a beautiful island. We travelled there by {1} because it was cheaper than flying. The journey was long, but everyone was excited.
+| One day, we tried some adventure activities. My sister went horse riding, while I chose mountain biking. At first, I was a little nervous, but it was great fun. In the evening, we watched a comedy at a small cinema. The film had amazing special {2}, and all the people in the {3} laughed loudly.
+| The next day, I wrote a short {4} about the film on my blog. I said it was funny, exciting and perfect for families. I really hope we can {5} another holiday there next year because it was one of the {6} trips I've ever had.
+1 => passport / *coach / suitcase
+2 => actors / screens / *effects
+3 => visitor / *audience / director
+4 => postcard / ticket / *review
+5 => spend / *have / make
+6 => better / good / *best
+== 13-14.2 Reading Part 5 · Email from Ben
+K
+R For each question, write ONE word for each gap.
+T Email
+| From: Ben
+| To: Harry
+| Hi Harry,
+| Last weekend, my family and I went [[on]] holiday to a beautiful island. We travelled there by coach because it was cheaper than flying.
+| One afternoon, we watched a comedy [[which|that]] was really funny. The actors were excellent, and everyone in the cinema laughed a lot.
+| The next day, we went mountain biking, [[and]] we also tried horse riding. Both activities were exciting, but I liked mountain biking best.
+| We had [[a]] picnic on the beach before going back to our hotel.
+| I'm sure you'll have [[a]] great time if you come with us next year.
+| Write [[back]] soon!
+| Best wishes,
+| Ben
+== 15.1 Reading Part 4 · A Young Cheesemaker
+K
+R For each question (19–24), choose the correct answer A, B, or C.
+T A Young Cheesemaker
+| Pat Tulloch is sixteen years old and has an unusual hobby. She makes cheese on her family's farm in Australia. She first learned about cheese-making by watching her father's workers. When she was ten, she decided to make some cheese herself. It wasn't very good at first, but the workers gave her useful {19}, and she gradually improved.
+| Pat needs plenty of milk to make her cheese, but she doesn't need to buy it. Her parents {20} 100 cows on their farm, so Pat can ask them for milk whenever she needs it. Last year, her neighbour also gave her a young cow to look after. However, the cow is still too young to {21} milk.
+| Pat's family makes several types of cheese. Recently, they won a prize for one of their cheeses. This has helped more {22} learn about the family business. They have already started selling their cheese in New Zealand, and they are planning to make some advertisements soon.
+| Pat also has some ideas for the future. She wants to put cheese recipes online, and she hopes that a restaurant {23} buy some of their cheese one day. However, Pat knows that she has another important job at the moment. She is still at school, and doing well in her {24} is more important to her right now.
+19 => *advice / information / experience
+20 => *keep / grow / feed
+21 => *produce / prepare / provide
+22 => *customers / workers / farmers
+23 => should / *might / must
+24 => *studies / lessons / subjects
+== 15.2 Reading Part 5 · A Young Cheesemaker
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T A Young Cheesemaker
+| From: Lucy To: Emma
+| Hi Emma,
+| I’m writing (0) about a young girl called Pat Tulloch. She is sixteen and has an unusual hobby. She makes cheese [[on]] her family’s farm in Australia.
+| Pat started making yoghurt with her mother when she was little. Later, she watched her father’s workers make cheese. When she was ten, she made some herself, but it wasn’t very good. The workers gave [[her]] some useful advice, and this helped her improve.
+| Pat’s parents keep 100 cows, so she doesn’t have to buy milk [[for]] her cheese. Last year, her neighbour gave her a young cow to look after, but it doesn’t produce milk [[yet]].
+| Pat and her family recently won a prize for one of their cheeses. This helped more customers find [[out]] about their business. They have even started selling cheese in New Zealand.
+| Pat has some interesting ideas for the future. She wants to post recipes online, and she hopes a restaurant might buy some cheese one day. However, she knows that her studies [[are]] more important at the moment.
+| Write back soon!
+| Lucy
+== 15.3 Reading Comprehension · A Young Cheesemaker
+K
+R Read the extracts from the text and choose the correct answer A, B, or C.
+N 16-year-old Pat Tulloch has an unusual hobby. She makes cheese on the family farm in Australia. She began by making yoghurt with her mother when she was little.
+? What did Pat begin doing when she was young? => Making cheese with her father. / Selling yoghurt on the family farm. / *Making yoghurt with her mother.
+N Then she started watching her father's workers make cheese. When she was ten, she made some herself for the first time. 'It wasn't great,' she says, 'but the workers told me what I was doing wrong.
+? What happened when Pat first made cheese herself? => *The workers helped her understand her mistakes. / Her father told her to stop making cheese. / Her mother showed her how to sell the cheese.
+N The workers told me what I was doing wrong and that helped me to slowly get better. Pat always needs good milk for her cheese, but she doesn't have to buy it.
+? How did Pat improve at making cheese? => She bought better milk from a local shop. / *She learned from the workers' advice. / She practised by making yoghurt every day.
+N Her mother and father keep 100 cows on their farm. Pat can just ask them when she needs more. Last year, Pat's neighbour gave her a young cow to keep and look after.
+? Why doesn't Pat need to buy milk? => Her neighbour gives her milk every week. / Her father buys milk from another farm. / *Her parents have cows on their farm.
+N Last year, Pat's neighbour gave her a young cow to keep and look after, but it doesn't produce milk to make cheese yet.
+? Why can't Pat use milk from the young cow? => *The cow does not produce milk yet. / The cow does not live on her family's farm. / The cow does not like eating grass.
+N Pat and her family make several types of cheese. Recently they won a prize for one of them. 'It's been great for helping customers find out about us,' says Pat.
+? How did winning the prize help Pat's family? => It helped them get a larger farm. / *It helped more people learn about their business. / It helped Pat become a professional cheesemaker.
+N It's been great for helping customers find out about us,' says Pat. 'Last month we started selling cheese in New Zealand. People there read about our prize in a food magazine.
+? Why did people in New Zealand learn about Pat's cheese? => They visited Pat's family farm. / They saw Pat making cheese at school. / *They read about the prize in a magazine.
+N Last month we started selling cheese in New Zealand. People there read about our prize in a food magazine. Soon we're going to do some advertisements, too.
+? What are Pat and her family planning to do next? => Open a restaurant in New Zealand. / *Make advertisements for their cheese. / Enter another cheese-making competition.
+N Pat's next idea is to post some online recipes for cooking with cheese. 'One of my favourites is cheese with eggs for breakfast. It's great!
+? What does Pat want to put online? => *Recipes for cooking with cheese. / Information about her cows. / Advertisements for breakfast restaurants.
+N One of my favourites is cheese with eggs for breakfast. It's great! Our cheese is also lovely with pasta - I hope a restaurant might buy some one day.
+? What does Pat hope will happen in the future? => A restaurant might teach her to cook pasta. / A restaurant might sell their cheese in Australia. / *A restaurant might buy some of their cheese.
+N Our cheese is also lovely with pasta - I hope a restaurant might buy some one day. But right now Pat is still at school.
+? What is Pat doing at the moment? => Selling cheese to customers. / *Going to school. / Working in a restaurant.
+N But right now Pat is still at school. 'Making cheese is fun and winning a prize for it is great, but doing well in my studies matters more for now.'
+? What does Pat think is more important at the moment? => *Doing well at school. / Making more types of cheese. / Winning another prize.
+N Making cheese is fun and winning a prize for it is great, but doing well in my studies matters more for now.
+? What does Pat think about making cheese? => She wants to stop because it is too difficult. / She thinks it is more important than studying. / *She enjoys it, but school is more important now.
+N Pat and her family make several types of cheese. Recently they won a prize for one of them. It's been great for helping customers find out about us.
+? What can we understand about the prize? => It helped the family buy their first cows. / *It helped the family get more attention from customers. / It gave Pat the chance to study abroad.
+N Last month we started selling cheese in New Zealand. People there read about our prize in a food magazine. Soon we're going to do some advertisements, too.
+? What does this part of the text show about Pat's family? => *Their cheese business is beginning to reach more customers. / They are planning to stop making cheese soon. / They only want to sell cheese on their farm.
+== 15.4 Reading Part 3 · A young cheesemaker
 T A young cheesemaker
 | 16-year-old Pat Tulloch has an unusual hobby. She makes cheese on the family farm in Australia. She began by making yoghurt with her mother when she was little. Then she started watching her father's workers make cheese. When she was ten, she made some herself for the first time. 'It wasn't great,' she says, 'but the workers told me what I was doing wrong and that helped me to slowly get better.' Pat always needs good milk for her cheese, but she doesn't have to buy it. Her mother and father keep 100 cows on their farm. Pat can just ask them when she needs more. Last year, Pat's neighbour gave her a young cow to keep and look after, but it doesn't produce milk to make cheese yet. Pat and her family make several types of cheese. Recently they won a prize for one of them. 'It's been great for helping customers find out about us,' says Pat. 'Last month we started selling cheese in New Zealand. People there read about our prize in a food magazine. Soon we're going to do some advertisements, too.' Pat's next idea is to post some online recipes for cooking with cheese. 'One of my favourites is cheese with eggs for breakfast. It's great! Our cheese is also lovely with pasta - I hope a restaurant might buy some one day.' But right now Pat is still at school. 'Making cheese is fun and winning a prize for it is great, but doing well in my studies matters more for now.'
 ? Pat learned to make good cheese __. => *by listening to the advice she got / by seeing how her mother did it / by practising at home on her own
@@ -280,79 +453,128 @@ T A young cheesemaker
 ? Pat says winning the prize means __. => *more people know about her family's cheese / she can be the star of the family's new advertisements / she was invited to visit another country
 ? What's the most important thing for Pat at the moment? => writing a new cookbook / *being successful at school / selling cheese to a restaurant
 ? In this article, Pat is explaining __. => why her family started making cheese / how to win a competition for making cheese / *how she has become part of a cheese-making business
-== 16-17.1 Reading Part 4 · Life experiences
-T Have you ever…?
-| Look at our quiz and find out how much life {1} you have! Have you ever {2} a horse? Have you ever slept in a {3} under the stars? Some people have done amazing things, but small things are {4} too. For example, have you ever {5} your own vegetables or made fresh pasta? You learn something new every time you try a different {6} of food or meet someone from another country. So don't wait – try something new today!
-1 => *experience / history / exercise
-2 => *ridden / driven / flown
-3 => *tent / boat trip / backpack
-4 => *important / dangerous / expensive
-5 => *grown / made up / built
-6 => *kind / piece from / way
-== 16-17.2 Reading Part 5 · The best camp ever
-T The best camp ever
-| Hi Ella! I'm at a summer camp in Wales. It's [[the]] best camp I've ever been to! Yesterday we kayaked [[down|along]] a river and I fell in the water twice! Have you [[ever]] tried rock climbing? It's scary [[but]] great fun. Tonight we're going to sleep outside if it [[doesn't]] rain. My friend Cara has [[never]] done that before, so she's a bit worried. Love, Isla
-== 16-17.3 Present perfect with ever and never
-# have / has + V3 · <b>ever</b>: đã từng (câu hỏi) · <b>never</b>: chưa bao giờ
-_ [[Have]] you ever [[swum]] (swim) with sharks?
-_ I [[have never broken|'ve never broken]] (never / break) my arm.
-_ She [[has met|'s met]] (meet) a famous film star.
-_ We [[have eaten|'ve eaten]] (eat) Korean food many times.
-_ [[Has]] your dad ever [[flown]] (fly) a plane?
-_ They [[have never slept|'ve never slept]] (never / sleep) in a cave.
-_ Tom [[has sent|'s sent]] (send) a message in a bottle.
-_ My brothers [[haven't been|have not been]] (not be) to a desert.
-== 18.1 Reading Part 1 · Bài 1
-N HOSPITAL\nLift not working. Please use the stairs next to the café.
-? What should visitors do? => wait near the lift / *walk up to other floors / go to a different building :: Thang máy hỏng → đi cầu thang bộ.
-N GRAND THEATRE\nSorry, we can't give you your money back or change your seat after you've paid.
-? Before you pay, you should => speak to the manager / try your seat / *be sure you want the ticket :: Trả tiền rồi thì không đổi, không hoàn được.
-N SMARTPHONES\nSpecial price for students – bring your student card!
-? You can pay less for a phone if you => *are studying / buy two phones / bring your old phone :: Giảm giá cho học sinh, sinh viên.
-N Hi Sam! I passed my exam! We're ordering pizza tonight to celebrate. Can you join us? Kim
-? Why is Kim writing? => to ask for help with an exam / *to invite Sam to eat with her / to say thank you for the pizza :: Can you join us? = lời mời.
-N SHOPPING CENTRE\nSpend £50 today and get a free gift.\nWhile we have them!
-? To get a gift, you have to => *spend enough money / come before 10 o'clock / fill in a form :: Tiêu £50 trở lên.
-== 18.2 Reading Part 1 · Bài 2
-N SUMMER CAMP\nWater sports, climbing and art. Take part in three activities every day!
-? At this camp, children => choose one activity a week / *do more than one thing each day / only do sports :: three activities every day.
-N PHOTO COMPETITION\nEntrance fee £2. All the money goes to the animal hospital.
-? What happens to the £2? => *It is given to help animals / The winner gets it / It pays for the photos :: Tiền được chuyển cho bệnh viện thú y.
-N Bike repairs\nLeave your bike with us before 10 am and collect it the same day.
-? If you bring your bike at 9 am, => you'll have to wait for a week / we'll sell it for you / *you can have it back today :: collect it the same day.
-N Quiet, please!\nDon't make or take phone calls in the reading room.
-? In this room you mustn't => read a newspaper / *speak on your phone / take photos :: make or take phone calls = gọi hoặc nghe điện thoại.
-N Dear Ms Hill, Thank you for asking about our visit day at the university. If you want to stay for the night, please tell us by Friday. J. Park
-? Ms Hill should write back if => she can't come on Friday / she wants to study there / *she needs a place to sleep :: stay for the night = ở lại qua đêm.
-== 19-20.1 Reading Part 4 · Pocket money
-T Pocket money
-| How much money do you get from your parents? We asked fifty teenagers and we were {1} by their answers! Most of them get pocket money every week, and the usual {2} is about five pounds. Half of the teenagers do jobs {3} home to get it, like the washing-up or cleaning. What do they {4} their money on? Clothes and games are the most popular. Many of them buy things online because it's {5}. But some teenagers {6} their money for the future. What about you?
-1 => *surprised / afraid / famous
-2 => *amount / number of / size
-3 => *at / on / to
-4 => *spend / pay / buy
-5 => *cheaper / lower / shorter
-6 => *save / keep on / win
-== 19-20.2 Reading Part 5 · Shopping with Dad
-T Shopping with Dad
-| Hi Alex! I've [[just]] come back from the shops with my dad. We went [[to]] the new department store in town. It's bigger than [[the]] supermarket! I needed a pair [[of]] trainers for school and I found some great ones. They [[were]] only twenty pounds! Dad didn't buy anything because he hates shopping! What did [[you]] do today? Luca
-== 19-20.3 Just, already, yet · Choose
-# <b>just</b>: vừa mới · <b>already</b>: đã … rồi (câu khẳng định) · <b>yet</b>: chưa (cuối câu phủ định / câu hỏi)
-? Have you been to the new bakery __? => *yet / already / just
-? I don't need any milk. Dad has __ bought some. => *already / yet / ever
-? The chemist's has __ closed – one minute ago! => *just / yet / never
-? We haven't spent all our money __. => *yet / already / just
-? She has __ finished her homework, so she can go out now. => *already / yet / ever
-? Look! They've __ opened a new sweet shop. => *just / yet / ever
-? __ you found your purse yet? => *Have / Did / Are
-? He hasn't __ his pocket money yet. => *got / get / getting
-== 19-20.4 Just, already, yet · Put the words in order
-> I have just bought a new pair of shoes.
-> She has already been to the supermarket.
-> We haven't had lunch yet.
+== 16-17.1 Reading Part 4 · A Weekend of New Experiences
+K
+R For each question, choose the correct answer A, B or C.
+T A WEEKEND OF NEW EXPERIENCES
+| Last weekend, my family and I went camping in the mountains. I had never been there before, so I was very excited. On Saturday morning, we decided to {19} a tree near our campsite. My brother was very good at it, but I was a little afraid at first. After that, we walked into the forest to {20} a cave. It was dark inside, so we used torches to see where we were going.
+| In the afternoon, we went to a river and tried to {21} down it. I had never done this before, but it was great fun. We also looked for fossils near the river. My little sister found one, and she was very {22} about it.
+| On Sunday, we went for a walk in the forest. Our guide taught us how to {23} wild animals without getting too close to them. We saw some interesting footprints, but we didn't see any animals.
+| It was a wonderful weekend, and I really enjoyed trying new {24}. I hope I can go camping again soon.
+19 => *climb / collect / grow
+20 => repair / *explore / borrow
+21 => camp / swim / *kayak
+22 => *excited / crowded / careful
+23 => paint / *track / pick
+24 => advertisements / messages / *experiences
+== 16-17.2 Reading Part 5 · Email from Ben
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T New Message
+| From: Ben To: Emma
+| Hi Emma,
+| Thanks for your message (0) about your weekend. I’ve just come back from a camping trip with my family. Have you ever [[slept]] in a tent? I have, and it was a great experience.
+| Last weekend, we went [[to]] the mountains for two days. I’ve never [[climbed]] a mountain before, but I tried it this time. We also explored a cave and looked [[for]] fossils near the river.
+| My little brother was afraid [[of]] going into the cave at first, but he really enjoyed it in the end. It was an amazing experience for all of us.
+| Let [[me]] know if you’ve ever done anything like this. I’d love to hear about your experiences.
+| See you soon,
+| Ben
+== 16-17.3 Present perfect with never and ever
+K
+R A. Complete the sentences with the present perfect and never. Use the verbs in brackets. B. Put the words in the correct order to make questions with ever.
+_ I [[have]] never [[explored]] (explore) a cave.
+_ My brother [[has]] never [[ridden]] (ride) a horse.
+_ We [[have]] never [[slept]] (sleep) in a tent.
+_ Sarah [[has]] never [[flown]] (fly) in a plane.
+_ My parents [[have]] never [[kayaked]] (kayak) down a river.
+> Have you ever climbed a tree?
+> Has your brother ever ridden a horse?
+> Have you ever explored a cave?
+> Have your friends ever swum in a lake?
+> Has your teacher ever flown in a plane?
+== 18.1 Reading Part 1 · Reading 1
+K
+R Choose the correct answer that goes with this text.
+N <img src="../assets/img/a571837d8d6a.jpg" alt="Thông báo thang máy hỏng">
+? Choose the correct answer that goes with this text. => There are no lifts working at the moment. / This lift is only for people with children. / *Customers should take the stairs or another lift.
+N <img src="../assets/img/03c7a28405dc.jpg" alt="Visitor Notice ở bệnh viện">
+? Choose the correct answer that goes with this text. => Visitors' phones won't work inside the hospital building. / Visitors should speak to hospital staff if they need to use a phone. / *Visitors mustn't use their phones anywhere inside the hospital.
+N <img src="../assets/img/d7f0143a3a95.jpg" alt="Thông báo City Theatre">
+? What can't theatre customers do? => choose where they sit before they book. / get their money back on tickets. / *ask for different seats after they've paid.
+N <img src="../assets/img/1d5f4a82c0af.jpg" alt="Tin nhắn của Dan gửi James">
+? Choose the correct answer that goes with this text. => *Dan doesn't think they'll visit every shop in the shopping center on Saturday. / Dan doesn't think James will like the size of the shopping center. / Dan doesn't know how to get to the shopping center.
+N <img src="../assets/img/53bf63457440.jpg" alt="Quảng cáo New Smartphone">
+? Choose the correct answer that goes with this text. => The new smartphone has a special price at the weekend. / *People studying have to pay less to buy the new smartphone. / The free gift is only available on weekdays.
+== 18.2 Reading Part 1 · Reading 2
+K
+R Choose the correct answer that goes with this text.
+N <img src="../assets/img/d8352f93625c.jpg" alt="Email của Fred gửi Jeremy">
+? Why did Fred send this email to Jeremy? => to tell Jeremy that he passed his exams / to tell Jeremy that he'll visit a university next week / *to ask Jeremy to join him when he visits a university
+N <img src="../assets/img/8892fa92ff15.jpg" alt="Tin nhắn của Martin gửi Freddie">
+? Why did Martin write this message? => To ask Freddie what pizza he wants / *To invite Freddie to his house / To tell Freddie to come to his house to play football
+N <img src="../assets/img/32574b1f1797.jpg" alt="Thông báo Teen Summer Camp">
+? Choose the correct answer that goes with this text. => *Students aged over 16 years old can't take part in the summer camp. / There are four different dates that you can choose from to go on the summer camp. / No sports are included in the summer camp activities.
+N <img src="../assets/img/a69ddff33751.jpg" alt="Thông báo Running Competition">
+? Choose the correct answer that goes with this text. => Money from the competition will be used to repair Mill School. / *Everyone has to pay £2.00 to take part in the competition. / The first runner will win £10.00 as a prize.
+N <img src="../assets/img/14a1c72d4ead.jpg" alt="Giấy nhắn của bố gửi Rob">
+? Why did Rob's dad write this note? => to ask if he can use Rob's laptop. / to tell Rob where he left his laptop. / *to offer to check Rob's laptop.
+== 19-20.1 Reading Part 4 · Getting Ready for a Birthday Party
+K
+R For each question, choose the correct answer A, B or C.
+T GETTING READY FOR A BIRTHDAY PARTY
+| Next Saturday is my sister's birthday, so my family is having a party at home. We have made a shopping list, and yesterday I went to the supermarket with my mother. We needed some fruit, drinks and bread. We also went to the {19} to buy a birthday cake. The shop had many different cakes, so it was difficult to choose one.
+| This morning, I went shopping again. I bought some chocolates at the {20} near our house. I also bought a present for my sister. She loves reading, so I found a new book at the {21}.
+| We have {22} bought most of the food for the party, but we haven't bought any ice cream yet. My father has {23} gone to the supermarket to get some. When he comes back, we will have everything we need.
+| I think the party will be great. I hope my sister will be {24} with her birthday present!
+19 => *bakery / chemist's / newsagent's
+20 => supermarket / *sweet shop / shoe shop
+21 => clothes shop / *bookshop / butcher's
+22 => just / yet / *already
+23 => *just / already / yet
+24 => careful / *happy / expensive
+== 19-20.2 Reading Part 5 · Email from Emma
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T New Message
+| From: Emma To: Lucy
+| Hi Lucy,
+| Thanks for your message (0) about the birthday party. I’ve been very busy shopping for it this week!
+| I’ve [[already]] bought a present for my brother. He loves music, so I found some new headphones at the shopping centre. I’ve also bought some chocolates, but I haven’t wrapped the present [[yet]].
+| My mum has [[just]] gone to the supermarket to buy some drinks and fruit. I’ve just finished making the shopping list, so there isn’t much [[to]] do now.
+| Have you bought a present for your brother [[yet]]? If you haven’t, we can go shopping together tomorrow. I know a good bookshop near my house, and I think we can find something nice [[for]] him.
+| See you tomorrow!
+| Emma
+== 19-20.3 Word order · Just, yet, already
+K
+R Put the words in the correct order to make sentences or questions.
+> Sarah has just bought a new dress.
+> I've just finished my shopping.
+> My brother has just come home.
+> We have just arrived at the shopping centre.
+> Dad has just bought some bread.
+> I haven't bought the birthday present yet.
+> Have you finished your homework yet?
+> She hasn't chosen a dress yet.
+> Has Tom arrived yet?
+> We haven't eaten lunch yet.
+> I've already bought my sister a present.
+> Emma has already finished her homework.
+> We have already eaten dinner.
+> My parents have already gone to the supermarket.
+> He has already paid for his new shoes.
+== 19-20.4 Word order · Mixed just / yet / already
+K
+R Put the words in the correct order to make sentences or questions.
+> Emma has just bought a new jacket.
 > Have you finished your shopping yet?
-> The bookshop has already closed.
-> They have just eaten a slice of cake.
+> We've already bought the birthday cake.
+> Tom hasn't finished his homework yet.
+> My parents have just arrived home.
+> Sarah has already eaten breakfast.
+> We haven't visited the supermarket yet.
+> My brother has just paid for his shoes.
+> They have already chosen a present.
+> Has your sister arrived yet?
 == 21.1 Dictation · Listening Part 1
 D< 21.2: airport, working, pick, visiting, dinner, flat, shoes, sale, half price, card, flowers, Birthday, trees, concerned, nine, parents, mobile phone, camera, laptop, photographs, email
 == 21.2 Listening Part 1
@@ -407,59 +629,119 @@ T Homework
 | Remember to add: a [[photo|photograph]]
 | Get ideas from: www.[[collatra]].com
 | Date to give to teacher: [[22nd May|22 May|May 22|22nd of May|the 22nd of May|the twenty-second of May|twenty-second of May|May 22nd]]
-== 22-23.1 Reading Part 4 · Treasure hunt
-T A treasure hunt with a phone
-| My uncle has a brilliant hobby. He looks for treasure! There are {1} of small boxes in cities, forests and parks all over the world. People {2} the boxes and other people try to find them. You need a special {3} on your phone to help you. When you find a box, you open it and write your {4} inside. Then you put it back for the {5} person. I went with my uncle last Sunday and we found four boxes. It was a fantastic {6}!
-1 => *millions / much / plenty
-2 => *hide / lose / forget
-3 => *app / map book / film
-4 => *name / word / letter
-5 => *next / last / other
-6 => *feeling / sense / touch
-== 22-23.2 Reading Part 5 · My guitar
-T My guitar
-| I've played the guitar [[for]] three years. I started when I was ten, and I've had the same teacher [[since]] then. She's very kind and she makes me laugh [[a]] lot! I practise [[every]] evening after dinner. My sister says I'm [[too]] noisy, but Mum and Dad like listening [[to]] me. Next month I'm playing in my first concert!
-== 22-23.3 For or since
-# <b>for</b> + khoảng thời gian (three years, a week) · <b>since</b> + mốc thời gian (2020, Monday, I was ten)
-? I've known my best friend __ 2019. => *since / for
-? We've lived here __ six years. => *for / since
-? He hasn't played football __ last summer. => *since / for
-? She's been at the party __ two hours. => *for / since
-? They've had that camera __ a long time. => *for / since
-? I haven't seen Mark __ Monday. => *since / for
-? Dad has collected coins __ he was a boy. => *since / for
-? We've waited for the bus __ twenty minutes. => *for / since
-== 22-23.4 Present perfect with for and since · Write
-_ I [[have played|'ve played]] (play) the piano since I was seven.
-_ She [[has worked|'s worked]] (work) in this café for a year.
-_ We [[haven't eaten|have not eaten]] (not eat) anything since breakfast.
-_ How long [[have]] you [[had]] (have) your bike?
-_ They [[have been|'ve been]] (be) friends for ten years.
-_ My cousin [[has lived|'s lived]] (live) in Rome since 2022.
-_ He [[hasn't phoned|has not phoned]] (not phone) me for three days.
-_ I [[have known|'ve known]] (know) Emma since primary school.
-== 24.1 Vocabulary · Word bank
-! insect
-_ My sister wants to open her own [[company]] and sell clothes.
-_ The hotel has got twenty [[staff]] who work day and night.
-_ Can you give me some [[advice]]? I don't know what to do.
-_ Bees make [[honey]].
-_ I love [[lemonade]] with ice on a hot day.
-_ Who will look [[after]] your cat when you're away?
-_ She makes necklaces and other [[jewellery]].
-_ I was born in Leeds. It's my [[home town]].
-== 24.2 Reading Part 4 · Lily's cakes
-T Lily's cakes
-| Lily Brown is only thirteen, but she already has her own {1}. She makes birthday cakes and sells them {2}. She started when a neighbour asked her to make a cake for a party. It {3} very well, and soon lots of people wanted one! Now her mum helps her at weekends because she's so {4}. Lily gives some of the money {5} a group that helps animals. "I love baking," says Lily, "so it doesn't {6} like work!"
-1 => *business / shopping / prize
-2 => *online / inside / alone
-3 => *went / did up / came
-4 => *busy / lazy / quiet
-5 => *to / for / at
-6 => *feel / look / hear
-== 24.3 Reading Part 5 · My small business
-T My small business
-| I get a lot of ideas [[from]] nature. When I go [[for]] a walk, I look at flowers and leaves, and then I draw [[them]]. Last year I started to put my pictures [[on]] T-shirts. My aunt has [[a]] shop in town, and she sells them there. If you do something you love, you [[will|'ll]] always be happy!
+== 22-23.1 Reading Part 4 · A Busy Shopping Day
+K
+R For each question, choose the correct answer (A, B or C).
+T A BUSY SHOPPING DAY
+| Mia is getting ready for her cousin's birthday party. She needs to buy some things, so she is going shopping with her mother today. They have made a shopping list. Their first stop is a {19}, where they buy some fresh bread and a birthday cake. Mia wants to buy some chocolates too, but they decide to look for them later.
+| After that, they go to a {20} because Mia wants to buy a present for her cousin. She looks at several books before choosing a colourful storybook. Her mother thinks it is a good present because Mia's cousin loves reading.
+| They then visit a clothes shop. Mia sees a beautiful T-shirt, but it is too expensive, so she doesn't buy it. Instead, she buys a small bag. By this time, they have {21} most of the things on their shopping list.
+| When they get home, Mia realises that they have forgotten the chocolates. Her mother says they can buy them later. Mia's father has {22} gone to the supermarket, so Mia asks him to buy some for the party.
+| In the evening, Mia checks the presents. She has {23} wrapped the storybook, but she hasn't written a birthday card {24}. She decides to do that before going to bed.
+19 => *bakery / bookshop / shoe shop
+20 => supermarket / *bookshop / bakery
+21 => *already bought / yet bought / just buy
+22 => yet / *just / already
+23 => yet / just / *already
+24 => already / just / *yet
+== 22-23.2 Reading Part 5 · Email from Lucy
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T New Message
+| From: Lucy To: Emma
+| Hi Emma,
+| Thanks for your message (0) about the birthday party. I’m really excited about it, and I’ve been busy shopping for everything we need.
+| I’ve [[already]] bought a present for my cousin. I found a lovely book at the bookshop because she loves reading. I’ve also bought some chocolates, but I haven’t bought the birthday cake [[yet]].
+| Mum has [[just]] gone to the supermarket to buy some fruit and drinks. She’s coming home soon, so we can start getting everything ready.
+| Have you chosen a present for your cousin [[yet]]? If you haven’t, I can go shopping with you tomorrow. There’s a nice clothes shop near my house, and it has some good presents [[for]] children.
+| I think we’ve got almost everything now. I’ve [[already]] finished writing the birthday cards, so I can help Mum with the decorations.
+| See you tomorrow!
+| Lucy
+== 22-23.3 Since or for · Sort
+K
+R Put each word or phrase into the correct box: SINCE or FOR.
+O SINCE / FOR
+? six months => B
+? my birthday => A
+? 2019 => A
+? a long time => B
+? 8 o’clock => A
+? three weeks => B
+? Christmas => A
+? Monday => A
+? five years => B
+? January => A
+? two decades => B
+? I was ten => A
+? several days => B
+? last summer => A
+? four months => B
+? two hours => B
+== 22-23.4 Since or for · Complete the sentences
+K
+R Complete the sentences with SINCE or FOR.
+_ I have lived in this house [[since]] 2020.
+_ My sister has studied English [[for]] six years.
+_ We have known each other [[since]] we were ten.
+_ Tom has played football [[for]] three years.
+_ My parents have worked at this school [[since]] January.
+_ I have had my computer [[for]] two months.
+_ Sarah has been interested in music [[since]] she was a child.
+_ We have lived in this city [[for]] a long time.
+_ My brother has had his bicycle [[since]] last summer.
+_ They have been friends [[since]] primary school.
+== 22-23.5 Word order · Since / for
+K
+R Put the words in the correct order to make complete sentences.
+> I have lived here since 2020.
+> Tom has played football for three years.
+> We have known each other since primary school.
+> My sister has studied English for six years.
+> Sarah has had her computer since January.
+> My parents have lived here for ten years.
+> I have known Emma since I was ten.
+> My brother has had his bicycle for two months.
+> We have been friends since last summer.
+> My father has worked at this company for five years.
+== 24.1 Vocabulary · Match the words with the definitions
+K
+R Drag each word or phrase from the Word Bank into the correct definition.
+!
+_ [[business]] – A company or activity that buys, sells or provides something to make money.
+_ [[staff]] – The people who work for a company or organisation.
+_ [[advice]] – Suggestions about what someone should do.
+_ [[jewelry]] – Things such as rings, necklaces and bracelets that people wear as decoration.
+_ [[nature]] – The natural world, including plants, animals and other living things.
+_ [[wildlife]] – Animals, birds and other living things in nature.
+_ [[lemonade]] – A cold drink made from lemons, water and usually sugar.
+_ [[online]] – Using the internet to buy, sell or do something.
+_ [[make money]] – To earn money from work or a business.
+_ [[look after]] – To take care of someone or something.
+== 24.2 Reading Part 4 · Young People and Their Businesses
+K
+R For each question, choose the correct answer.
+T Young People and Their Businesses
+| Some young people start businesses while they are still at school. They often have interesting ideas and enjoy {19} money from their work.
+| Noa Mintz started her first business when she was eight. She held art classes for children and later began a party planning business. These days, she has a business that finds {20} to look after children. She also pays someone to help her.
+| Mikaila Ulmer has a company that sells lemonade made with local honey. Her drink is sold in shops and {21}. She gives some of the money to groups that help bees and other insects. She also gives children {22} about how to make money.
+| Jessie Chong makes jewellery and sells it online. She gets ideas for her designs from {23}. She looks at flowers and plants and uses their shapes and colours in her jewellery.
+| These young business people show that it is possible to start something you enjoy and {24} it successful.
+19 => *making / doing / taking
+20 => jobs / *staff / advice
+21 => *online / outside / together
+22 => money / work / *advice
+23 => children / *nature / business
+24 => give / take / *make
+== 24.3 Reading Part 5 · A Young Business Person
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T A Young Business Person
+| Hi Emma,
+| I want to tell you (0) about my new business. I started it [[when]] I was twelve. I make small gifts and sell them [[on]] the internet.
+| I got the idea [[from]] my mum, because she makes beautiful things at home. I really enjoy my work, and I think it is important to do something you love.
+| Some [[of]] my friends have bought my gifts, and they have given me some good advice. I also want to give some [[of]] the money I make to a group that helps animals.
+| Would you like to come [[to]] my house and see my new products?
+| See you soon, Lucy
 == 24.4 Reading Part 2 · Three teenage business people
 T Three teenage business people
 | <b>Noa Mintz</b>
@@ -473,28 +755,47 @@ T Three teenage business people
 ? Which person gets ideas for her business from nature? => Noa Mintz / Mikaila Ulmer / *Jessie Chong
 ? Which person wants to teach children about business? => Noa Mintz / *Mikaila Ulmer / Jessie Chong
 ? Which person has opened other companies before? => *Noa Mintz / Mikaila Ulmer / Jessie Chong
-== 25-26.1 Reading · Learning Japanese
-T Learning Japanese
-| I decided to learn Japanese two years ago {1} I love Japanese comics. At first it was really difficult. The letters are very different from ours, and I made lots of {2}! But I didn't stop. I learn five new words every day, and I look {3} the meaning in a dictionary. Sometimes I try to {4} a short story into English. Last month I {5} an email from a Japanese penfriend and I could understand all of it! My {6} is to visit Tokyo next year.
-1 => *because / so / but
-2 => *mistakes / wrongs / exercises
-3 => *up / for / after
-4 => *translate / spell / guess
-5 => *received / sent to / took
-6 => *dream / sleep / topic
-== 25-26.2 Reading · Languages of the world
-T Languages of the world
-| There are about seven thousand languages [[in]] the world today. More than one billion people speak English, but most [[of]] them learned it as a second language. Chinese [[is]] also spoken by over a billion people. Some languages are spoken by fewer [[than]] a hundred people! When the last speakers die, the language dies [[too]]. That's why it's important [[to]] write down their words and stories.
-== 25-26.3 Present perfect or past simple
-# <b>Past simple</b>: thời gian đã kết thúc (yesterday, last week, in 2020, ago) · <b>Present perfect</b>: không nói rõ khi nào, hoặc còn liên quan đến hiện tại (ever, never, just, already, yet, for, since)
-_ I [[started]] (start) learning French in 2021.
-_ She [[has never been|'s never been]] (never / be) to China.
-_ We [[had]] (have) an English test yesterday.
-_ [[Have]] you ever [[translated]] (translate) a song?
-_ They [[have already learned|'ve already learned|have already learnt|'ve already learnt]] (already / learn) a hundred new words.
-_ My teacher [[lived]] (live) in Spain two years ago.
-_ He [[hasn't finished|has not finished]] (not finish) his exercise yet.
-_ [[Did]] you [[understand]] (understand) the film last night?
+== 25-26.1 Reading Part 4 · Learning a New Language
+K
+R For each question, choose the correct answer.
+T LEARNING A NEW LANGUAGE
+| Anna has always been interested in languages. She started learning Spanish at school three years ago because she wanted to {19} how to speak another language. At first, she found it difficult to remember new words, so she often {20} them up in a dictionary.
+| Anna has studied Spanish for three years, and she has learned a lot of new vocabulary. She has also made some {21}, but she thinks this is an important part of learning. Her teacher says that students should practise speaking and pronunciation and do plenty of {22} in their workbooks.
+| Last summer, Anna {23} Spain with her family. She spoke Spanish with some local people and enjoyed using the language outside the classroom. Since then, she has wanted to learn even more. She thinks learning a language is useful {24} it helps people communicate with others.
+19 => *learn / teach / tell
+20 => translate / *look / spell
+21 => exercises / topics / *mistakes
+22 => *exercises / projects / games
+23 => has visited / *visited / visits
+24 => but / so / *because
+== 25-26.2 Reading Part 5 · My Spanish Class
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T MY SPANISH CLASS
+| Hi Ben,
+| I’m writing (0) about my Spanish class. I started learning Spanish [[when]] I was twelve, and I have studied it [[for]] three years.
+| I really enjoy my lessons because we learn new vocabulary and practise speaking. I have learned [[how]] to order food, but I haven't tried speaking on the phone yet. My teacher says this is normal [[because]] new language learners need time to practise.
+| Last summer, I [[visited]] Spain with my family. I spoke Spanish with some local people, and I was happy that I could understand them. I have never forgotten that trip, and I want to practise [[it]] every day so I can speak Spanish better.
+| See you soon,
+| Anna
+== 25-26.3 Past simple or present perfect?
+K
+R 6A. Complete the sentences with the Past Simple form of the verbs in brackets. 6B. Complete the sentences with the Present Perfect form of the verbs in brackets. 6C. Complete the sentences with the correct form of the verbs in brackets.
+_ I [[visited]] my grandparents last Sunday. (visit)
+_ Sarah [[bought]] a new bike three days ago. (buy)
+_ We [[went]] to Da Nang last summer. (go)
+_ Tom [[finished]] his English test yesterday. (finish)
+_ My parents [[got]] married in 2005. (get)
+_ I [[have]] just [[finished]] my homework. (finish)
+_ She [[has]] never [[been]] to Australia. (be)
+_ [[Have]] you ever [[eaten]] sushi? (eat)
+_ We [[have studied]] English for three years. (study)
+_ My brother [[hasn't cleaned|has not cleaned]] his room yet. (not clean)
+_ I [[travelled|traveled]] to Paris last year. (travel)
+_ She [[has]] just [[sent]] an email to her teacher. (send)
+_ We [[have visited]] this museum twice this month. (visit)
+_ Jack [[bought]] his new phone two days ago. (buy)
+_ [[Have]] you ever [[met]] a famous person? (meet)
 == 27.1 Dictation · Listening Part 3
 D< 27.2: trip, campsite, beach, lake, island, strange, flowers, adventure, ill, grandparents, cost, price, family ticket, weekend, cold, fishing, paths, trees, exploring
 == 27.2 Listening Part 3 · Lucy's camping trip
@@ -537,40 +838,79 @@ D< 27.4: album, songs, amazing, guitar, brilliant, land, temperature, bus, passp
 @@ Lyn: Of course, Lyn. You missed class yesterday. Do you feel better?
 @@ Mr Jones: Oh, I wasn't ill. We were camping in Switzerland for a week and our flight was cancelled on Sunday. We flew on Monday instead.
 @@ Mr Jones: Oh, OK. So, next Saturday's really important. If we win, we'll win the championship!
-== 28-29.1 Reading · Choose the best word
-T A year abroad
-| Last year my family lived in Mexico for ten months. I'd {1} been to another country before, so I was a bit worried. I didn't {2} much Spanish! But my classmates were very friendly, and they helped me with new words. In my free time I went to {3} markets and tried lots of different food. We {4} caves and climbed a volcano! I've been home {5} three months now, but I still send messages to my Mexican friends. They're {6} to visit us next summer!
-1 => *never / ever / yet
-2 => *speak / tell / talk with
-3 => *local / next / near to
-4 => *explored / recorded / collected
-5 => *for / since / during
-6 => *planning / thinking / enjoying
-== 28-29.2 Reading · Write one word
-T News from Marta
-| Hi Kate! I've got some great news. I've [[just]] won a photography competition! I took the photo when I [[was]] walking in the forest near our house. I've been interested [[in]] photography since I was eight. The prize is a new camera, [[but|although]] I haven't got it [[yet]]. Do you want to come over [[on]] Saturday? Marta
-== 30.1 Vocabulary · Word bank
-! highway
-_ A [[path]] is a small road for walking.
-_ My family loves being [[outdoors]], so we often go camping.
-_ I was [[afraid]] when I saw the bear!
-_ The [[sign]] says "No swimming".
-_ We live in the [[countryside]], far from the city.
-_ It took twenty-five years to [[complete]] the project.
-_ Thousands of [[tourists|tourist]] visit the island every summer.
-_ Today is a [[special]] day. It's my grandma's birthday!
-== 30.2 Reading · Choose the best word
-T A long walk
-| Last summer my mum and I walked along part of a famous {1} in Spain. The whole walk is almost 800 kilometres, but we only {2} 100. Every morning we got up early {3} it was too hot to walk after lunch. We {4} people from all over the world, and everyone was very friendly. One day we got {5} because we didn't see the sign! At the end of the week my feet {6}, but I felt fantastic.
-1 => *path / street / bridge
-2 => *did / made / went to
-3 => *because / but / although
-4 => *met / knew / joined to
-5 => *lost / missed / late
-6 => *hurt / broke / fell
-== 30.3 Reading · Write one word
-T The bear
-| Yesterday we [[were]] walking in the forest when my dad stopped. "Look [[at]] that!" he said. There was a big brown bear behind the trees. It [[was]] looking for food. We didn't move [[or|and]] speak. After a few minutes [[it]] went away. I have [[never]] felt so afraid in my life!
+== 28-29.1 Reading Part 5 · My Spanish Learning
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T MY SPANISH LEARNING
+| Hi Emma,
+| I’m writing (0) about my Spanish class. I started learning Spanish [[when]] I was eleven, and I have studied it [[for]] four years.
+| I really enjoy my lessons because I have learned [[how]] to order food in Spanish. Last Saturday, I went shopping with my sister and bought a Spanish book [[to]] practise at home.
+| I have used the book every day [[since]] I bought it. I look [[up]] new words in my dictionary when I don’t understand them.
+| See you soon,
+| Anna
+== 28-29.2 Reading Part 4 · A Special Holiday
+K
+R For each question, choose the correct answer.
+T A SPECIAL HOLIDAY
+| Last year, my family went on a holiday to a small town near the mountains. It was a great chance to try some new {19}. On our first day, my brother wanted to {20} a mountain, but I preferred to walk around the town and visit some small shops.
+| In one shop, we found some beautiful things made by local people. My mother bought a {21} of earrings for my sister. They were quite expensive, but the shop had a special offer, so she got a small {22}.
+| During the holiday, I also met some people from another country. They spoke English, so I could practise the language with them. When I didn't understand a new word, I used my phone to {23} it up in an online dictionary.
+| The holiday was great. We had fun, saw many interesting places and had the chance to {24} the area around the town.
+19 => exercises / rules / *activities
+20 => track / *climb / pick
+21 => *pair / slice / litre
+22 => refund / price / *discount
+23 => make / *look / turn
+24 => *explore / translate / borrow
+== 30.1 Reading Part 4 · A Walk Through the Countryside
+K
+R For each question, choose the correct answer.
+T A WALK THROUGH THE COUNTRYSIDE
+| Last summer, our school organised a special outdoor trip for students. We travelled to a large area of countryside where there were many beautiful places to visit. Our teacher gave us a map and explained the best way to {19} the area.
+| First, we followed a long {20} through the trees. Some students walked, while others travelled by bicycle. The path was easy to follow, and we stopped several times to take photos.
+| After lunch, we came to a small lake. There were several paths around it, and some of them were {21} together near the water. We chose one that went through a quiet part of the countryside.
+| The trip was part of a school {22} about outdoor activities. At the end of the day, each student had to write a short report about what they had seen and done.
+| It was a great experience. I enjoyed being outdoors and would like to {23} on another trip like this in the future. I think spending time in the countryside is a good way to {24} after busy school days and enjoy nature.
+19 => complete / translate / *explore
+20 => highway / *trail / bridge
+21 => *joined / cycled / finished
+22 => countryside / *project / tourist
+23 => *go / turn / arrive
+24 => sign / cycle / *relax
+== 30.2 Reading Part 5 · A Day in the Countryside
+K
+R For each question, write the correct answer. Write ONE word for each gap.
+T A DAY IN THE COUNTRYSIDE
+| Hi Emma,
+| I’m writing (0) about a school trip I went on last weekend. We [[arrived]] at a small village in the countryside early in the morning.
+| Our teacher gave us a map. We used it [[to]] find the best places to visit. We walked along a quiet trail and stopped [[for]] lunch near a river.
+| There were lots [[of]] trees around us, and we saw some beautiful views. After lunch, we [[crossed]] a small bridge and took some photos of the countryside.
+| We were tired when we got back to school, but we had a great time. I’d really like to go there [[again]].
+| See you soon,
+| Tom
+== 30.3 Reading Comprehension · A Path Across Canada
+K
+R Kara is writing about her journey on the Great Trail. Read the texts and choose the correct answer (A, B or C).
+N The Great Trail goes from one side of Canada to the other. At 24,000 km, it is the longest trail in the world. The Great Trail project began in 1992 and took 25 years to complete.
+? What is the Great Trail? => *The longest trail in the world. / A road across Canada. / A new project in Canada.
+N The Great Trail goes from one side of Canada to the other. At 24,000 km, it is the longest trail in the world. The Great Trail project began in 1992 and took 25 years to complete.
+? When did the Great Trail project begin? => *In 1992. / In 2017. / 25 years later.
+N The Great Trail is actually lots of paths joined together. You can cycle, walk or horse-ride on most of it, but there are parts where the only way you can travel is by boat.
+? Which activity can people do on most of the trail? => Swimming. / *Cycling. / Fishing.
+N The Great Trail is actually lots of paths joined together. You can cycle, walk or horse-ride on most of it, but there are parts where the only way you can travel is by boat.
+? What is the only way to travel on some parts of the trail? => *By boat. / By train. / By bus.
+N My father and I spent a day walking along part of the Great Trail that was surprisingly busy. We were told you don't usually see bears when there are lots of people, but we did. It was moving through the trees, quite close to us, and I felt a little afraid.
+? Who went walking with Kara? => *Her father. / Her teacher. / An old man.
+N My father and I spent a day walking along part of the Great Trail that was surprisingly busy. We were told you don't usually see bears when there are lots of people, but we did. It was moving through the trees, quite close to us, and I felt a little afraid.
+? Where was the bear moving? => Along the trail. / *Through the trees. / Near the river.
+N At lunchtime, we talked to an old man on the trail. Dad asked him if he thought the path was going to help Canadians learn more about their countryside. “Not really,” he said. “We've always loved to be outdoors.”
+? When did Kara talk to the old man? => In the morning. / *At lunchtime. / In the evening.
+N At lunchtime, we talked to an old man on the trail. Dad asked him if he thought the path was going to help Canadians learn more about their countryside. “Not really,” he said. “We've always loved to be outdoors.”
+? What did the old man say Canadians have always loved? => *Being outdoors. / Visiting other countries. / Living in the countryside.
+N In the future, the path will probably change, and new parts may open. We saw nothing to tell us we were on the Great Trail, which is a shame. I know there's information on the website, but it's good to know when you're walking on a special path.
+? Where can people find information about the Great Trail? => *On a website. / On a map. / On the trail.
+N In the future, the path will probably change, and new parts may open. We saw nothing to tell us we were on the Great Trail, which is a shame. I know there's information on the website, but it's good to know when you're walking on a special path.
+? What may happen to the trail in the future? => It may become shorter. / *It may have new parts. / It may close.
 == 30.4 Reading Part 3 · A path across Canada
 T A path across Canada
 | Thirteen-year-old Kara Finch writes about The Great Trail — a footpath that goes across Canada.
