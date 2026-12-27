@@ -1,0 +1,720 @@
+# 3/around-the-world | a
+Are you from Spain? | Yes, I'm Spanish. | Yes, I'm ten years old. | I'm fine, thanks.
+Do you speak Chinese? | Yes, a little. | Yes, he is. | No, it's big.
+Is Tom American? | Yes, he is. | Yes, I do. | No, they aren't.
+What language do they speak in Brazil? | They speak Portuguese. | They are happy. | They speak loudly.
+Would you like to visit Turkey? | Yes, I'd love to! | It's a visit. | No, I'm not.
+Which country is bigger, Russia or Spain? | Russia is. | Yes, it is. | They're countries.
+Have you got a friend in Mexico? | Yes, her name's Rosa. | It's in Mexico City. | Yes, I can.
+Is London in England? | Yes, that's right. | Yes, he does. | No, I'm not.
+# 3/family-tree | a
+Who's that woman in the photo? | It's my aunt. | It's a camera. | She's reading.
+How many cousins have you got? | I've got six. | They're here. | He's my cousin.
+What's your grandfather's name? | His name's Peter. | Her name's Mary. | He's seventy.
+Is your sister older than you? | No, she's younger. | No, I haven't. | Yes, it's old.
+Are they twins? | Yes, they look the same! | Yes, she's one. | No, he isn't.
+Where do your grandparents live? | In a small village. | At six o'clock. | They like fish.
+Have you got a brother? | No, but I've got a sister. | No, I can't. | Yes, it's a boy's name.
+What does your uncle do? | He's a driver. | He's at home now. | He's tall.
+# 3/home-sweet-home | o
+Which one is not a room? | clock | kitchen | bedroom
+Which one is not in a bathroom? | cooker | bath | shower
+Which one can you sleep in? | bed | table | bookcase
+Which one can you not sit on? | mirror | chair | sofa
+Which one grows? | plant | poster | lamp
+Which one tells you the time? | clock | picture | door
+Which one is outside the house? | garden | hall | living room
+Which one can you open and close? | window | wall | floor
+# 3/pack-your-bag | h
+I need my gloves because | my hands are cold.
+She can't open the door because | she has lost her key.
+We drank some water because | we were thirsty.
+He bought a new pencil because | his old one was too short.
+They took a camera to | take photos of the animals.
+You need money to | buy an ice cream.
+I took a big book to | read on the long train trip.
+Dad used his phone to | call my grandma.
+# 3/im-good-at-it | o
+Which part of your body can you hear with? | ears | eyes | knees
+Which one is part of your face? | nose | foot | hand
+Which one do you do in water? | swim | draw | cook
+Which one do you do in the kitchen? | cook | sail | dance
+Which one do you not do with your legs? | listen | run | jump
+Which one needs a pencil? | draw | sing | swim
+Which one needs a boat? | sail | speak | climb
+Which one do you have ten of? | toes | noses | mouths
+# 3/at-the-table | o
+Which one is a drink? | milk | cheese | bread
+Which one is not a vegetable? | cake | carrot | onion
+Which one do you eat hot from a bowl? | soup | ice cream | biscuit
+Which one comes from chickens? | eggs | chips | juice
+Which one is a meal? | lunch | plate | spoon
+Which one is a fruit? | pear | potato | butter
+Which one do you not eat? | fork | rice | fish
+Which one is very sweet? | chocolate | water | cheese
+# 3/my-busy-day | h
+I wake up when | my alarm clock rings.
+Before I have breakfast, | I get out of bed and wash.
+After lunch at school, | we play in the playground.
+When I get home from school, | I take off my school bag.
+I do my homework | at the desk in my room.
+On Saturdays I don't | go to school.
+My mum reads me a story | before I go to sleep.
+We catch the bus | at the stop near our house.
+# 3/class-time | o
+Which one is a school subject? | science | window | lunch
+Which subject has lots of numbers? | maths | art | music
+Which subject needs a map? | geography | sport | music
+Which one do you not find in a classroom? | bath | board | desk
+Which person works in a school? | teacher | farmer | pilot
+Which one do you paint with? | brush | ruler | rubber
+Which one do you do after school? | homework | history | register
+Which subject has songs? | music | maths | geography
+# 3/get-active | a
+Do you want to play football? | Yes, let's go! | Yes, it is. | It's a ball.
+How do you get to school? | I walk with my brother. | At half past seven. | It's a big school.
+Are you good at basketball? | Yes, because I'm tall. | Yes, it's good. | No, you can't.
+What sport do you like? | I like tennis. | I like chocolate. | I'm like my dad.
+Is chocolate good for you? | Not too much! | It's in my bag. | Yes, I have.
+Shall we go dancing on Saturday? | Great, I love music. | It's a dance. | We went yesterday.
+Why are you going to the doctor? | Because my foot hurts. | At nine o'clock. | He's a nice man.
+What do you eat to stay healthy? | Lots of fruit. | In the kitchen. | With a fork.
+# 3/after-the-bell | o
+Which one is an animal? | horse | drama | dinner
+Which one do you do in the kitchen, not in the park? | cook dinner | walk the dog | ride a horse
+Which one do you wash after dinner? | plates | homework | computers
+Which one is a pet? | cat | plate | play
+Which one do you do on a computer? | coding | cookery | horse riding
+Which one needs a stage? | drama | dog walking | washing-up
+Which one is not food? | brush | meat | bread
+Which one do you ride? | pony | song | cup
+# 3/show-time | a
+What are you watching? | A film about dogs. | At the cinema. | I'm wearing a watch.
+Can I use your laptop? | Yes, but be careful. | Yes, it's a lap. | No, I didn't.
+Is my music loud? | Yes, turn it down, please. | No, it's music. | Yes, I'm loud.
+Who sings this song? | My favourite band. | In the car. | Every day.
+Did you get my text? | Yes, I got it this morning. | It's a book. | No, I don't text.
+Do you like going to the cinema? | Yes, I go with my cousin. | Yes, I'm going. | It's near the park.
+What time does the film start? | At six fifteen. | It's about a bear. | For two hours.
+Where are my headphones? | They're on your head! | They're mine. | They're very loud.
+# 3/at-work | h
+The firefighter used water to | put out the fire.
+The nurse gave me | some medicine for my cough.
+The waiter wrote down | what we wanted to eat.
+The farmer opened the gate and | the cows ran out.
+I stirred my tea with | a small spoon.
+The bus driver stopped because | the traffic light was red.
+The dentist told me to | brush my teeth twice a day.
+The teacher asked us to | open our books.
+# 3/out-in-town | a
+Excuse me, where's the museum? | It's opposite the park. | It's Monday. | It's very old.
+Is the supermarket open today? | Yes, until eight. | Yes, open the door. | No, it isn't food.
+Shall we go to the swimming pool? | Good idea! It's so hot. | No, we don't. | It's got water.
+What did you see at the safari park? | A family of lions. | Last weekend. | By car.
+Why is he in hospital? | He broke his leg. | It's a hospital. | He's a tall man.
+When does the train arrive at the station? | In five minutes. | With my dad. | On the left.
+What do you want from the café? | An orange juice, please. | At the café. | I'm wanting you.
+Who works at the university? | My uncle does. | It's in the city. | He works hard.
+# 3/on-the-road | o
+Which one flies? | plane | tram | taxi
+Which one goes on water? | boat | bus | bike
+Which one has two wheels? | bike | car | lorry
+Which one does not have an engine? | bike | plane | motorbike
+Which one is a place? | station | driver | ticket
+Which one can talk to you? | driver | wheel | road
+Which one is the longest? | train | bike | car
+Which one goes under the city? | Underground | plane | boat
+# 3/wardrobe | a
+What are you wearing today? | A blue dress. | On Friday. | I'm in the shop.
+Whose hat is this? | It's my brother's. | It's on the hat. | It's small.
+What does your friend look like? | She's tall with dark hair. | She likes ice cream. | She's looking at me.
+Are these gloves yours? | No, they're Ben's. | No, it isn't. | Yes, she is.
+Do you like my new watch? | Yes, it's beautiful. | Yes, I'm watching. | It's ten past two.
+Where are your shoes? | By the front door. | They're my feet. | Every morning.
+Is your hair long or short? | It's quite short. | It's quite tall. | Yes, it is.
+Why are you wearing a jacket? | Because I'm cold. | It's got two pockets. | It's from Spain.
+# 3/at-the-shops | o
+Which one can you eat? | sweets | perfume | scissors
+Which one do you write in? | diary | plant | perfume
+Which one cuts paper? | scissors | card | money
+Which one is money? | euro | price | shop
+Which one is a place to buy bread? | bakery | library | zoo
+Which one needs water every week? | plant | diary | card
+Which one do you send to a friend? | birthday card | shopping bag | price
+Which one smells of flowers? | perfume | coin | ruler
+# 3/rivers-and-hills | h
+We went to the beach and | made a sandcastle.
+The river was so cold that | nobody wanted to swim.
+From the top of the mountain, | we could see the whole valley.
+In the forest, we heard | birds singing in the trees.
+Grandpa's garden is full of | red and yellow roses.
+We picked some apples | from the tallest tree.
+It rains nearly every day | in the rainforest.
+I live in the countryside, | so I see cows every morning.
+# 3/rain-or-shine | a
+What's the weather like today? | It's cloudy and cool. | It's Tuesday. | I like it, too.
+Is it raining? | Yes, take your umbrella. | Yes, I am. | No, he isn't.
+What's your favourite season? | Summer, because I love swimming. | Monday, because it's first. | It's a season.
+Can we make a snowman? | Yes, there's lots of snow. | He's a man. | No, it's snowing.
+Where do you go on holiday? | To the sea. | In July. | For ten days.
+Is it cold in winter in your town? | Yes, very cold. | Yes, she's cold. | It's my town.
+Did you sleep in a hotel? | No, we slept in a tent. | No, I'm not tired. | Yes, I do.
+Why is the kite so high? | Because the wind is strong. | It's a red kite. | It costs two euros.
+# 3/describe-it | h
+The music was so loud that | I put my hands over my ears.
+The box was too heavy, | so Dad carried it for me.
+My shoes are dirty because | I walked in the mud.
+The test was easy, | so everybody got a good mark.
+My new bike is faster | than my old one.
+She was tired, | so she went to bed early.
+Don't make a noise. | The baby is asleep.
+The rope is strong enough | to hold two people.
+# 3/into-the-jungle | a
+What's that big grey animal? | It's an elephant. | It's a jungle. | It's sleeping there.
+Can snakes swim? | Yes, some can. | Yes, it does. | No, he isn't.
+What do rabbits eat? | Grass and carrots. | In the garden. | Two times a day.
+Are you afraid of tigers? | Yes, I am! | Yes, it is! | No, they can't.
+Where do monkeys sleep? | High in the trees. | At night. | On their mothers' day.
+Which is faster, a lion or a bear? | The lion, I think. | Yes, it's fast. | They're brown.
+Did you see the parrots? | Yes, they said hello! | Yes, I see it tomorrow. | It's a colour.
+What colour is a bear? | It can be brown or white. | It's very big. | It's under a tree.
+# 4/game-on | h
+You need a helmet when | you go cycling on the road.
+We couldn't go sailing because | there was no wind.
+The match stopped because | it started to rain heavily.
+She practises badminton | every Tuesday after school.
+He hit the ball so hard that | it flew over the fence.
+If you want to skate, | you need some ice and skates.
+Our team was happy because | we won three games in a row.
+They wore warm clothes | to go snowboarding.
+# 4/day-by-day | a
+What's the first thing you do in the morning? | I drink a glass of water. | At seven o'clock. | It's the first of May.
+Have you tidied your room? | Nearly. I'm just making the bed. | It's my room. | Yes, she tidies.
+Why are you still in your pyjamas? | It's Sunday! | They're blue. | In my bedroom.
+How long does it take you to get ready? | About half an hour. | At half past six. | I'm ready now.
+Who makes your breakfast? | I make it myself. | Eggs and bread. | In the morning.
+What time do you leave the house? | At about quarter to eight. | By the front door. | With my keys.
+Did you brush your hair? | Oh no, I forgot! | It's a brush. | Yes, I'm brushing teeth.
+Do you check your phone at breakfast? | No, my parents don't allow it. | No, it's a phone. | Yes, I have eggs.
+# 4/turn-it-up | o
+Which one has keys? | piano | drum | violin
+Which one do you hit? | drums | saxophone | flute
+Which one can sing? | singer | song | concert
+Which one is a type of music? | rock | stage | fan
+Which one do you blow into? | trumpet | guitar | piano
+Which one has strings? | guitar | drum | microphone
+Which one is a group of people? | band | video | tour
+Which one do you need to go into a concert? | ticket | piano | poster
+# 4/how-does-it-feel | a
+I passed my maths test! | That's great! Well done! | I'm sorry to hear that. | Good luck!
+My cat is very ill. | Oh dear. I hope she gets better soon. | That's good news! | That's awesome!
+I've got a big exam tomorrow. | Good luck! You'll be fine. | Happy birthday! | It was perfect.
+How was the film? | A bit boring, to be honest. | I'm bored of you. | At the new cinema.
+Are you nervous? | Yes, my hands are shaking. | Yes, it's terrible weather. | No, he's fine.
+Why is your sister so happy? | She got a puppy. | She's fifteen. | She is, isn't she a sister?
+Did you enjoy the party? | Yes, it was fantastic. | Yes, I'm enjoying. | No, thank you, I'm full.
+What are you interested in? | Animals and nature. | At the weekend. | It's interesting for him.
+# 4/back-in-time | h
+The castle walls were thick | to keep enemies out.
+The fire spread quickly because | the houses were made of wood.
+Five hundred years ago, people | had no cars or phones.
+The king lost his crown when | he fell off his horse.
+We visited a museum | to see the old Roman coins.
+The bell rang at midnight, | and everybody woke up.
+This statue was made | by a very famous artist.
+The stairs are old, | so please walk carefully.
+# 4/dream-careers | a
+What does your mum do? | She's a police officer. | She's cooking. | She does it well.
+What would you like to be? | A vet, because I love animals. | I'd like a pizza. | I was a baby.
+Do you want to be famous? | Not really. | He's a famous actor. | I wanted it on Monday.
+Where does an artist work? | In a studio. | With brushes and paint. | All night.
+Is your dad a farmer? | Yes, he's got fifty cows. | Yes, he is far. | No, it's a farm.
+Who can fix my tooth? | The dentist can. | The mechanic can. | A toothbrush is.
+Why do you want to be a nurse? | I like helping people. | In a hospital. | She's very kind.
+Is a manager's job difficult? | Yes, there's a lot to do. | Yes, he's a manager. | No, he isn't here.
+# 4/time-to-travel | o
+Which one do you need before you travel by plane? | passport | recipe | racket
+Which one travels on water? | ferry | coach | bike
+Which one is a person who visits places? | tourist | driver | farmer
+Which one is a place to sleep? | hotel | platform | museum
+Which one do you pack your clothes in? | suitcase | wallet | envelope
+Which one do you take on holiday to remember it? | photo | flight | receipt
+Which one is the fastest? | plane | ferry | coach
+Which one shows you the way? | map | towel | pillow
+# 4/my-space | o
+Which one keeps you warm in bed? | blanket | shelf | mirror
+Which one covers a window? | curtain | carpet | drawer
+Which one do you put books on? | shelf | pillow | lamp
+Which one do you see yourself in? | mirror | poster | wardrobe
+Which one is on the floor? | carpet | ceiling | clock
+Which one has your secrets in it? | diary | armchair | cushion
+Which one gives you light? | lamp | cupboard | chair
+Which one do you not find in a bedroom? | cooker | bed | pillow
+# 4/style-and-fabric | h
+I bought these trainers because | they were on sale.
+She took off her scarf because | she was too hot.
+You shouldn't wash a wool jumper | in very hot water.
+He wore a suit to | his cousin's wedding.
+We recycle plastic bottles to | keep the sea clean.
+My jeans are too long, | so Mum is making them shorter.
+Leather boots are good | for walking in the rain.
+I forgot my swimming costume, | so I couldn't go in the pool.
+# 4/the-market | a
+How much are the apples? | Two pounds a kilo. | They're red and green. | On the table.
+Can I pay by card? | Sorry, only cash. | It's my birthday card. | Yes, I paid it.
+Do you need a receipt? | Yes, please. | Yes, I need a recipe book. | It's two metres.
+Would you like to buy anything else? | No, that's everything, thanks. | I bought it for else. | Yes, I am.
+Why is it so cheap today? | There's a sale on. | It's very expensive. | Because it's a market town.
+Where did you find that purse? | On the floor by the door. | It's my mum's birthday. | For ten dollars.
+Can I have a smaller size? | Of course. Just a moment. | It's a small shop. | I'm not small.
+What are you selling? | Homemade lemonade. | At the weekend. | To my neighbours.
+# 4/in-the-kitchen | o
+Which one is cold? | ice cream | hot chocolate | soup
+Which one is a vegetable? | cabbage | peach | noodle
+Which one comes from the sea? | seafood | butter | honey
+Which one do you drink? | mineral water | pancake | salt
+Which one cooks food? | cooker | fridge | bowl
+Which one is made from milk? | cream | rice | oil
+Which one do you eat for breakfast? | cereal | medicine | pepper mill
+Which one is not sweet? | salt | sugar | jam
+# 4/smart-world | h
+The printer stopped working because | there was no paper in it.
+You should save your work | before you turn off the computer.
+I can't open the file because | I've forgotten the password.
+She uses her tablet to | draw pictures of animals.
+Turn the speaker down. | It's hurting my ears!
+An e-reader is lighter | than twenty paper books.
+We downloaded the film | to watch it on the plane.
+Click on the button | at the bottom of the screen.
+# 4/feel-better-soon | o
+Which one is a problem with your tooth? | toothache | headache | backache
+Which one can make you feel better? | medicine | temperature | cough
+Which one is good for your body? | exercise | smoking | sitting all day
+Which person helps you when you are ill? | doctor | tourist | guide
+Which one is a healthy snack? | apple | chips | sweets
+Which one do you do when you are tired? | rest | race | shout
+Which one can you break? | arm | cold | voice lesson
+Which one do you get when you are ill? | a temperature | a prize | a goal
+# 4/work-it-out | a
+Excuse me, is there a chemist near here? | Yes, next to the bank. | Yes, he's a doctor. | I'm near you.
+How do I get to the theatre? | Go straight on and turn right. | At half past seven. | I got it from a shop.
+Where can I buy stamps? | At the post office. | On the envelope. | For my collection.
+Is it far from here? | No, just two minutes. | No, it's fast. | From here to there it is.
+What does an architect do? | She plans buildings. | She's in her office. | She's very clever, thanks.
+Which bus goes to the sports centre? | Number twelve. | Every ten minutes. | It's green, not a bus.
+Have you got a map? | Yes, on my phone. | Yes, I'm on the map. | No, it's a book.
+Shall we visit the museum? | It's closed on Mondays. | We visited it is. | He's a guide.
+# 4/planet-earth | h
+The river became wider | as it reached the sea.
+We couldn't see the hills because | it was so foggy.
+The farmer's fields were dry because | it hadn't rained for weeks.
+When the sun came out, | we saw a beautiful rainbow.
+Don't swim in that lake. | The water is very deep.
+The clouds turned black, | and then the storm began.
+In spring, small green leaves | appear on the trees.
+At night in the countryside, | you can see thousands of stars.
+# 4/creature-corner | h
+Our cat was hungry, | so I gave her some fish.
+The rabbit ran away when | it saw the dog.
+Bees are important because | they help plants to grow.
+The parrot can say | "hello" in three languages.
+My uncle has got a horse, | and he lets me ride it.
+A mouse is small enough | to hide inside a shoe.
+A guide dog learns | how to cross roads safely.
+Lions rest in the daytime and | hunt when it gets dark.
+# 4/on-the-screen | a
+What's on TV tonight? | A quiz show at eight. | It's on the table. | A TV and a radio.
+Who won the talent show? | A girl who sang and danced. | It was on Sunday. | Her prize.
+Where's the remote control? | Under the cushion. | It controls the TV. | It's got buttons.
+Can we watch cartoons? | After your homework. | They watched it. | It's a car.
+Did the audience like it? | They clapped for ages. | It was an audience. | They liked to.
+Would you like to be on TV? | No, I'm too shy. | I'm on the sofa. | It's a flat TV.
+What did he win? | A trip to New York. | On Saturday evening. | He won very fast.
+Why are you turning it off? | It's time for bed. | It's off the wall. | With my hand.
+# 4/read-all-about-it | o
+Which one looks for thieves? | detective | headline | article
+Which one do you read? | magazine | reward | factory
+Which one is at the top of a news story? | headline | review | thief
+Which one tries to sell you something? | advertisement | interview | story
+Which one is against the law? | stealing | reading | writing
+Which one is a building? | factory | reporter | news
+Which one is a kind of story? | mystery | newspaper stand | envelope
+Which one asks questions for a newspaper? | reporter | reader | thief
+# 4/school-days | h
+We have to be quiet because | other people are studying.
+She has to get up early | to catch the school bus.
+You don't have to wear a uniform | on the last day of term.
+He has to study tonight because | he has a test in the morning.
+We have to put up our hands | before we speak in class.
+The students were excited because | they were going on a school trip.
+I forgot my lunch, | so my friend shared her sandwich.
+The teacher was pleased because | everyone had done their homework.
+# 4/close-to-me | o
+Which one is a man? | uncle | niece | aunt
+Which one is a woman? | wife | nephew | husband
+Which one is the oldest? | grandfather | grandson | father
+Which one is not in your family? | teacher | cousin | sister
+Which two are children? | son and daughter | mother and father | aunt and uncle
+Which one is your parents' mother? | grandmother | aunt | niece
+Which one lives near you but is not family? | neighbour | cousin | grandson
+Which one is your brother's son? | nephew | uncle | twin
+# 5/meet-the-class | h
+Everybody likes Mia because | she is kind and friendly.
+Tom is so shy that | he never speaks in front of the class.
+If you are polite, | you say please and thank you.
+Leo is the funniest boy | in the whole school.
+My new classmate is from Brazil, | so she speaks Portuguese.
+Sam is lazy. He always | asks others to do his work.
+Creative people are good at | thinking of new ideas.
+I met my best friend | when we were both six.
+# 5/wild-places | a
+What was the desert like? | Hot, dry and very quiet. | I'd like it, too. | It was on Friday.
+Have you ever seen a whale? | Yes, from a boat last summer. | Yes, I see it now ever. | No, it can swim.
+How high is that mountain? | About three thousand metres. | It's a long way to drive. | On the left.
+Why can't penguins fly? | Their wings are too small. | They live near the sea. | Because they can.
+Is it safe to walk near the volcano? | Not at the moment. It's still hot. | Yes, it's a volcano. | I walk to school.
+What do giraffes eat? | Leaves from tall trees. | In Africa. | They're five metres.
+How did you cross the river? | We used an old bridge. | It crossed us. | It's a long river.
+Did the parrot really speak? | Yes, it said my name! | It's green and red. | Yes, I'm speaking.
+# 5/tickets-please | h
+We missed our train because | the taxi was stuck in traffic.
+You should arrive at the airport | two hours before your flight.
+I left my passport at home, | so I couldn't get on the plane.
+The hotel was full, | so we had to find another one.
+They went on foot because | there were no buses that day.
+Please show your ticket | to the driver when you get on.
+The guidebook says that | the castle opens at nine.
+Our suitcase was lost, | but the airline found it the next day.
+# 5/where-we-live | a
+What's your new flat like? | It's small but very bright. | I like my flat. | On the fifth floor I go.
+Have you got a garden? | No, but we've got a balcony. | Yes, I'm gardening. | It's in the kitchen.
+Who do you share a room with? | My older brother. | With a big window. | It's my room.
+What can you see from your window? | A park with lots of trees. | Through the glass. | It's quite clean.
+Is the lift working? | No, we'll have to take the stairs. | Yes, it works in an office. | It's going to work.
+How many bedrooms are there? | Three. | They're upstairs. | Yes, there are.
+Where should I put this lamp? | On the table by the sofa. | It's a nice lamp. | When it's dark.
+Is it noisy where you live? | Yes, there's a busy road outside. | I live alone. | Yes, they are noisy.
+# 5/learning-life | o
+Which subject teaches you about the past? | history | biology | maths
+Which one is a science? | chemistry | drama | French
+Which one do you get after an exam? | mark | lesson | desk
+Which one do you wear for PE? | trainers | headphones | uniform tie
+Which place has lots of books? | library | canteen | gym
+Which one is a foreign language in Britain? | Spanish | ICT | geography
+Which one shows your lessons for the week? | timetable | dictionary | calculator
+Which subject needs a stage? | drama | physics | history
+# 5/what-is-it-made-of | h
+Be careful with the vase. | It's made of glass.
+I love this cotton shirt because | it feels cool in hot weather.
+The table is heavy because | it's made of solid wood.
+Plastic bottles can be | used again or recycled.
+My grandma made me | a warm scarf from blue wool.
+This gold ring belonged | to my great-grandmother.
+Paper burns easily, | so keep it away from the fire.
+Leather bags usually last longer | than cheap plastic ones.
+# 5/under-the-stars | a
+Have you packed your torch? | Yes, and some extra batteries. | It's a torch. | Yes, I'm a pack.
+What shall we cook tonight? | Sausages on the fire. | In the dark. | I cooked them last week in a tent.
+Did you sleep well in the tent? | No, the ground was too hard. | It was a green tent. | Yes, I sleep at ten.
+Where are we going to camp? | In a field by the river. | For three nights. | With my cousins.
+Is it going to rain? | I hope not! | I'm not going. | It was raining water.
+How far did you walk today? | Twelve kilometres! | With my walking boots. | Yesterday.
+What's that noise? | I think it's just an owl. | It's quiet. | I noise nothing.
+Can you help me put up the tent? | Of course. Hold this end. | It's up there. | I put on my coat.
+# 5/house-rules | o
+Which one keeps food cold? | fridge | oven | heater
+Which one do you put rubbish in? | bin | drawer | sink
+Which one is part of the housework? | ironing | sunbathing | chatting
+Which one washes your clothes? | washing machine | dishwasher | cooker
+Which one do you use to clean the floor? | mop | towel rail | pillow
+Which one makes a room warm? | heating | curtains rail | air conditioning
+Which one is on top of a house? | roof | floor | stairs
+Which one do you water? | plants | plates | rugs
+# 5/play-to-win | h
+Our team trained hard, | so we won the tournament.
+The match was cancelled because | the pitch was covered in snow.
+She was the first girl | to win the golf competition.
+The fans shouted loudly when | their team scored a goal.
+If you win the final, | you will get a gold medal.
+He started doing karate | when he was only five.
+The puzzle was so difficult | that it took us three days.
+Don't jump into the pool | where the water isn't deep.
+# 5/online-world | a
+Can you send me the link? | Sure, I'll email it now. | It's a long chain. | I sent a letter by post.
+How often do you go online? | Every day after school. | On my laptop. | I'm in the line.
+What's your blog about? | Food and cooking. | Every Friday. | It's on the internet.
+Did you save the file? | Yes, on my computer. | It's a safe file. | I saved some money.
+Why isn't the website working? | I think the internet is down. | It works at an office. | It's my favourite website.
+Do you know your neighbours? | Yes, they're very friendly. | They live next door to them. | I know, too.
+Have you ever met your penfriend? | No, but we'll meet this summer. | He's a pen. | Yes, I write it.
+Can I put this photo online? | Only if you ask everyone in it first. | It's a nice camera. | It's on the wall.
+# 5/city-guide | o
+Which one is a home for a king? | palace | stadium | factory
+Which one has paintings in it? | art gallery | car park | bakery
+Which one do you cross a river by? | bridge | tower | square
+Which one is a religious building? | temple | theatre | town hall
+Which one is very tall? | skyscraper | cottage | tent
+Which one has water coming out of it? | fountain | statue | monument
+Which one is a good place for a football match? | stadium | library | embassy
+Which one helps you find the way? | street map | receipt | menu
+# 5/big-screen | a
+What kind of films do you like? | Comedies, mostly. | At the cinema. | Kind people.
+Who's in it? | Two actors I've never heard of. | It's in the city centre. | I'm in it now.
+Was it scary? | I couldn't open my eyes! | I'm scared of dogs. | It was scared.
+How long does it last? | Just under two hours. | Last night. | It's the last one.
+Do you want some popcorn? | Yes, a small one, please. | I like corn soup. | It's pop music.
+Have you seen the new action film? | Not yet. Shall we go tonight? | It's a film about action. | I saw it tomorrow.
+Where shall we sit? | Near the back. | At seven thirty. | On my feet.
+How did the film end? | It was a big surprise. | It ended at ten. | I think with my head.
+# 5/fresh-air | h
+I have never seen | so many stars in the sky.
+We have been to this forest | many times since I was little.
+She has just found | a baby bird under the tree.
+If the weather is good, | we'll have a picnic by the lake.
+They have already put up | the tent and lit a fire.
+He hasn't ridden a horse | since he fell off last year.
+I love walking in the hills | because the air is so clean.
+Take your rubbish home | when you leave the park.
+# 5/spend-or-save | a
+Can you lend me five pounds? | Sorry, I haven't got any money. | I'm five years old. | Yes, I borrowed it.
+How much did your trainers cost? | They were only thirty euros. | They cost a lot of time. | In the shoe shop.
+Are you saving up for something? | Yes, a new guitar. | Yes, I'm safe. | It's up there.
+Where can I buy some medicine? | At the chemist's. | Twice a day. | It's for my cough.
+Does this coat suit me? | Yes, you look great in it. | It's a suit. | Yes, I'm a coat.
+Is there a market here on Sundays? | Yes, in the main square. | It's called Sunday. | I went to a supermarket.
+Do you get pocket money? | Yes, five pounds a week. | It's in my pocket. | Yes, I get up.
+Can I change these for a bigger pair? | Of course. What size do you need? | They're a pear. | You've changed a lot.
+# 5/weekend-plans | h
+I'm looking forward to | seeing my cousins on Sunday.
+We decided to stay at home | because of the storm.
+She can't come to the party | because she has to look after her brother.
+Would you like to come | fishing with me and my dad?
+On Saturday mornings, | I usually help in the garden.
+He's so good at chess that | nobody in his class can beat him.
+Let's meet outside the cinema | ten minutes before the film starts.
+My hobby is photography, | so I take my camera everywhere.
+# 5/say-it-another-way | a
+How do you say "hello" in French? | You say "bonjour". | I say it loudly. | He's French.
+What does "tiny" mean? | It means very small. | It's a mean word. | She's my sister Tina.
+Could you speak more slowly, please? | Yes, of course. Sorry. | I'm not slow. | I speak on the phone.
+How many languages do you speak? | Two, and I'm learning a third. | Very quickly. | English people.
+Is this word spelt correctly? | No, you need another "s". | It's a long word. | I can spell my name.
+Have you got a dictionary? | There's one on the shelf. | I'm in the dictionary. | It's very useful, a word.
+What's the topic of your talk? | Life under the sea. | Ten minutes. | On the top.
+Did you make any mistakes? | Only one, I think. | I made a cake. | It was my mistake exam.
+# 5/fit-and-well | h
+She was embarrassed because | she forgot her words on stage.
+He hurt his wrist when | he fell off his bike.
+You should drink lots of water | when you do sport.
+If your stomach hurts, | don't eat any more sweets.
+I was so nervous that | I could hear my heart beating.
+Grandma felt lonely, | so we went to visit her.
+My feet are sore because | my new shoes are too tight.
+Eating breakfast helps your brain | work better in the morning.
+# 5/page-turner | a
+What are you reading? | A novel about pirates. | In bed. | I read it loudly.
+Who wrote it? | A new author called Ana Reed. | It was written in pen. | I wrote it down.
+How many chapters are there? | Twenty-four. | They're quite short. | In the book.
+Is it a true story? | No, the writer made it up. | Yes, I'm telling the truth. | It's on the second floor, this story.
+Can I borrow it when you finish? | Of course you can. | I finished school. | It's a library card.
+What's the main character like? | Brave, but a little silly. | She likes dogs. | He's the main one.
+Which do you prefer, books or films? | Books, because I can imagine everything. | Yes, I prefer. | At the cinema.
+Did you like the cover? | Yes, the picture is amazing. | It's under the blanket. | It's covered.
+# 5/recipe-time | h
+Boil the water before | you put the pasta in.
+Don't open the oven door | while the cake is baking.
+Use a sharp knife | to slice the bread.
+Mix the flour and sugar | in a large bowl.
+The biscuits burned because | we left them in for too long.
+If the sauce is too thick, | add a little milk.
+Wash your hands | before you touch any food.
+We made too much soup, | so we put some in the freezer.
+# 5/new-chapter | o
+Which one happens first in life? | being born | getting married | retiring
+Which one do you do when you find a job? | start work | grow up | go to nursery
+Which one means to go and live in another house? | move | marry | graduate
+Which one is a special day for two people in love? | wedding | exam | interview
+Which one do you do at the end of university? | graduate | learn to walk | be born
+Which one do people do at about sixty-five? | retire | start school | learn to talk
+Which one is a very young person? | baby | teenager | adult
+Which one do you need before you drive a car alone? | driving licence | wedding ring | school report
+# 6/smart-shopper | a
+Excuse me, how much is this belt? | It's fifteen pounds. | It's made of leather. | It's round your waist.
+I bought this yesterday, but it's broken. | I'm sorry. Would you like a refund? | It was yesterday. | Please break it again.
+Is delivery free? | Yes, if you spend over thirty pounds. | Yes, I'm free on Tuesday. | It's delivered a baby.
+Can I try these on? | Sure, the changing rooms are at the back. | You can try harder. | They're on the shelf already.
+Do you have a loyalty card? | Not yet. Can I get one? | It's my birthday card. | I'm very loyal to my dog.
+What time do you close? | At eight, except on Sundays. | It's quite close. | I close my eyes.
+Do these come in black? | Yes, but only in small sizes. | They came in at ten. | Black comes after white.
+That's a bargain! | Yes, it was half price. | Yes, it's a big bag. | No, I'm not in there.
+# 6/what-are-you-like | h
+She's so reliable that | everyone trusts her with secrets.
+He's a very sociable person, | so he has hundreds of friends.
+Anxious people often | worry about small things.
+It was thoughtful of you | to remember my birthday.
+I was jealous when | my best friend got a new bike.
+Easygoing people don't | get upset when plans change.
+If you were more sensible, | you wouldn't forget your keys every day.
+Although he looks serious, | he has a great sense of humour.
+# 6/push-your-limits | a
+Who's winning? | We are, by two points. | It's a windy day. | The one who wins.
+Have you ever run a marathon? | No, but I'd love to try. | Yes, I ran out of milk. | It's forty-two kilometres.
+How did the match end? | It was a draw. | At the end of the road. | I drew a picture.
+Why did the referee stop the game? | One of the players was injured. | He's got a whistle. | At half-time it's usually there.
+Do you want to join our climbing club? | I'm afraid of heights! | It's a joint. | I climbed out of bed.
+How often do you train? | Four times a week. | The train is late. | For two years.
+You came first! Congratulations! | Thanks! I can't believe it. | You're welcome to come. | I came by bus.
+What's the hardest part of your sport? | Getting up at five every morning. | It's a hard ball. | It's part of the team.
+# 6/storm-watch | h
+The roads were closed because | of the heavy snow.
+If you hear thunder, | get out of the water at once.
+The flood was so bad that | people escaped in boats.
+The wind blew so hard that | our umbrella broke.
+During an earthquake, you should | get under a strong table.
+We lit some candles when | the storm cut off the electricity.
+It hadn't rained for months, | so the plants were dying.
+After the storm had passed, | the whole village helped to clean up.
+# 6/hands-on | t
+You use a hammer to hit nails. | T
+Scissors are used to stick paper together. | F
+A handmade gift is made by a person. | T
+If you mend something, you break it. | F
+Glue helps you join things together. | T
+Reusing old things makes more rubbish. | F
+You need a needle and thread to sew. | T
+To launch a product means to start selling it. | T
+# 6/healthy-habits | a
+You don't look very well. | I know. I've got a terrible cold. | I look at it well. | Thank you, I'm an eye doctor.
+How much sleep do you get? | Around eight hours a night. | I get it from my bed. | It's too much money.
+Have you tried yoga? | Yes, it really helps me relax. | It's a healthy yogurt. | I'm trying it on.
+How did you injure your knee? | I slipped on some ice. | It's on my leg. | It's healthy.
+Should I see a doctor? | Yes, if it still hurts tomorrow. | I saw him on TV. | The doctor can see.
+Are you allergic to anything? | Only cats. | I'm allergy. | Anything is fine for dinner.
+What do you do to relax? | I listen to quiet music. | I'm very stressed. | In my free room.
+Why did you give up fizzy drinks? | They're bad for my teeth. | I gave them to him. | Up on the shelf.
+# 6/sound-track | h
+The audience went wild when | the band came on stage.
+She learned to play the guitar | by watching videos online.
+The concert was cancelled because | the singer had lost her voice.
+Although the lyrics are sad, | the melody is quite cheerful.
+We queued for five hours | to get tickets for the festival.
+He practises the drums in the garage | so that he doesn't disturb anyone.
+Their first song was a hit, | but nobody liked the second one.
+If I could play any instrument, | I would choose the cello.
+# 6/built-to-last | a
+How old is this bridge? | It was built about three hundred years ago. | It's very long. | It's over the river, old man.
+What's the view like from the top? | Absolutely spectacular. | I'd like to view it. | You need to climb.
+Who designed the new museum? | A famous Danish architect. | It's a design museum. | It was opened in May.
+Can we go inside the tower? | Yes, but there are 400 steps. | It's a high tower. | We're inside the car.
+Do you prefer old or modern buildings? | Old ones. They have more character. | Yes, I prefer them. | I'm building one now.
+Why is the cathedral closed? | They're repairing the roof. | It's close to the bank. | It closes the door.
+Was your hotel nice? | Yes, it was small and cosy. | Yes, he's nice. | It's a hotel in the photo.
+What used to be here? | An old factory. | I'm used to it. | It's here now.
+# 6/future-tech | h
+My phone died because | I'd forgotten to charge it.
+Scientists have invented a robot | that can climb stairs.
+If the screen freezes, | turn the computer off and on again.
+Electric cars are popular because | they don't use petrol.
+The satellite sends photos | back to Earth every hour.
+Before you download an app, | check that it's safe.
+In the future, people may | live on other planets.
+The internet connection was so slow | that the video kept stopping.
+# 6/save-them | a
+Why are these animals in danger? | People are cutting down their forests. | They're dangerous dogs. | In the zoo.
+How can we help? | We could raise money for the wildlife park. | We can't help laughing. | They helped us.
+How many tigers are left in the wild? | Only a few thousand. | Turn left, not wild. | They're very fast.
+What do pandas eat? | Almost nothing but bamboo. | They eat slowly. | At the restaurant.
+Did you see the documentary about whales? | Yes, it made me want to help them. | It's a document. | I saw Wales on a map.
+Is it legal to hunt elephants? | No, not in most countries. | They are heavy animals. | Yes, I'm a hunter.
+What happened to the injured owl? | A vet looked after it. | It happened at night. | The owl injured.
+Why shouldn't we feed the ducks bread? | It isn't good for them. | They're hungry ducks. | Because ducks quack.
+# 6/study-matters | h
+I couldn't concentrate because | my neighbours were playing loud music.
+She studied every evening | so that she could pass the exam.
+If you don't understand, | ask the teacher to explain it again.
+He failed the test because | he hadn't revised at all.
+I always make notes | while the teacher is talking.
+You will get better marks | if you plan your essay first.
+The course was so popular | that there were no places left.
+After leaving school, | he spent a year working abroad.
+# 6/far-from-home | a
+Did you have a good flight? | Yes, but it was delayed by an hour. | I can't fly. | It's a good plane, isn't it a bird?
+Have you got anything to declare? | No, just clothes and some books. | I declare it's late. | Yes, I'm clear.
+Is breakfast included? | Yes, it's served until ten. | It's in the bag. | I had eggs.
+Window or aisle? | Window, please. I like the view. | Yes, please open it. | It's an island.
+How long are you staying? | Just for the weekend. | About two metres. | At my friend's house.
+Did you manage to see the castle? | Yes, we went on the last day. | He's the manager. | It's a large castle.
+How can I get to the city centre? | There's a bus every ten minutes. | It's in the centre. | You've got it.
+What was the best part of your trip? | Swimming with dolphins. | I tripped over. | It was part of my trip.
+# 6/share-and-like | h
+Before you post a photo, | ask your friends if they mind.
+I deleted the app because | I was spending too much time on it.
+If someone is rude to you online, | tell an adult you trust.
+She has so many followers that | companies send her free clothes.
+Never agree to meet someone | you only know from the internet.
+The video was so funny that | I shared it with everyone I know.
+You should change your password | if somebody else finds it out.
+He turned off his notifications | so that he could sleep.
+# 6/master-chef | a
+How would you like your steak? | Well done, please. | You did it well. | On Friday night.
+What's in this sauce? | Tomatoes, garlic and a little chilli. | It's in the pan. | It's on the menu card.
+Is this dish suitable for vegetarians? | Yes, there's no meat in it. | It's a clean dish. | They're vegetables' friends.
+How long should I bake it for? | Forty minutes. | In the oven at home. | At 180 degrees.
+Can you pass me the salt, please? | Here you are. | I passed the exam. | It's too salty for soup.
+Would you like a starter? | No, I'll just have the main course. | I started yesterday. | Yes, I'm starting school.
+Something smells good! | I'm making an apple pie. | You smell with your nose. | It's something good to say.
+Did you follow the recipe? | More or less. I added some lemon. | It followed me home. | I've got the receipt.
+# 6/green-or-grey | h
+The air is much cleaner here | than in the city.
+We moved out of the city because | we were tired of the noise.
+If there were more buses, | people would leave their cars at home.
+The old factory was turned into | a museum of modern art.
+There's nowhere to park, | so we usually cycle to the shops.
+In the countryside, the nearest cinema | is often an hour away.
+The council planted fifty trees | to make the streets greener.
+I like living in a flat, | but I'd love to have a garden.
+# 6/behind-the-scenes | a
+Have you ever been in a play? | Yes, I was a tree in the school show! | I play outside. | I've never seen it.
+Who directed it? | The same person who made "Blue Moon". | It's in that direction. | It starred two brothers.
+Where was it filmed? | Mostly in Iceland. | Two years ago. | With three cameras.
+Is it worth seeing? | Definitely. The acting is brilliant. | It's worth ten pounds a kilo. | I can see it.
+What did the critics say? | They hated it, but I loved it. | They said it at night. | They're critical people's names.
+How did they make the monster? | They used computer effects. | It made them scared. | It's a big monster.
+Does it have subtitles? | Yes, in English and Spanish. | It has a good title. | It's under the seat.
+Do you want to be an actor? | I'd rather write the scripts. | He's acting strangely. | Yes, I act it.
+# 6/get-the-message | h
+I'm calling to say that | I'll be about ten minutes late.
+She apologised for | not replying to my email.
+He asked me whether | I had seen his keys.
+They kept in touch by | writing to each other every month.
+We argued at first, | but then we made up.
+If you have a problem, | don't be afraid to ask for help.
+Please remind me | to post this letter tomorrow.
+I didn't answer the phone because | I was in the shower.
+# 6/in-the-spotlight | a
+How did you feel when you won? | I was over the moon! | I felt on the floor. | Next to the winner.
+Is she always so rude? | No, she's just had a bad day. | It's a rude word. | She's on the road.
+Why do you look so annoyed? | Someone's eaten my lunch. | I'm looking for it. | It's a nice noise.
+What's it like being famous? | It's fun, but I can't go anywhere quietly. | I like famous people. | He's as famous as his brother.
+Were you nervous before the show? | Terribly! My legs were shaking. | It was before lunch. | He's a nervous dog.
+Is acting a stressful job? | It can be, especially on opening night. | He's got stress marks on words. | It's a full stage.
+Did the news surprise you? | Yes, I had no idea. | It's on at ten. | The surprise party is new.
+Would you like to be on the stage? | No way! I'm far too shy. | It's a wooden stage. | I'm at this stage now.
+# 6/first-job | h
+He didn't get the job because | he had no experience.
+If you work on Sundays, | you get paid extra.
+She runs her own business | selling handmade jewellery.
+My boss asked me | to finish the report by Monday.
+Although the salary is low, | I really enjoy the work.
+Before the interview, | I found out as much as I could about the company.
+Paramedics must stay calm | when they are helping injured people.
+I'm going to leave my job | as soon as I find a better one.
+# 6/next-steps | a
+What are you going to do next year? | I'm hoping to study law. | It's next to this year. | I did it last year.
+Have you made up your mind yet? | Not really. It's a hard decision. | My mind is up there. | I made it out of paper.
+What if I fail? | You can always try again. | You fell down. | If you win.
+Do you still want to be a dancer? | Yes, more than ever. | I'm standing still. | The dancer wants it.
+I've got a place at art school! | That's wonderful news! | It's a nice place to sit. | Which school is for art?
+Where do you see yourself in ten years? | Running my own restaurant. | In the mirror. | At ten o'clock.
+Who gives you the best advice? | My grandmother, without a doubt. | It's good advice for you. | I gave it to him.
+Are you worried about leaving home? | A little, but I'm excited too. | I left it at home. | My home is worried.
