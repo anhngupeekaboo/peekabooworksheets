@@ -523,7 +523,7 @@
   /* 🏆 nút Vinh danh ở mép phải các trang worksheets (vinh-danh/buc.js), chỉ khi bé mở từ link cô giao hoặc đã nhập tên học sinh. Trang chủ, Góc tự học nạp thẳng; lesson plan của cô, IELTS tự luyện, bài kiểm tra đầu vào: không có */
   function vinhDanh(nha) {
     if (LP || window !== window.top || isTeacher() || window.PKBuc || document.querySelector('script[src*="buc.js"]') || /\/(placement-test|speaking-test|lam-bai|print-view|gop-y|ielts[a-z0-9-]*)\//.test(location.pathname) && !nha) return;
-    var s = document.createElement('script'); s.src = ROOT + 'vinh-danh/buc.js?v=6'; s.setAttribute('data-nut', nha || lessonLinks().length ? '' : 'bai'); document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = ROOT + 'vinh-danh/buc.js?v=7'; s.setAttribute('data-nut', nha || lessonLinks().length ? '' : 'bai'); document.head.appendChild(s);
   }
   function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=4' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
   /* bài lesson plan (sk.js): món của Boo nằm một dòng dưới điểm, trong khung khen khi bé nộp bài. Boo không chạy trên trang này để bé tập trung */
