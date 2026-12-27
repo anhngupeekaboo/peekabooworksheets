@@ -123,7 +123,7 @@ def dung(days):
                 for gon in ('', 'gon', ''):      # chữ gọn lại nếu nhờ vậy bớt được trang giấy
                     if len(so) == 2 and so['gon'] < so['']: break
                     if gon == '' and len(so) == 2 or len(so) < 2:
-                        pg.goto(f.as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_load_state('networkidle')
+                        loi.clear(); pg.goto(f.as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_load_state('networkidle')
                         pg.evaluate('c=>{document.getElementById("pgs").className=c}', (gon + (" de" if x["f"][:2] == "de" else "")).strip())
                         k = so[gon] = pg.evaluate(PACK, [[hd1, hd2], ft])
                 c = pg.evaluate('document.getElementById("pgs").className')
