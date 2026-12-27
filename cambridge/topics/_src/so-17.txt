@@ -1,0 +1,653 @@
+# 3/around-the-world | x
+Greece, Turkey, India | Monday
+Chinese, Greek, Japanese | Italy
+plane, ship, train | passport
+city, town, village | river
+Asia, Africa, Europe | Brazil
+rice, pasta, tacos | stamp
+beach, sea, island | classroom
+hello, hi, good morning | goodbye
+# 3/family-tree | x
+nine, fifteen, seventy | young
+pretty, beautiful, nice | ugly
+grandson, son, nephew | niece
+beard, hair, moustache | elbow
+grandparent, grandma, granddad | baby
+birthday, party, wedding | homework
+my, his, her | she
+# 3/home-sweet-home | x
+armchair, sofa, stool | mirror
+window, wall, floor | blanket
+cup, plate, bowl | clock
+lift, stairs, ladder | roof
+washing machine, fridge, TV | cupboard
+garden, balcony, yard | bathroom
+sleep, wake up, dream | cook
+under, behind, next to | small
+# 3/pack-your-bag | x
+swimsuit, sunglasses, sun hat | gloves
+map, book, magazine | shoes
+torch, phone, camera | orange
+knife, fork, spoon | pillow
+water, juice, lemonade | bread
+T-shirt, shorts, sandals | snowman
+key, coin, ring | towel
+heavy, big, full | jacket
+# 3/im-good-at-it | x
+singer, dancer, painter | song
+cook, bake, fry | hop
+swim, dive, sail | climb
+good, great, brilliant | bad
+kick, hop, run | listen
+story, poem, letter | ball
+trumpet, violin, flute | paint
+# 3/at-the-table | x
+milk, cheese, yoghurt | egg
+chicken, fish, beef | carrot
+grapes, lemon, mango | onion
+coffee, tea, hot chocolate | ice cream
+bottle, glass, cup | fork
+peas, beans, potatoes | cake
+# 3/my-busy-day | x
+wash, shower, bath | school
+o'clock, half past, quarter to | tomorrow
+get up, get dressed, have breakfast | go to bed
+bus, bike, car | street
+always, never, sometimes | slowly
+homework, lesson, test | dinner
+clean, wash, tidy | sleep
+Saturday, Sunday, Friday | summer
+# 3/class-time | x
+maths, music, art | playground
+read, spell, write | swim
+teacher, student, head teacher | farmer
+page, book, comic | board
+question, answer, word | window
+April, June, March | Thursday
+ten, twenty, fifty | first
+quiet, silent, calm | noisy
+# 3/get-active | x
+swimming, sailing, fishing | cycling
+bat, ball, net | medal
+knee, elbow, ankle | helmet
+tennis, table tennis, badminton | football
+fast, quick, quickly | tired
+skate, ski, sledge | swim
+win, lose, score | sleep
+pool, field, sports centre | library
+# 3/after-the-bell | x
+chess, cards, puzzles | dinner
+playground, park, garden | cinema
+friend, classmate, teammate | teacher
+kite, yo-yo, ball | uniform
+comic, story, poem | game
+paint, brush, pencil | drum
+play, have fun, laugh | cry
+# 3/show-time | x
+actor, dancer, singer | ticket
+funny, boring, exciting | screen
+dragon, monster, giant | clown
+clap, shout, laugh | sit
+king, queen, princess | farmer
+mask, hat, costume | seat
+start, end, stop | music
+# 3/at-work | x
+lorry, bus, taxi | driver
+vet, nurse, doctor | clown
+bakery, restaurant, café | bank
+wash, clean, sweep | sell
+hospital, office, factory | uniform
+farmer, gardener, zookeeper | dentist
+pan, plate, spoon | hammer
+teach, build, cook | rest
+# 3/out-in-town | x
+bank, post office, supermarket | road
+swimming pool, sports centre, playground | hospital
+bridge, road, square | bookshop
+car, motorbike, lorry | bike
+church, tower, castle | market
+noisy, busy, crowded | empty
+cross, turn, walk | buy
+# 3/on-the-road | x
+drive, ride, fly | wait
+platform, station, train | wheel
+wheel, door, seat | road
+boat, ship, ferry | helicopter
+yesterday, last week, last night | tomorrow
+pilot, bus driver, captain | dentist
+near, far, close | early
+# 3/wardrobe | x
+boots, trainers, sandals | tights
+hat, helmet, cap | belt
+striped, spotted, plain | small
+sweater, jumper, coat | shorts
+scarf, tie, necklace | sock
+straight, curly, wavy | blue
+long, short, wide | clean
+# 3/at-the-shops | x
+dollar, pound, euro | shelf
+buy, sell, pay | sleep
+baker's, butcher's, bookshop | school
+card, cash, coin | bag
+doll, robot, puzzle | trousers
+bread, milk, eggs | comic
+this, that, these | who
+# 3/rivers-and-hills | x
+sheep, goat, cow | fox
+river, stream, waterfall | hill
+rose, tulip, sunflower | leaf
+owl, eagle, duck | frog
+moon, star, sun | field
+walk, climb, hike | swim
+green, brown, yellow | tall
+farm, village, field | airport
+# 3/rain-or-shine | x
+raincoat, umbrella, boots | sunglasses
+ice, snow, frost | sand
+hot, warm, sunny | freezing
+December, January, February | July
+cloudy, foggy, grey | bright
+snowman, sledge, skates | sandcastle
+wind, storm, thunder | rainbow
+sky, cloud, sun | ground
+# 3/describe-it | x
+tiny, small, little | huge
+kind, friendly, nice | rude
+round, square, straight | loud
+old, new, modern | red
+happy, excited, pleased | angry
+bigger, smaller, longer | tall
+best, worst, biggest | good
+dirty, wet, broken | clean
+# 3/into-the-jungle | x
+lion, tiger, leopard | rabbit
+tail, wing, fur | tree
+parrot, eagle, bat | kangaroo
+snake, crocodile, lizard | panda
+fly, jump, climb | bark
+leaves, fruit, grass | meat
+ant, spider, bee | monkey
+# 4/game-on | x
+player, captain, goalkeeper | referee
+rugby, volleyball, hockey | chess
+win, beat, score | lose
+diving, rowing, sailing | skiing
+pitch, court, pool | team
+medal, cup, prize | match
+throw, catch, hit | watch
+# 4/day-by-day | x
+midnight, midday, evening | week
+usually, often, always | early
+sweep, dust, iron | relax
+toothbrush, shampoo, soap | pan
+once, twice, three times | soon
+hurry, rush, run | rest
+Monday, Wednesday, Friday | month
+# 4/turn-it-up | x
+drums, trumpet, cello | concert
+pop, rock, jazz | singer
+violinist, pianist, drummer | actor
+sing, hum, whistle | clap
+stage, microphone, speaker | umbrella
+band, choir, orchestra | song
+practise, repeat, rehearse | forget
+# 4/how-does-it-feel | x
+smooth, soft, silky | rough
+happy, delighted, cheerful | upset
+frightened, scared, afraid | brave
+sour, salty, bitter | loud
+hear, see, touch | think
+nose, tongue, ear | knee
+bored, tired, sleepy | excited
+smell, taste, feel | speak
+# 4/back-in-time | x
+pyramid, castle, palace | knight
+sword, helmet, shield | computer
+century, year, decade | museum
+wore, built, rode | give
+candle, fire, oil lamp | light bulb
+statue, painting, vase | visitor
+# 4/dream-careers | x
+photographer, artist, designer | mechanic
+pilot, astronaut, flight attendant | waiter
+nurse, dentist, doctor | journalist
+stethoscope, bandage, medicine | camera
+judge, lawyer, police officer | chef
+hotel, restaurant, café | theatre
+salary, job, work | holiday
+actor, singer, musician | engineer
+# 4/time-to-travel | x
+passport, ticket, visa | guide
+suitcase, rucksack, bag | bridge
+hotel, tent, hostel | airport
+take off, land, fly | walk
+north, west, east | far
+arrive, reach, get to | leave
+tourist, traveller, passenger | doctor
+sand, waves, shells | snow
+# 4/my-space | x
+bed, sofa, armchair | drawer
+curtain, blind, window | carpet
+tidy, clean, neat | messy
+upstairs, downstairs, inside | behind
+shelf, cupboard, wardrobe | pillow
+poster, picture, photo | lamp
+share, lend, give | keep
+sheet, blanket, pillow | plate
+# 4/style-and-fabric | x
+silk, wool, cotton | plastic
+belt, watch, bracelet | shoe
+pocket, button, sleeve | shop
+smart, fashionable, stylish | untidy
+sew, knit, repair | tear
+size, colour, price | wear
+# 4/the-market | x
+stall, shop, supermarket | customer
+kilo, litre, metre | bottle
+plum, cherry, peach | cabbage
+sell, offer, trade | steal
+honey, jam, sugar | salt
+expensive, cheap, half-price | tasty
+butcher, baker, farmer | shopper
+# 4/in-the-kitchen | x
+flour, sugar, butter | bowl
+oven, cooker, microwave | freezer
+knife, scissors, fork | napkin
+stir, mix, whisk | cut
+pepper, salt, chilli | flour
+pancake, biscuit, cake | soup
+# 4/smart-world | x
+laptop, tablet, smartphone | printer paper
+type, click, press | charge
+screen, keyboard, mouse | desk
+email, text, message | letterbox
+robot, drone, computer | engineer
+online, website, internet | newspaper
+download, save, open | delete
+invent, create, design | destroy
+# 4/feel-better-soon | x
+cough, cold, fever | tablet
+ankle, wrist, knee | stomach
+healthy, well, fit | ill
+plaster, bandage, cast | thermometer
+rest, sleep, relax | exercise
+heart, stomach, brain | arm
+hurt, ache, sting | heal
+# 4/work-it-out | x
+clue, mystery, detective | dinner
+add, multiply, divide | paint
+left, right, forward | street
+guess, think, wonder | know
+map, compass, sign | tunnel
+circle, square, triangle | line
+# 4/planet-earth | x
+desert, forest, jungle | storm
+river, lake, ocean | mountain
+gold, silver, copper | plastic
+flood, fire, earthquake | rainbow
+sun, moon, star | cloud
+rock, stone, sand | leaf
+bin, litter, rubbish | flower
+# 4/creature-corner | x
+beetle, butterfly, ant | spider
+wing, feather, beak | hoof
+puppy, kitten, chick | bull
+dolphin, whale, shark | camel
+nest, cave, web | zoo
+swan, duck, penguin | eagle
+squirrel, mouse, rabbit | tortoise
+growl, bark, roar | bite
+# 4/on-the-screen | x
+cartoon, comedy, documentary | channel
+actor, director, presenter | audience
+episode, series, programme | sofa
+switch on, record, turn up | read
+boring, dull, slow | exciting
+sound, picture, colour | popcorn
+# 4/read-all-about-it | x
+poem, story, play | ink
+clue, crime, detective | recipe
+author, poet, journalist | reader
+novel, fairy tale, short story | dictionary
+beginning, middle, end | title
+true, real, correct | imaginary
+castle, dragon, wizard | bicycle
+# 4/school-days | x
+history, geography, science | timetable
+glue, scissors, ruler | locker
+term, lesson, break | classroom
+study, learn, revise | cheat
+gym, library, canteen | pupil
+difficult, hard, tricky | simple
+pupil, teacher, caretaker | desk
+exam, test, quiz | uniform
+# 4/close-to-me | x
+generous, kind, helpful | selfish
+argue, shout, fight | hug
+neighbour, friend, classmate | stranger
+married, engaged, divorced | tall
+trust, like, love | hate
+chat, talk, gossip | listen
+secret, promise, joke | cousin
+twin, brother, sister | uncle
+# 5/meet-the-class | x
+confident, cheerful, chatty | jealous
+introduce, greet, welcome | ignore
+glasses, freckles, beard | jacket
+German, Swiss, Polish | France
+shy, quiet, silent | talkative
+register, whiteboard, desk | kitchen
+nickname, surname, first name | address
+curly, blonde, dark | friendly
+# 5/wild-places | x
+cliff, valley, mountain | ocean
+rainforest, wood, jungle | desert
+compass, map, GPS | tent
+steep, high, rocky | flat
+wolf, bear, fox | goat
+lake, pond, stream | cave
+explore, discover, travel | stay
+dry, dusty, sandy | wet
+# 5/tickets-please | x
+single, return, one-way | platform
+coach, tram, bus | ferry
+delay, cancellation, traffic jam | arrival
+gate, runway, check-in desk | motorway
+passenger, traveller, tourist | luggage
+journey, trip, flight | station
+pilot, driver, captain | mechanic
+fare, price, cost | seat
+# 5/where-we-live | x
+ceiling, wall, floor | sofa
+rent, buy, sell | paint
+landlord, owner, neighbour | visitor centre
+attic, cellar, hall | garden
+heating, lighting, electricity | furniture
+cosy, comfortable, pleasant | freezing
+# 5/learning-life | x
+essay, project, homework | mark
+fail, pass, take | learn
+notes, diary, textbook | lecture
+university, college, school | degree
+teach, explain, show | guess
+intelligent, clever, bright | lazy
+term, year, week | subject
+# 5/what-is-it-made-of | x
+wooden, metal, plastic | round
+paper, card, wood | glass
+soft, hard, smooth | square
+break, tear, smash | fix
+leather, wool, silk | cotton
+jar, tin, bottle | lid
+thick, thin, narrow | green
+# 5/under-the-stars | x
+torch, lamp, candle | sleeping bag
+owl, bat, fox | cow
+tent, caravan, sleeping bag | campfire
+spooky, scary, frightening | relaxing
+burn, light, glow | freeze
+telescope, binoculars, camera | matches
+# 5/house-rules | x
+hoover, dust, sweep | cook
+allow, let, permit | forbid
+washing-up, ironing, tidying | gardening gloves
+tidy, neat, spotless | dirty
+rubbish, dust, mud | soap
+polite, well-behaved, helpful | rude
+sink, dishwasher, tap | wardrobe
+# 5/play-to-win | x
+athlete, runner, swimmer | coach
+gymnastics, judo, boxing | volleyball
+goal, point, try | whistle
+gloves, helmet, boots | ball
+stadium, court, track | league
+defeat, beat, win | draw
+tournament, match, race | trophy
+spectator, fan, supporter | player
+# 5/online-world | x
+password, username, code | screen
+post, share, comment | print
+virus, spam, hacker | browser
+headphones, mouse, keyboard | app
+follow, like, subscribe | block
+search, look up, find | lose
+charger, battery, plug | file
+# 5/city-guide | x
+cathedral, mosque, temple | statue
+crossroads, corner, roundabout | building
+gallery, museum, exhibition | car park
+pavement, zebra crossing, path | traffic light
+fountain, statue, monument | tourist
+historic, ancient, old | modern
+# 5/big-screen | x
+thriller, horror, comedy | trailer
+scene, plot, ending | cinema
+actress, stuntman, extra | critic
+gripping, thrilling, exciting | dull
+costume, make-up, wig | script
+star, celebrity, hero | seat
+romantic, animated, historical | noisy
+review, interview, article | screen
+# 5/fresh-air | x
+hiking, cycling, jogging | knitting
+rucksack, boots, map | slippers
+fishing, canoeing, sailing | climbing
+breeze, wind, gale | sunshine
+bench, swing, slide | bridge
+energetic, active, sporty | lazy
+# 5/spend-or-save | x
+earn, save, make | waste
+discount, sale, special offer | bill
+rich, wealthy, well-off | poor
+note, coin, cash | bank
+borrow, owe, lend | shop
+cheap, reasonable, affordable | expensive
+customer, shopper, buyer | shop assistant
+# 5/weekend-plans | x
+invite, ask, offer | refuse
+barbecue, party, picnic | invitation
+bowling, dancing, skating | fishing rod
+perhaps, maybe, possibly | definitely
+fancy, want, feel like | mind
+Friday, Saturday, Sunday | bank holiday
+cancel, put off, postpone | arrange
+# 5/say-it-another-way | x
+freezing, chilly, icy | boiling
+starving, hungry, peckish | full
+furious, annoyed, mad | calm
+begin, start, launch | finish
+terrible, awful, horrible | wonderful
+mumble, whisper, murmur | scream
+glad, pleased, happy | miserable
+# 5/fit-and-well | x
+sore throat, headache, toothache | prescription
+sneeze, cough, shiver | swallow
+surgeon, dentist, nurse | ambulance
+stretch, jog, lift weights | lie down
+pill, cream, medicine | plaster cast
+shoulder, neck, back | toe
+energetic, fit, healthy | unwell
+vegetables, nuts, fruit | crisps
+# 5/page-turner | x
+paperback, hardback, e-book | bookmark
+crime, romance, science fiction | author
+turn the page, skim, read | write
+character, hero, villain | publisher
+exciting, gripping, brilliant | boring
+biography, diary, autobiography | fairy tale
+index, contents, chapter | library
+poem, song, rhyme | recipe book
+# 5/recipe-time | x
+chop, slice, peel | taste
+teaspoon, gram, cup | mixture
+roast, grill, bake | boil
+cream, butter, cheese | oil
+vanilla, cinnamon, ginger | rice
+delicious, tasty, yummy | disgusting
+# 5/new-chapter | x
+move, leave, change | stay
+baby, toddler, teenager | crowd
+graduate, retire, get married | brush your teeth
+goodbye, farewell, see you | welcome
+future, tomorrow, next year | yesterday
+boss, colleague, manager | customer
+# 6/smart-shopper | x
+bargain, discount, reduction | receipt
+advert, slogan, poster | till
+branch, store, outlet | brand
+persuade, tempt, convince | complain
+afford, purchase, pay for | borrow
+trolley, basket, bag | shelf
+# 6/what-are-you-like | x
+sensible, reliable, responsible | reckless
+bad-tempered, moody, grumpy | easy-going
+modest, shy, reserved | arrogant
+ambitious, determined, motivated | lazy
+sympathetic, caring, considerate | selfish
+honest, truthful, sincere | dishonest
+optimistic, positive, hopeful | pessimistic
+stubborn, bossy, aggressive | gentle
+# 6/push-your-limits | x
+courage, bravery, determination | fear
+bungee jumping, skydiving, rafting | chess
+exhausted, worn out, shattered | refreshed
+achieve, succeed, manage | fail
+summit, peak, top | base
+rope, harness, helmet | sponsor
+risky, dangerous, hazardous | safe
+injury, bruise, sprain | cure
+# 6/storm-watch | x
+hurricane, tornado, gale | drought
+drizzle, shower, downpour | sunshine
+evacuate, escape, flee | shelter
+damage, destruction, ruin | repair
+lightning, thunder, hail | earthquake
+forecast, warning, prediction | victim
+mild, warm, pleasant | bitter
+rescue, save, help | trap
+# 6/hands-on | x
+mend, repair, fix | damage
+sewing, knitting, embroidery | carpentry
+measure, cut, sand | admire
+clay, wood, fabric | workshop
+handmade, home-made, crafted | mass-produced
+needle, thread, button | brick
+# 6/healthy-habits | x
+wake, rise, get up | doze off
+stressed, tense, anxious | relaxed
+avoid, cut down on, give up | increase
+balanced, nutritious, healthy | greasy
+snack, meal, dish | diet
+stroll, jog, march | sit
+# 6/sound-track | x
+lyrics, tune, rhythm | audience
+folk, classical, jazz | album
+composer, songwriter, musician | fan
+catchy, memorable, popular | forgettable
+guitar, cello, harp | trumpet
+perform, play, sing | applaud
+release, launch, bring out | cancel
+# 6/built-to-last | x
+tower, skyscraper, lighthouse | tunnel
+brick, concrete, stone | architect
+column, arch, dome | builder
+restore, renovate, repair | demolish
+ruins, remains, relics | plans
+magnificent, impressive, stunning | ordinary
+medieval, Roman, Victorian | contemporary
+basement, foundations, cellar | rooftop
+# 6/future-tech | x
+gadget, device, machine | battery life
+artificial, man-made, synthetic | natural
+satellite, rocket, spacecraft | submarine
+inventor, scientist, engineer | invention
+predict, foresee, forecast | remember
+up to date, cutting-edge, modern | old-fashioned
+replace, take over from, substitute | maintain
+# 6/save-them | x
+endangered, threatened, rare | common
+poaching, hunting, trapping | breeding
+habitat, environment, surroundings | species
+rhino, tiger, panda | pigeon
+protect, conserve, preserve | destroy
+extinct, dead, vanished | alive
+reserve, sanctuary, national park | hunter
+campaign, petition, protest | wildlife
+# 6/study-matters | x
+lecture, seminar, tutorial | grade
+revise, memorise, review | guess
+tutor, lecturer, professor | graduate
+deadline, exam, coursework | holiday
+certificate, degree, qualification | campus
+fee, loan, grant | essay
+absent, missing, away | present
+# 6/far-from-home | x
+homesick, lonely, isolated | settled
+abroad, overseas, in another country | locally
+accent, language, dialect | customs officer
+tradition, custom, culture | luggage
+border, passport, visa | host family
+foreigner, immigrant, newcomer | native
+youth hostel, guest house, hotel | embassy
+# 6/share-and-like | x
+profile, account, page | cable
+upload, post, share | delete
+follower, fan, subscriber | hacker
+viral, trending, popular | unknown
+privacy, security, safety | risk
+influencer, blogger, YouTuber | postman
+rumour, fake news, lie | fact
+comment, reply, response | photo
+# 6/master-chef | x
+grate, chop, slice | simmer
+spicy, bitter, sour | crunchy
+ingredient, spice, herb | oven
+undercooked, burnt, stale | delicious
+apron, oven gloves, chef's hat | recipe
+steam, poach, boil | grill
+# 6/green-or-grey | x
+pollution, traffic, noise | wildlife
+rural, peaceful, green | urban
+solar, wind, wave | coal
+skyscraper, office block, factory | hedge
+commuter, driver, cyclist | pavement
+harvest, crops, field | underground
+overcrowded, congested, packed | deserted
+# 6/behind-the-scenes | x
+stunt, special effect, explosion | review
+rehearse, act, perform | broadcast
+location, set, studio | plot
+sequel, series, trilogy | actor
+leading role, main part, starring role | extra
+edit, cut, shorten | extend
+# 6/get-the-message | x
+gesture, nod, wave | voicemail
+whisper, mutter, mumble | yell
+mix up, confuse, get wrong | clarify
+text, email, letter | envelope
+chat, conversation, discussion | silence
+persuade, urge, encourage | discourage
+# 6/in-the-spotlight | x
+celebrity, star, icon | nobody
+paparazzi, reporter, journalist | bodyguard
+fame, success, popularity | failure
+gossip, scandal, rumour | truth
+award, prize, trophy | nomination form
+glamorous, elegant, stylish | scruffy
+autograph, selfie, interview | privacy
+talented, gifted, skilled | hopeless
+# 6/first-job | x
+interview, application, CV | promotion
+employer, boss, manager | trainee
+hire, employ, take on | dismiss
+full-time, part-time, temporary | unemployed
+colleague, workmate, co-worker | client
+resign, quit, leave | join
+punctual, hard-working, reliable | careless
+# 6/next-steps | x
+gap year, apprenticeship, university | childhood
+decide, choose, make up your mind | hesitate
+move out, become independent, leave home | settle back
+certain, sure, convinced | doubtful
+apply, enrol, sign up | drop out
+eventually, in the end, finally | at first
