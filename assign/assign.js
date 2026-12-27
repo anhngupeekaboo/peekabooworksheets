@@ -510,15 +510,15 @@
   }
   /* 🍓 món ăn cho Boo: assign/mon-boo.js (vao-web.js cũng nạp) */
   var monP = null;
-  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=2' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
+  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=3' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
   /* 🐻 Boo của bé chạy trên trang bài tập (assign/boo-chay.js); trang chủ, Góc tự học, Cambridge thì vao-web.js nạp */
   function booChay() {
     if (window.SK || LP || isTeacher() || window !== window.top || !(A || hocSinh())) return;
     var con = location.pathname.slice(new URL(BASE + '../', location.href).pathname.length); if (/^(index\.html)?$|^(goc-tu-hoc|cambridge)\//.test(con) || /^\/peekaboocambridge\//.test(location.pathname)) return;
     window.PKBAI = 1;
-    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=2' })); }).catch(function () {});
+    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=3' })); }).catch(function () {});
   }
-  function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=2' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
+  function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=3' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
   function remind(score, total, label, parts) {
     if (window.SK || isTeacher()) return;
     clearTimeout(remT);
@@ -531,7 +531,7 @@
       if (student && (A || hocSinh())) monSan().then(function () {   /* bài tập trên web học sinh cũng được một món */
         var M = PKMon, d = M.diem(score, total), r = M.cong(student.nick || student.given || student.name, [[location.pathname + location.hash, score, total]]), x = el('div', { style: 'display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF9DE;border-radius:14px;padding:7px 12px;margin:8px 0;text-align:left;font:700 15px/1.3 Nunito,sans-serif;color:#1F2D6E' });
         var t = el('span', { lang: 'en' }); t.style.cssText = 'color:#C2410C;font-weight:800;font-size:18px'; t.textContent = r.them ? '+' + M.chu(r.them, d) : 'Yummy!';
-        x.appendChild(M.hinh(d)); x.appendChild(t); x.firstChild.style.cssText = 'width:44px;height:44px'; var bo = M.boo(r.co); bo.style.cssText = 'width:' + (bo.classList.contains('hai') ? 156 : 80) + 'px;height:80px;margin:-4px 0'; x.appendChild(bo); c.querySelector('.pka-rh').after(x); var mua = M.mua(r.co); mua.style.cssText = 'margin:14px 0 0'; x.before(mua); M.roi([d]); M.noi([score >= total ? 'excellent' : score / total >= .8 ? 'good-job' : 'noi/w2', 'mon-' + d]);   /* noi/w2: "Almost! You can do it!" */
+        x.appendChild(M.hinh(d)); x.appendChild(t); x.firstChild.style.cssText = 'width:44px;height:44px'; var bo = M.boo(r.co); bo.style.cssText = 'width:' + (bo.classList.contains('hai') ? 156 : 80) + 'px;height:80px;margin:-4px 0'; x.appendChild(bo); c.querySelector('.pka-rh').after(x); var mua = M.mua(r.co); mua.style.cssText = 'margin:14px 0 0'; x.before(mua); if (r.cao) { var th = el('div', { style: 'text-align:center;font:800 15px/1.35 Nunito,sans-serif;color:#17633F;margin:0 0 8px' }); th.textContent = 'Bài cấp cao hơn: thưởng thêm ' + r.cao + 'gr'; x.after(th); } M.roi([d]); M.noi([score >= total ? 'excellent' : score / total >= .8 ? 'good-job' : 'noi/w2', 'mon-' + d]);   /* noi/w2: "Almost! You can do it!" */
       }).catch(function () {});
       c.appendChild(shareBox());
       c.querySelector('.pka-rx').onclick = function () { c.remove(); if (window.PKMon) PKMon.im(); };
@@ -1318,7 +1318,7 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=3'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=4'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;

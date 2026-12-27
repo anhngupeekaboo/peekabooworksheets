@@ -884,15 +884,18 @@ function bucTuan_(d) { var cn = addDays_(d, -new Date(d + 'T12:00:00Z').getUTCDa
    Lưu ở Script Properties BUC_CACH = [{ tu: ngày bắt đầu, c: cách tính | null = mỗi bài 1 điểm như cũ }…], ngày nào tính theo cách của ngày đó.
    c: điểm mỗi bài { dv: video, dw: worksheet theo lịch lớp, dg: bài cô giao, fl: đủ kĩ năng Listening, fr: đủ kĩ năng Reading, fb: cả đề (Listening + Reading của cùng một đề, thay cho fl + fr),
    doc: part đọc dài, viet: bài writing đã gửi giáo viên, ngan: part ngắn và các bài luyện khác }, pt: % đúng ít nhất, cau: số câu ít nhất của bài tự luyện, cap: 1 = bài tự luyện phải đúng cấp độ của lớp trở lên,
-   max: số bài tự luyện được tính mỗi ngày (0 = không giới hạn), tru: % điểm bị trừ khi bài bất thường (bucNgo_), hien: 1 = bục hiện tổng điểm }.
+   cao: điểm thưởng cho mỗi cấp cao hơn cấp của lớp khi bài đúng từ 90% (nhiều nhất 2 cấp, từ CAO_TU), max: số bài tự luyện được tính mỗi ngày (0 = không giới hạn), tru: % điểm bị trừ khi bài bất thường (bucNgo_), hien: 1 = bục hiện tổng điểm }.
    Trên GitHub để BUC_DAU = null (số gợi ý lần đầu nằm trong bản dán) vì kho code này ai cũng xem được. */
-var BUC_DAU = null, BUC_CO = { dv: [0, 50], dw: [0, 50], dg: [0, 50], fl: [0, 50], fr: [0, 50], fb: [0, 100], doc: [0, 50], viet: [0, 50], ngan: [0, 50], pt: [0, 100], cau: [0, 50], cap: [0, 1], max: [0, 50], tru: [0, 100], hien: [0, 1] };
+var BUC_CAO = 0, CAO_TU = '2026-12-27';   /* BUC_CAO: mức khi cách tính đã lưu chưa có mục cao; số thật nằm trong bản dán */
+var BUC_DAU = null, BUC_CO = { cao: [0, 10], dv: [0, 50], dw: [0, 50], dg: [0, 50], fl: [0, 50], fr: [0, 50], fb: [0, 100], doc: [0, 50], viet: [0, 50], ngan: [0, 50], pt: [0, 100], cau: [0, 50], cap: [0, 1], max: [0, 50], tru: [0, 100], hien: [0, 1] };
 function bucCach_() {
   var L; try { L = JSON.parse(PropertiesService.getScriptProperties().getProperty('BUC_CACH') || '[]'); } catch (e) { return []; }
-  L.forEach(function (x) { var c = x.c; if (c && c.dl != null) { ['dw', 'fl', 'fr', 'doc', 'viet', 'ngan'].forEach(function (k) { c[k] = c.dl; }); c.fb = 2 * c.dl; delete c.dl; } if (c && c.tru == null) c.tru = 0; });   /* bản lưu cũ chỉ có một mức cho mọi bài tự luyện */
+  L.forEach(function (x) { var c = x.c; if (c && c.dl != null) { ['dw', 'fl', 'fr', 'doc', 'viet', 'ngan'].forEach(function (k) { c[k] = c.dl; }); c.fb = 2 * c.dl; delete c.dl; } if (c && c.tru == null) c.tru = 0; if (c && c.cao == null) c.cao = BUC_CAO; });   /* bản lưu cũ chỉ có một mức cho mọi bài tự luyện */
   return L;
 }
 function bucCap_(s) { var m = String(s).toLowerCase().replace(/[\s_]+/g, '-').match(/(?:^|[\/-])(pre-starters|starters|movers|flyers|ket|pet|fce)(?=$|[\/\-\d])/); return m ? ['pre-starters', 'starters', 'movers', 'flyers', 'ket', 'pet', 'fce'].indexOf(m[1]) + 1 : 0; }
+/* bài cao hơn lớp mấy cấp (0 đến 2); lớp mầm non tính là dưới Pre-starters */
+function bucHon_(cap, lop) { var l = bucCap_(lop) || (/tiny|smart|super/i.test(lop) ? 0 : 99); return cap ? Math.max(0, Math.min(2, cap - l)) : 0; }
 /* loại bài theo link: [loại, đề, kĩ năng]. fl | fr = làm đủ một kĩ năng của đề thi thử, doc = part đọc dài, ngan = part khác, '' = worksheet */
 var BUC_DOC = { movers: ['RW3', 'RW5'], flyers: ['RW3', 'RW5'], ket: ['R2', 'R3'], pet: ['R2', 'R3', 'R4'] };
 function bucLoai_(u) {
@@ -941,6 +944,7 @@ function bucCham_(viec, cachNgay) {
     if (!p) { b.bo += x.n; return; }
     if (c && full) { var e = x.id + '|' + x.de, q = cap2[e] || (cap2[e] = {}); if (!q[x.kn]) q[x.kn] = p; if (q.L && q.R && !q.xong) { q.xong = 1; p = c.fb - (x.kn === 'L' ? q.R : q.L); } }
     if (c && x.ngo) { b.ng++; if (c.tru) p = Math.round(p * (100 - c.tru) / 100); }
+    if (c && c.cao && x.hon && !x.ngo && x.di >= 0.9 - 1e-9 && x.d >= CAO_TU) p += c.cao * x.hon;   /* thưởng bài cấp cao hơn */
     b.t += p * x.n; b[x.o] += x.n; if (x.o !== 'v') { b.s += x.di; b.m++; }
   });
   Object.keys(by).forEach(function (i) { var b = by[i]; b.tb = b.m ? b.s / b.m : 0; });
@@ -951,7 +955,7 @@ function bucSach_(c) { var o = {}; Object.keys(BUC_CO).forEach(function (k) { va
 function bucCd_(d) {
   var err = bucAdmin_(d); if (err) return { ok: false, error: err };
   var now = new Date(), o = bucTinh_(now, true), t2 = o.ky.tuan[0];
-  return { ok: true, nay: ymd_(now), t2: t2, sau: addDays_(o.ky.tuan[1], 1), cach: bucCach_(), dau: BUC_DAU, ky: o.ky, be: o.be, viec: o.viec };
+  return { ok: true, nay: ymd_(now), t2: t2, sau: addDays_(o.ky.tuan[1], 1), cach: bucCach_(), dau: BUC_DAU && Object.assign({ cao: BUC_CAO }, BUC_DAU), ky: o.ky, be: o.be, viec: o.viec };
 }
 function bucLuu_(d) {
   var err = bucAdmin_(d); if (err) return { ok: false, error: err };
@@ -1001,7 +1005,7 @@ function bucTinh_(now, rieng) {
         /* các lần làm: theo tab TG_TAB, hoặc dòng "Lần 1 … Sửa 1 …" của bài lesson plan, hoặc chỉ biết lần đầu và lần cuối (bài nộp trước khi có tab này) */
         var lan = (L ? L.lan : cu ? cu.map(function (x) { return +x.match(/: (\d+)/)[1]; }) : [r[C.first] === '' ? +r[C.last] : +r[C.first], +r[C.last]]).map(function (x) { return Math.min(1, x / T); });
         noi(id, isExam_(u) ? 'x' : 'w', tenBai(r, u), ex, 1, +r[C.date]);
-        if (!q) { q = bai[ex] = { id: id, d: d, w: w, ds: [],  o: isExam_(u) ? 'x' : 'w', n: 1, di: di, so: +r[C.total], giao: giao, cap: bucCap_(u.replace(/^.*?\/peekabooworksheets/, '').replace(/[?#].*$/, '')), l: bucCap_(String(r[C.cls]).trim()) }; q.ro = 1; var lo = bucLoai_(u); q.loai = lo[0]; q.de = lo[1]; q.kn = lo[2]; viec.push(q); } else { if (d < q.d) q.d = d; if (w < q.w) q.w = w; q.so = Math.max(q.so, +r[C.total]); q.giao = q.giao || giao; }
+        if (!q) { q = bai[ex] = { id: id, d: d, w: w, ds: [],  o: isExam_(u) ? 'x' : 'w', n: 1, di: di, so: +r[C.total], giao: giao, cap: bucCap_(u.replace(/^.*?\/peekabooworksheets/, '').replace(/[?#].*$/, '')), l: bucCap_(String(r[C.cls]).trim()) }; q.hon = bucHon_(q.cap, String(r[C.cls]).trim()); q.ro = 1; var lo = bucLoai_(u); q.loai = lo[0]; q.de = lo[1]; q.kn = lo[2]; viec.push(q); } else { if (d < q.d) q.d = d; if (w < q.w) q.w = w; q.so = Math.max(q.so, +r[C.total]); q.giao = q.giao || giao; }
         var idL = String(r[C.id]) || r[C.date], cuL = q.ds.filter(function (y) { return y[2] === idL; })[0]; if (cuL) { cuL[0] = Math.min(cuL[0], +r[C.date]); if (lan.length >= cuL[1].length) cuL[1] = lan; } else q.ds.push([+r[C.date], lan, idL]);   /* bài lesson plan làm tiếp ở tuần sau vẫn cùng một mã lượt */ if (!L && !cu) q.ro = 0; if (L && T >= 4 && L.tg < T * bucGiay_(q)) q.nhanh = 1;
       });
     }
@@ -1019,7 +1023,7 @@ function bucTinh_(now, rieng) {
   if (khoa) return viec;
   if (rieng) {   /* Dashboard: đủ dữ liệu để xem thử ngay trên máy */
     var ids = Object.keys(ten), so = {}; ids.forEach(function (i, n) { so[i] = n; });
-    return { ky: ky, be: ids.map(function (i) { return [ten[i].k, ten[i].l]; }), viec: viec.filter(function (x) { return x.d >= ky.thangT[0]; }).map(function (x) { return [so[x.id], x.d, x.o, x.n, x.di == null ? 1 : Math.round(x.di * 1000) / 1000, x.so || 0, x.giao || 0, x.cap || 0, x.l || 0, x.loai || '', x.de || '', x.kn || '', x.ngo || 0, x.w]; }) };
+    return { ky: ky, be: ids.map(function (i) { return [ten[i].k, ten[i].l]; }), viec: viec.filter(function (x) { return x.d >= ky.thangT[0]; }).map(function (x) { return [so[x.id], x.d, x.o, x.n, x.di == null ? 1 : Math.round(x.di * 1000) / 1000, x.so || 0, x.giao || 0, x.cap || 0, x.l || 0, x.loai || '', x.de || '', x.kn || '', x.ngo || 0, x.w, x.hon || 0]; }) };
   }
   var cach = bucCach_(), cachNgay = function (d) { var c = null; cach.forEach(function (x) { if (x.tu <= d) c = x.c; }); return c; };
   var ra = { ok: true, luc: Utilities.formatDate(now, TZ, 'HH:mm dd/MM') };
