@@ -198,7 +198,17 @@
    "review": true,
    "gram": [
     "st_havegot"
-   ]
+   ],
+   "pics": {
+    "I've got some water": "pk-boy-water.jpg",
+    "water": "pk-water.jpg",
+    "Can I have some water, please?": "pk-ask-water.jpg",
+    "some water": "pk-some-water.jpg",
+    "some apples": "pk-some-apples.jpg",
+    "some bananas": "pk-some-bananas.jpg",
+    "an apple": "pk-an-apple.jpg",
+    "She has a pear": "pk-she-pear.jpg"
+   }
   },
   {
    "day": "23-24",

@@ -33,7 +33,17 @@
     "5d29eb0c070f4a3b8c394d9020295641",
     "abca7ff698c640178e40bc9b95cbfc9e"
    ],
-   "emoji": "👩‍🚒"
+   "emoji": "👩‍🚒",
+   "pics": {
+    "He is a fireman": "pk-is-fireman.jpg",
+    "He is a pilot": "pk-is-pilot.jpg",
+    "He is a doctor": "pk-is-doctor.jpg",
+    "He is a policeman": "pk-is-policeman.jpg",
+    "He is a farmer": "pk-is-farmer.jpg",
+    "She is a teacher": "pk-is-teacher.jpg",
+    "She is a nurse": "pk-is-nurse.jpg",
+    "She is a housewife": "pk-is-housewife.jpg"
+   }
   },
   {
    "day": "3-4",
@@ -92,7 +102,20 @@
     "c0054f9c7b4540fb8a999bb5c7fed8e2"
    ],
    "emoji": "🏥",
-   "pres": true
+   "pres": true,
+   "pics": {
+    "on the farm": "pk-at-farm.jpg",
+    "at home": "pk-at-home.jpg",
+    "At the police station": "pk-at-police-station.jpg",
+    "at the school": "pk-at-school.jpg",
+    "at the airport": "pk-at-airport.jpg",
+    "at the hospital": "pk-at-hospital.jpg",
+    "At the fire station": "pk-at-fire-station.jpg",
+    "farmer": "82c64698a8264b6c.jpg",
+    "housewife": "70080b03c482466f.jpg",
+    "policeman": "968764a7c58e4b98.jpg",
+    "teacher": "7e1cc1c3a4124020.jpg"
+   }
   },
   {
    "day": "9-10",
@@ -143,7 +166,21 @@
     "073ed68e4dc3471c853e81cbd247f12d"
    ],
    "emoji": "🌟",
-   "pres": true
+   "pres": true,
+   "pics": {
+    "Which day comes before Monday?": "pk-day-before-monday.jpg",
+    "Which day comes after Wednesday?": "pk-day-after-wednesday.jpg",
+    "Which day comes between Friday and Sunday": "pk-day-between.jpg",
+    "If today is Wednesday , what day was it yesterday?": "pk-day-yesterday.jpg",
+    "Which List shows day of the week in correct order": "pk-day-list.jpg",
+    "If today is Thursday, what day will it be tomorrow?": "pk-day-tomorrow.jpg",
+    "If today is Monday, what day will it be day after tomorrow?": "pk-day-after-tomorrow.jpg",
+    "If today is Saturday, what day was it day before yesterday?": "pk-day-before-yesterday.jpg",
+    "What day is missing?": "pk-day-missing-2.jpg",
+    "I see the tree. I can climb it": "pk-tree-climb.jpg",
+    "Where is the ball?": "pk-ball-where.jpg",
+    "The ball is in the net": "pk-ball-net.jpg"
+   }
   },
   {
    "day": "17-18",
@@ -155,7 +192,12 @@
     "cabb036394f14714a80e6363f4dbf3f2",
     "b5a26b5c440a4375a96a3615e441a484"
    ],
-   "emoji": "👴"
+   "emoji": "👴",
+   "pics": {
+    "who is this?": "pk-who-is-this.jpg",
+    "How old is he?": "pk-how-old-he.jpg",
+    "How old is she?": "pk-how-old-she.jpg"
+   }
   },
   {
    "day": "19-20",

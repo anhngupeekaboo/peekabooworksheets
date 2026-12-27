@@ -62,7 +62,10 @@
      "word": "They teach ABC and numbers",
      "like": "teachers"
     }
-   ]
+   ],
+   "pics": {
+    "They read and write": "pk-read-write.jpg"
+   }
   },
   {
    "day": "5-6",

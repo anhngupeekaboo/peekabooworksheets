@@ -127,6 +127,7 @@ def load_day(spec, d):
     for x in items:  # hình tự vẽ thay hình Wordwall không khớp câu: "pics" = {từ: tên file trong img/}
         if x['word'] in d.get('pics', {}):
             x['src'] = x['img'] = d['pics'][x['word']]
+        x['word'] = d.get('fix', {}).get(x['word'], x['word'])  # "fix" = {chữ sai trong Wordwall: chữ đúng}
     items = [x for x in items if x['src']] + [x for x in items if not x['src']]
     if d.get('review'):  # buổi ôn tập: trộn ngẫu nhiên các mục của cả Unit
         random.Random(d['day']).shuffle(items)
