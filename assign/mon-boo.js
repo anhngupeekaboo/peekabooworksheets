@@ -18,8 +18,9 @@
     ['Ice cream', '<path d="M18 34h28L32 61z" fill="#F0A94B"/><path d="m24 36 12 17M40 36 28 53" fill="none" stroke="#B96A00" stroke-width="2"/><circle cx="22" cy="28" r="10" fill="#FF9DBB"/><circle cx="42" cy="28" r="10" fill="#FFE58A"/><circle cx="32" cy="17" r="11" fill="#fff"/><path d="M14 34q4 5 9 1 4 5 9 1 5 4 9-1 5 4 9-1" fill="none"/><circle cx="33" cy="5.5" r="3.5" fill="#E5484D"/>']
   ];
   /* Boo lớn dần theo cân nặng (1 điểm = 1gr), không giới hạn: tới 1000gr thì tròn vo và giữ cỡ đó; cứ đủ DAY gr thì được nuôi thêm một Boo, các Boo trước vẫn ở lại.
-     Hình: theme/boo/lon/1.svg … 5.svg, theo đúng thứ tự này; 1n.svg … 5n.svg là lúc ngủ. [từ bao nhiêu gr, tên, cỡ khung khi chỉ hiện Boo] */
-  var MUC = [[0, 'Tiny Boo', 74], [100, 'Baby Boo', 88], [300, 'Little Boo', 102], [600, 'Chubby Boo', 126], [1000, 'Round Boo', 154]], DAY = 2500;
+     Từ 1500gr Boo có thêm phụ kiện: nón lá, mắt kính, cờ.
+     Hình: theme/boo/lon/1.svg … 8.svg, theo đúng thứ tự này (6 đến 8 khung cao hơn, chừa chỗ cho nón); 1n.svg … 5n.svg là lúc ngủ, 1d.svg … 5d.svg là lúc đói, đều không có phụ kiện. [từ bao nhiêu gr, tên, cỡ khung khi chỉ hiện Boo] */
+  var MUC = [[0, 'Tiny Boo', 74], [100, 'Baby Boo', 88], [300, 'Little Boo', 102], [600, 'Chubby Boo', 126], [1000, 'Round Boo', 154], [1500, 'Boo nón lá', 198], [1800, 'Boo đeo kính', 198], [2200, 'Boo cầm cờ', 198]], DAY = 2500;
   function muc(n) { var m = 0; MUC.forEach(function (x, i) { if (n >= x[0]) m = i; }); return m; }
   /* số Boo bé đang nuôi, không giới hạn; các Boo trước đều đã đủ DAY gr */
   function so(n) { return Math.floor(n / DAY) + 1; }
@@ -31,12 +32,12 @@
   function tenBoo(k) { return docTen(be())[k] || (k ? 'Boo ' + (k + 1) : 'Boo'); }
   function datTen(b, L, gi) { try { var D = JSON.parse(localStorage.getItem(TEN)) || {}; D[b] = L; localStorage.setItem(TEN, JSON.stringify(D)); if (gi) { localStorage.setItem('pk-mon-tend', b); gui(b); } } catch (e) {} }
   function ke(n) { var k = so(n); return (k > 1 ? 'Nhà có ' + k + ' Boo. ' : '') + tenBoo(k - 1) + ' nặng ' + n % DAY + 'gr'; }
-  function anh(n, ngu) { return '<image href="' + LON + (muc(n) + 1) + (ngu === 'd' ? 'd' : ngu ? 'n' : '') + '.svg" x="-16" y="14" width="236" height="152"/>'; }
+  function anh(n, ngu) { var m = muc(n), cao = m > 4 && !ngu; return '<image href="' + LON + (ngu ? Math.min(m, 4) + 1 + (ngu === 'd' ? 'd' : 'n') : m + 1) + '.svg" x="-16" y="' + (cao ? 0 : 14) + '" width="236" height="' + (cao ? 166 : 152) + '"/>'; }
   /* Boo ngồi trên cân, mặt cân ghi số gr, từ hai Boo thì hai cân (cân đầu ghi ×số Boo đã nuôi xong); mat: chỉ có Boo mới nhất, cho thẻ tên; ngu: đang ngủ */
   function boo(n, mat, ngu) {
-    var i = document.createElement('i'), c = chia(n), g1 = c[c.length - 1], k = MUC[muc(g1)][2], truoc = so(n) - 1; i.className = 'mb-b' + (!mat && c.length > 1 ? ' hai' : ''); i.setAttribute('role', 'img'); i.setAttribute('aria-label', ke(n));
+    var i = document.createElement('i'), c = chia(n), g1 = c[c.length - 1], k = MUC[mat && ngu ? Math.min(muc(g1), 4) : muc(g1)][2], cao = c.some(function (g) { return muc(g) > 4; }), truoc = so(n) - 1; i.className = 'mb-b' + (!mat && c.length > 1 ? ' hai' : ''); i.setAttribute('role', 'img'); i.setAttribute('aria-label', ke(n));
     i.innerHTML = mat ? '<svg viewBox="' + (100 - k / 2) + ' ' + (166 - k) + ' ' + k + ' ' + k + '">' + anh(g1, ngu) + '</svg>' :
-      '<svg viewBox="24 44 ' + (c.length * 158 - 6) + ' 152">' + c.map(function (g, x) {
+      '<svg viewBox="' + (cao ? '1 5 ' + (c.length * 158 + 40) + ' 191' : '24 44 ' + (c.length * 158 - 6) + ' 152') + '">' + c.map(function (g, x) {
         return '<g transform="translate(' + x * 158 + ' 0)"><path d="M46 162H154l7 24q1 6-5 6H44q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="38" y="158" width="124" height="7" rx="3.5" fill="#8FA3E8"/>' + anh(g) +
           '<rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + g + 'gr</text>' +
           (x || truoc < 2 ? '' : '<rect x="26" y="46" width="' + (truoc > 9 ? 54 : 42) + '" height="28" rx="14" fill="#C2410C" stroke="#fff" stroke-width="2.5"/><text x="' + (truoc > 9 ? 53 : 47) + '" y="67" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="20" fill="#fff">×' + truoc + '</text>') + '</g>';
@@ -55,7 +56,7 @@
   /* câu nhắc mức kế tiếp */
   function len(n) {
     var g = n % DAY, k = MUC[muc(g) + 1];
-    return 'Thêm ' + ((k ? k[0] : DAY) - g) + 'gr nữa là ' + (k ? tenBoo(so(n) - 1) + ' thành ' + k[1] : 'được nuôi thêm Boo ' + (so(n) + 1));
+    return 'Thêm ' + ((k ? k[0] : DAY) - g) + 'gr nữa là ' + (k ? tenBoo(so(n) - 1) + (muc(g) < 4 ? ' thành ' + k[1] : [' được tặng nón lá', ' được tặng mắt kính', ' được tặng cờ'][muc(g) - 4]) : 'được nuôi thêm Boo ' + (so(n) + 1));
   }
   function doc() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
   function diem(s, t) { return Math.max(1, Math.min(10, Math.round(s / t * 10))); }

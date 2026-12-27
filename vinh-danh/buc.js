@@ -70,8 +70,8 @@
   }
   /* Boo bé đang nuôi, x[7] = cân nặng (gr): càng nặng càng mập, chưa nuôi là Boo sơ sinh; đã nuôi xong Boo đầu (2500gr) thì hiện Boo tròn và ×số Boo. Cỡ và mốc giống MUC trong assign/mon-boo.js. Bản lưu cũ chưa có cân nặng: hình Boo chung */
   function booNha(x, k) {
-    var n = x[7]; if (typeof n !== 'number') return boo(k); var m = n >= 2500 ? 4 : [100, 300, 600, 1000].filter(function (g) { return n >= g; }).length, w = [74, 88, 102, 126, 154][m], h = [80, 92, 98, 110, 118][m], so = Math.floor(n / 2500) + 1, o = el('em', { class: 'nha', style: '--p:' + [.63, .7, .79, .89, 1][m] });
-    o.innerHTML = '<svg viewBox="' + (100 - w / 2) + ' ' + (166 - h) + ' ' + w + ' ' + h + '" aria-hidden="true"><image href="' + BOO + 'lon/' + (m + 1) + '.svg" x="-16" y="14" width="236" height="152"/></svg>'; if (so > 1) o.append(el('u', {}, ['×' + so])); return o;
+    var n = x[7]; if (typeof n !== 'number') return boo(k); var m = n >= 2500 ? 7 : [100, 300, 600, 1000, 1500, 1800, 2200].filter(function (g) { return n >= g; }).length, w = [74, 88, 102, 126, 154, 198, 198, 198][m], h = [80, 92, 98, 110, 118, 160, 160, 160][m], so = Math.floor(n / 2500) + 1, o = el('em', { class: 'nha', style: '--p:' + [.63, .7, .79, .89, 1, 1.2, 1.2, 1.2][m] });
+    o.innerHTML = '<svg viewBox="' + (100 - w / 2) + ' ' + (166 - h) + ' ' + w + ' ' + h + '" aria-hidden="true"><image href="' + BOO + 'lon/' + (m + 1) + '.svg" x="-16" y="' + (m > 4 ? 0 : 14) + '" width="236" height="' + (m > 4 ? 166 : 152) + '"/></svg>'; if (so > 1) o.append(el('u', {}, ['×' + so])); return o;
   }
   function podium(ds) {
     var L = ds.slice(0, 5).map(function (x, i) { return { h: i + 1, k: x[0], l: lop(x[1]), n: tong(x), x: x }; });
