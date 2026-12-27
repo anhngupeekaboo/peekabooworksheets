@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
-import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu, haicach, dangcu
+import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu, haicach, dangcu, onviet
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +25,7 @@ for d in DAYS:   # bài nghe luyện thêm: bài cuối của phần về nhà
 ontu.add(DAYS)   # thẻ ôn từ sau 1 tuần và 1 tháng
 phatam.add(DAYS)   # phát âm 5 phút ở buổi đầu mỗi Unit
 nguphap.add(DAYS)   # ngữ pháp thêm (Day 20, 30, 56, 66) và nhắc lại 5 phút (Day 40, 45, 56)
+onviet.add(DAYS)   # ba bài viết về nhà nhắc lại dạng cũ (Day 40, 44, 56)
 dangcu.add(DAYS)   # Unit 7–12: thêm 2–3 câu dạng cũ vào bài đọc trên lớp
 haicach.add(DAYS)   # từ Day 49: bước «Say it two other ways» ở bài Writing về nhà
 hotu.add(DAYS)   # họ từ và collocation: 10 câu ở bài về nhà, trang Use of English ở buổi ôn cuối Unit
