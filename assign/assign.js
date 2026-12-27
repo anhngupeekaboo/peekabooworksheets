@@ -519,8 +519,21 @@
     monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=4' })); }).catch(function () {});
   }
   function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=3' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
-  function remind(score, total, label, parts) {
-    if (window.SK || isTeacher()) return;
+  /* bài lesson plan (sk.js): món của Boo nằm một dòng dưới điểm, trong khung khen khi bé nộp bài. Boo không chạy trên trang này để bé tập trung */
+  function monSK(score, total) {
+    if (isTeacher() || !student || !(A || hocSinh())) return;
+    monSan().then(function () {
+      var hop = document.querySelector('.cel .cel-s') || document.querySelector('.cel .cel-t'), M = PKMon, d = M.diem(score, total), r = M.cong(student.nick || student.given || student.name, [[norm(location.href).replace(/^\/peekabooworksheets\/|\/$/g, ''), score, total]]); if (!hop) return;
+      var x = el('div', { class: 'cel-mon', style: 'display:flex;align-items:center;justify-content:center;gap:8px;background:#FFF9DE;border-radius:16px;padding:4px 10px;margin:6px auto;width:max-content;max-width:100%;box-sizing:border-box;font:800 19px/1.2 "Baloo 2",Nunito,sans-serif;color:#C2410C' });
+      var t = el('span', { lang: 'en' }), m = M.hinh(d), b = M.boo(r.co); t.textContent = r.them ? '+' + M.chu(r.them, d) : 'Yummy!'; m.style.cssText = 'width:38px;height:38px;flex:none'; b.style.cssText = 'width:' + (b.classList.contains('hai') ? 128 : 66) + 'px;height:66px;flex:none';
+      x.append(m, t, b); hop.after(x);
+      if (r.cao) { var c = el('div', { style: 'font:800 15px/1.35 Nunito,sans-serif;color:#17633F;margin:0 0 4px' }); c.textContent = 'Bài cấp cao hơn: thưởng thêm ' + r.cao + 'gr'; x.after(c); }
+      M.roi([d]); setTimeout(function () { if (x.isConnected) M.noi(['mon-' + d]); }, 2200);   /* đợi sk.js khen xong */
+    }).catch(function () {});
+  }
+  function remind(score, total, label, parts, stage) {
+    if (window.SK) { if (stage === 'final') setTimeout(function () { monSK(score, total); }, 0); return; }
+    if (isTeacher()) return;
     clearTimeout(remT);
     if (CAM.test(location.pathname) && student && (A || hocSinh())) { remT = setTimeout(function () { phieuKhen(score, total, label, parts); }, 500); return; }
     remT = setTimeout(function () {
@@ -907,7 +920,7 @@
     if (!(total > 0) || !(score >= 0) || score > total) return;
     lastRes = { s: score, t: total };
     var h = histRecord(stage, score, total);
-    remind(score, total, label, parts);
+    remind(score, total, label, parts, stage);
     if (!A && !hocSinh()) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
