@@ -1,0 +1,322 @@
+# 23 | Review of Units 21 and 22 | plan | Complete 5–6.5 SB page 76 (Vocabulary and grammar review, Unit 7)
+nomatch 1
+mins 6 4 20 7 33 20
+path A line graph and a bar chart · two questions, one essay | A reading with old question types · Formula bank · finish every reason, compare every group · from Part 2 to Part 3 | Mock test 11: Listening, Task 2 and Speaking in class
+book Complete 5–6.5 SB page 76 · Read your corrected report (Day 17) and essay (Day 22) again
+app Speaking app: Part 2 and Part 3, a person who helped you
+@flash words that get lost
+old trust, argue, forgive, loyal, bond, conflict, guilty, confess, emotion, jealous, nod, adolescent, decision, generation gap, coincidence, spoil
+@use stick together | to stay together and help each other when life is difficult | The penguins stuck together during the storm. So did we, under one umbrella. | sát cánh bên nhau
+Good friends ___ together in bad times. :: stick|stand up|glue|pull at :: Phrasal verb <b>stick together</b>: sát cánh.
+She’s jealous ___ her twin sister’s hair. :: of|on|with|for :: <b>jealous of</b>.
+He ___ to eating the whole cake. :: confessed|admitted that|agreed|denied :: <b>confess to doing something</b>.
+Have you ___ your decision yet? :: made|done|taken up|given :: <b>make a decision</b>.
+Thank you for your ___ during all these years. :: loyalty|loyal|loyally|disloyal :: Sau your cần danh từ: <b>loyalty</b>.
+What he did was completely ___. :: unforgivable|forgive|forgiveness|forgiving :: Không thể tha thứ: <b>un-</b>, <b>-able</b>.
+It was an ___ moment. Even Dad cried. :: emotional|emotion|emotionally|emotions :: Trước danh từ moment cần tính từ.
+They had a loud ___ about a teaspoon. :: argument|argue|arguing|argumentative :: Sau a loud cần danh từ.
+She waited [[guiltily]] in front of the empty fridge. (GUILTY) :: Bổ nghĩa cho waited cần trạng từ: đổi y thành i, thêm <b>-ly</b>.
+[[Jealousy]] has ended many friendships. (JEALOUS) :: Chủ ngữ là danh từ: thêm <b>-y</b>.
+@read Reading | Reading – The longest question in the world | Note completion, Pick from a list, Short answer · 11 questions | What makes a good life? In 1938, some scientists began to ask. They haven’t stopped yet. What did they find out after more than eighty years?
+qtitle Questions 1–4
+ptitle The longest question in the world
+rub Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+post Who could you call at four in the morning if you were ill or afraid?
+pre A study that follows the same people for years can show ___. :: how things develop|only what people remember|nothing at all :: Thấy được quá trình thay đổi.
+pre “Predict” means to say ___. :: what will happen|what has happened|what you like :: dự đoán.
+pre In Pick from a list, the wrong answers are often ___. :: words from the passage with a different meaning|completely new words|in another language :: Bẫy: có từ trong bài nhưng sai ý.
+---
+H How the study began
+N 1938: 268 students of Harvard university; one of them later became [[president]] :: Một người sau này là <b>president</b>.
+N the doctors even measured the students’ [[heads|head]] and studied their handwriting :: Đo cả <b>heads</b>.
+N a second group: 456 boys from the poorest parts of [[Boston]] :: Nhóm hai ở <b>Boston</b>.
+N every two years: the same questions, sent by [[post]] :: Câu hỏi gửi bằng <b>post</b>.
+H Questions 5–8
+P Which TWO facts are true about the study today? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;It is led by the same person who began it.
+N B. &nbsp;The wives and children take part as well.
+N C. &nbsp;All the men have forgotten about it.
+N D. &nbsp;Researchers now also use brain scans and blood tests.
+N E. &nbsp;It has moved to another country.
+P Answers: [[B]] and [[D]] :: Vợ và <b>con cháu</b> cũng tham gia. ;; Nay có <b>xét nghiệm máu, chụp não</b>.
+P Which TWO things helped the men to stay healthy in old age? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;being happy with their relationships at the age of fifty
+N B. &nbsp;never arguing with their wives
+N C. &nbsp;being famous
+N D. &nbsp;having somebody whom they could count on
+N E. &nbsp;earning a high salary
+P Answers: [[A]] and [[D]] :: Hài lòng với các mối quan hệ <b>ở tuổi 50</b>. ;; Có người để <b>dựa vào</b>.
+H Questions 9–11
+P Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+P What did most of the young men want to have when they were asked about their aims? [[money and fame|money, fame|fame and money]] :: Họ muốn <b>giàu và nổi tiếng</b>.
+P What does the director compare a relationship with? [[a garden|garden|the garden]] :: Ông so sánh với <b>a garden</b>, khu vườn.
+P What did one old man use to find his friends again? [[a list|list|old list|an old list]] :: Ông dùng <b>a list</b>.
+---
+Imagine that somebody rang you every two years and asked, “Are you happy? How is your marriage? What do you worry about at night?” And imagine that they did this for the rest of your life. For a few hundred men in America, that is exactly what happened.
+In 1938, a team of doctors at Harvard university chose 268 healthy students. They wanted to know what makes people do well in life, since most of their colleagues only studied what makes them ill. {{1 One of these young men later became president of the United States: John F. Kennedy.}} The doctors left nothing out. {{2 They measured the students’ heads and their hands, looked at their handwriting}} and visited their mothers, who offered them tea and embarrassing stories.
+At about the same time, another researcher was working with a very different group. {{3 His 456 boys came from the poorest parts of Boston}}, and many of them lived in flats without hot water. Later, the two studies became one. {{4 Every two years, all of the men got a long list of questions by post}}, and every fifteen years, somebody came to their living rooms. The boys from the poor families often asked, “Why do you want to study me? My life isn’t that interesting.” The Harvard men never asked that.
+The young men have become old, and most of them have passed away. The study, however, is still alive. {{5 The wives joined it a long time ago, and today, more than a thousand of the men’s children take part, too.}} {{6 There are blood tests and brain scans now, but the most important tool is still a conversation.}} The team has its fourth director, a psychiatrist called Robert Waldinger.
+{{9 When young people are asked about their aims in life, most of them say that they want money and fame.}} The men of 1938 were no different. But eighty years of paper tell another story. The clearest message is this: good relationships keep us healthier and happier. {{7 The people who were most satisfied with their relationships at the age of fifty were the healthiest at eighty}}, and this predicted their health better than their blood did. Loneliness, on the other hand, was as dangerous as smoking.
+It isn’t about the number of friends, and it isn’t about peace at any price, either. Some of the healthiest couples argued loudly, day after day. {{8 What counted was that, in a crisis, each of them knew that the other one would be there.}} Their memory, too, stayed sharp for longer.
+“We’re all looking for a quick solution,” Waldinger likes to say. {{10 “But a relationship is like a garden. It’s never finished.”}} The good news is that it’s never too late to start digging. One of the men was so lonely in his sixties that he almost gave up. {{11 Then he found an old list with the names of his school friends and rang one of them every week.}} At the next interview, he had only one complaint: he had no time any more.
+@bank All the Writing formulas of Units 19 to 22 live here. Choose one, say your own sentence, then tap to check.
+You want to introduce two different charts. :: The line graph shows …, while the bar chart breaks down …|It is a graph and a chart|There are lines :: Unit 21: hai hình khác nhau.
+You want to describe a rise over many years. :: The figure climbed steadily from 8% to 24%|The figure is 8% and 24%|It climbs :: Unit 21: xu hướng dài.
+Formula: The gap between men and women gradually [[narrowed|closed]]. (became smaller) :: Unit 21: khoảng cách thu hẹp.
+You want to compare age groups. :: The older the group, the lower the figure|Old people are old|Groups have ages :: Unit 21: the …, the ….
+You want to describe an exception. :: The only exception was the oldest group|Everybody was the same|There were groups :: Unit 21: ngoại lệ.
+Formula: This is mainly due [[to]] high rents. :: Unit 22: due to + danh từ.
+You want to say what has changed in society. :: It has become common for people to …|People becomes to …|It is a common :: Unit 22: common for … to.
+You want to give the first reason. :: The most obvious reason for this trend is …|My reason is|The reason of this is because … :: Unit 22: reason for.
+Formula: Rents are [[so]] high that few people can pay them. :: Unit 22: so … that.
+You want to give your judgement. :: I regard this as a largely positive development|I regard this for good|Maybe yes, maybe no :: Unit 22: regard … as.
+You want to imagine the opposite. :: Without this help, many families would …|Without this help, many families will had …|No help! :: Unit 22: Without …, would.
+Formula: [[Admittedly]], there are some drawbacks. (ADMIT) :: Unit 22: thừa nhận mặt trái.
+@page tick | Writing Task 1 + 2 | Writing – Say why, say how much | Reasons that hold, comparisons that count | Units 21 and 22 meet for coffee. One brings the numbers, and the other one brings the reasons!
++ text
+<h3>Two tasks, two jobs</h3><ul class="cues"><li><b>Task 1:</b> you are a camera. You show, group and compare. You never explain why.</li><li><b>Task 2:</b> you are a judge. You explain why, you prove it, and you decide.</li></ul>
++ drill
+* Task 1: compare groups in one sentence | twice as many … as … · the only group in which … · whereas | **Among the over-60s,** only one in five meets friends online, **whereas** the figure for teenagers **is three times as high.** | One sentence, two groups, one relation
+The figure for teenagers is three [[times]] as high. (x 3) :: three times as high as.
+___ the over-60s, the figure is much lower. :: Among|Between|Across from :: among + nhóm.
+Twice as ___ women as men live alone. :: many|much|more :: twice as many … as.
+Teenagers are the only group ___ which the figure rose. :: in|on|at :: the group in which.
+Which sentence explains instead of describing? :: Men are lonely because they work too much.|Men’s figure rose by 16 points.|The gap closed. :: Task 1 không giải thích.
+“one in five” = [[20|twenty]] per cent :: 1/5 = 20%.
+Find the mistake: “The older the people, the lowest the figure.” :: lowest|older|figure :: the lower.
+Men had [[overtaken]] women by 2025. (overtake) :: had + V3.
+Which is the best grouping? :: under 40 and over 40|every single age|men, cats and teenagers :: Gom nhóm hợp lý.
+~The older the group, the lower the figure. :: the …, the ….
+* Task 2: a reason that holds | reason → how it works → result → example | Weak: “People live alone. It’s money.” Strong: “**Now that** women earn their own money, they no longer **have to stay** in an unhappy marriage.” | Ask “How exactly?” after every reason
+Now ___ women earn their own money, they are more independent. :: that|when|because :: Now that: giờ đây khi.
+“Life is more expensive.” ___ exactly? :: How|Who|Where :: Hỏi “cụ thể thế nào?”
+“They no [[longer]] have to stay.” (not any more) :: no longer.
+Which chain is complete? :: high rents → no own flat → live with parents → my cousin|rents → rents → rents|my cousin :: Đủ bốn bước.
+Another reason is the lack [[of]] affordable flats. :: a lack of.
+Which reason is too general? :: Society has changed.|Rents have doubled in ten years.|Studies take longer. :: Quá chung.
+Find the mistake: “The reason of this trend is education.” :: of|this|is :: the reason for.
+“Because” or “because of”? They moved ___ the high rents. :: because of|because|because that :: because of + danh từ.
+This allows couples [[to]] save money. :: allow to do.
+~Now that people live longer, families have changed. :: Now that.
+* Both: vary your links | Although + sentence · Despite + noun · Whereas · However, | “**Despite** living alone, she is rarely lonely.” | The word after the link decides
+Despite [[living]] alone, she’s rarely lonely. (live) :: Despite + V-ing.
+___ she lives alone, she’s rarely lonely. :: Although|Despite|However :: Although + mệnh đề.
+She lives alone. ___, she’s rarely lonely. :: However|Although|Despite :: However, đầu câu mới.
+In spite [[of]] the noise, he slept. :: in spite of.
+Which one compares two groups? :: whereas|despite|due to :: whereas.
+Find the mistake: “Although he is rich, but he is unhappy.” :: but|rich|Although :: Bỏ but.
+“Even though” is ___ than “though”. :: stronger|weaker|shorter :: Mạnh hơn.
+Unless something changes, the figure ___ rise again. :: will|would|had :: Câu điều kiện loại 1.
+If they had talked, they [[would]] have stayed friends. :: Loại 3: would have.
+~Despite the rain, everybody came. :: Despite + danh từ.
+* MIX
+Find the mistake: “I wish I have a sister.” :: have|wish|sister :: wish + had.
+“The number of single people ___ risen.” :: has|have|is :: The number … has.
+Which sentence belongs in Task 1? :: The figure peaked in 2020.|This is sad.|I would forbid it. :: Mô tả.
+He denied ___ the letter. :: reading|to read|read :: deny doing.
+She apologised [[for]] being late. :: apologise for.
+Few people ___ still write letters. What is right here? :: nothing (few people still write)|who are|which :: Không thêm gì.
+“The majority of adults [[are]] married.” (be) :: the majority of + số nhiều.
+Find the mistake: “They have a conflict for money.” :: for|have|money :: conflict over / about.
+What does “both questions” mean for your plan? :: one paragraph for each|one sentence for each|only the second one counts :: Mỗi câu một đoạn.
+Our population is ___. :: ageing|age|aged of :: đang già đi.
+~I regard this as a worrying trend. :: regard as.
+~Twice as many women as men live alone. :: twice as many as.
++ write Step 3 | Repair a band 5.5 paragraph | 90
+<p>Rewrite this paragraph so that it is stronger. Keep the ideas, but say how exactly, connect them and use exact words.</p><p><i>“The reason of this is many. First, people is busy. They have not time for friends. Second, the phones. Everybody look at phone. Although they have many friends in internet but they are alone. For example my brother.”</i></p>
+STEP Reason 1 | **There are two main reasons why** … · **so** … **that** … | 40
+STEP Reason 2 and example | **Another factor is** … · **Although** … **,** … · **My** … **, for instance,** … | 50
+CHECK reason why / reason for | so … that | Although without “but” | A finished example
+MODEL
+There are two main reasons why people see their friends less often than in the past. First of all, many adults have such long working days that they are simply too tired to meet anybody in the evening.
+Another factor is the smartphone. Although it allows us to stay in contact with hundreds of people, a message is not the same as a shared meal. My brother, for instance, has more than eight hundred friends online. When he moved house last spring, however, only two of them came to carry his piano, and one of the two was our father.
+@page speak | Speaking | Speaking – From Part 2 to Part 3 | One card, and then three bigger questions | First tell us about one person. Then open the window and look at everybody!
++ cue Describe a person who helped you when you had a problem
+P who the person was :: I’d like to tell you about| a bus driver whose name I’ve never learned. // The person who comes to mind| is my old sports teacher.
+P what the problem was :: I’d fallen asleep| and woken up at the last stop, forty kilometres from home. // I’d had an argument with my best friend,| and I didn’t know how to end it.
+P how he or she helped you :: He finished his shift,| and then he drove me home in his own car. // She didn’t give me any advice.| She only asked one question.
+L explain how you felt about it
+A At first, I was close to tears.| Then he offered me half of his sandwich.
+I He could easily have said| that it wasn’t his problem. // If he hadn’t been there,| I’d have spent the night at a bus stop.
+M I felt relieved,| and also a bit guilty, because he was going to be late for dinner. // What touched me most| was that he didn’t want anything in return.
+E I’ve looked for him on every bus since then,| but I’ve never seen him again. // Since that day,| I’ve never been able to ignore a lost-looking person.
+S **I’d like to tell you about** a bus driver whose name I’ve never learned. **I was thirteen. I’d fallen asleep** on the last bus and woken up at the final stop, forty kilometres from home, with an empty phone.
+**At first, I was close to tears. Then he offered me** half of his sandwich. It was cheese and onion. **He could easily have said** that it wasn’t his problem. Instead, he finished his shift, rang my mother, and then he drove me home in his own car.
+**I felt relieved, and also a bit guilty,** because he was going to be late for his own daughter’s birthday dinner. **What touched me most was that** he didn’t want anything in return. “Just stay awake next time,” he said.
+**I’ve looked for him on every bus since then,** but I’ve never seen him again. And **since that day, I’ve never been able to** ignore a lost-looking person.
++ dee Part 3: from “I” to “people”
+Q Are people today less helpful than they used to be?
+D That’s what everybody says,| but I’m not convinced. // It depends| on where you live.
+Ex In a village, people know your name,| whereas in a city, everybody thinks that somebody else will help. // We hear more bad news than ever before,| so the good things get lost.
+Eg When my neighbour’s cellar was under water,| eleven people came with buckets. // Two of them| hadn’t spoken to him for years.
+S **That’s what everybody says, but I’m not convinced. We hear more bad news than ever before,** so the good things get lost. **When my neighbour’s cellar was under water,** eleven people came with buckets, and two of them hadn’t spoken to him for years. **It may depend on where you live, though.** In a big city, everybody thinks that somebody else will help.
+Q Should children be told to solve their conflicts on their own?
+D Up to a point, yes.| If adults always step in, children never learn it. // Only if| both sides are equally strong.
+Ex A quarrel about a toy is a good exercise,| but bullying is something different. // They learn to listen, to apologise| and to forgive.
+Eg My mother used to put my sister and me in the kitchen| and say, “Come out when you’re friends.” // We usually came out| when we were hungry.
+S **Up to a point, yes. If adults always step in,** children never learn to listen, to apologise or to forgive. **My mother used to** put my sister and me in the kitchen and say, “Come out when you’re friends.” We usually came out when we were hungry, but it worked. **Bullying is something different, however.** Then an adult has to step in at once.
+@hw
+@page spell | Vocabulary + Grammar | Review – The letter behind the piano | 12 key words · grammar of Units 21 and 22 | Two sisters, one piano and thirty-one years of silence. What was behind it?
++ cloze Part A | Complete the text
+My grandmother and her sister Olga hadn’t spoken for thirty-one years. Nobody in the family knew what the [[conflict]] had been about. If you asked my grandmother, she only shook her head. There was no [[generation gap]] between us in anything else, but here, there was a wall.
+As [[adolescents]], the two of them had been inseparable. There had been such a strong [[bond]] between them that they even caught colds together. Then something had happened, and they had [[argued]] for a whole night. In the morning, Olga was gone.
+Last summer, we sold the old piano. By pure [[coincidence]], one of the men dropped his glove behind it, and there, between the wood and the wall, was a letter. “I must [[confess]] something,” it said. “I took your blue dress because I was [[jealous]]. I’ve felt [[guilty]] every day since then. If you can [[forgive]] me, please ring. If you don’t, I’ll understand. Your Olga.”
+My grandmother read it twice without any [[emotion]] in her face. Then she made a [[decision]]. She picked up the phone. “Olga?” she said. “It’s me. The post was a little slow. And I never liked that dress.”
++ set Part B | Old words and grammar, new sentences
+If I ___ her number, I’d ring her. :: knew|know|had known :: Câu điều kiện loại 2.
+If the glove hadn’t fallen, nobody would have [[found]] the letter. (find) :: Loại 3: would have + V3.
+I won’t tell anybody ___ you want me to. :: unless|if not|in case of :: unless: trừ khi.
+He pretended ___ asleep. :: to be|being|be :: pretend to do.
+She admitted [[taking]] the dress. (take) :: admit doing.
+I wish I ___ sing. :: could|can|will :: wish + could.
+If only we [[had]] talked about it earlier! (have) :: If only + quá khứ hoàn thành.
+___ their arguments, they’re best friends. :: Despite|Although|However :: Despite + danh từ.
+Take a towel in [[case]] it rains. :: in case.
+There’s very ___ time left. :: little|few|a few :: time không đếm được.
+~Unless you apologise, she won’t forgive you. :: Unless + hiện tại đơn.
+~The majority of my friends have a sibling. :: the majority of.
+@partc
+[[Loneliness]] is as dangerous as smoking. (LONELY) :: Chủ ngữ là danh từ: đổi y thành i, thêm <b>-ness</b>.
+After a long talk, there was [[forgiveness]] on both sides. (FORGIVE) :: Sau there was cần danh từ: đuôi <b>-ness</b>.
+My brother and I have a very close [[relationship]]. (RELATION) :: Sau a very close cần danh từ: đuôi <b>-ship</b>.
+She gave me a [[sympathetic]] smile. (SYMPATHY) :: Trước danh từ smile cần tính từ: đuôi <b>-etic</b>.
+He’s very [[decisive]] and never needs more than a minute. (DECISION) :: Sau He’s very cần tính từ: đuôi <b>-sive</b>.
+You can count ___ me. :: on|with|for|at :: <b>count on</b>: tin cậy vào.
+Let’s not ___ touch again! :: lose|miss|forget|break :: <b>lose touch</b>: mất liên lạc.
+They finally reached a ___. :: compromise|conflict|decide|trust :: <b>reach a compromise</b>.
+Try to ___ eye contact during the interview. :: make|do|have got|look :: <b>make eye contact</b>.
+You must learn to ___ responsibility. :: take|make|do|carry on :: <b>take responsibility</b>.
+@page write | Writing | Writing – The whole report: how couples met | Task 1: a line graph and a bar chart · 150 words | You’ve already written every piece of this report. Now put them together, and don’t lose a screw!
++ set Step 1 | Plan the report | 📊 Look at both charts and plan. | chart=meet
+The line graph covers [[30|thirty]] years. (1995–2025) :: 30 năm.
+What does the bar chart add? :: the difference between age groups|the names of the couples|the year 1995 :: So sánh nhóm tuổi.
+Which overview is best? :: Overall, the Internet became the most common way to meet, above all for younger people.|Overall, 46%, 17% and 11%.|Overall, love is great. :: Hai hình, không số.
+In 1995, only [[1|one]] per cent of couples met online. :: Đọc biểu đồ.
+Between 2005 and 2015, “online” ___ “through friends”. :: overtook|took over from the|came over :: vượt qua.
+At work, the figure almost [[halved]]. (HALF) :: 20 xuống 11.
+In the oldest group, more couples met ___. :: through friends|online|at work :: 26 so với 18.
+The older the couples, the [[lower]] the online figure. (low) :: the …, the ….
+Can you write “because apps are practical”? :: No, a report doesn’t give reasons.|Yes, in the overview.|Yes, everywhere. :: Task 1 không giải thích.
+The bar chart shows only one year: ___ :: 2025|1995|2015 :: Chú ý thì của động từ.
+~The Internet became the most common way to meet. :: the most common way to.
+~The older the couples, the lower the figure. :: the …, the ….
++ write Step 2 | Write the full report | 150 | chart=meet
+<p>The line graph below shows how couples in Fenwick met between 1995 and 2025. The bar chart shows the figures for three age groups in 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+STEP Introduction and overview | **The line graph shows** … **, while the bar chart breaks down** … · **Overall,** … | 60
+STEP The line graph | **At the beginning of the period,** … · **By 2025,** … **had overtaken** … | 50
+STEP The bar chart | **As for the age groups,** … · **The only exception was** … | 40
+CHECK Both charts in the introduction and in the overview | had + V3 | One “the …, the …” or “whereas” | At least 150 words
+MODEL
+The line graph shows the three most common ways in which couples in Fenwick met between 1995 and 2025, while the bar chart breaks down two of these ways by age group for the final year.
+Overall, the Internet replaced friends as the most common way of finding a partner. However, this was much more typical of younger couples than of older ones.
+At the beginning of the period, 35% of couples had met through friends and 20% at work, whereas only 1% had met online. Over the next three decades, both of the traditional figures fell steadily, to 17% and 11% respectively. The figure for the Internet, by contrast, climbed to 46%, and by 2015, it had already overtaken the other two.
+As for the age groups, more than 60% of the youngest couples met online in 2025, which was over four times as many as through friends. The older the couples were, the lower the online figure. The only group in which friends were still more important was the oldest one, at 26% compared with 18%.
+@dict The last stop
+Man: Hello? [[Wake]] up! This is the last stop. // Ben: What? Where am I?
+Man: Forty [[kilometres]] from where you live, I think. // Ben: Oh no! When’s the next bus?
+Man: Tomorrow [[morning]] at six. // Ben: My phone’s [[empty]].
+Man: So is my bus. Are you [[hungry]]? // Ben: A bit.
+Man: It’s cheese and [[onion]]. // Ben: That’s your dinner!
+Man: It’s half of my dinner. What’s your mother’s [[number]]? // Ben: She’s going to [[kill]] me.
+Man: Not if I ring her. I’ve got a nice [[voice]]. // Ben: And how will I get home?
+Man: In my car. But you have to do one thing. // Ben: What?
+Man: Stay [[awake]] and talk to me. I’m tired, too.
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | This is the Reading part of Mock test 11. Do the three passages one after the other: 60 minutes, no dictionary.
+qtitle Questions 1–6
+ptitle To whoever finds this
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post Did you finish Passage 1 in 20 minutes? Which question took too long?
+pre “Currents” are ___. :: movements of water in the sea|small fruits|letters :: dòng hải lưu.
+---
+T Columbus’s message was found a few years after his journey. :: FALSE :: Thư của ông <b>chưa bao giờ được tìm thấy</b>. {1}
+T The German ships threw the bottles into the sea at a fixed place. :: FALSE :: Mỗi thuyền trưởng ghi lại vị trí, ở <b>nhiều nơi khác nhau</b>. {2}
+T The woman who found the bottle of 1886 first thought that it was only a nice object. :: TRUE :: Cô định dùng nó làm <b>đồ trang trí</b>. {3}
+T Ake Viking wrote his message because he was bored. :: TRUE :: Anh viết vì <b>buồn chán</b> trên tàu. {4}
+T Ake and Paolina’s children became sailors. :: NOT GIVEN :: Bài <b>không nói về con</b> của họ. {5}
+T Harold Hackett prefers a telephone call to a letter. :: FALSE :: Ông cố ý <b>không ghi số điện thoại</b>. {6}
+H Questions 7–13
+P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+H Bottles for science
+N 1864: German scientists wanted to find faster [[routes|route]] for ships. :: Tìm <b>routes</b> nhanh hơn cho tàu.
+N The finder had to write down the place and the [[date]]. :: Ghi nơi và <b>date</b>, ngày.
+N The bottle from 1886 was found near a [[beach]] in Australia. :: Gần một <b>beach</b> ở Úc.
+N The paper inside was tied with [[string]]. :: Giấy buộc bằng <b>string</b>, sợi dây.
+H Bottles for friendship
+N Paolina’s letter had to be translated by a [[priest]]. :: Người dịch thư là một <b>priest</b>, linh mục.
+N Hackett uses empty bottles of [[juice]]. :: Dùng chai <b>juice</b> rỗng.
+H A problem today
+N Most people now see a bottle in the sea as [[rubbish]]. :: Ngày nay bị coi là <b>rubbish</b>, rác.
+---
+It is the slowest post in the world, and nobody can tell you when, where or whether your letter will arrive. And yet, for centuries, people have been writing messages, pushing them into bottles and throwing them into the sea.
+One of the first was Christopher Columbus. In February 1493, he was on his way back from America when a terrible storm hit his ship. He was not only afraid of dying. He was afraid that nobody would ever hear what he had discovered. So he wrote a report, wrapped it in cloth, put it in a barrel and gave it to the waves. The storm passed, and he got home safely. {{1 The barrel has never been found, although several people have tried to sell it.}}
+A nice legend tells us that Queen Elizabeth the First was so afraid of secret messages from spies that she gave one of her men a special job. He was the only person in the country who was allowed to open a bottle from the sea, and anybody else who did so risked his head. It’s a wonderful story, but historians have never found any evidence for it.
+Later, scientists discovered that bottles were useful. {{7 From 1864, a German institute asked captains to help with an experiment about ocean currents, because it hoped to find faster routes for ships.}} {{2 Wherever they happened to be, the captains wrote their position on a paper form and threw it overboard in a bottle.}} {{8 The finder was asked to add the place and the date}} and to send the form back. Thousands of bottles were thrown into the sea in this way over almost seventy years, but only 662 forms came home.
+One more was found in January 2018. {{9 Tonya Illman was walking near a beach in Western Australia when she saw an old bottle in the sand.}} {{3 “It would look nice on my bookshelf,” she thought.}} {{10 Then something fell out: a small roll of paper, tied with string.}} It was wet, so the family dried it carefully in the oven for five minutes. A German captain had thrown it from his ship, the Paula, on 12 June 1886. It had been waiting for almost 132 years.
+Not all messages are about water. {{4 In 1955, a young Swedish sailor called Ake Viking was bored on his ship. He wrote a short letter “to someone beautiful and far away”}}, asked her to reply and forgot about it. Two years later, he received an answer from Sicily. {{11 “I am not beautiful,” wrote Paolina, whose father had pulled the bottle out of the sea and whose priest had translated the letter, “but it seems so unbelievable that this little bottle should have travelled so far that I must send you an answer.”}} {{5 They wrote to each other for a while, and in 1958, thousands of people celebrated their wedding in the streets.}}
+The champion of the bottle post probably lives in Canada. Since 1996, Harold Hackett, who comes from a small island on the east coast, has sent thousands of messages. {{12 He uses empty juice bottles}} and always checks first that the wind is blowing away from the land. More than three thousand people have answered him, from Norway to Africa. {{6 He never writes down his telephone number, because he’s afraid that people would ring him instead of writing.}} At Christmas, he gets around 150 cards from friends whom he has never met.
+Would he be allowed to start today? {{13 In a time when we’re trying to take plastic out of the sea, most people see a floating bottle as rubbish}}, and in some countries, throwing one is against the law. But the wish behind it is as alive as ever. We write something, send it out into a huge ocean of strangers, and hope that somebody will answer. We’ve only given it another name.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Multiple choice · 13 questions · 20 minutes | Passage 2: the oldest is bossy, and the youngest is a clown. Is that true, or have we just heard it too often?
+qtitle Questions 1–5
+ptitle First, second, third
+rub The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Are you the oldest, the youngest, in the middle or an only child? Does the description fit you?
+pre A “stereotype” is ___. :: a simple idea about a whole group|a kind of music|a family photo :: định kiến.
+---
+N i. &nbsp;A mistake that every family makes
+N ii. &nbsp;The advantages of a small family
+N iii. &nbsp;Different places in the nest
+N iv. &nbsp;Big numbers, small results
+N v. &nbsp;The first man who counted
+N vi. &nbsp;How to choose the right name for a baby
+N vii. &nbsp;The one difference that is left
+M Paragraph B :: v :: Galton là người <b>đầu tiên đếm</b>.
+M Paragraph C :: iii :: Mỗi con tìm một <b>chỗ riêng</b> trong tổ.
+M Paragraph D :: iv :: Nghiên cứu <b>20.000 và 377.000</b> người, kết quả gần như không có gì.
+M Paragraph E :: vii :: Khác biệt duy nhất còn lại: <b>điểm thông minh</b> chút ít.
+M Paragraph F :: i :: Nhà nào cũng so đứa <b>10 tuổi với đứa 5 tuổi</b>.
+H Questions 6–10
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+N Galton himself was the youngest of [[nine]] children. :: Con út trong <b>nine</b> người con. {6}
+N Adler compared a first child with a [[king]] who has lost his crown. :: Như <b>king</b> mất vương miện. {7}
+N Sulloway studied the lives of people who had changed science or [[politics]]. :: Khoa học và <b>politics</b>. {8}
+N In the Norwegian study, the results came from tests in the [[army]]. :: Bài kiểm tra của <b>army</b>, quân đội. {9}
+N An older child learns a lot by [[teaching]] a younger one. :: Học được nhờ <b>teaching</b> em. {10}
+H Questions 11–13
+C What was the problem with Galton’s numbers? | He had made them up. | They came only from rich families. | In his time, first sons received more education. | He forgot the women. :: C :: Con trai trưởng <b>được học hành, thừa kế</b> nhiều hơn. {11}
+C What was special about some second-born men in Norway? | They were taller. | They had grown up as the oldest, and their results were like those of first-borns. | They refused to do the test. | They were more creative. :: B :: Anh cả mất sớm nên họ <b>lớn lên như con cả</b>. {12}
+C What does the writer think about the stereotypes? | They are fun, but we shouldn’t take them seriously. | They are completely true. | They should be forbidden. | They are useful for employers. :: A :: Kể cho vui thì được, đừng <b>dán nhãn</b> lên trẻ. {13}
+---
+[A] Everybody knows them. The oldest child is responsible, serious and a little bossy. The middle one is a diplomat who feels forgotten. The youngest is charming, wild and always late, and an only child has never learned to share. Hundreds of books explain how your place in the family has shaped your character, your job and even your marriage. There is just one small problem with these books.
+[B] {{1 The first person who looked at the question with numbers was the English scientist Francis Galton.}} In 1874, he collected information about 180 famous researchers and noticed that a surprising number of them were first-born sons. {{6 Galton himself, by the way, was the youngest of nine}}, which doesn’t seem to have held him back. But what did his numbers prove? {{11 In his day, the first son inherited the house and was sent to the best schools, while his brothers had to look after themselves.}} The advantage was real, but it came from the law and the bank, not from the nursery.
+[C] In the 1920s, the doctor Alfred Adler told a more exciting story. {{7 The first child, he wrote, is like a king: for a few years, he has everything, and then a baby arrives and takes away his crown.}} For the rest of his life, he tries to get it back by being good. The second child runs a race that he can’t win, and the youngest is spoilt. {{8 In 1996, Frank Sulloway, who had examined the lives of thousands of people who had changed science or politics, added an idea from biology.}} {{2 Young birds in a nest fight for food, and children fight for attention. If the place of the “good child” is already taken, the next one has to look for another place and becomes the rebel or the clown.}}
+[D] It sounds logical. But is it true? For a long time, nobody could say, because the studies were too small or compared children from different families. {{3 Then, in 2015, two large studies appeared in the same year. One of them had examined 20,000 people from three countries, the other one 377,000 American teenagers. The researchers looked for every trait that you can think of: friendliness, imagination, courage, order. The differences between first and later children were so tiny that you’d never notice them in daily life.}} The bossy big sister and the crazy little brother had disappeared in the numbers.
+[E] {{4 Only one difference survived. On average, first-borns do slightly better in intelligence tests.}} We’re talking about one or two points, so please don’t tell your little brother. {{9 In Norway, researchers examined the results of about 250,000 young men who had been tested when they joined the army}}, and they found something remarkable. {{12 Some men were second-born, but their older brother had died when they were small. They had grown up as the oldest child, and their results were just as good as those of real first-borns.}} So it isn’t about biology. It’s about the role. {{10 One explanation is that older children become teachers: they explain to a small person how shoes are tied and why the moon follows the car, and there’s no better way to learn something than teaching it.}}
+[F] Why, then, are we all so sure that the stereotypes are right? {{5 The answer is simple. Parents compare their children at the same moment. On the same afternoon, they see a ten-year-old who tidies up and a five-year-old who paints the cat. “They’re so different!” they say. But five years ago, the older one had painted the cat, too.}} We mix up being the first with being older. {{13 There’s nothing wrong with laughing about it at a family party. But a label, once it sticks to a child, is hard to wash off}}, and a boy who has been told a hundred times that he’s the clown may never find out what else he could have been.
+@read 20 | Reading 3 | Test – Reading Passage 3 | Matching information, Yes / No / Not Given, Summary completion · 14 questions · 20 minutes | The last passage: a dog, two cups and a finger. Why does your dog understand you better than a chimpanzee does?
+qtitle Questions 1–5
+ptitle My dog can do that
+rub The passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.
+post Have you ever pointed at something for an animal? What happened?
+pre To “tame” a wild animal means to ___. :: make it used to people|hunt it|paint it :: thuần hóa.
+---
+M a description of the changes in the bodies of some animals :: F :: Tai cụp, <b>đuôi cong</b>, lông đốm. {1}
+M the reason why the experiment with the smell was necessary :: D :: Phải chắc rằng chó <b>không dùng mũi</b>. {2}
+M a remark that a student made during a lesson :: B :: “<b>Chó của em làm được</b>.” {3}
+M a mistake that people often make about cleverness :: G :: Không thể xếp con vật lên <b>một cái thang</b>. {4}
+M a comparison with young children :: A :: Trẻ con hiểu ngón tay chỉ khi <b>chừng một tuổi</b>. {5}
+H Questions 6–9 · YES, NO or NOT GIVEN
+Y Good ideas in science can begin in a very simple place. :: YES :: Phòng thí nghiệm đầu tiên là <b>ga-ra</b> của cha mẹ. {6}
+Y Puppies understand pointing only after long training with people. :: NO :: Chó con chín tuần tuổi <b>đã hiểu</b>. {7}
+Y It was wrong to keep foxes in cages for the experiment. :: NOT GIVEN :: Tác giả <b>không nêu ý kiến</b>. {8}
+Y Dogs are more intelligent than chimpanzees. :: NO :: Tác giả: <b>không có câu trả lời</b>, vì mỗi loài giỏi một việc. {9}
+H Questions 10–14
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P In 1959, scientists in Siberia began an experiment with [[foxes|fox]]. In every generation, they only chose the [[friendliest]] ones. After some years, the animals wanted to be near people and even moved their tails. They could also follow a human [[finger]] as well as puppies could, although nobody had chosen them for their [[intelligence]]. Perhaps wolves became dogs in a similar way, because the calmest of them came close to our [[rubbish]]. :: Thí nghiệm với <b>foxes</b>. ;; Chỉ chọn con <b>friendliest</b>. ;; Theo được <b>finger</b>, ngón tay. ;; Không hề chọn theo <b>intelligence</b>. ;; Lại gần <b>rubbish</b>, bãi rác. {10}
+---
+[A] When you point at a bird, your friend looks at the bird. That sounds like nothing. But try it with a cat, and the cat will probably look at your finger. To understand pointing, you have to understand that another person knows something that you don’t, and that he or she wants to share it with you. {{5 Human children begin to do this when they’re about a year old, shortly before they learn to speak}}, and many scientists believe that it’s the root of everything that we’ve built together.
+[B] In the 1990s, researchers in America tried to find out whether chimpanzees, our closest relatives, could do it, too. They hid some food under one of two cups and pointed at the right one. The result was disappointing. The clever apes, who can use tools and remember faces for years, simply guessed. Only humans, the professor told his students, understand what a pointing finger means. {{3 One of the students, a nineteen-year-old called Brian Hare, said, “I think my dog can do that.”}} Everybody laughed. The professor didn’t. He asked him to prove it.
+[C] {{6 Hare’s first laboratory was his parents’ garage}}, and his first animal was a black dog called Oreo. Oreo loved tennis balls so much that he could carry four of them at once. Hare put two cups on the floor, hid some food under one of them and pointed. Oreo went straight to the right cup, again and again. He understood when Hare only turned his head, or put his foot out, or simply looked at the cup.
+[D] Was it a trick? {{2 A dog can smell a sausage through a closed door, so perhaps Oreo had only followed his nose.}} Hare hid the food and pointed at nothing. Now the dog was no better than a coin that you throw into the air. He hadn’t smelled anything. He had trusted the finger. The next question was where he had learned it. Perhaps he’d simply lived with people for long enough. {{7 But puppies that were only nine weeks old and had hardly met a human solved the problem, too.}} Wolves which had been brought up by people like children, on the other hand, didn’t.
+[E] So it was in the blood. But how had it got there? The answer was waiting on a farm in Siberia. {{10 In 1959, the scientist Dmitri Belyaev had started an experiment with foxes there.}} Every year, somebody put a hand into the cage of each young fox. Most of them bit it or hid in the corner. {{11 A few were a little less afraid, and only these, the friendliest one or two in ten, were allowed to have babies.}} The rest of the rules were simple: no training, no petting, and the same again next year.
+[F] After only a few generations, there were foxes that ran towards people and cried for attention. {{1 Something else happened, which nobody had planned. Their ears became soft and hung down, their tails curled, and some of them had white spots on their faces.}} They looked like dogs. In 2003, Hare travelled to Siberia with his cups. {{12 The friendly foxes followed his finger as well as puppies did.}} {{13 Nobody had ever chosen them for their intelligence. They had been chosen because they were kind}}, and the cleverness had come with it, like a free gift.
+[G] Perhaps the same thing happened to the wolf, thousands of years ago. {{14 The calmest ones dared to come close to our camps and eat our rubbish}}, and those that weren’t afraid of us had the fullest stomachs. We didn’t tame them, some researchers think. They tamed themselves. Does that mean that Oreo is cleverer than a chimpanzee? {{4 People love such questions, as if all animals were standing on one long ladder, with us at the top.}} {{9 In my opinion, there’s no answer, because a dog would starve in a forest where every chimpanzee finds breakfast.}} But if you ever lose something small and valuable, don’t ask a chimpanzee. Point, and ask a friend.

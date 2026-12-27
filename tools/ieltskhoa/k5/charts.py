@@ -27,6 +27,8 @@ CHARTS = {
            G('Minutes a day by age group, 2025', ['16–29', '30–59', '60 and over'], ('Face to face', [44, 46, 71]), ('Writing messages', [121, 70, 18]), unit='')),
  'alone': M(L('People in Wexley who live alone, 1985–2025 (%)', [1985, 1995, 2005, 2015, 2025], ('Men', [8, 12, 16, 21, 24]), ('Women', [17, 19, 21, 22, 23])),
             G('People in Wexley who often feel lonely, by age group, 2025 (%)', ['16–24', '25–44', '45–64', '65 and over'], ('Living alone', [38, 27, 22, 19]), ('Living with others', [24, 13, 9, 8]))),
+ 'dinner': M(L('Children in Linden who eat dinner with their whole family every day, 1985–2025 (%)', [1985, 1995, 2005, 2015, 2025], ('Under 12', [86, 80, 73, 66, 64]), ('13–18', [78, 65, 48, 33, 36])),
+             G('People in Linden who look at a screen during dinner, by age group, 2025 (%)', ['under 12', '13–18', '19–39', '40 and over'], ('Eating with others', [18, 29, 24, 12]), ('Eating alone', [52, 88, 81, 47]))),
 }
 UNITS = {1: (19, 'Making money, spending money'), 6: (20, 'Work and business'), 11: ('19 + 20', 'Review'), 13: (21, 'Relationships'), 18: (22, 'Families and generations'), 23: ('21 + 22', 'Review'), 25: (23, 'Fashion and design'), 30: (24, 'Museums and big ideas'), 35: ('19 – 24', 'Final test')}
 LABEL = {19: 'Task 2 · Do the advantages outweigh the disadvantages?', 20: 'Task 1 · Two years, two charts', 21: 'Task 1 · A graph and a chart about age groups', 22: 'Task 2 · Two questions, one essay', 23: 'Task 2 · Both views at a higher band', 24: 'Task 1 · How it works and plans of a building'}
