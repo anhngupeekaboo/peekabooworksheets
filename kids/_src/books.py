@@ -8,7 +8,7 @@ JS = open(os.path.join(ROOT, 'office', 'tailieu.js'), encoding='utf-8').read()
 PAIRS = re.findall(r"\['([^']+)', '([\w-]{25,})'", JS)
 key = lambda s: re.sub(r'[^a-z]', '', s.lower())
 LINK = {key(n): (n, i) for n, i in PAIRS}
-ALIAS = {'ket': 'ketcompact', 'pet': 'petcompact'}
+ALIAS = {'ket': 'ketcompact', 'pet': 'petcompact', 'fce': 'fcecompact'}
 A = '<a class="pill bk" href="{}" target=_blank rel=noopener>{}</a>'
 
 

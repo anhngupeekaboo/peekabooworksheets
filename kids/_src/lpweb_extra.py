@@ -29,6 +29,7 @@ LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file vide
     ('pet-a', 'PET A', ['pet-compact-a'], 'PET A', 'PET'),
     ('pet-b', 'PET B', ['pet-compact-b'], 'PET B', 'PET'),
     ('pet-c', 'PET C', ['pet-compact-c'], 'PET C', 'PET'),
+    ('fce-a', 'FCE A', ['fce-a'], 'FCE A', 'FCE'),   # Compact First for Schools 3rd; dạy cuốn chiếu (lpplan.spiral)
 ] + [(f'{x}-{l}-2026', f'{x.upper()} {l.upper()}', [f'{x}-{l}-2026'], '-', x.upper()) for x in ('ket', 'pet') for l in 'abc'] + [('grf-movers-b-24', 'GRF Movers B', ['grf-movers-b-24'], '-', 'GRF')]
 # Lộ trình 2026 = lộ trình KET, PET cũ (giáo trình Prepare, 30 buổi), có nhãn xám "2026". Trang Day sinh từ tools/prepare2026.
 def grp_of(slug): return next(x[4] for x in LEVELS if x[0] == slug)
@@ -72,8 +73,8 @@ AFTER = {'grf-movers-a-day18', 'grf-movers-a-day19', 'movers-day28', 'movers-day
     | {f'movers-c-day{n}' for n in range(21, 27)} | {f'starters-c-day{n}' for n in range(15, 25)} | {f'flyers-c-day{n}' for n in range(24, 30)}
 # trang Day của lộ trình cũ (Prepare) nằm cùng tiền tố với lộ trình Compact: không đưa vào lesson plan Compact
 SKIP = {f'ket-c-day{n}' for n in range(22, 28)}
-BG = {'GRF': '#E6F4EA', 'KET': '#FDE7EF', 'PET': '#E3F2FB'}
-GROUPS = [('GRF', 'GRF · Flyers C'), ('KET', 'KET'), ('PET', 'PET')]
+BG = {'GRF': '#E6F4EA', 'KET': '#FDE7EF', 'PET': '#E3F2FB', 'FCE': '#FFF1D6'}
+GROUPS = [('GRF', 'GRF · Flyers C'), ('KET', 'KET'), ('PET', 'PET'), ('FCE', 'FCE')]
 
 
 def strip(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
@@ -257,15 +258,17 @@ def page(slug, name, D, VV):
     if old_road(slug): head = head.replace(f'<h1>{E(name)}</h1>', f'<h1>{E(name)} {tag(slug)}</h1>').replace(f'<title>{E(name.upper())}', f'<title>{E(name.upper())} ' + ('2026' if is26(slug) else '24 lessons')).replace('</style>', Y26CSS + '</style>', 1)
     out = (head + '<main class=frame><div class="lp"><table>'
             f'<tr><td class=h1 colspan=3><div><img class=lg src="../superkids/assets/logo-icon.png" alt=""><span class=t>{E(name.upper())} – LESSON PLAN{" " + tag(slug) if old_road(slug) else ""}<small>{sub}</small></span></div></td></tr>'
-            + ('<tr><th>DAY</th><th>LESSON · BOOK PAGES</th><th>GRAMMAR · VOCABULARY</th><th>WORKSHEETS · TESTS</th></tr>' if plan else
-               '<tr><td class=h2 colspan=3>ONLINE EXERCISES BY DAY</td></tr><tr><th>DAY</th><th>CONTENT</th><th>WORKSHEETS</th></tr>') + rows +
+            + ('<tr><th>DAY</th><th>LESSON · BOOK PAGES</th><th>GRAMMAR · VOCABULARY</th><th>' + ('SPIRAL REVIEW · USE OF ENGLISH · WORKSHEETS' if lpplan.spiral(slug) else 'WORKSHEETS · TESTS') + '</th></tr>' if plan else
+               '<tr><td class=h2 colspan=3>ONLINE EXERCISES BY DAY</td></tr><tr><th>DAY</th><th>CONTENT</th><th>WORKSHEETS</th></tr>') + rows + FORMULAS_MARK +
             ('' if is26(slug) and not VV else '<tr><td class=h2 colspan=3 id="speaking">SPEAKING · ' + 'SAMPLE VIDEOS' + '</td></tr><tr><th>UNIT</th><th>PART · ' + 'VIDEO' + '</th><th>SCRIPT</th></tr>' + vrows) +
             '</table></div></main>' + foot)
     if plan:  # bảng 4 cột: phần video và tiêu đề trải theo
         out = out.replace('colspan=3', 'colspan=4').replace('<th>SCRIPT</th>', '<th colspan=2>SCRIPT</th>').replace('<td><details>', '<td colspan=2><details>')
+    out = out.replace(FORMULAS_MARK, lpplan.formulas(slug, name) if plan else '')
     return books.put(top_media(out, slug, VV), slug)
 
 
+FORMULAS_MARK = '<!--formulas-->'
 TOPCSS = '.pv{display:flex;flex-wrap:wrap;gap:14px;background:#FFFBEA}.pv>div{flex:1 1 230px;max-width:340px}.pv img{width:100%;height:auto;display:block;border:2px solid #FFDF5A;border-radius:10px;margin:0 0 4px}.pv b{display:block;color:#33479C}'
 PARTCSS = '.sp{margin:6px 0 10px;border:1px solid #cfdcf3;border-radius:12px;overflow:hidden}.sp h4{margin:0;padding:5px 12px;background:#2467d1;color:#fff;font-size:13pt}.sp.x h4{background:#eaf2ff;color:#33479C}.sp h4 a{float:right;color:#fff;font-size:11.5pt}.sp ol.sc{margin:6px 12px 8px}.sp .mr{color:#b85c00;font-size:11pt;font-weight:700}'
 # GRF Starters, Part 4: {"A1": [[hỏi, đáp, 1 nếu có trong video mẫu], ...]}; để ngoài repo công khai như các script khác
@@ -322,7 +325,7 @@ def level_days(slug, pre):
 def save_days(new):
     """ghi danh sách Day cho nút Assign homework ở office/, tong/ (các cấp mầm non đến Flyers B do lpweb.py ghi)"""
     jp = os.path.join(ROOT, 'office', 'days.json'); J = json.load(open(jp, encoding='utf-8'))
-    J.update(new)
+    J.update({k: v for k, v in new.items() if v or k in J})   # cấp chưa có trang Day thì chưa hiện ở nút Assign homework
     json.dump(J, open(jp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 
