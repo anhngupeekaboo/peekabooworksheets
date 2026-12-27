@@ -118,13 +118,14 @@
 
     function viet(c) {
       if (!c.vi) return '';
-      var b = btn('pkf-vb', '🇻🇳 Show Vietnamese', '', function (e) { e.stopPropagation(); hien() }), hien = function () { var v = el('div', 'pkf-v', c.vi); v.setAttribute('role', 'status'); b.replaceWith(v) };
+      var b = btn('pkf-vb', '🇻🇳 Show Vietnamese', '', function (e) { e.stopPropagation(); hien() }), hien = function () { var v = el('div', 'pkf-v', c.vi); v.lang = 'vi'; v.setAttribute('role', 'status'); b.replaceWith(v) };
       b.hien = hien; return b;
     }
     function fam(c) {
       var f = el('div', 'pkf-fam'), row = function (cls, name) { var r = el('div', cls); r.append(el('b', '', name)); f.append(r); return r };
-      if (c.wf.length) { var a = row('wf', 'Word family'); c.wf.forEach(function (x) { var s = el('span', '', x[0] + ' '); s.append(el('i', '', x[1])); a.append(s) }) }
-      if (c.co.length) { var k = row('co', 'Collocations'); c.co.forEach(function (x) { k.append(el('span', '', x)) }) }
+      var vi = function (s, t) { if (t) { var m = el('em', '', t); m.lang = 'vi'; s.append(m) } return s };
+      if (c.wf.length) { var a = row('wf', 'Word family'); c.wf.forEach(function (x) { var s = el('span', '', x[0] + ' '); s.append(el('i', '', x[1])); a.append(vi(s, x[2])) }) }
+      if (c.co.length) { var k = row('co', 'Collocations'); c.co.forEach(function (x) { k.append(vi(el('span', '', x[0]), x[1])) }) }
       return f;
     }
     function draw(jumped) {
@@ -134,11 +135,12 @@
       A.append(el('div', 'pkf-w' + (n > 22 ? ' l' : n > 12 ? ' m' : '') + (t > 13 ? ' tt' : t > 9 ? ' t' : ''), c.w));
       if (c.ipa) A.append(el('div', 'pkf-ipa', c.ipa));
       if (c.p) A.append(el('div', 'pkf-p', c.p));
+      A.append(viet(c));
       A.append(el('div', 'pkf-hint', auto ? '' : '👆 Tap to flip'));
       var pic = pics(c), top = el('div', 'pkf-top' + (pic ? '' : ' no')), d = el('div', 'pkf-pic'), low = el('div', 'pkf-low');
       if (pic) { d.innerHTML = pic; top.append(d) }
       low.innerHTML = SCALLOP; B.append(top, low);
-      low.append(el('div', 'pkf-d', c.d), viet(c));
+      low.append(el('div', 'pkf-d', c.d));
       if (c.e) low.append(el('div', 'pkf-e', c.e));
       if (c.wf) low.append(fam(c));
       low.append(el('div', 'pkf-hint', auto ? '' : '👆 Tap to flip back'));
@@ -168,8 +170,7 @@
       paint();
       side(function (ok) {
         if (!ok) { pause(); return }
-        if (!back) return wait(600, function () { flip(); wait(450, step) });
-        var vb = B.querySelector('.pkf-vb'); if (vb) vb.hien();
+        if (!back) { var vb = A.querySelector('.pkf-vb'); if (vb) vb.hien(); return wait(vb ? 1600 : 600, function () { flip(); wait(450, step) }) }
         wait(1300 + Math.min(1200, cur().d.length * 25), function () {
           if (at === N - 1) { playing = false; done = true; lock(false); paint(); return }
           at++; back = false; draw(true); wait(350, step);

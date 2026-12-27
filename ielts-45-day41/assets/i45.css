@@ -186,11 +186,13 @@ h2 .tag{white-space:nowrap;flex:none}
 @media print{.fbc{display:none!important}.fbr .e{display:block!important}}
 .fbr.gr{cursor:default;--k:#14875a}.fbr.gr .e{display:block}.fbl.gl{padding:0 0 14px}
 /* họ từ và collocation: mặt sau thẻ, trang Use the words, Multiple-choice cloze, Word formation */
-.pkf-fam{margin:9px 0 2px;display:grid;gap:5px;text-align:left;font:700 14.5px/1.35 Nunito,sans-serif;color:#33407a}
-.pkf-fam>div{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;background:#f4f7ff;border-radius:12px;padding:6px 9px}.pkf-fam>.co{background:#fff6e0}
-.pkf-fam b{flex:0 0 100%;font:800 11.5px/1.2 "Baloo 2",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5a6294}
-.pkf-fam span{background:#fff;border:1.5px solid #cdd6f5;border-radius:999px;padding:2px 9px}.pkf-fam .co span{border-color:#f2d58a}
-.pkf-fam i{font-style:normal;font-size:12px;color:#c93a62;font-weight:800}
+.pkf-fam{margin:9px 0 2px;display:grid;gap:5px;text-align:left;font:700 14.5px/1.35 Nunito,sans-serif;color:#26337a}
+.pkf-fam>div{display:grid;gap:2px;background:#f4f7ff;border-radius:12px;padding:6px 10px}.pkf-fam>.co{background:#fff6e0}
+.pkf-fam b{font:800 11.5px/1.3 "Baloo 2",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5a6294}
+.pkf-fam span{font-weight:800}.pkf-fam i{font-style:normal;font-size:12px;color:#5a6294;font-weight:800}
+.pkf-fam em{font-style:normal;font-weight:700;color:#c93a62}.pkf-fam em::before{content:" · ";color:#9aa3c7}
+.pkf-pan:has(.pkf-fam) .pkf-pic{height:100px}.pkf-pan:has(.pkf-fam) .pkf-pic .emo{font-size:74px;line-height:100px}
+.pkf-a .pkf-vb,.pkf-a .pkf-v{position:relative;margin-top:16px}
 .pv{background:#fff6e0;border:2px solid #f2d58a;border-radius:16px;padding:10px 14px}.pv b{font:800 15px/1.3 "Baloo 2",sans-serif;color:#8a5a00}.pv p{margin:4px 0 0}.pv strong{color:#33479e;font-size:19px}
 .psg h3{margin:0 0 8px;font:800 18px/1.3 "Baloo 2",sans-serif;color:#33479e}
 .psg.mz{line-height:2.25;border:0;padding:2px 4px;background:none}
@@ -209,3 +211,4 @@ h2 .tag{white-space:nowrap;flex:none}
 .wg.eg u{text-decoration:none;border-bottom:2px solid #14875a;color:#0d6b45;font-weight:800;padding:0 6px}.wg.eg .gno{background:#7b84ad}
 @media print{.sx.tx .pinc{max-height:none;overflow:visible}}
 .ws-ex .sx.tx .sxr .q .opts,.ws-ex .o2 .q .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pv em{font-style:normal;font-weight:800;color:#c93a62;margin-left:6px}

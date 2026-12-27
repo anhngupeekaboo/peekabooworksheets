@@ -104,8 +104,8 @@ def block(b, K):
 
 def vrow(w):   # một dòng của bảng từ: họ từ dưới từ, collocation dưới câu ví dụ
     f = hotu.of([w[0]]).get(w[0], [[], []])
-    fam = '<div class="fa">' + ' · '.join(f'{e(a)} <i>({e(p)})</i>' for a, p in f[0]) + '</div>' if f[0] else ''
-    co = '<div class="fa co">' + ' · '.join(map(e, f[1])) + '</div>' if f[1] else ''
+    fam = '<div class="fa">' + ' · '.join(f'{e(a)} <i>({e(p)})</i> <em lang="vi">{e(v)}</em>' for a, p, v in f[0]) + '</div>' if f[0] else ''
+    co = '<div class="fa co">' + ' · '.join(f'{e(a)} <em lang="vi">{e(v)}</em>' for a, v in f[1]) + '</div>' if f[1] else ''
     return [f'<b>{e(w[0])}</b> <small>{e(w[1])}</small>{fam}', e(w[2]), e(w[4]) + co]
 
 def part_html(d, part, title_of):

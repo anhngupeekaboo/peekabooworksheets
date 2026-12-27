@@ -25,22 +25,24 @@ JS = [
  ("'Nghe '+", "'Listen: '+"), ("'Nghe định nghĩa'", "'Listen to the definition'"), ("'Nghe câu ví dụ'", "'Listen to the example'"), ("'⏸ Dừng'", "'⏸ Stop'"), ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip'"), ("h('div',{class:'fv'},'🇻🇳 '+v[3]),", ""),
  ("  h('td',{class:'vi'},v[3]),\n", ""), ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"), ("'Thẻ '+", "'Card '+"), ("'🔀 Đã trộn thẻ!'", "'🔀 Cards shuffled!'"), ("'👆 Bấm các từ bên dưới theo đúng thứ tự'", "'👆 Tap the words below in the correct order'"),
 ]
-# nghĩa tiếng Việt trên flashcard. 'tap': bấm Show Vietnamese mới hiện (thẻ tự lật thì hiện sau khi đọc xong định nghĩa); 'show': luôn hiện
+# nghĩa tiếng Việt trên flashcard. 'tap': nút Show Vietnamese ở mặt trước, bấm mới hiện (thẻ tự lật thì hiện sau khi đọc xong từ); 'show': luôn hiện ở mặt sau
 KIEU = os.environ.get('I45_VI', 'tap')
-VIET = [] if KIEU == 'show' else [(", el('div', 'pkf-v', c.vi)", ", viet(c)"), ("v = el('td', 'v', c.vi)", "v = el('td', 'v', '')"),
+VIET = [] if KIEU == 'show' else [(", el('div', 'pkf-v', c.vi)", ""), ("v = el('td', 'v', c.vi)", "v = el('td', 'v', '')"),
  ("    function draw(jumped) {", """    function viet(c) {
       if (!c.vi) return '';
-      var b = btn('pkf-vb', '🇻🇳 Show Vietnamese', '', function (e) { e.stopPropagation(); hien() }), hien = function () { var v = el('div', 'pkf-v', c.vi); v.setAttribute('role', 'status'); b.replaceWith(v) };
+      var b = btn('pkf-vb', '🇻🇳 Show Vietnamese', '', function (e) { e.stopPropagation(); hien() }), hien = function () { var v = el('div', 'pkf-v', c.vi); v.lang = 'vi'; v.setAttribute('role', 'status'); b.replaceWith(v) };
       b.hien = hien; return b;
     }
     function draw(jumped) {"""),
- ("        wait(1300 +", "        var vb = B.querySelector('.pkf-vb'); if (vb) vb.hien();\n        wait(1300 +")]
+ ("      if (c.p) A.append(el('div', 'pkf-p', c.p));", "      if (c.p) A.append(el('div', 'pkf-p', c.p));\n      A.append(viet(c));"),   # nút Show Vietnamese nằm ở mặt trước, dưới từ
+ ("        if (!back) return wait(600, function () { flip(); wait(450, step) });", "        if (!back) { var vb = A.querySelector('.pkf-vb'); if (vb) vb.hien(); return wait(vb ? 1600 : 600, function () { flip(); wait(450, step) }) }")]
 # họ từ và collocation ở mặt sau thẻ (window.PKFAM = {từ: [[[dạng, loại từ], …], [cụm, …]]}, do tools/ielts45/hotu.py ghi vào trang)
 HOTU = [("    opt = opt || {};", "    opt = opt || {};\n    cards.forEach(function (c) { var f = (window.PKFAM || {})[c.w]; if (f) { c.wf = f[0]; c.co = f[1] } });"),
  ("    function draw(jumped) {", """    function fam(c) {
       var f = el('div', 'pkf-fam'), row = function (cls, name) { var r = el('div', cls); r.append(el('b', '', name)); f.append(r); return r };
-      if (c.wf.length) { var a = row('wf', 'Word family'); c.wf.forEach(function (x) { var s = el('span', '', x[0] + ' '); s.append(el('i', '', x[1])); a.append(s) }) }
-      if (c.co.length) { var k = row('co', 'Collocations'); c.co.forEach(function (x) { k.append(el('span', '', x)) }) }
+      var vi = function (s, t) { if (t) { var m = el('em', '', t); m.lang = 'vi'; s.append(m) } return s };
+      if (c.wf.length) { var a = row('wf', 'Word family'); c.wf.forEach(function (x) { var s = el('span', '', x[0] + ' '); s.append(el('i', '', x[1])); a.append(vi(s, x[2])) }) }
+      if (c.co.length) { var k = row('co', 'Collocations'); c.co.forEach(function (x) { k.append(vi(el('span', '', x[0]), x[1])) }) }
       return f;
     }
     function draw(jumped) {"""),
@@ -80,6 +82,7 @@ def check(dirs):
     for f in [f for d in dirs for f in glob.glob(f'{ROOT}/{d}/**/index.html', recursive=True)]:
         s = open(f, encoding='utf-8').read()
         s = re.sub(r'const V=\[\[.*?\]\];\n', '', s); s = re.sub(r'"vi": "(?:[^"\\]|\\.)*"', '', s)   # nghĩa trên flashcard
+        s = re.sub(r'window\.PKFAM=\{.*?\};\n', '', s); s = re.sub(r'<em lang="vi">.*?</em>', '', s)   # nghĩa tiếng Việt đứng cạnh họ từ, collocation, phrasal verb
         s = re.sub(r'"ex": "(?:[^"\\]|\\.)*"', '', s); s = re.sub(r'<div class="fb" hidden.*?</div>', '', s, flags=re.S); s = re.sub(r'<div class="exs".*?</div>', '', s, flags=re.S)
         bad += [(f.replace(ROOT + '/', ''), x.strip()[:90]) for x in re.split(r'[<>"\n]', s) if VI.search(OK.sub('', x)) and not x.startswith('//')]
     for f in [ROOT + '/theme/flash-en.js'] + [f for d in dirs[:1] for f in glob.glob(f'{ROOT}/{d}/assets/*.js')]:
