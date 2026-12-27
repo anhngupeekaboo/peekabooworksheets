@@ -1175,6 +1175,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-count-seven-carrots",
+"text": "I count seven carrots.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-three-buses",
+"text": "I count three buses.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-ten-eggs",
+"text": "I count ten eggs.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-one-whale",
+"text": "I count one whale.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-six-owls",
+"text": "I count six owls.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-eight-strawberries",
+"text": "I count eight strawberries.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-two-crowns",
+"text": "I count two crowns.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-nine-bees",
+"text": "I count nine bees.",
+"rate": "-20%"
+},
+{
 "id": "w-seven-balloons",
 "text": "Seven balloons.",
 "rate": "-20%"
@@ -2635,6 +2675,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-red-and-white-it-is-yummy-cake",
+"text": "Red and white. It is yummy cake.",
+"rate": "-20%"
+},
+{
+"id": "w-brown-like-chocolate-woof",
+"text": "Brown like chocolate. Woof!",
+"rate": "-20%"
+},
+{
+"id": "w-gray-and-very-big",
+"text": "Gray and very big.",
+"rate": "-20%"
+},
+{
+"id": "w-orange-with-stripes-roar",
+"text": "Orange with stripes. Roar!",
+"rate": "-20%"
+},
+{
+"id": "w-green-and-slow-with-a-shell",
+"text": "Green and slow, with a shell.",
+"rate": "-20%"
+},
+{
+"id": "w-black-and-white-it-cannot-fly",
+"text": "Black and white. It cannot fly.",
+"rate": "-20%"
+},
+{
+"id": "w-yellow-it-is-sour",
+"text": "Yellow. It is sour!",
+"rate": "-20%"
+},
+{
+"id": "w-a-star-it-is-blue-like-the-sea",
+"text": "A star. It is blue like the sea.",
+"rate": "-20%"
+},
+{
 "id": "w-a-banana-is-yellow",
 "text": "A banana is yellow.",
 "rate": "-20%"
@@ -3782,6 +3862,36 @@
 {
 "id": "w-m-m-mommy",
 "text": "M, m, mommy.",
+"rate": "-20%"
+},
+{
+"id": "w-b-b-bus-and-bee",
+"text": "B, b, bus and bee.",
+"rate": "-20%"
+},
+{
+"id": "w-g-g-goat-and-grapes",
+"text": "G, g, goat and grapes.",
+"rate": "-20%"
+},
+{
+"id": "w-h-h-hat-and-house",
+"text": "H, h, hat and house.",
+"rate": "-20%"
+},
+{
+"id": "w-p-p-pen-and-pear",
+"text": "P, p, pen and pear.",
+"rate": "-20%"
+},
+{
+"id": "w-e-e-egg-and-elephant",
+"text": "E, e, egg and elephant.",
+"rate": "-20%"
+},
+{
+"id": "w-t-t-train-and-turtle",
+"text": "T, t, train and turtle.",
 "rate": "-20%"
 },
 {
@@ -5067,6 +5177,46 @@
 {
 "id": "w-i-bend-it-at-the-knee",
 "text": "I bend it at the knee.",
+"rate": "-20%"
+},
+{
+"id": "w-clap-clap-with-my-hands",
+"text": "Clap, clap! With my hands.",
+"rate": "-20%"
+},
+{
+"id": "w-walk-walk-with-my-feet",
+"text": "Walk, walk! With my feet.",
+"rate": "-20%"
+},
+{
+"id": "w-wave-bye-bye-with-my-hand",
+"text": "Wave bye-bye with my hand.",
+"rate": "-20%"
+},
+{
+"id": "w-kick-the-ball-with-my-foot",
+"text": "Kick the ball with my foot.",
+"rate": "-20%"
+},
+{
+"id": "w-paint-a-picture-with-my-hands",
+"text": "Paint a picture with my hands.",
+"rate": "-20%"
+},
+{
+"id": "w-run-run-run-with-my-feet",
+"text": "Run, run, run with my feet.",
+"rate": "-20%"
+},
+{
+"id": "w-play-the-drum-with-my-hands",
+"text": "Play the drum with my hands.",
+"rate": "-20%"
+},
+{
+"id": "w-dance-with-my-feet",
+"text": "Dance with my feet.",
 "rate": "-20%"
 },
 {
@@ -6530,6 +6680,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-can-i-cut-with-this",
+"text": "Can I cut with this?",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-draw-with-this",
+"text": "Can I draw with this?",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-drink-this",
+"text": "Can I drink this?",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-read-this",
+"text": "Can I read this?",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-eat-this",
+"text": "Can I eat this?",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-write-with-this",
+"text": "Can I write with this?",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-carry-my-books-in-this",
+"text": "Can I carry my books in this?",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-paint-with-this",
+"text": "Can I paint with this?",
+"rate": "-20%"
+},
+{
 "id": "w-i-have-a-pencil-in-my-bag",
 "text": "I have a pencil in my bag.",
 "rate": "-20%"
@@ -7945,6 +8135,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-bear-gets-the-drum",
+"text": "Bear gets the drum.",
+"rate": "-20%"
+},
+{
+"id": "w-rabbit-gets-the-ball",
+"text": "Rabbit gets the ball.",
+"rate": "-20%"
+},
+{
+"id": "w-i-get-the-robot",
+"text": "I get the robot.",
+"rate": "-20%"
+},
+{
+"id": "w-the-car-goes-zoom",
+"text": "The car goes zoom!",
+"rate": "-20%"
+},
+{
+"id": "w-the-train-goes-choo-choo",
+"text": "The train goes choo-choo!",
+"rate": "-20%"
+},
+{
+"id": "w-the-plane-goes-whoosh",
+"text": "The plane goes whoosh!",
+"rate": "-20%"
+},
+{
+"id": "w-pick-up-the-doll",
+"text": "Pick up the doll.",
+"rate": "-20%"
+},
+{
+"id": "w-pick-up-the-balloon",
+"text": "Pick up the balloon.",
+"rate": "-20%"
+},
+{
+"id": "w-hug-the-teddy-bear",
+"text": "Hug the teddy bear.",
+"rate": "-20%"
+},
+{
 "id": "w-lets-play-with-the-ball",
 "text": "Let's play with the ball!",
 "rate": "-20%"
@@ -8162,11 +8397,6 @@
 {
 "id": "w-play-with-the-plane",
 "text": "Play with the plane.",
-"rate": "-20%"
-},
-{
-"id": "w-hug-the-teddy-bear",
-"text": "Hug the teddy bear.",
 "rate": "-20%"
 },
 {
@@ -9352,6 +9582,36 @@
 {
 "id": "w-is-this-a-grandma",
 "text": "Is this a grandma?",
+"rate": "-20%"
+},
+{
+"id": "w-grandpa-reads-he-needs-his-glasses",
+"text": "Grandpa reads. He needs his glasses.",
+"rate": "-20%"
+},
+{
+"id": "w-grandma-is-cold-she-needs-a-coat",
+"text": "Grandma is cold. She needs a coat.",
+"rate": "-20%"
+},
+{
+"id": "w-mommy-cooks-she-needs-an-egg",
+"text": "Mommy cooks. She needs an egg.",
+"rate": "-20%"
+},
+{
+"id": "w-daddy-is-hungry-he-needs-a-sandwich",
+"text": "Daddy is hungry. He needs a sandwich.",
+"rate": "-20%"
+},
+{
+"id": "w-the-baby-is-sleepy-he-needs-his-bed",
+"text": "The baby is sleepy. He needs his bed.",
+"rate": "-20%"
+},
+{
+"id": "w-my-sister-is-wet-she-needs-an-umbrella",
+"text": "My sister is wet. She needs an umbrella.",
 "rate": "-20%"
 },
 {
@@ -10746,6 +11006,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-hooray-i-am-six-today",
+"text": "Hooray! I am six today!",
+"rate": "-20%"
+},
+{
+"id": "w-oh-no-i-cannot-go-out-look-at-the-rain",
+"text": "Oh no, I cannot go out. Look at the rain.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-scared-it-has-eight-legs",
+"text": "I am scared. It has eight legs.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-sleepy-the-moon-is-up",
+"text": "I am sleepy. The moon is up.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-hungry-i-want-this-fruit",
+"text": "I am hungry. I want this fruit.",
+"rate": "-20%"
+},
+{
+"id": "w-brr-there-is-snow-on-my-hat",
+"text": "Brr! There is snow on my hat.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-happy-i-see-so-many-colors-in-the-sky",
+"text": "I am happy. I see so many colors in the sky.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-sad-my-tooth-hurts",
+"text": "I am sad. My tooth hurts.",
+"rate": "-20%"
+},
+{
 "id": "w-it-is-my-birthday-i-feel-happy",
 "text": "It is my birthday! I feel happy.",
 "rate": "-20%"
@@ -12103,6 +12403,56 @@
 {
 "id": "w-snap-snap-i-have-so-many-teeth",
 "text": "Snap, snap! I have so many teeth.",
+"rate": "-20%"
+},
+{
+"id": "w-two-legs",
+"text": "Two legs.",
+"rate": "-20%"
+},
+{
+"id": "w-four-legs",
+"text": "Four legs.",
+"rate": "-20%"
+},
+{
+"id": "w-a-duck-has-two-legs",
+"text": "A duck has two legs.",
+"rate": "-20%"
+},
+{
+"id": "w-a-horse-has-four-legs",
+"text": "A horse has four legs.",
+"rate": "-20%"
+},
+{
+"id": "w-a-penguin-has-two-legs",
+"text": "A penguin has two legs.",
+"rate": "-20%"
+},
+{
+"id": "w-a-cow-has-four-legs",
+"text": "A cow has four legs.",
+"rate": "-20%"
+},
+{
+"id": "w-an-owl-has-two-legs",
+"text": "An owl has two legs.",
+"rate": "-20%"
+},
+{
+"id": "w-a-lion-has-four-legs",
+"text": "A lion has four legs.",
+"rate": "-20%"
+},
+{
+"id": "w-a-parrot-has-two-legs",
+"text": "A parrot has two legs.",
+"rate": "-20%"
+},
+{
+"id": "w-an-elephant-has-four-legs",
+"text": "An elephant has four legs.",
 "rate": "-20%"
 },
 {
@@ -13472,6 +13822,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-the-cook-wears-a-white-hat",
+"text": "The cook wears a white hat.",
+"rate": "-20%"
+},
+{
+"id": "w-the-pilot-flies-this",
+"text": "The pilot flies this.",
+"rate": "-20%"
+},
+{
+"id": "w-the-farmer-drives-this",
+"text": "The farmer drives this.",
+"rate": "-20%"
+},
+{
+"id": "w-the-firefighter-rides-in-this",
+"text": "The firefighter rides in this.",
+"rate": "-20%"
+},
+{
+"id": "w-the-painter-needs-this",
+"text": "The painter needs this.",
+"rate": "-20%"
+},
+{
+"id": "w-the-doctor-works-here",
+"text": "The doctor works here.",
+"rate": "-20%"
+},
+{
+"id": "w-the-teacher-works-here",
+"text": "The teacher works here.",
+"rate": "-20%"
+},
+{
+"id": "w-the-astronaut-goes-up-in-this",
+"text": "The astronaut goes up in this.",
+"rate": "-20%"
+},
+{
 "id": "w-i-want-to-be-an-artist",
 "text": "I want to be an artist.",
 "rate": "-20%"
@@ -14789,6 +15179,36 @@
 {
 "id": "w-sandals-go-on-my-feet",
 "text": "Sandals go on my feet.",
+"rate": "-20%"
+},
+{
+"id": "w-he-has-a-hat-and-boots",
+"text": "He has a hat and boots.",
+"rate": "-20%"
+},
+{
+"id": "w-she-has-a-dress-and-a-crown",
+"text": "She has a dress and a crown.",
+"rate": "-20%"
+},
+{
+"id": "w-he-has-pants-and-a-t-shirt",
+"text": "He has pants and a T-shirt.",
+"rate": "-20%"
+},
+{
+"id": "w-she-has-a-coat-and-a-scarf",
+"text": "She has a coat and a scarf.",
+"rate": "-20%"
+},
+{
+"id": "w-he-has-shorts-and-a-cap",
+"text": "He has shorts and a cap.",
+"rate": "-20%"
+},
+{
+"id": "w-she-has-a-swimsuit-and-sunglasses",
+"text": "She has a swimsuit and sunglasses.",
 "rate": "-20%"
 },
 {
@@ -16192,6 +16612,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-grape-juice-comes-from-grapes",
+"text": "Grape juice comes from grapes.",
+"rate": "-20%"
+},
+{
+"id": "w-fries-come-from-a-potato",
+"text": "Fries come from a potato.",
+"rate": "-20%"
+},
+{
+"id": "w-cheese-comes-from-milk",
+"text": "Cheese comes from milk.",
+"rate": "-20%"
+},
+{
+"id": "w-a-sandwich-needs-bread",
+"text": "A sandwich needs bread.",
+"rate": "-20%"
+},
+{
+"id": "w-a-fried-egg-comes-from-an-egg",
+"text": "A fried egg comes from an egg.",
+"rate": "-20%"
+},
+{
+"id": "w-this-soup-has-a-carrot-in-it",
+"text": "This soup has a carrot in it.",
+"rate": "-20%"
+},
+{
 "id": "w-yummy-i-want-pizza",
 "text": "Yummy! I want pizza.",
 "rate": "-20%"
@@ -17572,6 +18022,41 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-see-a-green-triangle",
+"text": "I see a green triangle.",
+"rate": "-20%"
+},
+{
+"id": "w-i-see-a-yellow-square",
+"text": "I see a yellow square.",
+"rate": "-20%"
+},
+{
+"id": "w-i-see-a-blue-oval",
+"text": "I see a blue oval.",
+"rate": "-20%"
+},
+{
+"id": "w-i-see-a-red-rectangle",
+"text": "I see a red rectangle.",
+"rate": "-20%"
+},
+{
+"id": "w-i-see-an-orange-star",
+"text": "I see an orange star.",
+"rate": "-20%"
+},
+{
+"id": "w-i-see-a-purple-circle",
+"text": "I see a purple circle.",
+"rate": "-20%"
+},
+{
+"id": "w-i-see-a-green-heart",
+"text": "I see a green heart.",
+"rate": "-20%"
+},
+{
 "id": "w-make-the-sock-blue",
 "text": "Make the sock blue.",
 "rate": "-20%"
@@ -17928,7 +18413,7 @@
 },
 {
 "id": "w-bye-bye-see-you",
-"text": "Bye, bye! See you!",
+"text": "Bye-bye! See you!",
 "rate": "-20%"
 },
 {
@@ -18944,6 +19429,31 @@
 {
 "id": "w-i-go-to-school-on-a-horse",
 "text": "I go to school on a horse.",
+"rate": "-20%"
+},
+{
+"id": "w-this-is-our-house",
+"text": "This is our house.",
+"rate": "-20%"
+},
+{
+"id": "w-i-like-to-paint",
+"text": "I like to paint.",
+"rate": "-20%"
+},
+{
+"id": "w-i-like-to-sing",
+"text": "I like to sing.",
+"rate": "-20%"
+},
+{
+"id": "w-i-like-to-swim",
+"text": "I like to swim.",
+"rate": "-20%"
+},
+{
+"id": "w-i-love-cookies",
+"text": "I love cookies.",
 "rate": "-20%"
 },
 {
@@ -20244,6 +20754,46 @@
 {
 "id": "w-the-parrot-flies-out-of-the-tree",
 "text": "The parrot flies out of the tree.",
+"rate": "-20%"
+},
+{
+"id": "w-we-can-sing-a-song-together",
+"text": "We can sing a song together.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-go-very-very-fast",
+"text": "I can go very, very fast.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-go-up-the-big-rock",
+"text": "I can go up the big rock.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-play-in-the-water",
+"text": "I can play in the water.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-turn-round-and-round-to-the-music",
+"text": "I can turn round and round to the music.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-go-on-two-wheels",
+"text": "I can go on two wheels.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-make-a-picture",
+"text": "I can make a picture.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-go-boom-boom-boom",
+"text": "I can go boom, boom, boom!",
 "rate": "-20%"
 },
 {
@@ -21593,6 +22143,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-the-sun-shines-on-the-flower",
+"text": "The sun shines on the flower.",
+"rate": "-20%"
+},
+{
+"id": "w-the-rain-falls-on-the-frog",
+"text": "The rain falls on the frog.",
+"rate": "-20%"
+},
+{
+"id": "w-the-snow-falls-on-the-house",
+"text": "The snow falls on the house.",
+"rate": "-20%"
+},
+{
+"id": "w-the-wind-blows-my-hat",
+"text": "The wind blows my hat.",
+"rate": "-20%"
+},
+{
+"id": "w-the-moon-smiles-at-the-owl",
+"text": "The moon smiles at the owl.",
+"rate": "-20%"
+},
+{
+"id": "w-the-rainbow-is-over-the-tree",
+"text": "The rainbow is over the tree.",
+"rate": "-20%"
+},
+{
 "id": "w-first-it-is-sunny",
 "text": "First, it is sunny.",
 "rate": "-20%"
@@ -22898,6 +23478,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-in-the-kitchen",
+"text": "In the kitchen.",
+"rate": "-20%"
+},
+{
+"id": "w-in-the-bathroom",
+"text": "In the bathroom.",
+"rate": "-20%"
+},
+{
+"id": "w-i-eat-cereal-in-the-kitchen",
+"text": "I eat cereal in the kitchen.",
+"rate": "-20%"
+},
+{
+"id": "w-i-brush-my-teeth-in-the-bathroom",
+"text": "I brush my teeth in the bathroom.",
+"rate": "-20%"
+},
+{
+"id": "w-i-drink-milk-in-the-kitchen",
+"text": "I drink milk in the kitchen.",
+"rate": "-20%"
+},
+{
+"id": "w-i-use-soap-in-the-bathroom",
+"text": "I use soap in the bathroom.",
+"rate": "-20%"
+},
+{
+"id": "w-i-eat-bread-in-the-kitchen",
+"text": "I eat bread in the kitchen.",
+"rate": "-20%"
+},
+{
+"id": "w-i-look-in-the-mirror-in-the-bathroom",
+"text": "I look in the mirror in the bathroom.",
+"rate": "-20%"
+},
+{
 "id": "w-its-time-to-brush-your-teeth",
 "text": "It's time to brush your teeth.",
 "rate": "-20%"
@@ -24170,6 +24790,46 @@
 {
 "id": "w-the-pencil-is-next-to-the-bed",
 "text": "The pencil is next to the bed.",
+"rate": "-20%"
+},
+{
+"id": "w-there-are-three-pencils",
+"text": "There are three pencils.",
+"rate": "-20%"
+},
+{
+"id": "w-i-put-the-pen-in-the-box",
+"text": "I put the pen in the box.",
+"rate": "-20%"
+},
+{
+"id": "w-theres-a-book-under-the-chair",
+"text": "There's a book under the chair.",
+"rate": "-20%"
+},
+{
+"id": "w-ive-got-two-rulers",
+"text": "I've got two rulers.",
+"rate": "-20%"
+},
+{
+"id": "w-this-is-a-green-crayon",
+"text": "This is a green crayon.",
+"rate": "-20%"
+},
+{
+"id": "w-we-keep-the-scissors-in-the-box",
+"text": "We keep the scissors in the box.",
+"rate": "-20%"
+},
+{
+"id": "w-there-are-five-books",
+"text": "There are five books.",
+"rate": "-20%"
+},
+{
+"id": "w-my-bag-is-on-the-chair",
+"text": "My bag is on the chair.",
 "rate": "-20%"
 },
 {
@@ -25478,6 +26138,31 @@
 "rate": "-20%"
 },
 {
+"id": "w-the-kite-goes-up-to-the-cloud",
+"text": "The kite goes up to the cloud.",
+"rate": "-20%"
+},
+{
+"id": "w-the-boat-goes-on-the-sea",
+"text": "The boat goes on the sea.",
+"rate": "-20%"
+},
+{
+"id": "w-the-teddy-goes-to-bed",
+"text": "The teddy goes to bed.",
+"rate": "-20%"
+},
+{
+"id": "w-the-doll-goes-to-the-girl",
+"text": "The doll goes to the girl.",
+"rate": "-20%"
+},
+{
+"id": "w-the-robot-goes-to-the-boy",
+"text": "The robot goes to the boy.",
+"rate": "-20%"
+},
+{
 "id": "w-the-ball-is-under-the-desk",
 "text": "The ball is under the desk.",
 "rate": "-20%"
@@ -26173,11 +26858,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-two-legs",
-"text": "Two legs.",
-"rate": "-20%"
-},
-{
 "id": "w-two-arms",
 "text": "Two arms.",
 "rate": "-20%"
@@ -26753,6 +27433,16 @@
 "rate": "-20%"
 },
 {
+"id": "w-point-to-your-ear",
+"text": "Point to your ear.",
+"rate": "-20%"
+},
+{
+"id": "w-bend-your-leg",
+"text": "Bend your leg.",
+"rate": "-20%"
+},
+{
 "id": "w-it-has-got-three-eyes",
 "text": "It has got three eyes.",
 "rate": "-20%"
@@ -27218,11 +27908,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-the-farmer-drives-this",
-"text": "The farmer drives this.",
-"rate": "-20%"
-},
-{
 "id": "w-the-doctor-looks-at-my-arm-ouch",
 "text": "The doctor looks at my arm. Ouch!",
 "rate": "-20%"
@@ -27245,11 +27930,6 @@
 {
 "id": "w-the-cook-makes-soup-in-this",
 "text": "The cook makes soup in this.",
-"rate": "-20%"
-},
-{
-"id": "w-the-pilot-flies-this",
-"text": "The pilot flies this.",
 "rate": "-20%"
 },
 {
@@ -28056,6 +28736,46 @@
 {
 "id": "w-the-police-officer-finds-my-lost-bag",
 "text": "The police officer finds my lost bag.",
+"rate": "-20%"
+},
+{
+"id": "w-help-my-house-is-on-fire",
+"text": "Help! My house is on fire!",
+"rate": "-20%"
+},
+{
+"id": "w-im-ill-my-head-is-hot",
+"text": "I'm ill. My head is hot.",
+"rate": "-20%"
+},
+{
+"id": "w-im-lost-wheres-my-mum",
+"text": "I'm lost. Where's my mum?",
+"rate": "-20%"
+},
+{
+"id": "w-we-want-to-learn-new-words",
+"text": "We want to learn new words.",
+"rate": "-20%"
+},
+{
+"id": "w-im-hungry-can-i-have-some-soup",
+"text": "I'm hungry. Can I have some soup?",
+"rate": "-20%"
+},
+{
+"id": "w-we-want-to-fly-to-grandmas",
+"text": "We want to fly to Grandma's.",
+"rate": "-20%"
+},
+{
+"id": "w-who-gives-us-eggs-and-milk",
+"text": "Who gives us eggs and milk?",
+"rate": "-20%"
+},
+{
+"id": "w-who-can-paint-my-face",
+"text": "Who can paint my face?",
 "rate": "-20%"
 },
 {
@@ -29332,6 +30052,11 @@
 {
 "id": "w-here-comes-the-bus-bye-park",
 "text": "Here comes the bus. Bye, park!",
+"rate": "-20%"
+},
+{
+"id": "w-the-snail-is-on-the-ground",
+"text": "The snail is on the ground.",
 "rate": "-20%"
 },
 {
@@ -30665,6 +31390,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-grandma-opens-the-door",
+"text": "Grandma opens the door.",
+"rate": "-20%"
+},
+{
+"id": "w-grandpa-sits-down",
+"text": "Grandpa sits down.",
+"rate": "-20%"
+},
+{
+"id": "w-the-baby-says-hello",
+"text": "The baby says hello.",
+"rate": "-20%"
+},
+{
+"id": "w-mum-comes-in-with-a-cake",
+"text": "Mum comes in with a cake.",
+"rate": "-20%"
+},
+{
+"id": "w-dad-comes-in-with-the-dog",
+"text": "Dad comes in with the dog.",
+"rate": "-20%"
+},
+{
+"id": "w-my-brother-runs-to-the-dog",
+"text": "My brother runs to the dog.",
+"rate": "-20%"
+},
+{
+"id": "w-my-sister-sings",
+"text": "My sister sings.",
+"rate": "-20%"
+},
+{
+"id": "w-the-cat-runs-away",
+"text": "The cat runs away!",
+"rate": "-20%"
+},
+{
+"id": "w-were-all-here-what-a-big-family",
+"text": "We're all here. What a big family!",
+"rate": "-20%"
+},
+{
 "id": "w-my-grandma-is-very-old",
 "text": "My grandma is very old.",
 "rate": "-20%"
@@ -31749,6 +32519,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-put-on-your-warm-coat",
+"text": "Put on your warm coat.",
+"rate": "-20%"
+},
+{
+"id": "w-these-boots-are-too-small",
+"text": "These boots are too small.",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-try-this-hat",
+"text": "Can I try this hat?",
+"rate": "-20%"
+},
+{
+"id": "w-her-dress-is-long-and-blue",
+"text": "Her dress is long and blue.",
+"rate": "-20%"
+},
+{
+"id": "w-i-never-wear-a-tie",
+"text": "I never wear a tie.",
+"rate": "-20%"
+},
+{
+"id": "w-whose-glasses-are-these",
+"text": "Whose glasses are these?",
+"rate": "-20%"
+},
+{
 "id": "w-she-is-wearing-a-dress",
 "text": "She is wearing a dress.",
 "rate": "-20%"
@@ -32139,11 +32939,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-in-the-bathroom",
-"text": "In the bathroom.",
-"rate": "-20%"
-},
-{
 "id": "w-in-the-living-room",
 "text": "In the living room.",
 "rate": "-20%"
@@ -32449,11 +33244,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-in-the-kitchen",
-"text": "In the kitchen.",
-"rate": "-20%"
-},
-{
 "id": "w-the-bowl-is-in-the-kitchen",
 "text": "The bowl is in the kitchen.",
 "rate": "-20%"
@@ -32736,6 +33526,46 @@
 {
 "id": "w-grandma-is-cooking-in-the-kitchen",
 "text": "Grandma is cooking in the kitchen.",
+"rate": "-20%"
+},
+{
+"id": "w-lake",
+"text": "lake",
+"rate": "-20%"
+},
+{
+"id": "w-chin",
+"text": "chin",
+"rate": "-20%"
+},
+{
+"id": "w-shop",
+"text": "shop",
+"rate": "-20%"
+},
+{
+"id": "w-shoulder",
+"text": "shoulder",
+"rate": "-20%"
+},
+{
+"id": "w-clown",
+"text": "clown",
+"rate": "-20%"
+},
+{
+"id": "w-dish",
+"text": "dish",
+"rate": "-20%"
+},
+{
+"id": "w-pyjamas",
+"text": "pyjamas",
+"rate": "-20%"
+},
+{
+"id": "w-potato",
+"text": "potato",
 "rate": "-20%"
 },
 {
@@ -33694,6 +34524,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-am-having-a-burger-and-some-fries",
+"text": "I am having a burger and some fries.",
+"rate": "-20%"
+},
+{
+"id": "w-can-i-have-three-eggs-please",
+"text": "Can I have three eggs, please?",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-fruit-and-monkeys-love-it",
+"text": "It is a fruit, and monkeys love it.",
+"rate": "-20%"
+},
+{
+"id": "w-the-mouse-has-found-some-cheese",
+"text": "The mouse has found some cheese.",
+"rate": "-20%"
+},
+{
+"id": "w-we-have-only-got-one-doughnut",
+"text": "We have only got one doughnut.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-very-cold-and-it-is-not-a-drink",
+"text": "It is very cold, and it is not a drink.",
+"rate": "-20%"
+},
+{
+"id": "w-i-like-bread-but-not-with-cheese",
+"text": "I like bread, but not with cheese.",
+"rate": "-20%"
+},
+{
+"id": "w-the-apple-is-in-the-box",
+"text": "The apple is in the box.",
+"rate": "-20%"
+},
+{
 "id": "w-egg-box",
 "text": "egg box",
 "rate": "-20%"
@@ -34454,11 +35324,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-potato",
-"text": "potato",
-"rate": "-20%"
-},
-{
 "id": "w-foxes",
 "text": "foxes",
 "rate": "-20%"
@@ -34901,6 +35766,46 @@
 {
 "id": "w-lets-share-this-pizza",
 "text": "Let's share this pizza!",
+"rate": "-20%"
+},
+{
+"id": "w-my-friend-bill-is-reading",
+"text": "My friend Bill is reading.",
+"rate": "-20%"
+},
+{
+"id": "w-two-girls-are-friends",
+"text": "Two girls are friends.",
+"rate": "-20%"
+},
+{
+"id": "w-he-is-giving-me-a-present",
+"text": "He is giving me a present.",
+"rate": "-20%"
+},
+{
+"id": "w-kim-is-riding-a-horse",
+"text": "Kim is riding a horse.",
+"rate": "-20%"
+},
+{
+"id": "w-we-are-playing-football",
+"text": "We are playing football.",
+"rate": "-20%"
+},
+{
+"id": "w-alex-is-sad-today",
+"text": "Alex is sad today.",
+"rate": "-20%"
+},
+{
+"id": "w-lucy-is-singing-for-us",
+"text": "Lucy is singing for us.",
+"rate": "-20%"
+},
+{
+"id": "w-we-are-eating-pizza-at-the-party",
+"text": "We are eating pizza at the party.",
 "rate": "-20%"
 },
 {
@@ -36023,6 +36928,36 @@
 {
 "id": "w-turtle",
 "text": "turtle",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-bigger-than-a-bus-and-it-lives-in-the-sea",
+"text": "It is bigger than a bus, and it lives in the sea.",
+"rate": "-20%"
+},
+{
+"id": "w-it-eats-the-leaves-at-the-top-of-the-tree",
+"text": "It eats the leaves at the top of the tree.",
+"rate": "-20%"
+},
+{
+"id": "w-it-has-got-a-long-nose-and-big-ears",
+"text": "It has got a long nose and big ears.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-black-and-white-and-it-runs-like-a-horse",
+"text": "It is black and white, and it runs like a horse.",
+"rate": "-20%"
+},
+{
+"id": "w-it-has-got-no-arms-and-no-legs",
+"text": "It has got no arms and no legs.",
+"rate": "-20%"
+},
+{
+"id": "w-it-has-got-lots-of-hair-round-its-face",
+"text": "It has got lots of hair round its face.",
 "rate": "-20%"
 },
 {
@@ -37798,11 +38733,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-clown",
-"text": "clown",
-"rate": "-20%"
-},
-{
 "id": "w-i-put-my-guitar-on-the-bed",
 "text": "I put my guitar on the bed.",
 "rate": "-20%"
@@ -37983,11 +38913,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-there-are-five-books",
-"text": "There are five books.",
-"rate": "-20%"
-},
-{
 "id": "w-i-can-sleep-in-this",
 "text": "I can sleep in this.",
 "rate": "-20%"
@@ -38035,6 +38960,41 @@
 {
 "id": "w-her-desk-is-by-the-window",
 "text": "Her desk is by the window.",
+"rate": "-20%"
+},
+{
+"id": "w-the-robot-is-on-my-desk",
+"text": "The robot is on my desk.",
+"rate": "-20%"
+},
+{
+"id": "w-i-read-in-bed-with-this-on",
+"text": "I read in bed with this on.",
+"rate": "-20%"
+},
+{
+"id": "w-the-dog-is-sleeping-next-to-my-bed",
+"text": "The dog is sleeping next to my bed.",
+"rate": "-20%"
+},
+{
+"id": "w-my-robot-is-in-the-box",
+"text": "My robot is in the box.",
+"rate": "-20%"
+},
+{
+"id": "w-i-have-got-four-books",
+"text": "I have got four books.",
+"rate": "-20%"
+},
+{
+"id": "w-i-look-in-this-and-brush-my-hair",
+"text": "I look in this and brush my hair.",
+"rate": "-20%"
+},
+{
+"id": "w-i-hear-this-and-i-get-up",
+"text": "I hear this and I get up.",
 "rate": "-20%"
 },
 {
@@ -38999,11 +39959,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-shop",
-"text": "shop",
-"rate": "-20%"
-},
-{
 "id": "w-ship",
 "text": "ship",
 "rate": "-20%"
@@ -39121,6 +40076,56 @@
 {
 "id": "w-it-works-all-summer-to-make-something-sweet",
 "text": "It works all summer to make something sweet.",
+"rate": "-20%"
+},
+{
+"id": "w-it-gives-us-food",
+"text": "It gives us food.",
+"rate": "-20%"
+},
+{
+"id": "w-it-plays-with-us",
+"text": "It plays with us.",
+"rate": "-20%"
+},
+{
+"id": "w-the-cow-gives-us-milk",
+"text": "The cow gives us milk.",
+"rate": "-20%"
+},
+{
+"id": "w-the-dog-runs-after-the-ball",
+"text": "The dog runs after the ball.",
+"rate": "-20%"
+},
+{
+"id": "w-the-chicken-gives-us-eggs",
+"text": "The chicken gives us eggs.",
+"rate": "-20%"
+},
+{
+"id": "w-the-cat-plays-with-me",
+"text": "The cat plays with me.",
+"rate": "-20%"
+},
+{
+"id": "w-the-bee-gives-us-honey",
+"text": "The bee gives us honey.",
+"rate": "-20%"
+},
+{
+"id": "w-the-mouse-plays-in-the-box",
+"text": "The mouse plays in the box.",
+"rate": "-20%"
+},
+{
+"id": "w-the-goat-gives-us-milk-too",
+"text": "The goat gives us milk, too.",
+"rate": "-20%"
+},
+{
+"id": "w-the-rabbit-jumps-with-me",
+"text": "The rabbit jumps with me.",
 "rate": "-20%"
 },
 {
@@ -40211,6 +41216,36 @@
 {
 "id": "w-this-animal-can-sit-in-your-hand",
 "text": "This animal can sit in your hand.",
+"rate": "-20%"
+},
+{
+"id": "w-the-sea-is-very-blue-today",
+"text": "The sea is very blue today.",
+"rate": "-20%"
+},
+{
+"id": "w-this-shell-is-from-the-beach",
+"text": "This shell is from the beach.",
+"rate": "-20%"
+},
+{
+"id": "w-can-we-go-in-the-boat",
+"text": "Can we go in the boat?",
+"rate": "-20%"
+},
+{
+"id": "w-the-crab-is-under-the-sand",
+"text": "The crab is under the sand.",
+"rate": "-20%"
+},
+{
+"id": "w-she-is-wearing-a-big-sun-hat",
+"text": "She is wearing a big sun hat.",
+"rate": "-20%"
+},
+{
+"id": "w-look-at-that-funny-octopus",
+"text": "Look at that funny octopus!",
 "rate": "-20%"
 },
 {
