@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Trang sách của từng unit, ghi vào dòng tên unit trong lesson plan (lpweb.py). Số trang đọc từ file sách thật trên Drive: mục lục và từng trang Student Book, Workbook; trang tổng quan từng unit trong Teacher Book; danh sách file trong TESTS.rar. Đối chiếu 27/12/2026. SB = Student Book, WB = Workbook, TB = Teacher Book. Grammar, Vocabulary list là trang ở cuối Student Book.",
+ "_ghi_chu": "Trang sách của từng unit, ghi vào dòng tên unit trong lesson plan (lpweb.py). Số trang đọc từ file sách thật trên Drive: mục lục và từng trang Student Book, Workbook; trang tổng quan từng unit trong Teacher Book; danh sách file trong TESTS.rar. Đối chiếu 27/12/2026. SB = Student Book, WB = Workbook, TB = Teacher Book. Grammar, Vocabulary list là trang ở cuối Student Book. Pre Starters, Starters: khoá mỗi cấp học 3 unit của American Family and Friends 1; khoá \"1\",\"2\",\"3\" là thứ tự unit trong khoá, số unit của sách ghi ở đầu dòng.",
  "movers-a": {
   "book": "Prepare A1 Level 1 (Second Edition) · Unit 1–8",
   "units": {
@@ -59,6 +59,46 @@
    "14": "SB P84–87 · Grammar P151 · Vocabulary list P133 · WB P60–63 · TB P164–171 · Test: Unit 14",
    "15": "SB P90–93 · Grammar P152 · Vocabulary list P134 · WB P64–67 · TB P176–183 · Test: Unit 15",
    "16": "SB P94–97 · Grammar P153 · Vocabulary list P134 · WB P68–71 · TB P184–191 · Test: Unit 16"
+  }
+ },
+ "pre-starters-a": {
+  "book": "American Family and Friends 1 (2nd Edition) · Unit 1–3",
+  "units": {
+   "1": "Unit 1: SB P8–13 · WB P8–13 · Fluency Time! 1: SB, WB P14–15 · Picture dictionary: WB P128 · TB P32–39",
+   "2": "Unit 2: SB P16–21 · WB P16–21 · Math Time!: SB, WB P22–23 · Picture dictionary: WB P129 · TB P40–47",
+   "3": "Unit 3: SB P24–29 · WB P24–29 · Review 1: SB, WB P30–31 · Picture dictionary: WB P129 · TB P48–55"
+  }
+ },
+ "pre-starters-b": {
+  "book": "American Family and Friends 1 (2nd Edition) · Unit 4–6",
+  "units": {
+   "1": "Unit 4: SB P32–37 · WB P32–37 · Fluency Time! 2: SB, WB P38–39 · Picture dictionary: WB P130 · TB P56–63",
+   "2": "Unit 5: SB P40–45 · WB P40–45 · Art Time!: SB, WB P46–47 · Picture dictionary: WB P130 · TB P64–71",
+   "3": "Unit 6: SB P48–53 · WB P48–53 · Review 2: SB, WB P54–55 · Picture dictionary: WB P131 · TB P72–79"
+  }
+ },
+ "starters-a": {
+  "book": "American Family and Friends 1 (2nd Edition) · Unit 7–9",
+  "units": {
+   "1": "Unit 7: SB P56–61 · WB P56–61 · Fluency Time! 3: SB, WB P62–63 · Picture dictionary: WB P131 · TB P80–87",
+   "2": "Unit 8: SB P64–69 · WB P64–69 · Social Studies Time!: SB, WB P70–71 · Picture dictionary: WB P132 · TB P88–95",
+   "3": "Unit 9: SB P72–77 · WB P72–77 · Review 3: SB, WB P78–79 · Picture dictionary: WB P132 · TB P96–103"
+  }
+ },
+ "starters-b": {
+  "book": "American Family and Friends 1 (2nd Edition) · Unit 10–12",
+  "units": {
+   "1": "Unit 10: SB P80–85 · WB P80–85 · Fluency Time! 4: SB, WB P86–87 · Picture dictionary: WB P133 · TB P104–111",
+   "2": "Unit 11: SB P88–93 · WB P88–93 · Science Time!: SB, WB P94–95 · Picture dictionary: WB P133 · TB P112–119",
+   "3": "Unit 12: SB P96–101 · WB P96–101 · Review 4: SB, WB P102–103 · Picture dictionary: WB P134 · TB P120–127"
+  }
+ },
+ "starters-c": {
+  "book": "American Family and Friends 1 (2nd Edition) · Unit 13–15",
+  "units": {
+   "1": "Unit 13: SB P104–109 · WB P104–109 · Fluency Time! 5: SB, WB P110–111 · Picture dictionary: WB P134 · TB P128–135",
+   "2": "Unit 14: SB P112–117 · WB P112–117 · Geography Time!: SB, WB P118–119 · Picture dictionary: WB P135 · TB P136–143",
+   "3": "Unit 15: SB P120–125 · WB P120–125 · Review 5: SB, WB P126–127 · Picture dictionary: WB P135 · TB P144–151"
   }
  }
 }
