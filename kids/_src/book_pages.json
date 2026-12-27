@@ -1,0 +1,38 @@
+{
+ "_ghi_chu": "Trang sách của từng unit, ghi vào dòng tên unit trong lesson plan (lpweb.py). Số trang đọc từ file sách thật trên Drive: mục lục và từng trang Student Book, Workbook; trang tổng quan từng unit trong Teacher Book; danh sách file trong TESTS.rar. Đối chiếu 27/12/2026. SB = Student Book, WB = Workbook, TB = Teacher Book. Grammar, Vocabulary list là trang ở cuối Student Book.",
+ "movers-a": {
+  "book": "Prepare A1 Level 1 (Second Edition) · Unit 1–8",
+  "units": {
+   "1": "SB P14–17 · Grammar P137 · Vocabulary list P126 · WB P8–11 · TB P22–29 · Test: Unit 1",
+   "2": "SB P18–21 · Grammar P138 · Vocabulary list P126 · WB P12–15 · TB P30–37 · Test: Unit 2",
+   "3": "SB P24–27 · Grammar P139 · Vocabulary list P127 · WB P16–19 · TB P42–49 · Test: Unit 3",
+   "4": "SB P28–31 · Grammar P140 · Vocabulary list P127 · WB P20–23 · TB P50–57 · Test: Unit 4",
+   "5": "SB P36–39 · Grammar P141–142 · Vocabulary list P128 · WB P24–27 · TB P66–73 · Test: Unit 5",
+   "6": "SB P40–43 · Grammar P143 · Vocabulary list P128 · WB P28–31 · TB P74–81 · Test: Unit 6",
+   "7": "SB P46–49 · Grammar P144 · Vocabulary list P129 · WB P32–35 · TB P86–93 · Test: Unit 7",
+   "8": "SB P50–53 · Grammar P145 · Vocabulary list P129 · WB P36–39 · TB P94–101 · Test: Unit 8"
+  }
+ },
+ "movers-b": {
+  "book": "Prepare A1 Level 1 (Second Edition) · Unit 9–16",
+  "units": {
+   "9": "SB P58–61 · Grammar P146 · Vocabulary list P130 · WB P40–43 · TB P110–117 · Test: Unit 9",
+   "10": "SB P62–65 · Grammar P147 · Vocabulary list P130 · WB P44–47 · TB P118–125 · Test: Unit 10",
+   "11": "SB P68–71 · Grammar P148 · Vocabulary list P131 · WB P48–51 · TB P130–137 · Test: Unit 11",
+   "12": "SB P72–75 · Grammar P149 · Vocabulary list P131 · WB P52–55 · TB P138–145 · Test: Unit 12",
+   "13": "SB P80–83 · Grammar P150 · Vocabulary list P132 · WB P56–59 · TB P154–161 · Test: Unit 13",
+   "14": "SB P84–87 · Grammar P151 · Vocabulary list P132 · WB P60–63 · TB P162–169 · Test: Unit 14",
+   "15": "SB P90–93 · Grammar P152 · Vocabulary list P133 · WB P64–67 · TB P174–181 · Test: Unit 15",
+   "16": "SB P94–97 · Grammar P153 · Vocabulary list P133 · WB P68–71 · TB P182–189 · Test: Unit 16"
+  }
+ },
+ "movers-c": {
+  "book": "Prepare A1 Level 1 (Second Edition) · Unit 17–20",
+  "units": {
+   "17": "SB P102–105 · Grammar P154 · Vocabulary list P134 · WB P72–75 · TB P198–205 · Test: Unit 17",
+   "18": "SB P106–109 · Grammar P155 · Vocabulary list P134 · WB P76–79 · TB P206–213 · Test: Unit 18",
+   "19": "SB P112–115 · Grammar P156 · Vocabulary list P135 · WB P80–83 · TB P218–225 · Test: Unit 19",
+   "20": "SB P116–119 · Grammar P157 · Vocabulary list P135 · WB P84–87 · TB P226–233 · Test: Unit 20"
+  }
+ }
+}
