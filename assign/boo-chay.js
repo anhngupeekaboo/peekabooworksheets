@@ -7,8 +7,9 @@
   var NOI = document.currentScript.src.replace(/[^\/]*$/, '');
   if (window.PKChay || !window.PKMon) return; window.PKChay = 1;
   /* 🎁 quà của con, 💡 Boo mách cách lấy thêm điểm, 💬 Boo nói và thách đố: nạp cùng chỗ với Boo */
-  ['qua.js?v=2', 'boo-mach.js?v=2', 'boo-noi.js?v=3'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
+  ['qua.js?v=2', 'boo-mach.js?v=3', 'boo-noi.js?v=3'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
   var giam = matchMedia('(prefers-reduced-motion:reduce)'), CO = 58, hop = null, chay = [], cho = 0, buoc = 0, lan = 0, noiLuc = 0, cau = Math.floor(Math.random() * 8), daNgu = 0, bai = window.PKBAI, lam = 0;
+  var DOI = ["I'm so hungry!", 'doi'];   /* 3 ngày chưa làm bài cô giao (PKMon.doi): Boo xanh mặt, áo rách, ôm bụng; bong bóng có nút tới bài còn thiếu */
   var CAU = [['Hello!', 'hello'], ['Hee hee hee!', 'hihi'], ['I love you!', 'love'], ["Let's play!", 'play'], ["You're so smart!", 'smart'], ['High five!', 'five'], ['Give me a hug!', 'hug'], ['I love English!', 'english']];
   var st = document.createElement('style');
   st.textContent = '.bc{position:fixed;inset:0;z-index:2147480000;pointer-events:none;overflow:hidden}.bc-c{position:absolute;left:0;top:0;width:' + CO + 'px;height:' + CO + 'px}.bc-c>div{width:100%;height:100%;transform-origin:50% 100%;animation:bc-lon .42s ease-in-out infinite}.bc-c .mb-b{width:100%;height:100%;filter:drop-shadow(0 2px 2px #1F2D6E40)}.bc.nghi .bc-c>div{animation:bc-tho 1.6s ease-in-out infinite}.bc.ngu .bc-c>div{animation-duration:3.4s}' +
@@ -21,7 +22,7 @@
   function rong() { return document.documentElement.clientWidth; }
   function dung(toi, ngu) {
     hop = document.createElement('div'); hop.className = 'bc' + (ngu ? ' nghi ngu' : ''); hop.setAttribute('aria-hidden', 'true');
-    PKMon.chia(PKMon.tong(PKMon.be()), toi).reverse().forEach(function (n) { var x = document.createElement('div'), y = document.createElement('div'); x.className = 'bc-c'; y.append(PKMon.boo(Math.min(n, PKMon.DAY - 1), 1, ngu)); x.append(y); hop.append(x); }); document.body.append(hop);
+    PKMon.chia(PKMon.tong(PKMon.be()), toi).reverse().forEach(function (n) { var x = document.createElement('div'), y = document.createElement('div'); x.className = 'bc-c'; y.append(PKMon.boo(Math.min(n, PKMon.DAY - 1), 1, ngu || PKMon.doi() && 'd')); x.append(y); hop.append(x); }); document.body.append(hop);
   }
   /* xếp hàng ở góc dưới phải, phía trên các nút */
   function xep() { [].forEach.call(hop.children, function (x, j) { x.style.transform = 'translate(' + (rong() - CO - 4 - j * (CO + 2)) + 'px,' + (innerHeight - CO - 72) + 'px)'; }); }
@@ -54,7 +55,7 @@
     if (!duoc() || !hop) return nghiCho();
     hop.classList.add('nghi'); var an = 0; try { an = +localStorage.getItem('pk-mon-an') || 0; } catch (e) {}
     /* có tiếng: cách nhau ít nhất 3 phút, để không ồn */
-    var t = Date.now() - noiLuc > 18e4; if (t) noiLuc = Date.now(); noi(hop.children[0], Date.now() - an < 6e5 ? ['Yummy!', 'yummy'] : ["I'm hungry!", 'hungry'], t); var x0 = hop.children[0]; setTimeout(function () { mach(x0); }, 3500); buoc = setTimeout(bai ? tron : vong, bai ? 5000 : 25000);
+    var t = Date.now() - noiLuc > 18e4; if (t) noiLuc = Date.now(); noi(hop.children[0], PKMon.doi() ? DOI : Date.now() - an < 6e5 ? ['Yummy!', 'yummy'] : ["I'm hungry!", 'hungry'], t); var x0 = hop.children[0]; setTimeout(function () { mach(x0); }, 3500); buoc = setTimeout(bai ? tron : vong, bai ? 5000 : 25000);
   }
   function ngu() { dung(3, 1); xep(); noi(hop.children[0], daNgu ? ['Zzz…'] : ['Good night!', 'night'], !daNgu); daNgu = 1; buoc = setTimeout(bai ? tron : vong, bai ? 9000 : 60000); }
   function tron() { lam = 1; clearTimeout(buoc); xoa(); }
@@ -65,7 +66,7 @@
   document.addEventListener('click', function (e) {
     if (!hop || e.target.closest('a,button,input,select,textarea,label,summary,[role=button]')) return;
     var x = trung(e); if (!x) return;
-    noi(x, khuya() ? ['Good night!', 'night'] : CAU[cau++ % CAU.length], 2);
+    noi(x, khuya() ? ['Good night!', 'night'] : PKMon.doi() ? DOI : CAU[cau++ % CAU.length], 2);
     x.firstChild.animate([{ transform: 'none' }, { transform: 'translateY(-20px) scale(1.08)' }, { transform: 'scale(1.1,.88)' }, { transform: 'none' }], { duration: 560, iterations: 2, easing: 'ease-out' });
     setTimeout(function () { mach(x); }, 1500);   /* nói tiếng Anh xong thì mách một câu tiếng Việt */
   });
