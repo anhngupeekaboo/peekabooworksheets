@@ -159,6 +159,25 @@ def split_def(o):
     return o, ''
 
 
+def nghia(items, key):
+    """Sửa nghĩa theo nghia.json: {"cấp/Day": {từ gốc: [từ, nghĩa tiếng Anh, nghĩa Việt] hoặc null (bỏ thẻ)}}.
+    Nghĩa dạng "tiếng Anh — tiếng Việt" thì chuyển phần tiếng Việt sang mặt sau thẻ."""
+    fix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nghia.json'))).get(key)
+    if fix is None: return items
+    out = []
+    for it in items:
+        if it['word'] in fix:
+            if fix[it['word']] is None: continue
+            it['word'], it['def'], it['vi'] = fix[it['word']]
+        else:
+            for t in (it['def'], it['vi']):
+                if ' — ' in t:
+                    it['def'], it['vi'] = [x.strip() for x in t.split(' — ', 1)]
+                    break
+        out.append(it)
+    return out
+
+
 def load_text(spec, d):
     """Cấp Movers/Flyers: Wordwall toàn chữ → từ vựng {word, def, vi, src} + câu trắc nghiệm gốc."""
     vocab, order, mcq = {}, [], []
@@ -200,6 +219,7 @@ def load_text(spec, d):
     rnd = random.Random(spec['slug'] + d['day'])
     if len(items) > 20: items = sorted(rnd.sample(items, 20), key=items.index)
     if len(mcq) > 20: mcq = sorted(rnd.sample(mcq, 20), key=mcq.index)
+    items = nghia(items, f"{spec['slug']}/{d['day']}")
     for it in items:
         it['sub'] = it['def'] or it['vi']
     return items, mcq

@@ -47,7 +47,9 @@ async def tts(items):
 def main():
     texts, missing = {}, {}
     for f in sorted(glob.glob(ROOT + '/kids/*/day*/bai-*/index.html') + glob.glob(ROOT + '/superkids/*/day*/bai-*/index.html')):
-        c = json.loads(re.search(r'window\.SK\s*=\s*(\{.*?\});?\s*</script>', open(f).read(), re.S)[1])
+        m = re.search(r'window\.SK\s*=\s*(\{.*?\});?\s*</script>', open(f).read(), re.S)
+        if not m: continue  # trang dùng khung khác, không có thẻ SK
+        c = json.loads(m[1])
         if c.get('type') != 'flash': continue
         for x in c['cards']:
             k, v = meaning(x)
