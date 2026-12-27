@@ -235,6 +235,41 @@
 "rate": "-20%"
 },
 {
+"id": "w-two-apples",
+"text": "Two apples.",
+"rate": "-20%"
+},
+{
+"id": "w-five-balls",
+"text": "Five balls.",
+"rate": "-20%"
+},
+{
+"id": "w-five-fish",
+"text": "Five fish.",
+"rate": "-20%"
+},
+{
+"id": "w-two-flowers",
+"text": "Two flowers.",
+"rate": "-20%"
+},
+{
+"id": "w-two-hats",
+"text": "Two hats.",
+"rate": "-20%"
+},
+{
+"id": "w-two-frogs",
+"text": "Two frogs.",
+"rate": "-20%"
+},
+{
+"id": "w-five-leaves",
+"text": "Five leaves.",
+"rate": "-20%"
+},
+{
 "id": "w-red",
 "text": "red",
 "rate": "-20%"
@@ -520,6 +555,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-a-green-frog",
+"text": "A green frog.",
+"rate": "-20%"
+},
+{
+"id": "w-an-orange-carrot",
+"text": "An orange carrot.",
+"rate": "-20%"
+},
+{
+"id": "w-a-red-tomato",
+"text": "A red tomato.",
+"rate": "-20%"
+},
+{
+"id": "w-a-pink-pig",
+"text": "A pink pig.",
+"rate": "-20%"
+},
+{
+"id": "w-a-yellow-chick",
+"text": "A yellow chick.",
+"rate": "-20%"
+},
+{
+"id": "w-a-blue-whale",
+"text": "A blue whale.",
+"rate": "-20%"
+},
+{
+"id": "w-purple-grapes",
+"text": "Purple grapes.",
+"rate": "-20%"
+},
+{
+"id": "w-a-brown-bear",
+"text": "A brown bear.",
+"rate": "-20%"
+},
+{
+"id": "w-a-white-rabbit",
+"text": "A white rabbit.",
+"rate": "-20%"
+},
+{
 "id": "w-apple",
 "text": "apple",
 "rate": "-20%"
@@ -581,7 +661,7 @@
 },
 {
 "id": "w-pizza",
-"text": "Pizza.",
+"text": "pizza",
 "rate": "-20%"
 },
 {
@@ -632,6 +712,36 @@
 {
 "id": "w-zebra",
 "text": "zebra",
+"rate": "-20%"
+},
+{
+"id": "w-ball-and-banana",
+"text": "Ball and banana.",
+"rate": "-20%"
+},
+{
+"id": "w-cat-and-cake",
+"text": "Cat and cake.",
+"rate": "-20%"
+},
+{
+"id": "w-fish-and-frog",
+"text": "Fish and frog.",
+"rate": "-20%"
+},
+{
+"id": "w-lion-and-lemon",
+"text": "Lion and lemon.",
+"rate": "-20%"
+},
+{
+"id": "w-monkey-and-moon",
+"text": "Monkey and moon.",
+"rate": "-20%"
+},
+{
+"id": "w-star-and-snake",
+"text": "Star and snake.",
 "rate": "-20%"
 },
 {
@@ -862,6 +972,51 @@
 {
 "id": "w-look-he-is-climbing-up",
 "text": "Look! He is climbing up.",
+"rate": "-20%"
+},
+{
+"id": "w-first-walk",
+"text": "First, walk.",
+"rate": "-20%"
+},
+{
+"id": "w-then-run",
+"text": "Then run!",
+"rate": "-20%"
+},
+{
+"id": "w-now-sleep",
+"text": "Now sleep.",
+"rate": "-20%"
+},
+{
+"id": "w-first-dance",
+"text": "First, dance.",
+"rate": "-20%"
+},
+{
+"id": "w-then-sing",
+"text": "Then sing.",
+"rate": "-20%"
+},
+{
+"id": "w-now-clap-your-hands",
+"text": "Now clap your hands.",
+"rate": "-20%"
+},
+{
+"id": "w-first-climb",
+"text": "First, climb.",
+"rate": "-20%"
+},
+{
+"id": "w-then-swim",
+"text": "Then swim.",
+"rate": "-20%"
+},
+{
+"id": "w-now-ride-a-bike",
+"text": "Now ride a bike.",
 "rate": "-20%"
 },
 {
@@ -1145,6 +1300,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-put-it-in-the-bag",
+"text": "Put it in the bag.",
+"rate": "-20%"
+},
+{
+"id": "w-leave-it-at-home",
+"text": "Leave it at home.",
+"rate": "-20%"
+},
+{
+"id": "w-a-bed",
+"text": "A bed.",
+"rate": "-20%"
+},
+{
+"id": "w-a-notebook",
+"text": "A notebook.",
+"rate": "-20%"
+},
+{
+"id": "w-a-tv",
+"text": "A TV.",
+"rate": "-20%"
+},
+{
+"id": "w-a-ruler",
+"text": "A ruler.",
+"rate": "-20%"
+},
+{
+"id": "w-a-sofa",
+"text": "A sofa.",
+"rate": "-20%"
+},
+{
+"id": "w-a-crayon",
+"text": "A crayon.",
+"rate": "-20%"
+},
+{
+"id": "w-a-bathtub",
+"text": "A bathtub.",
+"rate": "-20%"
+},
+{
 "id": "w-car",
 "text": "car",
 "rate": "-20%"
@@ -1375,6 +1575,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-it-can-fly-up-up-up",
+"text": "It can fly up, up, up!",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-kick-it",
+"text": "I can kick it.",
+"rate": "-20%"
+},
+{
+"id": "w-choo-choo-what-is-it",
+"text": "Choo choo! What is it?",
+"rate": "-20%"
+},
+{
+"id": "w-beep-beep-what-is-it",
+"text": "Beep beep! What is it?",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-soft-i-hug-it",
+"text": "It is soft. I hug it.",
+"rate": "-20%"
+},
+{
+"id": "w-it-can-go-pop",
+"text": "It can go pop!",
+"rate": "-20%"
+},
+{
+"id": "w-it-says-roar",
+"text": "It says roar!",
+"rate": "-20%"
+},
+{
+"id": "w-it-has-two-wheels",
+"text": "It has two wheels.",
+"rate": "-20%"
+},
+{
 "id": "w-this-is-my-mom",
 "text": "This is my mom.",
 "rate": "-20%"
@@ -1587,6 +1827,36 @@
 {
 "id": "w-my-grandpa-is-reading-the-news",
 "text": "My grandpa is reading the news.",
+"rate": "-20%"
+},
+{
+"id": "w-grandma-loves-her-cat",
+"text": "Grandma loves her cat.",
+"rate": "-20%"
+},
+{
+"id": "w-grandpa-loves-his-hat",
+"text": "Grandpa loves his hat.",
+"rate": "-20%"
+},
+{
+"id": "w-the-baby-loves-milk",
+"text": "The baby loves milk.",
+"rate": "-20%"
+},
+{
+"id": "w-mommy-loves-flowers",
+"text": "Mommy loves flowers.",
+"rate": "-20%"
+},
+{
+"id": "w-daddy-loves-his-car",
+"text": "Daddy loves his car.",
+"rate": "-20%"
+},
+{
+"id": "w-my-sister-loves-books",
+"text": "My sister loves books.",
 "rate": "-20%"
 },
 {
@@ -1825,6 +2095,56 @@
 "rate": "-20%"
 },
 {
+"id": "w-happy",
+"text": "happy",
+"rate": "-20%"
+},
+{
+"id": "w-sad",
+"text": "sad",
+"rate": "-20%"
+},
+{
+"id": "w-ha-ha-ha",
+"text": "Ha ha ha!",
+"rate": "-20%"
+},
+{
+"id": "w-boo-hoo",
+"text": "Boo hoo!",
+"rate": "-20%"
+},
+{
+"id": "w-hooray",
+"text": "Hooray!",
+"rate": "-20%"
+},
+{
+"id": "w-oh-no-my-toy",
+"text": "Oh no, my toy!",
+"rate": "-20%"
+},
+{
+"id": "w-i-love-you",
+"text": "I love you!",
+"rate": "-20%"
+},
+{
+"id": "w-look-a-present",
+"text": "Look, a present!",
+"rate": "-20%"
+},
+{
+"id": "w-i-miss-my-mom",
+"text": "I miss my mom.",
+"rate": "-20%"
+},
+{
+"id": "w-i-lost-my-ball",
+"text": "I lost my ball.",
+"rate": "-20%"
+},
+{
 "id": "w-in-the-water",
 "text": "In the water.",
 "rate": "-20%"
@@ -2047,6 +2367,46 @@
 {
 "id": "w-a-happy-dolphin",
 "text": "A happy dolphin.",
+"rate": "-20%"
+},
+{
+"id": "w-meow-meow",
+"text": "Meow! Meow!",
+"rate": "-20%"
+},
+{
+"id": "w-woof-woof",
+"text": "Woof! Woof!",
+"rate": "-20%"
+},
+{
+"id": "w-moo-moo",
+"text": "Moo! Moo!",
+"rate": "-20%"
+},
+{
+"id": "w-quack-quack",
+"text": "Quack! Quack!",
+"rate": "-20%"
+},
+{
+"id": "w-oink-oink",
+"text": "Oink! Oink!",
+"rate": "-20%"
+},
+{
+"id": "w-baa-baa",
+"text": "Baa! Baa!",
+"rate": "-20%"
+},
+{
+"id": "w-buzz-buzz",
+"text": "Buzz! Buzz!",
+"rate": "-20%"
+},
+{
+"id": "w-ribbit-ribbit",
+"text": "Ribbit! Ribbit!",
 "rate": "-20%"
 },
 {
@@ -2301,6 +2661,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-a-cook-needs-an-egg",
+"text": "A cook needs an egg.",
+"rate": "-20%"
+},
+{
+"id": "w-a-builder-needs-a-hammer",
+"text": "A builder needs a hammer.",
+"rate": "-20%"
+},
+{
+"id": "w-a-teacher-needs-a-book",
+"text": "A teacher needs a book.",
+"rate": "-20%"
+},
+{
+"id": "w-an-artist-needs-paint",
+"text": "An artist needs paint.",
+"rate": "-20%"
+},
+{
+"id": "w-a-farmer-needs-a-tractor",
+"text": "A farmer needs a tractor.",
+"rate": "-20%"
+},
+{
+"id": "w-a-pilot-needs-a-plane",
+"text": "A pilot needs a plane.",
+"rate": "-20%"
+},
+{
 "id": "w-the-hat-is-yellow",
 "text": "The hat is yellow.",
 "rate": "-20%"
@@ -2533,6 +2923,26 @@
 {
 "id": "w-i-want-an-orange-belt",
 "text": "I want an orange belt.",
+"rate": "-20%"
+},
+{
+"id": "w-put-on-your-trousers",
+"text": "Put on your trousers.",
+"rate": "-20%"
+},
+{
+"id": "w-put-on-your-coat",
+"text": "Put on your coat.",
+"rate": "-20%"
+},
+{
+"id": "w-put-on-your-gloves",
+"text": "Put on your gloves.",
+"rate": "-20%"
+},
+{
+"id": "w-put-on-your-sandals",
+"text": "Put on your sandals.",
 "rate": "-20%"
 },
 {
@@ -2771,6 +3181,56 @@
 "rate": "-20%"
 },
 {
+"id": "w-eat",
+"text": "eat",
+"rate": "-20%"
+},
+{
+"id": "w-drink",
+"text": "drink",
+"rate": "-20%"
+},
+{
+"id": "w-a-sandwich",
+"text": "A sandwich.",
+"rate": "-20%"
+},
+{
+"id": "w-some-milk",
+"text": "Some milk.",
+"rate": "-20%"
+},
+{
+"id": "w-a-cookie",
+"text": "A cookie.",
+"rate": "-20%"
+},
+{
+"id": "w-orange-juice",
+"text": "Orange juice.",
+"rate": "-20%"
+},
+{
+"id": "w-some-water",
+"text": "Some water.",
+"rate": "-20%"
+},
+{
+"id": "w-an-apple-pie",
+"text": "An apple pie.",
+"rate": "-20%"
+},
+{
+"id": "w-a-cup-of-tea",
+"text": "A cup of tea.",
+"rate": "-20%"
+},
+{
+"id": "w-some-chicken",
+"text": "Some chicken.",
+"rate": "-20%"
+},
+{
 "id": "w-circle",
 "text": "circle",
 "rate": "-20%"
@@ -3001,6 +3461,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-it-is-a-red-circle",
+"text": "It is a red circle.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-blue-star",
+"text": "It is a blue star.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-green-square",
+"text": "It is a green square.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-pink-heart",
+"text": "It is a pink heart.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-yellow-triangle",
+"text": "It is a yellow triangle.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-an-orange-oval",
+"text": "It is an orange oval.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-purple-diamond",
+"text": "It is a purple diamond.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-blue-rectangle",
+"text": "It is a blue rectangle.",
+"rate": "-20%"
+},
+{
 "id": "w-i-have-a-robot",
 "text": "I have a robot.",
 "rate": "-20%"
@@ -3226,6 +3726,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-am-a-rabbit-i-like-carrots",
+"text": "I am a rabbit. I like carrots.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-a-monkey-i-like-bananas",
+"text": "I am a monkey. I like bananas.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-a-dog-i-like-bones",
+"text": "I am a dog. I like bones.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-a-mouse-i-like-cheese",
+"text": "I am a mouse. I like cheese.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-a-bear-i-like-honey",
+"text": "I am a bear. I like honey.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-a-panda-i-like-leaves",
+"text": "I am a panda. I like leaves.",
+"rate": "-20%"
+},
+{
 "id": "w-i-can-swim",
 "text": "I can swim.",
 "rate": "-20%"
@@ -3362,7 +3892,7 @@
 },
 {
 "id": "w-a-bee",
-"text": "A bee.",
+"text": "a bee",
 "rate": "-20%"
 },
 {
@@ -3382,7 +3912,7 @@
 },
 {
 "id": "w-a-butterfly",
-"text": "A butterfly.",
+"text": "a butterfly",
 "rate": "-20%"
 },
 {
@@ -3392,7 +3922,7 @@
 },
 {
 "id": "w-an-owl",
-"text": "An owl.",
+"text": "an owl",
 "rate": "-20%"
 },
 {
@@ -3471,6 +4001,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-can-jump-like-a-frog",
+"text": "I can jump like a frog.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-run-like-a-horse",
+"text": "I can run like a horse.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-swim-like-a-fish",
+"text": "I can swim like a fish.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-fly-like-a-bird",
+"text": "I can fly like a bird.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-climb-like-a-monkey",
+"text": "I can climb like a monkey.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-roar-like-a-lion",
+"text": "I can roar like a lion.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-hop-like-a-rabbit",
+"text": "I can hop like a rabbit.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-walk-like-a-duck",
+"text": "I can walk like a duck.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-sleep-like-a-cat",
+"text": "I can sleep like a cat.",
+"rate": "-20%"
+},
+{
 "id": "w-it-is-rainy",
 "text": "It is rainy.",
 "rate": "-20%"
@@ -3512,7 +4087,7 @@
 },
 {
 "id": "w-a-rainbow",
-"text": "A rainbow!",
+"text": "A rainbow.",
 "rate": "-20%"
 },
 {
@@ -3693,6 +4268,46 @@
 {
 "id": "w-it-is-dark-i-see-the-moon",
 "text": "It is dark. I see the moon.",
+"rate": "-20%"
+},
+{
+"id": "w-look-at-the-rainbow",
+"text": "Look at the rainbow!",
+"rate": "-20%"
+},
+{
+"id": "w-the-snowman-is-cold",
+"text": "The snowman is cold.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-sunny-day",
+"text": "It is a sunny day.",
+"rate": "-20%"
+},
+{
+"id": "w-the-cloud-is-big-and-white",
+"text": "The cloud is big and white.",
+"rate": "-20%"
+},
+{
+"id": "w-look-it-is-snowing",
+"text": "Look! It is snowing.",
+"rate": "-20%"
+},
+{
+"id": "w-i-have-my-umbrella",
+"text": "I have my umbrella.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-night-now",
+"text": "It is night now.",
+"rate": "-20%"
+},
+{
+"id": "w-the-wind-is-blowing",
+"text": "The wind is blowing.",
 "rate": "-20%"
 },
 {
@@ -3941,6 +4556,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-my-teeth-are-clean-now",
+"text": "My teeth are clean now.",
+"rate": "-20%"
+},
+{
+"id": "w-yum-breakfast-time",
+"text": "Yum, breakfast time!",
+"rate": "-20%"
+},
+{
+"id": "w-ring-ring-it-is-seven",
+"text": "Ring, ring! It is seven.",
+"rate": "-20%"
+},
+{
+"id": "w-bye-bye-mommy-i-go-to-school",
+"text": "Bye bye, Mommy! I go to school.",
+"rate": "-20%"
+},
+{
+"id": "w-my-hands-are-dirty",
+"text": "My hands are dirty.",
+"rate": "-20%"
+},
+{
+"id": "w-good-night-i-am-in-bed",
+"text": "Good night! I am in bed.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-thirsty-i-drink-milk",
+"text": "I am thirsty. I drink milk.",
+"rate": "-20%"
+},
+{
+"id": "w-my-feet-are-cold-i-need-shoes",
+"text": "My feet are cold. I need shoes.",
+"rate": "-20%"
+},
+{
 "id": "w-two-rulers",
 "text": "Two rulers.",
 "rate": "-20%"
@@ -4141,6 +4796,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-write",
+"text": "write",
+"rate": "-20%"
+},
+{
+"id": "w-read",
+"text": "read",
+"rate": "-20%"
+},
+{
+"id": "w-a-pen",
+"text": "A pen.",
+"rate": "-20%"
+},
+{
+"id": "w-a-green-book",
+"text": "A green book.",
+"rate": "-20%"
+},
+{
+"id": "w-a-newspaper",
+"text": "A newspaper.",
+"rate": "-20%"
+},
+{
+"id": "w-a-paintbrush",
+"text": "A paintbrush.",
+"rate": "-20%"
+},
+{
+"id": "w-a-fountain-pen",
+"text": "A fountain pen.",
+"rate": "-20%"
+},
+{
+"id": "w-a-red-book",
+"text": "A red book.",
+"rate": "-20%"
+},
+{
 "id": "w-find-the-train",
 "text": "Find the train.",
 "rate": "-20%"
@@ -4323,6 +5018,51 @@
 {
 "id": "w-the-teddy-bear-is-soft",
 "text": "The teddy bear is soft.",
+"rate": "-20%"
+},
+{
+"id": "w-i-have-got-a-red-car",
+"text": "I have got a red car.",
+"rate": "-20%"
+},
+{
+"id": "w-i-have-got-a-robot",
+"text": "I have got a robot.",
+"rate": "-20%"
+},
+{
+"id": "w-i-have-got-a-kite",
+"text": "I have got a kite.",
+"rate": "-20%"
+},
+{
+"id": "w-its-a-train",
+"text": "It's a train.",
+"rate": "-20%"
+},
+{
+"id": "w-its-a-teddy-bear",
+"text": "It's a teddy bear.",
+"rate": "-20%"
+},
+{
+"id": "w-its-a-yo-yo",
+"text": "It's a yo-yo.",
+"rate": "-20%"
+},
+{
+"id": "w-give-me-the-ball-please",
+"text": "Give me the ball, please.",
+"rate": "-20%"
+},
+{
+"id": "w-give-me-the-doll-please",
+"text": "Give me the doll, please.",
+"rate": "-20%"
+},
+{
+"id": "w-give-me-the-plane-please",
+"text": "Give me the plane, please.",
 "rate": "-20%"
 },
 {
@@ -4561,6 +5301,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-see-with-my-eyes",
+"text": "I see with my eyes.",
+"rate": "-20%"
+},
+{
+"id": "w-i-hear-with-my-ears",
+"text": "I hear with my ears.",
+"rate": "-20%"
+},
+{
+"id": "w-i-smell-with-my-nose",
+"text": "I smell with my nose.",
+"rate": "-20%"
+},
+{
+"id": "w-i-eat-with-my-mouth",
+"text": "I eat with my mouth.",
+"rate": "-20%"
+},
+{
+"id": "w-i-wave-with-my-hand",
+"text": "I wave with my hand.",
+"rate": "-20%"
+},
+{
+"id": "w-i-kick-with-my-foot",
+"text": "I kick with my foot.",
+"rate": "-20%"
+},
+{
 "id": "w-he-is-a-farmer",
 "text": "He is a farmer.",
 "rate": "-20%"
@@ -4791,6 +5561,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-fire-fire",
+"text": "Fire! Fire!",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-sick-today",
+"text": "I am sick today.",
+"rate": "-20%"
+},
+{
+"id": "w-i-want-to-learn-english",
+"text": "I want to learn English.",
+"rate": "-20%"
+},
+{
+"id": "w-we-want-a-new-house",
+"text": "We want a new house.",
+"rate": "-20%"
+},
+{
+"id": "w-stop-thief",
+"text": "Stop, thief!",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-very-hungry",
+"text": "I am very hungry.",
+"rate": "-20%"
+},
+{
+"id": "w-we-want-to-fly-to-london",
+"text": "We want to fly to London.",
+"rate": "-20%"
+},
+{
+"id": "w-we-need-some-eggs-and-milk-from-the-farm",
+"text": "We need some eggs and milk from the farm.",
+"rate": "-20%"
+},
+{
 "id": "w-the-ball-is-in-the-box",
 "text": "The ball is in the box.",
 "rate": "-20%"
@@ -4878,11 +5688,6 @@
 {
 "id": "w-i-can-climb-it",
 "text": "I can climb it.",
-"rate": "-20%"
-},
-{
-"id": "w-i-can-kick-it",
-"text": "I can kick it.",
 "rate": "-20%"
 },
 {
@@ -5023,6 +5828,46 @@
 {
 "id": "w-the-boy-has-got-a-ball",
 "text": "The boy has got a ball.",
+"rate": "-20%"
+},
+{
+"id": "w-on-the-ground",
+"text": "On the ground.",
+"rate": "-20%"
+},
+{
+"id": "w-a-kite",
+"text": "A kite.",
+"rate": "-20%"
+},
+{
+"id": "w-a-bike",
+"text": "A bike.",
+"rate": "-20%"
+},
+{
+"id": "w-the-sun",
+"text": "The sun.",
+"rate": "-20%"
+},
+{
+"id": "w-a-flower",
+"text": "A flower.",
+"rate": "-20%"
+},
+{
+"id": "w-a-plane",
+"text": "A plane.",
+"rate": "-20%"
+},
+{
+"id": "w-a-slide",
+"text": "A slide.",
+"rate": "-20%"
+},
+{
+"id": "w-a-dog",
+"text": "A dog.",
 "rate": "-20%"
 },
 {
@@ -5251,6 +6096,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-this-is-my-dad-he-is-tall",
+"text": "This is my dad. He is tall.",
+"rate": "-20%"
+},
+{
+"id": "w-this-is-my-mum-she-is-pretty",
+"text": "This is my mum. She is pretty.",
+"rate": "-20%"
+},
+{
+"id": "w-this-is-my-dog-max",
+"text": "This is my dog, Max.",
+"rate": "-20%"
+},
+{
+"id": "w-here-is-my-grandma-she-is-nice",
+"text": "Here is my grandma. She is nice.",
+"rate": "-20%"
+},
+{
+"id": "w-here-is-my-grandpa-he-is-funny",
+"text": "Here is my grandpa. He is funny.",
+"rate": "-20%"
+},
+{
+"id": "w-here-is-my-little-brother",
+"text": "Here is my little brother.",
+"rate": "-20%"
+},
+{
+"id": "w-look-at-the-baby",
+"text": "Look at the baby.",
+"rate": "-20%"
+},
+{
+"id": "w-look-at-our-house",
+"text": "Look at our house.",
+"rate": "-20%"
+},
+{
 "id": "w-coat",
 "text": "coat",
 "rate": "-20%"
@@ -5326,11 +6211,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-put-on-your-coat",
-"text": "Put on your coat.",
-"rate": "-20%"
-},
-{
 "id": "w-these-are-my-shoes",
 "text": "These are my shoes.",
 "rate": "-20%"
@@ -5383,6 +6263,41 @@
 {
 "id": "w-it-is-raining-wear-your-coat",
 "text": "It is raining. Wear your coat.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-red-shirt",
+"text": "It is a red shirt.",
+"rate": "-20%"
+},
+{
+"id": "w-these-are-blue-gloves",
+"text": "These are blue gloves.",
+"rate": "-20%"
+},
+{
+"id": "w-she-has-got-a-pink-belt",
+"text": "She has got a pink belt.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-green-hat",
+"text": "It is a green hat.",
+"rate": "-20%"
+},
+{
+"id": "w-this-is-a-long-scarf",
+"text": "This is a long scarf.",
+"rate": "-20%"
+},
+{
+"id": "w-the-jumper-is-yellow",
+"text": "The jumper is yellow.",
+"rate": "-20%"
+},
+{
+"id": "w-dad-has-got-brown-trousers",
+"text": "Dad has got brown trousers.",
 "rate": "-20%"
 },
 {
@@ -5561,6 +6476,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-sleep-here",
+"text": "I sleep here.",
+"rate": "-20%"
+},
+{
+"id": "w-i-wash-here",
+"text": "I wash here.",
+"rate": "-20%"
+},
+{
+"id": "w-i-sit-here",
+"text": "I sit here.",
+"rate": "-20%"
+},
+{
+"id": "w-i-open-and-close-it",
+"text": "I open and close it.",
+"rate": "-20%"
+},
+{
+"id": "w-i-see-my-face-in-it",
+"text": "I see my face in it.",
+"rate": "-20%"
+},
+{
+"id": "w-it-tells-me-the-time",
+"text": "It tells me the time.",
+"rate": "-20%"
+},
+{
 "id": "w-pear",
 "text": "pear",
 "rate": "-20%"
@@ -5691,6 +6636,16 @@
 "rate": "-20%"
 },
 {
+"id": "w-grape",
+"text": "grape",
+"rate": "-20%"
+},
+{
+"id": "w-lemon",
+"text": "lemon",
+"rate": "-20%"
+},
+{
 "id": "w-she-has-got-blond-hair",
 "text": "She has got blond hair.",
 "rate": "-20%"
@@ -5741,11 +6696,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-it-is-a-red-circle",
-"text": "It is a red circle.",
-"rate": "-20%"
-},
-{
 "id": "w-we-are-best-friends",
 "text": "We are best friends.",
 "rate": "-20%"
@@ -5783,16 +6733,6 @@
 {
 "id": "w-angry",
 "text": "angry",
-"rate": "-20%"
-},
-{
-"id": "w-sad",
-"text": "sad",
-"rate": "-20%"
-},
-{
-"id": "w-happy",
-"text": "happy",
 "rate": "-20%"
 },
 {
@@ -5876,11 +6816,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-it-is-a-pink-heart",
-"text": "It is a pink heart.",
-"rate": "-20%"
-},
-{
 "id": "w-white",
 "text": "white",
 "rate": "-20%"
@@ -5907,12 +6842,52 @@
 },
 {
 "id": "w-hot",
-"text": "hot",
+"text": "Hot.",
 "rate": "-20%"
 },
 {
 "id": "w-a-boy",
 "text": "a boy",
+"rate": "-20%"
+},
+{
+"id": "w-kate-has-got-curly-hair-too",
+"text": "Kate has got curly hair, too.",
+"rate": "-20%"
+},
+{
+"id": "w-my-uncle-ben-has-got-a-beard",
+"text": "My uncle Ben has got a beard.",
+"rate": "-20%"
+},
+{
+"id": "w-sam-is-wearing-his-glasses",
+"text": "Sam is wearing his glasses.",
+"rate": "-20%"
+},
+{
+"id": "w-my-friend-is-a-girl",
+"text": "My friend is a girl.",
+"rate": "-20%"
+},
+{
+"id": "w-my-friend-likes-painting",
+"text": "My friend likes painting.",
+"rate": "-20%"
+},
+{
+"id": "w-he-is-happy-today",
+"text": "He is happy today.",
+"rate": "-20%"
+},
+{
+"id": "w-lucy-has-got-a-cat",
+"text": "Lucy has got a cat.",
+"rate": "-20%"
+},
+{
+"id": "w-nick-has-got-a-guitar",
+"text": "Nick has got a guitar.",
 "rate": "-20%"
 },
 {
@@ -6038,6 +7013,61 @@
 {
 "id": "w-the-parrot-has-got-two-wings",
 "text": "The parrot has got two wings.",
+"rate": "-20%"
+},
+{
+"id": "w-small",
+"text": "small",
+"rate": "-20%"
+},
+{
+"id": "w-big",
+"text": "big",
+"rate": "-20%"
+},
+{
+"id": "w-tree",
+"text": "tree",
+"rate": "-20%"
+},
+{
+"id": "w-sea",
+"text": "sea",
+"rate": "-20%"
+},
+{
+"id": "w-meat",
+"text": "meat",
+"rate": "-20%"
+},
+{
+"id": "w-grass",
+"text": "grass",
+"rate": "-20%"
+},
+{
+"id": "w-roar",
+"text": "roar",
+"rate": "-20%"
+},
+{
+"id": "w-fly",
+"text": "fly",
+"rate": "-20%"
+},
+{
+"id": "w-legs",
+"text": "legs",
+"rate": "-20%"
+},
+{
+"id": "w-short",
+"text": "short",
+"rate": "-20%"
+},
+{
+"id": "w-tall",
+"text": "tall",
 "rate": "-20%"
 },
 {
@@ -6246,6 +7276,41 @@
 "rate": "-20%"
 },
 {
+"id": "w-cold",
+"text": "Cold.",
+"rate": "-20%"
+},
+{
+"id": "w-soup",
+"text": "soup",
+"rate": "-20%"
+},
+{
+"id": "w-cold-water",
+"text": "cold water",
+"rate": "-20%"
+},
+{
+"id": "w-coffee",
+"text": "coffee",
+"rate": "-20%"
+},
+{
+"id": "w-cold-milk",
+"text": "cold milk",
+"rate": "-20%"
+},
+{
+"id": "w-noodles",
+"text": "noodles",
+"rate": "-20%"
+},
+{
+"id": "w-cold-juice",
+"text": "cold juice",
+"rate": "-20%"
+},
+{
 "id": "w-the-cat-is-on-the-bed",
 "text": "The cat is on the bed.",
 "rate": "-20%"
@@ -6421,6 +7486,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-your-teddy-bear-is-in-the-box",
+"text": "Your teddy bear is in the box.",
+"rate": "-20%"
+},
+{
+"id": "w-my-book-is-under-the-desk",
+"text": "My book is under the desk.",
+"rate": "-20%"
+},
+{
+"id": "w-the-cat-is-sleeping-on-the-bed",
+"text": "The cat is sleeping on the bed.",
+"rate": "-20%"
+},
+{
+"id": "w-his-ball-is-next-to-the-chair",
+"text": "His ball is next to the chair.",
+"rate": "-20%"
+},
+{
+"id": "w-the-lamp-is-in-the-box",
+"text": "The lamp is in the box.",
+"rate": "-20%"
+},
+{
+"id": "w-her-bag-is-under-the-desk",
+"text": "Her bag is under the desk.",
+"rate": "-20%"
+},
+{
+"id": "w-a-clock-is-on-the-desk",
+"text": "A clock is on the desk.",
+"rate": "-20%"
+},
+{
+"id": "w-the-hat-is-in-the-box",
+"text": "The hat is in the box.",
+"rate": "-20%"
+},
+{
 "id": "w-the-monkey-can-climb",
 "text": "The monkey can climb.",
 "rate": "-20%"
@@ -6491,16 +7596,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-read",
-"text": "read",
-"rate": "-20%"
-},
-{
-"id": "w-drink",
-"text": "drink",
-"rate": "-20%"
-},
-{
 "id": "w-climb",
 "text": "climb",
 "rate": "-20%"
@@ -6521,18 +7616,8 @@
 "rate": "-20%"
 },
 {
-"id": "w-fly",
-"text": "fly",
-"rate": "-20%"
-},
-{
 "id": "w-draw",
 "text": "draw",
-"rate": "-20%"
-},
-{
-"id": "w-eat",
-"text": "eat",
 "rate": "-20%"
 },
 {
@@ -6543,11 +7628,6 @@
 {
 "id": "w-jump",
 "text": "jump",
-"rate": "-20%"
-},
-{
-"id": "w-write",
-"text": "write",
 "rate": "-20%"
 },
 {
@@ -6663,6 +7743,36 @@
 {
 "id": "w-the-rabbit-eats-a-carrot",
 "text": "The rabbit eats a carrot.",
+"rate": "-20%"
+},
+{
+"id": "w-it-cant-fly",
+"text": "It can't fly.",
+"rate": "-20%"
+},
+{
+"id": "w-a-pig",
+"text": "a pig",
+"rate": "-20%"
+},
+{
+"id": "w-a-duck",
+"text": "a duck",
+"rate": "-20%"
+},
+{
+"id": "w-a-horse",
+"text": "a horse",
+"rate": "-20%"
+},
+{
+"id": "w-a-mouse",
+"text": "a mouse",
+"rate": "-20%"
+},
+{
+"id": "w-a-penguin",
+"text": "a penguin",
 "rate": "-20%"
 },
 {
@@ -6858,6 +7968,36 @@
 {
 "id": "w-dolphin",
 "text": "dolphin",
+"rate": "-20%"
+},
+{
+"id": "w-it-lives-in-the-sea-and-has-eight-arms",
+"text": "It lives in the sea and has eight arms.",
+"rate": "-20%"
+},
+{
+"id": "w-it-walks-on-the-sand",
+"text": "It walks on the sand.",
+"rate": "-20%"
+},
+{
+"id": "w-we-swim-here",
+"text": "We swim here.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-big-grey-fish",
+"text": "It is a big grey fish.",
+"rate": "-20%"
+},
+{
+"id": "w-i-eat-it-it-is-cold",
+"text": "I eat it. It is cold.",
+"rate": "-20%"
+},
+{
+"id": "w-we-go-on-the-water-in-it",
+"text": "We go on the water in it.",
 "rate": "-20%"
 },
 {
