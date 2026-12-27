@@ -41,6 +41,8 @@ def qs(Q, key, long=False):
 ideas = lambda l: '<ul>' + ''.join('<li>' + (f'<b>{e(x.split("|")[0])}</b>{e(x.split("|")[1])}' if '|' in x else e(x)) + '</li>' for x in l) + '</ul>'
 def grid(heads, rows, c=''):
     return f'<table class="tb {c}"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in heads) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in rows) + '</tbody></table>'
+def words(V, n=4):   # bảng từ cắt thành từng khúc nhỏ để tự sang trang, không tràn khi có hơn 14 từ
+    return ''.join(B(grid(['Word', 'Meaning', 'Example'], [vrow(w) for w in V[i:i + n]], 'vo' + (' nh' if i else '')), 'w ti') for i in range(0, len(V), n))
 H = lambda t: f'<h3 class="b hh">{e(t)}</h3>'
 note = lambda t: B(e(t), 'nt')
 tf = '<span class="tf"><span>TRUE</span><span>FALSE</span><span>NOT GIVEN</span></span>'
@@ -120,9 +122,9 @@ def part_html(d, part, title_of):
     for i, x in enumerate(d[part], 1):
         K = []; t = x['t']; wide = ''
         if t == 'flash':
-            V = x['vocab']; h = B(grid(['Word', 'Meaning', 'Example'], [vrow(w) for w in V], 'vo'), 'w')
+            V = x['vocab']; h = words(V)
         elif t == 'review':
-            key = []; h = B(grid(['Word', 'Meaning', 'Example'], [vrow(w) for w in x['vocab']], 'vo'), 'w') + H('Check yourself') + note('Cover the table first. Choose the right word or write the missing word.') + qs(x['quiz'], key); K.append(('Word review', key))
+            key = []; h = words(x['vocab']) + H('Check yourself') + note('Cover the table first. Choose the right word or write the missing word.') + qs(x['quiz'], key); K.append(('Word review', key))
         elif t == 'match':
             V = x.get('vocab', V); W = list(V); random.Random(d['day']).shuffle(W); K.append(('Matching', [(j, w[0]) for j, w in enumerate(W, 1)]))
             h = B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted(w[0] for w in V)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(w[2])}', 'q') for j, w in enumerate(W, 1))
