@@ -88,10 +88,12 @@
     document.body.append(ov);
   }
 
+  /* khu TOPICS: ghi ô số đã làm */
+  const topicDone = () => { if (C.topic) try { const k = 'pk-topic', o = JSON.parse(localStorage.getItem(k)) || {}; o[location.pathname.replace(/^\/peekabooworksheets\/|\/*(index\.html)?$/g, '')] = 1; localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} };
   function finish(scored = true) {
     setProg(1, 1);
     const sc = scored ? score : total, full = !total || sc >= total;
-    if (C.topic) try { const k = 'pk-topic', o = JSON.parse(localStorage.getItem(k)) || {}; o[location.pathname.replace(/^\/peekabooworksheets\/|\/*(index\.html)?$/g, '')] = 1; localStorage.setItem(k, JSON.stringify(o)); } catch (e) {}   /* ô số đã làm */
+    topicDone();
     stage.innerHTML = '';
     put(el('div', { class: 'end' },
       el('img', { class: 'cel-m', src: M(full ? '14' : '13'), alt: 'Boo', style: 'width:120px' }),
@@ -541,7 +543,7 @@
         const full = score === total;
         bar.append(...[el('button', { class: 'btn ' + (full ? 'gray' : 'go'), on: { click: () => location.reload() } }, 'Start again'), full ? el('span', { class: 'arw', 'aria-hidden': 'true' }, '👉') : null, full ? nextBtn() : (C.next ? el('a', { class: 'btn gray', href: C.next, style: 'text-decoration:none' }, 'Next exercise ➜') : null)].filter(Boolean));
         window.scrollTo({ top: 0, behavior: 'smooth' }); say(full ? 'f-good' : 'f-try');
-        ev('final', score);
+        ev('final', score); topicDone();
         celebrate(score, total);
       }
     }

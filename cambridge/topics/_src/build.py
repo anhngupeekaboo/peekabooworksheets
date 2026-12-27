@@ -4,6 +4,7 @@ Số 1 ở low.py và 3.txt … 6.txt, cùng tên và hình của topic.
   kiểu q: đọc và chọn từ · l: nghe và chọn · m: nối gợi ý với từ · b: xếp từ thành câu
   t: câu này đúng hay sai (T hoặc F) · r: chọn câu trả lời phù hợp · a: nghe câu nói rồi chọn câu đáp
   o: chọn từ theo câu hỏi · h: nối đầu câu với cuối câu
+  g: ngữ pháp, có dòng lý thuyết "> cấu trúc | ví dụ | ghi nhớ", mỗi câu "đề | đúng | sai | sai | số dòng lý thuyết | giải thích"
 Chạy: python3 build.py [bảng buổi học.json]        tạo trang, audio.json, hinh.json
       node img.js <thư mục Fluent Emoji> hinh.json ../img
       python3 superkids/_src/tts.py cambridge/topics/audio cambridge/topics/_src/audio.json
@@ -73,9 +74,15 @@ def thap(b, R):
     if t == 'first': return {'type': t, 'questions': [{'img': im(i), 'word': w, 'audio': a(w), 'opts': list(o)} for w, i, o in q]}
     raise ValueError(t)
 
-INS = {'a': ('Listen and choose the best answer.', 'Nghe câu nói, rồi chọn câu đáp phù hợp nhất. Con bấm loa để nghe lại.'), 'o': ('Read the question and choose.', 'Đọc câu hỏi, rồi chọn đáp án đúng.'), 'h': ('Match the two parts of the sentence.', 'Nối phần đầu câu với phần cuối câu cho đúng.'), 't': ('Read. Right or wrong?', 'Đọc câu. Câu đúng thì chọn Right, câu sai thì chọn Wrong.'), 'r': ('Read and choose the best answer.', 'Đọc câu hỏi, rồi chọn câu trả lời phù hợp nhất.'), 'q': ('Read and choose the right word.', 'Đọc câu rồi chọn từ đúng.'), 'l': ('Listen and choose the right answer.', 'Nghe câu tả rồi chọn đáp án đúng. Con bấm loa để nghe lại.'), 'm': ('Read and match.', 'Đọc gợi ý bên trái, rồi nối với từ đúng bên phải.'), 'b': ('Listen and put the words in order.', 'Nghe câu, rồi chạm các từ theo đúng thứ tự.')}
+INS = {'g': ('Read the grammar table. Then choose.', 'Đọc bảng ngữ pháp, rồi bấm nút Start the exercise. Sai câu nào con được làm lại câu đó, có gợi ý.'), 'a': ('Listen and choose the best answer.', 'Nghe câu nói, rồi chọn câu đáp phù hợp nhất. Con bấm loa để nghe lại.'), 'o': ('Read the question and choose.', 'Đọc câu hỏi, rồi chọn đáp án đúng.'), 'h': ('Match the two parts of the sentence.', 'Nối phần đầu câu với phần cuối câu cho đúng.'), 't': ('Read. Right or wrong?', 'Đọc câu. Câu đúng thì chọn Right, câu sai thì chọn Wrong.'), 'r': ('Read and choose the best answer.', 'Đọc câu hỏi, rồi chọn câu trả lời phù hợp nhất.'), 'q': ('Read and choose the right word.', 'Đọc câu rồi chọn từ đúng.'), 'l': ('Listen and choose the right answer.', 'Nghe câu tả rồi chọn đáp án đúng. Con bấm loa để nghe lại.'), 'm': ('Read and match.', 'Đọc gợi ý bên trái, rồi nối với từ đúng bên phải.'), 'b': ('Listen and put the words in order.', 'Nghe câu, rồi chạm các từ theo đúng thứ tự.')}
 VO = ('en-US-GuyNeural', 'en-GB-SoniaNeural')
 def cao(kieu, dong, R):
+    if kieu == 'g':
+        th, out = [[z.strip() for z in d[0][1:].split('|')] if len(d) == 1 else [d[0][1:].strip(), *d[1:]] for d in dong if d[0].startswith('>')], []
+        for c, d, s1, s2, h, e in [x for x in dong if not x[0].startswith('>')]:
+            assert '___' in c and len({d, s1, s2}) == 3 and 1 <= int(h) <= len(th), c
+            o, k = mix(R, d, [s1, s2]); x = th[int(h) - 1]; out.append({'text': c, 'options': [{'text': z} for z in o], 'answer': k, 'hint': x[0] + ' (' + x[1] + ')', 'explain': e})
+        assert all(len(x) == 3 for x in th); return {'type': 'gram', 'theory': th, 'questions': out}
     if kieu == 't': return {'type': 'quiz', 'questions': [{'audio': '', 'text': c, 'options': [{'text': 'Right'}, {'text': 'Wrong'}], 'answer': 'TF'.index(d)} for c, d in dong]}
     if kieu in 'qlrao':
         out = []
@@ -118,7 +125,7 @@ HEAD = '''<!DOCTYPE html>
 '''
 BAI = HEAD + '''<script>window.SK = %(sk)s;</script>
 <script src="%(r)ssuperkids/assets/sk-topic.js"></script>
-<script src="%(r)ssuperkids/assets/sk.js?v=4"></script>
+<script src="%(r)ssuperkids/assets/sk.js?v=5"></script>
 <script src="%(r)slookup/lookup.js" defer></script>
 </body>
 </html>
@@ -166,7 +173,7 @@ def trung(c, o):
     co[c] = o
 for f in [f'{S}/{m}.txt' for m in '3456'] + glob.glob(S + '/so-*.txt'):
     for s in open(f, encoding='utf-8'):
-        if s.strip() and not s.startswith('#'): trung(s.split('|')[0], os.path.basename(f))
+        if s.strip() and s[0] not in '#>': trung(s.split('|')[0], os.path.basename(f))
 for m in LOW:
     for sl, _, _, bai in LOW[m]:
         for n, b in bai.items():
