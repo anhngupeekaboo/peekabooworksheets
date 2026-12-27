@@ -110,6 +110,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-count-two-frogs",
+"text": "I count two frogs.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-five-pears",
+"text": "I count five pears.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-three-trees",
+"text": "I count three trees.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-one-snowman",
+"text": "I count one snowman.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-six-buses",
+"text": "I count six buses.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-four-drums",
+"text": "I count four drums.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-three-rockets",
+"text": "I count three rockets.",
+"rate": "-20%"
+},
+{
+"id": "w-i-count-five-ducks",
+"text": "I count five ducks.",
+"rate": "-20%"
+},
+{
 "id": "w-i-can-see-two-dogs",
 "text": "I can see two dogs.",
 "rate": "-20%"
@@ -580,6 +620,56 @@
 "rate": "-20%"
 },
 {
+"id": "w-red-things",
+"text": "Red things.",
+"rate": "-20%"
+},
+{
+"id": "w-green-things",
+"text": "Green things.",
+"rate": "-20%"
+},
+{
+"id": "w-a-strawberry-is-red",
+"text": "A strawberry is red.",
+"rate": "-20%"
+},
+{
+"id": "w-a-crocodile-is-green",
+"text": "A crocodile is green.",
+"rate": "-20%"
+},
+{
+"id": "w-the-tomato-is-red",
+"text": "The tomato is red.",
+"rate": "-20%"
+},
+{
+"id": "w-the-tree-is-green",
+"text": "The tree is green.",
+"rate": "-20%"
+},
+{
+"id": "w-a-fire-truck-is-red",
+"text": "A fire truck is red.",
+"rate": "-20%"
+},
+{
+"id": "w-the-broccoli-is-green",
+"text": "The broccoli is green.",
+"rate": "-20%"
+},
+{
+"id": "w-the-rose-is-red",
+"text": "The rose is red.",
+"rate": "-20%"
+},
+{
+"id": "w-this-frog-is-green",
+"text": "This frog is green.",
+"rate": "-20%"
+},
+{
 "id": "w-a-red-star",
 "text": "A red star.",
 "rate": "-20%"
@@ -657,11 +747,6 @@
 {
 "id": "w-colour-the-hat-purple",
 "text": "Colour the hat purple.",
-"rate": "-20%"
-},
-{
-"id": "w-a-strawberry-is-red",
-"text": "A strawberry is red.",
 "rate": "-20%"
 },
 {
@@ -932,6 +1017,36 @@
 {
 "id": "w-pizza",
 "text": "pizza",
+"rate": "-20%"
+},
+{
+"id": "w-banana-bus",
+"text": "Banana, bus.",
+"rate": "-20%"
+},
+{
+"id": "w-sun-sock",
+"text": "Sun, sock.",
+"rate": "-20%"
+},
+{
+"id": "w-cat-cake",
+"text": "Cat, cake.",
+"rate": "-20%"
+},
+{
+"id": "w-milk-moon",
+"text": "Milk, moon.",
+"rate": "-20%"
+},
+{
+"id": "w-pig-pen",
+"text": "Pig, pen.",
+"rate": "-20%"
+},
+{
+"id": "w-tiger-tree",
+"text": "Tiger, tree.",
 "rate": "-20%"
 },
 {
@@ -1262,6 +1377,56 @@
 {
 "id": "w-i-ride-to-the-park",
 "text": "I ride to the park.",
+"rate": "-20%"
+},
+{
+"id": "w-fast-like-a-horse",
+"text": "Fast, like a horse!",
+"rate": "-20%"
+},
+{
+"id": "w-slow-like-a-snail",
+"text": "Slow, like a snail.",
+"rate": "-20%"
+},
+{
+"id": "w-i-run-fast",
+"text": "I run fast.",
+"rate": "-20%"
+},
+{
+"id": "w-i-walk-slowly",
+"text": "I walk slowly.",
+"rate": "-20%"
+},
+{
+"id": "w-my-bike-is-fast",
+"text": "My bike is fast.",
+"rate": "-20%"
+},
+{
+"id": "w-the-turtle-walks-slowly",
+"text": "The turtle walks slowly.",
+"rate": "-20%"
+},
+{
+"id": "w-the-car-goes-fast",
+"text": "The car goes fast.",
+"rate": "-20%"
+},
+{
+"id": "w-i-sleep-very-slow",
+"text": "I sleep, very slow.",
+"rate": "-20%"
+},
+{
+"id": "w-the-plane-is-so-fast",
+"text": "The plane is so fast.",
+"rate": "-20%"
+},
+{
+"id": "w-grandma-walks-slowly",
+"text": "Grandma walks slowly.",
 "rate": "-20%"
 },
 {
@@ -1740,6 +1905,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-my-ruler-is-long",
+"text": "My ruler is long.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-read-this-book",
+"text": "I can read this book.",
+"rate": "-20%"
+},
+{
+"id": "w-i-cut-with-this-pencil",
+"text": "I cut with this pencil.",
+"rate": "-20%"
+},
+{
+"id": "w-this-crayon-is-green",
+"text": "This crayon is green.",
+"rate": "-20%"
+},
+{
+"id": "w-i-sit-on-my-chair",
+"text": "I sit on my chair.",
+"rate": "-20%"
+},
+{
+"id": "w-my-bag-is-blue",
+"text": "My bag is blue.",
+"rate": "-20%"
+},
+{
+"id": "w-i-write-in-my-notebook",
+"text": "I write in my notebook.",
+"rate": "-20%"
+},
+{
+"id": "w-this-is-my-laptop",
+"text": "This is my laptop.",
+"rate": "-20%"
+},
+{
 "id": "w-it-is-a-pencil",
 "text": "It is a pencil.",
 "rate": "-20%"
@@ -2152,6 +2357,56 @@
 {
 "id": "w-the-plane-is-on-the-box",
 "text": "The plane is on the box.",
+"rate": "-20%"
+},
+{
+"id": "w-up-in-the-sky",
+"text": "Up in the sky!",
+"rate": "-20%"
+},
+{
+"id": "w-into-the-box",
+"text": "Into the box.",
+"rate": "-20%"
+},
+{
+"id": "w-the-kite-can-fly",
+"text": "The kite can fly.",
+"rate": "-20%"
+},
+{
+"id": "w-the-robot-can-walk",
+"text": "The robot can walk.",
+"rate": "-20%"
+},
+{
+"id": "w-the-plane-can-fly",
+"text": "The plane can fly.",
+"rate": "-20%"
+},
+{
+"id": "w-the-train-is-on-the-road",
+"text": "The train is on the road.",
+"rate": "-20%"
+},
+{
+"id": "w-the-balloon-goes-up-up-up",
+"text": "The balloon goes up, up, up.",
+"rate": "-20%"
+},
+{
+"id": "w-the-doll-can-sit",
+"text": "The doll can sit.",
+"rate": "-20%"
+},
+{
+"id": "w-the-rocket-flies-to-the-moon",
+"text": "The rocket flies to the moon.",
+"rate": "-20%"
+},
+{
+"id": "w-the-car-can-go-beep-beep",
+"text": "The car can go beep, beep.",
 "rate": "-20%"
 },
 {
@@ -2615,6 +2870,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-mommy-reads-a-book-to-me",
+"text": "Mommy reads a book to me.",
+"rate": "-20%"
+},
+{
+"id": "w-daddy-fixes-my-bike",
+"text": "Daddy fixes my bike.",
+"rate": "-20%"
+},
+{
+"id": "w-grandma-makes-a-cake",
+"text": "Grandma makes a cake.",
+"rate": "-20%"
+},
+{
+"id": "w-grandpa-plays-the-guitar",
+"text": "Grandpa plays the guitar.",
+"rate": "-20%"
+},
+{
+"id": "w-my-sister-draws-a-picture",
+"text": "My sister draws a picture.",
+"rate": "-20%"
+},
+{
+"id": "w-my-brother-kicks-the-ball",
+"text": "My brother kicks the ball.",
+"rate": "-20%"
+},
+{
 "id": "w-hello-grandma",
 "text": "Hello, Grandma!",
 "rate": "-20%"
@@ -3025,6 +3310,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-ha-ha-so-funny",
+"text": "Ha, ha! So funny!",
+"rate": "-20%"
+},
+{
+"id": "w-yawn-i-want-my-bed",
+"text": "Yawn! I want my bed.",
+"rate": "-20%"
+},
+{
+"id": "w-yum-yum-so-good",
+"text": "Yum, yum! So good!",
+"rate": "-20%"
+},
+{
+"id": "w-boo-hoo-my-toy",
+"text": "Boo hoo! My toy!",
+"rate": "-20%"
+},
+{
+"id": "w-grr-do-not-do-that",
+"text": "Grr! Do not do that!",
+"rate": "-20%"
+},
+{
+"id": "w-wow-what-is-that",
+"text": "Wow! What is that?",
+"rate": "-20%"
+},
+{
+"id": "w-i-love-you-mommy",
+"text": "I love you, Mommy!",
+"rate": "-20%"
+},
+{
+"id": "w-brr-so-cold",
+"text": "Brr! So cold.",
+"rate": "-20%"
+},
+{
+"id": "w-oh-no-a-ghost",
+"text": "Oh no! A ghost!",
+"rate": "-20%"
+},
+{
 "id": "w-boo-is-happy",
 "text": "Boo is happy.",
 "rate": "-20%"
@@ -3330,11 +3660,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-brr-so-cold",
-"text": "Brr! So cold.",
-"rate": "-20%"
-},
-{
 "id": "w-phew-so-hot",
 "text": "Phew! So hot.",
 "rate": "-20%"
@@ -3467,6 +3792,36 @@
 {
 "id": "w-buzz-buzz",
 "text": "Buzz! Buzz!",
+"rate": "-20%"
+},
+{
+"id": "w-the-fish-is-in-the-sea",
+"text": "The fish is in the sea.",
+"rate": "-20%"
+},
+{
+"id": "w-the-monkey-is-in-the-tree",
+"text": "The monkey is in the tree.",
+"rate": "-20%"
+},
+{
+"id": "w-the-dog-has-a-house",
+"text": "The dog has a house.",
+"rate": "-20%"
+},
+{
+"id": "w-the-bird-is-up-in-the-sky",
+"text": "The bird is up in the sky.",
+"rate": "-20%"
+},
+{
+"id": "w-the-snake-is-in-the-desert",
+"text": "The snake is in the desert.",
+"rate": "-20%"
+},
+{
+"id": "w-the-bee-is-on-the-flower",
+"text": "The bee is on the flower.",
 "rate": "-20%"
 },
 {
@@ -3852,6 +4207,46 @@
 {
 "id": "w-i-want-to-go-to-the-moon",
 "text": "I want to go to the moon.",
+"rate": "-20%"
+},
+{
+"id": "w-the-doctor-is-ready-to-help",
+"text": "The doctor is ready to help.",
+"rate": "-20%"
+},
+{
+"id": "w-the-pilot-is-in-the-plane",
+"text": "The pilot is in the plane.",
+"rate": "-20%"
+},
+{
+"id": "w-this-cook-has-a-tall-white-hat",
+"text": "This cook has a tall white hat.",
+"rate": "-20%"
+},
+{
+"id": "w-the-teacher-has-glasses",
+"text": "The teacher has glasses.",
+"rate": "-20%"
+},
+{
+"id": "w-the-firefighter-has-a-hat-and-a-coat",
+"text": "The firefighter has a hat and a coat.",
+"rate": "-20%"
+},
+{
+"id": "w-an-astronaut-goes-to-the-stars",
+"text": "An astronaut goes to the stars.",
+"rate": "-20%"
+},
+{
+"id": "w-the-builder-has-a-yellow-hat",
+"text": "The builder has a yellow hat.",
+"rate": "-20%"
+},
+{
+"id": "w-the-farmer-is-in-the-sky",
+"text": "The farmer is in the sky.",
 "rate": "-20%"
 },
 {
@@ -4266,6 +4661,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-i-put-gloves-on-my-two-hands",
+"text": "I put gloves on my two hands.",
+"rate": "-20%"
+},
+{
+"id": "w-i-put-shoes-on-my-two-feet",
+"text": "I put shoes on my two feet.",
+"rate": "-20%"
+},
+{
+"id": "w-sunglasses-go-on-my-eyes",
+"text": "Sunglasses go on my eyes.",
+"rate": "-20%"
+},
+{
+"id": "w-jeans-go-on-my-legs",
+"text": "Jeans go on my legs.",
+"rate": "-20%"
+},
+{
+"id": "w-my-hat-goes-on-my-head",
+"text": "My hat goes on my head.",
+"rate": "-20%"
+},
+{
+"id": "w-my-scarf-keeps-my-baby-brother-warm",
+"text": "My scarf keeps my baby brother warm.",
+"rate": "-20%"
+},
+{
 "id": "w-put-on-your-hat",
 "text": "Put on your hat.",
 "rate": "-20%"
@@ -4656,6 +5081,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-boo-buys-bread",
+"text": "Boo buys bread.",
+"rate": "-20%"
+},
+{
+"id": "w-boo-buys-milk",
+"text": "Boo buys milk.",
+"rate": "-20%"
+},
+{
+"id": "w-boo-buys-eggs",
+"text": "Boo buys eggs.",
+"rate": "-20%"
+},
+{
+"id": "w-boo-wants-a-mango",
+"text": "Boo wants a mango.",
+"rate": "-20%"
+},
+{
+"id": "w-boo-wants-grapes",
+"text": "Boo wants grapes.",
+"rate": "-20%"
+},
+{
+"id": "w-boo-wants-a-pear",
+"text": "Boo wants a pear.",
+"rate": "-20%"
+},
+{
+"id": "w-first-noodles",
+"text": "First, noodles.",
+"rate": "-20%"
+},
+{
+"id": "w-then-a-hot-dog",
+"text": "Then, a hot dog.",
+"rate": "-20%"
+},
+{
+"id": "w-last-a-cupcake",
+"text": "Last, a cupcake!",
+"rate": "-20%"
+},
+{
 "id": "w-an-apple-please",
 "text": "An apple, please.",
 "rate": "-20%"
@@ -4877,7 +5347,7 @@
 },
 {
 "id": "w-orange-juice",
-"text": "Orange juice.",
+"text": "orange juice",
 "rate": "-20%"
 },
 {
@@ -5098,6 +5568,46 @@
 {
 "id": "w-a-square-picture",
 "text": "A square picture.",
+"rate": "-20%"
+},
+{
+"id": "w-a-red-heart",
+"text": "A red heart.",
+"rate": "-20%"
+},
+{
+"id": "w-a-blue-triangle",
+"text": "A blue triangle.",
+"rate": "-20%"
+},
+{
+"id": "w-a-green-star",
+"text": "A green star.",
+"rate": "-20%"
+},
+{
+"id": "w-a-yellow-diamond",
+"text": "A yellow diamond.",
+"rate": "-20%"
+},
+{
+"id": "w-a-pink-circle",
+"text": "A pink circle.",
+"rate": "-20%"
+},
+{
+"id": "w-an-orange-rectangle",
+"text": "An orange rectangle.",
+"rate": "-20%"
+},
+{
+"id": "w-a-purple-square",
+"text": "A purple square.",
+"rate": "-20%"
+},
+{
+"id": "w-a-red-oval",
+"text": "A red oval.",
 "rate": "-20%"
 },
 {
@@ -5536,6 +6046,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-my-name-is-ben-i-like-cars",
+"text": "My name is Ben. I like cars.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-lily-and-i-like-cats",
+"text": "I am Lily, and I like cats.",
+"rate": "-20%"
+},
+{
+"id": "w-i-have-one-little-sister",
+"text": "I have one little sister.",
+"rate": "-20%"
+},
+{
+"id": "w-my-pet-can-swim",
+"text": "My pet can swim.",
+"rate": "-20%"
+},
+{
+"id": "w-my-pet-says-woof",
+"text": "My pet says woof.",
+"rate": "-20%"
+},
+{
+"id": "w-i-am-four-look-at-my-balloons",
+"text": "I am four. Look at my balloons!",
+"rate": "-20%"
+},
+{
+"id": "w-i-go-to-school-with-this-bag",
+"text": "I go to school with this bag.",
+"rate": "-20%"
+},
+{
+"id": "w-bye-bye-see-you",
+"text": "Bye, bye! See you!",
+"rate": "-20%"
+},
+{
 "id": "w-look-i-have-a-kite",
 "text": "Look! I have a kite.",
 "rate": "-20%"
@@ -5971,6 +6521,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-look-i-can-sing",
+"text": "Look, I can sing!",
+"rate": "-20%"
+},
+{
+"id": "w-look-i-can-dance",
+"text": "Look, I can dance!",
+"rate": "-20%"
+},
+{
+"id": "w-look-i-can-clap",
+"text": "Look, I can clap!",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-draw-a-house",
+"text": "I can draw a house.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-play-the-drum",
+"text": "I can play the drum.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-read-a-story",
+"text": "I can read a story.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-surf-on-the-sea",
+"text": "I can surf on the sea.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-climb-the-rock",
+"text": "I can climb the rock.",
+"rate": "-20%"
+},
+{
+"id": "w-i-can-ride-my-new-bike",
+"text": "I can ride my new bike.",
+"rate": "-20%"
+},
+{
 "id": "w-i-can-sing",
 "text": "I can sing.",
 "rate": "-20%"
@@ -6123,11 +6718,6 @@
 {
 "id": "w-a-cat-cant-fly",
 "text": "A cat can't fly.",
-"rate": "-20%"
-},
-{
-"id": "w-i-can-play-the-drum",
-"text": "I can play the drum.",
 "rate": "-20%"
 },
 {
@@ -6373,6 +6963,56 @@
 {
 "id": "w-it-is-so-hot-i-want-to-eat-this",
 "text": "It is so hot. I want to eat this.",
+"rate": "-20%"
+},
+{
+"id": "w-for-a-hot-day",
+"text": "For a hot day.",
+"rate": "-20%"
+},
+{
+"id": "w-for-a-cold-day",
+"text": "For a cold day.",
+"rate": "-20%"
+},
+{
+"id": "w-sunglasses-for-the-sun",
+"text": "Sunglasses for the sun.",
+"rate": "-20%"
+},
+{
+"id": "w-a-scarf-for-the-snow",
+"text": "A scarf for the snow.",
+"rate": "-20%"
+},
+{
+"id": "w-ice-cream-yum",
+"text": "Ice cream, yum!",
+"rate": "-20%"
+},
+{
+"id": "w-gloves-for-my-cold-hands",
+"text": "Gloves for my cold hands.",
+"rate": "-20%"
+},
+{
+"id": "w-shorts-for-the-beach",
+"text": "Shorts for the beach.",
+"rate": "-20%"
+},
+{
+"id": "w-a-big-warm-coat",
+"text": "A big warm coat.",
+"rate": "-20%"
+},
+{
+"id": "w-a-swimsuit-for-the-pool",
+"text": "A swimsuit for the pool.",
+"rate": "-20%"
+},
+{
+"id": "w-hot-soup-yum",
+"text": "Hot soup, yum!",
 "rate": "-20%"
 },
 {
@@ -6798,6 +7438,46 @@
 {
 "id": "w-boo-goes-to-bed",
 "text": "Boo goes to bed.",
+"rate": "-20%"
+},
+{
+"id": "w-time-to-brush-your-teeth",
+"text": "Time to brush your teeth!",
+"rate": "-20%"
+},
+{
+"id": "w-time-to-have-a-shower",
+"text": "Time to have a shower!",
+"rate": "-20%"
+},
+{
+"id": "w-time-to-eat-your-cereal",
+"text": "Time to eat your cereal!",
+"rate": "-20%"
+},
+{
+"id": "w-time-to-go-to-school",
+"text": "Time to go to school!",
+"rate": "-20%"
+},
+{
+"id": "w-time-to-put-on-your-shoes",
+"text": "Time to put on your shoes!",
+"rate": "-20%"
+},
+{
+"id": "w-time-to-read-a-story",
+"text": "Time to read a story!",
+"rate": "-20%"
+},
+{
+"id": "w-time-to-go-to-bed",
+"text": "Time to go to bed!",
+"rate": "-20%"
+},
+{
+"id": "w-time-to-wash-your-hands",
+"text": "Time to wash your hands!",
 "rate": "-20%"
 },
 {
@@ -7236,6 +7916,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-the-pencil-is-on-the-desk",
+"text": "The pencil is on the desk.",
+"rate": "-20%"
+},
+{
+"id": "w-the-bag-is-under-the-desk",
+"text": "The bag is under the desk.",
+"rate": "-20%"
+},
+{
+"id": "w-the-new-laptop-is-on-the-box",
+"text": "The new laptop is on the box.",
+"rate": "-20%"
+},
+{
+"id": "w-the-crayon-is-next-to-the-box",
+"text": "The crayon is next to the box.",
+"rate": "-20%"
+},
+{
+"id": "w-the-scissors-are-in-the-box",
+"text": "The scissors are in the box.",
+"rate": "-20%"
+},
+{
+"id": "w-the-red-book-is-on-the-desk",
+"text": "The red book is on the desk.",
+"rate": "-20%"
+},
+{
 "id": "w-there-are-three-rulers",
 "text": "There are three rulers.",
 "rate": "-20%"
@@ -7446,11 +8156,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-i-write-in-my-notebook",
-"text": "I write in my notebook.",
-"rate": "-20%"
-},
-{
 "id": "w-i-paint-with-my-brush",
 "text": "I paint with my brush.",
 "rate": "-20%"
@@ -7578,6 +8283,46 @@
 {
 "id": "w-the-train-is-new",
 "text": "The train is new.",
+"rate": "-20%"
+},
+{
+"id": "w-the-boy-has-got-a-guitar",
+"text": "The boy has got a guitar.",
+"rate": "-20%"
+},
+{
+"id": "w-the-girl-has-got-a-kite",
+"text": "The girl has got a kite.",
+"rate": "-20%"
+},
+{
+"id": "w-the-baby-has-got-a-teddy-bear",
+"text": "The baby has got a teddy bear.",
+"rate": "-20%"
+},
+{
+"id": "w-the-boy-has-got-a-bike",
+"text": "The boy has got a bike.",
+"rate": "-20%"
+},
+{
+"id": "w-the-girl-has-got-a-ball",
+"text": "The girl has got a ball.",
+"rate": "-20%"
+},
+{
+"id": "w-the-boy-has-got-a-balloon",
+"text": "The boy has got a balloon.",
+"rate": "-20%"
+},
+{
+"id": "w-the-dog-has-got-the-ball",
+"text": "The dog has got the ball.",
+"rate": "-20%"
+},
+{
+"id": "w-the-doll-is-next-to-the-ball",
+"text": "The doll is next to the ball.",
 "rate": "-20%"
 },
 {
@@ -7718,11 +8463,6 @@
 {
 "id": "w-the-bus-is-big",
 "text": "The bus is big.",
-"rate": "-20%"
-},
-{
-"id": "w-the-kite-can-fly",
-"text": "The kite can fly.",
 "rate": "-20%"
 },
 {
@@ -7968,6 +8708,36 @@
 {
 "id": "w-it-has-got-two-arms",
 "text": "It has got two arms.",
+"rate": "-20%"
+},
+{
+"id": "w-two-eyes-and-a-tail-same-same",
+"text": "Two eyes and a tail. Same, same!",
+"rate": "-20%"
+},
+{
+"id": "w-one-big-eye-same-same",
+"text": "One big eye. Same, same!",
+"rate": "-20%"
+},
+{
+"id": "w-four-eyes-same-same",
+"text": "Four eyes. Same, same!",
+"rate": "-20%"
+},
+{
+"id": "w-six-arms-same-same",
+"text": "Six arms. Same, same!",
+"rate": "-20%"
+},
+{
+"id": "w-three-eyes-same-same",
+"text": "Three eyes. Same, same!",
+"rate": "-20%"
+},
+{
+"id": "w-four-arms-and-one-eye-same",
+"text": "Four arms and one eye. Same!",
 "rate": "-20%"
 },
 {
@@ -8363,6 +9133,46 @@
 {
 "id": "w-pass-me-the-hammer",
 "text": "Pass me the hammer.",
+"rate": "-20%"
+},
+{
+"id": "w-the-farmer-grows-potatoes",
+"text": "The farmer grows potatoes.",
+"rate": "-20%"
+},
+{
+"id": "w-the-waiter-brings-it-to-me",
+"text": "The waiter brings it to me.",
+"rate": "-20%"
+},
+{
+"id": "w-the-teacher-says-hello",
+"text": "The teacher says hello.",
+"rate": "-20%"
+},
+{
+"id": "w-the-policeman-says-stop",
+"text": "The policeman says stop.",
+"rate": "-20%"
+},
+{
+"id": "w-the-pilot-says-goodbye",
+"text": "The pilot says goodbye.",
+"rate": "-20%"
+},
+{
+"id": "w-call-the-fireman",
+"text": "Call the fireman!",
+"rate": "-20%"
+},
+{
+"id": "w-call-the-doctor",
+"text": "Call the doctor!",
+"rate": "-20%"
+},
+{
+"id": "w-call-the-builder",
+"text": "Call the builder!",
 "rate": "-20%"
 },
 {
@@ -8801,6 +9611,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-we-go-to-the-park-by-bike",
+"text": "We go to the park by bike.",
+"rate": "-20%"
+},
+{
+"id": "w-we-play-on-the-slide",
+"text": "We play on the slide.",
+"rate": "-20%"
+},
+{
+"id": "w-we-eat-ice-cream",
+"text": "We eat ice cream.",
+"rate": "-20%"
+},
+{
+"id": "w-now-i-see-a-frog",
+"text": "Now I see a frog.",
+"rate": "-20%"
+},
+{
+"id": "w-look-a-ladybug",
+"text": "Look, a ladybug!",
+"rate": "-20%"
+},
+{
+"id": "w-fly-your-kite",
+"text": "Fly your kite!",
+"rate": "-20%"
+},
+{
+"id": "w-throw-the-ball",
+"text": "Throw the ball!",
+"rate": "-20%"
+},
+{
+"id": "w-catch-the-frisbee",
+"text": "Catch the frisbee!",
+"rate": "-20%"
+},
+{
 "id": "w-the-cat-is-in-the-box",
 "text": "The cat is in the box.",
 "rate": "-20%"
@@ -8883,11 +9733,6 @@
 {
 "id": "w-we-sit-under-the-tree",
 "text": "We sit under the tree.",
-"rate": "-20%"
-},
-{
-"id": "w-we-eat-ice-cream",
-"text": "We eat ice cream.",
 "rate": "-20%"
 },
 {
@@ -9191,6 +10036,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-this-is-grandpa-he-is-funny",
+"text": "This is Grandpa. He is funny.",
+"rate": "-20%"
+},
+{
+"id": "w-this-is-grandma-she-is-nice",
+"text": "This is Grandma. She is nice.",
+"rate": "-20%"
+},
+{
+"id": "w-this-is-mum-she-is-tall",
+"text": "This is Mum. She is tall.",
+"rate": "-20%"
+},
+{
+"id": "w-here-is-my-dad",
+"text": "Here is my dad.",
+"rate": "-20%"
+},
+{
+"id": "w-here-is-my-aunt-her-hair-is-red",
+"text": "Here is my aunt. Her hair is red.",
+"rate": "-20%"
+},
+{
+"id": "w-here-is-my-baby-cousin",
+"text": "Here is my baby cousin.",
+"rate": "-20%"
+},
+{
+"id": "w-my-brother-is-eight",
+"text": "My brother is eight.",
+"rate": "-20%"
+},
+{
+"id": "w-my-sister-is-six",
+"text": "My sister is six.",
+"rate": "-20%"
+},
+{
+"id": "w-our-dog-is-two",
+"text": "Our dog is two.",
+"rate": "-20%"
+},
+{
 "id": "w-my-grandma-has-got-white-hair",
 "text": "My grandma has got white hair.",
 "rate": "-20%"
@@ -9293,11 +10183,6 @@
 {
 "id": "w-my-grandpa-is-seventy",
 "text": "My grandpa is seventy.",
-"rate": "-20%"
-},
-{
-"id": "w-my-sister-is-six",
-"text": "My sister is six.",
 "rate": "-20%"
 },
 {
@@ -9581,8 +10466,18 @@
 "rate": "-20%"
 },
 {
-"id": "w-shoes",
-"text": "shoes",
+"id": "w-desk",
+"text": "desk",
+"rate": "-20%"
+},
+{
+"id": "w-door",
+"text": "door",
+"rate": "-20%"
+},
+{
+"id": "w-tail",
+"text": "tail",
 "rate": "-20%"
 },
 {
@@ -9591,8 +10486,73 @@
 "rate": "-20%"
 },
 {
+"id": "w-cup",
+"text": "cup",
+"rate": "-20%"
+},
+{
+"id": "w-cap",
+"text": "cap",
+"rate": "-20%"
+},
+{
+"id": "w-cook",
+"text": "cook",
+"rate": "-20%"
+},
+{
+"id": "w-clock",
+"text": "clock",
+"rate": "-20%"
+},
+{
+"id": "w-shoes",
+"text": "shoes",
+"rate": "-20%"
+},
+{
+"id": "w-sheep",
+"text": "sheep",
+"rate": "-20%"
+},
+{
+"id": "w-shops",
+"text": "shops",
+"rate": "-20%"
+},
+{
+"id": "w-shells",
+"text": "shells",
+"rate": "-20%"
+},
+{
+"id": "w-sharks",
+"text": "sharks",
+"rate": "-20%"
+},
+{
 "id": "w-shorts",
 "text": "shorts",
+"rate": "-20%"
+},
+{
+"id": "w-handbag",
+"text": "handbag",
+"rate": "-20%"
+},
+{
+"id": "w-hand",
+"text": "hand",
+"rate": "-20%"
+},
+{
+"id": "w-hamster",
+"text": "hamster",
+"rate": "-20%"
+},
+{
+"id": "w-games",
+"text": "games",
 "rate": "-20%"
 },
 {
@@ -9771,11 +10731,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-door",
-"text": "door",
-"rate": "-20%"
-},
-{
 "id": "w-pan",
 "text": "pan",
 "rate": "-20%"
@@ -9788,11 +10743,6 @@
 {
 "id": "w-house",
 "text": "house",
-"rate": "-20%"
-},
-{
-"id": "w-clock",
-"text": "clock",
 "rate": "-20%"
 },
 {
@@ -9843,6 +10793,36 @@
 {
 "id": "w-bread",
 "text": "bread",
+"rate": "-20%"
+},
+{
+"id": "w-i-sleep-here-at-night",
+"text": "I sleep here at night.",
+"rate": "-20%"
+},
+{
+"id": "w-i-wash-my-body-here",
+"text": "I wash my body here.",
+"rate": "-20%"
+},
+{
+"id": "w-i-sit-here-and-watch-tv",
+"text": "I sit here and watch TV.",
+"rate": "-20%"
+},
+{
+"id": "w-i-look-at-my-face-here",
+"text": "I look at my face here.",
+"rate": "-20%"
+},
+{
+"id": "w-it-rings-at-seven",
+"text": "It rings at seven.",
+"rate": "-20%"
+},
+{
+"id": "w-i-go-in-and-out-here",
+"text": "I go in and out here.",
 "rate": "-20%"
 },
 {
@@ -10018,11 +10998,6 @@
 {
 "id": "w-lamp",
 "text": "lamp",
-"rate": "-20%"
-},
-{
-"id": "w-cup",
-"text": "cup",
 "rate": "-20%"
 },
 {
@@ -10203,6 +11178,36 @@
 {
 "id": "w-we-drink-milk-every-morning",
 "text": "We drink milk every morning.",
+"rate": "-20%"
+},
+{
+"id": "w-food-goes-here",
+"text": "Food goes here.",
+"rate": "-20%"
+},
+{
+"id": "w-drinks-go-here",
+"text": "Drinks go here.",
+"rate": "-20%"
+},
+{
+"id": "w-noodles",
+"text": "noodles",
+"rate": "-20%"
+},
+{
+"id": "w-burger",
+"text": "burger",
+"rate": "-20%"
+},
+{
+"id": "w-coffee",
+"text": "coffee",
+"rate": "-20%"
+},
+{
+"id": "w-glass-of-milk",
+"text": "glass of milk",
 "rate": "-20%"
 },
 {
@@ -10476,6 +11481,31 @@
 "rate": "-20%"
 },
 {
+"id": "w-boy",
+"text": "boy",
+"rate": "-20%"
+},
+{
+"id": "w-girl",
+"text": "girl",
+"rate": "-20%"
+},
+{
+"id": "w-baby",
+"text": "baby",
+"rate": "-20%"
+},
+{
+"id": "w-friends",
+"text": "friends",
+"rate": "-20%"
+},
+{
+"id": "w-smile",
+"text": "smile",
+"rate": "-20%"
+},
+{
 "id": "w-she-has-got-long-hair",
 "text": "She has got long hair.",
 "rate": "-20%"
@@ -10506,18 +11536,8 @@
 "rate": "-20%"
 },
 {
-"id": "w-baby",
-"text": "baby",
-"rate": "-20%"
-},
-{
 "id": "w-teacher",
 "text": "teacher",
-"rate": "-20%"
-},
-{
-"id": "w-tail",
-"text": "tail",
 "rate": "-20%"
 },
 {
@@ -10548,11 +11568,6 @@
 {
 "id": "w-monsters",
 "text": "monsters",
-"rate": "-20%"
-},
-{
-"id": "w-friends",
-"text": "friends",
 "rate": "-20%"
 },
 {
@@ -10857,6 +11872,51 @@
 "rate": "-20%"
 },
 {
+"id": "w-first-we-saw-the-zebras",
+"text": "First, we saw the zebras.",
+"rate": "-20%"
+},
+{
+"id": "w-next-we-saw-the-lions",
+"text": "Next, we saw the lions.",
+"rate": "-20%"
+},
+{
+"id": "w-then-we-saw-the-snakes",
+"text": "Then, we saw the snakes.",
+"rate": "-20%"
+},
+{
+"id": "w-the-panda-was-asleep",
+"text": "The panda was asleep.",
+"rate": "-20%"
+},
+{
+"id": "w-the-monkey-was-funny",
+"text": "The monkey was funny.",
+"rate": "-20%"
+},
+{
+"id": "w-the-crocodile-was-in-the-water",
+"text": "The crocodile was in the water.",
+"rate": "-20%"
+},
+{
+"id": "w-i-like-the-penguins",
+"text": "I like the penguins.",
+"rate": "-20%"
+},
+{
+"id": "w-i-love-the-tall-giraffe",
+"text": "I love the tall giraffe.",
+"rate": "-20%"
+},
+{
+"id": "w-my-favourite-is-the-hippo",
+"text": "My favourite is the hippo.",
+"rate": "-20%"
+},
+{
 "id": "w-i-am-big-and-grey-i-have-got-a-long-nose",
 "text": "I am big and grey. I have got a long nose.",
 "rate": "-20%"
@@ -11157,6 +12217,66 @@
 "rate": "-20%"
 },
 {
+"id": "w-spider",
+"text": "spider",
+"rate": "-20%"
+},
+{
+"id": "w-spaghetti",
+"text": "spaghetti",
+"rate": "-20%"
+},
+{
+"id": "w-salt",
+"text": "salt",
+"rate": "-20%"
+},
+{
+"id": "w-sand",
+"text": "sand",
+"rate": "-20%"
+},
+{
+"id": "w-pen",
+"text": "pen",
+"rate": "-20%"
+},
+{
+"id": "w-pie",
+"text": "pie",
+"rate": "-20%"
+},
+{
+"id": "w-pig",
+"text": "pig",
+"rate": "-20%"
+},
+{
+"id": "w-cards",
+"text": "cards",
+"rate": "-20%"
+},
+{
+"id": "w-carrots",
+"text": "carrots",
+"rate": "-20%"
+},
+{
+"id": "w-cars",
+"text": "cars",
+"rate": "-20%"
+},
+{
+"id": "w-plant",
+"text": "plant",
+"rate": "-20%"
+},
+{
+"id": "w-plate",
+"text": "plate",
+"rate": "-20%"
+},
+{
 "id": "w-hamburger",
 "text": "hamburger",
 "rate": "-20%"
@@ -11174,11 +12294,6 @@
 {
 "id": "w-onions",
 "text": "onions",
-"rate": "-20%"
-},
-{
-"id": "w-carrots",
-"text": "carrots",
 "rate": "-20%"
 },
 {
@@ -11297,18 +12412,8 @@
 "rate": "-20%"
 },
 {
-"id": "w-coffee",
-"text": "coffee",
-"rate": "-20%"
-},
-{
 "id": "w-cold-milk",
 "text": "cold milk",
-"rate": "-20%"
-},
-{
-"id": "w-noodles",
-"text": "noodles",
 "rate": "-20%"
 },
 {
@@ -11357,18 +12462,8 @@
 "rate": "-20%"
 },
 {
-"id": "w-burger",
-"text": "burger",
-"rate": "-20%"
-},
-{
 "id": "w-the-cat-is-on-the-bed",
 "text": "The cat is on the bed.",
-"rate": "-20%"
-},
-{
-"id": "w-the-bag-is-under-the-desk",
-"text": "The bag is under the desk.",
 "rate": "-20%"
 },
 {
@@ -11457,6 +12552,36 @@
 "rate": "-20%"
 },
 {
+"id": "w-there-is-a-clock-next-to-my-bed",
+"text": "There is a clock next to my bed.",
+"rate": "-20%"
+},
+{
+"id": "w-my-room-is-small-and-nice",
+"text": "My room is small and nice.",
+"rate": "-20%"
+},
+{
+"id": "w-i-have-got-two-big-windows",
+"text": "I have got two big windows.",
+"rate": "-20%"
+},
+{
+"id": "w-the-sofa-is-under-the-picture",
+"text": "The sofa is under the picture.",
+"rate": "-20%"
+},
+{
+"id": "w-where-is-my-new-lamp",
+"text": "Where is my new lamp?",
+"rate": "-20%"
+},
+{
+"id": "w-all-my-toys-are-in-a-box",
+"text": "All my toys are in a box.",
+"rate": "-20%"
+},
+{
 "id": "w-the-bag-is-next-to-the-chair",
 "text": "The bag is next to the chair.",
 "rate": "-20%"
@@ -11494,11 +12619,6 @@
 {
 "id": "w-my-toys-are-in-the-box",
 "text": "My toys are in the box.",
-"rate": "-20%"
-},
-{
-"id": "w-i-sit-on-my-chair",
-"text": "I sit on my chair.",
 "rate": "-20%"
 },
 {
@@ -11697,16 +12817,6 @@
 "rate": "-20%"
 },
 {
-"id": "w-sheep",
-"text": "sheep",
-"rate": "-20%"
-},
-{
-"id": "w-spider",
-"text": "spider",
-"rate": "-20%"
-},
-{
 "id": "w-the-spider-has-got-eight-legs",
 "text": "The spider has got eight legs.",
 "rate": "-20%"
@@ -11744,6 +12854,51 @@
 {
 "id": "w-this-animal-lives-in-a-shell",
 "text": "This animal lives in a shell.",
+"rate": "-20%"
+},
+{
+"id": "w-the-horse-is-running",
+"text": "The horse is running.",
+"rate": "-20%"
+},
+{
+"id": "w-the-duck-is-swimming",
+"text": "The duck is swimming.",
+"rate": "-20%"
+},
+{
+"id": "w-the-bird-is-flying",
+"text": "The bird is flying.",
+"rate": "-20%"
+},
+{
+"id": "w-the-cow-is-eating-grass",
+"text": "The cow is eating grass.",
+"rate": "-20%"
+},
+{
+"id": "w-the-cat-is-drinking-milk",
+"text": "The cat is drinking milk.",
+"rate": "-20%"
+},
+{
+"id": "w-the-pig-is-sleeping",
+"text": "The pig is sleeping.",
+"rate": "-20%"
+},
+{
+"id": "w-the-rabbit-is-jumping",
+"text": "The rabbit is jumping.",
+"rate": "-20%"
+},
+{
+"id": "w-the-spider-is-climbing-the-wall",
+"text": "The spider is climbing the wall.",
+"rate": "-20%"
+},
+{
+"id": "w-the-dog-is-playing-with-a-ball",
+"text": "The dog is playing with a ball.",
 "rate": "-20%"
 },
 {
@@ -11789,11 +12944,6 @@
 {
 "id": "w-sing",
 "text": "sing",
-"rate": "-20%"
-},
-{
-"id": "w-cook",
-"text": "cook",
 "rate": "-20%"
 },
 {
@@ -11937,18 +13087,8 @@
 "rate": "-20%"
 },
 {
-"id": "w-the-rabbit-is-jumping",
-"text": "The rabbit is jumping.",
-"rate": "-20%"
-},
-{
 "id": "w-the-fish-is-swimming",
 "text": "The fish is swimming.",
-"rate": "-20%"
-},
-{
-"id": "w-the-bird-is-flying",
-"text": "The bird is flying.",
 "rate": "-20%"
 },
 {
@@ -12034,11 +13174,6 @@
 {
 "id": "w-shell",
 "text": "shell",
-"rate": "-20%"
-},
-{
-"id": "w-shells",
-"text": "shells",
 "rate": "-20%"
 },
 {
@@ -12147,6 +13282,46 @@
 "rate": "-20%"
 },
 {
+"id": "w-it-has-got-big-teeth-and-lives-in-the-sea",
+"text": "It has got big teeth and lives in the sea.",
+"rate": "-20%"
+},
+{
+"id": "w-you-can-find-it-on-the-sand",
+"text": "You can find it on the sand.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-a-very-big-animal-in-the-sea",
+"text": "It is a very big animal in the sea.",
+"rate": "-20%"
+},
+{
+"id": "w-it-takes-us-out-on-the-sea",
+"text": "It takes us out on the sea.",
+"rate": "-20%"
+},
+{
+"id": "w-we-put-sand-in-it",
+"text": "We put sand in it.",
+"rate": "-20%"
+},
+{
+"id": "w-it-is-an-animal-with-eight-arms",
+"text": "It is an animal with eight arms.",
+"rate": "-20%"
+},
+{
+"id": "w-we-hit-it-over-a-net",
+"text": "We hit it over a net.",
+"rate": "-20%"
+},
+{
+"id": "w-we-sit-under-it-when-it-is-hot",
+"text": "We sit under it when it is hot.",
+"rate": "-20%"
+},
+{
 "id": "w-there-is-one-crab",
 "text": "There is one crab.",
 "rate": "-20%"
@@ -12249,11 +13424,6 @@
 {
 "id": "w-let-us-go-to-the-beach",
 "text": "Let us go to the beach!",
-"rate": "-20%"
-},
-{
-"id": "w-sand",
-"text": "sand",
 "rate": "-20%"
 },
 {
@@ -12699,6 +13869,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-wheres-mum",
+"text": "Where's Mum?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-there-a-lift-here",
+"text": "Is there a lift here?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whats-behind-the-sofa",
+"text": "What's behind the sofa?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-many-floors-has-your-house-got",
+"text": "How many floors has your house got?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-you-close-the-window",
+"text": "Can you close the window?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-which-is-your-bedroom",
+"text": "Which is your bedroom?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-you-drink-water-from-this",
 "text": "You drink water from this.",
 "rate": "-10%",
@@ -12815,6 +14021,42 @@
 {
 "id": "w-whose-torch-is-on-the-table",
 "text": "Whose torch is on the table?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-got-your-keys",
+"text": "Have you got your keys?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whats-in-that-big-bag",
+"text": "What's in that big bag?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-we-need-an-umbrella",
+"text": "Do we need an umbrella?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whose-water-bottle-is-this",
+"text": "Whose water bottle is this?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-where-did-you-put-my-phone",
+"text": "Where did you put my phone?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-shall-i-take-a-sweater",
+"text": "Shall I take a sweater?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -12951,6 +14193,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-can-you-swim",
+"text": "Can you swim?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-who-taught-you-to-cook",
+"text": "Who taught you to cook?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-are-you-good-at-drawing",
+"text": "Are you good at drawing?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-high-can-you-jump",
+"text": "How high can you jump?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-instrument-do-you-play",
+"text": "What instrument do you play?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-can-your-baby-brother-walk",
+"text": "Can your baby brother walk?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-can-i-have-some-orange-juice-please-i-dont-want-milk",
 "text": "Can I have some orange juice, please? I don't want milk.",
 "rate": "-10%",
@@ -13019,6 +14297,42 @@
 {
 "id": "w-we-have-pancakes-for-breakfast-on-sundays",
 "text": "We have pancakes for breakfast on Sundays.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-are-you-hungry",
+"text": "Are you hungry?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-would-you-like-some-more-soup",
+"text": "Would you like some more soup?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-did-you-have-for-breakfast",
+"text": "What did you have for breakfast?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-can-you-pass-me-the-salt",
+"text": "Can you pass me the salt?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-there-any-juice",
+"text": "Is there any juice?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whats-your-favourite-food",
+"text": "What's your favourite food?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -13103,6 +14417,42 @@
 {
 "id": "w-dad-always-reads-me-a-story-before-i-go-to-sleep",
 "text": "Dad always reads me a story before I go to sleep.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-you-get-up-early",
+"text": "Do you get up early?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-walk-to-school",
+"text": "Do you walk to school?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-got-a-lot-of-homework",
+"text": "Have you got a lot of homework?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-who-gets-up-first-in-your-family",
+"text": "Who gets up first in your family?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-are-you-ready-for-bed",
+"text": "Are you ready for bed?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-do-you-feel-after-a-long-day",
+"text": "How do you feel after a long day?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -13223,6 +14573,42 @@
 {
 "id": "w-the-teacher-wrote-a-new-word-on-the-board",
 "text": "The teacher wrote a new word on the board.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-you-like-science",
+"text": "Do you like science?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-can-i-borrow-your-ruler",
+"text": "Can I borrow your ruler?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-do-you-spell-beautiful",
+"text": "How do you spell \"beautiful\"?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-who-is-your-new-teacher",
+"text": "Who is your new teacher?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-this-answer-right",
+"text": "Is this answer right?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-page-are-we-on",
+"text": "What page are we on?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -13427,6 +14813,42 @@
 {
 "id": "w-can-you-feed-the-rabbit-lucy-im-washing-the-dog",
 "text": "Can you feed the rabbit, Lucy? I'm washing the dog.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-are-you-going-to-do-after-school",
+"text": "What are you going to do after school?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-want-to-come-to-my-house",
+"text": "Do you want to come to my house?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whats-on-tv",
+"text": "What's on TV?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-feed-the-cat",
+"text": "Did you feed the cat?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-i-use-your-computer",
+"text": "Can I use your computer?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-wheres-your-homework",
+"text": "Where's your homework?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -13673,6 +15095,42 @@
 {
 "id": "w-my-sister-is-a-nurse-at-the-childrens-hospital-in-town",
 "text": "My sister is a nurse at the children's hospital in town.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whats-your-sisters-job",
+"text": "What's your sister's job?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-where-does-he-work",
+"text": "Where does he work?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-you-want-to-be-a-pilot",
+"text": "Do you want to be a pilot?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-time-does-dad-finish-work",
+"text": "What time does Dad finish work?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-your-job-difficult",
+"text": "Is your job difficult?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whos-that-man-in-the-white-hat",
+"text": "Who's that man in the white hat?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -13929,6 +15387,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-how-do-you-go-to-work",
+"text": "How do you go to work?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whens-the-next-bus",
+"text": "When's the next bus?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-you-drive",
+"text": "Can you drive?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-where-does-this-train-go",
+"text": "Where does this train go?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-i-sit-here",
+"text": "Can I sit here?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-are-we-stopping",
+"text": "Why are we stopping?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-you-wear-this-on-your-arm-to-know-the-time",
 "text": "You wear this on your arm to know the time.",
 "rate": "-10%",
@@ -14181,6 +15675,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-what-do-you-want-to-buy",
+"text": "What do you want to buy?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-much-is-this",
+"text": "How much is this?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-you-have-this-in-red",
+"text": "Do you have this in red?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-buy-anything-nice",
+"text": "Did you buy anything nice?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-when-does-the-shop-close",
+"text": "When does the shop close?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-need-a-bag-for-those",
+"text": "Do you need a bag for those?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-you-can-swim-in-the-sea-and-play-in-the-sand-here",
 "text": "You can swim in the sea and play in the sand here.",
 "rate": "-10%",
@@ -14297,6 +15827,42 @@
 {
 "id": "w-they-had-a-picnic-under-a-tall-tree",
 "text": "They had a picnic under a tall tree.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-where-did-you-go-last-weekend",
+"text": "Where did you go last weekend?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-the-water-cold",
+"text": "Is the water cold?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-can-you-see-from-the-hill",
+"text": "What can you see from the hill?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-see-any-stars",
+"text": "Did you see any stars?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-shall-we-sit-under-that-tree",
+"text": "Shall we sit under that tree?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-long-is-this-river",
+"text": "How long is this river?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -14501,6 +16067,42 @@
 {
 "id": "w-that-is-the-longest-river-in-our-country",
 "text": "That is the longest river in our country.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whats-your-new-house-like",
+"text": "What's your new house like?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-your-bag-heavy",
+"text": "Is your bag heavy?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-does-your-dog-look-like",
+"text": "What does your dog look like?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-was-the-test-easy",
+"text": "Was the test easy?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-which-cake-is-better",
+"text": "Which cake is better?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-was-the-party",
+"text": "How was the party?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -14799,6 +16401,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-who-are-you-playing-against-today",
+"text": "Who are you playing against today?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whats-the-score",
+"text": "What's the score?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-ever-tried-skiing",
+"text": "Have you ever tried skiing?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-long-is-the-match",
+"text": "How long is the match?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-i-need-a-racket",
+"text": "Do I need a racket?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-didnt-you-play-yesterday",
+"text": "Why didn't you play yesterday?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-whats-the-first-thing-you-do-in-the-morning",
 "text": "What's the first thing you do in the morning?",
 "rate": "-10%",
@@ -15039,6 +16677,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-do-you-prefer-rock-or-pop",
+"text": "Do you prefer rock or pop?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-can-you-play-anything-on-the-piano",
+"text": "Can you play anything on the piano?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-did-you-enjoy-the-festival",
+"text": "Did you enjoy the festival?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-who-wrote-this-song",
+"text": "Who wrote this song?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-you-hear-me-over-the-music",
+"text": "Can you hear me over the music?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-long-have-you-had-singing-lessons",
+"text": "How long have you had singing lessons?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-i-was-very-nervous-before-the-test",
 "text": "I was very nervous before the test.",
 "rate": "-10%",
@@ -15251,6 +16925,42 @@
 {
 "id": "w-the-museum-is-free-on-mondays-but-the-tour-costs-five-pounds",
 "text": "The museum is free on Mondays, but the tour costs five pounds.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-when-was-this-castle-built",
+"text": "When was this castle built?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-who-lived-here",
+"text": "Who lived here?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-was-your-school-like-grandad",
+"text": "What was your school like, Grandad?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-people-have-cars-then",
+"text": "Did people have cars then?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-happened-to-the-old-bridge",
+"text": "What happened to the old bridge?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-this-vase-very-old",
+"text": "Is this vase very old?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -15507,6 +17217,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-was-it-a-good-trip",
+"text": "Was it a good trip?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-many-bags-have-you-got",
+"text": "How many bags have you got?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-where-are-you-staying",
+"text": "Where are you staying?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-ever-been-to-italy",
+"text": "Have you ever been to Italy?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-time-do-we-arrive",
+"text": "What time do we arrive?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-got-your-boarding-pass",
+"text": "Have you got your boarding pass?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-you-put-this-on-your-bed-to-keep-warm",
 "text": "You put this on your bed to keep warm.",
 "rate": "-10%",
@@ -15639,6 +17385,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-do-you-share-your-bedroom",
+"text": "Do you share your bedroom?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-where-shall-i-put-this-lamp",
+"text": "Where shall I put this lamp?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-colour-are-you-going-to-paint-the-walls",
+"text": "What colour are you going to paint the walls?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-is-your-room-so-messy",
+"text": "Why is your room so messy?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-that-a-new-chair",
+"text": "Is that a new chair?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whats-in-that-drawer",
+"text": "What's in that drawer?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-this-jacket-is-lovely-but-i-need-a-bigger-size",
 "text": "This jacket is lovely, but I need a bigger size.",
 "rate": "-10%",
@@ -15707,6 +17489,42 @@
 {
 "id": "w-he-took-off-his-wet-socks-and-shoes",
 "text": "He took off his wet socks and shoes.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-this-shirt-made-of-cotton",
+"text": "Is this shirt made of cotton?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-does-this-tie-go-with-my-jacket",
+"text": "Does this tie go with my jacket?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-are-you-going-to-wear-tonight",
+"text": "What are you going to wear tonight?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-where-did-you-get-those-boots",
+"text": "Where did you get those boots?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-where-are-the-changing-rooms",
+"text": "Where are the changing rooms?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-prefer-stripes-or-spots",
+"text": "Do you prefer stripes or spots?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -15915,6 +17733,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-can-i-help-you-with-dinner",
+"text": "Can I help you with dinner?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-much-milk-do-we-need",
+"text": "How much milk do we need?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-does-it-need-more-salt",
+"text": "Does it need more salt?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whats-that-lovely-smell",
+"text": "What's that lovely smell?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-dinner-ready",
+"text": "Is dinner ready?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-bake-these-biscuits",
+"text": "Did you bake these biscuits?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-my-phones-battery-is-flat-can-i-use-yours-to-call-mum",
 "text": "My phone's battery is flat. Can I use yours to call Mum?",
 "rate": "-10%",
@@ -15987,6 +17841,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-whats-wrong-with-your-phone",
+"text": "What's wrong with your phone?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-get-my-message",
+"text": "Did you get my message?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-do-i-open-this-file",
+"text": "How do I open this file?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-play-computer-games",
+"text": "Do you play computer games?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-you-help-me-print-this",
+"text": "Can you help me print this?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-got-the-wi-fi-password",
+"text": "Have you got the Wi-Fi password?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-take-this-medicine-twice-a-day-after-breakfast-and-after-dinner",
 "text": "Take this medicine twice a day, after breakfast and after dinner.",
 "rate": "-10%",
@@ -16055,6 +17945,42 @@
 {
 "id": "w-you-should-not-eat-so-many-sweets",
 "text": "You should not eat so many sweets.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-are-you-feeling-today",
+"text": "How are you feeling today?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-where-does-it-hurt",
+"text": "Where does it hurt?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-got-a-temperature",
+"text": "Have you got a temperature?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-should-i-do",
+"text": "What should I do?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-often-should-i-take-this-medicine",
+"text": "How often should I take this medicine?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-happened-to-your-knee",
+"text": "What happened to your knee?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -16311,6 +18237,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-why-is-the-river-so-brown",
+"text": "Why is the river so brown?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-has-anyone-climbed-that-mountain",
+"text": "Has anyone climbed that mountain?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-you-see-the-moon",
+"text": "Can you see the moon?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-can-we-do-to-help-the-planet",
+"text": "What can we do to help the planet?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-ever-seen-a-desert",
+"text": "Have you ever seen a desert?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whats-in-that-cave",
+"text": "What's in that cave?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-it-says-moo-and-gives-us-milk",
 "text": "It says \"moo\" and gives us milk.",
 "rate": "-10%",
@@ -16427,6 +18389,42 @@
 {
 "id": "w-an-eagle-can-see-very-small-animals-from-the-sky",
 "text": "An eagle can see very small animals from the sky.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-that-a-real-spider",
+"text": "Is that a real spider?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-does-your-rabbit-eat",
+"text": "What does your rabbit eat?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-why-are-the-birds-so-noisy",
+"text": "Why are the birds so noisy?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-got-any-pets",
+"text": "Have you got any pets?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-i-touch-the-horse",
+"text": "Can I touch the horse?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-long-do-elephants-live",
+"text": "How long do elephants live?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -16635,6 +18633,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-is-there-anything-interesting-in-the-paper",
+"text": "Is there anything interesting in the paper?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-they-catch-the-thief",
+"text": "Did they catch the thief?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-this-story-true",
+"text": "Is this story true?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-who-took-this-photo",
+"text": "Who took this photo?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-you-buy-a-newspaper",
+"text": "Do you buy a newspaper?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-did-the-woman-see",
+"text": "What did the woman see?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-we-have-to-wear-a-uniform-at-school",
 "text": "We have to wear a uniform at school.",
 "rate": "-10%",
@@ -16767,6 +18801,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-what-do-you-have-to-wear",
+"text": "What do you have to wear?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-do-the-homework",
+"text": "Did you do the homework?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-we-use-our-phones-in-class",
+"text": "Can we use our phones in class?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whos-your-maths-teacher-this-year",
+"text": "Who's your maths teacher this year?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-did-you-do-in-the-exam",
+"text": "How did you do in the exam?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whats-for-school-lunch",
+"text": "What's for school lunch?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-my-cousin-lives-near-the-sea",
 "text": "My cousin lives near the sea.",
 "rate": "-10%",
@@ -16847,6 +18917,42 @@
 {
 "id": "w-our-neighbour-is-eighty-i-carry-her-shopping-upstairs-for-her",
 "text": "Our neighbour is eighty. I carry her shopping upstairs for her.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-did-you-two-meet",
+"text": "How did you two meet?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-get-on-with-your-brother",
+"text": "Do you get on with your brother?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whats-your-best-friend-like",
+"text": "What's your best friend like?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-who-do-you-look-like",
+"text": "Who do you look like?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-are-they-married",
+"text": "Are they married?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-when-will-i-see-you-again",
+"text": "When will I see you again?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -16967,6 +19073,42 @@
 {
 "id": "w-my-best-friend-is-as-tall-as-me",
 "text": "My best friend is as tall as me.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-does-the-new-girl-look-like",
+"text": "What does the new girl look like?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-peter-always-so-quiet",
+"text": "Is Peter always so quiet?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whos-the-funniest-person-in-your-class",
+"text": "Who's the funniest person in your class?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-think-im-lazy",
+"text": "Do you think I'm lazy?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-do-you-like-most-about-anna",
+"text": "What do you like most about Anna?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-made-any-new-friends",
+"text": "Have you made any new friends?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -17171,6 +19313,42 @@
 {
 "id": "w-how-long-did-the-journey-take",
 "text": "How long did the journey take?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-when-are-you-coming-back",
+"text": "When are you coming back?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-many-nights-would-you-like",
+"text": "How many nights would you like?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-has-the-train-left-yet",
+"text": "Has the train left yet?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-would-you-like-a-window-seat",
+"text": "Would you like a window seat?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-where-is-breakfast-served",
+"text": "Where is breakfast served?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-packed-your-passport",
+"text": "Have you packed your passport?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -17427,6 +19605,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-which-subject-do-you-find-hardest",
+"text": "Which subject do you find hardest?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-started-revising-yet",
+"text": "Have you started revising yet?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-mark-did-you-get",
+"text": "What mark did you get?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-can-you-explain-this-to-me",
+"text": "Can you explain this to me?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-when-do-the-exams-begin",
+"text": "When do the exams begin?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-hand-in-your-project",
+"text": "Did you hand in your project?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-windows-and-bottles-are-often-made-of-this",
 "text": "Windows and bottles are often made of this.",
 "rate": "-10%",
@@ -17543,6 +19757,42 @@
 {
 "id": "w-the-box-was-full-of-gold-coins",
 "text": "The box was full of gold coins.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whats-this-statue-made-of",
+"text": "What's this statue made of?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-it-real-gold",
+"text": "Is it real gold?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-do-you-use-this-for",
+"text": "What do you use this for?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-are-you-keeping-those-boxes",
+"text": "Why are you keeping those boxes?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-will-it-break-if-i-drop-it",
+"text": "Will it break if I drop it?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-who-invented-the-light-bulb",
+"text": "Who invented the light bulb?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -17799,6 +20049,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-can-i-go-out-tonight",
+"text": "Can I go out tonight?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-wash-up-yesterday",
+"text": "Did you wash up yesterday?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-why-cant-i-watch-tv",
+"text": "Why can't I watch TV?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-it-all-right-if-i-use-the-washing-machine",
+"text": "Is it all right if I use the washing machine?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-did-you-lock-the-door",
+"text": "Did you lock the door?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-your-parents-pay-you-to-help-at-home",
+"text": "Do your parents pay you to help at home?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-she-was-in-third-place-until-the-last-lap-and-then-she-passed-them-bot",
 "text": "She was in third place until the last lap, and then she passed them both.",
 "rate": "-10%",
@@ -17867,6 +20153,42 @@
 {
 "id": "w-he-kicked-the-ball-over-the-wall",
 "text": "He kicked the ball over the wall.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-did-the-match-go",
+"text": "How did the match go?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whos-going-to-win",
+"text": "Who's going to win?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whens-your-next-training-session",
+"text": "When's your next training session?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-was-the-game-stopped",
+"text": "Why was the game stopped?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-congratulations-on-your-medal",
+"text": "Congratulations on your medal!",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-fancy-a-game-of-chess",
+"text": "Fancy a game of chess?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -18171,6 +20493,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-whats-worth-seeing-here",
+"text": "What's worth seeing here?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-the-tower-open-to-visitors",
+"text": "Is the tower open to visitors?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-could-you-take-a-photo-of-us",
+"text": "Could you take a photo of us?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-old-is-this-cathedral",
+"text": "How old is this cathedral?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whats-the-best-way-to-get-around",
+"text": "What's the best way to get around?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-was-your-guide-good",
+"text": "Was your guide good?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-this-person-tells-the-actors-what-to-do",
 "text": "This person tells the actors what to do.",
 "rate": "-10%",
@@ -18423,6 +20781,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-have-you-ever-slept-in-a-tent",
+"text": "Have you ever slept in a tent?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-far-did-you-walk",
+"text": "How far did you walk?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-shall-we-take-for-the-picnic",
+"text": "What shall we take for the picnic?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-catch-any-fish",
+"text": "Did you catch any fish?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-isnt-the-view-beautiful",
+"text": "Isn't the view beautiful?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-are-your-boots-so-dirty",
+"text": "Why are your boots so dirty?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-can-you-lend-me-five-pounds",
 "text": "Can you lend me five pounds?",
 "rate": "-10%",
@@ -18611,6 +21005,42 @@
 {
 "id": "w-my-mum-is-interested-in-taking-photos",
 "text": "My mum is interested in taking photos.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-are-you-up-to-this-weekend",
+"text": "What are you up to this weekend?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-would-you-like-to-go-bowling-with-us",
+"text": "Would you like to go bowling with us?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-are-you-into-photography",
+"text": "Are you into photography?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-where-should-i-wait-for-you",
+"text": "Where should I wait for you?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-sarah-come-too",
+"text": "Can Sarah come too?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-was-your-weekend",
+"text": "How was your weekend?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -18851,6 +21281,42 @@
 {
 "id": "w-she-cut-her-finger-while-she-was-cooking",
 "text": "She cut her finger while she was cooking.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-you-look-tired",
+"text": "You look tired.",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-long-have-you-had-this-cough",
+"text": "How long have you had this cough?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-should-i-put-a-plaster-on-it",
+"text": "Should I put a plaster on it?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-do-any-exercise",
+"text": "Do you do any exercise?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-your-ankle-still-painful",
+"text": "Is your ankle still painful?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-the-doctor-give-you-any-advice",
+"text": "Did the doctor give you any advice?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -19107,6 +21573,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-how-do-you-like-your-eggs",
+"text": "How do you like your eggs?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-goes-into-this-sauce",
+"text": "What goes into this sauce?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-long-should-i-bake-it",
+"text": "How long should I bake it?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-it-too-spicy-for-you",
+"text": "Is it too spicy for you?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-we-got-any-flour",
+"text": "Have we got any flour?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-may-i-have-the-recipe",
+"text": "May I have the recipe?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-my-sister-got-married-last-summer",
 "text": "My sister got married last summer.",
 "rate": "-10%",
@@ -19187,6 +21689,42 @@
 {
 "id": "w-grandpa-learned-to-swim-at-sixty-eight-he-goes-every-day-now",
 "text": "Grandpa learned to swim at sixty-eight. He goes every day now.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-do-you-like-your-new-school",
+"text": "How do you like your new school?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-whens-the-baby-due",
+"text": "When's the baby due?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-unpacked-yet",
+"text": "Have you unpacked yet?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-congratulations-on-your-wedding",
+"text": "Congratulations on your wedding!",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-you-miss-your-old-friends",
+"text": "Do you miss your old friends?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-will-you-do-after-university",
+"text": "What will you do after university?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -19427,6 +21965,42 @@
 {
 "id": "w-it-was-generous-of-you-to-share-your-lunch",
 "text": "It was generous of you to share your lunch.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-would-you-describe-yourself",
+"text": "How would you describe yourself?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-she-always-this-bossy",
+"text": "Is she always this bossy?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-why-dont-you-trust-him",
+"text": "Why don't you trust him?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-take-after-your-father",
+"text": "Do you take after your father?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-makes-you-angry",
+"text": "What makes you angry?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-are-you-a-morning-person",
+"text": "Are you a morning person?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -19683,6 +22257,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-have-you-heard-the-forecast",
+"text": "Have you heard the forecast?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-was-anyone-hurt",
+"text": "Was anyone hurt?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-should-we-do-if-theres-a-flood",
+"text": "What should we do if there's a flood?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-the-road-still-closed",
+"text": "Is the road still closed?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-strong-was-the-wind",
+"text": "How strong was the wind?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-lose-power",
+"text": "Did you lose power?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-it-took-me-a-whole-weekend-to-build-the-shelf-and-it-fell-down-on-mond",
 "text": "It took me a whole weekend to build the shelf, and it fell down on Monday.",
 "rate": "-10%",
@@ -19751,6 +22361,42 @@
 {
 "id": "w-this-lamp-was-designed-by-my-brother",
 "text": "This lamp was designed by my brother.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-long-did-it-take-you-to-make-this",
+"text": "How long did it take you to make this?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-could-you-show-me-how-to-do-it",
+"text": "Could you show me how to do it?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-are-you-going-to-do-with-that-old-tyre",
+"text": "What are you going to do with that old tyre?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-got-any-glue",
+"text": "Have you got any glue?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-can-this-be-mended",
+"text": "Can this be mended?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-dont-we-paint-it",
+"text": "Why don't we paint it?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -19955,6 +22601,42 @@
 {
 "id": "w-he-is-the-best-guitarist-i-have-ever-heard",
 "text": "He is the best guitarist I have ever heard.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-heard-their-new-single",
+"text": "Have you heard their new single?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-is-the-concert-sold-out",
+"text": "Is the concert sold out?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-are-they-like-live",
+"text": "What are they like live?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-ever-been-in-a-band",
+"text": "Have you ever been in a band?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-who-inspired-you-to-sing",
+"text": "Who inspired you to sing?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-could-you-turn-that-down",
+"text": "Could you turn that down?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -20247,6 +22929,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-why-has-my-laptop-stopped-working",
+"text": "Why has my laptop stopped working?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-think-robots-will-replace-teachers",
+"text": "Do you think robots will replace teachers?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-does-this-button-do",
+"text": "What does this button do?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-have-you-installed-the-update",
+"text": "Have you installed the update?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-could-you-live-without-your-phone",
+"text": "Could you live without your phone?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-does-it-work",
+"text": "How does it work?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-many-wild-animals-are-losing-their-homes",
 "text": "Many wild animals are losing their homes.",
 "rate": "-10%",
@@ -20447,6 +23165,42 @@
 {
 "id": "w-the-exam-was-not-as-difficult-as-i-expected",
 "text": "The exam was not as difficult as I expected.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-what-are-you-studying",
+"text": "What are you studying?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-did-you-pass",
+"text": "Did you pass?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whens-the-deadline",
+"text": "When's the deadline?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-are-you-going-to-apply-for-the-course",
+"text": "Are you going to apply for the course?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-how-do-you-remember-everything",
+"text": "How do you remember everything?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-did-you-miss-the-lecture",
+"text": "Why did you miss the lecture?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -20751,6 +23505,42 @@
 "voice": "en-GB-SoniaNeural"
 },
 {
+"id": "w-why-did-you-delete-your-post",
+"text": "Why did you delete your post?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-do-you-know-all-your-followers",
+"text": "Do you know all your followers?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-your-account-private",
+"text": "Is your account private?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-can-i-tag-you-in-this",
+"text": "Can I tag you in this?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-two-made-up",
+"text": "Have you two made up?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-should-i-do-about-this-troll",
+"text": "What should I do about this troll?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
 "id": "w-how-would-you-like-your-steak",
 "text": "How would you like your steak?",
 "rate": "-10%",
@@ -20939,6 +23729,42 @@
 {
 "id": "w-living-near-a-park-has-many-advantages",
 "text": "Living near a park has many advantages.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-whats-the-worst-thing-about-city-life",
+"text": "What's the worst thing about city life?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-dont-you-get-bored-in-the-country",
+"text": "Don't you get bored in the country?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-is-there-good-public-transport",
+"text": "Is there good public transport?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-would-you-ever-move-to-a-farm",
+"text": "Would you ever move to a farm?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-why-is-the-air-so-bad-here",
+"text": "Why is the air so bad here?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-do-you-get-to-work",
+"text": "How do you get to work?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -21143,6 +23969,42 @@
 {
 "id": "w-i-waved-at-him-for-ages-before-i-realised-he-wasnt-wearing-his-glasses",
 "text": "I waved at him for ages before I realised he wasn't wearing his glasses.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-could-i-speak-to-mr-hall",
+"text": "Could I speak to Mr Hall?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-why-didnt-you-text-me-back",
+"text": "Why didn't you text me back?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-you-promise-not-to-tell",
+"text": "Do you promise not to tell?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-are-you-still-there",
+"text": "Are you still there?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-im-really-sorry-im-late",
+"text": "I'm really sorry I'm late.",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-did-he-mean-by-that",
+"text": "What did he mean by that?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
@@ -21395,6 +24257,42 @@
 {
 "id": "w-they-asked-me-why-i-wanted-the-job-and-my-mind-went-completely-blank",
 "text": "They asked me why I wanted the job, and my mind went completely blank.",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-why-do-you-want-this-job",
+"text": "Why do you want this job?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-when-can-you-start",
+"text": "When can you start?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-have-you-got-any-experience",
+"text": "Have you got any experience?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-how-much-will-i-earn",
+"text": "How much will I earn?",
+"rate": "-10%",
+"voice": "en-GB-SoniaNeural"
+},
+{
+"id": "w-do-i-have-to-work-weekends",
+"text": "Do I have to work weekends?",
+"rate": "-10%",
+"voice": "en-US-GuyNeural"
+},
+{
+"id": "w-what-are-your-colleagues-like",
+"text": "What are your colleagues like?",
 "rate": "-10%",
 "voice": "en-GB-SoniaNeural"
 },
