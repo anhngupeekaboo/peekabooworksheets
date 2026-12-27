@@ -25,7 +25,8 @@ He put up three new ___ for his collection of spoons. :: shelves|shelf|shelfs|sh
 I’m [[convinced]] that the fridge is watching me. (CONVINCE) :: Chỉ cảm giác tin chắc của người: thêm <b>-d</b>.
 We were very [[fortunate]] with the weather. (FORTUNE) :: Sau very cần tính từ: đuôi <b>-ate</b>.
 @read Reading | Reading – Pushing for more | True / False / Not Given, Flow-chart completion, Multiple choice · 13 questions | He had a brilliant invention, and nobody wanted to touch it. So he hired some actors!
-qtitle Before
+qtitle Questions 1–13
+ptitle Pushing for more
 rub Questions 1–5: TRUE, FALSE or NOT GIVEN. Questions 6–10: complete the flow-chart. Choose ONE WORD ONLY from the passage. Questions 11–13: choose A, B, C or D.
 post Do you buy more when the trolley is big? Try it next time!
 pre You see “a chain of supermarkets”. A chain is ___. :: a group of shops with one owner|a metal line for a dog|a very long shop :: Chuỗi cửa hàng của một chủ.
@@ -81,7 +82,7 @@ Which verb is right for Task 2? “Higher taxes would ___ people from smoking.�
 + drill
 * Open the paragraph | It is true that … has some clear benefits / drawbacks. · Admittedly, … · There are good reasons why … | **It is true that** online shopping **has some clear benefits.** | Topic sentence = which side + how many points. No details yet!
 “I believe that the drawbacks are greater.” So body 1 is about ___. :: the benefits|the drawbacks|my family :: Bên nhẹ hơn viết trước.
-It is [[true]] that this change has some benefits. :: It is true that: đúng là.
+It is [[true|clear|certain]] that this change has some benefits. :: It is true that: đúng là.
 There are good reasons ___ people like it. :: why|which|what :: reasons why.
 Which topic sentence is best for the lighter side? :: Admittedly, shopping online has two clear benefits.|Shopping online is stupid.|I bought a hat. :: Công bằng, báo trước hai ý.
 [[Admittedly]], some people save a lot of time. (ADMIT) :: Phải thừa nhận.
@@ -109,7 +110,7 @@ Which closing sentence is best? :: However, this only helps people who have a fa
 “Useful ___ this is, it comes at a high price.” :: as|so|than :: Tính từ + as + S + is: tuy hữu ích.
 “It comes at a high [[price]]” = we lose something important. (p…) :: phải trả giá đắt.
 Find the mistake: “However these benefits is small.” :: is|benefits|small :: benefits + are.
-These advantages only exist [[if]] the parcel arrives. :: Điều kiện: if.
+These advantages only exist [[if|when]] the parcel arrives. :: Điều kiện: if.
 After “However, …”, body 2 can begin with the ___ side. :: heavier|same|funny :: Chuyển sang bên nặng.
 ~However, these benefits are smaller than they look. :: smaller than.
 * MIX

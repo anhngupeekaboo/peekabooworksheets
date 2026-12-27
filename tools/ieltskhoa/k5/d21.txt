@@ -142,7 +142,7 @@ Whereas my grandfather ___ changed a nappy, my father did it daily. :: never|eve
 “That’s a tough one” gives you ___. :: time to think|a new question|a bad mark :: Mua thêm thời gian.
 Friends have a big influence [[on]] teenagers. :: an influence on.
 Which answer opens the door? :: It depends on the age of the child. Small children …|It depends.|I don’t know. :: Nói rõ phụ thuộc vào gì.
-Nobody turns round any [[more]]. :: any more: không còn nữa.
+Nobody turns round any [[more|longer]]. :: any more: không còn nữa.
 ~It depends on the age of the child. :: depend on.
 ~Parents have a great influence on their children. :: influence on.
 @hw

@@ -117,7 +117,7 @@ Critics overlook the fact [[that]] millions of people work in this industry. :: 
 * MIX
 Which order is right? :: view → reason → example → limit|limit → view → example|example → example → view :: Trình tự đoạn.
 “Those who wear uniforms are treated ___.” :: equally|equal|equality :: Trạng từ.
-It’s easy to see [[why]] head teachers like uniforms. :: easy to see why.
+It’s easy to see [[why|that]] head teachers like uniforms. :: easy to see why.
 Uniform topic, the limit: “The fact that clothes are the same doesn’t mean that ___.” :: pupils are treated the same|uniforms are grey|schools are old :: Giới hạn hợp lý.
 “This argument has some [[weight]].” (WEIGH) :: có sức nặng.
 Find the mistake: “Critics argue that, in average, people buy too much.” :: in average|argue|people :: on average.

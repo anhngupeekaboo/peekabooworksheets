@@ -135,7 +135,7 @@ Then Inês {7} up with an idea. An exact {8} was made, and in fact, there were t
 In a small village in Malawi, a [[=TEEN>teenage]] boy called William had to leave school because his parents couldn’t pay for it. But the library was free. There, he found a book with a picture of a windmill. He could hardly read the [[EXPLAIN>explanation]], but he understood the drawing.
 He had no money, no tools and no [[ELECTRIC>electricity]]. So he went to the place where people threw away old things. The [[COLLECT>collection]] that he brought home looked like rubbish: a bicycle wheel, a tractor fan, some plastic pipes. His neighbours thought that he had gone mad. He had plenty of [[IMAGINE>imagination]], they said, but no sense.
 William worked [[PATIENT>patiently]] for months. He was a boy, not an [[ENGINE>engineer]], and his first tower fell down. Then, one windy day, he climbed up and let the blades [[ROTATION>rotate]]. Down below, somebody held a small lamp. It flickered, and then it glowed.
-The crowd was silent, and then everybody cheered. People walked for miles to see the magic light and to charge their phones. Today, William’s story is an [[INSPIRE>inspiration]] to students all over the world. When a journalist asked him how he had done it, he gave a very [[HONESTY>honest]] answer: “I tried, and I made it.”
+For a moment, there was complete [[SILENT>silence]], and then everybody cheered. People walked for miles to see the magic light and to charge their phones. Today, William’s story is an [[INSPIRE>inspiration]] to students all over the world. When a journalist asked him how he had done it, he gave a very [[HONESTY>honest]] answer: “I tried, and I made it.”
 - Sau read the cần danh từ: đuôi <b>-ation</b>.
 - Sau no cần danh từ: đuôi <b>-ity</b>.
 - Sau The, làm chủ ngữ: danh từ đuôi <b>-ion</b>.
@@ -143,6 +143,7 @@ The crowd was silent, and then everybody cheered. People walked for miles to see
 - Bổ nghĩa cho worked cần trạng từ: đuôi <b>-ly</b>.
 - Sau an, chỉ người: đuôi <b>-er</b>.
 - let + something + động từ nguyên mẫu: <b>rotate</b>.
+- Sau complete cần danh từ: đuôi <b>-ence</b>.
 - Sau an cần danh từ: đuôi <b>-ation</b>.
 - Trước danh từ answer cần tính từ.
 @page report | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | The first prototype has been tested. Now build the real machine!

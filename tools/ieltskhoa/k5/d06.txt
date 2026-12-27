@@ -186,7 +186,7 @@ The person who pays you is your [[employer]]. (EMPLOY) :: người thuê: đuôi
 Somebody who starts a business is an ___. :: entrepreneur|employee|assistant :: doanh nhân.
 My father wants to [[retire]] at sixty and grow tomatoes. (stop working) :: nghỉ hưu.
 She works for herself. She’s ___. :: self-employed|unemployed|retired :: tự làm chủ.
-The money that you get every month: your [[salary]]. :: tiền lương.
+The money that you get every month: your [[salary|pay|wage|wages]]. :: tiền lương.
 I’ve got too much to do. My ___ is too heavy. :: workload|promotion|skill :: khối lượng công việc.
 Teaching is hard, but it gives you a lot back. It’s [[rewarding]]. (REWARD) :: bổ ích.
 He was so unhappy that he ___ from his job. :: resigned|retired out|promoted :: xin nghỉ việc.

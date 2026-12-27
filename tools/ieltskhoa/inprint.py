@@ -13,7 +13,7 @@ def chart(c):
     if c['kind'] == 'multi': return ''.join(chart(x) for x in c['charts'])
     x = charts.extra(c, True)
     if x: return f'<div class="ch"><b>{e(c["title"])}</b>{x}</div>'
-    D = c['data']; un = c.get('unit', '%'); HUE = ['#8ab8ee', '#f8b493', '#8fdcc6', '#f8d583', '#f6bbd4']
+    D = c['data']; un = c.get('unit', '%'); HUE = ['#8ab8ee', '#f8b493', '#8fdcc6', '#f8d583', '#f6bbd4', '#cfc6e6']
     if c['kind'] == 'pie':
         C, R, a, s = 100, 78, -90.0, ''
         for (n, v, _), h in zip(D, HUE):

@@ -222,7 +222,7 @@ P In one hospital in Singapore, visitors can see [[butterflies|butterfly]]. :: T
 H Questions 24–26
 C How did Ulrich make sure that the comparison was fair? | He asked the patients which room they liked. | He compared pairs of similar patients. | He looked only at young people. | He repeated the study in another country. :: B :: Ghép <b>từng cặp giống nhau</b>.
 C What happened when people looked at a screen with a live picture of a park? | Their hearts calmed down as fast as at a window. | They fell asleep. | They recovered no better than people in front of a wall. | They worked faster. :: C :: <b>Không hơn gì bức tường</b>.
-C What does the writer think about hospital gardens? | They cost too much. | They should only be built in warm countries. | They are a cheap kind of help and more than decoration. | They can replace doctors. :: C :: So với thuốc thì <b>rẻ</b>, không phải đồ trang trí.
+C What does the writer think about hospital gardens? | They cost too much. | They should only be built in warm countries. | They can replace doctors. | They are a cheap kind of help and more than decoration. :: D :: So với thuốc thì <b>rẻ</b>, không phải đồ trang trí.
 ---
 [A] {{6 As a teenager, Roger Ulrich spent a lot of time in bed, because there was something wrong with his kidneys.}} The days were long, and the ceiling was white. But outside his window, there was a tall pine tree, and the boy watched it for hours. It moved when the wind blew, it was never exactly the same, and it seemed to help him more than the friendly words of the doctors. Years later, when he had become a scientist, he remembered the tree. Had it only been a feeling, he wondered, or could it be measured?
 [B] {{1 He needed a place where some patients could see nature and others couldn’t, although everything else was the same. That sounds impossible, unless somebody builds a hospital just for you. But then he heard of one in a small town in Pennsylvania. On one side of a corridor, some of the rooms looked out on a group of trees. The others, because of the shape of the house, had a perfect view of a brown brick wall.}} Nobody had planned this. The patients were simply given the next free bed, so it was pure chance who got the leaves and who got the bricks.
@@ -270,7 +270,7 @@ P In one experiment, people who were not experts folded birds out of [[paper]]. 
 “She told us <u>don’t touch</u> it.” Correct: She told us ___ touch it. :: not to|to not to|don’t to :: tell somebody not to do.
 “The table is made <u>from</u> wood.” (you can still see it) Correct: The table is made [[of]] wood. :: made of.
 “The machine is <u>consisted</u> of four parts.” Correct: The machine [[consists]] of four parts. :: consist không có bị động.
-“The water level <u>is risen</u>.” Correct: The water level [[rises]]. :: rise: nội động từ.
+“The water level <u>is risen</u>.” Correct: The water level [[rises|rose]]. :: rise: nội động từ.
 “The steam makes the water <u>to rise</u>.” Correct: The steam makes the water [[rise]]. :: make + V nguyên mẫu.
 “The office was replaced <u>from</u> a café.” Correct: The office was replaced [[by]] a café. :: be replaced by.
 “Critics point out <u>on</u> the price.” ___ :: Critics point out that the price is high.|Critics point at out the price.|Critics point the price out of. :: point out that.

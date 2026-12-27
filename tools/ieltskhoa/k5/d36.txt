@@ -71,7 +71,7 @@ By 2025, offices ___ overtaken factories. :: had|have|were :: Unit 20.
 The line graph shows …, while the bar chart ___ down the figures by age. :: breaks|takes|puts :: Unit 21.
 The gap between the two groups gradually [[narrowed|closed]]. (became smaller) :: Unit 21.
 The older the group, the ___ the figure. :: lower|low|lowest :: Unit 21.
-The most obvious reason [[for]] this trend is money. :: Unit 22.
+The most obvious reason [[for|behind]] this trend is money. :: Unit 22.
 This is mainly due [[to]] high rents. :: Unit 22.
 On the whole, I ___ this as a positive development. :: regard|think|believe :: Unit 22: regard … as.
 Critics rightly ___ out that fashion produces waste. :: point|say|tell :: Unit 23.

@@ -47,8 +47,8 @@ M In old church books, women who lived longer :: F :: Sống lâu hơn thì <b>n
 M Families of orcas :: E :: Bà cá voi chết thì cá con <b>dễ chết hơn</b>. {5}
 H Questions 6–9
 C Why did the grandmothers’ work become important when a baby was born? | The baby ate too much. | The mother could no longer collect enough food for the older children. | The father left the group. | The baby was given to the grandmother. :: B :: Mẹ bận con nhỏ nên <b>đứa lớn phụ thuộc vào bà</b>. {6}
-C What does Hawkes believe about the long life of humans? | It began with modern medicine. | It is caused by meat. | It developed because helpful grandmothers passed on their genes. | It has no explanation. :: C :: Bà nào khỏe, giúp được thì <b>gen được truyền lại</b>. {7}
-C What do critics of the idea say? | Grandmothers did not exist. | The food that men brought home was also important. | The Hadza were lying. | Old women cannot dig. :: B :: Phê bình: đừng quên <b>thịt của đàn ông</b>. {8}
+C What does Hawkes believe about the long life of humans? | It began with modern medicine. | It is caused by meat. | It has no explanation. | It developed because helpful grandmothers passed on their genes. :: D :: Bà nào khỏe, giúp được thì <b>gen được truyền lại</b>. {7}
+C What do critics of the idea say? | The food that men brought home was also important. | Grandmothers did not exist. | The Hadza were lying. | Old women cannot dig. :: A :: Phê bình: đừng quên <b>thịt của đàn ông</b>. {8}
 C What did the brain study show? | Grandmothers feel what their grandchildren feel. | Grandmothers prefer their own children. | Old brains react slowly. | Photos make people sad. :: A :: Vùng não của <b>cảm xúc</b> sáng lên. {9}
 H Questions 10–13
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
@@ -193,7 +193,7 @@ At the [[age]] of ninety, she bought a motorbike. (AGEING) :: Cụm <b>at the ag
 Many countries have an ___ society. :: ageing|aged by|elderly person|agency :: <b>an ageing society</b>.
 She works as a full-time ___ for her father. :: carer|care|careful|caring :: Người chăm sóc.
 A ___ birth rate means that schools will close. :: falling|sinking down|felt|fallen off :: <b>a falling birth rate</b>.
-The ___ population has passed eight billion. :: world’s|world|worldly|word’s :: <b>the world’s population</b>.
+The ___ population has passed eight billion. :: world’s|worlds|worldly|word’s :: <b>the world’s population</b>.
 Many parents complain about the ___ of childcare. :: cost|expensive|pay|bill for :: <b>the cost of childcare</b>.
 @page write | Writing | Writing – Parents at forty: the reasons | Body 1 for your second question | Why did my aunt wait until she was forty-one? She was busy building a bridge. Really!
 + set Step 1 | Plan the reasons | 📝 “In many countries, people are having their first child much later in life than in the past. Why is this happening?”

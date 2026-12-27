@@ -24,7 +24,7 @@ bold = lambda s: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
 folder = lambda d, part: f'{khoa.SLUG}{d["day"]}' + ('' if part == 'cls' else '-ve-nha')
 
 # ------------------------------------------------------------ biểu đồ (SVG, số ghi thẳng lên hình)
-HUE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac']
+HUE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#8e7cc3']
 
 def chart(c):
     if c['kind'] == 'multi': return ''.join(chart(x) for x in c['charts'])
@@ -36,7 +36,7 @@ def chart(c):
         for (n, v, ic), h in zip(D, HUE):
             b = a + v * 3.6; m = math.radians((a + b) / 2)
             p = [C + R * f(math.radians(t)) for t in (a, b) for f in (math.cos, math.sin)]
-            tx, ty = C + R * .66 * math.cos(m), C + R * .66 * math.sin(m)
+            k = .84 if v < 8 else .66; tx, ty = C + R * k * math.cos(m), C + R * k * math.sin(m)
             seg += (f'<g class="mk"><title>{e(n)}: {v}%</title><path d="M{C} {C}L{p[0]:.1f} {p[1]:.1f}A{R} {R} 0 {int(v > 50)} 1 {p[2]:.1f} {p[3]:.1f}Z" fill="{h}" stroke="#fff" stroke-width="3"/>'
                     f'<rect x="{tx-27:.1f}" y="{ty-15:.1f}" width="54" height="29" rx="14.5" fill="#fff"/><text x="{tx:.1f}" y="{ty+6:.1f}" text-anchor="middle" font-size="18">{v}%</text></g>')
             leg += f'<li><i style="background:{h}"></i>{ic} {e(n)} <em>{v}%</em></li>'; a = b

@@ -107,7 +107,7 @@ Which one compares two groups? :: whereas|despite|due to :: whereas.
 Find the mistake: “Although he is rich, but he is unhappy.” :: but|rich|Although :: Bỏ but.
 “Even though” is ___ than “though”. :: stronger|weaker|shorter :: Mạnh hơn.
 Unless something changes, the figure ___ rise again. :: will|would|had :: Câu điều kiện loại 1.
-If they had talked, they [[would]] have stayed friends. :: Loại 3: would have.
+If they had talked, they [[would|might|could]] have stayed friends. :: Loại 3: would have.
 ~Despite the rain, everybody came. :: Despite + danh từ.
 * MIX
 Find the mistake: “I wish I have a sister.” :: have|wish|sister :: wish + had.
@@ -283,7 +283,7 @@ N In the Norwegian study, the results came from tests in the [[army]]. :: Bài k
 N An older child learns a lot by [[teaching]] a younger one. :: Học được nhờ <b>teaching</b> em. {10}
 H Questions 11–13
 C What was the problem with Galton’s numbers? | He had made them up. | They came only from rich families. | In his time, first sons received more education. | He forgot the women. :: C :: Con trai trưởng <b>được học hành, thừa kế</b> nhiều hơn. {11}
-C What was special about some second-born men in Norway? | They were taller. | They had grown up as the oldest, and their results were like those of first-borns. | They refused to do the test. | They were more creative. :: B :: Anh cả mất sớm nên họ <b>lớn lên như con cả</b>. {12}
+C What was special about some second-born men in Norway? | They were taller. | They were more creative. | They refused to do the test. | They had grown up as the oldest, and their results were like those of first-borns. :: D :: Anh cả mất sớm nên họ <b>lớn lên như con cả</b>. {12}
 C What does the writer think about the stereotypes? | They are fun, but we shouldn’t take them seriously. | They are completely true. | They should be forbidden. | They are useful for employers. :: A :: Kể cho vui thì được, đừng <b>dán nhãn</b> lên trẻ. {13}
 ---
 [A] Everybody knows them. The oldest child is responsible, serious and a little bossy. The middle one is a diplomat who feels forgotten. The youngest is charming, wild and always late, and an only child has never learned to share. Hundreds of books explain how your place in the family has shaped your character, your job and even your marriage. There is just one small problem with these books.

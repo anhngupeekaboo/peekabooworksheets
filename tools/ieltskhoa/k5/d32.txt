@@ -47,7 +47,7 @@ M Paragraph E :: ii :: Tầng trên trước rẻ, nay <b>đắt nhất</b>.
 M Paragraph F :: iii :: Ông vua, võ sĩ: những người đi <b>thang máy</b> thời xưa.
 H Questions 6–9
 C What was the main problem of lifts before Otis? | They were too slow. | Nobody could stop them when the rope broke. | They were too small for goods. | They made too much noise. :: B :: Dây đứt là <b>rơi thẳng xuống</b>. {6}
-C Why did Otis go to the exhibition? | He needed money for a holiday. | He wanted to see the Crystal Palace. | Hardly anybody was buying his lifts. | He had been invited by the president. :: C :: Ông gần như <b>không bán được cái nào</b>. {7}
+C Why did Otis go to the exhibition? | He needed money for a holiday. | He wanted to see the Crystal Palace. | He had been invited by the president. | Hardly anybody was buying his lifts. :: D :: Ông gần như <b>không bán được cái nào</b>. {7}
 C What does the writer say about the lift in the department store? | It was faster than walking. | People came to see it although they could have used the stairs. | It broke down after a week. | Only women were allowed to use it. :: B :: Chậm hơn đi bộ mà người ta vẫn <b>đến xem</b>. {8}
 C How did the lift change houses in the cities? | The best flats moved to the top. | Houses became cheaper. | Stairs disappeared. | Hotels had to close. :: A :: Tầng cao nhất thành <b>căn đắt nhất</b>. {9}
 H Questions 10–13
@@ -109,7 +109,7 @@ Find the mistake: “As soon as the water will be hot, steam is produced.” :: 
 Steam presses on the water, which causes it [[to]] rise. :: cause … to do.
 Steam is produced, ___ the water upwards. :: pushing|pushes|pushed :: , V-ing.
 The pressure makes the water ___. :: rise|to rise|rising :: make + V nguyên mẫu.
-As a [[result]], the coffee collects at the top. :: As a result.
+As a [[result|consequence]], the coffee collects at the top. :: As a result.
 Which one shows cause and effect? :: The lower part empties, producing a loud noise.|There is a noise and a pot.|The pot is loud and small. :: Kết quả.
 “The water is ___ up by the steam.” :: forced|force|forcing :: Bị động.
 The noise [[shows|means]] that the coffee is ready. (s… / m…) :: cho thấy rằng.

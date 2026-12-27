@@ -8,7 +8,7 @@ DASH = ['', '7 5', '2 4', '12 4 2 4', '16 6']
 
 def nice(m):
     s = 10 ** math.floor(math.log10(m)); return next(k * s for k in (1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10) if k * s >= m)
-def num(v): return f'{v:,}' if isinstance(v, int) else f'{v:g}'
+def num(v): return e(v) if isinstance(v, str) else f'{v:,}' if isinstance(v, int) else f'{v:g}'
 
 def alt(c):
     k = c['kind']

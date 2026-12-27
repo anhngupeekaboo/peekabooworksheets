@@ -1,0 +1,74 @@
+.gv{max-width:1100px;margin:0 auto 16px;background:#eef4ff;border:2px solid #9fbdf0;border-left:8px solid #33479e;border-radius:18px;padding:12px 18px}
+.gv b{color:#33479e;font:800 17px/1.3 "Baloo 2",sans-serif}
+.gv p{margin:6px 0 0}
+.note{margin:8px 0 0;font-size:14.5px;background:#fff3f7;border:1px dashed var(--pink2);border-radius:12px;padding:6px 10px}
+.tblwrap{overflow-x:auto}
+.mh{font:800 14px/1.2 Nunito,sans-serif;color:var(--mute);margin:0 0 6px}
+@media print{.zbar,.nav,.gv{display:none}}
+/* ---- Day 17: Reading Part 2 layout ---- */
+.card.wide{max-width:1320px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.r2q{display:grid;gap:12px}
+.r2x{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;background:#fffdf4;border:3px solid #fbe9b0;border-radius:20px;padding:10px 14px}
+.xt{font:800 22px/1.2 "Baloo 2",sans-serif;color:#33479e;text-align:center;margin:2px 0 8px}
+.xt1{margin:0 0 10px;padding:8px 10px;border-radius:14px;background:#fff;border:2px solid #fbe9b0;transition:background .3s}
+.xt1.flash{background:var(--y3)}
+.xt1 h4{margin:0 0 4px;font:800 16.5px/1.25 Nunito,sans-serif;color:#33479e;display:flex;gap:8px;align-items:center}
+.xt1 p{margin:0;font-size:16px;line-height:1.55}
+.xl{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#33479e;font:800 17px "Baloo 2",sans-serif}
+.pq2{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:start}
+.pq2 .ph{position:relative}
+.pq2 .ph img{width:118px;height:auto;border-radius:12px;border:2px solid #fbe9b0;display:block}
+.pq2 .ph .qn{position:absolute;left:-6px;top:-6px}
+.ptx{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+.lbs{display:flex;flex-wrap:wrap;gap:6px}
+.lb{width:42px;height:42px;border-radius:12px;border:3px solid #fbe9b0;background:var(--y4);font:800 18px "Baloo 2",sans-serif;color:#33479e;cursor:pointer}
+.lb[aria-pressed=true]{background:var(--sky2);border-color:var(--sky2);color:#fff}
+.lb.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.lb.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.lb:disabled{cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.two .xt1{background:#fffdf4}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.r2{grid-template-columns:1fr}.r2x{position:static;max-height:none}.two{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr}}
+@media (max-width:520px){.pq2{grid-template-columns:76px minmax(0,1fr)}.pq2 .ph img{width:76px}}
+.pq2>.fb{grid-column:1/-1}
+/* Day 19 – Reading Part 4 */
+.passage2 p{margin:0 0 12px;font-size:16.5px;line-height:1.7}
+.passage2 .pn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--y);color:#33479e;font:800 14px "Baloo 2",sans-serif;margin-right:6px}
+.p4{background:#fffdf4;border:3px solid #fbe9b0;border-radius:20px;padding:12px 16px}
+.p4 .pt{margin:0;text-align:center;font:800 22px "Baloo 2",sans-serif;color:#33479e}
+.p4 .pby{margin:0 0 10px;text-align:center;font-style:italic;color:var(--mute)}
+.gp{display:inline;cursor:pointer;border:2px dashed #33479e;border-radius:10px;padding:1px 8px;background:#eef2ff;color:#33479e}
+.gp b{display:inline-grid;place-items:center;min-width:24px;height:22px;border-radius:6px;background:#33479e;color:#fff;font:800 13px "Baloo 2",sans-serif;margin-right:6px}
+.gp i{font-style:normal;font-weight:800}
+.gp.on{border-style:solid;background:#fff4c4}
+.pq4{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.pq4>.fb{grid-column:1/-1}
+.sx p{margin:0;font-size:16px;line-height:1.5}
+.sx .xl{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--y);font:800 14px "Baloo 2",sans-serif;margin-right:6px}
+.xt1.sx{padding:8px 10px;border-radius:12px;margin:0 0 8px;background:#fff;border:2px solid #f3e3a8}
+b.fill{background:#e7f6ec;border-radius:6px;padding:0 4px;color:#14632f}
+/* ===== Flyers C Day 6 ===== */
+.wsel{font:800 17px/1.3 Nunito,sans-serif;color:#1b4fa0;background:var(--y4);border:0;border-bottom:3px solid var(--y);border-radius:8px 8px 0 0;padding:2px 6px;min-height:36px;max-width:150px}
+.wsel.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.wsel.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.wsel.shown{border-color:#f5b800;background:#fff1c2;color:#0f6e59}
+.wsel:disabled{opacity:1;color:inherit}
+.gno{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font:800 13px "Baloo 2",sans-serif;margin-right:4px;vertical-align:middle}
+.exl{display:grid;gap:8px;margin-top:12px}
+.exl .fb{margin:0}
+.fdots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.fdots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--y2);background:#fff;font:800 13px/1 Nunito,sans-serif;color:var(--deep)}
+.fdots button.cur{background:var(--deep);color:#fff;border-color:var(--deep)}
+.fdots button.seen{background:var(--y3)}
+.fcard{min-height:320px}
+.startbox{text-align:center;padding:10px}
+.l2q{display:grid;gap:10px}
+.l2q .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px}
+.l2q .row .lab{font-weight:800}
+.ex0{color:var(--mute)}
+.ex0 b{color:#1b4fa0}
+.gtbl td:first-child{font-weight:900;color:var(--deep);white-space:nowrap}
+.gtbl td b{color:var(--rose)}
+@media(max-width:700px){.gtbl,.gtbl tbody,.gtbl tr,.gtbl td{display:block;width:100%}.gtbl thead{display:none}.gtbl tr{border:2px solid #fbe9b0;border-radius:14px;margin:0 0 10px;overflow:hidden}.gtbl td{border:0}.gtbl td:before{content:attr(data-l);display:block;font:800 12px/1.2 Nunito,sans-serif;color:var(--mute);text-transform:uppercase}}

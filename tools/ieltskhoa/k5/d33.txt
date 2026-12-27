@@ -34,9 +34,9 @@ pre In Multiple choice, you should first find ___. :: the place in the passage|t
 pre YES in Yes / No / Not Given means: The writer ___. :: agrees|exists|is not sure :: Tác giả đồng ý.
 ---
 C How was the cave found in 1940? | by archaeologists with a plan | by four boys who had heard about a secret tunnel | by a farmer who was digging a well | by soldiers :: B :: Bốn cậu bé tìm <b>đường hầm bí mật</b>. {1}
-C What damaged the paintings after 1948? | bright lamps only | thieves | the visitors’ breath and warmth | an earthquake :: C :: <b>Hơi thở, hơi ấm</b> của người xem. {2}
+C What damaged the paintings after 1948? | the visitors’ breath and warmth | thieves | bright lamps only | an earthquake :: A :: <b>Hơi thở, hơi ấm</b> của người xem. {2}
 C What does the writer find most surprising about the first copy? | It was very cheap. | It was ready within a year. | The artist used the same colours as the old painters. | It was built in another country. :: C :: Họa sĩ dùng <b>bột màu như xưa</b>. {3}
-C Why did some visitors to the newest copy cry? | They were disappointed. | It was too dark. | They felt close to the people who had painted it. | They had paid too much. :: C :: Họ thấy <b>gần với người xưa</b>. {4}
+C Why did some visitors to the newest copy cry? | They were disappointed. | It was too dark. | They had paid too much. | They felt close to the people who had painted it. :: D :: Họ thấy <b>gần với người xưa</b>. {4}
 H Questions 5–9 · YES, NO or NOT GIVEN
 Y It was right to close the cave. :: YES :: Tác giả: đóng cửa là quyết định <b>đúng, dù khó</b>. {5}
 Y A copy is only worth seeing if you can’t afford the original. :: NO :: Tác giả thấy bản sao <b>có giá trị riêng</b>. {6}

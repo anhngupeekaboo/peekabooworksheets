@@ -16,7 +16,7 @@ old gallery, display, replica, guided tour
 @use put together | to join the parts of something | I put the chair together, and three screws were left. | lắp, ráp lại
 It took us all day to ___ the tent together. :: put|make|take|get at :: Phrasal verb <b>put together</b>: lắp ráp.
 Grandpa is a ___ of inspiration for all of us. :: source|sauce|spring|start :: <b>a source of inspiration</b>.
-She ___ a quick sketch on a napkin. :: made|did|took|gave :: <b>make a sketch</b>.
+She ___ a quick sketch on a napkin. :: made|said|took|gave :: <b>make a sketch</b>.
 Turn the ___ to the left, and pull. :: handle|tool|sketch|craft :: Tay nắm.
 What an ___ talk! I want to start at once. :: inspiring|inspire|inspired by|inspiration :: Trước danh từ talk cần tính từ.
 My brother is a ___. His bowls are famous. :: potter|pottery|pot|potters :: Người làm gốm.
@@ -205,7 +205,7 @@ These knives must be [[sharpened]] once a month. (SHARP) :: Bị động: độn
 My grandfather was a skilled [[craftsman]]. (CRAFT) :: Thợ thủ công: thêm <b>-sman</b>.
 No [[assembly]] is needed. It’s ready to use. (ASSEMBLE) :: Sau No cần danh từ.
 He found ___ in an old song. :: inspiration|inspire|sketch|handle :: <b>find inspiration in</b>.
-Let me ___ a rough sketch of the room. :: make|do|build|put :: <b>make a sketch</b>.
+Let me ___ a rough sketch of the room. :: make|say|build|put :: <b>make a sketch</b>.
 I go to a ___ class on Tuesdays. My cups are still a bit flat. :: pottery|potter|pots|pot’s :: <b>a pottery class</b>.
 Weaving is a ___ craft in this region. :: traditional|tradition|traditionally|traditions :: <b>a traditional craft</b>.
 Where’s the ___ box? I need a hammer. :: tool|craft|handle|sharp :: <b>a tool box</b>.
