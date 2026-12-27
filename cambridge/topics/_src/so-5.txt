@@ -1,0 +1,796 @@
+# 3/around-the-world | g
+> I / you / we / they + come from | We come from China. | Không thêm s
+> He / she / it + comes from | She comes from Spain. | Thêm s sau động từ
+> am / is / are + from | They are from Brazil. | I am, he is, they are
+My cousin ___ from Russia. | comes | come | coming | 2 | "My cousin" là một người (he/she) nên dùng comes.
+We ___ from Mexico. | come | comes | coming | 1 | We đi với come, không thêm s.
+Ali and Can ___ from Turkey. | are | is | am | 3 | Hai người (they) nên dùng are.
+I ___ from England. | am | is | are | 3 | I luôn đi với am.
+My teacher ___ from Argentina. | is | are | am | 3 | "My teacher" là một người nên dùng is.
+They ___ from the same city. | come | comes | is | 1 | They đi với come.
+# 3/family-tree | g
+> Tên người + 's + danh từ | Tom's sister | Của Tom
+> my / your / his / her / our / their + danh từ | her brother | his: của bạn nam, her: của bạn nữ
+This is ___ mother. Her name is Lucy. | Anna's | Anna | Annas | 1 | Mẹ của Anna: thêm 's sau tên.
+Mark is with ___ dad. | his | her | he | 2 | Mark là bạn nam nên dùng his.
+My sister loves ___ grandma. | her | his | she | 2 | "My sister" là nữ nên dùng her.
+We are visiting ___ cousins today. | our | we | us | 2 | We đi với our (của chúng tôi).
+That is ___ uncle. | Ben's | Ben is | Bens | 1 | Chú của Ben: thêm 's sau tên.
+The twins are playing with ___ dog. | their | they | his | 2 | "The twins" là hai bạn (they) nên dùng their.
+# 3/home-sweet-home | g
+> There is + một vật | There is a lamp. | is đi với số ít
+> There are + nhiều vật | There are two beds. | are đi với số nhiều
+> Is there…? / Are there…? | Is there a sofa? | Câu hỏi: đưa is, are lên trước
+There ___ a mirror in the hall. | is | are | am | 1 | "a mirror" là một vật nên dùng is.
+There ___ four chairs in the dining room. | are | is | be | 2 | "four chairs" là nhiều vật nên dùng are.
+___ there a bath in your house? | Is | Are | Do | 3 | Hỏi về một vật thì dùng Is there.
+___ there any pictures on the wall? | Are | Is | Does | 3 | "pictures" là số nhiều nên dùng Are there.
+There ___ any plants in my room. | aren't | isn't | don't | 2 | "plants" là số nhiều, câu phủ định dùng aren't.
+There ___ a clock in the kitchen. | isn't | aren't | doesn't | 1 | "a clock" là số ít, câu phủ định dùng isn't.
+# 3/pack-your-bag | g
+> I / you / we / they + have got | I have got a scarf. | Phủ định: haven't got
+> He / she / it + has got | She has got a phone. | Phủ định: hasn't got
+> Have / Has + chủ ngữ + got…? | Have you got a pen? | Câu hỏi: đưa have, has lên trước
+She ___ got two books in her bag. | has | have | is | 2 | She đi với has got.
+I ___ got my keys. I can't open the door! | haven't | hasn't | don't | 1 | I đi với have, phủ định là haven't.
+___ you got a water bottle? | Have | Has | Do | 3 | You đi với Have.
+My brother ___ got a new wallet. | has | have | does | 2 | "My brother" là một người nên dùng has.
+They ___ got any gloves. | haven't | hasn't | aren't | 1 | They đi với haven't got.
+___ Lily got an umbrella? | Has | Have | Is | 3 | Lily là một người nên dùng Has.
+# 3/im-good-at-it | g
+> can + động từ nguyên mẫu | He can swim. | Không thêm s, không thêm to
+> can't + động từ nguyên mẫu | She can't sail. | Không làm được
+> Can + chủ ngữ + động từ…? | Can you cook? | Trả lời: Yes, I can. / No, I can't.
+My sister can ___ the piano. | play | plays | playing | 1 | Sau can là động từ nguyên mẫu.
+A fish ___ walk. | can't | can | isn't | 2 | Cá không đi bộ được nên dùng can't.
+___ your brother ride a bike? | Can | Does he | Is | 3 | Hỏi về khả năng thì bắt đầu bằng Can.
+"Can you draw a horse?" "Yes, I ___." | can | do | am | 3 | Câu hỏi bắt đầu bằng Can thì trả lời bằng can.
+He can ___ very high. | jump | jumps | to jump | 1 | Sau can không thêm s, không thêm to.
+I ___ speak Chinese, but I want to learn. | can't | can | am not | 2 | Muốn học tức là chưa nói được nên dùng can't.
+# 3/at-the-table | g
+> some: dùng trong câu khẳng định | We have got some milk. | Một ít, vài cái
+> any: dùng trong câu phủ định và câu hỏi | We haven't got any eggs. | Is there any…? Are there any…?
+> some: dùng khi mời hoặc xin lịch sự | Would you like some cake? | Can I have some…?
+There is ___ cheese in the fridge. | some | any | a | 1 | Câu khẳng định nên dùng some.
+There isn't ___ juice. | any | some | an | 2 | Câu phủ định (isn't) nên dùng any.
+Are there ___ carrots? | any | some a | a | 2 | Câu hỏi thông thường nên dùng any.
+Would you like ___ soup? | some | any | a | 3 | Đây là lời mời nên dùng some.
+We haven't got ___ potatoes. | any | some | a | 2 | Câu phủ định (haven't) nên dùng any.
+I want ___ chips with my burger. | some | any | a | 1 | Câu khẳng định nên dùng some.
+# 3/my-busy-day | g
+> I / you / we / they + động từ | I get up at six. | Giữ nguyên động từ
+> He / she / it + động từ + s, es | She goes to bed at nine. | go: goes, wash: washes, have: has
+> don't / doesn't + động từ nguyên mẫu | He doesn't watch TV. | he, she, it: doesn't
+My brother ___ up at seven. | gets | get | getting | 2 | "My brother" (he) nên thêm s: gets.
+She ___ breakfast at school. | has | have | haves | 2 | She đi với has.
+We ___ the bus every morning. | catch | catches | catching | 1 | We giữ nguyên động từ: catch.
+Dad ___ his face before breakfast. | washes | wash | washs | 2 | wash đi với he, she, it thì thêm es: washes.
+I ___ drink coffee. | don't | doesn't | isn't | 3 | I đi với don't.
+Anna doesn't ___ to school on Sundays. | go | goes | going | 3 | Sau doesn't là động từ nguyên mẫu.
+# 3/class-time | g
+> on + ngày | on Monday | Các ngày trong tuần, ngày sinh nhật
+> at + giờ | at nine o'clock | at night, at the weekend
+> in + buổi, tháng, mùa, năm | in the morning | in May, in summer
+We have music ___ Tuesday. | on | at | in | 1 | Trước ngày trong tuần dùng on.
+The lesson starts ___ half past eight. | at | on | in | 2 | Trước giờ dùng at.
+We do maths ___ the morning. | in | on | at | 3 | in the morning: vào buổi sáng.
+School starts again ___ September. | in | on | at | 3 | Trước tháng dùng in.
+There is a school party ___ Friday. | on | in | at | 1 | Trước ngày trong tuần dùng on.
+I do my homework ___ six o'clock. | at | in | on | 2 | Trước giờ dùng at.
+# 3/get-active | g
+> must + động từ nguyên mẫu | You must drink water. | Phải làm
+> mustn't + động từ nguyên mẫu | You mustn't push. | Không được làm
+You ___ wear trainers to play basketball. | must | mustn't | are | 1 | Chơi bóng rổ thì phải đi giày thể thao: must.
+You ___ eat too many sweets. They are bad for you. | mustn't | must | don't | 2 | Kẹo không tốt nên không được ăn nhiều: mustn't.
+We must ___ to the teacher. | listen | listens | listening | 1 | Sau must là động từ nguyên mẫu.
+You mustn't ___ near the pool. | run | to run | running | 2 | Sau mustn't là động từ nguyên mẫu, không có to.
+He is ill. He ___ go to the doctor. | must | mustn't | is | 1 | Bị ốm thì phải đi bác sĩ: must.
+Football players ___ touch the ball with their hands. | mustn't | must | aren't | 2 | Cầu thủ không được dùng tay: mustn't.
+# 3/after-the-bell | g
+> like / love / enjoy + V-ing | I like cooking. | Thêm ing sau động từ
+> don't like / hate + V-ing | She hates cleaning. | Không thích, ghét
+> Bỏ e rồi thêm ing; nhân đôi phụ âm | ride: riding, swim: swimming | write: writing, run: running
+I like ___ the dog after school. | walking | walk | walks | 1 | Sau like dùng V-ing.
+She loves ___ horses. | riding | rideing | ride | 3 | ride bỏ e rồi thêm ing: riding.
+We enjoy ___ in plays. | acting | acts | act | 1 | Sau enjoy dùng V-ing.
+He hates ___ the plates. | washing | wash | washes | 2 | Sau hate dùng V-ing.
+They like ___ in the pool. | swimming | swiming | swim | 3 | swim nhân đôi m: swimming.
+My friend doesn't like ___ his homework. | doing | does | do | 2 | Sau doesn't like dùng V-ing.
+# 3/show-time | g
+> am / is / are + V-ing | She is singing. | Việc đang xảy ra bây giờ
+> am / is / are + not + V-ing | They aren't dancing. | Bây giờ không làm
+> Dấu hiệu: now, Look!, Listen! | Listen! He is playing the piano. | Thấy các từ này thì dùng V-ing
+Look! The singer ___ playing the guitar. | is | are | am | 1 | "The singer" là một người nên dùng is.
+We are ___ a film now. | watching | watch | watches | 1 | Sau are dùng V-ing: watching.
+Listen! Tom and Ann ___ singing. | are | is | am | 3 | Hai người nên dùng are.
+I ___ writing a text to my friend. | am | is | are | 1 | I đi với am.
+He isn't ___ to music. He's asleep. | listening | listens | listen | 2 | Sau isn't dùng V-ing.
+They ___ using the laptop now. It's off. | aren't | isn't | don't | 2 | They đi với aren't.
+# 3/at-work | g
+> Who: ai · What: cái gì, việc gì | Who is that man? | Hỏi người, hỏi vật
+> Where: ở đâu · When: khi nào | Where do you work? | Hỏi nơi chốn, thời gian
+> How: như thế nào · Why: tại sao | Why are you late? | Trả lời Why bằng Because
+"___ does a nurse work?" "In a hospital." | Where | Who | When | 2 | Trả lời là nơi chốn nên hỏi Where.
+"___ is that woman?" "She's my dentist." | Who | Where | When | 1 | Trả lời là người nên hỏi Who.
+"___ do you start work?" "At eight o'clock." | When | What | Who | 2 | Trả lời là giờ nên hỏi When.
+"___ does your dad do?" "He's a farmer." | What | Where | Who | 1 | What … do? hỏi nghề nghiệp.
+"___ are you tired?" "Because I worked all day." | Why | How | Who | 3 | Trả lời bằng Because nên hỏi Why.
+"___ do you go to work?" "By bus." | How | Why | What | 3 | Trả lời là cách đi nên hỏi How.
+# 3/out-in-town | g
+> next to · between · opposite | The bank is next to the café. | cạnh · ở giữa hai nơi · đối diện
+> in front of · behind | The bus is in front of the school. | trước · sau
+> in · on · under | The cat is under the bench. | trong · trên · dưới
+The café is ___ the bank and the cinema. | between | next | on | 1 | Ở giữa hai nơi (… and …) nên dùng between.
+There is a boy hiding ___ the tree. You can't see him. | behind | on | in front of | 2 | Không nhìn thấy vì bạn ở phía sau: behind.
+The hospital is ___ to the park. | next | near | behind | 1 | next đi với to: next to.
+The lions are ___ their house at the zoo. It's raining. | in | on | under of | 3 | Ở bên trong nhà: in.
+The museum is ___ the station. They are on two sides of the street. | opposite | between | under | 1 | Hai bên đường tức là đối diện: opposite.
+Let's meet in ___ of the supermarket. | front | behind | next | 2 | Cụm in front of: phía trước.
+# 3/on-the-road | g
+> Động từ thường: thêm ed | We walked to school. | stop: stopped, travel: travelled
+> Động từ đặc biệt | go: went, take: took, drive: drove | Phải học thuộc
+> didn't + động từ nguyên mẫu | I didn't take the bus. | Sau didn't không thêm ed
+We ___ to the beach by car last Sunday. | went | go | goed | 2 | last Sunday là quá khứ, go đổi thành went.
+The bus ___ in front of the museum. | stopped | stoped | stop at | 1 | stop nhân đôi p rồi thêm ed: stopped.
+I ___ a taxi to the airport yesterday. | took | taked | take | 2 | yesterday là quá khứ, take đổi thành took.
+She didn't ___ the train. | catch | caught | catches | 3 | Sau didn't là động từ nguyên mẫu.
+They ___ for the tram for ten minutes. | waited | waiting | waits | 1 | wait thêm ed: waited.
+My dad ___ us home last night. | drove | drived | drives | 2 | last night là quá khứ, drive đổi thành drove.
+# 3/wardrobe | g
+> this + một vật ở gần · that + một vật ở xa | this hat, that dress | is
+> these + nhiều vật ở gần · those + nhiều vật ở xa | these shoes, those boots | are
+> Đồ luôn ở số nhiều | trousers, jeans, shorts, glasses | Đi với these, those, are
+___ shoes are too small for me. | These | This | That | 2 | "shoes" là số nhiều nên dùng These.
+I like ___ jacket. | this | these | those | 1 | "jacket" là một vật nên dùng this.
+Look at ___ birds in the sky! | those | that | this | 2 | "birds" số nhiều và ở xa nên dùng those.
+My new jeans ___ blue. | are | is | am | 3 | jeans luôn là số nhiều nên dùng are.
+Whose is ___ watch? | that | those | these | 1 | "watch" là một vật nên dùng that.
+___ trousers are Dad's. | Those | That | This | 3 | trousers luôn là số nhiều nên dùng Those.
+# 3/at-the-shops | g
+> How many + danh từ đếm được số nhiều | How many cards? | Hỏi số lượng
+> How much + danh từ không đếm được | How much water? | milk, money, water, bread
+> How much + is / are…? | How much is this plant? | Hỏi giá tiền
+How ___ sweets do you want? | many | much | old | 1 | "sweets" đếm được nên dùng many.
+How ___ money have you got? | much | many | long | 2 | "money" không đếm được nên dùng much.
+How much ___ these scissors? | are | is | do | 3 | "these scissors" là số nhiều nên dùng are.
+How much ___ this diary? | is | are | does | 3 | "this diary" là một vật nên dùng is.
+How ___ plants did you buy? | many | much | any | 1 | "plants" đếm được nên dùng many.
+How ___ milk do we need? | much | many | lots | 2 | "milk" không đếm được nên dùng much.
+# 3/rivers-and-hills | g
+> Tính từ ngắn + er + than | A tree is taller than a man. | big: bigger, happy: happier
+> more + tính từ dài + than | The sea is more beautiful than the pool. | Từ 2, 3 âm tiết trở lên
+> Đặc biệt | good: better, bad: worse | Không thêm er
+The mountain is ___ than the hill. | higher | high | more high | 1 | high là tính từ ngắn: thêm er.
+This river is ___ than that one. | longer | long | longest | 1 | Có than nên dùng so sánh hơn: longer.
+The forest is ___ beautiful than the city. | more | much more of | most | 2 | beautiful là tính từ dài: more beautiful.
+The weather today is ___ than yesterday. We can go out! | better | good | gooder | 3 | good đổi thành better.
+An ocean is ___ than a lake. | bigger | biger | big | 1 | big nhân đôi g: bigger.
+The countryside is quieter ___ the town. | than | then | that | 1 | So sánh hơn đi với than.
+# 3/rain-or-shine | g
+> I / he / she / it + was | It was cold yesterday. | Phủ định: wasn't
+> You / we / they + were | We were at the beach. | Phủ định: weren't
+> Was / Were + chủ ngữ…? | Was it sunny? | Câu hỏi: đưa was, were lên trước
+It ___ very windy yesterday. | was | were | is | 1 | yesterday là quá khứ, It đi với was.
+We ___ in the tent all night. | were | was | are be | 2 | We đi với were.
+___ it hot last summer? | Was | Were | Is | 3 | It đi với was, câu hỏi đưa Was lên trước.
+The children ___ cold because they had warm coats. | weren't | wasn't | isn't | 2 | "The children" là số nhiều nên dùng weren't.
+I ___ happy because it was raining on my birthday. | wasn't | weren't | aren't | 1 | I đi với wasn't.
+___ your parents at the pool on Sunday? | Were | Was | Are they | 3 | "your parents" là số nhiều nên dùng Were.
+# 3/describe-it | g
+> the + tính từ ngắn + est | the tallest girl | big: the biggest, easy: the easiest
+> the most + tính từ dài | the most difficult test | Từ 2, 3 âm tiết trở lên
+> Đặc biệt | good: the best, bad: the worst | Phải học thuộc
+Sam is the ___ boy in our class. | strongest | stronger | strong | 1 | So sánh nhất: the + strong + est.
+This is the ___ question in the test. | easiest | easyest | easier | 1 | easy đổi y thành i rồi thêm est.
+It was the ___ day of my life! I loved it. | best | goodest | better | 3 | good đổi thành the best.
+That is the ___ expensive bike in the shop. | most | more | much | 2 | expensive là tính từ dài: the most expensive.
+A cheetah is ___ fastest animal on land. | the | a | an | 1 | So sánh nhất luôn có the.
+My room is the ___ room in our house. | smallest | small | smaller | 1 | So sánh nhất: the smallest.
+# 3/into-the-jungle | g
+> Đứng trước động từ | I, you, he, she, it, we, they | He likes lions.
+> Đứng sau động từ hoặc giới từ | me, you, him, her, it, us, them | I can see them.
+Look at the monkeys! Can you see ___? | them | they | their | 2 | Đứng sau động từ see nên dùng them.
+The tiger is hungry. ___ wants some meat. | It | Its | Him | 1 | Đứng trước động từ và chỉ con vật nên dùng It.
+Grandpa is at the zoo. Let's go with ___. | him | he | his | 2 | Đứng sau with nên dùng him.
+My sister loves snakes, but ___ is afraid of bears. | she | her | hers | 1 | Đứng trước động từ is nên dùng she.
+We are lost! Please help ___. | us | we | our | 2 | Đứng sau động từ help nên dùng us.
+That parrot is talking to ___! | me | I | my | 2 | Đứng sau to nên dùng me.
+# 4/game-on | g
+> play + môn có bóng, trò chơi | play hockey, play chess | Hai đội hoặc hai người đấu
+> go + môn có đuôi ing | go cycling, go surfing | go swimming, go skating
+> do + môn võ, tập luyện | do karate, do yoga | do gymnastics
+Shall we ___ volleyball on the beach? | play | go | do | 1 | volleyball là môn có bóng nên dùng play.
+They ___ sailing every summer. | go | play | do | 2 | sailing có đuôi ing nên dùng go.
+My brother ___ judo on Wednesdays. | does | plays | goes | 3 | judo là môn võ nên dùng do (he: does).
+We ___ skating last winter. | went | played | did | 2 | skating đi với go, quá khứ là went.
+Can you ___ badminton? | play | go | do | 1 | badminton là môn thi đấu có cầu nên dùng play.
+She ___ yoga before breakfast. | does | goes | plays | 3 | yoga là tập luyện nên dùng do (she: does).
+# 4/day-by-day | g
+> always, usually, often, sometimes, never + động từ | I always have breakfast. | Đứng trước động từ thường
+> am / is / are + always, usually, never | She is never late. | Đứng sau động từ to be
+> How often…? | Every day. Once a week. Twice a month. | Hỏi bao lâu một lần
+I ___ my teeth before bed. | always brush | brush always | am always brush | 1 | always đứng trước động từ thường brush.
+He is ___ late for school. He gets up very early. | never | often | always | 2 | Dậy rất sớm nên không bao giờ trễ: never.
+"How ___ do you tidy your room?" "Once a week." | often | many | long | 3 | Trả lời là số lần nên hỏi How often.
+We ___ dinner at seven. | usually have | have usually to | are usually have | 1 | usually đứng trước động từ thường have.
+My dad ___ tired after work. | is often | often is be | often | 2 | often đứng sau is.
+I wash my hair twice ___ week. | a | the | in | 3 | twice a week: hai lần một tuần.
+# 4/turn-it-up | g
+> have / has + V3 | She has written a song. | Việc đã làm, có kết quả đến bây giờ
+> have / has + ever, never + V3 | Have you ever played the drums? | Từng, chưa bao giờ
+> Động từ đặc biệt | sing: sung, see: seen, be: been | V3 phải học thuộc
+My favourite singer ___ made a new video. | has | have | is | 1 | "My favourite singer" là một người nên dùng has.
+Have you ever ___ an opera? | seen | saw | see | 3 | Sau have dùng V3 của see: seen.
+I've never ___ in front of people. | sung | sang | sing | 3 | Sau have dùng V3 của sing: sung.
+They ___ played in ten countries. | have | has | are | 1 | They đi với have.
+My sister has just ___ the guitar out of its case. | taken | took | take | 1 | Sau has dùng V3 của take: taken.
+___ your brother ever been to a concert? | Has | Have | Did | 2 | "your brother" (he) nên dùng Has.
+# 4/how-does-it-feel | g
+> Tính từ đuôi ed: người cảm thấy | I am bored. | bored, excited, interested, tired
+> Tính từ đuôi ing: vật, việc gây ra | The film is boring. | boring, exciting, interesting, tiring
+The lesson was very ___. I learned a lot. | interesting | interested | interest | 2 | Nói về bài học nên dùng đuôi ing.
+We are so ___ about the school trip! | excited | exciting | excite | 1 | Nói về cảm xúc của người nên dùng đuôi ed.
+I'm ___. There's nothing to do. | bored | boring | bore | 1 | Người cảm thấy chán: bored.
+It was a long and ___ walk. | tiring | tired | tire | 2 | Chuyến đi bộ làm mình mệt: tiring.
+Are you ___ in old coins? | interested | interesting | interests | 1 | Người quan tâm: interested in.
+The ghost story was really ___. | frightening | frightened | frighten | 2 | Câu chuyện làm mình sợ: frightening.
+# 4/back-in-time | g
+> Động từ thường + ed | The museum opened in 1950. | live: lived, carry: carried
+> Động từ đặc biệt | build: built, wear: wore, have: had | Phải học thuộc
+> Did + chủ ngữ + động từ nguyên mẫu…? | Did they live here? | Sau did không chia động từ
+The king ___ in this castle for thirty years. | lived | lives | living | 1 | Chuyện xưa nên dùng quá khứ: lived.
+They ___ the bridge five hundred years ago. | built | builded | build | 2 | build đổi thành built.
+Did people ___ phones in those days? | have | had | has | 3 | Sau did là động từ nguyên mẫu.
+The queen ___ a long dress to the party. | wore | weared | wears | 2 | wear đổi thành wore.
+Men ___ water from the river to the town. | carried | carryed | carry to | 1 | carry đổi y thành i rồi thêm ed.
+___ the fire start at night? | Did | Was | Does | 3 | Câu hỏi quá khứ với động từ thường dùng Did.
+# 4/dream-careers | g
+> am / is / are + going to + động từ | I'm going to be a vet. | Kế hoạch, dự định
+> am / is / are + not + going to | He isn't going to be a cook. | Không định làm
+> Are you going to…? | Yes, I am. / No, I'm not. | Câu hỏi: đưa am, is, are lên trước
+My sister is ___ to study art. | going | go | goes | 1 | Dự định: is going to.
+I'm going to ___ a pilot one day. | be | am | being | 1 | Sau going to là động từ nguyên mẫu: be.
+They ___ going to work on a farm. | are | is | be | 1 | They đi với are.
+Tom ___ going to be a dentist. He hates teeth! | isn't | aren't | doesn't | 2 | Tom là một người, phủ định là isn't.
+___ you going to look for a new job? | Are | Do | Will | 3 | Câu có going to thì hỏi bằng Are.
+We are going ___ a famous artist tomorrow. | to meet | meet | meeting to | 1 | going to + động từ nguyên mẫu.
+# 4/time-to-travel | g
+> will + động từ nguyên mẫu | It will rain tomorrow. | Dự đoán, quyết định ngay lúc nói
+> won't + động từ nguyên mẫu | We won't be late. | won't là will not
+> Will + chủ ngữ + động từ…? | Will the ferry be big? | Câu hỏi: đưa Will lên trước
+The flight will ___ three hours. | take | takes | taking | 1 | Sau will là động từ nguyên mẫu.
+Your bag looks heavy. I ___ help you. | will | am | do | 1 | Quyết định ngay lúc nói nên dùng will.
+Don't worry, we ___ miss the train. We have lots of time. | won't | will | aren't | 2 | Còn nhiều thời gian nên sẽ không trễ: won't.
+___ there be a guide on the tour? | Will | Is | Does | 3 | Có be nguyên mẫu phía sau nên dùng Will.
+I think tourists ___ love this island. | will | are | going | 1 | I think + dự đoán nên dùng will.
+The hotel won't ___ open until May. | be | is | being | 2 | Sau won't là động từ nguyên mẫu: be.
+# 4/my-space | g
+> mine, yours, his, hers, ours, theirs | This bed is mine. | Đứng một mình, không có danh từ theo sau
+> my, your, his, her, our, their + danh từ | This is my bed. | Phải có danh từ theo sau
+> Whose + danh từ…? | Whose diary is this? | Của ai?
+This isn't my blanket. It's ___. | yours | your | you | 1 | Không có danh từ theo sau nên dùng yours.
+___ room is bigger than mine. | Her | Hers | She | 2 | Có danh từ room theo sau nên dùng Her.
+___ armchair is this? | Whose | Who's | Who | 3 | Hỏi của ai: Whose.
+These posters are ___. We bought them. | ours | our | us | 1 | Không có danh từ theo sau nên dùng ours.
+My desk is tidy, but ___ is messy! | his | him | he | 1 | his = bàn của bạn ấy, đứng một mình.
+They keep ___ books on the top shelf. | their | theirs | them | 2 | Có danh từ books theo sau nên dùng their.
+# 4/style-and-fabric | g
+> Tính từ đứng trước danh từ | a red scarf | Không nói: a scarf red
+> Ý kiến + cỡ + màu + chất liệu + danh từ | a lovely long blue wool coat | Nhớ thứ tự này
+> made of + chất liệu | It's made of leather. | Làm bằng gì
+She bought a ___ dress. | beautiful green | green beautiful | beautifully green | 2 | Ý kiến (beautiful) đứng trước màu (green).
+He was wearing ___ boots. | black leather | leather black | blacks leather | 2 | Màu (black) đứng trước chất liệu (leather).
+This bag is made ___ old jeans. | of | in | with of | 3 | made of: làm bằng.
+I'm looking for a ___ jacket. | small white | white small | small whites | 2 | Cỡ (small) đứng trước màu (white).
+What ___ your swimming costume made of? | is | does | has | 3 | made of đi với động từ to be: is.
+Those are ___ gloves. | nice warm | warm nicely | nices warm | 2 | Ý kiến chung (nice) đứng trước, tính từ không thêm s.
+# 4/the-market | g
+> too + tính từ | It's too expensive. | Quá, nên không được
+> not + tính từ + enough | It isn't big enough. | Không đủ
+> enough + danh từ | I've got enough money. | Đủ cái gì
+This bag is ___ small for all my books. | too | enough | very much | 1 | too đứng trước tính từ: too small.
+The shoes aren't big ___. | enough | too | very | 2 | enough đứng sau tính từ.
+Have you got ___ money for two tickets? | enough | too | many | 3 | enough đứng trước danh từ money.
+I can't buy it. It's ___ expensive. | too | enough | to | 1 | Quá đắt nên không mua được: too.
+These bananas are not ___ yet. They're green. | ripe enough | enough ripe | too ripe | 2 | tính từ + enough: ripe enough.
+There aren't ___ chairs for all the customers. | enough | too | much | 3 | enough đứng trước danh từ chairs.
+# 4/in-the-kitchen | g
+> much, a little + danh từ không đếm được | a little salt | milk, sugar, water, bread
+> many, a few + danh từ đếm được số nhiều | a few eggs | eggs, pancakes, bottles
+> a lot of + cả hai loại | a lot of soup, a lot of chips | Nhiều
+There isn't ___ milk in the bottle. | much | many | a few | 1 | milk không đếm được nên dùng much.
+I ate ___ pancakes for breakfast. | a few | a little | much | 2 | pancakes đếm được nên dùng a few.
+Put ___ sugar in my tea, please. | a little | a few | many | 1 | sugar không đếm được nên dùng a little.
+How ___ noodles do you want? | many | much | little | 2 | noodles là danh từ đếm được số nhiều nên dùng many.
+They eat a lot ___ seafood. | of | for | to | 3 | Cụm a lot of.
+There are too ___ onions in this salad. | many | much | little | 2 | onions đếm được nên dùng many.
+# 4/smart-world | g
+> If + hiện tại, … hiện tại | If you press this button, it opens. | Luôn đúng
+> When + hiện tại, … hiện tại | When the light is red, the battery is low. | Mỗi khi
+> If + hiện tại, + câu mệnh lệnh | If it's too loud, turn it down. | Hướng dẫn
+If you ___ on the link, a new page opens. | click | clicks | will click | 1 | Sau If dùng thì hiện tại, you đi với click.
+When my phone is hot, I ___ it off. | turn | turning | turned | 2 | Việc luôn làm nên dùng thì hiện tại: turn.
+If the screen is dirty, ___ it with a soft cloth. | clean | cleans | cleaning | 3 | Hướng dẫn: dùng động từ nguyên mẫu.
+If a computer gets wet, it ___ working. | stops | stop | to stop | 1 | it đi với stops.
+When she ___ videos, she wears headphones. | watches | watch | watching | 2 | she đi với watches.
+If you forget your password, ___ your teacher. | ask | asks | asked | 3 | Hướng dẫn: dùng động từ nguyên mẫu.
+# 4/feel-better-soon | g
+> should + động từ nguyên mẫu | You should rest. | Nên làm
+> shouldn't + động từ nguyên mẫu | You shouldn't run. | Không nên làm
+> Should + chủ ngữ + động từ…? | Should I call a doctor? | Hỏi lời khuyên
+You've got a cold. You ___ stay in bed. | should | shouldn't | are | 1 | Bị cảm thì nên nằm nghỉ: should.
+He has got toothache. He ___ eat sweets. | shouldn't | should | doesn't | 2 | Đau răng thì không nên ăn kẹo: shouldn't.
+You should ___ more water. | drink | drinks | to drink | 1 | Sau should là động từ nguyên mẫu, không có to.
+___ I take this medicine now? | Should | Am | Have | 3 | Hỏi lời khuyên: Should I …?
+She shouldn't ___ to school with a temperature. | go | goes | going | 2 | Sau shouldn't là động từ nguyên mẫu.
+If you want to get fit, you ___ do some sport. | should | shouldn't | have | 1 | Muốn khỏe thì nên tập thể thao: should.
+# 4/work-it-out | g
+> across · along · through | Walk across the road. | băng qua · dọc theo · xuyên qua
+> into · out of · past | Go past the bank. | vào trong · ra khỏi · đi ngang qua
+> up · down · to | Go down the stairs. | lên · xuống · đến
+Walk ___ the street for two minutes. The theatre is on the left. | along | into | between | 1 | Đi dọc theo con đường: along.
+Be careful when you walk ___ the road. | across | through | up of | 1 | Băng qua đường: across.
+The train went ___ a long, dark tunnel. | through | across | past of | 1 | Xuyên qua đường hầm: through.
+She came ___ of the bank with her money. | out | into | off | 2 | out of: ra khỏi.
+Go ___ the supermarket and you'll see the bus station. | past | out | into of | 2 | Đi ngang qua siêu thị: past.
+We walked ___ the hill to see the city below. | up | down of | into | 3 | Lên đồi thì mới nhìn thấy thành phố ở dưới: up.
+# 4/planet-earth | g
+> the + tính từ ngắn + est | the longest river | hot: the hottest, dry: the driest
+> the most + tính từ dài | the most dangerous storm | beautiful, famous, dangerous
+> in + nơi chốn | the highest mountain in the world | in the world, in our country
+What is the ___ river in the world? | longest | longer | most long | 1 | So sánh nhất: the longest.
+It was the ___ day of the year. | hottest | hotest | hotter | 1 | hot nhân đôi t: hottest.
+This is the most ___ lake in our country. | beautiful | beautifulest | beauty | 2 | the most + tính từ dài, không thêm est.
+Everest is the highest mountain ___ the world. | in | of | on | 3 | in the world: trên thế giới.
+The desert is the ___ place on Earth. | driest | dryest | drier | 1 | dry đổi y thành i: driest.
+That was the ___ dangerous storm in ten years. | most | more | much | 2 | dangerous là tính từ dài: the most dangerous.
+# 4/creature-corner | g
+> who + người | the girl who has a rabbit | Người mà
+> which + vật, con vật | a bird which can't fly | Vật mà
+> where + nơi chốn | the farm where I saw cows | Nơi mà
+A vet is a person ___ helps sick animals. | who | which | where | 1 | a person là người nên dùng who.
+A zebra is an animal ___ looks like a horse. | which | who | where | 2 | an animal là con vật nên dùng which.
+This is the zoo ___ we saw the bears. | where | which | who | 3 | the zoo là nơi chốn nên dùng where.
+The boy ___ lost his dog is crying. | who | which | where | 1 | The boy là người nên dùng who.
+I read a story about a lion ___ was afraid of mice. | which | who is | where | 2 | a lion là con vật nên dùng which.
+A forest is a place ___ many animals live. | where | who | which is | 3 | a place là nơi chốn nên dùng where.
+# 4/on-the-screen | g
+> was / were + V-ing | We were watching TV at eight. | Đang làm gì tại một lúc trong quá khứ
+> I, he, she, it: was · you, we, they: were | She was singing. | Phủ định: wasn't, weren't
+> while + was / were + V-ing | While he was dancing, they clapped. | Trong khi
+At nine o'clock last night, I ___ watching a cartoon. | was | were | am | 2 | I đi với was, last night là quá khứ.
+The singers ___ waiting behind the stage. | were | was | is | 2 | "The singers" là số nhiều nên dùng were.
+While she was ___, the microphone broke. | singing | sang | sing | 3 | was + V-ing: singing.
+What ___ you doing when the show started? | were | was | did | 2 | you đi với were.
+The audience wasn't ___ to the speaker. | listening | listen | listened | 1 | wasn't + V-ing.
+Dad ___ sleeping while we were watching the final! | was | were | is | 3 | Dad là một người nên dùng was.
+# 4/read-all-about-it | g
+> have / has + just + V3 | I've just read the article. | Vừa mới
+> have / has + already + V3 | She has already finished. | Đã rồi
+> haven't / hasn't + V3 + yet | I haven't seen it yet. | Chưa; yet đứng cuối câu
+The police have ___ found the thief. It happened a minute ago! | just | yet | ever | 1 | Mới xảy ra một phút trước: just.
+I haven't read the review ___. | yet | already | just | 3 | Câu phủ định, đứng cuối câu: yet.
+She has already ___ the letter. | written | wrote | write | 2 | Sau has dùng V3 của write: written.
+Have you finished your comic ___? | yet | just | ago | 3 | Câu hỏi, đứng cuối câu: yet.
+The reporter ___ just arrived. | has | have | is | 1 | "The reporter" là một người nên dùng has.
+We've ___ bought the newspaper, so don't get another one. | already | yet | never | 2 | Đã mua rồi: already.
+# 4/school-days | g
+> have to / has to + động từ | She has to wear a uniform. | Phải làm
+> don't / doesn't have to + động từ | We don't have to go today. | Không cần làm
+> Do / Does + chủ ngữ + have to…? | Do you have to get up early? | Hỏi có phải làm không
+My sister ___ to study tonight. | has | have | must | 1 | "My sister" (she) nên dùng has to.
+It's Sunday! We ___ have to get up early. | don't | doesn't | aren't | 2 | We đi với don't have to: không cần.
+Do they ___ to bring their own lunch? | have | has | having | 3 | Sau Do là have nguyên mẫu.
+Students have ___ quiet in the library. | to be | be | being | 1 | have to + động từ nguyên mẫu.
+He ___ have to wear a tie at his school. | doesn't | don't | isn't | 2 | He đi với doesn't have to.
+___ your brother have to do homework every day? | Does | Do | Has | 3 | "your brother" (he) nên dùng Does.
+# 4/close-to-me | g
+> as + tính từ + as | I'm as tall as my dad. | Bằng nhau
+> not as + tính từ + as | She isn't as old as me. | Không bằng
+> Tính từ giữ nguyên | as big as, as beautiful as | Không thêm er
+My cousin is as ___ as my brother. | old | older | oldest | 3 | Giữa as … as tính từ giữ nguyên.
+The twins are the same. Meg is ___ tall as Beth. | as | so | than | 1 | Bằng nhau: as tall as.
+My aunt isn't as funny ___ my uncle. | as | than | like | 2 | not as … as.
+Grandma's cooking is as good ___ a restaurant's. | as | than | so | 1 | as good as: ngon bằng.
+I'm ten and he's twelve. I'm ___ as old as him. | not | more | than | 2 | Mười tuổi nhỏ hơn mười hai: not as old as.
+Our house isn't as ___ as our grandparents' house. | big | bigger | biggest | 3 | Tính từ giữ nguyên: as big as.
+# 5/meet-the-class | g
+> Hiện tại đơn: thói quen, sự thật | Nina plays tennis every week. | always, usually, every day
+> Hiện tại tiếp diễn: đang xảy ra | Nina is playing tennis now. | now, at the moment, Look!
+> Không dùng V-ing với: like, know, want, understand | I know him. | Động từ chỉ trạng thái
+Ben ___ a story at the moment. | is writing | writes | write | 2 | at the moment nên dùng tiếp diễn.
+Mia always ___ "please". | says | is saying | say | 1 | always chỉ thói quen: says.
+I ___ that girl. She's in my class. | know | am knowing | knows | 3 | know không dùng dạng V-ing.
+Shh! The teacher ___. | is talking | talks | talk | 2 | Đang xảy ra lúc này nên dùng tiếp diễn.
+We ___ football every Friday. | play | are playing | plays | 1 | every Friday chỉ thói quen: play.
+What ___ he want? | does | is | do | 3 | want dùng hiện tại đơn, he đi với does.
+# 5/wild-places | g
+> the + tính từ ngắn + est | the deepest valley | big: the biggest, dry: the driest
+> the most / the least + tính từ dài | the most dangerous animal | the least: ít nhất
+> good: the best · bad: the worst · far: the furthest | the worst storm | Đặc biệt
+The blue whale is the ___ animal in the world. | heaviest | most heavy | heavier | 1 | heavy đổi y thành i: heaviest.
+It was the ___ holiday ever. It rained every day! | worst | baddest | worse | 3 | bad đổi thành the worst.
+That volcano is the ___ famous mountain in Japan. | most | more | very | 2 | famous dùng the most.
+Which is the ___ place you have travelled to? | furthest | farer | most far | 3 | far đổi thành the furthest.
+This is the ___ path. Even small children can walk it. | easiest | easier | most easy | 1 | easy đổi y thành i: easiest.
+Take the ___ dangerous road. It's safer. | least | less | most | 2 | An toàn hơn tức là ít nguy hiểm nhất: the least.
+# 5/tickets-please | g
+> am / is / are + V-ing + thời gian tương lai | We're flying to Rome on Friday. | Kế hoạch đã sắp xếp
+> Hiện tại đơn: lịch tàu xe, giờ mở cửa | The train leaves at six. | Lịch cố định
+> will: quyết định ngay lúc nói | I'll carry your bag. | Chưa có kế hoạch trước
+I ___ my cousins in Madrid next week. I've bought the ticket. | am visiting | visit | visited | 1 | Đã mua vé: kế hoạch đã sắp xếp.
+The museum ___ at ten every day. | opens | is opening | will opening | 2 | Giờ mở cửa cố định: hiện tại đơn.
+"The bags are heavy." "I ___ help you!" | 'll | am | do | 3 | Quyết định ngay lúc nói: will.
+What time ___ the last bus leave? | does | is | will be | 2 | Lịch xe: hiện tại đơn, bus đi với does.
+They ___ at the Park Hotel tonight. They booked it in May. | are staying | stay | stayed | 1 | Đã đặt phòng: kế hoạch đã sắp xếp.
+"It's raining!" "OK, we ___ a taxi." | 'll take | took | takes | 3 | Quyết định ngay lúc nói: will take.
+# 5/where-we-live | g
+> a lot of / lots of: cả hai loại danh từ | a lot of furniture | Câu khẳng định
+> much + không đếm được · many + đếm được | not much space, not many rooms | Câu phủ định, câu hỏi
+> a little + không đếm được · a few + đếm được | a little light, a few lamps | Một ít, vài
+There isn't ___ furniture in my flat. | much | many | a few | 2 | furniture không đếm được: much.
+We've got ___ plants on the balcony. | a few | a little | much | 3 | plants đếm được: a few.
+How ___ people live in your building? | many | much | lot | 2 | people đếm được: many.
+Could I have ___ help with this sofa? | a little | a few | many | 3 | help không đếm được: a little.
+There are ___ of old houses in our street. | lots | many | much | 1 | lots of: nhiều.
+There aren't ___ cupboards in the kitchen. | many | much | a little | 2 | cupboards đếm được: many.
+# 5/learning-life | g
+> must / have to + động từ | You must be on time. | Phải làm
+> mustn't + động từ | You mustn't cheat. | Bị cấm
+> don't / doesn't have to + động từ | You don't have to come. | Không cần, nhưng được làm
+You ___ use your phone during the exam. It's not allowed. | mustn't | don't have to | must | 2 | Không được phép: mustn't.
+Tomorrow is a holiday, so we ___ go to school. | don't have to | mustn't | must | 3 | Ngày nghỉ nên không cần đi: don't have to.
+Students ___ wear glasses in the chemistry lab. It's a rule. | must | mustn't | don't have to | 1 | Quy định phải làm: must.
+She ___ to finish her project by Friday. | has | must | have | 1 | Có to phía sau, she đi với has to.
+The library is free. You ___ pay. | don't have to | mustn't | have to | 3 | Miễn phí nên không cần trả: don't have to.
+Did you ___ to do any homework last night? | have | had | must | 1 | Sau Did là have nguyên mẫu.
+# 5/what-is-it-made-of | g
+> am / is / are + V3 | Paper is made from wood. | Bị động ở hiện tại
+> was / were + V3 | This ring was made in 1900. | Bị động ở quá khứ
+> by + người làm | It was painted by my aunt. | Bởi ai
+These bags ___ made of leather. | are | is | do | 1 | "These bags" là số nhiều: are made.
+The vase was ___ by a famous artist. | painted | paint | painting | 2 | was + V3: painted.
+This jumper was knitted ___ my grandma. | by | from | with | 3 | by + người làm.
+Glass ___ made from sand. | is | are | has | 1 | Glass không đếm được: is made.
+The first plastic bottles ___ sold many years ago. | were | was | are | 2 | Số nhiều và ở quá khứ: were sold.
+Where are these trainers ___? | made | make | making | 1 | are + V3: made.
+# 5/under-the-stars | g
+> was / were + V-ing + when + quá khứ đơn | We were sleeping when it rained. | Đang làm thì việc khác xảy ra
+> while + was / were + V-ing | While I was cooking, he sang. | Trong khi
+> when + quá khứ đơn | when the torch broke | Việc ngắn, cắt ngang
+We were ___ around the fire when we heard a noise. | sitting | sat | sit | 1 | were + V-ing: sitting.
+While Dad ___ putting up the tent, it started to rain. | was | were | is | 2 | Dad đi với was.
+I was reading a map when I ___ my torch. | dropped | was dropping | drop | 3 | Việc ngắn cắt ngang: quá khứ đơn.
+They ___ walking in the woods when they saw a fox. | were | was | are | 1 | They đi với were.
+What were you doing when the phone ___? | rang | was ringing | rings | 3 | Việc ngắn cắt ngang: rang.
+___ we were looking at the stars, Mum made hot chocolate. | While | During | So | 2 | Trong khi + câu: While.
+# 5/house-rules | g
+> let + ai + động từ nguyên mẫu | Mum lets me cook. | Cho phép
+> make + ai + động từ nguyên mẫu | Dad makes us tidy up. | Bắt làm
+> be allowed to + động từ | I'm allowed to stay up late. | Được phép
+My parents let me ___ TV after dinner. | watch | to watch | watching | 1 | let + ai + động từ nguyên mẫu.
+Mum makes my brother ___ his bed. | make | to make | makes | 2 | make + ai + động từ nguyên mẫu.
+We aren't allowed ___ shoes in the house. | to wear | wear | wearing | 3 | be allowed to + động từ.
+Grandma never ___ us eat in the living room. | lets | let to | allows to | 1 | Grandma (she) đi với lets.
+___ you allowed to have a pet? | Are | Do | Have | 3 | allowed đi với to be: Are you allowed to?
+The rules ___ everyone help at home. | make | makes | are made | 2 | "The rules" là số nhiều: make.
+# 5/play-to-win | g
+> Động từ + trạng từ (tính từ + ly) | She plays beautifully. | quick: quickly, easy: easily
+> Đặc biệt | good: well, fast: fast, hard: hard | Không thêm ly
+> be, look, feel + tính từ | He looks tired. | Không dùng trạng từ
+Our team played very ___ and won easily. | well | good | goodly | 2 | Bổ nghĩa cho played: well.
+She won the race ___. | easily | easy | easyly | 1 | easy đổi y thành i rồi thêm ly.
+He trains ___ every day. | hard | hardly | harder than | 2 | hard giữ nguyên: tập chăm.
+The players look ___ after the match. | happy | happily | happiness | 3 | Sau look dùng tính từ.
+Please listen ___ to the coach. | carefully | careful | care | 1 | Bổ nghĩa cho listen: carefully.
+Tom can swim ___. | fast | fastly | quick | 2 | fast giữ nguyên, không thêm ly.
+# 5/online-world | g
+> could you + động từ…? | Could you send me the link? | Nhờ lịch sự
+> can / could I + động từ…? | Can I use your laptop? | Xin phép
+> would you mind + V-ing…? | Would you mind waiting? | Bạn có phiền không
+Could you ___ me the password, please? | tell | to tell | telling | 1 | Could you + động từ nguyên mẫu.
+Would you mind ___ the music down? | turning | turn | to turn | 3 | Would you mind + V-ing.
+___ I borrow your phone for a minute? | Could | Would | Am | 2 | Xin phép: Could I…?
+Could I ___ this photo to your page? | add | adding | to add | 2 | Could I + động từ nguyên mẫu.
+Would you ___ checking my email? | mind | like | could | 3 | Phía sau là V-ing nên dùng mind.
+Can you ___ how to download it? | show me | showing me | to show me | 1 | Can you + động từ nguyên mẫu.
+# 5/city-guide | g
+> the + tên sông, bảo tàng, khách sạn | the Thames, the City Museum | Có the
+> Không dùng the: thành phố, đường, phần lớn các nước | Rome, King Street, Italy | Không có the
+> a / an lần đầu · the khi đã biết | There's a palace. The palace is old. | Nói lại lần hai dùng the
+We visited ___ British Museum on Monday. | the | a | an | 1 | Tên bảo tàng có the.
+There is ___ old temple near the river. | an | a | the an | 3 | Nhắc lần đầu, old bắt đầu bằng nguyên âm: an.
+I saw a statue. ___ statue was made of gold. | The | A | An | 3 | Nhắc lại lần hai: The.
+Our hotel is on ___. | Park Street | the Park Street | a Park Street | 2 | Tên đường không có the.
+The boat took us along ___ Seine. | the | a | an | 1 | Tên sông có the.
+They live in ___, the capital of France. | Paris | the Paris | a Paris | 2 | Tên thành phố không có the.
+# 5/big-screen | g
+> because + lý do | I cried because it was sad. | Bởi vì
+> so + kết quả | It was sad, so I cried. | Vì vậy
+> but + ý trái ngược · although + ý trái ngược | Although it was long, I liked it. | Nhưng · Mặc dù
+The film was boring, ___ we left early. | so | because | although | 2 | Rời sớm là kết quả: so.
+We couldn't buy tickets ___ the cinema was full. | because | so | but | 1 | Rạp đầy là lý do: because.
+___ the actors were good, the story was terrible. | Although | Because | So | 3 | Hai ý trái ngược: Although.
+I like comedies, ___ I don't like horror films. | but | so | because | 3 | Thích và không thích là trái ngược: but.
+She loves dancing, ___ she always watches musicals. | so | although | because | 2 | Kết quả của việc thích nhảy: so.
+He closed his eyes ___ he was scared. | because | so | although | 1 | Sợ là lý do: because.
+# 5/fresh-air | g
+> have / has + V3 + for + khoảng thời gian | for two weeks, for ages | Bao lâu
+> have / has + V3 + since + mốc thời gian | since Monday, since 2020 | Từ khi nào
+> Quá khứ đơn + thời gian đã xong | We camped here last year. | yesterday, last, ago
+I've lived near this forest ___ ten years. | for | since | ago | 1 | ten years là khoảng thời gian: for.
+She has been in the garden ___ nine o'clock. | since | for | at | 2 | nine o'clock là mốc: since.
+We ___ to the lake last weekend. | went | have gone | have been | 3 | last weekend đã xong: quá khứ đơn.
+They haven't had a picnic ___ July. | since | for | in | 2 | July là mốc: since.
+How long ___ you known about this path? | have | did | are | 1 | Hỏi kéo dài đến nay: have you known.
+He ___ a deer two days ago. | saw | has seen | seen | 3 | two days ago đã xong: quá khứ đơn.
+# 5/spend-or-save | g
+> too + tính từ + to + động từ | It's too small to wear. | Quá … nên không thể
+> tính từ + enough + to + động từ | I'm old enough to work. | Đủ … để
+> enough + danh từ + to + động từ | enough money to buy it | Đủ cái gì để
+The boots are ___ expensive to buy. | too | enough | so much | 1 | Quá đắt nên không mua được: too.
+She isn't ___ to have a bank card. | old enough | enough old | too old enough | 2 | tính từ + enough.
+I haven't got ___ to pay for both. | enough money | money enough of | too money | 3 | enough + danh từ.
+This bag is too heavy ___. | to carry | carry | carrying | 1 | too + tính từ + to + động từ.
+Is the shop close enough ___ to? | to walk | walking | walk | 2 | enough + to + động từ.
+He was ___ tired to go shopping. | too | enough | very | 1 | Quá mệt nên không đi được: too.
+# 5/weekend-plans | g
+> enjoy, finish, mind, be good at + V-ing | I enjoy painting. | Theo sau là V-ing
+> want, decide, hope, plan, would like + to + động từ | I want to paint. | Theo sau là to
+> Let's / Why don't we + động từ | Let's go out. | Theo sau là động từ nguyên mẫu
+I hope ___ you on Saturday. | to see | seeing | see | 2 | hope + to + động từ.
+Have you finished ___ your room? | cleaning | to clean | clean | 1 | finish + V-ing.
+Why don't we ___ a cake? | bake | to bake | baking | 3 | Why don't we + động từ nguyên mẫu.
+We are planning ___ camping in June. | to go | going | go | 2 | plan + to + động từ.
+He's very good at ___ photos. | taking | take | to take | 1 | good at + V-ing.
+Let's ___ a bike and ride by the river. | hire | hiring | to hire | 3 | Let's + động từ nguyên mẫu.
+# 5/say-it-another-way | g
+> Từ hỏi + do / does / did + chủ ngữ + động từ | What does it mean? | Hỏi về việc, vật
+> Who / What + động từ (hỏi chủ ngữ) | Who told you? | Không dùng do, does, did
+> How + tính từ | How long, how far, how old | Dài bao lâu, bao xa, bao nhiêu tuổi
+What ___ this word mean? | does | is | do | 1 | this word (it) đi với does.
+Who ___ you that story? | told | did tell | tell to | 2 | Who là chủ ngữ nên không dùng did.
+How ___ is this article? "Two pages." | long | far | often | 3 | Trả lời là độ dài: How long.
+Where did you ___ to speak English? | learn | learned | learning | 1 | Sau did là động từ nguyên mẫu.
+Which language ___ they speak at home? | do | does | are | 1 | they đi với do.
+What ___ next in the story? | happened | did happen | happen | 2 | What là chủ ngữ nên không dùng did.
+# 5/fit-and-well | g
+> If + hiện tại đơn, … will + động từ | If you rest, you'll feel better. | Điều có thể xảy ra
+> If + hiện tại đơn, … won't + động từ | If you don't sleep, you won't be well. | Kết quả phủ định
+> unless = if … not | Unless you hurry, you'll be late. | Trừ khi
+If you eat too much, you ___ a stomach ache. | will get | got | getting | 1 | Kết quả có thể xảy ra: will get.
+If she ___ exercise, she won't get fit. | doesn't do | won't do | didn't | 2 | Sau If dùng hiện tại, không dùng will.
+You'll catch a cold if you ___ your coat. | forget | will forget | forgot | 1 | Sau if dùng hiện tại đơn.
+___ you drink water, you'll get a headache. | Unless | If | So | 3 | Trừ khi con uống nước: Unless.
+If it hurts a lot, I ___ the doctor. | 'll call | called | calling | 1 | Kết quả: will call.
+We ___ win if we don't practise. | won't | don't | aren't | 2 | Kết quả phủ định: won't.
+# 5/page-turner | g
+> who / that + người | the girl who found the key | Người mà
+> which / that + vật | a book which made me laugh | Vật mà
+> where + nơi chốn · whose + danh từ | a boy whose dog is lost | Nơi mà · Của người mà
+The author ___ wrote this novel is only eighteen. | who | which | where | 1 | The author là người: who.
+It's a story ___ will surprise you. | which | who | whose | 2 | a story là vật: which.
+That's the library ___ I found the old map. | where | which | who | 3 | the library là nơi chốn: where.
+It's about a girl ___ brother is a wizard. | whose | who | which | 3 | Anh trai của bạn ấy: whose.
+The chapter ___ I liked best was the last one. | that | who | where | 2 | The chapter là vật: that.
+Do you know anyone ___ has read all these books? | who | whose | which | 1 | anyone là người: who.
+# 5/recipe-time | g
+> a / an + một vật, nhắc lần đầu | a bowl, an onion | an trước nguyên âm
+> the + vật đã biết | Put the onion in the pan. | Đã nhắc ở trên hoặc chỉ có một
+> Không mạo từ: nói chung | I love cheese. | Danh từ số nhiều, không đếm được
+You need ___ egg and some flour. | an | a | the an | 1 | egg bắt đầu bằng nguyên âm: an.
+Chop an onion. Then fry ___ onion in oil. | the | an | a | 2 | onion đã nhắc ở câu trước: the.
+___ vegetables are good for you. | Fresh | The fresh a | A fresh | 3 | Nói chung về rau: không dùng mạo từ.
+Put the cake in ___ oven for thirty minutes. | the | a the | an some | 2 | Lò nướng ai cũng biết: the.
+Would you like ___ cup of tea? | a | an | the a | 1 | Nhắc lần đầu: a cup.
+My sister doesn't eat ___. | meat | the meats | a meat | 3 | Nói chung về thịt: không dùng mạo từ.
+# 5/new-chapter | g
+> used to + động từ nguyên mẫu | I used to live here. | Trước đây hay, bây giờ không
+> didn't use to + động từ | He didn't use to like fish. | Phủ định: use không có d
+> Did … use to + động từ…? | Did you use to have long hair? | Câu hỏi: use không có d
+My dad used to ___ in a band. | play | playing | played | 1 | used to + động từ nguyên mẫu.
+I didn't ___ to like school, but now I love it. | use | used | using | 2 | Sau didn't: use không có d.
+Did your family ___ to live in the country? | use | used | uses | 3 | Sau Did: use không có d.
+She ___ to have a cat when she was little. | used | use | was use | 1 | Khẳng định: used to.
+There used to ___ a cinema on this corner. | be | is | was | 1 | used to + be.
+We ___ use to have the internet at home. | didn't | don't | weren't | 2 | Phủ định trong quá khứ: didn't use to.
+# 6/smart-shopper | g
+> so + tính từ, trạng từ + that | It was so cheap that I bought two. | Quá … đến nỗi
+> such + a / an + tính từ + danh từ | It was such a good price. | Danh từ đếm được số ít
+> such + tính từ + danh từ số nhiều, không đếm được | such nice shoes, such bad service | Không có a, an
+It was ___ a long queue that we went home. | such | so | very | 2 | Có a + tính từ + danh từ: such.
+The shoes were ___ comfortable that I bought two pairs. | so | such | too | 1 | Chỉ có tính từ: so.
+I've never had ___ terrible service! | such | so | such a | 3 | service không đếm được: such, không có a.
+The sale was so good ___ everything sold out. | that | than | as | 1 | so … that.
+They sell ___ beautiful clothes. | such | so | such a | 3 | clothes là số nhiều: such.
+He spent ___ much money that he couldn't get the bus home. | so | such | very | 1 | so much … that.
+# 6/what-are-you-like | g
+> Câu khẳng định, + đuôi phủ định | She's kind, isn't she? | Đuôi ngược với câu
+> Câu phủ định, + đuôi khẳng định | You aren't angry, are you? | Đuôi ngược với câu
+> Động từ thường: do, does, did | He works hard, doesn't he? | Theo thì của câu
+Tom is very reliable, ___ he? | isn't | is | doesn't | 1 | Câu khẳng định với is: đuôi isn't he.
+You don't like waiting, ___ you? | do | don't | are | 2 | Câu phủ định với don't: đuôi do you.
+She told the truth, ___ she? | didn't | did | wasn't | 3 | told là quá khứ đơn: đuôi didn't she.
+They can be quite selfish, ___ they? | can't | can | aren't | 1 | Câu khẳng định với can: đuôi can't they.
+He hasn't changed much, ___ he? | has | hasn't | does | 2 | Câu phủ định với hasn't: đuôi has he.
+Your sister makes friends easily, ___ she? | doesn't | isn't | does | 3 | makes là hiện tại đơn: đuôi doesn't she.
+# 6/push-your-limits | g
+> V-ing làm chủ ngữ | Climbing is fun. | Động từ số ít theo sau
+> Sau giới từ + V-ing | I'm good at running. | at, of, about, without, before
+> manage, learn, refuse + to · avoid, keep, give up + V-ing | She managed to finish. | Học theo nhóm
+___ in cold water makes you stronger. | Swimming | Swim | To swimming | 1 | Chủ ngữ là một việc: V-ing.
+She finished the race without ___. | stopping | to stop | stop | 2 | Sau without dùng V-ing.
+He managed ___ the last ball. | to catch | catching | catch | 3 | manage + to + động từ.
+Don't give up ___! | trying | to try | try | 3 | give up + V-ing.
+I'm thinking of ___ a climbing club. | joining | join | to join | 2 | Sau of dùng V-ing.
+They refused ___ playing. | to stop | stopping | stop | 3 | refuse + to + động từ.
+# 6/storm-watch | g
+> Quá khứ tiếp diễn: việc đang diễn ra | It was raining hard. | was / were + V-ing
+> Quá khứ đơn: việc xảy ra, cắt ngang | when the lights went out | V2
+> while + tiếp diễn · when + quá khứ đơn | While we were driving, a tree fell. | Trong khi · Khi
+We ___ home when the storm began. | were driving | are driving | have driven | 1 | Đang lái xe thì bão đến: tiếp diễn.
+The lights ___ out while we were having dinner. | went | were going | go | 2 | Việc cắt ngang: quá khứ đơn.
+While the wind ___, we stayed in the kitchen. | was blowing | blew it | blows | 3 | while + tiếp diễn.
+I ___ under the bed when the thunder woke me up. | wasn't hiding | didn't hid | don't hide | 1 | Lúc đó không đang trốn: wasn't hiding.
+A tree fell on the car, but luckily nobody ___ in it. | was sitting | sits | is sitting | 1 | Tại lúc đó trong quá khứ: was sitting.
+When we ___ the noise, we ran outside. | heard | were hearing | hear | 2 | Việc ngắn xảy ra trước: heard.
+# 6/hands-on | g
+> have + vật + V3 | I had my bike repaired. | Nhờ, thuê người khác làm
+> get + vật + V3 | She got her hair cut. | Nghĩa giống have, thân mật hơn
+> Tự làm: động từ + vật | I repaired my bike. | myself, yourself, himself
+I can't fix this chair. I'll have it ___. | mended | mend | mending | 1 | have + vật + V3.
+We had our kitchen ___ last month. | painted | paint | painting | 1 | have + vật + V3: painted.
+She got her phone ___ at the market. | repaired | repair | repairing | 2 | get + vật + V3.
+He made the table ___. Nobody helped him. | himself | him | his own | 3 | Tự mình làm: himself.
+Where do you have your clothes ___? | made | make | making | 1 | have + vật + V3: made.
+Did you decorate the room ___? | yourself | your own | you | 3 | Tự con làm: yourself.
+# 6/healthy-habits | g
+> should / ought to + động từ | You ought to rest. | Nên
+> had better (not) + động từ | You'd better not eat that. | Tốt hơn hết là
+> If I were you, I'd + động từ | If I were you, I'd see a doctor. | Lời khuyên
+You ___ to drink more water. | ought | should | had better | 1 | Có to phía sau: ought to.
+You look ill. You'd better ___ home. | go | to go | going | 2 | had better + động từ nguyên mẫu.
+If I ___ you, I'd go to bed earlier. | were | am | will be | 3 | Khuyên: If I were you.
+He'd better ___ late for his operation. | not be | not to be | don't be | 2 | had better not + động từ.
+She shouldn't ___ so much coffee. | drink | to drink | drinking | 1 | should + động từ nguyên mẫu.
+If I were you, I ___ smoking. | 'd stop | 'll stop | stopped | 3 | If I were you, I would + động từ.
+# 6/sound-track | g
+> Hiện tại hoàn thành: chưa nói rõ khi nào, còn liên quan | I've seen them live twice. | ever, never, already, yet, since
+> Quá khứ đơn: thời gian đã kết thúc | I saw them in 2019. | yesterday, last, ago, in + năm
+> How long + hiện tại hoàn thành | How long have you played? | Kéo dài đến nay
+They ___ their first album in 2015. | recorded | have recorded | record | 2 | in 2015 đã kết thúc: quá khứ đơn.
+I ___ this song hundreds of times! | 've heard | heard ago | hear since | 1 | Không nói rõ khi nào: hiện tại hoàn thành.
+How long ___ she been a singer? | has | did | is | 3 | Kéo dài đến nay: has she been.
+We ___ to a great festival last summer. | went | have been | have gone | 2 | last summer đã kết thúc: went.
+The band ___ any new music since May. | hasn't written | didn't write | doesn't write | 1 | since May: hiện tại hoàn thành.
+___ you ever played in front of a big audience? | Have | Did | Are | 1 | ever: hiện tại hoàn thành.
+# 6/built-to-last | g
+> was / were + V3 | The tower was built in 1889. | Bị động quá khứ
+> has / have been + V3 | The roof has been repaired. | Bị động hoàn thành
+> will be / must be + V3 | It will be opened soon. | Sau will, must, can: be + V3
+The castle ___ by a fire in 1702. | was destroyed | destroyed | has destroyed | 1 | Lâu đài bị phá hủy, năm 1702: was destroyed.
+The old theatre has ___ sold. | been | be | being | 2 | has been + V3.
+The new bridge will ___ finished next year. | be | been | being | 3 | will be + V3.
+These houses ___ designed by the same architect. | were | was | have | 1 | Số nhiều trong quá khứ: were designed.
+The windows have been ___ since the storm. | replaced | replace | replacing | 2 | have been + V3.
+Old buildings must ___ protected. | be | to be | been | 3 | must be + V3.
+# 6/future-tech | g
+> will + động từ: chắc chắn | Robots will do more jobs. | Tin là sẽ xảy ra
+> may / might + động từ: có thể | We might live on Mars. | Chưa chắc
+> definitely, probably | will probably · probably won't | Đứng sau will, đứng trước won't
+I'm not sure, but we ___ have flying cars one day. | might | will definitely | must | 2 | Chưa chắc: might.
+Phones will ___ get even smaller. | probably | probable | might | 3 | will + probably + động từ.
+In fifty years, people may not ___ to drive. | need | needs | needing | 2 | Sau may not là động từ nguyên mẫu.
+Paper books ___ disappear. I'm certain of it. | won't | may | might | 1 | Chắc chắn là không: won't.
+The battery is new, so it ___ last for hours. | will | won't | may not | 1 | Pin mới nên sẽ dùng lâu: will.
+Robots probably ___ replace teachers. | won't | not will | mightn't to | 3 | probably đứng trước won't.
+# 6/save-them | g
+> is / are being + V3 | The forest is being cut down. | Đang bị, đang được
+> has / have been + V3 | Many animals have been saved. | Đã được, tính đến nay
+> can / must / should be + V3 | They must be protected. | Phải được
+Many trees are ___ cut down right now. | being | been | be | 1 | Đang bị chặt: are being cut.
+Three baby pandas have ___ born this year. | been | being | be | 2 | have been + V3.
+Wild animals should not ___ kept as pets. | be | been | being | 3 | should not be + V3.
+A new park ___ being built for the elephants. | is | has | are | 1 | "A new park" là số ít: is being built.
+Hunting ___ been stopped in this area. | has | is | have | 2 | Hunting là số ít: has been stopped.
+The sea can be ___ if we all help. | cleaned | clean | cleaning | 3 | can be + V3.
+# 6/study-matters | g
+> If + quá khứ đơn, … would + động từ | If I had time, I'd help. | Điều không có thật ở hiện tại
+> If I / he / she + were | If I were rich, I'd travel. | were dùng cho mọi ngôi
+> could = would be able to | If I had a car, I could drive. | Có thể
+If I ___ the answer, I would tell you. | knew | know | would know | 1 | Sau If dùng quá khứ đơn: knew.
+She ___ get better marks if she studied more. | would | will | did | 1 | Kết quả: would + động từ.
+If he ___ older, he could go to university. | were | is | would be | 2 | Không có thật ở hiện tại: were.
+What would you do if you ___ your exam? | failed | will fail | would fail | 1 | Sau if dùng quá khứ đơn.
+If we didn't have homework, we ___ go out tonight. | could | can | will | 3 | Kết quả: could + động từ.
+I ___ happier if the course were shorter. | 'd be | 'll be | was | 1 | Kết quả: would be.
+# 6/far-from-home | g
+> had + V3: việc xảy ra trước một việc trong quá khứ | The plane had left when we arrived. | Việc nào trước thì had + V3
+> by the time, already, just, never … before | By the time we got there, it had closed. | Dấu hiệu
+> Việc sau: quá khứ đơn | I was sad because I had lost my bag. | Việc xảy ra sau dùng V2
+When we got to the station, the train had already ___. | left | leave | leaving | 1 | had + V3: left.
+I realised that I ___ my passport at home. | had left | have left | leave | 1 | Để quên xảy ra trước khi nhận ra: had left.
+She ___ never been abroad before that trip. | had | has | was | 2 | never … before trong quá khứ: had been.
+By the time the bus ___, we had waited for two hours. | came | had come | comes | 3 | Việc xảy ra sau: quá khứ đơn.
+They were tired because they ___ slept on the plane. | hadn't | haven't | weren't | 1 | Không ngủ xảy ra trước: hadn't slept.
+He had just unpacked when the phone ___. | rang | had rung | rings | 3 | Việc xảy ra sau: rang.
+# 6/share-and-like | g
+> said (that) + lùi thì | "I'm tired." He said he was tired. | am: was, will: would, can: could
+> told + người + (that) | She told me that she was busy. | told phải có người theo sau
+> Đổi đại từ và thời gian | my: his, her · tomorrow: the next day | Đổi theo người nói
+"I like your photo." She said that she ___ my photo. | liked | likes | will like | 1 | Lùi thì: like thành liked.
+"I'll call you." He said he ___ call me. | would | will | can | 1 | will đổi thành would.
+Maria ___ me that she had a new account. | told | said | spoke | 2 | Có người (me) theo sau: told.
+"I can't open the link." Tom said that he ___ open the link. | couldn't | can't | wouldn't | 1 | can't đổi thành couldn't.
+"My phone is broken." Anna said that ___ phone was broken. | her | my | your | 3 | Lời của Anna: my đổi thành her.
+He ___ that the video was funny. | said | told | said me | 2 | Không có người theo sau: said.
+# 6/master-chef | g
+> few / a few + đếm được · little / a little + không đếm được | a few eggs, a little oil | few, little (không có a): rất ít
+> too much + không đếm được · too many + đếm được | too much salt, too many onions | Quá nhiều
+> plenty of, enough + cả hai loại | plenty of rice | Đủ, dư
+There's ___ oil left, so we can't fry the potatoes. | little | a few | few | 1 | oil không đếm được và gần hết: little.
+Add ___ spoons of sugar. | a few | a little | much | 1 | spoons đếm được: a few.
+This soup has got too ___ pepper in it. | much | many | few | 2 | pepper không đếm được: too much.
+Don't worry, we have ___ of time before dinner. | plenty | enough | many | 3 | Có of phía sau: plenty of.
+Very ___ people know this recipe. It's a secret. | few | little | much | 1 | people đếm được, rất ít: few.
+You've used too ___ eggs. We only need two! | many | much | little | 2 | eggs đếm được: too many.
+# 6/green-or-grey | g
+> much / far / a lot + so sánh hơn | much quieter, far more expensive | Hơn nhiều
+> a bit / a little + so sánh hơn | a bit cheaper | Hơn một chút
+> not as / so … as | The village isn't as busy as the city. | Không bằng
+The city is ___ noisier than the countryside. | much | very | so | 1 | Trước so sánh hơn dùng much, không dùng very.
+The air here isn't ___ clean as in the mountains. | as | more | than | 3 | not as … as.
+Houses are a lot ___ in the centre. | more expensive | expensive | most expensive | 1 | a lot + so sánh hơn.
+Our new street is a ___ quieter than the old one. | bit | much | far | 2 | a bit + so sánh hơn.
+The bus is far ___ than the train, but it's cheaper. | slower | slow | slowest | 1 | far + so sánh hơn.
+Living alone isn't as fun ___ I thought. | as | than | like | 3 | not as … as.
+# 6/behind-the-scenes | g
+> whose + danh từ | an actor whose voice is famous | Của người đó
+> , which / who …, (có dấu phẩy) | The film, which I saw twice, is great. | Thêm thông tin, không dùng that
+> Bỏ who, which, that khi là tân ngữ | the film (that) we saw | Có chủ ngữ mới ngay sau
+The director, ___ is only twenty-five, has won three prizes. | who | that | which | 2 | Có dấu phẩy và chỉ người: who.
+That's the woman ___ son plays the hero. | whose | who | which | 1 | Con trai của bà ấy: whose.
+"Red Sand", ___ was filmed in Morocco, is my favourite. | which | that | who | 2 | Có dấu phẩy và chỉ vật: which.
+The songs ___ in the show were brilliant. | they sang | which sang they | whose sang | 3 | Có chủ ngữ they nên bỏ được that.
+He's the writer ___ books became films. | whose | who | that | 1 | Sách của ông ấy: whose.
+The actor ___ yesterday was very friendly. | we met | who met we | which we met | 3 | Có chủ ngữ we nên bỏ được who.
+# 6/get-the-message | g
+> told / asked + ai + to + động từ | She told me to wait. | Tường thuật yêu cầu
+> told / asked + ai + not to + động từ | He asked me not to shout. | Yêu cầu đừng làm
+> asked + if / từ hỏi + chủ ngữ + động từ | She asked where I lived. | Không đảo ngữ, lùi thì
+"Close the door." He told me ___ the door. | to close | close | closing | 1 | told + ai + to + động từ.
+"Don't be late." Mum told us ___ late. | not to be | don't be | to not being | 2 | told + ai + not to + động từ.
+"Where do you live?" She asked me where I ___. | lived | live do | did live | 3 | Không dùng do, lùi thì: lived.
+"Are you hungry?" He asked ___ I was hungry. | if | that | what | 3 | Câu hỏi có hoặc không: asked if.
+"Please help me." She asked me ___ her. | to help | help | that help | 1 | asked + ai + to + động từ.
+"What is your name?" The man asked what my name ___. | was | is it | were | 3 | Không đảo ngữ, lùi thì: was.
+# 6/in-the-spotlight | g
+> ed: người cảm thấy · ing: vật, việc gây ra | I'm annoyed. It's annoying. | surprised, surprising
+> tính từ + giới từ | proud of, good at, worried about | Học theo cụm
+> feel, look, sound + tính từ | You look amazed. | Không dùng trạng từ
+Her speech was so ___ that I fell asleep. | boring | bored | bore | 1 | Bài nói gây chán: boring.
+We are very proud ___ our little sister. | of | about | at | 2 | Cụm proud of.
+He felt ___ when nobody laughed at his joke. | embarrassed | embarrassing | embarrass | 1 | Người cảm thấy: embarrassed.
+That sounds ___! Tell me more. | exciting | excitedly | excited | 3 | sound + tính từ, chỉ việc: exciting.
+Are you worried ___ the show? | about | of | for to | 2 | Cụm worried about.
+It's ___ when people talk during a film. | annoying | annoyed | annoy | 1 | Việc gây khó chịu: annoying.
+# 6/first-job | g
+> used to + động từ | I used to work in a shop. | Trước đây, bây giờ không
+> be used to + V-ing, danh từ | I'm used to working at night. | Đã quen
+> get used to + V-ing, danh từ | You'll get used to it. | Dần quen
+My mum ___ to be a nurse, but now she's a teacher. | used | is used | gets used | 1 | Trước đây làm, bây giờ không: used to.
+I'm a baker, so I'm used to ___ up early. | getting | get | got | 2 | be used to + V-ing.
+The job was hard at first, but I soon ___ used to it. | got | was use | used | 3 | Dần quen: got used to.
+Did you ___ to work here? | use | used | using | 1 | Sau Did: use không có d.
+She isn't used to ___ a uniform. | wearing | wear | wore | 2 | be used to + V-ing.
+He used to ___ parcels by bike. | deliver | delivering | delivered | 1 | used to + động từ nguyên mẫu.
+# 6/next-steps | g
+> when, as soon as, until, before + hiện tại đơn | I'll call when I arrive. | Nói về tương lai, không dùng will
+> unless = if … not | Unless you apply, you won't get it. | Trừ khi
+> Vế còn lại: will + động từ | I'll travel after I finish school. | Kết quả
+I'll look for a job as soon as I ___ school. | finish | will finish | finished | 1 | Sau as soon as dùng hiện tại đơn.
+You won't succeed ___ you work hard. | unless | if | when | 2 | Trừ khi con chăm chỉ: unless.
+When she gets her results, she ___ us. | will call | calls to | called | 3 | Vế còn lại dùng will.
+We'll wait here until the interview ___. | ends | will end | ended | 1 | Sau until dùng hiện tại đơn.
+Before he ___ to Canada, he'll learn some French. | moves | will move | moved | 1 | Sau Before dùng hiện tại đơn.
+Unless it ___ too much, I'll do the course. | costs | will cost | doesn't cost | 2 | unless đã có nghĩa phủ định: costs.
