@@ -270,7 +270,7 @@ def body_of(x, d, part, ctx):
             + card('Step 3', 'Word list', '<div id="ml"></div>'),
             fam([w['v'][0] for w in x['words']]) + f'PKFlash("pkfc",{J(ontu.cards(x["words"]))},{{list:"ml"}});\nI45.set("rv",{J(qset(x["quiz"]))});\n')
     if t == 'match':
-        V = ctx['V']; h = PC.bai2('a', dict(vocab=V, days=str(d['day']), vtopic='', read=[]))
+        V = x.get('vocab') or ctx['V']; h = PC.bai2('a', dict(vocab=V, days=str(d['day']), vtopic='', read=[]))
         ctx['meta'] = 'Match each word with its definition'
         return re.search(r'<main class="wrap">\n(.*?)\n<nav', h, re.S)[1] + '\n', re.search(r"window\.print\(\)\);\n(.*?)\n</script>", h, re.S)[1] + '\n'
     if t == 'page':

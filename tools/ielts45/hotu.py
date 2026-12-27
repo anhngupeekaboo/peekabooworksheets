@@ -131,20 +131,47 @@ UOE = {
            ]}},
 }
 
+import importlib as _il, os as _os, re as _re
+for _f in sorted(_os.listdir(_os.path.dirname(_os.path.abspath(__file__))), key=lambda x: (len(x), x)):   # dữ liệu từng Unit: hotu_u2.py … hotu_u12.py
+    if _re.fullmatch(r'hotu_u\d+\.py', _f):
+        _m = _il.import_module(_f[:-3])
+        for _a, _b in ((FAM, 'FAM'), (USE, 'USE'), (PARTC, 'PARTC'), (UOE, 'UOE')):
+            _n = getattr(_m, _b, {}); assert not set(_a) & set(_n), (_f, _b, set(_a) & set(_n)); _a.update(_n)
+
+def check(n, u, pc):
+    """Mỗi Day: 4 câu chọn từ đi cùng + 4 câu chọn dạng từ + 2 câu tự đổi dạng từ; bài về nhà 5 câu đổi dạng từ + 5 câu chọn từ đi cùng."""
+    gap = lambda q: len(q) == 2 and q[0].count('[[') == 1 and _re.search(r'\([A-Z][A-Z ]+\)$', q[0])
+    mc = lambda q: len(q) == 3 and q[1].count('|') == 3 and len(set(q[1].split('|'))) == 4 and '___' in q[0] or len(q) == 3 and q[0].endswith('?')
+    if u:
+        q = u['qs']; assert len(q) == 10 and all(mc(x) for x in q[:8]) and all(gap(x) for x in q[8:]), ('USE', n, [i + 1 for i, x in enumerate(q) if not (mc(x) if i < 8 else gap(x))])
+        assert len(u['pv']) == 4 and len(u['mins']) in (2, 3), ('USE pv/mins', n)
+    if pc:
+        assert len(pc) == 10 and all(gap(x) for x in pc[:5]) and all(mc(x) for x in pc[5:]), ('PARTC', n, [i + 1 for i, x in enumerate(pc) if not (gap(x) if i < 5 else mc(x))])
+    if u and pc:
+        s1, s2 = {x[0] for x in u['qs']}, {x[0] for x in pc}; assert not s1 & s2, ('trùng câu', n)
+
+MISSING = []   # từ mới chưa có họ từ, collocation (để dò khi soạn)
+
 def add(DAYS):
     for d in DAYS:
-        n = d['day']
+        n = d['day']; check(n, USE.get(n), PARTC.get(n))
+        for x in d['cls']:
+            if x['t'] == 'flash': MISSING.extend((n, v[0]) for v in x['vocab'][:len(x['vocab']) - x.get('old', 0)] if v[0] not in FAM)
         if n in USE:
             u = USE[n]; v, df, ex, vi = u['pv']; k = next(i for i, x in enumerate(d['cls']) if x['t'] == 'match') + 1
             page = {'t': 'page', 'boo': 'spell', 'group': 'Vocabulary', 'title': 'Vocabulary – Use the words', 'sub': 'Word families and collocations of today’s words · 10 questions', 'say': 'Good words travel with friends. Learn the friends, too!', 'blocks': [
                 {'b': 'text', 'html': f'<div class="pv"><b>💡 Phrasal verb of the day</b><p><strong>{v}</strong> <em lang="vi">{vi}</em></p><p>= {df}</p><p><i>{ex}</i></p></div>'},
                 {'b': 'set', 'tag': 'Use it', 'title': 'Use the words · 10 questions', 'r': R_U, 'qs': u['qs'], 'cls': ' o2'}]}
-            d['cls'] = d['cls'][:k] + [page] + d['cls'][k:]
-            m = d['mins']; assert sum(u['mins']) == m[k - 2] + m[k - 1], (n, m); d['mins'] = m[:k - 2] + list(u['mins']) + m[k:]
+            m = d['mins']; assert sum(u['mins']) == m[k - 2] + m[k - 1], (n, m, u['mins']); d['mins'] = m[:k - 2] + list(u['mins']) + m[k:]
+            if len(u['mins']) == 3: d['cls'] = d['cls'][:k] + [page] + d['cls'][k:]   # buổi đầu Unit (12 từ): Flashcards, Matching, Use the words
+            else:   # buổi 8 từ: Use the words thế chỗ Matching trên lớp; Matching thành trò chơi cuối bài về nhà
+                fl = next(x for x in d['cls'] if x['t'] == 'flash')
+                d['hw'] = d['hw'] + [dict(d['cls'][k - 1], vocab=fl['vocab'], title='Matching game', sub='Match today’s words with their meanings', say='Do you still remember today’s words? Match them one more time!')]
+                d['cls'] = d['cls'][:k - 1] + [page] + d['cls'][k:]
             for x in d['cls']:
                 if x['t'] == 'page' and x['group'].startswith('Speaking'): x['say'] += ' Try to use two collocations from today’s cards.'
         if n in PARTC:
-            p = next(x for x in d['hw'] if x['t'] == 'page' and x['title'].startswith('Vocabulary review'))
+            p = next(x for x in d['hw'] if x['t'] == 'page' and x['title'].startswith(('Vocabulary review', 'Review – ')))
             p['blocks'] = p['blocks'] + [{'b': 'set', 'tag': 'Part C', 'title': 'Word families · 10 questions', 'r': R_C, 'qs': PARTC[n], 'cls': ' o2'}]
             p['sub'] += ' · word families'
         if n in UOE:

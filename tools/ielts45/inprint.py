@@ -124,7 +124,7 @@ def part_html(d, part, title_of):
         elif t == 'review':
             key = []; h = B(grid(['Word', 'Meaning', 'Example'], [vrow(w) for w in x['vocab']], 'vo'), 'w') + H('Check yourself') + note('Cover the table first. Choose the right word or write the missing word.') + qs(x['quiz'], key); K.append(('Word review', key))
         elif t == 'match':
-            W = list(V); random.Random(d['day']).shuffle(W); K.append(('Matching', [(j, w[0]) for j, w in enumerate(W, 1)]))
+            V = x.get('vocab', V); W = list(V); random.Random(d['day']).shuffle(W); K.append(('Matching', [(j, w[0]) for j, w in enumerate(W, 1)]))
             h = B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted(w[0] for w in V)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(w[2])}', 'q') for j, w in enumerate(W, 1))
         elif t == 'page': h = ''.join(block(b, K) for b in x['blocks'])
         elif t in ('read', 'listen'):
