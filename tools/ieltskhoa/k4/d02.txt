@@ -161,7 +161,7 @@ There was no change ___ the figure for Japanese between 2005 and 2015. :: in|of|
 Spanish was more than ___ times as high in 2025 as in 1995. :: four|two|nine :: 900 : 200 = 4,5.
 [[Between]] 2005 and 2015, German fell sharply. :: between … and.
 Which sentence is wrong? :: Japanese rose by 250 in 2005.|Japanese rose to 250 in 2005.|Japanese rose by 150. :: Tăng 150, tới 250.
-By 2025, German had ___ to third place, just above nobody. :: not fallen; it was second|fallen|risen :: 300 vẫn cao hơn 260: German đứng thứ hai.
+In 2025, German was in ___ place. :: second|third|first :: 300 vẫn cao hơn 260 của Japanese: đứng thứ hai.
 There was an increase [[of]] 200 between 1995 and 2005 for Spanish. :: of + số.
 The gap between German and Japanese in 2025 was only ___. :: 40|140|300 :: 300 − 260.
 After 2015, Japanese rose very [[slightly]]. (a little) :: Tăng nhẹ 10.

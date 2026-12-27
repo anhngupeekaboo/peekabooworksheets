@@ -1,0 +1,200 @@
+# 21 | The plague that wasn’t real | shocked | Reading in 20 minutes (new) · Writing Task 1: body paragraphs for two charts
+mins 6 6 20 36 22
+path One overview for two charts · telling events in order | 8 new words · Reading in 20 minutes: Matching information, Summary completion · body paragraphs that link two charts · Speaking Part 3: the past and now | Unit 16 Challenge: a full report in 20 minutes
+book Destination B2 pages 72–73 (Unit 12, more practice) · Learn the four linking sentences for two charts
+app Speaking app: Part 3, Life online (2 questions, each with “used to” and “nowadays”)
+@flash a virtual disease
+infect | verb | to give a disease to a person, an animal or a computer | lây nhiễm | One child infected the whole class with laughter. | The disease | 🤒 | infection n = sự lây nhiễm · infectious adj = dễ lây | infect other people = lây cho người khác · infect a computer = làm máy tính nhiễm virus
+outbreak | noun | the sudden start of a disease or a war | sự bùng phát | There was an outbreak of yawning in the library. | The disease | 💥 | break out v = bùng phát | an outbreak of flu = đợt bùng phát cúm · control an outbreak = kiểm soát đợt bùng phát
+immune | adjective | not able to catch a certain disease | miễn dịch | I’m immune to flu, but not to chocolate. | The disease | 🛡️ | immunity n = sự miễn dịch | immune to a disease = miễn dịch với bệnh · the immune system = hệ miễn dịch
+crisis | noun | a very difficult or dangerous situation | khủng hoảng | We have a crisis: the coffee machine is dead. | The disease | 🚨 | critical adj = nguy kịch, then chốt | an economic crisis = khủng hoảng kinh tế · in a crisis = khi có khủng hoảng
+warn | verb | to tell somebody about a danger | cảnh báo | I warned him about the soup. | What people do | ⚠️ | warning n = lời cảnh báo | warn somebody about = cảnh báo ai về · warn somebody not to = cảnh báo ai đừng
+deliberately | adverb | on purpose, not by accident | cố ý | He deliberately wore two different shoes. | What people do | 😈 | deliberate adj = có chủ ý | do something deliberately = cố ý làm gì · deliberately ignore = cố tình phớt lờ
+simulation | noun | a copy of a real situation on a computer | sự mô phỏng | In the simulation, I landed the plane on a cow. | What people do | 🕹️ | simulate v = mô phỏng | a computer simulation = mô phỏng trên máy tính · run a simulation = chạy mô phỏng
+realistic | adjective | very similar to real life, or sensible about what is possible | giống thật, thực tế | The plastic spider was far too realistic. | What people do | 🕷️ | reality n = thực tế · unrealistic adj = phi thực tế | a realistic goal = mục tiêu thực tế · look realistic = trông như thật
+old disease, claim, spread, virtual
+@use break out | to start suddenly (a fire, a war or a disease) | A fire broke out in the kitchen. | bùng phát, nổ ra
+A fire broke ___ during the night. :: out|up|off|in to :: Phrasal verb <b>break out</b>: bùng phát.
+Are you immune ___ this disease? :: to|from|of|against of :: <b>immune to</b>.
+She warned me ___ to touch the button. :: not|don’t|no|never of :: <b>warn somebody not to</b> do something.
+There was an outbreak ___ flu at the school. :: of|from|by|with :: <b>an outbreak of</b>.
+Cover your mouth. Coughs are ___! :: infectious|infection|infect|infected :: Sau are cần tính từ: dễ lây.
+In ___, nobody can fly. :: reality|real|realistic|really :: Sau In cần danh từ: <b>in reality</b>.
+We can ___ a storm on the computer. :: simulate|simulation|simulated|simulator :: Sau can cần động từ nguyên mẫu.
+It’s ___ to learn a language in a week. :: unrealistic|realistic|reality|realistically :: Không thể được, nên cần nghĩa phủ định.
+The sign says “Danger!” It’s a [[warning]]. (WARN) :: Sau a cần danh từ: thêm <b>-ing</b>.
+It wasn’t an accident. It was a [[deliberate]] mistake. (DELIBERATELY) :: Trước danh từ mistake cần tính từ.
+@read 20 | Reading | Reading – The plague that wasn’t real | Matching information, Summary completion, Multiple choice · 13 questions · 20 minutes | In September 2005, a terrible disease killed thousands. Nobody was hurt. How is that possible? Start the clock!
+qtitle Questions 1–5
+ptitle The plague that wasn’t real
+rub The passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.
+post What would you have done in the game: helped, run away or infected others?
+pre In Matching information, you look for ___. :: a detail in one of the paragraphs|the title|the longest paragraph :: Tìm chi tiết.
+pre A “plague” is ___. :: a serious disease that spreads quickly|a kind of plate|a computer :: Dịch bệnh.
+pre You have found three of five answers after eight minutes. What now? :: go to the next task and come back later|look for the others until the end|give up :: Chuyển sang phần khác.
+---
+M an example of players who tried to help others :: D :: Đoạn D: <b>người chữa bệnh</b> chạy tới các thành phố.
+M how the company finally solved the problem :: E :: Đoạn E: <b>tắt máy chủ và khởi động lại</b>.
+M a reason why the disease was able to leave its first location :: B :: Đoạn B: <b>thú nuôi</b> mang bệnh ra ngoài.
+M a difference between real people and players of a game :: G :: Đoạn G: <b>chết trong game không đau</b>, nên liều hơn.
+M a problem with computer models of diseases :: F :: Đoạn F: mô hình cho rằng con người <b>luôn hành động hợp lý</b>.
+H Questions 6–11
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P The disease was planned as a part of a fight against a [[snake]] god. It was only supposed to last a few [[seconds]]. Strong players survived it, but [[beginners]] died almost at once. Soon, the streets of the cities were full of [[bones]]. The company asked players to stay away from each other, but this [[quarantine]] failed because many of them did not listen. After about a week, the game was started again, and from then on, [[animals]] could no longer carry the disease. :: Kẻ địch là thần <b>snake</b>. ;; Đáng lẽ chỉ kéo dài vài <b>seconds</b>. ;; <b>beginners</b> chết ngay. ;; Đường phố trắng <b>bones</b>. ;; Biện pháp <b>quarantine</b> thất bại. ;; Sau đó <b>animals</b> không mang bệnh nữa.
+H Questions 12–13
+C Why were scientists interested in the event? | They wanted to stop people from playing. | It showed how real people behave in a crisis. | They had planned it themselves. | It proved that games are dangerous. :: B :: Cho thấy <b>con người thật cư xử ra sao</b>.
+C What does the writer think about using games for research? | It is useless. | It is useful, but games are not the same as life. | It should replace all other methods. | It is too expensive. :: B :: Hữu ích, nhưng <b>game không phải là đời thật</b>.
+---
+[A] On a Tuesday evening in September 2005, something went wrong in a world that doesn’t exist. Four million people used to meet there after school or work, as knights, hunters and wizards. The game was called <i>World of Warcraft</i>, and until that evening, the most dangerous things in it had been dragons.
+[B] The designers had just added a new enemy, {{6 a huge god in the shape of a snake}}, who lived in a temple in the jungle. When you fought him, he infected you with a disease called Corrupted Blood. {{7 It was supposed to last only a few seconds}}, it passed from one player to the next if they stood too close together, and it could not leave the temple. That was the plan. But {{3 the designers had forgotten the pets. Hunters in the game travel with a wolf, a lion or a bear. These animals caught the disease, were sent away for a while, and still carried it when their owners called them back in the middle of a city.}}
+[C] What followed was an outbreak that nobody had planned. Experienced players could survive the disease, although they passed it on. {{8 Beginners had no chance and died within seconds.}} Shopkeepers, who were not real people but part of the program, caught it, too, and since they couldn’t die, they stood smiling behind their tables and infected every customer. Within hours, {{9 the streets of the biggest cities were white with bones.}}
+[D] And then something happened that was far more interesting than the disease itself: people began to behave like people. {{1 Those who had the power to heal hurried to the cities and worked for hours without a break, although the sick often died anyway.}} Others stood at the city gates and warned newcomers. Many fled to distant villages, and some of them took the disease with them. A few sold “medicine” that did nothing at all. And there were those who, once they were infected, travelled deliberately to a crowded square, just to see what would happen.
+[E] The company was as surprised as everybody else. It asked infected players to keep away from others, but {{10 this quarantine failed: some didn’t believe that it was serious, and others simply found it boring.}} {{2 After about a week, there was only one thing left to do. The computers were switched off and started again, as if nothing had ever happened.}} {{11 From then on, animals could no longer carry the disease.}} A real world, unfortunately, does not have such a button.
+[F] The players soon forgot the crisis. Scientists didn’t. If you want to know how a disease spreads, you can’t infect a town to find out, so researchers use simulations. {{5 The trouble with these is that the people in them are only numbers. They stay at home when they are told to, and they always do the sensible thing.}} {{12 Here, for the first time, was an outbreak with real people behind it, who were brave, frightened, greedy and curious.}} In 2007, two American researchers, Nina Fefferman and Eric Lofgren, described the event in a medical journal. No computer model, they pointed out, had ever included a person who runs into a hospital just to have a look.
+[G] {{13 How much can we really learn from wizards and bears? There are limits, of course.}} {{4 If you die in a game, you wait for a minute and stand up again, so you will take risks that you would never take in real life.}} {{13 On the other hand, when a real disease travelled around the globe fifteen years later, journalists remembered the story, and they found it strangely realistic.}} There were the helpers, the people who ran away, the sellers of useless medicine and the ones who didn’t believe it. Only the bears were missing.
+@page report | Writing Task 1 | Writing Task 1 – Two body paragraphs that hold hands | One paragraph for each chart, and a link between them | The second chart has been waiting politely. Now introduce it to the first one!
++ drill | chart=order
+* Body 1: the line graph | Looking first at …, · rose from … to … · the sharpest rise was between … and … | **Looking first at** the line graph, orders for clothes **rose from** 10,000 a month in 2015 **to** 58,000 in 2025. | thousands: 10 in the graph = 10,000
+Looking first [[at]] the line graph, … :: Looking first at.
+Orders for clothes rose from 10,000 a month ___ 58,000. :: to|by|until to :: from … to.
+In 2015, there were only [[2,000|2000]] food orders a month. (number) :: 2 nghìn.
+The sharpest rise in food orders was between 2019 and ___. :: 2021|2017|2025 :: 5 → 40.
+After reaching a [[peak]] in 2021, food orders fell to 30,000. :: Đỉnh 40.
+Clothes were more popular ___ food in every year. :: than|as|to :: more … than.
+Clothes orders more than doubled between 2019 and 2021, from 20,000 to [[45,000|45000]]. :: 45 nghìn.
+Which sentence is wrong? :: Food orders rose to 40 in 2021.|Food orders rose to 40,000 a month in 2021.|Food orders peaked at 40,000. :: Quên đơn vị nghìn.
+Find the mistake: “In 2015, 10 people bought clothes.” :: 10 people|2015|bought :: 10,000 đơn hàng.
+~The figure for food recovered slightly after 2023. :: 30 → 32.
+* The bridge | Turning to … · As the pie chart shows, … · With regard to … | **Turning to the pie chart,** the wrong size was the main reason why goods were returned. | A bridge is short: three to six words
+“___ to the pie chart, size was the main reason.” :: Turning|Going|Moving it :: Turning to.
+With [[regard]] to returns, there were five reasons. :: With regard to: về phần.
+As the pie chart ___, size was the main problem. :: shows|show|is showing us :: Chủ ngữ số ít.
+Where do you put the bridge? :: at the beginning of Body 2|in the title|at the end of Body 1 :: Đầu thân bài 2.
+Which bridge is too informal? :: OK, now the other one.|Turning to the pie chart, …|With regard to returns, … :: Văn nói.
+“Regarding” = “[[with]] regard to” :: with regard to.
+Can you use “Turning to” twice in one report? :: Better not.|You must.|Yes, five times. :: Tránh lặp.
+Find the mistake: “Turning at the pie chart, …” :: at|pie|Turning :: Turning to.
+Which one is a bridge between two TRENDS? :: The opposite was true of …|Looking first at …|The chart illustrates … :: Nối hai xu hướng.
+~With regard to returns, size was the main problem. :: With regard to.
+* Body 2: the pie chart | X accounted for …% · X made up …% · followed by … · only a small minority | The wrong size **accounted for** 46% of all returns, **followed by** goods that looked different, at 27%. | account for / make up + % of
+The wrong size accounted ___ 46% of all returns. :: for|of|to :: account for.
+Damaged goods made [[up]] 15%. :: make up: chiếm.
+The wrong size came first, ___ by a different look. :: followed|following|follow :: followed by.
+Only a small [[minority]] of parcels arrived too late. (8%) :: thiểu số.
+46% + 27% = 73%, or almost ___ of all returns. :: three quarters|two thirds|a half :: 73% gần 75%.
+“The other reasons were less important, at 15%, 8% and 4% ___.” :: respectively|exactly|together :: tương ứng.
+Nearly [[half]] of all returned goods had the wrong size. (46%) :: gần một nửa.
+Which one is correct? :: 27% of returned goods looked different.|27% of all orders looked different.|27% of people looked different. :: Phần trăm của hàng bị trả lại.
+Find the mistake: “Damaged goods accounted 15%.” :: accounted|goods|15% :: accounted for.
+~Damaged goods made up only 15% of returns. :: make up.
+* MIX
+The figures in the graph are in ___. :: thousands|millions|per cent :: nghìn mỗi tháng.
+“27% of goods looked different ___ the photo.” :: from|than of|as :: different from.
+Between 2021 and 2023, food orders fell [[by]] 10,000 a month. (40 → 30) :: by + mức chênh.
+Which chart needs the past simple with “rose” and “fell”? :: the line graph|the pie chart|neither :: Đường: thay đổi.
+Which plan is best? :: Intro, overview, Body 1: line graph, Body 2: pie chart|Intro, pie, line, pie, line|Overview only :: Bố cục rõ.
+“This may be because people can’t try clothes on.” Can you write this in Task 1? :: No, it’s a guess.|Yes, it’s the most important sentence.|Yes, in the introduction. :: Không đoán lý do.
+By 2025, clothes orders [[had risen]] (rise) to 58,000. :: By + mốc: had + V3.
+Which word means “together these two are 73%”? “Together, they made ___ 73%.” :: up|out|off :: make up.
+The pie chart gives figures [[for]] 2025 only. :: figures for.
+Find the mistake: “Late delivery accounted for 8% from the returns.” :: from|8%|Late :: 8% of the returns.
+~Food orders fell between 2021 and 2023. :: between … and.
+~Late delivery was a minor problem. :: vấn đề nhỏ.
++ write Step 3 | Write the two body paragraphs | 95 | chart=order
+<p>The charts below show the number of online orders in Norwell between 2015 and 2025, and the reasons why goods were sent back in 2025.</p>
+STEP Body 1: the line graph | **Looking first at** … · **After reaching a peak** … | 55
+STEP Body 2: the pie chart | **Turning to** … · … **accounted for** … **, followed by** … | 40
+CHECK Thousands! | One bridge | account for, make up, followed by | No guesses about reasons
+MODEL
+Looking first at the line graph, orders for clothes rose from 10,000 a month in 2015 to 58,000 in 2025, and they more than doubled between 2019 and 2021. Food followed a different pattern. The figure was very low until 2019, before jumping from 5,000 to 40,000 in only two years. After reaching this peak, it fell to 30,000 and then recovered slightly.
+Turning to the pie chart, the wrong size accounted for 46% of all returns, followed by goods that looked different, at 27%. Together, these two reasons made up almost three quarters of the total. Damaged goods represented 15%, and only 8% of the parcels were sent back because they had arrived too late.
+@page speak | Speaking Part 3 | Speaking Part 3 – Life online: the past and now | used to, no longer, these days, have become | How did your grandparents find a restaurant, a friend or a husband? Without a phone! Ask them.
++ dee Part 3: Life online, then and now
+Q How has shopping changed in the last thirty years?
+D It has changed enormously,| especially in small towns.
+Ex In the past, people used to| know the shopkeeper’s name, and he knew theirs. // These days,| everything comes in a parcel, and you hardly speak to anyone.
+Eg For example,| my grandmother used to spend two hours at the baker’s, but only five minutes of that was about bread. // As a result,| many small shops have gone bankrupt.
+S **It has changed enormously,** especially in small towns. **In the past, people used to** know the shopkeeper’s name, and he knew theirs. **These days,** everything comes in a parcel, and you hardly speak to anyone. **For example,** my grandmother used to spend two hours at the baker’s, but only five minutes of that was about bread. **As a result,** many small shops have gone bankrupt.
+Q Do people have better friendships now than before the Internet?
+D I wouldn’t say better,| just different.
+Ex We no longer| lose touch with people who move away. // However,| it has become normal to look at your phone while somebody is talking to you.
+Eg For instance,| I still chat every week with a boy who left my school in Year 3. // My parents, on the other hand,| used to have fewer friends, but they were always there, usually in the kitchen.
+S **I wouldn’t say better,** just different. **We no longer** lose touch with people who move away. **For instance,** I still chat every week with a boy who left my school in Year 3. **However,** it has become normal to look at your phone while somebody is talking to you. **My parents, on the other hand,** used to have fewer friends, but they were always there, usually in the kitchen.
+Q Are video games a waste of time?
+D Not at all,| as long as there’s a limit.
+Ex Games have become| far more realistic, and some of them teach you to plan and to work in a team. // The danger is that| you stop noticing the time.
+Eg Take my cousin, for instance:| he learned English entirely from a game about farming. // In the old days,| children used to play cards for hours, and nobody called them addicted.
+S **Not at all,** as long as there’s a limit. **Games have become** far more realistic, and some of them teach you to plan and to work in a team. **Take my cousin, for instance:** he learned English entirely from a game about farming, so he knows eleven words for mud. **In the old days,** children used to play cards for hours, and nobody called them addicted. **The danger is that** you stop noticing the time.
++ set Practice | Then and now · 12 questions
+People used [[to know]] (know) their neighbours. :: used to + V.
+We no ___ write letters. :: longer|more long|further :: no longer: không còn nữa.
+It has ___ normal to work from home. :: become|became|becoming :: has + V3: become.
+These [[days]], everything comes in a parcel. :: ngày nay.
+Did you ___ to play outside? :: use|used|using :: Did … use to.
+Which one is about the past only? :: used to|these days|nowadays :: used to: đã từng.
+In the old days, nobody [[had]] (have) a phone in their pocket. :: Quá khứ đơn.
+“They hardly speak” means ___. :: they almost never speak|they speak loudly|they speak a hard language :: hardly: hầu như không.
+Things [[have changed]] (change) a lot since the 1990s. :: since: hiện tại hoàn thành.
+Find the mistake: “In the past, people use to meet more.” :: use to|people|meet :: used to.
+~We no longer lose touch with old friends. :: no longer + V.
+~My grandmother used to know everybody in the shop. :: used to V.
+@hw
+@page spell | Vocabulary | Vocabulary review – The great laughing disease | 8 new words and 4 words from before | In 1962, a school had to close because the pupils couldn’t stop laughing. It really happened!
++ cloze Part A | Complete the text
+In January 1962, three girls at a school in Tanganyika, which is now part of Tanzania, began to laugh. At first, the teachers thought that they were doing it [[deliberately]]. But the girls couldn’t stop. By the evening, the laughter had begun to [[spread]] from desk to desk, and by March, more than half of the pupils were laughing and crying at the same time. The teachers seemed to be [[immune]]. The school had to close.
+What sort of [[disease]] was this? Doctors tested the water and the food, but they found nothing that could [[infect]] a person. When the girls were sent home, the [[outbreak]] went with them. Whole villages caught it. It took many months before the [[crisis]] was over.
+Today, experts [[claim]] that the cause was stress. The girls were under great pressure, and nobody was allowed to talk about it, so their bodies found another way. It sounds funny, but it wasn’t. Some people laughed for sixteen days.
+Could a computer [[simulation]] show how laughter travels? Some researchers have tried, but it’s hard to make it [[realistic]]. A [[virtual]] person doesn’t know why something is funny. So let me [[warn]] you: if your neighbour starts to smile now, look away quickly.
++ set Part B | Choose or write
+On purpose = [[deliberately]] (DELIBERATE) :: cố ý.
+Don’t come near me. I don’t want to [[infect]] you. (give you my disease) :: lây nhiễm.
+She had it as a child, so now she’s ___. :: immune|virtual|efficient :: miễn dịch.
+The sudden start of a disease is an [[outbreak]]. (OUT + BREAK) :: sự bùng phát.
+He ___ us not to swim in the river. :: warned|infected|simulated :: cảnh báo.
+Pilots practise in a ___. :: simulation|crisis|refund :: mô phỏng.
+The drawing was so [[realistic]] that I tried to pick up the apple. (REAL) :: giống thật.
+War broke ___ in 1939. :: out|up|off :: break out.
+A very difficult situation is a [[crisis]]. :: khủng hoảng.
+My father used ___ long letters. :: to write|writing|write :: used to V.
+~We no longer live in that house. :: no longer.
+~The wrong size accounted for half of the returns. :: account for.
+@partc
+You can’t go to school with an ear [[infection]]. (INFECT) :: Sau an ear cần danh từ: thêm <b>-ion</b>.
+There was a [[warning]] on the bottle, but it was tiny. (WARN) :: Sau a cần danh từ: thêm <b>-ing</b>.
+The machine can [[simulate]] an earthquake. (SIMULATION) :: Sau can cần động từ nguyên mẫu.
+After the illness, she had some [[immunity]]. (IMMUNE) :: Sau some cần danh từ: đuôi <b>-ity</b>.
+His plan is completely [[unrealistic]]. It would take 90 years! (REALISTIC) :: Không thể được: tiền tố <b>un-</b>.
+In ___, the island is much smaller than on the map. :: reality|realism of|real|fact true :: <b>in reality</b>: trên thực tế.
+Stay calm in ___ crisis. :: a|an|one|some :: <b>in a crisis</b>.
+Sleep is good for your immune ___. :: system|network|order|structure of :: <b>the immune system</b>.
+Set yourself a realistic ___, such as ten words a day. :: goal|gold|end of|finish :: <b>a realistic goal</b>.
+A virus has ___ all the computers in the office. :: infected|caught|ill|broken out :: <b>infect a computer</b>.
+@page write | Writing | Writing – Films: the two body paragraphs | One bar chart, one pie chart, one bridge | You have the head of the report. Now build the body, and don’t forget the bridge!
++ set Step 1 | Plan the body | 📊 Look at both charts and answer. | chart=video
+In 2010, television was by far the most popular way, at [[80%|80]]. :: Cột TV năm 2010.
+By 2025, the figure for TV had almost ___. :: halved|doubled|disappeared :: 80 → 41.
+Online films rose from 6% to [[71%|71]]. :: Cột Online.
+Which chart comes first? :: the bar chart, because it is about the main topic|the pie chart, because it is round|It doesn’t matter if you mix them. :: Chủ đề chính trước.
+“___ to the pie chart, series were the most popular.” :: Turning|Looking|Going :: Turning to.
+Series accounted [[for]] 44% of online content. :: account for.
+Series and films together made up ___ of the total. :: 70%|44%|26% :: 44 + 26.
+Sport came third, [[at]] 14%. :: at + số.
+Find the mistake: “The cinema fell from 48% to 22%.” :: The cinema|48%|to :: The figure for the cinema fell.
+The other two groups were small, at 9% and 7% ___. :: respectively|each other|separately :: tương ứng.
+~Only a small minority watched the news online. :: a small minority.
+~The figure for the cinema more than halved. :: halve: giảm một nửa.
++ write Step 2 | Write two body paragraphs | 90 | chart=video
+<p>The charts below show how people in Wexton watched films in 2010 and 2025, and what they watched online in 2025.</p>
+STEP Body 1: the bar chart | **Looking first at** … · **By 2025,** … | 50
+STEP Body 2: the pie chart | **Turning to** … · … **accounted for** … **, followed by** … | 40
+CHECK One bridge | the figure for + noun | account for, make up | No reasons, no opinion
+MODEL
+Looking first at the bar chart, television was the most common way to watch films in 2010, at 80%, followed by the cinema, at 48%. Hardly anyone used the Internet for this. By 2025, however, the situation had changed completely. The figures for television and the cinema had fallen to 41% and 22%, whereas online films had reached 71%.
+Turning to the pie chart, series accounted for 44% of everything that people watched online in 2025, followed by films, at 26%. Together, these two made up 70% of the total. Sport came third, at 14%, and only a small minority watched the news.
+@dict The bear is ill
+Man: Doctor, my [[bear]] is ill. // Woman: Is it a real bear?
+Man: No, he’s [[virtual]]. He lives in my computer. // Woman: I see. Is it [[infectious]]?
+Man: Very. The whole city is [[empty]]. // Woman: Have you tried staying at home?
+Man: I AM at home. I’ve been at home since [[Friday]]. // Woman: And have you eaten?
+Man: Nobody [[warned]] me that I had to eat. // Woman: Then I know what to do.
+Man: Do you have a [[medicine]]? // Woman: Yes. Switch it off, and have a [[sandwich]].

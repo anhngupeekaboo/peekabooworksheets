@@ -15,6 +15,16 @@ CHARTS = {
  'dict': L('Copies of dictionaries sold in Belmont, 2000–2025 (thousands)', [2000, 2005, 2010, 2015, 2020, 2025], ('Paper dictionaries', [90, 75, 50, 28, 12, 10]), ('Pocket electronic dictionaries', [10, 35, 48, 20, 6, 2]), unit=''),
  'camp': L('Children at three summer camps, 2005–2025', [2005, 2010, 2015, 2020, 2025], ('Sports camp', [240, 260, 250, 200, 210]), ('Language camp', [60, 110, 170, 150, 280]), ('Computer camp', [90, 80, 60, 100, 140]), unit=''),
  'night': L('People who attended evening courses in Corby, 2000–2025', [2000, 2005, 2010, 2015, 2020, 2025], ('Languages', [310, 340, 280, 200, 150, 160]), ('Cooking', [80, 90, 150, 260, 240, 330]), ('Computers', [200, 290, 300, 180, 90, 60]), unit=''),
+ # Unit 16
+ 'week': T('Hours per week that people in Halton spend online, by age group, 2025', ['Messages', 'Films', 'Games', 'News', 'Shopping'], ['16–24', 14, 12, 9, 1, 2], ['25–44', 9, 8, 4, 3, 3], ['45–64', 5, 6, 2, 5, 2], ['65 and over', 3, 4, 1, 7, 1]),
+ 'spare': T('How people in four towns spend their free time, 2025 (hours per week)', ['TV', 'Sport', 'Reading', 'Cooking', 'Friends'], ['Alby', 9, 6, 2, 3, 8], ['Corran', 16, 2, 3, 4, 5], ['Denholm', 11, 4, 7, 5, 6], ['Easton', 14, 3, 2, 9, 4]),
+ 'order': M(L('Online orders in Norwell, 2015–2025 (thousands a month)', [2015, 2017, 2019, 2021, 2023, 2025], ('Clothes', [10, 14, 20, 45, 50, 58]), ('Food', [2, 3, 5, 40, 30, 32]), unit=''),
+            P('Why people in Norwell sent goods back, 2025', ('wrong size', 46, '👗'), ('looked different', 27, '📸'), ('damaged', 15, '📦'), ('arrived too late', 8, '🐌'), ('other reasons', 4, '❓'))),
+ 'video': M(G('How people in Wexton watched films, 2010 and 2025', [2010, 2025], ('Cinema', [48, 22]), ('TV', [80, 41]), ('Online', [6, 71])),
+            P('What people in Wexton watched online, 2025', ('series', 44, '📺'), ('films', 26, '🎬'), ('sport', 14, '⚽'), ('news', 9, '📰'), ('other', 7, '❓'))),
+ 'cafe': M(G('Homes with an Internet connection in three areas, 2005–2025', [2005, 2015, 2025], ('City', [52, 88, 97]), ('Suburbs', [40, 81, 95]), ('Villages', [12, 45, 78])),
+           P('Where people without a connection at home go online, 2025', ('library', 41, '📚'), ('at work', 23, '🏢'), ('at a friend’s home', 19, '🏠'), ('café', 11, '☕'), ('other places', 6, '❓'))),
+ 'club': T('Members of five clubs at Redmoor College, 2010–2025', [2010, 2015, 2020, 2025], ['Chess', 25, 20, 64, 90], ['Football', 120, 118, 95, 110], ['Film', 80, 60, 42, 30], ['Coding', 15, 45, 85, 130], ['Cooking', 30, 34, 28, 60]),
 }
 UNITS = {1: (13, 'Learning to speak'), 6: (14, 'School and study'), 11: ('13 + 14', 'Review'), 13: (15, 'New media'), 18: (16, 'Life online'), 23: ('15 + 16', 'Review'), 25: (17, 'The world in our hands'), 30: (18, 'Green choices'), 35: ('13 – 18', 'Final test')}
 LABEL = {13: 'Task 1 · Trends with many points in time', 14: 'Task 2 · Both views and your opinion', 15: 'Task 2 · To what extent do you agree?', 16: 'Task 1 · Tables and mixed charts', 17: 'Task 1 · Processes and maps', 18: 'Task 2 · Causes and solutions'}

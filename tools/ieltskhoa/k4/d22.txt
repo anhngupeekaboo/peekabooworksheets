@@ -1,0 +1,170 @@
+# 22 | Unit 16 Challenge: Life online | trophy | Writing Task 1 (full report) · Use of English, Unit 16
+nomatch 1
+mins 5 5 15 45 20
+path Everything from Day 18 to Day 21 | Formula challenge · a full report about two charts in 20 minutes, then a better second version · better words, higher band | Review of Units 15 and 16 · Reading, Formula bank, from Part 2 to Part 3
+book Destination B2 pages 74–77 (Review 6) · Copy your three best sentences of today into your notebook
+app Speaking app: Part 2, something that you bought online (tell it again with better words)
+@flash key words of Unit 16
+old entertainment, bargain, delivery, second-hand, respond, rely on, trend, boredom, competitor, expand, rapidly, efficient, warn, outbreak, deliberately, realistic
+@use run out of | to have nothing left of something | We ran out of milk, so he put juice in the tea. | hết, cạn
+Oh no, we’ve run ___ of coffee! :: out|off|over|down in :: Phrasal verb <b>run out of</b>: hết.
+Children rely ___ their parents. :: on|in|to|with :: Phrasal verb <b>rely on</b>.
+Prices have risen ___ this year. :: rapidly|rapid|rapids|rapidness :: Bổ nghĩa cho động từ risen cần trạng từ.
+The company plans to expand ___ South America. :: into|on|at|for :: <b>expand into</b>.
+The clown was not very ___. The children fell asleep. :: entertaining|entertained|entertain|entertainment :: Sau very, chỉ người gây vui: đuôi <b>-ing</b>.
+The ___ for this job is very strong. :: competition|competitor|compete|competitive :: Sau The, trước for cần danh từ: sự cạnh tranh.
+He didn’t listen to my ___. :: warning|warn|warned|warns :: Sau my cần danh từ: <b>warning</b>.
+It was a ___ lie, not a mistake. :: deliberate|deliberately|deliberation|delivery :: Trước danh từ lie cần tính từ.
+The old heating system was very [[inefficient]]. It wasted a lot of gas. (EFFICIENT) :: Lãng phí, nên cần nghĩa phủ định: tiền tố <b>in-</b>.
+Thank you for your quick [[response]]. (RESPOND) :: Sau tính từ quick cần danh từ.
+@page 123 | Writing Task 1 | Formula challenge – Tables and mixed charts | 15 questions against the clock | Two teams, two charts, one winner. Say the answer, then point to the place on the chart!
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula. | chart=video
+The bar chart compares two years, [[while|whereas]] the pie chart shows only one. (w…) :: while / whereas.
+In 2025, online films were by ___ the most common way. :: far|much|more :: by far the most.
+TV was used by [[80%|80]] of the people in 2010. :: Cột TV.
+In 2010, the figure for TV was nearly ___ as high as that for the cinema. :: twice|three times|half :: 80 : 48 = 1,7.
+Turning [[to]] the pie chart, series came first. :: Turning to.
+Series accounted ___ 44% of online content. :: for|of|up :: account for.
+Films came second, [[at]] 26%. :: at + số.
+Together, series and films made ___ 70%. :: up|out|for :: make up.
+The figure for the cinema fell [[by]] 26 points. (48 → 22) :: by + mức giảm.
+“Series, ___ by films, were the most popular.” :: followed|following|follow :: followed by.
+Which one is wrong in an overview? :: Online films reached 71%.|Online films became the most common way.|Series were the most popular. :: Không có số trong tổng quan.
+Two ___ = 66% :: thirds|third|three :: two thirds.
+44% is just [[under]] half. :: hơi dưới một nửa.
+~The figure for television almost halved. :: halve.
+~As for online content, series came first. :: As for.
+@page write | Writing test | Writing test – A full Task 1 report | 20 minutes to write, 25 minutes to make it better | Two charts, twenty minutes. Two minutes to plan, sixteen to write, two to check. Go!
++ timer 20
++ write Test | Your report | 150 | chart=cafe
+<p>The charts below show the percentage of homes with an Internet connection in three areas between 2005 and 2025, and where people without a connection at home went online in 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 30
+STEP Overview | | 35
+STEP Body 1: the bar chart | | 50
+STEP Body 2: the pie chart | | 35
+CHECK Both charts in the introduction and in the overview | No numbers in the overview | One bridge | account for, make up, followed by | at least 150 words
+MODEL
+The bar chart compares the percentage of homes that had an Internet connection in the city, the suburbs and the villages in 2005, 2015 and 2025. The pie chart shows where people without one went online in 2025.
+Overall, the Internet became much more common in all three areas, although the villages were always behind. As for those who had no connection at home, most of them used public or work computers.
+Looking first at the bar chart, just over half of the homes in the city were connected in 2005, compared with 40% in the suburbs and only 12% in the villages. By 2025, almost every home in the city and the suburbs had a connection. The figure for the villages rose most, by 66 points, but at 78%, it was still far lower than the others.
+Turning to the pie chart, libraries accounted for 41%, followed by the workplace, at 23%. Another 19% went online at a friend’s home, whereas cafés and other places together made up only 17%.
++ set Step 2 | Find and repair · 12 mistakes from real students | 🔧 Correct the mistake in each sentence. Then look for the same mistake in your partner’s report.
+“Libraries accounted <u>41%</u>.” Correct: Libraries accounted [[for]] 41%. :: account for.
+“Two <u>third</u> of the people went to a library or to work.” Correct: Two [[thirds]] :: two thirds. 41 + 23 = 64%.
+“The villages were <u>more lower</u> than the city.” Correct: The figure for the villages was [[lower]]. :: Không dùng more với lower.
+“<u>Turning at</u> the pie chart, …” Correct: Turning [[to]] the pie chart, … :: Turning to.
+“12 homes in the villages had the Internet.” The best correction is ___. :: 12% of homes in the villages|12 thousand homes|a dozen homes :: Đơn vị là phần trăm.
+“The city was the most <u>higher</u>.” Correct: The figure for the city was the [[highest]]. :: So sánh nhất.
+“People prefer libraries <u>because they are free</u>.” What is wrong? :: The chart doesn’t give a reason.|The grammar is wrong.|Nothing is wrong. :: Không thêm lý do.
+“The percentage of homes <u>have</u> risen.” Correct: The percentage of homes [[has]] risen. :: percentage số ít.
+“In 2005, 52% homes had a connection.” Which word is missing? 52% [[of]] homes :: 52% of homes.
+“The both charts show the Internet.” ___ :: Both charts …|The both chart …|Both the chart … :: Both charts, không có the phía trước.
+~The figure for the villages rose by 66 points. :: by + mức tăng.
+~Almost every home in the city had a connection. :: every + số ít.
+@page speak | Speaking Part 2 | Speaking – Better words, higher band | Tell your story from Day 20 again | The parrot is back, and this time he’s wearing better words!
++ upgrade From band 5 to band 6
+It was very cheap. => It was <b>a real bargain</b>.
+I waited a long time. => <b>Eventually</b>, after two weeks, the parcel arrived.
+The photo was not true. => The photo was <b>completely fake</b>.
+I wanted my money back. => I asked for <b>a full refund</b>.
+I was very angry. => I was <b>furious at first</b>, but then I had to laugh.
+Now I read what other people say. => Now I always <b>check the reviews</b> first.
++ cue Describe a time when technology didn’t work
+P when and where it happened :: This happened last spring,| on the day of my cousin’s wedding. // It was| during an online exam.
+P what went wrong :: Suddenly,| the screen went black. // Just as I was going to press “send”,| we ran out of electricity.
+P what you did :: At first, I| panicked. // Eventually,| I found an old radio in the cellar.
+L explain what you learned from it
+A It taught me| not to rely on one machine.
+I It turned out to be| the best part of the whole day. // It was| such a simple solution that nobody had thought of it.
+M I was surprised| how calm my grandmother was. // I realised that| people are far more flexible than computers.
+E For example,| now I always have a paper copy. // If it happened again,| I’d start singing much earlier.
+S **This happened last spring,** on the day of my cousin’s wedding. I was responsible for the music, and I had prepared a list of two hundred songs on my laptop.
+Everything went smoothly until the first dance. **Suddenly,** the screen went black. I pressed every button twice. **At first, I** panicked, because eighty people were standing on the dance floor and looking at me. Meanwhile, the bride began to laugh, or perhaps to cry; I couldn’t tell.
+Then my grandmother stood up. She’s 81, and she doesn’t own a computer. She simply started to clap and sing an old song that everybody knew. Within a minute, the whole room was singing, and my uncle was playing the drums on a soup pot.
+**It turned out to be** the best part of the whole day. **It taught me** not to rely on one machine. **I realised that** people are far more flexible than computers. **If it happened again,** I’d start singing much earlier.
++ timer
+@hw
+@page quiz | Vocabulary | Unit 16 Test | Words, grammar and report sentences · 20 questions | Twenty questions. The faster you are, the more time you have for cake!
++ set Test | Unit 16
+It’s not new; somebody else had it first. It’s ___. :: second-hand|realistic|virtual :: đồ cũ.
+Series are [[much|far]] longer than films. (a lot: m… / f…) :: much / far + so sánh hơn.
+It isn’t as ___ as it looks. :: easy|easier|easiest :: as + nguyên mẫu + as.
+It was [[such]] a bargain that I bought three. :: such a … that.
+The box was too heavy [[to carry]] (carry). :: too … to V.
+He isn’t old ___ to vote. :: enough|too|so :: tính từ + enough.
+75% = three [[quarters]] :: three quarters.
+The older people are, the ___ they play. :: less|least|little :: the older …, the less ….
+The shop had no money left. It went [[bankrupt]]. :: phá sản.
+By the time we arrived, the film ___. :: had started|has started|starts :: had + V3.
+Meanwhile means “at the same [[time]]”. :: cùng lúc đó.
+Libraries accounted ___ 41%. :: for|of|to :: account for.
+Turning ___ the pie chart, … :: to|at|on :: Turning to.
+On purpose: [[deliberately]] (DELIBERATE) :: cố ý.
+We have run ___ of time. :: out|off|away :: run out of.
+A small number of people: a small [[minority]] (MINOR) :: thiểu số.
+Which one is right for a table with one year only? :: The highest figure is 14.|The figure rose to 14.|The figure fell by 14. :: Không có thay đổi theo thời gian.
+People no ___ send letters. :: longer|more|further :: no longer.
+~It was so late that we took a taxi. :: so … that.
+~Two thirds of the users are under thirty. :: two thirds of.
+@page spell | Vocabulary | Use of English – Unit 16 | Collocations and word families from Day 18 to Day 21 · 20 questions | A shop that sells nothing, and a man who tested beds. Read the whole text first!
++ mcz The shop that sold nothing
+One November, a small company in Chicago had an unusual idea. It opened an online page on the busiest shopping day of the year, and it sold absolutely nothing. For five dollars, you got nothing at all: no parcel, no {1}, and of course no {2} if you were unhappy.
+You’d think that nobody would {3} for it. In fact, more than 11,000 people made a {4} that day, and some of them paid several times. The company earned over 70,000 dollars. Journalists tried to find {5} what the trick was, but there wasn’t one. “We said that you would get nothing,” a colleague explained, “and we kept our promise.”
+What did the buyers say? “It was a real {6},” wrote one of them. “Last year, I paid forty dollars for something that I never used.” Others said that they had done it {7} of boredom.
+The next year, people waited to see what would happen. Would other shops follow the {8}? The company, however, never does the same thing twice. This time, it asked people for money to dig a hole. They {9} rapidly: within two days, there was enough money for a very big one. Why did they do it? Nobody knows. But if you ever {10} out of ideas for a business, remember the hole.
+- delivery|trend|comment|episode :: Không có hàng nên không có <b>delivery</b>, giao hàng.
+- refund|bargain|warning|response :: Khách không vui thì đòi <b>refund</b>, tiền hoàn lại.
+- fall|go|pay|run :: Phrasal verb <b>fall for</b>: bị lừa, tin theo.
+- purchase|present|parcel|profit of :: <b>make a purchase</b>: mua hàng.
+- out|on|up|over :: Phrasal verb <b>find out</b>: tìm ra.
+- bargain|gossip|competitor|crisis :: <b>a real bargain</b>: món hời.
+- out|because|from|by :: <b>out of boredom</b>: vì buồn chán.
+- trend|system|warehouse|profile :: <b>follow a trend</b>: theo xu hướng.
+- responded|relied|expanded|estimated :: Mọi người phản hồi nhanh: <b>respond rapidly</b>.
+- run|come|go|fall :: Phrasal verb <b>run out of</b>: cạn, hết.
++ wform A job in bed
+Most people sleep for free. Roisin was [[=SURPRISE>surprised]] to find out that a hotel would pay her for it. The [[COMPETE>competition]] for the job was strong: more than six hundred people had applied.
+Her task was to sleep in a different bed every night and to write a [[REAL>realistic]] report in the morning. “It sounds [[RELAX>relaxing]],” she says, “but it’s harder than you think. You can’t [[DELIBERATE>deliberately]] fall asleep. The more you try, the more awake you are!” In one room, the pillow was full of tiny balls that moved. In another one, there was an [[INTERACT>interactive]] lamp that asked her about her dreams.
+After a month, she wrote her final report. Her [[RESPOND>response]] to most beds was friendly, but she had one [[WARN>warning]] for the hotel: never put a clock above a bed. She also asked for a more [[EFFICIENCY>efficient]] heating system.
+Today, she sleeps at home again, and she has noticed a [[RAPIDLY>rapid]] change in herself. “I can no longer lie down without thinking about the quality of the pillow,” she says. “It’s a terrible form of [[BORE>boredom]].”
+- Sau The cần danh từ chỉ sự cạnh tranh: đuôi <b>-tion</b>.
+- Trước danh từ report cần tính từ: đuôi <b>-istic</b>.
+- Sau sounds, chỉ vật: đuôi <b>-ing</b>.
+- Bổ nghĩa cho động từ fall asleep cần trạng từ: thêm <b>-ly</b>.
+- Trước danh từ lamp cần tính từ: đuôi <b>-ive</b>.
+- Sau Her cần danh từ: <b>response</b>.
+- Sau one cần danh từ: thêm <b>-ing</b>.
+- Sau more, trước danh từ system cần tính từ.
+- Trước danh từ change cần tính từ.
+- Sau form of cần danh từ: đuôi <b>-dom</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | A good report is not written. It is rewritten!
++ set Step 1 | Check your report | ✅ What would you do?
+Your overview only talks about the bar chart. ___ :: Add the main point of the pie chart.|Delete the pie chart.|Add more numbers. :: Tổng quan phải có cả hai hình.
+You wrote “41 people went to libraries”. Change it to “41% [[of]] these people”. :: % of.
+You used “rose” five times. Another verb is ___. :: increased|risen up|uppered :: increased.
+You described the pie chart with “rose”. ___ :: Change it: there is only one year.|Good idea.|Write “rose sharply”. :: Chỉ có một năm.
+There is no bridge between the charts. Add “[[Turning]] to the pie chart, …” :: Turning to.
+Your report has 128 words. ___ :: Add one or two comparisons.|It’s perfect.|Write it twice. :: Cần ít nhất 150.
+You wrote “I was surprised by the villages”. ___ :: Take it out.|Keep it.|Move it to the overview. :: Không cảm xúc cá nhân.
+“The villages, [[where]] only 12% had a connection in 2005, changed most.” (relative word) :: where chỉ nơi chốn.
+~Compare the villages with the city. :: compare … with.
+~Check the units before you submit your report. :: Kiểm tra đơn vị.
++ write Step 2 | Write the report again | 150 | chart=cafe
+<p>The charts below show the percentage of homes with an Internet connection in three areas between 2005 and 2025, and where people without a connection at home went online in 2025.</p><p>Write a better version of your own report. Do not copy the sample answer.</p>
+STEP Introduction | **The bar chart illustrates** … **, and the pie chart** … | 30
+STEP Overview | **Overall,** … · **As for** … | 35
+STEP Body 1 | **In 2005,** … · **By 2025,** … | 50
+STEP Body 2 | **With regard to** … · … **accounted for** … | 35
+CHECK Every correction from your teacher | Two charts in the overview | At least three comparisons | At least 150 words
+MODEL
+The bar chart illustrates how the percentage of homes with an Internet connection changed in three areas over a period of twenty years, and the pie chart gives information about the places where people without one used the Internet in 2025.
+Overall, more and more homes were connected everywhere, and the gap between the areas became much smaller. As for the people who had no connection, the library was clearly their first choice.
+In 2005, the differences were huge. While more than half of the homes in the city were connected, the figure for the villages was only 12%. Ten years later, it had almost quadrupled, and by 2025, more than three quarters of the homes in the villages were online. The city and the suburbs reached nearly the same level, at 97% and 95% respectively.
+With regard to those without a connection, 41% went to a library and 23% used the Internet at work. Together, these two made up almost two thirds. Friends’ homes accounted for 19%, and only about one in ten people went to a café.
+@dict Nothing for five dollars
+Woman: What did you [[buy]]? // Man: Nothing.
+Woman: Good. Then we have [[saved]] some money. // Man: No, I bought nothing. For five [[dollars]].
+Woman: You paid five dollars for nothing? // Man: It was a real [[bargain]].
+Woman: And when does it [[arrive]]? // Man: It’s already here. Look!
+Woman: I can’t see [[anything]]. // Man: Exactly. It’s perfect.
+Woman: Can we ask for a [[refund]]? // Man: Yes. They’ll send us nothing.
