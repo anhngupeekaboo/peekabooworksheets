@@ -21,7 +21,7 @@ table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px soli
 .h1{background:#33479C;color:#fff;font-weight:700;font-size:20pt;padding:0}.h1 div{display:flex;align-items:center;gap:16px;padding:10px 16px}.h1 img.lg{height:70px;border-radius:10px}.h1 .t{flex:1;text-align:center;padding-right:86px}.h1 .t small{display:block;font-size:13pt;color:#FFDF5A}
 .h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
-td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}td a.vd.sld{background:#33479C;color:#fff;padding:3px 14px;border-radius:99px;text-decoration:none}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
+td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}.tst{display:block;width:fit-content;margin:6px 0 2px;padding:3px 10px;border-radius:99px;background:#C23B4E;color:#fff;font-size:11pt;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}td a.vd.sld{background:#33479C;color:#fff;padding:3px 14px;border-radius:99px;text-decoration:none}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
 NAV = [('Home', '../'), ('Teachers', '../giaovien/')]  # bỏ Teaching Map, Kids exercises theo yêu cầu
 BOO = '../theme/boo/plan.png'
@@ -157,6 +157,7 @@ def build():
             return next((u for u in units if u['from'] <= a <= u['to']), None)
         rows, last = '', None
         days = all_days(spec)
+        khoa24 = max(int(x['day'].split('-')[-1]) for x in days) == 24
         rng_all = f"Day {days[0]['day'].split('-')[0]} – {days[-1]['day'].split('-')[-1]}"
         for k, d in enumerate(days):
             rel = d.get('path') or f"kids/{slug}/day{d['day']}/"  # SuperKids B: bài nằm ở superkids/<chủ đề>/day…/
@@ -178,7 +179,9 @@ def build():
             base = '../' + rel
             pdf = f'{slug}-day{d["day"]}.pdf'; pdf = f'<a href="{base}{pdf}">PDF to print</a>' if os.path.exists(os.path.join(ROOT, rel, pdf)) else ''
             ls = ''.join(f'<li>{E_(b)} – {E_(n)}</li>' for b, n in names)
-            rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}</td>{gcell}'
+            # khoá 24 buổi: ghi rõ buổi Speaking Test 8, 16, 24 (cô chốt 27/12/2026)
+            cuoi = int(d['day'].split('-')[-1]); tst = f'<b class=tst>🗣 DAY {cuoi} · SPEAKING TEST {cuoi // 8}</b>' if khoa24 and cuoi in (8, 16, 24) else ''
+            rows += (f'<tr><td class=day>DAY<br>{d["day"]}</td><td><b>{E_(d["title"])}</b><br>{E_(words)}{tst}</td>{gcell}'
                      f'<td class=new>{mock.links(slug, int(d["day"].split("-")[0]))}<a href="{base}">Online exercises Day {d["day"]}</a><ul class=ls>{ls}</ul>{pdf}</td></tr>')
         shown = {int(d['day'].split('-')[0]) for d in days}
         for n in sorted(set(mock.MOCK.get(slug, {})) - shown):  # Day thi không có bài online
