@@ -1,5 +1,5 @@
 /* PEEKABOO · chấm Speaking Test đầu vào: mỗi câu một màn hình. SPK.run(L) (assets/spk.js) gọi SPK.cau khi không phải bản in sách (?book=).
-   Bài đang chấm tự lưu trên máy (localStorage). Mở từ mục Đề kiểm tra (Dashboard, Văn phòng) thì trang nằm trong khung (?khung=1):
+   Bài đang chấm tự lưu trên máy (localStorage). Chỉ mở trong khung (?khung=1) của mục Đề kiểm tra (Dashboard, Văn phòng), Placement Test (Giáo viên):
    trang này gửi { pk:'spk', v:'san' | 'luu' | 'dong' } lên trang mẹ, trang mẹ gửi lại { pk:'spk', v:'be', be } và { pk:'spk', v:'xong', ok, id, error }. */
 (function () {
   var MARKS = [['y', 'Good'], ['m', 'OK'], ['n', 'Not yet']], TOT = { pa: 'Rõ', np: 'Đúng' };
@@ -8,7 +8,7 @@
   function trong(s) { return String(s || '').replace(/<i>[\s\S]*?<\/i>/g, '').replace(/<[^>]+>/g, '').replace(/\*\*/g, '').trim(); }
 
   SPK.cau = function (L, X) {
-    var KEY = 'pk-cau-' + L.id, ME = window.parent !== window && /[?&]khung=1/.test(location.search), st, luu = '';
+    var KEY = 'pk-cau-' + L.id, st, luu = '';
     try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
     var qt = +(/[?&]t=(\d)/.exec(location.search) || [])[1] || 0;
     if (!st.a) st = { be: {}, a: {}, i: 0, de: 1, buoc: 'dau' };
@@ -35,13 +35,13 @@
       var sp = C.map(function (c) { var x = st.a[c.k] || {}; return { p: c.p, q: c.q, v: x.v || '', pa: x.pa || [], np: x.np || [], g: x.g || '' }; }).filter(function (x) { return x.v || x.g || x.pa.length || x.np.length; });
       return Object.assign({}, st.cu || {}, { id: st.be.id || '', ten: st.be.ten, tuoi: st.be.tuoi, sdt: st.be.sdt, lv: L.id, de: L.tests ? st.de : '', at: new Date().toLocaleDateString('sv'), sp: sp, s: PKKQT.diem(sp), lop: st.lop || '' });
     }
-    function gui() { if (!ME) return; luu = 'Đang lưu…'; bao(); parent.postMessage({ pk: 'spk', v: 'luu', kq: kq() }, location.origin); }
+    function gui() { luu = 'Đang lưu…'; bao(); parent.postMessage({ pk: 'spk', v: 'luu', kq: kq() }, location.origin); }
     function bao() { var m = document.querySelector('.kt-ms'); if (m) m.textContent = luu; }
 
     function dau() {
       return el('header', { class: 'ck-top' }, [el('img', { src: '../../assets/home/logo.png', alt: 'Peekaboo' }), el('b', {}, [L.name + (L.tests ? ' · Đề ' + st.de : '')]),
         st.buoc !== 'dau' ? el('button', { type: 'button', class: 'pill', onclick: function () { st.buoc = 'dau'; ghi(); ve(); } }, [st.be.ten || 'Tên bé']) : null,
-        ME ? el('button', { type: 'button', class: 'pill', onclick: function () { parent.postMessage({ pk: 'spk', v: 'dong' }, location.origin); } }, ['Đóng']) : el('a', { class: 'pill', href: '../' }, ['Trang Speaking'])]);
+        el('button', { type: 'button', class: 'pill', onclick: function () { parent.postMessage({ pk: 'spk', v: 'dong' }, location.origin); } }, ['Đóng'])]);
     }
     function moi() { st = { be: {}, a: {}, i: 0, de: st.de, buoc: 'dau' }; luu = ''; ghi(); C = cauHoi(); ve(); }
     function manDau() {
@@ -77,7 +77,7 @@
     function xong() { if (!C.some(function (c) { return (st.a[c.k] || {}).v; })) { var m = document.querySelector('.ck-v'); m.classList.add('thieu'); m.scrollIntoView({ block: 'center' }); return; } st.buoc = 'kq'; ghi(); ve(); gui(); }
     function manKq() {
       var r = kq(), con = C.filter(function (c) { return !(st.a[c.k] || {}).v; }).length;
-      return el('main', { class: 'ck' }, [el('div', { class: 'ck-c' }, [el('div', { class: 'ck-kq' }, [el('div', {}, [el('h1', {}, ['Kết quả của ' + r.ten]), el('p', { class: 'ck-m' }, [(r.tuoi ? r.tuoi + ' tuổi · ' : '') + L.name + (r.de ? ' Đề ' + r.de : '') + ' · đã chấm ' + (C.length - con) + '/' + C.length + ' câu' + (ME ? '' : ' · kết quả chỉ lưu trên máy này')])]),
+      return el('main', { class: 'ck' }, [el('div', { class: 'ck-c' }, [el('div', { class: 'ck-kq' }, [el('div', {}, [el('h1', {}, ['Kết quả của ' + r.ten]), el('p', { class: 'ck-m' }, [(r.tuoi ? r.tuoi + ' tuổi · ' : '') + L.name + (r.de ? ' Đề ' + r.de : '') + ' · đã chấm ' + (C.length - con) + '/' + C.length + ' câu'])]),
         el('div', { class: 'ck-r' }, [el('button', { type: 'button', class: 'pill', onclick: function () { st.buoc = 'cau'; if (con) st.i = C.findIndex(function (c) { return !(st.a[c.k] || {}).v; }); ghi(); ve(); } }, [con ? 'Chấm tiếp ' + con + ' câu' : 'Sửa điểm']), el('button', { type: 'button', class: 'pill', onclick: moi }, ['Test bé mới'])])]),
         PKKQT.view(r, { onLop: function (l) { st.lop = l; ghi(); gui(); } })])]);
     }
@@ -91,7 +91,7 @@
       if (d.v === 'xong') { luu = d.ok ? 'Đã lưu' : 'Chưa lưu được: ' + (d.error || 'mất mạng') + '. Bài vẫn còn trên máy này.'; if (d.ok && d.id) { st.be.id = d.id; ghi(); } bao(); }
     });
     var s = el('style'); s.textContent = CSS; document.head.append(s);
-    ve(); if (ME) parent.postMessage({ pk: 'spk', v: 'san' }, location.origin);
+    ve(); parent.postMessage({ pk: 'spk', v: 'san' }, location.origin);
   };
   var CSS = 'body.ck-b{background:#FFF8DC;color:#22264A}.ck-b .pill{font:800 16px/1.2 Nunito,sans-serif;display:inline-flex;align-items:center;justify-content:center;border:2px solid #C9CFE8;border-radius:12px;padding:8px 14px;min-height:46px;background:#fff;color:#22264A;text-decoration:none}.ck-b .pill.solid{background:#32469D;border-color:#32469D;color:#fff}.ck-b .pill:disabled{opacity:.45}.ck-b .pill.e{background:#FBE3E7;border-color:#B3203A;color:#8E1329}.ck-b .pill.t{background:#DFF2E8;border-color:#1B7F4F;color:#125C38}.ck-b :is(button,a,input,select):focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.ck-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#fff;border-bottom:2px solid #F2E3A6;padding:8px max(2vw,12px)}.ck-top img{height:38px}.ck-top>b{font:800 22px/1 "Baloo 2",sans-serif;color:#32469D;margin-right:auto}' +
