@@ -1,26 +1,41 @@
 // KET B 2026 · Prepare 3 Units 9–16 + đề luyện KET
-== 1-2.1 Reading Part 4 · eSports
-T eSports: a new kind of sport
-| Do you think video games are only for fun? Think again! Every year, thousands of people {1} part in eSports tournaments all over the world. The players sit in front of huge {2} and play against each other while a big crowd watches. Millions more {3} the matches online. The best players are now {4}, and they can earn a lot of money. But it isn't easy. They have to practise for many hours every day, and their {5} are often short. Most players stop before they are thirty. For many teenagers, a {6} in eSports is a dream come true.
-1 => *take / have / make
-2 => *screens / boards / pictures
-3 => *watch / look / see at
-4 => *famous / similar / usual
-5 => *holidays / houses / lessons
-6 => *career / work / job in
-== 1-2.2 Reading Part 5 · My sport
-T My sport
-| Hi Lena! Thanks [[for]] your message. You asked me [[about]] my favourite sport. Well, I started climbing two years [[ago]] and I love it! I go to the climbing centre [[on]] Tuesdays and Saturdays with my cousin. He's [[a]] better climber than me because he's taller! Next month we're [[going]] to take part in our first competition. Wish me luck! Ravi
-== 1-2.3 Must / mustn't / have to
-# <b>must / have to</b> + V: phải · <b>mustn't</b>: không được phép (cấm) · <b>don't / doesn't have to</b>: không cần phải
-? You __ run near the swimming pool. It's dangerous. => *mustn't / don't have to / have to
-? We __ wear a uniform at the fitness class. We can wear what we like. => *don't have to / mustn't / must
-? A golfer __ be very quiet when another player hits the ball. => *has to / have to / mustn't
-? I __ finish my homework before I go to karate. Mum said so! => *have to / mustn't / don't have to
-? __ your sister have to get up early for skiing? => *Does / Do / Must
-? You __ be good at sport to join the club. Everybody is welcome. => *don't have to / mustn't / have
-? Players __ touch the ball with their hands in football. => *mustn't / don't have to / has to
-? You __ wear a helmet when you go skateboarding. It's a rule. => *must / mustn't / must to
+== 1-2.1 Reading Part 4 · Joining the School Sports Club
+K
+R Read the text and choose the correct answer (A, B or C) for each space.
+T Joining the School Sports Club
+| Many students enjoy playing sports after school. At my school, there is a sports club where students can play football, volleyball, badminton, and other games.
+| Last month, I decided to {1} the club because I wanted to become healthier and make new friends. Before my first lesson, the teacher told us that we {2} wear sports clothes and sports shoes. We must also arrive on time and listen carefully to the coach.
+| Now I go to the club twice a week. We always {3} together before we play any games. After that, we practise different sports and sometimes play friendly matches. Everyone is kind, {4} I always enjoy the lessons.
+| Playing sports has helped me become stronger, and I have {5} many new friends. I think joining the sports club was a great {6}.
+| Next month, our school will have a sports day, {7} our team is practising very hard. I hope we {8} win the competition.
+1 => joined / *join / joining
+2 => because / never / *must
+3 => wake up / *warm up / look after
+4 => than / *so / but
+5 => took / did / *made
+6 => weather / *decision / homework
+7 => although / if / *so
+8 => *will / has / were
+== 1-2.2 Reading Part 5 · My Favourite Game
+K
+R Read the article. Write ONE word for each space.
+T My Favourite Game
+| I really enjoy playing chess because it is fun and helps me think carefully. My grandfather taught me [[to]] play when I was eight years old. Since then, we [[have]] played together almost every weekend.
+| Sometimes my friends come to my house, and we play chess or card games together. We always have a great time [[and]] we learn something new every time we play. Last month, I entered a school chess competition. I didn't win, [[but]] I was still happy because I played much better than before.
+| I think board games are great because they help people spend time together instead [[of]] using phones all day. I hope I will become [[a]] better chess player in the future.
+== 1-2.3 Put the words in order
+K
+R Make correct sentences.
+> You have to wear a helmet when riding a motorbike.
+> Students mustn't use mobile phones in class.
+> I don't have to get up early on Sundays.
+> You must clean your room today.
+> Visitors have to buy tickets before entering the museum.
+> We mustn't run in the school corridors.
+> I didn't have to finish my homework yesterday.
+> She had to get up early yesterday because of school.
+> They didn't have to bring their own lunch.
+> Students had to wear uniforms on Sports Day.
 == 3.1 Reading Part 1 · Bài 1
 N LAKESIDE CAFÉ\nFree picnic tables outside for customers only.
 ? You can sit at the picnic tables if you => bring your own food / book first / *buy something from the café :: customers only = chỉ dành cho khách mua hàng.

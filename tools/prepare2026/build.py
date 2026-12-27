@@ -97,14 +97,14 @@ def parse(level):
         cur['ls'].append((no, ln))
     return S
 
-def opts_of(s, seed, where):
+def opts_of(s, seed, where, keep=False):
     o = [x.strip() for x in re.split(r' / ', s)]
     st = [i for i, x in enumerate(o) if x.startswith('*')]
     assert len(st) == 1, f'{where}: cần đúng 1 đáp án * → {s}'
     first = st[0] == 0; o[st[0]] = o[st[0]][1:].strip()
     assert len(set(o)) == len(o), f'{where}: đáp án trùng → {s}'
     right = o[st[0]]
-    if first and right.lower() not in ('true', 'right'): random.Random(seed).shuffle(o)
+    if first and not keep and right.lower() not in ('true', 'right'): random.Random(seed).shuffle(o)
     return o, o.index(right)
 
 def seed_of(*a): return int(hashlib.md5('|'.join(map(str, a)).encode()).hexdigest()[:8], 16)
@@ -122,27 +122,28 @@ def compile_(level, day, k, sec, SEC, out):
         nonlocal audio
         if audio and S['qs'] and per:
             S['qs'][-1]['aud'] = track(out, audio); script.append((len(S['qs']), audio)); audio = []
-    per = any(l.startswith('@@') for _, l in sec['ls'])
+    per = any(l.startswith('@@') for _, l in sec['ls']); keep = any(l == 'K' for _, l in sec['ls'])
     for no, ln in sec['ls']:
         w = f'{level}:{no}'; t, _, r = ln.partition(' '); r = r.strip()
         q, _, ex = r.partition(' :: ')
         if t == 'T': S['title'] = r
         elif t == '|': S['pas'].append(r)
         elif t == '#': note.append(r)
+        elif t in ('K', 'R'): pass   # K: chép từ sheet, giữ nguyên thứ tự đáp án · R: câu hướng dẫn của sheet (thay_bai.py)
         elif t == 'O': shared = [x.strip() for x in r.split(' / ')]
         elif t == '!': bank = [x.strip() for x in r.split(',') if x.strip()]
         elif t == 'N': notice = r.replace('\\n', '\n')
         elif t.isdigit():
             q = q.replace('=> ', '').strip(); cz[int(t)] = 1
             if shared and re.fullmatch('[A-J]', q): o, a = shared, 'ABCDEFGHIJ'.index(q)
-            else: o, a = opts_of(q, seed_of(level, day, k, t), w)
+            else: o, a = opts_of(q, seed_of(level, day, k, t), w, keep)
             S['qs'].append({'t': 'mcq', 'no': int(t), 'q': '', 'o': o, 'a': a, 'ex': ex})
         elif t == '?':
             flush()
             assert ' => ' in q, w
             qq, o = q.rsplit(' => ', 1); d = {'t': 'mcq', 'q': qq.strip().replace('__', '<b class="bl">_____</b>'), 'ex': ex}
             if shared and re.fullmatch('[A-J]', o.strip()): d['o'], d['a'] = shared, 'ABCDEFGHIJ'.index(o.strip())
-            else: d['o'], d['a'] = opts_of(o, seed_of(level, day, k, no), w)
+            else: d['o'], d['a'] = opts_of(o, seed_of(level, day, k, no), w, keep)
             if notice: d['n'] = notice; notice = ''
             S['qs'].append(d)
         elif t == '_': flush(); assert '[[' in r, w; S['qs'].append({'t': 'gap', 'q': r})
