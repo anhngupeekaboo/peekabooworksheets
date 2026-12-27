@@ -21,7 +21,7 @@ THEM = {
    [('Good morning, Mommy!','👩‍🦱'),('Good morning, Daddy!','🧔'),('Good morning, baby!','👶')],[('Hello, Grandma!','👵'),('Hello, Grandpa!','👴'),('Hello, little sister!','👧')],[('A hug for my brother.','👦'),('A hug for my friends.','👭'),('A hug for all my family.','👨‍👩‍👧‍👦')]),
  'happy-or-sad': YN('Listen and look. Yes or no?','Nghe Boo hỏi về cảm xúc và nhìn khuôn mặt. '+CHON,
    ('Is this a happy face?','😊',1),('Is this a sad face?','😢',1),('Is this face sleepy?','😴',1),('Is this face angry?','😊',0),('Is he crying?','😭',1),('Is this a scared face?','😱',1),('Is this face happy?','😢',0),('Is this face sad?','😊',0)),
- 'animal-friends': M('What do they say? Match.','Nghe tiếng kêu, rồi nối con vật với nơi ở hoặc món ăn của nó.',
+ 'animal-friends': M('Listen and match the animals.','Nghe tiếng kêu, rồi nối con vật với nơi ở hoặc món ăn của nó.',
    ('Moo! The cow eats grass.','🐮','🌱'),('Woof! The dog is in his house.','🐶','🏠'),('Quack! The duck loves water.','🦆','💧'),('Ooh, ooh! The monkey is up in the tree.','🐒','🌳'),('Buzz! The bee makes honey.','🐝','🍯'),('Squeak! The mouse eats cheese.','🐭','🧀'),per=3),
  'when-i-grow-up': Q('Who is it? Listen and choose.','Nghe bạn nhỏ kể ước mơ, rồi chọn hình đúng.',
    ('I want to cook yummy food.','🧑‍🍳','🧑‍🚒','🧑‍🎨'),('I want to fly a plane.','🧑‍✈️','🧑‍🌾','🧑‍🏫'),('I want to help sick people.','🧑‍⚕️','👷','🧑‍🍳'),('I want to teach children.','🧑‍🏫','🧑‍🚀','👮'),('I want to see the stars from my rocket.','🧑‍🚀','🧑‍🌾','🧑‍⚕️'),('I want to build a tall house.','👷','🧑‍🎨','🧑‍✈️'),('I want to stop big fires.','🧑‍🚒','🧑‍🏫','🧑‍🍳'),('I want to have cows and pigs.','🧑‍🌾','👮','🧑‍🚀')),
