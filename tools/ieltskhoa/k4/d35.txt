@@ -265,7 +265,7 @@ P When a machine needs less energy, using it becomes cheaper, and so people use 
 “After <u>dry</u>, the tea is packed.” ___ :: After being dried, the tea is packed.|After dried, the tea is packed.|After to dry, the tea is packed. :: After being + V3.
 “The lake is <u>on</u> the north of the area.” Correct: The lake is [[in]] the north of the area. :: in the north of.
 “I had cut my hair at the hairdresser’s.” ___ :: I had my hair cut.|I have cut my hair.|I was cut my hair. :: have something done.
-“You <u>don’t must</u> smoke here.” Correct: You [[mustn’t]] smoke here. :: mustn’t.
+“You <u>don’t must</u> smoke here.” Correct: You [[mustn’t|must not|can’t|cannot]] smoke here. :: mustn’t.
 “You should <u>to</u> go now.” What must go? “[[to]]” :: should + V.
 “We should <u>booked</u> earlier.” ___ :: We should have booked earlier.|We should had booked earlier.|We should booking earlier. :: should have + V3.
 “The reason is <u>because</u> people are busy.” Correct: The reason is [[that]] people are busy. :: The reason is that.

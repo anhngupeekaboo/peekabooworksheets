@@ -84,7 +84,7 @@ The car park is to the south ___ the visitor centre. :: of|from the|by :: to the
 There is a path all the way ___ the lake. :: around|across|between :: vòng quanh.
 The bridge goes [[across]] the river. (from one side to the other) :: ngang qua.
 The visitor centre was built on the ___ of the old factory. :: site|sight|side by :: on the site of: trên nền cũ.
-The trees are [[next]] to the car park. :: next to.
+The trees are [[next|close]] to the car park. :: next to.
 Where is the river? :: between the road and the houses|to the north of the lake|around the factory :: Nhìn bản đồ.
 Find the mistake: “The lake is on the north-west of the area.” :: on|lake|area :: in the north-west of.
 ~The bridge was built across the river. :: across.
@@ -159,8 +159,8 @@ Nobody had asked the island. It was made of soft ash, which is hardly better tha
 Today, it lies six metres under the water. It still has seven different names.
 + set Part B | Choose or write
 The top of the water is the ___. :: surface|shore|landscape :: bề mặt.
-Things that you throw away: [[rubbish]] :: rác.
-The land beside the sea is the [[shore]]. :: bờ biển.
+Things that you throw away: [[rubbish|waste|trash|garbage]] :: rác.
+The land beside the sea is the [[shore|coast]]. :: bờ biển.
 The old cinema was [[knocked]] down last year. Now there’s only a hole. (KNOCK) :: bị phá bỏ.
 Rain slowly takes the soil away. This is called ___. :: erosion|construction|emission :: xói mòn.
 The new school is still under [[construction]]. (CONSTRUCT) :: đang xây.

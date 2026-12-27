@@ -168,7 +168,7 @@ I decided ___ economics. :: to study|studying|study :: decide + to V.
 I used to [[draw]] (draw) on everything. :: used to + V.
 I remember ___ a blue elephant when I was six. :: painting|to paint|paint :: remember + V-ing: chuyện đã qua.
 There’s [[always]] something more interesting. (100% of the time) :: luôn luôn.
-Without [[any]] doubt, art was my favourite. :: without any doubt.
+Without [[any|a]] doubt, art was my favourite. :: without any doubt.
 Which one is more natural? :: To be honest, I put it off.|Honestly speaking truth, I put off.|I put off it. :: put it off: đại từ đứng giữa.
 I try to avoid ___ at my phone. :: looking|to look|look :: avoid + V-ing.
 ~My brother forgot where he had hidden it. :: where + S + V.

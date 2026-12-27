@@ -158,7 +158,7 @@ It worked so well that the number of clowns grew to 420. The city gave [[priorit
 + set Part B | Choose or write
 The town wants to [[restrict]] the number of cars. (RESTRICTION) :: Sau wants to cần động từ: hạn chế.
 Too many cars, and nothing moves: ___ :: congestion|petrol|priority :: ùn tắc.
-He parked in the wrong place and got a [[fine]]. :: bị phạt.
+He parked in the wrong place and got a [[fine|ticket]]. :: bị phạt.
 Life in a city is ___ life. :: urban|rare|harsh :: thuộc đô thị.
 The oldest [[resident]] of the village is 103. (RESIDENTIAL) :: cư dân.
 Safety is our top [[priority]]. :: ưu tiên hàng đầu.

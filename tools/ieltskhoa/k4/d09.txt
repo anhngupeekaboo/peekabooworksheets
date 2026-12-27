@@ -70,7 +70,7 @@ People have different [[opinions|views]] about this question. (what people think
 Find the mistake: “It is often argue that exams are useless.” :: argue|often|useless :: is argued.
 ~Not everyone agrees on this question. :: Not everyone + số ít.
 * Your opinion in the introduction | Although / While I understand …, I believe that … | **While I understand the first view, I believe that** every child needs a common base. | One sentence. The reader now knows where you are going
-While I [[understand]] the first view, I prefer the second one. :: understand.
+While I [[understand]] the first view, I prefer the second one. (u…) :: understand.
 In my ___, both sides have a point, but the second is stronger. :: opinion|think|believe :: In my opinion.
 I [[believe]] that a mix of both would be best. (b…) :: believe that.
 Which sentence tells us your opinion? :: I believe that some subjects should be compulsory.|This essay has four paragraphs.|There are many schools. :: Câu nêu quan điểm.
@@ -177,7 +177,7 @@ They set ___ a library in an old bus. :: up|on|off|in :: <b>set up</b>: lập n�
 @page write | Writing | Writing – Homework: open and close the essay | Introduction and conclusion for your essay about homework | You have the meat. Now make the bread: one slice on top, one slice at the bottom!
 + set Step 1 | New words for the question | 🔄 “Some people think that primary school children should not have any homework. Others believe that homework is necessary at every age.”
 “primary school children” = “young ___” :: pupils|adults|teachers :: Từ đồng nghĩa.
-“homework” = “tasks that children do at home after [[school]]” :: Diễn đạt lại.
+“homework” = “tasks that children do at home after [[school|class|classes|lessons]]” :: Diễn đạt lại.
 “necessary” = “[[essential]]” (e…) :: thiết yếu.
 It is often [[argued]] that evenings should be free. (argue) :: Bị động.
 “at every age” = “___ old the pupil is” :: however|whatever|whoever :: however old: dù bao nhiêu tuổi.

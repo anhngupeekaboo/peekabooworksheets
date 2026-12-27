@@ -115,7 +115,7 @@ The eggs are ___ in autumn. :: laid|lay|lied :: lay, laid, laid.
 The fish live [[on]] small fish and shrimps. (eat) :: live on: sống nhờ.
 After three years in the sea, they ___ to the same river. :: return|return back|are returned :: return to.
 Which of these is a detail for the body? :: They stay in the sea for three years.|It is a natural cycle.|There are eight stages. :: Hai ý kia ở tổng quan.
-Overall, it is a natural [[cycle]] with eight stages. :: vòng tuần hoàn.
+Overall, it is a natural [[cycle|process]] with eight stages. :: vòng tuần hoàn.
 “Subsequently” means ___. :: after that|in the same way|suddenly :: sau đó.
 Put it in order: “___ the eggs, the fish are very small.” :: After leaving|After leave|Left after :: After + V-ing.
 The river, ___ the eggs were laid, is their home. :: where|which|who :: where.

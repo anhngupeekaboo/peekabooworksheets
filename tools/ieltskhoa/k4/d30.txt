@@ -63,12 +63,12 @@ She should have [[taken]] (take) a reusable bag. :: V3 của take.
 Find the mistake: “He must has forgotten.” :: has|forgotten|He :: must have.
 ~We should have started earlier. :: should have + V3.
 * MIX
-You [[mustn’t]] burn plastic. It’s dangerous and forbidden. :: Cấm.
+You [[mustn’t|must not|can’t|cannot]] burn plastic. It’s dangerous and forbidden. :: Cấm.
 The museum is free. You ___ pay. :: don’t have to|mustn’t|can’t have :: Không cần.
 Something ___ be done about the litter in our streets. :: must|might to|has :: must be done.
 I can smell cake. Somebody must [[be]] baking. :: must be + V-ing.
 He looks ill. He ___ see a doctor. :: should|should have|might have :: Lời khuyên.
-Why didn’t you tell me? I [[could]] have helped you. :: could have + V3.
+Why didn’t you tell me? I [[could|would|might]] have helped you. :: could have + V3.
 More people would recycle if they ___ to pay for their rubbish. :: had|must|have had :: Điều kiện loại 2.
 Which sentence is a polite solution? :: The city could provide more bins.|The city is stupid.|Provide bins! :: could + V.
 Shops should [[be made]] (make) to use less plastic. :: should be + V3.

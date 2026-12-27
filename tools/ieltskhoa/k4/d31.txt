@@ -78,7 +78,7 @@ r lead to / result in + effect | Cheap clothes **lead to** more waste. | cause f
 r result from / be caused by + cause | The flood **was caused by** heavy rain. | effect first
 r As a result, … | It rained for days. **As a result,** the river rose. | a new sentence, with a comma
 The race was cancelled ___ the storm. :: because of|because|so :: because of + danh từ.
-The race was cancelled [[because]] there was a storm. :: because + câu.
+The race was cancelled [[because|as|since]] there was a storm. :: because + câu.
 Too much traffic leads ___ dirty air. :: to|in|from :: lead to.
 The new rule resulted [[in]] less litter. :: result in + kết quả.
 The fire was caused [[by]] a cigarette. :: be caused by.
@@ -126,7 +126,7 @@ Find the mistake: “Another reasons is the lack of time.” :: reasons|lack|tim
 ~As a result, we throw away more and more. :: As a result, + câu.
 * MIX
 The order: main sentence → first cause → ___ → second cause → effect :: explanation|conclusion|question :: Giải thích xong mới sang ý hai.
-Too much food is wasted [[because]] people shop without a list. :: because + câu.
+Too much food is wasted [[because|as|since]] people shop without a list. :: because + câu.
 Which one is NOT a cause of rubbish? :: The rubbish smells.|Things break quickly.|Everything is wrapped. :: Đó là hậu quả.
 Online shopping has made the situation ___. :: worse|worst|more bad :: make + tân ngữ + tính từ.
 Every pair of socks now arrives in its own box, [[which]] means more paper. :: which thay cho cả ý trước.

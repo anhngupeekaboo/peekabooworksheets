@@ -81,7 +81,7 @@ ___ the north, the south lost speakers of a second language. :: Unlike|Whereas|I
 Which word begins a new sentence with a comma? :: In contrast|whereas|where :: In contrast, + câu mới.
 Choose the best pair: “The north rose. The south fell.” :: The north rose, whereas the south fell.|The north rose, in contrast the south fell.|Whereas the north rose. The south fell. :: Một câu, một từ nối.
 Find the mistake: “Although the north rose, but the south fell.” :: but|Although|rose :: Đã có although thì bỏ but.
-The south started in first place but finished in [[last]] place. :: Cuối cùng 16% là thấp nhất.
+The south started in first place but finished in [[last|third]] place. :: Cuối cùng 16% là thấp nhất.
 ~The opposite trend was seen in the south. :: be seen in.
 * The gap | The gap between A and B narrowed / widened (from X to Y) | **The gap between** the north **and** the south **narrowed from** 25 **to** 9 percentage points in twenty years, and then the north went ahead. | narrow = get smaller · widen = get bigger
 In 1980, the gap between the north and the south was [[25]] percentage points. (30 and 5) :: 30 − 5.

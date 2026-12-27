@@ -48,7 +48,7 @@ M Paragraph F :: vi :: Không có một giải pháp duy nhất: <b>cây, sơn t
 H Questions 6–9
 P Label the diagram. Choose ONE WORD ONLY from the passage for each answer.
 S wind_tower 6 7 8 9
-P 6 [[openings]] &nbsp; 7 [[clay|mud]] &nbsp; 8 [[cellar]] &nbsp; 9 [[pool]] :: Phần trên của tháp có <b>openings</b> hướng về phía gió. ;; Tường dày 60 cm bằng <b>clay</b>. ;; Khí mát xuống tới <b>cellar</b>, tầng hầm. ;; Không khí đi qua mặt nước của <b>pool</b>.
+P [[openings]] &nbsp; [[clay|mud]] &nbsp; [[cellar]] &nbsp; [[pool]] :: Phần trên của tháp có <b>openings</b> hướng về phía gió. ;; Tường dày 60 cm bằng <b>clay</b>. ;; Khí mát xuống tới <b>cellar</b>, tầng hầm. ;; Không khí đi qua mặt nước của <b>pool</b>.
 H Questions 10–13
 P Do the statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.
 Y The wind towers of Yazd were built mainly to look beautiful. :: NO :: Đẹp, nhưng <b>không ai xây chúng để ngắm</b>.
@@ -119,7 +119,7 @@ Find the mistake: “If the bus was free, more people will use it.” :: will|wa
 * MIX
 The order: main sentence → who and what → how → ___ :: result|cause|question :: Kết quả.
 Your first cause was “things don’t last”. Your first solution should be about ___. :: things that last|traffic|the weather :: Khớp với nguyên nhân.
-Individuals can also [[help]]: they can carry a cup with them. :: Sau can cần nguyên mẫu.
+Individuals can also [[help|act]]: they can carry a cup with them. :: Sau can cần nguyên mẫu.
 Companies should be forced ___ spare parts. :: to sell|selling|sell :: be forced to V.
 Which word is best? “A ___ on plastic bags” (they aren’t allowed) :: ban|campaign|charity :: lệnh cấm.
 Teach children to repair a bike, and they [[won’t|will not]] throw it away. (future, negative) :: will not.

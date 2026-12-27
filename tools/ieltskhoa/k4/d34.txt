@@ -112,7 +112,7 @@ A person who lives in a town is a [[resident]]. (RESIDENCE) :: cư dân.
 The top [[priority]] is to help the children. (PRIORITISE) :: Sau top cần danh từ.
 The town ran a ___ to get people on their bikes. :: campaign|heatwave|chimney :: chiến dịch.
 “This essay will ___ the causes.” :: discuss|discuss about|talk :: discuss + tân ngữ.
-Many bears are losing their homes, and some kinds are dying [[out]]. :: die out.
+Many bears are losing their homes, and some kinds are dying [[out|off]]. :: die out.
 No plan will work ___ people help. :: unless|if|because :: trừ khi.
 ~We must take measures to tackle this problem. :: take measures to V.
 ~This would encourage people to use the bus. :: encourage somebody to V.
