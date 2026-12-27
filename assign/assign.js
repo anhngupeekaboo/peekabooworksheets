@@ -510,17 +510,31 @@
   }
   /* 🍓 món ăn cho Boo: assign/mon-boo.js (vao-web.js cũng nạp) */
   var monP = null;
-  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=3' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
+  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=4' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
   /* 🐻 Boo của bé chạy trên trang bài tập (assign/boo-chay.js); trang chủ, Góc tự học, Cambridge thì vao-web.js nạp */
   function booChay() {
-    if (window.SK || LP || isTeacher() || window !== window.top || !(A || hocSinh())) return;
+    if (window.SK) { if (!isTeacher() && student && (A || hocSinh())) monSan().catch(function () {}); return; }   /* nạp sẵn để lúc bé nộp bài là đọc tên món được ngay */
+    if (LP || isTeacher() || window !== window.top || !(A || hocSinh())) return;
     var con = location.pathname.slice(new URL(BASE + '../', location.href).pathname.length); if (/^(index\.html)?$|^(goc-tu-hoc|cambridge)\//.test(con) || /^\/peekaboocambridge\//.test(location.pathname)) return;
     window.PKBAI = 1;
     monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=4' })); }).catch(function () {});
   }
-  function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=3' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
-  function remind(score, total, label, parts) {
-    if (window.SK || isTeacher()) return;
+  function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=4' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
+  /* bài lesson plan (sk.js): món của Boo nằm một dòng dưới điểm, trong khung khen khi bé nộp bài. Boo không chạy trên trang này để bé tập trung */
+  function monSK(score, total) {
+    if (isTeacher() || !student || !(A || hocSinh())) return;
+    monSan().then(function () {
+      var hop = document.querySelector('.cel .cel-s') || document.querySelector('.cel .cel-t'), M = PKMon, k = norm(location.href).replace(/^\/peekabooworksheets\/|\/$/g, ''), d = M.chon(k, M.diem(score, total)), r = M.cong(student.nick || student.given || student.name, [[k, score, total]]); if (!hop) return;
+      var x = el('div', { class: 'cel-mon', style: 'display:flex;align-items:center;justify-content:center;gap:8px;background:#FFF9DE;border-radius:16px;padding:4px 10px;margin:6px auto;width:max-content;max-width:100%;box-sizing:border-box;font:800 19px/1.2 "Baloo 2",Nunito,sans-serif;color:#C2410C' });
+      var t = M.dong(r.them, d), m = M.hinh(d), b = M.boo(r.co); m.style.cssText = 'width:38px;height:38px;flex:none'; b.style.cssText = 'width:' + (b.classList.contains('hai') ? 128 : 66) + 'px;height:66px;flex:none';
+      x.append(m, t, b); hop.after(x);
+      if (r.cao) { var c = el('div', { style: 'font:800 15px/1.35 Nunito,sans-serif;color:#17633F;margin:0 0 4px' }); c.textContent = 'Bài cấp cao hơn: thưởng thêm ' + r.cao + 'gr'; x.after(c); }
+      M.roi([d]); setTimeout(function () { if (x.isConnected) M.noi(['mon-' + d]); }, 2200);   /* đợi sk.js khen xong */
+    }).catch(function () {});
+  }
+  function remind(score, total, label, parts, stage) {
+    if (window.SK) { if (stage === 'final') setTimeout(function () { monSK(score, total); }, 0); return; }
+    if (isTeacher()) return;
     clearTimeout(remT);
     if (CAM.test(location.pathname) && student && (A || hocSinh())) { remT = setTimeout(function () { phieuKhen(score, total, label, parts); }, 500); return; }
     remT = setTimeout(function () {
@@ -529,8 +543,8 @@
       c.innerHTML = '<button type="button" class="pka-rx" aria-label="Đóng">×</button><div class="pka-rh"><img src="' + BOO + (score >= total ? '14' : '13') + '.png" alt="Boo"><b>' +
         (score >= total ? 'Excellent! ' : score / total >= .8 ? 'Good job! ' : 'Nice try! ') + '⭐ ' + score + '/' + total + '</b></div>';
       if (student && (A || hocSinh())) monSan().then(function () {   /* bài tập trên web học sinh cũng được một món */
-        var M = PKMon, d = M.diem(score, total), r = M.cong(student.nick || student.given || student.name, [[location.pathname + location.hash, score, total]]), x = el('div', { style: 'display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF9DE;border-radius:14px;padding:7px 12px;margin:8px 0;text-align:left;font:700 15px/1.3 Nunito,sans-serif;color:#1F2D6E' });
-        var t = el('span', { lang: 'en' }); t.style.cssText = 'color:#C2410C;font-weight:800;font-size:18px'; t.textContent = r.them ? '+' + M.chu(r.them, d) : 'Yummy!';
+        var M = PKMon, k = location.pathname + location.hash, d = M.chon(k, M.diem(score, total)), r = M.cong(student.nick || student.given || student.name, [[k, score, total]]), x = el('div', { style: 'display:flex;align-items:center;justify-content:center;gap:10px;background:#FFF9DE;border-radius:14px;padding:7px 12px;margin:8px 0;text-align:left;font:700 15px/1.3 Nunito,sans-serif;color:#1F2D6E' });
+        var t = M.dong(r.them, d, 18);
         x.appendChild(M.hinh(d)); x.appendChild(t); x.firstChild.style.cssText = 'width:44px;height:44px'; var bo = M.boo(r.co); bo.style.cssText = 'width:' + (bo.classList.contains('hai') ? 156 : 80) + 'px;height:80px;margin:-4px 0'; x.appendChild(bo); c.querySelector('.pka-rh').after(x); var mua = M.mua(r.co); mua.style.cssText = 'margin:14px 0 0'; x.before(mua); if (r.cao) { var th = el('div', { style: 'text-align:center;font:800 15px/1.35 Nunito,sans-serif;color:#17633F;margin:0 0 8px' }); th.textContent = 'Bài cấp cao hơn: thưởng thêm ' + r.cao + 'gr'; x.after(th); } M.roi([d]); M.noi([score >= total ? 'excellent' : score / total >= .8 ? 'good-job' : 'noi/w2', 'mon-' + d]);   /* noi/w2: "Almost! You can do it!" */
       }).catch(function () {});
       c.appendChild(shareBox());
@@ -907,7 +921,7 @@
     if (!(total > 0) || !(score >= 0) || score > total) return;
     lastRes = { s: score, t: total };
     var h = histRecord(stage, score, total);
-    remind(score, total, label, parts);
+    remind(score, total, label, parts, stage);
     if (!A && !hocSinh()) return;
     var key = elKey || (label + '|' + total), st = sentState[key];
     if (!fromDom && st && (stage === 'first' || stage === 'exam') && st.firstDone) st = null; // started again → new attempt
