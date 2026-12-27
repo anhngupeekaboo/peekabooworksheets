@@ -1,0 +1,560 @@
+# 3/around-the-world | c
+My pen friend Yoko lives in Japan. She sends me a letter every month. | What does Yoko send? | letters | toys | food
+We drove through three countries in one day! I slept in the car. | How many countries did they drive through? | three | one | two
+I like the flag of Canada best. It's got a red leaf on it. | What is on the flag? | a leaf | a star | a bird
+In my grandpa's country, it's summer in December. | What is the weather like there in December? | hot | cold | snowy
+We wanted to see the elephants in India, but it rained every day. | What was the problem? | the rain | the food | the elephants
+My sister can say hello in ten languages, but she can't say anything else! | What can the sister say in ten languages? | hello | goodbye | everything
+# 3/family-tree | c
+That's my aunt Nora in the red hat. She's holding my baby cousin. | What is Aunt Nora wearing? | a red hat | a red coat | a blue hat
+My brother's called Sam and my dad's called Sam too! | Who has the same name? | the brother and the dad | two brothers | Dad and Grandpa
+I'm nine, and my sister is two years older than me. | How old is the sister? | eleven | nine | seven
+Grandpa can't hear very well, so please speak loudly. | What should you do? | speak loudly | be quiet | write a letter
+We all have lunch at Grandma's on Sundays. There are fourteen of us! | Where do they eat on Sundays? | at Grandma's | at a café | at home
+My cousins are staying with us this week. They're sleeping in my room! | Where are the cousins sleeping? | in the child's room | in the living room | in a tent
+# 3/home-sweet-home | c
+Our kitchen's very small, so we eat in the living room. | Where do they eat? | in the living room | in the kitchen | in the garden
+My room is next to the bathroom. I can hear the shower every morning! | What can the child hear? | the shower | the TV | the birds
+We've got a new house, but we haven't got any beds. We're sleeping on the floor. | What do they need? | beds | a house | a floor
+The lift isn't working again, and we live on the eighth floor! | How will they go home? | up the stairs | in the lift | by bus
+Mum painted the door green, but Dad wanted yellow. | What colour is the door now? | green | yellow | red
+There's a mouse in our house. It lives behind the fridge. | Where does the mouse live? | behind the fridge | under the bed | in the garage
+# 3/pack-your-bag | c
+Take your boots, not your sandals. It's going to be muddy. | What should the child take? | boots | sandals | trainers
+I packed four T-shirts, but I forgot my trousers! | What did the child forget? | trousers | T-shirts | socks
+Where's my torch? Oh, it's in my pocket! | Where is the torch? | in a pocket | in the bag | under the bed
+Mum says I can take only one toy. I'm taking my bear. | How many toys can the child take? | one | two | none
+This bag's too heavy! Who put all these books in it? | Why is the bag heavy? | It's full of books. | It's wet. | It's very big.
+We don't need towels. There are lots at the hotel. | Why don't they need towels? | The hotel has them. | They won't swim. | They bought new ones.
+# 3/im-good-at-it | c
+I can't sing, but I can play the drums very well. | What is the child good at? | playing the drums | singing | dancing
+Emma swims every day. That's why she always wins! | Why does Emma win? | She practises a lot. | She's very tall. | She's lucky.
+My little brother tied his shoes today for the first time! | What did the brother do? | tied his shoes | bought shoes | lost a shoe
+Dad tried to skate. He fell over eight times! | How well did Dad skate? | badly | quite well | very well
+My friend can stand on his hands, but I can only stand on one leg. | What can the friend do? | stand on his hands | stand on one leg | jump high
+I'm learning to whistle. Listen! Oh, that was only air. | What is the child learning? | to whistle | to sing | to listen
+# 3/at-the-table | c
+Can I have the soup, please? No, wait. I'd like the pasta. | What does the child want to eat? | pasta | soup | salad
+Dad made dinner, and now the kitchen is full of smoke! | What probably happened? | Dad burnt the food. | Dad washed up. | Dad went out.
+There are six of us, but there are only five forks. | What do they need? | one more fork | a bigger table | six plates
+I don't like milk in my tea, but I like sugar. | What does the child put in tea? | sugar | milk | lemon
+The baby threw his carrots on the floor, and the dog ate them. | Who ate the carrots? | the dog | the baby | Mum
+Eat your breakfast! The bus is coming in five minutes. | What time of day is it? | morning | afternoon | night
+# 3/my-busy-day | c
+I always have a shower at night, because my sister takes too long in the morning. | When does the child have a shower? | at night | in the morning | after lunch
+It's half past seven. School starts at eight. Run! | What time does school start? | eight o'clock | half past seven | half past eight
+On Mondays I have football, and on Thursdays I have piano. | When is the piano lesson? | on Thursday | on Monday | on Tuesday
+My dad goes to work when I go to bed. He's a night nurse. | When does Dad work? | at night | in the morning | at weekends
+I'm so tired! I woke up at five because the baby cried. | Why did the child wake up? | The baby cried. | The alarm rang. | It was too hot.
+First I feed the cat, and then I have my own breakfast. | Who eats first? | the cat | the child | the baby
+# 3/class-time | c
+Miss Hill is ill today, so Mr Jones is teaching us. | Who is the teacher today? | Mr Jones | Miss Hill | nobody
+Please open your books at page twenty. No, sorry, page thirty! | Which page is it? | thirty | twenty | thirteen
+I've finished my maths, but I haven't started my English. | What does the child have to do now? | English | maths | art
+Our class has a fish called Goldie. We feed her every Friday. | When do they feed the fish? | on Friday | every day | on Monday
+Where's my rubber? You gave it to Kate, and she gave it to Tom. | Who has the rubber now? | Tom | Kate | the teacher
+We're painting pictures of our pets, but I haven't got a pet, so I'm painting a dragon! | What is the child painting? | a dragon | a cat | a dog
+# 3/get-active | c
+I hurt my leg, so I can't play on Saturday. I'll watch the match with you. | What will the child do on Saturday? | watch the match | play in the match | stay in bed
+We lost six nil, but it was fun! | How did the child feel about the game? | It was fun. | It was boring. | It was easy.
+I like swimming in the sea, but I don't like the pool. | Where does the child like swimming? | in the sea | in the pool | in the river
+The ball went over the wall and into Mrs Green's garden. | Where is the ball now? | in a garden | on the wall | in the road
+You need a bat and a ball, and you need a table. | What game is it? | table tennis | football | hockey
+My sister runs in the park every day. Our dog runs with her. | Who does the sister run with? | the dog | a friend | Mum
+# 3/after-the-bell | c
+Can you come to my house after school? Sorry, I have to go to the dentist. | Where is the child going after school? | to the dentist | to a friend's house | to the park
+We wanted to ride our bikes, but it was raining, so we made a cake. | What did they do? | made a cake | rode bikes | watched TV
+I read comics on the bus home. Once I forgot to get off! | Why didn't the child get off? | because of a comic | because of a friend | because of the rain
+Dance club is on Tuesday this week, not Wednesday. | When is dance club this week? | on Tuesday | on Wednesday | on Thursday
+I can't find my homework. I think the dog ate it. | What does the child think happened? | The dog ate it. | Mum threw it away. | It's at school.
+Mum gives me an apple when I come home. I'd like a biscuit! | What does Mum give the child? | an apple | a biscuit | a cake
+# 3/show-time | c
+I was a tree in the school play. I didn't say a word! | What was the child in the play? | a tree | a king | a singer
+The film starts at six, but let's get there early and buy popcorn. | Why do they want to go early? | to buy popcorn | to find a taxi | to see the actors
+The singer forgot the words, so we all sang for her! | Who sang the song? | the people watching | only the singer | nobody
+I don't like scary films. Can we see the funny one? | Which film does the child want to see? | the funny one | the scary one | the long one
+The magician asked for help, and he chose my dad! | Who helped the magician? | Dad | the child | a rabbit
+My favourite part was the elephants, but my sister liked the clowns. | What did the sister like best? | the clowns | the elephants | the music
+# 3/at-work | c
+My dad works on a ship. We see him only four times a year. | Where does Dad work? | on a ship | on a farm | in a bank
+The dentist gave me a sticker because I was brave. | What did the child get? | a sticker | a sweet | a new tooth
+Uncle Rob drives a taxi. He knows every street in the city. | What does Uncle Rob know well? | the streets | the shops | the parks
+My mum writes books for children, and I'm the first person to read them! | What is Mum's job? | a writer | a teacher | a reader
+The cook was angry because the waiter dropped the soup. | Who dropped the soup? | the waiter | the cook | a child
+I want to work with animals, but not with snakes! | Which animals does the child not like? | snakes | horses | dogs
+# 3/out-in-town | c
+Go past the cinema, and the library is on your left. | Where is the library? | on the left | on the right | in the cinema
+The market is closed today. Let's go to the supermarket. | Where are they going? | to the supermarket | to the market | home
+We're at the bus stop, but there's no bus. It's Sunday! | Why isn't there a bus? | It's Sunday. | It's raining. | It's late at night.
+I left my scarf in the café. Let's go back! | What did the child leave? | a scarf | a bag | a phone
+The playground's full of teenagers. Let's play in the park. | Where will they play? | in the park | in the playground | at home
+There's a new swimming pool in town. It's got three slides! | What does the pool have? | three slides | a café | three pools
+# 3/on-the-road | c
+Our car stopped in the middle of the road. We walked home! | How did they get home? | on foot | by car | by taxi
+Is this the bus to the zoo? No, you want number twelve. | Which bus goes to the zoo? | twelve | ten | twenty
+We can't cross now. The light is red. | What must they do? | wait | run | turn left
+Mum rides her bike to work, and she gets there before the bus! | Who gets there first? | Mum | the bus | Dad
+I'm sorry I'm late. My train was slow. | Why is the person late? | because of the train | because of the car | because of the rain
+Dad's motorbike is very loud. The baby always wakes up! | What wakes the baby? | the motorbike | the dog | the alarm
+# 3/wardrobe | c
+This is my brother's old coat. It's too big for me! | What is wrong with the coat? | It's too big. | It's too small. | It's dirty.
+I'm wearing one red sock and one green sock. I got dressed in the dark! | Why are the socks different? | It was dark. | They're new. | It's a party.
+I like the black boots, but Mum bought the brown ones. | Which boots did Mum buy? | brown | black | red
+Grandma made me a jumper with a cat on it. | What is on the jumper? | a cat | a dog | a flower
+Take off your shoes, please. I cleaned the floor this morning. | What must they take off? | their shoes | their coats | their hats
+My skirt got wet in the rain, so I'm wearing my sister's trousers. | What is the child wearing now? | trousers | a skirt | a dress
+# 3/at-the-shops | c
+The dolls are ten pounds, and the kites are only five. I'll have a kite! | How much is a kite? | five pounds | ten pounds | fifteen pounds
+I'd like six eggs, please. Sorry, we've only got four. | How many eggs has the shop got? | four | six | ten
+We bought bread and milk, but we forgot the butter. | What must they go back for? | butter | bread | milk
+Can I help you? Yes, I'm looking for a present for my dad. | Who is the present for? | Dad | Mum | a friend
+That shop's got nice cakes, but it's always full of people. | What is the problem with the shop? | It's too busy. | It's too dear. | It's closed.
+I gave the man five pounds, and he gave me two pounds back. | How much did it cost? | three pounds | five pounds | two pounds
+# 3/rivers-and-hills | c
+We walked up the mountain, but we came down on a train! | How did they come down? | by train | on foot | by car
+Don't jump in the lake! There's a sign. It says No Swimming. | What does the sign say? | No swimming | No fishing | No dogs
+We put our tent next to the river, and in the morning our shoes were wet! | What was wet? | their shoes | their beds | their hats
+There were sheep on the hill, so we kept our dog close to us. | Why did they keep the dog close? | because of the sheep | because of the river | because it was dark
+The forest was so quiet. I could hear my own feet! | What was the forest like? | quiet | noisy | small
+I found a frog under a leaf. It looked at me and jumped away. | What did the frog do? | jumped away | sat on a hand | ate the leaf
+# 3/rain-or-shine | c
+The wind took my hat, and now it's in the river! | Where is the hat? | in the river | on a tree | at home
+It snowed all night, so there's no school today. Hooray! | How does the child feel? | happy | sad | angry
+It's sunny now, but take your umbrella. It'll rain later. | When will it rain? | later | now | tomorrow
+We were on the beach when the storm started. We ran to the car. | Where did they run? | to the car | into the sea | to a café
+I don't like thunder. I always hide under my bed! | What does the child do when there's thunder? | hides | sings | goes outside
+Yesterday was hot, but today I need two jumpers! | What is the weather like today? | cold | hot | sunny
+# 3/describe-it | c
+My teacher's got short black hair and glasses. She's very tall. | What is the teacher like? | tall with glasses | tall with long hair | short with glasses
+The first box was heavy, but the second one was heavier! | Which box was heavier? | the second one | the first one | the small one
+Is your cat the fat one? No, mine's the thin one with the white nose. | What does the cat look like? | thin with a white nose | fat and white | thin and black
+My new bed's great. It's longer and softer than my old one. | What was the old bed like? | shorter and harder | longer and softer | newer
+This is the most boring book I've ever read! | What does the child think of the book? | It's boring. | It's great. | It's short.
+The soup's hot, the chips are cold, and the ice cream's perfect! | Which food does the child like? | the ice cream | the chips | the soup
+# 3/into-the-jungle | c
+The lion's sleeping, so we can walk past quietly. | What is the lion doing? | sleeping | eating | walking
+The monkey took my glasses, and now he's wearing them! | What did the monkey take? | glasses | a hat | a banana
+I thought it was a tree, but it was a giraffe's leg! | What was it really? | a giraffe | a tree | an elephant
+The crocodile opened its mouth, and a little bird was cleaning its teeth! | What was the bird doing? | cleaning teeth | eating fruit | singing
+We didn't see any tigers, but we saw lots of parrots. | What did they see? | parrots | tigers | lions
+The baby elephant is two days old. It's as heavy as my dad! | How old is the elephant? | two days | two months | two years
+# 4/game-on | c
+We were winning until the last minute, and then they scored twice! | What happened in the end? | They lost. | They won. | They drew.
+I wanted to join the hockey team, but training's on the same day as my piano lesson. | Why can't she join? | She has piano then. | She's too young. | She hates hockey.
+Tickets for the final are sold out, so we'll watch it at my place. | Where will they watch the final? | at home | at the stadium | in a café
+The coach says I'm fast enough, but I need to pass the ball more. | What should he do more? | pass the ball | run faster | shoot
+Our goalkeeper's broken his finger, so guess who's in goal? Me! | Why is the speaker in goal? | The goalkeeper is hurt. | She's the best. | The coach is late.
+I've never tried skiing. I don't like the cold. | Why hasn't he tried it? | He hates the cold. | It costs too much. | He's afraid of heights.
+# 4/day-by-day | c
+I set my alarm for six, but I didn't get up until seven. | When did he get up? | at seven | at six | at eight
+Mum wakes me up with a wet towel. It works every time! | How does Mum wake her? | with something wet | with music | with a shout
+I do my homework on the bus, so I'm free in the evening. | When does he do homework? | on the bus | in the evening | at lunch
+At weekends we have breakfast at eleven and call it lunch. | What is different at weekends? | They eat late. | They don't eat. | They eat out.
+I used to walk to school, but since we moved, I take the tram. | How does she get to school now? | by tram | on foot | by car
+Dad cooks on weekdays, and I cook on Saturdays. Everyone eats out on Sundays! | Who cooks on Saturday? | the child | Dad | nobody
+# 4/turn-it-up | c
+The band's new song is good, but it's not as good as their first one. | Which song does he prefer? | the first one | the new one | neither
+I play the trumpet, and my neighbours have just moved house. I hope that's not why! | What is she worried about? | Her music is too loud. | Her trumpet's broken. | She's moving.
+The concert was supposed to start at eight, but the singer was stuck in traffic. | Why did it start late? | The singer was late. | The lights failed. | It rained.
+I can't read music. I just listen and copy. | How does he learn songs? | by ear | from books | from a teacher
+We need a drummer, but we've got four guitarists! | What does the band need? | a drummer | a guitarist | a singer
+Don't throw that old violin away. It was my grandfather's. | Why does she want to keep it? | It belonged to her family. | It's worth a lot. | It sounds great.
+# 4/how-does-it-feel | c
+Everyone jumped out and shouted "Happy birthday!" I nearly fell over! | How did she feel? | surprised | bored | sad
+I said I wasn't nervous, but my hands were shaking. | How did he really feel? | nervous | calm | cold
+My best friend is moving to Scotland. I haven't told anyone how I feel. | Why is she probably sad? | A friend is leaving. | She's moving. | She's lost something.
+I got the lowest mark, and Dad just gave me a hug. | How was Dad? | kind | angry | disappointed
+Stop laughing! It's not funny. I really thought it was a ghost. | How did he feel when he saw it? | scared | amused | proud
+I waited all week for this party, and now I've got a temperature. | How does she feel? | disappointed | excited | relaxed
+# 4/back-in-time | c
+This coin's two thousand years old. A boy found it in his garden. | Where was the coin found? | in a garden | in a museum | in a river
+In those days, children started work when they were eight. | What did children do at eight? | They worked. | They started school. | They got married.
+The queen lived here for only one summer because it was too cold. | Why did she leave? | It was too cold. | It was too small. | There was a war.
+My great-grandfather's phone was as big as a shoe box! | What was the phone like? | very big | very small | very light
+They built the wall to keep people out, and now thousands come to see it. | Why do people go there now? | to visit it | to build it | to live there
+The guide told us about a ghost, but we only saw a cat. | What did they see? | a cat | a ghost | nothing
+# 4/dream-careers | c
+I'd love to be an astronaut, but I get sick on a bus! | Why might it be difficult? | Travel makes her ill. | She's too short. | She hates buses.
+My uncle's a vet. Last week, he operated on a goldfish! | What was unusual? | the patient | the hospital | the time
+Actors don't work all the time. My cousin's a waiter between films. | What does the cousin also do? | He's a waiter. | He makes films. | He teaches acting.
+I want a job where I can wear jeans and get up late. | What does he want? | an easy-going job | a job with a uniform | an early start
+She trained as a lawyer, but now she makes wedding cakes. | What is her job now? | baker | lawyer | photographer
+If you want to be a pilot, you need good eyes and good maths. | What do pilots need to be good at? | maths | art | history
+# 4/time-to-travel | c
+We've missed the last boat, so we'll have to stay on the island tonight. | What do they have to do? | spend the night there | swim back | wait an hour
+You can't take that knife on the plane, sir. | Where are they probably? | at an airport | in a kitchen | on a beach
+The brochure said "five minutes from the beach". By helicopter, maybe! | What does she mean? | The beach is far. | The beach is close. | She took a helicopter.
+I've been to Rome twice, but I've never seen the Colosseum. It was closed both times! | What was the problem? | It was closed. | It was full. | It was too far.
+We asked for two single beds, and they've given us one big one. | What is wrong? | the beds | the price | the view
+The guide speaks so fast that I've understood only his name. | What is the problem with the guide? | He talks too quickly. | He's late. | He's too quiet.
+# 4/my-space | c
+I've moved my desk to the window, and now I just watch the street all day! | What does he do at his desk? | looks outside | works hard | sleeps
+There's something under my bed. It's green, and it used to be a sandwich. | What is under the bed? | old food | a toy | a frog
+My sister and I share a room. There's a line of tape down the middle! | Why is there tape? | to divide the room | to fix the floor | to decorate it
+I chose dark blue for my walls. Now I need the light on at noon! | What is the problem? | The room is dark. | The paint is wet. | The lamp's broken.
+You can come in, but don't step on my train set. | What is on the floor? | a train set | clothes | a carpet
+My aunt's old wardrobe is so big that we took the door off to get it in. | What was hard? | moving the wardrobe | painting the door | finding the wardrobe
+# 4/style-and-fabric | c
+These jeans were too long, so I cut them. Now they're shorts! | What happened to the jeans? | He cut off too much. | He lost them. | They got dirty.
+I wouldn't wear that to a wedding. White is for the bride! | What is the advice? | don't wear white | wear a hat | don't go
+This silk shirt can only be washed by hand. | How should you wash it? | by hand | in a machine | you shouldn't
+Everyone at the party was wearing the same dress as me! | What was the problem? | Her dress wasn't special. | Her dress was old. | Her dress was torn.
+I only bought the coat for its pockets. They're huge! | What does he like about the coat? | the pockets | the colour | the price
+My grandmother knits me a hat every winter. I've got twelve! | What does she get each winter? | a hat | a scarf | gloves
+# 4/the-market | c
+If you come just before they close, they almost give the fruit away. | When is the fruit cheapest? | at closing time | in the morning | at noon
+Try the cheese first. If you don't like it, don't buy it. | What can you do at the stall? | taste the cheese | make cheese | get free bread
+I went to buy an onion and came back with a goldfish. | What did she forget to buy? | an onion | a goldfish | a bowl
+The baker's queue is always the longest, and I know why! | What does he think of the bread? | It's great. | It's dear. | It's old.
+He wanted twenty for the lamp. I said ten, and we shook hands on fifteen. | How much did she pay? | fifteen | ten | twenty
+Those strawberries look lovely, but smell them. They're from last week. | What is wrong with the strawberries? | They're old. | They're green. | They're small.
+# 4/in-the-kitchen | c
+The recipe says two spoons of salt. I put in two cups! | What was the mistake? | too much salt | too little salt | no salt
+Don't open the oven yet, or the cake will go flat. | What should you do? | wait | open the oven | add more flour
+We've got pasta but no sauce, so it's pasta with ketchup tonight. | Why are they using ketchup? | They have no sauce. | They love ketchup. | It's healthier.
+My brother's making dinner. I've already ordered a pizza. | What does she think of her brother's cooking? | It's bad. | It's great. | It's slow.
+Chop the garlic, but don't touch your eyes afterwards! | What could happen? | Your eyes may hurt. | Your hands get cold. | The garlic burns.
+I made twelve muffins. I turned around, and there were nine. Rex looked happy. | Who is probably Rex? | the dog | the cook | a guest
+# 4/smart-world | c
+My phone knows where I am, but it doesn't know when I'm hungry! | What can the phone do? | find where she is | cook dinner | tell if she's hungry
+The robot cleaned the whole floor, but then it fell down the stairs. | What happened to the robot? | It fell. | It got lost. | It ran out of power.
+I sent the photo to my teacher by mistake. It was me in pyjamas! | Who got the photo? | the teacher | a friend | Mum
+Turn it off, count to ten, and turn it on again. | What is the advice about? | fixing a machine | doing maths | waking up
+Grandma's got a new tablet, and she beats me at every game! | Who usually wins? | Grandma | the child | nobody
+The battery lasts two days, unless you watch videos. | What uses a lot of battery? | videos | music | calls
+# 4/feel-better-soon | c
+I can't lift my arm. I played tennis for five hours yesterday. | Why does her arm hurt? | She played too much. | She fell. | She slept badly.
+The doctor said no sport for two weeks, but she didn't say anything about video games! | What can't he do? | play sport | play games | go to school
+Take one tablet in the morning and one at night, with food. | How many tablets a day? | two | one | three
+I thought I had a cold, but it's the new cat. I can't stop sneezing! | What makes her sneeze? | the cat | a cold | flowers
+My tooth hurts when I eat something cold. | What should he do? | see a dentist | eat ice cream | wear a scarf
+I feel much better now, but I still can't smell anything. | What is still wrong? | her nose | her throat | her ears
+# 4/work-it-out | c
+The window was broken, but all the glass was outside. | What does this tell us? | It was broken from inside. | It rained. | A bird did it.
+The clue says "I have hands, but I can't clap". It's a clock! | What was the answer? | a clock | a glove | a baby
+Everyone says they were asleep, but one bed is cold. | What does the speaker think? | Someone is lying. | It's winter. | Everyone slept.
+If today isn't Monday or Tuesday, and we've got school tomorrow, it could be Thursday. | Which day could it NOT be? | Monday | Thursday | Wednesday
+The key was under the plant the whole time! | What were they looking for? | a key | a plant | a door
+I've counted twice. There were ten paintings, and now there are nine. | What has happened? | One is missing. | One is new. | One is broken.
+# 4/planet-earth | c
+We've put boxes in the garden for birds. A squirrel's moved in! | What lives in the box? | a squirrel | a bird | a cat
+If everyone turned off one light, we could close a power station. | What does she want people to do? | save electricity | build power stations | buy lights
+The river's much cleaner now. The fish have come back. | Why have the fish returned? | The water is clean. | It's warmer. | There's more food.
+Our school grows its own vegetables, but the rabbits eat most of them. | Who eats most of the vegetables? | rabbits | pupils | teachers
+We picked up forty bags of rubbish on the beach, and it was only one morning. | What did they do? | cleaned the beach | had a picnic | sold bags
+It hasn't rained since May, so don't water the garden. | Why shouldn't they use water? | It's been dry. | It's been raining. | The garden's dead.
+# 4/creature-corner | c
+The parrot learned the sound of our phone, and now we never know if it's ringing! | What can the parrot do? | copy the phone | use the phone | say hello
+That spider's harmless. The small one behind you isn't. | Which spider is dangerous? | the small one | the big one | neither
+Cats sleep for about sixteen hours a day. I wish I were a cat! | What would he like to do more? | sleep | eat | play
+Our tortoise is older than my grandmother. | What is surprising? | the tortoise's age | its size | its speed
+Don't feed the ducks bread. It's bad for them. Give them peas. | What should ducks eat? | peas | bread | cake
+We've been watching this nest for weeks, and today I saw a tiny beak! | What has happened? | A chick has come out. | The nest fell. | The birds left.
+# 4/on-the-screen | c
+I only watch the adverts. They're better than the programmes! | What does he like watching? | adverts | films | the news
+Don't tell me who wins! I've recorded it, and I'm watching it tonight. | What does she not want to know? | the result | the time | the channel
+The film's three hours long. I'd take a cushion. | What is the advice about? | being comfortable | buying tickets | being on time
+My dad cries at cartoons, but he says it's an allergy. | What does Dad say? | He has an allergy. | He loves cartoons. | He's sad.
+The first series was brilliant. They should have stopped there. | What does he think of the later series? | It's worse. | It's better. | It's the same.
+I was on TV for two seconds! I was the one behind the policeman. | How long was she on TV? | a very short time | an hour | two minutes
+# 4/read-all-about-it | c
+The headline said "Man bites dog", so of course I bought the paper! | Why did he buy it? | The headline was funny. | He likes dogs. | It was free.
+They printed my letter, but they spelled my name wrong. | What was the mistake? | the name | the date | the photo
+I don't read the news at breakfast any more. It puts me off my toast. | How does the news make her feel? | bad | hungry | sleepy
+The story's on page one, but the truth's on page twenty in tiny letters. | What does he think of the paper? | It isn't very honest. | It's too short. | It's boring.
+I interviewed the mayor for the school magazine. She asked more questions than I did! | Who asked more questions? | the mayor | the student | the teacher
+I love the comics page, and I never read anything else. | Which part does she read? | the comics | the sport | the news
+# 4/school-days | c
+Our science teacher set her sleeve on fire. Best lesson ever! | What happened? | There was an accident. | They had a test. | The teacher was late.
+I studied the wrong chapter, but luckily the test was cancelled. | Why was he lucky? | There was no test. | He knew it all. | The test was easy.
+You've written a lovely story, Ben, but the homework was maths. | What did Ben do wrong? | He did the wrong work. | He wrote badly. | He was late.
+We're not allowed phones in class, but the teacher's rang today! | Whose phone rang? | the teacher's | a pupil's | nobody's
+I like history because of the stories, not the dates. | What does she enjoy about history? | the stories | the dates | the tests
+The new boy ate lunch alone, so we moved to his table. | What did they do? | sat with him | left him alone | gave him food
+# 4/close-to-me | c
+We've been friends since I threw sand at him when we were three. | When did they meet? | as small children | last year | at work
+My neighbour's cat visits us so often that we've bought it a bowl. | Whose cat is it? | the neighbour's | the speaker's | nobody's
+I told Kim a secret, and by lunch the whole school knew. | What did Kim do? | told everyone | kept quiet | ate lunch
+We argue about everything, but I'd be lost without her. | How does he feel about her? | He needs her. | He hates her. | He's lost.
+He didn't say anything. He just sat with me, and that was enough. | How did the friend help? | by being there | by talking | by giving advice
+My brother's annoying, but nobody else is allowed to say that! | How does she feel about her brother? | She protects him. | She hates him. | She's jealous.
+# 5/meet-the-class | c
+I called the new teacher "Mum" in front of everyone. | How did he feel? | embarrassed | proud | relaxed
+There are three Emmas in our class, so we use numbers. I'm Emma Two! | Why do they use numbers? | They share a name. | They like maths. | They're sisters.
+I thought she was unfriendly, but she just hadn't heard me. | What was the truth? | She didn't hear. | She was rude. | She was angry.
+We had to say one true thing and one lie. Nobody believed I'd met the king, and I had! | What was true? | She'd met the king. | She'd lied twice. | She was a queen.
+Dan sits at the back because he's tall, not because he's naughty. | Why does Dan sit at the back? | because of his height | because he's naughty | because he's late
+I know everyone's face now, but don't ask me for names. | What can't he remember? | names | faces | numbers
+# 5/wild-places | c
+We heard the waterfall long before we saw it. | What does this tell us about it? | It was loud. | It was small. | It was dry.
+The map showed a lake, but there was only dry mud. | What had happened to the lake? | It had dried up. | It had frozen. | It had grown.
+Nobody's ever reached the bottom of this cave, and we're not going to try! | What have they decided? | not to go down | to go down | to draw a map
+The path along the cliff's closed because part of it fell into the sea. | Why can't they use the path? | It's dangerous. | It's private. | It's too long.
+We camped in the desert. It was forty degrees by day and freezing at night. | What were the nights like? | very cold | very hot | wet
+There's one tree on the island, and everyone takes a photo of it. | What is special about the tree? | It's the only one. | It's very tall. | It's very old.
+# 5/tickets-please | c
+The two o'clock train is cancelled, but the half past two one will stop here instead. | When is the next train? | at half past two | at two | at three
+I bought a return, and then my friend drove me home. | What did she waste? | half her ticket | her car | her time
+If you sit on the left, you'll see the sea. On the right, it's all factories. | Which is the better side? | the left | the right | neither
+We spent longer at the airport than in the air. | What was short? | the flight | the wait | the holiday
+He ran for the bus, jumped on, and it was the wrong one. | What was his mistake? | He got on the wrong bus. | He missed the bus. | He lost his ticket.
+Passengers with small children may board first. | Who can get on first? | families with young children | old people | everyone
+# 5/where-we-live | c
+It's a lovely flat, but you can hear the neighbours sneeze. | What is wrong with the flat? | thin walls | small rooms | the view
+They've turned the old cinema into flats, and I live where the screen was! | Where does he live? | in a former cinema | near a cinema | above a shop
+Nobody locks their door in our village. Everyone would notice a stranger. | Why don't they lock doors? | They feel safe. | They lost the keys. | They have nothing.
+We've got a garden the size of a towel. | How big is the garden? | tiny | large | average
+The street's so steep that I never need to pedal to school, only home! | What is hard for her? | cycling home | cycling to school | finding school
+They want to build a car park where we play. We've written to the mayor. | Why did they write? | to stop the plan | to ask for a car | to thank the mayor
+# 5/learning-life | c
+I learned more from my mistakes than from my marks. | What helped him learn? | getting things wrong | good marks | teachers
+I put stickers on everything in the kitchen: fridge, spoon, door. All in French! | What is she trying to do? | learn words | tidy up | sell things
+He reads the last page first, so he never enjoys the rest. | What does he do wrong? | He starts at the end. | He reads slowly. | He skips the end.
+She explains things so well that even I passed physics. | What does he think of the teacher? | She's excellent. | She's strict. | She's boring.
+I revised all night and fell asleep in the exam. | What should she have done? | slept more | revised more | woken earlier
+We learn better in pairs, but we also talk more! | What is the disadvantage? | They chat too much. | They learn less. | They argue.
+# 5/what-is-it-made-of | c
+It looks like leather, but it's made from mushrooms! | What is it really made of? | mushrooms | leather | plastic
+Don't put that glass in the dishwasher. It's a hundred years old. | Why shouldn't you? | It might break. | It's clean. | It's plastic.
+The table's wobbling because I used paper instead of wood under one leg. | What is wrong with the table? | It isn't steady. | It's too big. | It's too heavy.
+My scarf is itchy. The label says "pure wool", so that's why. | Why is the scarf uncomfortable? | It's wool. | It's silk. | It's tight.
+He built a boat out of plastic bottles, and it actually floated! | What is surprising? | It worked. | It was wood. | It sank.
+This ring turned my finger green, so it can't be gold. | What does she think now? | It isn't real gold. | It's too small. | It's very old.
+# 5/under-the-stars | c
+We drove for two hours to escape the city lights, and then it was cloudy. | Why was the trip a failure? | They couldn't see stars. | They got lost. | The car broke down.
+Something was eating outside our tent, so we stayed very still. | How did they probably feel? | nervous | hungry | bored
+I made a wish on a shooting star, but it was only a plane! | What did he really see? | a plane | a star | a rocket
+That bright one isn't a star. It's Venus. | What is Venus? | a planet | a star | a satellite
+I forgot the matches, so we ate cold beans and went to bed. | Why were the beans cold? | They had no fire. | They liked them cold. | It was freezing.
+The moon was so bright that we didn't need torches. | What gave them light? | the moon | a fire | torches
+# 5/house-rules | c
+You can stay up late, but you're still getting up at seven. | What must she do? | get up at seven | go to bed early | sleep until noon
+Whoever finishes last does the washing-up, so I eat fast. | Why does he eat fast? | to avoid a job | because he's hungry | because he's late
+The rule is no phones at the table, and Mum breaks it most. | Who uses a phone at the table? | Mum | Dad | the children
+I tidied my room, but Dad opened the wardrobe. | What did Dad find? | a mess | clean clothes | a present
+Ask your mother. If she says yes, ask me too. | What is Dad saying? | Both must agree. | Only Mum decides. | The answer's no.
+Shoes off, coats up, and don't let the dog out! | When would you say this? | when guests arrive | at bedtime | in a shop
+# 5/play-to-win | c
+I came fourth, and there are only three medals. | What did she win? | nothing | bronze | gold
+He's the best player, but he's always arguing with the referee. | What is his problem? | his behaviour | his skill | his health
+We trained in the rain all month, and on the day it was sunny and we lost! | What was the result? | They lost. | They won. | It was cancelled.
+I don't care who wins, as long as it isn't my brother. | Who does she want to lose? | her brother | herself | nobody
+The other team didn't turn up, so we went through to the final. | How did they reach the final? | without playing | by winning | on penalties
+You can't win if you keep looking at the crowd. | What is the advice? | concentrate | smile more | run faster
+# 5/online-world | c
+It said I'd won a car, but I'd never entered a competition. | What was the message? | a trick | good news | an invitation
+My mum added me as a friend, so I've stopped posting. | Why has he stopped? | His mum can see it. | He's bored. | He lost his phone.
+I read the comments under my video. I won't do that again. | What were the comments like? | unkind | helpful | funny
+You've been online for four hours. Your homework hasn't done itself! | What does the speaker mean? | Do your homework. | Stay online. | Send an email.
+I only use one password for everything. Oh dear, is that bad? | What is the problem? | It isn't safe. | It's too long. | It's a secret.
+We've played together for years, but we've never met. He lives in Peru. | How do they play? | online | at school | in Peru
+# 5/city-guide | c
+The best pizza isn't in the square. Follow the locals down that alley. | Where should you eat? | where local people go | in the square | at the hotel
+It's a two-hour queue, or you can book online and walk straight in. | What is the best thing to do? | book online | queue | go home
+You can climb the dome, but not if you're afraid of heights. | Who shouldn't climb it? | people who fear heights | children | tourists
+We followed the map on my phone and ended up in the river, nearly! | What was the problem? | The map was wrong. | The phone was wet. | They fell in.
+On Mondays everything's shut, so that's a good day for the park. | Why go to the park on Monday? | Other places are closed. | It's free. | There's a concert.
+The bus tour's in Italian, but the views are in every language. | What does he mean? | You can still enjoy it. | You must know Italian. | The guide's terrible.
+# 5/big-screen | c
+I've seen it five times, and I still jump at the same moment. | What kind of film is it? | a scary one | a sad one | a romantic one
+The book was better, but then the book didn't have that music. | What did she like in the film? | the music | the story | the actors
+They spent millions on the dragons and nothing on the story. | What was weak? | the plot | the effects | the dragons
+The man in front was so tall that I heard the film but didn't see it. | What was the problem? | He couldn't see. | He couldn't hear. | He was late.
+I cried, my sister cried, and even the man selling popcorn cried! | What was the film like? | very sad | very long | very funny
+We left halfway through, and I don't feel I missed anything. | What did they think of it? | It was poor. | It was great. | It was short.
+# 5/fresh-air | c
+We set up the tent in the dark and woke up in someone's garden. | What was their mistake? | the place | the time | the tent
+It was only a cow, but you try sleeping next to one! | What disturbed them? | an animal | the rain | people
+I packed for the sun, and the sun packed and left. | What was the weather like? | bad | hot | perfect
+The walk's easy, they said. That was three hours and one mountain ago. | What does he think of the walk? | It's hard. | It's short. | It's easy.
+I didn't catch a single fish, and it was still the best day of my summer. | How was the fishing trip? | enjoyable | dull | successful
+Leave nothing but footprints. | What are visitors asked to do? | take their rubbish home | walk slowly | stay on the path
+# 5/spend-or-save | c
+It was half price, so I bought two. Now I've spent the same! | How much did she save? | nothing | half | a lot
+My brother saves everything, and I borrow it from him. | What does the speaker do? | borrows money | saves money | lends money
+I sold my old games and bought them back a year later for more. | What did he do? | lost money | made money | saved money
+The shoes were cheap, and they lasted a week. | What was wrong with the shoes? | They were poor quality. | They were expensive. | They were small.
+Mum pays me to wash the car, and Dad pays me to stop singing! | How does she earn money? | in two ways | by singing | by driving
+I've got enough for the ticket or the popcorn, but not both. | What must he do? | choose one | buy both | go home
+# 5/weekend-plans | c
+I was going to tidy my room, but then the sun came out. | What did she probably do? | went outside | cleaned her room | slept
+Shall we go bowling? We went last week, and you cried when you lost! | Who lost last week? | the person asking | the other speaker | nobody
+Saturday's no good, and I'm away on Sunday. How about Friday night? | When is the speaker free? | on Friday | on Saturday | on Sunday
+Bring a swimsuit and a jumper. You know what our summers are like. | What does this tell us about the weather? | It changes a lot. | It's always hot. | It's always cold.
+I've planned nothing at all, and I can't wait. | How does he feel? | happy to relax | worried | bored
+The picnic's still on. We'll just have it in the kitchen! | What has probably happened? | It's raining. | The food's gone. | Nobody came.
+# 5/say-it-another-way | c
+When the English say "not bad", they often mean "very good". | What can "not bad" mean? | very good | terrible | cheap
+He told me to break a leg, and I was quite upset until Mum explained. | What had the speaker misunderstood? | an expression | a sign | a joke about dogs
+I asked for soap in the restaurant instead of soup. | What did she want? | soup | soap | a sink
+My phone changed "I'm hungry" to "I'm Hungary". | What made the mistake? | the phone | the friend | the teacher
+There's no word for it in English, so we just point and smile. | What do they do? | use their hands | learn a word | stay silent
+I said it slowly, I said it loudly, and then I drew it. That worked! | How did he finally explain it? | with a drawing | by shouting | by writing
+# 5/fit-and-well | c
+I joined the gym in January. I think it was a Tuesday. | How often has he been? | hardly ever | every day | every Tuesday
+The stairs are free, and they're always open. | What is the advice? | climb the stairs | pay for a gym | use the lift
+I gave up sugar for a week, and nobody wanted to be near me! | How was she that week? | bad-tempered | cheerful | sleepy
+My watch tells me to stand up. I'm driving! | Why can't he obey the watch? | He's in a car. | He's tired. | It's broken.
+Sleep is the best medicine, and it doesn't taste horrible. | What does she recommend? | rest | tablets | exercise
+He runs marathons at seventy, and I get tired tying my shoes. | How fit is the speaker? | not very fit | very fit | fitter than him
+# 5/page-turner | c
+I missed my stop twice this week because of that book. | What does this show? | It's exciting. | It's heavy. | It's boring.
+The killer was the doctor. Oh, sorry, were you still reading it? | What has the speaker done? | spoiled the ending | lost the book | called a doctor
+I buy books faster than I read them. | What does he probably have? | many unread books | no books | a slow bookshop
+It's a children's story, but every adult should read it. | Who is it good for? | everyone | only children | only adults
+I lent her my favourite novel, and it came back with soup on it. | What had happened? | She'd spilled food. | She'd lost it. | She'd written in it.
+The author's never been to Africa, and you can tell. | What is wrong with the book? | It isn't realistic. | It's too long. | It's too sad.
+# 5/recipe-time | c
+The secret ingredient is coffee, but don't tell the children. | What mustn't they know? | what's in it | who made it | when it's ready
+It's supposed to rise. Mine's a biscuit now. | What went wrong with the cake? | It stayed flat. | It burnt. | It was raw.
+Add chilli slowly. You can put more in, but you can't take it out. | Why should you be careful? | It could be too hot. | It's expensive. | It burns easily.
+Grandma never measures anything, and it's perfect every time. | How does she cook? | without measuring | from a book | with a scale
+We followed the recipe for four, but there were eight of us. | What was the problem? | too little food | too much food | no recipe
+Keep stirring! If you stop, you'll have scrambled eggs instead of sauce. | What should you do? | stir all the time | stop now | add eggs
+# 5/new-chapter | c
+The first day I ate lunch in the toilets. Now I need a bigger table! | What has changed? | He has many friends. | He eats more. | He's moved school.
+We've left the old house, but my height's still marked on the kitchen door. | What is on the door? | her measurements | her name | a photo
+My new street has the same name as my old one. The postman's confused! | Why is the postman confused? | The names are the same. | He's new. | There's no number.
+I thought I'd miss the sea, but it turns out I miss my gran's kitchen. | What does she miss most? | her gran's kitchen | the sea | her school
+He changed jobs, cities and hairstyles in one week. | What happened to him? | Many things changed. | He got ill. | He lost his job.
+It's not worse here, and it's not better. It's just not home yet. | How does she feel? | She needs more time. | She loves it. | She hates it.
+# 6/smart-shopper | c
+The reviews were all five stars, and all written on the same day. | What does the speaker suspect? | The reviews are fake. | The product's great. | It's a holiday.
+I spent an hour saving three pounds, and then I paid four for parking. | How did it turn out? | He lost money. | He saved money. | He broke even.
+You can return it, but you'll have to pay the postage, and it weighs twenty kilos. | Why might she keep it? | Returning it costs a lot. | She likes it. | It's too late.
+The assistant said it suited me. She'd said the same to the man before me. | How does he feel about the comment? | doubtful | flattered | grateful
+We never go in for the cheap milk and come out with only milk. | What do they always do? | buy extra things | forget the milk | steal milk
+It's been "closing down" for six years. | What does she think of the shop? | It isn't honest. | It's unlucky. | It's modern.
+# 6/what-are-you-like | c
+She'll say she's fine. Count how many times she says it. | What does the speaker mean? | She isn't fine. | She's good at maths. | She's fine.
+He apologised before I'd even noticed anything was wrong. | What kind of person is he? | thoughtful | careless | proud
+I'm not bossy. I just know what everyone should be doing! | What is she really like? | bossy | shy | lazy
+My sister plans her holidays by the hour. I plan mine at the airport. | How are they different? | One is organised. | One hates travel. | One is richer.
+He tells everyone he hates attention, usually on stage. | What is funny about him? | He loves attention. | He's quiet. | He can't act.
+Ask Ravi. He'll tell you the truth, and then you'll wish you hadn't asked. | What is Ravi like? | very direct | dishonest | shy
+# 6/push-your-limits | c
+The hardest part wasn't the climb. It was opening the front door that morning. | What was most difficult? | starting | the climb | coming home
+I was last by an hour, and they'd kept the finish line open for me. | How did she probably feel? | touched | angry | bored
+Everyone claps for the winner. I'd like to thank whoever carried my bag. | Who does he want to thank? | a helper | the winner | the crowd
+I've failed that jump thirty times, so I know thirty ways not to do it. | What is her attitude? | positive | hopeless | jealous
+They told him he'd never walk again. He sent them a postcard from the top. | What did he prove? | They were wrong. | They were right. | He was lost.
+My legs said stop, my head said stop, and my mum shouted "Keep going!" | Who encouraged her? | her mother | her coach | herself
+# 6/storm-watch | c
+The forecast said light wind. My shed is in the next field. | What does the speaker mean? | The forecast was wrong. | He moved the shed. | It was calm.
+We lost the power, so for once we actually talked to each other. | What was the good side? | They spent time together. | It was warm. | They slept.
+The dog knew an hour before the sirens. | What did the dog do? | sensed the storm | caused the alarm | ran away
+They told us to leave everything, so I took the cat and the photos. | What did she think was important? | her pet and memories | her money | her clothes
+People keep saying it's a once-in-a-century flood. It's my third. | What is he suggesting? | Floods are more common. | He's very old. | Floods are rare.
+The water stopped one step below our door. | How lucky were they? | very lucky | unlucky | not at all
+# 6/hands-on | c
+Glue it, hold it for ten minutes, and don't scratch your nose. I scratched my nose. | What went wrong? | She moved too soon. | The glue was old. | She fell asleep.
+It was meant to be a vase, but everyone says "nice ashtray". | How did his pottery turn out? | not as planned | perfect | broken
+I could buy one for a fiver, but then I wouldn't have made it. | Why does she make things? | for the satisfaction | to save money | to sell them
+Measure twice, cut once. I did it the other way round. | What was his mistake? | not checking first | cutting too slowly | buying the wrong wood
+My grandfather's hands shake, except when he's carving. | What helps his hands stay still? | carving | medicine | rest
+There were four screws left over, so I'm not sitting on it! | What is she worried about? | It might not be safe. | It's too small. | It looks ugly.
+# 6/healthy-habits | c
+I feel ten years younger since I stopped reading about my health. | What made him feel better? | worrying less | a new diet | more tests
+The apple a day is fine, but not the kind in a pie. | What is the speaker's point? | Pies aren't healthy. | Apples are bad. | Eat more pies.
+She does yoga for calm, and shouts at anyone who interrupts it. | What is funny about this? | She isn't calm. | She's very calm. | She hates yoga.
+I've got a standing desk now. It's a great place to put my coat. | How does he use it? | as a coat stand | to work | to exercise
+You wouldn't put dirty oil in a car, so why do that to yourself? | What is she talking about? | eating badly | driving | washing
+The doctor asked how often I exercise. I said, "Define exercise." | How active is the speaker? | not very | extremely | quite
+# 6/sound-track | c
+They can't sing, but forty thousand people don't seem to mind. | What do we learn about the group? | They're popular. | They're talented. | They're unknown.
+I wrote that song in ten minutes, and I've spent ten years singing it. | How was the song written? | quickly | slowly | with help
+We had seats behind a pillar. It was a lovely pillar. | What was the view like? | terrible | perfect | expensive
+My neighbour's learning the bagpipes, so I'm learning to love walking. | Why does she go for walks? | to avoid the noise | to get fit | to buy pipes
+He didn't play many notes, but he played the right ones. | What does the speaker think of him? | He's skilful. | He's lazy. | He's a beginner.
+It's just noise to my dad, which is exactly what his dad said about his. | What is the point? | Tastes change with age. | Dad's deaf. | Noise is bad.
+# 6/built-to-last | c
+It took them two hundred years to finish it, and we can't fix the lift. | What is the speaker complaining about? | the lift | the history | the height
+The architect never lived in his own building. Now I understand why. | What does she think of the building? | It isn't nice to live in. | It's beautiful. | It's too new.
+They wanted to pull it down until a film was made there. | What saved the building? | a film | a law | money
+It was built to impress enemies, and now it impresses tourists. | What has changed? | who it's for | its size | its height
+You can still see the builder's thumbprint in one of the bricks. | What is left from the past? | a human mark | a name | a tool
+From outside it's ugly, but from inside you can't see the outside. | What is his joke about? | The best place is inside. | It has no windows. | It's too dark.
+# 6/future-tech | c
+The car drives itself, but it still can't find my keys. | What does the speaker still need help with? | finding her keys | driving | parking
+My fridge ordered milk, and I'm allergic. | What was wrong with the order? | He can't have milk. | It was late. | It was too much.
+In fifty years, they'll laugh at our phones, as we laugh at fax machines. | What will happen to our phones? | They'll seem old. | They'll cost more. | They'll be banned.
+I asked the robot if it would take my job. It said it had already applied. | What does the joke suggest? | Robots may replace us. | Robots are lazy. | Jobs are easy.
+We were promised flying cars, and we got pictures of cats. | How does he feel? | let down | excited | frightened
+It can beat anyone at chess, but it doesn't know it's playing. | What can't the computer do? | understand | win | move
+# 6/save-them | c
+There are more of them in photos than there are in the wild. | What does this tell us? | They're very rare. | They're beautiful. | They're tame.
+We counted three nests last year. This year it took two days to count them all. | What has happened? | Numbers have grown. | Numbers have fallen. | Nothing's changed.
+Everyone wants to save the panda. Nobody makes posters of the beetle. | What is the speaker's point? | Some animals are ignored. | Beetles are safe. | Pandas are ugly.
+He used to hunt them. Now he sits up all night to guard them. | How has he changed? | He protects them now. | He hunts more. | He's retired.
+If you buy the necklace, you've paid for the next tusk. | What is she asking people to do? | not buy ivory | buy jewellery | visit Africa
+We let her go, and she looked back once. Then she was a seal again. | What had they done? | set a seal free | lost a dog | caught a seal
+# 6/study-matters | c
+I handed it in at 11.59, and the deadline was midnight. | How close was it? | very close | a day early | too late
+The library's silent, warm and full of students. Fast asleep! | What are the students doing? | sleeping | studying | talking
+My essay was about time management. It was late. | What is ironic? | the topic and the lateness | the length | the mark
+He gives everyone low marks and the best advice. | What do students gain from him? | useful comments | easy marks | nothing
+I chose the course for my parents, and I'm leaving it for me. | What has she decided? | to quit | to continue | to teach
+I understood every word and none of the sentences. | How was the lecture? | hard to follow | clear | too short
+# 6/far-from-home | c
+I learned to say "I'm lost" in six languages. It's the only phrase I need! | What often happens to her? | She gets lost. | She gets ill. | She makes friends.
+The place on the postcard exists, but so does the motorway behind the camera. | What does the postcard hide? | something ugly | the price | the beach
+I travelled eight thousand kilometres to meet someone from my own street. | What was the coincidence? | meeting a neighbour | losing a map | finding a job
+My suitcase had a wonderful time in Oslo. I was in Lisbon. | What happened to the suitcase? | It went elsewhere. | It broke. | It was stolen.
+They had nothing, and they gave us half. | What were the people like? | generous | wealthy | rude
+After three months away, I was homesick, and after three days at home, I was bored. | What does he seem to like? | travelling | staying home | working
+# 6/share-and-like | c
+She posts a photo of every meal, and by then it's cold. | What is the result? | She eats cold food. | She eats less. | She cooks more.
+I counted my friends online. Then I counted who'd help me move house. | What did she realise? | Few are real friends. | She has none online. | She needs a van.
+It was private until I showed one person. | What is the lesson? | Nothing stays secret. | Use a better camera. | Trust everyone.
+He typed an angry reply, made some tea, and deleted it. | What did the tea do? | gave him time to calm down | made him angrier | broke his keyboard
+My daughter's teaching me hashtags, and I'm teaching her to read a map. | What are they doing? | learning from each other | arguing | travelling
+Half the internet agreed with me. The other half found my address. | What is the danger? | losing privacy | losing friends | being bored
+# 6/master-chef | c
+A critic's coming tonight, so naturally the oven's broken. | How is the speaker feeling? | stressed | calm | bored
+The portions are tiny, and so is the writing on the bill. The number isn't! | What does he think of the price? | It's high. | It's fair. | It's low.
+If it's burnt, call it smoky. | What is the advice? | hide a mistake | cook longer | throw it away
+I've cooked for presidents, but my kids still want fish fingers. | What do his children prefer? | simple food | fine dining | smoked fish
+She tasted it, closed her eyes, and said nothing. That was my five-star review. | What did she think of the food? | She loved it. | She hated it. | She felt ill.
+You can follow my recipe exactly, and it still won't taste like mine. | What does the cook believe? | Skill matters too. | The recipe's wrong. | Taste is simple.
+# 6/green-or-grey | c
+I moved here for the silence, and then I met the cockerel. | What disturbs her? | a noisy bird | traffic | neighbours
+In the city, nobody knows my name. Some days that's the best thing about it. | What does he like about the city? | being unknown | the shops | his friends
+They planted a tree for every parking space they removed. | What did the town do? | became greener | built car parks | cut trees
+The view cost us an hour's drive to work each way. | What did they accept? | a long journey | a high rent | a small house
+There's one bus a day, and it's driven by my uncle, so I can't misbehave! | Why does she behave well? | The driver's family. | The bus is slow. | She's alone.
+We've got foxes in the bins and pigeons on the balcony. Who needs the countryside? | What is his point? | Cities have wildlife. | Foxes are dangerous. | He wants to move.
+# 6/behind-the-scenes | c
+The kiss took thirty takes, and we'd both eaten garlic. | What was unpleasant? | their breath | the weather | the script
+That's not rain. That's a man with a hose on a ladder. | How was the rain made? | artificially | by computer | naturally
+I said one line, and they cut it. My mum still bought the poster. | What happened to the speaker's part? | It was removed. | It was a success. | It got longer.
+The horse was more professional than the star. | What does the speaker think of the star? | He behaved badly. | He rode well. | He was kind.
+We filmed the ending first, when nobody had met yet. | What was unusual? | the order | the place | the length
+You see two seconds. I see a week of sewing. | What is the speaker's job? | making costumes | acting | editing
+# 6/get-the-message | c
+I wrote "Fine." He read it as "FINE!" We didn't speak for a week. | What caused the problem? | the tone of a message | a wrong number | bad spelling
+She listens so well that I forget she hasn't said a thing. | What is she good at? | listening | talking | forgetting
+We had one phone in the hall, and the whole family could hear you. | What was the problem then? | no privacy | no signal | high costs
+The meeting could have been an email, and the email could have been nothing. | What does he think of the meeting? | It was unnecessary. | It was useful. | It was short.
+I waved back for ages before I saw he was cleaning the window. | What did she misunderstand? | a movement | a word | a letter
+My gran ends every text with "Love, Gran", as if I couldn't guess. | How does the speaker feel? | amused | annoyed | confused
+# 6/in-the-spotlight | c
+They want a photo with me, but they never ask how I am. | What bothers the speaker? | People don't care about her. | She looks bad. | She has no fans.
+I was famous for a week in 2009, and I'm still telling people. | How does he feel about it? | proud | ashamed | afraid
+The hat and glasses are so nobody notices me. Everybody notices the hat! | Why doesn't the disguise work? | It attracts attention. | It's too small. | It's not hers.
+Her smile's on every bus, and I haven't seen it at home for months. | What is suggested about the star? | She's unhappy. | She's a driver. | She's funny.
+He signs autographs for hours because he once waited in the cold for one. | Why is he kind to fans? | He remembers being one. | He's paid. | He's bored.
+Overnight success took me fifteen years. | What is the speaker's point? | Success takes work. | It was easy. | She's still waiting.
+# 6/first-job | c
+They said the office was like a family, and then everyone argued about the biscuits. | What is the joke? | Families argue too. | There's no food. | He hates biscuits.
+I smiled for eight hours, and my face hurt more than my feet. | What kind of job was it? | serving customers | digging | writing code
+The customer's always right, except the one who wanted a pizza in a shoe shop. | Where does she work? | in a shoe shop | in a pizzeria | in an office
+On Friday I asked what the button did. On Monday they had a new rule. | What probably happened? | He pressed it. | He was promoted. | He fixed it.
+I trained my replacement, and he's now my boss. | What is surprising? | the change of roles | the pay | the training
+I thought I'd be saving lives. Mostly, I'm saving parking spaces. | How does the job compare with her hopes? | It's less exciting. | It's harder. | It's the same.
+# 6/next-steps | c
+Everyone asks what I want to be. Nobody asks what I like doing. | What would he prefer to talk about? | his interests | his grades | money
+I've got a plan A, a plan B, and a very nice tent. | What is the tent for? | if the plans fail | camping club | a festival
+She left school with no exams, and last week they named a room after her. | What does this show? | She became successful. | She's a cleaner. | She went back.
+My grandad retired on Friday and started a degree on Monday. | What is he doing now? | studying | resting | working
+It isn't the wrong path if you've met nice people on it. | What is the speaker's view? | No time is wasted. | Follow others. | Never change.
+I turned down a sure thing for a maybe, and I've never slept better. | How does she feel about her choice? | at peace | regretful | terrified
