@@ -12,29 +12,36 @@ T Olivia and her friends go shopping
 | Olivia and her friends often wait for a [[special offer]] so they can buy two games for the price of one.
 | They also buy [[second-hand]] items because they are cheaper than new products.
 | After shopping, Olivia likes eating [[healthy]] organic food for lunch.
-== 1-2.2 Complete the paragraph · My new headphones
-# Đọc cả bài rồi chọn câu đúng cho từng chỗ trống, để đoạn văn liền mạch.
-T My new headphones
-| You won't believe what I bought last week! {1} I chose them because I love listening to music and studying with good sound. {2} They were quite expensive, but {3}. My friends really like them. {4} One good thing about them is that they are very comfortable. I'm very happy with them, and {5}. {6}
-1 => *I bought a pair of wireless headphones, and I think they are amazing. / They said they look modern. / I would definitely recommend them.
-2 => *I bought them from an electronics shop in the city centre. / My friends really like the shop assistant. / I use them every day at school and at home.
-3 => *I got a small discount, so it was a good deal / they were too heavy to wear / I would never buy them
-4 => *They said they look modern and the sound quality is excellent. / They were quite cheap. / I bought them from a supermarket.
-5 => *I use them every day / I took them back to the shop / I have lost them
-6 => *I would definitely recommend them. / You won't believe what I bought. / They were quite expensive.
+== 1-2.2 Rearrange the sentences · My new headphones
+K
+R Rearrange the sentences to make a complete paragraph. Put the sentences in the correct order.
+!
+_ [[You won't believe what I bought last week!]]
+_ [[I bought a pair of wireless headphones, and I think they are amazing.]]
+_ [[I chose them because I love listening to music and studying with good sound.]]
+_ [[I bought them from an electronics shop in the city centre.]]
+_ [[They were quite expensive, but I got a small discount, so it was a good deal.]]
+_ [[My friends really like them.]]
+_ [[They said they look modern and the sound quality is excellent.]]
+_ [[One good thing about them is that they are very comfortable.]]
+_ [[I'm very happy with them, and I use them every day.]]
+_ [[I would definitely recommend them.]]
 == 3.1 Reading Part 1
+K
+R Choose the correct answer that goes with this text.
 N RECYCLING CENTRE USERS\nGlass, plastic and metal items must be cleaned before you bring them to the recycling centre. Please place them in the correct recycling bin – the recycling centre staff are there to help.
-? Choose the correct answer that goes with this text. => Recycling centre staff will clean items for recycling / *Certain items need to be washed before they are recycled / All items can be placed in the same recycling bin
+? Choose the correct answer that goes with this text. => Recycling center staff will clean items for recycling / *Certain items need to be washed before they are recycled / All items can be placed in the same recycling bin / Only glass items can be recycled at this centre
 N Dear Mum\nWe're staying in the mountains longer than we intended because of storms on the coast. We'll go to the coast before returning home if the weather improves.\nRuth
-? Choose the correct answer that goes with this text. => Ruth has kept to her plan despite the change in the weather / *Ruth may not visit the coast if the bad weather continues / Ruth intends to leave the mountains early to visit the coast
+? Choose the correct answer that goes with this text. => Ruth has kept to her plan despite the change in the weather / *Ruth may not visit the coast if the bad weather continues / Ruth intends to leave the mountains early to visit the coast / Ruth has changed her mind about the trip
 N WELCOME TO TERMINAL 1\nThis terminal is for flights within the US only. For destinations in Europe, please follow the yellow signs for Terminal 2.
-? Choose the correct answer that goes with this text. => *Passengers flying to European airports must go to a different location / You can fly all over the world from Terminal 1 / Anyone wanting to fly to America should look for the signs
+? Choose the correct answer that goes with this text. => *Passengers flying to European airports must go to a different location / You can fly all over the world from Terminal 1 / Anyone waiting to fly to America should look for the signs / Terminal 2 is for both European and US flights
 N Do not lean out of the train window or open the door while the train is moving.
-? Choose the correct answer that goes with this text. => Passengers are informed that they are not allowed to open train windows / Train windows are to open only when the train has entered a station / *Passengers are prohibited from putting their heads out of the window when the train has left the station
+? Choose the correct answer that goes with this text. => Passengers are informed that they are not allowed to open train windows / Train windows are to open only when the train has entered a station / *Passengers are prohibited from putting their heads out of the window when the train has left the station / The train doors must be kept closed while the train is moving
 N FINAL-YEAR STUDENTS\nEx-students from our course are coming here next week to talk to you about how to do well in your first job. Space for a maximum of thirty students, so sign up now.
-? Choose the correct answer that goes with this text. => Students of any year group are able to come to the careers talk / Students should go to the talk if they need help applying for a job / *Students must register quickly because places at the event are limited
+? Choose the correct answer that goes with this text. => Students of any year group are able to come to the careers talk / Students should go to the talk if they need help applying for a job / *Students must register quickly because places at the event are limited / First-year students cannot attend the event
 == 3.2 Reading Part 2 · Beaches
-# Mỗi nhóm người muốn tìm một bãi biển cho cuối tuần. Chọn bãi biển phù hợp nhất.
+K
+R The people below all want to find a beach to go to at the weekend. Decide which beach would be the most suitable for each person.
 T Beaches
 | <b>A. Holly Bay</b> · The café here serves delicious meals and sandwiches! The water's calm in the bay, perfect for people wanting to swim across it - around 2 kms! However, is very deep, so it is only suitable for strong swimmers. There are often sand artists, here and horses for hire to take you along the beach.
 | <b>B. Franscombe</b> · This beach is popular with families with young children and people who aren't strong swimmers, as the water is warm and not deep. Bring your own food to the picnic area, or try the great snacks at the café. However, the nearest car park is quite a walk away.
@@ -68,56 +75,89 @@ _ Ben is sometimes [[unreliable]] and forgets important things. (reliable)
 _ I was [[unlucky]] because I lost my wallet on holiday. (lucky)
 _ It was [[unkind]] of him to laugh at his friend. (kind)
 == 6.1 Listening Part 1
+K
+R Listen to the audio and choose the correct answer (A, B or C).
+AA goc-p1-1.mp3
 ? What is the woman looking for? => a bag / a purse on its own / *a coat with a belt and two pockets
 @@ Man: Good morning, madam. Can I help you?
 @@ Woman: Oh yes, my daughter left her coat on the bus yesterday. It's dark blue with a wide belt and a large collar, and it's got two big pockets on the front. She left her purse in one of them, unfortunately.
 @@ Man: I'll see if we've got a coat like that. Just a minute.
+AA goc-p1-2.mp3
 ? Which band did the boy watch last night? => *a band with one singer, a guitarist and a drummer / a band with two singers / a band with no drummer
 @@ Boy: I saw that band Firestone on television last night. They're your favourite, aren't they?
 @@ Girl: They used to be, but they're not the same now they've only got one singer. It was really special when they had two and they sang together.
 @@ Boy: But they're still really good. The guitarist and the drummer are both still there, and they're brilliant. I really enjoyed watching them.
+AA goc-p1-3.mp3
 ? What did the boy leave in the girl's house? => his mobile phone / his new CD / *his wallet
 @@ Girl: I'm sorry I'm not here at the moment. Please leave a message after the tone.
 @@ Boy: Oh, hi Sarah. It's Jamie. When you get home, could you have a look and see if I left my wallet in your house? I put it down when I was showing you that new CD I'd bought. Oh, and by the way, I've got your mobile. You asked me to look after it when we were in town, remember? Then I forgot to give it back to you. Ring me back as soon as you can.
+AA goc-p1-4.mp3
 ? What will the boy get from the shop? => *a lettuce and some mushrooms / some cheese and eggs / some tomatoes and a lettuce
 @@ Boy: 562900.
 @@ Mother: Oh, Sam, I'm going to be late home. Could you go to the shop and get something please? I think we'll have an omelet and some salad tonight. We've got eggs and tomatoes, but could you go and buy a lettuce?
 @@ Boy: OK. Shall I get some cheese? I like cheese omelet.
 @@ Mother: We've got lots in the fridge. But buy some mushrooms to go with it.
+AA goc-p1-5.mp3
 ? Which sport is unavailable today? => gymnastics / volleyball / *tennis
 @@ Man: Welcome to the activity center. You have a choice of sports today - indoor or outdoor. There's gymnastics in the hall, and there's an instructor for those of you who haven't done it before. You won't be able to play tennis today - the courts are too wet after all the rain we've had, but we are going to organize a game of volleyball outside today instead.
+AA goc-p1-6.mp3
 ? What is the girl wearing? => a short-sleeved T-shirt and a skirt / *a long-sleeved top and jeans / a long dress
 @@ Girl: Look what I got in the sales today. What do you think? It suits me, doesn't it?
 @@ Boy: It's a nice colour and it goes with your jeans. But aren't the sleeves a bit long?
 @@ Girl: I like them like this. It was very cheap anyway.
+AA goc-p1-7.mp3
 ? What present has the boy bought Alison? => a book / some earrings / *a CD
 @@ Boy: It's Alison's birthday next week. Are you going to get her a present? A book or something?
 @@ Girl: I don't really know what kind of books she likes. And anyhow, she might think a book's a bit boring. What about earrings? Do you think she'd like those?
 @@ Boy: Well. I've got her a CD but I'm sure she'd be really pleased to get some new earrings.
-== 6.2 Vocabulary · Listening Part 2
-D< 6.3: traffic, alarm clock, history essay, hand in, lift, magazine, unread, fit, suggested, picnic, forecast, opera, charge, Orchestra, rock group, perfume, chocolates, grandmother, supper
+== 6.2 Dictation · Listening Part 2
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+! disappointed, performance, book online
+AA goc-d1.mp3
+_ <b>Woman:</b> You're late, Kevin. Was the [[traffic]] bad?<br><b>Boy:</b> No worse than usual, miss. I set my [[alarm clock]] for 7.30 which gives me enough time to have some breakfast and get to school. But this morning, I couldn't find my [[history essay]] which I've got to [[hand in]] today.
+AA goc-d2.mp3
+_ <b>Man:</b> Can I borrow your Computer World [[magazine]]?<br><b>Woman:</b> Yes, you can keep it. I've finished with it. It's the one magazine I read as soon as it comes on Tuesdays. I get Fashion Today as well, but I read it if and when I have the time, which means I often throw it away [[unread]]!<br><b>Woman:</b> Thank you, but I think I'll start buying it myself. I must get [[fit]] for the summer!
+AA goc-d3.mp3
+_ <b>Woman:</b> As it's your birthday, you can choose where we eat tonight. Your dad did [[suggest]] the burger place in town.<br><b>Boy:</b> To be honest, I'm happy to stay in, have a pizza, and watch a film together. Or we could go for a [[picnic]] by the river...<br><b>Woman:</b> I don't think the [[forecast]]'s good for this evening.
+AA goc-d4.mp3
+_ <b>Man:</b> Book now for the series of spring [[concerts]] at the Lloyd Theatre. Our varied program will start with an [[opera]] evening on the 17th. As usual, there's no [[charge]] for this first event but tickets are limited.<br>On the 18th there's a concert by the Youth [[orchestra]] and on the 20th an evening with The Dolphins, the [[rock group]] from Liverpool.
+AA goc-d5.mp3
+_ <b>Girl:</b> I really don't know what to give Mrs Allemano when I go and stay with her in New York. Do you think she'd like some [[perfume]]?<br><b>Man:</b> Well, you don't know her very well, do you, so I'd choose something like a scarf, or just a box of [[chocolates]].
+AA goc-d6.mp3
+_ <b>Woman:</b> Does your house seem empty now your sister's left home, Joe?<br><b>Man:</b> Not really. My [[grandmother]]'s moved into her room, and she doesn't go out much. It's really nice having her there because my father never comes home until late, and if my mother's out for the evening, grandma cooks [[supper]] for me.
+AA goc-d7.mp3
+_ <b>Boy:</b> Anyway, I had to walk back home and my mum gave me a [[lift]] here.
 == 6.3 Listening Part 2
-? Why was the boy late for school? => He woke up late / He had to come back home to find his history essay / *He missed the bus
+K
+R Listen carefully and choose the best answer.
+AA goc-p2-1.mp3
+? You will hear a teacher talking to her student.<br>Why was the boy late for school? => He woke up late / He had to come back home to find his history essay / *He missed the bus
 @@ Woman: You're late, Kevin. Was the traffic bad?
 @@ Boy: No worse than usual, miss. I set my alarm clock for 7.30 which gives me enough time to have some breakfast and get to school. But this morning, I couldn't find my history essay which I've got to hand in today. It took 10 minutes to remember where I'd left it, then I had to run the bus, but it left just before I got there. Anyway, I had to walk back home and my mum gave me a lift here.
-? Which magazine does the woman read regularly? => Fashion Today / *Computer World / Health and Fitness
+AA goc-p2-2.mp3
+? You will hear a man talking to a woman.<br>Which magazine does the woman read regularly? => Fashion Today / *Computer World / Health and Fitness
 @@ Man: Can I borrow your Computer World magazine?
 @@ Woman: Yes, you can keep it. I've finished with it. It's the one magazine I read as soon as it comes on Tuesdays. I get Fashion Today as well, but I read it if and when I have the time, which means I often throw it away unread! You buy Health and Fitness, don't you? Is it any good?
 @@ Man: It's excellent. You can have it after I've finished it.
 @@ Woman: Thank you, but I think I'll start buying it myself. I must get fit for the summer!
-? Where is the boy's family going to eat? => *at home / at a burger restaurant / by the river
+AA goc-p2-3.mp3
+? You will hear a conversation between a mom and her son.<br>Where is the boy's family going to eat? => *at home / at a burger restaurant / by the river
 @@ Woman: As it's your birthday, you can choose where we eat tonight. Your dad suggested the burger place in town.
 @@ Boy: I love it there and the food's great. I went with Tom's family for his birthday last weekend, though. To be honest, I'm happy to stay in, have a pizza, and watch a film together. Or we could go for a picnic by the river...
 @@ Woman: I don't think the forecast's good for this evening.
 @@ Boy: There's no point going if it's going to rain.
 @@ Woman: I'll get a couple of pizzas then.
-? Which music event is free? => *Opera concert / Orchestra concert / Rock concert
+AA goc-p2-4.mp3
+? You will hear a man talking about spring concerts.<br>Which music event is free? => *Opera concert / Orchestra concert / Rock concert
 @@ Man: Book now for the series of spring concerts at the Lloyd Theatre. Our varied program will start with an opera evening on the 17th. As usual, there's no charge for this first event but tickets are limited, so you must book now if you don't want to be disappointed. On the 18th there's a concert by the Youth Orchestra and on the 20th an evening with The Dolphins, the rock group from Liverpool. Ticket prices for both performances are £25 and you can book by telephone or online.
-? Which present will the girl take? => some perfume / *a scarf / a box of chocolate
+AA goc-p2-5.mp3
+? You will hear a conversation between a girl and a man.<br>Which present will the girl take? => some perfume / *a scarf / a box of chocolate
 @@ Girl: I really don't know what to give Mrs Allemano when I go and stay with her in New York. Do you think she'd like some perfume?
 @@ Man: Well, you don't know her very well, do you, so I'd choose something like a scarf, or just a box of chocolates.
 @@ Girl: Umm ... I like your first idea best - it'll be much easier to carry.
-? Who does the man live with now? => He lives alone / He lives with her parents / *He lives with his grandma and his parents
+AA goc-p2-6.mp3
+? You will hear a conversation between a woman and a man.<br>Who does the man live with now? => He lives alone / He lives with her parents / *He lives with his grandma and his parents
 @@ Woman: Does your house seem empty now your sister's left home, Joe?
 @@ Man: Not really. My grandmother's moved into her room, and she doesn't go out much. It's really nice having her there because my father never comes home until late, and if my mother's out for the evening, grandma cooks supper for me.
 == 7-8.1 Fill in the blanks · Ntando Mahlangu
@@ -148,9 +188,12 @@ _ I [[think]] (think) this café has great coffee.
 _ Listen! Someone [[is singing|'s singing]] (sing) outside.
 _ My friends and I [[are going]] (go) to the beach tomorrow afternoon.
 == 9.1 Reading Part 5 · James and Sophie
-T A new town
-| My name is James and I moved to this town three months ago. At first I only knew a few {1} here, like my aunts, uncles and cousins. When I started school, my cousin Sophie was very {2} to me and I was happy. Then, for no {3}, she stopped talking to me. It wasn't easy, but after some time I made new friends and began to feel more {4} at school.
-| Now Sophie has {5} me to her birthday party. I don't really want to go, but my parents say it would be {6} to say no. I don't want to cause a family {7}.
+K
+R Choose the correct answer A, B, C or D.
+| James and his family moved to a new town three months ago. At first, he didn't know many people there except a few {1} like his aunts and uncles. When he started school, his cousin Sophie was very {2} and talked to him every day. James felt happy because he finally had a friend in a strange place.
+| However, after the first week, Sophie suddenly stopped talking to him for no clear {3}. James felt hurt and lonely for several weeks. Luckily, he later made some new friends and slowly became more {4} in his new school.
+| Now Sophie has {5} him to her birthday disco party next week. James is not sure if he wants to go because he still remembers how badly she behaved towards him. His brother thinks Sophie only invited him because her parents told her to do so. However, James's parents say it would be {6} not to accept the invitation.
+| Some of James's new friends are going to the party too, so he is thinking carefully about what to do. He wants Sophie to understand that her behaviour was unkind without causing a family {7}.
 | Moving to a new place can sometimes be difficult for teenagers because they may feel lonely or nervous in a new environment. It is important to make good friends who are kind and {8}. A true friend should always support you and make you feel welcome.
 | James hopes that things will improve in the future. He also wants to become more confident when dealing with difficult social {9}. Although he still feels a little upset, he knows that talking honestly may help solve the {10}.
 1 => *relatives / neighbours / classmates / teachers
@@ -171,6 +214,8 @@ T Should I go to the party?
 | My brother says Sophie only invited me because her parents told her she [[had to|had]] invite me. However, my parents think it would be rude not to accept [[the|her|this]] invitation.
 | Some of my new friends are going to the party too, so I don't know [[what]] to do. I want Sophie to understand that she behaved badly towards me without causing [[a]] family quarrel. I hope we can solve the problem and become friendly again [[in]] the future.
 == 9.3 Reading Part 3 · A family problem
+K
+R For each question, choose the correct answer.
 T A family problem
 | My name is James, I'm fourteen, and I moved to this town with my family three months ago. My parents lived here when they were young, but my brother and I didn't know anyone here except a few aunts and uncles we'd met when we'd spent a couple of weeks with my grandparents, during school holidays. When I started school, one of my cousins, Sophie, who was in my class, was very friendly for the first week and I was happy to have a friend in a strange place. Then, for no reason, she stopped talking to me and I felt very hurt and lonely for several weeks.
 | In the end, I made some more friends and since I got to know them, I've been fine. Now Sophie is having a disco party tor her birthday next week and she has invited me. I don't want to go. My brother says he heard someone say she only asked me because her parents said she had to. But my mum and dad say it would be rude not to accept. Some of my new friends are invited, too. How can I show Sophie that she can't behave so badly towards me without causing a family quarrel?
@@ -220,9 +265,27 @@ _ He [[didn't use to wear|did not use to wear]] (not wear) glasses when he was y
 _ We [[used to go]] (go) camping every summer with our cousins.
 _ My sister [[used to hate]] (hate) spicy food, but now she loves it.
 == 12.1 Dictation · Listening Part 3
-D< 12.2: rainforest, environment, creatures, challenging, impossible, fantastic, characters, Unfortunately, preferred, presentation
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+AA goc-c1.mp3
+_ Hi everyone. I'm going to tell you about a new video game that I've played a lot recently, called Sky Jam. It's produced by the same company that made Road Jam a few years ago, which was set in a city, of course. Instead of streets and huge buildings, though, you'll find yourself living in a [[rainforest]] in this game.
+AA goc-c2.mp3
+_ It's an unusual game because you have to answer questions in order to make progress, as well as by moving through the [[environment]]. You'll be asked all sorts of things regarding insects, which you have to learn on the way from the many helpful [[creatures]] you meet, such as butterflies and bats.
+AA goc-c3.mp3
+_ There are 30 levels in the whole game, which are supposed to become more and more [[challenging]] as you go on. I found the one called “the monkey" almost [[impossible]], even though it comes well before the last level, called “the frog", which didn't seem so difficult.
+AA goc-c4.mp3
+_ There are lots of things to love about this game. The story you learn about as you continue through the game is [[fantastic]], second only to the [[characters]] you can play, who are lovely, and extremely interesting too.
+AA goc-c5.mp3
+_ [[Unfortunately]], unlike the eight players who could play against each other in Road Jam, six people at the most can join in this game at any one time. I found this to be a few too many, though, and [[preferred]] playing in a group of four.
+AA goc-c6.mp3
+_ You can find out more about the game online. If you're interested, visit the company's website www.lombardio.com.
+AA goc-c7.mp3
+_ I hope you enjoyed my [[presentation]]. Thank you for listening.
 == 12.2 Listening Part 3 · Video game review
-# Viết 1–2 từ, một số, ngày hoặc giờ.
+K
+R You will hear a student giving a review of a new video game to his class. For each question, write the correct answer in the gap. Write one or two words or a number or a date or a time.
+A goc-p3.mp3
 T Video game review
 _ Action takes place in: a [[rainforest]]
 _ Players answer questions about: [[insects|insect]]
@@ -238,8 +301,25 @@ _ Website for more details: www. [[lombardio]] .com
 @ Boy: You can find out more about the game online. If you're interested, visit the company's website www.lombardio.com. I'll spell that for you: it's L-O-M-B-A-R-D-I-O.
 @ Boy: I hope you enjoyed my presentation. Thank you for listening.
 == 12.3 Dictation · Listening Part 4
-D< 12.4: encouraged, career, weekend chef, local hotel, practical, menus, challenge, gave it up, aspect, ingredients, quality, realize, bread recipes, develop, ability, pay attention, up-to-date, technical developments, qualifications, interview, full-time
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+! business side, creative, part-time, concentrate on
+AA goc-e1.mp3
+_ I'd always loved to cook. My mother [[encouraged]] me to go to a Cooking School - just to learn new dishes. Neither of us were thinking of cooking as a [[career]] then. While I was at the school, one of my teachers asked me if I'd like to be a [[weekend chef]] at a [[local hotel]].
+AA goc-e2.mp3
+_ It was good for the [[practical]] side of my course, so I took the job. But after a year or so, it became a bit boring. The hotel was well-known for its weekend [[menus|menu]], which were always kept more or less the same - not a real [[challenge]] for me. So, I decided to [[give it up]] and moved to a job in a restaurant.
+AA goc-e3.mp3
+_ This was an Italian restaurant and I was able to look into a different [[aspect]] of the job. The owner said I had to find cheaper [[ingredients]]. And I managed to do that while keeping the same [[quality]]. He made me [[realize]] that the business side of the restaurant industry is just as important as the creative one.
+AA goc-e4.mp3
+_ Now, my bread [[recipes]] - that's something I'm really proud of. Many people think [[breadmaking]] is the easiest thing, but it isn't. Now I'm creating new vegetable recipes, but it takes time to [[develop]] recipes and I'm not happy with them yet. I think the restaurant [[industry]] needs both creativity and experience.
+AA goc-e5.mp3
+_ Nothing's more important for a chef than the [[ability]] to [[pay attention]] to what cooks and customers are saying. Other things are less important, like keeping [[up-to-date]] with the latest [[technical developments]].
+AA goc-e6.mp3
+_ It's OK to work hard at getting your [[qualifications]], but you should give yourself time for other things. Many teachers at Cooking School have been chefs for years and are very [[experienced]]. Get to know them and [[interview]] them about how they got started as chefs. For example, was it a [[full-time]] or part-time job?
 == 12.4 Listening Part 4 · A chef called Patrick Simmons
+K
+R For each question, choose the correct answer.
+A goc-p4.mp3
 ? Patrick accepted his first job as a chef because => his mother wanted him to do it / *it would help him in his studies / he had to earn some money
 ? What did Patrick dislike about his job at the hotel? => *The menu seldom changed / The manager was unfriendly / The working hours were long
 ? What does Patrick say about his Italian restaurant job? => Other Italian restaurants copied his recipes / *He managed to reduce costs for the owner / The restaurant's owner created some menus
@@ -277,14 +357,15 @@ _ This maths question is a real [[challenge]].
 _ The supermarket has a special [[promotion]] on snacks this week.
 _ It's [[sensible]] to save some money for emergencies.
 == 15.1 Reading Part 5 · Engine idling
-T Please turn off your engine
-| One spring evening in New York, I was walking near my home when I saw a stretch limousine outside a restaurant. The driver had the engine running while he waited for his clients. It really {1} me because he was polluting the air and wasting fuel.
-| I explained the problem politely. After a short chat, he agreed to turn {2} the engine. I felt happy because I could do something for the {3}.
-| Later, I talked to a man who turned out to be an undercover police officer. He told me that there was a law against engine {4}. Drivers could get a fine if they left their engines on for more than three minutes.
-| I printed small cards with information about the law and started to hand them {5} to drivers. Many people are surprised when they read them.
-| I always try to be polite and professional. Most people are {6} by my arguments and turn off their engines. Of course, there are some who don't want to listen.
-| I write notes about all my {7} in an Excel spreadsheet. If somebody is angry, I write down their words carefully. Still, I try not to get upset and I always speak in a professional {8}.
-| So far I have talked to 2,500 drivers and I believe I have made a {9}. A traffic officer even gave the city's first ticket for idling. I am glad that people's awareness about the problem is {10}.
+K
+R Read the text and choose the correct answer (A, B, C or D) for each space.
+| I was walking around my neighborhood in New York when I saw a stretch limousine parked outside a restaurant. The driver had his engine running while he waited for his clients. It really {1} me because he was polluting the air and wasting fuel.
+| I knocked on the driver's window and explained the problem politely. After a short conversation, he agreed to turn {2} the engine. I felt happy because I thought I could make a difference to the {3}.
+| A few months later, I spoke to another driver who turned out to be an undercover police officer. He told me there was actually a law against engine {4} in New York City. Drivers could be fined if they left their engines running for too long.
+| After that, I printed small business cards with information about the law and started handing them {5} to drivers. Many people are surprised when they learn they could get a fine.
+| Whenever I talk to drivers, I try to be polite and professional. Most people are eventually {6} by my arguments and agree to turn off their engines. However, some people become aggressive and refuse to listen.
+| I keep a detailed record of all my {7} in an Excel spreadsheet. If someone reacts badly, I write down their comments carefully. Still, I try not to get affected emotionally and continue my campaign in a professional {8}.
+| So far, I have had thousands of conversations with drivers and I believe I have made a real {9}. Recently, a traffic police officer even gave the city's first ticket for engine idling. This shows that public awareness about the problem is slowly {10}.
 1 => worried / *bothered / interested / surprised
 2 => away / over / *off / down
 3 => *environment / neighborhood / restaurant / industry
@@ -296,15 +377,19 @@ T Please turn off your engine
 9 => progress / result / *difference / success
 10 => improving / changing / *growing / developing
 == 15.2 Reading Part 6 · Engine idling
-T A concerned citizen
-| I say: "Excuse me for bothering you, but are you aware that it is against the law in New York City to idle your car [[for]] more than three minutes?"
+K
+R Read the text and think of the word which best fits each space. Use only ONE word in each gap.
+| I say: “Excuse me for bothering you, but are you aware that it is against the law in New York City to idle your car [[for]] more than three minutes?”
 | They want to know who I am. Am I a cop? I tell them that I'm just [[a]] concerned citizen and want to make sure we improve our environment and address our oil addiction.
 | We usually have a discussion and I always try to conclude the encounter [[on]] a positive and polite note, saying how great it would be if they shut [[off]] their engine so we can all have a better environment.
 | Most people are convinced [[by]] these arguments. Indeed, I'm successful seventy-eight percent of the time, although there are still some people [[who|that]] are aggressive or refuse to listen.
 | I keep an Excel spreadsheet so that I can have a precise record [[of]] each of my encounters. If I get an aggressive reaction, I list the comments and highlight them in red.
 | I don't give up, however, and try to approach people professionally. Sometimes my feelings get hurt, [[but]] I remind myself that I am the person who makes the first approach.
-| To date, I have had 2,500 encounters and overall I think I have made a difference. Recently a New York traffic cop wrote the city's very first ticket [[for]] idling. I hope more people will become aware [[of]] the problem in the future.
+| To date, I have had 2,500 encounters and overall I think I have made a difference. My work is endorsed by the American Lung Association, and recently a New York traffic cop wrote the city's very first ticket [[for]] idling.
+| I hope more people will become aware [[of]] the problem in the future.
 == 15.3 Reading Part 4 · Would you turn off your engine, please?
+K
+R Choose the sentence (A–G) which best fits each gap. You do not need to use all the letters.
 T Would you turn off your engine, please?
 | I was walking around my neighborhood in New York one spring evening two years ago when I came across a stretch limousine parked outside a restaurant. The driver's clients were inside having dinner, and he had his engine running while he waited. It really bothered me. He was polluting the air we breathe as well as wasting huge amounts of fuel, so I knocked on the driver's window.
 | I explained to him that he didn't need to waste his boss's money or pollute our air. I addressed the issues politely and, after a ten-minute chat, he agreed to shut off the engine. I felt empowered - I could make a difference in our environment. {1} So whenever I see a driver sitting with the car engine running, I go over and talk to him or her.
@@ -331,7 +416,7 @@ _ At 7 p.m. yesterday, I [[was doing]] (do) my homework.
 _ My sister [[was listening]] (listen) to music at 9 o'clock last night.
 _ We [[were watching]] (watch) TV at that time yesterday.
 _ At 4 p.m. yesterday afternoon, Tom [[was playing]] (play) football.
-_ The students [[were studying]] (study) for the test at 8 a.m. yesterday.
+_ The students [[were studying]] (study) for the test at 8 a.m.
 _ At 10 p.m. last night, it [[was raining]] (rain) heavily.
 _ My parents [[were cooking]] (cook) dinner at 6 p.m. yesterday.
 _ Anna [[cooked]] (cook) dinner yesterday evening.
@@ -350,6 +435,8 @@ _ My parents were watching TV while I [[was reading]] (read) a book.
 _ When we [[left]] (leave) the house, it was snowing.
 _ While Jenny was cleaning her room, her little brother [[was making|made]] (make) a mess in the kitchen.
 == 18.1 Reading Part 1
+K
+R Choose the correct answer that goes with this text.
 N Dear Mary,\nWe are having a great time in Rome. There are so many beautiful buildings. We have walked for hours every day seeing all the famous places. See you when we get home.\nSally
 ? Choose the correct answer that goes with this text. => Mary will meet Sally in Rome / Sally got tired of walking in Rome / *Sally has done a lot of sightseeing
 N WIN A HOLIDAY · Competition\nTell us in 200 words what makes the perfect holiday.\nOver 16s only. (Under 18s must have their parents' permission to enter)
@@ -359,9 +446,10 @@ N DO NOT USE THIS MEDICINE IF BOTTLE TOP IS BROKEN.
 N David,\nI'll be back late. Don't forget Kate needs a lift to band practice at school – please make sure she's in uniform.\nMaria
 ? What should David do? => He should remind Kate that someone is picking her up for band practice / *He should check Kate is dressed properly and take her to band practice / He should make Kate practise before she goes to her school band meeting
 N The summer swimming timetable has changed. Please ask at reception for details.
-? Choose the correct answer that goes with this text. => *You can get information about the new times from the receptionist / Tell the receptionist about any change in your details / The swimming pool is open at the usual times
+? Choose the correct answer that goes with this text. => *You can get information about new time from the receptionist / Tell the receptionist about any change in your details / The swimming pool is open at the usual times
 == 18.2 Reading Part 2 · Department stores
-# Mỗi nhóm người muốn tìm một cửa hàng bách hóa. Chọn cửa hàng phù hợp nhất.
+K
+R The people below all want to find a department store to visit in their city. Decide which department store would be the most suitable for each person.
 T Department stores
 | <b>A. Hallwick's</b> · People often visit Hallwick's just for the displays of lights that make it so attractive to shop here. And it was the first to sell clothes made of pure, natural cotton, grown in conditions that avoid creating pollution. The assistants are polite and will help with any questions about goods.
 | <b>B. Crozier's</b> · This store is in a beautiful new building. One floor is full of toys and board games like chess, and downstairs there's a huge variety of cakes, sweets and also fresh food that's perfect for making a meal! The roof garden is popular here in summer, and the friendly staff serves delicious lunches.
@@ -378,7 +466,9 @@ O A. Hallwick's / B. Crozier's / C. Stafford's / D. Barton's / E. Gardener and B
 ? John enjoys cooking, and wants to buy some unusual ingredients. His parents like stores that have been in the same buildings since they were young, and that have great toys for John's young sister. => D
 ? Samuel and Mark want to visit a store with a good selection of chess sets. They'd like to have some delicious ice creams and buy something made in the store to eat later. => G
 == 19-20.1 Someone, anything, everywhere…
-# <b>some-</b>: câu khẳng định, lời mời · <b>any-</b>: câu phủ định, câu hỏi · <b>no-</b>: nghĩa phủ định · <b>every-</b>: tất cả
+K
+R Complete the sentences with the correct word from the word bank.
+# <b>WORD BANK:</b> someone – anyone – everyone – no one – something – anything – everything – nothing – somewhere – anywhere – everywhere – somebody – anybody – nobody – everything
 _ I'm hungry, but there is [[nothing]] to eat in the fridge.
 _ Is there [[someone|somebody|anyone|anybody]] sitting next to Anna?
 _ My parents looked [[everywhere]] for the lost keys, but they couldn't find them.
@@ -390,66 +480,96 @@ _ Can [[anybody|anyone|somebody|someone]] help me carry these bags?
 _ I think I heard [[somebody|someone]] calling your name outside.
 _ The teacher asked [[everyone|everybody]] to finish the homework before Friday.
 _ I was bored because there was [[nothing]] interesting on TV.
-_ We searched [[everywhere]], but the dog had disappeared.
+_ We searched [[everywhere]], but the dog disappeared.
 _ Would you like [[something]] to drink?
-_ My little brother tells me [[everything]] about his day at school.
+_ My little brother tells [[everything]] about his day at school.
 _ There's [[something]] wrong with my computer. It suddenly stopped working.
 == 21.1 Listening Part 1
+K
+R Listen to the audio and choose the correct answer (A, B or C).
+AA goc-p1-1.mp3
 ? What time will the next flight to Madrid leave? => 2.25 / *2.45 / 2.55
 @@ Announcer: Flight RT 140 to Pisa, which was due to leave at 2.25, is delayed. It will now depart at 2.55 from gate 30. We would like to apologize to all passengers for this delay. Will passengers for flight TM 120 to Madrid please go immediately to gate 15. The flight will depart at 2.45 and is now ready for boarding.
+AA goc-p1-2.mp3
 ? What is the first programme after the news? => a cookery programme / a sports programme / *a nature programme about dolphins
 @@ Announcer: "Sports Challenge", with live football from Northfield Stadium, will not be shown after the news as advertised. The nature documentary "Dolphin Watch" will be shown instead. "Sports Challenge" will now be on tomorrow evening at 8 o'clock just after the food programme, "Cooksworld". We would like to apologise to viewers for this change to the programme schedule.
+AA goc-p1-3.mp3
 ? What was the weather like at the seaside? => rainy / cloudy / *sunny
 @@ Man: Did you have a nice weekend at the seaside?
 @@ Woman: Yeah, we enjoyed it. There was terrible rain on the motorway on the way there but the sun came out when we arrived and we didn't see a cloud the whole time.
 @@ Man: That was lucky. It was really cloudy here all weekend.
+AA goc-p1-4.mp3
 ? Where did the boy leave his sunglasses? => by the door / *on top of the television / on the sofa
 @@ Boy: Hi Amy. I think I left my sunglasses in your flat yesterday after the party. I probably put them down on the sofa where I was sitting.
 @@ Girl: I found some on top of the television. I wondered whose they were. Shall I bring them round later when I go out?
 @@ Boy: Yes, please.
 @@ Girl: OK, I'll put them by the door so I don't forget.
+AA goc-p1-5.mp3
 ? Which sport will they do this afternoon? => *swimming / tennis / basketball
 @@ Boy: How did the tennis class go?
 @@ Girl: I really enjoyed it, but I'm glad it's lunchtime. I need something to eat before I do anything this afternoon. I think I'll go to the pool after lunch. What about you? Would you like to come?
 @@ Boy: I thought about doing the basketball class this afternoon, but that's on tomorrow as well. So all right, I'll come with you.
 @@ Girl: Great. Let's go and get something to eat first.
+AA goc-p1-6.mp3
 ? Where is the girl's mobile phone? => in her bag / on the kitchen table / *in her jacket
 @@ Girl: I can't find my mobile. I've looked everywhere, in my room and in my bag. It's not there. Have you seen it?
 @@ Father: No, I haven't. Is it on the table in the kitchen? You often leave it there.
 @@ Girl: I've checked there. Can you ring my number on your mobile? We might be able to hear it.
 @@ Father: Look, here it is, inside your jacket. You didn't look very carefully, did you?
+AA goc-p1-7.mp3
 ? What do they order? => a coffee, a coke and one cheese sandwich / two coffees and two cheese sandwiches / *a coffee, a coke and two cheese sandwiches
 @@ Waiter: What can I get you?
 @@ Man: I'd like a coffee, please. And a cheese sandwich.
 @@ Woman: A glass of coke for me, please. And a cheese sandwich for me too.
 @@ Waiter: OK. Thank you.
-== 21.2 Listening vocabulary · Part 2
-D< 21.3: fried egg, planned, burn, throw it away, amazing, courage, comfortable, drama course, session, acting, famous, literature, stayed up late, hero, author, disappointed, creatures, dull, stage, awful, star player, take part, league
+== 21.2 Dictation · Listening Part 2
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+AA 39cf85f39cda.mp3
+_ <b>Boy:</b> What are you making?<br><b>Girl:</b> Just a [[fried egg]]. Mum and Dad have gone out, so we have to get our own lunch.<br><b>Boy:</b> I thought we were eating together first.<br><b>Girl:</b> They decided to leave earlier than planned. I'd be happy to make them something if they were here.<br><b>Boy:</b> They like it when you cook and you're very good at it! I always manage to cook eggs for too long, so they [[burn]] on the bottom and I end up with something I don't even want to eat – then I have to [[throw]] it away. That won't happen if you do it, though.
+AA 0bcfe2a71f77.mp3
+_ <b>Girl:</b> Did I tell you I've joined a [[band]]?<br><b>Boy:</b> No, you didn't. I suppose you play guitar …<br><b>Girl:</b> Of course! It's great fun and we've got an amazing singer.<br><b>Boy:</b> I don't think I'd have enough [[courage]] to stand up in front of people and sing.<br><b>Girl:</b> He's only [[comfortable]] playing in front of a few people at the moment.
+AA 0a8e5414bc5d.mp3
+_ <b>Girl:</b> I've just started a [[drama course]].<br><b>Boy:</b> How's it going?<br><b>Girl:</b> Good. I've only had one [[session]] and we spent it doing the usual stuff for getting to know each other.<br><b>Boy:</b> I'm sure it will. I didn't know you were into [[acting]].<br><b>Girl:</b> Yes, but I'm not sure I'll ever be any good at it, even with this course. I just wanted to try, and have fun while I'm doing it, and I'm sure I will, whether I become a famous [[actor]] or not.
+AA 564d8191e3c1.mp3
+_ <b>Boy:</b> Have you finished that book we're studying in our [[literature class]] yet?<br><b>Girl:</b> Yes, last night. I stayed up late because I couldn't stop reading the last few pages. I really didn't expect the [[hero]] to be killed.<br><b>Boy:</b> I thought she might be. I read an interview with the [[author]] who said some readers would be disappointed by what happened at the end.<br><b>Boy:</b> Most books [[rely on]] the story and lots happening, but this was more about her [[thoughts and feelings]].
+AA 258facd72dbe.mp3
+_ <b>Girl:</b> Have you tried playing City Driving yet?<br><b>Boy:</b> Yes, but I was a bit [[disappointed]] with it, actually.<br><b>Girl:</b> Me too, with some of the things in it anyway.<br><b>Boy:</b> That's true. It's a shame that the [[creatures]] you choose to drive the cars are so [[dull]].<br><b>Boy:</b> I only got to the fifth [[stage]] of the game – the [[racing]] itself was fairly exciting.
+AA 695bc48a38d8.mp3
+_ <b>Girl:</b> The game last night was a bit disappointing, wasn't it?<br><b>Boy:</b> It was.<br><b>Girl:</b> Me too. To lose by so much must feel [[awful]].<br><b>Boy:</b> Especially as our star player was [[injured]] a couple of weeks ago and couldn't even [[take part]].<br><b>Boy:</b> It was almost like they were playing a team from a much lower [[league]] last night.
 == 21.3 Listening Part 2
-? What is the brother trying to do? => Improve his sister's confidence at cooking / *Encourage his sister to make him something / Suggest that his sister should cook for their parents
+K
+R You will hear six short conversations. Listen and choose the best answer (A, B, or C) for each question.
+AA 39cf85f39cda.mp3
+? You will hear a brother and sister talking about cooking.<br>What is the brother trying to do? => Improve his sister's confidence at cooking / *Encourage his sister to make him something / Suggest that his sister should cook for their parents
 @@ Boy: What are you making?
 @@ Girl: Just a fried egg. Mum and Dad have gone out, so we have to get our own lunch.
 @@ Boy: I thought we were eating together first.
 @@ Girl: They decided to leave earlier than planned. I'd be happy to make them something if they were here.
 @@ Boy: They like it when you cook and you're very good at it! I always manage to cook eggs for too long, so they burn on the bottom and I end up with something I don't even want to eat – then I have to throw it away. That won't happen if you do it, though.
-? The girl says that the singer => is very confident on stage / *has an interesting singing style / writes unusual songs
+AA 0bcfe2a71f77.mp3
+? You will hear a girl telling a friend about a band she's in.<br>The girl says that the singer => is very confident on stage / *has an interesting singing style / writes unusual songs
 @@ Girl: Did I tell you I've joined a band?
 @@ Boy: No, you didn't. I suppose you play guitar …
 @@ Girl: Of course! It's great fun and we've got an amazing singer.
 @@ Boy: I don't think I'd have enough courage to stand up in front of people and sing.
 @@ Girl: He's only comfortable playing in front of a few people at the moment. He's getting better, though. The way he sings sounds nothing like any singer I've ever heard before. I don't know how he does it, but he sings the songs I write so much better than when I sing them.
-? The girl feels => *certain she will enjoy it / confident she will do well on it / pleased with the activities so far
+AA 0a8e5414bc5d.mp3
+? You will hear a girl telling her friend about a drama course she's doing.<br>The girl feels => *certain she will enjoy it / confident she will do well on it / pleased with the activities so far
 @@ Girl: I've just started a drama course.
 @@ Boy: How's it going?
 @@ Girl: Good. I've only had one session and we spent it doing the usual stuff for getting to know each other. I hope what we do gets more interesting as the course goes on.
 @@ Boy: I'm sure it will. I didn't know you were into acting.
 @@ Girl: Yes, but I'm not sure I'll ever be any good at it, even with this course. I just wanted to try, and have fun while I'm doing it, and I'm sure I will, whether I become a famous actor or not.
-? What did the boy like best about it? => *It has an unusual main character / There is lots of action in it / The ending is a surprise
+AA 564d8191e3c1.mp3
+? You will hear two friends talking about a book they've read.<br>What did the boy like best about it? => *It has an unusual main character / There is lots of action in it / The ending is a surprise
 @@ Boy: Have you finished that book we're studying in our literature class yet?
 @@ Girl: Yes, last night. I stayed up late because I couldn't stop reading the last few pages. I really didn't expect the hero to be killed.
 @@ Boy: I thought she might be. I read an interview with the author who said some readers would be disappointed by what happened at the end. I've never read anything that had someone like her as the hero, though. That's what made it so interesting. Most books rely on the story and lots happening, but this was more about her thoughts and feelings.
 @@ Girl: True!
-? They think that it would be better if __ => there were more levels / *the characters were more interesting / it had better music
+AA 258facd72dbe.mp3
+? You will hear two friends talking about a video game.<br>They think that it would be better if __ => there were more levels / *the characters were more interesting / it had better music
 @@ Girl: Have you tried playing City Driving yet?
 @@ Boy: Yes, but I was a bit disappointed with it, actually.
 @@ Girl: Me too, with some of the things in it anyway. The songs that play while you're driving add to the action at least.
@@ -457,7 +577,8 @@ D< 21.3: fried egg, planned, burn, throw it away, amazing, courage, comfortable,
 @@ Girl: They're just like the ones in several other games I know.
 @@ Boy: I only got to the fifth stage of the game – the racing itself was fairly exciting.
 @@ Girl: I guess we won't finish the game any time soon – there are a hundred races altogether.
-? Why were they disappointed with it? => *The game was boring / Their favourite team lost / A player they like got hurt
+AA 695bc48a38d8.mp3
+? You will hear two friends talking about a basketball game they went to.<br>Why were they disappointed with it? => *The game was boring / Their favourite team lost / A player they like got hurt
 @@ Girl: The game last night was a bit disappointing, wasn't it?
 @@ Boy: It was. I can't believe I'm saying this, but I actually felt quite sorry for the other team.
 @@ Girl: Me too. To lose by so much must feel awful.
@@ -465,30 +586,36 @@ D< 21.3: fried egg, planned, burn, throw it away, amazing, courage, comfortable,
 @@ Girl: I think it's much more exciting to watch when the two sides are about as good as each other. Even if our team doesn't win.
 @@ Boy: I agree. It was almost like they were playing a team from a much lower league last night.
 == 22-23.1 Fill in the blanks · Shawn Mendes
-! checked, contract, company
+K
+R Complete the sentences with the correct words from the word bank.
+! celebrity, activity, hockey, launch, fan, record company, debut, achieve, world tour, model, acting part, receive, award, attend, amazing
 _ This week Rachel Mead writes about Canadian [[singer-songwriter]] Shawn Mendes.
 _ This is a true story of [[success]].
 _ Shawn Mendes was like any other teenager who went to school and did sports activities like ice hockey and [[football]].
 _ So he taught himself from watching YouTube videos and [[practised]] every day.
-_ He's not only a great singer, he can [[perform]] really well, too!
+_ He's not only a great singer, he [[performs]] really well, too!
 _ In 2014 he shot to fame, thanks to [[social media]].
 _ The story began with the launch of the [[video-sharing service]] Vine.
-_ Mendes added a short clip of himself singing a [[version]] of a famous pop song.
+_ Mendes added a short clip of himself singing a [[version]] of the Justin Bieber song <i>As Long as You Love Me</i>.
+_ When he [[checked]] his account the next day, he saw that he had 10,000 likes.
 _ He soon moved to the bigger channel, YouTube, where he [[uploaded]] more and more clips.
 _ He [[interacted]] with his fans by asking them to tell him what to sing.
 _ He had 2.4 million [[followers]] on Vine.
-_ He [[signed up with]] a record company and his first EP reached number one in iTunes.
+_ He [[signed up with]] a record company and his four-track debut EP reached number one in iTunes.
 _ A year later, he was included in a list of the 25 most [[influential]] teenagers.
 _ I'd love to attend a [[live show]] – it must be amazing!
 == 22-23.2 Past simple · The music festival
-T Subject: The music festival!
-| Hi Sophie, I really [[enjoyed]] (enjoy) the music festival last weekend. My friends and I [[travelled|traveled]] (travel) there by bus on Saturday morning. We [[arrived]] (arrive) at the festival at about ten o'clock and we [[watched]] (watch) a lot of amazing performances.
+K
+R Complete the email. Use the past simple form of the verbs in brackets.
+| Hi Sophie,
+| I really [[enjoyed]] (enjoy) the music festival last weekend. My friends and I [[travelled|traveled]] (travel) there by bus on Saturday morning. We [[arrived]] (arrive) at the festival at about ten o'clock and we [[watched]] (watch) a lot of amazing performances.
 | My favourite band [[performed]] (perform) in the afternoon and everyone [[danced]] (dance) and sang along to the songs. We also [[met]] (meet) some friendly people and [[took]] (take) lots of photos together.
 | Later, we [[listened]] (listen) to a young singer-songwriter who [[played]] (play) the guitar really well. After the concert, we [[walked]] (walk) around the food market and [[bought]] (buy) some burgers and drinks.
-| At the end of the day, we [[didn't want|did not want]] (not want) to go home because we had so much fun. We finally [[left]] (leave) the festival at midnight and I [[felt]] (feel) really tired when I got home. See you soon, Emma
+| At the end of the day, we [[didn't want|did not want]] (not / want) to go home because we had so much fun. We finally [[left]] (leave) the festival at midnight and I [[felt]] (feel) really tired when I got home.
+| See you soon,<br>Emma
 == 22-23.3 Present perfect · A Shawn Mendes fan
-# <b>have / has + V3/ed</b> · ever, never, already, just, yet, always
-T Lucy and Ben
+K
+R Complete the conversation. Use the present perfect form of the verbs in brackets.
 | <b>Lucy:</b> [[Have]] you ever [[seen]] (see) Shawn Mendes live?
 | <b>Ben:</b> Yes, I [[have]]. I [[have watched|'ve watched]] (watch) him in concert twice!
 | <b>Lucy:</b> Wow! I [[have]] never [[gone|been]] (go) to one of his concerts before.
@@ -497,11 +624,11 @@ T Lucy and Ben
 | <b>Ben:</b> Yes! He [[has received|'s received]] (receive) several music awards already.
 | <b>Lucy:</b> That's amazing. I [[have]] just [[listened]] (listen) to some of his songs online.
 | <b>Ben:</b> Which song [[have]] you [[heard]] (hear)?
-| <b>Lucy:</b> Treat You Better. I really like it.
+| <b>Lucy:</b> <i>Treat You Better</i>. I really like it.
 | <b>Ben:</b> Great choice! I [[have]] always [[been]] (be) a big fan of his music.
 | <b>Lucy:</b> [[Have]] you ever [[bought]] (buy) one of his albums?
-| <b>Ben:</b> Yes, I have. And I [[have]] already [[downloaded]] (download) his latest album.
-| <b>Lucy:</b> I [[have not listened|haven't listened]] (not listen) to it yet.
+| <b>Ben:</b> Yes, I [[have]]. I [[have]] already [[downloaded]] (download) his latest album.
+| <b>Lucy:</b> I [[have]] not [[listened]] (listen) to it yet.
 | <b>Ben:</b> You should! I think you [[have]] just [[become]] (become) a Shawn Mendes fan!
 == 22-23.4 Writing an email · Re: Music Festival
 T Subject: Re: Music Festival
@@ -510,9 +637,15 @@ T Subject: Re: Music Festival
 | About your question, I enjoyed the concerts [[the]] most because the music was amazing [[and]] everyone was very excited. In my opinion, music festivals are a great way [[to]] relax and spend time [[with]] friends.
 | I've never performed [[on]] a stage either because I'm quite shy, [[but]] I think it would be fun to try one day! I look forward to hearing [[from]] you. Write back soon! Best wishes, Kelly
 == 24.1 Multiple choice · Waiter!
-T A review of Waiter!
-| The new film Waiter! is {1} in a restaurant in London. The restaurant is real, and its owner, Jane Connors, has many {2} customers. She is worried, because if the film is a {3}, people may think that her food is as bad as the food in the film! She is afraid that she may have to close and {4} again with a new restaurant.
-| Having seen the film, I agree that she has a problem. The film company paid her a very small fee, and she has since asked for more. The best {5}, though, is for her to contact the newspapers. I am sure they will be interested in her story and it will actually help her business in the {6}.
+K
+R Choose the correct answer A, B, C or D.
+T WAITER!
+| I went to the cinema last week and laughed all the way through the new film Waiter!, which is {1} in a restaurant. American actor Tom Waters plays the worst cook the world has ever seen and he employs one of the worst waiters, played by Joe Vermont.
+| The London restaurant where the filming took place does actually exist. Jane Connors, the owner, runs a successful business with many {2} customers. However, although she thinks Waiter! is a good film, she is very annoyed with the director.
+| When she agreed to the filming, she wasn't told that the film is about a restaurant where everything goes wrong and the food is disgusting. Although the film might make Jane's restaurant famous if it is a {3}, she is afraid that people will stop coming because they will think the food and service are terrible.
+| Jane is worried she will lose business and may even have to close down and {4} again with a new restaurant.
+| Having seen the film, I agree that she has a problem. The film company paid her a very small fee, and she has since asked for more. The best {5}, though, is for her to contact the newspapers.
+| I am sure they will be interested in her story and it will actually help her business in the {6}.
 | The film is full of funny scenes and clever dialogue, so it is easy to see why many people have a good {7} of it. Tom Waters gives an excellent performance as the terrible cook, while Joe Vermont is equally amusing as the waiter.
 | Although the story is sometimes unrealistic, the actors work well {8} and make the audience laugh from beginning to end. The restaurant owner, however, is still worried about the possible {9} on her business.
 | In my opinion, the film is well worth seeing because it is both entertaining and highly {10}.
@@ -527,13 +660,18 @@ T A review of Waiter!
 9 => *effect / affect / change / damage
 10 => bored / interested / *enjoyable / excited
 == 24.2 Fill in the blanks · Waiter!
-T Waiter!
+K
+R Read the text below and think of the word which best fits each space. Use only ONE word for each space.
+T WAITER!
 | I went to the cinema last week and laughed all the way [[through]] the new film Waiter!, which is set in a restaurant. American actor Tom Waters plays the worst cook the world has ever seen and he employs one of the worst waiters, played [[by]] Joe Vermont.
 | The London restaurant [[where]] the filming took place does actually exist. Jane Connors, the owner, runs a successful business with many regular customers. However, although she thinks Waiter! is a good film, she is very annoyed [[with]] the director.
-| When she agreed to the filming, she wasn't told that the film is about a restaurant where everything goes wrong [[and]] the food is disgusting. Jane is worried she will lose business and may even have to close [[and]] start again with a new restaurant.
-| The film company paid her a very small fee, and she has since asked [[for]] more. The best solution, though, is for her to contact the newspapers. I am sure they will be interested [[in]] her story and it will actually help her business in the end.
-| The film has become very popular because [[of]] the actors and the funny story. Many people want to see it again, and some of them even talk [[about]] it online after watching it.
+| When she agreed to the filming, she wasn't told that the film is about a restaurant where everything goes wrong [[and]] the food is disgusting. Although the film might make Jane's restaurant famous if it is a success, she is afraid that people will stop coming because they will think the food and service are terrible - like they are in the film.
+| Jane is worried she will lose business and may even have to close [[and]] start again with a new restaurant.
+| Having seen the film, I agree that she has a problem. The film company paid her a very small fee, and she has since asked [[for]] more. The best solution, though, is for her to contact the newspapers. I am sure they will be interested [[in]] her story and it will actually help her business in the end.
+| The film has become very popular because [[of]] actors and the funny story. Many people want to see it again, and some of them even talk [[about]] it online after watching it.
 == 24.3 Reading Part 3 · Waiter!
+K
+R For each question, choose the correct answer.
 T Waiter!
 | I went to the cinema last week and laughed all the way through the new film Waiter! which is set in a restaurant. American actor Tom Waters plays the worst cook the world has ever seen and he employs one of the worst waiters, played by Joe Vermont.
 | The London restaurant where the filming took place does actually exist. Jane Connors, the owner, runs a successful business with many regular customers. However, although she thinks Waiter! is a good film, she is very annoyed with the director. When she agreed to the filming, she wasn't told that the film is about a restaurant where everything goes wrong and the food is disgusting. Although the film might make Jane's restaurant famous if it is a success, she is afraid that people will stop coming because they will think the food and service is terrible - like it is in the film. Jane is worried she will lose business and may even have to close and start again with a new restaurant.
@@ -544,10 +682,12 @@ T Waiter!
 ? What does the writer think Jane ought to do? => Open a new restaurant / Ask the film company for more money / Improve the quality of the food in her restaurant / *Write to the newspapers
 ? Which of these is an advert for the film? => Waiter! Comedy film set in a typical American town. Laugh at the mistakes of crazy cook (Tom Waters) and mad waiter (Joe Vermont) / Waiter! Learn how to cook and be amused at the same time at this film made especially for television by a well-known cook, Tom Waters / Waiter! All the action takes place in a famous London restaurant. Find out the truth about what happens in the kitchens / *Waiter! Sit back and enjoy the performances of Tom Waters and Joe Vermont in this comedy filmed in a London restaurant
 == 25-26.1 Fill in the blanks · Unusual homes
-!
-_ Keret House could be the world's [[narrowest]] home and is just 122 cm at its [[widest point]].
+K
+R Fill in the missing words using the WORD BANK below.
+! electricity, feature
+_ Keret House could be the world's [[narrowest]] home and is just 122 cm at its widest point.
 _ A Polish [[architect]] living in the country's capital decided to build something there.
-_ He walked past the [[space]] between a house and an apartment building one day.
+_ He walked past the [[space]] between a house and an apartment block one day.
 _ The house was built between a house and an [[apartment block]].
 _ The [[area]] around Keret House is full of things to do and see.
 _ Crossway is an [[unusual]] home designed by architect Richard Hawkes.
@@ -555,9 +695,11 @@ _ The house uses little energy because the sun helps [[produce]] all its electri
 _ A [[solar panel]] on the roof uses sunlight to create energy.
 _ The house has a living roof which reduces [[pollution]].
 _ These unusual features helped the house [[earn]] prizes.
-_ The floors are at different levels, like tree [[branches]].
+_ The floors are at different levels, like tree [[branch|branches]].
 _ Freston Tower is a historic [[tower]] in southern England.
 _ There are [[several]] floors with a single small room on each one.
+_ Pas House is divided into three separate spaces, each ideal for skateboarding and theatre [[space]].
+_ In winter, the house stays warm without [[heating]], so it is cheaper to live in.
 == 25-26.2 Comparative & superlative
 _ My new phone is [[more modern]] than my old one. (modern)
 _ This is the [[most popular]] restaurant in our town. (popular)
@@ -570,9 +712,31 @@ _ My test result was the [[best]] in the class. (good)
 _ This exercise is [[more difficult]] than the last one. (difficult)
 _ My brother is [[not as tall|not so tall]] as my father. (not / tall)
 == 27.1 Dictation · Listening Part 3
-D< 27.2: competition, focus on, environment, wildlife, judge, local, entries, Writer, equipment, organizers, course, exhibition, announced, interested, secretary
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+AA goc-c1.mp3
+_ Listen, everyone! I've got some information about this year's school photography [[competition]].
+AA goc-c2.mp3
+_ As you'll probably remember, last year's competition asked you to [[focus on]] the topic of travel, but photos should have something to do with the [[environment]] this time.
+AA goc-c3.mp3
+_ As in previous years, there are certain things that we want the photographs to include. We want all the pictures to have [[wildlife]] in them so we're not looking for photos that only show landscapes or people.
+AA goc-c4.mp3
+_ The headteacher has decided to ask someone from outside the school to [[judge]] the competition this year.
+AA goc-c5.mp3
+_ She was hoping that [[local]] artist Sally Graves would be able to judge the [[entries]], but she's actually away at that time.<br>[[writer]] James McKay has agreed to help us instead.
+AA goc-c6.mp3
+_ It was felt that most keen photographers already have the photography books or [[equipment]] they need, so the [[organizers]] have decided that the winner will receive a photography [[course]] run by Central College instead.
+AA goc-c7.mp3
+_ The College was also hoping to have a small photography [[exhibition]] for winners of all the school photography competitions in the area.
+AA goc-c8.mp3
+_ The winner of the competition will be [[announced]] on the 11th of March.
+AA goc-c9.mp3
+_ So if you're [[interested]], send your entry to the school [[secretary]], Mrs. Mitchell.
 == 27.2 Listening Part 3 · School photography competition
-# Viết 1–2 từ, một số, ngày hoặc giờ.
+K
+R You will hear a teacher giving some information about a school photography competition. For each question, write the correct answer in the gap.
+A goc-p3.mp3
 T School photography competition
 _ The subject of this year's competition is [[the environment|environment]].
 _ Photos must show some [[wildlife]].
@@ -589,8 +753,25 @@ _ School secretary's email address is k. [[mitchell]] @school.com
 @ Woman: So if you're interested, send your entry to the school secretary, Mrs. Mitchell, not to me or the headteacher. I'll give you her email address it's k dot mitchell, that's spelt M-I-T-C-H-E-double-L at school dot com.
 @ Woman: Good luck!
 == 27.3 Dictation · Listening Part 4
-D< 27.4: organizers, talented, Playing competitive, relaxed atmosphere, covered, extra fee, lighting, available, teaching program, individual, group sessions, nonmembers, payment in advance, clubhouse, snacks, smoothly, opportunity, extra lessons
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+! improve, skills
+AA goc-e1.mp3
+_ <b>Interviewer:</b> Today on “What's on around town”, I'm talking to Chris Jackson, one of the [[organizers]] at our local Evesham tennis club, who's here to try to convince you to become members. Chris, are you only interested in [[talented]] players? Or can anyone join?
+AA goc-e2.mp3
+_ <b>Chris:</b> Playing [[competitive]] tennis isn't all we do. Although we have had some great successes, and our level of teaching is very high. The club is also somewhere people can come to have fun. If you want to play for fun, it's best to come on a club night.<br><b>Interviewer:</b> What are club nights?<br><b>Chris:</b> Well, they're evenings for adult players that include playing tennis matches in a [[relaxed atmosphere]], rather than trying to improve skills. The club nights are held every Wednesday and Friday from 6 pm throughout the summer months. In the winter, the courts are [[covered]] so that play can continue. But there's an [[extra fee]] to cover the cost of the extra [[lighting]]. It's not very much though. On Friday nights, food and drinks are [[available]] at the end of play.
+AA goc-e3.mp3
+_ <b>Interviewer:</b> That's the adults. What about younger players?<br><b>Chris:</b> We have an excellent [[teaching program]] run by Jack Stevens and his team that covers all ages, and includes both [[individual]] and [[group sessions]]. The courses run for 10 weeks at a time and are open to members and [[nonmembers]]. Full [[payment in advance]] is preferred although a weekly fee is possible.
+AA goc-e4.mp3
+_ <b>Interviewer:</b> Is there a club night for juniors?<br><b>Chris:</b> Oh, yes, it's on Thursdays all year round. In fact, we're opening a small shop in the [[clubhouse]] selling [[snacks]] and cold drinks for this event. But that won't be until next spring. Any parents by the way who'd like to help out with that are all welcome.
+AA goc-e5.mp3
+_ <b>Interviewer:</b> Are the people who run the club nights paid?<br><b>Chris:</b> No, they are run by members. And as you can imagine, there's a lot of work involved. There is an excellent teaching staff available, and also one person in the office who comes in for a few hours a week to make sure everything runs [[smoothly]].
+AA goc-e6.mp3
+_ <b>Interviewer:</b> And the final word on competitions. Do you encourage players to take part in wider competitions?<br><b>Chris:</b> Definitely. We have a strong tradition of success in competitions in the area, and we prepare players for them through our own club competitions. The junior competition takes place in May.<br><b>Interviewer:</b> How serious is that?<br><b>Chris:</b> It's a fun event, but also a good [[opportunity]] for juniors of all levels to try out their tennis skills in a more competitive atmosphere. There's no fee for these club competitions, and winners are offered free [[extra lessons]].
 == 27.4 Listening Part 4 · A tennis club
+K
+R You will hear an interview with an organizer at a tennis club. For each question, choose the correct answer.
+A goc-p4.mp3
 ? Chris hopes to => *encourage people to join the club / discover new talented players / find more people to teach players
 ? What does Chris say about club nights? => They are held only in the summer / *There is sometimes a small charge / Refreshments are provided each night
 ? The teaching program => is offered to people with membership only / *is available to people wanting to learn on their own / should be paid for in advance
@@ -598,10 +779,10 @@ D< 27.4: organizers, talented, Playing competitive, relaxed atmosphere, covered,
 ? Who is responsible for organizing the club nights? => *unpaid members / various office workers / the teaching staff
 ? The junior competition is => *intended as practice for more serious competitions / for advanced players only / held in March
 @ Interviewer: Today on 'What's on around town', I'm talking to Chris Jackson, one of the organizers at our local Evesham tennis club, who's here to try to convince you to become members. Chris, are you only interested in talented players? Or can anyone join?
-@ Chris: Playing competitive tennis isn't all we do? Although we have had some great successes, and our level of teaching is very high. The club is also somewhere people can come to have fun. If you want to play for fun. It's best to come on a club night.
+@ Chris: Playing competitive tennis isn't all we do. Although we have had some great successes, and our level of teaching is very high. The club is also somewhere people can come to have fun. If you want to play for fun. It's best to come on a club night.
 @ Interviewer: What are club nights?
-@ Chris: Well, they're evenings for adult players that include playing tennis matches in a relaxed atmosphere, rather than trying to improve skills. The club nights are held every Wednesday and Friday from 6 pm throughout the some of months. In the winter, the courts are covered so that play can continue. But there's an extra fee to cover the cost of the extra lighting. It's not very much though. On Friday nights, food and drinks are available at the end of play.
-@ Interviewer: That's the adult. What about younger players?
+@ Chris: Well, they're evenings for adult players that include playing tennis matches in a relaxed atmosphere, rather than trying to improve skills. The club nights are held every Wednesday and Friday from 6 pm throughout the summer months. In the winter, the courts are covered so that play can continue. But there's an extra fee to cover the cost of the extra lighting. It's not very much though. On Friday nights, food and drinks are available at the end of play.
+@ Interviewer: That's the adults. What about younger players?
 @ Chris: We have an excellent teaching program run by Jack Stevens and his team that covers all ages, and includes both individual and group sessions. The courses run for 10 weeks at a time and are open to members and nonmembers. Full payment in advance is preferred although a weekly fee is possible.
 @ Interviewer: Is there a club night for juniors?
 @ Chris: Oh, yes, it's on Thursdays all year round. In fact, we're opening a small shop in the clubhouse selling snacks and cold drinks for this event. But that won't be until next spring. Any parents by the way who'd like to help out with that are all welcome.
@@ -629,45 +810,63 @@ _ The band performed [[live]] on stage in front of hundreds of fans.
 _ The TV programme was filmed in a modern [[studio]].
 _ Artists often spend months trying to [[design]] new products or clothes.
 == 28-29.2 Grammar practice · Adjectives & modal verbs
+K
+R Complete the sentences with the correct form of the adjectives or modal verbs.
 _ This is the [[narrowest]] street in the city. (narrow)
 _ My sister is [[better]] than me at sports. (good)
 _ This homework is [[not as difficult|not so difficult]] as yesterday's homework. (not / difficult)
-_ You [[should]] study harder because you have a test tomorrow. (should / shouldn't)
-_ We [[mustn't|must not]] use phones in class. (must / mustn't)
+_ You [[should]] study harder because you have a test tomorrow. (should)
+_ We [[mustn't|must not]] use phones in class. (mustn't)
 _ My room is [[tidier]] than my brother's room. (tidy)
 _ That was the [[most enjoyable]] concert I've ever been to. (enjoyable)
-_ You [[have to]] wear a uniform tomorrow because it's a special event. (have to / don't have to)
+_ You [[have to]] wear a uniform tomorrow because it's a special event. (have to)
 _ This café is [[more stylish]] than the restaurant next door. (stylish)
 _ I think maths is [[more difficult]] than history. (difficult)
 _ This is the [[most modern]] building in our town. (modern)
-_ You [[don't have to|do not have to]] buy any snacks today because we already have food at home. (have to / don't have to)
+_ You [[don't have to|do not have to]] buy any snacks today because we already have food at home. (don't have to)
 _ The water at the top of the mountain is [[fresher]] than the water below. (fresh)
-_ My backpack is [[not as heavy|not so heavy]] as yours. (not / heavy)
+_ My backpack is [[not as|not so]] heavy as yours. (not)
 _ That was the [[worst]] film I've seen this year. (bad)
 == 30.1 Reading Part 5 · Nature's cheats
-T Nature's cheats
-| Anna is digging for a potato when Paul comes along. He sees that there is no one near and starts to scream as {1} as he can. Paul's angry mother runs over and chases Anna away. Then Paul helps himself {2} Anna's potato.
-| We have all experienced annoying tricks like this: the brother who took your toys and then got you into {3} by telling your parents you had hit him. But Anna and Paul are not humans. They're African baboons, and playing tricks is as much a part of monkey {4} as it is of human behavior.
+K
+R Read the text below and choose the correct word for each space.
+T NATURE'S CHEATS
+| Anna is digging in the ground for a potato when along comes Paul. Paul looks to see what Anna is doing and then, seeing that there is no one in sight, starts to scream as {1} as he can. Paul's angry mother rushes over and chases Anna away. Once his mum has gone, Paul walks over and helps himself {2} Anna's potato.
+| Does this ring a bell? I'm sure it does. We've all experienced annoying tricks when we were young – the brother who stole your toys and then got you into {3} by telling your parents you had hit him.
+| But Anna and Paul are not humans. They're African baboons, and playing tricks is as much a part of monkey {4} as it is of human behavior.
 | Throughout nature, tricks like this are common – they are part of daily survival. There are insects that hide from their enemies by looking like leaves or twigs, and harmless snakes that {5} poisonous ones.
-| Some animals, however, go further and use a more deliberate kind of deception – they use normal behavior to trick other animals. In most cases, the animal probably doesn't know it is deceiving, only that certain actions give it an {6}.
-| What about Paul the baboon? His scream and his mother's attack on Anna could have been a matter of chance, but Paul was later seen playing the same trick on others. Another {7} is the "Look behind you!" trick. When one young male baboon was attacked by several others, he stood on his back legs and looked into the distance, as if there was an enemy there. The attackers turned to look behind them and lost interest in their {8}. In fact, there was no enemy.
-1 => *loudly / louder / loudest / aloud
+| Some animals, however, go further and use a more deliberate kind of deception – they use normal behavior to trick other animals.
+| In most cases, the animal probably doesn't know it is deceiving, only that certain actions give it an {6}.
+| What about Paul the baboon? His scream and his mother's attack on Anna could have been a matter of chance, but Paul was later seen playing the same trick on others.
+| Another {7} is the “Look behind you!” trick. When one young male baboon was attacked by several others, he stood on his back legs and looked into the distance, as if there was an enemy there.
+| The attackers turned to look behind them and lost interest in their {8}. In fact, there was no enemy.
+1 => *loudly / loudlyer / loud / louder
 2 => with / *to / for / at
 3 => problem / mistake / *trouble / accident
 4 => *behavior / custom / activity / action
-5 => look / *imitate / follow / repeat
+5 => copy / *imitate / follow / repeat
 6 => *advantage / success / chance / result
 7 => habit / *tactic / plan / system
 8 => enemy / *victim / animal / danger
 == 30.2 Fill in the blanks · Nature's cheats
+K
+R Complete the text with the correct words from the WORD BANK. Use each word only once.
 !
-T Deliberate or not?
-| Studying behavior like this is complicated because it is difficult to do laboratory experiments to test [[whether]] behavior is intentional. It would be easy to suggest that these cases mean the baboons were deliberately tricking other animals, but they might have learned the behavior [[without]] understanding how it worked.
-| So the psychologists talked to colleagues [[who]] studied apes and asked them if they had noticed this kind of deception. They discovered many liars and cheats, but the cleverest were apes who clearly showed that they intended to deceive and knew [[when]] they themselves had been deceived.
-| An amusing example of this comes from a psychologist working in Tanzania. A young chimp was annoying him, so he tricked her [[into]] going away by pretending he had seen something interesting in the distance.
-| A zoo worker describes how a gorilla dealt with an enemy. "He slowly crept up [[behind]] the other gorilla, walking on tiptoe. When he got close to his enemy, he pushed him violently in the back, then ran indoors."
-| But looking at the many cases of deliberate deception in apes, it is impossible to explain them [[all]] as simple imitation. It seems that deception does play an important part in ape societies [[where]] there are complex social rules and relationships and where problems are better solved [[by]] social pressure rather [[than]] physical conflict.
+| Studying behavior like this is complicated because it is difficult to do laboratory experiments to test [[whether]] behavior is intentional.
+| It would be easy to suggest that these cases mean the baboons were deliberately tricking other animals, but they might have learned the behavior [[without]] understanding how it worked.
+| So the psychologists talked to colleagues [[who]] studied apes and asked them if they had noticed this kind of deception.
+| They discovered many liars and cheats, but the cleverest were apes who clearly showed that they intended to deceive and knew [[when]] they themselves had been deceived.
+| An amusing example of this comes from a psychologist working in Tanzania.
+| A young chimp was annoying him, so he tricked her [[into]] going away by pretending he had seen something interesting in the distance.
+| Another way to decide whether an animal's behavior is deliberate is to look for actions that are not normal for that animal.
+| A zoo worker describes how a gorilla dealt with an enemy.
+| “He slowly crept up [[behind]] the other gorilla, walking on tiptoe.”
+| When he got close to his enemy, he pushed him violently in the back, then ran indoors.
+| But looking at the many cases of deliberate deception in apes, it is impossible to explain them [[all]] as simple imitation.
+| Taking all the evidence into account, it seems that deception does play an important part in ape societies [[where]] there are complex social rules and relationships and where problems are better solved [[by]] social pressure rather [[than]] physical conflict.
 == 30.3 Reading Part 4 · Nature's Cheats
+K
+R You are going to read an article about animal behavior. Choose the sentence (A–G) which best fits each gap. You do not need to use all the letters.
 T Nature’s Cheats
 | Anna is digging in the ground for a potato, when along comes Paul. Paul looks to see what Anna's doing and then, seeing that there is no one in sight starts to scream as loud as he can. Paul's angry mother rushes over and chases Anna away. Once his mum has gone, Paul walks over and helps himself to Anna's potato.
 | Does this ring a bell? I'm sure it does. We've all experienced annoying tricks when we were young - the brother who stole your toys and then got you into trouble by telling your parents you had hit him. But Anna and Paul are not humans. They're African baboons, and playing tricks is as much a part of monkey behavior as it is of human behavior.

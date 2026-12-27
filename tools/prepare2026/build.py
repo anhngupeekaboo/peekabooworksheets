@@ -121,7 +121,8 @@ def compile_(level, day, k, sec, SEC, out):
     def flush():
         nonlocal audio
         if audio and S['qs'] and per:
-            S['qs'][-1]['aud'] = track(out, audio); script.append((len(S['qs']), audio)); audio = []
+            if not S['qs'][-1].get('aud'): S['qs'][-1]['aud'] = track(out, audio)
+            script.append((len(S['qs']), audio)); audio = []
     per = any(l.startswith('@@') for _, l in sec['ls']); keep = any(l == 'K' for _, l in sec['ls'])
     for no, ln in sec['ls']:
         w = f'{level}:{no}'; t, _, r = ln.partition(' '); r = r.strip()
@@ -145,12 +146,13 @@ def compile_(level, day, k, sec, SEC, out):
             if shared and re.fullmatch('[A-J]', o.strip()): d['o'], d['a'] = shared, 'ABCDEFGHIJ'.index(o.strip())
             else: d['o'], d['a'] = opts_of(o, seed_of(level, day, k, no), w, keep)
             if notice: d['n'] = notice; notice = ''
+            if pend: d['aud'] = pend; pend = ''
             S['qs'].append(d)
         elif t == '_':
             flush(); assert '[[' in r or pend or S.get('audio'), w; S['qs'].append({'t': 'gap', 'q': r})
             if pend: S['qs'][-1]['aud'] = pend; pend = ''
         elif t == 'A': S['audio'] = '../assets/a/' + r    # dùng lại audio có sẵn cho cả bài
-        elif t == 'AA': pend = '../assets/a/' + r         # dùng lại audio có sẵn cho câu `_` ngay sau
+        elif t == 'AA': pend = '../assets/a/' + r         # dùng lại audio có sẵn cho câu `_` hoặc `?` ngay sau
         elif t == '>': S['qs'].append({'t': 'uj', 'q': r})
         elif t == '@': audio.append(speaker(r))
         elif t == '@@': audio.append(speaker(r))
@@ -173,7 +175,9 @@ def compile_(level, day, k, sec, SEC, out):
         elif t == 'M': wr['model'] = r.replace('\\n', '\n')
         else: raise SystemExit(f'{w}: không hiểu dòng "{ln}"')
     flush()
-    if audio and not per: S['audio'] = track(out, audio); script.append((0, audio))
+    if audio and not per:
+        if not S.get('audio'): S['audio'] = track(out, audio)
+        script.append((0, audio))
     if kind == 'dict':
         segs = []
         for sp, tx in dictl:

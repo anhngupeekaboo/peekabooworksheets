@@ -52,7 +52,7 @@ OW.match=(mount,pairs,fm,seed)=>{
  const bank=h('div',{class:'wbank'},h('span',{class:'lbl'},'🧩 Word Bank'));const list=h('div',{class:'ow-mlist'});mount.append(bank,list);
  const words=sh(pairs.map(p=>p.a.t),seed);const b=PK.wordBank(bank,words);
  const its=sh(pairs,seed+1).map((p,i)=>{const slot=h('span',{class:'slot'},h('span',{class:'gno'},i+1));const fb=h('div',{class:'fb',hidden:true},h('span',{class:'k'},p.a.t));
-  list.append(h('div',{class:'ow-mrow'},slot,media(p.b),fb));return b.slot(slot,[p.a.t],fb)});
+  list.append(h('div',{class:'ow-mrow'},slot,media(p.b),fb));return b.slot(slot,[p.a.t,...pairs.filter(x=>x!==p&&p.b.t&&x.b.t===p.b.t).map(x=>x.a.t)],fb)});
  PK.flow(fm,its,{unit:'chỗ',onStage:s=>{if(s==='first')b.unpick()}});
 };
 
