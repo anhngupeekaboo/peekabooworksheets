@@ -1,0 +1,212 @@
+[
+{
+"id": "w-red",
+"text": "red",
+"rate": "-20%"
+},
+{
+"id": "w-blue",
+"text": "blue",
+"rate": "-20%"
+},
+{
+"id": "w-yellow",
+"text": "yellow",
+"rate": "-20%"
+},
+{
+"id": "w-colour-the-car-red",
+"text": "Colour the car red.",
+"rate": "-20%"
+},
+{
+"id": "w-green",
+"text": "green",
+"rate": "-20%"
+},
+{
+"id": "w-pink",
+"text": "pink",
+"rate": "-20%"
+},
+{
+"id": "w-colour-the-car-blue",
+"text": "Colour the car blue.",
+"rate": "-20%"
+},
+{
+"id": "w-black",
+"text": "black",
+"rate": "-20%"
+},
+{
+"id": "w-colour-the-car-yellow",
+"text": "Colour the car yellow.",
+"rate": "-20%"
+},
+{
+"id": "w-orange",
+"text": "orange",
+"rate": "-20%"
+},
+{
+"id": "w-colour-the-car-green",
+"text": "Colour the car green.",
+"rate": "-20%"
+},
+{
+"id": "w-purple",
+"text": "purple",
+"rate": "-20%"
+},
+{
+"id": "w-colour-the-car-pink",
+"text": "Colour the car pink.",
+"rate": "-20%"
+},
+{
+"id": "w-colour-the-car-orange",
+"text": "Colour the car orange.",
+"rate": "-20%"
+},
+{
+"id": "w-colour-the-car-purple",
+"text": "Colour the car purple.",
+"rate": "-20%"
+},
+{
+"id": "w-colour-the-car-black",
+"text": "Colour the car black.",
+"rate": "-20%"
+},
+{
+"id": "w-robot",
+"text": "robot",
+"rate": "-20%"
+},
+{
+"id": "w-find-the-robot",
+"text": "Find the robot.",
+"rate": "-20%"
+},
+{
+"id": "w-ball",
+"text": "ball",
+"rate": "-20%"
+},
+{
+"id": "w-find-the-ball",
+"text": "Find the ball.",
+"rate": "-20%"
+},
+{
+"id": "w-kite",
+"text": "kite",
+"rate": "-20%"
+},
+{
+"id": "w-find-the-kite",
+"text": "Find the kite.",
+"rate": "-20%"
+},
+{
+"id": "w-teddy-bear",
+"text": "teddy bear",
+"rate": "-20%"
+},
+{
+"id": "w-find-the-teddy-bear",
+"text": "Find the teddy bear.",
+"rate": "-20%"
+},
+{
+"id": "w-train",
+"text": "train",
+"rate": "-20%"
+},
+{
+"id": "w-find-the-train",
+"text": "Find the train.",
+"rate": "-20%"
+},
+{
+"id": "w-plane",
+"text": "plane",
+"rate": "-20%"
+},
+{
+"id": "w-find-the-plane",
+"text": "Find the plane.",
+"rate": "-20%"
+},
+{
+"id": "w-doll",
+"text": "doll",
+"rate": "-20%"
+},
+{
+"id": "w-find-the-doll",
+"text": "Find the doll.",
+"rate": "-20%"
+},
+{
+"id": "w-dinosaur",
+"text": "dinosaur",
+"rate": "-20%"
+},
+{
+"id": "w-find-the-dinosaur",
+"text": "Find the dinosaur.",
+"rate": "-20%"
+},
+{
+"id": "w-hat",
+"text": "hat",
+"rate": "-20%"
+},
+{
+"id": "w-coat",
+"text": "coat",
+"rate": "-20%"
+},
+{
+"id": "w-dress",
+"text": "dress",
+"rate": "-20%"
+},
+{
+"id": "w-jacket",
+"text": "jacket",
+"rate": "-20%"
+},
+{
+"id": "w-socks",
+"text": "socks",
+"rate": "-20%"
+},
+{
+"id": "w-glasses",
+"text": "glasses",
+"rate": "-20%"
+},
+{
+"id": "w-shirt",
+"text": "shirt",
+"rate": "-20%"
+},
+{
+"id": "w-scarf",
+"text": "scarf",
+"rate": "-20%"
+},
+{
+"id": "w-balloon",
+"text": "balloon",
+"rate": "-20%"
+},
+{
+"id": "w-car",
+"text": "car",
+"rate": "-20%"
+}
+]

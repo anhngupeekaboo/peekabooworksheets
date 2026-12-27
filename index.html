@@ -51,6 +51,7 @@ section.s{padding-top:56px}
 section.s h2{font-size:40px;color:var(--navy)}
 p.sub{margin:2px 0 22px;color:var(--soft)}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+@media(min-width:760px){.levels{grid-template-columns:repeat(4,1fr)}}
 .lv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border-radius:24px;padding:18px 12px}
 .lv img{width:96px;height:96px;object-fit:contain}
 .lv h3{font-size:28px;color:var(--navy);line-height:1}
@@ -108,8 +109,10 @@ footer span{color:#FFE98A}
 <a href="#cambridge" style="background:var(--yel);box-shadow:0 5px 0 var(--yel2)">Luyện đề từng Part<span>Lần 1, Retry, Final Review</span></a>
 <a href="goc-tu-hoc/" style="background:var(--org);box-shadow:0 5px 0 var(--org2)">Góc tự học tại nhà<span>Razkids, Little Fox, TAK12…</span></a>
 </div>
-<section class="s" id="cambridge"><h2>Cambridge Courses</h2><p class="sub">Lộ trình rõ ràng từ Starters đến FCE. Chọn cấp độ của con để bắt đầu.</p>
+<section class="s" id="cambridge"><h2>Cambridge Courses</h2><p class="sub">Lộ trình rõ ràng từ Kids đến FCE. Chọn cấp độ của con để bắt đầu.</p>
 <div class="levels">
+<div class="lv" style="background:#FFE0EA"><img src="theme/boo/cute.png" alt="" width="96" height="96"><h3>Kids</h3><b class="cefr">Chưa cần biết chữ</b><p>Nhìn hình, nghe loa và chạm</p><div class="btns"><a class="pill solid" href="cambridge/kids/">Học theo topic</a></div></div>
+<div class="lv" style="background:#DDF5F2"><img src="theme/boo/read.png" alt="" width="96" height="96"><h3>Pre Starters</h3><b class="cefr">Pre và Starters</b><p>Làm quen từ vựng và chữ</p><div class="btns"><a class="pill solid" href="cambridge/pre-starters/">Học theo topic</a></div></div>
 <div class="lv" style="background:#FFF1C2"><img src="theme/boo/starters.png" alt="" width="96" height="96"><h3>Starters</h3><b class="cefr">Pre A1</b><p>Xây nền tảng tiếng Anh vững chắc</p><div class="btns"><a class="pill" href="cambridge/starters/">Luyện từng Part</a><a class="pill solid" href="cambridge/starters/#/full">Luyện full đề</a></div></div>
 <div class="lv" style="background:#FFE4CC"><img src="theme/boo/movers.png" alt="" width="96" height="96"><h3>Movers</h3><b class="cefr">A1</b><p>Phát triển kỹ năng giao tiếp cơ bản</p><div class="btns"><a class="pill" href="cambridge/movers/">Luyện từng Part</a><a class="pill solid" href="cambridge/movers/#/full">Luyện full đề</a></div></div>
 <div class="lv" style="background:#EDE6FA"><img src="theme/boo/flyers.png" alt="" width="96" height="96"><h3>Flyers</h3><b class="cefr">A2</b><p>Tự tin dùng tiếng Anh hằng ngày</p><div class="btns"><a class="pill" href="cambridge/flyers/">Luyện từng Part</a><a class="pill solid" href="cambridge/flyers/#/full">Luyện full đề</a></div></div>

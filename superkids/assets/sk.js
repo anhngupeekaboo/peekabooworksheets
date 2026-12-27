@@ -60,7 +60,7 @@
   function nextBtn(close) {
     const d = doneBtn();
     if (lastLesson() && d) return el('button', { class: 'btn green go', on: { click: () => { close && close(); d.click(); } } }, 'Con làm xong rồi');
-    return C.next ? el('a', { class: 'btn green go', href: C.next, style: 'text-decoration:none' }, lastLesson() ? 'Back to Day ➜' : 'Next exercise ➜') : null;
+    return C.next ? el('a', { class: 'btn green go', href: C.next, style: 'text-decoration:none' }, lastLesson() ? (C.topic ? 'More topics ➜' : 'Back to Day ➜') : 'Next exercise ➜') : null;
   }
   function celebrate(sc, tot) {
     const full = !tot || sc >= tot, gramT = C.type === 'gram';
@@ -72,7 +72,7 @@
     const alt = full ? el('button', { class: 'btn gray', on: { click: close } }, gramT ? 'See explanations' : 'Review')
       : gramT || LOG.length ? el('button', { class: 'btn gray', on: { click: close } }, 'See answers') : null;
     const conf = full ? el('div', { class: 'conf' }, Array.from({ length: 26 }, (_, i) => el('i', { style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s` }, rnd(['⭐', '✨', '🌟'])))) : null;
-    const msg = full ? (lastLesson() ? 'Con làm xong bài cuối của Day rồi!' : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
+    const msg = full ? (lastLesson() ? (C.topic ? 'Con làm đúng hết topic này rồi!' : 'Con làm xong bài cuối của Day rồi!') : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
       : `Con còn ${tot - sc} câu chưa đúng. Mình làm lại để đúng hết nhé!`;
     /* bài được giao, đúng hết: Boo chỉ từng bước (chụp ảnh → bài tiếp / con làm xong rồi) */
     const boo = full && nb && doneBtn() && window.PKA_SHARE ? window.PKA_SHARE(nb) : null;
@@ -612,7 +612,9 @@
   /* ---------- HEAR (thay Speakable cũ cho bé chưa biết đọc): nghe vài câu, chạm tranh theo thứ tự nghe được ---------- */
   function hear() { seqs(C.rounds, true); }
 
-  const T = { flash, match, quiz, yesno, pairs, spell, order, speak, gram, build, hear };
+  /* dạng bài theo topic: superkids/assets/sk-topic.js (chỉ trang nào cần mới nạp) */
+  const X = window.SKX ? window.SKX({ C, el, say, spk, I, pager, log, hit: () => { score++; }, setTotal: n => { total = n; } }) : {};
+  const T = { flash, match, quiz, yesno, pairs, spell, order, speak, gram, build, hear, ...X };
   if (C.type === 'gram') {
     gram();
     let played = false; const go = () => { if (played) return; played = true; say(C.ins.audio); };
