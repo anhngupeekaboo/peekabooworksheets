@@ -255,7 +255,7 @@
           Ld.set(p.k, d); box.children[0].append(d);
         });
         R.forEach(p => {
-          const d = el('div', { class: 'mi', role: 'button', style: 'justify-content:center' }, p.img ? el('img', { src: I(p.img), alt: '' }) : null, p.rtext ? el('span', { class: 'tx', style: p.img ? '' : 'font-size:clamp(15px,2.2vw,20px);line-height:1.3' }, p.rtext) : null);
+          const d = el('div', { class: 'mi', role: 'button', style: 'justify-content:center' }, p.img ? el('img', { src: I(p.img), alt: '' }) : null, p.rtext ? el('span', { class: 'tx', style: p.img ? '' : (p.rtext.length < 13 ? 'font-size:clamp(18px,3vw,26px);text-align:center' : 'font-size:clamp(15px,2.2vw,20px)') + ';line-height:1.3' }, p.rtext) : null);
           d.addEventListener('click', () => {
             if (!pick) return;
             link.forEach((x, k) => { if (x.k === p.k) link.delete(k); });   /* mỗi hình chỉ nối với 1 câu */
@@ -277,6 +277,7 @@
       n: Q.length, all: Q.length, count: () => pick.filter(x => x >= 0).length, done: i => pick[i] >= 0,
       draw: (i, body) => {
         const q = Q[i], qb = spk(q.audio);
+        if (C.passage) body.append(el('div', { class: 'tp-doc' }, ...C.passage.map(x => el('p', {}, x))));
         body.append(el('div', { class: 'nav', style: 'margin:0 0 12px' }, qb, q.text ? el('span', { style: 'color:var(--navy);white-space:pre-line;' + (q.text.length > 90 ? 'font-size:clamp(17px,2.4vw,21px);text-align:left;max-width:860px;line-height:1.45' : 'font-size:clamp(22px,3.6vw,32px)') }, q.text) : null));
         if (q.img) body.append(el('img', { class: 'big', src: I(q.img), style: 'height:min(30vh,240px);margin-bottom:12px' }));
         const longOpt = q.options.some(o => !o.img && (o.text || '').length > (C.topic && innerWidth < 640 ? 7 : 18));

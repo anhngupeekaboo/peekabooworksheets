@@ -4,6 +4,7 @@ Số 1 ở low.py và 3.txt … 6.txt, cùng tên và hình của topic.
   kiểu q: đọc và chọn từ · l: nghe và chọn · m: nối gợi ý với từ · b: xếp từ thành câu
   t: câu này đúng hay sai (T hoặc F) · r: chọn câu trả lời phù hợp · a: nghe câu nói rồi chọn câu đáp
   o: chọn từ theo câu hỏi · h: nối đầu câu với cuối câu
+  p: đọc đoạn văn rồi chọn, đoạn văn ở dòng "> …"
   g: ngữ pháp, có dòng lý thuyết "> cấu trúc | ví dụ | ghi nhớ", mỗi câu "đề | đúng | sai | sai | số dòng lý thuyết | giải thích"
 Chạy: python3 build.py [bảng buổi học.json]        tạo trang, audio.json, hinh.json
       node img.js <thư mục Fluent Emoji> hinh.json ../img
@@ -74,7 +75,7 @@ def thap(b, R):
     if t == 'first': return {'type': t, 'questions': [{'img': im(i), 'word': w, 'audio': a(w), 'opts': list(o)} for w, i, o in q]}
     raise ValueError(t)
 
-INS = {'g': ('Read the grammar table. Then choose.', 'Đọc bảng ngữ pháp, rồi bấm nút Start the exercise. Sai câu nào con được làm lại câu đó, có gợi ý.'), 'a': ('Listen and choose the best answer.', 'Nghe câu nói, rồi chọn câu đáp phù hợp nhất. Con bấm loa để nghe lại.'), 'o': ('Read the question and choose.', 'Đọc câu hỏi, rồi chọn đáp án đúng.'), 'h': ('Match the two parts of the sentence.', 'Nối phần đầu câu với phần cuối câu cho đúng.'), 't': ('Read. Right or wrong?', 'Đọc câu. Câu đúng thì chọn Right, câu sai thì chọn Wrong.'), 'r': ('Read and choose the best answer.', 'Đọc câu hỏi, rồi chọn câu trả lời phù hợp nhất.'), 'q': ('Read and choose the right word.', 'Đọc câu rồi chọn từ đúng.'), 'l': ('Listen and choose the right answer.', 'Nghe câu tả rồi chọn đáp án đúng. Con bấm loa để nghe lại.'), 'm': ('Read and match.', 'Đọc gợi ý bên trái, rồi nối với từ đúng bên phải.'), 'b': ('Listen and put the words in order.', 'Nghe câu, rồi chạm các từ theo đúng thứ tự.')}
+INS = {'p': ('Read the text. Then answer the questions.', 'Đọc đoạn văn, rồi chọn câu trả lời đúng.'), 'g': ('Read the grammar table. Then choose.', 'Đọc bảng ngữ pháp, rồi bấm nút Start the exercise. Sai câu nào con được làm lại câu đó, có gợi ý.'), 'a': ('Listen and choose the best answer.', 'Nghe câu nói, rồi chọn câu đáp phù hợp nhất. Con bấm loa để nghe lại.'), 'o': ('Read the question and choose.', 'Đọc câu hỏi, rồi chọn đáp án đúng.'), 'h': ('Match the two parts of the sentence.', 'Nối phần đầu câu với phần cuối câu cho đúng.'), 't': ('Read. Right or wrong?', 'Đọc câu. Câu đúng thì chọn Right, câu sai thì chọn Wrong.'), 'r': ('Read and choose the best answer.', 'Đọc câu hỏi, rồi chọn câu trả lời phù hợp nhất.'), 'q': ('Read and choose the right word.', 'Đọc câu rồi chọn từ đúng.'), 'l': ('Listen and choose the right answer.', 'Nghe câu tả rồi chọn đáp án đúng. Con bấm loa để nghe lại.'), 'm': ('Read and match.', 'Đọc gợi ý bên trái, rồi nối với từ đúng bên phải.'), 'b': ('Listen and put the words in order.', 'Nghe câu, rồi chạm các từ theo đúng thứ tự.')}
 VO = ('en-US-GuyNeural', 'en-GB-SoniaNeural')
 def cao(kieu, dong, R):
     if kieu == 'g':
@@ -83,11 +84,14 @@ def cao(kieu, dong, R):
             assert '___' in c and len({d, s1, s2}) == 3 and 1 <= int(h) <= len(th), c
             o, k = mix(R, d, [s1, s2]); x = th[int(h) - 1]; out.append({'text': c, 'options': [{'text': z} for z in o], 'answer': k, 'hint': x[0] + ' (' + x[1] + ')', 'explain': e})
         assert all(len(x) == 3 for x in th); return {'type': 'gram', 'theory': th, 'questions': out}
+    if kieu == 'p':
+        doan = [' | '.join(d)[1:].strip() for d in dong if d[0].startswith('>')]; assert doan
+        return {**cao('o', [d for d in dong if not d[0].startswith('>')], R), 'passage': doan}
     if kieu == 't': return {'type': 'quiz', 'questions': [{'audio': '', 'text': c, 'options': [{'text': 'Right'}, {'text': 'Wrong'}], 'answer': 'TF'.index(d)} for c, d in dong]}
     if kieu in 'qlrao':
         out = []
         for i, (c, d, *s) in enumerate(dong):
-            assert len(s) == 2 and len({d, *s}) == 3, c
+            assert len(s) == 2 and len({d, *s}) == 3, (c, d, s)
             assert kieu != 'q' or '___' in c, c
             o, k = mix(R, d, s); out.append({'audio': a(c, VO[i % 2]) if kieu in 'la' else '', **({'text': c} if kieu not in 'la' else {}), 'options': [{'text': z} for z in o], 'answer': k})
         return {'type': 'quiz', 'questions': out}
