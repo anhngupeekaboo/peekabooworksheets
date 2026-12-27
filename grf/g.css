@@ -87,3 +87,5 @@
 .g-abc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.g-abc figure{margin:0;position:relative}.g-abc img{display:block;width:100%;border:2px solid #26242b;border-radius:6px;background:#fff}.g-abc b{position:absolute;left:0;top:0;z-index:1;background:#fff;border:2px solid #26242b;border-radius:6px 0 6px 0;min-width:30px;text-align:center;color:#26242b}
 @media(max-width:700px){.g-abc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .d4.one .opt.pic .g-pic{max-width:230px}
+/* điện thoại: thanh phóng to không đè lên tên bài và nút chìa khóa */
+@media (max-width:480px){.zoom #zv,.zoom #zreset{display:none}.zbar a.home{overflow:hidden;text-overflow:ellipsis}}
