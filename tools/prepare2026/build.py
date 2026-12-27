@@ -117,7 +117,7 @@ def compile_(level, day, k, sec, SEC, out):
     """Một mục trong data → cấu hình cho PR.run."""
     S = {'pas': [], 'qs': []}; note, script, shared, audio, notice, bank = [], [], None, [], '', None
     kind, dictl, wr = 'mix', [], {}
-    cz = {}
+    cz, pend = {}, ''
     def flush():
         nonlocal audio
         if audio and S['qs'] and per:
@@ -146,7 +146,11 @@ def compile_(level, day, k, sec, SEC, out):
             else: d['o'], d['a'] = opts_of(o, seed_of(level, day, k, no), w, keep)
             if notice: d['n'] = notice; notice = ''
             S['qs'].append(d)
-        elif t == '_': flush(); assert '[[' in r, w; S['qs'].append({'t': 'gap', 'q': r})
+        elif t == '_':
+            flush(); assert '[[' in r or pend or S.get('audio'), w; S['qs'].append({'t': 'gap', 'q': r})
+            if pend: S['qs'][-1]['aud'] = pend; pend = ''
+        elif t == 'A': S['audio'] = '../assets/a/' + r    # dùng lại audio có sẵn cho cả bài
+        elif t == 'AA': pend = '../assets/a/' + r         # dùng lại audio có sẵn cho câu `_` ngay sau
         elif t == '>': S['qs'].append({'t': 'uj', 'q': r})
         elif t == '@': audio.append(speaker(r))
         elif t == '@@': audio.append(speaker(r))
@@ -267,6 +271,7 @@ def look(S, title):
     ql = {q['t'] for q in S.get('qs', [])}; tx = ' '.join(S.get('pas', []))
     if S['kind'] == 'dict': return 'Dictation', '🎧 Bấm ▶ để nghe từng đoạn rồi điền từ còn thiếu.', 'listen'
     if S['kind'] == 'write': return 'Writing', '✍️ Viết bài vào ô bên dưới, viết đủ số từ rồi bấm Nộp bài để xem bài mẫu.', 'write'
+    if title.startswith('Dictation'): return 'Dictation', '🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.', 'listen'
     au = S.get('audio') or any(q.get('aud') for q in S['qs'])
     if au: return 'Listening', '🎧 Nghe 2 lần rồi làm bài. Lời thoại chỉ hiện sau khi xem đáp án.', 'listen'
     if S.get('bank'): return 'Word bank', '👉 Bấm một từ trong khung rồi bấm vào chỗ trống phù hợp.', 'match'

@@ -30,6 +30,7 @@ python3 kids/_src/lpweb_extra.py                                        # lesson
 | `_ câu có [[ô trống]]`, `!` | điền từ; `!` bật Word bank, `! từ, từ` thêm từ thừa |
 | `> Câu đúng.` | sắp xếp từ thành câu |
 | `@ Vai: lời` / `@@ Vai: lời` | audio cho cả bài / cho câu `?` ngay trước |
+| `A file.mp3` / `AA file.mp3` | dùng lại audio đã có trong `assets/a/` cho cả bài / cho câu `_` ngay sau |
 | `D< 6.2: từ, từ` | dictation lấy lời thoại của mục 6.2 |
 | `W đề`, `min 100`, `M bài mẫu` | bài viết |
 | `# ghi chú`, `// …` | ô lý thuyết; dòng bỏ qua |
