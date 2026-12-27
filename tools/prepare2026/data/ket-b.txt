@@ -123,7 +123,19 @@ _ I'm interested in [[learning]] (learn) new languages.
 _ I like [[reading|to read]] (read) comic books before bed.
 _ Thank you for [[helping]] (help) me with my homework.
 == 6.1 Dictation · Listening Part 1
-D< 6.2: train, quarter, early, catch, stay, space, cousin, weekend, car, tree, thunderstorm, walk, dance class, friends, actors, books, expensive, cheaper
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+AA 833b8f53fc43.mp3
+_ <b>Female:</b> Excuse me. Is there a train to [[London]] at four o'clock?<br><b>Male:</b> No, but there's one at a [[quarter]] to four, madam.<br><b>Female:</b> Mm, that's too early. When's the one after that?<br><b>Male:</b> Ten past five.<br><b>Female:</b> Yes, I can [[catch]] that one.
+AA 8f252eadb511.mp3
+_ <b>Boy:</b> Mum, can my friend Josh come and stay this [[weekend]]?<br><b>Woman:</b> There won't be [[space]], I'm sorry. Auntie Susie's coming with her baby. And you'll want to spend some time with your new [[cousin]].<br><b>Boy:</b> OK. You're right. What about next weekend?<br><b>Woman:</b> That'll be fine. Grandma's coming but that's not a problem.
+AA b2ae16b2d171.mp3
+_ <b>Boy:</b> Sorry I'm late.<br><b>Teacher:</b> Did your dad have problems with the car again?<br><b>Boy:</b> The car's fine. But there was a big tree across the [[road]] near our house. I think it fell down in that terrible [[thunderstorm]] during the night, so I had to [[walk]], and it took a long time.<br><b>Teacher:</b> Oh well. Never mind.
+AA 1fe301ceb91b.mp3
+_ <b>Frances:</b> Hello?<br><b>Dennis:</b> Hi, Frances. It's me. Would you like to come to the new dance [[class]] with me on Sunday evening?<br><b>Frances:</b> I'd love to, but I can't. We've got friends coming for [[dinner]]. Do you remember Sally?<br><b>Dennis:</b> Yes, her parents are [[actors]], aren't they?<br><b>Frances:</b> That's right. Well, they're all coming over on Sunday.<br><b>Dennis:</b> OK.
+AA 22107f6572b9.mp3
+_ <b>Girl:</b> These are great books for Jack.<br><b>Boy:</b> Yes, nice! But this one is £14.30.<br><b>Girl:</b> Yes, and the other is more [[expensive]] than that. It's £15.50.<br><b>Boy:</b> OK. Let's get the [[cheaper]] one. Oh, I only have £14.00.<br><b>Girl:</b> It's OK. I've got the [[rest]]. Jack's going to love it!
 == 6.2 Listening Part 1
 ? What time does the woman's train leave? => at 3.45 / at 4.00 / *at 5.10
 @@ Female: Excuse me. Is there a train to London at four o'clock?
@@ -155,13 +167,17 @@ D< 6.2: train, quarter, early, catch, stay, space, cousin, weekend, car, tree, t
 @@ Boy: OK. Let's get the cheaper one. Oh, I only have ... there ... £14.00.
 @@ Girl: It's OK, I've got the rest. Jack's going to love it!
 == 6.3 Dictation · Listening Part 2
-D Woman: Rosie, I've found some [[information]] about that dance competition that you're [[interested]] in.
-D Woman: It's perfect for you because it's for children who are between [[thirteen|13]] and fifteen.
-D Woman: The competition's on the fourth of [[August]], but you've got to [[enter]] by the twelfth of July.
-D Woman: You don't have to send any [[money]] to enter, just a video.
-D Woman: Anyway, everything you need to know is on the [[website]]. Write down the [[address]].
-D Woman: It's going to be at the college; the one [[opposite]] the park. That's [[easy]] for you to get to.
-D Woman: And the best news is about [[prizes]]. The person who comes second gets one [[hundred]] pounds! That's a lot!
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+A a32e6941dd7f.mp3
+| Dance Competition
+| <b>Woman:</b> Rosie, I've found some information about that dance [[competition]] that you're interested in. It's perfect for you because it's for children who are between thirteen and [[fifteen]].
+| The competition's on the fourth of August, but you've got to enter by the twelfth of July. So you've still got over four weeks. You don't have to send any money to enter, just a [[video]]. I know you've already got some, but it might be a good idea to make a new one.
+| Anyway, everything you need to know is on the [[website]]. Write down the address. It's www.[[jittersea]].com. That's spelt J-I-double T-E-R-S-E-A.
+| I also found out where they're having the competition. It's going to be at the [[college]]; the one opposite the [[park]]. That's easy for you to get to.
+| And the best news is about prizes. The [[winner]] gets a hundred and seventy-five pounds, and the person who comes [[second]] gets one hundred pounds!
+| The first prize is £[[175]]. That's a lot!
 == 6.4 Listening Part 2 · Dance competition
 @ Woman: Rosie, I've found some information about that dance competition that you're interested in. It's perfect for you because it's for children who are between thirteen and fifteen. The competition's on the fourth of August, but you've got to enter by the twelfth of July. So you've still got over four weeks.
 @ Woman: You don't have to send any money to enter, just a video. I know you've already got some, but it might be a good idea to make a new one. Anyway, everything you need to know is on the website. Write down the address. It's www dot jittersea dot com. That's spelt J, I, double T, E, R, S, E, A.
@@ -317,7 +333,20 @@ _ I met a boy [[who]] plays basketball for our school team.
 _ This is the museum [[which|that]] has many dinosaur skeletons.
 _ A photographer is someone [[who]] takes beautiful pictures.
 == 12.1 Dictation · Listening Part 3
-D< 12.2: decided, course, mother, interesting, chef, half an hour, opportunity, food, spend, morning, experience, simple, eggs, happy, large, space, desserts, tests, grandmother, dishes, invite
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+! grandmother
+A fe3a98090b47.mp3
+| <b>Girl:</b> Hi Adam. Jessie told me you've decided to learn how to cook. How is the [[course]] you're doing?
+| <b>Boy:</b> Well, it was my mother who told me to do it. At first, I thought it wouldn't be so [[interesting]] as I don't want to be a [[chef]] like her. But half an hour after the class started, I [[realised]] it was a great [[opportunity]]. You know how I love good food, so making [[dishes]] can be great fun.
+| <b>Girl:</b> I'm sure it was great way to spend the day.
+| <b>Boy:</b> It was! And being in a [[kitchen]] from morning to evening was a very interesting [[experience]] ...
+| <b>Boy:</b> ... After the first half hour when the teacher told us what to use, it took me only three hours to make a very special [[meal]] with very simple foods such as cheese, vegetables and [[eggs]]. When I got back in the evening I was really happy about the [[results]].
+| <b>Girl:</b> Was the kitchen large?
+| <b>Boy:</b> Very large. There were 14 of us, but we had enough space to work.
+| <b>Girl:</b> So are you going to the course on [[desserts]] next month?
+| <b>Boy:</b> I'd love to, but I don't think I'll have enough time because next month I have a lot of tests. Anyway, I'd like to keep working in the kitchen by myself. I'd like to try to make a meal for my [[vegetarian]] grandmother. She really loves trying new dishes, so I'll see what I can do. I have an interesting [[cookbook]] with a lot of wonderful vegetable dishes.
+| <b>Girl:</b> Sounds great! I hope you'll invite me too.
 == 12.2 Listening Part 3 · A cooking course
 @ Girl: Hi Adam. Jessie told me you've decided to learn how to cook. How is the course you're doing?
 @ Boy: Well, it was my mother who told me to do it. At first, I thought it wouldn't be so interesting as I don't want to be a chef like her. But half an hour after the class started, I realised it was a great opportunity. You know how I love good food, so making dishes can be great fun.
@@ -335,7 +364,19 @@ D< 12.2: decided, course, mother, interesting, chef, half an hour, opportunity, 
 ? How many students were there? => 13 / 30 / *14
 ? Next month Adam will probably __. => do a course on desserts / *learn to make vegetarian dishes / try to invent a new dish
 == 12.3 Dictation · Listening Part 4
-D< 12.4: room, useful, flat, dinner parties, six, chairs, sales, swimming costume, department, juice bar, bicycle, tickets, flight, comfortable, bus, doctor, football player, coach, comedy, documentary, news, brother, photography
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+AA 35af051d8a3a.mp3
+_ <b>Woman:</b> Oh, that's nice, David.<br><b>David:</b> Do you like it?<br><b>Woman:</b> It goes really well in this room.<br><b>David:</b> Well, it'll be useful when I [[invite]] lots of people to my new [[flat]]. We can all sit down together.<br><b>Woman:</b> You can have dinner parties!<br><b>David:</b> It's big enough for six people. I just need more chairs now.
+AA 80f875880383.mp3
+_ <b>Man:</b> Good morning, everyone. The [[sales]] are on at our clothes [[department]]. Get your new [[swimming costume]] at 50% off. Now, at the food and drinks department, a juice bar has just opened. Taste their delicious drinks today. Finally, for those who want to buy a new [[bicycle]] or [[repair]] their old one, visit Tom's Bikes on the second floor.
+AA 8b14d55aeaaa.mp3
+_ <b>Man:</b> We were so lucky we got these last-minute [[tickets]].<br><b>Woman:</b> Yeah. But a [[flight]] home would be much faster and more [[comfortable]] than a train ride. We should have booked earlier; it was too expensive.<br><b>Man:</b> It could be worse! Last time we had to catch a bus home. It took us 9 hours to get back and we were too tired to go to work the next day.
+AA 23a1cde0fbc0.mp3
+_ <b>Woman:</b> I spoke to my friend Delilah, the doctor, and she seemed a bit [[worried]] to me. Her son told her that he was interested in becoming a football player when he finishes school. He's really good at football and his [[coach]] tells him he could play for an important team one day. I guess Delilah always hoped he would like to do what she does.
+AA d466ccd83764.mp3
+_ <b>Boy:</b> Did you watch that new [[comedy]] programme last night?<br><b>Girl:</b> No, I wanted to watch the [[documentary]] about bears after my dad watched the news.<br><b>Boy:</b> Oh, the news is so boring. My older brother always watches it. My mum and I laughed a lot during the show. It was called Crazy Cookies.<br><b>Girl:</b> That's an interesting name... The [[photography]] was amazing in the documentary.
 == 12.4 Listening Part 4
 ? What new piece of furniture has David got? => A sofa / *A table / An armchair
 @@ Woman: Oh, that's nice, David.
@@ -576,7 +617,19 @@ R Put the words in the correct order to make sentences or questions.
 > They have already chosen a present.
 > Has your sister arrived yet?
 == 21.1 Dictation · Listening Part 1
-D< 21.2: airport, working, pick, visiting, dinner, flat, shoes, sale, half price, card, flowers, Birthday, trees, concerned, nine, parents, mobile phone, camera, laptop, photographs, email
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+AA b290ea2f6799.mp3
+_ <b>Girl:</b> Will someone meet you at the [[airport]] when you get there, Lee?<br><b>Lee:</b> Yes, of course. It's a long way home. I think Mum's working, but Dad can [[pick me up]].<br><b>Girl:</b> Oh, that's alright then.<br><b>Lee:</b> And the best thing is that we're [[visiting]] Grandad on the way home. He lives in the city. We're having dinner with him in his new [[flat]]!
+AA 433f07aa2a0e.mp3
+_ <b>Girl 1:</b> I love your new shoes. How much were they?<br><b>Girl 2:</b> They were [[on sale]]. They were [[reduced]] from £60. Guess how much I paid.<br><b>Girl 1:</b> I don’t know ... um ... 40?<br><b>Girl 2:</b> No, they were only [[half price]].<br><b>Girl 1:</b> What? So you got them for £30?<br><b>Girl 2:</b> Yep! Sure did.
+AA a4d382e904dd.mp3
+_ <b>Mum:</b> Oh, this is a beautiful [[card]], Nicole.<br><b>Nicole:</b> It’s OK. I don’t like [[flowers]] much though.<br><b>Mum:</b> What about this one?<br><b>Nicole:</b> That’s nicer, but I don’t want it to say ‘Happy Birthday’ on the [[front]]. Oh, I like this one though.<br><b>Mum:</b> Oh, that is beautiful. The trees are [[lovely]].<br><b>Nicole:</b> Yes, I love it. I think I’ll get it.
+AA cca55cc359a8.mp3
+_ <b>Mum:</b> I’m a little [[concerned]] that Patrick’s not home yet.<br><b>Dad:</b> What time is it?<br><b>Mum:</b> It’s nine o’clock.<br><b>Dad:</b> What time did he say he’d be back?<br><b>Mum:</b> He said he’d be here by eight-thirty.<br><b>Dad:</b> Let’s wait for another half an hour and then we’ll call John’s parents.<br><b>Mum:</b> All right.
+AA f4b3fad516d1.mp3
+_ <b>Father:</b> Are you looking for your mobile phone again, Emily? I think I saw it in the hall.<br><b>Emily:</b> Actually, Jessie wants to [[borrow]] my camera, but I think Mum put it somewhere.<br><b>Father:</b> Perhaps try in the [[living room]]. Your mother was working there this morning on her laptop, and she said something to me about [[photographs]].<br><b>Emily:</b> Oh yes, I remember now. She wanted to email some holiday photos to Hannah in Canada.
 == 21.2 Listening Part 1
 ? Who will meet Lee at the airport? => *Dad / Mum / Grandad
 @@ Girl: Will someone meet you at the airport when you get there, Lee?
@@ -611,13 +664,14 @@ D< 21.2: airport, working, pick, visiting, dinner, flat, shoes, sale, half price
 @@ Father: Perhaps try in the living room. Your mother was working there this morning on her laptop, and she said something to me about photographs.
 @@ Emily: Oh yes, I remember now. She wanted to email some holiday photos to Hannah in Canada.
 == 21.3 Dictation · Listening Part 2
-D Fabio: Hi, it's Fabio. Sorry, you weren't at [[school]] today. I hope you're feeling [[better]].
-D Fabio: I want to tell you about our [[homework]] for English.
-D Fabio: It's much [[easier]] than our last homework when we had to write an [[advertisement]].
-D Fabio: We've got to write about a [[journey]]. Of course, it doesn't have to be [[real]].
-D Fabio: I've already started mine and I've written one [[hundred]] words.
-D Fabio: We don't have to draw a [[map]] or anything like that. If you need some [[ideas]], look at this website.
-D Fabio: That's good because it's before my [[birthday]] on the twenty-fifth.
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+! twenty-second
+A 46e7ae77d37e.mp3
+| <b>Fabio:</b> Hi, it's Fabio. Sorry, you weren't at school today. I hope you're feeling better. I want to tell you about our [[homework]] for English.
+| It's much [[easier]] than our last homework when we had to write an [[advertisement]]. This time it's a [[story]]. We've got to write about a [[journey]]. Of course, it doesn't have to be [[real]]. I've already started mine and I've written one hundred words, but actually we've got to [[write]] two hundred and fifty, so I have to write some more.
+| We have to [[include]] a [[photo]], but we don't have to draw a [[map]] or anything like that. If you need some [[ideas]], look at this [[website]]: www dot collatra dot com. That's C-O-double L-A-T-R-A. OK?
+| One last thing, the date we've got to give it to the [[teacher]]. Let me look, I wrote it down. Yeah, the twenty-second of May. That's good because it's before my [[birthday]] on the twenty-fifth, so I'll have no homework on my birthday!
 == 21.4 Listening Part 2 · Homework
 @ Fabio: Hi, it's Fabio. Sorry, you weren't at school today. I hope you're feeling better. I want to tell you about our homework for English. It's much easier than our last homework when we had to write an advertisement. This time it's a story.
 @ Fabio: We've got to write about a journey. Of course, it doesn't have to be real. I've already started mine and I've written one hundred words, but actually we've got to write two hundred and fifty, so I have to write some more. We have to include a photo, but we don't have to draw a map or anything like that.
@@ -797,7 +851,15 @@ _ We [[have visited]] this museum twice this month. (visit)
 _ Jack [[bought]] his new phone two days ago. (buy)
 _ [[Have]] you ever [[met]] a famous person? (meet)
 == 27.1 Dictation · Listening Part 3
-D< 27.2: trip, campsite, beach, lake, island, strange, flowers, adventure, ill, grandparents, cost, price, family ticket, weekend, cold, fishing, paths, trees, exploring
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+A 19801d8b1626.mp3
+_ <b>David:</b> Hello, Lucy. When did you get back from your trip? Saturday or Sunday?<br><b>Lucy:</b> Oh, Monday morning.<br><b>David:</b> Oh, OK. Where was the [[campsite]]?<br><b>Lucy:</b> This campsite wasn't by the [[beach]] like the last one, it was next to a [[lake]] - and in the middle of the lake there was a small [[island]]!
+_ <b>David:</b> Did you go anywhere interesting?<br><b>Lucy:</b> Well, we went to this [[huge]] park with lots of strange birds and wild [[flowers]] in it. Mum and Dad really like those things. There was an [[adventure]] playground, so we were happy, too!
+_ <b>David:</b> Did you take Rosie with you?<br><b>Lucy:</b> No, she was [[ill]] and Maggie was visiting her [[grandparents]], so Karen came.
+_ <b>David:</b> Did it cost a lot to get into the park?<br><b>Lucy:</b> I think the price for one [[adult]] was ten pounds fifty, but Dad got us a [[family ticket]] for nineteen pounds fifty. Karen's ticket cost four pounds fifty.
+_ <b>David:</b> What did you like best about the [[weekend]]?<br><b>Lucy:</b> On Sunday, it was too cold to go swimming, so we went across the lake to the island. Dad went [[fishing]]. Karen and I found lots of little [[paths]] going through the trees so we spent the day [[exploring]]. It was great fun!
 == 27.2 Listening Part 3 · Lucy's camping trip
 @ David: Hello, Lucy. When did you get back from your trip? Saturday or Sunday?
 @ Lucy: Oh, Monday morning.
@@ -817,7 +879,19 @@ D< 27.2: trip, campsite, beach, lake, island, strange, flowers, adventure, ill, 
 ? How much did the ticket for the family cost? => £4.50 / *£19.50 / £10.50
 ? Lucy and her friend spent Sunday __. => swimming / fishing / *exploring
 == 27.3 Dictation · Listening Part 4
-D< 27.4: album, songs, amazing, guitar, brilliant, land, temperature, bus, passport, suitcase, swimming, money, headache, homework, cold, job, experience, foreign, pity, tennis, better, camping, cancelled, championship
+K
+R 🎧 Bấm ▶ để nghe. Bấm một từ trong Word bank rồi bấm vào chỗ trống phù hợp.
+!
+AA fece389cbbaa.mp3
+_ <b>Girl:</b> Have you heard the new [[album]] by The Yesterdays?<br><b>Boy:</b> Yes, I bought it last week and listened to all of the [[songs]] on it. It's OK, but it isn't amazing. What do you think of it?<br><b>Girl:</b> It's quite good, but I prefer the songs on their last album. The guitar player wrote all of them. Their last album was [[brilliant]].<br><b>Boy:</b> Yes, it was.
+AA deee79611d57.mp3
+_ <b>Woman:</b> We're about to land at London airport soon. It's a sunny day there with a [[temperature]] of 18 degrees, which is good news because all the [[gates]] are full so you'll need to wait for a bus to the airport building. Once you are inside the airport, you'll have to show your [[passport]] before you can collect your suitcase or [[rucksack]].
+AA 759a6b4748d9.mp3
+_ <b>Boy:</b> Are you coming swimming after school? I've got enough money for both of us if you haven't got any.<br><b>Girl:</b> I've got [[plenty]], thanks, but I don't want to make this [[headache]] worse.<br><b>Boy:</b> Oh, come on! Is it because we've got some homework? You can do it afterwards.<br><b>Girl:</b> I can, but I'm getting a cold, so I really don't want to go.
+AA ed668bdae497.mp3
+_ <b>Woman:</b> I'm so sorry I didn't get that job. I have never been late before. I have a lot of [[experience]] working as a [[teacher]]. Also, there were many other people who wanted this job, because you have to work for three months in a [[foreign]] country and most people don't want to do that. But I do. It's a pity I went to the right place but not at the right time.
+AA efa274a24596.mp3
+_ <b>Mr Jones:</b> Could I ask you about the tennis match on Saturday?<br><b>Lyn:</b> Of course, Lyn. You missed class yesterday. Do you feel better?<br><b>Mr Jones:</b> Oh, I wasn't ill. We were camping in Switzerland for a week and our flight was [[cancelled]] on Sunday. We flew on Monday [[instead]].<br><b>Mr Jones:</b> Oh, OK. So, next Saturday's really important. If we win, we'll win the [[championship]]
 == 27.4 Listening Part 4
 ? What do they say about it? => It's their best album ever / All the songs on it were written by the guitar player / *It isn't as good as their last album
 @@ Girl: Have you heard the new album by The Yesterdays?
