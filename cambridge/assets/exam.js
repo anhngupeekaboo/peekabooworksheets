@@ -513,7 +513,7 @@ EX.app=async(opt)=>{
   c.append(h('h2',{},h('span',{class:'tag'},index.level),' ',test.title));
   test.papers.forEach(p=>{
    c.append(h('h3',{},p.name+(p.minutes?' · '+p.minutes+' minutes':'')));if(test.note)c.append(h('p',{class:'sub'},test.note));
-   const pg=progGet(index.level,test.id);c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}return a})));
+   const pg=progGet(index.level,test.id);c.append(h('div',{class:'plist'},...p.parts.map(x=>{const d=pg[x.code];const a=link(x.name,'#/t/'+test.id+'/p/'+x.code);if(x.type!=='write')a.dataset.gr=10;if(d){a.classList.add('done');a.append(h('span',{class:'ok'},' ✓ '+d.first+'/'+d.n))}return a})));
    const pp=p.parts.map(x=>Object.assign({paperName:p.name},x));
    if(!test.practiceOnly){const pb=h('div',{class:'btns pbar'});
     const b1=h('button',{class:'btn ghost',type:'button'},'🖨 Print '+p.name);b1.onclick=()=>EX.print(V,pp,'ws',index.level+' · '+test.title);

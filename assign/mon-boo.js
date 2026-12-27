@@ -60,7 +60,7 @@
   function doc() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
   function diem(s, t) { return Math.max(1, Math.min(10, Math.round(s / t * 10))); }
   /* 100 món các nước (mon-100.js): mã món là chữ (pho, banhmi…), mười món gốc mã là số 1 đến 10. Mỗi mức gr có nhiều món; món của một bài luôn cố định theo địa chỉ bài. Chưa nạp xong thì dùng món gốc */
-  var THEM = {}, MUCM = {}; function napThem() { (window.PKMON100 || []).forEach(function (m) { THEM[m[0]] = m; (MUCM[m[1]] = MUCM[m[1]] || []).push(m[0]); }); }
+  var THEM = {}, MUCM = {}, du = 0; function napThem() { du = 1; (window.PKMON100 || []).forEach(function (m) { THEM[m[0]] = m; (MUCM[m[1]] = MUCM[m[1]] || []).push(m[0]); }); }
   if (window.PKMON100) napThem(); else { var sm = document.createElement('script'); sm.src = new URL('mon-100.js?v=1', document.currentScript.src).href; sm.onload = napThem; document.head.append(sm); }
   function chon(k, d) { var L = [d].concat(MUCM[d] || []), h = 7, i; k = String(k).replace(/^\/peekabooworksheets\/|(index\.html)?$/g, '') + d; for (i = 0; i < k.length; i++) h = Math.imul(h ^ k.charCodeAt(i), 16777619) >>> 0; h ^= h >>> 15; return L[(h >>> 0) % L.length]; }
   function tenMon(d) { return THEM[d] ? THEM[d][2] : MON[d - 1][0]; }
@@ -148,9 +148,23 @@
       return L.filter(function (x) { return x.con && nay - x.tu < 30 * 864e5 && nay - Math.max(x.tu, xong) >= 3 * 864e5; }).sort(function (x, y) { return y.tu - x.tu; })[0] || null;
     } catch (e) { return null; }
   }
+  /* món ăn to trong ô có data-gr (web Cambridge): bé thấy trước món và số gr nhận được. Toa tàu: ba món của các bài đầu; vòng tròn bài, vé đề, Part của đề: một món.
+     Chưa ăn: +10; đã ăn: ✓ và số gr. Đợi đủ 100 món mới vẽ để món không đổi giữa chừng */
+  function mon1(a) {
+    if (!du) return; var h = a.getAttribute('href'), k = trang() + h, b = be(), B = b && doc()[b] || {}, max = +a.dataset.gr, n = B[k] || 0, toa = a.classList.contains('hwa'), L = [], x, i;
+    if (!/\/p\//.test(k)) for (x in B) if (x.indexOf(k + '/p/') === 0 && !/\/cao$/.test(x)) n += B[x];
+    if (toa) for (i = 1; i <= Math.min(9, max / 10) && L.length < 3; i++) { x = chon(k + '/p/b' + i, 10); if (L.indexOf(x) < 0) L.push(x); } else L = [chon(k, max === 10 && n || 10)];
+    [].forEach.call(a.querySelectorAll('.mb-to,.mb-gr'), function (e) { e.remove(); });
+    var o = document.createElement('span'), g = document.createElement('span'); o.className = 'mb-to'; g.className = 'mb-gr' + (n ? ' da' : ''); L.forEach(function (m) { o.append(hinh(m)); });
+    g.textContent = !n ? '+' + max + (max > 10 || a.closest('.plist') ? 'gr' : '') : max === 10 && !a.closest('.plist') ? '✓' + n : toa ? n + '/' + max + 'gr' : '✓ ' + n + 'gr'; a.classList.add('mb-mo');
+    if (toa) { a.querySelector('.hvi').append(o); a.querySelector('.hbx').append(g); }
+    else if (a.classList.contains('lst')) { o.append(g); a.querySelector('b').after(o); }
+    else a.append(o, g);
+  }
   /* món ở góc các ô: Part của đề thi thử, bài trong một Part (món của bài đó); toa Part, vé đề thi (món ngon nhất và tổng điểm các bài bên trong) */
   function goc() {
-    var b = be(), B = b && doc()[b] || {}; [].forEach.call(document.querySelectorAll(':is(.plist a,.lst,.lcw a,.hwa,.htk a)[href^="#/t/"]'), function (a) {
+    [].forEach.call(document.querySelectorAll('a[data-gr][href^="#/t/"]'), mon1);
+    var b = be(), B = b && doc()[b] || {}; [].forEach.call(document.querySelectorAll(':is(.plist a,.lst,.lcw a,.hwa,.htk a)[href^="#/t/"]:not([data-gr])'), function (a) {
       var k = trang() + a.getAttribute('href'), cu = a.querySelector('.mb-g'), top = B[k] || 0, n = top; if (cu) cu.remove();
       if (!/\/p\//.test(k)) for (var x in B) if (x.indexOf(k + '/p/') === 0) { n += B[x]; top = Math.max(top, B[x]); }
       a.classList.toggle('mb-co', !!n); if (!n) return;
@@ -161,11 +175,18 @@
     '@keyframes mb-tung{0%,100%{transform:scale(1.08,.88)}45%,55%{transform:translateY(-24px) scale(.95,1.06)}}@keyframes mb-xoay{0%{transform:rotate(0)}70%,100%{transform:rotate(360deg)}}@keyframes mb-dance{0%,100%{transform:translateX(-12px) rotate(-11deg)}25%{transform:translateY(-8px)}50%{transform:translateX(12px) rotate(11deg)}75%{transform:translateY(-8px)}}@keyframes mb-bale{0%{transform:scaleX(1)}25%{transform:translateY(-9px) scaleX(.12)}50%{transform:translateY(-13px) scaleX(-1)}75%{transform:translateY(-9px) scaleX(.12)}100%{transform:scaleX(1)}}@keyframes mb-shake{0%,100%{transform:translateX(-6px) rotate(-5deg)}50%{transform:translateX(6px) rotate(5deg)}}@keyframes mb-not{0%{opacity:0;transform:translateY(14px)}40%{opacity:1}100%{opacity:0;transform:translateY(-22px) rotate(14deg)}}' +
     '.mb-mua.k0 u{animation:mb-tung .62s ease-in-out 13}.mb-mua.k1 u{animation:mb-xoay 1.3s ease-in-out 6;transform-origin:50% 60%}.mb-mua.k2 u{animation:mb-dance 1s ease-in-out 8}.mb-mua.k3 u{animation:mb-bale 1.5s linear 5}.mb-mua.k4 u{animation:mb-shake .17s ease-in-out 46 alternate}@media(prefers-reduced-motion:reduce){.mb-mua u,.mb-mua b{animation:none!important}}' +
     '.mb-b{display:block;font-style:normal;flex:none}.mb-b svg{display:block;width:100%;height:100%}.mb-roi{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483640}@media print{.mb-roi{display:none}}.mb-i{display:block;width:30px;height:30px;flex:none;cursor:pointer}.mb-d{display:inline-grid;grid-template-columns:auto auto;align-items:center;justify-content:start;gap:1px 8px;min-width:0;color:#C2410C;font-weight:800;line-height:1.15}.mb-d b{font-weight:800;min-width:0}.mb-d small{grid-column:1;grid-row:2;font:700 13px/1.2 Nunito,sans-serif;color:#4A4F75}.mb-d .mb-l{grid-column:2;grid-row:1/span 2}button.mb-l{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:#32469D;color:#fff;cursor:pointer;box-shadow:none}.mb-i svg{display:block;width:100%;height:100%}' +
-    '.mb-g{position:absolute;top:-15px;right:-13px;width:30px;height:30px}.mb-n{position:absolute;right:-7px;bottom:-3px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#C2410C;border:2px solid #fff;box-sizing:border-box;color:#fff;font:800 11px/14px Nunito,sans-serif;text-align:center}.plist a.mb-co{position:relative;margin:8px 10px 2px 0}.hwa.mb-co,.htk a.mb-co{position:relative}.hwa .mb-g{top:-12px;right:-4px;width:36px;height:36px;z-index:2}.hwa.me .mb-g{right:auto;left:-15px}.hwa .mb-i{width:36px;height:36px}.htk .mb-g{top:-10px;right:-4px;z-index:2}.lst .mb-g{top:-11px;right:-7px;width:32px;height:32px;z-index:3}.lst .mb-i{width:32px;height:32px}.lcw .mb-g{top:1px;right:6px;width:26px;height:26px;z-index:2}.lcw .mb-i{width:26px;height:26px}'; document.head.append(st);
+    '.mb-g{position:absolute;top:-15px;right:-13px;width:30px;height:30px}.mb-n{position:absolute;right:-7px;bottom:-3px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#C2410C;border:2px solid #fff;box-sizing:border-box;color:#fff;font:800 11px/14px Nunito,sans-serif;text-align:center}.plist a.mb-co{position:relative;margin:8px 10px 2px 0}.hwa.mb-co,.htk a.mb-co{position:relative}.hwa .mb-g{top:-12px;right:-4px;width:36px;height:36px;z-index:2}.hwa.me .mb-g{right:auto;left:-15px}.hwa .mb-i{width:36px;height:36px}.htk .mb-g{top:-10px;right:-4px;z-index:2}.lst .mb-g{top:-11px;right:-7px;width:32px;height:32px;z-index:3}.lst .mb-i{width:32px;height:32px}.lcw .mb-g{top:1px;right:6px;width:26px;height:26px;z-index:2}.lcw .mb-i{width:26px;height:26px}' +
+    '.mb-gr{font:800 13px/1.25 Nunito,sans-serif;color:#C2410C;white-space:nowrap}.mb-gr.da{color:#17633F}' +
+    '.hwa.mb-mo .hvi>i,.hwa.mb-mo .hbx small,.htk .mb-mo small{display:none}.hwa .mb-to{display:flex;justify-content:center;align-items:center}.hwa .mb-to .mb-i{width:34px;height:34px;margin:0 -3px}.hwa .mb-gr{font-size:13.5px;line-height:17px;margin-top:3px;padding:0 7px;border-radius:9px;background:#fff}' +
+    '.htk .mb-mo .mb-to{order:-1}.htk .mb-to .mb-i{width:32px;height:32px}.htk .mb-mo b{font-size:20px;line-height:1}' +
+    '.lst .mb-to{position:relative;display:grid;place-items:center;box-sizing:border-box;width:58px;height:58px;margin:0 auto 7px;border:4px solid #2f8fe0;border-radius:50%;background:#fff}.lst .mb-to .mb-i{width:38px;height:38px}.lst:hover .mb-to{transform:scale(1.08)}.lst.ok .mb-to{border-color:#35a75a;background:#E3F6E8}.lst.me .mb-to{border-color:#e8405f;background:#FFF3B0;box-shadow:0 0 0 4px #fff}' +
+    '.lst.mb-mo b{position:absolute;left:-5px;top:-7px;z-index:3;box-sizing:border-box;width:auto;min-width:25px;height:25px;margin:0;padding:0 4px;border:2px solid #fff;border-radius:13px;background:#32469D;color:#fff;font-size:14px;line-height:1;box-shadow:none}.lst.mb-mo:hover b{transform:none}' +
+    '.lst .mb-gr{position:absolute;right:-9px;bottom:-5px;padding:0 5px;border:2px solid #fff;border-radius:12px;background:#C2410C;color:#fff;font-size:12.5px;line-height:18px}.lst .mb-gr.da{background:#17633F}' +
+    '.plist .mb-mo{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}.plist .mb-to .mb-i{width:28px;height:28px}@media print{.mb-to,.mb-gr{display:none!important}}'; document.head.append(st);
   window.PKMon = { MON: MON, diem: diem, ten: tenMon, chon: chon, dong: dong, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap, doi: doi };
   document.addEventListener('pk:parts', goc); document.addEventListener('pk:vao', moGui); goc(); moGui();
   /* bấm vào hình món (bảng vinh danh, phiếu khen…) thì nghe đọc tên món; hình nằm trong nút hoặc liên kết thì để yên cho nút chạy */
   document.addEventListener('click', function (e) { var i = e.target.closest && e.target.closest('.mb-i[data-mon]'); if (i && !i.closest('a,button,label')) { e.stopPropagation(); noi(['mon-' + i.dataset.mon]); } }, true);
-  if (sm) sm.addEventListener('load', goc);
+  if (sm) { sm.addEventListener('load', goc); sm.addEventListener('error', function () { du = 1; goc(); }); }
   var cho; addEventListener('resize', function () { clearTimeout(cho); cho = setTimeout(goc, 200); });   /* đường ray vẽ lại khi đổi cỡ màn hình */
 })();
