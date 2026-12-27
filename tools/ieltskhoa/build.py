@@ -375,6 +375,8 @@ def hub(d, part, items, subs):
 F, M = 'en-GB-SoniaNeural', 'en-GB-RyanNeural'
 VOICE = {'Marco': M, 'Woman': F, 'Man': M, 'Teacher': F, 'Student': 'en-GB-LibbyNeural', 'Captain': F, 'Ada': F, 'Announcer': 'en-GB-ThomasNeural', 'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural'}
 
+VOICE.update(khoa.GIONG)
+
 RATE = lambda d, x: '+0%'   # mọi bài nghe ở tốc độ thường
 
 def lines_audio(jobs, joins, out, name, lines, gap, rate='-10%'):

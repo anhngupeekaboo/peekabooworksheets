@@ -5,6 +5,7 @@ Trong @page, mỗi khối bắt đầu bằng +. Câu hỏi: «câu [[đáp án|
 Trong bài đọc, {{3 câu chứa đáp án}} đánh dấu chỗ có đáp án câu 3. Câu hỏi của bài đọc, bài nghe tự đánh số:
 T/Y = True/False hoặc Yes/No, C = chọn A B C (D), M = điền chữ cái, P/N/R = đoạn, gạch đầu dòng, HTML có ô trống, H = tiêu đề."""
 import re, importlib
+import khoa
 
 BY = {}      # từ -> dòng từ vựng của khóa này
 FAM = {}
@@ -150,7 +151,7 @@ def load(path, C, unit, old):
             q = [_q(l, w) for l in body]; assert len(q) == 10, (w, len(q)); p = next(x for x in d['hw'] if x['t'] == 'page'); p['sub'] += ' · word families'
             p['blocks'].append({'b': 'set', 'tag': 'Part C', 'title': 'Word families · 10 questions', 'r': '🔤 Questions 1–5: change the word in CAPITALS so that it fits the gap. Questions 6–10: choose the word that goes with the other words.', 'qs': q, 'cls': ' o2'}); continue
         if k == 'dict':
-            seg = [[[x.split(': ', 1)[0], x.split(': ', 1)[1]] for x in l.split(' // ')] for l in body]; d[part].append({'t': 'dict', 'title': a[0], 'segs': seg}); continue
+            seg = [[[x.split(': ', 1)[0], x.split(': ', 1)[1]] for x in l.split(' // ')] for l in body]; assert not {y[0] for l in seg for y in l} - khoa.CO_GIONG, (w, 'chưa có giọng', seg); d[part].append({'t': 'dict', 'title': a[0], 'segs': seg}); continue
         if k == 'bank': d[part].append({'t': 'page', 'bank': 1, 'boo': 'tick', 'group': 'Formula bank', 'title': 'Formula bank', 'sub': '', 'say': a[0], 'blocks': [{'b': 'bank'}, {'b': 'set', 'tag': 'Step 2', 'title': f'Which formula do you need? · {len(body)} questions', 'qs': [_q(l, w) for l in body]}]}); continue
         if k == 'page':
             assert len(a) == 5, (w, len(a)); x = dict(zip(('boo', 'group', 'title', 'sub', 'say'), a), t='page', blocks=[]); bs = []
@@ -169,7 +170,7 @@ def load(path, C, unit, old):
             else: cur.append(l)
         x['ans'], x['ex'] = [], []; form, x['ans'], x['ex'] = _form(f, w)
         if tm: x['timer'] = tm
-        if k == 'listen': x['form'] = form; x['audio'] = [l.split(': ', 1) for l in txt]; assert all(len(l) == 2 for l in x['audio']), (w, [l for l in x['audio'] if len(l) != 2])
+        if k == 'listen': x['form'] = form; x['audio'] = [l.split(': ', 1) for l in txt]; assert all(len(l) == 2 for l in x['audio']), (w, [l for l in x['audio'] if len(l) != 2]); assert not {l[0] for l in x['audio']} - khoa.CO_GIONG, (w, 'chưa có giọng', {l[0] for l in x['audio']} - khoa.CO_GIONG)
         else:
             x['qs'] = form; t = '\n'.join(f'<p><b>{l[1]}</b> &nbsp;{l[4:]}</p>' if re.match(r'\[[A-K]\] ', l) else (l if l.startswith('<') else f'<p>{l}</p>') for l in txt)
             while re.search(r'\{\{\d+ ', t):

@@ -1,0 +1,313 @@
+# 11 | Review of Units 13 and 14 | plan | Complete 5–6.5 SB page 46 (Vocabulary and grammar review, Unit 3)
+nomatch 1
+mins 6 4 20 7 33 20
+path Trends in Task 1 · both views in Task 2 | A reading with old question types · Formula bank · repair weak sentences with the four criteria · from Part 2 to Part 3 | Mock test 7: Listening, Task 2 and Speaking in class
+book Complete 5–6.5 SB page 46 · Read your corrected report (Day 5) and essay (Day 10) again
+app Speaking app: Part 2 and Part 3, a language you would like to learn
+@flash words that get lost
+old mother tongue, vocabulary, native speaker, observation, extract, instinct, linguist, memorable, academic, attend, seminar, approach, session, interval, illiterate, attendance
+@use wear off | to become weaker and disappear slowly | The effect of the coffee wore off after an hour. | mất dần tác dụng
+She is a native speaker ___ Arabic. :: of|in|from|for :: <b>a native speaker of</b>.
+We had to make careful ___ of the birds. :: observations|lectures|dialects|privileges :: <b>make observations</b>: ghi nhận khi quan sát.
+The excitement of the first day soon wore ___. :: off|out|up|down on :: Phrasal verb <b>wear off</b>: mất dần.
+There will be a short ___ between the two parts of the show. :: interval|session|extract|attendance :: <b>a short interval</b>: khoảng nghỉ ngắn.
+Ducks swim ___. Nobody shows them how. :: instinctively|instinct|instinctive|instincts :: Bổ nghĩa cho động từ swim cần trạng từ.
+He studied ___ at university. :: linguistics|linguistic|linguist|linguists’ :: Tên ngành học: <b>linguistics</b>.
+I will never ___ the whole poem. :: memorise|memory|memorable|memories :: Sau will never cần động từ.
+The flight ___ brought us water. :: attendant|attendance|attend|attending :: Người phục vụ: <b>attendant</b>.
+The programme helps [[illiterate]] adults to learn to read. (LITERATE) :: Họ học đọc, nên cần nghĩa phủ định: tiền tố <b>il-</b>.
+Her talk was so [[memorable]] that I can still repeat it. (MEMORY) :: Sau so cần tính từ: đuôi <b>-able</b>.
+@read Reading | Reading – The man who collected languages | Flow-chart completion, Pick from a list, Short answer · 11 questions | He knew more than sixty languages, and he used them to say as little as possible!
+qtitle Questions 1–4
+ptitle The man who collected languages
+rub Complete the flow-chart. Choose ONE WORD ONLY from the passage for each answer.
+post If you could speak one more language tomorrow, without any work, which one would it be?
+pre In a flow-chart, the information is ___. :: in the order of time|in the order of the alphabet|not in any order :: Theo trình tự thời gian.
+pre A diplomat works ___. :: for his or her country, often abroad|in a hospital|on a farm :: Nhà ngoại giao.
+pre For short answers, you must watch ___. :: the word limit|the picture|the title :: Giới hạn số từ.
+---
+H The life of Emil Krebs
+N As a boy, he finds a French [[newspaper]] and a dictionary :: Anh nhận một tờ <b>newspaper</b> cũ và một cuốn từ điển.
+N ⬇ At university, he studies law, but he spends his nights on languages. He chooses the hardest one: [[Chinese]] :: Ngôn ngữ khó nhất: <b>Chinese</b>.
+N ⬇ In Beijing, he works as an [[interpreter]] :: Làm <b>interpreter</b> cho sứ quán.
+N ⬇ After his death, his [[brain]] is given to scientists :: Bộ <b>brain</b> được tặng cho viện nghiên cứu.
+H Questions 5–8
+P Which TWO facts are true about his way of learning? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;He learned at night, standing up.
+N B. &nbsp;He used films.
+N C. &nbsp;He had a fixed plan for every day of the week.
+N D. &nbsp;He learned only from native speakers.
+N E. &nbsp;He travelled to every country.
+P Answers: [[A]] and [[C]] :: Ông đi vòng quanh bàn, <b>đứng học ban đêm</b>. ;; Mỗi <b>ngày trong tuần</b> dành cho một nhóm ngôn ngữ.
+P Which TWO things surprised people about him? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;He was very poor.
+N B. &nbsp;He didn’t like to talk.
+N C. &nbsp;He could not write.
+N D. &nbsp;He forgot his own language.
+N E. &nbsp;He knew the rules of the palace better than the people there.
+P Answers: [[B]] and [[E]] :: Biết hơn 60 ngôn ngữ mà <b>ít nói</b>. ;; Biết luật lệ trong cung <b>rõ hơn cả người ở đó</b>.
+H Questions 9–11
+P Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+P What did he eat for dinner almost every day? [[cold meat]] :: Bữa tối của ông gần như luôn là <b>cold meat</b>.
+P Who had to call him to the table? [[his wife|wife]] :: <b>His wife</b> phải gọi ông.
+P According to the scientists, what may make a brain special? [[training]] :: Có thể bộ não khác vì <b>training</b>, không chỉ do bẩm sinh.
+---
+Emil Krebs was born in 1867, the son of a carpenter in a small town in the east of Germany. The story of his life begins with a piece of paper. {{1 One day, at the age of about nine, he found an old French newspaper, and a teacher gave him a dictionary, probably as a joke.}} A few weeks later, the boy came back and spoke to the teacher in French. The words were right. The pronunciation was his own.
+By the end of school, he knew twelve languages. {{2 He studied law, but at night, he went on collecting. When he was asked at the language school in Berlin which language he wanted to learn, he answered, “The hardest one.” They gave him Chinese.}} {{3 It changed his life: in 1893, he was sent to Beijing, where he became the interpreter of the German embassy.}} He stayed for more than twenty years. It is said that {{8 even people at the palace asked him for advice, because he knew their old rules and their formal language better than they did.}} The ruler of China herself liked to drink tea with the strange, serious German.
+How did he do it? There was no secret, only discipline. {{5 He learned at night, often until four in the morning, and he walked around his table while he was reading, because he was afraid that he would fall asleep on a chair.}} {{6 Every day of the week belonged to certain languages: Turkish on one day, Hungarian and Finnish on another, and so on, so that nothing could wear off.}} He even used one language to learn the next. {{10 His wife had to call him to the table}}, and {{9 dinner was cold meat almost every day}}, since he found cooking a waste of time.
+When he died in 1930, he had studied more than a hundred languages, and he could use over sixty of them. {{7 The surprising thing is that this man, who could have talked to half of the world, did not like talking.}} One of his colleagues complained that Krebs was able to be silent in sixty languages.
+{{4 His brain was given to a research institute, where it still is today.}} When scientists examined it more than seventy years later, they found that one area, which is important for speech, was built differently from that of other people. Was he born like that, or {{11 did all those nights around the table change his brain through training?}} Nobody can say for sure. But if you want to try it, the method is simple: choose a language, stand up, and start walking.
+@bank All the Writing formulas of this course live here. Choose one, say your own sentence, then tap to check.
+You want to put a rise and a fall into one sentence. :: rose to X, before falling to Y|A accounts for X%|In other words, … :: Unit 13: before + V-ing.
+You want to say what happened after the highest point. :: After reaching a peak of …, the figure fell|Both A and B rose|It is often argued that … :: Unit 13: After reaching a peak.
+Formula: The figure fell [[by]] 30, from 80 to 50. :: Unit 13: by + mức chênh lệch.
+You want to say how the difference between two lines changed. :: The gap between A and B narrowed|There was a rise of 20|Overall, while … :: Unit 13: The gap between.
+You want to give the big picture without numbers. :: Overall, while A …, B …|from X to Y|a rise of 200 :: Unit 13: overview.
+You want to give the view of other people. :: Those who support this view argue that …|I am convinced that …|Overall, … :: Unit 14: nêu quan điểm của người khác.
+You want to explain your idea again in simpler words. :: In other words, …|On the other hand, …|In conclusion, … :: Unit 14: In other words.
+You want to change to the second view. :: Others, however, argue that …|For example, …|As a result, … :: Unit 14: Others, however.
+Formula: While there is some truth [[in]] this view, I would argue that … :: Unit 14: some truth in.
+You want to begin the essay with both views in new words. :: It is often argued that …, whereas others maintain that …|To sum up, …|To illustrate this, … :: Unit 14: mở bài.
+You want to give your strongest reason. :: What matters most is that …|In 2005, …|such as … :: Unit 14: lý do quyết định.
+Formula: This allows children [[to discover]] their talents. (discover) :: Unit 14: allow + người + to V.
+@page tick | Writing Task 1 + 2 | Writing – Think like an examiner | The four marking criteria · repair weak sentences | The examiner asks four questions about your text. Ask them first!
++ text
+<h3>The four questions of the examiner</h3><ul class="cues"><li><b>Task:</b> Did you answer the whole question? Is there an overview, or a clear opinion?</li><li><b>Order:</b> Is there one topic in each paragraph? Do the ideas follow each other?</li><li><b>Words:</b> Are the words exact? Do you repeat the same word all the time?</li><li><b>Grammar:</b> Are there different kinds of sentences? Are the verbs right?</li></ul>
++ drill
+* Task: is the answer complete? | Task 1: overview + key numbers · Task 2: both views + my opinion | Weak: “Books fell and apps rose.” Strong: “**Overall,** books became less popular, **while** apps rose sharply.” | An essay without an opinion can’t get band 6
+A report has four paragraphs, but no overview. Which criterion is weak? :: Task|Grammar|Words :: Thiếu tổng quan: Task.
+The essay discusses only one view. What is missing? The [[second]] view. (2nd) :: Thiếu quan điểm hai.
+Which sentence gives a clear opinion? :: I am convinced that both are necessary.|There are many opinions.|This is a big topic. :: Rõ ý kiến.
+A report ends with “I think books are better”. ___ :: Take it out.|Keep it.|Write it first. :: Task 1 không ý kiến.
+The task asks for 250 words, and you have 190. Which criterion suffers? [[Task]] :: Thiếu chữ: Task.
+Which overview is stronger? :: Overall, sales of both types fell, although electronic ones rose at first.|Overall, 90 and 10.|Overall, there are two lines. :: Ý chính, không số.
+The question is about primary schools. You write about universities. ___ :: You are off the topic.|That’s fine.|You get extra points. :: Lạc đề.
+Every main idea needs an explanation and an [[example]]. :: Ví dụ.
+Which one is a complete answer? :: view 1, view 2, my opinion|view 1, view 1|my opinion only :: Đủ ba phần.
+~The overview should come before the details. :: Tổng quan trước chi tiết.
+* Order: do the ideas follow each other? | However, … · As a result, … · This is because … · this / these + noun | “Many pupils are nervous. **This problem** …” | One linking word per sentence is enough
+“Exams are stressful. ___, some students can’t sleep.” :: As a result|However|For example of :: Kết quả.
+“Homework is useful. ___, too much of it is harmful.” :: However|Because|Such as :: Đối lập.
+One paragraph should have one main [[topic|idea]]. :: Mỗi đoạn một ý.
+“Many children are tired. ___ problem is getting worse.” :: This|These|Those :: this + danh từ số ít.
+Which text is overloaded? :: Firstly, moreover, in addition, also, besides, it is useful.|This is because it saves time.|However, it is expensive. :: Quá nhiều từ nối.
+“Apps rose in 2015. ___ popularity did not last.” :: Their|Its|There :: Đại từ thay cho Apps.
+“The first view is common. The second [[one]] is newer.” :: one thay cho view.
+Put “however” here: “Some teachers, [[however]], disagree.” :: Giữa hai dấu phẩy.
+“the former … the latter …” means ___. :: the first … the second …|the old … the new …|the good … the bad … :: cái trước, cái sau.
+~This is because they are afraid of mistakes. :: This is because + câu.
+* Words: are they exact? | important → essential · good → effective · get → receive, become · thing → problem, reason | Weak: “It is a good thing.” Strong: “It is **an effective method**.” | Don’t use a word that you can’t spell
+“The method is good.” Better: “The method is [[effective]].” (e…) :: Từ chính xác hơn.
+“Exams make students ___.” :: anxious|bad|a thing :: anxious: lo lắng.
+“There are many things that cause this.” Better: “many ___” :: factors|stuffs|somethings :: factors: yếu tố.
+“big fall” → “[[sharp]] fall” (s…) :: a sharp fall.
+“Children get tired” → “Children ___ tired” :: become|do|receive :: become.
+“People who go to school” = “[[students|pupils]]” :: Một từ thay cho cả cụm.
+“The number went up a lot” → “The number rose ___.” :: considerably|muchly|bigly :: đáng kể.
+Which word is spelled right? :: necessary|neccessary|necesary :: Một c, hai s.
+“very, very important” = “[[essential]]” (e…) :: essential.
+~This method is more effective than cramming. :: So sánh hơn.
+* MIX
+“Although many people <u>is</u> against it, …” Correct verb: [[are]] :: people số nhiều.
+Which sentence is the most complex, and still correct? :: Pupils who are interested in a subject remember it better.|Pupils like it and they like it.|Pupils it like better because. :: Có mệnh đề quan hệ, đúng.
+“In 2010, 50% of teenagers <u>has used</u> apps.” Correct: [[used]] apps :: Mốc quá khứ.
+“The graph shows the number of sales.” Which criterion checks spelling? :: Words|Task|Order :: Chính tả thuộc Lexical Resource.
+“Exams, which many students are afraid [[of]], are common.” :: afraid of.
+“Homework is boring. Homework is long. Homework is bad.” What is the main problem? :: The words and sentences are repeated.|The spelling is wrong.|It is too long. :: Lặp từ, câu ngắn.
+Which one is correct? :: Neither view is completely wrong.|Neither view are completely wrong.|Neither views is wrong. :: Neither + danh từ số ít + số ít.
+“If children <u>will choose</u>, they will learn.” Correct: If children [[choose]], they will learn. :: If + hiện tại.
+“There was a rise of the figure.” Which preposition? :: in|at|on :: a rise in.
+A sentence with 60 words is usually ___. :: too long|perfect|too short :: Nên cắt đôi.
+~Check the verbs first and the spelling second. :: Thứ tự kiểm tra.
+~Good writers read their texts aloud. :: Đọc to.
++ write Step 3 | Repair a band 5 paragraph | 80
+<p>Rewrite this paragraph so that it is stronger. Keep the ideas, but change the words, the order and the grammar.</p><p><i>“Homework is a good thing. Kids learn more things when they do homework. Homework is good because they remember. For example my brother he do homework every day and he is good in school. So homework is a very good thing.”</i></p>
+STEP Point and reason | **Those who support homework argue that** … · **This is because** … | 40
+STEP Example and result | **To illustrate this,** … · **As a result,** … | 40
+CHECK No “kids”, no “good thing” | because, for example, as a result | Every verb is right
+MODEL
+Those who support homework argue that it helps children to remember what they have learned at school. This is because a new rule is easily forgotten if it is never used again on the same day.
+To illustrate this, my brother spends twenty minutes on his exercises every evening, although nobody forces him to do so. As a result, he rarely has to cram before a test, and his marks have improved considerably. In other words, a short but regular task can be more effective than one long session.
+@page speak | Speaking | Speaking – From Part 2 to Part 3 | One card, and then three bigger questions | Part 2 is about you. Part 3 is about people. Change from “I” to “they”!
++ cue Describe a language that you would like to learn
+P which language it is :: The language I’d love to learn is| Icelandic. // I’ve always wanted| to learn sign language.
+P where people use it :: It’s spoken by| only about 370,000 people. // Deaf people use it| all over the world, but every country has its own.
+P how you would learn it :: I’d probably start| with songs and children’s books. // I’d attend| an evening course twice a week.
+L explain why you would like to learn it
+A I’d like to learn it because| it’s so different from everything I know.
+I It’s| one of the oldest living languages in Europe. // It has| more words for snow than my language has for rice.
+M I’m fascinated by| places where nature is stronger than people. // I’d feel| proud to say one sentence correctly.
+E For example,| I once tried to say the name of a volcano, and I needed a glass of water. // Even if I never become fluent,| I’d like to thank people in their mother tongue.
+S **The language I’d love to learn is** Icelandic. **It’s spoken by** only about 370,000 people, so I’ve never met anyone who speaks it, except on the internet.
+**I’d probably start** with songs and children’s books, because I pick things up better when there’s music. After that, I’d go there for a month. I’ve heard that people switch to English as soon as you hesitate, so I would have to be faster than them.
+**I’d like to learn it because** it’s so different from everything I know. **It has** more words for snow than my language has for rice. **I’m fascinated by** places where nature is stronger than people. **For example,** I once tried to say the name of a volcano, and I needed a glass of water afterwards. **Even if I never become** fluent, I’d like to thank people in their mother tongue.
++ dee Part 3: from “I” to “people”
+Q Is it a problem when small languages disappear?
+D Yes, I think it’s| a great loss.
+Ex This is because| a language contains the stories and the knowledge of its people. // When the last speaker dies,| nobody can ask any more questions.
+Eg For instance,| some small languages have special names for plants that science discovered only recently. // On the other hand,| young people need a big language to find work.
+S **Yes, I think it’s** a great loss. **This is because** a language contains the stories and the knowledge of its people. **For instance,** some small languages have special names for plants that science discovered only recently. **On the other hand,** young people need a big language to find work, so I understand why it happens. **Ideally,** children would grow up with both.
+Q Why do some adults give up when they learn a language?
+D In my opinion,| they expect too much, too soon.
+Ex The main reason is that| they compare themselves with native speakers. // At first, progress is fast, but then| the excitement wears off.
+Eg For example,| my father stopped after three lessons, because he couldn’t understand the news. // Compared with children,| adults hate sounding silly.
+S **In my opinion,** they expect too much, too soon. **At first, progress is fast, but then** the excitement wears off. **The main reason is that** they compare themselves with native speakers. **For example,** my father stopped after three lessons, because he couldn’t understand the news. **Compared with** children, adults hate sounding silly, and that is a pity, because sounding silly is the first step.
+@hw
+@page spell | Vocabulary + Grammar | Review – The last lesson of Mr Finch | 12 key words · grammar of Units 13 and 14 | He taught for forty-one years, and he was late only once.
++ cloze Part A | Complete the text
+On his last day, Mr Finch wanted no speeches. For forty-one years, he had taught English to people whose [[mother tongue]] was something else: nurses, cooks, a retired [[linguist]], and once, a whole football team. [[Attendance]] was never a problem in his classes, because nobody wanted to miss a [[session]].
+His [[approach]] was simple. He never explained a new word. He played it. For “tiger”, he ran around the room, and for “sad”, he lay on the floor. Some of the students were [[illiterate]] when they arrived, but they all had a voice, and he began with that. “Your ear knows more than you think,” he used to say. “Follow your [[instinct]].”
+The most [[memorable]] lesson was about the word “late”. Mr Finch, who was always on time, walked in after forty minutes with one shoe. Everybody shouted at him in perfect English. Then he smiled and wrote on the board: “How long have you been waiting?” Nobody has ever forgotten the present perfect.
+On that last evening, forty-one former students came back to [[attend]] his class. Each of them read a short [[extract]] from an old homework. A taxi driver, who now speaks almost like a [[native speaker]], had written a poem. It used a very small [[vocabulary]], only nine different words. Mr Finch had to clean his glasses three times.
++ set Part B | Old words and grammar, new sentences
+How long [[have you been waiting]] (you / wait)? It’s cold here! :: Hoàn thành tiếp diễn.
+She ___ three courses since January. :: has finished|finished|has been finishing :: Có số lượng: dạng đơn.
+In 2019, he [[graduated]] (graduate) from medical school. :: Mốc quá khứ.
+I avoid ___ late at night. :: studying|to study|study :: avoid + V-ing.
+He managed [[to find]] (find) his other shoe. :: manage + to V.
+Did you remember ___ the letter? It’s still on the table! :: to post|posting|post :: Nhớ phải làm: to V.
+The teacher encouraged us [[to ask]] (ask) questions. :: encourage + người + to V.
+The effect of the medicine wore ___ after four hours. :: off|up|by :: wear off.
+The figure rose to 90, before [[falling]] (fall) to 60. :: before + V-ing.
+Both views ___ some truth in them. :: have|has|having :: Both + số nhiều.
+~What matters most is that you never stop learning. :: What matters most is that.
+~After reaching a peak, the figure fell sharply. :: After + V-ing.
+@partc
+The film is based on careful [[observation]] of animals. (OBSERVE) :: Sau tính từ careful cần danh từ: đuôi <b>-ation</b>.
+There were [[linguistic]] differences between the two villages. (LINGUIST) :: Trước danh từ differences cần tính từ: thêm <b>-ic</b>.
+He [[memorised]] all the names in one day. (MEMORY) :: Chỗ trống cần động từ, quá khứ.
+Her [[academic]] results are better than mine. (ACADEMY) :: Trước danh từ results cần tính từ.
+The fight against [[illiteracy]] is not over. (ILLITERATE) :: Sau against cần danh từ: đuôi <b>-acy</b>.
+You should learn this poem ___ heart. :: by|with|in|from :: <b>learn by heart</b>.
+There was an ___ of fifteen minutes between the two films. :: interval|session|extract|instinct :: Khoảng nghỉ giữa hai phần.
+Children who read have a ___ vocabulary. :: wide|tall|high|long :: <b>a wide vocabulary</b>.
+My sister took ___ in a seminar on African history. :: part|place|time|seat :: <b>take part in</b>.
+We need a more practical ___ to the problem. :: approach|attendance|extract|way for :: <b>an approach to</b>.
+@page write | Writing | Writing – Old and new: a report and a plan | Task 1: German, Spanish and Japanese · 150 words | You know this graph from Day 2. Now write the whole story!
++ set Step 1 | Plan the report | 📊 Look at the graph and plan. | chart=exam
+How many years does the graph cover? [[30|thirty]] :: 1995 tới 2025.
+Which language belongs in its own paragraph? :: German|Spanish|Japanese :: Chỉ German giảm.
+Which overview is best? :: Overall, German lost its first place to Spanish.|German was 800, 700, 450 and 300.|Overall, languages are useful. :: Ý chính.
+Spanish rose [[steadily]] over the whole period. (STEADY) :: Trạng từ.
+By 2025, German had lost more than ___ of its candidates. :: half|all|a tenth :: 800 còn 300.
+Japanese remained [[stable]] between 2005 and 2015. :: 250 và 250.
+Spanish overtook German between 2005 and ___. :: 2015|2025|1995 :: 650 trên 450.
+German fell [[from]] 800 to 300. :: from … to.
+Which sentence compares? :: In 2025, there were three times as many candidates for Spanish as for German.|Spanish was 900.|German is a language. :: So sánh gấp ba.
+Do you write why German became less popular? :: No.|Yes, two reasons. :: Task 1 không nêu lý do.
+~The gap between them widened after 2015. :: Khoảng cách lớn lên.
++ write Step 2 | Write the full report | 150 | chart=exam
+<p>The line graph below shows the number of candidates who took three language tests in Oakland between 1995 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+STEP Introduction and overview | **illustrates how many** … · **Overall,** … **, while** … | 60
+STEP Spanish and Japanese | **Looking first at the languages that became more popular,** … | 45
+STEP German | **The opposite trend was seen in** … · **By 2025,** … | 45
+CHECK No numbers in the overview | by, to, from, of, in | One comparison with “times as many” | At least 150 words
+MODEL
+The line graph illustrates how many candidates took a German, a Spanish or a Japanese test in Oakland over a thirty-year period from 1995.
+Overall, German lost its position as the most popular test, while Spanish moved from second to first place. It is also clear that Japanese became more common, although its growth stopped quite early.
+Looking first at the languages that became more popular, the number of Spanish candidates rose steadily from 200 in 1995 to 900 in 2025. The figure for Japanese increased by 150 in the first ten years, from 100 to 250. After that, however, it remained almost stable and reached only 260 at the end of the period.
+The opposite trend was seen in German. In 1995, 800 people took this test, which was four times as many as for Spanish. The figure then fell every year, with the sharpest drop between 2005 and 2015, a fall of 250. By 2025, only 300 candidates were left, and there were three times as many people who took the Spanish test.
+@dict One shoe
+Student: Mr Finch, you’re [[late]]! // Man: Am I? How long have you been [[waiting]]?
+Student: For [[forty]] minutes! // Man: What have you been doing?
+Student: We’ve been [[looking]] for you. // Man: And what have you [[found]]?
+Student: One [[shoe]], Sir. // Man: Excellent. Where was it?
+Student: It has been under your desk since [[Monday]]. // Man: Now, write that down.
+Student: The shoe? // Man: No, the [[grammar]]!
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | This is the Reading part of Mock test 7. Do the three passages one after the other: 60 minutes, no dictionary.
+qtitle Questions 1–6
+ptitle Six dots
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post Did you finish Passage 1 in 20 minutes? Where did you lose time?
+pre You don’t know the answer after two minutes. What do you do? :: guess, mark it and go on|stay until you know it|close the book :: Đoán, đánh dấu rồi đi tiếp.
+---
+T Louis Braille was blind when he was born. :: FALSE :: Ông bị mù sau <b>tai nạn lúc ba tuổi</b>.
+T The first books for the blind were heavy and slow to read. :: TRUE :: Sách chữ nổi rất <b>nặng</b> và đọc <b>chậm</b>.
+T Barbier’s system was first made for soldiers. :: TRUE :: Để <b>lính</b> đọc trong bóng tối.
+T Barbier and Braille became close friends. :: NOT GIVEN :: Bài không nói tới tình bạn của họ.
+T The school accepted Braille’s system immediately. :: FALSE :: Trường từng <b>cấm</b> và đốt sách.
+T Braille earned a lot of money with his invention. :: NOT GIVEN :: Bài không nói về tiền.
+H Questions 7–13
+P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+H How it works
+N one letter = a small group of six [[dots]], in two columns :: six <b>dots</b>.
+N each letter fits under one [[finger]] :: vừa dưới đầu một <b>finger</b>.
+N Braille also made a system for [[music]], because he played the organ :: Ông chơi đàn nên làm cả ký hiệu cho <b>music</b>.
+H What happened later
+N pupils used it in [[secret]] :: học sinh dùng <b>in secret</b>.
+N 1844: a teacher showed it to the public; a girl wrote down a [[poem]] :: Một cô bé chép lại một <b>poem</b>.
+N today: on lifts, medicine boxes and [[money]] in some countries :: có trên cả <b>money</b> ở vài nước.
+N phones can read aloud, but only braille teaches [[spelling]] :: Nghe thì không học được <b>spelling</b>.
+---
+In a village near Paris, in 1812, a three-year-old boy was playing in his father’s workshop. His father made saddles, and there were sharp tools on the table. {{1 The boy picked one of them up, it slipped, and it hurt his eye. The wound became infected, and by the age of five, Louis Braille was completely blind.}}
+His parents did not hide him at home, as many families did at that time. He went to the village school, learned by listening and was often the best in the class. When he was ten, he was sent to a school for blind children in Paris. There, he touched a book for the first time. {{2 It had huge letters that were pressed into thick paper, so that they stood out. A single book could weigh as much as a small child, and by the time you had felt your way to the end of a sentence, you had forgotten the beginning.}} The whole school owned fourteen of them.
+Then a visitor came. {{3 Charles Barbier, an army officer, had invented a kind of “night writing” with raised points, so that soldiers could read a message in the dark without lighting a lamp and being shot.}} The army did not want it, because it was too difficult. Barbier offered it to the school instead. The children were excited, but there were problems. Each sign had up to twelve points, too many for one touch, and it showed only sounds, not letters.
+Louis was twelve, and he could not stop thinking about it. For three years, he worked at night and in the holidays, with a sharp tool very much like the one that had cost him his sight. His mother begged him to sleep. His friends tested every new version, and they were strict judges: if a sign could be confused with another one, it was thrown away. By 1824, the system was ready. {{7 Every letter was a pattern of six dots, in two columns of three,}} and {{8 it was so small that it fitted under the tip of a finger.}} You could read it as fast as a sighted person reads aloud. You could also write it, and that was perhaps even more important. {{9 Braille was an excellent organ player, and a few years later, he added a system for music.}}
+The pupils loved it. The adults did not. Some sighted teachers were afraid that the blind would shut themselves off with a code of their own. {{5 A new director even forbade the system, burned the books and took away the tools.}} So the children did what children do. {{10 They wrote notes and diaries in secret, with knitting needles and forks,}} and the older ones taught the younger ones.
+In the end, the director had to give in. {{11 In 1844, at the opening of a new building, a teacher showed the audience what braille could do. One blind girl wrote down a poem that a guest read aloud, and another girl, who had been outside the room, came in and read it without a mistake.}} Some people in the hall cried. Louis Braille, who had become a teacher at the school himself, was already seriously ill. He died in 1852, two years before his system became the official one in France. A hundred years after his death, his body was carried to the Panthéon in Paris, where the great men and women of the country lie. His hands stayed in the village, next to the church.
+Today, there is a version of braille for almost every written language, from Arabic to Chinese. {{12 You can find it on lift buttons, on boxes of medicine and, in some countries, even on money.}} It has a new rival, of course. Phones can read any text aloud, and fewer blind children now learn the six dots. Many experts regret this. {{13 A voice tells you what a sentence means, they say, but it doesn’t show you the spelling, or where the comma goes.}} Someone who only listens, however clever he or she may be, has not learned to read.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Multiple choice · 13 questions · 20 minutes | Passage 2: six paragraphs, a lot of mud, and not a single desk.
+qtitle Questions 14–18
+ptitle Lessons in the mud
+rub The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Would you send your own child to a forest kindergarten? Give two reasons.
+pre Which task do you do first in this passage? :: Matching headings, because it gives you the main ideas|the last question|the one in the middle :: Nối tiêu đề trước để nắm ý chính.
+---
+N i. &nbsp;What the research says
+N ii. &nbsp;A mother starts something new
+N iii. &nbsp;Too expensive for most families
+N iv. &nbsp;Learning without a single book
+N v. &nbsp;Why animals like the forest
+N vi. &nbsp;Fear of knives and cold feet
+N vii. &nbsp;Not a perfect answer for everybody
+M Paragraph B :: ii :: <b>Ella Flatau</b>, một người mẹ, bắt đầu dẫn trẻ vào rừng.
+M Paragraph C :: iv :: Học đếm, học từ mà <b>không có sách</b>.
+M Paragraph D :: vi :: Cha mẹ sợ <b>dao và lạnh</b>.
+M Paragraph E :: i :: <b>Nghiên cứu</b> cho thấy gì.
+M Paragraph F :: vii :: <b>Không hợp với tất cả mọi người</b>.
+H Questions 19–23
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+P When the weather is really bad, the children can go into a small [[cabin]]. :: Khi bão, có một <b>cabin</b> nhỏ.
+P The children learn to count with [[stones]]. :: Đếm <b>stones</b>.
+P They must always be able to see an [[adult]]. :: Luôn nhìn thấy một <b>adult</b>.
+P Forest children are ill less often in the [[winter]]. :: Ít ốm hơn vào <b>winter</b>.
+P Teachers say that forest children are better at solving a [[quarrel]] without help. :: Tự giải quyết <b>quarrel</b>.
+H Questions 24–26
+C What does the writer say about risk? | It should be completely removed. | Children learn to judge it themselves. | It is greater than parents think. | Only older children understand it. :: B :: Trẻ học cách <b>tự đánh giá nguy hiểm</b>.
+C What did teachers notice when forest children started school? | They could already read well. | They found it hard to sit still at first. | They did not want to make friends. | They were better at maths all their lives. :: B :: Mấy tuần đầu thấy <b>ngồi yên thật khó</b>.
+C What is the writer’s attitude to forest kindergartens? | They are a silly fashion. | They should replace all schools. | They have clear advantages, but also limits. | They are only for rich people. :: C :: Có lợi rõ ràng nhưng cũng có <b>giới hạn</b>.
+---
+[A] It is half past eight on a February morning, and it is two degrees below zero. Seventeen children between the ages of three and six are standing in a circle at the edge of a wood, in boots, hats and thick trousers. Nobody is crying. One boy is showing the others a frozen leaf. In a moment, they will walk between the trees and stay there until lunch. This is not a school trip. It is Tuesday.
+[B] {{1 The idea is usually traced back to a Danish woman called Ella Flatau. In the early 1950s, she had small children of her own, and there was no place for them in a kindergarten. So she took them for a walk in the nearby forest every day. The neighbours noticed how calm and happy the children were when they came back, and they asked if she could take theirs, too.}} Soon, the parents had set up the first “walking kindergarten”. The idea spread to the rest of Scandinavia and then to Germany, which now has more than a thousand of them. {{6 Most have no building at all, only a small wooden cabin for days when there is a storm.}}
+[C] What do the children do all day? {{2 There are no toys, no pictures on the wall and no books. A branch is a horse in the morning and a fishing rod in the afternoon.}} {{7 They count stones, not dots on a page.}} They learn the word “slippery” because they have just fallen down. The teachers rarely tell them what to do. They wait, they watch, and when a child holds up a strange insect and asks what it is, they say, “What do you think?” Then everybody lies on the ground around the insect and thinks. Such a discussion can take half an hour, and nobody looks at a watch. At noon, they eat their sandwiches on a fallen tree, and the youngest ones sometimes fall asleep on it.
+[D] {{3 Parents who visit for the first time often look worried. The children climb trees. They use real knives to cut wood. Aren’t they cold? What if somebody gets lost?}} There are rules, of course. {{8 A child may hide, but he or she must always be able to see an adult.}} Knives are only used while sitting. And as they say in Scandinavia, there is no bad weather, only bad clothes. {{11 Because nobody shouts “Be careful!” every two minutes, the children learn to ask themselves how high is too high.}} Serious accidents are very rare. One father told me that he had closed his eyes for the whole of his first visit. Now he brings his second daughter.
+[E] {{4 Several studies have compared these children with others of the same age.}} {{9 They move better, and they are ill less often in the winter, probably because fewer germs travel around in the open air than in a warm room.}} {{10 Their teachers report that they are more patient, and that they can end a quarrel without help.}} When they start primary school, {{12 many of them find it hard to sit on a chair in the first few weeks}}, but they soon catch up, and they are often said to ask more questions than the others. Whether the advantage lasts for years is less clear.
+[F] {{5 So should every kindergarten move into the woods? Probably not. Parents who work until six need more hours than most forest groups can offer. In the middle of a big city, the nearest tree may be an hour away. And some children, just like some adults, simply hate mud.}} {{13 A forest is not a magic place that makes everyone clever and kind. But it does remind us of something that we have almost forgotten}}: small children do not need more things. They need more time, more space, and dry socks.
+@read 20 | Reading 3 | Test – Reading Passage 3 | Matching information, Yes / No / Not Given, Summary completion · 14 questions · 20 minutes | The last passage, about a language that was invented by one man in his free time. Keep an eye on the clock!
+qtitle Questions 27–30
+ptitle The language that belongs to nobody
+rub The passage has six paragraphs, A–F. Which paragraph contains the following information?
+post Would you learn a language that has no country? Why or why not?
+pre You have nine minutes left and six questions. What do you do? :: go on calmly: that’s 90 seconds each|stop|start again from Passage 1 :: Còn đủ thời gian.
+---
+M a reason why the inventor used another name :: B :: Đoạn B: ông là <b>bác sĩ</b>, sợ bệnh nhân không tin mình nữa.
+M how quickly people can learn the language :: C :: Đoạn C: học <b>nhanh hơn nhiều lần</b>.
+M the dangers for people who used the language :: D :: Đoạn D: bị <b>bắt giam</b>.
+M people who grow up with the language at home :: E :: Đoạn E: khoảng một nghìn người nói từ <b>lúc sinh ra</b>.
+H Questions 31–35
+P Do these statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.
+Y Zamenhof’s childhood explains why he invented a language. :: YES :: Thành phố chia thành <b>bốn nhóm không hiểu nhau</b> đã cho ông ý tưởng.
+Y Esperanto is easier for speakers of Asian languages than for Europeans. :: NO :: Từ vựng lấy từ châu Âu, nên người châu Á <b>khó hơn</b>.
+Y The League of Nations should have accepted Esperanto. :: NOT GIVEN :: Bài chỉ kể sự việc, không nêu quan điểm.
+Y It is wrong to call Esperanto a complete failure. :: YES :: Tác giả nói <b>gọi là thất bại thì không công bằng</b>.
+Y English will disappear as a world language in this century. :: NOT GIVEN :: Bài không dự đoán.
+H Questions 36–40
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P Zamenhof wanted to give the world a [[second]] language that everyone could share. The grammar has only sixteen [[rules]], and there are no [[exceptions]]. You can build many words from one [[root]]. Although no country uses it, travellers can find a free [[bed]] with other speakers in many cities. :: Không thay tiếng mẹ đẻ mà là ngôn ngữ <b>second</b>. ;; sixteen <b>rules</b>. ;; without <b>exceptions</b>. ;; from one <b>root</b>. ;; a free <b>bed</b> for the night.
+---
+[A] {{5 In the 1860s, the town of Białystok, which is in Poland today, was home to four groups of people: Russians, Poles, Germans and Jews. Each of them had its own language, and none of them trusted the others. A small boy called Ludwik Zamenhof watched the fights in the market square and came to a simple conclusion. People hate each other, he thought, because they cannot talk to each other.}} It was a child’s idea, and perhaps not entirely true, but he never gave it up. “If I were a grown-up,” he told his mother, “I would end this.” Grown-ups, he believed, could do anything.
+[B] He was still at school when he began to build a language of his own. His father, a strict man, is said to have burned the first notebooks. Ludwik started again. {{1 In 1887, by now a young eye doctor with very little money, he published a thin book in Warsaw. He did not put his real name on it, because he was afraid that patients would not trust a doctor who spent his evenings inventing words.}} Instead, he signed it “Doctor Esperanto”, which means “the doctor who hopes”. The name stuck to the language. {{10 He did not want to replace anybody’s mother tongue. He wanted to give everybody the same second one.}}
+[C] It was made to be easy. {{11 The whole grammar has sixteen rules}}, and {{12 they work without exceptions}}: every noun ends in -o, every adjective in -a, and every verb behaves itself. {{13 From one root, you can build a whole family of words}}: if “sana” means healthy, then “malsana” is ill, and “malsanulejo”, the place for ill people, is a hospital. You can even make words that nobody has ever used before, and the person opposite you will understand them. {{2 Some studies suggest that a learner needs only a quarter of the time that he or she would need for English.}} There is one weak point. {{6 Most of the roots come from European languages, so a student in Hanoi or Tokyo has to work a good deal harder than one in Rome.}}
+[D] In the first decades, it looked as if the dream might come true. There were clubs, magazines and huge meetings at which people from twenty countries laughed at the same jokes. In the early 1920s, the League of Nations discussed whether schools all over the world should teach it, but France was against the idea. Then came darker times. {{3 Hitler and Stalin both hated a language that crossed borders, and many of its speakers were arrested; some of them were killed.}} Zamenhof himself had died in 1917, but all three of his children were murdered in the Second World War.
+[E] And yet the language survived. Nobody knows exactly how many people speak it. The guesses go from a hundred thousand to two million. {{4 About a thousand of them are native speakers, because their parents met at an Esperanto meeting, came from different countries and had no other language in common.}} There are novels, rock bands and, of course, thousands of websites. {{14 Members of one club offer each other a free bed for the night in more than a hundred countries.}} The internet has done more for Esperanto than any government ever did.
+[F] {{8 It would be easy to call the whole story a failure, and it would be unfair. If the plan was to bring peace to the world, then it has not worked}}, but no other language has managed that either. English has won the race, not because it is easy or beautiful, but because ships, soldiers and computers carried it around the globe. Esperanto had none of these. It had only a doctor who hoped. Measured by that, it has come a surprisingly long way. Every summer, a few thousand people still meet in a different city. They argue about grammar, fall in love and sing badly, and for one week, nobody needs an interpreter.

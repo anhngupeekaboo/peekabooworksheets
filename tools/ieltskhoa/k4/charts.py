@@ -14,6 +14,7 @@ CHARTS = {
  'home': L('Families in Ashford who spoke a second language at home, 1980–2020 (%)', [1980, 1990, 2000, 2010, 2020], ('North Ashford', [5, 8, 15, 26, 40]), ('South Ashford', [30, 28, 24, 20, 16]), ('Town centre', [12, 20, 34, 30, 28])),
  'dict': L('Copies of dictionaries sold in Belmont, 2000–2025 (thousands)', [2000, 2005, 2010, 2015, 2020, 2025], ('Paper dictionaries', [90, 75, 50, 28, 12, 10]), ('Pocket electronic dictionaries', [10, 35, 48, 20, 6, 2]), unit=''),
  'camp': L('Children at three summer camps, 2005–2025', [2005, 2010, 2015, 2020, 2025], ('Sports camp', [240, 260, 250, 200, 210]), ('Language camp', [60, 110, 170, 150, 280]), ('Computer camp', [90, 80, 60, 100, 140]), unit=''),
+ 'night': L('People who attended evening courses in Corby, 2000–2025', [2000, 2005, 2010, 2015, 2020, 2025], ('Languages', [310, 340, 280, 200, 150, 160]), ('Cooking', [80, 90, 150, 260, 240, 330]), ('Computers', [200, 290, 300, 180, 90, 60]), unit=''),
 }
 UNITS = {1: (13, 'Learning to speak'), 6: (14, 'School and study'), 11: ('13 + 14', 'Review'), 13: (15, 'New media'), 18: (16, 'Life online'), 23: ('15 + 16', 'Review'), 25: (17, 'The world in our hands'), 30: (18, 'Green choices'), 35: ('13 – 18', 'Final test')}
 LABEL = {13: 'Task 1 · Trends with many points in time', 14: 'Task 2 · Both views and your opinion', 15: 'Task 2 · To what extent do you agree?', 16: 'Task 1 · Tables and mixed charts', 17: 'Task 1 · Processes and maps', 18: 'Task 2 · Causes and solutions'}
