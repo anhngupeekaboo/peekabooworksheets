@@ -1,0 +1,155 @@
+# 36 | Mock test 12, part 2 | trophy | Mock test 12: Writing (2 tasks, 60 minutes) and Speaking (3 parts) · the end of IELTS 6.0–6.5
+mins 20 40 30
+path Mock test 12, part 1: Listening and Reading | A complete Writing test and a complete Speaking test | Your four scores · what to do before IELTS 6.5–7.0
+book Write down your four scores and one goal for each skill · Keep your Formula bank: you will need it again
+app Speaking app: Part 2, all the stories of this course (choose your three best ones)
+@page report | Writing Task 1 | Test – Writing Task 1 | 20 minutes · at least 150 words | The same cinema, thirty years later. Where have all the seats gone? Go!
++ timer 20
++ write Test | Your report | 150 | chart=cinema
+<p>The plans below show the Regal Cinema in 1995 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction and overview | | 55
+STEP The back of the building | | 45
+STEP The front of the building | | 50
+CHECK What has stayed the same? | divided into, turned into, replaced by | One direction, no jumping | No reasons, no opinion | At least 150 words
+MODEL
+The plans illustrate how the interior of the Regal Cinema changed between 1995 and 2025.
+Overall, the cinema now offers a wider choice of films and activities, but it has far fewer seats. While the size of the building, the entrance and the toilets have remained unchanged, almost every other room has been given a new function.
+The most striking change can be seen at the back of the building. In 1995, the whole area was taken up by one large hall with 650 seats. Since then, it has been divided into three separate screens. The largest of them, on the left, has 180 seats, while the two smaller ones on the right have only 90 and 60 seats respectively. This makes a total of 330, about half the original number.
+At the front, the sweet shop to the left of the entrance hall has been turned into a restaurant. On the opposite side, where the smoking room used to be, there is now a games room. Finally, the ticket desk in the middle of the entrance hall has been replaced by machines.
+@page write | Writing Task 2 | Test – Writing Task 2 | 40 minutes · at least 250 words | Your last essay on this level. Five minutes to think, thirty to write, five to check. You know how!
++ timer 40
++ write Test | Your essay | 250
+<p>Some people think that old buildings should be protected, even if this is expensive.</p><p>Others believe that they should be replaced by modern buildings.</p><p>Discuss both these views and give your own opinion.</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>
+STEP Introduction | | 45
+STEP Body 1: replace them | | 75
+STEP Body 2: protect them | | 95
+STEP Conclusion | | 35
+CHECK Both views, and your own opinion in the introduction | Present the other side fairly | One real example | A clever last sentence | At least 250 words
+MODEL
+Many cities have to decide what to do with buildings that are a hundred years old or more. While some people would like to pull them down and build something modern, others regard them as a part of our heritage that must be kept. In my view, most of them deserve to be saved, provided that they are actually used.
+Those who prefer new buildings have some convincing arguments. Old houses are often cold and dark, and it costs a fortune to heat and repair them. In addition, land in the centre of a city is limited. Where one old villa stands today, there could be flats for thirty families, and critics rightly point out that people need homes more than they need pretty walls.
+I would argue, however, that this is only half the truth. First of all, an old building is something that cannot be bought back. Once it has been destroyed, a piece of the city’s memory has gone, and even a perfect copy would not have the same value. More importantly, protecting a house does not mean that nothing may be changed. In my town, for instance, a factory that dates back to 1890 was almost replaced by a car park. Instead, it was turned into a school with large, bright classrooms, and it now attracts visitors from all over the country. The walls are old, but life inside them is not. Besides, using an existing building saves a great deal of material and energy.
+In conclusion, although modern buildings are sometimes necessary, I believe that we should not give up old ones too quickly. The answer is not to turn our cities into museums but to find new ideas for old rooms.
+@page speak | Speaking | Test – Speaking | Parts 1, 2 and 3 · about 14 minutes for each student | Your teacher is the examiner. Your partner listens and fills in the check list. Then change. Smile, you’ve done this before!
++ text
+<h3>Part 1 · 4 minutes</h3><p><b>Clothes</b></p><ol class="cues"><li>What kind of clothes do you feel most comfortable in?</li><li>Do you ever repair your clothes?</li><li>Did you have to wear a uniform at school?</li></ol><p><b>Museums and art</b></p><ol class="cues"><li>When did you last go to a museum or a gallery?</li><li>Do you like to have pictures on your walls?</li><li>Are you good at making things with your hands?</li></ol>
++ text
+<h3>Part 2 · 3 minutes</h3><p>You have <b>one minute</b> to prepare and <b>one to two minutes</b> to speak.</p><p><b>Describe an interesting building that you know.</b></p><ul class="cues"><li>where it is</li><li>what it looks like</li><li>what it is used for</li><li>and explain why you find it interesting</li></ul>
++ timer
++ text
+<h3>Part 3 · 5 minutes</h3><ol class="cues"><li>Why do people visit old buildings when they are on holiday?</li><li>Should a city spend money on art when some of its people are poor?</li><li>Do you think that the houses of the future will look very different?</li><li>Why are some people afraid of new ideas?</li><li>If your town had to save only one building, which one should it be?</li></ol><h3>Check list for your partner</h3><ul class="cues"><li>Did he or she make notes with key words only?</li><li>Did he or she speak for more than one minute in Part 2?</li><li>Did you hear a sentence like “She told me that …”?</li><li>Did you hear one “although” or “however” in Part 3?</li><li>Which answer did you like best? Tell your partner why!</li></ul>
+@hw
+@page tick | Review | The whole level in 40 sentences | Units 19 to 24 · 20 questions on words and grammar, 20 on formulas | From the first bargain to the last masterpiece: show what has stayed!
++ set Words | Words and grammar of all six Units
+The shop ___ I bought it from has closed. :: that|where|whose :: Unit 19: bought it from + that / which.
+She spent all her money and couldn’t [[afford]] the bus. (have enough money for) :: Unit 19: afford.
+My uncle, [[who|who’s]] is a pilot, hates heights. :: Unit 19: mệnh đề không xác định.
+[[Having]] finished the report, she went home. (have) :: Unit 20: Having + V3.
+He was ___ a job in Oslo, and he accepted it. :: offered|suggested|applied :: Unit 20.
+She’s responsible [[for]] the whole team. :: responsible for.
+If I ___ known, I would have come. :: had|have|would have :: Unit 21: điều kiện loại 3.
+You won’t pass [[unless]] you practise. (if … not) :: Unit 21: unless.
+They had an argument, but they [[made]] up the next day. (make) :: make up: làm hòa.
+I wish I ___ more time. :: had|have|will have :: Unit 22: wish + quá khứ.
+It’s time you ___ to bed. :: went|go|going :: Unit 22: It’s time + quá khứ.
+He was [[brought]] up by his grandparents. (raise a child) :: bring up.
+She apologised for [[being]] late. (be) :: apologise for doing.
+As soon as she ___, we’ll eat. :: arrives|will arrive|arrived :: Unit 23: as soon as + hiện tại.
+This colour really [[suits]] you. (You look good in it.) :: Unit 23: suit.
+The jeans were too tight, so I couldn’t ___ the button. :: do up|dress up|wear out :: do up: cài.
+He asked me whether I [[was]] tired. (be) :: Unit 24: lùi thì.
+The guard told us not ___ the glass. :: to touch|touching|touch :: tell somebody not to do.
+~He denied breaking the vase. :: deny doing.
+~The castle dates back to the Middle Ages. :: date back to.
++ set Formulas | Formulas of all six Units
+There has been a shift ___ cash to cards. :: from|of|between :: Unit 19.
+Although there are some risks, I believe that the benefits [[outweigh]] the drawbacks. :: Unit 19.
+Nobody has to wait, which [[means]] that everybody saves time. :: Unit 19.
+Offices came first, ___ by hotels. :: followed|following|follows :: Unit 20.
+The figure rose to 40%, [[making]] it the largest group. (make) :: Unit 20.
+By 2025, offices ___ overtaken factories. :: had|have|were :: Unit 20.
+The line graph shows …, while the bar chart ___ down the figures by age. :: breaks|takes|puts :: Unit 21.
+The gap between the two groups gradually [[narrowed|closed]]. (became smaller) :: Unit 21.
+The older the group, the ___ the figure. :: lower|low|lowest :: Unit 21.
+The most obvious reason [[for]] this trend is money. :: Unit 22.
+This is mainly due [[to]] high rents. :: Unit 22.
+On the whole, I ___ this as a positive development. :: regard|think|believe :: Unit 22: regard … as.
+Critics rightly ___ out that fashion produces waste. :: point|say|tell :: Unit 23.
+However, the fact that it is old does not [[mean]] that it is useless. :: Unit 23.
+The answer is ___ to forbid it but to improve it. :: not|no|never :: Unit 23: not to … but to.
+It is a device that is used [[to]] lift people. :: Unit 24.
+The heat expands the liquid, ___ the glass to break. :: causing|caused|causes :: Unit 24: , V-ing.
+Where the office [[used]] to be, there is now a café. :: Unit 24.
+~The main hall has been divided into three rooms. :: Unit 24: be divided into.
+~More importantly, clothes can tell a story. :: Unit 23: lý do mạnh hơn.
+@page write | Writing | Writing – Your second version | Your teacher’s feedback on Mock test 12 | Two hundred and fifty words, one last time. Make them shine!
++ set Step 1 | Read the feedback | ✅ What would you do?
+Your teacher wrote “Task 1: you forgot the toilets.” ___ :: Say in the overview what has stayed the same.|Describe the toilets in detail.|Draw them. :: Nêu điều không đổi.
+“You jump from room to room.” ___ :: First the back, then the front.|Write faster.|Use arrows. :: Một hướng.
+“Where is your own opinion?” ___ :: Give it in the introduction, and again in the conclusion.|Write it at the top of the page.|Hide it in an example. :: Nêu ý kiến rõ.
+“You are not fair to the other side.” Use: “Critics [[rightly]] point out that …” (RIGHT) :: Trình bày công bằng.
+You wrote “Old buildings are beautiful” three times. ___ :: Say it once, and then say why it matters.|Say it again.|Write “very beautiful”. :: Tránh lặp.
+“the buildings <u>who</u> are old” Correct: the buildings [[that|which]] are old :: Vật: that / which.
+“It was replaced <u>with by</u> a car park.” Take out one word: “[[with]]”. :: replaced by.
+“If we <u>will destroy</u> them, …” Correct: If we [[destroy]] them, … :: If + hiện tại.
+~Once a building has been destroyed, it cannot come back. :: Once + has been V3.
+~An example makes your reason stronger. :: Ví dụ làm lý lẽ mạnh hơn.
++ write Step 2 | Write the Task 2 essay again | 250
+<p>Some people think that old buildings should be protected, even if this is expensive. Others believe that they should be replaced by modern buildings. Discuss both these views and give your own opinion.</p><p>Write a better version of your own essay. Do not copy the sample answer.</p>
+STEP Introduction | **People have different views on** … · **Although** … **, I am convinced that** … | 45
+STEP Body 1: replace them | **There are good reasons why** … · **For example,** … · **Moreover,** … | 75
+STEP Body 2: protect them | **However, the fact that** … **does not mean that** … · **More importantly,** … | 95
+STEP Conclusion | **To sum up,** … · **The question is not whether** … **but how** … | 35
+CHECK Every correction from your teacher | Fair to both sides | A new example | At least 250 words
+MODEL
+People have different views on what should happen to old buildings. Although it is not always possible to keep every one of them, I am convinced that a city which destroys its past makes a serious mistake.
+There are good reasons why some people prefer modern architecture. New buildings are safer, they need less energy, and they can be used by everybody. For example, a person in a wheelchair cannot enter the old town hall in my city, because there are fourteen steps in front of the door and there is no lift. Moreover, money that is spent on a leaking roof cannot be spent on hospitals or schools.
+However, the fact that a building has some problems does not mean that it has to disappear. A lift can be added, and windows can be replaced. What cannot be added is history. When I walk past the small bakery where my great-grandfather used to buy his bread, I feel connected to people whom I have never met. More importantly, old buildings make a place different from all the others. Shopping centres look the same in every country, and nobody travels a thousand kilometres to see one. A town that has kept its old streets, by contrast, attracts guests, and they need hotels, restaurants and shops. In the long run, therefore, protecting old houses can even earn money.
+To sum up, modern buildings have clear practical advantages, but they cannot give a city its character. The question is not whether we can afford to keep our old houses but how we can make them useful for the people of today.
+@dict The last lesson
+Student: Is that the last [[page]]? // Teacher: Yes. Thirty-six Days, six [[Units]] and three mock tests.
+Student: And one dinosaur, two [[ghosts]] and a crooked shelf. // Teacher: You’ve got a good [[memory]].
+Student: Do you know what I learned? // Teacher: Relative [[clauses]]?
+Student: No. That every [[invention]] fails first. // Teacher: That’s even [[better]].
+Student: Is there another course? // Teacher: There is. It’s [[steep]], but the view is good.
+Student: Do I need new [[shoes]]? // Teacher: Only new words.
+Student: When do we start? // Teacher: After a week of [[sleep]].
+Student: A whole week? // Teacher: All right. After the weekend.
+@listen Extra practice | Extra listening – The man who saves old words | Sentence completion · 10 questions | He doesn’t collect stamps or coins. He collects words that are about to die. Listen once, as in the test.
+rub Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.
+post Which word do your grandparents use that you never use?
+pre “It has died out” means that ___. :: nobody uses it any more|it’s outside|it’s very old but popular :: đã biến mất.
+pre The sentence in your book says “dialect”. That’s the way people speak ___. :: in one region|in books|on the radio :: phương ngữ.
+pre Before you listen, look at each gap and guess ___. :: what kind of word it is|the speaker’s name|the time :: Đoán loại từ.
+---
+P Tom used to work as a [[postman]] in the Yorkshire hills. :: Trước đây là <b>postman</b>.
+P The first word that he collected was a word for a gap in a [[wall]]. :: khe hở trên <b>wall</b>.
+P He writes every word on a small [[card]]. :: ghi lên từng tấm <b>card</b>.
+P So far, he has collected about [[3,000|3000|three thousand]] words. :: khoảng <b>3,000</b> từ.
+P Farmers in the north had special numbers for counting [[sheep]]. :: đếm <b>sheep</b>.
+P His favourite word describes the light on a [[frozen]] morning. :: buổi sáng <b>frozen</b>, đóng băng.
+P Most of his words come from people who are over [[80|eighty]]. :: trên <b>80</b> tuổi.
+P He has the best conversations in the [[kitchen]]. :: trong <b>kitchen</b>.
+P A local bakery now prints one old word on each paper [[bag]]. :: in lên <b>bag</b> giấy.
+P He says that a word is alive when a child uses it to [[complain]]. :: khi trẻ con dùng nó để <b>complain</b>.
+---
+Host: My guest this morning is a collector. He hasn’t got a cupboard full of coins, and he’s never bought anything at an auction. Tom Hartley collects words. Tom, welcome. How does somebody start doing that?
+Tom: By accident, like most good things. I was a postman for thirty-one years, up in the Yorkshire hills. Long roads, few letters, a lot of tea. And one day, an old farmer told me to climb through the smout.
+Host: The what?
+Tom: That’s what I said. A smout is a small hole in a stone wall. They leave it there on purpose, so that rabbits and hares can get through. I’d walked past hundreds of them, and I’d never known that they had a name. It was like seeing them for the first time.
+Host: And you wrote it down.
+Tom: On the back of a letter, I’m ashamed to say. Since then, I’ve used proper cards. One word, one card, with the name of the person who gave it to me. My wife says that a computer would be easier. But you can’t put a computer in your shirt pocket when it’s raining.
+Host: How many have you got by now?
+Tom: Three thousand, more or less. They fill eleven shoe boxes.
+Host: Give us a few more!
+Tom: Well, there are the old numbers. Yan, tan, tethera. That’s one, two, three. Farmers used them for counting their sheep, and only for that. If you had three children, you had three. If you had three sheep, you had tethera.
+Host: That’s wonderful. Have you got a favourite?
+Tom: That’s like asking a father. But there’s one that I had from a lady called Edith. She used it for the light on a frozen morning, when everything’s white and the sun’s just coming over the hill. In normal English, you need a whole sentence for it. She needed one word. I’m not going to tell you which. You’ll have to come and visit me.
+Host: Who are these people? Are they all as old as Edith?
+Tom: Nearly all of them are over eighty. That’s why I can’t take a holiday. When they go, a whole dictionary goes with them.
+Host: Do you visit them with a microphone?
+Tom: I tried that once. Everybody sat up straight and talked like the King. No, you have to sit in the kitchen while they’re cooking. When the milk boils over, that’s when the good words come out.
+Host: But can you really save a word by putting it in a shoe box?
+Tom: No, you’re right. A box is a cemetery. So I went to our baker, and now there’s an old word on every paper bag, with an explanation. People stand in the queue and read them to each other. And last month, I heard something that made me happier than any prize. A little boy was pulling his mum’s sleeve in the rain. He wanted to go home, and he didn’t say that he was cold. He said that he was nithered.
+Host: Nithered?
+Tom: Frozen to the bone. And he wasn’t showing off. He was complaining. When a child complains in a word, that word’s alive.

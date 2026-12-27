@@ -1,0 +1,178 @@
+# 34 | Unit 24 Challenge: Museums and big ideas | trophy | Writing Task 1 (full report) · Use of English, Unit 24
+nomatch 1
+mins 5 5 8 7 50 15
+path Everything from Day 25 to Day 33 | Formula bank · Formula challenge · a full report about a machine in 20 minutes, then a repair workshop and a better second version · better words, higher band | Mock test 12, part 1: Listening and Reading
+book Destination B2 pages 38–39 (Unit 6, exercises) · Read your corrected essay (Day 29) again · Sleep well before Mock test 12
+app Speaking app: Part 3, Museums and big ideas (tell it again with better words)
+@flash words of Units 23 and 24
+old uniform, waterproof, designer, delicate, admission, masterpiece, contemporary, original, handle, assemble, lever, rotate, adjust, heritage, symbol, imagination
+@use come up with | to think of a new idea or plan | She came up with an umbrella for two dogs. | nghĩ ra
+Who came ___ with this innovative idea? :: up|out|on|in :: Phrasal verb <b>come up with</b>: nghĩ ra.
+The mask is on ___ until Sunday. :: display|show case|gallery|admission :: <b>on display</b>: đang trưng bày.
+You have to ___ the handle twice. :: rotate|assemble|attract|dig up :: Xoay tay cầm.
+It took him a year to adjust ___ the cold. :: to|with|at|for him :: <b>adjust to</b>: thích nghi với.
+His poems were a source of ___. :: inspiration|inspire|inspired|inspiring :: Sau a source of cần danh từ.
+These old tools have only ___ value. :: symbolic|symbol|symbols|symbolise :: Trước danh từ value cần tính từ.
+She trained as a railway ___. :: engineer|engine|engineering|engineered :: Chỉ người: kỹ sư.
+The lamp is broken. Is there a ___ in the house? :: mechanic|mechanism|mechanical|mechanically :: Chỉ người thợ máy.
+That’s a very [[original]] idea. I’ve never heard it before. (ORIGINALITY) :: Trước danh từ idea cần tính từ: độc đáo.
+The zoo is the main [[attraction]] of our town. (ATTRACTIVE) :: Sau tính từ main cần danh từ: đuôi <b>-ion</b>.
+@bank The new formulas of Units 23 and 24. Choose one, say your own sentence, then tap to check.
+You want to present two views in one sentence. :: While some people regard … as …, others …|There are two views|I like both views :: Unit 23: hai quan điểm.
+Formula: Critics rightly point [[out]] that … :: Unit 23: trình bày công bằng.
+You want to show the limit of a view. :: However, the fact that … does not mean that …|However, no.|The view is stupid. :: Unit 23: giới hạn.
+You want to open your own view. :: I would argue, however, that …|Next, …|The diagram shows … :: Unit 23: quan điểm mình.
+Formula: More [[importantly]], … (IMPORTANT) :: Unit 23: lý do mạnh hơn.
+You want to finish with a clever sentence. :: The answer is not to … but to …|That’s all.|The answer is yes. :: Unit 23: not to … but to.
+You want to say what a machine is for. :: … , a device that is used to …|… , a device that used to …|… , it is device for :: Unit 24: dùng để.
+You want to name the parts. :: It consists of three main parts.|It is consisted of three parts.|It has consist three parts. :: Unit 24: consist of.
+Formula: There are eight stages, [[beginning]] with … and ending with … (begin) :: Unit 24: đầu và cuối.
+You want to show cause and effect. :: …, which causes the water to rise.|…, which causes the water rising up it.|… causes rise. :: Unit 24: , which causes … to.
+You want to describe a room that has changed. :: The storeroom was turned into a workshop.|The storeroom turned a workshop.|The storeroom became to workshop. :: Unit 24: be turned into.
+Formula: Where the office [[used]] to be, there is now a café. :: Unit 24: xưa và nay.
+@page 123 | Writing Task 1 | Formula challenge – Machines and buildings | 15 questions against the clock | Two teams, one machine. Pull the lever, say the answer!
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+The diagram illustrates ___ a lock works. :: how|that|what :: how + S + V.
+It is a device that is used [[to]] make coffee. :: be used to do.
+The pot ___ of three parts. :: consists|is consisted|consist :: consist of.
+There are eight stages, beginning [[with]] cold water. :: begin with.
+“The water level is risen.” What is wrong? :: rise has no passive|nothing|water is plural :: The water level rises.
+Once the boat ___ entered, the gates are closed. :: has|have|is :: Once + has V3.
+The steam makes the water [[rise]]. (go up) :: make + V nguyên mẫu.
+The spring jumps back, ___ the hooks into the rails. :: pushing|pushes|pushed :: , V-ing.
+The lid is closed so [[that]] no steam can escape. :: so that.
+The office was replaced ___ a café. :: by|from|into :: be replaced by.
+The storeroom was turned [[into]] a workshop. :: turn into.
+The gallery was ___ into two rooms. :: divided|parting|divide :: divide into.
+Do you write why the office disappeared? :: No.|Yes, always.|Yes, if I know the director. :: Không nêu lý do.
+~The main entrance has remained unchanged. :: remain unchanged.
+~The heat causes the liquid to expand. :: cause … to do.
+@page report | Writing test | Writing test – A full Task 1 report | 20 minutes to write, then repair and improve | Look up at the ceiling! That small metal thing is waiting for a fire. How does it work?
++ timer 20
++ write Test | Your report | 150 | chart=sprinkler
+<p>The diagram below shows how a fire sprinkler works.</p><p>Summarise the information by selecting and reporting the main features.</p><p>Write at least 150 words.</p>
+STEP Introduction and overview | | 65
+STEP Before and at the start of a fire | | 45
+STEP When the glass breaks | | 40
+CHECK What is it for? | All eight stages | Not only “then” | One “, -ing” or “which causes” | At least 150 words
+MODEL
+The diagram illustrates how a fire sprinkler works, a device in the ceiling that is used to put out a fire automatically.
+Overall, there are eight stages, beginning with a closed pipe full of water and ending with an alarm. The whole mechanism depends on a small glass tube, which breaks as soon as it becomes too hot. No electricity and no person are needed.
+Under normal conditions, the pipe is always filled with water, but it is kept closed by a glass tube that contains a red liquid. When a fire starts, hot air rises and collects under the ceiling. Once the temperature has reached 68 °C, the liquid expands, which causes the tube to break.
+As a result, the pipe is no longer closed, and water shoots out. It hits a small metal wheel, which spreads it in a circle, so that a large area of the room below becomes wet. At the same time, the moving water in the pipe starts an alarm, warning everybody in the building.
++ set Step 2 | Find and repair · 12 mistakes from real students | 🔧 Correct the mistake in each sentence. Then look for the same mistake in your partner’s report.
+“The diagram shows how <u>does a sprinkler work</u>.” Correct: how a sprinkler [[works]]. (work) :: how + S + V.
+“The hot air <u>is risen</u> to the ceiling.” Correct: The hot air [[rises]] to the ceiling. :: rise: nội động từ.
+“When the temperature <u>will reach</u> 68 °C, …” Correct: When the temperature [[reaches]] 68 °C, … (reach) :: when + hiện tại.
+“The heat makes the glass <u>to break</u>.” Correct: The heat makes the glass [[break]]. :: make + V nguyên mẫu.
+“This <u>cause</u> the tube to break.” Correct: This [[causes]] the tube to break. :: This + số ít.
+“The pipe is <u>fill of</u> water.” Correct: The pipe is ___ water. :: filled with|filled of|full with :: be filled with.
+“<u>You can see</u> eight stages.” Better: ___ :: There are eight stages.|You see eight.|Look, eight! :: Không dùng you.
+“In my opinion, sprinklers are very useful.” What should you do? :: Take it out.|Move it to the introduction.|Write “extremely useful”. :: Task 1 không ý kiến.
+“Then …, then …, then …” Replace one “then” with “[[Once]] the glass has broken, …” (O…) :: Đổi từ nối.
+“The wheel <u>spread</u> the water in a circle.” Correct: The wheel [[spreads]] the water in a circle. :: Số ít.
+~The liquid expands, causing the tube to break. :: , V-ing.
+~The pipe is kept closed by a glass tube. :: Bị động.
+@page speak | Speaking Part 3 | Speaking – Better words, higher band | Museums and inventions, version two | Say it again, but this time, open the glass case and take out the good words!
++ upgrade From band 6 to band 6.5
+You don’t have to pay on Sundays. => **Admission is free** on Sundays.
+It’s a copy, but it’s exactly the same. => It’s an **exact replica** of the original.
+He had a very good new idea. => He **came up with** a really **innovative** idea.
+It’s very old. => It **dates back to** the Middle Ages.
+Many tourists come because of it. => It **attracts** thousands of visitors every year.
+It’s important for our country and our history. => It’s part of our **cultural heritage**.
++ dee Part 3: Museums and big ideas, one more time
+Q Which invention has changed our lives most?
+D Everybody would say the Internet,| but I’d vote for something wetter. // To my mind,| it’s the light bulb.
+Ex Before we had it,| the day was over when the sun went down. // Clean water from a tap| has saved more lives than all the doctors together.
+Eg My great-grandmother told us| that she’d carried forty buckets a week, uphill. // When the power went off last winter,| we played cards by candlelight, and it was wonderful for exactly one evening.
+S **Everybody would say the Internet, but I’d vote for something wetter:** the water tap. **Clean water has saved more lives than** all the doctors together. **My great-grandmother told us that** she’d carried forty buckets a week, uphill, and that she’d kissed the tap when it came. **You only notice such things when** they’re broken.
+Q Can creativity be taught?
+D Up to a point, yes.| At least, it can be untaught. // I don’t think that you can teach ideas,| but you can teach people not to be afraid of them.
+Ex Small children have plenty of imagination,| until somebody tells them that a sky must be blue. // What you can learn| is to try again after the first prototype has failed.
+Eg My art teacher used to say| that every mistake was a door. Then he hung up my worst picture. // In our science club,| we got a prize for the most beautiful failure.
+S **Up to a point, yes. At least, it can be untaught. Small children have plenty of imagination, until somebody tells them that** a sky must be blue. **What you can learn is** to try again after the first prototype has failed. **In our science club,** we got a prize for the most beautiful failure. I won it twice.
+@hw
+@page quiz | Vocabulary | Unit 24 Test | Words, reported speech and report sentences · 20 questions | Twenty questions. No guards, no glass, please touch everything!
++ set Test | Unit 24
+An exact copy: a [[replica]] :: bản sao.
+The person who chooses the things in a museum: ___ :: curator|collector|sculptor :: giám tuyển.
+“I’m tired.” → She said that she [[was]] tired. (be) :: Lùi thì.
+“Where is the exit?” → He asked me where the exit ___. :: was|is it|did be :: Trật tự câu kể.
+“Don’t touch it!” → He told us not [[to]] touch it. :: tell somebody not to do.
+She suggested ___ the stairs. :: taking|to take|take :: suggest doing.
+He refused ___ for the ticket. :: to pay|paying|pay :: refuse to do.
+“Do you like it?” → She asked ___ I liked it. :: if|that|what :: if / whether.
+A quick drawing: [[sketch]] :: bản phác thảo.
+Cheese is made ___ milk. :: from|of|by :: Đã biến đổi: from.
+The first example of a new machine: [[prototype]] :: mẫu thử.
+Easy to carry: ___ :: portable|adjustable|durable :: xách tay.
+The machine consists [[of]] four parts. :: consist of.
+The water level ___. :: rises|is risen|raises :: rise: nội động từ.
+The steam causes the water [[to]] rise. :: cause … to do.
+The shop was turned ___ a café. :: into|by|from :: turn into.
+The castle dates [[back]] to 1210. :: date back to.
+Who came up ___ this idea? :: with|to|for :: come up with.
+~He asked me if I had a ticket. :: Câu hỏi gián tiếp.
+~Once the pot has been filled, it is closed. :: Once + has been V3.
+@page spell | Vocabulary | Use of English – Unit 24 | Collocations and word families from Day 30 to Day 33 · 20 questions | A painting under the bed and a boy who built a windmill. Read the whole text first!
++ mcz The painting under the bed
+When Mr Silva died, his nephew had to empty his tiny flat. Under the bed, he found a painting of three yellow boats. It was dirty, so he {1} to give it to a friend. “It would look nice in your kitchen,” he said.
+The friend, Inês, had it on her wall for two years. One day, a visitor asked her {2} she knew who had painted it. She didn’t. He advised her {3} it to the national gallery. The curator put on her glasses, went pale and called three colleagues. It wasn’t a copy. It was the {4}, and people had been looking for it since 1931.
+The gallery wanted to put it {5} display at once. But whose was it? The nephew said that he hadn’t known what he was giving away, and he accused Inês {6} being greedy. She said that a present was a present. For six months, they only talked through lawyers.
+Then Inês {7} up with an idea. An exact {8} was made, and in fact, there were two of them. One hangs in the nephew’s hall, and the other one in her kitchen. The real boats {9} thousands of visitors every year, and on the little card next to them, it says: “A present from Mr Silva, who kept them safe under his bed.” {10} is free for his neighbours.
+- offered|suggested|accused|advised :: <b>offer to do</b>: đề nghị cho.
+- whether|that|what|did :: Câu hỏi yes / no gián tiếp: <b>whether</b>.
+- to take|taking|take|that take :: <b>advise somebody to do</b>.
+- original|replica|prototype|sketch :: Không phải bản sao: <b>original</b>.
+- on|in|at|by :: <b>on display</b>.
+- of|for|about|with :: <b>accuse somebody of doing</b>.
+- came|went|took|got :: <b>come up with</b>: nghĩ ra.
+- replica|original|artefact|symbol :: Bản sao y hệt.
+- attract|adjust|admit|assemble :: <b>attract visitors</b>.
+- Admission|Permission|Collection|Display :: Vé vào cửa: <b>admission</b>.
++ wform The boy and the wind
+In a small village in Malawi, a [[=TEEN>teenage]] boy called William had to leave school because his parents couldn’t pay for it. But the library was free. There, he found a book with a picture of a windmill. He could hardly read the [[EXPLAIN>explanation]], but he understood the drawing.
+He had no money, no tools and no [[ELECTRIC>electricity]]. So he went to the place where people threw away old things. The [[COLLECT>collection]] that he brought home looked like rubbish: a bicycle wheel, a tractor fan, some plastic pipes. His neighbours thought that he had gone mad. He had plenty of [[IMAGINE>imagination]], they said, but no sense.
+William worked [[PATIENT>patiently]] for months. He was a boy, not an [[ENGINE>engineer]], and his first tower fell down. Then, one windy day, he climbed up and let the blades [[ROTATION>rotate]]. Down below, somebody held a small lamp. It flickered, and then it glowed.
+The crowd was silent, and then everybody cheered. People walked for miles to see the magic light and to charge their phones. Today, William’s story is an [[INSPIRE>inspiration]] to students all over the world. When a journalist asked him how he had done it, he gave a very [[HONESTY>honest]] answer: “I tried, and I made it.”
+- Sau read the cần danh từ: đuôi <b>-ation</b>.
+- Sau no cần danh từ: đuôi <b>-ity</b>.
+- Sau The, làm chủ ngữ: danh từ đuôi <b>-ion</b>.
+- Sau plenty of cần danh từ: đuôi <b>-ation</b>.
+- Bổ nghĩa cho worked cần trạng từ: đuôi <b>-ly</b>.
+- Sau an, chỉ người: đuôi <b>-er</b>.
+- let + something + động từ nguyên mẫu: <b>rotate</b>.
+- Sau an cần danh từ: đuôi <b>-ation</b>.
+- Trước danh từ answer cần tính từ.
+@page report | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | The first prototype has been tested. Now build the real machine!
++ set Step 1 | Check your report | ✅ What would you do?
+Your overview says “There is a sprinkler.” ___ :: Say how many stages there are and what the trick is.|Perfect.|Add “very nice”. :: Tổng quan cần ý chính.
+Nine of your sentences begin with “Then”. ___ :: Use once, as soon as, as a result, at the same time.|Use “And then”.|Write numbers. :: Đổi từ nối.
+You wrote “The water is risen.” ___ :: The water rises.|The water is rising up it.|The water raised. :: rise: nội động từ.
+You wrote “which makes the glass to break”. Take out one word: “[[to]]”. :: make + V nguyên mẫu.
+You wrote a sentence about your uncle, who is a firefighter. ___ :: Take it out.|Write two sentences about him.|Put him in the overview. :: Không thêm thông tin ngoài.
+You have 131 words. ___ :: Add the stage that you’ve forgotten.|Hand it in.|Copy the question. :: Thiếu chữ là mất điểm.
+You wrote “consists on three parts”. Change “on” to “[[of]]”. :: consist of.
+“It’s closed.” In a report, write “It [[is]] closed.” :: Không viết tắt.
+~The process depends on a small glass tube. :: depend on.
+~As a result, water shoots out of the pipe. :: As a result.
++ write Step 2 | Write the report again | 150 | chart=sprinkler
+<p>The diagram below shows how a fire sprinkler works. Summarise the information by selecting and reporting the main features.</p><p>Write a better version of your own report. Do not copy the sample answer.</p>
+STEP Introduction and overview | **The diagram explains how** … · **Overall, the process consists of** … **stages, from** … **to** … | 65
+STEP Before and at the start of a fire | **As long as** … · **As soon as** … · **Once** … **has** … | 45
+STEP When the glass breaks | **This opens** … **, allowing** … **to** … · **Meanwhile,** … | 40
+CHECK Every correction from your teacher | All eight stages | One “, -ing” | At least 150 words
+MODEL
+The diagram explains how a sprinkler in the ceiling of a building puts out a fire on its own, without the help of a person.
+Overall, the process consists of eight stages, from the moment when nothing seems to happen to the moment when water falls and a bell rings. The key part is a tiny glass tube that acts as a lock. Heat is the only thing that can open it.
+As long as there is no fire, the water in the pipe cannot get out, because the tube, which has a red liquid inside, keeps it closed. As soon as a fire breaks out, hot air rises to the ceiling. Once it has reached 68 °C, the liquid needs more space and breaks the glass.
+This opens the pipe, allowing the water to shoot out. A small metal wheel then spreads it in all directions, so the water covers a wide circle instead of only one point. Meanwhile, an alarm is started by the movement of the water.
+@dict What’s that thing up there?
+Lily: What’s that [[metal]] thing on the ceiling? // Ben: It’s a sprinkler. It puts out [[fires]].
+Lily: Does somebody press a [[button]]? // Ben: No. There’s a little [[glass]] tube inside.
+Lily: And then? // Ben: When it gets too [[hot]], the glass breaks, and the [[water]] comes out.
+Lily: How hot is too hot? // Ben: Sixty-eight [[degrees]].
+Lily: Is a [[birthday]] cake hot enough? // Ben: No. Don’t be silly.
+Lily: A cake with ninety [[candles]]? // Ben: Whose birthday is it?
+Lily: Grandma’s. We’re right [[under]] it. // Ben: Everybody, move the table!
