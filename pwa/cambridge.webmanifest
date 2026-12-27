@@ -1,0 +1,31 @@
+{
+ "id": "/peekaboocambridge/",
+ "name": "Peekaboo Cambridge",
+ "short_name": "Peekaboo",
+ "lang": "vi",
+ "start_url": "/peekaboocambridge/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#1F2D6E",
+ "theme_color": "#1F2D6E",
+ "icons": [
+  {
+   "src": "/peekabooworksheets/pwa/icon/cambridge-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/peekabooworksheets/pwa/icon/cambridge-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/peekabooworksheets/pwa/icon/cambridge-512m.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
