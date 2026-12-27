@@ -32,6 +32,10 @@ haicach.add(DAYS)   # từ Day 49: bước «Say it two other ways» ở bài Wr
 hotu.add(DAYS)   # họ từ và collocation: 10 câu ở bài về nhà, trang Use of English ở buổi ôn cuối Unit
 bank.add(DAYS)   # đánh số công thức Writing tới Unit 12 và chèn trang Formula bank vào các buổi ôn
 bando.mins(DAYS)   # sau khi chèn Formula bank: phút mới của Day 58 và 59
+for d in DAYS:   # link bài nghe luyện thêm: tính lại số trang sau khi các bước trên chèn thêm trang vào bài về nhà
+    if 'lis' in d:
+        u = f"bai-{next(i for i, x in enumerate(d['hw'], 1) if x is d['lis'])}/"
+        d['extra'] = [(k, t, u if k == 'L' and v.startswith('bai-') else v) for k, t, v in d['extra']]
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
