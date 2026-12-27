@@ -115,6 +115,11 @@
     function wait(ms, fn) { var my = run; setTimeout(function () { if (my === run) fn() }, ms) }
     function side(next) { var c = cur(); back ? read(c.ad, c.d, next) : read(c.a, c.w, next) }
 
+    function viet(c) {
+      if (!c.vi) return '';
+      var b = btn('pkf-vb', '🇻🇳 Show Vietnamese', '', function (e) { e.stopPropagation(); hien() }), hien = function () { var v = el('div', 'pkf-v', c.vi); v.setAttribute('role', 'status'); b.replaceWith(v) };
+      b.hien = hien; return b;
+    }
     function draw(jumped) {
       var c = cur(), n = c.w.length, t = Math.max.apply(0, c.w.split(/[\s\/-]+/).map(function (x) { return x.length })); /* t: từ dài nhất, để chữ không bị ngắt giữa từ trên điện thoại */
       if (jumped) { inn.classList.add('now'); card.classList.remove('back'); void inn.offsetWidth }
@@ -126,7 +131,7 @@
       var pic = pics(c), top = el('div', 'pkf-top' + (pic ? '' : ' no')), d = el('div', 'pkf-pic'), low = el('div', 'pkf-low');
       if (pic) { d.innerHTML = pic; top.append(d) }
       low.innerHTML = SCALLOP; B.append(top, low);
-      low.append(el('div', 'pkf-d', c.d));
+      low.append(el('div', 'pkf-d', c.d), viet(c));
       if (c.e) low.append(el('div', 'pkf-e', c.e));
       low.append(el('div', 'pkf-hint', auto ? '' : '👆 Tap to flip back'));
       if (jumped) { void inn.offsetWidth; inn.classList.remove('now') }
@@ -156,6 +161,7 @@
       side(function (ok) {
         if (!ok) { pause(); return }
         if (!back) return wait(600, function () { flip(); wait(450, step) });
+        var vb = B.querySelector('.pkf-vb'); if (vb) vb.hien();
         wait(1300 + Math.min(1200, cur().d.length * 25), function () {
           if (at === N - 1) { playing = false; done = true; lock(false); paint(); return }
           at++; back = false; draw(true); wait(350, step);
@@ -189,7 +195,7 @@
     var rows = null;
     if (opt.list) {
       var tb = el('table', 'pkf-list'); rows = cards.map(function (c) {
-        var tr = el('tr'), i = el('td', 'i'), w = el('td', 'w'), d = el('td', 'd'), v = el('td', 'v', c.vi);
+        var tr = el('tr'), i = el('td', 'i'), w = el('td', 'w'), d = el('td', 'd'), v = el('td', 'v', '');
         i.innerHTML = c.pic ? '<img loading="lazy" src="' + BASE + 'i/' + c.pic.split('+')[0] + '.webp" alt="">' : '';
         var hear = function (s, t) { return function () { rows.forEach(function (x) { x.classList.toggle('on', x === tr) }); read(s, t) } };
         w.append(btn('pkf-s', '🔊', 'Listen: ' + c.w, hear(c.a, c.w)), c.w); if (c.ipa) w.append(el('div', 'pkf-li', c.ipa)); d.append(btn('pkf-s', '📖', 'Listen to the definition', hear(c.ad, c.d)), c.d);

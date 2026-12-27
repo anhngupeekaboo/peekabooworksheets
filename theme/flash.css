@@ -28,6 +28,7 @@
 .pkf-pic .emo{font-size:108px;line-height:146px;white-space:nowrap}
 .pkf-d{color:var(--navy);text-wrap:balance}
 .pkf-v{margin-top:6px;color:#C93A62}
+.pkf .pkf-vb{align-self:center;margin-top:9px;min-height:44px;padding:8px 18px;border:2px solid var(--pink);border-radius:999px;background:#fff;color:#C93A62}
 .pkf-e{margin-top:7px;font-size:15.5px;color:#4a4f68;font-style:italic}
 .pkf-hint{position:absolute;left:0;right:0;bottom:9px;font-size:13.5px;color:#565b75;font-weight:700}
 .pkf-hint:empty{display:none}

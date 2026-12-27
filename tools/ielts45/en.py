@@ -25,9 +25,19 @@ JS = [
  ("'Nghe '+", "'Listen: '+"), ("'Nghe định nghĩa'", "'Listen to the definition'"), ("'Nghe câu ví dụ'", "'Listen to the example'"), ("'⏸ Dừng'", "'⏸ Stop'"), ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip'"), ("h('div',{class:'fv'},'🇻🇳 '+v[3]),", ""),
  ("  h('td',{class:'vi'},v[3]),\n", ""), ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"), ("'Thẻ '+", "'Card '+"), ("'🔀 Đã trộn thẻ!'", "'🔀 Cards shuffled!'"), ("'👆 Bấm các từ bên dưới theo đúng thứ tự'", "'👆 Tap the words below in the correct order'"),
 ]
+# nghĩa tiếng Việt trên flashcard. 'tap': bấm Show Vietnamese mới hiện (thẻ tự lật thì hiện sau khi đọc xong định nghĩa); 'show': luôn hiện
+KIEU = os.environ.get('I45_VI', 'tap')
+VIET = [] if KIEU == 'show' else [(", el('div', 'pkf-v', c.vi)", ", viet(c)"), ("v = el('td', 'v', c.vi)", "v = el('td', 'v', '')"),
+ ("    function draw(jumped) {", """    function viet(c) {
+      if (!c.vi) return '';
+      var b = btn('pkf-vb', '🇻🇳 Show Vietnamese', '', function (e) { e.stopPropagation(); hien() }), hien = function () { var v = el('div', 'pkf-v', c.vi); v.setAttribute('role', 'status'); b.replaceWith(v) };
+      b.hien = hien; return b;
+    }
+    function draw(jumped) {"""),
+ ("        wait(1300 +", "        var vb = B.querySelector('.pkf-vb'); if (vb) vb.hien();\n        wait(1300 +")]
 FLASH = [("'Boo ló đầu'", "'Peeking Boo'"), ("'Boo nói'", "'Talking Boo'"), ("'Mẫu '", "'Style: '"), ("'Tốc độ đọc'", "'Reading speed'"), ("'Tốc độ đọc ' +", "'Reading speed ' +"), ("'👆 Tự lật'", "'👆 I flip'"), ("'🔁 Lật tự động'", "'🔁 Auto flip'"), ("'Thẻ trước'", "'Previous card'"), ("'Thẻ sau'", "'Next card'"), ("'⏮ Từ đầu'", "'⏮ Start'"), ("'🔀 Trộn thẻ'", "'🔀 Shuffle'"),
  ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip'"), ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"), ("'Mặt sau: '", "'Back: '"), ("'Mặt trước: '", "'Front: '"), ("'🔊 Nghe lại'", "'🔊 Listen again'"), ("'⏸ Tạm dừng'", "'⏸ Pause'"), ("'↺ Học lại từ đầu'", "'↺ Start again'"), ("'▶ Tiếp tục'", "'▶ Continue'"),
- (", el('div', 'pkf-v', c.vi)", ""), ("cur().vi.length", "cur().d.length"), ("'Nghe ' + c.w", "'Listen: ' + c.w"), ("'Nghe định nghĩa'", "'Listen to the definition'")]
+ *VIET, ("cur().vi.length", "cur().d.length"), ("'Nghe ' + c.w", "'Listen: ' + c.w"), ("'Nghe định nghĩa'", "'Listen to the definition'")]
 # trang Flashcards, Matching, Dictation do tools/petcompact và tools/flash dựng
 HTML = [(r'<span class="tag">Phần (\d)</span>', r'<span class="tag">Part \1</span>'), ('Flashcards 2 mặt', 'Flashcards'),
  (r'👉 <b>Tự lật:</b>.*?ở phía trên thẻ\.', '👉 <b>I flip:</b> tap the card to turn it over and hear the definition. <b>Auto flip:</b> the cards read and turn by themselves. Choose the <b>reading speed</b> above the card.'),
@@ -41,9 +51,6 @@ def english_js(t):
     for a, b in JS: t = t.replace(a, b)
     return t
 
-def novi(m):   # bỏ nghĩa Việt khỏi danh sách từ trên trang Flashcards (ảnh minh họa đã chọn xong)
-    V = json.loads(m[1]); return 'const V=' + json.dumps([v[:3] + [''] + v[4:] for v in V], ensure_ascii=False) + ';\n'
-
 def english(dirs):
     t = open(ROOT + '/theme/flash.js', encoding='utf-8').read()
     for a, b in FLASH: assert a in t, a; t = t.replace(a, b)
@@ -52,7 +59,8 @@ def english(dirs):
     for f in [f for d in dirs for f in glob.glob(f'{ROOT}/{d}/*/index.html')]:
         s = open(f, encoding='utf-8').read()
         for a, b in HTML: s = re.sub(a, b, s)
-        s = re.sub(r'const V=(\[\[.*?\]\]);\n', novi, s).replace('window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));', '')
+        if KIEU == 'show': s = s.replace('<th>Definition</th><th>Example</th>', '<th>Definition</th><th>Vietnamese</th><th>Example</th>')
+        s = s.replace('window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));', '')
         s = re.sub(r'theme/flash\.js\?v=', 'theme/flash-en.js?v=', s)
         open(f, 'w', encoding='utf-8').write(s)
 
@@ -60,6 +68,7 @@ def check(dirs):
     bad = []
     for f in [f for d in dirs for f in glob.glob(f'{ROOT}/{d}/**/index.html', recursive=True)]:
         s = open(f, encoding='utf-8').read()
+        s = re.sub(r'const V=\[\[.*?\]\];\n', '', s); s = re.sub(r'"vi": "(?:[^"\\]|\\.)*"', '', s)   # nghĩa trên flashcard
         s = re.sub(r'"ex": "(?:[^"\\]|\\.)*"', '', s); s = re.sub(r'<div class="fb" hidden.*?</div>', '', s, flags=re.S); s = re.sub(r'<div class="exs".*?</div>', '', s, flags=re.S)
         bad += [(f.replace(ROOT + '/', ''), x.strip()[:90]) for x in re.split(r'[<>"\n]', s) if VI.search(OK.sub('', x)) and not x.startswith('//')]
     for f in [ROOT + '/theme/flash-en.js'] + [f for d in dirs[:1] for f in glob.glob(f'{ROOT}/{d}/assets/*.js')]:

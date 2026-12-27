@@ -51,4 +51,4 @@ def cards(ws):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'flash')); import apply as A
     if not hasattr(A, 'NAMES'): A.NAMES = A.names()
     P = lambda w, c: f'{w["src"]}{c}{w["k"]:02d}.mp3'
-    return [{'w': w['v'][0], 'p': w['v'][1], 'd': w['v'][2], 'vi': '', 'e': w['v'][4], 'pic': A.pic(A.look(w['v'][0], w['v'][3])), 'a': P(w, 'w'), 'ad': P(w, 'd')} for w in ws]
+    return [{'w': w['v'][0], 'p': w['v'][1], 'd': w['v'][2], 'vi': w['v'][3], 'e': w['v'][4], 'pic': A.pic(A.look(w['v'][0], w['v'][3])), 'a': P(w, 'w'), 'ad': P(w, 'd')} for w in ws]
