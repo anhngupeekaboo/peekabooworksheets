@@ -13,10 +13,7 @@
   function road(c) { return old(c) ? '-24' : y26(c) ? '-2026' : ''; }
   function roadTag(c) { return old(c) ? ' (24 lessons)' : y26(c) ? ' (2026)' : ''; }
   /* tổng số buổi 1 khoá theo file Lịch dạy: Starters trở xuống 24 buổi, Movers trở lên 30 buổi */
-  /* khoá đang học kết sớm hơn 30 buổi theo Lịch dạy (đánh lại số buổi 24/12/2026); kết khoá thì xoá khỏi danh sách */
-  var END = { 'KET B5': 29, 'KET B9': 28 };
   function total(c) {
-    var e = END[String(c.lop).toUpperCase().trim()]; if (e) return e;
     if (/BỔ TRỢ/i.test(c.lop)) return 0;   /* lớp bổ trợ: không có số buổi cố định, không có buổi test */
     if (old(c)) return 24;
     var l = String(c.level || c.lop).toUpperCase();
