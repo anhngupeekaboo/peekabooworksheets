@@ -1,0 +1,1247 @@
+{
+ "16": {
+  "v": [
+   [
+    "borrow (v)",
+    "to use something that belongs to someone else and give it back later",
+    "mượn"
+   ],
+   [
+    "broken (adj)",
+    "damaged and not working",
+    "bị hỏng"
+   ],
+   [
+    "pick up (phr.v)",
+    "to collect someone or something",
+    "đến lấy; đón"
+   ],
+   [
+    "make sure (phr.)",
+    "to check that something is correct or happens",
+    "đảm bảo"
+   ],
+   [
+    "clean (adj)",
+    "not dirty",
+    "sạch sẽ"
+   ],
+   [
+    "leave (v)",
+    "to go away from a place",
+    "rời đi"
+   ],
+   [
+    "press (v)",
+    "to push something with your finger",
+    "nhấn; bấm"
+   ],
+   [
+    "key (n)",
+    "a button on a keyboard",
+    "phím"
+   ],
+   [
+    "start (v)",
+    "to begin",
+    "bắt đầu"
+   ],
+   [
+    "return (v)",
+    "to put or take something back",
+    "trả lại"
+   ],
+   [
+    "correct (adj)",
+    "right or suitable",
+    "đúng; phù hợp"
+   ],
+   [
+    "shelf (n)",
+    "a flat surface used for keeping things",
+    "kệ"
+   ],
+   [
+    "discount (n)",
+    "a reduction in the usual price",
+    "giảm giá"
+   ],
+   [
+    "group (n)",
+    "a number of people together",
+    "nhóm"
+   ],
+   [
+    "ticket (n)",
+    "a piece of paper that allows you to enter a place",
+    "vé"
+   ],
+   [
+    "ticket office (n)",
+    "a place where tickets are sold",
+    "quầy bán vé"
+   ],
+   [
+    "ring (v)",
+    "to make a phone call",
+    "gọi điện thoại"
+   ],
+   [
+    "book (v)",
+    "to arrange to use something at a particular time",
+    "đặt trước"
+   ],
+   [
+    "court (n)",
+    "an area where people play tennis",
+    "sân quần vợt"
+   ],
+   [
+    "match (n)",
+    "a sports competition or game",
+    "trận đấu"
+   ]
+  ],
+  "q": [
+   {
+    "h": "EMAIL FROM EWAN TO ANDY",
+    "n": "Andy, I need to borrow your laptop. Mine broke yesterday. Can I come and pick it up after dinner? Write soon!",
+    "q": "What does Ewan want Andy to do?",
+    "o": [
+     "Đi mua một chiếc máy tính xách tay cùng Ewan.",
+     "Mang máy tính xách tay đến cho Ewan sau bữa tối.",
+     "Cho Ewan mượn máy tính xách tay của mình."
+    ]
+   },
+   {
+    "h": "SCHOOL CANTEEN",
+    "n": "MAKE SURE YOUR TABLE IS CLEAN BEFORE YOU LEAVE",
+    "q": "What does the notice mean?",
+    "o": [
+     "Bàn có thể được lau sạch trước khi bạn ăn.",
+     "Bạn phải lau sạch bàn khi ăn xong.",
+     "Bạn nên rời bàn trước khi lau dọn nó."
+    ]
+   },
+   {
+    "h": "COMPUTER GAME",
+    "n": "Press any key to start the game",
+    "q": "What does the instruction mean?",
+    "o": [
+     "Không nhấn phím nào nếu bạn muốn chơi.",
+     "Bạn không thể chơi nếu không nhấn một phím.",
+     "Khi trò chơi bắt đầu, hãy nhấn một phím bất kỳ."
+    ]
+   },
+   {
+    "h": "LIBRARY",
+    "n": "Please return each book to the correct shelf",
+    "q": "What should readers do?",
+    "o": [
+     "Đặt những quyển sách đã dùng lại đúng kệ.",
+     "Kiểm tra để sách đúng nằm trên mỗi kệ.",
+     "Bạn không được lấy bất kỳ sách nào khỏi kệ."
+    ]
+   },
+   {
+    "h": "WILDLIFE PARK",
+    "n": "30% off the ticket for groups of 10 or more. Ask at ticket office.",
+    "q": "What does the sign mean?",
+    "o": [
+     "Bạn sẽ được giảm giá nếu mua ba mươi vé.",
+     "Bạn sẽ thích công viên hơn nếu đi theo nhóm.",
+     "Vé sẽ đắt hơn nếu bạn đi tham quan một mình."
+    ]
+   },
+   {
+    "h": "MESSAGE FROM TERRY",
+    "n": "Hi Annie, can you ring the sports centre to book the tennis court for our match? I’ll bring the money when we meet there tomorrow.",
+    "q": "What does Terry want Annie to do?",
+    "o": [
+     "Thanh toán tiền thuê sân quần vợt.",
+     "Đưa cho Terry một ít tiền.",
+     "Gọi điện thoại đến trung tâm thể thao."
+    ]
+   }
+  ],
+  "k": "CBBACC"
+ },
+ "17": {
+  "v": [
+   [
+    "perform (v.)",
+    "to play music, sing or act for people",
+    "biểu diễn"
+   ],
+   [
+    "in front of (prep. phr.)",
+    "in a position where people can see you",
+    "trước mặt; trước"
+   ],
+   [
+    "band (n.)",
+    "a group of people who play music together",
+    "ban nhạc"
+   ],
+   [
+    "concert (n.)",
+    "a musical performance for an audience",
+    "buổi hòa nhạc"
+   ],
+   [
+    "pianist (n.)",
+    "a person who plays the piano",
+    "nghệ sĩ/người chơi đàn piano"
+   ],
+   [
+    "professional (adj.)",
+    "doing an activity as a job, not just for fun",
+    "chuyên nghiệp"
+   ],
+   [
+    "scared (adj.)",
+    "afraid; feeling fear",
+    "sợ hãi"
+   ],
+   [
+    "relax (v.)",
+    "to become calm and feel less worried",
+    "thư giãn"
+   ],
+   [
+    "instrument (n.)",
+    "an object used to make music",
+    "nhạc cụ"
+   ],
+   [
+    "violin (n.)",
+    "a small musical instrument played with a bow",
+    "đàn vĩ cầm"
+   ],
+   [
+    "angry (adj.)",
+    "having a strong feeling because something is wrong",
+    "tức giận"
+   ],
+   [
+    "the right way (phr.)",
+    "in the correct manner",
+    "đúng cách"
+   ],
+   [
+    "tiring (adj.)",
+    "making you feel that you need to rest",
+    "gây mệt mỏi"
+   ],
+   [
+    "choose (v.)",
+    "to decide which person or thing you want",
+    "lựa chọn"
+   ],
+   [
+    "classical music (n. phr.)",
+    "traditional serious music, often played by an orchestra",
+    "nhạc cổ điển"
+   ],
+   [
+    "lesson (n.)",
+    "a period of time when someone teaches you something",
+    "buổi học"
+   ],
+   [
+    "get bored (v. phr.)",
+    "to begin to feel that something is not interesting",
+    "cảm thấy chán"
+   ],
+   [
+    "exercise (n.)",
+    "an activity done to practise or improve a skill",
+    "bài tập"
+   ],
+   [
+    "singing (n.)",
+    "the activity of making music with your voice",
+    "việc ca hát"
+   ],
+   [
+    "photography (n.)",
+    "the activity or art of taking photographs",
+    "nhiếp ảnh; việc chụp ảnh"
+   ]
+  ],
+  "q": [
+   {
+    "q": "I sometimes feel annoyed when I cannot play correctly",
+    "o": [
+     "I get angry when I can’t play the right way",
+     "I also play tennis three times a week",
+     "my mother played the piano"
+    ]
+   },
+   {
+    "q": "began learning to play the piano",
+    "o": [
+     "never forget",
+     "relaxed at the piano",
+     "started playing the piano"
+    ]
+   },
+   {
+    "q": "he did not behave in a kind or pleasant way",
+    "o": [
+     "my teacher wasn’t very friendly",
+     "I really enjoy singing",
+     "my father told me"
+    ]
+   },
+   {
+    "q": "felt frightened before his first performance",
+    "o": [
+     "I relaxed",
+     "I started playing",
+     "I was scared"
+    ]
+   },
+   {
+    "q": "from the time I was very young",
+    "o": [
+     "a year later",
+     "when I was older",
+     "since I was a little child"
+    ]
+   },
+   {
+    "q": "asked whether she wanted to learn to play an instrument",
+    "o": [
+     "she asked me if I wanted to learn to play something",
+     "I chose the violin",
+     "I can’t play the right way"
+    ]
+   },
+   {
+    "q": "a group of musicians who perform together",
+    "o": [
+     "a band",
+     "a concert",
+     "a piano"
+    ]
+   },
+   {
+    "q": "I sometimes began to feel that the practice activities were boring",
+    "o": [
+     "I started dancing",
+     "I had singing lessons",
+     "I got bored with the exercises"
+    ]
+   },
+   {
+    "q": "as skilled as a pianist who plays music as a job",
+    "o": [
+     "as good as an adult professional pianist",
+     "thought about the music",
+     "scared before the concert"
+    ]
+   },
+   {
+    "q": "I am uncertain whether I will continue playing it",
+    "o": [
+     "I guess I’ll have to choose",
+     "I don’t know if I’ll keep playing it",
+     "I wanted to learn something"
+    ]
+   },
+   {
+    "q": "both of her parents work as doctors",
+    "o": [
+     "they really enjoy listening to music",
+     "my parents are both doctors",
+     "my mother played the piano"
+    ]
+   },
+   {
+    "q": "I often sing together with my brother",
+    "o": [
+     "I asked my parents",
+     "my brother plays the guitar",
+     "I often sing with my brother"
+    ]
+   },
+   {
+    "q": "a child who was five years old",
+    "o": [
+     "an adult professional pianist",
+     "a very young girl",
+     "my first concert"
+    ]
+   },
+   {
+    "q": "immediately after listening to classical music on the radio",
+    "o": [
+     "after the exercises",
+     "as soon as I heard classical music on the radio",
+     "when I started piano lessons"
+    ]
+   },
+   {
+    "q": "I do not find playing the violin easy",
+    "o": [
+     "I get angry sometimes",
+     "it isn’t easy",
+     "I have to choose"
+    ]
+   }
+  ],
+  "k": "ACACCAACABBCBBB"
+ },
+ "18": {
+  "v": [
+   [
+    "organic",
+    "Grown or made without using artificial chemicals",
+    "Hữu cơ"
+   ],
+   [
+    "grow plants",
+    "To make plants become bigger, or to have plants growing in a place",
+    "Trồng cây"
+   ],
+   [
+    "organically",
+    "In a way that does not use artificial chemicals",
+    "Theo phương pháp hữu cơ"
+   ],
+   [
+    "natural",
+    "Existing in nature and not made by people",
+    "Tự nhiên"
+   ],
+   [
+    "throw away",
+    "To put something in the rubbish because you do not want it",
+    "Vứt bỏ"
+   ],
+   [
+    "bin",
+    "A container for rubbish",
+    "Thùng rác"
+   ],
+   [
+    "healthier",
+    "Better for your health",
+    "Lành mạnh hơn; tốt cho sức khỏe hơn"
+   ],
+   [
+    "safe",
+    "Not dangerous; not likely to cause harm",
+    "An toàn"
+   ],
+   [
+    "look after",
+    "To take care of someone or something",
+    "Chăm sóc"
+   ],
+   [
+    "wooden",
+    "Made of wood",
+    "Bằng gỗ"
+   ],
+   [
+    "hole",
+    "An empty space or opening in something",
+    "Cái lỗ; lỗ hổng"
+   ],
+   [
+    "drain out",
+    "To let water flow away",
+    "Thoát nước; làm nước chảy ra"
+   ],
+   [
+    "soil",
+    "The top layer of earth where plants grow",
+    "Đất; đất trồng cây"
+   ],
+   [
+    "water (verb)",
+    "To pour water on plants",
+    "Tưới nước"
+   ],
+   [
+    "cooking class",
+    "A lesson where people learn how to prepare food",
+    "Lớp học nấu ăn"
+   ],
+   [
+    "chef",
+    "A person whose job is to cook in a restaurant or hotel",
+    "Đầu bếp"
+   ],
+   [
+    "opportunity",
+    "A chance to do something",
+    "Cơ hội"
+   ],
+   [
+    "dish",
+    "Food that is prepared and cooked in a particular way",
+    "Món ăn"
+   ],
+   [
+    "kitchen",
+    "A room where people prepare and cook food",
+    "Nhà bếp"
+   ],
+   [
+    "experience",
+    "Something that happens to you and helps you learn or know more",
+    "Trải nghiệm; kinh nghiệm"
+   ],
+   [
+    "meal",
+    "The food that you eat at a particular time of day",
+    "Bữa ăn"
+   ],
+   [
+    "vegetable",
+    "A plant or part of a plant that people eat",
+    "Rau; rau củ"
+   ],
+   [
+    "enough",
+    "As much or as many as you need",
+    "Đủ"
+   ],
+   [
+    "by myself",
+    "Alone; without help from another person",
+    "Một mình; tự mình"
+   ],
+   [
+    "vegetarian",
+    "A person who does not eat meat or fish; also used to describe food without meat or fish",
+    "Người ăn chay; (món ăn) chay"
+   ]
+  ],
+  "P": [
+   {
+    "p": "Last year my family and I started to make our own fruit and vegetable garden. We wanted to do something for our planet so we decided to grow our own plants organically. This means that we only use natural ways to look after them. For example, we put our old fruit and vegetables on the ground where the plants grow, but other people just throw all their old food in the bin. Also, now we grow our own fruit and vegetables, so we don’t need to buy them.",
+    "q": [
+     {
+      "q": "Why did Larry’s family decide to grow their own plants?",
+      "o": [
+       "To sell food at a market.",
+       "To do something good for the planet.",
+       "To win a school competition."
+      ]
+     },
+     {
+      "q": "What did they do with their old fruit and vegetables?",
+      "o": [
+       "They threw them in the bin.",
+       "They gave them to neighbours.",
+       "They put them on the ground where the plants grow."
+      ]
+     },
+     {
+      "q": "Why don’t they need to buy fruit and vegetables now?",
+      "o": [
+       "Because they grow their own.",
+       "Because they only eat meat.",
+       "Because their friends give them food."
+      ]
+     }
+    ]
+   },
+   {
+    "p": "Having an organic garden is clearly a healthier option because the fruit and vegetables you grow will be safe for people and animals, too. We had to work very hard. At first, we were afraid because we might not have enough time to do everything, but then we realised that each of us could look after the garden on different days.",
+    "q": [
+     {
+      "q": "Why does Larry think an organic garden is healthier?",
+      "o": [
+       "The plants grow in one day.",
+       "The garden needs no water.",
+       "The food is safe for people and animals."
+      ]
+     },
+     {
+      "q": "What worried the family at first?",
+      "o": [
+       "They might not have enough time to do everything.",
+       "They did not have any seeds.",
+       "They lived in a flat without a roof."
+      ]
+     },
+     {
+      "q": "How did the family share the garden work?",
+      "o": [
+       "Only Larry worked in the garden.",
+       "Each person looked after it on different days.",
+       "They hired a gardener at weekends."
+      ]
+     }
+    ]
+   },
+   {
+    "p": "To make our garden we used a large wooden box which was about the size of our kitchen table. We cleaned it and made 20 holes at the bottom for the water to drain out. We covered the holes with some little stones and the soil where the plants could grow.",
+    "q": [
+     {
+      "q": "What did Larry’s family use to make the garden?",
+      "o": [
+       "A large wooden box.",
+       "A giant plastic bag.",
+       "An old glass aquarium."
+      ]
+     },
+     {
+      "q": "Why did they make 20 holes at the bottom of the box?",
+      "o": [
+       "To hide small insects.",
+       "To make the box lighter.",
+       "To let the water drain out."
+      ]
+     },
+     {
+      "q": "What did they put over the holes?",
+      "o": [
+       "Only dry leaves.",
+       "Small stones and soil.",
+       "Pieces of paper and sand."
+      ]
+     }
+    ]
+   },
+   {
+    "p": "Then we planted very tiny plants and watered them every day. On the left we planted tomatoes, onions, carrots and potatoes, while on the right there were a few melons and strawberries. In about a month we picked our first fruits and vegetables. We were so excited when we had them for dinner!",
+    "q": [
+     {
+      "q": "How often did they water the plants?",
+      "o": [
+       "Once a month.",
+       "Only on Sundays.",
+       "Every day."
+      ]
+     },
+     {
+      "q": "Which plants grew on the right side of the garden?",
+      "o": [
+       "Tomatoes and onions.",
+       "Melons and strawberries.",
+       "Carrots and potatoes."
+      ]
+     },
+     {
+      "q": "When did they pick their first fruits and vegetables?",
+      "o": [
+       "In about a month.",
+       "After two days.",
+       "Next summer."
+      ]
+     }
+    ]
+   }
+  ],
+  "k": "BCACABACBCBA"
+ },
+ "19": {
+  "v": [
+   [
+    "mammal (n)",
+    "an animal that feeds its babies with milk",
+    "động vật có vú"
+   ],
+   [
+    "land animal (n)",
+    "an animal that lives on land",
+    "động vật sống trên cạn"
+   ],
+   [
+    "weigh (v)",
+    "to have a particular weight",
+    "nặng; cân nặng"
+   ],
+   [
+    "trunk (n)",
+    "the long nose of an elephant",
+    "vòi voi"
+   ],
+   [
+    "tusk (n)",
+    "a long, hard tooth of an elephant",
+    "ngà voi"
+   ],
+   [
+    "in danger",
+    "in a situation where something or someone may be harmed",
+    "đang gặp nguy hiểm"
+   ],
+   [
+    "tourist (n)",
+    "a person who travels to visit a place",
+    "khách du lịch"
+   ],
+   [
+    "ride (v/n)",
+    "to travel on an animal, bicycle or vehicle; a trip on one",
+    "cưỡi; chuyến đi"
+   ],
+   [
+    "paint (v)",
+    "to make a picture using paint",
+    "vẽ; sơn"
+   ],
+   [
+    "concert (n)",
+    "a live music performance for an audience",
+    "buổi hòa nhạc"
+   ],
+   [
+    "expensive (adj)",
+    "costing a lot of money",
+    "đắt; đắt tiền"
+   ],
+   [
+    "live (adj/adv)",
+    "performed or broadcast at the time it happens",
+    "trực tiếp"
+   ],
+   [
+    "stage (n)",
+    "the raised area where performers act or play music",
+    "sân khấu"
+   ],
+   [
+    "band (n)",
+    "a group of musicians who play music together",
+    "ban nhạc"
+   ],
+   [
+    "tour guide (n)",
+    "a person who shows visitors around places",
+    "hướng dẫn viên du lịch"
+   ],
+   [
+    "travel company (n)",
+    "a business that arranges trips and holidays",
+    "công ty du lịch"
+   ],
+   [
+    "useful (adj)",
+    "helpful or having a practical purpose",
+    "hữu ích"
+   ],
+   [
+    "homework (n)",
+    "schoolwork that students do at home",
+    "bài tập về nhà"
+   ],
+   [
+    "take too long",
+    "to need more time than expected",
+    "mất quá nhiều thời gian"
+   ],
+   [
+    "go cycling",
+    "to ride a bicycle for pleasure or exercise",
+    "đi đạp xe"
+   ],
+   [
+    "get away",
+    "to leave a place, especially for a short holiday",
+    "rời đi; đi nghỉ"
+   ],
+   [
+    "fresh air (n)",
+    "clean air outside, away from buildings or pollution",
+    "không khí trong lành"
+   ],
+   [
+    "view (n)",
+    "what you can see from a particular place",
+    "quang cảnh; tầm nhìn"
+   ],
+   [
+    "get ready",
+    "to prepare for something",
+    "chuẩn bị"
+   ],
+   [
+    "take part",
+    "to join an activity or event",
+    "tham gia"
+   ]
+  ],
+  "g": [
+   [
+    "One of the + superlative + plural N",
+    "Một trong những ... nhất (luôn đi với danh từ số nhiều). Ex: It is one of the largest animals."
+   ],
+   [
+    "As + adj/adv + as",
+    "Bằng / ngang với ... (dùng tính từ/trạng từ nguyên mẫu). Ex: The box is as heavy as a bag."
+   ],
+   [
+    "If-clause (điều kiện đơn giản)",
+    "If + hiện tại đơn, hiện tại đơn / will + V0. Ex: If you heat water, it boils."
+   ],
+   [
+    "Quantifiers (all / every / a variety of)",
+    "all + N số nhiều/KĐĐ; every + N số ít; a variety of + N số nhiều. Ex: Every student tries hard."
+   ],
+   [
+    "Passive voice (be + V3/ed)",
+    "Nhấn mạnh đối tượng chịu tác động (are/were + V3/ed). Ex: Many animals are protected."
+   ],
+   [
+    "Pay + to-infinitive",
+    "Trả tiền để làm gì (pay to + V0). Ex: Visitors pay to enter the park."
+   ]
+  ],
+  "q": [
+   {
+    "q": "Mount Everest is one of ________ highest mountains in the world.",
+    "o": [
+     "a",
+     "the",
+     "an",
+     "–"
+    ]
+   },
+   {
+    "q": "This wooden bench is not as ________ as the metal one.",
+    "o": [
+     "heavier",
+     "heaviest",
+     "more heavy",
+     "heavy"
+    ]
+   },
+   {
+    "q": "If it ________ sunny tomorrow, we will go cycling in the park.",
+    "o": [
+     "is",
+     "was",
+     "were",
+     "will be"
+    ]
+   },
+   {
+    "q": "________ student in the music club gets a chance to sing on stage.",
+    "o": [
+     "All",
+     "Many",
+     "Every",
+     "Few"
+    ]
+   },
+   {
+    "q": "Many rare wild animals ________ in special parks.",
+    "o": [
+     "protect",
+     "is protected",
+     "was protecting",
+     "are protected"
+    ]
+   },
+   {
+    "q": "Tourists have to pay ________ the national park during peak season.",
+    "o": [
+     "enter",
+     "to enter",
+     "entering",
+     "entered"
+    ]
+   },
+   {
+    "q": "The Nile is one of ________ longest rivers on Earth.",
+    "o": [
+     "the",
+     "a",
+     "an",
+     "some"
+    ]
+   },
+   {
+    "q": "My new bike is as ________ as my brother’s bike.",
+    "o": [
+     "faster",
+     "fastest",
+     "fast",
+     "more fast"
+    ]
+   },
+   {
+    "q": "If you practise every day, you ________ better at playing the guitar.",
+    "o": [
+     "became",
+     "becoming",
+     "has become",
+     "will become"
+    ]
+   },
+   {
+    "q": "________ the children in our class like watching science shows.",
+    "o": [
+     "Every",
+     "All",
+     "Each",
+     "One"
+    ]
+   },
+   {
+    "q": "Many old schools ________ every summer for the new term.",
+    "o": [
+     "are repaired",
+     "is repaired",
+     "repairing",
+     "repairs"
+    ]
+   },
+   {
+    "q": "People often pay ________ a guide when they visit a new city.",
+    "o": [
+     "hire",
+     "hiring",
+     "to hire",
+     "hired"
+    ]
+   },
+   {
+    "q": "That is one of ________ interesting books in our school library.",
+    "o": [
+     "a",
+     "an",
+     "much",
+     "the"
+    ]
+   },
+   {
+    "q": "This winter is not as ________ as last winter in the north.",
+    "o": [
+     "colder",
+     "cold",
+     "coldest",
+     "more cold"
+    ]
+   },
+   {
+    "q": "If we finish our homework early, we ________ a film together.",
+    "o": [
+     "watches",
+     "watched",
+     "will watch",
+     "watching"
+    ]
+   }
+  ],
+  "k": "BDACDBACDBACDBC"
+ },
+ "20": {
+  "v": [
+   [
+    "move (v)",
+    "to change position or go from one place to another",
+    "di chuyển; chuyển nhà"
+   ],
+   [
+    "close (adj)",
+    "near in space, time, or relationship",
+    "gần; thân thiết"
+   ],
+   [
+    "view (n)",
+    "what you can see from a particular place",
+    "quang cảnh; tầm nhìn"
+   ],
+   [
+    "floor (n)",
+    "a level of a building",
+    "tầng; sàn nhà"
+   ],
+   [
+    "garden (n)",
+    "a piece of land next to a house with flowers, grass, or plants",
+    "khu vườn"
+   ],
+   [
+    "share (v)",
+    "to have or use something with another person",
+    "chia sẻ; dùng chung"
+   ],
+   [
+    "furniture (n)",
+    "large objects such as beds, tables, and chairs in a room",
+    "đồ nội thất"
+   ],
+   [
+    "double bed (n)",
+    "a wide bed made for two people",
+    "giường đôi"
+   ],
+   [
+    "bedroom (n)",
+    "a room used for sleeping",
+    "phòng ngủ"
+   ],
+   [
+    "photo (n)",
+    "a picture made using a camera",
+    "bức ảnh"
+   ],
+   [
+    "science (n)",
+    "the study of the natural world by testing and observing",
+    "khoa học"
+   ],
+   [
+    "project (n)",
+    "a piece of work or study planned over a period of time",
+    "dự án; bài tập lớn"
+   ],
+   [
+    "wild (adj)",
+    "living or growing in natural conditions, not kept by humans",
+    "hoang dã"
+   ],
+   [
+    "research (n/v)",
+    "careful study to find out new information",
+    "nghiên cứu"
+   ],
+   [
+    "page (n)",
+    "one side of a piece of paper in a book, notebook, or report",
+    "trang giấy"
+   ],
+   [
+    "classmate (n)",
+    "a student who is in the same class as you",
+    "bạn cùng lớp"
+   ],
+   [
+    "spider (n)",
+    "a small creature with eight legs that often makes a web",
+    "con nhện"
+   ],
+   [
+    "horse (n)",
+    "a large animal with four legs that people ride",
+    "con ngựa"
+   ],
+   [
+    "penguin (n)",
+    "a black-and-white bird that cannot fly and lives in cold areas",
+    "chim cánh cụt"
+   ],
+   [
+    "choose (v)",
+    "to decide which thing or person you want",
+    "chọn; lựa chọn"
+   ],
+   [
+    "finish (v)",
+    "to complete something or come to the end of an activity",
+    "hoàn thành; kết thúc"
+   ],
+   [
+    "lion (n)",
+    "a large wild cat with golden fur, native to Africa and parts of Asia",
+    "sư tử"
+   ],
+   [
+    "bee (n)",
+    "a flying insect that makes honey and visits flowers",
+    "con ong"
+   ],
+   [
+    "honey (n)",
+    "a sweet, sticky food made by bees",
+    "mật ong"
+   ],
+   [
+    "interesting (adj)",
+    "holding your attention because it is unusual or exciting",
+    "thú vị"
+   ]
+  ],
+  "g": [
+   [
+    "Be + adjective (vị trí / trạng thái)",
+    "Dùng am / is / are + tính từ (close to = gần với). Ex: The school is close to the park."
+   ],
+   [
+    "Have got / Has got (sở hữu)",
+    "Diễn tả có gì: I/you/we/they + have got; he/she/it + has got. Ex: Our house has got three rooms."
+   ],
+   [
+    "Have to / Don't have to + V0",
+    "Nghĩa vụ/sự cần thiết: have to + V0 (phải làm); don't have to + V0 (không cần làm). Ex: I don't have to go."
+   ],
+   [
+    "Present continuous (kế hoạch gần)",
+    "Dùng am/is/are + V-ing cho kế hoạch/hành động sắp diễn ra. Ex: We are going to the shop soon."
+   ],
+   [
+    "Comparative + than",
+    "So sánh hơn: adj-er + than (tính từ ngắn) / more + adj + than (tính từ dài). Ex: This room is bigger than mine."
+   ],
+   [
+    "Quantifiers (some / a few)",
+    "some + N số nhiều/KĐĐ (một vài/một ít); a few + N đếm được số nhiều. Ex: I took some photos."
+   ]
+  ],
+  "q": [
+   {
+    "q": "The new school is ________ to the bus station, so it takes five minutes to walk.",
+    "o": [
+     "far",
+     "close",
+     "wide",
+     "tall"
+    ]
+   },
+   {
+    "q": "Our new flat has ________ two large bedrooms and a bright living room.",
+    "o": [
+     "having",
+     "does",
+     "is",
+     "got"
+    ]
+   },
+   {
+    "q": "You ________ to bring a dictionary to class today because we have one here.",
+    "o": [
+     "don't have",
+     "aren't have",
+     "doesn't have",
+     "haven't"
+    ]
+   },
+   {
+    "q": "We are ________ to the bookshop this afternoon to buy a science guide.",
+    "o": [
+     "go",
+     "goes",
+     "going",
+     "went"
+    ]
+   },
+   {
+    "q": "My new desk is larger ________ the old one in my bedroom.",
+    "o": [
+     "then",
+     "than",
+     "as",
+     "that"
+    ]
+   },
+   {
+    "q": "Could you lend me ________ pencils for our drawing lesson?",
+    "o": [
+     "much",
+     "one",
+     "every",
+     "some"
+    ]
+   },
+   {
+    "q": "That lake is very ________ to our grandparents' house in the village.",
+    "o": [
+     "close",
+     "long",
+     "high",
+     "heavy"
+    ]
+   },
+   {
+    "q": "This new building has ________ a small lift and a roof garden.",
+    "o": [
+     "is",
+     "are",
+     "got",
+     "doing"
+    ]
+   },
+   {
+    "q": "Students ________ to wear a uniform on Mondays at this school.",
+    "o": [
+     "has",
+     "have",
+     "having",
+     "are have"
+    ]
+   },
+   {
+    "q": "My brother is ________ to the museum tomorrow morning with his class.",
+    "o": [
+     "go",
+     "goes",
+     "gone",
+     "going"
+    ]
+   },
+   {
+    "q": "This science project is more difficult ________ the one we did last term.",
+    "o": [
+     "than",
+     "then",
+     "like",
+     "from"
+    ]
+   },
+   {
+    "q": "I wrote ________ notes about penguins after reading the article.",
+    "o": [
+     "much",
+     "a little",
+     "a few",
+     "one"
+    ]
+   },
+   {
+    "q": "Is your new room ________ to the garden at the back of the house?",
+    "o": [
+     "next",
+     "close",
+     "near",
+     "by"
+    ]
+   },
+   {
+    "q": "They ________ got enough time to finish the project before Friday.",
+    "o": [
+     "haven't",
+     "aren't",
+     "don't",
+     "wasn't"
+    ]
+   },
+   {
+    "q": "We ________ to stay at home tonight because it is raining heavily.",
+    "o": [
+     "has",
+     "having",
+     "have",
+     "is"
+    ]
+   }
+  ],
+  "k": "BDACBDACBDACBAC",
+  "ex": [
+   "Dùng tính từ 'close' trong cụm 'close to' (gần với).",
+   "Cấu trúc sở hữu 'has got' (có gì).",
+   "Phủ định hiện tại đơn với 'You' + 'have to + V0' → don't have.",
+   "Hiện tại tiếp diễn chỉ kế hoạch sắp tới: are going to...",
+   "So sánh hơn dùng 'than' sau tính từ so sánh hơn 'larger'.",
+   "Dùng 'some' trước danh từ đếm được số nhiều 'pencils'.",
+   "Tính từ 'close' đi với 'to' mang nghĩa gần gũi/ở gần.",
+   "Cấu trúc 'has got' với chủ ngữ số ít 'This new building'.",
+   "Chủ ngữ số nhiều 'Students' đi với 'have to + V0' → have.",
+   "Hiện tại tiếp diễn chỉ kế hoạch ngày mai: is going to...",
+   "So sánh hơn với tính từ dài dùng 'more + adj + than'.",
+   "Dùng 'a few' trước danh từ đếm được số nhiều 'notes'.",
+   "Dùng tính từ 'close' trước giới từ 'to' (close to).",
+   "Phủ định của 'have got' với chủ ngữ 'They' → haven't.",
+   "Chủ ngữ 'We' đi với 'have to + V0' → have."
+  ]
+ }
+}
