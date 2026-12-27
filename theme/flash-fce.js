@@ -1,0 +1,107 @@
+/* Flashcard FCE (B2 First): khác flashcard dùng chung (theme/flash.js) ở hai mặt thẻ.
+   Mặt trước: từ vựng + nghĩa tiếng Việt ẩn (bấm "Xem nghĩa" mới hiện).
+   Mặt sau: word formation và phrasal verbs / cụm từ liên quan, mỗi dòng đều có nghĩa tiếng Việt, kèm câu ví dụ.
+   PKFlashFCE(el, cards, {table: tbody}); card = {w, p, vi, wf: [[từ, loại từ, nghĩa]], pv: [[cụm, nghĩa]], e}
+   Chỉ đọc tiếng Anh, bằng giọng en-GB của máy. */
+(function () {
+  var el = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n };
+  var btn = function (cls, txt, label, fn) {
+    var b = el('button', cls, txt); b.type = 'button'; if (label) b.setAttribute('aria-label', label);
+    b.onclick = function (e) { e.stopPropagation(); fn(e) }; return b;
+  };
+  var SHORT = { noun: 'n', verb: 'v', adjective: 'adj', adverb: 'adv', 'phrasal verb': 'phr v', expression: 'exp', 'linking word': 'link' };
+  var say = function (t) {
+    try {
+      var u = new SpeechSynthesisUtterance(t.replace(/\bsb\b/g, 'somebody').replace(/\bsth\b/g, 'something'));
+      var v = speechSynthesis.getVoices().filter(function (x) { return /^en[-_]GB/i.test(x.lang) })[0];
+      u.lang = 'en-GB'; u.rate = 0.9; if (v) u.voice = v;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) { }
+  };
+  var list = function (rows, pos) {
+    var ul = el('ul', 'fx-l');
+    rows.forEach(function (r) {
+      var li = el('li'), b = el('b', '', r[0]);
+      if (pos) b.append(el('i', '', SHORT[r[1]] || r[1]));
+      li.append(b, el('span', '', r[pos ? 2 : 1])); ul.append(li);
+    });
+    return ul;
+  };
+
+  window.PKFlashFCE = function (root, cards, opt) {
+    if (typeof root === 'string') root = document.getElementById(root);
+    opt = opt || {};
+    var isPv = function (c) { return c.p === 'phrasal verb' };
+    var SETS = [['Tất cả', function () { return true }], ['Từ vựng', function (c) { return !isPv(c) }], ['Phrasal verbs', isPv]];
+    var set = 0, deck = cards.slice(), at = 0, back = false, seen = false;
+
+    root.className = 'fx'; root.textContent = '';
+    var seg = el('div', 'fx-seg'), segs = SETS.map(function (s, i) {
+      var b = btn('', s[0] + ' ' + cards.filter(s[1]).length, null, function () { set = i; deck = cards.filter(s[1]); at = 0; back = false; draw(true) });
+      seg.append(b); return b;
+    });
+    var mix = btn('fx-mix', '🔀 Trộn thẻ', null, function () {
+      for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = deck[i]; deck[i] = deck[j]; deck[j] = t }
+      at = 0; back = false; draw(true);
+    });
+    var top = el('div', 'fx-set'); top.append(seg, mix);
+    var bar = el('div', 'fx-bar'), fill = el('i'); bar.append(fill);
+    var card = el('div', 'fx-card'), inner = el('div', 'fx-in'), F = el('div', 'fx-f fx-front'), B = el('div', 'fx-f fx-b');
+    card.setAttribute('role', 'button'); card.tabIndex = 0; inner.append(F, B); card.append(inner);
+    var flip = function () { back = !back; draw() };
+    var go = function (d) { at = (at + d + deck.length) % deck.length; back = false; draw(true) };
+    card.onclick = flip;
+    card.onkeydown = function (e) { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip() } };
+    var nav = el('div', 'fx-nav');
+    nav.append(btn('', '‹', 'Thẻ trước', function () { go(-1) }), btn('fx-turn', '↻ Lật thẻ', null, flip), btn('', '›', 'Thẻ sau', function () { go(1) }));
+    var count = el('div', 'fx-n');
+    root.append(top, bar, card, nav, count);
+
+    document.addEventListener('keydown', function (e) {
+      if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test((e.target || {}).tagName || '')) return;
+      if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1);
+    });
+    var x0 = null;
+    card.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX }, { passive: true });
+    card.addEventListener('touchend', function (e) {
+      if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 60) { e.preventDefault(); go(dx < 0 ? 1 : -1) }
+    });
+
+    function faces(c) {
+      F.textContent = ''; B.textContent = '';
+      var w = el('div', 'fx-w' + (c.w.length > 13 ? ' long' : ''), c.w), vi = el('div', 'fx-vi'), m = el('span', '', c.vi); m.hidden = true; vi.append(m);
+      var eye = btn('fx-eye', '👁 Xem nghĩa', null, function () { m.hidden = !m.hidden; eye.textContent = m.hidden ? '👁 Xem nghĩa' : '🙈 Ẩn nghĩa' });
+      var acts = el('div', 'fx-acts'); acts.append(btn('', '🔊 Nghe', 'Nghe từ ' + c.w, function () { say(c.w) }), eye);
+      F.append(el('span', 'fx-side', isPv(c) ? 'PHRASAL VERB' : 'VOCABULARY'), w, el('span', 'fx-p', c.p), acts, vi, el('div', 'fx-hint', 'Bấm vào thẻ để lật ↻'));
+      var hd = el('div', 'fx-hd'); hd.append(el('b', '', c.w), el('span', 'fx-side', SHORT[c.p] || c.p), el('em', '', c.vi)); B.append(hd);
+      if (c.wf.length) { var s1 = el('div', 'fx-sec'); s1.append(el('h4', '', 'Word formation'), list(c.wf, true)); B.append(s1) }
+      if (c.pv.length) { var s2 = el('div', 'fx-sec'); s2.append(el('h4', '', isPv(c) ? 'Phrasal verbs liên quan' : 'Phrasal verbs · cụm từ'), list(c.pv, false)); B.append(s2) }
+      var ex = el('div', 'fx-ex'); ex.append(el('span', '', c.e), btn('', '🔊', 'Nghe câu ví dụ', function () { say(c.e) })); B.append(ex);
+      B.append(el('div', 'fx-hint', 'Bấm vào thẻ để lật lại ↻'));
+    }
+    function draw(fresh) {
+      var c = deck[at];
+      if (fresh) { inner.classList.add('now'); faces(c) }
+      card.classList.toggle('back', back);
+      if (fresh) { void inner.offsetWidth; inner.classList.remove('now') }
+      F.inert = back; B.inert = !back; F.setAttribute('aria-hidden', back); B.setAttribute('aria-hidden', !back);
+      card.setAttribute('aria-label', 'Thẻ ' + (at + 1) + ' trên ' + deck.length + ': ' + c.w + (back ? ', mặt sau' : ', mặt trước') + '. Bấm để lật.');
+      segs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === set) });
+      fill.style.width = (at + 1) / deck.length * 100 + '%';
+      count.textContent = 'Thẻ ' + (at + 1) + ' / ' + deck.length;
+    }
+    draw(true);
+
+    /* bảng từ của buổi (để in và tra nhanh) */
+    if (opt.table) cards.forEach(function (c, i) {
+      var tr = el('tr', isPv(c) ? 'pv' : ''), cell = function (rows, pos) {
+        var td = el('td');
+        rows.forEach(function (r) { var d = el('div'), b = el('b', '', r[0]); d.append(b); if (pos) d.append(' ', el('i', '', '(' + (SHORT[r[1]] || r[1]) + ')')); d.append(': ' + r[pos ? 2 : 1]); td.append(d) });
+        return td;
+      };
+      var w = el('td'); w.append(el('b', '', c.w), ' ', el('i', '', '(' + (SHORT[c.p] || c.p) + ')'));
+      tr.append(el('td', '', i + 1), w, el('td', '', c.vi), cell(c.wf, true), cell(c.pv, false), el('td', '', c.e)); opt.table.append(tr);
+    });
+  };
+})();
