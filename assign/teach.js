@@ -31,6 +31,8 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, alt); else alt();
   }
 
+  /* câu + link thư mục hướng dẫn, nằm cuối tin nhắn giao bài (Cambridge, Office, Dashboard). Giữ giống HD trong assign/assign.js */
+  var HD = '\n\nBa mẹ và các con xem hướng dẫn làm bài, nuôi Boo ở đây nhé:\nhttps://drive.google.com/drive/folders/1Zp5QnrAf9i-4W8o9ZsC621qrhAvR2ipb';
   var IELTS = /\/ielts[a-z0-9-]*\//.test(location.pathname);
   var css = '.pkt-bg{position:fixed;inset:0;z-index:2147483100;background:rgba(30,30,50,.45);display:flex;align-items:center;justify-content:center;padding:12px}' +
     '.pkt-box{background:#fff;color:#22264A;border-radius:22px;width:100%;max-width:560px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:18px;font:600 16px/1.45 "Nunito",system-ui,sans-serif;box-shadow:0 20px 50px #0005}.pkt-box *,.pkt-pan *,.pkt-top *{box-sizing:border-box}' +
@@ -257,7 +259,7 @@
         if (!j.ok) { err.textContent = j.error === 'missing name' ? 'Phần ghi thống kê chưa được bật, nên chưa giao được bài.' : j.error || 'Chưa giao được. Cô thử lại nhé.'; return; }
         go.style.display = 'none'; bkNho = {}; try { SS.removeItem('pkt-al'); } catch (e) {} bell();
         var link = function (x, my) { var gi = TEACHERS.indexOf(my.gv), lop = my.lop + (my.days ? ' · ' + my.days : ''), p = x.u.split('#'); return p[0] + '?b=' + enc([lop, gi >= 0 ? gi : my.gv, x.t].concat(ex.length ? [(j.extra || ex), !whole && !sel.length ? 1 : 0] : [])) + (p[1] ? '#' + p[1] : ''); };
-        var msg = '📚 Bài luyện thi ' + (nhom ? '' : 'lớp ') + my.lop + (dd ? ' · hạn ' + +dd.slice(8) + '/' + +dd.slice(5, 7) : '') + (whole ? '' : '\nDành cho: ' + sel.map(function (k) { return k.k || k.n; }).concat(ex).join(', ')) + '\n\n' + (nhom && j.lop ? j.lop : [my]).map(function (l, i, a) { return (a.length > 1 ? '👉 ' + l.be.join(', ') + ' (' + l.lop + ')\n' : '') + its.map(function (x) { return x.t + ':\n' + link(x, l); }).join('\n\n'); }).join('\n\n');
+        var msg = '📚 Bài luyện thi ' + (nhom ? '' : 'lớp ') + my.lop + (dd ? ' · hạn ' + +dd.slice(8) + '/' + +dd.slice(5, 7) : '') + (whole ? '' : '\nDành cho: ' + sel.map(function (k) { return k.k || k.n; }).concat(ex).join(', ')) + '\n\n' + (nhom && j.lop ? j.lop : [my]).map(function (l, i, a) { return (a.length > 1 ? '👉 ' + l.be.join(', ') + ' (' + l.lop + ')\n' : '') + its.map(function (x) { return x.t + ':\n' + link(x, l); }).join('\n\n'); }).join('\n\n') + (IELTS ? '' : HD);
         var cp = el('button', { class: 'pkt-b y', type: 'button' }, '📋 Copy tin nhắn'); cp.onclick = function () { copy(msg, cp); };
         out.textContent = ''; out.append(el('div', { class: 'pkt-ok', role: 'status' }, '✓ Đã giao ' + its.length + ' bài cho ' + j.n + ' học sinh và ghi vào thống kê.' + (j.again ? ' Bé nào đã được giao bài này thì chỉ đổi hạn nộp.' : '')), el('div', {}, 'Cô gửi tin nhắn này cho học sinh:'), el('div', { class: 'pkt-msg' }, msg), el('div', { class: 'pkt-row' }, [cp]));
         out.scrollIntoView({ block: 'nearest' });
@@ -473,5 +475,5 @@
     var hit = get(SS, 'pkt-al'); if (hit && hit.gv === s.gv && Date.now() - hit.at < 12e4) { AL = hit.d; badge(); tell(); return; }
     post({ type: 'alerts' }).then(function (j) { AL = j.ok && j.items ? j : { off: 1 }; if (!AL.off) put(SS, 'pkt-al', { gv: s.gv, at: Date.now(), d: AL }); badge(); tell(); if (pan) { closePan(); open(); } }, function () { AL = { off: 1 }; if (pan) { closePan(); open(); } });
   }
-  window.PKTeach = { px: pxL, xin: function () { return AL && AL.xin || []; }, items: function () { var h = !AL && get(SS, 'pkt-al'), g = staff(); return AL && AL.items || h && g && h.gv === g.gv && h.d.items || []; }, bell: bell, page: function () { bar(); bell(); }, assign: assign, nhac: nhac };
+  window.PKTeach = { hd: HD, px: pxL, xin: function () { return AL && AL.xin || []; }, items: function () { var h = !AL && get(SS, 'pkt-al'), g = staff(); return AL && AL.items || h && g && h.gv === g.gv && h.d.items || []; }, bell: bell, page: function () { bar(); bell(); }, assign: assign, nhac: nhac };
 })();
