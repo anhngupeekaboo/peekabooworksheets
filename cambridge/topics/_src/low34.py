@@ -63,7 +63,7 @@ THEM = {
  'snack-time': Q('Read and choose the picture.',DOC+'chọn hình đúng.',
    ('There is one cake and one juice.','2:🍰|🧃','2:🍰|🥛','2:🍪|🧃',1),('I don\'t want tea. I want milk.','🥛','☕','🧃',1),('Three eggs, please!','x3:🥚','x5:🥚','x3:🍋',1),('The baby is eating a banana.','2:👶|🍌','2:👶|🍪','2:👦|🍌',1),('We buy this at the shop. It is made from milk.','🧀','🍎','🥕',1),('It has got a green top, and it is red.','🍓','🍌','🍋',1),('We eat this with our hands at a party.','🍕','🍲','🥦',1),('It is a hot dinner in a bowl.','🍜','🍦','🥪',1)),
  'my-best-friends': YN('Read and look. Yes or no?',DOC+'nhìn hình. '+CHON,
-   ('My friend Kim has got a guitar.','2:👧|🎸',1,1),('We are playing on the beach.','🏫',0,1),('My friends are two girls.','👭',1,1),('Tim likes his bike.','2:👦|🚲',1,1),('My friend is sleeping in class!','😴',1,1),('Pat is swimming.','🚴',0,1),('My friend has got a white cat.','🐘',0,1),('We share a big pizza.','🍕',1,1)),
+   ('My friend Kim has got a guitar.','2:👧|🎸',1,1),('We are having fun on the beach.','🏫',0,1),('My friends are two girls.','👭',1,1),('Tim likes his bike.','2:👦|🚲',1,1),('My friend is sleeping in class!','😴',1,1),('Pat is swimming.','🚴',0,1),('My friend has got a white cat.','🐘',0,1),('We share a big pizza.','🍕',1,1)),
  'wild-and-wonderful': BUILD('Put the words in order.','Nghe câu, rồi chạm các từ theo đúng thứ tự.',
    ('The tiger is hiding in the grass.','🐯'),('Giraffes have got very long legs.','🦒'),('Where does the crocodile sleep?','🐊'),('This snake can\'t hear you.','🐍'),('The baby elephant is thirsty.','🐘'),('Do lions like the rain?','🦁')),
  'lets-eat': YN('Read and look. Yes or no?',DOC+'nhìn hình. '+CHON,
