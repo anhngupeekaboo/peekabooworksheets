@@ -135,7 +135,7 @@ def all_days(spec):
 
 def review_words(rel):
     s = open(os.path.join(ROOT, rel, 'bai-1', 'index.html'), encoding='utf-8').read()
-    return ', '.join(re.findall(r'"w": "([^"]+)"', s)[:12])
+    return ', '.join(re.findall(r'"w": "([^"]+)"', s))
 
 
 def build():
