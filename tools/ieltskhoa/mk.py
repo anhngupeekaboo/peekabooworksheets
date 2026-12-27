@@ -70,11 +70,11 @@ def _block(head, lines, C, w):
         for l in lines:
             if l == '* MIX': cur = mix
             elif l.startswith('* '):
-                f = [x.strip() for x in l[2:].split(' | ')]; assert len(f) == 4, (w, l); cur = []; items.append((*f, cur))
+                f = [x.strip() for x in l[2:].split(' | ')]; assert len(f) == 4, (w, l); f[0], f[1] = (x.replace('**', '') for x in f[:2]); cur = []; items.append((*f, cur))
             else: cur.append(_q(l, w))
         assert all(len(x[4]) == 10 for x in items), (w, [(x[0], len(x[4])) for x in items]); b.update(items=items, **{x: opt[x] for x in ('t1', 't2', 'r2') if x in opt})
         if mix: assert 10 <= len(mix) <= 20, (w, 'mix', len(mix)); b['mix'] = mix
-    elif k == 'set': b.update(tag=a[0], title=a[1], qs=[_q(l, w) for l in lines]); b['title'] += f' · {len(b["qs"])} questions'; b.update({'r': a[2]} if len(a) > 2 else {})
+    elif k == 'set': b.update(tag=a[0], title=a[1], qs=[_q(l, w) for l in lines]); b['title'] = re.sub(r' · \d+ questions$', '', b['title']) + f' · {len(b["qs"])} questions'; b.update({'r': a[2]} if len(a) > 2 else {})
     elif k == 'cloze':
         t = PARA(lines); g = re.findall(r'\[\[(.+?)\]\]', t); assert len(set(g)) == len(g), (w, 'từ lặp', g); b.update(tag=a[0], title=f'{a[1]} · {len(g)} gaps', bank=sorted(g, key=str.lower), text=t)
     elif k == 'write':
@@ -96,8 +96,8 @@ def _block(head, lines, C, w):
             else: x[q] = IDEA(v)
         b['aime'] = tuple(x[q] for q in 'AIME')
     elif k == 'gram':
-        b.update(title=a[0], tip=a[1], rows=[tuple(x.strip() for x in l[2:].split(' | ')) for l in lines if l.startswith('r ')], qs=[_q(l, w) for l in lines if not l.startswith('r ')]); assert all(len(r) == 3 for r in b['rows']), w
-    elif k == 'pron': b.update(title=a[0], tip=a[1], **{'try': a[2]}, rows=lines)
+        b.update(title=a[0], tip=a[1].replace('**', ''), rows=[(lambda r: (r[0].replace('**', ''), *r[1:]))([x.strip() for x in l[2:].split(' | ')]) for l in lines if l.startswith('r ')], qs=[_q(l, w) for l in lines if not l.startswith('r ')]); assert all(len(r) == 3 for r in b['rows']), w
+    elif k == 'pron': b.update(title=a[0], tip=a[1].replace('**', ''), **{'try': a[2].replace('**', '')}, rows=lines)
     elif k == 'ways':
         b.update(tag='Step 3' if not a else a[0], title='Say it two other ways', rows=[]); cur = None
         for l in lines:
@@ -110,7 +110,7 @@ def _block(head, lines, C, w):
         else: b.update(tag='Part B', title=f'Word formation · {len(x)} gaps', name=a[0], text=t, ex=x)
     elif k == 'text': b['html'] = '\n'.join(lines)
     elif k == 'timer': b.update({'mins': int(a[0])} if a else {})
-    elif k == 'upgrade': b.update(title=a[0] if a else '', rows=[tuple(x.strip() for x in l.split(' => ')) for l in lines])
+    elif k == 'upgrade': b.update(title=a[0] if a else '', rows=[tuple(x.strip().replace('**', '') for x in l.split(' => ')) for l in lines])
     elif k == 'chart': pass
     else: raise SystemExit(f'{w}: khối lạ {k}')
     return b

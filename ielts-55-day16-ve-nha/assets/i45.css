@@ -223,3 +223,4 @@ h2 .tag{white-space:nowrap;flex:none}
 /* bảng nhiều cột trên điện thoại và trong khung bên */
 @media(max-width:600px){.dt3:has(thead th:nth-child(6)){font-size:12px}.dt3:has(thead th:nth-child(6)) :is(th,td){padding:4px 3px}}@media(max-width:600px){.dt3:has(thead th:nth-child(6)) :is(th,td){padding:4px 2px}.dt3:has(thead th:nth-child(6)) thead :is(th,td){font-size:10.5px}}
 .sx .dt3:has(thead th:nth-child(6)),.wsp .dt3:has(thead th:nth-child(6)){font-size:13px}.sx .dt3:has(thead th:nth-child(6)) :is(th,td),.wsp .dt3:has(thead th:nth-child(6)) :is(th,td){padding:6px 4px}
+@media(max-width:600px){.dt3:has(thead th:nth-child(5)):not(:has(thead th:nth-child(6))){font-size:14px}.dt3:has(thead th:nth-child(5)):not(:has(thead th:nth-child(6))) :is(th,td){padding:7px 4px}}
