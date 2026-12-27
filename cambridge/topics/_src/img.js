@@ -33,7 +33,7 @@ const DESK = '<path d="M62 190v145M298 190v145" stroke-width="26"/><path d="M62 
 function pos(p, a, b) {
   if (b === 'box') return p === 'in' ? svg(BOX.back) + im(a, 105, 62, 150) + svg(BOX.front) : p === 'on' ? svg('<rect x="65" y="180" width="230" height="150" rx="8" fill="#e2a45c"/><path d="M65 222h230M180 180v42" fill="none" stroke-width="6"/>') + im(a, 105, 34, 150) : svg('<rect x="15" y="180" width="180" height="150" rx="8" fill="#e2a45c"/>') + im(a, 205, 190, 145);
   if (b === 'desk') return svg(DESK) + (p === 'on' ? im(a, 105, 18, 150) : im(a, 110, 205, 140));
-  if (p === 'on') return im(b, 20, 90, 320) + im(a, 125, 55, 140);
+  if (p === 'on') return im(b, 20, 90, 320) + im(a, 125, b === '🛏️' ? 92 : 55, 140);
   if (p === 'under') return im(b, 20, 0, 320) + im(a, 40, 225, 125);
   return im(b, 0, 50, 235) + im(a, 218, 165, 135);
 }

@@ -1,13 +1,26 @@
 """Khu TOPICS (cambridge/topics): mỗi mức k, 1…6 có các topic, mỗi topic có tối đa 50 số.
-Thêm bài: mức k, 1, 2 trong low.py; mức 3 đến 6 trong 3.txt … 6.txt ("## <số> | <kiểu>", mỗi dòng "đề | đúng | sai | sai").
+Thêm bài số N cho mọi topic: low<N>.py (mức k, 1, 2) và so-<N>.txt (mức 3 đến 6: "# <mức>/<slug> | <kiểu>", mỗi dòng "đề | đúng | sai | sai").
+Số 1 ở low.py và 3.txt … 6.txt, cùng tên và hình của topic.
   kiểu q: đọc và chọn từ · l: nghe và chọn · m: nối gợi ý với từ · b: xếp từ thành câu
 Chạy: python3 build.py [bảng buổi học.json]        tạo trang, audio.json, hinh.json
       node img.js <thư mục Fluent Emoji> hinh.json ../img
       python3 superkids/_src/tts.py cambridge/topics/audio cambridge/topics/_src/audio.json
       python3 superkids/_src/ins_tts.py"""
-import json, os, random, re, sys
+import glob, importlib, json, os, random, re, sys
 S = os.path.dirname(os.path.abspath(__file__)); T = os.path.dirname(S); sys.path.insert(0, S); sys.dont_write_bytecode = True
 from low import LOW
+for _f in sorted(glob.glob(S + '/low[0-9]*.py')):
+    _m = importlib.import_module(os.path.basename(_f)[:-3])
+    for _k, _d in _m.THEM.items():
+        _c = {x[0]: x[3] for x in LOW[_k]}; assert set(_c) == set(_d), (_f, _k, set(_c) ^ set(_d))
+        for _s, _b in _d.items(): _c[_s][_m.SO] = _b
+SO = {}   # {'3/around-the-world': {2: (kiểu, dòng)}}
+for _f in glob.glob(S + '/so-*.txt'):
+    _n = int(re.search(r'so-(\d+)', _f)[1])
+    for _s in open(_f, encoding='utf-8'):
+        _p = [x.strip() for x in _s.strip().lstrip('# ').split('|')]
+        if _s.startswith('# '): _q = (_p[1], []); assert _n not in SO.setdefault(_p[0], {}), _p; SO[_p[0]][_n] = _q
+        elif _s.strip(): _q[1].append(_p)
 MUC = [('k', 'Kids'), ('1', 'Level 1'), ('2', 'Level 2'), ('3', 'Level 3'), ('4', 'Level 4'), ('5', 'Level 5'), ('6', 'Level 6')]
 TOI_DA = 50
 AUD, IMG = {}, {}
@@ -85,7 +98,8 @@ def doc(muc):
         if s.startswith('## '): n, kieu = int(p[0]), p[1]; out[-1][3][n] = (kieu, [])
         elif s.startswith('# '): out.append((p[0], p[1], ('../../../superkids/assets/pics/%s.webp' % p[2]) if p[2].isascii() else '../img/' + im(p[2]), {}))
         else: out[-1][3][n][1].append(p)
-    return [(sl, t, i, {n: (INS[k], cao(k, d, random.Random(f'{sl}{n}'))) for n, (k, d) in b.items()}) for sl, t, i, b in out]
+    for x in out: x[3].update(SO.pop(f'{muc}/{x[0]}', {}))
+    return [(sl, t, i, {n: (INS[k], cao(k, d, random.Random(f'{sl}{n}'))) for n, (k, d) in sorted(b.items())}) for sl, t, i, b in out]
 
 HEAD = '''<!DOCTYPE html>
 <html lang="vi">
@@ -107,6 +121,8 @@ BAI = HEAD + '''<script>window.SK = %(sk)s;</script>
 </html>
 '''
 TOP = '<div class="top"><img class="lg" src="%(r)ssuperkids/assets/logo.png" alt="Peekaboo"><div class="t"><div class="cr">%(cr)s</div><h1>%(h1)s</h1></div>%(icon)s</div>\n'
+THANH = '''<header class="tp-thanh"><a href="%(r)s"><img src="%(r)sassets/home/logo.png" alt="Peekaboo" width="440" height="99"></a><nav aria-label="Menu"><a href="%(r)s">Trang chủ</a><a href="%(r)s#cambridge">Cambridge</a><a class="on" href="%(r)scambridge/topics/">TOPICS</a><a href="%(r)sgoc-tu-hoc/">Góc tự học</a></nav></header>
+'''
 CUOI = '''<script src="%(r)sassign/mon-boo.js"></script>
 <script src="%(r)scambridge/topics/topics.js"></script>
 <script src="%(r)slookup/lookup.js" defer></script>
@@ -118,28 +134,40 @@ def ghi(p, s):
 dem, bai_so, loi = {}, 0, []
 for muc, ten_muc in MUC:
     ds = doc(muc); dem[muc] = len(ds); r = '../../../'
-    ghi(f'{muc}/index.html', (HEAD + TOP) % {'title': ten_muc, 'r': r, 'h1': ten_muc, 'icon': '', 'cr': f'<a href="{r}#topics">TOPICS</a>'} + f'<div class="main"><div class="tp-grid" data-muc="{muc}">\n' +
-        '\n'.join(f'<a class="tp-c" href="{sl}/"><img src="{ic}" alt="" loading="lazy">{t}</a>' for sl, t, ic, _ in ds) + '\n</div></div>\n' + CUOI % {'r': r})
+    ghi(f'{muc}/index.html', HEAD.replace('<body>', '<body class="tp-nen">') % {'title': 'TOPICS · ' + ten_muc, 'r': r} + THANH % {'r': r} + '<div class="tp-khung"><nav class="tp-muc" aria-label="Level">' +
+        ''.join(f'<a href="../{m}/"' + (' class="on" aria-current="page"' if m == muc else '') + f'>{t}</a>' for m, t in MUC) + f'</nav>\n<div class="tp-map" data-muc="{muc}">\n' +
+        '\n'.join(f'<a class="tp-s" href="{sl}/" data-so="{",".join(map(str, b))}"><span><img src="{ic}" alt=""></span><b>{t}</b></a>' for sl, t, ic, b in ds) + '\n</div></div>\n' + CUOI % {'r': r})
     for sl, ten, ic, bai in ds:
         r = '../../../../'
         o = ''.join(f'<a class="tp-o" href="bai-{n}/"><b>{n}</b><i></i></a>' if n in bai else f'<span class="tp-o"><b>{n}</b><i></i></span>' for n in range(1, TOI_DA + 1))
-        ghi(f'{muc}/{sl}/index.html', (HEAD + TOP) % {'title': ten, 'r': r, 'h1': ten, 'icon': f'<img class="tp-ic" src="../{ic}" alt="">', 'cr': f'<a href="{r}#topics">TOPICS</a> › <a href="../">{ten_muc}</a>'} + f'<div class="main"><div class="tp-os">{o}</div></div>\n' + CUOI % {'r': r})
+        ghi(f'{muc}/{sl}/index.html', (HEAD + TOP) % {'title': ten, 'r': r, 'h1': ten, 'icon': f'<img class="tp-ic" src="../{ic}" alt="">', 'cr': f'<a href="{r}cambridge/topics/">TOPICS</a> › <a href="../">{ten_muc}</a>'} + f'<div class="main"><div class="tp-os">{o}</div></div>\n' + CUOI % {'r': r})
         for n, (ins, b) in bai.items():
             r = '../../../../../'; bai_so += 1
             sk = {'title': f'{ten} · {n}', 'root': r + 'superkids/', 'aud': r + 'cambridge/topics/audio/', 'img': r + 'cambridge/topics/img/', 'crumb': [[ten_muc, '../../'], [ten, '../']], 'ins': {'en': ins[0], 'vi': ins[1]}, 'emoji': '⭐', 'next': f'../bai-{n + 1}/' if n + 1 in bai else '../', 'topic': 1, **b}
             ghi(f'{muc}/{sl}/bai-{n}/index.html', BAI % {'title': f'{ten} · {n}', 'r': r, 'sk': json.dumps(sk, ensure_ascii=False)})
+# cambridge/topics/: mở bản đồ của mức bé đang học (topics.js), khách thì mức xem lần trước hoặc Kids
+r = '../../'
+ghi('index.html', HEAD.replace('<body>', '<body class="tp-nen">') % {'title': 'TOPICS', 'r': r} + THANH % {'r': r} + '<div class="tp-khung" data-mo-muc><p class="tp-cho" hidden><img src="' + r + 'theme/boo/road.png" alt="" width="140" height="130"><span>Boo đang mở bản đồ…</span></p><noscript>' + ' '.join(f'<a href="{m}/">{t}</a>' for m, t in MUC) + '</noscript></div>\n<script src="' + r + 'cambridge/topics/topics.js"></script>\n</body>\n</html>\n')
 json.dump(list(AUD.values()), open(f'{S}/audio.json', 'w'), ensure_ascii=False, indent=0)
 json.dump(IMG, open(f'{S}/hinh.json', 'w'), ensure_ascii=False, indent=0)
 if len(sys.argv) > 1:   # bảng buổi học → topic, giữ ngoài repo; trên web chỉ còn mã
     bang = {fnv(k): v for k, v in json.load(open(sys.argv[1])).items()}
     for v in bang.values(): assert os.path.exists(f'{T}/{v}/index.html'), v
     ghi('hoc.js', 'window.PKHOC=' + json.dumps(dict(sorted(bang.items())), separators=(',', ':')) + ';\n')
-# câu trùng giữa các bài
+# kiểm tra: câu trùng, dạng bài liền nhau giống nhau, thiếu topic
+assert not SO, SO.keys()
 co = {}
-for m in '3456':
-    for s in open(f'{S}/{m}.txt', encoding='utf-8'):
-        c = s.split('|')[0].strip().lower()
-        if c and not c.startswith('#'):
-            if c in co: loi.append(f'trùng: {c} ({co[c]}, {m})')
-            co[c] = m
+def trung(c, o):
+    c = c.strip().lower()
+    if c in co: loi.append(f'trùng: {c} ({co[c]}, {o})')
+    co[c] = o
+for f in [f'{S}/{m}.txt' for m in '3456'] + glob.glob(S + '/so-*.txt'):
+    for s in open(f, encoding='utf-8'):
+        if s.strip() and not s.startswith('#'): trung(s.split('|')[0], os.path.basename(f))
+for m in LOW:
+    for sl, _, _, bai in LOW[m]:
+        for n, b in bai.items():
+            if b['type'] in ('quiz', 'yesno', 'match', 'build', 'quiztext'):
+                for x in b['q']: trung(m + ' ' + (x[1] if b['type'] == 'quiztext' else x[0]), f'{sl} {n}')
+            if n > 1 and b['type'] == bai[n - 1]['type'] and b['type'] != 'yesno': loi.append(f'cùng dạng: {m}/{sl} {n}')
 print(dem, sum(dem.values()), 'topic,', bai_so, 'bài,', len(AUD), 'audio,', len(IMG), 'hình'); print('\n'.join(loi))
