@@ -1,5 +1,5 @@
-/* 💬 Boo của bé biết nói tiếng Anh. Mới vào web: chào theo giờ và hỏi "How are you today?". Bé vừa làm xong một bài (assign.js ghi pk-noi-cho): Boo bất ngờ chạy ra đố 3 câu
-   theo cấp độ của lớp, trả lời đủ 3 câu thì Boo nặng thêm 1gr. Sai thì cổ vũ và cho làm lại, sai 2 lần thì gợi ý. Mỗi ngày tối đa 3 lần đố; điểm này không tính vào vinh danh.
+/* 💬 Boo của bé biết nói tiếng Anh. Mới vào web: chào theo giờ và hỏi "How are you today?". Bé nộp bài xong (assign.js ghi pk-noi-cho): Boo bất ngờ chạy ra đố 3 câu,
+   không bao giờ đố hay chào khi bé đang làm bài (PKMon.dangLam), theo cấp độ của lớp, trả lời đủ 3 câu thì Boo nặng thêm 1gr. Sai thì cổ vũ và cho làm lại, sai 2 lần thì gợi ý. Mỗi ngày tối đa 3 lần đố; điểm này không tính vào vinh danh.
    Câu đố: khen/noi/do.json { cấp độ: [[câu, đáp án đúng, …đáp án sai]] }, giọng khen/noi/<cấp độ>-<số câu>.mp3. Nạp từ boo-chay.js, cần PKMon. */
 (function () {
   if (window.PKNoi || !window.PKMon || window !== window.top) return; window.PKNoi = 1;
@@ -17,7 +17,7 @@
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function ngay() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function ten() { return PKMon.be() || ''; }
-  function ranh() { return !document.hidden && !document.querySelector('.vw,.kh-p,.bk-c,.pka-bg,.pka-rem,.qg,.bn,[role=dialog][aria-modal=true],dialog[open]') && ![].some.call(document.querySelectorAll('audio,video'), function (a) { return !a.paused; }); }
+  function ranh() { return !document.hidden && !document.querySelector('.vw,.kh-p,.bk-c,.pka-bg,.pka-rem,.qg,.bn,[role=dialog][aria-modal=true],dialog[open]') && !PKMon.dangLam() && !PKMon.khac(); }
   function cap() { var a = PKMon.ai(), l = String(a && a.lop || '').toUpperCase(), m = l.match(/TINY|SMART|SUPER|PRE|STARTER|MOVER|FLYER|KET|PET|FCE/); return { STARTER: 'starters', MOVER: 'movers', FLYER: 'flyers', KET: 'ket', PET: 'pet', FCE: 'pet' }[m && m[0]] || 'kids'; }
 
   /* ---------- khung Boo nói ---------- */
@@ -82,15 +82,17 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && man) dong(); });
 
   /* ---------- canh lúc rảnh ---------- */
-  var hen = 0;
+  var hen = 0, cham = 0;
+  ['pointerdown', 'keydown', 'scroll'].forEach(function (k) { addEventListener(k, function () { cham = Date.now(); }, { capture: true, passive: true }); });
+  addEventListener('hashchange', function () { if (man && PKMon.dangLam()) dong(); });   /* bé mở một bài: Boo cất câu chào, câu đố ngay */
   function canh() {
     clearTimeout(hen); if (!PKMon.be() || !choDo()) return; if (!ranh()) { hen = setTimeout(canh, 1200); return; }
-    hen = setTimeout(function () { if (choDo() && ranh()) thach(); else canh(); }, 3000 + Math.random() * 4000);   /* bất ngờ, nên lúc sớm lúc muộn */
+    hen = setTimeout(function () { if (choDo() && ranh() && Date.now() - cham > 2500) thach(); else canh(); }, 3000 + Math.random() * 4000);   /* bất ngờ, nên lúc sớm lúc muộn */
   }
   document.addEventListener('pk:xong', function () { setTimeout(canh, 1500); });
   function vao() {
     if (!PKMon.be()) return; if (choDo()) return canh(); if (window.PKBAI) return; var lan = 0;
-    (function cho() { if (++lan > 40) return; if (!ranh()) return void setTimeout(cho, 700); setTimeout(function () { if (ranh() && PKMon.be()) chao(); else cho(); }, 1200); })();
+    (function cho() { if (++lan > 40 || PKMon.dangLam()) return; if (!ranh()) return void setTimeout(cho, 700); setTimeout(function () { if (ranh() && PKMon.be()) chao(); else cho(); }, 1200); })();
   }
   document.addEventListener('pk:vao', vao); setTimeout(vao, 1500);
 })();
