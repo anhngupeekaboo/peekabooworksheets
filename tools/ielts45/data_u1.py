@@ -173,21 +173,21 @@ DAYS = [
         ['Nowadays,| the city is growing fast.', 'In the past,| it was much quieter.', 'In the future,| I want to show it to my foreign friends.'],
         'I come from Thu Dau Mot, a city in the south of Vietnam. **It is** a lively city, and **it has** a historic market and a long river. **I like** the quiet streets on the outskirts, and **I enjoy** cycling by the river after school. **Nowadays,** the city is growing fast, and more people are moving here.',),
        (
-        'Can you describe your town or city to me?',
+        'What is your hometown like?',
         ['It is a medium-sized city| with new and old areas.', 'It is an industrial city,| but it is very green.'],
         ['It has| many factories in the north.', 'There are| parks, schools and shopping centres.', 'It is| less crowded than Ho Chi Minh City.'],
         ['I spend| my weekends in the new park.', 'I think| it is a good place for families.', 'In my opinion,| the old streets are the best part.'],
         ['For example,| the river walk is full of people at night.', 'Nowadays,| public transport is getting better.', 'According to| my parents, there were only rice fields here before.'],
         'It is a medium-sized city with new and old areas. **It has** many factories in the north, but **there are** also parks and shopping centres. **In my opinion,** the old streets are the best part because they are full of history. **For example,** the river walk is always lively in the evening.',),
        (
-        'What do you like about the area where you live?',
+        'What do you like most about your neighbourhood?',
         ['I like the locals| and the relaxed lifestyle.', 'The best things are| the food and the scenery.'],
         ['It is| a safe and quiet neighbourhood.', 'There are| many kinds of cheap street food.', 'It helps| people relax after a busy day.'],
         ['I enjoy| talking to my neighbours.', 'I feel| happy when I walk by the river.', 'I can| get to school in ten minutes.'],
         ['For example,| my neighbour often gives us fruit.', 'When I was young,| I played there every evening.', 'In the future,| I want to stay in this area.'],
         'I like the locals and the relaxed lifestyle. **It is** a safe neighbourhood, and **there are** many kinds of cheap street food. **I enjoy** talking to my neighbours, and **I feel** happy when I walk by the river. **For example,** the woman next door often gives us fruit from her garden.',),
        (
-        'What things in your town or city don’t you like?',
+        'Is there anything you dislike about your hometown?',
         ['I don’t like| the traffic.', 'There are two things:| the noise and the hot weather.'],
         ['It is| very crowded at 7 a.m. and 5 p.m.', 'There are| too many motorbikes on small roads.', 'It makes| the air dirty.'],
         ['I feel| tired when I get to school.', 'I spend| 30 minutes on a short trip.', 'I prefer| quiet streets with trees.'],
@@ -402,21 +402,21 @@ DAYS = [
      {'b': 'aime', 'title': 'Part 1: My changing town', 
       'items': [
        (
-        'How is the area changing?',
+        'What is changing in your neighbourhood these days?',
         ['My area is changing| very quickly.', 'It is becoming| cleaner and more modern.'],
         ['There are| many new apartments near the river.', 'It has| a new shopping centre now.', 'It offers| more jobs for young people.'],
         ['I like| the new park near my school.', 'I feel| sad about the old trees.', 'I think| the changes are good for us.'],
         ['When I was young,| there were only rice fields here.', 'Nowadays,| many newcomers are moving in.', 'In the future,| there will be a metro line.'],
         'My area is changing very quickly. **There are** many new apartments near the river, and **it has** a new shopping centre now. **I like** the new park, but **I feel** sad about the old trees. **When I was young,** there were only rice fields here, so it looks very different today.',),
        (
-        'What do people in your area do in their free time?',
+        'How do people in your neighbourhood usually relax?',
         ['Most people| go to cafés or walk in the park.', 'They like| meeting friends and playing sports.'],
         ['It is| cheap and easy to do.', 'It helps| them relax after work.', 'There are| free sports clubs in the evening.'],
         ['I enjoy| playing badminton with my neighbours.', 'I spend| an hour in the park every day.', 'I prefer| quiet cafés to busy ones.'],
         ['For example,| old people do tai chi at 5 a.m.', 'Nowadays,| more teenagers go to the gym.', 'On the other hand,| some people just stay at home.'],
         'Most people go to cafés or walk in the park. **It is** cheap, and **it helps** them relax after work. **I enjoy** playing badminton with my neighbours at weekends. **For example,** last Saturday we played for two hours. **Nowadays,** more teenagers go to the gym, too.',),
        (
-        'What do you think visitors should see in your town?',
+        'Which place in your hometown should a tourist visit?',
         ['They should see| the old market in the centre.', 'I think they should visit| the riverside park.'],
         ['It is| more than 100 years old.', 'It has| great street food.', 'There are| lively music shows at night.'],
         ['I like| the noodle soup there.', 'I enjoy| taking photos of the old buildings.', 'In my opinion,| it is the best place at sunset.'],
@@ -940,7 +940,7 @@ DAYS = [
        ('There is not much crime here. = The [[crime rate]] is low.', 'crime rate: tỉ lệ tội phạm.'),
        ('There are always many things to do at night. = It is a ___ place at night.', 'lively|relaxed|historic', 'Sôi động: lively.'),
        ('I have just moved here. = I am a [[newcomer]].', 'Người mới đến: newcomer.'),]},
-     {'b': 'text', 'html': '<h3>🎤 Speak in pairs</h3><p>Choose <b>one Part 1 question</b> and <b>one Part 2 card</b>. Your partner counts: at least <b>5 Unit 1 words</b> and <b>4 sentences that start with an A-I-M-E pattern</b> (It has…, I enjoy…, Nowadays…).</p><ol class="cues"><li>What do you like about the area where you live?</li><li>How is the area changing?</li><li>Describe a place that you would recommend to visitors.</li><li>Describe your hometown.</li></ol>'},
+     {'b': 'text', 'html': '<h3>🎤 Speak in pairs</h3><p>Choose <b>one Part 1 question</b> and <b>one Part 2 card</b>. Your partner counts: at least <b>5 Unit 1 words</b> and <b>4 sentences that start with an A-I-M-E pattern</b> (It has…, I enjoy…, Nowadays…).</p><ol class="cues"><li>What do you like most about your neighbourhood?</li><li>What is changing in your neighbourhood these days?</li><li>Describe a place that you would recommend to visitors.</li><li>Describe your hometown.</li></ol>'},
      {'b': 'timer'},]},], 
   'hw': [
    {'t': 'page', 'boo': 'cheer', 'group': 'Test', 'title': 'Unit 1 – Test', 'sub': '20 questions: words, grammar, formulas', 'say': 'This is a short test for Unit 1. Do it in one go, without looking back!', 

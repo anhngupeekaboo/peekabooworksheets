@@ -179,21 +179,21 @@ DAYS = [
      {'b': 'aime', 'title': 'Part 1', 
       'items': [
        (
-        'Do you come from a large family or a small family?',
+        'Is your family big or small?',
         ['I come from| a small family.', 'I come from| a large family with three generations.'],
         ['There are| only four people in my house.', 'It is| a close-knit family.', 'It has| more people than my friend’s family.', 'It helps| us to feel close to each other.'],
         ['I like| eating dinner together every evening.', 'I can| talk to my sister about anything.', 'I think| my parents give me a lot of attention.'],
         ['When I was young,| my grandparents lived with us.', 'Nowadays,| my relatives live in different cities.', 'For example,| we cook together every Sunday.', 'On the other hand,| my cousin has five siblings.'],
         '**I come from** a small family. **There are** only four people in my house, and we are very close-knit. **I like** eating dinner together every evening because we can talk about our day. **When I was young,** my grandparents lived with us, so the house was noisier than it is now.',),
        (
-        'As a child, did you spend more time with your family or your friends?',
+        'When you were little, did you play more with your family or with your friends?',
         ['I spent more time| with my family.', 'I spent more time| with my friends from the neighbourhood.'],
         ['It was| easier because my parents worked near our house.', 'There were| many cousins to play with.', 'It helped| me to learn social skills.', 'It made| me feel safe.'],
         ['I enjoyed| helping my mother in the kitchen.', 'I felt| happy when we were together.', 'I learned| to cook simple food.'],
         ['When I was young,| I followed my brother everywhere.', 'Last summer,| we visited our old house.', 'Nowadays,| I see my friends more often.', 'However,| I still call my cousins every week.'],
         '**I spent more time** with my family. **There were** many cousins to play with, so I was never lonely. **I enjoyed** helping my mother in the kitchen, and **I learned** to cook simple food. **Nowadays,** I see my friends more often because we study together.',),
        (
-        'How did you spend your weekends when you were a child?',
+        'What did you usually do on Saturdays and Sundays as a child?',
         ['I usually visited| my relatives in the countryside.', 'I usually stayed at home| and played with my siblings.'],
         ['It was| more fun than staying in the city.', 'There was| a big garden behind the house.', 'It allowed| me to play outside all day.', 'It gave| my parents time to relax.'],
         ['I loved| climbing trees with my cousins.', 'I felt| free there.', 'I liked| my grandmother’s stories.'],
@@ -413,7 +413,7 @@ DAYS = [
      {'b': 'aime', 'title': 'Part 1', 
       'items': [
        (
-        'What did you enjoy most about primary school?',
+        'What was the best part of primary school for you?',
         ['I enjoyed| the art lessons most.', 'I enjoyed| playing with my friends at break time most.'],
         ['It was| more relaxing than maths.', 'There were| colourful pictures on the walls.', 'It allowed| us to paint anything we wanted.', 'It helped| me to make new friends.'],
         ['I liked| drawing my family.', 'I felt| relaxed in that classroom.', 'I learned| to work with other children.'],
@@ -988,17 +988,17 @@ DAYS = [
        ('One advantage [[of]] small communities was that they were safe.', 'advantage <b>of</b> + danh từ hoặc V-ing.'),
        ('As a [[result]], everybody trusted each other.', 'Mở đầu lớp kết quả: As a <b>result</b>.'),
        ('[[In conclusion]], I believe that village life was better.', 'Mở đầu kết bài: <b>In conclusion</b>.'),]},]},
-   {'t': 'page', 'boo': 'write', 'group': 'Writing', 'title': 'Writing – Small communities (full essay)', 'sub': 'Your second full essay · 40 minutes', 'say': 'Use the hints only if you need them. You can do it!', 
+   {'t': 'page', 'boo': 'write', 'group': 'Writing', 'title': 'Writing – Three generations in one house (full essay)', 'sub': 'Your second full essay · 40 minutes', 'say': 'Use the hints only if you need them. You can do it!', 
     'blocks': [
      {'b': 'timer', 'mins': 40},
      {'b': 'text', 'html': '<h3>⏱ 40 minutes</h3><div class="flow"><div><b>5 minutes:</b> read the question and note 2 advantages and 2 disadvantages</div><div><b>30 minutes:</b> write 4 paragraphs</div><div><b>5 minutes:</b> check the past simple and commas</div></div>'},
-     {'b': 'write', 'tag': 'Test', 'title': 'Your essay', 'min': 250, 'task': '<p>You should spend about 40 minutes on this task.</p><p><b>In the past, most people lived in small villages where everybody knew each other. What were the advantages and disadvantages of living in a small community?</b></p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>', 
+     {'b': 'write', 'tag': 'Test', 'title': 'Your essay', 'min': 250, 'task': '<p>You should spend about 40 minutes on this task.</p><p><b>In the past, grandparents, parents and children often shared one house. What were the advantages and disadvantages of growing up in a three-generation family?</b></p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>', 
       'steps': [
        ('Introduction', '**In the past, it was common for** … **Although this had some** …, **I believe that** …', 30),
        ('Body 1', '**One advantage of** … **was that** … **This meant that** … **For example**, … **As a result**, …', 90),
        ('Body 2', '**However**, … **One disadvantage was that** … **This meant that** … **For example**, … **As a result**, …', 90),
        ('Conclusion', '**In conclusion, although** …, **I believe that** …', 30),], 
-      'check': ['4 paragraphs and at least 250 words', 'Both advantages and disadvantages', 'A real example in each body paragraph', 'At least 8 formulas', 'I corrected the mistakes my teacher showed me'], 'model': '<p>In the past, it was common for people to live in small villages with only a few families. Although this had some clear benefits, I believe that it also made life difficult in several ways.</p><p>One advantage of living in a small community was that people supported each other. This meant that nobody had to solve a problem alone. For example, when my grandfather’s house burned down, his neighbours built a new one in ten days. As a result, he remembers that time with a smile. Another advantage was that villages were safe. Children who lived there could play outside until dark because every adult knew them and looked after them.</p><p>However, there were also some disadvantages. One disadvantage was that people did not have much privacy. Everybody knew everybody, which meant that news travelled very fast. For example, if a student got a bad mark, the whole village knew about it before dinner. Another drawback was that remote villages had few schools and hospitals. My great-aunt walked eight kilometres to school every day, and she gave up when she was eleven. As a result, she never had the opportunity to follow the career that she wanted.</p><p>In conclusion, small communities had both good and bad sides. They were safe and friendly, but life in them was not easy. Although people had less freedom and fewer opportunities, they were never lonely, and they learned to get on with all kinds of people. In my opinion, we can still learn a lot from their way of life today.</p>'},]},
+      'check': ['4 paragraphs and at least 250 words', 'Both advantages and disadvantages', 'A real example in each body paragraph', 'At least 8 formulas', 'I corrected the mistakes my teacher showed me'], 'model': '<p>In the past, it was common for three generations to live in one house. Although this had some clear benefits, I believe that it also caused problems for many families.</p><p>One advantage of living with grandparents was that children always had somebody to look after them. This meant that parents could go to work without worrying. For example, when my mother was a child, her grandmother cooked lunch for her and walked her to school every day. As a result, my mother never felt lonely. Another advantage was that grandparents shared their knowledge. Children who listened to their stories learned traditional songs and recipes, which helped them to respect older people.</p><p>However, there were also some disadvantages. One disadvantage was that the house was often crowded. This meant that nobody had much privacy. For example, my father shared one small bedroom with his two brothers and his grandfather, so he did his homework at the kitchen table. Another drawback was that the generations did not always agree with each other. Grandparents were often strict, and they quarrelled with the parents about money, housework and the right way to bring up children. As a result, some young couples moved out as soon as they could.</p><p>In conclusion, three-generation families had both good and bad sides. Although the houses were crowded and people sometimes quarrelled, children received a lot of attention and support, and families were very close-knit. In my opinion, modern families can still learn from this way of life, even if they live in different homes today.</p>'},]},
    {'t': 'dict', 'title': 'Unit 2 in one minute', 
     'segs': [
      [['Lucy', 'In Unit 2, I learned to talk about my [[family]] and my [[childhood]].']],
