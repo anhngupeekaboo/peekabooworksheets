@@ -75,7 +75,7 @@ if 17 in chon:
         nghe('Listening Part 2 · KET Test 2', q2, GAP[17]['seg'], rub='For each question, write the correct answer in the gap. Write one word or a number or a date or a time.', pre=f'<div class="pr-note">{d["l"][1]}<br><b>{d["l"][2]}</b> · {rows[0][0]}: {rows[0][1]}</div>')]))
 if 18 in chon:
     d = GHI[18]; out = ROOT / F(18); _, ten, by, van, anh, qs = d['r']; P = H['18']['P']; k = iter(H['18']['k'])
-    cat(TK / '8.mp3', out, [(43.8, 67.9), (67.9, 89.8), (89.8, 123.4)], .1)
+    cat(TK / '8.mp3', out, [(43.8, 67.9), (67.9, 89.8), (89.8, 123.4)], .05)
     lam(18, 'KET Test 2 · Reading & Listening Part 3', sach(18, [
         doc('Reading Part 3 · KET Test 2', so(de(qs, key(18, 'r')), 14), van, tieude=f'{ten} · {by}', split=True),
         doc('Post-reading · My Organic Garden', [M((f'<b>Paragraph {j}</b><br>' if not i else '') + x['q'], x['o'], next(k)) for j, p in enumerate(P, 1) for i, x in enumerate(p['q'])], [f'<b>Paragraph {j}</b><br>{p["p"]}' for j, p in enumerate(P, 1)], tag='Post-reading', sm='Quiz', rub='Read each paragraph. Choose A, B or C.', split=True),
