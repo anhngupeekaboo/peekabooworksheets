@@ -232,5 +232,30 @@
    "15": "TB P116–119"
   }
  },
- "_ghi_chu_grf": "GRF Starters, Movers, Flyers A, B: trang sách ghi ở buổi đầu của từng unit (days). SB: mục lục Student Book Get Ready for… và dòng \"SB page\" đầu từng bài trong Teacher Book. TB: số trang in ở chân trang Teacher Book (Flyers: thêm mục lục). GRF Starters không ghi TB vì bản scan Teacher Book trên Drive bị cắt mất số trang. GRF Flyers B chỉ ghi TB vì lesson plan đã có trang SB. book_parts: chỉ ghi tên sách ở các phần có học sách này. Đối chiếu 27/12/2026."
+ "grf-movers-b-24": {
+  "book": "Get Ready for… Movers (2nd Edition)",
+  "days": {
+   "1": "SB P44 (Verbs with indirect objects: me, her, him, them) · Grammar P119",
+   "2": "SB P24 (was / were) · P22 (went) · Grammar P119",
+   "3": "SB P22 (went) · P31 (regular verbs) · P32 (irregular verbs) · Grammar P119",
+   "4": "SB P23 (didn't go, Did you go …?) · P31 (didn't + verb) · P32 (What did she do?) · Grammar P119",
+   "5": "SB P52 (want / ask / invite someone to …) · P95 (need to …) · Grammar P120",
+   "6": "SB P12–13 (like + verb + ing)",
+   "7": "SB P22 (Infinitive of purpose: went to the library to …)",
+   "8": "SB P78 (must / mustn't) · P68 (have to) · Grammar P120",
+   "9": "SB P16 (Shall I …?) · P58–59 (could / couldn't) · Grammar P119–120",
+   "10": "SB P15 (never, sometimes, often, always)",
+   "11": "SB P60 (loudly, quickly, quietly, well, slowly, badly)",
+   "13": "SB P13 (and, but, or) · P80 (Why …? Because …) · P24 (When …)",
+   "14": "SB P86 (in, on, at) · Grammar P120",
+   "16": "SB P8 (who, that) · P42 (who, which, that) · P43 (where) · Grammar P119",
+   "17": "SB P84–85 (Unit 10 The weather)",
+   "18": "SB P92–93 (Unit 11 What's the matter?)",
+   "19": "SB P16 · P94 (How / What about …?) · Grammar P119",
+   "20": "SB P24 (when + present) · P103 (when + past)",
+   "21": "SB P6 (be good at) · P43 (is called) · P12 (go for a …) · Grammar P119 (be good at)"
+  }
+ },
+ "_ghi_chu_grf": "GRF Starters, Movers, Flyers A, B: trang sách ghi ở buổi đầu của từng unit (days). SB: mục lục Student Book Get Ready for… và dòng \"SB page\" đầu từng bài trong Teacher Book. TB: số trang in ở chân trang Teacher Book (Flyers: thêm mục lục). GRF Starters không ghi TB vì bản scan Teacher Book trên Drive bị cắt mất số trang. GRF Flyers B chỉ ghi TB vì lesson plan đã có trang SB. book_parts: chỉ ghi tên sách ở các phần có học sách này. Đối chiếu 27/12/2026.",
+ "_ghi_chu_grf_movers_b_24": "GRF Movers B 24 buổi (lộ trình cũ, lớp GRF MOVERS B32 và B9): lesson plan đi theo điểm ngữ pháp, nên trang sách ghi theo đúng trang Student Book có dạy hoặc có bài luyện điểm đó (nhãn GRAMMAR ở chân trang sách, hoặc bài tập trên trang). Grammar P119–120 là phần Grammar reference cuối sách. Buổi 12 (adverbs of degree), 15 (question words), 22 (I think, I know) sách không có bài riêng nên không ghi. Buổi 23, 24 là ôn và test. Không ghi TB vì bản scan Teacher Book không đọc rõ từng bài. Đối chiếu 27/12/2026 bằng 2 cách: đọc chữ trong file sách và mở từng trang."
 }
