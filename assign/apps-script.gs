@@ -778,7 +778,7 @@ function resultsOf_(rows, classes, roster, withAt) {
     var lop = by[fbKey_(r[C.cls])]; if (!lop || !(+r[C.total] > 0) || r[C.last] === '') return;
     var o = res[lop], n = vnKey_(r[C.name]), i = -1;
     o.s.forEach(function (x, j) { if (i < 0 && vnKey_(x[0]) === n) i = j; });
-    if (i < 0 && n.indexOf(' ') < 0) { var same = []; o.s.forEach(function (x, j) { if (vnKey_(x[1]) === n || vnKey_(givenOf_(x[0])) === n) same.push(j); }); if (same.length === 1) i = same[0]; } // bé tự gõ tên ngắn
+    if (i < 0 && n) { var same = []; o.s.forEach(function (x, j) { if (vnKey_(x[1]) === n || vnKey_(givenOf_(x[0])) === n) same.push(j); }); if (same.length === 1) i = same[0]; } // bé tự gõ tên ngắn ("Đăng", "Thiên Đăng"), chỉ nhận khi trong lớp có đúng 1 bé trùng
     if (i < 0) i = o.s.push([String(r[C.name]), String(r[C.nick])]) - 1;
     var g = dayOf_(r[C.url], r[C.task]), at = r[C.date] instanceof Date ? +r[C.date] : 0, d = o.d[g.k] || (o.d[g.k] = { k: g.k, t: g.t, at: at, m: {} });
     if (at && at < d.at) d.at = at;
@@ -3322,6 +3322,10 @@ function chiLog_(d, ten, viec, at, truoc, sau) {
    Khoản thu khác nằm chung tab KHOAN THU: cột C = nội dung, cột D = 'Thu khác: ' + nhóm, cột H = cách nhận và ghi chú; chỉ những dòng này sửa, xoá được trên web.
    Cột D không trùng mã lớp nào nên không cộng vào "Đã thu" của bé, nhưng vẫn tính vào Doanh thu. */
 var THU_NHOM = [{ ten: 'Sách, học liệu', ic: '📚' }, { ten: 'Đồng phục', ic: '👕' }, { ten: 'Lệ phí thi', ic: '🏅' }, { ten: 'Sự kiện, dã ngoại', ic: '🎈' }, { ten: 'Khác', ic: '🪙' }], THU_KHAC = 'Thu khác: ';
+/* tìm dòng trống kế tiếp không tính cột ngày: lần ghi bị lỗi trước đây có thể để lại dòng chỉ có ngày, ghi đè lên là hết */
+var THU_COT = [1, 2, 3, 4, 5, 6, 7];
+/* cột C, D của KHOAN THU chỉ cho chọn tên bé, mã lớp có sẵn; khoản thu khác không có trong đó nên phải bỏ ràng buộc trước khi ghi */
+function thuMoO_(sh, at, n) { sh.getRange(at, 3, n, 2).clearDataValidations(); }
 function thuRow_(r, i) {
   var lop = r[3].trim(), khac = lop.indexOf(THU_KHAC) === 0, o = { row: i + 2, ngay: dmy_(r[0]), nd: r[2].trim(), tien: money_(r[5]), nguoi: r[1].trim(), hd: r[6].trim(), nhom: khac ? lop.slice(THU_KHAC.length) : 'Học phí' };
   if (khac) { o.khac = 1; o.note = r[7].trim(); } else o.lop = dsLop_(lop);
@@ -3362,13 +3366,14 @@ function thuSave_(d) {
         if (hoi.length) return { ok: false, ask: hoi.join(' ') + ' Vẫn ghi?' };
       }
       if (viec === 'them') {
-        at = lastFilled_(rows, [0, 1, 2, 3, 4, 5, 6, 7]) + 1; if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 100);
+        at = lastFilled_(rows, THU_COT) + 1; if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 100);
         if (at > 2) sh.getRange(at - 1, 1, 1, 8).copyTo(sh.getRange(at, 1, 1, 8), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
       }
+      thuMoO_(sh, at, 1);
       sh.getRange(at, 1, 1, 8).setValues([[ngay, nguoi, nd, THU_KHAC + nhom.ten, tien, tien, hd ? +hd : '', note]]);
       if (viec === 'them') sh.getRange(at, thuWho_(sh, true)).setValue(ng.ten);
       sau = { ngay: m.ngay, nd: nd, tien: tien, nguoi: nguoi, note: note, nhom: nhom.ten };
-    } else { sh.getRange(at, 1, 1, 8).clearContent(); var wc = thuWho_(sh, false); if (wc) sh.getRange(at, wc).clearContent(); }
+    } else { sh.getRange(at, 1, 1, 8).clearContent(); sh.getRange(2, 3, 1, 2).copyTo(sh.getRange(at, 3, 1, 2), SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false); var wc = thuWho_(sh, false); if (wc) sh.getRange(at, wc).clearContent(); }
     chiLog_(d, ng.ten, { them: 'Thêm thu', sua: 'Sửa thu', xoa: 'Xoá thu' }[viec], 'KHOAN THU ' + at, cu, sau);
     SpreadsheetApp.flush(); return chiDoc_(ss, q.fin, CENTER_ROLES[clean_(d.gv, 60)]);
   } finally { lock.releaseLock(); }
@@ -3413,9 +3418,10 @@ function thuBe_(d) {
       if (hp > Math.max(0, old.con)) hoi.push('Học phí nhiều hơn số còn lại (' + vnd_(Math.max(0, old.con)) + ').');
       if (hoi.length) return { ask: hoi.join(' ') + ' Vẫn ghi?' };
     }
-    var who = nguoiSua_(d, ss).ten, at = lastFilled_(rows, [0, 1, 2, 3, 4, 5, 6, 7]) + 1, n = ghi.length;
+    var who = nguoiSua_(d, ss).ten, at = lastFilled_(rows, THU_COT) + 1, n = ghi.length;
     if (at + n - 1 > th.getMaxRows()) th.insertRowsAfter(th.getMaxRows(), 100);
     if (at > 2) for (var i = 0; i < n; i++) th.getRange(at - 1, 1, 1, 8).copyTo(th.getRange(at + i, 1, 1, 8), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+    ghi.forEach(function (g, i) { if (String(g[3]).indexOf(THU_KHAC) === 0) thuMoO_(th, at + i, 1); });
     th.getRange(at, 1, n, 8).setValues(ghi);
     th.getRange(at, thuWho_(th, true), n, 1).setValues(ghi.map(function () { return [who]; }));
     if (cach) th.getRange(at, thuCot_(th, THU_CACH, true), n, 1).setValues(ghi.map(function () { return [cach]; }));
@@ -3708,7 +3714,7 @@ function hsPay_(d) {
       if (tien > old.con) q.push('Số tiền nhiều hơn số còn lại (' + vnd_(Math.max(0, old.con)) + ').');
       if (q.length) return { ask: q.join(' ') + ' Vẫn ghi?' };
     }
-    var at = lastFilled_(rows, [0, 1, 2, 3, 4, 5, 6, 7]) + 1;
+    var at = lastFilled_(rows, THU_COT) + 1;
     if (at > 2) th.getRange(at - 1, 1, 1, 8).copyTo(th.getRange(at, 1, 1, 8), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
     th.getRange(at, 1, 1, 8).setValues([[ngay, clean_(d.nguoi, 80), sh.getRange(row, 3).getValue(), sh.getRange(row, 8).getValue(), Math.max(0, old.con), tien, hd ? +hd : '', clean_(d.dc, 200)]]);
     th.getRange(at, thuWho_(th, true)).setValue(nhapTen);

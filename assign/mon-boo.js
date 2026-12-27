@@ -31,7 +31,7 @@
   function tenBoo(k) { return docTen(be())[k] || (k ? 'Boo ' + (k + 1) : 'Boo'); }
   function datTen(b, L, gi) { try { var D = JSON.parse(localStorage.getItem(TEN)) || {}; D[b] = L; localStorage.setItem(TEN, JSON.stringify(D)); if (gi) { localStorage.setItem('pk-mon-tend', b); gui(b); } } catch (e) {} }
   function ke(n) { var k = so(n); return (k > 1 ? 'Nhà có ' + k + ' Boo. ' : '') + tenBoo(k - 1) + ' nặng ' + n % DAY + 'gr'; }
-  function anh(n, ngu) { return '<image href="' + LON + (muc(n) + 1) + (ngu ? 'n' : '') + '.svg" x="-16" y="14" width="236" height="152"/>'; }
+  function anh(n, ngu) { return '<image href="' + LON + (muc(n) + 1) + (ngu === 'd' ? 'd' : ngu ? 'n' : '') + '.svg" x="-16" y="14" width="236" height="152"/>'; }
   /* Boo ngồi trên cân, mặt cân ghi số gr, từ hai Boo thì hai cân (cân đầu ghi ×số Boo đã nuôi xong); mat: chỉ có Boo mới nhất, cho thẻ tên; ngu: đang ngủ */
   function boo(n, mat, ngu) {
     var i = document.createElement('i'), c = chia(n), g1 = c[c.length - 1], k = MUC[muc(g1)][2], truoc = so(n) - 1; i.className = 'mb-b' + (!mat && c.length > 1 ? ' hai' : ''); i.setAttribute('role', 'img'); i.setAttribute('aria-label', ke(n));
@@ -136,6 +136,18 @@
     } catch (e) { return null; }
   }
   function trang() { return location.pathname.split('/').filter(Boolean).pop() || ''; }
+  /* 🥺 Boo đói (hình 1d … 5d: xanh mặt, áo rách): bài cô giao trong 30 ngày qua chưa làm xong, và đã 3 ngày từ lúc nhận bài và từ lần cuối bé làm xong một bài cô giao.
+     → { t: tên bài, href } để Boo dẫn bé tới; không đói thì null. Đọc pka-my, pka-prog của assign.js trên máy này; bé làm xong một bài cô giao là hết đói ngay */
+  function doi() {
+    try {
+      var a = ai(), gon = function (s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }, nay = Date.now(), xong = 0; if (!a) return null;
+      var L = (JSON.parse(localStorage.getItem('pka-my')) || []).filter(function (x) { return x.l && x.l.length && x.href && gon(x.c) === gon(a.lop); }).map(function (x) {
+        var m = JSON.parse(localStorage.getItem('pka-prog:' + x.r + '|' + x.c)) || {}; for (var k in m) if (m[k] > xong) xong = m[k];
+        return { t: x.t || 'Bài cô giao', href: x.href, tu: x.tu || x.first || x.at || nay, con: x.l.some(function (p) { return !m[p]; }) };
+      });
+      return L.filter(function (x) { return x.con && nay - x.tu < 30 * 864e5 && nay - Math.max(x.tu, xong) >= 3 * 864e5; }).sort(function (x, y) { return y.tu - x.tu; })[0] || null;
+    } catch (e) { return null; }
+  }
   /* món ở góc các ô: Part của đề thi thử, bài trong một Part (món của bài đó); toa Part, vé đề thi (món ngon nhất và tổng điểm các bài bên trong) */
   function goc() {
     var b = be(), B = b && doc()[b] || {}; [].forEach.call(document.querySelectorAll(':is(.plist a,.lst,.lcw a,.hwa,.htk a)[href^="#/t/"]'), function (a) {
@@ -150,7 +162,7 @@
     '.mb-mua.k0 u{animation:mb-tung .62s ease-in-out 13}.mb-mua.k1 u{animation:mb-xoay 1.3s ease-in-out 6;transform-origin:50% 60%}.mb-mua.k2 u{animation:mb-dance 1s ease-in-out 8}.mb-mua.k3 u{animation:mb-bale 1.5s linear 5}.mb-mua.k4 u{animation:mb-shake .17s ease-in-out 46 alternate}@media(prefers-reduced-motion:reduce){.mb-mua u,.mb-mua b{animation:none!important}}' +
     '.mb-b{display:block;font-style:normal;flex:none}.mb-b svg{display:block;width:100%;height:100%}.mb-roi{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483640}@media print{.mb-roi{display:none}}.mb-i{display:block;width:30px;height:30px;flex:none;cursor:pointer}.mb-d{display:inline-grid;grid-template-columns:auto auto;align-items:center;justify-content:start;gap:1px 8px;min-width:0;color:#C2410C;font-weight:800;line-height:1.15}.mb-d b{font-weight:800;min-width:0}.mb-d small{grid-column:1;grid-row:2;font:700 13px/1.2 Nunito,sans-serif;color:#4A4F75}.mb-d .mb-l{grid-column:2;grid-row:1/span 2}button.mb-l{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:#32469D;color:#fff;cursor:pointer;box-shadow:none}.mb-i svg{display:block;width:100%;height:100%}' +
     '.mb-g{position:absolute;top:-15px;right:-13px;width:30px;height:30px}.mb-n{position:absolute;right:-7px;bottom:-3px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#C2410C;border:2px solid #fff;box-sizing:border-box;color:#fff;font:800 11px/14px Nunito,sans-serif;text-align:center}.plist a.mb-co{position:relative;margin:8px 10px 2px 0}.hwa.mb-co,.htk a.mb-co{position:relative}.hwa .mb-g{top:-12px;right:-4px;width:36px;height:36px;z-index:2}.hwa.me .mb-g{right:auto;left:-15px}.hwa .mb-i{width:36px;height:36px}.htk .mb-g{top:-10px;right:-4px;z-index:2}.lst .mb-g{top:-11px;right:-7px;width:32px;height:32px;z-index:3}.lst .mb-i{width:32px;height:32px}.lcw .mb-g{top:1px;right:6px;width:26px;height:26px;z-index:2}.lcw .mb-i{width:26px;height:26px}'; document.head.append(st);
-  window.PKMon = { MON: MON, diem: diem, ten: tenMon, chon: chon, dong: dong, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap };
+  window.PKMon = { MON: MON, diem: diem, ten: tenMon, chon: chon, dong: dong, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap, doi: doi };
   document.addEventListener('pk:parts', goc); document.addEventListener('pk:vao', moGui); goc(); moGui();
   /* bấm vào hình món (bảng vinh danh, phiếu khen…) thì nghe đọc tên món; hình nằm trong nút hoặc liên kết thì để yên cho nút chạy */
   document.addEventListener('click', function (e) { var i = e.target.closest && e.target.closest('.mb-i[data-mon]'); if (i && !i.closest('a,button,label')) { e.stopPropagation(); noi(['mon-' + i.dataset.mon]); } }, true);
