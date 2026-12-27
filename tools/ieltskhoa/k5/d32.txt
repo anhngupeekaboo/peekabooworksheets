@@ -1,0 +1,255 @@
+# 32 | The man who cut his own rope | shocked | Writing Task 1: how a machine works, step by step · Destination B2 pages 36–37 (Unit 6: science and technology)
+mins 8 7 20 17 23 15
+path Made of, made from · introduction and overview for a machine | 8 new words · Reading: Matching headings, Multiple choice, Diagram labelling · so that, by means of, thanks to · the body: chains of cause and effect · Speaking Part 2: a clever invention | Reading in 20 minutes: the cave that nobody may enter · plans of a building, then and now
+book Destination B2 pages 36–37 (Unit 6) · Draw a simple machine and write one sentence for each arrow
+app Speaking app: Part 2, A clever invention (one minute to think, two minutes to speak)
+@flash how machines think
+mechanism | noun | a group of moving parts that do a job in a machine | cơ chế, cơ cấu | The mechanism of the clock is perfect, but it’s always wrong. | Parts | ⚙️ | mechanical adj = thuộc cơ khí · mechanic n = thợ máy | a simple mechanism = cơ cấu đơn giản · a safety mechanism = cơ cấu an toàn
+lever | noun | a bar that you push or pull to lift something or start a machine | cần gạt, đòn bẩy | She pulled the wrong lever, and the coffee came out of the wall. | Parts | 🕹️ | - | pull a lever = kéo cần gạt · push the lever = đẩy cần gạt
+wheel | noun | a round part that turns, for example on a car | bánh xe | A shopping trolley always has one wheel that hates you. | Parts | 🛞 | wheeled adj = có bánh xe | the front wheel = bánh trước · a steering wheel = vô-lăng
+rotate | verb | to turn round and round a point | xoay, quay tròn | The restaurant on the tower rotates, and so does my stomach. | Parts | 🌀 | rotation n = sự quay | rotate slowly = xoay chậm · rotate the handle = xoay tay cầm
+engineer | noun | a person who designs or repairs machines, roads or bridges | kỹ sư | The engineer listened to the car and asked it a question. | Making it | 👷‍♀️ | engineering n = ngành kỹ thuật · engine n = động cơ | a railway engineer = kỹ sư đường sắt · train as an engineer = học nghề kỹ sư
+prototype | noun | the first example of a new machine, used for tests | mẫu thử đầu tiên | The first prototype exploded, and the second one ran away. | Making it | 🧪 | - | build a prototype = chế tạo mẫu thử · test a prototype = thử nghiệm mẫu thử
+adjust | verb | to change something a little so that it is right | điều chỉnh | Adjust the mirror first, and your hair later. | Making it | 🔧 | adjustment n = sự điều chỉnh · adjustable adj = điều chỉnh được | adjust the height = chỉnh độ cao · adjust to a new life = thích nghi với cuộc sống mới
+portable | adjective | easy to carry | xách tay, di động | He calls it a portable piano. He’s got four strong sons. | Making it | 🎹 | - | a portable radio = máy thu thanh xách tay · a portable stove = bếp di động
+old tool, handle, assemble, sharp
+@use hold on to | to keep something in your hand and not let it go | Hold on to your hat! It’s windy up here. | bám chặt, giữ chặt
+Hold on ___ the rope and don’t look down! :: to|at|in|from :: Phrasal verb <b>hold on to</b>: bám chặt.
+___ this lever to stop the machine. :: Pull|Take|Draw up|Do :: <b>pull a lever</b>.
+The ___ mechanism stops the lift if the rope breaks. :: safety|safe|safely|unsafe :: <b>a safety mechanism</b>.
+They built a ___ and tested it for a year. :: prototype|replica|sketch|masterpiece :: <b>build a prototype</b>.
+We’re studying the ___ of the earth. :: rotation|rotate|rotating|rotated :: Sau the, trước of cần danh từ.
+The seat is ___, so tall people fit in, too. :: adjustable|adjust|adjustment|adjusting :: Điều chỉnh được: đuôi <b>-able</b>.
+He wants to study ___ at university. :: engineering|engineer|engine|engineers :: Tên ngành học: đuôi <b>-ing</b>.
+It’s a ___ toy, so it doesn’t need batteries. :: mechanical|mechanic|mechanism|mechanically :: Trước danh từ toy cần tính từ.
+We only had to make a small [[adjustment]]. (ADJUST) :: Sau a small cần danh từ: đuôi <b>-ment</b>.
+The [[mechanic]] found a mouse in our engine. (MECHANISM) :: Chỉ người: thợ máy.
+@read Reading | Reading – The man who cut his own rope | Matching headings, Multiple choice, Diagram labelling · 13 questions | A man stands high above the crowd and gives an order: “Cut the rope!” Is he crazy, or is he the best salesman in New York?
+qtitle Questions 1–5
+ptitle The man who cut his own rope
+rub The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Do you trust lifts? What do you do when you’re stuck in one with strangers?
+pre In Matching headings, the wrong headings often ___. :: contain a word from the paragraph|are in Latin|are shorter :: Bẫy: có từ giống trong đoạn.
+pre A “spring” in a machine is a piece of metal that ___. :: goes back to its old shape|flies away|flowers in March :: lò xo, nhíp.
+pre In Diagram labelling, first look at ___. :: the words that are already there|the colours|the last paragraph only :: Các chữ có sẵn trong hình.
+---
+N i. &nbsp;A dangerous show
+N ii. &nbsp;A city turned upside down
+N iii. &nbsp;The first passengers in history
+N iv. &nbsp;A solution from a wagon
+N v. &nbsp;Why ropes were so expensive
+N vi. &nbsp;From sacks to shoppers
+N vii. &nbsp;How to repair an old lift
+M Paragraph B :: iv :: Ông dùng <b>nhíp của xe ngựa</b>.
+M Paragraph C :: i :: Đứng trên cao và cho <b>chặt dây</b> trước đám đông.
+M Paragraph D :: vi :: Từ chở hàng tới chở <b>khách mua sắm</b>.
+M Paragraph E :: ii :: Tầng trên trước rẻ, nay <b>đắt nhất</b>.
+M Paragraph F :: iii :: Ông vua, võ sĩ: những người đi <b>thang máy</b> thời xưa.
+H Questions 6–9
+C What was the main problem of lifts before Otis? | They were too slow. | Nobody could stop them when the rope broke. | They were too small for goods. | They made too much noise. :: B :: Dây đứt là <b>rơi thẳng xuống</b>. {6}
+C Why did Otis go to the exhibition? | He needed money for a holiday. | He wanted to see the Crystal Palace. | Hardly anybody was buying his lifts. | He had been invited by the president. :: C :: Ông gần như <b>không bán được cái nào</b>. {7}
+C What does the writer say about the lift in the department store? | It was faster than walking. | People came to see it although they could have used the stairs. | It broke down after a week. | Only women were allowed to use it. :: B :: Chậm hơn đi bộ mà người ta vẫn <b>đến xem</b>. {8}
+C How did the lift change houses in the cities? | The best flats moved to the top. | Houses became cheaper. | Stairs disappeared. | Hotels had to close. :: A :: Tầng cao nhất thành <b>căn đắt nhất</b>. {9}
+H Questions 10–13
+P Label the diagram. Choose ONE WORD ONLY from the passage for each answer.
+S otis 10 11 12 13
+P [[rope]] &nbsp; [[spring]] &nbsp; [[teeth]] &nbsp; [[platform]] :: Sợi <b>rope</b> kéo thang lên. ;; Cây <b>spring</b> cong nằm trên nóc. ;; Hai thanh ray có <b>teeth</b>, răng cưa. ;; Hàng hóa đứng trên <b>platform</b>. {10}
+---
+[A] For thousands of years, people have lifted heavy things with ropes. The Romans did it, and so did the builders of the great churches. There was only one problem. {{6 If the rope broke, everything that hung on it fell like a stone, and there was nothing that anybody could do.}} So nobody who loved his life stepped onto a lift. Goods went up by rope, and people climbed the stairs.
+[B] In 1852, a factory owner in Yonkers, near New York, wanted to move some heavy machines to the upper floor. He gave the job to Elisha Otis, a mechanic who had already failed with several companies of his own. Otis built a lift, but he didn’t trust the rope. {{1 Then he remembered the bent steel spring under the seat of a wagon, which gives way when there is weight on it.}} {{11 He put such a spring on the roof of the lift}} and {{10 tied the rope to it.}} {{12 On both sides, he fixed rails with teeth, like two long saws.}} The mechanism was wonderfully simple. {{13 As long as the platform hung on the rope, its weight kept the spring bent.}} If the rope broke, the spring jumped back and pushed two hooks into the teeth. The lift stopped at once.
+[C] {{7 It was a brilliant idea, and hardly anybody wanted to buy it.}} In 1854, Otis therefore went to the great exhibition in New York, which took place in a palace of glass. {{2 Several times a day, he stood on a platform, together with some boxes, and was pulled up high above the heads of the visitors. Then he ordered a man with an axe to cut the rope.}} The crowd screamed. The platform dropped by a few centimetres and stopped. Otis took off his hat. “All safe, gentlemen,” he called. “All safe.”
+[D] {{3 Most of his first customers wanted to move sacks and boxes. But in 1857, a department store on Broadway, which sold fine glass and china on five floors, ordered a lift for its customers.}} It moved at twelve metres a minute, and {{8 anybody in good health could have overtaken it on the stairs. It didn’t matter. People came from all over the city, not to buy a plate but to be lifted.}} Many of the ladies closed their eyes. Otis didn’t see much of his success. He died four years later, and his two sons turned the small workshop into a company that still exists.
+[E] {{4 What followed changed the shape of our cities, and also their order.}} Until then, few houses had more than six floors, because nobody wants to climb higher with the shopping. The rich lived on the first floor. The servants and the poets lived under the roof, where it was cold in winter, hot in summer and always cheap. {{9 Once there was a lift, everything was turned round. The top floor offered light, silence and a view, and suddenly it was the most expensive one.}} Skyscrapers need steel, of course. But without a safe lift, nobody would ever have wanted to live in one.
+[F] {{5 Strictly speaking, Otis’s customers weren’t the first people who travelled between two floors.}} In the 1740s, a king of France had a “flying chair” in his palace, which was moved by servants with ropes, and long before that, fighters and wild animals were lifted into the Colosseum in Rome. But a king can always find somebody to pull. Otis gave the same comfort to everybody, and with it, a little everyday courage. Every day, hundreds of millions of us step into a small metal box and think about lunch. We hold on to our phones, not to the walls. We’ve forgotten that somebody once had to stand up there and shout, “Cut it!”
+@page 123 | Vocabulary + Grammar | Vocabulary – So that, thanks to, by means of | how one thing leads to the next | “The rope broke, so the spring jumped back, which pushed the hooks, so that the lift stopped.” Dominoes in one sentence!
++ gram Words for dominoes | What comes after the gap: a noun, a verb or a whole sentence?
+r **so** / **so that** / **which means that** + sentence | The lid is closed **so that** no steam can escape. | purpose or result
+r **, which** + verb / **, -ing** | The spring jumps back**, pushing** two hooks into the rails. | the same subject: use -ing
+r **thanks to / because of / by means of** + noun | The lift stops **thanks to** a simple spring. | by means of = with the help of
+r cause / allow / enable / make | The steam **causes** the water **to rise**. The weight **makes** it **bend**. | make + somebody + verb, no “to”
+The gates are closed ___ no water can escape. :: so that|because of|thanks to :: so that + mệnh đề.
+The lift stops ___ to a simple spring. :: thanks|because|due for :: thanks to + danh từ.
+The heat causes the liquid [[to]] expand. :: cause something to do.
+The weight makes the spring ___. :: bend|to bend|bending :: make + V nguyên mẫu.
+The rope breaks, [[which]] means that the hooks jump out. :: , which means that.
+The tube breaks, ___ the pipe. :: opening|opens|opened :: V-ing: kết quả ngay sau.
+The handle allows the user ___ the height. :: to adjust|adjusting|adjust :: allow somebody to do.
+“___ means of” = with the help of :: By|With|In :: by means of.
+Find the mistake: “The steam makes the water to rise.” :: to rise|steam|water :: makes the water rise.
+The boat rises [[because]] of the water, not because of an engine. :: because of + danh từ.
+A sensor [[enables]] the door to open on its own. (ABLE) :: enable: cho phép.
+Unless the lid is closed, the machine ___ start. :: won’t|will|would :: Unless + hiện tại, won’t.
+~The heat causes the liquid to expand. :: cause … to do.
+~The door is closed so that no heat can escape. :: so that.
+@page report | Writing Task 1 | Writing Task 1 – The body: chains of cause and effect | First the start, then the dominoes | Every step pushes the next one. If one domino is missing, your reader falls into the hole!
++ drill | chart=moka
+* Divide the stages into two paragraphs | Body 1: how it is prepared (1–4) · Body 2: what happens then (5–8) | **In the first part of the process,** the pot is filled. **In the second part,** the water starts to move. | Look for the moment when the machine takes over
+How many body paragraphs? [[2|two]] :: Hai đoạn.
+Stages 1 to 3 of the coffee pot are about ___. :: preparing it|drinking it|washing it :: Chuẩn bị.
+Which moment is the best border? :: The water gets hot.|The water is cold.|The noise stops. :: Máy bắt đầu tự làm.
+In the first [[part|stage]] of the process, the pot is filled. (p…) :: phần đầu.
+In body 1, a person acts, so you need the ___. :: passive|past|future :: Bị động.
+In body 2, water and steam act on their own, so you often need the ___. :: active|past perfect|passive :: Chủ động.
+“To begin with” is a good start for ___. :: body 1|the overview|the last sentence :: Mở đoạn 1.
+How many of the eight stages must you mention? [[8|eight|all]] :: Tất cả.
+Find the mistake: “In first part, the pot is filled.” :: In first part|pot|filled :: In <b>the</b> first part.
+~In the first part of the process, the pot is filled. :: In the first part of.
+* Connect the steps | Once … has been …, · As soon as … · at the same time · so that · until | **Once** the upper part **has been screwed on**, the pot is put on the stove. | Don’t start every sentence with “then”!
+___ the pot has been filled, it is put on the stove. :: Once|During|Until of :: Once + hiện tại hoàn thành.
+As soon as the water [[gets|becomes]] hot, steam is produced. (g…) :: as soon as + hiện tại.
+This continues ___ the lower part is empty. :: until|by|since :: until: cho tới khi.
+“Then …, then …, then …” Better: ___ :: Once …, After that …, As soon as …|Then …, then …, and then …|1, 2, 3 :: Đổi từ nối.
+Coffee is put into the filter ___ the pot is closed. :: before|until|while that :: before: trước khi.
+The two parts are screwed together so [[that]] no steam can escape. :: so that.
+Having ___ the filter, the water collects in the upper part. :: passed|pass|passing to :: Having + V3.
+At the [[same]] time, the pressure rises. (not different) :: cùng lúc.
+Find the mistake: “As soon as the water will be hot, steam is produced.” :: will be|water|steam :: is hot.
+~Once the pot has been filled, it is closed. :: Once + has been V3.
+* Show cause and effect | , which causes … to … · , pushing … · As a result, … · This makes … | Steam presses on the water, **which causes it to rise** through the filter. | One sentence with “which causes” is worth more than three short ones
+Steam presses on the water, which causes it [[to]] rise. :: cause … to do.
+Steam is produced, ___ the water upwards. :: pushing|pushes|pushed :: , V-ing.
+The pressure makes the water ___. :: rise|to rise|rising :: make + V nguyên mẫu.
+As a [[result]], the coffee collects at the top. :: As a result.
+Which one shows cause and effect? :: The lower part empties, producing a loud noise.|There is a noise and a pot.|The pot is loud and small. :: Kết quả.
+“The water is ___ up by the steam.” :: forced|force|forcing :: Bị động.
+The noise [[shows|means]] that the coffee is ready. (s… / m…) :: cho thấy rằng.
+Which verb do you need? The steam ___ the water level. :: raises|rises|arises :: raise + tân ngữ.
+Find the mistake: “This cause the water to rise.” :: cause|water|rise :: This causes.
+~Steam presses on the water, which causes it to rise. :: , which causes.
+* MIX
+What’s the last sentence of the body? :: The loud noise shows that the lower part is empty.|I like coffee.|In conclusion, coffee is good. :: Bước cuối, không ý kiến.
+Does Task 1 need a conclusion? :: No.|Yes, a long one.|Yes, with my opinion. :: Không cần kết bài.
+The lock: once the levels are equal, the upper gates ___. :: are opened|have open|opening :: Bị động.
+“This process can then be [[repeated]].” (REPEAT) :: Lặp lại.
+Which linker shows purpose? :: so that|as a result|once :: Mục đích.
+The water flows in, ___ the boat to rise. :: causing|causes|cause :: , V-ing.
+Find the mistake: “The coffee is collects in the upper part.” :: is collects|upper|coffee :: collects.
+“empty” can also be a [[verb]]: The chamber empties. (noun / verb) :: động từ.
+Each step should be ___. :: in the right order|in a new paragraph|in capitals :: Đúng trình tự.
+The part ___ holds the coffee is called a filter. :: that|who|where :: Mệnh đề chỉ vật.
+~The boat rises until the levels are equal. :: until + hiện tại.
+~The spring jumps back, pushing the hooks into the rails. :: , V-ing.
++ write Step 4 | Write the two body paragraphs | 95 | chart=moka
+<p>The diagram below shows how a coffee pot for the stove works.</p><p>Write only the two body paragraphs.</p>
+STEP Body 1: filling the pot | **In the first part of the process,** … · **Once** … **has been** … **,** … | 45
+STEP Body 2: what happens then | **As soon as** … · **, which causes** … **to** … · **Finally,** … | 50
+CHECK All eight stages | Not only “then” | One “which causes” or “, -ing” | No opinion, no taste
+MODEL
+In the first part of the process, the lower part of the pot is filled with cold water, and ground coffee is put into the metal filter in the middle. Once the upper part has been screwed on tightly, so that no steam can escape, the pot is put on the stove.
+As soon as the water gets hot, steam is produced in the lower part. It presses on the water, which causes it to rise through the filter and the ground coffee. The hot coffee then collects in the upper part. Finally, a loud noise shows that there is no water left below.
+@page speak | Speaking Part 2 | Speaking Part 2 – A clever invention | What it does, how it works, life without it | Don’t choose the smartphone. Everybody chooses the smartphone. Choose the zip!
++ cue Describe an invention that makes your life easier
+P what it is :: I’d like to talk about something| that nobody ever thanks: the zip. // The invention that I couldn’t live without| is a very small one.
+P how it works :: It consists of two rows of teeth| and a slider that pushes them together. // You turn a handle,| which makes a small wheel rotate.
+P how you use it :: I use it at least ten times a day| without even noticing. // I’ve got one in every jacket,| in my bag and even in my boots.
+L explain why it’s so useful
+A Before it was invented,| ladies needed twenty minutes and a servant to close their boots.
+I The first prototypes| kept bursting open at the worst moment. // It took the engineers more than twenty years| to get it right.
+M What I admire| is that it looks so simple. // It’s one of those things| that you only notice when they’re broken.
+E Last winter, mine got stuck,| and I had to wear my coat for a whole dinner. // My grandmother rubbed it with a candle,| and it’s been perfect ever since.
+S **I’d like to talk about something that nobody ever thanks: the zip. I use it at least ten times a day** without even noticing. I’ve got one in every jacket, in my bag and even in my boots.
+**It consists of two rows of teeth and a slider that pushes them together.** When you pull it down, it forces them apart again. That’s all. **Before it was invented, ladies needed** twenty minutes and a servant to close their boots.
+**It looks so simple, but it took the engineers more than twenty years to get it right. The first prototypes** kept bursting open at the worst moment, for example at the theatre.
+**It’s one of those things that you only notice when they’re broken. Last winter, mine got stuck,** and I had to wear my coat for a whole dinner. Everybody thought that I wanted to leave. My grandmother rubbed it with a candle, and it’s been perfect ever since. **What I admire is that** the solution for a machine was a candle.
++ timer
++ set Practice | Explain it simply · 10 questions
+It [[consists]] of two rows of teeth. (consist) :: consist of.
+It took them twenty years ___ it right. :: to get|getting|get :: It takes … to do.
+You turn a handle, which makes a wheel ___. :: rotate|to rotate|rotating :: make + V nguyên mẫu.
+The first ones kept ___ open. :: bursting|to burst|burst :: keep + V-ing.
+You only notice it ___ it’s broken. :: when|until|during :: when + hiện tại.
+It’s been perfect ever [[since]]. :: ever since: từ đó tới nay.
+I couldn’t live [[without]] it. :: live without.
+Which invention is the best choice for Part 2? :: one that you can explain and have a story about|the most modern one|the most expensive one :: Có chuyện để kể.
+~It took them twenty years to get it right. :: It takes … to do.
+~What I admire is that it looks so simple. :: What … is that.
+@hw
+@page spell | Vocabulary | Vocabulary review – The bicycle that washes shirts | 8 new words and 4 words from before | No electricity, forty dirty shirts and one old bicycle. Somebody has an idea!
++ cloze Part A | Complete the text
+Alma trained as an [[engineer]], but she loves old bicycles. One summer, she visited her uncle in the mountains, where there was no electricity. His wife washed forty shirts a week by hand. Alma looked at her red fingers, and then at the bicycle behind the house.
+She needed an evening, a hammer, one [[sharp]] knife and a barrel. The first [[prototype]] looked terrible. You sat on the bike and pedalled. The back [[wheel]] turned a chain, and the chain made the barrel [[rotate]]. There was a [[lever]] on the side for letting the water out. “It’s a simple [[mechanism]],” said Alma. “Nothing can go wrong.” The shirts came out as small pieces.
+“Too fast,” said her uncle. She [[adjusted]] the chain, took a softer barrel and added a wooden [[handle]] so that children could turn it, too. The next forty shirts were clean, and nobody had red fingers.
+Today, a small team [[assembles]] the machines in the village. They’re [[portable]], and a donkey can carry two of them. You need no special [[tool]] to repair one, and you get strong legs for free. Alma’s uncle now cycles for an hour every day. “I’m not doing the washing,” he says. “I’m training.”
++ set Part B | Choose or write
+The first example of a new machine: a [[prototype]] :: mẫu thử.
+To turn round and round: to [[rotate]] :: xoay.
+Pull the ___ to open the gate. :: lever|wheel|mechanism :: cần gạt.
+You can carry it easily. It’s [[portable]]. :: xách tay.
+Can I ___ the height of this chair? :: adjust|assemble|sharpen :: điều chỉnh.
+A car has four [[wheels]]. (plural) :: bánh xe.
+She designs bridges. She’s an [[engineer]]. :: kỹ sư.
+The lift stops ___ to a simple spring. :: thanks|because|by :: thanks to.
+The heat causes the metal [[to]] bend. :: cause … to do.
+Once the pot has been ___, it’s closed. :: filled|filling|fill :: has been + V3.
+~The weight makes the spring bend. :: make + V nguyên mẫu.
+~The lid is closed so that no steam can escape. :: so that.
+@partc
+I love old [[mechanical]] clocks. (MECHANISM) :: Trước danh từ clocks cần tính từ: đuôi <b>-ical</b>.
+After a few [[adjustments]], the bike was perfect. (ADJUST) :: Sau a few cần danh từ số nhiều: đuôi <b>-ments</b>.
+The bridge is a masterpiece of [[engineering]]. (ENGINEER) :: Sau of cần danh từ: ngành kỹ thuật.
+One full [[rotation]] takes a minute. (ROTATE) :: Sau One full cần danh từ: đuôi <b>-ion</b>.
+The lamp has an [[adjustable]] arm. (ADJUST) :: Trước danh từ arm cần tính từ: đuôi <b>-able</b>.
+It took her a year to ___ to her new life. :: adjust|rotate|assemble|sharpen :: <b>adjust to</b>: thích nghi.
+Every lift has a safety ___. :: mechanism|engineer|prototype|mechanic :: <b>a safety mechanism</b>.
+Both hands on the steering ___, please! :: wheel|lever|handle|engine :: <b>a steering wheel</b>.
+Don’t ___ that lever! :: pull|draw|carry|take out :: <b>pull a lever</b>.
+Hold ___ to my arm. It’s icy. :: on|up|in|out :: <b>hold on to</b>.
+@page report | Writing | Writing – The canal lock: the body | Two paragraphs, eight stages, no “then, then, then” | You’ve got the introduction and the overview. Now let the water in!
++ set Step 1 | Plan the body | 🚤 Look at the diagram and answer. | chart=lock
+Which stages belong in body 1? :: 1 to 4: the boat enters and the water flows in|1 and 8|only stage 5 :: Nhóm hợp lý.
+Which moment is the border? The water level begins to [[rise]]. (go up) :: Nước bắt đầu dâng.
+“Once the boat ___ entered the chamber, the gates are closed.” :: has|have|is :: Once + has V3.
+“A valve is opened, ___ water to flow into the chamber.” :: allowing|allows|allow :: , V-ing.
+The water level rises, which [[causes|makes]] the boat to rise, too. (c…) :: cause … to do.
+“This continues ___ the levels are equal.” :: until|by|while of :: until.
+“At this ___, the upper gates can be opened.” :: point|dot|spot of :: At this point.
+Which verb is wrong? “The water level raises.” Correct: The water level [[rises]]. (rise) :: rise: nội động từ.
+The last sentence is about ___. :: the boat leaving on the higher level|my last holiday|the price :: Bước cuối.
+“It ___ on its journey.” :: continues|continuous|continuing :: Động từ số ít.
+~Water flows in until the levels are equal. :: until.
+~At this point, the upper gates are opened. :: At this point.
++ write Step 2 | Write the two body paragraphs | 95 | chart=lock
+<p>The diagram below shows how a canal lock works.</p><p>Write only the two body paragraphs.</p>
+STEP Body 1: into the chamber | **At the beginning of the process,** … · **Once the boat** … · **A valve** … **, allowing** … | 45
+STEP Body 2: up and out | **As the chamber fills,** … · **This continues until** … · **At this point,** … | 50
+CHECK All eight stages | Not only “then” | One “, -ing” or “which causes” | rise, not raise
+MODEL
+At the beginning of the process, the lower gates are open, and the boat enters the chamber. Once it is inside, these gates are closed behind it. Next, a valve in the upper gates is opened by turning a handle, allowing water to flow from the upper canal into the chamber.
+As the chamber fills, the water level rises, which causes the boat to rise with it. This continues until the water in the chamber is exactly as high as the water in the upper canal. At this point, the upper gates can be opened, and the boat leaves the lock and continues its journey on the higher level.
+@dict Cut the rope!
+Man: Good morning. I’ve got a very special [[job]] for you. // Ben: What do I have to do?
+Man: Do you see that [[rope]]? I want you to [[cut]] it. // Ben: But you’ll be standing under it!
+Man: Not [[under]] it. On the platform. // Ben: You’ll fall!
+Man: That’s what [[everybody]] will think. // Ben: And what do you think?
+Man: I think that the [[spring]] will work. // Ben: You think?
+Man: It worked [[yesterday]], with three sacks of flour. // Ben: And with a person?
+Man: Not [[yet]]. // Ben: Sir, have you got a [[wife]]?
+Man: Yes. Don’t tell her. Here’s the [[axe]]. // Ben: Can I close my eyes?
+Man: Please don’t.
+@listen Extra practice | Extra listening – The queue machine | Sentence completion · 10 questions | A Part 4 lecture about the world’s first ticket machines, turning doors and other things that keep people moving. Listen once, as in the test!
+rub Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.
+post Which door or machine in your town always annoys you? How would you change it?
+pre A “revolving door” is a door that ___. :: turns round and round|opens to the left|is painted :: cửa xoay.
+pre “Hardly any” means ___. :: almost no|very many|difficult :: hầu như không.
+pre A “patent” protects ___. :: an idea|a house|a baby :: bằng sáng chế.
+---
+P Tall buildings needed a new kind of door because of the [[wind]]. :: Vì <b>wind</b>, gió lùa vào.
+P The revolving door was invented in [[1888]]. :: Năm <b>1888</b>.
+P The company promised that the door kept out noise, snow and [[dust]]. :: Ngăn tiếng ồn, tuyết và <b>dust</b>.
+P The inventor is said to have hated holding doors open for [[ladies]]. :: Ghét giữ cửa cho <b>ladies</b>.
+P In one study, only [[23|twenty-three]] per cent of students used the revolving door. :: Chỉ <b>23</b>%.
+P After a [[sign]] had been put up, the number more than doubled. :: Sau khi treo <b>sign</b>.
+P People avoid the door because they are afraid of getting [[stuck]]. :: Sợ bị <b>stuck</b>, kẹt.
+P Next to a revolving door, there must always be a [[normal]] one. :: Phải có cửa <b>normal</b> bên cạnh.
+P In some shopping centres, the doors turn very slowly so that people can bring in [[trolleys|trolley]]. :: Để mang <b>trolleys</b> vào.
+P In one Dutch station, a door produces [[electricity]] while people walk through it. :: Tạo ra <b>electricity</b>.
+---
+Professor: Good morning. You all came through a door today, and I’m sure that none of you thought about it. That’s the best thing that can happen to a door. But one kind of door does make people think, and that’s the revolving door.
+Professor: Why do we have it at all? You’ll remember our last lecture about lifts. When buildings became taller, a strange problem appeared. Warm air rises in a tall house, just like in a chimney. So every time somebody opened the front door, a cold wind rushed in. Papers flew through the hall, and a normal door was so hard to open that old people couldn’t get out.
+Professor: The solution came from a man in Philadelphia, and he got his patent in 1888. It was brilliantly simple. A revolving door is always open for people and always closed for the air. The company’s advertising promised that its door kept out noise, snow and dust. It couldn’t be blown open, either, and it never slammed.
+Professor: There’s a story that people love to tell about the inventor. They say that he hated one particular rule of good behaviour: a gentleman had to hold the door open for ladies. So he invented a door that nobody can hold. I must warn you that there’s hardly any evidence for it. But I tell it every year.
+Professor: Now, revolving doors save an enormous amount of energy, because the heat stays inside. So do people use them? In 2006, some students in America counted. There was a revolving door and a normal one side by side, and only twenty-three per cent of the students chose the revolving one. Then the team put up a simple sign with an arrow: “Please use the revolving door.” The number went up to almost sixty per cent.
+Professor: What stops us? When people were asked, they gave two reasons. The first was that it needs more strength. And the second, which most of them mentioned with a smile, was fear. They were afraid of getting stuck in there, perhaps with a stranger and a large suitcase.
+Professor: That fear isn’t completely silly. In 1942, there was a terrible fire in a nightclub in Boston, and the only main exit was a revolving door. Since then, the law has been clear. There must always be a normal door right next to it.
+Professor: And engineers haven’t stopped adjusting the idea. In shopping centres, you’ll find huge doors that turn very slowly, so that people can come in with trolleys and prams. And in a station café in the Netherlands, they built a door that produces electricity while people are walking through it. It isn’t much, just enough for a few lamps. But I like the idea that somebody who only wants a coffee makes a little light for the rest of us.
+Professor: Next week, we’ll talk about the escalator. Please take the stairs until then.

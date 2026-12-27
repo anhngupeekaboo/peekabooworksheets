@@ -200,3 +200,73 @@ def school_yard(year):   # Day 36 (Mock test 9, Task 1): sân trường Fairfiel
          + (T(90, 72, 'library', 16, M) + T(123, 178, 'vegetable garden', 15, M) + T(124, 261, 'pond', 15, M) + T(344, 212, 'sports field', 18, M) + T(414, 122, 'solar panels', 13, M)
             if new else T(123, 212, 'playground', 18, M) + T(344, 212, 'sports field', 18, M) + T(404, 66, 'P', 28, M + ' font-weight="900"') + T(404, 92, 'car park', 13, M)))
     return _svg(f'Map of Fairfield School in {year}', 480, 340, s + f'<g fill="#222">{t}</g>')
+
+# ---- Khóa 6.0–6.5 ----
+def _floor(label, rooms, doors=(), extra='', h=340):
+    """Mặt bằng một tầng: rooms = (x, y, rộng, cao, chữ [mỗi dòng cách nhau bằng /], màu); doors = (x, y, rộng, cao) che tường làm cửa."""
+    s = '<rect x="0" y="0" width="480" height="%d" fill="#fbf8ee"/>' % h
+    for x, y, w, hh, t, *f in rooms: s += _box(x, y, w, hh, *(f or ['#fff']))
+    s += ''.join(f'<rect x="{x}" y="{y}" width="{w}" height="{hh}" fill="#fff"/>' for x, y, w, hh in doors)
+    t = ''
+    for x, y, w, hh, tx, *f in rooms:
+        ls = tx.split('/') if tx else []
+        for i, l in enumerate(ls): t += T(x + w / 2, y + hh / 2 + 6 + 20 * (i - (len(ls) - 1) / 2), l, 26 if len(l) == 1 else 16, M)
+    return _svg(label, 480, h, s + f'<g fill="#222">{t}{extra}</g>')
+_stairs = lambda x, y, n=5: ''.join(f'<path d="M{x + 9 * i} {y}v34" stroke="#444" stroke-width="2"/>' for i in range(n)) + f'<path d="M{x} {y}h{9 * (n - 1)}M{x} {y + 34}h{9 * (n - 1)}" stroke="#444" stroke-width="2"/>'
+
+def norbury(year):   # Day 33 (trên lớp): tầng trệt bảo tàng Norbury năm 2005 và 2025
+    new = year != 2005
+    ent = T(240, 334, '▲ main entrance', 14, M)
+    if new:
+        return _floor(f'Plan of the ground floor of Norbury Museum in {year}',
+            [(14, 14, 112, 128, 'children’s/workshop', '#fde7ef'), (126, 14, 114, 128, 'sculpture/gallery'), (240, 14, 114, 128, 'modern/art'), (354, 14, 112, 128, 'café', '#fdf0d0'),
+             (14, 142, 112, 172, 'shop', '#e7f0ff'), (126, 142, 228, 172, ''), (354, 142, 112, 172, 'cloakroom')],
+            [(60, 138, 30, 8), (166, 138, 30, 8), (284, 138, 30, 8), (122, 220, 8, 30), (350, 220, 8, 30), (394, 138, 30, 8), (210, 310, 60, 8)],
+            T(240, 262, 'entrance hall', 16, M) + _stairs(146, 160) + T(164, 212, 'stairs', 13, M) + _box(296, 158, 40, 40, '#ddd') + T(316, 183, 'lift', 14, M) + ent)
+    return _floor(f'Plan of the ground floor of Norbury Museum in {year}',
+        [(14, 14, 112, 128, 'storeroom', '#e9e3da'), (126, 14, 228, 128, 'main gallery'), (354, 14, 112, 128, 'director’s/office', '#e9e3da'),
+         (14, 142, 112, 172, 'ticket/office'), (126, 142, 228, 172, ''), (354, 142, 112, 172, 'cloakroom')],
+        [(60, 138, 30, 8), (225, 138, 30, 8), (122, 220, 8, 30), (350, 220, 8, 30), (394, 138, 30, 8), (210, 310, 60, 8)],
+        T(240, 262, 'entrance hall', 16, M) + _stairs(146, 160) + T(164, 212, 'stairs', 13, M) + ent)
+
+def ashton(year):   # Day 33 (về nhà): thư viện Ashton năm 2000 và 2025
+    new = year != 2000
+    ent = T(240, 334, '▲ entrance', 14, M)
+    if new:
+        return _floor(f'Plan of Ashton Library in {year}',
+            [(14, 14, 226, 130, 'books'), (240, 14, 57, 65, 'study'), (297, 14, 57, 65, 'study'), (240, 79, 57, 65, 'study'), (297, 79, 57, 65, 'study'), (354, 14, 112, 130, 'computers', '#e7f0ff'),
+             (14, 144, 150, 170, 'children’s/library', '#fde7ef'), (164, 144, 152, 170, ''), (316, 144, 150, 170, 'café', '#fdf0d0')],
+            [(180, 140, 30, 8), (160, 214, 8, 30), (312, 214, 8, 30), (210, 310, 60, 8)], T(240, 210, 'machines for', 14, M) + T(240, 228, 'borrowing', 14, M) + ent)
+    return _floor(f'Plan of Ashton Library in {year}',
+        [(14, 14, 226, 130, 'books'), (240, 14, 114, 130, 'reading/room'), (354, 14, 112, 130, 'newspapers'), (14, 144, 150, 90, 'children’s/corner', '#fde7ef'), (14, 234, 150, 80, 'staff room', '#e9e3da'),
+         (164, 144, 152, 170, ''), (316, 144, 150, 170, 'lecture/room')],
+        [(180, 140, 30, 8), (160, 176, 8, 30), (160, 260, 8, 30), (312, 214, 8, 30), (210, 310, 60, 8), (280, 140, 30, 8)], _box(196, 186, 88, 34, '#ddd') + T(240, 208, 'front desk', 14, M) + ent)
+
+def regal(year):   # Day 36 (Mock test 12, Task 1): rạp phim Regal năm 1995 và 2025
+    new = year != 1995
+    ent = T(240, 334, '▲ entrance', 14, M)
+    if new:
+        return _floor(f'Plan of the Regal Cinema in {year}',
+            [(14, 14, 226, 158, 'Screen 1/(180 seats)'), (240, 14, 226, 79, 'Screen 2 (90 seats)'), (240, 93, 226, 79, 'Screen 3 (60 seats)'), (14, 172, 120, 142, 'restaurant', '#fdf0d0'), (134, 172, 212, 142, ''), (346, 172, 120, 71, 'games room', '#fde7ef'), (346, 243, 120, 71, 'toilets', '#e9e3da')],
+            [(180, 168, 30, 8), (270, 168, 30, 8), (130, 230, 8, 30), (342, 200, 8, 24), (342, 270, 8, 24), (210, 310, 60, 8)], T(240, 234, 'ticket machines', 15, M) + T(240, 280, 'entrance hall', 15, M) + ent)
+    return _floor(f'Plan of the Regal Cinema in {year}',
+        [(14, 14, 452, 158, 'one large hall/(650 seats)'), (14, 172, 120, 142, 'sweet shop', '#fdf0d0'), (134, 172, 212, 142, ''), (346, 172, 120, 71, 'smoking room', '#e9e3da'), (346, 243, 120, 71, 'toilets', '#e9e3da')],
+        [(225, 168, 30, 8), (130, 230, 8, 30), (342, 200, 8, 24), (342, 270, 8, 24), (210, 310, 60, 8)], _box(186, 210, 108, 34, '#ddd') + T(240, 232, 'ticket desk', 15, M) + T(240, 280, 'entrance hall', 15, M) + ent)
+
+def toy_museum():   # Day 31 (Listening): sơ đồ bảo tàng đồ chơi, đứng ở quầy vé phía dưới nhìn lên
+    return _floor('Plan of the toy museum with rooms A to H',
+        [(14, 14, 110, 96, 'A'), (124, 14, 116, 96, 'B'), (240, 14, 116, 96, 'C'), (356, 14, 110, 96, 'D'), (14, 170, 110, 92, 'E'), (356, 170, 110, 92, 'F'), (14, 322, 110, 92, 'G'), (356, 322, 110, 92, 'H'),
+         (172, 210, 136, 72, 'courtyard', '#eaf5dc'), (172, 356, 136, 58, 'ticket desk', '#ddd')],
+        [(54, 106, 30, 8), (166, 106, 30, 8), (282, 106, 30, 8), (396, 106, 30, 8), (120, 200, 8, 30), (352, 200, 8, 30), (120, 352, 8, 30), (352, 352, 8, 30)],
+        T(240, 148, 'long corridor', 15, M) + T(240, 442, '★ You are here', 16, M), 456)
+
+def otis(a, b, c, d):   # Day 32 (Reading): thang máy có phanh an toàn, bốn nhãn cần điền
+    teeth = lambda x, s: ''.join(f'<path d="M{x} {26 + 20 * i}l{s * 14} 10l{-s * 14} 10z" fill="#999" stroke="#444" stroke-width="1.5"/>' for i in range(15))
+    return _svg('Diagram of a lift with a safety brake', 480, 350,
+        _box(96, 20, 16, 312, '#ccc') + _box(330, 20, 16, 312, '#ccc') + teeth(112, 1) + teeth(330, -1)
+        + '<path d="M221 0V96" stroke="#444" stroke-width="5"/>'
+        + '<path d="M136 138Q221 66 306 138" fill="none" stroke="#e2574c" stroke-width="7" stroke-linecap="round"/><path d="M136 138l-14 12M306 138l14 12" stroke="#444" stroke-width="7" stroke-linecap="round"/>'
+        + '<path d="M142 150V262M300 150V262" stroke="#7a5a3a" stroke-width="7"/><path d="M138 150H304" stroke="#7a5a3a" stroke-width="7"/>'
+        + _box(134, 262, 174, 16, '#b98d5a') + _box(166, 208, 52, 54, '#f1dcb6') + _box(226, 224, 46, 38, '#f1dcb6')
+        + '<g fill="#222">' + NB(244, 24, a) + T(262, 30, '………', 15) + NB(196, 124, b) + T(214, 130, '…………', 15) + NB(364, 60, c) + T(384, 58, '…………', 15) + T(354, 90, 'on both sides', 14) + T(8, 144, 'hook', 15) + '<path d="M44 140H112" stroke="#222" stroke-width="1.5"/>'
+        + NB(190, 302, d) + T(210, 308, '…………', 15) + T(168, 334, 'made of wood', 14) + '</g>')
