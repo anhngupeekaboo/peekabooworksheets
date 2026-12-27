@@ -26,6 +26,10 @@ Giáo viên chỉ mở được cấp độ đang dạy, trang danh sách chỉ 
 - Sửa bản gốc (hoặc chạy `lpweb.py`, `lpweb_extra.py`) rồi chạy `python3 tools/lp_lock.py`; kiểm tra bằng `python3 tools/lp_lock.py --check`.
 - `LP_KHOA` trong `assign/apps-script.gs` phải để `null`.
 
+## Game trên lớp (`giaovien/game.js`)
+
+Tab 🎮 Game ở trang Teacher: vòng quay gọi tên và magic box. Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
+
 ## Cài web như app (`pwa/`)
 
 `pwa/pwa.js` gắn manifest, icon, nút "Cài app", thẻ mời cài và màn hình Boo ú òa cho 7 app: Cambridge, Góc tự học, IELTS (peekabooielts.com, chép cả thư mục `pwa/`), Teacher, Lesson Plan, Office, Dashboard.
