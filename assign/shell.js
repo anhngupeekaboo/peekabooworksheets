@@ -150,6 +150,8 @@
   }
   var bk = document.createElement('script'); bk.src = SITE + 'assign/back.js?v=1'; document.head.append(bk);
 
+  var pw = document.createElement('script'); pw.src = SITE + 'pwa/pwa.js?v=1'; document.head.append(pw);   /* cài lên màn hình điện thoại như app (trang Lesson Plan; 3 trang kia đã nạp ở <head>) */
+
   window.PKShell = { open: open, home: goHome };
   var u0 = fromHash();
   if (u0 && (PLAN || session())) { make(u0.href); restored = mark(u0); } else if (u0) history.replaceState(null, '', TOP);
