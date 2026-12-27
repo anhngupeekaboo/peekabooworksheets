@@ -217,15 +217,20 @@
       names.append(chip((onThi() ? '👥 Cả nhóm (' : '👥 Cả lớp (') + kids.length + ')', !some, function () { none = !some; who = {}; reset(); paintKids(); nhacBai(); }));
       kids.forEach(function (k) { var id = k.n + '|' + k.k; var nut = chip(k.k ? k.k + (k.n ? ' · ' + k.n : '') : k.n, who[id], function () { if (who[id]) delete who[id]; else who[id] = k; none = !Object.keys(who).length; reset(); var y = names.scrollTop; paintKids(); names.scrollTop = y; nhacBai(); }); nut.dataset.i = id; names.append(nut); }); veDiem();
     }
+    /* 🎓 mở từ bảng Bé sắp thi (office/onthi.js): chọn sẵn đúng bé đó. Không thấy bé trong danh sách thì không chọn ai, để không giao nhầm cả lớp */
+    function chonSan() {
+      var x = get(SS, 'pkt-be'); if (!x || location.pathname.indexOf('/cambridge/' + String(x.cap).toLowerCase() + '/') < 0 || (cls.ot ? x.ot !== cls.ot : x.lop !== cls.lop)) return;
+      var k = kids.filter(function (y) { return y.n === x.n && y.k === x.k; })[0]; none = !k; if (k) who[k.n + '|' + k.k] = k;
+    }
     function loadKids() {
       who = {}; none = false; kids = []; cls = null; diem = {}; muon = []; muonMo = false; muonLop = ''; reset(); nhacBai(); veMuon(); var on = /^ot:/.test(c.value) && c._g.filter(function (g) { return 'ot:' + g.id === c.value; })[0];
-      if (on) { cls = { lop: 'ÔN THI ' + on.cap, gv: on.gv, days: '', ot: on.id }; more.value = ''; mode(); kids = on.be.map(function (b) { return { n: b.n, k: b.k }; }); paintKids(); nhacBai(); return; }
+      if (on) { cls = { lop: 'ÔN THI ' + on.cap, gv: on.gv, days: '', ot: on.id }; more.value = ''; mode(); kids = on.be.map(function (b) { return { n: b.n, k: b.k }; }); chonSan(); paintKids(); nhacBai(); return; }
       SS.removeItem('pkt-ot'); mode(); if (free()) { cls = null; own.focus(); return; }
       cls = (c._l || [])[+c.value] || null; if (c.value === '' || !cls) { cls = null; names.textContent = 'Chọn lớp trước nhé.'; return; }
       var my = cls; names.textContent = 'Đang tải tên học sinh…'; put(LS, 'pkt-cls', cls.lop); muon = (get(LS, 'pkt-muon') || {})[cls.lop] || []; veMuon();
-      fetch(EP + '?roster=' + encodeURIComponent(cls.lop)).then(function (r) { return r.json(); }).then(function (j) { if (my !== cls) return; kids = j.students || []; if (kids.length) { paintKids(); nhacBai(); } else { names.textContent = 'Lớp này chưa có danh sách trong DS HS. Cô chọn bé từ lớp bé đang học ở bên dưới nhé.'; muonMo = !muon.length; veMuon(); nhacBai(); } }, function () { if (my === cls) names.textContent = 'Chưa tải được tên học sinh. Cô chọn lại lớp nhé.'; });
+      fetch(EP + '?roster=' + encodeURIComponent(cls.lop)).then(function (r) { return r.json(); }).then(function (j) { if (my !== cls) return; kids = j.students || []; if (kids.length) { chonSan(); paintKids(); nhacBai(); } else { names.textContent = 'Lớp này chưa có danh sách trong DS HS. Cô chọn bé từ lớp bé đang học ở bên dưới nhé.'; muonMo = !muon.length; veMuon(); nhacBai(); } }, function () { if (my === cls) names.textContent = 'Chưa tải được tên học sinh. Cô chọn lại lớp nhé.'; });
     }
-    c.onchange = loadKids; due.onchange = reset; own.oninput = more.oninput = function () { reset(); nhacBai(1); }; mode();
+    c.onchange = function () { SS.removeItem('pkt-be'); loadKids(); }; due.onchange = reset; own.oninput = more.oninput = function () { reset(); nhacBai(1); }; mode();
     var freeOpt = function () { return el('option', { value: '*' }, '✏️ Lớp khác (tự nhập)'); };
     var nhomP = post({ type: 'ot', nhe: 1 }).then(function (j) { var m = location.pathname.match(/\/cambridge\/([a-z]+)\//); return (j.ok && j.nhom || []).filter(function (g) { return g.giao && m && g.cap.toLowerCase() === m[1]; }); }).catch(function () { return []; });
     var them = function (N) { c._g = N; if (N.length) c.append(el('optgroup', { label: '🎓 Nhóm ôn thi' }, N.map(function (g) { return el('option', { value: 'ot:' + g.id }, 'ÔN THI ' + g.cap + ' · ' + g.be.length + ' bé · ' + g.gv); }))); };
