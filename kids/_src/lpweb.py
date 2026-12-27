@@ -19,7 +19,7 @@ CSS = """main.frame{font-weight:400;line-height:normal;font-family:'Times New Ro
 .lp{max-width:1400px;padding:0;background:#fff;overflow-x:auto;border-radius:24px}
 table{border-collapse:collapse;width:100%;min-width:1000px}td,th{border:1px solid #9aa;padding:8px 10px;vertical-align:top;white-space:normal;word-break:break-word}
 .h1{background:#33479C;color:#fff;font-weight:700;font-size:20pt;padding:0}.h1 div{display:flex;align-items:center;gap:16px;padding:10px 16px}.h1 img.lg{height:70px;border-radius:10px}.h1 .t{flex:1;text-align:center;padding-right:86px}.h1 .t small{display:block;font-size:13pt;color:#FFDF5A}
-.h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}
+.h2{background:#FFDF5A;font-weight:700;text-align:center;color:#33479C}.h2 a{color:#33479C}.unit{background:#fff1d6;font-weight:700;color:#b85c00;text-align:left}.bkp{display:block;margin-top:3px;font-weight:400;font-size:13pt;color:#33479C}
 th{background:#F5931E;color:#fff;font-weight:700}td.day{font-weight:700;text-align:center;background:#fff6cf;color:#33479C;width:80px}th,td.day{word-break:normal}
 td a{color:#0b57d0}.new{background:#eaf7ea}.st{display:block;color:#b85c00;font-size:12pt;margin:2px 0}.st~.st{margin-top:10px}.tst{display:block;width:fit-content;margin:6px 0 2px;padding:3px 10px;border-radius:99px;background:#C23B4E;color:#fff;font-size:11pt;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}ol.sc{margin:2px 0 6px;padding-left:24px;font-size:13pt}ol.rp{list-style:none;padding-left:2px}ol.rp b{color:#33479C}a.full{display:block;margin:2px 0 8px;font-size:12pt;font-weight:700;color:#b85c00}td a.vd.sld{background:#33479C;color:#fff;padding:3px 14px;border-radius:99px;text-decoration:none}a.vd{display:inline-block;margin:4px 4px 0 0;font-size:12pt;font-weight:700}.pre{white-space:pre-line}.ls{margin:4px 0 0;padding-left:20px;font-size:13pt}
 """
@@ -145,6 +145,7 @@ def review_words(rel):
 
 def build():
     T = json.load(open(os.path.join(ROOT, 'giaovien/pnx/templates.json')))
+    PAGES = json.load(open(os.path.join(ROOT, 'kids/_src/book_pages.json'), encoding='utf-8'))
     S = video_scripts(T)
     vp = os.path.join(ROOT, 'noidung', 'videos.json'); V = json.load(open(vp, encoding='utf-8')) if os.path.exists(vp) else {}
     out = LP; os.makedirs(out, exist_ok=True)
@@ -169,7 +170,8 @@ def build():
             if uname != last:
                 same = [x for x in days if spec['units'][str(x['unit'])][0] == uname]
                 rng = f"DAY {same[0]['day'].split('-')[0]} – {same[-1]['day'].split('-')[-1]}"
-                rows += f'<tr><td class=unit colspan=5>{E_(uname)} · {rng}</td></tr>'
+                bp = PAGES.get(slug, {}).get('units', {}).get(str(d['unit']))  # trang sách của unit (kids/_src/book_pages.json)
+                rows += f'<tr><td class=unit colspan=5>{E_(uname)} · {rng}{f"<span class=bkp>📖 {E_(bp)}</span>" if bp else ""}</td></tr>'
                 span = len(same); last = uname
                 gr = E_(u['grammar']) if u and u.get('grammar') else '—'
                 pr = pres_cell(book, u, S, V, slug, units.index(u) + 1 if u else 0, uname)
@@ -188,7 +190,7 @@ def build():
             rows += f'<tr><td class=day>DAY<br>{n}</td><td><b>{E_(mock.MOCK[slug][n][0][0])}</b></td><td class=pre>—</td><td>—</td><td class=new>{mock.links(slug, n)}</td></tr>'
         body = (f'<section class="hero s"><div class="wr"><div class="txt"><span class="tag">Peekaboo Lesson plan</span><h1>{E_(name_of(book))}</h1></div><img class="boo" src="{BOO}" alt="" width="200" height="171"></div></section><div class="wr jump"><a class="pill" href="./">← All levels</a><a class="pill" href="{ex_of(slug)}">Online exercises {E_(name_of(book))}</a>{books.pills(slug)}</div>'
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
-                f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}</td></tr>'
+                f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}{" · 📖 " + E_(PAGES[slug]["book"]) if slug in PAGES else ""}</td></tr>'
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
         open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan', body, CSS))
         cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
