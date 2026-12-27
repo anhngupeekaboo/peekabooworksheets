@@ -1,0 +1,261 @@
+# 15 | The machine that knows when you lie | shocked | Complete 5–6.5 SB pages 70–72 (Reading: matching headings, matching features) · Destination B2 pages 54–59 (Unit 9)
+mins 8 7 20 17 23 15
+path Close to, jealous of · introduction and overview for two charts | 8 new words · Reading: Matching headings, Matching features, Summary completion · admit, deny, pretend · body 1: tell the story of a line graph · Speaking Part 2: a small lie | Reading in 20 minutes · body 2: compare age groups
+book Complete 5–6.5 SB pages 70–72 (Reading Section 2) · Destination B2 pages 54–59, exercises that are left
+app Speaking app: Part 2, A time when somebody told a small lie (one minute to think, two minutes to speak)
+@flash truth and lies
+deceive | verb | to make somebody believe something that isn’t true | lừa dối | My eyes deceived me: the lion was a rug. | Lies | 🎭 | deception n = sự lừa dối · deceptive adj = dễ gây hiểu lầm | deceive a friend = lừa dối bạn · deceive yourself = tự dối mình
+pretend | verb | to behave as if something were true | giả vờ | He pretended to be asleep, but he forgot to stop eating. | Lies | 🛌 | pretence n = sự giả vờ | pretend to be ill = giả vờ ốm · pretend that nothing happened = làm như không có gì
+suspicious | adjective | making you feel that something is wrong; not trusting | đáng ngờ, nghi ngờ | It’s suspicious when three-year-olds are quiet. | The detective | 🕵️ | suspicion n = sự nghi ngờ · suspect v = nghi ngờ | a suspicious noise = tiếng động đáng ngờ · suspicious of strangers = nghi ngại người lạ
+detect | verb | to find or notice something that isn’t easy to see | phát hiện | My mother can detect chocolate through a wall. | The detective | 🔍 | detective n = thám tử · detection n = sự phát hiện | detect a lie = phát hiện lời nói dối · detect a change = nhận ra sự thay đổi
+guilty | adjective | having done something wrong, or feeling bad about it | có tội, thấy có lỗi | The dog looked guilty, and the sofa looked terrible. | The detective | 🐶 | guilt n = tội lỗi, cảm giác có lỗi | feel guilty = thấy có lỗi · find somebody guilty = kết luận ai có tội
+innocent | adjective | not having done anything wrong | vô tội | “I’m innocent!” he said with cake on his nose. | The detective | 😇 | innocence n = sự vô tội | an innocent man = người đàn ông vô tội · innocent of a crime = không phạm tội
+confess | verb | to say that you have done something wrong | thú nhận | She confessed to eating the whole cake, and the candles. | The detective | 🙊 | confession n = lời thú tội | confess to a crime = thú nhận tội · make a confession = thú tội
+facial expression | noun | the way your face shows what you feel | nét mặt | His facial expression said “Help!”, but his mouth said “Delicious!”. | Lies | 😬 | face n = khuôn mặt | read a facial expression = đọc nét mặt · a sad facial expression = nét mặt buồn
+old trust, apologise, conflict, sympathetic
+@use give away | to show something that you wanted to keep secret | He said that he was calm, but his red ears gave him away. | để lộ
+She confessed ___ breaking the window. :: to|for|of|about :: <b>confess to</b> + V-ing.
+Don’t be so suspicious ___ everybody! :: of|to|on|at :: <b>suspicious of</b>.
+He pretended ___ the answer. :: to know|knowing|know|that know :: <b>pretend to do</b>.
+His smile gave him ___. :: away|up|off|out :: Phrasal verb <b>give away</b>: để lộ.
+The police have no proof, only a ___. :: suspicion|suspicious|suspect of|suspiciously :: Sau only a cần danh từ.
+The old picture is ___. The room is much smaller. :: deceptive|deception|deceive|deceived :: Dễ gây hiểu lầm: <b>deceptive</b>.
+After three hours, he signed a ___. :: confession|confess|confessing|confessed :: Sau a cần danh từ.
+She proved her ___ with a bus ticket. :: innocence|innocent|innocently|guilty :: Sau her cần danh từ: đuôi <b>-ence</b>.
+A [[detective]] was waiting behind the curtain. (DETECT) :: Chỉ người điều tra: đuôi <b>-ive</b>.
+He couldn’t sleep because of his [[guilt]]. (GUILTY) :: Sau his cần danh từ.
+@read Reading | Reading – The machine that knows when you lie | Matching headings, Matching features, Summary completion · 13 questions | One inventor, one policeman and one boy who loved machines. Together, they built something that may not work at all!
+qtitle Questions 1–5
+ptitle The machine that knows when you lie
+rub The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Can you tell when your friends are lying? What gives them away?
+pre “Blood pressure” is measured ___. :: by a doctor, on your arm|by the police, on the road|in a bank :: huyết áp.
+pre In Matching features, you match sentences with ___. :: people|paragraphs|numbers :: Nối với người.
+pre A “jury” decides whether somebody is ___. :: guilty or innocent|rich or poor|ill :: bồi thẩm đoàn.
+---
+N i. &nbsp;A machine that could be carried in a box
+N ii. &nbsp;Why children lie
+N iii. &nbsp;The idea of a student and his wife
+N iv. &nbsp;What the machine really measures
+N v. &nbsp;The best policeman in America
+N vi. &nbsp;A theft in a student house
+N vii. &nbsp;Are people better than machines?
+M Paragraph B :: iii :: <b>Marston</b> và vợ ông, Elizabeth, nảy ra ý tưởng. {1}
+M Paragraph C :: vi :: Vụ trộm ở <b>ký túc xá</b> nữ sinh. {2}
+M Paragraph D :: i :: Keeler làm máy nhỏ lại, <b>đựng vừa một cái hộp</b>. {3}
+M Paragraph E :: iv :: Máy chỉ đo <b>sự căng thẳng</b>, không đo lời nói dối. {4}
+M Paragraph F :: vii :: Con người đoán đúng chỉ <b>54%</b>. {5}
+H Questions 6–9
+P Match each statement with the correct person, A–C. You may use any letter more than once.
+N A. &nbsp;William Marston &nbsp; B. &nbsp;John Larson &nbsp; C. &nbsp;Leonarde Keeler
+M He later invented a famous comic book character. :: A :: Marston tạo ra <b>Wonder Woman</b>. {6}
+M He came to regret what he had helped to create. :: B :: Larson gọi nó là <b>quái vật</b>. {7}
+M He turned the invention into a successful business. :: C :: Keeler bán máy, mở trường: <b>kiếm tiền</b>. {8}
+M He was the first to use such a machine in regular police work. :: B :: Larson là <b>cảnh sát</b> ở Berkeley. {9}
+H Questions 10–13
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P In ancient times, suspects had to chew dry [[rice]], because fear makes the mouth dry. The modern machine is based on a similar idea. It measures the heart, the breath and the skin, but an innocent person who is [[nervous]] can look guilty, while a trained [[liar]] can stay calm. Most [[courts|court]] no longer accept the results. :: Nhai <b>rice</b> khô. ;; Người vô tội mà <b>nervous</b> cũng bị nghi. ;; Kẻ nói dối giỏi, <b>liar</b>, vẫn bình tĩnh. ;; Hầu hết <b>courts</b> không chấp nhận. {10}
+---
+[A] Three thousand years ago, so the story goes, suspicious people in some parts of Asia were given {{10 a handful of dry rice}}. They had to chew it and spit it out. If it came out dry, they were guilty, because fear dries the mouth. It was not a perfect method. Whoever is accused of murder will be afraid, guilty or not. But the idea behind it has never died: the mouth can deceive, whereas the body tells the truth.
+[B] In 1915, {{1 William Marston, a student at Harvard, was talking to his wife Elizabeth about feelings. She mentioned that whenever she got angry or excited, her blood pressure seemed to climb. Marston was electrified.}} He measured the blood pressure of friends while they were telling true and false stories, and he soon announced that he could detect a lie in almost every case. He wrote to newspapers, to judges and to the army. He was a brilliant man, and a brilliant advertisement for himself. {{6 Many years later, he created a comic heroine called Wonder Woman. She carries a golden rope, and anyone who is caught in it has to tell the truth.}}
+[C] The machine itself was built by a very different person. {{9 John Larson was a police officer in Berkeley, California, and probably the first in the country with a university doctorate.}} In 1921, he put together a monster of tubes, pumps and paper that recorded a person’s pulse, blood pressure and breath at the same time, without a break. {{2 His first real case was a series of thefts in a house for female students. Money, books and silk underwear had disappeared.}} Larson invited the young women one after the other and asked all of them the same dull questions. When it was the turn of one student, the lines on the paper jumped. She ran out of the room in anger, and a few days later, she confessed.
+[D] A teenager was watching all this with shining eyes. Leonarde Keeler was a poor student but a gifted mechanic. {{3 He made the machine smaller and more reliable, added a part that measured how much a person’s hands were sweating, and put everything into a neat wooden box, so that he could travel with it.}} And he did. {{8 He sold his machines to banks, factories and the police, founded a school for operators and became rich.}} In 1935, a jury found two men guilty with the help of his box. “It means that the findings of the lie detector are as good as fingerprints,” he said happily. He had few doubts.
+[E] Larson had more and more of them. {{4 The needle, he knew, doesn’t write “lie”. It only shows that something is happening inside a person: fear, anger, shame or simply the wish to go home.}} {{11 An innocent woman who is nervous can look guilty}}, and {{12 a practised liar, who feels nothing, can look like an angel}}. There are even simple tricks, such as biting your tongue during the harmless questions, so that the lines jump everywhere. {{13 Today, most courts in the world refuse to accept the results}}, and in 1988, America forbade most private companies to test their staff in this way. {{7 At the end of his life, Larson wrote that he wished he had never had any part in it. He had made a monster, he said, and he had spent forty years fighting it.}}
+[F] Should we trust our own eyes instead? {{5 Researchers have tested thousands of people, among them teachers, students, judges and police officers. They watched films of strangers and had to decide who was lying. On average, they were right in 54 per cent of the cases. You could throw a coin and do nearly as well.}} The famous signs, such as looking away or touching your nose, mean very little, and a facial expression gives away less than we believe. Professionals were hardly better than anybody else; they were only more certain. The best way to find out the truth is, it seems, also the oldest and the slowest one. Let people talk, listen carefully and check whether the pieces fit together. It needs no electricity, but it does need patience.
+@page 123 | Vocabulary + Grammar | Vocabulary – Admit, deny, pretend | -ing or to? | “I didn’t eat it!” He denied eating it. “All right, I did.” He admitted eating it. One cake, two verbs, same ending!
++ gram Verbs about truth and lies | Say the whole chain aloud: deny doing, refuse to do.
+r verb + -ing | admit, deny, regret, avoid, mention **doing** | He **denied taking** the money.
+r verb + to do | pretend, refuse, claim, promise, threaten **to do** | She **refused to answer**.
+r verb + somebody + of + -ing | accuse, suspect somebody **of doing** | They **suspected him of lying**.
+r verb + to + -ing | confess **to doing**, admit **to doing** | He **confessed to breaking** the vase.
+He denied ___ the letter. :: opening|to open|open :: deny + V-ing.
+She refused [[to give]] (give) her name. :: refuse + to V.
+They accused me ___ cheating. :: of|for|with :: accuse somebody of.
+He pretended [[to be]] (be) a doctor. :: pretend + to V.
+I regret ___ so rude to you. :: being|to being|be :: Hối tiếc điều đã làm: regret + V-ing.
+Find the mistake: “She admitted to steal the spoon.” :: to steal|admitted|spoon :: admitted (to) stealing.
+He threatened ___ the police. :: to call|calling|call :: threaten + to V.
+The police suspect her of [[hiding]] (hide) the money. :: suspect somebody of doing.
+Which one is correct? :: He claimed to have seen a ghost.|He claimed seeing a ghost.|He claimed see a ghost. :: claim + to V.
+Did he mention ___ to Spain? :: going|to go|go :: mention + V-ing.
+Find the mistake: “He promised helping me.” :: helping|promised|me :: promised to help.
+She avoided [[answering]] (answer) my question. :: avoid + V-ing.
+~He denied taking the money. :: deny + V-ing.
+~They suspected him of lying. :: suspect … of.
+@page report | Writing Task 1 | Writing Task 1 – Body 1: the story of the lines | Beginning, turning point, end | Every line is a little person with a life. Where was it born? When did everything change? Where is it now?
++ drill | chart=chat
+* Start with the most important line | At the beginning of the period, … · In 2005, … spent … , **by far the longest** … | **In 2005,** people spent 95 minutes a day face to face, **more than twice as long as** with the other two together. | Start with the highest line and compare it at once
+At the beginning ___ the period, meetings came first. :: of|from|in :: at the beginning of.
+95 is more than [[twice]] as much as 30 + 10. (2 ×) :: 40 × 2 = 80 < 95.
+In 2005, people spent 95 minutes a day ___ to face with friends. :: face|faces|facing :: face to face.
+Which line should come first in Body 1? :: face to face, because it was the highest|on the phone, because it is short|any line :: Đường cao nhất hoặc thay đổi mạnh nhất.
+In 2005, they wrote messages for only [[10|ten]] minutes a day. :: Điểm đầu.
+“Only” before a number shows that it is ___. :: small|big|wrong :: ít.
+Which one compares? :: This was three times as long as the time on the phone.|This was 95.|This was in 2005. :: Có so sánh.
+Find the mistake: “In 2005, people spend 95 minutes.” :: spend|95|people :: spent.
+Which phrase is NOT a start? :: By the end of the period|In 2005|At the beginning :: Cuối kỳ.
+~People spent 95 minutes a day face to face. :: spend + thời gian.
+* The turning point | until … · from then on · reached its lowest point in … · before recovering to … | The figure fell steadily **until** 2020, when it **reached its lowest point**, **before recovering** to 52. | One turning point is worth three small numbers
+The figure fell steadily ___ 2020. :: until|by|for :: until + mốc.
+It reached its [[lowest]] point in 2020. (LOW) :: So sánh nhất.
+It fell to 40 before ___ to 52. :: recovering|recovered|recover :: before + V-ing.
+In 2020, the lines for meetings and phone calls almost ___. :: met|meet each|meeting :: 40 và 38.
+From [[then]] on, people wrote more than they met. (t…) :: from then on.
+Between 2015 and 2020, messages rose from 58 to 80, ___ face-to-face time fell. :: whereas|despite|because of :: Trái ngược.
+The two lines [[crossed]] between 2015 and 2020. (cross) :: Hai đường cắt nhau.
+Which one is a turning point? :: 2020: the first line stops falling|2010: 84 minutes|2005: the first year :: Điểm đổi hướng.
+Find the mistake: “It reached a lowest point at 2020.” :: at|lowest|reached :: in 2020.
+~The figure fell until 2020, before recovering slightly. :: until, before + V-ing.
+* The quiet line and the end | … fluctuated between … and … · … showed no clear trend · By 2025, … | Phone calls **fluctuated between** 25 **and** 38 minutes and **showed no clear trend**. | A quiet line needs one sentence, not four
+Phone calls ___ between 25 and 38 minutes. :: fluctuated|fell|doubled :: Lên xuống.
+They showed no clear [[trend]]. (t…) :: xu hướng rõ.
+How many sentences does a quiet line need? :: one|four|none :: Một câu.
+By 2025, writing [[had]] become the main form of contact. (have) :: By + mốc: had + V3.
+At the end of the period, people wrote for 76 minutes, ___ was almost eight times as long as in 2005. :: which|that|what :: Mệnh đề which có dấu phẩy.
+“fluctuate” = go up and [[down]] :: lên xuống thất thường.
+Which one is right? :: The figure for phone calls peaked at 38 in 2020.|The figure for phone calls rose every year.|The figure for phone calls doubled. :: Đỉnh năm 2020.
+Find the mistake: “Phone calls was fluctuated.” :: was|Phone|calls :: Phone calls fluctuated.
+By the end ___ the period, everything had changed. :: of|from|in :: by the end of.
+~Phone calls showed no clear trend. :: show no clear trend.
+* MIX
+Look at “meet”. Which line has the most dramatic story? :: online|at work|through friends :: 1 lên 46.
+In Fenwick, the two lines crossed between 2005 and [[2015]]. :: 12 < 30; 31 > 24.
+“Meeting at work ___ from 20% to 11% over the period.” :: declined gradually|jumped|fluctuated wildly :: Giảm dần.
+Meeting through friends was the most common way in 1995, at [[35%|35 per cent|35]]. :: Điểm đầu.
+Which order is best for Body 1? :: main line, the line it crossed, the quiet line|alphabetical order|the colours :: Thứ tự hợp lý.
+“an increase ___ 45 percentage points” :: of|by|in :: an increase of + con số.
+Find the mistake: “The figure rose steady.” :: steady|rose|figure :: steadily.
+“More than one in three couples met through friends.” = [[35%|35 per cent|35]] :: 1/3 là 33%.
+Which one is NOT possible for a line graph? :: The slice for friends was large.|The figure rose.|The lines crossed. :: slice: miếng của biểu đồ tròn.
+Before 2005, friends ___ still in first place. :: were|was|are :: friends số nhiều, quá khứ.
+~The two lines crossed after 2005. :: cross.
+~By 2025, the figure had reached 46%. :: By + had + V3.
++ write Step 3 | Write Body 1: the line graph | 75 | chart=meet
+<p>Write only the first body paragraph, about the line graph.</p><p>The charts below show how couples in Fenwick met between 1995 and 2025, and the differences between age groups in 2025.</p>
+STEP The beginning | **In 1995, more than a third of** … | 20
+STEP The big change | **From then on,** … · … **crossed** … · **By 2025,** … | 35
+STEP The quiet line | **Meeting at work** … | 20
+CHECK Main line first | One turning point | By 2025 + had | One sentence for the quiet line
+MODEL
+In 1995, more than a third of the couples in Fenwick had met through friends, and one in five had met at work, whereas the Internet played almost no part. From then on, the figure for online meetings climbed dramatically. The two lines crossed between 2005 and 2015, and by 2025, almost half of all couples had met online, while the figure for friends had halved to 17%. Meeting at work declined more gradually, from 20% to 11%.
+@page speak | Speaking Part 2 | Speaking Part 2 – A small lie | Set the scene, build it up, let it fall | Everybody loves the moment when a lie explodes. Take your time before you get there!
++ cue Describe a time when somebody told a small lie
+P when it was and who told the lie :: This goes back| to when I was about eight. // The liar in this story, I’m afraid,| is me.
+P what the lie was :: I told everybody| that my grandfather was an astronaut. // My brother claimed| that he had eaten his soup.
+P what happened next :: At first, everybody believed me,| and I felt like a star. // Then my teacher had a brilliant idea:| she invited him to our class.
+L explain how you felt about it
+A I turned as red as a tomato| and wanted to disappear.
+I What gave me away| was my facial expression. // I had to confess everything| in front of my grandfather.
+M I felt so guilty| that I couldn’t eat. // To my surprise,| nobody was angry.
+E He put on his motorcycle helmet,| came to school and talked about the moon for an hour. // Even now,| my old friends ask me how things are in space.
+S **This goes back to when I was about eight. The liar in this story, I’m afraid, is me.** We were talking about our grandparents at school. One girl’s grandmother was a judge, one boy’s grandfather had won a medal, and mine repaired washing machines. So **I told everybody that** he was an astronaut.
+**At first, everybody believed me,** and I felt like a star. **Then my teacher had a brilliant idea:** she invited him to our class.
+**I had to confess everything** in front of him at the kitchen table. I felt so guilty that I couldn’t eat. He listened, and his face was completely serious. Then he stood up and went to the garage.
+**To my surprise,** he wasn’t angry at all. The next morning, he put on his old motorcycle helmet, came to school and talked about the moon for an hour. He was fantastic. I think my teacher knew the truth, because she kept looking out of the window and laughing. **Even now,** my old friends ask me how things are in space.
++ timer
++ set Practice | Build it up · 10 questions
+This goes [[back]] to when I was eight. (b…) :: go back to: chuyện từ hồi.
+What gave me ___ was my face. :: away|up|out :: give away: để lộ.
+[[To]] my surprise, nobody was angry. :: To my surprise.
+I felt so guilty ___ I couldn’t eat. :: that|as|than :: so … that.
+At first, everybody believed me. ___, the teacher had an idea. :: Then|Because|Unless :: Trình tự kể.
+I turned as red ___ a tomato. :: as|like|than :: as … as.
+When do you tell the listener that the plan went wrong? :: at the end, after some details|in the first second|never :: Giữ sự tò mò.
+I had to confess [[everything]]. (all) :: thú nhận hết.
+~He pretended to be an astronaut. :: pretend to be.
+~I wanted to disappear. :: want to V.
+@hw
+@page spell | Vocabulary | Vocabulary review – Who ate the wedding cake? | 8 new words and 4 words from before | Four suspects, one cake and a detective aged seven. The truth has sugar on its nose!
++ cloze Part A | Complete the text
+At four in the afternoon, there was a cake. At half past four, there wasn’t. The bride cried. The whole family was in the garden, and everybody looked [[suspicious]].
+“Let me do it,” said Nina. She was seven, and she wanted to be a detective. She asked four people into the kitchen. Uncle Bert [[pretended]] to be shocked, but he always does. The baker said, “I’m [[innocent]]! Why should I eat my own cake?” The groom only said, “I [[trust]] everybody here.” Nina watched every [[facial expression]] very carefully. She found nothing.
+“Somebody is trying to [[deceive]] me,” she said. Then she closed her eyes and used her nose. She could [[detect]] vanilla. It didn’t come from the uncle, or the baker, or the groom. It came from under the table.
+There lay Bruno, the bride’s old dog. He looked at Nina with a [[sympathetic]] smile, but there was cream on his ears. That [[gave]] him [[away]]. Bruno couldn’t [[confess]], of course, and he didn’t look [[guilty]] at all. He just wagged his tail.
+The [[conflict]] was over. The bride laughed until she cried again, and the whole family [[apologised]] to each other. At the wedding dinner, there was cheese instead of cake. Bruno got a chair at the top table. He wasn’t hungry.
++ set Part B | Choose or write
+The dog ate it, so the dog is [[guilty]]. (GUILT) :: có tội.
+He behaved as if he were ill. He ___ to be ill. :: pretended|detected|confessed :: giả vờ.
+To say that you’ve done something wrong: to ___ :: confess|deceive|suspect :: thú nhận.
+She didn’t do it. She’s [[innocent]]. (not guilty) :: vô tội.
+Smoke alarms can ___ a fire within seconds. :: detect|deceive|deny :: phát hiện.
+I don’t trust him. He looks [[suspicious]]. (SUSPECT) :: đáng ngờ.
+His red ears gave him [[away]]. :: give away.
+A smile is a facial ___. :: expression|express|experience :: nét mặt.
+He denied ___ the vase. :: breaking|to break|break :: deny + V-ing.
+She refused [[to say]] (say) who had done it. :: refuse + to V.
+~The figure reached its lowest point in 2020. :: lowest point.
+~The two lines crossed after 2015. :: cross.
+@partc
+[[Suspicion]] fell on the gardener. (SUSPICIOUS) :: Chủ ngữ cần danh từ: đuôi <b>-ion</b>.
+The magician is a master of [[deception]]. (DECEIVE) :: Sau of cần danh từ: đuôi <b>-tion</b>.
+Early [[detection]] of the illness is important. (DETECT) :: Sau Early, trước of cần danh từ.
+He made a full [[confession]] to the police. (CONFESS) :: Sau a full cần danh từ: đuôi <b>-ion</b>.
+She looked at me [[innocently]] and hid the spoon. (INNOCENT) :: Bổ nghĩa cho động từ looked cần trạng từ.
+The jury found him ___. :: guilty|guilt|a guilty|guiltily :: <b>find somebody guilty</b>.
+Don’t ___ yourself. This won’t be easy. :: deceive|confess|detect|pretend :: <b>deceive yourself</b>: tự dối mình.
+There’s a ___ smell coming from the fridge. :: suspicious|innocent|guilty|sympathetic :: Mùi đáng ngờ.
+She was innocent ___ the crime. :: of|from|at|to :: <b>innocent of a crime</b>.
+I ___ bad about it for weeks. I shouldn’t have said that. :: felt|did|made|had been :: <b>feel bad / guilty about</b>.
+@page write | Writing | Writing – Friends in Ostwick: Body 1 | Three lines, one paragraph | The line that fell, the line that climbed and the line that couldn’t decide!
++ set Step 1 | Plan the paragraph | 📊 Look only at the line graph and answer. | chart=chat
+Which line do you describe first? :: face to face|on the phone|the shortest one :: Cao nhất lúc đầu.
+People spent [[95|ninety-five]] minutes a day face to face in 2005. :: Điểm đầu.
+What happened in 2020? :: Meetings reached their lowest point.|Phone calls stopped.|Nothing. :: 40 phút.
+Between 2005 and 2020, messages became [[8|eight]] times as common. (10 → 80) :: 80 : 10.
+The two main lines crossed ___ 2015 and 2020. :: between|from|since :: between … and.
+After 2020, messages fell slightly to [[76|seventy-six]]. :: Điểm cuối.
+Phone calls fluctuated between 25 and ___. :: 38|95|76 :: Đỉnh năm 2020.
+“… , before [[recovering]] to 52 minutes in 2025.” (recover) :: before + V-ing.
+Which one gives a reason? (Take it out!) :: because of the virus|in 2020|to 40 minutes :: Biểu đồ không nêu lý do.
+“By 2025, people ___ far more than they met.” :: were writing|write|will write :: Quá khứ.
+~Phone calls showed no clear trend. :: không có xu hướng rõ.
+~The time face to face more than halved until 2020. :: more than halved.
++ write Step 2 | Write Body 1 | 80 | chart=chat
+<p>Write only the first body paragraph, about the line graph.</p><p>The charts below show how much time people in Ostwick spend with their friends in different ways between 2005 and 2025, and the differences between age groups in 2025.</p>
+STEP The main line | **In 2005,** … · **This figure fell until** … **, before** … | 35
+STEP The line that overtook it | **By contrast,** … · **The two lines crossed** … | 30
+STEP The quiet line | **Phone calls fluctuated** … | 15
+CHECK A comparison at the beginning | A turning point | No reasons | One sentence for the quiet line
+MODEL
+In 2005, people in Ostwick spent 95 minutes a day face to face with their friends, more than three times as long as on the phone. This figure fell steadily until 2020, when it reached its lowest point at 40 minutes, before recovering to 52. By contrast, the time spent on written messages rose from only 10 to 80 minutes in the same period. The two lines crossed between 2015 and 2020. Phone calls fluctuated between 25 and 38 minutes and showed no clear trend.
+@dict The detective is seven
+Rosa: Did you eat the [[cake]]? // Man: No, I didn’t.
+Rosa: Look into my [[eyes]]. // Man: I’m looking.
+Rosa: Why are your [[ears]] red? // Man: They’re always red.
+Rosa: What’s that on your [[jacket]]? // Man: That’s a flower.
+Rosa: It’s a [[sugar]] flower! // Man: Oh. Is it?
+Rosa: Who gave it to you? // Man: I [[found]] it.
+Rosa: Where? // Man: In my [[mouth]].
+Rosa: So you did eat it! // Man: Only the flower. The dog ate the [[rest]].
+Rosa: Do you want to [[confess]] anything else? // Man: Yes. I’m still hungry.
+@listen Extra practice | Extra listening – The spy museum tour | Note completion · 10 questions | Shoes with a radio, a camera in a pigeon and one very strange umbrella. Listen once, as in the test!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Which object would you like to own? What would you do with it?
+pre A “spy” is somebody who ___. :: collects secrets for a country|sells tickets|repairs shoes :: gián điệp.
+pre “hollow” means ___. :: empty inside|very heavy|made of gold :: rỗng.
+pre The guide says, “And that brings us to …” Now you should look at ___. :: the next gap|the first gap|the clock :: Chuyển sang mục tiếp theo.
+---
+H The Spy Museum
+N To enter, visitors choose a false [[name]]. :: Mỗi người chọn một <b>name</b> giả.
+H Objects
+N the shoes: the radio is hidden in the [[heel]] :: Đài giấu trong <b>heel</b>, gót giày.
+N the pigeon’s camera: it took a picture every [[30|thirty]] seconds :: Cứ <b>30</b> giây chụp một tấm.
+N the coin: hollow, found by a boy who sold [[newspapers|newspaper]] :: Cậu bé bán <b>newspapers</b> tìm thấy.
+N the lipstick: it was really a [[gun]] :: Thỏi son là khẩu <b>gun</b>.
+H The training room
+N Find ten mistakes in a photo of a [[hotel]] room. :: Ảnh phòng <b>hotel</b>.
+N Open a door without a [[key]]. :: Mở cửa không cần <b>key</b>.
+N People aged 9 to 12 are usually the [[fastest]]. :: Trẻ 9 đến 12 tuổi <b>fastest</b>.
+H Before you leave
+N The café: write your order in [[code]]. :: Gọi món bằng <b>code</b>.
+N Look at the big [[mirror]] near the exit very carefully. :: Tấm <b>mirror</b> gần lối ra.
+---
+Guide: Good morning. Please come in quickly, and don’t look behind you. My name is, well, today my name is Craig. And you’ve all got a small card in your hand. Before we start, write a false name on it. For the next hour, nobody in here is allowed to use a real one.
+Guide: Now, everything that you’ll see here was really used. Let’s begin with these brown shoes. They’re a bit ugly, aren’t they? They belonged to a diplomat in the 1960s. He’d sent them to be repaired, and when they came back, there was a tiny radio in the heel. For months, he walked around and told his secrets to the whole world.
+Guide: Next, a pigeon. It isn’t alive, don’t worry. More than a hundred years ago, a German chemist built a camera that was so light that a pigeon could carry it on its chest. The camera took a picture every thirty seconds, all by itself. You can see some of them on the wall. They’re mostly fields, and quite often, a wing.
+Guide: This little coin has a wonderful story. In 1953, a boy in New York was selling newspapers. A customer paid him, he dropped the money on the stairs, and one coin broke open. It was hollow! Inside, there was a tiny photo full of numbers. It took the police four years to understand what it was.
+Guide: And please don’t touch the lipstick, madam. It looks pretty, I know. But it’s a gun. It could be fired only once, so you had to be sure.
+Guide: That brings us to the training room, and here it’s your turn. On the first table, you’ll find two photos of the same hotel room, one from the morning and one from the evening. Somebody has been in there. There are ten small differences, and you’ve got two minutes.
+Guide: On the other side, there’s a door. It’s locked, and I won’t give you a key. You’ve got a paper clip and a hairpin. Good luck. We’ve kept a list for years, and do you know who’s the fastest? Not the men, not the engineers, and not the police officers who visited us last week. It’s children aged nine to twelve. Nobody knows why, and their parents are a little worried.
+Guide: When you’re tired, visit our café. But you can’t just ask for a coffee there. You have to write your order in code. The alphabet is on the wall. My first order was a cheese sandwich, and I got a bowl of ice.
+Guide: And one last piece of advice. Near the exit, there’s a very big mirror. Most people check their hair, and then they go home. Please look at it a little longer. That’s all I can say. This conversation has never taken place. Goodbye!

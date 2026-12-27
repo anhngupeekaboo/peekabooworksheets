@@ -1,0 +1,173 @@
+# 17 | Unit 21 Challenge: Relationships | trophy | Writing Task 1 (full report) · Use of English, Unit 21
+nomatch 1
+mins 5 5 15 45 20
+path Everything from Day 13 to Day 16 | Formula challenge · a full report about a line graph and a bar chart in 20 minutes, then a better second version · better words, higher band | Unit 22: Families and generations · wish and unreal past
+book Destination B2 pages 54–59 (Unit 9, exercises that are left) · Copy your three best sentences of today into your notebook
+app Speaking app: Part 2, A friend you have lost touch with (tell it again with better words)
+@flash key words of Unit 21
+old get on, have something in common, fall out, forgive, supportive, sociable, bond, compromise, count on, lose touch, deceive, suspicious, confess, sensitive, let down, awkward
+@use hit it off | to like each other as soon as you meet | We hit it off at once and talked until midnight. | hợp nhau ngay từ đầu
+They met on a boat and hit it ___ immediately. :: off|out|on|up :: Phrasal verb <b>hit it off</b>: hợp nhau ngay.
+We had a disagreement, but we ___ a compromise. :: reached|arrived|got|went to :: <b>reach a compromise</b>.
+I’ve lost touch ___ my old neighbours. :: with|to|from|of :: <b>lose touch with</b>.
+He confessed ___ having lied. :: to|for|about|of it :: <b>confess to</b> + V-ing.
+Without your ___, I would have given up. :: support|supportive|supporter|supportively :: Sau your cần danh từ.
+She looked at the envelope ___. :: suspiciously|suspicious|suspicion|suspect :: Bổ nghĩa cho động từ looked cần trạng từ.
+What you did was cruel and ___. :: unforgivable|forgive|forgiveness|forgiven of :: Không thể tha thứ: <b>un-</b> và <b>-able</b>.
+The size of the box is ___. There’s only one biscuit in it. :: deceptive|deceive|deception|deceiving to :: Dễ gây hiểu lầm: <b>deceptive</b>.
+He ended his [[apology]] with a bunch of flowers. (APOLOGISE) :: Sau his cần danh từ: đuôi <b>-y</b>.
+There was a long silence, and we all felt the [[awkwardness]]. (AWKWARD) :: Sau the cần danh từ: đuôi <b>-ness</b>.
+@page 123 | Writing Task 1 | Formula challenge – Lines and bars | 15 questions against the clock | Two teams, two charts, one winner. Say the answer, then point to the place on the chart!
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula. | chart=meet
+The line graph shows how … changed, [[while]] the bar chart compares … (w…) :: Nối hai hình.
+Overall, the Internet replaced friends ___ the most common way. :: as|like|for :: replace … as.
+It was a trend ___ was strongest among young couples. :: that|what|who :: a trend that.
+[[From]] then on, the online figure climbed quickly. :: From then on.
+The two lines ___ between 2005 and 2015. :: crossed|cross|crossing :: Quá khứ đơn.
+By 2025, the figure [[had]] reached 46%. (have) :: By + had + V3.
+Among people ___ 55 and over, friends came first. :: aged|age|ages :: aged + số tuổi.
+The [[older]] the couples were, the fewer had met online. (old) :: The older …, the fewer …
+The figures ranged from 18% ___ 61%. :: to|and|until :: range from … to.
+Which is wrong between age groups? :: rose sharply|was higher|was twice as high :: Nhóm tuổi không tăng theo thời gian.
+61% is more than four ___ as much as 14%. :: times|time|often :: times as much as.
+The opposite [[pattern]] can be seen in the second bar. (p…) :: opposite pattern.
+The figure for work ___ gradually. :: declined|was declined|declining of :: Quá khứ đơn.
+~Young people were more likely to meet online. :: be likely to V.
+~The opposite was true of the oldest group. :: The opposite was true of.
+@page write | Writing test | Writing test – A full Task 1 report | 20 minutes to write, 25 minutes to make it better | Two charts, twenty minutes. Two minutes to plan, sixteen to write, two to check. Go!
++ timer 20
++ write Test | Your report | 150 | chart=alone
+<p>The line graph below shows the percentage of men and women in Wexley who lived alone between 1985 and 2025. The bar chart shows how many people in four age groups often felt lonely in 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 30
+STEP Overview | | 40
+STEP Body 1: the line graph | | 40
+STEP Body 2: the bar chart | | 40
+CHECK Two verbs in the introduction | Both charts in the overview | One turning point or crossing | No “rose” between age groups | at least 150 words
+MODEL
+The line graph shows how the proportion of men and women in Wexley who lived on their own changed between 1985 and 2025, while the bar chart compares how many people in four age groups often felt lonely in 2025.
+Overall, living alone became more common, particularly among men, who finally overtook women. As for loneliness, it was more widespread among people without anybody in the house and, perhaps surprisingly, among the young.
+In 1985, only 8% of the men lived alone, less than half the figure for women. This figure then tripled, reaching 24% in 2025. The increase for women was much slower, from 17% to 23%, and the two lines crossed after 2015.
+Turning to the different age groups, the figures for loneliness decreased with age. Among 16- to 24-year-olds who lived alone, 38% often felt lonely, exactly twice as many as among the over-65s. In every group, people who shared a home were less lonely, although the figure for the youngest, at 24%, was still remarkably high.
++ set Step 2 | Find and repair · 12 mistakes from real students | 🔧 Correct the mistake in each sentence. Then look for the same mistake in your partner’s report.
+“The bar chart <u>compare</u> four groups.” Correct: The bar chart [[compares]] four groups. :: Số ít.
+“8 men lived alone.” Correct: ___ of the men lived alone. :: 8%|8 thousand|Eight :: Đơn vị phần trăm.
+“The figure for men tripled <u>to</u> 8% to 24%.” Correct: tripled [[from]] 8% to 24% :: from … to.
+“Loneliness <u>fell</u> from 38% to 19% when people got older.” Better: Loneliness was ___ among older people. :: less common|falling|down :: Nhóm tuổi khác nhau, không phải thay đổi.
+“People <u>age</u> 65 and over” Correct: people [[aged]] 65 and over :: aged.
+“The more old, the less lonely.” Correct: The [[older]], the less lonely. :: So sánh kép.
+“16–24 <u>years old</u> people” Correct: ___ :: 16- to 24-year-olds|16–24 year old people’s|people of 16–24 year :: Danh từ có gạch nối.
+“By 2025, the figure for men <u>has</u> tripled.” Correct: the figure [[had]] tripled :: By + mốc quá khứ.
+“Young people are lonely <u>because of their phones</u>.” What is wrong? :: The chart gives no reasons.|The grammar.|Nothing is wrong. :: Không đoán lý do.
+“The men <u>overtaked</u> the women.” Correct: The men [[overtook]] the women. (overtake) :: Động từ bất quy tắc.
+~Men finally overtook women after 2015. :: overtake, overtook.
+~Exactly twice as many young people felt lonely. :: twice as many.
+@page speak | Speaking Part 2 | Speaking – Better words, higher band | Tell your story about a friend again | Milan still lives in Canada, but the basket has better words in it now!
++ upgrade From band 6 to band 6.5
+We liked each other from the first day. => We **hit it off** from the very first day.
+We are different. => We **have very little in common**, and that’s why it works.
+She always helps me. => I can always **count on her**.
+We don’t talk any more. => We **lost touch** and slowly **drifted apart**.
+We had a fight and then it was OK. => We **fell out** once, but we soon **made up with each other**.
+He disappointed me. => He **let me down** when I needed him most.
++ cue Describe a person who helped you when you needed it
+P who the person was :: I’ll never forget| a bus driver whose name I don’t even know. // The person who helped me most| was an old lady from the second floor.
+P when it happened :: It must have been| about five years ago, on a freezing night in January. // It was on the day| of my most important exam.
+P what the person did :: Without a word,| he stopped the bus and turned round. // She lent me| her own glasses, because I’d broken mine.
+L explain why you still remember it
+A What touched me most| was that he asked for nothing.
+I If he hadn’t helped me,| I would have spent the night at the bus stop. // It made me believe| that most people are kinder than they look.
+M I was so relieved| that I burst into tears. // I felt rather awkward,| but she only laughed.
+E Ever since then,| I’ve tried to do the same for others. // Last winter, for instance,| I walked a lost boy home through the snow.
+S **I’ll never forget** a bus driver whose name I don’t even know. **It must have been** about five years ago, on a freezing night in January. I’d fallen asleep on the last bus, and I woke up at the end of the line, in the middle of nowhere. My phone was dead, of course.
+I must have looked terrified. The driver frowned at the clock, because his shift was over. Then he nodded. **Without a word,** he started the engine again and drove an empty bus eleven kilometres back to my street.
+**If he hadn’t helped me, I would have** spent the night at the bus stop. **What touched me most** was that he asked for nothing. When I tried to thank him, he only said, “My daughter sleeps on buses, too.”
+**Ever since then,** I’ve tried to do the same for others. **Last winter, for instance,** I walked a lost boy home through the snow. I still look at the face of every bus driver. I’d recognise him at once.
++ timer
+@hw
+@page quiz | Vocabulary | Unit 21 Test | Words, grammar and report sentences · 20 questions | Twenty questions. No eye contact with your neighbour’s paper!
++ set Test | Unit 21
+A person that you know, but not well: an [[acquaintance]] :: người quen.
+Always changing from happy to angry: ___ :: moody|loyal|sociable :: thất thường.
+If I [[were]] you, I’d apologise. (be) :: If I were you.
+If you had told me, I ___ you. :: would have helped|would help|will help :: Loại 3.
+Take some money in ___ you get hungry. :: case|order|that :: in case.
+You can’t come in [[unless]] you take off your shoes. (if you don’t: u…) :: trừ khi.
+We’ve got a lot in ___. :: common|share|together :: have a lot in common.
+She fell [[out]] with her sister over a ladder. :: fall out with.
+He denied ___ the cake. :: eating|to eat|eat :: deny + V-ing.
+She pretended [[to be]] (be) asleep. :: pretend + to V.
+I’m very proud ___ my brother. :: of|on|for :: proud of.
+His ears gave him [[away]]. :: give away: để lộ.
+Not guilty: ___ :: innocent|awkward|suspicious :: vô tội.
+Never let a friend [[down]]! :: let down.
+They didn’t argue. They just drifted ___. :: apart|out|off :: drift apart.
+Among people [[aged]] 60 and over, … (age) :: aged.
+The older people are, the ___ messages they write. :: fewer|less|little :: messages đếm được: fewer.
+It is a trend [[that]] is strongest among the young. :: a trend that.
+~I would have come if I had known. :: Loại 3.
+~The two lines crossed after 2015. :: cross.
+@page spell | Vocabulary | Use of English – Unit 21 | Collocations and word families from Day 13 to Day 16 · 20 questions | A bench for strangers and a family that never argued. Look at the words around each gap!
++ mcz The talking bench
+In a park in our town, there’s a yellow bench with a small sign: “Sit here if you don’t mind talking to a stranger.” It was the idea of a police officer called Emma. In her work, she often met older people who had been deceived by false friends. “They weren’t stupid,” she says. “They were suffering {1} loneliness. When somebody is kind {2} you for the first time in weeks, you trust them.”
+At first, everybody walked past. A few people frowned {3} the sign, and one man asked if it was art. Then, on a warm evening in May, a student who had just {4} out with his flatmate sat down next to a retired pilot. They had nothing in {5}, but they {6} it off at once. The pilot taught him how to read the clouds, and the student showed him how to send a photo.
+Today, you sometimes have to wait for a seat. There are rules, of course. You can talk about anything, {7} long as you listen, too. Nobody has to {8} up if they don’t want to, and it’s fine to sit in silence. Emma comes by every Friday in her uniform. “People {9} on me now,” she says. “If I don’t come, they’re worried.”
+Last month, the town put up a second bench. It’s blue, and it’s for people who want to be left {10}. Nobody has ever sat on it.
+- from|of|by|under :: <b>suffer from</b>.
+- to|with|for|at :: <b>kind to</b> somebody.
+- at|on|to|over :: <b>frown at</b>.
+- fallen|gone|taken|made :: Phrasal verb <b>fall out with</b>.
+- common|share|together|touch :: <b>have nothing in common</b>.
+- hit|got|made|put :: <b>hit it off</b>: hợp nhau ngay.
+- as|so|how|that :: <b>as long as</b>: miễn là.
+- open|get|take|give :: Phrasal verb <b>open up</b>: mở lòng.
+- count|trust|call in|hope :: Phrasal verb <b>count on</b>.
+- alone|lonely|loneliness|single :: <b>be left alone</b>: được yên một mình.
++ wform The family that never argued
+Our neighbours, the Lindners, were a very [[=PEACE>peaceful]] family. In thirty years, nobody ever heard an [[ARGUE>argument]] through the wall. We used to envy them.
+“What’s your secret?” my mother once asked. Mrs Lindner smiled. “[[HONEST>Honesty]],” she said, “and a kitchen timer.” Whenever two of them had a [[AGREE>disagreement]], they sat down at the table and set the clock. Each of them could speak for three minutes, and the other one had to listen without a single [[FACE>facial]] expression. “That’s the hardest part,” she explained. “My son is very [[EMOTION>emotional]].”
+After that, they changed places and repeated what the other one had said. It sounds [[AWKWARD>awkward]], and it probably was. But most problems disappeared before the clock rang. If somebody owed somebody an [[APOLOGISE>apology]], it had to be written down and stuck on the fridge.
+We tried it at home. My sister accused me of being [[CONSIDER>inconsiderate]], and I accused her of [[JEALOUS>jealousy]]. After three minutes, we both had to laugh. The timer was shaped like a chicken.
+I’ve never forgotten that evening. A family, I learned, isn’t a group of people who never hurt each other. It’s a group of people who know the way to [[FORGIVE>forgiveness]].
+- Sau an cần danh từ: bỏ e, thêm <b>-ment</b>.
+- Danh từ trả lời cho câu hỏi bí quyết là gì: thêm <b>-y</b>.
+- Hai người không đồng ý: tiền tố <b>dis-</b>, đuôi <b>-ment</b>.
+- Cụm <b>facial expression</b>: bỏ e, thêm <b>-ial</b>.
+- Sau very cần tính từ: đuôi <b>-al</b>.
+- Sau sounds cần tính từ, giữ nguyên dạng.
+- Sau an cần danh từ: đuôi <b>-y</b>.
+- Bị trách là không nghĩ cho người khác: tiền tố <b>in-</b>, đuôi <b>-ate</b>.
+- Sau of cần danh từ: đuôi <b>-y</b>.
+- Sau to, chỉ sự tha thứ, cần danh từ: đuôi <b>-ness</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | A report is like a friendship. The second chance is often the better one!
++ set Step 1 | Check your report | ✅ What would you do?
+Your introduction only mentions the line graph. ___ :: Add “while the bar chart compares …”.|That’s enough.|Take out the bar chart. :: Mở bài cần cả hai hình.
+You wrote “the people who are living alone are 24”. Change it to “24% [[of]] the men lived alone”. :: % of.
+Your overview says that “loneliness fell with age”. ___ :: Better: “loneliness was less common among older people”.|Perfect.|Add 38%. :: Nhóm tuổi, không phải thời gian.
+You never mention that the lines crossed. Add: “Men [[overtook]] women after 2015.” (overtake) :: overtook.
+You wrote “24% lonely young people is sad”. ___ :: Take it out. It’s an opinion.|Keep it.|Move it to the end. :: Không cảm xúc.
+Your second paragraph has eight numbers and no comparison. Add “[[twice]] as many as”. (2 ×) :: Thêm so sánh.
+You used “alone” six times. You can also say “on their ___”. :: own|self|one :: on their own.
+There’s no bridge before the bar chart. ___ :: Add “Turning to the age groups, …”.|Add “The end.”|Leave an empty page. :: Cầu nối.
+~In every group, people who lived alone were lonelier. :: So sánh trong từng nhóm.
+~Less than half as many men lived alone in 1985. :: less than half as many.
++ write Step 2 | Write the report again | 150 | chart=alone
+<p>The line graph below shows the percentage of men and women in Wexley who lived alone between 1985 and 2025. The bar chart shows how many people in four age groups often felt lonely in 2025.</p><p>Write a better version of your own report. Do not copy the sample answer.</p>
+STEP Introduction | **The line graph illustrates** … **, while the bar chart gives information about** … | 30
+STEP Overview | **Overall,** … **, a trend that** … · **It is also clear that** … | 40
+STEP Body 1 | **At the beginning of the period,** … · **From then on,** … | 40
+STEP Body 2 | **As far as the age groups are concerned,** … · **In every group,** … | 40
+CHECK Every correction from your teacher | Both charts in the overview | At least three comparisons | At least 150 words
+MODEL
+The line graph illustrates how many men and women in Wexley lived on their own over a period of forty years, while the bar chart gives information about loneliness in four age groups in 2025.
+Overall, more and more people had a home to themselves, a trend that was far stronger among men than among women. It is also clear that young adults were the loneliest group, whether they shared a home or not.
+At the beginning of the period, women were more than twice as likely to live alone as men, at 17% compared with 8%. From then on, the gap became smaller every decade, because the figure for men rose by three to five points each time. By 2025, men had moved slightly ahead, at 24%.
+As far as the age groups are concerned, almost four in ten 16- to 24-year-olds without anybody at home often felt lonely. This was double the figure for people aged 65 and over. In every group, those who lived with others suffered less, and among the oldest, only 8% did so.
+@dict Do you mind if I sit here?
+Man: Do you mind if I [[sit]] here? // Woman: That’s what the bench is for.
+Man: I’ve never talked to a [[stranger]]. // Woman: You’re doing it now.
+Man: So I am. What do we talk [[about]]? // Woman: What did you have for breakfast?
+Man: An [[egg]]. // Woman: Soft or hard?
+Man: Soft. It fell on my [[trousers]]. // Woman: I can see that.
+Man: Oh dear. That’s [[awkward]]. // Woman: Not at all. I’ve got jam on my sleeve.
+Man: So we have something in [[common]]! // Woman: Breakfast.
+Man: Will you be here [[tomorrow]]? // Woman: Only if you bring the eggs.

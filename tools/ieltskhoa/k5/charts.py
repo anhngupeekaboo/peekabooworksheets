@@ -18,6 +18,15 @@ CHARTS = {
  'firms': T('Staff of four companies, 2010 and 2025', ['Staff 2010', 'Staff 2025', 'Women 2010', 'Women 2025'], ['Baxter Foods', '1,200', '800', '35%', '48%'], ['Nordline', '300', '900', '12%', '30%'], ['Green & Sons', '450', '460', '52%', '55%'], ['Velora', '80', '640', '60%', '41%']),
  'travel': M(P('How staff at Lorimer Ltd travelled to work, 2015', ('car', 58, '🚗'), ('train', 16, '🚆'), ('bus', 14, '🚌'), ('bike', 7, '🚲'), ('on foot', 5, '🚶')),
              P('How staff at Lorimer Ltd travelled to work, 2025', ('car', 29, '🚗'), ('train', 22, '🚆'), ('bus', 11, '🚌'), ('bike', 24, '🚲'), ('on foot', 14, '🚶'))),
+ 'spend': M(P('What families in Holmby spent their money on, 1995', ('housing', 22, '🏠'), ('food', 30, '🥖'), ('transport', 16, '🚌'), ('clothes', 14, '👕'), ('free time', 10, '🎡'), ('other', 8, '❓')),
+            P('What families in Holmby spent their money on, 2025', ('housing', 35, '🏠'), ('food', 17, '🥖'), ('transport', 14, '🚌'), ('clothes', 7, '👕'), ('free time', 18, '🎡'), ('other', 9, '❓'))),
+ # Unit 21
+ 'meet': M(L('How couples in Fenwick met, 1995–2025 (%)', [1995, 2005, 2015, 2025], ('Online', [1, 12, 31, 46]), ('Through friends', [35, 30, 24, 17]), ('At work', [20, 19, 14, 11])),
+           G('Couples who met online or through friends, by age group, 2025 (%)', ['18–34', '35–54', '55 and over'], ('Online', [61, 42, 18]), ('Through friends', [14, 18, 26]))),
+ 'chat': M(L('Minutes a day that people in Ostwick spend with friends, 2005–2025', [2005, 2010, 2015, 2020, 2025], ('Face to face', [95, 84, 66, 40, 52]), ('On the phone', [30, 34, 28, 38, 25]), ('Writing messages', [10, 25, 58, 80, 76]), unit=''),
+           G('Minutes a day by age group, 2025', ['16–29', '30–59', '60 and over'], ('Face to face', [44, 46, 71]), ('Writing messages', [121, 70, 18]), unit='')),
+ 'alone': M(L('People in Wexley who live alone, 1985–2025 (%)', [1985, 1995, 2005, 2015, 2025], ('Men', [8, 12, 16, 21, 24]), ('Women', [17, 19, 21, 22, 23])),
+            G('People in Wexley who often feel lonely, by age group, 2025 (%)', ['16–24', '25–44', '45–64', '65 and over'], ('Living alone', [38, 27, 22, 19]), ('Living with others', [24, 13, 9, 8]))),
 }
 UNITS = {1: (19, 'Making money, spending money'), 6: (20, 'Work and business'), 11: ('19 + 20', 'Review'), 13: (21, 'Relationships'), 18: (22, 'Families and generations'), 23: ('21 + 22', 'Review'), 25: (23, 'Fashion and design'), 30: (24, 'Museums and big ideas'), 35: ('19 – 24', 'Final test')}
 LABEL = {19: 'Task 2 · Do the advantages outweigh the disadvantages?', 20: 'Task 1 · Two years, two charts', 21: 'Task 1 · A graph and a chart about age groups', 22: 'Task 2 · Two questions, one essay', 23: 'Task 2 · Both views at a higher band', 24: 'Task 1 · How it works and plans of a building'}
