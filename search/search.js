@@ -1,8 +1,8 @@
 /* Nút kính lúp 🔍: tìm mọi thứ có trên web Peekaboo (Ctrl K / ⌘ K cũng mở).
    Nạp ở trang chủ Cambridge, Góc tự học, cambridge/<cấp>/, ielts/, giaovien/, office/, tong/; trang lesson plan nạp qua assign/gate.js.
-   - Trang học sinh: bài Cambridge, Góc tự học, Speaking Test, chữ trên trang. Không hiện bài tập theo Day (Day khoá theo lớp) và không hiện khi đang làm bài được giao.
+   - Trang học sinh: bài Cambridge, Góc tự học, chữ trên trang. Không hiện bài tập theo Day (Day khoá theo lớp) và không hiện khi đang làm bài được giao.
    - IELTS: chỉ bài IELTS.
-   - Mỗi web chỉ tìm trong web đó. Riêng Dashboard tìm được mọi web (cả Cambridge, Góc tự học, Speaking Test), trừ IELTS.
+   - Mỗi web chỉ tìm trong web đó. Riêng Dashboard tìm được mọi web (cả Cambridge, Góc tự học), trừ IELTS.
    - Giáo viên, Văn phòng, Dashboard: nút chỉ hiện sau khi đăng nhập, trang gọi PKSearch.staff({ role: 'gv' | 'vp' | 'tong', classes }). Học sinh, lớp lấy từ dữ liệu trang
      đã tải bằng tài khoản đang đăng nhập, không ghi ra file nào. Giáo viên chỉ thấy lớp, học sinh, lesson plan, Day của cấp độ mình đang dạy.
    Dữ liệu tạo sẵn: search/cambridge.json, search/words.json (tools/search_index.py). Trang mở trong khung thì dùng kính lúp của trang ngoài. */
@@ -54,7 +54,6 @@
       });
     });
   }
-  function speaking() { return Object.keys(CAP).map(function (lv) { return { t: 'Speaking Test đầu vào · ' + CAP[lv], s: 'Trang chủ', u: SITE + 'speaking-test/' + lv + '/' }; }); }
   /* Góc tự học: đọc thẳng trang nên tài khoản, mật khẩu app luôn đúng bản mới nhất */
   function tuHoc() {
     return mot('tu', function () {
@@ -244,13 +243,13 @@
       if (T) N.push(['👩‍🏫 Giáo viên & Văn phòng', L(nguoi), 5]);
       N.push(['📌 Mục trên web', L(muc), 5], ['📚 Lesson plan', L(giaoAn), 4], ['📝 Bài tập theo Day', day, 6]);
       if (window.PKTL && PKTL.tim) N.push(['📂 Tài liệu giảng dạy', L(PKTL.tim), 4]);
-      if (T) N.push(['🎓 Cambridge', L(cam), 5], ['🏡 Góc tự học', L(tuHoc), 4], ['🗣 Speaking Test', L(speaking), 5]);
+      if (T) N.push(['🎓 Cambridge', L(cam), 5], ['🏡 Góc tự học', L(tuHoc), 4]);
       return N.concat([chuT]);
     }
     if (LP) return [chuT];
     if (IE) return [['🎧 Bài IELTS', L(ielts), 10], chuT];
-    var a = ['🎓 Bài Cambridge', L(cam), 8], b = ['🏡 Góc tự học', L(tuHoc), 6], c = ['🗣 Speaking Test', L(speaking), 5];
-    return (GTH ? [b, a, c] : [a, b, c, chuT]);
+    var a = ['🎓 Bài Cambridge', L(cam), 8], b = ['🏡 Góc tự học', L(tuHoc), 6];
+    return (GTH ? [b, a] : [a, b, chuT]);
   }
   function goiY() { return S ? (S.role === 'gv' ? ['Lesson plan', 'Phụ đạo', 'Flashcards'] : ['Học phí', 'Lịch dạy', 'Phụ đạo', 'Flashcards']) : IE ? ['Matching Headings', 'Multiple Choice', 'Track 1'] : LP ? [] : ['Movers Reading Part 3', 'Listening Part 1', 'Razkids', 'Mật khẩu']; }
 
