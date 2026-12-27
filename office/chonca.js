@@ -36,6 +36,26 @@
     return (t && t.ds || []).filter(function (x) { return x.d === d && x.ta && khoa(x.ta) === khoa(n); }).map(function (x) { var m = String(x.gio).match(/\d{1,2}:\d\d/g) || []; return { a: m[0] ? pm(('0' + m[0]).slice(-5)) : 0, z: m[1] ? pm(('0' + m[1]).slice(-5)) : 0 }; })
       .filter(function (x) { return x.z > x.a && g.some(function (c) { return c[1] && pm(c[0]) < x.z && x.a < pm(c[1]); }); });
   }
+  /* Lịch TA máy chủ gửi là bản lưu lúc chốt. Đổi TA trong Lịch dạy sau đó thì bản này cũ, nên đọc lại TA ngay từ Lịch dạy.
+     t: lịch TA đã lưu, w: thứ 2 của tuần, post: hàm gọi Apps Script. Không đọc được Lịch dạy thì giữ bản đã lưu. */
+  var LD = null, LDt = 0;
+  function docLich(post) {
+    if (!LD || Date.now() - LDt > 60000) { LDt = Date.now(); LD = post({ type: 'lich' }).then(function (j) { if (!j.ok) throw j.error; return j.o; }); LD.catch(function () { LD = null; }); }
+    return LD;
+  }
+  function taMoi(t, w, post) {
+    return docLich(post).then(function (o) {
+      var den = lcAdd(w, 6), ds = [], dem = JSON.parse(JSON.stringify(t.dem || {}));
+      o.forEach(function (c) {
+        if (c.d < w || c.d > den) return; var q = lcParse(c.t); if (q.off || !(q.test || q.k === 'pd')) return;
+        (q.tas.length ? q.tas : ['']).forEach(function (n) { ds.push({ d: c.d, gio: c.gio, lop: q.k === 'pd' ? 'Phụ đạo ' + q.gv : q.ten, ta: n }); });
+      });
+      ds.sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : pm(('0' + x.gio.match(/\d{1,2}:\d\d/)).slice(-5)) - pm(('0' + y.gio.match(/\d{1,2}:\d\d/)).slice(-5)); });
+      function cong(a, k) { (a || []).forEach(function (x) { var m = dem[x.d.slice(0, 7)]; if (m && x.ta) Object.keys(m).forEach(function (n) { if (khoa(n) === khoa(x.ta)) m[n] += k; }); }); }
+      cong(t.ds, -1); cong(ds, 1);
+      return Object.assign({}, t, { ds: ds, dem: dem });
+    }).catch(function () { return t; });
+  }
   /* chừa chỗ cho giờ của ca: căn giữa khoảng trống lớn nhất không bị ô cam che */
   function cho(a, ta) {
     var s = pm(a[0]), e = pm(a[1]), m = s, G = [s, s]; ta.slice().sort(function (x, y) { return x.a - y.a; }).concat([{ a: e, z: e }]).forEach(function (y) { var k = Math.min(y.a, e); if (k - m > G[1] - G[0]) G = [m, k]; m = Math.max(m, y.z); });
@@ -78,7 +98,7 @@ css();
     /* ca đang có trong file (bỏ ngày OFF và ca thiếu giờ ra); lui = 7 để lấy tuần trước */
     function tuFile(n, lui) { var o = {}; days().forEach(function (d) { var x = S.file[lcAdd(d, -lui) + '|' + n], g = x && x.off == null ? x.g.filter(function (a) { return a[1]; }) : []; if (g.length) o[d] = g.map(function (a) { return a.slice(); }); }); return o; }
     function take(j) {
-      S = j; W = j.tuan; var g = {};
+      S = j; W = j.tuan; var g = {}; if (j.chot && j.ta) taMoi(j.ta, W, post).then(function (t) { if (S !== j || t === j.ta) return; t.ds.forEach(function (x) { x.truc = S.ten.some(function (n) { return trungTa({ ds: [x] }, n, x.d, (S.file[x.d + '|' + n] || {}).g || []).length; }); }); j.ta = t; paint(); });
       S.ten.forEach(function (n) { g[n] = dirty[n] && G[n] ? G[n] : S.c[n] && !S.chot ? JSON.parse(JSON.stringify(S.c[n].g)) : tuFile(n, 0); });
       G = g; if (rieng) me = S.ten.filter(PKVP.cung)[0] || ''; if (S.ten.indexOf(me) < 0) me = ''; loi = j.loi || ''; paint();
     }
@@ -169,5 +189,5 @@ css();
     load();
     return { reload: function () { if (!Object.keys(dirty).length) load(W); } };
   }
-  window.PKChonCa = { mount: mount, luoi: luoi, trungTa: trungTa };
+  window.PKChonCa = { mount: mount, luoi: luoi, trungTa: trungTa, taMoi: taMoi };
 })();
