@@ -1,0 +1,560 @@
+# 3/around-the-world | t
+China is a very small country. | F
+People in Mexico speak Spanish. | T
+Paris is a city in Russia. | F
+A map can help you find a place. | T
+Someone from Brazil is Brazilian. | T
+The sea is a kind of city. | F
+# 3/family-tree | t
+Your uncle's daughter is your cousin. | T
+Your mum's father is your brother. | F
+A husband is a man. | T
+Your grandson is older than you. | F
+An aunt can have children. | T
+Parents are always children. | F
+# 3/home-sweet-home | t
+You can cook dinner on a pillow. | F
+A lift takes you up and down in a building. | T
+People park the car in the bath. | F
+You put books in a bookcase. | T
+A blanket keeps you warm in bed. | T
+The roof is under the floor. | F
+# 3/pack-your-bag | t
+You can open a door with a key. | T
+We wear a scarf on our feet. | F
+A torch helps you see in the dark. | T
+You can drink from a pencil. | F
+A towel makes you dry. | T
+An umbrella is good on a rainy day. | T
+# 3/im-good-at-it | t
+Fish can swim very well. | T
+You need a pencil to sing. | F
+You use your legs to jump. | T
+A cook can make a cake. | T
+People drive a car with their ears. | F
+You need water to sail a boat. | T
+# 3/at-the-table | t
+Soup is a hard food. | F
+You can put butter on bread. | T
+We make cheese from milk. | T
+Orange juice comes from potatoes. | F
+People often eat salad with a fork. | T
+Pancakes grow on trees. | F
+# 3/my-busy-day | t
+We eat breakfast in the morning. | T
+Children go to school at midnight. | F
+You take off your shoes before bed. | T
+You wash your hands with bread. | F
+Dinner comes after lunch. | T
+An hour is shorter than a minute. | F
+# 3/class-time | t
+You can learn about animals in science. | T
+Three and four is eight. | F
+Teachers write on the board. | T
+A rubber helps you when you make a mistake. | T
+Maths is a lesson about numbers. | T
+A desk is a kind of lesson. | F
+# 3/get-active | t
+Swimmers wear boots in the pool. | F
+You can catch a ball with your hands. | T
+A skateboard has got wheels. | T
+You play table tennis with your feet. | F
+A football team has got two players. | F
+Running makes your heart go faster. | T
+# 3/after-the-bell | t
+You can borrow a book from a library. | T
+A dog likes going for a walk. | T
+You do your homework with a spoon. | F
+You can watch a film at home. | T
+You listen to music with your eyes. | F
+We phone people when we want to talk to them. | T
+# 3/show-time | t
+A singer sings songs. | T
+You watch a film on a pillow. | F
+Clowns try to be funny. | T
+You need a ticket for the cinema. | T
+A dancer never moves. | F
+A pop star is usually famous. | T
+# 3/at-work | t
+A farmer works with animals. | T
+A nurse works in a swimming pool. | F
+Dentists look at teeth. | T
+A pilot drives a bus. | F
+A waiter works in a restaurant. | T
+Firefighters make fires bigger. | F
+# 3/out-in-town | t
+You can see a doctor at a hospital. | T
+You can buy apples at a bus station. | F
+There are swings in a playground. | T
+You must talk loudly in a library. | F
+A bank is a place for money. | T
+People sleep all night in a supermarket. | F
+# 3/on-the-road | t
+A train is longer than a taxi. | T
+A boat goes on water. | T
+A bus has got two wheels. | F
+You wait for a train at a station. | T
+Cars must go when the light is red. | F
+A motorbike is bigger than a lorry. | F
+# 3/wardrobe | t
+You wear gloves on your hands. | T
+Socks go on your head. | F
+A coat is good for a cold day. | T
+You wear a swimsuit in the snow. | F
+A sweater has got sleeves. | T
+Jeans are a kind of hat. | F
+# 3/at-the-shops | t
+You pay for things with money. | T
+A cheap toy costs a lot. | F
+A shop assistant helps you in a shop. | T
+You can buy a lake in a supermarket. | F
+You can carry your shopping in a bag. | T
+You give a birthday card to a friend. | T
+# 3/rivers-and-hills | t
+A mountain is lower than a hill. | F
+There is water in a river. | T
+A forest has got a lot of trees. | T
+The moon comes out only at lunchtime. | F
+An island has water all around it. | T
+Flowers grow in the ground. | T
+# 3/rain-or-shine | t
+Snow is hot. | F
+You can see a rainbow after the rain. | T
+Rain comes from clouds. | T
+You can fly a kite when there is no wind. | F
+December comes after November. | T
+Sunny days are always at night. | F
+# 3/describe-it | t
+An elephant is heavier than a cat. | T
+Ice cream is hotter than soup. | F
+A feather is light. | T
+A library should be a quiet place. | T
+A snail is a very fast animal. | F
+A baby is younger than its grandpa. | T
+# 3/into-the-jungle | t
+A parrot has got wings. | T
+A snake has got four legs. | F
+Bats fly at night. | T
+A tiger eats only grass. | F
+A baby kangaroo lives in its mother's pocket. | T
+Monkeys are good at climbing. | T
+# 4/game-on | t
+You need a net to play volleyball. | T
+You play badminton under water. | F
+A football match has two halves. | T
+A goalkeeper can stop the ball with his hands. | T
+The team with fewer goals wins. | F
+Ice hockey players wear skates. | T
+# 4/day-by-day | t
+"Hardly ever" means "very often". | F
+You need a toothbrush to clean your teeth. | T
+If you oversleep, you may be late. | T
+You set an alarm clock to help you fall asleep. | F
+You make your bed after you get up. | T
+Midday is twelve o'clock in the day. | T
+# 4/turn-it-up | t
+A piano has got keys. | T
+A violin is bigger than a piano. | F
+You blow into a trumpet. | T
+A choir is a group of singers. | T
+You play the drums with a bow. | F
+If you turn the music up, it gets louder. | T
+# 4/how-does-it-feel | t
+You smile when you are cheerful. | T
+People often laugh when they are sad. | F
+Someone who is brave does not run from danger. | T
+You feel lonely when you want friends around you. | T
+You are bored when a game is very exciting. | F
+A surprise party can make you amazed. | T
+# 4/back-in-time | t
+People had smartphones a hundred years ago. | F
+A queen wears a crown. | T
+Castles were built with thick walls. | T
+Dinosaurs lived at the same time as computers. | F
+A museum keeps old things. | T
+The past is the time after today. | F
+# 4/dream-careers | t
+A vet takes care of animals. | T
+An actor repairs engines. | F
+A photographer uses a camera. | T
+A mechanic can fix your car. | T
+A tour guide works in a cage. | F
+An astronaut travels into space. | T
+# 4/time-to-travel | t
+You need a passport to visit most other countries. | T
+A ferry travels on the road. | F
+You pack your clothes in a suitcase. | T
+Planes take off from an airport. | T
+A one-way ticket brings you back home. | F
+A tourist visits new places. | T
+# 4/my-space | t
+A carpet goes on the ceiling. | F
+You can close the curtains at night. | T
+You put your head on a pillow. | T
+A shelf is a good place for books. | T
+A wardrobe is for keeping food. | F
+An armchair is for one person. | T
+# 4/style-and-fabric | t
+A woollen jumper is warm. | T
+A belt goes around your neck. | F
+Cotton comes from a plant. | T
+Stripes are lines on clothes. | T
+A glove is made to wear on your foot. | F
+A pocket is a place to put small things. | T
+# 4/the-market | t
+In a sale, things cost less. | T
+You sell something when you want to keep it. | F
+A receipt shows how much you paid. | T
+If something is expensive, it costs a lot. | T
+You put coins in a purse. | T
+A customer works for the shop. | F
+# 4/in-the-kitchen | t
+You keep ice cream in the freezer. | T
+Sugar tastes salty. | F
+You can chop vegetables with a knife. | T
+A frying pan is made of paper. | F
+A recipe tells you how to make food. | T
+An oven makes food cold. | F
+# 4/smart-world | t
+A mouse can move things on a computer screen. | T
+You should share your password with everyone. | F
+You can send photos by phone. | T
+A battery gives power to your tablet. | T
+A keyboard has got only three letters. | F
+You can watch videos online. | T
+# 4/feel-better-soon | t
+A plaster covers a small cut. | T
+Sweets are the best thing for toothache. | F
+A nurse can help you when you are ill. | T
+You should rest when you have a fever. | T
+You sneeze with your knees. | F
+A cough can make your throat hurt. | T
+# 4/work-it-out | t
+You can buy medicine at a chemist's. | T
+You post letters at a swimming pool. | F
+A zebra crossing helps people cross the road. | T
+You go to a petrol station to see a play. | F
+A roundabout is a place where roads meet. | T
+A map shows streets and buildings. | T
+# 4/planet-earth | t
+The Earth goes around the sun. | T
+Rivers run from the sea up to the mountains. | F
+A desert gets very little rain. | T
+The sky is under our feet. | F
+Trees help to keep the air clean. | T
+There is salt in sea water. | T
+# 4/creature-corner | t
+A camel can live in the desert. | T
+An octopus has got eight arms. | T
+Penguins can fly very high. | F
+A butterfly has got wings. | T
+A spider has got two legs. | F
+A baby cat is called a kitten. | T
+# 4/on-the-screen | t
+A cartoon uses drawings. | T
+The news tells you what is happening in the world. | T
+You change channels with a hairbrush. | F
+An episode is one part of a series. | T
+A quiz show has no questions. | F
+An actor learns lines. | T
+# 4/read-all-about-it | t
+A journalist writes news stories. | T
+A thief gives people money. | F
+A detective looks for clues. | T
+A newspaper is printed on paper. | T
+A headline is the last word of a story. | F
+A witness is someone who saw what happened. | T
+# 4/school-days | t
+You lend a pen when you ask someone for one. | F
+Students take exams to show what they know. | T
+A dictionary gives you the meaning of words. | T
+All schools in the world have the same uniform. | F
+You learn to use paint in art. | T
+A break is a time to rest. | T
+# 4/close-to-me | t
+Your sister's son is your nephew. | T
+A neighbour lives very far from you. | F
+Your mum's parents are your grandparents. | T
+An only child has three sisters. | F
+Good friends help each other. | T
+Twins are born on the same day. | T
+# 5/meet-the-class | t
+A shy person loves speaking to big groups. | F
+Someone who is generous likes to share. | T
+A lazy student works very hard. | F
+Blond hair is light in colour. | T
+A confident person believes in themselves. | T
+If you are patient, you can't wait for anything. | F
+# 5/wild-places | t
+A cave is a hole in rock or under the ground. | T
+The ocean is smaller than a lake. | F
+Water falls down in a waterfall. | T
+Some volcanoes are under the sea. | T
+Jungles are cold and full of snow. | F
+A cliff is a dangerous place to run. | T
+# 5/tickets-please | t
+A return ticket is for going and coming back. | T
+You check in when you leave a hotel. | F
+A guidebook gives information about a place. | T
+If a train is delayed, it is early. | F
+You can see your seat number on your ticket. | T
+A single room is for one person. | T
+# 5/where-we-live | t
+A cottage is usually a small house. | T
+The basement is at the top of a building. | F
+You wash dishes in a sink. | T
+A block of flats has many homes in it. | T
+You sleep in a car park. | F
+Neighbours who make a lot of noise can be annoying. | T
+# 5/learning-life | t
+You do experiments in chemistry. | T
+To revise means to study again before a test. | T
+If you fail an exam, you did very well. | F
+A term is part of the school year. | T
+You use a calculator to paint. | F
+A degree is something you can get at university. | T
+# 5/what-is-it-made-of | t
+Windows are often made of glass. | T
+Metal is softer than wool. | F
+Leather comes from animals. | T
+A wooden table can burn. | T
+A cotton shirt can break like a plate. | F
+Gold is an expensive metal. | T
+# 5/under-the-stars | t
+A tent is a home you can carry. | T
+You use a compass to cook sausages. | F
+You see more stars far from city lights. | T
+It is safe to leave a fire burning when you go home. | F
+A sleeping bag is good for cold nights. | T
+Insects can bite you when you are camping. | T
+# 5/house-rules | t
+You sweep the floor with a broom. | T
+You put dirty clothes in the oven. | F
+Plants need water. | T
+You load the dishwasher with books. | F
+You dust the shelves to make them clean. | T
+If you are allowed to do something, you can do it. | T
+# 5/play-to-win | t
+A referee makes sure players follow the rules. | T
+A runner-up finishes last. | F
+Fans support their team. | T
+You need a horse to play table tennis. | F
+A gold medal is better than a bronze one. | T
+A draw means both teams have the same score. | T
+# 5/online-world | t
+You need the internet to send an email. | T
+A strong password is "1234". | F
+You can delete a photo you don't like. | T
+It is a good idea to meet online strangers alone. | F
+To upload is to put something on the internet. | T
+A search engine helps you find information. | T
+# 5/city-guide | t
+You can see sculptures in an art gallery. | T
+A cathedral is a kind of bridge. | F
+A skyscraper is a very tall building. | T
+A square in a city always has a lift. | F
+A monument helps people remember someone or something. | T
+Rush hour is the quietest time on the roads. | F
+# 5/big-screen | t
+A comedy tries to make people laugh. | T
+The director sells the popcorn. | F
+Subtitles are words at the bottom of the screen. | T
+A trailer is longer than the film. | F
+A star is a famous actor or singer. | T
+Extras are people who act in crowd scenes. | T
+# 5/fresh-air | t
+You need a helmet to cycle safely. | T
+You go skiing on hot sand. | F
+You can see birds better with binoculars. | T
+A picnic is a meal you eat outside. | T
+A path is something you drink. | F
+You use a rope for some kinds of climbing. | T
+# 5/spend-or-save | t
+A piggy bank is a place to save coins. | T
+You can buy bread at a jeweller's. | F
+A discount makes the price lower. | T
+You try clothes on in a changing room. | T
+If you can't afford it, you have too much money. | F
+You can pay by card in many shops. | T
+# 5/weekend-plans | t
+You need seeds for gardening. | T
+Chess is a very noisy sport. | F
+You can relax by reading a good book. | T
+Collecting stamps is a hobby. | T
+You use a camera to bake bread. | F
+A sleepover is a night at a friend's house. | T
+# 5/say-it-another-way | t
+A translator works with languages. | T
+"Hello" and "goodbye" mean the same thing. | F
+You raise your voice when you speak louder. | T
+Your mother tongue is your first language. | T
+A synonym is a word with the opposite meaning. | F
+Sign language uses hands. | T
+# 5/fit-and-well | t
+Your ankle is near your foot. | T
+Your elbow is part of your leg. | F
+Fruit and vegetables are good for you. | T
+You breathe with your lungs. | T
+You go to a dentist for a broken leg. | F
+A bandage can cover a cut. | T
+# 5/page-turner | t
+A novel is a long story. | T
+A biography is about a person's life. | T
+You read the last chapter first in most stories. | F
+Poems never use words. | F
+The cover protects the pages of a book. | T
+A bookmark shows where you stopped reading. | T
+# 5/recipe-time | t
+You peel a banana before you eat it. | T
+You need an oven to make ice cubes. | F
+Flour is used to make bread. | T
+You mix things with a spoon. | T
+Lemons are sweeter than honey. | F
+Raw food is not cooked. | T
+# 5/new-chapter | t
+A wedding is when two people get married. | T
+You retire when you start your first job. | F
+You are born only once. | T
+Moving house means taking your home on holiday. | F
+You graduate when you finish university. | T
+A teenager is between thirteen and nineteen. | T
+# 6/smart-shopper | t
+A bargain is something good at a low price. | T
+You get a refund when the shop gives your money back. | T
+If a coat fits you, it is the wrong size. | F
+Window shopping means buying new windows. | F
+A brand is the name of a product or company. | T
+If something is out of stock, you can buy it now. | F
+# 6/what-are-you-like | t
+A stubborn person changes their mind easily. | F
+A modest person does not boast. | T
+An optimist expects good things to happen. | T
+A selfish person thinks of others first. | F
+Curious people like asking questions. | T
+If you are fed up, you are delighted. | F
+# 6/push-your-limits | t
+A marathon is longer than forty kilometres. | T
+You warm up after a race is finished. | F
+An opponent is a person you play against. | T
+If you give in, you keep fighting. | F
+Stamina helps you keep going for a long time. | T
+A knee pad protects part of your leg. | T
+# 6/storm-watch | t
+You usually hear thunder after you see lightning. | T
+A drought is a time with too much rain. | F
+Fog makes it hard to see. | T
+A mild winter is extremely cold. | F
+A forecast says what the weather may be like. | T
+Hail is made of small balls of ice. | T
+# 6/hands-on | t
+You use a needle and thread to sew. | T
+You hit nails with a paintbrush. | F
+Pottery is made from clay. | T
+Second-hand things are always new. | F
+Instructions tell you how to do something. | T
+You can recycle glass. | T
+# 6/healthy-habits | t
+Dehydration happens when you don't drink enough. | T
+Exercise is bad for your heart. | F
+Stress can make it hard to sleep. | T
+You catch flu by eating carrots. | F
+Junk food often has a lot of fat and sugar. | T
+Washing your hands helps to stop germs. | T
+# 6/sound-track | t
+A band usually has more than one member. | T
+An orchestra has no instruments. | F
+The chorus is a part of a song that repeats. | T
+A solo is performed by twenty people together. | F
+Headphones let you listen without disturbing others. | T
+A composer writes music. | T
+# 6/built-to-last | t
+An architect designs buildings. | T
+A ruin is a brand new building. | F
+Bricks are used to build walls. | T
+A spacious flat has very little room. | F
+The foundations of a house are below the ground. | T
+A landlord owns a home and rents it to others. | T
+# 6/future-tech | t
+Solar panels use light from the sun. | T
+A driverless car needs two drivers. | F
+An inventor creates new things. | T
+A gadget is a small, useful tool or machine. | T
+If your screen freezes, it works perfectly. | F
+A drone can fly without a pilot inside it. | T
+# 6/save-them | t
+A species is a type of animal or plant. | T
+Poaching helps wild animals. | F
+Dinosaurs are extinct. | T
+A nature reserve is a place where wildlife is protected. | T
+Plastic in the sea is good for turtles. | F
+Climate change can affect where animals live. | T
+# 6/study-matters | t
+A deadline is the last moment you can hand in your work. | T
+Compulsory subjects are ones you can choose to skip. | F
+A headteacher is in charge of a school. | T
+You drop out when you finish your course. | F
+Plagiarism is copying someone else's work. | T
+A lecture is a talk given to students. | T
+# 6/far-from-home | t
+Jet lag can happen after a long flight. | T
+Hand luggage is too big to take on the plane. | F
+You go through customs at a border. | T
+A hostel is usually more expensive than a luxury hotel. | F
+Homesick people miss their home. | T
+A souvenir reminds you of a trip. | T
+# 6/share-and-like | t
+A selfie is a photo you take of yourself. | T
+A troll writes kind comments online. | F
+Someone who follows you can see your public posts. | T
+If a video goes viral, nobody watches it. | F
+You should check facts before you share news. | T
+A profile gives information about a person. | T
+# 6/master-chef | t
+You grate cheese to make small pieces. | T
+A vegetarian eats a lot of beef. | F
+Garlic has a strong smell. | T
+If food is bland, it is very spicy. | F
+You need yeast to make most kinds of bread rise. | T
+Leftovers are food that was not eaten. | T
+# 6/green-or-grey | t
+A village has more people than a city. | F
+Pedestrians travel on foot. | T
+A bike lane is only for lorries. | F
+Factories can cause pollution. | T
+Rural areas are in the countryside. | T
+Recycling makes more rubbish. | F
+# 6/behind-the-scenes | t
+A script contains the words actors say. | T
+A costume is a type of camera. | F
+Make-up can make an actor look older. | T
+A sequel comes out before the first film. | F
+A stunt can be dangerous. | T
+The cast is all the actors in a film. | T
+# 6/get-the-message | t
+You interrupt someone when you wait for them to finish. | F
+Gossip is talk about other people's lives. | T
+Body language sends a message without words. | T
+If you nod, you usually mean "no" in Britain. | F
+A misunderstanding happens when a message is not clear. | T
+To persuade is to make someone agree. | T
+# 6/in-the-spotlight | t
+A celebrity is a famous person. | T
+Fans ask stars for an autograph. | T
+Someone who is embarrassed always feels proud. | F
+Paparazzi take photos of famous people. | T
+Privacy means that everyone can watch you. | F
+An audition is a test for a part in a show. | T
+# 6/first-job | t
+A volunteer works without being paid. | T
+You are promoted when you lose your job. | F
+An employer gives people work. | T
+Overtime means working fewer hours. | F
+A reference says what you are like at work. | T
+If you are punctual, you arrive on time. | T
+# 6/next-steps | t
+An ambition is something you want to achieve. | T
+A gap year is a year between school and university. | T
+If you hesitate, you decide very quickly. | F
+You need qualifications to become a doctor. | T
+Regret is feeling happy about a choice. | F
+A mentor gives you advice. | T
