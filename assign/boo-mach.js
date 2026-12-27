@@ -15,6 +15,7 @@
   function tren() { var a = PKMon.ai(), c = PKMon.cap(a && a.lop), T = [['Starters', 2], ['Movers', 3], ['Flyers', 4], ['KET', 5], ['PET', 6]].filter(function (x) { return x[1] > c; })[0]; return T ? [T[0], GOC + 'cambridge/' + T[0].toLowerCase() + '/'] : null; }
   /* câu kế tiếp: { chu, nho: dòng nhỏ, nut: chữ trên nút, href, ngoai: 1 = mở trang khác } */
   function cau() {
+    var d = PKMon.doi(); if (d) return { chu: 'Boo đói quá! Con làm bài cô giao cho Boo ăn nha!', nut: 'Làm bài cho Boo ăn', href: d.href };
     var g = giao(), t = tren(), L = [
       g && g.con ? { chu: 'Con còn ' + g.con + ' bài cô giao nè!', nut: 'Làm tiếp', href: g.href } : g ? { chu: 'Con làm xong hết bài cô giao rồi, giỏi quá!' } : { chu: 'Con mở link bài cô gửi rồi làm nha!' },
       { chu: 'Quay video để có thêm điểm nha!', nho: '(Kids A-Z, YouTube...)', nut: 'Gửi video', href: NHOM, ngoai: 1 },

@@ -131,10 +131,10 @@
   /* 🍓 món vừa được và tổng điểm đồ ăn của Boo, ngay trên thẻ tên (assign/mon-boo.js) */
   var chayBoo = 0;
   function mon(ten) {
-    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=4' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
+    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=5' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
     var the = document.querySelector('.vw-k'), n = PKMon.tong(ten), cu = the && the.querySelector('.vw-m'); if (cu) cu.remove(); if (!the) return;
-    if (!chayBoo) { chayBoo = 1; document.head.append(el('script', { src: BASE + 'boo-chay.js?v=4' })); }
-    the.classList.add('co-m'); the.append(el('span', { class: 'vw-m', 'aria-label': PKMon.ke(n) }, [PKMon.boo(n, 1), el('b', {}, [n + 'gr'])]));
+    if (!chayBoo) { chayBoo = 1; document.head.append(el('script', { src: BASE + 'boo-chay.js?v=5' })); }
+    the.classList.add('co-m'); the.append(el('span', { class: 'vw-m', 'aria-label': PKMon.ke(n) }, [PKMon.boo(n, 1, PKMon.doi() && 'd'), el('b', {}, [n + 'gr'])]));
   }
   document.addEventListener('pk:mon', function () { var h = hs(); if (h) mon(h.nick || h.name); });
   /* 🐻 Boo của con: tất cả Boo đang nuôi (mới nhất trước), bé đặt tên cho từng Boo */
@@ -143,7 +143,7 @@
     var o = function (i) {
       var g = i === k - 1 ? n % PKMon.DAY : PKMon.DAY - 1, v = el('input', { type: 'text', maxlength: '12', placeholder: 'Đặt tên', 'aria-label': 'Tên của Boo ' + (i + 1), value: PKMon.docTen(b)[i] || '', autocomplete: 'off' });
       v.addEventListener('change', function () { var D = PKMon.docTen(b).slice(); while (D.length < k) D.push(''); D[i] = v.value = v.value.replace(/[<>&"]/g, '').trim().slice(0, 12); PKMon.datTen(b, D, 1); });
-      return el('div', {}, [PKMon.boo(g, 1), el('b', {}, [(i === k - 1 ? g : PKMon.DAY) + 'gr']), v]);
+      return el('div', {}, [PKMon.boo(g, 1, PKMon.doi() && 'd'), el('b', {}, [(i === k - 1 ? g : PKMon.DAY) + 'gr']), v]);
     };
     for (i = k - 1; i >= 0 && L.length < 40; i--) L.push(o(i));
     return el('div', { class: 'vw-nb' }, [el('b', { class: 'vw-n' }, [k > 1 ? 'Boo của con (' + k + ' bé)' : 'Boo của con']), el('div', { class: 'vw-nd' }, L)]);
