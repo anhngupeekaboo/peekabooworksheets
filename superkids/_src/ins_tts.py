@@ -29,19 +29,23 @@ async def one(text, vi, sem, upper=False, force=False):
     if os.path.exists(mp3) and os.path.getsize(mp3) and not force: return 0
     voice = 'vi-VN-HoaiMyNeural' if vi else ('en-US-GuyNeural' if upper else 'en-GB-MaisieNeural')
     async with sem:
-        await edge_tts.Communicate(speakable(text, vi), voice, rate='-10%' if vi else '-20%').save(mp3)
+        for lan in range(6):   # máy chủ giọng đọc hay ngắt giữa chừng: thử lại
+            try: await edge_tts.Communicate(speakable(text, vi), voice, rate='-10%' if vi else '-20%').save(mp3); break
+            except Exception:
+                if lan == 5: raise
+                await asyncio.sleep(1 + lan)
     return 1
 
 
 async def main():
     vi, en, up = set(), set(), set()
-    for f in glob.glob(os.path.join(ROOT, 'kids/**/index.html'), recursive=True) + glob.glob(os.path.join(ROOT, 'superkids/**/index.html'), recursive=True) + glob.glob(os.path.join(ROOT, 'cambridge/kids/*/index.html')) + glob.glob(os.path.join(ROOT, 'cambridge/pre-starters/*/index.html')) + glob.glob(os.path.join(ROOT, 'noidung/*/*-shadowing/index.html')):
+    for f in glob.glob(os.path.join(ROOT, 'kids/**/index.html'), recursive=True) + glob.glob(os.path.join(ROOT, 'superkids/**/index.html'), recursive=True) + glob.glob(os.path.join(ROOT, 'cambridge/topics/*/*/bai-*/index.html')) + glob.glob(os.path.join(ROOT, 'noidung/*/*-shadowing/index.html')):
         m = re.search(r'"ins": (\{"en": .*?\})', open(f, encoding='utf-8').read())
         if not m: continue
         d = json.loads(m.group(1))
         if d.get('vi'): vi.add(d['vi'])
         if d.get('en') and not d.get('audio'): (up if re.search(r'/(movers|flyers)-', f) else en).add(d['en'])
-    sem = asyncio.Semaphore(6)
+    sem = asyncio.Semaphore(4)
     force = '--force' in sys.argv
     n = await asyncio.gather(*[one(t, True, sem) for t in vi], *[one(t, False, sem, False, force) for t in en], *[one(t, False, sem, True, force) for t in up])
     print('ok', len(vi), 'vi', len(en), 'en', len(up), 'en-movers+', sum(n), 'new')

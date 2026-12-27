@@ -990,6 +990,7 @@
   function assignable() {
     var path = location.pathname;
     if (EXAM_HUB.test(path)) return /^#\/?t\/[^\/]+/.test(location.hash);
+    if (document.querySelector('.tp-os')) return false;   /* trang ô số của một topic: chỉ giao từng số */
     var dir = path.replace(/[^\/]*$/, ''), kids = {};
     Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
       try {
@@ -1248,7 +1249,7 @@
   /* =================== start =================== */
   /* 🎬 Video mẫu: trang cấp độ kids/<cấp độ>/ (mọi chủ đề) và trang chủ của bé (chủ đề của Day đang học) */
   function media() {
-    var KIDS = BASE + '../kids/', lv = !/\/cambridge\//.test(location.pathname) && /\/kids\/([a-z-]+)\/(?:index\.html)?$/.exec(location.pathname), dy = A && /\/(?:grf-)?([a-z]+(?:-[a-z]+)*-[abc])-day(\d+)\//.exec(A.root || '');
+    var KIDS = BASE + '../kids/', lv = /\/kids\/([a-z-]+)\/(?:index\.html)?$/.exec(location.pathname), dy = A && /\/(?:grf-)?([a-z]+(?:-[a-z]+)*-[abc])-day(\d+)\//.exec(A.root || '');
     if (!lv && !(dy && norm(location.href) === A.root)) return;
     var go = function () {
       if (lv) PKMedia(KIDS, lv[1], 0, document.querySelector('.days'));

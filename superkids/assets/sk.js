@@ -28,7 +28,7 @@
   if (!C.ins.audio && C.ins.en) C.ins.audio = (/\/(movers|flyers)-/.test(location.pathname) ? 'n-' : 'e-') + fnv(C.ins.en);
 
   /* ---------- khung trang ---------- */
-  document.title = C.title + ' · SuperKids · Peekaboo';
+  document.title = C.title + (C.topic ? '' : ' · SuperKids') + ' · Peekaboo';
   const crumb = (C.crumb || []).map(([t, h]) => h ? `<a href="${h}">${t}</a>` : t).join(' › ');
   const stars = el('div', { class: 'stars' });
   document.body.append(
@@ -60,7 +60,7 @@
   function nextBtn(close) {
     const d = doneBtn();
     if (lastLesson() && d) return el('button', { class: 'btn green go', on: { click: () => { close && close(); d.click(); } } }, 'Con làm xong rồi');
-    return C.next ? el('a', { class: 'btn green go', href: C.next, style: 'text-decoration:none' }, lastLesson() ? (C.topic ? 'More topics ➜' : 'Back to Day ➜') : 'Next exercise ➜') : null;
+    return C.next ? el('a', { class: 'btn green go', href: C.next, style: 'text-decoration:none' }, lastLesson() ? (C.topic ? 'More ➜' : 'Back to Day ➜') : 'Next exercise ➜') : null;
   }
   function celebrate(sc, tot) {
     const full = !tot || sc >= tot, gramT = C.type === 'gram';
@@ -72,7 +72,7 @@
     const alt = full ? el('button', { class: 'btn gray', on: { click: close } }, gramT ? 'See explanations' : 'Review')
       : gramT || LOG.length ? el('button', { class: 'btn gray', on: { click: close } }, 'See answers') : null;
     const conf = full ? el('div', { class: 'conf' }, Array.from({ length: 26 }, (_, i) => el('i', { style: `left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s` }, rnd(['⭐', '✨', '🌟'])))) : null;
-    const msg = full ? (lastLesson() ? (C.topic ? 'Con làm đúng hết topic này rồi!' : 'Con làm xong bài cuối của Day rồi!') : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
+    const msg = full ? (lastLesson() ? (C.topic ? 'Con làm đúng hết rồi! Mình chọn số tiếp theo nhé.' : 'Con làm xong bài cuối của Day rồi!') : 'Con làm đúng hết rồi! Bấm mũi tên để sang bài tiếp nhé.')
       : `Con còn ${tot - sc} câu chưa đúng. Mình làm lại để đúng hết nhé!`;
     /* bài được giao, đúng hết: Boo chỉ từng bước (chụp ảnh → bài tiếp / con làm xong rồi) */
     const boo = full && nb && doneBtn() && window.PKA_SHARE ? window.PKA_SHARE(nb) : null;
@@ -91,6 +91,7 @@
   function finish(scored = true) {
     setProg(1, 1);
     const sc = scored ? score : total, full = !total || sc >= total;
+    if (C.topic) try { const k = 'pk-topic', o = JSON.parse(localStorage.getItem(k)) || {}; o[location.pathname.replace(/^\/peekabooworksheets\/|\/*(index\.html)?$/g, '')] = 1; localStorage.setItem(k, JSON.stringify(o)); } catch (e) {}   /* ô số đã làm */
     stage.innerHTML = '';
     put(el('div', { class: 'end' },
       el('img', { class: 'cel-m', src: M(full ? '14' : '13'), alt: 'Boo', style: 'width:120px' }),
@@ -276,7 +277,7 @@
         const q = Q[i], qb = spk(q.audio);
         body.append(el('div', { class: 'nav', style: 'margin:0 0 12px' }, qb, q.text ? el('span', { style: 'color:var(--navy);white-space:pre-line;' + (q.text.length > 90 ? 'font-size:clamp(17px,2.4vw,21px);text-align:left;max-width:860px;line-height:1.45' : 'font-size:clamp(22px,3.6vw,32px)') }, q.text) : null));
         if (q.img) body.append(el('img', { class: 'big', src: I(q.img), style: 'height:min(30vh,240px);margin-bottom:12px' }));
-        const longOpt = q.options.some(o => !o.img && (o.text || '').length > 18);
+        const longOpt = q.options.some(o => !o.img && (o.text || '').length > (C.topic && innerWidth < 640 ? 7 : 18));
         const g = el('div', { class: 'grid', style: `--c:${longOpt ? 1 : q.options.length}` });
         q.options.forEach((o, k) => {
           const t = el('div', { class: 'tile' + (pick[i] === k ? ' sel' : ''), role: 'button', style: o.img ? '' : 'aspect-ratio:auto;min-height:' + (longOpt ? '58px' : '110px') }, o.img ? el('img', { src: I(o.img), alt: '' }) : el('div', { class: 'word', style: longOpt ? 'font-size:clamp(17px,2.6vw,24px);padding:6px 10px' : 'font-size:clamp(24px,4vw,40px)' }, o.text));

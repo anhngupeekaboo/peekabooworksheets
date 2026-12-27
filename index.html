@@ -51,7 +51,9 @@ section.s{padding-top:56px}
 section.s h2{font-size:40px;color:var(--navy)}
 p.sub{margin:2px 0 22px;color:var(--soft)}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-@media(min-width:760px){.levels{grid-template-columns:repeat(4,1fr)}}
+.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.tpb{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:24px;padding:16px 10px;color:var(--navy);text-decoration:none;font-size:24px;line-height:1.1;text-align:center}.tpb img{width:84px;height:84px;object-fit:contain}.tpb:hover{filter:brightness(.97)}
+.tpn{display:flex;align-items:center;gap:16px;max-width:460px;margin:0 0 18px;padding:12px 22px 12px 16px;border:3px solid #FFB703;border-radius:24px;background:#FFF9DE;color:var(--navy);text-decoration:none}.tpn[hidden]{display:none}.tpn img{width:76px;height:76px;object-fit:contain}.tpn small{display:block;font-size:15px}.tpn b{display:block;font-size:28px;line-height:1.1}
 .lv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border-radius:24px;padding:18px 12px}
 .lv img{width:96px;height:96px;object-fit:contain}
 .lv h3{font-size:28px;color:var(--navy);line-height:1}
@@ -109,10 +111,8 @@ footer span{color:#FFE98A}
 <a href="#cambridge" style="background:var(--yel);box-shadow:0 5px 0 var(--yel2)">Luyện đề từng Part<span>Lần 1, Retry, Final Review</span></a>
 <a href="goc-tu-hoc/" style="background:var(--org);box-shadow:0 5px 0 var(--org2)">Góc tự học tại nhà<span>Razkids, Little Fox, TAK12…</span></a>
 </div>
-<section class="s" id="cambridge"><h2>Cambridge Courses</h2><p class="sub">Lộ trình rõ ràng từ Kids đến FCE. Chọn cấp độ của con để bắt đầu.</p>
+<section class="s" id="cambridge"><h2>Cambridge Courses</h2><p class="sub">Lộ trình rõ ràng từ Starters đến FCE. Chọn cấp độ của con để bắt đầu.</p>
 <div class="levels">
-<div class="lv" style="background:#FFE0EA"><img src="theme/boo/cute.png" alt="" width="96" height="96"><h3>Kids</h3><b class="cefr">Chưa cần biết chữ</b><p>Nhìn hình, nghe loa và chạm</p><div class="btns"><a class="pill solid" href="cambridge/kids/">Học theo topic</a></div></div>
-<div class="lv" style="background:#DDF5F2"><img src="theme/boo/read.png" alt="" width="96" height="96"><h3>Pre Starters</h3><b class="cefr">Pre và Starters</b><p>Làm quen từ vựng và chữ</p><div class="btns"><a class="pill solid" href="cambridge/pre-starters/">Học theo topic</a></div></div>
 <div class="lv" style="background:#FFF1C2"><img src="theme/boo/starters.png" alt="" width="96" height="96"><h3>Starters</h3><b class="cefr">Pre A1</b><p>Xây nền tảng tiếng Anh vững chắc</p><div class="btns"><a class="pill" href="cambridge/starters/">Luyện từng Part</a><a class="pill solid" href="cambridge/starters/#/full">Luyện full đề</a></div></div>
 <div class="lv" style="background:#FFE4CC"><img src="theme/boo/movers.png" alt="" width="96" height="96"><h3>Movers</h3><b class="cefr">A1</b><p>Phát triển kỹ năng giao tiếp cơ bản</p><div class="btns"><a class="pill" href="cambridge/movers/">Luyện từng Part</a><a class="pill solid" href="cambridge/movers/#/full">Luyện full đề</a></div></div>
 <div class="lv" style="background:#EDE6FA"><img src="theme/boo/flyers.png" alt="" width="96" height="96"><h3>Flyers</h3><b class="cefr">A2</b><p>Tự tin dùng tiếng Anh hằng ngày</p><div class="btns"><a class="pill" href="cambridge/flyers/">Luyện từng Part</a><a class="pill solid" href="cambridge/flyers/#/full">Luyện full đề</a></div></div>
@@ -120,10 +120,21 @@ footer span{color:#FFE98A}
 <div class="lv" style="background:#DFF3E4"><img src="theme/boo/pet.png" alt="" width="96" height="96"><h3>PET</h3><b class="cefr">B1 Preliminary</b><p>Dùng tiếng Anh linh hoạt khi học, đi chơi</p><div class="btns"><a class="pill" href="cambridge/pet/">Luyện từng Part</a><a class="pill solid" href="cambridge/pet/#/full">Luyện full đề</a></div></div>
 <div class="lv" style="background:#FDE2EC"><img src="theme/boo/fce.png" alt="" width="96" height="96"><h3>FCE</h3><b class="cefr">B2 First</b><p>Tiếng Anh độc lập, tự tin ở trình độ cao</p><div class="btns"><span class="pill soon">Sắp có</span></div></div>
 </div></section>
+<section class="s" id="topics"><h2>TOPICS</h2><p class="sub">Chọn mức của con, chọn một topic, rồi chọn số để làm bài và nuôi Boo.</p>
+<a class="tpn" data-topic-nay hidden href="#topics"><img src="theme/boo/cute.png" alt="" width="76" height="76"><span><small>Con đang học topic này</small><b></b></span></a>
+<div class="tpl">
+<a class="tpb" href="cambridge/topics/k/" style="background:#FFE0EA"><img src="theme/boo/cute.png" alt="" width="84" height="84">Kids</a>
+<a class="tpb" href="cambridge/topics/1/" style="background:#DDF5F2"><img src="theme/boo/read.png" alt="" width="84" height="84">Level 1</a>
+<a class="tpb" href="cambridge/topics/2/" style="background:#FFF1C2"><img src="theme/boo/starters.png" alt="" width="84" height="84">Level 2</a>
+<a class="tpb" href="cambridge/topics/3/" style="background:#FFE4CC"><img src="theme/boo/movers.png" alt="" width="84" height="84">Level 3</a>
+<a class="tpb" href="cambridge/topics/4/" style="background:#EDE6FA"><img src="theme/boo/flyers.png" alt="" width="84" height="84">Level 4</a>
+<a class="tpb" href="cambridge/topics/5/" style="background:#DDEBFF"><img src="theme/boo/ket.png" alt="" width="84" height="84">Level 5</a>
+<a class="tpb" href="cambridge/topics/6/" style="background:#DFF3E4"><img src="theme/boo/pet.png" alt="" width="84" height="84">Level 6</a>
+</div></section>
 <section class="s" id="tu-hoc"><div class="home"><img src="theme/boo/tablet.png" alt="" width="200" height="180"><div class="in">
 <h2>Góc tự học tại nhà</h2><p class="sub" style="margin-bottom:16px">Tài khoản VIP Peekaboo đã nâng cấp cho các con. Ba mẹ bấm vào app để xem tài khoản và hướng dẫn.</p>
 <div class="apps"><a href="goc-tu-hoc/#razkids"><b>Razkids</b><span>Luyện Đọc và Nghe mỗi ngày</span></a><a href="goc-tu-hoc/#acellus"><b>Acellus</b><span>Xem cô giảng, bé tập nói lại</span></a><a href="goc-tu-hoc/#littlefox"><b>Little Fox</b><span>Nghe, xem truyện theo 5 level</span></a><a href="goc-tu-hoc/#tak12"><b>TAK12</b><span>Luyện đề Cambridge, có video</span></a><a href="goc-tu-hoc/#tienganh123"><b>Tiếng Anh 123</b><span>Luyện đề Cambridge</span></a><a href="goc-tu-hoc/#flyer"><b>Flyer</b><span>Phòng thi ảo, có video</span></a></div></div></div></section>
 </div>
 <footer><div class="wrap"><div><b>PEEKABOO ENGLISH CENTER</b><span>Bài tập Cambridge online · Hotline 0888 545 159</span></div><img style="height:auto" src="theme/boo/cheer.png" alt="" width="110" height="89"></div></footer>
-<script src="lookup/lookup.js" defer></script><script src="vinh-danh/buc.js?v=7" defer></script><script src="search/search.js?v=1" defer></script>
+<script src="lookup/lookup.js" defer></script><script src="vinh-danh/buc.js?v=7" defer></script><script src="search/search.js?v=1" defer></script><script src="cambridge/topics/topics.js" defer></script>
 </body></html>
