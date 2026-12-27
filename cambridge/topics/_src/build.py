@@ -4,6 +4,7 @@ Số 1 ở low.py và 3.txt … 6.txt, cùng tên và hình của topic.
   kiểu q: đọc và chọn từ · l: nghe và chọn · m: nối gợi ý với từ · b: xếp từ thành câu
   t: câu này đúng hay sai (T hoặc F) · r: chọn câu trả lời phù hợp · a: nghe câu nói rồi chọn câu đáp
   o: chọn từ theo câu hỏi · h: nối đầu câu với cuối câu
+  c: nghe đoạn ngắn rồi trả lời (lời nghe | câu hỏi | đúng | sai | sai)
   x: tìm từ khác nhóm (từ, từ, từ | từ khác)
   p: đọc đoạn văn rồi chọn, đoạn văn ở dòng "> …"
   g: ngữ pháp, có dòng lý thuyết "> cấu trúc | ví dụ | ghi nhớ", mỗi câu "đề | đúng | sai | sai | số dòng lý thuyết | giải thích"
@@ -76,7 +77,7 @@ def thap(b, R):
     if t == 'first': return {'type': t, 'questions': [{'img': im(i), 'word': w, 'audio': a(w), 'opts': list(o)} for w, i, o in q]}
     raise ValueError(t)
 
-INS = {'x': ('Which one is different?', 'Đọc bốn từ, rồi chọn từ không cùng nhóm với các từ còn lại.'), 'p': ('Read the text. Then answer the questions.', 'Đọc đoạn văn, rồi chọn câu trả lời đúng.'), 'g': ('Read the grammar table. Then choose.', 'Đọc bảng ngữ pháp, rồi bấm nút Start the exercise. Sai câu nào con được làm lại câu đó, có gợi ý.'), 'a': ('Listen and choose the best answer.', 'Nghe câu nói, rồi chọn câu đáp phù hợp nhất. Con bấm loa để nghe lại.'), 'o': ('Read the question and choose.', 'Đọc câu hỏi, rồi chọn đáp án đúng.'), 'h': ('Match the two parts of the sentence.', 'Nối phần đầu câu với phần cuối câu cho đúng.'), 't': ('Read. Right or wrong?', 'Đọc câu. Câu đúng thì chọn Right, câu sai thì chọn Wrong.'), 'r': ('Read and choose the best answer.', 'Đọc câu hỏi, rồi chọn câu trả lời phù hợp nhất.'), 'q': ('Read and choose the right word.', 'Đọc câu rồi chọn từ đúng.'), 'l': ('Listen and choose the right answer.', 'Nghe câu tả rồi chọn đáp án đúng. Con bấm loa để nghe lại.'), 'm': ('Read and match.', 'Đọc gợi ý bên trái, rồi nối với từ đúng bên phải.'), 'b': ('Listen and put the words in order.', 'Nghe câu, rồi chạm các từ theo đúng thứ tự.')}
+INS = {'c': ('Listen. Then answer the question.', 'Nghe đoạn ngắn, đọc câu hỏi, rồi chọn câu trả lời đúng. Con bấm loa để nghe lại.'), 'x': ('Which one is different?', 'Đọc bốn từ, rồi chọn từ không cùng nhóm với các từ còn lại.'), 'p': ('Read the text. Then answer the questions.', 'Đọc đoạn văn, rồi chọn câu trả lời đúng.'), 'g': ('Read the grammar table. Then choose.', 'Đọc bảng ngữ pháp, rồi bấm nút Start the exercise. Sai câu nào con được làm lại câu đó, có gợi ý.'), 'a': ('Listen and choose the best answer.', 'Nghe câu nói, rồi chọn câu đáp phù hợp nhất. Con bấm loa để nghe lại.'), 'o': ('Read the question and choose.', 'Đọc câu hỏi, rồi chọn đáp án đúng.'), 'h': ('Match the two parts of the sentence.', 'Nối phần đầu câu với phần cuối câu cho đúng.'), 't': ('Read. Right or wrong?', 'Đọc câu. Câu đúng thì chọn Right, câu sai thì chọn Wrong.'), 'r': ('Read and choose the best answer.', 'Đọc câu hỏi, rồi chọn câu trả lời phù hợp nhất.'), 'q': ('Read and choose the right word.', 'Đọc câu rồi chọn từ đúng.'), 'l': ('Listen and choose the right answer.', 'Nghe câu tả rồi chọn đáp án đúng. Con bấm loa để nghe lại.'), 'm': ('Read and match.', 'Đọc gợi ý bên trái, rồi nối với từ đúng bên phải.'), 'b': ('Listen and put the words in order.', 'Nghe câu, rồi chạm các từ theo đúng thứ tự.')}
 VO = ('en-US-GuyNeural', 'en-GB-SoniaNeural')
 def cao(kieu, dong, R):
     if kieu == 'g':
@@ -102,6 +103,12 @@ def cao(kieu, dong, R):
             assert len(s) == 2 and len({d, *s}) == 3, (c, d, s)
             assert kieu != 'q' or '___' in c, c
             o, k = mix(R, d, s); out.append({'audio': a(c, VO[i % 2]) if kieu in 'la' else '', **({'text': c} if kieu not in 'la' else {}), 'options': [{'text': z} for z in o], 'answer': k})
+        return {'type': 'quiz', 'questions': out}
+    if kieu == 'c':
+        out = []
+        for i, (nghe, c, d, *s) in enumerate(dong):
+            assert len(s) == 2 and len({d, *s}) == 3, (c, d, s)
+            o, k = mix(R, d, s); out.append({'audio': a(nghe, VO[i % 2]), 'text': c, 'options': [{'text': z} for z in o], 'answer': k})
         return {'type': 'quiz', 'questions': out}
     if kieu in 'mh': assert len({d for _, d in dong}) == len(dong); return {'type': 'match', 'per': 4, 'pairs': [{'text': c, 'rtext': d} for c, d in dong]}
     return {'type': 'build', 'lines': [{'text': c, 'audio': a(c, VO[i % 2])} for i, (c,) in enumerate(dong)]}
