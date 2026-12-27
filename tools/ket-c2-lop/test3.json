@@ -1,0 +1,985 @@
+{
+ "pre": [
+  [
+   1,
+   "Which phrase tells beginners when the lesson starts?",
+   [
+    "20 minutes before class",
+    "at 3.00 p.m.",
+    "at the front desk"
+   ],
+   "B"
+  ],
+  [
+   1,
+   "What should beginners do before the lesson?",
+   [
+    "Buy riding equipment",
+    "Go to the front desk",
+    "Start riding at 2.40 p.m."
+   ],
+   "B"
+  ],
+  [
+   1,
+   "Do beginners need to visit the front desk before class?",
+   [
+    "Yes, they do.",
+    "No, they don’t.",
+    "The notice doesn’t say."
+   ],
+   "A"
+  ],
+  [
+   2,
+   "Which phrase tells Steve what he must remember to do?",
+   [
+    "Dad rang",
+    "been shopping",
+    "take the book back"
+   ],
+   "C"
+  ],
+  [
+   2,
+   "What should Steve take to the library?",
+   [
+    "A book",
+    "Some shopping",
+    "A telephone"
+   ],
+   "A"
+  ],
+  [
+   2,
+   "Has Dad already been shopping?",
+   [
+    "No, he hasn’t.",
+    "Yes, he has.",
+    "The message doesn’t say."
+   ],
+   "B"
+  ],
+  [
+   3,
+   "Which phrase explains why Andy won’t go to the theatre?",
+   [
+    "with the class",
+    "bring the money",
+    "I’m sick"
+   ],
+   "C"
+  ],
+  [
+   3,
+   "When will Andy bring the ticket money to school?",
+   [
+    "Tomorrow",
+    "Tonight",
+    "Next week"
+   ],
+   "A"
+  ],
+  [
+   4,
+   "Which phrase describes the bike’s condition?",
+   [
+    "five years old",
+    "in good condition",
+    "needs new tyres"
+   ],
+   "B"
+  ],
+  [
+   4,
+   "What does the bike need?",
+   [
+    "New tyres",
+    "A new owner’s phone",
+    "A new frame"
+   ],
+   "A"
+  ],
+  [
+   5,
+   "Which phrase shows that Phil wants to change the day?",
+   [
+    "Half past seven",
+    "at Pat’s house",
+    "on Saturday, not on Sunday"
+   ],
+   "C"
+  ],
+  [
+   5,
+   "Where will the party take place?",
+   [
+    "At Pat’s house",
+    "At Phil’s house",
+    "At school"
+   ],
+   "B"
+  ],
+  [
+   6,
+   "Which phrase tells passengers what they must show?",
+   [
+    "their ticket",
+    "the platform",
+    "the police"
+   ],
+   "A"
+  ],
+  [
+   6,
+   "Who must passengers show their tickets to?",
+   [
+    "The station manager",
+    "The police",
+    "The train driver"
+   ],
+   "B"
+  ],
+  [
+   6,
+   "Must passengers show their tickets before entering the platform?",
+   [
+    "No, they don’t.",
+    "Only some passengers must.",
+    "Yes, they must."
+   ],
+   "C"
+  ]
+ ],
+ "syn": [
+  [
+   "NOTICE 1 – RIDING CENTRE",
+   "“Please visit the front desk 20 minutes before class.”",
+   "Which phrase has the closest meaning to “visit the front desk”?",
+   [
+    "Go to the reception area",
+    "Start the riding lesson",
+    "Collect a ticket outside"
+   ],
+   "A"
+  ],
+  [
+   "NOTICE 1 – RIDING CENTRE",
+   "“...to pick up riding equipment.”",
+   "What does “pick up” mean in this notice?",
+   [
+    "Put something on the floor",
+    "Collect something",
+    "Pay for something"
+   ],
+   "B"
+  ],
+  [
+   "NOTICE 1 – RIDING CENTRE",
+   "“Beginners lesson starts at 3.00 p.m.”",
+   "Who are “beginners”?",
+   [
+    "People with a lot of experience",
+    "People who teach the activity",
+    "People who are new to the activity"
+   ],
+   "C"
+  ],
+  [
+   "NOTICE 2 – MESSAGE FROM MUM",
+   "“Dad rang.”",
+   "Which phrase means the same as “Dad rang”?",
+   [
+    "Dad made a phone call",
+    "Dad went shopping",
+    "Dad sent a letter"
+   ],
+   "A"
+  ],
+  [
+   "NOTICE 2 – MESSAGE FROM MUM",
+   "“...don’t forget to take the book back to the library.”",
+   "What does “don’t forget to” mean?",
+   [
+    "You do not need to",
+    "You are not allowed to",
+    "You must remember to"
+   ],
+   "C"
+  ],
+  [
+   "NOTICE 2 – MESSAGE FROM MUM",
+   "“...take the book back to the library.”",
+   "Which phrase is closest in meaning to “take the book back to”?",
+   [
+    "Borrow the book from",
+    "Return the book to",
+    "Buy the book at"
+   ],
+   "B"
+  ],
+  [
+   "NOTICE 3 – MESSAGE FROM ANDY",
+   "“I’m sick so I’m not coming to the theatre...”",
+   "Which word has the closest meaning to “sick”?",
+   [
+    "Busy",
+    "Late",
+    "Ill"
+   ],
+   "C"
+  ],
+  [
+   "NOTICE 3 – MESSAGE FROM ANDY",
+   "“I’m not coming to the theatre with the class tonight.”",
+   "What does “I’m not coming” mean?",
+   [
+    "I won’t be there",
+    "I’ll arrive early",
+    "I’m going there later"
+   ],
+   "A"
+  ],
+  [
+   "NOTICE 3 – MESSAGE FROM ANDY",
+   "“I’ll bring the money for the ticket to school tomorrow.”",
+   "Which phrase has the closest meaning to “bring the money”?",
+   [
+    "Spend the money today",
+    "Ask someone for a ticket",
+    "Take the payment with me"
+   ],
+   "C"
+  ],
+  [
+   "NOTICE 4 – FOR SALE: ROAD BIKE",
+   "“...in good condition but needs new tyres.”",
+   "What does “in good condition” mean?",
+   [
+    "Very expensive",
+    "Working well and not badly damaged",
+    "Completely new"
+   ],
+   "B"
+  ],
+  [
+   "NOTICE 4 – FOR SALE: ROAD BIKE",
+   "“...needs new tyres.”",
+   "Which phrase means the same as “needs new tyres”?",
+   [
+    "The tyres should be replaced",
+    "The tyres are very expensive",
+    "The bike has no wheels"
+   ],
+   "A"
+  ],
+  [
+   "NOTICE 4 – FOR SALE: ROAD BIKE",
+   "“Text Annie ... for more info.”",
+   "What does “for more info” mean?",
+   [
+    "To give Annie some news",
+    "To ask for further details",
+    "To send Annie a photograph"
+   ],
+   "B"
+  ],
+  [
+   "NOTICE 5 – EMAIL FROM PHIL TO LUCY",
+   "“...on Saturday, not on Sunday.”",
+   "Which phrase expresses the same idea?",
+   [
+    "Sunday after Saturday",
+    "Both Saturday and Sunday",
+    "Saturday instead of Sunday"
+   ],
+   "C"
+  ],
+  [
+   "NOTICE 5 – EMAIL FROM PHIL TO LUCY",
+   "“...it will be at mine instead.”",
+   "What does “instead” mean here?",
+   [
+    "At the same place",
+    "At another place, not the first one",
+    "At a later time"
+   ],
+   "B"
+  ],
+  [
+   "NOTICE 6 – RAILWAY STATION SIGN",
+   "“ALL PASSENGERS MUST SHOW THEIR TICKET...”",
+   "Which phrase has the closest meaning to “must”?",
+   [
+    "It is necessary to",
+    "It is possible to",
+    "It is better not to"
+   ],
+   "A"
+  ]
+ ],
+ "tr": [
+  [
+   "BEGINNERS LESSON STARTS AT 3.00 p.m. Please visit the front desk 20 minutes before class to pick up riding equipment.",
+   "For each question, choose the correct answer.",
+   [
+    "Buổi học kéo dài từ ba giờ đến ba giờ hai mươi.",
+    "Bạn cần đến quầy lễ tân để nhận dụng cụ trước.",
+    "Người mới học có thể mua dụng cụ tại quầy lễ tân."
+   ],
+   "B"
+  ],
+  [
+   "Hi Steve, Dad rang. He said he’s already been shopping, but don’t forget to take the book back to the library. Mum",
+   "What should Steve do?",
+   [
+    "Nhớ mang quyển sách trả lại thư viện.",
+    "Đi đến cửa hàng để mua vài món đồ.",
+    "Gọi điện cho bố để hỏi về việc mua sắm."
+   ],
+   "A"
+  ],
+  [
+   "Laura, I’m sick so I’m not coming to the theatre with the class tonight. Tell the teacher I’ll bring the money for the ticket to school tomorrow. Thanks, Andy",
+   "What does Andy want Laura to tell the teacher?",
+   [
+    "Andy sẽ không đến trường vào ngày mai.",
+    "Andy sẽ trả tiền vé tại trường vào ngày mai.",
+    "Andy sẽ đến nhà hát cùng lớp muộn hơn."
+   ],
+   "B"
+  ],
+  [
+   "Five years old, in good condition but needs new tyres. Text Annie 542-6611950 for more info.",
+   "The advert says that",
+   [
+    "Bạn có thể cần thay một vài bộ phận của xe.",
+    "Trẻ em năm tuổi có thể sử dụng chiếc xe này.",
+    "Lốp xe hiện tại vẫn còn trong tình trạng tốt."
+   ],
+   "A"
+  ],
+  [
+   "Hi Lucy, Can we have the class party on Saturday, not on Sunday? Half past seven is fine, but it won’t be at Pat’s house, it will be at mine instead. Phil",
+   "What does Phil want to do?",
+   [
+    "Thay đổi cả thời gian và ngày tổ chức bữa tiệc.",
+    "Tổ chức tiệc ở nơi khác và vào một ngày khác.",
+    "Tổ chức bữa tiệc vào một cuối tuần khác."
+   ],
+   "B"
+  ],
+  [
+   "ALL PASSENGERS MUST SHOW THEIR TICKET TO THE POLICE BEFORE ENTERING THE PLATFORM.",
+   "Where is this sign?",
+   [
+    "Biển báo này được đặt tại một nhà ga xe lửa.",
+    "Biển báo này được đặt tại một sân bay lớn.",
+    "Biển báo này được đặt trên một chiếc xe buýt."
+   ],
+   "A"
+  ]
+ ],
+ "pic": [
+  [
+   "Where has the man left his mobile phone?",
+   [
+    [
+     "Where is the mobile phone in picture A?",
+     [
+      "In a jacket pocket",
+      "On a library counter",
+      "On a taxi seat"
+     ]
+    ],
+    [
+     "Where is the mobile phone in picture B?",
+     [
+      "In a jacket pocket",
+      "On a library counter",
+      "On a taxi seat"
+     ]
+    ],
+    [
+     "Where is the mobile phone in picture C?",
+     [
+      "In a jacket pocket",
+      "On a library counter",
+      "On a taxi seat"
+     ]
+    ]
+   ]
+  ],
+  [
+   "What will the girl eat?",
+   [
+    [
+     "What food is shown in picture A?",
+     [
+      "A fish",
+      "A salad",
+      "A roast chicken"
+     ]
+    ],
+    [
+     "What food is shown in picture B?",
+     [
+      "A fish",
+      "A salad",
+      "A roast chicken"
+     ]
+    ],
+    [
+     "What food is shown in picture C?",
+     [
+      "A fish",
+      "A salad",
+      "A roast chicken"
+     ]
+    ]
+   ]
+  ],
+  [
+   "What is the weather like now?",
+   [
+    [
+     "What is the weather shown in picture A?",
+     [
+      "Rainy",
+      "Snowy",
+      "Windy"
+     ]
+    ],
+    [
+     "What is the weather shown in picture B?",
+     [
+      "Rainy",
+      "Snowy",
+      "Windy"
+     ]
+    ],
+    [
+     "What is the weather shown in picture C?",
+     [
+      "Rainy",
+      "Snowy",
+      "Windy"
+     ]
+    ]
+   ]
+  ],
+  [
+   "What does Kurt borrow?",
+   [
+    [
+     "What object is shown in picture A?",
+     [
+      "An umbrella",
+      "A jacket",
+      "A cap"
+     ]
+    ],
+    [
+     "What object is shown in picture B?",
+     [
+      "An umbrella",
+      "A jacket",
+      "A cap"
+     ]
+    ],
+    [
+     "What object is shown in picture C?",
+     [
+      "An umbrella",
+      "A jacket",
+      "A cap"
+     ]
+    ]
+   ]
+  ],
+  [
+   "What sport are these students talking about?",
+   [
+    [
+     "What activity is shown in picture A?",
+     [
+      "Running",
+      "Weightlifting",
+      "Tennis"
+     ]
+    ],
+    [
+     "What activity is shown in picture B?",
+     [
+      "Running",
+      "Weightlifting",
+      "Tennis"
+     ]
+    ],
+    [
+     "What activity is shown in picture C?",
+     [
+      "Running",
+      "Weightlifting",
+      "Tennis"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "du": [
+  [
+   "Blank (6) – Starting time: What information should you listen for?",
+   [
+    "A place",
+    "A person",
+    "A clock time"
+   ],
+   "C"
+  ],
+  [
+   "Blank (6) – Which example could fit a starting-time gap?",
+   [
+    "9:45",
+    "trainers",
+    "Sunday"
+   ],
+   "A"
+  ],
+  [
+   "Blank (6) – Which answer cannot fit a starting-time gap?",
+   [
+    "11:15",
+    "a meeting point",
+    "8:30"
+   ],
+   "B"
+  ],
+  [
+   "Blank (7) – Clothes you need: What type of information is required?",
+   [
+    "A weekday",
+    "A price",
+    "An item of clothing"
+   ],
+   "C"
+  ],
+  [
+   "Blank (7) – Which word could be a suitable example of clothing?",
+   [
+    "a jacket",
+    "a museum",
+    "lunchtime"
+   ],
+   "A"
+  ],
+  [
+   "Blank (7) – Which answer cannot name something you wear?",
+   [
+    "a cap",
+    "a station",
+    "a pair of shoes"
+   ],
+   "B"
+  ],
+  [
+   "Blank (8) – Day of the younger children’s race: What should you listen for?",
+   [
+    "A type of prize",
+    "A day of the week",
+    "A time"
+   ],
+   "B"
+  ],
+  [
+   "Blank (8) – Which example could fit a day-of-the-week gap?",
+   [
+    "£12",
+    "a helmet",
+    "Saturday"
+   ],
+   "C"
+  ],
+  [
+   "Blank (8) – Which answer cannot tell you the day of an event?",
+   [
+    "a camera",
+    "Monday",
+    "Thursday"
+   ],
+   "A"
+  ],
+  [
+   "Blank (9) – First prize: What kind of information is needed?",
+   [
+    "A person’s age",
+    "A prize or object",
+    "A place to meet"
+   ],
+   "B"
+  ],
+  [
+   "Blank (9) – Which example could be a prize in a race?",
+   [
+    "a medal",
+    "half past ten",
+    "a classroom"
+   ],
+   "A"
+  ],
+  [
+   "Blank (9) – Which answer cannot name an object or prize?",
+   [
+    "a trophy",
+    "a book",
+    "carefully"
+   ],
+   "C"
+  ],
+  [
+   "Blank (10) – Souvenir for all students: What does the gap most likely require?",
+   [
+    "A date",
+    "The name of an item",
+    "A time expression"
+   ],
+   "B"
+  ],
+  [
+   "Blank (10) – Which example could be a souvenir?",
+   [
+    "a key ring",
+    "Wednesday",
+    "10:30"
+   ],
+   "A"
+  ],
+  [
+   "Blank (10) – Which answer cannot name a souvenir item?",
+   [
+    "a postcard",
+    "a badge",
+    "at noon"
+   ],
+   "C"
+  ]
+ ],
+ "dict": {
+  "16": [
+   [
+    [
+     "A",
+     "Oh no, I haven’t got my [[phone]]!"
+    ],
+    [
+     "B",
+     "But you used it just now when we were in the taxi."
+    ],
+    [
+     "A",
+     "I remember. I put it down on the [[seat]] while I was putting my [[jacket]] on."
+    ],
+    [
+     "B",
+     "Look, the taxi’s there in front of the [[library]]. Let’s go back quickly."
+    ]
+   ],
+   [
+    [
+     "A",
+     "What are you going to eat? Did you have the [[chicken]] last time?"
+    ],
+    [
+     "B",
+     "Yes, but it wasn’t very [[nice]]."
+    ],
+    [
+     "A",
+     "Oh right. I’ve already had [[salad]] for lunch today so... I’m going to have [[fish]] now."
+    ],
+    [
+     "B",
+     "That’s a good idea. I’ll have the same as you."
+    ]
+   ],
+   [
+    [
+     "A",
+     "Has it stopped [[raining]] yet?"
+    ],
+    [
+     "B",
+     "Yes, but it’s still really [[windy]]. Mum says it’s probably going to [[continue]] for a few [[hours]]."
+    ],
+    [
+     "A",
+     "Do you think it will snow later?"
+    ],
+    [
+     "B",
+     "I hope so: I really love the snow!"
+    ]
+   ],
+   [
+    [
+     "A",
+     "Why don’t you put your cap on, Kurt? It’s raining again!"
+    ],
+    [
+     "B",
+     "I haven’t got my cap: I [[left]] it at home because it wasn’t raining this [[morning]]."
+    ],
+    [
+     "A",
+     "Don’t worry. I’ll [[lend]] you my [[umbrella]]."
+    ],
+    [
+     "B",
+     "Thanks, Anna."
+    ]
+   ],
+   [
+    [
+     "A",
+     "Aren’t you tired after [[running]] around for an hour?"
+    ],
+    [
+     "B",
+     "If you’re [[fit]], it’s OK. It was difficult to see the ball sometimes, though. It’s so [[fast]]!"
+    ],
+    [
+     "A",
+     "At least you hit the ball!"
+    ],
+    [
+     "B",
+     "Well, my [[racket]] is better than yours. Perhaps you should buy a new one!"
+    ]
+   ]
+  ],
+  "17": [
+   [
+    [
+     "",
+     "Hello everybody. I’m going to give you some information about [[tomorrow’s]] school boat race. All [[racers]] must be at the [[meeting]] point at ten o’clock because the race will [[begin]] at half past ten."
+    ]
+   ],
+   [
+    [
+     "",
+     "All you need to wear is a [[pair]] of [[shorts]]. You shouldn’t wear [[sunglasses]] because you may [[lose]] them during the race."
+    ]
+   ],
+   [
+    [
+     "",
+     "Remember that the race is only for students [[aged]] 10 to 15. The [[swimming]] race for [[younger]] children will take place on [[Friday]]."
+    ]
+   ],
+   [
+    [
+     "",
+     "There are different [[prizes]] for each race. In the school boat race, for those who win the [[first]] prize there is a new [[surfboard]], and those who come second and third will get a book on [[sailing]] each."
+    ]
+   ],
+   [
+    [
+     "",
+     "Don’t be sad if you don’t win, though: everybody who [[takes]] part in the race will get a T-shirt as a [[souvenir]]. If you haven’t [[signed]] up, now just tell me and I will add you to the [[list]]."
+    ]
+   ]
+  ],
+  "18": [
+   [
+    [
+     "Nelly",
+     "Hey Bart: I haven’t seen you for a long time. Where were you last [[month]]?"
+    ],
+    [
+     "Bart",
+     "Hi Nelly, I was on [[holiday]] in Italy with my [[parents]]. My [[uncle]] Jeff lives there so we stayed at his [[house]]. Why are you wearing a school uniform?"
+    ],
+    [
+     "Nelly",
+     "Well, I can’t wear my own clothes any more like at our old school. I [[changed]] school last [[term]] when I moved to a different part of the town. I told you, didn’t I?"
+    ],
+    [
+     "Bart",
+     "Yes, but I didn’t know you have to wear a uniform now. That must be [[awful]]!"
+    ],
+    [
+     "Nelly",
+     "Oh I don’t know. It’s not such a bad thing, in my [[opinion]]."
+    ],
+    [
+     "Bart",
+     "But don’t you want to wear the clothes you choose?"
+    ],
+    [
+     "Nelly",
+     "Yes, but... the good thing is that I don’t have to [[think]] about what I have to wear every morning."
+    ],
+    [
+     "Bart",
+     "Well, maybe... but I wouldn’t like to wear a uniform anyway. I don’t like looking like other [[people]]. I want to be different!"
+    ],
+    [
+     "Nelly",
+     "I don’t [[mind]] wearing a uniform but I [[miss]] wearing my clothes at school sometimes, of course..."
+    ],
+    [
+     "Bart",
+     "I’m sure you do... but this way you don’t need to [[buy]] so many clothes anymore. You’re [[right]], school uniforms aren’t so bad at all!"
+    ]
+   ]
+  ],
+  "19": [
+   [
+    [
+     "A",
+     "This [[match]] is so long!"
+    ],
+    [
+     "B",
+     "I thought you loved [[football]]..."
+    ],
+    [
+     "A",
+     "I do, but my team isn’t playing and my favourite TV [[series]] starts in 10 minutes."
+    ],
+    [
+     "B",
+     "Aren’t you going to watch the [[documentary]] on kangaroos? You said you wanted to see it with your sister."
+    ],
+    [
+     "A",
+     "My sister said she’s going to [[record]] it, so I’ll see it another time."
+    ]
+   ],
+   [
+    [
+     "A",
+     "Hi. How was your drawing class?"
+    ],
+    [
+     "B",
+     "Fantastic - I [[learnt]] so much. The teacher was good, but very [[serious]]!"
+    ],
+    [
+     "A",
+     "So what was the best thing?"
+    ],
+    [
+     "B",
+     "I think, more than anything, I liked [[trying]] [[different]] ways of drawing. I’ve never done that before. I had a lot of fun with the other [[students]], too."
+    ]
+   ],
+   [
+    [
+     "A",
+     "Shall we go to school [[together]] tomorrow?"
+    ],
+    [
+     "B",
+     "I think I’ll go by [[myself]]. I have to get to school [[early]]."
+    ],
+    [
+     "A",
+     "But it’s more fun if you come with me. We can chat on the way there."
+    ],
+    [
+     "B",
+     "But we’re often late because you walk too [[slowly]]... I like [[chatting]], but we can walk home after school!"
+    ]
+   ],
+   [
+    [
+     "A",
+     "How did you spend your [[weekend]]?"
+    ],
+    [
+     "B",
+     "I went to the lake with my [[grandparents]]."
+    ],
+    [
+     "A",
+     "The one near here? But it’s so [[quiet]] and boring!"
+    ],
+    [
+     "B",
+     "That’s why we went to [[another]] lake. It’s not so close so we had to [[drive]] there. But the water was lovely and warm and I had a lot of fun in the water."
+    ]
+   ],
+   [
+    [
+     "A",
+     "What did you think about the film?"
+    ],
+    [
+     "B",
+     "It was great, [[although]] perhaps a bit too long. I really liked the [[actors]]. And they were about the [[same]] age as us! I couldn’t [[believe]] it when you told me their age!"
+    ],
+    [
+     "A",
+     "I know. It was good that we knew the story too."
+    ],
+    [
+     "B",
+     "Yes, that’s right, we [[studied]] it at school last year."
+    ]
+   ]
+  ],
+  "20": [
+   [
+    [
+     "A",
+     "How was your [[birthday]] [[party]], Elizabeth?"
+    ],
+    [
+     "B",
+     "It was [[great]], [[thanks]]."
+    ],
+    [
+     "A",
+     "Did you make a lot of [[food]]?"
+    ],
+    [
+     "B",
+     "Not really. I only made [[strawberries]], but my friends [[brought]] a lot of things to eat. My favourite was Fred’s [[sandwiches]]."
+    ],
+    [
+     "A",
+     "What did Yuki bring? I know she loves making [[cakes]]."
+    ],
+    [
+     "B",
+     "Yes, she does but this time she brought some [[ice cream]] because she had no time to [[cook]]."
+    ],
+    [
+     "A",
+     "Oh no! So, you didn’t get a birthday cake?"
+    ],
+    [
+     "B",
+     "Of course I did! Leela brought a [[cake]]. It was a [[delicious]] strawberry cake."
+    ],
+    [
+     "A",
+     "How about Paul? Did he make his lovely [[omelettes]]?"
+    ],
+    [
+     "B",
+     "Yes, and this time he put [[potatoes]] in them."
+    ],
+    [
+     "A",
+     "And Shane? She always [[cooks]] [[rice]] when there’s a party."
+    ],
+    [
+     "B",
+     "Not this time! In fact, Shane made a [[salad]]! I couldn’t believe it!"
+    ]
+   ]
+  ]
+ }
+}
