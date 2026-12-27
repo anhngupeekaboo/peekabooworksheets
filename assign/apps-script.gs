@@ -950,6 +950,11 @@ function bucCham_(viec, cachNgay) {
   Object.keys(by).forEach(function (i) { var b = by[i]; b.tb = b.m ? b.s / b.m : 0; });
   return by;
 }
+/* món Boo của mỗi bé thu hoạch trong kỳ: { bé: [[loại món 1 đến 10, số món]…] }, 3 loại nhiều nhất. Loại món theo % đúng, giống diem() trong assign/mon-boo.js */
+function bucMon_(viec) {
+  var o = {}; viec.forEach(function (x) { if (x.o === 'v' || x.di == null) return; var d = Math.max(1, Math.min(10, Math.round(x.di * 10))), m = o[x.id] || (o[x.id] = {}); m[d] = (m[d] || 0) + 1; });
+  Object.keys(o).forEach(function (i) { o[i] = Object.keys(o[i]).map(function (d) { return [+d, o[i][d]]; }).sort(function (a, b) { return b[1] - a[1] || b[0] - a[0]; }).slice(0, 3); }); return o;
+}
 function bucAdmin_(d) { var err = auth_(d); return err || (CENTER_ROLES[clean_(d.gv, 60)] === 'admin' && !d.xem ? '' : 'Chỉ tài khoản Tổng xem được phần này.'); }
 function bucSach_(c) { var o = {}; Object.keys(BUC_CO).forEach(function (k) { var n = Math.round(+(c || {})[k]); o[k] = Math.max(BUC_CO[k][0], Math.min(BUC_CO[k][1], n || 0)); }); return o; }
 function bucCd_(d) {
@@ -1029,10 +1034,10 @@ function bucTinh_(now, rieng) {
   var ra = { ok: true, luc: Utilities.formatDate(now, TZ, 'HH:mm dd/MM') };
   Object.keys(ky).forEach(function (k) {
     /* có cách tính riêng thì chỉ gửi tổng điểm (hoặc không gửi số nào), không gửi số từng loại để không lộ cách tính */
-    var by = bucCham_(viec.filter(function (x) { var d = /^tuan/.test(k) ? x.w : x.d; return d >= ky[k][0] && d <= ky[k][1]; }), cachNgay), c = cachNgay(ky[k][1] < nay ? ky[k][1] : nay);
-    var ds = Object.keys(by).filter(function (i) { return by[i].t > 0; }).map(function (i) { var b = by[i]; b.k = ten[i].k; b.l = ten[i].l; return b; })
+    var vk = viec.filter(function (x) { var d = /^tuan/.test(k) ? x.w : x.d; return d >= ky[k][0] && d <= ky[k][1]; }), by = bucCham_(vk, cachNgay), an = bucMon_(vk), c = cachNgay(ky[k][1] < nay ? ky[k][1] : nay);
+    var ds = Object.keys(by).filter(function (i) { return by[i].t > 0; }).map(function (i) { var b = by[i]; b.an = an[i] || []; b.k = ten[i].k; b.l = ten[i].l; return b; })
       .sort(function (a, b) { return b.t - a.t || b.tb - a.tb || b.v - a.v || String(a.k).localeCompare(String(b.k)); });
-    ra[k] = { tu: ky[k][0], den: ky[k][1], n: ds.length, ds: ds.slice(0, BUC_MAX).map(function (b) { return c ? [b.k, b.l, 0, 0, 0, c.hien ? b.t : ''] : [b.k, b.l, b.w, b.v, b.x]; }) };
+    ra[k] = { tu: ky[k][0], den: ky[k][1], n: ds.length, ds: ds.slice(0, BUC_MAX).map(function (b) { return c ? [b.k, b.l, 0, 0, 0, c.hien ? b.t : '', b.an] : [b.k, b.l, b.w, b.v, b.x, b.t, b.an]; }) };
   });
   ra.chat = Object.keys(chat).map(function (k) { return chat[k]; }).sort(function (a, b) { return b.at - a.at; }).slice(0, BUC_CHAT)
     .map(function (x) { return [ten[x.id].k, ten[x.id].l, x.o, x.t, Object.keys(x.e).reduce(function (s, e) { return s + x.e[e]; }, 0), x.at]; });

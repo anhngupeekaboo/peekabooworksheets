@@ -516,7 +516,7 @@
     if (window.SK || LP || isTeacher() || window !== window.top || !(A || hocSinh())) return;
     var con = location.pathname.slice(new URL(BASE + '../', location.href).pathname.length); if (/^(index\.html)?$|^(goc-tu-hoc|cambridge)\//.test(con) || /^\/peekaboocambridge\//.test(location.pathname)) return;
     window.PKBAI = 1;
-    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=3' })); }).catch(function () {});
+    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=4' })); }).catch(function () {});
   }
   function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=3' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
   function remind(score, total, label, parts) {
@@ -1303,7 +1303,7 @@
       khenSan();
       if (!nameOk()) askName(named);
       else fillName();
-      if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=4'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
+      if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=5'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
       watch(); trangXem();
       flush();
       hidePrint();
@@ -1318,7 +1318,7 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=4'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=5'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;
