@@ -8,6 +8,8 @@ import build as B
 
 lv, day = ARGS[0], ARGS[1]
 lp = ARGS[ARGS.index('--lp') + 1] if '--lp' in ARGS else None
+def _tts(*a): raise SystemExit('bài cần tạo audio mới: dùng build.py, hoặc khai báo A / AA')
+B.track = _tts
 SEC = B.parse(lv); folder = f'{lv}-2026-day{day}'; out = os.path.join(B.ROOT, folder)
 blk = next(b for b in json.load(open(os.path.join(B.HERE, 'plan.json'), encoding='utf-8')) if (b['lv'], b['day']) == (lv, day))
 hub = open(os.path.join(out, 'index.html'), encoding='utf-8').read()
@@ -19,7 +21,7 @@ for n, (pid, _) in enumerate(blk['items'], 1):
     k += 1; sec = SEC[(day, k)]
     rub = next((l[2:].strip() for _, l in sec['ls'] if l.startswith('R ')), '')
     if not rub: continue          # chưa chép từ sheet thì không đụng tới
-    x = B.compile_(lv, day, k, sec, SEC, out); assert not x[3], 'bài có audio: dùng build.py'
+    x = B.compile_(lv, day, k, sec, SEC, out)
     h, tag, boo = B.pr_page(lv, day, n, N, sec['title'], *x); r = B.e(rub, quote=False)
     if x[0].get('split'): h = h.replace('</h2>', f'</h2><div class="rub"><p>{r}</p></div>', 1)
     else: h = re.sub(r'(<div class="rub"><p>).*?(</p>)', lambda m: m[1] + r + m[2], h, count=1)
