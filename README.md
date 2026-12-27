@@ -28,7 +28,7 @@ Giáo viên chỉ mở được cấp độ đang dạy, trang danh sách chỉ 
 
 ## Game trên lớp (`giaovien/game.js`)
 
-Tab 🎮 Game ở trang Teacher: vòng quay gọi tên và magic box. Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
+Tab 🎮 Game ở trang Teacher: vòng quay gọi tên, magic box và chia đội (đoàn tàu Boo). Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
 
 ## Cài web như app (`pwa/`)
 
