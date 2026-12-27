@@ -115,15 +115,17 @@ const engine=c=>{const d=h('div',{class:'hen',style:'--e:'+c[0]+';--f:'+c[1]});
  +'<g fill="none" stroke="#2b2f4a" stroke-width="6"><circle cx="177" cy="142" r="23"/><path d="M155 142h44M177 142v22"/></g><circle cx="177" cy="142" r="6" fill="#ffd20a"/>'
  +'<rect x="106" y="14" width="144" height="16" rx="8" fill="var(--f)"/><rect x="18" y="166" width="224" height="14" rx="5" fill="#2b2f4a"/>'
  +[[58,18],[104,18],[186,26]].map(([x,r])=>'<g class="hwt"><circle cx="'+x+'" cy="'+(208-r)+'" r="'+(r-2)+'" fill="#3b3f58" stroke="#aab0cf" stroke-width="5"/><path d="M'+(x-r+5)+' '+(208-r)+'h'+(2*r-10)+'M'+x+' '+(213-2*r)+'v'+(2*r-10)+'" stroke="#aab0cf" stroke-width="3"/><circle cx="'+x+'" cy="'+(208-r)+'" r="5" fill="#ffd20a"/></g>').join('')+'</svg>';return d};
+/* data-gr: số gr nhiều nhất Boo ăn được ở ô đó, mỗi bài 10gr (assign/mon-boo.js vẽ món ăn theo số này). Part viết đoạn văn không tự chấm nên không có đồ ăn */
+const VIET={flyers:['rw7'],ket:['w6','w7'],pet:['w1','w2']};const viet=t=>(VIET[lv()]||[]).includes(t.id);
 VIEW.train=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];const CO=[['#e8405f','#a81f42'],['#2f8fe0','#1c5f9e'],['#35a75a','#1f7039']];
  groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'htr r'+g},h('h3',{},SK[s]+' '+s+' Express'));
   const row=h('div',{class:'htl',tabindex:'0','aria-label':s+' parts'},engine(CO[g%3]),
    ...ps.map(t=>{const d=o.done(t),n=total(t),i=k++;
-    return h('a',{class:'hwa c'+i%6+(t===next?' me':''),href:'#/t/'+t.id},t===next?h('span',{class:'hnx'},'Next stop'):'',h('span',{class:'hbx'},h('strong',{},short(t)),h('span',{class:'hvi'},h('i',{},meta(t)[0])),h('em',{},meta(t)[1]),h('span',{class:'hcg2'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n)),h('span',{class:'hwh2'},h('i'),h('i')))}));
+    return h('a',{class:'hwa c'+i%6+(t===next?' me':''),href:'#/t/'+t.id,...(viet(t)?{}:{'data-gr':total(t)*10})},t===next?h('span',{class:'hnx'},'Next stop'):'',h('span',{class:'hbx'},h('strong',{},short(t)),h('span',{class:'hvi'},h('i',{},meta(t)[0])),h('em',{},meta(t)[1]),h('span',{class:'hcg2'},h('u',{style:'width:'+pct(d,n)+'%'})),h('small',{},d+'/'+n)),h('span',{class:'hwh2'},h('i'),h('i')))}));
   w.append(row);root.append(w);
   /* on a small screen bring the next wagon into view */
   requestAnimationFrame(()=>{const m=row.querySelector('.me');if(m&&m.offsetLeft+m.offsetWidth>row.clientWidth)row.scrollLeft=m.offsetLeft-(row.clientWidth-m.offsetWidth)/2})});
- if(fulls.length){const w=h('section',{class:'htr r9'},h('h3',{},'🎫 Full test tickets'));w.append(h('div',{class:'htk'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title},h('small',{},'TEST'),h('b',{},num(t))))));root.append(w)}};
+ if(fulls.length){const w=h('section',{class:'htr r9'},h('h3',{},'🎫 Full test tickets'));w.append(h('div',{class:'htk'},...fulls.map(t=>h('a',{class:o.done(t)?'ok':'',href:'#/t/'+t.id,title:t.title,'data-gr':parts.filter(x=>!viet(x)).length*10},h('small',{},'TEST'),h('b',{},num(t))))));root.append(w)}};
 
 /* K – ocean: bubbles that fill with water, deeper and deeper */
 VIEW.ocean=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];const FI=['🐠','🐙','🐢','🐬','🦀','🐡'];
@@ -174,7 +176,7 @@ const say=x=>'PRACTICE '+x.n+(x.d?', done '+x.d.first+'/'+x.d.n:'');
 /* 1 – railway line with stations */
 LIST.track=(box,items,next)=>{const m=matchMedia('(min-width:760px)');const w=h('div',{class:'ltr'});box.append(w);
  const draw=()=>{const per=m.matches?8:4;w.replaceChildren(...chunk(items,per).map((r,i,all)=>h('div',{class:'ltw'+(i%2?' rev':'')+(i<all.length-1?' more':''),style:'--n:'+per},
-  ...r.map(x=>h('a',{class:'lst'+(x.d?' ok':'')+(x===next?' me':''),href:x.href,'aria-label':say(x)},x===next?img('cheer'):'',h('b',{},String(x.n)),pstars(x))))))};
+  ...r.map(x=>h('a',{class:'lst'+(x.d?' ok':'')+(x===next?' me':''),href:x.href,'aria-label':say(x),...(x.w?{}:{'data-gr':10})},x===next?img('cheer'):'',h('b',{},String(x.n)),pstars(x))))))};
  draw();m.addEventListener('change',draw)};
 
 /* 2 – train tickets, punched when done */
@@ -190,7 +192,7 @@ LIST.coach=(box,items,next)=>{const CO=[['#e8405f','#a81f42'],['#2f8fe0','#1c5f9
 
 EX.listStyle=EX.listStyle||'track';
 const lpick=()=>{const q=new URLSearchParams(location.search).get('list');return LIST[q]?q:EX.listStyle};
-if(lpick())EX.listView=(c,o)=>{const t=o.test,items=o.parts.map((x,i)=>({n:+((x.name||'').match(/\d+/)||[i+1])[0],href:'#/t/'+t.id+'/p/'+x.code,d:o.prog[x.code]}));
+if(lpick())EX.listView=(c,o)=>{const t=o.test,items=o.parts.map((x,i)=>({n:+((x.name||'').match(/\d+/)||[i+1])[0],href:'#/t/'+t.id+'/p/'+x.code,d:o.prog[x.code],w:x.type==='write'}));
  const next=items.find(x=>!x.d)||items[0],k=items.filter(x=>x.d).length;c.classList.add('lpg');
  c.append(h('div',{class:'lhd'},img(face(t)),h('div',{},h('h2',{},t.title),h('p',{class:'sub'},t.note||''),h('div',{class:'lpr'},h('span',{},h('u',{style:'width:'+pct(k,items.length)+'%'})),h('b',{},k+'/'+items.length))),h('a',{class:'lgo',href:next.href},(k?'Go on: ':'Start: ')+next.n+' ▶')));
  LIST[lpick()](c,items,next);return true};
