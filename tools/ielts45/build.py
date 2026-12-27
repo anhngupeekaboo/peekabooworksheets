@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
-import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu
+import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu, haicach
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +25,7 @@ for d in DAYS:   # bài nghe luyện thêm: bài cuối của phần về nhà
 ontu.add(DAYS)   # thẻ ôn từ sau 1 tuần và 1 tháng
 phatam.add(DAYS)   # phát âm 5 phút ở buổi đầu mỗi Unit
 nguphap.add(DAYS)   # ngữ pháp thêm (Day 20, 30, 56, 66) và nhắc lại 5 phút (Day 40, 45, 56)
+haicach.add(DAYS)   # từ Day 49: bước «Say it two other ways» ở bài Writing về nhà
 hotu.add(DAYS)   # họ từ và collocation: 10 câu ở bài về nhà, trang Use of English ở buổi ôn cuối Unit
 bank.add(DAYS)   # đánh số công thức Writing tới Unit 12 và chèn trang Formula bank vào các buổi ôn
 
@@ -163,6 +164,11 @@ def block(b, i, ctx):
         x = f'<div class="exs" id="{i}x" hidden>' + ''.join(f'<p><b>{j}. {e(a)}</b>: {t2}</p>' for j, (a, t2) in enumerate(zip(A, b['ex']), 1)) + '</div>'
         return (card(tag, title, rub('🔤 Change the word in CAPITALS so that it fits the gap. Write ONE word. Spelling counts! Gap 0 is an example.')
                      + f'<div class="psg wf" id="{i}"><h3>{e(b["name"])}</h3>{t}</div><div id="{i}f"></div>{x}'), f'I45.gaps("{i}",' + shows(i + 'x') + '}});\n')
+    if k == 'ways':      # viết lại câu công thức theo hai cách khác (kiểu Key word transformation): mỗi câu mẫu hai câu mới, từ khóa in hoa
+        Q = [{'g': f'<span class="src">{e(o)}</span>' + PC.gap_html(e(t)) + f' <b class="kw">{key}</b>', 'ex': x} for o, *two in b['rows'] for key, t, x in two]
+        assert 10 <= len(Q) <= 20, title
+        return card(tag, title, rub('🔁 Read the grey sentence. Complete the new sentence so that it means the same. Use the word in CAPITALS and do not change it. Write 1–5 words.')
+                    + f'<div class="qs wy" id="{i}"></div><div id="{i}f"></div>'), f'I45.set("{i}",{J(Q)});\n'
     if k == 'chart': return card('', '', chart(b['chart'])), ''
     if k == 'text': return card('', '', b['html']), ''
     if k == 'write':     # đề đứng yên một bên, phần viết một bên; nộp bài sang trang của cô
@@ -320,7 +326,7 @@ def page(d, part, n, x, items, body, js, sub):
     nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=9">
+<link rel="stylesheet" href="../assets/i45.css?v=10">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
@@ -362,7 +368,7 @@ def hub(d, part, items, subs):
     base = folder(d, 'cls'); sw = f'<nav class="dsw" aria-label="Day {dn}"><a href="../{base}/"{"" if home else " aria-current=page"}>In class</a><a href="../{base}-ve-nha/"{" aria-current=page" if home else ""}>Homework</a></nav>'
     assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
     return HEAD.format(t=f'IELTS 4.0–5.5 · Day {dn}{" · Homework" if home else ""} · {e(d["title"])}', a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
-<link rel="stylesheet" href="assets/i45.css?v=9">
+<link rel="stylesheet" href="assets/i45.css?v=10">
 </head>
 <body class="ws day">
 <header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>

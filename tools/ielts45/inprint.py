@@ -78,6 +78,13 @@ def block(b, K):
             n[0] += 1; key.append((n[0], m[3].split('|')[0])); return f'<b class="n">{n[0]}</b>{line(24)} <b>{e(m[2])}</b>'
         x = re.sub(r'\[\[(=?)([A-Z]+)>(.+?)\]\]', g, b['text']); K.append((t, key))
         return H(t) + note('Change the word in CAPITALS so that it fits the gap. Write ONE word. Gap 0 is an example.') + H(b['name']) + paras(x).replace('class="b ps"', 'class="b ps cz"')
+    if k == 'ways':
+        key = []; out = []; n = 0
+        for o, *two in b['rows']:
+            for kw, tx, _ in two:
+                n += 1; a = re.search(r'\[\[(.+?)\]\]', tx)[1].split('|')[0]; key.append((n, a))
+                out.append(B(f'<b class="n">{n}</b> <i>{e(o)}</i><br>' + re.sub(r'\[\[.+?\]\]', lambda m: line(max(22, len(a) * 2.4)), e(tx)) + f' <b>{kw}</b>', 'q'))
+        K.append((t, key)); return H(t) + note('Complete the new sentence so that it means the same as the sentence in italics. Use the word in CAPITALS and do not change it. Write 1–5 words.') + ''.join(out)
     if k == 'chart': return B(chart(b['chart']), 'w')
     if k == 'text': return B(b['html'], 'w')
     if k == 'write':
