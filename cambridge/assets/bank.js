@@ -634,9 +634,14 @@ async function ltCheck(text){
  finally{clearTimeout(tm)}}
 async function ptView(app){
  const lv=OPT.level,SK='pt-hs';document.body.classList.add('ptm');
- let hs=null;try{hs=JSON.parse(sessionStorage.getItem(SK))}catch(e){}
+ let hs=null,phan='LRW';try{hs=JSON.parse(sessionStorage.getItem(SK))}catch(e){}
+ /* link giao riêng cho một bé (g = mã): máy chủ trả tên bé và các phần cần làm */
+ if(OPT.g){try{const j=await(await fetch(OPT.ep||PT_EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'pt_mo',id:OPT.g})})).json();
+  if(j.ok&&j.nop){app.append(h('section',{class:'card hero'},h('h2',{},'Bài này đã nộp rồi'),h('p',{class:'sub'},'Cô đã nhận được bài của '+j.ten+'.')));return}
+  if(j.ok){hs={name:j.ten,age:j.tuoi,phone:''};phan=j.phan||phan}else OPT.g=''}catch(e){OPT.g=''}}
+ const ptSec=p=>p.code[0]==='L'?'L':(PT_W[lv]||[]).indexOf(p.code)>=0?'W':'R',TEN={L:'Listening',R:'Reading',W:'Writing'};
  const top=h('section',{class:'card hero'},h('h2',{},h('img',{src:BOO+'trophy.png',class:'mh',alt:''}),'Placement Test · '+T.title.replace(/·\s*Mock Test\s*\d+/,'· Đề '+OPT.no)),
-  h('p',{class:'sub'},'Làm lần lượt Listening rồi Reading & Writing. Làm xong bấm Nộp bài ở cuối trang. Bài chỉ nộp được một lần.'));
+  h('p',{class:'sub'},'Làm lần lượt '+[...phan].map(x=>TEN[x]).join(', ')+'. Làm xong bấm Nộp bài ở cuối trang. Bài chỉ nộp được một lần.'));
  app.append(top);
  const dl=h('button',{type:'button',class:'dlb'},'🖨 In đề (PDF)');
  dl.onclick=async()=>{dl.disabled=true;try{const u=await url(T.files.exam);const a=h('a',{href:u,download:'Placement-'+lv+'-de-'+OPT.no+'.pdf'});document.body.append(a);a.click();a.remove()}catch(e){PK.toast('Không tải được file')}dl.disabled=false};
@@ -651,7 +656,7 @@ async function ptView(app){
  }
  top.append(h('p',{class:'pths'},'👤 '+hs.name+(hs.age?' · '+hs.age+' tuổi':'')));
  const mount=h('div',{});app.append(mount);
- const ctxs=[];for(const p of T.parts){const c=await partCard(p,'pt',mount);c.card.querySelectorAll('.model,.wr .btn.ghost').forEach(x=>x.remove());ctxs.push(c)}
+ const ctxs=[];for(const p of T.parts.filter(p=>phan.includes(ptSec(p)))){const c=await partCard(p,'pt',mount);c.card.querySelectorAll('.model,.wr .btn.ghost').forEach(x=>x.remove());ctxs.push(c)}
  const all=[];ctxs.forEach(c=>c.items.forEach(it=>{it.ctx=c;all.push(it)}));
  const end=h('section',{class:'card endc'},h('h2',{},'🏁 Nộp bài'));app.append(end);
  const sb=h('button',{type:'button',class:'btn'},'✔ Nộp bài');const st=h('p',{class:'pts'});end.append(sb,st);
@@ -659,7 +664,7 @@ async function ptView(app){
   const blank=all.filter(i=>!i.answered()).length;
   if(!confirm((blank?blank+' câu chưa làm. ':'')+'Nộp bài? Nộp rồi thì không sửa được nữa.'))return;
   sb.disabled=true;st.textContent='Đang chấm bài…';
-  const W=PT_W[lv]||[],sec=c=>c.p.code[0]==='L'?'L':W.indexOf(c.p.code)>=0?'W':'R';
+  const sec=c=>ptSec(c.p);
   const parts=[],wrong=[],cats={},S={L:[0,0],R:[0,0],W:[0,0]};
   ctxs.forEach(c=>{const s=sec(c);let ok=0;
    c.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.lock(true);if(it.ok){ok++;return}
@@ -681,7 +686,7 @@ async function ptView(app){
   const wp=[];if(S.W[1])wp.push(pct(S.W));wr.forEach(w=>{if(w.pct!=null)wp.push(w.pct)});
   const R={L:pct(S.L),R:pct(S.R),W:wp.length?Math.round(wp.reduce((x,y)=>x+y,0)/wp.length):null};
   const sk=[R.L,R.R,R.W].filter(x=>x!=null),tot=sk.length?Math.round(sk.reduce((x,y)=>x+y,0)/sk.length):0;
-  const rep={type:'pt_gui',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:hs.name,age:hs.age,phone:hs.phone,level:lv,de:OPT.no,test:OPT.test,
+  const rep={type:'pt_gui',id:OPT.g||Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:hs.name,age:hs.age,phone:hs.phone,level:lv,de:OPT.no,test:OPT.test,
    S,pct:R,tot,parts,wrong,cats,wr,url:location.origin+location.pathname};
   /* kết quả cho học sinh */
   const row=(n,a,p)=>'<tr><td>'+n+'</td><td><b>'+a+'</b></td><td>'+(p==null?'–':p+'%')+'</td></tr>';

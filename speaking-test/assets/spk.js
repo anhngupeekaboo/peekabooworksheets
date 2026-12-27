@@ -143,6 +143,7 @@
   SPK = window.SPK = {};
   SPK.run = function (L) {
     var bm = /[?&]book=(script|pics)/.exec(location.search);
+    if (!bm) return SPK.cau(L, { form: L.form && FORMS[L.form], script: scriptHtml, widget: function (w) { return WIDGETS[w]().html(); } });   /* chấm từng câu: assets/cau.js; phần dưới chỉ còn dùng cho bản in sách */
     if (bm) document.documentElement.classList.add('book', 'book-' + bm[1]);
     var KEY = 'peekaboo-spk-' + L.id, F = L.form && FORMS[L.form];
     var st;
