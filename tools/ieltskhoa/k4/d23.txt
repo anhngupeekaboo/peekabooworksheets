@@ -1,0 +1,311 @@
+# 23 | Review of Units 15 and 16 | plan | Complete 5–6.5 SB page 47 (Vocabulary and grammar review, Unit 4)
+nomatch 1
+mins 6 4 20 7 33 20
+path “To what extent” essays · tables and mixed charts | A reading with old question types · Formula bank · joining short sentences · from Part 2 to Part 3 | Mock test 8: Listening, Task 2 and Speaking in class
+book Complete 5–6.5 SB page 47 · Read your corrected essay (Day 17) and report (Day 22) again
+app Speaking app: Part 2 and Part 3, a person who is good with technology
+@flash words that get lost
+old notification, tempting, editor, eyewitness, broadcast, concept, colleague, patent, instantly, ignore, celebrity, rumour, purchase, interact, estimate, simulation
+@use come up with | to think of an idea or a plan | She came up with a name for the band: The Wet Socks. | nghĩ ra
+Who came ___ with this strange idea? :: up|out|on|over :: Phrasal verb <b>come up with</b>: nghĩ ra.
+The company holds a patent ___ this lamp. :: on|with|in|to :: <b>a patent on</b>.
+Don’t ___ rumours about people whom you don’t know. :: spread|walk|make of|tell to :: <b>spread a rumour</b>.
+The final was broadcast ___ all over the world. :: live|life|alive|living :: <b>broadcast live</b>.
+I couldn’t resist the ___ and ate the whole cake. :: temptation|tempting|tempt|tempted :: Sau the cần danh từ: đuôi <b>-ation</b>.
+There was a big ___ after the match. :: celebration|celebrity|celebrate|celebrated :: Sau a big cần danh từ: buổi ăn mừng.
+Two people ___ the accident from their balcony. :: witnessed|eyewitness|witness|witnessing :: Chỗ trống cần động từ ở quá khứ.
+She has an ___ camera. The photo comes out at once. :: instant|instantly|instants|instance :: Trước danh từ camera cần tính từ.
+There is very little [[interaction]] between the two groups. (INTERACT) :: Sau little cần danh từ: thêm <b>-ion</b>.
+We will [[notify]] you as soon as your parcel arrives. (NOTIFICATION) :: Sau will cần động từ nguyên mẫu.
+@read Reading | Reading – The film star who thought in numbers | Matching features, Yes / No / Not Given, Short answer · 12 questions | By day, she was the most beautiful woman in Hollywood. By night, she invented things. Nobody believed her.
+qtitle Questions 1–4
+ptitle The film star who thought in numbers
+rub Match each statement with the correct person, A–C. You may use a letter more than once.
+post Why do you think nobody took her idea seriously? Would it be different today?
+pre In Matching features, first ___. :: find and mark all the names in the text|read the last line|count the paragraphs :: Đánh dấu tên người trước.
+pre A “torpedo” is ___. :: a weapon that travels under water|a kind of boat trip|a musical instrument :: Ngư lôi.
+pre “She was ahead of her time” means ___. :: her idea came too early for others|she was late|she had no watch :: Đi trước thời đại.
+---
+N A. &nbsp;Hedy Lamarr &nbsp; B. &nbsp;George Antheil &nbsp; C. &nbsp;Louis B. Mayer
+M This person had written music for many machines at once. :: B :: Antheil từng viết nhạc cho <b>nhiều đàn piano tự động</b>.
+M This person changed somebody’s name. :: C :: Mayer đặt cho bà <b>tên mới</b>.
+M This person had heard technical talks at dinner. :: A :: Bà ngồi nghe <b>khách của chồng cũ</b> nói về vũ khí.
+M This person knew how two machines could be kept in step. :: B :: Antheil biết cách làm hai máy <b>chạy cùng nhịp</b>.
+H Questions 5–9
+P Do the statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.
+Y Lamarr’s work as an actress was a challenge for her mind. :: NO :: Đóng phim thì <b>buồn chán</b>: chỉ cần đứng yên và nhìn ngốc nghếch.
+Y The Navy’s reaction was partly a result of who the inventors were. :: YES :: Một ngôi sao và một nhạc sĩ: <b>không ai tin</b>.
+Y Antheil should have received more money for his music. :: NOT GIVEN :: Bài không nói.
+Y Lamarr alone invented wireless Internet. :: NO :: Nói vậy là <b>phóng đại</b>.
+Y The prize that she received came too late. :: YES :: Ở tuổi 82: “<b>It’s about time</b>”, tác giả đồng ý.
+H Questions 10–12
+P Answer the questions. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.
+P What did Lamarr take apart when she was five? [[a music box|music box]] :: Năm tuổi bà tháo <b>music box</b>.
+P How many channels did the invention use? [[88|eighty-eight]] :: <b>88</b>, bằng số phím đàn piano.
+P What did the Navy tell her to sell? [[war bonds|bonds]] :: Họ bảo bà đi bán <b>war bonds</b>.
+---
+Hedwig Kiesler was born in Vienna in 1914. {{10 When she was five, she took a music box apart, looked at every little wheel, and put it together again.}} On long walks, her father explained to her how a tram works and where the light in a street lamp comes from. It was a good start for an engineer. But she was also extraordinarily beautiful, and in those days, people rarely looked any further.
+At nineteen, she married a rich man who sold weapons. {{3 At their dinner table, generals and scientists talked for hours about torpedoes and radio signals. Nobody spoke to the young wife, so she listened.}} The marriage was a prison. In 1937, she escaped to London, where she met the film boss Louis B. Mayer. {{2 He gave her a contract and a new name, Hedy Lamarr}}, and a year later, all of America was in love with her face.
+{{5 The work bored her. “Any girl can look glamorous,” she is said to have remarked. “All you have to do is stand still and look stupid.”}} So she did not go to many parties. She had a table in her house, full of tools, and in the evenings, she tried to come up with something useful.
+In 1940, the war at sea was going badly. Torpedoes could be guided by radio, but the enemy only had to find the right channel and make a noise on it, and the weapon lost its way. Lamarr had an idea. What if the signal jumped from one channel to the next, many times a minute? Nobody could follow it, unless he knew the pattern. The difficulty was that the ship and the torpedo had to jump at exactly the same moment.
+{{1 Here, a neighbour could help. George Antheil was a composer, and he had once written a piece of music for a large number of automatic pianos that had to play together.}} {{4 He knew better than anyone else how to keep two machines in step, with rolls of paper that had holes in them.}} {{11 The two of them designed a system with 88 channels, exactly the number of keys on a piano}}, and in 1942, they received a patent.
+Then they gave it to the Navy for nothing. {{6 The Navy didn’t want it. A film star and a man who wrote music for machines: who could take that seriously?}} {{12 If she wanted to help, they told her, she should sell war bonds. She did. People paid a lot for a kiss.}} The patent disappeared into a drawer.
+Engineers picked up the concept again in the late 1950s, and it was used on ships some years later, when the patent had run out. {{8 It would be an exaggeration to say that Hedy Lamarr invented wireless Internet, as some websites claim. Many people came up with similar ideas.}} But signals that jump from channel to channel are used today in millions of headphones and phones, and she was one of the first to describe how it could be done.
+{{9 In 1997, somebody finally remembered her. She was 82, she lived alone, and she hardly ever left her house. When they called to tell her about the prize, she said, “It’s about time.” It was.}}
+@bank All the Writing formulas of this course live here. Choose one, say your own sentence, then tap to check.
+You agree 80% with the statement. :: I largely agree with this view|I am agree|Overall, the figure :: Unit 15: mức độ đồng ý.
+You want to present the statement in new words. :: It is often claimed that …|X accounted for|Turning to the pie chart :: Unit 15: mở bài.
+Formula: Every click leads to the next, [[which]] means that nobody stops. :: Unit 15: giải thích bằng which means that.
+You want to go back to the question at the end of a paragraph. :: This clearly shows that …|Looking first at …|with regard to :: Unit 15: câu chốt.
+You want to give the other side one good point. :: Admittedly, …|In conclusion, …|by far :: Unit 15: thừa nhận.
+Formula: The risks [[outweigh]] the benefits. (are greater than) :: Unit 15: outweigh.
+You want to describe the highest figure in a table. :: by far the most popular|a sharp rise|between 2005 and 2015 :: Unit 16: so sánh nhất.
+Formula: The older people are, [[the]] less they play. :: Unit 16: the …, the ….
+You want to put a number at the end of a sentence. :: …, at 16 hours a week|…, 16 hours at|…, of 16 hours it :: Unit 16: at + số.
+You want to go from the first chart to the second one. :: Turning to the pie chart, …|To sum up, …|Admittedly, … :: Unit 16: câu nối.
+You want to describe a slice of a pie chart. :: X accounted for 46% of …|X rose to 46%|X has 46% people :: Unit 16: account for.
+Formula: Series came first, [[followed]] by films. (follow) :: Unit 16: followed by.
+@page tick | Writing Task 1 + 2 | Writing – From short sentences to strong ones | Join two short sentences · repair weak sentences | “I have a dog. It is old. It is brown.” That’s a children’s book. You are writing for a band 6!
++ text
+<h3>Three glues for your sentences</h3><ul class="cues"><li><b>who / which / where:</b> Lamarr, <b>who</b> was a film star, had an excellent idea.</li><li><b>although / while / because / so that:</b> <b>Although</b> the idea was good, nobody used it.</li><li><b>-ing:</b> <b>Working</b> at night, she built a model.</li></ul>
++ drill
+* Join with who, which, where, whose | person + who · thing + which / that · place + where · whole idea + , which … | Libraries offer free Internet, **which** is important for poor families. | No second subject: “Libraries, which <s>they</s> are free, …”
+Teenagers [[who|that]] sleep less get worse marks. :: Người: who / that.
+The news site, ___ has two million readers, made a mistake. :: which|who|where :: Vật, có dấu phẩy: which.
+The villages, ___ only 12% had a connection, changed most. :: where|which|who :: Nơi chốn: where.
+He posts a photo every hour, [[which]] annoys his friends. (whole idea) :: which thay cho cả câu.
+Lamarr, [[whose]] first name was Hedwig, was born in Vienna. (her first name) :: whose: sở hữu.
+Find the mistake: “The app that it is free is useful.” :: it|app|useful :: Thừa it.
+Join: “This is a trend. It started in Korea.” :: This is a trend that started in Korea.|This is a trend, it started in Korea.|This is a trend started it in Korea. :: Mệnh đề quan hệ.
+Which one has a correct comma? :: My father, who is 60, plays online chess.|My father who, is 60 plays online chess.|My father who is 60 plays, online chess. :: Hai dấu phẩy quanh phần thêm.
+Newspapers are read by people ___ have time in the morning. :: who|which|whose :: Người: who.
+~The people who live there have no connection. :: who + động từ số nhiều.
+* Join with although, while, because, so that | Although A, B. · While A …, B … · so that + S + can | **Although** paper is slow, it is reliable. | One glue is enough: not “Although …, but …”
+[[Although|Though]] paper is slow, many people love it. (A…) :: Đối lập.
+Paper is slow, ___ websites are fast. :: whereas|because|so that :: So sánh đối lập.
+She writes everything down ___ she can remember it. :: so that|although|whereas :: Mục đích.
+[[Since|As|Because]] nobody checked the facts, the lie spread. (because: S…) :: Lý do.
+Find the mistake: “Although it was cheap, but nobody bought it.” :: but|cheap|nobody :: Bỏ but.
+Unless you check the source, you ___ make mistakes. :: will|would|did :: Unless + hiện tại, will.
+Despite ___ expensive, the phone sold well. :: being|it is|was :: Despite + V-ing.
+Which one means “in order to avoid mistakes”? :: so that they don’t make mistakes|although they make mistakes|because of mistakes :: Mục đích.
+Even though he is 90, he [[uses]] three apps. (use) :: Hiện tại, số ít.
+~She checks the source so that nobody can complain. :: so that + S + can.
+* Say two things with one verb form | V-ing …, S + V · before / after / without + V-ing · to + V | **Before sharing** a story, you should check the source. | The person who does the -ing must be the subject of the sentence
+Before [[sharing]] (share) a story, check the source. :: before + V-ing.
+He left without ___ goodbye. :: saying|to say|say :: without + V-ing.
+By ___ your phone off, you can save an hour a day. :: switching|switch|to switch :: by + V-ing: bằng cách.
+___ in 1914, she grew up in Vienna. :: Born|Bearing|Was born :: Born in: rút gọn bị động.
+Which one is wrong? :: Walking home, the rain started.|Walking home, I got wet.|While I was walking home, the rain started. :: Mưa không đi bộ về nhà: sai chủ ngữ.
+Instead [[of]] reading the news, he reads comments. :: instead of + V-ing.
+After ___ a peak, the figure fell. :: reaching|reached|reach :: After + V-ing.
+Parents can help by [[setting]] (set) clear rules. :: by + V-ing.
+Find the mistake: “In addition to be expensive, it is slow.” :: be|expensive|slow :: In addition to + V-ing: being.
+~Without checking the source, nobody can be sure. :: Without + V-ing.
+* MIX
+Join: “Series are long. They are popular.” :: Although series are long, they are popular.|Although series are long, but they are popular.|Series are long they are popular. :: Một từ nối là đủ.
+How many linked ideas are good in one sentence? :: two, sometimes three|six|as many as possible :: Đừng nối quá dài.
+Online shops, [[which]] are open all night, are practical. :: Vật: which.
+Which paragraph sounds best? :: one with short AND long sentences|one with only short sentences|one with one very long sentence :: Đa dạng độ dài.
+“This is the reason ___ I disagree.” :: why|which|because :: the reason why.
+Repair: “People reads less.” People [[read]] less. :: people số nhiều.
+Repair: “It is more cheaper.” It is [[cheaper]]. :: Bỏ more.
+Repair: “I am agree.” I [[agree]]. :: agree là động từ.
+“He is a man. His job is testing beds.” → “He is a man ___ job is testing beds.” :: whose|who|which :: whose: sở hữu.
+Repair: “In the other hand, …” ___ the other hand, … :: On|At|By :: On the other hand.
+~The library is a place where everyone can read. :: place where.
+~Although she was famous, she felt lonely. :: Although + mệnh đề.
++ write Step 3 | Make a band 5 paragraph stronger | 80
+<p>Rewrite this paragraph. Keep the ideas, but join the short sentences and change the simple words.</p><p><i>“I am agree phones are bad. Children have phones. They look at it all day. They don’t sleep. They are tired in school. My brother has phone. He is 12. He play games in night. His marks are bad.”</i></p>
+STEP Reason and explanation | **The main reason why I agree is that** … · …**, which means that** … | 40
+STEP Example and link | **For example, my brother, who** … · **This shows that** … | 40
+CHECK Three joined sentences | No “bad”, no “things” | Articles and verbs | A last sentence that goes back to the point
+MODEL
+The main reason why I agree is that phones steal children’s sleep. Many pupils look at a screen until late at night, which means that they are too tired to concentrate at school.
+For example, my brother, who is twelve, used to play games after midnight. Although he is a bright boy, his marks became worse every month. After losing his phone on a school trip, he slept two hours longer, and his results improved considerably. This shows that a phone in the bedroom does children more harm than good.
+@page speak | Speaking | Speaking – From Part 2 to Part 3 | One card, and then three bigger questions | Part 2 is about one person. Part 3 is about everybody. Change your camera from zoom to wide!
++ cue Describe a person who is very good with technology
+P who the person is :: The person I’d like to talk about is| my neighbour Ida, who is 78. // I immediately think of| my little cousin.
+P what this person can do :: She can| repair almost anything with a screen. // He’s come up with| his own app for lost socks.
+P how this person learned it :: She taught herself| after her husband died. // He picked it up| from videos and from breaking things.
+L explain how you feel about this person
+A I really look up to her, because| she isn’t afraid of making mistakes.
+I She’s| living proof that age is not important. // What makes her special is| her patience.
+M I’m impressed by| people who explain things without laughing at you. // Whenever I have a problem,| I ring her bell.
+E For instance,| last week she saved all my photos while drinking tea. // If everybody had a neighbour like her,| shops would sell fewer computers.
+S **The person I’d like to talk about is** my neighbour Ida, who is 78. If you met her on the stairs, you’d see a small lady with a shopping bag. You wouldn’t guess that the bag is full of cables.
+**She taught herself** after her husband died. Her children had given her a tablet, and she had a choice: throw it out of the window or understand it. She took it apart. Now she can repair almost anything with a screen, and half of the street brings her their phones. She takes no money, only biscuits.
+**I really look up to her, because** she isn’t afraid of making mistakes. **What makes her special is** her patience. **For instance,** last week I thought that I had lost all my photos. She saved every one of them while drinking tea, and she didn’t laugh at me once. **She’s living proof that** age is not important. **If everybody had a neighbour like her,** shops would sell fewer computers.
++ dee Part 3: from one person to everybody
+Q Why do some older people find technology difficult?
+D I’d say it’s mainly| a lack of confidence, not a lack of intelligence.
+Ex They grew up| with machines that broke if you pressed the wrong button. // Children, on the other hand,| press everything and see what happens.
+Eg For instance,| my grandfather once asked me if the Internet closes on Sundays. // If somebody shows them slowly,| most of them learn it without any problems.
+S **I’d say it’s mainly** a lack of confidence, not a lack of intelligence. **They grew up** with machines that broke if you pressed the wrong button. **Children, on the other hand,** press everything and see what happens. **For instance,** my grandfather once asked me if the Internet closes on Sundays. **If somebody shows them slowly,** though, most of them learn it without any problems.
+Q Do people rely on technology too much?
+D To a certain extent, yes,| and we only notice it when it stops working.
+Ex One example is| finding your way: hardly anyone can read a map these days. // That said,| our grandparents relied on horses, and horses also have bad days.
+Eg Last month, for instance,| there was no electricity in our street for six hours, and nobody could open the garage. // As long as we| keep a few old skills, I’m not too worried.
+S **To a certain extent, yes,** and we only notice it when it stops working. **Last month, for instance,** there was no electricity in our street for six hours, and nobody could open the garage. **One example is** finding your way: hardly anyone can read a map these days. **That said,** our grandparents relied on horses, and horses also have bad days. **As long as we** keep a few old skills, I’m not too worried.
+@hw
+@page spell | Vocabulary + Grammar | Review – The lamp that listened | 12 key words · grammar of Units 15 and 16 | An inventor, a lamp, and a very embarrassing evening. Careful what you say at home!
++ cloze Part A | Complete the text
+The [[concept]] was simple. You say “light”, and the lamp switches itself on. Mr Petrov had worked on it for four years, he had a [[patent]] on it, and in 2019, he sold his house to build the first thousand.
+Every lamp was tested in a computer [[simulation]] before it left the workshop. A TV [[celebrity]] promised to show it in her programme, which was [[broadcast]] on Friday evenings. “It will make me rich,” Mr Petrov told his only [[colleague]], a careful woman called Vera. She had heard a [[rumour]] that the lamp sometimes answered. Mr Petrov decided to [[ignore]] it.
+On Friday, four million people were watching. The TV star put the lamp on the table, smiled and said, “Light!” Nothing happened. She said it again. Then the lamp spoke. “You have one new [[notification]],” it said in a friendly voice. “Your mother thinks that your new hair is a mistake.”
+It had been listening to her phone calls all week. The clip went around the world [[instantly]]. The next morning, Vera opened the shop and looked at the screen. According to her first [[estimate]], they had sold eleven thousand lamps overnight. It was a very [[tempting]] product, it seemed. Everybody wanted a lamp that tells the truth.
++ set Part B | Old words and grammar, new sentences
+She works as ___ editor for a small newspaper. :: an|a|the one :: Nghề nghiệp: an editor.
+[[The]] sun was shining into the office. (A / The) :: Chỉ có một mặt trời.
+___ is important for everybody. :: Privacy|The privacy|A privacy :: Nghĩa chung, không mạo từ.
+What was the cause [[of]] the fire? :: the cause of.
+Cost was a key factor ___ our decision. :: in|of|for :: a factor in.
+This phone is far [[cheaper]] than the old one. (CHEAP) :: far + so sánh hơn.
+The film wasn’t as ___ as the book. :: good|better|best :: as + nguyên mẫu + as.
+It was so cold [[that]] the lake froze. :: so … that.
+The bag is too heavy for me ___. :: to carry|carrying|carry :: too … to V.
+By the time the police came, he [[had left]] (leave). :: By the time: had + V3.
+~She came up with a brilliant idea. :: come up with.
+~There’s no reason for panic. :: a reason for.
+@partc
+The film was based on the report of an [[eyewitness]]. (WITNESS) :: Sau an cần danh từ chỉ người.
+We need more [[interactive]] lessons. (INTERACT) :: Trước danh từ lessons cần tính từ: đuôi <b>-ive</b>.
+The [[edition]] with the mistake is worth a lot of money today. (EDIT) :: Sau The cần danh từ: ấn bản, thêm <b>-ion</b>.
+How do you [[celebrate]] New Year in your country? (CELEBRITY) :: Sau do you cần động từ nguyên mẫu.
+His [[ignorance]] of the rules surprised everybody. (IGNORE) :: Sau His cần danh từ: đuôi <b>-ance</b>.
+You can make a ___ without leaving your chair. :: purchase|sell|patent on|shopping :: <b>make a purchase</b>.
+She turned ___ all notifications before the exam. :: off|out of|over|down on :: <b>turn off notifications</b>.
+There’s a rumour ___ a new boss. :: about|for|to|on by :: <b>a rumour about</b>.
+It is ___ that half of the paper is thrown away. :: estimated|estimate|estimating|guess :: <b>it is estimated that</b>.
+I get ___ well with all my colleagues. :: on|in|up|off :: <b>get on with</b> colleagues.
+@page write | Writing | Writing – Old and new: one full report | Task 1: life online in Halton · 150 words | You know this table from Day 18 and Day 19. Now all the pieces come together!
++ set Step 1 | Plan the report | 📊 Look at the table and plan. | chart=week
+How many years does the table cover? [[1|one]] :: Chỉ năm 2025.
+So which verbs are wrong here? :: rose, fell|spend, take|compare, show :: Không có thay đổi theo thời gian.
+Which activities become less popular with age? :: messages, films and games|news|shopping only :: Ba cột đầu.
+The opposite is true ___ news. :: of|in|by :: true of.
+People over 65 spend seven times as long on news as the [[youngest]] group. (YOUNG) :: 7 : 1.
+Which number is the highest in the table? [[14]] :: Messages, 16–24.
+The figures for shopping range from 1 to ___. :: 3|7|2 :: Cao nhất là 3.
+Which overview is best? :: Young people go online mostly for fun, whereas older people prefer the news.|14, 12, 9, 1 and 2.|People like the Internet. :: Ý chính, không số.
+Middle-aged people (45–64) spend the [[most]] time on films, at 6 hours. (much, more, …) :: the most: nhiều nhất.
+The youngest group is online for 38 hours, ___ as long as the oldest one (16). :: more than twice|half|three times :: 38 : 16.
+~The older people are, the less they play. :: the …, the ….
+~Shopping takes very little time in every group. :: little + không đếm được.
++ write Step 2 | Write the full report | 150 | chart=week
+<p>The table below shows how many hours per week people of different ages in Halton spend on five online activities.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+STEP Introduction and overview | **The table compares** … · **Overall, the older** … **, the** … | 60
+STEP Body 1: fun and messages | **Looking first at** … · … **, compared with** … | 50
+STEP Body 2: news and shopping | **The opposite is true of** … · **As for shopping,** … | 40
+CHECK No “rose” and “fell” | Every number has a job | At least three comparisons | At least 150 words
+MODEL
+The table compares how long people from four age groups in Halton use the Internet for five different activities every week.
+Overall, the older people are, the less time they spend online, especially on messages, films and games. Reading the news, however, is far more common among older users, while shopping takes very little time in every group.
+Looking first at messages, these are by far the most popular activity among people aged 16 to 24, at 14 hours a week, compared with only 3 hours in the oldest group. The pattern for films is similar, with figures between 12 and 4 hours. The youngest group also plays games for 9 hours, whereas people over 65 hardly play at all.
+The opposite is true of the news. Young people read it for just one hour a week, but those aged 65 and over spend seven hours on it, more than on anything else. As for shopping, there are only small differences, and no group spends more than three hours on it.
+@dict The honest lamp
+Woman: Light, please! // Man: Who are you [[talking]] to?
+Woman: To the new lamp. Light! // Man: Perhaps it’s [[asleep]].
+Woman: It says that I have a [[notification]]. // Man: From whom?
+Woman: From your [[mother]]. She thinks that I can’t cook. // Man: The lamp must be [[broken]].
+Woman: It also says that you [[agreed]] with her. // Man: Shall we go out for dinner?
+Woman: That’s an [[excellent]] idea. // Man: And shall we sell the lamp?
+Woman: Never. It’s the only [[honest]] one in this house.
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | This is the Reading part of Mock test 8. Do the three passages one after the other: 60 minutes, no dictionary.
+qtitle Questions 1–6
+ptitle The man who sold the Eiffel Tower
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post Which of his tricks was the cleverest? Would it still work today?
+pre How do you use the 20 minutes? :: read quickly, answer, check at the end|read every word three times|answer without reading :: Lướt, trả lời, kiểm tra.
+---
+T The tower was in good condition in 1925. :: FALSE :: Báo viết tháp <b>đang gỉ</b> và tốn tiền sửa.
+T Lustig told the buyers that the plan was a secret. :: TRUE :: Ông dặn họ <b>không nói với ai</b>.
+T Poisson was the richest of the six men. :: NOT GIVEN :: Bài không so sánh sự giàu có.
+T Poisson’s wife was suspicious of the plan. :: TRUE :: Vợ ông <b>thấy có gì đó không ổn</b>.
+T Poisson went to the police immediately. :: FALSE :: Ông <b>quá xấu hổ</b> nên không báo.
+T Lustig regretted his crimes in prison. :: NOT GIVEN :: Bài không nói ông hối hận.
+H Questions 7–13
+P Complete the notes. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.
+H Other tricks
+N the money box: it made a copy of a banknote in [[six|6]] hours :: mỗi tờ mất <b>six</b> hours.
+N one of his customers was a [[sheriff]] in Texas :: một <b>sheriff</b> ở Texas.
+N the gangster Al Capone gave him 50,000 dollars; Lustig kept it in a [[bank]] :: gửi tiền vào <b>bank</b> rồi trả lại.
+N Capone rewarded his [[honesty]] with 5,000 dollars :: thưởng cho sự <b>honesty</b>.
+H The end
+N 1935: arrested in New York; he escaped with a rope made of [[sheets]] :: dây thừng bằng <b>sheets</b>.
+N he pretended to clean the [[windows]] :: giả vờ lau <b>windows</b>.
+N Later, he wrote down ten [[rules]] for people who want to trick others. :: mười <b>rules</b>.
+---
+In the spring of 1925, a well-dressed gentleman was sitting in a hotel in Paris and reading the newspaper. One article caught his attention. {{1 It said that the Eiffel Tower was rusting, that the repairs were far too expensive, and that some people wondered whether it should be taken down.}} The tower had been built for an exhibition in 1889 and was never supposed to stay for ever. Most readers turned the page. The gentleman, whose name was Victor Lustig, asked for some writing paper.
+A few days later, six men who dealt in old metal received an official letter. It came from the Ministry of Posts, and it invited them to a meeting in one of the best hotels in the city. There, a polite officer explained to them that the government had decided to sell the tower. Seven thousand tons of iron! {{2 Of course, he added, the people of Paris would be furious, so nobody must hear about it until everything was signed.}} Then he took them on a tour in a fine car. He had a card from the ministry. He had printed it himself.
+Lustig didn’t care about the highest price. During the tour, he watched the faces. He was looking for the man who wanted to believe him most, and he found him: André Poisson, who was new in Paris and dreamed of being accepted by the great businessmen of the city. {{4 Poisson’s wife thought that there was something wrong. Why the hurry, and why the secret?}} So Lustig invited Poisson to another meeting and made a confession. An officer’s salary is small, he said, and it is hard to live well on it. Poisson understood at once. The man wanted some extra money for himself! Now he was sure that it was a real officer. He paid for the tower, and he paid a little more under the table.
+By the time Poisson found out the truth, Lustig was in Vienna, reading the Paris newspapers every morning. There was nothing about him. {{5 Poisson was so ashamed that he had not told anyone.}} So, after a month, Lustig went back and tried to sell the tower again. This time, somebody called the police, and he had to leave for America.
+He was already known there for his money box. It was a beautiful wooden machine. {{7 You put in a banknote and a piece of white paper, waited for six hours, and out came two notes that were exactly the same.}} The trouble, Lustig used to say sadly, was that it was so slow. People paid thousands of dollars for it. The box contained two or three more real notes, so that the owner noticed nothing until Lustig was far away. {{8 Even a sheriff in Texas bought one.}} When he chased Lustig to Chicago and caught him, Lustig told him that he was using it wrongly.
+Perhaps his boldest visit was to Al Capone, the most dangerous man in Chicago. {{9 He asked him for 50,000 dollars for a business plan, put the money in a bank, and did nothing for two months. Then he brought it all back and said that the plan had failed.}} {{10 Capone was so surprised by this honesty that he gave him 5,000 dollars as a present.}} That, of course, had been the plan.
+In 1935, the police finally caught him in New York with a suitcase full of false money. The day before his trial, {{11 he climbed out of the prison bathroom on a rope that he had made from bed sheets.}} {{12 When people in the street looked up, he took out a cloth and pretended to clean the windows.}} He bowed politely when he reached the ground, and ran. Four weeks later, he was caught again and sent to Alcatraz, the prison on an island near San Francisco, where even he found no way out.
+{{13 He is said to have left behind a list of ten rules for his profession.}} The first one is simple, and it is a good one for honest people, too: be a patient listener.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Multiple choice · 13 questions · 20 minutes | Passage 2: a town where no phone ever rings. Would you move there?
+qtitle Questions 14–18
+ptitle The quietest town in America
+rub The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Would you like to live in Green Bank for a year? Give two reasons.
+pre Which part of a paragraph often gives you the main idea? :: the first and the last sentence|the longest word|the third comma :: Câu đầu và câu cuối.
+---
+N i. &nbsp;Hunting for noise
+N ii. &nbsp;Why the quiet is necessary
+N iii. &nbsp;A town that is growing rapidly
+N iv. &nbsp;New neighbours with a health problem
+N v. &nbsp;The young want to stay connected
+N vi. &nbsp;How to build a telescope
+N vii. &nbsp;An uncertain future
+M Paragraph B :: ii :: Tiếng thì thầm từ vũ trụ quá nhỏ nên <b>cần yên tĩnh</b>.
+M Paragraph C :: i :: Xe đi <b>tìm nguồn nhiễu</b>.
+M Paragraph D :: v :: Học sinh <b>muốn có mạng</b> như bạn bè nơi khác.
+M Paragraph E :: iv :: Người mới tới vì <b>cho rằng sóng làm họ ốm</b>.
+M Paragraph F :: vii :: <b>Chưa rõ</b> kính sẽ được trả tiền tới bao giờ.
+H Questions 19–23
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+P Visitors find their way with the help of a paper [[map]]. :: Dùng <b>map</b> giấy.
+P The telescope is taller than a famous [[statue]]. :: cao hơn <b>Statue</b> of Liberty.
+P Near the telescope, only cars with [[diesel]] engines are used. :: xe <b>diesel</b> không có tia lửa.
+P Once, a signal came from the electric blanket of a [[dog]]. :: chăn điện của một con <b>dog</b>.
+P In the school library, pupils use computers that are connected by [[cable]]. :: nối mạng bằng <b>cable</b>.
+H Questions 24–26
+C What does the writer say about the signals from space? | They are easy to hear. | They are extremely weak. | They come only at night. | They disturb phones. :: B :: Yếu hơn cả <b>một bông tuyết chạm đất</b>.
+C What do doctors say about the illness of the new neighbours? | It is caused by phones. | It is not real. | They cannot find a link with radio waves. | It is dangerous for others. :: C :: Nghiên cứu <b>chưa tìm thấy mối liên hệ</b> với sóng.
+C What is the main idea of the last paragraph? | The town may lose what makes it special. | The telescope will be sold. | Everybody wants to leave. | Phones have won everywhere. :: A :: Có thể sẽ <b>mất sự yên tĩnh</b> đặc biệt.
+---
+[A] If you drive into the mountains of West Virginia, there comes a moment when the voice in your phone stops in the middle of a sentence. The music on the radio turns into a hiss. {{6 From here on, you’ll need a map, the sort that is made of paper and never folds back the way it was.}} You are entering the National Radio Quiet Zone, and in the middle of it lies Green Bank, a village of about 150 people, with one petrol station, one shop and no signal at all.
+[B] The reason stands behind the village. {{7 It is a white telescope, taller than the Statue of Liberty, with a dish so big that two football fields would fit in it.}} It doesn’t look at the stars; it listens to them. {{1 Its job is to catch radio waves that have travelled through space for millions of years, and when they arrive, they are so weak that any noise on earth covers them.}} {{11 The energy of a single snowflake touching the ground, scientists like to say, is greater than everything that such telescopes have ever collected.}} A mobile phone on Mars would be one of the brightest objects in the sky. A phone in the next street would be a disaster. That is why a law from 1958 protects the silence here.
+[C] Silence needs a guard. {{2 For years, a man in a truck full of antennas drove through the hills and listened for signals that should not be there.}} He could find a microwave oven from the road. Usually, it was enough to knock at the door and explain the problem in a friendly way. {{9 The strangest cases became local legends, such as the electric blanket that somebody had put into the house of an old dog.}} The scientists themselves must follow even stricter rules. {{8 Close to the telescope, they drive old diesel cars, because the engines of petrol cars make tiny sparks, and each spark is a shout.}} Their own microwave is kept in a metal cage.
+[D] And the people? Older villagers say that they don’t miss anything. They leave notes on doors, they know each other’s voices, and when they eat together, they look at the food. {{3 It’s different for those who go to school. They know very well how teenagers live in the rest of the country, and they feel that they are missing it.}} {{10 There are computers in the school library which are connected by cable}}, but there is no message in the evening, no video on the bus. In recent years, more and more families have quietly put wireless Internet in their homes. The truck finds dozens of signals now. It has stopped knocking.
+[E] {{4 There is one group for whom the village cannot be quiet enough. Since about 2007, several dozen people have moved here from the big cities because they believe that phones and wireless networks make them ill. They speak of terrible headaches and sleepless nights.}} {{12 Doctors do not doubt that they are suffering, but careful studies have found no link with radio waves.}} In Green Bank, the newcomers say, they can finally breathe. Not all of the old families were pleased when some of them asked the village shop to change its lamps.
+[F] {{5 Nobody can say how long the silence will last. The telescope is expensive, and the government, which used to pay for everything, now pays only for a part of it.}} Satellites that send the Internet down from the sky do not stop at the border of a zone. {{13 If the great white ear is switched off one day, the first phone mast will be there within a month. The village will have what everyone else has, and it will have lost the only thing that nobody else had.}}
+@read 20 | Reading 3 | Test – Reading Passage 3 | Matching information, Yes / No / Not Given, Summary completion · 14 questions · 20 minutes | The last passage: an ox, eight hundred guesses and five stars. Can a crowd be cleverer than an expert?
+qtitle Questions 27–30
+ptitle The weight of an ox
+rub The passage has six paragraphs, A–F. Which paragraph contains the following information?
+post Do you read reviews before you buy something? How much do you trust them?
+pre You have four minutes left and five empty gaps. What do you do? :: write something in every gap|leave them empty|close the test :: Không bỏ trống câu nào.
+---
+M an experiment in which the first vote was not real :: E :: Đoạn E: các nhà nghiên cứu <b>bấm một phiếu giả</b>.
+M the conditions under which a group makes good guesses :: C :: Đoạn C: phải <b>đoán độc lập, đa dạng</b>.
+M a scientist’s low opinion of ordinary people :: A :: Đoạn A: Galton nghĩ người thường <b>ngu dốt</b>.
+M advice for people who shop online :: F :: Đoạn F: đọc đánh giá <b>ba sao</b> trước.
+H Questions 31–35
+P Do these statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.
+Y Galton was honest about the result of the competition. :: YES :: Kết quả trái với ý ông nhưng ông <b>vẫn công bố</b>.
+Y A single expert is always better than a group. :: NO :: Đám đông <b>thường thắng chuyên gia</b>.
+Y People should be paid for writing reviews. :: NOT GIVEN :: Bài không bàn.
+Y Knowing the opinions of others makes a group more careful. :: NO :: Họ chỉ <b>tự tin hơn</b>, không chính xác hơn.
+Y A high number of stars proves that a product is good. :: NO :: Có thể chỉ do <b>người đầu tiên</b>.
+H Questions 36–40
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P At a country fair in 1906, visitors could buy a [[ticket]] and guess the weight of an ox. Francis Galton collected the guesses and found that the [[middle]] one was almost perfect. This works because the [[mistakes]] of different people cancel each other out. Today, however, we can see what others think before we decide. In one study, comments with a false first vote received [[ratings]] that were 25% higher in the end. The writer compares this to a herd of [[sheep]]. :: Mỗi người mua một <b>ticket</b>. ;; Con số ở <b>middle</b> gần đúng tuyệt đối. ;; <b>mistakes</b> triệt tiêu nhau. ;; <b>ratings</b> cuối cùng cao hơn 25%. ;; So sánh với đàn <b>sheep</b>.
+---
+[A] {{3 Francis Galton did not think much of ordinary people. He was a scientist, a cousin of Charles Darwin, and he was convinced that most men and women were too stupid to make important decisions.}} In the autumn of 1906, at the age of 84, he visited a country fair in the west of England and believed that he had found a perfect way to prove it.
+[B] There was a competition at the fair. A fat ox stood on the grass, and everybody could guess how much meat it would give. The best guess would win a prize, so people took their time, walked around the animal and asked their neighbours’ children for advice. {{10 A ticket cost sixpence, and you wrote your name and a number on it.}} About eight hundred people tried. Some were farmers and butchers; others knew as much about oxen as they did about the moon. When it was over, Galton borrowed the tickets and did some mathematics. {{11 He put all the guesses in order and looked at the one in the middle. It was 1,207 pounds. The correct answer was 1,198.}} The crowd had been wrong by less than one per cent. {{5 It must have hurt, but Galton published the result, and he admitted that ordinary people deserved more trust than he had expected.}}
+[C] {{6 The trick has been repeated many times since then, with jars of sweets, with the height of buildings and with the date of historical events, and the crowd usually beats nearly all of its members, including the experts.}} How does it work? {{12 Every guess contains a bit of knowledge and a bit of nonsense. Some people say too much, others too little, and if there are enough of them, their mistakes cancel each other out.}} The knowledge remains. {{2 But there are two conditions. The people have to be different from each other, and they must not know what the others have said.}}
+[D] It is this second condition that has got us into trouble. In 2011, researchers in Zurich asked students questions such as “How long is the border between Switzerland and Italy?” When the students answered alone, the crowd did well. Then some of them were shown the guesses of the others, and they were allowed to change their own. The numbers moved closer and closer together. {{8 The group did not become any better, but there was one thing that did grow: everybody was now much more certain of being right.}}
+[E] And where do we see the opinions of others all day long? {{1 In 2013, a team working with a popular news website did something slightly wicked. Whenever a reader left a comment, a computer decided by chance whether to give it a “like” at once. It was only one vote, and it was false.}} {{13 Five months later, the comments that had started with a false vote had ratings that were 25% higher than the others.}} {{9 They weren’t cleverer or funnier. The first person had liked them, or so it seemed; the second person agreed, and the third did not want to be alone.}} {{14 Sheep would do it in exactly the same way, except that sheep do not call it an opinion.}}
+[F] Does this mean that reviews are useless? Not at all. A thousand people who have used a kettle know more about it than its maker does. {{4 But it is worth remembering how a crowd becomes clever. Ignore the number of stars for a moment. Read the reviews with three of them first, since they are often written by people who have thought for themselves.}} And if you want to know what your friends really think, ask them one by one, or let them write it down before anybody speaks. An ox would be grateful for it. Well, perhaps not the ox.

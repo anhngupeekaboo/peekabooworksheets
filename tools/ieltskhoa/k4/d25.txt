@@ -1,0 +1,231 @@
+# 25 | Who turned off the river? | shocked | Complete 5–6.5 SB pages 48 and 55 (Starting off; Key grammar: the passive) · Destination B2 page 94 (Unit 15)
+mins 12 8 25 25 20
+path Mock test 8 · Unit 16: tables and mixed charts | 12 new words · the passive: is made, has been made, must be made · describe a process · Speaking Part 1: Environment | Listening: a holiday without electricity · overview of a long process
+book Complete 5–6.5 SB page 55 (the passive) · Destination B2 pages 94–95 (Unit 15) · Write three passive sentences about your kitchen
+app Speaking app: Part 1, Environment (3 questions, about 25 seconds each)
+@flash our planet
+environment | noun | the air, water and land around us | môi trường | The environment doesn’t need us, but we need it. | The planet | 🌍 | environmental adj = thuộc môi trường · environmentally adv = về mặt môi trường | protect the environment = bảo vệ môi trường · harm the environment = gây hại môi trường
+atmosphere | noun | the air around the earth, or the feeling in a place | khí quyển; bầu không khí | The atmosphere is as thin as the skin of an apple. | The planet | ☁️ | - | the earth’s atmosphere = khí quyển trái đất · a friendly atmosphere = bầu không khí thân thiện
+global warming | noun | the rise in the temperature of the earth | sự nóng lên toàn cầu | Because of global warming, the snowman now works part-time. | The planet | 🌡️ | - | fight global warming = chống nóng lên toàn cầu · the effects of global warming = tác động của nóng lên toàn cầu
+natural resources | noun | things from nature that people use, such as water, wood and oil | tài nguyên thiên nhiên | Clean water is the most important of our natural resources. | The planet | 🪵 | resourceful adj = tháo vát | use up natural resources = dùng cạn tài nguyên · rich in natural resources = giàu tài nguyên
+extinct | adjective | no longer existing (an animal or a plant) | tuyệt chủng | The dodo is extinct, but its photos are still funny. | Problems | 🦤 | extinction n = sự tuyệt chủng | become extinct = bị tuyệt chủng · an extinct animal = loài vật đã tuyệt chủng
+threaten | verb | to be a danger to something | đe dọa | The sea threatens the village every winter. | Problems | ⛈️ | threat n = mối đe dọa | threaten wildlife = đe dọa động vật hoang dã · be threatened by = bị đe dọa bởi
+emission | noun | gas that is sent out into the air | khí thải | The emissions of one cow are quite impressive. | Problems | 🏭 | emit v = thải ra | cut emissions = cắt giảm khí thải · car emissions = khí thải xe hơi
+renewable | adjective | that will never run out, such as wind or sunlight | tái tạo được | The wind is renewable. My energy on Mondays is not. | Solutions | ♻️ | renew v = làm mới, gia hạn | renewable energy = năng lượng tái tạo · renewable resources = tài nguyên tái tạo
+solar panel | noun | a flat object on a roof that makes electricity from sunlight | tấm pin mặt trời | Our solar panel is popular with the pigeons. | Solutions | ☀️ | - | put up solar panels = lắp tấm pin mặt trời · a roof with solar panels = mái nhà có pin mặt trời
+recycle | verb | to use old material to make something new | tái chế | They recycle old jeans into school bags. | Solutions | 🗑️ | recycling n = việc tái chế · recyclable adj = tái chế được | recycle paper = tái chế giấy · recycled glass = thủy tinh tái chế
+get rid of | phrasal verb | to throw away or remove something that you don’t want | vứt bỏ, loại bỏ | I got rid of my old bike, and now I miss it. | Solutions | 🚮 | - | get rid of old clothes = vứt bỏ quần áo cũ · get rid of a problem = loại bỏ một vấn đề
+sustainable | adjective | that can continue for a long time without harming nature | bền vững | A sustainable forest grows faster than we cut it. | Solutions | 🌱 | sustain v = duy trì · sustainability n = tính bền vững | sustainable tourism = du lịch bền vững · a sustainable lifestyle = lối sống bền vững
+@use use up | to use all of something | We used up all the hot water. | dùng hết
+Who has used ___ all the milk? :: up|out|off|over :: Phrasal verb <b>use up</b>: dùng hết.
+It’s time to get rid ___ this old sofa. :: of|from|off|out :: Phrasal verb <b>get rid of</b>.
+Many animals have ___ extinct. :: become|made|got to|turned out :: <b>become extinct</b>.
+We must ___ emissions from cars and planes. :: cut|break|tear|low :: <b>cut emissions</b>.
+Plastic is a serious ___ to life in the sea. :: threat|threaten|threatening|threatened :: Sau a serious cần danh từ: <b>threat</b>.
+Water shortage is an ___ problem. :: environmental|environment|environmentally|environmentalist :: Trước danh từ problem cần tính từ: đuôi <b>-al</b>.
+I need to ___ my library card. :: renew|renewable|new|renewed :: Sau need to cần động từ: <b>renew</b>, gia hạn.
+Is this bottle ___? :: recyclable|recycle|recycling|recycler :: Cần tính từ chỉ khả năng: đuôi <b>-able</b>.
+The tiger is close to [[extinction]]. (EXTINCT) :: Sau giới từ to cần danh từ: thêm <b>-ion</b>.
+Old factories [[emit]] a lot of dirty gas. (EMISSION) :: Chỗ trống cần động từ, chủ ngữ số nhiều.
+@page gram | Vocabulary + Grammar | Grammar – The passive | be + V3 in every tense | “I broke the window” or “The window was broken”? The passive is every child’s best friend!
++ drill
+* be + V3 | present: is / are made · past: was / were made · present perfect: has / have been made · future: will be made | Glass **is made** of sand. The bridge **was built** in 1890. The river **has been cleaned**. | We use the passive when the action is more important than the person
+Plastic [[is made]] (make) from oil. :: Hiện tại đơn bị động: is + V3.
+The park ___ in 1872. :: was opened|opened|has opened :: Quá khứ bị động: was + V3.
+Every year, millions of trees [[are cut]] (cut) down. :: are + V3; cut giữ nguyên.
+The river ___ since last year. :: has been cleaned|was cleaned|is cleaned :: since: has been + V3.
+A new solar park will [[be built]] (build) next spring. :: will be + V3.
+Which one is passive? :: The bottles are collected.|They collect bottles.|He is collecting bottles. :: be + V3.
+The last dodo [[was seen]] (see) in the 1600s. :: Quá khứ bị động.
+How much paper ___ in your country? :: is recycled|recycles|is recycling :: Câu hỏi bị động: is … recycled.
+Find the mistake: “The glass is melt at 1,500 degrees.” :: melt|glass|at :: is melted.
+~Old bottles are collected every Monday. :: are + V3.
+* can, must, should + be + V3 | can be recycled · must be stopped · should be protected | Batteries **must not be thrown** away. This box **can be used** again. | After a modal verb: always be + V3
+Glass can [[be recycled]] (recycle) again and again. :: can be + V3.
+More trees should ___. :: be planted|planted|be plant :: should be + V3.
+These lights must ___ off at night. :: be switched|switched|switching :: must be + V3.
+Emissions [[must]] be cut before it’s too late. (it’s necessary: m…) :: bắt buộc.
+Rainwater could ___ for the garden. :: be used|used|be using :: could be + V3.
+Which one means “It’s possible to repair it”? :: It can be repaired.|It must be repaired.|It has been repaired. :: can: khả năng.
+Old phones shouldn’t be [[thrown]] (throw) into the bin. :: throw, threw, thrown.
+Nothing ___ without water. :: can be grown|can grow it|can be grow :: can be + V3.
+Find the mistake: “The beach should be clean every day.” (Somebody has to do it!) :: be clean|beach|every day :: be cleaned: được dọn.
+~The forest must be protected by law. :: must be + V3.
+* by, with, or nobody? | by + who / what does it · with + tool or material · often: no “by” at all | The town was destroyed **by** a storm. The hole was filled **with** sand. | “by people”, “by somebody”: leave it out!
+The village was destroyed ___ a flood. :: by|with|of :: by + tác nhân.
+The tank is filled [[with]] water. :: be filled with.
+Which sentence is better? :: My bike was stolen.|My bike was stolen by somebody.|Somebody was stolen my bike. :: Bỏ by somebody.
+The jacket is made [[of]] old bottles. (You can still see the material.) :: made of.
+The paper is cut ___ a sharp knife. :: with|by|from :: with + dụng cụ.
+The waste is collected ___ lorries every night. :: by|with|of :: by + phương tiện, tác nhân.
+English [[is spoken]] (speak) all over the world. :: is + V3, không cần by.
+The first solar cell was invented ___ a team in 1954. :: by|with|from :: by + người.
+Find the mistake: “The trees were planted from children.” :: from|were|planted :: by children.
+~The house is heated with warm water. :: heated with.
+* MIX
+In 2022, the old factory [[was closed]] (close). :: Mốc quá khứ, bị động.
+Look! The street ___ at the moment. :: is being repaired|is repairing|is been repaired :: Hiện tại tiếp diễn bị động: is being + V3.
+A lot of energy could be [[saved]] (save). :: could be + V3.
+Which sentence is active? :: The farmer waters the field at night.|The field is watered at night.|The field has been watered. :: Chủ ngữ làm hành động.
+Three new species [[have been discovered]] (discover) so far this year. :: so far: have been + V3.
+The gas is burned, and electricity ___. :: is produced|produces|produced is :: is + V3.
+Nobody knows who built it. → Nobody knows when it ___. :: was built|built|has built :: Bị động quá khứ.
+The soup must be [[eaten]] (eat) while it’s hot. :: eat, ate, eaten.
+Find the mistake: “The accident was happened at noon.” :: was happened|accident|at noon :: happen không có bị động: happened.
+Turtles are threatened ___ plastic bags. :: by|with|from :: by.
+~The water is pumped into a large tank. :: is + V3.
+~This problem can be solved. :: can be + V3.
+@page report | Writing Task 1 | Writing Task 1 – A process: the first steps | present passive + words for the order | Banana skins go in, light comes out. Is it magic? No, it’s a process!
++ drill | chart=gas
+* Turn the picture into a sentence | collect → is collected · take → is taken · cut → is cut | “collect kitchen waste” → **Kitchen waste is collected** in green bins. | No names, no “you”, no “they”: the process is the star
+First, kitchen waste [[is collected]] (collect) in green bins. :: is + V3.
+Then it ___ to the plant by lorry. :: is taken|takes|is took :: take, took, taken.
+Plastic and metal [[are removed]] (remove). :: Hai thứ: are + V3.
+The waste is ___ into small pieces. :: cut|cutted|cutting :: cut, cut, cut.
+It is [[mixed]] with water. (mix) :: is mixed with.
+Which tense do we use for a process? :: present simple passive|past simple passive|future :: Quy trình: hiện tại đơn bị động.
+“Bacteria produce gas.” Is this passive? :: No, but it’s correct: the bacteria do it.|Yes.|No, and it’s wrong. :: Tác nhân tự làm thì dùng chủ động.
+The gas [[is burned|is burnt]] (burn) in an engine. :: is burned / burnt.
+Find the mistake: “You collect the waste in bins.” :: You collect|waste|bins :: Dùng bị động: The waste is collected.
+~The waste is mixed with water. :: be mixed with.
+* Show the order | First, · Next, / Then · After that, · Once + S + has been V3, … · before + V-ing · Finally, | **Once** plastic and metal **have been removed**, the waste is cut into small pieces. | Don’t start every sentence with “Then”
+“First, … ___, … Finally, …” :: After that|Because|Although :: Từ chỉ thứ tự.
+Once the bins [[have been emptied]] (empty), the lorry leaves. :: Once + have been + V3.
+The waste is sorted ___ being cut. :: before|until|during :: before + being + V3.
+[[Finally]], the electricity is sent to homes. (last step, F…) :: Bước cuối.
+“At the next ___, the waste is mixed with water.” :: stage|stairs|foot :: at this stage: ở bước này.
+Which word does NOT show order? :: however|next|subsequently :: however: đối lập.
+“The waste stays in the tank for 20 days, ___ which the gas is burned.” :: after|before|since :: after which: sau đó.
+While the waste is in the tank, gas ___. :: is produced|is producing|produced :: Đang lúc đó, bị động.
+Find the mistake: “After collected, the waste is taken away.” :: After collected|waste|taken :: After being collected.
+~Once it has been cut, the waste is mixed with water. :: Once + has been + V3.
+* Add where, how and how long | in + place · by + transport · at 38°C · for 20 days · to + V (why) | It is kept **in a closed tank at 38°C for 20 days**. The gas is burned **to make** electricity. | Every step can carry one more detail
+The mixture is kept in a tank ___ 20 days. :: for|since|at :: for + khoảng thời gian.
+The temperature is kept [[at]] 38 degrees. :: at + nhiệt độ.
+The gas is burned [[to make]] (make) electricity. :: to V: để làm gì.
+It is taken to the plant ___ lorry. :: by|with|on :: by + phương tiện.
+The waste is cut ___ small pieces. :: into|in to a|at :: cut into.
+Which detail answers “how long”? :: for 20 days|in a tank|at 38°C :: Khoảng thời gian.
+What is left in the tank is dried and used ___ farms. :: on|at the|by :: on farms.
+Which one is NOT in the diagram, so you can’t write it? :: The gas smells terrible.|The tank is closed.|The electricity goes to homes. :: Không thêm ý ngoài hình.
+Find the mistake: “It is kept in a tank during 20 days.” :: during|kept|tank :: for 20 days.
+~The gas is burned in an engine to make electricity. :: to V.
+* MIX
+How many stages are there in the diagram? [[8|eight]] :: Tám bước.
+The first stage is collecting, and the last one is ___. :: using the rest on farms|burning the gas|washing :: Bước 8.
+Bacteria [[produce]] gas in the tank. (make) :: Chủ động, số nhiều.
+Which sentence is best? :: Once plastic has been removed, the waste is cut into small pieces.|They remove plastic and they cut it.|Remove plastic! Cut the waste! :: Bị động và từ nối.
+“which” joins two steps: “The gas is burned in an engine, ___ produces electricity.” :: which|that|what :: which thay cho engine.
+The waste [[is kept]] (keep) in a closed tank. :: keep, kept, kept.
+Do you give your opinion about recycling in this report? :: No.|Yes, at the end.|Yes, in the overview. :: Task 1 không ý kiến.
+What does “the plant” mean here? :: a kind of factory|a green thing in a pot|a tree :: nhà máy.
+The electricity is ___ to homes. :: sent|send|sended :: send, sent, sent.
+At the end, nothing is thrown [[away]]. :: throw away.
+~After that, the waste is mixed with water. :: After that, + câu.
+~The rest is dried and used on farms. :: Hai động từ dùng chung một be.
++ write Step 3 | Describe the first five steps | 65 | chart=gas
+<p>The diagram below shows how kitchen waste is turned into electricity.</p><p>Describe steps 1 to 5. Use the passive.</p>
+STEP Steps 1–3 | **First,** … **is collected** … · **After that,** … | 30
+STEP Steps 4–5 | **Once** … **have been removed,** … · **It is then kept** … | 35
+CHECK Passive in every step | Four different order words | where, how, how long | No “you” and no “they”
+MODEL
+First, kitchen waste is collected in green bins and taken to the plant by lorry. There, plastic and metal are removed, because only natural material can be used.
+Once this has been done, the waste is cut into small pieces and mixed with water. The mixture is then pumped into a closed tank, where it is kept at a temperature of 38 degrees for 20 days. During this time, bacteria produce gas.
+@page speak | Speaking Part 1 | Speaking Part 1 – Environment | Small things that you really do | You don’t have to save the whole planet in 25 seconds. One tomato plant is enough!
++ pron Stress in long words | In words that end in -tion, -sion, -ic and -ity, the stress is just before the ending. | Clap on the strong part.
+pol**lu**tion · e**mis**sion · pro**tec**tion
+elec**tri**city · possi**bi**lity
+re**new**able · sus**tain**able
+en**vi**ronment · environ**men**tal
+We re**cy**cle **plas**tic and **pa**per.
++ aime Part 1: Environment
+Q Do you do anything to protect the environment?
+A I try to,| but I’m not perfect. // Yes, a few small things,| at least.
+I At home,| we recycle glass and paper. // Our house has| solar panels, and my father talks to them.
+M I can’t stand| seeing plastic in the river. // I find it easy to| cycle, but hard to take shorter showers.
+E For example,| last month I got rid of my old printer, and now I print almost nothing. // Compared with my sister, who hasn’t bought any new clothes for a year,| I could do better. // If the buses were cheaper,| more people would leave their cars at home.
+S **Yes, a few small things,** at least. **At home,** we recycle glass and paper, and our house has solar panels. My father checks them every evening and tells us how much we’ve earned. **I find it easy to** cycle, but hard to take shorter showers. **Compared with my sister,** who hasn’t bought any new clothes for a year, I could do better.
+Q Is there much pollution where you live?
+A Not really,| because it’s quite a small town. // Yes, unfortunately,| especially in the winter.
+I The air is| fine, but the river isn’t. // Most of it comes from| lorries that drive through the centre.
+M I’m worried about| the noise more than the air. // I’ve got used to it,| and that’s the sad part.
+E For instance,| some mornings you can’t see the hills. // Ten years ago,| my uncle still swam in that river. // In the future,| the centre should be closed to cars.
+S **Yes, unfortunately,** especially in the winter. **Most of it comes from** lorries that drive through the centre. **For instance,** some mornings you can’t see the hills at all, although they’re only two kilometres away. **I’ve got used to it,** and that’s the sad part. **Ten years ago,** my uncle still swam in our river, but now not even the ducks look happy.
+Q What did you learn about nature as a child?
+A Quite a lot,| thanks to my grandfather. // Not much at school,| to be honest.
+I We used to| walk in the forest, and he knew every bird. // We had to| grow beans in a glass.
+M I loved| getting dirty. // I was fascinated by| ants.
+E For example,| he taught me never to pick a flower that stands alone. // My bean, unlike the others,| never grew, because I dug it up every day to look at it. // These days,| children learn it from a screen, which isn’t the same.
+S **Quite a lot,** thanks to my grandfather. **We used to** walk in the forest every Sunday, and he knew every bird by its voice. **For example,** he taught me never to pick a flower that stands alone. At school, we had to grow beans in a glass. **My bean, unlike the others,** never grew, because I dug it up every day to look at it.
++ set Practice | Talk about nature · 11 questions
+I find it easy ___ to school. :: to cycle|cycling|cycle :: find it + tính từ + to V.
+Our street [[is cleaned]] (clean) twice a week. :: Bị động hiện tại.
+I can’t stand ___ plastic in the sea. :: seeing|to seeing|see :: can’t stand + V-ing.
+If the buses were cheaper, more people [[would use]] (use) them. :: Điều kiện loại 2.
+I’m worried ___ the noise. :: about|for|of :: worried about.
+Which syllable is strong in “pollution”? :: LU|POL|TION :: Trước đuôi -tion.
+We should get rid [[of]] plastic bags. :: get rid of.
+Which answer is more natural? :: I try to, but I’m not perfect.|I am trying protect.|The environment is protecting by me. :: Tự nhiên, đúng ngữ pháp.
+Ten years ago, people still ___ in the river. :: swam|swim|have swum :: ago: quá khứ đơn.
+~I’ve got used to the noise. :: get used to.
+~We recycle glass, paper and metal. :: recycle + tân ngữ.
+@hw
+@page spell | Vocabulary | Vocabulary review – The club with two members | 12 new words | Forty-one jars, one sad snowman and a mayor who loves penguins!
++ cloze Part A | Complete the text
+In 2005, a boy in a small town was told at school that the dodo had become [[extinct]]. He was seven, and he was furious. “Who else do we [[threaten]]?” he asked. His teacher gave him a very long list.
+So he and his brother started a club with two members. They wanted to protect the [[environment]], beginning with their own house. They put a note on every lamp. They tried to [[recycle]] everything, even their father’s old socks. They wrote a letter to the mayor about car [[emissions]], and another one about [[global warming]], with a drawing of a sad snowman. The mayor answered, “Thank you for the lovely penguin.”
+At home, the [[atmosphere]] was sometimes difficult. Their mother wanted to [[get rid of]] forty-one empty jars, but the boys called them “our [[natural resources]]”. When their grandfather had a birthday, they collected money and gave him a [[solar panel]]. He had wanted a hat.
+Today, the older brother is an engineer for [[renewable]] energy, and the younger one builds [[sustainable]] houses out of old bottles and jars. Their mother has a new cupboard, too. It’s empty, and she loves it.
++ set Part B | Choose or write
+Wind and sunlight are [[renewable]]. (NEW) :: tái tạo được.
+The gas that a car sends out is an ___. :: emission|atmosphere|outbreak :: khí thải.
+There are no more dodos. They are [[extinct]]. :: tuyệt chủng.
+We should [[recycle]] glass and not throw it away. (CYCLE) :: tái chế.
+Hunting ___ the last tigers. :: threatens|recycles|renews :: đe dọa.
+A [[sustainable]] farm does not harm the soil. (SUSTAIN) :: bền vững.
+Water, wood and oil are natural ___. :: resources|sources|refunds :: tài nguyên.
+I want to get [[rid]] of these old magazines. :: vứt bỏ.
+The bottles ___ every Friday. :: are collected|collect|are collecting :: Bị động.
+Who used [[up]] all the paper? :: dùng hết.
+~The bridge was built in 1890. :: was + V3.
+~The sea must be protected. :: must be + V3.
+@partc
+Plastic bags are not [[environmentally]] friendly. (ENVIRONMENT) :: Bổ nghĩa cho tính từ friendly cần trạng từ: đuôi <b>-ally</b>.
+[[Recycling]] saves a lot of energy. (RECYCLE) :: Đầu câu làm chủ ngữ cần danh từ: đuôi <b>-ing</b>.
+Many frogs are in danger of [[extinction]]. (EXTINCT) :: Sau of cần danh từ: thêm <b>-ion</b>.
+Climate change is a [[threat]] to small islands. (THREATEN) :: Sau a cần danh từ: <b>threat</b>.
+You can [[renew]] your passport online. (RENEWABLE) :: Sau can cần động từ nguyên mẫu.
+The restaurant has a very friendly ___. :: atmosphere|environment of|air|weather :: <b>a friendly atmosphere</b>.
+The effects ___ global warming can already be seen. :: of|from|on|to :: <b>the effects of</b>.
+My parents have ___ up solar panels on the roof. :: put|set out|done|taken :: <b>put up solar panels</b>: lắp lên.
+Everyone should do something to ___ the environment. :: protect|prevent|provide|produce :: <b>protect the environment</b>.
+The country is rich ___ natural resources. :: in|of|with|on :: <b>rich in</b>: giàu về.
+@page write | Writing | Writing – From a bottle to a jacket | Describe the first five steps in the passive | Yesterday, it was lemonade. Tomorrow, it will keep you warm!
++ set Step 1 | Turn the pictures into sentences | 🧥 Look at the diagram and answer. | chart=coat
+Used plastic bottles [[are collected]] (collect). :: are + V3.
+They ___ by colour. :: are sorted|sort|are sorting :: sort by colour.
+Next, the caps and the labels are [[removed]] (remove). :: are + V3.
+After that, the bottles are washed ___ hot water. :: in|on|at :: in hot water.
+Once they [[have been washed]] (wash), they are cut into small pieces. :: Once + have been + V3.
+The pieces are melted ___ 260 degrees. :: at|on|by :: at + nhiệt độ.
+The liquid is pressed ___ tiny holes. :: through|over|across to :: through: xuyên qua.
+“to make threads” tells you ___. :: why|where|how long :: Mục đích.
+Find the mistake: “The bottles are cutted into pieces.” :: cutted|bottles|into :: cut, cut, cut.
+How many stages are there? [[8|eight]] :: Tám bước.
+~First, the bottles are sorted by colour. :: be sorted by.
+~The labels are removed before the bottles are washed. :: before + câu.
++ write Step 2 | Describe steps 1 to 5 | 65 | chart=coat
+<p>The diagram below shows how plastic bottles are turned into a jacket.</p><p>Describe steps 1 to 5. Use the passive.</p>
+STEP Steps 1–3 | **To begin with,** … · **Next,** … | 30
+STEP Steps 4–5 | **After that,** … · **Once** … **have been** … | 35
+CHECK Passive in every step | Four different order words | how and where | No “you” and no “they do”
+MODEL
+To begin with, used plastic bottles are collected and taken to a factory, where they are sorted by colour. Next, the caps and the paper labels are removed, as they are made of other materials.
+After that, the bottles are washed in hot water, so that no lemonade or dirt is left on them. Once they have been cleaned, they are cut into small, thin pieces, which look a little like snow.
+@dict Forty-one jars
+Woman: Boys, these jars must be [[thrown]] away. // Student: Mum, they can be [[recycled]]!
+Woman: By whom? // Student: By us. They’re natural [[resources]].
+Woman: They have been [[standing]] here since March. // Student: We’re building a [[house]].
+Woman: Out of [[jam]] jars? // Student: Walls let in more light that way.
+Woman: And where will the jam be kept? // Student: In the old [[socks]].
+Woman: That’s it. You’ve used [[up]] my patience.
