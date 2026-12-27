@@ -1,0 +1,153 @@
+# 36 | Mock test 9, part 2 | trophy | Mock test 9: Writing (2 tasks, 60 minutes) and Speaking (3 parts) · the end of IELTS 5.5–6.0
+mins 20 40 30
+path Mock test 9, part 1: Listening and Reading | A complete Writing test and a complete Speaking test | Your four scores · what to do before IELTS 6.0–6.5
+book Write down your four scores and one goal for each skill · Keep your Formula bank: you will need it again
+app Speaking app: Part 2, all the stories of this course (choose your three best ones)
+@page report | Writing Task 1 | Test – Writing Task 1 | 20 minutes · at least 150 words | The same school, fifteen years later. What has changed, and what hasn’t? Go!
++ timer 20
++ write Test | Your report | 150 | chart=school
+<p>The maps below show the grounds of Fairfield School in 2010 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction and overview | | 60
+STEP The west of the grounds | | 50
+STEP The east of the grounds | | 40
+CHECK What has stayed the same? | been replaced by, turned into, added | in the west, to the south of | No reasons, no opinion | At least 150 words
+MODEL
+The maps illustrate how the grounds of Fairfield School changed between 2010 and 2025.
+Overall, the school has become considerably greener, as areas that used to be covered with concrete have been given back to nature. A new building has also been added, whereas the main building and the sports field have stayed the same.
+The most noticeable changes can be seen in the west. In 2010, there was a large playground to the south-west of the school. It has since been divided into two parts: the northern half has been turned into a vegetable garden, and a pond has been created in the southern half, close to School Road. In addition, a library has been built on the empty ground directly next to the school. The row of trees along the western side has not been touched.
+There have been fewer changes in the east. The car park, which was located to the right of the school, has been removed and replaced by solar panels. The sports field to the south of it is still in the same place and has kept its original size.
+@page write | Writing Task 2 | Test – Writing Task 2 | 40 minutes · at least 250 words | Your last essay on this level. Five minutes to think, thirty to write, five to check. You know how!
++ timer 40
++ write Test | Your essay | 250
+<p>In many parts of the world, the number of wild animals is falling rapidly.</p><p>What are the main causes of this problem, and what measures could be taken to solve it?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>
+STEP Introduction | | 40
+STEP Body 1: causes | | 85
+STEP Body 2: solutions | | 85
+STEP Conclusion | | 40
+CHECK Two causes, two solutions | Who, how, with what result? | because or because of? | nature without “the” | At least 250 words
+MODEL
+In recent decades, many kinds of wild animals have become rare, and some of them have disappeared completely. This essay will discuss the main reasons for this development and suggest some measures that could be taken to stop it.
+There are two main causes of this problem. The first is the loss of the places where animals live. Because the human population is growing, more land is needed for farms, roads and cities, which means that forests are cut down and rivers are changed. Even common birds are affected. In my village, for example, there used to be swallows under every roof, but they have not come back since the old barns were replaced by modern houses. The second cause is hunting. As people are prepared to pay a lot of money for ivory or rare fish, animals are killed faster than they can have young.
+Several measures could be taken to tackle these problems. First of all, governments should create more protected areas and connect them with each other, so that animals can move freely. This would be possible by building green bridges over motorways, as some countries have already done. Secondly, hunting must be controlled more strictly. However, a law alone is not enough. If local people earned money as rangers or guides, a living elephant would be worth more to them than a dead one, and they would protect it.
+In conclusion, wild animals are disappearing mainly because we take away their space and because they are hunted. If the authorities protect more land and local people benefit from it, the situation can be improved. However, no measure will work unless the demand for products made from wild animals comes to an end.
+@page speak | Speaking | Test – Speaking | Parts 1, 2 and 3 · about 14 minutes for each student | Your teacher is the examiner. Your partner listens and fills in the check list. Then change. Smile, you’ve done this before!
++ text
+<h3>Part 1 · 4 minutes</h3><p><b>Environment</b></p><ol class="cues"><li>Is there anything that you do to protect the environment?</li><li>What did you learn about nature at school?</li><li>Is the air clean in the place where you live?</li></ol><p><b>Travel and nature</b></p><ol class="cues"><li>Do you prefer the mountains or the sea?</li><li>How do you usually travel when you go on holiday?</li><li>Would you like to live in the countryside one day?</li></ol>
++ text
+<h3>Part 2 · 3 minutes</h3><p>You have <b>one minute</b> to prepare and <b>one to two minutes</b> to speak.</p><p><b>Describe a place where you can relax in nature.</b></p><ul class="cues"><li>where this place is</li><li>how you found it</li><li>what you usually do there</li><li>and explain why it helps you to relax</li></ul>
++ timer
++ text
+<h3>Part 3 · 5 minutes</h3><ol class="cues"><li>Why do people who live in cities need parks?</li><li>Do you think that tourism is good or bad for nature?</li><li>Why do some people not care about the environment?</li><li>What could be done to change their minds?</li><li>Will people live differently in thirty years?</li></ol><h3>Check list for your partner</h3><ul class="cues"><li>Did he or she make notes with key words only?</li><li>Did he or she speak for more than one minute in Part 2?</li><li>Did you hear one cause and one solution in Part 3?</li><li>Did you hear general sentences: people tend to, on the whole, in general?</li><li>Which answer did you like best? Tell your partner why!</li></ul>
+@hw
+@page tick | Review | The whole level in 40 sentences | Units 13 to 18 · 20 questions on words and grammar, 20 on formulas | You’ve come a long way since the words that have no home. Show what has stayed!
++ set Words | Words and grammar of all six Units
+I need to [[brush]] up on my French before the trip. :: Unit 14: brush up on.
+She speaks with a strong Scottish ___. :: accent|gesture|feedback :: Unit 13.
+He spent the whole day ___ for the exam. :: revising|to revise|revise :: spend time + V-ing.
+I’d never seen a whale before, and I couldn’t believe my eyes. Which tense is “I’d never seen”? :: past perfect|present perfect|past simple :: had + V3.
+This article is not objective. It’s completely [[biased]]. :: Unit 15: thiên vị.
+Ann is ___ engineer. :: an|a|the :: Nghề nghiệp: a / an.
+They spread a [[rumour]] about the teacher, but it wasn’t true. :: Unit 15: tin đồn.
+It was ___ a good film that I watched it twice. :: such|so|too :: such a … that.
+The older the phone is, the ___ it gets. :: slower|slow|slowest :: Unit 16: the …, the ….
+You can rely [[on]] her. :: rely on.
+The bridge ___ since May. It’s still closed. :: has been repaired|was repaired|is repaired :: since: hiện tại hoàn thành bị động.
+Wind and sunlight are [[renewable]] sources of energy. (NEW) :: Unit 17.
+We had our roof ___ last year. :: painted|paint|painting :: have something done.
+You [[mustn’t]] drop litter. It’s forbidden. :: Unit 18: mustn’t.
+They’re late. They ___ missed the bus. :: must have|should|can’t :: must have + V3.
+The local [[authorities]] have closed the road. (AUTHORITY) :: Unit 18.
+We should raise ___ of this problem. :: awareness|priority|measure :: raise awareness of.
+Thick walls prevent the house from [[getting]] (get) hot. :: prevent … from + V-ing.
+~The film was so boring that we left. :: so … that.
+~They should have told us earlier. :: should have + V3.
++ set Formulas | Formulas of all six Units
+A graph with ups and downs: The figure ___ between 20 and 30. :: fluctuated|accounted|replaced :: Unit 13.
+The number of learners reached a [[peak]] of 125 in 2025. (highest point) :: Unit 13: reach a peak.
+“Some people think … Others believe …” You must write about ___. :: both views|causes|one view only :: Unit 14.
+While there is some truth in this, I would [[argue]] that … :: Unit 14.
+“To what extent do you agree?” I ___ agree. (80%) :: largely|hardly|slightly :: Unit 15.
+Every click leads to the next, [[which]] means that nobody stops. :: Unit 15.
+… However, this does not [[mean]] that a child needs four hours a day. :: Unit 15.
+A table for one year: ___ :: compare the figures|describe the rise|describe the fall :: Unit 16.
+Libraries [[accounted]] for 41%. :: Unit 16: account for.
+___ the pie chart, the wrong size was the main reason. :: Turning to|Turn at|Turned of :: Unit 16.
+Two charts: how many overviews? [[one|1]] :: Unit 16: một tổng quan.
+The leaves [[are picked]] (pick) by hand. :: Unit 17: bị động.
+Overall, there are eight stages, beginning ___ the picking of the leaves. :: with|at|from :: Unit 17.
+[[Once]] they have been washed, they are cut. (as soon as: O…) :: Unit 17.
+The factory has been ___ a museum. :: turned into|accounted for|made by :: Unit 17: bản đồ.
+There are two main reasons [[for]] this. :: Unit 18.
+This could be done by ___ more trees. :: planting|plant|to plant :: Unit 18: by + V-ing.
+No measure will work [[unless]] people change their habits. :: Unit 18.
+~Overall, the area has changed completely. :: Unit 17: tổng quan bản đồ.
+~In this way, fewer cars would be needed. :: Unit 18: kết quả.
+@page write | Writing | Writing – Your second version | Your teacher’s feedback on Mock test 9 | Two hundred and fifty words, one last time. Make them shine!
++ set Step 1 | Read the feedback | ✅ What would you do?
+Your teacher wrote “Task 1: no overview”. ___ :: Add two sentences after the introduction.|Add a conclusion with your opinion.|Add more numbers. :: Thiếu tổng quan.
+“You describe the maps one after the other.” ___ :: Compare old and new in the same sentence.|Write them in the opposite order.|Draw them. :: So sánh trong một câu.
+Your essay is about “animals” in general, but the question asks about [[wild]] animals. :: Đọc kỹ đề.
+Three causes in five lines. ___ :: Choose two and explain them.|Add a fourth one.|Number them. :: Ít ý, giải thích kỹ.
+“Government should make laws.” Which little word is missing? [[The]] government should make laws. :: the government.
+You wrote “animals are important” four times. ___ :: Say it once, and use the space for an example.|Say it again.|Write it in capitals. :: Tránh lặp.
+“If local people would earn money …” Correct: If local people [[earned]] money … (EARN) :: Điều kiện loại 2.
+How much time do you need to check an essay? About ___ :: five minutes|thirty minutes|no time :: 5 phút.
+~Compare the old map with the new one. :: compare … with.
+~Every cause needs an explanation and an example. :: every + số ít.
++ write Step 2 | Write the Task 2 essay again | 250
+<p>In many parts of the world, the number of wild animals is falling rapidly. What are the main causes of this problem, and what measures could be taken to solve it?</p><p>Write a better version of your own essay. Do not copy the sample answer.</p>
+STEP Introduction | **In recent years,** … · **This essay will** … | 40
+STEP Body 1: causes | **This is mainly due to** … · **Another factor is** … · **As a result,** … | 85
+STEP Body 2: solutions | **There are several ways to** … · **by** … **-ing** · … **would encourage** … | 85
+STEP Conclusion | **To sum up,** … · **If** … **work together,** … | 40
+CHECK Every correction from your teacher | because + sentence, because of + noun | A new example | At least 250 words
+MODEL
+In recent years, scientists have warned that wild animals are disappearing in almost every country. This essay will look at the causes of this worrying trend and at some ways in which it could be stopped.
+This is mainly due to modern farming. In order to produce cheap food, farmers use chemicals that kill insects, and birds and frogs then have nothing to eat. Fields have become so large that there are no hedges or trees left where a fox or a hedgehog could hide. Another factor is pollution. Plastic bags are mistaken for food by turtles, and noise from ships makes it hard for whales to find each other. As a result, even animals that nobody hunts are in danger.
+There are several ways to deal with this. To begin with, governments could support farmers who leave a part of their land to nature. This would encourage them to plant hedges and to use fewer chemicals, without losing money. In addition, companies should be made to reduce plastic packaging, since most of the waste in the sea comes from the land. Individuals can also do something by turning a corner of their garden into a wild place. In my parents’ garden, there is a small pond that was dug only two years ago, and it is already the home of eleven frogs.
+To sum up, wild animals are suffering because of the way in which we produce our food and our waste. If farmers, companies and ordinary people work together, many species can still be saved. We should not wait until the last frog has stopped singing.
+@dict The last lesson
+Student: Is it [[over]]? // Teacher: Yes. You’ve finished all [[thirty]]-six Days.
+Student: What do I do with my [[Formula]] bank? // Teacher: Keep it. It gets better every year, like [[cheese]].
+Student: And the parrot, the goat and the [[clown]]? // Teacher: They’ll miss you.
+Student: Will the next course be harder? // Teacher: Yes. But you’ll be [[stronger]].
+Student: Can we have a [[holiday]] first? // Teacher: Of course. Until Monday.
+Student: Today is [[Sunday]]. // Teacher: Exactly.
+@listen Extra practice | Extra listening – The woman who counts birds | Sentence completion · 10 questions | She gets up at four, sits in a field and counts. For forty years! Listen once, as in the test.
+rub Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.
+post Is there anything that you would like to count for forty years?
+pre “A volunteer” ___. :: works without being paid|earns a lot|is a kind of bird :: Tình nguyện viên.
+pre The sentence in your book says “began”. The speaker may say “___”. :: started|finished|slept :: Từ đồng nghĩa.
+pre Before you listen, look at each gap and guess ___. :: what kind of word it is|the speaker’s name|the time :: Đoán loại từ.
+---
+P Mrs Green began to count birds after her husband had given her a [[notebook]]. :: Chồng tặng một <b>notebook</b>.
+P She always sits on the same wooden [[box]]. :: ngồi trên cái <b>box</b> gỗ cũ.
+P The best time to count is the first [[hour]] after sunrise. :: một <b>hour</b> sau khi mặt trời mọc.
+P She does not need to see the birds, because she knows their [[songs|song]]. :: nhận ra qua <b>songs</b>.
+P The bird that has become most rare is the [[cuckoo]]. :: <b>cuckoo</b>, chim cu, còn rất ít.
+P The number of birds in her field has fallen by [[half]]. :: giảm một <b>half</b>.
+P One bird that did not live there before now arrives because the [[winters]] are warmer. :: vì <b>winters</b> ấm hơn.
+P Her numbers helped to stop the construction of a [[road]]. :: ngăn được một con <b>road</b>.
+P Her granddaughter now counts with a [[phone]]. :: cháu gái đếm bằng <b>phone</b>.
+P Her advice for beginners is to sit still and be [[bored]]. :: hãy ngồi yên và <b>bored</b>.
+---
+Host: Good morning. It’s half past five, it’s cold, and I’m in the middle of a wet field with Mrs Green, who has been a volunteer for the national bird count for forty years. Mrs Green, may I speak, or will I frighten them?
+Mrs Green: You may speak, dear, but don’t wave your arms.
+Host: How did it all begin?
+Mrs Green: With a birthday. I’d hoped for a necklace, and my husband gave me a notebook. I was so annoyed that I went out for a walk with it. I sat down over there, and because I had nothing else to do, I wrote down every bird that I saw. There were forty-one. I came back the next day.
+Host: And you’ve been sitting here ever since? That box looks rather old.
+Mrs Green: It’s a box for apples. I’ve bought three proper chairs over the years, but I always come back to this one. It’s just the right height.
+Host: Why so early in the morning?
+Mrs Green: The first hour after sunrise is when they tell each other the news. After that, they’re busy with breakfast, and you don’t hear much.
+Host: You keep saying “hear”. Don’t you have to see them?
+Mrs Green: Not at all. My eyes aren’t what they used to be. But I know their songs. It’s like hearing your sister on the phone. You don’t ask who it is.
+Host: What has changed in forty years?
+Mrs Green: Oh, a lot, and I don’t like it. In my first spring, there was a cuckoo in every wood. You couldn’t sleep for the noise. Last year, I heard one, once. And if you take all the birds together, there are only half as many in this field as there used to be.
+Host: That’s sad. Is there any good news?
+Mrs Green: Well, there’s a little white heron that I’d only ever seen in Spain. It stays here now, because the winters are so mild. So I’m pleased to see him, and I’m worried to see him.
+Host: Some people might say, “What’s the use of counting?”
+Mrs Green: They did say that. And then the council wanted to build a road, right here where you’re standing. I went to the meeting with thirty years of notebooks in a shopping trolley. Nobody could argue with that. You can’t protect a thing if you don’t know that it’s there.
+Host: And who will do it after you?
+Mrs Green: My granddaughter. She uses a phone for it, and it draws lovely maps. Mine only drops in the mud.
+Host: One last question. What’s your advice for somebody who’d like to start?
+Mrs Green: Sit down, keep still and be bored. For the first ten minutes, there’s nothing. And then, my dear, there’s everything. Shh! Did you hear that?

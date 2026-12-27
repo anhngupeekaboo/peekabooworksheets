@@ -206,3 +206,11 @@
 🚇 tunnel
 🔌 appliance
 📉 consumption
+🚗 congestion
+⛽ petrol
+⛔ restrict
+🧾 fine
+🌆 urban
+🏘️ resident
+🥇 priority
+➡️ result in

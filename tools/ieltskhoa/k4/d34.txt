@@ -1,0 +1,180 @@
+# 34 | Unit 18 Challenge: Green choices | trophy | Complete 5–6.5 SB page 56 · Destination B2 pages 96–97 (more practice, Unit 15)
+nomatch 1
+mins 5 5 8 7 50 15
+path Everything from Day 25 to Day 33 | Formula bank · Formula challenge · a full Task 2 essay in 40 minutes · better words, higher band | Mock test 9, part 1: Listening and Reading
+book Destination B2 pages 96–97 · Read your corrected report (Day 29) and essay again · Sleep well before Mock test 9
+app Speaking app: Part 3, Life in a green city (tell it again with better words)
+@flash words of Units 17 and 18
+old packaging, disposable, authorities, measure, awareness, alternative, charity, rare, ventilation, insulation, consumption, appliance, congestion, resident, priority, result in
+@use die out | to become less and less common and then disappear | Many old jobs have died out. | mất dần, biến mất
+Some languages are slowly dying ___. :: out|off up|over|down :: Phrasal verb <b>die out</b>: mất dần.
+Smoking can result ___ serious illness. :: in|to|from|at :: Phrasal verb <b>result in</b>.
+We need to raise ___ of this problem. :: awareness|priority|consumption|insulation :: <b>raise awareness of</b>.
+What’s the alternative ___ this plan? :: to|of|for|than :: <b>an alternative to</b>.
+Safety must be given ___. :: priority|prior|prioritise|priorities to :: <b>give priority</b>: ưu tiên.
+The new rules are quite ___. Cars may not enter after nine. :: restrictive|restrict|restriction|restricted by :: Sau are quite cần tính từ: đuôi <b>-ive</b>.
+How much electricity do we ___ every day? :: consume|consumption|consumer|consuming :: Chỗ trống cần động từ.
+These birds are ___ seen in winter. :: rarely|rare|rarity|rarer :: Bổ nghĩa cho động từ seen cần trạng từ.
+The best [[solution]] is often the simplest one. (SOLVE) :: Sau The best cần danh từ: đuôi <b>-tion</b>.
+A [[poorly]] insulated house wastes a lot of energy. (POOR) :: Bổ nghĩa cho insulated cần trạng từ: thêm <b>-ly</b>.
+@bank The new formulas of Units 17 and 18. Choose one, say your own sentence, then tap to check.
+You want to describe a step in a process. :: Kitchen waste is collected in bins.|You collect kitchen waste.|They are collecting waste. :: Unit 17: bị động.
+Formula: [[Once]] the bottles have been washed, they are cut. (O…) :: Unit 17: Once + have been V3.
+You want to begin the overview of a process. :: Overall, there are eight stages, beginning with …|There are two main reasons for this.|Admittedly, … :: Unit 17: hai đầu quy trình.
+Formula: The process can be [[divided]] into two main parts. (DIVIDE) :: Unit 17: chia phần.
+You want to close a natural cycle. :: The cycle then begins again.|In conclusion, I agree.|The figure doubled. :: Unit 17: khép vòng.
+You want to describe a change on a map. :: The factory has been replaced by a park.|The factory accounted for a park.|The factory rose to a park. :: Unit 17: bản đồ.
+Formula: Where there [[used]] to be a field, there is now a car park. :: Unit 17: xưa và nay.
+You want to open the causes paragraph. :: There are two main reasons for this problem.|There are several measures that could be taken.|The diagram shows … :: Unit 18: nguyên nhân.
+You want to explain a cause. :: This is because …|Turning to …|respectively :: Unit 18: giải thích.
+Formula: This could be done [[by]] opening repair shops. :: Unit 18: by + V-ing.
+You want to show the result of a solution. :: In this way, fewer cups would be thrown away.|In 2025, fewer cups were thrown away.|By far the fewest cups :: Unit 18: would.
+Formula: No measure will work [[unless]] people change their habits. :: Unit 18: kết bài.
+@page 123 | Writing Task 2 | Formula challenge – Causes and solutions | 15 questions against the clock | Two teams, one sick planet. Find the cause, then find the cure!
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+“Why is this happening, and what can be done?” Which plan? :: causes, then solutions|both views|to what extent :: Hai câu hỏi.
+There are two main reasons [[for]] this. :: reasons for.
+The first reason ___ that people are busy. :: is|are|has :: The first reason is that.
+The noise is ___ by lorries. :: caused|because|cause :: be caused by.
+[[Because]] of the heat, the school was closed. (reason + noun) :: because of + danh từ.
+Cheap clothes ___ to more waste. :: lead|result|cause :: lead to.
+We could solve this by [[building]] (build) more flats. :: by + V-ing.
+Which one is too weak? :: Somebody should do something.|The city should plant trees.|Schools could start a garden. :: Không rõ ai, việc gì.
+We should encourage people ___ to work. :: to walk|walking|walk :: encourage somebody to V.
+Experts suggest [[planting]] (plant) more trees. :: suggest + V-ing.
+As a result, there would be ___ accidents. :: fewer|less|least :: fewer + đếm được.
+If the bus [[were|was]] (be) free, more people would use it. :: Điều kiện loại 2.
+A new idea in the conclusion? ___ :: Never.|Always.|Only a funny one. :: Không ý mới.
+~In recent years, this has become a serious problem. :: In recent years: hiện tại hoàn thành.
+~The situation can be improved if we act now. :: can be + V3.
+@page write | Writing test | Writing test – A full Task 2 essay | 40 minutes to write, 10 minutes to repair | Five minutes to plan, thirty to write, five to check. Ask “why?” twice before you begin!
++ timer 40
++ write Test | Your essay | 250
+<p>Children and teenagers today spend far less time in nature than their parents did at the same age.</p><p>What are the causes of this, and what can be done to change it?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>
+STEP Introduction | | 40
+STEP Body 1: causes | | 85
+STEP Body 2: solutions | | 85
+STEP Conclusion | | 40
+CHECK Two causes, both explained | A solution for each cause | Who, how, with what result? | No contractions | At least 250 words
+MODEL
+In recent years, many people have noticed that the young hardly ever play outside. While their parents spent whole summers in forests and rivers, today’s children know them mainly from films. This essay will look at the reasons for this and suggest some ways of bringing them back.
+There are two main causes. The first is that children have much less free time than in the past. Many of them have extra lessons until the evening, and when they finally come home, they are tired, so a screen is the easiest kind of entertainment. The second cause is fear. Because of the traffic, parents are afraid to let their children walk to a park alone. My father, for example, went fishing with his friends when he was eight, whereas my younger brother is not even allowed to cross our street. As a result, a day in nature has become something that needs a car, a plan and an adult.
+Several measures could be taken to tackle this. Firstly, schools should take their pupils outside regularly, not just once a year. Biology, sport and even mathematics can be taught in a forest, and this would not cost families any extra time. Secondly, the authorities could make it safer to go out by building paths for pedestrians and small parks in every part of the city. If parents knew that there were no cars on the way, they would worry less, and more children would play outdoors after school.
+In conclusion, young people spend little time in nature mainly because they are busy and because their parents are worried. If schools and cities work together, this can be changed. However, no measure will help unless adults also put their phones away and go outside with them.
++ set Step 2 | Find and repair · 12 mistakes from real students | 🔧 Correct the mistake in each sentence. Then look for the same mistake in your partner’s essay.
+“There are two main <u>reason</u> for this.” Correct: There are two main [[reasons]] for this. :: two + số nhiều.
+“The reason is <u>because</u> parents are afraid.” Correct: The reason is [[that]] parents are afraid. :: The reason is that.
+“<u>Because of</u> children are busy, …” Correct: [[Because|As|Since]] children are busy, … :: Because + câu.
+“Schools should <u>to take</u> children outside.” Correct: Schools should [[take]] children outside. :: should + V.
+“<u>Less</u> children play outside.” Correct: [[Fewer]] children play outside. :: children đếm được.
+“This will solve all the problems of the world.” Better: ___ :: This could improve the situation.|This solves everything.|This must be perfect. :: Thận trọng: could.
+“I suggest <u>to build</u> more parks.” Correct: I suggest [[building]] more parks. :: suggest + V-ing.
+“Parents don’t let their children <u>to go</u> out.” Correct: … don’t let their children [[go]] out. :: let somebody + V.
+“The nature is good for children.” ___ :: Nature is good for children.|A nature is good for children.|The natures are good for children. :: nature không có the.
+“Phones are bad. Phones are very bad.” What is missing? :: an explanation|another “very”|a phone :: Thiếu giải thích.
+~Schools should take their pupils outside regularly. :: should + V.
+~Parents are afraid to let their children walk alone. :: let somebody + V.
+@page speak | Speaking Part 3 | Speaking – Better words, higher band | A green city, version two | Say it again, but this time, take the good words out of the cupboard!
++ upgrade From band 5 to band 6
+There are too many cars. => <b>Traffic congestion</b> is getting worse and worse.
+People throw away many things. => We live in a <b>throwaway society</b>.
+The government must do something. => The authorities should <b>take measures to tackle this</b>.
+People don’t know about it. => We need to <b>raise public awareness</b>.
+Buses are better than cars. => Public transport should be <b>given priority</b>.
+It won’t work if people don’t help. => <b>No measure will work unless</b> people change their habits.
++ dee Part 3: Green choices, one more time
+Q Should people be punished if they don’t recycle?
+D I’m not sure that| punishment is the best way. // To some extent, yes,| but only if it’s easy to do.
+Ex People usually change their habits| when it’s simple and when their neighbours do it, too. // If there’s no bin nearby,| a fine is simply unfair.
+Eg In my street, for instance,| nobody sorted their rubbish until a colourful set of bins appeared at the corner. // On the other hand,| a small fine worked very well for plastic bags.
+S **I’m not sure that** punishment is the best way. **People usually change their habits** when it’s simple and when their neighbours do it, too. **In my street, for instance,** nobody sorted their rubbish until a colourful set of bins appeared at the corner. **On the other hand,** a small fine might work for people who can do it but don’t want to.
+Q What could schools do to teach children about nature?
+D First of all,| they could take the lessons outside. // The best thing would be| a school garden.
+Ex You can’t learn to love a tree| from a worksheet. // If children grow something themselves,| they begin to care about it.
+Eg A friend of mine, for example,| teaches maths by measuring trees. // At my old school,| we had six chickens, and nobody ever forgot to feed them.
+S **First of all,** they could take the lessons outside. **You can’t learn to love a tree** from a worksheet. **A friend of mine, for example,** teaches maths by measuring trees, and her pupils are never bored. **If children grow something themselves,** they begin to care about it. **At my old school,** we had six chickens, and nobody ever forgot to feed them.
+@hw
+@page quiz | Vocabulary | Unit 18 Test | Words, modal verbs and essay sentences · 20 questions | Twenty green questions. Please recycle your mistakes!
++ set Test | Unit 18
+Cups that are used only once are [[disposable]]. (DISPOSE) :: dùng một lần.
+Rubbish on the street is ___. :: litter|leftovers|packaging :: rác vứt bừa.
+You ___ wear a tie. It’s your choice. :: don’t have to|mustn’t|can’t :: Không bắt buộc.
+The lights are off. They ___ be asleep. :: must|mustn’t|should have :: Chắc là.
+We [[should]] have booked a table. Now it’s full. (it was a mistake not to) :: should have + V3.
+Because [[of]] the fog, the plane was late. :: because of + danh từ.
+Bad roads ___ accidents. :: result in|result from|are caused by :: result in + hậu quả.
+Can you recommend ___ here? :: eating|to eat|eat :: recommend + V-ing.
+Thick walls prevent the heat [[from]] coming in. :: prevent … from.
+They made us ___ outside for an hour. :: wait|to wait|waiting :: make somebody + V.
+A washing machine and a toaster are kitchen [[appliances]]. (electrical machines: a…) :: đồ điện gia dụng.
+Air must be able to ___ in the room. :: circulate|tackle|restrict :: lưu thông.
+A person who lives in a town is a [[resident]]. (RESIDENCE) :: cư dân.
+The top [[priority]] is to help the children. (PRIORITISE) :: Sau top cần danh từ.
+The town ran a ___ to get people on their bikes. :: campaign|heatwave|chimney :: chiến dịch.
+“This essay will ___ the causes.” :: discuss|discuss about|talk :: discuss + tân ngữ.
+Many bears are losing their homes, and some kinds are dying [[out]]. :: die out.
+No plan will work ___ people help. :: unless|if|because :: trừ khi.
+~We must take measures to tackle this problem. :: take measures to V.
+~This would encourage people to use the bus. :: encourage somebody to V.
+@page spell | Vocabulary | Use of English – Unit 18 | Collocations and word families from Day 30 to Day 33 · 20 questions | A supermarket for ugly carrots, and a town in the dark. Read the whole text first!
++ mcz The ugly carrots
+A carrot with two legs is not a pretty sight, and for a long time, no supermarket wanted it. In Europe, millions of tons of fruit and vegetables {1} up in the bin every year just because they don’t look right. It’s a waste of water, of petrol and of work.
+In 2014, a French supermarket decided to {2} the problem in an unusual way. It ran a {3} with huge posters of “the ridiculous potato”, “the failed lemon” and “the ugly carrot”. They were 30 per cent cheaper than their beautiful brothers. To prove that they tasted just as good, the shop sold ugly soup and ugly orange juice.
+It {4} in a surprise. The shelves were empty on the first day, and the idea {5} public awareness all over the world. A {6} number of shops in other countries {7} up the idea.
+Of course, ugly fruit alone can’t solve everything. Most food is wasted at home, not in shops. We could all do our part {8} planning our meals, and there’s nothing wrong with eating {9} on a Monday. But the next time you see a tomato with a nose, give it {10}. It has waited long enough.
+- end|clear|look|cool :: Phrasal verb <b>end up</b>: rốt cuộc nằm ở.
+- tackle|restrict|reuse|insulate :: <b>tackle a problem</b>: giải quyết vấn đề.
+- campaign|charity|measure of|shelter :: <b>run a campaign</b>: tổ chức chiến dịch.
+- resulted|led|caused|came :: Đi với in: <b>result in</b>.
+- raised|rose|lifted up|grew :: <b>raise awareness</b>: nâng cao nhận thức.
+- large|big deal|much|wide of :: <b>a large number of</b>: một số lượng lớn.
+- took|made|did|brought :: Phrasal verb <b>take up</b> an idea: hưởng ứng.
+- by|with|for|from :: <b>by</b> + V-ing: bằng cách.
+- leftovers|litter|landfill|appliances :: <b>eat leftovers</b>: ăn đồ thừa.
+- priority|alternative|awareness|consumption :: <b>give priority to</b>: ưu tiên.
++ wform A town without lights
+Fulda, a small town in Germany, had a problem that most people never notice: too much light. At night, the sky was orange instead of black, and it was [[=POSSIBLE>impossible]] to see the stars. Insects flew around the lamps until they died, and their numbers were falling at a [[WORRY>worrying]] speed.
+The town found a [[SURPRISE>surprisingly]] simple solution. It did not switch off the lights. It just turned them down, and it made sure that they shone onto the pavement and not into people’s bedrooms. Hardly anyone noticed the [[REDUCE>reduction]] of the light. Energy [[CONSUME>consumption]] fell at once. Churches and old [[BUILD>buildings]], which used to be lit all night, now go dark at eleven.
+At first, some people were [[FRIGHTEN>frightened]]. They thought that there would be more [[CRIMINAL>crime]]. The police checked the numbers [[CAREFUL>carefully]], but nothing had changed.
+Today, [[TOUR>tourists]] come to Fulda just to look up. On a clear night, you can see thousands of stars above the market square, and it is [[COMPLETE>completely]] free. “We didn’t build anything,” says a guide. “We only took something away.”
+- Trước danh từ speed cần tính từ: đuôi <b>-ing</b>, đáng lo.
+- Bổ nghĩa cho tính từ simple cần trạng từ: thêm <b>-ly</b>.
+- Sau the, trước of cần danh từ: đuôi <b>-tion</b>.
+- Sau Energy cần danh từ: đuôi <b>-tion</b>.
+- Sau old cần danh từ số nhiều.
+- Sau were, chỉ cảm giác của người: đuôi <b>-ed</b>.
+- Sau more cần danh từ: <b>crime</b>, tội phạm nói chung.
+- Bổ nghĩa cho động từ checked cần trạng từ.
+- Chủ ngữ của come cần danh từ chỉ người, số nhiều.
+- Bổ nghĩa cho tính từ free cần trạng từ.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the essay again | Same question, fresh air. Open the window and start again!
++ set Step 1 | Check your essay | ✅ What would you do?
+You wrote three causes and one solution. ___ :: Find a solution for each cause, and take out the weakest cause.|Add a fourth cause.|Leave it. :: Cân bằng nguyên nhân và giải pháp.
+“Parents should do something.” Say what: Parents could [[take]] their children to the forest once a week. (t…) :: Giải pháp cụ thể.
+Your solution doesn’t fit your cause. ___ :: Change one of them.|Nobody will notice.|Write it bigger. :: Phải khớp nhau.
+“Because of parents are worried” → “[[Because|As|Since]] parents are worried” :: Because + câu.
+You wrote “I think” nine times. ___ :: Take most of them out: this question doesn’t ask for your opinion.|Write it ten times.|Write “I believe” nine times. :: Bớt I think.
+Your essay has 212 words. Which part can grow? :: the explanation of a cause|the title|the introduction only :: Giải thích thêm.
+Check every “should”. After “should”, there is never a “[[to]]”. :: should + V.
+Your conclusion begins with “In a nutshell, guys”. ___ :: In conclusion, …|Well, …|Bye bye, … :: Văn viết trang trọng.
+~Every solution should fit one of the causes. :: should + V.
+~Explain how your solution would work. :: how + câu.
++ write Step 2 | Write the essay again | 250
+<p>Children and teenagers today spend far less time in nature than their parents did at the same age. What are the causes of this, and what can be done to change it?</p><p>Write a better version of your own essay. Do not copy the sample answer.</p>
+STEP Introduction | **In recent years,** … · **This essay will** … | 40
+STEP Body 1: causes | **There are two main reasons for this.** · **This is because** … · **As a result,** … | 85
+STEP Body 2: solutions | **Several measures could be taken** … · **by** … **-ing** · **In this way,** … **would** … | 85
+STEP Conclusion | **To sum up,** … · **unless** … | 40
+CHECK Every correction from your teacher | Two causes, two solutions | A new example | At least 250 words
+MODEL
+In recent years, playing outdoors has become unusual for many young people. Whereas their parents climbed trees and swam in lakes, they spend most of their free time inside four walls. This essay will discuss the main reasons for this change and suggest some possible solutions.
+There are two main reasons for this. First of all, more and more families live in cities, where there are few green places. If the nearest forest is an hour away, a visit becomes an event and not a habit. Another factor is technology. Video games and social networks are designed to keep people on the sofa, and they offer an adventure without rain or insects. As a result, many children feel bored after ten minutes in a park. My cousin, for instance, once asked where he could switch the birds off.
+Several measures could be taken to improve the situation. To begin with, cities could bring nature closer by turning empty car parks into gardens where children are allowed to dig, climb and get dirty. In this way, they would not need a car to touch a tree. In addition, charities and sports clubs could organise weekends in the countryside and offer them at a low price. Once young people have made a fire or seen a wild animal with their friends, a screen seems much less exciting.
+To sum up, young people have lost touch with nature because of life in the city and the attraction of their devices. The situation can be improved if we create green places near their homes and give them something to do there. However, nothing will change unless we accept that children sometimes come home with dirty shoes.
+@dict A carrot with two legs
+Man: Excuse me, this [[carrot]] has two legs. // Woman: Yes, sir. That’s why it’s [[cheaper]].
+Man: Can it [[walk]]? // Woman: Not very far.
+Man: And this [[potato]] looks like my uncle. // Woman: Would you like a [[bag]] for him?
+Man: No, thanks. I’ve brought my own. Do they [[taste]] the same? // Woman: The potatoes? Better than your uncle, I hope.
+Man: I’ll take the whole [[family]]. // Woman: Shall I cut them for you?
+Man: How can you say that in front of them?

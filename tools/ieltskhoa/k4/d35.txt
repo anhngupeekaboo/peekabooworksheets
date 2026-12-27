@@ -1,0 +1,280 @@
+# 35 | Mock test 9, part 1 | quiz | Mock test 9: Listening (4 parts, 30 minutes) and Reading (3 passages, 60 minutes)
+mins 7 7 8 8 20 20 20
+path Unit 18 Challenge · all formulas of Units 17 and 18 | A complete Listening test and a complete Reading test | Mock test 9, part 2: Writing and Speaking · your band after level 5.5–6.0
+book Write your Listening and Reading scores next to the ones from Mock tests 7 and 8 · Read Unit 13 to Unit 18 in your Formula bank
+app Speaking app: Part 1, Environment, Travel and nature (all questions)
+@listen Listening 1 | Test – Listening Part 1 | Note completion · 10 questions | The last mock test of this course begins. Somebody wants to rent a garden the size of a living room. Read the notes first!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Which kinds of answers are easy for you now: names, numbers or words?
+pre The caller says, “It’s spelled with two Ts.” What do you hear in the name? :: a double letter|two names|the number two :: Hai chữ t.
+pre “I’d rather have the smaller one.” The caller wants ___. :: the small one|the big one|both :: would rather: muốn hơn.
+pre How often do you hear the recording? :: once|twice|as often as you like :: Một lần.
+---
+H Greenhill Gardens – Application
+N name: Zoe [[Hutton]] :: H-U-double T-O-N.
+N address: 17 [[Mill]] Lane :: Mill, như nhà máy xay.
+N phone: 07700 [[900316]] :: nine double oh, three one six.
+N size of garden: [[50|fifty]] square metres :: chọn mảnh nhỏ: <b>50</b> mét vuông.
+N price: £ [[35|thirty-five]] a year :: có giảm giá cho sinh viên: <b>35</b>.
+H Rules
+N Water only in the [[evening]]. :: chỉ tưới vào <b>evening</b>.
+N Not allowed: [[music]] and barbecues :: cấm <b>music</b>, vì đàn ong.
+N Every gardener helps on one [[Saturday]] a month. :: một <b>Saturday</b> mỗi tháng.
+H Before you start
+N Collect the [[key]] from the office. :: lấy <b>key</b> ở văn phòng.
+N Bring your own [[gloves]]. :: mang <b>gloves</b> theo.
+---
+Clerk: Greenhill Gardens, good morning. How can I help you?
+Zoe: Hi there. I saw your poster at the bus stop. You’re renting out small gardens, right?
+Clerk: That’s right. We’ve got three left. Can I take your name?
+Zoe: Sure. It’s Zoe Hutton. That’s H, U, double T, O, N.
+Clerk: Hutton. Lovely. And where do you live, Zoe?
+Zoe: At 17 Mill Lane. Mill, M, I, double L. It’s just behind the hospital.
+Clerk: Oh, that’s close. You could walk here. And your phone number?
+Zoe: It’s 07700, 900, three one six.
+Clerk: 900, three one six. Thank you. Now, the gardens come in two sizes. The big ones are a hundred square metres, and the small ones are fifty.
+Zoe: Wow, a hundred sounds like a lot of digging. I live on the fifth floor, and I’ve only ever grown one tomato. I’d rather have the smaller one.
+Clerk: Very sensible. The price for that is forty-five pounds a year. Are you a student, by any chance?
+Zoe: Yes, I am.
+Clerk: Then you get ten pounds off. So that’s thirty-five.
+Zoe: For a whole year? That’s less than a pizza a month!
+Clerk: Let me tell you the most important rules. You can come at any time, but please water your plants only in the evening. During the day, half of the water just disappears into the air.
+Zoe: OK, that makes sense. Can I invite friends? Have a little party?
+Clerk: Friends are welcome. But no barbecues, please, and no music. My neighbour there keeps bees, and they get very bad-tempered when they hear drums.
+Zoe: Quiet friends only. Got it.
+Clerk: And we all look after the paths and the fences together. Every gardener helps on one Saturday a month. There’s cake.
+Zoe: I’m always free on Saturdays. When can I start?
+Clerk: As soon as you like. The gate is locked, so you’ll need a key. Come to our office before Thursday and pick it up. The tools are in the shed, and everybody can use them. The only thing that you need to bring yourself is a pair of gloves. We used to lend them out, but nobody wanted to put their hand in after they found the mouse.
+Zoe: The mouse?
+Clerk: He was very friendly. See you soon, Zoe.
+@listen Listening 2 | Test – Listening Part 2 | Map labelling, Multiple choice · 10 questions | A farm opens its gates for one day. Find your way, and please don’t follow the pig!
+rub Questions 1–5: look at the map. Write the correct letter, A–G, next to each place. Two letters are not needed. Questions 6–10: choose A, B or C.
+post Which place on the farm would you visit first?
+pre You’re standing at the gate. “On your right” is ___. :: the side with the letters B and D|the side with A and C|behind you :: Nhìn bản đồ từ điểm đứng.
+pre “Next door to the farmhouse” means ___. :: directly beside it|inside it|far from it :: ngay cạnh.
+pre If you miss an answer, you should ___. :: go on to the next question|think about it for a minute|stop :: Bỏ qua, nghe tiếp.
+---
+S farm_day
+M the ticket desk :: B :: Căn nhà <b>đầu tiên bên phải</b>, ngay sau cổng.
+M the shop :: C :: Tới ao thì nhìn trái: tòa nhà bên trái, <b>phía dưới lối đi</b>.
+M the baby animals :: E :: Bên trái, đi quá nhà ở: <b>sau farmhouse</b>.
+M the milking show :: F :: <b>Cuối lối đi</b>, thẳng phía trước.
+M the kitchen :: G :: Bên phải, <b>phía sau cánh đồng</b>.
+H Questions 6–10
+C How many cows does the farm have today? | 40 | 80 | 200 :: A :: Trước đây 200, rồi 80, nay chỉ còn <b>40</b>.
+C Why did the family change the farm? | They wanted more visitors. | They were worried about the soil. | They had bought more land. :: B :: <b>Đất</b> trở nên cứng và chết.
+C Where does the farm get its electricity? | from the wind | from a river | from waste :: C :: Từ <b>phân bò và lá cây</b>.
+C What should visitors do with their lunch rubbish? | take it home | put it in the red bins | give it to the pigs :: A :: Vì trang trại <b>không có thùng rác</b>.
+C What happens at four o’clock? | The farm closes. | A walk with the farmer starts. | Free soup is served. :: B :: Bốn giờ có <b>buổi đi dạo</b> với cô nông dân.
+---
+Owner: Hello, everybody, and welcome to our open day! I’m Ruth, and this has been my family’s farm for five generations. Let me show you around before the children disappear. Look at the map on the wall. We’re here, at the gate.
+Owner: If you haven’t got a ticket yet, go to the first building on your right, just inside the gate. My nephew’s sitting there with a cash box and a very serious face.
+Owner: Now, the path takes you to the pond in the middle. Stop there for a moment, and look to your left. On the near side of the small path, there’s a building with a green door. That’s our shop. We sell cheese, honey and hats. My mother makes the hats, so please buy one.
+Owner: On the other side of that path is the farmhouse. That’s where we live, so please don’t walk in. Last year, I found a family from Leeds in my kitchen. But just behind it, next door, are the baby animals: lambs, chicks and three little goats who will eat your map.
+Owner: Go back to the pond and walk straight on, right to the end of the main path. There, you can watch how we milk the cows. The show’s at eleven and at two. It’s free, and you may get wet.
+Owner: And if you’re hungry, the kitchen is on the right-hand side, up in the corner, beyond the field. Follow the smell of fresh bread, and don’t walk across the field, please. We’ve just planted beans.
+Owner: Let me say a few words about the farm itself. When my grandfather was in charge, we had two hundred cows. My father had eighty, and people told him he was crazy. Now there are only forty, and I know all of them by name.
+Owner: You may wonder why. It wasn’t about money, and to be honest, we lost some. But about fifteen years ago, we noticed that the soil was dying. It was as hard as a road, there were no worms, and the rain just ran off. So we stopped using chemicals, planted trees between the fields and let the ground rest. Today, there are worms again. I’ve never been so happy about worms.
+Owner: Something else that we’re proud of is our electricity. No, we haven’t got a wind turbine. We looked into it, but the valley is too quiet. We put all our waste, from the cows, from the garden and from the kitchen, into that big round tank. It produces gas, and the gas gives us light and hot water. So don’t laugh at the smell. That smell runs my television.
+Owner: One small request. You’ll see that there are no bins here. That isn’t a mistake. We’d just like everybody to take their rubbish home with them and have a good look at it. And please don’t give it to the pigs. They’ll eat anything, and then I have to sit up with them all night.
+Owner: The farm is open until six today. At four o’clock, I’ll take everybody who’s interested on a walk around the fields. It’s about an hour, and I’ll show you the worms. Any questions? No? Then off you go, and please shut every gate behind you.
+@listen Listening 3 | Test – Listening Part 3 | Multiple choice, Matching · 10 questions | Goats instead of machines on the university lawn? Two students explain their plan to their tutor.
+rub Questions 1–5: choose A, B or C. Questions 6–10: choose from the list A–G.
+post Would goats be a good idea for your school? Why, or why not?
+pre “I hadn’t thought of that” means that the point is ___. :: new to the speaker|wrong|old :: Chưa nghĩ tới.
+pre The tutor asks, “Have you got any evidence?” She wants ___. :: facts that prove it|a goat|a nicer title :: bằng chứng.
+pre In matching, one letter ___. :: may not be needed at all|is always used twice|is always the answer to question 6 :: Có chữ thừa.
+---
+H Questions 1–5
+C Where did Kate get the idea? | from a film | from an airport | from her parents’ farm :: B :: Một <b>sân bay</b> ở Mỹ dùng dê cắt cỏ.
+C What is the main advantage of the goats, according to Omar? | They are quiet. | They cost nothing. | They can work on steep ground. :: C :: Lên được <b>sườn dốc</b> mà máy không lên nổi.
+C What is the tutor worried about? | the flowers | the students who are afraid of animals | the holidays :: A :: Dê sẽ ăn <b>vườn hoa hồng</b> của hiệu trưởng.
+C What did the survey show? | Nearly everybody was in favour. | Most students did not care. | The teachers were against it. :: A :: <b>91%</b> đồng ý.
+C What will the students do first? | buy two goats | borrow some goats for a month | write to the newspaper :: B :: <b>Mượn dê một tháng</b> để thử.
+H Questions 6–10
+P What does the tutor say about each part of the report? Choose the correct letter, A–G.
+N A. &nbsp;It is too long. &nbsp; B. &nbsp;It needs newer numbers. &nbsp; C. &nbsp;It should come earlier.
+N D. &nbsp;It is excellent. &nbsp; E. &nbsp;It is not clear. &nbsp; F. &nbsp;It is copied from a website. &nbsp; G. &nbsp;It is missing.
+M the introduction :: A :: Bốn trang mới tới con dê đầu tiên: <b>quá dài</b>.
+M the costs :: B :: Giá xăng là <b>của năm 2016</b>.
+M the map :: E :: Không biết <b>hàng rào hay đường đi</b>.
+M the photos :: D :: “Tôi <b>không đổi gì cả</b>.”
+M the conclusion :: G :: Báo cáo <b>dừng đột ngột</b>, chưa có kết luận.
+---
+Lecturer: Come in, Kate, come in, Omar. I’ve got your report here, and I must say it’s the first one that I’ve read out loud to my husband. Goats on the university lawn! Kate, where did that come from? Did you grow up on a farm?
+Kate: No, in a flat, actually. I’d read about a big airport in Chicago. They have a lot of grass there, and they let goats and sheep eat it. I thought, if it works next to a runway, it’ll work next to the library.
+Lecturer: Interesting. So why goats and not a machine? Omar?
+Omar: Well, people always say that they’re quiet and they’re cheap. That’s nice, but they do need food in winter, and a vet. For me, the real point is the hill behind the sports centre. It’s so steep that a man fell off his mower there twice. A goat just walks up and has lunch.
+Lecturer: Hmm. That’s a good argument. But goats don’t only eat grass, do they? The head of the university has spent twenty years on her roses. If a goat gets in there, we’ll all be looking for a new job.
+Kate: I hadn’t thought of the roses. We’d need a proper fence.
+Omar: Two fences.
+Lecturer: And what do the other students think? Have you got any evidence?
+Kate: Yes, we asked three hundred people. We expected that most of them wouldn’t care. But 91 per cent were in favour, and the rest wanted to know if there’d be cheese.
+Lecturer: That’s a remarkable result. So, what’s the next step? You’re not going to buy a whole herd, I hope?
+Omar: No, no. There’s a farmer near here who lends out his goats. We’d like to have five of them for a month and see how it goes.
+Kate: And if it goes well, we’ll write an article about it.
+Lecturer: Good. Start small. Now let’s talk about the report itself. The introduction. You begin with the history of grass, and I had to read four pages before I met the first goat. Please cut it down to one.
+Omar: I liked the history of grass.
+Lecturer: Nobody else will. Then the costs. The table is well organised, but the petrol price is from 2016. If you use this year’s figures, your goats will look even better.
+Kate: Oh, that’s true. We’ll look them up.
+Lecturer: The map on page nine. I turned it around three times. Are these thin lines fences or paths?
+Omar: They’re … Kate, what are they?
+Kate: I think one of them is a hair.
+Lecturer: You see what I mean. Draw it again, with a key. The photos, on the other hand, are wonderful. The one with the goat in front of the library is so sharp that you can count its teeth. I wouldn’t change a thing.
+Omar: Thank you! That goat was very patient.
+Lecturer: And finally, how does it end? I turned the last page, and there was nothing there. It just stops, in the middle of the fence.
+Kate: We ran out of time. We were going to write a conclusion on the bus.
+Lecturer: Then please take a longer bus next time. I’d like to see it on Monday.
+@listen Listening 4 | Test – Listening Part 4 | Note completion · 10 questions | A man wants to sell ice in the hottest places on earth. Everybody laughs. Listen to the end, and you’ll see who laughs last!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post What is your total out of 40? Which part was your best one?
+pre “To melt” means to turn from ice into ___. :: water|stone|gas :: tan chảy.
+pre “Sawdust” is ___. :: tiny pieces of wood|a kind of sand|old snow :: Mùn cưa.
+pre In Part 4, there is no break. So you should ___. :: read all ten notes before it starts|close your eyes|write in full sentences :: Đọc hết trước khi nghe.
+---
+H The Ice King
+H The beginning
+N Frederic Tudor came from a rich family in [[Boston]]. :: gia đình ở <b>Boston</b>.
+N The ice came from the [[pond|lake]] on the family’s land. :: lấy từ <b>pond</b> của gia đình.
+N In [[1806]], he sent his first ship to Martinique. :: chuyến đầu năm <b>1806</b>.
+N Nobody on the island had a place to [[store]] the ice. :: không ai có chỗ <b>store</b> đá.
+N Tudor had so many debts that he was sent to [[prison]]. :: nợ quá nên vào <b>prison</b>.
+H How he solved the problems
+N Ships were filled with sawdust, which was a kind of [[waste]] and cost nothing. :: mùn cưa là <b>waste</b>, không tốn tiền.
+N A partner invented a tool that was pulled by [[horses]]. :: dụng cụ do <b>horses</b> kéo.
+N He gave free ice to the owners of [[bars]]. :: tặng đá cho chủ các quán <b>bars</b>.
+H The great journey
+N 1833: a ship travelled for four [[months]] to Calcutta. :: đi mất bốn <b>months</b>.
+N Of 180 tons of ice, [[100|a hundred|one hundred]] tons arrived. :: còn lại <b>100</b> tấn.
+---
+Professor: Good morning. It’s warm in here, isn’t it? If you want something cold, you open the fridge. But the fridge at home is only about a hundred years old. So what did people do before that? Today, I’d like to tell you about a man who became rich by selling something that falls from the sky for free: frozen water.
+Professor: His name was Frederic Tudor, and he was the son of a wealthy lawyer in Boston. In winter, the pond on the family’s land was frozen. The Tudors cut out some of the ice, kept it in a small wooden house and used it in summer to cool their drinks. Everybody who could afford it did that. But one hot evening, young Frederic asked a new question. What would people in the Caribbean pay for this?
+Professor: He was twenty-two. He had never sold anything. In 1806, he bought a ship, because no captain wanted to take his ice. They were afraid that it would melt and that the ship would sink. The newspaper in Boston wrote, and I’m not joking, “No joke. A ship has left the harbour with a cargo of ice. We hope that this will not prove to be a slippery business.”
+Professor: The ship reached the island of Martinique three weeks later, and most of the ice was still there. So far, so good. But the people of Martinique had never seen ice. They thought it was pretty. They carried it home in their hands, or they put it in the sun, and then they came back to complain. The real problem was simple: there was no building on the whole island in which you could store it. Within a few weeks, it had all disappeared, and so had his money.
+Professor: For the next ten years, everything went wrong. He owed so much money that he was sent to prison, more than once. Most people would have looked for a normal job. Tudor wrote in his diary, “He who gives back at the first failure will never be a hero in love, in war or in business.”
+Professor: So he solved one problem after another. Problem number one: how do you keep the ice cold on a ship? He tried straw, he tried blankets, and then he found sawdust. The factories for wood in the north had mountains of it, and they didn’t know what to do with this waste. It cost him nothing, and it worked perfectly.
+Professor: Problem number two: cutting the ice by hand took far too long, and every block had a different shape. His partner invented a kind of metal plough with teeth. Two horses pulled it across the frozen lake, and it cut the ice into equal blocks, like a bar of chocolate. That made it three times cheaper.
+Professor: Problem number three was the hardest. How do you sell something that nobody has asked for? Tudor went to hot cities and visited the bars. He gave the owners ice for free, for a whole month. After four weeks of cold drinks, no customer wanted a warm one ever again, and the owners had to buy. You may know this trick from the apps on your phone.
+Professor: And then came his masterpiece. In May 1833, a ship left Boston for Calcutta, in India, with 180 tons of ice. It had to cross the hottest seas in the world, twice, and it was at sea for four months. When it arrived, people ran to the river. Nobody could believe it. There were still a hundred tons on board. The British who lived there were so delighted that they collected money and built him a stone house for his ice.
+Professor: By the time he died, in 1864, ice from the lakes of New England was sold in more than forty countries. The machines that could make ice came soon after, and his whole industry melted away. But whenever you hear that little sound in your glass, think of Frederic Tudor, and drink to everybody whose idea sounds ridiculous. Thank you.
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | Now the Reading test: three passages, 60 minutes, no dictionary. The first one is about a bird that was dead for 300 years.
+qtitle Questions 1–6
+ptitle The bird that came back from the dead
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post What do you admire more: the bird or David Wingate? Why?
+pre How should you use the hour? :: 20 minutes for each passage|50 minutes for the first one|as you feel :: Chia đều.
+---
+T Spanish sailors were frightened by the sounds of the birds. :: TRUE :: Họ tưởng đó là <b>tiếng quỷ</b>.
+T The first settlers protected the cahow by law, and this saved it. :: FALSE :: Có luật, nhưng <b>quá muộn</b>.
+T David Wingate was a schoolboy when the living birds were found. :: TRUE :: Cậu bé <b>15 tuổi</b>.
+T Wingate was paid well for his work on the islands. :: NOT GIVEN :: Bài không nói về lương.
+T The white tropicbirds are smaller than the cahows. :: FALSE :: Chúng <b>to hơn</b>, nên ông làm cái lỗ vừa khít cho chim nhỏ.
+T Cahows return to the place where they learned to fly. :: TRUE :: Chúng quay về <b>nơi đã bay lên lần đầu</b>.
+H Questions 7–13
+P Complete the notes. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.
+H Saving the cahow
+N 1951: only [[18|eighteen]] pairs were left :: chỉ còn <b>18</b> cặp.
+N Wingate put a piece of [[wood]] with a small hole in front of every nest :: miếng <b>wood</b> có lỗ nhỏ.
+N He built new nests out of [[concrete]] :: tổ nhân tạo bằng <b>concrete</b>.
+N 1960s: the eggs broke easily because of a [[chemical|poison]] called DDT :: chất <b>chemical</b> DDT.
+N 2003: many nests were destroyed by a [[hurricane]] :: <b>hurricane</b> năm 2003.
+N The young birds were carried to a higher island and fed with [[squid]] and small fish. :: ăn <b>squid</b>, mực, và cá nhỏ.
+N The birds spend their first years over the [[ocean|sea]]. :: nhiều năm trên <b>ocean</b>.
+---
+For centuries, sailors were afraid of Bermuda. The small islands lie alone in the Atlantic, a thousand kilometres from the nearest coast, and at night, a terrible noise came from them: screams, laughter and long, sad cries. {{1 Spanish captains were sure that devils lived there, and they stayed away from the place.}} They were wrong. The devils were birds, about half a million of them, as grey as smoke and no bigger than a pigeon. They spent the day out at sea and came home after dark to talk to each other. Because of their call, people named them cahows.
+In 1609, an English ship on its way to America was wrecked on the rocks, and the hungry passengers soon discovered that the devils were delicious. A cahow has no fear of humans. If you sat down on the ground and shouted, the birds came and sat on your head. The settlers who followed brought pigs, rats and cats, which dug out the nests and ate the eggs. {{2 As early as the 1620s, the governor made a law against the killing of cahows. It was one of the first laws in the world to protect an animal, but it came too late.}} Within a few years, the nights on Bermuda were silent. The cahow was extinct, and it stayed extinct for more than three hundred years.
+Now and then, somebody found a dead bird on a beach, and a few scientists began to wonder. In January 1951, two of them sailed out to some tiny, bare rocks at the edge of the islands. {{3 They took a local boy with them, David Wingate, who was fifteen and mad about birds.}} One of the men pushed a long stick into a deep hole between the stones and pulled out an angry grey bird. “By God, the cahow!” he shouted. {{7 They counted the nests. There were eighteen pairs in the whole world.}} For the boy, that was the end of ordinary life. He decided on that day what he was going to do with the rest of it.
+He studied, came back and moved to a small empty island called Nonsuch with his wife and, later, his children. There was no electricity. The birds, he found out, had a serious problem. {{5 White tropicbirds, which are larger, were looking for holes of their own. They walked into the nests, killed the chicks and stayed.}} {{8 Wingate’s answer was a piece of wood with an opening that was exactly big enough for a cahow and a few millimetres too small for a tropicbird.}} It worked at once. {{9 Then he built new homes, long tunnels of concrete with a dark room at the end, and covered them with earth.}}
+Every time the birds seemed safe, something else went wrong. {{10 In the 1960s, more and more eggs broke, and the reason was a chemical called DDT, which farmers in America used against insects and which had reached the birds through the fish that they ate.}} Another time, a snowy owl arrived from the Arctic and began to eat a cahow each night. Wingate waited for it with a gun. It was the hardest thing that he had ever done, he said later.
+And the rocks themselves were falling apart. They were so low that every storm washed over them, and {{11 in 2003, a hurricane destroyed most of the nests in a single night.}} The cahows needed higher ground. But how do you explain that to a bird? {{6 The secret is that a cahow always returns to the place from which it first flew.}} So Wingate’s successor carried more than a hundred chicks to new tunnels on Nonsuch, just before they had learned to fly. {{12 Every day, he fed them by hand with squid and small fish.}} One night, they came out, looked up at the stars, flapped their wings and were gone.
+Then nothing happened, for years. {{13 Young cahows live over the open ocean and do not touch land before they are three or four years old.}} In 2008, the first of them came back to Nonsuch, and it wasn’t alone. Today, there are more than 150 pairs. That is not many, but it is eight times as many as in 1951. And on winter nights, if the wind is right, you can hear the devils laughing again.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Multiple choice · 13 questions · 20 minutes | Passage 2: a forest the size of a tennis court. Can you get lost in it?
+qtitle Questions 14–18
+ptitle A forest the size of a tennis court
+rub The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Where could your town plant a tiny forest?
+pre First, read the headings and ___. :: mark the key words|learn them by heart|choose the shortest one :: Gạch từ khóa.
+---
+N i. &nbsp;A professor among the temples
+N ii. &nbsp;Doubts about the method
+N iii. &nbsp;How it is done
+N iv. &nbsp;From cars to trees
+N v. &nbsp;The biggest forest in the world
+N vi. &nbsp;More than wood
+N vii. &nbsp;Why trees do not like neighbours
+M Paragraph B :: i :: Giáo sư Nhật tìm rừng cổ <b>quanh các ngôi đền</b>.
+M Paragraph C :: iii :: Các bước: đào, trộn đất, <b>trồng thật dày</b>.
+M Paragraph D :: iv :: Kỹ sư <b>hãng xe hơi</b> bỏ việc đi trồng rừng.
+M Paragraph E :: vi :: Rừng nhỏ cho <b>bóng mát, bài học, hàng xóm quen nhau</b>.
+M Paragraph F :: ii :: Có những <b>nghi ngờ</b>.
+H Questions 19–23
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+P In the tiny forest, sunlight hardly reaches the [[ground]]. :: Ánh sáng hiếm khi chạm tới <b>ground</b>.
+P Miyawaki found the old trees in places where people were afraid of the [[gods|spirits]]. :: Sợ làm phật lòng <b>gods</b>.
+P Rice [[husks|shells]] can be mixed into the soil to let the air in. :: Trộn vỏ trấu, <b>husks</b>, cho đất thoáng.
+P After the third [[summer]], nobody has to water the trees. :: Sau <b>summer</b> thứ ba.
+P Sharma planted his first forest in his own [[garden]]. :: Trồng ở <b>garden</b> nhà mình.
+H Questions 24–26
+C Why do the trees grow so fast? | They get special chemicals. | They compete with each other for light. | They are cut every year. | They come from hot countries. :: B :: Trồng dày nên <b>tranh nhau ánh sáng</b>.
+C What do the schoolchildren in the Netherlands do? | They sell the wood. | They look after the forest and count insects. | They play football between the trees. | They draw maps. :: B :: Các em chăm rừng và <b>đếm côn trùng</b>.
+C What is the writer’s opinion in the last paragraph? | Tiny forests are a waste of money. | They can replace the old forests. | They are useful, but old forests must be protected first. | They should only be planted in Japan. :: C :: Có ích, nhưng <b>rừng cổ quan trọng hơn</b>.
+---
+[A] Between a car park and a railway line in the Dutch town of Zaandam, there is a forest. You can walk around it in about a minute. It is as big as a tennis court, and yet it contains six hundred trees of forty different kinds. {{6 They stand so close together that hardly any sunlight reaches the ground, and it smells of mushrooms and wet leaves.}} When you step inside, the noise of the trains becomes quieter, and a wren begins to complain about you. Ten years ago, there was nothing here but short grass and dog dirt.
+[B] The idea comes from Japan. {{1 In the 1970s, a botanist called Akira Miyawaki noticed that most of the forests in his country were not natural at all. People had planted rows of pine trees for their wood, and the original trees had almost disappeared. But there was one kind of place where they had survived: around the temples. For a thousand years,}} {{7 nobody had dared to cut them down, because nobody wanted to make the gods angry.}} Miyawaki spent years crawling around those temples with a notebook. He wrote down which trees grew next to each other, and he collected their seeds. If you gave these old neighbours a piece of land, he believed, they would remember how to be a forest.
+[C] {{2 His method is simple, but it is hard work. First, you dig up the ground, one metre deep, because the soil in a city is usually as hard as concrete. You mix in compost}} {{8 and something light, such as the husks of rice, so that air and water can get in.}} Then you plant very young trees of many kinds, three on every square metre, and in no order at all. It looks completely wrong. A gardener would shake his head. {{11 But because they are so close, each of them wants to be the first to reach the light, and so they shoot up, ten times faster, it is claimed, than in a normal plantation.}} {{9 You have to water them and pull out the weeds until the end of the third summer. After that, you may go home. The forest looks after itself.}}
+[D] {{3 One person who could not stop thinking about this was Shubhendu Sharma, an engineer who built cars for Toyota in India. When Miyawaki came to plant some trees at the factory, Sharma helped him. A car, he realised, loses value from the day it is made, whereas a forest is worth more every year.}} {{10 He tried the method in the garden behind his parents’ house. Within a year, there were birds in it that the family had never seen before.}} So he left his job, although his mother was not amused, and founded a company that plants forests with the logic of a car factory: every step is measured, and every worker knows what to do next. It has made well over a hundred of them.
+[E] {{4 What do you get from such a tiny piece of green? Not timber, certainly. But on a hot day, the air inside it can be several degrees cooler, and after heavy rain, the soft ground drinks up water that would otherwise run into people’s cellars.}} {{12 In the Netherlands, where there are now hundreds of these forests, each one is adopted by a school. The children water it, have lessons in it and count the beetles and butterflies for scientists.}} And something else happens, which nobody had planned. Neighbours who had lived side by side for years without a word met over a bucket and learned each other’s names.
+[F] {{5 Not everybody is convinced. Preparing the soil is expensive, and some experts say that it hasn’t been proved that these trees will still be healthy in fifty years. In dry countries, where forests have never grown naturally, the method makes little sense.}} There is another danger. A company that cuts down an old forest could plant a few tiny ones and call itself green. {{13 That would be absurd. Six hundred thin trees next to a car park cannot replace a forest that has needed four hundred years to become what it is, and whoever has the choice should save the old one first. But most of us don’t have that choice. We have a car park, a spade and a free Saturday, and that is not nothing.}}
+@read 20 | Reading 3 | Test – Reading Passage 3 | Matching information, Yes / No / Not Given, Summary completion · 14 questions · 20 minutes | The last passage of the course. Why does a better lamp not save any light? Keep going to the last line!
+qtitle Questions 27–30
+ptitle The lamp that saved nothing
+rub The passage has six paragraphs, A–F. Which paragraph contains the following information?
+post Has something ever become cheaper, so that you used more of it?
+pre With five minutes left, you should ___. :: fill every gap and check the spelling|start a new passage|go home :: Điền hết, soát chính tả.
+---
+M a comparison between the price of light in two different centuries :: C :: Giờ làm việc đổi lấy ánh sáng <b>năm 1800 và ngày nay</b>.
+M an example from a hot country in which people used more energy after getting a new machine :: D :: Đổi tủ lạnh, điều hòa ở <b>Mexico</b>.
+M a warning that was given in a book :: B :: Jevons cảnh báo trong <b>cuốn sách 1865</b>.
+M two rules that could make savings real :: F :: <b>Giá và giới hạn</b>.
+H Questions 31–35
+P Do the statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.
+Y Jevons was wrong about the end of coal. :: YES :: Than <b>không cạn</b> như ông nghĩ.
+Y People who use more light today are wasteful and bad. :: NO :: Họ <b>không xấu</b>, đó là phản ứng bình thường.
+Y Old lamps give a more beautiful light than new ones. :: NOT GIVEN :: Không so sánh vẻ đẹp.
+Y The rebound effect always destroys the whole saving. :: NO :: Thường chỉ mất <b>một phần</b>.
+Y Efficient machines are useful, but they are not enough. :: YES :: Cần máy tốt, <b>nhưng chưa đủ</b>.
+H Questions 36–40
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P When a machine needs less energy, using it becomes cheaper, and so people use it more. Jevons saw this happen with the steam [[engine]], which led to a greater hunger for coal. Today, a driver with an economical car may choose a home that is further from the [[office]]. The money that is saved may even be spent on a [[flight]]. Experts call this the [[rebound]] effect. In order to stop it, a government can put a tax on energy or set a [[limit]] on it. :: Máy hơi nước: steam <b>engine</b>. ;; Dọn ra xa <b>office</b>. ;; Tiền tiết kiệm được đem mua một chuyến bay: <b>flight</b>. ;; Hiệu ứng <b>rebound</b>, bật lại. ;; Đặt <b>limit</b>, giới hạn.
+---
+[A] My aunt recently replaced all the lamps in her house. The new ones need only a tenth of the electricity, and she was very pleased with herself. Because light was now almost free, she put some in the garden, so that you can admire the hedge at midnight. She put a row along the stairs and a small blue one inside the fridge, which already had one. At the end of the year, she opened her electricity bill, and the number was the same as before. She called the company to complain. But the company was right, and so, in a way, was my aunt.
+[B] What had happened in her garden was described more than 150 years ago by William Stanley Jevons, an English economist with a large beard and little faith in good news. In his time, everybody was excited about new steam engines that burned far less coal than the old ones. Britain, people thought, would now need less of it. {{3 In a book that he published in 1865, Jevons warned them that the opposite would happen. “It is wholly a confusion of ideas,” he wrote, to believe that using fuel more cleverly means using less.}} {{10 If a steam engine is cheap to run, it can be used in every factory, on every ship and in every mine,}} and in the end, more coal is burned than ever before. {{5 He was wrong when he predicted that the coal would soon run out. About everything else, he was painfully right.}}
+[C] Light is perhaps the best example. {{1 In 1800, an ordinary worker had to work for more than five hours to pay for one hour of the light that a reading lamp gives. Today, it takes him less than a second.}} And what have we done with this wonderful gift? We light up empty offices, football fields, bridges and the undersides of cars. Satellites can see where we live. {{6 It would be easy to shake our heads at this, but it isn’t a sign of a bad character. Whatever becomes cheap, people use more of, whether it is light, cotton or cat videos.}}
+[D] Economists have a name for it. {{13 They call it the rebound effect, because the saving comes back at you like a ball from a wall.}} {{2 A famous case comes from Mexico, where the government helped almost two million families to replace their old fridges and air conditioners with modern ones. The new fridges did save a little. The new air conditioners, however, were so pleasant and so cheap to run that people left them on much longer, and their electricity use went up.}} {{11 Sometimes the effect hides. A man buys a car that needs half as much petrol, and so he decides that he can live in a village, forty kilometres from his office.}} {{12 A couple saves three hundred euros on heating and spends it on a flight to Lisbon.}} The house has become greener, and the family has not.
+[E] Does that mean that better machines are useless? Some people like this conclusion, because it allows them to do nothing. But it is a lazy one. {{8 In most cases that have been studied, the rebound eats up only a part of the saving, perhaps a third, perhaps half.}} Nobody drives twice as far just because the car is twice as good; there are only so many hours in a day. And for a family that could never afford to heat its home properly, a warmer room is not waste. It is the point.
+[F] {{9 So yes, we need good lamps, good fridges and good engines. We just mustn’t believe that they will do the job alone.}} {{4 There are two rules that turn a saving on paper into a real one. The first is a price: if energy becomes a little more expensive each time the machines become a little better, there is no reason to light up the hedge. The second is a limit.}} {{14 A country, or a city, or a family can decide how much it wants to use altogether, and then the clever machines help it to live well within that limit, and not to dance around it.}} My aunt has chosen the second way. She has kept her new lamps, and she has put a clock on the garden lights. The hedge now goes to bed at ten, and so does she.
+@hw
+@page tick | Review | After the test – Learn from mistakes | 16 common mistakes from Units 17 and 18 | You’ve worked for 90 minutes. Now spend 15 on the things that cost you points!
++ set Practice | Common mistakes · 16 questions
+“The leaves <u>are pick</u> by hand.” Correct: The leaves are [[picked]] by hand. :: be + V3.
+“The factory <u>has replaced</u> by a park.” Correct: The factory has [[been]] replaced by a park. :: has been + V3.
+“The accident <u>was happened</u> at noon.” Correct: The accident [[happened]] at noon. :: happen không có bị động.
+“We must protect <u>the nature</u>.” Correct: We must protect [[nature]]. :: nature không có the.
+“I had a wonderful <u>travel</u>.” Correct: I had a wonderful [[trip|journey]]. :: travel không đếm được.
+“It is kept in a tank <u>during</u> 20 days.” Correct: … in a tank [[for]] 20 days. :: for + khoảng thời gian.
+“After <u>dry</u>, the tea is packed.” ___ :: After being dried, the tea is packed.|After dried, the tea is packed.|After to dry, the tea is packed. :: After being + V3.
+“The lake is <u>on</u> the north of the area.” Correct: The lake is [[in]] the north of the area. :: in the north of.
+“I had cut my hair at the hairdresser’s.” ___ :: I had my hair cut.|I have cut my hair.|I was cut my hair. :: have something done.
+“You <u>don’t must</u> smoke here.” Correct: You [[mustn’t]] smoke here. :: mustn’t.
+“You should <u>to</u> go now.” What must go? “[[to]]” :: should + V.
+“We should <u>booked</u> earlier.” ___ :: We should have booked earlier.|We should had booked earlier.|We should booking earlier. :: should have + V3.
+“The reason is <u>because</u> people are busy.” Correct: The reason is [[that]] people are busy. :: The reason is that.
+“<u>Because of</u> it was raining, we stayed.” Correct: [[Because|As|Since]] it was raining, we stayed. :: Because + câu.
+“I suggest <u>to take</u> the bus.” Correct: I suggest [[taking]] the bus. :: suggest + V-ing.
+“<u>Less</u> people would drive.” Correct: [[Fewer]] people would drive. :: people đếm được.
+@dict The hedge goes to bed
+Man: Auntie, why is the [[hedge]] shining? // Woman: I’ve got new lamps. They cost [[nothing]]!
+Man: And why is there a blue light in the [[fridge]]? // Woman: So that the cheese isn’t afraid.
+Man: How much was your last [[bill]]? // Woman: The same as [[before]]. It’s a mystery.
+Man: How many lamps have you got? // Woman: Twelve. Well, [[ninety]].
+Man: Could you switch some of them [[off]]? // Woman: But then I can’t see the switch!

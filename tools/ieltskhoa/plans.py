@@ -178,3 +178,25 @@ def wind_tower(a, b, c, d):   # Day 32 (Reading): tháp đón gió, bốn nhãn 
         + '<g fill="#222">' + T(8, 58, 'wind', 15, ' font-style="italic"') + NB(156, 48, a) + T(176, 54, '…………: faces the wind', 15) + T(262, 90, 'hot air goes out', 14, ' font-style="italic"')
         + T(290, 184, 'living', 15, M) + T(290, 202, 'room', 15, M) + NB(372, 196, b) + T(392, 192, '…………', 15) + T(364, 226, 'walls: 60 cm thick', 13)
         + NB(372, 280, c) + T(392, 278, '…………', 15) + T(364, 308, 'under the house', 14) + NB(290, 309, d) + T(308, 314, '………', 15) + T(290, 346, 'cools the air', 14) + '</g>')
+
+def farm_day():   # Day 35 (Mock test 9, Listening Part 2): nông trại ngày mở cửa, đứng ở cổng phía dưới
+    s = ('<rect x="0" y="0" width="480" height="450" fill="#f6f3e4"/><path d="M240 420V60M60 236H420" fill="none" stroke="#e2d5ae" stroke-width="22"/>'
+         + _box(206, 14, 68, 60) + _box(20, 40, 110, 64) + _box(350, 40, 110, 64) + _box(20, 130, 110, 72) + _box(350, 130, 110, 72, '#eaf5dc', ' stroke-dasharray="7 5"')
+         + _box(20, 262, 110, 64) + _box(350, 262, 110, 64) + _box(20, 346, 110, 60) + _box(350, 346, 110, 60)
+         + '<circle cx="240" cy="236" r="30" fill="#d9ecfb" stroke="#444" stroke-width="2.5"/>')
+    t = (T(240, 241, 'pond', 15, M) + T(405, 172, 'field', 16, M) + T(75, 170, 'farmhouse', 16, M) + T(240, 442, '★ You are here (gate)', 16, M)
+         + ''.join(T(x, y, c, 26, M) for x, y, c in [(75, 385, 'A'), (405, 385, 'B'), (75, 303, 'C'), (405, 303, 'D'), (75, 81, 'E'), (240, 53, 'F'), (405, 81, 'G')]))
+    return _svg('Map of the farm with places A to G', 480, 450, s + f'<g fill="#222">{t}</g>')
+
+def school_yard(year):   # Day 36 (Mock test 9, Task 1): sân trường Fairfield năm 2010 và 2025
+    new = year != 2010
+    s = ('<rect x="0" y="0" width="480" height="340" fill="#fbf8ee"/><rect x="0" y="300" width="480" height="28" fill="#e2e2e2"/>' + _box(150, 24, 180, 86) + ''.join(_tree(24, 40 + 40 * i) for i in range(6)))
+    if new:
+        s += (_box(48, 24, 84, 86, '#fde7ef', ' rx="8"') + _box(48, 136, 150, 74, '#eaf5dc', ' stroke-dasharray="7 5"') + '<ellipse cx="124" cy="256" rx="52" ry="26" fill="#d9ecfb" stroke="#444" stroke-width="2.5"/>'
+              + _box(226, 136, 236, 140, '#dff3df') + ''.join(f'<path d="M{364 + 34 * i} 100l8 -30h22l-8 30z" fill="#cfe0ff" stroke="#444" stroke-width="2"/>' for i in range(3)))
+    else:
+        s += _box(48, 136, 150, 140, '#ddd') + _box(226, 136, 236, 140, '#dff3df') + _box(350, 24, 112, 86, '#ececec')
+    t = (T(240, 73, 'school', 19, M) + T(240, 319, 'School Road', 14, M) + _north(24, 262)
+         + (T(90, 72, 'library', 16, M) + T(123, 178, 'vegetable garden', 15, M) + T(124, 261, 'pond', 15, M) + T(344, 212, 'sports field', 18, M) + T(414, 122, 'solar panels', 13, M)
+            if new else T(123, 212, 'playground', 18, M) + T(344, 212, 'sports field', 18, M) + T(404, 66, 'P', 28, M + ' font-weight="900"') + T(404, 92, 'car park', 13, M)))
+    return _svg(f'Map of Fairfield School in {year}', 480, 340, s + f'<g fill="#222">{t}</g>')
