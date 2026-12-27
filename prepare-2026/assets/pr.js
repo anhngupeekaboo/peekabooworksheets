@@ -36,7 +36,7 @@ const fill=(p,text,items,bank,cz)=>{
   let m=t.match(/^\[\[(.+)\]\]$/);
   if(m){const a=m[1].split('|');gno++;
    if(bank){const s=h('span',{class:'slot pr-slot'},h('span',{class:'gno'},gno)),fb=h('span',{class:'pr-ans',hidden:true});p.append(s,fb);items.push(bank.slot(s,a,fb))}
-   else{const inp=PK.mkGap(Math.max(4.5,Math.min(16,a[0].length*.62+2.2)));p.append(h('span',{class:'gn'},gno),inp);items.push(PK.gapItem(inp,{a}))}
+   else{const inp=PK.mkGap(Math.max(4.5,Math.min(24,a[0].length*.62+2.2)));p.append(h('span',{class:'gn'},gno),inp);items.push(PK.gapItem(inp,{a}))}
    return}
   m=t.match(/^\{(\d+)\}$/);
   if(m&&cz){const n=m[1],b=h('button',{class:'pr-cz',type:'button'},h('b',{},n),h('span',{},'……'));p.append(b);cz[n]=b;return}
