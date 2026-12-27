@@ -990,6 +990,7 @@
   function assignable() {
     var path = location.pathname;
     if (EXAM_HUB.test(path)) return /^#\/?t\/[^\/]+/.test(location.hash);
+    if (document.querySelector('.tp-os')) return false;   /* trang ô số của một topic: chỉ giao từng số */
     var dir = path.replace(/[^\/]*$/, ''), kids = {};
     Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
       try {

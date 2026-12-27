@@ -1,0 +1,219 @@
+# around-the-world | Around the world | globe-showing-europe-africa
+## 1 | q
+Li lives in China. She is ___. | Chinese | Turkish | Mexican
+Pablo comes from Mexico. He is ___. | Mexican | Russian | Chinese
+They live in Turkey. They are ___. | Turkish | Spanish | American
+My friend is from Spain. She speaks ___. | Spanish | Chinese | Turkish
+Tom comes from America. He is ___. | American | Mexican | Russian
+Anna is Russian. She comes from ___. | Russia | Brazil | China
+Rio is a big city in ___. | Brazil | Turkey | England
+London is a city in ___. | England | Mexico | Argentina
+
+# family-tree | Family tree | 👨‍👩‍👧
+## 1 | m
+your mother and your father | parents
+your parents' son | brother
+your parents' daughter | sister
+a very young child | baby
+your mother's mother | grandmother
+your father's father | grandfather
+two children born on the same day | twins
+the woman a man is married to | wife
+
+# home-sweet-home | Home sweet home | house-with-garden
+## 1 | q
+You cook dinner in the ___. | kitchen | bedroom | bathroom
+You sleep in your ___. | bedroom | kitchen | dining room
+We put our books in the ___. | bookcase | bath | door
+Look at the ___. It is eight o'clock. | clock | poster | plant
+We watch TV in the ___. | living room | bathroom | garden
+Our family eats dinner in the ___ room. | dining | bath | bed
+Please close the ___. It is cold! | door | clock | poster
+There is a big ___ of my favourite band on the wall. | poster | bath | table
+
+# pack-your-bag | Pack your bag | backpack
+## 1 | l
+You drink water from this. | water bottle | scarf | pencil case
+You put your pens and pencils in this. | pencil case | wallet | keys
+You wear this around your neck when it is cold. | scarf | wallet | football
+You open the door with these. | keys | gloves | books
+You put your money in this. | wallet | banana | water bottle
+You use this to call your friends. | mobile phone | school books | scarf
+It is yellow, and monkeys like it. | banana | chocolate | orange
+You play with this in the park. You kick it. | football | wallet | pencil case
+
+# im-good-at-it | I'm good at it | guitar
+## 1 | q
+Can you ___ a picture of a cat? | draw | swim | sail
+My dad can ___ very good pizza. | cook | speak | sail
+I can ___ in the sea. | swim | draw | cook
+She can ___ English and Spanish. | speak | sail | swim
+Can you ___ a boat? | sail | speak | draw
+You see with your ___. | eyes | ears | legs
+You run with your ___. | legs | hair | mouth
+You eat with your ___. | mouth | leg | ear
+
+# at-the-table | At the table | fork-and-knife-with-plate
+## 1 | m
+a white drink from cows | milk
+hot food that you eat with a spoon | soup
+long, thin, hot potatoes | chips
+a drink made from fruit | juice
+yellow food made from milk, good in a sandwich | cheese
+you put this on bread; it is soft and yellow | butter
+sweet food for a birthday | cake
+carrots, onions and peas are these | vegetables
+
+# my-busy-day | My busy day | alarm-clock
+## 1 | b
+I get up at seven o'clock.
+I wash my face.
+I have breakfast with my sister.
+I catch the bus to school.
+We have lunch at half past twelve.
+I have a shower in the evening.
+We have dinner at six o'clock.
+I go to bed at nine o'clock.
+
+# class-time | Class time | school
+## 1 | q
+We learn about old times in ___. | history | music | maths
+We sing songs in our ___ lesson. | music | geography | maths
+We learn about numbers in ___. | maths | art | history
+We paint pictures in ___. | art | music | science
+We read maps in ___. | geography | music | art
+We learn about plants and animals in ___. | science | history | music
+We run and play games in our ___ lesson. | sport | maths | history
+After school I do my ___ at home. | homework | classroom | teacher
+
+# get-active | Get active | basketball
+## 1 | q
+You play ___ with a bat and a ball. | baseball | dancing | walking
+Tall players are often good at ___. | basketball | chocolate | dancing
+Apples and ___ are good for you. | oranges | sweets | chips
+You need music for ___. | dancing | football | baseball
+You kick the ball in ___. | football | basketball | dancing
+I feel ill, so I am going to the ___. | doctor | cinema | shop
+Too much ___ is bad for your teeth. | chocolate | water | walking
+I don't take the bus. I ___ to school. | walk | drive | sail
+
+# after-the-bell | After the bell | dog
+## 1 | m
+make food for the family in the evening | cook dinner
+wash the plates and cups | do the washing-up
+give food to your pet | feed the cat
+go outside with your pet | walk the dog
+sit on an animal and go for a ride | horse riding
+write programs for a computer | coding
+learn to act in a play | drama
+learn how to make food | cookery
+
+# show-time | Show time | clapper-board
+## 1 | l
+You watch these at the cinema. | movies | songs | texts
+You sing this. | song | tablet | movie
+It is a small computer. You can close it and carry it. | laptop | song | poster
+You ask it to play music, and it answers you. | smart speaker | tablet | film
+You send these with your phone. | texts | songs | speakers
+You can touch its big screen to play games. | tablet | song | text
+People play and sing here for lots of fans. | concert | library | kitchen
+You wear these on your ears to hear music. | headphones | glasses | gloves
+
+# at-work | At work | firefighter
+## 1 | q
+A ___ puts out fires. | firefighter | waitress | nurse
+A ___ helps the doctor in a hospital. | nurse | farmer | waiter
+A ___ brings your food in a café. | waitress | firefighter | dentist
+A ___ helps you when you are ill. | doctor | driver | farmer
+A ___ has cows and chickens. | farmer | nurse | waiter
+You eat soup with a ___. | spoon | fork | glass
+You drink juice from a ___. | glass | fork | plate
+Put some salt and ___ on your chips. | pepper | milk | tea
+
+# out-in-town | Out in town | cityscape-at-dusk
+## 1 | m
+sick people stay here to get better | hospital
+you see very old things here | museum
+you catch a train here | station
+people study here after they finish school | university
+you go swimming here | swimming pool
+you see lions here from your car | safari park
+you buy food here | supermarket
+you watch films here | cinema
+
+# on-the-road | On the road | bus
+## 1 | q
+It flies in the sky. It is a ___. | plane | tram | train
+You pay, and the driver takes you home in a ___. | taxi | plane | station
+In London, the train under the city is the ___. | Underground | taxi | boat
+We crossed the lake by ___. | boat | bus | car
+We are waiting for the train at the ___. | station | river | park
+My mum drives her ___ to work. | car | plane | boat
+A ___ goes on lines in the street. | tram | plane | boat
+It has two wheels and no motor. It is a ___. | bike | taxi | train
+
+# wardrobe | Wardrobe | jeans
+## 1 | l
+You wear this on your arm to know the time. | watch | shirt | dress
+You wear this when it is cold outside. | jacket | watch | skirt
+You wear these on your legs. | trousers | gloves | hats
+You wear these on your feet. | shoes | shirts | scarves
+You wear these on your hands. | gloves | socks | trousers
+You wear this on your head. | hat | belt | shoe
+He is not old. He is... | young | slim | dark
+Her hair is not fair. It is... | dark | slim | young
+
+# at-the-shops | At the shops | shopping-bags
+## 1 | q
+You cut paper with ___. | scissors | sweets | perfume
+I write in my ___ every night. | diary | euro | price
+It is Dad's birthday. Let's buy him a birthday ___. | card | cent | price
+Mum likes ___ because it smells nice. | perfume | scissors | diaries
+There are one hundred ___ in one euro. | cents | cards | plants
+"How much is it?" "The ___ is ten euros." | price | plant | diary
+It costs a lot of money. It is ___. | expensive | cheap | green
+A ___ needs water and sun. | plant | card | diary
+
+# rivers-and-hills | Rivers and hills | national-park
+## 1 | m
+a place with sand next to the sea | beach
+a place with a lot of trees | forest
+a long line of water; boats go on it | river
+a place next to a house with grass and flowers | garden
+a tall plant that you can climb | tree
+fields and villages, not the city | countryside
+a hot and wet place with lots of trees and animals | rainforest
+a very high place; it can have snow on top | mountain
+
+# rain-or-shine | Rain or shine | umbrella-with-rain-drops
+## 1 | q
+It is very cold in ___. | winter | summer | August
+It is hot in ___. | summer | winter | December
+Take your umbrella! It is ___. | raining | sunny | hot
+You can fly a kite in the ___. | wind | snow | night
+We sleep in a ___ when we go camping. | tent | pool | hotel
+There is no sun today. It is very ___. | cloudy | sunny | hot
+Let's make a snowman. It is ___! | snowing | raining | sunny
+We swim in the hotel ___. | pool | tent | wind
+
+# describe-it | Describe it | glowing-star
+## 1 | m
+not weak | strong
+not easy | difficult
+not old | new
+not boring | fun
+not clean | dirty
+not slow | fast
+not quiet | loud
+wanting to sleep | tired
+
+# into-the-jungle | Into the jungle | elephant
+## 1 | b
+An elephant is bigger than a horse.
+The snake has got no legs.
+Bears can climb trees.
+The bird is singing in the tree.
+Rabbits like to eat carrots.
+A lion can run very fast.
+The monkey is eating a banana.
+We saw a tiger at the zoo.
