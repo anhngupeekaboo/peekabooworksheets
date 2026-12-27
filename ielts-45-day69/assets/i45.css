@@ -216,3 +216,7 @@ h2 .tag{white-space:nowrap;flex:none}
 .wy .kw{display:inline-block;vertical-align:middle;white-space:nowrap;background:#ffe9a8;border-radius:8px;padding:2px 7px;font:800 13.5px/1.3 Nunito,sans-serif;letter-spacing:.03em;color:#6b4a00}
 .wy .q .qt>div{line-height:2}
 .spb .plt{max-width:480px;margin:6px auto}
+.mps{display:grid;gap:8px}.mps figure{margin:0}.mps figcaption{text-align:center;font:800 16px/1.3 "Baloo 2",sans-serif;color:#33479e}.mps .plt{border:2px solid #cfd5ea;border-radius:10px}
+.sxp .pinc:has(.mps){max-height:calc(100vh - var(--zb,50px) - 70px);overflow:auto;overscroll-behavior:contain}
+@media (max-width:899px){.sxp .pinc:has(.mps){max-height:36vh}.mps{gap:4px}.mps figcaption{font-size:14px}}
+@media print{.sxp .pinc:has(.mps){max-height:none;overflow:visible}.mps{grid-template-columns:1fr 1fr}}

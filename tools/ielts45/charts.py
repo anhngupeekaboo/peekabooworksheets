@@ -51,4 +51,5 @@ def extra(c, pr=False):
         return ('<table class="dt3"><thead><tr><td></td>' + ''.join(f'<th>{e(str(x))}</th>' for x in c['cols']) + '</tr></thead><tbody>'
                 + ''.join(f'<tr><th>{e(r[0])}</th>' + ''.join(f'<td>{num(v)}</td>' for v in r[1:]) + '</tr>' for r in c['rows']) + '</tbody></table>')
     if k in ('line', 'gbar'): return plot(c, pr)
+    if k == 'maps': return '<div class="mps">' + ''.join(f'<figure><figcaption>{e(str(t))}</figcaption>{g}</figure>' for t, g in c['maps']) + '</div>'
     if k == 'flow': return '<ol class="pfl">' + ''.join(f'<li><b>{i}</b><i>{ic}</i><span>{e(t)}</span></li>' for i, (ic, t) in enumerate(c['steps'], 1)) + '</ol>'

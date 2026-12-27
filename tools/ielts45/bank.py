@@ -6,7 +6,7 @@ import re
 
 LABEL = {1: 'Task 1 · One chart with percentages', 2: 'Task 2 · Advantages and disadvantages', 3: 'Task 1 · Tables', 4: 'Task 2 · Agree or disagree',
          5: 'Task 1 · Line graphs and two charts', 6: 'Task 2 · One direct question', 7: 'Task 1 · Line graphs with several lines', 8: 'Task 2 · Two questions in one essay',
-         9: 'Task 1 · Processes and diagrams', 10: 'Task 2 · Both views and your opinion', 11: 'Task 1 · Two different charts', 12: 'Task 2 · All four types of essay'}
+         9: 'Task 1 · Processes and diagrams', 10: 'Task 2 · Both views and your opinion · Task 1 · Maps', 11: 'Task 1 · Two different charts', 12: 'Task 2 · All four types of essay'}
 SKIP = {47, 59}   # 4 tiêu chí chấm bài, không phải công thức
 
 def unit_of(d):
@@ -93,7 +93,7 @@ BANK = {
   ('You want to finish an opinion essay.', 'In conclusion, I agree that … because …|Some people believe that …|The main reason why I agree is that …', 'Công thức 13, Unit 4: kết bài nhắc lại quan điểm và lý do.'),
   ('You want to compare one row of a table across three countries.', 'X is the highest in A, at …%, compared with …% in B and …% in C|In A, X is the most common …, at …%|The table compares …', 'Công thức 11, Unit 3: so sánh một hàng qua nhiều cột.'),
  ]),
- 59: ([7, 5, 20, 7, 30, 21], [
+ 59: ([6, 4, 20, 6, 16, 20, 18], [   # có thêm trang viết bài bản đồ 20 phút (bando.py)
   ('You have the note “remove leaves”. You want a sentence for a process report.', 'Leaves are removed.|Leaves remove.|Leaves have removed.', 'Công thức 1, Unit 9: đổi ghi chú thành câu bị động.'),
   ('You want to join two steps: the first step is finished, then the second one starts.', 'Once + is / are + V3, …|while + S + V|so that + S + can + V', 'Công thức 5, Unit 9: Once + bị động là ngay khi xong bước trước.'),
   ('You want to write the overview of ONE process.', 'Overall, there are … stages, beginning with … and ending with …|Overall, both methods …|The diagram shows how …', 'Công thức 8, Unit 9: overview nêu số bước, bước đầu và bước cuối.'),

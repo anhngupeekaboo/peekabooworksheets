@@ -33,3 +33,4 @@ body.inp{margin:0;background:#eef2f8;font:700 16px/1.4 Nunito,Arial,sans-serif;c
 .pv{border:.3mm solid #888;border-radius:2mm;padding:1.5mm 2.5mm}.pv p{margin:.6mm 0 0}
 .tb.mz td{border:0;padding:.5mm 1.6mm}.tb.mz thead{display:none}.tb.mz td:first-child{width:7mm}
 .fa em,.pv em{font-style:normal;color:#444}.pv em{margin-left:1.5mm}
+.mps{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.mps figure{margin:0}.mps figcaption{text-align:center;font-weight:700}.mps .plt{border:.25mm solid #999;max-width:none}

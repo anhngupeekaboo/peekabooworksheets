@@ -77,3 +77,47 @@ def farms(a, b, c):   # Day 67 (Reading): hai trang trại hai bên đường, b
         + T(274, 196, 'brown water', 15) + T(111, 268, 'stream', 14, ' text-anchor="middle" font-style="italic"') + T(369, 268, 'stream', 14, ' text-anchor="middle" font-style="italic"')
         + T(240, 150, 'road', 14, ' text-anchor="middle" transform="rotate(-90 240 150)" dy="5"')
         + '</g>')
+
+# ---- Bản đồ Writing Task 1 (hai bản đồ của cùng một nơi ở hai năm) ----
+_tree = lambda x, y: f'<path d="M{x} {y + 10}v9" stroke="#7a5a3a" stroke-width="3"/><circle cx="{x}" cy="{y}" r="11" fill="#bfe3b0" stroke="#3c7a3c" stroke-width="2"/>'
+_hs = lambda x, y, w=30, h=24: f'<path d="M{x} {y + h}h{w}v-{h - 9}l-{w / 2:g} -9l-{w / 2:g} 9z" fill="#fff" stroke="#444" stroke-width="2"/>'
+_north = lambda x, y: f'<path d="M{x} {y + 18}v-18m-6 7l6 -8l6 8" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' + T(x, y + 34, 'N', 15, ' text-anchor="middle" font-weight="900"')
+_box = lambda x, y, w, h, fill='#fff', extra='': f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="#444" stroke-width="2.5"{extra}/>'
+M = ' text-anchor="middle"'
+
+def ashby(year):   # Day 58, 59: thị trấn Ashby năm 1995 và 2020
+    new = year != 1995
+    s = ('<rect x="0" y="0" width="480" height="330" fill="#fbf8ee"/><rect x="0" y="14" width="480" height="34" fill="#d9ecfb"/>'
+         '<rect x="226" y="0" width="28" height="330" fill="#e2e2e2"/><rect x="0" y="158" width="480" height="26" fill="#e2e2e2"/>'
+         '<rect x="222" y="10" width="36" height="42" fill="#fff" stroke="#444" stroke-width="2"/>')
+    if new: s += ''.join(_hs(20 + 39 * i, 62 + 32 * j) for i in range(5) for j in range(2))
+    else: s += (_box(14, 62, 200, 86, '#eaf5dc', ' stroke-dasharray="7 5"') + ''.join(f'<path d="M{30 + 24 * i} {76 + 50 * j}l5 9l5 -9" fill="none" stroke="#5a8a3a" stroke-width="2.5"/>' for i in range(8) for j in range(2)))
+    s += _box(270, 64, 118, 66) if new else _box(270, 64, 74, 44)
+    s += ''.join(_hs(404 + 36 * i, 62 + 34 * j) for i in range(2) for j in range(2))
+    s += (_box(14, 198, 96, 112, '#ececec') if new else ''.join(_tree(32 + 30 * i, 214 + 34 * j) for i in range(3) for j in range(3))) + _box(124, 198, 90, 62)
+    s += _box(270, 198, 196, 104, '#fde7ef', ' rx="14"') if new else _box(270, 198, 196, 104, '#e9e3da') + '<rect x="426" y="206" width="18" height="36" fill="#999" stroke="#444" stroke-width="2"/>'
+    t = (T(60, 37, 'River Ash', 15, ' font-style="italic"' + M) + T(264, 37, 'bridge', 14) + T(120, 176, 'Main Street', 14, M) + T(360, 176, 'Main Street', 14, M)
+         + T(240, 262, 'Bridge Road', 13, M + ' transform="rotate(-90 240 262)" dy="5"') + _north(456, 12)
+         + (T(114, 144, 'new houses', 16, M) if new else T(114, 112, 'farmland', 17, M))
+         + (T(329, 103, 'school', 17, M) if new else T(307, 92, 'school', 16, M)) + T(437, 146, 'houses', 15, M)
+         + (T(62, 250, 'P', 32, M + ' font-weight="900"') + T(62, 282, 'car park', 15, M) if new else T(62, 324, 'trees', 15, M))
+         + T(169, 235, 'library' if new else 'market', 16, M)
+         + (T(368, 246, 'shopping', 18, M) + T(368, 268, 'centre', 18, M) if new else T(356, 258, 'factory', 18, M)))
+    return _svg(f'Map of the town of Ashby in {year}', 480, 330, s + f'<g fill="#222">{t}</g>')
+
+def port_selby(year):   # Day 65 (bài về nhà): làng Port Selby năm 1990 và 2020
+    new = year != 1990
+    s = ('<rect x="0" y="0" width="480" height="330" fill="#fbf8ee"/><rect x="0" y="258" width="480" height="72" fill="#d9ecfb"/><rect x="0" y="232" width="480" height="26" fill="#f6e3a8"/>'
+         '<rect x="226" y="0" width="28" height="196" fill="#e2e2e2"/><rect x="0" y="194" width="480" height="24" fill="#e2e2e2"/>'
+         + f'<rect x="60" y="232" width="16" height="{92 if new else 46}" fill="#b98d5a" stroke="#444" stroke-width="2"/>'
+         + '<path d="M446 256v-26h12v26z" fill="#fff" stroke="#444" stroke-width="2"/><path d="M443 230h18l-9 -11z" fill="#e2574c" stroke="#444" stroke-width="2"/>')
+    if new: s += _box(14, 30, 128, 96, '#fde7ef', ' rx="12"') + _box(152, 30, 62, 96, '#ececec') + '<path d="M84 238H438" fill="none" stroke="#7a5a3a" stroke-width="3" stroke-dasharray="6 5"/>'
+    else: s += (_box(14, 20, 200, 74, '#eaf5dc', ' stroke-dasharray="7 5"') + _box(14, 102, 200, 76, '#eaf5dc', ' stroke-dasharray="7 5"')
+                + ''.join(f'<path d="M{30 + 24 * i} {34 + 82 * j}l5 9l5 -9" fill="none" stroke="#5a8a3a" stroke-width="2.5"/>' for i in range(8) for j in range(2)))
+    s += ''.join(_hs(270 + 40 * i, 18 + 34 * j) for i in range(5) for j in range(2)) + _box(270, 126, 120, 56)
+    t = (T(240, 302, 'sea', 16, ' font-style="italic"' + M) + T(300, 254, 'beach', 13, ' font-style="italic"' + M) + T(120, 211, 'Sea Road', 14, M) + T(350, 211, 'Sea Road', 14, M)
+         + T(240, 100, 'Hill Road', 13, M + ' transform="rotate(-90 240 100)" dy="5"') + _north(24, 280)
+         + T(86, 290, 'pier', 15) + T(472, 274, 'lighthouse', 13, ' text-anchor="end"') + T(366, 112, 'cottages', 15, M)
+         + T(330, 160, 'restaurants' if new else 'fish market', 16, M)
+         + (T(78, 84, 'hotel', 18, M) + T(183, 76, 'P', 28, M + ' font-weight="900"') + T(183, 100, 'car park', 12, M) + T(150, 229, 'footpath', 13) if new else T(114, 64, 'fields', 17, M) + T(114, 146, 'fields', 17, M)))
+    return _svg(f'Map of the village of Port Selby in {year}', 480, 330, s + f'<g fill="#222">{t}</g>')
