@@ -42,3 +42,38 @@ def stadium():   # Day 56: sơ đồ tầng trệt sân vận động, đứng �
         + T(88, 76, 'D', 26) + T(240, 76, 'B', 26) + T(392, 76, 'G', 26) + T(72, 170, 'H', 26) + T(72, 280, 'E', 26)
         + T(408, 172, 'A', 26) + T(408, 272, 'F', 26) + T(392, 370, 'C', 26)
         + '</g>')
+
+NB = lambda x, y, n: f'<circle cx="{x}" cy="{y}" r="14" fill="#1f2d6e"/><text x="{x}" y="{y + 5.5}" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">{n}</text>'
+
+def water(a, b):   # Day 51 (Reading): hệ thống nước của làng, hai nhãn cần điền là a và b
+    house = lambda x, y: f'<path d="M{x} {y}h30v-18l-15 -13l-15 13z" fill="#fff" stroke="#444" stroke-width="2"/>'
+    return _svg('Diagram of the village water system', 480, 270,
+        '<path d="M0 270V120L190 120L320 212L480 222V270z" fill="#f6eed6" stroke="#444" stroke-width="2.5"/>'
+        + '<path d="M6 115q14 -9 28 0t28 0t28 0t28 0" fill="none" stroke="#3f8fd8" stroke-width="6" stroke-linecap="round"/>'
+        + '<rect x="120" y="90" width="10" height="31" fill="#777" stroke="#444" stroke-width="2"/>'
+        + '<rect x="132" y="90" width="52" height="30" fill="#d9ecfb" stroke="#444" stroke-width="2.5"/>'
+        + '<path d="M184 112L198 120L322 208L410 214" fill="none" stroke="#3f8fd8" stroke-width="5" stroke-dasharray="12 5"/>'
+        + '<path d="M412 217v-22h14v6" fill="none" stroke="#444" stroke-width="4" stroke-linecap="round"/><path d="M426 204v10" stroke="#3f8fd8" stroke-width="3" stroke-dasharray="3 3"/>'
+        + house(356, 214) + house(444, 220)
+        + '<g fill="#222">'
+        + NB(22, 28, a) + T(42, 34, '…………', 17) + T(8, 58, 'it never dries up', 14, ' font-style="italic"')
+        + T(125, 82, 'wall', 16, ' text-anchor="middle"') + T(192, 104, 'tank', 16)
+        + T(258, 118, 'four kilometres of', 14, ' font-style="italic"') + NB(272, 140, b) + T(292, 146, '…………', 17)
+        + T(419, 186, 'tap', 16, ' text-anchor="middle"') + T(408, 252, 'the village', 15, ' text-anchor="middle"') + T(28, 176, 'the hills', 15, ' font-style="italic"')
+        + '</g>')
+
+def farms(a, b, c):   # Day 67 (Reading): hai trang trại hai bên đường, ba nhãn cần điền
+    rows = lambda x, col: ''.join(f'<path d="M{x + 12 + 26 * i} {118 + 22 * j}v-10m-5 3l5 -5l5 5" fill="none" stroke="{col}" stroke-width="2.5" stroke-linecap="round"/>' for i in range(7) for j in range(2))
+    wave = lambda x, col: f'<path d="M{x} 232q12 -10 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round"/>'
+    return _svg('Diagram of two farms on the two sides of a road', 480, 290,
+        '<rect x="6" y="6" width="210" height="278" rx="10" fill="#f1f8e8" stroke="#444" stroke-width="2.5"/><rect x="264" y="6" width="210" height="278" rx="10" fill="#fbf3dc" stroke="#444" stroke-width="2.5"/>'
+        + '<rect x="224" y="0" width="32" height="290" fill="#ddd"/><path d="M240 6v278" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>'
+        + rows(14, '#3c9a3c') + rows(272, '#c79a1e') + wave(16, '#3f8fd8') + wave(274, '#9b6a3a')
+        + '<g fill="#222">'
+        + T(111, 32, 'Peter’s organic farm', 17, ' text-anchor="middle" font-weight="900"') + T(369, 32, 'The farm across the road', 16, ' text-anchor="middle" font-weight="900"')
+        + T(16, 62, 'more birds and more', 15) + NB(30, 84, a) + T(50, 90, '…………', 17)
+        + T(16, 172, 'clean water with small', 15) + NB(30, 196, b) + T(50, 202, '…………', 17)
+        + T(274, 62, 'the crop here is', 15) + NB(288, 84, c) + T(308, 90, '…………', 17)
+        + T(274, 196, 'brown water', 15) + T(111, 268, 'stream', 14, ' text-anchor="middle" font-style="italic"') + T(369, 268, 'stream', 14, ' text-anchor="middle" font-style="italic"')
+        + T(240, 150, 'road', 14, ' text-anchor="middle" transform="rotate(-90 240 150)" dy="5"')
+        + '</g>')
