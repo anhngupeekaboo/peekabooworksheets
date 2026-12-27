@@ -520,6 +520,11 @@
     window.PKBAI = 1;
     monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=5' })); }).catch(function () {});
   }
+  /* 🏆 nút Vinh danh ở mép phải các trang worksheets (vinh-danh/buc.js), chỉ khi bé mở từ link cô giao hoặc đã nhập tên học sinh. Trang chủ, Góc tự học nạp thẳng; lesson plan của cô, IELTS tự luyện, bài kiểm tra đầu vào: không có */
+  function vinhDanh(nha) {
+    if (LP || window !== window.top || isTeacher() || window.PKBuc || document.querySelector('script[src*="buc.js"]') || /\/(placement-test|speaking-test|lam-bai|print-view|gop-y|ielts[a-z0-9-]*)\//.test(location.pathname) && !nha) return;
+    var s = document.createElement('script'); s.src = ROOT + 'vinh-danh/buc.js?v=6'; s.setAttribute('data-nut', nha || lessonLinks().length ? '' : 'bai'); document.head.appendChild(s);
+  }
   function khenSan() { if (!khP && CAM.test(location.pathname) && !isTeacher()) { khP = new Promise(function (ok, no) { var s = el('script', { src: BASE + 'khen.js?v=4' }); s.onload = ok; s.onerror = no; monSan().then(function () { document.head.appendChild(s); }, no); }); khP.catch(function () {}); } }
   /* bài lesson plan (sk.js): món của Boo nằm một dòng dưới điểm, trong khung khen khi bé nộp bài. Boo không chạy trên trang này để bé tập trung */
   function monSK(score, total) {
@@ -1047,7 +1052,7 @@
       if (!isOffice() || !(hubMode() || assignable())) return;
       var o = m.q('.pka-nho'), lop = selC.value && selC.value !== '*' ? selC.value.split(' · ')[0] : '', u = hubMode() ? location.origin + location.pathname : cleanUrl(), ve = function () { if (m.bg.isConnected) PKTeach.nhac(o, lop ? { lop: lop, bai: [{ t: '', u: u }], xem: [u] } : null); };
       if (window.PKTeach) return ve(); if (!lop) return;
-      var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=17'; sc.onload = nhac; document.head.appendChild(sc);
+      var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=18'; sc.onload = nhac; document.head.appendChild(sc);
     };
     selG.onchange = function () { fill(); nhac(); };
     selC.onchange = function () { txtC.style.display = selC.value === '*' ? '' : 'none'; if (selC.value === '*') txtC.focus(); nhac(); };
@@ -1111,7 +1116,7 @@
   function teachMode() {
     var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
     if (!EXAM || !on || window.PKTeach) return;
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=17'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=18'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
   }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
@@ -1318,7 +1323,8 @@
       khenSan();
       if (!nameOk()) askName(named);
       else fillName();
-      if (isHome) { kidHome(); {  var bu = document.createElement('script'); bu.src = ROOT + 'vinh-danh/buc.js?v=5'; bu.setAttribute('data-nut', ''); document.head.appendChild(bu); } }   /* 🏆 nút Vinh danh */
+      if (isHome) kidHome();
+      vinhDanh(isHome);
       watch(); trangXem();
       flush();
       hidePrint();
@@ -1333,7 +1339,7 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=5'; document.head.appendChild(vw);   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=5'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;
