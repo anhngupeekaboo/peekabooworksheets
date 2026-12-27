@@ -79,4 +79,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   new MutationObserver(()=>{b.forEach(x=>x.disabled=i.disabled);u()}).observe(i,{attributes:true})});
  $$('.no').forEach(b=>b.onclick=()=>{const sp=b.closest('.sp');if(!sp||!sp.classList.contains('fin'))return;const v=sp.querySelector('.ev[data-q="'+b.dataset.q+'"]'),a=sp.querySelector('.spa');if(!v)return;$$('.ev',sp).forEach(x=>x.classList.remove('hot'));v.classList.add('hot');a.scrollTo({top:a.scrollTop+v.getBoundingClientRect().top-a.getBoundingClientRect().top-60,behavior:'smooth'})});
 });
+/* Formula bank: bấm một công thức để hiện câu mẫu; lọc Task 1 / Task 2; nút hiện hết câu mẫu */
+I.fbank=id=>{const r=document.getElementById(id);if(!r)return;r.addEventListener('click',e=>{const b=e.target.closest('.fbr'),c=e.target.closest('[data-t]'),a=e.target.closest('[data-all]');
+ if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');
+ if(c){$$('[data-t]',r).forEach(x=>x.setAttribute('aria-pressed',x===c));$$('.fbu',r).forEach(u=>u.hidden=c.dataset.t!=='0'&&u.dataset.k!==c.dataset.t)}
+ if(a){const on=a.getAttribute('aria-pressed')!=='true';a.setAttribute('aria-pressed',on);$$('.fbr',r).forEach(x=>x.setAttribute('aria-expanded',on));if(on)$$('.fbu',r).forEach(u=>u.open=true);a.textContent=on?'🙈 Hide the examples':'👀 Show all the examples'}})};
 })();

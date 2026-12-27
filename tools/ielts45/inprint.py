@@ -79,6 +79,9 @@ def block(b, K):
         h += B(grid(['You should say', 'Ideas'], [[e(p), ideas(v)] for p, v in b['points']], 'p2'), 'w')
         return h + B(f'<b>{e(b["last"][0].upper() + b["last"][1:])}</b>' + grid(['A · Answer', 'I · Describe IT', 'M · Talk about ME', 'E · Extend'], [[ideas(v) for v in b['aime']]], 'ai a4'), 'w') + B('<b>My notes</b>' + rule(3), 'w')
     if k == 'pron': return H('Pronunciation: ' + t) + note(b['tip']) + B(' &nbsp;·&nbsp; '.join(bold(s[0] if isinstance(s, tuple) else s) for s in b['rows']), 'w') + note(b['try'])
+    if k == 'bank':
+        return H(t) + note('Cover the examples. Say your own sentence with each formula, then check.') + ''.join(
+            H(f'Unit {u} · {lab}') + B(grid(['No.', 'Formula', 'Example'], [[f'<b>{n}</b>', f'<b>{e(a)}</b><br>{e(f)}', bold(x)] for n, a, f, x in fs], 'fbt'), 'w') for u, lab, fs in b['units'])
     if k == 'upgrade':
         K.append(('Better sentences', [(i, strip(x)) for i, (_, x) in enumerate(b['rows'], 1)])); return H('Say it better') + ''.join(B(f'<b class="n">{i}</b> {e(a)}<div class="rl"></div>', 'q') for i, (a, _) in enumerate(b['rows'], 1))
     return ''

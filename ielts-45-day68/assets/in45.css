@@ -28,3 +28,4 @@ body.inp{margin:0;background:#eef2f8;font:700 16px/1.4 Nunito,Arial,sans-serif;c
 .dt3{border-collapse:collapse;margin:1mm auto;font-size:9.5pt}.dt3 th,.dt3 td{border:.25mm solid #777;padding:.8mm 2.5mm;text-align:center}.dt3 tbody th{text-align:left}
 .plt{display:block;width:100%;max-width:120mm;margin:0 auto}.lg{list-style:none;display:flex;flex-wrap:wrap;gap:1mm 4mm;justify-content:center;padding:0;margin:0}.lg li{display:flex;align-items:center;gap:1mm}
 .pfl{list-style:none;display:flex;flex-wrap:wrap;gap:1.5mm;justify-content:center;padding:0;margin:1mm 0}.pfl li{border:.25mm solid #777;border-radius:1.5mm;padding:1mm 2mm}.pfl i{font-style:normal;margin:0 1mm}.pfl li:not(:last-child):after{content:" →"}
+.fbt td:nth-child(1){width:8mm;text-align:center}.fbt td:nth-child(2){width:44%}

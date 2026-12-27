@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
-import inprint, charts, extra, ontu, phatam
+import inprint, charts, extra, ontu, phatam, bank
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,6 +24,7 @@ for d in DAYS:   # bài nghe luyện thêm: bài cuối của phần về nhà
     if 'lis' in d: d['hw'] = d['hw'] + [d['lis']]
 ontu.add(DAYS)   # thẻ ôn từ sau 1 tuần và 1 tháng
 phatam.add(DAYS)   # phát âm 5 phút ở buổi đầu mỗi Unit
+bank.add(DAYS)   # đánh số công thức Writing tới Unit 12 và chèn trang Formula bank vào các buổi ôn
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
@@ -168,6 +169,13 @@ def block(b, i, ctx):
         spoken = lambda s: re.sub(r'[↗↘]', '', re.sub(r'(?<![,.;:?!]) / ', ', ', s)).replace(' / ', ' ').replace('‿', ' ').strip()
         r = ''.join(f'<button type="button" data-play="{voice(ctx, s[1] if isinstance(s, tuple) else spoken(s))}"><span>{bold(e(s[0] if isinstance(s, tuple) else s))}</span><i>🔊</i></button>' for s in b['rows'])
         return card('Sounds', 'Pronunciation: ' + title + ' · 5 minutes', rub('👂 ' + e(b['tip'])) + f'<div class="pr">{r}</div>' + f'<p class="pt">🎤 {e(b["try"])}</p>'), ''
+    if k == 'bank':      # Formula bank: mọi công thức đã học, xếp theo Unit; bấm một công thức để hiện câu mẫu
+        us = ''.join(f'<details class="fbu" data-k="{lab[5]}"{" open" if j >= len(b["units"]) - 2 else ""}><summary><b>Unit {u}</b><span>{e(lab)}</span><em>{len(fs)} formulas</em></summary><div class="fbl">'
+                     + ''.join(f'<button type="button" class="fbr" aria-expanded="false"><b>{n}</b><span class="h">{e(a)}</span><span class="f">{e(f)}</span><span class="e">{bold(x)}</span></button>' for n, a, f, x in fs)
+                     + '</div></details>' for j, (u, lab, fs) in enumerate(b['units']))
+        chips = ('<div class="fbc"><button type="button" data-t="0" aria-pressed="true">All</button><button type="button" data-t="1" aria-pressed="false">Task 1</button><button type="button" data-t="2" aria-pressed="false">Task 2</button>'
+                 '<button type="button" class="all" data-all aria-pressed="false">👀 Show all the examples</button></div>')
+        return card('Step 1', title, rub('👆 Choose a formula and say your own sentence with it. Then tap the formula to see the example.') + f'<div class="fbk" id="{i}">{chips}{us}</div>', ' wide'), f'I45.fbank("{i}");\n'
     if k == 'timer':
         if b.get('mins'): bt, m = f'<button class="btn" type="button" data-s="{b["mins"]*60}">▶ Start {b["mins"]} minutes</button>', b['mins']
         else: bt, m = '<button class="btn gold" type="button" data-s="60">📝 Prepare: 1 minute</button><button class="btn" type="button" data-s="120">🎤 Speak: 2 minutes</button>', 2
@@ -284,11 +292,11 @@ def page(d, part, n, x, items, body, js, sub):
     nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=7">
+<link rel="stylesheet" href="../assets/i45.css?v=8">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
-<script src="../assets/i45.js?v=6"></script>
+<script src="../assets/i45.js?v=7"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">← {e(f"Day {d['day']}" + ("" if part == "cls" else " · Homework"))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
@@ -326,7 +334,7 @@ def hub(d, part, items, subs):
     base = folder(d, 'cls'); sw = f'<nav class="dsw" aria-label="Day {dn}"><a href="../{base}/"{"" if home else " aria-current=page"}>In class</a><a href="../{base}-ve-nha/"{" aria-current=page" if home else ""}>Homework</a></nav>'
     assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
     return HEAD.format(t=f'IELTS 4.0–5.5 · Day {dn}{" · Homework" if home else ""} · {e(d["title"])}', a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
-<link rel="stylesheet" href="assets/i45.css?v=7">
+<link rel="stylesheet" href="assets/i45.css?v=8">
 </head>
 <body class="ws day">
 <header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>
@@ -395,7 +403,7 @@ def build(d, part, jobs, joins):
         if x['t'] in ('flash', 'listen', 'dict') or ctx['say']: os.makedirs(p + '/audio', exist_ok=True)
         if x['t'] == 'flash':
             for i, v in enumerate(x['vocab'], 1): jobs += [(v[c], F, f'{p}/audio/{k}{i:02d}.mp3', '-10%') for k, c in (('w', 0), ('d', 2), ('e', 4))]
-        for old in glob.glob(p + '/audio/a[0-9]*.mp3') + glob.glob(p + '/audio/cue.mp3') + glob.glob(p + '/audio/a????????.mp3'):
+        for old in set(glob.glob(p + '/audio/a[0-9]*.mp3') + glob.glob(p + '/audio/cue.mp3') + glob.glob(p + '/audio/a????????.mp3')):
             if 'audio/' + os.path.basename(old) not in [f for f, _ in ctx['say']]: os.remove(old)
         jobs += [(t, F if k % 2 else M, f'{p}/{f}', '-10%') for k, (f, t) in enumerate(ctx['say'])]
         if x['t'] == 'listen': lines_audio(jobs, joins, p + '/audio', 'full', x['audio'], .6, RATE(d, x))
