@@ -1,30 +1,46 @@
 // KET C 2026 · Prepare 3 Units 17–20 + luyện đề KET
-== 1-2.1 Reading Part 4 · Take care of your body
-T Take care of your body
-| Your body works hard for you every day, so look after it! First, move more. If you {1} a lot of time sitting at a desk, stand up every half hour and walk around. Be careful when you exercise. Always warm up before you run, or you might {2} your leg. Drink {3} of water too, because your brain needs it to work well. When you use a computer, sit with your back straight, or your neck and shoulders will {4}. Sleep is also important. Teenagers need about nine hours {5} night. Finally, if you feel {6}, tell an adult and stay at home until you are better.
-1 => *spend / take / pass
-2 => *hurt / break up / pain
-3 => *plenty / many / enough
-4 => *ache / sick / injure
-5 => *a / the / for
-6 => *ill / well / healthy
-== 1-2.2 Reading Part 5 · A bad day
-T A bad day at football practice
-| Hi Ella! I'm writing to tell you [[about]] my terrible day. I was playing football [[when]] I fell and hurt my ankle. My coach took me [[to]] the hospital. The doctor looked [[at]] my foot and told me to rest. Luckily, it isn't broken, [[but]] I can't play for two weeks! Dad said I should be [[more]] careful next time. Do you want to come round and watch a film? Tom
+== 1-2.1 Reading Part 4 · A Bad Day on My Bike
+K
+R For each question, choose the correct answer (A, B or C).
+T A BAD DAY ON MY BIKE
+| Last Saturday, I went cycling with my best friend, Jack. The weather was sunny, so we decided to spend the morning outside. We rode along a quiet cycle path near our homes.
+| When we came to a corner, I was going too fast. I tried to {19} down, but I couldn't stop my bike in time. I fell off and hurt my ankle. Luckily, I didn't {20} any bones, but I couldn't walk very well.
+| Jack stopped to help me. He was very {21} and asked if I was all right. He helped me sit down and called my dad. My dad arrived a few minutes later and took me home.
+| The doctor said I needed to rest for a few days. He also told me to be more {22} when riding my bike. I followed his advice and stayed at home on Sunday.
+| At first, I felt quite {23} because I couldn't go out with my friends. However, my mum made me some delicious food, and I watched a funny film with my family. By Monday, I was feeling much {24}.
+19 => speed / *slow / move
+20 => *break / cut / drop
+21 => *worried / angry / bored
+22 => *careful / careless / nervous
+23 => *upset / confident / surprised
+24 => best / good / *better
+== 1-2.2 Reading Part 5 · An email from Ben
+R For each question, write the correct answer. Write one word for each gap.
+T An email from Ben
+| From: Ben · To: Alex
+| Hi Alex,
+| I'm writing <u>about</u> my accident last weekend. Thanks so [[much]] for your message. I'm feeling much better now.
+| I fell off my bike and hurt [[my]] ankle. My dad took me [[to]] the doctor because I couldn't walk very well.
+| The doctor said I should stay [[at]] home and rest. He told me not to play football [[for]] a few days.
+| I hope I'll be able [[to]] play sport again soon.
+| Write back soon!
+| Ben
 == 1-2.3 Reflexive pronouns
-# I → <b>myself</b> · you → <b>yourself / yourselves</b> · he → <b>himself</b> · she → <b>herself</b> · it → <b>itself</b> · we → <b>ourselves</b> · they → <b>themselves</b>. Dùng khi người làm và người nhận hành động là một; <b>by + myself…</b> = một mình.
-_ Ouch! I've cut [[myself]] with this knife.
-_ My little brother is only four but he can dress [[himself]].
-_ Emma taught [[herself]] to play the guitar.
-_ We really enjoyed [[ourselves]] at the party last night.
-_ Be careful, Ben! Don't hurt [[yourself]].
-_ The children made the pizza by [[themselves]].
-_ The cat is washing [[itself]] in the sun.
-_ Come in, everyone! Help [[yourselves]] to some cake.
-? Did your sister go to the cinema by __? => *herself / her / hers
-? I looked at __ in the mirror and laughed. => *myself / me / mine
-? They introduced __ to the new teacher. => *themselves / theirselves / them
-? My mum gave __ a book for my birthday. => *me / myself / mine
+R Complete the sentences with the correct reflexive pronouns.
+# I → <b>myself</b> · You (singular) → <b>yourself</b> · He → <b>himself</b> · She → <b>herself</b> · It → <b>itself</b> · We → <b>ourselves</b> · You (plural) → <b>yourselves</b> · They → <b>themselves</b>
+# Use a reflexive pronoun when the subject and the object refer to the same person or thing.
+# Use by + reflexive pronoun to mean “alone” or “without help”.
+# Example: I hurt <u>myself</u> when I was playing football.
+_ My brother hurt [[himself]] while he was climbing a tree.
+_ I cut [[myself]] when I was cooking dinner.
+_ Is it safe for those children to go swimming by [[themselves]]?
+_ Do you and your friends need help, or can you clean the kitchen by [[yourselves]]?
+_ If you're hungry, make [[yourself]] a sandwich!
+_ We really enjoyed [[ourselves]] at the party last Saturday.
+_ Emma looked at [[herself]] in the mirror before leaving home.
+_ The dog hurt [[itself]] when it jumped over the fence.
+_ My parents made dinner by [[themselves]] because I was at school.
+_ Emma, be careful! Don't cut [[yourself]] with that knife.
 == 3.1 Reading Part 1 · Bài 1
 N The food in this container is not suitable for cooking in a microwave oven.
 ? What should you do before cooking this food in a microwave? => Put the container directly in the microwave / Add cold water to the container / *Put the food into a suitable container
@@ -297,7 +313,7 @@ T From: Alex · To: Sam
 | Kevin spent several months [[in]] hospital. After the accident, he had to learn how to walk and talk again. It took him a long time [[to]] recover.
 | His story was made [[into]] a documentary called The Crash Reel. I think it's amazing how he continued to help others [[after|despite]] his accident. Write back soon! Alex
 == 12.1 Dictation · Listening Part 3
-D< 12.2: doing, present, called, hours, twelve, eight, everywhere, London, opposite, department store, Thursday, second, free, altogether
+D< 12.2: doing, present, called, hours, twelve, eight, everywhere, London, opposite, department, store, Thursday, second, free, altogether
 == 12.2 Listening Part 3 · Buying a computer game
 @ Jenny: Hi, Mark. What are you doing?
 @ Mark: Hello, Jenny. Shopping for a present for my little brother.
@@ -321,7 +337,7 @@ D< 12.2: doing, present, called, hours, twelve, eight, everywhere, London, oppos
 ? Until which day next week can Mark get a second game free? => Monday / Thursday / *Friday :: from Monday to Friday.
 ? How much did Jenny pay for her brother's game? => *£26 / £30 / £48
 == 12.3 Dictation · Listening Part 4
-D< 12.4: birthday, after school, grandmother, borrow, case, tomorrow, snowing, gloves, hat, shoes, dollars, discount, lunch, spaghetti, meatballs
+D< 12.4: birthday, after, grandmother, borrow, case, tomorrow, snowing, gloves, hat, shoes, dollars, discount, lunch, spaghetti, meatballs
 == 12.4 Listening Part 4 · Five short conversations
 ? Why can't the boy go to Cindy's party? => *He has to visit a family member / He doesn't have a present / He has to stay at school
 @@ Boy: Happy birthday, Cindy.
@@ -332,9 +348,9 @@ D< 12.4: birthday, after school, grandmother, borrow, case, tomorrow, snowing, g
 @@ Boy: Sure, here you go. You can give it back tomorrow.
 @@ Girl: Thank you.
 ? What is the weather like? => rainy / sunny / *snowy
-@@ Boy: Mom, it's snowing outside. I'm going out to play.
-@@ Woman: Don't forget to put on gloves and a hat.
-@@ Boy: OK.
+@@ Son: Mom, it's snowing outside. I'm going out to play.
+@@ Mother: Don't forget to put on gloves and a hat.
+@@ Son: OK.
 ? What is the woman going to buy? => a hat / *a pair of shoes / a pair of gloves
 @@ Woman: How much is this pair of shoes?
 @@ Salesperson: They are 20 dollars and they are on sale now. You can get a 15 percent discount.
@@ -417,7 +433,7 @@ T Dear Ronnie
 | Thanks for your email. I was pleased {1} that you are enjoying your new school. Your project sounds very {2}, and I have some ideas that might help you.
 | First, you could write {3} the school rules. Ask your classmates which rules they would like to change. Then you could {4} some new rules for the school.
 | You could also write about school clubs. A music club or a film-making club could help students {5} new friends and enjoy their free time.
-| Finally, think about the school buildings. Pictures or photos on classroom walls can make the rooms look {6}. I hope these ideas are helpful. Send me your project by email when you have finished it. Bye for now, John
+| Finally, think about the school buildings. Pictures or photos on classroom walls can make the rooms look {6}. I hope these ideas are helpful. I look forward to reading your project. Send it to me by email when you have finished it. Bye for now, John
 1 => hear / *to hear / hearing
 2 => *interesting / interested / interest
 3 => at / for / *about
