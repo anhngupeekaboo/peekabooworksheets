@@ -1,5 +1,6 @@
 """Bản in của một Day: dựng các khối nội dung nhẹ mực cho in45.js xếp vào trang A4.
 part_html(d, 'cls'|'hw') -> html các <section class="ip">, mỗi khối .b không bị cắt ngang; .w = trải hết chiều ngang."""
+import hotu
 import html, math, random, re, charts
 e = lambda s: re.sub(r'&lt;(/?[bu])&gt;', r'<\1>', html.escape(str(s), quote=False))
 bold = lambda s: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', e(s))
@@ -64,6 +65,19 @@ def block(b, K):
         n = [0]; key = []
         def g(m): n[0] += 1; key.append((n[0], m[1])); return f'<b class="n">{n[0]}</b>{line(22)}'
         x = re.sub(r'\[\[(.+?)\]\]', g, b['text']); K.append((t, key)); return H(t) + B(' &nbsp;·&nbsp; '.join(map(e, b['bank'])), 'w bk') + paras(x).replace('class="b ps"', 'class="b ps cz"')
+    if k == 'mcz':
+        key = []; rows = []
+        for n, (a, _) in enumerate(b['qs'], 1):
+            o = a.split('|'); r = o[0]; random.Random(a).shuffle(o); key.append((n, 'ABCD'[o.index(r)] + ' ' + r)); rows.append([f'<b>{n}</b>'] + [f'<b>{"ABCD"[j]}</b> {e(x)}' for j, x in enumerate(o)])
+        K.append((t, key)); x = re.sub(r'\{(\d+)\}', lambda m: f'<b class="n">{m[1]}</b>{line(14)}', b['text'])
+        return H(t) + note('For each gap, choose the word that fits best: A, B, C or D.') + H(b['name']) + paras(x).replace('class="b ps"', 'class="b ps cz"') + B(grid(['', '', '', '', ''], rows, 'mz'), 'w')
+    if k == 'wform':
+        n = [0]; key = []
+        def g(m):
+            if m[1]: return f'<b class="n">0</b> <u>{e(m[3])}</u> <b>{e(m[2])}</b>'
+            n[0] += 1; key.append((n[0], m[3].split('|')[0])); return f'<b class="n">{n[0]}</b>{line(24)} <b>{e(m[2])}</b>'
+        x = re.sub(r'\[\[(=?)([A-Z]+)>(.+?)\]\]', g, b['text']); K.append((t, key))
+        return H(t) + note('Change the word in CAPITALS so that it fits the gap. Write ONE word. Gap 0 is an example.') + H(b['name']) + paras(x).replace('class="b ps"', 'class="b ps cz"')
     if k == 'chart': return B(chart(b['chart']), 'w')
     if k == 'text': return B(b['html'], 'w')
     if k == 'write':
@@ -82,18 +96,26 @@ def block(b, K):
     if k == 'bank':
         return H(t) + note('Cover the examples. Say your own sentence with each formula, then check.') + ''.join(
             H(f'Unit {u} · {lab}') + B(grid(['No.', 'Formula', 'Example'], [[f'<b>{n}</b>', f'<b>{e(a)}</b><br>{e(f)}', bold(x)] for n, a, f, x in fs], 'fbt'), 'w') for u, lab, fs in b['units'])
+    if k == 'gram':
+        key = []; h = H(t + ' · 5 minutes') + note(b['tip']) + B(grid(['', 'Form', 'Example'], [[f'<b>{e(a)}</b>', e(f), bold(x)] for a, f, x in b['rows']]), 'w') + qs(b['qs'], key); K.append((t, key)); return h
     if k == 'upgrade':
         K.append(('Better sentences', [(i, strip(x)) for i, (_, x) in enumerate(b['rows'], 1)])); return H('Say it better') + ''.join(B(f'<b class="n">{i}</b> {e(a)}<div class="rl"></div>', 'q') for i, (a, _) in enumerate(b['rows'], 1))
     return ''
+
+def vrow(w):   # một dòng của bảng từ: họ từ dưới từ, collocation dưới câu ví dụ
+    f = hotu.of([w[0]]).get(w[0], [[], []])
+    fam = '<div class="fa">' + ' · '.join(f'{e(a)} <i>({e(p)})</i>' for a, p in f[0]) + '</div>' if f[0] else ''
+    co = '<div class="fa co">' + ' · '.join(map(e, f[1])) + '</div>' if f[1] else ''
+    return [f'<b>{e(w[0])}</b> <small>{e(w[1])}</small>{fam}', e(w[2]), e(w[4]) + co]
 
 def part_html(d, part, title_of):
     out, V = '', None
     for i, x in enumerate(d[part], 1):
         K = []; t = x['t']; wide = ''
         if t == 'flash':
-            V = x['vocab']; h = B(grid(['Word', 'Meaning', 'Example'], [[f'<b>{e(w[0])}</b> <small>{e(w[1])}</small>', e(w[2]), e(w[4])] for w in V], 'vo'), 'w')
+            V = x['vocab']; h = B(grid(['Word', 'Meaning', 'Example'], [vrow(w) for w in V], 'vo'), 'w')
         elif t == 'review':
-            key = []; h = B(grid(['Word', 'Meaning', 'Example'], [[f'<b>{e(w[0])}</b> <small>{e(w[1])}</small>', e(w[2]), e(w[4])] for w in x['vocab']], 'vo'), 'w') + H('Check yourself') + note('Cover the table first. Choose the right word or write the missing word.') + qs(x['quiz'], key); K.append(('Word review', key))
+            key = []; h = B(grid(['Word', 'Meaning', 'Example'], [vrow(w) for w in x['vocab']], 'vo'), 'w') + H('Check yourself') + note('Cover the table first. Choose the right word or write the missing word.') + qs(x['quiz'], key); K.append(('Word review', key))
         elif t == 'match':
             W = list(V); random.Random(d['day']).shuffle(W); K.append(('Matching', [(j, w[0]) for j, w in enumerate(W, 1)]))
             h = B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted(w[0] for w in V)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(w[2])}', 'q') for j, w in enumerate(W, 1))

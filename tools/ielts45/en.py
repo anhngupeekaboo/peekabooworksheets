@@ -35,9 +35,19 @@ VIET = [] if KIEU == 'show' else [(", el('div', 'pkf-v', c.vi)", ", viet(c)"), (
     }
     function draw(jumped) {"""),
  ("        wait(1300 +", "        var vb = B.querySelector('.pkf-vb'); if (vb) vb.hien();\n        wait(1300 +")]
+# họ từ và collocation ở mặt sau thẻ (window.PKFAM = {từ: [[[dạng, loại từ], …], [cụm, …]]}, do tools/ielts45/hotu.py ghi vào trang)
+HOTU = [("    opt = opt || {};", "    opt = opt || {};\n    cards.forEach(function (c) { var f = (window.PKFAM || {})[c.w]; if (f) { c.wf = f[0]; c.co = f[1] } });"),
+ ("    function draw(jumped) {", """    function fam(c) {
+      var f = el('div', 'pkf-fam'), row = function (cls, name) { var r = el('div', cls); r.append(el('b', '', name)); f.append(r); return r };
+      if (c.wf.length) { var a = row('wf', 'Word family'); c.wf.forEach(function (x) { var s = el('span', '', x[0] + ' '); s.append(el('i', '', x[1])); a.append(s) }) }
+      if (c.co.length) { var k = row('co', 'Collocations'); c.co.forEach(function (x) { k.append(el('span', '', x)) }) }
+      return f;
+    }
+    function draw(jumped) {"""),
+ ("      if (c.e) low.append(el('div', 'pkf-e', c.e));", "      if (c.e) low.append(el('div', 'pkf-e', c.e));\n      if (c.wf) low.append(fam(c));")]
 FLASH = [("'Boo ló đầu'", "'Peeking Boo'"), ("'Boo nói'", "'Talking Boo'"), ("'Mẫu '", "'Style: '"), ("'Tốc độ đọc'", "'Reading speed'"), ("'Tốc độ đọc ' +", "'Reading speed ' +"), ("'👆 Tự lật'", "'👆 I flip'"), ("'🔁 Lật tự động'", "'🔁 Auto flip'"), ("'Thẻ trước'", "'Previous card'"), ("'Thẻ sau'", "'Next card'"), ("'⏮ Từ đầu'", "'⏮ Start'"), ("'🔀 Trộn thẻ'", "'🔀 Shuffle'"),
  ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip'"), ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"), ("'Mặt sau: '", "'Back: '"), ("'Mặt trước: '", "'Front: '"), ("'🔊 Nghe lại'", "'🔊 Listen again'"), ("'⏸ Tạm dừng'", "'⏸ Pause'"), ("'↺ Học lại từ đầu'", "'↺ Start again'"), ("'▶ Tiếp tục'", "'▶ Continue'"),
- *VIET, ("cur().vi.length", "cur().d.length"), ("'Nghe ' + c.w", "'Listen: ' + c.w"), ("'Nghe định nghĩa'", "'Listen to the definition'")]
+ *VIET, *HOTU, ("cur().vi.length", "cur().d.length"), ("'Nghe ' + c.w", "'Listen: ' + c.w"), ("'Nghe định nghĩa'", "'Listen to the definition'")]
 # trang Flashcards, Matching, Dictation do tools/petcompact và tools/flash dựng
 HTML = [(r'<span class="tag">Phần (\d)</span>', r'<span class="tag">Part \1</span>'), ('Flashcards 2 mặt', 'Flashcards'),
  (r'👉 <b>Tự lật:</b>.*?ở phía trên thẻ\.', '👉 <b>I flip:</b> tap the card to turn it over and hear the definition. <b>Auto flip:</b> the cards read and turn by themselves. Choose the <b>reading speed</b> above the card.'),
@@ -62,6 +72,7 @@ def english(dirs):
         if KIEU == 'show': s = s.replace('<th>Definition</th><th>Example</th>', '<th>Definition</th><th>Vietnamese</th><th>Example</th>')
         s = s.replace('window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));', '')
         s = re.sub(r'theme/flash\.js\?v=', 'theme/flash-en.js?v=', s)
+        s = s.replace('<script src="../../lookup/lookup.js"', '<script>window.__wsPin=1</script><script src="../../lookup/lookup.js"', 1) if '__wsPin' not in s else s   # nút «Ghim bài đọc» của khung chung là tiếng Việt, trang IELTS đã tự ghim
         open(f, 'w', encoding='utf-8').write(s)
 
 def check(dirs):

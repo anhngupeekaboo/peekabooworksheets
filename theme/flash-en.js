@@ -50,6 +50,7 @@
   window.PKFlash = function (root, cards, opt) {
     if (typeof root === 'string') root = document.getElementById(root);
     opt = opt || {};
+    cards.forEach(function (c) { var f = (window.PKFAM || {})[c.w]; if (f) { c.wf = f[0]; c.co = f[1] } });
     var N = cards.length, order = cards.map(function (_, i) { return i }), at = 0, back = false, auto = false, playing = false, done = false, run = 0;
     var speed = +get('pk-fc-speed') || 1;
     if (!SPEEDS.some(function (s) { return s[0] === speed })) speed = 1;
@@ -120,6 +121,12 @@
       var b = btn('pkf-vb', '🇻🇳 Show Vietnamese', '', function (e) { e.stopPropagation(); hien() }), hien = function () { var v = el('div', 'pkf-v', c.vi); v.setAttribute('role', 'status'); b.replaceWith(v) };
       b.hien = hien; return b;
     }
+    function fam(c) {
+      var f = el('div', 'pkf-fam'), row = function (cls, name) { var r = el('div', cls); r.append(el('b', '', name)); f.append(r); return r };
+      if (c.wf.length) { var a = row('wf', 'Word family'); c.wf.forEach(function (x) { var s = el('span', '', x[0] + ' '); s.append(el('i', '', x[1])); a.append(s) }) }
+      if (c.co.length) { var k = row('co', 'Collocations'); c.co.forEach(function (x) { k.append(el('span', '', x)) }) }
+      return f;
+    }
     function draw(jumped) {
       var c = cur(), n = c.w.length, t = Math.max.apply(0, c.w.split(/[\s\/-]+/).map(function (x) { return x.length })); /* t: từ dài nhất, để chữ không bị ngắt giữa từ trên điện thoại */
       if (jumped) { inn.classList.add('now'); card.classList.remove('back'); void inn.offsetWidth }
@@ -133,6 +140,7 @@
       low.innerHTML = SCALLOP; B.append(top, low);
       low.append(el('div', 'pkf-d', c.d), viet(c));
       if (c.e) low.append(el('div', 'pkf-e', c.e));
+      if (c.wf) low.append(fam(c));
       low.append(el('div', 'pkf-hint', auto ? '' : '👆 Tap to flip back'));
       if (jumped) { void inn.offsetWidth; inn.classList.remove('now') }
       var nx = cards[order[(at + 1) % N]]; ahead.src = url(back ? nx.a : c.ad) || '';

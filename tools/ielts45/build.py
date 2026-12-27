@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
-import inprint, charts, extra, ontu, phatam, bank
+import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,6 +24,8 @@ for d in DAYS:   # bài nghe luyện thêm: bài cuối của phần về nhà
     if 'lis' in d: d['hw'] = d['hw'] + [d['lis']]
 ontu.add(DAYS)   # thẻ ôn từ sau 1 tuần và 1 tháng
 phatam.add(DAYS)   # phát âm 5 phút ở buổi đầu mỗi Unit
+nguphap.add(DAYS)   # ngữ pháp thêm (Day 20, 30, 56, 66) và nhắc lại 5 phút (Day 40, 45, 56)
+hotu.add(DAYS)   # họ từ và collocation: 10 câu ở bài về nhà, trang Use of English ở buổi ôn cuối Unit
 bank.add(DAYS)   # đánh số công thức Writing tới Unit 12 và chèn trang Formula bank vào các buổi ôn
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
@@ -112,8 +114,8 @@ def table(keys, rows, ctx, first='Question'):
                  + ''.join(f'<td class="{k}">{ideas(c)}</td>' for k, c in zip(keys, cells)) + f'</tr><tr class="mod" hidden><td colspan="{len(keys)+1}"><b>Sample answer {n}:</b> {sample(s)}</td></tr>')
     return f'<div class="tw4" tabindex="0" role="region" aria-label="Speaking table"><table class="t4 k{len(keys)}"><thead><tr><th class="q0">{e(first)}</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
-def pinned(chart_html, right):   # hình bên trái đứng yên (điện thoại: ghim ở trên, bấm để thu gọn)
-    return f'<div class="sx"><div class="sxp"><button class="pinh" type="button" aria-expanded="true">📌 Chart <i>▲</i></button><div class="pinc">{chart_html}</div></div><div class="sxr">{right}</div></div>'
+def pinned(chart_html, right, name='Chart', cls=''):   # hình bên trái đứng yên (điện thoại: ghim ở trên, bấm để thu gọn)
+    return f'<div class="sx{cls}"><div class="sxp"><button class="pinh" type="button" aria-expanded="true">📌 {name} <i>▲</i></button><div class="pinc">{chart_html}</div></div><div class="sxr">{right}</div></div>'
 
 def block(b, i, ctx):
     """trả về (html, js)"""
@@ -134,13 +136,33 @@ def block(b, i, ctx):
         return h, js
     if k == 'set':       # một bài 10–20 câu, trộn nhiều kiểu câu; có thể ghim hình
         q = f'<div class="qs" id="{i}"></div><div id="{i}f"></div>'
-        return card(tag, title, rub(b.get('r', '✍️ Answer all the questions.')) + (pinned(chart(b['chart']), q) if b.get('chart') else q), ' wide' if b.get('chart') else ''), f'I45.set("{i}",{J(qset(b["qs"]))});\n'
+        return card(tag, title, rub(b.get('r', '✍️ Answer all the questions.')) + (pinned(chart(b['chart']), q) if b.get('chart') else q), (' wide' if b.get('chart') else '') + b.get('cls', '')), f'I45.set("{i}",{J(qset(b["qs"]))});\n'
     if k == 'cloze':
         n = [0]
         def slot(m): n[0] += 1; return f'<span class="slot" data-a="{e(m[1])}"><span class="gno">{n[0]}</span></span>'
         t = re.sub(r'\[\[(.+?)\]\]', slot, b['text']); assert 10 <= n[0] <= 20, (title, n[0])
         return (card(tag, title, rub('👉 Tap a word, then tap a gap. Use each word once.') + f'<div class="wbank" id="{i}b"><span class="lbl">🧩 Word bank</span></div><div class="psg cz" id="{i}">{t}</div><div id="{i}f"></div>'),
                 f'I45.bank("{i}",{J(b["bank"])});\n')
+    if k == 'mcz':       # Multiple-choice cloze (kiểu FCE Part 1): đoạn văn có số, mỗi chỗ 4 lựa chọn; chọn xong thì từ hiện vào bài
+        Q = []
+        for a, x in b['qs']:
+            o = a.split('|'); r = o[0]; random.Random(a).shuffle(o); assert len(set(o)) == 4, a; Q.append({'q': '', 'opts': o, 'a': o.index(r), 'ex': x})
+        assert 10 <= len(Q) <= 20 and [int(n) for n in re.findall(r'\{(\d+)\}', b['text'])] == list(range(1, len(Q) + 1)), title
+        t = re.sub(r'\{(\d+)\}', r'<button type="button" class="mg" data-n="\1" aria-label="Gap \1"><b>\1</b><span></span></button>', b['text'])
+        return (card(tag, title, rub('👉 Read the text. For each gap, choose the word that fits best: A, B, C or D. Your word goes into the text.')
+                     + pinned(f'<div class="psg mz" id="{i}t"><h3>{e(b["name"])}</h3>{t}</div>', f'<div class="qs" id="{i}"></div><div id="{i}f"></div>', 'Text', ' tx'), ' wide'), f'I45.mcz("{i}",{J(Q)});\n')
+    if k == 'wform':     # Word formation (kiểu FCE Part 3): đổi dạng từ in hoa cho hợp chỗ trống; [[=GỐC>đáp án]] là câu mẫu số 0
+        n = [0]; A = []
+        def gap(m):
+            eg, root, ans = m[1], m[2], m[3]
+            if eg: return f'<span class="wg eg"><span class="wn"><b class="gno">0</b><u>{e(ans)}</u></span> <b class="kw">{e(root)}</b></span>'
+            n[0] += 1; A.append(ans.split('|')[0])
+            return (f'<span class="wg"><span class="wn"><b class="gno">{n[0]}</b><input class="gap" data-a="{e(ans)}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:{max(6.5, len(ans.split("|")[0]) * .66 + 2.4):.1f}em" aria-label="Gap {n[0]}, from {e(root)}"></span> '
+                    f'<b class="kw">{e(root)}</b></span>')
+        t = re.sub(r'\[\[(=?)([A-Z]+)>(.+?)\]\]', gap, b['text']); assert 10 <= n[0] <= 20 and n[0] == len(b['ex']), (title, n[0])
+        x = f'<div class="exs" id="{i}x" hidden>' + ''.join(f'<p><b>{j}. {e(a)}</b>: {t2}</p>' for j, (a, t2) in enumerate(zip(A, b['ex']), 1)) + '</div>'
+        return (card(tag, title, rub('🔤 Change the word in CAPITALS so that it fits the gap. Write ONE word. Spelling counts! Gap 0 is an example.')
+                     + f'<div class="psg wf" id="{i}"><h3>{e(b["name"])}</h3>{t}</div><div id="{i}f"></div>{x}'), f'I45.gaps("{i}",' + shows(i + 'x') + '}});\n')
     if k == 'chart': return card('', '', chart(b['chart'])), ''
     if k == 'text': return card('', '', b['html']), ''
     if k == 'write':     # đề đứng yên một bên, phần viết một bên; nộp bài sang trang của cô
@@ -176,6 +198,9 @@ def block(b, i, ctx):
         chips = ('<div class="fbc"><button type="button" data-t="0" aria-pressed="true">All</button><button type="button" data-t="1" aria-pressed="false">Task 1</button><button type="button" data-t="2" aria-pressed="false">Task 2</button>'
                  '<button type="button" class="all" data-all aria-pressed="false">👀 Show all the examples</button></div>')
         return card('Step 1', title, rub('👆 Choose a formula and say your own sentence with it. Then tap the formula to see the example.') + f'<div class="fbk" id="{i}">{chips}{us}</div>', ' wide'), f'I45.fbank("{i}");\n'
+    if k == 'gram':      # ngữ pháp 5 phút: bảng nhắc lại công thức rồi 10 câu hỏi nhanh
+        r = ''.join(f'<div class="fbr gr"><b>{j}</b><span class="h">{e(a)}</span><span class="f">{e(f)}</span><span class="e">{bold(x)}</span></div>' for j, (a, f, x) in enumerate(b['rows'], 1))
+        return card('Grammar', title + ' · 5 minutes', rub('🔁 ' + e(b['tip'])) + f'<div class="fbl gl">{r}</div><div class="qs" id="{i}"></div><div id="{i}f"></div>'), f'I45.set("{i}",{J(qset(b["qs"]))});\n'
     if k == 'timer':
         if b.get('mins'): bt, m = f'<button class="btn" type="button" data-s="{b["mins"]*60}">▶ Start {b["mins"]} minutes</button>', b['mins']
         else: bt, m = '<button class="btn gold" type="button" data-s="60">📝 Prepare: 1 minute</button><button class="btn" type="button" data-s="120">🎤 Speak: 2 minutes</button>', 2
@@ -217,19 +242,22 @@ def exs(x, i): return f'<div class="exs" id="{i}x" hidden>' + ''.join(f'<p><b>{j
 def post(x, i): return f'<div class="note" id="{i}t" hidden><b>💬 After you finish:</b> {e(x["post"])}</div>'
 def shows(*ids): return '{onStage:s=>{const f=s==="final";' + ''.join(f'document.getElementById("{i}").hidden=!f;' for i in ids)
 
+def fam(ws):   # họ từ và collocation hiện ở mặt sau thẻ
+    f = hotu.of(ws); return f'window.PKFAM={J(f)};\n' if f else ''
+
 def body_of(x, d, part, ctx):
     t = x['t']
     if t == 'flash':
         V = ctx['V'] = x['vocab']
         o = x.get('old', 0); ctx['meta'] = f'{len(V)} words' + (f' · {o} words you know' if 0 < o < len(V) else ' · Unit review' if o else '')
         h = PC.bai1('a', dict(vocab=V, days='1', vtopic='', read=[]))
-        return re.search(r'<main class="wrap">\n(.*?)\n<nav', h, re.S)[1] + '\n', re.search(r"window\.print\(\)\);\n(.*?)\n</script>", h, re.S)[1] + '\n'
+        return re.search(r'<main class="wrap">\n(.*?)\n<nav', h, re.S)[1] + '\n', fam([v[0] for v in V]) + re.search(r"window\.print\(\)\);\n(.*?)\n</script>", h, re.S)[1] + '\n'
     if t == 'review':
         n = len(x['quiz']); return ('<link rel="stylesheet" href="../../theme/flash.css?v=3"><script src="../../theme/flash.js?v=3"></script>\n'
             + card('Step 1', f'Flashcards · {len(x["words"])} words', rub('👉 Say the word, then tap the card to check. Tap 🔊 to listen.') + '<div id="pkfc"></div>')
             + card('Step 2', f'Check yourself · {n} questions', rub('✍️ Choose the right word or type the missing word. The first letter of each word helps you.') + '<div class="qs" id="rv"></div><div id="rvf"></div>')
             + card('Step 3', 'Word list', '<div id="ml"></div>'),
-            f'PKFlash("pkfc",{J(ontu.cards(x["words"]))},{{list:"ml"}});\nI45.set("rv",{J(qset(x["quiz"]))});\n')
+            fam([w['v'][0] for w in x['words']]) + f'PKFlash("pkfc",{J(ontu.cards(x["words"]))},{{list:"ml"}});\nI45.set("rv",{J(qset(x["quiz"]))});\n')
     if t == 'match':
         V = ctx['V']; h = PC.bai2('a', dict(vocab=V, days=str(d['day']), vtopic='', read=[]))
         ctx['meta'] = 'Match each word with its definition'
@@ -292,11 +320,11 @@ def page(d, part, n, x, items, body, js, sub):
     nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=8">
+<link rel="stylesheet" href="../assets/i45.css?v=9">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
-<script src="../assets/i45.js?v=7"></script>
+<script src="../assets/i45.js?v=8"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">← {e(f"Day {d['day']}" + ("" if part == "cls" else " · Homework"))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
@@ -334,7 +362,7 @@ def hub(d, part, items, subs):
     base = folder(d, 'cls'); sw = f'<nav class="dsw" aria-label="Day {dn}"><a href="../{base}/"{"" if home else " aria-current=page"}>In class</a><a href="../{base}-ve-nha/"{" aria-current=page" if home else ""}>Homework</a></nav>'
     assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
     return HEAD.format(t=f'IELTS 4.0–5.5 · Day {dn}{" · Homework" if home else ""} · {e(d["title"])}', a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
-<link rel="stylesheet" href="assets/i45.css?v=8">
+<link rel="stylesheet" href="assets/i45.css?v=9">
 </head>
 <body class="ws day">
 <header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>

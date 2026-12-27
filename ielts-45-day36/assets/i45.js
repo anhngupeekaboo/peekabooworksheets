@@ -16,6 +16,13 @@ I.set=(id,qs,opt)=>{const box=document.getElementById(id);
   q.append(fb);const i=q.querySelector('input');return PK.gapItem(i,{a:i.dataset.a.split('|'),ex:1},{fb});
  });
  PK.flow(document.getElementById(id+'f'),it,Object.assign({unit:'questions'},opt));return it};
+/* Multiple-choice cloze: chọn đáp án thì từ hiện vào chỗ trống trong bài; bấm chỗ trống thì tới câu hỏi */
+I.mcz=(id,qs)=>{const box=document.getElementById(id),tx=document.getElementById(id+'t'),pane=tx.parentElement;I.set(id,qs);const Q=[...box.children],G=$$('.mg',tx);
+ const paint=()=>G.forEach((g,k)=>{const q=Q[k],fin=q.classList.contains('final'),p=q.querySelector(fin?'.opt.right span':'.opt[aria-pressed="true"] span');g.lastChild.textContent=p?p.textContent:'';g.className='mg'+(fin||q.classList.contains('ok')?' ok':q.classList.contains('bad')?' bad':p?' on':'')});
+ const see=g=>{const r=g.getBoundingClientRect(),b=pane.getBoundingClientRect();if(r.top<b.top+4||r.bottom>b.bottom-4)pane.scrollTop+=r.top-b.top-pane.clientHeight/2};
+ Q.forEach((q,k)=>q.addEventListener('click',()=>{setTimeout(paint);see(G[k])}));
+ document.getElementById(id+'f').addEventListener('click',()=>setTimeout(paint,40));
+ G.forEach((g,k)=>g.onclick=()=>{Q[k].scrollIntoView({behavior:'smooth',block:'center'})})};
 /* ô công thức: bấm để mở bài riêng của công thức đó, xong thì ô hiện điểm */
 I.drill=(id,sets)=>{const root=document.getElementById(id),cards=$$('.fmc',root),wrap=root.querySelector('.pans');
  const open=j=>{cards.forEach((c,i)=>{const on=i===j&&c.getAttribute('aria-expanded')!=='true';c.setAttribute('aria-expanded',on);document.getElementById(c.dataset.p).hidden=!on;if(i===j){if(wrap)wrap.hidden=!on;if(on)setTimeout(()=>(wrap||document.getElementById(c.dataset.p)).scrollIntoView({behavior:'smooth',block:'start'}),30)}})};

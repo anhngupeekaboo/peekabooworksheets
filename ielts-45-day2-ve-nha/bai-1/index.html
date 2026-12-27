@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="../assets/day6.css?v=3">
 <link rel="stylesheet" href="../assets/bank.css?v=3">
 <link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=8">
+<link rel="stylesheet" href="../assets/i45.css?v=9">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
-<script src="../assets/i45.js?v=7"></script>
+<script src="../assets/i45.js?v=8"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">← Day 2 · Homework</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
@@ -34,6 +34,6 @@ document.getElementById('prt').addEventListener('click',()=>location.href='../pr
 I45.bank("k0",["accommodation", "available", "fully equipped", "in a hurry", "lifestyle", "lively", "locals", "newcomer", "parking space", "relaxed", "reputation", "stranger"]);
 I45.set("k1",[{"q": "a place to stay = ___", "opts": ["accommodation", "reputation", "scenery"], "a": 0, "ex": "a place to stay là chỗ ở: accommodation."}, {"g": "It has everything you need. = It is fully <input class=\"gap\" data-a=\"equipped\" type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"width:7.2em\" aria-label=\"gap\">.", "ex": "fully equipped: đầy đủ tiện nghi."}, {"q": "a person who has just moved here = a ___", "opts": ["stranger", "newcomer", "local"], "a": 1, "ex": "Người mới chuyển đến: newcomer."}, {"g": "People have very little time. = People are in a <input class=\"gap\" data-a=\"hurry\" type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"width:5.3em\" aria-label=\"gap\">.", "ex": "in a hurry: đang vội."}, {"g": "a person you do not know = a <input class=\"gap\" data-a=\"stranger\" type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"width:7.2em\" aria-label=\"gap\">", "ex": "Người lạ: stranger."}, {"q": "You can rent this room now. = This room is ___.", "opts": ["crowded", "relaxed", "available"], "a": 2, "ex": "Còn trống, thuê được: available."}, {"q": "Life here is slow and calm. = Life here is ___.", "opts": ["relaxed", "lively", "industrial"], "a": 0, "ex": "slow and calm: relaxed."}, {"g": "a place to leave your car = a parking <input class=\"gap\" data-a=\"space\" type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"width:5.3em\" aria-label=\"gap\">", "ex": "Chỗ đậu xe: parking space."}, {"g": "People think the school is very good. = The school has a good <input class=\"gap\" data-a=\"reputation\" type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"width:8.4em\" aria-label=\"gap\">.", "ex": "Danh tiếng: reputation."}, {"q": "the way people live = their ___", "opts": ["lifestyle", "locals", "outskirts"], "a": 0, "ex": "Lối sống: lifestyle."}]);
 </script>
-<script src="../../lookup/lookup.js" defer></script>
+<script>window.__wsPin=1</script><script src="../../lookup/lookup.js" defer></script>
 </body>
 </html>
