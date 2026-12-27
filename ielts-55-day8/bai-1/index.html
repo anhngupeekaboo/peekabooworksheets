@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 · Flashcards · IELTS 5.5–6.0 · Day 8 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=3">
+<link rel="stylesheet" href="../assets/day6.css?v=3">
+<link rel="stylesheet" href="../assets/bank.css?v=3">
+<link rel="stylesheet" href="../../theme/ws.css?v=3">
+<link rel="stylesheet" href="../assets/i45.css?v=12">
+<script src="../assets/peek.js?v=3"></script>
+<script src="../assets/day6.js?v=3"></script>
+<script src="../assets/bank.js?v=3"></script>
+<script src="../assets/i45.js?v=8"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=3"><script src="../../theme/flash-en.js?v=3"></script>
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">← Day 8</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
+<div class="page">
+<ol class="stp" aria-label="Parts of this lesson"><li class="c"><a href="../bai-1/" title="Flashcards" aria-current=page><b>1</b>Flashcards</a></li><li class=""><a href="../bai-2/" title="Vocabulary – Use the words"><b>2</b>Vocabulary</a></li><li class=""><a href="../bai-3/" title="Reading – Where did it go?"><b>3</b>Reading</a></li><li class=""><a href="../bai-4/" title="Grammar – Beginnings that say “no”"><b>4</b>Vocabulary</a></li><li class=""><a href="../bai-5/" title="Writing Task 2 – Body paragraph 2: the second view and yours"><b>5</b>Writing</a></li><li class=""><a href="../bai-6/" title="Speaking Part 2 – Link your ideas"><b>6</b>Speaking</a></li></ol>
+<header class="hd"><img src="../../theme/boo/flash.png" alt=""><div><h1>Flashcards</h1><p>12 words · 4 words you know</p></div></header>
+<main class="wrap">
+<p class="sy">💬 Tap a card, listen and repeat three times!</p>
+<section class="card">
+<h2><span class="tag">Part 1</span> Flashcards</h2>
+<div class="rub"><p>👉 <b>I flip:</b> tap the card to turn it over and hear the definition. <b>Auto flip:</b> the cards read and turn by themselves. Choose the <b>reading speed</b> above the card.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Part 2</span> Word list: 12 words</h2>
+<div class="rub"><p>🔊 Tap a word, 📖 or 💬 to listen.</p><p><button class="btn ghost" type="button" id="playall">▶ Play all 12 words</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>Definition</th><th>Example</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← All lessons</a><a href="../bai-2/">Next: Vocabulary – Use the words →</a></nav>
+<p style="text-align:center;color:#75694d;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com</p>
+</main></div>
+<script>
+PK.zoom&&PK.zoom();
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=1');
+window.PKFAM={"recall": [[], [["recall a name", "nhớ ra một cái tên"], ["easy to recall", "dễ nhớ lại"]]], "cram": [[], [["cram for an exam", "học nhồi trước kỳ thi"], ["cram facts into", "nhồi kiến thức vào"]]], "session": [[], [["a study session", "một buổi học"], ["a training session", "một buổi tập"]]], "interval": [[], [["at regular intervals", "cách quãng đều đặn"], ["a short interval", "khoảng nghỉ ngắn"]]], "effective": [[["effectively", "adv", "một cách hiệu quả"], ["ineffective", "adj", "không hiệu quả"]], [["an effective method", "phương pháp hiệu quả"], ["highly effective", "rất hiệu quả"]]], "meaningful": [[["meaning", "n", "nghĩa"], ["meaningless", "adj", "vô nghĩa"]], [["a meaningful gift", "món quà ý nghĩa"], ["meaningful work", "công việc có ý nghĩa"]]], "psychologist": [[["psychology", "n", "tâm lý học"], ["psychological", "adj", "thuộc tâm lý"]], [["a child psychologist", "nhà tâm lý trẻ em"], ["a famous psychologist", "nhà tâm lý học nổi tiếng"]]], "stand out": [[], [["stand out from the crowd", "nổi bật giữa đám đông"], ["make something stand out", "làm cho nổi bật"]]]};
+const V=[["recall", "verb", "to remember something from the past", "nhớ lại", "I can recall the smell of my first classroom.", "Memory"], ["cram", "verb", "to learn a lot quickly before an exam", "học nhồi nhét", "He crammed all night and remembered nothing.", "Memory"], ["session", "noun", "a period of time for one activity", "buổi, phiên", "Three short sessions are better than one long one.", "Memory"], ["interval", "noun", "a period of time between two events", "khoảng cách thời gian", "The buses come at regular intervals.", "Memory"], ["effective", "adjective", "working well and giving the result that you want", "hiệu quả", "Tea is an effective way to end an argument.", "Describe"], ["meaningful", "adjective", "with a clear meaning or real value", "có ý nghĩa", "Numbers are easier when they are meaningful.", "Describe"], ["psychologist", "noun", "a person who studies the mind", "nhà tâm lý học", "The psychologist asked me about my shoes.", "People and actions"], ["stand out", "phrasal verb", "to be easy to notice because of being different", "nổi bật", "Her yellow boots stand out in the rain.", "People and actions"], ["experiment", "noun", "a scientific test to find out if something is true", "thí nghiệm", "We did an experiment with salt and ice.", "Science"], ["realise", "verb", "to suddenly understand or notice something", "nhận ra", "I realised that I had lost my keys.", "Mind"], ["effort", "noun", "the energy that you need to do something", "nỗ lực", "Learning a language takes a lot of effort.", "Life"], ["average", "adjective", "usual; the middle number of a group", "trung bình", "The average age of our class is fifteen.", "Numbers"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f418,1f319,1f469-200d-1f3eb,2194-fe0f,1f3af,1f48e,1f9e0,1f9a9,1f9ea,1f4a1,1f4aa,1f4ca');
+
+</script>
+<script>window.__wsPin=1</script><script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

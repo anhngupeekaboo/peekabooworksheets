@@ -221,5 +221,5 @@ h2 .tag{white-space:nowrap;flex:none}
 @media (max-width:899px){.sxp .pinc:has(.mps){max-height:36vh}.mps{gap:4px}.mps figcaption{font-size:14px}}
 @media print{.sxp .pinc:has(.mps){max-height:none;overflow:visible}.mps{grid-template-columns:1fr 1fr}}
 /* bảng nhiều cột trên điện thoại và trong khung bên */
-@media(max-width:600px){.dt3:has(thead th:nth-child(6)){font-size:12px}.dt3:has(thead th:nth-child(6)) :is(th,td){padding:4px 3px}}
+@media(max-width:600px){.dt3:has(thead th:nth-child(6)){font-size:12px}.dt3:has(thead th:nth-child(6)) :is(th,td){padding:4px 3px}}@media(max-width:600px){.dt3:has(thead th:nth-child(6)) :is(th,td){padding:4px 2px}.dt3:has(thead th:nth-child(6)) thead :is(th,td){font-size:10.5px}}
 .sx .dt3:has(thead th:nth-child(6)),.wsp .dt3:has(thead th:nth-child(6)){font-size:13px}.sx .dt3:has(thead th:nth-child(6)) :is(th,td),.wsp .dt3:has(thead th:nth-child(6)) :is(th,td){padding:6px 4px}

@@ -57,7 +57,7 @@ Lecturer: At noon, we finally had the truth. The bear turned out to be a man cal
 Lecturer: We printed the story on Monday with the headline “Bear Buys Roses”. The others, who had been faster than us, had to say sorry. So if you’d like to become a journalist, please remember: being first is nice, but being right is better. Any questions?
 @page tablet | Vocabulary | Vocabulary – cause, factor or reason? | The words that you need when you explain why | Why did the bear walk home? What was the reason? What was the cause? Are these the same?
 + drill
-* reason: why somebody does something | the reason **for** + noun · the reason **why** + S + V | The reason **why** he walked was simple. What’s your reason **for** being late? | People have reasons. Storms don’t have reasons!
+* reason: why somebody does something | the reason for + noun · the reason why + S + V | The reason **why** he walked was simple. What’s your reason **for** being late? | People have reasons. Storms don’t have reasons!
 What’s the reason ___ your visit? :: for|of|to :: the reason for.
 The reason [[why]] I read the news is simple. :: the reason why.
 You ask somebody to explain a decision. You ask for the ___. :: reason|cause|factor :: Quyết định của người: reason.
@@ -68,7 +68,7 @@ Which sentence is about a reason? :: She left because she was bored.|The fire st
 “It’s a reasonable price” means that the price is ___. :: fair|secret|very high :: hợp lý.
 The main reason is ___ nobody checks the facts. :: that|because of|for :: The main reason is that.
 ~That’s the reason why I turned it off. :: the reason why.
-* cause: what makes something happen | the cause **of** + noun · cause + noun · cause + somebody + to V | The cause **of** the fire was an old lamp. The headline **caused** a panic. | cause is often used for bad things
+* cause: what makes something happen | the cause of + noun · cause + noun · cause + somebody + to V | The cause **of** the fire was an old lamp. The headline **caused** a panic. | cause is often used for bad things
 The police are looking for the cause ___ the accident. :: of|for|to :: the cause of.
 False news can [[cause]] a panic. (make happen) :: Động từ cause.
 Smoking is one of the main ___ of heart disease. :: causes|reasons|becauses :: Nguyên nhân của bệnh.
@@ -79,7 +79,7 @@ Find the mistake: “The cause for the problem is simple.” :: for|problem|simp
 A lost key ___ a lot of trouble. :: caused|reasoned|factored :: Động từ cause.
 Stress can lead [[to]] serious health problems. :: lead to.
 ~Nobody knows the cause of the accident. :: the cause of.
-* factor: one of several things that influence something | a key / major / important factor **in** + noun | Price is a key factor **in** our decision. | Several factors together lead to one result
+* factor: one of several things that influence something | a key / major / important factor in + noun | Price is a key factor **in** our decision. | Several factors together lead to one result
 Trust is a key factor ___ journalism. :: in|for to|of by :: a factor in.
 There are several [[factors]] that influence success. (FACTOR) :: several + số nhiều.
 Which word means “one of many things that have an influence”? :: factor|source|headline :: yếu tố.

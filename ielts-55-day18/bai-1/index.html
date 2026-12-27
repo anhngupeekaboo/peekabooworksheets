@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 · Flashcards · IELTS 5.5–6.0 · Day 18 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=3">
+<link rel="stylesheet" href="../assets/day6.css?v=3">
+<link rel="stylesheet" href="../assets/bank.css?v=3">
+<link rel="stylesheet" href="../../theme/ws.css?v=3">
+<link rel="stylesheet" href="../assets/i45.css?v=12">
+<script src="../assets/peek.js?v=3"></script>
+<script src="../assets/day6.js?v=3"></script>
+<script src="../assets/bank.js?v=3"></script>
+<script src="../assets/i45.js?v=8"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=3"><script src="../../theme/flash-en.js?v=3"></script>
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">← Day 18</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
+<div class="page">
+<ol class="stp" aria-label="Parts of this lesson"><li class="c"><a href="../bai-1/" title="Flashcards" aria-current=page><b>1</b>Flashcards</a></li><li class=""><a href="../bai-2/" title="Vocabulary – Use the words"><b>2</b>Vocabulary</a></li><li class=""><a href="../bai-3/" title="Grammar – Much bigger, not as small, too small"><b>3</b>Vocabulary</a></li><li class=""><a href="../bai-4/" title="Writing Task 1 – A large table: find the story"><b>4</b>Writing</a></li><li class=""><a href="../bai-5/" title="Speaking Part 1 – News and free time"><b>5</b>Speaking</a></li></ol>
+<header class="hd"><img src="../../theme/boo/flash.png" alt=""><div><h1>Flashcards</h1><p>12 words</p></div></header>
+<main class="wrap">
+<p class="sy">💬 Tap a card, listen and repeat three times!</p>
+<section class="card">
+<h2><span class="tag">Part 1</span> Flashcards</h2>
+<div class="rub"><p>👉 <b>I flip:</b> tap the card to turn it over and hear the definition. <b>Auto flip:</b> the cards read and turn by themselves. Choose the <b>reading speed</b> above the card.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Part 2</span> Word list: 12 words</h2>
+<div class="rub"><p>🔊 Tap a word, 📖 or 💬 to listen.</p><p><button class="btn ghost" type="button" id="playall">▶ Play all 12 words</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>Definition</th><th>Example</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← All lessons</a><a href="../bai-2/">Next: Vocabulary – Use the words →</a></nav>
+<p style="text-align:center;color:#75694d;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com</p>
+</main></div>
+<script>
+PK.zoom&&PK.zoom();
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=1');
+window.PKFAM={"spare time": [[], [["in my spare time", "trong thời gian rảnh"], ["have little spare time", "có ít thời gian rảnh"]]], "entertainment": [[["entertain", "v", "giải trí, làm vui"], ["entertaining", "adj", "thú vị, giải trí"]], [["live entertainment", "biểu diễn trực tiếp"], ["for entertainment", "để giải trí"]]], "episode": [[], [["the latest episode", "tập mới nhất"], ["miss an episode", "bỏ lỡ một tập"]]], "hang out": [[], [["hang out with friends", "tụ tập với bạn bè"], ["hang out at a café", "ngồi chơi ở quán cà phê"]]], "gossip": [[["gossip", "v", "nói chuyện tầm phào"]], [["office gossip", "chuyện phiếm ở văn phòng"], ["the latest gossip", "chuyện phiếm mới nhất"]]], "virtual": [[["virtually", "adv", "gần như"]], [["a virtual tour", "chuyến tham quan ảo"], ["virtual reality", "thực tế ảo"]]], "purchase": [[["purchase", "v", "mua"]], [["make a purchase", "mua hàng"], ["an online purchase", "món hàng mua trên mạng"]]], "bargain": [[], [["a real bargain", "món hời thật sự"], ["look for a bargain", "săn hàng rẻ"]]], "delivery": [[["deliver", "v", "giao"]], [["free delivery", "giao hàng miễn phí"], ["next-day delivery", "giao vào hôm sau"]]], "refund": [[["refund", "v", "hoàn tiền"]], [["ask for a refund", "yêu cầu hoàn tiền"], ["a full refund", "hoàn tiền đầy đủ"]]], "second-hand": [[], [["a second-hand car", "xe cũ"], ["buy something second-hand", "mua đồ cũ"]]], "fake": [[["fake", "v", "làm giả"], ["fake", "n", "đồ giả"]], [["a fake review", "bài đánh giá giả"], ["fake news", "tin giả"]]]};
+const V=[["spare time", "noun", "time when you don’t have to work or study", "thời gian rảnh", "In my spare time, I sleep professionally.", "Free time"], ["entertainment", "noun", "films, shows and games that people enjoy", "sự giải trí", "Watching my dad dance is free entertainment.", "Free time"], ["episode", "noun", "one part of a story on TV or online", "tập phim", "Just one more episode, and then I’ll go to bed.", "Free time"], ["hang out", "phrasal verb", "to spend time relaxing with friends", "đi chơi, tụ tập", "We hang out at the bus stop, because it has a roof.", "Free time"], ["gossip", "noun", "talk about other people’s private lives", "chuyện phiếm, chuyện tầm phào", "My neighbour knows all the gossip before it happens.", "Free time"], ["virtual", "adjective", "on a computer and not in the real world", "ảo, trên mạng", "We had a virtual party, but the cake was real.", "Free time"], ["purchase", "noun", "something that you have bought", "món hàng đã mua", "His latest purchase is a hat for his car.", "Shopping online"], ["bargain", "noun", "a thing that is much cheaper than usual", "món hời", "Ten socks for one euro was a real bargain.", "Shopping online"], ["delivery", "noun", "the act of bringing goods to your home", "sự giao hàng", "The delivery came at six in the morning, with a song.", "Shopping online"], ["refund", "noun", "money that a shop gives you back", "tiền hoàn lại", "The hat was too small for my car, so I got a refund.", "Shopping online"], ["second-hand", "adjective", "not new; somebody else had it before you", "đã qua sử dụng", "My second-hand coat had a love letter in the pocket.", "Shopping online"], ["fake", "adjective", "not real, but made to look real", "giả", "The watch was fake, and so was the seller’s beard.", "Shopping online"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f6cb-fe0f,1f389,1f4fa,1f465,1f442,1f97d,1f6cd-fe0f,1f3f7-fe0f,1f4e6,1f501,1f457,1f978');
+
+</script>
+<script>window.__wsPin=1</script><script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

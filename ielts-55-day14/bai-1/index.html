@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 · Flashcards · IELTS 5.5–6.0 · Day 14 · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=3">
+<link rel="stylesheet" href="../assets/day6.css?v=3">
+<link rel="stylesheet" href="../assets/bank.css?v=3">
+<link rel="stylesheet" href="../../theme/ws.css?v=3">
+<link rel="stylesheet" href="../assets/i45.css?v=12">
+<script src="../assets/peek.js?v=3"></script>
+<script src="../assets/day6.js?v=3"></script>
+<script src="../assets/bank.js?v=3"></script>
+<script src="../assets/i45.js?v=8"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=3"><script src="../../theme/flash-en.js?v=3"></script>
+</head>
+<body class="ws ws-ex">
+<div class="zbar"><a class="home" href="../">← Day 14</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
+<div class="page">
+<ol class="stp" aria-label="Parts of this lesson"><li class="c"><a href="../bai-1/" title="Flashcards" aria-current=page><b>1</b>Flashcards</a></li><li class=""><a href="../bai-2/" title="Vocabulary – Use the words"><b>2</b>Vocabulary</a></li><li class=""><a href="../bai-3/" title="Listening – How a story becomes news"><b>3</b>Listening</a></li><li class=""><a href="../bai-4/" title="Vocabulary – cause, factor or reason?"><b>4</b>Vocabulary</a></li><li class=""><a href="../bai-5/" title="Writing Task 2 – The introduction: say what you think"><b>5</b>Writing</a></li><li class=""><a href="../bai-6/" title="Speaking Part 2 – A useful website or app"><b>6</b>Speaking</a></li></ol>
+<header class="hd"><img src="../../theme/boo/flash.png" alt=""><div><h1>Flashcards</h1><p>12 words · 4 words you know</p></div></header>
+<main class="wrap">
+<p class="sy">💬 Tap a card, listen and repeat three times!</p>
+<section class="card">
+<h2><span class="tag">Part 1</span> Flashcards</h2>
+<div class="rub"><p>👉 <b>I flip:</b> tap the card to turn it over and hear the definition. <b>Auto flip:</b> the cards read and turn by themselves. Choose the <b>reading speed</b> above the card.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Part 2</span> Word list: 12 words</h2>
+<div class="rub"><p>🔊 Tap a word, 📖 or 💬 to listen.</p><p><button class="btn ghost" type="button" id="playall">▶ Play all 12 words</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Part of speech</th><th>Definition</th><th>Example</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← All lessons</a><a href="../bai-2/">Next: Vocabulary – Use the words →</a></nav>
+<p style="text-align:center;color:#75694d;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com</p>
+</main></div>
+<script>
+PK.zoom&&PK.zoom();
+document.getElementById('prt').addEventListener('click',()=>location.href='../print/?p=1');
+window.PKFAM={"headline": [[], [["read the headlines", "đọc các tiêu đề"], ["hit the headlines", "lên trang nhất"]]], "journalist": [[["journalism", "n", "nghề báo"], ["journal", "n", "tạp chí chuyên ngành"]], [["a freelance journalist", "nhà báo tự do"], ["a sports journalist", "nhà báo thể thao"]]], "editor": [[["edit", "v", "biên tập, chỉnh sửa"], ["edition", "n", "ấn bản"]], [["a newspaper editor", "biên tập viên báo"], ["the editor in chief", "tổng biên tập"]]], "eyewitness": [[["witness", "v", "chứng kiến"]], [["an eyewitness report", "lời kể của nhân chứng"], ["according to an eyewitness", "theo một nhân chứng"]]], "source": [[], [["a reliable source", "nguồn đáng tin"], ["a source of information", "nguồn thông tin"]]], "come across": [[], [["come across an article", "tình cờ thấy bài báo"], ["come across a problem", "gặp phải vấn đề"]]], "broadcast": [[["broadcast", "n", "chương trình phát sóng"], ["broadcaster", "n", "đài, phát thanh viên"]], [["broadcast live", "phát sóng trực tiếp"], ["broadcast the news", "phát bản tin"]]], "objective": [[["objectively", "adv", "một cách khách quan"], ["subjective", "adj", "chủ quan"]], [["an objective report", "bài tường thuật khách quan"], ["stay objective", "giữ khách quan"]]]};
+const V=[["headline", "noun", "the title of a news story in big letters", "tiêu đề bài báo", "The headline said “Man Bites Dog Again”.", "In the newspaper"], ["journalist", "noun", "a person who writes or reports the news", "nhà báo", "A good journalist asks one more question.", "In the newspaper"], ["editor", "noun", "the person who decides what goes into a newspaper or a book", "biên tập viên", "The editor cut my story from ten pages to ten lines.", "In the newspaper"], ["eyewitness", "noun", "a person who saw something happen", "nhân chứng", "The only eyewitness was a parrot.", "Finding the facts"], ["source", "noun", "the place or person that information comes from", "nguồn", "Never trust a story with only one source.", "Finding the facts"], ["come across", "phrasal verb", "to find something by chance", "tình cờ thấy", "I came across an old photo of the mayor in a wig.", "Finding the facts"], ["broadcast", "verb", "to send out a programme on TV or radio", "phát sóng", "The match was broadcast live in sixty countries.", "Telling people"], ["objective", "adjective", "based on facts and not on feelings", "khách quan", "It’s hard to be objective about your own team.", "Telling people"], ["accurate", "adjective", "correct and exact", "chính xác", "The numbers in the report are accurate.", "Describe"], ["evidence", "noun", "facts that show that something is true", "bằng chứng", "There is no evidence that it works.", "Ideas"], ["reliable", "adjective", "that you can trust to work well or be on time", "đáng tin cậy", "The trains here are reliable: they are never late.", "Describe"], ["claim", "verb", "to say that something is true, although other people may not believe it", "khẳng định, cho rằng", "He claims that he can read a novel in an hour.", "Actions"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f4f0,1f3a4,1f4dd,1f440,1f6b0,1f340,1f4e1,2696-fe0f,,,,');
+
+</script>
+<script>window.__wsPin=1</script><script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>
