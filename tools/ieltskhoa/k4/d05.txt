@@ -1,0 +1,169 @@
+# 5 | Unit 13 Challenge: Learning to speak | trophy | Complete 5–6.5 SB pages 35–36 (Writing Task 1) · check WB Unit 3
+nomatch 1
+mins 5 5 15 45 20
+path Everything from Day 1 to Day 4 | Formula challenge · a full Task 1 report in 20 minutes, then a better second version · better words, higher band | Unit 14: School and study · -ing and to V
+book Correct WB Unit 3, pages 18–23 · Complete 5–6.5 SB pages 35–36 (Writing, exercises 1–8)
+app Speaking app: Part 2, a skill you learned (your best version)
+@flash key words of Unit 13
+old accent, pronunciation, express, hesitate, pick up, feedback, weakness, carry out, figure out, acquire, imitate, complex, isolated, literal, misleading, look up
+@use get by | to have just enough of something to do what you need | My Spanish isn’t great, but I get by. | xoay xở được
+She speaks three languages ___ any hesitation. :: without|with no of|by|not :: <b>without hesitation</b>.
+I would like some feedback ___ my pronunciation. :: on|to|for|in :: <b>feedback on</b>.
+My French is basic, but I get ___. :: by|on|up|over :: Phrasal verb <b>get by</b>: xoay xở được.
+They carried ___ a survey last month. :: out|on|up|off :: <b>carry out a survey</b>.
+Her ___ of French is excellent. :: pronunciation|pronounce|pronounced|pronouncing it :: Sau Her cần danh từ.
+Every language has its own ___. :: complexity|complex|complexly|complexed :: Sau its own cần danh từ: đuôi <b>-ity</b>.
+The village lies in complete ___. :: isolation|isolated|isolate|isolating :: Sau tính từ complete cần danh từ.
+He gave an ___ answer, and everyone laughed. :: amusing|amused|amusement|amuse :: Trước danh từ answer cần tính từ -ing.
+Good [[communication]] saves time. (COMMUNICATE) :: Sau Good cần danh từ: <b>communication</b>.
+The [[interpreter]] had lost her voice. (INTERPRET) :: Chỉ người: thêm <b>-er</b>.
+@page 123 | Writing Task 1 | Formula challenge – All the trend formulas | 15 questions against the clock | Two teams, one graph. Say the answer, then say the formula number!
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula. | chart=langs
+After [[reaching]] (reach) a peak in 2005, French fell. :: Công thức After reaching.
+Mandarin rose to 110, before ___ to 80. :: falling|fell|to fall :: before + V-ing.
+The number of Korean students ___ from 20 to 60. :: tripled|doubled|halved :: gấp ba.
+There was a steady rise [[in]] the number of Mandarin students until 2020. :: a rise in.
+French fell [[by]] 70 between 2005 and 2015. (130 to 60) :: Mức giảm: by.
+[[By]] 2025, Korean had become the most popular language. :: By + mốc + had V3.
+The best overview: ___ :: Overall, French lost its first place, while the other two became popular.|Overall, French was 120, 130, 90, 60, 55, 60.|Overall, I like Korean. :: Không số, nói ý lớn.
+“the number of students” = “how [[many]] students” :: how many.
+The gap between French and Mandarin ___ until 2010. :: narrowed|widened|doubled :: 110, 110, 45: thu hẹp.
+Korean rose, ___ French fell. :: whereas|in contrast|unlike :: whereas nối hai mệnh đề.
+[[Unlike]] French, Korean never fell. (not like) :: Unlike + danh từ.
+Over a ___ period, all three figures changed. :: 25-year|25-years|25 year’s :: Tính từ ghép không có s.
+The figures for 2000 and 2005 show that Korean remained [[stable]]. :: 5 và 5.
+~The opposite trend was seen in French. :: be seen in.
+~Both Mandarin and Korean rose until 2020. :: Both A and B.
+@page write | Writing test | Writing test – A full Task 1 report | 20 minutes to write, 25 minutes to make it better | Two minutes to plan, sixteen to write, two to check. Then swap with a partner, and hunt for mistakes!
++ timer 20
++ write Test | Your report | 150 | chart=apps
+<p>The line graph below shows how teenagers in the town of Marsden practised English outside class between 2005 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 25
+STEP Overview | | 35
+STEP Body 1 | | 45
+STEP Body 2 | | 45
+CHECK Introduction in new words | Overview without numbers | Two groups, not three lists | by, to, of, in | past simple | at least 150 words
+MODEL
+The line graph illustrates the percentage of teenagers in Marsden who used books, films and series, or phone apps to practise English outside class over a twenty-year period.
+Overall, while books became far less popular, the figures for the other two ways were much higher at the end of the period than at the beginning. It is also clear that phone apps changed the most, although their success did not last.
+Looking first at books, this was the most common way in 2005, at 60%. The figure then fell steadily and halved over the period. The opposite trend was seen in films and series, where the percentage more than doubled in the first ten years. After reaching a peak of 62% in 2020, it fell only slightly, and films finished in first place.
+Phone apps showed a different pattern. Nobody used them in 2005, but the figure rose sharply from 5% in 2010 to 70% in 2020, which was the highest figure on the graph. By 2025, however, it had dropped to 48%.
++ set Step 2 | Find and repair · 12 mistakes from real students | 🔧 Correct the mistake in each sentence. Then look for the same mistake in your partner’s report.
+“The graph <u>show</u> three ways.” Correct: The graph [[shows]] three ways. :: Chủ ngữ số ít.
+“Books fell <u>to</u> 30 points.” Correct: Books fell [[by]] 30 points. (60 → 30) :: Mức giảm: by.
+“There was a rise <u>of</u> the figure for apps.” Correct: There was a rise [[in]] the figure for apps. :: a rise in.
+“<u>In overall</u>, books became less popular.” Correct: [[Overall]], books became less popular. :: Overall, không có In.
+“Apps <u>have reached</u> 70% in 2020.” Correct: Apps [[reached]] 70% in 2020. :: Mốc quá khứ: quá khứ đơn.
+“After <u>reached</u> a peak, apps fell.” Correct: After [[reaching]] a peak, apps fell. :: After + V-ing.
+“The number of teenagers <u>were</u> 60%.” The best correction is ___. :: The percentage of teenagers was 60%.|The number of teenagers was 60%.|The teenagers were 60%. :: Có % thì dùng percentage.
+“Although books fell, <u>but</u> films rose.” What do you do? :: take out “but”|take out “fell”|add “however” :: Although không đi với but.
+“Films rose <u>steady</u>.” Correct: Films rose [[steadily]]. :: Bổ nghĩa cho động từ: trạng từ.
+“Apps were very good, <u>so teenagers loved them</u>.” What is wrong? :: It is an opinion, not in the graph.|The tense is wrong.|Nothing is wrong. :: Task 1 không thêm lý do.
+~Films overtook books between 2010 and 2015. :: between … and.
+~The figure for books halved over the period. :: halved.
+@page speak | Speaking Part 2 | Speaking – Better words, higher band | Upgrade your story from Day 3 | Tell the same story again, but with better clothes on!
++ upgrade From band 5 to band 6
+It was very difficult. => It was <b>a complete disaster</b> at first.
+I learned it from videos. => I <b>picked it up</b> from videos.
+I understood it after three weeks. => It took me three weeks to <b>figure it out</b>.
+My uncle told me what was wrong. => My uncle gave me <b>honest feedback</b>.
+I didn’t speak much. => I used to <b>hesitate</b> before every word.
+My English is OK. => I can <b>get by</b> in most situations.
++ cue Describe a time when you had to communicate without words
+P where you were :: This happened| on a train in the north of Italy. // It was| in a tiny village market.
+P who you were with :: I was with| my sister, who is even shyer than me. // I was| completely alone.
+P what you did :: I used| my hands, my face and a banana. // We drew| a picture of a bathroom door.
+L explain how you felt about it
+A Honestly, I felt| ridiculous at first, and proud afterwards.
+I It was| faster than looking up every word. // Gestures are| not the same in every country, so it can be risky.
+M I’ve always been| afraid of making mistakes, but here, there was no grammar. // I realised| that people want to understand you.
+E For instance,| the old lady laughed so much that she gave us free tomatoes. // Since then,| I’ve never hesitated to ask for help.
+S **This happened** in a tiny village market in the north of Italy, about two years ago. **I was with** my sister, who is even shyer than me, and our phones were both dead.
+We needed a bus to the airport, and nobody spoke English. So **I used** my hands, my face and a banana. The banana was the plane. I made it fly over the vegetables, with the right sound, and then I pointed at my watch. An old lady watched me very seriously. Then she took my arm and walked with us to the bus stop.
+**Honestly, I felt** ridiculous at first, and very proud afterwards. **I’ve always been** afraid of making mistakes, but here, there was no grammar to get wrong. **I realised** that people really want to understand you. **Since then,** I’ve never hesitated to ask for help, and I always carry a banana.
++ timer
+@hw
+@page quiz | Vocabulary | Unit 13 Test | Words, grammar and trend sentences · 20 questions | Twenty questions about four Days. Aim for eighteen!
++ set Test | Unit 13
+I [[have been learning|’ve been learning]] (learn) English since I was seven. :: since: hoàn thành tiếp diễn.
+She ___ two exams so far this year. :: has passed|passed|has been passing :: Có số lượng, tới nay.
+We [[met]] (meet) in a language class in 2015. :: in 2015: quá khứ đơn.
+He speaks with a strong Irish ___. :: accent|gesture|extract :: giọng.
+Which one is a person? :: linguist|dialect|instinct :: nhà ngôn ngữ học.
+My aunt [[taught]] me to swim. (She was my teacher.) :: teach, quá khứ.
+I ___ out yesterday that my neighbour is an interpreter. :: found|knew|learned :: find out.
+A person without any friends near may feel ___. :: isolated|literal|fluent :: lẻ loi.
+There has been a big [[improvement]] in her spelling. (IMPROVE) :: Danh từ đuôi -ment.
+The [[complexity]] of the rules surprised us. (COMPLEX) :: Danh từ đuôi -ity.
+The figure rose from 20 to 60. It [[tripled]]. (×3) :: gấp ba.
+After ___ a peak of 90, it fell. :: reaching|reached|reach :: After + V-ing.
+Sales fell from 80 to 50: they fell [[by]] 30. :: Mức giảm.
+There was a sharp fall ___ the number of candidates. :: in|of|by :: a fall in.
+The overview has no ___. :: numbers|verbs|comparisons :: Không có số.
+The gap [[between]] A and B widened. :: the gap between.
+A rose, ___ B fell. :: whereas|in contrast|despite :: whereas.
+Look [[up]] the word before you use it. :: look up: tra.
+~By 2015, Spanish had overtaken German. :: By + mốc, had + V3.
+~How long have you been waiting here? :: have been + V-ing.
+@page spell | Vocabulary | Use of English – Unit 13 | Collocations and word families from Day 1 to Day 4 · 20 questions | Read the whole text first. Then look at the words before and after each gap.
++ mcz The barber who never speaks
+There is a barber in our street who does not say a word. He is not deaf, and there is nothing wrong {1} his voice. He simply believes that people talk too much. He came to our town in 1998 without any English, and he learned to get {2} with a smile and two hands.
+When you sit down, he looks at you and waits. You show him what you want {3} gestures. He nods. If you {4} for a moment, he brings you tea. My brother once tried to {5} a joke with his fingers. It didn’t {6} any sense, but the barber laughed until he cried.
+A newspaper wrote about him last year. The reporter, who was {7} out a survey of small shops, stayed for the whole afternoon. She found {8} that most customers come from the other side of the city. “I talk all day at work,” said one of them. “Here, I can be quiet, and nobody {9} isolated.”
+Only his parrot talks. It has {10} up every word from the street, and some of them are not very polite.
+- with|on|about|at :: <b>nothing wrong with</b>: không có vấn đề gì với.
+- by|on|up|off :: Phrasal verb <b>get by</b>: xoay xở được.
+- with|by|from|on :: Phương tiện, công cụ: <b>with gestures</b>.
+- hesitate|imitate|acquire|observe :: <b>hesitate for a moment</b>: do dự một lúc.
+- tell|say|speak|talk :: Cụm cố định: <b>tell a joke</b>.
+- make|do|give|have to :: Cụm cố định: <b>make sense</b>.
+- carrying|making|taking|bringing :: Phrasal verb <b>carry out</b> a survey.
+- out|up|on|in :: Phrasal verb <b>find out</b>: phát hiện ra.
+- feels|does|makes|gets by :: <b>feel isolated</b>: cảm thấy lẻ loi.
+- picked|taken|looked|given :: Phrasal verb <b>pick up</b>: học lỏm.
++ wform The voice on the train
+Have you ever wondered whose voice says “Mind the doors”? For twenty years, it was the voice of Emma, a former [[=TEACH>teacher]] from Leeds.
+Emma was chosen for her clear [[PRONOUNCE>pronunciation]]. It took three days to make the [[RECORD>recordings]]. She had to read every sentence with the same [[EXPRESS>expression]], and without any [[HESITATE>hesitation]]. “It was harder than [[ACT>acting]],” she says. “You have to sound [[FRIEND>friendly]], but not too friendly, or people think that you are selling something.”
+There were some [[AMUSE>amusing]] moments, too. Once, on a train, she asked a man if the seat was free. He looked up at the ceiling in [[SURPRISE>surprise]]. Another time, her own voice told her that her train was late.
+Last year, a computer took over. It is cheaper, but its [[IMITATE>imitation]] of a human being is not perfect, and many passengers miss Emma. One of them wrote that travelling had lost its [[KIND>kindness]].
+- Sau tính từ clear cần danh từ; bỏ chữ o thứ hai: <b>pronunciation</b>.
+- Sau make the cần danh từ số nhiều: record thêm <b>-ing</b> và s.
+- Sau the same cần danh từ: express thêm <b>-ion</b>.
+- Sau without any cần danh từ: bỏ e, thêm <b>-ion</b>.
+- Sau than cần danh từ hoặc V-ing: <b>acting</b>, việc diễn xuất.
+- Sau sound cần tính từ: friend thêm <b>-ly</b>.
+- Trước danh từ moments cần tính từ: bỏ e, thêm <b>-ing</b>.
+- <b>in surprise</b>: một cách ngạc nhiên; surprise vừa là động từ vừa là danh từ.
+- Sau its cần danh từ: bỏ e, thêm <b>-ion</b>.
+- Sau its cần danh từ: kind thêm <b>-ness</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write it again | The first version is for you. The second version is for the examiner!
++ set Step 1 | Check your report | ✅ Ten questions about your own report, and what to do.
+Your overview has three numbers. What do you do? :: take them out|add two more|move the overview to the end :: Tổng quan không ghi số.
+You wrote only 128 words. What is probably missing? :: comparisons between the lines|your opinion|a longer title :: Thiếu so sánh.
+Every sentence begins with “The figure for …”. You can begin with ___. :: After reaching a peak, …|And …|The figure :: Đổi cách mở câu.
+“fell, fell, fell, fell”: another verb is [[dropped|decreased|declined]]. (d…) :: Đa dạng từ.
+You have written “In my opinion”. ___ :: Delete it.|Keep it.|Write it twice. :: Task 1 không có ý kiến.
+Four numbers in one sentence is too [[many]]. :: too many + đếm được.
+How long should you check? :: two minutes|no time|fifteen minutes :: Dành hai phút cuối.
+What do you check first? :: verbs and tenses|the colour of the pen|the examiner’s name :: Động từ và thì.
+~Read your report aloud before you submit it. :: Đọc to để nghe lỗi.
+~Every paragraph should have one clear topic. :: Mỗi đoạn một ý.
++ write Step 2 | Write the report again | 150 | chart=apps
+<p>Write the report about teenagers in Marsden again. Use your teacher’s feedback, and do not look at the sample answer first.</p>
+STEP Introduction and overview | **illustrates** … · **Overall, while** … | 60
+STEP Body 1 | **Looking first at** … · **The opposite trend was seen in** … | 45
+STEP Body 2 | **showed a different pattern** · **By 2025, however,** … **had** … | 45
+CHECK Every correction from your teacher | One “after + V-ing” and one “before + V-ing” | At least 150 words
+MODEL
+The line graph illustrates how teenagers in Marsden practised English outside class between 2005 and 2025. It compares books, films and series, and phone apps.
+Overall, books lost their first place, whereas films and apps both became far more popular. The most noticeable change was in phone apps, although fewer teenagers used them at the very end.
+Looking first at books, the percentage fell throughout the period, from 60% to 30%. The steepest drop was in the first ten years, a fall of 20 points. The opposite trend was seen in films and series, which rose from 25% to a peak of 62% in 2020, before falling very slightly. They overtook books between 2010 and 2015.
+The figure for phone apps showed a different pattern. It was only 5% in 2010, but it then climbed to 70% in just ten years, and for a short time, apps were the most common way to practise. By 2025, however, the figure had dropped to 48%, which was still higher than the figure for books.
+@dict The final exam of the parrot
+Man: Good morning. My parrot would like to take the [[speaking]] test. // Woman: I’m sorry?
+Man: He has [[acquired]] a very wide [[vocabulary]]. // Woman: Does he understand it?
+Man: Well, he can [[imitate]] everything. // Woman: That isn’t the [[same]].
+Man: His [[pronunciation]] is perfect. // Woman: What’s your name, bird?
+Woman: He isn’t [[answering]]. // Man: Give him a moment. He always [[hesitates]].
+Woman: Thank you. Next [[candidate]], please! // Man: Next candidate, please!
+Woman: That was you, wasn’t it? // Man: No, that was the parrot. He gives very good [[feedback]].

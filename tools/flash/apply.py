@@ -18,7 +18,7 @@ def key(w):
     return re.sub(r'^(a|an|the|to|some) (?=\S)', '', w).strip(' .!?')
 
 PICS = {}
-for line in open(os.path.join(HERE, 'pics.txt'), encoding='utf-8'):
+for line in (l for f in [os.path.join(HERE, 'pics.txt'), *sorted(glob.glob(os.path.join(HERE, '../ieltskhoa/k*/pics.txt')))] for l in open(f, encoding='utf-8')):   # khóa IELTS mới: hình ghi trong bài soạn
     if line.strip():
         emo, ws = line.rstrip('\n').split(' ', 1)
         for w in ws.split(';'):
