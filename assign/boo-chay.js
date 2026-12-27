@@ -1,13 +1,13 @@
 /* 🐻 Boo của bé chạy vòng quanh mép màn hình, lâu lâu dừng lại nói "I'm hungry!" (vừa làm xong bài: "Yummy!"). Nhiều Boo thì chạy đuổi nhau (tối đa 5 bé mới nhất).
    Bé chạm vào Boo: Boo nhảy lên và nói một câu, mỗi lần một câu khác, rồi mách một cách lấy thêm điểm trong bong bóng (boo-mach.js). Từ 21 giờ tới 5 giờ: Boo đắp chăn ngủ ở góc, "Good night!".
    Màn hình chọn bài (trang chủ, Góc tự học, Cambridge): chạy đều. Trang bài tập (PKBAI, assign.js nạp): chạy một vòng lúc mới mở và một vòng khi vừa làm xong bài;
-   bé bắt đầu bấm, gõ, nghe thì Boo trốn, và không tự phát tiếng. Chỉ khi bé đã nhập tên. Đang mở một bài, có hộp thoại, in, hoặc máy bật giảm chuyển động: Boo trốn đi.
+   bé bắt đầu bấm, gõ, nghe thì Boo trốn; chưa nộp bài thì Boo im lặng, bé chạm vào cũng chỉ hiện chữ (PKMon.dangLam). Chỉ khi bé đã nhập tên. Đang mở một bài, có hộp thoại, in, hoặc máy bật giảm chuyển động: Boo trốn đi.
    Boo không chặn nút nào (pointer-events:none; chạm trúng nút ở dưới thì nút chạy như thường). Nạp từ vao-web.js, cần PKMon (mon-boo.js). */
 (function () {
   var NOI = document.currentScript.src.replace(/[^\/]*$/, '');
   if (window.PKChay || !window.PKMon) return; window.PKChay = 1;
   /* 🎁 quà của con, 💡 Boo mách cách lấy thêm điểm, 💬 Boo nói và thách đố: nạp cùng chỗ với Boo */
-  ['qua.js?v=2', 'boo-mach.js?v=4', 'boo-noi.js?v=3'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
+  ['qua.js?v=3', 'boo-mach.js?v=4', 'boo-noi.js?v=4'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
   var giam = matchMedia('(prefers-reduced-motion:reduce)'), CO = 58, hop = null, chay = [], cho = 0, buoc = 0, lan = 0, noiLuc = 0, cau = Math.floor(Math.random() * 8), daNgu = 0, bai = window.PKBAI, lam = 0;
   var DOI = ["I'm so hungry!", 'doi'];   /* 3 ngày chưa làm bài cô giao (PKMon.doi): Boo xanh mặt, áo rách, ôm bụng; bong bóng có nút tới bài còn thiếu */
   var CAU = [['Hello!', 'hello'], ['Hee hee hee!', 'hihi'], ['I love you!', 'love'], ["Let's play!", 'play'], ["You're so smart!", 'smart'], ['High five!', 'five'], ['Give me a hug!', 'hug'], ['I love English!', 'english']];

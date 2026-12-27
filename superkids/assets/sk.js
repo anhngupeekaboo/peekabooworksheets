@@ -40,7 +40,8 @@
       el('div', { class: 'prog' }, el('i')), el('div', { class: 'stage', id: 'stage' })));
   const stage = $('#stage'), bar = $('.prog i');
   const put = (...k) => k.flat().forEach(c => c != null && stage.append(c));
-  const setProg = (i, n) => { bar.style.width = (100 * i / n) + '%'; };
+  const duong = C.topic && window.SKDUONG ? window.SKDUONG({ C, el }) : null;   /* khu TOPICS: con đường của Boo thay thanh tiến độ */
+  const setProg = (i, n) => { bar.style.width = (100 * i / n) + '%'; if (duong) duong.di(i, n); };
   let score = 0, total = 0;
   const setStars = () => { stars.textContent = total ? '⭐'.repeat(Math.min(score, 10)) : ''; };
 
@@ -94,6 +95,7 @@
     setProg(1, 1);
     const sc = scored ? score : total, full = !total || sc >= total;
     topicDone();
+    if (duong) duong.xong(full);
     stage.innerHTML = '';
     put(el('div', { class: 'end' },
       el('img', { class: 'cel-m', src: M(full ? '14' : '13'), alt: 'Boo', style: 'width:120px' }),
@@ -135,6 +137,7 @@
 
   /* ---------- màn bắt đầu (trình duyệt cần 1 lần chạm để phát âm thanh) ---------- */
   function start(fn) {
+    if (duong) return duong.moDau({ stage, noi: () => say(C.ins.audio), vao: () => { try { player.pause(); } catch (e) {} fn(); } });
     put(el('div', { class: 'start' }, el('div', {},
       el('div', { style: 'font-size:80px' }, C.emoji || '🌞'),
       el('button', { class: 'btn', style: 'font-size:30px;padding:16px 40px', on: { click: async () => { stage.innerHTML = ''; if (C.ins.audio) await say(C.ins.audio); fn(); } } }, '▶ Start'),
@@ -619,7 +622,8 @@
   /* dạng bài theo topic: superkids/assets/sk-topic.js (chỉ trang nào cần mới nạp) */
   const X = window.SKX ? window.SKX({ C, el, say, spk, I, pager, log, hit: () => { score++; }, setTotal: n => { total = n; } }) : {};
   const T = { flash, match, quiz, yesno, pairs, spell, order, speak, gram, build, hear, ...X };
-  if (C.type === 'gram') {
+  if (C.type === 'gram' && duong) start(gram);
+  else if (C.type === 'gram') {
     gram();
     let played = false; const go = () => { if (played) return; played = true; say(C.ins.audio); };
     player.src = A(C.ins.audio); player.play().then(() => { played = true; player.onended = null; }).catch(() => {

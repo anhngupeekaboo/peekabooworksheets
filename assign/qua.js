@@ -80,7 +80,7 @@
     if (!D || !D.luot.length) return; var da = []; try { da = JSON.parse(sessionStorage.getItem('pk-qua-bao')) || []; } catch (e) {}
     var moi = D.luot.filter(function (t) { return da.indexOf(t.k) < 0; }); if (!moi.length) return; var het = Date.now() + 24e4;
     (function thu() {
-      if (Date.now() > het || !D.luot.length || man) return; if (ban2() || /^#\/t\/.*\/(p|full)\//.test(location.hash) && !xongLuc) return void setTimeout(thu, 900);
+      if (Date.now() > het || !D.luot.length || man) return; if (ban2() || PKMon.dangLam() || PKMon.khac()) return void setTimeout(thu, 900);
       try { sessionStorage.setItem('pk-qua-bao', JSON.stringify(da.concat(moi.map(function (t) { return t.k; })))); } catch (e) {} PKMon.noi(['noi/mo']); mo();
     })();
   }
@@ -205,7 +205,6 @@
 
   /* ---------- chạy ---------- */
   var st = el('style'); st.textContent = css; document.head.append(st); window.PKQua = { mo: mo, xem: xem, tro: Object.keys(TRO) };
-  var xongLuc = 0;
   function dau() {
     D = get(K); if (D && D.be !== PKMon.be()) D = null; if (!PKMon.be()) { if (tab) nhan(); return; } nhan(); if (D) bao();
     var moi = baiXong().some(function (x) { return !cu(x.r); }), cho = nhaBai() ? 6e5 : 36e5; if (!D || moi || Date.now() - D.at > cho) setTimeout(xem, 2500);
@@ -213,8 +212,8 @@
   document.addEventListener('pk:vao', dau);
   /* vừa nộp xong một bài: đợi kết quả gửi lên rồi hỏi máy chủ xem đã đủ lượt chưa */
   document.addEventListener('pk:xong', function () {
-    xongLuc = Date.now(); var lan = 0; clearTimeout(cho2); (function kt() { var q = get('pka-q'); if (q && q.length && ++lan < 25) { cho2 = setTimeout(kt, 1000); return; } cho2 = setTimeout(function () { if (CAM || baiXong().some(function (x) { var c = cu(x.r); return !c || !c.co && !c.hong.length; })) xem(); }, 2500); })();
+    var lan = 0; clearTimeout(cho2); (function kt() { var q = get('pka-q'); if (q && q.length && ++lan < 25) { cho2 = setTimeout(kt, 1000); return; } cho2 = setTimeout(function () { if (CAM || baiXong().some(function (x) { var c = cu(x.r); return !c || !c.co && !c.hong.length; })) xem(); }, 2500); })();
   }); var cho2;
-  addEventListener('hashchange', function () { xongLuc = 0; nhan(); });
+  addEventListener('hashchange', function () { nhan(); });
   dau();
 })();

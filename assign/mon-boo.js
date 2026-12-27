@@ -113,7 +113,26 @@
   document.addEventListener('click', san, true);
   function may() { au = new Audio(); au.onended = tiep; au.onerror = tiep; }
   function tiep() { var k = hang.shift(); if (!k) return; au.muted = false; au.src = GOC + k + '.mp3'; var p = au.play(); if (p) p.catch(function () {}); }
-  function noi(ds) { try { if (!au) may(); hang = ds.slice(); tiep(); } catch (e) {} }
+  function noi(ds) { if (nin()) return; try { if (!au) may(); hang = ds.slice(); tiep(); } catch (e) {} }
+  /* 🤫 Boo giữ im lặng: bé đang làm bài mà chưa nộp thì Boo không nói, không chào, không đố (boo-noi.js, boo-chay.js, qua.js cùng hỏi dangLam).
+     dangLam: trang bài tập (PKBAI) hoặc một Part, một đề trên Cambridge, từ lúc mở tới lúc nộp xong hết (pk:xong, và không còn nút nộp nào trên trang).
+     khac: có tiếng khác đang phát (bài nghe, giọng máy, video bài hát). Bài nghe bắt đầu phát thì Boo ngừng nói ngay */
+  var xong = 0, nopLuc = 0, khacAu = null, phat = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (this !== au) nghe(this); return phat.apply(this, arguments); };
+  function nghe(a) { khacAu = a; if (!window.SK) { hang = []; if (au) au.pause(); } }
+  document.addEventListener('play', function (e) { if (e.target !== au) nghe(e.target); }, true);
+  document.addEventListener('pk:score', function () { nopLuc = Date.now(); }, true);
+  document.addEventListener('pk:xong', function () { xong = 1; }, true);
+  document.addEventListener('input', function (e) { if (!e.target.closest || !e.target.closest(KHUNG)) xong = nopLuc = 0; }, true);
+  addEventListener('hashchange', function () { xong = nopLuc = 0; if (dangLam()) im(); });
+  var KHUNG = '.kh-p,.bn,.qg,.vw,.pka-rem,.pka-bg,.bk';
+  function khac() { return !!(khacAu && !khacAu.paused || window.speechSynthesis && speechSynthesis.speaking || document.querySelector('.pkn iframe') || [].some.call(document.querySelectorAll('audio,video'), function (a) { return !a.paused; })); }
+  function conNop() { return [].some.call(document.querySelectorAll('button,input[type=submit],input[type=button]'), function (b) { return !b.disabled && !b.classList.contains('opt') && /^[^\p{L}]*(nộp|kiểm tra|chấm|check|submit)/iu.test(b.value || b.textContent) && b.getClientRects().length && !b.closest(KHUNG); }); }
+  function dangLam() {
+    if (window.PKBAI ? document.querySelector('.pka-home,a.ls[href]') || document.querySelectorAll('a[href^="bai-"],a[href^="./bai-"]').length > 1 : !/^#\/?t\/.*\/(p|full)\//.test(location.hash)) return false;
+    return !xong || conNop();
+  }
+  function nin() { return !window.SK && (khac() || dangLam() && Date.now() - nopLuc > 2e4 && !document.querySelector('.kh-p')); }   /* phiếu khen hiện ngay sau khi nộp thì vẫn được đọc */
   function im() { im2(); hang = []; if (au) au.pause(); }
   /* món vừa được rơi xuống khắp màn hình; ds: mức điểm từng món (cả đề thì mỗi Part một món) */
   function roi(ds) {
@@ -207,7 +226,7 @@
     '.lst .mb-gr{position:absolute;right:-9px;bottom:-5px;padding:0 5px;border:2px solid #fff;border-radius:12px;background:#C2410C;color:#fff;font-size:12.5px;line-height:18px}.lst .mb-gr.da{background:#17633F}' +
     '.plist .mb-mo{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}.plist .mb-to .mb-i{width:28px;height:28px}' +
     'mb-tem{display:grid;justify-items:center;align-content:center;flex:none;min-width:50px;font:800 13px/1.2 Nunito,sans-serif;color:#C2410C;white-space:nowrap;text-align:center}mb-tem.da{color:#17633F}mb-tem .mb-i{width:32px;height:32px;margin:0;padding:0;opacity:1;background:none;border-radius:0}mb-nho{font-size:12px;color:#4A4F75}.tile mb-tem{grid-auto-flow:column;justify-content:start;align-items:center;gap:4px;margin-top:5px;font-size:14px}.tile mb-nho{font-size:14px}a.it.mb-bai{grid-template-columns:64px minmax(0,1fr) auto auto}a.mb-bai:not(.it,.ls){display:flow-root}a.mb-bai:not(.it,.ls)>mb-tem{float:right;margin-left:8px}a.ws-row.mb-bai{grid-template-columns:34px 48px minmax(0,1fr) auto 16px}@media(max-width:360px){a.it.mb-bai{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;padding:12px}a.it.mb-bai>i,a.ws-row.mb-bai>i{display:none}a.it.mb-bai>img{width:48px}a.ws-row.mb-bai{grid-template-columns:30px 40px minmax(0,1fr) auto;gap:8px}a.ws-row.mb-bai>img{width:40px}a.ws-row.mb-bai>b{width:30px;height:30px}}a.ls.mb-bai:not(.ws-row)>mb-tem{grid-auto-flow:column;align-items:center;justify-content:center;gap:4px;width:max-content;margin:8px auto 0;padding:1px 10px 1px 6px;border-radius:99px;background:#fff;font-size:14px}a.ls.mb-bai:not(.ws-row)>mb-tem .mb-i{width:28px;height:28px}@media print{mb-tem,.mb-to,.mb-gr{display:none!important}}'; document.head.append(st);
-  window.PKMon = { MON: MON, diem: diem, ten: tenMon, chon: chon, dong: dong, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap, doi: doi };
+  window.PKMon = { MON: MON, diem: diem, ten: tenMon, chon: chon, dong: dong, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, dangLam: dangLam, khac: khac, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap, doi: doi };
   document.addEventListener('pk:parts', goc); document.addEventListener('pk:vao', moGui); goc(); moGui();
   /* bấm vào hình món (bảng vinh danh, phiếu khen…) thì nghe đọc tên món; hình nằm trong nút hoặc liên kết thì để yên cho nút chạy */
   document.addEventListener('click', function (e) { var i = e.target.closest && e.target.closest('.mb-i[data-mon]'); if (i && !i.closest('a,button,label')) { e.stopPropagation(); noi(['mon-' + i.dataset.mon]); } }, true);
