@@ -778,7 +778,7 @@ function resultsOf_(rows, classes, roster, withAt) {
     var lop = by[fbKey_(r[C.cls])]; if (!lop || !(+r[C.total] > 0) || r[C.last] === '') return;
     var o = res[lop], n = vnKey_(r[C.name]), i = -1;
     o.s.forEach(function (x, j) { if (i < 0 && vnKey_(x[0]) === n) i = j; });
-    if (i < 0 && n.indexOf(' ') < 0) { var same = []; o.s.forEach(function (x, j) { if (vnKey_(x[1]) === n || vnKey_(givenOf_(x[0])) === n) same.push(j); }); if (same.length === 1) i = same[0]; } // bé tự gõ tên ngắn
+    if (i < 0 && n) { var same = []; o.s.forEach(function (x, j) { if (vnKey_(x[1]) === n || vnKey_(givenOf_(x[0])) === n) same.push(j); }); if (same.length === 1) i = same[0]; } // bé tự gõ tên ngắn ("Đăng", "Thiên Đăng"), chỉ nhận khi trong lớp có đúng 1 bé trùng
     if (i < 0) i = o.s.push([String(r[C.name]), String(r[C.nick])]) - 1;
     var g = dayOf_(r[C.url], r[C.task]), at = r[C.date] instanceof Date ? +r[C.date] : 0, d = o.d[g.k] || (o.d[g.k] = { k: g.k, t: g.t, at: at, m: {} });
     if (at && at < d.at) d.at = at;
