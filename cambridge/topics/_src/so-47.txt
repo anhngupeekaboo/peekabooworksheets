@@ -1,0 +1,560 @@
+# 3/around-the-world | t
+When it's morning in one country, it can be night in another. | T
+If you go to live in Italy, you'll stop understanding English. | F
+A passport is something you need to cook dinner. | F
+Some countries are so small that you can cross them in a few hours. | T
+Penguins at the South Pole speak their own language called Penguinish. | F
+The word "goodbye" isn't the same in every language. | T
+# 3/family-tree | t
+A grandson is always older than his grandfather. | F
+Your parents' parents are your grandparents. | T
+If you've got no brothers or sisters, you can't have cousins. | F
+Your aunt's daughter is your cousin. | T
+A baby is somebody who was born a hundred years ago. | F
+Your mother's brother is your uncle. | T
+# 3/home-sweet-home | t
+A lift is useful in a building with twenty floors. | T
+People keep their fridge in the shower so that it stays clean. | F
+Two families can live in the same building. | T
+When you lock the front door, it's easier for everyone to come in. | F
+You can hear the rain better when you sleep right under the roof. | T
+You go downstairs to get from the garden to the roof. | F
+# 3/pack-your-bag | t
+For two weeks away, you need fewer socks than for one night. | F
+It's a good idea to put your name on your suitcase. | T
+You carry a tent because hotels never have beds. | F
+If your bag is too heavy, you can take something out of it. | T
+You should pack your toothbrush before you brush your teeth with it. | F
+A suitcase with wheels is easier to pull than one without wheels. | T
+# 3/im-good-at-it | t
+Nobody was good at walking on the day they were born. | T
+If you make one mistake, you have to stop learning. | F
+Someone who practises every day usually gets better. | T
+If you can swim, you can breathe under the water like a fish. | F
+A person who can't sing can still be good at dancing. | T
+You must be tall to be good at drawing. | F
+# 3/at-the-table | t
+You need a sharper knife for soup than for bread. | F
+If the soup is too hot, you can wait for a few minutes. | T
+A pancake is flatter than a cake. | T
+A vegetarian is somebody who eats only sausages. | F
+You can say "No, thank you" when you're full. | T
+Pasta gets harder when you cook it in hot water. | F
+# 3/my-busy-day | t
+Twelve o'clock at night is called midday. | F
+You usually have a shower with your clothes on. | F
+The day after Tuesday is Wednesday. | T
+Quarter past six is earlier than half past six. | T
+There are more minutes in a day than seconds. | F
+If a film starts at five and finishes at seven, it's two hours long. | T
+# 3/class-time | t
+If you're late, the lesson has already started. | T
+A test is easier when you haven't read the questions. | F
+You need a ruler to draw a straight line well. | T
+Homework is the work that teachers do at your house. | F
+When you don't understand something, you can ask the teacher to explain. | T
+You write a sum in an English lesson and a story in a maths lesson. | F
+# 3/get-active | t
+A goalkeeper tries to help the other team to score. | F
+Two people can play tennis without a team. | T
+You can sail better when there's no wind. | F
+A person who is learning to ski often falls over. | T
+In a race, the runner who finishes first is the slowest. | F
+You should drink water when you do sport on a hot day. | T
+# 3/after-the-bell | t
+After-school clubs begin before breakfast. | F
+If you borrow a book, you have to give it back. | T
+You can be in two clubs if they're on different days. | T
+Swimming lessons are usually in the library. | F
+Children in a drama club learn to act. | T
+You can only play chess when the sun is shining. | F
+# 3/show-time | t
+At the end of a good show, people clap. | T
+You buy a ticket after you've watched the film and gone home. | F
+A clown wants the audience to laugh. | T
+Actors wear costumes so that nobody can hear them. | F
+In a comedy, funny things happen. | T
+The singers on a stage sit behind the audience. | F
+# 3/at-work | t
+A nurse who works at night sleeps during the day. | T
+A pilot drives a train under the sea. | F
+If you want to be a dentist, you have to learn about teeth. | T
+Firefighters start fires in people's kitchens. | F
+A cook who hates food will love the job. | F
+A farmer looks after animals and grows food. | T
+# 3/out-in-town | t
+You can post a letter in a swimming pool. | F
+The town centre is usually busier than a village. | T
+At a crossing, you should look both ways before you go. | T
+A one-way street is a street with only one house. | F
+A map shows you where the streets are. | T
+If you turn left twice, you're walking straight up to the sky. | F
+# 3/on-the-road | t
+The front seat of a car is behind the back seat. | F
+When a lot of cars can't move, it's called a traffic jam. | T
+You should open the car door while Mum is driving. | F
+A driver has to stop when people are crossing. | T
+If you miss the bus, you're already sitting on it. | F
+A train doesn't need a steering wheel to turn left. | T
+# 3/wardrobe | t
+A scarf is something you wear round your knee. | F
+Clothes get smaller sometimes when you wash them in hot water. | T
+If your shoes are too small, your feet will hurt. | T
+A pair of trousers is two people wearing jeans. | F
+Gloves have got a place for each finger. | T
+You wear pyjamas under your skin. | F
+# 3/at-the-shops | t
+If something costs four dollars and you pay with five, you get one back. | T
+The most expensive toy is the one that costs the least. | F
+You try on shoes to see if they fit. | T
+A shop that is closed is waiting for more customers to come in. | F
+You can take a list with you so you don't forget anything. | T
+When you sell your bike, you get another bike and some money. | F
+# 3/rivers-and-hills | t
+It's quicker to climb a mountain than to fall down it. | F
+A waterfall goes up when the weather is cold. | F
+You can hear an echo when you shout in some places in the mountains. | T
+A bridge helps people get across a river. | T
+Lakes move from one hill to the next every night. | F
+A river is usually wider near the sea. | T
+# 3/rain-or-shine | t
+You see lightning before you hear the thunder. | T
+A cloud is made of wool. | F
+Your shadow is longer in the evening than at midday. | T
+If it's windy, a candle outside burns better. | F
+Before a storm, the sky often gets darker. | T
+A thermometer tells you what day it is. | F
+# 3/describe-it | t
+A round table has got four corners. | F
+A blanket is usually softer than a brick. | T
+If a box is lighter than a bag, the box is heavier. | F
+Something that is empty has got nothing inside it. | T
+A narrow street is wider than a wide one. | F
+If two things are different, they aren't the same. | T
+# 3/into-the-jungle | t
+A snake can climb a tree without arms or legs. | T
+Butterflies are born with beautiful wings. | F
+A crocodile can stay very still for a long time. | T
+A parrot has got feathers, not fur. | T
+Bats sleep standing on their feet like horses. | F
+The jungle is quiet at night because all the animals are asleep. | F
+# 4/game-on | t
+A team can play well and still lose. | T
+A referee can play for the team he likes best. | F
+You haven't lost until the game is over. | T
+If you've been given a red card, you must play harder. | F
+A team that is training is getting ready for its matches. | T
+The final is the first match in a competition. | F
+# 4/day-by-day | t
+Someone who oversleeps gets up too early. | F
+If you've got nothing to do until lunch, you're free all morning. | T
+If you're in a hurry, you've got plenty of time. | F
+A weekly lesson takes place every day except Sunday. | F
+Most people have been awake for some time before they have lunch. | T
+If you've just had breakfast, you ate a short time ago. | T
+# 4/turn-it-up | t
+A band can't play a concert unless it has a hundred members. | F
+Some songs don't have any words. | T
+If a guitar has lost a string, it won't sound the same. | T
+You need a microphone so that nobody can hear you sing. | F
+When you turn the volume down, the music gets quieter. | T
+A drummer needs a bow to play the drums. | F
+# 4/how-does-it-feel | t
+You feel relieved when something terrible is about to start. | F
+A person who isn't afraid of anything is always angry. | F
+Talking to a friend can make a worry seem smaller. | T
+Someone who feels nervous may have a dry mouth. | T
+If you're delighted, you should see a doctor. | F
+People sometimes cry because they're happy. | T
+# 4/back-in-time | t
+Knights wore armour so that they could swim faster. | F
+We've learnt about the past from bones, pots and coins. | T
+People used to send letters because there weren't any phones. | T
+Queen Victoria sent her first email from a castle. | F
+A museum is a place where old things are looked after. | T
+The nineteenth century came after the twentieth. | F
+# 4/dream-careers | t
+An astronaut has to train for years before going into space. | T
+If you'd like to be a vet, it helps to be fond of animals. | T
+A journalist is a person who repairs newspapers. | F
+You're too old for a new job when you're twenty-five. | F
+Some of the jobs our children will do haven't been invented yet. | T
+An architect puts out fires in tall buildings. | F
+# 4/time-to-travel | t
+You must land before the plane can take off. | F
+A guidebook gives you information about a place. | T
+Travellers go through customs before they pack their bags. | F
+If you've never been abroad, you've stayed in your own country. | T
+A return ticket only takes you there. | F
+If your flight has been delayed, it'll leave later than planned. | T
+# 4/my-space | t
+Your room will tidy itself if you leave it long enough. | F
+You can make a dark room brighter by opening the curtains. | T
+Shelves let you store things without covering the floor. | T
+A room without a door is impossible to leave. | F
+A bunk bed is useful when two people have only got a small room. | T
+A drawer is a person who paints your walls. | F
+# 4/style-and-fabric | t
+If a skirt is too loose, you should buy a bigger one. | F
+You can wear something second-hand that's new to you. | T
+Silk is made by very small tailors. | F
+Wool comes from sheep. | T
+A coat with pockets has got nowhere to put your hands. | F
+Striped shirts have lines on them. | T
+# 4/the-market | t
+You can often taste the cheese before you decide to buy it. | T
+A discount makes things more expensive on Sundays. | F
+If you've spent all your money, you can't buy anything else. | T
+At a market, every stall sells exactly the same thing. | F
+A bargain is something that costs far more than it should. | F
+Sellers sometimes lower their prices just before closing time. | T
+# 4/in-the-kitchen | t
+A cake that's been left in the oven too long will be dry. | T
+Water boils faster if you put it in the freezer. | F
+If you've burnt the toast, it'll be black. | T
+A recipe tells you what to do with your old plates. | F
+Onions can make people cry when they're cut. | T
+Butter becomes solid when it's left in a hot pan. | F
+# 4/smart-world | t
+A robot gets tired if it hasn't slept. | F
+A mouse for a computer has to be fed twice a week. | F
+Satellites help us to find our way on the road. | T
+A computer can only do things that somebody has programmed. | T
+Printers have been used since the time of the dinosaurs. | F
+If you've forgotten your password, you may be sent a new one. | T
+# 4/feel-better-soon | t
+A cough can't be passed to anyone else. | F
+You wear a plaster until the cut has got better. | T
+An ambulance is allowed to go through a red light. | T
+Laughing has never made anybody feel better. | F
+People often lose their voice when they've had a bad cold. | T
+You should take twice as much medicine if it tastes nice. | F
+# 4/work-it-out | t
+When you've found the answer, the problem hasn't been solved. | F
+Half of a hundred is more than a quarter of a thousand. | F
+Two people can remember the same thing differently. | T
+If today isn't Monday or Tuesday, it might be Friday. | T
+If nobody has the key, everyone can open the box easily. | F
+If all cats have whiskers and Tom is a cat, Tom has whiskers. | T
+# 4/planet-earth | t
+A plastic bag disappears a week after it's been thrown away. | F
+Sand is made of tiny pieces of rock and shell. | T
+A glass bottle can be melted and made into a new one. | T
+The Moon makes its own light, just as the Sun does. | F
+Earthquakes only happen on Saturday nights. | F
+If a river has dried up, there's no water left in it. | T
+# 4/creature-corner | t
+An owl can turn its head nearly all the way round. | T
+A whale has to come up to breathe. | T
+A shark is a mammal that feeds its babies milk. | F
+If a dog is wagging its tail, it's fallen asleep. | F
+Some birds fly thousands of kilometres every year. | T
+Snails leave their shells at home when they go shopping. | F
+# 4/on-the-screen | t
+If a film is dubbed, the actors' voices are changed to another language. | T
+The news is always about things that will happen next year. | F
+A documentary is a film about real life. | T
+Viewers are the people who hold the cameras. | F
+If you've missed a programme, you've seen all of it. | F
+The actors' names are often shown when the film has finished. | T
+# 4/read-all-about-it | t
+Something that's written in a newspaper can still be wrong. | T
+A photo makes a story longer to read. | F
+The front page is usually where the biggest story goes. | T
+Yesterday's newspaper tells you what will happen tomorrow. | F
+The headline is printed at the end of an article. | F
+A reporter asks questions to find out what has happened. | T
+# 4/school-days | t
+You revise for a test after you've got your results. | F
+A pupil who's been absent hasn't been at school. | T
+The head teacher is the one with the largest head. | F
+A subject that's hard for you may be easy for your friend. | T
+If you've passed an exam, you'll have to take it again. | F
+A break is a time when you aren't having a lesson. | T
+# 4/close-to-me | t
+Saying sorry can be difficult even when you know you're wrong. | T
+A stranger is somebody you've known since you were a baby. | F
+A person you trust is someone who keeps your secrets. | T
+If two friends have fallen out, they're on the same team again. | F
+A good listener doesn't talk all the time. | T
+You can only have one best friend in your life. | F
+# 5/meet-the-class | t
+If someone is described as shy, they tend to be quiet with new people. | T
+A classmate who has a sense of humour never gets a joke. | F
+You can get on well with somebody who is nothing like you. | T
+Introducing yourself means telling people somebody else's name. | F
+People who've been at a school longest may still get lost in it. | T
+A generous person hates sharing. | F
+# 5/wild-places | t
+Deserts are always hot, even in the middle of the night. | F
+You should feed wild bears so that they'll stay near you. | F
+A map is of little use if you don't know where you're standing. | T
+A cave can stay cool while it's boiling outside. | T
+Rainforests are called that because it hardly ever rains there. | F
+A path that's rarely used may be hidden by plants. | T
+# 5/tickets-please | t
+Luggage that's too big for the cabin travels in the hold. | T
+Passengers board a plane after it has taken off. | F
+A fine is a reward for buying a ticket. | F
+Someone who commutes makes the same journey regularly. | T
+If you've missed your connection, your next train has left without you. | T
+A season ticket is cheaper only if you never use it. | F
+# 5/where-we-live | t
+A cottage is a building with at least thirty floors. | F
+A neighbourhood can change without anyone moving away. | T
+A cellar is the best room for looking at the stars. | F
+A flat on the ground floor doesn't need a lift. | T
+If a house is detached, it's joined to the one next door. | F
+Tenants pay rent to live in somebody else's property. | T
+# 5/learning-life | t
+You've finished learning once you've left school. | F
+A deadline is the latest time you can hand something in. | T
+You can learn something from a person who's younger than you. | T
+If you get a low mark, it means you'll never understand the subject. | F
+Teaching something to a friend can help you remember it. | T
+Taking notes means stealing somebody's paper. | F
+# 5/what-is-it-made-of | t
+Glass is made by heating sand to a very high temperature. | T
+Something that's fragile is hard to break. | F
+Rubber was first collected from trees. | T
+A wooden spoon will melt if you leave it in hot soup. | F
+Metal tends to feel colder than wood in the same room. | T
+Leather grows in fields next to the cotton. | F
+# 5/under-the-stars | t
+The Sun is the nearest star to our planet. | T
+A shooting star is a star that's been hit by a rocket. | F
+You can see the stars better from a well-lit city. | F
+The Moon has always looked the same shape from Earth every night. | F
+Astronauts float because they seem to have no weight up there. | T
+Some of the stars you see tonight may no longer exist. | T
+# 5/house-rules | t
+Parents were once told what to do by their own parents. | T
+A rule that's fair for one person has to be unfair for another. | F
+Being grounded means living on the ground floor. | F
+You can disagree with somebody and still respect them. | T
+A curfew tells you what time you've got to be home. | T
+Pocket money is given to parents by their children. | F
+# 5/play-to-win | t
+The favourite doesn't always win the competition. | T
+A crowd can make a tired player run faster. | T
+Cheating is another word for being lucky. | F
+A draw means that neither side has won. | T
+If you're beaten by one point, you've won by one point. | F
+A coach gets fitter when the players run. | F
+# 5/online-world | t
+Spam is a message that you've been hoping to receive. | F
+It's possible to feel lonely with a thousand followers. | T
+Anything you post may be seen by someone you've never met. | T
+If you delete a photo, nobody else can possibly have it. | F
+A strong password is one that's easy for your neighbours to guess. | F
+Someone's profile picture may not show who they really are. | T
+# 5/city-guide | t
+A landmark helps visitors to find their way. | T
+Rush hour is when the fewest people are travelling. | F
+A tram runs on rails that are set into the street. | T
+If a museum is free, you'll be paid to go in. | F
+Pedestrians are people on foot. | T
+You ask for directions when you already know the way. | F
+# 5/big-screen | t
+Subtitles are useful if you can't follow what's being said. | T
+A trailer shows you the whole film for nothing. | F
+Extras are the actors with the longest speeches. | F
+A film can be based on a book that nobody liked. | T
+The soundtrack is the part of the film that you can't hear. | F
+The plot is what happens in a story. | T
+# 5/fresh-air | t
+Moss is a small, soft plant that likes damp places. | T
+If you're lost in the hills, following a stream uphill will take you to a town. | F
+Wet clothes make you lose heat more quickly. | T
+Fresh air is kept in bottles until it's needed. | F
+Your eyes get used to the dark after a while. | T
+You should put your tent up at the bottom of a river. | F
+# 5/spend-or-save | t
+Something that's priceless costs nothing at all. | F
+You can't afford something if you haven't got enough money. | T
+A receipt proves that you've never been to the shop. | F
+If you owe someone money, you have to pay it back. | T
+Saving a little every week adds up in the end. | T
+A refund is money you pay for being late. | F
+# 5/weekend-plans | t
+If you're tied up on Saturday, you've got nothing to do. | F
+You can change your mind after you've made a plan. | T
+If a picnic's been called off, it isn't going to happen. | T
+You look forward to something that you'd rather forget. | F
+Being bored has given some people their best ideas. | T
+A lie-in means getting up before sunrise. | F
+# 5/say-it-another-way | t
+"I'm on cloud nine" means that I'm extremely happy. | T
+If something's a piece of cake, it's very hard to do. | F
+The same word can have two completely different meanings. | T
+A proverb is a sentence that nobody has heard before. | F
+Paraphrasing means saying something in different words. | T
+When you interrupt, you wait until the speaker has finished. | F
+# 5/fit-and-well | t
+Your body needs no water while you're asleep in winter. | F
+An allergy to nuts can be dangerous. | T
+You catch a cold by reading in bad light. | F
+Warming up is something you do after you've gone to bed. | F
+Being fit isn't the same thing as being thin. | T
+Muscles can ache the day after you've exercised. | T
+# 5/page-turner | t
+You can judge exactly how good a book is by its cover. | F
+A chapter is shorter than the book that it's in. | T
+A page-turner is a book that you can't put down. | T
+Poems always have to rhyme. | F
+A novel tells a story that's been invented. | T
+The author of an autobiography writes about somebody else's life. | F
+# 5/recipe-time | t
+Leftovers are what's on the table before the meal starts. | F
+Dough rises when it's been left somewhere warm. | T
+Raw carrots have been cooked twice. | F
+If you're baking, the oven should be hot before the cake goes in. | T
+You peel an egg before you've boiled it. | F
+A pinch of salt is less than a spoonful. | T
+# 5/new-chapter | t
+Moving house often means throwing some things away. | T
+Turning eighteen makes every decision easier. | F
+Starting at a new school can be exciting and frightening at once. | T
+If you settle in, you decide to leave a place at once. | F
+You may miss things that you used to complain about. | T
+A farewell party is held to welcome a new neighbour. | F
+# 6/smart-shopper | t
+A "limited offer" may still be there next month. | T
+If a product is faulty, you're expected to keep it and say nothing. | F
+Shops put sweets by the till because people buy them without planning to. | T
+Haggling over a price means agreeing to it at once. | F
+A guarantee is worth more after it's run out. | F
+"Buy one, get one free" is only a saving if you needed two. | T
+# 6/what-are-you-like | t
+Someone who's easy-going is constantly upset by small things. | F
+People who seem confident may be terrified inside. | T
+If you take after your mother, you walk behind her. | F
+A reliable friend turns up when it suits them. | F
+You can be sociable and still enjoy being on your own. | T
+A stubborn person finds it hard to admit to being wrong. | T
+# 6/push-your-limits | t
+Being brave means that you've never felt fear. | F
+Getting out of your depth can happen on dry land. | T
+Somebody who's given up has decided to stop trying. | T
+A personal best is a record that belongs to the whole country. | F
+Climbers may turn back within sight of the summit. | T
+A setback is a prize for coming second. | F
+# 6/storm-watch | t
+Floods can happen in places where it hasn't rained. | T
+A forecast describes the weather that we had last week. | F
+Hailstones are lumps of ice that fall from the clouds. | T
+The eye of a hurricane is the calmest part of it. | T
+A drought is caused by too much rain falling at once. | F
+You're safest from lightning under the tallest tree. | F
+# 6/hands-on | t
+A blunt knife can be more dangerous than a sharp one. | T
+Sewing two pieces together means tearing them apart. | F
+A craft that isn't passed on may be lost for good. | T
+Sandpaper is used to make a surface rougher than it was. | F
+If something is handmade, no two pieces will be quite identical. | T
+Pottery has to be cooled in a kiln until it freezes. | F
+# 6/healthy-habits | t
+Too much sunlight and too little can both be bad for you. | T
+A habit is something you've done only once. | F
+Cutting down on sugar means putting it into smaller bowls. | F
+You're more likely to give up a plan that's too strict. | T
+A side effect is something that a medicine wasn't meant to do. | T
+If you're run down, you're full of energy. | F
+# 6/sound-track | t
+A cover version is sung by somebody other than the original artist. | T
+Being tone-deaf means that you can't bear loud noise. | F
+A lullaby is played to get soldiers out of bed. | F
+You can feel the beat of the music without hearing it. | T
+An orchestra follows whoever is playing the loudest. | F
+A live album is recorded in front of an audience. | T
+# 6/built-to-last | t
+Scaffolding is taken away once the work is done. | T
+A ruin is a house that hasn't been started. | F
+The foundations are the last part to be built. | F
+An arch can stand for centuries without any glue. | T
+Skyscrapers are designed to move a little in the wind. | T
+A building that's been abandoned is full of happy tenants. | F
+# 6/future-tech | t
+If a device is obsolete, everybody's about to buy one. | F
+A prototype is an early version that's built for testing. | T
+Virtual reality lets you touch, smell and eat a real meal. | F
+Technology that seems amazing now will probably look old-fashioned one day. | T
+A driverless car is a car that's been stolen. | F
+Artificial intelligence can give a wrong answer very confidently. | T
+# 6/save-them | t
+Ivory is taken from the feathers of rare birds. | F
+Bees matter even to people who don't like honey. | T
+A species can be saved in one country and lost in another. | T
+Vultures are useful because they clear away dead animals. | T
+Coral is a kind of rock that has never been alive. | F
+If you breed animals, you prevent them from having young. | F
+# 6/study-matters | t
+You can fail an exam and still have learnt a lot. | T
+Plagiarism means mentioning every source that you've used. | F
+Sleeping well before an exam helps more than reading all night. | T
+A scholarship is money that students owe to the university. | F
+If you skim a text, you read every word aloud. | F
+A gap year is often taken between school and university. | T
+# 6/far-from-home | t
+An emigrant is a person who's never left home. | F
+Culture shock can strike when you return to your own country. | T
+If a phrase is lost in translation, its meaning has been made clearer. | F
+Jet lag is more likely when you cross several time zones. | T
+Being bilingual means owning two passports. | F
+You can feel homesick in a place that you love. | T
+# 6/share-and-like | t
+A screenshot can outlive the message that it shows. | T
+If you're trolled, somebody's sent you a present. | F
+The posts you see have often been chosen by a computer program. | T
+Oversharing means keeping your private life to yourself. | F
+Something can go viral without being true. | T
+An influencer is paid by companies to stay offline. | F
+# 6/master-chef | t
+Simmering is a more violent way of boiling. | F
+Seasoning a dish means waiting for summer. | F
+Presentation can change how much we enjoy a meal. | T
+Tasting as you go along is part of cooking well. | T
+If milk has gone off, it's ready to drink. | F
+A chef's hat was never meant to be eaten. | T
+# 6/green-or-grey | t
+Compost is made from things like peelings and leaves. | T
+Wind farms are places where storms are grown. | F
+A city can be greener without being any smaller. | T
+Solar panels work only when it's completely dark. | F
+Carbon footprints are left by people who walk in mud. | F
+Buying less is often greener than recycling more. | T
+# 6/behind-the-scenes | t
+A scene may be filmed long after the one that follows it. | T
+The understudy steps in when an actor can't go on. | T
+A prop is an actor who has forgotten the words. | F
+Special effects are meant to look as false as possible. | F
+The director is usually the person you see most on screen. | F
+A stunt double takes the fall so that the star doesn't have to. | T
+# 6/get-the-message | t
+If you get the wrong end of the stick, you've understood perfectly. | F
+Silence can be a way of answering. | T
+Body language is a set of words for parts of the body. | F
+Reading between the lines means using a ruler. | F
+A misunderstanding needs at least two people. | T
+A smile can mean different things in different places. | T
+# 6/in-the-spotlight | t
+A celebrity who's down to earth behaves as if others didn't matter. | F
+If you're in the limelight, a lot of people are watching you. | T
+A one-hit wonder is remembered for a single success. | T
+Having an autograph signed means that you're famous. | F
+Fame can come to people who've never looked for it. | T
+Paparazzi are guests who've been invited to take pictures at home. | F
+# 6/first-job | t
+Minimum wage is the most that you're allowed to earn. | F
+If you hand in your notice, you're asking for a longer contract. | F
+Interviewers expect you to ask questions as well. | T
+You can turn down a job that you've been offered. | T
+A trainee is expected to know everything on the first day. | F
+Being overqualified can make it harder to get a job. | T
+# 6/next-steps | t
+Hindsight is knowing what's going to happen before it does. | F
+You can be ready for something and still be nervous. | T
+Closing one door sometimes means that you notice another. | T
+If you're at a crossroads in life, you're stuck in traffic. | F
+Putting something off is a way of getting it done sooner. | F
+A decision that felt wrong can turn out well. | T
