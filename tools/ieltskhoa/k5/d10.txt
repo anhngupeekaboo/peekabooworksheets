@@ -1,0 +1,174 @@
+# 10 | Unit 20 Challenge: Work and business | trophy | Writing Task 1 (full report) · Use of English, Unit 20
+nomatch 1
+mins 5 5 15 45 20
+path Everything from Day 6 to Day 9 | Formula challenge · a full report about two years in 20 minutes, then a better second version · better words, higher band | Review of Units 19 and 20 · Reading, Formula bank, from Part 2 to Part 3
+book Destination B2 pages 146–149 (Units 23 and 24, exercises that are left) · Copy your three best sentences of today into your notebook
+app Speaking app: Part 2, A person who is very good at their job (tell it again with better words)
+@flash key words of Unit 20
+old entrepreneur, salary, workload, promotion, rewarding, qualified, negotiate, contract, industry, productivity, repetitive, redundant, take over, ambitious, tedious, expense
+@use see to | to deal with something that needs to be done | I’ll see to the guests, and you see to the soup. | lo liệu, giải quyết
+Who’s going to see ___ the broken window? :: to|at|on|after it :: <b>see to</b>: lo liệu.
+Could you ___ over from me for ten minutes? :: take|make|bring|carry :: Phrasal verb <b>take over</b>: làm thay.
+He was made ___ after twenty years. :: redundant|repetitive|resigned|unemployment :: <b>be made redundant</b>: bị cắt giảm.
+We ___ a contract in March. :: signed|wrote up of|made out|held :: <b>sign a contract</b>.
+The ___ of the lunch was paid by the firm. :: expense|expensive|inexpensive|expensively :: Sau The, trước of cần danh từ.
+She has all the ___ for the job. :: qualifications|qualified|qualify|qualifying of :: Sau all the cần danh từ số nhiều.
+A clean desk makes me more ___. :: productive|product|productivity|production :: Sau makes me more cần tính từ.
+Your work is good, but there’s too much ___ in it. :: repetition|repeat|repetitive|repeated :: Sau too much cần danh từ.
+As a reward, she was [[promoted]] to head cook. (PROMOTION) :: Bị động: was + V3.
+The next round of [[negotiations]] will start on Monday. (NEGOTIATE) :: Sau of cần danh từ, số nhiều: đuôi <b>-ions</b>.
+@page 123 | Writing Task 1 | Formula challenge – Two years, two charts | 15 questions against the clock | Two teams, two pictures, one winner. Say the answer, then point to the place on the chart!
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula. | chart=hours
+Overall, most people worked [[fewer]] hours. (few) :: hours đếm được: fewer.
+Teachers were the only ___. :: exception|except|excepting :: danh từ.
+Drivers’ hours fell ___ 52 to 41. :: from|by|of :: from … to.
+That is a fall [[of]] eleven hours. (by / of) :: a fall of + mức giảm.
+As ___ pay, all the figures rose. :: for|to|of :: As for.
+Chefs’ pay [[doubled]] from 7 to 14 euros. (× 2) :: Gấp đôi.
+The figure for teachers reached 24, ___ it the highest. :: making|made|makes :: , making it.
+Despite [[working]] the longest hours, chefs earned the least. (work) :: Despite + V-ing.
+Which is correct? :: Having earned 9 euros in 1995, nurses earned 19 in 2025.|Having earn 9 euros, nurses earned 19.|Have earned 9 euros, nurses earned 19. :: Having + V3.
+Teachers worked longer, ___ all the others worked less. :: whereas|despite|because of :: whereas + mệnh đề.
+Is this allowed in Task 1? “Chefs should earn more.” :: No, it’s an opinion.|Yes, it’s true.|Yes, in the overview. :: Không nêu ý kiến.
+In [[terms]] of hours, nurses had the shortest week. :: In terms of.
+By 2025, nurses’ pay ___ to 19 euros. :: had risen|has risen|rises :: By + mốc quá khứ: had + V3.
+~Teachers earned the most, followed by nurses. :: followed by.
+~Pay per hour rose in every job. :: every + số ít.
+@page write | Writing test | Writing test – A full Task 1 report | 20 minutes to write, 25 minutes to make it better | Two pies, twenty minutes. Two minutes to plan, sixteen to write, two to check. Go!
++ timer 20
++ write Test | Your report | 150 | chart=travel
+<p>The charts below show how the staff at a company called Lorimer Ltd travelled to work in 2015 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 25
+STEP Overview | | 35
+STEP Body 1: what became less common | | 45
+STEP Body 2: what became more common | | 45
+CHECK Both years in every sentence about change | No numbers in the overview | One or two participle clauses | by / to / from | at least 150 words
+MODEL
+The two pie charts compare the ways in which the employees of Lorimer Ltd got to work in 2015 and ten years later.
+Overall, the car lost much of its importance, although it was still the most popular choice in 2025. By contrast, more and more employees used their own muscles, and cycling saw the most impressive growth.
+In 2015, the majority of the staff, 58%, came by car, which was more than all the other groups together. By 2025, this figure had halved to 29%. The bus was the only other means of transport that became less common, falling slightly from 14% to 11%.
+In the same period, the share of cyclists more than tripled, rising from 7% to 24%, making the bicycle the second most common choice. The proportion of people who walked also grew considerably, from only 5% to 14%. As for the train, the increase was smaller. Having been used by 16% of the staff in 2015, it was chosen by 22% in 2025, which put it in third place, just behind the bicycle.
++ set Step 2 | Find and repair · 12 mistakes from real students | 🔧 Correct the mistake in each sentence. Then look for the same mistake in your partner’s report.
+“The share of drivers fell <u>to</u> 29 points.” Correct: It fell [[by]] 29 points. :: 58 − 29 = 29 điểm: fell by.
+“Cycling rose <u>by</u> 24%.” Correct: Cycling rose [[to]] 24%. :: Kết quả cuối: to.
+“<u>Rise</u> from 7% to 24%, cycling became popular.” Correct: [[Rising]] from 7% to 24%, … :: Phân từ chủ động.
+“The number of cyclists tripled.” What is the problem? :: The chart only shows per cent, so write “the share”.|“Tripled” is wrong.|Nothing. :: Biểu đồ phần trăm.
+“The car was the <u>more</u> popular.” Correct: the [[most]] popular :: So sánh nhất.
+“By 2025, the figure <u>has</u> halved.” Correct: the figure [[had]] halved :: By + mốc quá khứ: had.
+“People cycle more <u>because petrol is expensive</u>.” What is wrong? :: The chart gives no reasons.|The spelling.|Nothing is wrong. :: Không đoán lý do.
+“Having <u>use</u> by 16% in 2015, …” Correct: Having been [[used]] by 16% in 2015, … :: Bị động: having been + V3.
+“The staffs came by car.” Correct: The [[staff]] came by car. :: staff không thêm s.
+“In 2015, 58% came by the car.” ___ :: Take out “the”: by car.|Write “with car”.|Write “by a car”. :: by car: không mạo từ.
+~The share of drivers halved over the period. :: the share of.
+~The bus was the only other loser. :: Nhóm giảm còn lại.
+@page speak | Speaking Part 2 | Speaking – Better words, higher band | Tell your story about a great worker again | Mr Tran is back, and this time he’s brought better words!
++ upgrade From band 6 to band 6.5
+He’s very good at his job. => He’s **highly skilled**, and **it shows**.
+He works a lot. => He has a **heavy workload**, but he never complains.
+She has worked there for a long time. => **Having worked there for decades**, she knows every corner.
+It’s boring, but she likes it. => Some people would find it **tedious**; she finds it **rewarding**.
+She wants to be the boss one day. => She’s **ambitious** and hopes to **take over** one day.
+He makes me happy. => I always **leave with a smile on my face**.
++ cue Describe a small business in your area that you like
+P what it is and where it is :: The business I have in mind| is a tiny bakery between two banks. // Just round the corner from my school,| there’s a man who repairs bicycles in a former bus.
+P who works there :: It’s run by| two sisters in their sixties. // The owner, who used to be a lawyer,| does everything alone.
+P what you can get there :: They only sell| three kinds of bread, but each of them is a poem. // You can get anything there,| from a new bell to good advice.
+L explain why you like it
+A What I like most| is that they know everybody’s name.
+I It’s good value for money,| and you never leave without a joke. // They could easily expand,| but they don’t want to.
+M It makes me feel| at home. // I’d be really sad| if it had to close.
+E When I was ill last winter,| they sent me a warm roll with my neighbour. // Once, I didn’t have any cash on me,| and she just said, “Pay me when you’re rich.”
+S **The business I have in mind** is a tiny bakery between two banks. **It’s run by** two sisters in their sixties, who took it over from their father. They get up at two in the morning, so their workload is enormous, but I’ve never heard them complain.
+**They only sell** three kinds of bread, but each of them is a poem. The third kind is only baked on Fridays, and there’s always a queue.
+**What I like most** is that they know everybody’s name. **Once, I didn’t have any cash on me,** and the older sister just said, “Pay me when you’re rich.” I paid the next day, although I wasn’t.
+**They could easily expand.** A large retailer has even offered them a fortune for their recipe. They refused politely and gave the man a roll. **I’d be really sad if** the bakery had to close, because it’s the only warm place in a street full of glass and money.
++ timer
+@hw
+@page quiz | Vocabulary | Unit 20 Test | Words, grammar and report sentences · 20 questions | Twenty questions. No overtime, please!
++ set Test | Unit 20
+The money that you earn every month: [[salary]] :: tiền lương.
+To tell your boss that you are leaving: to ___ :: resign|retire|recruit :: xin nghỉ việc.
+[[Working]] at night, he never sees his children. (work) :: Phân từ chủ động.
+The cars ___ here are sold all over the world. :: made|making|make :: = which are made.
+Having ___ the contract, she celebrated. :: signed|sign|signing :: Having + V3.
+Not enough work? Then the factory must lay people [[off]]. :: lay off.
+We need somebody who works for himself: a ___ designer. :: self-employed|redundant|retired :: tự làm chủ.
+There’s a great demand [[for]] nurses. :: demand for.
+“I’ve got a new ___.” :: job|work|profession of :: job: đếm được.
+She spoke softly so as ___ to wake him. :: not|don’t|no :: so as not to.
+He paid more so [[that]] they would stay. :: so that.
+The most common reason was low pay, ___ by long hours. :: followed|following|follows :: followed by.
+The figure rose [[to]] 37%, from only 12%. :: rose to.
+Overall, factories became ___ important. :: less|fewer|least :: less + tính từ.
+A teacher earns 24 euros [[an]] hour. (a / an) :: an hour.
+“Walking to work, …” Which ending is correct? :: I saw a fox.|a fox saw me.|the rain started. :: Cùng chủ ngữ.
+You can stay as ___ as you’re quiet. :: long|far|good :: as long as.
+If you work too much, you’ll burn [[out]]. :: burn out.
+~The share of office jobs has more than tripled. :: the share of.
+~What makes a good boss is fairness. :: What … is.
+@page spell | Vocabulary | Use of English – Unit 20 | Collocations and word families from Day 6 to Day 9 · 20 questions | A man who sold silence and a queen with a part-time job. Look at the words around each gap!
++ mcz The man who sold silence
+Emil Frost was the most successful entrepreneur in our town, although he manufactured nothing at all. He sold silence.
+It began when he was working in the noise department of the city. The {1} was heavy, the pay was low, and there was hardly any chance of {2}. One evening, after nine hours of {3}, he sat down in an empty church, closed his eyes and thought, “People would pay for this.”
+On the following morning, he {4} in his resignation. He rented an old cellar, put a soft chair in it and charged five euros for twenty minutes. That was all. There was no music, no phone and no conversation.
+Everybody laughed. But within a month, he was in great {5}. Managers who were about to {6} out came during their lunch break. Teachers came at three. A drummer came every day. Emil had to {7} on three people, and he was very strict when he interviewed them. “What can you do?” he would ask. The ones who answered at once were not {8} for the job.
+Last year, a hotel group wanted to take {9} the business. They negotiated for a whole afternoon, and Emil didn’t say a single word. They doubled their offer. He smiled. They doubled it again. In the end, they left without a {10}. “Silence,” Emil says, “is a very strong argument.”
+- workload|overtime|workforce|contract :: <b>a heavy workload</b>.
+- promotion|resignation|demand|salary :: <b>a chance of promotion</b>.
+- overtime|shift|expense|retirement :: Chín tiếng <b>overtime</b>: làm thêm giờ.
+- handed|took|put|laid :: <b>hand in your resignation</b>.
+- demand|request|industry|bonus :: <b>be in great demand</b>.
+- burn|lay|knock|turn :: Phrasal verb <b>burn out</b>.
+- take|carry|put|get :: Phrasal verb <b>take on</b>: thuê thêm người.
+- qualified|skill|redundant|promoted :: <b>qualified for a job</b>.
+- over|off|up|away :: Phrasal verb <b>take over</b>: tiếp quản.
+- contract|receipt|bill|loan :: Ra về mà không có <b>contract</b>.
++ wform A queen with a part-time job
+From Monday to Friday, Nora Lind works for an [[=INSURE>insurance]] company. On Saturday, she becomes a queen.
+Her second [[EMPLOY>employer]] is the castle outside the town, which needed somebody to welcome the [[VISIT>visitors]]. The advertisement asked for “a friendly person with [[LEADER>leadership]] skills and a straight back”. Nora, who has always been [[AMBITION>ambitious]], went to the interview in a curtain. She was chosen at once.
+“It’s the most [[REWARD>rewarding]] job I’ve ever had,” she says. “In the office, my work is terribly [[REPEAT>repetitive]]. Here, every day is different. Last week, a boy asked me to lay off his maths teacher.”
+The crown is heavy, and the pay is low, but the [[MANAGE>manager]] of the castle is very satisfied. Since Nora’s arrival, the number of tickets sold has risen [[CONSIDER>considerably]].
+Of course, there are problems, too. Sometimes she forgets which day it is. “On Monday, I walked into the office, and nobody stood up,” she laughs. “I found that extremely [[POLITE>impolite]].” Her colleagues have found a [[SOLVE>solution]]. On her birthday, they all bowed.
+- Nơi trả lương cho cô: đuôi <b>-er</b>.
+- Người tới tham quan, số nhiều: đuôi <b>-ors</b>.
+- Cụm <b>leadership skills</b>: kỹ năng lãnh đạo.
+- Sau has always been cần tính từ: đuôi <b>-ious</b>.
+- Sau the most, trước job cần tính từ: đuôi <b>-ing</b>.
+- Sau terribly cần tính từ: đuôi <b>-itive</b>.
+- Người điều hành: đuôi <b>-r</b>.
+- Bổ nghĩa cho động từ risen cần trạng từ: đuôi <b>-ably</b>.
+- Không ai đứng dậy là bất lịch sự: tiền tố <b>im-</b>.
+- Sau a cần danh từ: đuôi <b>-ution</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | Even the best bicycle needs a second look before the race!
++ set Step 1 | Check your report | ✅ What would you do?
+You described 2015 in Body 1 and 2025 in Body 2. ___ :: Better: group by “less common” and “more common”.|Perfect.|Add a third year. :: Nhóm theo xu hướng.
+You wrote “The staffs”. Change it to “The [[staff]]”. :: staff không thêm s.
+Your overview says “58% used the car”. ___ :: Take the number out.|Add more numbers.|Write 58 in words. :: Tổng quan không số.
+You wrote “fell to 29%” and “fell by 29 points”. ___ :: Both are correct here.|Only the first is correct.|Only the second is correct. :: 58 − 29 = 29, cả hai đúng.
+You used “rose” five times. Another verb is [[increased|grew|climbed]]. (i… / g…) :: Đổi từ.
+You have no participle clause. Add “, [[making]] it the second most common choice.” (make) :: , making it.
+“On foot” rose from 5% to 14%. This is ___. :: almost three times as much|twice as much|half as much :: 5 × 3 = 15.
+You wrote 131 words. ___ :: Add one or two comparisons.|Stop here.|Copy the question. :: Cần ít nhất 150.
+~Group the slices that fell and the slices that rose. :: Nhóm tăng, nhóm giảm.
+~Every comparison needs two numbers or two years. :: So sánh cần hai vế.
++ write Step 2 | Write the report again | 150 | chart=travel
+<p>The charts below show how the staff at a company called Lorimer Ltd travelled to work in 2015 and 2025.</p><p>Write a better version of your own report. Do not copy the sample answer.</p>
+STEP Introduction | **The pie charts illustrate how** … **changed between** … **and** … | 25
+STEP Overview | **Overall,** … **, while** … · **Despite** … | 35
+STEP Body 1 | **The most noticeable change was** … | 45
+STEP Body 2 | **By contrast,** … **, rising from** … · **In 2025, almost** … | 45
+CHECK Every correction from your teacher | Both years | At least three comparisons | At least 150 words
+MODEL
+The pie charts illustrate how the journeys to work of employees at Lorimer Ltd changed between 2015 and 2025, and they give figures for five means of transport.
+Overall, the staff relied far less on motor vehicles at the end of the period, while cycling and walking became much more popular. Despite losing half of its share, however, the car remained in first place.
+The most noticeable change was the decline in car use. In 2015, almost six out of ten employees drove to work, whereas in 2025, the figure was 29%. Fewer people took the bus, too, and at 11%, it was the least common choice in the second chart.
+By contrast, cycling grew remarkably, rising from 7% to 24% and overtaking both the bus and the train. The proportion of employees who came on foot almost tripled to 14%. In 2025, these two groups together made up well over a third of the staff, compared with only 12% ten years earlier. Finally, train travel increased moderately, from 16% to 22%.
+@dict Your Majesty
+Ben: Are you a real [[queen]]? // Woman: Only on Saturdays.
+Ben: And what do you do on [[Mondays]]? // Woman: I answer the phone.
+Ben: In the [[castle]]? // Woman: No, in an office.
+Ben: Is that your real [[crown]]? // Woman: Yes. It’s very heavy.
+Ben: Can I ask you for [[something]]? // Woman: Of course, young man.
+Ben: Please close my [[school]]. // Woman: I’m afraid I can’t do that.
+Ben: But you’re the queen! // Woman: Only until five [[o’clock]].
+Ben: It’s ten to five. [[Hurry]] up! // Woman: Where’s my pen?

@@ -9,6 +9,15 @@ M = lambda *c: {'kind': 'multi', 'charts': list(c)}
 
 CHARTS = {
  # Unit 20
+ 'kelso': M(P('Where people in Kelso worked, 1990', ('factories', 42, '🏭'), ('farms', 21, '🚜'), ('shops', 17, '🛍️'), ('offices', 12, '🖥️'), ('hotels and cafés', 8, '☕')),
+            P('Where people in Kelso worked, 2025', ('factories', 15, '🏭'), ('farms', 6, '🚜'), ('shops', 18, '🛍️'), ('offices', 37, '🖥️'), ('hotels and cafés', 24, '☕'))),
+ 'why': M(P('Why people in Arden left their jobs, 2005', ('low pay', 38, '💶'), ('no promotion', 22, '🪜'), ('moved house', 18, '🏠'), ('long hours', 14, '⏰'), ('other reasons', 8, '❓')),
+          P('Why people in Arden left their jobs, 2025', ('low pay', 24, '💶'), ('no promotion', 16, '🪜'), ('moved house', 12, '🏠'), ('long hours', 31, '⏰'), ('other reasons', 17, '❓'))),
+ 'hours': M(G('Average working week in four jobs, 1995 and 2025 (hours)', ['Nurses', 'Chefs', 'Teachers', 'Drivers'], ('1995', [42, 58, 40, 52]), ('2025', [37, 49, 45, 41]), unit=''),
+            T('Average pay per hour in the same jobs (euros)', ['1995', '2025'], ['Nurses', 9, 19], ['Chefs', 7, 14], ['Teachers', 14, 24], ['Drivers', 10, 17])),
+ 'firms': T('Staff of four companies, 2010 and 2025', ['Staff 2010', 'Staff 2025', 'Women 2010', 'Women 2025'], ['Baxter Foods', '1,200', '800', '35%', '48%'], ['Nordline', '300', '900', '12%', '30%'], ['Green & Sons', '450', '460', '52%', '55%'], ['Velora', '80', '640', '60%', '41%']),
+ 'travel': M(P('How staff at Lorimer Ltd travelled to work, 2015', ('car', 58, '🚗'), ('train', 16, '🚆'), ('bus', 14, '🚌'), ('bike', 7, '🚲'), ('on foot', 5, '🚶')),
+             P('How staff at Lorimer Ltd travelled to work, 2025', ('car', 29, '🚗'), ('train', 22, '🚆'), ('bus', 11, '🚌'), ('bike', 24, '🚲'), ('on foot', 14, '🚶'))),
 }
 UNITS = {1: (19, 'Making money, spending money'), 6: (20, 'Work and business'), 11: ('19 + 20', 'Review'), 13: (21, 'Relationships'), 18: (22, 'Families and generations'), 23: ('21 + 22', 'Review'), 25: (23, 'Fashion and design'), 30: (24, 'Museums and big ideas'), 35: ('19 – 24', 'Final test')}
 LABEL = {19: 'Task 2 · Do the advantages outweigh the disadvantages?', 20: 'Task 1 · Two years, two charts', 21: 'Task 1 · A graph and a chart about age groups', 22: 'Task 2 · Two questions, one essay', 23: 'Task 2 · Both views at a higher band', 24: 'Task 1 · How it works and plans of a building'}

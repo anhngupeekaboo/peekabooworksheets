@@ -13,7 +13,7 @@ persuade | verb | to make someone do something by giving good reasons | thuyết
 convince | verb | to make someone believe that something is true | làm cho tin | He convinced the police that the cow was his. | Make people buy | 🧠 | convincing adj = đáng tin · convinced adj = tin chắc | convince somebody of the truth = làm ai tin vào sự thật · a convincing reason = lý do thuyết phục
 fortune | noun | a very large amount of money | gia tài | She made a fortune with invisible socks. | Make people buy | 💰 | fortunate adj = may mắn · unfortunately adv = thật không may | make a fortune = kiếm cả gia tài · cost a fortune = tốn cả đống tiền
 old retailer, impulse, owe, worthless
-@use catch on | to become popular | The new game caught on within a week. | trở nên phổ biến
+@use stock up on | to buy a lot of something so that you have enough for later | We stocked up on biscuits before the storm. | mua tích trữ
 Sorry, those shoes are ___ of stock. :: out|off|from|in :: Cụm cố định: <b>out of stock</b>: hết hàng.
 My uncle ___ a fortune with a very simple idea. :: made|did|won of|built :: Cụm hay dùng: <b>make a fortune</b>.
 She persuaded me ___ the blue one. :: to buy|buying|buy|that I buy :: <b>persuade somebody to do</b>.
@@ -167,7 +167,7 @@ Last Friday, I only wanted to buy milk. I should have taken a basket, but I took
 I pushed it straight ahead, but it turned into the chocolate [[aisle]]. “No,” I said. It didn’t move. In front of me, on the middle [[shelf]], there was a new kind of biscuit. A sign tried to [[persuade]] me that they were healthy. I’m not stupid. Nobody can [[convince]] me that a biscuit is healthy. I took four packets, on [[impulse]].
 The trolley went on, past the cheese and past a man who was looking for eggs. “They’re out of [[stock]],” I told him, because I had just seen the empty box. The [[retailer]] must have very clever people, I thought, because everything that I didn’t need was exactly where I was looking.
 When I finally arrived at the [[checkout]], I had biscuits, a garden chair, six candles and a book about whales. It cost a [[fortune]]. The woman behind the till smiled. “First time with number seven?” she asked. “That trolley is famous. We [[owe]] it our new roof.”
-At home, I noticed that I had forgotten the milk. I also noticed that the garden chair was missing a leg, so it was completely [[worthless]]. We don’t have a garden, by the way. But crazy new fashions like that will never [[catch on]] in my street.
+At home, I noticed that I had forgotten the milk. I also noticed that the garden chair was missing a leg, so it was completely [[worthless]]. At least I had [[stocked up on]] biscuits. The next storm can come.
 + set Part B | Choose or write
 The place in a supermarket where you pay is the [[checkout]]. :: quầy thanh toán.
 We have no more eggs. They’re out of ___. :: stock|shelf|aisle :: out of stock.
@@ -175,7 +175,7 @@ Something that costs a lot costs a [[fortune]]. :: cost a fortune.
 She ___ me to try the soup, and it was delicious. :: persuaded|convinced that|prevented :: persuade somebody to do.
 He couldn’t [[convince]] me that he was a doctor. (make me believe) :: convince somebody that.
 One shelf, two [[shelves]]. :: f thành ves.
-This new sport will never ___ on here. We have no snow! :: catch|take|put :: catch on: trở nên phổ biến.
+Before the holidays, we stock ___ on food. :: up|out|in :: stock up on: mua tích trữ.
 The noise stopped me ___ sleeping. :: from|to|of :: stop somebody from doing.
 She thanked me [[for]] carrying her bag. (of / for) :: thank somebody for.
 The space between two shelves is the ___. :: aisle|trolley|checkout :: lối đi giữa các kệ.

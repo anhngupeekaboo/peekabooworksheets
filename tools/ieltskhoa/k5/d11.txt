@@ -1,0 +1,321 @@
+# 11 | Review of Units 19 and 20 | plan | Complete 5–6.5 SB page 67 (Vocabulary and grammar review, Unit 6)
+nomatch 1
+mins 6 4 20 7 33 20
+path Do the advantages outweigh? · two years, two charts | A reading with old question types · Formula bank · repair weak sentences with the four criteria · from Part 2 to Part 3 | Mock test 10: Listening, Task 2 and Speaking in class
+book Complete 5–6.5 SB page 67 · Read your corrected essay (Day 5) and report (Day 10) again
+app Speaking app: Part 2 and Part 3, something you saved money for
+@flash words that get lost
+old wealthy, lend, savings, bill, retailer, receipt, aisle, valuable, earn, donate, employee, retire, interview, shift, demand, bonus
+@use stand for | to be the short form of something, or to represent it | “CEO” stands for “chief executive officer”. In our house, it stands for “cat”. | viết tắt của, tượng trưng cho
+What does “VAT” stand ___? :: for|by|to|out :: Phrasal verb <b>stand for</b>: viết tắt của.
+There’s a high ___ for nurses. :: demand|need of|asking|order :: <b>demand for</b>.
+She lives ___ her savings. :: on|by|from the|at :: <b>live on</b>.
+Could you ___ me a hand with this box? :: lend|borrow|owe|rent :: <b>lend a hand</b>: giúp một tay.
+He gave me some very ___ advice. :: valuable|value|valued at|valuably :: Trước danh từ advice cần tính từ.
+She took early ___ at fifty-five. :: retirement|retire|retired|retiring :: Sau early cần danh từ: đuôi <b>-ment</b>.
+The hospital thanked every ___. :: donor|donate|donation of|donated :: Người hiến tặng: <b>donor</b>.
+The number of ___ people fell again. :: unemployed|employee|unemployment|employer :: Trước danh từ people cần tính từ.
+Some of the [[wealthiest]] people wear old shoes. (WEALTHY) :: So sánh nhất: đổi y thành i, thêm <b>-est</b>.
+Money is a poor measure of a person’s [[value]]. (VALUABLE) :: Sau sở hữu cách cần danh từ.
+@read Reading | Reading – A box, a price and nobody there | Flow-chart completion, Pick from a list, Short answer · 11 questions | Eggs, three euros. Put your money in the box. Nobody is watching. Would you pay?
+qtitle Questions 1–4
+ptitle A box, a price and nobody there
+rub Complete the flow-chart. Choose ONE WORD ONLY from the passage for each answer.
+post Is there an honesty box near your home? How much would you put in if you only had a large note?
+pre An “honesty box” is a box for money where ___. :: nobody checks whether you pay|you keep honest letters|the police live :: Hộp tự giác trả tiền.
+pre In a flow-chart about an experiment, the steps are ___. :: in the order in which they happened|in the order of importance|not in order :: Theo trình tự thí nghiệm.
+pre “NO MORE THAN TWO WORDS” means you can write ___. :: one or two words|three words|exactly two words :: Một hoặc hai từ.
+---
+H The experiment in Newcastle
+N In a kitchen at the university, people paid for their [[drinks]] by putting money in a box :: Trả tiền trà, cà phê, tức là <b>drinks</b>.
+N ⬇ Above the price list, there was a picture. One week, it showed [[flowers]] :: Tuần này là <b>flowers</b>.
+N ⬇ The next week, it showed a pair of [[eyes]] :: Tuần sau là đôi <b>eyes</b>.
+N ⬇ Result: in those weeks, people paid almost [[three]] times as much :: Gần gấp <b>three</b> lần.
+H Questions 5–8
+P Which TWO facts are true about Paul Feldman’s business? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;It began as a present for his staff.
+N B. &nbsp;He watched his customers through a camera.
+N C. &nbsp;People in large offices paid less often.
+N D. &nbsp;The boxes were often stolen.
+N E. &nbsp;He lost a lot of money.
+P Answers: [[A]] and [[C]] :: Lúc đầu là <b>phần thưởng</b> cho nhân viên. ;; Văn phòng nhỏ <b>thật thà hơn</b> văn phòng lớn.
+P Which TWO things made people less honest? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;warm weather
+N B. &nbsp;stressful holidays
+N C. &nbsp;small offices
+N D. &nbsp;cold, wet weather
+N E. &nbsp;a new box
+P Answers: [[B]] and [[D]] :: Trước <b>Giáng sinh</b> người ta lo lắng nên trả ít hơn. ;; <b>Trời lạnh, mưa</b> làm người ta kém thật thà.
+H Questions 9–11
+P Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+P What did the farmer’s wife put next to the box to help honest customers? [[small change|change]] :: Một bát <b>small change</b> để khách tự lấy tiền thối.
+P What did somebody once leave instead of money? [[a cake|cake]] :: Có người để lại <b>a cake</b>.
+P According to the farmer, what does an honesty box really sell? [[trust]] :: Nó bán <b>trust</b>, lòng tin.
+---
+On a quiet road near my parents’ village, there is a small wooden table with an old umbrella above it. On the table, there are eggs, potatoes and sometimes honey, and next to them stands a metal box with a hole in the top. There is a price list, but there is no seller. You take what you need, and you put your money in the box. Or you don’t. Nobody will ever know.
+Would you pay? Most of us answer this question quickly. Science needed a little longer. {{1 At the university in Newcastle, in the north of England, the staff of one department could make themselves tea or coffee in a small kitchen. For these drinks, they were asked to put money in a box.}} A price list hung on the wall. In 2006, a group of researchers did something that nobody noticed. {{2 They put a picture at the top of the list. One week, it showed flowers.}} {{3 The next week, it showed a pair of eyes that looked straight at the reader.}} Then came flowers again, and so on, for ten weeks. {{4 In the weeks with the eyes, people paid almost three times as much}} as in the weeks with the flowers. They had not been threatened, and most of them could not even remember the picture.
+A much longer experiment was not planned as one. {{5 Paul Feldman, who worked for a research company in Washington, used to bring bagels for his staff whenever they had won a new contract.}} In the 1980s, he left his job and started to deliver bagels to other companies. Early in the morning, he put a basket and a box in each office. At noon, he collected the money and whatever was left. Because he was a man who loved numbers, he wrote everything down for years, and so he accidentally became an expert on honesty.
+On average, almost nine out of ten people paid. {{6 In small offices, where everybody knows everybody, they were a little more honest than in large ones.}} {{8 The weather mattered, too. On warm days, more money came in, whereas cold and rain made people forget.}} {{7 Holidays were strange: before a relaxed long weekend, people paid well, but in the week before Christmas, when they were worried about presents, relatives and bills, the figure went down.}} What Feldman almost never lost was the box itself. A person who takes a bagel without paying, it seems, does not see himself as a thief. A person who takes the box does.
+Back in the village, I asked the farmer who puts out the eggs. He has never counted anything. “Some people pay too little and some pay too much,” he said. “It comes out even.” {{9 His wife has put a bowl with small change next to the box, because honest people often only have large notes.}} {{10 Once, somebody left a cake with a short letter: “No money today. Hope you like chocolate.”}}
+“Why don’t you simply sell your eggs to the supermarket?” I wanted to know. He thought about it. “The supermarket pays for eggs,” he said. {{11 “But this isn’t really about eggs. What I sell here is trust.}} People drive ten kilometres for it. They could buy eggs anywhere.” I put my coins in the box, and I noticed that somebody had painted two small eyes on the lid.
+@bank All the Writing formulas of this course live here. Choose one, say your own sentence, then tap to check.
+You want to describe a change in an introduction. :: There has been a shift from … to …|In conclusion, …|A accounts for X% :: Unit 19: a shift from … to.
+You want to give your decision early. :: Although …, I believe that the benefits outweigh the drawbacks|There are two sides|For example, … :: Unit 19: quyết định ngay ở mở bài.
+Formula: This allows people [[to save]] time. (save) :: Unit 19: allow + người + to V.
+You want to open the lighter side fairly. :: It is true that … has some clear benefits|Nobody likes …|To sum up, … :: Unit 19: It is true that.
+You want to show the result of a point. :: …, which means that …|…, what means that …|…, that means … :: Unit 19: , which means that.
+You want to show that many people are affected. :: This affects not only …, but also …|In 1990, …|As for … :: Unit 19: not only … but also.
+Formula: These benefits are outweighed [[by]] the problems. :: Unit 19: be outweighed by.
+You want to describe the biggest change between two years. :: The most noticeable change was the decline of …|It is true that …|I believe that … :: Unit 20: thay đổi rõ nhất.
+You want to add the result of a rise. :: …, making it the largest group|…, make it the largest group|…, made largest :: Unit 20: , making it.
+Formula: Offices came first, [[followed]] by hotels. (follow) :: Unit 20: followed by.
+You want to say what happened before 2025 was reached. :: By 2025, offices had overtaken factories|In 2025, offices overtake|Offices will overtake :: Unit 20: By + had + V3.
+You want to change to the second picture. :: As for pay, …|Admittedly, …|For instance, … :: Unit 20: As for.
+@page tick | Writing Task 1 + 2 | Writing – From band 6 to band 6.5 | The four criteria again · longer sentences without mistakes | Band 6: the examiner understands you. Band 6.5: the examiner enjoys it. Let’s polish!
++ text
+<h3>What changes between 6 and 6.5?</h3><ul class="cues"><li><b>Task:</b> every idea has a result and an example, not only some of them.</li><li><b>Order:</b> the links are quiet: this, these, which, such.</li><li><b>Words:</b> you use exact pairs: a heavy workload, a sharp fall.</li><li><b>Grammar:</b> many sentences have no mistake at all, and some are complex.</li></ul>
++ drill
+* Task: finish every idea | point → so what? → who, for example? | Weak: “Shops close. This is bad.” Strong: “Shops close, **which means that** older people **lose the only place where** they meet others.” | An idea without a result is a car without wheels
+“Many people buy on impulse.” Which result is best? :: As a result, they own things that they never use.|Impulse is a noun.|People are people. :: Kết quả hợp lý.
+“Parking is expensive, which means that customers [[drive|go]] to the shopping centre.” (d… by car) :: Kết quả cụ thể.
+Which example is concrete? :: My uncle’s shop lost a third of its customers in one year.|Some shops have problems.|For example, shops. :: Có người, có số.
+In a report, a point needs a ___. :: number|joke|reason :: Task 1: số liệu.
+“Working at home is quiet. ___?” Which question helps you go on? :: So what|Who are you|Why not :: So what?
+The essay asks “Do the advantages outweigh …?”, and the conclusion says “Both exist.” What is missing? The [[decision]]. (DECIDE) :: Thiếu quyết định.
+Which one develops the idea? :: Repairs are cheap, which allows poorer families to save.|Repairs are cheap. Repairs are not expensive.|Repairs! :: Không lặp ý.
+Two well-developed points are better than ___ weak ones. :: five|two|zero :: Chất hơn lượng.
+An overview needs the main [[trends|trend]], not all the details. :: Xu hướng chính.
+~Every idea needs a result and an example. :: Ý, kết quả, ví dụ.
+* Order: quiet links | this habit · such problems · these jobs · doing so | “People throw things away. **This habit** creates rubbish.” | Take a noun from the last sentence and put “this” or “such” before it
+“Many shops have closed. ___ change is hard to stop.” :: This|These|Those :: this + số ít.
+“Some people buy ten coats a year. [[Such]] behaviour is wasteful.” (like this: s…) :: such + danh từ.
+“Companies can lay people off. ___ so saves money, but it hurts.” :: Doing|Making|Being :: Doing so.
+“Prices rose. This ___ surprised everybody.” :: increase|increasing|increased :: this + danh từ.
+Which text sounds like band 6.5? :: Loans are easy to get. This makes it tempting to spend.|Loans are easy to get. Moreover, furthermore, it is tempting.|Loans. Easy. Tempting. :: Nối nhẹ nhàng.
+“Offices and hotels grew. [[Both]] sectors needed more staff.” (the two: b…) :: Both + số nhiều.
+“Teachers worked longer. The ___ was true of the other three jobs.” :: opposite|other|contrast :: The opposite was true.
+Too many linking words make a text ___. :: heavy|clear|short :: Nặng nề.
+“These jobs” must refer to jobs that you have ___ mentioned. :: already|never|yet :: đã nhắc tới.
+~Such problems cannot be solved overnight. :: such + danh từ số nhiều.
+* Words: exact pairs | a heavy workload · a sharp fall · take out a loan · in great demand | Weak: “He has much work.” Strong: “He has **a heavy workload**.” | Learn two words together, never one alone
+a ___ workload :: heavy|big|strong :: <b>a heavy workload</b>.
+to ___ out a loan :: take|make|get up :: <b>take out a loan</b>.
+It’s good [[value]] for money. :: good value for money.
+to be ___ great demand :: in|on|at :: <b>in great demand</b>.
+to hand in your [[resignation]] (RESIGN) :: hand in your resignation.
+Which pair is wrong? :: do a contract|sign a contract|negotiate a contract :: sign, negotiate a contract.
+to ___ a living :: earn|win|gain up :: <b>earn a living</b>.
+a chance of [[promotion]] (PROMOTE) :: a chance of promotion.
+to ___ to a budget :: stick|hold|glue :: <b>stick to a budget</b>.
+~She took out a loan to open a shop. :: take out a loan.
+* MIX
+“People which work at night are tired.” Correct: people [[who|that]] work :: Chỉ người.
+Find the mistake: “Working at night, my coffee is my best friend.” :: Working at night, my coffee|best|friend :: Cà phê không đi làm: Working at night, I …
+Which sentence is complex and correct? :: Having lost his job, he opened a café, which is now famous.|He lost job, he open café, famous.|Having lost his job, a café was opened. :: Phân từ và mệnh đề quan hệ đúng.
+The number of shops [[has]] fallen. (have) :: The number … has.
+“58% of the staff ___ by car in 2015.” :: came|comes|has come :: Mốc quá khứ.
+Which one is better in an essay? :: Many children cannot afford books.|Many kids can’t afford stuff.|Lots of kids are broke. :: Văn viết trang trọng.
+“Despite he was rich, he saved.” Correct: [[Although]] he was rich :: Although + mệnh đề.
+“In conclusion, I think that both sides are good.” The question asked which side is heavier. ___ :: This doesn’t answer the question.|Perfect.|It’s too long. :: Chưa trả lời đề.
+Find the mistake: “The figure rose from 7% until 24%.” :: until|rose|figure :: from … to.
+Which check takes the last two minutes? :: verbs, articles, plural -s|a new paragraph|a nicer pen :: Soát lỗi quen thuộc.
+~Having checked the verbs, she counted the words. :: Having + V3.
+~This habit costs families a lot of money. :: this + danh từ.
++ write Step 3 | Repair a band 5.5 paragraph | 90
+<p>Rewrite this paragraph so that it is stronger. Keep the ideas, but finish them, connect them quietly and use exact words.</p><p><i>“Shopping in small shops is good. Firstly, the people are nice. Moreover, you can ask. Furthermore, the things are good and you don’t throw them. For example I bought shoes. But small shops are expensive, it is a problem for many people which have not much money.”</i></p>
+STEP Two finished ideas | **One clear advantage of** … **is that** … **, which means that** … | 50
+STEP The other side | **Admittedly,** … · **Such** … | 40
+CHECK No “good”, no “things”, no “nice” | which means that | this / such + noun | People who, not people which
+MODEL
+One clear advantage of small shops is that the owners know their products, which means that customers get honest advice. When I needed winter boots last year, for instance, the shopkeeper refused to sell me the most expensive pair and showed me one that has kept my feet dry ever since. Such service also reduces waste, because people rarely throw away what they have chosen carefully.
+Admittedly, prices in small shops tend to be higher, and this difference is a serious problem for families who live on a tight budget. However, a pair of boots that lasts for ten years is cheaper than five pairs that do not.
+@page speak | Speaking | Speaking – From Part 2 to Part 3 | One card, and then three bigger questions | Part 2 is about you. Part 3 is about people. Change from “I” to “they”!
++ cue Describe something you saved money for
+P what it was :: I’d like to talk about| the drums that I bought when I was fifteen. // It wasn’t a thing, actually,| but a journey.
+P how long you saved for it :: It took me| almost a year and a half. // I put aside| five euros every single week.
+P how you saved the money :: I walked dogs,| washed cars and stopped buying sweets. // Every coin| went into an old boot under my bed.
+L explain how you felt when you finally had it
+A When the day finally came,| I couldn’t sleep.
+I I counted the money three times| in front of the seller. // It meant more to me| than any present that I’ve ever got.
+M I was so proud| that I carried everything home on foot. // Having waited so long for it,| I took great care of it.
+E My sister, who got a guitar for her birthday,| lost interest after two weeks. // The neighbours, on the other hand,| weren’t quite so happy.
+S **I’d like to talk about** the drums that I bought when I was fifteen. My parents weren’t against them, but they said, “If you want them, you pay for them,” and I’m sure they thought that was the end of it.
+**It took me** almost a year and a half. I walked dogs, washed cars and stopped buying sweets, which was the hardest part. **Every coin** went into an old boot under my bed.
+**When the day finally came,** I couldn’t sleep. **I counted the money three times** in front of the seller, who was extremely patient. **I was so proud that** I carried everything home on foot, in four journeys.
+**Having waited so long for them,** I took great care of them. My sister, who got a guitar for her birthday, lost interest after two weeks, but I still play today. The neighbours, on the other hand, weren’t quite so happy. One of them offered me money if I sold them.
++ dee Part 3: from “I” to “people”
+Q Do young people today find it hard to save money?
+D Yes, I’d say so,| and it’s not entirely their fault. // It depends| on how you look at it.
+Ex One reason is that| rents have gone up much faster than salaries. // Another is that| you can now buy something in two seconds, without even standing up.
+Eg My grandparents, for instance,| bought a house with one income, which would be impossible for me. // A friend of mine| has an app that puts aside a few cents every time she buys a coffee.
+S **Yes, I’d say so,** and it’s not entirely their fault. **One reason is that** rents have gone up much faster than salaries. **My grandparents, for instance,** bought a house with one income, which would be impossible for me. **Another reason is that** you can now buy something in two seconds, without even standing up. **Such small temptations** cost more than people think.
+Q Should people work after the age of seventy if they want to?
+D Absolutely,| as long as it’s their own choice. // In principle, yes,| although it depends on the job.
+Ex Many older people| have skills that no computer can replace. // Unless somebody is ill,| age alone isn’t a good reason to stop.
+Eg Our baker is seventy-six,| and he says that he’d be bored to death at home. // I wouldn’t want to climb onto a roof at that age,| but a teacher or a watchmaker can go on for years.
+S **Absolutely, as long as it’s their own choice. Many older people** have skills that no computer can replace. **Our baker is seventy-six,** and he says that he’d be bored to death at home. **Of course, it depends on the job.** I wouldn’t want to climb onto a roof at that age, but a teacher or a watchmaker can go on for years. **What worries me** is that some people have to work because they can’t live on their savings.
+@hw
+@page spell | Vocabulary + Grammar | Review – The baker’s last roll | 12 key words · grammar of Units 19 and 20 | Fifty-one years, four in the morning, and a very small secret in the till.
++ cloze Part A | Complete the text
+When old Mr Pohl decided to [[retire]], the whole street was sad. For fifty-one years, he had begun his [[shift]] at two in the morning. His rolls were in such [[demand]] that there was a queue even in the rain.
+He had never been [[wealthy]]. He [[earned]] enough to live on, no more. When a student couldn’t pay, he used to say, “I’ll [[lend]] you a roll,” and he never wrote anything down. Every evening, he [[donated]] what was left to the children’s home. “That’s my [[savings]] account,” he joked.
+On his last day, a journalist came for an [[interview]]. “What was the most [[valuable]] thing you learned in fifty-one years?” she asked. He opened the drawer of his till and took out a pile of small papers. Each of them was a [[receipt]] of a special kind. “One roll, 1987. I’m a doctor now. Thank you.” “Two rolls and a coffee, 1999. I’ve never forgotten it.” They had come by post, year after year, and there was money in every envelope.
+“That was my yearly [[bonus]],” said Mr Pohl. Then he took off his white hat and gave the last roll to the journalist. She tried to pay. He looked at the clock. “Sorry,” he said. “We’re closed.”
++ set Part B | Old words and grammar, new sentences
+My aunt, ___ lives in a caravan, is a millionaire. :: who|that|which :: Có dấu phẩy: who.
+The man [[whose]] trolley hit my car was very sorry. (his trolley) :: whose + danh từ.
+He never saves, [[which]] worries his mother. :: which thay cho cả câu.
+___ I need is a longer weekend. :: What|That|Which :: What = the thing that.
+[[Having]] finished her shift, she fell asleep on the bus. (have) :: Having + V3.
+The bread ___ here is delivered by bicycle. :: baked|baking|bakes :: = which is baked.
+The guard prevented him [[from]] leaving. :: prevent somebody from doing.
+She persuaded the bank ___ her the money. :: to lend|lending|lend :: persuade somebody to do.
+We whispered so [[that]] nobody could hear us. :: so that + could.
+You won’t get your money back ___ you have the receipt. :: unless|if|as long as :: unless: trừ khi.
+~Such small expenses add up over the year. :: such + số nhiều.
+~Not knowing the price, I didn’t dare to ask. :: Not + V-ing.
+@partc
+She comes from one of the [[wealthiest]] families in the country. (WEALTH) :: Sau one of the cần so sánh nhất.
+Blood [[donors]] get a free sandwich. (DONATE) :: Người hiến máu, số nhiều: đuôi <b>-ors</b>.
+The [[interviewer]] forgot my name three times. (INTERVIEW) :: Người phỏng vấn: đuôi <b>-er</b>.
+He left his [[valuables]] in the hotel safe. (VALUE) :: Đồ quý giá, danh từ số nhiều.
+What will you do in your [[retirement]]? (RETIRE) :: Sau your cần danh từ: đuôi <b>-ment</b>.
+Do you prefer the early ___ or the late one? :: shift|turn|workload|time table :: <b>the early shift</b>: ca sáng.
+Always ask ___ a receipt. :: for|after|on|to :: <b>ask for a receipt</b>.
+The supermarket is the largest ___ in the country. :: retailer|receipt|aisle|bonus :: Nhà bán lẻ.
+Can you ___ me ten euros until Friday? :: lend|borrow|owe|save :: <b>lend somebody money</b>.
+Who will pay the electricity ___? :: bill|receipt|loan|fee of :: <b>pay the bill</b>.
+@page write | Writing | Writing – The whole report: hours and pay | Task 1: a bar chart and a table · 150 words | You’ve already written the middle of this report. Now give it a head and make it shine!
++ set Step 1 | Plan the report | 📊 Look at both charts and plan. | chart=hours
+How many jobs are compared? [[4|four]] :: Bốn nghề.
+What must the introduction mention? :: both pictures|only the bar chart|the highest number :: Cả hai hình.
+Which overview is best? :: Overall, working weeks became shorter in most jobs, while pay rose in all of them.|Overall, 42, 58, 40 and 52.|Overall, teachers are great. :: Hai hình, hai ý.
+Teachers’ hours [[rose|increased|grew]] from 40 to 45. (went up) :: Ngoại lệ duy nhất.
+Which sentence joins both pictures? :: Despite having the longest week, chefs were paid the least.|Chefs worked 49 hours.|Pay is important. :: Kết hợp.
+Nurses’ pay more than ___. :: doubled|tripled|halved :: 9 lên 19.
+Drivers worked eleven hours [[less]] in 2025 than in 1995. (less / fewer than) :: eleven hours less.
+Which bridge is correct? :: As for pay, …|As of pay, …|As pay for, … :: As for.
+Do you write that teachers deserve more money? :: No.|Yes.|Only in the overview. :: Không ý kiến.
+The gap between the best and the worst pay grew from 7 to [[10|ten]] euros. (24 − 14) :: Tính khoảng cách.
+~Teachers were the only group who worked longer. :: the only group who.
+~Pay per hour roughly doubled in every job. :: roughly doubled.
++ write Step 2 | Write the full report | 150 | chart=hours
+<p>The bar chart below shows the average working week in four jobs in 1995 and 2025. The table shows the average pay per hour in the same jobs.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+STEP Introduction and overview | **The bar chart compares** … **, while the table** … · **Overall,** … | 60
+STEP Hours | **In both years,** … · **By contrast,** … | 45
+STEP Pay | **As for pay,** … · **Despite** … | 45
+CHECK Both pictures in the introduction and in the overview | A participle clause | One bridge | At least 150 words
+MODEL
+The bar chart compares the average number of hours that nurses, chefs, teachers and drivers worked per week in 1995 and 2025, while the table gives their average pay per hour in the same two years.
+Overall, most people spent less time at work at the end of the period, with teachers as the only exception. Pay, on the other hand, rose considerably in all four jobs.
+In both years, chefs had the longest week, although it became nine hours shorter and stood at 49 hours in 2025. Drivers saw the biggest change, falling from 52 to 41 hours. By contrast, the figure for teachers rose from 40 to 45 hours, making theirs the second longest week in 2025.
+As for pay, nurses did particularly well, since their figure more than doubled, from 9 to 19 euros. Teachers remained in first place, at 24 euros an hour. Despite working longer than everybody else, chefs earned only 14 euros, which was still the lowest figure in the table.
+@dict Two small eyes
+Man: Look, fresh [[eggs]]! // Woman: And there’s nobody here.
+Man: Three [[euros]]. Have you got any [[coins]]? // Woman: No, only a fifty.
+Man: Then let’s just take them. // Woman: Without [[paying]]?
+Man: Nobody can [[see]] us. // Woman: What about those eyes?
+Man: They’re only [[painted]]. // Woman: They’re looking at you.
+Man: They are, aren’t they? // Woman: There’s a bowl of small [[change]].
+Man: Let’s count. Forty-six, forty-seven. // Woman: Now we’ve got two kilos of coins.
+Man: And six eggs. // Woman: And a clean [[heart]].
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | This is the Reading part of Mock test 10. Do the three passages one after the other: 60 minutes, no dictionary.
+qtitle Questions 1–6
+ptitle Put in a coin
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post Did you finish Passage 1 in 20 minutes? Which question took too long?
+pre Passage 1 is usually ___. :: the easiest of the three|the hardest|the longest in the world :: Thường dễ nhất.
+---
+T The oldest known coin machine sold food. :: FALSE :: Máy của Heron bán <b>nước thánh</b>. {1}
+T Heron’s machine gave everybody the same amount. :: TRUE :: Nắp mở cho tới khi đồng xu trượt xuống, nên <b>ai cũng được một lượng</b>. {2}
+T The first modern machines in London were often damaged by users. :: TRUE :: Người ta nhét <b>giấy, vỏ cam</b> và đá vào. {3}
+T Thomas Adams earned more from machines than from shops. :: NOT GIVEN :: Bài không so sánh hai nguồn thu. {4}
+T In the Automat, customers were served by friendly waiters. :: FALSE :: Khách <b>không thấy ai phục vụ</b>, chỉ có tủ kính. {5}
+T Japan has more machines than any other country. :: NOT GIVEN :: Bài chỉ nói Nhật có <b>hàng triệu</b> máy, không so với mọi nước. {6}
+H Questions 7–13
+P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+H How a machine knows a real coin
+N early machines: only checked the [[weight]] :: Chỉ kiểm tra <b>weight</b>.
+N later: also its size and the kind of [[metal]], with the help of a magnet :: Dùng nam châm kiểm tra loại <b>metal</b>.
+H Why shops liked the machines
+N no [[wages]] to pay, and they work at night :: Không phải trả <b>wages</b>.
+H The Automat
+N opened in New York in 1912; food stood behind small [[windows]] :: Món ăn sau những ô <b>windows</b>.
+N the coffee came out of a silver [[dolphin]] :: Cà phê chảy ra từ miệng con <b>dolphin</b> bạc.
+H Japan
+N machines are safe because there is little [[crime]] :: Ít <b>crime</b>.
+N after an earthquake, some give away drinks for [[free]] :: Phát nước <b>free</b>.
+---
+You are standing on a cold platform at midnight. Everything is closed, except for a tall, friendly box with a light inside. You put in a coin, something falls down with a loud noise, and for a moment, life is good. The box may look modern, but the idea is almost two thousand years old.
+In the first century, an engineer called Heron lived in Alexandria, in Egypt. He wrote books full of clever machines, and one of them stood in front of a temple. {{1 Visitors who wanted to wash their hands with holy water had to put a coin into a hole at the top.}} The coin fell onto a small metal plate, and its weight pushed the plate down and opened a tap. {{2 As the plate went down, the coin slowly slid off, and as soon as it had fallen, the tap closed again. So nobody could take more than the next person.}} The priests, it is said, had noticed that people had been taking far more water than they had paid for.
+Then the idea slept for many centuries. It woke up in London in 1883, when Percival Everitt put up machines at railway stations. They sold postcards, and later paper and envelopes, so that a traveller could write home while waiting for a train. {{3 The public was delighted, and it immediately began to play. People pushed in pieces of paper, orange peel and stones, just to see what would happen, and the machines were constantly being repaired.}}
+There was also a more serious problem. How does a box know that a coin is a coin? {{7 The first machines only checked the weight}}, and many a clever boy found out that a flat stone of the right size could buy him a bar of chocolate. {{8 Engineers soon added small gates which measured how wide the coin was, and a magnet, which told them what kind of metal it was made of.}} The boys had to look for a new hobby.
+In America, the breakthrough came with something very small. In 1888, Thomas Adams placed machines on the platforms of the railway in New York and filled them with chewing gum. It was the perfect product: light, cheap and never bad. {{9 For the owners of shops and stations, the advantages were obvious. A machine needed no wages, no lunch break and no sleep}}, and it was never rude to a customer.
+Could you run a whole restaurant like that? Two Americans, Joseph Horn and Frank Hardart, believed that you could, and {{10 in 1912, their first “Automat” in New York opened its doors. One wall of the elegant room consisted of hundreds of little glass windows, and behind each of them stood a plate:}} a piece of pie, a sandwich, a bowl of beans. {{5 You put in your coin, turned a knob, opened the window and took out your meal. You never saw the people in the kitchen, who filled the empty space behind the wall within seconds.}} {{11 The coffee, which was famous all over the city, came out of the mouth of a silver dolphin.}} Poor writers, rich ladies and tired secretaries sat at the same tables, and nobody asked them to hurry. For half a century, it was one of the most democratic places in the city. The last one closed in 1991. Fast food had been faster.
+{{6 No visitor to Japan can miss the machines: there are millions of them}}, on every corner, in temples and even on the top of Mount Fuji. They sell hot soup in winter and iced coffee in summer, umbrellas, flowers, fresh eggs and, in at least one place, toy beetles. Why there? {{12 Land is expensive, people work late, and, above all, there is very little crime, so that a box full of money can stand alone in a dark street for years}} without being touched. The machines have learned to do more than sell. {{13 Many of them are connected to a network, and after an earthquake, they can be switched so that they give away their drinks for free.}}
+Perhaps that is the nicest end to the story. It began with a machine that made sure that nobody could take more than he had paid for. Two thousand years later, its great-great-grandchildren are able to do the opposite, at the moment when it matters most.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Multiple choice · 13 questions · 20 minutes | Passage 2: why do we give money to a person who has already been paid?
+qtitle Questions 1–5
+ptitle Something extra on the table
+rub The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Do people leave tips in your country? How much would you leave for perfect service?
+pre A “tip” is ___. :: extra money for good service|a kind of tax|the price of the food :: Tiền boa.
+---
+N i. &nbsp;A famous explanation that is wrong
+N ii. &nbsp;Small tricks that pay
+N iii. &nbsp;When the law tried to stop it
+N iv. &nbsp;The best restaurants in the world
+N v. &nbsp;From private houses to coffee houses
+N vi. &nbsp;Who loses in this system?
+N vii. &nbsp;How to become a waiter
+M Paragraph B :: v :: Từ tiền cho người hầu ở <b>nhà riêng</b> tới các quán cà phê.
+M Paragraph C :: i :: Câu chuyện về ba chữ viết tắt <b>không đúng</b>.
+M Paragraph D :: iii :: Sáu bang từng ra <b>luật cấm</b>.
+M Paragraph E :: ii :: Vẽ mặt cười, thêm một viên kẹo: <b>mẹo nhỏ</b>.
+M Paragraph F :: vi :: Người rửa bát không được gì, thu nhập <b>bấp bênh</b>.
+H Questions 6–10
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+N In the 1700s, some guests refused invitations because of the high [[cost]]. :: Vì <b>cost</b> tiền cho người hầu quá cao. {6}
+N The three-letter story cannot be true, because the word is [[older]] than the coffee houses. :: Từ tip <b>older</b>, lâu đời hơn. {7}
+N After the war, rich Americans learned about the custom in [[Europe]]. :: Học thói quen này ở <b>Europe</b>. {8}
+N In one study, a smiling face on the bill helped the [[waitress]], but not her colleague. :: Chỉ giúp <b>waitress</b>. {9}
+N Guests hardly ever think about the person who does the [[dishes]]. :: Người rửa <b>dishes</b> trong bếp. {10}
+H Questions 11–13
+C What did the opponents of tipping in America believe? | It made food too expensive. | It didn’t fit with the idea that all people are equal. | It was only for women. | It came from the wrong country. :: B :: Họ cho rằng nó <b>trái với tinh thần bình đẳng</b>. {11}
+C Why did the mints work best when the waiter came back? | The guests were hungry. | They were better mints. | It seemed to be a personal present. | The guests had more time. :: C :: Khách cảm thấy đó là <b>món quà riêng</b> cho mình. {12}
+C What have some restaurants done recently? | They have asked for larger tips. | They have closed their kitchens. | They pay higher wages and accept no tips. | They let guests decide the prices. :: C :: Lương cao hơn và <b>không nhận tiền boa</b>. {13}
+---
+[A] You give the hairdresser something, but not the dentist. You leave a few coins for the waiter who brought your soup, but not for the pilot who brought you safely across the ocean. Nobody has ever explained the rules to you, and yet you feel uncomfortable when you break them. Tipping is one of the strangest things that we do with our money: we pay more than we have to, after we have already received what we wanted, and often to somebody whom we will never see again.
+[B] The habit seems to have started in the great private houses of England. In the seventeenth and eighteenth centuries, guests who had spent a night there were expected to give something to the servants. When a visitor left, the whole staff stood in a row at the door, from the butler to the boy who had cleaned the boots, and each of them held out a hand. {{6 It became so expensive that some gentlemen no longer accepted invitations, because they could not afford the cost of a free dinner.}} {{1 From there, the custom moved to the coffee houses and inns of London, where people were served by strangers.}}
+[C] A nice story is told about those coffee houses. On the tables, it is said, there stood small boxes with the words “To Insure Promptness”, which means “so that things go quickly”, and the first letters gave us the word “tip”. You will find this story in many books. {{7 Unfortunately, the word in this sense is older than the boxes, if they ever existed}}, and it was used by thieves, for whom “to tip” simply meant “to give” or “to pass on”. People who study language are suspicious of all such tales. {{2 They sound too good, and they almost always appear a hundred years later.}}
+[D] In America, tipping was rare until the 1860s. {{8 After the Civil War, wealthy families began to travel to Europe, and they brought the custom home like a new hat.}} Many of their neighbours were furious. {{11 They argued that a free citizen should not hold out his hand to another one: whoever gives a tip puts himself above the person who takes it, and wasn’t America supposed to be a country of equals?}} {{3 Between 1909 and 1915, six states passed laws against it.}} In theory, you could be punished for leaving ten cents beside your plate. In practice, nobody cared, and by 1926, all of these laws had gone.
+[E] Today, researchers who study tips have discovered something surprising: {{4 the quality of the service makes only a small difference. Other things matter more.}} {{9 In one experiment, a waitress who drew a smiling face on the bill received clearly more money. When her male colleague did the same, it didn’t help him at all.}} In another study, guests got a small mint with the bill, and the tips rose a little. With two mints each, they rose by about 14 per cent. {{12 But when the waiter put down one mint, walked away, turned round and came back with a second one “for you nice people”, they went up by 23 per cent. It was the same amount of sugar. The guests, however, felt that they had been given something that was meant only for them.}}
+[F] It is easy to laugh about this, but there is a serious side. Where waiters live mainly on tips, their salary depends on the weather, on the mood of strangers and, as studies have shown, sometimes on their age or the colour of their skin. {{5 A rainy Tuesday can mean that the rent isn’t paid.}} {{10 And who thinks of the people in the kitchen? The person who washed the dishes has worked just as hard as the one who carried them, but nobody leaves a coin for him.}} In Japan, a tip can even cause confusion, and a waiter may run after you to give back your money. {{13 Some restaurants in New York have tried a different way as well. They raised their prices and their wages and put a small card on every table: “Please don’t leave a tip.” Several of them have given up again, because the guests saw only the higher prices.}} Old habits, it seems, are hard to pay off.
+@read 20 | Reading 3 | Test – Reading Passage 3 | Matching information, Yes / No / Not Given, Summary completion · 14 questions · 20 minutes | The last passage: twenty-seven dollars that changed how the world thinks about poor people. But did it change poverty? Read carefully!
+qtitle Questions 1–5
+ptitle Twenty-seven dollars
+rub The passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.
+post If you could lend 27 dollars to somebody, who would it be, and what for?
+pre “Interest” on a loan is ___. :: the extra money that you pay for borrowing|a hobby|a kind of bank :: Tiền lãi.
+---
+M a reason why a normal bank refused to help :: C :: Người nghèo <b>không có gì để bảo đảm</b>. {1}
+M a comparison of what one woman earned with what her work was worth :: B :: Cô làm ghế đẹp mà mỗi ngày <b>chỉ lãi hai xu</b>. {2}
+M a description of what happened every week in the villages :: D :: Họp <b>mỗi tuần</b> dưới gốc cây. {3}
+M the results of studies from several countries :: F :: Sáu nghiên cứu ở <b>sáu nước</b>. {4}
+M examples of people who suffered because of their loans :: E :: Có người vay chỗ này <b>trả chỗ kia</b>. {5}
+H Questions 6–9 · YES, NO or NOT GIVEN
+Y Yunus was right to think that poor people can be trusted with money. :: YES :: Tác giả: hầu hết đã <b>trả lại</b>, điều đó đã được chứng minh. {6}
+Y Economics lessons at university are a waste of time. :: NOT GIVEN :: Tác giả không nêu ý kiến về việc này. {7}
+Y Everybody who receives a small loan will become an entrepreneur. :: NO :: Phần lớn người ta <b>không muốn làm chủ</b>. {8}
+Y Small loans are useless because they have not ended poverty. :: NO :: Tác giả thấy chúng vẫn <b>có ích</b>, như một công cụ. {9}
+H Questions 10–14
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P Yunus first lent his own money to [[42|forty-two]] people in a village. Later, borrowers had to form groups of [[five]]. Nearly all of them were [[women]], because they spent more on their children. Studies found that small loans gave families more [[freedom]], but did not make them rich. In the end, a loan is only a [[tool]]. :: Danh sách <b>42</b> người. ;; Nhóm <b>five</b> người. ;; Hầu hết là <b>women</b>. ;; Có thêm <b>freedom</b> để chọn. ;; Khoản vay chỉ là một <b>tool</b>. {10}
+---
+[A] In 1974, a terrible famine killed hundreds of thousands of people in Bangladesh. At the university of Chittagong, a young professor was teaching his students elegant theories about money. His name was Muhammad Yunus, and he began to feel ashamed. “Why did people who worked twelve hours a day not have enough to eat?” he asked himself. None of his books gave him an answer. So he left the campus and walked to the nearest village, which was called Jobra.
+[B] There, he met a woman who was sitting in front of her hut and making bamboo stools. {{2 They were beautiful, and he asked how much she made with them. The answer was two cents a day.}} She had no money for the bamboo, she explained, so a trader lent it to her, and in return, she had to sell him all the stools at a price that he decided. She was not poor because she was lazy or stupid. She was poor because she lacked a sum that was smaller than the price of a cup of coffee. Yunus sent a student through the village to find out how many others were in the same situation. {{10 There were 42 of them, and all together, they needed 27 dollars.}}
+[C] He took the money out of his own pocket. But one professor cannot lend money to a whole country, so he went to a bank. The manager laughed. {{1 A bank, he explained, needs security: a house, some land or at least a gold watch that it can take if the loan is not paid back. These people had nothing.}} Yunus argued with him for months. In the end, he signed the papers himself, which meant that he would have to pay if the villagers didn’t. {{6 They did. Almost every one of them paid back almost every cent, and this has been shown again and again since then. He had been right, and the books had been wrong.}}
+[D] Out of this experiment grew the Grameen Bank, which means “village bank”. It worked differently from all the others. {{11 If you wanted a loan, you had to find four neighbours and form a group of five.}} Nobody signed a contract, but everybody knew everybody. {{3 Once a week, a young man from the bank came by bicycle, sat down under a tree with the villagers, and collected tiny sums.}} {{12 More than nine out of ten borrowers were women. When a mother earned something, Yunus had noticed, it went into food, school and a better roof, whereas a father was more likely to spend it on himself.}} By 2006, when he and his bank were given the Nobel Peace Prize, millions of people had borrowed money in this way, and the idea had spread to dozens of countries.
+[E] Then the mood changed. Where there was success, there was also profit, and companies appeared that were more interested in the second than in the first. Some asked for extremely high interest. {{5 There were reports of families who had taken out a second loan to pay back the first, and a third to pay back the second.}} In one region of India, the situation became so bad in 2010 that the government stopped the business almost overnight. Newspapers that had called small loans a miracle now called them a trap.
+[F] What is the truth? {{4 Between 2003 and 2012, researchers in six countries, from Bosnia to Mexico, compared villages where such loans were offered with villages where they weren’t.}} The results were disappointing for both sides. The families with loans had not become much richer. {{8 Most people, after all, don’t dream of running a company. They would prefer a job with a regular salary, just like you and me.}} But they had not been ruined, either. {{13 What they had gained was a little more freedom: they could decide for themselves when to buy a cow, repair a roof or wait for a better price.}}
+[G] {{9 It would be wrong, in my view, to call the idea a failure because it has not done what nothing else has done before. A hammer isn’t useless because it can’t build a house on its own.}} {{14 A small loan is a tool, and what a person can do with a tool depends on many other things: on roads, schools, doctors and honest officials.}} Perhaps the greatest change took place somewhere else, in the heads of those who had never been poor. Before Jobra, almost everybody believed that poor people could not be trusted with money. Today, no serious person would say so. For 27 dollars, that isn’t bad.
