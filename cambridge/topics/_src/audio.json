@@ -24728,8 +24728,8 @@
 "rate": "-20%"
 },
 {
-"id": "w-the-bee-can-find-a-flower",
-"text": "The bee can find a flower.",
+"id": "w-the-bee-can-sit-on-the-flower",
+"text": "The bee can sit on the flower.",
 "rate": "-20%"
 },
 {
@@ -24860,6 +24860,11 @@
 {
 "id": "w-the-dog-can-catch-a-ball",
 "text": "The dog can catch a ball.",
+"rate": "-20%"
+},
+{
+"id": "w-the-bee-can-find-a-flower",
+"text": "The bee can find a flower.",
 "rate": "-20%"
 },
 {
@@ -35816,6 +35821,11 @@
 "rate": "-20%"
 },
 {
+"id": "w-throw-it-to-me-and-ill-catch-it",
+"text": "Throw it to me, and I'll catch it!",
+"rate": "-20%"
+},
+{
 "id": "w-wheres-the-frog-its-under-the-chair",
 "text": "Where's the frog? It's under the chair.",
 "rate": "-20%"
@@ -40020,8 +40030,8 @@
 "rate": "-20%"
 },
 {
-"id": "w-you-can-wash-your-hair-with-this",
-"text": "You can wash your hair with this.",
+"id": "w-sit-in-here-and-wash-your-hair",
+"text": "Sit in here and wash your hair.",
 "rate": "-20%"
 },
 {
@@ -44094,6 +44104,11 @@
 {
 "id": "w-the-lion-is-sleeping-now",
 "text": "The lion is sleeping now.",
+"rate": "-20%"
+},
+{
+"id": "w-a-snake-moves-without-any-legs",
+"text": "A snake moves without any legs.",
 "rate": "-20%"
 },
 {
