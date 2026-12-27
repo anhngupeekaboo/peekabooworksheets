@@ -85,3 +85,11 @@ body.tp-bai,html:has(body.tp-bai){background:#a5dc9a}
 @media(max-height:620px){.tpd-to{margin:14px 0 10px;width:min(150px,28vh)}}
 @media screen and (max-height:480px){.tpd{margin-top:-48px}.tpd-x{top:58px}.tpd-mo .tpd{margin:0}.tpd-mo .tpd-x{top:12px}.tpd-to,.tpd-bien::after{display:none}.tpd-bien{margin-bottom:16px;padding:8px 20px;transform:none}.tpd-bien h1{font-size:26px}.tpd-s{min-height:0}.tp-bai .tpd-s .ins{margin-bottom:12px;padding:8px 14px}.tpd-go{min-height:56px}}
 @media(prefers-reduced-motion:reduce){.tpd-boo{transition:none}.tpd-boo.nhay,.tpd-to,.tpd-go.doi{animation:none}}
+/* TOPICS: chữ Nunito và nút loa Boo đeo tai nghe, chỉ ở trang làm bài (.tp-bai) */
+@font-face{font-family:Nunito;src:url(Nunito-vietnamese.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:Nunito;src:url(Nunito-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Nunito;src:url(Nunito-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+body.tp-bai,.tp-bai button,.tp-bai .tp-doc{font-family:Nunito,"Trebuchet MS",system-ui,sans-serif}
+body.tp-bai,.tp-bai .btn,.tp-bai .tp-doc b{font-weight:800}
+.tp-bai .spk,.tp-bai .spk.vi-spk{padding:0;font-size:0!important;border:3px solid #8FD07F;box-shadow:0 3px 0 #8FD07F;background:#EAF8E4 url(loa-boo.webp) center bottom/104% auto no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tp-bai .tpd-go{background:#3FA535;box-shadow:0 7px 0 #2B7C23}
