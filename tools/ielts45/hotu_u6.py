@@ -139,7 +139,7 @@ PARTC = {
   ('This is the most [[challenging]] course at the college. (CHALLENGE)', 'Sau the most và trước danh từ course cần tính từ: <b>challenging</b>.'),
   ('The work is hard, but helping children is very [[rewarding]]. (REWARD)', 'Sau very cần tính từ: <b>rewarding</b>, đáng làm.'),
   ('You can [[achieve]] anything if you work hard. (ACHIEVEMENT)', 'Sau can cần động từ nguyên mẫu: <b>achieve</b>.'),
-  ('Her marks are above the class [[average]]. (AVERAGE)', 'Sau the class cần danh từ. Average vừa là tính từ vừa là danh từ.'),
+  ('The teacher [[rewarded]] the class with a film on Friday. (REWARD)', 'Câu thiếu động từ, việc đã qua: <b>rewarded</b>.'),
   ('My morning ___ is simple: I get up, run and have breakfast.', 'routine|route|rule|round', '<b>a morning routine</b>: nếp sinh hoạt buổi sáng.'),
   ('The children got a small ___ for cleaning the classroom.', 'reward|record|result|receipt', '<b>a small reward</b>: phần thưởng nhỏ.'),
   ('Every new teacher has to ___ the challenge of a noisy class.', 'face|look|head|eye', '<b>face a challenge</b>: đối mặt thử thách.'),

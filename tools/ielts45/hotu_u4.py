@@ -104,7 +104,7 @@ USE = {
        ('My hands are ___ because I was eating honey.', 'sticky|stick|sticker|sticks', 'Sau are cần tính từ: stick thêm <b>-y</b>, dính.'),
        ('There has been a big ___ in the quality of the glue.', 'improvement|improve|improved|improving', 'Sau a big cần danh từ: improve thêm <b>-ment</b>.'),
        ('After many years of hard work, she became a [[successful]] inventor. (SUCCESS)', 'Trước danh từ inventor cần tính từ: success thêm <b>-ful</b>.'),
-       ('In 1980, two friends [[set]] up a company in a small office. (SET)', 'Phrasal verb <b>set up</b>: thành lập. Quá khứ của set vẫn là set.'),
+       ('She is [[setting]] up a small company to sell her invention. (SET)', 'Phrasal verb <b>set up</b>: thành lập. Sau is dùng V-ing: gấp đôi t rồi thêm -ing.'),
       ]},
  23: {'pv': ('go up', 'to become higher', 'Prices went up sharply last year.', 'tăng lên'), 'mins': (8, 6),
       'qs': [

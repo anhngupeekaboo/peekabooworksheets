@@ -69,7 +69,7 @@ USE = {
        ('It was a cold and ___ day by the sea.', 'windy|wind|winds|winded', 'Sau cold and cần thêm một tính từ: wind thêm <b>-y</b>.'),
        ('Scientists are doing ___ on how birds find their way.', 'research|researcher|researched|researches', '<b>do research</b>: làm nghiên cứu. Research không đếm được nên không thêm s.'),
        ('The team listened to a [[recording]] of the birds’ songs. (RECORD)', 'Sau a cần danh từ: record thêm <b>-ing</b>, bản ghi âm.'),
-       ('Yesterday, we [[set]] off at six in the morning to watch the birds. (SET)', 'Phrasal verb <b>set off</b>: lên đường. Quá khứ của set vẫn là set.'),
+       ('The birds are [[setting]] off for the south this week. (SET)', 'Phrasal verb <b>set off</b>: lên đường. Sau are dùng V-ing: gấp đôi t rồi thêm -ing.'),
       ]},
  27: {'pv': ('work out', 'to find the answer to a problem', 'The octopus worked out how to open the jar.', 'tìm ra cách, giải được'), 'mins': (8, 5),
       'qs': [
@@ -82,7 +82,7 @@ USE = {
        ('The cat watched the fish with great ___.', 'curiosity|curious|curiously|curiosities', 'Sau with great cần danh từ: <b>curiosity</b>.'),
        ('There is a ___ camera above the door.', 'hidden|hide|hid|hiding', 'Trước danh từ camera cần tính từ: <b>hidden</b>, được giấu kín.'),
        ('She is very [[creative]]. She makes toys from old boxes. (CREATE)', 'Sau very cần tính từ: create thêm <b>-ive</b>.'),
-       ('It took the octopus only two minutes to [[work]] out how to open the box. (WORK)', 'Phrasal verb <b>work out</b>: tìm ra cách. Sau to dùng động từ nguyên mẫu.'),
+       ('The octopus [[worked]] out how to open the box in only two minutes. (WORK)', 'Phrasal verb <b>work out</b>: tìm ra cách. Việc đã qua nên thêm -ed.'),
       ]},
  28: {'pv': ('run away', 'to leave a place quickly because you are afraid', 'Most animals run away when they see a lion.', 'bỏ chạy'), 'mins': (5, 5),
       'qs': [
@@ -128,7 +128,7 @@ PARTC = {
   ('The crow solved the problem very [[intelligently]]. (INTELLIGENT)', 'Bổ nghĩa cho động từ solved cần trạng từ: thêm <b>-ly</b>.'),
   ('The medicine is [[tasteless]], so children take it easily. (TASTE)', 'Thuốc không có vị: taste thêm <b>-less</b>.'),
   ('The monkey looked [[curiously]] at the camera. (CURIOUS)', 'Bổ nghĩa cho động từ looked cần trạng từ: <b>curiously</b>.'),
-  ('The prisoners planned their [[escape]] for months. (ESCAPE)', 'Sau their cần danh từ. Escape vừa là động từ vừa là danh từ.'),
+  ('The key was [[hidden]] under a flower pot. (HIDE)', 'Câu bị động: was + V3. Hide, hid, <b>hidden</b>.'),
   ('Who [[created]] this beautiful garden? (CREATURE)', 'Câu thiếu động từ, việc đã qua: <b>created</b>.'),
   ('The crab is hiding ___ a rock.', 'under|above|onto|along', '<b>hide under a rock</b>: nấp dưới tảng đá.'),
   ('An octopus can change the colour of its ___ in less than a second.', 'skin|brain|taste|bone', '<b>change the colour of its skin</b>: đổi màu da.'),
@@ -137,7 +137,7 @@ PARTC = {
   ('The driver had a ___ escape when a tree fell just behind his car.', 'narrow|thin|small|short', 'Cụm cố định: <b>a narrow escape</b>, thoát trong gang tấc.'),
  ],
  28: [
-  ('The dog gave the boy a small [[bite]] on the hand. (BITE)', 'Sau a small cần danh từ. Bite vừa là động từ vừa là danh từ.'),
+  ('I was [[bitten]] by a dog when I was six. (BITE)', 'Câu bị động: was + V3. Bite, bit, <b>bitten</b>.'),
   ('The [[attacker]] ran off before the police arrived. (ATTACK)', 'Chỉ người: attack thêm <b>-er</b>.'),
   ('It was very [[brave]] of you to speak in front of 500 people. (BRAVERY)', 'Sau very cần tính từ: <b>brave</b>.'),
   ('The hotel is in a quiet [[location]] near the river. (LOCAL)', 'Sau a quiet cần danh từ: <b>location</b>, vị trí.'),
