@@ -1,0 +1,64 @@
+{
+ "flyers-b/1-2": {
+  "clothes": ["clothes", "things you wear on your body, like shirts and trousers", "quần áo"],
+  "recycle": ["recycle", "to use old things again to make new things", "tái chế"],
+  "noisy": ["noisy", "making a lot of sound; not quiet", "ồn ào"],
+  "outside": ["outside", "not in a building; the opposite of inside", "bên ngoài"],
+  "handbags": ["handbags", "small bags that women carry for their money, keys and phone", "túi xách"],
+  "designer": ["designer", "a person whose job is to plan how clothes look", "nhà thiết kế"],
+  "amazing": ["amazing", "very, very good and surprising", "tuyệt vời"],
+  "prize": ["prize", "something you get when you win", "giải thưởng"],
+  "contest": ["contest", "an event where people try to be the best and win", "cuộc thi"],
+  "rain": ["rain", "water that falls from the clouds", "mưa"],
+  "drive": ["drive", "to make a car, bus or lorry move", "lái xe"],
+  "change": ["change", "to take one thing away and put a different one in its place", "thay, đổi"],
+  "cheap": ["cheap", "not costing much money", "rẻ"],
+  "look bad": ["look bad", "to not be nice to see", "trông xấu"]
+ },
+ "flyers-b/7-8": {
+  "chili": ["chilli", "a small, hot-tasting pepper used to add flavour to food", "ớt"],
+  "chilli": null,
+  "popular": ["popular", "liked by a lot of people", "phổ biến, được ưa chuộng"],
+  "different kinds of": ["different kinds of", "many types of something, not all the same", "nhiều loại khác nhau"],
+  "served with": ["served with", "given to you on a plate together with another food", "được ăn kèm với"],
+  "better than": ["better than", "of a higher quality than another thing", "tốt hơn"],
+  "fresh": ["fresh", "just made or just picked; not old", "tươi"],
+  "prepare": ["prepare", "to get food ready before you cook or eat it", "chuẩn bị"],
+  "worry about": ["worry about", "to feel afraid that something bad will happen", "lo lắng về"],
+  "waiter": ["waiter", "a man who brings food to your table in a restaurant", "người phục vụ"],
+  "sports events": ["sports events", "football matches, races and other games that people go to watch", "sự kiện thể thao"],
+  "try": ["try", "to eat or do something for the first time to see if you like it", "thử"]
+ },
+ "flyers-a/22-23": {
+  "café — quán cà phê": ["café", "a place where you can buy drinks and small meals", "quán cà phê"],
+  "TV company — công ty truyền hình": ["TV company", "a business that makes programmes for you to watch at home", "công ty truyền hình"],
+  "clean — lau dọn, làm sạch": ["clean", "to take the dirt off something", "lau dọn, làm sạch"],
+  "wash the floor — lau/rửa sàn nhà": ["wash the floor", "to use water to take dirt off the part of a room you walk on", "lau sàn nhà"],
+  "friendly — thân thiện": ["friendly", "kind and nice to other people", "thân thiện"],
+  "business — hoạt động kinh doanh": ["business", "the work of buying and selling things to make money", "hoạt động kinh doanh"],
+  "finish — kết thúc": ["finish", "to come to the end of something; to stop doing it", "kết thúc"],
+  "letter — thư từ": ["letter", "a message on paper that you send in an envelope", "lá thư"],
+  "answer the phone — nghe/trả lời điện thoại": ["answer the phone", "to pick it up and speak when someone calls you", "nghe điện thoại"],
+  "information — thông tin": ["information", "facts about someone or something", "thông tin"],
+  "busy — bận rộn": ["busy", "having a lot of things to do", "bận rộn"]
+ },
+ "flyers-a/25-26": {
+  "paint pictures": ["paint pictures", "to make art with a brush and different colours", "vẽ tranh bằng màu"],
+  "play the drums": ["play the drums", "to make music by hitting round instruments with sticks", "chơi trống"],
+  "read magazines": ["read magazines", "to look at thin books with stories and photos that come out every week or month", "đọc tạp chí"],
+  "write a diary": ["write a diary", "to put down on paper what you did and thought each day", "viết nhật ký"],
+  "write music": ["write music", "to make a new song or tune", "sáng tác nhạc"],
+  "play music": ["play music", "to make songs with instruments like the piano or guitar", "chơi nhạc"],
+  "artist – nghệ sĩ": ["artist", "a person who paints or draws as a job", "nghệ sĩ, họa sĩ"],
+  "dancer – vũ công": ["dancer", "a person who moves to music on a stage", "vũ công"],
+  "coast – bờ biển": ["coast", "the land next to the sea", "bờ biển"],
+  "wave – sóng biển": ["wave", "a line of water that moves across the top of the sea", "sóng biển"],
+  "draw – vẽ": null,
+  "neighbour – hàng xóm": ["neighbour", "a person who lives next to you or near you", "hàng xóm"]
+ },
+ "movers-c/4-5": {
+  "favourite adjective/noun": ["favourite", "liked more than any other", "yêu thích"],
+  "play tennis verb phrase": ["play tennis", "to hit a ball over a net with a racket", "chơi quần vợt"],
+  "cold weather noun phrase": ["cold weather", "days when you need a coat, a hat and gloves outside", "thời tiết lạnh"]
+ }
+}
