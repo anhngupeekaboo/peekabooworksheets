@@ -280,8 +280,8 @@
         if (C.passage) body.append(el('div', { class: 'tp-doc' }, ...C.passage.map(x => el('p', {}, x))));
         body.append(el('div', { class: 'nav', style: 'margin:0 0 12px' }, qb, q.text ? el('span', { style: 'color:var(--navy);white-space:pre-line;' + (q.text.length > 90 ? 'font-size:clamp(17px,2.4vw,21px);text-align:left;max-width:860px;line-height:1.45' : 'font-size:clamp(22px,3.6vw,32px)') }, q.text) : null));
         if (q.img) body.append(el('img', { class: 'big', src: I(q.img), style: 'height:min(30vh,240px);margin-bottom:12px' }));
-        const longOpt = q.options.some(o => !o.img && (o.text || '').length > (C.topic && innerWidth < 640 ? 7 : 18));
-        const g = el('div', { class: 'grid', style: `--c:${longOpt ? 1 : q.options.length === 4 && q.options.some(o => (o.text || '').length > 9) ? 2 : q.options.length}` });
+        const longOpt = q.options.some(o => !o.img && (o.text || '').length > (C.topic && innerWidth < 640 ? 7 : 18)), loa = q.options.some(o => !o.img && o.audio);
+        const g = el('div', { class: 'grid' + (loa ? ' mot' : ''), style: `--c:${longOpt ? 1 : q.options.length === 4 && q.options.some(o => (o.text || '').length > 9) ? 2 : q.options.length}` });
         q.options.forEach((o, k) => {
           const t = el('div', { class: 'tile' + (pick[i] === k ? ' sel' : ''), role: 'button', style: o.img ? '' : 'aspect-ratio:auto;min-height:' + (longOpt ? '58px' : '110px') }, o.img ? el('img', { src: I(o.img), alt: '' }) : el('div', { class: 'word', style: longOpt ? 'font-size:clamp(17px,2.6vw,24px);padding:6px 10px' : 'font-size:clamp(24px,4vw,40px)' }, o.text));
           if (o.audio) t.append(el('span', { class: 'tsp' }, spk(o.audio, true)));

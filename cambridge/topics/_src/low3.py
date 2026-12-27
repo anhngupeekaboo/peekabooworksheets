@@ -47,7 +47,7 @@ THEM = {
  'lets-go-outside': M('What can you do? Match.','Nghe câu nói, rồi nối nơi chơi hoặc hoạt động với đồ vật phù hợp.',
    ('It is windy. I can fly it.','🌬️','f:kite'),('I can climb it.','🧗','🌳'),('I can kick it.','🦶','⚽'),('I can ride it.','🚴','🚲'),('I can read under the tree.','👓','📖'),('It is hot. I can eat it.','🥵','🍦'),per=3),
  'my-home-team': HEAR('Listen. Tap the people in order.','Nghe tả từng người, rồi chạm hình theo đúng thứ tự.',
-   [('My baby brother is small.','👶'),('My grandpa has got a moustache.','👴'),('My mum has got curly hair.','👩‍🦱')],[('My dad has got a beard.','🧔'),('My sister has got blonde hair.','👱‍♀️'),('My aunt has got red hair, too.','👩‍🦰')],[('My grandma has got glasses.','👵'),('My uncle has got no hair.','👨‍🦲'),('My brother has got brown hair.','👦')]),
+   [('My baby brother is small.','👶'),('My grandpa has got big ears.','👴'),('My mum has got curly hair.','👩‍🦱')],[('My dad has got a beard.','🧔'),('My sister has got blonde hair.','👱‍♀️'),('My aunt has got red hair, too.','👩‍🦰')],[('My grandma has got grey hair.','👵'),('My uncle has got no hair.','👨‍🦲'),('My brother has got brown hair.','👦')]),
 },
 '2': {
  'what-to-wear': TXT('Read and choose the word.','Nhìn hình, đọc câu, rồi chọn từ còn thiếu.',
