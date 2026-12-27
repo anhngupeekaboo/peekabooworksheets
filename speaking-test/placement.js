@@ -79,7 +79,7 @@
         if (d.dataset.v) return; d.dataset.v = 1;
         if (r.sdt) d.append(el('p', { class: 'ptm2' }, ['SĐT phụ huynh: ' + r.sdt]));
         var n = [btn(r.sp ? 'Sửa điểm Speaking' : 'Chấm Speaking', function () { st.khung(r.lv, r.de, r); })];
-        if (!r.nop && r.giao) n.push(btn('Chép lại link bài viết', function (b) { copy(ptLink(r.lv, r.de, st.key, 0, r.id), b); }));
+        if (!r.nop && r.giao) n.push(btn('Chép lại link bài test', function (b) { copy(ptLink(r.lv, r.de, st.key, 0, r.id), b); }));
         else if (!r.nop) n.push(btn('Giao Listening & Writing', function () { st.giao(r.lv, r.de || 1, r); }));
         if (diem == null) { d.append(el('div', { class: 'plr' }, n)); return; }
         d.append(PKKQT.view(r, { nut: n, onLop: function (l, ms) { ms.textContent = 'Đang lưu…'; goi(o, { type: 'pt_lop', id: r.id, lop: l }).then(function (j) { if (j.ok) r.lop = l; var m = d.querySelector('.kt-ms'); if (m) m.textContent = j.ok ? 'Đã lưu' : j.error; }).catch(function () { var m = d.querySelector('.kt-ms'); if (m) m.textContent = 'Chưa lưu được, thử lại nhé.'; }); } }));
@@ -182,7 +182,7 @@
       [].forEach.call(tab.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === chon)); });
       var x = LV.filter(function (y) { return y[0] === chon; })[0];
       than.replaceChildren(el('div', { class: o && o.gv ? '' : 'dk-doi' }, [
-        o4(['Placement Test viết', 'Nộp xong tự chấm'], el('div', { class: 'dk-ds' }, [1, 2, 3].map(function (d) { return mot(to(x, 'Placement Test', 'Đề ' + d, ['Listening', 'Reading', 'Writing']), nutViet(st, chon, d)); }))),
+        o4(['Placement Test Reading and Writing', 'Có cả Listening, nộp xong tự chấm'], el('div', { class: 'dk-ds' }, [1, 2, 3].map(function (d) { return mot(to(x, 'Placement Test', 'Đề ' + d, ['Listening', 'Reading', 'Writing']), nutViet(st, chon, d)); }))),
         o && o.gv ? null : o4(['Mock test', 'Làm trên web'], el('div', { class: 'dk-ds' }, [mot(to(x, 'Mock test', '12 đề', ['Listening', 'Reading', 'Writing'], 'chong'), nutMock(chon))]))].filter(Boolean)),
         o4(['Placement Test Speaking', 'Chấm trên web hoặc in ra giấy'], el('div', { class: 'dk-ds' }, soNoi(chon).map(function (d) { return mot(to(x, 'Speaking', d ? 'Đề ' + d : '', [], 'tranh', d ? 't' + d + '-story' : ANH[chon]), nutNoi(st, chon, d)); }).concat([mot(to(x, 'Phiếu chấm', '', ['Good', 'OK', 'Not yet'], 'bang'), [phieu(chon)])]))));
     }

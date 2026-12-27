@@ -39,7 +39,7 @@
   if (!l) {
     app.innerHTML = '<p class="ptn">Chọn cấp độ con đang học. Chưa chắc thì chọn cấp độ thấp hơn trước.</p><div class="ptc5">' + Object.keys(PKPT.L).map(function (k, i) {
       var x = PKPT.L[k]; return '<section class="card" style="--c:' + ['#2563B8', '#C2410C', '#6B4FBF', '#1B7F4F', '#B3203A'][i] + '"><h2>' + x[0] + '</h2><p>' + x[1] + '</p><a class="b1" href="?l=' + k + '&d=' + (1 + Math.floor(Math.random() * 3)) + '&tu=1">Listening, Reading, Writing</a><a href="../speaking-test/' + k + '/">Speaking</a></section>';
-    }).join('') + '</div><p class="ptn">Bài viết: con tự làm, nộp xong có điểm ngay và gửi về Peekaboo. Speaking: thầy cô hoặc ba mẹ ngồi cùng để hỏi và chấm.</p>';
+    }).join('') + '</div><p class="ptn">Listening, Reading and Writing: con tự làm, nộp xong có điểm ngay và gửi về Peekaboo. Speaking: thầy cô hoặc ba mẹ ngồi cùng để hỏi và chấm.</p>';
     return;
   }
   if (!t) { app.innerHTML = '<section class="card">Không tìm thấy đề. Hỏi lại cô nhé.</section>'; return; }
