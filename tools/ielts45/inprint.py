@@ -96,7 +96,7 @@ def block(b, K):
         hd = ['Question'] + (['Direct answer', 'Explanation', 'Example'] if k == 'dee' else ['A · Answer', 'I · Describe IT', 'M · Talk about ME', 'E · Extend'])
         return H(t) + ''.join(B(grid(hd, [[f'<b>{j}. {e(r[0])}</b>'] + [ideas(c) for c in r[1:len(hd)]]], 'ai' + (' nh' if j > 1 else '')), 'w ti') for j, r in enumerate(b['items'], 1))
     if k == 'cue':
-        h = B(f'<div class="cu"><b>{e(b["title"])}</b><br>You should say:<ul>' + ''.join(f'<li>{e(p)}</li>' for p, _ in b['points']) + f'</ul>and explain {e(b["last"])}.</div>', 'w')
+        h = B(f'<div class="cu">' + (f'{e(b["name"])}<br>' if b.get('name') else '') + f'<b>{e(b["title"])}</b><br>You should say:<ul>' + ''.join(f'<li>{e(p)}</li>' for p, _ in b['points']) + f'</ul>and explain {e(b["last"])}.</div>', 'w')
         h += B(grid(['You should say', 'Ideas'], [[e(p), ideas(v)] for p, v in b['points']], 'p2'), 'w')
         return h + B(f'<b>{e(b["last"][0].upper() + b["last"][1:])}</b>' + grid(['A · Answer', 'I · Describe IT', 'M · Talk about ME', 'E · Extend'], [[ideas(v) for v in b['aime']]], 'ai a4'), 'w') + B('<b>My notes</b>' + rule(3), 'w')
     if k == 'pron': return H('Pronunciation: ' + t) + note(b['tip']) + B(' &nbsp;·&nbsp; '.join(bold(s[0] if isinstance(s, tuple) else s) for s in b['rows']), 'w') + note(b['try'])

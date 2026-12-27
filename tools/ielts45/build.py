@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
-import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu, haicach, dangcu, onviet, bando
+import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu, haicach, dangcu, onviet, bando, chude
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,6 +30,7 @@ onviet.add(DAYS)   # ba bài viết về nhà nhắc lại dạng cũ (Day 40, 4
 dangcu.add(DAYS)   # Unit 7–12: thêm 2–3 câu dạng cũ vào bài đọc trên lớp
 haicach.add(DAYS)   # từ Day 49: bước «Say it two other ways» ở bài Writing về nhà
 hotu.add(DAYS)   # họ từ và collocation: 10 câu ở bài về nhà, trang Use of English ở buổi ôn cuối Unit
+chude.add(DAYS)   # Đợt 4: chủ đề Speaking còn thiếu (work or study, giáo dục, quần áo, lễ hội) và 19 từ ít gặp trong câu luyện Speaking
 bank.add(DAYS)   # đánh số công thức Writing tới Unit 12 và chèn trang Formula bank vào các buổi ôn
 bando.mins(DAYS)   # sau khi chèn Formula bank: phút mới của Day 58 và 59
 for d in DAYS:   # link bài nghe luyện thêm: tính lại số trang sau khi các bước trên chèn thêm trang vào bài về nhà
@@ -199,7 +200,7 @@ def block(b, i, ctx):
         r = ''.join(f'<tr><th><span class="qn">{j}</span>{e(p)}</th><td class="A" colspan="4">{ideas(v)}</td></tr>' for j, (p, v) in enumerate(b['points'], 1))
         r += f'<tr><th><span class="qn">{n+1}</span>{e(b["last"][0].upper() + b["last"][1:])}</th>' + ''.join(f'<td class="{k}">{ideas(v)}</td>' for k, v in zip('AIME', b['aime'])) + '</tr>'
         ps = ''.join(f'<p>{sample(s)}</p>' for s in b['sample'].split('\n'))
-        return card('Part 2', 'Cue card', f'<div class="cue"><h3>{e(b["title"])}</h3>You should say:<ul>{li}</ul><p>and explain {e(b["last"])}.</p></div>' + rub('🎤 Give a direct answer to each point. Then use A, I, M, E to explain why.') +
+        return card('Part 2', b.get('name', 'Cue card'), f'<div class="cue"><h3>{e(b["title"])}</h3>You should say:<ul>{li}</ul><p>and explain {e(b["last"])}.</p></div>' + rub('🎤 Give a direct answer to each point. Then use A, I, M, E to explain why.') +
                     f'<div class="tw4" tabindex="0" role="region" aria-label="Speaking table"><table class="t4 k4"><thead><tr><th class="q0">Cue card</th>{head}</tr></thead><tbody>{r}<tr class="mod" hidden><td colspan="5"><b>Sample answer:</b>{ps}</td></tr></tbody></table></div>'
                     f'<div class="abar"><button class="btn ghost" type="button" data-show>👀 Sample answer</button><button class="btn" type="button" data-play="{f}">🔊 Listen</button></div>', ' wide'), ''
     if k == 'pron':      # phát âm 5 phút: bấm nghe rồi nhắc lại; phần in đậm là phần nhấn, ‿ là nối âm, / là chỗ nghỉ
@@ -369,8 +370,10 @@ def hub(d, part, items, subs):
     if home:
         on += row('', '🎤', d['app'].replace('Speaking app: ', 'Speaking: '), 'Record and submit in the Speaking app')
         bk = ''.join(row('', '✏️', t, 'Write in the book and bring it to the next lesson') for t in d['book'].split(' · '))
-        ex = ''.join(row(u, '🎧' if k == 'L' else '📖', t, 'Listening' if k == 'L' else 'Reading', '', '', ' target="_blank" rel="noopener"' if u.startswith('http') else '') for k, t, u in d['extra'])
-        rows = f'<div class="d3"><section class="s1"><h2>💻 Online worksheets</h2>\n{on}</section>\n<section class="s2"><h2>📗 Workbook</h2>\n{bk}</section>\n<section class="s3"><h2>🎧 Extra practice</h2>\n<p>{f"Do these {'two' if len(d['extra']) == 2 else 'three'} lessons on different days."}</p>{ex}</section></div>\n'
+        ch = any(k == 'C' for k, t, u in d['extra']); KIND3 = {'L': ('🎧', 'Listening'), 'R': ('📖', 'Reading · Band 5.5–6.5' if ch else 'Reading'), 'C': ('🏆', 'Challenge reading · Band 6.5+ · optional')}   # từ Day 47: bài đọc bắt buộc và bài Challenge tự chọn
+        ex = ''.join(row(u, KIND3[k][0], t, KIND3[k][1], '', '', (' target="_blank" rel="noopener"' if u.startswith('http') else '') + (' data-opt' if k == 'C' else '')) for k, t, u in d['extra'])
+        must = len(d['extra']) - ch; how = f"Do these {'two' if must == 2 else 'three'} lessons on different days." if not ch else ('Do the listening and the reading on different days.' if must == 2 else 'Do the listening.') + ' The Challenge reading is optional: try it if you are aiming for Band 6.5 or higher.'
+        rows = f'<div class="d3"><section class="s1"><h2>💻 Online worksheets</h2>\n{on}</section>\n<section class="s2"><h2>📗 Workbook</h2>\n{bk}</section>\n<section class="s3"><h2>🎧 Extra practice</h2>\n<p>{how}</p>{ex}</section></div>\n'
     else:
         a, b, c = d['path']
         rows = f'<div class="aim"><p><b>Remember</b>{e(a)}</p><p class="t"><b>Today</b>{e(b)}</p></div>\n<section class="s1 one"><h2>💻 In-class worksheets <small>{sum(d["mins"])} minutes</small></h2>\n{on}</section>\n'
