@@ -195,7 +195,7 @@ def block(b, i, ctx):
                  '<button type="button" class="all" data-all aria-pressed="false">👀 Show all the examples</button></div>')
         return card('Step 1', title, rub('👆 Choose a formula and say your own sentence with it. Then tap the formula to see the example.') + f'<div class="fbk" id="{i}">{chips}{us}</div>', ' wide'), f'I45.fbank("{i}");\n'
     if k == 'gram':      # ngữ pháp 5 phút: bảng nhắc lại công thức rồi 10 câu hỏi nhanh
-        r = ''.join(f'<div class="fbr gr"><b>{j}</b><span class="h">{e(a)}</span><span class="f">{e(f)}</span><span class="e">{bold(x)}</span></div>' for j, (a, f, x) in enumerate(b['rows'], 1))
+        r = ''.join(f'<div class="fbr gr"><b>{j}</b><span class="h">{e(a)}</span><span class="f">{bold(f)}</span><span class="e">{bold(x)}</span></div>' for j, (a, f, x) in enumerate(b['rows'], 1))
         return card('Grammar', title, rub('🔁 ' + e(b['tip'])) + f'<div class="fbl gl">{r}</div><div class="qs" id="{i}"></div><div id="{i}f"></div>'), f'I45.set("{i}",{J(qset(b["qs"]))});\n'
     if k == 'timer':
         if b.get('mins'): bt, m = f'<button class="btn" type="button" data-s="{b["mins"]*60}">▶ Start {b["mins"]} minutes</button>', b['mins']

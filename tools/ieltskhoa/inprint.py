@@ -106,7 +106,7 @@ def block(b, K):
         return H(t) + note('Cover the examples. Say your own sentence with each formula, then check.') + ''.join(
             H(f'Unit {u} · {lab}') + B(grid(['No.', 'Formula', 'Example'], [[f'<b>{n}</b>', f'<b>{e(a)}</b><br>{e(f)}', bold(x)] for n, a, f, x in fs], 'fbt'), 'w') for u, lab, fs in b['units'])
     if k == 'gram':
-        key = []; h = H(t + ' · 5 minutes') + note(b['tip']) + B(grid(['', 'Form', 'Example'], [[f'<b>{e(a)}</b>', e(f), bold(x)] for a, f, x in b['rows']]), 'w') + qs(b['qs'], key); K.append((t, key)); return h
+        key = []; h = H(t + ' · 5 minutes') + note(b['tip']) + B(grid(['', 'Form', 'Example'], [[f'<b>{e(a)}</b>', bold(f), bold(x)] for a, f, x in b['rows']]), 'w') + qs(b['qs'], key); K.append((t, key)); return h
     if k == 'upgrade':
         K.append(('Better sentences', [(i, strip(x)) for i, (_, x) in enumerate(b['rows'], 1)])); return H('Say it better') + ''.join(B(f'<b class="n">{i}</b> {e(a)}<div class="rl"></div>', 'q') for i, (a, _) in enumerate(b['rows'], 1))
     return ''

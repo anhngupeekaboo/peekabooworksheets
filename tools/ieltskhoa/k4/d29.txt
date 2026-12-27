@@ -1,0 +1,168 @@
+# 29 | Unit 17 Challenge: The world in our hands | trophy | Complete 5–6.5 SB pages 54–56 (Writing Task 1) · check WB Unit 5
+nomatch 1
+mins 5 5 15 45 20
+path Everything from Day 25 to Day 28 | Formula challenge · a full report about a process in 20 minutes, then a better second version · better words, higher band | Unit 18: Green choices · causes and solutions
+book Correct WB Unit 5, pages 30–35 · Complete 5–6.5 SB pages 54–56 (Writing, exercises 1–7) · Copy your three best passive sentences of today
+app Speaking app: Part 2, a natural place (tell it again with better words)
+@flash key words of Unit 17
+old environment, natural resources, threaten, renewable, sustainable, get rid of, unspoilt, breathtaking, generate, absorb, harsh, obstacle, landscape, transform, construction, surface
+@use take off | to leave the ground (a plane), or to remove clothes | The plane takes off at noon. | cất cánh; cởi ra
+We watched the planes ___ off and land. :: take|get|go|fly :: Phrasal verb <b>take off</b>: cất cánh.
+We should get rid ___ the plastic cups. :: of|from|out|with :: <b>get rid of</b>.
+The old mill was transformed ___ a restaurant. :: into|to be|at|for :: <b>transform into</b>.
+The waves washed ___ our sandcastle. :: away|up on|over by|off of :: <b>wash away</b>: cuốn trôi.
+Some animals can ___ water through their skin. :: absorb|absorption|absorbing|absorbed :: Sau can cần động từ nguyên mẫu.
+Wind is a ___ source of energy. :: renewable|renew|renewed|renewing :: Trước danh từ source cần tính từ: đuôi <b>-able</b>.
+The storm is a serious ___ to the boats. :: threat|threaten|threatened|threatening :: Sau tính từ serious cần danh từ.
+The island depends on ___. :: tourism|tourist|touring|tour of :: Sau on cần danh từ chỉ ngành du lịch.
+The company constructs roads. It works in [[construction]]. (CONSTRUCT) :: Sau in cần danh từ: đuôi <b>-ion</b>.
+[[Environmental]] problems do not stop at a border. (ENVIRONMENT) :: Trước danh từ problems cần tính từ: đuôi <b>-al</b>.
+@page 123 | Writing Task 1 | Formula challenge – Processes and maps | 15 questions against the clock | Two teams, eight steps, one winner. Who can say the whole process without “then … then … then”?
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula. | chart=coat
+Used bottles [[are collected]] (collect). :: are + V3.
+There are ___ stages in the process. :: eight|six|ten :: Đếm trên hình.
+It begins with the collecting of bottles and ends ___ a jacket. :: with|by|at :: end with.
+Once they have [[been]] washed, they are cut. :: Once + have been + V3.
+Before ___ washed, the bottles are sorted. :: being|be|been :: before + being + V3.
+They are melted [[at]] 260 degrees. :: at + nhiệt độ.
+The liquid is pressed through holes to ___ threads. :: make|making|made :: to + V: để.
+It is a man-[[made]] process. :: do con người làm.
+The process can be ___ into two parts. :: divided|dividing|divide :: be divided into.
+Which word does NOT show order? :: whereas|subsequently|next :: whereas: đối lập.
+Maps: The factory has been [[replaced]] by a park. (REPLACE) :: has been replaced by.
+Maps: The lake is ___ the north of the road. :: to|by|at :: to the north of.
+Maps: There [[used]] to be a farm here. :: used to be.
+~The labels are removed before the bottles are washed. :: Bị động ở cả hai vế.
+~The bottles are cut into small pieces. :: be cut into.
+@page write | Writing test | Writing test – A full Task 1 report | 20 minutes to write, 25 minutes to make it better | Eight steps to a cup of tea. No, you may not go and make one now!
++ timer 20
++ write Test | Your report | 150 | chart=tea
+<p>The diagram below shows how black tea is produced.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 25
+STEP Overview | | 40
+STEP Body 1: the leaves | | 45
+STEP Body 2: from the oven to the shop | | 40
+CHECK Number of stages, first and last | Passive in every step | Four different order words | Numbers with their units | at least 150 words
+MODEL
+The diagram illustrates how the leaves of the tea plant are turned into black tea, from the field to the shop.
+Overall, this is a man-made process with eight stages, beginning with the picking of the leaves and ending with the packing of the finished product. It can be divided into two main parts: first, the leaves are changed by air, machines and time, and after that, they are dried and prepared for sale.
+At the first stage, the young leaves are picked by hand. They are then dried in moving air for 18 hours before being rolled in a machine, which breaks them. Once this has been done, they are left in a cool, wet room for two hours, where they slowly turn brown.
+The second part begins when the leaves are put into an oven, where they are dried at a temperature of 100 degrees. Subsequently, the tea is sorted by size, and its quality is checked by a person who tastes it. Finally, it is packed into boxes and sent to the shops.
++ set Step 2 | Find and repair · 12 mistakes from real students | 🔧 Correct the mistake in each sentence. Then look for the same mistake in your partner’s report.
+“The leaves are <u>pick</u> by hand.” Correct: The leaves are [[picked]] by hand. :: are + V3.
+“The leaves <u>are dry</u> for 18 hours.” Correct: The leaves are [[dried]] for 18 hours. :: be dried: được làm khô.
+“They are dried <u>since</u> 18 hours.” Correct: They are dried [[for]] 18 hours. :: for + khoảng thời gian.
+“<u>You</u> roll the leaves in a machine.” The best correction is ___. :: The leaves are rolled in a machine.|I roll the leaves in a machine.|Roll the leaves! :: Bỏ người làm.
+“Before <u>pack</u>, the tea is tasted.” Correct: Before being [[packed]], the tea is tasted. :: before + being + V3.
+“The tea is <u>sort</u> with size.” Correct: The tea is [[sorted]] by size. :: be sorted by.
+“The process <u>is begin</u> with the picking of the leaves.” Correct: The process [[begins]] with … :: begin dùng chủ động.
+“Then … Then … Then … Then …” What can you do? :: Use “after that”, “once” and “before”.|Write “then” again.|Use no commas. :: Đổi từ nối.
+“Tea is good for your heart.” What is wrong? :: The diagram doesn’t say it.|The grammar is wrong.|Nothing is wrong. :: Không thêm ý ngoài hình.
+“In the oven, the temperature is 100.” Add the unit: 100 [[degrees]] :: Luôn có đơn vị.
+~The leaves are dried before being rolled. :: before being + V3.
+~The tea is packed and sent to the shops. :: Một be cho hai động từ.
+@page speak | Speaking Part 2 | Speaking – Better words, higher band | Tell your story from Day 27 again | The cave is still there. Your words can still get deeper!
++ upgrade From band 5 to band 6
+It was very beautiful. => The view was <b>absolutely breathtaking</b>.
+There were no people. => It’s <b>completely unspoilt</b>, and it’s never overcrowded.
+It’s hard to live there. => It’s a <b>harsh environment</b>, but it’s full of life.
+We went on a small road. => We <b>followed a narrow trail</b> through the forest.
+I was surprised. => <b>What struck me most was</b> how small I felt.
+We must save this place. => If we don’t protect it, it could <b>disappear within a few years</b>.
++ cue Describe a journey that you made by boat, bus or train through beautiful scenery
+P where you were going :: I was on my way to| my grandparents’ village on the coast. // We were travelling| from one island to the next.
+P who you were with :: I was with| my brother, who gets sick on anything that moves. // I was alone,| apart from forty chickens.
+P what you saw on the way :: For the first hour,| the landscape was completely flat. // Suddenly,| the clouds opened, and we saw the sea.
+L explain why you remember this journey
+A I remember it because| nothing went according to plan. // What struck me most was| how quickly the landscape changed.
+I It made me realise that| the way can be better than the place. // It was the first time that| I had seen the sea from above.
+M I felt| completely free. // I couldn’t| take my eyes off the window.
+E For example,| at one point, the driver stopped just to show us an eagle. // Compared with a plane,| a slow bus shows you ten times more. // If I had fallen asleep,| I would have missed it all.
+S **I was on my way to** my grandparents’ village on the coast. It takes seven hours by bus, and most people sleep. **I was with** my brother, who gets sick on anything that moves, so we were sitting right at the front.
+**For the first hour,** the landscape was completely flat: rice fields, ducks, more rice fields. Then the road began to climb. It became so narrow that the driver had to sound his horn before every corner. There was fog everywhere, and nobody said a word.
+**Suddenly,** the clouds opened, and we saw the sea, hundreds of metres below us. The view was absolutely breathtaking. **For example, at one point,** the driver stopped just to show us an eagle. The whole bus got out and took photos of the bird, and the bird looked quite proud.
+**What struck me most was** how quickly the landscape changed. **Compared with a plane,** a slow bus shows you ten times more. **It made me realise that** the way can be better than the place. Even my brother forgot to be sick.
++ timer
+@hw
+@page quiz | Vocabulary | Unit 17 Test | Words, grammar and process sentences · 20 questions | Twenty questions from the desert to the sea. Aim for eighteen!
++ set Test | Unit 17
+An animal that no longer exists is ___. :: extinct|unspoilt|overcrowded :: tuyệt chủng.
+Energy from the wind and the sun is [[renewable]]. (NEW) :: tái tạo được.
+A nail in the road can be a dangerous ___ for a bicycle. :: obstacle|surface|lodge :: chướng ngại vật.
+We must protect [[nature]]. (animals, plants: no “the”) :: nature không có the.
+They have a small farm in the ___. :: countryside|nature|environment :: miền quê.
+Glass can [[be recycled]] (recycle) many times. :: can be + V3.
+The bridge ___ in 1890. :: was built|has been built|built :: Mốc quá khứ, bị động.
+The oil is heated ___ 400 degrees. :: to|in|for :: heat to: đun tới.
+Once the fruit has been [[opened]] (open), the beans are taken out. :: has been + V3.
+She had her hair ___ yesterday. :: cut|cutted|cutting :: have something done.
+It is [[said]] that camels never forget. (SAY) :: It is said that.
+The machine cuts the paper. The paper is cut [[by]] the machine. :: by + tác nhân.
+The old factory was knocked ___. :: down|off|up :: knock down.
+The car park is to the south [[of]] the river. :: to the south of.
+When water slowly takes the land away, this is called ___. :: erosion|emission|construction :: xói mòn.
+They set ___ at sunrise. :: out|up|away :: khởi hành.
+The company [[invested]] millions in solar energy. (INVESTMENT) :: Cần động từ quá khứ.
+People tend ___ about small things. :: to worry|worrying|worry :: tend to V.
+~The process begins with the picking of the leaves. :: begin with.
+~The village has been transformed into a holiday resort. :: has been transformed into.
+@page spell | Vocabulary | Use of English – Unit 17 | Collocations and word families from Day 25 to Day 28 · 20 questions | A forest planted by a squirrel, and a man who planted one by himself. Read the whole text first!
++ mcz The best forgotten nuts in the world
+Every autumn, a grey squirrel hides thousands of nuts in the ground. In winter, when conditions become {1}, it digs them up again. But it doesn’t find all of them. Scientists {2} that some are simply forgotten, and a forgotten nut has only one plan: to become a tree.
+In this way, squirrels have helped to change the {3} of whole countries. Nobody pays them, and they don’t need a permit. They don’t produce any {4}, and they only use natural {5}. It’s the most eco-{6} building company in the world.
+Birds do the same job. In Sweden, people wanted to grow oak trees in a park, but it was expensive to {7} the old ones with new ones by hand. So they put boxes of acorns on tables and waited. Within hours, the jays arrived, small blue birds that love acorns. They set {8} in all directions and buried them exactly where a tree likes to grow. The birds were investing {9} the future, although they probably just thought about lunch.
+So the next time you forget where you put something, don’t be angry with yourself. Perhaps, in a hundred years, somebody will enjoy a {10} view because of you.
+- harsh|vast|rare of|overcrowded :: <b>harsh conditions</b>: điều kiện khắc nghiệt.
+- estimate|invest|generate|express :: Các nhà khoa học <b>estimate</b>: ước tính.
+- landscape|atmosphere|construction|trail :: <b>change the landscape</b>: thay đổi cảnh quan.
+- emissions|sources|obstacles|lodges :: <b>produce emissions</b>: thải khí.
+- resources|panels|sources of|stations :: <b>natural resources</b>: tài nguyên thiên nhiên.
+- friendly|kind|clean|lovely :: <b>eco-friendly</b>: thân thiện với môi trường.
+- replace|transform|recycle|absorb :: <b>replace A with B</b>: thay A bằng B.
+- out|away|up|off of :: Phrasal verb <b>set out</b>: lên đường.
+- in|on|at|for :: <b>invest in</b>: đầu tư vào.
+- breathtaking|harsh|extinct|polluted :: <b>a breathtaking view</b>: khung cảnh ngoạn mục.
++ wform The man who planted a forest
+In 1979, a boy called Jadav Payeng found hundreds of dead snakes on a [[=SAND>sandy]] island in a river in India. There were no trees, so the animals had died in the heat. The sight was [[SHOCK>shocking]], and he asked the old people of his village what he could do. They gave him twenty bamboo plants.
+He planted them, and he came back the next day with more. Year after year, the [[ERODE>erosion]] of the island became slower. The trees had begun to hold the soil together. For almost thirty years, nobody noticed his [[ACHIEVE>achievement]]. Then, in 2008, some officers followed a group of elephants and discovered, to their [[SURPRISED>surprise]], a forest that was not on their map.
+Today, the forest is larger than Central Park. Tigers live there, and a hundred elephants visit it every year. Not everybody is happy about this [[TRANSFORM>transformation]]. The elephants once destroyed the house of a neighbour, who was [[UNDERSTAND>understandably]] angry and wanted to cut the trees down. “Cut me first,” said Jadav.
+He has become a well-known [[ENVIRONMENT>environmental]] hero, but he still gets up at three in the morning, milks his cows and plants. He doesn’t worry about money. He worries about the [[THREATEN>threat]] of climate change, and about people. “Nature is [[WONDER>wonderful]],” he says. “She does most of the work, if we don’t disturb her.”
+- Sau was, chỉ vật gây cảm giác: đuôi <b>-ing</b>.
+- Sau the, trước of cần danh từ: đuôi <b>-sion</b>.
+- Sau his cần danh từ: đuôi <b>-ment</b>.
+- Sau their cần danh từ: <b>to their surprise</b>.
+- Sau this cần danh từ: đuôi <b>-ation</b>.
+- Bổ nghĩa cho tính từ angry cần trạng từ: <b>understandably</b>, dễ hiểu là.
+- Trước danh từ hero cần tính từ: đuôi <b>-al</b>.
+- Sau the, trước of cần danh từ: <b>threat</b>.
+- Sau is cần tính từ: đuôi <b>-ful</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | Tea gets better with a little time. So does your report!
++ set Step 1 | Check your report | ✅ What would you do?
+Your overview says, “There are many steps.” ___ :: Write the number: eight.|Good.|Write “a lot of steps”. :: Tổng quan cần số bước.
+You wrote “then” seven times. Another way is “[[Once]] the leaves have been picked, …” (O…) :: Once + has/have been V3.
+You used the present simple passive everywhere. ___ :: That’s right for a process.|Change it to the past.|Change it to the future. :: Quy trình dùng hiện tại đơn bị động.
+Your report has 121 words. ___ :: Add where, how and how long.|It’s enough.|Add your opinion. :: Thêm chi tiết có trên hình.
+You wrote “100°C hot degrees”. Correct: at 100 [[degrees]] :: at 100 degrees.
+There is only one body paragraph. ___ :: Divide it where the process changes.|Divide it into eight.|Leave it. :: Chia hai phần.
+“The leaves, [[which]] are now brown, are dried in an oven.” (relative word) :: which + động từ.
+Your first sentence is the same as the question. ___ :: Say it in other words.|That’s fine.|Leave it out. :: Diễn đạt lại.
+~Add a unit to every number. :: Đơn vị cho mỗi số.
+~Don’t write anything that is not in the diagram. :: Chỉ viết điều có trên hình.
++ write Step 2 | Write the report again | 150 | chart=tea
+<p>The diagram below shows how black tea is produced.</p><p>Write a better version of your own report. Do not copy the sample answer.</p>
+STEP Introduction | **The diagram shows the stages by which** … | 25
+STEP Overview | **Overall,** … · **beginning with** … **and ending with** … | 35
+STEP Body 1 | **To begin with,** … · **After** … **-ing** … · **where** … | 45
+STEP Body 2 | **Once** … **have turned brown,** … · **Having been** … **,** … | 45
+CHECK Every correction from your teacher | One “once”, one “before being”, one “where” | Every number has a unit | At least 150 words
+MODEL
+The diagram shows the stages by which fresh leaves from the tea plant become the black tea that we can buy in a shop.
+Overall, there are eight stages in the process, beginning with work in the fields and ending with the delivery to the shops. Most of the time is needed for the first half, when the leaves lose their water and change their colour, whereas the second half is mainly about drying, checking and packing.
+To begin with, young leaves are picked by hand and spread out in moving air, where they are left to dry for 18 hours. After that, they are rolled in a machine until they break. The broken leaves are then kept in a cool and wet room for another two hours.
+Once the leaves have turned brown, they are taken to an oven and dried again, this time at 100 degrees. Having been sorted by size, the tea is tasted to make sure that it is good enough. Only then is it packed into boxes and sent out.
+@dict Who planted that tree?
+Student: Excuse me, are you the squirrel who [[planted]] this tree? // Owner: No. I just forgot my [[lunch]].
+Student: It’s forty [[metres]] high! // Owner: It was a very big lunch.
+Student: The town wants to give you a [[prize]]. // Owner: Is it a nut?
+Student: It’s a silver [[cup]]. // Owner: How disappointing. Where can I [[bury]] it?
+Student: You can’t bury a cup. // Owner: In a hundred years, there’ll be a [[silver]] tree.

@@ -5,7 +5,7 @@ Trong @page, mỗi khối bắt đầu bằng +. Câu hỏi: «câu [[đáp án|
 Trong bài đọc, {{3 câu chứa đáp án}} đánh dấu chỗ có đáp án câu 3. Câu hỏi của bài đọc, bài nghe tự đánh số:
 T/Y = True/False hoặc Yes/No, C = chọn A B C (D), M = điền chữ cái, P/N/R = đoạn, gạch đầu dòng, HTML có ô trống, H = tiêu đề."""
 import re, importlib
-import khoa
+import khoa, plans
 
 BY = {}      # từ -> dòng từ vựng của khóa này
 FAM = {}
@@ -43,6 +43,7 @@ def _form(lines, w):
         k, _, v = l.partition(' ')
         if k != 'N' and ul: h += '</ul>'; ul = False
         if k == 'H': h += f'<h3>{v}</h3>'; continue
+        if k == 'S': f, *a = v.split(); h += getattr(plans, f)(*map(int, a)); continue   # bản đồ, sơ đồ vẽ sẵn: S tên số số
         if k in 'PNR' and len(k) == 1:
             s, _, x = v.partition(' :: '); s = gaps(s, x)
             if k == 'N':

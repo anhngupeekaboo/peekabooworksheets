@@ -121,3 +121,60 @@ def port_selby(year):   # Day 65 (bài về nhà): làng Port Selby năm 1990 v�
          + T(330, 160, 'restaurants' if new else 'fish market', 16, M)
          + (T(78, 84, 'hotel', 18, M) + T(183, 76, 'P', 28, M + ' font-weight="900"') + T(183, 100, 'car park', 12, M) + T(150, 229, 'footpath', 13) if new else T(114, 64, 'fields', 17, M) + T(114, 146, 'fields', 17, M)))
     return _svg(f'Map of the village of Port Selby in {year}', 480, 330, s + f'<g fill="#222">{t}</g>')
+
+# ---- Khóa 5.5–6.0 ----
+_blue = '#d9ecfb'
+def brook_hill(year):   # Day 28 (trên lớp): mỏ đá Brook Hill năm 1995 và 2025
+    new = year != 1995
+    s = ('<rect x="0" y="0" width="480" height="340" fill="#fbf8ee"/><rect x="0" y="206" width="480" height="24" fill="#e2e2e2"/><rect x="0" y="242" width="480" height="32" fill="#d9ecfb"/>'
+         + ''.join(_hs(300 + 40 * i, 288) for i in range(4)))
+    if new:
+        s += ('<ellipse cx="122" cy="96" rx="92" ry="60" fill="#d9ecfb" stroke="#444" stroke-width="2.5"/><ellipse cx="122" cy="96" rx="110" ry="80" fill="none" stroke="#7a5a3a" stroke-width="3" stroke-dasharray="6 5"/>'
+              + _box(290, 34, 172, 60, '#fde7ef', ' rx="10"') + _box(290, 124, 78, 70, '#ececec') + ''.join(_tree(394 + 28 * i, 134 + 32 * j) for i in range(3) for j in range(2))
+              + '<rect x="222" y="236" width="18" height="44" fill="#fff" stroke="#444" stroke-width="2"/>')
+    else:
+        s += (_box(18, 22, 214, 168, '#ddd') + ''.join(f'<path d="M{34 + 14 * i} {38 + 16 * i}h{182 - 28 * i}" stroke="#999" stroke-width="2.5"/>' for i in range(3))
+              + _box(290, 34, 172, 60, '#e9e3da') + '<rect x="424" y="14" width="16" height="22" fill="#999" stroke="#444" stroke-width="2"/>' + _box(290, 124, 172, 70, '#efe4cf', ' stroke-dasharray="7 5"'))
+    t = (T(70, 263, 'river', 15, ' font-style="italic"' + M) + T(120, 223, 'Quarry Road', 14, M) + T(270, 308, 'houses', 15, M) + _north(24, 290)
+         + (T(122, 101, 'lake', 18, M) + T(122, 197, 'footpath', 13, M) + T(376, 69, 'visitor centre', 17, M) + T(329, 160, 'P', 28, M + ' font-weight="900"') + T(329, 184, 'car park', 13, M) + T(422, 121, 'trees', 14, M) + T(214, 296, 'footbridge', 13, M)
+            if new else T(125, 126, 'quarry', 20, M) + T(376, 69, 'cement factory', 17, M) + T(376, 164, 'waste ground', 16, M)))
+    return _svg(f'Map of Brook Hill in {year}', 480, 340, s + f'<g fill="#222">{t}</g>')
+
+def marlow(year):   # Day 28 (về nhà): đảo Marlow năm 2000 và 2025
+    new = year != 2000
+    s = ('<rect x="0" y="0" width="480" height="340" fill="#d9ecfb"/><path d="M60 170C50 70 150 24 250 28C370 30 446 90 436 176C430 262 340 306 236 304C130 304 68 262 60 170z" fill="#fbf8ee" stroke="#444" stroke-width="2.5"/>'
+         '<path d="M84 238C124 292 190 304 236 304C270 304 306 300 336 288L322 262C270 280 170 276 112 220z" fill="#f6e3a8" stroke="#444" stroke-width="1.5"/>'
+         + ''.join(_hs(112 + 38 * i, 142 + 34 * j) for i in range(3) for j in range(2)))
+    if new:
+        s += ('<path d="M232 170H398" stroke="#ccc" stroke-width="20"/>' + _box(262, 56, 92, 66, '#fde7ef', ' rx="10"') + ''.join(_tree(166 + 28 * i, 66 + 32 * j) for i in range(3) for j in range(2))
+              + ''.join(f'<path d="M{262 + 34 * i} {236}l8 -24h20l-8 24z" fill="#cfe0ff" stroke="#444" stroke-width="2"/>' for i in range(3)) + _box(396, 142, 76, 56, '#ececec'))
+    else:
+        s += ('<path d="M232 170H424" stroke="#7a5a3a" stroke-width="3" stroke-dasharray="6 5"/>' + ''.join(_tree(166 + 30 * i, 66 + 32 * j) for i in range(7) for j in range(2))
+              + _box(424, 160, 40, 20, '#b98d5a'))
+    t = (T(440, 322, 'sea', 16, ' font-style="italic"' + M) + T(222, 296, 'beach', 14, ' font-style="italic"' + M) + T(168, 228, 'village', 15, M) + _north(24, 14)
+         + (T(308, 95, 'hotel', 18, M) + T(194, 128, 'forest', 14, M) + T(312, 175, 'road', 14, M) + T(310, 254, 'solar panels', 13, M) + T(434, 166, 'ferry', 14, M) + T(434, 184, 'port', 14, M)
+            if new else T(256, 128, 'forest', 16, M) + T(326, 162, 'footpath', 13, M) + T(462, 200, 'pier', 14, M)))
+    return _svg(f'Map of Marlow Island in {year}', 480, 340, s + f'<g fill="#222">{t}</g>')
+
+def reserve():   # Day 31 (Listening): bản đồ khu bảo tồn, đứng ở cổng (dưới), nhìn lên hồ
+    rooms = (_box(24, 356, 96, 54) + _box(354, 356, 102, 54) + _box(24, 246, 90, 58) + _box(366, 246, 90, 58) + _box(24, 146, 82, 56) + _box(374, 146, 82, 56) + _box(196, 14, 88, 48) + _box(196, 178, 88, 48))
+    return _svg('Map of the nature reserve with places A to H', 480, 470,
+        '<rect x="0" y="0" width="480" height="470" fill="#eef7e4"/><path d="M240 440V240M240 330H114M240 330H366M114 274H60M240 330V250" fill="none" stroke="#e8d9b0" stroke-width="16"/>'
+        '<ellipse cx="240" cy="122" rx="118" ry="50" fill="#d9ecfb" stroke="#444" stroke-width="2.5"/><path d="M122 122C96 60 150 34 196 34M358 122C388 60 330 34 284 34M122 122C116 180 160 200 196 202M358 122C366 180 320 200 284 202" fill="none" stroke="#7a5a3a" stroke-width="3" stroke-dasharray="6 5"/>'
+        + rooms + ''.join(_tree(146 + 26 * i, 366 + 30 * j) for i in range(2) for j in range(2)) + ''.join(_tree(296 + 26 * i, 366 + 30 * j) for i in range(2) for j in range(2))
+        + '<g fill="#222">' + T(240, 128, 'lake', 18, M) + T(240, 462, '★ You are here (main gate)', 16, M) + T(405, 389, 'car park', 16, M) + T(180, 326, 'path', 13, M) + T(300, 326, 'path', 13, M)
+        + T(72, 393, 'A', 26, M) + T(69, 284, 'B', 26, M) + T(411, 284, 'C', 26, M) + T(65, 183, 'D', 26, M) + T(240, 211, 'E', 26, M) + T(415, 183, 'F', 26, M) + T(240, 47, 'G', 26, M) + '</g>')
+
+def wind_tower(a, b, c, d):   # Day 32 (Reading): tháp đón gió, bốn nhãn cần điền
+    arrow = lambda p, col: f'<path d="{p}" fill="none" stroke="{col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#wt)"/>'
+    return _svg('Diagram of a house with a wind tower', 480, 380,
+        '<defs><marker id="wt" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>'
+        '<rect x="0" y="250" width="480" height="130" fill="#efe0c2"/>'
+        + _box(70, 40, 66, 210, '#fbf3dc') + '<path d="M70 58h66M70 72h66M70 86h66" stroke="#444" stroke-width="2"/>' + _box(136, 136, 216, 114, '#fff') + _box(70, 250, 282, 74, '#fff')
+        + '<path d="M212 136C214 104 274 104 276 136z" fill="#fbf3dc" stroke="#444" stroke-width="2.5"/><rect x="236" y="104" width="16" height="12" fill="#fff" stroke="#444" stroke-width="2"/>'
+        + '<rect x="110" y="300" width="160" height="20" fill="#9ecbf0" stroke="#444" stroke-width="2"/>'
+        + '<rect x="138" y="244" width="60" height="12" fill="#fff"/><rect x="72" y="242" width="62" height="14" fill="#fff"/>'
+        + arrow('M8 72H60', '#3f8fd8') + arrow('M102 100V270', '#3f8fd8') + arrow('M130 284C168 288 172 262 172 214', '#3f8fd8') + arrow('M244 200V88', '#e2574c')
+        + '<g fill="#222">' + T(8, 58, 'wind', 15, ' font-style="italic"') + NB(156, 48, a) + T(176, 54, '…………: faces the wind', 15) + T(262, 90, 'hot air goes out', 14, ' font-style="italic"')
+        + T(290, 184, 'living', 15, M) + T(290, 202, 'room', 15, M) + NB(372, 196, b) + T(392, 192, '…………', 15) + T(364, 226, 'walls: 60 cm thick', 13)
+        + NB(372, 280, c) + T(392, 278, '…………', 15) + T(364, 308, 'under the house', 14) + NB(290, 309, d) + T(308, 314, '………', 15) + T(290, 346, 'cools the air', 14) + '</g>')
