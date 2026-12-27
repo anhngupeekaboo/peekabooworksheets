@@ -78,6 +78,7 @@ def block(b, K):
         h = B(f'<div class="cu"><b>{e(b["title"])}</b><br>You should say:<ul>' + ''.join(f'<li>{e(p)}</li>' for p, _ in b['points']) + f'</ul>and explain {e(b["last"])}.</div>', 'w')
         h += B(grid(['You should say', 'Ideas'], [[e(p), ideas(v)] for p, v in b['points']], 'p2'), 'w')
         return h + B(f'<b>{e(b["last"][0].upper() + b["last"][1:])}</b>' + grid(['A · Answer', 'I · Describe IT', 'M · Talk about ME', 'E · Extend'], [[ideas(v) for v in b['aime']]], 'ai a4'), 'w') + B('<b>My notes</b>' + rule(3), 'w')
+    if k == 'pron': return H('Pronunciation: ' + t) + note(b['tip']) + B(' &nbsp;·&nbsp; '.join(bold(s[0] if isinstance(s, tuple) else s) for s in b['rows']), 'w') + note(b['try'])
     if k == 'upgrade':
         K.append(('Better sentences', [(i, strip(x)) for i, (_, x) in enumerate(b['rows'], 1)])); return H('Say it better') + ''.join(B(f'<b class="n">{i}</b> {e(a)}<div class="rl"></div>', 'q') for i, (a, _) in enumerate(b['rows'], 1))
     return ''
@@ -100,7 +101,7 @@ def part_html(d, part, title_of):
                 h += H(x['ptitle']) + paras(re.sub(r'</?span[^>]*>', '', x['text'])) + H(x['qtitle']) + note(strip(x['rub'])); s = x['qs']
                 for c in re.split(r'(?=<div class="tfq">)|(?=<h3>)', s):
                     if c.strip(): h += B(ins(c), 'q' if 'tfq' in c[:20] else '')
-            else: h += H('Listen and complete') + note(strip(x['rub'])) + B(ins(x['form']))
+            else: h += H('Listen and complete') + note(('Listen ONCE only. ' if x['title'].startswith('Test – ') or (part == 'hw' and d['day'] >= 37) else '') + strip(x['rub'])) + B(ins(x['form']))
             K.append((x.get('qtitle', 'Answers') if t == 'listen' else 'Answers', [(j, a[0]) for j, a in enumerate(x['ans'], 1)]))
         else:
             n = [0]; key = []; h = note('Listen and write the missing words.')

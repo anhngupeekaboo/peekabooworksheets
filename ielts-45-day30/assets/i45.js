@@ -49,6 +49,12 @@ I.band=(k,day,part,all)=>{const box=document.getElementById('band'),key='i45b:'+
   box.querySelector('.bdr').innerHTML=full?'Your '+(k==='L'?'Listening':'Reading')+' band is about <b>'+(hit?hit[1].toFixed(1):'below 3.0')+'</b>':'Finish the other '+(all.length-got.length>1?'parts':'part')+' to see your band.';
   box.querySelector('.bdt').innerHTML='<tr><th>Correct answers</th>'+cut.map((r,i)=>'<td'+(hit===r?' class="on"':'')+'>'+(i?(cut[i-1][0]-1>r[0]?r[0]+'–'+(cut[i-1][0]-1):r[0]):(r[0]<N?r[0]+'–'+N:N))+'</td>').join('')+'</tr><tr><th>Band</th>'+cut.map(r=>'<td'+(hit===r?' class="on"':'')+'>'+r[1].toFixed(1)+'</td>').join('')+'</tr>'};
  const main=document.getElementById('rf');document.addEventListener('pk:score',e=>{if(e.detail.el===main&&e.detail.stage==='first'){S[part]=e.detail.score;try{localStorage.setItem(key,JSON.stringify(S))}catch(x){}draw();box.hidden=false}});draw()};
+/* nghe một lần: không tua, nghe hết thì khóa máy nghe cho tới khi xem đáp án */
+I.once=()=>{const a=document.querySelector('audio.once'),ts=document.getElementById('ts');if(!a)return;let mx=0,lock=true;const n=document.createElement('p');n.className='on1 on2';n.hidden=true;n.textContent='✅ You have listened once. Check your answers and tap Submit. The audio opens again after you see the answers.';a.parentNode.appendChild(n);
+ a.addEventListener('timeupdate',()=>{if(!a.seeking&&a.currentTime>mx)mx=a.currentTime});
+ a.addEventListener('seeking',()=>{if(lock&&Math.abs(a.currentTime-mx)>1.5)a.currentTime=mx});
+ a.addEventListener('ended',()=>{if(lock){a.hidden=true;n.hidden=false}});
+ if(ts)new MutationObserver(()=>{if(!ts.hidden){lock=false;a.hidden=false;n.hidden=true}}).observe(ts,{attributes:true,attributeFilter:['hidden']})};
 I.timer=(id,mins)=>{const b=document.getElementById(id),o=b.querySelector('output');let h,left;const show=()=>{o.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
  const run=(s)=>{clearInterval(h);b.classList.remove('end');left=s;show();const end=Date.now()+s*1000;h=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){clearInterval(h);b.classList.add('end');PK.toast('⏰ Time is up!')}},250)};
  $$('button[data-s]',b).forEach(x=>x.onclick=()=>run(+x.dataset.s));b.querySelector('[data-x]').onclick=()=>{clearInterval(h);left=mins*60;b.classList.remove('end');show()};left=mins*60;show()};

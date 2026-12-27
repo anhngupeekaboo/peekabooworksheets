@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
 Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
 Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
-import inprint, charts, extra, ontu
+import inprint, charts, extra, ontu, phatam
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +23,7 @@ LEFT = extra.fill(DAYS)   # số bài luyện chưa giao
 for d in DAYS:   # bài nghe luyện thêm: bài cuối của phần về nhà
     if 'lis' in d: d['hw'] = d['hw'] + [d['lis']]
 ontu.add(DAYS)   # thẻ ôn từ sau 1 tuần và 1 tháng
+phatam.add(DAYS)   # phát âm 5 phút ở buổi đầu mỗi Unit
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
@@ -80,12 +81,14 @@ def qset(qs):
             out.append({'g': PC.gap_html(q[0]), 'ex': q[1]})
     return out
 
+def once(x, d, part): return x['t'] == 'listen' and (x['title'].startswith('Test – ') or (part == 'hw' and d['day'] >= 37))   # nghe một lần: mọi bài thi thử, và bài nghe về nhà từ Day 37
+
 def band_card(x, d, part):   # bài thi thử: đổi số câu đúng ra band
     k = next((s for s in ('Listening', 'Reading') if x['title'].startswith('Test – ' + s)), None)
-    if part != 'cls' or not k: return '', ''
-    P = [(i, len(y['ans']), y['title'].replace('Test – ', '')) for i, y in enumerate(d['cls'], 1) if y['t'] in ('read', 'listen') and y['title'].startswith('Test – ' + k)]
+    if not k: return '', ''
+    P = [(i, len(y['ans']), y['title'].replace('Test – ', '')) for i, y in enumerate(d[part], 1) if y['t'] in ('read', 'listen') and y['title'].startswith('Test – ' + k)]
     return (f'<section class="card bnd" id="band" hidden><h2><span class="tag">Band</span> Your {k} band</h2><ul class="bdp"></ul><p class="bdr" role="status"></p><div class="gbw"><table class="bdt"></table></div><p class="bdn">This is a guide. It counts your first try only.</p></section>\n',
-            f'I45.band("{k[0]}",{d["day"]},{next(i for i, y in enumerate(d["cls"], 1) if y is x)},{J(P)});\n')
+            f'I45.band("{k[0]}",{d["day"]},{next(i for i, y in enumerate(d[part], 1) if y is x)},{J(P)});\n')
 
 KIND = dict(A=('Answer', 'Give a direct answer', ''), I=('Describe IT', 'Talk about the topic', 'It is… · It has… · There are… · It helps…'), M=('Talk about ME', 'Talk about yourself', 'I like… · I enjoy… · I feel… · In my opinion…'),
             E=('Extend', 'Say more', 'For example… · Nowadays… · In the past… · In the future… · According to…'),
@@ -161,6 +164,10 @@ def block(b, i, ctx):
         return card('Part 2', 'Cue card', f'<div class="cue"><h3>{e(b["title"])}</h3>You should say:<ul>{li}</ul><p>and explain {e(b["last"])}.</p></div>' + rub('🎤 Give a direct answer to each point. Then use A, I, M, E to explain why.') +
                     f'<div class="tw4" tabindex="0" role="region" aria-label="Speaking table"><table class="t4 k4"><thead><tr><th class="q0">Cue card</th>{head}</tr></thead><tbody>{r}<tr class="mod" hidden><td colspan="5"><b>Sample answer:</b>{ps}</td></tr></tbody></table></div>'
                     f'<div class="abar"><button class="btn ghost" type="button" data-show>👀 Sample answer</button><button class="btn" type="button" data-play="{f}">🔊 Listen</button></div>', ' wide'), ''
+    if k == 'pron':      # phát âm 5 phút: bấm nghe rồi nhắc lại; phần in đậm là phần nhấn, ‿ là nối âm, / là chỗ nghỉ
+        spoken = lambda s: re.sub(r'[↗↘]', '', re.sub(r'(?<![,.;:?!]) / ', ', ', s)).replace(' / ', ' ').replace('‿', ' ').strip()
+        r = ''.join(f'<button type="button" data-play="{voice(ctx, s[1] if isinstance(s, tuple) else spoken(s))}"><span>{bold(e(s[0] if isinstance(s, tuple) else s))}</span><i>🔊</i></button>' for s in b['rows'])
+        return card('Sounds', 'Pronunciation: ' + title + ' · 5 minutes', rub('👂 ' + e(b['tip'])) + f'<div class="pr">{r}</div>' + f'<p class="pt">🎤 {e(b["try"])}</p>'), ''
     if k == 'timer':
         if b.get('mins'): bt, m = f'<button class="btn" type="button" data-s="{b["mins"]*60}">▶ Start {b["mins"]} minutes</button>', b['mins']
         else: bt, m = '<button class="btn gold" type="button" data-s="60">📝 Prepare: 1 minute</button><button class="btn" type="button" data-s="120">🎤 Speak: 2 minutes</button>', 2
@@ -197,6 +204,7 @@ def labels(t):
         return re.sub(r'<td>', td, m[0])
     return head + '</thead>' + re.sub(r'<tr>.*?</tr>', row, body, flags=re.S)
 
+ONE = '<p class="on1">🎧 Listen <b>once</b> only, like in the real test. You can listen again after you see the answers.</p>'
 def exs(x, i): return f'<div class="exs" id="{i}x" hidden>' + ''.join(f'<p><b>{j+1}. {e(a[0])}</b>: {t}</p>' for j, (a, t) in enumerate(zip(x['ans'], x['ex']))) + '</div>'
 def post(x, i): return f'<div class="note" id="{i}t" hidden><b>💬 After you finish:</b> {e(x["post"])}</div>'
 def shows(*ids): return '{onStage:s=>{const f=s==="final";' + ''.join(f'document.getElementById("{i}").hidden=!f;' for i in ids)
@@ -224,7 +232,7 @@ def body_of(x, d, part, ctx):
             h, s = block(b, f'k{n}', ctx); B += h; S += s
         return B, S
     pre = ''
-    if x.get('pre'): pre, js = mcq_card('pre', 'Before', 'Warm-up', x['pre'], '🔎 Answer 3 quick questions before you ' + ('read.' if t == 'read' else 'listen.'))
+    if x.get('pre'): pre, js = mcq_card('pre', 'Before', 'Warm-up', x['pre'], f'🔎 Answer {len(x["pre"])} quick questions before you ' + ('read.' if t == 'read' else 'listen.'))
     if t == 'read':
         tm = f'<div class="tm" id="tm" style="margin-bottom:10px"><output></output><button class="btn" type="button" data-s="{x["timer"]*60}">▶ Start {x["timer"]} minutes</button><button class="btn ghost" type="button" data-x>⟲ Reset</button></div>' if x.get('timer') else ''
         if tm: js += f'I45.timer("tm",{x["timer"]});\n'
@@ -237,7 +245,9 @@ def body_of(x, d, part, ctx):
         A = ''.join(f'<p><b>{e(w)}:</b> {e(s)}</p>' for w, s in x['audio'])
         for a in x['ans']:   # tô đáp án trong lời thoại (chỗ xuất hiện cuối cùng)
             A = max((re.sub(r'(?s)(.*)\b(' + re.escape(v) + r')\b', r'\1<mark>\2</mark>', A, count=1) for v in a[:2]), key=len) if any(re.search(r'\b' + re.escape(v) + r'\b', A) for v in a[:2]) else A
-        B = pre + card('While', 'Listen and complete', f'<div class="ctrl" style="margin:0 0 12px"><audio class="fullaudio" controls preload="none" src="audio/full.mp3"></audio></div><p style="margin:0 0 10px">{e(x["rub"])}</p><div id="r">{inputs(x["form"], x["ans"])}</div><div id="rf"></div>{exs(x, "r")}{post(x, "r")}')
+        one = once(x, d, part)
+        if one: js += 'I45.once();\n'
+        B = pre + card('While', 'Listen and complete', f'<div class="ctrl" style="margin:0 0 12px"><audio class="fullaudio{" once" if one else ""}" controls preload="none" src="audio/full.mp3"></audio></div>{ONE if one else ""}<p style="margin:0 0 10px">{e(x["rub"])}</p><div id="r">{inputs(x["form"], x["ans"])}</div><div id="rf"></div>{exs(x, "r")}{post(x, "r")}')
         B += f'<section class="card ts fin2" id="ts" hidden><h2><span class="tag">After</span> Transcript</h2>{A}</section>\n'
         js += 'I45.gaps("r",' + shows('rx', 'rt', 'ts') + '}});\n'
         h, s = band_card(x, d, part); B += h; js += s
@@ -274,11 +284,11 @@ def page(d, part, n, x, items, body, js, sub):
     nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=6">
+<link rel="stylesheet" href="../assets/i45.css?v=7">
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
-<script src="../assets/i45.js?v=5"></script>
+<script src="../assets/i45.js?v=6"></script>
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">← {e(f"Day {d['day']}" + ("" if part == "cls" else " · Homework"))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
@@ -316,7 +326,7 @@ def hub(d, part, items, subs):
     base = folder(d, 'cls'); sw = f'<nav class="dsw" aria-label="Day {dn}"><a href="../{base}/"{"" if home else " aria-current=page"}>In class</a><a href="../{base}-ve-nha/"{" aria-current=page" if home else ""}>Homework</a></nav>'
     assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
     return HEAD.format(t=f'IELTS 4.0–5.5 · Day {dn}{" · Homework" if home else ""} · {e(d["title"])}', a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
-<link rel="stylesheet" href="assets/i45.css?v=6">
+<link rel="stylesheet" href="assets/i45.css?v=7">
 </head>
 <body class="ws day">
 <header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>
@@ -333,7 +343,8 @@ def hub(d, part, items, subs):
 F, M = 'en-GB-SoniaNeural', 'en-GB-RyanNeural'
 VOICE = {'Marco': M, 'Woman': F, 'Man': M, 'Teacher': F, 'Student': 'en-GB-LibbyNeural', 'Captain': F, 'Ada': F, 'Announcer': 'en-GB-ThomasNeural', 'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural'}
 
-RATE = lambda d, x: '+0%' if d['day'] >= 25 or x['title'].startswith('Test – ') else '-10%'   # bài nghe: chậm ở Day 1–24, tốc độ thường từ Day 25 và trong mọi bài thi thử
+NORMAL = int(os.environ.get('I45_NORMAL', '25'))   # I45_NORMAL=99: giữ mọi bài nghe ở tốc độ chậm
+RATE = lambda d, x: '+0%' if NORMAL < 99 and (d['day'] >= NORMAL or x['title'].startswith('Test – ')) else '-10%'   # bài nghe: chậm ở Day 1–24, tốc độ thường từ Day 25 và trong mọi bài thi thử
 
 def lines_audio(jobs, joins, out, name, lines, gap, rate='-10%'):
     tmp = os.path.join('/tmp/i45_tts', out.replace(ROOT + '/', '').replace('/', '_')); os.makedirs(tmp, exist_ok=True); ps = []
