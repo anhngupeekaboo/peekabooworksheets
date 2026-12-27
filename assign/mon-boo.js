@@ -62,7 +62,7 @@
   /* 100 món các nước (mon-100.js): mã món là chữ (pho, banhmi…), mười món gốc mã là số 1 đến 10. Mỗi mức gr có nhiều món; món của một bài luôn cố định theo địa chỉ bài. Chưa nạp xong thì dùng món gốc */
   var THEM = {}, MUCM = {}, du = 0; function napThem() { du = 1; (window.PKMON100 || []).forEach(function (m) { THEM[m[0]] = m; (MUCM[m[1]] = MUCM[m[1]] || []).push(m[0]); }); }
   if (window.PKMON100) napThem(); else { var sm = document.createElement('script'); sm.src = new URL('mon-100.js?v=1', document.currentScript.src).href; sm.onload = napThem; document.head.append(sm); }
-  function chon(k, d) { var L = [d].concat(MUCM[d] || []), h = 7, i; k = String(k).replace(/^\/peekabooworksheets\/|(index\.html)?$/g, '') + d; for (i = 0; i < k.length; i++) h = Math.imul(h ^ k.charCodeAt(i), 16777619) >>> 0; h ^= h >>> 15; return L[(h >>> 0) % L.length]; }
+  function chon(k, d) { var L = [d].concat(MUCM[d] || []), h = 7, i; k = String(k).replace(/^\/peekabooworksheets\/|\/*(index\.html)?$/g, '') + d; for (i = 0; i < k.length; i++) h = Math.imul(h ^ k.charCodeAt(i), 16777619) >>> 0; h ^= h >>> 15; return L[(h >>> 0) % L.length]; }
   function tenMon(d) { return THEM[d] ? THEM[d][2] : MON[d - 1][0]; }
   function nuoc(d) { return THEM[d] ? THEM[d][4] : ''; }
   function hinh(d) { var i = document.createElement('i'); i.className = 'mb-i'; i.dataset.mon = d; i.setAttribute('aria-hidden', 'true'); i.innerHTML = '<svg viewBox="0 0 64 64"><g stroke="' + V + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' + (THEM[d] ? THEM[d][5] : MON[d - 1][1]) + '</g></svg>'; return i; }
@@ -161,9 +161,31 @@
     else if (a.classList.contains('lst')) { o.append(g); a.querySelector('b').after(o); }
     else a.append(o, g);
   }
+  /* trang danh sách bài (Day): món và +10gr ở mỗi bài có chấm điểm. Bài chỉ xem hoặc viết đoạn văn (nhận ra theo tên bài) không có điểm nên không ghi; riêng thẻ từ của lesson plan các lớp nhỏ làm xong vẫn có điểm */
+  function coDiem(t, nho) {
+    if (/mark sheet|speaking test|phiếu chấm/i.test(t)) return false;
+    if (/flash ?card|(^|\s)thẻ(\s|$)|pre-(reading|listening)[\d ]*vocabulary/i.test(t)) return nho || /matching|nối từ|\d câu|quiz|choose/i.test(t);
+    return !/writing (part|task|–)|your turn|speaking part/i.test(t) || /\d câu(?! hỏi)|reading|listen|dictation|nghe|r&w|gap|điền|chọn/i.test(t);
+  }
+  function tem(m, t, da) { var e = document.createElement('mb-tem'), c = document.createElement('mb-chu'); if (da) e.className = 'da'; c.textContent = t; e.append(hinh(m), c); return e; }
+  function dsBai() {
+    if (!du || !be() || /\/cambridge\//.test(location.pathname)) return; var B = doc()[be()] || {};
+    [].forEach.call(document.querySelectorAll('a[href*="bai-"]:not(.ws-btn)'), function (a) {
+      var u = new URL(a.getAttribute('href'), location.href), p = u.pathname.replace(/index\.html$/, ''), cu = a.querySelector('mb-tem'), n; if (cu) cu.remove();
+      if (!/^(\.\/)?bai-[^\/]+\/?(index\.html)?$/.test(a.getAttribute('href')) || a.closest('nav') || !coDiem([].map.call(a.childNodes, function (x) { return x.textContent; }).join(' '), /\/(superkids|kids\/(tiny|smart|super|pre-|starters))/.test(p))) return;
+      p = p.replace(/\/?$/, '/'); n = Math.max(B[p] || 0, B[p + 'index.html'] || 0, B[p.replace(/^\/peekabooworksheets\/|\/$/g, '')] || 0);
+      var e = tem(chon(p, n || 10), n ? '✓ ' + n + 'gr' : '+10gr', n), i = a.lastElementChild; a.classList.add('mb-bai');
+      if (i && i.tagName === 'I') i.before(e); else if (a.classList.contains('ls')) a.append(e); else a.prepend(e);
+    });
+  }
+  /* Góc tự học: Cambridge mỗi bài 10gr; app đọc và nói thì quay video gửi nhóm được 10gr */
+  function tuHoc() {
+    if (!du || !/\/goc-tu-hoc\//.test(location.pathname)) return;
+    [['/peekaboocambridge/', 'mỗi bài'], ['#razkids', ''], ['#acellus', '']].forEach(function (x) { var a = document.querySelector('.tile[href="' + x[0] + '"]'); if (!a || a.querySelector('mb-tem')) return; var e = tem(chon('goc' + x[0], 10), '+10gr'), s; if (x[1]) { s = document.createElement('mb-nho'); s.textContent = x[1]; e.append(s); } a.querySelector('div').append(e); });
+  }
   /* món ở góc các ô: Part của đề thi thử, bài trong một Part (món của bài đó); toa Part, vé đề thi (món ngon nhất và tổng điểm các bài bên trong) */
   function goc() {
-    [].forEach.call(document.querySelectorAll('a[data-gr][href^="#/t/"]'), mon1);
+    [].forEach.call(document.querySelectorAll('a[data-gr][href^="#/t/"]'), mon1); dsBai(); tuHoc();
     var b = be(), B = b && doc()[b] || {}; [].forEach.call(document.querySelectorAll(':is(.plist a,.lst,.lcw a,.hwa,.htk a)[href^="#/t/"]:not([data-gr])'), function (a) {
       var k = trang() + a.getAttribute('href'), cu = a.querySelector('.mb-g'), top = B[k] || 0, n = top; if (cu) cu.remove();
       if (!/\/p\//.test(k)) for (var x in B) if (x.indexOf(k + '/p/') === 0) { n += B[x]; top = Math.max(top, B[x]); }
@@ -182,11 +204,13 @@
     '.lst .mb-to{position:relative;display:grid;place-items:center;box-sizing:border-box;width:58px;height:58px;margin:0 auto 7px;border:4px solid #2f8fe0;border-radius:50%;background:#fff}.lst .mb-to .mb-i{width:38px;height:38px}.lst:hover .mb-to{transform:scale(1.08)}.lst.ok .mb-to{border-color:#35a75a;background:#E3F6E8}.lst.me .mb-to{border-color:#e8405f;background:#FFF3B0;box-shadow:0 0 0 4px #fff}' +
     '.lst.mb-mo b{position:absolute;left:-5px;top:-7px;z-index:3;box-sizing:border-box;width:auto;min-width:25px;height:25px;margin:0;padding:0 4px;border:2px solid #fff;border-radius:13px;background:#32469D;color:#fff;font-size:14px;line-height:1;box-shadow:none}.lst.mb-mo:hover b{transform:none}' +
     '.lst .mb-gr{position:absolute;right:-9px;bottom:-5px;padding:0 5px;border:2px solid #fff;border-radius:12px;background:#C2410C;color:#fff;font-size:12.5px;line-height:18px}.lst .mb-gr.da{background:#17633F}' +
-    '.plist .mb-mo{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}.plist .mb-to .mb-i{width:28px;height:28px}@media print{.mb-to,.mb-gr{display:none!important}}'; document.head.append(st);
+    '.plist .mb-mo{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}.plist .mb-to .mb-i{width:28px;height:28px}' +
+    'mb-tem{display:grid;justify-items:center;align-content:center;flex:none;min-width:50px;font:800 13px/1.2 Nunito,sans-serif;color:#C2410C;white-space:nowrap;text-align:center}mb-tem.da{color:#17633F}mb-tem .mb-i{width:32px;height:32px;margin:0;padding:0;opacity:1;background:none;border-radius:0}mb-nho{font-size:12px;color:#4A4F75}.tile mb-tem{grid-auto-flow:column;justify-content:start;align-items:center;gap:4px;margin-top:5px;font-size:14px}.tile mb-nho{font-size:14px}a.it.mb-bai{grid-template-columns:64px minmax(0,1fr) auto auto}a.mb-bai:not(.it,.ls){display:flow-root}a.mb-bai:not(.it,.ls)>mb-tem{float:right;margin-left:8px}a.ws-row.mb-bai{grid-template-columns:34px 48px minmax(0,1fr) auto 16px}@media(max-width:360px){a.it.mb-bai{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;padding:12px}a.it.mb-bai>i,a.ws-row.mb-bai>i{display:none}a.it.mb-bai>img{width:48px}a.ws-row.mb-bai{grid-template-columns:30px 40px minmax(0,1fr) auto;gap:8px}a.ws-row.mb-bai>img{width:40px}a.ws-row.mb-bai>b{width:30px;height:30px}}a.ls.mb-bai:not(.ws-row)>mb-tem{grid-auto-flow:column;align-items:center;justify-content:center;gap:4px;width:max-content;margin:8px auto 0;padding:1px 10px 1px 6px;border-radius:99px;background:#fff;font-size:14px}a.ls.mb-bai:not(.ws-row)>mb-tem .mb-i{width:28px;height:28px}@media print{mb-tem,.mb-to,.mb-gr{display:none!important}}'; document.head.append(st);
   window.PKMon = { MON: MON, diem: diem, ten: tenMon, chon: chon, dong: dong, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap, doi: doi };
   document.addEventListener('pk:parts', goc); document.addEventListener('pk:vao', moGui); goc(); moGui();
   /* bấm vào hình món (bảng vinh danh, phiếu khen…) thì nghe đọc tên món; hình nằm trong nút hoặc liên kết thì để yên cho nút chạy */
   document.addEventListener('click', function (e) { var i = e.target.closest && e.target.closest('.mb-i[data-mon]'); if (i && !i.closest('a,button,label')) { e.stopPropagation(); noi(['mon-' + i.dataset.mon]); } }, true);
   if (sm) { sm.addEventListener('load', goc); sm.addEventListener('error', function () { du = 1; goc(); }); }
+  addEventListener('pageshow', function (e) { if (e.persisted) goc(); });   /* làm xong bấm Back về danh sách: vẽ lại số gr */
   var cho; addEventListener('resize', function () { clearTimeout(cho); cho = setTimeout(goc, 200); });   /* đường ray vẽ lại khi đổi cỡ màn hình */
 })();
