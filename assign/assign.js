@@ -192,8 +192,6 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
     function fallback() { var ta = el('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
   }
-  /* câu + link thư mục hướng dẫn, nằm cuối tin nhắn giao bài. Giữ giống PKTeach.hd trong assign/teach.js */
-  var HD = '\n\nBa mẹ mở cho con xem từng bước: làm bài, chụp hình, copy hashtag, đăng bài và nuôi Boo nhận quà:\nhttps://drive.google.com/drive/folders/1Zp5QnrAf9i-4W8o9ZsC621qrhAvR2ipb';
   function pageTitle() {
     var h = document.querySelector('h1');
     var t = (h && h.textContent.trim()) || document.title || location.pathname;
@@ -1031,6 +1029,10 @@
   }
   function dayOfPage() { var m = location.pathname.match(/day[-_]?(\d+)/i) || pageTitle().match(/\bday\s*(\d+)/i); return m ? +m[1] : 0; }
   function opts(list, cur) { return list.map(function (o) { var v = typeof o === 'string' ? o : o[0], t = typeof o === 'string' ? o : o[1]; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join(''); }
+  function coTeach(ok, loi) {
+    if (window.PKTeach) return ok();
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=21'; sc.onload = ok; if (loi) sc.onerror = loi; document.head.appendChild(sc);
+  }
   function teacherDialog() {
     var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '';
     var m = modal('<h3>📤 Giao bài cho học sinh</h3>' +
@@ -1054,9 +1056,14 @@
     var nhac = function () {
       if (!isOffice() || !(hubMode() || assignable())) return;
       var o = m.q('.pka-nho'), lop = selC.value && selC.value !== '*' ? selC.value.split(' · ')[0] : '', u = hubMode() ? location.origin + location.pathname : cleanUrl(), ve = function () { if (m.bg.isConnected) PKTeach.nhac(o, lop ? { lop: lop, bai: [{ t: '', u: u }], xem: [u] } : null); };
-      if (window.PKTeach) return ve(); if (!lop) return;
-      var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=20'; sc.onload = nhac; document.head.appendChild(sc);
+      if (window.PKTeach) return ve(); if (lop) coTeach(nhac);
     };
+    /* mẫu tin nhắn giao bài (PKTeach.tin) và tên Day, tên bài giống Office (office/days.json); không tải được thì lấy từ trang */
+    var ngay = null, ngayP = hubMode() ? fetch(BASE + '../office/days.json').then(function (r) { return r.json(); }).then(function (D) {
+      var o = location.pathname.replace(/index\.html$/, '');
+      for (var k in D) D[k].forEach(function (x) { if (o === new URL(BASE + '../' + (x.p || 'kids/' + k + '/day' + x.d + '/'), location.href).pathname) ngay = x; });
+    }).catch(function () {}) : null;
+    if (ngayP) coTeach(function () {});
     selG.onchange = function () { fill(); nhac(); };
     selC.onchange = function () { txtC.style.display = selC.value === '*' ? '' : 'none'; if (selC.value === '*') txtC.focus(); nhac(); };
     loadClasses(endpoint()).then(function (j) { list = j; fill(); nhac(); }).catch(function () {
@@ -1079,12 +1086,16 @@
         var hp = new URLSearchParams(location.search), sph = shortParam(u, c, g, t, tDef); hp.delete('giao'); hp.delete('b'); hp.set(sph[0], sph[1]);
         var dayLink = location.origin + location.pathname + '?' + hp.toString();
         var names = lessonLinks().map(function (x) { return x.label; });
-        var text = 'Nhập tên con và bắt đầu làm bài nhé!\n' + t + ': ' + dayLink + '\n\n' + names.join('\n') + HD, o2 = m.q('.pka-out');
+        var gui = function () {
+        var text = PKTeach.tin(ngay && tDef ? ngay.t : t, dayLink, ngay && ngay.ex.length ? ngay.ex : names), o2 = m.q('.pka-out');
         o2.innerHTML = '<label>Tin nhắn gửi học sinh</label><div class="pka-link"></div><div class="pka-row"><button type="button" class="pka-b pka-cp">📋 Copy</button><a class="pka-b g" target="_blank" rel="noopener" style="text-decoration:none">👀 Thử như học sinh</a></div>';
         o2.querySelector('.pka-link').style.whiteSpace = 'pre-wrap';
         o2.querySelector('.pka-link').textContent = text;
         o2.querySelector('a').href = dayLink;
         var cp2 = o2.querySelector('.pka-cp'); cp2.onclick = function () { copy(text, cp2); }; copy(text, cp2);
+        };
+        var xong = function () { ngay ? gui() : ngayP.then(gui); };
+        coTeach(xong, function () { err.textContent = 'Chưa tạo được tin nhắn. Cô kiểm tra mạng rồi bấm lại nhé.'; });
         return;
       }
       var p = new URLSearchParams(location.search), sp1 = shortParam(u, c, g, t, tDef); p.delete('giao'); p.delete('b'); p.set(sp1[0], sp1[1]);
@@ -1119,7 +1130,7 @@
   function teachMode() {
     var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
     if (!EXAM || !on || window.PKTeach) return;
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=20'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=21'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
   }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
