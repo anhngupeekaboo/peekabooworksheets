@@ -100,5 +100,54 @@
    "2": "Unit 14: SB P112–117 · WB P112–117 · Geography Time!: SB, WB P118–119 · Picture dictionary: WB P135 · TB P136–143",
    "3": "Unit 15: SB P120–125 · WB P120–125 · Review 5: SB, WB P126–127 · Picture dictionary: WB P135 · TB P144–151"
   }
- }
+ },
+ "tinykids-a": {
+  "book": "Sách TinyKids A (Peekaboo)",
+  "units": {
+   "1": "New words P4 · Day 1–2: P5–13 · Day 3–4: P15–22 · Day 5–6: P23–27 · Day 7–8: P29–33 · Presentation picture: P34",
+   "2": "New words P36 · Day 9–10: P37–45 · Day 11–12: P47–53 · Day 13–14: P54–59 · Day 15–16: P61–65 · Presentation picture: P66",
+   "3": "New words P68 · Day 17–18: P69–77 · Day 19–20: P79–86 · Day 21–22: P87–93 · Day 23–24: P94–97 · Presentation picture: P98"
+  }
+ },
+ "smartkids-a": {
+  "book": "Sách SmartKids A (Peekaboo)",
+  "units": {
+   "1": "New words P4 · Day 1–2: P5–15 · Day 3–4: P16–21 · Day 5–6: P22–28 · Day 7–8: P29–34 · Presentation picture: P35–36",
+   "2": "New words P38 · Day 9–10: P39–47 · Day 11–12: P49–56 · Day 13–14: P57–62 · Day 15–16: P63–67 · Presentation picture: P68",
+   "3": "New words P70 · Day 17–18: P71–79 · Day 19–20: P81–88 · Day 21–22: P89–94 · Day 23–24: P95–99 · Presentation picture: P100"
+  }
+ },
+ "smartkids-b": {
+  "book": "Sách SmartKids B (Peekaboo)",
+  "units": {
+   "1": "New words P4 · Day 1–2: P5–13 · Day 3–4: P15–20 · Day 5–6: P21–28 · Day 7–8: P29–33 · Presentation picture: P34",
+   "2": "New words P36 · Day 9–10: P37–45 · Day 11–12: P47–52 · Day 13–14: P53–60 · Day 15–16: P61–65 · Presentation picture: P66",
+   "3": "New words P68 · Day 17–18: P69–77 · Day 19–20: P79–84 · Day 21–22: P85–92 · Day 23–24: P93–97 · Presentation picture: P98"
+  }
+ },
+ "smartkids-c": {
+  "book": "Sách SmartKids C (Peekaboo)",
+  "units": {
+   "1": "New words P4 · Day 1–2: P5–13 · Day 3–4: P15–21 · Day 5–6: P22–27 · Day 7–8: P29–33 · Presentation picture: P34",
+   "2": "New words P36 · Day 9–10: P37–45 · Day 11–12: P47–53 · Day 13–14: P54–59 · Day 15–16: P61–65 · Presentation picture: P66",
+   "3": "New words P68 · Day 17–18: P69–77 · Day 19–20: P79–85 · Day 21–22: P86–91 · Day 23–24: P93–97 · Presentation picture: P98"
+  }
+ },
+ "superkids-a": {
+  "book": "Sách SuperKids A (Peekaboo)",
+  "units": {
+   "1": "New words P4 · Day 1–2: P5–13 · Day 3–4: P15–20 · Day 5–6: P21–28 · Day 7–8: P29–33 · Presentation picture: P34",
+   "2": "New words P36 · Day 9–10: P37–45 · Day 11–12: P47–52 · Day 13–14: P53–60 · Day 15–16: P61–65 · Presentation picture: P66",
+   "3": "New words P68 · Day 17–18: P69–77 · Day 19–20: P79–84 · Day 21–22: P85–92 · Day 23–24: P93–97 · Presentation picture: P98"
+  }
+ },
+ "superkids-b": {
+  "book": "Sách SuperKids B (Peekaboo)",
+  "units": {
+   "1": "New words P4 · Day 1–2: P5–13 · Day 3–4: P15–20 · Day 5–6: P21–28 · Day 7–8: P29–33 · Presentation picture: P34",
+   "2": "New words P36 · Day 9–10: P37–45 · Day 11–12: P47–52 · Day 13–14: P53–60 · Day 15–16: P61–65 · Presentation picture: P66",
+   "3": "New words P68 · Day 17–18: P69–77 · Day 19–20: P79–84 · Day 21–22: P85–92 · Day 23–24: P93–97 · Presentation picture: P98"
+  }
+ },
+ "_ghi_chu_kids": "TinyKids, SmartKids, SuperKids: số trang đọc từ sách Peekaboo trên Drive (bản 24/12/2026): mục lục trang 2, dòng đầu \"Day x–y\" và số trang cuối từng trang. Trang trắng giữa các phần không tính. Đối chiếu 27/12/2026."
 }
