@@ -64,11 +64,15 @@
   var NHIEU = ['candies', 'cookies', 'bananas', 'apples', 'strawberries', 'donuts', 'pizzas', 'cupcakes', 'bubble teas', 'ice creams'];
   function chu(n, d) { return n + ' ' + (n > 1 ? NHIEU[d - 1] : MON[d - 1][0].toLowerCase()); }
   function tong(be) { var B = doc()[be] || {}, n = 0; for (var k in B) n += B[k]; return n; }
-  /* P: [[mã bài, đúng, tổng]] → { them, co } */
+  /* cấp độ trong tên lớp hoặc địa chỉ bài: 1 Pre-starters … 7 FCE; lớp mầm non 0; không rõ thì 99 (không thưởng) */
+  function cap(s) { var m = String(s || '').toLowerCase().replace(/^\/peekabooworksheets/, '').replace(/[\s_]+/g, '-').match(/(?:^|[\/-])(pre-starters|starters|movers|flyers|ket|pet|fce)(?=$|[\/\-\d])/); return m ? ['pre-starters', 'starters', 'movers', 'flyers', 'ket', 'pet', 'fce'].indexOf(m[1]) + 1 : /tiny|smart|super/i.test(s) ? 0 : 99; }
+  /* bài cao hơn cấp của lớp mà đúng từ 90%: thưởng 1gr, cao hơn từ 2 cấp: 2gr. Ghi thành một mã riêng <mã bài>/cao nên mỗi bài chỉ thưởng một lần */
+  function thuong(p) { var a = ai(), l = cap(a && a.lop), c = cap(p[0].replace(/#.*$/, '')); return !a || c === 99 || p[1] / p[2] < 0.9 - 1e-9 ? 0 : Math.max(0, Math.min(2, c - l)); }
+  /* P: [[mã bài, đúng, tổng]] → { them, cao: gr thưởng bài cấp cao hơn (không tính trong them), co } */
   function cong(be, P) {
-    var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1; P.forEach(function (p) { var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
+    var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
     try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(C, JSON.stringify([be, cuoi])); } catch (e) {}
-    var co = 0; for (var k in B) co += B[k]; if (them) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them) gui(be); try { localStorage.setItem('pk-mon-an', Date.now()); } catch (e) {} return { them: them, co: co };
+    var co = 0; for (var k in B) co += B[k]; if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); try { localStorage.setItem('pk-mon-an', Date.now()); } catch (e) {} return { them: them, cao: cao, co: co };
   }
   /* lưu cân nặng: gửi các bài đã làm của bé lên, nhận về bản đã gộp (mỗi bài giữ lần cao nhất). Gửi khi vừa được thêm đồ ăn, và mỗi 30 phút khi mở trang.
      Chưa gửi được (mất mạng) thì lần mở trang sau gửi lại. Khách, giáo viên: không gửi */
@@ -133,7 +137,7 @@
     '.mb-mua.k0 u{animation:mb-tung .62s ease-in-out 13}.mb-mua.k1 u{animation:mb-xoay 1.3s ease-in-out 6;transform-origin:50% 60%}.mb-mua.k2 u{animation:mb-dance 1s ease-in-out 8}.mb-mua.k3 u{animation:mb-bale 1.5s linear 5}.mb-mua.k4 u{animation:mb-shake .17s ease-in-out 46 alternate}@media(prefers-reduced-motion:reduce){.mb-mua u,.mb-mua b{animation:none!important}}' +
     '.mb-b{display:block;font-style:normal;flex:none}.mb-b svg{display:block;width:100%;height:100%}.mb-roi{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483640}@media print{.mb-roi{display:none}}.mb-i{display:block;width:30px;height:30px;flex:none}.mb-i svg{display:block;width:100%;height:100%}' +
     '.mb-g{position:absolute;top:-15px;right:-13px;width:30px;height:30px}.mb-n{position:absolute;right:-7px;bottom:-3px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#C2410C;border:2px solid #fff;box-sizing:border-box;color:#fff;font:800 11px/14px Nunito,sans-serif;text-align:center}.plist a.mb-co{position:relative;margin:8px 10px 2px 0}.hwa.mb-co,.htk a.mb-co{position:relative}.hwa .mb-g{top:-12px;right:-4px;width:36px;height:36px;z-index:2}.hwa.me .mb-g{right:auto;left:-15px}.hwa .mb-i{width:36px;height:36px}.htk .mb-g{top:-10px;right:-4px;z-index:2}.lst .mb-g{top:-11px;right:-7px;width:32px;height:32px;z-index:3}.lst .mb-i{width:32px;height:32px}.lcw .mb-g{top:1px;right:6px;width:26px;height:26px;z-index:2}.lcw .mb-i{width:26px;height:26px}'; document.head.append(st);
-  window.PKMon = { MON: MON, diem: diem, ten: function (d) { return MON[d - 1][0]; }, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai };
+  window.PKMon = { MON: MON, diem: diem, ten: function (d) { return MON[d - 1][0]; }, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap };
   document.addEventListener('pk:parts', goc); document.addEventListener('pk:vao', moGui); goc(); moGui();
   var cho; addEventListener('resize', function () { clearTimeout(cho); cho = setTimeout(goc, 200); });   /* đường ray vẽ lại khi đổi cỡ màn hình */
 })();
