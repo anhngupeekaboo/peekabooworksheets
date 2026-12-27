@@ -63,13 +63,13 @@ function lcNextTen(ten) {
 }
 /* buổi TEST của khoá; had = các buổi đã test trong khoá này */
 /* lớp KET, PET còn học lộ trình 2026 (cùng danh sách Y26 trong giaovien/cls.js); lớp KET, PET khác học Compact: Speaking test buổi 14, 30 */
-var LC_Y26 = ['KET B5', 'KET B9', 'KET C5', 'KET C6', 'PET C2', 'PET C3'];
+var LC_Y26 = ['KET B5', 'KET B9', 'KET C9', 'KET C5', 'KET C6', 'PET C2', 'PET C3'];
 function lcTests(ten, one, had) {
   if (lcTotal(ten) === 24) return [8, 16, 24];
   if (/^(KET|PET) /.test(ten) && LC_Y26.indexOf(ten) < 0) return [14, 30];
   var h = (had || []).filter(function (x) { return x < 28; });
   if (h.some(function (x) { return x >= 8 && x <= 12 || x >= 18; })) return [10, 20, 30];
-  if (h.length || !/^GRF (MOVERS|FLYERS)/.test(ten) || /\[[^\]]*\b15/.test(one)) return [15, 30];
+  if (h.length || !/^GRF (MOVERS|FLYERS|KET|PET)/.test(ten) || /\[[^\]]*\b15/.test(one)) return [15, 30];
   return [10, 20, 30];
 }
 /* nội dung buổi kế tiếp của một ô (chưa ghi trợ giảng: để trống cho người xếp lịch chọn) */
