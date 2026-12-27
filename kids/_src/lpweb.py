@@ -45,7 +45,7 @@ def page(title, body, css=''):
             f'<link rel="stylesheet" href="../theme/cam.css?v=4">{"<style>" + css + "</style>" if css else ""}</head><body>'
             f'<header class="bar1"><div class="wr"><a class="logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center" width="440" height="99"></a>'
             f'<nav aria-label="Main menu">{nav}</nav></div></header>{body}{FOOT}'
-            f'<script src="../assign/assign.js" defer></script></body></html>')
+            f'<script src="../assign/assign.js" defer></script><script src="../assign/in-script.js?v=2" defer></script></body></html>')
 
 
 def ex_of(slug):
@@ -101,7 +101,7 @@ OLD_VIDEO = re.compile(r'cũ|^MOVERS B\|Video B\d$')  # video bản cũ: không 
 LONG = 10  # script dài hơn số câu này: lesson plan chỉ hiện vài câu đầu + link mở toàn bộ script (trang in PDF có header, footer, logo chìm)
 
 
-def pres_cell(book, u, S, V, slug, n):
+def pres_cell(book, u, S, V, slug, n, uname=''):
     if not u: return '—'
     dk = slides.deck(slug, u['from'])
     sv = S.get((book, u['topic'])) or {}
@@ -109,16 +109,21 @@ def pres_cell(book, u, S, V, slug, n):
     R = sv.get('role play') or tpl_rp(u)
     url = f'../noidung/{slug}/{n}.html'
     out = ''
+    # cả bài nằm trong <template class=pk-fs>: assign/in-script.js gắn nút "In script" và in từ đây (cô chốt 27/12/2026)
+    full = lambda nhan, cls, li: f'<template class=pk-fs data-ten="{E_(uname)} · {nhan}"><ol class="{cls}">{"".join(li)}</ol></template>'
     if P:
-        cut = len(P) > LONG
-        out += '<b class=st>Presentation</b><ol class=sc>' + ''.join(f'<li>{E_(l)}</li>' for l in (P[:3] if cut else P)) + '</ol>'
+        cut = len(P) > LONG; li = [f'<li>{E_(l)}</li>' for l in P]
+        out += '<b class=st>Presentation</b><ol class=sc>' + ''.join(li[:3] if cut else li) + '</ol>'
         if cut: out += f'<a class=full href="{url}#presentation" target=_blank rel=noopener>📄 Full script ({len(P)} sentences)</a>'
+        out += full('Presentation', 'sc', li)
     if R:
-        cut = len(R) > LONG
-        out += '<b class=st>Role play</b><ol class="sc rp">' + ''.join(f'<li><b>{E_(l.get("speaker", ""))}:</b> {E_(l["text"])}</li>' for l in (R[:4] if cut else R)) + '</ol>'
+        cut = len(R) > LONG; li = [f'<li><b>{E_(l.get("speaker", ""))}:</b> {E_(l["text"])}</li>' for l in R]
+        out += '<b class=st>Role play</b><ol class="sc rp">' + ''.join(li[:4] if cut else li) + '</ol>'
         if cut: out += f'<a class=full href="{url}#roleplay" target=_blank rel=noopener>📄 Full role play ({len(R)} lines)</a>'
+        out += full('Role play', 'sc rp', li)
     for k, pt in enumerate(sv.get('parts') or [], 1):  # bài nói cả Unit: chỉ tên phần + link script + video (không lặp lời ở mọi chủ đề)
         out += f'<b class=st>{E_(pt["title"])}</b><a class=full href="{url}#part-{k}" target=_blank rel=noopener>📄 Script ({len(pt["lines"])} lines)</a>'
+        out += f'<template class=pk-fs data-ten="{E_(pt["title"])}"><ol class="sc rp">' + ''.join(f'<li>{"<b>" + E_(l["speaker"]) + ":</b> " if l.get("speaker") else ""}{E_(l["text"])}</li>' for l in pt['lines']) + '</ol></template>'
         if pt.get('url'): out += f'<a class=vd href="{E_(pt["url"])}" target=_blank rel=noopener>▶ Video</a><br>'
     if dk: out = f'<div style="margin:0 0 8px">{slides.link(dk)}</div>' + out
     if not out: out = '—'
@@ -166,7 +171,7 @@ def build():
                 rows += f'<tr><td class=unit colspan=5>{E_(uname)} · {rng}</td></tr>'
                 span = len(same); last = uname
                 gr = E_(u['grammar']) if u and u.get('grammar') else '—'
-                pr = pres_cell(book, u, S, V, slug, units.index(u) + 1 if u else 0)
+                pr = pres_cell(book, u, S, V, slug, units.index(u) + 1 if u else 0, uname)
                 gcell = f'<td class=pre rowspan={span}>{gr}</td><td rowspan={span}>{pr}</td>'
             else:
                 gcell = ''

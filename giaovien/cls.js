@@ -7,7 +7,7 @@
   function old(c) { return OLD.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* lớp KET, PET còn học lộ trình 2026 (giáo trình Prepare): thẻ lớp có nhãn xám "2026", link sang lesson plan và danh sách Day của lộ trình này.
      Lớp nào học xong lộ trình cũ thì xoá khỏi danh sách. */
-  var Y26 = ['KET B5', 'KET B9', 'KET C5', 'KET C6', 'PET C2', 'PET C3'];
+  var Y26 = ['KET B5', 'KET B9', 'KET C9', 'KET C5', 'KET C6', 'PET C2', 'PET C3'];
   function y26(c) { return Y26.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* đuôi của lộ trình trong tên lesson plan và trong office/days.json, và nhãn ghi sau tên cấp */
   function road(c) { return old(c) ? '-24' : y26(c) ? '-2026' : ''; }
@@ -22,12 +22,13 @@
   /* KET, PET Compact (không phải GRF, không phải lộ trình 2026): Speaking test buổi 14, 30. */
   function compact(c) { return /^(KET|PET)\b/i.test(String(c.level || c.lop).trim()) && !/^GRF/i.test(String(c.lop).trim()) && !y26(c); }
   /* Buổi Mock test theo file "Lộ trình test các cấp độ" của cô (27/12/2026). Cấp nào không có trong file thì không có Mock test.
-     PET theo sách mới chưa có trong file: giữ buổi 28 (Listening), 29 (Reading & Writing) như lesson plan. */
+     Cô chốt 27/12/2026: GRF Starters C và PET Compact theo lesson plan (GRF Starters C: Mock 5, 6, 7 ở buổi 7, 15, 23; PET Compact: buổi 28, 29);
+     GRF PET theo sườn GRF KET (8 + 9, 18 + 19, 28 + 29). File đã có dòng PET và GRF PET từ 27/12/2026. */
   function mocks(c) {
     if (/BỔ TRỢ/i.test(c.lop) || old(c)) return [];
     var g = /^GRF/i.test(String(c.lop).trim()) || /^GRF/i.test(String(c.level || '').trim()), m = String(c.level || c.lop).toUpperCase().replace(/^GRF\s*/, '').match(/^(STARTERS|MOVERS|FLYERS|KET|PET)\s*([ABC])/);
     if (!m) return [];
-    if (g) return m[1] === 'STARTERS' ? [23] : m[1] === 'PET' ? [] : [8, 9, 18, 19, 28, 29];
+    if (g) return m[1] === 'STARTERS' ? (m[2] === 'C' ? [7, 15, 23] : [23]) : [8, 9, 18, 19, 28, 29];
     if (m[1] === 'STARTERS') return m[2] === 'A' ? [] : [23];
     if (m[1] === 'MOVERS' || m[1] === 'FLYERS' || y26(c)) return m[2] === 'C' ? [29] : [];
     return m[1] === 'KET' ? [29] : [28, 29];
