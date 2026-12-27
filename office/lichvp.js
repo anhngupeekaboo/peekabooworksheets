@@ -33,7 +33,7 @@
     /* lịch TA của tuần đã chốt (từ tuần này trở đi) để đánh dấu ca trực bị trùng; không tải được thì lịch vẫn hiện như thường */
     function layTa(w) {
       if (TA[w] || w < mon(today) || w > lcAdd(mon(today), 35)) return cho_[w] || Promise.resolve(); var K = TA; K[w] = {};
-      return cho_[w] = post({ type: 'vc', tuan: w }).then(function (j) { if (!j.ok || !j.chot || !j.ta) return; K[w] = j.ta; if (K === TA && w === W) paint(); }).catch(function () {});
+      return cho_[w] = post({ type: 'vc', tuan: w }).then(function (j) { if (!j.ok || !j.chot || !j.ta) return; var ve = function (t) { K[w] = t; if (K === TA && w === W) paint(); }; ve(j.ta); return PKChonCa.taMoi(j.ta, w, post).then(ve); }).catch(function () {});
     }
     function names(ds) { var a = []; ds.forEach(function (d) { (S.nguoi[d] || S.mac).forEach(function (n) { if (a.indexOf(n) < 0) a.push(n); }); }); return a; }
     function col(n) { var i = S.mac.indexOf(n); return PKLich.VP[(i < 0 ? 5 : i) % PKLich.VP.length][1]; }

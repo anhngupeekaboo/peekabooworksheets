@@ -17,10 +17,11 @@
 .pths{font-weight:800;margin:8px 0 0}.pts{font-weight:800;margin:10px 0 0}
 .ptm .ptools,.ptm .fbm,.ptm .fb{display:none!important}
 .endc .res{margin:10px 0}
+.ptc5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.ptc5 .card{margin:0;border-top:9px solid var(--c);display:grid;gap:8px;align-content:start}.ptc5 h2{color:var(--c);margin:0;font-size:28px}.ptc5 p{margin:0 0 6px}.ptc5 a{font-weight:800;text-align:center;text-decoration:none;color:#32469D;border:2px solid #32469D;border-radius:12px;padding:11px 8px}.ptc5 .b1{background:#32469D;color:#fff}.ptn{text-align:center;font-weight:700;margin:16px 0}
 </style>
 <script src="../cambridge/assets/peek.js?v=2"></script>
 <script src="../cambridge/assets/exam.js?v=4"></script>
-<script src="../cambridge/assets/bank.js?v=17"></script>
+<script src="../cambridge/assets/bank.js?v=18"></script>
 <script src="tests.js?v=1"></script>
 </head>
 <body>
@@ -33,8 +34,19 @@
 <script>
 (function () {
   var q = new URLSearchParams(location.search), l = q.get('l'), d = +q.get('d'), t = window.PKPT && PKPT.test(l, d);
-  if (!t) { document.getElementById('app').innerHTML = '<section class="card">Không tìm thấy đề. Hỏi lại cô nhé.</section>'; return; }
-  BANK.app({ vault: '../cambridge/bank/' + l + '/', test: t, title: 'Placement Test', pt: true, level: l, no: d, inDe: q.get('in') === '1', assets: '../cambridge/assets/' });
+  var app = document.getElementById('app'), EP = 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  /* không có cấp độ: trang chọn, ai có link cũng vào được (trang chủ không có ô này). Speaking chỉ chấm trong tài khoản trung tâm */
+  if (!l) {
+    app.innerHTML = '<p class="ptn">Chọn cấp độ con đang học. Chưa chắc thì chọn cấp độ thấp hơn trước.</p><div class="ptc5">' + Object.keys(PKPT.L).map(function (k, i) {
+      var x = PKPT.L[k]; return '<section class="card" style="--c:' + ['#2563B8', '#C2410C', '#6B4FBF', '#1B7F4F', '#B3203A'][i] + '"><h2>' + x[0] + '</h2><p>' + x[1] + '</p><a class="b1" href="?l=' + k + '&d=' + (1 + Math.floor(Math.random() * 3)) + '&tu=1">Listening, Reading, Writing</a></section>';
+    }).join('') + '</div><p class="ptn">Listening, Reading and Writing: con tự làm, nộp xong có điểm ngay và gửi về Peekaboo.</p>';
+    return;
+  }
+  if (!t) { app.innerHTML = '<section class="card">Không tìm thấy đề. Hỏi lại cô nhé.</section>'; return; }
+  function mo() { BANK.app({ vault: '../cambridge/bank/' + l + '/', test: t, title: 'Placement Test', pt: true, level: l, no: d, g: q.get('g') || '', inDe: q.get('in') === '1', assets: '../cambridge/assets/' }); }
+  if (q.get('tu') !== '1' || /[#&]k=/.test(location.hash)) return mo();
+  fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: '{"type":"pt_tu"}' }).then(function (r) { return r.json(); }).then(function (j) { if (!j.key) throw 0; history.replaceState(null, '', location.pathname + location.search + '#k=' + encodeURIComponent(j.key)); mo(); })
+    .catch(function () { app.innerHTML = '<section class="card">Chưa mở được đề. Con tải lại trang sau ít phút nhé.</section>'; });
 })();
 </script>
 </body>

@@ -35,7 +35,7 @@
 
   /* ---------- khung trên ô lớp ---------- */
   function ve(t) {
-    var c = t.c, m = PKC.mocks(c), n = +c.buoi || 0, r = DS[kh(c.lop)], e = t.el; e.textContent = ''; e.className = 'mt-c' + (r ? ' x' : '');
+    var c = t.c, m = PKC.mocks(c), n = +c.buoi || 0, r = DS[kh(c.lop)], e = t.el; if (r && !VP && cu(r, m, n)) r = null; e.textContent = ''; e.className = 'mt-c' + (r ? ' x' : '');
     e.hidden = !SAN || !m.length || (!r && (VP || n < m[0])); if (e.hidden) return;
     var nut = function (chu, lop, f) { var b = el('button', { type: 'button', class: 'mt-b ' + lop }, [chu]); b.onclick = f; return b; };
     if (!r) {
@@ -45,6 +45,11 @@
     e.append(el('p', { class: 't' }, ['📝 Điểm Mock test · ' + so(r) + '/' + r.hs.length + ' bé']), el('small', {}, ['Trung bình lớp: ' + gon(r)]));
     if (VP) { e.append(nut('Xem điểm', 'n', function () { xem(r); })); if (!daNhan(r)) e.append(nutNhan(r)); else e.append(el('small', {}, ['✓ Đã nhận lúc ' + luc(r[TOI()].at) + (r[TOI()].ai ? ', ' + r[TOI()].ai : '')])); return; }
     e.append(el('small', {}, [r.vp || r.tong ? '✓ ' + [r.vp && 'Văn phòng đã nhận lúc ' + luc(r.vp.at), r.tong && 'Quản lý đã nhận lúc ' + luc(r.tong.at)].filter(Boolean).join('. ') : 'Đã gửi lúc ' + luc(r.at) + ', chờ văn phòng nhận']), nut('Xem hoặc sửa điểm', 'n', function () { nhap(c, r); }));
+  }
+  /* lớp có 3 đợt Mock test (GRF): tới đợt mới thì điểm của đợt trước không tính nữa, ô lớp nhắc ghi điểm lại */
+  function cu(r, m, n) {
+    var qua = m.filter(function (x) { return x <= n; }).pop(), d = new Date(String(r.at).slice(0, 10) + 'T00:00:00');
+    return m.length > 2 && !!qua && +d > 0 && (new Date() - d) / 864e5 > 14 + (n - qua) * 3.5;
   }
   function homNay(c) { return String(c.days || '').split(/\s*[–-]\s*/).indexOf(['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date().getDay()]) >= 0; }
   function the(c) { var t = { c: c, el: el('div', { class: 'mt-c', hidden: '' }) }; o.push(t); ve(t); return t.el; }

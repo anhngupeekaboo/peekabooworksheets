@@ -7,7 +7,7 @@
   function old(c) { return OLD.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* lớp KET, PET còn học lộ trình 2026 (giáo trình Prepare): thẻ lớp có nhãn xám "2026", link sang lesson plan và danh sách Day của lộ trình này.
      Lớp nào học xong lộ trình cũ thì xoá khỏi danh sách. */
-  var Y26 = ['KET B5', 'KET B9', 'KET C6', 'PET C2', 'PET C3'];
+  var Y26 = ['KET B5', 'KET B9', 'KET C5', 'KET C6', 'PET C2', 'PET C3'];
   function y26(c) { return Y26.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* đuôi của lộ trình trong tên lesson plan và trong office/days.json, và nhãn ghi sau tên cấp */
   function road(c) { return old(c) ? '-24' : y26(c) ? '-2026' : ''; }
@@ -19,10 +19,21 @@
     var l = String(c.level || c.lop).toUpperCase();
     return /STARTERS|KIDS/.test(l) ? 24 : /MOVERS|FLYERS|KET|PET/.test(l) ? 30 : 0;
   }
-  /* KET, PET Compact (không phải GRF, không phải lộ trình 2026): Speaking test buổi 14, 30; Mock test buổi 28 (Listening), 29 (Reading & Writing).
-     Khoá 30 buổi khác: Mock test buổi 29. */
+  /* KET, PET Compact (không phải GRF, không phải lộ trình 2026): Speaking test buổi 14, 30. */
   function compact(c) { return /^(KET|PET)\b/i.test(String(c.level || c.lop).trim()) && !/^GRF/i.test(String(c.lop).trim()) && !y26(c); }
-  function mocks(c) { return total(c) !== 30 ? [] : compact(c) ? [28, 29] : [29]; }
+  /* Buổi Mock test theo file "Lộ trình test các cấp độ" của cô (27/12/2026). Cấp nào không có trong file thì không có Mock test.
+     PET theo sách mới chưa có trong file: giữ buổi 28 (Listening), 29 (Reading & Writing) như lesson plan. */
+  function mocks(c) {
+    if (/BỔ TRỢ/i.test(c.lop) || old(c)) return [];
+    var g = /^GRF/i.test(String(c.lop).trim()) || /^GRF/i.test(String(c.level || '').trim()), m = String(c.level || c.lop).toUpperCase().replace(/^GRF\s*/, '').match(/^(STARTERS|MOVERS|FLYERS|KET|PET)\s*([ABC])/);
+    if (!m) return [];
+    if (g) return m[1] === 'STARTERS' ? [23] : m[1] === 'PET' ? [] : [8, 9, 18, 19, 28, 29];
+    if (m[1] === 'STARTERS') return m[2] === 'A' ? [] : [23];
+    if (m[1] === 'MOVERS' || m[1] === 'FLYERS' || y26(c)) return m[2] === 'C' ? [29] : [];
+    return m[1] === 'KET' ? [29] : [28, 29];
+  }
+  /* [8, 9, 18, 19] → "8 + 9 · 18 + 19" */
+  function mockTxt(c) { return mocks(c).map(function (x, i, a) { return (i ? (x === a[i - 1] + 1 ? ' + ' : ' · ') : '') + x; }).join(''); }
   /* các buổi test speaking của khoá, theo lịch dạy thật: khoá 24 buổi test buổi 8, 16, 24; khoá 30 buổi test buổi 15, 30;
      GRF 30 buổi test buổi 10, 20, 30. Buổi test gần nhất trên lịch (c.lt) lệch 1-2 buổi thì lấy theo lịch */
   function tests(c) {
@@ -41,7 +52,7 @@
       kids = [el('span', { class: 'br', 'aria-hidden': 'true' }, [el('i', { style: 'width:' + Math.round(w) + '%' })]), el('b', {}, [(ok ? '✓ ' : '🗣 ') + 'Test ' + (i + 1)]), el('small', {}, ['Lesson ' + x])];
       if (next && nt && (day0 || nt.d > today())) kids.push(el('small', { class: 'dt' }, [(nt.sure ? '' : '~ ') + nt.d.toLocaleString('en', { weekday: 'short' }) + ' ' + dm(nt.d)]));
       return el('div', { class: ok ? 'ok' : next ? 'nxt' : '', style: 'flex:' + len + ' 1 0' }, kids);
-    }))].concat(total(c) === 30 ? [el('p', { class: 'mk1' }, [(n >= 29 ? '✓' : '📝') + ' Mock test · Lesson ' + mocks(c).join(' + ')])] : []);
+    }))].concat(mocks(c).length ? [el('p', { class: 'mk1' }, [(n >= mocks(c).slice(-1)[0] ? '✓' : '📝') + ' Mock test · Lesson ' + mockTxt(c)])] : []);
   }
   function lessons(c, day0) {
     var n = +c.buoi || 0, t = total(c), out = [];
@@ -101,7 +112,7 @@
     if (sp1) return { k: 'sp', t: '⏰ Tomorrow: Speaking test' };
     return null;
   }
-  function soonTag(c) { var x = soon(c); return x ? [el('div', { class: 'nx nx-' + x.k, title: x.k === 'mk' ? 'Lesson ' + (+c.buoi + 1) + ' of 30' : '' }, [x.t])] : []; }
+  function soonTag(c) { var x = soon(c); return x ? [el('div', { class: 'nx nx-' + x.k, title: x.k === 'mk' ? 'Lesson ' + (+c.buoi + 1) + ' of ' + total(c) : '' }, [x.t])] : []; }
   /* opt.noSoon: trang giáo viên không hiện thông báo test (⏰ Tomorrow / 📍 Today) cho gọn */
   function card(c, links, opt) {
     var lite = opt && opt.noSoon;

@@ -159,6 +159,25 @@ def split_def(o):
     return o, ''
 
 
+def nghia(items, key):
+    """Sửa nghĩa theo nghia.json: {"cấp/Day": {từ gốc: [từ, nghĩa tiếng Anh, nghĩa Việt] hoặc null (bỏ thẻ)}}.
+    Nghĩa dạng "tiếng Anh — tiếng Việt" thì chuyển phần tiếng Việt sang mặt sau thẻ."""
+    fix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nghia.json'))).get(key)
+    if fix is None: return items
+    out = []
+    for it in items:
+        if it['word'] in fix:
+            if fix[it['word']] is None: continue
+            it['word'], it['def'], it['vi'] = fix[it['word']]
+        else:
+            for t in (it['def'], it['vi']):
+                if ' — ' in t:
+                    it['def'], it['vi'] = [x.strip() for x in t.split(' — ', 1)]
+                    break
+        out.append(it)
+    return out
+
+
 def load_text(spec, d):
     """Cấp Movers/Flyers: Wordwall toàn chữ → từ vựng {word, def, vi, src} + câu trắc nghiệm gốc."""
     vocab, order, mcq = {}, [], []
@@ -200,6 +219,7 @@ def load_text(spec, d):
     rnd = random.Random(spec['slug'] + d['day'])
     if len(items) > 20: items = sorted(rnd.sample(items, 20), key=items.index)
     if len(mcq) > 20: mcq = sorted(rnd.sample(mcq, 20), key=mcq.index)
+    items = nghia(items, f"{spec['slug']}/{d['day']}")
     for it in items:
         it['sub'] = it['def'] or it['vi']
     return items, mcq
@@ -247,7 +267,7 @@ def gram_qs(d):
             t, *o = ln.split('|')
             idx = list(range(len(o))); rnd.shuffle(idx)
             hint = ex.split(' → ')[0]
-            why = [x['gloss'][w] for w in o[1:] if x['gloss'].get(w)]
+            why = [x['gloss'][w] for w in o[1:] if x['gloss'].get(w) and not (x['gloss'][w].startswith('she →') and 'she' not in t.lower())]
             why = list(dict.fromkeys(why))
             qs.append({'text': t, 'options': [o[i] for i in idx], 'answer': idx.index(0), 'hint': hint,
                        'explain': ex + (' Các lựa chọn khác sai: ' + ' '.join(why) if why else '')})
@@ -357,7 +377,7 @@ def write_day(spec, d, items, L):
     open(os.path.join(base_dir, 'index.html'), 'w').write(HUB.format(
         title=html.escape(title), book=spec['book'], sk='../../../superkids/', rt='../../../',
         crumb=f'<a href="../">{spec["book"]}</a>',
-        body=f'<p class="lead">{html.escape(", ".join(it["word"] for it in items[:12]))}</p>{res}<div class="lessons">{cards}</div>'))
+        body=f'<p class="lead">{html.escape(", ".join(it["word"] for it in items))}</p>{res}<div class="lessons">{cards}</div>'))
 
 
 def write_level(spec):
@@ -554,6 +574,8 @@ def mcq_pages(mcq, title, note='', theory=None):
 
 def shell(spec, d, body, num):
     name, uc, ubg = spec['units'][str(d['unit'])]
+    r = re.match(r'Review – Unit (\d+-\d+)$', d['title'])  # buổi ôn nhiều unit: đầu trang PDF ghi đúng các unit được ôn
+    if r: name = 'REVIEW: UNIT ' + r[1]
     bk = spec['book'].split(' ')
     title = ctitle(bk[0]) + ('&nbsp;<span style="color:#1e4f9c">' + ' '.join(bk[1:]) + '</span>' if len(bk) > 1 else '')
     logo = 'file://' + os.path.join(ROOT, 'superkids/assets/logo.png')

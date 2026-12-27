@@ -1,0 +1,720 @@
+# 3/around-the-world | l
+This country is very big. Its flag is red with yellow stars. | China | Spain | Brazil
+People in this country speak Spanish. It is next to the USA. | Mexico | Turkey | England
+People from Turkey are this. | Turkish | Russian | English
+He comes from Brazil, so he is this. | Brazilian | Chinese | Turkish
+People in England and America speak this language. | English | Russian | Spanish
+Madrid is a big city in this country. | Spain | China | Mexico
+People from Argentina are this. | Argentinian | Mexican | American
+Moscow is a big city in this country. | Russia | Brazil | Argentina
+# 3/family-tree | q
+My father's mother is my ___. | grandmother | sister | aunt
+Dad's brother is my ___. | uncle | grandfather | son
+Mum's sister is my ___. | aunt | cousin | brother
+My aunt's son is my ___. | cousin | uncle | father
+Mr and Mrs Hill have two children, a son and a ___. | daughter | mother | uncle
+My mum is married to my dad. He is her ___. | husband | brother | son
+My ___ are Mum's mum and dad. | grandparents | parents | cousins
+The ___ is only two months old. | baby | grandfather | aunt
+# 3/home-sweet-home | m
+you wash your body in this | bath
+you sit here with your family to watch TV | sofa
+you go up and down these in a house | stairs
+you look at your face in this | mirror
+you turn this on when it is dark | lamp
+you wash your hands and have a shower here | bathroom
+you put your clothes in this | wardrobe
+flowers and trees grow outside here | garden
+# 3/pack-your-bag | q
+It is cold. Put on your hat and ___. | gloves | keys | pens
+I'm thirsty. Where is my water ___? | bottle | book | scarf
+I can't open the door. I haven't got my ___. | keys | gloves | bananas
+She pays for the ice cream with ___. | money | paper | sweets
+I read a good ___ on the train. | book | wallet | bottle
+Take a ___. You can take photos at the zoo. | camera | scarf | key
+There is a bar of ___ in my bag. It is sweet. | chocolate | pencil | water
+Your ___ is ringing. It's Mum! | phone | wallet | bag
+# 3/im-good-at-it | l
+You do this when you make dinner. | cook | sail | swim
+You do this with a pencil and paper. | draw | cook | run
+You do this in a pool or in the sea. | swim | speak | draw
+You do this on a boat with the wind. | sail | read | sing
+You hear music with these. | ears | eyes | legs
+You smell flowers with this. | nose | mouth | hand
+You do this with a book. | read | swim | sail
+You have five of these on one hand. | fingers | feet | teeth
+# 3/at-the-table | q
+Can I have a glass of ___? I'm thirsty. | water | bread | cheese
+There is ___ on my bread. It is white or yellow and made from milk. | cheese | soup | juice
+I eat ___ and butter for breakfast. | bread | milk | tea
+Do you want ___ with your burger? They are made from potatoes. | chips | cakes | grapes
+Drink your orange ___. It is good for you. | juice | soup | rice
+It's cold today, so I'm having hot tomato ___. | soup | salad | ice cream
+We eat birthday ___ at a party. | cake | carrots | soup
+Eat your ___, like carrots and beans. | vegetables | sweets | biscuits
+# 3/my-busy-day | m
+the first thing you do in the morning | wake up
+make your teeth clean | brush your teeth
+eat in the morning | have breakfast
+put on your shirt and trousers | get dressed
+take a bus to your class | go to school
+eat in the middle of the day | have lunch
+do work from your teacher at home | do your homework
+close your eyes at night | go to sleep
+# 3/class-time | l
+In this lesson, you learn about kings and queens from long ago. | history | sport | music
+In this lesson, you use paint and brushes. | art | maths | history
+In this lesson, you add numbers. | maths | English | art
+In this lesson, you learn about mountains and rivers in other countries. | geography | music | maths
+In this lesson, you run, jump and play football. | sport | science | art
+In this lesson, you play the piano and sing. | music | geography | history
+This person helps you learn at school. | teacher | farmer | driver
+You sit in this room at school with your friends. | classroom | kitchen | garage
+# 3/get-active | m
+a game with eleven players in a team; you kick the ball | football
+throw the ball through a high ring | basketball
+move your body to music | dancing
+go somewhere on foot | walking
+move through water with your arms and legs | swimming
+ride on two wheels | cycling
+hit a ball over a net with a racket | tennis
+eat apples, bananas and carrots every day | healthy food
+# 3/after-the-bell | b
+My sister cooks dinner on Fridays.
+I feed the cat every morning.
+He is learning how to cook.
+We go horse riding with our cousins.
+She writes games on her computer.
+Dad and I walk the dog.
+I like acting in school plays.
+Can you help me wash the plates?
+# 3/show-time | q
+Let's go to the ___ and watch a film. | cinema | bakery | bank
+She sings a ___ about her dog. | song | text | laptop
+My ___ is loud. You can hear the music in the garden. | speaker | film | book
+I sent Mum a ___ from my phone. | text | tablet | concert
+The band plays the ___ and the drums. | guitar | movie | screen
+Turn on the TV. My favourite ___ is on now. | programme | headphones | pencil
+Ben is drawing on his ___ with his finger. | tablet | song | concert
+We danced and sang at the pop ___. | concert | text | laptop
+# 3/at-work | m
+you eat meat with this; you hold it in your left hand | fork
+you cut bread with this | knife
+you eat ice cream with this | spoon
+the food is on this | plate
+the person who looks after your teeth | dentist
+the person who drives a bus | driver
+the person who cooks in a restaurant | cook
+the person who teaches children | teacher
+# 3/out-in-town | q
+The doctors work in a big ___. | hospital | cinema | zoo
+We saw an old Egyptian cat in the ___. | museum | swimming pool | station
+The train is at the ___. Run! | station | university | supermarket
+Mum buys milk and eggs at the ___. | supermarket | hospital | museum
+My brother is nineteen. He studies at the ___. | university | cinema | farm
+Bring your swimsuit. We're going to the ___. | swimming pool | library | station
+You can read lots of books in the ___. | library | pool | café
+We had juice and cake in a ___. | café | station | hospital
+# 3/on-the-road | l
+It has two wheels, and you ride it with your legs. | bike | car | plane
+It has wings, and it takes people to other countries. | plane | bus | tram
+It is long. It goes on rails and stops at stations. | train | taxi | boat
+It goes on water. | boat | car | bike
+It is a car. You pay the driver. | taxi | train | tram
+Lots of children go to school in this. It is big and has many seats. | bus | plane | boat
+This person drives a bus or a taxi. | driver | nurse | cook
+You wait here for a plane. | airport | bus stop | river
+# 3/wardrobe | q
+It's hot today. I'm wearing a T-shirt and ___. | shorts | gloves | a coat
+He is tall and ___. He isn't fat. | slim | short | cheap
+Tina has long ___ hair. It is yellow. | fair | dark | old
+Look at your ___! It's three o'clock. | watch | belt | sock
+My socks and ___ are under the bed. | shoes | shirt | hat
+The girls are wearing pretty ___ at the party. | dresses | tents | keys
+My grandad is eighty. He is ___. | old | young | new
+It's raining, so she is wearing her ___. | raincoat | swimsuit | watch
+# 3/at-the-shops | m
+you write about your day in this book | diary
+you give this to a friend on their birthday; there is a picture on it | card
+it smells nice, and people put it on their skin | perfume
+children like eating these, but they are bad for teeth | sweets
+not expensive | cheap
+the person who sells things in a shop | shop assistant
+you put your shopping in this | bag
+coins and notes | money
+# 3/rivers-and-hills | l
+You can swim in the sea and play in the sand here. | beach | forest | mountain
+You can see lots of trees here. | forest | river | beach
+It is very high, and people climb it. | mountain | garden | lake
+Fish live in this long water. | river | field | tree
+You see farms and cows here. | countryside | city | cinema
+Birds make their homes in this. | tree | river | sand
+You grow flowers next to your house here. | garden | mountain | sea
+Parrots and monkeys live in this hot, wet place. | rainforest | city | garden
+# 3/rain-or-shine | m
+the hottest part of the year | summer
+the coldest part of the year | winter
+it moves the trees and your kite | wind
+white, cold and good for making a snowman | snow
+the big yellow light in the sky | sun
+water falling from the sky | rain
+you hold this over your head when it is wet outside | umbrella
+the month after July | August
+# 3/describe-it | q
+The bag is full of books. It is very ___. | heavy | quiet | sunny
+This sum is very ___. I can do it in one minute. | easy | hard | dirty
+I ran for an hour. Now I'm ___. | tired | new | fast
+A race car is very ___. | fast | slow | weak
+Turn the music down! It's too ___. | loud | clean | slow
+Wash your hands. They are ___. | dirty | easy | clean
+Ssh! Be ___. The baby is sleeping. | quiet | loud | strong
+My ___ shoes are from the shop. I got them today. | new | old | tired
+# 3/into-the-jungle | l
+It is very big and grey, and it has a long nose. | elephant | tiger | rabbit
+It is long and thin, and it has no legs. | snake | bear | lion
+It is orange with black stripes. | tiger | elephant | monkey
+It has two wings and can fly. | bird | snake | lion
+It eats bananas and climbs trees. | monkey | rabbit | elephant
+It has long ears and hops. | rabbit | tiger | bird
+It is a big brown animal, and it likes honey. | bear | snake | bird
+It has a lot of hair around its face, and it is very loud. | lion | rabbit | snake
+# 4/game-on | l
+You wear these on your feet to move on ice. | skates | gloves | trainers
+You play this in a pool or the sea without a ball. You move your arms and legs. | swimming | hockey | cycling
+Two teams play this with an oval ball. They can run with it. | rugby | tennis | golf
+You stand on a board on the sea. | surfing | snowboarding | skating
+You need snow and a board for this. | snowboarding | sailing | surfing
+You hit a small white ball over a table. | table tennis | volleyball | rugby
+You need a bike and a helmet for this. | cycling | badminton | sailing
+You hit a shuttlecock over a net in this game. | badminton | hockey | baseball
+# 4/day-by-day | q
+I ___ my teeth after breakfast. | brush | tidy | wear
+My alarm ___ off at half past six. | goes | gets | puts
+It is late. ___ off the light and go to sleep. | Turn | Get | Leave
+Dad ___ me to school in the car. | takes | brings up | wakes
+She ___ up at seven on school days. | gets | puts | goes
+I ___ a shower before I go to bed. | have | do | make
+We ___ home at eight and walk to the bus stop. | leave | arrive | stay
+Please ___ your bed before you go out. | make | do | have
+# 4/turn-it-up | m
+it has six strings, and you play it with your fingers | guitar
+the person who sings in a band | singer
+the person who hits the drums | drummer
+people who love a band and go to its shows | fans
+a big show with live music | concert
+fast music with words that people speak | hip-hop
+loud music with electric guitars | rock
+a small instrument with four strings that you hold under your chin | violin
+# 4/how-does-it-feel | m
+how you feel when you win a prize | happy
+how you feel when there is nothing to do | bored
+how you feel when you see a ghost in a film | scared
+how you feel when someone breaks your phone | angry
+how you feel after a very long walk | tired
+how you feel before a big test | nervous
+very, very good | awesome
+not right | wrong
+# 4/back-in-time | b
+The castle has more than one hundred rooms.
+The fire started in a small bakery.
+People travelled by horse in those days.
+The king lived here for twenty years.
+They built the museum next to the river.
+We climbed the stairs to the top.
+The queen wore a long red dress.
+There were no cars in the city.
+# 4/dream-careers | q
+A ___ looks after sick people in a hospital. | nurse | model | farmer
+The ___ showed me his paintings. | artist | dentist | customer
+My tooth hurts, so I'm going to see the ___. | dentist | cook | manager
+The ___ stopped the car because it was too fast. | police officer | artist | cook
+The ___ helped the actors with their hair. | hairdresser | farmer | pilot
+I love flying. I want to be a ___. | pilot | dentist | shop assistant
+The ___ fixed Dad's car. | mechanic | model | nurse
+A ___ writes stories for newspapers. | journalist | farmer | driver
+# 4/time-to-travel | l
+You need this to get on a train. | ticket | postcard | guide
+You carry cars and people across the sea in this. | ferry | coach | plane
+This person shows visitors around a city. | tour guide | dentist | cook
+You go here to catch a plane. | airport | bus stop | museum
+You sleep here when you are on holiday. | hotel | airport | station
+You put your clothes in this when you travel. | suitcase | ticket | map
+It shows you where the streets are. | map | passport | ferry
+You show this when you go into another country. | passport | receipt | menu
+# 4/my-space | q
+I hung my coat in the ___. | wardrobe | bath | mirror
+There is a soft ___ on my bed for my head. | pillow | shelf | lamp
+I do my homework at my ___. | desk | curtain | sink
+The cat is sleeping on the ___ in front of the fire. | carpet | ceiling | shelf
+Put the ___ on the wall so we can see it. | poster | blanket | drawer
+Open the ___ and let some fresh air in. | window | cupboard | diary
+My socks are in the top ___. | drawer | mirror | curtain
+Switch on the ___. I want to read in bed. | lamp | pillow | poster
+# 4/style-and-fabric | q
+Put your phone in your ___. | pocket | button | scarf
+It is sunny, so take your ___. | sunglasses | gloves | boots
+This shirt is too small. I need a bigger ___. | size | price | colour
+Can I ___ on these jeans, please? | try | take | get
+Her ring is made of ___. | gold | cotton | wool
+I ___ off my wet shoes at the door. | took | put | tried
+The bottle is made of ___. Be careful, it can break. | glass | wool | leather
+We ___ old paper to make new books. | recycle | wear | sew
+# 4/the-market | m
+the person who buys things | customer
+the person who works in a shop | shop assistant
+a small paper that shows what you paid | receipt
+coins and notes, not cards | cash
+a time when shops sell things for less | sale
+how much something costs | price
+a list of food and steps for cooking | recipe
+a man keeps his money and cards in this | wallet
+# 4/in-the-kitchen | q
+Cut the bread with a sharp ___. | knife | spoon | plate
+We keep the milk cold in the ___. | fridge | oven | cupboard
+The cake is in the ___. It will be ready soon. | oven | fridge | sink
+Would you like ___ sugar in your tea? | some | many | a
+How ___ eggs do we need for the cake? | many | much | long
+These lemons taste very ___. | sour | sweet | noisy
+I made a cheese ___ for lunch. | sandwich | soup | juice
+The curry is too ___. I need some water! | spicy | cold | small
+# 4/smart-world | m
+a computer that you can carry in your bag | laptop
+the part with letters and numbers that you type on | keyboard
+a secret word that opens your computer | password
+a message that you send from a computer | email
+a place on the internet with pages to read | website
+you use this to take photos | camera
+to write with your fingers on a computer | type
+to look for something on the internet | search
+# 4/feel-better-soon | q
+I have a ___. I ate too many sweets. | stomach ache | haircut | race
+You are hot. I think you have a ___. | temperature | rest | medicine
+Take this ___ three times a day. | medicine | cold | exercise
+He fell off his bike and broke his ___. | arm | hair | voice
+Stay in ___ and drink lots of water. | bed | school | town
+If you want to be healthy, do some ___. | exercise | medicine | chips
+My head hurts. I have a ___. | headache | toothache | cough
+I hope you get ___ soon! | well | good | ill
+# 4/work-it-out | m
+you go here to borrow books | library
+you go here to send a letter | post office
+you go here to get medicine | chemist
+you go here to see old things | museum
+you go here to eat dinner with friends | restaurant
+you go here to play football or tennis | sports centre
+you go here to get petrol | petrol station
+you go here to watch a play | theatre
+# 4/planet-earth | q
+Boats sail on the ___. | sea | sky | hill
+In autumn, the ___ fall from the trees. | leaves | stars | stones
+There was a big ___, and we heard thunder. | storm | wave | island
+Look at the ___ in the sky after the rain! It has seven colours. | rainbow | moon | cloud
+There is land with water all around it. It is an ___. | island | ocean | umbrella
+The ___ comes out at night. | moon | sun | rainbow
+It is dry in the ___, and there is a lot of sand. | desert | forest | lake
+We walked up the ___ to see the village below. | hill | river | sea
+# 4/creature-corner | l
+It says "moo" and gives us milk. | cow | chicken | bear
+This animal lives in the sea and is very clever. It isn't a fish. | dolphin | lion | mouse
+It is very tall and eats leaves from trees. | giraffe | rabbit | horse
+You can ride this animal, and it runs fast. | horse | chicken | mouse
+It is a pet, and it barks. | dog | cat | parrot
+It is slow and has a hard shell. | tortoise | monkey | rabbit
+It is a black and white animal like a horse. | zebra | tiger | bear
+It makes honey. | bee | duck | snake
+# 4/on-the-screen | q
+Who is the ___ of the talent show this year? | winner | channel | stage
+The ___ clapped at the end of the show. | audience | prize | channel
+Change the ___, please. I don't like this programme. | channel | winner | singer
+The singers were standing on the ___. | stage | screen | prize
+She won first ___ in the dance competition. | prize | show | final
+I watch the ___ at six to learn what happened today. | news | cartoon | game
+My little brother loves ___ like Tom and Jerry. | cartoons | interviews | adverts
+The ___ in this film is very famous. She played a queen. | actress | audience | channel
+# 4/read-all-about-it | m
+the person who takes things that are not theirs | thief
+the person who tries to find who did a crime | detective
+the person who writes stories for a newspaper | reporter
+words and pictures that try to sell you something | advertisement
+questions and answers with a famous person | interview
+what a person thinks about a new book or film | review
+money that you get for helping someone | reward
+a story in pictures with words in bubbles | comic
+# 4/school-days | l
+You wear this at school, and all the students have the same one. | uniform | pyjamas | costume
+You do this when you want to ask the teacher a question. | put up your hand | go to bed | tidy your room
+You have a rest and play between lessons at this time. | break | midnight | exam
+You keep your pens in this. | pencil case | locker room | notebook
+The teacher writes on this in front of the class. | board | chair | bag
+You get this when your answers are all correct. | full marks | a bad mark | a cold
+You use this to find what a word means. | dictionary | calculator | ruler
+You do this before a test. | study | shout | sleep in class
+# 4/close-to-me | m
+your father's sister | aunt
+your mother's brother | uncle
+your uncle's daughter | cousin
+your brother's daughter | niece
+your sister's son | nephew
+the man a woman is married to | husband
+the person who lives next door | neighbour
+your mum, your dad, your brothers and your sisters | family
+# 5/meet-the-class | l
+You are like this if you don't talk much. | quiet | noisy | funny
+You are like this if you always help other people. | helpful | lazy | rude
+You are like this if you never do your work. | lazy | active | clever
+You are like this if you make people laugh. | funny | serious | shy
+You are like this if you learn things quickly. | clever | boring | lazy
+You are like this if you are happy to give and share things. | generous | mean | quiet
+It is the name that all your family have. | surname | nickname | username
+It is the first language that you learn at home. | mother tongue | second language | homework
+# 5/wild-places | q
+Lions sleep for up to twenty hours a ___. | day | minute | second
+We saw camels in the hot, dry ___. | desert | waterfall | ocean
+A small ___ lies in the middle of the lake. | island | valley | volcano
+The water falls fifty metres at this famous ___. | waterfall | desert | forest
+Don't go near the ___! It could erupt at any time. | volcano | field | wood
+Monkeys were jumping from tree to tree in the ___. | jungle | sea | cave
+It was completely dark inside the ___. | cave | beach | path
+Follow this ___ through the wood to reach the lake. | path | leaf | wave
+# 5/tickets-please | m
+a room for two people in a hotel | double room
+the place where a train stops and you get on | platform
+a long trip by ship for a holiday | cruise
+you show this small book when you travel to another country | passport
+the place in a hotel where you ask for your key | reception
+a person who travels for fun | tourist
+bags and suitcases | luggage
+arriving later than planned | delayed
+# 5/where-we-live | q
+Our flat is on the third ___. | floor | roof | gate
+We don't have a house. We live in a ___. | flat | garage | drawer
+Take the ___. There are ten floors! | lift | sink | shelf
+The bathroom is ___, so we can't use it now. | busy | tiny | bright
+My room is very ___ because it has two big windows. | bright | dark | noisy
+There is a thick ___ on the floor. | carpet | curtain | ceiling
+We park our car in the ___. | garage | kitchen | attic
+Lock the front ___ when you go out. | door | lamp | sofa
+# 5/learning-life | b
+Geography is the most interesting subject for me.
+We have drama twice a week.
+Which subject do you like best?
+Our science teacher explains everything very clearly.
+You must not use your phone in class.
+She got the best mark in chemistry.
+I forgot to bring my history homework.
+They are doing an experiment in the lab.
+# 5/what-is-it-made-of | l
+Windows and bottles are often made of this. | glass | wool | wood
+Tables and doors are often made of this. It comes from trees. | wood | plastic | cotton
+Shoes, belts and bags are often made of this. | leather | paper | glass
+Coins and keys are made of this. | metal | cotton | wood
+Expensive rings and winners' medals are made of this. | gold | plastic | wool
+A ball has this shape. | round | square | flat
+A pillow feels like this. | soft | hard | sharp
+A feather is like this, so you can lift it easily. | light | heavy | wet
+# 5/under-the-stars | q
+We put up our ___ next to the river. | tent | torch | snack
+It got dark, so I turned on my ___. | torch | compass | bottle
+We made a ___ and cooked sausages on it. | fire | map | bag
+Don't forget your ___, or you'll get wet. | raincoat | torch | sun cream
+I looked at the ___ to find the way to the lake. | map | tent | rope
+Bring a ___ to dry yourself after swimming. | towel | blanket | backpack
+We lay on the grass and looked at the ___ in the night sky. | stars | leaves | caves
+I'm hungry. Are there any ___ in your backpack? | snacks | boots | tents
+# 5/house-rules | m
+clean the floor with a machine | vacuum the floor
+put plates, knives and forks on the table | lay the table
+make your shirt flat with something hot | iron your clothes
+take the bin outside | take out the rubbish
+make the plates clean after dinner | wash up
+give the plants something to drink | water the plants
+put things back where they belong | tidy up
+make your bedroom sheets look nice in the morning | make the bed
+# 5/play-to-win | q
+Our team won the ___ by three goals to one. | match | racket | prize
+He scored a ___ in the last minute. | goal | team | fan
+You need a ___ to play tennis. | racket | stick | board
+Our ___ told us to run faster. | coach | fan | ticket
+The two ___ shook hands after the game. | players | prizes | rackets
+Which team do you ___? | support | score | beat
+She came ___ in the race and got a silver medal. | second | two | last
+Would you like to ___ part in the competition? | take | make | do
+# 5/online-world | l
+You need this secret word to open your account. | password | link | blog
+You do this when you don't want a file any more. | delete it | save it | share it
+You do this when you copy a file from the internet to your computer. | download it | delete it | turn it off
+It is a message with a file or photo that you send from your computer. | email | keyboard | screen
+It is the first page of a website. | home page | menu | chapter
+You use this to talk to friends in other countries and see their faces. | video call | text message | letter
+It is a small picture that shows how you feel in a message. | emoji | link | password
+You can write about your life on this website every week. | blog | search | file
+# 5/city-guide | q
+Excuse me, how do I ___ to the station? | get | arrive | take
+Go straight ___ and turn left at the lights. | on | in | at
+The bank is ___ the café and the cinema. | between | through | into
+Walk ___ the bridge to reach the old town. | across | between | under
+The hotel is on the ___ of King Street and Park Road. | corner | middle | end
+You can buy a ___ of the city at the tourist office. | map | palace | bridge
+We stood in the main ___ and watched the musicians. | square | roof | platform
+It's not far. It's only a ten-minute ___. | walk | way | road
+# 5/big-screen | l
+This person tells the actors what to do. | director | customer | fan
+This is the most important person in the story. | main character | ticket seller | audience
+These are the words at the bottom of a film in another language. | subtitles | songs | adverts
+It is a true film about animals, places or people. | documentary | musical | cartoon
+This short film shows you the best parts of a new film. | trailer | series | ending
+People laugh a lot when they see this kind of film. | comedy | thriller | drama
+It is a story in many parts on television. | series | ticket | trailer
+People often eat this snack at the cinema. | popcorn | soup | cereal
+# 5/fresh-air | m
+going for a long walk in the countryside | hiking
+looking at birds in nature | birdwatching
+trying to catch fish in a river | fishing
+travelling on a river in a small, narrow boat | canoeing
+going up rocks or mountains | climbing
+sleeping in a tent | camping
+sitting on a horse as it walks or runs | horse riding
+eating food outside on the grass | having a picnic
+# 5/spend-or-save | q
+I'm ___ money because I want to buy a new bike. | saving | wasting | borrowing
+Can I ___ ten pounds from you? I'll give it back tomorrow. | borrow | lend | sell
+How much does this T-shirt ___? | cost | pay | spend
+These boots don't ___ me. They are too small. | fit | cost | wear
+There is a long ___ of people waiting to pay. | queue | bill | sale
+The meal is finished. Can we have the ___, please? | bill | till | change
+The trousers are too long. Can I ___ them, please? | change | sell | save
+I gave her ten pounds, and she gave me two pounds ___. | change | bill | price
+# 5/weekend-plans | m
+making pictures with a camera | photography
+planting flowers and vegetables | gardening
+making clothes with a needle | sewing
+moving pieces on a board of black and white squares | playing chess
+making bread and cakes | baking
+looking for nice things in the shops | shopping
+going to bed late and getting up late | staying up
+meeting friends and having fun together | hanging out
+# 5/say-it-another-way | q
+How do you ___ this word? Is it "cat" or "cut"? | pronounce | write down | listen
+I don't understand. What does this word ___? | mean | say | tell
+Could you ___ that, please? I didn't hear you. | repeat | reply | guess
+Please ___ in this form with your name and age. | fill | write | put
+She ___ three languages: English, French and Thai. | speaks | says | tells
+Write the new ___ in your notebook. | words | pages | mistakes
+Can you ___ me the answer? | tell | say | speak
+We had an interesting ___ about our favourite books. | conversation | sentence | dictionary
+# 5/fit-and-well | m
+you breathe and smell with this | nose
+you taste food with this | tongue
+this joins your head to your body | neck
+this joins your hand to your arm | wrist
+this is in the middle of your leg | knee
+this is in the middle of your arm | elbow
+these are on your feet; you have ten | toes
+your thoughts happen in this part of your head | brain
+# 5/page-turner | q
+This novel was ___ by a famous author. | written | wrote | writing
+I couldn't stop reading. The ___ was so exciting! | story | shelf | page number
+Turn to ___ twenty and look at the photo. | page | cover | title
+The hero of the story is a young ___ with magic powers. | girl | chapter | library
+I ___ this book from the library for two weeks. | borrowed | lent | sold
+I love ___ stories with ghosts and dark old houses. | horror | romantic | funny
+The film is good, but I think the ___ is better. | book | poster | ticket
+Don't tell me the ___! I haven't finished it yet. | ending | author | cover
+# 5/recipe-time | l
+You do this to an onion with a knife. | chop | pour | boil
+You do this when you put milk into a glass. | pour | slice | fry
+You do this to an egg in a pan with hot oil. | fry | boil | freeze
+You cook bread and cakes in this. | oven | fridge | sink
+You put this white powder in cakes to make them sweet. | sugar | salt | flour
+Lemons taste like this. | sour | sweet | salty
+You eat this after your main meal. | dessert | starter | breakfast
+You feel like this when you need to eat. | hungry | thirsty | full
+# 5/new-chapter | q
+She ___ university when she was twenty-two. | left | grew | born
+I ___ up in a small town near the sea. | grew | got | made
+They got ___ in a beautiful old church. | married | born | retired
+He ___ driving when he was eighteen. | learned | taught | knew
+My aunt is going to ___ a baby in June. | have | make | do
+We ___ to a new house last month. | moved | changed | grew
+My grandpa ___ from his job at sixty-five. | retired | started | failed
+I ___ my best friend on my first day at school. | met | knew | found out
+# 6/smart-shopper | l
+You ask for this when a product is broken and you want your money back. | refund | discount | sale
+You do this when you look at things in a shop but may not buy anything. | browse | charge | deliver
+It means the price is lower than usual. | on sale | sold out | brand new
+It means the shop has no more left. | sold out | on offer | second-hand
+Somebody else owned it before you. | second-hand | brand new | handmade
+You do this in a changing room. | try on clothes | pay the bill | return goods
+You get this when two products are sold for the price of one. | special offer | full price | extra charge
+This is the name of the company on a product. | brand | size | label maker
+# 6/what-are-you-like | q
+Tom never waits. He gets angry in queues. He is very ___. | impatient | generous | calm
+She always says what she thinks is true. She is ___. | honest | jealous | shy
+Nothing scares him. He is a very ___ boy. | brave | nervous | mean
+Grandma always believes things will go well. She is ___. | optimistic | pessimistic | selfish
+He only thinks about himself. How ___! | selfish | loyal | thoughtful
+Lily wants to be a famous scientist and works hard for it. She is ___. | ambitious | lazy | careless
+You broke two glasses today! Don't be so ___. | careless | careful | sensible
+I felt ___ when I came top of the class. | proud | jealous | guilty
+# 6/push-your-limits | m
+the person who trains a team | coach
+a person who runs, jumps or throws in competitions | athlete
+the person who makes sure players follow the rules | referee
+the people who watch a match | spectators
+one of the people you play with | teammate
+the number of points each team has | score
+exercises you do before sport to get your body ready | warm-up
+the best result that anyone has ever had | world record
+# 6/storm-watch | q
+The ___ was so strong that it blew down trees. | wind | fog | sunshine
+There was so much ___ that drivers couldn't see the road. | fog | heat | lightning
+The weather ___ says it will rain tomorrow. | forecast | storm | report card
+It hasn't rained for months, so the ground is very ___. | dry | wet | frozen
+The lake was ___, so people skated on it. | frozen | boiling | flooded
+We heard loud ___ after the flash of light. | thunder | snow | sunshine
+The temperature will ___ to minus five tonight. | fall | raise | pour
+The storm ___ hundreds of homes. | destroyed | blinked | breathed
+# 6/hands-on | m
+make something look as good as new | repair
+use something again in a different way | reuse
+make a picture with a pen or pencil | draw
+join two things with something sticky | glue
+cut paper with this tool | scissors
+hit a nail with this tool | hammer
+made by a person, not by a machine | handmade
+make something for the first time | create
+# 6/healthy-habits | q
+You should ___ up before you start running. | warm | heat | hot
+My grandfather gave ___ sugar last year. | up | off | out
+Try to get eight hours' ___ every night. | sleep | dream | bed
+He ___ his ankle while he was playing football. | twisted | yawned | blinked
+I feel ___ when I stand up too fast. Everything goes round. | dizzy | hungry | fit
+Eating fresh fruit helps you stay in ___. | shape | form | size
+She has an ___ to nuts, so she can't eat this cake. | allergy | injury | exercise
+Take a deep ___ and try to relax. | breath | breathe | air
+# 6/sound-track | m
+the words of a song | lyrics
+a place where singers record their songs | recording studio
+the people who watch and listen to a show | audience
+a show where the band plays in front of people | live concert
+a big event with many bands over a few days | music festival
+the music that you can sing without words | melody
+a list of songs that you choose to play | playlist
+a person who plays an instrument | musician
+# 6/built-to-last | q
+The town has many ___ buildings from the last century. | historic | delicious | lonely
+The view from the tower was ___. Everyone took photos. | breathtaking | terrible | ordinary
+It's a very ___ street with cars all day and night. | noisy | peaceful | empty
+The new library is large and ___, with a glass roof. | modern | ancient | narrow
+The old cinema was pulled ___ last year. | down | off | away
+They are ___ a new bridge across the river. | building | growing | inventing
+The streets in the old town are too ___ for buses. | narrow | wide | high
+The palace was ___ in 1720. | built | build | building
+# 6/future-tech | l
+It is a machine that can do the work of a person. | robot | satellite | screen
+You do this to make a machine start working. | switch it on | throw it away | print it
+It gives power to your phone when there is no plug. | battery | keyboard | printer
+A person who studies and tests new ideas about the world is this. | scientist | tourist | waiter
+You press this to make a lift come. | button | wire | screen
+This kind of car doesn't need petrol. | electric | noisy | classic
+It means the newest and most modern. | latest | oldest | slowest
+It is a program that you use on your phone. | app | plug | cable
+# 6/save-them | q
+There are only a few hundred of these animals left. They may die ___. | out | off | up
+We must ___ wild animals and their homes. | protect | hunt | produce
+Pandas ___ on bamboo. | feed | hunt | grow
+Many birds fly south because of the cold. They ___ every winter. | migrate | hatch | recycle
+Many fish die because of the plastic ___ in the sea. | rubbish | crops | habitat
+The baby elephant was ___ by the rangers. | rescued | polluted | planted
+If we cut down the forest, the animals will ___ their homes. | lose | miss | waste
+The park is ___ to more than two hundred kinds of birds. | home | house | place
+# 6/study-matters | m
+you write what the teacher says so you can remember it | take notes
+you study again before an exam | revise
+you do well in an exam | pass
+you do badly in an exam | fail
+a plan of your lessons for the week | timetable
+one of the three parts of the school year | term
+a long piece of writing on one topic | essay
+the money or help you win to pay for your studies | scholarship
+# 6/far-from-home | q
+Our flight was ___ because of the storm, so we waited five hours. | delayed | boarded | packed
+We ___ off early to miss the traffic. | set | took | went
+I'd like a ___ ticket. I'm coming back on Sunday. | return | single | round
+Don't forget to ___ a hotel room before you go. | book | reserve in | pack
+The plane ___ off at noon and landed at three. | took | set | went on
+We went ___ to see the famous places in Rome. | sightseeing | shopping list | camping
+Passengers for Paris should go to ___ twelve now. | gate | seat | platform ticket
+I always ___ sick on boats. | feel | do | make
+# 6/share-and-like | l
+You do this when you want to see somebody's new posts. | follow them | block them | ignore them
+You do this when someone is unkind and you don't want any more messages. | block them | tag them | follow them
+It is the page that shows your name, photo and interests. | profile | password | headline
+It is what you write under somebody's photo. | comment | account | screen
+You should never tell anyone this. | your password | your favourite film | your hobby
+A video is like this when millions of people share it very fast. | viral | private | boring
+You do this when you want to leave your account. | log out | sign up | log in
+It means only your friends can see your posts. | private | public | popular
+# 6/master-chef | q
+The soup needs more salt. It has no ___. | taste | menu | heat
+Could you ___ the carrots? I'll chop the onions. | peel | pour | melt
+Leave the butter in a warm place, and it will ___. | melt | freeze | burn
+The meat is still pink inside. It is ___. | raw | burnt | stale
+What are the main ___ in this dish? | ingredients | recipes | dishes
+I'm ___. I don't eat meat. | vegetarian | allergic | hungry
+We booked a ___ for four at the new restaurant. | table | bill | plate
+This cake is ___! May I have another piece? | delicious | disgusting | raw
+# 6/green-or-grey | m
+too many cars moving slowly on the road | traffic jam
+houses outside the centre of a city | suburbs
+a person who lives near you | neighbour
+clean and not harmed by dirty air | unpolluted
+buses, trains and trams | public transport
+a place in the street where you can cross safely | crossing
+a street with no cars, only people walking | pedestrian street
+very full of people | crowded
+# 6/behind-the-scenes | q
+The film is ___ on a true story. | based | made | built
+Who ___ the main part in the film? | plays | does | makes
+The last ___ of the film was very sad. | scene | screen | seat
+They ___ the film in New Zealand. | shot | hit | caught
+The film ___ out next Friday. I can't wait! | comes | goes | gets
+The special ___ made the dragon look real. | effects | actors | tickets
+The critics gave the film five ___. | stars | points of view | prizes
+I don't want to give ___ the ending. | away | up | in
+# 6/get-the-message | m
+say that you will really do something | promise
+say that you did something wrong | admit
+say no to something | refuse
+say yes to something | agree
+ask someone to come to your party | invite
+say something in a very quiet voice | whisper
+speak very loudly | shout
+say you are not happy with a product | complain
+# 6/in-the-spotlight | q
+I was ___ when I saw my name on the winners' list. | amazed | bored | rude
+The instructions were ___, so nobody understood them. | confusing | confused | confuse
+He was ___ because he forgot his words on stage. | embarrassed | embarrassing | delighted
+The documentary was ___. I learned so much from it. | fascinating | fascinated | tired
+We were ___ when our team lost the final. | disappointed | disappointing | relaxed
+Speaking to a thousand people can be ___. | frightening | frightened | sleepy
+She was ___ to meet her favourite actor. | thrilled | thrilling | dull
+After the exam, I listened to some music and felt ___. | relaxed | relaxing | annoying
+# 6/first-job | m
+the money you get for your work every month | salary
+the person who is in charge of you at work | boss
+the people you work with | colleagues
+a meeting where you answer questions to get a job | job interview
+work that is only a few hours a week | part-time job
+the hours when you work, often at night too | shift
+a paper about your education and work experience | CV
+somebody who has no job is this | unemployed
+# 6/next-steps | q
+I'm looking ___ to starting my new course. | forward | after | up
+She made up her ___ to study medicine. | mind | head | idea
+He hasn't ___ yet what to do after school. | decided | promised | hoped
+My ___ is to run my own restaurant one day. | dream | sleep | mind
+You'll never ___ your goals if you don't try. | achieve | arrive | win over
+Don't give ___! You are nearly there. | up | in to | out
+I'm thinking ___ taking a year off to travel. | about | on | to
+If I pass my exams, I ___ go to college. | will | would | did

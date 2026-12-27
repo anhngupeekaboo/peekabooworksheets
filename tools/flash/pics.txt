@@ -15,7 +15,7 @@
 🙋 admit;volunteer;ask;ask – asked;question;me too;attend;participant;can you tell me;excuse;would you mind + v-ing
 🧑 adult;middle-aged;man;person;character~nhân vật;who;main character;grown-up;single~độc
 🎓 advanced;graduate;college;university;degree~bằng;university course;diploma;qualified;secondary school;gap year;study;education;academic
-🗺️ adventure;adventurous;explore;map;map of the world;route;explore somewhere new;destination;city break;tourist;asia;travel;travelling;tour;journey;tourist information centre;country;go travelling;guided tour;europe;tourism;continent
+🗺️ adventure;adventurous;explore;map;map of the world;route;explore somewhere new;destination;city break;tourist;asia;travel;travelling;tour;tourist information centre;country;go travelling;guided tour;europe;tourism;continent
 📢 advertise;advertisement;announce;announcement;promote;inform;advert;loud;loudspeaker;attention
 💬 advice;advise;chat;chatroom;chat online;communicate;communication;conversation;say;say – said;tell;tell – told;opinion;in my opinion;speak;discuss;let someone know;let me know;reply;comment;point of view;message;text;text my friend;message friends;text each other;send messages;suggest;suggestion;talk;recommend;answer;speech;i think;express;mention;idiom;slang;get in touch;get in touch with;whisper loudly
 🥰 affection;devoted to;be fond of;adore;care for
@@ -42,7 +42,7 @@
 🎂 anniversary;birthday;birthday cake;birthday party;birthday card;have a party~sinh;date of birth;be born~ngày
 😟 anxiety;anxious;worried;be worried;be worried about;worry;stress;stressed;concerned
 📱 app;mobile phone;smartphone;social media;social network;phone;download;call~gọi;call my friend;ring~gọi;ring back;online;post online;digital;screen time;mobile;phone number;device;call;on silent;be online;hang on;follower
-📝 apply;form;register;registration;test;exam;write;write down;take notes;make notes;list;review;sign up;notes;take an exam;report;homework;do homework;do your homework;do the homework;word count;word limit;essay;fill in;article~viết;exercise~bài;paragraph;notice;summary;describe;mark~chấm;quiz;note;edit;editor;examine paper;piano exam;correct~chữa
+📝 apply;form;register;registration;test;exam;write;take notes;make notes;list;review;sign up;notes;take an exam;report;homework;do homework;do your homework;do the homework;word count;word limit;essay;fill in;article~viết;exercise~bài;paragraph;notice;summary;describe;mark~chấm;quiz;note;edit;editor;examine paper;piano exam;correct~chữa
 📅 appointment;calendar;date;day;mark your calendar;month;april;august;february;january;july;june;march;may;november;october;september;december;monday;tuesday;wednesday;thursday;friday;saturday;sunday;weekday;yesterday;tomorrow;today;arrange;book~đặt;book in advance;reservation;reserve;weekly;closing date;next weekend;once a week;reschedule;put off;plan;make a plan;term;end-of-term;event;every two weeks;fortnight;twice;daily;timetable;in advance;book a place;week;year;weekend;organise;postpone;open day
 🙏 appreciate;thank;hope;hope + to v;i'd love to come;thanks;polite;grateful;pray;please
 🐠 aquarium;tropical fish;fish tank
@@ -63,7 +63,7 @@
 💃 attractive;dance;dancer;dance class;dance school;dancing;dance music;beautiful dancer;disco
 👥 audience;crowd;crowded;group;people;community;public;member;join;society;staff;team;organisation;participate;join in;group work;gather;get together;population;get involved;take part;take part in;club;meeting;together;hang out;company~bạn;hotel staff;companion;belong to;help sb with sth
 🇦🇺 australia
-✍️ author;autograph;sign~ký;novelist;writer;poet;signature;biography;fill
+✍️ author;autograph;sign~ký;novelist;writer;poet;signature;biography;fill;write down
 🍂 autumn;leaf;leaves;collecting leaves;autumn leaves;fall
 📊 average;diagram;chart;presentation;graph;research;report~báo;result;results;compare;business report;level~trình
 🚫 avoid;forbidden;avoid + v-ing;not allowed;ban;unavailable;prevent;refuse;against the law
@@ -79,7 +79,7 @@
 🎸 band;guitar;a guitar;rock music;bass guitar;local band;band practice;tribute band;string;play an instrument;guitarist;instrument;musical instrument
 🩹 bandage;plaster;sore;pain;injury;get hurt;injured;injure;cut~đứt;first aid;hurt
 🍖 barbecue;meat;roast;roast meat;grill
-🏷️ bargain;sale;price list;on sale;on offer;for sale;discount;half price;full price;special offer;cheap;cheaper;label;price tag;brand;offer
+🏷️ bargain;sale;price list;on sale;on offer;for sale;full price;special offer;cheap;cheaper;label;price tag;brand;offer
 🐕 bark;dog-sitter;walk the dog;dog;pet-friendly;puppy
 🏀 basketball;play basketball;basketball court;bounce;throw
 🧢 basketball cap;cap;baseball cap
@@ -112,7 +112,7 @@
 📖 book;read;read aloud;read books;novel;fiction;story;short story;textbook;dictionary;literature;flash fiction;reader;reading;study from a textbook;folk tale;page;a page;reading room;guidebook;plot;learn;anthology;learn the language;chapter;revise;knowledge;instructions;poem;fable;a story;vocabulary;define;poetry;turn the page
 📚 bookshelf;bookstore;library;librarian;bookcase;shelf;shelves;bookshop;series;collection~sách;encyclopedia;resource;subject;genre;stamp collection books;comic book
 😒 bored;bored / boring;get bored;dull;boring;can't be bothered;bother;jealous of;depressed;unfriendly
-🤲 borrow;carefully;be careful with;share;give;lend;provide;give away;hand in;donate
+🤲 borrow;carefully;be careful with;share;lend;provide;give away;hand in;donate
 🛍️ boutique;shopping;go shopping;buy;clothes shop;shopping centre;gift shop;buying new clothes;shop assistant;customer;goods;consumerism;sell bag;high street;store;regular customer;online shop;shopping online;shop~mua;purchase;carry
 📿 bracelet;necklace;bead
 🧠 brain;human brain;intelligent;clever;memory;memorise;remember;psychology;instinct;concentrate;think~suy;mental health;genius;mind map;understand;understanding;imagination~trí
@@ -138,7 +138,7 @@
 🦋 butterfly;moth
 🔘 button;press~nhấn;press~bấm;option;switch
 🚗 by car;car;flying car;go for a drive;drive;wash the car;car park;parking space;give someone a lift;traffic;hire a car;hire;drive~lái;drive~ô tô;vehicle;lift~xe;driver;driving;traffic lights car;pick up;pick someone up;own car
-🌊 by the sea;the sea;sea;ocean;waves;wave~sóng;coast;seaside;stream;river;flood;a river;water;deep;wave;lake
+🌊 by the sea;the sea;sea;ocean;waves;wave~sóng;coast;seaside;stream;river;flood;a river;water;deep;wave
 🚆 by train;train~tàu;train;railway;railway station;train station;miss the train;platform;train driver;toy train;station;underground railway;catch~xe;rail;miss~tàu
 👋 bye for now;say goodbye;hello;goodbye;see you soon;wave~vẫy;greeting;my name is;set off;leave;hi;thousand goodbye;retire
 🍰 cake;make a cake;dessert;sweet dishes;carrot cake;piece of cake;sweet~ngọt;a cake;portion;slice of cake;piece
@@ -330,7 +330,7 @@
 🐎 horse riding;horse-riding;ride a horse;horse;a horse;ride~cưỡi;cowboy horse;ride
 🤠 cowboy;western;wild west
 🏨 hotel;stay in a comfortable hotel;hostel;check in;check into;double room hotel;fully booked;reception hotel;first-class hotel;resort
-🏥 hospital;medical centre;clinic;visit
+🏥 hospital;medical centre;clinic
 🧑‍⚕️ doctor;health;medical;nurse;examine patient;patient;patient~bệnh
 🩺 health check;medical check;check-up
 🍦 ice cream;ice-cream
@@ -374,7 +374,7 @@
 🍄 mushroom
 🪞 mirror
 📋 menu;checklist;schedule list;questionnaire;survey;according list;requirements;order list;plan~kế;programme~kế hoạch;project;task;to-do list;agenda;prepare list
-🎁 present;gift;a present;surprise;present~quà;unexpected;souvenir;free present;gift wrap;special gift;instead gift
+🎁 present;gift;a present;surprise;present~quà;unexpected;souvenir;free present;gift wrap;special gift;instead gift;give
 🏺 vase;pottery;pot;antique;traditional;valuable vase;old-fashioned
 🎙️ microphone;podcast;studio;radio show
 📻 radio
@@ -406,7 +406,7 @@
 👽 alien
 🌌 space;universe;astronomy;space~vũ trụ;galaxy
 🪐 planet;planets
-🛣️ motorway;road;highway;on the road;street;street~đường
+🛣️ motorway;road;highway;on the road;street;street~đường;journey
 🚧 road works;border;barrier;out of order;fence;dangerous road
 🛑 road sign;stop sign;stop;quit;give up;rule sign
 🚦 traffic lights;traffic light
@@ -537,7 +537,7 @@
 🦜 parrot;exotic;tropical
 🌴 jungle;tropical island
 🏝️ island;sand
-🏞️ national~công viên;scenery;view;scenery~cảnh;outdoor;outdoors;outside;nature reserve;landscape
+🏞️ national~công viên;scenery;view;scenery~cảnh;outdoor;outdoors;outside;nature reserve;landscape;lake
 🏟️ stadium;sports hall;sports centre;showground;arena;facilities
 🗼 tower~tháp
 🎪 circus;a circus
@@ -547,7 +547,7 @@
 🧔 beard
 🥸 moustache
 📉 decrease graph
-💸 waste money;sell;spend money
+💸 waste money;sell;spend money;half price;discount
 🏦 bank~money;savings;save~tiết kiệm tiền
 💾 save;save~lưu
 🏪 market stall;stall;corner shop;street market;market;shop;local shop;grocery;small shop
@@ -747,3 +747,4 @@
 🧸 childhood
 📵 lose touch with
 🏘️ community
+🚶🏡 visit
