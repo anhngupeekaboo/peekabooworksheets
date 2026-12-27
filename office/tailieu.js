@@ -115,6 +115,18 @@
         ['a', 'Audio Workbook', '', '1JbeIxHeyODxRVXBqYtjZkLih01z36ikw'],
         ['a', 'Handout Simply PET: audio', '', '1if_G9CTwZ-zgvW9j5s3Xv2Sd8UuXc7M4'],
         ['k', 'Handout Simply PET: đáp án (Self Study Guide)', '', '1iTuV9343414N8UczYaGMqPoHoKV1k5ik']]]
+    ]],
+    ['FCE', [
+      ['FCE Compact', '1WOGEuRJUA8TuRPR92p7zon-UluiN3ktn', 'fce', [
+        ['s', 'Student Book', '', '11gptgQcPVEQUhRNOU3P_sUbdRibf2mCy'],
+        ['s', 'Workbook', '', '1US-Kr8ja6EuyETJuzic8thfXJXimW3Qm'],
+        ['s', 'Teacher Book', '', '1izqd__WMzK7zg1VNklkSpyxw7BYw7imj'],
+        ['s', 'Word Formation Guide', 'sách bổ trợ', '1x3rPot9AXPWQNcZMnFodmBUoNbLHCF3h'],
+        ['s', 'Grammar and Vocabulary for First', 'sách bổ trợ, 6 phần và audio', '1_ENDK0jSNrn3aUpTmPlemyJ5_u7e7oYA', 'thu-muc'],
+        ['t', 'Unit tests, Term tests, Final test', '', '1xI3yIQFBio96H_m-pTLKUaxTGgFT6286', 'thu-muc'],
+        ['t', 'Practice Tests (2 đề)', '', '1-bvMXaQEC1-zrbMbz9NRoqxipetP9sGq', 'thu-muc'],
+        ['a', 'Audio Student Book', '', '10KVp0pcPmT_8cKF91qrSpJ02FaIrY6m8'],
+        ['a', 'Audio Workbook', '', '1IwHLL71_Rjr_9NPwCF6S3hVV0N1UCSh4']]]
     ]]
   ];
   /* 🖨️ Bộ poster, flashcard A5 để in: [tên, id thư mục, [[loại, tên, ghi chú, id thư mục con], …]] */
@@ -126,7 +138,7 @@
       ['c', 'Flashcard từ vựng mặt trước', '35 file, in 1 mặt', '1zTzIp_0H3IwI-UJtkvpaufyxdWViZtpb'],
       ['c', 'Flashcard từ vựng mặt sau', '35 file, in 2 mặt, lật cạnh ngắn', '1fWAyIBCigBCKJnCv3V7jWGcjeuNAHTLf']]]
   ];
-  var MAU = { Starters: '#2563B8', Movers: '#C2410C', Flyers: '#6B4FBF', 'KET, PET': '#1B7F4F' };
+  var MAU = { Starters: '#2563B8', Movers: '#C2410C', Flyers: '#6B4FBF', 'KET, PET': '#1B7F4F', FCE: '#0B6E99' };
   var LOAI = { s: 'Sách', h: 'Handout', t: 'Đề test', a: 'Audio', k: 'Đáp án', v: 'Poster, video', p: 'Poster', c: 'Flashcard' };
   var HINH = {
     s: 'M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14',
