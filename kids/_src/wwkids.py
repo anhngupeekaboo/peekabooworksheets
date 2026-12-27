@@ -247,7 +247,7 @@ def gram_qs(d):
             t, *o = ln.split('|')
             idx = list(range(len(o))); rnd.shuffle(idx)
             hint = ex.split(' → ')[0]
-            why = [x['gloss'][w] for w in o[1:] if x['gloss'].get(w)]
+            why = [x['gloss'][w] for w in o[1:] if x['gloss'].get(w) and not (x['gloss'][w].startswith('she →') and 'she' not in t.lower())]
             why = list(dict.fromkeys(why))
             qs.append({'text': t, 'options': [o[i] for i in idx], 'answer': idx.index(0), 'hint': hint,
                        'explain': ex + (' Các lựa chọn khác sai: ' + ' '.join(why) if why else '')})
@@ -357,7 +357,7 @@ def write_day(spec, d, items, L):
     open(os.path.join(base_dir, 'index.html'), 'w').write(HUB.format(
         title=html.escape(title), book=spec['book'], sk='../../../superkids/', rt='../../../',
         crumb=f'<a href="../">{spec["book"]}</a>',
-        body=f'<p class="lead">{html.escape(", ".join(it["word"] for it in items[:12]))}</p>{res}<div class="lessons">{cards}</div>'))
+        body=f'<p class="lead">{html.escape(", ".join(it["word"] for it in items))}</p>{res}<div class="lessons">{cards}</div>'))
 
 
 def write_level(spec):
@@ -554,6 +554,8 @@ def mcq_pages(mcq, title, note='', theory=None):
 
 def shell(spec, d, body, num):
     name, uc, ubg = spec['units'][str(d['unit'])]
+    r = re.match(r'Review – Unit (\d+-\d+)$', d['title'])  # buổi ôn nhiều unit: đầu trang PDF ghi đúng các unit được ôn
+    if r: name = 'REVIEW: UNIT ' + r[1]
     bk = spec['book'].split(' ')
     title = ctitle(bk[0]) + ('&nbsp;<span style="color:#1e4f9c">' + ' '.join(bk[1:]) + '</span>' if len(bk) > 1 else '')
     logo = 'file://' + os.path.join(ROOT, 'superkids/assets/logo.png')
