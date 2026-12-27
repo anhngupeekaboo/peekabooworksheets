@@ -7,7 +7,7 @@
   function old(c) { return OLD.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* lớp KET, PET còn học lộ trình 2026 (giáo trình Prepare): thẻ lớp có nhãn xám "2026", link sang lesson plan và danh sách Day của lộ trình này.
      Lớp nào học xong lộ trình cũ thì xoá khỏi danh sách. */
-  var Y26 = ['KET B5', 'KET B9', 'KET C6', 'PET C2', 'PET C3'];
+  var Y26 = ['KET B5', 'KET B9', 'KET C5', 'KET C6', 'PET C2', 'PET C3'];
   function y26(c) { return Y26.indexOf(String(c.lop).toUpperCase().trim()) >= 0; }
   /* đuôi của lộ trình trong tên lesson plan và trong office/days.json, và nhãn ghi sau tên cấp */
   function road(c) { return old(c) ? '-24' : y26(c) ? '-2026' : ''; }
