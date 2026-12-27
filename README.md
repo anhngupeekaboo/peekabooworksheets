@@ -26,6 +26,11 @@ Giáo viên chỉ mở được cấp độ đang dạy, trang danh sách chỉ 
 - Sửa bản gốc (hoặc chạy `lpweb.py`, `lpweb_extra.py`) rồi chạy `python3 tools/lp_lock.py`; kiểm tra bằng `python3 tools/lp_lock.py --check`.
 - `LP_KHOA` trong `assign/apps-script.gs` phải để `null`.
 
+## Cài web như app (`pwa/`)
+
+`pwa/pwa.js` gắn manifest, icon, nút "Cài app", thẻ mời cài và màn hình Boo ú òa cho 7 app: Cambridge, Góc tự học, IELTS (peekabooielts.com, chép cả thư mục `pwa/`), Teacher, Lesson Plan, Office, Dashboard.
+Đổi tên, icon, địa chỉ mở: sửa `APPS` trong `tools/pwa/icons.js` rồi chạy `node tools/pwa/icons.js`. Sửa `pwa.js` thì tăng `?v=` ở nơi nạp. Không dùng service worker, web luôn là bản mới.
+
 ## Theme lesson plan
 
 Theme trong `theme/` dùng cho: trang lesson plan, cổng giáo viên, bài tập `kids/` và `superkids/`.

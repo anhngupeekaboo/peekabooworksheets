@@ -1,0 +1,31 @@
+{
+ "id": "/peekabooworksheets/goc-tu-hoc/",
+ "name": "Peekaboo Góc tự học",
+ "short_name": "Tự học",
+ "lang": "vi",
+ "start_url": "/peekabooworksheets/goc-tu-hoc/",
+ "scope": "/peekabooworksheets/goc-tu-hoc/",
+ "display": "standalone",
+ "background_color": "#1F2D6E",
+ "theme_color": "#1F2D6E",
+ "icons": [
+  {
+   "src": "/peekabooworksheets/pwa/icon/tu-hoc-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/peekabooworksheets/pwa/icon/tu-hoc-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/peekabooworksheets/pwa/icon/tu-hoc-512m.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
