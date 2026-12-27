@@ -371,6 +371,7 @@ def main():
     for blk in plan:
         lv, day = blk['lv'], blk['day']
         if lv not in only or (day_only and day != day_only) or any(p == 'gh' for p, _ in blk['items']): continue
+        if lv == 'ket-c' and day in ('16', '17', '18', '19', '20'): print(f'ket-c {day}: dựng bằng tools/ket-c2-lop/test3.py'); continue
         SEC = parse(lv); folder = f'{lv}-2026-day{day}'; out = os.path.join(ROOT, folder)
         if os.path.isdir(out): shutil.rmtree(out)   # thư mục do chính script này sinh
         os.makedirs(out); items, k, wwn = [], 0, 0
