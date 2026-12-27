@@ -28,7 +28,7 @@ Giáo viên chỉ mở được cấp độ đang dạy, trang danh sách chỉ 
 
 ## Game trên lớp (`giaovien/game.js`)
 
-Tab 🎮 Game ở trang Teacher: vòng quay gọi tên, magic box, chia đội (đoàn tàu Boo), giữ im lặng (Boo trốn tìm, đo độ to qua micro trong máy, không ghi âm), kho báu (2 đến 6 đội, câu hỏi từ bộ tự nhập, đáp án viết sau dấu `|`), chuyền khoai nóng (nhạc do máy đánh theo nốt trong `NHAC`; chỉ dùng bài tự soạn hoặc đã hết bản quyền). Chữ trong game toàn bộ là tiếng Anh. Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
+Tab 🎮 Game ở trang Teacher: vòng quay gọi tên, magic box, chia đội (đoàn tàu Boo), giữ im lặng (Boo trốn tìm, đo độ to qua micro trong máy, không ghi âm), kho báu (2 đến 6 đội, câu hỏi từ bộ tự nhập, đáp án viết sau dấu `|`), chuyền khoai nóng (nhạc do máy đánh theo nốt trong `NHAC`; chỉ dùng bài tự soạn hoặc đã hết bản quyền), thẻ từ nào biến mất (từ vựng theo Day trong `giaovien/tu/<cấp>.json`, do `python3 tools/game_words.py` tạo từ các bài flashcard; chạy lại sau khi thêm Day hoặc sửa flashcard). Chữ trong game toàn bộ là tiếng Anh. Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
 
 ## Cài web như app (`pwa/`)
 
