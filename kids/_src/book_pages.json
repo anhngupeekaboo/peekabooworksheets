@@ -149,5 +149,88 @@
    "3": "New words P68 · Day 17–18: P69–77 · Day 19–20: P79–84 · Day 21–22: P85–92 · Day 23–24: P93–97 · Presentation picture: P98"
   }
  },
- "_ghi_chu_kids": "TinyKids, SmartKids, SuperKids: số trang đọc từ sách Peekaboo trên Drive (bản 24/12/2026): mục lục trang 2, dòng đầu \"Day x–y\" và số trang cuối từng trang. Trang trắng giữa các phần không tính. Đối chiếu 27/12/2026."
+ "_ghi_chu_kids": "TinyKids, SmartKids, SuperKids: số trang đọc từ sách Peekaboo trên Drive (bản 24/12/2026): mục lục trang 2, dòng đầu \"Day x–y\" và số trang cuối từng trang. Trang trắng giữa các phần không tính. Đối chiếu 27/12/2026.",
+ "grf-starters-a": {
+  "book": "Get Ready for… Starters (2nd Edition)",
+  "days": {
+   "1": "Hello!: SB P2–5",
+   "3": "SB P6–11",
+   "5": "SB P12–17",
+   "9": "SB P18–23",
+   "11": "SB P24–29",
+   "13": "SB P30–35",
+   "19": "SB P40–45",
+   "21": "SB P46–51"
+  }
+ },
+ "grf-starters-b": {
+  "book": "Get Ready for… Starters (2nd Edition)",
+  "days": {
+   "1": "SB P52–57",
+   "3": "SB P58–63",
+   "5": "SB P64–69",
+   "11": "SB P74–79",
+   "15": "SB P86–91"
+  }
+ },
+ "grf-movers-a": {
+  "book": "Get Ready for… Movers (2nd Edition)",
+  "days": {
+   "1": "Where do you live?: SB P2–3 · TB P16–17 · Unit 1: SB P4–11 · TB P18–24",
+   "4": "SB P12–19 · TB P25–31",
+   "6": "SB P20–27 · TB P32–38",
+   "11": "SB P28–35 · TB P39–45",
+   "13": "SB P36–39 · TB P46–49",
+   "14": "SB P40–47 · TB P50–56",
+   "16": "SB P48–55 · TB P57–63",
+   "21": "SB P56–63 · TB P64–70",
+   "23": "SB P64–71 · TB P71–77",
+   "25": "SB P72–75 · TB P78–81"
+  }
+ },
+ "grf-movers-b": {
+  "book": "Get Ready for… Movers (2nd Edition)",
+  "book_parts": [
+   "B1",
+   "B2"
+  ],
+  "days": {
+   "1": "SB P76–83 · TB P82–88",
+   "3": "SB P84–91 · TB P89–95",
+   "11": "SB P92–99 · TB P96–102",
+   "13": "SB P100–107 · TB P103–109",
+   "15": "SB P108–111 · TB P110–113"
+  }
+ },
+ "grf-flyers-a": {
+  "book": "Get Ready for… Flyers (2nd Edition)",
+  "days": {
+   "1": "Hello! (Unit 0): SB P2–3 · TB P16–17",
+   "2": "SB P4–11 · TB P18–25",
+   "4": "SB P12–19 · TB P26–32",
+   "6": "SB P20–27 · TB P33–40",
+   "11": "SB P28–35 · TB P41–47",
+   "13": "SB P36–39 · TB P48–51",
+   "14": "SB P40–47 · TB P52–59",
+   "16": "SB P48–55 · TB P60–66",
+   "21": "SB P56–63 · TB P67–74",
+   "23": "SB P64–71 · TB P75–81",
+   "25": "SB P72–75 · TB P82–85"
+  }
+ },
+ "grf-flyers-b": {
+  "book": "Get Ready for… Flyers (2nd Edition)",
+  "book_parts": [
+   "B1",
+   "B2"
+  ],
+  "days": {
+   "1": "TB P86–93",
+   "3": "TB P94–100",
+   "11": "TB P101–108",
+   "13": "TB P109–115",
+   "15": "TB P116–119"
+  }
+ },
+ "_ghi_chu_grf": "GRF Starters, Movers, Flyers A, B: trang sách ghi ở buổi đầu của từng unit (days). SB: mục lục Student Book Get Ready for… và dòng \"SB page\" đầu từng bài trong Teacher Book. TB: số trang in ở chân trang Teacher Book (Flyers: thêm mục lục). GRF Starters không ghi TB vì bản scan Teacher Book trên Drive bị cắt mất số trang. GRF Flyers B chỉ ghi TB vì lesson plan đã có trang SB. book_parts: chỉ ghi tên sách ở các phần có học sách này. Đối chiếu 27/12/2026."
 }

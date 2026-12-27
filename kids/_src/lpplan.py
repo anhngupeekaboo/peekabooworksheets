@@ -4,6 +4,8 @@ import mock
 E = html.escape
 SRC = os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src')  # bản gốc lesson plan không để trong kho công khai (tools/lp_lock.py)
 PLANS = json.load(open(os.path.join(SRC, 'plans.json'), encoding='utf-8'))
+# trang sách của từng buổi (GRF: theo buổi; file dùng chung với lpweb.py): kids/_src/book_pages.json
+BOOKP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'book_pages.json'), encoding='utf-8'))
 CSS = '.lp td.gv{font-size:12.5pt}.lp td.gv b{color:#33479C}@media(min-width:900px){.lp td:nth-child(2):not([colspan]){min-width:230px}}.lp .wbk{color:#b85c00;font-weight:700}'
 
 
@@ -34,7 +36,7 @@ def rows(slug, name, D, single, AFTER=()):
         p, n = x['part'], x['day']
         if p != part:
             same = [y['day'] for y in L if y['part'] == p]; skip = 0; part = p; up = {}
-            out += f'<tr><td class=h2 colspan=4 id="{p.lower()}">{E(name[:-1] + p)} · DAY {same[0]} – {max(y.get('to', y['day']) for y in L if y['part'] == p)}</td></tr>'
+            out += f'<tr><td class=h2 colspan=4 id="{p.lower()}">{E(name[:-1] + p)} · DAY {same[0]} – {max(y.get('to', y['day']) for y in L if y['part'] == p)}{" · 📖 " + E(BOOKP[slug]["book"]) if BOOKP.get(slug, {}).get("book") and p in BOOKP[slug].get("book_parts", [p]) else ""}</td></tr>'
         for k, r in x.get('span', {}).items(): up[k] = (n + r - 1, x[k], n)
         les, sb = x.get('lesson', []), x.get('sb', [])
         if not les and 'lesson' in up and n <= up['lesson'][0] and slug != 'flyers-c': les = up['lesson'][1]   # ô gộp trong file gốc: Unit học nhiều buổi
@@ -44,6 +46,8 @@ def rows(slug, name, D, single, AFTER=()):
         if sb: body += ('<br>' if les[1:] else '') + (f'📖 {lines(sb)}' if les else lines(sb))
         if x.get('wb'): body += f'<br><span class=wbk>✏️ Homework:</span> {lines(x["wb"])}'
         if x.get('hd'): body += f'<br><span class=wbk>📄 Handout:</span> {lines(x["hd"])}'
+        bp = BOOKP.get(slug, {}).get('days', {}).get(str(n))  # trang sách của buổi
+        if bp: body += f'<span class=bkp>📖 {E(bp)}</span>'
         if not x.get('gr') and 'gr' in up and n <= up['gr'][0]: x = {**x, 'gr': [f"Same as Day {up['gr'][2]}"]}
         gv = '<br>'.join(f'<b>{t}</b><br>{lines(x[k])}' if x.get('voc') or x.get('sp') else lines(x[k]) for k, t in (('voc', 'Vocabulary'), ('gr', 'Grammar'), ('sp', 'Speaking')) if x.get(k))
         cell = ''
