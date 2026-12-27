@@ -1,4 +1,4 @@
-/* Vẽ các hình ghép cho khu TOPICS. Dùng: node img.js <thư mục webp Fluent Emoji 3D (npm pack @lobehub/fluent-emoji-3d → package/assets)> <specs.json> <thư mục ra>
+/* Vẽ các hình ghép cho khu TOPICS. Dùng: node img.js <thư mục webp trộn Noto Emoji (Apache 2.0) và Fluent Emoji 3D (MIT)> <specs.json> <thư mục ra>
    specs.json: {tên file: cách ghi hình}. Hình đã có thì bỏ qua (xoá file để vẽ lại). Cách ghi:
    🍎 một hình · f:car hình có sẵn trong img/ · xN:🍎 N hình · s:<hình> cái bóng · 2:🍚|🐟 hai hình · 😊+🍗 mặt và ý nghĩ
    like:/hate: thích, không thích · ok:/no: làm được, không làm được · sh:<khối>:<màu> · mon:<mắt>:<tay>:<đuôi>:<màu> quái vật · in|on|under|next:<vật>:<box|desk|hình> vị trí */
@@ -11,8 +11,10 @@ function emo(e) {
   const f = a.map(x => path.join(EMO, x + '.webp')).find(x => fs.existsSync(x)); if (!f) throw new Error('không có hình ' + e + ' ' + a[0]); return uri(f, 'webp');
 }
 const src = s => s.startsWith('f:') ? uri(path.join(OUT, s.slice(2) + '.webp'), 'webp') : emo(s);
-const im = (s, x, y, w, st = '') => `<img src="${src(s)}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w}px;object-fit:contain;${st}">`;
-const svg = b => `<svg width="360" height="360" viewBox="0 0 360 360" style="position:absolute;left:0;top:0" stroke="#2b2b45" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
+/* viền sticker trắng quanh mỗi hình (trừ cái bóng) */
+const ST = 'filter:' + ['4px 0 0 #fff', '-4px 0 0 #fff', '0 4px 0 #fff', '0 -4px 0 #fff', '0 3px 4px rgba(40,50,90,.38)'].map(x => `drop-shadow(${x})`).join(' ');
+const im = (s, x, y, w, st = ST) => `<img src="${src(s)}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w}px;object-fit:contain;${st}">`;
+const svg = b => `<svg width="360" height="360" viewBox="0 0 360 360" style="position:absolute;left:0;top:0;${ST}" stroke="#2b2b45" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 const SH = {
   circle: '<circle cx="180" cy="180" r="140"/>', oval: '<ellipse cx="180" cy="180" rx="105" ry="150"/>', square: '<rect x="50" y="50" width="260" height="260" rx="10"/>', rectangle: '<rect x="90" y="25" width="180" height="310" rx="10"/>',
   triangle: '<path d="M180 40 330 310H30z"/>', diamond: '<path d="M180 20 300 180 180 340 60 180z"/>', star: '<path d="m180 25 48 100 110 15-80 77 20 110-98-53-98 53 20-110-80-77 110-15z"/>', heart: '<path d="M180 325Q30 220 35 125 45 45 115 45q45 0 65 45 20-45 65-45 70 0 80 80 5 95-145 200z"/>'

@@ -61,7 +61,7 @@ LOW = {
  ('lets-go-outside',"Let's go outside",'🛝',{1:YN('Where is it? Yes or no?','Nghe và nhìn xem đồ vật ở đâu. Đúng thì chọn dấu tích, sai thì chọn dấu nhân.',
    ('The ball is in the box.','in:⚽:box',1),('The ball is under the tree.','under:⚽:🌳',1),('The cat is on the box.','in:🐱:box',0),('The frisbee is on the box.','on:🥏:box',1),('The dog is under the tree.','on:🐶:box',0),('The ice cream is in the box.','in:🍦:box',1),('The ball is on the slide.','next:⚽:🛝',0),('The dog is next to the slide.','next:🐶:🛝',1))}),
  ('my-home-team','My home team','👵',{1:Q('Who is it? Listen and choose.','Nghe cô tả, rồi chọn đúng người.',
-   ('He is old. He has got a moustache.','👴','👦','👨‍🦲'),('She is old.','👵','👧','👱‍♀️'),('She has got red hair.','👩‍🦰','👱‍♀️','👩‍🦳'),('He has got a beard.','🧔','👨‍🦲','👦'),('This is a baby.','👶','👴','👩‍🦰'),('She has got curly hair.','👩‍🦱','👱‍♀️','👩‍🦰'),('He has got no hair.','👨‍🦲','🧔','👨‍🦱'),('She has got long blonde hair.','👱‍♀️','👩‍🦱','👵'))}),
+   ('He is old. He has got grey hair.','👴','👦','👨‍🦲'),('She is old.','👵','👧','👱‍♀️'),('She has got red hair.','👩‍🦰','👱‍♀️','👩‍🦳'),('He has got a beard.','🧔','👨‍🦲','👦'),('This is a baby.','👶','👴','👩‍🦰'),('She has got curly hair.','👩‍🦱','👱‍♀️','👩‍🦰'),('He has got no hair.','👨‍🦲','🧔','👨‍🦱'),('She has got long blonde hair.','👱‍♀️','👩‍🦱','👵'))}),
 ],
 '2': [
  ('what-to-wear','What to wear','f:jacket',{1:FIRST('Listen. Choose the first letter.','Nghe từ, nhìn hình, rồi chọn chữ cái đầu tiên.',

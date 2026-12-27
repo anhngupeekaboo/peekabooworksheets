@@ -44,7 +44,7 @@ button{font:inherit;cursor:pointer;color:inherit;border:0}
 .tile.ok{border-color:var(--ok);background:#e5f8ee}
 .tile.bad{border-color:var(--bad);animation:shk .4s}
 .tile.done{opacity:.35;pointer-events:none}
-.tile .tsp{position:absolute;top:6px;right:6px}
+.tile .tsp{position:absolute;top:6px;right:6px}@media(max-width:640px){.tile .word:has(+.tsp){padding-inline:52px!important}.grid.mot{--c:1!important}.grid.mot .tile{min-height:62px!important}.tile .word+.tsp{top:50%;transform:translateY(-50%)}}
 @keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .yn{display:flex;justify-content:center;gap:clamp(20px,6vw,70px);margin-top:12px}
 .yn button{width:clamp(110px,20vw,160px);height:clamp(110px,20vw,160px);border-radius:50%;font-size:clamp(60px,11vw,96px);color:#fff;line-height:1}
