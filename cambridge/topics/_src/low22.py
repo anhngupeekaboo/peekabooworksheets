@@ -55,7 +55,7 @@ THEM = {
 },
 '2': {
  'what-to-wear': HEAR('Listen. Tap the clothes in order.','Nghe bạn xếp quần áo vào vali, rồi chạm hình theo đúng thứ tự.',
-   [('First I pack my shorts.','🩳'),('Then I pack my swimsuit.','🩱'),('And I pack my flip-flops.','🩴')],[('Mum has got a new handbag.','👜'),('Dad has got a blue tie.','👔'),('Grandma has got red glasses.','👓')],[('Two hats are on the bed.','x2:👒'),('Three socks are on the floor.','x3:🧦'),('One boot is in the bath!','x1:👢')]),
+   [('First I pack my shorts.','🩳'),('Then I pack my swimsuit.','🩱'),('And I pack my flip-flops.','🩴')],[('Mum has got a new handbag.','👜'),('Dad has got a blue tie.','👔'),('Grandma has got red glasses.','👓')],[('Two hats are on the bed.','x2:👒'),('Three bags are on the floor.','x3:👜'),('One boot is in the bath!','x1:👢')]),
  'around-the-house': SPELL('Look, listen and spell.','Nhìn hình, nghe từ, rồi chạm các chữ cái để ghép từ.',
    ('soap','🧼'),('door','🚪'),('sofa','🛋️'),('bath','🛁'),('toilet','🚽'),('picture','🖼️')),
  'snack-time': M('Read and match.','Đọc câu, bấm loa để nghe, rồi nối với hình đúng.',
