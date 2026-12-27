@@ -193,7 +193,7 @@
     function fallback() { var ta = el('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
   }
   /* câu + link thư mục hướng dẫn, nằm cuối tin nhắn giao bài. Giữ giống PKTeach.hd trong assign/teach.js */
-  var HD = '\n\nBa mẹ và các con xem hướng dẫn làm bài, nuôi Boo ở đây nhé:\nhttps://drive.google.com/drive/folders/1Zp5QnrAf9i-4W8o9ZsC621qrhAvR2ipb';
+  var HD = '\n\nBa mẹ mở cho con xem từng bước: làm bài, chụp hình, copy hashtag, đăng bài và nuôi Boo nhận quà:\nhttps://drive.google.com/drive/folders/1Zp5QnrAf9i-4W8o9ZsC621qrhAvR2ipb';
   function pageTitle() {
     var h = document.querySelector('h1');
     var t = (h && h.textContent.trim()) || document.title || location.pathname;

@@ -32,7 +32,7 @@
   }
 
   /* câu + link thư mục hướng dẫn, nằm cuối tin nhắn giao bài (Cambridge, Office, Dashboard). Giữ giống HD trong assign/assign.js */
-  var HD = '\n\nBa mẹ và các con xem hướng dẫn làm bài, nuôi Boo ở đây nhé:\nhttps://drive.google.com/drive/folders/1Zp5QnrAf9i-4W8o9ZsC621qrhAvR2ipb';
+  var HD = '\n\nBa mẹ mở cho con xem từng bước: làm bài, chụp hình, copy hashtag, đăng bài và nuôi Boo nhận quà:\nhttps://drive.google.com/drive/folders/1Zp5QnrAf9i-4W8o9ZsC621qrhAvR2ipb';
   var IELTS = /\/ielts[a-z0-9-]*\//.test(location.pathname);
   var css = '.pkt-bg{position:fixed;inset:0;z-index:2147483100;background:rgba(30,30,50,.45);display:flex;align-items:center;justify-content:center;padding:12px}' +
     '.pkt-box{background:#fff;color:#22264A;border-radius:22px;width:100%;max-width:560px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:18px;font:600 16px/1.45 "Nunito",system-ui,sans-serif;box-shadow:0 20px 50px #0005}.pkt-box *,.pkt-pan *,.pkt-top *{box-sizing:border-box}' +
