@@ -50,7 +50,7 @@ If a film starts at five and finishes at seven, it's two hours long. | T
 # 3/class-time | t
 If you're late, the lesson has already started. | T
 A test is easier when you haven't read the questions. | F
-You need a ruler to draw a straight line well. | T
+You raise your hand when you want to say something in class. | T
 Homework is the work that teachers do at your house. | F
 When you don't understand something, you can ask the teacher to explain. | T
 You write a sum in an English lesson and a story in a maths lesson. | F
@@ -198,7 +198,7 @@ A drawer is a person who paints your walls. | F
 If a skirt is too loose, you should buy a bigger one. | F
 You can wear something second-hand that's new to you. | T
 Silk is made by very small tailors. | F
-Wool comes from sheep. | T
+Socks can be made of wool or cotton. | T
 A coat with pockets has got nowhere to put your hands. | F
 Striped shirts have lines on them. | T
 # 4/the-market | t
