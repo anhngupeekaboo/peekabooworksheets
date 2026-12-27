@@ -89,7 +89,7 @@ def L2(intro, ten, rows, anh):
     d = [5]
     t = ''.join(f'<tr><td>{a}</td><td>{dien(v, d)}</td></tr>' for a, v in rows)
     return [dau('l', 'Listening · Part 2', 'Questions 6–10', 'For each question, write the correct answer in the gap. Write one word or a number or a date or a time.', br=1, note=intro),
-            b(f'<div class="ntb"><h3>{ten}</h3><table>{t}</table></div>'), b(im(anh, 'wide" style="height:88mm'))]
+            b(f'<div class="ntb"><h3>{ten}</h3><table>{t}</table></div>'), b(im(anh, 'wide" style="height:114mm'))]
 
 
 def R3(ten, by, van, anh, qs):
