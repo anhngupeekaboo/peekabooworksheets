@@ -38,18 +38,24 @@
     'td.od button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:100%;min-height:36px;padding:2px;text-decoration:underline dotted;text-underline-offset:3px}' +
     '.lpv-o td.h1{padding:0}.lpv-o .h1 div{position:relative}.lpv-o .h1 .t{padding:0 150px 0 70px}' +
     '.lpv-pb{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:800 14px/1 Nunito,system-ui,sans-serif;border:0;border-radius:99px;background:#FFDF5A;color:#33479C;padding:9px 14px;min-height:36px;cursor:pointer}' +
-    '.lpv-o b.pg{color:#33479C}.lpv-o small{display:block;font-size:11pt;color:#4a4f66}.lpv-o td.tp{font-weight:700}.lpv-o td.pt{white-space:nowrap}.lpv-o td.ws a{font-weight:700}.lpv-o td.ws .tst{margin:4px 0 0}' +
+    '.lpv-o b.pg{color:#33479C}.lpv-o small{display:block;font-size:11pt;color:#4a4f66}.lpv-o td.tp{font-weight:700}.lpv-o td.ws a{font-weight:700}.lpv-o td.ws a.nw{white-space:nowrap}.lpv-o td.ws .tst{margin:4px 0 0}' +
     '.lpv-o .bk{display:block;font-weight:400;font-size:11.5pt;color:#33479C;margin-top:2px}' +
     '.lpv-hit{box-shadow:inset 0 0 0 4px #C23B4E}' +
     /* in Course outline: A4, chỉ in bảng outline; mật khẩu in và logo chìm do assign/print-lock.js lo */
-    '.lpv-pr{display:none}@page{size:A4;margin:12mm}' +
+    '.lpv-pr{display:none;font:9.5pt/1.22 "Times New Roman",Times,serif;color:#111;text-align:left}@page{size:A4;margin:12mm}' +
+    '.lpv-pr.lpv-ms{display:block;position:absolute;left:-99999px;top:0;width:186mm;visibility:hidden}' +   /* đo chiều cao trước khi in */
     '@media print{html.lpv-prn:not(.pk-lock) body{display:block!important}html.lpv-prn body::before{content:none!important}html.lpv-prn,html.lpv-prn body{background:#fff!important;margin:0!important;padding:0!important}' +
-    'html.lpv-prn body>:not(.lpv-pr){display:none!important}html.lpv-prn body>.lpv-pr{display:block!important;font:9.5pt/1.22 "Times New Roman",Times,serif;color:#111;text-align:left}' +
+    'html.lpv-prn body>:not(.lpv-pr){display:none!important}html.lpv-prn body>.lpv-pr{display:block!important}}' +
     '.lpv-pr .dau{display:flex;align-items:center;gap:10px;border-bottom:2.5px solid #FFD204;padding-bottom:5px;margin-bottom:6px}.lpv-pr .dau img{height:36px}.lpv-pr .dau b{display:block;font:800 13pt/1.2 Nunito,Arial,sans-serif;color:#33479C}.lpv-pr .dau span{display:block;font:8.5pt/1.3 Nunito,Arial,sans-serif;color:#555}' +
-    '.lpv-pr table{width:100%;min-width:0;border-collapse:collapse}.lpv-pr td,.lpv-pr th{border:.6pt solid #778;padding:2pt 4pt;vertical-align:top;text-align:left;word-break:normal;overflow-wrap:break-word;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.lpv-pr table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}.lpv-pr thead{display:table-header-group}.lpv-pr td,.lpv-pr th{border:.6pt solid #778;padding:2pt 4pt;vertical-align:top;text-align:left;word-break:normal;overflow-wrap:break-word;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.lpv-pr td.dh{border:0;padding:0;background:none}' +
     '.lpv-pr .lpv-o td:not(.h1),.lpv-pr th{font-size:9.5pt;line-height:1.22}.lpv-pr th,.lpv-pr td.h2,.lpv-pr td.unit{text-align:center;padding:2.5pt 4pt}.lpv-pr td.unit .bkp{font-size:8.5pt;margin:0}' +
-    '.lpv-pr td.od{text-align:center;vertical-align:middle;font-weight:700;background:#fff6cf;color:#33479C;padding:2pt}.lpv-pr small,.lpv-pr .bk{font-size:8pt}.lpv-pr .lpv-o small{font-size:8pt}.lpv-pr .lpv-o .bk{font-size:8pt;margin:0}' +
-    '.lpv-pr tr{break-inside:avoid}.lpv-pr a{color:#33479C;text-decoration:none}.lpv-pr .tst{font-size:7.5pt;padding:1pt 6pt;margin:2pt 0 0}}' +
+    '.lpv-pr td.od{text-align:center;vertical-align:middle;font-weight:700;background:#fff6cf;color:#33479C;padding:2pt}.lpv-pr .lpv-o small,.lpv-pr .lpv-o .bk{font-size:8pt;margin:0}' +
+    '.lpv-pr tr{break-inside:avoid}.lpv-pr tr.lpv-np{break-before:page}.lpv-pr a{color:#33479C;text-decoration:none}.lpv-pr .tst{font-size:7.5pt;padding:1pt 6pt;margin:2pt 0 0}' +
+    /* cỡ chữ bản in theo biến --f (máy tự chọn cỡ to nhất mà mỗi phần A1, A2… vẫn vừa một trang); quá dài thì nối các ý thành một dòng và giới hạn số dòng mỗi ô theo --lc */
+    '.lpv-pr{--f:9.5pt;--lc:99}.lpv-pr .lpv-o td:not(.h1),.lpv-pr th{font-size:var(--f)}.lpv-pr td,.lpv-pr th{padding:calc(var(--f)*.22) calc(var(--f)*.42)}.lpv-pr td.dh{padding:0}.lpv-pr td.od{padding:calc(var(--f)*.2)}' +
+    '.lpv-pr .lpv-o small,.lpv-pr .lpv-o .bk,.lpv-pr td.unit .bkp{font-size:calc(var(--f) - 1.4pt)}.lpv-pr .tst{font-size:calc(var(--f) - 2pt)}.lpv-pr col:first-child{width:30pt!important}' +
+    '.lpv-pr .lc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lc);overflow:hidden}.lpv-pr.lpv-tight .lpv-o small,.lpv-pr.lpv-tight .lpv-o .bk{display:inline}.lpv-pr th{white-space:nowrap}' +
     /* điện thoại: Teaching aids xếp dọc từng phần; Course outline kéo ngang, cột Day đứng yên */
     '@media (max-width:640px){' +
     '.lpv-tabs{gap:6px}.lpv-tabs button{flex:1 1 0;padding:6px 6px;font-size:14px}' +
@@ -319,45 +325,136 @@
     if (!c) return [];
     return has(c, 'pre') ? c.textContent.split(/\n/).map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean) : lines(c.childNodes);
   }
-  /* tỉ lệ chữ viết hoa trong một dòng (tên điểm ngữ pháp ở KET, PET… viết hoa) */
+  /* tỉ lệ chữ viết hoa trong một dòng (tên điểm ngữ pháp, tên chủ đề ở KET, PET, GRF… viết hoa) */
   function caps(s) {
     var n = 0, u = 0;
     for (var i = 0; i < s.length; i++) { var ch = s.charAt(i), hi = ch.toUpperCase(); if (ch.toLowerCase() !== hi) { n++; if (ch === hi) u++; } }
     return n ? u / n : 0;
   }
-  /* phần thi nhắc trong một câu: "Movers Reading Part 2 – …", "R&W Part 7 P8" → Reading Part 2, R&W Part 7 */
-  var PART = /\b(R\s*&\s*W|Reading\s*(?:&|and)\s*Writing|Reading|Writing|Listening|Speaking)\s*Part\s*(\d+)/gi;
+  function cut(s, n) { return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
+  function add(a, s) { s = String(s || '').trim(); if (s && !a.some(function (x) { return x.toLowerCase() === s.toLowerCase(); })) a.push(s); return a; }
+  /* phần thi nhắc trong một câu: "Movers Reading Part 2 – …", "R&W Part 7 P8", "Listening Parts 1 and 2" → Reading Part 2, R&W Part 7, Listening Part 1 & 2 */
+  var PART = /\b(R\s*&\s*W|Reading\s+and\s+Use\s+of\s+English|Reading\s*(?:&|and)\s*Writing|Use\s+of\s+English|Reading|Writing|Listening|Speaking)\s*,?\s*Parts?\s*(\d+(?:\s*(?:,|&|\+|and|[-–])\s*\d+(?![\d.]*\s*(?:câu|từ|chỗ|đoạn|tranh|questions|words|items)))*)/gi;
   function parts(s, into) {
-    String(s || '').replace(PART, function (m, k, n) {
-      k = /^R\s*&/i.test(k) || (/writing/i.test(k) && /reading/i.test(k)) ? 'R&W' : k.charAt(0).toUpperCase() + k.slice(1).toLowerCase();
-      var v = k + ' Part ' + n; if (into.indexOf(v) < 0) into.push(v); return m;
+    String(s || '').replace(/(\bPart\s*\d+)\s*\+\s*Part\s*(\d+)/gi, '$1 + $2')
+      /* READING, LISTENING AND WRITING PART 1 → cả ba kỹ năng đều là Part 1 */
+      .replace(/\b((?:(?:Reading|Listening|Writing|Speaking)\s*,\s*)+)(Reading|Listening|Writing|Speaking)\s*(?:and|&)\s*(Reading|Listening|Writing|Speaking)\s+(Parts?\s*\d+)/gi, function (m, a, b, c, p) {
+        return a.split(/\s*,\s*/).filter(Boolean).concat([b, c]).map(function (k) { return k + ' ' + p; }).join(' · ');
+      }).replace(PART, function (m, k, n) {
+      k = /use\s+of/i.test(k) ? (/reading/i.test(k) ? 'R&UoE' : 'UoE') : /^R\s*&/i.test(k) || /writing/i.test(k) && /reading/i.test(k) ? 'R&W' : k.charAt(0).toUpperCase() + k.slice(1).toLowerCase();
+      add(into, k + ' Part ' + n.replace(/\s*(?:and|&)\s*/gi, ' & ').replace(/\s*\+\s*/g, ' + ').replace(/\s*,\s*/g, ', ').replace(/\s*[-–]\s*/g, '–')); return m;
     });
     return into;
   }
-  function cut(s, n) { return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
-  /* ô GRAMMAR · VOCABULARY của KET, PET, GRF…: tên điểm ngữ pháp (dòng viết hoa), phần thi được nhắc tới */
+  /* gộp theo kỹ năng, xếp theo số: R&W Part 3, 4, 5 · Listening Part 1, 2 (đã có R&W Part 1 thì bỏ Reading Part 1) */
+  function tidy(a) {
+    var keys = [], m = {}, rest = [];
+    a.forEach(function (s) {
+      var x = s.match(/^(.+) Part (\d[\d\s,&+–]*)$/); if (!x) { rest.push(s); return; }
+      if (!m[x[1]]) { m[x[1]] = []; keys.push(x[1]); }
+      x[2].replace(/(\d+)–(\d+)/g, function (_, p, q) { var r = []; for (var i = +p; i <= +q && r.length < 9; i++) r.push(i); return r.join(','); })
+        .split(/\D+/).forEach(function (n) { n = +n; if (n && m[x[1]].indexOf(n) < 0) m[x[1]].push(n); });
+    });
+    if (m['R&W']) ['Reading', 'Writing'].forEach(function (k) { if (m[k]) m[k] = m[k].filter(function (n) { return m['R&W'].indexOf(n) < 0; }); });
+    return keys.filter(function (k) { return m[k].length; }).map(function (k) { return k + '\u00a0Part\u00a0' + m[k].sort(function (p, q) { return p - q; }).join(', '); }).concat(rest);
+  }
+  /* tên gọn của một dòng: bỏ số thứ tự, ghi chú trong ngoặc ở cuối, phần giải thích sau dấu hai chấm */
+  function head(x) {
+    var h = x.replace(/^\d+[.)]\s*/, '').replace(/\s*\((?:[^()]{4,}|(?:P|tr)\.?\s*\d+)\)\s*$/i, '').split(/\s*(?::(?:\s|$)|[✗✘→])\s*/)[0], i = h.lastIndexOf('(');
+    if (i > 0 && h.indexOf(')', i) < 0) h = h.slice(0, i);
+    return h.replace(/[.\s]+$/, '').trim();
+  }
+  /* phần viết hoa ở đầu dòng: "PAST SIMPLE – regular & irregular verbs" → PAST SIMPLE */
+  function lead(h) {
+    var w = h.split(' '), a = [];
+    for (var i = 0; i < w.length && w[i] === w[i].toUpperCase(); i++) a.push(w[i]);
+    var s = a.join(' ').replace(/[\s–\-:,(&+\/]+$/, '');
+    return s.replace(/[\d\W_]/g, '').length >= 4 ? s : '';
+  }
+  var NUMP = /^(?:GRAMMAR\s*)?\d+\s*[.):]\s*/i, SKILL = /^(READING|LISTENING|WRITING|SPEAKING|R\s*&\s*W)[^:]*PARTS?\s*\d/i;
+  /* ô GRAMMAR · VOCABULARY của KET, PET, GRF, FCE…: tên điểm ngữ pháp, chủ đề từ vựng, phần thi được nhắc tới */
   function gramB(cell) {
-    var o = { g: [], parts: [] }, sec = '', buf = [], secs = [], alt = [];
+    var o = { g: [], parts: [], topic: [], same: 0, sameG: 0, sameT: 0 }, sec = '', buf = [], secs = [], alt = [], hs = [];
     if (!cell) return o;
+    var w = tx(cell).match(/^Same as Day\s*(\d+)\.?$/i); if (w) { o.same = +w[1]; return o; }
     [].forEach.call(cell.childNodes, function (n) {   /* tiêu đề đậm chia ô thành từng mục: Vocabulary, Grammar, Speaking… */
       if (n.nodeType === 1 && n.nodeName === 'B' && /^(Vocabulary|Grammar|Speaking|Writing|Reading|Listening|Pronunciation|Review)\b/i.test(tx(n))) { secs.push({ k: sec, n: buf }); sec = tx(n).toLowerCase(); buf = []; }
       else buf.push(n);
     });
     secs.push({ k: sec, n: buf });
     secs.forEach(function (s) {
+      var L = lines(s.n);
+      if (/^vocab/.test(s.k)) {   /* chủ đề từ vựng: tên Unit, dòng tiêu đề viết hoa (ANIMALS, 3. VERBS), tên nhóm từ (1. Jobs: …), hoặc dòng đầu ngắn đứng trước danh sách từ */
+        var unit = '', named = [];
+        L.forEach(function (x, i) {
+          var m = x.match(/^Same as Day\s*(\d+)/i); if (m) { o.sameT = +m[1]; return; }
+          parts(x, o.parts);
+          if (/\+\s*V\b|\bV[₀0]/.test(x) && caps(x) >= 0.6) { hs.push({ h: cut(x, 60), num: false, long: true }); return; }   /* mẫu câu ghi nhầm mục: WANT TO + V */
+          var u = x.match(/^UNIT\s*\d+\s*[–:\-]\s*(.+)$/i); if (u) { unit = head(u[1]); return; }
+          var num = /^\d+[.)]\s*/.test(x), h = head(x);
+          if (h.length < 2 || h.length > 60 || /^(Part|Unit|Revision|Review)\s*\d/i.test(h) || /\btr\.|\bWords?\b|\bSB\b|\bWB\b|practice test/i.test(h)) return;
+          if (caps(h) >= 0.6) { if (num || !i || L.length < 3) add(o.topic, h); }
+          else if (num && /:/.test(x)) { if (!/^(Adjectives?|Verbs?|Others?|Nouns?|Adverbs?|Phrases?)$/i.test(h)) named.push(h); }
+          else if (!i && L.length > 1 && h.indexOf(',') < 0 && h.split(' ').length <= 5 && !/^(Ôn|Review|Revision)\b/i.test(h)) add(o.topic, h);
+        });
+        var real = o.topic.filter(function (h) { return !/^(ADJECTIVES?|VERBS?|ADVERBS?|NOUNS?|OTHERS?|PHRASES?)$|OTHER WORDS/i.test(h); });   /* VERBS, OTHER WORDS… không phải chủ đề */
+        if (real.length) o.topic = real.slice(0, 4); else if (unit) o.topic = [unit]; else if (!o.topic.length) named.slice(0, 3).forEach(function (h) { add(o.topic, h); });
+        return;
+      }
       if (s.k && !/^gram/.test(s.k)) return;
-      lines(s.n).forEach(function (x, i) {
-        if (/^(READING|LISTENING|WRITING|SPEAKING|R\s*&\s*W)[^:]*PART\s*\d/i.test(x)) { parts(x.split(':')[0], o.parts); return; }
-        if (/^[a-z][.)]\s/.test(x) || /^(Từ vựng|Ôn trước|Sửa lỗi)/i.test(x)) return;   /* mục con a. b. c., lời dặn */
-        var num = /^\d+[.)]\s*/.test(x), h = x.replace(/^\d+[.)]\s*/, '').split(/\s*(?::(?:\s|$)|[✗✘→])\s*/)[0].trim();
-        if (h.length < 2) return;
-        if (caps(h) >= 0.5 && h.length <= 70) { if (o.g.indexOf(h) < 0) o.g.push(h); }
+      var vocab = false;
+      L.forEach(function (x, i) {
+        var m = x.match(/^Same as Day\s*(\d+)/i); if (m) { o.sameG = +m[1]; return; }
+        var t = x.match(/^Từ vựng\s*:\s*(.+)$/i); if (t) { add(o.topic, t[1]); return; }
+        if (SKILL.test(x)) { parts(x.split(':')[0], o.parts); return; }
+        /* "VOCAB WEATHER: cloud, fog…", "VOCAB: …" rồi "TV: music programme, quiz show…" là từ vựng: tên nhóm từ thành chủ đề */
+        var b0 = x.replace(NUMP, ''), vm = b0.match(/^VOCAB(?:ULARY)?\b\s*([^:]*)(?::|$)/i);
+        if (vm) { add(o.topic, vm[1]); vocab = true; return; }
+        if (vocab && /^[^:]{2,24}:\s*[^:]*,/.test(b0) && caps(head(b0)) >= 0.6) { add(o.topic, head(b0)); return; }
+        vocab = false;
+        if (/^[a-z][.)]\s/.test(x) || /^(Ôn trước|Sửa lỗi)/i.test(x) || /->|=>/.test(x)) return;   /* mục con a. b. c., lời dặn, câu ví dụ đổi dạng */
+        if (/^Formulas?\s*\d+\s*[:\s]\s*[A-Za-z]/i.test(x)) { hs.push({ h: cut(x.replace(/[.\s]+$/, ''), 64), num: false, long: true }); return; }   /* Formula 12: Indefinite pronouns… */
+        var e = x.match(/^Ex(?:ercise)?\.?\s*\d+\s*:\s*(.+)$/i); if (e) { hs.push({ h: cut(e[1], 60), num: true }); return; }
+        var num = NUMP.test(x), body = x.replace(NUMP, ''), h = head(body), up;
+        if (h.length < 2 || /^UNIT\s*\d+$/i.test(h)) return;
+        if (h.length < 6 && /:/.test(body)) { var full = cut(body.replace(/\s*\([^()]*\)\s*$/, ''), 44); if (caps(full) >= 0.5) h = full; }   /* PREP: AT - ON - IN - AFTER */
+        up = caps(h) >= 0.5 && h.length <= 70;
+        if (!up && num && lead(h)) { h = lead(h); up = true; }
+        if (up) hs.push({ h: h, num: num });
         else if (num || (s.k && !i)) alt.push(cut(h, 60));   /* trang viết chữ thường: lấy các mục đánh số, hoặc dòng đầu của mục Grammar */
       });
     });
+    /* đã có mục đánh số (1. COMPARISON) thì các dòng ngắn viết hoa không số đứng sau là ý con (AS…AS, COMPARATIVE, SUPERLATIVE) */
+    var first = -1; hs.forEach(function (x, i) { if (first < 0 && x.num) first = i; });
+    hs.forEach(function (x, i) { if (first < 0 || x.num || i < first || x.long || x.h.split(/\s+/).length > 2) add(o.g, x.h); });
     if (!o.g.length) o.g = alt.slice(0, 3);
-    if (o.g.length > 4) { o.g = o.g.slice(0, 4); o.g[3] += ' …'; }
     return o;
+  }
+  /* các dòng của ô bài học (KET, PET 2026, Flyers C…): "A. Vocabulary (going shopping)", "B. Grammar (determiners)", "Grammar P10: Present simple" */
+  function fromLesson(L) {
+    var o = { topic: [], g: [], rest: [] };
+    L.forEach(function (s) {
+      var v = s.match(/\bVOCAB(?:ULARY)?\b[^()]*\(([^()]+)\)/i), m;
+      if (v && !/wordlist|^P\.?\s?\d/i.test(v[1])) {
+        v[1].split(/\s+·\s+/).forEach(function (t) { if (t.length <= 40) add(o.topic, t); });
+        if (!/^[A-Z]\.\s*VOCAB(?:ULARY)?\s*\([^()]+\)$/i.test(s)) o.rest.push(s.replace(/\s*\([^()]+\)\s*$/, ''));
+        return;
+      }
+      m = s.match(/^(?:[A-Z]\.\s*)?GRAMMAR\s*\d*\s*\(([^()]+)\)/i) || s.match(/^[A-Z]\.\s*GRAMMAR\s*\d*\s+([^()+:]{3,}?)\)?$/i);
+      if (m && !/^P\.?\s?\d/i.test(m[1])) { add(o.g, m[1]); return; }
+      m = s.match(/^(GRAMMAR\b[^:(]*):\s*(.+)$/i);
+      if (m) { add(o.g, m[2]); o.rest.push(m[1].trim()); return; }
+      o.rest.push(s);
+    });
+    return o;
+  }
+  /* gọn cho outline: bỏ dòng ghi chú trong ngoặc, nối các dòng ngắn, giữ tối đa 2 dòng (đủ ý thì bấm số Day xem ở thẻ Lesson plan) */
+  function tight(L) {
+    var all = L.length; if (L.length > 1) L = L.filter(function (s, i) { return !i || !/^\(.*\)$/.test(s); });
+    L = L.reduce(function (a, s) { var z = a.length - 1; if (z >= 0 && a[z].length + s.length <= 44) a[z] += ' · ' + s; else a.push(s); return a; }, []);
+    var more = L.length > 2 || all > 3; L = L.slice(0, 2).map(function (s) { return cut(s, 76); });
+    if (L.length && more && !/…$/.test(L[L.length - 1])) L[L.length - 1] += ' …';
+    return L;
   }
   function pages(td, list) {   /* dòng đầu đậm (số trang chính), các dòng sau nhỏ */
     if (!list.length) { td.textContent = '—'; td.classList.add('no'); return td; }
@@ -371,16 +468,65 @@
     if (book) td.appendChild(el('span', 'bk', '📖 ' + book));
     return td;
   }
+  function size(td) {   /* số chữ của dòng dài nhất trong ô (tối đa 56) */
+    var m = 0, cur = 0;
+    (function walk(n) {
+      [].forEach.call(n.childNodes, function (x) {
+        if (x.nodeType === 3) { cur += x.nodeValue.length; return; }
+        var blk = x.nodeName === 'BR' || x.nodeName === 'SMALL' || has(x, 'bk') || has(x, 'tst');
+        if (blk) { m = Math.max(m, cur); cur = 0; }
+        walk(x);
+        if (blk && x.nodeName !== 'BR') { m = Math.max(m, cur); cur = 0; }
+      });
+    })(td);
+    return Math.min(Math.max(m, cur), 56);
+  }
+  function list(td, a) {   /* mỗi ý một dòng */
+    if (!a || !a.length) { td.textContent = '—'; td.classList.add('no'); return td; }
+    a.forEach(function (s, i) { if (i) td.appendChild(el('br')); td.appendChild(D.createTextNode(s)); });
+    return td;
+  }
 
   /* in Course outline ra A4: đi qua window.print() nên assign/print-lock.js vẫn hỏi mật khẩu in và đặt logo chìm */
   function printOutline(O, name) {
-    var m = el('div', 'lpv-pr'), head = el('div', 'dau'), img = new Image(), o = el('div'), tb = O.cloneNode(true);
+    var m = el('div', 'lpv-pr lpv-ms'), head = el('div', 'dau'), img = new Image(), o = el('div'), tb = O.cloneNode(true), N = O.rows[0].cells[0].colSpan, PAGE = 1020;   /* A4 trừ lề 12mm ≈ 1032px */
     img.alt = ''; img.src = ROOT + 'superkids/assets/logo.png';
     o.appendChild(el('b', '', name + ' · Course outline')); o.appendChild(el('span', '', 'Peekaboo English Center · Hotline 0888 545 159')); o.appendChild(el('span', '', 'SB: Student’s Book · WB: Workbook · WS: Online worksheets'));
-    head.appendChild(img); head.appendChild(o); m.appendChild(head);
-    tb.deleteRow(0); tb.removeAttribute('id');
+    head.appendChild(img); head.appendChild(o);
+    tb.deleteRow(0);
     $$('td.od button', tb).forEach(function (b) { b.parentNode.textContent = b.textContent; });
-    m.appendChild(tb); D.body.appendChild(m); R.classList.add('lpv-prn');
+    /* đầu trang và hàng tiêu đề cột nằm trong <thead>: lặp lại ở mọi trang giấy */
+    var th = tb.createTHead(), r0 = th.insertRow(), c0 = el('td', 'dh'); c0.colSpan = N; c0.appendChild(head); r0.appendChild(c0); th.appendChild(tb.tBodies[0].rows[0]);
+    m.appendChild(tb); D.body.appendChild(m);
+    /* không vừa một trang A4: mỗi phần (A1, A2…) sang một trang riêng, chữ to nhất mà phần nào cũng vừa một trang.
+       Vẫn không vừa (FCE, khoá 90 buổi): nối các ý trong ô thành một dòng, mỗi ô tối đa 4, 3 rồi 2 dòng (đủ ý thì xem ở thẻ Lesson plan) */
+    var ps = $$('td.h2', tb).map(function (c) { return c.parentNode; }), top = function (e) { return e.getBoundingClientRect().top; };
+    function set(f) { m.style.setProperty('--f', f + 'pt'); }
+    function fits() {
+      if (ps.length < 2) return m.offsetHeight <= PAGE;
+      var end = tb.getBoundingClientRect().bottom, hh = th.offsetHeight;
+      return ps.every(function (r, i) { return hh + (ps[i + 1] ? top(ps[i + 1]) : end) - top(r) <= PAGE; });
+    }
+    function pack(n) {
+      if (!m.classList.contains('lpv-tight')) {
+        m.classList.add('lpv-tight');
+        $$('tbody td', tb).forEach(function (td) {
+          if (td.colSpan > 1 || has(td, 'od')) return;
+          if (!has(td, 'pt')) $$('br', td).forEach(function (x) { x.parentNode.replaceChild(D.createTextNode(' · '), x); });
+          $$('small, .bk', td).forEach(function (x) { if (x.previousSibling) x.parentNode.insertBefore(D.createTextNode(' · '), x); });
+          if (td.rowSpan > 1) return;
+          var d = el('div', 'lc'); while (td.firstChild) d.appendChild(td.firstChild); td.appendChild(d);
+        });
+      }
+      m.style.setProperty('--lc', n);
+    }
+    if (m.offsetHeight > PAGE) {
+      ps.forEach(function (r, i) { if (i) r.className = 'lpv-np'; });
+      var ok = [11, 10.25, 9.5, 9, 8.5].some(function (f) { set(f); return fits(); });
+      if (!ok) ok = [4, 3, 2].some(function (n) { pack(n); return [9.5, 9, 8.5, 8].concat(n > 2 ? [] : [7.5]).some(function (f) { set(f); return fits(); }); });
+      if (!ok) { pack(3); set(8.5); }
+    }
+    m.classList.remove('lpv-ms'); R.classList.add('lpv-prn');
     window.addEventListener('afterprint', function () { m.remove(); R.classList.remove('lpv-prn'); }, { once: true });
     var go = function () { window.print(); };
     if (img.complete) go(); else img.onload = img.onerror = go;
@@ -388,91 +534,155 @@
 
   function buildOutline(T, go) {
     var G = grid(T), rows = [].slice.call(T.rows), hr = headRow(T); if (!hr) return null;
-    var nc = hr.cells.length, gc = -1, O = el('table', 'lpv-o' + (TYPE_A ? ' lpv-oa' : '')), on = true, unit = null, count = 0,
-      uSb = null, uWb = null, lastG = null, lastGd = null, lastW = null, lastWs = null;
+    var nc = hr.cells.length, gc = -1, items = [], days = [], byDay = {}, on = true, unit = null;
     [].forEach.call(hr.cells, function (c, i) { if (gc < 0 && /GRAMMAR/i.test(tx(c))) gc = i; });
-    var cols = ['DAY', 'SB', 'WB'].concat(TYPE_A ? ['VOCAB TOPIC'] : [], ['GRAMMAR', 'EXAM PART', 'WS']), N = cols.length;
     var name = tx($('.hero h1')) || D.title.split(/\s+[–-]\s+/)[0], lg = $('td.h1 img.lg', T);
-    var cg = el('colgroup'); (TYPE_A ? ['64px', '15%', '8%', '21%', '22%', '14%', '12%'] : ['64px', '27%', '13%', '30%', '13%', '11%']).forEach(function (w) { var c = el('col'); c.style.width = w; cg.appendChild(c); }); O.appendChild(cg);
-    var tr = O.insertRow(), h = el('td', 'h1'), dv = el('div'), t = el('span', 't', name.toUpperCase() + ' – COURSE OUTLINE'), pb = el('button', 'lpv-pb', 'In Course outline');
+
+    /* ----- lượt 1: đọc bảng lesson plan ----- */
+    rows.forEach(function (row, r) {
+      var c0 = row.cells[0]; if (!c0) return;
+      if (one(row, 'h1')) return;
+      if (one(row, 'h2')) { on = c0.id !== 'formulas' && c0.id !== 'speaking' && /day\s*\d/i.test(tx(c0)); unit = null; if (on) items.push({ wide: 'h2', s: tx(c0) }); return; }
+      if (!on || c0.nodeName === 'TH') return;
+      if (one(row, 'unit')) {
+        var nm = unitName(c0); unit = parseBook(tx($('.bkp', c0)), { num: '', sb: [], wb: [], per: {} });
+        unit.perDay = Object.keys(unit.per).length > 0;
+        items.push({ wide: 'unit', s: (unit.num && !/^UNIT\s*\d/i.test(nm) ? 'UNIT ' + unit.num + ' · ' : '') + nm, small: unit.perDay && unit.sb.length ? unit.sb.join(' · ') : '' });
+        return;
+      }
+      if (!has(c0, 'day')) return;
+      var it = { row: row, day: dayOf(row), unit: unit, topic: [], g: [], pl: [], pw: [] }, lc = G[r][1], wc = G[r][nc - 1], gcell = gc > 0 ? G[r][gc] : null, n = nums(it.day);
+      if (gcell === lc || gcell === wc) gcell = null;
+      it.lc = lc; it.wc = wc && wc !== lc ? wc : null; it.gcell = gcell;
+      if (it.wc) $$('li', it.wc).forEach(function (li) { parts(tx(li), it.pw); });
+      if (TYPE_A) {
+        var b = lc && lc.firstElementChild;
+        if (b && b.nodeName === 'B') add(it.topic, tx(b));
+        it.g = cellLines(gcell).map(function (s) { return s.replace(/^\d+[.)]\s*/, ''); }).filter(function (s) { return s && !/^[–—-]$/.test(s) && !/^grammar:?$/i.test(s); });
+        if (it.g.length > 10) { it.g = it.g.slice(0, 10); it.g[9] += ' …'; }
+      } else {
+        /* ô bài học: [tên bài] các dòng · 📖 trang sách · ✏️ Homework: … · 📄 Handout: … */
+        var seg = { main: [] }, at = 'main', title = '', book = '';
+        [].forEach.call(lc ? lc.childNodes : [], function (x) {
+          if (has(x, 'wbk')) { at = /Handout/i.test(x.textContent) ? 'hd' : 'hw'; seg[at] = seg[at] || []; return; }
+          if (has(x, 'bkp')) { book = parseBook(tx(x), { sb: [], wb: [], per: {} }).sb.join(' · '); return; }
+          if (has(x, 'tst')) return;   /* nhãn Speaking test: đã hiện ở cột WS */
+          if (has(x, 'st') && at === 'main' && !title) { title = tx(x); return; }
+          seg[at].push(x);
+        });
+        var L = lines(seg.main), k = -1, info = gramB(gcell), same = byDay[info.same], t = title.match(/\bWS\d+\s*:\s*(.+)$/);
+        L.forEach(function (s, i) { if (k < 0 && /^📖/.test(s)) k = i; });
+        L = L.filter(function (s) { return !/^[–—-]+$/.test(s); });
+        parts(title + (/^Parts?\s*\d/i.test(L[0] || '') ? ' ' : ' · ') + L.join(' · '), it.pl); if (!it.pl.length) it.pl = info.parts;
+        if (k >= 0) L = L.slice(k).map(function (s) { return s.replace(/^📖\s*/, ''); }).filter(Boolean);
+        var fl = fromLesson(L); L = fl.rest;
+        if (t) add(it.topic, t[1]);   /* GRF KET: "R&W Part 1 – WS1: Daily life" */
+        fl.topic.concat(info.topic).forEach(function (s) { add(it.topic, s); });
+        /* tên điểm ngữ pháp ghi ở bài học (C. Grammar (conditional sentences)) đứng trước, rồi tới các ý ở cột Grammar chưa nằm trong tên đó */
+        var gl = fl.g.map(function (s) { return s.charAt(0).toUpperCase() + s.slice(1); }), low = gl.join(' | ').toLowerCase();
+        it.g = gl.concat(info.g.filter(function (s) { return low.indexOf(s.toLowerCase()) < 0; }));
+        if (same) { it.g = same.g; it.topic = same.topic; }
+        if (byDay[info.sameG]) it.g = byDay[info.sameG].g;
+        if (byDay[info.sameT] && !it.topic.length) it.topic = byDay[info.sameT].topic;
+        if (it.g.length > 4) { it.g = it.g.slice(0, 4); it.g[3] += ' …'; }
+        it.g = it.g.map(function (s) { return cut(s, 70); });
+        var hw = lines(seg.hw || []).map(function (s) { return s.replace(/^WB\s+(?=P\.?\s?\d)/i, ''); }).concat(lines(seg.hd || []).map(function (s, i) { return (i ? '' : 'Handout: ') + s; }));
+        if (!title && L.length && L.every(function (s) { return /\bWB\b/.test(s) && !/\bSB\b/.test(s); })) {   /* buổi làm, sửa Workbook trên lớp */
+          hw = L.concat(hw.map(function (s, i) { return (i ? '' : 'Homework: ') + s; })); L = [];
+        }
+        it.title = title; it.L = tight(L); it.book = book; it.hw = tight(hw);
+      }
+      if (n) byDay[n[0]] = it;
+      items.push(it); days.push(it);
+    });
+    if (!days.length) return null;
+
+    /* ----- lượt 2: chọn cột rồi dựng bảng ----- */
+    /* trang ghi phần thi ngay ở bài học (KET, PET…) thì lấy ở đó; trang không ghi (Movers, Flyers, GRF) thì lấy theo bài tập online của Day */
+    var nL = days.filter(function (it) { return it.pl.length; }).length, nTopic = days.filter(function (it) { return it.topic.length; }).length;
+    days.forEach(function (it) { it.pt = tidy(nL >= days.length * 0.3 || it.pl.length ? it.pl : /\bTEST\b/i.test(it.title || '') ? [] : it.pw); });   /* buổi Mock test, Speaking test: bài tập online là bài ôn, không phải phần thi của buổi */
+    var show = {
+      wb: days.some(function (it) { return TYPE_A ? it.unit && it.unit.wb.length : it.hw.length; }),
+      tp: TYPE_A ? nTopic > 0 : nTopic >= days.length * 0.2,
+      gr: days.some(function (it) { return it.g.length; }),
+      pt: days.filter(function (it) { return it.pt.length; }).length >= days.length * 0.15
+    };
+    var cols = [['DAY', 0], ['SB', TYPE_A ? 15 : show.tp ? 24 : 28]];
+    if (show.wb) cols.push(['WB', TYPE_A ? 8 : 12]);
+    if (show.tp) cols.push(['VOCAB TOPIC', TYPE_A ? 21 : 16]);
+    if (show.gr) cols.push(['GRAMMAR', TYPE_A ? 22 : 26]);
+    if (show.pt) cols.push(['EXAM PART', 13]);
+    cols.push(['WS', 12]);
+    var N = cols.length, sum = cols.reduce(function (a, c) { return a + c[1]; }, 0), O = el('table', 'lpv-o'), cg = el('colgroup');
+    cols.forEach(function (c, i) { var x = el('col'); x.style.width = i ? (c[1] / sum * 94).toFixed(1) + '%' : '64px'; cg.appendChild(x); }); O.appendChild(cg);
+    var tr = O.insertRow(), h = el('td', 'h1'), dv = el('div'), t1 = el('span', 't', name.toUpperCase() + ' – COURSE OUTLINE'), pb = el('button', 'lpv-pb', 'In Course outline');
     h.colSpan = N; if (lg) dv.appendChild(lg.cloneNode(true));
-    t.appendChild(el('small', '', 'SB: Student’s Book · WB: Workbook · WS: Online worksheets')); dv.appendChild(t);
+    t1.appendChild(el('small', '', 'SB: Student’s Book · WB: Workbook · WS: Online worksheets')); dv.appendChild(t1);
     pb.type = 'button'; pb.onclick = function () { printOutline(O, name); }; dv.appendChild(pb); h.appendChild(dv); tr.appendChild(h);
-    tr = O.insertRow(); cols.forEach(function (s) { tr.appendChild(el('th', '', s)); });
-    function wide(cls, s, small) { var r = O.insertRow(), c = el('td', cls, s); c.colSpan = N; if (small) c.appendChild(el('span', 'bkp', small)); r.appendChild(c); uSb = uWb = lastG = lastGd = lastW = lastWs = null; }
-    function list(td, a) {   /* mỗi ý một dòng */
-      if (!a.length) { td.textContent = '—'; td.classList.add('no'); return td; }
-      a.forEach(function (s, i) { if (i) td.appendChild(el('br')); td.appendChild(D.createTextNode(s)); });
-      return td;
-    }
+    tr = O.insertRow(); cols.forEach(function (c) { tr.appendChild(el('th', '', c[0])); });
     function links(cell, td) {   /* link trang bài tập của Day (bỏ danh sách từng bài, bỏ file PDF) */
       var n = 0;
       $$('a[href]', cell).forEach(function (a) {
         if (a.closest('ul, ol') || /\.pdf$/i.test(a.getAttribute('href'))) return;
         var s = tx(a).replace(/^📂\s*/, '').replace(/^(Online exercises|Worksheets|Open Day page)\s*/i, '') || 'Open', x = el('a', '', s);
-        x.href = a.href; x.target = '_blank'; x.rel = 'noopener';
+        x.href = a.href; x.target = '_blank'; x.rel = 'noopener'; if (s.length <= 12) x.className = 'nw';   /* "Day 10-11" không xuống dòng giữa chừng */
         if (n++) td.appendChild(el('br')); td.appendChild(x);
       });
       return n;
     }
-    rows.forEach(function (row, r) {
-      var c0 = row.cells[0]; if (!c0) return;
-      if (one(row, 'h1')) return;
-      if (one(row, 'h2')) { on = c0.id !== 'formulas' && c0.id !== 'speaking' && /day\s*\d/i.test(tx(c0)); unit = null; if (on) wide('h2', tx(c0)); return; }
-      if (!on || c0.nodeName === 'TH') return;
-      if (one(row, 'unit')) {
-        var nm = unitName(c0); unit = parseBook(tx($('.bkp', c0)), { num: '', sb: [], wb: [], per: {} });
-        var perDay = Object.keys(unit.per).length > 0;
-        wide('unit', (unit.num && !/^UNIT\s*\d/i.test(nm) ? 'UNIT ' + unit.num + ' · ' : '') + nm, perDay && unit.sb.length ? unit.sb.join(' · ') : '');
-        unit.perDay = perDay; return;
+    var uU = null, uSb = null, uWb = null, lastG = null, lastGd = null, lastW = null, lastWs = null;
+    items.forEach(function (it) {
+      var o = O.insertRow();
+      if (it.wide) {
+        var c = el('td', it.wide, it.s); c.colSpan = N; if (it.small) c.appendChild(el('span', 'bkp', it.small)); o.appendChild(c);
+        uU = uSb = uWb = lastG = lastGd = lastW = lastWs = null; return;
       }
-      if (!has(c0, 'day')) return;
-      var day = dayOf(row), lc = G[r][1], wc = G[r][nc - 1], gcell = gc > 0 ? G[r][gc] : null, o = O.insertRow(), od = el('td', 'od'), bt = el('button', '', day), pt = [], gr;
-      if (gcell === lc || gcell === wc) gcell = null;
-      bt.type = 'button'; bt.title = 'Open Day ' + day + ' in the lesson plan'; bt.onclick = function () { go(row); };
-      od.appendChild(bt); o.appendChild(od); count++;
+      var od = el('td', 'od'), bt = el('button', '', it.day);
+      bt.type = 'button'; bt.title = 'Open Day ' + it.day + ' in the lesson plan'; bt.onclick = function () { go(it.row); };
+      od.appendChild(bt); o.appendChild(od);
       if (TYPE_A) {
-        var key = day.replace(/\s*[-–]\s*/, '-'), b = lc && lc.firstElementChild;
-        if (unit && unit.perDay) { o.appendChild(pages(el('td'), unit.per[key] ? [unit.per[key]] : [])); o.appendChild(pages(el('td'), unit.wb)); }
-        else if (uSb) { uSb.rowSpan++; uWb.rowSpan++; }
-        else { uSb = pages(el('td'), unit ? unit.sb : []); uWb = pages(el('td'), unit ? unit.wb : []); o.appendChild(uSb); o.appendChild(uWb); }
-        o.appendChild(list(el('td', 'tp'), b && b.nodeName === 'B' && tx(b) ? [tx(b)] : []));
-        gr = cellLines(gcell).map(function (s) { return s.replace(/^\d+[.)]\s*/, ''); }).filter(function (s) { return s && !/^[–—-]$/.test(s); });
-        if (wc && wc !== lc) $$('li', wc).forEach(function (li) { parts(tx(li), pt); });
+        var u = it.unit, key = it.day.replace(/\s*[-–]\s*/, '-');
+        if (u && u.perDay) { o.appendChild(pages(el('td'), u.per[key] ? [u.per[key]] : [])); if (show.wb) o.appendChild(pages(el('td'), u.wb)); }
+        else if (uSb && uU === u) { uSb.rowSpan++; if (uWb) uWb.rowSpan++; }   /* trang sách ghi theo Unit: một ô chung cho các Day của Unit */
+        else { uU = u; uSb = pages(el('td'), u ? u.sb : []); o.appendChild(uSb); uWb = show.wb ? pages(el('td'), u ? u.wb : []) : null; if (uWb) o.appendChild(uWb); }
       } else {
-        /* ô bài học: [tên bài] các dòng · 📖 trang sách · ✏️ Homework: … · 📄 Handout: … */
-        var seg = { main: [] }, at = 'main', title = '', book = '';
-        [].forEach.call(lc ? lc.childNodes : [], function (n) {
-          if (has(n, 'wbk')) { at = /Handout/i.test(n.textContent) ? 'hd' : 'hw'; seg[at] = seg[at] || []; return; }
-          if (has(n, 'bkp')) { book = parseBook(tx(n), { sb: [], wb: [], per: {} }).sb.join(' · '); return; }
-          if (has(n, 'st') && at === 'main' && !title) { title = tx(n); return; }
-          seg[at].push(n);
-        });
-        var L = lines(seg.main), k = -1, info = gramB(gcell); L.forEach(function (s, i) { if (k < 0 && /^📖/.test(s)) k = i; });
-        parts(title + ' ' + L.join(' '), pt); if (!pt.length) pt = info.parts;
-        gr = info.g;
-        if (k >= 0) L = L.slice(k).map(function (s) { return s.replace(/^📖\s*/, ''); }).filter(Boolean);
-        var hw = lines(seg.hw || []).map(function (s) { return s.replace(/^WB\s+(?=P\.?\s?\d)/i, ''); }).concat(lines(seg.hd || []).map(function (s, i) { return (i ? '' : 'Handout: ') + s; }));
-        if (!title && L.length && L.every(function (s) { return /\bWB\b/.test(s) && !/\bSB\b/.test(s); })) {   /* buổi làm, sửa Workbook trên lớp */
-          hw = L.concat(hw.map(function (s, i) { return (i ? '' : 'Homework: ') + s; })); L = [];
-        }
-        /* gọn cho outline: bỏ dòng ghi chú trong ngoặc, nối các dòng ngắn, giữ tối đa 2 dòng (đủ ý thì bấm số Day xem ở thẻ Lesson plan) */
-        var all = L.length; if (L.length > 1) L = L.filter(function (s, i) { return !i || !/^\(.*\)$/.test(s); });
-        L = L.reduce(function (a, s) { var z = a.length - 1; if (z >= 0 && a[z].length + s.length <= 44) a[z] += ' · ' + s; else a.push(s); return a; }, []);
-        if (L.length > 2) L = L.slice(0, 2);
-        L = L.map(function (s) { return cut(s, 76); }); if (L.length && all > 3 && !/…$/.test(L[L.length - 1])) L[L.length - 1] += ' …';
-        o.appendChild(text(el('td'), title, L, book)); o.appendChild(text(el('td'), '', hw, ''));
+        var sb = text(el('td'), it.title, it.L, it.book);
+        if (!show.tp && it.topic.length) { if (has(sb, 'no')) { sb.textContent = ''; sb.classList.remove('no'); } sb.appendChild(el('small', '', 'Vocab: ' + cut(it.topic.join(' · '), 70))); }
+        o.appendChild(sb); if (show.wb) o.appendChild(text(el('td'), '', it.hw, ''));
       }
-      if (gcell && gcell === lastG && lastGd) lastGd.rowSpan++;   /* một ô Grammar chung cho nhiều Day */
-      else { lastGd = list(el('td', 'gr'), gr); o.appendChild(lastGd); lastG = gcell; }
-      o.appendChild(list(el('td', 'pt'), pt));
-      if (wc && wc === lastW && lastWs) { lastWs.rowSpan++; return; }
-      var ws = el('td', 'ws'), n = wc && wc !== lc ? links(wc, ws) : 0;
-      if (!n) { var s = wc && wc !== lc ? tx(wc) : ''; ws.textContent = s && s.length < 70 ? s : '—'; if (ws.textContent === '—') ws.classList.add('no'); }
-      $$('.tst', lc || row).forEach(function (x) { ws.appendChild(el('b', 'tst', tx(x).replace(/DAY\s*\d+\s*·\s*/i, ''))); });
-      o.appendChild(ws); lastW = wc; lastWs = ws;
+      if (show.tp) o.appendChild(list(el('td', 'tp'), it.topic.length ? [cut(it.topic.join(' · '), 80)] : []));
+      if (show.gr) {
+        if (it.gcell && it.gcell === lastG && lastGd) lastGd.rowSpan++;   /* một ô Grammar chung cho nhiều Day */
+        else { lastGd = list(el('td', 'gr'), it.g); o.appendChild(lastGd); lastG = it.gcell; }
+      }
+      if (show.pt) o.appendChild(list(el('td', 'pt'), it.pt));
+      if (it.wc && it.wc === lastW && lastWs) { lastWs.rowSpan++; return; }
+      var ws = el('td', 'ws'), n = it.wc ? links(it.wc, ws) : 0;
+      if (!n) { var s = it.wc ? tx(it.wc) : ''; ws.textContent = s && s.length < 40 ? s : '—'; if (ws.textContent === '—') ws.classList.add('no'); }
+      $$('.tst', it.lc || it.row).forEach(function (x) { ws.appendChild(el('b', 'tst', tx(x).replace(/DAY\s*\d+\s*·\s*/i, ''))); });
+      o.appendChild(ws); lastW = it.wc; lastWs = ws;
     });
-    if (!count) return null;
+    /* bề rộng cột theo lượng chữ: cột chữ dài thì rộng hơn, cột thưa (nhiều ô trống) thì hẹp lại */
+    var G2 = grid(O), wt = cols.map(function (c) { return { v: [], all: 0, min: Math.max(c[0] === 'EXAM PART' ? 14 : 7, c[0].length + 1) }; });
+    for (var r = 2; r < O.rows.length; r++) for (var j = 1; j < N; j++) {
+      var td = G2[r][j]; if (!td || td.colSpan > 1 || (G2[r - 1] && G2[r - 1][j] === td)) continue;
+      wt[j].all++; if (!has(td, 'no')) wt[j].v.push(size(td));
+    }
+    var wd = wt.map(function (x, j) {
+      if (!j || !x.v.length) return j ? x.min : 0;
+      x.v.sort(function (p, q) { return p - q; });
+      var mean = x.v.reduce(function (p, q) { return p + q; }, 0) / x.v.length, hi = x.v[Math.min(x.v.length - 1, Math.floor(x.v.length * 0.85))];
+      return Math.max(x.min, (mean + hi) / 2 * Math.sqrt(x.v.length / x.all));
+    }), tot = wd.reduce(function (a, b) { return a + b; }, 0);
+    /* mỗi cột có bề rộng tối thiểu (đủ cho "Listening Part 3", "Day 10-11", tên cột); phần còn lại chia theo lượng chữ */
+    var least = { SB: 15, WB: 8, 'VOCAB TOPIC': 12, GRAMMAR: 17, 'EXAM PART': 13, WS: 9 }, mins = cols.map(function (c) { return least[c[0]] || 0; });
+    wd = wd.map(function (x) { return Math.min(40, x / tot * 94); });
+    for (var k = 0; k < 4; k++) {
+      var fixed = 0, free = 0;
+      wd.forEach(function (x, j) { if (!j) return; if (x <= mins[j]) { wd[j] = mins[j]; fixed += mins[j]; } else free += x; });
+      wd = wd.map(function (x, j) { return !j || x <= mins[j] ? x : x * (94 - fixed) / free; });
+    }
+    wd.forEach(function (x, j) { if (j) cg.children[j].style.width = x.toFixed(1) + '%'; });
     var box = el('div', 'lp lpv-off'); box.id = 'lpv-outline'; box.appendChild(O);
     return box;
   }
