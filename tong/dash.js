@@ -14,7 +14,7 @@
     '.pd-nav button[aria-current=true]{background:#FFD84D}.pd-ar{margin-left:5px;font-size:.85em}.pd-gr.mo>button{background:#FFF3C4}.pd-sub2{display:none;position:absolute;top:calc(100% - 2px);flex-direction:column;gap:2px;background:#fff;border:2px solid #f1dfa0;border-radius:18px;padding:8px;box-shadow:0 10px 26px rgba(15,23,42,.2);z-index:2}.pd-gr.mo .pd-sub2{display:flex}.pd-nav .pd-sub2 button{font-size:15px;padding:9px 14px}.pd-bye{flex:none;border:2px solid #33479C;padding:6px 14px}.pd-bye:hover{background:#33479C;color:#fff}' +
     '@media(min-width:821px) and (max-width:1420px){.pd-nav button{font-size:14px;padding:6px 8px}.bar1 .pd-nav{gap:2px}.bar1.pd-top .wr{column-gap:10px;padding-left:12px}.pd-bye{font-size:14px;padding:5px 11px}}' +
     '@media(min-width:821px) and (max-width:1270px){.pd-nav button{font-size:13.5px;padding:6px 6px}.bar1.pd-top .logo img{height:36px;width:auto}}' +
-    '@media(max-width:820px){.pd-nav [data-k=hs]{order:3}}@media(min-width:821px) and (max-width:1560px){.bar1 .pd-nav button{font-size:14px;padding:6px 8px}.bar1 .pd-nav{gap:2px}}@media(min-width:821px) and (max-width:1390px){.bar1 .pd-nav{gap:0}.bar1 .pd-nav button{font-size:13px;padding:6px 5px}.bar1 .pd-nav .pd-sub2 button{font-size:15px;padding:9px 14px}.bar1.pd-top .wr{column-gap:6px}.bar1.pd-top .logo img{height:34px;width:auto}.pd-ar{margin-left:2px}}' +
+    '@media(max-width:820px){.pd-nav :is([data-k=hs],[data-k=crm]){order:3}}@media(min-width:821px) and (max-width:1560px){.bar1 .pd-nav button{font-size:14px;padding:6px 8px}.bar1 .pd-nav{gap:2px}}@media(min-width:821px) and (max-width:1390px){.bar1 .pd-nav{gap:0}.bar1 .pd-nav button{font-size:13px;padding:6px 5px}.bar1 .pd-nav .pd-sub2 button{font-size:15px;padding:9px 14px}.bar1.pd-top .wr{column-gap:6px}.bar1.pd-top .logo img{height:34px;width:auto}.pd-ar{margin-left:2px}}' +
     '@media(max-width:375px){.bar1 .pd-nav button{font-size:12.5px;padding:7px 4px}}' +
     '@media(max-width:820px){.bar1.pd-top .wr{flex-flow:row wrap;justify-content:space-between}.bar1.pd-top .logo img{height:34px}.bar1 .pd-nav{order:3;flex:1 0 100%;gap:4px 0;padding:4px 0 2px}.pd-nav button{font-size:13.5px;padding:7px 6px}.pd-ar{margin-left:3px}.pd-nav .pk-bub{margin-left:6px;padding:4px 6px}.pd-nav [data-k=hd]{order:1}.pd-nav .pd-gr:nth-child(n+4){order:2}.pd-sub2{left:12px;right:12px}.pd-nav .pd-sub2 button{font-size:16px;padding:12px 14px}.pd-bye{margin-right:50px;font-size:14px;padding:5px 12px}}' +
     '.pd-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 18px}' +
@@ -139,10 +139,10 @@
     var MENU = [['home', '🏠 Tổng quan'], ['pnx', '📝 Phiếu nhận xét'],
       { t: '📅 Lịch', m: [['lich', '📅 Lịch dạy'], ['vp', '🕘 Lịch văn phòng'], ['pd', '🎟 Phụ đạo']] },
       { t: '👧 Học sinh & lớp', m: [['Học sinh', '👧 Học sinh'], ['Lớp', '📋 Danh sách lớp'], ['kq', '📊 Kết quả'], ['vd', '🏆 Vinh danh'], ['qv', '🎁 Quà của bé']] },
-      { t: '👩‍🏫 Giáo viên & VP', m: [['xem', '👩‍🏫 Giáo viên'], ['bc', '📋 Báo cáo GV'], ['../office/', '🏢 Văn phòng'], ['tk', '👥 Tài khoản'], ['nk', '🧾 Nhật ký thao tác'], ['crm', PKCRM.TEN]] },
+      { t: '👩‍🏫 Giáo viên & VP', m: [['xem', '👩‍🏫 Giáo viên'], ['bc', '📋 Báo cáo GV'], ['../office/', '🏢 Văn phòng'], ['tk', '👥 Tài khoản'], ['nk', '🧾 Nhật ký thao tác']] },
       { t: '💰 Tài chính', m: [['Thu học phí', '💰 Thu Học Phí'], ['Chi phí', '💸 Thu - Chi'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương']] },
       { t: '📚 Tài liệu', m: [['../lesson-plan/', '📚 Lesson plan'], ['tl', PKTL.TEN], ['de', PKPlace.TEN], ['../', '🎓 Cambridge practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé']] },
-      ['hs', '📁 Hồ sơ trung tâm'], ['hd', '❓']];
+      ['hs', '📁 Hồ sơ trung tâm'], ['crm', PKCRM.TEN], ['hd', '❓']];
     function dong(tru) { [].forEach.call(back.querySelectorAll('.pd-gr'), function (g) { if (g !== tru) { g.classList.remove('mo'); g.firstChild.setAttribute('aria-expanded', 'false'); } }); }
     function nhom(x) {
       var o = el('div', { class: 'pd-sub2' }), b = el('button', { type: 'button', 'aria-expanded': 'false' }, [x.t, el('span', { class: 'pd-ar', 'aria-hidden': 'true' }, ['▾'])]), g = el('div', { class: 'pd-gr' }, [b, o]);

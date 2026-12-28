@@ -1,6 +1,6 @@
 /* 💬 CRM Zalo (CRM360 Omichat) cho Dashboard, Office và trang giáo viên: hiện tên đăng nhập CRM của tài khoản đang mở, khung CRM ngay trong trang (cô chốt 28/12: không mở tab mới).
    KHÔNG ghi mật khẩu CRM vào đây: kho này công khai. Mỗi người tự đăng nhập trên trang CRM, trình duyệt nhớ giúp.
-   PKCRM.mount(root, { gv: 'Ms. Trâm' }) cho giáo viên; { ql: true } cho quản lý; {} cho văn phòng.
+   PKCRM.mount(root, { gv: 'Ms. Trâm' }) cho giáo viên; { ql: true } cho quản lý; {} cho văn phòng. PKCRM.nav(wb, …): nút trên thanh menu Office.
    Tên CRM của giáo viên theo mẫu Ms<tên không dấu>_peekaboo. Tài khoản nào đặt khác mẫu thì thêm vào RIENG. */
 (function () {
   var CRM = 'https://peekaboo.crm360.vn/crm-v2/omichat/zalo', RIENG = {};
@@ -21,8 +21,18 @@
     var c = el('button', { type: 'button', class: 'b' }, ['Chép tên']); c.onclick = function () { chep(c, user); };
     return el('div', { class: 'u' }, [el('span', {}, [ten + ':']), el('code', {}, [user]), c]);
   }
+  /* nút trên thanh menu cao nhất của Office, đứng sau các mục của văn phòng */
+  function nav(wb, o) {
+    var menu = document.querySelector('header nav'), box = el('div', { class: 'wr body', hidden: '' }), a = el('a', { href: '#crm-zalo' }, [PKCRM.TEN]), sau = menu.querySelector('a[href="lotrinh.html"]');
+    wb.parentNode.append(box); if (sau) sau.before(a); else menu.append(a);
+    a.onclick = function (e) {
+      e.preventDefault(); [].forEach.call(wb.parentNode.children, function (x) { if (x !== box) x.hidden = true; }); [].forEach.call(menu.querySelectorAll('a'), function (x) { x.classList.toggle('on', x === a); });
+      box.hidden = false; PKCRM.mount(box, o); scrollTo(0, 0);
+    };
+    menu.addEventListener('click', function (e) { var t = e.target.closest('a'); if (t && t !== a) { box.hidden = true; a.classList.remove('on'); } }, true);
+  }
   window.PKCRM = {
-    TEN: '💬 CRM Zalo', ten: tenGv,
+    TEN: '💬 CRM Zalo', ten: tenGv, nav: nav,
     mount: function (root, o) {
       if (root.firstChild) return; o = o || {};
       if (!document.getElementById('crm-css')) document.head.append(el('style', { id: 'crm-css' }, [CSS]));
