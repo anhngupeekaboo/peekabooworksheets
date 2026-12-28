@@ -55,6 +55,13 @@ for lv in ('ket', 'pet'):
         for i, (a, b) in enumerate([(1, 15), (16, 30)], 1): DECKS[f'{lv}-{x}-2026-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i} · 2026', 'slide', f'{lv}-{x}-2026', a, b)
 
 
+# GRF KET 30 Day: mỗi đề Speaking một bộ slide riêng (bìa, Part 1, Part 2, Questions, trang kết); Test 1 học Day 1–2, Test 2 Day 3–4, Test 3 Day 5–6 của từng phần
+KET_TESTS = 'a'
+for x in KET_TESTS:
+    for i in (1, 2, 3):
+        for j in (1, 2, 3): DECKS[f'grf-ket-{x}{i}-t{j}'] = (f'GRF KET {x.upper()}{i} · Speaking Test {j}', 'slide', f'grf-ket-{x}', 10 * i + 2 * j - 11, 10 * i + 2 * j - 10)
+
+
 # Cấp chưa có ảnh slide, chỉ có video mẫu: mã: (tên, cấp độ, từ Day, tới Day, tiền tố thư mục Day hoặc '')
 VIDEOS = {}
 KET30 = 'ab'   # khoá GRF KET đã xếp lại 30 Day: mỗi phần 10 Day nối tiếp, thư mục Day chung một tiền tố
@@ -108,7 +115,9 @@ def build(videos=None):
     def vids(k, lv):
         if k.startswith('grf-movers-b-24-'): return [[x['title'], x['url']] for x in X.speaking24() if x['unit'].lower() == k[-2:]]
         if '-2026-' in k: return [[x['title'], x['url']] for x in X.speaking26(lv) if x['unit'].lower() == k[-2:]]
-        v = [[x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == k.split('-')[-1].upper()] if videos is not None else []
+        t = re.search(r'-t(\d)$', k)   # GRF KET: bộ slide của một đề chỉ kèm video của đề đó, nhãn bỏ chữ "Test n"
+        u = k.split('-')[-2 if t else -1].upper()
+        v = [[x['title'].partition(' · ')[2] if t else x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == u and (not t or x['title'].startswith(f'Test {t[1]} · '))] if videos is not None else []
         return sorted(v, key=lambda x: x[0] if re.match('Part|Test', x[0]) else '') or old.get(k, {}).get('v')
     for k, (t, kind, lv, a, b) in DECKS.items():
         if not count(k): continue
@@ -128,7 +137,7 @@ def build(videos=None):
         if not v: continue
         decks[k] = {'t': t, 'k': 'video', 'n': 0, 'v': v}
         for d in X.days_of(pre[lv]) + X.extra_days(lv):
-            if d['dir'] and a <= d['n'] <= b and pf in ('', d['p']): dirs[d['dir']] = k
+            if d['dir'] and a <= d['n'] <= b and pf in ('', d['p']): dirs.setdefault(d['dir'], k)   # Day đã có bộ slide ảnh thì giữ bộ đó
     for d in sorted(os.listdir(os.path.join(ROOT, 'superkids'))):  # bài SuperKids B nằm ở superkids/<chủ đề>/
         m = re.match(r'b(\d)-', d)
         if m and count('superkids-b' + m[1]): dirs['superkids/' + d] = 'superkids-b' + m[1]
