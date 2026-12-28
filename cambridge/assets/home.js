@@ -7,7 +7,8 @@ const T={
  movers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['🖼️','Talk about a picture']},
  flyers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['📔','Fill the diary'],rw7:['🖍️','Write a story']},
  ket:{l1:['🖼️','Choose the picture'],l2:['📝','Fill the notes'],l3:['💬','One conversation'],l4:['🎧','Five short talks'],l5:['🧩','Match them up'],r1:['🪧','Signs and notes'],r2:['👥','Who says it?'],r3:['📰','Read an article'],r4:['🔤','Choose the word'],r5:['✏️','One word only'],w6:['✉️','Write an email'],w7:['🖍️','Write a story']},
- pet:{l1:['🖼️','Choose the picture'],l2:['🎧','Six short talks'],l3:['📝','Fill the notes'],l4:['🎙️','An interview'],r1:['🪧','Signs and notes'],r2:['👥','Match the people'],r3:['📰','Read an article'],r4:['🧩','Missing sentences'],r5:['🔤','Choose the word'],r6:['✏️','One word only'],w1:['✉️','Write an email'],w2:['🖍️','Article or story']}};
+ pet:{l1:['🖼️','Choose the picture'],l2:['🎧','Six short talks'],l3:['📝','Fill the notes'],l4:['🎙️','An interview'],r1:['🪧','Signs and notes'],r2:['👥','Match the people'],r3:['📰','Read an article'],r4:['🧩','Missing sentences'],r5:['🔤','Choose the word'],r6:['✏️','One word only'],w1:['✉️','Write an email'],w2:['🖍️','Article or story']},
+ fce:{r1:['🔤','Choose the word'],r2:['✏️','One word only'],r3:['💡','Word formation'],r4:['🧩','Key words'],r5:['📰','Read a long text'],r6:['📖','Missing sentences'],r7:['👥','Who says it?'],w1:['✉️','Write an essay'],w2:['🖍️','Choose your task'],l1:['🎧','Eight short talks'],l2:['📝','Complete the notes'],l3:['🔗','Match the speakers'],l4:['🎙️','An interview']}};
 /* Boo theo dạng bài: lấy từ biểu tượng của part */
 const BOO={'🔗':'match','✏️':'write','✅':'tick','🎨':'colour','✔️':'tick','👍':'wink','🔤':'spell','🧩':'match','📖':'read','💡':'idea','💬':'chat','🏴‍☠️':'pirate','🖼️':'photo','📔':'plan','🖍️':'write','📝':'quiz','🎧':'listen','🪧':'sign','👥':'pairs','📰':'news','✉️':'mail','🎙️':'speak'};
 const face=t=>BOO[meta(t)[0]]||'cute';
@@ -16,10 +17,10 @@ const total=t=>+((/(\d+) bài/.exec(t.sub||'')||[])[1]||0);
 const pct=(k,n)=>n?Math.min(100,Math.round(k/n*100)):0;
 const stars=(k,n)=>{const p=pct(k,n);const s=k?(p>=100?3:p>=40?2:1):0;return h('span',{class:'hs','aria-label':s+'/3 stars'},...[1,2,3].map(i=>h('i',{class:i<=s?'on':''},'★')))};
 const img=n=>h('img',{class:'hm',src:M+n+'.png',alt:'',width:'200',height:'180',loading:'lazy'});
-const short=t=>t.title.replace('Listening ','').replace('Reading & Writing ','').replace('R&W ','').replace(/^(Reading|Writing) /,'');
+const short=t=>t.title.replace('Listening ','').replace('Reading & Writing ','').replace('Reading & Use of English ','').replace('R&W ','').replace(/^(Reading|Writing) /,'');
 const isL=t=>/^l\d/.test(t.id);
-const skill=t=>isL(t)?'Listening':/^w\d/.test(t.id)?'Writing':/^r\d/.test(t.id)?'Reading':'Reading & Writing';
-const SK={'Listening':'🎧','Reading':'📖','Writing':'✍️','Reading & Writing':'📖'};
+const skill=t=>isL(t)?'Listening':/^w\d/.test(t.id)?'Writing':/^r\d/.test(t.id)?(lv()==='fce'?'Reading & Use of English':'Reading'):'Reading & Writing';
+const SK={'Listening':'🎧','Reading':'📖','Writing':'✍️','Reading & Writing':'📖','Reading & Use of English':'📖'};
 const meta=t=>(T[lv()]||{})[t.id]||['⭐',''];
 const num=t=>(t.title.match(/\d+/)||[''])[0];
 const groups=ps=>[...new Set(ps.map(skill))].map(s=>[s,ps.filter(t=>skill(t)===s)]);
@@ -116,7 +117,7 @@ const engine=c=>{const d=h('div',{class:'hen',style:'--e:'+c[0]+';--f:'+c[1]});
  +'<rect x="106" y="14" width="144" height="16" rx="8" fill="var(--f)"/><rect x="18" y="166" width="224" height="14" rx="5" fill="#2b2f4a"/>'
  +[[58,18],[104,18],[186,26]].map(([x,r])=>'<g class="hwt"><circle cx="'+x+'" cy="'+(208-r)+'" r="'+(r-2)+'" fill="#3b3f58" stroke="#aab0cf" stroke-width="5"/><path d="M'+(x-r+5)+' '+(208-r)+'h'+(2*r-10)+'M'+x+' '+(213-2*r)+'v'+(2*r-10)+'" stroke="#aab0cf" stroke-width="3"/><circle cx="'+x+'" cy="'+(208-r)+'" r="5" fill="#ffd20a"/></g>').join('')+'</svg>';return d};
 /* data-gr: số gr nhiều nhất Boo ăn được ở ô đó, mỗi bài 10gr (assign/mon-boo.js vẽ món ăn theo số này). Part viết đoạn văn không tự chấm nên không có đồ ăn */
-const VIET={flyers:['rw7'],ket:['w6','w7'],pet:['w1','w2']};const viet=t=>(VIET[lv()]||[]).includes(t.id);
+const VIET={flyers:['rw7'],ket:['w6','w7'],pet:['w1','w2'],fce:['w1','w2']};const viet=t=>(VIET[lv()]||[]).includes(t.id);
 VIEW.train=(root,o,parts,fulls)=>{let k=0;const next=parts.find(t=>o.done(t)<total(t))||parts[0];const CO=[['#e8405f','#a81f42'],['#2f8fe0','#1c5f9e'],['#35a75a','#1f7039']];
  groups(parts).forEach(([s,ps],g)=>{const w=h('section',{class:'htr r'+g},h('h3',{},SK[s]+' '+s+' Express'));
   const row=h('div',{class:'htl',tabindex:'0','aria-label':s+' parts'},engine(CO[g%3]),
@@ -162,7 +163,7 @@ const pick=()=>{const q=new URLSearchParams(location.search).get('home');return 
 addEventListener('hashchange',()=>document.body.classList.remove('home-on','side-open'));
 if(pick())EX.homeView=(root,o)=>{
  const v=pick();const box=h('div',{class:'home home-'+v});root.append(box);document.body.classList.add('home-on');
- box.append(h('nav',{class:'hlv','aria-label':'Levels'},...[['starters','Starters'],['movers','Movers'],['flyers','Flyers'],['ket','KET'],['pet','PET']].map(([k,n])=>h('a',{href:'../'+k+'/',class:k===lv()?'on':''},n))));
+ box.append(h('nav',{class:'hlv','aria-label':'Levels'},...[['starters','Starters'],['movers','Movers'],['flyers','Flyers'],['ket','KET'],['pet','PET'],['fce','FCE']].map(([k,n])=>h('a',{href:'../'+k+'/',class:k===lv()?'on':''},n))));
  const parts=o.only?[]:o.index.tests.filter(t=>!o.isFull(t)),fulls=o.index.tests.filter(o.isFull);
  if(o.only)box.append(h('p',{class:'hback'},h('a',{href:'#/'},'← All parts')));
  (o.only?VIEW.cards:VIEW[v])(box,o,parts,fulls)};

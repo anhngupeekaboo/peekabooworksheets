@@ -1,0 +1,11 @@
+/* fce.css – FCE (B2 First for Schools): word formation roots and key word transformations */
+.cloze .rw{color:#b0134f;letter-spacing:.03em;white-space:nowrap}
+.k1{display:block;margin-bottom:4px}
+.kw{display:block;width:max-content;margin:4px 0 8px;padding:2px 12px;border-radius:8px;background:#ffe07a;color:#33290a;letter-spacing:.05em}
+@media print{.kw{background:none;padding:0}}
+/* the second sentence, the gap and the rest of the sentence read as one line of text */
+.row:has(.kw){display:block;position:relative;padding-left:46px;line-height:2}
+.row:has(.kw)>.qn{position:absolute;left:0;top:2px}
+.row:has(.kw)>.lab{display:inline;font-weight:inherit}
+.row:has(.kw) .k1{line-height:1.5}
+.row:has(.kw)>input{margin:0 6px;max-width:100%}
