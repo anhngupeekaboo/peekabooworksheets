@@ -61,6 +61,7 @@ for x in 'abc':
     for lv in ('ket', 'pet'):
         for i, (a, b) in enumerate([(1, 14), (15, 30)], 1): VIDEOS[f'{lv}-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i}', f'{lv}-{x}', a, b, '')
     for i in (1, 2, 3): VIDEOS[f'grf-ket-{x}{i}'] = (f'GRF KET {x.upper()}{i}', f'grf-ket-{x}', 1, 30, f'grf-ket-{x}{i}')
+for i in (1, 2, 3): VIDEOS[f'grf-ket-a{i}'] = (f'GRF KET A{i}', 'grf-ket-a', i * 10 - 9, i * 10, '')   # GRF KET A: một khoá 30 buổi, A1 Day 1–10, A2 Day 11–20, A3 Day 21–30
 
 
 def count(key):
