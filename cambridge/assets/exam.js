@@ -460,7 +460,7 @@ EX.app=async(opt)=>{
  const link=(t,href)=>h('a',{href},t);
 
  /* Sidebar (theme B): levels + this level's parts with progress on this device */
- const LEVELS=[['starters','Starters'],['movers','Movers'],['flyers','Flyers'],['ket','KET'],['pet','PET']];
+ const LEVELS=[['starters','Starters'],['movers','Movers'],['flyers','Flyers'],['ket','KET'],['pet','PET'],['fce','FCE']];
  let sideEl=null;
  function side(){
   if(!index)return;
@@ -499,7 +499,7 @@ EX.app=async(opt)=>{
  const isFull=t=>/Thi thử/.test(t.group||'');
  function home(only){
   const tests=only&&index.tests.some(isFull)?index.tests.filter(isFull):index.tests;
-  if(EX.homeView&&index.tests.some(isFull)){EX.homeView(root,{index,tests,only,isFull,done:t=>Object.keys(progGet(index.level,t.id)).length,papers:t=>Object.keys(progGet(index.level,t.id)).length});return}
+  if(EX.homeView&&(opt.home||index.tests.some(isFull))){EX.homeView(root,{index,tests,only,isFull,done:t=>Object.keys(progGet(index.level,t.id)).length,papers:t=>Object.keys(progGet(index.level,t.id)).length});return}
   root.append(h('section',{class:'card'},h('h2',{},h('span',{class:'tag'},index.level),' ',only?'Luyện full đề':index.title||'Chọn đề'),
    h('p',{class:'sub'},index.note||'Chọn một đề để luyện từng part hoặc thi thử cả đề.'),
    only?h('p',{},link('→ Luyện từng Part','#/')):'',
