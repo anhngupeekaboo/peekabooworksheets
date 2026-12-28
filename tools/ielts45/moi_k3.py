@@ -7,6 +7,7 @@ FOG = {'kind': 'multi', 'charts': [
 HYD = {'kind': 'flow', 'title': 'How electricity is produced from river water', 'steps': [('🧱', 'build a dam across a river'), ('🌊', 'store the water in a large lake behind the dam'), ('🚪', 'open the gates'), ('⬇️', 'the water flows down through a wide pipe'),
        ('⚙️', 'the water turns a turbine (a large wheel)'), ('⚡', 'the turbine drives a generator: electricity is produced'), ('🗼', 'send the electricity through cables to towns'), ('🏞️', 'return the water to the river')]}
 
+S40 = [('Listening', 'correct answers out of 40'), ('Reading', 'correct answers out of 40'), ('Writing', 'band from your teacher'), ('Speaking', 'band from your teacher')]
 NEW = {}
 # ============================================================ p9 · Day 5 · luyện đề Unit 9
 NEW['p9'] = dict(
@@ -221,32 +222,32 @@ NEW['p10'] = dict(
  cls=[
   dict(t='warm', title='Warm-up – Words for today’s test', sub='10 words of Unit 10 that you will meet in today’s test', say='No new words today! Say each word before you turn the card over.',
        words=['ceiling', 'cosy', 'spacious', 'furniture', 'architect', 'impressive', 'admire', 'complete', 'stubborn', 'restore']),
-  dict(t='listen', once=True, group='Listening', title='Listening – My home is a boat', sub='Test practice · Sentence completion, Multiple choice · 10 questions · listen once',
-       say='A reporter visits a woman who lives on a houseboat. Read the questions for 30 seconds, then listen once.',
+  dict(t='listen', once=True, group='Listening', title='Listening – My home was a railway station', sub='Test practice · Sentence completion, Multiple choice · 10 questions · listen once',
+       say='A reporter visits a woman who lives in an old railway station. Read the questions for 30 seconds, then listen once.',
        rub='Questions 1–5: complete the sentences. Write ONE WORD OR A NUMBER for each answer. Questions 6–10: choose the correct letter, A, B or C.',
-       pre=[['Sentence 3 – “The ceiling in the kitchen is only ___ metres high.” What kind of answer is it?', ['a number with a point, such as 1.9', 'a colour', 'a year'], 0, 'Chiều cao: số thập phân, đọc là one point nine.'],
-            ['Question 8 – “People think it’s cold. In fact, …” Where is the answer?', ['before “In fact”', 'after “In fact”', 'in the question'], 1, 'In fact báo hiệu thông tin đúng.'],
+       pre=[['Sentence 3 – “The ceiling in the living room is ___ metres high.” What kind of answer is it?', ['a number with a point, such as 4.5', 'a colour', 'a year'], 0, 'Chiều cao: số thập phân, đọc là four point five.'],
+            ['Question 8 – “People think that … In fact, … The real problem is …” Which words come just before the answer?', ['People think that', 'The real problem is', 'In fact'], 1, 'People think giới thiệu ý sai. The real problem is … báo hiệu đáp án.'],
             ['Question 10 asks what she likes MOST. She will mention all three options. Choose …', ['the first one', 'the one after “but the best thing is”', 'the last word that you hear'], 1, 'but the best thing is … báo hiệu đáp án.']],
-       form='<h3>Questions 1–5</h3><div class="notes"><h3>Ilse’s houseboat</h3><ul><li>The boat was built in {1}.</li><li>In the past, it carried {2}.</li><li>The ceiling in the kitchen is only {3} metres high.</li><li>Ilse grows vegetables on the {4}.</li><li>She pays {5} euros a month for her place on the canal.</li></ul></div>'
-            '<h3>Questions 6–10</h3><div class="tfq mc"><p>{6:no} Why did Ilse move onto a boat?</p><p>A. Flats in the city were too expensive.<br>B. She loves sailing.<br>C. Her family owned the boat.</p>{6:abc}</div>'
-            '<div class="tfq mc"><p>{7:no} What does she say about the space?</p><p>A. It is bigger than her old flat.<br>B. It is small, but well planned.<br>C. It is too small for guests.</p>{7:abc}</div>'
-            '<div class="tfq mc"><p>{8:no} What is the biggest problem in winter?</p><p>A. The boat is cold.<br>B. The boat moves in the wind.<br>C. The water pipes freeze.</p>{8:abc}</div>'
-            '<div class="tfq mc"><p>{9:no} What must happen every four years?</p><p>A. The roof must be painted.<br>B. The boat must be taken out of the water.<br>C. The engine must be replaced.</p>{9:abc}</div>'
-            '<div class="tfq mc"><p>{10:no} What does Ilse like most about her home?</p><p>A. the neighbours<br>B. the view<br>C. the quiet</p>{10:abc}</div>',
-       ans=[['1962'], ['potatoes'], ['1.9'], ['roof'], ['320'], ['A'], ['B'], ['C'], ['B'], ['A']],
-       ex=['She was built in <b>1962</b>.', 'she carried <b>potatoes</b> from the farms to the city.', 'it’s only <b>1.9</b> metres.', 'I grow tomatoes and beans up on the <b>roof</b>.', 'I pay <b>320</b> euros a month. 900 là tiền thuê căn hộ cũ.',
-           'I simply couldn’t pay the rent for a flat any more.', 'It’s smaller, but every corner is used.', 'The real problem is the <b>pipes</b>. When they freeze, I have no water.', 'the boat has to be lifted out of the water.', 'but the best thing is the <b>neighbours</b>.'],
-       audio=[['Reporter', 'This week, I’m visiting people with unusual homes. Today, I’m on a canal in the city centre with Ilse, who lives on a houseboat. Ilse, tell me about your boat.'],
-              ['Woman', 'Well, she’s older than I am. She was built in 1962. For thirty years, she carried potatoes from the farms to the city. You can still smell them on a hot day!'],
-              ['Reporter', 'It’s very cosy in here. But I have to keep my head down.'], ['Woman', 'Yes, sorry. The living room is fine, but in the kitchen, the ceiling is low. It’s only 1.9 metres. My brother hits his head every time he visits.'],
-              ['Reporter', 'And I saw some plants when I arrived.'], ['Woman', 'That’s my garden. There’s no space for one next to the boat, so I grow tomatoes and beans up on the roof.'],
-              ['Reporter', 'Is it cheap to live like this?'], ['Woman', 'Cheaper than a flat. I pay 320 euros a month for my place on the canal. My old flat cost 900.'],
-              ['Reporter', 'Is that why you moved here? Or do you love sailing?'], ['Woman', 'I’ve never sailed in my life, and nobody in my family had a boat. I simply couldn’t pay the rent for a flat any more.'],
-              ['Reporter', 'How much space do you have?'], ['Woman', 'Thirty square metres. It’s smaller than my old flat, but every corner is used. The stairs are drawers, and the table folds into the wall. I’ve even had six guests for dinner.'],
-              ['Reporter', 'What about winter? It must be freezing.'], ['Woman', 'People think it’s cold. In fact, my little stove heats the whole boat in ten minutes. And you get used to the wind. The real problem is the pipes. When they freeze, I have no water.'],
-              ['Reporter', 'Is there a lot of work to do on a boat?'], ['Woman', 'Some. I paint the roof when it needs it. But every four years, the boat has to be lifted out of the water, so that the bottom can be checked. That’s expensive.'],
-              ['Reporter', 'And what do you like most? The view must be lovely.'], ['Woman', 'It is, and it’s quiet at night. But the best thing is the neighbours. On the water, everybody helps each other. Last week, three of them repaired my engine.']],
-       post='Could you live on a boat? Tell your partner one advantage and one problem.'),
+       form='<h3>Questions 1–5</h3><div class="notes"><h3>Ilse’s home</h3><ul><li>The station was built in {1}.</li><li>In the past, the trains carried {2} to the city.</li><li>The ceiling in the living room is {3} metres high.</li><li>Ilse grows vegetables on the {4}.</li><li>She pays {5} euros a month.</li></ul></div>'
+            '<h3>Questions 6–10</h3><div class="tfq mc"><p>{6:no} Why did Ilse move to the station?</p><p>A. Flats in the city were too expensive.<br>B. She loves trains.<br>C. Her family worked for the railway.</p>{6:abc}</div>'
+            '<div class="tfq mc"><p>{7:no} What does she say about the rooms?</p><p>A. They are too dark.<br>B. She has more space than she needs.<br>C. She uses every room.</p>{7:abc}</div>'
+            '<div class="tfq mc"><p>{8:no} What is the biggest problem in winter?</p><p>A. The road is closed by snow.<br>B. The trains cannot pass.<br>C. The rooms are hard to heat.</p>{8:abc}</div>'
+            '<div class="tfq mc"><p>{9:no} What must Ilse do, according to her contract?</p><p>A. paint the outside of the building<br>B. keep the station clock right<br>C. cut the grass along the line</p>{9:abc}</div>'
+            '<div class="tfq mc"><p>{10:no} What does Ilse like most about her home?</p><p>A. the view<br>B. her garden<br>C. the passengers who wave</p>{10:abc}</div>',
+       ans=[['1887'], ['milk'], ['4.5'], ['platform'], ['480'], ['A'], ['B'], ['C'], ['B'], ['C']],
+       ex=['It was built in <b>1887</b>.', 'trains … carried <b>milk</b> from the farms to the city.', 'The ceiling is <b>4.5</b> metres high.', 'I grow tomatoes and beans on the <b>platform</b>.', 'I pay <b>480</b> euros a month. 900 là tiền thuê căn hộ cũ.',
+           'I simply couldn’t pay the rent for a flat any more.', 'it’s far more than one person needs.', 'The real problem is the <b>heating</b>.', 'The station clock must always show the right time.', 'But the best thing is the <b>passengers</b> … the people at the windows wave to me.'],
+       audio=[['Reporter', 'This week, I’m visiting people with unusual homes. Today, I’m in a small village in the hills with Ilse, whose house used to be a railway station. Ilse, tell me about this building.'],
+              ['Woman', 'Well, it’s much older than I am. It was built in 1887. For eighty years, trains stopped here every morning and carried milk from the farms to the city. Then the farmers bought lorries, and the station closed.'],
+              ['Reporter', 'This room is so spacious. Was it the waiting room?'], ['Woman', 'Yes, it’s my living room now. Look up. The ceiling is 4.5 metres high. I need a very long ladder when I change a lamp.'],
+              ['Reporter', 'And I saw some plants outside when I arrived.'], ['Woman', 'That’s my garden. There’s no land behind the house, so I grow tomatoes and beans on the platform, where the passengers used to stand.'],
+              ['Reporter', 'Is it expensive to live like this?'], ['Woman', 'Not at all. I pay 480 euros a month to the railway company. My old flat in the city cost 900.'],
+              ['Reporter', 'Is that why you moved here? Or do you love trains?'], ['Woman', 'I’ve never been interested in trains, and nobody in my family worked for the railway. I simply couldn’t pay the rent for a flat any more.'],
+              ['Reporter', 'How much space do you have?'], ['Woman', 'Two hundred square metres. People think that an old station must be dark, but the windows are huge. To be honest, it’s far more than one person needs. I only use three of the rooms, and I haven’t got enough furniture for the others.'],
+              ['Reporter', 'What about winter? It must be hard up here in the hills.'], ['Woman', 'People think that the snow is the problem. In fact, the road is cleared every morning, and the trains are never late. The real problem is the heating. The ceilings are so high that all the warm air goes up, and my feet are always cold. It isn’t exactly cosy in January.'],
+              ['Reporter', 'Is there a lot of work to do in a building like this?'], ['Woman', 'Less than you think. The railway company paints the outside, and a farmer cuts the grass along the line. But one thing is in my contract. The station clock must always show the right time, so I climb up and check it every week.'],
+              ['Reporter', 'And what do you like most? The view must be lovely.'], ['Woman', 'It is, and I’m proud of my garden. But the best thing is the passengers. Four trains still pass every day, and the people at the windows wave to me. I always wave back.']],
+       post='Could you live in an old station? Tell your partner one advantage and one problem.'),
   dict(t='read', timer=20, group='Reading', title='Reading – The postman’s palace', sub='Test practice · Multiple choice, Matching sentence endings, Yes / No / Not Given · 13 questions · 20 minutes',
        say='One passage, 13 questions, 20 minutes, like in the test. In Yes / No / Not Given, you look for the writer’s opinion: “in my view”, “it seems to me”.',
        pre=[['Yes / No / Not Given questions ask about …', ['the opinions of the writer', 'the dates in the passage', 'the title'], 0, 'Yes / No / Not Given hỏi về quan điểm của người viết.'],
@@ -412,4 +413,235 @@ NEW['p10'] = dict(
            'designs the house on a <b>computer</b>.', 'set up on metal <b>rails</b>.', 'pumped through a <b>pipe</b>.', 'a thin <b>layer</b> of concrete.',
            'For a small house, this takes about two days.', 'It uses exactly as much concrete as the walls need.', 'for families who earned very little.', 'It is whether the people inside can pay for them.'],
        post='Would you like to live in a printed house? Why or why not?'),
+)
+
+# ============================================================ c5 · Day 15 · chữa Mock test 5
+NEW['c5'] = dict(
+ title='Mock test 5: feedback and goals', en='Mock test 5: feedback and goals', boo='tick', unit=('9 + 10', 'Review and Mock test 5'), mins=[10, 20, 20, 20, 15, 5],
+ pages='Feedback on Mock test 5 · bring your marked test: Listening, Reading, Writing Task 1 and 2, and your Speaking notes',
+ path=['Mock test 5: your answers and your teacher’s comments',
+       'Four scores · the hardest questions again · a better paragraph · Part 2, second try · one goal for each skill',
+       'Unit 11: Starting somewhere new'],
+ book='Keep your marked test in your file · Finish the pages of WB Units 9 and 10 that you have not done yet', app='Speaking app: record your new Part 2 talk about an old building that you have visited',
+ cls=[
+  dict(t='page', group='Results', boo='report', title='My four scores', sub='Listening, Reading, Writing and Speaking · what each score means',
+       say='Mock test 5 was the first full test of this course: four listening parts and three reading passages. Let’s see what the scores tell you!',
+       blocks=[{'b': 'score4', 'tag': 'Step 1', 'title': 'Write your four scores', 'key': 'mock5', 'r': '📝 Copy the scores from your test paper. They stay on this device, and you will see them again on the last page of today’s lesson.', 'rows': S40},
+               {'b': 'text', 'html': '<h3>What do the numbers mean?</h3><p>Find your number of correct answers in the table. The band is on the left.</p>@bands:40:40'
+                                    '<p>These bands are a guide from our centre, not an official IELTS result. For Writing and Speaking, your teacher uses the four IELTS criteria and gives you one band for each skill.</p>'
+                                    '<h3>Talk to your partner</h3><ol class="cues"><li>Which reading passage gave you the most correct answers? Which one gave you the fewest?</li><li>Did you finish all three passages in 60 minutes?</li><li>Which listening part was the hardest: Part 1, 2, 3 or 4?</li></ol>'}]),
+  dict(t='listen', **{'from': (60, 0)}, group='Listening', title='Listening again – Catch the traps', sub='Ten short parts of Mock test 5 · 10 gaps',
+       say='In Mock test 5, the first thing that you heard was often not the answer: an old age, a price for one person, a place where you must not go.',
+       rub='Listen to ten short parts of Mock test 5 again. Complete what the speakers say. Write ONE WORD OR A NUMBER for each gap.',
+       pre=[['“He was ten when I promised him this course. He’s eleven now.” What do you write for his age?', ['10', '11', '10 or 11'], 1, 'was: chuyện đã qua. Đáp án là thông tin hiện tại (now).'],
+            ['“It’s £150 for each person … So that’s £270 for both of you.” The form says “Price for both”. You write …', ['150', '270', '300'], 1, 'Đọc kỹ đề: price for both, không phải for each person.'],
+            ['“It isn’t the answer for everybody. … But for cities near the coast, I think it’s an excellent idea.” The lecturer’s opinion comes …', ['before “But”', 'after “But”', 'in the first sentence'], 1, 'Ý kiến của người nói nằm sau But.']],
+       form='<h3>Part 1 · Lakeside Sailing School</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 2<br>Answer: 11</th><td>“He was {1} when I promised him this course.”</td></tr>\n'
+            '<tr><th>Question 5<br>Answer: 270</th><td>“It’s £ {2} for each person. But when a parent and a child come together, you get ten per cent off.”</td></tr>\n'
+            '<tr><th>Question 9<br>Answer: hut</th><td>“Don’t go to the big white {3}. That’s for members only.”</td></tr></tbody></table>\n'
+            '<h3>Part 2 · The open-air museum</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 6<br>Answer: 5</th><td>“We usually close at {4}, but there’s a wedding here tonight.”</td></tr>\n'
+            '<tr><th>Question 8<br>Answer: goats</th><td>“The {5} are always hungry, and you can give them some corn.”</td></tr>\n'
+            '<tr><th>Question 10<br>Answer: church</th><td>“It doesn’t stop at the {6} any more.”</td></tr></tbody></table>\n'
+            '<h3>Part 3 · The new library</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 2<br>Answer: B, paper</th><td>“We started with an online form, but after a week, only {7} people had answered.”</td></tr>\n'
+            '<tr><th>Question 10<br>Answer: C</th><td>“I sent your first draft to the {8}, and she liked it. But she isn’t the person who decides about money.”</td></tr></tbody></table>\n'
+            '<h3>Part 4 · Living on water</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 5<br>Answer: factory</th><td>“They’re not built in the {9}. That would be too difficult.”</td></tr>\n'
+            '<tr><th>Question 10<br>Answer: coast</th><td>“If you live in the {10}, you don’t need a floating house.”</td></tr></tbody></table>',
+       ans=[['ten', '10'], ['150'], ['clubhouse'], ['six', '6'], ['chickens'], ['gate'], ['fifteen', '15'], ['architect'], ['harbour', 'harbor'], ['mountains']],
+       ex=['Lúc hứa thì con trai mới <b>ten</b> tuổi. Bây giờ đã eleven.', '<b>£150</b> là giá cho một người. Hai cha con được giảm 10%, còn £270.', '<b>clubhouse</b> màu trắng chỉ dành cho hội viên. Điểm hẹn là blue hut ở phía sau.',
+           'Thường ngày đóng cửa lúc <b>six</b>. Hôm nay có đám cưới nên khách phải ra trước five.', 'Được cho <b>chickens</b> ăn. Không được cho goats ăn.', 'Xe buýt không còn dừng ở <b>gate</b>. Bây giờ xe đi từ church.',
+           'Chỉ <b>fifteen</b> người trả lời trên mạng. Hầu hết trả lời trên giấy.', '<b>architect</b> thích bản nháp, nhưng người nghe thuyết trình là director of the college.',
+           'Nhà không được xây ở <b>harbour</b> mà ở factory trên đất liền.', 'Sống ở <b>mountains</b> thì không cần nhà nổi. Ý tưởng này hợp với thành phố gần coast.'],
+       audio=[['Man', 'He was ten when I promised him this course. He’s eleven now, so I really must keep my promise.'],
+              ['Woman', 'It’s £150 for each person. But when a parent and a child come together, you get ten per cent off. So that’s £270 for both of you.'],
+              ['Woman', 'Leave your car in the car park by the main road, and walk down to the water. Don’t go to the big white clubhouse. That’s for members only. We meet at the blue hut, just behind it. You’ll see our flag.'],
+              ['Woman', 'Now, a few useful facts. We usually close at six, but there’s a wedding here tonight, so please leave by five.'],
+              ['Woman', 'You’ll meet some animals on your way. The chickens are always hungry, and you can give them some corn. But please don’t feed the goats. They’ve already eaten two maps and a scarf this week.'],
+              ['Woman', 'And finally, the bus to the station. It doesn’t stop at the gate any more. It leaves from the church, every half an hour. Enjoy your day in the past!'],
+              ['Mai', 'We started with an online form, but after a week, only fifteen people had answered. So we printed the questions and stood at the entrance for three days. Almost everybody answered on paper.'],
+              ['Teacher', 'You are. It’s the most interesting part! And I have some news. I sent your first draft to the architect, and she liked it. But she isn’t the person who decides about money. The director of the college has asked you to present your results to him next month.'],
+              ['Woman', 'They’re not built in the harbour. That would be too difficult. They’re built in a factory on land, and then they’re pulled to their place by a small boat. The journey is quite exciting, because some of the bridges are very low. The builders have to measure everything twice.'],
+              ['Woman', 'So is this the future? It isn’t the answer for everybody. If you live in the mountains, you don’t need a floating house. But for cities near the coast, I think it’s an excellent idea. Next week, we’ll look at homes under the ground.']],
+       post='Which trap caught you in the test? Show your partner the question on your test paper.'),
+  dict(t='read', **{'from': (59, 'hw', 5)}, timer=12, group='Reading', title='Reading again – Find the evidence', sub='Passage 3 of Mock test 5 · 10 gaps · 12 minutes',
+       say='Passage 3 gives the writer’s opinions. Look for “I think”, “in my view” and “I believe”. Today, you have twelve minutes for this passage alone.',
+       pre=[['The writer says: “I think that we should be grateful for them.” The statement says that concrete and steel were important. The answer is …', ['YES', 'NO', 'NOT GIVEN'], 0, 'Người viết đồng ý: YES.'],
+            ['The statement talks about prices “within ten years”. The passage only talks about prices “at the moment”. The answer is …', ['YES', 'NO', 'NOT GIVEN'], 2, 'Bài không nói gì về tương lai: NOT GIVEN.'],
+            ['Summary completion: the words of the summary are …', ['different from the passage, but the missing word is the same', 'exactly the same as the passage', 'always from the first paragraph'], 0, 'Tóm tắt diễn đạt lại bài đọc. Từ cần điền lấy nguyên từ bài.']],
+       ev=['I think that we should be grateful for them', 'in my view, it belongs to the past as well', 'a wooden tower costs a little more than a concrete one', 'I believe that governments must check this strictly',
+           'It would also be foolish to use wood for everything', 'The parts are cut in a factory', 'this black layer protects the wood inside', 'it becomes soft in a very hot fire',
+           'Because wood is much lighter than concrete', 'because there is far less noise and dust'],
+       qtitle='Questions 1–10', rub='These sentences explain the answers of the test. Complete each sentence with ONE WORD from the passage.',
+       qs='<div class="notes"><h3>Why was that the answer?</h3>'
+          '<p><b>Test question 1: YES</b></p><ul><li>The writer thinks that we should be {1} for concrete and steel.</li></ul>'
+          '<p><b>Test question 2: NO</b></p><ul><li>In the writer’s view, the fear of fire belongs to the {2}.</li></ul>'
+          '<p><b>Test question 3: NOT GIVEN</b></p><ul><li>At the moment, a wooden tower costs a little {3} than a concrete one. The passage says nothing about the next ten years.</li></ul>'
+          '<p><b>Test question 4: YES</b></p><ul><li>The writer believes that governments must {4} this strictly.</li></ul>'
+          '<p><b>Test question 5: NO</b></p><ul><li>It would be {5} to use wood for everything.</li></ul>'
+          '<p><b>Test question 7: B</b></p><ul><li>The parts are {6} in a factory.</li></ul>'
+          '<p><b>Test question 8: D</b></p><ul><li>The black layer {7} the wood inside.</li></ul>'
+          '<p><b>Test question 9: A</b></p><ul><li>Steel becomes {8} in a very hot fire.</li></ul>'
+          '<p><b>Test question 13: foundations</b></p><ul><li>The foundations can be smaller because wood is much {9} than concrete.</li></ul>'
+          '<p><b>Test question 14: neighbours</b></p><ul><li>The neighbours suffer less because there is far less noise and {10}.</li></ul></div>',
+       ans=[['grateful'], ['past'], ['more'], ['check'], ['foolish'], ['cut'], ['protects'], ['soft'], ['lighter'], ['dust']],
+       ex=['we should be <b>grateful</b> for them: người viết công nhận vai trò của bê tông và thép: YES.', 'Nỗi sợ thuộc về quá khứ (<b>past</b>): theo người viết, không cần sợ nữa: NO.',
+           'Bài chỉ nói hiện nay đắt hơn một chút (a little <b>more</b>). Không nói gì về mười năm tới: NOT GIVEN.', 'governments must <b>check</b> this strictly = should control where the wood comes from: YES.',
+           '<b>foolish</b>: dại dột. Người viết không muốn dùng gỗ cho mọi thứ: NO.', 'are <b>cut</b> in a factory = are prepared in a factory.', 'this black layer <b>protects</b> the wood inside = are protected by a black layer.',
+           'becomes <b>soft</b> in a very hot fire = at very high temperatures.', 'Gỗ <b>lighter</b> hơn bê tông nên foundations nhỏ hơn.', 'Ít noise và <b>dust</b> hơn nên neighbours đỡ khổ.'],
+       post='Look at your test paper. For each wrong answer in Passage 3, underline the evidence in the passage.'),
+  dict(t='page', group='Writing', boo='write', title='Writing – My weakest paragraph, again', sub='Use your teacher’s comments · rewrite one paragraph of Mock test 5',
+       say='Do not rewrite the whole test. Choose the one paragraph that lost the most marks, and make it strong.',
+       blocks=[{'b': 'text', 'html': '<h3>Three steps</h3><ol class="cues"><li><b>Read</b> all your teacher’s comments on Task 1 and Task 2.</li><li><b>Choose</b> the paragraph with the most comments. It can be from Task 1 or from Task 2.</li>'
+                                    '<li><b>Ask</b> four questions about this paragraph:</li></ol><ul class="cues"><li>Does it do its job? (introduction, overview, body or conclusion)</li><li>Task 1: is every stage of the diagram there, in the right order? Task 2: is there only one view in each body paragraph?</li>'
+                                    '<li>Does it have at least two formulas of Units 9 and 10?</li><li>Are the passive verbs correct: <b>is collected</b>, <b>are removed</b>?</li></ul>'},
+               {'b': 'write', 'tag': 'Rewrite', 'title': 'My new paragraph', 'min': 50, 'model': '@mock', 'of': 60,
+                'task': '<p><b>Task 1:</b> The diagram below shows how used paper is recycled.</p>'
+                        '<p><b>Task 2:</b> Some people believe that governments should make laws to stop people from wasting water. Others think that it is better to teach people how to save it. Discuss both views and give your own opinion.</p><p>Rewrite <b>ONE</b> paragraph of your test.</p>',
+                'steps': [('My teacher’s comments', 'Copy the two most important comments about this paragraph.', 8), ('My new paragraph', 'Write the whole paragraph again. Change every sentence that your teacher marked.', 42)],
+                'check': ['I chose the paragraph with the most comments', 'I changed every sentence that my teacher marked', 'I used at least two formulas of Units 9 and 10', 'I checked my verbs and my spelling']}]),
+  dict(t='page', group='Speaking', boo='speak', title='Speaking Part 2 – Second try', sub='The cue card of Mock test 5 again · with ideas and a sample answer',
+       say='Same card, better talk! Look at your teacher’s notes, plan with the table, then speak for two full minutes.',
+       blocks=[{'b': 'text', 'html': '<h3>Before you speak again</h3><ol class="cues"><li>Read your teacher’s Speaking notes. What was the main problem: time, ideas, words or grammar?</li><li>In the table below, choose one idea in each box.</li>'
+                                    '<li>Tell your partner what you are going to do better this time.</li></ol>'},
+               {'b': 'cue', 'name': 'Mock test 5 · Part 2 again', 'title': 'Describe an old building that you have visited.', 'last': 'how you felt when you were there',
+                'points': [('Where it is', ['It is| in the centre of Hanoi, about two kilometres from Hoan Kiem Lake.', 'I visited it| with my class two years ago.']),
+                           ('What it looks like', ['It looks like| a quiet garden behind a high brick wall.', 'There are| five courtyards and wooden halls with red columns.']),
+                           ('What it was used for', ['In the past, it was| the first university in Vietnam.', 'Students used to| study there for the royal exams.'])],
+                'aime': (['I felt calm and proud for| two reasons.'],
+                         ['It is| almost a thousand years old.', 'It has been| carefully restored.', 'There is| no noise from the traffic inside.'],
+                         ['I felt| far away from the busy city.', 'I admired| the old roofs and the stone tablets.', 'Personally, I think| every student should see it once.'],
+                         ['For example,| the names of the best students are still written on stone.', 'In the past,| only a few young men could study there.', 'Nowadays,| students visit it before important exams.', 'In the future,| I want to take my foreign friends there.']),
+                'sample': '**It is** in the centre of Hanoi, about two kilometres from Hoan Kiem Lake. It is called the Temple of Literature, and **I visited it** with my class two years ago.\n'
+                          '**It looks like** a quiet garden behind a high brick wall. **There are** five courtyards and wooden halls with red columns.\n'
+                          '**In the past, it was** the first university in Vietnam, and **students used to** study there for the royal exams.\n'
+                          '**I felt calm and proud for** two reasons. **It is** almost a thousand years old, and **it has been** carefully restored. **I felt** far away from the busy city, and **I admired** the old roofs and the stone tablets.\n'
+                          '**For example,** the names of the best students are still written on stone. **In the past,** only a few young men could study there. **Nowadays,** students visit it before important exams, and **in the future,** I want to take my foreign friends there.'},
+               {'b': 'timer'},
+               {'b': 'text', 'html': '<h3>Your partner checks</h3><ul class="cues"><li>The talk is longer than in the test. Aim for two minutes.</li><li>All four points are there.</li><li>There are at least two passive verbs (<b>was built</b>, <b>was used</b>, <b>has been restored</b>), one <b>used to</b> and three words of Units 9 and 10.</li></ul>'
+                                    '<p>Then change roles.</p>'}]),
+  dict(t='page', group='Goals', boo='trophy', title='My goals for Mock test 6', sub='One small goal for each skill',
+       say='A good goal is small and clear. “I will read the form before I write a number” is better than “I will listen better”.',
+       blocks=[{'b': 'score4', 'tag': 'Now', 'title': 'My scores in Mock test 5', 'key': 'mock5', 'r': '📝 These are the scores that you wrote at the start of the lesson. You can still change them.', 'rows': S40},
+               {'b': 'write', 'tag': 'Next', 'title': 'One goal for each skill', 'min': 24,
+                'task': '<p>Write <b>one goal for each skill</b> for the next four weeks. Start with <b>I will …</b></p><p><b>Good goals are small and clear:</b></p>'
+                        '<ul><li>I will wait until the speaker has finished before I write a number.</li><li>I will underline “I think” and “in my view” in every passage with opinions.</li><li>I will write the overview of a process before I describe the stages.</li>'
+                        '<li>I will give a direct answer, an explanation and an example in every Part 3 answer.</li></ul>',
+                'steps': [('Listening', 'What cost you marks: Part 4, numbers that changed or spelling?', 6), ('Reading', 'Time, Passage 3, Yes / No / Not Given or sentence endings?', 6),
+                          ('Writing', 'Look at your teacher’s comments again.', 6), ('Speaking', 'Longer answers, better words or clearer sounds?', 6)],
+                'check': ['Each goal starts with <b>I will</b>', 'Each goal says what I will do and how often', 'I showed my goals to my teacher'],
+                'model': '<p><b>Listening:</b> I will listen to one short lecture in English every week and write ten key words.</p><p><b>Reading:</b> I will do one passage with opinions every weekend and stop after twenty minutes.</p>'
+                         '<p><b>Writing:</b> I will check every passive verb before I submit a process report.</p><p><b>Speaking:</b> I will record one Part 2 talk every week and check that it is two minutes long.</p>'}])],
+ hw=[
+  dict(t='page', group='Review', boo='tick', title='Reading skills – One word only', sub='Sentence completion and summary completion: copy the word from the text · 20 questions',
+       say='In Mock test 5, you completed sentences and a summary with ONE WORD from the passage. Find the place first, then copy the word exactly!',
+       blocks=[{'b': 'text', 'html': '<h3>Text 1 · A house of snow</h3><p>In the far north of Canada, hunters used to build a house in about an hour. They used the only material that they had: snow. With a long knife, the builder cut hard blocks out of the ground and laid them in a circle. '
+                                    'Each row leaned a little more towards the middle, until the walls met in a dome. Snow is full of air, so it keeps the heat inside. The entrance was a low tunnel, because cold air is heavy and stays near the floor. '
+                                    'The family slept on a high platform, where the air was warmest, and a small hole in the roof let the smoke out. When it was minus forty outside, the temperature inside could reach sixteen degrees.</p>'},
+               {'b': 'set', 'tag': 'Text 1', 'title': 'Complete the sentences · 10 questions', 'r': '🔎 Write ONE WORD from the text in each gap.',
+                'qs': [('A snow house could be built in about an [[hour]].', 'build a house in about an hour.'),
+                       ('The builder cut the blocks with a long [[knife]].', 'With a long knife.'),
+                       ('The blocks were cut out of the [[ground]].', 'cut hard blocks out of the ground.'),
+                       ('The first blocks were laid in a [[circle]].', 'laid them in a circle.'),
+                       ('At the top, the walls met in a [[dome]].', 'until the walls met in a dome.'),
+                       ('Snow keeps the heat inside because it is full of [[air]].', 'Snow is full of air.'),
+                       ('People entered the house through a low [[tunnel]].', 'The entrance was a low tunnel.'),
+                       ('Cold air stays near the [[floor]].', 'cold air is heavy and stays near the floor.'),
+                       ('The family slept on a high [[platform]].', 'slept on a high platform.'),
+                       ('The smoke left the house through a small [[hole]].', 'a small hole in the roof let the smoke out.')]},
+               {'b': 'text', 'html': '<h3>Text 2 · The cardboard cathedral</h3><p>In 2011, an earthquake destroyed the stone cathedral of Christchurch, a city in New Zealand. The city needed a new one quickly, and a Japanese architect offered a surprising design. '
+                                    'The roof of his building is made of 98 huge cardboard tubes. They are covered with a special liquid which protects them from rain and fire. The walls stand on eight steel containers, which are used as offices and a kitchen. '
+                                    'The cathedral was opened in 2013, and it has seats for 700 people. A large triangle of coloured glass at the front fills the hall with light. It was planned as a temporary building, but it should last for fifty years.</p>'},
+               {'b': 'set', 'tag': 'Text 2', 'title': 'Complete the summary · 10 questions', 'r': '🔎 The summary uses other words than the text. Write ONE WORD OR A NUMBER from the text in each gap.',
+                'qs': [('The old cathedral was made of [[stone]].', 'the stone cathedral.'),
+                       ('It was ruined by an [[earthquake]].', 'an earthquake destroyed the stone cathedral. ruined = destroyed.'),
+                       ('The new building was designed by an [[architect]] from Japan.', 'a Japanese architect.'),
+                       ('Its roof consists of large tubes of [[cardboard]].', 'made of 98 huge cardboard tubes. consists of = is made of.'),
+                       ('A special [[liquid]] keeps the tubes safe from water and flames.', 'covered with a special liquid which protects them from rain and fire.'),
+                       ('Under the walls, there are eight [[containers]] of steel.', 'The walls stand on eight steel containers.'),
+                       ('There are offices and a [[kitchen]] in them.', 'used as offices and a kitchen.'),
+                       ('The cathedral has room for [[700]] people.', 'seats for 700 people.'),
+                       ('The light comes through coloured [[glass]] at the front.', 'A large triangle of coloured glass.'),
+                       ('The building was meant to be [[temporary]], but it should stand for half a century.', 'planned as a temporary building. half a century = fifty years.')]}]),
+  dict(t='page', group='Writing', boo='write', title='Writing Task 2 – Rent or buy? (Body 2 and conclusion)', sub='Formulas 5–9 and 11 · 12 questions · finish the essay of Day 11',
+       say='On Day 11, you wrote the introduction and Body 1. Today, you add the second view and your own opinion!',
+       blocks=[{'b': 'set', 'tag': 'Step 1', 'title': 'The second view, my opinion and the conclusion · 12 questions',
+                'qs': [('On the other [[hand]], there are also strong arguments for buying a home.', 'Công thức 7: On the other hand, …'),
+                       ('There are also strong arguments ___ buying a home.', 'for|of|about', 'Công thức 7: strong arguments for …'),
+                       ('People who rent pay every month for years, ___ owners pay for something that will be theirs one day.', 'whereas|because|so', 'Công thức 8: whereas so sánh hai nhóm người.'),
+                       ('Owners can ___ the kitchen or paint the walls without asking anybody.', 'change|to change|changing', 'Công thức 5: can + V nguyên mẫu.'),
+                       ('They do not [[have]] to move when the owner wants the flat back.', 'Công thức 5: do not have to + V.'),
+                       ('For [[instance|example]], my parents bought a small flat twenty years ago.', 'Công thức 6: For instance, … · For example, …'),
+                       ('[[Although|Though]] it was hard at the beginning, today they pay nothing for their home.', 'Công thức 8: Although + câu, + câu.'),
+                       ('Personally, I would rather ___ a small flat than rent a big one.', 'buy|to buy|buying', 'Công thức 9: would rather + V nguyên mẫu.'),
+                       ('Personally, I would rather buy a small flat [[than]] rent a big one.', 'Công thức 9: would rather … than …'),
+                       ('In conclusion, [[both]] renting and buying have advantages.', 'Công thức 11: both … have advantages.'),
+                       ('[[While|Although]] renting is the better choice for young people who move often, I believe that a family should try to buy a home.', 'Công thức 11: While …, I believe that …'),
+                       ('~In my opinion, owning a home makes a family feel safe.', 'Công thức 9: In my opinion, …')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Write Body 2 and the conclusion', 'min': 110,
+                'task': '<p><b>Some people think that it is better to rent a home. Others believe that everybody should try to buy one. Discuss both views and give your own opinion.</b></p>'
+                        '<p>You wrote the introduction and Body 1 on Day 11. Now write <b>Body 2</b> (view 2 and your own opinion) and the <b>conclusion</b>.</p>',
+                'steps': [['Body 2: view 2 and my opinion', '**On the other hand, there are also strong arguments for** … **whereas** … **They can** … **For instance,** … **Although** … **In my opinion,** … **Personally, I would rather** … **than** …', 80],
+                          ['Conclusion', '**In conclusion, both** … **have advantages. While** … **, I believe that** …', 30]],
+                'check': ['Body 2 gives the second view, not the view of Body 1', 'One sentence with <b>whereas</b> or <b>although</b>', 'My own opinion is clear', 'No new ideas in the conclusion'],
+                'model': '<p>On the other hand, there are also strong arguments for buying a home. First of all, the money is not lost. People who rent pay every month for years, whereas owners pay for something that will be theirs one day. '
+                         'Owners can also change the kitchen or paint the walls without asking anybody, and they do not have to move when the owner wants the flat back. For instance, my parents bought a small flat twenty years ago. '
+                         'Although it was hard at the beginning, today they pay nothing for their home. In my opinion, owning a home makes a family feel safe. Personally, I would rather buy a small flat than rent a big one.</p>'
+                         '<p>In conclusion, both renting and buying have advantages. While renting is the better choice for young people who move often, I believe that a family should try to buy a home as soon as it can.</p>'}]),
+  dict(t='dict', title='Wait for the last number', segs=[[['Teacher', 'In Mock test 5, the first number was often a [[trap]].']], [['Student', 'I wrote the price for one [[person]].']],
+                                                       [['Teacher', 'Then your goal is to read the form more [[carefully]].']], [['Student', 'I will wait until the speaker has [[finished]].']],
+                                                       [['Student', 'I will look for the writer’s [[opinion]], too.']], [['Teacher', 'Excellent. See you at Mock test [[six]]!']]]),
+  dict(t='warm', title='Word review', sub='12 words of Units 9 and 10', say='Twelve words about water and buildings. You will need them again in the second half of the course!',
+       words=['drought', 'shortage', 'filter', 'evaporate', 'supply', 'essential', 'spacious', 'structure', 'construct', 'demolish', 'preserve', 'temporary'])],
+ lis=dict(t='listen', title='Extra listening – Homes under the ground', sub='Note completion · 10 questions', say='This is like Part 4 of the test: one lecturer, no breaks. Read the notes first and guess the kind of word!',
+       rub='Complete the notes. Write ONE WORD OR A NUMBER for each answer.',
+       pre=[['This is like Part 4: one person gives a talk. How often does somebody else speak?', ['never', 'after each part', 'twice'], 0, 'Part 4 là bài giảng liền một mạch, không có ai ngắt lời.'],
+            ['Gap 3 – “found by a boy in ___”. What kind of answer is it?', ['a year', 'a name', 'an adjective'], 0, 'in + năm.'],
+            ['Gap 5 – you will hear “forty”, “fifty” and one more number. Which one do you need?', ['the temperature outside', 'the temperature in the homes', 'the age of the boy'], 1, 'Đọc kỹ ghi chú: temperature in the homes.']],
+       form='<div class="notes"><h3>Homes under the ground</h3><p><b>An example from Australia</b></p><ul><li>a small town in the {1}</li><li>it exists because of opals, which are valuable {2}</li><li>the first opals were found by a boy in {3}</li>'
+            '<li>about {4} of the inhabitants live under the ground</li><li>temperature in the homes: about {5} degrees all year</li></ul>'
+            '<p><b>How the homes are built</b></p><ul><li>they are dug into the side of a {6}</li><li>tall pipes bring fresh {7} to the rooms at the back</li></ul>'
+            '<p><b>Advantages</b></p><ul><li>no heating and no air conditioning, so the {8} are low</li><li>dark and quiet: people {9} very well</li></ul>'
+            '<p><b>A problem</b></p><ul><li>only the rooms at the front have {10}</li></ul></div>',
+       ans=[['desert'], ['stones'], ['1915'], ['half'], ['23', 'twenty-three'], ['hill'], ['air'], ['bills'], ['sleep'], ['windows']],
+       ex=['a small town in the Australian <b>desert</b>.', 'They’re valuable <b>stones</b> that shine in many colours.', 'In <b>1915</b>, a boy of fourteen found some of them.', 'about <b>half</b> of the inhabitants live under the ground.',
+           'about <b>23</b> degrees all year. Forty và fifty là nhiệt độ ngoài trời.', 'dug into the side of a <b>hill</b>.', 'They bring fresh <b>air</b> into the rooms at the back.', 'so their <b>bills</b> are very low.',
+           'they <b>sleep</b> better there than anywhere else.', 'Only the rooms at the front have <b>windows</b>.'],
+       audio=[['Woman', 'Good afternoon. Last week, we went out onto the water and looked at floating homes. Today, as I promised, we’re going down. Why would anyone choose to live under the ground? In most cases, the answer is the climate.'],
+              ['Woman', 'Our example today is Coober Pedy, a small town in the Australian desert. The nearest big city is more than eight hundred kilometres away. In summer, the temperature often climbs above forty degrees, and on some days, it’s close to fifty.'],
+              ['Woman', 'The town exists because of opals. They’re valuable stones that shine in many colours. In 1915, a boy of fourteen found some of them on the ground while he was looking for water. A few years later, hundreds of men were digging there.'],
+              ['Woman', 'These men soon noticed something. In their mines, it was pleasantly cool. So they stopped building houses and started to dig them. Today, about half of the inhabitants live under the ground. And the temperature in their homes is about 23 degrees all year, in January and in July.'],
+              ['Woman', 'How is such a home built? Nobody digs straight down. The homes are dug into the side of a hill, so you walk in through a normal front door. The kitchen and the living room are near the entrance, and the bedrooms are at the back, deep inside the rock.'],
+              ['Woman', 'Of course, people need to breathe. That’s why every home has tall pipes, which look like chimneys from outside. They bring fresh air into the rooms at the back.'],
+              ['Woman', 'What are the advantages? The owners need no heating in winter and no air conditioning in summer, so their bills are very low. The homes are also dark and completely quiet. Many people say that they sleep better there than anywhere else.'],
+              ['Woman', 'There are problems as well. Only the rooms at the front have windows, so some people miss the daylight. And the rock produces a lot of dust, so the walls have to be painted with a special liquid.'],
+              ['Woman', 'So are underground homes a good idea for the rest of us? In my opinion, they’re an excellent solution for hot, dry regions. In a wet country, though, your bedroom would soon be a swimming pool. Next week, we’ll look at homes that are made of earth.']],
+       post='Would you like to live under the ground? Give one reason.'),
+ red=dict(t='read', timer=20, title='Extra reading – The bridges that grow', sub='Matching information, Summary completion, True / False / Not Given · 13 questions · 20 minutes',
+       say='Three task types of Mock test 5 in one passage. In “Which paragraph?”, the questions do not follow the order of the passage!',
+       pre=[['“Which paragraph contains the following information?” The questions follow …', ['the order of the passage', 'no order', 'the order of the alphabet'], 1, 'Dạng Matching information không theo thứ tự bài đọc.'],
+            ['In a summary, the missing words come …', ['from the passage, without changes', 'from your own ideas', 'from the title only'], 0, 'Từ cần điền lấy nguyên từ bài đọc.'],
+            ['A statement is NOT GIVEN when …', ['the passage says the opposite', 'the passage does not say if it is true', 'the statement has a number in it'], 1, 'NOT GIVEN: bài không cho biết điều đó đúng hay sai.']],
+       ptitle='The bridges that grow',
+       text='<p><b>A</b> &nbsp;In the hills of Meghalaya, in the north-east of India, it rains more than almost anywhere else on Earth. One village there receives more than eleven metres of rain in a year. During the summer months, small streams become wild rivers in a few hours, and the villages on the steep hills are cut off from each other. For centuries, the Khasi people who live there had the same problem: <span class="ev" data-q="4">every bridge that they built from wood or bamboo went soft and broke after two or three wet seasons</span>.</p>\n'
+            '<p><b>B</b> &nbsp;Their answer was to stop building bridges and to start growing them. On the banks of the rivers grows a kind of rubber tree with strong roots that hang down from its branches. <span class="ev" data-q="6">The villagers cut the trunk of a palm tree in half</span> and take out the inside, so that it becomes a long, empty pipe. They lay it across the river and <span class="ev" data-q="2">guide the young roots through it</span>. The roots slowly grow towards the other side, <span class="ev" data-q="7">where they are planted in the ground</span>. Over the years, more roots are tied together, <span class="ev" data-q="8">stones are placed in the gaps to make a path</span>, and thinner roots are trained to form handrails.</p>\n'
+            '<p><b>C</b> &nbsp;Nothing about this is fast. <span class="ev" data-q="9">It takes about fifteen years before a bridge can carry a person</span>, and the people who plant the roots know that they are working for their children rather than for themselves. But a root bridge has an advantage that no other bridge has: <span class="ev" data-q="10">it does not get weaker with age</span>. As long as the tree is healthy, the roots become thicker, and the bridge becomes stronger every year. <span class="ev" data-q="11">Some of the bridges are thought to be several hundred years old</span>, and <span class="ev" data-q="5">the strongest can carry fifty people at the same time</span>. The longest are more than fifty metres long, and in one village, there is even a bridge with two levels, one above the other.</p>\n'
+            '<p><b>D</b> &nbsp;For a long time, the outside world knew nothing about these bridges. Then photographs of them appeared, and tourists began to arrive. They bring money to villages that have very little: families rent out rooms, and young people work as guides. But success has a price. The bridge with two levels now receives thousands of visitors a year, and <span class="ev" data-q="1">too many feet damage the young roots</span>. In some villages, <span class="ev" data-q="13">people have started to build steel bridges instead, because nobody wants to wait fifteen years</span>.</p>\n'
+            '<p><b>E</b> &nbsp;Fortunately, the old skill is not lost. In several villages, young people are learning it from their grandparents, and new bridges have been started. In 2022, India proposed the bridges for the UNESCO list of World Heritage sites. <span class="ev" data-q="3">Researchers from a German university have measured the bridges</span>, because they want to use living trees in the cities of the future. A structure that repairs itself, grows stronger and costs almost nothing is a dream for any architect. The Khasi have had one for centuries.</p>',
+       qtitle='Questions 1–5', rub='Which paragraph contains the following information? Write the correct letter, A–E.',
+       qs='<p>{1} an example of harm that is caused by visitors</p><p>{2} a description of how the roots are led across the water</p><p>{3} a mention of scientific interest from another continent</p>'
+          '<p>{4} the reason why ordinary bridges did not last</p><p>{5} the number of people that a bridge can hold</p>'
+          '<h3>Questions 6–10</h3><p>Complete the summary. Choose ONE WORD ONLY from the passage for each answer.</p>'
+          '<div class="notes"><h3>How a root bridge is made</h3><p>First, the trunk of a {6} tree is cut in half and emptied. It is laid across the river, and young roots are led through it. When they reach the other side, they are planted in the {7}. '
+          'Later, {8} are put in the gaps, so that people can walk on the bridge. After about {9} years, the bridge is ready. Unlike other bridges, it does not become weaker with {10}.</p></div>'
+          '<h3>Questions 11–13</h3><p>Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{11:no} In this region, bamboo bridges last longer than root bridges.</p>{11:tf}</div><div class="tfq"><p>{12:no} The bridge with two levels was grown by one family.</p>{12:tf}</div>'
+          '<div class="tfq"><p>{13:no} Some villages have chosen steel bridges because they take less time.</p>{13:tf}</div>',
+       ans=[['D'], ['B'], ['E'], ['A'], ['C'], ['palm'], ['ground'], ['stones'], ['fifteen', '15'], ['age'], ['FALSE'], ['NOT GIVEN'], ['TRUE']],
+       ex=['too many feet damage the young roots: đoạn <b>D</b>.', 'guide the young roots through it: đoạn <b>B</b>.', 'Researchers from a German university: đoạn <b>E</b>.', 'went soft and broke after two or three wet seasons: đoạn <b>A</b>.', 'can carry fifty people at the same time: đoạn <b>C</b>.',
+           'cut the trunk of a <b>palm</b> tree in half.', 'planted in the <b>ground</b>.', '<b>stones</b> are placed in the gaps to make a path.', 'It takes about <b>fifteen</b> years.', 'it does not get weaker with <b>age</b>.',
+           'Cầu tre hỏng sau hai, ba mùa mưa. Cầu rễ cây tồn tại hàng trăm năm: trái với đề.', 'Bài không nói ai đã trồng cây cầu hai tầng.', 'nobody wants to wait fifteen years: cầu thép làm nhanh hơn.'],
+       post='Would you plant something that only your children can use? Tell your partner.'),
 )
