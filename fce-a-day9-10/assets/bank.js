@@ -49,7 +49,7 @@ PK.unjumble=(box,sentence,fb,seed)=>{
  if(order.every((k,i)=>k===i))order=order.slice(1).concat(order[0]);
  const line=h('div',{class:'ujline'}),pool=h('div',{class:'ujpool'});box.append(line,pool);
  let picked=[];const btns=order.map(k=>{const b=h('button',{class:'chip',type:'button'},words[k]);b.k=k;pool.append(b);return b});
- const draw=()=>{line.innerHTML='';picked.forEach(b=>line.append(h('button',{class:'chip in',type:'button',onclick:()=>{if(it.locked)return;picked=picked.filter(x=>x!==b);b.classList.remove('used');draw()}},b.textContent)));if(!picked.length)line.append(h('span',{class:'ujph'},'👆 Bấm các từ bên dưới theo đúng thứ tự'))};
+ const draw=()=>{line.innerHTML='';picked.forEach(b=>line.append(h('button',{class:'chip in',type:'button',onclick:()=>{if(it.locked)return;picked=picked.filter(x=>x!==b);b.classList.remove('used');draw()}},b.textContent)));if(!picked.length)line.append(h('span',{class:'ujph'},'👆 Tap the words below in the correct order'))};
  btns.forEach(b=>b.addEventListener('click',()=>{if(it.locked||b.classList.contains('used'))return;picked.push(b);b.classList.add('used');draw()}));
  const norm=s=>s.toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
  const it={ok:false,locked:false,
