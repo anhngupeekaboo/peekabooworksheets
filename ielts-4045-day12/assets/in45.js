@@ -10,7 +10,19 @@ function run(box,list,fs){box.innerHTML='';const P=[];let body;
   const items=s.key?s.items:[s.querySelector('h2'),...s.querySelectorAll(':scope>.b')];let i=0,hold=[];
   while(i<items.length){
    const wide=x=>x.tagName==='H2'||x.classList.contains('w');
-   if(wide(items[i])){const w=el('div');items[i].tagName==='H2'&&hold.push(items[i]);if(items[i].tagName!=='H2'){w.append(...hold.map(x=>x.cloneNode(true)),items[i].cloneNode(true));hold=[];body.append(w);if(used()>HB&&body.children.length>1){w.remove();page();body.append(w)}}i++;continue}
+   if(wide(items[i])){const w=el('div');items[i].tagName==='H2'&&hold.push(items[i]);if(items[i].tagName!=='H2'){w.append(...hold.map(x=>x.cloneNode(true)),items[i].cloneNode(true));hold=[];body.append(w);
+    if(used()>HB){const t=w.lastElementChild.querySelector(':scope>table.tb');
+     if(t&&t.tBodies[0]&&t.tBodies[0].rows.length>3){
+      /* bảng dài hơn chỗ còn lại của trang: cắt theo dòng, trang sau lặp lại dòng tiêu đề của bảng */
+      if(t.tHead){const cs=[...t.tHead.rows[0].cells],ws=cs.map(c=>c.getBoundingClientRect().width);t.style.tableLayout='fixed';cs.forEach((c,j)=>c.style.width=ws[j]+'px')}   /* giữ nguyên bề rộng cột ở mọi trang */
+      let cur=w;for(let q=0;q<40;q++){
+       const tbd=cur.lastElementChild.querySelector(':scope>table.tb').tBodies[0],rest=[];
+       while(used()>HB&&tbd.rows.length>1)rest.unshift(tbd.removeChild(tbd.rows[tbd.rows.length-1]));
+       if(!rest.length)break;
+       if(tbd.rows.length<3&&body.children.length>1){tbd.append(...rest);cur.remove();page();body.append(cur);if(used()<=HB)break;continue}
+       const nx=el('div'),bk=cur.lastElementChild.cloneNode(false),nt=t.cloneNode(false),nb=el('tbody');
+       if(t.tHead)nt.append(t.tHead.cloneNode(true));nb.append(...rest);nt.append(nb);bk.append(nt);nx.append(bk);page();body.append(nx);cur=nx;if(used()<=HB)break}}
+     else if(body.children.length>1){w.remove();page();body.append(w)}}}i++;continue}
    /* nhóm 2 cột: tới khối trải ngang kế tiếp */
    let g=[];while(i<items.length&&!wide(items[i]))g.push(items[i++]);
    /* tựa nhỏ đứng ngay trước khối trải ngang: đi cùng khối đó */
