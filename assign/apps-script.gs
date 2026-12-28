@@ -300,7 +300,7 @@ function pwChange_(d) {
    Nhóm: 'ad' = quản lý, chạy như tài khoản "Tổng" (vào Dashboard và Văn phòng, mỗi người một tên trong nhật ký); 'vp' = nhân viên văn phòng, đủ quyền Văn phòng; 'ta' = trợ giảng, chỉ các lệnh trong TK_TA. Thêm lệnh mới cho trợ giảng thì phải ghi vào TK_TA. */
 var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Mật khẩu', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
 var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { ad: 'Quản lý', vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
-var TK_TA = ['login', 'lp_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
+var TK_TA = ['login', 'lp_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
   'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo'];
 function tkRows_() { var sh = secretTab_(TK_TAB), n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, TK_HEAD.length).getDisplayValues() : []; }
 function tkGhi_(i, o) { var sh = secretTab_(TK_TAB); Object.keys(o).forEach(function (k) { sh.getRange(i + 2, TK[k] + 1).setNumberFormat('@').setValue(o[k]); }); }
@@ -411,7 +411,7 @@ var NK_VIEC = { login: 'Đăng nhập', photo: 'Đổi ảnh', pw_change: 'Đổ
   lop_end: 'Kết khoá lớp', lop_up: 'Mở khoá mới', phieu_luu: 'Lưu phiếu kết khoá', assign: 'Giao bài', dd_save: 'Điểm danh', ot_luu: 'Lưu nhóm ôn thi', ot_xoa: 'Xoá nhóm ôn thi', ec_luu: 'Lưu buổi English Club', ec_xoa: 'Xoá buổi English Club',
   pd_ghi: 'Ghi nội dung phụ đạo', pd_xep: 'Xếp lịch phụ đạo', pd_ten: 'Xác nhận tên phụ đạo', pd_hoc: 'Điểm danh phụ đạo', pnx_save: 'Viết phiếu nhận xét', pnx_done: 'Báo xong phiếu nhận xét', pnx_confirm: 'Xác nhận phiếu nhận xét', pnx_in: 'Đánh dấu đã in phiếu', pnx_nhac: 'Nhắc giáo viên nộp phiếu', pnx_xin: 'Gửi lý do nộp trễ', pnx_duyet: 'Trả lời xin gia hạn',
   bv_luu: 'Chữa bài viết', pt_cham: 'Chấm Placement Test', xl_luu: 'Chọn kết quả cuối khoá', xl_nhac: 'Nhắc chọn kết quả cuối khoá', xl_xep: 'Xếp lớp cuối khoá', xl_ket: 'Kết khoá lớp đã xếp xong', mt_luu: 'Nhập điểm Mock Test', mt_nhan: 'Nhận điểm Mock Test', vid_save: 'Ghi video trả bài', vid_del: 'Xoá video trả bài', vd_luu: 'Lưu vinh danh', vd_xoa: 'Xoá vinh danh', vd_chup: 'Chụp ảnh vinh danh',
-  gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', qua_phat: 'Phát quà', qua_kho: 'Sửa kho quà', qua_cho: 'Cho bé lượt quay quà', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
+  gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', kc_bam: 'Trả lời nhắc trong ca', kc_luu: 'Gửi kết ca', kc_bg: 'Bàn giao việc', kc_bg_tl: 'Nhận bàn giao', kc_ct: 'Đổi người phụ trách content', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', qua_phat: 'Phát quà', qua_kho: 'Sửa kho quà', qua_cho: 'Cho bé lượt quay quà', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
 /* web lưu liên tục trong lúc gõ: cùng người, cùng việc, cùng chi tiết thì 30 phút ghi một dòng */
 var NK_GOP = ['login', 'pnx_save', 'phieu_luu', 'pd_ghi', 'bv_luu', 'mt_luu', 'xl_luu', 'dd_save', 'pt_cham', 'nt_luu'];
 /* gọi trước xemMo_: ai = người đang giữ mật khẩu thật */
@@ -2095,6 +2095,160 @@ function otTat_(d) {
 /* chuông: mã nhóm → cô hỗ trợ, cấp độ */
 function otBao_() { var m = {}; otNhom_().forEach(function (g) { m[g.id] = { gv: g.gv || 'chưa chọn', cap: g.cap }; }); return m; }
 
+/* ===== ✅ Kết ca, nhắc trong ca, bàn giao, người phụ trách content (office/ketca.js) =====
+   4 tab tự tạo trong file "ĐIỂM DANH VÀ PHỤ ĐẠO - PEEKABOO" (ddBook_):
+   "🔔 Nhắc trong ca"        mỗi lần bấm một dòng: dd = điểm danh, vd = up video test, ct = đã nhận tuần content
+   "✅ Kết ca"               mỗi người mỗi ngày một dòng, gửi lại thì ghi đè
+   "🤝 Bàn giao"             mỗi việc một dòng
+   "📣 Phụ trách content"    Dashboard đổi người hoặc sửa lời dặn; không có dòng thì lấy cột PHỤ TRÁCH của file LỊCH ĐĂNG CONTENT MARKETING (chỉ đọc)
+   Người: khoá lvKhoa_ của tên trong Lịch văn phòng ("V.ANH"), "gv:Ms. Lan" hoặc "db" (Dashboard). Tên người bấm lấy từ tài khoản riêng; tài khoản dùng chung thì web gửi tên đã chọn.
+   Lớp, giờ, buổi TEST, trợ giảng đọc từ Lịch dạy. KC_TU: ngày bắt đầu nhắc video test. */
+var KC_CT_ID = '', KC_TU = '2026-12-28', KC_LUI = 2;
+var KCN_TAB = '🔔 Nhắc trong ca', KCN_HEAD = ['Ngày', 'Loại', 'Lớp', 'Giờ', 'Trả lời', 'Người bấm', 'Lúc'];
+var KC_TAB = '✅ Kết ca', KC_HEAD = ['Ngày', 'Người', 'Ca làm', 'Đã xong', 'Chưa xong', 'Dữ liệu', 'Gửi lúc'];
+var KCB_TAB = '🤝 Bàn giao', KCB_HEAD = ['Mã', 'Ngày', 'Người giao', 'Giao cho', 'Việc', 'Ghi chú', 'Trạng thái', 'Người nhận', 'Nhận lúc', 'Xong lúc', 'Giao lúc', 'Từ kết ca'];
+var KCB = { id: 0, ngay: 1, tu: 2, den: 3, t: 4, gc: 5, st: 6, ai: 7, nhan: 8, xong: 9, luc: 10, kc: 11 }, KCB_CHO = 'Chờ nhận', KCB_NHAN = 'Đã nhận', KCB_XONG = 'Đã xong', KCB_RUT = 'Đã rút';
+var KCC_TAB = '📣 Phụ trách content', KCC_HEAD = ['Tuần (thứ Hai)', 'Người', 'Lời dặn', 'Người đặt', 'Lúc'];
+/* n dòng cuối của tab: { sh, i0: dòng đầu tiên trong Sheet, rows } */
+function kcDuoi_(ten, head, n) { var sh = ddTab_(ten, head), co = sh ? sh.getLastRow() - 1 : 0, k = Math.min(co, n); return { sh: sh, i0: co - k + 2, rows: k > 0 ? sh.getRange(co - k + 2, 1, k, head.length).getDisplayValues() : [] }; }
+function kcChu_(s, n) { return clean_(s, n).replace(/^'/, ''); }
+/* ghi chữ thường, không để Sheet hiểu thành công thức */
+function kcO_(row) { return row.map(function (x) { x = String(x == null ? '' : x); return /^[=+\-@']/.test(x) ? "'" + x : x; }); }
+/* nhân viên văn phòng: cột tên của Lịch văn phòng hôm nay */
+function kcNguoi_() { return ntCa_().ng.map(lvKhoa_).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); }
+/* người đang bấm: { k } hoặc { error } */
+function kcAi_(d) {
+  if (TK_) return { k: lvKhoa_(TK_.vp) };
+  var gv = clean_(d.gv, 60); if (CENTER_ROLES[gv] === 'admin') return { k: 'db' }; if (OFFICE_ACC.indexOf(gv) < 0) return { k: 'gv:' + gv };
+  var k = lvKhoa_(d.ten || ''); return k && kcNguoi_().indexOf(k) >= 0 ? { k: k } : { error: 'Chọn tên của bạn trước nhé.' };
+}
+/* lớp hôm nay và các buổi TEST mấy ngày trước: [{ d, lop, gv, tu, den, n, t, ta }], nhớ 5 phút */
+function kcLop_(nay) {
+  var cache = CacheService.getScriptCache(), hit = cache.get('kclop-' + nay); if (hit) return JSON.parse(hit);
+  var tu = lcAdd(nay, -KC_LUI), out = [];
+  lichCells_(lichTabs_(SpreadsheetApp.openById(SCHED_ID), tu, nay), tu, nay).forEach(function (c) {
+    var p = lcParse(c.t), g = String(c.gio).split(' - '); if (p.off || !(p.k === 'lop' || (p.k === 'bt' && LC_NAME.test(p.ten)))) return;
+    if (c.d < nay && !p.test || out.some(function (x) { return x.d === c.d && x.lop === p.ten && x.tu === g[0]; })) return;
+    out.push({ d: c.d, lop: p.ten, gv: teacherOf_(p.gv) || titleVi_(p.gv), tu: g[0], den: g[1], n: p.n, t: p.test ? 1 : 0, ta: p.tas.map(lvKhoa_) });
+  });
+  cache.put('kclop-' + nay, JSON.stringify(out), 300); return out;
+}
+/* lớp đã điểm danh trên web hôm nay: { lớp: [có mặt, vắng] } */
+function kcDd_(nay) { var o = {}; kcDuoi_(DD_TAB, DD_HEAD, 600).rows.forEach(function (r) { if (r[DD.ngay] !== nay) return; var x = o[r[DD.lop]] = o[r[DD.lop]] || [0, 0]; x[r[DD.kq] === DD_VANG ? 1 : 0]++; }); return o; }
+/* tuần content đang chạy và tuần tới. "VÂN ANH", "Ngọc Anh" trong file = "V.ANH", "N.ANH" trong Lịch văn phòng */
+function kcTen_(s, ng) { var w = String(s || '').trim().split(/\s+/), k = lvKhoa_(s || ''); return ng.indexOf(k) >= 0 ? k : w.length > 1 && w.length < 4 && ng.indexOf(lvKhoa_(w[0].charAt(0) + '.' + w[w.length - 1])) >= 0 ? lvKhoa_(w[0].charAt(0) + '.' + w[w.length - 1]) : ''; }
+function kcTuan_(ten, nay) {
+  var m = String(ten).match(/^\s*(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2})\/(\d{1,2})\s*$/); if (!m) return null;
+  var y = +nay.slice(0, 4), th = +nay.slice(5, 7), nam = +m[2] < th - 6 ? y + 1 : +m[2] > th + 6 ? y - 1 : y, tu = nam + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  return ntNgay_(tu) ? { tu: tu, den: (+m[4] < +m[2] ? nam + 1 : nam) + '-' + ('0' + m[4]).slice(-2) + '-' + ('0' + m[3]).slice(-2), tab: String(ten).trim() } : null;
+}
+function kcCt_(nay) {
+  var cache = CacheService.getScriptCache(), hit = cache.get('kcct-' + nay), L = hit ? JSON.parse(hit) : null, ng = kcNguoi_();
+  if (!L) {
+    L = [];
+    SpreadsheetApp.openById(KC_CT_ID).getSheets().forEach(function (sh) {
+      var w = kcTuan_(sh.getName(), nay); if (!w || w.den < nay || w.tu > lcAdd(nay, 7)) return;
+      var v = sh.getDataRange().getDisplayValues(), h = v[0].map(function (x) { return vnKey_(x); }), cot = function (re) { for (var i = 0; i < h.length; i++) if (re.test(h[i])) return i; return -1; };
+      var ct = cot(/^TOPIC/i), cd = cot(/^DEADLINE/i), cp = cot(/^PHU ?TRACH/i), cx = cot(/^TINH ?TRANG/i), cl = cot(/^LINK ?HOAN/i), dem = {};
+      w.sh = sh.getSheetId(); w.bai = []; w.trong = 0;
+      v.slice(1).forEach(function (r) {
+        var k = kcTen_(r[cp], ng), t = String(r[ct] || '').replace(/\s+/g, ' ').trim(); if (k) dem[k] = (dem[k] || 0) + 1;
+        if (t) w.bai.push([t.slice(0, 90), String(r[cd] || '').replace(/\s+/g, ' ').trim().slice(0, 30), r[cx] === 'TRUE' ? 1 : 0, (String(r[cl] || '').match(/https:\/\/[^\s"<>]+/) || [''])[0]]); else if (k) w.trong++;
+      });
+      w.ai0 = Object.keys(dem).sort(function (a, b) { return dem[b] - dem[a]; })[0] || '';
+      /* ai có ca đúng thứ Hai của tuần đó: để đổi người khi người phụ trách không đi làm */
+      w.t2 = []; try { var t = lichHome_(vpTabs_(SpreadsheetApp.openById(VP_ID), w.tu, w.tu), w.tu); if (t) Object.keys(t.col[w.tu]).forEach(function (n) { var c = t.o[w.tu + '|' + n]; if (c && c.off == null && c.g.length) w.t2.push(lvKhoa_(n)); }); } catch (e) { console.error(e); }
+      L.push(w);
+    });
+    L.sort(function (a, b) { return a.tu < b.tu ? -1 : 1; }); cache.put('kcct-' + nay, JSON.stringify(L), 600);
+  }
+  var doi = kcDuoi_(KCC_TAB, KCC_HEAD, 60).rows;
+  L.forEach(function (w) { w.ai = w.ai0; w.loi = ''; doi.forEach(function (r) { if (r[0] === w.tu) { w.ai = r[1] || w.ai0; w.loi = r[2]; } }); });
+  return L;
+}
+function kcRa_(d, them) {
+  var gv = clean_(d.gv, 60), vp = OFFICE_ACC.indexOf(gv) >= 0, ql = CENTER_ROLES[gv] === 'admin', nay = ymd_(new Date()), toi = TK_ ? lvKhoa_(TK_.vp) : ql ? 'db' : vp ? '' : 'gv:' + gv, ngay = vp && ntNgay_(d.ngay) || nay;
+  var cu = lcAdd(nay, -14), cua = function (r) { return !toi || ql || r[KCB.den] === toi || r[KCB.tu] === toi; };
+  var o = { ok: true, nay: nay, gio: pdLuc_().slice(11), toi: toi, ngay: ngay, bg: kcDuoi_(KCB_TAB, KCB_HEAD, 400).rows.filter(function (r) { return r[KCB.id] && r[KCB.st] !== KCB_RUT && (r[KCB.ngay] >= cu || r[KCB.st] !== KCB_XONG) && cua(r); }).map(function (r) { return { id: r[0], ngay: r[1], tu: r[2], den: r[3], t: r[4], gc: r[5], st: r[6], ai: r[7], nhan: r[8], xong: r[9], luc: r[10] }; }) };
+  if (!vp) return Object.assign(o, them || {});
+  o.ca = ntCa_(); o.ng = kcNguoi_(); o.gvs = lichGvs_().map(function (g) { return g.web; });
+  o.mien = tkRows_().filter(function (r) { return r[TK.nhom] === 'ad'; }).map(function (r) { return lvKhoa_(r[TK.vp]); });   /* quản lý: không phải điền kết ca */
+  o.lop = kcLop_(nay).filter(function (x) { return x.d === nay || x.d >= KC_TU; }); o.dd = kcDd_(nay);
+  var tu = lcAdd(ngay < nay ? ngay : nay, -KC_LUI);
+  o.bam = kcDuoi_(KCN_TAB, KCN_HEAD, 500).rows.filter(function (r) { return r[1] === 'ct' || r[0] >= tu; });
+  o.kc = kcDuoi_(KC_TAB, KC_HEAD, 400).rows.filter(function (r) { return r[0] === ngay || r[0] === nay; }).map(function (r) { return { d: r[0], ai: r[1], ca: r[2], luc: r[6], v: ql || !toi || r[1] === toi ? ntJ_(r[5]) : null }; });
+  o.ct = []; try { o.ct = kcCt_(nay); } catch (e) { console.error(e); o.ctLoi = 1; }
+  return Object.assign(o, them || {});
+}
+function kcXem_(d) { var err = auth_(d); return err ? { ok: false, error: err } : kcRa_(d); }
+function kcVp_(d) { var err = auth_(d); return err || (OFFICE_ACC.indexOf(clean_(d.gv, 60)) < 0 ? 'Phần này của Văn phòng và Dashboard.' : ''); }
+/* trả lời lời nhắc: { loai: 'dd' | 'vd' | 'ct', ngay, lop, tu, kq: 'co' | 'chua', ten } */
+function kcBam_(d) {
+  var err = kcVp_(d), ai = err ? null : kcAi_(d); if (err || ai.error) return { ok: false, error: err || ai.error };
+  var nay = ymd_(new Date()), kq = d.kq === 'co' ? 'co' : 'chua', loai = String(d.loai), ngay = ntNgay_(d.ngay), row;
+  if (loai === 'ct') { if (!ngay) return { ok: false, error: 'Tuần này không đúng.' }; row = [ngay, 'ct', '', '', kq, ai.k, pdLuc_()]; }
+  else {
+    var x = (loai === 'dd' || loai === 'vd') && kcLop_(nay).filter(function (y) { return y.d === ngay && y.lop === d.lop && y.tu === d.tu && (loai === 'dd' ? y.d === nay : y.t); })[0];
+    if (!x) return { ok: false, error: 'Lịch dạy vừa thay đổi. Tải lại trang nhé.' }; row = [x.d, loai, x.lop, x.tu, kq, ai.k, pdLuc_()];
+  }
+  return pdKhoa_(function () { ddAdd_(ddTab_(KCN_TAB, KCN_HEAD, true), [row]); SpreadsheetApp.flush(); return kcRa_(d); });
+}
+function kcDen_(to) { to = String(to || ''); return to === 'db' || kcNguoi_().indexOf(to) >= 0 || lichGvs_().some(function (g) { return 'gv:' + g.web === to; }) ? to : ''; }
+/* gửi kết ca: { ngay, ca, viec: [{ k, t, x: 1 | 0, gc, to }], ten }. Ba việc bắt buộc k: dd, ta, den. Việc chưa xong có to thì tự thành một dòng bàn giao */
+var KC_BB = { dd: 'Điểm danh', ta: 'Trợ giảng', den: 'Kiểm tra đèn, điện, máy lạnh' };
+function kcLuu_(d) {
+  var err = kcVp_(d), ai = err ? null : kcAi_(d); if (err || ai.error) return { ok: false, error: err || ai.error };
+  if (ai.k === 'db') return { ok: false, error: 'Dashboard chỉ xem kết ca, không gửi.' };
+  var nay = ymd_(new Date()), ngay = ntNgay_(d.ngay); if (ngay !== nay && ngay !== lcAdd(nay, -1)) return { ok: false, error: 'Chỉ gửi được kết ca của hôm nay hoặc hôm qua.' };
+  var sai = '', V = (Array.isArray(d.viec) ? d.viec : []).slice(0, 60).map(function (x) {
+    x = x || {}; var v = { k: kcChu_(x.k, 60), t: kcChu_(x.t, 200), x: +x.x ? 1 : 0, gc: kcChu_(x.gc, 300), to: '' }; if (!v.x && x.to) { v.to = kcDen_(x.to); if (!v.to) sai = 'Không thấy người nhận bàn giao. Chọn lại nhé.'; } return v;
+  }).filter(function (v) { return v.t; });
+  if (sai) return { ok: false, error: sai };
+  for (var b in KC_BB) if (!V.some(function (v) { return v.k === b; })) return { ok: false, error: 'Còn thiếu mục "' + KC_BB[b] + '".' };
+  return pdKhoa_(function () {
+    var chu = function (x) { return V.filter(function (v) { return v.x === x; }).map(function (v) { return v.t + (v.gc ? ' (' + v.gc + ')' : '') + (v.to ? ' → ' + v.to.replace(/^gv:/, '').replace(/^db$/, 'Dashboard') : ''); }).join('\n'); };
+    var S = kcDuoi_(KC_TAB, KC_HEAD, 400), at = -1, sh = S.sh || ddTab_(KC_TAB, KC_HEAD, true), row = kcO_([ngay, ai.k, kcChu_(d.ca, 80), chu(1), chu(0), JSON.stringify(V), pdLuc_()]);
+    S.rows.forEach(function (r, i) { if (r[0] === ngay && r[1] === ai.k) at = i; });
+    if (at >= 0) sh.getRange(S.i0 + at, 1, 1, row.length).setValues([row]); else ddAdd_(sh, [row]);
+    /* bàn giao đi kèm: gửi lại thì không tạo trùng; việc bỏ ra mà chưa ai nhận thì rút lại */
+    var B = kcDuoi_(KCB_TAB, KCB_HEAD, 400), bs = B.sh || ddTab_(KCB_TAB, KCB_HEAD, true), can = V.filter(function (v) { return v.to && v.to !== ai.k; }), co = {};
+    B.rows.forEach(function (r, i) {
+      if (r[KCB.kc] !== ngay || r[KCB.tu] !== ai.k || r[KCB.st] === KCB_RUT) return; var v = can.filter(function (y) { return y.t === r[KCB.t] && y.to === r[KCB.den]; })[0];
+      if (v) { co[v.t + '|' + v.to] = 1; if (r[KCB.gc] !== v.gc) bs.getRange(B.i0 + i, KCB.gc + 1).setValues([kcO_([v.gc])]); }
+      else if (r[KCB.st] === KCB_CHO) bs.getRange(B.i0 + i, KCB.st + 1).setValues([[KCB_RUT]]);
+    });
+    ddAdd_(bs, can.filter(function (v) { var k = v.t + '|' + v.to, c = co[k]; co[k] = 1; return !c; }).map(function (v) { return kcBgDong_(ai.k, v.to, v.t, v.gc, ngay); }));
+    SpreadsheetApp.flush(); return kcRa_(d);
+  });
+}
+function kcBgDong_(tu, den, t, gc, kc) { return kcO_(['bg' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), ymd_(new Date()), tu, den, t, gc, KCB_CHO, '', '', '', pdLuc_(), kc || '']); }
+/* bàn giao riêng, lúc nào cũng được: { to, t, gc, ten } */
+function kcBg_(d) {
+  var err = kcVp_(d), ai = err ? null : kcAi_(d); if (err || ai.error) return { ok: false, error: err || ai.error };
+  var t = kcChu_(d.t, 200), den = kcDen_(d.to); if (!t) return { ok: false, error: 'Ghi việc cần bàn giao trước nhé.' }; if (!den) return { ok: false, error: 'Chọn người nhận trước nhé.' }; if (den === ai.k) return { ok: false, error: 'Chọn người khác để bàn giao nhé.' };
+  return pdKhoa_(function () { ddAdd_(ddTab_(KCB_TAB, KCB_HEAD, true), [kcBgDong_(ai.k, den, t, kcChu_(d.gc, 300))]); SpreadsheetApp.flush(); return kcRa_(d); });
+}
+/* người nhận trả lời: { id, kq: 'nhan' | 'xong', ten }. Dashboard trả lời hộ được */
+function kcBgTl_(d) {
+  var err = auth_(d), ai = err ? null : kcAi_(d); if (err || ai.error) return { ok: false, error: err || ai.error };
+  return pdKhoa_(function () {
+    var B = kcDuoi_(KCB_TAB, KCB_HEAD, 400), i = B.rows.map(function (r) { return r[KCB.id]; }).indexOf(String(d.id || '')), r = B.rows[i], luc = pdLuc_();
+    if (!r || r[KCB.st] === KCB_RUT || !(r[KCB.den] === ai.k || CENTER_ROLES[clean_(d.gv, 60)] === 'admin')) return { ok: false, error: 'Việc bàn giao này không còn nữa. Tải lại trang nhé.' };
+    if (r[KCB.st] !== KCB_XONG) { r[KCB.ai] = r[KCB.ai] || ai.k; r[KCB.nhan] = r[KCB.nhan] || luc; r[KCB.st] = d.kq === 'xong' ? KCB_XONG : KCB_NHAN; if (d.kq === 'xong') r[KCB.xong] = luc; B.sh.getRange(B.i0 + i, 1, 1, r.length).setValues([kcO_(r)]); }
+    SpreadsheetApp.flush(); return kcRa_(d);
+  });
+}
+/* Dashboard đổi người phụ trách tuần content, sửa lời dặn: { tuan, ai, loi } */
+function kcCtLuu_(d) {
+  var err = kcVp_(d); if (err || CENTER_ROLES[clean_(d.gv, 60)] !== 'admin') return { ok: false, error: err || 'Chỉ Dashboard đổi được người phụ trách.' };
+  var tuan = ntNgay_(d.tuan), ai = String(d.ai || ''); if (!tuan || kcNguoi_().indexOf(ai) < 0) return { ok: false, error: 'Chọn người phụ trách trước nhé.' };
+  return pdKhoa_(function () {
+    var S = kcDuoi_(KCC_TAB, KCC_HEAD, 60), sh = S.sh || ddTab_(KCC_TAB, KCC_HEAD, true), i = S.rows.map(function (r) { return r[0]; }).indexOf(tuan), row = kcO_([tuan, ai, String(d.loi || '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, 1500), ai_(d), pdLuc_()]);
+    if (i >= 0) sh.getRange(S.i0 + i, 1, 1, row.length).setValues([row]); else ddAdd_(sh, [row]);
+    SpreadsheetApp.flush(); return kcRa_(d);
+  });
+}
+
 function doGet(e) {
   if (e && e.parameter && e.parameter.nd) return json_(ndLop_(e.parameter.nd, e.parameter.t));
   if (e && e.parameter && e.parameter.buc) { try { return ContentService.createTextOutput(buc_()).setMimeType(ContentService.MimeType.JSON); } catch (err) { console.error(err); return json_({ ok: false }); } }
@@ -2231,6 +2385,12 @@ function traLoi_(e) {
   if (d.type === 'nt_luu') return json_(otNt_(ntLuu_(d), d));
   if (d.type === 'nt_xoa') return json_(otNt_(ntXoa_(d), d));
   if (d.type === 'nt_tat') return json_(otNt_(otTat_(d), d));
+  if (d.type === 'kc') return json_(kcXem_(d));
+  if (d.type === 'kc_bam') return json_(kcBam_(d));
+  if (d.type === 'kc_luu') return json_(kcLuu_(d));
+  if (d.type === 'kc_bg') return json_(kcBg_(d));
+  if (d.type === 'kc_bg_tl') return json_(kcBgTl_(d));
+  if (d.type === 'kc_ct') return json_(kcCtLuu_(d));
   if (d.type === 'ec') return json_(ecXem_(d));
   if (d.type === 'ec_luu') return json_(ecLuu_(d));
   if (d.type === 'ec_xoa') return json_(ecXoa_(d));
