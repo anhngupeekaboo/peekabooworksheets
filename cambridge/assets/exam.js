@@ -530,6 +530,16 @@ EX.app=async(opt)=>{
   if(all[i-1])nav.append(link('← '+all[i-1].paperName+' '+all[i-1].name,'#/t/'+test.id+'/p/'+all[i-1].code));
   if(all[i+1])nav.append(link(all[i+1].paperName+' '+all[i+1].name+' →','#/t/'+test.id+'/p/'+all[i+1].code));
   root.append(nav)}
+ /* bảng điểm cả đề cho ảnh kết quả (assign/assign.js): khung mọi kĩ năng của đề, điểm phần vừa nộp, và nơi luyện thêm từng Part trên web */
+ function fullInfo(test,paper,rendered){
+  const luyen={};
+  test.papers.forEach(p=>p.parts.forEach(x=>{const t=index.tests.find(t=>!isFull(t)&&t.id===x.code.toLowerCase());if(!t)return;
+   const n=+((/(\d+) bài/.exec(t.sub||'')||[])[1]||0),xong=progGet(index.level,t.id),de=+((/\d+/.exec(test.title)||[])[0]||0),bai=[];
+   for(let i=1;i<=n&&bai.length<3;i++)if(!xong['b'+i]&&i!==de)bai.push(i);   /* bỏ bài đã làm và bài cùng số với đề vừa thi */
+   luyen[x.code]={ten:t.title,bai}}));
+  return {level:index.level,id:test.id,title:test.title,paper:paper.code,luyen,
+   papers:test.papers.map(p=>({code:p.code,name:p.name,parts:p.parts.map(x=>({code:x.code,name:x.name,title:x.title||'',tay:x.type==='write'}))})),
+   diem:Object.fromEntries(rendered.filter(r=>r.items.length).map(r=>[r.part.code,[r.dung,r.items.length]]))}}
  async function full(test,paperCode){
   const paper=test.papers.find(p=>p.code===paperCode);if(!paper)return testHome(test);
   root.append(crumb(link('🏠 '+index.level,'#/'),link(test.title,'#/t/'+test.id),'Thi thử '+paper.name));
@@ -549,10 +559,10 @@ EX.app=async(opt)=>{
    const grade=()=>{if(done)return;done=true;clearInterval(iv);sub.remove();
     let tot=0,n=0;const rows=[],phan=[];
     rendered.forEach(r=>{let s=0;r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
-     r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;if(r.items.length)phan.push([r.part.name,s,r.items.length,r.part.code]);
+     r.manual&&r.manual.show();r.showT&&r.showT();r.dung=s;tot+=s;n+=r.items.length;if(r.items.length)phan.push([r.part.name,s,r.items.length,r.part.code]);
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Checked by teacher')))});
     const sh=EX.shields(tot,n);
-    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n,parts:phan}}))}catch(e){}
+    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n,parts:phan,full:fullInfo(test,paper,rendered)}}))}catch(e){}
     box.append(h('h2',{},'🎉 Your score: '+tot+'/'+n),h('p',{class:'shield'},'🛡️'.repeat(sh)+'▫️'.repeat(5-sh),' ',h('small',{},'(about '+sh+'/5 shields)')),
      h('table',{class:'res'},h('tr',{},h('th',{},'Part'),h('th',{},'Score')),...rows),
      h('p',{},'Read the answers and explanations above. Practise again: ',link(test.title,'#/t/'+test.id),'.'));
