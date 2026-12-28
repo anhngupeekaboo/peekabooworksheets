@@ -234,7 +234,7 @@
     function pickDate(v) { date.value = v; paint(); box1.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     var h1 = el('h2', { class: 'pd-h' }), box1 = el('div');
     var h3 = el('h2', { class: 'pd-h', style: 'font-size:22px;margin-top:20px' }), box3 = el('div');
-    PKPnx(EP, u, p); home.append(F.el, tiles, tiles2, PKMT.hop(), el('div', { class: 'pd-hrow' }, [h1]), box1, h3, box3);
+    PKPnx(EP, u, p); home.append(F.el, tiles, tiles2, PKXL.hop(), PKMT.hop(), el('div', { class: 'pd-hrow' }, [h1]), box1, h3, box3);
 
     function bar(c) {
       if (PKBoTro.la(c.lop)) return el('div', { class: 'pd-bar' }, [el('small', {}, ['Bổ trợ · buổi ' + (c.buoi || 0)])]);
