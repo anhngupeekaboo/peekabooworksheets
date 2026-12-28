@@ -17,3 +17,9 @@
 .ch.words>button{counter-increment:opt;text-align:left;justify-content:flex-start;font-weight:600}
 .ch.words>button::before{content:counter(opt,upper-alpha);font-weight:900;margin-right:10px}
 @media print{mark.ev{background:none!important;color:inherit}}
+/* Listening Part 3: the list of statements A–H */
+.story .ah p{margin:6px 0;padding-left:28px;position:relative}
+.story .ah b{position:absolute;left:0;color:#32469d}
+.tscript .tq{margin-top:14px}
+/* Listening Part 2: every gap has the same width, so it gives no hint about the answer */
+.row:not(:has(.kw))>input{width:220px!important;max-width:100%}
