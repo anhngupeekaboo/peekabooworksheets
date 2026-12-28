@@ -9,7 +9,7 @@ BOOKP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 CSS = '.lp td.gv{font-size:12.5pt}.lp td.gv b{color:#33479C}@media(min-width:900px){.lp td:nth-child(2):not([colspan]){min-width:230px}}.lp .wbk{color:#b85c00;font-weight:700}.lp td.tm{background:#FFFBEA;font-size:13pt;color:#33479C;font-weight:700}.lp ul.ls{margin:2px 0 8px;list-style:disc}.lp td.fx{font-size:13pt}.lp td.fn{font-weight:700;color:#33479C}'
 # Cấp dạy cuốn chiếu (FCE): mỗi buổi có thêm 'rv' (Ôn cuốn chiếu) và 'uoe' (Use of English trọng tâm), hiện ở cột thứ tư; 'note' là một hàng ghi chú trước buổi đó.
 # Bảng công thức của cấp (FCE FORMULAS) nằm ở formulas.json cạnh plans.json: {slug: [{n, t, p, e, day, new}]}
-OWN = (('rv', '🔁 Ôn cuốn chiếu'), ('uoe', '🎯 Use of English trọng tâm'))
+OWN = (('rv', '🔁 Spiral review'), ('uoe', '🎯 Use of English'))
 _f = os.path.join(SRC, 'formulas.json'); FORMULAS = json.load(open(_f, encoding='utf-8')) if os.path.exists(_f) else {}
 def spiral(slug): return any(x.get('uoe') for x in PLANS.get(slug, []))
 
