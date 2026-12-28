@@ -65,7 +65,7 @@
       ['Bài tập, đề, tài liệu', [
         ['laptop', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào Zalo của lớp.']],
         ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn cấp độ.', 'Speaking: bấm **Chấm Speaking**. Listening, Writing: bấm **Giao bài**, gửi link cho bé.', 'Xem điểm, lỗi sai, xếp lớp: bấm **Kết quả đã nộp**.']],
-        ['write', 'Lớp sắp kết khoá', ['Xem ô **⬆️ Lớp sắp kết khoá**.', 'Giáo viên chưa gửi: bấm **Nhắc**.', 'Đã gửi: bấm **Xem kết quả** hoặc **Xem điểm** rồi xếp lớp.']],
+        ['write', 'Lớp sắp kết khoá', ['Xem ô **⬆️ Lớp sắp kết khoá**.', 'Giáo viên chưa gửi: bấm **Nhắc**.', 'Đã gửi: bấm **Xếp lớp**, chọn bé, chọn lớp mới rồi bấm **Thêm**.']],
         ['tick', 'Nhận điểm Mock test', ['Xem ô **📝 Kết quả Mock test mới**.', 'Bấm **✓ Đã nhận kết quả**.']],
         ['read', 'Lấy sách, tài liệu', ['Mở **📚 Tài liệu giảng dạy**.', 'Bấm bìa sách, bấm tên file cần mở.', 'Sách Kids: bấm bìa là mở luôn.']]
       ]],

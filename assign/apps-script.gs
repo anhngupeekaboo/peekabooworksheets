@@ -410,7 +410,7 @@ var NK_VIEC = { login: 'Đăng nhập', photo: 'Đổi ảnh', pw_change: 'Đổ
   lich_save: 'Sửa lịch dạy', lich_undo: 'Hoàn tác lịch dạy', lich_gv: 'Thêm giáo viên', vp_save: 'Sửa lịch văn phòng', vp_undo: 'Hoàn tác lịch văn phòng', vc_luu: 'Chọn ca làm', vc_chot: 'Chốt lịch tuần',
   lop_end: 'Kết khoá lớp', lop_up: 'Mở khoá mới', phieu_luu: 'Lưu phiếu kết khoá', assign: 'Giao bài', dd_save: 'Điểm danh', ot_luu: 'Lưu nhóm ôn thi', ot_xoa: 'Xoá nhóm ôn thi', ec_luu: 'Lưu buổi English Club', ec_xoa: 'Xoá buổi English Club',
   pd_ghi: 'Ghi nội dung phụ đạo', pd_xep: 'Xếp lịch phụ đạo', pd_ten: 'Xác nhận tên phụ đạo', pd_hoc: 'Điểm danh phụ đạo', pnx_save: 'Viết phiếu nhận xét', pnx_done: 'Báo xong phiếu nhận xét', pnx_confirm: 'Xác nhận phiếu nhận xét', pnx_in: 'Đánh dấu đã in phiếu', pnx_nhac: 'Nhắc giáo viên nộp phiếu', pnx_xin: 'Gửi lý do nộp trễ', pnx_duyet: 'Trả lời xin gia hạn',
-  bv_luu: 'Chữa bài viết', pt_cham: 'Chấm Placement Test', xl_luu: 'Chọn kết quả cuối khoá', xl_nhac: 'Nhắc chọn kết quả cuối khoá', mt_luu: 'Nhập điểm Mock Test', mt_nhan: 'Nhận điểm Mock Test', vid_save: 'Ghi video trả bài', vid_del: 'Xoá video trả bài', vd_luu: 'Lưu vinh danh', vd_xoa: 'Xoá vinh danh', vd_chup: 'Chụp ảnh vinh danh',
+  bv_luu: 'Chữa bài viết', pt_cham: 'Chấm Placement Test', xl_luu: 'Chọn kết quả cuối khoá', xl_nhac: 'Nhắc chọn kết quả cuối khoá', xl_xep: 'Xếp lớp cuối khoá', xl_ket: 'Kết khoá lớp đã xếp xong', mt_luu: 'Nhập điểm Mock Test', mt_nhan: 'Nhận điểm Mock Test', vid_save: 'Ghi video trả bài', vid_del: 'Xoá video trả bài', vd_luu: 'Lưu vinh danh', vd_xoa: 'Xoá vinh danh', vd_chup: 'Chụp ảnh vinh danh',
   gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', qua_phat: 'Phát quà', qua_kho: 'Sửa kho quà', qua_cho: 'Cho bé lượt quay quà', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
 /* web lưu liên tục trong lúc gõ: cùng người, cùng việc, cùng chi tiết thì 30 phút ghi một dòng */
 var NK_GOP = ['login', 'pnx_save', 'phieu_luu', 'pd_ghi', 'bv_luu', 'mt_luu', 'xl_luu', 'dd_save', 'pt_cham', 'nt_luu'];
@@ -2200,6 +2200,9 @@ function traLoi_(e) {
   if (d.type === 'xl') return json_(xl_(d));
   if (d.type === 'xl_luu') return json_(xlLuu_(d));
   if (d.type === 'xl_nhac') return json_(xlNhac_(d));
+  if (d.type === 'xl_lop') return json_(xlLopMo_(d));
+  if (d.type === 'xl_xep') return json_(xlXep_(d));
+  if (d.type === 'xl_ket') return json_(xlKet_(d));
   if (d.type === 'vd') return json_(vh_(d));
   if (d.type === 'vd_luu') return json_(vhLuu_(d));
   if (d.type === 'vd_xoa') return json_(vhXoa_(d));
@@ -3974,8 +3977,8 @@ function hsDoiTen_(ss, all, ds, ct, cu, moi) {
    lop_end: đổi cột J (TINH TRẠNG) của DS CHUONG TRINH thành DONE hoặc NOT.
    lop_up:  tạo lớp mới trong DS CHUONG TRINH (nếu chưa có), thêm 1 dòng DS HS cho từng bé được chọn, rồi mới đổi lớp cũ thành DONE.
             Kiểm tra hết trước khi ghi; bé đã có trong lớp mới thì bỏ qua, nên bấm lại sau khi mất mạng không bị trùng. */
-function lopWrite_(d, fn) {
-  var err = hsAdmin_(d); if (err) return { ok: false, error: err };
+function lopWrite_(d, fn, vp) {
+  var err = vp ? thuStaff_(d) : hsAdmin_(d); if (err) return { ok: false, error: err };   /* vp: gọi từ bảng xếp lớp (xl_xep, xl_ket), Văn phòng cũng làm được */
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS CHUONG TRINH'), id = String(d.id || '').trim();
@@ -3989,15 +3992,15 @@ function lopWrite_(d, fn) {
     w.ok = true; return w;
   } finally { lock.releaseLock(); }
 }
-function lopEnd_(d) {
+function lopEnd_(d, vp) {
   var tt = d.done ? 'DONE' : 'NOT';
   return lopWrite_(d, function (ss, sh, row, rows) {
     var cu = rows[row - 2][9].trim().toUpperCase(); if (cu === tt) return { error: d.done ? 'Lớp này đã kết khoá rồi.' : 'Lớp này đang mở rồi.' };
     sh.getRange(row, 10).setValue(tt);
     return { viec: d.done ? 'Kết khoá' : 'Mở lại lớp', from: cu, to: tt };
-  });
+  }, vp);
 }
-function lopUp_(d) {
+function lopUp_(d, vp) {
   return lopWrite_(d, function (ss, sh, row, rows, id) {
     var ct = String(d.ct || '').trim(), gv = String(d.cogiao || '').trim(), so = String(d.so || '').trim().toUpperCase(), to = ct + '-' + gv + '-' + so, dk = day_(d.ngay), d1 = d.d1 ? day_(d.d1) : '', d2 = d.d2 ? day_(d.d2) : '';
     var st = rowsOf_(ss, 'SETTING', 7, 2), has = function (c, v) { return v && st.some(function (r) { return r[c].trim() === v; }); };
@@ -4035,7 +4038,7 @@ function lopUp_(d) {
     var end = lastFilled_(all, [2, 7]); add.forEach(function (r) { end = hsAppend_(hs, r, end, to, dk); });
     if (d.done) sh.getRange(row, 10).setValue('DONE');
     return { viec: 'Lên cấp độ mới (cả lớp)', from: id, to: to + ' · ' + add.length + ' bé' + (d.done ? ' · lớp cũ DONE' : ''), moi: to, n: add.length, skip: skip, tao: !co.length };
-  });
+  }, vp);
 }
 /* ===== 🧩 Lớp bổ trợ (Lịch dạy → ＋ Lớp bổ trợ) =====
    Là một lớp như các lớp khác: 1 dòng DS CHUONG TRINH (chương trình "BỔ TRỢ STARTERS", tên lớp B1) và mỗi bé 1 dòng DS HS, bé vẫn giữ lớp chính.
@@ -4341,11 +4344,11 @@ function xlDong_() {
 }
 function xlBe_(h) { return vnKey_(h.t) + '|' + vnKey_(h.k); }
 function xlDs_(gv, all) {
-  var D = xlDong_();
+  var D = xlDong_(), nay = ymd_(new Date());
   return xlLop_().filter(function (c) { return all || c.gv === gv; }).map(function (c) {
     var r = (D[fbKey_(c.lop)] || {}).r, kq = {}; if (r) try { JSON.parse(r[3] || '[]').forEach(function (h) { kq[xlBe_(h)] = h; }); } catch (e) {}
-    c.hs.forEach(function (h) { var x = kq[xlBe_(h)]; h.o = x ? x.o : null; h.nt = x ? x.nt : ''; });
-    c.gui = r ? r[2] : ''; c.nhac = r ? r[5] : ''; c.ai = r ? r[6] : ''; return c;
+    c.hs.forEach(function (h) { var x = kq[xlBe_(h)]; h.o = x ? x.o : null; h.nt = x ? x.nt : ''; h.x = x && x.x || ''; });
+    c.gui = r ? r[2] : ''; c.nhac = r ? r[5] : ''; c.ai = r ? r[6] : ''; c.het = c.buoi >= c.tong && c.last <= nay ? 1 : 0; return c;
   });
 }
 function xl_(d) {
@@ -4369,7 +4372,7 @@ function xlLuu_(d) {
   if (d.gui && thieu) return { ok: false, error: 'Chưa chọn kết quả cho bé ' + thieu + '.' };
   if (d.gui && nt) return { ok: false, error: 'Bé ' + nt + ' cần ghi chú lý do.' };
   return gyKhoa_(function () {
-    var e = xlGhi_(c, function (r) { if (!d.gui && r[2]) return { ok: true }; r[1] = gv; r[3] = JSON.stringify(hs); r[4] = pdLuc_(); if (d.gui) r[2] = r[4]; });
+    var e = xlGhi_(c, function (r) { if (!d.gui && r[2]) return { ok: true }; var cu = {}; try { JSON.parse(r[3] || '[]').forEach(function (h) { cu[xlBe_(h)] = h.x; }); } catch (e2) {} hs.forEach(function (h) { if (cu[xlBe_(h)]) h.x = cu[xlBe_(h)]; }); r[1] = gv; r[3] = JSON.stringify(hs); r[4] = pdLuc_(); if (d.gui) r[2] = r[4]; });
     if (e && !e.ok) return e; SpreadsheetApp.flush(); return { ok: true, xl: xlDs_(gv, false) };
   });
 }
@@ -4380,6 +4383,101 @@ function xlNhac_(d) {
     var e = xlGhi_(c, function (r) { if (r[2]) return { ok: false, error: 'Giáo viên đã gửi kết quả lớp này rồi. Tải lại trang nhé.' }; r[5] = pdLuc_(); r[6] = ai_(d); });
     if (e) return e; SpreadsheetApp.flush(); return { ok: true, xl: xlDs_('', true) };
   });
+}
+/* ----- Xếp lớp: Văn phòng, Tổng xếp các bé của lớp sắp kết khoá vào lớp mới (office/xacnhan.js) -----
+   xl_lop:  chương trình, giáo viên (SETTING) và các lớp đang mở (DS CHUONG TRINH) để chọn.
+   xl_xep:  thêm các bé được chọn vào lớp mới như lop_up (chưa có lớp thì tạo luôn trong DS CHUONG TRINH), ghi vào dòng của lớp cũ bé nào đã xếp vào đâu (x).
+            Tạo lớp mới thì các ô "CHỜ XẾP LỚP · lớp cũ" trên Lịch dạy đổi thành lớp mới, giữ ca và phòng; ô chờ chưa có thì tuần sau máy tự thêm lịch sẽ đổi (XL_NOI).
+            d.nghi: bé không học tiếp, chỉ ghi lại, không đụng DS HS.
+   xl_ket:  lớp đã học hết buổi và bé nào cũng đã xếp: đổi lớp cũ thành DONE, bỏ các ô chờ còn lại trên Lịch dạy. */
+var XL_NGHI = 'Không học tiếp';
+function xlLopMo_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var ss = SpreadsheetApp.openById(DSHS_ID), ro = roster_(), ct = [], gv = [];
+  rowsOf_(ss, 'SETTING', 7, 2).forEach(function (r) { if (r[0].trim()) ct.push({ id: r[0].trim(), buoi: +r[2] || 0, hp: money_(r[3]), tl: money_(r[4]) }); if (r[6].trim() && !/\bTA$/i.test(r[6].trim())) gv.push(r[6].trim()); });
+  var lop = rowsOf_(ss, 'DS CHUONG TRINH', 10, 2).filter(function (r) { return r[0].trim() && r[9].trim().toUpperCase() === 'NOT' && !btLa_(r[0]); }).map(function (r) { return { id: r[0].trim(), lich: dsLop_(r[0]), ct: r[1].trim(), gv: r[8].trim(), hs: (ro[dsKey_(r[0])] || []).length }; });
+  return { ok: true, ct: ct, gv: gv, lop: lop };
+}
+/* mã lớp đang mở trong DS CHUONG TRINH của 1 lớp trên lịch dạy; không có đúng 1 lớp thì '' */
+function xlMa_(ss, lop) {
+  var k = fbKey_(lop), k2 = /^GRF/.test(k) ? k.replace(/^GRF/, '') : 'GRF' + k, ids = rowsOf_(ss, 'DS CHUONG TRINH', 10, 2).filter(function (r) { return r[0].trim() && r[9].trim().toUpperCase() === 'NOT'; }).map(function (r) { return r[0].trim(); });
+  var a = ids.filter(function (i) { return dsKey_(i) === k; }); if (!a.length) a = ids.filter(function (i) { return dsKey_(i) === k2; });
+  return a.length === 1 ? a[0] : '';
+}
+function xlTim_(d) { var k = fbKey_(clean_(d.lop, 60)); return xlLop_().filter(function (x) { return fbKey_(x.lop) === k; })[0]; }
+/* ghi bé nào đã xếp vào đâu ở dòng của lớp cũ */
+function xlDaXep_(c, be, ten) {
+  return gyKhoa_(function () {
+    var e = xlGhi_(c, function (r) {
+      var L = []; try { L = JSON.parse(r[3] || '[]'); } catch (e2) {}
+      be.forEach(function (h) { var x = L.filter(function (y) { return xlBe_(y) === xlBe_(h); })[0]; if (!x) { x = { t: h.t, k: h.k, o: null, nt: '' }; L.push(x); } x.x = ten; });
+      r[3] = JSON.stringify(L); r[4] = pdLuc_();
+    });
+    SpreadsheetApp.flush(); return e;
+  });
+}
+function xlNoi_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('XL_NOI') || '{}'); } catch (e) { return {}; } }
+function xlNoiDat_(cu, z) {
+  var M = xlNoi_(), han = lcAdd(ymd_(new Date()), -120); Object.keys(M).forEach(function (k) { if (!(M[k].at >= han)) delete M[k]; });
+  z.cu = cu; z.at = ymd_(new Date()); M[fbKey_(cu)] = z; PropertiesService.getScriptProperties().setProperty('XL_NOI', JSON.stringify(M));
+}
+/* đổi các ô "CHỜ XẾP LỚP · lớp cũ" thành lớp mới đã xếp (hoặc bỏ ô khi lớp cũ không mở lớp nối tiếp); trả về số ô đã đổi. Người gọi giữ khoá. */
+function xlNoiGhi_(ai) {
+  var M = xlNoi_(), ks = Object.keys(M); if (!ks.length) return 0;
+  var book = SpreadsheetApp.openById(SCHED_ID), mon = lichMon_(ymd_(new Date())), tu = lcAdd(mon, -42), den = lcAdd(mon, 90), tabs = lichTabs_(book, tu, den), cells = lichCells_(tabs, tu, den), ch = [];
+  ks.forEach(function (k) {
+    var z = M[k], W = cells.filter(function (c) { var p = lcParse(c.t); return p.k === 'cho' && fbKey_(p.cu) === k && c.d >= z.tu; }).sort(lcCmp_); if (!W.length) return;
+    if (!z.ten) { W.forEach(function (c) { ch.push({ d: c.d, r: c.r, cu: c.t, moi: '', p: c.p, p2: c.p }); }); return; }
+    var cung = cells.filter(function (c) { var p = lcParse(c.t); return p.k === 'lop' && p.ten === z.ten && c.d < W[0].d; }).sort(lcCmp_), truoc = cung.filter(function (c) { return !lcIsOff(c.t); }).pop();
+    var had = cung.filter(function (c) { var p = lcParse(c.t); return p.test && !p.off; }).map(function (c) { return lcParse(c.t).n; });
+    var t = truoc ? lcBump(truoc.t, had) : lcBuild({ hs: z.hs, ten: z.ten, n: 1, cd: lcTopic(z.ten, 1), gv: z.gv, test: lcTests(z.ten, '', []).indexOf(1) >= 0 }), first = true, ngay = '', het = false;
+    W.forEach(function (x) {
+      if (het) return; var y = lcParse(x.t); if (!first && x.d !== ngay) t = lcBump(t, had);
+      var q = lcParse(t); if (q.k !== 'lop') { het = true; return; } if (q.test && had.indexOf(q.n) < 0) had.push(q.n);
+      first = !!y.off; if (!y.off) ngay = x.d;
+      ch.push({ d: x.d, r: x.r, cu: x.t, moi: y.off ? lcOff(t, y.why) : t, p: x.p, p2: x.p });
+    });
+  });
+  if (!ch.length) return 0;
+  lichLogSheet_(true); var e = lichWrite_(tabs, ch); if (e) throw new Error(e);
+  lichLogAdd_(ai, 'Xếp lớp: ghi lớp mới vào các ô chờ xếp lớp', { ch: ch }); return ch.length;
+}
+function xlXep_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err }; var c = xlTim_(d);
+  if (!c) return { ok: false, error: 'Lớp này không còn trong danh sách sắp kết khoá. Tải lại trang nhé.' };
+  var chon = {}; (Array.isArray(d.hs) ? d.hs : []).slice(0, 60).forEach(function (h) { chon[xlBe_({ t: clean_(h.t, 60), k: clean_(h.k, 30) })] = 1; });
+  var be = c.hs.filter(function (h) { return chon[xlBe_(h)]; }); if (!be.length) return { ok: false, error: 'Chưa chọn bé nào.' };
+  if (d.nghi) { var e0 = xlDaXep_(c, be, XL_NGHI); return e0 || { ok: true, xl: xlDs_('', true), n: be.length }; }
+  var ss = SpreadsheetApp.openById(DSHS_ID), id = xlMa_(ss, c.lop);
+  if (!id) return { ok: false, error: 'Chưa tìm được đúng một lớp ' + c.lop + ' đang mở trong DS CHUONG TRINH. Lớp này xếp ở mục Danh sách lớp nhé.' };
+  var sh = ss.getSheetByName('DS HS'), all = sh.getRange(2, 1, sh.getLastRow() - 1, 20).getDisplayValues(), list = [], thieu = '';
+  be.forEach(function (h) {
+    var hit = []; all.forEach(function (r, i) {
+      if (r[7].trim() !== id || isOff_(r[19])) return; var m = r[2].match(/^(.*?)\s*\(([^)]*)\)\s*$/), full = titleVi_((m ? m[1] : r[2]).trim()), nick = m ? m[2].trim() : '';
+      if (vnKey_(full) === vnKey_(h.t) && vnKey_(nick) === vnKey_(h.k)) hit.push({ ten: r[2].trim(), row: i + 2 });
+    });
+    if (hit.length === 1) list.push(hit[0]); else thieu = thieu || h.k || h.t;
+  });
+  if (thieu) return { ok: false, error: 'Chưa tìm được đúng dòng của bé ' + thieu + ' trong DS HS. Tải lại trang rồi thử lại nhé.' };
+  d.id = id; d.hs = list; d.done = 0; if (!d.ngay) d.ngay = ymd_(new Date());   /* dùng lại chính d: tài khoản riêng được nhận theo đúng đối tượng của lần gọi này */
+  var w = lopUp_(d, true); if (!w.ok) return w;
+  var moi = dsLop_(w.moi), e1 = xlDaXep_(c, be, moi), o = { ok: true, moi: moi, n: w.n, skip: w.skip, tao: w.tao, lich: 0 }; if (e1) return e1;
+  if (w.tao) try {
+    gyKhoa_(function () { xlNoiDat_(c.lop, { ten: moi, gv: lcUp_(String(d.cogiao).replace(/\./g, '')), hs: w.n, tu: ymd_(new Date()) }); o.lich = xlNoiGhi_(ai_(d)); });
+  } catch (e) { o.loiLich = String(e && e.message || e).slice(0, 200); }
+  o.xl = xlDs_('', true); return o;
+}
+function xlKet_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err }; var c = xlTim_(d);
+  if (!c) return { ok: false, error: 'Lớp này không còn trong danh sách sắp kết khoá. Tải lại trang nhé.' };
+  c = xlDs_('', true).filter(function (x) { return x.lop === c.lop; })[0];
+  if (!c.het) return { ok: false, error: 'Lớp ' + c.lop + ' chưa học hết buổi cuối, chưa kết khoá được.' };
+  var con = c.hs.filter(function (h) { return !h.x; })[0]; if (con) return { ok: false, error: 'Bé ' + (con.k || con.t) + ' chưa được xếp lớp.' };
+  var id = xlMa_(SpreadsheetApp.openById(DSHS_ID), c.lop); if (!id) return { ok: false, error: 'Chưa tìm được đúng một lớp ' + c.lop + ' đang mở trong DS CHUONG TRINH.' };
+  d.id = id; d.done = 1; var w = lopEnd_(d, true); if (!w.ok) return w;
+  var o = { ok: true, lich: 0 };
+  try { gyKhoa_(function () { var M = xlNoi_(); if (!M[fbKey_(c.lop)]) xlNoiDat_(c.lop, { ten: '', tu: ymd_(new Date()) }); o.lich = xlNoiGhi_(ai_(d)); }); } catch (e) { o.loiLich = String(e && e.message || e).slice(0, 200); }
+  o.xl = xlDs_('', true); return o;
 }
 /* ===== 🏆 Vinh danh học sinh =====
    Văn phòng, Tổng ghi ở thẻ của bé (office/vinhdanh.js) → giáo viên của lớp thấy trong chuông → ngày bé có lớp, ô lớp nhắc chụp ảnh tới khi có người bấm Đã chụp.
@@ -5458,6 +5556,7 @@ function lichAuto_() {
       lichLogSheet_(true); if (ch.length && lichWrite_(tabs, ch)) return;
       lichLogAdd_('Tự động', 'Tự thêm lịch ' + tu.slice(8) + '/' + tu.slice(5, 7) + ' – ' + den.slice(8) + '/' + den.slice(5, 7), { ch: ch });
     }
+    try { xlNoiGhi_('Tự động'); } catch (e) {}   /* lớp đã xếp ở bảng xếp lớp: ô chờ vừa thêm đổi thành lớp mới */
     pr.setProperty('LICH_TUAN', mon);
   } finally { lock.releaseLock(); }
 }
