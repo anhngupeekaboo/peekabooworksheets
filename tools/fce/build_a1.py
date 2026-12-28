@@ -1,9 +1,10 @@
-"""Dựng trang Day của FCE A1 (các buổi có bộ từ mới): mỗi Day một trang danh sách bài + bài 1 Flashcards.
-Nội dung thẻ ở tools/fce/data_a1.py; khung thẻ ở theme/flash-fce.js. Chạy: python3 tools/fce/build_a1.py
+"""Dựng trang Day của FCE A (các buổi có bộ từ mới: Day 1–11 và Day 16–24): mỗi Day một trang danh sách bài + bài 1 Flashcards.
+Nội dung thẻ ở tools/fce/data_a1.py (A1) và data_a2.py (A2); khung thẻ ở theme/flash-fce.js. Chạy: python3 tools/fce/build_a1.py
 Sau đó dựng lại lesson plan FCE A (kids/_src/lpweb_extra.py) để cột Worksheets có link từng Day."""
 import os, sys, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import data_a1 as D
+import data_a1 as D, data_a2
+D.DAYS.update(data_a2.DAYS)      # cards() của data_a1 đọc chung một bảng DAYS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 E = html.escape
