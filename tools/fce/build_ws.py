@@ -23,7 +23,7 @@ BOO = {1: 'flash', 2: 'match', 3: 'quiz', 4: 'spell', 5: 'write'}
 CSS = ('.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}'
        '.wfp{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:2.1}'
        '.wfp h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e;line-height:1.3}.wfp p{margin:0}'
-       'h2 .tag{white-space:nowrap}.nb{white-space:nowrap}'
+       'h2 .tag{white-space:nowrap;flex:none}.nb{white-space:nowrap}'
        '.note{background:#fff;border:2px dashed #9fbdf0;border-radius:14px;padding:10px 14px;margin:8px 0}.note ol{margin:4px 0 0;padding-left:22px}'
        '.en{font-weight:800;color:#33479e}'
        '.pvbox{display:flex;flex-wrap:wrap;gap:8px;background:#fff5cc;border:2px solid #ffd84d;border-radius:14px;padding:10px 12px;margin:0 0 12px}'
@@ -46,15 +46,15 @@ def pvs(b): return [c['w'] for c in cards(b) if c['p'] == 'phrasal verb']
 def page(b, n, title, sub, body, script):
     crumb = f'{LV} · {dl(b)}'
     prev = '../' if n == 1 else f'../bai-{n-1}/'
-    prevt = '← Danh sách bài' if n == 1 else f'← Bài {n-1}'
+    prevt = '← Exercise list' if n == 1 else f'← Exercise {n-1}'
     nxt = '../' if n == N else f'../bai-{n+1}/'
-    nxtt = 'Danh sách bài →' if n == N else f'Bài {n+1} →'
+    nxtt = 'Exercise list →' if n == N else f'Exercise {n+1} →'
     return f'''<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bài {n} · {e(title)} · {crumb} · PEEKABOO</title>
+<title>Exercise {n} · {e(title)} · {crumb} · PEEKABOO</title>
 <link rel="icon" href="../assets/logo-icon.png">
 {FONT}
 <link rel="stylesheet" href="../assets/peek.css?v=1">
@@ -62,14 +62,14 @@ def page(b, n, title, sub, body, script):
 <link rel="stylesheet" href="../assets/bank.css?v=1">
 <link rel="stylesheet" href="../../theme/ws.css?v=1">
 <style>{CSS}</style>
-<script src="../assets/peek.js?v=1"></script>
-<script src="../assets/day6.js?v=1"></script>
-<script src="../assets/bank.js?v=1"></script>
+<script src="../assets/peek.js?v={EV}"></script>
+<script src="../assets/day6.js?v={EV}"></script>
+<script src="../assets/bank.js?v={EV}"></script>
 </head>
 <body class="ws ws-ex">
-<div class="zbar"><a class="home" href="../">🏠 {crumb}</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bài</button></div>
+<div class="zbar"><a class="home" href="../">🏠 {crumb}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="Reset zoom" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 Print</button></div>
 <div class="page">
-<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{e(LV)} · {e(dl(b).upper())} · BÀI {n}</span><h1>{e(title)}</h1><p>{sub}</p></div><img class="ws-boo" src="../../theme/boo/{BOO[n]}.png" alt=""></div></div></header>
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{e(LV)} · {e(dl(b).upper())} · EXERCISE {n}</span><h1>{e(title)}</h1><p>{sub}</p></div><img class="ws-boo" src="../../theme/boo/{BOO[n]}.png" alt=""></div></div></header>
 <main class="wrap">
 {body}
 <nav class="nav"><a href="{prev}">{prevt}</a><a href="{nxt}">{nxtt}</a></nav>
@@ -86,37 +86,127 @@ document.getElementById('prt').addEventListener('click',()=>window.print());
 '''
 
 
+# ---------------------------------------------------------------- khung chấm bài bằng tiếng Anh
+# Khung chấm bài (peek.js, day6.js, bank.js) dùng chung với các cấp khác, chữ trên nút và thông báo là tiếng Việt.
+# Trang FCE viết hướng dẫn bằng tiếng Anh, nên bản chép vào assets/ của từng cụm được đổi chữ theo bảng dưới đây.
+# Mỗi dòng phải khớp đúng số lần ghi kèm (mặc định 1) và sau khi đổi không còn chữ tiếng Việt; khung gốc đổi thì bước dựng dừng lại để sửa bảng.
+VI = re.compile('[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]', re.I)
+EV = 2     # số ?v= của khung chấm bài trong trang FCE; tăng khi bảng dưới đổi
+ENGINE_EN = {
+    'peek.js': [
+        ("check:'✔ Nộp bài'", "check:'✔ Submit'"),
+        ("recheck:'✔ Nộp lại câu sai'", "recheck:'✔ Submit again'"),
+        ("retryBtn:'↻ Retry – làm lại câu sai'", "retryBtn:'↻ Retry – wrong answers only'"),
+        ("finalBtn:'👀 Final Review – xem đáp án'", "finalBtn:'👀 Final Review – answers'"),
+        ("reset:'⟲ Làm lại từ đầu'", "reset:'⟲ Start again'"),
+        ("allowBlank:false,unit:'câu'}", "allowBlank:false,unit:'questions'}"),
+        ("'📝 Lần 1 · '+L.first+' – làm tất cả các '+L.unit", "'📝 '+L.first+' – answer everything'"),
+        ("PK.toast('Bạn còn '+blank+' '+L.unit+' chưa làm nhé!')", "PK.toast('Not answered yet: '+blank+'. Please finish before you submit.')"),
+        ("'🎉 Tuyệt vời! Đúng hết '+N+'/'+N+'. Bấm Final Review để xem lại đáp án và giải thích.'",
+         "'🎉 Excellent! All correct: '+N+'/'+N+'. Tap Final Review to see the answers and explanations.'"),
+        ("'Bạn đúng '+sc+'/'+N+'. Có '+w+' '+L.unit+' sai (đánh dấu ✗). Đáp án chưa được hiện – hãy bấm Retry để làm lại chỉ những '+L.unit+' sai.'",
+         "'You got '+sc+'/'+N+'. Wrong answers: '+w+' (marked ✗). The answers are not shown yet. Tap Retry to try the wrong ones again.'"),
+        ("'Sau Retry: đúng '+sc+'/'+N+'. Bấm Final Review để xem đáp án đúng và giải thích.'",
+         "'After Retry: '+sc+'/'+N+' correct. Tap Final Review to see the correct answers and explanations.'"),
+        ("'🔁 Lần 2 · '+L.retry+' – chỉ làm lại '+wrong.length+' '+L.unit+' sai'", "'🔁 '+L.retry+' – wrong answers only ('+wrong.length+')'"),
+        ("'👀 Lần 3 · '+L.final+' – đáp án & giải thích'", "'👀 '+L.final+' – answers and explanations'"),
+        ("'Đáp án đúng đã hiện màu xanh. Đọc phần giải thích để hiểu vì sao nhé!'", "'The correct answers are shown in green. Read the explanations to understand why.'"),
+        ("ok?'✓ Đúng':'✗ Sai'", "ok?'✓ Correct':'✗ Wrong'", 2),
+        ("'<span class=\"k\">Đáp án: '", "'<span class=\"k\">Answer: '", 2),
+        ("hint.textContent='gợi ý: '+w[0]", "hint.textContent='hint: '+w[0]"),
+        ("'aria-label':'chỗ trống'", "'aria-label':'gap'"),
+        ("PK.toast('Trình duyệt không hỗ trợ đọc từ')", "PK.toast('This browser cannot read words aloud')"),
+        ("'aria-label':'Nghe đoạn '+(si+1)", "'aria-label':'Play part '+(si+1)"),
+        ("PK.toast('Không phát được audio')", "PK.toast('The audio cannot be played')"),
+        ("inp.setAttribute('aria-label','Chỗ trống '+gno)", "inp.setAttribute('aria-label','Gap '+gno)"),
+        ("h('span',{class:'sn'},'Đoạn '+(si+1))", "h('span',{class:'sn'},'Part '+(si+1))"),
+        ("{unit:'chỗ trống',allowBlank:true,first:'Lần 1 (không gợi ý)',retry:'Lần 2 (gợi ý chữ cái đầu)',final:'Lần 3 (đáp án)',",
+         "{unit:'gaps',allowBlank:true,first:'Round 1 (no hints)',retry:'Round 2 (first-letter hints)',final:'Round 3 (answers)',"),
+        ("check:'✔ Kiểm tra Lần 1',recheck:'✔ Kiểm tra Lần 2',retryBtn:'🔤 Lần 2 – làm lại với gợi ý chữ cái đầu',finalBtn:'👀 Lần 3 – hiện đáp án đúng',",
+         "check:'✔ Check Round 1',recheck:'✔ Check Round 2',retryBtn:'🔤 Round 2 – try again with first-letter hints',finalBtn:'👀 Round 3 – show the correct answers',"),
+        ("opt.submit||'✔ Submit – nộp bài'", "opt.submit||'✔ Submit'"),
+        ("hidden:true},'⟲ Làm lại')", "hidden:true},'⟲ Try again')"),
+        ("'📝 Làm tất cả '+N+' câu rồi bấm Submit'", "'📝 Answer all '+N+' questions, then tap Submit'"),
+        ("PK.toast('Bạn còn '+blank+' câu chưa chọn đáp án nhé!')", "PK.toast('Not answered yet: '+blank+'. Please choose an answer for every question.')"),
+        ("'🎯 Kết quả: <b", "'🎯 Score: <b"),
+        ("'🎉 Tuyệt vời! Đúng hết. Đọc lại giải thích để ghi nhớ nhé.'", "'🎉 Excellent! All correct. Read the explanations again to remember them.'"),
+        ("'Đáp án đúng hiện màu xanh, đáp án bạn chọn sai hiện màu hồng. Đọc phần giải thích bên dưới mỗi câu nhé!'",
+         "'The correct answers are green and your wrong answers are pink. Read the explanation under each question.'"),
+    ],
+    'day6.js': [
+        ("'aria-label':'Nghe '+v[0]", "'aria-label':'Listen to '+v[0]"),
+        ("'aria-label':'Nghe định nghĩa'", "'aria-label':'Listen to the definition'"),
+        ("'aria-label':'Nghe câu ví dụ'", "'aria-label':'Listen to the example sentence'"),
+        ("btn.textContent='⏸ Dừng'", "btn.textContent='⏸ Stop'"),
+        ("'👆 Bấm để lật thẻ'", "'👆 Tap to flip the card'"),
+        ("'👆 Bấm để lật lại'", "'👆 Tap to flip back'"),
+        ("'aria-label':'Thẻ '+(j+1)", "'aria-label':'Card '+(j+1)"),
+        ("PK.toast('🔀 Đã trộn thẻ!')", "PK.toast('🔀 Cards shuffled!')"),
+    ],
+    'bank.js': [
+        ("'👆 Bấm các từ bên dưới theo đúng thứ tự'", "'👆 Tap the words below in the correct order'"),
+    ],
+}
+
+
+def engine_en(name):
+    s = open(os.path.join(PC.SRC_ASSETS, name), encoding='utf-8').read()
+    for vi, en, *n in ENGINE_EN[name]:
+        if s.count(vi) != (n[0] if n else 1): raise SystemExit(f'{name}: "{vi[:50]}" có {s.count(vi)} lần trong khung gốc, bảng ENGINE_EN cần sửa')
+        s = s.replace(vi, en)
+    left = sorted({m.group(0) for m in re.finditer(r"[^'\"`;{}()<>]*" + VI.pattern + r"[^'\"`;{}()<>]*", s, re.I)})
+    if left: raise SystemExit(f'{name}: còn chữ tiếng Việt chưa có trong bảng ENGINE_EN: {left[:5]}')
+    return s
+
+
+def en(s):
+    """các hàm mượn của PET Compact (gap_html, gaps_block, gap_script) còn 2 chỗ chữ tiếng Việt"""
+    return s.replace('aria-label="chỗ trống"', 'aria-label="gap"').replace(",{unit:'chỗ trống'}", '')
+
+
+def no_vi(name, htm):
+    """Hướng dẫn, tiêu đề, nút bấm phải là tiếng Anh. Chữ tiếng Việt chỉ còn ở nghĩa của từ: thẻ từ, dòng đáp án (.fb), phần giải thích (#exs) và dữ liệu trong <script>."""
+    t = re.sub(r'<script>.*?</script>', '', htm, flags=re.S)
+    t = re.sub(r'<div class="fb" hidden[^>]*>.*?</div>', '', t, flags=re.S)
+    t = re.sub(r'<div class="note" id="exs" hidden>.*?</div>', '', t, flags=re.S)
+    t = re.sub(r'\b(cafés?|fiancée?|clichés?|résumés?)\b', '', t)   # từ tiếng Anh có dấu
+    left = sorted({m.group(0).strip() for m in re.finditer(r'[^<>"]*' + VI.pattern + r'[^<>"]*', t, re.I)})
+    left += sorted({m.group(0).strip() for m in re.finditer(r'[^<>"]*\b(trang|sau|thay cho|theo|trong|khi)\b[^<>"]*', re.sub(r'<(style|head)>.*?</\1>', '', t, flags=re.S))})
+    if left: raise SystemExit(f'{name}: còn chữ tiếng Việt ngoài nghĩa của từ: {left[:6]}')
+    return htm
+
+
 # ---------------------------------------------------------------- Bài 1 Flashcards
 def bai1(b):
     C = cards(b); nw = sum(c['p'] != 'phrasal verb' for c in C); npv = len(C) - nw
     data = json.dumps(C, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     titles = json.dumps({n: D.DAYS[n][0] for n in b['days']}, ensure_ascii=False)
     return f'''<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bài 1 · Flashcards · {LV} · {dl(b)} · PEEKABOO</title>
+<title>Exercise 1 · Flashcards · {LV} · {dl(b)} · PEEKABOO</title>
 <link rel="icon" href="../assets/logo-icon.png">
 {FONT}
 <link rel="stylesheet" href="../../theme/ws.css?v=1">
-<link rel="stylesheet" href="../../theme/flash-fce.css?v=3"><script src="../../theme/flash-fce.js?v=3"></script>
+<link rel="stylesheet" href="../../theme/flash-fce.css?v=4"><script src="../../theme/flash-fce.js?v=4"></script>
 </head>
 <body class="ws ws-ex">
-<div class="fx-zb"><a href="../">🏠 {LV} · {dl(b)}</a><button id="prt" type="button">🖨 In bảng từ</button></div>
-<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{LV} · {dl(b).upper()} · BÀI 1</span><h1>Flashcards</h1><p>{e(b["title"])} · {nw} words · {npv} phrasal verbs</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
+<div class="fx-zb"><a href="../">🏠 {LV} · {dl(b)}</a><button id="prt" type="button">🖨 Print word list</button></div>
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{LV} · {dl(b).upper()} · EXERCISE 1</span><h1>Flashcards</h1><p>{e(b["title"])} · {nw} words · {npv} phrasal verbs</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="fx-wrap">
 <section class="fx-box scr">
-<h2><span class="fx-tag">Phần 1</span> Flashcards 2 mặt</h2>
-<p>{"Chọn <b>Day</b> đang học. " if len(b["days"]) > 1 else ""}Nhìn từ, tự nhớ nghĩa rồi bấm <b>Xem nghĩa</b> để kiểm tra. Lật thẻ để học word formation và phrasal verbs.</p>
+<h2><span class="fx-tag">Section A</span> Two-sided flashcards</h2>
+<p>{"Choose the <b>Day</b> you are studying. " if len(b["days"]) > 1 else ""}Look at the word, try to remember its meaning, then tap <b>Show meaning</b> to check. Flip the card to study word formation and phrasal verbs.</p>
 <div id="fx"></div>
 </section>
 <section class="fx-box">
-<h2><span class="fx-tag">Phần 2</span> Bảng từ {dl(b)}</h2>
+<h2><span class="fx-tag">Section B</span> Word list · {dl(b)}</h2>
 <p>{e(b["title"])} · {e(b["pages"])}</p>
-<div class="fx-tw"><table class="fx-t"><thead><tr><th>#</th><th>Word</th><th>Nghĩa tiếng Việt</th><th>Word formation</th><th>Phrasal verbs · cụm từ</th><th>Câu ví dụ</th></tr></thead><tbody id="fxt"></tbody></table></div>
+<div class="fx-tw"><table class="fx-t"><thead><tr><th>#</th><th>Word</th><th>Vietnamese meaning</th><th>Word formation</th><th>Phrasal verbs · phrases</th><th>Example sentence</th></tr></thead><tbody id="fxt"></tbody></table></div>
 </section>
-<nav class="fx-nv" style="gap:10px;flex-wrap:wrap"><a href="../">← Danh sách bài</a><a href="../bai-2/">Bài 2 →</a></nav>
+<nav class="fx-nv" style="gap:10px;flex-wrap:wrap"><a href="../">← Exercise list</a><a href="../bai-2/">Exercise 2 →</a></nav>
 <p class="ws-foot">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · {FOOT}</p>
 </main>
 <script>
@@ -150,28 +240,28 @@ def bai2(b):
                        f'<div class="def">{e(b["defs"][c["w"]])}</div><div class="fb" hidden style="grid-column:1/-1"><span class="k">{i+1}. {e(c["w"])}</span> – {e(b["defs"][c["w"]])} (<i>{e(c["vi"])}</i>)</div></div>'
                        for i, c in enumerate(order))
         ws = [c['w'] for c in grp]
-        body += (f'<section class="card">\n<h2><span class="tag">Lượt {k+1}</span> Day {n} · {len(grp)} từ</h2>\n'
-                 f'<div class="rub"><p>👉 Chọn từ rồi bấm vào ô trống cạnh định nghĩa đúng.</p></div>\n'
-                 f'<div class="wbank" id="wb{k}"><span class="lbl">🧩 Word Bank – {len(grp)} từ</span></div>\n<div class="mlist">{rows}</div>\n<div id="fm{k}"></div>\n</section>\n')
+        body += (f'<section class="card">\n<h2><span class="tag">Round {k+1}</span> Day {n} · {len(grp)} words</h2>\n'
+                 f'<div class="rub"><p>👉 Tap a word, then tap the box next to its definition.</p></div>\n'
+                 f'<div class="wbank" id="wb{k}"><span class="lbl">🧩 Word Bank – {len(grp)} words</span></div>\n<div class="mlist">{rows}</div>\n<div id="fm{k}"></div>\n</section>\n')
         script += (f"{{const b=PK.wordBank(document.getElementById('wb{k}'),{json.dumps(ws, ensure_ascii=False)});\n"
                    f"const it=[...document.querySelectorAll('.slot[data-k=\"{k}\"]')].map(s=>b.slot(s,[s.dataset.a],s.parentElement.querySelector('.fb')));\n"
-                   f"PK.flow(document.getElementById('fm{k}'),it,{{unit:'từ',onStage:s=>{{if(s==='first')b.unpick()}}}});}}\n")
+                   f"PK.flow(document.getElementById('fm{k}'),it,{{onStage:s=>{{if(s==='first')b.unpick()}}}});}}\n")
     nw = sum(len(g) for _, g in rounds(b))
-    return page(b, 2, 'Matching', f'Nối {nw} từ với định nghĩa tiếng Anh', body, script)
+    return page(b, 2, 'Matching', f'Match {nw} words with their English definitions', body, script)
 
 
 # ---------------------------------------------------------------- Bài 3 Phrasal verbs
 def bai3(b):
     p = b['pv']
     box = ''.join(f'<span>{e(x)}</span>' for x in p['box'])
-    body = ('<section class="card"><h2><span class="tag">Phần A</span> Chọn phrasal verb đúng</h2><div class="rub"><p>✅ Chọn đáp án đúng.</p></div>'
+    body = ('<section class="card"><h2><span class="tag">Section A</span> Choose the correct phrasal verb</h2><div class="rub"><p>✅ Choose the correct answer.</p></div>'
             '<div id="qa"></div><div id="fa"></div></section>'
-            '<section class="card"><h2><span class="tag">Phần B</span> Điền phrasal verb</h2>'
-            '<div class="rub"><p>✍️ Điền phrasal verb trong khung vào chỗ trống. Chia động từ cho đúng.</p></div>'
-            f'<div class="pvbox">{box}</div>' + PC.gaps_block('gb', p['gap']) + '<div id="fb"></div></section>')
+            '<section class="card"><h2><span class="tag">Section B</span> Complete the sentences</h2>'
+            '<div class="rub"><p>✍️ Complete each sentence with a phrasal verb from the box. Use the correct form of the verb.</p></div>'
+            f'<div class="pvbox">{box}</div>' + en(PC.gaps_block('gb', p['gap'])) + '<div id="fb"></div></section>')
     script = (f"{{const it=PK.mcq(document.getElementById('qa'),{PC.mcq_json(p['mcq'])});PK.flow(document.getElementById('fa'),it);}}\n"
-              + PC.gap_script('gb', 'fb'))
-    return page(b, 3, 'Phrasal verbs', f'{len(pvs(b))} phrasal verbs của {dl(b)}', body, script)
+              + en(PC.gap_script('gb', 'fb')))
+    return page(b, 3, 'Phrasal verbs', f'{len(pvs(b))} phrasal verbs from {dl(b)}', body, script)
 
 
 # ---------------------------------------------------------------- Bài 4 Word formation (Part 3)
@@ -186,23 +276,23 @@ def wf_html(text):
         n[0] += 1; ans = m.group(1)
         w = max(5.5, len(ans.split('|')[0]) * 0.6 + 1.6)
         return (f'<span class="wfg"><span class="wfn">{n[0]}</span><input class="gap" data-a="{e(ans)}" type="text" autocomplete="off" autocapitalize="off" '
-                f'spellcheck="false" style="width:{w:.1f}em" aria-label="chỗ trống {n[0]}"><b class="stem">{m.group(2)}</b></span>')
+                f'spellcheck="false" style="width:{w:.1f}em" aria-label="gap {n[0]}"><b class="stem">{m.group(2)}</b></span>')
     return re.sub(r'\[\[([^\]]+)\]\]\{([A-Z]+)\}', rep, text)
 
 
 def bai4(b):
     w = b['wf']
     exs = ''.join(f'<li>{x}</li>' for x in w['ex'])
-    body = (f'<section class="card"><h2><span class="tag">Công thức</span> Word formation</h2><div class="rub">{nb(w["card"])}</div></section>'
-            '<section class="card"><h2><span class="tag">Phần A</span> Chọn dạng từ đúng</h2><div class="rub"><p>✅ Hỏi 4 câu trước chỗ trống rồi chọn đáp án đúng.</p></div>'
+    body = (f'<section class="card"><h2><span class="tag">Formula</span> Word formation</h2><div class="rub">{nb(w["card"])}</div></section>'
+            '<section class="card"><h2><span class="tag">Section A</span> Choose the correct form</h2><div class="rub"><p>✅ Ask the 4 questions about the gap, then choose the correct answer.</p></div>'
             '<div id="qa"></div><div id="fa"></div></section>'
-            f'<section class="card"><h2><span class="tag">Phần B</span> Reading and Use of English Part 3</h2>'
-            f'<div class="rub"><p class="en">{e(ws_a.RUB3)}</p><p>✍️ Viết dạng đúng của từ in hoa vào chỗ trống.</p></div>'
+            f'<section class="card"><h2><span class="tag">Section B</span> Reading and Use of English Part 3</h2>'
+            f'<div class="rub"><p class="en">{e(ws_a.RUB3)}</p></div>'
             f'<div class="wfp" id="ga"><h3>{e(w["title"])}</h3>{wf_html(w["text"])}</div>'   # không dùng .psg: khung có chỗ trống thì không cần nút Ghim bài đọc
-            f'<div class="note" id="exs" hidden><b>Giải thích:</b><ol>{exs}</ol></div><div id="fg"></div></section>')
+            f'<div class="note" id="exs" hidden><b>Explanations:</b><ol>{exs}</ol></div><div id="fg"></div></section>')
     script = (f"{{const it=PK.mcq(document.getElementById('qa'),{PC.mcq_json(w['mcq'])});PK.flow(document.getElementById('fa'),it);}}\n"
               "{const it=[...document.querySelectorAll('#ga input.gap')].map(i=>PK.gapItem(i,{a:i.dataset.a.split('|'),ex:1},{}));"
-              "PK.flow(document.getElementById('fg'),it,{unit:'chỗ trống',onStage:s=>{document.getElementById('exs').hidden=s!=='final'}});}\n")
+              "PK.flow(document.getElementById('fg'),it,{onStage:s=>{document.getElementById('exs').hidden=s!=='final'}});}\n")
     return page(b, 4, 'Word formation – Part 3', e(w['name']), body, script)
 
 
@@ -210,27 +300,28 @@ def bai4(b):
 def bai5(b):
     k = b['kwt']
     items = ''.join(f'<div class="q"><div class="qt"><span class="qn">{i+1}</span><div class="kwb"><p>{e(a)}</p><p><b class="kk">{e(key)}</b></p>'
-                    f'<p>{PC.gap_html(e(s, quote=False))}</p></div></div><div class="fb" hidden>{ex}</div></div>' for i, (a, key, s, ex) in enumerate(k['items']))
-    body = (f'<section class="card"><h2><span class="tag">Công thức</span> Part 4</h2><div class="rub">{nb(k["card"])}</div></section>'
-            '<section class="card"><h2><span class="tag">Phần A</span> Chọn câu trả lời đúng luật</h2>'
-            '<div class="rub"><p>✅ Chọn phần điền đúng: giữ nguyên từ in hoa, 2–5 từ, đúng nghĩa câu đầu.</p></div>'
+                    f'<p>{en(PC.gap_html(e(s, quote=False)))}</p></div></div><div class="fb" hidden>{ex}</div></div>' for i, (a, key, s, ex) in enumerate(k['items']))
+    body = (f'<section class="card"><h2><span class="tag">Formula</span> Key word transformations</h2><div class="rub">{nb(k["card"])}</div></section>'
+            '<section class="card"><h2><span class="tag">Section A</span> Choose the correct answer</h2>'
+            '<div class="rub"><p>✅ Choose the answer that keeps the key word unchanged, has 2–5 words and means the same as the first sentence.</p></div>'
             '<div id="qa"></div><div id="fa"></div></section>'
-            f'<section class="card"><h2><span class="tag">Phần B</span> Reading and Use of English Part 4</h2>'
-            f'<div class="rub"><p class="en">{e(ws_a.RUB4)}</p><p>✍️ Viết 2–5 từ vào chỗ trống, có dùng từ in hoa.</p></div>'
+            f'<section class="card"><h2><span class="tag">Section B</span> Reading and Use of English Part 4</h2>'
+            f'<div class="rub"><p class="en">{e(ws_a.RUB4)}</p></div>'
             f'<div id="kw">{items}</div><div id="fk"></div></section>')
     script = (f"{{const it=PK.mcq(document.getElementById('qa'),{PC.mcq_json(k['mcq'])});PK.flow(document.getElementById('fa'),it);}}\n"
               "{const it=[...document.querySelectorAll('#kw input.gap')].map(i=>PK.gapItem(i,{a:i.dataset.a.split('|'),ex:1},{fb:i.closest('.q').querySelector('.fb')}));"
-              "PK.flow(document.getElementById('fk'),it,{unit:'câu'});}\n")
+              "PK.flow(document.getElementById('fk'),it);}\n")
     return page(b, 5, 'Key word transformations – Part 4', e(k['name']), body, script)
 
 
 # ---------------------------------------------------------------- hub
 # dòng chữ nhỏ dưới tên bài viết tiếng Anh: lesson plan FCE (tiếng Anh) chép nguyên dòng này vào cột Worksheets
+# nút Start dùng href="./bai-1/": lesson plan (kids/_src/lpweb_extra.py read_day) lấy mọi link href="bai-N/" làm tên bài và chỉ biết bỏ nút có chữ "Bắt đầu"
 def hub(b):
     C = cards(b); nw = sum(c['p'] != 'phrasal verb' for c in C); npv = len(C) - nw
     p, w, k = b['pv'], b['wf'], b['kwt']
     return f'''<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -245,14 +336,14 @@ def hub(b):
 <div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{LV} · {dl(b).upper()}</span><h1>{e(b["title"])}</h1><p>{e(b["pages"])}</p></div><img class="ws-boo" src="../theme/boo/fce.png" alt=""></div>
 </div></header>
 <main class="ws-in ws-main">
-<div class="ws-acts"><a class="ws-btn" href="bai-1/">▶ Bắt đầu</a></div>
+<div class="ws-acts"><a class="ws-btn" href="./bai-1/">▶ Start</a></div>
 <p class="ws-note">{e(b["sub"])}</p>
 <h2 class="ws-h">Vocabulary</h2>
 <a class="ws-row" href="bai-1/"><b>1</b><img src="../theme/boo/{BOO[1]}.png" alt=""><span>Flashcards<small>{nw} words · {npv} phrasal verbs · word formation</small></span><i>›</i></a>
 <a class="ws-row" href="bai-2/"><b>2</b><img src="../theme/boo/{BOO[2]}.png" alt=""><span>Matching<small>{nw} words · English definitions</small></span><i>›</i></a>
 <h2 class="ws-h">Phrasal verbs</h2>
 <a class="ws-row" href="bai-3/"><b>3</b><img src="../theme/boo/{BOO[3]}.png" alt=""><span>Phrasal verbs<small>{len(p["mcq"])} multiple-choice · {len(p["gap"])} gap-fill</small></span><i>›</i></a>
-<h2 class="ws-h">Luyện dạng bài thi</h2>
+<h2 class="ws-h">Exam practice</h2>
 <a class="ws-row" href="bai-4/"><b>4</b><img src="../theme/boo/{BOO[4]}.png" alt=""><span>{e(w["short"])}<small>{len(w["mcq"])} multiple-choice · 1 text with {len(w["ex"])} gaps</small></span><i>›</i></a>
 <a class="ws-row" href="bai-5/"><b>5</b><img src="../theme/boo/{BOO[5]}.png" alt=""><span>{e(k["short"])}<small>{len(k["mcq"])} multiple-choice · {len(k["items"])} transformations</small></span><i>›</i></a>
 <p class="ws-foot">PEEKABOO ENGLISH CENTER · {FOOT}</p>
@@ -341,11 +432,13 @@ def build(b):
     if bad: raise SystemExit(f'{slug(b)}: ' + '; '.join(bad))
     out = os.path.join(ROOT, slug(b))
     os.makedirs(os.path.join(out, 'assets'), exist_ok=True)
-    for a in PC.ASSETS: shutil.copy(os.path.join(PC.SRC_ASSETS, a), os.path.join(out, 'assets', a))
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(hub(b))
+    for a in PC.ASSETS:
+        if a in ENGINE_EN: open(os.path.join(out, 'assets', a), 'w', encoding='utf-8').write(engine_en(a))
+        else: shutil.copy(os.path.join(PC.SRC_ASSETS, a), os.path.join(out, 'assets', a))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(no_vi(slug(b), hub(b)))
     for n, fn in enumerate([bai1, bai2, bai3, bai4, bai5], 1):
         d = os.path.join(out, f'bai-{n}'); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(fn(b))
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(fn(b) if n == 1 else no_vi(f'{slug(b)}/bai-{n}', fn(b)))
     for n in b['days']:      # trang riêng từng Day (chỉ có Flashcards) đã gộp vào cụm này
         old = os.path.join(ROOT, f'fce-a-day{n}')
         if len(b['days']) > 1 and os.path.isdir(old): shutil.rmtree(old)

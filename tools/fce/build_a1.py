@@ -16,7 +16,7 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 def hub(n, title, src, C):
     nw = sum(c['p'] != 'phrasal verb' for c in C); npv = len(C) - nw
     return f'''<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +31,7 @@ def hub(n, title, src, C):
 <div class="ws-hero"><div class="ws-txt"><span class="ws-pill">FCE A · DAY {n}</span><h1>{E(title)}</h1><p>Compact First for Schools · {E(src)}</p></div><img class="ws-boo" src="../theme/boo/fce.png" alt=""></div>
 </div></header>
 <main class="ws-in ws-main">
-<div class="ws-acts"><a class="ws-btn" href="bai-1/">▶ Bắt đầu</a></div>
+<div class="ws-acts"><a class="ws-btn" href="bai-1/">▶ Start</a></div>
 <p class="ws-note">Vocabulary · word formation · phrasal verbs</p>
 <h2 class="ws-h">Vocabulary</h2>
 <a class="ws-row" href="bai-1/"><b>1</b><img src="../theme/boo/flash.png" alt=""><span>Flashcards<small>{nw} words · {npv} phrasal verbs · word formation</small></span><i>›</i></a>
@@ -47,31 +47,31 @@ def flash(n, title, src, C):
     nw = sum(c['p'] != 'phrasal verb' for c in C); npv = len(C) - nw
     data = json.dumps(C, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'''<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bài 1 · Flashcards · FCE A · Day {n} · PEEKABOO</title>
+<title>Exercise 1 · Flashcards · FCE A · Day {n} · PEEKABOO</title>
 <link rel="icon" href="../../superkids/assets/logo-icon.png">
 {FONT}
 <link rel="stylesheet" href="../../theme/ws.css?v=1">
-<link rel="stylesheet" href="../../theme/flash-fce.css?v=3"><script src="../../theme/flash-fce.js?v=3"></script>
+<link rel="stylesheet" href="../../theme/flash-fce.css?v=4"><script src="../../theme/flash-fce.js?v=4"></script>
 </head>
 <body class="ws ws-ex">
-<div class="fx-zb"><a href="../">🏠 FCE A · Day {n}</a><button id="prt" type="button">🖨 In bảng từ</button></div>
-<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">FCE A · DAY {n} · BÀI 1</span><h1>Flashcards</h1><p>{E(title)} · {nw} words · {npv} phrasal verbs</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
+<div class="fx-zb"><a href="../">🏠 FCE A · Day {n}</a><button id="prt" type="button">🖨 Print word list</button></div>
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">FCE A · DAY {n} · EXERCISE 1</span><h1>Flashcards</h1><p>{E(title)} · {nw} words · {npv} phrasal verbs</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="fx-wrap">
 <section class="fx-box scr">
-<h2><span class="fx-tag">Phần 1</span> Flashcards 2 mặt</h2>
-<p>Nhìn từ, tự nhớ nghĩa rồi bấm <b>Xem nghĩa</b> để kiểm tra. Lật thẻ để học word formation và phrasal verbs.</p>
+<h2><span class="fx-tag">Section A</span> Two-sided flashcards</h2>
+<p>Look at the word, try to remember its meaning, then tap <b>Show meaning</b> to check. Flip the card to study word formation and phrasal verbs.</p>
 <div id="fx"></div>
 </section>
 <section class="fx-box">
-<h2><span class="fx-tag">Phần 2</span> Bảng từ Day {n}</h2>
+<h2><span class="fx-tag">Section B</span> Word list · Day {n}</h2>
 <p>{E(title)} · {E(src)}</p>
-<div class="fx-tw"><table class="fx-t"><thead><tr><th>#</th><th>Word</th><th>Nghĩa tiếng Việt</th><th>Word formation</th><th>Phrasal verbs · cụm từ</th><th>Câu ví dụ</th></tr></thead><tbody id="fxt"></tbody></table></div>
+<div class="fx-tw"><table class="fx-t"><thead><tr><th>#</th><th>Word</th><th>Vietnamese meaning</th><th>Word formation</th><th>Phrasal verbs · phrases</th><th>Example sentence</th></tr></thead><tbody id="fxt"></tbody></table></div>
 </section>
-<nav class="fx-nv"><a href="../">← Danh sách bài</a></nav>
+<nav class="fx-nv"><a href="../">← Exercise list</a></nav>
 <p class="ws-foot">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · B2 First for Schools</p>
 </main>
 <script>
