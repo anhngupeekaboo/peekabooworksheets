@@ -1,8 +1,9 @@
 /* Flashcard FCE (B2 First): khác flashcard dùng chung (theme/flash.js) ở hai mặt thẻ.
-   Mặt trước: từ vựng + nghĩa tiếng Việt ẩn (bấm "Xem nghĩa" mới hiện).
+   Mặt trước: từ vựng + nghĩa tiếng Việt ẩn (bấm "Show meaning" mới hiện).
    Mặt sau: word formation và phrasal verbs / cụm từ liên quan, mỗi dòng đều có nghĩa tiếng Việt, kèm câu ví dụ.
    PKFlashFCE(el, cards, {table: tbody, days: [1, 2], titles: {1: '…'}}); card = {w, p, vi, wf: [[từ, loại từ, nghĩa]], pv: [[cụm, nghĩa]], e, d}
    days (cụm 2 Day): thêm nút lọc theo Day và dòng tên Day trong bảng từ; thẻ có d = số Day.
+   Chữ trên nút và hướng dẫn viết bằng tiếng Anh (trang FCE dùng tiếng Anh); chỉ nghĩa của từ là tiếng Việt.
    Chỉ đọc tiếng Anh, bằng giọng en-GB của máy. */
 (function () {
   var el = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n };
@@ -36,10 +37,10 @@
     if (typeof root === 'string') root = document.getElementById(root);
     opt = opt || {};
     var isPv = function (c) { return c.p === 'phrasal verb' };
-    var SETS = [['Tất cả', function () { return true }]];
-    /* cụm 2 Day: lọc theo Day (thẻ có c.d); trang 1 Day: lọc Từ vựng */
+    var SETS = [['All', function () { return true }]];
+    /* cụm 2 Day: lọc theo Day (thẻ có c.d); trang 1 Day: lọc Vocabulary */
     if (opt.days) opt.days.forEach(function (d) { SETS.push(['Day ' + d, function (c) { return c.d === d }]) });
-    else SETS.push(['Từ vựng', function (c) { return !isPv(c) }]);
+    else SETS.push(['Vocabulary', function (c) { return !isPv(c) }]);
     SETS.push(['Phrasal verbs', isPv]);
     var set = 0, deck = cards.slice(), at = 0, back = false, seen = false;
 
@@ -48,7 +49,7 @@
       var b = btn('', s[0] + ' ' + cards.filter(s[1]).length, null, function () { set = i; deck = cards.filter(s[1]); at = 0; back = false; draw(true) });
       seg.append(b); return b;
     });
-    var mix = btn('fx-mix', '🔀 Trộn thẻ', null, function () {
+    var mix = btn('fx-mix', '🔀 Shuffle', null, function () {
       for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = deck[i]; deck[i] = deck[j]; deck[j] = t }
       at = 0; back = false; draw(true);
     });
@@ -61,7 +62,7 @@
     card.onclick = flip;
     card.onkeydown = function (e) { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip() } };
     var nav = el('div', 'fx-nav');
-    nav.append(btn('', '‹', 'Thẻ trước', function () { go(-1) }), btn('fx-turn', '↻ Lật thẻ', null, flip), btn('', '›', 'Thẻ sau', function () { go(1) }));
+    nav.append(btn('', '‹', 'Previous card', function () { go(-1) }), btn('fx-turn', '↻ Flip', null, flip), btn('', '›', 'Next card', function () { go(1) }));
     var count = el('div', 'fx-n');
     root.append(top, bar, card, nav, count);
 
@@ -79,14 +80,14 @@
     function faces(c) {
       F.textContent = ''; B.textContent = '';
       var w = el('div', 'fx-w' + (c.w.length > 13 ? ' long' : ''), c.w), vi = el('div', 'fx-vi'), m = el('span', '', c.vi); m.hidden = true; vi.append(m);
-      var eye = btn('fx-eye', '👁 Xem nghĩa', null, function () { m.hidden = !m.hidden; eye.textContent = m.hidden ? '👁 Xem nghĩa' : '🙈 Ẩn nghĩa' });
-      var acts = el('div', 'fx-acts'); acts.append(btn('', '🔊 Nghe', 'Nghe từ ' + c.w, function () { say(c.w) }), eye);
-      F.append(el('span', 'fx-side', isPv(c) ? 'PHRASAL VERB' : 'VOCABULARY'), w, ipa(c.w, c.vi), el('span', 'fx-p', SHORT[c.p] || c.p), acts, vi, el('div', 'fx-hint', 'Bấm vào thẻ để lật ↻'));
+      var eye = btn('fx-eye', '👁 Show meaning', null, function () { m.hidden = !m.hidden; eye.textContent = m.hidden ? '👁 Show meaning' : '🙈 Hide meaning' });
+      var acts = el('div', 'fx-acts'); acts.append(btn('', '🔊 Listen', 'Listen to ' + c.w, function () { say(c.w) }), eye);
+      F.append(el('span', 'fx-side', isPv(c) ? 'PHRASAL VERB' : 'VOCABULARY'), w, ipa(c.w, c.vi), el('span', 'fx-p', SHORT[c.p] || c.p), acts, vi, el('div', 'fx-hint', 'Tap the card to flip ↻'));
       var hd = el('div', 'fx-hd'); hd.append(el('b', '', c.w), ipa(c.w, c.vi), el('span', 'fx-side', SHORT[c.p] || c.p), el('em', '', c.vi)); B.append(hd);
       if (c.wf.length) { var s1 = el('div', 'fx-sec'); s1.append(el('h4', '', 'Word formation'), list(c.wf, true)); B.append(s1) }
-      if (c.pv.length) { var s2 = el('div', 'fx-sec'); s2.append(el('h4', '', isPv(c) ? 'Phrasal verbs liên quan' : 'Phrasal verbs · cụm từ'), list(c.pv, false)); B.append(s2) }
-      var ex = el('div', 'fx-ex'); ex.append(el('span', '', c.e), btn('', '🔊', 'Nghe câu ví dụ', function () { say(c.e) })); B.append(ex);
-      B.append(el('div', 'fx-hint', 'Bấm vào thẻ để lật lại ↻'));
+      if (c.pv.length) { var s2 = el('div', 'fx-sec'); s2.append(el('h4', '', isPv(c) ? 'Related phrasal verbs' : 'Phrasal verbs · phrases'), list(c.pv, false)); B.append(s2) }
+      var ex = el('div', 'fx-ex'); ex.append(el('span', '', c.e), btn('', '🔊', 'Listen to the example sentence', function () { say(c.e) })); B.append(ex);
+      B.append(el('div', 'fx-hint', 'Tap the card to flip back ↻'));
     }
     function draw(fresh) {
       var c = deck[at];
@@ -94,10 +95,10 @@
       card.classList.toggle('back', back);
       if (fresh) { void inner.offsetWidth; inner.classList.remove('now') }
       F.inert = back; B.inert = !back; F.setAttribute('aria-hidden', back); B.setAttribute('aria-hidden', !back);
-      card.setAttribute('aria-label', 'Thẻ ' + (at + 1) + ' trên ' + deck.length + ': ' + c.w + (back ? ', mặt sau' : ', mặt trước') + '. Bấm để lật.');
+      card.setAttribute('aria-label', 'Card ' + (at + 1) + ' of ' + deck.length + ': ' + c.w + (back ? ', back' : ', front') + '. Tap to flip.');
       segs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === set) });
       fill.style.width = (at + 1) / deck.length * 100 + '%';
-      count.textContent = 'Thẻ ' + (at + 1) + ' / ' + deck.length;
+      count.textContent = 'Card ' + (at + 1) + ' / ' + deck.length;
     }
     draw(true);
     import(FC + 'word.js?v=1').then(function (m) { return m.load() }).then(function (x) { W = x; faces(deck[at]) }, function () { }).then(table);
