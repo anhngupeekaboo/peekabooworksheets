@@ -1077,3 +1077,239 @@ NEW['p12'] = dict(
            'Nobody had asked what the patients could see.', 'researchers still argue about the reasons.', 'although a real window works better.', 'cheap, and it has no harmful effects.'],
        post='What can you see from your window? Does it help you to relax?'),
 )
+
+# ============================================================ c6 · Day 30 · chữa Mock test 6, kết thúc khóa
+NEW['c6'] = dict(
+ title='Mock test 6: feedback and goals', en='Mock test 6: feedback and goals', boo='tick', unit=('11 + 12', 'Review and Mock test 6'), mins=[10, 20, 20, 20, 15, 5],
+ pages='Feedback on Mock test 6 · bring your marked test: Listening, Reading, Writing Task 1 and 2, and your Speaking notes · bring your goals of Day 15',
+ path=['Mock test 6: your answers and your teacher’s comments',
+       'Four scores · the hardest questions again · a better paragraph · Part 2, second try · one goal for each skill',
+       'After the course: your plan for the real IELTS test'],
+ book='Keep your marked tests in your file · Finish Complete 5–6.5 WB pages 6–17 if you have not done them yet', app='Speaking app: record your new Part 2 talk about something that was difficult to learn',
+ cls=[
+  dict(t='page', group='Results', boo='report', title='My four scores', sub='Listening, Reading, Writing and Speaking · compare them with Mock test 5',
+       say='Mock test 6 was the last test of this course. Today, you can see how far you have come since Mock test 5!',
+       blocks=[{'b': 'score4', 'tag': 'Step 1', 'title': 'Write your four scores of Mock test 6', 'key': 'mock6', 'r': '📝 Copy the scores from your test paper. They stay on this device, and you will see them again on the last page of today’s lesson.', 'rows': S40},
+               {'b': 'score4', 'tag': 'Step 2', 'title': 'Your scores of Mock test 5', 'key': 'mock5', 'r': '📝 These are the scores that you wrote on Day 15. Is the table empty? Copy them from the test in your file.', 'rows': S40},
+               {'b': 'text', 'html': '<h3>What do the numbers mean?</h3><p>Find your number of correct answers in the table. The band is on the left.</p>@bands:40:40'
+                                    '<p>These bands are a guide from our centre, not an official IELTS result. For Writing and Speaking, your teacher uses the four IELTS criteria and gives you one band for each skill.</p>'
+                                    '<h3>Talk to your partner</h3><ol class="cues"><li>Which skill went up the most since Mock test 5?</li><li>Which skill stayed the same or went down?</li><li>Look at your goals of Day 15. Which goal did you reach?</li></ol>'}]),
+  dict(t='listen', **{'from': (71, 0)}, group='Listening', title='Listening again – Catch the traps', sub='Ten short parts of Mock test 6 · 10 gaps',
+       say='A date that is not free, a number that grows, an old plan: in Mock test 6, the first thing that you heard was often not the answer.',
+       rub='Listen to ten short parts of Mock test 6 again. Complete what the speakers say. Write ONE WORD OR A NUMBER for each gap.',
+       pre=[['“Her birthday is on the 13th of June.” “I’m afraid somebody has already booked that evening. But the 14th is free.” Which date goes on the form?', ['13', '14', 'both'], 1, 'Ngày 13 đã có người đặt. Đáp án là ngày còn trống.'],
+            ['“Thirty. Oh, wait, she’s invited her neighbours, too. So 35.” The words “Oh, wait” tell you that …', ['the first number is the answer', 'the speaker is going to change the number', 'the speaker is angry'], 1, 'Oh, wait: người nói sắp sửa lại thông tin.'],
+            ['“Last year, there were 3,000, and this time, we’re expecting 5,000.” The question asks about THIS year. You choose …', ['3,000', '5,000', '8,000'], 1, 'this time = this year.']],
+       form='<h3>Part 1 · River Star</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 4<br>Answer: 14</th><td>“Her birthday is on the {1} of June. Is that possible?”</td></tr>\n'
+            '<tr><th>Question 5<br>Answer: 35</th><td>“{2}. Oh, wait, she’s invited her neighbours, too.”</td></tr>\n'
+            '<tr><th>Question 6<br>Answer: 6.30</th><td>“We usually leave at {3}, but in June, we can start earlier.”</td></tr></tbody></table>\n'
+            '<h3>Part 2 · The city marathon</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 1<br>Answer: B, 5,000</th><td>“Last year, there were {4}, and this time, we’re expecting 5,000.”</td></tr>\n'
+            '<tr><th>Question 2<br>Answer: B</th><td>“But it won’t finish at the {5} this year.”</td></tr>\n'
+            '<tr><th>Question 5<br>Answer: C</th><td>“We can’t pay you, and only the runners get a {6}.”</td></tr></tbody></table>\n'
+            '<h3>Part 3 · The film project</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 1<br>Answer: A</th><td>“First, we wanted to film the old {7}, but it’s closed now.”</td></tr>\n'
+            '<tr><th>Question 2<br>Answer: B, ten</th><td>“Only ten? I thought it was {8}.”</td></tr></tbody></table>\n'
+            '<h3>Part 4 · A short history of chocolate</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 1<br>Answer: drink</th><td>“But nobody {9} chocolate then.”</td></tr>\n'
+            '<tr><th>Question 5<br>Answer: rich</th><td>“But sugar was {10}, too, so for the next 200 years, only rich people could buy chocolate.”</td></tr></tbody></table>',
+       ans=[['13th', '13', 'thirteenth'], ['Thirty', 'thirty', '30'], ['seven', '7'], ['3,000', '3000', '3.000'], ['market'], ['medal'], ['cinema'], ['fifteen', '15'], ['ate'], ['expensive']],
+       ex=['Sinh nhật là ngày <b>13th</b>, nhưng tối đó đã có người đặt. Tiệc tổ chức ngày 14th.', 'Lúc đầu là <b>thirty</b> khách. Thêm hàng xóm nữa là 35.', 'Thường ngày tàu đi lúc <b>seven</b>. Lần này đi lúc half past six.',
+           'Năm ngoái có <b>3,000</b> người chạy. Năm nay là 5,000.', 'Năm nay đích không còn ở <b>market</b> mà ở sân vận động mới.', 'Chỉ người chạy mới có <b>medal</b>. Tình nguyện viên được bữa sáng miễn phí.',
+           'Lúc đầu hai bạn định quay <b>cinema</b> cũ. Sau đó chọn cô đầu bếp của trường.', '<b>fifteen</b> phút là quy định năm ngoái. Năm nay tối đa là ten phút.',
+           'Thời đó chưa ai ăn (<b>ate</b>) sô-cô-la. Nó là một thức uống (drink).', 'Đường cũng <b>expensive</b>, nên chỉ người giàu (rich) mới mua được.'],
+       audio=[['Man', 'Her birthday is on the 13th of June. Is that possible?'], ['Woman', 'I’m afraid somebody has already booked that evening. But the 14th is free.'],
+              ['Man', 'Thirty. Oh, wait, she’s invited her neighbours, too. So 35.'],
+              ['Woman', 'No problem. The boat can carry 50. We usually leave at seven, but in June, we can start earlier.'], ['Man', 'Some of the guests are quite old, so could we leave at half past six?'],
+              ['Man', 'Three years ago, there were 800 runners. Last year, there were 3,000, and this time, we’re expecting 5,000. So we really need your help. The oldest runner is 84, and she’s coming with her two grandsons. She told me that they were too slow for her.'],
+              ['Man', 'The race will start at eight in front of the town hall, as always. But it won’t finish at the market this year. There’s too little space. The last kilometre goes into the new stadium, and there are seats for all the families. There’ll also be a big screen, so that you can watch the runners on their way.'],
+              ['Man', 'We can’t pay you, and only the runners get a medal. But if you come at six, there’s a big free breakfast. The pancakes are famous! I can say that because I make them.'],
+              ['Tom', 'We’ve finally got a topic, Miss. First, we wanted to film the old cinema, but it’s closed now.'], ['Rosa', 'So we thought about somebody that everyone knows, but nobody really knows. Mrs Bell!'],
+              ['Teacher', 'I had no idea! Remember that the film can’t be longer than ten minutes.'], ['Rosa', 'Only ten? I thought it was fifteen.'],
+              ['Teacher', 'The story begins thousands of years ago in Central America. But nobody ate chocolate then. It was a drink, and it was cold. The beans grow inside a large fruit, directly on the trunk of the tree. People dried them in the sun, broke them on a hot stone and mixed them with water.'],
+              ['Teacher', 'In the 16th century, the Spanish brought the beans to Europe. They took out the chilli and added sugar. Suddenly, everybody at the king’s court was crazy about it. But sugar was expensive, too, so for the next 200 years, only rich people could buy chocolate. In London, there were special houses where gentlemen met to drink it, read the newspaper and talk about politics. Doctors gave it to their patients, too, and I’m sure that nobody complained.']],
+       post='Which trap caught you in the test? Show your partner the question on your test paper.'),
+  dict(t='read', **{'from': (71, 6)}, timer=12, group='Reading', title='Reading again – Find the evidence', sub='Passage 3 of Mock test 6 · 10 gaps · 12 minutes',
+       say='“The island that whistles” mixes facts with the opinions of the writer. Today, you find the words that gave each answer.',
+       pre=[['Matching information: “a disadvantage of using your voice”. In the passage, you look for …', ['the same words', 'the same idea in other words', 'the first paragraph'], 1, 'Câu hỏi nói ý chung. Bài đọc cho ví dụ cụ thể.'],
+            ['The writer says: “I cannot agree with them.” So the answer to their opinion is …', ['YES', 'NO', 'NOT GIVEN'], 1, 'Người viết không đồng ý: NO.'],
+            ['Nothing in the passage compares the whistled language with Spanish lessons. The answer is …', ['YES', 'NO', 'NOT GIVEN'], 2, 'Bài không nói tới: NOT GIVEN.']],
+       ev=['after a few minutes, you had no voice', 'There are only two whistles for the five vowels', 'many families left the island because there was no work', 'Researchers have looked at the brains of the whistlers',
+           'every child on La Gomera has had whistling lessons at school', 'I cannot agree with them', 'The island teaches us how flexible the human brain is', 'I think that they are too strict',
+           'The listener has to understand the meaning from the rest of the sentence', 'some of them use it to talk in secret when there are too many tourists around'],
+       qtitle='Questions 1–10', rub='These sentences explain the answers of the test. Complete each sentence with ONE WORD from the passage.',
+       qs='<div class="notes"><h3>Why was that the answer?</h3>'
+          '<p><b>Test question 1: A</b></p><ul><li>You could shout, but after a few minutes, you had no {1}.</li></ul>'
+          '<p><b>Test question 2: B</b></p><ul><li>There are only two whistles for the five {2}.</li></ul>'
+          '<p><b>Test question 3: C</b></p><ul><li>Many families left the island because there was no {3}.</li></ul>'
+          '<p><b>Test question 4: D</b></p><ul><li>Researchers have looked at the {4} of the whistlers.</li></ul>'
+          '<p><b>Test question 5: E</b></p><ul><li>Every child on the island has had whistling {5} at school.</li></ul>'
+          '<p><b>Test question 6: NO</b></p><ul><li>The writer cannot {6} with people who say that the language should be allowed to disappear.</li></ul>'
+          '<p><b>Test question 7: YES</b></p><ul><li>The island teaches us how {7} the human brain is.</li></ul>'
+          '<p><b>Test question 8: NO</b></p><ul><li>The writer thinks that the people who find the shows terrible are too {8}.</li></ul>'
+          '<p><b>Test question 13: sentence</b></p><ul><li>The listener has to understand the {9} from the rest of the sentence.</li></ul>'
+          '<p><b>Test question 14: secret</b></p><ul><li>Young people talk in secret when there are too many {10} around.</li></ul></div>',
+       ans=[['voice'], ['vowels'], ['work'], ['brains'], ['lessons'], ['agree'], ['flexible'], ['strict'], ['meaning'], ['tourists']],
+       ex=['you had no <b>voice</b> = a disadvantage of using your voice.', 'two whistles for the five <b>vowels</b> = the number of different sounds.', 'there was no <b>work</b>: một lý do khiến ít người huýt sáo hơn.',
+           'looked at the <b>brains</b> = a scientific study.', 'whistling <b>lessons</b> at school = how young people learn the language.', 'I cannot <b>agree</b> with them: người viết không đồng ý: NO.',
+           'how <b>flexible</b> the human brain is: ngôn ngữ này dạy ta một điều về bộ não: YES.', 'they are too <b>strict</b>: người viết không muốn cấm các buổi diễn: NO.',
+           'understand the <b>meaning</b> from the rest of the sentence = look at the whole sentence.', 'too many <b>tourists</b> around = when tourists are near.'],
+       post='Look at your test paper. For each wrong answer in Passage 3, underline the evidence in the passage.'),
+  dict(t='page', group='Writing', boo='write', title='Writing – My weakest paragraph, again', sub='Use your teacher’s comments · rewrite one paragraph of Mock test 6',
+       say='Do not rewrite the whole test. Choose the one paragraph that lost the most marks, and make it strong.',
+       blocks=[{'b': 'text', 'html': '<h3>Three steps</h3><ol class="cues"><li><b>Read</b> all your teacher’s comments on Task 1 and Task 2.</li><li><b>Choose</b> the paragraph with the most comments. It can be from Task 1 or from Task 2.</li>'
+                                    '<li><b>Ask</b> four questions about this paragraph:</li></ol><ul class="cues"><li>Does it do its job? (introduction, overview, body or conclusion)</li><li>Task 1: is every number the same as in the charts? Task 2: is there only one view in each body paragraph?</li>'
+                                    '<li>Does it have at least two formulas of Units 11 and 12?</li><li>Are the verbs correct?</li></ul>'},
+               {'b': 'write', 'tag': 'Rewrite', 'title': 'My new paragraph', 'min': 50, 'model': '@mock', 'of': 72,
+                'task': '<p><b>Task 1:</b> The charts below show how many hours people of different ages exercised per week in the town of Weston in 2005 and 2025, and the main reasons for exercise in two age groups in 2025.</p>'
+                        '<p><b>Task 2:</b> Some people believe that governments should put a high tax on sugary drinks and snacks. Others think that people should be free to decide what they eat and drink. Discuss both views and give your own opinion.</p><p>Rewrite <b>ONE</b> paragraph of your test.</p>',
+                'steps': [('My teacher’s comments', 'Copy the two most important comments about this paragraph.', 8), ('My new paragraph', 'Write the whole paragraph again. Change every sentence that your teacher marked.', 42)],
+                'check': ['I chose the paragraph with the most comments', 'I changed every sentence that my teacher marked', 'I used at least two formulas of Units 11 and 12', 'I checked my verbs and my spelling']}]),
+  dict(t='page', group='Speaking', boo='speak', title='Speaking Part 2 – Second try', sub='The cue card of Mock test 6 again · with ideas and a sample answer',
+       say='Same card, better talk! Look at your teacher’s notes, plan with the table, then speak for two full minutes.',
+       blocks=[{'b': 'text', 'html': '<h3>Before you speak again</h3><ol class="cues"><li>Read your teacher’s Speaking notes. What was the main problem: time, ideas, words or grammar?</li><li>In the table below, choose one idea in each box.</li>'
+                                    '<li>Tell your partner what you are going to do better this time.</li></ol>'},
+               {'b': 'cue', 'name': 'Mock test 6 · Part 2 again', 'title': 'Describe something that you learned and that was difficult at first.', 'last': 'how you felt when you could finally do it',
+                'points': [('What it was', ['I’d like to talk about| typing with ten fingers.', 'I learned it| last summer, when I was sixteen.']),
+                           ('Why you wanted to learn it', ['I wanted to learn it because| I was going to take a test on a computer.', 'My aim was| to write an essay in forty minutes.']),
+                           ('Who or what helped you', ['What helped me most was| a free website with short exercises.', 'My sister helped, too:| she covered my hands with a towel.'])],
+                'aime': (['When I could finally do it, I felt| proud and a little surprised.'],
+                         ['It was| very slow at first, only eight words a minute.', 'There were| mistakes in every line.', 'It took| three months of practice.'],
+                         ['I wanted to| give up after the first week.', 'I enjoyed| the day when I stopped looking at my hands.', 'Personally, I think| everybody should learn it at school.'],
+                         ['For example,| it took me ten minutes to type my own address.', 'In the past,| I used to look at my fingers all the time.', 'Nowadays,| I type forty words a minute.', 'In the future,| I want to type just as fast in English.']),
+                'sample': '**I’d like to talk about** typing with ten fingers. **I learned it** last summer, when I was sixteen.\n'
+                          '**I wanted to learn it because** I was going to take a test on a computer, and I typed with two fingers, like my grandfather. **My aim was** to write an essay in forty minutes.\n'
+                          '**What helped me most was** a free website with short exercises. **My sister helped, too:** she covered my hands with a towel, so that I could not look at the keys.\n'
+                          '**When I could finally do it, I felt** proud and a little surprised. **It was** very slow at first, only eight words a minute, and **there were** mistakes in every line. **I wanted to** give up after the first week.\n'
+                          '**For example,** it took me ten minutes to type my own address. **In the past,** I used to look at my fingers all the time. **Nowadays,** I type forty words a minute, and **in the future,** I want to type just as fast in English.'},
+               {'b': 'timer'},
+               {'b': 'text', 'html': '<h3>Your partner checks</h3><ul class="cues"><li>The talk is longer than in the test. Aim for two minutes.</li><li>All four points are there.</li><li>There are at least three past simple verbs, one <b>used to</b> and one comparison between then and now.</li></ul>'
+                                    '<p>Then change roles.</p>'}]),
+  dict(t='page', group='Goals', boo='trophy', title='My goals for the real test', sub='One small goal for each skill · what comes after this course',
+       say='You have finished the course IELTS 5.0–5.5. Well done! Now choose four small goals to take with you.',
+       blocks=[{'b': 'score4', 'tag': 'Now', 'title': 'My scores in Mock test 6', 'key': 'mock6', 'r': '📝 These are the scores that you wrote at the start of the lesson. You can still change them.', 'rows': S40},
+               {'b': 'write', 'tag': 'Next', 'title': 'One goal for each skill', 'min': 24,
+                'task': '<p>Write <b>one goal for each skill</b> for the weeks before your test. Start with <b>I will …</b></p><p><b>Good goals are small and clear:</b></p>'
+                        '<ul><li>I will wait for words such as “Oh, wait” and “but” before I write a number.</li><li>I will give each reading passage twenty minutes and then move on.</li><li>I will write Task 1 in twenty minutes and stop.</li>'
+                        '<li>I will record one Part 2 talk every week and check that it is two minutes long.</li></ul>',
+                'steps': [('Listening', 'What cost you marks: Part 3, Part 4, numbers that changed or spelling?', 6), ('Reading', 'Time, Passage 3, Yes / No / Not Given or the summary?', 6),
+                          ('Writing', 'Look at your teacher’s comments again.', 6), ('Speaking', 'Longer answers, better words or clearer sounds?', 6)],
+                'check': ['Each goal starts with <b>I will</b>', 'Each goal says what I will do and how often', 'I showed my goals to my teacher'],
+                'model': '<p><b>Listening:</b> I will do one Part 4 every week and check every answer that I changed.</p><p><b>Reading:</b> I will do one full reading test every two weeks with a clock on the table.</p>'
+                         '<p><b>Writing:</b> I will write one report and one essay every week and count my words.</p><p><b>Speaking:</b> I will answer three Part 3 questions every day with an explanation and an example.</p>'},
+               {'b': 'text', 'html': '<h3>What comes next</h3><p>You have finished the course IELTS 5.0–5.5. In 30 lessons, you have written reports about processes, maps and two charts, and you now know all four types of essay.</p>'
+                                    '<ul class="cues"><li><b>Compare</b> your scores in Mock tests 5 and 6. Two tests show your level better than one.</li><li><b>Ask your teacher</b> when you are ready for the real test, and which course is right for you now.</li>'
+                                    '<li><b>Keep the rhythm:</b> one listening part, one reading passage and one Part 2 talk every week.</li><li><b>Keep your file:</b> your test papers, your goals and your Formula bank are your best revision book.</li></ul>'
+                                    '<p>Remember: mock test scores are a guide from our centre. They are not an official IELTS result, and they do not promise a band in the real test.</p>'}])],
+ hw=[
+  dict(t='page', group='Review', boo='tick', title='Reading skills – True, False or Not Given?', sub='Two short texts · check every statement against the text · 20 questions',
+       say='TRUE: the text says the same. FALSE: the text says the opposite. NOT GIVEN: the text does not tell you. Do not use what you know about the world!',
+       blocks=[{'b': 'text', 'html': '<h3>Text 1 · Tomasz and the dark</h3><p>Tomasz moved from Poland to Norway in October to work as a nurse. He had learned Norwegian for a year, so the language was not his biggest problem. The darkness was. In December, the sun rose at ten and set at three, and he felt tired all day. '
+                                    'A colleague told him to go outside every day at noon, whatever the weather, and to take vitamin D. She also invited him to join her choir, although he could not sing. By February, Tomasz felt better. '
+                                    'He still cannot sing, but he has stayed in the choir, because that is where he met his best friends.</p>'},
+               {'b': 'set', 'tag': 'Text 1', 'title': 'True, False or Not Given? · 10 questions', 'r': '🔎 Choose TRUE, FALSE or NOT GIVEN.',
+                'qs': [('Tomasz moved to Norway to study.', 'FALSE|TRUE|NOT GIVEN', 'to work as a nurse: trái với đề.'),
+                       ('He had studied Norwegian before he arrived.', 'TRUE|FALSE|NOT GIVEN', 'He had learned Norwegian for a year.'),
+                       ('The language was his biggest problem.', 'FALSE|TRUE|NOT GIVEN', 'the language was not his biggest problem.'),
+                       ('In December, there were only about five hours of daylight.', 'TRUE|FALSE|NOT GIVEN', 'the sun rose at ten and set at three.'),
+                       ('His colleague had also moved from another country.', 'NOT GIVEN|TRUE|FALSE', 'Bài không nói đồng nghiệp là người nước nào.'),
+                       ('She advised him to go outside in the middle of the day.', 'TRUE|FALSE|NOT GIVEN', 'go outside every day at noon.'),
+                       ('Tomasz took vitamin D every day.', 'NOT GIVEN|TRUE|FALSE', 'Đồng nghiệp khuyên như vậy, nhưng bài không nói anh ấy có làm theo không.'),
+                       ('Tomasz was a good singer.', 'FALSE|TRUE|NOT GIVEN', 'he could not sing.'),
+                       ('He left the choir in February.', 'FALSE|TRUE|NOT GIVEN', 'he has stayed in the choir.'),
+                       ('He met his best friends in the choir.', 'TRUE|FALSE|NOT GIVEN', 'that is where he met his best friends.')]},
+               {'b': 'text', 'html': '<h3>Text 2 · Lunch without phones</h3><p>Last year, a secondary school with 800 pupils decided that phones must stay in the lockers during the lunch break. The idea came from the pupils themselves, not from the teachers. A survey had shown that most pupils ate their lunch in ten minutes and then looked at a screen until the bell rang. '
+                                    'At first, there were complaints, especially from the oldest classes. After a few weeks, however, the pupils started a table-tennis competition, and the library reported that it had lent twice as many books as before. '
+                                    'At the end of the year, the pupils voted on the rule. About two thirds wanted to keep it. They are now planning one day a month without phones for the teachers, too.</p>'},
+               {'b': 'set', 'tag': 'Text 2', 'title': 'True, False or Not Given? · 10 questions', 'r': '🔎 Choose TRUE, FALSE or NOT GIVEN.',
+                'qs': [('Phones are not allowed in the school at any time.', 'FALSE|TRUE|NOT GIVEN', 'Chỉ trong giờ nghỉ trưa: during the lunch break.'),
+                       ('The idea came from the pupils.', 'TRUE|FALSE|NOT GIVEN', 'The idea came from the pupils themselves.'),
+                       ('Most pupils spent only a short time eating.', 'TRUE|FALSE|NOT GIVEN', 'ate their lunch in ten minutes.'),
+                       ('The oldest pupils complained the most.', 'TRUE|FALSE|NOT GIVEN', 'especially from the oldest classes.'),
+                       ('The school has a new sports hall.', 'NOT GIVEN|TRUE|FALSE', 'Bài không nhắc tới nhà thể thao.'),
+                       ('The table-tennis competition was organised by the teachers.', 'FALSE|TRUE|NOT GIVEN', 'the pupils started a table-tennis competition.'),
+                       ('The library lent more books than before.', 'TRUE|FALSE|NOT GIVEN', 'twice as many books as before.'),
+                       ('The marks of the pupils improved during the year.', 'NOT GIVEN|TRUE|FALSE', 'Bài không nói gì về điểm số.'),
+                       ('Most pupils voted against the rule.', 'FALSE|TRUE|NOT GIVEN', 'About two thirds wanted to keep it.'),
+                       ('The pupils want a day without phones for the teachers.', 'TRUE|FALSE|NOT GIVEN', 'planning one day a month without phones for the teachers.')]}]),
+  dict(t='page', group='Writing', boo='write', title='Writing Task 2 – Children who never play outside (Body 2 and conclusion)', sub='Formulas 6, 8, 9 and 10 · 12 questions · finish the essay of Day 26',
+       say='On Day 26, you wrote the introduction and the reasons. Today, you add the solutions and the conclusion!',
+       blocks=[{'b': 'set', 'tag': 'Step 1', 'title': 'The solutions and the conclusion · 12 questions',
+                'qs': [('As [[for]] the solutions, one effective way would be to make the streets safer.', 'Công thức 9: As for the solutions, …'),
+                       ('One effective way would be ___ the streets safer.', 'to make|make|making', 'Công thức 9: would be to + V.'),
+                       ('Cities could close some streets to cars on Sundays, so [[that]] children can play there.', 'so that + can.'),
+                       ('As a [[result]], parents would worry less.', 'Công thức 9: As a result, …'),
+                       ('What is [[more]], schools should open their playgrounds at weekends.', 'Công thức 9: What is more, …'),
+                       ('A good example [[of]] this is a school near my home.', 'Công thức 8: A good example of this is …'),
+                       ('Turn the problem into a solution: “The streets are dangerous.”', 'Close some streets to cars on Sundays.|Buy more phones.|Build more car parks.', 'Công thức 6: từ vấn đề tới giải pháp.'),
+                       ('Turn the problem into a solution: “Children have no place to play.”', 'Open the school playgrounds after lessons.|Give more homework.|Close the parks at night.', 'Công thức 6: từ vấn đề tới giải pháp.'),
+                       ('In conclusion, the lack of outdoor play is mainly [[caused]] by screens and dangerous traffic.', 'Công thức 10: … is mainly caused by …'),
+                       ('…, but it can be changed ___ cities make their streets safer.', 'if|so|because', 'Công thức 10: but it can be changed if …'),
+                       ('The conclusion of a two-question essay …', 'answers both questions once more.|gives a new solution.|tells a personal story.', 'Kết bài trả lời lại cả hai câu hỏi, không thêm ý mới.'),
+                       ('~Every afternoon, about fifty children play there.', 'Ví dụ tốt có con số cụ thể.')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Write Body 2 and the conclusion', 'min': 110,
+                'task': '<p><b>Many children today spend less time playing outside than children did in the past. Why is this happening? What can be done to change it?</b></p>'
+                        '<p>You wrote the introduction and Body 1 on Day 26. Now write <b>Body 2</b> (the solutions) and the <b>conclusion</b>.</p>',
+                'steps': [['Body 2: the solutions', '**As for the solutions, one effective way would be to** … **so that** … **As a result,** … **What is more,** … **A good example of this is** …', 75],
+                          ['Conclusion', '**In conclusion,** … **is mainly caused by** … **, but it can be changed if** …', 35]],
+                'check': ['Body 2 has two solutions', 'Each solution answers one of the reasons in Body 1', 'One example with a real place or number', 'No new ideas in the conclusion'],
+                'model': '<p>As for the solutions, one effective way would be to make the streets safer. Cities could close some streets to cars on Sundays, so that children can ride their bikes and play football there. '
+                         'As a result, parents would worry less, and families would meet their neighbours. What is more, schools should open their playgrounds in the afternoon and at weekends. '
+                         'A good example of this is a school near my home, where the gate is now open until six. Every afternoon, about fifty children play there, and a parent watches them.</p>'
+                         '<p>In conclusion, the lack of outdoor play is mainly caused by screens and dangerous traffic, but it can be changed if cities make their streets safer and if schools open their playgrounds.</p>'}]),
+  dict(t='dict', title='After the last mock test', segs=[[['Teacher', 'Mock test 6 was the last test of this [[course]].']], [['Student', 'My reading score went up by four [[points]].']],
+                                                       [['Teacher', 'Compare it with your [[goals]] of Day 15.']], [['Student', 'I reached three of the [[four]].']],
+                                                       [['Teacher', 'Then write new ones for the real [[test]].']], [['Student', 'I will. Thank you for your [[patience]], Miss.']]]),
+  dict(t='warm', title='Word review', sub='12 words of Units 11 and 12', say='Twelve words about new places and healthy living. Take them with you to the real test!',
+       words=['homesick', 'adapt', 'belong', 'permanent', 'occupation', 'majority', 'nutritious', 'harmful', 'prevent', 'evidence', 'encourage', 'well-being'])],
+ lis=dict(t='listen', title='Extra listening – Breakfast in five countries', sub='Table completion · 10 questions', say='A radio programme takes you to five breakfast tables. Read the table first: what kind of word is missing in each gap?',
+       rub='Complete the table. Write ONE WORD ONLY for each answer.',
+       pre=[['Table completion: the speaker talks about the table …', ['row by row, from left to right', 'column by column', 'in no order'], 0, 'Bài nghe đi theo từng hàng, từ trái sang phải.'],
+            ['Gap 4 – “people drink ___, not coffee”. You will hear both drinks. You write …', ['coffee', 'the other drink', 'both'], 1, 'not coffee: đáp án là thức uống còn lại.'],
+            ['Gap 8 – “most people only eat it at the ___”. What kind of word is it?', ['a time, such as weekend', 'a kind of food', 'a country'], 0, 'at the + thời gian.']],
+       form='<table class="qt2"><thead><tr><th>Country</th><th>People eat</th><th>Good to know</th></tr></thead><tbody>'
+            '<tr><th>Japan</th><td>rice, soup and grilled {1}</td><td>on working days, many families eat {2}</td></tr>'
+            '<tr><th>Turkey</th><td>cheese, olives, tomatoes and bread with {3}</td><td>people drink {4}, not coffee</td></tr>'
+            '<tr><th>Mexico</th><td>eggs and beans with a hot {5}</td><td>the main meal of the day is {6}</td></tr>'
+            '<tr><th>England</th><td>eggs, bacon, beans and {7}</td><td>most people only eat it at the {8}</td></tr>'
+            '<tr><th>Vietnam</th><td>noodle soup with beef or {9}</td><td>people usually eat it in the {10}</td></tr></tbody></table>',
+       ans=[['fish'], ['bread'], ['honey'], ['tea'], ['sauce'], ['lunch'], ['toast'], ['weekend'], ['chicken'], ['street']],
+       ex=['a piece of grilled <b>fish</b>.', 'many families now eat <b>bread</b>, because it’s faster.', 'bread with <b>honey</b>.', 'many small glasses of <b>tea</b>. Không ai uống coffee vào bữa sáng.', 'eggs and beans with a hot <b>sauce</b>.',
+           'the main meal of the day is <b>lunch</b>.', 'eggs, bacon, beans and <b>toast</b>.', 'only have time for it at the <b>weekend</b>.', 'with beef or <b>chicken</b>.', 'They eat it in the <b>street</b>, không nấu ở nhà.'],
+       audio=[['Woman', 'Welcome to Food for Thought. Tell me what you eat in the morning, and I’ll tell you where you come from. Today, we’re travelling to five countries before lunch. Have your pen ready for the table.'],
+              ['Woman', 'We begin in Japan. A traditional breakfast there looks like a small dinner: a bowl of rice, a bowl of soup and a piece of grilled fish. It’s light and nutritious, but it takes time. So on working days, many families now eat bread, because it’s faster.'],
+              ['Woman', 'In Turkey, breakfast covers the whole table. There’s white cheese, olives, tomatoes and cucumber, and something sweet: bread with honey. And nobody drinks coffee with it, although the country is famous for it. Breakfast comes with many small glasses of tea.'],
+              ['Woman', 'Now to Mexico. A typical breakfast is a plate of eggs and beans with a hot sauce, and warm corn bread on the side. It’s a big meal, but it isn’t the biggest. In Mexico, the main meal of the day is lunch, which many families eat in the middle of the afternoon.'],
+              ['Woman', 'In England, visitors expect the famous cooked breakfast every day: eggs, bacon, beans and toast. The truth is that most English people only have time for it at the weekend. From Monday to Friday, it’s a bowl of cereal or nothing at all.'],
+              ['Woman', 'And finally, Vietnam, where breakfast is a hot noodle soup with beef or chicken and a lot of fresh herbs. People don’t usually cook it at home, because the soup needs many hours. They eat it in the street, on small plastic chairs, before they go to work.'],
+              ['Woman', 'So, five countries and five breakfasts: hot or cold, sweet or salty. Which one would you like to try tomorrow?']],
+       post='Describe a typical breakfast in your family. Is it the same at the weekend?'),
+ red=dict(t='read', timer=20, title='Extra reading – Why we forget', sub='Yes / No / Not Given, Summary completion, Multiple choice · 13 questions · 20 minutes',
+       say='The last extra reading of the course is about your own memory. Look for the opinions of the writer: “in my view”, “I believe”, “it seems to me”.',
+       pre=[['Yes / No / Not Given questions ask about …', ['the views of the writer', 'the dates in the passage', 'the title'], 0, 'Yes / No / Not Given hỏi về quan điểm của người viết.'],
+            ['Summary completion: “Choose ONE WORD ONLY from the passage.” You must …', ['copy the word exactly', 'change the form of the word', 'use your own word'], 0, 'Chép nguyên từ trong bài.'],
+            ['The writer says nothing about the statement. You choose …', ['YES', 'NO', 'NOT GIVEN'], 2, 'Người viết không nói gì: NOT GIVEN.']],
+       ptitle='Why we forget',
+       text='<p><b>A</b> &nbsp;In 1885, a German researcher, Hermann Ebbinghaus, published the results of an unusual experiment. <span class="ev" data-q="6">He had only one subject: himself.</span> For months, <span class="ev" data-q="7">he learned lists of short syllables without meaning</span>, such as “zof” and “wid”, and tested how many he could still remember after an hour, a day and a week. The results were depressing. After one hour, more than half of the syllables had gone. <span class="ev" data-q="8">After a day, he had lost about two thirds.</span></p>\n'
+            '<p><b>B</b> &nbsp;Ebbinghaus drew his results as a line that falls steeply at first and then more slowly: the “forgetting curve”. Students who see it for the first time often lose hope. In my view, they read it the wrong way. <span class="ev" data-q="1">The curve does not show that learning is useless.</span> It shows when we should repeat. Ebbinghaus himself found that each time he studied a list again, <span class="ev" data-q="9">the curve became flatter</span>. After four or five repetitions, <span class="ev" data-q="10">with longer and longer breaks between them</span>, most of the list stayed in his memory for months.</p>\n'
+            '<p><b>C</b> &nbsp;This is the reason why <span class="ev" data-q="2">one long evening before a test is such a poor method</span>. A student who reads her notes for five hours on Sunday will forget most of them by Wednesday. A student who studies for one hour on five different days will spend the same time and remember far more. Schools know this, yet most of them still teach a topic once, test it once and never return to it. <span class="ev" data-q="3">I believe that this is a serious mistake.</span></p>\n'
+            '<p><b>D</b> &nbsp;A second discovery is more recent. Researchers asked two groups of students to learn a text. The first group read it four times. <span class="ev" data-q="11">The second group read it once and then tried to write down everything that they remembered</span>, three times. A week later, the second group knew much more. It seems that the effort of pulling something out of the memory makes it stronger. <span class="ev" data-q="12">Reading feels easy and pleasant, which is exactly why it does not work so well.</span></p>\n'
+            '<p><b>E</b> &nbsp;What does this mean for somebody who is learning a language? First, short and regular practice beats long and rare practice. <span class="ev" data-q="13">Ten minutes every day are worth more than two hours on Saturday.</span> Second, close the book and test yourself: cover the meaning of a word, say it aloud, and then check. It is not pleasant to discover how much you have forgotten. However, it seems to me that <span class="ev" data-q="5">this unpleasant moment is where the real learning happens</span>.</p>',
+       qtitle='Questions 1–5', rub='Do the statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.',
+       qs='<div class="tfq"><p>{1:no} The forgetting curve shows that learning is a waste of time.</p>{1:yn}</div><div class="tfq"><p>{2:no} Studying for many hours on the evening before a test is a good method.</p>{2:yn}</div>'
+          '<div class="tfq"><p>{3:no} Schools are wrong to teach a topic only once.</p>{3:yn}</div><div class="tfq"><p>{4:no} Ebbinghaus should have tested other people, too.</p>{4:yn}</div>'
+          '<div class="tfq"><p>{5:no} The uncomfortable feeling of testing yourself is useful.</p>{5:yn}</div>'
+          '<h3>Questions 6–10</h3><p>Complete the summary. Choose ONE WORD ONLY from the passage for each answer.</p>'
+          '<div class="notes"><h3>The experiment of Ebbinghaus</h3><p>Ebbinghaus did his experiment on {6}. He learned lists of {7} that had no meaning. After a day, about two {8} of them were lost. '
+          'When he repeated a list, the curve became {9}. The best results came when the {10} between the repetitions grew longer.</p></div>'
+          '<h3>Questions 11–13</h3><p>Choose the correct letter, A, B or C.</p>'
+          '<div class="tfq mc"><p>{11:no} In the more recent study, what did the second group do?</p><p>A. They read the text four times.<br>B. They read the text once and then tested themselves.<br>C. They listened to the text.</p>{11:abc}</div>'
+          '<div class="tfq mc"><p>{12:no} According to the writer, why does reading work less well than testing?</p><p>A. It takes too long.<br>B. It is too easy.<br>C. It is boring.</p>{12:abc}</div>'
+          '<div class="tfq mc"><p>{13:no} What advice does the writer give to language learners?</p><p>A. Practise for a short time every day.<br>B. Study for two hours on Saturdays.<br>C. Read the book again and again.</p>{13:abc}</div>',
+       ans=[['NO'], ['NO'], ['YES'], ['NOT GIVEN'], ['YES'], ['himself'], ['syllables'], ['thirds'], ['flatter'], ['breaks'], ['B'], ['B'], ['A']],
+       ex=['The curve does not show that learning is useless: trái với đề.', 'such a poor method: trái với đề.', 'I believe that this is a serious mistake.', 'Người viết không nêu ý kiến về việc này.', 'this unpleasant moment is where the real learning happens.',
+           'He had only one subject: <b>himself</b>.', 'lists of short <b>syllables</b> without meaning.', 'he had lost about two <b>thirds</b>.', 'the curve became <b>flatter</b>.', 'with longer and longer <b>breaks</b> between them.',
+           'read it once and then tried to write down everything that they remembered.', 'Reading feels easy and pleasant, which is exactly why it does not work so well.', 'Ten minutes every day are worth more than two hours on Saturday.'],
+       post='How will you repeat the words of this course? Make a plan for the next four weeks.'),
+)
