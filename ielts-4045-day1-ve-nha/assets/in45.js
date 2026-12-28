@@ -62,5 +62,9 @@ function draw(ev){let P=[...document.querySelectorAll('[name=p]:checked')].map(x
  const mode=val('mode'),bw=val('bw')==='1';if(ev)try{localStorage.setItem('pk-in45',JSON.stringify({mode,bw:bw?'1':'0'}))}catch(e){}
  host.style.zoom=1;const r=IN45(src,host,{...c,parts:P,mode,bw,key:$('[name=key]').checked});
  const w=document.documentElement.clientWidth-20;host.style.zoom=Math.min(1,w/794);$('#ipn').textContent=r.pages+(r.pages>1?' pages':' page');document.body.dataset.ok=r.pages;return r}
-$('.ipb').addEventListener('change',draw);$('#ipgo').addEventListener('click',()=>window.print());
-(document.fonts?Promise.all([document.fonts.load('800 16px "Baloo 2"'),document.fonts.load('700 16px Nunito'),document.fonts.load('900 16px Nunito')]).catch(()=>{}):Promise.resolve()).then(()=>document.fonts&&document.fonts.ready).then(()=>draw())};
+// Vẽ xong mới biết trang cần thêm font nào (chữ Việt, chữ nghiêng). Font về sau khi đã chia trang làm chữ đổi bề rộng,
+// bảng dài thêm một dòng và tràn xuống chân trang. Vì vậy vẽ lại cho tới khi không còn font mới; xong thì ghi body[data-set].
+const nf=()=>document.fonts?[...document.fonts].filter(f=>f.status==='loaded').length:0;
+const settle=(ev,k)=>{const n=nf();draw(ev);if(document.fonts&&(k|0)<3)setTimeout(()=>document.fonts.ready.then(()=>{if(nf()!==n)settle(null,(k|0)+1);else document.body.dataset.set=1}),50);else document.body.dataset.set=1};
+$('.ipb').addEventListener('change',e=>settle(e));$('#ipgo').addEventListener('click',()=>window.print());
+(document.fonts?Promise.all([document.fonts.load('800 16px "Baloo 2"'),document.fonts.load('700 16px Nunito'),document.fonts.load('900 16px Nunito')]).catch(()=>{}):Promise.resolve()).then(()=>document.fonts&&document.fonts.ready).then(()=>settle())};
