@@ -28,7 +28,7 @@ const walk = async () => {
       document.querySelectorAll('.fx-b .fx-l li').forEach(l => out.push(['(mặt sau) ' + $('b', l).firstChild.textContent, ($('.fx-ipa', l) || {}).textContent || '', $('i', l) ? $('i', l).textContent : 'phr v', wide($('.fx-b'))]));
       document.querySelectorAll('.fx-nav button')[2].click();
     }
-    document.querySelectorAll('#fxt tr').forEach(r => { const c = r.cells[1]; out.push(['(bảng) ' + txt($('b', c)), txt($('.fx-ipa', c)), txt($('i', c)).replace(/[()]/g, ''), false]) });
+    document.querySelectorAll("#fxt tr:not(.dy)").forEach(r => { const c = r.cells[1]; out.push(['(bảng) ' + txt($('b', c)), txt($('.fx-ipa', c)), txt($('i', c)).replace(/[()]/g, ''), false]) });
   } else if (window.SK) {
     await until(() => { const s = $('.start button, .go, #go'); if (!$('.fc') && s) s.click(); return $('.fc') });
     for (let i = SK.cards.length; i--;) {
