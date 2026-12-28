@@ -94,7 +94,7 @@
   function ghiNote(c, hd, con) { return [c >= 0 ? CACH_GHI[c] : '', hd ? 'CÓ HOÁ ĐƠN' : '', con.trim()].filter(Boolean).join(' · '); }
   function mount(box, EP, u, p, be) {
     style(); box.textContent = '';
-    var goc = el('section', { class: 'cp cp-so' }), trang1 = null, xem = 'ghi', ghi = 'chi', chi1 = '', D = null, thang = '', loc = '', tim = '', bao = '', dongBo = 0;   /* ghi: phiếu đang mở (thu, chi); chi1: danh sách chỉ xem thu hay chi */ box.append(goc);
+    var goc = el('section', { class: 'cp cp-so' }), trang1 = null, xem = 'ghi', ghi = 'chi', chi1 = '', D = null, thang = '', loc = '', tim = '', bao = '', inThu = null, dongBo = 0;   /* ghi: phiếu đang mở (thu, chi); chi1: danh sách chỉ xem thu hay chi */ box.append(goc);
     function goi(x) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p }, x)) }).then(function (r) { return r.json(); }); }
     var ic = function (t) { var n = D.nhom.filter(function (x) { return x.ten === t; })[0]; return n ? n.ic : '📦'; };
     goc.append(el('p', { class: 'cp-m' }, ['Đang tải khoản thu, khoản chi…']));
@@ -120,7 +120,7 @@
       var loai = coThu ? el('div', { class: 'cp-xem', role: 'group', 'aria-label': 'Xem khoản thu hay khoản chi' }, [['', 'Tất cả (' + A.length + ')'], ['thu', 'Khoản thu (' + T.length + ')'], ['chi', 'Khoản chi (' + (C.length + W.length) + ')']].map(function (t) { var b = el('button', { class: 'cp-chip', type: 'button', 'aria-pressed': String(chi1 === t[0]) }, [t[1]]); b.onclick = function () { chi1 = t[0]; loc = ''; ve(); }; return b; })) : null;
       /* trang ghi giữ nguyên chữ đang gõ dở khi đổi tháng hay lọc; ghi xong mới thay trang mới */
       if (!trang1) veGhi();
-      var ok = trang1.querySelector('[data-ghi=' + ghi + '] .cp-ok'); [].forEach.call(trang1.querySelectorAll('.cp-ok'), function (o) { o.hidden = true; }); ok.textContent = bao; ok.hidden = !bao;
+      var ok = trang1.querySelector('[data-ghi=' + ghi + '] .cp-ok'); [].forEach.call(trang1.querySelectorAll('.cp-ok'), function (o) { o.hidden = true; }); ok.textContent = bao; ok.hidden = !bao; if (bao && inThu) ok.append(PKThu.nut(inThu));   /* vừa ghi thu của bé: in phiếu thu */
       var sot = el('div', { class: 'cp-sot', 'data-xem': xem }, [trang1, el('div', { class: 'cp-t2' }, [el('div', { class: 'cp-hd' }, [el('h3', {}, ['Đã ghi trong tháng ' + +thang.slice(5)]), loai, chonNhom, q]), ds])]);
       var lat = [['ghi', '✏️ Ghi mới'], ['ds', '📒 Đã ghi (' + A.length + ')']].map(function (t) { var b = el('button', { class: 'cp-chip', type: 'button', 'aria-pressed': String(xem === t[0]) }, [t[1]]); b.onclick = function () { xem = t[0]; sot.setAttribute('data-xem', xem); lat.forEach(function (y) { y.setAttribute('aria-pressed', String(y === b)); }); }; return b; });
       goc.append(el('div', { class: 'cp-lat', role: 'group', 'aria-label': 'Trang sổ' }, lat), sot);
@@ -169,7 +169,7 @@
       if (f === phieuBe) { cho = x; x = null; }
       f({ D: D, goi: goi, be: be, sau: 'Mở lại mục Thu - Chi để kiểm tra.', xong: function (j, t, moi) {
         dongBo = 1; if (D.role !== 'admin') { phu(EP, u, p, 1); dongBo = 0; }
-        D = j; bao = t; if (moi) thang = moi.ngay.slice(0, 7); if (!x) trang1 = null; ve();
+        D = j; bao = t; inThu = moi && moi.phieu || null; if (moi) thang = moi.ngay.slice(0, 7); if (!x) trang1 = null; ve();
       } }, f === phieuBe ? cho : x, cho);
     }
   }
@@ -332,10 +332,11 @@
       if (loi) { msg.textContent = loi[1]; loi[0].focus(); return; }
       var q = { type: 'thu_be', ten: h.ten, lop: h.lop, row: h.row, ngay: ngay.value, hd: hd.value.trim(), nguoi: nguoi.value.trim(), dc: dc.value.trim(), cach: cach < 0 ? '' : CACH_THU[cach], force: force, mon: A.map(function (m) { var k = m[0]; return k === 'hp' ? { k: k, tien: so(hp) } : k === 'ao' ? { k: k, sz: ao.map(function (a) { return { s: a.s.value.trim(), n: a.n, gia: so(a.gia) }; }) } : { k: 'khac', nhom: m[3], nd: khac[k].nd.value.trim(), tien: so(khac[k].tien) }; }) };
       if (ai) { q.ns = ai.value; q.nsTen = PKVP.full(ai.value); } var t = tinh(); luu.disabled = true; msg.textContent = 'Đang lưu…';
+      var phieu = { so: q.hd, ngay: q.ngay, be: h.ten.trim(), lop: B.lop(h), gv: h.gv, nguoi: q.nguoi, cach: q.cach, nhap: ai ? PKVP.full(ai.value) : '', mon: [].concat.apply([], q.mon.map(function (m) { return m.k === 'hp' ? [{ nd: h.tl ? 'Học phí và sách' : 'Học phí', tien: m.tien }] : m.k === 'ao' ? [{ nd: 'Áo đồng phục ' + m.sz.map(function (x) { return 'size ' + x.s + ' × ' + x.n; }).join(', '), tien: m.sz.reduce(function (s, x) { return s + x.n * x.gia; }, 0) }] : [{ nd: m.nd, tien: m.tien }]; })) };
       K.goi(q).then(function (j) {
         luu.disabled = false; if (j.ask) { force = true; msg.textContent = j.ask; luu.textContent = 'Vẫn ghi'; return; }
         if (!j.ok) { msg.textContent = j.error || 'Chưa lưu được.'; return; }
-        B.cap(j.hs); K.xong(j, 'Đã ghi ' + vnd(t) + ' của ' + ten(h) + '.' + (mon.hp ? ' ' + (j.hs.con > 0 ? 'Học phí còn ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ học phí.') : '') + (j.luuY ? ' ⚠️ ' + j.luuY : ''), { ngay: q.ngay });
+        B.cap(j.hs); K.xong(j, 'Đã ghi ' + vnd(t) + ' của ' + ten(h) + '.' + (mon.hp ? ' ' + (j.hs.con > 0 ? 'Học phí còn ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ học phí.') : '') + (j.luuY ? ' ⚠️ ' + j.luuY : ''), { ngay: q.ngay, phieu: Object.assign(phieu, { con: mon.hp ? j.hs.con : null }) });
       }).catch(function () { luu.disabled = false; msg.textContent = 'Không kết nối được, chưa chắc đã lưu. ' + K.sau; });
     };
   }
