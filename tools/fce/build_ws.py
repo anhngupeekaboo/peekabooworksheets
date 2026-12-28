@@ -108,7 +108,7 @@ def bai1(b):
 <main class="fx-wrap">
 <section class="fx-box scr">
 <h2><span class="fx-tag">Phần 1</span> Flashcards 2 mặt</h2>
-<p>Chọn <b>Day</b> đang học. Nhìn từ, tự nhớ nghĩa rồi bấm <b>Xem nghĩa</b> để kiểm tra. Lật thẻ để học word formation và phrasal verbs.</p>
+<p>{"Chọn <b>Day</b> đang học. " if len(b["days"]) > 1 else ""}Nhìn từ, tự nhớ nghĩa rồi bấm <b>Xem nghĩa</b> để kiểm tra. Lật thẻ để học word formation và phrasal verbs.</p>
 <div id="fx"></div>
 </section>
 <section class="fx-box">
@@ -121,7 +121,7 @@ def bai1(b):
 </main>
 <script>
 const C={data};
-PKFlashFCE('fx',C,{{table:document.getElementById('fxt'),days:{json.dumps(list(b["days"]))},titles:{titles}}});
+PKFlashFCE('fx',C,{{table:document.getElementById('fxt'){f',days:{json.dumps(list(b["days"]))},titles:{titles}' if len(b["days"]) > 1 else ''}}});
 document.getElementById('prt').addEventListener('click',()=>window.print());
 window.VI_DICT=Object.fromEntries(C.flatMap(c=>[[c.w,c.vi],...c.wf.map(x=>[x[0],x[2]]),...c.pv.map(x=>[x[0],x[1]])]));
 </script>
@@ -136,8 +136,9 @@ def rounds(b):
     """mỗi Day 2 lượt, mỗi lượt tối đa 8 từ"""
     out = []
     for n in b['days']:
-        W = words(b, n); h = -(-len(W) // 2)
-        out += [(n, W[:h]), (n, W[h:])] if len(W) > 8 else [(n, W)]
+        W = words(b, n); h = -(-len(W) // 2); f = b.get('first', {}).get(n)   # first: các từ của lượt đầu khi cần tách từ gần nghĩa
+        if f: out += [(n, [c for c in W if c['w'] in f]), (n, [c for c in W if c['w'] not in f])]
+        else: out += [(n, W[:h]), (n, W[h:])] if len(W) > 8 else [(n, W)]
     return [r for r in out if r[1]]
 
 
@@ -270,14 +271,18 @@ def nwords(s):
 
 IRR = {'found': 'find', 'got': 'get', 'met': 'meet', 'took': 'take', 'taken': 'take', 'went': 'go', 'gone': 'go', 'made': 'make', 'stood': 'stand',
        'came': 'come', 'gave': 'give', 'given': 'give', 'broke': 'break', 'broken': 'break', 'ran': 'run', 'brought': 'bring', 'fell': 'fall',
-       'fallen': 'fall', 'held': 'hold', 'kept': 'keep', 'grew': 'grow', 'grown': 'grow', 'built': 'build', 'spoke': 'speak', 'spoken': 'speak', 'read': 'read'}
+       'fallen': 'fall', 'held': 'hold', 'kept': 'keep', 'grew': 'grow', 'grown': 'grow', 'built': 'build', 'spoke': 'speak', 'spoken': 'speak', 'told': 'tell', 'hung': 'hang', 'dealt': 'deal', 'threw': 'throw', 'thrown': 'throw',
+       'am': 'be', 'is': 'be', 'are': 'be', 'was': 'be', 'were': 'be', 'been': 'be', 'knocked': 'knock', 'ate': 'eat', 'eaten': 'eat'}
 
 
 def same(ans, pv):
-    """'carried out' là một dạng của 'carry out'"""
-    t = ans.lower().split(); h = IRR.get(t[0], t[0]); v = pv.split(); k = v[0]
+    """'carried out' là một dạng của 'carry out'; 'talked me into' là một dạng của 'talk sb into'"""
+    v = pv.split(); k = v[0]
     forms = {k, k + 's', k + 'es', k + 'ed', k + 'd', k + 'ing', k[:-1] + 'ing', k[:-1] + 'ied', k[:-1] + 'ies', k + k[-1] + 'ed', k + k[-1] + 'ing'}
-    return t[1:] == v[1:] and h in forms
+    t = ans.lower().split()
+    if IRR.get(t[0], t[0]) not in forms: return False
+    rest = r'(?:(?:it|them|him|her|me|us|you) )?' + ''.join(r'(?:\S+ ){0,3}' if x in ('sb', 'sth') else re.escape(x) + ' ' for x in v[1:])   # tân ngữ là đại từ đứng giữa
+    return re.fullmatch(rest, ' '.join(t[1:]) + ' ') is not None
 
 
 def answers(text): return [a for m in re.findall(r'\[\[([^\]]+)\]\]', text) for a in m.split('|')]
@@ -310,23 +315,22 @@ def check(b):
     w = b['wf']
     gaps = re.findall(r'\[\[([^\]]+)\]\]\{([A-Z]+)\}', w['text'])
     if len(gaps) != len(w['ex']) or len(gaps) != len(re.findall(r'\[\[', w['text'])): bad.append('Word formation B: số chỗ trống khác số lời giải thích')
-    fam = {}
-    for c in C:
-        F = {c['w'].lower()} | {x[0].lower() for x in c['wf']}
-        for x in F: fam.setdefault(x, set()).update(F)
+    # họ từ trên thẻ của các buổi từ đầu khoá đến hết cụm này (ôn cuốn chiếu được dùng lại họ từ của buổi trước)
+    FAM = [{c['w'].lower()} | {x[0].lower() for x in c['wf']} for n in D.DAYS if n <= max(b['days']) for c in D.cards(n)]
+    forms = lambda a: {a, a[:-1] if a[-1] in 'sd' else a, a[:-2] if a.endswith('ed') else a}   # số nhiều, quá khứ của một từ trong họ
     for ans, st in gaps:
-        a = ans.lower(); plural = a[:-1] if a.endswith('s') else a
-        if not ({a, plural} & fam.get(st.lower(), set())): bad.append(f'Word formation B: "{ans}" ({st}) không thuộc họ từ trên thẻ của 2 buổi')
+        a = ans.split('|')[0].lower()
+        k = st.lower(); root = k[:max(3, len(k) - 1)]   # LIKE ~ liking, PASS ~ passenger
+        if not any(forms(a) & F and any(t == k or t.startswith(root) for m in F for t in m.split()) for F in FAM): bad.append(f'Word formation B: "{ans}" ({st}) không thuộc họ từ trên thẻ')
     for i, q in enumerate(w['mcq']):
-        a = q[1][q[2]].lower(); plural = a[:-1] if a.endswith('s') else a
-        if not any({a, plural} & F for F in fam.values()): bad.append(f'Word formation A{i+1}: "{a}" không thuộc họ từ trên thẻ của 2 buổi')
+        if not any(forms(q[1][q[2]].lower()) & F for F in FAM): bad.append(f'Word formation A{i+1}: "{q[1][q[2]]}" không thuộc họ từ trên thẻ')
     for i, (a, key, s, ex) in enumerate(b['kwt']['items']):
         for ans in answers(s):
             n = nwords(ans)
             if not 2 <= n <= 5: bad.append(f'Part 4 B{i+1}: "{ans}" có {n} từ')
             if not re.search(rf'\b{key.lower()}\b', ans.lower()): bad.append(f'Part 4 B{i+1}: "{ans}" thiếu từ khoá {key}')
     for i, q in enumerate(b['kwt']['mcq']):
-        key = re.search(r'<b class="kk">([A-Z]+)</b>', q[0]); ans = q[1][q[2]]
+        key = re.search(r'<b class="kk">([A-Z’]+)</b>', q[0]); ans = q[1][q[2]]
         if not key: bad.append(f'Part 4 A{i+1}: thiếu từ khoá'); continue
         if not 2 <= nwords(ans) <= 5 or not re.search(rf'\b{key[1].lower()}\b', ans.lower()): bad.append(f'Part 4 A{i+1}: đáp án sai luật')
     return bad
