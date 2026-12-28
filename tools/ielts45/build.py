@@ -41,6 +41,7 @@ for d in DAYS:   # link bài nghe luyện thêm: tính lại số trang sau khi 
 KH = int(sys.argv[sys.argv.index('--khoa') + 1]) if '--khoa' in sys.argv else 0   # 0: khóa 72 Day · 1, 2, 3: ba khóa 30 Day dựng từ cùng nguồn (bakhoa.py)
 ONLY = int(sys.argv[sys.argv.index('--only') + 1]) if '--only' in sys.argv else 0
 XL = '--xl' in sys.argv   # chỉ dựng bài kiểm tra xếp lớp của khóa (xeplop.py)
+DAYS72 = DAYS
 if KH: DAYS = bakhoa.course(DAYS, KH, ONLY, XL)
 TEN = bakhoa.KHOA[KH]['ten'] if KH else 'IELTS 4.0–5.5'; PRE = bakhoa.pre(KH) if KH else 'ielts-45-day'
 OLD = lambda d: d.get('old', d['day'])   # Day tương ứng trong khóa 72 Day: tốc độ bài nghe và luật nghe một lần theo đó
@@ -497,6 +498,7 @@ if __name__ == '__main__':
     if '--audio' in sys.argv:
         os.makedirs('/tmp/i45_tts', exist_ok=True); asyncio.run(PC.tts_jobs(jobs))
         for j in joins: concat(*j)
+        if KH and not XL: print('tiếng: %d file dùng lại nguyên của khóa 72 Day · %d file thu mới ở các Day cũ (lời đọc đã sửa)' % bakhoa.giu_tieng(ROOT, DAYS72, DAYS, KH))
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *made] + (['--emoji', '/tmp/emo/package/assets'] if os.path.isdir('/tmp/emo/package/assets') else []), check=True)
     english(made)
     if KH: bakhoa.gom_tieng(ROOT, made, KH)   # tiếng của từ khóa trước: chép vào chính trang đó

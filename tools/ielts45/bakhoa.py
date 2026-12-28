@@ -323,6 +323,26 @@ def course(DAYS, k, only=0, xl=False):
 
 
 # ------------------------------------------------------------ tiếng của thẻ ôn từ khóa trước: chép vào chính trang đó, để mỗi khóa đứng riêng
+def giu_tieng(root, DAYS, days, k):
+    """các Day cũ: lời đọc không đổi thì dùng lại đúng file tiếng của khóa 72 Day (cùng một file, không thu lại); lời đọc có đổi thì giữ file mới"""
+    loi = lambda x: json.dumps([x.get('audio'), x.get('segs'), [[v[0], v[2], v[4]] for v in x['vocab']] if x.get('t') == 'flash' else None], ensure_ascii=False, sort_keys=True, default=str)
+    cu = moi = 0
+    for d in days:
+        if d.get('xl') or d.get('moi'): continue
+        o = DAYS[d['old'] - 1]
+        for part, suf in (('cls', ''), ('hw', '-ve-nha')):
+            sh = CHEN.get((k, d['day']), 0) if part == 'cls' else 0   # trang ôn chèn ở đầu buổi: các trang cũ lùi một số
+            for n, x in enumerate(d[part], 1):
+                if n <= sh: continue
+                a, b = f'{root}/ielts-45-day{d["old"]}{suf}/bai-{n - sh}/audio', f'{root}/{pre(k)}{d["day"]}{suf}/bai-{n}/audio'
+                if not os.path.isdir(b): continue
+                eq = loi(x) == loi(o[part][n - sh - 1])
+                for f in os.listdir(b):
+                    if not f.endswith('.mp3'): continue
+                    if (eq or re.fullmatch(r'a[0-9a-f]{8}\.mp3', f)) and os.path.exists(f'{a}/{f}'): shutil.copyfile(f'{a}/{f}', f'{b}/{f}'); cu += 1
+                    else: moi += 1
+    return cu, moi
+
 XREF = re.compile(r'\.\./\.\./ielts-(\d{4})-day(\d+)/bai-(\d+)/audio/([a-z]\d+\.mp3)')
 
 def gom_tieng(root, made, k):
