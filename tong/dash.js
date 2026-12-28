@@ -210,7 +210,8 @@
       return x;
     }
     var gioOf = function (c, wd) { return (c.gio && c.gio[wd]) || ''; };
-    var dayOf = function (c, wd, ds) { return String(c.days || '').split(/\s*–\s*/).indexOf(wd) >= 0 && !(c.last && c.last < ds); };
+    /* lớp chưa học buổi nào (khoá mới mở giữa tuần) chỉ hiện từ ngày buổi 1 trên lịch */
+    var dayOf = function (c, wd, ds) { return String(c.days || '').split(/\s*–\s*/).indexOf(wd) >= 0 && !(c.last && c.last < ds) && !(!c.buoi && c.d0 && c.d0 > ds); };
     /* ô vàng LỚP PHỤ ĐẠO trong ca của nó */
     function pdTile(s) {
       return el('button', { type: 'button', class: 'pd-mc pd-pd', onclick: function () { goPd(s.d + '|' + s.gio + '|' + s.gv); } }, [el('h3', {}, ['LỚP PHỤ ĐẠO']), el('p', { style: 'font-weight:800' }, [short(s.gv)]), el('p', {}, [s.off ? 'Nghỉ: ' + s.off : s.n + ' bé đăng ký'])]);

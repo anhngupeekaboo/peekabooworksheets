@@ -38,7 +38,7 @@ Q What have you got in your school bag? | I've got some books and a pencil case.
 > Those are my keys on the table.
 > She is not from Russia.
 > We haven't got a camera.
-> Are your parents in the living room?
+> Are your parents in the living room? | living-room
 == movers-a-day30 | Final review + Speaking Test | MOVERS A2 - PART 2 | MOVERS A2 - PART 1 | movers-a:16-29
 V history | the school subject about the past | môn lịch sử
 V science | the school subject about plants, animals and the world | môn khoa học
@@ -168,7 +168,7 @@ V pack up | to put your things in bags before you go | thu dọn đồ
 > It was sunny and warm at the beach.
 > My rabbit is smaller than your cat.
 > We went to the countryside last summer.
-> I didn't ride an elephant on holiday.
+> I didn't ride an elephant on holiday. | elephant
 > What was the weather like in winter?
 > She is more famous than her sister.
 == movers-c-day26-30 | Final review: 10 formulas + Speaking Test | MOVERS C2 - PART 4 | MOVERS C2 - PART 2 | movers-c:1-11

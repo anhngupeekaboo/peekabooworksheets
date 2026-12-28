@@ -3,6 +3,7 @@
 .psg h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e}.psg p{margin:0 0 10px}
 .pr-q{flex:1;min-width:0;line-height:1.7}
 .pr-ntc{display:block;max-width:440px;background:#fff;border:2px solid #33479e;border-radius:12px;padding:10px 14px;margin:2px 0 8px;font-weight:700;white-space:pre-line;box-shadow:0 3px 0 #dfe5fb}
+.pr-ntc img{display:block;max-width:100%;height:auto}
 .pr-note{background:#fff;border:2px dashed #9fbdf0;border-radius:14px;padding:10px 14px;margin:8px 0;line-height:1.6}
 .pr-au{width:100%;max-width:440px;height:40px;display:block;margin:4px 0 8px}
 .pr-top{position:sticky;top:0;z-index:4;background:#fff;border:2px solid #a8e6d2;border-radius:14px;padding:8px 12px;margin:0 0 10px}

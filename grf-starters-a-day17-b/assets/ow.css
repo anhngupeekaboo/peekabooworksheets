@@ -26,3 +26,5 @@
 .ow-lk{position:absolute;font-size:22px;text-decoration:none}
 .ujbox{margin:8px 0 0 34px}
 @media print{.ow-sw{overflow:visible}}
+/* điện thoại: dòng nối mà vế bên phải chỉ có chữ (nghĩa của từ) thì xếp dọc, nghĩa nằm trên, ô trả lời nằm dưới, để chữ không bị ép thành cột hẹp */
+@media (max-width:560px){.ow-mrow:not(:has(.ow-med img)){grid-template-columns:1fr;gap:6px}.ow-mrow:not(:has(.ow-med img)) .ow-med{order:-1}.ow-mrow:not(:has(.ow-med img)) .ow-t{font-size:16px;overflow-wrap:anywhere}}

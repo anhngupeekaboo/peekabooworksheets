@@ -170,12 +170,12 @@
    "pics": {
     "Which day comes before Monday?": "pk-day-before-monday.jpg",
     "Which day comes after Wednesday?": "pk-day-after-wednesday.jpg",
-    "Which day comes between Friday and Sunday": "pk-day-between.jpg",
-    "If today is Wednesday , what day was it yesterday?": "pk-day-yesterday.jpg",
-    "Which List shows day of the week in correct order": "pk-day-list.jpg",
+    "Which day comes between Friday and Sunday?": "pk-day-between.jpg",
+    "If today is Wednesday, what day was it yesterday?": "pk-day-yesterday.jpg",
+    "Which list shows the days of the week in the correct order?": "pk-day-list.jpg",
     "If today is Thursday, what day will it be tomorrow?": "pk-day-tomorrow.jpg",
-    "If today is Monday, what day will it be day after tomorrow?": "pk-day-after-tomorrow.jpg",
-    "If today is Saturday, what day was it day before yesterday?": "pk-day-before-yesterday.jpg",
+    "If today is Monday, what day will it be the day after tomorrow?": "pk-day-after-tomorrow.jpg",
+    "If today is Saturday, what day was it the day before yesterday?": "pk-day-before-yesterday.jpg",
     "What day is missing?": "pk-day-missing-2.jpg",
     "I see the tree. I can climb it": "pk-tree-climb.jpg",
     "Where is the ball?": "pk-ball-where.jpg",
@@ -194,7 +194,7 @@
    ],
    "emoji": "👴",
    "pics": {
-    "who is this?": "pk-who-is-this.jpg",
+    "Who is this?": "pk-who-is-this.jpg",
     "How old is he?": "pk-how-old-he.jpg",
     "How old is she?": "pk-how-old-she.jpg"
    }

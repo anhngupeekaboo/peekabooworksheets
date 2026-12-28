@@ -387,6 +387,9 @@ const { chromium } = require('playwright');
         r = subprocess.run(['gs', '-q', '-o', t, '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.5', '-dPDFSETTINGS=/printer', out]) if shutil.which('gs') else None
         if r and r.returncode == 0 and os.path.getsize(t) < os.path.getsize(out): os.replace(t, out)
         elif os.path.exists(t): os.remove(t)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    from pdf_watermark import mark
+    for _, out, _, _ in spec: mark(out)  # mọi file PDF tải về phải có watermark logo Peekaboo
 
 # ---------------------------------------------------------------- main
 ASSETS = ['peek.js', 'peek.css', 'day6.js', 'day6.css', 'bank.js', 'bank.css', 'hub.css', 'logo-icon.png']

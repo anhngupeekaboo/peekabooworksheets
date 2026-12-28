@@ -198,7 +198,7 @@ BLOCKS.append(dict(
         mrub='✅ Câu chuyện hay: bối cảnh (past continuous) → bất ngờ (Suddenly…) → cảm xúc → kết thúc (In the end…).',
         mcq=[
             ['We ___ football in the park when it started to rain.', ['played', 'were playing', 'play'], 1, 'Hành động đang diễn ra → <b>were playing</b>.'],
-            ['___ I was walking home, I saw a strange light.', ['While', 'When', 'Then'], 0, '<b>While</b> + past continuous.'],
+            ['___ I was walking home, I saw a strange light.', ['While', 'During', 'Then'], 0, '<b>While</b> + past continuous.'],
             ['___ the end, everyone was safe.', ['At', 'In', 'On'], 1, '<b>In the end</b>.'],
             ['As soon ___ I heard the noise, I ran outside.', ['as', 'that', 'when'], 0, '<b>as soon as</b>.'],
             ['I was really ___ before my first match.', ['nervous', 'nervously', 'nerve'], 0, 'Tính từ sau be → <b>nervous</b>.'],
