@@ -9,8 +9,10 @@ var LC_TOPIC = {
   'TINYKIDS A': ['NUMBERS', 'COLORS', 'ALPHABET'], 'SMARTKIDS A': ['ACTIONS', 'SCHOOL THINGS', 'TOYS'], 'SMARTKIDS B': ['FAMILY', 'FEELINGS', 'ZOO ANIMALS'],
   'SUPERKIDS A': ['SHAPES', 'ABOUT ME', 'ALPHABET'], 'PRE STARTERS A': ['SCHOOL THINGS', 'TOYS', 'BODY'], 'PRE STARTERS B': ['JOBS', 'THE PARK', 'FAMILY'],
   'STARTERS A': ['CLOTHES', 'MY HOUSE', 'MY LUNCHBOX'], 'STARTERS B': ['MY FRIENDS + SHAPES', 'THE ZOO', 'FOOD AND DRINKS'], 'STARTERS C': ['MY BEDROOM', 'VERBS', 'THE BEACH'] };
-var LC_NEXT = { TINYKIDS: 'SMARTKIDS', SMARTKIDS: 'PRE STARTERS', SUPERKIDS: 'STARTERS', 'PRE STARTERS': 'STARTERS', STARTERS: 'MOVERS', MOVERS: 'FLYERS', FLYERS: 'KET', KET: 'PET', PET: 'FCE' };
+var LC_NEXT = { TINYKIDS: 'SMARTKIDS', SMARTKIDS: 'PRE STARTERS', SUPERKIDS: 'STARTERS', 'PRE STARTERS': 'STARTERS', STARTERS: 'GRF STARTERS', 'GRF STARTERS': 'MOVERS', MOVERS: 'GRF MOVERS', 'GRF MOVERS': 'FLYERS', FLYERS: 'GRF FLYERS', 'GRF FLYERS': 'KET', KET: 'PET', 'GRF KET': 'PET', PET: 'FCE', 'GRF PET': 'FCE' };   /* giống NEXT trong office/center.js và bảng lộ trình. Cô chốt 28/12/2026: STARTERS C → GRF STARTERS A, GRF STARTERS C → MOVERS A */
 var LC_CUOI = { TINYKIDS: 'A', SUPERKIDS: 'B', 'PRE STARTERS': 'B' };   /* khoá cuối của cấp độ, không ghi = C */
+/* Cô chốt 28/12/2026: hết khoá thì lịch KHÔNG tự ghi tên khoá mới. Ô ghi "CHỜ XẾP LỚP · <lớp cũ>", giữ ca, phòng, cô; văn phòng xếp lớp xong mới có tên khoá mới. Không có ngoặc vuông nên bảng lương, danh sách lớp không đếm */
+var LC_CHO = 'CHỜ XẾP LỚP · ';
 var LC_24 = ['GRF MOVERS B32', 'GRF MOVERS B9'];   /* lớp còn học lộ trình cũ 24 buổi, giống giaovien/cls.js */
 function lcUp_(s) { return String(s == null ? '' : s).toUpperCase().replace(/\s+/g, ' ').trim(); }
 function lcName_(m) { return lcUp_(m).replace(/\s*-\s*/g, ' ').replace('TYNIKIDS', 'TINYKIDS').replace(/\s+/g, ' ').replace(/([A-D]) (\d)/, '$1$2'); }
@@ -27,6 +29,7 @@ function lcParse(t) {
   if (!s.trim()) return o;
   var m, h = one.match(LC_HS), nums = one.match(/\[(\d+)\]/g);
   if (/PHỤ ĐẠO/i.test(one)) o.k = 'pd';
+  else if (/CHỜ XẾP LỚP/i.test(one)) { o.k = 'cho'; m = one.match(LC_NAME); o.cu = m ? lcName_(m[1]) : ''; o.ten = LC_CHO + o.cu; }
   else if (/BỔ TRỢ/i.test(one)) { o.k = 'bt'; o.ten = lcUp_(one.replace(/^\s*\d+\s*B?\s*_/i, '').replace(/\s+-\s.*$/, '').replace(/\s*\[.*$/, '')); o.n = nums ? +nums[0].replace(/\D/g, '') : 0; }
   else if (nums && (m = one.match(LC_NAME))) {
     o.k = 'lop'; o.ten = lcName_(m[1]); o.n = +nums[nums.length - 1].replace(/\D/g, ''); if (h) o.hs = +h[2];
@@ -55,11 +58,11 @@ function lcSetOne(one, ten, cd, n) {
   return one.slice(0, m.index) + (lcName_(m[1]) === ten ? m[0] : ten) + mid + '[' + n + ']' + x[5];
 }
 function lcTopic(ten, n) { var t = LC_TOPIC[lcCourse_(ten)]; return t ? t[Math.min(2, Math.floor((n - 1) / 8))] : ''; }
-/* khoá tiếp theo (gợi ý): A → B → C, hết khoá cuối thì lên cấp, giữ số lớp */
+/* khoá tiếp theo, chỉ để gợi ý lúc xếp lớp, lịch không tự ghi: A → B → C, hết khoá cuối thì lên cấp theo bảng lộ trình (sách chính C → GRF A cùng cấp, GRF C → khoá A cấp kế tiếp), giữ số lớp */
 function lcNextTen(ten) {
-  var m = ten.match(/^(GRF )?(.+) ([A-D])(\d+)$/); if (!m) return ten;
-  if (m[3] < (LC_CUOI[m[2]] || 'C')) return (m[1] || '') + m[2] + ' ' + (m[3] === 'A' ? 'B' : 'C') + m[4];
-  return (m[1] || '') + (LC_NEXT[m[2]] || m[2]) + ' A' + m[4];
+  var m = ten.match(/^(.+) ([A-D])(\d+)$/); if (!m) return ten;
+  if (m[2] < (LC_CUOI[m[1]] || 'C')) return m[1] + ' ' + (m[2] === 'A' ? 'B' : 'C') + m[3];
+  return (LC_NEXT[m[1]] || m[1]) + ' A' + m[3];
 }
 /* buổi TEST của khoá; had = các buổi đã test trong khoá này */
 /* lớp KET, PET còn học lộ trình 2026 (cùng danh sách Y26 trong giaovien/cls.js); lớp KET, PET khác học Compact: Speaking test buổi 14, 30 */
@@ -78,9 +81,9 @@ function lcBump(t, had) {
   if (p.k === 'bt') return one.replace(/\[(\d+)\]/g, function (m, n) { return '[' + (+n + 1) + ']'; }) + '\n' + p.rest;
   if (p.k === 'pd') return lcRestNoTa_(one) + (p.rest ? '\n' + lcRestNoTa_(p.rest) : '');
   if (p.k !== 'lop') return lcOn(t);
-  var ten = p.ten, n = p.n + 1, moi = false; if (n > lcTotal(ten)) { ten = lcNextTen(ten); n = 1; moi = true; }
-  var cd = lcTopic(ten, n) || (moi ? '' : p.cd); if (!moi && p.n && Math.floor((p.n - 1) / 8) === Math.floor((n - 1) / 8)) cd = p.cd || cd;
-  return lcSetOne(one, ten, cd, n) + '\n' + lcRest(p.gv, lcTests(ten, one, moi ? [] : had).indexOf(n) >= 0, '');
+  var ten = p.ten, n = p.n + 1; if (n > lcTotal(ten)) return LC_CHO + ten + '\n' + p.gv;
+  var cd = lcTopic(ten, n) || p.cd; if (p.n && Math.floor((p.n - 1) / 8) === Math.floor((n - 1) / 8)) cd = p.cd || cd;
+  return lcSetOne(one, ten, cd, n) + '\n' + lcRest(p.gv, lcTests(ten, one, had).indexOf(n) >= 0, '');
 }
 function lcRestNoTa_(s) { return s.replace(/(?:\s*[+\-]\s*[^\s+\-]+\s+TA)+\s*$/i, ''); }
 function lcCmp_(a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.gio < b.gio ? -1 : a.gio > b.gio ? 1 : a.r - b.r; }
@@ -90,12 +93,12 @@ function lcId(c) { return c.d + '|' + c.r; }
 /* gom các ô thành từng lớp, nối luôn khi lớp lên khoá mới (GRF STARTERS A36 [24] → MOVERS A36 [1]: cùng số lớp, cùng ca, cùng hàng hoặc cùng thứ) */
 function lcSeries(cells) {
   var by = {}, out = [];
-  cells.slice().sort(lcCmp_).forEach(function (c) { var p = lcParse(c.t); if (p.k !== 'lop' && p.k !== 'bt') return; (by[p.ten] = by[p.ten] || { ten: p.ten, k: p.k, ds: [] }).ds.push({ c: c, p: p }); });
+  cells.slice().sort(lcCmp_).forEach(function (c) { var p = lcParse(c.t); if (p.k !== 'lop' && p.k !== 'bt' && p.k !== 'cho') return; (by[p.ten] = by[p.ten] || { ten: p.ten, k: p.k, ds: [] }).ds.push({ c: c, p: p }); });
   var L = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return lcCmp_(a.ds[0].c, b.ds[0].c); });
   L.forEach(function (y) {
     var f = y.ds[0], so = (y.ten.match(/\d+$/) || [])[0], x = null;
-    if (y.k === 'lop' && f.p.n === 1) x = out.filter(function (z) {
-      var e = z.ds[z.ds.length - 1]; if (z.k !== 'lop' || (z.ten.match(/\d+$/) || [])[0] !== so || lcCmp_(e.c, f.c) >= 0) return false;
+    if (y.k === 'lop' && f.p.n === 1 || y.k === 'cho') x = out.filter(function (z) {
+      var e = z.ds[z.ds.length - 1]; if (z.k !== 'lop' || (z.ten.match(/\d+$/) || [])[0] !== so || lcCmp_(e.c, f.c) >= 0 || y.k === 'cho' && f.p.cu !== z.ten) return false;
       return z.ds.slice(-6).some(function (u) { return y.ds.slice(0, 6).some(function (v) { return u.c.gio === v.c.gio && (u.c.r === v.c.r || lcDay_(u.c.d) === lcDay_(v.c.d)); }); });
     })[0];
     if (x) { x.ds = x.ds.concat(y.ds); x.ten = y.ten; } else out.push(y);
@@ -114,7 +117,7 @@ function lcUnits_(ds) {
 }
 /* đặt nội dung buổi src vào ô dst: số buổi, chủ đề, TEST đi theo bài; cô dạy và sĩ số giữ theo ngày của ô dst */
 function lcPut_(src, dst) {
-  var a = lcParse(src), b = lcParse(dst); if (a.k === 'bt') return a.one + '\n' + b.rest;
+  var a = lcParse(src), b = lcParse(dst); if (a.k === 'bt') return a.one + '\n' + b.rest; if (a.k === 'cho') return a.one + '\n' + (b.gv || a.gv);
   var rest = a.test ? lcRest(b.gv || a.gv, true, a.ta) : b.test ? b.gv : b.rest; if (!b.gv && !b.ta) rest = a.rest;
   return lcSetHs(a.one, b.hs || a.hs) + '\n' + rest;
 }
@@ -150,7 +153,7 @@ function lcShift(cells, off, on) {
   var out = []; off = off || {}; on = on || {};
   lcSeries(cells).forEach(function (z) { lcShiftOne_(z, off, on, out); });
   cells.forEach(function (c) {   /* phụ đạo, ô khác: chỉ gạch, không dời */
-    var p = lcParse(c.t), id = lcId(c); if (!p.k || p.k === 'lop' || p.k === 'bt') return;
+    var p = lcParse(c.t), id = lcId(c); if (!p.k || p.k === 'lop' || p.k === 'bt' || p.k === 'cho') return;
     if (off[id] != null && !p.off) lcSet_(out, c, lcOff(c.t, off[id])); else if (on[id] && p.off) lcSet_(out, c, lcOn(c.t));
   });
   return out.sort(lcCmp2_);
@@ -182,7 +185,7 @@ function lcExtend(cells, tu, den, nghi) {
     if (z) {
       var o = state(z), same = o.d === x.d && o.src === c.d + p.n + p.ten; /* 2 ca cùng buổi trong ngày */
       var bai = same ? o.cu : o.bai, b = lcParse(bai), gv = main(z, c) || p.gv;
-      t = b.k === 'bt' ? b.one + '\n' + (gv || b.rest) : lcSetHs(b.one, p.hs || b.hs) + '\n' + lcRest(gv, b.test, '');
+      t = b.k === 'cho' ? b.one + '\n' + gv : b.k === 'bt' ? b.one + '\n' + (gv || b.rest) : lcSetHs(b.one, p.hs || b.hs) + '\n' + lcRest(gv, b.test, '');
       if (!same) { o.cu = bai; o.d = x.d; o.src = c.d + p.n + p.ten; if (nghi[x.d] == null) { if (b.test) o.had = o.had.concat([b.n]); o.bai = lcBump(bai, o.had); if (lcParse(o.bai).ten !== b.ten) o.had = []; } }
     } else if (p.k) t = lcBump(c.t);
     if (p.k && nghi[x.d] != null) t = p.k === 'khac' ? '' : lcOff(t, nghi[x.d]);

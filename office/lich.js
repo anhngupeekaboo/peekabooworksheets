@@ -242,14 +242,15 @@
       var goc = more.o || S.o, note = more.note || [];
       if (!ch.length && !more.nghi && !(more.luong || []).length) { open([el('h2', {}, ['Không có gì thay đổi']), el('div', { class: 'lc-a' }, [btn('Đóng', close)])]); return; }
       var after = apply(goc, ch), by = {}, key = [];
-      ch.forEach(function (x) { var q = lcParse(x.cu.trim() ? x.cu : x.moi), z = (q.ten.match(/\d+$/) || [''])[0], ca = slotOf(x.r), k = (z || q.ten || q.one) + '|' + (ca ? ca.r0 : '') + '|' + (q.k !== 'lop' ? q.k : ''); if (!by[k]) { by[k] = { ten: q.ten || q.one, k: q.k, ds: [] }; key.push(k); } by[k].ds.push(x); });
+      ch.forEach(function (x) { var q = lcParse(x.cu.trim() ? x.cu : x.moi), z = (q.ten.match(/\d+$/) || [''])[0], ca = slotOf(x.r), k = (z || q.ten || q.one) + '|' + (ca ? ca.r0 : '') + '|' + (q.k !== 'lop' && q.k !== 'cho' ? q.k : ''); if (!by[k]) { by[k] = { ten: q.ten || q.one, k: q.k, ds: [] }; key.push(k); } by[k].ds.push(x); });
       var li = key.map(function (k) {
         var b = by[k], off = b.ds.filter(function (x) { return lcIsOff(x.moi) && !lcIsOff(x.cu); }), on = b.ds.filter(function (x) { return !lcIsOff(x.moi) && lcIsOff(x.cu); }), f = b.ds[0], L = [];
         if (off.length) L.push('OFF ' + off.map(function (x) { return thu(x.d); }).join(', '));
         if (on.length) L.push('Dạy lại ' + on.map(function (x) { return thu(x.d); }).join(', '));
         var s = b.ds.filter(function (x) { return !lcIsOff(x.moi) && !lcIsOff(x.cu); }).slice(0, 3).map(function (x) {
           var a = lcParse(x.cu), c = lcParse(x.moi), w = [];
-          if (!a.k) return dm(x.d) + ': ' + (c.n ? 'buổi ' + c.n : 'thêm'); if (!c.k) return dm(x.d) + ': xoá buổi ' + (a.n || '');
+          if (!a.k) return dm(x.d) + ': ' + (c.n ? 'buổi ' + c.n : 'thêm'); if (!c.k) return dm(x.d) + (a.k === 'cho' ? ': xoá ô chờ' : ': xoá buổi ' + (a.n || ''));
+          if (a.k === 'cho' && c.k === 'lop') return dm(x.d) + ': ' + c.ten + ' buổi ' + c.n; if (a.k === 'lop' && c.k === 'cho') return dm(x.d) + ': chờ xếp lớp';
           if (a.ten !== c.ten) w.push(a.ten + ' → ' + c.ten); if (a.n !== c.n) w.push('buổi ' + a.n + ' → ' + c.n); if (a.gv !== c.gv) w.push((a.gv ? gvShow(a.gv) : 'chưa có cô') + ' → ' + (c.gv ? gvShow(c.gv) : 'chưa có cô')); if (a.hs !== c.hs) w.push('sĩ số ' + (a.hs || '?') + ' → ' + (c.hs || '?')); if (a.test !== c.test) w.push(c.test ? 'có TEST' : 'bỏ TEST'); if (a.cd !== c.cd && a.n === c.n) w.push('chủ đề ' + (c.cd || 'trống')); if (a.tas.join() !== c.tas.join() && a.n === c.n) w.push('trợ giảng ' + (c.tas.join(', ') || 'trống')); if (x.p.trim() !== x.p2.trim()) w.push('phòng ' + (x.p2.trim() || 'trống'));
           return dm(x.d) + ': ' + (w.join(', ') || 'sửa chữ');
         });
@@ -287,6 +288,7 @@
       }
       if (q.k === 'pd' && q.gv && /^PHỤ ĐẠO - /.test(lcPd(q.gv)) && lcPd(q.gv, q.tas) === lcUp_(q.one + ' ' + q.rest)) return editPd(c, q, ca);
       if (q.k === 'bt' && LC_NAME.test(q.ten)) return editBt(c, q, ca);
+      if (q.k === 'cho' && q.cu) return editCho(c, q, ca);
       if (q.k !== 'lop') return editOther(c, q, ca);
       var F = { hs: inp(q.hs, 'VD: 9', { inputmode: 'numeric' }), ten: inp(q.ten, 'VD: STARTERS A57'), n: inp(q.n, 'VD: 1', { inputmode: 'numeric' }), cd: inp(q.cd, 'VD: MY HOUSE'), gv: gvSelBox(q.gv), p: inp(c.p.trim(), 'VD: F3', { list: 'lc-ph' }), ta: inp(q.ta, 'VD: QUỲNH'), test: el('input', { type: 'checkbox' }) };
       F.test.checked = q.test;
@@ -322,6 +324,31 @@
       styleInp(why);
     }
     function styleInp(i) { i.style.cssText = 'width:100%;height:42px;border:2px solid #E7D68C;border-radius:12px;padding:0 11px;font:700 15px Nunito,sans-serif'; }
+    /* ô "CHỜ XẾP LỚP · <lớp cũ>": hết khoá, giữ chỗ tới khi xếp xong. Ghi lớp mới thì mọi ô chờ từ buổi này về sau thành lịch của lớp mới */
+    function editCho(c, q, ca, kv) {
+      kv = kv || {}; var ds = S.o.filter(function (x) { var y = lcParse(x.t); return y.k === 'cho' && y.cu === q.cu && x.d >= c.d; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.gio < b.gio ? -1 : 1; });
+      var cu = S.o.filter(function (x) { return lcParse(x.t).ten === q.cu; }).pop(), back = function () { edit(c); }, err = el('p', { class: 'lc-err', role: 'alert' }), see = el('div', { class: 'lc-see' });
+      var F = { ten: inp(kv.ten || lcNextTen(q.cu), 'VD: STARTERS B57'), hs: inp(kv.hs != null ? kv.hs : cu ? lcParse(cu.t).hs : '', 'VD: 8', { inputmode: 'numeric' }), n: inp(kv.n || 1, 'VD: 1', { inputmode: 'numeric' }), gv: gvSelBox(kv.gv || q.gv), p: inp(kv.p != null ? kv.p : c.p.trim(), 'VD: F3', { list: 'lc-ph' }) };
+      function val() { var t = lcUp_(F.ten.value), m = t.match(LC_NAME), ten = m && lcName_(m[1]) === lcName_(t) ? lcName_(t) : '', n = +F.n.value || 1; return { hs: +F.hs.value || '', ten: ten, n: n, cd: ten ? lcTopic(ten, n) : '', gv: F.gv.value, test: ten ? lcTests(ten, '', []).indexOf(n) >= 0 : false }; }
+      function show() { var v = val(); see.textContent = 'Ô trên lịch sẽ ghi: ' + (v.ten ? lcBuild(v).replace('\n', ' / ') : '…'); }
+      ['ten', 'hs', 'n', 'gv'].forEach(function (k) { F[k].oninput = F[k].onchange = show; }); show();
+      function save() {
+        var v = val(), fail = !v.ten ? 'Mã lớp cần có cấp độ và số lớp, ví dụ STARTERS A57 hoặc GRF MOVERS B9.' : !(v.n >= 1 && v.n <= lcTotal(v.ten)) ? 'Số buổi cần từ 1 đến ' + lcTotal(v.ten) + '.' : !v.gv ? 'Chọn cô dạy.' : '';
+        if (!fail && S.o.some(function (x) { return x.d >= today && lcParse(x.t).ten === v.ten; })) fail = 'Lớp ' + v.ten + ' đã có trên lịch. Nếu các bé vào học chung lớp đó thì bấm Bỏ các ô chờ.';
+        if (fail) { err.textContent = fail; return; }
+        var t = lcBuild(v), had = [], first = true, truoc = '', p2 = lcUp_(F.p.value), out = ds.map(function (x) {
+          var y = lcParse(x.t); if (!first && x.d !== truoc) t = lcBump(t, had); var z = lcParse(t); if (z.test && had.indexOf(z.n) < 0) had.push(z.n);
+          first = y.off; if (!y.off) truoc = x.d;
+          return { d: x.d, r: x.r, cu: x.t, moi: y.off ? lcOff(t, y.why) : t, p: x.p, p2: x.p.trim() === c.p.trim() && p2 !== c.p.trim() ? p2 : x.p };
+        });
+        confirm('Xếp ' + v.ten + ' sau ' + q.cu + ' từ ' + dm(c.d), out, function () { editCho(c, q, ca, { ten: F.ten.value, hs: F.hs.value, n: F.n.value, gv: F.gv.value, p: F.p.value }); });
+      }
+      function off() { var m = {}; m[id(c)] = 'nghỉ'; confirm('OFF ' + q.ten + ' ' + dm(c.d), lcShift(S.o, m), back); }
+      function bo() { confirm('Bỏ các ô chờ của ' + q.cu + ' từ ' + dm(c.d), ds.map(function (x) { return { d: x.d, r: x.r, cu: x.t, moi: '', p: x.p, p2: x.p }; }), back); }
+      open([el('h2', {}, ['Chờ xếp lớp · ' + q.cu]), el('p', {}, [thu(c.d) + ' · ca ' + ca.gio + '. Lớp ' + q.cu + ' đã hết khoá, ca này đang giữ chỗ cho các bé. Tên lớp mới bên dưới là gợi ý theo lộ trình.']), list('lc-ph', phong()),
+        el('div', { class: 'lc-f' }, [fld('Lớp mới', F.ten, 'w3'), fld('Sĩ số', F.hs), fld('Bắt đầu từ buổi', F.n), fld('Cô dạy', F.gv), fld('Phòng', F.p)]), see, err,
+        el('div', { class: 'lc-a' }, [btn('Xem trước', save, 'on'), btn('Đóng', close), btn('🚫 OFF ngày này', off, 'red'), btn('Bỏ các ô chờ', bo, 'red')])]);
+    }
     function editOther(c, q, ca) {
       var back = function () { edit(c); }, one = inp(q.one, ''), r2 = inp(q.rest, 'VD: MS LAN'), ph = inp(c.p.trim(), 'VD: F3', { list: 'lc-ph' });
       open([el('h2', {}, [q.ten || q.one]), el('p', {}, [thu(c.d) + ' · ca ' + ca.gio]), list('lc-ph', phong()), el('div', { class: 'lc-f' }, [fld('Nội dung', one, 'w6'), fld('Cô dạy', r2, 'w3'), fld('Phòng', ph, 'w3')]),
