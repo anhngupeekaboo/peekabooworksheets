@@ -17,28 +17,72 @@ MAP = {x: (k, n) for k, v in LICH.items() for n, x in enumerate(v, 1)}   # Day c
 CHEN = {(2, 1): 1, (3, 1): 1}   # số trang chèn vào ĐẦU buổi trên lớp (trang ôn khóa trước), để tính lại bai-N của trang flashcard
 pre = lambda k: f'ielts-{KHOA[k]["id"]}-day'
 
-# ------------------------------------------------------------ câu nhắc tới Day của khóa trước: viết lại bằng tay (Day cũ -> [(câu cũ, câu mới)])
+# ------------------------------------------------------------ câu nhắc tới Day, Unit, Mock test của khóa khác: viết lại bằng tay (Day cũ -> [(câu cũ, câu mới)])
 SUA = {
  24: [('Next week, we start Unit 5. It’s about [[animals]], so bring a [[photo]] of your pet.', 'The next course starts with Unit 5. It’s about [[animals]], so bring a [[photo]] of your pet.')],
  25: [('Upgrade of Day 23 · puffins on Skerry Island', 'Upgrade of your trend words · puffins on Skerry Island'),
       ('On Day 23 you wrote “The number rose in 2022”.', 'You can already write “The number rose in 2022”.')],
- 34: [('You will write these in Units 8 and 10.', 'You will write these in Unit 8 and in the next course.')],
- 35: [('You are halfway there.', 'You can do it.'), ('Halfway! Mock test 3', 'Mock test 3'), ('Halfway review – The bus driver’s notebook', 'Review – The bus driver’s notebook'), ('Halfway there', 'After the test'),
-      ('You have learned hundreds of words since Day 1.', 'You have learned a lot of words in this course.')],
- 36: [('Halfway! Mock test 3', 'Mock test 3'), ('Halfway there', 'After the test')],
- 39: [('You met Matching information on Day 11.', 'You already know Matching information.')],
- 48: [('Next week, Unit 9 is about [[water]]. Please bring a [[bottle]], not an umbrella!', 'The next course starts with Unit 9. It’s about [[water]], so bring a [[bottle]], not an umbrella!')],
- 49: [('Your first process on Day 34 · who, which, where', 'The process diagram you already know · who, which, where')],
- 51: [('You know this from Day 34', 'You know this already')],
+ 28: [('Unit 3: markers for time to think. Unit 4: markers for opinions. Today: markers for stories.', 'You may know markers for time to think and markers for opinions. Today: markers for stories.')],
+ 30: [('In Unit 4, the question was “Do you agree?”. Today it is “What is the best way …?”.', 'Some essay questions ask “Do you agree?”. Today the question is “What is the best way …?”.')],
+ 31: [('Upgrade of Unit 2 and Unit 4 · changing a bad habit', 'Upgrade of your essay sentences · changing a bad habit'),
+      ('In Unit 2, you used because, although and which. In Unit 4, you added “instead of”. Today, two more tools!', 'Because, although, which and “instead of” make longer sentences. Today, two more tools!')],
+ 32: [('Main idea, explanation, example, result. You built this in Unit 2 and Unit 4. Now use it with “if”.', 'Main idea, explanation, example, result: the four steps of a body paragraph. Now use them with “if”.')],
+ 33: [('Units 3, 4 and 5 gave you 18 markers. Today, use them', 'You already know a lot of useful markers. Today, use them')],
+ 34: [('You will write these in Units 8 and 10.', 'You will write these in Unit 8 and in the next course.'),
+      ('Bài nêu ý kiến (Unit 4).', 'Bài nêu ý kiến (khóa IELTS 4.0–4.5).')],
+ 35: [('You are halfway there.', 'You can do it.'),
+      ('Halfway! Mock test 3', 'Mock test 3'),
+      ('Halfway review – The bus driver’s notebook', 'Review – The bus driver’s notebook'),
+      ('Halfway there', 'After the test'),
+      ('You have learned hundreds of words since Day 1.', 'You have learned a lot of words in this course.'),
+      ('Everything from Units 1 to 6', 'Everything from Units 5 and 6'),
+      ('12 key words from Units 1 to 6', '12 key words from this course and the course before'),
+      ('Bốn lớp từ Unit 2.', 'Bốn lớp của một đoạn thân bài.')],
+ 36: [('Halfway! Mock test 3', 'Mock test 3'),
+      ('Halfway there', 'After the test'),
+      ('18 common mistakes from Units 1 to 6', '18 common mistakes of IELTS students')],
+ 39: [('You met Matching information on Day 11.', 'You already know Matching information.'),
+      ('🔁 Flashback (Unit 2).', '🔁 Flashback (the course before).')],
+ 40: [('Flashback to Unit 2 · introduction', 'Flashback to the course before · introduction'),
+      ('A flashback to Unit 2! You wrote about advantages and disadvantages a long time ago. Let’s see what you remember.', 'A flashback to the course before! Advantages and disadvantages: let’s see what you remember.')],
+ 43: [('🔁 Flashback (Unit 2).', '🔁 Flashback (the course before).'),
+      ('You know “although” from Unit 2', 'You know “although” already')],
+ 44: [('You have used this since Unit 2', 'You have used this before'),
+      ('Flashback to Unit 1 · a short report', 'Flashback to the course before · a short report'),
+      ('A flashback to Unit 1! Do you remember', 'A flashback to the course before! Do you remember')],
+ 48: [('Next week, Unit 9 is about [[water]]. Please bring a [[bottle]], not an umbrella!', 'The next course starts with Unit 9. It’s about [[water]], so bring a [[bottle]], not an umbrella!'),
+      ('Everything from Units 1 to 8 · the Reading test', 'Everything from Units 5 to 8 · the Reading test')],
+ 49: [('Your first process on Day 34 · who, which, where', 'The process diagram you already know · who, which, where'),
+      ('You know these words from Unit 8', 'You know these words from the course before')],
+ 51: [('You know this from Day 34', 'You know this already'),
+      ('🔁 Flashback (Unit 3).', '🔁 Flashback (an earlier course).')],
  54: [('Do you remember Day 1? You talked about your home there, too.', 'Do you remember your first talk about your home?')],
- 59: [('On Day 47, you learned the four questions of the examiner.', 'You already know the four questions of the examiner.')],
- 60: [('Compare with Mock test 4. How many points did you win or lose?', 'Compare with your last mock test. How many points did you win or lose?'), ('Compare with Mock test 4.', 'Compare with your last mock test.')],
- 61: [('You learned “bigger” on Day 12.', 'You already know “bigger”.'), ('On Day 1, “I live in …” was enough.', 'When you started IELTS, “I live in …” was enough.')],
+ 55: [('🔁 Flashback (Unit 2).', '🔁 Flashback (an earlier course).')],
+ 56: [('Flashback to Unit 3 · a full report', 'Flashback to an earlier course · a full report'),
+      ('A flashback to Unit 3! One table', 'A flashback to an earlier course! One table')],
+ 59: [('On Day 47, you learned the four questions of the examiner.', 'You already know the four questions of the examiner.'),
+      ('🔁 Flashback (Unit 2).', '🔁 Flashback (an earlier course).')],
+ 60: [('Compare with Mock test 4. How many points did you win or lose?', 'Compare with your last mock test. How many points did you win or lose?'),
+      ('Compare with Mock test 4.', 'Compare with your last mock test.'),
+      ('Everything from Units 1 to 10 · the Reading test', 'Everything from Units 9 and 10 · the Reading test')],
+ 61: [('You learned “bigger” on Day 12.', 'You already know “bigger”.'),
+      ('On Day 1, “I live in …” was enough.', 'When you started IELTS, “I live in …” was enough.'),
+      ('Two charts from Unit 5 · comparatives from Unit 3', 'Reports with two charts · comparatives'),
+      ('The upgrade of Unit 1 · 3 questions with A-I-M-E', 'The upgrade of your Part 1 answers · 3 questions with A-I-M-E')],
+ 63: [('🔁 Flashback (Unit 3).', '🔁 Flashback (an earlier course).')],
+ 64: [('whose (Unit 8) links Chart 1 and Chart 2', 'whose links Chart 1 and Chart 2')],
+ 67: [('🔁 Flashback (Unit 3).', '🔁 Flashback (an earlier course).')],
  70: [('Seventy lessons ago, you wrote your first title.', 'Many lessons ago, you wrote your first title.')],
- 71: [('Compare with Mock test 3.', 'Compare with Mock test 5.'), ('compare them with Mock test 3', 'compare them with Mock test 5')],
- 72: [('20 common mistakes from the whole course', '20 common mistakes of IELTS students'), ('Compare Mock test 3 and Mock test 6', 'Compare Mock test 5 and Mock test 6'),
-      ('Seventy-two lessons ago, you opened this page for the first time.', 'Some months ago, you opened this page for the first time.'), ('and I have written twelve reports and twelve essays.', 'and I have written a lot of reports and essays.'),
-      ('Well, everyone, this is our [[last]] dictation.', 'Well, everyone, this is almost our [[last]] dictation.'), ('The last lesson', 'Almost the last lesson')],
+ 71: [('Compare with Mock test 3.', 'Compare with Mock test 5.'),
+      ('compare them with Mock test 3', 'compare them with Mock test 5'),
+      ('Everything from Units 1 to 12', 'Everything from Units 9 to 12'),
+      ('12 key words from Units 7 to 12', '12 key words from this course and the course before')],
+ 72: [('20 common mistakes from the whole course', '20 common mistakes of IELTS students'),
+      ('Compare Mock test 3 and Mock test 6', 'Compare Mock test 5 and Mock test 6'),
+      ('Seventy-two lessons ago, you opened this page for the first time.', 'Some months ago, you opened this page for the first time.'),
+      ('and I have written twelve reports and twelve essays.', 'and I have written a lot of reports and essays.'),
+      ('Well, everyone, this is our [[last]] dictation.', 'Well, everyone, this is almost our [[last]] dictation.'),
+      ('The last lesson', 'Almost the last lesson')],
 }
 # ------------------------------------------------------------ số trang sách: dò với mục lục chính thức của Cambridge (Complete IELTS Bands 4–5 SB: Unit 4 trang 37–45, Review 46–47, Unit 5 trang 48–56, Unit 6 trang 57–65, Review 66–67)
 # Nguồn 72 Day ghi lệch các trang của Unit 4, 5, 6 (ví dụ Unit 6 «SB pages 68–71» trùng với Unit 7). File sách trong Drive là bản scan không đọc được chữ, nên ở ba khóa mới ghi theo Unit và khoảng trang đã dò, không ghi trang của từng phần.
@@ -59,6 +103,9 @@ TRANG = {
 GIU = {72: (1,)}   # Day cũ -> số Day giữ nguyên trong câu chữ: «Day 1» ở buổi cuối khóa 3 là buổi đầu của chính khóa đó
 DAYRE = re.compile(r'\b(Days?) (\d+)((?:(?:, | and |–)\d+)*)')
 SRC = re.compile(r'\.\./\.\./ielts-45-day(\d+)/bai-(\d+)/audio/')
+UNITVI = re.compile(r', Unit (\d+)\.$')
+UNITRE = re.compile(r'(?<!B1 )\bUnits? \d+(?:(?:, | and | to |–)(?:Unit )?\d+)*')
+UNITOK = {'You know this frame from Unit 2, Unit 4 and Unit 6. Only the jobs of the paragraphs are new.'}   # câu thuộc công thức (có trong Formula bank): giữ nguyên
 
 def _walk(o, f):
     """đổi mọi chuỗi trong một Day (giữ nguyên các đối tượng dùng chung như d['lis'], d['on'])"""
@@ -92,12 +139,24 @@ def doi(d, k, log):
         s = f'{m[1]} {one(int(m[2]))}' + ''.join(one(int(x)) if x.isdigit() else x for x in re.findall(r'\d+|, | and |–', m[3]))
         if s != m[0]: log.append((old, m[0], s))
         return s
-    vi = re.compile(r'Từ (?:mới )?của Day (\d+):')
+    vi = re.compile(r'Từ (?:mới )?của Day (\d+):'); ku = lambda n: (n - 1) // 4 + 1   # Unit -> khóa
     def f(s):
         s = SRC.sub(src, s)
+        s = UNITVI.sub(lambda m: m[0] if ku(int(m[1])) >= k else f', khóa {KHOA[ku(int(m[1]))]["ten"]}.', s)   # giải thích đáp án «…, Unit N.»: từ học ở khóa trước
         s = vi.sub(lambda m: m[0] if MAP[int(m[1])][0] == k else f'Từ của khóa {KHOA[MAP[int(m[1])][0]]["ten"]}:', s)   # giải thích đáp án: từ học ở khóa trước
         return DAYRE.sub(num, s)
     _walk(d, f)
+    # còn câu nào nhắc Unit của khóa trước thì báo (trang Formula bank giữ nhóm «From the course before» nên được nhắc)
+    for part in ('cls', 'hw'):
+        for x in d.get(part, []):
+            if str(x.get('title', '')).startswith('Formula bank'): continue
+            def g(s):
+                for m in UNITRE.finditer(s):
+                    if s not in UNITOK and any(int(n) < 4 * k - 3 for n in re.findall(r'\d+', m[0])): log.append((old, 'UNIT', s[max(0, m.start() - 50):m.end() + 50]))
+                return s
+            _walk(x, g)
+    for s in d.get('path', []):
+        if any(int(n) < 4 * k - 3 for m in UNITRE.finditer(s) for n in re.findall(r'\d+', m[0])): log.append((old, 'UNIT', s))
 
 # ------------------------------------------------------------ thẻ ôn từ: từ của khóa trước
 def on_tu(d, k):
@@ -257,6 +316,8 @@ def course(DAYS, k, only=0, xl=False):
         out.append(d)
     if thieu: print(f'{KHOA[k]["ten"]}: chưa soạn', ', '.join(thieu))
     if not only and k > 1: out.append(xep(k))   # dựng cả khóa: có luôn bài kiểm tra xếp lớp
+    for old, a, s in log:
+        if a == 'UNIT': print(f'Day cũ {old}: còn nhắc Unit của khóa trước, cần thêm vào SUA: {s}')
     course.log = log
     return out
 
