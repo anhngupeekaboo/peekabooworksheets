@@ -214,10 +214,10 @@ async function paint(V,part,mount,mode){
    inp=PK.mkGap(Math.max(4.5,String([].concat(q.write)[0]).length*.75+1.5));inp.setAttribute('aria-label','Chữ cần viết');
    tag=h('span',{class:'ans',hidden:true});
    const w=h('span',{class:'flw'},inp,tag);w.style.left=x+'%';w.style.top=y+'%';(pgs[im]||pgs[0]).append(w);
-   it.answered=()=>inp.value.trim()!=='';it.correct=()=>PK.match(inp.value,[].concat(q.write));it.focus=()=>inp.focus();
+   it.lay=()=>inp.value;it.answered=()=>inp.value.trim()!=='';it.correct=()=>PK.match(inp.value,[].concat(q.write));it.focus=()=>inp.focus();
    it.retry=()=>{inp.value='';inp.classList.remove('bad');marks.forEach(m=>m.remove());marks.length=0}}
   else{
-   it.correct=()=>colourOk(q);
+   it.lay=()=>colourAt(q.object);it.correct=()=>colourOk(q);
    it.focus=()=>{pgs[0].scrollIntoView({block:'center'})};
    it.retry=()=>{marks.forEach(m=>m.remove());marks.length=0;
     // wipe paint near this object so the child can colour again

@@ -100,7 +100,7 @@ async function paint(V,part,mount,mode){
  qs.forEach((q,k)=>{
   const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>Question '+q.no+':</b> <span class="k">'+q.keyText+'</span>'+(q.ex?'<br>'+q.ex:'');fbBox.append(fb);
   const it={q,ok:false,locked:false,checked:false,el:pgs[0],
-   answered:()=>painted()>k,correct:()=>paintMap[q.object]===q.colour,
+   lay:()=>paintMap[q.object],answered:()=>painted()>k,correct:()=>paintMap[q.object]===q.colour,
    focus:()=>pgs[0].scrollIntoView({block:'center'}),
    mark:ok=>{it.checked=true;refresh()},
    lock:b=>{it.locked=b},

@@ -156,14 +156,14 @@ async function paint(V,part,mount,mode){
    const inp=PK.mkGap(Math.max(5,String(q.write[0]).length*.75+2));inp.setAttribute('aria-label','Câu '+q.no+': viết chữ');
    const w=h('span',{class:'mvw',style:'left:'+at[0]+'%;top:'+at[1]+'%'},h('small',{},'✎'),inp);pg.append(w);
    const g=PK.gapItem(inp,{a:q.write,ex:' '},{});
-   const it={q,ok:false,locked:false,el:w,answered:()=>g.answered(),correct:()=>g.correct(),focus:()=>{w.scrollIntoView({block:'center'});inp.focus()},
+   const it={q,ok:false,locked:false,el:w,lay:()=>inp.value,answered:()=>g.answered(),correct:()=>g.correct(),focus:()=>{w.scrollIntoView({block:'center'});inp.focus()},
     mark:ok=>{g.mark&&g.mark(ok);w.classList.toggle('ok',ok);w.classList.toggle('bad',!ok)},lock:b=>{it.locked=b;g.lock(b)},
     retry:()=>{g.retry();w.classList.remove('bad')},reveal:()=>{g.reveal&&g.reveal();fb.hidden=false},
     reset:()=>{it.ok=false;it.locked=false;g.reset();w.classList.remove('ok','bad');fb.hidden=true}};
    items.push(it);return}
   const k=colQs.indexOf(q);
   const it={q,ok:false,locked:false,checked:false,el:pg,
-   answered:()=>nCol()>k,correct:()=>Object.entries(map).some(([o,c])=>base(o)===q.object&&c===q.colour),focus:()=>pg.scrollIntoView({block:'center'}),
+   lay:()=>(Object.entries(map).find(([o])=>o!==exObj&&base(o)===q.object)||[])[1],answered:()=>nCol()>k,correct:()=>Object.entries(map).some(([o,c])=>base(o)===q.object&&c===q.colour),focus:()=>pg.scrollIntoView({block:'center'}),
    mark:()=>{it.checked=true;refresh()},lock:b=>{it.locked=b},
    retry:()=>{Object.keys(map).forEach(o=>{if(o!==exObj&&!colourOk(o))delete map[o]});draw();refresh()},
    reveal:()=>{const s=spots[q.object]||spots[q.object+'|2'];if(s){s.classList.add('key');s.dataset.n=q.no;s.style.boxShadow='0 0 0 4px #fff,0 0 0 8px '+(COL[q.colour]||q.colour)}fb.hidden=false},
@@ -210,7 +210,7 @@ async function row(V,part,mount,mode){
   const show=()=>{btns.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===sel)));gap.querySelector('.gv').textContent=sel||'……';gap.classList.toggle('set',!!sel)};
   gap.onclick=()=>{r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),900)};
   const fb=h('div',{class:'fb',hidden:true});fb.innerHTML='<b>'+q.no+'.</b> <span class="k">'+q.answer+'</span>'+(q.why?' – '+q.why:'');fbs.append(fb);
-  const it={ok:false,locked:false,el:r,answered:()=>sel!=null,correct:()=>sel===q.answer,focus:()=>btns[0].focus(),
+  const it={ok:false,locked:false,el:r,lay:()=>sel,answered:()=>sel!=null,correct:()=>sel===q.answer,focus:()=>btns[0].focus(),
    mark:ok=>{[gap,r].forEach(e=>{e.classList.toggle('ok',ok);e.classList.toggle('bad',!ok)})},
    lock:b=>{it.locked=b;btns.forEach(x=>x.disabled=b)},
    retry:()=>{[gap,r].forEach(e=>e.classList.remove('bad'));sel=null;show()},
