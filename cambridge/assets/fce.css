@@ -9,3 +9,11 @@
 .row:has(.kw)>.lab{display:inline;font-weight:inherit}
 .row:has(.kw) .k1{line-height:1.5}
 .row:has(.kw)>input{margin:0 6px;max-width:100%}
+/* Reading Part 7: one heading for each section of the text */
+.story .sec7{margin:14px 0 4px;color:#32469d;font-size:1.05em}
+.story .sec7:first-of-type{margin-top:4px}
+/* Reading Part 5: letters A–D in front of the options, one option on each line */
+.ch.words{counter-reset:opt;display:grid;gap:6px}
+.ch.words>button{counter-increment:opt;text-align:left;justify-content:flex-start;font-weight:600}
+.ch.words>button::before{content:counter(opt,upper-alpha);font-weight:900;margin-right:10px}
+@media print{mark.ev{background:none!important;color:inherit}}
