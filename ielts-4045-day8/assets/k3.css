@@ -13,3 +13,13 @@
 .k3b thead th{background:#fff6d6;color:var(--nv,#33479e);font-weight:800;line-height:1.25}
 .k3b thead small{font-weight:700;color:#75694d}
 .k3b tbody th{background:#fffdf4;color:var(--nv,#33479e);font-weight:900;width:22%}
+/* Formula bank: nhóm đóng chứa công thức của khóa trước */
+.fbp{border:2px dashed #d9c98a;border-radius:16px;background:#fffdf4;margin:6px 0 10px;padding:0 10px}
+.fbp>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 4px;font-weight:800;color:#5b4a12}
+.fbp>summary::-webkit-details-marker{display:none}
+.fbp>summary b{font:800 19px/1.2 "Baloo 2",sans-serif;color:#8a5a00}
+.fbp>summary span{flex:1;white-space:nowrap}
+.fbp>summary em{font-style:normal;font-size:14px;color:#4a5170;white-space:nowrap}
+.fbp>summary::after{content:"▾";font-size:18px;color:#8a5a00}
+.fbp[open]>summary::after{content:"▴"}
+.fbp>summary:focus-visible{outline:3px solid #7dbbf2;outline-offset:2px}

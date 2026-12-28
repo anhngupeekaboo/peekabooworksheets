@@ -172,28 +172,28 @@ NEW['p1'] = dict(
               ['Marco', 'Great. I finish work late on Thursdays.'], ['Anna', 'One more thing. To get your card today, I need to see something with your address on it. A letter from the bank, or a bill.'],
               ['Marco', 'I have my electricity bill here.'], ['Anna', 'Perfect. Here is your card. Welcome to the neighbourhood!']],
        post='Is there a library near your home? What can you do there?'),
- red=dict(t='read', timer=15, title='Extra reading – The town that turns off its lights', sub='Note completion, True / False / Not Given · 11 questions · 15 minutes',
-       say='A small town made a brave choice. Read the notes first, then look for the numbers and the names.',
+ red=dict(t='read', timer=15, title='Extra reading – The town that chose colour', sub='Note completion, True / False / Not Given · 11 questions · 15 minutes',
+       say='A grey town found a new life. Read the notes first, then look for the numbers and the names.',
        pre=[['The notes follow the order of the passage. Where is the answer to question 1 probably?', ['in the last paragraph', 'in the first paragraph', 'in the title'], 1, 'Các câu điền từ đi theo thứ tự của bài.'],
-            ['Gap 1 – “{…}% of street lights”: what kind of answer is it?', ['a number', 'a month', 'a job'], 0, 'Sau chỗ trống là dấu %: cần một con số.'],
+            ['Gap 5 – “about ___ a year”: what kind of answer is it?', ['a number', 'a month', 'a job'], 0, 'Cần một con số: bao nhiêu khách mỗi năm.'],
             ['The passage says the opposite of the statement. You choose …', ['NOT GIVEN', 'TRUE', 'FALSE'], 2, 'Thông tin trái ngược: FALSE.']],
-       ptitle='The town that turns off its lights',
-       text='<p>The small town of Aldermoor has one of the darkest skies in the country, and the locals are proud of it. In 2014, <span class="ev" data-q="1">the town council turned off 80% of the street lights</span> after <span class="ev" data-q="2">11 p.m.</span> The idea came from <span class="ev" data-q="3">a science teacher</span> at the local school, who wanted her pupils to see the stars.</p>\n'
-            '<p>At first, many residents were worried. They thought that dark streets were dangerous. However, <span class="ev" data-q="7">the crime rate did not rise</span>. In fact, it fell slightly in the first two years. The town also saved money: <span class="ev" data-q="4">its electricity bill is now 40% lower</span> than before.</p>\n'
-            '<p>The dark sky soon brought visitors. Every year in <span class="ev" data-q="5">October</span>, Aldermoor holds a Star Festival, and people come from the big cities to look at the night sky. <span class="ev" data-q="9">The three hotels in the town are full for the whole week</span>, and many locals offer rooms in their homes.</p>\n'
-            '<p>The change is good for wildlife, too. <span class="ev" data-q="6">Birds that fly at night</span> no longer lose their way, and there are more insects in the gardens than before.</p>\n'
-            '<p>Not everybody is happy. <span class="ev" data-q="11">Some older people say that they do not go out in the evening any more</span>, because they are afraid of falling. The council listened to them. <span class="ev" data-q="8">The main square and the streets near the hospital stay bright all night</span>, and the town gives a free torch to every resident over seventy.</p>',
+       ptitle='The town that chose colour',
+       text='<p>Ten years ago, Brenmoor was the greyest town on the coast. Its houses were grey, its harbour was grey, and <span class="ev" data-q="7">young people were leaving to find work in the cities</span>. <span class="ev" data-q="1">Only 3,000 residents</span> were left, and half of the shops in the main street were empty.</p>\n'
+            '<p>The change started with one man and one wall. In 2015, <span class="ev" data-q="2">a retired sailor called Ivo Lang</span> painted his house bright yellow, because <span class="ev" data-q="8">his wife could not find it in the fog</span>. His neighbours laughed. Then one of them painted her house blue, and another chose pink.</p>\n'
+            '<p>The town council saw an opportunity. It offered <span class="ev" data-q="3">free paint</span> to every family in the old harbour, with one rule: <span class="ev" data-q="9">two houses next to each other could not have the same colour</span>. In two years, <span class="ev" data-q="4">180 houses</span> changed colour.</p>\n'
+            '<p>Photos of the colourful harbour appeared on the internet, and visitors followed. Today, <span class="ev" data-q="5">about 60,000 tourists</span> come every year. Twelve new cafés and four small hotels opened in the main street, and there are jobs for young people again.</p>\n'
+            '<p>Not everything is perfect. In summer, the narrow streets are crowded, and <span class="ev" data-q="10">the cost of living is rising</span>. Some residents complain that tourists take photos through their windows. However, most locals are proud of their town. <span class="ev" data-q="6">Every May</span>, Brenmoor holds a Colour Festival, when the children choose a new colour for the school.</p>',
        qtitle='Questions 1–6', rub='Complete the notes. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.',
-       qs='<div class="notes"><h3>Aldermoor: the town with a dark sky</h3><ul><li>{1}% of the street lights are off after {2} p.m.</li><li>the idea came from a science {3}</li><li>the electricity bill is {4}% lower than before</li><li>Star Festival: every year in {5}</li><li>good for {6} that fly at night</li></ul></div>'
+       qs='<div class="notes"><h3>Brenmoor: the town that chose colour</h3><ul><li>ten years ago: only {1} residents</li><li>2015: a retired {2} painted his house yellow</li><li>the council gave families free {3}</li><li>{4} houses changed colour in two years</li><li>visitors today: about {5} a year</li><li>Colour Festival: every {6}</li></ul></div>'
           '<h3>Questions 7–11</h3><p>Do the statements agree with the passage? Choose TRUE, FALSE or NOT GIVEN.</p>'
-          '<div class="tfq"><p>{7:no} There is more crime in Aldermoor now than before 2014.</p>{7:tf}</div><div class="tfq"><p>{8:no} The streets near the hospital have lights all night.</p>{8:tf}</div>'
-          '<div class="tfq"><p>{9:no} During the Star Festival, it is easy to find a hotel room in the town.</p>{9:tf}</div><div class="tfq"><p>{10:no} The town sells torches to visitors.</p>{10:tf}</div>'
-          '<div class="tfq"><p>{11:no} Some older residents stay at home in the evening.</p>{11:tf}</div>',
-       ans=[['80'], ['11', 'eleven'], ['teacher'], ['40'], ['October'], ['birds'], ['FALSE'], ['TRUE'], ['FALSE'], ['NOT GIVEN'], ['TRUE']],
-       ex=['turned off <b>80</b>% of the street lights.', 'after <b>11</b> p.m.', 'a science <b>teacher</b> at the local school.', 'its electricity bill is now <b>40</b>% lower.', 'Every year in <b>October</b>.', '<b>Birds</b> that fly at night no longer lose their way.',
-           'the crime rate did not rise, it fell slightly: trái với đề.', 'the streets near the hospital stay bright all night.', 'Ba khách sạn kín phòng cả tuần: trái với đề.', 'Thị trấn tặng đèn pin cho người trên 70 tuổi. Bài không nói có bán cho khách hay không.',
-           'they do not go out in the evening any more.'],
-       post='Would you like your town to turn off its street lights at night? Why or why not?'))
+          '<div class="tfq"><p>{7:no} Ten years ago, many young people were moving away from Brenmoor.</p>{7:tf}</div><div class="tfq"><p>{8:no} Ivo Lang painted his house because he wanted to attract tourists.</p>{8:tf}</div>'
+          '<div class="tfq"><p>{9:no} In the old harbour, two neighbours’ houses can have the same colour.</p>{9:tf}</div><div class="tfq"><p>{10:no} Life in Brenmoor is getting more expensive.</p>{10:tf}</div>'
+          '<div class="tfq"><p>{11:no} Ivo Lang still lives in the yellow house.</p>{11:tf}</div>',
+       ans=[['3,000', '3000', '3.000'], ['sailor'], ['paint'], ['180'], ['60,000', '60000', '60.000'], ['May'], ['TRUE'], ['FALSE'], ['FALSE'], ['TRUE'], ['NOT GIVEN']],
+       ex=['Only <b>3,000</b> residents were left.', 'a retired <b>sailor</b> called Ivo Lang.', 'It offered free <b>paint</b> to every family.', '<b>180</b> houses changed colour.', 'about <b>60,000</b> tourists come every year.', 'Every <b>May</b>, Brenmoor holds a Colour Festival.',
+           'young people were leaving to find work in the cities.', 'Ông sơn nhà vì vợ ông không tìm thấy nhà trong sương mù, không phải để hút khách.', 'two houses next to each other could not have the same colour: trái với đề.', 'the cost of living is rising.',
+           'Bài không nói bây giờ ông sống ở đâu.'],
+       post='Would you like to live in a very colourful town? Why or why not?'))
 
 # ============================================================ c1 · Day 15 · chữa Mock test 1
 NEW['c1'] = dict(
@@ -1131,19 +1131,19 @@ NEW['c2'] = dict(
   dict(t='page', group='Review', boo='tick', title='Reading skills – Who is it?', sub='Matching features: find the name, then the evidence · 20 questions',
        say='In Mock test 2, you matched ideas with people. Here are two more texts. Find the name first, then read the sentences around it!',
        blocks=[{'b': 'text', 'html': '<h3>Text 1 · Three colleagues, three journeys</h3><p><b>Maria Duarte</b> lives 30 kilometres from the office. She used to drive, but the traffic jams made her angry every morning. Two years ago, she changed to the train. The fare is not cheap, but she reads on the way and arrives relaxed.</p>'
-                                    '<p><b>James Whitlock</b> lives only two kilometres away. He has cycled to work for ten years, in sun and rain. He has never bought a car, and he has spent the money that he saved on a holiday every year. His only problem is that there is no shower at the office.</p>'
+                                    '<p><b>James Harker</b> lives only two kilometres away. He has cycled to work for ten years, in sun and rain. He has never bought a car, and he has spent the money that he saved on a holiday every year. His only problem is that there is no shower at the office.</p>'
                                     '<p><b>Dr Hana Sato</b> needs her car, because she visits patients in the villages after work. However, she shares it: every morning, she picks up two colleagues, and they pay for part of the fuel. She thinks that the city should build more car parks near the stations.</p>'},
                {'b': 'set', 'tag': 'Text 1', 'title': 'Who is it? · 10 questions', 'r': '🔎 Choose the right person.',
-                'qs': [('Who has changed the way he or she travels to work?', 'Maria Duarte|James Whitlock|Dr Hana Sato', 'Two years ago, she changed to the train.'),
-                       ('Who travels the shortest distance?', 'James Whitlock|Maria Duarte|Dr Hana Sato', 'lives only two kilometres away.'),
-                       ('Who does something enjoyable during the journey?', 'Maria Duarte|James Whitlock|Dr Hana Sato', 'she reads on the way.'),
-                       ('Who has used the same kind of transport for a decade?', 'James Whitlock|Maria Duarte|Dr Hana Sato', 'for ten years = for a decade.'),
-                       ('Who gets money from other people for the journey?', 'Dr Hana Sato|Maria Duarte|James Whitlock', 'they pay for part of the fuel.'),
-                       ('Who has an idea for the city?', 'Dr Hana Sato|Maria Duarte|James Whitlock', 'the city should build more car parks.'),
-                       ('Who complains about something at the office?', 'James Whitlock|Maria Duarte|Dr Hana Sato', 'there is no shower at the office.'),
-                       ('Who needs a vehicle for the job?', 'Dr Hana Sato|Maria Duarte|James Whitlock', 'she visits patients in the villages.'),
-                       ('Who felt bad in the mornings in the past?', 'Maria Duarte|James Whitlock|Dr Hana Sato', 'the traffic jams made her angry every morning.'),
-                       ('Who has used his or her savings for travel?', 'James Whitlock|Maria Duarte|Dr Hana Sato', 'he has spent the money that he saved on a holiday every year.')]},
+                'qs': [('Who has changed the way he or she travels to work?', 'Maria Duarte|James Harker|Dr Hana Sato', 'Two years ago, she changed to the train.'),
+                       ('Who travels the shortest distance?', 'James Harker|Maria Duarte|Dr Hana Sato', 'lives only two kilometres away.'),
+                       ('Who does something enjoyable during the journey?', 'Maria Duarte|James Harker|Dr Hana Sato', 'she reads on the way.'),
+                       ('Who has used the same kind of transport for a decade?', 'James Harker|Maria Duarte|Dr Hana Sato', 'for ten years = for a decade.'),
+                       ('Who gets money from other people for the journey?', 'Dr Hana Sato|Maria Duarte|James Harker', 'they pay for part of the fuel.'),
+                       ('Who has an idea for the city?', 'Dr Hana Sato|Maria Duarte|James Harker', 'the city should build more car parks.'),
+                       ('Who complains about something at the office?', 'James Harker|Maria Duarte|Dr Hana Sato', 'there is no shower at the office.'),
+                       ('Who needs a vehicle for the job?', 'Dr Hana Sato|Maria Duarte|James Harker', 'she visits patients in the villages.'),
+                       ('Who felt bad in the mornings in the past?', 'Maria Duarte|James Harker|Dr Hana Sato', 'the traffic jams made her angry every morning.'),
+                       ('Who has used his or her savings for travel?', 'James Harker|Maria Duarte|Dr Hana Sato', 'he has spent the money that he saved on a holiday every year.')]},
                {'b': 'text', 'html': '<h3>Text 2 · Three people and their machines</h3><p><b>Mrs Olga Petrov</b>, 71, still uses the sewing machine that her mother bought in 1962. It has no electric parts, and it has never broken down. She has made all her children’s clothes on it, and now she repairs jeans for her neighbours for free.</p>'
                                     '<p><b>Hiro Tanabe</b>, 34, repairs old radios in his free time. He buys them at markets, and he has repaired more than 200. He does not sell them. He gives them to a museum, because he wants children to see how devices worked in the past.</p>'
                                     '<p><b>Sara Bell</b>, 19, designed a lamp at school that turns itself off when nobody is in the room. A company has bought her design, and the lamp will be in the shops next year. She is going to use the money to study at university.</p>'},
