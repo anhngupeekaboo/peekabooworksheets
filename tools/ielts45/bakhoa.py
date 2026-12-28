@@ -1,0 +1,195 @@
+"""Ba khóa 30 Day (IELTS 4.0–4.5, 4.5–5.0, 5.0–5.5) dựng từ CÙNG nguồn với khóa 72 Day.
+Mỗi khóa = 24 Day cũ (đúng thứ tự) + 6 Day mới: 4 buổi luyện đề (p1…p12, một buổi mỗi Unit) và 2 buổi chữa bài thi (c1…c6).
+Sửa một bài trong data_u*.py thì cả khóa 72 Day và ba khóa mới cùng đổi. Trang của khóa 72 Day (ielts-45-day*) không bị đụng tới.
+Dùng: python3 tools/ielts45/build.py --khoa 1|2|3 [--only N] [--audio] [--pdf]   ->   ielts-<id>-day<N>/ và ielts-<id>-day<N>-ve-nha/
+course(DAYS, k) nhận 72 Day đã qua mọi bước của build.py và trả về các Day của khóa k (Day mới chưa soạn thì bỏ qua và báo)."""
+import copy, importlib, json, math, os, re
+import ontu
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+KHOA = {1: dict(id='4045', ten='IELTS 4.0–4.5', mock=(1, 2)), 2: dict(id='4550', ten='IELTS 4.5–5.0', mock=(3, 4)), 3: dict(id='5055', ten='IELTS 5.0–5.5', mock=(5, 6))}
+LICH = {   # số = Day cũ của khóa 72 Day · chữ = Day mới (p: luyện đề của một Unit, c: chữa bài thi thử)
+ 1: [1, 2, 3, 4, 'p1', 5, 6, 7, 8, 9, 'p2', 10, 11, 12, 'c1', 13, 14, 15, 16, 'p3', 17, 18, 19, 20, 21, 'p4', 22, 23, 24, 'c2'],
+ 2: [25, 26, 27, 28, 'p5', 29, 30, 31, 32, 'p6', 33, 34, 35, 36, 'c3', 37, 38, 39, 40, 'p7', 41, 42, 43, 44, 45, 'p8', 46, 47, 48, 'c4'],
+ 3: [49, 50, 51, 52, 'p9', 53, 54, 55, 56, 57, 'p10', 58, 59, 60, 'c5', 61, 62, 63, 64, 'p11', 65, 66, 67, 68, 69, 'p12', 70, 71, 72, 'c6']}
+assert all(len(v) == 30 and [x for x in v if isinstance(x, int)] == list(range(24 * k - 23, 24 * k + 1)) for k, v in LICH.items())
+MAP = {x: (k, n) for k, v in LICH.items() for n, x in enumerate(v, 1)}   # Day cũ hoặc tên Day mới -> (khóa, Day mới)
+CHEN = {(2, 1): 1, (3, 1): 1}   # số trang chèn vào ĐẦU buổi trên lớp (trang ôn khóa trước), để tính lại bai-N của trang flashcard
+pre = lambda k: f'ielts-{KHOA[k]["id"]}-day'
+
+# ------------------------------------------------------------ câu nhắc tới Day của khóa trước: viết lại bằng tay (Day cũ -> [(câu cũ, câu mới)])
+SUA = {
+ 25: [('Upgrade of Day 23 · puffins on Skerry Island', 'Upgrade of your trend words · puffins on Skerry Island'),
+      ('On Day 23 you wrote “The number rose in 2022”.', 'You can already write “The number rose in 2022”.')],
+}
+DAYRE = re.compile(r'\b(Days?) (\d+)((?:(?:, | and |–)\d+)*)')
+SRC = re.compile(r'\.\./\.\./ielts-45-day(\d+)/bai-(\d+)/audio/')
+
+def _walk(o, f):
+    """đổi mọi chuỗi trong một Day (giữ nguyên các đối tượng dùng chung như d['lis'], d['on'])"""
+    if isinstance(o, str): return f(o)
+    if isinstance(o, dict):
+        for a in list(o): o[a] = _walk(o[a], f)
+        return o
+    if isinstance(o, list):
+        for i, v in enumerate(o): o[i] = _walk(v, f)
+        return o
+    if isinstance(o, tuple): return tuple(_walk(v, f) for v in o)
+    return o
+
+def doi(d, k, log):
+    """một Day cũ sang Day của khóa k: số Day trong câu chữ, đường dẫn tiếng của thẻ ôn"""
+    old = d['old']
+    for a, b in SUA.get(old, []):
+        hit = [0]
+        def f(s):
+            if a in s: hit[0] += 1; return s.replace(a, b)
+            return s
+        _walk(d, f); assert hit[0], f'Day {old}: không thấy câu cần sửa: {a}'
+    def src(m):
+        kk, n = MAP[int(m[1])]; return f'../../{pre(kk)}{n}/bai-{int(m[2]) + CHEN.get((kk, n), 0)}/audio/'
+    def num(m):
+        def one(n):
+            kk, nn = MAP[n]
+            if kk != k: raise SystemExit(f'Day {old}: câu nhắc tới Day {n} của khóa khác, cần thêm vào SUA: {m.string[max(0, m.start() - 60):m.end() + 60]}')
+            return str(nn)
+        s = f'{m[1]} {one(int(m[2]))}' + ''.join(one(int(x)) if x.isdigit() else x for x in re.findall(r'\d+|, | and |–', m[3]))
+        if s != m[0]: log.append((old, m[0], s))
+        return s
+    vi = re.compile(r'Từ (?:mới )?của Day (\d+):')
+    def f(s):
+        s = SRC.sub(src, s)
+        s = vi.sub(lambda m: m[0] if MAP[int(m[1])][0] == k else f'Từ của khóa {KHOA[MAP[int(m[1])][0]]["ten"]}:', s)   # giải thích đáp án: từ học ở khóa trước
+        return DAYRE.sub(num, s)
+    _walk(d, f)
+
+# ------------------------------------------------------------ thẻ ôn từ: từ của khóa trước
+def on_tu(d, k):
+    """Word review: từ học ở khóa trước ghi rõ «from the course before» và cho xem nghĩa trước khi hỏi"""
+    lo = 24 * k - 23
+    for x in d['hw']:
+        if x['t'] != 'review' or not x.get('words'): continue
+        tr = [w for w in x['words'] if w['n0'] < lo]
+        if not tr: continue
+        for w in x['words']: w['truoc'] = w['n0'] < lo
+        a = sum(w['age'] == 'w' and not w['truoc'] for w in x['words']); b = sum(w['age'] != 'w' and not w['truoc'] for w in x['words'])
+        x['sub'] = ' · '.join(s for s in (f'{a} words from last week' if a else '', f'{b} words from last month' if b else '', f'{len(tr)} words from the course before') if s)
+        x['say'] = 'Some of these words are from the course before. Read their meanings first, then test yourself!'
+        x['before'] = [w['v'] for w in tr]
+
+# ------------------------------------------------------------ Day 1 của khóa 2 và 3: 10 phút ôn 10 từ và 5 công thức của khóa trước
+ON = {   # khóa -> (10 từ, 5 công thức (Unit, số), phút mới của các bài cũ, 15 câu hỏi)
+ 2: dict(words=['increase', 'decrease', 'remain stable', 'peak', 'gradually', 'sharply', 'affordable', 'opportunity', 'reduce', 'improve'], fs=[(1, 8), (1, 9), (1, 11), (2, 6), (4, 11)], mins=[7, 3, 5, 23, 24, 18],
+         qs=[('Sales went up from 20 to 50. = Sales ___.', 'increased|decreased|remained stable', 'increase: tăng.'),
+             ('The price went down. = There was a [[decrease]] in the price. (d…)', 'decrease: sự giảm. Cũng là động từ: giảm.'),
+             ('The number was 30 in 2020, 30 in 2021 and 30 in 2022. It ___.', 'remained stable|reached a peak|rose sharply', 'remain stable: giữ nguyên, ổn định.'),
+             ('The highest point of a line on a graph is the [[peak]]. (p…)', 'peak: đỉnh, mức cao nhất.'),
+             ('The number rose from 10 to 12 in ten years. It rose ___.', 'gradually|sharply|twice', 'gradually: dần dần, chậm.'),
+             ('The number rose from 10 to 90 in one year. It rose [[sharply]]. (s…)', 'sharply: mạnh, đột ngột.'),
+             ('Students need ___ rooms: rooms that are not too expensive.', 'affordable|available|reliable', 'affordable: giá phải chăng.'),
+             ('A big city gives young people the [[opportunity]] to find a good job. (o…)', 'opportunity: cơ hội.'),
+             ('New bus lanes can ___ traffic jams. Then there are fewer of them.', 'reduce|improve|cause', 'reduce: giảm bớt.'),
+             ('I want to [[improve]] my writing. I want to make it better. (i…)', 'improve: cải thiện.'),
+             ('The line graph [[illustrates|shows]] the number of visitors to a zoo.', 'Mở bài: The graph illustrates + danh từ.'),
+             ('___, the number of visitors rose, while the number of tickets fell.', 'Overall|Looking first|For example', 'Câu ý chung mở bằng Overall.'),
+             ('The figure for cats is 30%, [[compared]] with 12% for birds.', 'compared with: so với.'),
+             ('___ the zoo is expensive, I believe that it is a good place for children.', 'Although|Because|So', 'Hai ý trái ngược: Although.'),
+             ('~This is because animals need a lot of space.', 'This is because + lý do.')]),
+}
+
+def on_dau(d, k, DAYS):
+    c = ON.get(k)
+    if not c: raise SystemExit(f'khóa {k}: chưa soạn phần ôn đầu khóa (ON)')
+    truoc = KHOA[k - 1]['ten']; V = {v[0]: v for o in DAYS[:24 * (k - 1)] for x in o['cls'] if x['t'] == 'flash' for v in x['vocab']}
+    ws = [V[w] for w in c['words']]; F = {}
+    for o in DAYS[:24 * (k - 1)]:   # công thức: lấy ở Formula bank của khóa trước, số và chữ giữ nguyên
+        for x in o['cls']:
+            for b in x.get('blocks', []):
+                if b['b'] == 'bank':
+                    for u, lab, fs in b['units']:
+                        for f in fs: F[(u, f[0])] = (lab, f)
+    rows = ''.join(f'<tr><th>{w[0]}<br><small>{w[1]}</small></th><td>{w[2]}<br><em lang="vi">{w[3]}</em></td></tr>' for w in ws)
+    fr = [(f'Unit {u} · Formula {n}: {F[(u, n)][1][1]}', F[(u, n)][1][2], F[(u, n)][1][3]) for u, n in c['fs']]
+    page = {'t': 'page', 'title': f'Welcome back – Words and formulas from {truoc}', 'group': 'Review', 'boo': 'cheer', 'sub': f'{len(ws)} words and {len(fr)} formulas that you need today · {len(c["qs"])} questions',
+            'say': 'A new course, but not a new start! You already know these words and formulas. Look at them again, then test yourself.',
+            'blocks': [{'b': 'text', 'html': f'<h3>{len(ws)} words from {truoc}</h3><p>Read each word and its meaning. Cover the right side and say the meaning again.</p><table class="form k3w"><tbody>{rows}</tbody></table>'},
+                       {'b': 'recap', 'title': f'{len(fr)} key formulas from {truoc}', 'tip': 'Say your own sentence with each formula.', 'rows': fr},
+                       {'b': 'set', 'tag': 'Check', 'title': f'Words and formulas · {len(c["qs"])} questions', 'r': '✍️ Questions 1–10 are about the words. Questions 11–15 are about the formulas.', 'qs': c['qs']}]}
+    assert len(c['mins']) == len(d['cls']) and 10 + sum(c['mins']) == 90, 'phút của buổi đầu khóa phải cộng đủ 90'
+    d['cls'] = [page] + d['cls']; d['mins'] = [10] + c['mins']
+    d['path'] = [f'{len(ws)} words and {len(fr)} formulas from {truoc}'] + d['path'][1:]
+
+# ------------------------------------------------------------ Day mới
+BT = {m[1]: json.loads(m[2]) for m in re.finditer(r'(\w):(\[\[[\d.,\[\]]+\]\])', re.search(r'const BT=\{(.*?)\};', open(os.path.join(HERE, 'i45.js'), encoding='utf8').read())[1])}
+def band_table(NL, NR):
+    """bảng đổi số câu đúng ra band của một đề thi thử (Listening NL câu, Reading NR câu), cùng công thức với I45.band: không đổi thang điểm"""
+    def cut(k, N):
+        c = []
+        for m, b in BT[k]:
+            x = math.ceil(m * N / 40)
+            if not c or x != c[-1][0]: c.append((x, b))
+        return {b: (f'{x}–{N}' if x < N else str(N)) if i == 0 else (f'{x}–{c[i-1][0]-1}' if c[i-1][0] - 1 > x else str(x)) for i, (x, b) in enumerate(c)}
+    L, R = cut('L', NL), cut('R', NR)
+    return ('<table class="tb k3b"><thead><tr><th>Band</th><th>Listening<br><small>correct answers out of ' + str(NL) + '</small></th><th>Reading<br><small>correct answers out of ' + str(NR) + '</small></th></tr></thead><tbody>'
+            + ''.join(f'<tr><th>{b:.1f}</th><td>{L.get(b, "–")}</td><td>{R.get(b, "–")}</td></tr>' for b in sorted(set(L) | set(R), reverse=True)) + '</tbody></table>')
+
+def moi(key, k, n, DAYS, truoc):
+    """Day mới: lấy nội dung ở moi_k<khóa>.py; những phần dùng lại bài cũ (thẻ từ, đề thi thử) lấy thẳng từ nguồn 72 Day"""
+    try: M = importlib.import_module(f'moi_k{k}')
+    except ModuleNotFoundError: return None
+    if key not in M.NEW: return None
+    d = copy.deepcopy(M.NEW[key]); d['day'] = n; d['old'] = truoc; d['moi'] = key
+    V = {v[0]: (v, o['day'], i, j) for o in DAYS for i, x in enumerate(o['cls'], 1) if x['t'] == 'flash' for j, v in enumerate(x['vocab'], 1) if not (o['day'] > truoc)}
+    first = {}
+    for o in DAYS:   # trang flashcard đầu tiên có từ đó (tiếng của thẻ nằm ở đó)
+        for i, x in enumerate(o['cls'], 1):
+            if x['t'] == 'flash':
+                for j, v in enumerate(x['vocab'], 1): first.setdefault(v[0], (v, o['day'], i, j))
+    for part in ('cls', 'hw'):
+        for i, x in enumerate(d[part]):
+            if x['t'] == 'warm':   # khởi động: thẻ ôn các từ đã học sẽ gặp trong bài hôm nay
+                ws = []
+                for w in x['words']:
+                    v, n0, bi, j = first[w]; assert n0 <= truoc, f'{key}: từ {w} chưa học tới'
+                    kk, nn = MAP[n0]; ws.append({'v': v, 'src': f'../../{pre(kk)}{nn}/bai-{bi + CHEN.get((kk, nn), 0)}/audio/', 'k': j, 'n0': n0, 'age': 'w'})
+                seen = [{'v': v[0]} for v in V.values()]
+                d[part][i] = {'t': 'review', 'group': 'Vocabulary', 'boo': 'cheer', 'title': x['title'], 'sub': x['sub'], 'say': x['say'], 'words': ws, 'vocab': [w['v'] for w in ws], 'quiz': ontu.quiz(ws, seen, n)}
+            for b in x.get('blocks', []):
+                if b.get('model') == '@mock':   # bài mẫu của đề thi thử: lấy nguyên từ đề
+                    o = DAYS[b['of'] - 1]; ms = [(y['title'].replace('Test – ', ''), c['model']) for p in ('cls', 'hw') for y in o[p] for c in y.get('blocks', []) if c['b'] == 'write' and y['title'].startswith('Test – ')]
+                    b['model'] = ''.join(f'<p><b>Sample answer · {t}</b></p>{m}' for t, m in ms); b['chart'] = next(c['chart'] for y in o['cls'] for c in y.get('blocks', []) if c['b'] == 'write' and c.get('chart'))
+                if b['b'] == 'text' and '@bands' in b.get('html', ''):
+                    b['html'] = re.sub(r'@bands:(\d+):(\d+)', lambda m: band_table(int(m[1]), int(m[2])), b['html'])
+            if x.get('from'):   # bài đọc hoặc bài nghe của đề thi thử dùng lại để chữa: lấy nguyên văn từ đề, chỉ đánh dấu chứng cứ theo câu hỏi mới
+                dn, pi = x.pop('from'); o = DAYS[dn - 1]['cls'][pi]
+                if x['t'] == 'read':
+                    t = re.sub(r'</?span[^>]*>', '', o['text']); x['ptitle'] = o['ptitle']
+                    for q, ph in enumerate(x.pop('ev'), 1):
+                        assert t.count(ph) == 1, f'{key}: chứng cứ câu {q} phải có đúng một lần trong bài: {ph}'; t = t.replace(ph, f'<span class="ev" data-q="{q}">{ph}</span>')
+                    x['text'] = t
+                else:
+                    lines = {s for y in DAYS[dn - 1]['cls'] if y['t'] == 'listen' for w, s in y['audio']}
+                    assert all(s in lines for w, s in x['audio']), f'{key}: câu nghe lại phải lấy nguyên từ đề'
+    for a, g in (('lis', 'Extra practice'), ('red', 'Extra reading')):   # Extra practice của Day mới: bài nghe và bài đọc mới, nằm trong phần về nhà
+        d[a]['group'] = g; d['hw'] = d['hw'] + [d[a]]
+    name = lambda t: t.split(' – ', 1)[-1]
+    d['extra'] = [(a[0].upper(), name(d[a]['title']), f"bai-{d['hw'].index(d[a]) + 1}/") for a in ('lis', 'red')]
+    return d
+
+def course(DAYS, k, only=0):
+    out, log, thieu = [], [], []; truoc = 24 * k - 24
+    for n, x in enumerate(LICH[k], 1):
+        if isinstance(x, int): truoc = x
+        if only and n != only: continue
+        if isinstance(x, int):
+            d = copy.deepcopy(DAYS[x - 1]); d['old'] = x; d['day'] = n
+            doi(d, k, log)
+            if k > 1: on_tu(d, k)
+            if n == 1 and k > 1: on_dau(d, k, DAYS)
+        else:
+            d = moi(x, k, n, DAYS, truoc)
+            if d is None: thieu.append(f'Day {n} ({x})'); continue
+        out.append(d)
+    if thieu: print(f'{KHOA[k]["ten"]}: chưa soạn', ', '.join(thieu))
+    course.log = log
+    return out

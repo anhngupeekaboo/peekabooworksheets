@@ -105,6 +105,8 @@ def block(b, K):
             H(f'Unit {u} · {lab}') + B(grid(['No.', 'Formula', 'Example'], [[f'<b>{n}</b>', f'<b>{e(a)}</b><br>{e(f)}', bold(x)] for n, a, f, x in fs], 'fbt'), 'w') for u, lab, fs in b['units'])
     if k == 'gram':
         key = []; h = H(t + ' · 5 minutes') + note(b['tip']) + B(grid(['', 'Form', 'Example'], [[f'<b>{e(a)}</b>', e(f), bold(x)] for a, f, x in b['rows']]), 'w') + qs(b['qs'], key); K.append((t, key)); return h
+    if k == 'score4': return H(t) + B(grid(['Skill', 'My score'], [[f'<b>{e(a)}</b>', f'{line(30)} <small>{e(u)}</small>'] for a, u in b['rows']]), 'w')
+    if k == 'recap': return H(t) + note(b['tip']) + B(grid(['', 'Formula', 'Example'], [[f'<b>{j}</b>', f'<b>{e(a)}</b><br>{e(f)}', bold(x)] for j, (a, f, x) in enumerate(b['rows'], 1)], 'fbt'), 'w')
     if k == 'upgrade':
         K.append(('Better sentences', [(i, strip(x)) for i, (_, x) in enumerate(b['rows'], 1)])); return H('Say it better') + ''.join(B(f'<b class="n">{i}</b> {e(a)}<div class="rl"></div>', 'q') for i, (a, _) in enumerate(b['rows'], 1))
     return ''
@@ -122,7 +124,8 @@ def part_html(d, part, title_of):
         if t == 'flash':
             V = x['vocab']; h = B(grid(['Word', 'Meaning', 'Example'], [vrow(w) for w in V], 'vo'), 'w')
         elif t == 'review':
-            key = []; h = B(grid(['Word', 'Meaning', 'Example'], [vrow(w) for w in x['vocab']], 'vo'), 'w') + H('Check yourself') + note('Cover the table first. Choose the right word or write the missing word.') + qs(x['quiz'], key); K.append(('Word review', key))
+            bf = {v[0]: v[3] for v in x.get('before') or []}   # từ của khóa trước: in kèm nghĩa tiếng Việt
+            key = []; h = B(grid(['Word', 'Meaning', 'Example'], [[r[0], r[1] + (f'<br><em lang="vi">{e(bf[w[0]])}</em>' if w[0] in bf else ''), r[2]] for w in x['vocab'] for r in [vrow(w)]], 'vo'), 'w') + H('Check yourself') + note('Cover the table first. Choose the right word or write the missing word.') + qs(x['quiz'], key); K.append(('Word review', key))
         elif t == 'match':
             V = x.get('vocab', V); W = list(V); random.Random(d['day']).shuffle(W); K.append(('Matching', [(j, w[0]) for j, w in enumerate(W, 1)]))
             h = B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted(w[0] for w in V)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(w[2])}', 'q') for j, w in enumerate(W, 1))
@@ -133,7 +136,7 @@ def part_html(d, part, title_of):
                 h += H(x['ptitle']) + paras(re.sub(r'</?span[^>]*>', '', x['text'])) + H(x['qtitle']) + note(strip(x['rub'])); s = x['qs']
                 for c in re.split(r'(?=<div class="tfq">)|(?=<h3>)', s):
                     if c.strip(): h += B(ins(c), 'q' if 'tfq' in c[:20] else '')
-            else: h += H('Listen and complete') + note(('Listen ONCE only. ' if x['title'].startswith('Test – ') or (part == 'hw' and d['day'] >= 37) else '') + strip(x['rub'])) + B(ins(x['form']))
+            else: h += H('Listen and complete') + note(('Listen ONCE only. ' if x.get('once') or x['title'].startswith('Test – ') or (part == 'hw' and d.get('old', d['day']) >= 37 and not d.get('moi')) else '') + strip(x['rub'])) + (''.join(B(c) for c in re.split(r'(?=<p><b>)', ins(x['form'])) if c.strip()) if d.get('moi') and '<table' not in x['form'] else B(ins(x['form'])))   # Day mới: ghi chú dài được ngắt theo từng nhóm để không tràn trang
             K.append((x.get('qtitle', 'Answers') if t == 'listen' else 'Answers', [(j, a[0]) for j, a in enumerate(x['ans'], 1)]))
         else:
             n = [0]; key = []; h = note('Listen and write the missing words.')
