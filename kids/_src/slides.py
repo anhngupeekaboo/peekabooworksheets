@@ -57,10 +57,11 @@ for lv in ('ket', 'pet'):
 
 # Cấp chưa có ảnh slide, chỉ có video mẫu: mã: (tên, cấp độ, từ Day, tới Day, tiền tố thư mục Day hoặc '')
 VIDEOS = {}
+KET30 = 'b'   # khoá GRF KET đã xếp lại 30 Day: mỗi phần 10 Day nối tiếp, thư mục Day chung một tiền tố
 for x in 'abc':
     for lv in ('ket', 'pet'):
         for i, (a, b) in enumerate([(1, 14), (15, 30)], 1): VIDEOS[f'{lv}-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i}', f'{lv}-{x}', a, b, '')
-    for i in (1, 2, 3): VIDEOS[f'grf-ket-{x}{i}'] = (f'GRF KET {x.upper()}{i}', f'grf-ket-{x}', 1, 30, f'grf-ket-{x}{i}')
+    for i in (1, 2, 3): VIDEOS[f'grf-ket-{x}{i}'] = (f'GRF KET {x.upper()}{i}', f'grf-ket-{x}') + ((10 * i - 9, 10 * i, '') if x in KET30 else (1, 30, f'grf-ket-{x}{i}'))
 
 
 def count(key):

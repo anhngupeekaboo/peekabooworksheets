@@ -24,7 +24,7 @@ LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file vide
     ('ket-b', 'KET B', ['ket-b'], 'KET B', 'KET'),
     ('ket-c', 'KET C', ['ket-c'], 'KET C', 'KET'),
     ('grf-ket-a', 'GRF KET A', ['grf-ket-a1', 'grf-ket-a2', 'grf-ket-a3'], 'GRF KET A', 'KET'),
-    ('grf-ket-b', 'GRF KET B', ['grf-ket-b1', 'grf-ket-b2', 'grf-ket-b3'], 'GRF KET B', 'KET'),
+    ('grf-ket-b', 'GRF KET B', ['grf-ket-b'], 'GRF KET B', 'KET'),   # 30 Day: B1 Day 1–10, B2 Day 11–20, B3 Day 21–30 (tools/grfketb30/move.py)
     ('grf-ket-c', 'GRF KET C', ['grf-ket-c1', 'grf-ket-c2', 'grf-ket-c3'], 'GRF KET C', 'KET'),
     ('pet-a', 'PET A', ['pet-compact-a'], 'PET A', 'PET'),
     ('pet-b', 'PET B', ['pet-compact-b'], 'PET B', 'PET'),
@@ -218,7 +218,11 @@ def slide_link(slug, v):
     return f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else ''
 
 
-def total(slug): return max(x.get('to', x['day']) for x in lpplan.PLANS[slug]) * (len({x['part'][0] + x['part'][1:] for x in lpplan.PLANS[slug]}) if slug.startswith('grf-ket') else 1)
+def total(slug):
+    """số buổi của khoá. GRF KET: cộng số buổi từng phần (khoá 90 buổi: mỗi phần Day 1–30; khoá 30 buổi: mỗi phần 10 Day nối tiếp)"""
+    L = lpplan.PLANS[slug]; last = lambda p: max(x.get('to', x['day']) for x in L if p in ('', x['part']))
+    if not slug.startswith('grf-ket'): return last('')
+    return sum(last(p) - min(x['day'] for x in L if x['part'] == p) + 1 for p in {x['part'] for x in L})
 def count(D): return len({(d['p'], d['dir'] if d['p'] else d['n']) for d in D if d['dir']})
 
 

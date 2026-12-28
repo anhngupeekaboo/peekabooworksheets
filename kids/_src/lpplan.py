@@ -11,6 +11,9 @@ CSS = '.lp td.gv{font-size:12.5pt}.lp td.gv b{color:#33479C}@media(min-width:900
 # Bảng công thức của cấp (FCE FORMULAS) nằm ở formulas.json cạnh plans.json: {slug: [{n, t, p, e, day, new}]}
 OWN = (('rv', '🔁 Spiral review'), ('uoe', '🎯 Use of English'))
 _f = os.path.join(SRC, 'formulas.json'); FORMULAS = json.load(open(_f, encoding='utf-8')) if os.path.exists(_f) else {}
+# Cấp đặt link Mock Test ở cột Lesson · Book pages (cạnh dòng nhắc in đề) thay cho cột Worksheets;
+# bài online ở buổi mock test của các cấp này là bài ôn theo sách, không lấy từ đề, nên không cần dòng nhắc "gửi sau khi thi"
+MOCK_LESSON = {'grf-ket-b'}
 def spiral(slug): return any(x.get('uoe') for x in PLANS.get(slug, []))
 
 
@@ -52,6 +55,7 @@ def rows(slug, name, D, single, AFTER=()):
         if sb: body += ('<br>' if les[1:] else '') + (f'📖 {lines(sb)}' if les else lines(sb))
         if x.get('wb'): body += f'<br><span class=wbk>✏️ Homework:</span> {lines(x["wb"])}'
         if x.get('hd'): body += f'<br><span class=wbk>📄 Handout:</span> {lines(x["hd"])}'
+        if slug in MOCK_LESSON: body += ''.join(mock.links(slug, k) for k in range(n, x.get('to', n) + 1)).replace('margin:0 0 8px', 'margin:8px 0 0')
         bp = BOOKP.get(slug, {}).get('days', {}).get(str(n))  # trang sách của buổi
         if bp: body += f'<span class=bkp>📖 {E(bp)}</span>'
         if not x.get('gr') and 'gr' in up and n <= up['gr'][0]: x = {**x, 'gr': [f"Same as Day {up['gr'][2]}"]}
@@ -70,16 +74,16 @@ def rows(slug, name, D, single, AFTER=()):
             # một ô bài tập cho cả cụm buổi: hàng tiêu đề Unit không được nằm giữa cụm
             for y in L[i + 1:i + size]:
                 if y.get('lesson') and re.match(r'(UNIT|HANDOUT) ?\d*', y['lesson'][0]) and y.get('sb'): raise SystemExit(f'{slug} Day {n}: Unit mới nằm giữa cụm bài')
-            t = ''.join(mock.links(slug, k) for k in range(n, x.get('to', n) + 1))
+            t = '' if slug in MOCK_LESSON else ''.join(mock.links(slug, k) for k in range(n, x.get('to', n) + 1))
             for d in here:
                 a, b = span(d)
-                t += ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER or not AFTER and mock.links(slug, n) and d['dir'] not in ONDAY else '') \
+                t += ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER or not AFTER and slug not in MOCK_LESSON and mock.links(slug, n) and d['dir'] not in ONDAY else '') \
                     + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Worksheets Day {a}{f"–{b}" if b > a else ""}{" (set 2)" if d["dir"].endswith("-b") else ""}</a>' \
                     + ('' if own and a < n else '<ol class=ls>' + ''.join(f'<li><a href="../{d["dir"]}/{u}" target=_blank rel=noopener>{E(s)}</a></li>' for u, s in tidy(d['ex'])) + '</ol>')   # buổi sau của cụm (FCE): chỉ dẫn link cụm, không lặp danh sách bài
                 if d['dir'].startswith('movers-b3-'): t += f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>'
             if not here and n in note and not t: t = E(re.sub(r'^Day [\d–-]+ · ', '', note[n]))
             # đề của các buổi sau trong cùng cụm bài
-            t += ''.join(mock.links(slug, y['day']) for y in L[i + 1:i + size])
+            if slug not in MOCK_LESSON: t += ''.join(mock.links(slug, y['day']) for y in L[i + 1:i + size])
             cell = f'<td rowspan={size}>{own + t or "–"}</td>'
         out += f'<tr><td class=day>DAY<br>{n}{f" – {x['to']}" if x.get('to') else ''}</td><td>{body or "–"}</td><td class=gv>{gv or "–"}</td>{cell}</tr>'
     return out
