@@ -60,5 +60,216 @@
   "favourite adjective/noun": ["favourite", "liked more than any other", "yêu thích"],
   "play tennis verb phrase": ["play tennis", "to hit a ball over a net with a racket", "chơi quần vợt"],
   "cold weather noun phrase": ["cold weather", "days when you need a coat, a hat and gloves outside", "thời tiết lạnh"]
+ },
+ "movers-a/10-11": {
+  "banana": ["banana", "This is a long yellow fruit. Monkeys like eating it and people often have it for breakfast.", ""],
+  "chocolate": ["chocolate", "This is a sweet brown food. Many children like eating it and it is often used in cakes.", ""],
+  "football": ["football", "This is a game that people play with a round ball. Players usually kick the ball with their feet.", ""],
+  "keys": ["keys", "These are small metal things that you use to open and lock doors.", ""],
+  "scarf": ["scarf", "This is a long piece of cloth that you wear around your neck when it is cold.", ""],
+  "wallet": ["wallet", "This is a small thing where people keep money, cards and sometimes photos.", ""],
+  "water bottle": ["water bottle", "This is something that you carry with you so you can drink water when you are thirsty.", ""],
+  "clean": ["clean", "If something is like this, it has no dirt on it.", ""],
+  "dark": ["dark", "If a colour is like this, it is not light. Black is an example.", ""],
+  "dirty": ["dirty", "If something is like this, it is not clean and may have dust or mud on it.", ""],
+  "school bag": ["school bag", "Children carry this to school. They put books, pens and other things in it.", ""],
+  "school books": ["school books", "These are books that children use for learning at school.", ""],
+  "pencil case": ["pencil case", "This is something where children keep their pens, pencils and erasers.", ""],
+  "mobile phone": ["mobile phone", "This is a phone that you can carry with you and use in different places.", ""],
+  "orange": ["orange", "This is a round fruit. People can eat it or drink its juice.", ""],
+  "look": ["look", "To use your eyes to see something or someone.", ""],
+  "hungry": ["hungry", "If you feel like this, you want to eat something.", ""],
+  "course": ["course", "This is a group of lessons that students study over a period of time.", ""],
+  "pair": ["pair", "Two things that belong together and are usually the same.", ""],
+  "school": ["school", "This is a place where children go to learn different subjects.", ""]
+ },
+ "movers-a/25-26": {
+  "history": ["history", "Students learn about people and events from the past in this subject.", ""],
+  "music": ["music", "Students sing songs, play instruments and learn about sounds in this subject.", ""],
+  "catch": ["catch", "You do this when you get on a bus or train to travel somewhere.", "bắt xe, đón xe"],
+  "come": ["come", "You do this when you move towards a person or place.", ""],
+  "meet": ["meet", "You do this when you see and talk to someone for the first time or again.", ""],
+  "see": ["see", "You do this when you use your eyes to look at people or things.", ""],
+  "hear": ["hear", "You do this when sounds come into your ears", ""]
+ },
+ "movers-b/22-23": {
+  "old": ["old", "having lived or existed for a long time", "già; lớn tuổi"]
+ },
+ "flyers-b/4-5": {
+  "receipt": ["receipt", "something such as a piece of paper or message proving that money or goods have been received", ""],
+  "business": ["business", "the work of making, buying or selling things to earn money", "việc kinh doanh"],
+  "tired": ["tired", "feeling that you need to rest or sleep, or feeling bored with something", ""],
+  "sell": ["sell", "to give something to someone and get money for it", ""],
+  "hot chocolate": ["hot chocolate", "a warm, sweet brown drink that you make with milk and cocoa", ""],
+  "lemonade": ["lemonade", "a cold, sweet drink made from lemons, sugar and water", ""],
+  "recipe": ["recipe", "a list of foods and instructions that tells you how to cook something", ""],
+  "perfect": ["perfect", "as good as something can be, with nothing wrong", "hoàn hảo"],
+  "natural": ["natural", "coming from nature, not made by people or machines", ""],
+  "customer": ["customer", "a person who buys things from a shop", ""],
+  "holiday": ["holiday", "a period of time when you do not work or study and may travel somewhere", ""],
+  "experience": ["experience", "something that happens to you and that you remember or learn from", ""],
+  "surprised": ["surprised", "how you feel when something happens that you did not expect", ""],
+  "adult": ["adult", "a person who is not a child any more; a grown-up", ""],
+  "children": ["children", "young boys and girls who are not yet adults", ""],
+  "stay": ["stay", "to live or remain in a place for a period of time", ""],
+  "best": ["best", "better than all the others", ""]
+ },
+ "flyers-b/6": {
+  "grandparents": ["grandparents", "The parents of your mother or father", ""],
+  "uncle": ["uncle", "The brother of your mother or father, or the husband of your aunt", ""],
+  "cousin": ["cousin", "The child of your aunt or uncle", ""],
+  "nephew": ["nephew", "The son of your brother or sister", ""],
+  "husband": ["husband", "The man that a woman is married to", ""],
+  "parents": ["parents", "A person's mother and father", ""],
+  "hobby": ["hobby", "An activity that you enjoy doing in your free time", ""],
+  "favorite": ["favorite", "Liked more than anything or anyone else of the same kind", ""],
+  "express": ["express", "To show or communicate a feeling, thought or idea", ""],
+  "impressive": ["impressive", "Very good or exciting, and causing admiration", ""],
+  "sound": ["sound", "Something that you hear, especially something produced by an instrument or voice", ""],
+  "improve": ["improve", "To become better or make something better", ""],
+  "skill": ["skill", "An ability to do something well, usually because of practice", ""],
+  "free time": ["free time", "Time when you do not have to work or study", ""],
+  "improve my skills": ["improve my skills", "To develop an ability and become better at doing something", ""],
+  "take part in": ["take part in", "To participate in an activity or event", ""],
+  "in the future": ["in the future", "At a time after now", ""],
+  "for now": ["for now", "At the present time, but possibly not permanently", ""]
+ },
+ "flyers-b/12": {
+  "hunter": ["hunter", "A person who hunts animals", ""],
+  "net": ["net", "A piece of material with many small holes, used to catch animals or fish", ""],
+  "rope": ["rope", "A long, strong piece of material used for tying or pulling things", ""],
+  "kind": ["kind", "Caring about other people or animals and wanting to help them", ""],
+  "zoo": ["zoo", "A place where people can see many different animals", ""],
+  "put up a tent": ["put up a tent", "To build or prepare a tent so that you can use it", ""],
+  "campfire": ["campfire", "A fire made outside, usually at a campsite", ""],
+  "tell a story": ["tell a story", "To talk about a story to other people", ""],
+  "airport": ["airport", "A place where planes arrive and leave", ""],
+  "flight": ["flight", "A journey by plane", ""],
+  "ticket": ["ticket", "A piece of paper or digital pass that lets you travel or enter a place", ""],
+  "coach": ["coach", "A large bus used for travelling long distances", ""],
+  "cloudy": ["cloudy", "Having a lot of clouds in the sky", ""],
+  "jumper": ["jumper", "A piece of clothing with long sleeves that you wear on the upper body", ""],
+  "concert": ["concert", "A performance where people play or sing music for an audience", ""],
+  "doctor's appointment": ["doctor's appointment", "A planned time to see a doctor", ""],
+  "skiing": ["skiing", "The activity of moving over snow on skis", ""],
+  "hotel": ["hotel", "A place where people pay to stay when they are travelling", ""],
+  "stay": ["stay", "To live or remain in a place for a period of time", ""],
+  "free": ["free", "Not caught or held by someone or something", ""]
+ },
+ "flyers-b/15": {
+  "beach": ["beach", "An area of sand next to the sea", ""],
+  "mountain": ["mountain", "A very high area of land, higher than a hill", ""],
+  "castle": ["castle", "A large, strong building where kings or queens lived in the past", ""],
+  "message": ["message", "Words that you write or say to give information to someone", ""],
+  "holiday": ["holiday", "A period of time when you do not work or study and may travel somewhere", ""],
+  "sea": ["sea", "The large area of salt water around or near land", ""],
+  "accident": ["accident", "Something bad that happens unexpectedly and may hurt people or damage things", ""],
+  "flag": ["flag", "A piece of coloured material used as a sign or symbol", ""],
+  "finish line": ["finish line", "The line that marks the end of a race", ""],
+  "chair": ["chair", "A piece of furniture that one person can sit on", ""],
+  "winner": ["winner", "The person who finishes first or does the best in a competition", ""],
+  "stripe": ["stripe", "A long, narrow line of colour on something", ""],
+  "shorts": ["shorts", "Short trousers that cover the legs only partly", ""],
+  "shirt": ["shirt", "A piece of clothing worn on the upper part of the body", ""],
+  "seat": ["seat", "A place where you can sit", ""],
+  "teddy bear": ["teddy bear", "A soft toy that looks like a small bear", ""],
+  "table": ["table", "A piece of furniture with a flat top and legs", ""],
+  "sports day": ["sports day", "A school day when students take part in different sports and races", ""],
+  "gift": ["gift", "Something that you give to someone as a present", ""]
+ },
+ "flyers-b/18": {
+  "station": ["station", "A place where trains or buses stop", ""],
+  "striped": ["striped", "Having lines of different colours", ""],
+  "delicious": ["delicious", "Having a very good taste", ""],
+  "hold": ["hold", "To carry or keep something in your hands", ""],
+  "catch butterflies": ["catch butterflies", "To get hold of insects with large colourful wings, using your hands or a net", "bắt bướm"]
+ },
+ "flyers-b/21": {
+  "ingredient": ["ingredient", "One of the foods or substances used to make a dish", ""],
+  "bake": ["bake", "To cook food such as cakes or bread in an oven", ""],
+  "flour (unc. n.)": null
+ },
+ "flyers-b/22-23": {
+  "high": ["high", "Far above the ground or sea level", ""],
+  "believe": ["believe", "to think something is true", ""]
+ },
+ "flyers-b/24": {
+  "exercise": ["exercise", "Physical activity that helps keep your body healthy", ""],
+  "break your leg": ["break your leg", "To damage a bone in your leg", ""]
+ },
+ "flyers-b/27": {
+  "delicious": ["delicious", "Having a very good taste", ""],
+  "yucky": ["yucky", "Very unpleasant, especially in taste", ""]
+ },
+ "flyers-b/28-29": {
+  "temperature": ["temperature", "A measurement of how hot or cold something is; for a person, it can show if they have a fever", ""],
+  "mouse": ["mouse", "A small animal; it is also a device used with a computer", ""],
+  "exercise": ["exercise", "Physical activity that helps you stay healthy", ""]
+ },
+ "movers-c/1-2": {
+  "website": ["website", "a set of pages on the internet", "trang web"]
+ },
+ "movers-b/10-11": {
+  "watch films": ["watch films", "People do this activity when they enjoy stories on a TV, computer or at the cinema.", ""],
+  "glass": ["glass", "People drink water or juice from this container.", "ly, cốc thủy tinh"]
+ },
+ "movers-a/7-8": {
+  "brown": ["brown", "the colour of chocolate and wood", "màu nâu"]
+ },
+ "movers-b/25-26": {
+  "green": ["green", "the colour of grass and leaves", "màu xanh lá cây"]
+ },
+ "movers-b/7-8": {
+  "internet": ["internet", "People use this worldwide network to find information and communicate online.", ""]
+ },
+ "movers-b/19-20": {
+  "Underground": ["Underground", "the railway system that runs under the streets of London", "tàu điện ngầm London"]
+ },
+ "flyers-a/16-17": {
+  "play": ["play", "to perform music or act on a stage; to take part in a game", "chơi, biểu diễn"]
+ },
+ "flyers-b/30": {
+  "colour": ["colour", "To make a picture or object red, blue, green or another shade using pencils, crayons or paint", "tô màu; màu sắc"]
+ },
+ "flyers-a/7-8": {
+  "songwriter": ["songwriter", "a person who writes the words and music of songs", "nhạc sĩ sáng tác bài hát"],
+  "band": ["band", "a group of people who play music together", ""],
+  "record songs": ["record songs", "to save music that you sing or play so that people can listen to it later", ""],
+  "online": ["online", "on the internet", ""],
+  "musician": ["musician", "a person who plays an instrument or sings, often as a job", ""],
+  "advice": ["advice", "ideas that someone gives you to help you decide what to do", ""],
+  "next step": ["next step", "the thing that you do after this one", "bước tiếp theo"]
+ },
+ "flyers-a/10-11": {
+  "awesome": ["awesome", "extremely good; very impressive", ""],
+  "fine": ["fine", "good enough; healthy or satisfactory", ""],
+  "great": ["great", "excellent; wonderful", ""],
+  "activity day": ["activity day", "a special day when you try fun things like sports or games instead of normal lessons", ""],
+  "indoor skydiving": ["indoor skydiving", "the sport of flying in the air inside a building, on very strong wind from a machine", "nhảy dù trong nhà"],
+  "wind tunnel": ["wind tunnel", "a room or tube where very strong air moves, so people can fly in it", ""],
+  "living experience": ["living experience", "something exciting that you really do yourself, not just watch or read about", ""],
+  "Aston Martin": ["Aston Martin", "a famous British make of fast sports car", "xe Aston Martin"],
+  "driver": ["driver", "a person who makes a car, bus or train go", "người lái xe"],
+  "helicopter": ["helicopter", "an aircraft with large blades that turn above it", "máy bay trực thăng"],
+  "talk": ["talk", "a time when one person speaks to a group about a subject", ""],
+  "history": ["history", "all the things that happened in the past", "lịch sử"],
+  "decorate": ["decorate", "to make something look nicer by adding pretty things to it", ""],
+  "problem": ["problem", "something that is difficult or goes wrong and needs an answer", "vấn đề"],
+  "photo": ["photo", "a picture that you take with a camera", "bức ảnh"],
+  "afterwards": ["afterwards", "later; when something has finished", "sau đó"],
+  "expensive": ["expensive", "costing a lot of money", ""]
+ },
+ "movers-b/1-2": {
+  "oranges": ["oranges", "These round fruits have thick skin and are full of vitamin C. People make juice from them.", ""]
+ },
+ "movers-b/16-17": {
+  "funny": ["funny", "making you laugh; amusing", "vui nhộn, hài hước"]
+ },
+ "flyers-b/16-17": {
+  "do a race": ["do a race", "To run, swim or ride in a competition to see who is the fastest", "tham gia một cuộc đua"],
+  "enter a race": ["enter a race", "To put your name down to take part in a race", "đăng ký tham gia một cuộc đua"]
+ },
+ "flyers-a/19-20": {
+  "cook": ["cook", "a person whose job is to prepare food for other people", "đầu bếp"]
  }
 }

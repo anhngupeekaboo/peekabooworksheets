@@ -9,7 +9,7 @@ T The Future of Transport
 | Experts believe that technology will make our lives much {24} in the future. Students may even travel to school in autonomous buses one day.
 | {25} there are still some problems to solve, many people think driverless cars are the future of transport. Scientists hope this new technology will finally {26} the number of road accidents around the world.
 21 => are / *will be / were / have been
-22 => because / although / *but / so
+22 => because / or / *but / so
 23 => *charge / plug / fuel / pump
 24 => easy / *easier / easiest / easily
 25 => *Although / Because / If / When

@@ -30,7 +30,7 @@
    "#fdeaf1"
   ],
   "14": [
-   "UNIT 14: JOBS",
+   "UNIT 14: PLACES IN A TOWN",
    "#00897b",
    "#e6f6f4"
   ],
@@ -189,7 +189,7 @@
   {
    "day": "19-20",
    "unit": 14,
-   "title": "Jobs & Compound nouns",
+   "title": "Places in a town & Compound nouns",
    "emoji": "👷",
    "guids": [
     "43776b9a393e4bc0a1ddb60122551faa",
@@ -200,7 +200,7 @@
   {
    "day": "21",
    "unit": 14,
-   "title": "Jobs – Practice",
+   "title": "Places in a town – Practice",
    "emoji": "👷",
    "guids": [
     "386ecff7f355442faaa618ba41f4ee59",
@@ -219,7 +219,21 @@
     "fc23b39cb1604ac4ae46fe60347d64c8",
     "f96560d19ca741258832a1542987236b",
     "58654d378e574db8a45c8872fef640f6"
-   ]
+   ],
+   "opt": {
+    "Yesterday afternoon, we ______ tennis because it was raining.": {
+     "didn't play": "aren't playing"
+    },
+    "You ______ your new cap yesterday afternoon.": {
+     "didn't wear": "aren't wearing"
+    },
+    "My friends ______ lunch at 1 p.m. yesterday.": {
+     "didn't have": "isn't having"
+    },
+    "At 10 a.m. yesterday, it ______ heavily, so we stayed at home.": {
+     "rained": "is raining"
+    }
+   }
   },
   {
    "day": "24",
@@ -273,7 +287,16 @@
     "1a1e7848dc534c7b97c4472ae1cded81",
     "96559c61a2044bad89e15d9c16bfac76",
     "eaa5b00cc97643e88a3f683bdf3de5b8"
-   ]
+   ],
+   "key": {
+    "That man is sixty years ______.": "old"
+   },
+   "opt": {
+    "I like my new school ______ much.": {
+     "so": "such",
+     "too": "enough"
+    }
+   }
   }
  ]
 }

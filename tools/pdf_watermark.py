@@ -34,8 +34,10 @@ def mark(path):
     cache = {}
     for p in w.pages:
         size = (float(p.mediabox.width), float(p.mediabox.height))
-        cache.setdefault(size, stamp(*size))
+        if size not in cache:
+            cache[size] = stamp(*size)
         p.merge_page(cache[size])
+        p.compress_content_streams()  # gộp trang làm nội dung bung nén, file phình gấp rưỡi: nén lại
     w.add_metadata({KEY: '1'})
     w.compress_identical_objects()
     tmp = path + '.wm'

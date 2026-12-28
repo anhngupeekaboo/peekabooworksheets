@@ -577,7 +577,7 @@ X['mv_it_prep'] = dict(theory=[
        'Dấu hiệu: nói thứ → It.',
        'Dấu hiệu: câu hỏi "Is it…?" → Yes, it is.',
        'Dấu hiệu: khoảng thời gian "two hours" → for.'])
-PB = {'was': 'was dùng với I/he/she/it.', 'were': 'were dùng với you/we/they.', 'am': 'Có "yesterday" → quá khứ.', 'is': 'Có mốc quá khứ → was.', 'are': 'Câu hiện tại / were cho quá khứ.', "wasn't": "wasn't dùng với I/he/she/it.", "weren't": "weren't dùng với you/we/they.", "didn't": "Với be dùng wasn't/weren't.", 'Was': 'Was dùng với I/he/she/it.', 'Did': 'Với be dùng Was/Were.', 'Were': 'Were dùng với you/we/they.'}
+PB = {'was': 'was dùng với I/he/she/it.', 'were': 'were dùng với you/we/they.', 'am': 'Có "yesterday" → quá khứ.', 'is': 'Có mốc quá khứ → was.', 'are': 'are dùng cho hiện tại; quá khứ dùng were.', "wasn't": "wasn't dùng với I/he/she/it.", "weren't": "weren't dùng với you/we/they.", "didn't": "Với be dùng wasn't/weren't.", 'Was': 'Was dùng với I/he/she/it.', 'Did': 'Với be dùng Was/Were.', 'Were': 'Were dùng với you/we/they.'}
 X['mv_past_be'] = dict(theory=[
   ('I/He/She/It + was · You/We/They + were', 'I was at home yesterday.', 'Dấu hiệu: yesterday, last …, ago.'),
   ('Phủ định: wasn\'t / weren\'t', 'We weren\'t at school.', ''),
@@ -604,7 +604,7 @@ X['mv_past_simple'] = dict(theory=[
        'Dấu hiệu: "last summer" + go → went.',
        'Dấu hiệu: quá khứ của eat → ate.',
        'Dấu hiệu: sau "didn\'t" → watch.',
-       'Dấu hiệu: quá khứ của see → saw.',
+       'Dấu hiệu: "yesterday" + see → saw.',
        'Dấu hiệu: "last Sunday" + have → had.',
        'Dấu hiệu: "yesterday" + cook → cooked.',
        'Dấu hiệu: phủ định quá khứ → didn\'t.',
@@ -701,7 +701,7 @@ X['f_conj'] = dict(theory=[
   ('or = hoặc (chọn 1, hay dùng trong câu hỏi)', 'Tea or milk?', '')],
   gloss={'and': 'and = và.', 'but': 'but = nhưng (ý trái ngược).', 'or': 'or = hoặc (lựa chọn).', 'and so': 'Không dùng ở đây.'},
   exp=['Dấu hiệu: có cả hai con → and.', 'Dấu hiệu: nắng nhưng lạnh (trái ngược) → but.', 'Dấu hiệu: câu hỏi chọn 1 → or.', 'Dấu hiệu: cao ↔ thấp (trái ngược) → but.', 'Dấu hiệu: chọn đi bộ hay đi xe buýt → or.',
-       'Dấu hiệu: thích cả hai việc → and.', 'Dấu hiệu: muốn chơi nhưng có bài tập (trái ngược) → but.', 'Dấu hiệu: hỏi chọn trai hay gái → or.', 'Dấu hiệu: hai việc cùng xảy ra → and.', 'Dấu hiệu: dài nhưng rất vui (trái ngược) → but.'])
+       'Dấu hiệu: thích cả hai việc → and.', 'Dấu hiệu: muốn chơi nhưng có bài tập (trái ngược) → but.', 'Dấu hiệu: hỏi chọn trai hay gái → or.', 'Dấu hiệu: hai việc nối tiếp nhau → and.', 'Dấu hiệu: dài nhưng rất vui (trái ngược) → but.'])
 VI = {'read': 'Sau is dùng V-ing.', 'reads': 'Sau is dùng V-ing.', 'draw': 'Sau love dùng V-ing.', 'draws': 'Sau love dùng V-ing.', 'Swim': 'Làm chủ ngữ dùng V-ing.', 'Swims': 'Làm chủ ngữ dùng V-ing.', 'play': 'Sau enjoy dùng V-ing.', 'plays': 'Sau enjoy dùng V-ing.',
       'get up': 'Sau hate dùng V-ing.', 'gets up': 'Sau hate dùng V-ing.', 'runing': 'run → running (nhân đôi n).', 'run': 'Sau are dùng V-ing.', 'Read': 'Làm chủ ngữ dùng V-ing.', 'Reads': 'Làm chủ ngữ dùng V-ing.', 'danceing': 'dance → dancing (bỏ e).', 'dance': 'Sau like dùng V-ing.',
       'makeing': 'make → making (bỏ e).', 'make': 'Sau are dùng V-ing.', 'sing': 'Sau "good at" dùng V-ing.', 'sings': 'Sau "good at" dùng V-ing.'}
@@ -744,7 +744,7 @@ X['fl_past_be'] = dict(theory=[
   ('I/He/She/It + was · You/We/They + were', 'Leonardo da Vinci was a famous painter.', 'Sự việc/người trong quá khứ.'),
   ('Phủ định: wasn\'t / weren\'t · Câu hỏi: Was/Were …?', 'Were they in the museum? – No, they weren\'t.', ''),
   ('Sự thật hiện tại vẫn dùng is/are', 'The pyramids are very old.', 'Kim tự tháp vẫn còn tồn tại.')],
-  gloss={**PB, 'is': 'Người đã mất/việc đã qua → was.', 'are': 'Người đã mất → were.', 'Is': 'Người đã mất → Was.', 'did': 'Với be dùng was.'},
+  gloss={**PB, 'is': 'is dùng cho hiện tại và 1 người/vật.', 'are': 'are dùng cho hiện tại; việc đã qua dùng were.', 'Is': 'Người đã mất → Was.', 'did': 'Với be dùng was.'},
   exp=['Dấu hiệu: người đã mất, 1 người → was.', 'Dấu hiệu: kim tự tháp vẫn còn bây giờ → are.', 'Dấu hiệu: người Viking (nhiều, đã qua) → were.', 'Dấu hiệu: trả lời "he was" → Was.', 'Dấu hiệu: "last weekend" + you → were.',
        'Dấu hiệu: "It rained all day" → wasn\'t sunny.', 'Dấu hiệu: "100 years ago" + computers (nhiều) → were.', 'Dấu hiệu: câu hỏi Were they + No → weren\'t.', 'Dấu hiệu: "when she was young" → was.', 'Dấu hiệu: "the name" (1) trong quá khứ → was.'])
 X['fl_dates'] = dict(theory=[
@@ -759,9 +759,9 @@ X['fl_past_neg_q'] = dict(theory=[
   ('Câu hỏi: Did + S + V0? → Yes, S did. / No, S didn\'t.', 'Did you see the film? – Yes, I did.', ''),
   ('Wh- + did + S + V0?', 'Where did you go?', 'Sau did luôn dùng V0.')],
   gloss={"don't": "Có \"yesterday\" → didn't.", "wasn't": "Với động từ thường dùng didn't.", 'Do': 'Quá khứ → Did.', 'Were': 'Với động từ thường dùng Did.', "doesn't": "Quá khứ → didn't.", 'went': 'Sau did dùng V0.', 'going': 'Sau did dùng V0.', 'did': 'Sau didn\'t dùng V0.', 'does': 'Sau didn\'t dùng V0.',
-         'ate': 'Sau did dùng V0.', 'eaten': 'Sau did dùng V0.', 'won': 'Trả lời ngắn: Yes, they did.', 'took': 'Sau didn\'t dùng V0.', 'taken': 'Sau didn\'t dùng V0.', 'were': 'Câu có động từ arrive → did.', 'met': 'Sau did dùng V0.', 'meets': 'Sau did dùng V0.'},
+         'ate': 'Sau did dùng V0.', 'eaten': 'Sau did dùng V0.', 'won': 'Trả lời ngắn: Yes, they did.', 'took': 'Sau didn\'t dùng V0.', 'taken': 'Sau didn\'t dùng V0.', 'were': 'Câu có động từ arrive → did.', 'do': 'do dùng cho hiện tại; việc đã qua dùng did.', 'met': 'Sau did dùng V0.', 'meets': 'Sau did dùng V0.'},
   exp=['Dấu hiệu: "yesterday" phủ định → didn\'t.', 'Dấu hiệu: trả lời "I did" → Did.', 'Dấu hiệu: câu hỏi Did + No → didn\'t.', 'Dấu hiệu: sau "did" → go.', 'Dấu hiệu: sau "didn\'t" → do.',
-       'Dấu hiệu: sau "did" → eat.', 'Dấu hiệu: câu hỏi Did + Yes → did.', 'Dấu hiệu: sau "didn\'t" → take.', 'Dấu hiệu: câu hỏi quá khứ với arrive → did.', 'Dấu hiệu: sau "did" → meet.'])
+       'Dấu hiệu: sau "did" → eat.', 'Dấu hiệu: câu hỏi Did + Yes → did.', 'Dấu hiệu: sau "didn\'t" → take.', 'Dấu hiệu: "yesterday" + arrive → did.', 'Dấu hiệu: sau "did" → meet.'])
 X['fl_irregular'] = dict(theory=[
   ('buy → bought · bring → brought · think → thought · catch → caught · teach → taught', '', 'Nhóm -ought / -aught.'),
   ('fly → flew · find → found · go → went · see → saw', '', ''),
@@ -778,3 +778,11 @@ X['fl_someone'] = dict(theory=[
          'Everyone': 'Everyone = mọi người.', 'Anyone': 'Anyone dùng trong phủ định/câu hỏi.', 'No one': 'No one = không ai.', 'Someone': 'Someone = ai đó.', 'everyone': 'everyone = mọi người.', 'anywhere': 'anywhere: câu phủ định/câu hỏi.', 'somewhere': 'somewhere: câu khẳng định.', 'nowhere': 'nowhere = không nơi nào.'},
   exp=['Dấu hiệu: câu khẳng định, "at the door" (người) → someone.', 'Dấu hiệu: câu hỏi, vật → anything.', 'Dấu hiệu: "didn\'t" (phủ định), người → anyone.', 'Dấu hiệu: "It\'s delicious!" → Everyone.', 'Dấu hiệu: câu khẳng định, vật → something.',
        'Dấu hiệu: "It\'s empty" (động từ khẳng định) → nothing.', 'Dấu hiệu: câu hỏi, người → anyone.', 'Dấu hiệu: "can\'t" (phủ định), nơi chốn → anywhere.', 'Dấu hiệu: "It was sad" → No one.', 'Dấu hiệu: lời rủ, nơi chốn → somewhere.'])
+# Lời giải riêng cho từng câu (số câu tính từ 1): dùng khi ghi chú chung theo từ ở gloss không khớp câu đó.
+X['mv_countable']['sai'] = {7: 'a đứng trước từ bắt đầu bằng phụ âm. some không dùng cho 1 quả: an orange.'}
+X['mv_need_too']['sai'] = {7: 'Sau "Do you" dùng động từ nguyên mẫu need: không thêm -s, không thêm to.'}
+X['mv_it_prep']['sai'] = {8: 'Nói thứ, ngày dùng It, không dùng "This day" hay "There".'}
+X['mv_past_be']['sai'] = {8: 'Có "now" → hiện tại, không dùng were hay was.'}
+X['f_compare']['sai'] = {4: 'Có "in my class" → so sánh nhất, không dùng taller. Thiếu "the": the tallest.',
+                         10: 'good → better (bất quy tắc), không có "gooder". best là so sánh nhất, không đi với than.'}
+X['fl_pres_both']['sai'] = {8: 'does không đi với V-ing (doing). are dùng với you/we/they; your brother (he) → is.'}

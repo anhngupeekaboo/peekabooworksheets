@@ -78,7 +78,7 @@
     "There are twelve books on the shelf": "pk-twelve-books.jpg",
     "How many toys are there in the toy box?": "pk-how-many-toys.jpg",
     "cabinet": "pk-cabinet.jpg",
-    "what is brown?": "pk-brown-cabinet.jpg",
+    "What is brown?": "pk-brown-cabinet.jpg",
     "How many books are there on the shelf?": "pk-how-many-books.jpg"
    }
   },
@@ -200,7 +200,7 @@
     "The seal can swim": "pk-can-seal-swim.jpg",
     "Can the duck dance?": "pk-can-duck-dance.jpg",
     "The lion can't sing": "pk-can-lion-sing.jpg",
-    "can you sing?": "pk-can-you-sing.jpg",
+    "Can you sing?": "pk-can-you-sing.jpg",
     "The snake can't walk": "pk-can-snake-walk.jpg",
     "Can the girl read?": "pk-can-girl-read.jpg",
     "I can't fly": "pk-can-i-fly.jpg",
@@ -208,7 +208,7 @@
     "The giraffe can't jump": "pk-can-giraffe-jump.jpg",
     "Can the monkey swim?": "pk-can-monkey-swim.jpg",
     "The parrot can't write": "pk-can-parrot-write.jpg",
-    "can you cook?": "pk-can-you-cook.jpg"
+    "Can you cook?": "pk-can-you-cook.jpg"
    }
   },
   {
@@ -261,7 +261,7 @@
     "There are are crabs on the beach": "pk-crabs-2.jpg"
    },
    "fix": {
-    "There is is a boat on the sea": "There is a boat on the sea",
+    "There is a boat on the sea": "There is a boat on the sea",
     "There are are crabs on the beach": "There are crabs on the beach"
    }
   },

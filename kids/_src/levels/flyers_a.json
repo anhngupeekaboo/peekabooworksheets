@@ -174,7 +174,21 @@
    ],
    "gram": [
     "fl_someone"
-   ]
+   ],
+   "opt": {
+    "______ in my class speaks German.": {
+     "Someone": "Something"
+    },
+    "______ in my family likes going to the beach.": {
+     "No one": "Everything"
+    },
+    "Would you like ______ to eat?": {
+     "anything": "everything"
+    }
+   },
+   "qtext": {
+    "There was ______ at home when I arrived.": "There was ______ at home when I arrived. The house was empty."
+   }
   },
   {
    "day": "28-29",

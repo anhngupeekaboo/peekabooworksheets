@@ -206,7 +206,8 @@ def load_text(spec, d):
             ans = q.get('answers', [])
             opts = [rich(x.get('text')).replace('\n', ' ') for x in ans]
             if not qt or not ans or any(not o for o in opts) or not any(x.get('isCorrect') for x in ans): continue
-            mcq.append({'text': qt, 'options': opts, 'answer': next(i for i, x in enumerate(ans) if x.get('isCorrect'))})
+            qi = (q.get('question') or {}).get('image')   # hình của câu hỏi: câu kiểu "The ball is ___ the box." phải có hình mới làm được
+            mcq.append({'text': qt, 'options': opts, 'answer': next(i for i, x in enumerate(ans) if x.get('isCorrect')), **({'src': qi} if qi else {})})
         for gr in c.get('groups', []):
             heads = [rich((x.get('header') or {}).get('text')) for x in c['groups']]
             if any(not h for h in heads): break
@@ -215,6 +216,9 @@ def load_text(spec, d):
                 if t: mcq.append({'text': t, 'options': heads, 'answer': heads.index(rich((gr.get('header') or {}).get('text')))})
     for q in mcq:  # đáp án Wordwall chọn sai: "key" = {câu hỏi: đáp án đúng}
         if q['text'] in d.get('key', {}): q['answer'] = q['options'].index(d['key'][q['text']])
+    for q in mcq:  # câu có 2 lựa chọn cùng đúng: "opt" = {câu hỏi: {lựa chọn cũ: lựa chọn mới}}, "qtext" = {câu hỏi cũ: câu hỏi mới}
+        for old, new in d.get('opt', {}).get(q['text'], {}).items(): q['options'][q['options'].index(old)] = new
+        q['text'] = d.get('qtext', {}).get(q['text'], q['text'])
     items = [v for v in (vocab[k] for k in order) if v['def'] or v['vi'] or len(v['word'].split()) <= 6]
     rnd = random.Random(spec['slug'] + d['day'])
     if len(items) > 20: items = sorted(rnd.sample(items, 20), key=items.index)
@@ -244,7 +248,8 @@ def lessons_text(items, mcq, rnd, lv='movers', day=''):
         for q in mcq:
             idx = list(range(len(q['options'])))
             if not re.match(r'^(true|false|yes|no|a|b|c)\b', q['options'][0], re.I): rnd.shuffle(idx)
-            qs.append({'text': q['text'], 'options': [{'text': q['options'][i]} for i in idx], 'answer': idx.index(q['answer'])})
+            if q.get('src'): save_img({'slug': lv}, q)
+            qs.append({'text': q['text'], **({'img': q['img']} if q.get('img') else {}), 'options': [{'text': q['options'][i]} for i in idx], 'answer': idx.index(q['answer'])})
         L.append(('Practice quiz', {'type': 'quiz', 'ins_en': 'Read and choose the correct answer.', 'ins_vi': 'Đọc câu hỏi và chọn đáp án đúng.', 'ins_audio': '', 'questions': qs}))
     sp = [it for it in items if au(it)][:12]
     if sp:
@@ -263,12 +268,13 @@ def gram_qs(d):
         title, rule, lines = G[k]; x = X[k]
         rnd = random.Random('g' + k + d['day'])
         qs = []
-        for ln, ex in zip(lines, x['exp']):
+        for qn, (ln, ex) in enumerate(zip(lines, x['exp']), 1):
             t, *o = ln.split('|')
             idx = list(range(len(o))); rnd.shuffle(idx)
             hint = ex.split(' → ')[0]
             why = [x['gloss'][w] for w in o[1:] if x['gloss'].get(w) and not (x['gloss'][w].startswith('she →') and 'she' not in t.lower())]
             why = list(dict.fromkeys(why))
+            if qn in x.get('sai', {}): why = [x['sai'][qn]]  # lời giải riêng của câu này (khi ghi chú chung theo từ không khớp câu)
             qs.append({'text': t, 'options': [o[i] for i in idx], 'answer': idx.index(0), 'hint': hint,
                        'explain': ex + (' Các lựa chọn khác sai: ' + ' '.join(why) if why else '')})
         out.append((k, title, rule, x['theory'], qs))
@@ -481,11 +487,12 @@ def chunks(a, n):
 def pdf_pages(spec, d, items, imgdir, rnd):
     P = []
     # bài in dùng câu ngắn: "It's a notebook. I can write" → "It's a notebook" (bé mầm non đồ chữ dễ hơn)
-    seen = set(); items = [dict(it, word=it['word'].split('. ')[0]) for it in items]
+    seen = set(); items = [dict(it, word=re.split(r'(?<!\bMr)(?<!\bMrs)(?<!\bMs)\. ', it['word'])[0]) for it in items]
     items = [it for it in items if not (it['word'].lower() in seen or seen.add(it['word'].lower()))]
     cap = lambda n: rnd.sample(items, min(n, len(items)))  # tối đa ~6 trang mỗi Day
-    # 1. Look and match: chữ ↔ hình (tối đa 6 dòng/trang)
-    for grp in chunks(cap(12), 6):
+    # 1. Look and match: chữ ↔ hình (tối đa 6 dòng/trang); mỗi hình chỉ dùng 1 lần để không có 2 dòng cùng đúng
+    pics = set(); one = [it for it in cap(len(items)) if not (it['img'] in pics or pics.add(it['img']))]
+    for grp in chunks(one[:12], 6):
         right = rnd.sample(grp, len(grp))
         rh = min(38, 200 / len(grp))
         wrap = max(len(g['word']) for g in grp) > 22  # câu dài: cho xuống 2 dòng để chữ đủ lớn
@@ -508,7 +515,7 @@ def pdf_pages(spec, d, items, imgdir, rnd):
             rows = -(-len(grp) // 2)
             for it in grp:
                 w = it['word'].lower()  # không để "aunt" và "This is my aunt" cùng một ô: cả hai đều đúng
-                other = [x for x in items if x['word'].lower() not in w and w not in x['word'].lower()]
+                other = [x for x in items if x['img'] != it['img'] and x['word'].lower() not in w and w not in x['word'].lower()]
                 if len(other) < 2: other = [x for x in items if x is not it]
                 o = [it] + rnd.sample(other, 2); rnd.shuffle(o)
                 fs = max(10.5, min(fsize([x['word'] for x in o], 72, 18), 15 if rows >= 3 else 18))
@@ -539,11 +546,13 @@ def pdf_pages_text(spec, d, items, mcq, imgdir, rnd):
                        for k, it in enumerate(grp))
         P.append(f'<div class="tt">{ctitle("Read and write", 2)}</div><div class="ins">Read the meaning and write the word.</div>'
                  f'<div class="rows" style="gap:4mm;justify-content:flex-start">{rows}</div>')
-    P += mcq_pages(mcq[:14], 'Read and choose')
+    for q in mcq[:14]:
+        if q.get('src'): save_img(spec, q)
+    P += mcq_pages(mcq[:14], 'Read and choose', imgdir=imgdir)
     return P
 
 
-def mcq_pages(mcq, title, note='', theory=None):
+def mcq_pages(mcq, title, note='', theory=None, imgdir=None):
     P = []; esc = html.escape
     box = 'border:2px solid #ffd76a;border-radius:4mm;padding:2.5mm 4mm'
     tb, th = '', 0
@@ -555,6 +564,7 @@ def mcq_pages(mcq, title, note='', theory=None):
     pages, cur, size = [], [], th
     for q in mcq[:14]:
         w = 13 + 6.2 * (sum(-(-len(x) // 92) for x in q['text'].split('\n')) + -(-sum(len(o) + 8 for o in q['options']) // 80))
+        if imgdir and q.get('img'): w = max(w, 40)   # câu có hình: hình cao 30mm, 5 câu một trang
         if cur and size + w > 200: pages.append(cur); cur, size = [], 0
         cur.append(q); size += w
     if cur: pages.append(cur)
@@ -565,8 +575,9 @@ def mcq_pages(mcq, title, note='', theory=None):
         rows = tb if (pi == 0 and tb) else ''
         for q in grp:
             n += 1
-            rows += (f'<div style="{box};font-size:12.5pt"><div style="white-space:pre-line">{n}. {esc(q["text"])}</div><div style="display:flex;flex-wrap:wrap;gap:3mm 8mm;margin-top:2mm;font-weight:700;color:#1e4f9c">'
-                     + ''.join(f'<span>{"ABCDEF"[i]}. {esc(o)}</span>' for i, o in enumerate(q['options'])) + '</div></div>')
+            pic = f'<img src="{imgdir}/{q["img"]}" style="height:30mm;max-width:48mm;object-fit:contain;border-radius:2mm;flex:none">' if imgdir and q.get('img') else ''
+            rows += (f'<div style="{box};font-size:12.5pt{";display:flex;gap:5mm;align-items:center" if pic else ""}">{pic}<div><div style="white-space:pre-line">{n}. {esc(q["text"])}</div><div style="display:flex;flex-wrap:wrap;gap:3mm 8mm;margin-top:2mm;font-weight:700;color:#1e4f9c">'
+                     + ''.join(f'<span>{"ABCDEF"[i]}. {esc(o)}</span>' for i, o in enumerate(q['options'])) + '</div></div></div>')
         P.append(f'<div class="tt">{ctitle(title, 1)}</div><div class="ins" style="font-family:Andika,sans-serif;font-size:11.5pt">{esc(note) if note else "Circle the correct answer."}</div>'
                  f'<div class="rows" style="gap:4mm;justify-content:flex-start">{rows}</div>')
     return P

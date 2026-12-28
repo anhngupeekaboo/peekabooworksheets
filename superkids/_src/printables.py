@@ -57,6 +57,10 @@ def flashcards_pdf(cards, out, title=''):
         if len(cards[i:i + 2]) == 1: cs += '<div class="c" style="border-color:transparent"></div>'
         pages.append(f'<div class="pg">{cs}</div>')
     _render(f'<html><head><style>{css}</style></head><body>{"".join(pages)}</body></html>', out, 'pdf')
+    import sys  # mọi file PDF tải về phải có watermark logo Peekaboo
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools'))
+    from pdf_watermark import mark
+    mark(out)
 
 
 def poster_png(title, items, out, bg='#ffcfd2', seed=3, big=False, ratio=1):

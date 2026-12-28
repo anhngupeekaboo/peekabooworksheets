@@ -27,7 +27,8 @@
     root.textContent = '';
     if (o.loc) root.append(F.el);
     root.append(el('div', { class: 'pb-hrow' }, [h1, o.loc ? null : el('label', {}, [E ? '📅 Other day ' : '📅 Xem ngày khác ', date])]), box1, h3, box3);
-    var dayOf = function (c, wd, ds) { return String(c.days || '').split(/\s*[–-]\s*/).map(function (x) { return x.trim(); }).indexOf(wd) >= 0 && !(c.last && c.last < ds); };
+    /* lớp chưa học buổi nào (khoá mới mở giữa tuần) chỉ hiện từ ngày buổi 1 trên lịch */
+    var dayOf = function (c, wd, ds) { return String(c.days || '').split(/\s*[–-]\s*/).map(function (x) { return x.trim(); }).indexOf(wd) >= 0 && !(c.last && c.last < ds) && !(!c.buoi && c.d0 && c.d0 > ds); };
     function card(c, wd) {
       var gio = c.gio ? Object.keys(c.gio).map(function (w) { return c.gio[w]; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(', ') : '';
       var who = el('p', { class: 'pb-who', style: 'color:' + colOf(c.gv) }, ['● ' + (o.mine ? '' : short(c.gv) + ' · ') + (c.hs ? c.hs + ' HS' : '') + (gio ? (c.hs ? ' · ' : '') + gio : '')]);
