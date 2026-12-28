@@ -23,3 +23,34 @@
 .tscript .tq{margin-top:14px}
 /* Listening Part 2: every gap has the same width, so it gives no hint about the answer */
 .row:not(:has(.kw))>input{width:220px!important;max-width:100%}
+/* Writing: the task and the emails or notices inside it */
+.story .tsk,.pstory .tsk{border:1px solid #d9d2bd;border-radius:10px;background:#fff;padding:10px 14px;margin:10px 0}
+.tsk h4{margin:0 0 6px;color:#32469d}
+.tsk q{display:block;quotes:none;margin:8px 0;padding:8px 12px;border-left:4px solid #ffc93c;background:#fffaf0}
+.tsk p{margin:6px 0}
+.model h4{margin:14px 0 4px;color:#32469d}
+.model p{margin:6px 0}
+.wr textarea{min-height:320px}
+/* Speaking */
+.spk .spq{padding-bottom:10px}
+.spg{margin:14px 0 6px;color:#32469d}
+.spq>.spg{margin-top:0}
+.spt{align-items:center;margin:8px 0}
+.spt .low{border-color:#b0134f;color:#b0134f}
+.spau audio{height:40px;max-width:100%;vertical-align:middle}
+.sppics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.sppics img{width:100%;height:auto;border:1px solid #cfc6ae;border-radius:8px;display:block}
+.spf{border-top:1px dashed #cfc6ae;padding-top:10px}
+.spmap{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:12px 0;text-align:center}
+.spmap>div{border:2px solid #cfc6ae;border-radius:14px;background:#fff;padding:12px 8px;display:flex;align-items:center;justify-content:center;grid-column:span 2}
+.spmap>.spc{grid-column:1/-1;border-color:#32469d;color:#32469d;font-weight:800;font-size:1.1em}
+.spmap>.spi:nth-child(5){grid-column:2/span 2}
+@media(max-width:560px){.sppics{grid-template-columns:1fr}.spmap>div,.spmap>.spi:nth-child(5){grid-column:1/-1;padding:8px}}
+@media print{.spl{margin:10px 0}.spa{margin:2px 0 8px 18px;color:#1a5f33}.sppics img{border-radius:0}.sppics,.tsk,.spmap{break-inside:avoid}}
+.spk .spq,.spk .spq p{font-weight:600;color:#33290a}
+.spk .spq b,.spk .spq .lab{font-weight:800}
+.spk .spq .spc{font-weight:800;color:#32469d}
+/* start page: the fourth skill (Speaking) gets its own background */
+.r3{background:linear-gradient(#ffc4d6,#fff0f4)}.w3{background:linear-gradient(#ffe0d1,#fff6d6)}.t3{background:linear-gradient(#ffb3c9,#ffeaf1 82%,#8bcf7e 82%)}
+.r3:before{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:112px;background:radial-gradient(60% 100% at 22% 100%,#a5dc8b 99%,#0000),radial-gradient(52% 78% at 78% 100%,#8fcf79 99%,#0000)}
+.r3:after{content:"";position:absolute;left:0;right:0;bottom:0;height:27px;background:#7fc06a}

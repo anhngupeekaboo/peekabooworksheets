@@ -85,6 +85,9 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 - **📸 Chụp hình:** bài SK chỉ ra ảnh sau khi đã nộp (`lastRes` trong `assign.js`); ảnh và màn kết thúc ghi từng câu
   con chọn gì, đáp án đúng (`SKLOG` trong `sk.js` → `PKA_DETAIL`). Bài grammar còn lượt sửa thì chưa ghi đáp án.
   Trang Day ra bảng điểm từng bài.
+  Luyện full đề Cambridge (`/full/<kĩ năng>`) ra ảnh nhận xét: điểm từng Part, từng kĩ năng, cả đề (kèm % nhỏ), điểm tốt, lỗi sai kèm lí do,
+  hướng cải thiện (`fullInfo` trong `cambridge/assets/exam.js`, câu chữ ở `cambridge/assets/nhanxet.js`, khung ảnh `fullHtml` trong `assign.js`).
+  Ảnh giải thích tối đa 8 câu sai, còn lại ghi số câu. Điểm từng kĩ năng nhớ trên máy theo tên bé (`pka-full`) để ghép thành cả đề.
 - **Học sinh không có nút Home** (`theme/theme.js`, `staff`); chỉ giáo viên và văn phòng thấy.
 - **💬 Góp ý bài:** học sinh bấm nút trên thanh "Bài được giao" (hoặc hiện sau khi
   bấm "Em làm xong rồi"), chọn cảm nhận + viết góp ý, không bắt buộc. Ghi vào tab

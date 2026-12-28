@@ -5,6 +5,8 @@
 (function(){
 const h=PK.h,$=PK.$;
 const EX=window.EX={};
+/* it.lay(): bé đã trả lời gì (nhanxet.js đọc trước khi hiện đáp án) */
+const G0=PK.gapItem;PK.gapItem=(inp,g,o)=>{const it=G0(inp,g,o);it.lay=()=>inp.value;return it};
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',mp3:'audio/mpeg',m4a:'audio/mp4',json:'application/json'};
@@ -98,7 +100,7 @@ function gapItem(box,answers,opt={}){
 function combo(box,parts,keyText,ex){
  // all sub-items must be right
  const fb=fbBox(ex,keyText);box.append(fb);
- const it={ok:false,locked:false,
+ const it={ok:false,locked:false,lay:()=>parts.map(p=>p.lay?p.lay():p.value||'').filter(Boolean).join(', '),
   answered:()=>parts.every(p=>p.answered()),correct:()=>parts.every(p=>p.correct()),focus:()=>parts[0].focus(),
   mark:ok=>{box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok)},
   lock:b=>{it.locked=b;parts.forEach(p=>p.lock(b))},
@@ -112,7 +114,7 @@ function swatchItem(box,colours,answer){
  const btns=colours.map(c=>{const b=h('button',{type:'button',class:'sw',title:c,'aria-label':c,'aria-pressed':'false',style:'background:'+(COLOURS[c]||c)});
   b.onclick=()=>{if(b.disabled)return;sel=c;btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))};return b});
  wrap.append(...btns);box.append(wrap);
- const it={answered:()=>sel!=null,correct:()=>Array.isArray(answer)?answer.includes(sel):sel===answer,focus:()=>btns[0].focus(),
+ const it={lay:()=>sel,answered:()=>sel!=null,correct:()=>Array.isArray(answer)?answer.includes(sel):sel===answer,focus:()=>btns[0].focus(),
   lock:b=>btns.forEach(x=>x.disabled=b),retry:()=>{sel=null;btns.forEach(x=>x.setAttribute('aria-pressed','false'))},
   reveal:()=>btns.forEach(x=>{x.style.outline=(Array.isArray(answer)?answer.includes(x.title):x.title===answer)?'4px solid var(--ok)':'';}),
   reset:()=>{sel=null;btns.forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false');x.style.outline=''})}};
@@ -137,7 +139,7 @@ function sheetItem(box,choices,answer,opt={}){
  const show=()=>{btn.querySelector('.gv').innerHTML=sel?'<b>'+sel+'</b> '+txt[sel]:'Drop answer here';btn.classList.toggle('set',!!sel)};
  btn.onclick=()=>{if(btn.disabled)return;openSheet('Question '+opt.no+': choose an answer',choices,sel,L=>{sel=L;show()})};
  const it={ok:false,locked:false,el:box,
-  answered:()=>sel!=null,correct:()=>sel===answer,focus:()=>btn.focus(),
+  lay:()=>sel,answered:()=>sel!=null,correct:()=>sel===answer,focus:()=>btn.focus(),
   mark:ok=>{box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok)},
   lock:b=>{it.locked=b;btn.disabled=b},
   retry:()=>{box.classList.remove('bad');sel=null;show()},
@@ -177,7 +179,7 @@ function linesPart(part,pg,items,mode){
   btn.onclick=()=>{if(c.locked)return;setActive(c)};
   if(!q){btn.classList.add('xtra');return}
   const it={ok:false,locked:false,el:btn,
-   answered:()=>sel!=null,correct:()=>sel===q.answer,focus:()=>{btn.scrollIntoView({block:'center'});setActive(c)},
+   lay:()=>sel,answered:()=>sel!=null,correct:()=>sel===q.answer,focus:()=>{btn.scrollIntoView({block:'center'});setActive(c)},
    mark:ok=>{btn.classList.toggle('ok',ok);btn.classList.toggle('bad',!ok);c.draw(ok?'ok':'bad')},
    lock:b=>{it.locked=c.locked=b;if(b&&active===c)setActive(null)},
    retry:()=>{btn.classList.remove('bad');c.clear()},
@@ -209,7 +211,7 @@ function clozePart(part,panel,items){
   const show=()=>{btn.querySelector('.gv').textContent=sel||EMPTY;btn.classList.toggle('set',!!sel);it&&it.onsel&&it.onsel(sel)};
   btn.onclick=()=>{if(btn.disabled)return;openSheet('Question '+q.no+': choose a word',ch,ch.find(c=>c[1]===sel)?.[0],L=>{sel=ch.find(c=>c[0]===L)[1];show()})};
   it={ok:false,locked:false,el:btn,q,choices:ch.map(c=>c[1]),pick:w=>{if(!btn.disabled){sel=w;show()}},
-   answered:()=>sel!=null,correct:()=>[].concat(q.answer).includes(sel),focus:()=>btn.focus(),
+   lay:()=>sel,answered:()=>sel!=null,correct:()=>[].concat(q.answer).includes(sel),focus:()=>btn.focus(),
    mark:ok=>{btn.classList.toggle('ok',ok);btn.classList.toggle('bad',!ok)},
    lock:b=>{it.locked=b;btn.disabled=b},
    retry:()=>{btn.classList.remove('bad');sel=null;show()},
@@ -530,6 +532,17 @@ EX.app=async(opt)=>{
   if(all[i-1])nav.append(link('← '+all[i-1].paperName+' '+all[i-1].name,'#/t/'+test.id+'/p/'+all[i-1].code));
   if(all[i+1])nav.append(link(all[i+1].paperName+' '+all[i+1].name+' →','#/t/'+test.id+'/p/'+all[i+1].code));
   root.append(nav)}
+ /* bảng điểm cả đề cho ảnh kết quả (assign/assign.js): khung mọi kĩ năng của đề, điểm phần vừa nộp, và nơi luyện thêm từng Part trên web */
+ function fullInfo(test,paper,rendered){
+  const luyen={},gopy={};
+  test.papers.forEach(p=>p.parts.forEach(x=>{const g=EX.gopY&&EX.gopY(x.code);if(g)gopy[x.code]=g}));
+  test.papers.forEach(p=>p.parts.forEach(x=>{const t=index.tests.find(t=>!isFull(t)&&t.id===x.code.toLowerCase());if(!t)return;
+   const n=+((/(\d+) bài/.exec(t.sub||'')||[])[1]||0),xong=progGet(index.level,t.id),de=+((/\d+/.exec(test.title)||[])[0]||0),bai=[];
+   for(let i=1;i<=n&&bai.length<3;i++)if(!xong['b'+i]&&i!==de)bai.push(i);   /* bỏ bài đã làm và bài cùng số với đề vừa thi */
+   luyen[x.code]={ten:t.title,bai}}));
+  return {level:index.level,id:test.id,title:test.title,paper:paper.code,luyen,gopy,loi:rendered.flatMap(r=>r.loi||[]),
+   papers:test.papers.map(p=>({code:p.code,name:p.name,parts:p.parts.map(x=>({code:x.code,name:x.name,title:x.title||'',tay:x.type==='write'}))})),
+   diem:Object.fromEntries(rendered.filter(r=>r.items.length).map(r=>[r.part.code,[r.dung,r.items.length]]))}}
  async function full(test,paperCode){
   const paper=test.papers.find(p=>p.code===paperCode);if(!paper)return testHome(test);
   root.append(crumb(link('🏠 '+index.level,'#/'),link(test.title,'#/t/'+test.id),'Thi thử '+paper.name));
@@ -548,11 +561,11 @@ EX.app=async(opt)=>{
    let done=false;
    const grade=()=>{if(done)return;done=true;clearInterval(iv);sub.remove();
     let tot=0,n=0;const rows=[],phan=[];
-    rendered.forEach(r=>{let s=0;r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
-     r.manual&&r.manual.show();r.showT&&r.showT();tot+=s;n+=r.items.length;if(r.items.length)phan.push([r.part.name,s,r.items.length,r.part.code]);
+    rendered.forEach(r=>{let s=0;try{r.loi=EX.loiSai?EX.loiSai(r.part,r.items):[]}catch(e){r.loi=[];console.error('nhanxet',e)}r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
+     r.manual&&r.manual.show();r.showT&&r.showT();r.dung=s;tot+=s;n+=r.items.length;if(r.items.length)phan.push([r.part.name,s,r.items.length,r.part.code]);
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Checked by teacher')))});
     const sh=EX.shields(tot,n);
-    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n,parts:phan}}))}catch(e){}
+    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n,parts:phan,full:fullInfo(test,paper,rendered)}}))}catch(e){}
     box.append(h('h2',{},'🎉 Your score: '+tot+'/'+n),h('p',{class:'shield'},'🛡️'.repeat(sh)+'▫️'.repeat(5-sh),' ',h('small',{},'(about '+sh+'/5 shields)')),
      h('table',{class:'res'},h('tr',{},h('th',{},'Part'),h('th',{},'Score')),...rows),
      h('p',{},'Read the answers and explanations above. Practise again: ',link(test.title,'#/t/'+test.id),'.'));

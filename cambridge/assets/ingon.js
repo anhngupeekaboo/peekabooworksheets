@@ -31,7 +31,7 @@ function blocks(box){
    let last=null;ls.forEach(l=>{if(!l.some(n=>n.textContent.trim()||n.nodeType===1)){if(last)last.style.marginBottom='1.8mm';return}
     const d=h('div');d.append(...l);last=d;d.dataset.dong=1;out.push(up(el.tagName==='P'?d:wrap(el,d)))});return}
   const kids=[...el.childNodes].filter(n=>n.nodeType===1||n.textContent.trim());
-  const split=/^(OL|DIV)$/.test(el.tagName)&&!el.matches('.ppages,.pbank,.pdopts,.pnbox,.popt')&&kids.length>(el.matches('.ptr,.pstory,.ptext')?0:1)&&kids.every(n=>n.nodeType===1&&/^(P|DIV|LI|H3|OL|TABLE)$/.test(n.tagName));
+  const split=/^(OL|DIV)$/.test(el.tagName)&&!el.matches('.ppages,.pbank,.pdopts,.pnbox,.popt')&&kids.length>(el.matches('.ptr,.pstory,.ptext')?0:1)&&kids.every(n=>n.nodeType===1&&(/^(P|DIV|LI|H3|OL|TABLE)$/.test(n.tagName)||n.matches('h4.sec7')));
   if(split)kids.forEach(k=>go(k,x=>up(wrap(el,x))));else if(el.textContent.trim()||el.querySelector('img,.pl')||el.matches('.pl'))out.push(up(el))};
  [...box.children].forEach(e=>go(e,x=>x));
  /* tựa bài, dòng ngắn đi liền với đoạn sau; lời chào cuối thư đi liền với đoạn trước */
@@ -86,7 +86,7 @@ async function pages(V,parts,o){
   if(!cache.has(p))cache.set(p,build(V,p,o.level));
   const box=(await cache.get(p)).cloneNode(true),head=[...box.querySelectorAll(':scope>h2,:scope>.prub')];head.forEach(x=>x.remove());
   const two=p.type!=='write'&&!(p.images||[]).length&&(!yle||(p.items||[]).some(q=>typeof q.img==='string'));
-  src.push({big:/^(tick|write)$/.test(p.ondoc||''),head,blocks:blocks(box),cols:p.type==='write'||(p.images||[]).length?1:o.cols==='auto'?(two?2:1):+o.cols})}
+  src.push({big:/^(tick|write)$/.test(p.ondoc||''),head,blocks:blocks(box),cols:p.type==='write'||p.type==='speak'||(p.images||[]).length?1:o.cols==='auto'?(two?2:1):+o.cols})}
  if(o.key==='full')for(const p of parts){const box=h('div');box.innerHTML=await EX.printHTML(V,p,'key',o.level);box.querySelector('.ph')?.remove();
   const t=box.querySelector('h2');t.remove();src.push({head:[t],blocks:blocks(box),cols:o.cols===2?2:1})}
  if(o.key==='yes'||o.key==='only'){const t=h('h2');t.textContent='Answer key';src.push({head:[t],blocks:keyBlocks(parts),cols:2,newPage:true})}

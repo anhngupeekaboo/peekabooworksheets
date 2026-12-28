@@ -12,10 +12,28 @@ ALIAS = {'ket': 'ketcompact', 'pet': 'petcompact', 'fce': 'fcecompact'}
 A = '<a class="pill bk" href="{}" target=_blank rel=noopener>{}</a>'
 
 
+# Khoá chỉ gắn tài liệu của riêng mình (không gắn cả thư mục của nhóm): mã khoá → (tên nhóm, tên khoá ở cột thứ ba trong office/tailieu.js)
+OWN = {'grfketa': ('GRF KET', 'GRF KET A'), 'grfketb': ('GRF KET', 'GRF KET B')}
+ICON = {'s': '📖', 't': '📝', 'a': '🎧', 'h': '📄', 'k': '🔑'}
+
+
+def own(group, level):
+    """các nút tài liệu của một khoá: dòng ghi tên khoá đó, và dòng để trống tên khoá (cả nhóm dùng chung)"""
+    m = re.search(r"\['" + re.escape(group) + r"', '[\w-]+', '\w+', \[(.*?)\]\]\]", JS, re.S)
+    if not m: raise SystemExit(f'{group}: không thấy nhóm trong office/tailieu.js')
+    out = ''
+    for kind, t, lv, i, folder in re.findall(r"\['(\w)', '([^']+)', '([^']*)', '([\w-]{25,})'(?:, '([\w-]+)')?\]", m[1] + ']'):
+        if lv in (level, ''):
+            out += A.format(f'https://drive.google.com/drive/folders/{i}' if folder else f'https://drive.google.com/file/d/{i}/view', f'{ICON.get(kind, "📄")} {t}')
+    if not out: raise SystemExit(f'{level}: chưa có tài liệu trong office/tailieu.js')
+    return out
+
+
 def pills(name):
     """name: 'SmartKids A', 'ket-a', 'GRF MOVERS B' → các nút; cấp không có tài liệu (lộ trình 2026) thì ''"""
     if name.endswith('2026'): return ''
     k = key(re.sub(r'[ -]24$', '', name)); lv = k[:-1]
+    if k in OWN: return own(*OWN[k])
     folder = LINK.get(ALIAS.get(lv, lv))
     if not folder: raise SystemExit(f'{name}: chưa có thư mục trong office/tailieu.js')
     out = A.format('https://drive.google.com/drive/folders/' + folder[1], '📚 Tài liệu giảng dạy')
