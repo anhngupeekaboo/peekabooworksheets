@@ -1,14 +1,15 @@
-"""FCE A: bài tập online theo cụm 2 Day, 5 bài một cụm như KET và PET Compact.
-Bài 1 Flashcards (thẻ FCE 2 mặt, lọc theo Day) · Bài 2 Matching · Bài 3 Phrasal verbs · Bài 4 Word formation (Part 3) · Bài 5 Key word transformations (Part 4).
-Thẻ từ: tools/fce/data_a1.py, data_a2.py. Nội dung bài 2–5: tools/fce/ws_a.py. Khung chấm bài dùng chung với PET Compact (tools/petcompact/build.py).
-Dùng: python3 tools/fce/build_ws.py [--only 1-2]
+"""FCE A: bài tập online theo cụm 2 Day, 6 bài một cụm (KET và PET Compact: 5 bài).
+Bài 1 Flashcards (thẻ FCE 2 mặt, lọc theo Day) · Bài 2 Matching · Bài 3 Phrasal verbs · Bài 4 Word formation (Part 3) · Bài 5 Key word transformations (Part 4) · Bài 6 Listening.
+Thẻ từ: tools/fce/data_a1.py, data_a2.py. Nội dung bài 2–5: tools/fce/ws_a.py. Bài nghe: tools/fce/listen_a.py. Khung chấm bài dùng chung với PET Compact (tools/petcompact/build.py).
+Dùng: python3 tools/fce/build_ws.py [--only 1-2] [--audio]
+--audio: tạo lại audio bài 6 bằng edge-tts (cần mạng). Không có --audio mà lời thoại hoặc giọng đã đổi so với audio đang có thì bước dựng dừng lại.
 Sau đó dựng lại lesson plan FCE A (kids/_src/lpweb_extra.py) để cột Worksheets và danh sách giao bài có cụm mới."""
-import os, sys, re, json, html, shutil, importlib.util
+import os, sys, re, json, html, shutil, importlib.util, hashlib, subprocess, asyncio
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-import data_a1 as D, data_a2, ws_a
+import data_a1 as D, data_a2, ws_a, listen_a
 D.DAYS.update(data_a2.DAYS)
 _s = importlib.util.spec_from_file_location('petcompact_build', os.path.join(ROOT, 'tools', 'petcompact', 'build.py'))
 PC = importlib.util.module_from_spec(_s); _s.loader.exec_module(PC)
@@ -18,8 +19,8 @@ LV = 'FCE A'
 FOOT = 'B2 First for Schools'
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">')
-N = 5
-BOO = {1: 'flash', 2: 'match', 3: 'quiz', 4: 'spell', 5: 'write'}
+N = 6
+BOO = {1: 'flash', 2: 'match', 3: 'quiz', 4: 'spell', 5: 'write', 6: 'listen'}
 CSS = ('.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}'
        '.wfp{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:2.1}'
        '.wfp h3{margin:0 0 6px;font-family:"Baloo 2",sans-serif;color:#33479e;line-height:1.3}.wfp p{margin:0}'
@@ -33,7 +34,9 @@ CSS = ('.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:
        '.stem{display:inline-block;background:#33479e;color:#fff;border-radius:8px;padding:0 8px;font-size:14px;line-height:1.7;letter-spacing:.3px}'
        '.kk{display:inline-block;background:#33479e;color:#fff;border-radius:8px;padding:1px 10px;font-size:15px;letter-spacing:.4px}'
        '.kwb p{margin:0 0 6px;line-height:1.9}.kwb p:last-child{margin:0}.kwb input.gap{max-width:100%;box-sizing:border-box}'
-       '@media (max-width:560px){.mrow{grid-template-columns:1fr}.mrow .slot{justify-self:start}}')
+       '@media (max-width:560px){.mrow{grid-template-columns:1fr}.mrow .slot{justify-self:start}}'
+       '.dg{display:inline-flex;align-items:center;max-width:100%;vertical-align:middle}.dg .gap{min-width:0;flex:0 1 auto}'   # số thứ tự đi liền ô điền của nó
+       '@media print{#secb[hidden]{display:block!important}#lock{display:none!important}}')
 
 
 def slug(b): return 'fce-a-day' + '-'.join(str(d) for d in b['days'])
@@ -314,12 +317,79 @@ def bai5(b):
     return page(b, 5, 'Key word transformations – Part 4', e(k['name']), body, script)
 
 
+# ---------------------------------------------------------------- Bài 6 Listening
+# Section A nghe cả bài rồi chọn A, B, C. Section B (nghe từng đoạn, điền từ) có in lời thoại, nên chỉ mở sau khi đã nộp Section A lần đầu.
+def ngaps(L): return sum(len(re.findall(r'\[\[', t)) for s in L['segs'] for _, t in s)
+
+
+def bai6(b):
+    L = b['listen']
+    segs = [{'audio': f'audio/s{i+1}.mp3', 'lines': s} for i, s in enumerate(L['segs'])]
+    body = ('<section class="card"><h2><span class="tag">Section A</span> Listen and choose</h2>'
+            '<div class="rub"><p>🎧 Listen to the whole recording, then choose the correct answer (A, B or C). You can listen twice, as in the exam.</p></div>'
+            '<div class="ctrl" style="margin:12px 0"><audio class="fullaudio" controls preload="none" src="audio/full.mp3"></audio></div>'
+            '<div id="qa"></div><div id="fa"></div></section>'
+            '<section class="card"><h2><span class="tag">Section B</span> Listen again and complete</h2>'
+            '<div class="note" id="lock">🔒 Submit Section A first. Section B opens after that.</div>'
+            '<div id="secb" hidden>'
+            '<div class="rub"><p>🎧 Tap ▶ to play each part, then type the missing words. They are words and phrasal verbs from your flashcards.</p></div>'
+            '<div class="ctrl" style="margin:12px 0"><label for="rate">Speed:</label><select id="rate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></div>'
+            '<div class="lv" id="lv" style="margin-bottom:12px"><span class="on">Round 1 · No hints</span><span>Round 2 · First letters</span><span>Round 3 · Answers</span></div>'
+            '<div id="dict"></div><div id="fm"></div></div></section>')
+    script = (f"{{const it=PK.mcq(document.getElementById('qa'),{PC.mcq_json(L['mcq'])});"
+              "PK.flow(document.getElementById('fa'),it,{onCheck:()=>{document.getElementById('secb').hidden=false;document.getElementById('lock').hidden=true}});}\n"
+              f"PK.dictation(document.getElementById('dict'),{json.dumps(segs, ensure_ascii=False).replace('</', '<' + chr(92) + '/')});\n"
+              "document.querySelectorAll('#dict .gn').forEach(g=>{const i=g.nextElementSibling,w=document.createElement('span');w.className='dg';g.before(w);w.append(g,i)});\n")
+    return page(b, 6, 'Listening', e(L['title']), body, script)
+
+
+# audio bài 6: mỗi lượt lời một file edge-tts, ghép thành s1.mp3, s2.mp3… (từng đoạn) và full.mp3 (cả bài)
+VOICE = {'W': 'en-GB-SoniaNeural', 'M': 'en-GB-RyanNeural', 'G': 'en-GB-LibbyNeural', 'B': 'en-GB-ThomasNeural', 'G2': 'en-GB-MaisieNeural'}
+RATE = '-5%'
+PAUSE = (0.6, 1.2)     # giây im lặng giữa hai lượt lời, giữa hai đoạn
+SIGS = os.path.join(HERE, 'audio_a.json')     # dấu vân của lời thoại + giọng đã dùng để tạo audio đang có trong từng cụm
+TMP = '/tmp/fce_tts'
+
+
+def spoken(t): return re.sub(r'\[\[([^\]|]+)[^\]]*\]\]', r'\1', t).replace('’', "'")
+
+
+def audio_sig(b):
+    L = b['listen']
+    src = [[(VOICE[L['voices'][who]], spoken(t)) for who, t in s] for s in L['segs']]
+    return hashlib.sha1(json.dumps([src, RATE, PAUSE], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def audio_files(b): return [f's{i+1}.mp3' for i in range(len(b['listen']['segs']))] + ['full.mp3']
+
+
+def build_audio(b, out):
+    L = b['listen']; os.makedirs(TMP, exist_ok=True); os.makedirs(out, exist_ok=True)
+    def clip(who, t):
+        v = VOICE[L['voices'][who]]; return os.path.join(TMP, hashlib.sha1(f'{v}{RATE}{spoken(t)}'.encode()).hexdigest()[:20] + '.mp3')
+    asyncio.run(PC.tts_jobs([(spoken(t), VOICE[L['voices'][who]], clip(who, t), RATE) for s in L['segs'] for who, t in s]))
+    def silence(sec):
+        f = os.path.join(TMP, f'sil{sec}.mp3')
+        if not os.path.exists(f): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(sec), '-b:a', '48k', f], check=True)
+        return f
+    def concat(parts, sec, dst):
+        lst = os.path.join(TMP, 'list.txt')
+        open(lst, 'w').write(''.join((f"file '{silence(sec)}'\n" if k else '') + f"file '{p}'\n" for k, p in enumerate(parts)))
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-ar', '24000', '-ac', '1', '-b:a', '48k', '-map_metadata', '-1', '-fflags', '+bitexact', dst], check=True)
+    segf = []
+    for i, s in enumerate(L['segs']):
+        segf.append(os.path.join(out, f's{i+1}.mp3')); concat([clip(who, t) for who, t in s], PAUSE[0], segf[-1])
+    concat(segf, PAUSE[1], os.path.join(out, 'full.mp3'))
+    for f in os.listdir(out):
+        if f not in audio_files(b): os.remove(os.path.join(out, f))
+
+
 # ---------------------------------------------------------------- hub
 # dòng chữ nhỏ dưới tên bài viết tiếng Anh: lesson plan FCE (tiếng Anh) chép nguyên dòng này vào cột Worksheets
 # nút Start dùng href="./bai-1/": lesson plan (kids/_src/lpweb_extra.py read_day) lấy mọi link href="bai-N/" làm tên bài và chỉ biết bỏ nút có chữ "Bắt đầu"
 def hub(b):
     C = cards(b); nw = sum(c['p'] != 'phrasal verb' for c in C); npv = len(C) - nw
-    p, w, k = b['pv'], b['wf'], b['kwt']
+    p, w, k, L = b['pv'], b['wf'], b['kwt'], b['listen']
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -337,7 +407,7 @@ def hub(b):
 </div></header>
 <main class="ws-in ws-main">
 <div class="ws-acts"><a class="ws-btn" href="./bai-1/">▶ Start</a></div>
-<p class="ws-note">{e(b["sub"])}</p>
+<p class="ws-note">{e(b["sub"])} · listening</p>
 <h2 class="ws-h">Vocabulary</h2>
 <a class="ws-row" href="bai-1/"><b>1</b><img src="../theme/boo/{BOO[1]}.png" alt=""><span>Flashcards<small>{nw} words · {npv} phrasal verbs · word formation</small></span><i>›</i></a>
 <a class="ws-row" href="bai-2/"><b>2</b><img src="../theme/boo/{BOO[2]}.png" alt=""><span>Matching<small>{nw} words · English definitions</small></span><i>›</i></a>
@@ -346,6 +416,8 @@ def hub(b):
 <h2 class="ws-h">Exam practice</h2>
 <a class="ws-row" href="bai-4/"><b>4</b><img src="../theme/boo/{BOO[4]}.png" alt=""><span>{e(w["short"])}<small>{len(w["mcq"])} multiple-choice · 1 text with {len(w["ex"])} gaps</small></span><i>›</i></a>
 <a class="ws-row" href="bai-5/"><b>5</b><img src="../theme/boo/{BOO[5]}.png" alt=""><span>{e(k["short"])}<small>{len(k["mcq"])} multiple-choice · {len(k["items"])} transformations</small></span><i>›</i></a>
+<h2 class="ws-h">Listening</h2>
+<a class="ws-row" href="bai-6/"><b>6</b><img src="../theme/boo/{BOO[6]}.png" alt=""><span>Listening<small>{e(L["kind"])} · {len(L["mcq"])} multiple-choice · {ngaps(L)} gaps</small></span><i>›</i></a>
 <p class="ws-foot">PEEKABOO ENGLISH CENTER · {FOOT}</p>
 </main>
 <script src="../lookup/lookup.js" defer></script>
@@ -377,6 +449,13 @@ def same(ans, pv):
 
 
 def answers(text): return [a for m in re.findall(r'\[\[([^\]]+)\]\]', text) for a in m.split('|')]
+
+
+def on_cards(a, W, P):
+    """'participated' là một dạng của từ 'participate' trên thẻ, 'told me off' là một dạng của 'tell sb off'"""
+    a = a.lower()
+    if any(same(a, v) for v in P): return True
+    return any(a in (w, w + 's') or (' ' not in w and ' ' not in a and a.startswith(w[:max(4, len(w) - 1)])) for w in (x.lower() for x in W))
 
 
 def check(b):
@@ -424,10 +503,24 @@ def check(b):
         key = re.search(r'<b class="kk">([A-Z’]+)</b>', q[0]); ans = q[1][q[2]]
         if not key: bad.append(f'Part 4 A{i+1}: thiếu từ khoá'); continue
         if not 2 <= nwords(ans) <= 5 or not re.search(rf'\b{key[1].lower()}\b', ans.lower()): bad.append(f'Part 4 A{i+1}: đáp án sai luật')
+    L = b['listen']
+    for i, q in enumerate(L['mcq']):
+        if len(q[1]) != 3 or not 0 <= q[2] < 3 or len(set(q[1])) != 3 or not q[3]: bad.append(f'Listening A{i+1}: sai cấu trúc câu hỏi')
+    pos = [q[2] for q in L['mcq']]
+    if len(L['mcq']) != 4 or max(pos.count(x) for x in set(pos)) > 2: bad.append('Listening A: cần 4 câu, đáp án đúng không dồn về một vị trí')
+    bad += [f'Listening: vai "{who}" chưa có giọng' for s in L['segs'] for who, _ in s if VOICE.get(L['voices'].get(who)) is None]
+    for si, s in enumerate(L['segs']):
+        g = [m.split('|')[0] for _, t in s for m in re.findall(r'\[\[([^\]]+)\]\]', t)]
+        if not 3 <= len(g) <= 5: bad.append(f'Listening B đoạn {si+1}: có {len(g)} chỗ trống')
+        bad += [f'Listening B đoạn {si+1}: "{a}" không phải từ hay phrasal verb trên thẻ của cụm' for a in g if not on_cards(a, W, P)]
+    if not 10 <= ngaps(L) <= 14: bad.append(f'Listening B: có {ngaps(L)} chỗ trống')
+    nw = sum(len(spoken(t).split()) for s in L['segs'] for _, t in s)
+    if not 140 <= nw <= 230: bad.append(f'Listening: lời thoại dài {nw} từ')
     return bad
 
 
-def build(b):
+def build(b, audio=False):
+    b['listen'] = listen_a.LISTEN[b['days']]
     bad = check(b)
     if bad: raise SystemExit(f'{slug(b)}: ' + '; '.join(bad))
     out = os.path.join(ROOT, slug(b))
@@ -436,18 +529,25 @@ def build(b):
         if a in ENGINE_EN: open(os.path.join(out, 'assets', a), 'w', encoding='utf-8').write(engine_en(a))
         else: shutil.copy(os.path.join(PC.SRC_ASSETS, a), os.path.join(out, 'assets', a))
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(no_vi(slug(b), hub(b)))
-    for n, fn in enumerate([bai1, bai2, bai3, bai4, bai5], 1):
+    for n, fn in enumerate([bai1, bai2, bai3, bai4, bai5, bai6], 1):
         d = os.path.join(out, f'bai-{n}'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(fn(b) if n == 1 else no_vi(f'{slug(b)}/bai-{n}', fn(b)))
+    sigs = json.load(open(SIGS)) if os.path.exists(SIGS) else {}
+    adir = os.path.join(out, 'bai-6', 'audio')
+    if audio:
+        build_audio(b, adir); sigs[slug(b)] = audio_sig(b)
+        json.dump(sigs, open(SIGS, 'w'), indent=1, sort_keys=True); open(SIGS, 'a').write('\n')
+    if sigs.get(slug(b)) != audio_sig(b) or not all(os.path.exists(os.path.join(adir, f)) for f in audio_files(b)):
+        raise SystemExit(f'{slug(b)}: lời thoại hoặc giọng bài 6 đã đổi so với audio đang có. Chạy lại với --audio')
     for n in b['days']:      # trang riêng từng Day (chỉ có Flashcards) đã gộp vào cụm này
         old = os.path.join(ROOT, f'fce-a-day{n}')
         if len(b['days']) > 1 and os.path.isdir(old): shutil.rmtree(old)
     print('built', slug(b), f'· {len(cards(b))} thẻ · {sum(len(g) for _, g in rounds(b))} từ Matching · {len(b["pv"]["mcq"]) + len(b["pv"]["gap"])} câu phrasal verbs · '
-          f'{len(b["wf"]["mcq"]) + len(b["wf"]["ex"])} câu word formation · {len(b["kwt"]["mcq"]) + len(b["kwt"]["items"])} câu Part 4')
+          f'{len(b["wf"]["mcq"]) + len(b["wf"]["ex"])} câu word formation · {len(b["kwt"]["mcq"]) + len(b["kwt"]["items"])} câu Part 4 · Listening {len(b["listen"]["mcq"])} câu + {ngaps(b["listen"])} chỗ trống')
 
 
 if __name__ == '__main__':
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
     for b in ws_a.BLOCKS:
         if only and only != '-'.join(str(d) for d in b['days']): continue
-        build(b)
+        build(b, '--audio' in sys.argv)
