@@ -23,8 +23,8 @@ LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file vide
     ('ket-a', 'KET A', ['ket-a'], 'KET A', 'KET'),
     ('ket-b', 'KET B', ['ket-b'], 'KET B', 'KET'),
     ('ket-c', 'KET C', ['ket-c'], 'KET C', 'KET'),
-    ('grf-ket-a', 'GRF KET A', ['grf-ket-a'], 'GRF KET A', 'KET'),   # một khoá 30 buổi: A1 Day 1–10, A2 Day 11–20, A3 Day 21–30
-    ('grf-ket-b', 'GRF KET B', ['grf-ket-b1', 'grf-ket-b2', 'grf-ket-b3'], 'GRF KET B', 'KET'),
+    ('grf-ket-a', 'GRF KET A', ['grf-ket-a'], 'GRF KET A', 'KET'),   # 30 Day: A1 Day 1–10, A2 Day 11–20, A3 Day 21–30
+    ('grf-ket-b', 'GRF KET B', ['grf-ket-b'], 'GRF KET B', 'KET'),   # 30 Day: B1 Day 1–10, B2 Day 11–20, B3 Day 21–30 (tools/grfketb30/move.py)
     ('grf-ket-c', 'GRF KET C', ['grf-ket-c1', 'grf-ket-c2', 'grf-ket-c3'], 'GRF KET C', 'KET'),
     ('pet-a', 'PET A', ['pet-compact-a'], 'PET A', 'PET'),
     ('pet-b', 'PET B', ['pet-compact-b'], 'PET B', 'PET'),
@@ -71,7 +71,7 @@ AFTER = {'grf-movers-a-day18', 'grf-movers-a-day19', 'movers-day28', 'movers-day
          'movers-b-day19-listening', 'movers-b-day19-reading', 'movers-b3-day19-listening', 'movers-b3-day19-reading',
          'movers-c-day08', 'movers-c-day09', 'movers-c-day18', 'movers-c-day19', 'movers-c-day28', 'movers-c-day29'} \
     | {f'movers-c-day{n}' for n in range(21, 27)} | {f'starters-c-day{n}' for n in range(15, 25)} | {f'flyers-c-day{n}' for n in range(24, 30)} \
-    | {f'grf-ket-a-day{n}-{n + 1}' for n in (7, 9, 17, 19, 27, 29)}
+    | {f'grf-ket-a-day{n}-{n + 1}' for n in (7, 9, 17, 19, 27, 29)}   # GRF KET A: bài ôn lại đúng đề Mock Test vừa thi
 # trang Day của lộ trình cũ (Prepare) nằm cùng tiền tố với lộ trình Compact: không đưa vào lesson plan Compact
 SKIP = {f'ket-c-day{n}' for n in range(22, 28)}
 BG = {'GRF': '#E6F4EA', 'KET': '#FDE7EF', 'PET': '#E3F2FB', 'FCE': '#FFF1D6'}
@@ -220,9 +220,10 @@ def slide_link(slug, v):
 
 
 def total(slug):
-    """số buổi của khoá. GRF KET B, C còn là 3 lượt 30 buổi (B1, B2, B3 đều đếm từ Day 1); GRF KET A là một khoá 30 buổi"""
-    L = lpplan.PLANS[slug]
-    return max(x.get('to', x['day']) for x in L) * max(1, sum(1 for x in L if x['day'] == 1))
+    """số buổi của khoá. GRF KET: cộng số buổi từng phần (khoá 90 buổi: mỗi phần Day 1–30; khoá 30 buổi: mỗi phần 10 Day nối tiếp)"""
+    L = lpplan.PLANS[slug]; last = lambda p: max(x.get('to', x['day']) for x in L if p in ('', x['part']))
+    if not slug.startswith('grf-ket'): return last('')
+    return sum(last(p) - min(x['day'] for x in L if x['part'] == p) + 1 for p in {x['part'] for x in L})
 def count(D): return len({(d['p'], d['dir'] if d['p'] else d['n']) for d in D if d['dir']})
 
 
@@ -241,7 +242,7 @@ def page(slug, name, D, VV):
                     + (f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>' if d['dir'].startswith('movers-b3-') else '')
                     + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Open Day page</a><ol class=ls>{ex}</ol></td></tr>' if d['dir'] else f'<td>{mk or "–"}</td></tr>'))
     if not rows: rows = '<tr><td colspan=3><p>Online exercises for this level are being added.</p></td></tr>'
-    if plan: rows = lpplan.rows(slug, name, D, len(dict(LEVELS_PRE)[slug]) < 2, AFTER if (grp_of(slug) == 'GRF' or slug in lpplan.MOCK_IN_LESSON) and not is24(slug) else ())
+    if plan: rows = lpplan.rows(slug, name, D, len(dict(LEVELS_PRE)[slug]) < 2, AFTER if (grp_of(slug) == 'GRF' or slug in lpplan.MOCK_LESSON) and not is24(slug) else ())
     vrows, lastu = '', None
     for i, v in enumerate(VV, 1):
         if v['unit'] != lastu:

@@ -50,7 +50,10 @@ _ I'm going [[to]] join the music club.
 _ This film is as good [[as]] the book.
 _ She would [[like]] to be a dancer. (4 chữ cái)
 _ We [[have]] already sent the message.
-== grf-ket-b1-day8-10 | Review after Mock Test + Speaking Test 1 | GRF KET B1 - TEST 1 - PART 1 | GRF KET B1 - TEST 1 - PART 2 | grf-ket-b/B1:1-7
+// GRF KET A (30 Day): 9 bộ ôn cũ grf-ket-a{1,2,3}-day7-10, 17-20, 27-30 thôi dùng, thay bằng bài ôn theo đề Mock Test (tools/grfketa). Trang cũ vẫn mở được.
+// GRF KET B (30 Day): 9 bộ bên dưới đã chuyển sang Day mới bằng tools/grfketb30/move.py, trang giữ nguyên nội dung cũ.
+// Cột cuối còn ghi theo lesson plan 90 buổi: muốn dựng lại bằng build.py thì sửa cột này theo Day mới trước.
+== grf-ket-b-day20 | Review after Mock Test + Speaking Test 2 | GRF KET B1 - TEST 1 - PART 1 | GRF KET B1 - TEST 1 - PART 2 | grf-ket-b/B1:1-7
 ? Passengers __ leave bags near the doors. It's dangerous. => must / *mustn't / needn't :: Cấm: mustn't.
 ? The bank is __ the pharmacy and the café. => near / *between / opposite :: Ở giữa hai nơi.
 ? It __ cold and foggy yesterday morning. => is / were / *was :: it + was.
@@ -65,7 +68,7 @@ _ I'd like to visit the island [[because]] I love the sea. (vì)
 _ The pharmacy is opposite [[the]] supermarket.
 _ I love music, but I don't like [[dancing]]. (dance)
 _ [[Do]] you agree? – Yes, I do.
-== grf-ket-b1-day18-20 | Review after Mock Test + Speaking Test 2 | GRF KET B1 - TEST 2 - PART 1 | GRF KET B1 - TEST 2 - PART 2 | grf-ket-b/B1:11-17
+== grf-ket-b-day10 | Review after Mock Test + Speaking Test 1 | GRF KET B1 - TEST 2 - PART 1 | GRF KET B1 - TEST 2 - PART 2 | grf-ket-b/B1:11-17
 ? He was ill, __ he still went to work. => because / so / *but :: Hai ý trái ngược.
 ? You aren't old __ to drive a car. => too / *enough / many :: tính từ + enough.
 ? I __ an email from my friend yesterday. => receive / *received / receiving :: yesterday: quá khứ đơn.
@@ -80,7 +83,7 @@ _ [[Would]] you like to have dinner with us? (lời mời)
 _ Is there [[any]] milk in the fridge?
 _ I saved the file on [[my]] laptop. It belongs to me.
 _ She walked [[along]] the river to the bridge. (dọc theo)
-== grf-ket-b1-day28-30 | Final review + Speaking Test 3 | GRF KET B1 - TEST 3 - PART 1 | GRF KET B1 - TEST 3 - PART 2 | grf-ket-b/B1:1-26
+== grf-ket-b-day21 | Review + Speaking practice · B1 Test 3 | GRF KET B1 - TEST 3 - PART 1 | GRF KET B1 - TEST 3 - PART 2 | grf-ket-b/B1:1-26
 ? This is the __ subject at my school. => more interesting / *most interesting / interesting :: So sánh nhất có the.
 ? You __ buy a ticket. Children go in free. => mustn't / *needn't / can't :: Không cần: needn't.
 ? The mechanic is __ the car now. => repair / repairs / *repairing :: is + V-ing.
@@ -95,7 +98,7 @@ _ I haven't seen her [[since]] last week.
 _ There are too [[many]] cars in this street.
 _ Thank you [[for]] inviting me to your party.
 _ I prefer [[reading]] books to watching films. (read)
-== grf-ket-b2-day8-10 | Review after Mock Test + Speaking Test 1 | GRF KET B2 - TEST 1 - PART 1 | GRF KET B2 - TEST 1 - PART 2 | grf-ket-b/B2:1-7
+== grf-ket-b-day22 | Review + Speaking practice · B2 Test 1 | GRF KET B2 - TEST 1 - PART 1 | GRF KET B2 - TEST 1 - PART 2 | grf-ket-b/B2:1-7
 ? This jacket is __ expensive than that one. => most / *more / much :: So sánh hơn tính từ dài.
 ? It was the first time I __ a film at the cinema. => see / *had seen / am seeing :: It was the first time + had V3.
 ? __ we meet outside the cinema? => Will / Are / *Shall :: Gợi ý: Shall we.
@@ -110,7 +113,7 @@ _ The party starts [[at]] 7.30 p.m.
 _ I'd like [[to]] come, thanks!
 _ The beach is nearer [[than]] the mountains.
 _ Will you be [[able]] to help me tomorrow? (có thể, 4 chữ cái)
-== grf-ket-b2-day18-20 | Review after Mock Test + Speaking Test 2 | GRF KET B2 - TEST 2 - PART 1 | GRF KET B2 - TEST 2 - PART 2 | grf-ket-b/B2:11-17
+== grf-ket-b-day23 | Review + Speaking practice · B2 Test 2 | GRF KET B2 - TEST 2 - PART 1 | GRF KET B2 - TEST 2 - PART 2 | grf-ket-b/B2:11-17
 ? Football is the __ popular sport in my country. => more / *most / much :: So sánh nhất: the most.
 ? If you __ early, we can go to the beach. => came / will come / *come :: If + hiện tại đơn.
 ? Have we got __ onions? – No, we haven't. => some / *any / a :: Câu hỏi: any.
@@ -125,7 +128,7 @@ _ [[When|As]] we arrived in Paris, it was raining. (khi)
 _ I bought a book and read all [[of]] it on the train.
 _ There isn't [[much]] rice left. (không đếm được)
 _ See you [[soon]]! Love, Anna (cuối thư: hẹn sớm gặp lại)
-== grf-ket-b2-day28-30 | Final review + Speaking Test 3 | GRF KET B2 - TEST 3 - PART 1 | GRF KET B2 - TEST 3 - PART 2 | grf-ket-b/B2:1-26
+== grf-ket-b-day24 | Review + Speaking practice · B2 Test 3 | GRF KET B2 - TEST 3 - PART 1 | GRF KET B2 - TEST 3 - PART 2 | grf-ket-b/B2:1-26
 ? It's __ hot today. Let's go for a swim. => too many / *really / enough :: really + tính từ.
 ? I'd like __ to Greece one day. => go / going / *to go :: would like + to V0.
 ? I usually __ my friends on Fridays. => meeting / *meet / am meeting :: Thói quen: hiện tại đơn.
@@ -140,7 +143,7 @@ _ Use the door [[on]] the left.
 _ We [[could|might]] go to the cinema if you like. (gợi ý, 5 chữ cái)
 _ I'm going to the shop to [[buy]] some food. (mua)
 _ Every student [[has]] to wear a uniform.
-== grf-ket-b3-day8-10 | Review after Mock Test + Speaking Test 1 | GRF KET B3 - TEST 1 - PART 1 | GRF KET B3 - TEST 1 - PART 2 | grf-ket-b/B3:1-7
+== grf-ket-b-day30 | Final review + Speaking Test 3 | GRF KET B3 - TEST 1 - PART 1 | GRF KET B3 - TEST 1 - PART 2 | grf-ket-b/B3:1-7
 ? __ your luggage with you at all times. => Keeping / *Keep / Keeps :: Câu mệnh lệnh: V0.
 ? Can I __ your ruler? – Yes, here you are. => lend / *borrow / give :: Mượn của người khác: borrow.
 ? Thanks for __ me your photos. => send / to send / *sending :: thanks for + V-ing.
@@ -155,7 +158,7 @@ _ My brother [[enjoys]] singing in the choir. (enjoy)
 _ You [[must]] not eat in the museum. It's a rule. (4 chữ cái)
 _ I was taking a photo [[when]] my phone rang. (khi)
 _ I'm not [[sure]] about that. Maybe you're right. (4 chữ cái)
-== grf-ket-b3-day18-20 | Review after Mock Test + Speaking Test 2 | GRF KET B3 - TEST 2 - PART 1 | GRF KET B3 - TEST 2 - PART 2 | grf-ket-b/B3:11-17
+== grf-ket-b-day25 | Review + Speaking practice · B3 Test 2 | GRF KET B3 - TEST 2 - PART 1 | GRF KET B3 - TEST 2 - PART 2 | grf-ket-b/B3:11-17
 ? She __ a competition and won first prize. => took / *entered / made :: enter a competition.
 ? Let's stop and __ a rest. => do / make / *take :: take a rest.
 ? Table tennis __ popular in the 1980s. => becomes / *became / become :: Mốc quá khứ: became.
@@ -170,7 +173,7 @@ _ I want [[to]] learn tennis this summer.
 _ This café is cooler [[than]] the old one.
 _ Perhaps we [[could|might]] meet at the park. (gợi ý, 5 chữ cái)
 _ The game was first [[played]] in England. (play)
-== grf-ket-b3-day28-30 | Final review + Speaking Test 3 | GRF KET B3 - TEST 3 - PART 1 | GRF KET B3 - TEST 3 - PART 2 | grf-ket-b/B3:1-26
+== grf-ket-b-day26 | Review + Speaking practice · B3 Test 3 | GRF KET B3 - TEST 3 - PART 1 | GRF KET B3 - TEST 3 - PART 2 | grf-ket-b/B3:1-26
 ? You __ pay now. You can pay later. => mustn't / can't / *don't have to :: Không cần: don't have to.
 ? If it rains, we __ inside. => stayed / *will stay / are staying to :: If + hiện tại, will + V0.
 ? My new school is __ than my old one. => quiet / quietest / *quieter :: So sánh hơn có than.
