@@ -165,7 +165,7 @@ for muc, ten_muc in MUC:
     ds = doc(muc); dem[muc] = len(ds); r = '../../../'
     ghi(f'{muc}/index.html', HEAD.replace('<body>', '<body class="tp-nen">') % {'title': 'TOPICS · ' + ten_muc, 'r': r} + THANH % {'r': r} + '<div class="tp-khung"><nav class="tp-muc" aria-label="Level">' +
         ''.join(f'<a href="../{m}/"' + (' class="on" aria-current="page"' if m == muc else '') + f'>{t}</a>' for m, t in MUC) + f'</nav>\n<div class="tp-map" data-muc="{muc}">\n' +
-        '\n'.join(f'<a class="tp-s" href="{sl}/" data-so="{",".join(map(str, b))}"><span><img src="{ic}" alt=""></span><b>{t}</b></a>' for sl, t, ic, b in ds) + '\n</div></div>\n' + CUOI % {'r': r})
+        '\n'.join(f'<a class="tp-s" href="{sl}/" data-so="{",".join(map(str, b))}"><span><img src="{ic}" alt=""></span><b>{t}</b></a>' for sl, t, ic, b in ds) + '\n</div></div>\n' + (CUOI % {'r': r}).replace('</body>', f'<script src="{r}tro-ly/gan.js?v=1" data-web="cambridge" defer></script>\n</body>'))   # Boo Biết Tuốt chỉ ở bản đồ, không ở trang làm bài
     for sl, ten, ic, bai in ds:
         r = '../../../../'
         o = ''.join(f'<a class="tp-o" href="bai-{n}/"><b>{n}</b><i></i></a>' if n in bai else f'<span class="tp-o"><b>{n}</b><i></i></span>' for n in range(1, TOI_DA + 1))

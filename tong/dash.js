@@ -80,8 +80,6 @@
     function goHome() { wk.hidden = true; home.hidden = false; holder.hidden = true; fwrap.hidden = true; mark('home'); scrollTo(0, 0); }
     /* 🔒 Tính lương: mỗi lần mở đều hỏi mã, rời mục là xoá hết số liệu lương khỏi trang (xem mark) */
     function goLuong() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('luong'); PKLuong.mount(lg, EP, u, p); scrollTo(0, 0); }
-    var hd = el('div', { hidden: '' }); wb.append(hd);   /* ❓ Hướng dẫn: office/huong-dan.js vẽ */
-    function goHd() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('hd'); PKHD.mount(hd, 'tong'); scrollTo(0, 0); }
     var de = el('div', { hidden: '' }); wb.append(de);   /* 📝 Đề Mock test, Placement Test: speaking-test/placement.js vẽ */
     function goDe() { home.hidden = true; wk.hidden = true; holder.hidden = true; fwrap.hidden = true; mark('de'); PKPlace.mount(de, EP, u, p); scrollTo(0, 0); }
     var tl = el('div', { hidden: '' }); wb.append(tl);   /* 📚 Tài liệu giảng dạy: office/tailieu.js vẽ */
@@ -142,7 +140,7 @@
       { t: '👩‍🏫 Giáo viên & VP', m: [['xem', '👩‍🏫 Giáo viên'], ['bc', '📋 Báo cáo GV'], ['../office/', '🏢 Văn phòng'], ['tk', '👥 Tài khoản'], ['nk', '🧾 Nhật ký thao tác']] },
       { t: '💰 Tài chính', m: [['Thu học phí', '💰 Thu Học Phí'], ['Chi phí', '💸 Thu - Chi'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương']] },
       { t: '📚 Tài liệu', m: [['../lesson-plan/', '📚 Lesson plan'], ['tl', PKTL.TEN], ['de', PKPlace.TEN], ['../', '🎓 Cambridge practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé']] },
-      ['hs', '📁 Hồ sơ trung tâm'], ['crm', PKCRM.TEN], ['hd', '❓']];
+      ['hs', '📁 Hồ sơ trung tâm'], ['crm', PKCRM.TEN]];
     function dong(tru) { [].forEach.call(back.querySelectorAll('.pd-gr'), function (g) { if (g !== tru) { g.classList.remove('mo'); g.firstChild.setAttribute('aria-expanded', 'false'); } }); }
     function nhom(x) {
       var o = el('div', { class: 'pd-sub2' }), b = el('button', { type: 'button', 'aria-expanded': 'false' }, [x.t, el('span', { class: 'pd-ar', 'aria-hidden': 'true' }, ['▾'])]), g = el('div', { class: 'pd-gr' }, [b, o]);
@@ -161,14 +159,14 @@
     document.addEventListener('keydown', function (e) { var g = e.key === 'Escape' && back.querySelector('.pd-gr.mo'); if (g) { dong(); g.firstChild.focus(); } });
     window.addEventListener('blur', function () { dong(); });   /* bấm vào khung nhúng thì trang ngoài không nhận được click */
     function nutMuc(m) {
-      var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]); if (m[0] === 'hd') { b.title = 'Hướng dẫn'; b.setAttribute('aria-label', 'Hướng dẫn'); }
+      var b = el('button', { type: 'button', 'data-k': m[0] }, [m[1]]);
       /* Cambridge practice, Self-study: bấm là hiện QR + poster; nút ← (shell.js bấm hộ) thì mở lại trang */
-      b.onclick = function (e) { dong(); m[0] === 'hs' ? goHs() : m[0] === 'pnx' ? goPnx() : m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'de' ? goDe() : m[0] === 'tl' ? goTl() : m[0] === 'bc' ? goBc() : m[0] === 'xem' ? goXem() : m[0] === 'vd' ? goVd() : m[0] === 'qv' ? goQv() : m[0] === 'tk' ? goTk() : m[0] === 'nk' ? goNk() : m[0] === 'crm' ? goCrm() : m[0] === 'pd' ? goPd() : m[0] === 'hd' ? goHd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? (e.isTrusted && PKC.shareTool(m[0].replace('../', ''), function () { frame(m[0]); })) || frame(m[0]) : open(m[0]); };
+      b.onclick = function (e) { dong(); m[0] === 'hs' ? goHs() : m[0] === 'pnx' ? goPnx() : m[0] === 'home' ? goHome() : m[0] === 'lich' ? goWeek() : m[0] === 'kq' ? goKq() : m[0] === 'de' ? goDe() : m[0] === 'tl' ? goTl() : m[0] === 'bc' ? goBc() : m[0] === 'xem' ? goXem() : m[0] === 'vd' ? goVd() : m[0] === 'qv' ? goQv() : m[0] === 'tk' ? goTk() : m[0] === 'nk' ? goNk() : m[0] === 'crm' ? goCrm() : m[0] === 'pd' ? goPd() : m[0] === 'vp' ? goVp() : m[0] === 'luong' ? goLuong() : /\//.test(m[0]) ? (e.isTrusted && PKC.shareTool(m[0].replace('../', ''), function () { frame(m[0]); })) || frame(m[0]) : open(m[0]); };
       return b;
     }
-    MENU.forEach(function (m) { if (m.m) nhom(m); else back.append(nutMuc(m)); }); PKPnx.nut = back.querySelector('[data-k=pnx]');
+    MENU.forEach(function (m) { if (m.m) nhom(m); else back.append(nutMuc(m)); }); PKPnx.nut = back.querySelector('[data-k=pnx]'); if (window.PKBooGan) PKBooGan('dashboard');   /* Boo Biết Tuốt: tro-ly/gan.js */
     PKBC.dem({ EP: EP, u: u, p: p }, bcDem); PKBV.dem({ EP: EP, u: u, p: p }, bvDem);
-    function mark(k) { vp.hidden = k !== 'vp'; pnx.hidden = k !== 'pnx'; pdv.hidden = k !== 'pd'; kq.hidden = k !== 'kq'; de.hidden = k !== 'de'; tl.hidden = k !== 'tl'; bc.hidden = k !== 'bc'; xem.hidden = k !== 'xem'; vd.hidden = k !== 'vd'; qv.hidden = k !== 'qv'; nk.hidden = k !== 'nk'; crm.hidden = k !== 'crm'; tk.hidden = k !== 'tk'; if (tk.hidden) PKTKhoan.an(tk); hd.hidden = k !== 'hd'; lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); hs.hidden = k !== 'hs'; if (hs.hidden) PKHS.clear(hs); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); }); [].forEach.call(back.querySelectorAll('.pd-gr'), function (g) { g.firstChild.setAttribute('aria-current', String(!!g.lastChild.querySelector('[aria-current=true]'))); }); }
+    function mark(k) { vp.hidden = k !== 'vp'; pnx.hidden = k !== 'pnx'; pdv.hidden = k !== 'pd'; kq.hidden = k !== 'kq'; de.hidden = k !== 'de'; tl.hidden = k !== 'tl'; bc.hidden = k !== 'bc'; xem.hidden = k !== 'xem'; vd.hidden = k !== 'vd'; qv.hidden = k !== 'qv'; nk.hidden = k !== 'nk'; crm.hidden = k !== 'crm'; tk.hidden = k !== 'tk'; if (tk.hidden) PKTKhoan.an(tk); lg.hidden = k !== 'luong'; if (lg.hidden) PKLuong.clear(lg); hs.hidden = k !== 'hs'; if (hs.hidden) PKHS.clear(hs); Array.prototype.forEach.call(back.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-k') === k; b.setAttribute('aria-current', String(on)); }); [].forEach.call(back.querySelectorAll('.pd-gr'), function (g) { g.firstChild.setAttribute('aria-current', String(!!g.lastChild.querySelector('[aria-current=true]'))); }); }
     /* mở trang Văn phòng / Giáo viên / Teaching Map ngay trong Dashboard (khung nhúng, không chuyển trang) */
     var frames = {}, shr = null;
     window.addEventListener('message', function (e) {
