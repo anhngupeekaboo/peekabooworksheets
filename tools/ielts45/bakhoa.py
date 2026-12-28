@@ -33,6 +33,22 @@ SUA = {
  70: [('Seventy lessons ago, you wrote your first title.', 'Many lessons ago, you wrote your first title.')],
  72: [('20 common mistakes from the whole course', '20 common mistakes of IELTS students')],
 }
+# ------------------------------------------------------------ số trang sách: dò với mục lục chính thức của Cambridge (Complete IELTS Bands 4–5 SB: Unit 4 trang 37–45, Review 46–47, Unit 5 trang 48–56, Unit 6 trang 57–65, Review 66–67)
+# Nguồn 72 Day ghi lệch các trang của Unit 4, 5, 6 (ví dụ Unit 6 «SB pages 68–71» trùng với Unit 7). File sách trong Drive là bản scan không đọc được chữ, nên ở ba khóa mới ghi theo Unit và khoảng trang đã dò, không ghi trang của từng phần.
+# Chỉ sửa ở ba khóa mới: trang của khóa 72 Day giữ nguyên cho tới khi cô đồng ý sửa.
+TRANG = {
+ 18: [('Complete SB pages 38 (Starting off), 42–43 (Vocabulary, Speaking), 45 (Key grammar)', 'Complete SB Unit 4, pages 37–45 (Starting off, Vocabulary, Speaking, Key grammar)')],
+ 19: [('Complete SB pages 39–41 (Reading 1), 41 (Listening), 44 (Writing)', 'Complete SB Unit 4, pages 37–45 (Reading 1, Listening, Writing)'), ('SB pages 39–41 (Reading 1)', 'SB Unit 4, pages 37–45 (Reading 1)')],
+ 20: [('Complete SB pages 41–42 (Reading 2), 44–45 (Writing)', 'Complete SB Unit 4, pages 37–45 (Reading 2, Writing)')],
+ 23: [('SB pages 48–49', 'SB pages 46–47')],
+ 25: [('Complete SB pages 50 (Starting off), 54–55 (Vocabulary, Speaking), 57 (Key grammar)', 'Complete SB Unit 5, pages 48–56 (Starting off, Vocabulary, Speaking, Key grammar)')],
+ 26: [('Complete SB pages 51–53 (Reading 1), 53 (Listening), 56 (Writing)', 'Complete SB Unit 5, pages 48–56 (Reading 1, Listening, Writing)'), ('SB pages 51–53 (Reading 1)', 'SB Unit 5, pages 48–56 (Reading 1)')],
+ 27: [('Complete SB pages 53–54 (Reading 2), 55–57 (Speaking, Writing)', 'Complete SB Unit 5, pages 48–56 (Reading 2, Speaking, Writing)')],
+ 30: [('Complete SB pages 60 (Starting off), 64–65 (Vocabulary), 67 (Key grammar)', 'Complete SB Unit 6, pages 57–65 (Starting off, Vocabulary, Key grammar)')],
+ 31: [('Complete SB pages 61–63 (Making a change), 63 (Successful people), 66 (Writing)', 'Complete SB Unit 6, pages 57–65 (Making a change, Successful people, Writing)'), ('SB pages 61–63 (Reading 1)', 'SB Unit 6, pages 57–65 (Reading 1)')],
+ 32: [('Complete SB pages 68–69 (Reading 2)', 'Complete SB Unit 6, pages 57–65 (Reading 2)')],
+ 34: [('SB pages 70–71', 'SB pages 66–67')],
+}
 GIU = {72: (1,)}   # Day cũ -> số Day giữ nguyên trong câu chữ: «Day 1» ở buổi cuối khóa 3 là buổi đầu của chính khóa đó
 DAYRE = re.compile(r'\b(Days?) (\d+)((?:(?:, | and |–)\d+)*)')
 SRC = re.compile(r'\.\./\.\./ielts-45-day(\d+)/bai-(\d+)/audio/')
@@ -52,7 +68,7 @@ def _walk(o, f):
 def doi(d, k, log):
     """một Day cũ sang Day của khóa k: số Day trong câu chữ, đường dẫn tiếng của thẻ ôn"""
     old = d['old']
-    for a, b in SUA.get(old, []):
+    for a, b in SUA.get(old, []) + TRANG.get(old, []):
         hit = [0]
         def f(s):
             if a in s: hit[0] += 1; return s.replace(a, b)
