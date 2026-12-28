@@ -133,7 +133,9 @@ def part_html(d, part, title_of):
             h = B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted(w[0] for w in V)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(w[2])}', 'q') for j, w in enumerate(W, 1))
         elif t == 'page': h = ''.join(block(b, K) for b in x['blocks'])
         elif t in ('read', 'listen'):
-            Q = [(q[0], '|'.join([q[1][q[2]]] + [o for m, o in enumerate(q[1]) if m != q[2]]), '') for q in x['pre']]; key = []; h = H('Warm-up') + qs(Q, key); K.append(('Warm-up', key))
+            h = ''
+            if x.get('pre'):   # bài kiểm tra xếp lớp không có câu khởi động
+                Q = [(q[0], '|'.join([q[1][q[2]]] + [o for m, o in enumerate(q[1]) if m != q[2]]), '') for q in x['pre']]; key = []; h = H('Warm-up') + qs(Q, key); K.append(('Warm-up', key))
             if t == 'read':
                 h += H(x['ptitle']) + paras(re.sub(r'</?span[^>]*>', '', x['text'])) + H(x['qtitle']) + note(strip(x['rub'])); s = x['qs']
                 for c in re.split(r'(?=<div class="tfq">)|(?=<h3>)', s):

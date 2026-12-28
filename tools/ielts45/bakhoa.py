@@ -207,7 +207,14 @@ def moi(key, k, n, DAYS, truoc):
     d['extra'] = [(a[0].upper(), name(d[a]['title']), f"bai-{d['hw'].index(d[a]) + 1}/") for a in ('lis', 'red')]
     return d
 
-def course(DAYS, k, only=0):
+def xep(k):
+    """bài kiểm tra xếp lớp của khóa k (2 hoặc 3), làm trước Day 1: nội dung ở xeplop.py, ra thư mục ielts-<id>-placement/"""
+    import xeplop
+    d = copy.deepcopy(xeplop.TEST[k]); d.update(day=0, old=24 * k - 23, xl=True, dir=f'ielts-{KHOA[k]["id"]}-placement', hw=[])
+    return d
+
+def course(DAYS, k, only=0, xl=False):
+    if xl: course.log = []; return [xep(k)]
     out, log, thieu = [], [], []; truoc = 24 * k - 24
     for n, x in enumerate(LICH[k], 1):
         if isinstance(x, int): truoc = x
@@ -226,6 +233,7 @@ def course(DAYS, k, only=0):
             if d is None: thieu.append(f'Day {n} ({x})'); continue
         out.append(d)
     if thieu: print(f'{KHOA[k]["ten"]}: chưa soạn', ', '.join(thieu))
+    if not only and k > 1: out.append(xep(k))   # dựng cả khóa: có luôn bài kiểm tra xếp lớp
     course.log = log
     return out
 

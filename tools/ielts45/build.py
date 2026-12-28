@@ -40,14 +40,16 @@ for d in DAYS:   # link bài nghe luyện thêm: tính lại số trang sau khi 
 
 KH = int(sys.argv[sys.argv.index('--khoa') + 1]) if '--khoa' in sys.argv else 0   # 0: khóa 72 Day · 1, 2, 3: ba khóa 30 Day dựng từ cùng nguồn (bakhoa.py)
 ONLY = int(sys.argv[sys.argv.index('--only') + 1]) if '--only' in sys.argv else 0
-if KH: DAYS = bakhoa.course(DAYS, KH, ONLY)
+XL = '--xl' in sys.argv   # chỉ dựng bài kiểm tra xếp lớp của khóa (xeplop.py)
+if KH: DAYS = bakhoa.course(DAYS, KH, ONLY, XL)
 TEN = bakhoa.KHOA[KH]['ten'] if KH else 'IELTS 4.0–5.5'; PRE = bakhoa.pre(KH) if KH else 'ielts-45-day'
 OLD = lambda d: d.get('old', d['day'])   # Day tương ứng trong khóa 72 Day: tốc độ bài nghe và luật nghe một lần theo đó
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
 bold = lambda s: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
-folder = lambda d, part: f'{PRE}{d["day"]}' + ('' if part == 'cls' else '-ve-nha')
+folder = lambda d, part: d.get('dir') or f'{PRE}{d["day"]}' + ('' if part == 'cls' else '-ve-nha')
+LBL = lambda d, part='cls': 'Placement test' if d.get('xl') else f'Day {d["day"]}' + ('' if part == 'cls' else ' · Homework')   # tên buổi trên trang: Day N, hoặc bài kiểm tra xếp lớp
 
 # ------------------------------------------------------------ biểu đồ (SVG, số ghi thẳng lên hình)
 HUE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac']
@@ -194,7 +196,7 @@ def block(b, i, ctx):
         c = chart(b['chart']) if b.get('chart') else ''
         return (card(tag, title, f'<div class="sp wsp" id="{i}"><div class="spa" tabindex="0" aria-label="Task"><button class="pinh" type="button" aria-expanded="true">📌 Task <i>▲</i></button><div class="pinc"><div class="tkx">{b["task"]}</div>{c}</div></div><div class="spg" role="separator" tabindex="0" aria-label="Drag to resize"><i></i></div>'
                      f'<div class="spb" tabindex="0" aria-label="Your writing">{tabs}{ta}<div class="wbar"><i></i></div><p class="wc"></p><b>✅ Check before you submit</b><ul class="chkl">{chk}</ul><div class="model" hidden><b>Sample answer</b>{b["model"]}</div></div></div>'
-                     f'<div class="spbar wsb"><span class="sent"></span><button class="btn ghost hintbtn" type="button" data-m>👀 Sample answer</button><button class="btn" type="button" data-s>✔ Submit</button></div>', ' wide'), f'I45.write("{i}",{b["min"]});\n')
+                     f'<div class="spbar wsb"><span class="sent"></span><button class="btn ghost hintbtn" type="button" data-m{"" if b["model"] else " hidden"}>👀 Sample answer</button><button class="btn" type="button" data-s>✔ Submit</button></div>', ' wide'), f'I45.write("{i}",{b["min"]});\n')
     if k in ('aime', 'dee'):
         p3 = k == 'dee'
         return card('Speaking', title, rub('🎤 Go from left to right. Choose one idea in each box and make full sentences.') + table(['D', 'Ex', 'Eg'] if p3 else list('AIME'), b['items'], ctx), ' wide'), ''
@@ -305,7 +307,7 @@ def body_of(x, d, part, ctx):
         for n, b in enumerate(x['blocks']):
             h, s = block(b, f'k{n}', ctx); B += h; S += s
         return B, S
-    pre = ''
+    pre = js = ''
     if x.get('pre'): pre, js = mcq_card('pre', 'Before', 'Warm-up', x['pre'], f'🔎 Answer {len(x["pre"])} quick questions before you ' + ('read.' if t == 'read' else 'listen.'))
     if t == 'read':
         tm = f'<div class="tm" id="tm" style="margin-bottom:10px"><output></output><button class="btn" type="button" data-s="{x["timer"]*60}">▶ Start {x["timer"]} minutes</button><button class="btn ghost" type="button" data-x>⟲ Reset</button></div>' if x.get('timer') else ''
@@ -318,6 +320,7 @@ def body_of(x, d, part, ctx):
     if t == 'listen':
         A = ''.join(f'<p><b>{e(w)}:</b> {e(s)}</p>' for w, s in x['audio'])
         for a in x['ans']:   # tô đáp án trong lời thoại (chỗ xuất hiện cuối cùng)
+            if d.get('xl') and re.fullmatch(r'[A-G]', a[0]): continue   # bài xếp lớp: đáp án là chữ cái thì không tô chữ «A» trong lời thoại
             A = max((re.sub(r'(?s)(.*)\b(' + re.escape(v) + r')\b', r'\1<mark>\2</mark>', A, count=1) for v in a[:2]), key=len) if any(re.search(r'\b' + re.escape(v) + r'\b', A) for v in a[:2]) else A
         one = once(x, d, part)
         if one: js += 'I45.once();\n'
@@ -351,7 +354,7 @@ HEAD = '''<!DOCTYPE html>
 K3CSS = '\n<link rel="stylesheet" href="../assets/k3.css?v=1">' if KH else ''
 def page(d, part, n, x, items, body, js, sub):
     g, title, boo = info(x); N = len(items)
-    crumb = f'{TEN} · Day {d["day"]}' + ('' if part == 'cls' else ' · Homework')
+    crumb = f'{TEN} · {LBL(d, part)}'
     TAB = {'Vocabulary + Grammar': 'Vocabulary', 'Vocabulary + Reading': 'Vocabulary', 'Writing + Grammar': 'Writing', 'Writing Task 1': 'Writing', 'Writing Task 2': 'Writing', 'Speaking Part 1': 'Speaking', 'Speaking Part 2': 'Speaking', 'Extra practice': 'Extra listening'}
     tab = lambda y: info(y)[1] if y['t'] in ('flash', 'match') else TAB.get(info(y)[0], info(y)[0])
     dots = ''.join(f'<li class="{"c" if i == n else "d" if i < n else ""}"><a href="../bai-{i}/" title="{e(info(y)[1])}"{" aria-current=page" if i == n else ""}><b>{i}</b>{e(tab(y))}</a></li>' for i, y in enumerate(items, 1))
@@ -366,7 +369,7 @@ def page(d, part, n, x, items, body, js, sub):
 <script src="../assets/i45.js?v=8"></script>
 </head>
 <body class="ws ws-ex">
-<div class="zbar"><a class="home" href="../">← {e(f"Day {d['day']}" + ("" if part == "cls" else " · Homework"))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
+<div class="zbar"><a class="home" href="../">← {e(LBL(d, part))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
 <div class="page">
 <ol class="stp" aria-label="Parts of this lesson">{dots}</ol>
 <header class="hd"><img src="../../theme/boo/{boo}.png" alt=""><div><h1>{e(title)}</h1><p>{e(sub)}</p></div></header>
@@ -397,18 +400,23 @@ def hub(d, part, items, subs):
         ex = ''.join(row(u, KIND3[k][0], t, KIND3[k][1], '', '', (' target="_blank" rel="noopener"' if u.startswith('http') else '') + (' data-opt' if k == 'C' else '')) for k, t, u in d['extra'])
         must = len(d['extra']) - ch; how = f"Do these {'two' if must == 2 else 'three'} lessons on different days." if not ch else ('Do the listening and the reading on different days.' if must == 2 else 'Do the listening.') + ' The Challenge reading is optional: try it if you are aiming for Band 6.5 or higher.'
         rows = f'<div class="d3"><section class="s1"><h2>💻 Online worksheets</h2>\n{on}</section>\n<section class="s2"><h2>📗 Workbook</h2>\n{bk}</section>\n<section class="s3"><h2>🎧 Extra practice</h2>\n<p>{how}</p>{ex}</section></div>\n'
+    elif d.get('xl'):   # bài kiểm tra xếp lớp: một trang, không có phần về nhà
+        a, b, c = d['path']
+        rows = f'<div class="aim"><p><b>In this test</b>{e(b)}</p><p class="t"><b>After the test</b>{e(c)}</p></div>\n<section class="s1 one"><h2>📝 Placement test <small>{sum(d["mins"])} minutes</small></h2>\n{on}</section>\n'
     else:
         a, b, c = d['path']
         rows = f'<div class="aim"><p><b>Remember</b>{e(a)}</p><p class="t"><b>Today</b>{e(b)}</p></div>\n<section class="s1 one"><h2>💻 In-class worksheets <small>{sum(d["mins"])} minutes</small></h2>\n{on}</section>\n'
     base = folder(d, 'cls'); sw = f'<nav class="dsw" aria-label="Day {dn}"><a href="../{base}/"{"" if home else " aria-current=page"}>In class</a><a href="../{base}-ve-nha/"{" aria-current=page" if home else ""}>Homework</a></nav>'
-    assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
-    return HEAD.format(t=f'{TEN} · Day {dn}{" · Homework" if home else ""} · {e(d["title"])}', a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
+    if d.get('xl'): sw = ''; assert len(d['mins']) == len(items) and 30 <= sum(d['mins']) <= 40, 'bài kiểm tra xếp lớp: 30–40 phút'
+    else: assert home or (len(d['mins']) == len(items) and sum(d['mins']) == 90), f'Day {dn}: thời gian các bài phải cộng đủ 90 phút'
+    kk, h1 = (f'{TEN} · Before Day 1', e(d['en'])) if d.get('xl') else (f'{TEN} · Unit {d["unit"][0]}: {e(d["unit"][1])}', f'Day {dn} · {e(d["en"])}')
+    return HEAD.format(t=f'{TEN} · {LBL(d, part)}' + ('' if d.get('xl') else f' · {e(d["title"])}'), a='') + f'''<link rel="stylesheet" href="../theme/ws.css?v=3">
 <link rel="stylesheet" href="assets/i45.css?v=12">
 </head>
 <body class="ws day">
 <header class="dtop"><div class="ws-in"><a class="ws-logo" href="../"><img src="../assets/home/logo.png" alt="Peekaboo English Center"></a>{sw}</div></header>
 <main class="ws-in ws-main">
-<div class="dh"><img src="../theme/boo/{"cheer" if home else d["boo"]}.png" alt=""><div><p class="k">{TEN} · Unit {d["unit"][0]}: {e(d["unit"][1])}</p><h1>Day {dn} · {e(d["en"])}</h1><p>{e("Finish each part and submit it to your teacher." if home else d["pages"])}</p></div><a class="prt" href="print/" title="Print" aria-label="Print">🖨</a></div>
+<div class="dh"><img src="../theme/boo/{"cheer" if home else d["boo"]}.png" alt=""><div><p class="k">{kk}</p><h1>{h1}</h1><p>{e("Finish each part and submit it to your teacher." if home else d["pages"])}</p></div><a class="prt" href="print/" title="Print" aria-label="Print">🖨</a></div>
 {rows}<p class="ws-foot">PEEKABOO ENGLISH CENTER</p>
 </main>
 <script src="../lookup/lookup.js" defer></script>
@@ -437,7 +445,7 @@ def concat(ps, dst, gap):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-ar', '24000', '-ac', '1', '-b:a', '48k', dst], check=True)
 
 def prints(d, part, items):   # trang in A4: chọn phần, kiểu, màu, xem trước rồi in
-    name = f'Day {d["day"]}' + ('' if part == 'cls' else ' · Homework')
+    name = LBL(d, part)
     rad = lambda n, v, t: f'<label><input type="radio" name="{n}" value="{v}"><span>{t}</span></label>'
     ps = ''.join(f'<label title="{e(info(x)[1])}"><input type="checkbox" name="p" value="{i}" checked><span>{i}</span></label>' for i, x in enumerate(items, 1))
     return HEAD.format(t=f'Print · {name} · {TEN}', a='../') + f'''<link rel="stylesheet" href="../assets/in45.css?v=3">
@@ -485,7 +493,7 @@ def build(d, part, jobs, joins):
 
 if __name__ == '__main__':
     jobs, joins = [], []
-    made = [build(d, p, jobs, joins) for d in DAYS if ONLY in (0, d['day']) for p in ('cls', 'hw')]
+    made = [build(d, p, jobs, joins) for d in DAYS if ONLY in (0, d['day']) for p in (('cls',) if d.get('xl') else ('cls', 'hw'))]
     if '--audio' in sys.argv:
         os.makedirs('/tmp/i45_tts', exist_ok=True); asyncio.run(PC.tts_jobs(jobs))
         for j in joins: concat(*j)
