@@ -13,7 +13,7 @@ A = '<a class="pill bk" href="{}" target=_blank rel=noopener>{}</a>'
 
 
 # Khoá chỉ gắn tài liệu của riêng mình (không gắn cả thư mục của nhóm): mã khoá → (tên nhóm, tên khoá ở cột thứ ba trong office/tailieu.js)
-OWN = {'grfketb': ('GRF KET', 'GRF KET B')}
+OWN = {'grfketa': ('GRF KET', 'GRF KET A'), 'grfketb': ('GRF KET', 'GRF KET B')}
 ICON = {'s': '📖', 't': '📝', 'a': '🎧', 'h': '📄', 'k': '🔑'}
 
 

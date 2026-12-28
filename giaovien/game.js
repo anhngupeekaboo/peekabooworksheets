@@ -396,11 +396,11 @@ const taiTu=f=>fetch(G+'giaovien/tu/'+f+'.json').then(r=>{if(!r.ok)throw 0;retur
 const TU={},TUMAU=[['cat','=1f431'],['dog','=1f436'],['fish','=1f41f'],['bird','=1f426'],['apple','=1f34e'],['banana','=1f34c'],['ball','=26bd'],['book','=1f4d6'],['car','=1f697'],['star','=2b50'],['sun','=2600-fe0f'],['tree','=1f333']];
 const keyTu=w=>w.replace(/\s*\([^)]*\)/g,'').toLowerCase().replace(/’/g,"'").trim().replace(/^(a|an|the|to|some) (?=\S)/,'').replace(/^[ .!?]+|[ .!?]+$/g,'');
 let vanM=null,lanM=0,daThay=new Set(),lopM=null;
-/* lớp → cấp độ → file từ vựng; "GRF KET A1" dùng file grf-ket-a, chỉ lấy các Day của A1 */
+/* lớp → cấp độ → file từ vựng; "GRF KET B1" dùng file grf-ket-b, chỉ lấy các Day của B1 */
 function capLop(){const c=!rieng()&&lop.find(x=>x.lop===khoa());if(!c)return null;const s=String(c.level||String(c.lop).replace(/\s*\d+\s*$/,'')).trim().toLowerCase().replace(/\s+/g,'-'),m=s.match(/^(.*-([a-c]))([1-3])$/);return{lop:c.lop,cap:String(c.level||c.lop).toUpperCase(),f:(m?m[1]:s)+(window.PKC&&PKC.road?PKC.road(c):''),loc:m?(m[2]+m[3]).toUpperCase()+' ·':'',buoi:+c.buoi||0}}
 function lay(f){if(TU[f])return;TU[f]=[];TU[f].cho=1;const ep=s=>{TU[f]=s;if(mode==='m'){if(vanM&&vanM.pha==='cho')vanM=null;ve()}};taiTu(f).then(ep,()=>{const x=[];x.hong=1;ep(x)})}
 const dauDay=d=>+String(d[0]).match(/\d+/)||0;
-function dsDay(){const c=capLop();if(!c)return[];lay(c.f);const L=TU[c.f];return c.loc?L.filter(d=>d[1].startsWith(c.loc)):L}
+function dsDay(){const c=capLop();if(!c)return[];lay(c.f);const L=TU[c.f],F=c.loc?L.filter(d=>d[1].startsWith(c.loc)):L;return F.length?F:L}   /* khoá một lượt 30 buổi (GRF KET A, GRF Flyers…): tên Day không có A1, A2 thì lấy cả khoá */
 function menuTu(){const c=capLop(),L=dsDay(),v=$('mtu').value,k=c?c.lop:'',ops=[],o=(a,b)=>{const e=the('option',0,b);e.value=a;return e},nhom=(ten,x)=>{const g=the('optgroup');g.label=ten;g.append(...x);ops.push(g)};
  if(c&&TU[c.f].cho)ops.push(o('','Loading words…'));
  if(L.length){const n=L.filter(d=>dauDay(d)<=c.buoi).length;nhom(c.cap+' words',[...(n>1?[o('t','All lessons so far')]:[]),...L.map((d,i)=>o('d'+i,d[1]))])}

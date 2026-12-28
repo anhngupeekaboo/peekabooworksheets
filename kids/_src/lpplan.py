@@ -12,8 +12,9 @@ CSS = '.lp td.gv{font-size:12.5pt}.lp td.gv b{color:#33479C}@media(min-width:900
 OWN = (('rv', '🔁 Spiral review'), ('uoe', '🎯 Use of English'))
 _f = os.path.join(SRC, 'formulas.json'); FORMULAS = json.load(open(_f, encoding='utf-8')) if os.path.exists(_f) else {}
 # Cấp đặt link Mock Test ở cột Lesson · Book pages (cạnh dòng nhắc in đề) thay cho cột Worksheets;
-# bài online ở buổi mock test của các cấp này là bài ôn theo sách, không lấy từ đề, nên không cần dòng nhắc "gửi sau khi thi"
-MOCK_LESSON = {'grf-ket-b'}
+# GRF KET B: bài online ở buổi mock test là bài ôn theo sách, không lấy từ đề, nên không cần dòng nhắc "gửi sau khi thi";
+# GRF KET A: bài online Day 7–8, 9–10… ôn lại đúng đề vừa thi (khai ở AFTER của lpweb_extra) nên có dòng nhắc ghi rõ đề và buổi thi
+MOCK_LESSON = {'grf-ket-a', 'grf-ket-b'}
 def spiral(slug): return any(x.get('uoe') for x in PLANS.get(slug, []))
 
 
@@ -77,7 +78,8 @@ def rows(slug, name, D, single, AFTER=()):
             t = '' if slug in MOCK_LESSON else ''.join(mock.links(slug, k) for k in range(n, x.get('to', n) + 1))
             for d in here:
                 a, b = span(d)
-                t += ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER or not AFTER and slug not in MOCK_LESSON and mock.links(slug, n) and d['dir'] not in ONDAY else '') \
+                tests = [f'{html.escape(nm)} (Day {k})' for k in range(a, b + 1) for nm, _ in mock.MOCK.get(slug, {}).get(k, [])] if slug in MOCK_LESSON else []   # cụm bài ôn lại đề: ghi rõ đề nào, buổi nào
+                t += (f'<p><b>⚠️ Send only after the class has done {" and ".join(tests) or "the test"}.</b></p>' if d['dir'] in AFTER or not AFTER and slug not in MOCK_LESSON and mock.links(slug, n) and d['dir'] not in ONDAY else '') \
                     + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Worksheets Day {a}{f"–{b}" if b > a else ""}{" (set 2)" if d["dir"].endswith("-b") else ""}</a>' \
                     + ('' if own and a < n else '<ol class=ls>' + ''.join(f'<li><a href="../{d["dir"]}/{u}" target=_blank rel=noopener>{E(s)}</a></li>' for u, s in tidy(d['ex'])) + '</ol>')   # buổi sau của cụm (FCE): chỉ dẫn link cụm, không lặp danh sách bài
                 if d['dir'].startswith('movers-b3-'): t += f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>'
