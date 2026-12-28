@@ -108,6 +108,7 @@ POSES = {
     'hearteyes': ('', e_heart() + m_big(), cheek(64, 188) + R(cheek(64, 188)) + HEARTS, -3),
     'cute': ('', e_shine() + m_small(), cheek(70, 184) + R(cheek(70, 184)) + HEARTS, 4),
     'stars': ('', e_star() + m_big(), up(2, 126, 'wave', -14, c='') + R(up(2, 126, 'wave', -14, c='wv')) + star4(30, 28, 1.1) + star4(238, 24, .9), 0),
+    'bietuot': ('', glasses(NAVYD, 9) + e_open(2, -2, 13) + m_smile(), rays(262, 60, .8) + R(up(6, 140, 'point', -4, c='wv')) + cover(104, 214, -8, NAVY, NAVYD, .72) + hold(66, 226), -3),   # Boo Biết Tuốt (tro-ly/boo-hoi.js)
     'idea': ('', e_open(5, -4) + m_big(), bulb(262, 34, 12, 1.05) + rays(268, 26) + R(up(6, 140, 'point', -4, c='wv')) + rest(), -3),
     'cool': ('', path('M48 84Q90 78 126 88Q132 90 138 88Q174 78 216 84Q216 128 178 128Q148 128 140 100Q132 95 124 100Q116 128 86 128Q48 128 48 84Z', G, GD, 4) + path('M66 92L84 90L68 116ZM156 92L174 90L158 116Z', W, 'none', 0, 'opacity=".85"') + line('M118 152Q138 164 154 146', G, 6), R(fore(58, 196, 'thumb', -6, s=1.05, c='wv')) + rest() + star4(238, 28, 1.2), 4),
     'laugh': ('', e_tight() + m_big(), LAUGHT + hold(94, 206, 'mitt', 68) + R(hold(94, 212, 'mitt', 68)), -5),
