@@ -1,0 +1,678 @@
+abroad|adv|ở nước ngoài, ra nước ngoài
+absorb|v|hấp thụ, hút
+absurd|adj|vô lý, lố bịch
+academic|adj|thuộc học thuật
+accent|n|giọng, giọng vùng miền
+accommodation|n|chỗ ở
+accurate|adj|chính xác
+achieve|v|đạt được
+acquire|v|tiếp thu, có được
+adapt|v|thích nghi
+addicted|adj|nghiện
+addictive|adj|gây nghiện
+admire|v|ngưỡng mộ
+advantage|n|ưu điểm, lợi thế
+advertise|v|quảng cáo
+affordable|adj|giá phải chăng
+aloud|adv|thành tiếng
+alternative|n|lựa chọn thay thế
+amuse|v|làm cho vui, làm bật cười
+ancient|adj|cổ xưa
+anxious|adj|lo lắng
+appliance|n|thiết bị điện gia dụng
+apply for|v|nộp đơn xin
+appointment|n|cuộc hẹn
+approach|n|cách tiếp cận, phương pháp
+architect|n|kiến trúc sư
+argument|n|lý lẽ, luận điểm
+artificial|adj|nhân tạo
+assignment|n|bài tập được giao
+atmosphere|n|khí quyển; bầu không khí
+attack|v|tấn công
+attend|v|tham dự, đi học
+attendance|n|sự có mặt, sĩ số đi học
+attention|n|sự quan tâm
+attitude|n|thái độ
+attraction|n|điểm tham quan
+author|n|tác giả
+authorities|n|chính quyền, nhà chức trách
+available|adj|còn trống, có sẵn
+average|adj|trung bình
+avoid|v|tránh
+award|n|giải thưởng
+awareness|n|nhận thức, ý thức
+balanced|adj|cân bằng
+balcony|n|ban công
+ban|v|cấm
+bargain|n|món hời
+basement|n|tầng hầm
+basic|adj|cơ bản, đơn giản
+battery|n|pin, ắc quy
+beginner|n|người mới bắt đầu
+behaviour|n|hành vi, cách cư xử
+belong|v|thuộc về
+benefit|n|lợi ích
+biased|adj|thiên vị
+bilingual|adj|song ngữ
+binoculars|n|ống nhòm
+biography|n|tiểu sử
+bite|v|cắn
+boredom|n|sự buồn chán
+borrow|v|mượn
+brain|n|não
+brand|n|thương hiệu
+brave|adj|dũng cảm
+breakthrough|n|bước đột phá
+breath|n|hơi thở
+breathe|v|thở
+breathtaking|adj|đẹp đến nghẹt thở
+breed|v|sinh sản
+brick|n|gạch
+broadcast|v|phát sóng
+browse|v|lướt web, xem qua
+bucket|n|xô
+by accident|phr|tình cờ
+cabin|n|buồng ngủ trên tàu
+campaign|n|chiến dịch
+campus|n|khuôn viên trường đại học
+career|n|sự nghiệp
+carriage|n|toa tàu
+carry out|phr v|tiến hành, thực hiện
+cartoon|n|tranh biếm họa, phim hoạt hình
+cause|v|gây ra
+ceiling|n|trần nhà
+celebrity|n|người nổi tiếng
+certificate|n|chứng chỉ
+challenge|n|thử thách
+chapter|n|chương
+character|n|nhân vật
+charge|v|sạc
+charity|n|tổ chức từ thiện; việc từ thiện
+check-up|n|khám tổng quát
+cheerful|adj|vui vẻ
+chemical|n|hóa chất
+chick|n|chim non
+childhood|n|tuổi thơ
+chimney|n|ống khói
+circular|adj|hình tròn
+circulate|v|lưu thông, tuần hoàn
+citizen|n|công dân
+claim|v|khẳng định, cho rằng
+clarify|v|làm rõ
+classic|n|tác phẩm kinh điển
+clay|n|đất sét
+clear|adj|rõ ràng
+climate|n|khí hậu
+close-knit|adj|gắn bó
+clue|n|manh mối
+coast|n|bờ biển
+colleague|n|đồng nghiệp
+collect|v|thu gom
+column|n|cột trụ
+come across|phr v|tình cờ thấy
+comfortable|adj|thoải mái
+comment|n|lời bình luận
+communicate|v|giao tiếp
+community|n|cộng đồng
+commute|v|đi lại hằng ngày (đi làm, đi học)
+companion|n|bạn đồng hành
+company|n|công ty
+compare|v|so sánh
+competitor|n|đối thủ cạnh tranh
+complete|v|hoàn thành
+complex|adj|phức tạp
+compost|n|phân hữu cơ, phân ủ
+comprehension|n|sự hiểu
+compulsory|adj|bắt buộc
+concentrate|v|tập trung
+concentrate on|phr v|tập trung vào
+concept|n|khái niệm, ý tưởng
+concrete|n|bê tông
+confident|adj|tự tin
+confuse|v|làm rối, nhầm lẫn
+confusing|adj|gây bối rối
+congestion|n|sự ùn tắc
+constantly|adv|liên tục
+construct|v|xây dựng
+construction|n|việc xây dựng
+consumer|n|người tiêu dùng
+consumption|n|mức tiêu thụ
+contact|v|liên lạc
+contrast|n|sự tương phản
+controversial|adj|gây tranh cãi
+convenient|adj|thuận tiện
+cope with|phr v|đương đầu với, xoay xở
+cost of living|n|chi phí sinh hoạt
+cosy|adj|ấm cúng
+countryside|n|vùng nông thôn, miền quê
+cram|v|học nhồi nhét
+creature|n|sinh vật
+credible|adj|đáng tin
+crew|n|thủy thủ đoàn, phi hành đoàn
+crime rate|n|tỉ lệ tội phạm
+crisis|n|khủng hoảng
+crop|n|cây trồng, vụ mùa
+crowded|adj|đông đúc
+cultural|adj|thuộc văn hóa
+culture shock|n|sốc văn hóa
+curious|adj|tò mò
+current|adj|hiện tại
+curriculum|n|chương trình học
+custom|n|phong tục
+customer|n|khách hàng
+damage|v|làm hư hại
+deadline|n|hạn chót
+deaf|adj|khiếm thính, điếc
+deal with|v|giải quyết, đối phó
+decorate|v|trang trí
+decrease|v|giảm
+delay|n|sự chậm trễ
+deliberately|adv|cố ý
+delivery|n|sự giao hàng
+demanding|adj|đòi hỏi cao, vất vả
+demolish|v|phá dỡ
+demonstration|n|buổi trình diễn, minh họa
+depend on|phr v|phụ thuộc vào
+desert|n|sa mạc
+design|v|thiết kế
+destination|n|điểm đến
+detail|n|chi tiết
+developer|n|chủ đầu tư, nhà phát triển
+device|n|thiết bị
+dialect|n|phương ngữ, tiếng địa phương
+dialogue|n|lời thoại
+diet|n|chế độ ăn
+dig|v|đào
+digest|v|tiêu hóa
+direct|adj|thẳng thắn, trực tiếp
+disappear|v|biến mất
+disappointed|adj|thất vọng
+discipline|n|tính kỷ luật
+disconnect|v|ngắt kết nối
+discount|n|giảm giá
+disease|n|bệnh tật
+disposable|adj|dùng một lần
+distance|n|khoảng cách
+distract|v|làm mất tập trung
+diverse|adj|đa dạng
+document|n|tài liệu, văn bản
+doubt|v|nghi ngờ
+drop out|phr v|bỏ học giữa chừng
+drought|n|hạn hán
+eco-friendly|adj|thân thiện với môi trường
+edition|n|ấn bản
+editor|n|biên tập viên
+effect|n|tác động, ảnh hưởng
+effective|adj|hiệu quả
+efficient|adj|hiệu quả, năng suất
+effort|n|nỗ lực
+electric|adj|chạy bằng điện
+embarrassed|adj|xấu hổ, ngượng
+emission|n|khí thải
+enable|v|giúp cho có thể
+encourage|v|khuyến khích
+endangered|adj|có nguy cơ tuyệt chủng
+engine|n|động cơ
+enrol|v|ghi danh
+entertainment|n|sự giải trí
+enthusiastic|adj|nhiệt tình, hào hứng
+entrance|n|lối vào
+environment|n|môi trường
+episode|n|tập phim
+erosion|n|sự xói mòn
+escape|v|trốn thoát
+essential|adj|thiết yếu
+estimate|v|ước tính
+evaporate|v|bay hơi
+evidence|n|bằng chứng
+examiner|n|giám khảo
+exhibit|n|hiện vật trưng bày
+exhibition|n|triển lãm
+expand|v|mở rộng
+expedition|n|chuyến thám hiểm
+experienced|adj|giàu kinh nghiệm
+experiment|n|thí nghiệm
+explorer|n|nhà thám hiểm
+express|v|bày tỏ, diễn đạt
+extinct|adj|tuyệt chủng
+extract|n|đoạn trích
+eyewitness|n|nhân chứng
+facility|n|cơ sở vật chất, tiện ích
+fail|v|thất bại
+fair|n|hội chợ
+fake|adj|giả
+fall|v|giảm xuống
+fare|n|tiền vé xe, tàu
+fascinating|adj|cực kỳ thú vị
+fasten|v|cài, buộc chặt
+fear|n|nỗi sợ
+feather|n|lông vũ
+feature|n|tính năng, đặc điểm
+feed|v|ăn, cho ăn
+feedback|n|lời nhận xét, phản hồi
+festival|n|lễ hội
+fiction|n|truyện hư cấu
+figure out|phr v|tìm ra, hiểu ra
+filter|v|lọc
+fine|n|tiền phạt
+flatmate|n|bạn cùng nhà
+flexible|adj|linh hoạt
+flight|n|chuyến bay
+flood|n|lũ lụt
+fluent|adj|trôi chảy
+footprint|n|dấu chân
+foreign|adj|nước ngoài
+freeze|v|đóng băng, làm đông
+fresh|adj|ngọt (nước), không mặn
+frustrated|adj|bực bội, nản
+fuel|n|nhiên liệu
+fully equipped|phr|đầy đủ tiện nghi
+furniture|n|đồ nội thất
+gadget|n|đồ dùng công nghệ nhỏ
+generate|v|tạo ra (điện, tiền, ý tưởng)
+generation|n|thế hệ
+generous|adj|rộng lượng
+genre|n|thể loại
+gesture|n|cử chỉ
+get on with|phr v|hòa hợp với
+get rid of|phr v|vứt bỏ, loại bỏ
+give up|v|bỏ cuộc, từ bỏ
+global warming|n|sự nóng lên toàn cầu
+glue|n|keo dán
+go bankrupt|phr|phá sản
+go viral|phr|lan truyền chóng mặt
+goal|n|mục tiêu
+gossip|n|chuyện phiếm, chuyện tầm phào
+gradually|adv|dần dần
+graduate|v|tốt nghiệp
+greet|v|chào hỏi
+gripping|adj|hấp dẫn, lôi cuốn
+guide|n|hướng dẫn viên
+habit|n|thói quen
+habitat|n|môi trường sống
+hang out|phr v|đi chơi, tụ tập
+harm|v|gây hại
+harmful|adj|có hại
+harsh|adj|khắc nghiệt, gay gắt
+harvest|n|mùa thu hoạch
+have access to|phr|được tiếp cận, được dùng
+headline|n|tiêu đề bài báo
+health care|n|chăm sóc sức khỏe
+heat|v|đun nóng
+heatwave|n|đợt nắng nóng
+hesitate|v|ngập ngừng, do dự
+hide|v|ẩn nấp
+historic|adj|có tính lịch sử
+homesick|adj|nhớ nhà
+honest|adj|trung thực
+host|n|chủ nhà
+household|adj|thuộc gia đình, trong nhà
+housework|n|việc nhà
+humid|adj|ẩm, nồm
+hunt|v|săn bắt
+identity|n|bản sắc, danh tính
+ignore|v|phớt lờ, bỏ qua
+illiterate|adj|mù chữ
+illustration|n|tranh minh họa
+imitate|v|bắt chước
+immune|adj|miễn dịch
+impressive|adj|ấn tượng
+improve|v|cải thiện
+in a hurry|phr|đang vội
+income|n|thu nhập
+increase|v|tăng
+indoor|adj|trong nhà
+industrial|adj|thuộc công nghiệp
+inequality|n|sự bất bình đẳng
+infect|v|lây nhiễm
+influence|v|ảnh hưởng
+ingredient|n|nguyên liệu
+inspire|v|truyền cảm hứng
+instantly|adv|ngay lập tức
+instinct|n|bản năng
+instructor|n|người hướng dẫn, huấn luyện viên
+insulation|n|lớp cách nhiệt
+intelligent|adj|thông minh
+interact|v|tương tác
+interpreter|n|phiên dịch viên
+interval|n|khoảng cách thời gian
+invention|n|phát minh
+inventor|n|nhà phát minh
+invest|v|đầu tư
+isolated|adj|bị cô lập, tách biệt
+join|v|tham gia
+journalist|n|nhà báo
+journey|n|chuyến đi, hành trình
+keep up with|phr v|theo kịp
+knock down|phr v|phá bỏ, đập bỏ (nhà, tường)
+knowledge|n|kiến thức
+label|n|nhãn mác
+landfill|n|bãi chôn lấp rác
+landlady|n|bà chủ nhà cho thuê
+landmark|n|địa danh nổi tiếng
+landscape|n|phong cảnh
+lazy|adj|lười biếng
+leak|v|rò rỉ
+leave behind|phr v|bỏ lại
+lecture|n|bài giảng
+leftovers|n|đồ ăn thừa
+lifestyle|n|lối sống
+lift|n|thang máy
+light|adj|nhẹ
+limit|v|giới hạn
+linguist|n|nhà ngôn ngữ học
+link|v|liên kết, nối
+literacy|n|khả năng đọc viết
+literal|adj|theo nghĩa đen, sát từng chữ
+litter|n|rác vứt bừa bãi
+lively|adj|sôi động, nhộn nhịp
+local|adj|địa phương
+locals|n|người dân địa phương
+lodge|n|nhà nghỉ nhỏ giữa thiên nhiên
+log in|phr v|đăng nhập
+lonely|adj|cô đơn
+look after|phr v|chăm sóc
+look up|phr v|tra cứu
+lose touch with|phr|mất liên lạc với
+luggage|n|hành lý
+majority|n|đa số
+make up|phr v|bịa ra
+material|n|chất liệu
+meaningful|adj|có ý nghĩa
+measure|n|biện pháp
+medicine|n|thuốc
+melt|v|tan chảy
+memorable|adj|đáng nhớ
+memorise|v|học thuộc lòng
+memory|n|trí nhớ, ký ức
+mental|adj|thuộc về tinh thần
+merchant|n|thương nhân
+method|n|phương pháp
+migrate|v|di cư
+misinformation|n|thông tin sai lệch
+misleading|adj|gây hiểu lầm
+misunderstand|v|hiểu nhầm
+monument|n|di tích, tượng đài
+mood|n|tâm trạng
+mother tongue|n|tiếng mẹ đẻ
+motivation|n|động lực
+muscle|n|cơ bắp
+myth|n|lầm tưởng, chuyện hoang đường
+narrow|adj|hẹp
+nationality|n|quốc tịch
+native speaker|n|người bản ngữ
+natural resources|n|tài nguyên thiên nhiên
+navigate|v|tìm đường, định hướng
+neighbourhood|n|khu phố, khu dân cư
+nest|n|tổ chim
+network|n|mạng lưới
+newcomer|n|người mới đến
+noisy|adj|ồn ào
+notification|n|thông báo
+novel|n|tiểu thuyết
+nutritious|adj|bổ dưỡng
+objective|adj|khách quan
+observation|n|sự quan sát
+obstacle|n|trở ngại, chướng ngại vật
+occupation|n|nghề nghiệp
+offer|n|lời đề nghị, giá đưa ra
+office|n|văn phòng
+on board|phr|trên tàu, trên máy bay
+opportunity|n|cơ hội
+optional|adj|tùy chọn, không bắt buộc
+organic|adj|hữu cơ
+outbreak|n|sự bùng phát
+outskirts|n|vùng ngoại ô, vùng ven
+overcome|v|vượt qua
+overcrowded|adj|quá đông đúc
+overweight|adj|thừa cân
+pack|v|đóng gói hành lý
+packaging|n|bao bì
+panic|v|hoảng loạn
+paragraph|n|đoạn văn
+parcel|n|bưu kiện
+parking space|n|chỗ đậu xe
+passenger|n|hành khách
+patent|n|bằng sáng chế
+patient|adj|kiên nhẫn
+pavement|n|vỉa hè
+peaceful|adj|yên bình
+peak|n|đỉnh, mức cao nhất
+pedestrian|n|người đi bộ
+permanent|adj|lâu dài, vĩnh viễn
+personality|n|tính cách
+pet|n|thú cưng
+petrol|n|xăng
+phrase|n|cụm từ
+pick up|phr v|học lỏm, tự học được
+pilot|n|phi công
+pipe|n|ống dẫn
+platform|n|sân ga
+plot|n|cốt truyện
+poison|n|chất độc
+polite|adj|lịch sự
+pollution|n|sự ô nhiễm
+pond|n|cái ao
+popular|adj|được ưa chuộng
+portion|n|khẩu phần
+positive|adj|tích cực
+pour|v|rót, đổ
+power station|n|nhà máy điện
+practical|adj|thực tế, thiết thực
+predict|v|dự đoán
+presentation|n|bài thuyết trình
+preserve|v|bảo tồn
+press|v|ép, ấn
+prevent|v|ngăn ngừa
+previous|adj|trước đó
+prey|n|con mồi
+priority|n|sự ưu tiên, việc ưu tiên
+privacy|n|sự riêng tư
+privilege|n|đặc quyền, đặc ân
+process|n|quy trình
+product|n|sản phẩm
+profile|n|hồ sơ, trang cá nhân
+profit|n|lợi nhuận
+pronunciation|n|cách phát âm
+protect|v|bảo vệ
+proud|adj|tự hào
+prove|v|chứng minh
+psychologist|n|nhà tâm lý học
+public transport|n|phương tiện công cộng
+publish|v|xuất bản
+pump|v|bơm
+purchase|n|món hàng đã mua
+put off|phr v|trì hoãn
+qualification|n|bằng cấp
+quarrel|v|cãi nhau
+questionnaire|n|bảng câu hỏi
+queue|n|hàng người xếp hàng
+raise|v|nâng lên, tăng
+ranger|n|nhân viên kiểm lâm, bảo vệ rừng
+rapidly|adv|nhanh chóng
+rare|adj|hiếm
+raw|adj|sống, chưa nấu
+realise|v|nhận ra
+realistic|adj|giống thật, thực tế
+recall|v|nhớ lại
+recommend|v|giới thiệu, đề xuất
+record|n|kỷ lục
+recover|v|hồi phục
+recycle|v|tái chế
+reduce|v|giảm bớt
+refund|n|tiền hoàn lại
+refuse|v|từ chối
+register|v|đăng ký
+regularly|adv|thường xuyên
+relative|n|họ hàng
+relaxed|adj|thoải mái, thư thả
+relevant|adj|liên quan, đúng trọng tâm
+reliable|adj|đáng tin cậy
+rely on|phr v|dựa vào, tin cậy vào
+remain stable|phr|giữ nguyên, ổn định
+remote|adj|xa xôi, hẻo lánh
+remove|v|loại bỏ
+renewable|adj|tái tạo được
+rent|n|tiền thuê nhà
+repair|v|sửa chữa
+repeat|v|lặp lại
+replace|v|thay thế
+reputation|n|danh tiếng
+research|n|nghiên cứu
+researcher|n|nhà nghiên cứu
+reserve|v|đặt trước
+resident|n|cư dân
+resort|n|khu nghỉ dưỡng
+respect|v|tôn trọng
+respond|v|phản hồi, đáp lại
+responsible|adj|có trách nhiệm
+restore|v|phục chế
+restrict|v|hạn chế, giới hạn
+result in|phr v|dẫn đến, gây ra
+reuse|v|tái sử dụng
+revise|v|ôn tập
+reward|n|phần thưởng
+rise|v|tăng lên
+roots|n|nguồn cội
+routine|n|thói quen hằng ngày
+rubbish|n|rác
+rude|adj|thô lỗ, bất lịch sự
+rumour|n|tin đồn
+rush hour|n|giờ cao điểm
+sandstorm|n|bão cát
+satisfied|adj|hài lòng
+save|v|tiết kiệm
+scan|v|đọc quét tìm thông tin
+scenery|n|phong cảnh
+scroll|v|lướt màn hình
+seat|n|chỗ ngồi
+second-hand|adj|đã qua sử dụng
+self-esteem|n|lòng tự trọng, sự tự tin vào bản thân
+seminar|n|buổi thảo luận chuyên đề
+session|n|buổi, phiên
+set off|phr v|khởi hành
+set up|phr v|thành lập
+settle in|phr v|ổn định, quen với nơi mới
+shade|n|bóng râm
+sharply|adv|mạnh, đột ngột
+shelter|n|chỗ trú, nơi trú ẩn
+shopkeeper|n|chủ cửa hàng
+shore|n|bờ (biển, hồ)
+shortage|n|sự thiếu hụt
+shower|n|cơn mưa rào
+sibling|n|anh chị em ruột
+sightseeing|n|việc ngắm cảnh
+sign|v|nói bằng ngôn ngữ ký hiệu
+simulation|n|sự mô phỏng
+skim|v|đọc lướt lấy ý chính
+skin|n|da
+skyscraper|n|nhà chọc trời
+snack|n|món ăn vặt
+social skills|n|kỹ năng giao tiếp
+soil|n|đất trồng
+solar panel|n|tấm pin mặt trời
+solid|adj|rắn chắc
+solution|n|giải pháp
+solve|v|giải quyết
+sore|adj|đau, nhức
+sort|v|phân loại
+source|n|nguồn
+souvenir|n|quà lưu niệm
+spacious|adj|rộng rãi
+spare time|n|thời gian rảnh
+species|n|loài
+spectacular|adj|hùng vĩ, ngoạn mục
+spelling|n|chính tả
+spread|v|lan rộng, lan truyền
+spring|n|lò xo
+stage|n|giai đoạn
+stand out|phr v|nổi bật
+steel|n|thép
+steep|adj|dốc
+stick|v|dán, dính
+store|v|cất giữ, bảo quản
+storm|n|cơn bão
+stranger|n|người lạ
+stream|n|con suối
+stressed|adj|căng thẳng
+stretch|v|duỗi, căng cơ
+strict|adj|nghiêm khắc
+structure|n|công trình, kết cấu
+stubborn|adj|bướng bỉnh, cứng đầu
+subscribe|v|đăng ký theo dõi
+suburb|n|vùng ngoại ô
+success|n|thành công
+supervise|v|giám sát
+supply|n|nguồn cung cấp
+support|v|giúp đỡ, ủng hộ
+surface|n|bề mặt
+surname|n|họ
+surround|v|bao quanh
+survey|n|cuộc khảo sát
+survive|v|sống sót
+sustainable|adj|bền vững
+swap|v|đổi, thay
+tackle|v|giải quyết, xử lý (vấn đề)
+take off|phr v|cất cánh
+take part in|phr v|tham gia
+tame|adj|đã thuần, dạn người
+tank|n|bể chứa
+tap|n|vòi nước
+taste|v|nếm, cảm nhận vị
+tax|n|thuế
+technique|n|kỹ thuật
+temperature|n|nhiệt độ
+temporary|adj|tạm thời
+tempting|adj|hấp dẫn, lôi cuốn
+thick|adj|dày
+thirsty|adj|khát nước
+threaten|v|đe dọa
+tolerant|adj|khoan dung, cởi mở
+tourism|n|ngành du lịch
+tourist|n|khách du lịch
+tower|n|tòa tháp
+track|v|lần theo dấu
+tradition|n|truyền thống
+traditional|adj|truyền thống
+traffic jam|n|kẹt xe
+trail|n|đường mòn
+transform|v|biến đổi hoàn toàn
+translate|v|dịch
+transport|v|vận chuyển
+treatment|n|sự điều trị
+trend|n|xu hướng
+trigger|v|gây ra, kích hoạt
+trip|n|chuyến đi chơi, đi ngắn ngày
+tunnel|n|đường hầm
+tutor|n|gia sư, người hướng dẫn
+tutorial|n|buổi học nhóm với giảng viên
+ugly|adj|xấu xí
+unforgettable|adj|không thể quên
+unspoilt|adj|còn nguyên sơ
+upload|v|tải lên
+urban|adj|thuộc đô thị
+useful|adj|hữu ích
+vague|adj|mơ hồ, không rõ
+valley|n|thung lũng
+variety|n|sự đa dạng
+vast|adj|rộng lớn mênh mông
+vehicle|n|phương tiện, xe cộ
+ventilation|n|sự thông gió
+view|n|quang cảnh
+virtual|adj|ảo, trên mạng
+visa|n|thị thực
+vitamin|n|vitamin
+vocabulary|n|vốn từ
+volunteer|n|tình nguyện viên
+warehouse|n|nhà kho
+warn|v|cảnh báo
+waste|n|sự lãng phí
+weakness|n|điểm yếu
+weigh|v|cân nặng
+well|n|giếng
+well-being|n|sức khỏe thể chất và tinh thần
+wildlife|n|động thực vật hoang dã
+wind|n|gió
+wing|n|cánh
+witness|n|nhân chứng
+zip|n|khóa kéo

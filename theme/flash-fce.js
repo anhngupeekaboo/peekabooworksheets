@@ -9,7 +9,7 @@
     var b = el('button', cls, txt); b.type = 'button'; if (label) b.setAttribute('aria-label', label);
     b.onclick = function (e) { e.stopPropagation(); fn(e) }; return b;
   };
-  var SHORT = { noun: 'n', verb: 'v', adjective: 'adj', adverb: 'adv', 'phrasal verb': 'phr v', expression: 'exp', 'linking word': 'link' };
+  var SHORT = { noun: 'n', verb: 'v', adjective: 'adj', adverb: 'adv', 'phrasal verb': 'phr v', expression: 'phr', 'linking word': 'conj' };
   var say = function (t) {
     try {
       var u = new SpeechSynthesisUtterance(t.replace(/\bsb\b/g, 'somebody').replace(/\bsth\b/g, 'something'));
@@ -18,12 +18,15 @@
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     } catch (e) { }
   };
+  /* phiên âm và loại từ dùng chung, xem fc/word.js */
+  var FC = document.currentScript.src.replace(/flash-fce\.js.*$/, '') + 'fc/', W = null;
+  var ipa = function (w, vi) { var a = W && W.ipa(w, vi); return a ? el('small', 'fx-ipa', a) : '' };
   var list = function (rows, pos) {
     var ul = el('ul', 'fx-l');
     rows.forEach(function (r) {
       var li = el('li'), b = el('b', '', r[0]);
       if (pos) b.append(el('i', '', SHORT[r[1]] || r[1]));
-      li.append(b, el('span', '', r[pos ? 2 : 1])); ul.append(li);
+      b.append(ipa(r[0], r[pos ? 2 : 1])); li.append(b, el('span', '', r[pos ? 2 : 1])); ul.append(li);
     });
     return ul;
   };
@@ -73,8 +76,8 @@
       var w = el('div', 'fx-w' + (c.w.length > 13 ? ' long' : ''), c.w), vi = el('div', 'fx-vi'), m = el('span', '', c.vi); m.hidden = true; vi.append(m);
       var eye = btn('fx-eye', '👁 Xem nghĩa', null, function () { m.hidden = !m.hidden; eye.textContent = m.hidden ? '👁 Xem nghĩa' : '🙈 Ẩn nghĩa' });
       var acts = el('div', 'fx-acts'); acts.append(btn('', '🔊 Nghe', 'Nghe từ ' + c.w, function () { say(c.w) }), eye);
-      F.append(el('span', 'fx-side', isPv(c) ? 'PHRASAL VERB' : 'VOCABULARY'), w, el('span', 'fx-p', c.p), acts, vi, el('div', 'fx-hint', 'Bấm vào thẻ để lật ↻'));
-      var hd = el('div', 'fx-hd'); hd.append(el('b', '', c.w), el('span', 'fx-side', SHORT[c.p] || c.p), el('em', '', c.vi)); B.append(hd);
+      F.append(el('span', 'fx-side', isPv(c) ? 'PHRASAL VERB' : 'VOCABULARY'), w, ipa(c.w, c.vi), el('span', 'fx-p', SHORT[c.p] || c.p), acts, vi, el('div', 'fx-hint', 'Bấm vào thẻ để lật ↻'));
+      var hd = el('div', 'fx-hd'); hd.append(el('b', '', c.w), ipa(c.w, c.vi), el('span', 'fx-side', SHORT[c.p] || c.p), el('em', '', c.vi)); B.append(hd);
       if (c.wf.length) { var s1 = el('div', 'fx-sec'); s1.append(el('h4', '', 'Word formation'), list(c.wf, true)); B.append(s1) }
       if (c.pv.length) { var s2 = el('div', 'fx-sec'); s2.append(el('h4', '', isPv(c) ? 'Phrasal verbs liên quan' : 'Phrasal verbs · cụm từ'), list(c.pv, false)); B.append(s2) }
       var ex = el('div', 'fx-ex'); ex.append(el('span', '', c.e), btn('', '🔊', 'Nghe câu ví dụ', function () { say(c.e) })); B.append(ex);
@@ -92,16 +95,17 @@
       count.textContent = 'Thẻ ' + (at + 1) + ' / ' + deck.length;
     }
     draw(true);
+    import(FC + 'word.js?v=1').then(function (m) { return m.load() }).then(function (x) { W = x; faces(deck[at]) }, function () { }).then(table);
 
     /* bảng từ của buổi (để in và tra nhanh) */
-    if (opt.table) cards.forEach(function (c, i) {
+    function table() { if (opt.table) cards.forEach(function (c, i) {
       var tr = el('tr', isPv(c) ? 'pv' : ''), cell = function (rows, pos) {
         var td = el('td');
-        rows.forEach(function (r) { var d = el('div'), b = el('b', '', r[0]); d.append(b); if (pos) d.append(' ', el('i', '', '(' + (SHORT[r[1]] || r[1]) + ')')); d.append(': ' + r[pos ? 2 : 1]); td.append(d) });
+        rows.forEach(function (r) { var d = el('div'), b = el('b', '', r[0]); d.append(b); if (pos) d.append(' ', el('i', '', '(' + (SHORT[r[1]] || r[1]) + ')')); d.append(' ', ipa(r[0], r[pos ? 2 : 1]), ': ' + r[pos ? 2 : 1]); td.append(d) });
         return td;
       };
-      var w = el('td'); w.append(el('b', '', c.w), ' ', el('i', '', '(' + (SHORT[c.p] || c.p) + ')'));
+      var w = el('td'); w.append(el('b', '', c.w), ' ', el('i', '', '(' + (SHORT[c.p] || c.p) + ')'), ipa(c.w, c.vi));
       tr.append(el('td', '', i + 1), w, el('td', '', c.vi), cell(c.wf, true), cell(c.pv, false), el('td', '', c.e)); opt.table.append(tr);
-    });
+    }) }
   };
 })();

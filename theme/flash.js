@@ -4,7 +4,7 @@
    - Lật tự động: đọc từ → lật → đọc định nghĩa → sang thẻ sau.
    - Hai mẫu Boo, học sinh tự đổi (nhớ trên máy): peek = Boo ló đầu, talk = Boo nói. Hình Boo trong theme/fc/boo/.
    PKFlash(el, cards, {list:el2}); card = {w,p,ipa,d,vi,e,pic:'1f436+1f3e0',img:'<svg…>',a,ad}
-   ipa: để trống thì lấy phiên âm trong theme/fc/ipa.json (trừ trang Starters trở xuống).
+   ipa, p (loại từ): để trống thì lấy trong theme/fc/ipa.json và pos.json, thẻ hiện loại từ dạng ngắn (n, v, adj…).
    a / ad: file mp3, hoặc mã 12 ký tự trong theme/fc/a/. pic: tên file trong theme/fc/i/. */
 (function () {
   var BASE = document.currentScript.src.replace(/flash\.js.*$/, '') + 'fc/';
@@ -37,18 +37,15 @@
     document.head.append(l);
   };
 
-  /* phiên âm dùng chung: {từ: '/…/'} hoặc {từ: [[chữ có trong nghĩa Việt, '/…/'], …, ['', '/…/']]} */
-  var IPA = null;
-  var needIpa = function (cards) { return !/starters|tinykids|smartkids|superkids/.test(location.pathname) && cards.some(function (c) { return !c.ipa }) };
-  var loadIpa = function () { return IPA = IPA || fetch(BASE + 'ipa.json?v=1').then(function (r) { return r.ok ? r.json() : {} }).catch(function () { return {} }) };
-  var ipaOf = function (D, w, vi) {
-    var k = (w || '').replace(/[’‘]/g, "'").trim().toLowerCase(), r = Object.prototype.hasOwnProperty.call(D, k) ? D[k] : '';
-    return typeof r === 'string' ? r : r.filter(function (x) { return (vi || '').toLowerCase().indexOf(x[0]) >= 0 })[0][1];
-  };
+  /* phiên âm và loại từ dạng ngắn (n, v, adj…) dùng chung cho mọi cấp độ, xem fc/word.js */
+  var WORD = null;
+  var loadWord = function () { return WORD = WORD || import(BASE + 'word.js?v=1').then(function (m) { return m.load() }) };
 
   window.PKFlash = function (root, cards, opt) {
     if (typeof root === 'string') root = document.getElementById(root);
     opt = opt || {};
+    /* own: loại từ ghi trên trang; p: dạng ngắn, điền khi tải xong word.js */
+    cards = cards.map(function (c) { return Object.assign({}, c, { own: c.p, p: '' }) });
     var N = cards.length, order = cards.map(function (_, i) { return i }), at = 0, back = false, auto = false, playing = false, done = false, run = 0;
     var speed = +get('pk-fc-speed') || 1;
     if (!SPEEDS.some(function (s) { return s[0] === speed })) speed = 1;
@@ -197,15 +194,35 @@
       (typeof opt.list === 'string' ? document.getElementById(opt.list) : opt.list).append(tb);
     }
     draw(true);
-    /* thẻ chưa có phiên âm: tải xong thì điền vào, không vẽ lại thẻ đang học */
-    if (needIpa(cards)) loadIpa().then(function (D) {
-      cards = cards.map(function (c, i) {
-        var p = c.ipa ? '' : ipaOf(D, c.w, c.vi); if (!p) return c;
-        if (rows) rows[i].querySelector('.w').append(el('div', 'pkf-li', p));
-        return Object.assign({}, c, { ipa: p });
+    /* tải xong thì điền phiên âm và loại từ, không vẽ lại thẻ đang học */
+    loadWord().then(function (W) {
+      cards.forEach(function (c, i) {
+        c.ipa = c.ipa || W.ipa(c.w, c.vi); c.p = W.pos(c.w, c.vi, c.own);
+        if (rows) { var w = rows[i].querySelector('.w'), old = w.querySelector('.pkf-li'); if (old) old.remove(); w.append(info(c)) }
       });
-      if (cur().ipa && !A.querySelector('.pkf-ipa')) A.querySelector('.pkf-w').after(el('div', 'pkf-ipa', cur().ipa));
+      tables();
+    }, function () { cards.forEach(function (c) { c.p = c.own }) }).then(function () {
+      var c = cur(), at = A.querySelector('.pkf-w'), i = A.querySelector('.pkf-ipa');
+      if (c.ipa && !i) at.after(i = el('div', 'pkf-ipa', c.ipa));
+      if (c.p && !A.querySelector('.pkf-p')) (i || at).after(el('div', 'pkf-p', c.p));
     });
+    function info(c) { var d = el('div', 'pkf-li', c.ipa); if (c.p) d.append(' ', el('i', '', c.p)); return d }
+    /* bảng từ có sẵn trên trang: thêm phiên âm dưới từ, đổi cột Loại từ sang dạng ngắn */
+    function tables() {
+      var by = {}, k = function (t) { return t.replace(/\s+/g, ' ').trim().toLowerCase() };
+      cards.forEach(function (c) { by[k(c.w)] = by[k(c.w)] || c });
+      document.querySelectorAll('table:not(.pkf-list) tr').forEach(function (tr) {
+        if (tr.querySelector('.pkf-li')) return;
+        [].some.call(tr.cells, function (td) {
+          var t = td.cloneNode(true); t.querySelectorAll('button').forEach(function (b) { b.remove() });
+          var c = by[k(t.textContent)]; if (!c) return false;
+          var L = [].map.call(tr.cells, function (x) { return x.textContent.trim() }), n = L.indexOf(c.own || ' ');
+          var pos = tr.querySelector('.pos') || tr.cells[n]; if (pos && c.p) pos.textContent = c.p;
+          if (!L.some(function (x) { return /^\/.+\/$/.test(x) })) td.append(info(pos ? { ipa: c.ipa } : c));   /* bảng đã có cột IPA thì thôi */
+          return true;
+        });
+      });
+    }
   };
 
   /* Dữ liệu có sẵn trên trang → thẻ. pic, a, ad: chuỗi ngăn bằng dấu phẩy, bỏ trống khi không có. */

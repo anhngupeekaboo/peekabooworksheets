@@ -8,14 +8,16 @@ const spk=(t,src)=>h('button',{class:'ow-spk',type:'button','aria-label':'Nghe',
 const media=(x)=>{const box=h('div',{class:'ow-med'});if(x.img)box.append(h('img',{src:x.img,alt:x.t||'',loading:'lazy'}));if(x.t)box.append(h('span',{class:'ow-t'},x.t));if(x.aud||x.say)box.append(spk(x.t||'',x.aud));return box};
 
 /* ---------- Flashcards ---------- */
+const FC=new URL('../../theme/fc/word.js?v=1',document.currentScript.src).href;
 OW.flash=(mount,cards)=>{
- let i=0,back=false;
+ let i=0,back=false,W;
  const card=h('div',{class:'ow-fc',role:'button',tabindex:'0'});
  const cnt=h('span',{class:'cnt'});
  const draw=()=>{const c=cards[i];card.innerHTML='';card.classList.toggle('back',back);
   const f=back?(c.b||c.a):c.a;
   if(f.img)card.append(h('img',{src:f.img,alt:''}));
   card.append(h('div',{class:'ow-fw'},f.t||''));
+  if(W&&!back){const x=h('div',{class:'ow-wi'});W.add(x,c.a.t||'',c.b&&c.b.t);card.append(x)}
   if(back&&c.a.t&&c.b&&c.b.t&&c.b.t!==c.a.t)card.append(h('div',{class:'ow-fs'},c.a.t));
   card.append(h('div',{class:'flip'},back?'👆 Bấm để lật lại':'👆 Bấm để lật thẻ'));
   cnt.textContent=(i+1)+' / '+cards.length};
@@ -25,6 +27,7 @@ OW.flash=(mount,cards)=>{
  mount.append(card,h('div',{class:'fcbar'},h('button',{class:'btn ghost',type:'button',onclick:()=>go(-1)},'←'),h('button',{class:'btn',type:'button',onclick:speak},'🔊 Nghe'),cnt,h('button',{class:'btn ghost',type:'button',onclick:()=>go(1)},'→')),
   h('div',{class:'fcbar'},h('button',{class:'btn ghost',type:'button',onclick:()=>{cards.sort(()=>Math.random()-.5);i=0;back=false;draw()}},'🔀 Trộn thẻ')));
  draw();
+ import(FC).then(m=>m.load()).then(x=>{W=x;draw()});   /* phiên âm và loại từ, xem theme/fc/word.js */
 };
 
 /* ---------- generic choice item ---------- */
