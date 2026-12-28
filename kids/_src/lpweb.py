@@ -192,7 +192,8 @@ def build():
                 f'<main class=frame><div class="lp"><table><colgroup><col style="width:80px"><col style="width:30%"><col style="width:17%"><col style="width:21%"><col style="width:26%"></colgroup>{head(5, "LESSON PLAN", "PEEKABOO ENGLISH CENTER")}'
                 f'<tr><td class=h2 colspan=5>{E_(book)} · {rng_all}{" · 📖 " + E_(PAGES[slug]["book"]) if slug in PAGES else ""}</td></tr>'
                 f'<tr><th>DAY</th><th>CONTENT · VOCABULARY</th><th>GRAMMAR</th><th>PRESENTATION</th><th>WORKSHEETS</th></tr>{rows}</table></div></main>')
-        open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan', body, CSS))
+        # trang từng cấp độ nạp assign/lp-view.js ngay sau gate.js: 3 thẻ Lesson plan, Course outline, Teaching aids (lpweb_extra.py lấy phần đầu của flyers-a.html nên cũng có)
+        open(os.path.join(out, slug + '.html'), 'w').write(page(f'{book} – Lesson plan', body, CSS).replace('gate.js?v=2"></script>', 'gate.js?v=2"></script><script src="../assign/lp-view.js?v=1"></script>', 1))
         cards[slug] = (f'<div class="c"><h3>{E_(name_of(book))}</h3><p>{rng_all}</p>'
                        f'<a class="pill solid" href="{slug}.html">Lesson plan</a><a class="pill" href="{ex_of(slug)}">Online exercises</a></div>')
     json.dump(daylist, open(os.path.join(ROOT, 'office', 'days.json'), 'w'), ensure_ascii=False, separators=(',', ':'))  # trang văn phòng: chọn Day để giao

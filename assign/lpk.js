@@ -14,7 +14,11 @@
       .then(function (b) {
         var h = new TextDecoder().decode(b), base = document.querySelector('base');
         if (base) h = h.replace(/<head>/i, function () { return '<head><base href="' + base.getAttribute('href') + '">'; });
-        document.open(); document.write(h); document.close();
+        /* Chìa đã lưu trong phiên (mở lại trang) thì giải mã xong trước khi trình duyệt đọc hết phần vỏ: lúc đó document.open() bị bỏ qua,
+           lesson plan bị ghi nối vào dưới màn hình chờ. Chờ phần vỏ tải xong rồi mới thay nội dung. */
+        var put = function () { document.open(); document.write(h); document.close(); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(put, 0); }, { once: true });
+        else put();
       });
   }
   function say(s, again) {
