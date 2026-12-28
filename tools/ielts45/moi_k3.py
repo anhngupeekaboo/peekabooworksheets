@@ -866,3 +866,214 @@ NEW['p11'] = dict(
            'Nobody found a medicine that worked: trái với đề.', 'Bài chỉ nói có hàng nghìn ca bệnh, không so sánh với số người chết trong trận đánh.', 'The feeling has little to do with the place itself: trái với đề.', 'join a group in the first month.'],
        post='Have you ever felt homesick? What helped you?'),
 )
+
+# ============================================================ p12 · Day 26 · luyện đề Unit 12
+NEW['p12'] = dict(
+ title='Unit 12 Test practice', en='Unit 12 Test practice', boo='quiz', unit=(12, 'It’s good for you!'), mins=[6, 20, 24, 20, 20],
+ pages='Test practice with the words, question types and formulas of Unit 12 · no new words · bring your essay about unhealthy food',
+ path=['The words of Unit 12 · matching headings · choose two answers · True / False / Not Given · Formulas 1–12',
+       'One Listening part · one Reading passage in 20 minutes · a better body paragraph · Speaking Parts 1, 2 and 3 in pairs',
+       'Unit 12 Challenge: a full essay in 40 minutes, then Mock test 6'],
+ book='Finish Complete 5–6.5 WB pages 12–17 if you have not done them yet', app='Speaking app: Part 2, something that you do to relax after a busy day',
+ cls=[
+  dict(t='warm', title='Warm-up – Words for today’s test', sub='10 words of Unit 12 that you will meet in today’s test', say='No new words today! Say each word before you turn the card over.',
+       words=['organic', 'chemical', 'soil', 'crop', 'raw', 'regularly', 'harmful', 'evidence', 'prove', 'disease']),
+  dict(t='listen', once=True, group='Listening', title='Listening – Welcome to the community garden', sub='Test practice · Multiple choice, Matching · 10 questions · listen once',
+       say='A woman welcomes new members to a garden where neighbours grow vegetables together. Read the questions for 30 seconds, then listen once.',
+       rub='Questions 1–5: choose the correct letter, A, B or C. Questions 6–10: what does the speaker say about each plant? Choose A, B or C. You can use a letter more than once.',
+       pre=[['Question 2 asks about THIS year and ONE person. You will hear three prices. Listen for …', ['“last year”', '“this year … for one person”', '“a family”'], 1, 'Đọc kỹ câu hỏi: this year, one person.'],
+            ['Question 3 – “must NOT bring”. The speaker mentions two things that are allowed. The answer comes after …', ['“You don’t need to”', '“But there’s one thing”', '“welcome”'], 1, 'Đáp án đi sau But there’s one thing …'],
+            ['Questions 6–10: how often can you use each letter?', ['only once', 'more than once', 'never'], 1, 'Một chữ cái có thể dùng nhiều lần.']],
+       form='<h3>Questions 1–5</h3><div class="tfq mc"><p>{1:no} When can members visit the garden?</p><p>A. every day<br>B. only at weekends<br>C. only on Fridays</p>{1:abc}</div>'
+            '<div class="tfq mc"><p>{2:no} How much does one person pay this year?</p><p>A. £10<br>B. £15<br>C. £25</p>{2:abc}</div>'
+            '<div class="tfq mc"><p>{3:no} What must members NOT bring?</p><p>A. their own tools<br>B. dogs<br>C. chemicals</p>{3:abc}</div>'
+            '<div class="tfq mc"><p>{4:no} What happens to the vegetables that members do not take home?</p><p>A. They are sold at the market.<br>B. They go to a school kitchen.<br>C. They are given to the neighbours.</p>{4:abc}</div>'
+            '<div class="tfq mc"><p>{5:no} What is new this year?</p><p>A. the pond<br>B. the beehives<br>C. the greenhouse</p>{5:abc}</div>'
+            '<h3>Questions 6–10 · What does the speaker say about each plant?</h3><p>A = good for beginners · B = needs a lot of water · C = not ready to pick yet</p>'
+            '<div class="tfq mc"><p>{6:no} the tomatoes</p>{6:abc}</div><div class="tfq mc"><p>{7:no} the beans</p>{7:abc}</div><div class="tfq mc"><p>{8:no} the carrots</p>{8:abc}</div>'
+            '<div class="tfq mc"><p>{9:no} the salad</p>{9:abc}</div><div class="tfq mc"><p>{10:no} the pumpkins</p>{10:abc}</div>',
+       ans=[['A'], ['B'], ['C'], ['B'], ['C'], ['B'], ['A'], ['C'], ['A'], ['C']],
+       ex=['you can come in every day. Chỉ kho dụng cụ mở vào cuối tuần.', 'this year, we’re asking for <b>fifteen</b> pounds for one person. Ten là năm ngoái, twenty-five là cả gia đình.', 'there’s one thing that you must leave at home: <b>chemicals</b>.',
+           'a van … takes the vegetables to the kitchen of the primary school. Bán ở chợ là chuyện trước kia.', 'What’s new is the <b>greenhouse</b>. Cái ao có từ đầu, tổ ong thì mùa xuân sau mới có.',
+           'they’re always thirsty: <b>B</b>.', 'If you’ve never grown anything before, start with beans: <b>A</b>.', 'Please leave them in the ground until the end of the month: <b>C</b>.', 'It’s perfect for your first season: <b>A</b>.', 'They need the sun of September … Please wait: <b>C</b>.'],
+       audio=[['Woman', 'Good morning, everybody, and welcome to the Meadow Lane Community Garden. I’ve been a member for nine years, and this year, I’m the secretary. Before you pick up a spade, let me tell you how things work here.'],
+              ['Woman', 'First, the opening hours. As a member, you get the code for the gate, so you can come in every day, from early in the morning until it gets dark. Only the tool shed has fixed hours. It’s open at weekends, when one of us is here to help.'],
+              ['Woman', 'Then there’s the membership fee. Last year, it was ten pounds. The water bill has gone up, I’m afraid, so this year, we’re asking for fifteen pounds for one person. A family pays twenty-five.'],
+              ['Woman', 'Now, the rules. There aren’t many. You don’t need to bring your own tools, but you can if you like. Dogs are welcome, as long as they stay out of the vegetable beds. But there’s one thing that you must leave at home: chemicals. This is an organic garden. We don’t use anything that could be harmful to the soil or to the insects.'],
+              ['Woman', 'People often ask what happens to the crops. You can take home what you need for your family. In the past, we sold the rest at the Saturday market, but that was a lot of work. Now, a van comes every Friday and takes the vegetables to the kitchen of the primary school. The children eat our carrots raw, as a snack.'],
+              ['Woman', 'And we have something new this year. Some of you have seen the pond, but that has been here since the beginning. And the beehives are planned for next spring. What’s new is the greenhouse, behind the apple trees. It was finished in March, so now we can grow things in winter, too.'],
+              ['Woman', 'Let me finish with some advice about five plants, because the same questions come up every year. Tomatoes first. They’re wonderful, but they’re always thirsty. In July, you’ll have to come regularly, every evening if you can, with the watering can.'],
+              ['Woman', 'Beans are the opposite. Put them in the ground, give them a stick to climb, and forget them. If you’ve never grown anything before, start with beans.'],
+              ['Woman', 'The carrots. I know, they look ready. But they were planted late this year, and they’re still as thin as pencils. Please leave them in the ground until the end of the month.'],
+              ['Woman', 'Salad is like beans. It grows fast, nothing can go wrong, and children love to pick it. It’s perfect for your first season.'],
+              ['Woman', 'And finally, the pumpkins. Every year, somebody takes one home in August, and it tastes of nothing. They need the sun of September. There’s a label on each one with a date. Please wait for it.'],
+              ['Woman', 'That’s all from me. The kettle is on in the shed. Let’s have a cup of tea, and then I’ll show you your beds.']],
+       post='Which vegetable would you grow first? Why?'),
+  dict(t='read', timer=20, group='Reading', title='Reading – The doctor who washed his hands', sub='Test practice · Matching headings, Pick from a list, Sentence completion, True / False / Not Given · 13 questions · 20 minutes',
+       say='One passage, 13 questions, 20 minutes, like in the test. For the headings, read the first and the last sentence of each paragraph first.',
+       pre=[['Matching headings: a heading describes …', ['the main idea of the whole paragraph', 'one detail in the paragraph', 'the first word of the paragraph'], 0, 'Tiêu đề nêu ý chính của cả đoạn.'],
+            ['“Choose TWO letters, A–E.” How many of the five options are wrong?', ['three', 'two', 'one'], 0, 'Năm lựa chọn, hai đúng, ba sai.'],
+            ['An option uses words from the passage, but about another person. It is …', ['a trap', 'always correct', 'the heading'], 0, 'Từ giống bài đọc chưa chắc là đáp án.']],
+       ptitle='The doctor who washed his hands',
+       text='<p><b>A</b> &nbsp;Vienna, 1846. The General Hospital has one of the largest departments for mothers and babies in Europe, and it is divided into two parts. In the first, babies are delivered by doctors and medical students. In the second, the work is done by midwives, women who are trained to help mothers. The two parts are in the same building, but <span class="ev" data-q="1">they have a very different reputation</span>. Women who arrive at the hospital beg the nurses on their knees: “Not the first one, please.” Some of them prefer to have their baby in the street.</p>\n'
+            '<p><b>B</b> &nbsp;They had good reason to be afraid. In the department of the doctors, about one mother in ten died of a fever a few days after her baby was born. In the department of the midwives, the number was much lower: fewer than four in a hundred. <span class="ev" data-q="2">Nobody could explain the difference.</span> <span class="ev" data-q="6">The professors blamed bad air</span>, <span class="ev" data-q="7">the weather</span>, even the fear of the patients themselves. A young Hungarian doctor, Ignaz Semmelweis, was not satisfied with these answers. He began to compare the two departments in every detail: the food, the beds, the temperature of the rooms. He found nothing.</p>\n'
+            '<p><b>C</b> &nbsp;Then, in 1847, a friend and colleague of Semmelweis <span class="ev" data-q="8">was cut by the knife of a student</span> during the examination of a dead body. He fell ill and died within days, and his illness looked exactly like the fever of the mothers. <span class="ev" data-q="3">Suddenly, Semmelweis understood.</span> The doctors and students of the first department began every morning with the examination of dead bodies. Afterwards, they walked straight to the women and examined them with the same hands. The midwives never touched the dead. Something from the bodies, he thought, was carried to the mothers on the fingers of the doctors.</p>\n'
+            '<p><b>D</b> &nbsp;Semmelweis ordered everyone to <span class="ev" data-q="9">wash their hands in a strong chemical liquid</span> before they entered the rooms of the patients. The result was dramatic. Within a few months, the number of deaths in the first department fell from about ten per cent to between one and two per cent. He had the evidence. However, he could not explain what the “something” was, <span class="ev" data-q="10">because nobody knew about bacteria yet</span>. And his discovery contained an unpleasant message: the doctors themselves had caused the deaths. Many of them felt insulted, and <span class="ev" data-q="4">most of his colleagues refused to believe it</span>.</p>\n'
+            '<p><b>E</b> &nbsp;Semmelweis was not a patient man. He wrote angry letters and called his critics murderers, which did not help. <span class="ev" data-q="11">He lost his job in Vienna</span> and returned to Hungary, where he had the same success in another hospital, but the rest of Europe took no notice. He died in 1865, at the age of forty-seven, in a hospital for the mentally ill. <span class="ev" data-q="5">Only a few years later, scientists proved that tiny living things cause disease</span>, and <span class="ev" data-q="13">doctors everywhere began to wash their hands</span>. Today, Semmelweis is called the “saviour of mothers”, and a university in Budapest carries his name. His story is often told to medical students as a warning: evidence alone does not change the habits of people.</p>',
+       qtitle='Questions 1–5', rub='The passage has five paragraphs, A–E. Choose the correct heading for each paragraph from the list. There are two headings that you do not need.',
+       qs='<ul class="notes"><li>i. &nbsp;A solution that worked, but was not accepted</li><li>ii. &nbsp;Two departments, two reputations</li><li>iii. &nbsp;A death that gave the answer</li><li>iv. &nbsp;The first hospital in Europe</li>'
+          '<li>v. &nbsp;Numbers without an explanation</li><li>vi. &nbsp;Recognised too late</li><li>vii. &nbsp;How bacteria were discovered</li></ul>'
+          '<p>Paragraph A {1}</p><p>Paragraph B {2}</p><p>Paragraph C {3}</p><p>Paragraph D {4}</p><p>Paragraph E {5}</p>'
+          '<h3>Questions 6–7</h3><p>Which TWO explanations did the professors give for the deaths? Choose TWO letters, A–E, in alphabetical order.</p>'
+          '<ul class="notes"><li>A. &nbsp;bad air</li><li>B. &nbsp;dirty beds</li><li>C. &nbsp;the weather</li><li>D. &nbsp;poor food</li><li>E. &nbsp;cold rooms</li></ul><p>Answers: {6} and {7}</p>'
+          '<h3>Questions 8–10</h3><p>Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.</p>'
+          '<div class="notes"><ul><li>The friend of Semmelweis fell ill after he was cut by a {8}.</li><li>Everybody had to wash their hands in a chemical {9}.</li><li>Semmelweis could not explain his discovery because {10} were still unknown.</li></ul></div>'
+          '<h3>Questions 11–13</h3><p>Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{11:no} Semmelweis kept his job in Vienna until the end of his life.</p>{11:tf}</div><div class="tfq"><p>{12:no} The hospital in Hungary was bigger than the hospital in Vienna.</p>{12:tf}</div>'
+          '<div class="tfq"><p>{13:no} Doctors accepted the idea of washing their hands some years after the death of Semmelweis.</p>{13:tf}</div>',
+       ans=[['ii'], ['v'], ['iii'], ['i'], ['vi'], ['A'], ['C'], ['knife'], ['liquid'], ['bacteria'], ['FALSE'], ['NOT GIVEN'], ['TRUE']],
+       ex=['Hai khoa trong cùng một tòa nhà nhưng tiếng tăm khác hẳn: <b>ii</b>.', 'Có số liệu nhưng không ai giải thích được: <b>v</b>.', 'Cái chết của người bạn giúp ông hiểu ra: <b>iii</b>.', 'Rửa tay có hiệu quả, nhưng đồng nghiệp không tin: <b>i</b>.', 'Sau khi ông mất, người ta mới công nhận: <b>vi</b>.',
+           'The professors blamed <b>bad air</b>. Beds, food và temperature là những thứ Semmelweis so sánh.', '… <b>the weather</b>.', 'was cut by the <b>knife</b> of a student.', 'a strong chemical <b>liquid</b>.', 'nobody knew about <b>bacteria</b> yet.',
+           'He lost his job in Vienna: trái với đề.', 'Bài không so sánh độ lớn của hai bệnh viện.', 'Only a few years later … doctors everywhere began to wash their hands.'],
+       post='“Evidence alone does not change habits.” Do you agree? Give an example from your own life.'),
+  dict(t='page', group='Writing Task 2', boo='write', title='Writing Task 2 – A better body paragraph', sub='Correct ten mistakes · rewrite one paragraph of your essay about unhealthy food',
+       say='Your teacher has marked your essay about unhealthy food. Today, you make one paragraph better!',
+       blocks=[{'b': 'set', 'tag': 'Step 1', 'title': 'Find and correct · 10 questions', 'r': '🔎 Each sentence has ONE mistake. Correct it.',
+                'qs': [('“One of the main <u>reason</u> is that many people have no time to cook.” Correct: one of the main [[reasons]]', 'Công thức 5: One of the main reasons is that …'),
+                       ('“One of the main reasons is <u>because</u> many people have no time to cook.” Correct: is [[that]]', 'Công thức 5: … is that …'),
+                       ('“This <u>mean</u> that they buy something quick on their way home.” Correct: This [[means]] that', 'Công thức 5: This means that …'),
+                       ('“Quick food is usually full <u>with</u> salt, fat and sugar.” Correct: full [[of]]', 'full of.'),
+                       ('“She is too tired <u>for</u> stand in the kitchen.” Correct: too tired [[to]] stand', 'too + tính từ + to + V.'),
+                       ('“One effective way would be <u>for</u> teach cooking at school.” Correct: would be [[to]] teach', 'Công thức 9: One effective way would be to + V.'),
+                       ('“What is <u>most</u>, healthy food should be the cheapest choice.” Correct: What is [[more]],', 'Công thức 9: What is more, …'),
+                       ('“A good example <u>for</u> this is my school.” Correct: a good example [[of]] this', 'Công thức 8: A good example of this is …'),
+                       ('“The canteen sells healthy snacks, such <u>like</u> fruit and nuts.” Correct: such [[as]]', 'Công thức 8: such as …'),
+                       ('~As a result, children would learn what is in their food.', 'Công thức 9: As a result, …')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Rewrite one body paragraph', 'min': 65,
+                'task': '<p><b>Open your essay about unhealthy food with your teacher’s comments.</b> Choose the body paragraph with more mistakes and write it again.</p>'
+                        '<p><b>No essay today?</b> Rewrite this student’s paragraph. It has six mistakes.</p>'
+                        '<p><i>One of the main reason is because many people have no time to cook. This mean that they buy something quick on their way home, and quick food is usually full with salt, fat and sugar. '
+                        'For example, my aunt works in a hospital until eight, and she is often too tired for stand in the kitchen, so she orders a pizza. Other reason is advertising.</i></p>',
+                'steps': [('My teacher’s comments', 'Copy the two most important comments, or write the six mistakes that you found.', 10), ('My new paragraph', '**One of the main reasons is that** … · **This means that** … · **For example,** … · **Another reason is** …', 55)],
+                'check': ['I corrected every mistake that my teacher marked', 'Idea, explanation and example are all there', 'The paragraph answers only one of the two questions', 'I checked my verbs and my spelling'],
+                'model': '<p><b>The student’s paragraph without mistakes:</b></p><p>One of the main <b>reasons</b> is <b>that</b> many people have no time to cook. This <b>means</b> that they buy something quick on their way home, and quick food is usually full <b>of</b> salt, fat and sugar. '
+                         'For example, my aunt works in a hospital until eight, and she is often too tired <b>to</b> stand in the kitchen, so she orders a pizza. <b>Another</b> reason is advertising.</p>'}]),
+  dict(t='page', group='Speaking', boo='speak', title='Speaking – Parts 1, 2 and 3 as in the test', sub='In pairs: examiner and candidate · about 9 minutes each',
+       say='One of you is the examiner. The examiner reads the questions and watches the clock. Then change!',
+       blocks=[{'b': 'text', 'html': '<h3>Part 1 · 3 minutes</h3><p><b>Sleep</b></p><ol class="cues"><li>How many hours do you usually sleep?</li><li>Do you ever sleep in the afternoon?</li></ol>'
+                                    '<p><b>Sport</b></p><ol class="cues"><li>Which sport did you like when you were a child?</li><li>Do you prefer to watch sport or to do it?</li></ol>'},
+               {'b': 'text', 'html': '<h3>Part 2 · 3 minutes</h3><p>You have <b>one minute</b> to prepare and <b>one to two minutes</b> to speak.</p><p><b>Describe something that you do to relax after a busy day.</b></p><p>You should say:</p>'
+                                    '<ul class="cues"><li>what it is</li><li>where you do it</li><li>how long it takes</li></ul><p>and explain why it helps you to relax.</p>'},
+               {'b': 'timer'},
+               {'b': 'text', 'html': '<h3>Part 3 · 3 minutes</h3><p>Give a <b>direct answer</b>, an <b>explanation</b> and an <b>example</b>, and <b>compare</b> if you can.</p><ol class="cues"><li>Why do many people find it hard to change an unhealthy habit?</li><li>Should companies be allowed to advertise sweets to children?</li></ol>'
+                                    '<h3>The examiner checks</h3><ul class="cues"><li>Part 1: every answer has at least three sentences.</li><li>Part 2: all four points are there, and the talk is longer than one minute.</li><li>Part 3: every answer has a direct answer, an explanation and an example.</li><li>The candidate uses at least five words of Unit 12.</li></ul>'
+                                    '<h3>After the test</h3><p>Examiner, tell your partner <b>one thing that was good</b> and <b>one thing to do better</b>. Then change roles.</p>'}])],
+ hw=[
+  dict(t='page', group='Review', boo='tick', title='Reading skills – Choose two answers', sub='Pick from a list: check every option against the text · 20 questions',
+       say='In a “Choose TWO” question, three options are wrong. Some of them use words from the text. Check each option before you choose!',
+       blocks=[{'b': 'text', 'html': '<h3>Text 1 · Water on every desk</h3><p>Two years ago, a secondary school allowed its pupils to drink water during lessons. Before that, bottles had to stay in the bags. Some teachers were against the change, because they were afraid of wet books and of pupils who would ask to leave the room all the time. '
+                                    'Neither of these things happened. Instead, the school nurse now sees fewer pupils with a headache in the afternoon, and the pupils say that they can concentrate for longer. The school has also removed the machine that sold sweet drinks. '
+                                    'The only complaint comes from the cleaner, who finds forgotten bottles under the desks every evening.</p>'},
+               {'b': 'set', 'tag': 'Text 1', 'title': 'Choose two · 10 questions', 'r': '🔎 Read the three statements. Which TWO agree with the text?',
+                'qs': [('What were some teachers afraid of? (A) wet books (B) noisy lessons (C) pupils who leave the room', 'A and C|A and B|B and C', 'afraid of wet books and of pupils who would ask to leave the room.'),
+                       ('What has changed since the new rule? (A) fewer headaches (B) better concentration (C) shorter lessons', 'A and B|A and C|B and C', 'fewer pupils with a headache … they can concentrate for longer.'),
+                       ('What is true about the school today? (A) Bottles must stay in the bags. (B) Pupils may drink water in class. (C) The machine with sweet drinks has gone.', 'B and C|A and B|A and C', 'allowed its pupils to drink water … removed the machine.'),
+                       ('What does the text say about the cleaner? (A) She likes the new rule. (B) She has a complaint. (C) She finds bottles in the evening.', 'B and C|A and B|A and C', 'The only complaint comes from the cleaner, who finds forgotten bottles.'),
+                       ('The new rule started [[two|2]] years ago.', 'Two years ago.'),
+                       ('The school [[nurse]] sees fewer pupils with a headache.', 'the school nurse now sees fewer pupils.'),
+                       ('The forgotten bottles are under the [[desks]].', 'under the desks.'),
+                       ('“Neither of these things happened.” So the fears of the teachers were …', 'wrong.|right.|not mentioned.', 'Neither … happened: cả hai điều đều không xảy ra.'),
+                       ('In a “Choose TWO” question with five options, how many options are wrong?', 'three|two|one', 'Năm lựa chọn, hai đúng, ba sai.'),
+                       ('An option uses words from the text, but it says something different. It is …', 'a trap.|always correct.|the title.', 'Từ giống bài đọc chưa chắc là đáp án.')]},
+               {'b': 'text', 'html': '<h3>Text 2 · Breakfast in the classroom</h3><p>Three years ago, the head teacher of a primary school noticed that many pupils were tired and could not concentrate on their work before lunch. She found out that one child in four came to school without breakfast. '
+                                    'Some families had no time in the morning, and others had no money at the end of the month. Now, every pupil gets a free bowl of porridge and a piece of fruit at half past eight. The food is paid for by a local supermarket. '
+                                    'Since then, fewer children arrive late, and the teachers say that the first lesson is much quieter. The pupils have only one complaint: they would like chocolate cereal instead.</p>'},
+               {'b': 'set', 'tag': 'Text 2', 'title': 'Choose two · 10 questions', 'r': '🔎 Read the three statements. Which TWO agree with the text?',
+                'qs': [('What did the head teacher notice? (A) Pupils were rude. (B) Pupils were tired. (C) Pupils could not concentrate.', 'B and C|A and B|A and C', 'many pupils were tired and could not concentrate.'),
+                       ('Why did some children have no breakfast? (A) no time (B) no money (C) no kitchen', 'A and B|A and C|B and C', 'no time in the morning … no money at the end of the month.'),
+                       ('What do the pupils get? (A) fruit (B) chocolate cereal (C) porridge', 'A and C|A and B|B and C', 'a free bowl of porridge and a piece of fruit.'),
+                       ('What has changed? (A) Fewer children are late. (B) The first lesson is quieter. (C) Lunch is free, too.', 'A and B|A and C|B and C', 'fewer children arrive late … the first lesson is much quieter.'),
+                       ('One child in [[four|4]] came to school without breakfast.', 'one child in four.'),
+                       ('Breakfast is served at half past [[eight|8]].', 'at half past eight.'),
+                       ('The food is paid for by a local [[supermarket]].', 'paid for by a local supermarket.'),
+                       ('“They would like chocolate cereal instead.” So chocolate cereal is …', 'not on the menu.|served every day.|served on Fridays.', 'would like … instead: các em muốn có, nghĩa là hiện không có.'),
+                       ('Before you choose, read …', 'every option.|only the first two options.|only the longest option.', 'Đọc hết cả năm lựa chọn rồi mới chọn.'),
+                       ('The pupils have only one [[complaint]].', 'only one complaint.')]}]),
+  dict(t='page', group='Writing', boo='write', title='Writing Task 2 – Children who never play outside (introduction and Body 1)', sub='Formulas 1–8 with a new question · 12 questions · write two paragraphs',
+       say='A new question with two parts: why, and what can be done. Today, you write the introduction and the reasons!',
+       blocks=[{'b': 'text', 'html': '<h3>The question</h3><p><b>Many children today spend less time playing outside than children did in the past. Why is this happening? What can be done to change it?</b></p>'},
+               {'b': 'set', 'tag': 'Step 1', 'title': 'Prepare · 12 questions',
+                'qs': [('Which type of question is this?', 'two questions|opinion|both views', 'Công thức 1: Why …? What can be done …? = hai câu hỏi.'),
+                       ('Which plan fits?', 'Body 1: reasons · Body 2: solutions|Body 1: view 1 · Body 2: view 2|Body 1: advantages · Body 2: disadvantages', 'Công thức 2: hai câu hỏi, mỗi đoạn thân bài trả lời một câu.'),
+                       ('It is [[true]] that many children spend less time outside than their parents did.', 'Công thức 7: It is true that …'),
+                       ('There are several reasons ___ this, but there are also ways to change it.', 'for|of|about', 'Công thức 7: several reasons for this.'),
+                       ('One of the main [[reasons]] is that screens are more exciting than the street.', 'Công thức 5: One of the main reasons is that …'),
+                       ('This [[means]] that many children stay in their rooms after school.', 'Công thức 5: This means that …'),
+                       ('For [[example|instance]], my cousin has not kicked a real ball for months.', 'Công thức 8: For example, + người thật, việc thật.'),
+                       ('Another reason is that many parents are ___ of the traffic.', 'afraid|danger|fear', 'be afraid of.'),
+                       ('Parks are often far away, ___ children are not allowed to go there alone.', 'so|because|but', 'so: nêu kết quả.'),
+                       ('Which idea is a REASON, not a solution?', 'There are far more cars in the streets than in the past.|Schools should open their playgrounds at weekends.|Cities should build more parks.', 'Body 1 chỉ nêu nguyên nhân.'),
+                       ('Which sentence must NOT be in Body 1?', 'One effective way would be to close some streets to cars on Sundays.|This means that children stay inside.|For example, my cousin plays football on his phone.', 'Giải pháp thuộc về Body 2.'),
+                       ('~There are several reasons for this trend.', 'Công thức 7: There are several reasons for …')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Write the introduction and Body 1', 'min': 90,
+                'task': '<p><b>Many children today spend less time playing outside than children did in the past. Why is this happening? What can be done to change it?</b></p>'
+                        '<p>Write the <b>introduction</b> and <b>Body 1</b> (the reasons). You will write Body 2 and the conclusion on Day 30.</p>',
+                'steps': [['Introduction', '**It is true that** … · **There are several reasons for this, such as** … **, but there are also ways to** …', 30],
+                          ['Body 1: the reasons', '**One of the main reasons is that** … · **This means that** … · **For example,** … · **Another reason is that** …', 60]],
+                'check': ['The introduction mentions both questions', 'Body 1 has two reasons', 'One explanation with <b>This means that</b>', 'One example with a real person, place or number'],
+                'model': '<p>It is true that many children today spend less time playing outside than their parents did. There are several reasons for this, such as screens and traffic, but there are also ways to change it.</p>'
+                         '<p>One of the main reasons is that screens are more exciting than the street. This means that many children stay in their rooms after school, because their games and their friends are on their phones. '
+                         'For example, my ten-year-old cousin knows the names of a hundred football players, but he has not kicked a real ball for months. Another reason is that many parents are afraid of the traffic. '
+                         'There are far more cars than in the past, and parks are often far away, so children are not allowed to go out alone.</p>'}]),
+  dict(t='dict', title='Clean hands', segs=[[['Ben', 'One mother in ten died of a [[fever]].']], [['Ben', 'A young doctor compared the two [[departments]].']],
+                                          [['Ben', 'The students examined dead [[bodies]] every morning.']], [['Ben', 'He ordered everyone to [[wash]] their hands.']],
+                                          [['Ben', 'The number of deaths fell [[quickly]].']], [['Ben', 'His colleagues refused to [[believe]] him.']]]),
+  dict(t='warm', title='Word review', sub='12 more words of Unit 12', say='These twelve words were not in today’s test. Do you still remember them?',
+       words=['diet', 'ingredient', 'portion', 'snack', 'vitamin', 'nutritious', 'overweight', 'prevent', 'treatment', 'label', 'consumer', 'balanced'])],
+ lis=dict(t='listen', title='Extra listening – Where do 10,000 steps come from?', sub='Note completion · 10 questions', say='This is like Part 4 of the test: one speaker, no breaks. Read the notes first and guess the kind of word!',
+       rub='Complete the notes. Write ONE WORD OR A NUMBER for each answer.',
+       pre=[['Gap 1 – “first used in ___”. What kind of answer is it?', ['a country or a year', 'an adjective', 'a verb'], 0, 'in + nơi chốn hoặc năm.'],
+            ['Gap 6 – you will hear three numbers of steps. Which one do you need?', ['the number where the benefits stopped growing', 'the smallest number', 'the first number'], 0, 'Đọc kỹ ghi chú: the benefits stopped growing at about …'],
+            ['In Part 4, the notes …', ['follow the order of the talk', 'are in a different order', 'repeat every sentence of the talk'], 0, 'Ghi chú đi theo thứ tự bài nói.']],
+       form='<div class="notes"><h3>Ten thousand steps</h3><p><b>Where the number comes from</b></p><ul><li>first used in {1} in the 1960s</li><li>a company wanted to sell a small {2} that counted steps</li><li>the number sounded good and was easy to {3}</li></ul>'
+            '<p><b>What a study found</b></p><ul><li>researchers followed more than 16,000 older {4}</li><li>4,400 steps a day: people lived {5} than with 2,700 steps</li><li>the benefits stopped growing at about {6} steps</li><li>the {7} of walking made little difference</li></ul>'
+            '<p><b>Advice</b></p><ul><li>take the {8}, not the lift</li><li>get off the bus one {9} early</li><li>walk around while you are on the {10}</li></ul></div>',
+       ans=[['Japan'], ['machine'], ['remember'], ['women'], ['longer'], ['7,500', '7500', '7.500'], ['speed'], ['stairs'], ['stop'], ['phone']],
+       ex=['a company in <b>Japan</b>.', 'a small <b>machine</b> that counted steps.', 'easy to <b>remember</b>.', 'more than sixteen thousand older <b>women</b>.', 'lived <b>longer</b> than those who walked only 2,700.',
+           'At about <b>7,500</b> steps, the benefits stopped growing.', 'The <b>speed</b> made little difference.', 'Take the <b>stairs</b> and not the lift.', 'Get off the bus one <b>stop</b> early.', 'walk around while you’re on the <b>phone</b>.'],
+       audio=[['Woman', 'Good morning. Today’s talk is about a number that many of you carry in your pocket. Your phone tells you every evening if you’ve reached it. Ten thousand steps. But where does this number come from? Most people think that it comes from doctors. In fact, it comes from an advert.'],
+              ['Woman', 'In the 1960s, soon after the Olympic Games in Tokyo, a company in Japan started to sell a small machine that counted steps. They gave it a name that means “ten thousand steps counter”. There was no research behind the number. It was chosen because it sounded good and was easy to remember.'],
+              ['Woman', 'For decades, nobody tested it. Then, a few years ago, researchers in the United States followed more than sixteen thousand older women for about four years. Each of them wore a counter for a week.'],
+              ['Woman', 'The results were surprising. The women who walked about 4,400 steps a day lived longer than those who walked only 2,700. More steps were even better, but only up to a point. At about 7,500 steps, the benefits stopped growing.'],
+              ['Woman', 'And there was a second surprise. The speed made little difference. A slow walk to the shops counted as much as a fast walk in the park.'],
+              ['Woman', 'So what does this mean for you? First, ten thousand isn’t a magic number. It’s a good goal if you enjoy it, but don’t give up because you can’t reach it. Second, small changes count. Take the stairs and not the lift. Get off the bus one stop early. And when a friend calls you, walk around while you’re on the phone.'],
+              ['Woman', 'A final thought. That company in Japan wanted to sell machines, not to make people healthy. But sometimes, a good advert does both.']],
+       post='How many steps do you take on a normal day? How could you add a thousand more?'),
+ red=dict(t='read', timer=20, title='Extra reading – A room with a view', sub='Matching information, True / False / Not Given, Multiple choice · 13 questions · 20 minutes',
+       say='A short piece of research that changed hospitals. Read the questions first, and underline the key words!',
+       pre=[['“Which paragraph contains the following information?” The questions follow …', ['the order of the passage', 'no order', 'the order of the alphabet'], 1, 'Dạng Matching information không theo thứ tự bài đọc.'],
+            ['The passage says “in bed at home”. The statement says “in hospital”. The answer is …', ['TRUE', 'FALSE', 'NOT GIVEN'], 1, 'Thông tin trái ngược: FALSE.'],
+            ['In multiple choice, the wrong options often …', ['use words from the passage', 'are very short', 'are in capital letters'], 0, 'Lựa chọn sai thường dùng lại từ của bài đọc.']],
+       ptitle='A room with a view',
+       text='<p><b>A</b> &nbsp;In the early 1980s, a young researcher called Roger Ulrich <span class="ev" data-q="3">remembered something from his own childhood</span>. As a boy, he had often been ill, and <span class="ev" data-q="5">he had spent long weeks in bed at home</span>. What had helped him most, he felt, was not a medicine but a tree: a tall pine outside his window, which he watched for hours. Did other patients feel the same? Ulrich decided to look for evidence.</p>\n'
+            '<p><b>B</b> &nbsp;He found it in the records of a hospital in the United States. On one floor, <span class="ev" data-q="1">some of the rooms looked out on a small group of trees, while the others faced a brown brick wall</span>. <span class="ev" data-q="6">The rooms were the same in every other way</span>, and the nurses did not choose who got which room. Ulrich studied 46 people <span class="ev" data-q="7">who had had the same operation</span> between 1972 and 1981. Half of them had looked at leaves, and half had looked at bricks.</p>\n'
+            '<p><b>C</b> &nbsp;The difference was clear. The patients with the trees went home almost a day earlier than the others. <span class="ev" data-q="8">They needed fewer strong drugs against pain</span>, and the nurses wrote fewer negative notes about them, such as “upset and crying”. When the study was published in 1984, many doctors were surprised. They had always thought of a hospital as a kind of machine for repairing bodies. <span class="ev" data-q="10">Nobody had asked what the patients could see.</span></p>\n'
+            '<p><b>D</b> &nbsp;Since then, many other studies have tested the idea. Not all of them have found such a strong effect, and <span class="ev" data-q="11">researchers still argue about the reasons</span>. <span class="ev" data-q="2">Some believe that people relax when they see plants</span>, because for most of human history, green places meant water and food. Others think that a view simply takes the mind of the patient off the pain. It seems that even a picture of a landscape on the wall helps a little, <span class="ev" data-q="12">although a real window works better</span>.</p>\n'
+            '<p><b>E</b> &nbsp;The study has changed the way hospitals are built. <span class="ev" data-q="4">Many new ones have gardens between the buildings</span>, large windows next to the beds, and plants in the waiting rooms. Of course, a tree cannot replace a good doctor, and no hospital should spend its money on flowers and save on staff. But <span class="ev" data-q="13">the idea of Ulrich is cheap, and it has no harmful effects</span>. A window, it seems, is a kind of medicine for the mood.</p>',
+       qtitle='Questions 1–4', rub='Which paragraph contains the following information? Write the correct letter, A–E.',
+       qs='<p>{1} a description of two different views</p><p>{2} possible explanations for the effect</p><p>{3} a personal memory that led to a study</p><p>{4} examples of how hospital buildings have changed</p>'
+          '<h3>Questions 5–9</h3><p>Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{5:no} Ulrich spent a long time in hospital when he was a child.</p>{5:tf}</div><div class="tfq"><p>{6:no} The rooms with trees were larger than the other rooms.</p>{6:tf}</div>'
+          '<div class="tfq"><p>{7:no} All the patients in the study had had the same operation.</p>{7:tf}</div><div class="tfq"><p>{8:no} The patients with a view of trees needed less medicine against pain.</p>{8:tf}</div>'
+          '<div class="tfq"><p>{9:no} Ulrich received a prize for his study.</p>{9:tf}</div>'
+          '<h3>Questions 10–13</h3><p>Choose the correct letter, A, B or C.</p>'
+          '<div class="tfq mc"><p>{10:no} Why were many doctors surprised in 1984?</p><p>A. They did not believe the numbers.<br>B. They had never thought about what patients could see.<br>C. They had done the same study before.</p>{10:abc}</div>'
+          '<div class="tfq mc"><p>{11:no} What do researchers disagree about?</p><p>A. why a view of nature helps<br>B. whether patients like plants<br>C. how many windows a room needs</p>{11:abc}</div>'
+          '<div class="tfq mc"><p>{12:no} What does the writer say about pictures of landscapes?</p><p>A. They work as well as a real window.<br>B. They have no effect.<br>C. They help less than a real view.</p>{12:abc}</div>'
+          '<div class="tfq mc"><p>{13:no} What is the opinion of the writer in the last paragraph?</p><p>A. Hospitals should spend less on staff.<br>B. Trees are more important than doctors.<br>C. The idea is useful and costs little.</p>{13:abc}</div>',
+       ans=[['B'], ['D'], ['A'], ['E'], ['FALSE'], ['FALSE'], ['TRUE'], ['TRUE'], ['NOT GIVEN'], ['B'], ['A'], ['C'], ['C']],
+       ex=['a small group of trees … a brown brick wall: đoạn <b>B</b>.', 'Some believe … Others think …: đoạn <b>D</b>.', 'remembered something from his own childhood: đoạn <b>A</b>.', 'gardens, large windows, plants in the waiting rooms: đoạn <b>E</b>.',
+           'in bed at home, không phải trong bệnh viện.', 'The rooms were the same in every other way.', 'who had had the same operation.', 'They needed fewer strong drugs against pain.', 'Bài không nói gì về giải thưởng.',
+           'Nobody had asked what the patients could see.', 'researchers still argue about the reasons.', 'although a real window works better.', 'cheap, and it has no harmful effects.'],
+       post='What can you see from your window? Does it help you to relax?'),
+)
