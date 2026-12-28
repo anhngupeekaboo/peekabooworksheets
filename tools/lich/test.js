@@ -739,4 +739,23 @@ ok('mock test: giáo viên gửi điểm kèm lựa chọn vượt cấp của t
   hs[0].vc = 7; hs[1].vc = '2'; r = gv({ type: 'mt_luu', lop: lop, max: [25, 35], hs: hs }); assert.deepEqual(r.mt.filter(function (x) { return x.lop === lop; })[0].hs.map(function (h) { return h.vc; }), [null, null]);
   delete hs[0].vc; hs[1].vc = 2; gv({ type: 'mt_luu', lop: lop, max: [25, 35], hs: hs }); m = y.post({ gv: 'Văn phòng', pw: 'thu', type: 'mt' }).mt.filter(function (x) { return x.lop === lop; })[0]; assert.deepEqual(m.hs.map(function (h) { return h.vc; }), [null, 2]);
 });
+ok('xếp lớp: văn phòng thêm bé vào lớp mới, tạo lớp thì ô chờ trên lịch thành lớp mới, bé không học tiếp, xếp hết mới kết khoá được', function () {
+  var y = file('2026-12-28T09:00:00+07:00'), lop = 'MOVERS A97', T = y.lich.getSheetByName('THANG 12'), col = function (d) { return 3 + d * 2; };
+  T.getRange(49, col(28)).setValue('3_MOVERS A97 [30]\nMS LAN'); [30, 32, 35].forEach(function (d) { T.getRange(49, col(d), 1, 2).setValues([['CHỜ XẾP LỚP · MOVERS A97\nMS LAN', 'F2']]); });
+  var S = G.dshs(y, [['2025_MOVERS-30-Ms Lan-A97', 'Ms Lan', 1, 1, 'NOT']], [['Nguyễn An Bình (Bin)', 2016, 'a', '0901', '2025_MOVERS-30-Ms Lan-A97'], ['Trần Thu Hà (Luna)', 2016, 'b', '0902', '2025_MOVERS-30-Ms Lan-A97']]);
+  var g0 = S.ct.get; S.ct.get = function (r, c) { var v = g0.call(this, r, c); return c === 1 && !v && g0.call(this, r, 2) ? g0.call(this, r, 2) + '-' + g0.call(this, r, 9) + '-' + g0.call(this, r, 11) : v; };   /* cột A của file thật là công thức mảng */
+  var vp = function (o) { return y.post(Object.assign({ gv: 'Văn phòng', pw: 'thu' }, o)); }, moi = { type: 'xl_xep', lop: lop, ct: '2025_MOVERS-30', cogiao: 'Ms Lan', so: 'B97' }, be = function (k) { return vp({ type: 'xl' }).xl.filter(function (c) { return c.lop === lop; })[0].hs.filter(function (h) { return h.k === k; })[0]; };
+  var r = vp({ type: 'xl_lop' }); assert(r.ok, r.error); assert.deepEqual([r.ct[0].id, r.gv[0], r.lop[0].lich, r.lop[0].hs], ['2025_MOVERS-30', 'Ms Lan', lop, 2]);
+  assert(!y.post(Object.assign({ gv: 'Ms. Lan', pw: 'thu', hs: [{ t: 'Nguyễn An Bình', k: 'Bin' }] }, moi)).ok); assert.match(vp(Object.assign({ hs: [] }, moi)).error, /Chưa chọn/); assert.match(vp(Object.assign({ hs: [{ t: 'Nguyễn An Bình', k: 'Bin' }] }, moi, { so: '97' })).error, /Tên lớp/);
+  assert.equal(vp({ type: 'xl' }).xl[0].het, 1);
+  r = vp(Object.assign({ hs: [{ t: 'Nguyễn An Bình', k: 'Bin' }] }, moi)); assert(r.ok, r.error); assert.deepEqual([r.moi, r.n, r.tao, r.lich, r.loiLich], ['MOVERS B97', 1, true, 3, undefined]);
+  assert.equal(S.ds.get(4, 8), '2025_MOVERS-30-Ms Lan-B97'); assert.equal(S.ds.get(4, 3), 'Nguyễn An Bình (Bin)'); assert.equal(S.ds.get(2, 8), '2025_MOVERS-30-Ms Lan-A97'); assert.equal(be('Bin').x, 'MOVERS B97'); assert.equal(be('Luna').x, '');
+  assert.deepEqual([30, 32, 35].map(function (d) { return T.getRange(49, col(d)).getValue(); }), ['1_MOVERS B97 [1]\nMS LAN', '1_MOVERS B97 [2]\nMS LAN', '1_MOVERS B97 [3]\nMS LAN']); assert.equal(T.getRange(49, col(30) + 1).getValue(), 'F2');
+  assert.match(vp({ type: 'xl_ket', lop: lop }).error, /Luna chưa được xếp/);
+  r = vp(Object.assign({ hs: [{ t: 'Nguyễn An Bình', k: 'Bin' }, { t: 'Trần Thu Hà', k: 'Luna' }] }, moi)); assert(r.ok, r.error); assert.deepEqual([r.n, r.skip, r.tao, r.lich], [1, 1, false, 0]); assert.equal(be('Luna').x, 'MOVERS B97');
+  r = vp({ type: 'xl_xep', lop: lop, nghi: 1, hs: [{ t: 'Trần Thu Hà', k: 'Luna' }] }); assert(r.ok, r.error); assert.equal(be('Luna').x, 'Không học tiếp'); assert.equal(S.ds.getLastRow(), 5);
+  /* giáo viên sửa rồi gửi lại kết quả: không mất phần đã xếp */
+  r = y.post({ gv: 'Ms. Lan', pw: 'thu', type: 'xl_luu', lop: lop, gui: 1, hs: [{ t: 'Nguyễn An Bình', k: 'Bin', o: 0 }, { t: 'Trần Thu Hà', k: 'Luna', o: 0 }] }); assert(r.ok, r.error); assert.equal(be('Bin').x, 'MOVERS B97'); assert.equal(be('Bin').o, 0);
+  r = vp({ type: 'xl_ket', lop: lop }); assert(r.ok, r.error); assert.equal(S.ct.get(2, 10), 'DONE'); assert.equal(S.ct.get(3, 10), 'NOT'); assert.deepEqual(r.xl.map(function (c) { return c.lop; }), []);
+});
 console.log(n + ' phần đều đạt');
