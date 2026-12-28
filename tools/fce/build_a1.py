@@ -1,9 +1,10 @@
 """Dựng trang Day của FCE A (các buổi có bộ từ mới: Day 1–11 và Day 16–24): mỗi Day một trang danh sách bài + bài 1 Flashcards.
+Day nào đã gộp vào cụm 2 Day có đủ 5 bài (tools/fce/ws_a.py, dựng bằng build_ws.py) thì bỏ qua ở đây.
 Nội dung thẻ ở tools/fce/data_a1.py (A1) và data_a2.py (A2); khung thẻ ở theme/flash-fce.js. Chạy: python3 tools/fce/build_a1.py
 Sau đó dựng lại lesson plan FCE A (kids/_src/lpweb_extra.py) để cột Worksheets có link từng Day."""
 import os, sys, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import data_a1 as D, data_a2
+import data_a1 as D, data_a2, ws_a
 D.DAYS.update(data_a2.DAYS)      # cards() của data_a1 đọc chung một bảng DAYS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -86,7 +87,9 @@ window.VI_DICT=Object.fromEntries(C.flatMap(c=>[[c.w,c.vi],...c.wf.map(x=>[x[0],
 
 
 def build():
+    done = {d for b in ws_a.BLOCKS for d in b['days']}
     for n, (title, src, _) in D.DAYS.items():
+        if n in done: continue
         C = D.cards(n); d = os.path.join(ROOT, f'fce-a-day{n}')
         os.makedirs(os.path.join(d, 'bai-1'), exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(hub(n, title, src, C))
