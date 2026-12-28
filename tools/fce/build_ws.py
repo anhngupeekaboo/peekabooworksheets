@@ -100,7 +100,7 @@ def bai1(b):
 <link rel="icon" href="../assets/logo-icon.png">
 {FONT}
 <link rel="stylesheet" href="../../theme/ws.css?v=1">
-<link rel="stylesheet" href="../../theme/flash-fce.css?v=2"><script src="../../theme/flash-fce.js?v=2"></script>
+<link rel="stylesheet" href="../../theme/flash-fce.css?v=3"><script src="../../theme/flash-fce.js?v=3"></script>
 </head>
 <body class="ws ws-ex">
 <div class="fx-zb"><a href="../">🏠 {LV} · {dl(b)}</a><button id="prt" type="button">🖨 In bảng từ</button></div>

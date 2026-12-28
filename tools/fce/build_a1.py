@@ -55,7 +55,7 @@ def flash(n, title, src, C):
 <link rel="icon" href="../../superkids/assets/logo-icon.png">
 {FONT}
 <link rel="stylesheet" href="../../theme/ws.css?v=1">
-<link rel="stylesheet" href="../../theme/flash-fce.css?v=1"><script src="../../theme/flash-fce.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash-fce.css?v=3"><script src="../../theme/flash-fce.js?v=3"></script>
 </head>
 <body class="ws ws-ex">
 <div class="fx-zb"><a href="../">🏠 FCE A · Day {n}</a><button id="prt" type="button">🖨 In bảng từ</button></div>

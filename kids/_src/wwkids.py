@@ -32,7 +32,7 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <script>window.SK = {cfg};</script>
-<script src="{sk}assets/sk.js?v=2"></script>
+<script src="{sk}assets/sk.js?v=6"></script>
 <script src="{rt}lookup/lookup.js" defer></script>
 </body>
 </html>

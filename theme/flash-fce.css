@@ -18,6 +18,12 @@
 .fx-nv{display:flex;justify-content:center;margin-top:16px}
 .fx-nv a{background:var(--navy);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;font:800 15px/1 Nunito,sans-serif;box-shadow:0 4px 0 #0F1A4A}
 
+/* phiên âm: dòng nhỏ dưới từ */
+.fx-ipa{display:block;font:400 21px/1.4 Andika,"Lucida Sans Unicode","Segoe UI",Arial,sans-serif;color:#5d43a5;margin-top:4px}
+.fx-l .fx-ipa,.fx-t .fx-ipa{font-size:14px;margin:0;white-space:normal}
+.fx-hd .fx-ipa{grid-column:1/-1;order:1;font-size:16px;color:inherit;margin:0}.fx-hd em{order:2}
+.fx-t div .fx-ipa{display:inline}
+
 /* bộ lọc + thanh tiến độ */
 .fx-set{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
 .fx-seg{display:flex;background:#FFF9DE;border:2px solid var(--line);border-radius:999px;padding:3px;max-width:100%}
