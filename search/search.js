@@ -146,7 +146,7 @@
   function muc() {
     var A = [], co = {};
     [].forEach.call(document.querySelectorAll('.pd-nav button[data-k],[data-pktabs] button[data-k],header nav a[href],.wr.body>div>.flt[aria-label="Mục"]>button'), function (b) {
-      var t = b.dataset.k === 'hd' ? 'Hướng dẫn' : chu(b); if (!t || co[t]) return; co[t] = 1;
+      var t = chu(b); if (!t || co[t]) return; co[t] = 1;
       var g = b.closest('.pd-gr');
       A.push({ t: t, s: g ? 'Menu ' + chu(g.firstChild) : 'Menu', k: 'muc trang', f: function () {
         if (document.querySelector('.pks') && window.PKShell) { PKShell.home(); if (document.querySelector('.pks')) return; }   /* đang mở trang con: về trang chủ tài khoản trước (phiếu viết dở thì trang hỏi) */
