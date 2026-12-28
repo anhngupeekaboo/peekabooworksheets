@@ -28,7 +28,7 @@ Giáo viên chỉ mở được cấp độ đang dạy, trang danh sách chỉ 
 
 ## Game trên lớp (`giaovien/game.js`)
 
-Tab 🎮 Game ở trang Teacher: vòng quay gọi tên và magic box. Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
+Tab 🎮 Game ở trang Teacher: vòng quay gọi tên, magic box, chia đội (đoàn tàu Boo), giữ im lặng (Boo trốn tìm, đo độ to qua micro trong máy, không ghi âm), kho báu (2 đến 6 đội, câu hỏi từ bộ tự nhập, đáp án viết sau dấu `|`), chuyền khoai nóng (nhạc do máy đánh theo nốt trong `NHAC`; chỉ dùng bài tự soạn hoặc đã hết bản quyền), thẻ từ nào biến mất (từ vựng theo Day trong `giaovien/tu/<cấp>.json`, do `python3 tools/game_words.py` tạo từ các bài flashcard; chạy lại sau khi thêm Day hoặc sửa flashcard). Chữ trong game toàn bộ là tiếng Anh. Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
 
 ## Cài web như app (`pwa/`)
 
@@ -180,7 +180,8 @@ Hai mẫu Boo, học sinh tự đổi và nhớ trên máy (`pk-fc-boo`): **Boo 
 - Trang mới làm theo kiểu cũ (`PK.flashcards`, `OW.flash`, `fcw`): chạy `python3 tools/flash/apply.py <thư mục>` để đổi sang thẻ mới. `tools/petcompact` và `tools/grfket` tự chạy bước này.
 - Ảnh của từ: `tools/flash/pics.txt` (mỗi dòng: emoji, rồi các từ; `từ~chữ` khi một từ có nhiều nghĩa, chọn theo chữ trong nghĩa tiếng Việt). Ảnh là Fluent Emoji 3D của Microsoft (MIT), trong `theme/fc/i/`; ảnh chưa có thì thêm `--emoji <thư mục webp>`.
 - Audio còn thiếu tự tạo bằng edge-tts vào `theme/fc/a/`.
-- **Phiên âm (IPA, giọng Anh):** thẻ không khai `ipa` thì `flash.js` (và `sk.js` ở `kids/movers-*`, `kids/flyers-*`) lấy trong `theme/fc/ipa.json`; Starters trở xuống không hiện. Thêm bài mới thì chạy `python3 tools/flash/ipa.py`, từ nào báo THIẾU thì ghi vào `tools/flash/ipa-words.txt` rồi chạy lại. Không sửa tay `ipa.json`; đổi file này thì tăng `ipa.json?v=` trong `flash.js` và `sk.js`.
+- **Phiên âm (IPA, giọng Anh) và loại từ (mọi cấp độ, Kids → IELTS):** dưới mỗi từ có dòng phiên âm nhỏ và nhãn loại từ viết tắt tiếng Anh (n, v, adj, adv, prep, phr v, phr…). Cả 6 kiểu thẻ (`theme/flash.js`, `theme/flash-fce.js`, `superkids/assets/sk.js`, `grf/g.js`, `OW.flash`, trang Starters C Day 15–24) lấy từ `theme/fc/word.js`, đọc `theme/fc/ipa.json` và `theme/fc/pos.json`. Không sửa tay hai file json này.
+- **Thêm hoặc sửa flashcard thì bắt buộc làm trước khi đăng:** (1) `python3 tools/flash/ipa.py`, từ nào báo THIẾU thì ghi vào `tools/flash/ipa-words.txt` (cụm từ đặc biệt: `ipa-phrases.txt`); (2) `python3 tools/flash/pos.py`, từ nào báo THIẾU thì ghi vào `tools/flash/pos-words.txt`; chạy lại đến khi hết THIẾU; (3) `node tools/flash/check.js [thư mục]` mở từng trang, lật từng thẻ, phải ra `✓ Không thiếu thẻ nào`. Đổi hai file json thì tăng `?v=` trong `word.js`, rồi tăng `word.js?v=` ở nơi gọi. Từ của trang IELTS (peekabooielts.com) nằm trong `tools/flash/extra-words.txt`.
 - Sửa `flash.js` hoặc `flash.css` thì tăng `?v=` trên các trang và `VER` trong `apply.py`.
 
 ## Báo cáo giáo viên 2027

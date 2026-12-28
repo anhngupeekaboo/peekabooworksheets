@@ -163,9 +163,9 @@
   const keyOf = w => w.replace(/’/g, "'").trim().toLowerCase().replace(/[.!?]+$/, '').trim();
   const loadJ = async (u, d) => { try { return await (await fetch(C.root + u)).json(); } catch (e) { return d; } };
   async function flash() {
-    const L = C.cards, ipaOn = /\/kids\/(movers|flyers)-/.test(location.pathname); let IPA = {}, i = 0, back = false, run = 0, flip = () => {}; total = L.length;
+    const L = C.cards; let W = null, i = 0, back = false, run = 0, flip = () => {}; total = L.length;
     const seen = new Set(); let warn = false;
-    [IPA, PICS, VN] = await Promise.all([ipaOn ? loadJ('../theme/fc/ipa.json?v=1', {}) : {}, L.some(c => !c.img) ? loadJ('assets/pics/map.json', {}) : {}, loadJ('assets/vi/map.json', VN)]);
+    [W, PICS, VN] = await Promise.all([import(new URL(C.root + '../theme/fc/word.js?v=1', location.href).href).then(m => m.load()).catch(() => null), L.some(c => !c.img) ? loadJ('assets/pics/map.json', {}) : {}, loadJ('assets/vi/map.json', VN)]);
     const go = d => { if (i + d >= 0 && i + d < L.length) { i += d; show(d); } };
     const show = async d => {
       const c = L[i], me = ++run; back = false; seen.add(i); setProg(seen.size, L.length);
@@ -176,10 +176,9 @@
       const src = picsOf(c), b1 = spk(c.audio), b2 = c.sent ? spk(c.sent, true) : null;
       const pic = src.length ? el('div', { class: 'fc-p n' + src.length }, src.map(u => el('img', { src: u, alt: '' }))) : null;
       const w = el('div', { class: 'fc-w' }, word);
-      /* phiên âm từ Movers trở lên (theme/fc/ipa.json; một từ nhiều cách đọc thì chọn theo nghĩa Việt) */
-      const pk = (c.word || '').replace(/[’‘]/g, "'").trim().toLowerCase(); let ph = Object.prototype.hasOwnProperty.call(IPA, pk) ? IPA[pk] : '';
-      if (Array.isArray(ph)) ph = ph.find(x => (c.vi || '').toLowerCase().includes(x[0]))[1];
-      const front = [pic, el('div', { class: 'fc-t' }, w, ph ? el('div', { class: 'fc-ipa' }, ph) : null, b1, c.sentText ? el('div', { class: 'fc-s' }, c.sentText, b2) : null)].filter(Boolean);
+      /* phiên âm và loại từ dạng ngắn, mọi cấp độ (theme/fc/word.js); thẻ chỉ có câu thì ghi dưới câu */
+      const own = !word, info = el('div', { class: 'fc-i' }); if (W) W.add(info, c.word || c.sentText, vi, c.p);
+      const front = [pic, el('div', { class: 'fc-t' }, w, own ? null : info, b1, c.sentText ? el('div', { class: 'fc-s' }, c.sentText, b2) : null, own ? info : null)].filter(Boolean);
       const card = el('div', { class: 'fc' + (pic ? '' : ' noimg') + (vi ? ' can' : '') + (d ? d > 0 ? ' inR' : ' inL' : '') }, front);
       if (pic) pic.querySelectorAll('img').forEach(m => m.addEventListener('error', () => { front.splice(front.indexOf(pic), 1); pic.remove(); card.classList.add('noimg'); if (!back) fitWord(w); }));
       const vw = el('div', { class: 'fc-w' }, vi || ''), va = VN.audio[vi], vb = va ? el('button', { class: 'spk', 'aria-label': 'Listen in Vietnamese' }, '🔊') : null;

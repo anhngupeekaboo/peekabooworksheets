@@ -1,7 +1,8 @@
-"""Phiên âm (IPA, giọng Anh) cho flashcard từ Movers trở lên → theme/fc/ipa.json.
+"""Phiên âm (IPA, giọng Anh) cho flashcard mọi cấp độ → theme/fc/ipa.json.
 Dùng:  python3 tools/flash/ipa.py          quét mọi trang flashcard, ghép phiên âm, ghi lại ipa.json
 Báo từ chưa có trong ipa-words.txt thì thêm vào đó (`từ phiên-âm`, không dấu /) rồi chạy lại.
-ipa-phrases.txt: cụm từ cần ghi riêng (`cụm=phiên âm`); từ nhiều cách đọc: `từ~chữ có trong nghĩa Việt=phiên âm`."""
+ipa-phrases.txt: cụm từ cần ghi riêng (`cụm=phiên âm`); từ nhiều cách đọc: `từ~chữ có trong nghĩa Việt=phiên âm`.
+extra-words.txt: từ của flashcard nằm ngoài kho này (web IELTS), mỗi dòng `từ|loại từ|nghĩa Việt`."""
 import json, os, re, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,15 +30,22 @@ def phrase(ws, src):
 
 def ipa(w):
     if w in PHRASES: return PHRASES[w]
+    m = re.fullmatch(r'([a-z]) [–—] (.+)', key(w))   # thẻ bảng chữ cái: B – Bat
+    if m: return ' – '.join([STRONG['a'] if m[1] == 'a' else WORDS[m[1]], phrase(m[2].split(), w)])
     c = re.sub(r'\([^)]*\)', '', re.split(r'\s+[–—]\s+', key(w))[0])   # bỏ nghĩa sau gạch ngang và chú thích trong ngoặc
     parts = [re.findall(r"[a-zà-ÿ]+(?:'[a-z]+)?", p) for p in re.split(r'[/↔→]', c)]
     if re.search(r'[+…0-9]', c) or not any(parts): missing.setdefault(w, w); return ''
     parts = [phrase(p, w) for p in parts if p]
     return ' – '.join(parts) if all(parts) else ''
 
+def cards():
+    """Mọi thẻ trên web [từ, loại từ, nghĩa Việt, trang, bộ thẻ], thêm từ của web IELTS."""
+    L = json.loads(subprocess.run(['node', os.path.join(HERE, 'ipa_scan.js')], stdout=subprocess.PIPE, text=True, check=True).stdout)
+    return L + [l.split('|') + ['', 'extra'] for l in lines('extra-words.txt')]
+
 if __name__ == '__main__':
     out = {}
-    for w, *_ in json.loads(subprocess.run(['node', os.path.join(HERE, 'ipa_scan.js')], capture_output=True, text=True, check=True).stdout):
+    for w, *_ in cards():
         p = ipa(w.strip())
         if p: out[key(w)] = f'/{p}/'
     for a, p in PHRASES.items():
