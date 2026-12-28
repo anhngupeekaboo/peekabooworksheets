@@ -238,7 +238,7 @@ G = {
 'mv_time_prep': ('Prepositions of time: on, at, from … until', 'on + ngày (on Monday) · at + giờ (at 7 o\'clock), at the weekend · from … until … (từ … đến …).', [
  'I have English ___ Monday.|on|at|in',
  'School starts ___ 7 o\'clock.|at|on|in',
- 'We play football ___ the weekend.|at|on|in',
+ 'We play football ___ the weekend.|at|until|in',
  'The shop is open ___ 8 until 5.|from|at|on',
  'The party is ___ Saturday.|on|at|from',
  'I go to bed ___ nine o\'clock.|at|on|until',
@@ -405,7 +405,7 @@ G = {
  'We ___ to the beach last summer.|went|goed|go',
  'She ___ a big cake.|ate|eated|eat',
  'He didn\'t ___ TV last night.|watch|watched|watches',
- 'I ___ a lion at the zoo.|saw|seed|see',
+ 'I ___ a lion at the zoo yesterday.|saw|seed|see',
  'They ___ a picnic last Sunday.|had|haved|have',
  'My mum ___ dinner yesterday.|cooked|cook|cookt',
  'We ___ go to school last Sunday.|didn\'t|don\'t|weren\'t',
@@ -487,7 +487,7 @@ G = {
  'She likes reading ___ drawing.|and|or|but',
  'I want to play, ___ I have homework.|but|or|and',
  'Is it a boy ___ a girl?|or|and|but',
- 'My dad cooks ___ my mum cleans.|and|or|but',
+ 'I get up ___ I brush my teeth.|and|or|but',
  'The film was long ___ very funny.|but|or|and so']),
 'f_ving': ('Formula 9 · V-ing', '1. be + V-ing (đang) · 2. like/love/enjoy/hate + V-ing · 3. V-ing làm chủ ngữ: Swimming is fun.', [
  'She is ___ now.|reading|read|reads',
@@ -565,7 +565,7 @@ G = {
  'What did you ___ for breakfast?|eat|ate|eaten',
  'Did they win the match? – Yes, they ___.|did|won|do',
  'We didn\'t ___ any photos.|take|took|taken',
- 'When ___ you arrive?|did|do|were',
+ 'When ___ you arrive yesterday?|did|do|were',
  'Who did you ___ at the shop?|meet|met|meets']),
 'fl_irregular': ('Past simple: irregular verbs', 'Động từ bất quy tắc phải học thuộc: go-went, buy-bought, bring-brought, catch-caught, fly-flew, think-thought, teach-taught, find-found…', [
  'buy → ___|bought|buyed|brought',

@@ -146,6 +146,8 @@
     if (!bm && !(window.parent !== window && /[?&]khung=1/.test(location.search))) return location.replace('../../');   /* chỉ chấm trong tài khoản trung tâm, mở thẳng link thì về trang chủ */
     if (!bm) return SPK.cau(L, { form: L.form && FORMS[L.form], script: scriptHtml, widget: function (w) { return WIDGETS[w]().html(); } });   /* chấm từng câu: assets/cau.js; phần dưới chỉ còn dùng cho bản in sách */
     if (bm) document.documentElement.classList.add('book', 'book-' + bm[1]);
+    /* bản in sách cũng phải qua mật khẩu in và có logo chìm (assign/print-lock.js) */
+    if (bm && !window.PKPrintLock) { var pl = document.createElement('script'); pl.src = '../../assign/print-lock.js?v=1'; (document.head || document.documentElement).appendChild(pl); }
     var KEY = 'peekaboo-spk-' + L.id, F = L.form && FORMS[L.form];
     var st;
     try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }

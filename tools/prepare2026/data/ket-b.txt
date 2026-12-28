@@ -570,8 +570,8 @@ T GETTING READY FOR A BIRTHDAY PARTY
 19 => *bakery / chemist's / newsagent's
 20 => supermarket / *sweet shop / shoe shop
 21 => clothes shop / *bookshop / butcher's
-22 => just / yet / *already
-23 => *just / already / yet
+22 => ever / yet / *already
+23 => *just / ever / yet
 24 => careful / *happy / expensive
 == 19-20.2 Reading Part 5 · Email from Emma
 K
@@ -695,8 +695,8 @@ T A BUSY SHOPPING DAY
 19 => *bakery / bookshop / shoe shop
 20 => supermarket / *bookshop / bakery
 21 => *already bought / yet bought / just buy
-22 => yet / *just / already
-23 => yet / just / *already
+22 => yet / *just / ever
+23 => yet / ever / *already
 24 => already / just / *yet
 == 22-23.2 Reading Part 5 · Email from Lucy
 K

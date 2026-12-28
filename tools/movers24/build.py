@@ -36,7 +36,8 @@ def guess(t):
     return pic(min(hit)[1]) if hit else None
 def withpic(L, key):
     """gắn tranh cho các câu nếu phần lớn câu có tranh khác nhau"""
-    ps = [guess(key(x)) for x in L]; seen = set()
+    seen = {x['p'] for x in L if x.get('p')}   # tranh ghi tay trong data ("> câu | tên-tranh") thì giữ nguyên
+    ps = [None if x.get('p') else guess(key(x)) for x in L]
     for x, p in zip(L, ps):
         if p and p not in seen: x['p'] = p; seen.add(p)
     return L
@@ -69,7 +70,8 @@ def g_section(sec):
         t = [re.sub(r'\[\[([^\]]+)\]\]', r'[\1]', x) for x in text]; w = [m.split('|')[0] for x in t for m in re.findall(r'\[([^\]]+)\]', x)]
         B.append({'t': 'bank', 'h': title, 'words': P.random.Random(5).sample(w + extra, len(w + extra)), 'text': t} if bank or '(' not in ''.join(t) else {'t': 'cloze', 'h': title, 'text': t}); kind = 'Reading'
     elif any(l[0] == '>' for l in ls):
-        B.append({'t': 'order', 'items': withpic([{'s': l[2:]} for l in ls if l[0] == '>'], lambda x: x['s'])}); kind = 'Sentences'
+        its = [dict(zip(('s', 'p'), [z.strip() for z in l[2:].split(' | ', 1)])) for l in ls if l[0] == '>']   # "> câu | tên-tranh": chỉ định tranh khi máy đoán sai
+        B.append({'t': 'order', 'items': withpic(its, lambda x: x['s'])}); kind = 'Sentences'
     else:
         its = []
         for l in ls:
