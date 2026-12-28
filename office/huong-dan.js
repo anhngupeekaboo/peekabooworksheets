@@ -65,7 +65,7 @@
       ['Bài tập, đề, tài liệu', [
         ['laptop', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào Zalo của lớp.']],
         ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn cấp độ.', 'Speaking: bấm **Chấm Speaking**. Listening, Writing: bấm **Giao bài**, gửi link cho bé.', 'Xem điểm, lỗi sai, xếp lớp: bấm **Kết quả đã nộp**.']],
-        ['write', 'Lớp sắp kết khoá', ['Xem ô **⬆️ Lớp sắp kết khoá**.', 'Giáo viên chưa gửi: bấm **Nhắc**.', 'Đã gửi: bấm **Xem kết quả** rồi xếp lớp.']],
+        ['write', 'Lớp sắp kết khoá', ['Xem ô **⬆️ Lớp sắp kết khoá**.', 'Giáo viên chưa gửi: bấm **Nhắc**.', 'Đã gửi: bấm **Xem kết quả** hoặc **Xem điểm** rồi xếp lớp.']],
         ['tick', 'Nhận điểm Mock test', ['Xem ô **📝 Kết quả Mock test mới**.', 'Bấm **✓ Đã nhận kết quả**.']],
         ['read', 'Lấy sách, tài liệu', ['Mở **📚 Tài liệu giảng dạy**.', 'Bấm bìa sách, bấm tên file cần mở.', 'Sách Kids: bấm bìa là mở luôn.']]
       ]],
@@ -88,8 +88,8 @@
         ['laptop', 'Giao bài luyện thi', ['Mở **🎓 Cambridge**, chọn bài.', 'Bấm **📤 Giao bài**, chọn lớp.', 'Bấm **📋 Copy tin nhắn**, gửi Zalo.']],
         ['spell', 'Chữa bài viết', ['Mở **✍️ Bài viết**, chọn bài.', 'Bấm **Sửa ngay**, chạm chữ sai để sửa.', 'Bấm **Gửi học sinh**.']],
         ['quiz', 'Placement Test', ['Mở **📝 Placement Test**, chọn cấp độ.', 'Speaking: bấm **Chấm Speaking**. Listening, Writing: bấm **Giao bài**, gửi link cho bé.', 'Xem điểm, lỗi sai, xếp lớp: bấm **Kết quả đã nộp**.']],
-        ['write', 'Chọn kết quả cuối khoá', ['Lớp còn 2 buổi: bấm **Chọn kết quả** ở khung đỏ.', 'Chọn cho từng bé, ghi chú nếu cần.', 'Bấm **Gửi văn phòng**.']],
-        ['quiz', 'Gửi điểm Mock test', ['Ở ô lớp, bấm **Ghi điểm Mock test**.', 'Nhập số câu đúng.', 'Bấm **Gửi điểm cho văn phòng**.']]
+        ['write', 'Chọn kết quả cuối khoá', ['Lớp còn 2 buổi, không có Mock test: bấm **Chọn kết quả** ở khung đỏ.', 'Chọn cho từng bé, ghi chú nếu cần.', 'Bấm **Gửi văn phòng**.']],
+        ['quiz', 'Gửi điểm Mock test', ['Sau buổi Mock test: bấm **Nhập điểm Mock test** ở khung tím.', 'Nhập số câu đúng. Cuối khoá: chọn kết quả cho từng bé.', 'Bấm **Gửi điểm cho văn phòng**.']]
       ]],
       ['Phiếu, lịch, tài khoản', [
         ['write', 'Viết phiếu nhận xét', ['Ở ô lớp, bấm **Report card** rồi gõ thẳng lên phiếu.', 'Bí ý: bấm **PNX mẫu** để xem phiếu mẫu, hoặc nhắn cho Boo.', 'Bấm **Kiểm tra lỗi**, qua bé khác bằng nút **›**.', 'Xong cả lớp: bấm **Hoàn thành**, xem lại rồi nộp.']],

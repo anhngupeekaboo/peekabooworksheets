@@ -1,16 +1,17 @@
 /* ⬆️ Xác nhận lên cấp, dùng chung cho Giáo viên, Văn phòng, Dashboard (Apps Script nhóm xl*).
    PKXL.hop()                       khung thông báo, đặt vào trang trước; trống thì tự ẩn
    PKXL.init(EP, u, p, { vp: 1 })   gọi sau khi đăng nhập. vp: xem và nhắc mọi lớp; so: thêm 3 thẻ số ở Dashboard. Không có vp: giáo viên chọn kết quả từng bé
+   Lớp vừa Mock test xong mà chưa có điểm (PKMT.cho, office/mock.js): giáo viên thấy khung tím, Văn phòng và Dashboard thấy lớp trong danh sách.
    Lớp còn 2 buổi trở xuống là hiện; giáo viên gửi xong thì lời nhắc đỏ đổi thành khung xanh. Lịch dạy không tự lên khoá nữa, xem LC_CHO trong lich-core.js. */
 (function () {
   var el = PKC.el, EP = '', U = '', P = '', K = {}, DS = [], hop = null, luc0 = 0, BOO = new URL('../theme/boo/', document.currentScript.src).href;
   var CH = ['Lên cấp tiếp theo', 'Học tốt, test chuyển cấp', 'Học chậm, xem xét học lại'];
   var css = '.xl-k[hidden]{display:none!important}.xl-k{display:grid;gap:12px;margin:14px 0;color:#22264A;font:600 16px/1.45 Nunito,"Segoe UI",sans-serif}.xl-k h3,.xl-d h2{font-family:"Baloo 2",Nunito,sans-serif}.xl-k p,.xl-d p{margin:0}' +
     '.xl-b{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:44px;font:800 16px/1.25 Nunito,sans-serif;border:2px solid #32469D;border-radius:99px;background:#fff;color:#32469D;padding:9px 18px}.xl-b:hover{background:#FFF1C2}.xl-b.s{background:#32469D;color:#fff}.xl-b.r{background:#C8102E;border-color:#C8102E;color:#fff}.xl-b:focus-visible,.xl-o button:focus-visible{outline:3px solid #F5931E;outline-offset:2px}.xl-b:disabled{opacity:.5;cursor:default}' +
-    '.xl-a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center;background:#C8102E;color:#fff;border-radius:26px;padding:16px 22px}.xl-a img{width:100px;height:auto;grid-row:1/3}.xl-a h3{margin:0;color:inherit;font-size:clamp(20px,2.6vw,27px);line-height:1.15}.xl-a .w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.xl-a .xl-b{color:#C8102E;border-color:#fff}.xl-a.ok{background:#DDF4EA;color:#22264A}.xl-a.ok h3{color:#00754F}.xl-a.ok .xl-b{color:#32469D;border-color:#32469D}.xl-a.ok img{width:76px}' +
+    '.xl-a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center;background:#C8102E;color:#fff;border-radius:26px;padding:16px 22px}.xl-a img{width:100px;height:auto;grid-row:1/3}.xl-a h3{margin:0;color:inherit;font-size:clamp(20px,2.6vw,27px);line-height:1.15}.xl-a .w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.xl-a .xl-b{color:#C8102E;border-color:#fff}.xl-a.ok{background:#DDF4EA;color:#22264A}.xl-a.ok h3{color:#00754F}.xl-a.ok .xl-b{color:#32469D;border-color:#32469D}.xl-a.ok img{width:76px}.xl-a.m{background:#5B2BB5}.xl-a.m .xl-b{color:#5B2BB5}' +
     '.xl-c{background:#fff;border:2px solid #F2E3A6;border-radius:22px;padding:16px 18px}.xl-c h3{margin:0;font-size:25px;line-height:1.2;color:#32469D}.xl-c h3 span{background:#C8102E;color:#fff;border-radius:99px;font:800 15px Nunito,sans-serif;padding:3px 10px;vertical-align:3px;margin-left:8px}.xl-c ul{list-style:none;margin:6px 0 0;padding:0}.xl-c li{border-top:2px solid #F2E3A6;padding:12px 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:8px 18px;align-items:center}.xl-c li:first-child{border:0}.xl-c li b{font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:#32469D;display:block}.xl-c small{display:block;color:#555A7C;font-size:15px;font-weight:600}.xl-c .w{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}' +
     '.xl-t{display:inline-block;border-radius:14px;padding:4px 12px;font-weight:800;font-size:15px;line-height:1.3}.xl-t.d{background:#FFE1E1;color:#A00C24}.xl-t.w{background:#FFE88A;color:#22264A}.xl-t.g{background:#DDF3E6;color:#0B6B3A}.xl-t.n{background:#E6EAFB;color:#26367E}' +
-    '.xl-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.xl-n div{border-radius:20px;padding:12px 16px;color:#fff;font-weight:800;line-height:1.25}.xl-n b{display:block;font:800 32px/1.1 "Baloo 2",sans-serif}' +
+    '.xl-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.xl-n div{border-radius:20px;padding:12px 16px;color:#fff;font-weight:800;line-height:1.25}.xl-n b{display:block;font:800 32px/1.1 "Baloo 2",sans-serif}' +
     '.xl-d{font-family:Nunito,"Segoe UI",sans-serif;font-weight:700;color:#22264A}.xl-d .hd2{align-items:center;gap:10px}.xl-d .m{color:#555A7C;font-weight:700;margin:4px 0 12px}.xl-h{border-top:2px solid #F2E3A6;padding:14px 0;display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:8px 18px;align-items:start}.xl-h>div:first-child{grid-row:1/3;font-weight:700;color:#555A7C;font-size:15px;line-height:1.4}.xl-h b{display:block;font-size:18px;color:#22264A}.xl-h>input,.xl-h>p,.xl-h>.xl-e{grid-column:2}' +
     '.xl-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.xl-o button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:50px;border:2px solid #C5CBE4;border-radius:14px;background:#fff;color:#22264A;font:800 16px/1.2 Nunito,sans-serif;padding:8px;display:grid;place-items:center}.xl-o button[aria-pressed=true]{color:#fff}.xl-o .c0[aria-pressed=true]{background:#00754F;border-color:#00754F}.xl-o .c1[aria-pressed=true]{background:#32469D;border-color:#32469D}.xl-o .c2[aria-pressed=true]{background:#B8492C;border-color:#B8492C}' +
     '.xl-d input{box-sizing:border-box;width:100%;min-height:46px;margin:0;border:2px solid #C5CBE4;border-radius:12px;background:#fff;color:#22264A;font:700 16px Nunito,sans-serif;padding:6px 12px}.xl-d input[aria-invalid=true]{border-color:#C8102E;background:#FFF6F6}.xl-d input:focus{outline:3px solid #F5931E}.xl-e{color:#B3101F!important;font-weight:800;margin:0}.xl-e:empty{display:none}' +
@@ -44,7 +45,15 @@
   function ve() {
     if (!hop) return; hop.textContent = '';
     var L = DS.slice().sort(function (a, b) { return !!a.gui - !!b.gui || (a.tong - a.buoi) - (b.tong - b.buoi) || (a.lop < b.lop ? -1 : 1); });
-    if (K.vp) veVp(L); else L.forEach(function (c) { if (!c.gui) hop.append(nhacGv(c)); else if (Date.now() - new Date(c.gui.replace(' ', 'T')) < 7 * 864e5) hop.append(guiXong(c)); });
+    /* lớp có Mock test: bảng điểm Mock test thay cho bảng chọn kết quả, trừ lớp giáo viên đã gửi kết quả từ trước */
+    var MT = window.PKMT && PKMT.lop ? PKMT : null, T = {}, M = [];
+    L.forEach(function (c) { var t = !c.gui && MT && MT.lop(c.lop); if (t) { T[c.lop] = t; t.xl = c; M.push(t); } });
+    if (MT) MT.cho().concat(K.vp ? [] : MT.moi()).forEach(function (t) { if (M.every(function (x) { return x.c.lop !== t.c.lop; })) { t.xl = L.filter(function (c) { return c.lop === t.c.lop; })[0]; M.push(t); } });
+    L = L.filter(function (c) { return !T[c.lop]; });
+    if (K.vp) veVp(L, M); else {
+      L.forEach(function (c) { if (!c.gui) hop.append(nhacGv(c)); else if (Date.now() - new Date(c.gui.replace(' ', 'T')) < 7 * 864e5) hop.append(guiXong(c)); });
+      M.forEach(function (x) { if (x.cho) hop.append(nhacMock(x)); else if (x.r && Date.now() - new Date(String(x.r.at).replace(' ', 'T')) < 7 * 864e5) hop.append(mockXong(x)); });
+    }
     hop.hidden = !hop.firstChild;
   }
   function nhacGv(c) {
@@ -56,17 +65,33 @@
     return el('section', { class: 'xl-a ok' }, [el('img', { src: BOO + 'tick.png', alt: '' }), el('h3', {}, ['Đã gửi kết quả lớp ' + c.lop]),
       el('div', { class: 'w' }, [el('span', {}, ['Gửi lúc ' + luc(c.gui) + '. Văn phòng sẽ xếp lớp cho các bé.']), nut('Xem hoặc sửa', '', function () { chon(c); })])]);
   }
-  function veVp(L) {
-    if (!L.length) return; var cho = L.filter(function (c) { return !c.gui; });
-    if (K.so) hop.append(el('div', { class: 'xl-n' }, [['#32469D', L.length, 'Lớp sắp kết khoá'], ['#C8102E', cho.length, 'Lớp chờ giáo viên chọn'], ['#00754F', L.length - cho.length, 'Lớp chờ xếp lớp']].map(function (x) { return el('div', { style: 'background:' + x[0] }, [el('b', {}, [String(x[1])]), x[2]]); })));
-    hop.append(el('section', { class: 'xl-c' }, [el('h3', {}, ['⬆️ Lớp sắp kết khoá', el('span', {}, [String(L.length)])]), el('ul', {}, L.map(function (c) {
+  function nhacMock(x) {
+    return el('section', { class: 'xl-a m' }, [el('img', { src: BOO + 'plan.png', alt: '' }), el('div', {}, [el('h3', {}, ['Lớp ' + x.c.lop + ' vừa Mock test xong!']),
+      el('p', {}, ['Nhập điểm từng kĩ năng' + (x.cuoi ? ' và chọn kết quả cho từng bé' : '') + ' nhé. Máy tự tính phần trăm.' + (x.xl && x.xl.nhac ? ' Trung tâm nhắc lúc ' + luc(x.xl.nhac) + '.' : '')])]),
+      el('div', { class: 'w' }, [nut('Nhập điểm Mock test', '', function () { PKMT.nhap(x.c, null); }), el('span', {}, ['Lời nhắc còn hiện tới khi gửi xong.'])])]);
+  }
+  function mockXong(x) {
+    return el('section', { class: 'xl-a ok' }, [el('img', { src: BOO + 'tick.png', alt: '' }), el('h3', {}, ['Đã gửi điểm Mock test lớp ' + x.c.lop]),
+      el('div', { class: 'w' }, [el('span', {}, ['Gửi lúc ' + luc(x.r.at) + '.' + (x.cuoi ? ' Văn phòng sẽ xếp lớp cho các bé.' : '')]), nut('Xem hoặc sửa', '', function () { PKMT.nhap(x.c, x.r); })])]);
+  }
+  function veVp(L, M) {
+    if (!L.length && !M.length) return; var cho = L.filter(function (c) { return !c.gui; }), sap = M.filter(function (x) { return x.xl; }), xong = M.filter(function (x) { return x.xl && x.r && x.cuoi; });
+    M.sort(function (a, b) { return !!b.cho - !!a.cho || !!a.r - !!b.r || (a.c.lop < b.c.lop ? -1 : 1); });
+    if (K.so) hop.append(el('div', { class: 'xl-n' }, [['#32469D', L.length + sap.length, 'Lớp sắp kết khoá'], ['#C8102E', cho.length, 'Lớp chờ giáo viên chọn'], ['#5B2BB5', M.filter(function (x) { return x.cho; }).length, 'Lớp chờ điểm Mock test'], ['#00754F', L.length - cho.length + xong.length, 'Lớp chờ xếp lớp']].map(function (x) { return el('div', { style: 'background:' + x[0] }, [el('b', {}, [String(x[1])]), x[2]]); })));
+    hop.append(el('section', { class: 'xl-c' }, [el('h3', {}, [M.some(function (x) { return !x.xl; }) ? '⬆️ Lớp sắp kết khoá, lớp vừa Mock test' : '⬆️ Lớp sắp kết khoá', el('span', {}, [String(L.length + M.length)])]), el('ul', {}, M.map(function (x) {
+      var c = x.xl, err = el('p', { class: 'xl-e', role: 'alert' }), w = el('div', { class: 'w' }), sl = x.c.hs ? ', ' + x.c.hs + ' bé' : '';
+      if (x.r) w.append(nut('Xem điểm', '', function () { PKMT.xem(x.r); })); else if (c && x.cho) w.append(nutNhac(c, err));
+      return el('li', {}, [el('div', {}, [el('b', {}, [x.c.lop]), el('small', {}, [co(x.c) + '. ' + (x.r || x.cho ? 'Vừa Mock test buổi ' + x.buoi : 'Sắp Mock test buổi ' + x.sap) + (c ? ', ' + con(c) : '') + sl])]),
+        el('div', {}, [el('span', { class: 'xl-t ' + (x.r ? 'g' : x.cho ? 'd' : 'w') }, [x.r ? 'Đã có điểm Mock test' + (c && x.cuoi ? ', chờ xếp lớp' : '') : x.cho ? 'Chờ giáo viên nhập điểm Mock test' : 'Chưa tới buổi Mock test']),
+          x.r ? el('small', {}, ['Gửi lúc ' + luc(x.r.at)]) : c && c.nhac ? el('small', {}, [(c.ai || 'Trung tâm') + ' nhắc lúc ' + luc(c.nhac)]) : '', err]), w]);
+    }).concat(L.map(function (c) {
       var n = dem(c), err = el('p', { class: 'xl-e', role: 'alert' }), w = el('div', { class: 'w' });
       if (n || c.gui) w.append(nut('Xem kết quả', '', function () { xem(c); }));
       if (!c.gui) w.append(nutNhac(c, err));
       return el('li', {}, [el('div', {}, [el('b', {}, [c.lop]), el('small', {}, [co(c) + '. ' + hoa(con(c)) + ', ' + c.hs.length + ' bé'])]),
         el('div', {}, [el('span', { class: 'xl-t ' + (c.gui ? 'g' : n ? 'w' : 'd') }, [c.gui ? 'Giáo viên đã gửi, chờ xếp lớp' : n ? 'Giáo viên đã chọn ' + n + '/' + c.hs.length + ' bé' : 'Giáo viên chưa chọn bé nào']),
           c.gui ? el('small', {}, ['Gửi lúc ' + luc(c.gui)]) : c.nhac ? el('small', {}, [(c.ai || 'Trung tâm') + ' nhắc lúc ' + luc(c.nhac)]) : '', err]), w]);
-    }))]));
+    })))]));
   }
   function nutNhac(c, err) {
     var b = nut(nay(c.nhac) ? 'Đã nhắc hôm nay' : 'Nhắc ' + co(c), nay(c.nhac) ? '' : 'r', function () {
@@ -117,6 +142,7 @@
   function tai() { luc0 = Date.now(); return post({ type: 'xl' }).then(dat).catch(function () {}); }
   function init(ep, u, p, k) { EP = ep; U = u; P = p; K = k || {}; css1(); return tai(); }
   /* tab mở cả ngày: quay lại sau 10 phút thì tải lại để lời nhắc mới hiện ra */
+  addEventListener('pk-mt', ve);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && EP && Date.now() - luc0 > 6e5 && !document.querySelector('dialog.xl-d[open]')) tai(); });
   window.PKXL = { init: init, hop: function () { css1(); hop = el('div', { class: 'xl-k', hidden: '', 'aria-live': 'polite' }); ve(); return hop; } };
 })();

@@ -4280,7 +4280,7 @@ function gyNhan_(d) {
   });
 }
 /* ===== Điểm Mock test (office/mock.js) =====
-   Tab "📝 Mock test": mỗi lớp 1 dòng, cột H giữ điểm từng bé (JSON). Giáo viên gửi lại điểm thì phần đã nhận được xoá để hai bên nhận lại. */
+   Tab "📝 Mock test": mỗi lớp 1 dòng, cột H giữ điểm từng bé (JSON); vc = giáo viên chọn ở đợt cuối khoá: 0 cho vượt cấp, 1 đạt nhưng cần rèn thêm, 2 chưa đạt. Giáo viên gửi lại điểm thì phần đã nhận được xoá để hai bên nhận lại. */
 var MT_TAB = '📝 Mock test', MT_HEAD = ['Lớp', 'Giáo viên', 'Gửi lúc', 'Số câu tối đa', 'Văn phòng nhận', 'Người nhận', 'Quản lý nhận', 'Điểm (đừng sửa tay)'];
 function mtDs_(gv, all) {
   return ddRows_(gyTab_(MT_TAB), MT_HEAD).filter(function (r) { return r[0] && (all || r[1] === gv); }).map(function (r) {
@@ -4299,7 +4299,7 @@ function mtLuu_(d) {
   if (!c || c.gv !== gv) return { ok: false, error: 'Lớp này không có trong lịch dạy của cô.' };
   var max = (Array.isArray(d.max) ? d.max : []).slice(0, 2).map(Number); if (max.length !== 2 || max.some(function (x) { return !(x > 0 && x <= 200) || x % 1; })) return { ok: false, error: 'Số câu tối đa chưa đúng.' };
   var sai = '', diem = function (v, m, t) { if (v == null || v === '') return null; if (!(v >= 0 && v <= m) || v % 1) sai = sai || t; return +v; };
-  var hs = (Array.isArray(d.hs) ? d.hs : []).slice(0, 40).map(function (h) { var t = clean_(h.t, 60); return { t: t, k: clean_(h.k, 30), ng: diem(h.ng, max[0], t), doc: diem(h.doc, max[1], t), gy: clean_(h.gy, 160), gc: clean_(h.gc, 300) }; }).filter(function (h) { return h.t; });
+  var hs = (Array.isArray(d.hs) ? d.hs : []).slice(0, 40).map(function (h) { var t = clean_(h.t, 60); return { t: t, k: clean_(h.k, 30), ng: diem(h.ng, max[0], t), doc: diem(h.doc, max[1], t), gy: clean_(h.gy, 160), gc: clean_(h.gc, 300), vc: [0, 1, 2].indexOf(h.vc) >= 0 ? h.vc : null }; }).filter(function (h) { return h.t; });
   if (sai) return { ok: false, error: 'Điểm của ' + sai + ' lớn hơn số câu tối đa.' };
   if (!hs.some(function (h) { return h.ng != null || h.doc != null; })) return { ok: false, error: 'Nhập điểm ít nhất 1 bé trước nhé.' };
   return gyKhoa_(function () {
