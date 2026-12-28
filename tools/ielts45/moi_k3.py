@@ -7,6 +7,10 @@ FOG = {'kind': 'multi', 'charts': [
 HYD = {'kind': 'flow', 'title': 'How electricity is produced from river water', 'steps': [('🧱', 'build a dam across a river'), ('🌊', 'store the water in a large lake behind the dam'), ('🚪', 'open the gates'), ('⬇️', 'the water flows down through a wide pipe'),
        ('⚙️', 'the water turns a turbine (a large wheel)'), ('⚡', 'the turbine drives a generator: electricity is produced'), ('🗼', 'send the electricity through cables to towns'), ('🏞️', 'return the water to the river')]}
 
+MAR = {'kind': 'multi', 'charts': [{'kind': 'gbar', 'unit': '', 'title': 'Chart 1: Newcomers to the city of Marlow (thousands)', 'x': [2010, 2015, 2020, 2025], 'series': [['From other cities', [12, 14, 15, 16]], ['From abroad', [4, 7, 12, 20]]]},
+       {'kind': 'gbar', 'unit': '%', 'title': 'Chart 2: Main reason for moving to Marlow, 2025 (%)', 'x': ['Work', 'Study', 'Family', 'Climate'], 'series': [['From other cities', [45, 15, 30, 10]], ['From abroad', [35, 40, 20, 5]]]}]}   # hai biểu đồ của bài viết trên lớp Unit 11
+LAN = {'kind': 'multi', 'charts': [{'kind': 'gbar', 'unit': '', 'title': 'Chart 1: Adults who learned a language in Welford', 'x': [2010, 2015, 2020, 2025], 'series': [['In a classroom', [900, 1000, 800, 600]], ['Online', [100, 300, 900, 1800]]]},
+       {'kind': 'gbar', 'unit': '%', 'title': 'Chart 2: Main reason for learning a language, 2025 (%)', 'x': ['Work', 'Travel', 'Family', 'Fun'], 'series': [['In a classroom', [20, 25, 15, 40]], ['Online', [45, 30, 15, 10]]]}]}
 S40 = [('Listening', 'correct answers out of 40'), ('Reading', 'correct answers out of 40'), ('Writing', 'band from your teacher'), ('Speaking', 'band from your teacher')]
 NEW = {}
 # ============================================================ p9 · Day 5 · luyện đề Unit 9
@@ -644,4 +648,221 @@ NEW['c5'] = dict(
            'cut the trunk of a <b>palm</b> tree in half.', 'planted in the <b>ground</b>.', '<b>stones</b> are placed in the gaps to make a path.', 'It takes about <b>fifteen</b> years.', 'it does not get weaker with <b>age</b>.',
            'Cầu tre hỏng sau hai, ba mùa mưa. Cầu rễ cây tồn tại hàng trăm năm: trái với đề.', 'Bài không nói ai đã trồng cây cầu hai tầng.', 'nobody wants to wait fifteen years: cầu thép làm nhanh hơn.'],
        post='Would you plant something that only your children can use? Tell your partner.'),
+)
+
+# ============================================================ p11 · Day 20 · luyện đề Unit 11
+NEW['p11'] = dict(
+ title='Unit 11 Test practice', en='Unit 11 Test practice', boo='quiz', unit=(11, 'Starting somewhere new'), mins=[6, 20, 24, 20, 20],
+ pages='Test practice with the words, question types and formulas of Unit 11 · no new words · bring your report about the newcomers to Marlow',
+ path=['The words of Unit 11 · form and table completion · True / False / Not Given · Formulas 1–12',
+       'One Listening part · one Reading passage in 20 minutes · a better body paragraph · Speaking Parts 1, 2 and 3 in pairs',
+       'Unit 11 Challenge: a full report about two charts in 20 minutes'],
+ book='Finish Complete 5–6.5 WB pages 6–11 if you have not done them yet', app='Speaking app: Part 2, a time when you were new somewhere',
+ cls=[
+  dict(t='warm', title='Warm-up – Words for today’s test', sub='10 words of Unit 11 that you will meet in today’s test', say='No new words today! Say each word before you turn the card over.',
+       words=['surname', 'nationality', 'occupation', 'current', 'permanent', 'contact', 'flatmate', 'newcomer', 'foreign', 'abroad']),
+  dict(t='listen', once=True, group='Listening', title='Listening – A bank account for a newcomer', sub='Test practice · Form completion, Multiple choice · 10 questions · listen once',
+       say='A student who has just arrived opens her first bank account. Read the form for 30 seconds, then listen once.',
+       rub='Questions 1–7: complete the form. Write ONE WORD OR A NUMBER for each answer. Questions 8–10: choose the correct letter, A, B or C.',
+       pre=[['Gap 1 – “Surname”. The speaker will probably …', ['spell it', 'say it very fast', 'not say it'], 0, 'Tên riêng thường được đánh vần.'],
+            ['Gap 2 – the date of arrival. You hear two dates. Which one do you write?', ['the first one', 'the one that the clerk writes on the form', 'both'], 1, 'Nghe tới khi nhân viên chốt lại thông tin.'],
+            ['Gap 6 – “Money paid in today”. You will hear a minimum and another number. You need …', ['the minimum', 'the money that she really pays in', 'the monthly cost'], 1, 'Đọc kỹ nhãn: money paid in today.']],
+       form='<h3>Questions 1–7</h3><h3>Westgate Bank – New account</h3><table class="form"><tbody><tr><th>Surname</th><td>{1}</td></tr><tr><th>Nationality</th><td>Vietnamese</td></tr><tr><th>Date of arrival</th><td>{2} September</td></tr>'
+            '<tr><th>Occupation</th><td>student of {3}</td></tr><tr><th>Current address</th><td>Flat 6, 27 {4} Road</td></tr><tr><th>Kind of account</th><td>{5} account</td></tr><tr><th>Money paid in today</th><td>£ {6}</td></tr>'
+            '<tr><th>Contact number</th><td>07700 {7}</td></tr></tbody></table>'
+            '<h3>Questions 8–10</h3><div class="tfq mc"><p>{8:no} What must Mai bring to the bank tomorrow?</p><p>A. her passport<br>B. a letter from her college<br>C. a photo</p>{8:abc}</div>'
+            '<div class="tfq mc"><p>{9:no} When will her bank card arrive?</p><p>A. in three days<br>B. in a week<br>C. in ten days</p>{9:abc}</div>'
+            '<div class="tfq mc"><p>{10:no} Why did Mai choose this bank?</p><p>A. It is next to her college.<br>B. Her flatmate recommended it.<br>C. It is the biggest bank in the city.</p>{10:abc}</div>',
+       ans=[['Vuong'], ['3', '3rd', 'third'], ['tourism'], ['Abbey'], ['student'], ['50', 'fifty'], ['900 481', '900481'], ['B'], ['C'], ['B']],
+       ex=['V, U, O, N, G.', 'Máy bay cất cánh ngày 2nd, nhưng dấu trong hộ chiếu là ngày <b>3rd</b>.', 'I’m doing a course in <b>tourism</b>.', 'A, double B, E, Y.', 'The basic account mất phí. Mai chọn <b>student</b> account.',
+           'Tối thiểu là twenty. Mai nộp <b>fifty</b>.', '07700 <b>900 481</b>.', 'please bring the letter from your college tomorrow. Hộ chiếu đã xem rồi, ảnh thì không cần.', 'Thường là a week, nhưng lần này là <b>ten days</b>.',
+           'my flatmate has been with you for two years. Ngân hàng cạnh trường là ngân hàng khác.'],
+       audio=[['Man', 'Good morning. Welcome to Westgate Bank. How can I help you?'], ['Mai', 'Good morning. I arrived in this country two weeks ago, and I’d like to open a bank account.'],
+              ['Man', 'Of course. Let me fill in the form with you. What’s your surname?'], ['Mai', 'It’s Vuong. That’s V, U, O, N, G.'],
+              ['Man', 'Thank you, Miss Vuong. And your nationality?'], ['Mai', 'I’m Vietnamese.'],
+              ['Man', 'When did you arrive? I need the exact date.'], ['Mai', 'My flight left on the 2nd of September, but it landed after midnight. So the stamp in my passport says the 3rd.'],
+              ['Man', 'Then we’ll write the 3rd of September. What’s your occupation?'], ['Mai', 'I’m a student. I’m doing a course in tourism at the city college.'],
+              ['Man', 'And your current address?'], ['Mai', 'Flat 6, 27 Abbey Road. Abbey is A, double B, E, Y.'],
+              ['Man', 'Is that a permanent address?'], ['Mai', 'For this year, yes. I share the flat with two other students.'],
+              ['Man', 'Fine. Now, we have two kinds of account for you. The basic account costs five pounds a month. The student account is free, but you have to show us a letter from your college.'],
+              ['Mai', 'Then I’ll take the student account, please.'],
+              ['Man', 'Good choice. You need to pay in some money today to open it. The minimum is twenty pounds.'], ['Mai', 'I’ve got fifty with me. Can I pay in all of it?'],
+              ['Man', 'Certainly. I’ll write fifty. And a number where we can contact you?'], ['Mai', 'It’s 07700 900 481.'],
+              ['Man', 'Thank you. Now, I’ve already seen your passport, so you don’t need to bring that again. But please bring the letter from your college tomorrow. A photo isn’t necessary.'],
+              ['Mai', 'All right. And when will I get my bank card?'],
+              ['Man', 'It usually takes a week. But it’s the start of term, and we’re very busy, so it will be ten days this time. We’ll send it to your flat.'],
+              ['Mai', 'That’s fine.'], ['Man', 'May I ask why you chose us? There’s a bigger bank right next to your college.'],
+              ['Mai', 'I know. But my flatmate has been with you for two years, and she told me that the staff here are very patient with newcomers.'],
+              ['Man', 'That’s kind of her. We do our best.']],
+       post='What does a newcomer have to do in the first week? Make a list of five things with your partner.'),
+  dict(t='read', timer=20, group='Reading', title='Reading – The island of hope and tears', sub='Test practice · True / False / Not Given, Table completion, Multiple choice · 13 questions · 20 minutes',
+       say='One passage, 13 questions, 20 minutes, like in the test. In the table, write the word exactly as it is in the passage.',
+       pre=[['Table completion: the answers in the table usually follow …', ['the order of the passage', 'the alphabet', 'no order'], 0, 'Các ô trong bảng đi theo thứ tự bài đọc.'],
+            ['“Write ONE WORD OR A NUMBER.” Which answer is wrong?', ['29', 'chalk', 'the doctors'], 2, 'the doctors là hai từ.'],
+            ['The statement is about something that the passage never mentions. You choose …', ['TRUE', 'FALSE', 'NOT GIVEN'], 2, 'Bài không nhắc tới: NOT GIVEN.']],
+       ptitle='The island of hope and tears',
+       text='<p>For more than sixty years, a small island in the harbour of New York was the door to a new life. Between 1892 and 1954, about twelve million people passed through the buildings on Ellis Island, where the United States checked newcomers before it let them in. The first of them was Annie Moore, a teenage girl from Ireland, <span class="ev" data-q="1">who arrived with her two younger brothers</span> on the first of January 1892. She was given a gold coin as a welcome. Today, it is said that about four in ten Americans have at least one relative who came through the island.</p>\n'
+            '<p>Not everybody had to go there. Passengers who had paid for the first or second class <span class="ev" data-q="2">were checked quickly on the ship</span> and could walk straight into the city. The inspectors believed that a person who could afford an expensive ticket would not become a problem for the country. Ellis Island was for the others: the poor travellers of the third class, who had spent a week or more at the bottom of the ship. They were taken to the island by ferry, often after hours of waiting.</p>\n'
+            '<p>Inside the main building, the newcomers first <span class="ev" data-q="6">left their luggage in the baggage room</span> on the ground floor. Then they climbed a long staircase to the Great Hall. They did not know that the test had already begun. <span class="ev" data-q="7">Doctors stood at the top and watched them.</span> Anyone who was out of breath or walked with difficulty <span class="ev" data-q="8">received a letter in chalk</span> on his or her coat: H for the heart, E for the eyes. These people were taken aside for a longer examination. For the others, the “six-second examination” was over. In the Great Hall, they waited on long wooden benches until an inspector called them. With the help of a translator, <span class="ev" data-q="9">he asked 29 questions</span>: What is your name? What is your occupation? How much money do you have? The answers had to be the same as those on the list of the ship.</p>\n'
+            '<p>For most people, <span class="ev" data-q="10">the whole visit lasted between three and five hours</span>, and <span class="ev" data-q="4">about ninety-eight per cent of them were allowed to enter the country</span>. Downstairs, they could change their money and buy railway tickets to every part of the continent. Friends and relatives were waiting at a place that was soon called the “kissing post”. The other two per cent were sent back across the ocean, <span class="ev" data-q="11">usually because of a serious illness or because the inspectors thought that they would not be able to work</span>. For these families, who had often sold everything that they owned to pay for the journey, Ellis Island was not the island of hope. It was the “island of tears”.</p>\n'
+            '<p>After 1924, new laws limited the number of newcomers, and <span class="ev" data-q="12">they were checked in their own countries before they left</span>. The island became quieter, and in 1954, it closed. For thirty years, the buildings stood empty, and the rain came through the roofs. Then they were restored, and in 1990, <span class="ev" data-q="5">the main building opened again as a museum</span>. Visitors can sit on the benches of the Great Hall, climb the same stairs and <span class="ev" data-q="13">search the lists of the ships for the names of their great-grandparents</span>. Many of them cry when they find one.</p>',
+       qtitle='Questions 1–5', rub='Choose TRUE, FALSE or NOT GIVEN.',
+       qs='<div class="tfq"><p>{1:no} Annie Moore travelled to America alone.</p>{1:tf}</div><div class="tfq"><p>{2:no} First-class passengers were inspected on Ellis Island.</p>{2:tf}</div>'
+          '<div class="tfq"><p>{3:no} Most third-class passengers came from Italy.</p>{3:tf}</div><div class="tfq"><p>{4:no} Most newcomers were allowed into the country.</p>{4:tf}</div>'
+          '<div class="tfq"><p>{5:no} The main building is open to the public today.</p>{5:tf}</div>'
+          '<h3>Questions 6–9</h3><p>Complete the table. Choose ONE WORD OR A NUMBER from the passage for each answer.</p>'
+          '<table class="qt2"><thead><tr><th>Place</th><th>What happened there</th></tr></thead><tbody><tr><th>the baggage room</th><td>newcomers left their {6}</td></tr><tr><th>the staircase</th><td>{7} watched how people climbed</td></tr>'
+          '<tr><th>the top of the stairs</th><td>people with a health problem got a letter in {8} on their coat</td></tr><tr><th>the Great Hall</th><td>an inspector asked {9} questions</td></tr></tbody></table>'
+          '<h3>Questions 10–13</h3><p>Choose the correct letter, A, B or C.</p>'
+          '<div class="tfq mc"><p>{10:no} How long did most people spend on the island?</p><p>A. one night<br>B. about a week<br>C. a few hours</p>{10:abc}</div>'
+          '<div class="tfq mc"><p>{11:no} Why were some people sent back?</p><p>A. They had no ticket.<br>B. They were ill or seemed unable to work.<br>C. They could not speak English.</p>{11:abc}</div>'
+          '<div class="tfq mc"><p>{12:no} What changed after 1924?</p><p>A. Newcomers were checked before they left home.<br>B. More people arrived than before.<br>C. The island became a museum.</p>{12:abc}</div>'
+          '<div class="tfq mc"><p>{13:no} What can visitors do in the museum today?</p><p>A. talk to former inspectors<br>B. look for the names of relatives<br>C. buy old railway tickets</p>{13:abc}</div>',
+       ans=[['FALSE'], ['FALSE'], ['NOT GIVEN'], ['TRUE'], ['TRUE'], ['luggage'], ['Doctors', 'doctors'], ['chalk'], ['29', 'twenty-nine'], ['C'], ['B'], ['A'], ['B']],
+       ex=['who arrived with her two younger brothers: trái với alone.', 'were checked quickly on the ship: không phải trên đảo.', 'Bài không nói hành khách hạng ba từ nước nào tới.', 'about ninety-eight per cent of them were allowed to enter.', 'the main building opened again as a museum.',
+           'left their <b>luggage</b> in the baggage room.', '<b>Doctors</b> stood at the top and watched them.', 'received a letter in <b>chalk</b>.', 'he asked <b>29</b> questions.',
+           'between three and five hours = a few hours.', 'a serious illness … would not be able to work.', 'they were checked in their own countries before they left.', 'search the lists of the ships for the names of their great-grandparents.'],
+       post='Imagine the six-second examination. How would you feel on those stairs? Tell your partner.'),
+  dict(t='page', group='Writing Task 1', boo='report', title='Writing Task 1 – A better body paragraph', sub='Correct ten mistakes · rewrite one paragraph of your report about the newcomers to Marlow',
+       say='Your teacher has marked your report about the two charts of Marlow. Today, you make one paragraph better!',
+       blocks=[{'b': 'set', 'tag': 'Step 1', 'title': 'Find and correct · 10 questions', 'chart': MAR, 'r': '🔎 Each sentence has ONE mistake. Correct it. Check the numbers against the charts!',
+                'qs': [('“In 2010, the number from other cities was <u>very</u> higher than the number from abroad.” Correct: [[far|much]] higher', 'Công thức 1: far higher than.'),
+                       ('“Three times as <u>much</u> people came from other cities.” Correct: as [[many]] people', 'Công thức 2: as many + danh từ đếm được.'),
+                       ('“Three times as many people came from other cities <u>than</u> from abroad.” Correct: [[as]] from abroad', 'Công thức 2: as many … as.'),
+                       ('“Work was by far <u>most</u> common reason for people from other cities.” Correct: by far [[the]] most common reason', 'Công thức 3: by far the most common reason.'),
+                       ('“The first chart compares the number of newcomers, <u>when</u> the second one shows their reasons.” Correct: [[while|whereas]] the second one', 'Công thức 7: …, while the second one shows …'),
+                       ('“Overall, the number from abroad rose much <u>fast</u> than the number from other cities.” Correct: much [[faster]]', 'Công thức 8: so sánh hơn.'),
+                       ('“By 2025, it <u>has</u> overtaken the other figure.” Correct: it [[had]] overtaken', 'Công thức 10: By + năm trong quá khứ: had + V3.'),
+                       ('“It stood <u>in</u> 20,000.” Correct: stood [[at]] 20,000', 'stood at + số.'),
+                       ('“It was five times as <u>higher</u> as in 2010.” Correct: five times as [[high]] as', 'as + tính từ nguyên mẫu + as.'),
+                       ('~As for the reasons, there were clear differences.', 'Công thức 11: As for the reasons, …')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Rewrite one body paragraph', 'min': 55, 'chart': MAR,
+                'task': '<p><b>Open your report about Marlow with your teacher’s comments.</b> Choose the body paragraph with more mistakes and write it again.</p>'
+                        '<p><b>No report today?</b> Rewrite this student’s paragraph. It has six mistakes.</p>'
+                        '<p><i>In 2010, three times as much people came from other cities than from abroad. Over the period, the first figure rose only slight and reached 16,000. In contrast, the number of newcomers from abroad grew faster and faster. '
+                        'By 2025, it has overtaken the other figure and stood in 20,000, which was five times as higher as in 2010.</i></p>',
+                'steps': [('My teacher’s comments', 'Copy the two most important comments, or write the six mistakes that you found.', 10), ('My new paragraph', '**In 2010,** … **times as many** … **as** … · **Over the period,** … · **In contrast,** … · **By 2025, it had** … **and stood at** …', 45)],
+                'check': ['I corrected every mistake that my teacher marked', 'Every number is the same as in the chart', 'One comparison with <b>as many … as</b> or <b>as high as</b>', '<b>By 2025</b> + <b>had</b> + V3'],
+                'model': '<p><b>The student’s paragraph without mistakes:</b></p><p>In 2010, three times as <b>many</b> people came from other cities <b>as</b> from abroad. Over the period, the first figure rose only <b>slightly</b> and reached 16,000. '
+                         'In contrast, the number of newcomers from abroad grew faster and faster. By 2025, it <b>had</b> overtaken the other figure and stood <b>at</b> 20,000, which was five times as <b>high</b> as in 2010.</p>'}]),
+  dict(t='page', group='Speaking', boo='speak', title='Speaking – Parts 1, 2 and 3 as in the test', sub='In pairs: examiner and candidate · about 9 minutes each',
+       say='One of you is the examiner. The examiner reads the questions and watches the clock. Then change!',
+       blocks=[{'b': 'text', 'html': '<h3>Part 1 · 3 minutes</h3><p><b>Messages</b></p><ol class="cues"><li>Do you prefer to send messages or to make phone calls?</li><li>When did you last write something by hand?</li></ol>'
+                                    '<p><b>First days</b></p><ol class="cues"><li>Do you remember your first day at school?</li><li>How do you feel when you meet new people?</li></ol>'},
+               {'b': 'text', 'html': '<h3>Part 2 · 3 minutes</h3><p>You have <b>one minute</b> to prepare and <b>one to two minutes</b> to speak.</p><p><b>Describe a time when you were new somewhere.</b></p><p>You should say:</p>'
+                                    '<ul class="cues"><li>where it was</li><li>when it happened</li><li>who you met there</li></ul><p>and explain how you felt at the end of the first day.</p>'},
+               {'b': 'timer'},
+               {'b': 'text', 'html': '<h3>Part 3 · 3 minutes</h3><p>Give a <b>direct answer</b>, an <b>explanation</b> and an <b>example</b>, and <b>compare</b> if you can.</p><ol class="cues"><li>How can schools help new students to settle in?</li><li>Why do some people adapt to a new place faster than others?</li></ol>'
+                                    '<h3>The examiner checks</h3><ul class="cues"><li>Part 1: every answer has at least three sentences.</li><li>Part 2: all four points are there, and the talk is longer than one minute.</li><li>Part 3: every answer has a direct answer, an explanation and an example.</li><li>The candidate uses at least five words of Unit 11.</li></ul>'
+                                    '<h3>After the test</h3><p>Examiner, tell your partner <b>one thing that was good</b> and <b>one thing to do better</b>. Then change roles.</p>'}])],
+ hw=[
+  dict(t='page', group='Review', boo='tick', title='Reading skills – Which paragraph has it?', sub='Matching information: find the paragraph · 20 questions',
+       say='In this task, the questions do not follow the order of the text. Underline the key words in the question. Then look for the same idea in other words!',
+       blocks=[{'b': 'text', 'html': '<h3>Text 1 · The team with nine languages</h3><p><b>A</b> &nbsp;In a small town in the north of Europe, a retired bus driver noticed that the teenagers who had just arrived from other countries always stood at the edge of the football field and watched. They did not know anybody, and nobody asked them to play. So he bought twelve balls with his own money and put up a notice: “Training on Tuesdays. Everybody is welcome.”</p>'
+                                    '<p><b>B</b> &nbsp;Eight boys and two girls came to the first training. They spoke nine different languages, and the coach spoke only one. At first, he used his hands and feet to explain the exercises. After a few weeks, the players had invented their own mix of words, and the local teenagers who had joined the team were using it, too.</p>'
+                                    '<p><b>C</b> &nbsp;Today, the club has four teams and a waiting list. The town has changed as well. Parents who never spoke to each other now stand together at the side of the field every Saturday, and the local shop sells food from six countries, because the families of the players asked for it.</p>'},
+               {'b': 'set', 'tag': 'Text 1', 'title': 'Which paragraph? · 10 questions', 'r': '🔎 Questions 1–6: write A, B or C.',
+                'qs': [('Which paragraph describes how the players and the coach understood each other? Paragraph [[B]]', 'Đoạn B: he used his hands and feet … their own mix of words.'),
+                       ('Which paragraph gives the reason why the team was started? Paragraph [[A]]', 'Đoạn A: nobody asked them to play.'),
+                       ('Which paragraph mentions an effect on the adults of the town? Paragraph [[C]]', 'Đoạn C: Parents … now stand together.'),
+                       ('Which paragraph says how many people came to the first training? Paragraph [[B]]', 'Đoạn B: Eight boys and two girls.'),
+                       ('Which paragraph mentions who paid for the equipment? Paragraph [[A]]', 'Đoạn A: he bought twelve balls with his own money.'),
+                       ('Which paragraph says that not everybody can join at once? Paragraph [[C]]', 'Đoạn C: a waiting list.'),
+                       ('The question says “who paid for the equipment”. Which words in the text say this?', 'he bought twelve balls with his own money|Training on Tuesdays|the club has four teams', 'Câu hỏi nói ý chung (equipment). Bài đọc cho ví dụ cụ thể (balls).'),
+                       ('“Not everybody can join at once” means that the club has …', 'a waiting list.|four teams.|nine languages.', 'waiting list: danh sách chờ.'),
+                       ('In this task, the questions …', 'do not follow the order of the text.|follow the order of the text.|are always about numbers.', 'Câu hỏi không theo thứ tự bài đọc.'),
+                       ('The local shop now sells food from six [[countries]].', 'food from six countries.')]},
+               {'b': 'text', 'html': '<h3>Text 2 · The book of first words</h3><p><b>A</b> &nbsp;When Amira arrived in Ireland at the age of nine, she could say three words in English: hello, thank you and toilet. Twenty years later, she is a teacher, and she has not forgotten how frightened she was in her first week at school.</p>'
+                                    '<p><b>B</b> &nbsp;That memory gave her an idea. With her pupils, she makes small picture books for children who have just arrived. Each book has forty useful words and sentences, such as “canteen”, “homework” and “Can I play?”, with a drawing and the word in the child’s own language. The pupils do the drawings, and parents help with the translations.</p>'
+                                    '<p><b>C</b> &nbsp;So far, the class has produced books in fourteen languages, and other schools have asked for copies. The pupils have learned something, too. “They used to laugh at children who could not speak English,” says Amira. “Now they ask them how to say hello.”</p>'},
+               {'b': 'set', 'tag': 'Text 2', 'title': 'Which paragraph? · 10 questions', 'r': '🔎 Questions 1–6: write A, B or C.',
+                'qs': [('Which paragraph explains how the books are made? Paragraph [[B]]', 'Đoạn B: The pupils do the drawings, and parents help with the translations.'),
+                       ('Which paragraph describes a personal experience from the past? Paragraph [[A]]', 'Đoạn A: how frightened she was in her first week at school.'),
+                       ('Which paragraph shows that the idea has spread? Paragraph [[C]]', 'Đoạn C: other schools have asked for copies.'),
+                       ('Which paragraph gives examples of what is in a book? Paragraph [[B]]', 'Đoạn B: “canteen”, “homework” and “Can I play?”.'),
+                       ('Which paragraph describes a change in the behaviour of the pupils? Paragraph [[C]]', 'Đoạn C: They used to laugh … Now they ask them how to say hello.'),
+                       ('Which paragraph tells you what Amira’s job is now? Paragraph [[A]]', 'Đoạn A: she is a teacher.'),
+                       ('“The idea has spread.” Which words in the text say this?', 'other schools have asked for copies|parents help with the translations|she could say three words', 'has spread: đã lan rộng.'),
+                       ('“A personal experience from the past” is …', 'her first week at school.|the forty useful words.|the fourteen languages.', 'Trải nghiệm của chính cô ấy khi còn nhỏ.'),
+                       ('Can one paragraph be the answer to two questions?', 'Yes.|No, never.|Only the last paragraph.', 'Một đoạn có thể là đáp án của nhiều câu.'),
+                       ('Each book has [[forty|40]] useful words and sentences.', 'forty useful words and sentences.')]}]),
+  dict(t='page', group='Writing', boo='write', title='Writing Task 1 – Language classes in Welford (introduction, overview and Body 1)', sub='Formulas 1–10 on two new charts · 12 questions · write three paragraphs',
+       say='Two new charts with the same two groups. Read them for one minute before you write a single word!',
+       blocks=[{'b': 'set', 'tag': 'Step 1', 'title': 'The formulas on two new charts · 12 questions', 'chart': LAN, 'r': '📊 Look at the charts and answer.',
+                'qs': [('The first chart [[compares|shows]] the number of adults who learned a language in a classroom and online.', 'Công thức 7: The first chart compares …'),
+                       ('…, ___ the second one shows their main reasons for learning.', 'while|when|because', 'Công thức 7: …, while the second one shows …'),
+                       ('What do the two charts have in common?', 'the same two groups of learners|the same years|the same unit', 'Công thức 4: hai nhóm người học giống nhau.'),
+                       ('Chart 2 is only about the year [[2025]].', 'Đọc tiêu đề của biểu đồ 2.'),
+                       ('In 2010, the number in classrooms was ___ higher than the number online.', 'far|slightly|twice', 'Công thức 1: 900 và 100: khác nhiều.'),
+                       ('In 2010, nine times as [[many]] adults learned in a classroom as online.', 'Công thức 2: nine times as many … as.'),
+                       ('In 2025, three times as many adults learned online [[as]] in a classroom.', '1,800 và 600: three times as many … as.'),
+                       ('In 2020, the two figures were ___ the same.', 'almost|far|twice', 'Công thức 1: 800 và 900: almost the same.'),
+                       ('By 2020, the number of online learners [[had]] overtaken the other figure.', 'Công thức 10: By + năm: had + V3.'),
+                       ('In 2025, it stood [[at]] 1,800.', 'stood at + số.'),
+                       ('Which sentence is a good overview?', 'Overall, online classes grew much faster than classroom lessons, and the two groups learned for different reasons.|Overall, 900 adults learned in a classroom in 2010.|Overall, I think that online classes are better.', 'Công thức 8: một ý cho mỗi biểu đồ, không có số liệu, không có ý kiến riêng.'),
+                       ('~Between 2015 and 2025, the number in classrooms fell steadily.', 'fell steadily: giảm đều.')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Write the introduction, the overview and Body 1', 'min': 100, 'chart': LAN,
+                'task': '<p>The charts below show how many adults learned a language in a classroom and online in the town of Welford between 2010 and 2025, and their main reasons for learning in 2025.</p>'
+                        '<p>Write the <b>introduction</b>, the <b>overview</b> and <b>Body 1</b> (Chart 1). You do not need to write Body 2 today.</p>',
+                'steps': [['Introduction', '**The first chart compares** … **, while the second one shows** …', 25], ['Overview', '**Overall,** … (Chart 1) **, and** … (Chart 2)', 25],
+                          ['Body 1: Chart 1', '**In 2010,** … **times as many** … **as** … · **Over the period,** … · **By 2020,** … **had** … · **In 2025, it stood at** …', 50]],
+                'check': ['The introduction names both charts, the place and the years', 'The overview has no numbers', 'Body 1 has at least four numbers from Chart 1', 'One sentence with <b>times as many … as</b>'],
+                'model': '<p>The first chart compares the number of adults who learned a language in a classroom and online in the town of Welford between 2010 and 2025, while the second one shows their main reasons for learning in 2025.</p>'
+                         '<p>Overall, online classes grew much faster than classroom lessons, and they were far more popular at the end of the period. It is also clear that the two groups learned for different reasons.</p>'
+                         '<p>In 2010, nine times as many adults learned in a classroom as online (900 and 100 respectively). Over the period, the first figure rose slightly to 1,000 in 2015, but then it fell steadily to 600. '
+                         'In contrast, the number of online learners grew faster and faster. By 2020, it had overtaken the other figure, and in 2025, it stood at 1,800, which was three times as high as the figure for classrooms.</p>'}]),
+  dict(t='dict', title='Six seconds on the stairs', segs=[[['Ben', 'Twelve million people passed through the [[island]].']], [['Ben', 'Doctors watched them on the [[stairs]].']],
+                                                         [['Ben', 'The examination took six [[seconds]].']], [['Ben', 'An inspector asked about their [[occupation]].']],
+                                                         [['Ben', 'Most of them were [[allowed]] to enter.']], [['Ben', 'Today, the main building is a [[museum]].']]]),
+  dict(t='warm', title='Word review', sub='12 more words of Unit 11', say='These twelve words were not in today’s test. Do you still remember them?',
+       words=['homesick', 'adapt', 'settle in', 'cope with', 'belong', 'custom', 'majority', 'previous', 'polite', 'rude', 'bilingual', 'culture shock'])],
+ lis=dict(t='listen', title='Extra listening – The Language Café', sub='Multiple choice, Sentence completion · 10 questions', say='A reporter talks to the woman who started a café evening for people who want to practise languages.',
+       rub='Questions 1–5: choose the correct letter, A, B or C. Questions 6–10: complete the sentences. Write ONE WORD OR A NUMBER for each answer.',
+       pre=[['Question 2 asks about the FIRST evening. You will hear three numbers. Listen for …', ['“On the first evening”', '“Now”', '“I had expected”'], 0, 'Số người buổi đầu tiên đi với On the first evening.'],
+            ['Question 4 – “the most popular NOW”. The speaker says “for the first two years, that was true. But since last winter …”. The answer comes …', ['before “But”', 'after “But”', 'in the question'], 1, 'Thông tin hiện tại nằm sau But.'],
+            ['Gap 8 – “arrive at about ___”. What kind of answer is it?', ['a time', 'a price', 'a name'], 0, 'at about + giờ.']],
+       form='<h3>Questions 1–5</h3><div class="tfq mc"><p>{1:no} Why did Lena start the Language Café?</p><p>A. She wanted to teach German.<br>B. She needed people to talk to.<br>C. Her company asked her to do it.</p>{1:abc}</div>'
+            '<div class="tfq mc"><p>{2:no} How many people came to the first evening?</p><p>A. six<br>B. twenty<br>C. sixty</p>{2:abc}</div>'
+            '<div class="tfq mc"><p>{3:no} What do visitors have to pay for?</p><p>A. a small fee<br>B. the room<br>C. a drink</p>{3:abc}</div>'
+            '<div class="tfq mc"><p>{4:no} Which table is the most popular now?</p><p>A. English<br>B. Korean<br>C. Polish</p>{4:abc}</div>'
+            '<div class="tfq mc"><p>{5:no} What does Lena find most difficult?</p><p>A. organising the evenings<br>B. dealing with rude visitors<br>C. finding helpers for some languages</p>{5:abc}</div>'
+            '<h3>Questions 6–10</h3><div class="notes"><ul><li>Each table has a small {6}.</li><li>People can change tables after {7} minutes.</li><li>Shy visitors should arrive at about {8}.</li><li>It is a good idea to bring a {9}.</li>'
+            '<li>The person who makes the most mistakes gets a piece of {10}.</li></ul></div>',
+       ans=[['B'], ['A'], ['C'], ['B'], ['C'], ['flag'], ['25', 'twenty-five'], ['6.30', '6:30', 'half past six'], ['photo', 'photograph', 'picture'], ['cake']],
+       ex=['I needed people to talk to.', 'On the first evening, <b>six</b>. Twenty là số cô ấy mong đợi, sixty là bây giờ.', 'The only rule is that everybody buys one <b>drink</b>.', 'since last winter, the <b>Korean</b> table has been the biggest.', 'The difficult thing is finding native speakers for the small languages.',
+           'Each table has a small <b>flag</b>.', 'You talk for <b>twenty-five</b> minutes, and then a bell rings.', 'Come early, at about <b>half past six</b>.', 'Bring a <b>photo</b> of your family or your hometown.', 'gets a free piece of <b>cake</b>.'],
+       audio=[['Reporter', 'Every Thursday evening, the Corner Café is full of people who want to talk. But they don’t just chat. They practise languages. I’m here with Lena, who started the Language Café. Lena, how did it begin?'],
+              ['Lena', 'Three years ago, I moved here from Germany for my job. My English was fine for the office, but I couldn’t make a joke or talk about the weather. I didn’t want another course, and I had enough books. I needed people to talk to. So I asked the owner of this café if I could use two tables.'],
+              ['Reporter', 'And how many people came?'], ['Lena', 'On the first evening, six. I had expected about twenty, so I was a little disappointed. But they came back, and they brought their friends. Now there are usually about sixty of us.'],
+              ['Reporter', 'Does it cost anything?'], ['Lena', 'There’s no fee. People sometimes want to give me money, and I always say no. The only rule is that everybody buys one drink, because the café gives us the room for free.'],
+              ['Reporter', 'Which language is the most popular?'], ['Lena', 'You’d think it’s English, and for the first two years, that was true. But since last winter, the Korean table has been the biggest. A lot of teenagers come because of the music and the films.'],
+              ['Reporter', 'What’s the hardest part for you?'], ['Lena', 'Not the organisation. That only takes an hour a week. And people are never rude. The difficult thing is finding native speakers for the small languages. We’ve been looking for somebody for the Polish table for months.'],
+              ['Reporter', 'So how does an evening work?'], ['Lena', 'Each table has a small flag. If you want to practise Spanish, you sit at the Spanish table. At every table, there’s one native speaker who helps. You talk for twenty-five minutes, and then a bell rings, and you can change tables.'],
+              ['Reporter', 'Do you have any advice for a newcomer who is shy?'], ['Lena', 'Yes. Come early, at about half past six, when it’s still quiet. Bring a photo of your family or your hometown. It’s much easier to talk when you have something to show. And don’t worry about mistakes. Here, the person who makes the most mistakes gets a free piece of cake at the end of the evening.'],
+              ['Reporter', 'That sounds like my kind of school. Thank you, Lena.']],
+       post='Which table would you sit at? What would you bring to show?'),
+ red=dict(t='read', timer=20, title='Extra reading – The illness called home', sub='Matching information, Sentence completion, True / False / Not Given · 13 questions · 20 minutes',
+       say='Three task types of Unit 11 in one passage. Read the questions first, and underline the key words!',
+       pre=[['“Which paragraph contains the following information?” The questions follow …', ['the order of the passage', 'no order', 'the order of the alphabet'], 1, 'Dạng Matching information không theo thứ tự bài đọc.'],
+            ['Sentence completion: “Choose ONE WORD ONLY from the passage.” You must …', ['copy the word exactly', 'change the form of the word', 'use your own word'], 0, 'Chép nguyên từ trong bài, không đổi dạng.'],
+            ['The passage says: “Nobody found a medicine that worked.” The statement says that a doctor invented a medicine. The answer is …', ['TRUE', 'FALSE', 'NOT GIVEN'], 1, 'Thông tin trái ngược: FALSE.']],
+       ptitle='The illness called home',
+       text='<p><b>A</b> &nbsp;In 1688, a young medical student in Switzerland, Johannes Hofer, described a strange illness. <span class="ev" data-q="5">His patients were Swiss soldiers</span> who were working for foreign kings, far from their mountains. They could not eat or sleep, they cried easily, and they thought about their villages all day. Some of them became so weak that their officers feared for their lives. Hofer gave the illness a new name, <span class="ev" data-q="3">which he built from two Greek words</span> for “return home” and “pain”: nostalgia.</p>\n'
+            '<p><b>B</b> &nbsp;For the next two hundred years, doctors took the illness very seriously. One of them believed that <span class="ev" data-q="6">the cause was the heavy air of the low countries</span>, which pressed on bodies that were used to the thin air of the mountains. It was also said that an old song of the Swiss farmers made the soldiers so homesick that they ran away, so <span class="ev" data-q="7">anybody who sang it could be punished</span>. <span class="ev" data-q="10">Nobody found a medicine that worked.</span> <span class="ev" data-q="1">The only cure, the doctors agreed, was to send the patient home</span>, and many recovered on the journey, as soon as they saw the mountains.</p>\n'
+            '<p><b>C</b> &nbsp;In the nineteenth century, the illness crossed the ocean. During the American Civil War, army doctors recorded thousands of cases among young soldiers who had never left their farms before. After that, however, the word slowly changed its meaning. Doctors stopped using it, and today, “nostalgia” is simply <span class="ev" data-q="8">the warm, slightly sad feeling that we have when we remember the past</span>. The old illness got a simpler name: homesickness.</p>\n'
+            '<p><b>D</b> &nbsp;Modern researchers no longer think that homesickness is an illness, but they agree with Hofer on one point: it is real, and it can hurt. In several studies, more than half of the students who had left home for university said that they had felt homesick in the first weeks. <span class="ev" data-q="12">The feeling has little to do with the place itself.</span> <span class="ev" data-q="4">What people miss is the routine</span>, the feeling that they belong, and being known: at home, nobody had to ask their name. That is why even a person who has moved to a better house in a more beautiful city can feel lost.</p>\n'
+            '<p><b>E</b> &nbsp;What helps? Surprisingly, calling home every day does not. People who spend every evening on the phone to their old friends <span class="ev" data-q="9">do not make new friends</span>. Researchers suggest that <span class="ev" data-q="2">newcomers should bring a few familiar objects</span>, build new routines quickly, for example a walk at the same time every morning, and <span class="ev" data-q="13">join a group in the first month</span>, even if they do not feel like it. Above all, they should talk about their feelings. Homesickness is not a sign of weakness. It shows that there is a place where somebody was happy, and with time, there can be a second one.</p>',
+       qtitle='Questions 1–4', rub='Which paragraph contains the following information? Write the correct letter, A–E.',
+       qs='<p>{1} a treatment that worked</p><p>{2} advice for people who have just moved</p><p>{3} the origin of a word</p><p>{4} a description of what people really miss</p>'
+          '<h3>Questions 5–9</h3><p>Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.</p>'
+          '<div class="notes"><ul><li>The first patients of Hofer were Swiss {5}.</li><li>One doctor thought that the heavy {6} of the low countries caused the illness.</li><li>People could be punished because of a {7}.</li>'
+          '<li>Today, the word “nostalgia” describes a feeling about the {8}.</li><li>People who call home every evening do not make new {9}.</li></ul></div>'
+          '<h3>Questions 10–13</h3><p>Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{10:no} Doctors found a medicine against the illness.</p>{10:tf}</div><div class="tfq"><p>{11:no} In the American Civil War, more soldiers died of nostalgia than in battles.</p>{11:tf}</div>'
+          '<div class="tfq"><p>{12:no} Homesickness is mainly about missing a place.</p>{12:tf}</div><div class="tfq"><p>{13:no} Researchers advise newcomers to join a group soon after they arrive.</p>{13:tf}</div>',
+       ans=[['B'], ['E'], ['A'], ['D'], ['soldiers'], ['air'], ['song'], ['past'], ['friends'], ['FALSE'], ['NOT GIVEN'], ['FALSE'], ['TRUE']],
+       ex=['The only cure … was to send the patient home: đoạn <b>B</b>.', 'newcomers should bring a few familiar objects: đoạn <b>E</b>.', 'built from two Greek words: đoạn <b>A</b>.', 'What people miss is the routine: đoạn <b>D</b>.',
+           'His patients were Swiss <b>soldiers</b>.', 'the heavy <b>air</b> of the low countries.', 'an old <b>song</b> … anybody who sang it could be punished.', 'when we remember the <b>past</b>.', 'do not make new <b>friends</b>.',
+           'Nobody found a medicine that worked: trái với đề.', 'Bài chỉ nói có hàng nghìn ca bệnh, không so sánh với số người chết trong trận đánh.', 'The feeling has little to do with the place itself: trái với đề.', 'join a group in the first month.'],
+       post='Have you ever felt homesick? What helped you?'),
 )
