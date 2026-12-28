@@ -31,7 +31,7 @@ function blocks(box){
    let last=null;ls.forEach(l=>{if(!l.some(n=>n.textContent.trim()||n.nodeType===1)){if(last)last.style.marginBottom='1.8mm';return}
     const d=h('div');d.append(...l);last=d;d.dataset.dong=1;out.push(up(el.tagName==='P'?d:wrap(el,d)))});return}
   const kids=[...el.childNodes].filter(n=>n.nodeType===1||n.textContent.trim());
-  const split=/^(OL|DIV)$/.test(el.tagName)&&!el.matches('.ppages,.pbank,.pdopts,.pnbox,.popt')&&kids.length>(el.matches('.ptr,.pstory,.ptext')?0:1)&&kids.every(n=>n.nodeType===1&&/^(P|DIV|LI|H3|OL|TABLE)$/.test(n.tagName));
+  const split=/^(OL|DIV)$/.test(el.tagName)&&!el.matches('.ppages,.pbank,.pdopts,.pnbox,.popt')&&kids.length>(el.matches('.ptr,.pstory,.ptext')?0:1)&&kids.every(n=>n.nodeType===1&&(/^(P|DIV|LI|H3|OL|TABLE)$/.test(n.tagName)||n.matches('h4.sec7')));
   if(split)kids.forEach(k=>go(k,x=>up(wrap(el,x))));else if(el.textContent.trim()||el.querySelector('img,.pl')||el.matches('.pl'))out.push(up(el))};
  [...box.children].forEach(e=>go(e,x=>x));
  /* tựa bài, dòng ngắn đi liền với đoạn sau; lời chào cuối thư đi liền với đoạn trước */
