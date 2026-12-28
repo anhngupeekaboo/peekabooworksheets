@@ -1,6 +1,6 @@
 """Bảng lesson plan đủ các buổi (GRF, Flyers C, KET, PET): nội dung dạy lấy từ plans.json, bài online và Mock Test lấy từ lpweb_extra / mock."""
 import html, json, os, re, glob
-import mock
+import mock, slides
 E = html.escape
 SRC = os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src')  # bản gốc lesson plan không để trong kho công khai (tools/lp_lock.py)
 PLANS = json.load(open(os.path.join(SRC, 'plans.json'), encoding='utf-8'))
@@ -36,6 +36,18 @@ def tidy(ex):
 def lines(L): return '<br>'.join(E(x) for x in L)
 
 
+def sp_lines(slug, L):
+    """dòng Speaking. GRF KET: 'Canva A1 · Test 1 · Part 1 …' kèm nút mở đúng trang của bộ slide đề đó trên web; 'Test 1–3' kèm nút của từng đề"""
+    out = []
+    for s in L:
+        m = re.match(r'Canva ([A-C]\d) · Test (\d)(?:–(\d))?(?: · Part (\d))?', s); a = ''
+        for t in range(int(m[2]), int(m[3] or m[2]) + 1) if m else ():
+            k = f'{slug[:-1]}{m[1].lower()}-t{t}'
+            if k in slides.DECKS and slides.count(k): a += f' <a class="vd sld" href="../noidung/slides/?d={k}{"#" + str(int(m[4]) + 1) if m[4] else ""}" target=_blank rel=noopener>🎞 Slide{f" Test {t}" if m[3] else ""}</a>'
+        out.append(E(s) + a)
+    return '<br>'.join(out)
+
+
 def rows(slug, name, D, single, AFTER=()):
     """D: các Day có bài online (lpweb_extra); single: khoá chỉ một lượt 30 buổi (A1 Day 1–14, A2 Day 15–30)"""
     out, part, skip = '', None, 0
@@ -60,7 +72,8 @@ def rows(slug, name, D, single, AFTER=()):
         bp = BOOKP.get(slug, {}).get('days', {}).get(str(n))  # trang sách của buổi
         if bp: body += f'<span class=bkp>📖 {E(bp)}</span>'
         if not x.get('gr') and 'gr' in up and n <= up['gr'][0]: x = {**x, 'gr': [f"Same as Day {up['gr'][2]}"]}
-        gv = '<br>'.join(f'<b>{t}</b><br>{lines(x[k])}' if x.get('voc') or x.get('sp') else lines(x[k]) for k, t in (('voc', 'Vocabulary'), ('gr', 'Grammar'), ('sp', 'Speaking')) if x.get(k))
+        ln = lambda k: sp_lines(slug, x[k]) if k == 'sp' else lines(x[k])
+        gv = '<br>'.join(f'<b>{t}</b><br>{ln(k)}' if x.get('voc') or x.get('sp') else ln(k) for k, t in (('voc', 'Vocabulary'), ('gr', 'Grammar'), ('sp', 'Speaking')) if x.get(k))
         own = ''.join(f'<b class=st>{t}</b><ul class=ls>' + ''.join(f'<li>{E(l)}</li>' for l in x[k]) + '</ul>' for k, t in OWN if x.get(k))
         cell = ''
         if skip:
