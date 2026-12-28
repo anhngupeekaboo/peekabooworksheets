@@ -1,4 +1,4 @@
-"""Dựng trang Day 1–12 của FCE A (FCE A1): mỗi Day một trang danh sách bài + bài 1 Flashcards.
+"""Dựng trang Day của FCE A1 (các buổi có bộ từ mới): mỗi Day một trang danh sách bài + bài 1 Flashcards.
 Nội dung thẻ ở tools/fce/data_a1.py; khung thẻ ở theme/flash-fce.js. Chạy: python3 tools/fce/build_a1.py
 Sau đó dựng lại lesson plan FCE A (kids/_src/lpweb_extra.py) để cột Worksheets có link từng Day."""
 import os, sys, json, html
@@ -30,9 +30,9 @@ def hub(n, title, src, C):
 </div></header>
 <main class="ws-in ws-main">
 <div class="ws-acts"><a class="ws-btn" href="bai-1/">▶ Bắt đầu</a></div>
-<p class="ws-note">Học flashcards trước buổi học và ôn lại theo lịch ôn cuốn chiếu. Mặt trước là từ, nghĩa tiếng Việt chỉ hiện khi bấm. Mặt sau là word formation và phrasal verbs, đều có nghĩa tiếng Việt.</p>
+<p class="ws-note">Vocabulary · word formation · phrasal verbs</p>
 <h2 class="ws-h">Vocabulary</h2>
-<a class="ws-row" href="bai-1/"><b>1</b><img src="../theme/boo/flash.png" alt=""><span>Flashcards<small>{nw} từ · {npv} phrasal verbs · word formation</small></span><i>›</i></a>
+<a class="ws-row" href="bai-1/"><b>1</b><img src="../theme/boo/flash.png" alt=""><span>Flashcards<small>{nw} words · {npv} phrasal verbs · word formation</small></span><i>›</i></a>
 <p class="ws-foot">PEEKABOO ENGLISH CENTER · B2 First for Schools</p>
 </main>
 <script src="../lookup/lookup.js" defer></script>
@@ -57,7 +57,7 @@ def flash(n, title, src, C):
 </head>
 <body class="ws ws-ex">
 <div class="fx-zb"><a href="../">🏠 FCE A · Day {n}</a><button id="prt" type="button">🖨 In bảng từ</button></div>
-<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">FCE A · DAY {n} · BÀI 1</span><h1>Flashcards</h1><p>{E(title)} · {nw} từ · {npv} phrasal verbs</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">FCE A · DAY {n} · BÀI 1</span><h1>Flashcards</h1><p>{E(title)} · {nw} words · {npv} phrasal verbs</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="fx-wrap">
 <section class="fx-box scr">
 <h2><span class="fx-tag">Phần 1</span> Flashcards 2 mặt</h2>
