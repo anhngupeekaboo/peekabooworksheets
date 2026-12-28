@@ -631,3 +631,418 @@ NEW['c3'] = dict(
            'They react to the sound of our voice more than to the words.', 'so they were not just remembering pictures.', 'the wild cousins of dogs = wild relatives.', 'for at least 15,000 years.', 'your dog will hide.'],
        post='Do you think animals understand our feelings? Give an example.'),
 )
+
+# ============================================================ p7 · Day 20 · luyện đề Unit 7
+ELM = {'kind': 'line', 'unit': '', 'title': 'Items borrowed from Elmsford Library (thousands)', 'x': [2010, 2013, 2016, 2019, 2022, 2025],
+       'series': [['Paper books', [90, 80, 60, 45, 40, 48]], ['E-books', [5, 20, 40, 50, 50, 52]], ['Audiobooks', [2, 3, 6, 15, 30, 45]]]}
+DAL = {'kind': 'line', 'unit': '', 'title': 'How adults in Dalby read the news (thousands of people)', 'x': [2005, 2010, 2015, 2020, 2025],
+       'series': [['Printed newspapers', [80, 60, 40, 30, 20]], ['News websites', [20, 40, 60, 55, 50]], ['News apps', [2, 5, 30, 60, 80]]]}
+
+NEW['p7'] = dict(
+ title='Unit 7 Test practice', en='Unit 7 Test practice', boo='quiz', unit=(7, 'Literacy skills'), mins=[6, 20, 24, 20, 20],
+ pages='Test practice with the words, question types and formulas of Unit 7 · no new words · bring your report about Elmsford Library',
+ path=['The words of Unit 7 · notes · matching information · tables · Formulas 1–11',
+       'One Listening part · one Reading passage in 20 minutes · a better body paragraph · Speaking Parts 1, 2 and 3 in pairs',
+       'Unit 7 Challenge: a new line graph and a full report in 20 minutes'],
+ book='Finish the pages of WB Unit 7 that you have not done yet', app='Speaking app: Part 2, a story that you liked when you were a child',
+ cls=[
+  dict(t='warm', title='Warm-up – Words for today’s test', sub='10 words of Unit 7 that you will meet in today’s test', say='No new words today! Say each word before you turn the card over.',
+       words=['author', 'publish', 'plot', 'character', 'deadline', 'certificate', 'illustration', 'translate', 'aloud', 'technique']),
+  dict(t='listen', once=True, group='Listening', title='Listening – The Young Writers’ Prize', sub='Test practice · Note completion, Multiple choice · 10 questions · listen once',
+       say='This is like Part 2 of the test: one person speaks. Read the questions for 30 seconds, then listen once.',
+       rub='Questions 1–6: complete the notes. Write ONE WORD OR A NUMBER for each answer. Questions 7–10: choose the correct letter, A, B or C.',
+       pre=[['Gap 2 – “maximum length: ___ words”. You will hear last year’s limit and this year’s limit. Which one do you write?', ['last year’s limit', 'this year’s limit', 'both numbers'], 1, 'Đáp án là giới hạn của năm nay.'],
+            ['Gap 4 – “deadline: ___ April”. What kind of answer is it?', ['a date', 'a price', 'a name'], 0, 'Trước April là một ngày.'],
+            ['Question 7 asks what the judges look for MOST. You will hear all three options. Choose …', ['the first option that you hear', 'the option that the speaker agrees with', 'the longest option'], 1, 'Cả ba lựa chọn đều được nhắc tới. Chọn ý mà người nói đồng ý.']],
+       form='<h3>Questions 1–6</h3><div class="notes"><h3>The Young Writers’ Prize</h3><ul><li>for writers aged 14 to {1}</li><li>maximum length: {2} words</li><li>this year’s theme: “a {3}”</li><li>deadline: {4} April</li>'
+            '<li>first prize: £ {5} and a certificate</li><li>the {6} best stories will be published in a book</li></ul></div>'
+            '<h3>Questions 7–10</h3><div class="tfq mc"><p>{7:no} What do the judges look for most?</p><p>A. a plot with a big surprise<br>B. a character who feels real<br>C. long and difficult words</p>{7:abc}</div>'
+            '<div class="tfq mc"><p>{8:no} Before they send their story, writers should</p><p>A. read it aloud.<br>B. ask a teacher to correct it.<br>C. show it to an author.</p>{8:abc}</div>'
+            '<div class="tfq mc"><p>{9:no} What did last year’s winner write about?</p><p>A. a storm at sea<br>B. a journey on a ship<br>C. her grandmother’s kitchen</p>{9:abc}</div>'
+            '<div class="tfq mc"><p>{10:no} Where will the winners receive their prizes?</p><p>A. at the library<br>B. at a school<br>C. at a bookshop</p>{10:abc}</div>',
+       ans=[['18', 'eighteen'], ['1,500', '1500'], ['door'], ['30th', '30', 'thirtieth'], ['200'], ['ten', '10'], ['B'], ['A'], ['C'], ['C']],
+       ex=['anybody between the ages of 14 and <b>18</b>.', 'no more than <b>1,500</b> words. 2,000 là giới hạn của năm ngoái.', 'this year the theme is “a <b>door</b>”. The sea là chủ đề năm ngoái.', 'The deadline is the <b>30th</b> of April.',
+           'The winner receives <b>200</b> pounds and a certificate.', 'We publish the <b>ten</b> best stories in a book.', 'They want a <b>character</b> who feels like a real person. Plot và từ khó là ý người nói không đồng ý.',
+           'read it <b>aloud</b>. Thầy cô chỉ góp ý, không sửa hộ.', 'She wrote about the smell of the sea in her grandmother’s <b>kitchen</b>, không phải bão hay tàu.', 'Not at the library this time … but at Lantern Books: một <b>bookshop</b>.'],
+       audio=[['Woman', 'Good morning, everybody. My name’s Paula, and I’m here from the city library to tell you about this year’s Young Writers’ Prize.'],
+              ['Woman', 'The prize is for anybody between the ages of 14 and 18. You write a short story of no more than 1,500 words. Last year, the limit was 2,000, but our judges asked for shorter stories, so please count your words carefully.'],
+              ['Woman', 'Every year, we choose a different theme. Last year, it was “the sea”, and this year the theme is “a door”. Your story can be fiction, or it can be something that really happened to you.'],
+              ['Woman', 'The deadline is the 30th of April. You can send your story by e-mail, or you can bring it to the library. Please don’t post it. Last year, three stories arrived too late.'],
+              ['Woman', 'Now, the prizes. The winner receives 200 pounds and a certificate. But that’s not all. We publish the ten best stories in a book, and a local artist draws an illustration for each one.'],
+              ['Woman', 'What makes a good story? People often think that the plot is the most important thing, with a big surprise at the end. Our judges disagree. They want a character who feels like a real person. And please don’t use long, difficult words to sound clever.'],
+              ['Woman', 'Here’s my best advice. Before you send your story, read it aloud. You’ll hear every sentence that’s too long. Your teacher can give you advice, of course, but the words must be your own.'],
+              ['Woman', 'Last year’s winner was a girl of fifteen. She didn’t write about a storm or a journey on a ship. She wrote about the smell of the sea in her grandmother’s kitchen. It was a very small story, and it was perfect.'],
+              ['Woman', 'The prizes will be given on the 12th of June. Not at the library this time, because we’re painting the hall, but at Lantern Books in Market Street. A well-known author will be there to sign her new novel for you.']],
+       post='What would you write about if the theme was “a door”? Tell your partner your idea in three sentences.'),
+  dict(t='read', timer=20, group='Reading', title='Reading – Six dots that opened the world', sub='Test practice · Matching information, Table completion, True / False / Not Given · 13 questions · 20 minutes',
+       say='One passage, 13 questions, 20 minutes, like in the test. Matching information takes the most time, so you can do the table first.',
+       pre=[['Matching information: are the questions in the same order as the passage?', ['Yes, always.', 'No.', 'Only the first one.'], 1, 'Dạng này không theo thứ tự bài đọc.'],
+            ['The table has ages and years on the left. They help you to …', ['find the right place in the passage quickly', 'guess the answer', 'skip the passage'], 0, 'Dùng tuổi và năm để scan tới đúng chỗ.'],
+            ['“ONE WORD OR A NUMBER”: which answer is wrong?', ['twelve', 'a sharp tool', '12'], 1, 'a sharp tool là ba từ.']],
+       ptitle='Six dots that opened the world',
+       text='<p><b>A</b> &nbsp;Louis Braille was born in 1809 in a small village near Paris. His father made leather goods for horses, and little Louis loved to play in the workshop. One day, when he was three years old, <span class="ev" data-q="6">he hurt his eye with a sharp tool</span>. <span class="ev" data-q="2">The eye became infected, and the infection spread to the other eye.</span> By the age of five, he was completely blind.</p>\n'
+            '<p><b>B</b> &nbsp;Louis was a bright child. He went to the village school, where he learned by listening and remembering. At ten, <span class="ev" data-q="7">he won a place at a school for blind children in Paris</span>, one of the first in the world. The pupils there learned to read with their fingers, but the technique was slow. <span class="ev" data-q="4">The books had large letters that stood up from the paper.</span> <span class="ev" data-q="11">They were so heavy that a child could not carry one</span>, and the school owned only a few of them. Reading one sentence took minutes, and there was no way to write.</p>\n'
+            '<p><b>C</b> &nbsp;In 1821, a soldier called Charles Barbier visited the school. He had invented a code of dots for the army, so that soldiers could read messages at night without a light. <span class="ev" data-q="8">Each sign had up to twelve dots.</span> The pupils were excited, but the code was difficult. <span class="ev" data-q="1">The signs were too big for one finger, and they stood for sounds, not letters</span>, so correct spelling was impossible.</p>\n'
+            '<p><b>D</b> &nbsp;Louis decided to make the code better. For three years, he worked on it in the evenings and during the holidays, often until late at night. He was only fifteen when he finished. <span class="ev" data-q="5">His system used just six dots</span>, small enough to fit under one fingertip. With these six dots, he could write every letter of the alphabet, as well as numbers and even music. <span class="ev" data-q="9">In 1829, he published a small book that explained the system.</span></p>\n'
+            '<p><b>E</b> &nbsp;Louis Braille became a teacher at his old school, and his pupils loved the new system. <span class="ev" data-q="12">The teachers who could see, however, did not.</span> They did not want to learn a new alphabet, and one director even burned the books that the pupils had made. Louis Braille died in 1852, at the age of 43. <span class="ev" data-q="13">Only two years later, the school finally accepted his system.</span> Today, braille exists in almost every language. <span class="ev" data-q="3">It is on lift buttons, on medicine boxes and, in some countries, on banknotes</span>, and special screens translate the text on a computer into dots.</p>',
+       qtitle='Questions 1–5', rub='The passage has five paragraphs, A–E. Which paragraph contains each piece of information? You can use a letter more than once.',
+       qs='<p>{1} the reasons why an army code was not good enough for reading</p><p>{2} how Louis lost his sight</p><p>{3} examples of places where braille is used today</p><p>{4} a description of the first books for blind pupils</p><p>{5} the number of dots in Louis’s own system</p>'
+          '<h3>Questions 6–9</h3><p>Complete the table. Choose ONE WORD OR A NUMBER from the passage for each answer.</p>'
+          '<table class="form"><tbody><tr><th>Age 3</th><td>hurts his eye with a sharp {6}</td></tr><tr><th>Age 10</th><td>wins a place at a school in {7}</td></tr>'
+          '<tr><th>1821</th><td>learns about an army code with up to {8} dots</td></tr><tr><th>1829</th><td>publishes a small {9} about his new system</td></tr></tbody></table>'
+          '<h3>Questions 10–13</h3><p>Do the statements agree with the passage? Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{10:no} Louis Braille’s father was blind, too.</p>{10:tf}</div><div class="tfq"><p>{11:no} The books at the school in Paris were too heavy for a child to carry.</p>{11:tf}</div>'
+          '<div class="tfq"><p>{12:no} All the teachers at the school welcomed the new system.</p>{12:tf}</div><div class="tfq"><p>{13:no} The school accepted Louis Braille’s system while he was still alive.</p>{13:tf}</div>',
+       ans=[['C'], ['A'], ['E'], ['B'], ['D'], ['tool'], ['Paris'], ['twelve', '12'], ['book'], ['NOT GIVEN'], ['TRUE'], ['FALSE'], ['FALSE']],
+       ex=['Đoạn <b>C</b>: too big for one finger, and they stood for sounds, not letters.', 'Đoạn <b>A</b>: the infection spread to the other eye.', 'Đoạn <b>E</b>: lift buttons, medicine boxes, banknotes.', 'Đoạn <b>B</b>: large letters that stood up from the paper.', 'Đoạn <b>D</b>: just six dots.',
+           'he hurt his eye with a sharp <b>tool</b>.', 'a school for blind children in <b>Paris</b>.', 'Each sign had up to <b>twelve</b> dots.', 'he published a small <b>book</b>.',
+           'Bài chỉ nói bố ông làm đồ da, không nói ông có bị mù hay không.', 'so heavy that a child could not carry one.', 'The teachers who could see, however, did not: trái với đề.', 'Only two years later (sau khi ông mất): trái với đề.'],
+       post='Where have you seen braille in your town? Why is it important?'),
+  dict(t='page', group='Writing Task 1', boo='report', title='Writing Task 1 – A better body paragraph', sub='Correct ten mistakes · rewrite one paragraph of your report about Elmsford Library',
+       say='Your teacher has marked your report about Elmsford Library. Today, you make one paragraph better!',
+       blocks=[{'b': 'set', 'tag': 'Step 1', 'title': 'Find and correct · 10 questions', 'chart': ELM, 'r': '🔎 Each sentence has ONE mistake. Correct it. Check the numbers against the graph!',
+                'qs': [('“In 2010, paper books were <u>very</u> far the most popular items.” Correct: [[by]] far', 'by far + so sánh nhất.'),
+                       ('“By 2019, this figure <u>has</u> halved to 45,000.” Correct: [[had]] halved', 'By + năm trong quá khứ, had + V3.'),
+                       ('“The number of e-books <u>raised</u> from 5,000 to 50,000.” Correct: [[rose|grew|climbed|increased]]', 'rise – rose: tự tăng. raise cần có tân ngữ.'),
+                       ('“There was a <u>steadily</u> decline in the number of paper books.” Correct: a [[steady]] decline', 'Công thức 4: tính từ + danh từ.'),
+                       ('“E-books <u>overtaked</u> paper books in 2019.” Correct: [[overtook]]', 'overtake – overtook.'),
+                       ('“<u>In</u> 2019 onwards, the picture was different.” Correct: [[From|from]] 2019 onwards', 'From … onwards: từ … trở đi.'),
+                       ('“The number of e-books levelled <u>of</u> at about 50,000.” Correct: levelled [[off]]', 'Công thức 3: level off.'),
+                       ('“Paper books fell to their lowest point in 2022, before <u>recover</u> to 48,000.” Correct: before [[recovering]]', 'Công thức 5: before + V-ing.'),
+                       ('“The number of audiobooks <u>doubled</u> between 2019 and 2025, from 15,000 to 45,000.” Correct: [[tripled]]', '45 chia 15 bằng 3: tripled.'),
+                       ('~While paper books declined, audiobooks grew dramatically.', 'Công thức 6: While A fell, B rose.')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Rewrite one body paragraph', 'min': 55, 'chart': ELM,
+                'task': '<p><b>Open your report about Elmsford Library with your teacher’s comments.</b> Choose the body paragraph with more mistakes and write it again.</p>'
+                        '<p><b>No report today?</b> Rewrite this student’s paragraph. It has six mistakes.</p>'
+                        '<p><i>In 2019 onwards, the picture was different. The number of e-books levelled of at about 50,000. Paper books fell to their lowest point, 40,000, in 2022, before recover to 48,000. The most dramatic grow was in audiobooks. The figure doubled between 2019 and 2025, from 15,000 to 45,000, and nearly catched up with the other two.</i></p>',
+                'steps': [('My teacher’s comments', 'Copy the two most important comments, or write the six mistakes that you found.', 10), ('My new paragraph', '**From 2019 onwards,** … **levelled off** … · … **before recovering to** … · **The most dramatic growth was in** … · … **tripled** …', 45)],
+                'check': ['I corrected every mistake that my teacher marked', 'Every number is the same as in the graph', 'All three lines are in my paragraph', 'At least three different trend verbs'],
+                'model': '<p><b>The student’s paragraph without mistakes:</b></p><p><b>From</b> 2019 onwards, the picture was different. The number of e-books levelled <b>off</b> at about 50,000. Paper books fell to their lowest point, 40,000, in 2022, before <b>recovering</b> to 48,000. '
+                         'The most dramatic <b>growth</b> was in audiobooks. The figure <b>tripled</b> between 2019 and 2025, from 15,000 to 45,000, and nearly <b>caught</b> up with the other two.</p>'}]),
+  dict(t='page', group='Speaking', boo='speak', title='Speaking – Parts 1, 2 and 3 as in the test', sub='In pairs: examiner and candidate · about 9 minutes each',
+       say='One of you is the examiner. The examiner reads the questions and watches the clock. Then change!',
+       blocks=[{'b': 'text', 'html': '<h3>Part 1 · 3 minutes</h3><p><b>Reading</b></p><ol class="cues"><li>Where do you usually read?</li><li>Do you ever read anything in English?</li></ol>'
+                                    '<p><b>Studying</b></p><ol class="cues"><li>Do you prefer to study alone or with friends?</li><li>What was your favourite subject at primary school?</li></ol>'},
+               {'b': 'text', 'html': '<h3>Part 2 · 3 minutes</h3><p>You have <b>one minute</b> to prepare and <b>one to two minutes</b> to speak.</p><p><b>Describe a story that you liked when you were a child.</b></p><p>You should say:</p>'
+                                    '<ul class="cues"><li>what the story was about</li><li>who told it to you, or where you read it</li><li>how often you heard or read it</li></ul><p>and explain why you liked this story.</p>'},
+               {'b': 'timer'},
+               {'b': 'text', 'html': '<h3>Part 3 · 3 minutes</h3><p>Give a <b>direct answer</b>, an <b>explanation</b> and an <b>example</b>.</p><ol class="cues"><li>Why do children like to hear the same story again and again?</li><li>Is it better for children to read stories or to watch cartoons?</li></ol>'
+                                    '<h3>The examiner checks</h3><ul class="cues"><li>Part 1: every answer has at least three sentences.</li><li>Part 2: all four points are there, and the talk is longer than one minute.</li><li>Part 3: every answer has a direct answer, an explanation and an example.</li><li>The candidate uses at least five words of Unit 7.</li></ul>'
+                                    '<h3>After the test</h3><p>Examiner, tell your partner <b>one thing that was good</b> and <b>one thing to do better</b>. Then change roles.</p>'}])],
+ hw=[
+  dict(t='page', group='Review', boo='tick', title='Reading skills – Which paragraph?', sub='Matching information: find the paragraph · 20 questions',
+       say='In this task, the questions do not follow the order of the text. Underline the key words in the question first. Then look for the same idea in other words!',
+       blocks=[{'b': 'text', 'html': '<h3>Text 1 · The Playground Post</h3><p><b>A</b> &nbsp;In 2019, the pupils of a small primary school in Wales complained that the local newspaper never wrote about children. Their teacher gave a simple answer: “Then write your own.” Three weeks later, the first edition of The Playground Post appeared. It had four pages and cost ten pence.</p>'
+                                    '<p><b>B</b> &nbsp;Every Monday, the young reporters meet to choose their stories. They interview people during the week and write their articles on Thursday. Two older pupils check the spelling, and one draws the illustrations. On Friday morning, the paper is printed in the school office.</p>'
+                                    '<p><b>C</b> &nbsp;The paper now sells 300 copies a week, and half of the readers are adults. The teachers have noticed a change, too. Children who used to hate writing now ask for more time, because they know that somebody will read their words.</p>'},
+               {'b': 'set', 'tag': 'Text 1', 'title': 'Which paragraph? · 10 questions', 'r': '🔎 Questions 1–6: write A, B or C.',
+                'qs': [('Which paragraph explains how the paper is made each week? Paragraph [[B]]', 'Đoạn B: Monday, Thursday, Friday.'),
+                       ('Which paragraph gives the reason why the paper started? Paragraph [[A]]', 'Đoạn A: the local newspaper never wrote about children.'),
+                       ('Which paragraph mentions the price of the paper? Paragraph [[A]]', 'Đoạn A: cost ten pence.'),
+                       ('Which paragraph describes an effect on the pupils? Paragraph [[C]]', 'Đoạn C: Children who used to hate writing now ask for more time.'),
+                       ('Which paragraph says who buys the paper? Paragraph [[C]]', 'Đoạn C: half of the readers are adults.'),
+                       ('Which paragraph mentions the people who correct mistakes? Paragraph [[B]]', 'Đoạn B: Two older pupils check the spelling.'),
+                       ('The question says “an effect on the pupils”. Which words in the text say this?', 'Children who used to hate writing now ask for more time.|It had four pages and cost ten pence.|The paper is printed in the school office.', 'Câu hỏi nói ý chung. Bài đọc cho ví dụ cụ thể.'),
+                       ('In this task, the questions …', 'do not follow the order of the text.|follow the order of the text.|are always about numbers.', 'Câu hỏi không theo thứ tự bài đọc.'),
+                       ('Can one paragraph be the answer to two questions?', 'Yes.|No, never.|Only the first paragraph.', 'Một đoạn có thể là đáp án của nhiều câu.'),
+                       ('The first [[edition]] of the paper had four pages.', 'edition: số báo, ấn bản.')]},
+               {'b': 'text', 'html': '<h3>Text 2 · Letters across the street</h3><p><b>A</b> &nbsp;A secondary school in Canada stands opposite a home for older people. For years, the two groups never spoke. Then an English teacher had an idea: each of her pupils would write a letter by hand to one person in the home, and wait for an answer.</p>'
+                                    '<p><b>B</b> &nbsp;The beginning was not easy. Many pupils had never written a letter on paper, and some did not know where to put the address. The older people had a different problem: they could not read the teenagers’ handwriting. The teacher had to give two lessons on writing clearly.</p>'
+                                    '<p><b>C</b> &nbsp;After six months, the pupils crossed the street to meet their new friends. Some pairs are still writing to each other three years later. The teacher says that her pupils’ spelling has improved, because nobody wants to make mistakes in a letter to a friend of eighty-five.</p>'},
+               {'b': 'set', 'tag': 'Text 2', 'title': 'Which paragraph? · 10 questions', 'r': '🔎 Questions 1–6: write A, B or C.',
+                'qs': [('Which paragraph describes a difficulty for the older people? Paragraph [[B]]', 'Đoạn B: they could not read the teenagers’ handwriting.'),
+                       ('Which paragraph says where the two buildings are? Paragraph [[A]]', 'Đoạn A: stands opposite a home for older people.'),
+                       ('Which paragraph mentions a meeting? Paragraph [[C]]', 'Đoạn C: crossed the street to meet their new friends.'),
+                       ('Which paragraph explains what the pupils had to do? Paragraph [[A]]', 'Đoạn A: write a letter by hand and wait for an answer.'),
+                       ('Which paragraph gives a result for the pupils’ writing? Paragraph [[C]]', 'Đoạn C: her pupils’ spelling has improved.'),
+                       ('Which paragraph mentions extra lessons? Paragraph [[B]]', 'Đoạn B: two lessons on writing clearly.'),
+                       ('The question says “a difficulty for the older people”. The text says …', 'they could not read the teenagers’ handwriting.|the pupils crossed the street.|each pupil would write a letter.', 'a difficulty = a problem.'),
+                       ('The question says “a result for the pupils’ writing”. The text says …', 'her pupils’ spelling has improved.|some pairs are still writing.|the beginning was not easy.', 'a result: kết quả.'),
+                       ('Before you read the paragraphs, you should …', 'underline the key words in each question.|read only the last paragraph.|write A for every question.', 'Gạch chân từ khóa trong câu hỏi trước.'),
+                       ('~The answer is a letter, not a word.', 'Đáp án là chữ cái của đoạn văn.')]}]),
+  dict(t='page', group='Writing', boo='write', title='Writing – The news in Dalby (introduction, overview and Body 1)', sub='Formulas 1–11 on a new graph · 12 questions · write three paragraphs',
+       say='A new graph with three lines, and the same formulas. Find the turning point first!',
+       blocks=[{'b': 'set', 'tag': 'Step 1', 'title': 'The formulas on a new graph · 12 questions', 'chart': DAL, 'r': '📊 Look at the graph and answer.',
+                'qs': [('The line graph shows [[how]] the way adults in Dalby read the news changed over a period of 20 years.', 'Công thức 7: The line graph shows how … changed.'),
+                       ('Which sentence is a good overview?', 'Overall, printed newspapers became much less popular, while news apps grew dramatically.|Overall, 80,000 people read printed newspapers in 2005.|Overall, the graph has three lines.', 'Công thức 8: overview nêu bức tranh lớn, không có số.'),
+                       ('In 2005, printed newspapers were [[by]] far the most popular, with 80,000 readers.', 'by far + so sánh nhất.'),
+                       ('By 2015, this figure had [[halved]] to 40,000. (÷ 2)', 'Công thức 2: halved. 80 chia 2 bằng 40.'),
+                       ('The number of people who used news websites ___ between 2005 and 2010, from 20,000 to 40,000.', 'doubled|tripled|halved', '40 chia 20 bằng 2: doubled.'),
+                       ('News websites reached a [[peak]] of 60,000 in 2015.', 'Công thức 3: reach a peak of.'),
+                       ('When did news websites overtake printed newspapers?', 'between 2010 and 2015|in 2005|in 2025', 'Năm 2010: 40 và 60. Năm 2015: 60 và 40.'),
+                       ('There was a dramatic [[growth|rise|increase]] in the number of people who used news apps after 2010.', 'Công thức 4: there was a dramatic growth in.'),
+                       ('The number of app users was very low until 2010, ___ it began to climb.', 'when|before|while', 'Công thức 5: … until 2010, when it began to …'),
+                       ('[[While|Whereas]] printed newspapers declined, news websites grew.', 'Công thức 6: While A fell, B rose.'),
+                       ('Which year is the best turning point for the two body paragraphs?', '2015|2005|2025', 'Công thức 9: năm 2015, websites đạt đỉnh và apps bắt đầu tăng mạnh.'),
+                       ('~By 2025, news apps were the most popular choice.', 'By + năm: tính tới năm đó.')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Write the introduction, the overview and Body 1', 'min': 80, 'chart': DAL,
+                'task': '<p>The graph below shows how many adults in the town of Dalby read the news in printed newspapers, on news websites and in news apps from 2005 to 2025.</p><p>Write the introduction, the overview and Body 1 (2005 to 2015).</p>',
+                'steps': [['Introduction', '**The line graph shows how** … **changed over a period of** … **years.**', 22], ['Overview', '**Overall,** … **became less popular, while** … · **By the end of the period,** … (no numbers)', 25],
+                          ['Body 1: 2005 to 2015', '**In 2005,** … **were by far the most** …**, with** … · **By 2015,** … **had halved** … · **In contrast,** … **tripled** …', 33]],
+                'check': ['The introduction does not copy the task', 'No numbers in the overview', 'All three lines are in Body 1', 'Every number is the same as in the graph'],
+                'model': '<p>The line graph shows how the way adults in Dalby read the news changed over a period of 20 years, from 2005 to 2025.</p>'
+                         '<p>Overall, printed newspapers became much less popular, while news apps grew dramatically. By the end of the period, apps were the most popular choice, and newspapers were in last place.</p>'
+                         '<p>In 2005, printed newspapers were by far the most popular, with 80,000 readers. However, this figure declined steadily, and by 2015, it had halved to 40,000. In contrast, the number of people who used news websites tripled over the same period, from 20,000 to 60,000, and they overtook newspapers. '
+                         'News apps were still in last place in 2015, at 30,000, but they were growing fast.</p>'}]),
+  dict(t='dict', title='Reading with your fingers', segs=[[['Daniel', 'The first books for blind pupils were very [[heavy]].']], [['Daniel', 'An army code gave Louis a new [[idea]].']],
+                                                         [['Daniel', 'He worked on his [[technique]] for three years.']], [['Daniel', 'In 1829, he [[published]] a small book.']],
+                                                         [['Daniel', 'Special screens [[translate]] the text into dots.']], [['Daniel', 'Today, braille exists in almost every [[language]].']]]),
+  dict(t='warm', title='Word review', sub='12 more words of Unit 7', say='These twelve words were not in today’s test. Do you still remember them?',
+       words=['literacy', 'novel', 'chapter', 'fiction', 'biography', 'borrow', 'recommend', 'gripping', 'enrol', 'qualification', 'tutor', 'assignment'])],
+ lis=dict(t='listen', title='Extra listening – Three book clubs', sub='Table completion, Multiple choice · 10 questions', say='A student asks about the book clubs at the city library. The table follows the conversation row by row.',
+       rub='Questions 1–6: complete the table. Write ONE WORD OR A NUMBER for each answer. Questions 7–10: choose the correct letter, A, B or C.',
+       pre=[['Look at the table. The gaps are numbered …', ['row by row, from left to right', 'from the bottom to the top', 'in no order'], 0, 'Các chỗ trống đi theo từng hàng, từ trái sang phải.'],
+            ['Gap 2 – “£ ___ a month”. What kind of answer is it?', ['a number', 'a day', 'a country'], 0, 'Sau £ là một con số.'],
+            ['Question 7 asks why Tom cannot join one club. Listen for …', ['a problem', 'a price', 'a title'], 0, 'Tìm lý do: một vấn đề.']],
+       form='<h3>Questions 1–6</h3><table class="qt2"><thead><tr><th>Club</th><th>Day</th><th>This month’s book</th><th>Cost</th></tr></thead><tbody>\n'
+            '<tr><th>Page Turners</th><td>Tuesday</td><td>a novel set in {1}</td><td>£ {2} a month</td></tr>\n<tr><th>True Stories</th><td>{3}</td><td>the biography of a {4}</td><td>free</td></tr>\n'
+            '<tr><th>Teen Readers</th><td>Saturday</td><td>a classic with new {5}</td><td>free for people under {6}</td></tr></tbody></table>'
+            '<h3>Questions 7–10</h3><div class="tfq mc"><p>{7:no} Why can Tom not join the Page Turners?</p><p>A. He works on Tuesday evenings.<br>B. It is too expensive.<br>C. The club is full.</p>{7:abc}</div>'
+            '<div class="tfq mc"><p>{8:no} What do the members of True Stories do at the meeting?</p><p>A. They write a review.<br>B. They watch a film of the book.<br>C. They read some pages aloud.</p>{8:abc}</div>'
+            '<div class="tfq mc"><p>{9:no} How will Tom get this month’s book?</p><p>A. He will buy it in a bookshop.<br>B. He will borrow it from the library.<br>C. He will read it on his phone.</p>{9:abc}</div>'
+            '<div class="tfq mc"><p>{10:no} What must Tom bring to his first meeting?</p><p>A. his library card<br>B. a photo<br>C. his student card</p>{10:abc}</div>',
+       ans=[['India'], ['3', 'three'], ['Thursday'], ['pilot'], ['illustrations'], ['18', 'eighteen'], ['A'], ['C'], ['B'], ['A']],
+       ex=['a novel set in <b>India</b>.', 'It costs <b>three</b> pounds a month, for the coffee.', 'True Stories meets on <b>Thursday</b> afternoons.', 'the biography of a <b>pilot</b>.', 'a new edition with beautiful <b>illustrations</b>.',
+           'it’s free for anybody under <b>18</b>.', 'I’ve got a part-time job in a restaurant on Tuesday evenings.', 'We read some pages <b>aloud</b> together. Không ai phải viết gì.', 'You can <b>borrow</b> one today. Không cần mua.', 'Just bring your <b>library card</b>. Không cần ảnh.'],
+       audio=[['Tom', 'Hello. I saw a poster about book clubs at the library. Can you tell me more?'], ['Woman', 'Of course. We have three. The biggest one is the Page Turners. They meet on Tuesday evenings and read fiction.'],
+              ['Tom', 'What are they reading at the moment?'], ['Woman', 'This month, it’s a novel set in India. It’s quite long, but the plot is gripping. The club costs three pounds a month, for the coffee.'],
+              ['Tom', 'And the second one?'], ['Woman', 'That’s True Stories. It meets on Thursday afternoons. The members only read books about real people and real events.'],
+              ['Tom', 'That sounds interesting. What’s this month’s book?'], ['Woman', 'It’s the biography of a pilot. She flew across Africa alone in the 1930s. And this club is free.'],
+              ['Tom', 'Good. And the third?'], ['Woman', 'That’s Teen Readers, on Saturday mornings. This month, they’re reading a classic, Around the World in Eighty Days, in a new edition with beautiful illustrations. There’s no charge for young people. I mean, it’s free for anybody under 18.'],
+              ['Tom', 'Well, I’m nineteen, so that’s not for me. And Tuesday’s difficult. I’ve got a part-time job in a restaurant on Tuesday evenings. So I’ll join True Stories.'],
+              ['Woman', 'A good choice.'], ['Tom', 'Do I have to finish the book before the meeting? I’m not a fast reader.'],
+              ['Woman', 'Don’t worry. We read some pages aloud together, and then we talk about them. Nobody has to write anything.'],
+              ['Tom', 'Where can I get the book? Do I have to buy it?'], ['Woman', 'No, no. We keep ten copies behind the desk for club members. You can borrow one today.'],
+              ['Tom', 'Great. And what do I need for the first meeting? A photo? My student card?'], ['Woman', 'Just bring your library card. That’s all.'], ['Tom', 'Thanks. See you on Thursday.']],
+       post='Which of the three clubs would you join? Why?'),
+ red=dict(t='read', timer=18, title='Extra reading – How a word gets into the dictionary', sub='Flow-chart completion, True / False / Not Given, Multiple choice · 12 questions · 18 minutes',
+       say='A flow-chart follows the order of the passage. Find the first step, and the others come after it!',
+       pre=[['A flow-chart shows …', ['the steps of a process in order', 'the opinion of the writer', 'a list of names'], 0, 'Flow-chart: các bước theo thứ tự.'],
+            ['The answers of a flow-chart are usually …', ['in the same order as the passage', 'in no order', 'all in the last paragraph'], 0, 'Các bước đi theo thứ tự bài đọc.'],
+            ['“ONE WORD ONLY”: which answer is correct?', ['definition', 'a short definition', 'the definition'], 0, 'Chỉ một từ.']],
+       ptitle='How a word gets into the dictionary',
+       text='<p>Every year, thousands of new words appear in English. Some come from technology, some from other languages, and some from teenagers who are simply playing with language. <span class="ev" data-q="6">Most of them disappear after a few months.</span> A few, however, end up in the dictionary. How does this happen?</p>\n'
+            '<p>The work begins with reading. <span class="ev" data-q="1">The editors of a big dictionary spend part of every day reading newspapers, novels, websites and even the words of songs.</span> When they see a word that is new to them, <span class="ev" data-q="2">they mark it and copy the whole sentence into a huge collection</span>. The sentence is important, <span class="ev" data-q="10">because it shows how real people use the word</span>.</p>\n'
+            '<p>Next, the editors wait. One example is not enough. A word must appear in many different places, and <span class="ev" data-q="3">writers must use it for several years</span>, before the editors take it seriously. A word that only one author uses, or that is popular for one summer, has no chance. The editors also check that people use it with the same meaning.</p>\n'
+            '<p>When a word has passed this test, <span class="ev" data-q="4">an editor writes a definition</span>, which is a short explanation of the meaning. This is harder than it sounds. The definition must be clear, and <span class="ev" data-q="7">it cannot use words that are more difficult than the new word itself</span>. A second editor checks the text, and <span class="ev" data-q="5">another member of the team adds the pronunciation</span>. Finally, the word is published in the online edition, usually a few months before it appears on paper.</p>\n'
+            '<p>Many people believe that dictionary editors decide which words are “correct”. The editors disagree. They say that <span class="ev" data-q="11">their job is to describe the language, not to control it</span>. If millions of people use a word, it belongs in the dictionary, even if teachers do not like it. <span class="ev" data-q="9">This is also why words are almost never removed.</span> An old word may be rare today, but somebody who is reading a book from 1850 still needs to look it up.</p>\n'
+            '<p>So if you want your own word in the dictionary, do not write to the editors. <span class="ev" data-q="12">Just use it, and get a few million other people to do the same.</span></p>',
+       qtitle='Questions 1–5', rub='Complete the flow-chart. Choose ONE WORD ONLY from the passage for each answer.',
+       qs='<div class="flow"><div>Editors read newspapers, novels and websites every {1}.</div><div>They copy the whole {2} with the new word into a collection.</div><div>They wait: the word must be used in many places for several {3}.</div>'
+          '<div>An editor writes a {4} of the word.</div><div>Another member of the team adds the {5}.</div><div>The word is published in the online edition.</div></div>'
+          '<h3>Questions 6–9</h3><p>Do the statements agree with the passage? Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{6:no} Most new words stay in the language for a long time.</p>{6:tf}</div><div class="tfq"><p>{7:no} A definition must not contain words that are harder than the new word.</p>{7:tf}</div>'
+          '<div class="tfq"><p>{8:no} The online edition has more words than the paper edition.</p>{8:tf}</div><div class="tfq"><p>{9:no} Editors often remove old words from the dictionary.</p>{9:tf}</div>'
+          '<h3>Questions 10–12</h3><p>Choose the correct letter, A, B or C.</p>'
+          '<div class="tfq mc"><p>{10:no} Why do the editors copy the whole sentence?</p><p>A. It shows how people really use the word.<br>B. It helps them to check the spelling.<br>C. It tells them who the author is.</p>{10:abc}</div>'
+          '<div class="tfq mc"><p>{11:no} What do the editors say about their job?</p><p>A. They decide which words are correct.<br>B. They describe how people use the language.<br>C. They teach people to write well.</p>{11:abc}</div>'
+          '<div class="tfq mc"><p>{12:no} What is the writer’s advice in the last paragraph?</p><p>A. Write a letter to the editors.<br>B. Get many people to use your word.<br>C. Invent a difficult word.</p>{12:abc}</div>',
+       ans=[['day'], ['sentence'], ['years'], ['definition'], ['pronunciation'], ['FALSE'], ['TRUE'], ['NOT GIVEN'], ['FALSE'], ['A'], ['B'], ['B']],
+       ex=['spend part of every <b>day</b> reading.', 'copy the whole <b>sentence</b>.', 'for several <b>years</b>.', 'an editor writes a <b>definition</b>.', 'adds the <b>pronunciation</b>.',
+           'Most of them disappear after a few months: trái với đề.', 'it cannot use words that are more difficult than the new word itself.', 'Bài chỉ nói bản online ra trước, không so sánh số từ.', 'words are almost never removed: trái với đề.',
+           'because it shows how real people use the word.', 'their job is to describe the language, not to control it.', 'Just use it, and get a few million other people to do the same.'],
+       post='Which new word do you and your friends use? Do you think it will be in the dictionary one day?'),
+)
+
+# ============================================================ p8 · Day 26 · luyện đề Unit 8
+NEW['p8'] = dict(
+ title='Unit 8 Test practice', en='Unit 8 Test practice', boo='quiz', unit=(8, 'Tourist attractions'), mins=[6, 20, 24, 20, 20],
+ pages='Test practice with the words, question types and formulas of Unit 8 · no new words · bring your essay about tourists in cities',
+ path=['The words of Unit 8 · notes · matching · summary completion · Formulas 1–12',
+       'One Listening part · one Reading passage in 20 minutes · a better body paragraph · Speaking Parts 1, 2 and 3 in pairs',
+       'Unit 8 Challenge: a full two-question essay in 40 minutes'],
+ book='Finish the pages of WB Unit 8 that you have not done yet', app='Speaking app: Part 2, a souvenir that you bought or received',
+ cls=[
+  dict(t='warm', title='Warm-up – Words for today’s test', sub='10 words of Unit 8 that you will meet in today’s test', say='No new words today! Say each word before you turn the card over.',
+       words=['attraction', 'guide', 'entrance', 'narrow', 'demonstration', 'exhibit', 'souvenir', 'tower', 'view', 'basic']),
+  dict(t='listen', once=True, group='Listening', title='Listening – Down into the salt mine', sub='Test practice · Note completion, Matching · 10 questions · listen once',
+       say='This is like Part 2 of the test: a guide speaks to a group of visitors. Read the notes and the list A–F for 30 seconds, then listen once.',
+       rub='Questions 1–5: complete the notes. Write ONE WORD OR A NUMBER for each answer. Questions 6–10: what can visitors do in each place? Write the correct letter, A–F.',
+       pre=[['Gap 2 – “the tour goes down ___ steps”. What kind of answer is it?', ['a number', 'a colour', 'a name'], 0, 'Trước steps là một con số.'],
+            ['In the matching task, there are six letters but only five places. Why?', ['One letter is not needed.', 'One place has two letters.', 'It is a mistake.'], 0, 'Luôn có lựa chọn thừa.'],
+            ['“There used to be a restaurant here, but … now it’s a shop.” What can visitors do there today?', ['have a meal', 'buy something', 'both'], 1, 'used to: chuyện ngày trước. Bây giờ là cửa hàng.']],
+       form='<h3>Questions 1–5</h3><div class="notes"><h3>Wendel Salt Mine · before the tour</h3><ul><li>the mine is {1} years old</li><li>the tour goes down {2} steps</li><li>temperature under the ground: {3} degrees</li><li>the tour lasts about {4} minutes</li><li>photos are allowed, but not with a {5}</li></ul></div>'
+            '<h3>Questions 6–10</h3><ul class="notes"><li>A &nbsp;take a boat trip</li><li>B &nbsp;buy souvenirs</li><li>C &nbsp;listen to music</li><li>D &nbsp;have a meal</li><li>E &nbsp;watch a demonstration</li><li>F &nbsp;see an exhibit of old tools</li></ul>'
+            '<p>{6} the Great Hall</p><p>{7} the Miners’ Room</p><p>{8} the Green Lake</p><p>{9} the Horse Room</p><p>{10} the Tower Room</p>',
+       ans=[['700'], ['380'], ['14', 'fourteen'], ['90', 'ninety'], ['flash'], ['C'], ['E'], ['A'], ['F'], ['B']],
+       ex=['People started to dig for salt here <b>700</b> years ago.', 'We’re going to walk down <b>380</b> steps.', 'It’s always <b>14</b> degrees down there.', 'The tour lasts about <b>90</b> minutes.', 'please don’t use a <b>flash</b>.',
+           'you’ll listen to a short recording of their <b>music</b>.', 'One of my colleagues will give a <b>demonstration</b> there.', 'we’ll cross the lake in a small <b>boat</b>. Bơi thì không được phép.', 'the room has an <b>exhibit</b> of old tools and lamps.',
+           'Now it’s a shop, where you can buy <b>souvenirs</b>. Nhà hàng đã đóng cửa hai năm trước.'],
+       audio=[['Man', 'Good morning, and welcome to the Wendel Salt Mine. My name’s Viktor, and I’m your guide today. Before we leave the entrance hall, here’s some information.'],
+              ['Man', 'People started to dig for salt here 700 years ago, and the last miners left in 1996. Today, the mine is one of the most popular attractions in the region.'],
+              ['Man', 'We’re going to walk down 380 steps. Don’t worry, you won’t have to climb them again. A lift will bring us back up at the end.'],
+              ['Man', 'It’s always 14 degrees down there, in summer and in winter, so please put on your jacket now. The tour lasts about 90 minutes, and there are no toilets on the way.'],
+              ['Man', 'You’re welcome to take photos, but please don’t use a flash. The paths are narrow, and the bright light is unpleasant for the other visitors.'],
+              ['Man', 'Now, let me tell you what you’ll see. Our first stop is the Great Hall. It’s as big as a church, and the sound is wonderful. An orchestra plays here every Sunday. Today, you’ll listen to a short recording of their music, with the lights off.'],
+              ['Man', 'Next, we go to the Miners’ Room. One of my colleagues will give a demonstration there. He’ll show you how the miners cut the salt by hand. It’s harder than it looks.'],
+              ['Man', 'After that, we reach the Green Lake. The water is so salty that you can’t sink. Swimming isn’t allowed, I’m afraid, but we’ll cross the lake in a small boat.'],
+              ['Man', 'Then comes the Horse Room. Horses used to live and work down here, and some of them never saw the sun. Today, the room has an exhibit of old tools and lamps.'],
+              ['Man', 'Our last stop is the Tower Room, next to the lift. There used to be a restaurant here, but it closed two years ago. Now it’s a shop, where you can buy souvenirs made of salt. The lamps are very popular.'],
+              ['Man', 'Right. Is everybody ready? Then follow me, and please stay together.']],
+       post='Which part of the mine would you like to see most? Why?'),
+  dict(t='read', timer=20, group='Reading', title='Reading – A night to remember', sub='Test practice · Matching features, Summary completion, True / False / Not Given · 13 questions · 20 minutes',
+       say='One passage, 13 questions, 20 minutes, like in the test. For matching features, underline the three hotel names in the passage first.',
+       pre=[['Matching features: can you use a letter more than once?', ['Yes.', 'No, never.', 'Only the letter A.'], 0, 'Một chữ cái có thể dùng cho nhiều câu.'],
+            ['The statement says “built again every year”. The passage will probably say this …', ['in other words', 'in the same words', 'in the title'], 0, 'Câu hỏi diễn đạt lại ý của bài bằng từ khác.'],
+            ['“ONE WORD OR A NUMBER”: which answer is wrong?', ['five', 'minus five degrees', '5'], 1, 'minus five degrees là ba từ.']],
+       ptitle='A night to remember',
+       text='<p>Most hotel rooms look the same: a bed, a desk and a television. For some travellers, however, the room itself is the reason for the journey. Here are three places where guests pay for a night that they will never forget.</p>\n'
+            '<p><b>The Ice Hotel, Sweden</b><br>Every winter, in a village in the far north of Sweden, builders and artists make <span class="ev" data-q="7">a hotel out of ice and snow from the local river</span>. <span class="ev" data-q="4">Each room is designed by a different artist</span>, so no two rooms are alike. Inside, <span class="ev" data-q="8">the temperature is about minus five degrees</span>. Guests sleep in thick sleeping bags on beds of ice, <span class="ev" data-q="9">which are covered with reindeer skins</span>, and most of them stay for only one night. In spring, the sun returns, and <span class="ev" data-q="10">the hotel slowly melts</span>. The water flows back to where it came from. <span class="ev" data-q="1">The next winter, the work begins again.</span></p>\n'
+            '<p><b>The capsule hotel, Japan</b><br><span class="ev" data-q="11">The first capsule hotel opened in the city of Osaka in 1979.</span> <span class="ev" data-q="3">It was built for office workers who had missed the last train home</span> and did not want to pay for an expensive taxi. A capsule is a plastic box about two metres long and one metre wide. The rooms are basic: there is a bed, a light and sometimes a small screen. There is no space for a suitcase, so <span class="ev" data-q="5">guests leave their luggage in a locker near the entrance</span>. A night costs less than a dinner in a restaurant, and <span class="ev" data-q="12">today, tourists book capsules as often as business people do</span>.</p>\n'
+            '<p><b>The cave hotel, Turkey</b><br>In the centre of Turkey, there is a region of soft rock, where wind and rain have made thousands of strange towers. <span class="ev" data-q="2">For more than a thousand years, families cut their homes into this rock.</span> <span class="ev" data-q="6">The thick walls keep the rooms cool in summer and warm in winter</span>, without any heating. In the last fifty years, many families have moved to modern houses, and some of the empty caves have become hotels. Guests sleep in rooms where farmers once kept their animals, and in the morning, they enjoy the view of hundreds of hot-air balloons that rise over the valley.</p>\n'
+            '<p>The three hotels are very different, but their guests often say the same thing: they did not sleep very well, and they would do it again.</p>',
+       qtitle='Questions 1–6', rub='Match each statement with the correct hotel, A, B or C. You can use a letter more than once.',
+       qs='<ul class="notes"><li>A &nbsp;the Ice Hotel</li><li>B &nbsp;the capsule hotel</li><li>C &nbsp;the cave hotel</li></ul>'
+          '<p>{1} It has to be built again every year.</p><p>{2} People lived there long before tourists came.</p><p>{3} It was first planned for people who could not get home at night.</p><p>{4} Every room is the work of a different artist.</p><p>{5} Guests cannot keep their bags in the room.</p><p>{6} The rooms have a pleasant temperature in every season.</p>'
+          '<h3>Questions 7–10</h3><p>Complete the summary. Choose ONE WORD OR A NUMBER from the passage for each answer.</p>'
+          '<div class="notes"><h3>The Ice Hotel</h3><p>The hotel is made of ice and snow that come from a local {7}. It is about minus {8} degrees inside, so guests need thick sleeping bags. Their beds are covered with the {9} of reindeer. When spring comes, the building {10}.</p></div>'
+          '<h3>Questions 11–13</h3><p>Do the statements agree with the passage? Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{11:no} The first capsule hotel was in Tokyo.</p>{11:tf}</div><div class="tfq"><p>{12:no} Today, capsule hotels are popular with tourists as well as business people.</p>{12:tf}</div>'
+          '<div class="tfq"><p>{13:no} The cave hotels are the most expensive of the three kinds of hotel.</p>{13:tf}</div>',
+       ans=[['A'], ['C'], ['B'], ['A'], ['B'], ['C'], ['river'], ['five', '5'], ['skins'], ['melts'], ['FALSE'], ['TRUE'], ['NOT GIVEN']],
+       ex=['The next winter, the work begins again: <b>A</b>.', 'For more than a thousand years, families cut their homes into this rock: <b>C</b>.', 'office workers who had missed the last train home: <b>B</b>.', 'Each room is designed by a different artist: <b>A</b>.',
+           'guests leave their luggage in a locker: <b>B</b>.', 'cool in summer and warm in winter: <b>C</b>.', 'ice and snow from the local <b>river</b>.', 'about minus <b>five</b> degrees.', 'covered with reindeer <b>skins</b>.', 'the hotel slowly <b>melts</b>.',
+           'in the city of Osaka: trái với đề.', 'tourists book capsules as often as business people do.', 'Bài không so sánh giá của ba loại khách sạn.'],
+       post='Which of the three hotels would you choose for one night? Why?'),
+  dict(t='page', group='Writing Task 2', boo='write', title='Writing Task 2 – A better body paragraph', sub='Correct ten mistakes · rewrite one paragraph of your essay about tourists in cities',
+       say='Your teacher has marked your essay about tourists in cities. Today, you make one paragraph better!',
+       blocks=[{'b': 'set', 'tag': 'Step 1', 'title': 'Find and correct · 10 questions', 'r': '🔎 Each sentence has ONE mistake. Correct it.',
+                'qs': [('“The main reason <u>of</u> this is that travelling is much cheaper.” Correct: The main reason [[for]] this', 'Công thức 8: The main reason for this is that …'),
+                       ('“There are many airlines <u>who</u> sell tickets at very low prices.” Correct: airlines [[which|that]] sell', 'which / that cho vật.'),
+                       ('“People <u>which</u> own shops earn more money when visitors come.” Correct: People [[who|that]] own', 'who cho người.'),
+                       ('“My aunt, <u>who</u> café is next to the station, employed three young people.” Correct: [[whose]] café', 'whose + danh từ: của người đó.'),
+                       ('“A quiet town <u>which</u> a popular video was made can become a destination.” Correct: a town [[where]] a video was made', 'where cho nơi chốn.'),
+                       ('“Another important <u>fact</u> is social media.” Correct: Another important [[factor]]', 'Công thức 8: Another important factor is …'),
+                       ('“On <u>another</u> hand, life in the centre becomes more difficult.” Correct: On [[the]] other hand', 'Công thức 11: On the other hand.'),
+                       ('“There are so <u>much</u> holiday flats that local families cannot find a home.” Correct: so [[many]] holiday flats', 'so many + danh từ đếm được số nhiều.'),
+                       ('“<u>But</u> tourism creates jobs, it also brings problems.” Correct: [[Although|although|Though|though]] tourism creates jobs, …', 'Công thức 6: Although + câu, + câu.'),
+                       ('~As a result, many people have to move to the outskirts.', 'As a result: kết quả là.')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Rewrite one body paragraph', 'min': 60,
+                'task': '<p><b>Open your essay about tourists in cities with your teacher’s comments.</b> Choose the body paragraph with more mistakes and write it again.</p>'
+                        '<p><b>No essay today?</b> Rewrite this student’s paragraph. It has six mistakes.</p>'
+                        '<p><i>This growth has both positive and negative effects for residents. On the one hand, tourism create jobs. People which own shops, taxis or restaurants earn more money when visitors come. On another hand, life in the centre becomes more difficult. There are so much holiday flats that local families cannot find a home. As a result, many people has to move to the outskirts.</i></p>',
+                'steps': [('My teacher’s comments', 'Copy the two most important comments, or write the six mistakes that you found.', 10), ('My new paragraph', '**This growth has both … effects on** … · **On the one hand,** … · **On the other hand,** … **so many … that** … · **As a result,** …', 50)],
+                'check': ['I corrected every mistake that my teacher marked', 'One good effect and one bad effect', 'One example from real life', '<b>who</b>, <b>which</b>, <b>where</b> or <b>whose</b> at least once'],
+                'model': '<p><b>The student’s paragraph without mistakes:</b></p><p>This growth has both positive and negative effects <b>on</b> residents. On the one hand, tourism <b>creates</b> jobs. People <b>who</b> own shops, taxis or restaurants earn more money when visitors come. '
+                         'On <b>the other</b> hand, life in the centre becomes more difficult. There are so <b>many</b> holiday flats that local families cannot find a home. As a result, many people <b>have</b> to move to the outskirts.</p>'}]),
+  dict(t='page', group='Speaking', boo='speak', title='Speaking – Parts 1, 2 and 3 as in the test', sub='In pairs: examiner and candidate · about 9 minutes each',
+       say='One of you is the examiner. The examiner reads the questions and watches the clock. Then change!',
+       blocks=[{'b': 'text', 'html': '<h3>Part 1 · 3 minutes</h3><p><b>Holidays</b></p><ol class="cues"><li>Do you prefer holidays by the sea or in the mountains?</li><li>Who do you usually travel with?</li></ol>'
+                                    '<p><b>Photos</b></p><ol class="cues"><li>Do you take many photos when you travel?</li><li>What do you do with your photos after a trip?</li></ol>'},
+               {'b': 'text', 'html': '<h3>Part 2 · 3 minutes</h3><p>You have <b>one minute</b> to prepare and <b>one to two minutes</b> to speak.</p><p><b>Describe a souvenir that you bought or received.</b></p><p>You should say:</p>'
+                                    '<ul class="cues"><li>what it is</li><li>where it comes from</li><li>who gave it to you, or where you bought it</li></ul><p>and explain why it is special to you.</p>'},
+               {'b': 'timer'},
+               {'b': 'text', 'html': '<h3>Part 3 · 3 minutes</h3><p>Give a <b>direct answer</b>, an <b>explanation</b> and an <b>example</b>.</p><ol class="cues"><li>Why do some people prefer to travel with a guide?</li><li>Are famous places always worth a visit?</li></ol>'
+                                    '<h3>The examiner checks</h3><ul class="cues"><li>Part 1: every answer has at least three sentences.</li><li>Part 2: all four points are there, and the talk is longer than one minute.</li><li>Part 3: every answer has a direct answer, an explanation and an example.</li><li>The candidate uses at least five words of Unit 8.</li></ul>'
+                                    '<h3>After the test</h3><p>Examiner, tell your partner <b>one thing that was good</b> and <b>one thing to do better</b>. Then change roles.</p>'}])],
+ hw=[
+  dict(t='page', group='Review', boo='tick', title='Reading skills – Which one is it?', sub='Matching features: three markets and three guides · 20 questions',
+       say='In a matching features task, you match ideas with people or places. Find each name in the text first. Then read what the text says about it!',
+       blocks=[{'b': 'text', 'html': '<h3>Text 1 · Three markets</h3><p><b>A · The floating market</b><br>Sellers sit in small boats that are full of fruit and vegetables. The market opens at five in the morning and is finished by nine, so visitors must get up early. Most tourists come on a boat tour, and prices are higher for them than for the locals.</p>'
+                                    '<p><b>B · The night market</b><br>When the shops close, hundreds of stalls fill a narrow street in the old town. People come for the street food, not for souvenirs. It is so crowded at weekends that you can only walk slowly.</p>'
+                                    '<p><b>C · The book market</b><br>Under a bridge by the river, sellers have offered second-hand books for more than a hundred years. It is quiet and peaceful, and nobody minds if you read for an hour without buying anything.</p>'},
+               {'b': 'set', 'tag': 'Text 1', 'title': 'Which market? · 10 questions', 'r': '🔎 Questions 1–6: write A, B or C.',
+                'qs': [('Which market has existed for over a century? Market [[C]]', 'C: for more than a hundred years.'),
+                       ('Which market closes before lunchtime? Market [[A]]', 'A: is finished by nine.'),
+                       ('At which market is eating the main activity? Market [[B]]', 'B: People come for the street food.'),
+                       ('Which market is the best place for a quiet hour? Market [[C]]', 'C: quiet and peaceful.'),
+                       ('At which market do visitors pay more than local people? Market [[A]]', 'A: prices are higher for them than for the locals.'),
+                       ('Which market is difficult to walk through on Saturdays? Market [[B]]', 'B: so crowded at weekends that you can only walk slowly.'),
+                       ('“The market is finished by nine” means that it …', 'closes at nine o’clock at the latest.|opens at nine o’clock.|is open for nine hours.', 'by nine: muộn nhất là chín giờ.'),
+                       ('The question says “for over a century”. The text says …', 'for more than a hundred years.|at five in the morning.|at weekends.', 'a century = a hundred years.'),
+                       ('The people who live in a place are the [[locals]].', 'locals: người dân địa phương.'),
+                       ('A street that is not wide is [[narrow]].', 'narrow: hẹp.')]},
+               {'b': 'text', 'html': '<h3>Text 2 · Three guides</h3><p><b>A · Irina</b> shows visitors the old town on foot. Her tours are free, and at the end, people give what they want. She has studied history, and she can answer every question about the ancient city walls.</p>'
+                                    '<p><b>B · Marek</b> takes small groups through the city by bicycle. In three hours, they see twice as much as walkers do. He does not talk much about dates. Instead, he stops at the places where local people eat and shop.</p>'
+                                    '<p><b>C · Zora</b> only works after dark. Her tour visits the castle and the old prison, and she tells ghost stories on the way. Children under ten are not allowed, because some of them get frightened.</p>'},
+               {'b': 'set', 'tag': 'Text 2', 'title': 'Which guide? · 10 questions', 'r': '🔎 Questions 1–6: write A, B or C.',
+                'qs': [('Which guide has a rule about age? Guide [[C]]', 'C: Children under ten are not allowed.'),
+                       ('Which guide does not ask for a fixed price? Guide [[A]]', 'A: people give what they want.'),
+                       ('Whose groups travel the longest distance? Guide [[B]]', 'B: they see twice as much as walkers do.'),
+                       ('Which guide is the best choice for somebody who loves history? Guide [[A]]', 'A: She has studied history.'),
+                       ('Which guide shows visitors everyday life in the city? Guide [[B]]', 'B: the places where local people eat and shop.'),
+                       ('Which guide never works in the morning? Guide [[C]]', 'C: only works after dark.'),
+                       ('“People give what they want” means that …', 'visitors decide how much they pay.|the tour is expensive.|visitors get a present.', 'Khách tự quyết định trả bao nhiêu.'),
+                       ('In a matching features task, one letter …', 'can be the answer to more than one question.|can be used only once.|is never needed.', 'Một chữ cái có thể dùng nhiều lần.'),
+                       ('Something that is very old is [[ancient]].', 'ancient: cổ xưa.'),
+                       ('~Find the names in the text before you answer.', 'Tìm tên trong bài trước khi trả lời.')]}]),
+  dict(t='page', group='Writing', boo='write', title='Writing – Holidays as a volunteer (introduction and Body 1)', sub='Formulas 1–9 with a new question · 12 questions · write two paragraphs',
+       say='A new question with two parts. Today, you answer the first one: why?',
+       blocks=[{'b': 'text', 'html': '<h3>The question</h3><p><b>More and more people spend their holidays as volunteers, for example on a farm or in a nature park. Why do they choose this kind of holiday? What effects does it have on the places that they visit?</b></p>'},
+               {'b': 'set', 'tag': 'Step 1', 'title': 'Prepare · 12 questions',
+                'qs': [('How many questions do you have to answer?', 'two|one|three', 'Công thức 1: đọc cả hai câu hỏi.'),
+                       ('What goes in Body 1?', 'the reasons|the effects|my conclusion', 'Công thức 2: mỗi câu hỏi một đoạn. Body 1 trả lời câu hỏi 1.'),
+                       ('The number of people who spend their holidays as volunteers [[has]] risen in recent years.', 'The number … has risen: hiện tại hoàn thành, chủ ngữ số ít.'),
+                       ('There are several reasons [[for]] this trend, and it has both positive and negative effects on the places that they visit.', 'Công thức 7: There are several reasons for this trend.'),
+                       ('The main reason for this [[is]] that many people are tired of ordinary holidays.', 'Công thức 8: The main reason for this is that …'),
+                       ('People ___ work in an office all year want to do something useful with their hands.', 'who|which|where', 'Công thức 4: who cho người.'),
+                       ('They choose farms ___ they can pick fruit or look after animals.', 'where|which|who', 'where cho nơi chốn.'),
+                       ('For [[example|instance]], a friend of mine spent two weeks on a farm in Da Lat, where she helped with the harvest.', 'For example / For instance.'),
+                       ('As a [[result]], she came home with new skills and new friends.', 'Công thức 9: lớp thứ tư là kết quả.'),
+                       ('Another important [[factor]] is the cost.', 'Công thức 8: Another important factor is …'),
+                       ('Volunteers often stay with a host family. This ___ that they do not have to pay for a hotel.', 'means|leads|makes', 'Công thức 3: This means that …'),
+                       ('~Only the reasons go in the first body paragraph.', 'Body 1 chỉ có lý do.')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Write the introduction and Body 1', 'min': 100,
+                'task': '<p><b>More and more people spend their holidays as volunteers, for example on a farm or in a nature park. Why do they choose this kind of holiday? What effects does it have on the places that they visit?</b></p>'
+                        '<p>Write the <b>introduction</b> and <b>Body 1</b> (the reasons). You will write Body 2 and the conclusion on Day 30.</p>',
+                'steps': [['Introduction', '… **has risen in recent years.** · **There are several reasons for this trend, and it has** … **effects on** …', 35],
+                          ['Body 1: two reasons', '**The main reason for this is that** … · **For example,** … · **As a result,** … · **Another important factor is** …', 65]],
+                'check': ['Both questions are in the introduction', 'Only reasons in Body 1', 'One example from real life', '<b>who</b>, <b>which</b> or <b>where</b> at least once'],
+                'model': '<p>The number of people who spend their holidays as volunteers has risen in recent years. There are several reasons for this trend, and it has both positive and negative effects on the places that they visit.</p>'
+                         '<p>The main reason for this is that many people are tired of ordinary holidays. People who work in an office all year want to do something useful with their hands, so they choose farms or nature parks where they can pick fruit or plant trees. '
+                         'For example, a friend of mine spent two weeks on a farm in Da Lat, where she helped with the harvest. As a result, she came home with new skills and new friends. Another important factor is the cost. Volunteers often stay with a host family. '
+                         'This means that they do not have to pay for a hotel, and a long holiday becomes possible for students, too.</p>'}]),
+  dict(t='dict', title='A night in the ice', segs=[[['Lena', 'The Ice Hotel is a popular [[attraction]] in Sweden.']], [['Lena', 'The ice comes from the local [[river]].']],
+                                                  [['Lena', 'A different artist designs each [[room]].']], [['Lena', 'Guests sleep in thick sleeping [[bags]].']],
+                                                  [['Lena', 'In spring, the hotel slowly [[melts]].']], [['Lena', 'It was an [[unforgettable]] night.']]]),
+  dict(t='warm', title='Word review', sub='12 more words of Unit 8', say='These twelve words were not in today’s test. Do you still remember them?',
+       words=['tourism', 'destination', 'sightseeing', 'landmark', 'resort', 'reserve', 'abroad', 'peaceful', 'monument', 'coast', 'unforgettable', 'queue'])],
+ lis=dict(t='listen', title='Extra listening – A day trip to the waterfall', sub='Sentence completion, Multiple choice · 10 questions', say='A tourist phones a tour company. Listen for the numbers and for the things that change!',
+       rub='Questions 1–7: complete the sentences. Write ONE WORD OR A NUMBER for each answer. Questions 8–10: choose the correct letter, A, B or C.',
+       pre=[['Sentence 1 – “The bus leaves from the ___.” You will hear two places. Which one do you write?', ['the place that the man corrects', 'the place where the bus really leaves', 'both places'], 1, 'Chọn nơi xe thật sự xuất phát.'],
+            ['Sentence 2 – “takes ___ minutes”. Fifteen or fifty? Listen for …', ['the stress and the spelling: five-oh', 'the first sound only', 'the price'], 0, 'fifTEEN và FIFty: nghe trọng âm.'],
+            ['Question 8 asks why one trip is cancelled. Listen for …', ['a reason', 'a time', 'a price'], 0, 'Tìm lý do.']],
+       form='<h3>Questions 1–7</h3><div class="notes"><h3>Day trip to the Kessa Waterfall</h3><ul><li>The bus leaves from the {1} at 8.15.</li><li>The journey to the mountains takes {2} minutes.</li><li>The walk to the waterfall is {3} kilometres long.</li><li>Visitors should bring strong shoes and a {4}.</li>'
+            '<li>Lunch is at a {5} in the village.</li><li>The trip costs £ {6} for an adult.</li><li>The bus is back in town at {7}.</li></ul></div>'
+            '<h3>Questions 8–10</h3><div class="tfq mc"><p>{8:no} Why is there no trip on Wednesday?</p><p>A. The guide is ill.<br>B. The path is closed for repairs.<br>C. The bus is full.</p>{8:abc}</div>'
+            '<div class="tfq mc"><p>{9:no} What does the man say about rain?</p><p>A. The trip goes in any weather.<br>B. The trip is cancelled when it rains.<br>C. Visitors get their money back.</p>{9:abc}</div>'
+            '<div class="tfq mc"><p>{10:no} How will the woman pay?</p><p>A. online, before the trip<br>B. in cash, on the bus<br>C. by card, at the office</p>{10:abc}</div>',
+       ans=[['theatre', 'theater'], ['50', 'fifty'], ['3', 'three'], ['towel'], ['farm'], ['32', 'thirty-two'], ['5.30', '5:30', 'half past five'], ['B'], ['A'], ['B']],
+       ex=['It used to leave from the station, but now it leaves from the <b>theatre</b>.', 'About <b>fifty</b> minutes. Five-oh.', 'It’s <b>three</b> kilometres each way.', 'bring a <b>towel</b>, because you can swim below the waterfall.', 'We have lunch at a <b>farm</b> in the village.',
+           'It’s <b>32</b> pounds for an adult. 20 là giá cho trẻ em.', 'we’re back in town at <b>half past five</b>.', 'the path is closed on Wednesday. They’re repairing the bridge.', 'We go in any weather.', 'You pay the driver on the day. Cash only.'],
+       audio=[['Man', 'Mountain Day Tours. Good morning.'], ['Lucy', 'Hello. I’d like some information about your trip to the Kessa Waterfall, please.'],
+              ['Man', 'Of course. The bus leaves at 8.15 every morning. It used to leave from the station, but now it leaves from the theatre, because there’s more space to park.'],
+              ['Lucy', 'The theatre. Right. How long is the journey?'], ['Man', 'About fifty minutes. Five-oh. It’s a narrow road, so the bus can’t go fast, but the views are spectacular.'],
+              ['Lucy', 'And is it a long walk to the waterfall?'], ['Man', 'It’s three kilometres each way. The path isn’t difficult, but you need strong shoes. And bring a towel, because you can swim in the pool below the waterfall.'],
+              ['Lucy', 'Lovely. What about food?'], ['Man', 'We have lunch at a farm in the village. The family cooks everything themselves, and it’s included in the price.'],
+              ['Lucy', 'How much is the trip?'], ['Man', 'It’s 32 pounds for an adult and 20 for a child.'], ['Lucy', 'And when do we get back?'],
+              ['Man', 'We leave the village at half past four, and we’re back in town at half past five.'],
+              ['Lucy', 'Good. Could I book two places for Wednesday?'], ['Man', 'I’m sorry, there’s no trip on Wednesday. The bus isn’t full, but the path is closed that day. They’re repairing the bridge. Thursday is possible.'],
+              ['Lucy', 'Thursday’s fine. What happens if it rains? Do you cancel the trip?'], ['Man', 'No, we go in any weather. In fact, the waterfall is at its best after rain.'],
+              ['Lucy', 'All right. Can I pay online?'], ['Man', 'Not yet, I’m afraid. You pay the driver on the day. Cash only.'], ['Lucy', 'No problem. Thank you very much.']],
+       post='Would you go on this trip in the rain? Why or why not?'),
+ red=dict(t='read', timer=18, title='Extra reading – A million coins in the water', sub='Short answers, True / False / Not Given, Summary completion · 12 questions · 18 minutes',
+       say='Short answers first: the questions follow the order of the passage. Copy the words exactly!',
+       pre=[['“NO MORE THAN THREE WORDS AND/OR A NUMBER”: which answer is wrong?', ['an American film', 'a film', 'an old American film'], 2, 'an old American film là bốn từ.'],
+            ['Short-answer questions follow …', ['the order of the passage', 'no order', 'the alphabet'], 0, 'Câu hỏi đi theo thứ tự bài đọc.'],
+            ['A summary says the same as the passage …', ['in other words', 'in the same words', 'in another language'], 0, 'Bản tóm tắt dùng từ khác với bài đọc.']],
+       ptitle='A million coins in the water',
+       text='<p>Every day, thousands of tourists stand with their backs to a fountain in the centre of Rome and throw a coin over their shoulder. The Trevi Fountain, <span class="ev" data-q="1">which was finished in 1762</span>, is one of the most famous landmarks in Italy, and this small tradition has made it one of the richest, too.</p>\n'
+            '<p>According to the story, a visitor who throws one coin into the water will return to Rome one day. There is even a correct technique: <span class="ev" data-q="2">you must use your right hand</span> and throw the coin over your left shoulder. <span class="ev" data-q="5">Nobody knows how old the tradition is</span>, but it became popular all over the world in 1954, <span class="ev" data-q="3">when an American film about three young women in Rome showed it on the screen</span>.</p>\n'
+            '<p>The result is surprising. <span class="ev" data-q="4">About 3,000 euros land in the water every day</span>, which is more than a million euros a year. <span class="ev" data-q="6">Several mornings a week, before the crowds arrive, the fountain is closed for about an hour.</span> City workers push the coins together with long brushes and collect them with a machine. They also find other objects, such as glasses, keys and jewellery.</p>\n'
+            '<p>The money does not stay with the city. It goes to a charity that runs a supermarket and kitchens for poor families in Rome. For this reason, <span class="ev" data-q="8">taking coins out of the fountain is a crime</span>. For more than thirty years, one local man fished coins out of the water at night. The police stopped him many times, but he always came back, until the law became stricter.</p>\n'
+            '<p>Popularity has a price. In summer, <span class="ev" data-q="9">the small square in front of the fountain was often so crowded that nobody could move</span>, and some tourists even climbed into the water. <span class="ev" data-q="10">The city has now set a limit</span>: only 400 people at a time may walk down to the edge of the fountain, and since 2026, <span class="ev" data-q="11">tourists have paid two euros for a ticket</span>. People who only want to look <span class="ev" data-q="12">can still stand in the square above for free</span>. So far, the queue has not stopped anybody. After all, most visitors have a promise to keep: they threw a coin the last time.</p>',
+       qtitle='Questions 1–4', rub='Answer the questions. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.',
+       qs='<p>{1} When was the Trevi Fountain finished?</p><p>{2} Which hand should visitors use to throw a coin?</p><p>{3} What made the tradition popular all over the world in 1954?</p><p>{4} How much money lands in the water every day?</p>'
+          '<h3>Questions 5–8</h3><p>Do the statements agree with the passage? Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{5:no} Nobody is sure how old the coin tradition is.</p>{5:tf}</div><div class="tfq"><p>{6:no} The coins are collected in the evening.</p>{6:tf}</div>'
+          '<div class="tfq"><p>{7:no} The charity also receives money from the Italian government.</p>{7:tf}</div><div class="tfq"><p>{8:no} It is against the law to take coins from the fountain.</p>{8:tf}</div>'
+          '<h3>Questions 9–12</h3><p>Complete the summary. Choose ONE WORD ONLY from the passage for each answer.</p>'
+          '<div class="notes"><h3>Managing the crowds</h3><p>In summer, the {9} near the fountain used to be very crowded. Now there is a {10} of 400 visitors at one time. Tourists who want to go down to the water must buy a {11} for two euros. Looking from above is still {12}.</p></div>',
+       ans=[['1762', 'in 1762'], ['right', 'right hand', 'the right hand', 'their right hand', 'the right', 'your right hand'], ['an American film', 'a film', 'film', 'American film'], ['3,000 euros', '3000 euros', '3,000', '3000', 'about 3,000 euros', 'about 3000 euros'],
+            ['TRUE'], ['FALSE'], ['NOT GIVEN'], ['TRUE'], ['square'], ['limit'], ['ticket'], ['free']],
+       ex=['which was finished in <b>1762</b>.', 'you must use your <b>right hand</b>.', '<b>an American film</b> about three young women in Rome.', 'About <b>3,000 euros</b> land in the water every day.',
+           'Nobody knows how old the tradition is.', 'Several mornings a week, before the crowds arrive: trái với đề.', 'Bài không nói tổ chức từ thiện có nhận tiền của chính phủ hay không.', 'taking coins out of the fountain is a crime.',
+           'the small <b>square</b> in front of the fountain.', 'The city has now set a <b>limit</b>.', 'tourists have paid two euros for a <b>ticket</b>.', 'stand in the square above for <b>free</b>.'],
+       post='Is there a place in your country where visitors throw coins or leave something for good luck?'),
+)
