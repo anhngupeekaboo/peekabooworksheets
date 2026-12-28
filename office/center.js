@@ -447,11 +447,12 @@
       var x = el('button', { class: 'pkd-x', type: 'button', 'aria-label': 'Đóng' }, ['✕']); x.onclick = function () { dlg.close(); };
       dlg.append(x, body); document.body.append(dlg);
       var fee = null, hw = el('section', { class: 'pkd-b' }), px = el('section', { class: 'pkd-b' }), dx = el('section', { class: 'pkd-b', hidden: '' }), vd = D.vd && window.PKVD ? PKVD.muc({ api: api, sheet: lopSheet, h: function () { return h; }, goi: function () { return nick(h.ten) || bare(h.ten); } }) : null;
+      var inThu = null;   /* phiếu thu của lần ghi vừa xong, chỉ hiện cùng lời báo đã ghi */
       if (thu && TH) fee = { pays: [], hd: TH.hd, dc: '' };
       paint(bao); dlg.showModal(); loadCard(); if (thu) paySheet();
 
       function paint(note) {
-        var nk = nick(h.ten), nm = bare(h.ten), L = lopOf(h.lop);
+        var nk = nick(h.ten), nm = bare(h.ten), L = lopOf(h.lop), phieuMoi = note && inThu ? PKThu.nut(inThu) : null; inThu = null;
         var call = h.sdt ? el('a', { class: 'call', href: 'tel:' + String(h.sdt).replace(/[^\d+]/g, ''), 'aria-label': 'Gọi phụ huynh ' + (h.ph || '') }, ['📞']) : null;
         var dl = function (F) { return el('dl', {}, [].concat.apply([], F.filter(function (f) { return f[1] && f[1] !== '–'; }).map(function (f) { return [el('dt', {}, [f[0]]), el('dd', {}, [f[1]])]; }))); };
         var more = dl([['Mã lớp', h.lop], ['Giới tính', h.gt], ['Nghề nghiệp', h.nghe], ['Địa chỉ', h.dc], ['Năm học', h.nam], ['Ghi chú', h.note]]);
@@ -463,7 +464,7 @@
         body.append(
           el('div', { class: 'pkh', style: '--c:' + gvCol(h.gv) + ';cursor:default' }, [el('div', { class: 'av' }, [(nk || nm).charAt(0)]),
             el('div', { class: 't' }, [nk ? el('div', { class: 'nk' }, [nk]) : null, el('div', { class: 'nm' }, [nm]), el('div', { class: 'ln' }, ['🏫 ' + lopName(L, h.lop) + (h.gv ? ' · ' + h.gv : '')]), el('div', { class: 'tg' }, hsTags(h))]), call]),
-          note ? el('p', { class: 'pkd-ok', role: 'status' }, [note]) : '',
+          note ? el('div', { class: 'pkd-ok', role: 'status' }, [note, phieuMoi]) : '',
           el('section', { class: 'pkd-b' }, [el('h3', {}, ['👧 Thông tin', nutSua(h, function (x, t, j) { changed = true; fee = j.fee || fee; paint(t); body.parentNode.scrollTop = 0; loadCard(); }, '✏️ Sửa thông tin')]),
             h.off && h.ld ? el('p', { class: 'pkd-debt', style: 'margin:0 0 10px' }, ['⏸️ Nghỉ học từ ' + vdate(h.ld.d) + ': ' + h.ld.t]) : null,
             dl([['Ngày sinh', h.ns], ['Phụ huynh', h.ph], ['SĐT', h.sdt], ['Ngày đăng ký', vdate(h.dk)], ['Chương trình', L ? L.lich.replace(/ [A-D]\d+$/, '') + (L.buoi ? ' · ' + L.buoi + ' buổi' : '') : h.ct]]),
@@ -512,13 +513,16 @@
         var vp = D.vp.map(function (v) { return v.ten.trim(); }).filter(Boolean), nh = vpSel(), KEY = 'pk-nguoi-nhap', last = '';
         try { last = localStorage.getItem(KEY) || ''; } catch (e) {}
         if (D.role === 'admin' && vp.indexOf(last) >= 0) nh.value = last;
+        var cn = el('select', {}, [['', 'Chưa chọn'], ['Tiền mặt', 'Tiền mặt'], ['Chuyển khoản', 'Chuyển khoản']].map(function (x) { return el('option', { value: x[0] }, [x[1]]); }));   /* chỉ in lên phiếu thu, không ghi vào sổ */
+        var phai = h.phai, bt = laBt(L0()), mon = function (tien) { return tien === phai && !bt && h.hp && h.tl && !h.giam && h.hp + h.tl === tien ? [{ nd: 'Học phí', tien: h.hp }, { nd: 'Sách', tien: h.tl }] : [{ nd: (bt ? 'Học phí bổ trợ' : h.tl ? 'Học phí và sách' : 'Học phí') + (M ? ' (thu theo tháng)' : ''), tien: tien }]; };
         var left = el('p', { class: 'pkc-m', 'aria-live': 'polite' }), show = function () { var r = h.con - +t.val(); left.textContent = 'Sau khi ghi: ' + (r > 0 ? 'còn ' + vnd(r) : r < 0 ? 'dư ' + vnd(-r) : 'đã đóng đủ'); };
         t.i.addEventListener('input', show); show();
-        sheet('➕ Thu tiền của ' + (nick(h.ten) || bare(h.ten)), [el('p', { class: 'pkc-m' }, ['Lớp ' + lopName(lopOf(h.lop), h.lop) + ' · còn phải thu ' + (h.con > 0 ? vnd(h.con) : '0 đ') + (M ? ' · thu theo tháng, ' + kyText(M) : '')]), t.box, el('div', { class: 'pkd-2' }, [n.box, hd.box]), ng.box, el('label', { class: 'pkd-f' }, [el('span', {}, ['Người nhập hoá đơn']), nh]), dc.box, left], 'Ghi vào KHOAN THU', 'yes', function (force) {
+        sheet('➕ Thu tiền của ' + (nick(h.ten) || bare(h.ten)), [el('p', { class: 'pkc-m' }, ['Lớp ' + lopName(lopOf(h.lop), h.lop) + ' · còn phải thu ' + (h.con > 0 ? vnd(h.con) : '0 đ') + (M ? ' · thu theo tháng, ' + kyText(M) : '')]), t.box, el('div', { class: 'pkd-2' }, [n.box, hd.box]), ng.box, el('label', { class: 'pkd-f' }, [el('span', {}, ['Người nhập hoá đơn']), nh]), el('label', { class: 'pkd-f' }, [el('span', {}, ['Cách nộp (in trên phiếu thu)']), cn]), dc.box, left], 'Ghi vào KHOAN THU', 'yes', function (force) {
           if (!nh.value) { nh.focus(); return Promise.resolve({ ok: false, error: 'Chưa chọn người nhập hoá đơn.' }); }
           try { localStorage.setItem(KEY, nh.value); } catch (e) {}
           return api(me({ type: 'hs_pay', nhap: nh.value, nhapTen: PKVP.full(nh.value), tien: t.val(), ngay: n.i.value, hd: hd.i.value.trim(), nguoi: ng.i.value.trim(), dc: dc.i.value.trim(), force: force ? 1 : 0 })).then(function (j) { if (j && j.ok) {
             if (TH && TH.moi) { TH.moi.push({ ngay: n.i.value, ten: h.ten.trim(), lop: h.lop.trim(), tien: +t.val(), hd: hd.i.value.trim(), nhap: PKVP.full(nh.value), dc: dc.i.value.split(THANG).join('').trim(), m: 1 }); TH.moi = TH.moi.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return a[0].ngay < b[0].ngay ? 1 : a[0].ngay > b[0].ngay ? -1 : (b[0].m || 0) - (a[0].m || 0) || (a[0].m ? b[1] - a[1] : a[1] - b[1]); }).map(function (x) { return x[0]; }).slice(0, 30); }
+            inThu = { so: hd.i.value.trim(), ngay: n.i.value, be: h.ten.trim(), lop: lopName(lopOf(h.lop), h.lop), gv: h.gv, nguoi: ng.i.value.trim(), cach: cn.value, mon: mon(+t.val()), con: j.hs.con, nhap: PKVP.full(nh.value) };
             PKChi.phu(EP, u, p, 1);
           } return j; });
         }, function (j) { return '✅ Đã ghi thu ' + t.i.value + ' đ. ' + (j.hs.con > 0 ? 'Còn lại ' + vnd(j.hs.con) + '.' : 'Bé đã đóng đủ.') + (j.note ? ' ⚠️ ' + j.note : ''); }, true);

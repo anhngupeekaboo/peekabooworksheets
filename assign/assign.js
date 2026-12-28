@@ -232,6 +232,20 @@
     try { if (SS.getItem('pk-office') || SS.getItem('pk-portal') || SS.getItem('pk-teacher') || LS.getItem('pk-gv')) return null; } catch (e) { return null; }
     var h = get(LS, 'pka-hs'); return h && h.name && h.cls ? h : null;
   }
+  /* một máy chỉ có một bé đang dùng: thẻ tên góc trái (pka-hs, vao-web.js) và tên ở link cô giao (pka-student) phải là cùng một bé, bé chọn tên sau cùng là đúng.
+     Pop-up lưu cả hai, nên khi lệch nhau thì pka-student là tên mới hơn. Bé chọn tên từ danh sách lớp → thẻ tên đổi theo; tên tự gõ (chưa khớp danh sách) → bỏ thẻ tên cũ để pop-up hỏi lại. */
+  function chuThuong(x) { return String(x || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function lopGon(c) { return String(c || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function goiLa(b) { return b.nick || b.name; }
+  function dongBo(lop) {
+    var h = get(LS, 'pka-hs'), s = get(LS, 'pka-student'); if (!s || !s.name) return;
+    lop = String(lop || '').split('·')[0].trim();
+    if (h && h.name && chuThuong(goiLa(h)) === chuThuong(goiLa(s)) && (chuThuong(h.name) === chuThuong(s.name) || lopGon(h.cls) === lopGon(lop))) return;
+    if (s.picked && s.nick && /\d/.test(lop) && !/^IELTS/i.test(lop)) {
+      put(LS, 'pka-hs', { name: s.name, nick: s.nick === s.name ? '' : s.nick, cls: lop, at: Date.now() });
+      try { LS.removeItem('pka-khach'); } catch (e) {}
+    } else if (h) try { LS.removeItem('pka-hs'); } catch (e) {}
+  }
   var sentState = {};   // label -> state
   var explicit = false;
 
@@ -302,6 +316,12 @@
     if (i >= 0) L.splice(i, 1);
     L.unshift(rec); put(LS, 'pka-my', L.slice(0, 60));
   }
+  /* link này là bài của bé nào (hai anh em có thể dùng chung máy): để nút "Về bài của…" không mở nhầm bài của bé khác */
+  function ghiChu() {
+    var L = myList(), k = okKey(), x = L.filter(function (y) { return y.k === k; })[0], t = student && chuThuong(goiLa(student));
+    if (!x || !t || (x.ai || []).indexOf(t) >= 0) return;
+    x.ai = (x.ai || []).concat(t).slice(-6); put(LS, 'pka-my', L);
+  }
   /* video + poster hướng dẫn làm bài (lam-bai/): chỉ tải khi bấm */
   function howTo(poster) {
     var d = BASE + '../lam-bai/', m = modal('<button type="button" class="pka-rx" aria-label="Đóng">×</button><h3>' + (poster ? 'Poster' : 'Video') + ' hướng dẫn</h3>' + (poster ?
@@ -330,10 +350,13 @@
   }
   /* bé rời bài (sang web luyện thi, Góc tự học…): nút nổi quay lại trang bài của bé (link cô giao gần nhất, trong 30 ngày) */
   function backHome() {
-    if (isOffice() || document.querySelector('.pka-back')) return;
-    var r = myList()[0]; if (!r || !r.href || Date.now() - (r.at || 0) > 30 * 864e5) return;
-    var st = get(LS, 'pka-student'), a = el('a', { class: 'pka-back', href: r.href });
-    a.textContent = '📚 Về bài của ' + (st && (st.nick || st.name) || 'con');
+    var cu = document.querySelector('.pka-back'); if (cu) cu.remove();
+    if (isOffice()) return;
+    var h = get(LS, 'pka-hs'), st = h && h.name ? h : get(LS, 'pka-khach') ? null : get(LS, 'pka-student'), t = st && chuThuong(goiLa(st));
+    var r = myList().filter(function (x) { return !t || (x.ai ? x.ai.indexOf(t) >= 0 : !st.cls || lopGon(x.c) === lopGon(st.cls)); })[0];
+    if (!r || !r.href || Date.now() - (r.at || 0) > 30 * 864e5) return;
+    var a = el('a', { class: 'pka-back', href: r.href });
+    a.textContent = '📚 Về bài của ' + (st ? goiLa(st) : 'con');
     document.body.appendChild(a);
   }
   function recProg(x) { var m = get(LS, 'pka-prog:' + x.r + '|' + x.c) || {}; return Math.min(Object.keys(m).length, x.n || 1); }
@@ -732,7 +755,7 @@
   /* mỗi lần mở link giao bài (mỗi tab) con xác nhận tên 1 lần; sang bài khác trong cùng link không hỏi lại */
   function okKey() { return A.root + '|' + (A.c || ''); }
   function nameOk() { return !!(student && student.name) && get(SS, 'pka-okname') === okKey(); }
-  function setStudent(s) { student = s; put(LS, 'pka-student', s); if (A) put(SS, 'pka-okname', okKey()); }
+  function setStudent(s) { student = s; put(LS, 'pka-student', s); if (A) { put(SS, 'pka-okname', okKey()); ghiChu(); dongBo(A.c); } }
   /* bảng tên hiện ngay (khóa trang), danh sách lớp tải xong thì điền vào; quá 6 giây hoặc lớp không có danh sách → nhập tay */
   function askName(after) {
     var m = modal('<img class="pka-hi" src="' + MASC + 'cheer.png" alt=""><h3 class="pka-hit">Con là bạn nào nè? 👋</h3><div class="pka-names"></div><p class="pka-his pka-wait">Đang tìm tên các bạn trong lớp…</p>' +
@@ -1336,7 +1359,7 @@
       var isHome = norm(location.href) === A.root && lessonLinks().length;
       khenSan();
       if (!nameOk()) askName(named);
-      else fillName();
+      else { fillName(); ghiChu(); }
       if (isHome) kidHome();
       vinhDanh(isHome);
       watch(); trangXem();
@@ -1345,7 +1368,8 @@
       viet();
     } else if (!isTeacher()) {
       hidePrint();
-      backHome();
+      if (get(LS, 'pka-hs')) dongBo((myList()[0] || {}).c);   /* máy đã lệch tên từ trước */
+      backHome(); document.addEventListener('pk:vao', backHome);
       if (!document.querySelector('.pka-gv')) {
         var k = el('button', { type: 'button', class: 'pka-gv', title: 'Chế độ giáo viên', 'aria-label': 'Chế độ giáo viên' }, '🔑');
         k.onclick = loginDialog;
