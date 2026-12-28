@@ -1046,3 +1046,237 @@ NEW['p8'] = dict(
            'the small <b>square</b> in front of the fountain.', 'The city has now set a <b>limit</b>.', 'tourists have paid two euros for a <b>ticket</b>.', 'stand in the square above for <b>free</b>.'],
        post='Is there a place in your country where visitors throw coins or leave something for good luck?'),
 )
+
+# ============================================================ c4 · Day 30 · chữa Mock test 4, kết thúc khóa
+S40 = [('Listening', 'correct answers out of 40'), ('Reading', 'correct answers out of 40'), ('Writing', 'band from your teacher'), ('Speaking', 'band from your teacher')]
+
+NEW['c4'] = dict(
+ title='Mock test 4: feedback and goals', en='Mock test 4: feedback and goals', boo='tick', unit=('7 + 8', 'Review and Mock test 4'), mins=[10, 20, 20, 20, 15, 5],
+ pages='Feedback on Mock test 4 · bring your marked test: Listening, Reading, Writing Task 1 and 2, and your Speaking notes',
+ path=['Mock test 4: your answers and your teacher’s comments',
+       'Four scores · the hardest questions again · a better paragraph · Part 2, second try · one goal for each skill',
+       'The next course, IELTS 5.0–5.5: Units 9 to 12'],
+ book='Keep your marked test in your file · Finish the pages of WB Units 7 and 8 that you have not done yet', app='Speaking app: record your new Part 2 talk about a journey that you will never forget',
+ cls=[
+  dict(t='page', group='Results', boo='report', title='My four scores', sub='Listening, Reading, Writing and Speaking · compare them with Mock test 3',
+       say='Mock test 4 was your first test with four listening parts. Today, you can see how far you have come since Mock test 3!',
+       blocks=[{'b': 'score4', 'tag': 'Step 1', 'title': 'Write your four scores of Mock test 4', 'key': 'mock4', 'r': '📝 Copy the scores from your test paper. They stay on this device, and you will see them again on the last page of today’s lesson.', 'rows': S40},
+               {'b': 'score4', 'tag': 'Step 2', 'title': 'Your scores of Mock test 3', 'key': 'mock3', 'r': '📝 These are the scores that you wrote on Day 15. Is the table empty? Copy them from the test in your file. Remember: Mock test 3 had 30 listening questions, not 40.', 'rows': S3},
+               {'b': 'text', 'html': '<h3>What do the numbers mean?</h3><p>Find your number of correct answers in the table. The band is on the left.</p>@bands:40:40'
+                                    '<p>These bands are a guide from our centre, not an official IELTS result. For Writing and Speaking, your teacher uses the four IELTS criteria and gives you one band for each skill.</p>'
+                                    '<h3>Talk to your partner</h3><ol class="cues"><li>Which skill went up the most since Mock test 3?</li><li>Which skill stayed the same or went down?</li><li>Look at your goals of Day 15. Which goal did you reach?</li></ol>'}]),
+  dict(t='listen', **{'from': (48, 0)}, group='Listening', title='Listening again – Catch the traps', sub='Ten short parts of Mock test 4 · 10 gaps',
+       say='In Parts 1 to 3, the wrong answer often comes first. In Part 4, nobody corrects the speaker: the answer is one word in a long sentence.',
+       rub='Listen to ten short parts of Mock test 4 again. Complete what the speakers say. Write ONE WORD OR A NUMBER for each gap.',
+       pre=[['“We used to meet on Mondays, but … now it’s every second Tuesday evening.” What do you write in the notes?', ['Mondays', 'Tuesday', 'both days'], 1, 'used to: chuyện ngày trước. Đáp án là thông tin hiện tại.'],
+            ['“One of them is the lighthouse … But most people don’t come for that.” Why do most visitors come?', ['for the lighthouse', 'for another reason, which comes next', 'for the postcards'], 1, 'But most people don’t come for that: đáp án ở câu sau.'],
+            ['Part 4 is a talk by one person. The notes use …', ['other words than the speaker', 'exactly the same sentences', 'only numbers'], 0, 'Ghi chú diễn đạt lại ý của bài nói. Chỉ từ cần điền là giống.']],
+       form='<h3>Part 1 · Riverbank Book Club</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 2<br>Answer: Tuesday</th><td>“We used to meet on {1}, but a lot of people couldn’t come.”</td></tr>\n'
+            '<tr><th>Question 5<br>Answer: 14</th><td>“There were {2} in the spring, and two more joined last week.”</td></tr>\n'
+            '<tr><th>Question 6<br>Answer: 18</th><td>“It was £ {3} a year when we paid for the library room.”</td></tr></tbody></table>\n'
+            '<h3>Part 2 · The ferry to Pine Island</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 3<br>Answer: B, birds</th><td>“One of them is the {4}, which is on every postcard. But most people don’t come for that.”</td></tr>\n'
+            '<tr><th>Question 4<br>Answer: A, four</th><td>“On the mainland, shops are open until {5}, but this one closes at four.”</td></tr>\n'
+            '<tr><th>Question 5<br>Answer: A, 5.30</th><td>“In summer, there’s a later one at {6}, but that doesn’t start until June.”</td></tr></tbody></table>\n'
+            '<h3>Part 3 · Museums at night</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 4<br>Answer: B, quiet</th><td>“Some of them came for the live {7}, and a few said that the tickets were cheaper.”</td></tr>\n'
+            '<tr><th>Question 6<br>Answer: 12</th><td>“How long will you speak? {8} minutes is the maximum.”</td></tr></tbody></table>\n'
+            '<h3>Part 4 · The travel guide</h3><table class="form"><tbody>\n'
+            '<tr><th>Question 2<br>Answer: pocket</th><td>“They were not {9}, and they fitted in a pocket.”</td></tr>\n'
+            '<tr><th>Question 6<br>Answer: money</th><td>“The old guides, with their expensive {10}, were useless for them.”</td></tr></tbody></table>',
+       ans=[['Mondays', 'Monday'], ['twelve', '12'], ['25', 'twenty-five'], ['lighthouse'], ['six', '6'], ['eight', '8'], ['music'], ['Fifteen', 'fifteen', '15'], ['heavy'], ['hotels']],
+       ex=['<b>Mondays</b> là ngày họp trước kia (used to). Bây giờ là Tuesday.', 'Mùa xuân có <b>twelve</b> người, thêm hai người nữa là fourteen.', '<b>£25</b> là giá cũ. Bây giờ chỉ còn £18.', 'Hòn đảo nổi tiếng vì <b>lighthouse</b>, nhưng phần lớn khách tới để xem chim.',
+           'Cửa hàng trên đất liền mở tới <b>six</b>. Cửa hàng trên đảo đóng lúc four.', 'Chuyến lúc <b>eight</b> chỉ có từ tháng Sáu. Hôm nay chuyến cuối là 5.30.', 'Một số người tới vì live <b>music</b>, nhưng phần lớn thích phòng yên tĩnh.',
+           '<b>Fifteen</b> phút là tối đa. Hai bạn dự định nói twelve phút.', 'Sách nhỏ, không <b>heavy</b>, nên bỏ vừa túi áo (pocket).', 'Sách cũ giới thiệu <b>hotels</b> đắt tiền, vô dụng với người trẻ có ít money.'],
+       audio=[['Woman', 'We used to meet on Mondays, but a lot of people couldn’t come. So now it’s every second Tuesday evening.'],
+              ['Woman', 'There were twelve in the spring, and two more joined last week, so we’re fourteen now.'],
+              ['Woman', 'It was £25 a year when we paid for the library room. The bakery is cheaper, so now it’s only £18. Tea and coffee are included.'],
+              ['Man', 'The island is famous for two things. One of them is the lighthouse, which is on every postcard. But most people don’t come for that. They come in spring to see the seabirds. Thousands of them build their nests on the cliffs in the north, and you can get quite close with a guide.'],
+              ['Man', 'If you’re staying the night, please remember that there’s only one shop. On the mainland, shops are open until six, but this one closes at four in the afternoon. So buy your food early, or you’ll have biscuits for dinner.'],
+              ['Man', 'The last ferry back leaves at half past five. In summer, there’s a later one at eight, but that doesn’t start until June. If you miss the boat today, you’ll need a bed for the night, and the hotel has only nine rooms.'],
+              ['Daniel', 'We asked sixty visitors. Some of them came for the live music, and a few said that the tickets were cheaper.'],
+              ['Lucy', 'But most of them said the same thing. In the evening, there are no school groups, and the rooms are quiet. They loved that.'],
+              ['Man', 'How long will you speak? Fifteen minutes is the maximum.'], ['Daniel', 'We’ve planned twelve, so there’s time for questions.'],
+              ['Woman', 'Then the railway arrived, and suddenly teachers, doctors and shopkeepers could travel, too. They had no friends in Italy or Switzerland, so they needed help. In the 1830s, a German publisher began to print small red books. They were not heavy, and they fitted in a pocket. That was new. The older travel books were so large that people left them at home.'],
+              ['Woman', 'The next big change came in the 1950s and 1960s, when cheap flights made it possible to travel to other continents. Young people wanted to see the world, but they had very little money. The old guides, with their expensive hotels, were useless for them. So a new kind of guide appeared. It told you where to find a bed for two dollars and which bus to take. One of the most famous was written by a young couple at their kitchen table, and they sold the first copies by hand.']],
+       post='Which trap caught you in the test? Show your partner the question on your test paper.'),
+  dict(t='read', **{'from': (47, 'hw', 5)}, timer=12, group='Reading', title='Reading again – Find the evidence', sub='Passage 3 of Mock test 4 · 10 gaps · 12 minutes',
+       say='“Pen or keyboard?” has four people with four opinions. Today, you find the words that gave each answer.',
+       pre=[['Matching features: what do you look for first?', ['the names of the people in the passage', 'the longest paragraph', 'the last sentence'], 0, 'Tìm tên người trong bài trước.'],
+            ['The statement says “were happy about the pencil”. The passage says “teachers complained”. The answer is …', ['TRUE', 'FALSE', 'NOT GIVEN'], 1, 'complained: phàn nàn. Trái với đề: FALSE.'],
+            ['The passage does not say which method the students preferred. The answer is …', ['TRUE', 'FALSE', 'NOT GIVEN'], 2, 'Bài không nhắc tới: NOT GIVEN.']],
+       ev=['Half of them think that handwriting belongs in a museum', 'teachers complained that children would become lazy', 'adults write nothing by hand except a shopping list and their signature',
+           'by pressing a key', 'That seems to prepare it for reading', 'The laptop group wrote down far more words', 'so you are forced to choose what is important',
+           'these experiments were small', 'My hand could not keep up with my head', 'It only has to be fast enough and easy to read'],
+       qtitle='Questions 1–10', rub='These sentences explain the answers of the test. Complete each sentence with ONE WORD from the passage.',
+       qs='<div class="notes"><h3>Why was that the answer?</h3>'
+          '<p><b>Test question 4: A, Maria Lopez</b></p><ul><li>Half of the parents think that handwriting belongs in a {1}. The other half are afraid.</li></ul>'
+          '<p><b>Test question 6: FALSE</b></p><ul><li>The teachers {2} that children would become lazy, so they were not happy.</li></ul>'
+          '<p><b>Test question 11: signature</b></p><ul><li>Adults write {3} by hand except a shopping list and their signature.</li></ul>'
+          '<p><b>Test question 7: TRUE</b></p><ul><li>The third group learned the letters by pressing a {4}.</li></ul>'
+          '<p><b>Test question 1: B, Dr Karen Holt</b></p><ul><li>Forming a letter by hand seems to {5} the brain for reading.</li></ul>'
+          '<p><b>Test question 8: TRUE</b></p><ul><li>The laptop group wrote down far more {6}.</li></ul>'
+          '<p><b>Test question 3: C, Professor Daniel Voss</b></p><ul><li>People who write by hand are forced to {7} what is important.</li></ul>'
+          '<p><b>Test question 5: D, Sam Avery</b></p><ul><li>He points out that the experiments were {8}.</li></ul>'
+          '<p><b>Test question 2: D, Sam Avery</b></p><ul><li>At school, his {9} could not keep up with his head.</li></ul>'
+          '<p><b>Test question 10: FALSE</b></p><ul><li>Handwriting only has to be fast enough and {10} to read.</li></ul></div>',
+       ans=[['museum'], ['complained'], ['nothing'], ['key'], ['prepare'], ['words'], ['choose'], ['small'], ['hand'], ['easy']],
+       ex=['belongs in a <b>museum</b>: một nửa nghĩ thế này, nửa kia nghĩ khác = parents do not agree.', 'teachers <b>complained</b>: trái với “were happy”.', 'write <b>nothing</b> by hand except … = only use a pen for …',
+           'by pressing a <b>key</b> = used a keyboard.', 'to <b>prepare</b> it for reading = to get ready for reading.', 'far more <b>words</b> = wrote more.', 'forced to <b>choose</b> what is important = have to decide what matters.',
+           'these experiments were <b>small</b> = did not include many people.', 'My <b>hand</b> could not keep up with my head = using a pen was a serious problem.', 'fast enough and <b>easy</b> to read: không cần đẹp.'],
+       post='Look at your test paper. For each wrong answer in Passage 3, underline the evidence in the passage.'),
+  dict(t='page', group='Writing', boo='write', title='Writing – My weakest paragraph, again', sub='Use your teacher’s comments · rewrite one paragraph of Mock test 4',
+       say='Do not rewrite the whole test. Choose the one paragraph that lost the most marks, and make it strong.',
+       blocks=[{'b': 'text', 'html': '<h3>Three steps</h3><ol class="cues"><li><b>Read</b> all your teacher’s comments on Task 1 and Task 2.</li><li><b>Choose</b> the paragraph with the most comments. It can be from Task 1 or from Task 2.</li>'
+                                    '<li><b>Ask</b> four questions about this paragraph:</li></ol><ul class="cues"><li>Does it do its job? (introduction, overview, body or conclusion)</li><li>Task 1: is every number the same as in the graph? Task 2: does each body paragraph answer one of the two questions?</li>'
+                                    '<li>Does it have at least two formulas of Units 7 and 8?</li><li>Are the verbs correct?</li></ul>'},
+               {'b': 'write', 'tag': 'Rewrite', 'title': 'My new paragraph', 'min': 50, 'model': '@mock', 'of': 48,
+                'task': '<p><b>Task 1:</b> The graph below shows where visitors to Corva Island stayed from 2000 to 2025.</p>'
+                        '<p><b>Task 2:</b> In many countries, people read fewer books than they did in the past. Why is this happening? What can be done to encourage people to read more?</p><p>Rewrite <b>ONE</b> paragraph of your test.</p>',
+                'steps': [('My teacher’s comments', 'Copy the two most important comments about this paragraph.', 8), ('My new paragraph', 'Write the whole paragraph again. Change every sentence that your teacher marked.', 42)],
+                'check': ['I chose the paragraph with the most comments', 'I changed every sentence that my teacher marked', 'I used at least two formulas of Units 7 and 8', 'I checked my verbs and my spelling']}]),
+  dict(t='page', group='Speaking', boo='speak', title='Speaking Part 2 – Second try', sub='The cue card of Mock test 4 again · with ideas and a sample answer',
+       say='Same card, better talk! Look at your teacher’s notes, plan with the table, then speak for two full minutes.',
+       blocks=[{'b': 'text', 'html': '<h3>Before you speak again</h3><ol class="cues"><li>Read your teacher’s Speaking notes. What was the main problem: time, ideas, words or grammar?</li><li>In the table below, choose one idea in each box.</li>'
+                                    '<li>Tell your partner what you are going to do better this time.</li></ol>'},
+               {'b': 'cue', 'name': 'Mock test 4 · Part 2 again', 'title': 'Describe a journey that you will never forget.', 'last': 'why you will never forget it',
+                'points': [('Where you went', ['I went to| Sa Pa, a small town in the mountains.', 'It was| a school trip at the end of Grade 9.']),
+                           ('Who you travelled with', ['I travelled with| my class and two teachers.', 'There were| thirty of us on one bus.']),
+                           ('What happened on the way', ['On the way,| our bus broke down on a narrow road.', 'We had to| walk the last three kilometres in the rain.'])],
+                'aime': (['I will never forget this journey for| one simple reason.'],
+                         ['It was| the first time that I travelled without my parents.', 'It was| cold, wet and completely dark.', 'There was| a spectacular view when the sun came up.'],
+                         ['I felt| afraid at first, but then we started to sing.', 'I enjoyed| the hot soup that our host family gave us.', 'Personally, I think| a journey is better when something goes wrong.'],
+                         ['For example,| nobody remembers the museum that we visited the next day.', 'In the past,| I used to hate walking.', 'Nowadays,| I go hiking with the same friends every summer.', 'In the future,| I would like to go back, by bus if possible.']),
+                'sample': '**I went to** Sa Pa, a small town in the mountains. **It was** a school trip at the end of Grade 9. **I travelled with** my class and two teachers, and **there were** thirty of us on one bus.\n'
+                          '**On the way,** our bus broke down on a narrow road, and **we had to** walk the last three kilometres in the rain.\n'
+                          '**I will never forget this journey for** one simple reason: **it was** the first time that I travelled without my parents. **It was** cold, wet and completely dark, and **I felt** afraid at first, but then we started to sing. '
+                          '**I enjoyed** the hot soup that our host family gave us, and **there was** a spectacular view when the sun came up.\n'
+                          '**Personally, I think** a journey is better when something goes wrong. **For example,** nobody remembers the museum that we visited the next day. **In the past,** I used to hate walking. **Nowadays,** I go hiking with the same friends every summer.'},
+               {'b': 'timer'},
+               {'b': 'text', 'html': '<h3>Your partner checks</h3><ul class="cues"><li>The talk is longer than in the test. Aim for two minutes.</li><li>All four points are there.</li><li>There are at least three past simple verbs, one sentence with <b>who</b>, <b>which</b> or <b>where</b>, and three words of Units 7 and 8.</li></ul>'
+                                    '<p>Then change roles.</p>'}]),
+  dict(t='page', group='Goals', boo='trophy', title='My goals for the next course', sub='One small goal for each skill · what comes next',
+       say='You have finished the course IELTS 4.5–5.0. Well done! Now choose four small goals to take with you.',
+       blocks=[{'b': 'score4', 'tag': 'Now', 'title': 'My scores in Mock test 4', 'key': 'mock4', 'r': '📝 These are the scores that you wrote at the start of the lesson. You can still change them.', 'rows': S40},
+               {'b': 'write', 'tag': 'Next', 'title': 'One goal for each skill', 'min': 24,
+                'task': '<p>Write <b>one goal for each skill</b> for the next course. Start with <b>I will …</b></p><p><b>Good goals are small and clear:</b></p>'
+                        '<ul><li>I will read the notes of Part 4 and guess the kind of word before I listen.</li><li>I will give each reading passage twenty minutes and then move on.</li><li>I will find the turning point of a line graph before I write.</li>'
+                        '<li>I will compare the past and the present in one Part 3 answer every day.</li></ul>',
+                'steps': [('Listening', 'What cost you marks: Part 4, changed answers or spelling?', 6), ('Reading', 'Time, Passage 3, Matching features or True / False / Not Given?', 6),
+                          ('Writing', 'Look at your teacher’s comments again.', 6), ('Speaking', 'Longer answers, better words or clearer sounds?', 6)],
+                'check': ['Each goal starts with <b>I will</b>', 'Each goal says what I will do and how often', 'I showed my goals to my teacher'],
+                'model': '<p><b>Listening:</b> I will listen to one short talk in English every week and write notes with ten key words.</p><p><b>Reading:</b> I will underline the names in the passage before I answer a Matching features task.</p>'
+                         '<p><b>Writing:</b> I will answer both questions of a two-question essay in my introduction.</p><p><b>Speaking:</b> I will record one Part 2 talk every week and check that it is two minutes long.</p>'},
+               {'b': 'text', 'html': '<h3>What comes next: IELTS 5.0–5.5</h3><p>The next course has 30 lessons, like this one. You keep all your words and all your formulas, and you add new ones.</p>'
+                                    '<ul class="cues"><li><b>Topics:</b> Every drop counts · Building design · Starting somewhere new · It’s good for you! (Units 9 to 12).</li><li><b>Writing Task 1:</b> processes, diagrams and maps, and reports about two different charts.</li>'
+                                    '<li><b>Writing Task 2:</b> essays that discuss two views and give your opinion. At the end, you will know all four types of essay.</li><li><b>Listening and Reading:</b> full tests. Mock tests 5 and 6 have four listening parts and three reading passages.</li>'
+                                    '<li><b>Speaking:</b> full Part 3 answers with a direct answer, an explanation, an example and a comparison.</li></ul><p>Keep your test papers and your goals in your file. You will look at them again in the next course.</p>'}])],
+ hw=[
+  dict(t='page', group='Review', boo='tick', title='Reading skills – True, False or Not Given?', sub='Two short texts · check every statement against the text · 20 questions',
+       say='FALSE means that the text says the opposite. NOT GIVEN means that the text says nothing about it. Do not use what you know about the world!',
+       blocks=[{'b': 'text', 'html': '<h3>Text 1 · The bookshop on the water</h3><p>Megan Stokes sells books from an old boat on a canal in the north of England. The boat is twenty metres long, and it holds about 4,000 second-hand books. Megan bought it eleven years ago, after she lost her job in a bank. '
+                                    'In winter, the shop is so cold that she wears two coats, and customers get a free cup of tea. She does not sell books online, because she wants people to come in and talk. Last year, a storm damaged the roof, and readers from nine countries sent money for the repairs.</p>'},
+               {'b': 'set', 'tag': 'Text 1', 'title': 'True, False or Not Given? · 10 questions', 'r': '🔎 Choose TRUE, FALSE or NOT GIVEN.',
+                'qs': [('Megan’s shop is on a river.', 'FALSE|TRUE|NOT GIVEN', 'on a canal: trái với đề.'),
+                       ('The boat holds about 4,000 books.', 'TRUE|FALSE|NOT GIVEN', 'it holds about 4,000 second-hand books.'),
+                       ('All the books in the shop are new.', 'FALSE|TRUE|NOT GIVEN', 'second-hand books: sách cũ.'),
+                       ('Megan used to work in a bank.', 'TRUE|FALSE|NOT GIVEN', 'after she lost her job in a bank.'),
+                       ('Megan bought the boat from a friend.', 'NOT GIVEN|TRUE|FALSE', 'Bài không nói cô mua thuyền của ai.'),
+                       ('In winter, customers have to pay for their tea.', 'FALSE|TRUE|NOT GIVEN', 'a free cup of tea.'),
+                       ('Megan sells most of her books on the internet.', 'FALSE|TRUE|NOT GIVEN', 'She does not sell books online.'),
+                       ('The storm happened in winter.', 'NOT GIVEN|TRUE|FALSE', 'Bài chỉ nói last year, không nói mùa nào.'),
+                       ('People from other countries helped to pay for the roof.', 'TRUE|FALSE|NOT GIVEN', 'readers from nine countries sent money.'),
+                       ('Megan wants to open a second shop.', 'NOT GIVEN|TRUE|FALSE', 'Bài không nhắc tới kế hoạch này.')]},
+               {'b': 'text', 'html': '<h3>Text 2 · The man in the clock tower</h3><p>Every Sunday, 78-year-old Paul Ferris climbs the 142 steps of the clock tower in his town and waits for visitors. He is not paid, and the tour is free. Paul worked as a postman for forty years, so he knows every street that can be seen from the top. '
+                                    'He tells stories about the houses, not about dates. Children like his tours best, because he lets them ring the small bell. The town council wanted to close the tower three years ago, but two thousand people signed a letter, and it stayed open.</p>'},
+               {'b': 'set', 'tag': 'Text 2', 'title': 'True, False or Not Given? · 10 questions', 'r': '🔎 Choose TRUE, FALSE or NOT GIVEN.',
+                'qs': [('Paul Ferris is seventy-eight years old.', 'TRUE|FALSE|NOT GIVEN', '78-year-old Paul Ferris.'),
+                       ('The clock tower has more than 200 steps.', 'FALSE|TRUE|NOT GIVEN', 'the 142 steps.'),
+                       ('Visitors pay Paul at the end of the tour.', 'FALSE|TRUE|NOT GIVEN', 'He is not paid, and the tour is free.'),
+                       ('Paul used to deliver letters.', 'TRUE|FALSE|NOT GIVEN', 'worked as a postman for forty years.'),
+                       ('Paul was born in the town.', 'NOT GIVEN|TRUE|FALSE', 'Bài không nói ông sinh ra ở đâu.'),
+                       ('His tours are mainly about dates.', 'FALSE|TRUE|NOT GIVEN', 'stories about the houses, not about dates.'),
+                       ('Children are allowed to ring a bell.', 'TRUE|FALSE|NOT GIVEN', 'he lets them ring the small bell.'),
+                       ('The tower is the oldest building in the town.', 'NOT GIVEN|TRUE|FALSE', 'Bài không so sánh tháp với các tòa nhà khác.'),
+                       ('The town council closed the tower three years ago.', 'FALSE|TRUE|NOT GIVEN', 'wanted to close … and it stayed open.'),
+                       ('Two thousand people signed a letter to keep the tower open.', 'TRUE|FALSE|NOT GIVEN', 'two thousand people signed a letter, and it stayed open.')]}]),
+  dict(t='page', group='Writing', boo='write', title='Writing Task 2 – Holidays as a volunteer (Body 2 and conclusion)', sub='Formulas 10–12 · 12 questions · finish the essay of Day 26',
+       say='On Day 26, you wrote the introduction and Body 1. Today, you answer the second question and finish the essay!',
+       blocks=[{'b': 'text', 'html': '<h3>The question</h3><p><b>More and more people spend their holidays as volunteers, for example on a farm or in a nature park. Why do they choose this kind of holiday? What effects does it have on the places that they visit?</b></p>'},
+               {'b': 'set', 'tag': 'Step 1', 'title': 'The effects and the conclusion · 12 questions',
+                'qs': [('This kind of holiday has [[both]] positive and negative effects on the places that volunteers visit.', 'Công thức 10: mở Body 2 bằng cả hai mặt.'),
+                       ('On the one [[hand]], small farms and parks get help at the busiest time of the year.', 'On the one hand: một mặt.'),
+                       ('A farmer ___ fruit must be picked in two weeks cannot do the work alone.', 'whose|who|which', 'whose + danh từ: của người đó.'),
+                       ('For [[instance|example]], a family in my village was able to save its whole harvest last summer because six volunteers came.', 'For instance = For example.'),
+                       ('On the [[other]] hand, volunteers are not always useful.', 'Công thức 11: On the other hand.'),
+                       ('Some of them have ___ little experience that the hosts must teach them everything.', 'so|such|very', 'so little + danh từ không đếm được + that.'),
+                       ('In some villages, there are so ___ volunteers that local workers lose their jobs.', 'many|much|more', 'so many + danh từ đếm được số nhiều.'),
+                       ('As a [[result]], a project can cost the hosts more time than it saves.', 'As a result: kết quả là.'),
+                       ('In [[conclusion]], people choose volunteer holidays because of new experiences and low costs.', 'Công thức 12: In conclusion, …'),
+                       ('The conclusion gives …', 'a short answer to both questions.|a new reason.|a new example.', 'Kết bài trả lời ngắn gọn cả hai câu hỏi, không thêm ý mới.'),
+                       ('[[If]] hosts choose their volunteers carefully, both sides will be happy.', 'Câu cuối: một suy nghĩ với if.'),
+                       ('~Although volunteers want to help, they are not always useful.', 'Công thức 6: Although + câu, + câu.')]},
+               {'b': 'write', 'tag': 'Step 2', 'title': 'Write Body 2 and the conclusion', 'min': 120,
+                'task': '<p><b>More and more people spend their holidays as volunteers, for example on a farm or in a nature park. Why do they choose this kind of holiday? What effects does it have on the places that they visit?</b></p>'
+                        '<p>You wrote the introduction and Body 1 on Day 26. Now write <b>Body 2</b> (the effects) and the <b>conclusion</b>.</p>',
+                'steps': [['Body 2: the effects', '**This kind of holiday has both** … **effects on** … · **On the one hand,** … · **For instance,** … · **On the other hand,** … **so little … that** … · **As a result,** …', 85],
+                          ['Conclusion', '**In conclusion,** … **because of** …**, and this** … · **If** …**, both sides will** …', 35]],
+                'check': ['One good effect and one bad effect', 'One example from real life', 'The conclusion answers both questions', 'No new ideas in the conclusion'],
+                'model': '<p>This kind of holiday has both positive and negative effects on the places that volunteers visit. On the one hand, small farms and parks get help at the busiest time of the year. A farmer whose fruit must be picked in two weeks cannot do the work alone. '
+                         'For instance, a family in my village was able to save its whole harvest last summer because six volunteers came. On the other hand, volunteers are not always useful. Some of them have so little experience that the hosts must teach them everything. '
+                         'As a result, a project can cost the hosts more time than it saves.</p>'
+                         '<p>In conclusion, people choose volunteer holidays because of new experiences and low costs, and this brings both help and problems to the places that they visit. If hosts choose their volunteers carefully, both sides will be happy.</p>'}]),
+  dict(t='dict', title='The end of the second course', segs=[[['Teacher', 'You have finished [[thirty]] lessons.']], [['Student', 'My Reading score went up by [[four]].']],
+                                                            [['Teacher', 'Your [[overview]] has no numbers. Well done!']], [['Student', 'I still find Part 4 [[difficult]].']],
+                                                            [['Teacher', 'Then write a small, clear [[goal]].']], [['Teacher', 'See you in the next [[course]]!']]]),
+  dict(t='warm', title='Word review', sub='12 words of Units 7 and 8', say='Twelve words about books and travel. Take them with you to the next course!',
+       words=['literacy', 'publish', 'deadline', 'certificate', 'concentrate', 'genre', 'destination', 'landmark', 'ancient', 'damage', 'tradition', 'respect'])],
+ lis=dict(t='listen', title='Extra listening – The story of the postcard', sub='Note completion · 10 questions', say='This is like Part 4 of the test: one speaker, one topic, ten notes. Read the notes first and guess the kind of word!',
+       rub='Complete the notes. Write ONE WORD OR A NUMBER for each answer.',
+       pre=[['This is like Part 4 of the test. How many speakers are there?', ['one', 'two', 'three'], 0, 'Part 4: một người nói về một chủ đề.'],
+            ['In Part 4, the notes …', ['follow the order of the talk', 'are in no order', 'start at the end of the talk'], 0, 'Ghi chú đi theo thứ tự bài nói.'],
+            ['Gap 2 – “cost ___ as much as a letter”. Which word fits?', ['half', 'cheap', 'money'], 0, 'half as much as: bằng một nửa.']],
+       form='<div class="notes"><h3>The story of the postcard</h3><p><b>The first postcards</b></p><ul><li>first sold in Austria in {1}</li><li>cost {2} as much as a letter</li><li>people worried that the {3} would read their messages</li></ul>'
+            '<p><b>Pictures arrive</b></p><ul><li>1889: visitors posted cards from the top of a famous {4} in Paris</li><li>early cards: the message was on the same side as the {5}</li></ul>'
+            '<p><b>The golden age, 1900 to 1914</b></p><ul><li>in big cities, the post arrived {6} times a day</li><li>people used cards as we use text {7} today</li><li>many families kept their cards in an {8}</li></ul>'
+            '<p><b>Today</b></p><ul><li>main reason for fewer cards: the {9} on our phones</li><li>a card is special because somebody wrote it by {10}</li></ul></div>',
+       ans=[['1869'], ['half'], ['postman'], ['tower'], ['picture'], ['six', '6'], ['messages'], ['album'], ['camera'], ['hand']],
+       ex=['The first postcards were sold in Austria in <b>1869</b>.', 'a card cost <b>half</b> as much as a letter.', 'Many people worried that the <b>postman</b> would read their messages.', 'a famous <b>tower</b> opened in Paris.', 'on the same side as the <b>picture</b>.',
+           'the post arrived <b>six</b> times a day.', 'as we use text <b>messages</b> today.', 'kept their cards in an <b>album</b>.', 'The main reason is the <b>camera</b> on our phones.', 'wrote it by <b>hand</b>.'],
+       audio=[['Man', 'Good afternoon. Today, I’d like to tell you the story of something small and cheap that you can buy in every tourist shop: the postcard.'],
+              ['Man', 'The first postcards were sold in Austria in 1869. They had no picture at all. One side was for the address, and the other side was for a short message. People loved them for a simple reason: a card cost half as much as a letter.'],
+              ['Man', 'Not everybody was happy, however. A letter is closed, but a card is open. Many people worried that the postman would read their messages, and some newspapers even called the postcard dangerous.'],
+              ['Man', 'Pictures arrived about twenty years later. In 1889, a famous tower opened in Paris, and visitors could buy a card with a picture of it and post it from the top. Thousands did, and the picture postcard became the first modern souvenir.'],
+              ['Man', 'These early cards look strange to us. The back was only for the address, so people had to write their message on the same side as the picture, in the small white space around it.'],
+              ['Man', 'The years between 1900 and 1914 were the golden age of the postcard. In big cities, the post arrived six times a day, so a card that you posted at breakfast was often read before lunch. People used postcards as we use text messages today. “Arriving at four. Please meet me at the station.”'],
+              ['Man', 'Collecting cards became a popular hobby, too. Many families kept their cards in an album, and they showed it to their guests on Sunday afternoons.'],
+              ['Man', 'And today? We send far fewer cards than our grandparents did. The main reason is the camera on our phones. Why buy a picture of a beach if you can send your own in two seconds?'],
+              ['Man', 'But the postcard hasn’t disappeared. A photo on a screen is forgotten by the evening. A card is different. Somebody chose it, wrote it by hand and walked to a postbox for you. That’s why so many of us still keep them on the fridge.']],
+       post='When did you last send or receive a postcard? Who was it from?'),
+ red=dict(t='read', timer=20, title='Extra reading – Does listening count as reading?', sub='Matching features, True / False / Not Given, Sentence completion · 13 questions · 20 minutes',
+       say='This passage has the same question types as Passage 3 of Mock test 4. Twenty minutes, and find the names first!',
+       pre=[['Matching features: there are five statements and three people. So …', ['some people are used more than once', 'two statements have no answer', 'every person is used only once'], 0, 'Có người được dùng nhiều lần.'],
+            ['The statement says “Everybody agreed”. The passage says that one member laughed at the idea. The answer is …', ['TRUE', 'FALSE', 'NOT GIVEN'], 1, 'Có người không đồng ý: trái với đề.'],
+            ['“ONE WORD ONLY”: which answer is correct?', ['finger', 'a finger', 'with a finger'], 0, 'Chỉ một từ.']],
+       ptitle='Does listening count as reading?',
+       text='<p><b>A</b> &nbsp;On her way to work, <span class="ev" data-q="6">Emma Fischer “reads” about forty novels a year</span> without opening a single book. She listens to them in the car. When she told her book club, <span class="ev" data-q="7">one member laughed and said that listening was cheating</span>. The discussion that followed lasted all evening, and it is going on in many countries. Sales of audiobooks have grown every year for more than a decade, and people want to know: does listening count?</p>\n'
+            '<p><b>B</b> &nbsp;Dr Paul Ritter, who studies how the brain understands language, thinks that it does. In one of his experiments, one group read a story on paper, and another group listened to it. Afterwards, <span class="ev" data-q="10">both groups answered the same questions</span>, and their results were almost the same. “<span class="ev" data-q="2">For a simple story, the brain does not care how the words arrive</span>,” he says. He adds, however, that readers of difficult texts have one advantage: <span class="ev" data-q="5">they can stop and go back</span>. Listeners rarely do.</p>\n'
+            '<p><b>C</b> &nbsp;The primary school teacher Ruth Calder sees a danger. “Children must learn to read with their eyes first,” she says. “<span class="ev" data-q="3">Spelling and punctuation cannot be heard.</span>” In her class, audiobooks are allowed only together with the printed text: <span class="ev" data-q="11">the children listen and follow the lines with a finger</span>. <span class="ev" data-q="8">She has noticed that weak readers enjoy this</span>, because for once they are not the slowest in the room.</p>\n'
+            '<p><b>D</b> &nbsp;The novelist James Okello welcomes every listener. For thousands of years, he points out, <span class="ev" data-q="1">stories were told aloud around a fire, and reading in silence is a much younger habit</span>. He records his own books, and he often changes a sentence afterwards. “<span class="ev" data-q="12">If I cannot say it easily, it is badly written.</span>” His only complaint is about speed. Many apps let people listen at double speed, and <span class="ev" data-q="4">he believes that nobody can enjoy a story in that way</span>.</p>\n'
+            '<p><b>E</b> &nbsp;For some people, the question has a simple answer. People who are blind, people with dyslexia and older people with weak eyes have always depended on recorded books. For them, an audiobook is not the easy way. <span class="ev" data-q="13">It is the only way.</span></p>\n'
+            '<p><b>F</b> &nbsp;Perhaps the book club asked the wrong question. Listening and reading are different skills, and most of us need both. Emma Fischer has found her own answer. She now buys the paper book of every novel that she loved in the car, and reads it a second time, with a pencil in her hand.</p>',
+       qtitle='Questions 1–5', rub='Match each statement with the correct person, A, B or C. You can use a letter more than once.',
+       qs='<ul class="notes"><li>A &nbsp;Dr Paul Ritter</li><li>B &nbsp;Ruth Calder</li><li>C &nbsp;James Okello</li></ul>'
+          '<p>{1} Stories were heard long before people read them in silence.</p><p>{2} For easy texts, listening and reading give the same result.</p><p>{3} Some parts of writing can only be learned with the eyes.</p><p>{4} Listening too fast spoils a story.</p><p>{5} Readers can return to a difficult part more easily than listeners.</p>'
+          '<h3>Questions 6–9</h3><p>Do the statements agree with the passage? Choose TRUE, FALSE or NOT GIVEN.</p>'
+          '<div class="tfq"><p>{6:no} Emma Fischer listens to about forty novels a year.</p>{6:tf}</div><div class="tfq"><p>{7:no} Everybody in Emma’s book club agreed that listening is reading.</p>{7:tf}</div>'
+          '<div class="tfq"><p>{8:no} Weak readers in Ruth Calder’s class like listening while they follow the text.</p>{8:tf}</div><div class="tfq"><p>{9:no} James Okello earns more money from audiobooks than from printed books.</p>{9:tf}</div>'
+          '<h3>Questions 10–13</h3><p>Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.</p>'
+          '<p>In Dr Ritter’s experiment, both groups answered the same {10}.</p><p>In Ruth Calder’s class, children follow the lines of the text with a {11}.</p><p>James Okello changes a sentence if he cannot {12} it easily.</p><p>For blind people, an audiobook is the {13} way to enjoy a book.</p>',
+       ans=[['C'], ['A'], ['B'], ['C'], ['A'], ['TRUE'], ['FALSE'], ['TRUE'], ['NOT GIVEN'], ['questions'], ['finger'], ['say'], ['only']],
+       ex=['James Okello: stories were told aloud around a fire: <b>C</b>.', 'Dr Ritter: the brain does not care how the words arrive: <b>A</b>.', 'Ruth Calder: Spelling and punctuation cannot be heard: <b>B</b>.', 'James Okello: nobody can enjoy a story in that way: <b>C</b>.',
+           'Dr Ritter: they can stop and go back: <b>A</b>.', '“reads” about forty novels a year … She listens to them in the car.', 'one member laughed and said that listening was cheating: trái với đề.', 'weak readers enjoy this.', 'Bài không nói gì về thu nhập của ông.',
+           'both groups answered the same <b>questions</b>.', 'follow the lines with a <b>finger</b>.', 'If I cannot <b>say</b> it easily, it is badly written.', 'It is the <b>only</b> way.'],
+       post='Do you think that listening to a book is the same as reading it? Give one reason.'),
+)

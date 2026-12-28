@@ -186,11 +186,13 @@ def moi(key, k, n, DAYS, truoc):
             for b in x.get('blocks', []):
                 if b.get('model') == '@mock':   # bài mẫu của đề thi thử: lấy nguyên từ đề
                     o = DAYS[b['of'] - 1]; ms = [(y['title'].replace('Test – ', ''), c['model']) for p in ('cls', 'hw') for y in o[p] for c in y.get('blocks', []) if c['b'] == 'write' and y['title'].startswith('Test – ')]
-                    b['model'] = ''.join(f'<p><b>Sample answer · {t}</b></p>{m}' for t, m in ms); b['chart'] = next(c['chart'] for y in o['cls'] for c in y.get('blocks', []) if c['b'] == 'write' and c.get('chart'))
+                    b['model'] = ''.join(f'<p><b>Sample answer · {t}</b></p>{m}' for t, m in ms)
+                    ch = next((c['chart'] for p in ('cls', 'hw') for y in o[p] for c in y.get('blocks', []) if c['b'] == 'write' and c.get('chart')), None)   # biểu đồ Task 1 của đề (Mock 4: Task 1 nằm ở phần về nhà)
+                    if ch: b['chart'] = ch
                 if b['b'] == 'text' and '@bands' in b.get('html', ''):
                     b['html'] = re.sub(r'@bands:(\d+):(\d+)', lambda m: band_table(int(m[1]), int(m[2])), b['html'])
             if x.get('from'):   # bài đọc hoặc bài nghe của đề thi thử dùng lại để chữa: lấy nguyên văn từ đề, chỉ đánh dấu chứng cứ theo câu hỏi mới
-                dn, pi = x.pop('from'); o = DAYS[dn - 1]['cls'][pi]
+                dn, *vt = x.pop('from'); o = DAYS[dn - 1][vt[0] if len(vt) == 2 else 'cls'][vt[-1]]   # (Day cũ, vị trí) hoặc (Day cũ, 'hw', vị trí)
                 if x['t'] == 'read':
                     t = re.sub(r'</?span[^>]*>', '', o['text']); x['ptitle'] = o['ptitle']
                     for q, ph in enumerate(x.pop('ev'), 1):
