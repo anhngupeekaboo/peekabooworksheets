@@ -8,7 +8,7 @@ const T={
  flyers:{l1:['🔗','Match the names'],l2:['✏️','Write the notes'],l3:['🧩','Match the pictures'],l4:['✅','Tick the picture'],l5:['🎨','Colour and write'],rw1:['💡','Guess the word'],rw2:['💬','Finish the chat'],rw3:['📖','Story gaps'],rw4:['🔤','Choose the word'],rw5:['🏴‍☠️','Read the story'],rw6:['📔','Fill the diary'],rw7:['🖍️','Write a story']},
  ket:{l1:['🖼️','Choose the picture'],l2:['📝','Fill the notes'],l3:['💬','One conversation'],l4:['🎧','Five short talks'],l5:['🧩','Match them up'],r1:['🪧','Signs and notes'],r2:['👥','Who says it?'],r3:['📰','Read an article'],r4:['🔤','Choose the word'],r5:['✏️','One word only'],w6:['✉️','Write an email'],w7:['🖍️','Write a story']},
  pet:{l1:['🖼️','Choose the picture'],l2:['🎧','Six short talks'],l3:['📝','Fill the notes'],l4:['🎙️','An interview'],r1:['🪧','Signs and notes'],r2:['👥','Match the people'],r3:['📰','Read an article'],r4:['🧩','Missing sentences'],r5:['🔤','Choose the word'],r6:['✏️','One word only'],w1:['✉️','Write an email'],w2:['🖍️','Article or story']},
- fce:{r1:['🔤','Choose the word'],r2:['✏️','One word only'],r3:['💡','Word formation'],r4:['🧩','Key words'],r5:['📰','Read a long text'],r6:['📖','Missing sentences'],r7:['👥','Who says it?'],w1:['✉️','Write an essay'],w2:['🖍️','Choose your task'],l1:['🎧','Eight short talks'],l2:['📝','Complete the notes'],l3:['🔗','Match the speakers'],l4:['🎙️','An interview']}};
+ fce:{r1:['🔤','Choose the word'],r2:['✏️','One word only'],r3:['💡','Word formation'],r4:['🧩','Key words'],r5:['📰','Read a long text'],r6:['📖','Missing sentences'],r7:['👥','Who says it?'],w1:['✉️','Write an essay'],w2:['🖍️','Choose your task'],l1:['🎧','Eight short talks'],l2:['📝','Complete the notes'],l3:['🔗','Match the speakers'],l4:['🎙️','An interview'],s1:['💬','Answer the examiner'],s2:['🖼️','Compare two pictures'],s3:['👥','Talk together'],s4:['🎙️','Discuss your ideas']}};
 /* Boo theo dạng bài: lấy từ biểu tượng của part */
 const BOO={'🔗':'match','✏️':'write','✅':'tick','🎨':'colour','✔️':'tick','👍':'wink','🔤':'spell','🧩':'match','📖':'read','💡':'idea','💬':'chat','🏴‍☠️':'pirate','🖼️':'photo','📔':'plan','🖍️':'write','📝':'quiz','🎧':'listen','🪧':'sign','👥':'pairs','📰':'news','✉️':'mail','🎙️':'speak'};
 const face=t=>BOO[meta(t)[0]]||'cute';
@@ -17,10 +17,10 @@ const total=t=>+((/(\d+) bài/.exec(t.sub||'')||[])[1]||0);
 const pct=(k,n)=>n?Math.min(100,Math.round(k/n*100)):0;
 const stars=(k,n)=>{const p=pct(k,n);const s=k?(p>=100?3:p>=40?2:1):0;return h('span',{class:'hs','aria-label':s+'/3 stars'},...[1,2,3].map(i=>h('i',{class:i<=s?'on':''},'★')))};
 const img=n=>h('img',{class:'hm',src:M+n+'.png',alt:'',width:'200',height:'180',loading:'lazy'});
-const short=t=>t.title.replace('Listening ','').replace('Reading & Writing ','').replace('Reading & Use of English ','').replace('R&W ','').replace(/^(Reading|Writing) /,'');
+const short=t=>t.title.replace('Listening ','').replace('Reading & Writing ','').replace('Reading & Use of English ','').replace('R&W ','').replace(/^(Reading|Writing|Speaking) /,'');
 const isL=t=>/^l\d/.test(t.id);
-const skill=t=>isL(t)?'Listening':/^w\d/.test(t.id)?'Writing':/^r\d/.test(t.id)?(lv()==='fce'?'Reading & Use of English':'Reading'):'Reading & Writing';
-const SK={'Listening':'🎧','Reading':'📖','Writing':'✍️','Reading & Writing':'📖','Reading & Use of English':'📖'};
+const skill=t=>isL(t)?'Listening':/^w\d/.test(t.id)?'Writing':/^s\d/.test(t.id)?'Speaking':/^r\d/.test(t.id)?(lv()==='fce'?'Reading & Use of English':'Reading'):'Reading & Writing';
+const SK={'Listening':'🎧','Reading':'📖','Writing':'✍️','Speaking':'🗣️','Reading & Writing':'📖','Reading & Use of English':'📖'};
 const meta=t=>(T[lv()]||{})[t.id]||['⭐',''];
 const num=t=>(t.title.match(/\d+/)||[''])[0];
 const groups=ps=>[...new Set(ps.map(skill))].map(s=>[s,ps.filter(t=>skill(t)===s)]);
