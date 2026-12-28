@@ -490,7 +490,9 @@ if __name__ == '__main__':
         os.makedirs('/tmp/i45_tts', exist_ok=True); asyncio.run(PC.tts_jobs(jobs))
         for j in joins: concat(*j)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *made] + (['--emoji', '/tmp/emo/package/assets'] if os.path.isdir('/tmp/emo/package/assets') else []), check=True)
-    english(made); check(made)
+    english(made)
+    if KH: bakhoa.gom_tieng(ROOT, made, KH)   # tiếng của từ khóa trước: chép vào chính trang đó
+    check(made)
     print(len(made), 'thư mục,', len(jobs), 'câu audio')
     if '--pdf' in sys.argv:   # PDF booklet đen trắng của cả Day từ trang print/; cần web chạy ở localhost:8123 (python3 -m http.server 8123)
         subprocess.run(['node', os.path.join(HERE, 'pdf.js'), '^(' + '|'.join(made) + ')$'], check=True)

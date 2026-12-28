@@ -3,7 +3,7 @@ Mỗi khóa = 24 Day cũ (đúng thứ tự) + 6 Day mới: 4 buổi luyện đ�
 Sửa một bài trong data_u*.py thì cả khóa 72 Day và ba khóa mới cùng đổi. Trang của khóa 72 Day (ielts-45-day*) không bị đụng tới.
 Dùng: python3 tools/ielts45/build.py --khoa 1|2|3 [--only N] [--audio] [--pdf]   ->   ielts-<id>-day<N>/ và ielts-<id>-day<N>-ve-nha/
 course(DAYS, k) nhận 72 Day đã qua mọi bước của build.py và trả về các Day của khóa k (Day mới chưa soạn thì bỏ qua và báo)."""
-import copy, importlib, json, math, os, re
+import copy, glob, importlib, json, math, os, re, shutil
 import ontu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -228,3 +228,24 @@ def course(DAYS, k, only=0):
     if thieu: print(f'{KHOA[k]["ten"]}: chưa soạn', ', '.join(thieu))
     course.log = log
     return out
+
+
+# ------------------------------------------------------------ tiếng của thẻ ôn từ khóa trước: chép vào chính trang đó, để mỗi khóa đứng riêng
+XREF = re.compile(r'\.\./\.\./ielts-(\d{4})-day(\d+)/bai-(\d+)/audio/([a-z]\d+\.mp3)')
+
+def gom_tieng(root, made, k):
+    """Trang của khóa k không được trỏ sang thư mục của khóa khác: tiếng của từ học ở khóa trước lấy từ trang flashcard gốc (khóa 72 Day) và chép vào audio/on<khóa>-<Day>-<bài>/ của chính trang đó"""
+    ID = {v['id']: kk for kk, v in KHOA.items()}; n = [0]
+    for f in made:
+        for p in glob.glob(os.path.join(root, f, 'bai-*', 'index.html')):
+            s = open(p, encoding='utf-8').read()
+            def one(m):
+                kk = ID[m[1]]
+                if kk == k: return m[0]
+                old = LICH[kk][int(m[2]) - 1]; src = os.path.join(root, f'ielts-45-day{old}', f'bai-{int(m[3]) - CHEN.get((kk, int(m[2])), 0)}', 'audio', m[4])
+                sub = f'on{kk}-{m[2]}-{m[3]}'; dst = os.path.join(os.path.dirname(p), 'audio', sub); os.makedirs(dst, exist_ok=True)
+                shutil.copy(src, os.path.join(dst, m[4])); n[0] += 1
+                return f'audio/{sub}/{m[4]}'
+            t = XREF.sub(one, s)
+            if t != s: open(p, 'w', encoding='utf-8').write(t)
+    return n[0]
