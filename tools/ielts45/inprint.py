@@ -101,8 +101,10 @@ def block(b, K):
         return h + B(f'<b>{e(b["last"][0].upper() + b["last"][1:])}</b>' + grid(['A · Answer', 'I · Describe IT', 'M · Talk about ME', 'E · Extend'], [[ideas(v) for v in b['aime']]], 'ai a4'), 'w') + B('<b>My notes</b>' + rule(3), 'w')
     if k == 'pron': return H('Pronunciation: ' + t) + note(b['tip']) + B(' &nbsp;·&nbsp; '.join(bold(s[0] if isinstance(s, tuple) else s) for s in b['rows']), 'w') + note(b['try'])
     if k == 'bank':
+        cut = b.get('truoc', 0); old = [x for x in b['units'] if x[0] <= cut]   # ba khóa 30 Day: bản in chỉ in công thức của khóa đang học
         return H(t) + note('Cover the examples. Say your own sentence with each formula, then check.') + ''.join(
-            H(f'Unit {u} · {lab}') + B(grid(['No.', 'Formula', 'Example'], [[f'<b>{n}</b>', f'<b>{e(a)}</b><br>{e(f)}', bold(x)] for n, a, f, x in fs], 'fbt'), 'w') for u, lab, fs in b['units'])
+            H(f'Unit {u} · {lab}') + B(grid(['No.', 'Formula', 'Example'], [[f'<b>{n}</b>', f'<b>{e(a)}</b><br>{e(f)}', bold(x)] for n, a, f, x in fs], 'fbt'), 'w') for u, lab, fs in b['units'] if u > cut) + (
+            note(f'From the course{"s" if cut > 4 else ""} before: {sum(len(x[2]) for x in old)} formulas of Units {old[0][0]}–{old[-1][0]}. Open this lesson online to see them.') if old else '')
     if k == 'gram':
         key = []; h = H(t + ' · 5 minutes') + note(b['tip']) + B(grid(['', 'Form', 'Example'], [[f'<b>{e(a)}</b>', e(f), bold(x)] for a, f, x in b['rows']]), 'w') + qs(b['qs'], key); K.append((t, key)); return h
     if k == 'score4': return H(t) + B(grid(['Skill', 'My score'], [[f'<b>{e(a)}</b>', f'{line(30)} <small>{e(u)}</small>'] for a, u in b['rows']]), 'w')

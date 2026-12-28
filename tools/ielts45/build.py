@@ -217,6 +217,12 @@ def block(b, i, ctx):
         us = ''.join(f'<details class="fbu" data-k="{lab[5]}"{" open" if j >= len(b["units"]) - 2 else ""}><summary><b>Unit {u}</b><span>{e(lab)}</span><em>{len(fs)} formulas</em></summary><div class="fbl">'
                      + ''.join(f'<button type="button" class="fbr" aria-expanded="false"><b>{n}</b><span class="h">{e(a)}</span><span class="f">{e(f)}</span><span class="e">{bold(x)}</span></button>' for n, a, f, x in fs)
                      + '</div></details>' for j, (u, lab, fs) in enumerate(b['units']))
+        if b.get('truoc'):   # ba khóa 30 Day: công thức của khóa đang học mở sẵn, công thức khóa trước nằm trong một nhóm đóng
+            cut = b['truoc']; fu = lambda u, lab, fs, op: (f'<details class="fbu" data-k="{lab[5]}"{" open" if op else ""}><summary><b>Unit {u}</b><span>{e(lab)}</span><em>{len(fs)} formulas</em></summary><div class="fbl">'
+                     + ''.join(f'<button type="button" class="fbr" aria-expanded="false"><b>{n}</b><span class="h">{e(a)}</span><span class="f">{e(f)}</span><span class="e">{bold(x)}</span></button>' for n, a, f, x in fs) + '</div></details>')
+            old = [x for x in b['units'] if x[0] <= cut]
+            us = ''.join(fu(*x, True) for x in b['units'] if x[0] > cut) + (f'<details class="fbp"><summary><b>From the course{"s" if cut > 4 else ""} before</b><span>Units {old[0][0]}–{old[-1][0]}</span>'
+                 f'<em>{sum(len(x[2]) for x in old)} formulas</em></summary>' + ''.join(fu(*x, False) for x in old) + '</details>' if old else '')
         chips = ('<div class="fbc"><button type="button" data-t="0" aria-pressed="true">All</button><button type="button" data-t="1" aria-pressed="false">Task 1</button><button type="button" data-t="2" aria-pressed="false">Task 2</button>'
                  '<button type="button" class="all" data-all aria-pressed="false">👀 Show all the examples</button></div>')
         return card('Step 1', title, rub('👆 Choose a formula and say your own sentence with it. Then tap the formula to see the example.') + f'<div class="fbk" id="{i}">{chips}{us}</div>', ' wide'), f'I45.fbank("{i}");\n'

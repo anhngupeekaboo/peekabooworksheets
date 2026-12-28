@@ -21,7 +21,19 @@ pre = lambda k: f'ielts-{KHOA[k]["id"]}-day'
 SUA = {
  25: [('Upgrade of Day 23 · puffins on Skerry Island', 'Upgrade of your trend words · puffins on Skerry Island'),
       ('On Day 23 you wrote “The number rose in 2022”.', 'You can already write “The number rose in 2022”.')],
+ 35: [('Halfway! Mock test 3', 'Mock test 3'), ('Halfway review – The bus driver’s notebook', 'Review – The bus driver’s notebook'), ('Halfway there', 'After the test'),
+      ('You have learned hundreds of words since Day 1.', 'You have learned a lot of words in this course.')],
+ 36: [('Halfway! Mock test 3', 'Mock test 3'), ('Halfway there', 'After the test')],
+ 39: [('You met Matching information on Day 11.', 'You already know Matching information.')],
+ 49: [('Your first process on Day 34 · who, which, where', 'The process diagram you already know · who, which, where')],
+ 51: [('You know this from Day 34', 'You know this already')],
+ 54: [('Do you remember Day 1? You talked about your home there, too.', 'Do you remember your first talk about your home?')],
+ 59: [('On Day 47, you learned the four questions of the examiner.', 'You already know the four questions of the examiner.')],
+ 61: [('You learned “bigger” on Day 12.', 'You already know “bigger”.'), ('On Day 1, “I live in …” was enough.', 'When you started IELTS, “I live in …” was enough.')],
+ 70: [('Seventy lessons ago, you wrote your first title.', 'Many lessons ago, you wrote your first title.')],
+ 72: [('20 common mistakes from the whole course', '20 common mistakes of IELTS students')],
 }
+GIU = {72: (1,)}   # Day cũ -> số Day giữ nguyên trong câu chữ: «Day 1» ở buổi cuối khóa 3 là buổi đầu của chính khóa đó
 DAYRE = re.compile(r'\b(Days?) (\d+)((?:(?:, | and |–)\d+)*)')
 SRC = re.compile(r'\.\./\.\./ielts-45-day(\d+)/bai-(\d+)/audio/')
 
@@ -50,6 +62,7 @@ def doi(d, k, log):
         kk, n = MAP[int(m[1])]; return f'../../{pre(kk)}{n}/bai-{int(m[2]) + CHEN.get((kk, n), 0)}/audio/'
     def num(m):
         def one(n):
+            if n in GIU.get(old, ()): return str(n)
             kk, nn = MAP[n]
             if kk != k: raise SystemExit(f'Day {old}: câu nhắc tới Day {n} của khóa khác, cần thêm vào SUA: {m.string[max(0, m.start() - 60):m.end() + 60]}')
             return str(nn)
@@ -95,6 +108,22 @@ ON = {   # khóa -> (10 từ, 5 công thức (Unit, số), phút mới của cá
              ('The figure for cats is 30%, [[compared]] with 12% for birds.', 'compared with: so với.'),
              ('___ the zoo is expensive, I believe that it is a good place for children.', 'Although|Because|So', 'Hai ý trái ngược: Although.'),
              ('~This is because animals need a lot of space.', 'This is because + lý do.')]),
+ 3: dict(words=['process', 'stage', 'collect', 'sort', 'pour', 'heat', 'melt', 'transport', 'protect', 'damage'], fs=[(6, 11), (6, 12), (6, 13), (8, 4), (8, 5)], mins=[7, 3, 5, 23, 24, 18],
+         qs=[('Making new paper from old newspapers is a long ___: there are many steps.', 'process|stage|habit', 'process: quy trình, gồm nhiều bước.'),
+             ('The first [[stage]] of the process is the collection of old paper. (s…)', 'stage: giai đoạn, một bước của quy trình.'),
+             ('Every Monday, a van goes from house to house to ___ the old newspapers.', 'collect|melt|pour', 'collect: thu gom.'),
+             ('Workers [[sort]] the paper into two groups: white paper and coloured paper. (s…)', 'sort: phân loại, chia thành nhóm.'),
+             ('Then they ___ water onto the paper to make it soft.', 'pour|sort|heat', 'pour: rót, đổ chất lỏng.'),
+             ('They [[heat]] the wet paper to 60 degrees to make it hot. (h…)', 'heat: đun nóng.'),
+             ('Ice ___ when it is warm: it changes into water.', 'melts|collects|protects', 'melt: tan chảy.'),
+             ('Vans [[transport]] the new paper from the factory to the shops. (t…)', 'transport (động từ): vận chuyển.'),
+             ('A plastic cover can ___ the paper from the rain. It keeps the paper safe.', 'protect|damage|limit', 'protect: bảo vệ.'),
+             ('Rain can [[damage]] paper: then the paper is not as good as before. (d…)', 'damage: làm hư hại.'),
+             ('They collect the newspapers. = The newspapers [[are collected]].', 'Bị động hiện tại: are + V3. Newspapers là số nhiều.'),
+             ('The paper ___ in hot water.', 'is washed|are washed|is wash', 'The paper là số ít: is + V3.'),
+             ('___ the paper is clean, it is pressed.', 'Once|Finally|Next', 'Once + mệnh đề: ngay khi. Sau Finally và Next là dấu phẩy.'),
+             ('Overall, there are six stages in the process, [[beginning]] with the collection of old paper and ending with the sale of new paper. (begin)', 'beginning with … and ending with …'),
+             ('~There are machines which sort the paper by colour.', 'which + động từ: mệnh đề quan hệ chỉ vật.')]),
 }
 
 def on_dau(d, k, DAYS):
@@ -184,7 +213,11 @@ def course(DAYS, k, only=0):
         if isinstance(x, int):
             d = copy.deepcopy(DAYS[x - 1]); d['old'] = x; d['day'] = n
             doi(d, k, log)
-            if k > 1: on_tu(d, k)
+            if k > 1:
+                on_tu(d, k)
+                for y in d['cls']:   # Formula bank: công thức của các khóa trước nằm trong nhóm đóng «From the course before»
+                    for c in y.get('blocks', []):
+                        if c['b'] == 'bank': c['truoc'] = 4 * (k - 1)
             if n == 1 and k > 1: on_dau(d, k, DAYS)
         else:
             d = moi(x, k, n, DAYS, truoc)
