@@ -62,9 +62,11 @@ def rows(slug, name, D, single, AFTER=()):
             skip -= 1
             if own: raise SystemExit(f'{slug} Day {n}: buổi có phần ôn riêng nằm trong cụm bài gộp')
         else:
-            here = [d for d in D if d['dir'] and (single or d['p'].lower().endswith(p.lower())) and (n <= d['n'] <= x.get('to', n) or d['n'] < n <= span(d)[1] and L[i - 1]['day'] < d['n'])]
+            here = [d for d in D if d['dir'] and (single or d['p'].lower().endswith(p.lower())) and (n <= d['n'] <= x.get('to', n) or d['n'] < n <= span(d)[1] and (L[i - 1]['day'] < d['n'] or own))]
             last = max([span(d)[1] for d in here] or [n])
-            size = max(1, sum(1 for y in L if y['part'] == p and n <= y['day'] <= last)); skip = size - 1
+            size = max(1, sum(1 for y in L if y['part'] == p and n <= y['day'] <= last))
+            if own: size = 1   # FCE: buổi nào cũng có ô riêng (ôn cuốn chiếu, Use of English) nên không gộp ô; cụm bài 2 Day được dẫn link ở cả hai buổi
+            skip = size - 1
             # một ô bài tập cho cả cụm buổi: hàng tiêu đề Unit không được nằm giữa cụm
             for y in L[i + 1:i + size]:
                 if y.get('lesson') and re.match(r'(UNIT|HANDOUT) ?\d*', y['lesson'][0]) and y.get('sb'): raise SystemExit(f'{slug} Day {n}: Unit mới nằm giữa cụm bài')
@@ -72,13 +74,12 @@ def rows(slug, name, D, single, AFTER=()):
             for d in here:
                 a, b = span(d)
                 t += ('<p><b>⚠️ Send only after the class has done the test.</b></p>' if d['dir'] in AFTER or not AFTER and mock.links(slug, n) and d['dir'] not in ONDAY else '') \
-                    + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Worksheets Day {a}{f"–{b}" if b > a else ""}{" (set 2)" if d["dir"].endswith("-b") else ""}</a><ol class=ls>' \
-                    + ''.join(f'<li><a href="../{d["dir"]}/{u}" target=_blank rel=noopener>{E(s)}</a></li>' for u, s in tidy(d['ex'])) + '</ol>'
+                    + f'<a class=full href="../{d["dir"]}/" target=_blank rel=noopener>📂 Worksheets Day {a}{f"–{b}" if b > a else ""}{" (set 2)" if d["dir"].endswith("-b") else ""}</a>' \
+                    + ('' if own and a < n else '<ol class=ls>' + ''.join(f'<li><a href="../{d["dir"]}/{u}" target=_blank rel=noopener>{E(s)}</a></li>' for u, s in tidy(d['ex'])) + '</ol>')   # buổi sau của cụm (FCE): chỉ dẫn link cụm, không lặp danh sách bài
                 if d['dir'].startswith('movers-b3-'): t += f'<p>The student page still says Day {d["n"] - 10} (old B3 numbering).</p>'
             if not here and n in note and not t: t = E(re.sub(r'^Day [\d–-]+ · ', '', note[n]))
             # đề của các buổi sau trong cùng cụm bài
             t += ''.join(mock.links(slug, y['day']) for y in L[i + 1:i + size])
-            if own and size > 1: raise SystemExit(f'{slug} Day {n}: buổi có phần ôn riêng không gộp ô với buổi sau')
             cell = f'<td rowspan={size}>{own + t or "–"}</td>'
         out += f'<tr><td class=day>DAY<br>{n}{f" – {x['to']}" if x.get('to') else ''}</td><td>{body or "–"}</td><td class=gv>{gv or "–"}</td>{cell}</tr>'
     return out

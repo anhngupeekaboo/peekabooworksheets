@@ -80,6 +80,7 @@
 .fx-t td b{color:var(--navy)}
 .fx-t td i{color:var(--mute);font-size:12px}
 .fx-t tr.pv td{background:#FFFBEA}
+.fx-t tr.dy td{background:#FFF1B8;color:var(--navy);font-weight:800;text-align:left}
 .fx-t td div+div{margin-top:3px}
 
 @media (max-width:480px){

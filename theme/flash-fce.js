@@ -1,7 +1,8 @@
 /* Flashcard FCE (B2 First): khác flashcard dùng chung (theme/flash.js) ở hai mặt thẻ.
    Mặt trước: từ vựng + nghĩa tiếng Việt ẩn (bấm "Xem nghĩa" mới hiện).
    Mặt sau: word formation và phrasal verbs / cụm từ liên quan, mỗi dòng đều có nghĩa tiếng Việt, kèm câu ví dụ.
-   PKFlashFCE(el, cards, {table: tbody}); card = {w, p, vi, wf: [[từ, loại từ, nghĩa]], pv: [[cụm, nghĩa]], e}
+   PKFlashFCE(el, cards, {table: tbody, days: [1, 2], titles: {1: '…'}}); card = {w, p, vi, wf: [[từ, loại từ, nghĩa]], pv: [[cụm, nghĩa]], e, d}
+   days (cụm 2 Day): thêm nút lọc theo Day và dòng tên Day trong bảng từ; thẻ có d = số Day.
    Chỉ đọc tiếng Anh, bằng giọng en-GB của máy. */
 (function () {
   var el = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n };
@@ -32,7 +33,11 @@
     if (typeof root === 'string') root = document.getElementById(root);
     opt = opt || {};
     var isPv = function (c) { return c.p === 'phrasal verb' };
-    var SETS = [['Tất cả', function () { return true }], ['Từ vựng', function (c) { return !isPv(c) }], ['Phrasal verbs', isPv]];
+    var SETS = [['Tất cả', function () { return true }]];
+    /* cụm 2 Day: lọc theo Day (thẻ có c.d); trang 1 Day: lọc Từ vựng */
+    if (opt.days) opt.days.forEach(function (d) { SETS.push(['Day ' + d, function (c) { return c.d === d }]) });
+    else SETS.push(['Từ vựng', function (c) { return !isPv(c) }]);
+    SETS.push(['Phrasal verbs', isPv]);
     var set = 0, deck = cards.slice(), at = 0, back = false, seen = false;
 
     root.className = 'fx'; root.textContent = '';
@@ -100,6 +105,10 @@
         rows.forEach(function (r) { var d = el('div'), b = el('b', '', r[0]); d.append(b); if (pos) d.append(' ', el('i', '', '(' + (SHORT[r[1]] || r[1]) + ')')); d.append(': ' + r[pos ? 2 : 1]); td.append(d) });
         return td;
       };
+      if (opt.days && (i === 0 || cards[i - 1].d !== c.d)) {
+        var hr = el('tr', 'dy'), hd = el('td', '', 'Day ' + c.d + (opt.titles && opt.titles[c.d] ? ' · ' + opt.titles[c.d] : ''));
+        hd.colSpan = 6; hr.append(hd); opt.table.append(hr);
+      }
       var w = el('td'); w.append(el('b', '', c.w), ' ', el('i', '', '(' + (SHORT[c.p] || c.p) + ')'));
       tr.append(el('td', '', i + 1), w, el('td', '', c.vi), cell(c.wf, true), cell(c.pv, false), el('td', '', c.e)); opt.table.append(tr);
     });
