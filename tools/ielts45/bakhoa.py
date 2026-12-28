@@ -19,19 +19,26 @@ pre = lambda k: f'ielts-{KHOA[k]["id"]}-day'
 
 # ------------------------------------------------------------ câu nhắc tới Day của khóa trước: viết lại bằng tay (Day cũ -> [(câu cũ, câu mới)])
 SUA = {
+ 24: [('Next week, we start Unit 5. It’s about [[animals]], so bring a [[photo]] of your pet.', 'The next course starts with Unit 5. It’s about [[animals]], so bring a [[photo]] of your pet.')],
  25: [('Upgrade of Day 23 · puffins on Skerry Island', 'Upgrade of your trend words · puffins on Skerry Island'),
       ('On Day 23 you wrote “The number rose in 2022”.', 'You can already write “The number rose in 2022”.')],
- 35: [('Halfway! Mock test 3', 'Mock test 3'), ('Halfway review – The bus driver’s notebook', 'Review – The bus driver’s notebook'), ('Halfway there', 'After the test'),
+ 34: [('You will write these in Units 8 and 10.', 'You will write these in Unit 8 and in the next course.')],
+ 35: [('You are halfway there.', 'You can do it.'), ('Halfway! Mock test 3', 'Mock test 3'), ('Halfway review – The bus driver’s notebook', 'Review – The bus driver’s notebook'), ('Halfway there', 'After the test'),
       ('You have learned hundreds of words since Day 1.', 'You have learned a lot of words in this course.')],
  36: [('Halfway! Mock test 3', 'Mock test 3'), ('Halfway there', 'After the test')],
  39: [('You met Matching information on Day 11.', 'You already know Matching information.')],
+ 48: [('Next week, Unit 9 is about [[water]]. Please bring a [[bottle]], not an umbrella!', 'The next course starts with Unit 9. It’s about [[water]], so bring a [[bottle]], not an umbrella!')],
  49: [('Your first process on Day 34 · who, which, where', 'The process diagram you already know · who, which, where')],
  51: [('You know this from Day 34', 'You know this already')],
  54: [('Do you remember Day 1? You talked about your home there, too.', 'Do you remember your first talk about your home?')],
  59: [('On Day 47, you learned the four questions of the examiner.', 'You already know the four questions of the examiner.')],
+ 60: [('Compare with Mock test 4. How many points did you win or lose?', 'Compare with your last mock test. How many points did you win or lose?'), ('Compare with Mock test 4.', 'Compare with your last mock test.')],
  61: [('You learned “bigger” on Day 12.', 'You already know “bigger”.'), ('On Day 1, “I live in …” was enough.', 'When you started IELTS, “I live in …” was enough.')],
  70: [('Seventy lessons ago, you wrote your first title.', 'Many lessons ago, you wrote your first title.')],
- 72: [('20 common mistakes from the whole course', '20 common mistakes of IELTS students')],
+ 71: [('Compare with Mock test 3.', 'Compare with Mock test 5.'), ('compare them with Mock test 3', 'compare them with Mock test 5')],
+ 72: [('20 common mistakes from the whole course', '20 common mistakes of IELTS students'), ('Compare Mock test 3 and Mock test 6', 'Compare Mock test 5 and Mock test 6'),
+      ('Seventy-two lessons ago, you opened this page for the first time.', 'Some months ago, you opened this page for the first time.'), ('and I have written twelve reports and twelve essays.', 'and I have written a lot of reports and essays.'),
+      ('Well, everyone, this is our [[last]] dictation.', 'Well, everyone, this is almost our [[last]] dictation.'), ('The last lesson', 'Almost the last lesson')],
 }
 # ------------------------------------------------------------ số trang sách: dò với mục lục chính thức của Cambridge (Complete IELTS Bands 4–5 SB: Unit 4 trang 37–45, Review 46–47, Unit 5 trang 48–56, Unit 6 trang 57–65, Review 66–67)
 # Nguồn 72 Day ghi lệch các trang của Unit 4, 5, 6 (ví dụ Unit 6 «SB pages 68–71» trùng với Unit 7). File sách trong Drive là bản scan không đọc được chữ, nên ở ba khóa mới ghi theo Unit và khoảng trang đã dò, không ghi trang của từng phần.
