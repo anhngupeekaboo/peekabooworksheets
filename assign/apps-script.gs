@@ -2194,17 +2194,16 @@ function kcBam_(d) {
   return pdKhoa_(function () { ddAdd_(ddTab_(KCN_TAB, KCN_HEAD, true), [row]); SpreadsheetApp.flush(); return kcRa_(d); });
 }
 function kcDen_(to) { to = String(to || ''); return to === 'db' || kcNguoi_().indexOf(to) >= 0 || lichGvs_().some(function (g) { return 'gv:' + g.web === to; }) ? to : ''; }
-/* gửi kết ca: { ngay, ca, viec: [{ k, t, x: 1 | 0, gc, to }], ten }. Ba việc bắt buộc k: dd, ta, den. Việc chưa xong có to thì tự thành một dòng bàn giao */
-var KC_BB = { dd: 'Điểm danh', ta: 'Trợ giảng', den: 'Kiểm tra đèn, điện, máy lạnh' };
+/* gửi kết ca: { ngay, ca, viec: [{ t, x: 1 | 0, gc, to }], ten }. Việc chưa xong có to thì tự thành một dòng bàn giao */
 function kcLuu_(d) {
   var err = kcVp_(d), ai = err ? null : kcAi_(d); if (err || ai.error) return { ok: false, error: err || ai.error };
   if (ai.k === 'db') return { ok: false, error: 'Dashboard chỉ xem kết ca, không gửi.' };
   var nay = ymd_(new Date()), ngay = ntNgay_(d.ngay); if (ngay !== nay && ngay !== lcAdd(nay, -1)) return { ok: false, error: 'Chỉ gửi được kết ca của hôm nay hoặc hôm qua.' };
   var sai = '', V = (Array.isArray(d.viec) ? d.viec : []).slice(0, 60).map(function (x) {
-    x = x || {}; var v = { k: kcChu_(x.k, 60), t: kcChu_(x.t, 200), x: +x.x ? 1 : 0, gc: kcChu_(x.gc, 300), to: '' }; if (!v.x && x.to) { v.to = kcDen_(x.to); if (!v.to) sai = 'Không thấy người nhận bàn giao. Chọn lại nhé.'; } return v;
+    x = x || {}; var v = { t: kcChu_(x.t, 200), x: +x.x ? 1 : 0, gc: kcChu_(x.gc, 300), to: '' }; if (!v.x && x.to) { v.to = kcDen_(x.to); if (!v.to) sai = 'Không thấy người nhận bàn giao. Chọn lại nhé.'; } return v;
   }).filter(function (v) { return v.t; });
   if (sai) return { ok: false, error: sai };
-  for (var b in KC_BB) if (!V.some(function (v) { return v.k === b; })) return { ok: false, error: 'Còn thiếu mục "' + KC_BB[b] + '".' };
+  if (!V.length) return { ok: false, error: 'Chọn hoặc ghi ít nhất một việc nhé.' };
   return pdKhoa_(function () {
     var chu = function (x) { return V.filter(function (v) { return v.x === x; }).map(function (v) { return v.t + (v.gc ? ' (' + v.gc + ')' : '') + (v.to ? ' → ' + v.to.replace(/^gv:/, '').replace(/^db$/, 'Dashboard') : ''); }).join('\n'); };
     var S = kcDuoi_(KC_TAB, KC_HEAD, 400), at = -1, sh = S.sh || ddTab_(KC_TAB, KC_HEAD, true), row = kcO_([ngay, ai.k, kcChu_(d.ca, 80), chu(1), chu(0), JSON.stringify(V), pdLuc_()]);
