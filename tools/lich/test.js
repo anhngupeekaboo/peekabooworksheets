@@ -730,4 +730,13 @@ ok('xác nhận lên cấp: lớp còn 2 buổi hiện cho đúng giáo viên, g
   delete y.cache.roster2; delete y.cache.xldue; var ds = y.g.SpreadsheetApp.openById(y.g.DSHS_ID).getSheetByName('DS HS'); ds.getRange(2, 8).setValue('2025_MOVERS-30-Ms Lan-A98'); ds.getRange(3, 8).setValue('2025_MOVERS-30-Ms Lan-A98'); assert.deepEqual(gv({ type: 'xl' }).xl, []);
   var D = y.g.xlDong_(); assert(D[y.g.fbKey_(lop)].r); y.setNow(Date.parse('2027-04-20T09:00:00+07:00')); assert.equal(y.g.xlDong_()[y.g.fbKey_(lop)].r, null);
 });
+ok('mock test: giáo viên gửi điểm kèm lựa chọn vượt cấp của từng bé, văn phòng đọc được', function () {
+  var y = file('2026-12-28T09:00:00+07:00'), lop = 'MOVERS C97'; y.lich.getSheetByName('THANG 12').getRange(49, 3 + 28 * 2).setValue('3_MOVERS C97 [29]\nMS LAN');
+  G.dshs(y, [['2025_MOVERS-30-Ms Lan-C97', 'Ms Lan', 1, 1, 'NOT']], [['Nguyễn An Bình (Bin)', 2016, 'a', '1', '2025_MOVERS-30-Ms Lan-C97'], ['Trần Thu Hà (Luna)', 2016, 'b', '2', '2025_MOVERS-30-Ms Lan-C97']]);
+  var gv = function (o) { return y.post(Object.assign({ gv: 'Ms. Lan', pw: 'thu' }, o)); }, r = gv({ type: 'mt', lop: lop }); assert(r.ok, r.error); assert.deepEqual(r.be.map(function (b) { return b.k; }), ['Bin', 'Luna']);
+  var hs = [{ t: r.be[0].t, k: 'Bin', ng: 22, doc: 30, gy: '', gc: '', vc: 0 }, { t: r.be[1].t, k: 'Luna', ng: 20, doc: 28, gy: '', gc: '=Cần rèn Đọc', vc: 1 }];
+  r = gv({ type: 'mt_luu', lop: lop, max: [25, 35], hs: hs }); assert(r.ok, r.error); var m = r.mt.filter(function (x) { return x.lop === lop; })[0]; assert.deepEqual(m.hs.map(function (h) { return h.vc; }), [0, 1]); assert(!/^=/.test(m.hs[1].gc));
+  hs[0].vc = 7; hs[1].vc = '2'; r = gv({ type: 'mt_luu', lop: lop, max: [25, 35], hs: hs }); assert.deepEqual(r.mt.filter(function (x) { return x.lop === lop; })[0].hs.map(function (h) { return h.vc; }), [null, null]);
+  delete hs[0].vc; hs[1].vc = 2; gv({ type: 'mt_luu', lop: lop, max: [25, 35], hs: hs }); m = y.post({ gv: 'Văn phòng', pw: 'thu', type: 'mt' }).mt.filter(function (x) { return x.lop === lop; })[0]; assert.deepEqual(m.hs.map(function (h) { return h.vc; }), [null, 2]);
+});
 console.log(n + ' phần đều đạt');
