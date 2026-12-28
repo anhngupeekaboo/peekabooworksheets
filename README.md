@@ -26,6 +26,14 @@ Giáo viên chỉ mở được cấp độ đang dạy, trang danh sách chỉ 
 - Sửa bản gốc (hoặc chạy `lpweb.py`, `lpweb_extra.py`) rồi chạy `python3 tools/lp_lock.py`; kiểm tra bằng `python3 tools/lp_lock.py --check`.
 - `LP_KHOA` trong `assign/apps-script.gs` phải để `null`.
 
+**Ba thẻ trên trang lesson plan (`assign/lp-view.js`):** trang gốc của từng cấp độ nạp `../assign/lp-view.js` ngay sau `gate.js`. Script đọc bảng lesson plan đã mở khoá rồi tự sắp lại ngay trên máy người xem, không đổi nội dung gốc:
+
+- **📋 Lesson plan**: bảng như cũ, ô nội dung canh trái, ô tiêu đề và cột Day canh giữa.
+- **🗺 Course outline** (`#outline`): mỗi Day một dòng với SB, WB, Vocab topic, Grammar, Exam part, WS. Cột nào cả khoá không có nội dung thì tự ẩn. Bấm số Day để nhảy tới Day đó ở thẻ Lesson plan. Nút **In Course outline** in A4 qua `window.print()` nên vẫn hỏi mật khẩu in và có logo chìm (`assign/print-lock.js`). Bảng không vừa một trang thì mỗi phần (A1, A2…) sang một trang riêng, cỡ chữ tự chọn để mỗi phần vừa một trang.
+- **🎬 Teaching aids** (`#aids`): poster, slide, video mẫu, script, YouTube gom về một bảng (lấy từ cột PRESENTATION hoặc phần SPEAKING · SAMPLE VIDEOS của trang gốc). Trang chưa có video mẫu thì không có thẻ này.
+
+Thêm cấp độ mới: trang sinh từ `lpweb.py`, `lpweb_extra.py` đã có sẵn thẻ script. Đổi cách ghi Grammar, Vocabulary trong bản gốc thì mở thẻ Course outline xem lại, vì các cột được đọc từ chữ trong bảng.
+
 ## Game trên lớp (`giaovien/game.js`)
 
 Tab 🎮 Game ở trang Teacher: vòng quay gọi tên, magic box, chia đội (đoàn tàu Boo), giữ im lặng (Boo trốn tìm, đo độ to qua micro trong máy, không ghi âm), kho báu (2 đến 6 đội, câu hỏi từ bộ tự nhập, đáp án viết sau dấu `|`), chuyền khoai nóng (nhạc do máy đánh theo nốt trong `NHAC`; chỉ dùng bài tự soạn hoặc đã hết bản quyền), thẻ từ nào biến mất (từ vựng theo Day trong `giaovien/tu/<cấp>.json`, do `python3 tools/game_words.py` tạo từ các bài flashcard; chạy lại sau khi thêm Day hoặc sửa flashcard). Chữ trong game toàn bộ là tiếng Anh. Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
