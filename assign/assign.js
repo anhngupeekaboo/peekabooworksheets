@@ -104,13 +104,11 @@
     '.pka-gl small{display:block;font-size:14px;color:#5a5672;margin-top:2px}.pka-gl s{color:#d6336c;font-weight:800}.pka-gl img{height:44px;width:auto;vertical-align:middle;border-radius:6px}.pka-gl s img{height:32px}' +
     '.pka-it>div.tx{padding:8px 26px 8px 8px}.pka-it small{display:block;font-size:12px;color:#d6336c}.pka-it small img{width:34px;display:inline-block;vertical-align:middle}' +
     /* chữ có sẵn trong máy: font tải từ mạng không vào được ảnh, chữ rộng ra sẽ tràn dòng */
-    '.pka-shot.pka-full,.pka-full *{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}.pka-full :is(.pka-sc,.pka-fk i,.pka-fk b,.pka-fk em,.pka-ft2 b,.pka-ft2 em){white-space:nowrap;flex:none}.pka-full .pka-sc{min-width:124px}.pka-full .pka-sc span{font-size:23px;font-weight:900;letter-spacing:0}.pka-full .pka-st2 small{font-size:17px}.pka-full .pka-st2 b{font-size:27px}.pka-full .pka-who2{font-size:20px}.pka-full .pka-ft{font-size:14px}' +
-    '.pka-fk{position:relative;margin:10px 0 0;border:2px solid #dfe5f6;border-radius:16px;overflow:hidden}.pka-fh{display:flex;align-items:center;gap:12px;background:#e9eefb;padding:8px 14px;color:#33479C;font-weight:900;font-size:25px}.pka-fh span,.pka-ft2 span{flex:1}.pka-fh small,.pka-ft2 small{display:block;font-size:17px;font-weight:700}' +
-    '.pka-shot .pka-fk i{font-style:normal;font-weight:800;font-size:20px;color:#5a5672}.pka-fk em,.pka-ft2 em{font-style:normal;font-weight:900;min-width:78px;text-align:right}.pka-fk em.g{color:#1f7a3a}.pka-fk em.v{color:#b35a00}.pka-fk em.d{color:#c92a2a}' +
-    '.pka-fr{display:flex;align-items:center;gap:12px;padding:6px 14px;border-top:1px solid #e8ecf8;font-size:23px;color:#1d2340}.pka-fr strong{white-space:nowrap;font-weight:900}.pka-fr span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px;color:#5a5672}.pka-fr>b{min-width:58px;text-align:right;font-weight:900}' +
-    '.pka-fr u{flex:none;width:110px;height:12px;border-radius:9px;background:#e8ecf8;overflow:hidden;text-decoration:none}.pka-fr s{display:block;height:100%;border-radius:9px}.pka-fr s.g{background:#37a85a}.pka-fr s.v{background:#f59f00}.pka-fr s.d{background:#e03131}' +
-    '.pka-ft2{position:relative;display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:12px 16px;border-radius:16px;background:#33479C;color:#fff;font-weight:900;font-size:29px}.pka-ft2 em{color:#FFDF5A}' +
-    '.pka-fg{position:relative;margin:12px 0 10px;padding:12px 16px;border-radius:16px;background:#fff7d6;border:2px solid #ffd84d;font-size:21px;line-height:1.4}.pka-fg h4{margin:0 0 6px;font-size:24px;line-height:1.3;color:#33479C}.pka-fg p{margin:0 0 8px}.pka-fg div{font-size:19px;font-weight:800;color:#33479C}' +
+    '.pka-shot.pka-full,.pka-full *{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}.pka-full :is(.pka-sc,.pka-fk i,.pka-fk b,.pka-fk em){white-space:nowrap;flex:none}.pka-full .pka-sc{min-width:124px}.pka-full .pka-sc span{font-size:16px;font-weight:700;letter-spacing:0}.pka-full .pka-st2 small{font-size:17px}.pka-full .pka-st2 b{font-size:27px}.pka-full .pka-who2{font-size:20px}.pka-full .pka-ft{font-size:14px}' +
+    '.pka-fk{position:relative;margin:8px 0 0;border:2px solid #dfe5f6;border-radius:16px;overflow:hidden}.pka-fh{display:flex;align-items:baseline;gap:10px;background:#e9eefb;padding:6px 14px;color:#33479C;font-weight:900;font-size:22px}.pka-fh span{flex:1}.pka-fh small{font-size:15px;font-weight:700;margin-left:8px}.pka-shot .pka-fh i{font-style:normal;font-weight:800;font-size:17px;color:#5a5672}.pka-fh em{font-style:normal;font-weight:700;font-size:15px;min-width:42px;text-align:right}' +
+    '.pka-ftg{background:#33479C;color:#fff}.pka-fr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px}.pka-fr span{display:flex;gap:7px;align-items:baseline;border-radius:10px;padding:4px 10px;font-size:17px;font-weight:700;white-space:nowrap;background:#eef0f6;color:#5a5672}.pka-fr b{font-weight:900;font-size:19px}.pka-fr .g{background:#e2f6e8;color:#1f6b35}.pka-fr .v{background:#fff0d1;color:#8a4600}.pka-fr .d{background:#ffe1e1;color:#b02020}' +
+    '.pka-fg,.pka-fl{position:relative;margin:10px 0 0;padding:10px 14px;border-radius:16px;background:#fff7d6;border:2px solid #ffd84d;font-size:19px;line-height:1.4;font-weight:500}.pka-fg.y{background:#effaf2;border-color:#9ad8ad}.pka-shot :is(.pka-fg,.pka-fl) h4{margin:0 0 6px;font-size:22px;line-height:1.3;font-weight:900;color:#33479C}.pka-shot :is(.pka-fg,.pka-fl) p{margin:0 0 6px}.pka-fg b,.pka-fl b{font-weight:800}.pka-fg small{font-size:16px;color:#5a5672}.pka-fg .m{color:#b35a00}.pka-fg div{font-size:17px;font-weight:800;color:#33479C}' +
+    '.pka-fl{background:#fff;border-color:#f3b1b1;padding-bottom:4px}.pka-fl>div{border-top:1px solid #f0dede;padding:8px 0 4px}.pka-shot .pka-fl p{margin:0 0 4px}.pka-fl strong{font-weight:900;color:#33479C}.pka-fl .k{font-weight:800}.pka-fl s{text-decoration:none;color:#c92a2a;margin-right:14px}.pka-fl u{text-decoration:none;color:#1f7a3a}.pka-shot .pka-fl .ly{font-weight:500;font-size:18px;color:#3b3f5c}.pka-fl .c{border-top:1px solid #f0dede;padding-top:8px;font-size:17px;font-weight:700;color:#5a5672}' +
     '.pka-dt{max-width:760px;margin:18px auto 0;text-align:left;font:600 16px/1.35 "Nunito",system-ui,sans-serif;color:#1d2340}@media(max-width:560px){.pka-dt .pka-it{grid-template-columns:repeat(3,1fr)!important}}' +
     'html.pka-hw a.gohome,html.pka-hw a.it[href$="#cambridge"]{display:none!important}' +
     '.pka-ht{position:relative;margin-top:12px;font:700 12.5px/1.4 ui-monospace,monospace;color:#33479C}.pka-ft{position:relative;margin-top:6px;font-size:12px;color:#7a819c;text-align:center}' +
@@ -657,25 +655,49 @@
     yeu.sort(function (a, b) { return a.p - b.p; });
     return { ps: ps, s: S, t: T, thieu: thieu, yeu: yeu };
   }
+  var LOI_TOI_DA = 8;   /* nhiều hơn thì ảnh lại dài như cũ, chữ không đọc được */
   function fullHtml(F, R) {
-    var f = F.f, so = function (s, t) { var p = phanTram(s, t); return '<b>' + s + '/' + t + '</b><em class="' + mucDiem(p) + '">' + p + '%</em>'; };
-    var h = R.ps.map(function (q) {
+    var f = F.f, G = f.gopy || {}, so = function (s, t) { return '<b>' + s + '/' + t + '</b><em>' + phanTram(s, t) + '%</em>'; };
+    var ten = {}; f.papers.forEach(function (p) { p.parts.forEach(function (x) { ten[x.code] = f.luyen[x.code] ? f.luyen[x.code].ten : p.name + ' ' + x.name; }); });
+    var h = '<div class="pka-fk">' + R.ps.map(function (q) {
       var ngay = q.r && ngayVN(q.r.at) !== ngayVN(F.at) ? '<small>làm ngày ' + ngayVN(q.r.at) + '</small>' : '';
-      return '<div class="pka-fk"><div class="pka-fh"><span>' + esc(q.p.name) + ngay + '</span>' + (q.t ? so(q.s, q.t) : '<i>' + (q.tay ? 'Cô chấm' : 'Chưa làm') + '</i>') + '</div>' +
-        (q.r ? q.p.parts.map(function (x) {
-          var d = q.r.diem[x.code], p = d ? phanTram(d[0], d[1]) : 0;
-          return '<div class="pka-fr"><strong>' + esc(x.name) + '</strong><span>' + esc(x.title) + '</span>' + (d ? '<u><s class="' + mucDiem(p) + '" style="width:' + p + '%"></s></u>' + so(d[0], d[1]) : '<i>Cô chấm</i>') + '</div>';
-        }).join('') : '') + '</div>';
-    }).join('');
-    h += '<div class="pka-ft2"><span>' + (R.thieu.length ? 'Tổng phần đã làm<small>Chưa làm: ' + esc(R.thieu.join(', ')) + '</small>' : 'Tổng cả đề') + '</span>' + so(R.s, R.t) + '</div>';
-    /* góp ý: tối đa 3 Part thấp nhất dưới 80%; không có thì Part chưa trọn điểm thấp nhất */
-    var can = R.yeu.filter(function (y) { return y.p < 80; }).slice(0, 3), kha = !can.length; if (kha) can = R.yeu.slice(0, 1);
-    h += '<div class="pka-fg"><h4>' + (R.yeu.length ? (kha ? 'Con làm rất tốt! Muốn đạt điểm tối đa, con luyện thêm:' : 'Góp ý: con nên luyện thêm') : 'Xuất sắc! Con đúng hết các câu.') + '</h4>' +
-      can.map(function (y) {
-        var l = f.luyen[y.x.code], ten = l ? l.ten : y.x.name;
-        return '<p><b>' + esc(ten) + '</b> (đúng ' + y.s + '/' + y.t + ', ' + y.p + '%)' + (l && l.bai.length ? '<br>Làm tiếp PRACTICE ' + l.bai.join(', ') : '') + '</p>';
-      }).join('') +
-      (R.thieu.length ? '<p>Con làm tiếp phần <b>' + esc(R.thieu.join(', ')) + '</b> của ' + esc(f.title) + ' để có điểm cả đề nhé.</p>' : '') +
+      return '<div class="pka-fh"><span>' + esc(q.p.name) + ngay + '</span>' + (q.t ? so(q.s, q.t) : '<i>' + (q.tay ? 'Cô chấm' : 'Chưa làm') + '</i>') + '</div>' +
+        (q.r && q.t ? '<div class="pka-fr">' + q.p.parts.map(function (x) {
+          var d = q.r.diem[x.code];
+          return '<span class="' + (d ? mucDiem(phanTram(d[0], d[1])) : 't') + '">' + esc(x.name) + '<b>' + (d ? d[0] + '/' + d[1] : 'Cô chấm') + '</b></span>';
+        }).join('') + '</div>' : '');
+    }).join('') + '<div class="pka-fh pka-ftg"><span>' + (R.thieu.length ? 'Tổng phần đã làm' : 'Tổng cả đề') + '</span>' + so(R.s, R.t) + '</div></div>';
+
+    /* điểm tốt: 3 Part cao nhất từ 80%; chưa có thì Part cao nhất từ 50% */
+    var tot = []; R.ps.forEach(function (q) { if (q.r) q.p.parts.forEach(function (x) { var d = q.r.diem[x.code]; if (d && G[x.code]) tot.push({ c: x.code, s: d[0], t: d[1], p: phanTram(d[0], d[1]) }); }); });
+    tot.sort(function (a, b) { return b.p - a.p; });
+    var gioi = tot.filter(function (x) { return x.p >= 80; }).slice(0, 3); if (!gioi.length) gioi = tot.filter(function (x) { return x.p >= 50; }).slice(0, 1);
+    h += '<div class="pka-fg y"><h4>Điểm tốt của con</h4>' + (gioi.length ? gioi.map(function (x) { return '<p>✔ ' + esc(G[x.c][0]) + ' <small>(' + esc(ten[x.c]) + ', ' + x.s + '/' + x.t + ')</small></p>'; }).join('') : '<p>✔ Con đã cố gắng làm hết bài. Mình luyện thêm từng Part bên dưới nhé!</p>') + '</div>';
+
+    /* lỗi sai của phần vừa nộp: lấy lần lượt mỗi Part một câu cho tới đủ, để Part nào cũng có mặt */
+    var L = f.loi || [], nhom = {}, chon = [], kn = f.papers.filter(function (p) { return p.code === f.paper; })[0].name;
+    L.forEach(function (x) { (nhom[x.code] = nhom[x.code] || []).push(x); });
+    for (var v = 0; chon.length < Math.min(LOI_TOI_DA, L.length); v++) Object.keys(nhom).forEach(function (c) { if (nhom[c][v] && chon.length < LOI_TOI_DA) chon.push(nhom[c][v]); });
+    if (L.length) {
+      h += '<div class="pka-fl"><h4>Lỗi sai phần ' + esc(kn) + ' (' + L.length + ' câu)</h4>' + L.filter(function (x) { return chon.indexOf(x) >= 0; }).map(function (x) {
+        return '<div><p class="h"><strong>' + esc(x.part) + ' · Câu ' + esc(x.no) + '</strong> ' + esc(x.hoi) + '</p>' +
+          '<p class="k"><s>✘ ' + esc(x.lay || 'Bỏ trống') + '</s>' + (x.dung ? ' <u>✔ ' + esc(x.dung) + '</u>' : '') + '</p>' + (x.vi ? '<p class="ly"><b>Vì sao:</b> ' + x.vi + '</p>' : '') + '</div>';   /* x.vi đã lọc, chỉ còn <b> (nhanxet.js) */
+      }).join('');
+      var con = Object.keys(nhom).map(function (c) { var n = nhom[c].filter(function (x) { return chon.indexOf(x) < 0; }); return n.length ? n[0].part + ' câu ' + n.map(function (x) { return x.no; }).join(', ') : ''; }).filter(Boolean);
+      h += (con.length ? '<p class="c">Còn ' + (L.length - chon.length) + ' câu sai nữa, con xem lời giải trên web: ' + esc(con.join(' · ')) + '</p>' : '') + '</div>';
+    }
+
+    /* hướng cải thiện: tối đa 3 Part thấp nhất dưới 80%, thêm lỗi lặp lại */
+    var can = R.yeu.filter(function (y) { return y.p < 80; }).slice(0, 3); if (!can.length) can = R.yeu.slice(0, 1);
+    var dem = function (k) { return L.filter(function (x) { return x.loai === k; }).length; }, lap = [];
+    if (dem('trong') > 1) lap.push('Con bỏ trống ' + dem('trong') + ' câu. Câu nào chưa chắc con vẫn nên chọn hoặc đoán, đừng để trống.');
+    if (dem('chinhta') > 1) lap.push('Con sai chính tả ' + dem('chinhta') + ' câu. Mỗi ngày chép lại 5 từ đã viết sai.');
+    if (dem('s') > 1) lap.push('Con quên hoặc thừa chữ s ' + dem('s') + ' lần. Viết xong nhớ xem lại số ít, số nhiều.');
+    h += '<div class="pka-fg"><h4>' + (can.length ? 'Hướng cải thiện' : 'Xuất sắc! Con đúng hết các câu.') + '</h4>' + can.map(function (y) {
+      var l = f.luyen[y.x.code], g = G[y.x.code];
+      return '<p><b>' + esc(ten[y.x.code]) + ':</b> ' + (g ? esc(g[1]) : '') + (l && l.bai.length ? ' <b class="m">Luyện PRACTICE ' + l.bai.join(', ') + '</b>' : '') + '</p>';
+    }).join('') + lap.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
+      (R.thieu.length ? '<p>Con làm tiếp phần <b>' + esc(R.thieu.join(', ')) + '</b> để có điểm cả đề nhé.</p>' : '') +
       '<div>' + (can.length ? 'Vào web Peekaboo → Cambridge → ' + esc(f.level) + ' → chọn Part' : 'Con thử sức với đề thi thử tiếp theo trên web Cambridge Peekaboo nhé!') + '</div></div>';
     return h;
   }
