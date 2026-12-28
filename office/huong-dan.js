@@ -1,10 +1,9 @@
-/* ❓ Hướng dẫn sử dụng, nằm trong tài khoản (Dashboard, Văn phòng, Giáo viên), không có trang công khai.
-   PKHD.mount(root, 'tong' | 'van-phong' | 'giao-vien'): vẽ các trang của tài khoản đó
-   PKHD.nav(wb): nút ❓ Hướng dẫn trên thanh menu Văn phòng
+/* Các việc nhân viên hay hỏi Boo Biết Tuốt ở Dashboard, Văn phòng, Giáo viên, Lesson plan. Chỉ có nội dung, khung chat ở tro-ly/boo-hoi.js, gắn vào trang ở tro-ly/gan.js.
+   PKHD.data('tong' | 'van-phong' | 'giao-vien'): danh sách việc của tài khoản đó
    S: mỗi trang là [tên, [[tên nhóm, [các việc]], …]]
    Mỗi việc: [mascot theme/boo, tên việc, [các bước ngắn, tối đa 3]]; **chữ** = tên nút trên web, nên gọi theo tên mục, không tả vị trí trên menu
-   Việc có thêm ô thứ tư { moi: 1, tu: 'từ khoá không dấu' }: moi = gắn nhãn Mới và gom vào nhóm ✨ Mới (vài tuần sau thì bỏ), tu = từ hay gõ khi tìm hoặc hỏi Boo
-   Mỗi lần chỉ hiện một nhóm; gõ ô tìm thì tìm trong mọi nhóm của trang đang mở */
+   Việc có thêm ô thứ tư { moi: 1, tu: 'từ khoá không dấu' }: moi = Boo kể khi hỏi "Có gì mới?" (vài tuần sau thì bỏ), tu = từ hay gõ khi hỏi
+   Sửa file này thì tăng ?v= trong tro-ly/gan.js */
 (function () {
   var S = {
     db: ['📊 Dashboard', [
@@ -144,53 +143,11 @@
     hs: ['🧒 Học sinh, phụ huynh', window.PKHD_HS || []]   /* tro-ly/hs.js: dùng chung với Boo ở trang học sinh */
   };
   var P = { tong: [['db'], ['vp'], ['gv', 'hs']], 'van-phong': [['vp'], ['hs']], 'giao-vien': [['gv'], ['hs']] };
-  var BOO = new URL('../theme/boo/', document.currentScript.src).href;
-  var CSS = '.phd{padding:18px 0 8px;color:#22264A}.phd button{font-family:inherit}.phd-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:20px}.phd-top h2{margin:0;font-size:30px;line-height:1.15}' +
-    '.phd-pg,.phd-nh{display:flex;flex-wrap:wrap;gap:8px}.phd-pg button,.phd-nh button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;background:#fff;border:2px solid #33479C;color:#33479C}.phd-pg button[aria-pressed=true],.phd-nh button[aria-pressed=true]{background:#33479C;color:#fff}.phd button:focus-visible,.phd-q:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
-    '.phd-q{box-sizing:border-box;width:270px;max-width:100%;height:46px;margin-left:auto;padding:0 18px;border:2px solid #33479C;border-radius:999px;background:#fff;color:#22264A;font:700 16px Nunito,sans-serif}.phd-0{font-weight:700}' +
-    '.phd ol{list-style:none;margin:0;padding:0;counter-reset:s}.phd li{counter-increment:s;position:relative;margin:0;padding:3px 0 0 46px;min-height:34px;font-size:17px;line-height:1.5}.phd li+li{margin-top:12px}.phd li b{color:#33479C}.phd li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#33479C;color:#fff;font:800 17px/32px "Baloo 2",Nunito,sans-serif;text-align:center}' +
-    '.phd-w{max-width:760px;margin:18px auto 0}.phd-w article{background:#fff;border-radius:24px;padding:16px 24px 20px;margin-bottom:12px}.phd-w h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:800 21px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.phd-w h3 img{width:52px;height:50px;object-fit:contain;flex:none}.phd-w h3 i{font:800 14px/1 Nunito,sans-serif;background:#C2410C;color:#fff;border-radius:99px;padding:4px 10px;margin-left:4px;vertical-align:3px}.phd-nh{justify-content:center;margin-top:16px}.phd-nh button{border-color:transparent}.phd-nh button[aria-pressed=true]{background:#FFD400;color:#22264A}' +
-    '@media(max-width:760px){.phd-top h2{font-size:25px}.phd-q{margin-left:0;width:100%}.phd-pg button,.phd-nh button{font-size:15px;padding:8px 14px}.phd-nh{justify-content:flex-start}.phd-w article{padding:14px 16px 18px}}';
-  function css() { if (document.getElementById('phd-css')) return; var s = document.createElement('style'); s.id = 'phd-css'; s.textContent = CSS; document.head.append(s); }
-  function bold(t) { return t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
-  function boo(n) { return '<img src="' + BOO + n + '.png" alt="">'; }
-  function buoc(x) { return '<h3>' + boo(x[0]) + '<span>' + x[1] + (x[3] && x[3].moi ? ' <i>Mới</i>' : '') + '</span></h3><ol>' + x[2].map(function (t) { return '<li>' + bold(t) + '</li>'; }).join('') + '</ol>'; }
-  function fold(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
-  function mount(root, who) {
-    if (root.firstChild) return; css();
-    var pages = P[who], tr = 0, nh = 0, d = document.createElement('div'); d.className = 'phd';
-    d.innerHTML = '<div class="phd-top"><h2>Hướng dẫn sử dụng</h2><input class="phd-q" type="search" placeholder="Tìm việc, ví dụ: phụ đạo" aria-label="Tìm trong hướng dẫn"></div><div class="phd-pg" role="group" aria-label="Trang hướng dẫn">' +
-      pages.map(function (p) { return '<button type="button">' + (p.length > 1 ? '👩‍🏫 Giáo viên, học sinh' : S[p[0]][0]) + '</button>'; }).join('') + '</div><div class="phd-b"></div>';
-    var o = d.querySelector('.phd-b'), q = d.querySelector('.phd-q'), bt = d.querySelectorAll('.phd-pg button');
-    function ve() {
-      var w = fold(q.value).split(/\s+/).filter(Boolean), g = [];
-      [].forEach.call(bt, function (x, i) { x.setAttribute('aria-pressed', String(i === tr)); });
-      pages[tr].forEach(function (k) { S[k][1].forEach(function (n) { g.push([(k === 'hs' ? '🧒 ' : '') + n[0], n[1]]); }); });
-      if (!w.length) { var co = {}, m = [].concat.apply([], g.map(function (n) { return n[1].filter(function (x) { return x[3] && x[3].moi && !co[x[1]] && (co[x[1]] = 1); }); })); if (m.length) g.unshift(['✨ Mới', m]); }
-      var thanh = !w.length && g.length > 1 ? '<div class="phd-nh" role="group" aria-label="Nhóm việc">' + g.map(function (n, i) { return '<button type="button" data-n="' + i + '" aria-pressed="' + (i === nh) + '">' + n[0] + '</button>'; }).join('') + '</div>' : '';
-      if (!w.length) g = [g[nh]];
-      g = g.map(function (n) { return [n[0], n[1].filter(function (x) { var t = fold(x[1] + ' ' + x[2].join(' ') + ' ' + (x[3] && x[3].tu || '')); return w.every(function (y) { return t.indexOf(y) >= 0; }); })]; }).filter(function (n) { return n[1].length; });
-      o.innerHTML = thanh + (!g.length ? '<p class="phd-0">Không thấy việc này. Thử từ khác nhé.</p>' : '<div class="phd-w">' + g.map(function (n) { return n[1].map(function (x) { return '<article class="phd-k">' + buoc(x) + '</article>'; }).join(''); }).join('') + '</div>');
-    }
-    [].forEach.call(bt, function (x, i) { x.onclick = function () { tr = i; nh = 0; ve(); }; });
-    q.oninput = ve;
-    o.onclick = function (e) { var t = e.target.closest('button'); if (t) { nh = +t.dataset.n; ve(); o.querySelector('[data-n="' + nh + '"]').focus(); } };
-    ve(); root.append(d);
-  }
-  function nav(wb) {
-    var menu = document.querySelector('header nav'), box = document.createElement('div'), a = document.createElement('a');
-    box.className = 'wr body'; box.hidden = true; wb.parentNode.append(box); a.href = '#huong-dan'; a.textContent = '❓ Hướng dẫn'; menu.append(a);
-    a.onclick = function (e) {
-      e.preventDefault(); [].forEach.call(wb.parentNode.children, function (x) { if (x !== box) x.hidden = true; }); [].forEach.call(menu.querySelectorAll('a'), function (x) { x.classList.toggle('on', x === a); });
-      box.hidden = false; mount(box, 'van-phong'); scrollTo(0, 0);
-    };
-    menu.addEventListener('click', function (e) { var t = e.target.closest('a'); if (t && t !== a) { box.hidden = true; a.classList.remove('on'); } });
-  }
   /* mọi việc của một tài khoản cho Boo (tro-ly/boo-hoi.js): [{ x: việc, nhom, noi: '' = ngay trang này, hoặc tên trang khác }] */
   function data(who) {
     var L = [], co = {};
     P[who].forEach(function (g, i) { g.forEach(function (k, j) { S[k][1].forEach(function (n) { n[1].forEach(function (x) { if (co[x[1]]) return; co[x[1]] = 1; L.push({ x: x, nhom: n[0], noi: i || j ? S[k][0].replace(/^\S+ /, '') : '' }); }); }); }); });
     return L;
   }
-  window.PKHD = { mount: mount, nav: nav, data: data };
+  window.PKHD = { data: data };
 })();

@@ -33,7 +33,7 @@
       W.dispatchEvent(e); return !e.defaultPrevented || confirm('Your changes are not saved yet. Leave this page?');
     } catch (e) { return true; }
   }
-  function shut() { if (!box) return; box.remove(); box = fr = cap = null; document.documentElement.classList.remove('pks-on'); document.title = title; }
+  function shut() { if (!box) return; box.remove(); box = fr = cap = null; document.documentElement.classList.remove('pks-on', 'pks-lp'); document.title = title; }
   var title = document.title;
   function make(url, ten) {
     shut(); title = document.title; [].forEach.call(document.querySelectorAll('dialog[open]'), function (d) { d.close(); }); signed = session();
@@ -126,6 +126,7 @@
     var l = cur(); if (!l) return;
     if (PLAN && isStaff(l)) { location.href = l.href; return; }
     if (isStaff(l) || blocked(l) || planHome(l)) { goHome(); return; }
+    document.documentElement.classList.toggle('pks-lp', /^lesson-plan\//.test(rel(l) || ''));   /* đang xem lesson plan: Boo Biết Tuốt vẫn ở góc (tro-ly/boo-hoi.js) */
     if (rel(l) === null) return;
     var t = fr.contentDocument.title || ''; if (cap.textContent !== t) { cap.textContent = t; document.title = t || title; }
     poster(rel(l));
@@ -151,6 +152,8 @@
   var bk = document.createElement('script'); bk.src = SITE + 'assign/back.js?v=1'; document.head.append(bk);
 
   var pw = document.createElement('script'); pw.src = SITE + 'pwa/pwa.js?v=1'; document.head.append(pw);   /* cài lên màn hình điện thoại như app (trang Lesson Plan; 3 trang kia đã nạp ở <head>) */
+
+  if (PLAN) { var bo = document.createElement('script'); bo.src = SITE + 'tro-ly/gan.js?v=1'; bo.onload = function () { PKBooGan('lesson-plan'); }; document.head.append(bo); }   /* trang Lesson Plan đã mã hoá nên gắn Boo từ đây */
 
   window.PKShell = { open: open, home: goHome };
   var u0 = fromHash();

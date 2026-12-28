@@ -8,12 +8,12 @@
 (function () {
   if (window.PKBooHoi) return;
   var IMG = new URL('../theme/boo/', document.currentScript.src).href;
-  var CSS = '.bh,.bh *,.bh-n,.bh-n *{box-sizing:border-box;min-width:0}.bh[hidden],.bh [hidden],.bh-n[hidden],html.pks-on .bh-n{display:none!important}.bh button,.bh-n{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+  var CSS = '.bh,.bh *,.bh-n,.bh-n *{box-sizing:border-box;min-width:0}.bh[hidden],.bh [hidden],.bh-n[hidden],html.pks-on:not(.pks-lp) .bh,html.pks-on:not(.pks-lp) .bh-n{display:none!important}.bh button,.bh-n{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.bh button:focus-visible,.bh-n:focus-visible,.bh input:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
-    '.bh-n{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:52;width:92px;text-align:center;font:800 12.5px/1.2 "Baloo 2",Nunito,system-ui,sans-serif}.bh-n img,.bh .bh-x img{display:block;width:54px;height:54px;object-fit:contain;padding:5px 4px 7px;background:#FFD204;border:2.5px solid #33479C;border-radius:50%;box-shadow:0 4px 12px #22264a4d}.bh-n img{margin:0 auto -7px;transition:transform .2s}.bh-n:hover img{transform:translateY(-3px) rotate(-4deg)}.bh-n span{position:relative;display:inline-block;background:#33479C;color:#fff;border:2px solid #fff;border-radius:99px;padding:2px 8px;white-space:nowrap}' +
+    '.bh-n{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + var(--bh-ne,0px) + env(safe-area-inset-bottom));z-index:52;width:92px;text-align:center;font:800 12.5px/1.2 "Baloo 2",Nunito,system-ui,sans-serif}.bh-n img,.bh .bh-x img{display:block;width:54px;height:54px;object-fit:contain;padding:5px 4px 7px;background:#FFD204;border:2.5px solid #33479C;border-radius:50%;box-shadow:0 4px 12px #22264a4d}.bh-n img{margin:0 auto -7px;transition:transform .2s}.bh-n:hover img{transform:translateY(-3px) rotate(-4deg)}.bh-n span{position:relative;display:inline-block;background:#33479C;color:#fff;border:2px solid #fff;border-radius:99px;padding:2px 8px;white-space:nowrap}' +
     /* không có khung: bong bóng nổi ngay trên góc trái, chỗ trống giữa các bong bóng vẫn bấm được trang bên dưới */
-    '.bh{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;width:330px;max-width:calc(100vw - 16px);display:flex;flex-direction:column;pointer-events:none;font:600 15px/1.42 Nunito,system-ui,sans-serif;color:#22264A;text-align:left}.bh button,.bh-f,.bh-b,.bh-c{pointer-events:auto}' +
-    '.bh-l{max-height:min(400px,calc(var(--bh-cao,100dvh) - 150px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:14px 10px 14px 4px;display:flex;flex-direction:column;gap:9px;-webkit-mask:linear-gradient(#0000,#000 14px);mask:linear-gradient(#0000,#000 14px)}.bh-l::-webkit-scrollbar{display:none}.bh-l:focus{outline:0}.bh-b,.bh-c{position:relative;flex:none;border-radius:18px;padding:9px 13px;overflow-wrap:anywhere;box-shadow:0 3px 12px #22264a33}' +
+    '.bh{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + var(--bh-ne,0px) + env(safe-area-inset-bottom));z-index:60;width:330px;max-width:calc(100vw - 16px);display:flex;flex-direction:column;pointer-events:none;font:600 15px/1.42 Nunito,system-ui,sans-serif;color:#22264A;text-align:left}.bh button,.bh-f,.bh-b,.bh-c{pointer-events:auto}' +
+    '.bh-l{max-height:min(400px,calc(var(--bh-cao,100dvh) - 150px - var(--bh-ne,0px)));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:14px 10px 14px 4px;display:flex;flex-direction:column;gap:9px;-webkit-mask:linear-gradient(#0000,#000 14px);mask:linear-gradient(#0000,#000 14px)}.bh-l::-webkit-scrollbar{display:none}.bh-l:focus{outline:0}.bh-b,.bh-c{position:relative;flex:none;border-radius:18px;padding:9px 13px;overflow-wrap:anywhere;box-shadow:0 3px 12px #22264a33}' +
     '.bh-b{align-self:flex-start;max-width:96%;background:#fff;border:2px solid #33479C}.bh-b:after{content:"";position:absolute;left:18px;bottom:-8px;width:12px;height:12px;background:#fff;border:solid #33479C;border-width:0 2px 2px 0;transform:rotate(45deg) skew(12deg,12deg)}.bh-c{align-self:flex-end;max-width:84%;background:#33479C;color:#fff;border:2px solid #fff;border-bottom-right-radius:4px}.bh-b p{margin:0}' +
     '.bh-b h3{margin:0 0 7px;font:800 17px/1.2 "Baloo 2",Nunito,sans-serif;color:#33479C}.bh-b h3 small{display:block;font:700 13px/1.3 Nunito,sans-serif;color:#5B5F80}' +
     '.bh ol{list-style:none;margin:0;padding:0;counter-reset:b}.bh li{counter-increment:b;position:relative;margin:0;padding:0 0 0 29px;min-height:22px}.bh li+li{margin-top:7px}.bh li b{color:#33479C;font-weight:800}.bh li:before{content:counter(b);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#33479C;color:#fff;font:800 13px/22px "Baloo 2",Nunito,sans-serif;text-align:center}.bh li.o{background:#FFF1C2;border-radius:10px;box-shadow:0 0 0 4px #FFF1C2}' +
@@ -58,7 +58,7 @@
 
   /* nút trên trang có tên trùng chữ đậm ở bước đầu: Boo bấm giúp hoặc khoanh lại */
   function timNut(v) {
-    if (v.noi) return null;
+    if (v.noi || document.documentElement.classList.contains('pks-on')) return null;   /* đang mở lesson plan phủ kín: menu nằm phía sau */
     var m = /\*\*(.+?)\*\*/.exec(v.x[2][0]), t = m && gon(m[1]); if (!t) return null;
     return [].filter.call(document.querySelectorAll('header a,header button,[data-pktabs] button,.flt button'), function (b) { return gon(b.textContent).replace(/ \d+$/, '') === t; })[0] || null;
   }
@@ -114,13 +114,19 @@
       if (gan.length > 1) return noi('Có mấy việc gần giống nhau. ' + (o.hs ? 'Con' : 'Mình') + ' cần việc nào?', [viecNut(gan.slice(0, 5).map(function (x) { return x.v; }))]);
       tra(L[0].v);
     }
-    function mo(q) { hop.hidden = false; nut.hidden = true; if (!log.firstChild) chao(); if (q) hoi(q); if (innerWidth > 640) nhap.focus({ preventScroll: true }); else log.focus({ preventScroll: true }); }
+    function mo(q) { ne(); hop.hidden = false; nut.hidden = true; if (!log.firstChild) chao(); if (q) hoi(q); if (innerWidth > 640) nhap.focus({ preventScroll: true }); else log.focus({ preventScroll: true }); }
     function dong() { hop.hidden = true; nut.hidden = false; nut.focus({ preventScroll: true }); }
     /* bàn phím điện thoại mở lên: ô hỏi và bong bóng nằm ngay trên bàn phím */
     var V = window.visualViewport;
     function phim() { var k = innerHeight - V.height - V.offsetTop; hop.style.bottom = k > 80 ? k + 8 + 'px' : ''; hop.style.setProperty('--bh-cao', k > 80 ? V.height + 'px' : '100dvh'); log.scrollTop = log.scrollHeight; }
     if (V) V.addEventListener('resize', phim);
-    return { mo: mo, dong: dong, tim: tim, go: function () { if (V) V.removeEventListener('resize', phim); hop.remove(); nut.remove(); } };
+    /* góc trái đã có nút ← (assign/back.js) và thẻ tên bé (assign/vao-web.js): nút Thoát (assign/assign.js): Boo đứng ngay phía trên */
+    function ne() {
+      var c = 0; document.querySelectorAll('.pk-bk,.vw-k,.pka-gv,.pka-out,.pka-out2').forEach(function (x) { var k = x.getBoundingClientRect(); if (k.height && k.left < 110 && k.top > innerHeight / 2 && getComputedStyle(x).visibility !== 'hidden') c = Math.max(c, innerHeight - k.top); });
+      document.documentElement.style.setProperty('--bh-ne', Math.max(0, Math.round(c)) + 'px');
+    }
+    var N = setInterval(ne, 700); ne();
+    return { mo: mo, dong: dong, tim: tim, go: function () { if (V) V.removeEventListener('resize', phim); clearInterval(N); hop.remove(); nut.remove(); } };
   };
   window.PKBooHoi.tuNhom = function (N) { return [].concat.apply([], N.map(function (n) { return n[1].map(function (x) { return { x: x, nhom: n[0], noi: '' }; }); })); };
 })();

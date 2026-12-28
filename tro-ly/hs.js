@@ -1,4 +1,4 @@
-/* Việc của học sinh, phụ huynh: [mascot theme/boo, tên việc, [tối đa 3 bước], { moi, tu }]. Dùng ở Boo trang học sinh (tro-ly/boo-hoi.js) và mục Hướng dẫn của nhân viên (office/huong-dan.js, nạp sau file này).
+/* Việc của học sinh, phụ huynh: [mascot theme/boo, tên việc, [tối đa 3 bước], { moi, tu }]. Dùng ở Boo trang học sinh (tro-ly/boo-hoi.js) và Boo của nhân viên (office/huong-dan.js, nạp sau file này).
    Trang này ai cũng xem được: không ghi mật khẩu, không ghi việc nội bộ. */
 window.PKHD_HS = [
   ['Làm bài cô giao', [
