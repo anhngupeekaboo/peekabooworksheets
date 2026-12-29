@@ -329,11 +329,16 @@
     if (!x || !t || (x.ai || []).indexOf(t) >= 0) return;
     x.ai = (x.ai || []).concat(t).slice(-6); put(LS, 'pka-my', L);
   }
-  /* máy dùng chung, hoặc máy cô từng mở link của nhiều lớp: chỉ lấy bài của đúng bé, cùng lớp với link đang mở; cu: bài lớp cũ, phải đúng tên bé đã làm */
+  /* máy dùng chung, hoặc máy cô từng mở link của nhiều lớp: chỉ lấy bài của đúng bé, đúng lớp của bé; cu: bài lớp cũ, phải đúng tên bé đã làm */
+  /* lớp thật của bé: theo thẻ tên học sinh (pka-hs) nếu đúng là bé này, không thì theo link cô giao. Bé KET mở nhầm link lớp PET thì vẫn là bé KET */
+  function lopThat() {
+    var h = get(LS, 'pka-hs');
+    return h && h.cls && student && chuThuong(goiLa(h)) === chuThuong(goiLa(student)) ? String(h.cls).split('·')[0].trim() : clsName();
+  }
   function cuaBe(x, cu) {
     var t = student && chuThuong(goiLa(student)), co = !!t && (x.ai || []).indexOf(t) >= 0;
-    if (cu || !clsName()) return co;
-    return lopGon(x.c) === lopGon(A.c) && (co || !t || !(x.ai || []).length);
+    if (cu || !lopThat()) return co;
+    return co && lopGon(x.c) === lopGon(lopThat());   /* link chỉ mở ra xem, chưa chọn tên bé thì không tính là bài của bé */
   }
   /* video + poster hướng dẫn làm bài (lam-bai/): chỉ tải khi bấm */
   function howTo(poster) {
@@ -360,6 +365,7 @@
     }
     var at = document.querySelector('header.top') || document.querySelector('header');
     if (at && at.parentNode) at.parentNode.insertBefore(h, at.nextSibling); else document.body.insertBefore(h, document.body.children[1]);
+    if (window.PKNha) PKNha();
   }
   /* bé rời bài (sang web luyện thi, Góc tự học…): nút nổi quay lại trang bài của bé (link cô giao gần nhất, trong 30 ngày) */
   function backHome() {
@@ -374,8 +380,8 @@
   }
   function recProg(x) { var m = get(LS, 'pka-prog:' + x.r + '|' + x.c) || {}; return Math.min(Object.keys(m).length, x.n || 1); }
   function myPanel() {
-    var L = myList(), todo = [], done = [], past = [], ck = tagWord(clsName());
-    L.forEach(function (x) { if (ck && tagWord(String(x.c || '').split('·')[0]) !== ck) { if (cuaBe(x, 1)) past.push(x); return; } if (x.k !== okKey() && !cuaBe(x)) return; (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
+    var L = myList(), todo = [], done = [], past = [], ck = tagWord(lopThat());
+    L.forEach(function (x) { if (x.k !== okKey() && ck && tagWord(String(x.c || '').split('·')[0]) !== ck) { if (cuaBe(x, 1)) past.push(x); return; } if (x.k !== okKey() && !cuaBe(x)) return; (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
     var d8 = function (t) { var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
     var item = function (x) {
       var n = recProg(x), all = x.n || 1, ok = n >= all;
@@ -554,7 +560,7 @@
     if (LP || isTeacher() || window !== window.top || !(A || hocSinh())) return;
     var con = location.pathname.slice(new URL(BASE + '../', location.href).pathname.length); if (/^(index\.html)?$|^(goc-tu-hoc|cambridge)\//.test(con) || /^\/peekaboocambridge\//.test(location.pathname)) return;
     window.PKBAI = 1;
-    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=11' })); }).catch(function () {});
+    monSan().then(function () { if (lessonLinks().length) document.head.appendChild(el('script', { src: BASE + 'boo-nha.js?v=1' })); document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=11' })); }).catch(function () {});
   }
   /* 🏆 nút Vinh danh ở mép phải các trang worksheets (vinh-danh/buc.js), chỉ khi bé mở từ link cô giao hoặc đã nhập tên học sinh. Trang chủ, Góc tự học nạp thẳng; lesson plan của cô, IELTS tự luyện, bài kiểm tra đầu vào: không có */
   function vinhDanh(nha) {
@@ -1486,11 +1492,11 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=14'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=15'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;
-      document.head.appendChild(el('script', { src: BASE + 'vao-web.js?v=14' }));   /* nhãn tên giáo viên, văn phòng ở trang chủ */
+      document.head.appendChild(el('script', { src: BASE + 'vao-web.js?v=15' }));   /* nhãn tên giáo viên, văn phòng ở trang chủ */
       try { sessionStorage.setItem(TK, TH); } catch (e) {}
       var bar = el('div', { class: 'pka-tbar' });
       var b = el('button', { type: 'button', class: 'pka-fab', title: 'Tạo link giao bài này cho học sinh' }, '📤 Giao bài');
