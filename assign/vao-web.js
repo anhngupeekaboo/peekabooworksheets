@@ -17,7 +17,8 @@
     duong.indexOf(goc) === 0 && (con === '' || /^(goc-tu-hoc|cambridge)\//.test(con));
   if (!HOI) return;
   var CAP = [['Kids', ['TinyKids', 'SmartKids', 'SuperKids']], ['Starters', ['Pre Starters', 'Starters', 'GRF Starters']], ['Movers', ['Movers', 'GRF Movers']], ['Flyers', ['Flyers', 'GRF Flyers']], ['KET', ['KET', 'GRF KET']], ['PET', ['PET', 'GRF PET']]];
-  var css = '.vw .vw-loa{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:52px;margin:2px auto 14px;padding:6px 20px 6px 12px;border:3px solid #F7921D;border-radius:999px;background:#FFF9DE;color:#1F2D6E}.vw .vw-loa:hover{background:#FFF3B8}.vw .vw-loa span{font-size:27px;line-height:1}.vw .vw-loa[aria-pressed=true]{background:#F7921D;color:#1F2D6E}.vw .vw-loa[aria-pressed=true] span{animation:vw-loa .7s ease-in-out infinite alternate}@keyframes vw-loa{to{transform:scale(1.22)}}@media(prefers-reduced-motion:reduce){.vw .vw-loa span{animation:none!important}}' +
+  var css = '.vw .vw-gr{text-align:left;background:#fff;border-radius:16px;padding:12px;margin-top:12px}.vw .vw-gr>b{display:block;font:800 18px/1.25 "Baloo 2",Nunito,sans-serif;color:#32469D}.vw .vw-gr p{margin:2px 0 10px}.vw .vw-gl{padding:7px 0;border-top:2px solid #FFF1C2;line-height:1.3}.vw .vw-gl span{display:block;font-weight:800}.vw .vw-gl b{font:600 15px/1.35 Nunito,sans-serif;color:#A33509}' +
+    '.vw .vw-loa{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:52px;margin:2px auto 14px;padding:6px 20px 6px 12px;border:3px solid #F7921D;border-radius:999px;background:#FFF9DE;color:#1F2D6E}.vw .vw-loa:hover{background:#FFF3B8}.vw .vw-loa span{font-size:27px;line-height:1}.vw .vw-loa[aria-pressed=true]{background:#F7921D;color:#1F2D6E}.vw .vw-loa[aria-pressed=true] span{animation:vw-loa .7s ease-in-out infinite alternate}@keyframes vw-loa{to{transform:scale(1.22)}}@media(prefers-reduced-motion:reduce){.vw .vw-loa span{animation:none!important}}' +
     '.vw .vw-nb{background:#FFF9DE;border-radius:18px;padding:2px 12px 12px;margin-top:12px}.vw .vw-nd{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,128px));justify-content:center;gap:12px;max-height:310px;overflow-y:auto}.vw .vw-nd>div{display:grid;justify-items:center;gap:2px}.vw .vw-nd .mb-b{width:84px;height:84px}.vw .vw-nd b{color:#C2410C;font:800 17px/1.2 "Baloo 2",Nunito,sans-serif}.vw .vw-nd input{min-height:44px;padding:6px 8px;text-align:center;font-size:16px;text-transform:none}' +
     '.vw{position:fixed;inset:0;z-index:2147483200;background:#1F2D6EB3;overflow-y:auto;overscroll-behavior:contain;display:flex;padding:16px;box-sizing:border-box;font:600 16px/1.45 Nunito,"Trebuchet MS",sans-serif;color:#22264A}.vw *{box-sizing:border-box;min-width:0}' +
     '.vw-o{margin:auto;width:100%;max-width:440px;text-align:center}.vw-o>img{display:block;width:150px;height:auto;margin:0 auto -22px;position:relative}.vw-h{background:#fff;border-radius:28px;padding:34px 20px 16px}.vw h2{font:800 27px/1.12 "Baloo 2",Nunito,sans-serif;color:#32469D;margin:0 0 14px;text-wrap:balance}.vw p{margin:0 0 14px}' +
@@ -131,9 +132,9 @@
   /* 🍓 món vừa được và tổng điểm đồ ăn của Boo, ngay trên thẻ tên (assign/mon-boo.js) */
   var chayBoo = 0;
   function mon(ten) {
-    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=10' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
+    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=11' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
     var the = document.querySelector('.vw-k'), n = PKMon.tong(ten), cu = the && the.querySelector('.vw-m'); if (cu) cu.remove(); if (!the) return;
-    if (!chayBoo) { chayBoo = 1; document.head.append(el('script', { src: BASE + 'boo-chay.js?v=8' })); }
+    if (!chayBoo) { chayBoo = 1; document.head.append(el('script', { src: BASE + 'boo-chay.js?v=9' })); }
     the.classList.add('co-m'); the.append(el('span', { class: 'vw-m', 'aria-label': PKMon.ke(n) }, [PKMon.boo(n, 1, PKMon.doi() && 'd'), el('b', {}, [n + 'gr'])]));
   }
   document.addEventListener('pk:mon', function () { var h = hs(); if (h) mon(h.nick || h.name); });
@@ -146,7 +147,9 @@
       return el('div', {}, [PKMon.boo(g, 1, PKMon.doi() && 'd'), el('b', {}, [(i === k - 1 ? g : PKMon.DAY) + 'gr']), v]);
     };
     for (i = k - 1; i >= 0 && L.length < 40; i--) L.push(o(i));
-    return el('div', { class: 'vw-nb' }, [el('b', { class: 'vw-n' }, [k > 1 ? 'Boo của con (' + k + ' bé)' : 'Boo của con']), el('div', { class: 'vw-nd' }, L)]);
+    return el('div', { class: 'vw-nb' }, [el('b', { class: 'vw-n' }, [k > 1 ? 'Boo của con (' + k + ' bé)' : 'Boo của con']), el('div', { class: 'vw-nd' }, L), el('div', { class: 'vw-gr' }, [el('b', {}, ['Tổng cộng ' + n + 'gr']), el('p', {}, [PKMon.len(n) + '.']), el('b', {}, ['Muốn Boo lớn thêm, con làm gì?'])].concat([
+      ['Làm bài xong', 'mỗi bài 1 đến 10gr, càng đúng nhiều càng được nhiều'], ['Làm lại cho điểm cao hơn', 'được cộng phần hơn'], ['Làm đúng từ 90% bài cấp cao hơn', 'thêm 1 đến 2gr'], ['Quay video gửi cô', '10gr mỗi video']
+    ].map(function (x) { return el('div', { class: 'vw-gl' }, [el('span', {}, [x[0]]), el('b', {}, [x[1]])]); })))]);
   }
   function doi() {
     var h = hs(); if (!h) return hoi();

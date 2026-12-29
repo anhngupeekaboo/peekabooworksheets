@@ -86,7 +86,8 @@
   function cong(be, P) {
     var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
     try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(C, JSON.stringify([be, cuoi])); } catch (e) {}
-    var co = 0; for (var k in B) co += B[k]; if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); try { localStorage.setItem('pk-mon-an', Date.now()); var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[be] = Date.now(); localStorage.setItem('pk-mon-anb', JSON.stringify(N)); } catch (e) {} return { them: them, cao: cao, co: co };
+    try { localStorage.setItem('pk-mon-an', Date.now()); var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[be] = Date.now(); localStorage.setItem('pk-mon-anb', JSON.stringify(N)); } catch (e) {}
+    var co = 0; for (var k in B) co += B[k]; if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); return { them: them, cao: cao, co: co };
   }
   /* lưu cân nặng: gửi các bài đã làm của bé lên, nhận về bản đã gộp (mỗi bài giữ lần cao nhất). Gửi khi vừa được thêm đồ ăn, và mỗi 30 phút khi mở trang.
      Chưa gửi được (mất mạng) thì lần mở trang sau gửi lại. Khách, giáo viên: không gửi */
@@ -100,9 +101,10 @@
     if (window.PKBOO_LON || !b || be() !== b) return; if (dang) { nua = 1; return; }
     var h = ai(); try { localStorage.removeItem(L); } catch (e) { return; } if (!h) return;
     var dat = localStorage.getItem('pk-mon-tend') === b, cuTen = JSON.stringify(docTen(b)); dang = 1;
-    fetch(EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'boo_nuoi', lop: h.lop, n: h.n, k: h.k, mon: doc()[b] || {}, ten: dat ? docTen(b) : null }) }).then(function (r) { return r.json(); }).then(function (r) {
+    fetch(EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'boo_nuoi', lop: h.lop, n: h.n, k: h.k, mon: doc()[b] || {}, ten: dat ? docTen(b) : null, an: anCuoi(b) }) }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.ok) return; if (dat && cuTen === JSON.stringify(docTen(b))) localStorage.removeItem('pk-mon-tend'); else if (!dat && r.ten && r.ten.length) datTen(b, r.ten); var D = doc(), B = D[b] || (D[b] = {}), doi = 0; for (var k in r.mon) if (r.mon[k] > (B[k] || 0)) { B[k] = r.mon[k]; doi = 1; }
       try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(L, JSON.stringify([b, Date.now()])); } catch (e) {}
+      if (r.an > anCuoi(b)) { try { var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[b] = r.an; localStorage.setItem('pk-mon-anb', JSON.stringify(N)); doi = 1; } catch (e) {} }   /* bé làm bài ở máy khác: Boo ở máy này cũng không đói */
       if (doi) { goc(); document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: b, co: tong(b) } })); }
     }).catch(function () {}).then(function () { dang = 0; if (nua) { nua = 0; gui(b); } });
   }

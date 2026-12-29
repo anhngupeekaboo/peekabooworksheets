@@ -4,7 +4,7 @@
 (function () {
   if (window.PKQua || !window.PKMon || window !== window.top) return;
   var BASE = document.currentScript.src.replace(/[^\/]*$/, ''), ANH = BASE + '../theme/qua/', EP = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
-  var K = 'pk-qua', D = null, man = null, truoc = null, ban = 0, goiDang = null, tab = null, CAM = /\/cambridge\//.test(location.pathname);
+  var K = 'pk-qua', D = null, man = null, truoc = null, ban = 0, goiDang = null, tab = null;
   var MAU = ['#FFD204', '#F7921D', '#5BC0DE', '#E8508A', '#4CB565', '#8F7AE5'];
   var css = '.qg-t{position:fixed;right:0;bottom:calc(58% + 8px);z-index:59;border:3px solid #fff;border-right:0;border-radius:18px 0 0 18px;background:#C2410C;color:#fff;font:800 14px/1.1 Nunito,sans-serif;padding:6px 8px 8px;cursor:pointer;display:grid;justify-items:center;gap:3px;min-width:52px}.qg-t[hidden]{display:none}.qg-t svg{width:32px;height:32px;display:block}.qg-t i{position:absolute;left:-10px;top:-10px;min-width:26px;height:26px;border-radius:99px;background:#FFD204;color:#1F2D6E;border:2px solid #fff;font:800 15px/22px Nunito,sans-serif;text-align:center;box-sizing:border-box}.qg-t.co svg{animation:qg-lac 1.1s ease-in-out infinite}@media(min-width:1200px){html.bk-on .qg-t{right:320px}}' +
     '.qg{position:fixed;inset:0;z-index:2147483300;background:#1F2D6ED9;display:flex;overflow-y:auto;overscroll-behavior:contain;padding:14px;box-sizing:border-box;font:600 16px/1.45 Nunito,"Trebuchet MS",sans-serif;color:#22264A;text-align:left}.qg *{box-sizing:border-box;min-width:0}.qg-h{position:relative;margin:auto;width:min(560px,100%);background:#FFF9DE;border-radius:28px;overflow:hidden}.qg h2{font:800 28px/1.12 "Baloo 2",Nunito,sans-serif;color:#1F2D6E;background:#FFD204;margin:0;padding:18px 62px 14px 20px;text-wrap:balance}.qg h3{font:800 20px/1.2 "Baloo 2",Nunito,sans-serif;color:#32469D;margin:18px 0 8px}.qg p{margin:0 0 10px}.qg-b{padding:14px 18px 20px}' +
@@ -60,7 +60,7 @@
   function xem() {
     if (goiDang) return goiDang; var b = PKMon.be(); if (!b) return Promise.resolve();
     var gui = baiXong().filter(function (x) { var c = cu(x.r); return !c || !c.co && !c.hong.length; });
-    return goiDang = goi({ type: 'qua_xem', cam: CAM || !window.PKBAI ? 1 : 0, bai: gui }).then(function (r) {
+    return goiDang = goi({ type: 'qua_xem', bai: gui }).then(function (r) {
       if (!r.ok || PKMon.be() !== b) return; var co = {}; r.bai.forEach(function (x) { co[x.r || x.t] = 1; gui.forEach(function (g) { if (g.r.toLowerCase() === x.r) x.l = g.l; }); });
       r.bai = r.bai.concat((D && D.bai || []).filter(function (x) { return x.r && !co[x.r]; })).slice(0, 20); r.be = b; r.at = Date.now(); D = r; put(K, D); nhan(); bao();
     }).catch(function () {}).then(function () { goiDang = null; });
@@ -99,7 +99,7 @@
   function tenLoai(t) { return { ws: 'Con làm xong bài được giao', vid: 'Con làm xong bài và gửi video', tuan: 'Con có tên trên bảng vinh danh tuần', thang: 'Con là ngôi sao của tháng', quy: 'Con là ngôi sao của quý' }[t.loai]; }
   function soBai(b, L) { return (L.length > 1 ? 'các bài ' : 'bài ') + L.map(function (i) { return (String(b.l && b.l[i]).match(/\/bai-(\d+)/) || [0, i + 1])[1]; }).join(', '); }
   function luat() {
-    return el('details', {}, [el('summary', {}, ['Làm sao để có lượt mở quà?']), el('ul', {}, ['Làm xong hết bài cô giao, bài nào cũng đạt từ 90% trở lên. Chưa đạt thì con làm lại tới khi đạt.', 'Lần làm đầu tiên phải từ 50% trở lên, nên con đọc kỹ rồi mới nộp nhé.', 'Làm xong hết bài và gửi video cho cô thì có thêm nhiều món để mở.', 'Top 5 vinh danh tuần, các bạn vinh danh tháng và vinh danh quý được mở quà xịn hơn.'].map(function (t) { return el('li', {}, [t]); })), el('p', {}, [loa(5)])]);
+    return el('details', {}, [el('summary', {}, ['Làm sao để có lượt mở quà?']), el('ul', {}, ['Làm xong hết bài cô giao, bài nào cũng đạt từ 90% trở lên. Chưa đạt thì con làm lại tới khi đạt.', 'Lần làm đầu tiên phải từ 50% trở lên, nên con đọc kỹ rồi mới nộp nhé.', 'Làm xong hết bài và gửi video cho cô thì có thêm nhiều món để mở.', 'Bài Cambridge và IELTS thì cộng gr cho Boo, không có lượt mở quà.', 'Top 5 vinh danh tuần, các bạn vinh danh tháng và vinh danh quý được mở quà xịn hơn.'].map(function (t) { return el('li', {}, [t]); })), el('p', {}, [loa(5)])]);
   }
   function mo() {
     if (ban) return; if (!D) { khung('Quà của con', [el('p', { role: 'status' }, ['Boo đang xem quà của con…'])]); xem().then(function () { if (man && !ban) D ? mo() : khung('Quà của con', [el('p', { role: 'status' }, ['Mạng đang chậm. Con đóng lại rồi mở lại sau nhé.'])]); }); return; }
