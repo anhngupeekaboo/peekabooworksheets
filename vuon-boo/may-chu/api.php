@@ -100,9 +100,6 @@ function chamCau(array $b, array $c, mixed $dap): bool {
   return is_numeric($dap) && (int)$dap === $i;
 }
 
-/* ---- mã 4 số của bé: đặt lần đầu khi chat hoặc thách đấu, máy khác phải nhập lại đúng mã. Office, Dashboard, Teacher xoá mã để bé đặt lại */
-function dauMa(array $b): string { return substr(ky('m' . $b['id'] . $b['pin']), 0, 24); }
-function canMa(array $b, array $d): void { if ($b['l'] === 'h' && ($b['pin'] === '' || !is_string($d['m'] ?? null) || !hash_equals(dauMa($b), $d['m']))) ra(['ok' => false, 'ma' => $b['pin'] === '' ? 'dat' : 'nhap', 'error' => 'Con nhập mã 4 số nhé.']); }
 /* ---- thách đấu: hai bé làm cùng một Part Cambridge theo cấp của bạn được thách (cùng cấp hoặc cao hơn). Chỉ tính lần nộp đầu. Part có bao nhiêu câu thì bé thắng lấy của bạn bấy nhiêu gr, bạn không bao giờ âm gr; hoà thì thôi.
    Mỗi bé 3 trận một ngày, phải làm xong worksheets, bạn phải đồng ý. Hết 15 phút chưa nộp thì tính 0 câu */
 const PART = [1 => ['starters', ['l1', 'l2', 'l3', 'l4', 'rw1', 'rw2', 'rw3', 'rw4', 'rw5']], ['movers', ['l1', 'l2', 'l3', 'l4', 'l5', 'rw1', 'rw2', 'rw3', 'rw4', 'rw5', 'rw6']], ['flyers', ['l1', 'l2', 'l3', 'l4', 'l5', 'rw1', 'rw2', 'rw3', 'rw4', 'rw5', 'rw6']], ['ket', ['l1', 'l2', 'l3', 'l4', 'l5', 'r1', 'r2', 'r3', 'r4', 'r5']], ['pet', ['l1', 'l2', 'l3', 'l4', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6']]];
@@ -195,19 +192,13 @@ try {
       db()->beginTransaction(); $cu = (int)q('SELECT gr FROM gv_bai WHERE boo=? AND ma=? FOR UPDATE', [$b['id'], $ma])->fetchColumn(); $them = max(0, $g - $cu);
       if ($them) { q('INSERT INTO gv_bai(boo,ma,gr) VALUES(?,?,?) ON DUPLICATE KEY UPDATE gr=VALUES(gr)', [$b['id'], $ma, $g]); q('UPDATE boo SET nang=nang+?, an=? WHERE id=?', [$them, time(), $b['id']]); } else q('UPDATE boo SET an=? WHERE id=?', [time(), $b['id']]);
       db()->commit(); ra(['ok' => true, 'gr' => $them, 'g' => gr($b) + $them]);
-    case 'ma':   /* đặt hoặc nhập mã 4 số; sai 5 lần thì chờ 10 phút */
-      $b = toi($d); $m = is_string($d['pin'] ?? null) ? $d['pin'] : ''; if ($b['l'] !== 'h' || !preg_match('/^\d{4}$/', $m)) loi('Mã gồm 4 số.'); if ((int)$b['pin_khoa'] > time()) loi('Con nhập sai nhiều lần. Con chờ 10 phút, hoặc nhờ văn phòng cấp lại mã nhé.');
-      if ($b['pin'] === '') { if (preg_match('/^(\d)\1{3}$|^1234$|^4321$/', $m)) loi('Mã này dễ đoán quá. Con chọn mã khác nhé.'); $h = password_hash($m, PASSWORD_DEFAULT); q('UPDATE boo SET pin=?, pin_sai=0 WHERE id=? AND pin=""', [$h, $b['id']]); $b = q('SELECT * FROM boo WHERE id=?', [$b['id']])->fetch(); }
-      if (!password_verify($m, $b['pin'])) { $s = (int)$b['pin_sai'] + 1; q('UPDATE boo SET pin_sai=?, pin_khoa=? WHERE id=?', [$s >= 5 ? 0 : $s, $s >= 5 ? time() + 600 : 0, $b['id']]); loi('Mã chưa đúng. Con thử lại nhé.', 'nhap'); }
-      q('UPDATE boo SET pin_sai=0 WHERE id=?', [$b['id']]); ra(['ok' => true, 'm' => dauMa($b)]);
-    case 'ma_xoa': $b = toi($d); phaiNv($b, true); q('UPDATE boo SET pin="", pin_sai=0, pin_khoa=0 WHERE id=? AND l="h"', [chu($d['id'] ?? '', 16)]); ra(['ok' => true]);
     case 'dau_moi':
-      $b = toi($d); canMa($b, $d); $z = q('SELECT * FROM boo WHERE id=? AND hd=1 AND l="h"', [chu($d['id'] ?? '', 16)])->fetch(); if (!$z || $z['id'] === $b['id']) loi('Con chọn một bạn nhé.'); if ((int)$z['cap'] < (int)$b['cap']) loi('Con thách đấu bạn cùng cấp độ hoặc cao hơn nhé.'); if ((int)$z['vuon'] < time() - TRONG_VUON) loi($z['n'] . ' vừa ra khỏi vườn.');
+      $b = toi($d); $z = q('SELECT * FROM boo WHERE id=? AND hd=1 AND l="h"', [chu($d['id'] ?? '', 16)])->fetch(); if (!$z || $z['id'] === $b['id']) loi('Con chọn một bạn nhé.'); if ((int)$z['cap'] < (int)$b['cap']) loi('Con thách đấu bạn cùng cấp độ hoặc cao hơn nhé.'); if ((int)$z['vuon'] < time() - TRONG_VUON) loi($z['n'] . ' vừa ra khỏi vườn.');
       q('SELECT GET_LOCK("vuon_dau",5)'); dauDuoc($b, true); dauDuoc($z, false); q('INSERT INTO tran(a,b,cap,luc) VALUES(?,?,?,?)', [$b['id'], $z['id'], max(1, (int)$z['cap']), time()]); $id = (int)db()->lastInsertId(); q('SELECT RELEASE_LOCK("vuon_dau")'); ra(['ok' => true, 'tran' => tranRa(q('SELECT * FROM tran WHERE id=?', [$id])->fetch(), $b['id'])]);
     case 'dau_tl':
       $b = toi($d); $id = (int)($d['id'] ?? 0); $r = q('SELECT * FROM tran WHERE id=? AND (a=? OR b=?)', [$id, $b['id'], $b['id']])->fetch(); if (!$r || $r['tt'] !== 'moi') loi('Lời mời này không còn.');
       if (empty($d['ok'])) { q('UPDATE tran SET tt="tuchoi", xong=?, xa=?, xb=? WHERE id=? AND tt="moi"', [time(), $r['a'] === $b['id'] ? 1 : 0, 1, $id]); ra(['ok' => true]); }
-      if ($r['b'] !== $b['id']) loi('Con chờ bạn đồng ý nhé.'); if ((int)$r['luc'] < time() - MOI_HAN - 5) loi('Lời mời đã hết hạn.'); canMa($b, $d); if ($b['ws'] !== date('Y-m-d')) loi('Con làm xong worksheets rồi mới thách đấu nhé.', 'ws');
+      if ($r['b'] !== $b['id']) loi('Con chờ bạn đồng ý nhé.'); if ((int)$r['luc'] < time() - MOI_HAN - 5) loi('Lời mời đã hết hạn.'); if ($b['ws'] !== date('Y-m-d')) loi('Con làm xong worksheets rồi mới thách đấu nhé.', 'ws');
       $P = PART[(int)$r['cap']]; $bai = $P[1][random_int(0, count($P[1]) - 1)] . '/b' . random_int(1, 100); q('UPDATE tran SET tt="choi", bat=?, bai=? WHERE id=? AND tt="moi"', [time(), $bai, $id]); ra(['ok' => true, 'tran' => tranRa(q('SELECT * FROM tran WHERE id=?', [$id])->fetch(), $b['id'])]);
     case 'dau_nop':   /* lần nộp đầu của mỗi bé */
       $b = toi($d); $id = (int)($d['id'] ?? 0); $s = (int)($d['s'] ?? -1); $n = (int)($d['n'] ?? 0); $r = q('SELECT * FROM tran WHERE id=? AND (a=? OR b=?)', [$id, $b['id'], $b['id']])->fetch(); if (!$r) loi('Không thấy trận này.'); if ($n < 3 || $n > 20 || $s < 0 || $s > $n) loi('Điểm không đúng.');
@@ -215,7 +206,7 @@ try {
       $b = q('SELECT * FROM boo WHERE id=?', [$b['id']])->fetch(); ra(['ok' => true, 'them' => (int)$b['them'], 'tran' => tranRa(q('SELECT * FROM tran WHERE id=?', [$id])->fetch(), $b['id'])]);
     case 'dau_xem': $b = toi($d); $id = (int)($d['id'] ?? 0); chotTran($id); $r = q('SELECT * FROM tran WHERE id=? AND (a=? OR b=?)', [$id, $b['id'], $b['id']])->fetch(); if (!$r) loi('Không thấy trận này.'); if (!empty($d['da'])) q('UPDATE tran SET ' . ($r['a'] === $b['id'] ? 'xa' : 'xb') . '=1 WHERE id=?', [$id]); $b = q('SELECT * FROM boo WHERE id=?', [$b['id']])->fetch(); ra(['ok' => true, 'them' => (int)$b['them'], 'tran' => tranRa($r, $b['id'])]);
     case 'chat':
-      $b = toi($d); canMa($b, $d); $s = chu($d['s'] ?? '', 80); if ($s === '') loi('Con viết gì đó nhé.'); if ((int)$b['cam'] > time()) loi('Con tạm dừng chat đến ' . date('H:i, d/m', (int)$b['cam']) . '.', 'cam');
+      $b = toi($d); $s = chu($d['s'] ?? '', 80); if ($s === '') loi('Con viết gì đó nhé.'); if ((int)$b['cam'] > time()) loi('Con tạm dừng chat đến ' . date('H:i, d/m', (int)$b['cam']) . '.', 'cam');
       if (q('SELECT 1 FROM chat WHERE boo=? AND luc>? LIMIT 1', [$b['id'], time() - 2])->fetchColumn()) loi('Con gửi chậm lại một chút nhé.');
       [$l, $nang] = locChat($s); if ($l !== '') { if ($nang && $b['l'] === 'h') { q('INSERT INTO chat(boo,s,luc,an) VALUES(?,?,?,2)', [$b['id'], $s, time()]); $c = (int)q('SELECT COUNT(*) FROM chat WHERE boo=? AND an=2 AND luc>? AND luc>?', [$b['id'], time() - 86400, (int)$b['cam']])->fetchColumn(); if ($c >= 3) { q('UPDATE boo SET cam=? WHERE id=?', [time() + 86400, $b['id']]); loi('Con gửi từ không đẹp 3 lần nên tạm dừng chat 24 giờ.', 'cam'); } } loi($l, 'loc'); }
       q('INSERT INTO chat(boo,s,luc) VALUES(?,?,?)', [$b['id'], $s, time()]); ra(['ok' => true, 'chat' => chatRa((int)($d['ch'] ?? 0), false)]);
