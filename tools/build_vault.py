@@ -37,7 +37,7 @@ def main():
     vdir.mkdir(parents=True, exist_ok=True)
     # Reuse the existing salt when the password matches, so unchanged files keep
     # byte-identical ciphertext and the git history does not grow on every build.
-    salt = key = None
+    salt = key = None; cu = {}
     old = out / 'vault.json'
     if old.exists():
         try:
@@ -45,7 +45,7 @@ def main():
             k0 = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=s0, iterations=ITER).derive(pw.strip().encode())
             c = base64.b64decode(m['check'])
             if AESGCM(k0).decrypt(c[:12], c[12:], None) == b'peekaboo-ok':
-                salt, key = s0, k0
+                salt, key, cu = s0, k0, m['files']
         except Exception:
             pass
     if salt is None:
@@ -58,10 +58,12 @@ def main():
     mapping = {}
     for p in files:
         name = p.relative_to(src).as_posix()
-        fid = hashlib.sha256((a.vault_id + '/' + name).encode() + salt).hexdigest()[:20]
-        f = vdir / (fid + '.bin'); data = enc(name, p.read_bytes())
-        if not f.exists() or f.read_bytes() != data:
-            f.write_bytes(data)
+        data = enc(name, p.read_bytes()); fid = cu.get(name)
+        # New content gets a new .bin name: Hostinger and the browsers keep a file for up to a year by its name.
+        f = vdir / f'{fid}.bin'
+        if fid is None or not f.exists() or f.read_bytes() != data:
+            fid = hashlib.sha256(name.encode() + b'\0' + data).hexdigest()[:20]
+            (vdir / (fid + '.bin')).write_bytes(data)
         mapping[name] = fid
     keep = {v + '.bin' for v in mapping.values()}
     for f in vdir.iterdir():
