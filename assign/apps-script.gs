@@ -887,6 +887,26 @@ var BUC_TUAN = 10, BUC_MAX = 10, BUC_CHAT = 80;
    Kết quả tuần đã chốt lưu ở BUC_TCHOT, không đổi nữa. Riêng tuần 21/12/2026 cộng dồn vào tuần sau, chốt thứ Bảy 2/1/2027 */
 var BUC_DON = ['2026-12-21', '2027-01-02'], BUC_DONT = ['2026-12-14', '2026-12-20'];
 function bucW_(t) { var d = ymd_(t); return d < '2026-12-26' ? d : ymd_(+t + 8 * 36e5); }
+/* Vinh danh tháng = các tuần chốt trong tháng đó (4 hoặc 5 tuần), quý = 3 tháng; cùng chốt 16h thứ Bảy. Tháng 12/2026 gồm luôn tuần gộp tới 2/1/2027 nên tháng 1 bắt đầu 3/1; quý đầu tiên là quý 1/2027 */
+function bucThgKy_(m) {
+  if (m <= '2026-12') return m === '2026-12' ? ['2026-12-01', BUC_DON[1]] : [m + '-01', addDays_(ymd_(new Date(+m.slice(0, 4), +m.slice(5, 7), 1, 12)), -1)];
+  var t7 = addDays_(m + '-01', 6 - new Date(m + '-01T12:00:00Z').getUTCDay()), den = addDays_(t7, 28), tu = addDays_(t7, -6); if (den.slice(0, 7) !== m) den = addDays_(t7, 21);
+  return [tu <= BUC_DON[1] ? addDays_(BUC_DON[1], 1) : tu, den];
+}
+function bucThg_(w) { var d = bucTuan_(w)[1]; return d <= BUC_DON[1] ? '2026-12' : d.slice(0, 7); }
+function bucThgT_(m) { return addDays_(m + '-01', -1).slice(0, 7); }
+function bucQuy_(m) { return m < '2027-01' ? '' : m.slice(0, 4) + '-Q' + Math.ceil(+m.slice(5, 7) / 3); }
+function bucQuyM_(q) { var a = +q.slice(6) * 3 - 2; return [0, 1, 2].map(function (i) { return q.slice(0, 5) + ('0' + (a + i)).slice(-2); }); }
+function bucQuyT_(q) { return +q.slice(6) > 1 ? q.slice(0, 6) + (+q.slice(6) - 1) : +q.slice(0, 4) - 1 + '-Q4'; }
+/* điểm cả tháng của từng bé, ghi một lần khi tháng chốt; quý cộng từ đây nên không phải đọc lại bài của 3 tháng */
+var DTH_TAB = '🏆 Điểm tháng', DTH_HEAD = ['Tháng', 'Khoá (đừng sửa)', 'Tên trên bảng', 'Lớp', 'Điểm', 'Điểm trung bình bài', 'Video'];
+function dthGhi_(m, ds) {
+  gyKhoa_(function () {
+    var sh = gyTab_(DTH_TAB, DTH_HEAD); if (ddRows_(sh, DTH_HEAD).some(function (r) { return r[0] === m; })) return;
+    ddAdd_(sh, ds.map(function (b) { return [m, b.i, b.k, b.l, String(b.t), String(Math.round(b.tb * 1000) / 1000), String(b.v)]; }));
+  });
+}
+function dthDoc_() { var sh = gyTab_(DTH_TAB); return sh ? ddRows_(sh, DTH_HEAD) : []; }
 function bucTuan_(d) { var cn = addDays_(d, -new Date(d + 'T12:00:00Z').getUTCDay()); return cn <= BUC_DON[1] ? BUC_DON : [cn, addDays_(cn, 6)]; }
 /* Cách tính riêng của Peekaboo (Dashboard → Cách tính vinh danh, office/cachtinh.js). Chỉ tài khoản Tổng đọc và sửa được; trang học sinh không nhận các số này.
    Lưu ở Script Properties BUC_CACH = [{ tu: ngày bắt đầu, c: cách tính | null = mỗi bài 1 điểm như cũ }…], ngày nào tính theo cách của ngày đó.
@@ -926,6 +946,8 @@ function tgMap_() {
   (k > 0 ? sh.getRange(2 + n - k, 1, k, 3).getDisplayValues() : []).forEach(function (r) { m[r[0]] = { tg: +r[1], lan: r[2].split(',').map(Number) }; }); return m;
 }
 /* số giây ít nhất cho một câu; nhanh hơn là bất thường. Phần nghe phải chờ hết băng nên cần lâu hơn */
+/* điểm khích lệ cho bài bé có làm mà chưa đủ mức tính điểm, từ ngày KK_TU. Trong kho code để 0, số thật chỉ có trong bản đang chạy */
+var BUC_KK = 0, KK_TU = '2026-12-29';
 function bucGiay_(q) { return q.kn === 'L' ? (q.loai === 'fl' ? 15 : 10) : q.loai === 'fr' || q.loai === 'doc' ? 8 : 3; }
 /* q.lan = kết quả các lần làm (0 đến 1) theo thứ tự → q.di: kết quả để tính điểm, q.ngo: 1 = bất thường.
    Bài cô giao: lấy lần tốt nhất, được sửa thoải mái. Bài tự luyện: lần đầu từ 90% xét thêm 1 lần làm lại, từ 80% xét thêm 2 lần, dưới 80% thì làm lại tới khi đạt 80%, lúc đó tính như 80 đến 90%.
@@ -944,11 +966,15 @@ function bucCham_(viec, cachNgay) {
     if (!x.giao && (x.so < c.cau || (c.cap && x.cap && x.cap < x.l))) return 0;
     var p = x.loai ? c[x.loai] : c.dw; return x.giao ? Math.max(c.dg, p) : p;   /* điểm chưa trừ */
   };
+  var kk = function (x, c) { return BUC_KK && c && x.d >= KK_TU && x.o !== 'v' && !x.ngo && x.di * 100 + 1e-6 < c.pt && (x.giao || !(x.so < c.cau || (c.cap && x.cap && x.cap < x.l))); };
   viec.forEach(function (x) { if ((x.loai === 'fl' || x.loai === 'fr') && cachNgay(x.d) && diem(x)) du[x.id + '|' + x.de + '|' + x.kn] = 1; });
   viec.forEach(function (x) {
     var b = by[x.id] || (by[x.id] = { t: 0, w: 0, v: 0, x: 0, bo: 0, ng: 0, s: 0, m: 0 }), c = cachNgay(x.d), p = diem(x), full = x.loai === 'fl' || x.loai === 'fr', k = x.id + '|' + x.d;
     if (c && p && !full && x.de && du[x.id + '|' + x.de + '|' + x.kn]) p = 0;
     if (c && p && c.max && x.o !== 'v' && !x.giao && !full) { dem[k] = (dem[k] || 0) + 1; if (dem[k] > c.max) p = 0; }
+    if (!p && kk(x, c) && !(!full && x.de && du[x.id + '|' + x.de + '|' + x.kn])) {   /* điểm khích lệ: bài chưa đủ mức tính điểm. Không vào điểm trung bình; tự luyện vẫn theo số bài tối đa một ngày */
+      if (x.giao || !c.max || (dem[k + '|kk'] = (dem[k + '|kk'] || 0) + 1) <= c.max) { b.t += BUC_KK * x.n; b.kk = (b.kk || 0) + 1; return; }
+    }
     if (!p) { b.bo += x.n; return; }
     if (c && full) { var e = x.id + '|' + x.de, q = cap2[e] || (cap2[e] = {}); if (!q[x.kn]) q[x.kn] = p; if (q.L && q.R && !q.xong) { q.xong = 1; p = c.fb - (x.kn === 'L' ? q.R : q.L); } }
     if (c && x.ngo) { b.ng++; if (c.tru) p = Math.round(p * (100 - c.tru) / 100); }
@@ -968,7 +994,7 @@ function bucSach_(c) { var o = {}; Object.keys(BUC_CO).forEach(function (k) { va
 function bucCd_(d) {
   var err = bucAdmin_(d); if (err) return { ok: false, error: err };
   var now = new Date(), o = bucTinh_(now, true), t2 = o.ky.tuan[0];
-  return { ok: true, nay: ymd_(now), t2: t2, sau: addDays_(o.ky.tuan[1], 1), cach: bucCach_(), dau: BUC_DAU && Object.assign({ cao: BUC_CAO }, BUC_DAU), ky: o.ky, be: o.be, viec: o.viec };
+  return { ok: true, nay: ymd_(now), t2: t2, sau: addDays_(o.ky.tuan[1], 1), cach: bucCach_(), dau: BUC_DAU && Object.assign({ cao: BUC_CAO }, BUC_DAU), kk: [BUC_KK, KK_TU], ky: o.ky, be: o.be, viec: o.viec };
 }
 function bucLuu_(d) {
   var err = bucAdmin_(d); if (err) return { ok: false, error: err };
@@ -983,8 +1009,8 @@ function bucLuu_(d) {
   });
 }
 function bucTinh_(now, rieng) {
-  var nay = ymd_(now), tuan = bucTuan_(bucW_(now)), th = nay.slice(0, 7), thT = addDays_(th + '-01', -1).slice(0, 7);
-  var ky = { tuan: tuan, tuanT: tuan === BUC_DON ? BUC_DONT : bucTuan_(addDays_(tuan[0], -1)), thang: [th + '-01', addDays_(ymd_(new Date(+th.slice(0, 4), +th.slice(5, 7), 1, 12)), -1)], thangT: [thT + '-01', addDays_(th + '-01', -1)] };
+  var nay = ymd_(now), tuan = bucTuan_(bucW_(now)), th = bucThg_(bucW_(now)), thT = bucThgT_(th);
+  var ky = { tuan: tuan, tuanT: tuan === BUC_DON ? BUC_DONT : bucTuan_(addDays_(tuan[0], -1)), thang: bucThgKy_(th), thangT: bucThgKy_(thT) };
   var khoa = rieng && rieng.tu ? rieng : null, tuCu = khoa ? khoa.tu : ky.thangT[0], soTuan = khoa ? Math.min(30, Math.ceil((+now - +new Date(khoa.tu + 'T00:00:00+07:00')) / 6048e5) + 1) : BUC_TUAN;   /* khoa: vinh danh theo khoá học (khTinh_) cần đọc từ buổi đầu của khoá */
   var ro = khoa ? khoa.ro : roster_(), ten = {}, lopCua = function (t) { var k = fbKey_(t); return [k, k.replace(/^GRF/, ''), 'GRF' + k].filter(function (x) { return ro[x]; })[0] || ''; };
   /* bé trong DS HS: đúng họ tên, hoặc bé gõ tên ngắn mà trong lớp chỉ có một bé trùng */
@@ -1036,16 +1062,20 @@ function bucTinh_(now, rieng) {
   if (khoa) return viec;
   if (rieng) {   /* Dashboard: đủ dữ liệu để xem thử ngay trên máy */
     var ids = Object.keys(ten), so = {}; ids.forEach(function (i, n) { so[i] = n; });
-    return { ky: ky, be: ids.map(function (i) { return [ten[i].k, ten[i].l]; }), viec: viec.filter(function (x) { return x.d >= ky.thangT[0]; }).map(function (x) { return [so[x.id], x.d, x.o, x.n, x.di == null ? 1 : Math.round(x.di * 1000) / 1000, x.so || 0, x.giao || 0, x.cap || 0, x.l || 0, x.loai || '', x.de || '', x.kn || '', x.ngo || 0, x.w, x.hon || 0]; }) };
+    return { ky: ky, be: ids.map(function (i) { return [ten[i].k, ten[i].l]; }), viec: viec.filter(function (x) { return x.d >= ky.thangT[0]; }).map(function (x) { return [so[x.id], x.d, x.o, x.n, x.di == null ? 1 : Math.round(x.di * 1000) / 1000, x.so || 0, x.giao || 0, x.cap || 0, x.l || 0, x.loai || '', x.de || '', x.kn || '', x.ngo || 0, x.w, x.hon || 0, bucTuan_(x.w)[0]]; }) };
   }
   var cach = bucCach_(), cachNgay = function (d) { var c = null; cach.forEach(function (x) { if (x.tu <= d) c = x.c; }); return c; };
   var nang = {}; try { nang = booNang_(); } catch (e) { console.error(e); }   /* cỡ Boo trên bục */
   var ra = { ok: true, luc: Utilities.formatDate(now, TZ, 'HH:mm dd/MM') };
+  /* tháng: cộng điểm của từng tuần, nên đúng bằng tổng các bảng tuần */
+  var cong = function (by, b, i) { var o = by[i] || (by[i] = { t: 0, v: 0, w: 0, x: 0, s: 0, m: 0 }); ['t', 'v', 'w', 'x', 's', 'm'].forEach(function (c) { o[c] += b[c] || 0; }); };
+  var chamThang = function (vk) { var T = {}, by = {}; vk.forEach(function (x) { var t = bucTuan_(x.w)[0]; (T[t] = T[t] || []).push(x); }); Object.keys(T).forEach(function (t) { var b = bucCham_(T[t], cachNgay); Object.keys(b).forEach(function (i) { cong(by, b[i], i); }); }); Object.keys(by).forEach(function (i) { by[i].tb = by[i].m ? by[i].s / by[i].m : 0; }); return by; };
+  var xep = function (a, b) { return b.t - a.t || b.tb - a.tb || b.v - a.v || String(a.k).localeCompare(String(b.k)); }, du = {};
   Object.keys(ky).forEach(function (k) {
     /* có cách tính riêng thì chỉ gửi tổng điểm (hoặc không gửi số nào), không gửi số từng loại để không lộ cách tính */
-    var vk = viec.filter(function (x) { var d = /^tuan/.test(k) ? x.w : x.d; return d >= ky[k][0] && d <= ky[k][1]; }), by = bucCham_(vk, cachNgay), an = bucMon_(vk), c = cachNgay(ky[k][1] < nay ? ky[k][1] : nay);
-    var ds = Object.keys(by).filter(function (i) { return by[i].t > 0; }).map(function (i) { var b = by[i]; b.an = an[i] || []; b.g = nang[i] || 0; b.k = ten[i].k; b.l = ten[i].l; return b; })
-      .sort(function (a, b) { return b.t - a.t || b.tb - a.tb || b.v - a.v || String(a.k).localeCompare(String(b.k)); });
+    var vk = viec.filter(function (x) { return x.w >= ky[k][0] && x.w <= ky[k][1]; }), by = /^thang/.test(k) ? chamThang(vk) : bucCham_(vk, cachNgay), an = bucMon_(vk), c = cachNgay(ky[k][1] < nay ? ky[k][1] : nay);
+    var ds = Object.keys(by).filter(function (i) { return by[i].t > 0; }).map(function (i) { var b = by[i]; b.i = i; b.an = an[i] || []; b.g = nang[i] || 0; b.k = ten[i].k; b.l = ten[i].l; return b; })
+      .sort(xep); du[k] = ds;
     ra[k] = { tu: ky[k][0], den: ky[k][1], n: ds.length, ds: ds.slice(0, BUC_MAX).map(function (b) { return c ? [b.k, b.l, 0, 0, 0, c.hien ? b.t : '', b.an, b.g] : [b.k, b.l, b.w, b.v, b.x, b.t, b.an, b.g]; }) };
   });
   ra.chat = Object.keys(chat).map(function (k) { return chat[k]; }).sort(function (a, b) { return b.at - a.at; }).slice(0, BUC_CHAT)
@@ -1056,13 +1086,30 @@ function bucTinh_(now, rieng) {
     try { chot = JSON.parse(kho.getProperty('BUC_TCHOT') || 'null'); } catch (e) {}
     if (chot && chot.den === ky.tuanT[1]) ra.tuanT = chot; else if (ra.tuanT.ds.length) kho.setProperty('BUC_TCHOT', JSON.stringify(ra.tuanT));
   }
-  /* mỗi tháng lưu lại 5 bạn cao nhất để các tháng sau xem lại; chốt từ ngày 4 (chờ cô nhập nốt video), chốt rồi không đổi */
+  /* mỗi tháng lưu lại 3 bạn cao nhất (tháng 12/2026: 5 bạn) để các tháng sau xem lại; chốt cùng lúc với tuần cuối của tháng, chốt rồi không đổi */
   try { cu5 = JSON.parse(kho.getProperty('BUC_THANG') || '{}'); } catch (e) { cu5 = null; }
   if (cu5) {
-    if (!cu5[thT] && ra.thangT.ds.length) { cu5[thT] = ra.thangT.ds.slice(0, 5); if (+nay.slice(8) >= 4) kho.setProperty('BUC_THANG', JSON.stringify(cu5)); }
+    if (!cu5[thT] && ra.thangT.ds.length) { cu5[thT] = ra.thangT.ds.slice(0, thT < '2027-01' ? 5 : 3); try { dthGhi_(thT, du.thangT); kho.setProperty('BUC_THANG', JSON.stringify(cu5)); } catch (e) { console.error(e); } }
+    if (cu5[thT]) ra.thangT.ds = cu5[thT];
     ra.cac = Object.keys(cu5).sort().reverse().slice(0, 24).map(function (t) { return { th: t, ds: cu5[t] }; });
   } else ra.cac = [];
+  try { bucQuyTinh_(); } catch (e) { console.error(e); }
   return ra;
+  /* quý: các tháng đã chốt + tháng đang chạy. Quý vừa xong lưu 3 bạn cao nhất ở BUC_QUY kèm cân nặng Boo lúc chốt, không đổi nữa */
+  function bucQuyTinh_() {
+    var q = bucQuy_(th), q0 = q || '2027-Q1', M = bucQuyM_(q0), luu = null, B = dthDoc_(), coDiem = (cachNgay(nay) || { hien: 1 }).hien;
+    var lay = function (Q, dang) {
+      var by = {}, ms = bucQuyM_(Q); B.forEach(function (r) { if (ms.indexOf(r[0]) < 0) return; var tb = +r[5] || 0; cong(by, { t: +r[4] || 0, v: +r[6] || 0, s: tb, m: 1 }, r[1]); by[r[1]].k = r[2]; by[r[1]].l = r[3]; });
+      if (dang) du.thang.forEach(function (b) { cong(by, { t: b.t, v: b.v, s: b.tb, m: 1 }, b.i); });
+      return Object.keys(by).map(function (i) { var b = by[i]; b.tb = b.m ? b.s / b.m : 0; if (ten[i]) { b.k = ten[i].k; b.l = ten[i].l; } b.g = nang[i] || 0; return b; }).sort(xep);
+    };
+    var gon = function (ds, n) { return ds.slice(0, n).map(function (b) { return [b.k, b.l, 0, 0, 0, coDiem ? b.t : '', [], b.g]; }); }, ds = q ? lay(q, 1) : [];
+    ra.quy = { q: q0, tu: bucThgKy_(M[0])[0], den: bucThgKy_(M[2])[1], n: ds.length, ds: gon(ds, BUC_MAX) };
+    luu = JSON.parse(kho.getProperty('BUC_QUY') || '{}'); var qT = q && bucQuyT_(q);
+    if (qT >= '2027-Q1' && !luu[qT] && B.some(function (r) { return r[0] === bucQuyM_(qT)[2]; })) { luu[qT] = gon(lay(qT), 3); kho.setProperty('BUC_QUY', JSON.stringify(luu)); }
+    if (luu[qT]) ra.quyT = { q: qT, tu: bucThgKy_(bucQuyM_(qT)[0])[0], den: bucThgKy_(bucQuyM_(qT)[2])[1], ds: luu[qT] };
+    ra.cacQ = Object.keys(luu).sort().reverse().slice(0, 8).map(function (k) { return { q: k, ds: luu[k] }; });
+  }
 }
 /* ===== 🏆 Vinh danh theo khoá học =====
    Lớp dạy tới buổi cuối (24 hoặc 30, xem Lịch dạy) thì cộng điểm từng bé từ buổi 1 tới ngày đó, theo cách tính đang dùng, rồi xếp hạng trong lớp. Bằng điểm thì cùng hạng.
@@ -1230,12 +1277,12 @@ function booNuoi_(d) {
 /* ===== 🎁 Quay quà (assign/qua.js trên trang học sinh, office/qua.js ở Văn phòng và Dashboard) =====
    Kho: tab "🎁 Kho quà", mỗi món một dòng, cột File quà ghi các nhóm 1 đến 4. Lượt quay: tab "🎁 Lượt quay", mỗi lượt một dòng: Chờ quay → Chưa phát → Đã phát (hoặc Đã huỷ).
    Bé có lượt khi: ws = làm hết bài được giao, bài nào lần đầu cũng từ 50% và lần cao nhất từ 90% (quà nhóm 1); vid = làm hết bài, lần đầu từ 50%, và cô đã ghi nhận video (nhóm 1, 2);
-   tuan = top 5 vinh danh tuần đã chốt (nhóm 2, 3); thang = vinh danh tháng đã chốt (nhóm 3, 4); hoặc văn phòng bấm Cho quay. Mỗi phần bài được giao một lượt, mỗi video tính cho một lượt.
+   tuan = top 5 vinh danh tuần đã chốt (nhóm 2, 3); thang = vinh danh tháng đã chốt (nhóm 3, 4); quy = top 3 vinh danh quý đã chốt (nhóm 4); hoặc văn phòng bấm Cho quay. Mỗi phần bài được giao một lượt, mỗi video tính cho một lượt.
    Bốc quà trên máy chủ, trừ kho trong khoá nên hai bé không trúng trùng món cuối. Món hết không còn trong danh sách bốc; món còn ít thì khó trúng hơn (theo căn bậc hai số còn lại). */
 var QK_TAB = '🎁 Kho quà', QK_HEAD = ['Mã', 'Món quà', 'Đơn vị', 'File quà', 'Ban đầu', 'Đã trúng', 'Còn lại'], QK = { ma: 0, mon: 1, dv: 2, file: 3, dau: 4, trung: 5, con: 6 };
 var QL_TAB = '🎁 Lượt quay', QL_HEAD = ['Khoá (đừng sửa)', 'Có lượt lúc', 'Lớp', 'Họ tên', 'Nickname', 'Loại', 'Lý do', 'Tính từ', 'Mã quà', 'Món quà', 'Quay lúc', 'Trạng thái', 'Phát lúc', 'Người ghi', 'Mã video'];
 var QL = { khoa: 0, at: 1, lop: 2, ten: 3, nick: 4, loai: 5, ly: 6, tu: 7, ma: 8, mon: 9, quay: 10, st: 11, phat: 12, ng: 13, vid: 14 };
-var QUA_TU = '2026-12-27', QUA_FILE = { ws: '1', vid: '12', tuan: '23', thang: '34' }, QUA_TUANS = 8;   /* QUA_TU: bài làm xong từ ngày này mới có lượt */
+var QUA_TU = '2026-12-27', QUA_FILE = { ws: '1', vid: '12', tuan: '23', thang: '34', quy: '4' }, QUA_TUANS = 8;   /* QUA_TU: bài làm xong từ ngày này mới có lượt */
 var QUA_KHO = 'tay,Cục tẩy,cục,1234,84|note,Giấy note,cái,1234,18|stnoel,Sticker Noel,tờ,134,47|capy,Sticker Capy lớn,tờ,134,16|sticker,Sticker,tờ,124,396|cottoc,Cột tóc,cái,124,17|dap,Đồ chơi đập đập,cái,24,13|kep,Set kẹp,bịch,234,48|got,Gọt bút chì,cái,234,13|butdb,Bút đặc biệt,cái,24,1|tuimu,Túi mù,túi,234,8|lego,Lego lắp ráp,hộp,234,9|rubic,Rubic,cái,23,20|thuoc,Thước tạo hình,cái,34,1|latdat,Con lật đật,cái,34,44|baby,Thẻ Labubu / Baby Three,thẻ,34,53|theden,Tranh đen,cái,34,19|mau,Màu vẽ,cái,34,22|zoo,Thẻ Zootopia,thẻ,34,28|treo,Đồ treo Noel,cái,34,2|ga,Gà chip chip,con,4,14|totuong,Tô tượng,cái,4,1|moc,Móc khoá bí ẩn,cái,4,1|buom,Bươm bướm,cái,4,1|dau,Dấu in,cái,4,1|rubic2,Rubic đặc biệt,cái,4,2|covua,Cờ vua mini,bộ,4,2|tranh,Tranh giấy,cái,4,1|matna,Mặt nạ,cái,4,20|spider,Set bút Spider,set,4,4|tocat,Tranh tô cát,cái,4,1|huyhieu,Huy hiệu,cái,4,23|butnoel,Bút bi Noel,cái,4,32|conquay,Con quay,cái,4,2|natra,Đồ chơi Natra,cái,4,1|ho,Hồ khô,cái,4,22|datset,Đất sét,cái,4,36|hoa,Bông hoa lò xo,cái,4,1|legodb,Lego đặc biệt,cái,4,1';
 function quaKho_() {
   var sh = gyTab_(QK_TAB); if (sh) return ddRows_(sh, QK_HEAD);
@@ -1283,6 +1330,7 @@ function quaXem_(d) {
   var coTen = function (ds, n) { return mot && (ds || []).slice(0, n).some(function (x) { return vnKey_(x[0]) === goi && sameClass_(x[1], be.lop); }); };
   try { var t = JSON.parse(kho.getProperty('BUC_TCHOT') || 'null'); if (t && t.den >= QUA_TU && coTen(t.ds, 5)) moi('tuan|' + t.den, 'tuan', 'Top 5 vinh danh tuần tới ' + ddmm_(t.den), t.tu); } catch (e) { console.error(e); }
   try { var T = JSON.parse(kho.getProperty('BUC_THANG') || '{}'); Object.keys(T).forEach(function (m) { if (m >= QUA_TU.slice(0, 7) && coTen(T[m], 5)) moi('thang|' + m, 'thang', 'Vinh danh tháng ' + +m.slice(5) + '/' + m.slice(0, 4), m + '-01'); }); } catch (e) { console.error(e); }
+  try { var U = JSON.parse(kho.getProperty('BUC_QUY') || '{}'); Object.keys(U).forEach(function (q) { if (coTen(U[q], 3)) moi('quy|' + q, 'quy', 'Vinh danh quý ' + q.slice(6) + '/' + q.slice(0, 4), bucThgKy_(bucQuyM_(q)[0])[0]); }); } catch (e) { console.error(e); }
   /* một phần bài: P = [{ xong, f, b, tu, den }…] theo thứ tự từng bài */
   var lam = null, lay = function () { return lam || (lam = tgMap_()); };
   var xet = function (khoa, ten, P, r) {
