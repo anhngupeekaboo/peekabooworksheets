@@ -642,7 +642,7 @@ async function inGiay(list, ca) {
   d.head.append(Object.assign(d.createElement('style'), { textContent: '@page{size:A4 portrait;margin:0}html,body{margin:0}img{display:block;width:210mm;height:296.8mm;break-after:page}img:last-child{break-after:auto}' }));
   for (const s of list) for (const cv of await pages(s, 2)) { const i = d.createElement('img'); i.src = ($('ink').value ? gray(cv) : cv).toDataURL('image/jpeg', 0.92); d.body.append(i); await i.decode().catch(() => {}); }
   W.addEventListener('afterprint', () => { status(''); if (ca) parent.postMessage({ pnxIn: 1 }, location.origin); setTimeout(() => f.remove(), 1000); }, { once: true });
-  status('Đang mở hộp thoại in…'); W.focus(); W.print();
+  window.PKPrintLock && PKPrintLock.ghi('in', 'Phiếu nhận xét ' + LOP + ' ' + thang + ' (' + list.length + ' bé)'); status('Đang mở hộp thoại in…'); W.focus(); W.print();
 }
 /* thanh in: màu, tháng, tải PDF, in cả lớp; hàng tên các bé, in riêng bé đang xem */
 function inThanh(co) {

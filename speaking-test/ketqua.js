@@ -75,7 +75,7 @@
     d.body.append(el('div', { class: 'kt to' }, [el('img', { class: 'wm', src: GOC, alt: '' }), el('header', {}, [el('img', { src: GOC, alt: 'Peekaboo' }), el('div', {}, [el('h1', {}, ['Kết quả test']), el('p', {}, [el('b', {}, [r.ten]), (r.tuoi ? ' · ' + r.tuoi + ' tuổi' : '') + ' · ' + LV[r.lv][0] + (r.de ? ' Đề ' + r.de : '') + (r.at ? ' · ' + ngay(r.at) : '')])])])]
       .concat(phan(r, lop), [el('p', { class: 'xl' }, ['Lớp phù hợp: ', el('b', {}, [lop || '…………'])]), el('footer', {}, [el('span', {}, ['Trung tâm Anh ngữ Peekaboo · 0888 545 159']), el('span', {}, ['Giáo viên: ………………………………'])])])));
     var anh = [].map.call(d.images, function (i) { return i.complete ? 0 : new Promise(function (k) { i.onload = i.onerror = k; }); });
-    Promise.all(anh.concat(new Promise(function (k) { setTimeout(k, 500); }), d.fonts.ready)).then(function () { f.contentWindow.onafterprint = function () { setTimeout(function () { f.remove(); }, 500); }; f.contentWindow.focus(); f.contentWindow.print(); });
+    Promise.all(anh.concat(new Promise(function (k) { setTimeout(k, 500); }), d.fonts.ready)).then(function () { f.contentWindow.onafterprint = function () { setTimeout(function () { f.remove(); }, 500); }; window.PKPrintLock && PKPrintLock.ghi('in', 'Kết quả test ' + r.ten); f.contentWindow.focus(); f.contentWindow.print(); });
     return f;
   }
   function ngay(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(s); }

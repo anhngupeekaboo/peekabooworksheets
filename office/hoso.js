@@ -48,7 +48,7 @@ window.PKHS = (function () {
         goi({ type: 'vao', gv: u, pw: p, pin: pin }).then(function (j) {
           if (!con()) return; b.disabled = false;
           if (!j.ok) { msg.textContent = j.pinError ? (/quá 5 lần/.test(j.pinError) ? 'Sai quá 5 lần, đợi 15 phút rồi thử lại.' : 'Sai mã.') : j.error; return; }
-          tk = j.tk; dau(j);
+          tk = j.tk; window.PKPrintLock && PKPrintLock.ghi('hs', 'Hồ sơ trung tâm'); dau(j);
         }).catch(function () { if (con()) { b.disabled = false; msg.textContent = 'Không kết nối được. Thử lại sau ít phút.'; } });
       };
       box.append(f); inp.focus();

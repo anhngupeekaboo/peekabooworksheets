@@ -320,7 +320,7 @@ function pwChange_(d) {
    Nhóm: 'ad' = quản lý, chạy như tài khoản "Tổng" (vào Dashboard và Văn phòng, mỗi người một tên trong nhật ký); 'vp' = nhân viên văn phòng, đủ quyền Văn phòng; 'ta' = trợ giảng, chỉ các lệnh trong TK_TA. Thêm lệnh mới cho trợ giảng thì phải ghi vào TK_TA. */
 var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Mật khẩu', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
 var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { ad: 'Quản lý', vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
-var TK_TA = ['login', 'lp_key', 'kho_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'ws_giao', 'hs_xem', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
+var TK_TA = ['login', 'in_ghi', 'lp_key', 'kho_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'ws_giao', 'hs_xem', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
   'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo'];
 function tkRows_() { var sh = secretTab_(TK_TAB), n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, TK_HEAD.length).getDisplayValues() : []; }
 function tkGhi_(i, o) { var sh = secretTab_(TK_TAB); Object.keys(o).forEach(function (k) { sh.getRange(i + 2, TK[k] + 1).setNumberFormat('@').setValue(o[k]); }); }
@@ -427,8 +427,8 @@ function inMk_(d) {
 /* ===== 🧾 Nhật ký thao tác =====
    Mỗi lần một tài khoản đăng nhập làm xong một việc có trong NK_VIEC (kết quả ok), máy chủ tự ghi một dòng: lúc nào, ai, việc gì, của bé hay lớp nào. Tên lấy từ tài khoản, không lấy từ web.
    Tab "🧾 Nhật ký thao tác" trong file bảo mật; chỉ tài khoản Tổng xem (nk_ds, tong/nhatky.js). Chỉ đưa vào NK_VIEC lệnh có kiểm mật khẩu; lệnh chỉ đọc và lệnh của phụ huynh, học sinh thì không. */
-var NK_TAB = '🧾 Nhật ký thao tác', NK_HEAD = ['Lúc', 'Người làm', 'Nhóm', 'Việc', 'Chi tiết'], NK_GIU = 5000, NK_XEM = 1500, NK_ = null, KQ_ = null;
-var NK_VIEC = { login: 'Đăng nhập', photo: 'Đổi ảnh', pw_change: 'Đổi mật khẩu',
+var NK_TAB = '🧾 Nhật ký thao tác', NK_HEAD = ['Lúc', 'Người làm', 'Nhóm', 'Việc', 'Chi tiết'], NK_GIU = 40000, NK_XEM = 4000, NK_ = null, KQ_ = null;
+var NK_VIEC = { login: 'Đăng nhập', in_ghi: 'In, tải', tk_mk: 'Xem mật khẩu tài khoản', center: 'Mở Doanh thu', luong: 'Mở Tính lương', kho_key: 'Mở đề Mock Test', kho_luu: 'Lưu chìa kho Mock Test', photo: 'Đổi ảnh', pw_change: 'Đổi mật khẩu',
   hs_new: 'Thêm học sinh', hs_vgk: 'Vào giữa khoá, phiếu học phí', hs_edit: 'Sửa thông tin học sinh', hs_xoa: 'Xoá học sinh nhập nhầm', hs_phuc: 'Khôi phục học sinh đã xoá', hs_move: 'Chuyển lớp', hs_up: 'Lên cấp độ mới', hs_off: 'Nghỉ học', hs_pay: 'Thu học phí', hs_fee: 'Sửa học phí, sách', hs_mode: 'Đổi cách thu học phí', hs_nhac: 'Nhắc học phí',
   bt_phi: 'Học phí lớp bổ trợ', bt_nhac: 'Cách nhắc phí lớp bổ trợ', bt_them: 'Thêm bé vào lớp bổ trợ', chi_save: 'Khoản chi', thu_save: 'Khoản thu', luong_luu: 'Lưu bảng lương',
   lich_save: 'Sửa lịch dạy', lich_undo: 'Hoàn tác lịch dạy', lich_gv: 'Thêm giáo viên', vp_save: 'Sửa lịch văn phòng', vp_undo: 'Hoàn tác lịch văn phòng', vc_luu: 'Chọn ca làm', vc_chot: 'Chốt lịch tuần',
@@ -437,7 +437,7 @@ var NK_VIEC = { login: 'Đăng nhập', photo: 'Đổi ảnh', pw_change: 'Đổ
   bv_luu: 'Chữa bài viết', pt_cham: 'Chấm Placement Test', xl_luu: 'Chọn kết quả cuối khoá', xl_nhac: 'Nhắc chọn kết quả cuối khoá', xl_xep: 'Xếp lớp cuối khoá', xl_ket: 'Kết khoá lớp đã xếp xong', mt_luu: 'Nhập điểm Mock Test', mt_nhan: 'Nhận điểm Mock Test', vid_save: 'Ghi video trả bài', vid_del: 'Xoá video trả bài', vd_luu: 'Lưu vinh danh', vd_xoa: 'Xoá vinh danh', vd_chup: 'Chụp ảnh vinh danh',
   gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bd_dau: 'Đánh dấu điểm 9-10, đề cương', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', kc_bam: 'Trả lời nhắc trong ca', kc_luu: 'Gửi kết ca', kc_bg: 'Bàn giao việc', kc_bg_tl: 'Nhận bàn giao', kc_ct: 'Đổi người phụ trách content', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', qua_phat: 'Phát quà', qua_kho: 'Sửa kho quà', qua_cho: 'Cho bé lượt quay quà', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
 /* web lưu liên tục trong lúc gõ: cùng người, cùng việc, cùng chi tiết thì 30 phút ghi một dòng */
-var NK_GOP = ['login', 'pnx_save', 'phieu_luu', 'pd_ghi', 'bv_luu', 'mt_luu', 'xl_luu', 'dd_save', 'pt_cham', 'nt_luu'];
+var NK_GOP = ['login', 'center', 'luong', 'kho_key', 'pnx_save', 'phieu_luu', 'pd_ghi', 'bv_luu', 'mt_luu', 'xl_luu', 'dd_save', 'pt_cham', 'nt_luu'];
 /* gọi trước xemMo_: ai = người đang giữ mật khẩu thật */
 function nkMo_(d) {
   var gv = clean_(d.gv, 60); KQ_ = null;
@@ -457,6 +457,10 @@ function nkChi_(d, o) {
   if (t === 'qua_kho') return [c(d.mon), 'còn ' + c(d.con)];
   if (t === 'qua_phat') return [(Array.isArray(d.ds) ? d.ds : []).slice(0, 5).map(function (x) { return c(x && (x.nick || x.ten)); }).join(', '), +d.st < 0 ? 'Huỷ lượt' : +d.st ? 'Đã phát' : 'Bỏ dấu'];
   if (t === 'qua_cho') return [(Array.isArray(d.be) ? d.be : []).slice(0, 5).map(function (x) { return c(x && (x[1] || x[0])); }).join(', '), c(d.lop)];
+  if (t === 'in_ghi') return [c(d.ten), c(d.trang)];
+  if (t === 'tk_mk') return [d.chung ? 'Văn phòng (dùng chung)' : c(d.gv2) || tkRows_().filter(function (r) { return r[TK.id] === String(d.id); }).map(function (r) { return r[TK.ten]; })[0]];
+  if (t === 'center' || t === 'luong') return [t === 'luong' ? c(d.thang) : ''];
+  if (t === 'kho_key' || t === 'kho_luu') return [c(d.kho)];
   if (t === 'tk_gv') return [c(d.gv2)];
   if (t === 'tk_chung') return [d.tong ? 'Tổng' : 'Văn phòng', +d.mo ? 'Mở' : 'Khoá'];
   if (t === 'nt_luu') return [d.id ? 'Sửa' : 'Thêm'];   /* không chép nội dung: ghi chú có thể là riêng */
@@ -468,15 +472,63 @@ function nkChi_(d, o) {
 }
 /* gọi sau khi trả lời xong; lỗi nhật ký không được làm hỏng việc đã lưu */
 function nkGhi_() {
-  var n = NK_, o = KQ_; NK_ = KQ_ = null; if (!n || !o || o.ok !== true || o.loi || !Object.prototype.hasOwnProperty.call(NK_VIEC, n.type) || !n.ai || (n.type === 'login' && n.ai === 'Tổng')) return;
+  var n = NK_, o = KQ_; NK_ = KQ_ = null; if (!n || !o || o.ok !== true || o.loi || !Object.prototype.hasOwnProperty.call(NK_VIEC, n.type) || !n.ai || (n.type === 'center' && !(n.d.pin && o.fin))) return;
   try {
     NK_ = n; var ve = nkChi_(n.d, o).filter(Boolean).join(' · ').slice(0, 300); NK_ = null;
     if (NK_GOP.indexOf(n.type) >= 0) { var ca = CacheService.getScriptCache(), k = 'nk' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, [n.ai, n.type, ve].join('|'), Utilities.Charset.UTF_8)); if (ca.get(k)) return; ca.put(k, '1', 1800); }
+    nkThem_([pdLuc_(), n.ai, n.nhom, n.type === 'in_ghi' ? IN_VIEC[n.d.viec] : NK_VIEC[n.type], ve]);
+  } catch (e) { NK_ = null; }
+}
+function nkThem_(hang) {
     var b = SpreadsheetApp.openById(SECRET_ID), sh = b.getSheetByName(NK_TAB);
     if (!sh) { sh = b.insertSheet(NK_TAB); sh.getRange(1, 1, sh.getMaxRows(), NK_HEAD.length).setNumberFormat('@'); sh.getRange(1, 1, 1, NK_HEAD.length).setValues([NK_HEAD]).setFontWeight('bold').setBackground('#fff1c2'); sh.setFrozenRows(1); }
-    sh.appendRow([pdLuc_(), n.ai, n.nhom, NK_VIEC[n.type], ve]);
+    sh.appendRow(hang);
     if (sh.getLastRow() > NK_GIU + 500) sh.deleteRows(2, 500);
-  } catch (e) { NK_ = null; }
+}
+/* web báo mỗi lần Văn phòng, Dashboard in, tải (assign/print-lock.js) hoặc mở Hồ sơ trung tâm (office/hoso.js); chỉ để ghi nhật ký */
+var IN_VIEC = { 'in': 'In', tai: 'Tải về', hs: 'Mở Hồ sơ trung tâm' };
+function inGhi_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  if (!CENTER_ROLES[clean_(d.gv, 60)] || !Object.prototype.hasOwnProperty.call(IN_VIEC, String(d.viec))) return { ok: false, error: 'Không ghi được.' };
+  return { ok: true };
+}
+/* ===== ⚠️ Email cảnh báo =====
+   1. Tài khoản Văn phòng, Dashboard làm việc ngoài CB_GIO: mỗi tài khoản một email mỗi đêm (việc đầu tiên). Chỉ tính việc có ghi nhật ký, không tính web tự tải lại số liệu.
+   2. In, tải nhiều: từ CB_TAI[0] lần trong 1 giờ hoặc CB_TAI[1] lần trong 6 giờ. 3. Xem mật khẩu, nhập sai mã Doanh thu: từ CB_MK lần trong 1 giờ. Mỗi loại 3 giờ gửi một lần.
+   Gmail nhận: CB_EMAIL trong bản dán; trong kho công khai để null. Mỗi email cũng ghi một dòng vào nhật ký. */
+var CB_EMAIL = null, CB_GIO = ['07:00', '21:45'], CB_TAI = [30, 80], CB_MK = 3;
+function cbXem_(n, o) {
+  if (!CB_EMAIL || !n || !o || !n.ai || n.nhom === 'Giáo viên') return;
+  try {
+    if (n.type === 'luongVp') return;   /* đi kèm lệnh luong, tránh đếm hai lần */
+    var sai = !!o.pinError, ok = o.ok === true && !o.loi && Object.prototype.hasOwnProperty.call(NK_VIEC, n.type) && !(n.type === 'center' && !(n.d.pin && o.fin)); if (!sai && !ok) return;
+    var viec = sai ? 'Nhập sai mã Doanh thu' : n.type === 'in_ghi' ? IN_VIEC[n.d.viec] : NK_VIEC[n.type], luc = pdLuc_(), gio = luc.slice(11);
+    if (sai) nkThem_([luc, n.ai, n.nhom, viec, '']);
+    if (gio < CB_GIO[0] || gio >= CB_GIO[1]) cbDem_(n, viec, luc);
+    if (n.type === 'in_ghi' && n.d.viec !== 'hs') cbNhieu_(n, 'tai', CB_TAI, 'in, tải nhiều bất thường', luc);
+    if (n.type === 'tk_mk') cbNhieu_(n, 'mk', [CB_MK], 'xem nhiều mật khẩu', luc);
+    if (sai) cbNhieu_(n, 'sai', [CB_MK], 'nhập sai mã Doanh thu nhiều lần', luc);
+  } catch (e) { console.error(e); }
+}
+/* chi tiết của lần đang xét: tên tài liệu và trang */
+function cbChi_(n) { return n.type === 'in_ghi' ? [n.d.ten, n.d.trang].map(function (x) { return clean_(x, 120); }).filter(Boolean).join(' · ') : ''; }
+function cbKhoa_(viec) { var l = LockService.getScriptLock(); l.waitLock(8000); try { return viec(); } finally { l.releaseLock(); } }
+function cbDem_(n, viec, luc) {
+  var P = PropertiesService.getScriptProperties(), dem = Utilities.formatDate(new Date(Date.now() - 7 * 36e5), TZ, 'yyyy-MM-dd');   /* đêm 29 kéo tới 7 giờ sáng 30 */
+  if (!cbKhoa_(function () { var x = null; try { x = JSON.parse(P.getProperty('CB_DEM')); } catch (e) {} if (!x || x.d !== dem) x = { d: dem, a: [] }; if (x.a.indexOf(n.ai) >= 0) return false; x.a.push(n.ai); P.setProperty('CB_DEM', JSON.stringify(x)); return true; })) return;
+  cbGui_(n, 'làm việc ngoài giờ', luc, 'Việc đầu tiên: ' + viec + (cbChi_(n) ? ' (' + cbChi_(n) + ')' : '') + '.\nGiờ làm bình thường: ' + CB_GIO.join(' đến ') + '. Đêm nay tài khoản này làm thêm gì sẽ nằm trong nhật ký, không gửi thêm email này nữa.');
+}
+function cbNhieu_(n, loai, muc, chu, luc) {
+  var ca = CacheService.getScriptCache(), k = 'cb' + loai + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, n.ai, Utilities.Charset.UTF_8)), nay = Date.now(), so = null;
+  cbKhoa_(function () {
+    var a = []; try { a = JSON.parse(ca.get(k)) || []; } catch (e) {} a = a.filter(function (t) { return nay - t < 216e5; }).slice(-300); a.push(nay); ca.put(k, JSON.stringify(a), 21600);
+    var g = a.filter(function (t) { return nay - t < 36e5; }).length; if ((g >= muc[0] || muc[1] && a.length >= muc[1]) && !ca.get(k + 'g')) { ca.put(k + 'g', '1', 10800); so = [g, a.length]; }
+  });
+  if (so) cbGui_(n, chu, luc, so[0] + ' lần trong 1 giờ qua, ' + so[1] + ' lần trong 6 giờ qua.' + (cbChi_(n) ? '\nLần gần nhất: ' + cbChi_(n) + '.' : ''));
+}
+function cbGui_(n, chu, luc, than) {
+  var loi = ''; try { MailApp.sendEmail(CB_EMAIL, '⚠️ Peekaboo: ' + n.ai + ' ' + chu, 'Tài khoản: ' + n.ai + ' (' + n.nhom + ')\nLúc: ' + luc.slice(11) + ' ngày ' + luc.slice(8, 10) + '/' + luc.slice(5, 7) + '/' + luc.slice(0, 4) + '\n' + than + '\n\nXem từng việc: Dashboard, mục Nhật ký thao tác.\nNếu không phải người của mình: Dashboard, mục Tài khoản, bấm Khoá.', { name: 'Peekaboo cảnh báo' }); } catch (e) { loi = String(e && e.message || e).slice(0, 120); }
+  nkThem_([luc, n.ai, n.nhom, '⚠️ Cảnh báo ' + chu, loi ? 'Chưa gửi được email: ' + loi : 'Đã gửi email']);
 }
 /* mới nhất trước: [lúc, người, nhóm, việc, chi tiết] */
 function nkDs_(d) {
@@ -537,10 +589,22 @@ function lpKey_(d) {
   return { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature(s, goc)) };
 }
 /* Kho Mini Test (cambridge/bank/<kho>/gv/, tools/kho_gv.py): tài khoản nào đăng nhập đúng cũng mở được, không cần mật khẩu lớp */
-var KHO_GV = ['ket-compact'];
+var KHO_GV = ['ket-compact'], KHO_BANK = /^(starters|movers|flyers|ket|pet)-bank$/;
+/* chìa có sẵn của 5 kho Mock Test: chỉ có trong bản dán, trong kho công khai phải để null */
+var KHO_DAU = null;
+/* web gửi chìa của kho Mock Test sau khi người đăng nhập Văn phòng, Dashboard nhập đúng mật khẩu lớp (cambridge/assets/bank.js). Đổi mật khẩu lớp thì lần nhập đúng kế tiếp ghi đè */
+function khoLuu_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  if (!CENTER_ROLES[clean_(d.gv, 60)] || laTa_() || !KHO_BANK.test(String(d.kho)) || !/^[A-Za-z0-9+\/]{43}=$/.test(String(d.key))) return { ok: false, error: 'Không lưu được.' };
+  PropertiesService.getScriptProperties().setProperty('KHO_' + d.kho, String(d.key)); return { ok: true };
+}
 function khoKey_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var k = String(d.kho || ''), goc = lpGoc_();
+  if (KHO_BANK.test(k)) {   /* 5 kho Mock Test: chỉ Văn phòng, Dashboard; chua = chưa ai nhập mật khẩu lớp lần đầu */
+    if (!CENTER_ROLES[clean_(d.gv, 60)]) return { ok: false, error: 'Kho đề này cần mật khẩu lớp.' };
+    var x = PropertiesService.getScriptProperties().getProperty('KHO_' + k) || (KHO_DAU || {})[k]; return x ? { ok: true, key: x } : { ok: false, chua: 1, error: 'Nhập mật khẩu lớp một lần để máy chủ nhớ.' };
+  }
   if (KHO_GV.indexOf(k) < 0 || !goc) return { ok: false, error: 'Không có kho đề này.' };
   return { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature('kho:' + k, goc)) };
 }
@@ -2487,7 +2551,7 @@ function doGet(e) {
   return json_({ ok: true, sheet: ss.getUrl(), name: ss.getName() });
 }
 
-function doPost(e) { NK_ = KQ_ = null; var o = traLoi_(e); nkGhi_(); return o; }
+function doPost(e) { NK_ = KQ_ = null; var o = traLoi_(e), n = NK_, k = KQ_; nkGhi_(); cbXem_(n, k); return o; }
 function traLoi_(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
@@ -2524,6 +2588,8 @@ function traLoi_(e) {
   if (d.type === 'in_mk') return json_(inMk_(d));
   if (d.type === 'lp_key') return json_(lpKey_(d));
   if (d.type === 'kho_key') return json_(khoKey_(d));
+  if (d.type === 'kho_luu') return json_(khoLuu_(d));
+  if (d.type === 'in_ghi') return json_(inGhi_(d));
   if (d.type === 'lp_thay') return json_(lpThay_(d));
   if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));
