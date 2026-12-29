@@ -256,7 +256,7 @@ EX.renderPart=async(V,part,mount,mode)=>{
   (part.markers||[]).filter(m=>(m.img||0)===i).forEach(m=>pg.append(h('span',{class:'mk'+(m.ex?' ex':''),style:'left:'+m.x+'%;top:'+m.y+'%'},m.label)));
   pages.append(pg)}
  if(!(part.images||[]).length){pages.remove();sheet.style.gridTemplateColumns='1fr'}
- const items=[];let manual=null;
+ const items=[];let manual=null;const frees=[];
  if(part.names&&pages.firstChild){linesPart(part,pages.firstChild,items,mode);sheet.style.gridTemplateColumns='1fr';pages.classList.add('lines');panel.remove();
   rub.append(h('div',{class:'wc lhint'},'👉 Tap a name, then tap the correct dot.'))}
  const head=(q,label)=>{const box=h('div',{class:'qa'+(q.example?' ex0':'')});const row=h('div',{class:'row'},h('span',{class:'qn',style:q.example?'background:#bbb':''},q.example?'0':String(q.no)));
@@ -269,10 +269,18 @@ EX.renderPart=async(V,part,mount,mode)=>{
    if(q.example){box.append(h('div',{},'Example: ',h('b',{},q.answer)));continue}
    items.push(choiceItem(box,q.options||part.options,q.answer,{ex:q.ex,words:part.words,keyText:q.keyText}))}
   else if(part.type==='gap'){
+   if(q.head)panel.append(h('h4',{class:'gh',style:'margin:14px 0 6px;color:var(--deep)'},q.head));
    const box=head(q,null);const row=box.querySelector('.row');
    const pre=h('span',{class:'lab'});pre.innerHTML=q.before||'';const post=h('span',{});post.innerHTML=q.after||'';
    row.append(pre,h('span',{class:'slot'}),post);
    if(q.example){row.querySelector('.slot').replaceWith(h('b',{style:'text-decoration:underline'},q.answer[0]));continue}
+   if(q.free){ /* viết câu tả tranh: không chấm điểm, gợi ý lỗi viết hoa, dấu câu và cho xem câu mẫu */
+    const inp=h('input',{type:'text',class:'gap lw',style:'width:min(620px,78vw);text-align:left',placeholder:'Write a sentence about the picture…',autocomplete:'off',spellcheck:'false','aria-label':'Câu '+q.no});
+    row.querySelector('.slot').replaceWith(inp);const tip=h('div',{class:'wc',hidden:true});box.append(tip);
+    const see=()=>{const v=inp.value.trim(),t=[];if(v){if(!/^[A-Z]/.test(v))t.push('viết hoa chữ đầu câu');if(!/[.!]$/.test(v))t.push('thêm dấu chấm cuối câu');if(v.split(/\s+/).length<4)t.push('viết câu đủ chủ ngữ và động từ')}
+     tip.textContent=!v?'✏️ Con chưa viết câu này.':t.length?'✏️ Con nhớ '+t.join(', ')+'.':'👍 Câu có đủ chữ hoa và dấu chấm. Con so với câu mẫu nhé.';tip.hidden=false};
+    let md=null;if(q.ex){md=h('div',{class:'model',hidden:true});md.innerHTML='✨ <b>Example sentences:</b> '+q.models.join(' · ')+'<div class="why">'+q.ex+'</div>'}
+    frees.push({see,md,hide:()=>{tip.hidden=true;if(md)md.hidden=true},clear:()=>{inp.value=''}});continue}
    items.push(gapItem(box,q.answer,{ex:q.ex,no:q.no}))}
   else if(part.type==='colour'){
    const box=head(q,q.text||'');
@@ -315,6 +323,10 @@ EX.renderPart=async(V,part,mount,mode)=>{
    box.append(ta,wc,h('div',{class:'btns',style:'margin-top:8px'},bt),model);
    manual={ta,show:()=>{model.hidden=false}}}
  }
+ if(frees.length){const mds=frees.map(f=>f.md).filter(Boolean);
+  const bt=h('button',{type:'button',class:'btn ghost',hidden:mode==='exam'},'✨ Example sentences');bt.onclick=()=>{const on=mds[0]&&mds[0].hidden;frees.forEach(f=>on?f.see():f.hide());mds.forEach(m=>m.hidden=!on)};
+  panel.append(h('div',{class:'btns',style:'margin-top:8px'},bt),...mds)}
+ const showF=s=>{if(s==='final')frees.forEach(f=>{f.see();if(f.md)f.md.hidden=false});else if(s==='first')frees.forEach(f=>f.hide())};
  let tbar=null;
  if(part.transcript){const t=h('div',{class:'tscript',hidden:true});t.innerHTML='<h3 style="margin:0 0 6px;color:var(--deep)">📜 Transcript</h3>'+part.transcript;
   const tb=h('button',{class:'btn ghost',type:'button'},'📜 Transcript');tb.onclick=()=>{t.hidden=!t.hidden};tbar=h('div',{class:'btns',style:'margin-top:10px',hidden:true},tb);tbar._t=t;
@@ -322,8 +334,8 @@ EX.renderPart=async(V,part,mount,mode)=>{
   if(cl.length){const cb=h('div',{class:'clips'},h('b',{},'🎧 Listen again:'));
    cl.forEach(q=>{const lb=q.text||q.object||'';cb.append(h('button',{type:'button',class:'btn ghost clip',onclick:()=>playClip(au,q.clip)},'🔊 Question '+q.no+(lb&&lb.length<=24?' · '+lb:'')))});
    tbar.append(cb)}}
- const showT=()=>{if(tbar){tbar.hidden=false}};
- if(mode==='practice'&&items.length){const fm=h('div',{style:'margin-top:14px'});card.append(fm);PK.flow(fm,items,{...EX.FL,allowBlank:false,onStage:s=>{if(tbar){tbar.hidden=s!=='final';if(s!=='final')tbar._t.hidden=true}}})}
+ const showT=()=>{showF('final');if(tbar){tbar.hidden=false}};
+ if(mode==='practice'&&items.length){const fm=h('div',{style:'margin-top:14px'});card.append(fm);PK.flow(fm,items,{...EX.FL,allowBlank:false,onStage:s=>{showF(s);if(tbar){tbar.hidden=s!=='final';if(s!=='final')tbar._t.hidden=true}}})}
  if(tbar){card.append(tbar,tbar._t);if(!items.length)showT()}
  return {items,manual,card,showT};
 };
@@ -369,7 +381,9 @@ EX.printHTML=async(V,part,kind,level)=>{
    o+='<ol class="pq">';
    for(const q of items){
     const n=q.example?'0':q.no;
-    if(part.type==='gap')o+='<li><b>'+n+'</b> '+(q.before||'')+' '+(q.example?'<u><i>'+esc([].concat(q.answer)[0])+'</i></u>':LINE)+' '+(q.after||'')+'</li>';
+    if(part.type==='gap'&&q.head)o+='<li style="list-style:none"><b>'+q.head+'</b></li>';
+    if(q.free)o+='<li><b>'+n+'</b><div class="pl wide"></div></li>';
+    else if(part.type==='gap')o+='<li><b>'+n+'</b> '+(q.before||'')+' '+(q.example?'<u><i>'+esc([].concat(q.answer)[0])+'</i></u>':LINE)+' '+(q.after||'')+'</li>';
     else if(part.type==='choice'){
      const op=q.options||part.options;const L=i=>'<b class="pL">'+'ABCDEFGH'[i]+'</b>';
      const stack=op&&!q.img&&!op.every(x=>/^[A-H]$/.test(x))?'<div class="popt'+(op.every(t=>String(t).length<=22)?' inl':'')+'">'+op.map((t,i)=>'<div>'+L(i)+' '+esc(t)+'</div>').join('')+'</div>':'';
@@ -388,7 +402,7 @@ EX.printHTML=async(V,part,kind,level)=>{
   if(part.names)for(const q of items){if(!q.example)o+='<li><b>'+esc(q.text||q.no)+'</b> → <span class="pk">'+esc(q.answer)+'</span>'+(q.ex?' – '+q.ex:'')+'</li>'}
   else for(const q of items){
    if(q.example||q.t!=null||q.ex&&part.type==='dialogue')continue;
-   let a=part.type==='colour'?q.keyText:part.type==='dialogue'?q.answer+' – '+esc((Object.fromEntries(part.options||[]))[q.answer]||''):part.type==='write'?'':esc(ans(q.answer));
+   let a=part.type==='colour'?q.keyText:part.type==='dialogue'?q.answer+' – '+esc((Object.fromEntries(part.options||[]))[q.answer]||''):part.type==='write'?'':q.free?'Example: '+esc(ans(q.models)):esc(ans(q.answer));
    const why=q.why||q.ex||'';
    if(part.type==='write')o+='<li><b>Model answer:</b> '+(q.model||'')+'</li>';
    else o+='<li><b>'+q.no+'</b> <span class="pk">'+a+'</span>'+(why&&why.trim()?' – '+why:'')+'</li>'}
