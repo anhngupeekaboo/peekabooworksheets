@@ -1,6 +1,7 @@
 """Dữ liệu cho nút tìm kiếm (search/search.js). Chạy lại sau khi thêm Day hoặc thêm bài Cambridge:
     python3 tools/search_index.py
-Ghi 2 file:
+Ghi 3 file:
+  cambridge/giao.json     danh mục cho hộp Giao bài (assign/teach.js, kho()): part + số bài, đề thi thử, các kĩ năng của đề
   search/cambridge.json   tên từng bài trong cambridge/<cấp>/ (chỉ tên bài: không ghi đáp án, bài đọc, tên sách gốc)
   search/words.json       từ vựng trong bài tập của từng Day (danh sách Day: office/days.json) → tìm một từ ra các Day có từ đó
 Tên Day, tên bài tập, Góc tự học, IELTS được đọc thẳng từ trang lúc tìm nên không cần chạy lại."""
@@ -10,6 +11,7 @@ from kho_bin import doc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ['starters', 'movers', 'flyers', 'ket', 'pet']
+GIAO = LEVELS + ['fce']
 
 
 def read(*p): return open(os.path.join(ROOT, *p), encoding='utf-8').read()
@@ -28,8 +30,8 @@ def fold(s):
 
 
 def cambridge():
-    out = {}
-    for lv in LEVELS:
+    out, giao = {}, {}
+    for lv in GIAO:
         base = os.path.join(ROOT, 'cambridge', lv)
         pw = re.search(r"EX\.app\(\{pw:'([^']+)'", read('cambridge', lv, 'index.html'))[1]   # mật khẩu trang tự mở, có sẵn trong trang
         meta = json.load(open(os.path.join(base, 'vault.json')))
@@ -38,16 +40,24 @@ def cambridge():
         def get(name):
             b = doc(base, meta['files'][name])
             return json.loads(key.decrypt(b[:12], b[12:], None))
-        rows = []
+        rows, p, f, k = [], [], [], None
         for t in get('index.json')['tests']:
             if not t.get('ready', True): continue
-            L = []
-            if 'Thi thử' not in t.get('group', ''):
-                for p in get(t['file'])['papers']:
-                    for x in p['parts']: L.append([x['code'], x.get('name', ''), html.unescape(re.sub(r'<[^>]+>', '', x.get('title', '')))])
+            L, D = [], get(t['file'])['papers']
+            if 'Thi thử' in t.get('group', ''):
+                kn = [[q['code'], q['name'], [[x['code'], x['name']] for x in q['parts']]] for q in D]
+                if k not in (None, kn): raise SystemExit(f"{lv} {t['id']}: đề có part khác các đề còn lại, sửa kho() trong assign/teach.js trước")
+                k = kn; f.append([t['id'], t['title']])
+            else:
+                for q in D:
+                    for x in q['parts']: L.append([x['code'], x.get('name', ''), html.unescape(re.sub(r'<[^>]+>', '', x.get('title', '')))])
+                if [x[0] for x in L] != [f'b{i + 1}' for i in range(len(L))]: raise SystemExit(f"{lv} {t['id']}: mã bài không phải b1, b2, …")
+                p.append([t['id'], t['title'], len(L)])
             rows.append([t['id'], t['title'], t.get('sub', ''), L])
-        out[lv] = rows
+        giao[lv] = {'p': p, 'f': f, 'k': k or []}
+        if lv in LEVELS: out[lv] = rows
     write('cambridge.json', out)
+    write('../cambridge/giao.json', giao)
 
 
 def words():

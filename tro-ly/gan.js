@@ -5,7 +5,7 @@
 (function () {
   if (window.PKBooGan) return;
   var toi = document.currentScript, GOC = new URL('../', toi.src).href, da = 0;
-  var FILE = ['tro-ly/hs.js?v=2', 'office/huong-dan.js?v=32', 'tro-ly/boo-hoi.js?v=1'];
+  var FILE = ['tro-ly/hs.js?v=2', 'office/huong-dan.js?v=33', 'tro-ly/boo-hoi.js?v=1'];
   var CO = 'Chào cô! Cô cần làm việc gì, Boo chỉ từng bước nè.';
   var WEB = {   /* vai: bộ việc trong office/huong-dan.js, không có = việc của học sinh */
     dashboard: { vai: 'tong', chao: CO, goi: ['Có gì mới?', 'Gia hạn phiếu nhận xét trễ', 'In phiếu thu sao?', 'Xếp lớp cuối khoá'] },
