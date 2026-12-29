@@ -1332,6 +1332,27 @@ function vuonVe_(d) {
    ws_giao: Office, Dashboard bấm Giao bài worksheets { lop, u: link bài, t: tên bài, be: { n, k } nếu chỉ giao lại cho một bé } → tab "📚 Worksheets đã giao", mỗi lớp mỗi bài một dòng.
    hs_bai: bé có trong lớp { lop, n, k } → worksheets đã giao cho lớp và bài Cambridge đã giao cho bé trong 45 ngày. Không trả họ tên */
 var WG_TAB = '📚 Worksheets đã giao', WG_HEAD = ['Giao lúc', 'Lớp', 'Giáo viên', 'Người giao', 'Tên bài', 'Link bài', 'Giao lại cho bé', 'Nickname', 'Nộp lại lúc', 'Điểm mới (%)'], WG = { at: 0, lop: 1, gv: 2, by: 3, t: 4, u: 5, ten: 6, nick: 7, nop: 8, diem: 9 };
+/* ===== Câu bé làm sai (assign/cau-sai.js trên trang của bé): hs_loi =====
+   { lop, n, k } → các câu sai kèm đáp án, lời giải thích của lần làm mới nhất từng bài trong 30 ngày. Bài đã đúng hết thì không trả. Không trả họ tên */
+function hsLoi_(d) {
+  var o = vwLop_(d.lop), b = vwBe_(o, d); if (!b) return { ok: false };
+  var ca = CacheService.getScriptCache(), key = 'hl|' + fbKey_(o.lop) + '|' + Utilities.base64Encode(vnKey_(b[0]) + '|' + vnKey_(b[2]), Utilities.Charset.UTF_8).slice(0, 180), hit = ca.get(key);
+  if (hit) { hit = JSON.parse(hit); if (Date.now() - hit.luc < (d.moi ? 15e3 : 6e5)) return hit.ra; }
+  var M = {}, moc = Date.now() - 30 * 864e5, sach = [null]; try { var x = examBook_(false); if (x) sach.push(x); } catch (e) { console.error(e); }
+  sach.forEach(function (ss) { weekRows_(ss).forEach(function (r) {
+    if (!(r[C.date] instanceof Date) || +r[C.date] < moc || !(+r[C.total] > 0) || r[C.last] === '' || !sameClass_(r[C.cls], o.lop) || String(r[C.url]).indexOf(SITE_URL) !== 0) return;
+    var n = vnKey_(r[C.name]); if (n !== vnKey_(b[0]) && n !== vnKey_(b[1]) && n !== vnKey_(b[2]) || r[C.nick] && b[2] && vnKey_(r[C.nick]) !== vnKey_(b[2])) return;
+    var u = String(r[C.url]).slice(SITE_URL.length).replace(/\?[^#]*/, '').replace(/index\.html/, ''), s = String(r[C.sec]).replace(/ · Lần 1:.*$/, ''), k = u + '|' + s;
+    if (!M[k] || M[k].at <= +r[C.date]) M[k] = { u: u, t: isExam_(r[C.url]) ? s || String(r[C.task]) : String(r[C.task]).replace(/ · PEEKABOO.*$/i, ''), l: +r[C.last], n: +r[C.total], at: +r[C.date], id: String(r[C.id]) };
+  }); });
+  var L = Object.keys(M).map(function (k) { return M[k]; }).filter(function (x) { return x.l < x.n; }).sort(function (x, y) { return y.at - x.at; }).slice(0, 25), T = {}, ss = L.length ? ctSach_(false) : null, tong = 0;
+  if (ss) ss.getSheets().filter(function (s) { return /^\d{4}-\d{2}$/.test(s.getName()); }).sort(function (a, c) { return a.getName() < c.getName() ? 1 : -1; }).slice(0, 2).forEach(function (s) {
+    var nr = s.getLastRow() - 1; if (nr < 1) return; var I = {}; s.getRange(2, 1, nr, 1).getDisplayValues().forEach(function (r, i) { I[r[0]] = i + 2; });
+    L.forEach(function (x) { if (!T[x.id] && I[x.id]) try { T[x.id] = JSON.parse(s.getRange(I[x.id], 3).getDisplayValue()); } catch (e) {} });
+  });
+  L = L.map(function (x) { var c = (T[x.id] || []).filter(function (r) { return Array.isArray(r) && !r[2]; }).slice(0, Math.max(0, 80 - tong)).map(function (r) { return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return i === 2 ? 0 : String(r[i] == null ? '' : r[i]).slice(0, 300); }); }); tong += c.length; return { u: x.u, t: x.t.slice(0, 120), l: x.l, n: x.n, at: x.at, c: c }; }).filter(function (x) { return x.c.length; });
+  var ra = { ok: true, bai: L }; try { ca.put(key, JSON.stringify({ luc: Date.now(), ra: ra }), 600); } catch (e) {} return ra;
+}
 /* ===== Xem trang và bài của từng bé (office/be.js): hs_xem =====
    { lop } → danh sách bé trong lớp. { lop, n, k } → mọi bài bé nộp trong 20 tuần. Thêm id → từng câu bé trả lời ở bài đó.
    Giáo viên chỉ xem bé lớp mình; Văn phòng, Dashboard xem hết. Tên n nhận cả họ tên đầy đủ, tên gọi hoặc nickname khi trong lớp chỉ có một bé khớp.
@@ -2480,6 +2501,7 @@ function traLoi_(e) {
   if (d.type === 'vuon_ve') return json_(vuonVe_(d));
   if (d.type === 'ws_giao') return json_(wsGiao_(d));
   if (d.type === 'hs_bai') return json_(hsBai_(d));
+  if (d.type === 'hs_loi') return json_(hsLoi_(d));
   if (d.type === 'hs_xem') return json_(hsXem_(d));
   if (d.type === 'qua_xem') return json_(quaXem_(d));
   if (d.type === 'qua_quay') return json_(quaQuay_(d));

@@ -40,10 +40,11 @@
     var L = ds(), h = get('pka-hs'), ex = L.reduce(function (a, d) { return a + d.ex.length; }, 0), xg = L.reduce(function (a, d) { return a + d.xong; }, 0), con = L.filter(function (d) { return !d.het; }).length, moi = gon(get('pk-khoa-moi')) === gon(lop.lop), V = loc && moi ? L.filter(function (d) { return !d.het; }) : L;
     if (!L.length) return tb('cute', lop.buoi ? 'Lớp ' + chu(lop.lop) + ' chưa có bài online. Con làm TOPICS hoặc bài Cambridge nhé.' : 'Lớp ' + chu(lop.lop) + ' chưa bắt đầu buổi nào. Con quay lại sau buổi học đầu tiên nhé.');
     app.innerHTML = '<div class="dau"><div class="b"><img src="../theme/boo/' + (con || !moi ? 'read' : 'stars') + '.png" alt=""></div><div style="flex:1"><h1>Bài của khoá</h1><p><b>' + chu(h.nick || h.name) + '</b>, lớp ' + chu(lop.lop) + ', đang ở Day ' + lop.buoi + '</p>' + (moi ? '<div class="tien"><i style="width:' + Math.round(xg / ex * 100) + '%"></i></div>' : '') + '<p>' + (!moi ? 'Con bấm vào Day muốn làm để lấy điểm cho Boo nhé.' : con ? 'Con đã làm ' + xg + '/' + ex + ' bài. Còn ' + con + ' Day chưa xong.' : 'Con đã làm hết bài của khoá. Giỏi quá!') + '</p></div></div>' +
-      giao() + (moi ? '<div class="loc"><button type="button" aria-pressed="' + !loc + '">Tất cả (' + L.length + ')</button><button type="button" aria-pressed="' + !!loc + '">Chưa xong (' + con + ')</button></div>' : '') + '<div id="ds">' + V.map(function (d) {
+      giao() + '<div id="sai"></div>' + (moi ? '<div class="loc"><button type="button" aria-pressed="' + !loc + '">Tất cả (' + L.length + ')</button><button type="button" aria-pressed="' + !!loc + '">Chưa xong (' + con + ')</button></div>' : '') + '<div id="ds">' + V.map(function (d) {
         var a = d.t.split('·'), ten = a.shift().trim(), cd = a.join('·').trim();
         return '<section class="day' + (d.het ? ' x' : '') + '"><div><h2>' + chu(ten) + '</h2>' + (cd ? '<p class="cd">' + chu(cd) + '</p>' : '') + '</div><ul>' + d.ex.map(function (x) { return '<li class="' + (!x.x && !moi ? 'm' : x.x ? !x.g || x.g >= 9 ? 'r' : 'd' : '') + '"><span>' + chu(x.t) + '</span><b>' + (!x.x ? moi ? 'Chưa làm' : 'Bấm vào làm' : !x.g ? 'Đã làm' : x.g >= 9 ? '★ ' + x.g + '/10' : x.g + '/10') + '</b></li>'; }).join('') + '</ul><a data-p="' + chu(d.p) + '" href="../' + chu(d.p) + '?b=' + enc([lop.lop, GV.indexOf(lop.gv) >= 0 ? GV.indexOf(lop.gv) : lop.gv]) + '&bu=' + (d.day ? 2 : 1) + '">' + (d.het ? 'Làm lại' : d.xong && moi ? 'Làm tiếp ' + (d.ex.length - d.xong) + ' bài' : 'Làm bài') + '</a></section>';
       }).join('') + '</div>';
+    if (window.PKSai) PKSai.ve($('sai'));
     [].forEach.call(app.querySelectorAll('.loc button'), function (b, i) { b.onclick = function () { loc = i; ve(); }; });
     [].forEach.call(app.querySelectorAll('a[data-g]'), function (a) { a.onclick = function () { PKGiao.mo(a.href); }; });
     /* bé đã chọn tên ở bảng chào: trang Day không hỏi lại tên */
@@ -56,5 +57,6 @@
       if (L !== lan) return; lop = x[0]; D = x[1]; if (!lop) return tb('thinking', 'Boo chưa thấy lịch học của lớp ' + chu(h.cls) + '. Con nhắn cô giúp nhé.', ['Thử lại', mo]); ve();
     }).catch(function () { if (L === lan) tb('cry', 'Mạng đang chậm. Con thử lại nhé.', ['Thử lại', mo]); });
   }
+  document.addEventListener('pk:loi', function () { if ($('sai')) PKSai.ve($('sai')); });
   mo(); document.addEventListener('pk:vao', mo); document.addEventListener('pk:giao', function () { if (lop && D) ve(); }); document.addEventListener('pk:mon', function () { if (lop && D) ve(); }); addEventListener('pageshow', function (e) { if (e.persisted && lop) ve(); });
 })();

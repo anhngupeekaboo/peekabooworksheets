@@ -580,7 +580,7 @@ EX.app=async(opt)=>{
    let done=false;
    const grade=()=>{if(done)return;done=true;clearInterval(iv);sub.remove();
     let tot=0,n=0;const rows=[],phan=[];
-    rendered.forEach(r=>{let s=0;try{r.ct=EX.baiLam?EX.baiLam(r.part,r.items):[];r.loi=EX.loiSai?EX.loiSai(r.part,r.items):[]}catch(e){r.loi=[];console.error('nhanxet',e)}r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
+    rendered.forEach(r=>{let s=0;try{r.ct=EX.baiLam?EX.baiLam(r.part,r.items):[];window.PKGiai&&PKGiai(r.ct,r.items);r.loi=EX.loiSai?EX.loiSai(r.part,r.items):[]}catch(e){r.loi=[];console.error('nhanxet',e)}r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
      r.manual&&r.manual.show();r.showT&&r.showT();r.dung=s;tot+=s;n+=r.items.length;if(r.items.length)phan.push([r.part.name,s,r.items.length,r.part.code]);
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Checked by teacher')))});
     const sh=EX.shields(tot,n);
