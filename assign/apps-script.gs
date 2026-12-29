@@ -269,7 +269,7 @@ function xemMo_(d) {
 }
 /* Giữ đăng nhập trên máy (web tick "Lưu tài khoản trên máy này", gửi login kèm giu: 1): máy chủ trả "khoá máy" (may) thay cho mật khẩu.
    Khoá ký bằng mật khẩu hiện tại nên đổi mật khẩu là mọi máy đã lưu phải đăng nhập lại; hết hạn sau MAY_NGAY ngày không mở (mỗi lần mở web cấp khoá mới).
-   Khoá không thay được mật khẩu khi: đổi mật khẩu, mở khoá in (in_mk), mã Doanh thu (các chỗ đó gọi auth_ không có type). */
+   Khoá không thay được mật khẩu khi: đổi mật khẩu, mở khoá in (in_mk), mã Doanh thu, chốt lịch tuần (các chỗ đó gọi auth_ không có type). */
 var MAY_NGAY = 60;
 function mayGoc_() {
   var P = PropertiesService.getScriptProperties(), k = P.getProperty('MAY_KHOA');
@@ -350,7 +350,7 @@ function tkDoi_(i, d) {
 /* tên cho ô đăng nhập (công khai); ad = vào được Dashboard; tong, chung = tài khoản dùng chung còn mở không */
 function tkTen_() { return { ok: true, ds: tkRows_().filter(function (r) { return r[TK.id] && !r[TK.khoa]; }).map(function (r) { return { id: r[TK.id], ten: r[TK.ten], ad: r[TK.nhom] === 'ad' ? 1 : undefined }; }), chung: tkChung_(), tong: tkTong_() }; }
 function tkChung_() { return PropertiesService.getScriptProperties().getProperty('VP_CHUNG') !== '0'; }
-/* tài khoản Tổng dùng chung: khoá đăng nhập khi quản lý đã có tài khoản riêng. */
+/* tài khoản Tổng dùng chung: khoá đăng nhập khi quản lý đã có tài khoản riêng. Mật khẩu Tổng vẫn dùng để vào sửa, chốt lịch chọn ca (vc) */
 function tkTong_() { return PropertiesService.getScriptProperties().getProperty('TONG_CHUNG') !== '0'; }
 function tkAdmin_(d) { var err = auth_(d); if (err) return err; return !d.xem && CENTER_ROLES[clean_(d.gv, 60)] === 'admin' ? '' : 'Chỉ tài khoản Tổng quản lý được tài khoản.'; }
 /* tài khoản giáo viên: các cô trong Lịch dạy và mọi dòng "Ms." / "Mr." của tab 🔐 Tài khoản GV; dong = dòng trong tab (0: chưa có mật khẩu) */
@@ -590,6 +590,8 @@ function lpKey_(d) {
 }
 /* Kho Mini Test (cambridge/bank/<kho>/gv/, tools/kho_gv.py): tài khoản nào đăng nhập đúng cũng mở được, không cần mật khẩu lớp */
 var KHO_GV = ['ket-compact'], KHO_BANK = /^(starters|movers|flyers|ket|pet)-bank$/;
+/* chìa có sẵn của 5 kho Mock Test: chỉ có trong bản dán, trong kho công khai phải để null */
+var KHO_DAU = null;
 /* web gửi chìa của kho Mock Test sau khi người đăng nhập Văn phòng, Dashboard nhập đúng mật khẩu lớp (cambridge/assets/bank.js). Đổi mật khẩu lớp thì lần nhập đúng kế tiếp ghi đè */
 function khoLuu_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
@@ -601,7 +603,7 @@ function khoKey_(d) {
   var k = String(d.kho || ''), goc = lpGoc_();
   if (KHO_BANK.test(k)) {   /* 5 kho Mock Test: chỉ Văn phòng, Dashboard; chua = chưa ai nhập mật khẩu lớp lần đầu */
     if (!CENTER_ROLES[clean_(d.gv, 60)]) return { ok: false, error: 'Kho đề này cần mật khẩu lớp.' };
-    var x = PropertiesService.getScriptProperties().getProperty('KHO_' + k); return x ? { ok: true, key: x } : { ok: false, chua: 1, error: 'Nhập mật khẩu lớp một lần để máy chủ nhớ.' };
+    var x = PropertiesService.getScriptProperties().getProperty('KHO_' + k) || (KHO_DAU || {})[k]; return x ? { ok: true, key: x } : { ok: false, chua: 1, error: 'Nhập mật khẩu lớp một lần để máy chủ nhớ.' };
   }
   if (KHO_GV.indexOf(k) < 0 || !goc) return { ok: false, error: 'Không có kho đề này.' };
   return { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature('kho:' + k, goc)) };
@@ -6300,6 +6302,7 @@ function vcLuu_(d) {
 /* mk: mật khẩu tài khoản Tổng, hỏi lại mỗi lần chốt hoặc mở lại */
 function vcChot_(d) {
   var err = vpRole_(d); if (err) return { ok: false, error: err };
+  if (!(TK_ && TK_.nhom === 'ad') && auth_({ gv: 'Tổng', pw: d.mk })) return { ok: false, error: 'Mật khẩu Tổng chưa đúng.' };
   var w = vcTuan_(d); if (!w) return { ok: false, error: 'Tuần này không mở để chọn ca.' };
   var lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {

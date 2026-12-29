@@ -808,8 +808,8 @@ async function staffVault(base,kho){
   if(!j.ok||!j.key)return null;
   sessionStorage.setItem('pkv-'+v.meta.id,j.key);return await v.init()?v:null}
  catch(e){console.warn('kho_key',e);return null}}
-/* Văn phòng, Dashboard: 5 kho Mock Test (starters … pet). Máy chủ nhớ chìa của kho sau lần đầu có người đăng nhập Văn phòng, Dashboard nhập đúng mật khẩu lớp (kho_luu),
-   từ đó mọi tài khoản Văn phòng, Dashboard vào thẳng. Giáo viên, học sinh vẫn nhập mật khẩu lớp. */
+/* Văn phòng, Dashboard: 5 kho Mock Test (starters … pet) mở thẳng bằng chìa máy chủ trả (kho_key). Sau này đổi mật khẩu lớp thì chìa cũ không mở được:
+   người đầu tiên nhập đúng mật khẩu mới, web gửi chìa mới cho máy chủ nhớ (kho_luu). Giáo viên, học sinh vẫn nhập mật khẩu lớp. */
 function vanPhong(){try{const o=!sessionStorage.getItem('pka-assign')&&JSON.parse(sessionStorage.getItem('pk-office'));return o&&o.u&&o.p?{gv:o.u,pw:o.p}:null}catch(e){return null}}
 async function goiKho(d){
  const s=vanPhong();if(!s)return null;const c=new AbortController(),hen=setTimeout(()=>c.abort(),20000);

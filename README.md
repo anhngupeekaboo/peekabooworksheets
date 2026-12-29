@@ -37,7 +37,7 @@ Thêm cấp độ mới: trang sinh từ `lpweb.py`, `lpweb_extra.py` đã có s
 ## Mật khẩu in, nhật ký, email cảnh báo
 
 - `assign/print-lock.js`: tab đăng nhập Văn phòng, Dashboard thì in, tải không hỏi mật khẩu; mỗi lần gửi `in_ghi` để máy chủ ghi vào 🧾 Nhật ký thao tác. Giáo viên và người ngoài vẫn phải nhập mật khẩu Văn phòng. Nút in riêng trong khung ẩn thì gọi `PKPrintLock.ghi('in', tên)`.
-- Mock Test Starters đến PET: máy chủ nhớ chìa của từng kho sau lần đầu Văn phòng, Dashboard nhập đúng mật khẩu lớp (`kho_luu`), từ đó hai loại tài khoản này vào thẳng.
+- Mock Test Starters đến PET: Văn phòng, Dashboard vào thẳng, chìa do máy chủ trả (`kho_key`, `KHO_DAU` chỉ có trong bản dán). Đổi mật khẩu lớp thì lần nhập đúng đầu tiên cập nhật chìa mới (`kho_luu`).
 - Vẫn hỏi mã: Doanh thu, Tính lương, Hồ sơ trung tâm.
 - Email cảnh báo (`cbXem_` trong `assign/apps-script.gs`): giờ làm ở `CB_GIO`, mức in, tải ở `CB_TAI`. `CB_EMAIL` trong kho phải để `null`.
 
