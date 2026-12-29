@@ -194,6 +194,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
       var rp = el('a', { class: 'pill', href: phieuUrl(c) }, ['Report card']);
       if (pnxKy(c) && !ALL) { rp.style.flex = '1'; rp.style.margin = '0'; var hang = el('div', { style: 'display:flex;gap:6px;align-items:stretch;margin-top:8px' }); c.veNop = function () { rp.replaceChildren('Report card', pnxNote(c)); hang.replaceChildren.apply(hang, pnxKy(c).done ? [rp] : [rp, pnxBtn(c)]); }; c.veNop(); links.push(hang); }
       else if (!/BỔ TRỢ/i.test(c.lop)) links.push(rp);
+      if (!window.PK_XEM && !PKC.isEnded(c)) links.push(PKTeach.nutCam(c));   /* 🎓 giao bài Cambridge ngay trên ô lớp */
       if (!ALL) links.unshift(PKOnThi.trongLop(c));   /* 🎓 bé của lớp sắp thi Cambridge */
       return links;
     }

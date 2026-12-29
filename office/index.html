@@ -134,7 +134,8 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   function assign(c, list) {
     dlg.textContent = '';
     var close = el('button', { class: 'btn white', type: 'button' }, ['Close']); close.onclick = function () { dlg.close(); };
-    dlg.append(el('h2', {}, ['Homework for ' + c.lop]));
+    /* 🎓 giao bài Cambridge ngay tại đây, không sang web Cambridge (assign/teach.js) */
+    dlg.append(el('h2', {}, ['Homework for ' + c.lop]), PKTeach.nutCam(c, function () { dlg.close(); }));
     if (!list) {
       var go = el('a', { class: 'btn', href: '../', target: '_blank', rel: 'opener' }, ['Choose an exercise']);
       go.onclick = function () { remember(c); };
