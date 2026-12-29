@@ -1332,6 +1332,7 @@ function vuonVe_(d) {
    ws_giao: Office, Dashboard bấm Giao bài worksheets { lop, u: link bài, t: tên bài } → tab "📚 Worksheets đã giao", mỗi lớp mỗi bài một dòng.
    hs_bai: bé có trong lớp { lop, n, k } → worksheets đã giao cho lớp và bài Cambridge đã giao cho bé trong 45 ngày. Không trả họ tên */
 var WG_TAB = '📚 Worksheets đã giao', WG_HEAD = ['Giao lúc', 'Lớp', 'Giáo viên', 'Người giao', 'Tên bài', 'Link bài'], WG = { at: 0, lop: 1, gv: 2, by: 3, t: 4, u: 5 };
+var KHOA_MOI = '2026-12-29';   /* khoá khai giảng từ ngày này: worksheets làm trên web từ đầu nên ghi được "Chưa làm"; khoá cũ đã làm ở link khác */
 function wsGiao_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60), k = fbKey_(d.lop || ''), u = String(d.u || ''), c = classList_().classes.filter(function (x) { return fbKey_(x.lop) === k && (CENTER_ROLES[gv] || x.gv === gv); })[0];
@@ -1355,7 +1356,8 @@ function hsBai_(d) {
       L.push({ u: String(r[G.url]).slice(SITE_URL.length), t: String(r[G.task]), at: +r[G.at], gv: String(r[G.gv]), han: r[G.due] instanceof Date ? ymd_(r[G.due]) : '', xong: r[G.done] ? 1 : 0 });
     });
   } catch (e) { console.error(e); }
-  var ra = { ok: true, lop: o.lop, bai: L.sort(function (x, y) { return y.at - x.at; }).slice(0, 60) }; try { ca.put(key, JSON.stringify(ra), 90); } catch (e) {} return ra;
+  var moi = 0; try { moi = khaiGiang_().some(function (x) { return !x.som && x.d >= KHOA_MOI && sameClass_(x.lop, o.lop); }) ? 1 : 0; } catch (e) { console.error(e); }
+  var ra = { ok: true, lop: o.lop, moi: moi, bai: L.sort(function (x, y) { return y.at - x.at; }).slice(0, 60) }; try { ca.put(key, JSON.stringify(ra), 90); } catch (e) {} return ra;
 }
 
 /* ===== 🎁 Quay quà (assign/qua.js trên trang học sinh, office/qua.js ở Văn phòng và Dashboard) =====

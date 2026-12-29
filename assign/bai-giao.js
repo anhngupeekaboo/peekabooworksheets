@@ -1,5 +1,6 @@
 /* 📌 Bài cô giao tự hiện trên trang của bé (nạp từ vao-web.js khi máy có tên học sinh): Apps Script hs_bai trả worksheets đã giao cho lớp và bài Cambridge đã giao cho bé.
    Mỗi bài được ghi vào pka-my như khi bé mở link cô gửi, nên gr, lượt quay, Boo đói, "Bài của con" chạy y như cũ trên mọi máy. Bài đã làm ở máy khác thì đánh dấu theo gr trên hệ thống.
+   pk-khoa-moi: tên lớp nếu khoá khai giảng từ 29/12/2026 (Apps Script KHOA_MOI).
    PKGiao.ds: [{ t, u, href, at, gv, han, n, x: số bài đã làm, xong, thi }], sự kiện pk:giao khi có danh sách. */
 (function () {
   if (window.PKGiao) return;
@@ -34,7 +35,7 @@
   function tai() {
     var h = get('pka-hs'), L = ++lan; if (!h || !h.name || !h.cls) { PKGiao.ds = null; return; }
     fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'hs_bai', lop: h.cls, n: h.name, k: h.nick || '' }) }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok || L !== lan) return; return Promise.all(j.bai.map(function (x) { return cacBai(x.u).then(function (l) { x.l = l; return x; }); })).then(function (bai) { if (L !== lan) return; D = [j.lop, bai]; bao(); });
+      if (!j.ok || L !== lan) return; return Promise.all(j.bai.map(function (x) { return cacBai(x.u).then(function (l) { x.l = l; return x; }); })).then(function (bai) { if (L !== lan) return; put('pk-khoa-moi', j.moi ? j.lop : ''); D = [j.lop, bai]; bao(); });
     }).catch(function () {});
   }
   function bao() { PKGiao.ds = ghep(D[0], D[1]); PKGiao.lop = D[0]; document.dispatchEvent(new CustomEvent('pk:giao')); }
