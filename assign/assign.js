@@ -329,6 +329,12 @@
     if (!x || !t || (x.ai || []).indexOf(t) >= 0) return;
     x.ai = (x.ai || []).concat(t).slice(-6); put(LS, 'pka-my', L);
   }
+  /* máy dùng chung, hoặc máy cô từng mở link của nhiều lớp: chỉ lấy bài của đúng bé, cùng lớp với link đang mở; cu: bài lớp cũ, phải đúng tên bé đã làm */
+  function cuaBe(x, cu) {
+    var t = student && chuThuong(goiLa(student)), co = !!t && (x.ai || []).indexOf(t) >= 0;
+    if (cu || !clsName()) return co;
+    return lopGon(x.c) === lopGon(A.c) && (co || !t || !(x.ai || []).length);
+  }
   /* video + poster hướng dẫn làm bài (lam-bai/): chỉ tải khi bấm */
   function howTo(poster) {
     var d = BASE + '../lam-bai/', m = modal('<button type="button" class="pka-rx" aria-label="Đóng">×</button><h3>' + (poster ? 'Poster' : 'Video') + ' hướng dẫn</h3>' + (poster ?
@@ -346,7 +352,7 @@
       '<div class="pka-hm"><b>Hi ' + esc(nm || 'Boo') + '! 👋</b><span>' + (n >= L.length ? 'Con làm xong hết rồi, giỏi quá!' : 'Hôm nay con có ' + L.length + ' bài') + '</span>' +
       '<div class="pka-pb"><i style="width:' + Math.round(n / L.length * 100) + '%"></i></div><small>Xong ' + n + '/' + L.length + ' bài</small>' +
       (next ? '<a class="pka-go" href="' + esc(next.p) + '">▶ Làm tiếp: ' + esc(String(next.n || '').split('·')[0].trim()) + '</a>' : '') + '</div>';
-    var old = L.length && myList().filter(function (x) { return x.r !== A.root; }).slice(0, 4);
+    var old = L.length && myList().filter(function (x) { return x.r !== A.root && !x.bu && cuaBe(x); }).slice(0, 4);
     if (old && old.length) {
       var o = el('div', { class: 'pka-old' }); o.innerHTML = '<b>Bài cô giao trước</b>';
       old.forEach(function (x) { var a = el('a', { href: x.href || x.r }); var k = recProg(x); a.innerHTML = '<span></span><em>' + (k >= (x.n || 1) ? '✅' : k + '/' + (x.n || 1)) + '</em>'; a.querySelector('span').textContent = String(x.t || '').split('·').slice(0, 2).join('·'); o.appendChild(a); });
@@ -369,7 +375,7 @@
   function recProg(x) { var m = get(LS, 'pka-prog:' + x.r + '|' + x.c) || {}; return Math.min(Object.keys(m).length, x.n || 1); }
   function myPanel() {
     var L = myList(), todo = [], done = [], past = [], ck = tagWord(clsName());
-    L.forEach(function (x) { if (ck && tagWord(String(x.c || '').split('·')[0]) !== ck) return past.push(x); (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
+    L.forEach(function (x) { if (ck && tagWord(String(x.c || '').split('·')[0]) !== ck) { if (cuaBe(x, 1)) past.push(x); return; } if (x.k !== okKey() && !cuaBe(x)) return; (recProg(x) >= (x.n || 1) ? done : todo).push(x); });
     var d8 = function (t) { var d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
     var item = function (x) {
       var n = recProg(x), all = x.n || 1, ok = n >= all;
