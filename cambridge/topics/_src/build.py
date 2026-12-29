@@ -161,11 +161,14 @@ CUOI = '''<script src="%(r)sassign/mon-boo.js"></script>
 def ghi(p, s):
     p = os.path.join(T, p); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 dem, bai_so, loi = {}, 0, []
+# hình riêng trong vòng tròn bản đồ Kids; trang ô số và trang bài vẫn dùng hình cũ
+BD_K = dict(zip('count-with-boo rainbow-time abc-fun move-your-body in-my-bag play-time people-i-love happy-or-sad animal-friends when-i-grow-up dress-up yummy-yummy round-and-square hello-its-me look-what-i-can-do sun-and-rain wake-up'.split(),
+    'count rainbow abc move bag ball family happy animals growup dress yummy shapes hello swim sunrain wake'.split()))
 for muc, ten_muc in MUC:
     ds = doc(muc); dem[muc] = len(ds); r = '../../../'
     ghi(f'{muc}/index.html', HEAD.replace('<body>', '<body class="tp-nen">') % {'title': 'TOPICS · ' + ten_muc, 'r': r} + THANH % {'r': r} + '<div class="tp-khung"><nav class="tp-muc" aria-label="Level">' +
         ''.join(f'<a href="../{m}/"' + (' class="on" aria-current="page"' if m == muc else '') + f'>{t}</a>' for m, t in MUC) + f'</nav>\n<div class="tp-map" data-muc="{muc}">\n' +
-        '\n'.join(f'<a class="tp-s" href="{sl}/" data-so="{",".join(map(str, b))}"><span><img src="{ic}" alt=""></span><b>{t}</b></a>' for sl, t, ic, b in ds) + '\n</div></div>\n' + (CUOI % {'r': r}).replace('</body>', f'<script src="{r}tro-ly/gan.js?v=1" data-web="cambridge" defer></script>\n</body>'))   # Boo Biết Tuốt chỉ ở bản đồ, không ở trang làm bài
+        '\n'.join(f'<a class="tp-s" href="{sl}/" data-so="{",".join(map(str, b))}"><span><img src="{f'../img/bd-{BD_K[sl]}.webp' if muc == 'k' and sl in BD_K else ic}" alt=""></span><b>{t}</b></a>' for sl, t, ic, b in ds) + '\n</div></div>\n' + (CUOI % {'r': r}).replace('</body>', f'<script src="{r}tro-ly/gan.js?v=1" data-web="cambridge" defer></script>\n</body>'))   # Boo Biết Tuốt chỉ ở bản đồ, không ở trang làm bài
     for sl, ten, ic, bai in ds:
         r = '../../../../'
         o = ''.join(f'<a class="tp-o" href="bai-{n}/"><b>{n}</b><i></i></a>' if n in bai else f'<span class="tp-o"><b>{n}</b><i></i></span>' for n in range(1, TOI_DA + 1))
