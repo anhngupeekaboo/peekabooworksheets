@@ -12,9 +12,9 @@ CSS = '.lp td.gv{font-size:12.5pt}.lp td.gv b{color:#33479C}@media(min-width:900
 OWN = (('rv', '🔁 Spiral review'), ('uoe', '🎯 Use of English'))
 _f = os.path.join(SRC, 'formulas.json'); FORMULAS = json.load(open(_f, encoding='utf-8')) if os.path.exists(_f) else {}
 # Cấp đặt link Mock Test ở cột Lesson · Book pages (cạnh dòng nhắc in đề) thay cho cột Worksheets;
-# GRF KET B: bài online ở buổi mock test là bài ôn theo sách, không lấy từ đề, nên không cần dòng nhắc "gửi sau khi thi";
+# GRF KET B, C: bài online ở buổi mock test là bài ôn theo sách, không lấy từ đề, nên không cần dòng nhắc "gửi sau khi thi";
 # GRF KET A: bài online Day 7–8, 9–10… ôn lại đúng đề vừa thi (khai ở AFTER của lpweb_extra) nên có dòng nhắc ghi rõ đề và buổi thi
-MOCK_LESSON = {'grf-ket-a', 'grf-ket-b'}
+MOCK_LESSON = {'grf-ket-a', 'grf-ket-b', 'grf-ket-c'}
 def spiral(slug): return any(x.get('uoe') for x in PLANS.get(slug, []))
 
 

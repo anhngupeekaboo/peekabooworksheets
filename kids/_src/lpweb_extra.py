@@ -25,7 +25,7 @@ LEVELS = [  # slug, tên, tiền tố thư mục Day, tên cấp trong file vide
     ('ket-c', 'KET C', ['ket-c'], 'KET C', 'KET'),
     ('grf-ket-a', 'GRF KET A', ['grf-ket-a'], 'GRF KET A', 'KET'),   # 30 Day: A1 Day 1–10, A2 Day 11–20, A3 Day 21–30
     ('grf-ket-b', 'GRF KET B', ['grf-ket-b'], 'GRF KET B', 'KET'),   # 30 Day: B1 Day 1–10, B2 Day 11–20, B3 Day 21–30 (tools/grfketb30/move.py)
-    ('grf-ket-c', 'GRF KET C', ['grf-ket-c1', 'grf-ket-c2', 'grf-ket-c3'], 'GRF KET C', 'KET'),
+    ('grf-ket-c', 'GRF KET C', ['grf-ket-c'], 'GRF KET C', 'KET'),   # 30 Day: C1 Day 1–10, C2 Day 11–20, C3 Day 21–30 (tools/grfketc30/move.py)
     ('pet-a', 'PET A', ['pet-compact-a'], 'PET A', 'PET'),
     ('pet-b', 'PET B', ['pet-compact-b'], 'PET B', 'PET'),
     ('pet-c', 'PET C', ['pet-compact-c'], 'PET C', 'PET'),

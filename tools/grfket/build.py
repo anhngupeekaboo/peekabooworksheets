@@ -1,5 +1,8 @@
-"""GRF KET C1-C2-C3: bài tập online theo lesson plan (5 bài / 2 Day) + PDF in khung Peekaboo.
-Dùng: python3 tools/grfket/build.py [c1|c2|c3 ...] [--audio] [--pdf] [--only day1-2]
+"""GRF KET C: bài tập online theo lesson plan (mỗi bộ 5 bài) + PDF in khung Peekaboo.
+Khoá đã xếp lại 30 Day: thư mục và số Day mới của từng bộ lấy ở tools/grfketc30/move.py (MOVE);
+khoá 'days' trong data_c1/c2/c3.py vẫn là số Day cũ của khoá 90 buổi, chỉ dùng để tra bảng đó và cho --only.
+Dùng: python3 tools/grfket/build.py [c1|c2|c3 ...] [--audio] [--pdf] [--pdf-only] [--only day1-2]
+--pdf-only: chỉ in lại PDF, không ghi đè trang bài (trang trên web đã được chỉnh thêm sau khi dựng).
 Dữ liệu: tools/grfket/data_c1.py ... (BLOCKS = [ {...}, ... ])."""
 import os, sys, json, html, re, shutil, subprocess, importlib.util, asyncio
 
@@ -7,15 +10,18 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC_ASSETS = os.path.join(ROOT, 'grf-flyers-c-day1', 'assets')
 e = html.escape
-LV_NAME = {'c1': 'GRF KET C1', 'c2': 'GRF KET C2', 'c3': 'GRF KET C3'}
+LV_NAME = {'c1': 'GRF KET C', 'c2': 'GRF KET C', 'c3': 'GRF KET C'}   # khoá 30 Day: trang không còn ghi C1, C2, C3
+sys.path.insert(0, os.path.join(HERE, '..', 'grfketc30'))
+from move import MOVE   # {thư mục cũ: (thư mục mới, Day mới)}
 
 def load(lv):
     spec = importlib.util.spec_from_file_location('d_' + lv, os.path.join(HERE, f'data_{lv}.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    for b in m.BLOCKS: b['_lv'] = lv
     return m.BLOCKS
 
-def slug(lv, b): return f'grf-ket-{lv}-day{b["days"]}'
-def dlabel(b): return 'Day ' + b['days'].replace('-', '–')
+def slug(lv, b): return MOVE[f'grf-ket-{lv}-day{b["days"]}'][0]
+def dlabel(b): return f"Day {MOVE[f'grf-ket-{b['_lv']}-day{b['days']}'][1]}"
 
 FLOW_RUB = ('<ul style="margin:6px 0 0"><li><b>First Attempt:</b> làm hết rồi bấm Nộp bài – hiện điểm và câu đúng/sai, <b>chưa hiện đáp án</b>.</li>'
             '<li><b>Retry:</b> chỉ làm lại những câu sai.</li><li><b>Final Review:</b> hiện đáp án đúng và giải thích tiếng Việt.</li></ul>')
@@ -394,8 +400,15 @@ const { chromium } = require('playwright');
 # ---------------------------------------------------------------- main
 ASSETS = ['peek.js', 'peek.css', 'day6.js', 'day6.css', 'bank.js', 'bank.css', 'hub.css', 'logo-icon.png']
 
-def build(lv, b, audio, pdfjobs):
+def build(lv, b, audio, pdfjobs, pdf_only=False):
     out = os.path.join(ROOT, slug(lv, b))
+    if not pdf_only: write_pages(lv, b, out, audio)
+    if pdfjobs is not None:
+        h = f'/tmp/grfket_print_{slug(lv, b)}.html'; open(h, 'w').write(pdf_html(lv, b))
+        pdfjobs.append((h, os.path.join(out, slug(lv, b) + '.pdf'), f'{LV_NAME[lv]} · {dlabel(b).upper()} · {b["title"]}'))
+    print('built', slug(lv, b))
+
+def write_pages(lv, b, out, audio):
     os.makedirs(os.path.join(out, 'assets'), exist_ok=True)
     for a in ASSETS: shutil.copy(os.path.join(SRC_ASSETS, a), os.path.join(out, 'assets', a))
     open(os.path.join(out, 'index.html'), 'w').write(hub(lv, b))
@@ -403,20 +416,16 @@ def build(lv, b, audio, pdfjobs):
         d = os.path.join(out, f'bai-{n}'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(fn(lv, b))
     if audio: build_audio(lv, b, out)
-    if pdfjobs is not None:
-        h = f'/tmp/grfket_print_{slug(lv, b)}.html'; open(h, 'w').write(pdf_html(lv, b))
-        pdfjobs.append((h, os.path.join(out, slug(lv, b) + '.pdf'), f'{LV_NAME[lv]} · {dlabel(b).upper()} · {b["title"]}'))
-    print('built', slug(lv, b))
 
 if __name__ == '__main__':
     lvs = [a for a in sys.argv[1:] if a in LV_NAME] or list(LV_NAME)
     made = []
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
-    pj = [] if '--pdf' in sys.argv else None
+    po = '--pdf-only' in sys.argv; pj = [] if po or '--pdf' in sys.argv else None
     for lv in lvs:
         if not os.path.exists(os.path.join(HERE, f'data_{lv}.py')): continue
         for b in load(lv):
             if only and only != 'day' + b['days']: continue
-            build(lv, b, '--audio' in sys.argv, pj); made.append(slug(lv, b))
-    if made: subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *made], check=True)  # thẻ 2 mặt dùng chung
+            build(lv, b, '--audio' in sys.argv, pj, po); made.append(slug(lv, b))
+    if made and not po: subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'flash', 'apply.py'), *made], check=True)  # thẻ 2 mặt dùng chung
     if pj: build_pdfs(pj)

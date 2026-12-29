@@ -64,7 +64,7 @@ for x in KET_TESTS:
 
 # Cấp chưa có ảnh slide, chỉ có video mẫu: mã: (tên, cấp độ, từ Day, tới Day, tiền tố thư mục Day hoặc '')
 VIDEOS = {}
-KET30 = 'ab'   # khoá GRF KET đã xếp lại 30 Day: mỗi phần 10 Day nối tiếp, thư mục Day chung một tiền tố
+KET30 = 'abc'   # khoá GRF KET đã xếp lại 30 Day: mỗi phần 10 Day nối tiếp, thư mục Day chung một tiền tố
 for x in 'abc':
     for lv in ('ket', 'pet'):
         for i, (a, b) in enumerate([(1, 14), (15, 30)], 1): VIDEOS[f'{lv}-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i}', f'{lv}-{x}', a, b, '')
