@@ -675,9 +675,9 @@ BLOCKS.append(dict(
 ))
 
 BLOCKS.append(dict(
-    days='27', title='Tổng ôn trước mock 3', pages='Training Test 2 + Practice Test 4',
+    days='27', title='Tổng ôn Test 2 + Practice Test 4', pages='Training Test 2 + Practice Test 4',
     sub='Ôn chiến thuật 12 dạng bài + lỗi sai từ mock test 1–2',
-    vtopic='ôn tập cả khóa C2',
+    vtopic='ôn tập Test 2 + Practice Test 4',
     vocab=[
         ['ingredient', 'noun', 'a food used to make a dish', 'nguyên liệu', 'Check the ingredients.', 'Review'],
         ['rehearse', 'verb', 'to practise for a show', 'tập dượt', 'We need to rehearse more.', 'Review'],
@@ -691,7 +691,7 @@ BLOCKS.append(dict(
         ['arrange', 'verb', 'to plan', 'sắp xếp', 'We arranged a trip.', 'Review'],
     ],
     gram=dict(
-        name='Tổng ôn ngữ pháp C2 (F4–F23)', short='Tổng ôn ngữ pháp',
+        name='Tổng ôn ngữ pháp (F4–F23)', short='Tổng ôn ngữ pháp',
         card='<p>📌 to V / V-ing (F6, F9) · tần suất (F14) · so sánh (F7) · going to / present continuous (F20) · quá khứ đơn vs hiện tại hoàn thành (F2③) · who/which/where (F11) · từ để hỏi (F16)</p>',
         mcq=[
             ['I\'d like ___ a cookery course.', ['doing', 'to do', 'do'], 1, 'would like to V0.'],

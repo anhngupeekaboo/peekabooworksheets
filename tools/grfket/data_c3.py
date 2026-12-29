@@ -425,7 +425,7 @@ BLOCKS.append(dict(
 ))
 
 BLOCKS.append(dict(
-    days='17', title='Tổng ôn chiến thuật 12 dạng bài + chữa lỗi mock 1', pages='Training Test 1–2 (Tip / Remember)',
+    days='17', title='Tổng ôn chiến thuật 12 dạng bài', pages='Training Test 1–2 (Tip / Remember)',
     sub='Ôn lỗi sai thường gặp (Cambridge Learner Corpus) · bảng KET FORMULAS F1–F23',
     vtopic='ôn tập Test 5–6',
     vocab=[
@@ -667,9 +667,9 @@ BLOCKS.append(dict(
 ))
 
 BLOCKS.append(dict(
-    days='27', title='Tổng ôn trước mock 3', pages='Ôn toàn bộ',
+    days='27', title='Tổng ôn cuối khóa', pages='Ôn toàn bộ',
     sub='Ôn chiến thuật 12 dạng bài + lỗi sai từ mock test 1–2',
-    vtopic='ôn tập cả khóa C3',
+    vtopic='ôn tập cuối khóa',
     vocab=[
         ['journey', 'noun', 'travelling from one place to another', 'chuyến đi', 'Have a good journey!', 'Review'],
         ['forecast', 'noun', 'what the weather will be', 'dự báo', 'Check the forecast.', 'Review'],
@@ -683,7 +683,7 @@ BLOCKS.append(dict(
         ['scary', 'adjective', 'making you afraid', 'đáng sợ', 'That was scary!', 'Review'],
     ],
     gram=dict(
-        name='Tổng ôn ngữ pháp C3 (F1–F23)', short='Tổng ôn ngữ pháp',
+        name='Tổng ôn ngữ pháp (F1–F23)', short='Tổng ôn ngữ pháp',
         card='<p>📌 Modals (F6) · There is/are (F5) · Present simple / continuous (F14) · Past simple (F17) · Present perfect (F2③) · Future (F20) · Comparatives (F7) · Relatives (F11) · to V / V-ing (F6, F9) · -ed/-ing (F19)</p>',
         mcq=[
             ['I ___ my homework yet.', ['didn\'t finish', 'haven\'t finished', 'don\'t finish'], 1, 'yet → hiện tại hoàn thành.'],

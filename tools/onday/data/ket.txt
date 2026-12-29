@@ -52,6 +52,7 @@ _ She would [[like]] to be a dancer. (4 chữ cái)
 _ We [[have]] already sent the message.
 // GRF KET A (30 Day): 9 bộ ôn cũ grf-ket-a{1,2,3}-day7-10, 17-20, 27-30 thôi dùng, thay bằng bài ôn theo đề Mock Test (tools/grfketa). Trang cũ vẫn mở được.
 // GRF KET B (30 Day): 9 bộ bên dưới đã chuyển sang Day mới bằng tools/grfketb30/move.py, trang giữ nguyên nội dung cũ.
+// GRF KET C (30 Day): 9 bộ grf-ket-c-day8, 9, 10, 18, 19, 20, 28, 29, 30 đã chuyển sang Day mới bằng tools/grfketc30/move.py, trang giữ nguyên nội dung cũ.
 // Cột cuối còn ghi theo lesson plan 90 buổi: muốn dựng lại bằng build.py thì sửa cột này theo Day mới trước.
 == grf-ket-b-day20 | Review after Mock Test + Speaking Test 2 | GRF KET B1 - TEST 1 - PART 1 | GRF KET B1 - TEST 1 - PART 2 | grf-ket-b/B1:1-7
 ? Passengers __ leave bags near the doors. It's dangerous. => must / *mustn't / needn't :: Cấm: mustn't.
@@ -188,7 +189,7 @@ _ I started playing tennis when I [[was]] eight.
 _ We are meeting [[outside]] the cinema, not inside.
 _ My phone doesn't work, so I [[need]] a new one. (cần)
 _ I don't like tea [[or]] coffee.
-== grf-ket-c1-day8-10 | Review after Mock Test + Speaking Test 1 | GRF KET C1 - TEST 1 - PART 1 | GRF KET C1 - TEST 1 - PART 2 | grf-ket-c/C1:1-7
+== grf-ket-c-day8 | Review + Speaking practice · C1 Test 1 | GRF KET C1 - TEST 1 - PART 1 | GRF KET C1 - TEST 1 - PART 2 | grf-ket-c/C1:1-7
 ? The bus was late, so I went to school on __. => walk / *foot / feet :: on foot: đi bộ.
 ? You __ return the books by Friday. => needs / have / *must :: must + V0.
 ? The pillow is __ the bed. => between / *on / at :: on the bed.
@@ -203,7 +204,7 @@ _ I [[prefer]] fish to meat. (thích hơn, 6 chữ cái)
 _ She doesn't [[have]] to wear a uniform on Fridays.
 _ My favourite place is [[the]] park next to my house.
 _ [[Are]] there any chairs in the kitchen?
-== grf-ket-c1-day18-20 | Review after Mock Test + Speaking Test 2 | GRF KET C1 - TEST 2 - PART 1 | GRF KET C1 - TEST 2 - PART 2 | grf-ket-c/C1:11-17
+== grf-ket-c-day9 | Review + Speaking practice · C1 Test 2 | GRF KET C1 - TEST 2 - PART 1 | GRF KET C1 - TEST 2 - PART 2 | grf-ket-c/C1:11-17
 ? She looks __ sick animals. => for / *after / at :: look after: chăm sóc.
 ? Today is the __ of March. => twenty-one / *twenty-first / twentieth-one :: Số thứ tự.
 ? I'm sorry __ late. => *I'm / for / of :: I'm sorry I'm late.
@@ -218,7 +219,7 @@ _ My dad [[works]] in an office every day. (work)
 _ What's the weather [[like]]? – It's cold.
 _ After [[that]], we went home by taxi. (4 chữ cái)
 _ She [[took]] a lot of photos last weekend. (take)
-== grf-ket-c1-day28-30 | Final review + Speaking Test 3 | GRF KET C1 - TEST 3 - PART 1 | GRF KET C1 - TEST 3 - PART 2 | grf-ket-c/C1:1-27
+== grf-ket-c-day10 | Review + Speaking practice · C1 Test 3 | GRF KET C1 - TEST 3 - PART 1 | GRF KET C1 - TEST 3 - PART 2 | grf-ket-c/C1:1-27
 ? __ I open the window? – Yes, please. => Do / *Shall / Am :: Đề nghị giúp: Shall I.
 ? She has been a dentist __ 2015. => for / *since / from :: since + mốc thời gian.
 ? Which day __ you free? => is / do / *are :: you are.
@@ -233,7 +234,7 @@ _ I live [[in]] a small flat with my parents.
 _ [[Who]] did you go with? – My cousin.
 _ The plane [[is]] landing now.
 _ I like this shop because everything [[is]] cheap.
-== grf-ket-c2-day8-10 | Review after Mock Test + Speaking Test 1 | GRF KET C2 - TEST 1 - PART 1 | GRF KET C2 - TEST 1 - PART 2 | grf-ket-c/C2:1-7
+== grf-ket-c-day18 | Review + Speaking practice · C2 Test 1 | GRF KET C2 - TEST 1 - PART 1 | GRF KET C2 - TEST 1 - PART 2 | grf-ket-c/C2:1-7
 ? You __ wear shoes in the pool. => must to / *mustn't / don't :: Nội quy: mustn't.
 ? I __ got any sugar. => don't / *haven't / didn't :: haven't got.
 ? He always __ to lock the door. => forget / *forgets / forgetting :: he + V-s.
@@ -248,7 +249,7 @@ _ There was a thunderstorm, so we [[didn't]] go out. (phủ định của did)
 _ I think skating is exciting [[because]] it's fast. (vì)
 _ It's [[the]] worst film I've ever seen.
 _ My pet is clever [[and]] brave. (và)
-== grf-ket-c2-day18-20 | Review after Mock Test + Speaking Test 2 | GRF KET C2 - TEST 2 - PART 1 | GRF KET C2 - TEST 2 - PART 2 | grf-ket-c/C2:11-17
+== grf-ket-c-day19 | Review + Speaking practice · C2 Test 2 | GRF KET C2 - TEST 2 - PART 1 | GRF KET C2 - TEST 2 - PART 2 | grf-ket-c/C2:11-17
 ? I always __ my homework after school. => make / *do / have :: do homework.
 ? Don't worry. Everyone __ mistakes. => does / has / *makes :: make a mistake.
 ? We __ having a party on Saturday. => will / *are / do :: Kế hoạch: are having.
@@ -263,7 +264,7 @@ _ [[Does]] your sister like sailing? – Yes, she does.
 _ There were [[lots]] of people on the trip. (4 chữ cái)
 _ [[Last]] summer, we went to the mountains. (mùa hè trước)
 _ Anna forgot [[her]] costume, so she went home. (của cô ấy)
-== grf-ket-c2-day28-30 | Final review + Speaking Test 3 | GRF KET C2 - TEST 3 - PART 1 | GRF KET C2 - TEST 3 - PART 2 | grf-ket-c/C2:1-27
+== grf-ket-c-day20 | Review + Speaking practice · C2 Test 3 | GRF KET C2 - TEST 3 - PART 1 | GRF KET C2 - TEST 3 - PART 2 | grf-ket-c/C2:1-27
 ? The weather was __, so we wore coats. => *terrible / brilliant / warm :: Thời tiết xấu nên phải mặc áo khoác.
 ? Who __ the washing-up last night? => made / *did / does :: do the washing-up.
 ? I'm going to __ some money for my trip. => do / *save / make up :: save money: để dành tiền.
@@ -278,7 +279,7 @@ _ What time [[does]] the show start?
 _ I've [[never]] seen a snake. I'm afraid of them! (chưa bao giờ)
 _ He paints [[with]] a small brush.
 _ My town is noisy, [[but]] I like living there. (nhưng)
-== grf-ket-c3-day8-10 | Review after Mock Test + Speaking Test 1 | GRF KET C3 - TEST 1 - PART 1 | GRF KET C3 - TEST 1 - PART 2 | grf-ket-c/C3:1-7
+== grf-ket-c-day28 | Review + Speaking practice · C3 Test 1 | GRF KET C3 - TEST 1 - PART 1 | GRF KET C3 - TEST 1 - PART 2 | grf-ket-c/C3:1-7
 ? There __ a lot of information on the notice. => are / *is / have :: information không đếm được.
 ? You __ park here. It's only for buses. => needn't / should / *can't :: Không được đỗ: can't.
 ? I __ the shop two years ago. => have started / *started / start :: two years ago: quá khứ đơn.
@@ -293,7 +294,7 @@ _ I [[think]] it's better to walk. What about you? (nghĩ)
 _ She [[started]] her own business when she was sixteen. (start)
 _ The shop closes [[at]] half past five.
 _ How do you [[feel]] about that? – I'm very happy. (cảm thấy)
-== grf-ket-c3-day18-20 | Review after Mock Test + Speaking Test 2 | GRF KET C3 - TEST 2 - PART 1 | GRF KET C3 - TEST 2 - PART 2 | grf-ket-c/C3:11-17
+== grf-ket-c-day29 | Review + Speaking practice · C3 Test 2 | GRF KET C3 - TEST 2 - PART 1 | GRF KET C3 - TEST 2 - PART 2 | grf-ket-c/C3:11-17
 ? Let's put __ the tent before it gets dark. => on / *up / off :: put up a tent: dựng lều.
 ? Don't __ a noise. The baby is sleeping. => do / have / *make :: make a noise.
 ? The boy __ sits next to me is Emma's brother. => which / *who / where :: who dùng cho người.
@@ -308,7 +309,7 @@ _ It's one of the [[most]] famous places in the city.
 _ We [[had]] a lot of fun yesterday. (have)
 _ I'm looking [[for]] my keys. Have you seen them?
 _ If you're free, [[you]] can come with us.
-== grf-ket-c3-day28-30 | Final review + Speaking Test 3 | GRF KET C3 - TEST 3 - PART 1 | GRF KET C3 - TEST 3 - PART 2 | grf-ket-c/C3:1-27
+== grf-ket-c-day30 | Final review + Speaking practice · C3 Test 3 | GRF KET C3 - TEST 3 - PART 1 | GRF KET C3 - TEST 3 - PART 2 | grf-ket-c/C3:1-27
 ? We __ to the cinema since May. => didn't go / *haven't been / don't go :: since: hiện tại hoàn thành.
 ? The match was cancelled __ the rain. => because / so / *because of :: because of + danh từ.
 ? I __ playing chess when you phoned. => am / *was / were :: I was playing.

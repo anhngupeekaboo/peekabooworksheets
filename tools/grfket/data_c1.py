@@ -735,9 +735,9 @@ BLOCKS.append(dict(
 ))
 
 BLOCKS.append(dict(
-    days='27', title='Tổng ôn trước mock 3', pages='Training Test 1 + Practice Test 3',
+    days='27', title='Tổng ôn Test 1 + Practice Test 3', pages='Training Test 1 + Practice Test 3',
     sub='Ôn chiến thuật 12 dạng bài + lỗi sai từ mock test 1–2',
-    vtopic='ôn tập cả khóa C1',
+    vtopic='ôn tập Test 1 + Practice Test 3',
     vocab=[
         ['exhibition', 'noun', 'a show of paintings or objects', 'triển lãm', 'The art exhibition is free.', 'Review'],
         ['champion', 'noun', 'a person who wins a competition', 'nhà vô địch', 'He is the chess champion.', 'Review'],
@@ -751,7 +751,7 @@ BLOCKS.append(dict(
         ['allowed', 'adjective', 'permitted', 'được phép', 'Phones are not allowed in class.', 'Review'],
     ],
     gram=dict(
-        name='Tổng ôn ngữ pháp C1 (F4–F23)', short='Tổng ôn ngữ pháp',
+        name='Tổng ôn ngữ pháp (F4–F23)', short='Tổng ôn ngữ pháp',
         card='<p>📌 Modals + V0 (F6) · There is/are (F5) · Present simple (F14) · Past simple (F17) · Present perfect (F2③) · Future: will / going to (F20) · -ed/-ing (F19) · who/which/where (F11) · Pronouns (F12)</p>',
         mcq=[
             ['You ___ bring your passport. It\'s necessary.', ['must', 'mustn\'t', 'don\'t have to'], 0, 'Bắt buộc → must.'],
