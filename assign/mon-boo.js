@@ -83,24 +83,24 @@
   function cap(s) { var m = String(s || '').toLowerCase().replace(/^\/peekabooworksheets/, '').replace(/[\s_]+/g, '-').match(/(?:^|[\/-])(pre-starters|starters|movers|flyers|ket|pet|fce)(?=$|[\/\-\d])/); return m ? ['pre-starters', 'starters', 'movers', 'flyers', 'ket', 'pet', 'fce'].indexOf(m[1]) + 1 : /^(tiny|smart|super)|(tiny|smart|super)[\s-]*kids/i.test(s) ? 0 : 99; }
   /* bài cao hơn cấp của lớp mà đúng từ 90%: thưởng 1gr, cao hơn từ 2 cấp: 2gr. Ghi thành một mã riêng <mã bài>/cao nên mỗi bài chỉ thưởng một lần */
   function thuong(p) { var a = ai(), l = cap(a && a.lop), c = cap(p[0].replace(/#.*$/, '')); return !a || c === 99 || p[1] / p[2] < 0.9 - 1e-9 ? 0 : Math.max(0, Math.min(2, c - l)); }
-  /* bài tự luyện thấp hơn cấp của lớp (cô chốt 30/12/2026): thấp hơn 1 cấp thì mỗi đề (mỗi Day, mỗi topic) chỉ tính gr 1 part, thấp hơn nữa 0gr. Bài mở từ link cô giao vẫn cộng đủ; lớp không rõ cấp (IELTS) thì bài nào cũng cộng.
-     TOPICS Kids là bài mầm non. Máy chủ chặn lại lần nữa (booThap_ trong apps-script.gs), sửa thì sửa cả hai. Trả về 0 được cộng, 1 đề này đã tính một part, 2 thấp hơn từ 2 cấp */
-  var GI = 'pk-mon-giao'; function giaoDoc() { try { return JSON.parse(localStorage.getItem(GI)) || {}; } catch (e) { return {}; } }
-  function nhomBai(k) { return /#\/t\//.test(k) ? k.replace(/\/(p|full)\/.*$/, '') : k.replace(/#.*$/, '').replace(/\/bai-[^\/]+(\/cao)?\/?$/, ''); }
+  /* bài tự luyện thấp hơn cấp của lớp (cô chốt 30/12/2026): thấp hơn 1 cấp thì mỗi part GR_DUOI gr, thấp hơn nữa 0gr. Bài mở từ link cô giao vẫn cộng đủ; lớp không rõ cấp (IELTS) thì bài nào cũng cộng.
+     TOPICS Kids là bài mầm non. Máy chủ tính lại lần nữa (booMuc_ trong apps-script.gs), sửa thì sửa cả hai. Trả về gr nhiều nhất của bài: 10 bình thường, GR_DUOI, hoặc 0 */
+  var GR_DUOI = 1, GI = 'pk-mon-giao'; function giaoDoc() { try { return JSON.parse(localStorage.getItem(GI)) || {}; } catch (e) { return {}; } }
   function duocGiao() { var g; try { g = JSON.parse(sessionStorage.getItem('pka-assign')); } catch (e) {} return !!(g && g.g && g.root && location.pathname.indexOf(g.root) === 0); }
-  function thap(be, k, B) {
-    var a = ai(), l = cap(a && a.lop), u = k.replace(/#.*$/, ''), c = /(^|\/)topics\/k(\/|$)/.test(u) ? 0 : cap(u); if (!a || l === 99 || c >= l || B[k] || /^(thach|video)\//.test(k)) return 0;
-    if (duocGiao()) { var G = giaoDoc(); (G[be] || (G[be] = {}))[k] = 1; try { localStorage.setItem(GI, JSON.stringify(G)); } catch (e) {} return 0; }
-    if (c < l - 1) return 2; var n = nhomBai(k); return Object.keys(B).some(function (q) { return nhomBai(q) === n; }) ? 1 : 0;
+  function mucBai(be, k) {
+    var a = ai(), l = cap(a && a.lop), u = k.replace(/#.*$/, ''), c = /(^|\/)topics\/k(\/|$)/.test(u) ? 0 : cap(u); if (!a || l === 99 || c >= l || /^(thach|video)\//.test(k)) return 10;
+    var G = giaoDoc(); if (G[be] && G[be][k]) return 10;
+    if (duocGiao()) { (G[be] || (G[be] = {}))[k] = 1; try { localStorage.setItem(GI, JSON.stringify(G)); } catch (e) {} return 10; }
+    return c < l - 1 ? 0 : GR_DUOI;
   }
-  function vithap(n) { return n === 1 ? 'Bài thấp hơn lớp con 1 cấp: mỗi đề chỉ tính gr 1 part.' : 'Bài thấp hơn lớp con từ 2 cấp nên không thêm gr.'; }
-  /* P: [[mã bài, đúng, tổng]] → { them, cao: gr thưởng bài cấp cao hơn (không tính trong them), thap: 1 | 2 = bài thấp hơn cấp lớp nên không cộng gr, co } */
+  function vithap(n) { return n === 1 ? 'Bài thấp hơn lớp con 1 cấp nên mỗi part ' + GR_DUOI + 'gr.' : 'Bài thấp hơn lớp con từ 2 cấp nên không thêm gr.'; }
+  /* P: [[mã bài, đúng, tổng]] → { them, cao: gr thưởng bài cấp cao hơn (không tính trong them), thap: 1 | 2 = bài thấp hơn cấp lớp được 1 phần gr | 0gr, co } */
   function cong(be, P) {
-    var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0, duoi = 0; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var tp = thap(be, p[0], B); if (tp) { duoi = tp; return; } var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
+    var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0, duoi = 0; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var tp = mucBai(be, p[0]); if (tp < 10) { duoi = tp ? 1 : 2; d = Math.min(d, tp); } var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
     try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(C, JSON.stringify([be, cuoi])); } catch (e) {}
     try { localStorage.setItem('pk-mon-an', Date.now()); var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[be] = Date.now(); localStorage.setItem('pk-mon-anb', JSON.stringify(N)); } catch (e) {}
     if (P.some(function (p) { return laWs(p[0]); })) { try { var W = JSON.parse(localStorage.getItem(WS)) || {}; W[be] = homNay(); localStorage.setItem(WS, JSON.stringify(W)); } catch (e) {} setTimeout(function () { if (wsXong()) goiV('tt', { ws: 1 }).catch(function () {}); }, 4000); }
-    var co = tong(be); if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); return { them: them, cao: cao, co: co, thap: them ? 0 : duoi };
+    var co = tong(be); if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); return { them: them, cao: cao, co: co, thap: duoi };
   }
   /* lưu cân nặng: gửi các bài đã làm của bé lên, nhận về bản đã gộp (mỗi bài giữ lần cao nhất). Gửi khi vừa được thêm đồ ăn, và mỗi 30 phút khi mở trang.
      Chưa gửi được (mất mạng) thì lần mở trang sau gửi lại. Khách, giáo viên: không gửi */
@@ -116,7 +116,7 @@
     var dat = localStorage.getItem('pk-mon-tend') === b, cuTen = JSON.stringify(docTen(b)); dang = 1;
     fetch(EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'boo_nuoi', lop: h.lop, n: h.n, k: h.k, mon: doc()[b] || {}, giao: Object.keys(giaoDoc()[b] || {}), ten: dat ? docTen(b) : null, an: anCuoi(b) }) }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.ok) return; if (dat && cuTen === JSON.stringify(docTen(b))) localStorage.removeItem('pk-mon-tend'); else if (!dat && r.ten && r.ten.length) datTen(b, r.ten); var D = doc(), B = D[b] || (D[b] = {}), doi = 0; for (var k in r.mon) if (r.mon[k] > (B[k] || 0)) { B[k] = r.mon[k]; doi = 1; }
-      (r.bo || []).forEach(function (k) { if (B[k] && !r.mon[k]) { delete B[k]; doi = 1; } });   /* bài thấp hơn cấp lớp: máy chủ không tính */
+      (r.bo || []).forEach(function (k) { if (B[k]) { if (r.mon[k]) B[k] = r.mon[k]; else delete B[k]; doi = 1; } });   /* bài thấp hơn cấp lớp: theo số của máy chủ */
       try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(L, JSON.stringify([b, Date.now()])); } catch (e) {}
       if (r.an > anCuoi(b)) { try { var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[b] = r.an; localStorage.setItem('pk-mon-anb', JSON.stringify(N)); doi = 1; } catch (e) {} }   /* bé làm bài ở máy khác: Boo ở máy này cũng không đói */
       if (doi) { goc(); document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: b, co: tong(b) } })); }
