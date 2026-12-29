@@ -1230,7 +1230,7 @@ function booNuoi_(d) {
 /* ===== 🎁 Quay quà (assign/qua.js trên trang học sinh, office/qua.js ở Văn phòng và Dashboard) =====
    Kho: tab "🎁 Kho quà", mỗi món một dòng, cột File quà ghi các nhóm 1 đến 4. Lượt quay: tab "🎁 Lượt quay", mỗi lượt một dòng: Chờ quay → Chưa phát → Đã phát (hoặc Đã huỷ).
    Bé có lượt khi: ws = làm hết bài được giao, bài nào lần đầu cũng từ 50% và lần cao nhất từ 90% (quà nhóm 1); vid = làm hết bài, lần đầu từ 50%, và cô đã ghi nhận video (nhóm 1, 2);
-   tuan = top 3 vinh danh tuần đã chốt (nhóm 2, 3); thang = vinh danh tháng đã chốt (nhóm 3, 4); hoặc văn phòng bấm Cho quay. Mỗi phần bài được giao một lượt, mỗi video tính cho một lượt.
+   tuan = top 5 vinh danh tuần đã chốt (nhóm 2, 3); thang = vinh danh tháng đã chốt (nhóm 3, 4); hoặc văn phòng bấm Cho quay. Mỗi phần bài được giao một lượt, mỗi video tính cho một lượt.
    Bốc quà trên máy chủ, trừ kho trong khoá nên hai bé không trúng trùng món cuối. Món hết không còn trong danh sách bốc; món còn ít thì khó trúng hơn (theo căn bậc hai số còn lại). */
 var QK_TAB = '🎁 Kho quà', QK_HEAD = ['Mã', 'Món quà', 'Đơn vị', 'File quà', 'Ban đầu', 'Đã trúng', 'Còn lại'], QK = { ma: 0, mon: 1, dv: 2, file: 3, dau: 4, trung: 5, con: 6 };
 var QL_TAB = '🎁 Lượt quay', QL_HEAD = ['Khoá (đừng sửa)', 'Có lượt lúc', 'Lớp', 'Họ tên', 'Nickname', 'Loại', 'Lý do', 'Tính từ', 'Mã quà', 'Món quà', 'Quay lúc', 'Trạng thái', 'Phát lúc', 'Người ghi', 'Mã video'];
@@ -1281,7 +1281,7 @@ function quaXem_(d) {
   /* vinh danh: bảng đã chốt chỉ có nickname và lớp, nên trong lớp phải chỉ có một bé mang tên đó */
   var goi = vnKey_(be.nick || be.goi), mot = be.ds.filter(function (x) { return vnKey_(x[2] || x[1]) === goi; }).length === 1, kho = PropertiesService.getScriptProperties();
   var coTen = function (ds, n) { return mot && (ds || []).slice(0, n).some(function (x) { return vnKey_(x[0]) === goi && sameClass_(x[1], be.lop); }); };
-  try { var t = JSON.parse(kho.getProperty('BUC_TCHOT') || 'null'); if (t && t.den >= QUA_TU && coTen(t.ds, 3)) moi('tuan|' + t.den, 'tuan', 'Top 3 vinh danh tuần tới ' + ddmm_(t.den), t.tu); } catch (e) { console.error(e); }
+  try { var t = JSON.parse(kho.getProperty('BUC_TCHOT') || 'null'); if (t && t.den >= QUA_TU && coTen(t.ds, 5)) moi('tuan|' + t.den, 'tuan', 'Top 5 vinh danh tuần tới ' + ddmm_(t.den), t.tu); } catch (e) { console.error(e); }
   try { var T = JSON.parse(kho.getProperty('BUC_THANG') || '{}'); Object.keys(T).forEach(function (m) { if (m >= QUA_TU.slice(0, 7) && coTen(T[m], 5)) moi('thang|' + m, 'thang', 'Vinh danh tháng ' + +m.slice(5) + '/' + m.slice(0, 4), m + '-01'); }); } catch (e) { console.error(e); }
   /* một phần bài: P = [{ xong, f, b, tu, den }…] theo thứ tự từng bài */
   var lam = null, lay = function () { return lam || (lam = tgMap_()); };
