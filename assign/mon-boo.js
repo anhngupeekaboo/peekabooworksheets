@@ -83,13 +83,18 @@
   function cap(s) { var m = String(s || '').toLowerCase().replace(/^\/peekabooworksheets/, '').replace(/[\s_]+/g, '-').match(/(?:^|[\/-])(pre-starters|starters|movers|flyers|ket|pet|fce)(?=$|[\/\-\d])/); return m ? ['pre-starters', 'starters', 'movers', 'flyers', 'ket', 'pet', 'fce'].indexOf(m[1]) + 1 : /tiny|smart|super/i.test(s) ? 0 : 99; }
   /* bài cao hơn cấp của lớp mà đúng từ 90%: thưởng 1gr, cao hơn từ 2 cấp: 2gr. Ghi thành một mã riêng <mã bài>/cao nên mỗi bài chỉ thưởng một lần */
   function thuong(p) { var a = ai(), l = cap(a && a.lop), c = cap(p[0].replace(/#.*$/, '')); return !a || c === 99 || p[1] / p[2] < 0.9 - 1e-9 ? 0 : Math.max(0, Math.min(2, c - l)); }
-  /* P: [[mã bài, đúng, tổng]] → { them, cao: gr thưởng bài cấp cao hơn (không tính trong them), co } */
+  /* bài tự luyện thấp hơn cấp của lớp: không cộng gr, giống luật vinh danh (bucCham_, mục cap). Bài mở từ link cô giao vẫn cộng; lớp không rõ cấp (IELTS) thì bài nào cũng cộng. TOPICS Kids là bài mầm non */
+  function thap(k) {
+    var a = ai(), l = cap(a && a.lop), g, u = k.replace(/#.*$/, ''), c = /(^|\/)topics\/k(\/|$)/.test(u) ? 0 : cap(u); if (!a || l === 99 || c >= l || /^thach\//.test(k)) return false;
+    try { g = JSON.parse(sessionStorage.getItem('pka-assign')); } catch (e) {} return !(g && g.g && g.root && location.pathname.indexOf(g.root) === 0);
+  }
+  /* P: [[mã bài, đúng, tổng]] → { them, cao: gr thưởng bài cấp cao hơn (không tính trong them), thap: 1 = bài thấp hơn cấp lớp nên không cộng gr, co } */
   function cong(be, P) {
-    var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
+    var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0, duoi = 0; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); if (thap(p[0])) { duoi = 1; return; } var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
     try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(C, JSON.stringify([be, cuoi])); } catch (e) {}
     try { localStorage.setItem('pk-mon-an', Date.now()); var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[be] = Date.now(); localStorage.setItem('pk-mon-anb', JSON.stringify(N)); } catch (e) {}
     if (P.some(function (p) { return laWs(p[0]); })) { try { var W = JSON.parse(localStorage.getItem(WS)) || {}; W[be] = homNay(); localStorage.setItem(WS, JSON.stringify(W)); } catch (e) {} setTimeout(function () { if (wsXong()) goiV('tt', { ws: 1 }).catch(function () {}); }, 4000); }
-    var co = tong(be); if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); return { them: them, cao: cao, co: co };
+    var co = tong(be); if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); return { them: them, cao: cao, co: co, thap: !them && duoi };
   }
   /* lưu cân nặng: gửi các bài đã làm của bé lên, nhận về bản đã gộp (mỗi bài giữ lần cao nhất). Gửi khi vừa được thêm đồ ăn, và mỗi 30 phút khi mở trang.
      Chưa gửi được (mất mạng) thì lần mở trang sau gửi lại. Khách, giáo viên: không gửi */
@@ -108,6 +113,7 @@
       try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(L, JSON.stringify([b, Date.now()])); } catch (e) {}
       if (r.an > anCuoi(b)) { try { var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[b] = r.an; localStorage.setItem('pk-mon-anb', JSON.stringify(N)); doi = 1; } catch (e) {} }   /* bé làm bài ở máy khác: Boo ở máy này cũng không đói */
       if (doi) { goc(); document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: b, co: tong(b) } })); }
+      var sb = so(tong(b)), ks = b + '|' + sb; if (sb > 1 && localStorage.getItem('pk-boo-so') !== ks) setTimeout(function () { if (!window.PKQua || be() !== b) return; try { localStorage.setItem('pk-boo-so', ks); } catch (e) {} PKQua.xem(); }, 4000);   /* vừa có Boo mới: hỏi máy chủ lượt mở quà */
     }).catch(function () {}).then(function () { dang = 0; if (nua) { nua = 0; gui(b); } });
   }
   function moGui() { var b = be(), l; try { l = JSON.parse(localStorage.getItem(L)); } catch (e) {} if (b && !(l && l[0] === b && Date.now() - l[1] < 18e5)) gui(b); }

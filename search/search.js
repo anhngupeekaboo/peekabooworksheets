@@ -21,7 +21,7 @@
   var kho = {}; function mot(k, f) { return kho[k] || (kho[k] = Promise.resolve().then(f).catch(function () { delete kho[k]; return null; })); }
 
   var CSS = '.pk-sb{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #FFD204;background:#33479C;color:#fff;cursor:pointer;display:inline-grid;place-items:center;-webkit-tap-highlight-color:transparent}.pk-sb svg{width:22px;height:22px;display:block}.pk-sb:hover{background:#22367f}.pk-sb:focus-visible{outline:3px solid #F5931E;outline-offset:2px}' +
-    '.top .pk-sb{background:#FFD204;color:#1F2B6B}#tabs .pk-sb{position:sticky;right:0;margin-left:auto}.zbar .pk-sb{margin-left:8px}.bar1.pd-top .pk-sb{width:40px;height:40px;order:1}.bar1.pd-top .pd-bye{order:2}' +
+    '.top .pk-sb{background:#FFD204;color:#1F2B6B}nav.co-sb{display:flex;align-items:center;justify-content:center;padding-right:12px}nav.co-sb #tabs{flex:0 1 auto;margin:0;min-width:0}nav.co-sb .pk-sb{margin-left:4px}.zbar .pk-sb{margin-left:8px}.bar1.pd-top .pk-sb{width:40px;height:40px;order:1}.bar1.pd-top .pd-bye{order:2}' +
     '@media(max-width:820px){.bar1{position:sticky}.bar1 .wr>.pk-sb{position:absolute;right:62px;top:8px;width:40px;height:40px}.bar1.pd-top .wr>.pd-bye{margin-right:98px}}@media(max-width:400px){.bar1.pd-top .wr{column-gap:6px}.bar1.pd-top .wr>.logo img{height:28px}}@media(max-width:560px){.zbar .pk-sb{width:38px;height:38px;margin-left:4px}.zbar #zv{display:none}}' +
     '.pk-sd{border:0;padding:0;margin:min(8vh,64px) auto auto;width:min(720px,calc(100vw - 20px));max-width:none;max-height:min(84vh,820px);border-radius:24px;overflow:hidden;background:#fff;color:#22264A;box-shadow:0 18px 60px #0005;font:600 16px/1.4 Nunito,"Be Vietnam Pro",system-ui,sans-serif}.pk-sd[open]{display:flex;flex-direction:column}.pk-sd::backdrop{background:#1b214799}.pk-sd *{box-sizing:border-box;min-width:0}' +
     '.pk-sh{flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#FFD204}.pk-sh>svg{flex:none;width:24px;height:24px;color:#33479C}.pk-sh input{flex:1;font:700 18px Nunito,"Be Vietnam Pro",system-ui,sans-serif;color:#22264A;background:#fff;border:2px solid #fff;border-radius:14px;padding:11px 14px;margin:0;width:100%;-webkit-appearance:none;appearance:none}.pk-sh input:focus{outline:0;border-color:#33479C}' +
@@ -334,7 +334,7 @@
     if (document.querySelector('.pk-sb') || NV && !S) return;
     var b = nut(), menu = document.querySelector('header .tel') && document.querySelector('header nav'), tab = document.querySelector('nav #tabs'), z = document.querySelector('.zbar'), bar = document.querySelector('header.bar1 .wr');
     if (bar) { var bye = bar.querySelector('.pd-bye'); if (bye) bye.before(b); else bar.append(b); }
-    else if (menu) menu.append(b); else if (tab) tab.append(b); else if (z) z.append(b); else return;
+    else if (menu) menu.append(b); else if (tab) { var nv = tab.closest('nav'); nv.classList.add('co-sb'); nv.append(b); } else if (z) z.append(b); else return;
     document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && /^k$/i.test(e.key)) { e.preventDefault(); mo(); } });
   }
   window.PKSearch = {

@@ -1,4 +1,4 @@
-/* 🐻 Boo của bé chạy vòng quanh mép màn hình, lâu lâu dừng lại nói "I'm hungry!" (vừa làm xong bài: "Yummy!"). Nhiều Boo thì chạy đuổi nhau (tối đa 5 bé mới nhất).
+/* 🐻 Boo của bé chạy vòng quanh mép màn hình, lâu lâu dừng lại nói "I'm hungry!" (vừa làm xong bài: "Yummy!"). Nhiều Boo thì chạy đuổi nhau (hiện đủ mọi Boo, tối đa 20).
    Bé chạm vào Boo: Boo nhảy lên và nói một câu, mỗi lần một câu khác, rồi mách một cách lấy thêm điểm trong bong bóng (boo-mach.js). Từ 21 giờ tới 5 giờ: Boo đắp chăn ngủ ở góc, "Good night!".
    Màn hình chọn bài (trang chủ, Góc tự học, Cambridge): chạy đều. Trang bài tập (PKBAI, assign.js nạp): chạy một vòng lúc mới mở và một vòng khi vừa làm xong bài;
    bé bắt đầu bấm, gõ, nghe thì Boo trốn; chưa nộp bài thì Boo im lặng, bé chạm vào cũng chỉ hiện chữ (PKMon.dangLam). Chỉ khi bé đã nhập tên. Đang mở một bài, có hộp thoại, in, hoặc máy bật giảm chuyển động: Boo trốn đi.
@@ -7,7 +7,7 @@
   var NOI = document.currentScript.src.replace(/[^\/]*$/, '');
   if (window.PKChay || !window.PKMon) return; window.PKChay = 1;
   /* 🎁 quà của con, 💡 Boo mách cách lấy thêm điểm, 💬 Boo nói và thách đố: nạp cùng chỗ với Boo */
-  ['qua.js?v=7', 'boo-mach.js?v=5', 'boo-noi.js?v=4'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
+  ['qua.js?v=8', 'boo-mach.js?v=5', 'boo-noi.js?v=4'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
   var giam = matchMedia('(prefers-reduced-motion:reduce)'), CO = 58, hop = null, chay = [], cho = 0, buoc = 0, lan = 0, noiLuc = 0, cau = Math.floor(Math.random() * 8), daNgu = 0, bai = window.PKBAI, lam = 0;
   var DOI = ["I'm so hungry!", 'doi'];   /* 3 ngày chưa làm bài cô giao (PKMon.doi): Boo xanh mặt, áo rách, ôm bụng; bong bóng có nút tới bài còn thiếu */
   var CAU = [['Hello!', 'hello'], ['Hee hee hee!', 'hihi'], ['I love you!', 'love'], ["Let's play!", 'play'], ["You're so smart!", 'smart'], ['High five!', 'five'], ['Give me a hug!', 'hug'], ['I love English!', 'english']];
@@ -43,7 +43,7 @@
   }
   /* một vòng: từ góc dưới phải, lên mép phải, qua mép trên, xuống mép trái, về lại chỗ cũ */
   function vong() {
-    clearTimeout(buoc); if (!duoc()) return nghiCho(); xoa(); if (khuya()) return ngu(); dung(5);
+    clearTimeout(buoc); if (!duoc()) return nghiCho(); xoa(); if (khuya()) return ngu(); dung(20);
     var W = rong() - CO - 4, H = innerHeight - CO - 6, P = [[W, H - 66], [W, 4], [4, 4], [4, H - 66], [44, H], [W - 40, H], [W, H - 66]], d = [0], i;
     for (i = 1; i < P.length; i++) d.push(d[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
     var dai = d[d.length - 1], g = dai / 115 * 1000;

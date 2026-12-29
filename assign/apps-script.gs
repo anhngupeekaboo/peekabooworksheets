@@ -1167,15 +1167,24 @@ function bucTinh_(now, rieng) {
   var ro = khoa ? khoa.ro : roster_(), ten = {}, lopCua = function (t) { var k = fbKey_(t); return [k, k.replace(/^GRF/, ''), 'GRF' + k].filter(function (x) { return ro[x]; })[0] || ''; };
   /* bé trong DS HS: đúng họ tên, hoặc bé gõ tên ngắn mà trong lớp chỉ có một bé trùng */
   var beCua = function (lop, n, nick) {
-    var k = lopCua(lop); if (!k) return null;
-    var ds = ro[k], a = vnKey_(n), b = vnKey_(nick), hop = ds.filter(function (x) { return vnKey_(x[0]) === a; });
+    var k = lopCua(lop), a = vnKey_(n), b = vnKey_(nick); if (!k) return khoa ? null : beDoi(lop, a, b);   /* lớp cũ đã kết thúc */
+    var ds = ro[k], hop = ds.filter(function (x) { return vnKey_(x[0]) === a; });
     if (hop.length > 1 && b) hop = hop.filter(function (x) { return vnKey_(x[2]) === b; });
     if (!hop.length && a && a.indexOf(' ') < 0) hop = ds.filter(function (x) { return vnKey_(x[2]) === a || vnKey_(x[1]) === a; });
     if (!hop.length && a) hop = ds.filter(function (x) { return vnKey_(x[1]) === a && (!b || vnKey_(x[2]) === b); });
-    if (hop.length !== 1) return null;
+    if (hop.length !== 1) return khoa ? null : beDoi(lop, a, b);
     var id = vnKey_(hop[0][0]) + '|' + vnKey_(hop[0][2]);
     if (!ten[id]) ten[id] = { k: hop[0][2] || hop[0][1], l: String(lop).trim() };
     return id;
+  };
+  /* bé vừa đổi lớp: bài nộp ở lớp cũ, DS HS đã ghi lớp mới. Tìm trong toàn trung tâm, chỉ nhận khi khớp đúng 1 bé (họ tên, hoặc tên gọi kèm nickname); bảng ghi lớp đang học */
+  var moiLop = null, tenLop = {}, beDoi = function (lop, a, b) {
+    if (!moiLop) { moiLop = {}; try { var cl = CacheService.getScriptCache().get('classes'); (cl ? JSON.parse(cl) : classList_()).classes.forEach(function (x) { tenLop[fbKey_(x.lop).replace(/^GRF/, '')] = x.lop; }); } catch (e) { console.error(e); } Object.keys(ro).forEach(function (k) { ro[k].forEach(function (x) {
+      var id = vnKey_(x[0]) + '|' + vnKey_(x[2]), N = vnKey_(x[2]), v = [vnKey_(x[0]) + '|' + N]; if (vnKey_(x[0]).split(' ').length > 2) v.push(vnKey_(x[0]) + '|'); if (N) v.push(vnKey_(x[1]) + '|' + N);
+      v.forEach(function (y) { (moiLop[y] || (moiLop[y] = {}))[id] = [x, k]; }); }); }); }
+    var L = moiLop[a + '|' + b] || {}, i = Object.keys(L); if (!a || i.length !== 1) return null;
+    if (!ten[i[0]]) { var x = L[i[0]]; ten[i[0]] = { k: x[0][2] || x[0][1], l: tenLop[x[1].replace(/^GRF/, '')] || String(lop).trim() }; }
+    return i[0];
   };
   var lam = {}; try { lam = tgMap_(); } catch (e) { console.error(e); }
   var viec = [], bai = {}, chat = {}, cu = +now - 3 * 864e5;
@@ -1577,12 +1586,12 @@ function hsBai_(d) {
 /* ===== 🎁 Quay quà (assign/qua.js trên trang học sinh, office/qua.js ở Văn phòng và Dashboard) =====
    Kho: tab "🎁 Kho quà", mỗi món một dòng, cột File quà ghi các nhóm 1 đến 4. Lượt quay: tab "🎁 Lượt quay", mỗi lượt một dòng: Chờ quay → Chưa phát → Đã phát (hoặc Đã huỷ).
    Bé có lượt khi: ws = làm hết bài được giao, bài nào lần đầu cũng từ 50% và lần cao nhất từ 90% (quà nhóm 1); vid = làm hết bài, lần đầu từ 50%, và cô đã ghi nhận video (nhóm 1, 2);
-   tuan = top 5 vinh danh tuần đã chốt (nhóm 2, 3); thang = vinh danh tháng đã chốt (nhóm 3, 4); quy = top 3 vinh danh quý đã chốt (nhóm 4); hoặc văn phòng bấm Cho quay. Mỗi phần bài được giao một lượt, mỗi video tính cho một lượt.
+   tuan = top 5 vinh danh tuần đã chốt (nhóm 2, 3); thang = vinh danh tháng đã chốt (nhóm 3, 4); quy = top 3 vinh danh quý đã chốt (nhóm 4); boo = nuôi lớn xong một Boo (mỗi 2500gr) và được thêm Boo mới, mỗi Boo một lượt (nhóm 2, 3); hoặc văn phòng bấm Cho quay. Mỗi phần bài được giao một lượt, mỗi video tính cho một lượt.
    Bốc quà trên máy chủ, trừ kho trong khoá nên hai bé không trúng trùng món cuối. Món hết không còn trong danh sách bốc; món còn ít thì khó trúng hơn (theo căn bậc hai số còn lại). */
 var QK_TAB = '🎁 Kho quà', QK_HEAD = ['Mã', 'Món quà', 'Đơn vị', 'File quà', 'Ban đầu', 'Đã trúng', 'Còn lại'], QK = { ma: 0, mon: 1, dv: 2, file: 3, dau: 4, trung: 5, con: 6 };
 var QL_TAB = '🎁 Lượt quay', QL_HEAD = ['Khoá (đừng sửa)', 'Có lượt lúc', 'Lớp', 'Họ tên', 'Nickname', 'Loại', 'Lý do', 'Tính từ', 'Mã quà', 'Món quà', 'Quay lúc', 'Trạng thái', 'Phát lúc', 'Người ghi', 'Mã video'];
 var QL = { khoa: 0, at: 1, lop: 2, ten: 3, nick: 4, loai: 5, ly: 6, tu: 7, ma: 8, mon: 9, quay: 10, st: 11, phat: 12, ng: 13, vid: 14 };
-var QUA_TU = '2026-12-27', QUA_FILE = { ws: '1', vid: '12', tuan: '23', thang: '34', quy: '4' }, QUA_TUANS = 8;   /* QUA_TU: bài làm xong từ ngày này mới có lượt */
+var QUA_TU = '2026-12-27', QUA_FILE = { ws: '1', vid: '12', tuan: '23', thang: '34', quy: '4', boo: '23' }, QUA_TUANS = 8, QUA_BOO = 2500;   /* QUA_TU: bài làm xong từ ngày này mới có lượt */
 var QUA_KHO = 'tay,Cục tẩy,cục,1234,84|note,Giấy note,cái,1234,18|stnoel,Sticker Noel,tờ,134,47|capy,Sticker Capy lớn,tờ,134,16|sticker,Sticker,tờ,124,396|cottoc,Cột tóc,cái,124,17|dap,Đồ chơi đập đập,cái,24,13|kep,Set kẹp,bịch,234,48|got,Gọt bút chì,cái,234,13|butdb,Bút đặc biệt,cái,24,1|tuimu,Túi mù,túi,234,8|lego,Lego lắp ráp,hộp,234,9|rubic,Rubic,cái,23,20|thuoc,Thước tạo hình,cái,34,1|latdat,Con lật đật,cái,34,44|baby,Thẻ Labubu / Baby Three,thẻ,34,53|theden,Tranh đen,cái,34,19|mau,Màu vẽ,cái,34,22|zoo,Thẻ Zootopia,thẻ,34,28|treo,Đồ treo Noel,cái,34,2|ga,Gà chip chip,con,4,14|totuong,Tô tượng,cái,4,1|moc,Móc khoá bí ẩn,cái,4,1|buom,Bươm bướm,cái,4,1|dau,Dấu in,cái,4,1|rubic2,Rubic đặc biệt,cái,4,2|covua,Cờ vua mini,bộ,4,2|tranh,Tranh giấy,cái,4,1|matna,Mặt nạ,cái,4,20|spider,Set bút Spider,set,4,4|tocat,Tranh tô cát,cái,4,1|huyhieu,Huy hiệu,cái,4,23|butnoel,Bút bi Noel,cái,4,32|conquay,Con quay,cái,4,2|natra,Đồ chơi Natra,cái,4,1|ho,Hồ khô,cái,4,22|datset,Đất sét,cái,4,36|hoa,Bông hoa lò xo,cái,4,1|legodb,Lego đặc biệt,cái,4,1';
 function quaKho_() {
   var sh = gyTab_(QK_TAB); if (sh) return ddRows_(sh, QK_HEAD);
@@ -1631,6 +1640,8 @@ function quaXem_(d) {
   try { var t = JSON.parse(kho.getProperty('BUC_TCHOT') || 'null'); if (t && t.den >= QUA_TU && coTen(t.ds, 5)) moi('tuan|' + t.den, 'tuan', 'Top 5 vinh danh tuần tới ' + ddmm_(t.den), t.tu); } catch (e) { console.error(e); }
   try { var T = JSON.parse(kho.getProperty('BUC_THANG') || '{}'); Object.keys(T).forEach(function (m) { if (m >= QUA_TU.slice(0, 7) && coTen(T[m], 5)) moi('thang|' + m, 'thang', 'Vinh danh tháng ' + +m.slice(5) + '/' + m.slice(0, 4), m + '-01'); }); } catch (e) { console.error(e); }
   try { var U = JSON.parse(kho.getProperty('BUC_QUY') || '{}'); Object.keys(U).forEach(function (q) { if (coTen(U[q], 3)) moi('quy|' + q, 'quy', 'Vinh danh quý ' + q.slice(6) + '/' + q.slice(0, 4), bucThgKy_(bucQuyM_(q)[0])[0]); }); } catch (e) { console.error(e); }
+  /* nuôi lớn xong một Boo: gr lấy từ tab Nuôi Boo trên máy chủ, mỗi Boo chỉ một lượt */
+  try { for (var nb = Math.min(40, Math.floor((booNang_()[be.k] || 0) / QUA_BOO)), ib = 1; ib <= nb; ib++) moi('boo|' + ib, 'boo', 'Con nuôi lớn Boo ' + ib + ', được thêm Boo ' + (ib + 1), ymd_(new Date())); } catch (e) { console.error(e); }
   /* một phần bài: P = [{ xong, f, b, tu, den }…] theo thứ tự từng bài */
   var lam = null, lay = function () { return lam || (lam = tgMap_()); };
   var xet = function (khoa, ten, P, r) {
@@ -1710,7 +1721,7 @@ function quaKhoLuu_(d) {
   });
   return e ? { ok: false, error: e } : quaTra_();
 }
-/* văn phòng tặng lượt: d.lop, d.be [[tên gọi, nickname]…], d.loai ws | vid | tuan | thang, d.ly */
+/* văn phòng tặng lượt: d.lop, d.be [[tên gọi, nickname]…], d.loai ws | vid | tuan | thang | quy | boo, d.ly */
 function quaCho_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
   var o = vwLop_(d.lop), ds = o && QUA_FILE[d.loai] ? (Array.isArray(d.be) ? d.be : []).slice(0, 40).map(function (x) { return vwBe_(o, { n: x[0], k: x[1] }); }).filter(Boolean) : []; if (!ds.length) return { ok: false, error: 'Chọn lớp, bé và loại quà trước nhé.' };
