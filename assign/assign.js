@@ -540,7 +540,7 @@
   }
   /* 🍓 món ăn cho Boo: assign/mon-boo.js (vao-web.js cũng nạp) */
   var monP = null;
-  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=9' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
+  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=10' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
   /* 🐻 Boo của bé chạy trên trang bài tập (assign/boo-chay.js); trang chủ, Góc tự học, Cambridge thì vao-web.js nạp */
   function booChay() {
     if (window.SK) { if (!isTeacher() && student && (A || hocSinh())) monSan().catch(function () {}); return; }   /* nạp sẵn để lúc bé nộp bài là đọc tên món được ngay */

@@ -86,7 +86,7 @@
   function cong(be, P) {
     var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
     try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(C, JSON.stringify([be, cuoi])); } catch (e) {}
-    var co = 0; for (var k in B) co += B[k]; if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); try { localStorage.setItem('pk-mon-an', Date.now()); } catch (e) {} return { them: them, cao: cao, co: co };
+    var co = 0; for (var k in B) co += B[k]; if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); try { localStorage.setItem('pk-mon-an', Date.now()); var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[be] = Date.now(); localStorage.setItem('pk-mon-anb', JSON.stringify(N)); } catch (e) {} return { them: them, cao: cao, co: co };
   }
   /* lưu cân nặng: gửi các bài đã làm của bé lên, nhận về bản đã gộp (mỗi bài giữ lần cao nhất). Gửi khi vừa được thêm đồ ăn, và mỗi 30 phút khi mở trang.
      Chưa gửi được (mất mạng) thì lần mở trang sau gửi lại. Khách, giáo viên: không gửi */
@@ -156,11 +156,13 @@
     } catch (e) { return null; }
   }
   function trang() { return location.pathname.split('/').filter(Boolean).pop() || ''; }
-  /* 🥺 Boo đói (hình 1d … 5d: xanh mặt, áo rách): bài cô giao trong 30 ngày qua chưa làm xong, và đã 3 ngày từ lúc nhận bài và từ lần cuối bé làm xong một bài cô giao.
+  /* lần cuối Boo của bé được ăn: bài nào cũng tính (cô giao, Cambridge, Góc tự học), làm lại không thêm gr cũng tính. Máy lưu từ trước khi có pk-mon-anb thì lấy pk-mon-an */
+  function anCuoi(b) { try { var N = JSON.parse(localStorage.getItem('pk-mon-anb')); return N ? +N[b] || 0 : +localStorage.getItem('pk-mon-an') || 0; } catch (e) { return 0; } }
+  /* 🥺 Boo đói (hình 1d … 5d: xanh mặt, áo rách): bài cô giao trong 30 ngày qua chưa làm xong, và đã 3 ngày từ lúc nhận bài và từ lần cuối bé làm bài (bất kỳ bài nào, anCuoi).
      → { t: tên bài, href } để Boo dẫn bé tới; không đói thì null. Đọc pka-my, pka-prog của assign.js trên máy này; bé làm xong một bài cô giao là hết đói ngay */
   function doi() {
     try {
-      var a = ai(), gon = function (s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }, nay = Date.now(), xong = 0; if (!a) return null;
+      var a = ai(), gon = function (s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }, nay = Date.now(), xong = anCuoi(be()); if (!a) return null;
       var L = (JSON.parse(localStorage.getItem('pka-my')) || []).filter(function (x) { return x.l && x.l.length && x.href && gon(x.c) === gon(a.lop); }).map(function (x) {
         var m = JSON.parse(localStorage.getItem('pka-prog:' + x.r + '|' + x.c)) || {}; for (var k in m) if (m[k] > xong) xong = m[k];
         return { t: x.t || 'Bài cô giao', href: x.href, tu: x.tu || x.first || x.at || nay, con: x.l.some(function (p) { return !m[p]; }) };
