@@ -1,0 +1,13 @@
+/* noi.css – Speaking (KET, PET) */
+.model p{margin:6px 0}
+.spk .spq{padding-bottom:10px}
+.spg{margin:14px 0 6px;color:#32469d}
+.spq>.spg{margin-top:0}
+.spt{align-items:center;margin:8px 0}
+.spt .low{border-color:#b0134f;color:#b0134f}
+.spau audio{height:40px;max-width:100%;vertical-align:middle}
+.sppic{display:block;width:100%;max-width:760px;height:auto;margin:10px 0;border:1px solid #cfc6ae;border-radius:10px}
+.spv{color:#6b4b00;font-size:.95em}
+.spk .spq,.spk .spq p{font-weight:600;color:#33290a}
+.spk .spq b,.spk .spq .lab{font-weight:800}
+@media print{.spl{margin:10px 0}.spa{margin:2px 0 8px 18px;color:#1a5f33}.sppr{break-inside:avoid;margin:8px 0}.sppr img{width:120mm;height:auto}}
