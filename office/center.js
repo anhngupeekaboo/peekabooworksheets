@@ -105,8 +105,9 @@
     var tabs = el('div', { class: 'pkc-tabs', role: 'tablist' }), panel = el('div');
     wrap.append(tabs, panel);
     var D = null, loading = null, ma = '';   /* ma: mã Doanh thu vừa nhập đúng, chỉ giữ trong lần mở trang này */
+    var AD = u === 'Tổng';   /* Admin: mở Doanh thu, Chấm công không hỏi mã */
     function load(withPin) {
-      loading = fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'center', gv: u, pw: p, pin: withPin || '' }) })
+      loading = fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'center', gv: u, pw: p, pin: withPin || '', dt: AD && withPin === '' ? 1 : undefined }) })
         .then(function (r) { return r.json(); });
       return loading;
     }
@@ -115,7 +116,7 @@
       Array.prototype.forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', String(k === i)); });
       panel.textContent = '';
       if (i === 0) return T[0][1]();
-      if (T[i][2] && !(D && D.fin)) return lock(i);
+      if (T[i][2] && !(D && D.fin)) { if (!AD) return lock(i); D = null; load(''); }
       if (D) return T[i][1]();
       panel.append(el('p', { class: 'pkc-m' }, ['Đang tải dữ liệu trung tâm…']));
       (loading || load()).then(function (j) {
@@ -1019,7 +1020,7 @@
 
     /* ---- Doanh thu (cần mã), Thu - Chi: office/chiphi.js vẽ ---- */
     function dtTab() { PKChi.doanhThu(panel, D, { goi: goiMa }); }
-    function goiMa(x) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p, pin: ma }, x)) }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok && x.type === 'chi_save') PKChi.phu(EP, u, p, 1); return j; }); }
+    function goiMa(x) { return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ gv: u, pw: p, pin: ma, dt: AD ? 1 : undefined }, x)) }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok && x.type === 'chi_save') PKChi.phu(EP, u, p, 1); return j; }); }
     function chiTab() { PKChi.mount(panel, EP, u, p, {
       hs: function () { return D.hs; }, lop: function (h) { return lopName(lopOf(h.lop), h.lop); }, mo: function (h) { var L = lopOf(h.lop); return !!L && /^not$/i.test(L.tt.trim()); },
       ky: function (h) { var c = cheOf(h), M = c && h.con > 0 ? planOf(h, c) : null; return M && M.ky ? { tien: M.tien || M.ky.con, chu: 'thu theo tháng, ' + kyText(M) } : null; },

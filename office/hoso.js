@@ -44,13 +44,14 @@ window.PKHS = (function () {
       var inp = el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', name: 'hs-' + Date.now(), 'aria-label': 'Mã hồ sơ' }), msg = el('p', { class: 'hs-no', role: 'alert' }, [loi]), b = el('button', { class: 'btn', type: 'submit' }, ['Mở']);
       var f = el('form', { class: 'hs-lock', autocomplete: 'off' }, [el('h3', { style: 'margin-top:0' }, ['🔒 Hồ sơ trung tâm']), el('p', {}, ['Nhập mã riêng để mở hồ sơ. Mã này giống mã mục Doanh thu.']), inp, b, msg]);
       f.onsubmit = function (e) {
-        e.preventDefault(); var pin = inp.value.trim(); if (!pin || b.disabled) return; b.disabled = true; msg.textContent = 'Đang mở…';
+        e && e.preventDefault(); var pin = inp.value.trim(); if (!pin && u !== 'Tổng' || b.disabled) return; b.disabled = true; msg.textContent = 'Đang mở…';
         goi({ type: 'vao', gv: u, pw: p, pin: pin }).then(function (j) {
           if (!con()) return; b.disabled = false;
           if (!j.ok) { msg.textContent = j.pinError ? (/quá 5 lần/.test(j.pinError) ? 'Sai quá 5 lần, đợi 15 phút rồi thử lại.' : 'Sai mã.') : j.error; return; }
           tk = j.tk; window.PKPrintLock && PKPrintLock.ghi('hs', 'Hồ sơ trung tâm'); dau(j);
         }).catch(function () { if (con()) { b.disabled = false; msg.textContent = 'Không kết nối được. Thử lại sau ít phút.'; } });
       };
+      if (u === 'Tổng') { box.append(msg); if (loi) msg.append(' ', nut('Mở lại', 'pill', function () { f.onsubmit(); })); else f.onsubmit(); return; }   /* Admin: không hỏi mã */
       box.append(f); inp.focus();
     }
     /* mọi lệnh sau khi vào: hết phiên thì quay về ô nhập mã */

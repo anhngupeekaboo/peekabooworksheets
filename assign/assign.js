@@ -1151,7 +1151,7 @@
   function opts(list, cur) { return list.map(function (o) { var v = typeof o === 'string' ? o : o[0], t = typeof o === 'string' ? o : o[1]; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join(''); }
   function coTeach(ok, loi) {
     if (window.PKTeach) return ok();
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=25'; sc.onload = ok; if (loi) sc.onerror = loi; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=26'; sc.onload = ok; if (loi) sc.onerror = loi; document.head.appendChild(sc);
   }
   function teacherDialog() {
     var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '';
@@ -1252,7 +1252,7 @@
   function teachMode() {
     var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
     if (!EXAM || !on || window.PKTeach) return;
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=25'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=26'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
   }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
@@ -1424,15 +1424,18 @@
   /* link Drive / Google Docs: mở chế độ xem trước (/preview) – không có nút tải, không mở được bản chỉnh sửa.
      Riêng web giáo viên giữ link file phiếu nhận xét để cô nhập (docs.google.com). */
   function drivePreview() {
-    var gv = /\/giaovien\//.test(location.pathname);
-    watchDom(function () {
+    var gv = /\/giaovien\//.test(location.pathname), lp = /\/(lesson-plan|peekaboolessonplan)\//.test(location.pathname), cho = 0;
+    function quet() {
+      if (lp && !window.PKDrive && cho < 20) { cho++; setTimeout(quet, 250); return; }   /* chờ drive-view.js để biết link nào là sách */
       Array.prototype.forEach.call(document.querySelectorAll('a[href*="drive.google.com"], a[href*="docs.google.com"], a[href*="drive.usercontent.google.com"]'), function (a) {
         if (a.__pkaD) return; a.__pkaD = 1;
+        if (lp && window.PKDrive && PKDrive.sach(a)) return;   /* sách trong lesson plan: giữ link để tải được */
         var h = a.getAttribute('href'), m;
         if ((m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(h)) || (m = /[?&]id=([\w-]+)/.exec(h)) && /drive/.test(h)) { a.href = 'https://drive.google.com/file/d/' + m[1] + '/preview'; a.removeAttribute('download'); }
         else if (!gv && (m = /docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]+)/.exec(h))) a.href = 'https://docs.google.com/' + m[1] + '/d/' + m[2] + '/preview';
       });
-    });
+    }
+    watchDom(quet);
   }
   function start() {
     try { teachMode(); } catch (e) {}
@@ -1477,11 +1480,11 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=13'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=14'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;
-      document.head.appendChild(el('script', { src: BASE + 'vao-web.js?v=13' }));   /* nhãn tên giáo viên, văn phòng ở trang chủ */
+      document.head.appendChild(el('script', { src: BASE + 'vao-web.js?v=14' }));   /* nhãn tên giáo viên, văn phòng ở trang chủ */
       try { sessionStorage.setItem(TK, TH); } catch (e) {}
       var bar = el('div', { class: 'pka-tbar' });
       var b = el('button', { type: 'button', class: 'pka-fab', title: 'Tạo link giao bài này cho học sinh' }, '📤 Giao bài');

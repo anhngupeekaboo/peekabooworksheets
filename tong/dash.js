@@ -146,6 +146,9 @@
       { t: '💰 Tài chính', m: [['Thu học phí', '💰 Thu Học Phí'], ['Chi phí', '💸 Thu - Chi'], ['Doanh thu', '🔒 Doanh thu'], ['luong', '🔒 Tính lương']] },
       { t: '📚 Tài liệu', m: [['../lesson-plan/', '📚 Lesson plan'], ['tl', PKTL.TEN], ['de', PKPlace.TEN], ['../', '🎓 Cambridge practice'], ['../goc-tu-hoc/', '🏡 Self-study at home'], ['../office/lotrinh.html', '🎯 Lộ trình của bé']] },
       ['hs', '📁 Hồ sơ trung tâm'], ['crm', PKCRM.TEN]];
+    if (PKVP.toi) MENU.forEach(function (x) { if (x.m) x.m = x.m.filter(function (m) { return m[0] !== 'Doanh thu'; }); });   /* chỉ Admin xem Doanh thu; máy chủ cũng chặn (dtKhoa_) */
+    else MENU.forEach(function (x) { if (x.m) x.m.forEach(function (m) { m[1] = m[1].replace('🔒 Doanh thu', '📈 Doanh thu').replace('🔒 Tính lương', '🧮 Tính lương'); }); });
+    document.addEventListener('pk:nhatky', function () { goNk(); });   /* nút trong chuông */
     function dong(tru) { [].forEach.call(back.querySelectorAll('.pd-gr'), function (g) { if (g !== tru) { g.classList.remove('mo'); g.firstChild.setAttribute('aria-expanded', 'false'); } }); }
     function nhom(x) {
       var o = el('div', { class: 'pd-sub2' }), b = el('button', { type: 'button', 'aria-expanded': 'false' }, [x.t, el('span', { class: 'pd-ar', 'aria-hidden': 'true' }, ['▾'])]), g = el('div', { class: 'pd-gr' }, [b, o]);

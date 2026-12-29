@@ -364,14 +364,14 @@
     var inp = el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', name: 'lg-' + Date.now(), 'aria-label': 'Mã tính lương' }), msg = el('p', { class: 'lg-no', role: 'alert' });
     var f = el('form', { class: 'lg-lock', autocomplete: 'off' }, [el('h3', { style: 'margin-top:0' }, ['🔒 Tính lương']), el('p', {}, ['Nhập mã riêng để xem bảng lương. Mã này giống mã mục Doanh thu.']), inp, el('button', { class: 'btn', type: 'submit' }, ['Mở']), msg]);
     f.onsubmit = function (e) {
-      e.preventDefault(); pin = inp.value.trim(); if (!pin) return; msg.textContent = 'Đang tính lương…';
+      e && e.preventDefault(); pin = inp.value.trim(); if (!pin && u !== 'Tổng') return; msg.textContent = 'Đang tính lương…';
       load().then(function (j) {
         if (box._run !== run) return;
         if (j.pinError) { pin = ''; msg.textContent = /quá 5 lần/.test(j.pinError) ? 'Sai quá 5 lần, đợi 15 phút rồi thử lại.' : 'Sai mã.'; return; }
         inp.value = ''; page(j);
       }).catch(function () { pin = ''; msg.textContent = 'Không kết nối được. Thử lại sau ít phút.'; });
     };
-    box.append(f); inp.focus();
+    if (u === 'Tổng') { box.append(msg); f.onsubmit(); } else { box.append(f); inp.focus(); }   /* Admin: không hỏi mã */
 
     function page(j) {
       box.textContent = '';

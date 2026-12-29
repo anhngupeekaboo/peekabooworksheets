@@ -69,6 +69,7 @@
   }
   /* in trong khung riêng để trang đang mở không lẫn vào; watermark là ảnh thật nên luôn được in */
   function inPhieu(r, lop) {
+    if (window.PKPrintLock && PKPrintLock.gv()) return PKPrintLock.nhac();   /* giáo viên chỉ xem */
     var f = el('iframe', { style: 'position:fixed;left:0;top:0;width:210mm;height:297mm;opacity:0;pointer-events:none;border:0', 'aria-hidden': 'true', tabindex: '-1' }); document.body.append(f);
     var d = f.contentDocument; d.open(); d.write('<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Ket-qua-test</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&display=swap"></head><body></body></html>'); d.close();
     d.title = 'Kết quả test ' + r.ten; var st = d.createElement('style'); st.textContent = CSS + IN; d.head.append(st);

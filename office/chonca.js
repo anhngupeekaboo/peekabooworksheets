@@ -178,7 +178,7 @@ css();
       paint(); open([el('h2', {}, ['Admin sửa lịch']), el('p', {}, ['Nhập mật khẩu tài khoản Tổng để sửa ca của mọi người.']), f]);
     }
     function khungAdmin(xong) {
-      var i = el('input', { type: 'password', placeholder: 'Mật khẩu Tổng', 'aria-label': 'Mật khẩu Tổng', autocomplete: 'off' }), err = el('p', { class: 'lc-err', role: 'alert' }), chua = S.ten.filter(function (n) { return !S.c[n]; }), mien = ql && u !== 'Tổng', ok = btn(S.chot ? '🔓 Mở lại để sửa' : '🔒 Chốt lịch', null, 'on', { type: 'submit' });
+      var i = el('input', { type: 'password', placeholder: 'Mật khẩu Tổng', 'aria-label': 'Mật khẩu Tổng', autocomplete: 'off' }), err = el('p', { class: 'lc-err', role: 'alert' }), chua = S.ten.filter(function (n) { return !S.c[n]; }), mien = ql, ok = btn(S.chot ? '🔓 Mở lại để sửa' : '🔒 Chốt lịch', null, 'on', { type: 'submit' });
       return el('div', { class: 'cc-ad' }, [S.chot ? 'Cần đổi lịch đã chốt thì mở lại, sửa xong chốt lần nữa, lịch TA cũng tự cập nhật.' : 'Chốt xong, ca được ghi vào file lịch văn phòng và nhân viên không sửa được nữa. TA cho các buổi test, phụ đạo trong tuần cũng tự chia luôn.' + (chua.length ? ' Chưa chọn: ' + chua.map(show).join(', ') + ', giữ nguyên lịch đang có trong file.' : '') + (S.mail ? ' Đã gửi mail báo lúc ' + S.mail.slice(11) + ' ngày ' + dm(S.mail.slice(0, 10)) + '.' : ''),
         el('form', { onsubmit: function (e) {
           e.preventDefault(); if (Object.keys(dirty).length || dang) { err.textContent = 'Đợi lưu xong rồi bấm lại nhé.'; return; } if (!mien && !i.value.trim()) { err.textContent = 'Nhập mật khẩu Tổng.'; return; }
