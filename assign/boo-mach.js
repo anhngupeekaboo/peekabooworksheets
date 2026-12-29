@@ -7,7 +7,7 @@
   function lopK(s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   /* phần bài cô giao mới nhất trên máy này: { t: tên, href, con: số bài chưa làm }; không có thì null (assign.js: pka-my, pka-prog) */
   function giao() {
-    var a = PKMon.ai(), L = !a ? [] : (get('pka-my') || []).filter(function (x) { return x.l && x.l.length && x.href && lopK(x.c) === lopK(a.lop) && Date.now() - (x.at || 0) < 14 * 864e5; }).map(function (x) {
+    var a = PKMon.ai(), L = !a ? [] : (get('pka-my') || []).filter(function (x) { return x.l && x.l.length && x.href && !x.bu && lopK(x.c) === lopK(a.lop) && Date.now() - (x.at || 0) < 14 * 864e5; }).map(function (x) {
       var m = get('pka-prog:' + x.r + '|' + x.c) || {}; return { t: x.t || 'Bài cô giao', href: x.href, con: x.l.filter(function (p) { return !m[p]; }).length, at: x.at || 0 };
     }).sort(function (x, y) { return !!y.con - !!x.con || y.at - x.at; }); return L[0] || null;
   }

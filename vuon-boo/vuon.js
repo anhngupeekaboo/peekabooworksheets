@@ -53,7 +53,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)nhip()});d
 addEventListener('pagehide',()=>{if(toi)V.goi('xem',{ra:1}).catch(()=>{})});
 function khongVao(e){if(e.ma!=='ten'&&e.error){hop('Vườn Boo',`<div class="gi"><img class="hv" alt="" src="hinh/h2.svg"><p>${chu(e.error)}</p></div><button class="c" id="lai">Thử lại</button>`);$('lai').onclick=()=>location.reload();return}
  hop('Con tên gì nhỉ?',`<div class="gi"><img class="hv" alt="" src="hinh/h4.svg"><p>${chu(e.error||'Con chọn lớp và tên để Boo của con vào vườn nhé.')}</p></div><button class="c" id="lai">Chọn tên của con</button><a href="../giaovien/" style="text-align:center;font-weight:800;color:#32469D;padding:10px">Teacher đăng nhập</a>`);
- $('lai').onclick=()=>{try{localStorage.removeItem('pka-hs');localStorage.removeItem('pka-khach');localStorage.removeItem('pk-vuon')}catch(x){}const s=el('script');s.src='../assign/vao-web.js?v=10';document.head.append(s)}}
+ $('lai').onclick=()=>{try{localStorage.removeItem('pka-hs');localStorage.removeItem('pka-khach');localStorage.removeItem('pk-vuon')}catch(x){}const s=el('script');s.src='../assign/vao-web.js?v=11';document.head.append(s)}}
 document.addEventListener('pk:vao',()=>{if(PKMon.ai())location.reload()});
 /* ---- hộp ---- */
 let donHop=null,goc=null,khoaV=0;function dong(){if($('hop').hidden||khoaV)return;if(!toi)return;im();if(donHop)donHop();donHop=null;$('hop').hidden=true;if(goc&&goc.focus)goc.focus({preventScroll:true})}
@@ -155,7 +155,7 @@ setInterval(()=>{if(khoaV){const L=lanCu();if(!L)return location.reload();const 
  if(!toi||toi.l!=='h'||document.hidden)return;if(!lan)lan=lanCu()||{d:0,b:Date.now()};lan.d++;lan.c=Date.now();ghiLan(lan);const s=Math.max(0,LAN-lan.d);$('con').hidden=false;$('con').textContent='Còn '+phut(s);$('con').classList.toggle('gap',s<=60);if(s===60)noiRa(toi,'Còn 1 phút nữa thôi');
  if(!s&&(choTran||!$('hop').hidden&&(donHop||$('hh').textContent==='Lì xì từ vựng'))&&lan.d<LAN+180)return;if(!s)hetGio()},1000);
 /* bài theo cấp độ: còn bài cô giao thì vào bài cô giao, không thì vào số chưa làm của topic lớp đang học */
-function baiCap(cb){const a=PKMon.ai(),g=x=>String(x||'').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g,''),L=(docL('pka-my')||[]).filter(x=>x.l&&x.l.length&&x.href&&g(x.c)===g(a&&a.lop)&&Date.now()-(x.at||0)<14*864e5).filter(x=>{const m=docL('pka-prog:'+x.r+'|'+x.c)||{};return x.l.some(p=>!m[p])}).sort((p,q)=>(q.at||0)-(p.at||0))[0];if(L)return cb(L.href,'Làm tiếp bài cô giao');
+function baiCap(cb){const a=PKMon.ai(),g=x=>String(x||'').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g,''),L=(docL('pka-my')||[]).filter(x=>x.l&&x.l.length&&x.href&&!x.bu&&g(x.c)===g(a&&a.lop)&&Date.now()-(x.at||0)<14*864e5).filter(x=>{const m=docL('pka-prog:'+x.r+'|'+x.c)||{};return x.l.some(p=>!m[p])}).sort((p,q)=>(q.at||0)-(p.at||0))[0];if(L)return cb(L.href,'Làm tiếp bài cô giao');
  const c=capToi(),di=v=>{v=v||['k/count-with-boo','2/what-to-wear','3/family-tree','4/day-by-day','5/meet-the-class','6/smart-shopper'][c];const B=(docL('pk-mon-boo')||{})[PKMon.be()]||{},X=docL('pk-topic')||{},xong=n=>{const g='cambridge/topics/'+v+'/bai-'+n;return X[g]||[g,'/peekabooworksheets/'+g].some(p=>B[p]||B[p+'/']||B[p+'/index.html'])};let n=1;while(n<50&&xong(n))n++;cb('../cambridge/topics/'+v+'/bai-'+n+'/','Topic lớp con đang học')};di();if(window.PKTopic)PKTopic.dang(v=>v&&di(v))}
 const capToi=()=>{if(toi)return toi.cap;const a=PKMon.ai(),c=PKMon.cap(a&&a.lop);return c>90?0:Math.max(0,Math.min(5,c-1))};
 /* một Part Cambridge chưa làm, đúng cấp của bé */

@@ -22,7 +22,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div>
 <dialog class="dlg" id="dlg"></dialog>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../assign/pw.js?v=1"></script><script src="../assign/giu.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=39"></script><script src="../assign/teach.js?v=22"></script><script src="../giaovien/doimk.js?v=1"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=10"></script><script src="loc.js?v=2"></script><script src="ca.js?v=1"></script><script src="board.js?v=7"></script>
+<script src="../assign/pw.js?v=1"></script><script src="../assign/giu.js?v=1"></script><script src="video.js?v=1"></script><script src="../giaovien/cls.js?v=39"></script><script src="../assign/teach.js?v=23"></script><script src="../giaovien/doimk.js?v=1"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=10"></script><script src="loc.js?v=2"></script><script src="ca.js?v=1"></script><script src="board.js?v=7"></script>
 <script src="../office/pnx-han.js?v=2"></script><script src="../office/pnx-thanh.js?v=7"></script><script src="../office/pnx-trang.js?v=3"></script><script src="../office/pnx.js?v=14"></script>
 <script src="ten-vp.js?v=4"></script><script src="phieuthu.js?v=1"></script><script src="phieu-hp.js?v=1"></script><script src="chiphi.js?v=11"></script><script src="phieu-ve.js?v=3"></script><script src="phieu.js?v=5"></script><script src="indd.js?v=1"></script><script src="botro.js?v=3"></script><script src="center.js?v=29"></script><script src="vinhdanh.js?v=1"></script><script src="khoa-o.js?v=1"></script><script src="mock.js?v=5"></script><script src="xacnhan.js?v=3"></script><script src="phudao.js?v=7"></script>
 <script src="../assign/viet.js?v=2"></script><script src="baiviet.js?v=2"></script><script src="khoahoc.js?v=1"></script><script src="qua.js?v=2"></script><script src="baodiem.js?v=1"></script><script src="kq.js?v=5"></script><script src="loc-cot.js?v=1"></script><script src="../speaking-test/ketqua.js?v=1"></script><script src="../speaking-test/placement.js?v=6"></script><script src="tailieu.js?v=4"></script><script src="crm.js?v=2"></script><script src="../tro-ly/gan.js?v=1"></script>
@@ -155,12 +155,14 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     }
     sel.onchange = paint; paint();
     see.onclick = function () { remember(c); };
+    var bao = el('div', { role: 'status', style: 'font-weight:800;color:#17633F' });
     copy.onclick = function () {
+      var x0 = list[sel.value]; if (window.PKTeach && PKTeach.ghi) { bao.textContent = ''; PKTeach.ghi({ lop: c.lop, u: dirOf(x0), t: x0.t }).then(function (t) { bao.textContent = t; }); }
       var ok = function () { copy.textContent = 'Copied'; };
       var old = function () { var r = document.createRange(); r.selectNodeContents(msg); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) {} };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(msg.textContent).then(ok, old); else old();
     };
-    dlg.append(el('label', { for: 'dy' }, ['Day']), sel, nho, el('label', {}, ['Message for the class group']), msg, el('div', { class: 'cta' }, [copy, see, close]));
+    dlg.append(el('label', { for: 'dy' }, ['Day']), sel, nho, el('label', {}, ['Message for the class group']), msg, bao, el('div', { class: 'cta' }, [copy, see, close]));
     dlg.showModal();
   }
 

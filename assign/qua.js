@@ -52,8 +52,8 @@
   /* các phần bài cô giao mà máy này đã làm xong hết (assign.js: pka-my, pka-prog) */
   function baiXong() {
     var a = PKMon.ai(), ko = get('pka-ko') || {}; return !a ? [] : (get('pka-my') || []).filter(function (x) {
-      if (!x.l || !x.l.length || lopK(x.c) !== lopK(a.lop) || Date.now() - (x.at || 0) > 45 * 864e5 || /\/(cambridge|ielts[a-z0-9-]*)\//.test(x.r)) return false;
-      var m = get('pka-prog:' + x.r + '|' + x.c) || {}; return x.l.every(function (p) { return m[p]; }) && x.l.some(function (p) { return !ko[p]; });
+      if (!x.l || !x.l.length || x.bu === 2 || lopK(x.c) !== lopK(a.lop) || Date.now() - (x.at || 0) > 45 * 864e5 || /\/(cambridge|ielts[a-z0-9-]*)\//.test(x.r)) return false;
+      var m = get('pka-prog:' + x.r + '|' + x.c) || {}; var G = (get('pk-mon-boo') || {})[PKMon.be()] || {}; return x.l.every(function (p) { return m[p] || x.bu && G[p]; }) && x.l.some(function (p) { return !ko[p]; });
     }).slice(0, 8).map(function (x) { return { r: x.r, t: x.t, l: x.l.filter(function (p) { return !ko[p]; }) }; });   /* pka-ko: trang chỉ để xem, không có điểm */
   }
   function cu(r) { return D && (D.bai || []).filter(function (b) { return b.r === String(r).toLowerCase(); })[0]; }

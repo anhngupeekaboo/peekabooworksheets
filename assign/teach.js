@@ -277,6 +277,12 @@
     };
   }
 
+  /* giao worksheets: ghi lên hệ thống để bài tự hiện trên trang của bé (assign/bai-giao.js). x = { lop, u, t }. Trả về câu báo cho người giao */
+  function ghi(x) {
+    var s = staff(); if (!s) return Promise.resolve('');
+    return post({ type: 'ws_giao', lop: String(x.lop).split('·')[0].trim(), u: x.u, t: x.t }).then(function (j) { return j.ok ? '✓ Bài đã hiện trên trang của các bé. Vẫn gửi tin nhắn được như cũ.' : j.error === 'missing name' ? '' : 'Bài chưa hiện trên trang của bé: ' + (j.error || 'lỗi hệ thống') + ' Link vẫn dùng được.'; }, function () { return 'Mạng đang chậm nên bài chưa hiện trên trang của bé. Bấm Copy lại nhé.'; });
+  }
+
   /* ---------- thanh giáo viên trên trang luyện thi ---------- */
   function bar() {
     var old = document.querySelector('.pkt-top'); if (old) old.remove(); addCss(); document.body.classList.add('pkt-on');
@@ -485,5 +491,5 @@
     var hit = get(SS, 'pkt-al'); if (hit && hit.gv === s.gv && Date.now() - hit.at < 12e4) { AL = hit.d; badge(); tell(); return; }
     post({ type: 'alerts' }).then(function (j) { AL = j.ok && j.items ? j : { off: 1 }; if (!AL.off) put(SS, 'pkt-al', { gv: s.gv, at: Date.now(), d: AL }); badge(); tell(); if (pan) { closePan(); open(); } }, function () { AL = { off: 1 }; if (pan) { closePan(); open(); } });
   }
-  window.PKTeach = { tin: tin, px: pxL, xin: function () { return AL && AL.xin || []; }, items: function () { var h = !AL && get(SS, 'pkt-al'), g = staff(); return AL && AL.items || h && g && h.gv === g.gv && h.d.items || []; }, bell: bell, page: function () { bar(); bell(); }, assign: assign, nhac: nhac };
+  window.PKTeach = { tin: tin, ghi: ghi, px: pxL, xin: function () { return AL && AL.xin || []; }, items: function () { var h = !AL && get(SS, 'pkt-al'), g = staff(); return AL && AL.items || h && g && h.gv === g.gv && h.d.items || []; }, bell: bell, page: function () { bar(); bell(); }, assign: assign, nhac: nhac };
 })();

@@ -320,7 +320,7 @@ function pwChange_(d) {
    Nhóm: 'ad' = quản lý, chạy như tài khoản "Tổng" (vào Dashboard và Văn phòng, mỗi người một tên trong nhật ký); 'vp' = nhân viên văn phòng, đủ quyền Văn phòng; 'ta' = trợ giảng, chỉ các lệnh trong TK_TA. Thêm lệnh mới cho trợ giảng thì phải ghi vào TK_TA. */
 var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Mật khẩu', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
 var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { ad: 'Quản lý', vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
-var TK_TA = ['login', 'lp_key', 'kho_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
+var TK_TA = ['login', 'lp_key', 'kho_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'ws_giao', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
   'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo'];
 function tkRows_() { var sh = secretTab_(TK_TAB), n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, TK_HEAD.length).getDisplayValues() : []; }
 function tkGhi_(i, o) { var sh = secretTab_(TK_TAB); Object.keys(o).forEach(function (k) { sh.getRange(i + 2, TK[k] + 1).setNumberFormat('@').setValue(o[k]); }); }
@@ -432,7 +432,7 @@ var NK_VIEC = { login: 'Đăng nhập', photo: 'Đổi ảnh', pw_change: 'Đổ
   hs_new: 'Thêm học sinh', hs_vgk: 'Vào giữa khoá, phiếu học phí', hs_edit: 'Sửa thông tin học sinh', hs_xoa: 'Xoá học sinh nhập nhầm', hs_phuc: 'Khôi phục học sinh đã xoá', hs_move: 'Chuyển lớp', hs_up: 'Lên cấp độ mới', hs_off: 'Nghỉ học', hs_pay: 'Thu học phí', hs_fee: 'Sửa học phí, sách', hs_mode: 'Đổi cách thu học phí', hs_nhac: 'Nhắc học phí',
   bt_phi: 'Học phí lớp bổ trợ', bt_nhac: 'Cách nhắc phí lớp bổ trợ', bt_them: 'Thêm bé vào lớp bổ trợ', chi_save: 'Khoản chi', thu_save: 'Khoản thu', luong_luu: 'Lưu bảng lương',
   lich_save: 'Sửa lịch dạy', lich_undo: 'Hoàn tác lịch dạy', lich_gv: 'Thêm giáo viên', vp_save: 'Sửa lịch văn phòng', vp_undo: 'Hoàn tác lịch văn phòng', vc_luu: 'Chọn ca làm', vc_chot: 'Chốt lịch tuần',
-  lop_end: 'Kết khoá lớp', lop_up: 'Mở khoá mới', phieu_luu: 'Lưu phiếu kết khoá', assign: 'Giao bài', dd_save: 'Điểm danh', ot_luu: 'Lưu nhóm ôn thi', ot_xoa: 'Xoá nhóm ôn thi', ec_luu: 'Lưu buổi English Club', ec_xoa: 'Xoá buổi English Club',
+  lop_end: 'Kết khoá lớp', lop_up: 'Mở khoá mới', phieu_luu: 'Lưu phiếu kết khoá', assign: 'Giao bài', ws_giao: 'Giao worksheets', dd_save: 'Điểm danh', ot_luu: 'Lưu nhóm ôn thi', ot_xoa: 'Xoá nhóm ôn thi', ec_luu: 'Lưu buổi English Club', ec_xoa: 'Xoá buổi English Club',
   pd_ghi: 'Ghi nội dung phụ đạo', pd_xep: 'Xếp lịch phụ đạo', pd_ten: 'Xác nhận tên phụ đạo', pd_hoc: 'Điểm danh phụ đạo', pnx_save: 'Viết phiếu nhận xét', pnx_done: 'Báo xong phiếu nhận xét', pnx_confirm: 'Xác nhận phiếu nhận xét', pnx_in: 'Đánh dấu đã in phiếu', pnx_nhac: 'Nhắc giáo viên nộp phiếu', pnx_xin: 'Gửi lý do nộp trễ', pnx_duyet: 'Trả lời xin gia hạn',
   bv_luu: 'Chữa bài viết', pt_cham: 'Chấm Placement Test', xl_luu: 'Chọn kết quả cuối khoá', xl_nhac: 'Nhắc chọn kết quả cuối khoá', xl_xep: 'Xếp lớp cuối khoá', xl_ket: 'Kết khoá lớp đã xếp xong', mt_luu: 'Nhập điểm Mock Test', mt_nhan: 'Nhận điểm Mock Test', vid_save: 'Ghi video trả bài', vid_del: 'Xoá video trả bài', vd_luu: 'Lưu vinh danh', vd_xoa: 'Xoá vinh danh', vd_chup: 'Chụp ảnh vinh danh',
   gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bd_dau: 'Đánh dấu điểm 9-10, đề cương', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', kc_bam: 'Trả lời nhắc trong ca', kc_luu: 'Gửi kết ca', kc_bg: 'Bàn giao việc', kc_bg_tl: 'Nhận bàn giao', kc_ct: 'Đổi người phụ trách content', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', qua_phat: 'Phát quà', qua_kho: 'Sửa kho quà', qua_cho: 'Cho bé lượt quay quà', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
@@ -1328,6 +1328,35 @@ function vuonVe_(d) {
   var p = Utilities.base64EncodeWebSafe(JSON.stringify({ l: l, id: TK_ ? TK_.id : gv, n: TK_ ? TK_.ten : l === 'd' ? 'Dashboard' : l === 'o' ? 'Office' : gv, han: Math.floor(Date.now() / 1000) + 600 }), Utilities.Charset.UTF_8).replace(/=+$/, '');
   return { ok: true, ve: p + '.' + hex_(Utilities.computeHmacSha256Signature('ve' + p, VUON_KHOA)) };
 }
+/* ===== Bài cô giao hiện trên trang của bé (assign/bai-giao.js), không cần mở link =====
+   ws_giao: Office, Dashboard bấm Giao bài worksheets { lop, u: link bài, t: tên bài } → tab "📚 Worksheets đã giao", mỗi lớp mỗi bài một dòng.
+   hs_bai: bé có trong lớp { lop, n, k } → worksheets đã giao cho lớp và bài Cambridge đã giao cho bé trong 45 ngày. Không trả họ tên */
+var WG_TAB = '📚 Worksheets đã giao', WG_HEAD = ['Giao lúc', 'Lớp', 'Giáo viên', 'Người giao', 'Tên bài', 'Link bài'], WG = { at: 0, lop: 1, gv: 2, by: 3, t: 4, u: 5 };
+function wsGiao_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), k = fbKey_(d.lop || ''), u = String(d.u || ''), c = classList_().classes.filter(function (x) { return fbKey_(x.lop) === k && (CENTER_ROLES[gv] || x.gv === gv); })[0];
+  if (!c) return { ok: false, error: 'Lớp này chưa có trong lịch dạy.' };
+  if (u.indexOf(SITE_URL) !== 0 || !/^[\w\-\/.#%]{3,200}$/.test(u = u.slice(SITE_URL.length))) return { ok: false, error: 'Link bài chưa đúng.' };
+  u = u.replace(/index\.html$/, '');
+  return pdKhoa_(function () {
+    var sh = gyTab_(WG_TAB, WG_HEAD), R = ddRows_(sh, WG_HEAD), tu = addDays_(ymd_(new Date()), -GIAO_DAYS), i = -1; R.forEach(function (r, j) { if (r[WG.u] === u && sameClass_(r[WG.lop], c.lop) && r[WG.at] >= tu) i = j; });
+    if (i >= 0) return { ok: true, lai: 1 };
+    ddAdd_(sh, [[pdLuc_(), c.lop, c.gv, ai_(d), clean_(d.t, 150), u]]); return { ok: true };
+  });
+}
+function hsBai_(d) {
+  var o = vwLop_(d.lop), b = vwBe_(o, d); if (!b) return { ok: false };
+  var ca = CacheService.getScriptCache(), key = 'hb|' + fbKey_(o.lop) + '|' + vnKey_(b[0]) + '|' + vnKey_(b[2]), hit = ca.get(key); if (hit) return JSON.parse(hit);
+  var tu = addDays_(ymd_(new Date()), -GIAO_DAYS), moc = +new Date() - GIAO_DAYS * 864e5, L = ddRows_(gyTab_(WG_TAB), WG_HEAD).filter(function (r) { return r[WG.at] >= tu && sameClass_(r[WG.lop], o.lop); }).map(function (r) {
+    return { u: r[WG.u], t: r[WG.t].replace(/^'/, ''), at: +Utilities.parseDate(r[WG.at].slice(0, 16), TZ, 'yyyy-MM-dd HH:mm'), gv: r[WG.gv] }; });
+  try {
+    var ss = examBook_(false); if (ss) giaoRows_(ss.getSheetByName(GIAO_TAB)).forEach(function (r) {
+      if (!(r[G.at] instanceof Date) || +r[G.at] < moc || r[G.name] !== b[0] || clean_(r[G.nick], 30) !== clean_(b[2], 30) || String(r[G.url]).indexOf(SITE_URL) !== 0) return;
+      L.push({ u: String(r[G.url]).slice(SITE_URL.length), t: String(r[G.task]), at: +r[G.at], gv: String(r[G.gv]), han: r[G.due] instanceof Date ? ymd_(r[G.due]) : '', xong: r[G.done] ? 1 : 0 });
+    });
+  } catch (e) { console.error(e); }
+  var ra = { ok: true, lop: o.lop, bai: L.sort(function (x, y) { return y.at - x.at; }).slice(0, 60) }; try { ca.put(key, JSON.stringify(ra), 90); } catch (e) {} return ra;
+}
 
 /* ===== 🎁 Quay quà (assign/qua.js trên trang học sinh, office/qua.js ở Văn phòng và Dashboard) =====
    Kho: tab "🎁 Kho quà", mỗi món một dòng, cột File quà ghi các nhóm 1 đến 4. Lượt quay: tab "🎁 Lượt quay", mỗi lượt một dòng: Chờ quay → Chưa phát → Đã phát (hoặc Đã huỷ).
@@ -1401,7 +1430,10 @@ function quaXem_(d) {
   var B = (Array.isArray(d.bai) ? d.bai : []).slice(0, 12).map(function (x) { return { r: sach(x && x.r), t: clean_(x && x.t, 90), l: (Array.isArray(x && x.l) ? x.l : []).slice(0, 40).map(sach) }; }).filter(function (x) { return x.r && x.l.length && x.l.every(Boolean); });
   if (B.length) {
     var D = B.every(function (x) { return co['bai|' + x.r]; }) ? [] : quaDong_(SpreadsheetApp.getActiveSpreadsheet(), be).filter(function (r) { return !isExam_(r[C.url]) && String(r[C.gv]).trim(); });
-    B.forEach(function (x) { xet('bai|' + x.r, x.t, x.l.map(function (p) { return quaCham_(D.filter(function (r) { return quaDuong_(r[C.url]) === p; }), D.length ? lay() : {}); }), x.r); });
+    B.forEach(function (x) {
+      /* Day đã đạt từ 90% trước khi có trò này, nay bé làm lại (trang Bài của khoá): không thêm lượt */
+      if (!co['bai|' + x.r] && x.l.every(function (p) { var o = quaCham_(D.filter(function (r) { return quaDuong_(r[C.url]) === p && r[C.date] instanceof Date && ymd_(r[C.date]) < QUA_TU; }), D.length ? lay() : {}); return o.xong && o.b >= 0.9 - 1e-9; })) { bai.push({ r: x.r, t: x.t, n: x.l.length, chua: [], con: [], hong: [], co: 2 }); return; }
+      xet('bai|' + x.r, x.t, x.l.map(function (p) { return quaCham_(D.filter(function (r) { return quaDuong_(r[C.url]) === p; }), D.length ? lay() : {}); }), x.r); });
   }
   /* bài Cambridge, IELTS cô giao: chỉ cộng gr cho Boo, không có lượt quay (cô chốt 29/12/2026). Lượt đã có từ trước (khoá giao|…) vẫn giữ */
   /* đã có lượt quà nhóm 1 mà chưa quay, nay cô ghi nhận thêm video: đổi thành lượt nhóm 1 và 2 */
@@ -2379,6 +2411,8 @@ function traLoi_(e) {
   if (d.type === 'boo_nuoi') return json_(booNuoi_(d));
   if (d.type === 'vuon_ds') return json_(vuonDs_(d));
   if (d.type === 'vuon_ve') return json_(vuonVe_(d));
+  if (d.type === 'ws_giao') return json_(wsGiao_(d));
+  if (d.type === 'hs_bai') return json_(hsBai_(d));
   if (d.type === 'qua_xem') return json_(quaXem_(d));
   if (d.type === 'qua_quay') return json_(quaQuay_(d));
   if (d.type === 'qua_ds') return json_(quaDs_(d));

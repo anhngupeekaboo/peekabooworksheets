@@ -175,7 +175,7 @@
   function wsXong() {
     try {
       var a = ai(), gon = function (s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }; if (!a) return false;
-      var x = (JSON.parse(localStorage.getItem('pka-my')) || []).filter(function (x) { return x.l && x.l.length && gon(x.c) === gon(a.lop); }).sort(function (p, q) { return (q.tu || q.first || q.at || 0) - (p.tu || p.first || p.at || 0); })[0];
+      var x = (JSON.parse(localStorage.getItem('pka-my')) || []).filter(function (x) { return x.l && x.l.length && !x.bu && gon(x.c) === gon(a.lop); }).sort(function (p, q) { return (q.tu || q.first || q.at || 0) - (p.tu || p.first || p.at || 0); })[0];
       if (x) { var m = JSON.parse(localStorage.getItem('pka-prog:' + x.r + '|' + x.c)) || {}; return x.l.every(function (p) { return m[p]; }); }
       return (JSON.parse(localStorage.getItem(WS)) || {})[be()] === homNay();
     } catch (e) { return false; }
@@ -218,7 +218,7 @@
   function doi() {
     try {
       var a = ai(), gon = function (s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }, nay = Date.now(), xong = anCuoi(be()); if (!a) return null;
-      var L = (JSON.parse(localStorage.getItem('pka-my')) || []).filter(function (x) { return x.l && x.l.length && x.href && gon(x.c) === gon(a.lop); }).map(function (x) {
+      var L = (JSON.parse(localStorage.getItem('pka-my')) || []).filter(function (x) { return x.l && x.l.length && x.href && !x.bu && gon(x.c) === gon(a.lop); }).map(function (x) {
         var m = JSON.parse(localStorage.getItem('pka-prog:' + x.r + '|' + x.c)) || {}; for (var k in m) if (m[k] > xong) xong = m[k];
         return { t: x.t || 'Bài cô giao', href: x.href, tu: x.tu || x.first || x.at || nay, con: x.l.some(function (p) { return !m[p]; }) };
       });
@@ -249,7 +249,7 @@
     if (!du || !be() || /\/cambridge\//.test(location.pathname)) return; var B = doc()[be()] || {};
     [].forEach.call(document.querySelectorAll('a[href*="bai-"]:not(.ws-btn)'), function (a) {
       var u = new URL(a.getAttribute('href'), location.href), p = u.pathname.replace(/index\.html$/, ''), cu = a.querySelector('mb-tem'), n; if (cu) cu.remove();
-      if (!/^(\.\/)?bai-[^\/]+\/?(index\.html)?$/.test(a.getAttribute('href')) || a.closest('nav') || !coDiem([].map.call(a.childNodes, function (x) { return x.textContent; }).join(' '), /\/(superkids|kids\/(tiny|smart|super|pre-|starters))/.test(p))) return;
+      if (!/^(\.\/)?bai-(?!cua-khoa)[^\/]+\/?(index\.html)?$/.test(a.getAttribute('href')) || a.closest('nav') || !coDiem([].map.call(a.childNodes, function (x) { return x.textContent; }).join(' '), /\/(superkids|kids\/(tiny|smart|super|pre-|starters))/.test(p))) return;
       p = p.replace(/\/?$/, '/'); n = Math.max(B[p] || 0, B[p + 'index.html'] || 0, B[p.replace(/^\/peekabooworksheets\/|\/$/g, '')] || 0);
       var e = tem(chon(p, n || 10), n ? '✓ ' + n + 'gr' : '+10gr', n), i = a.lastElementChild; a.classList.add('mb-bai');
       if (i && i.tagName === 'I') i.before(e); else if (a.classList.contains('ls')) a.append(e); else a.prepend(e);
