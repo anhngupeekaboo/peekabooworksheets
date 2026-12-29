@@ -229,7 +229,7 @@
         var y = con.filter(function (k) { return vn(k[0]) === vn(nick(r.s[i])) || vn(k[0]) === vn(r.s[i][0]); })[0]; if (y) con.splice(con.indexOf(y), 1);
         var v = y && y[1] && +y[3] > 0 ? 100 * y[2] / y[3] : null;
         var td = !y ? el('td', { class: 'cx', title: 'không giao cho bé này' }, ['']) : el('td', { class: !y[1] ? 'kn' : v == null ? 'kg' : v >= 80 ? 'kg' : v >= 50 ? 'ky' : 'kr' }, [y[1] ? '✓ ' + (v == null ? '' : (Math.floor(v + 1e-6) / 10).toFixed(1).replace(/\.0$/, '')) : 'chưa']);
-        tr.append(y && y[1] && v != null && v < LAI ? oLai(td, c, r.s[i], { ten: a.x.t, p: Math.floor(v + 1e-6), u: a.x.u, t: a.x.t }) : td);
+        tr.append(y && y[1] && v != null && v < LAI ? oLai(td, c, r.s[i], { ten: a.x.t, p: Math.floor(v + 1e-6), u: a.x.u, t: a.x.t }) : y && y[1] ? xemO(td, c, r.s[i], '', a.x.u) : td);
       });
       if (con.length) H.lastChild.append(el('small', {}, ['Ngoài danh sách: ' + con.map(function (y) { return y[0] + (y[1] ? ' ✓' : ' chưa'); }).join(', ')]));
     });
@@ -312,7 +312,10 @@
       ds.replaceChildren.apply(ds, (nhac ? [el('p', { class: 'sub' }, [nhac])] : []).concat([el('ul', {}, L.map(function (x) {
         var b = el('button', { class: 'pill', type: 'button', 'aria-label': 'Copy link ' + x.t }, ['Copy link']); b.onclick = function () { copyText(x.u, b); };
         return el('li', {}, [el('span', {}, [x.t]), el('b', {}, [x.p == null ? '' : x.p + '%']), b]);
-      })), el('div', { class: 'msg' }, [tin]), el('div', { class: 'cta' }, [cp].concat(ca ? [ca] : []))]));
+      })), el('div', { class: 'msg' }, [tin]), el('div', { class: 'cta' }, [cp].concat(ca ? [ca] : [])), window.PKBe ? (function () {
+        var bao = el('p', { class: 'sub', role: 'status' }), g = el('button', { class: 'btn', type: 'button' }, ['Giao lại trên trang của bé']); g.onclick = function () { g.disabled = true; bao.textContent = 'Đang giao…'; PKBe.giao({ lop: c.lop, n: s[0], k: s[1] }, L.map(function (x) { return { u: x.u, t: o.u ? x.t : /^Cả /.test(x.t) ? o.ten : o.ten + ' · ' + x.t }; })).then(function (t) { bao.textContent = t; g.disabled = /^✓/.test(t); }); };
+        return el('div', { style: 'margin-top:10px' }, [g, bao]);
+      })() : '']));
     };
     if (o.u) return ve([{ t: o.ten, u: linkGiao(c, o.u, o.t), p: o.p }]);
     var url = new URL(o.dir, WEB).href, caDay = { t: 'Cả ' + o.ten, u: linkGiao(c, url), p: o.p };
@@ -329,7 +332,11 @@
   /* ô điểm dưới 80%: thêm nút 🔁 Link, bấm cả ô cũng được */
   function oLai(td, c, s, o) {
     var b = el('button', { class: 'lai-b', type: 'button', 'aria-label': 'Lấy link làm lại ' + o.ten + ' cho ' + nick(s) }, ['🔁 Link']);
-    td.classList.add('lai-o'); td.append(b); td.onclick = function () { lamLai(c, s, o); }; return td;
+    td.classList.add('lai-o'); td.append(b); b.onclick = function (e) { e.stopPropagation(); lamLai(c, s, o); }; return xemO(td, c, s, o.dir ? o.dir.replace(/\/$/, '') : '', o.u); 
+  }
+  /* bấm ô điểm hoặc tên bé → trang của bé (office/be.js) */
+  function xemO(td, c, s, day, u) {
+    if (!window.PKBe) return td; td.style.cursor = 'pointer'; td.title = 'Bấm để xem bài của ' + nick(s); td.onclick = function () { PKBe.mo({ lop: c.lop, n: s[0], k: s[1], day: day, u: u }); }; return td;
   }
   /* Mẫu 1 "bảng điểm từng lớp": 4 ô số liệu, mỗi bé một dòng, mỗi Day một cột, ô màu theo điểm /10, cột điểm TB */
   function table(c, r) {
@@ -344,10 +351,10 @@
       var vs = r.d.map(function (x) { return best(x, i); }), a = avgOf(vs);
       vs.forEach(function (v) { cells++; if (v != null) { done++; all.push(v); } });
       if (a != null && a < 50) low++;
-      return el('tr', {}, [el('th', { class: 'n', scope: 'row', title: s[0] }, [nick(s), el('small', {}, [s[1] ? s[0] : ''])])].concat(r.d.map(function (x) {
+      return el('tr', {}, [xemO(el('th', { class: 'n', scope: 'row', title: s[0] }, [nick(s), el('small', {}, [s[1] ? s[0] : ''])]), c, s)].concat(r.d.map(function (x) {
         var v = x.m[i], k = mark(v, x.k);
         var td = el('td', { class: col(v ? v[1] : null), title: k.w }, [k.f ? el('small', {}, [k.f + ' → ']) : '', v ? ten(v[1]) : '–', k.p ? el('em', {}, [k.p + ' exercises']) : '']), dir = v && v[1] < LAI && dayDir(x.k);
-        return dir ? oLai(td, c, s, { ten: x.t, sub: weekOf(x), p: v[1], dir: dir }) : td;
+        return dir ? oLai(td, c, s, { ten: x.t, sub: weekOf(x), p: v[1], dir: dir }) : v ? xemO(td, c, s, x.k) : td;
       }), [el('td', { class: col(a) + ' av' }, [a == null ? '–' : ten(a)])]));
     });
     var ca = avgOf(all), tot = PKC.total(c);

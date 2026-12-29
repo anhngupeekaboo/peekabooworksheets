@@ -7,7 +7,7 @@
   var NOI = document.currentScript.src.replace(/[^\/]*$/, '');
   if (window.PKChay || !window.PKMon) return; window.PKChay = 1;
   /* 🎁 quà của con, 💡 Boo mách cách lấy thêm điểm, 💬 Boo nói và thách đố: nạp cùng chỗ với Boo */
-  ['qua.js?v=6', 'boo-mach.js?v=4', 'boo-noi.js?v=4'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
+  ['qua.js?v=7', 'boo-mach.js?v=5', 'boo-noi.js?v=4'].forEach(function (f) { var s = document.createElement('script'); s.src = NOI + f; document.head.append(s); });
   var giam = matchMedia('(prefers-reduced-motion:reduce)'), CO = 58, hop = null, chay = [], cho = 0, buoc = 0, lan = 0, noiLuc = 0, cau = Math.floor(Math.random() * 8), daNgu = 0, bai = window.PKBAI, lam = 0;
   var DOI = ["I'm so hungry!", 'doi'];   /* 3 ngày chưa làm bài cô giao (PKMon.doi): Boo xanh mặt, áo rách, ôm bụng; bong bóng có nút tới bài còn thiếu */
   var CAU = [['Hello!', 'hello'], ['Hee hee hee!', 'hihi'], ['I love you!', 'love'], ["Let's play!", 'play'], ["You're so smart!", 'smart'], ['High five!', 'five'], ['Give me a hug!', 'hug'], ['I love English!', 'english']];

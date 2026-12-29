@@ -34,6 +34,13 @@ Giáo viên chỉ mở được cấp độ đang dạy, trang danh sách chỉ 
 
 Thêm cấp độ mới: trang sinh từ `lpweb.py`, `lpweb_extra.py` đã có sẵn thẻ script. Đổi cách ghi Grammar, Vocabulary trong bản gốc thì mở thẻ Course outline xem lại, vì các cột được đọc từ chữ trong bảng.
 
+## Mật khẩu in, nhật ký, email cảnh báo
+
+- `assign/print-lock.js`: tab đăng nhập Văn phòng, Dashboard thì in, tải không hỏi mật khẩu; mỗi lần gửi `in_ghi` để máy chủ ghi vào 🧾 Nhật ký thao tác. Giáo viên và người ngoài vẫn phải nhập mật khẩu Văn phòng. Nút in riêng trong khung ẩn thì gọi `PKPrintLock.ghi('in', tên)`.
+- Mock Test Starters đến PET: Văn phòng, Dashboard vào thẳng, chìa do máy chủ trả (`kho_key`, `KHO_DAU` chỉ có trong bản dán). Đổi mật khẩu lớp thì lần nhập đúng đầu tiên cập nhật chìa mới (`kho_luu`).
+- Vẫn hỏi mã: Doanh thu, Tính lương, Hồ sơ trung tâm.
+- Email cảnh báo (`cbXem_` trong `assign/apps-script.gs`): giờ làm ở `CB_GIO`, mức in, tải ở `CB_TAI`. `CB_EMAIL` trong kho phải để `null`.
+
 ## Game trên lớp (`giaovien/game.js`)
 
 Tab 🎮 Game ở trang Teacher: vòng quay gọi tên, magic box, chia đội (đoàn tàu Boo), giữ im lặng (Boo trốn tìm, đo độ to qua micro trong máy, không ghi âm), kho báu (2 đến 6 đội, câu hỏi từ bộ tự nhập, đáp án viết sau dấu `|`), chuyền khoai nóng (nhạc do máy đánh theo nốt trong `NHAC`; chỉ dùng bài tự soạn hoặc đã hết bản quyền), thẻ từ nào biến mất (từ vựng theo Day trong `giaovien/tu/<cấp>.json`, do `python3 tools/game_words.py` tạo từ các bài flashcard; chạy lại sau khi thêm Day hoặc sửa flashcard). Chữ trong game toàn bộ là tiếng Anh. Tên lấy từ danh sách lớp của thầy cô, bộ tự nhập lưu trong máy (localStorage `boo-goi-ten`). Sửa file thì tăng `?v=` trong `giaovien/index.html`.
