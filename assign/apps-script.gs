@@ -1415,8 +1415,8 @@ function booVid_(b, lop) {
     for (var i = 1; i <= Math.min(5, +r[VD.v]); i++) o['video/' + String(r[VD.id]).replace(/[^\w-]/g, '').slice(0, 60) + '/' + i] = 10;
   }); return o;
 }
-/* bài tự luyện thấp hơn cấp của lớp (cô chốt 30/12/2026): thấp hơn 1 cấp thì mỗi part BOO_DUOI gr, thấp hơn nữa thì không ghi. Bài cô giao vẫn tính đủ. Giống mucBai() trong assign/mon-boo.js, sửa thì sửa cả hai */
-var BOO_DUOI = 1;
+/* bài tự luyện thấp hơn cấp của lớp (cô chốt 30/12/2026): thấp hơn 1 cấp thì còn 30% gr (ít nhất 1gr), thấp hơn nữa thì không ghi. Bài cô giao vẫn tính đủ. Giống mucBai() trong assign/mon-boo.js, sửa thì sửa cả hai */
+var BOO_DUOI = 3;   /* 30% của 10gr: trang của bé đã nhân 30%, máy chủ chỉ chặn mức cao nhất */
 function booCap_(s) { return bucCap_(String(s).replace(/^\/peekabooworksheets/, '')) || (/^(tiny|smart|super)|(tiny|smart|super)[\s-]*kids/i.test(s) || /(^|\/)topics\/k(\/|$)/.test(s) ? 0 : 99); }
 function booMuc_(k, lop, giao) {
   if (giao[k] || /^(thach|video)\//.test(k)) return 10; var l = booCap_(lop), c = booCap_(k.replace(/#.*$/, '')); return l === 99 || c >= l ? 10 : c < l - 1 ? 0 : BOO_DUOI;
