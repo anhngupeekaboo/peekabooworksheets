@@ -99,7 +99,7 @@
   function tenLoai(t) { return { ws: 'Con làm xong bài được giao', vid: 'Con làm xong bài và gửi video', tuan: 'Con có tên trên bảng vinh danh tuần', thang: 'Con là ngôi sao của tháng' }[t.loai]; }
   function soBai(b, L) { return (L.length > 1 ? 'các bài ' : 'bài ') + L.map(function (i) { return (String(b.l && b.l[i]).match(/\/bai-(\d+)/) || [0, i + 1])[1]; }).join(', '); }
   function luat() {
-    return el('details', {}, [el('summary', {}, ['Làm sao để có lượt mở quà?']), el('ul', {}, ['Làm xong hết bài cô giao, bài nào cũng đạt từ 90% trở lên. Chưa đạt thì con làm lại tới khi đạt.', 'Lần làm đầu tiên phải từ 50% trở lên, nên con đọc kỹ rồi mới nộp nhé.', 'Làm xong hết bài và gửi video cho cô thì có thêm nhiều món để mở.', 'Top 3 vinh danh tuần và các bạn vinh danh tháng được mở quà xịn hơn.'].map(function (t) { return el('li', {}, [t]); })), el('p', {}, [loa(5)])]);
+    return el('details', {}, [el('summary', {}, ['Làm sao để có lượt mở quà?']), el('ul', {}, ['Làm xong hết bài cô giao, bài nào cũng đạt từ 90% trở lên. Chưa đạt thì con làm lại tới khi đạt.', 'Lần làm đầu tiên phải từ 50% trở lên, nên con đọc kỹ rồi mới nộp nhé.', 'Làm xong hết bài và gửi video cho cô thì có thêm nhiều món để mở.', 'Top 5 vinh danh tuần và các bạn vinh danh tháng được mở quà xịn hơn.'].map(function (t) { return el('li', {}, [t]); })), el('p', {}, [loa(5)])]);
   }
   function mo() {
     if (ban) return; if (!D) { khung('Quà của con', [el('p', { role: 'status' }, ['Boo đang xem quà của con…'])]); xem().then(function () { if (man && !ban) D ? mo() : khung('Quà của con', [el('p', { role: 'status' }, ['Mạng đang chậm. Con đóng lại rồi mở lại sau nhé.'])]); }); return; }
