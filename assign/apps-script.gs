@@ -1287,15 +1287,18 @@ function booNuoi_(d) {
     if (!sh) { sh = ss.insertSheet(BOO_TAB, ss.getNumSheets()); sh.getRange(1, 1, 1, BOO_HEAD.length).setValues([BOO_HEAD]).setFontWeight('bold').setBackground('#fff1c2'); sh.setFrozenRows(1); }
     var n = sh.getLastRow() - 1, ten = n > 0 ? sh.getRange(2, 1, n, 2).getValues() : [], khoa = vnKey_(b[0]) + '|' + vnKey_(b[2]), r = -1;
     for (var i = 0; i < ten.length; i++) if (vnKey_(ten[i][0]) + '|' + vnKey_(ten[i][1]) === khoa) { r = i + 2; break; }
-    var cu = {}, ten2 = [], moi = d.mon && typeof d.mon === 'object' ? d.mon : {}, doi = false, nang = 0;
-    if (r > 0) try { var hai = sh.getRange(r, 6, 1, 2).getValues()[0]; cu = JSON.parse(hai[0]) || {}; ten2 = JSON.parse(hai[1] || '[]'); } catch (e) { return { ok: false }; }
+    var cu = {}, ten2 = [], an = 0, moi = d.mon && typeof d.mon === 'object' ? d.mon : {}, doi = false, nang = 0;
+    if (r > 0) try { var hai = sh.getRange(r, 5, 1, 3).getValues()[0]; an = +new Date(hai[0]) || 0; cu = JSON.parse(hai[1]) || {}; ten2 = JSON.parse(hai[2] || '[]'); } catch (e) { return { ok: false }; }
     Object.keys(moi).slice(0, 2000).forEach(function (k) { var v = Math.floor(+moi[k]); if (/^[\w\/#.%-]{1,140}$/.test(k) && k !== '__proto__' && v >= 1 && v <= 10 && v > (cu[k] || 0)) { cu[k] = v; doi = true; } });
     try { var vb = booVid_(b, o.lop); Object.keys(vb).forEach(function (k) { if (!cu[k]) { cu[k] = vb[k]; doi = true; } }); } catch (e) { console.error(e); }
     if (Array.isArray(d.ten)) { var t3 = d.ten.slice(0, 200).map(function (x) { return clean_(x, 12).replace(/[<>&"]/g, ''); }); if (JSON.stringify(t3) !== JSON.stringify(ten2)) { ten2 = t3; doi = true; } }
     var s = JSON.stringify(cu); if (s.length > 48000) return { ok: false };   /* một ô chỉ chứa 50.000 ký tự */
     Object.keys(cu).forEach(function (k) { nang += cu[k]; });
+    var luc = Math.min(+d.an || 0, Date.now());   /* lần cuối bé làm bài trên máy đang gửi: làm lại không thêm gr vẫn tính, để máy khác không báo Boo đói */
+    if (doi) an = Date.now();
     if (doi) sh.getRange(r > 0 ? r : sh.getLastRow() + 1, 1, 1, BOO_HEAD.length).setValues([[b[0], b[2], o.lop, nang, new Date(), s, JSON.stringify(ten2)]]);
-    return { ok: true, mon: cu, ten: ten2 };
+    else if (r > 0 && luc > an + 36e5) { an = luc; sh.getRange(r, 5).setValue(new Date(luc)); }
+    return { ok: true, mon: cu, ten: ten2, an: an };
   } finally { lock.releaseLock(); }
 }
 
@@ -1341,7 +1344,7 @@ function quaDong_(ss, be) {   /* các dòng kết quả gần đây của bé */
   return out;
 }
 function quaDuong_(u) { return String(u || '').replace(/^https?:\/\/[^\/]+/, '').replace(/[?#].*$/, '').replace(/index\.html$/, '').toLowerCase(); }
-/* d.bai: các phần bài cô giao mà máy của bé đã làm xong: [{ r: địa chỉ, t: tên, l: [địa chỉ từng bài] }]; d.cam = 1: xem cả bài luyện thi được giao (tab Bài đã giao).
+/* d.bai: các phần bài cô giao mà máy của bé đã làm xong: [{ r: địa chỉ, t: tên, l: [địa chỉ từng bài] }].
    Trả về luot: lượt đang chờ quay, qua: các món đã trúng, kho: các món còn trong kho, bai: từng phần còn thiếu gì */
 function quaXem_(d) {
   var be = quaBe_(d); if (!be) return { ok: false };
@@ -1373,22 +1376,7 @@ function quaXem_(d) {
     var D = B.every(function (x) { return co['bai|' + x.r]; }) ? [] : quaDong_(SpreadsheetApp.getActiveSpreadsheet(), be).filter(function (r) { return !isExam_(r[C.url]) && String(r[C.gv]).trim(); });
     B.forEach(function (x) { xet('bai|' + x.r, x.t, x.l.map(function (p) { return quaCham_(D.filter(function (r) { return quaDuong_(r[C.url]) === p; }), D.length ? lay() : {}); }), x.r); });
   }
-  if (d.cam) try {
-    var ss = examBook_(false), nhom = {}, E = null;
-    giaoRows_(ss && ss.getSheetByName(GIAO_TAB)).forEach(function (r) {
-      if (!(vnKey_(r[G.name]) === vnKey_(be.ten) || sameClass_(r[G.cls], be.lop) && be.nick && vnKey_(r[G.nick]) === vnKey_(be.nick))) return;
-      if (!(r[G.at] instanceof Date) || +r[G.at] < +new Date() - 45 * 864e5) return; var k = String(r[G.id]).replace(/-[^-]*$/, ''); if (k) (nhom[k] = nhom[k] || []).push(r);
-    });
-    Object.keys(nhom).slice(-8).forEach(function (k) {
-      var N = nhom[k], khoa = 'giao|' + k; if (!N.some(function (r) { return r[G.done]; })) return;
-      if (!E && !co[khoa]) E = quaDong_(ss, be);
-      xet(khoa, clean_(N[0][G.task], 90) + (N.length > 1 ? ' và ' + (N.length - 1) + ' bài nữa' : ''), N.map(function (r) {
-        if (!(r[G.done] instanceof Date)) return { xong: false, f: 1, b: 1, tu: '9', den: '' };
-        var o = quaCham_((E || []).filter(function (x) { return +x[C.date] >= +r[G.at] - 6e4 && urlIn_(x[C.url], r[G.url]); }), lay()); if (o.xong) return o;
-        var q = +r[G.total] > 0 && r[G.last] !== ''; return { xong: true, f: q ? +r[G.first] / +r[G.total] : 1, b: q ? Math.max(+r[G.first], +r[G.last]) / +r[G.total] : 1, tu: ymd_(r[G.done]), den: ymd_(r[G.done]) };
-      }), '');
-    });
-  } catch (e) { console.error(e); }
+  /* bài Cambridge, IELTS cô giao: chỉ cộng gr cho Boo, không có lượt quay (cô chốt 29/12/2026). Lượt đã có từ trước (khoá giao|…) vẫn giữ */
   /* đã có lượt quà nhóm 1 mà chưa quay, nay cô ghi nhận thêm video: đổi thành lượt nhóm 1 và 2 */
   L.forEach(function (r) { if (r[QL.st] === 'Chờ quay' && r[QL.loai] === 'ws' && /^(bai|giao)\|/.test(r[QL.khoa])) { var v = layVid(r[QL.tu]); if (v) { r[QL.loai] = 'vid'; r[QL.vid] = v; len.push(r); } } });
   if (them.length || len.length) pdKhoa_(function () {
