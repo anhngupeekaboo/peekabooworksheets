@@ -708,6 +708,19 @@ function lockView(app,done){
  const go=async()=>{err.textContent='Opening…';try{await V.unlock(inp.value);done()}catch(e){err.textContent='Wrong password, please try again!'}};
  b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
  app.append(h('section',{class:'card lock'},h('img',{src:BOO+'wink.png',class:'lockm',alt:''}),h('h2',{style:'justify-content:center'},OPT.title||'Peekaboo Test Bank'),h('p',{},'Enter the class password to open this test.'),inp,b,err));inp.focus()}
+/* Tab đang đăng nhập Giáo viên, Văn phòng hoặc Dashboard: mở thẳng, không hỏi mật khẩu lớp.
+   Đọc bản riêng ở <kho>/gv/ (tools/kho_gv.py); chìa do Apps Script trả sau khi kiểm tài khoản (kho_key). Lỗi mạng thì về màn hình mật khẩu như cũ. */
+const EP='https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+function staff(){const g=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}};
+ const o=g('pk-office'),t=g('pk-portal');return o&&o.u&&o.p?{gv:o.u,pw:o.p}:t&&t[0]&&t[1]?{gv:t[0],pw:t[1]}:null}
+async function staffVault(base,kho){
+ const s=staff();if(!s)return null;
+ try{const v=new EX.Vault(base+'gv/');if(await v.init())return v;
+  const c=new AbortController(),hen=setTimeout(()=>c.abort(),20000);let j;
+  try{j=await(await fetch(window.PKA_ENDPOINT||EP,{method:'POST',signal:c.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'kho_key',gv:s.gv,pw:s.pw,kho})})).json()}finally{clearTimeout(hen)}
+  if(!j.ok||!j.key)return null;
+  sessionStorage.setItem('pkv-'+v.meta.id,j.key);return await v.init()?v:null}
+ catch(e){console.warn('kho_key',e);return null}}
 async function route(){
  const app=$('#app');B.cleanup&&B.cleanup();B.cleanup=null;app.innerHTML='';
  const hp=(location.hash.replace(/^#\/?/,'')||'').split('/');const r=hp[0];PAPER=hp[1]==='R'?'R':'L';stopClip();
@@ -721,6 +734,6 @@ B.app=async(opt)=>{
  const app=$('#app');
  const start=async()=>{T=await V.json(BASE+'test.json');document.title=T.title+' · PEEKABOO';const t=$('#ttl');if(t)t.textContent=T.title;if(opt.pt){app.innerHTML='';try{await ptView(app)}catch(e){console.error(e);app.append(h('section',{class:'card'},'Could not load the test: '+e.message))}return}window.addEventListener('hashchange',route);route()};
  const hk=(location.hash.match(/[#&]k=([^&]+)/)||[])[1];if(hk)history.replaceState(null,'',location.pathname+location.search);
- try{let ok=await V.init();if(!ok&&hk){try{await V.unlock(decodeURIComponent(hk));ok=true}catch(e){}}if(ok)start();else{app.innerHTML='';lockView(app,start)}}
+ try{let ok=await V.init();if(!ok&&hk){try{await V.unlock(decodeURIComponent(hk));ok=true}catch(e){}}if(!ok&&opt.gv){const v=await staffVault(opt.vault,opt.gv);if(v){V=v;ok=true}}if(ok)start();else{app.innerHTML='';lockView(app,start)}}
  catch(e){app.innerHTML='';app.append(h('section',{class:'card'},'Could not load the test data.'))}};
 })();

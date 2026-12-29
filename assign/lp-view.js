@@ -717,6 +717,8 @@
   }
   function start() { try { run(); } catch (e) { if (window.console) console.error('lp-view', e); } }
   function end(final) { start(); try { post(final); } catch (e) {} show(); }
+  /* link Mini Test: thẻ mới nhận luôn phiên đăng nhập của tab này nên không hỏi mật khẩu lớp (cambridge/assets/bank.js) */
+  D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="cambridge/bank/ket-compact/"]'); if (a) a.rel = 'opener'; }, true);
   if (D.readyState === 'loading') {
     D.addEventListener('readystatechange', function () { if (D.readyState === 'interactive') start(); });   /* trước các script defer (in-script.js) */
     D.addEventListener('DOMContentLoaded', function () { end(false); });
