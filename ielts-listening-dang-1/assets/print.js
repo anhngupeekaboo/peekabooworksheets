@@ -47,7 +47,7 @@ function setup(){
   const card=s.closest('.card');if(!letters&&card&&!card.querySelector('.pbank')){const bk=el('div','pbank','<b>Options:</b> '+opts.map(o=>'<span>'+o+'</span>').join(''));const box=s.closest('.mt,.qs,.fl')||s.closest('.q');box.before(bk)}});
 }
 const HASH='49ec004f3f4e79dbc45d09ef218b6efc2718996c122fb773566cb561246d5c1f';
-function teacherOK(){try{return sessionStorage.getItem('pkT')==='1'}catch(e){return false}}
+function teacherOK(){try{return sessionStorage.getItem('pkT')==='1'||!sessionStorage.getItem('pka-assign')&&!!(JSON.parse(sessionStorage.getItem('pk-office'))||{}).p}catch(e){return false}}
 async function checkPw(v){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pk-ielts:'+String(v).trim()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===HASH}catch(e){return false}}
 function label(x){const p=x.previousElementSibling;if(p&&p.classList.contains('gn'))return p.textContent;const q=x.closest('.q,.tcell,.seg');const n=q&&q.querySelector('.qn');return n?n.textContent:''}
 function buildKey(mode){
