@@ -1415,6 +1415,13 @@ function booVid_(b, lop) {
     for (var i = 1; i <= Math.min(5, +r[VD.v]); i++) o['video/' + String(r[VD.id]).replace(/[^\w-]/g, '').slice(0, 60) + '/' + i] = 10;
   }); return o;
 }
+/* bài tự luyện thấp hơn cấp của lớp (cô chốt 30/12/2026): thấp hơn 1 cấp thì mỗi đề, mỗi Day chỉ tính gr 1 part, thấp hơn nữa thì không ghi. Bài cô giao vẫn tính đủ. Giống thap() trong assign/mon-boo.js, sửa thì sửa cả hai */
+function booCap_(s) { return bucCap_(String(s).replace(/^\/peekabooworksheets/, '')) || (/^(tiny|smart|super)|(tiny|smart|super)[\s-]*kids/i.test(s) || /(^|\/)topics\/k(\/|$)/.test(s) ? 0 : 99); }
+function booNhom_(k) { return /#\/t\//.test(k) ? k.replace(/\/(p|full)\/.*$/, '') : k.replace(/#.*$/, '').replace(/\/bai-[^\/]+(\/cao)?\/?$/, ''); }
+function booThap_(k, lop, cu, giao, nhom) {
+  if (cu[k] || giao[k] || /^(thach|video)\//.test(k)) return false; var l = booCap_(lop), c = booCap_(k.replace(/#.*$/, '')); if (l === 99 || c >= l) return false;
+  return c < l - 1 || !!nhom[booNhom_(k)];
+}
 function booNuoi_(d) {
   var o = vwLop_(d.lop), b = vwBe_(o, d); if (!b) return { ok: false };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
@@ -1425,7 +1432,8 @@ function booNuoi_(d) {
     for (var i = 0; i < ten.length; i++) if (vnKey_(ten[i][0]) + '|' + vnKey_(ten[i][1]) === khoa) { r = i + 2; break; }
     var cu = {}, ten2 = [], an = 0, moi = d.mon && typeof d.mon === 'object' ? d.mon : {}, doi = false, nang = 0;
     if (r > 0) try { var hai = sh.getRange(r, 5, 1, 3).getValues()[0]; an = +new Date(hai[0]) || 0; cu = JSON.parse(hai[1]) || {}; ten2 = JSON.parse(hai[2] || '[]'); } catch (e) { return { ok: false }; }
-    Object.keys(moi).slice(0, 2000).forEach(function (k) { var v = Math.floor(+moi[k]); if (/^[\w\/#.%-]{1,140}$/.test(k) && k !== '__proto__' && v >= 1 && v <= 10 && v > (cu[k] || 0)) { cu[k] = v; doi = true; } });
+    var nhom = {}, giao = {}, bo = []; Object.keys(cu).forEach(function (k) { nhom[booNhom_(k)] = 1; }); (Array.isArray(d.giao) ? d.giao : []).slice(0, 2000).forEach(function (k) { giao[String(k)] = 1; });
+    Object.keys(moi).slice(0, 2000).forEach(function (k) { var v = Math.floor(+moi[k]); if (/^[\w\/#.%-]{1,140}$/.test(k) && k !== '__proto__' && v >= 1 && v <= 10 && v > (cu[k] || 0)) { if (booThap_(k, o.lop, cu, giao, nhom)) { bo.push(k); return; } cu[k] = v; nhom[booNhom_(k)] = 1; doi = true; } });
     try { var vb = booVid_(b, o.lop); Object.keys(vb).forEach(function (k) { if (!cu[k]) { cu[k] = vb[k]; doi = true; } }); } catch (e) { console.error(e); }
     if (Array.isArray(d.ten)) { var t3 = d.ten.slice(0, 200).map(function (x) { return clean_(x, 12).replace(/[<>&"]/g, ''); }); if (JSON.stringify(t3) !== JSON.stringify(ten2)) { ten2 = t3; doi = true; } }
     var s = JSON.stringify(cu); if (s.length > 48000) return { ok: false };   /* một ô chỉ chứa 50.000 ký tự */
@@ -1434,7 +1442,7 @@ function booNuoi_(d) {
     if (doi) an = Date.now();
     if (doi) sh.getRange(r > 0 ? r : sh.getLastRow() + 1, 1, 1, BOO_HEAD.length).setValues([[b[0], b[2], o.lop, nang, new Date(), s, JSON.stringify(ten2)]]);
     else if (r > 0 && luc > an + 36e5) { an = luc; sh.getRange(r, 5).setValue(new Date(luc)); }
-    return { ok: true, mon: cu, ten: ten2, an: an };
+    return { ok: true, mon: cu, ten: ten2, an: an, bo: bo };
   } finally { lock.releaseLock(); }
 }
 /* 🧧 Vườn Boo (vuon-boo/, máy chủ riêng vuon-boo/may-chu/api.php). VUON_KHOA: khoá chung của hai máy chủ, để null trong kho.

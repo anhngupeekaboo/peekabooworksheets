@@ -57,7 +57,7 @@ function dongBo(): string {
     sangThang(); xepHang();
     $c = curl_init($CH['ep']); curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode(['type' => 'vuon_ds', 'khoa' => $CH['khoa']]), CURLOPT_HTTPHEADER => ['Content-Type: text/plain;charset=utf-8'], CURLOPT_FOLLOWLOCATION => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 90]);
     $r = json_decode((string)curl_exec($c), true); if (empty($r['ok']) || empty($r['hs']) || !is_array($r['hs'])) { kv('db_loi', date('c')); return 'lỗi'; }
-    $t = date('Y-m'); $dau = kv('db_xong') === null; $luot = time(); $S = db()->prepare('INSERT INTO boo(id,l,n,goi,nick,khop,lop,gv,cap,nang,goc,thang,an,hd,luot) VALUES(?,"h",?,?,?,?,?,?,?,?,?,?,?,1,?) ON DUPLICATE KEY UPDATE n=VALUES(n),goi=VALUES(goi),nick=VALUES(nick),khop=VALUES(khop),lop=VALUES(lop),gv=VALUES(gv),cap=VALUES(cap),nang=GREATEST(nang,VALUES(nang)),an=GREATEST(an,VALUES(an)),hd=1,luot=VALUES(luot)');
+    $t = date('Y-m'); $dau = kv('db_xong') === null; $luot = time(); $S = db()->prepare('INSERT INTO boo(id,l,n,goi,nick,khop,lop,gv,cap,nang,goc,thang,an,hd,luot) VALUES(?,"h",?,?,?,?,?,?,?,?,?,?,?,1,?) ON DUPLICATE KEY UPDATE n=VALUES(n),goi=VALUES(goi),nick=VALUES(nick),khop=VALUES(khop),lop=VALUES(lop),gv=VALUES(gv),cap=VALUES(cap),nang=VALUES(nang),an=GREATEST(an,VALUES(an)),hd=1,luot=VALUES(luot)');
     db()->beginTransaction();
     foreach ($r['hs'] as $h) {   /* [mã, tên gọi, nickname, [các lớp], lớp, giáo viên, gr, lần cuối làm bài (giây)] */
       [$id, $goi, $nick, $lops, $lop, $gv, $nang, $an] = $h; $nang = max(0, (int)$nang);
