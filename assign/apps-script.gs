@@ -1316,7 +1316,8 @@ function vuonDs_(d) {
     ro[k].forEach(function (b) {
       var key = vnKey_(b[0]) + '|' + vnKey_(b[2]), g = nang[key] || [0, 0], h = o[key];
       if (!h) { h = o[key] = [hex_(Utilities.computeHmacSha256Signature(key, VUON_KHOA)).slice(0, 16), b[1], b[2], [], '', '', g[0], g[1]]; L.push(h); }
-      h[3].push(k); if (!h[4] || x && !h[5]) { h[4] = x ? x.lop : k; h[5] = x && x.gv || ''; }
+      h[3].push(k); var kS = k.replace(/(STARTER|MOVER|FLYER)(?!S)/, '$1S'); if (kS !== k) h[3].push(kS);   /* fbKey_ bỏ chữ S (FLYERB6), máy chủ vườn so FLYERSB6 */
+      if (!h[4] || x && !h[5]) { h[4] = x ? x.lop : k; h[5] = x && x.gv || ''; }
     });
   });
   return { ok: true, hs: L };
