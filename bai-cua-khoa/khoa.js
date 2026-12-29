@@ -11,7 +11,7 @@
   function gon(s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function tb(anh, t, nut) { app.innerHTML = '<div class="tb"><img src="../theme/boo/' + anh + '.png" alt=""><p>' + t + '</p>' + (nut ? '<button type="button" id="nt">' + nut[0] + '</button>' : '') + '</div>'; if (nut) $('nt').onclick = nut[1]; }
-  function cho() { return new Promise(function (ok) { var n = 0, t = setInterval(function () { if (window.PKMon && window.PKC || ++n > 80) { clearInterval(t); ok(); } }, 100); if (!window.PKMon) { var s = document.createElement('script'); s.src = '../assign/mon-boo.js?v=12'; document.head.append(s); } }); }
+  function cho() { return new Promise(function (ok) { var n = 0, t = setInterval(function () { if (window.PKMon && window.PKC || ++n > 80) { clearInterval(t); ok(); } }, 100); if (!window.PKMon) { var s = document.createElement('script'); s.src = '../assign/mon-boo.js?v=13'; document.head.append(s); } }); }
   /* cấp độ của lớp → tên lộ trình trong days.json */
   function lo(c) { var s = String(c.lop).toUpperCase().replace(/^\s*BỔ TRỢ\s+/, '').replace(/(\b[A-D])\d+\b.*$/, '$1').trim().toLowerCase().replace(/\s+/g, '-'), r = window.PKC ? PKC.road(c) : ''; return D[s + r] ? s + r : D[s] ? s : D['grf-' + s] ? 'grf-' + s : ''; }
   function lopCua(cls) {
@@ -34,7 +34,7 @@
   /* bài cô giao trong 45 ngày: chưa xong trước, xong rồi thì gom một dòng (assign/bai-giao.js) */
   function giao() {
     var L = window.PKGiao && PKGiao.ds || [], C = L.filter(function (x) { return !x.xong; }), X = L.length - C.length, d = function (t) { t = new Date(t); return t.getDate() + '/' + (t.getMonth() + 1); }; if (!L.length) return '';
-    return '<section class="giao"><h2>Bài cô giao</h2>' + (C.length ? C.map(function (x) { return '<a data-g="1" href="' + chu(x.href) + '"><span><b>' + chu(x.t) + '</b><small>' + (x.lai ? 'Cô giao làm lại ' : 'Giao ') + d(x.at) + (x.han ? ', hạn ' + d(x.han + 'T12:00') : '') + (x.n > 1 ? ', đã làm ' + x.x + '/' + x.n + ' bài' : '') + '</small></span><i>' + (x.x ? 'Làm tiếp' : 'Làm bài') + '</i></a>'; }).join('') : '<p>Con làm xong hết bài cô giao rồi. Giỏi quá!</p>') + (C.length && X ? '<p>Con đã làm xong ' + X + ' bài khác cô giao.</p>' : '') + '</section>';
+    return '<section class="giao"><h2>Bài cô giao</h2>' + (C.length ? C.map(function (x) { return '<a data-g="1" href="' + chu(x.href) + '"><span><b>' + chu(x.t) + '</b><small>' + (x.lai ? 'Cô giao riêng cho con ' : 'Giao ') + d(x.at) + (x.han ? ', hạn ' + d(x.han + 'T12:00') : '') + (x.n > 1 ? ', đã làm ' + x.x + '/' + x.n + ' bài' : '') + '</small></span><i>' + (x.x ? 'Làm tiếp' : 'Làm bài') + '</i></a>'; }).join('') : '<p>Con làm xong hết bài cô giao rồi. Giỏi quá!</p>') + (C.length && X ? '<p>Con đã làm xong ' + X + ' bài khác cô giao.</p>' : '') + '</section>';
   }
   function ve() {
     var L = ds(), h = get('pka-hs'), ex = L.reduce(function (a, d) { return a + d.ex.length; }, 0), xg = L.reduce(function (a, d) { return a + d.xong; }, 0), con = L.filter(function (d) { return !d.het; }).length, moi = gon(get('pk-khoa-moi')) === gon(lop.lop), V = loc && moi ? L.filter(function (d) { return !d.het; }) : L;

@@ -72,8 +72,8 @@
   function addCss() { if (!document.getElementById('pkt-css')) { var s = el('style', { id: 'pkt-css' }); s.textContent = css; document.head.append(s); } }
   function box(kids) {
     var b = el('div', { class: 'pkt-box', role: 'dialog', 'aria-modal': 'true' }, kids), bg = el('div', { class: 'pkt-bg' }, [b]);
-    b.close = function () { bg.remove(); document.removeEventListener('keydown', esc); }; function esc(e) { if (e.key === 'Escape') b.close(); }
-    bg.onclick = function (e) { if (e.target === bg) b.close(); }; document.addEventListener('keydown', esc); document.body.append(bg); return b;
+    b.close = function () { bg.remove(); document.removeEventListener('keydown', esc); }; function esc(e) { if (e.key === 'Escape') { e.preventDefault(); b.close(); } }
+    bg.onclick = function (e) { e.stopPropagation(); if (e.target === bg) b.close(); }; document.addEventListener('keydown', esc); (document.querySelector('dialog.xb[open]') || document.body).append(bg); return b;   /* mở từ Trang của bé (office/be.js): nằm trong hộp đó để không bị che */
   }
 
   /* thêm tên từng người ở Văn phòng vào ô chọn; tài khoản dùng chung đã khoá thì bỏ khỏi danh sách */
@@ -264,7 +264,7 @@
     var nho = el('div', { 'aria-live': 'polite' }), diem = {}, due = el('input', { id: 'pkt-d', type: 'date' }), err = el('div', { class: 'pkt-err', role: 'alert' }), out = el('div'), go = el('button', { class: 'pkt-b', type: 'button' }, '📤 Giao bài');
     var d = new Date(Date.now() + 3 * 864e5), z = function (n) { return ('0' + n).slice(-2); }; due.value = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
     var khoO = el('div'), KH = null;
-    var b = box([el('h3', {}, h.kho ? '🎓 Giao bài Peekaboo Cambridge' : '📤 Giao bài cho học sinh'), el('div', {}, h.kho ? (tu ? 'Lớp ' + tu.lop : '') : h.one ? h.one.t : h.name)].concat(h.kho ? [khoO] : h.one ? [] : [el('div', { class: 'lb' }, 'Chọn bài (chọn được nhiều bài)'), items],
+    var b = box([el('h3', {}, h.kho ? '🎓 Giao bài Peekaboo Cambridge' : '📤 Giao bài cho học sinh'), el('div', {}, h.kho ? (tu ? (tu.be ? (tu.be.k || tu.be.ten) + ', lớp ' : 'Lớp ') + tu.lop : '') : h.one ? h.one.t : h.name)].concat(h.kho ? [khoO] : h.one ? [] : [el('div', { class: 'lb' }, 'Chọn bài (chọn được nhiều bài)'), items],
       [el('label', { for: 'pkt-c' }, 'Lớp'), c, own, nmBox, muonO, moreLb, more, nho, el('label', { for: 'pkt-d' }, 'Hạn nộp'), due, err,
         el('div', { class: 'pkt-row' }, [go, el('button', { class: 'pkt-b g', type: 'button', on: function () { b.close(); } }, 'Đóng')]), out]));
     (h.list || []).forEach(function (it) { items.append(chip(it.s, false, function (q) { var on = !picked[it.u]; if (on) picked[it.u] = it; else delete picked[it.u]; q.setAttribute('aria-pressed', String(on)); reset(); nhacBai(); })); });
@@ -340,6 +340,7 @@
     }
     /* 🎓 mở từ bảng Bé sắp thi (office/onthi.js): chọn sẵn đúng bé đó. Không thấy bé trong danh sách thì không chọn ai, để không giao nhầm cả lớp */
     function chonSan() {
+      if (tu && tu.be) { var t = tu.be, m = kids.filter(function (y) { return (y.k || '') === (t.k || '') && (' ' + t.ten).slice(-(y.n || '').length - 1) === ' ' + y.n; }); if (cls.lop !== tu.lop) return; none = m.length !== 1; if (!none) who[m[0].n + '|' + m[0].k] = m[0]; return; }   /* mở từ Trang của bé: chọn sẵn bé đó */
       var x = get(SS, 'pkt-be'); if (!x || location.pathname.indexOf('/cambridge/' + String(x.cap).toLowerCase() + '/') < 0 || (cls.ot ? x.ot !== cls.ot : x.lop !== cls.lop)) return;
       var k = kids.filter(function (y) { return y.n === x.n && y.k === x.k; })[0]; none = !k; if (k) who[k.n + '|' + k.k] = k;
     }
@@ -637,7 +638,7 @@
   }
   function tell() { document.dispatchEvent(new CustomEvent('pkt:items')); }   /* ô lớp (giaovien/cls.js) vẽ lại checklist bài Cambridge */
   function bell() {
-    var s = staff(); if (!s || window.parent !== window && !window.PK_XEM) return; addCss(); if (!window.PKBe && !document.getElementById('xb-js')) document.head.append(el('script', { id: 'xb-js', src: ROOT + 'office/be.js?v=2' }));   /* PK_XEM: Dashboard xem màn hình giáo viên */
+    var s = staff(); if (!s || window.parent !== window && !window.PK_XEM) return; addCss(); if (!window.PKBe && !document.getElementById('xb-js')) document.head.append(el('script', { id: 'xb-js', src: ROOT + 'office/be.js?v=3' }));   /* PK_XEM: Dashboard xem màn hình giáo viên */
     if (!bl) {
       bl = el('button', { type: 'button', class: 'pkt-bell', 'aria-label': 'Thông báo', 'aria-expanded': 'false', on: open }, [el('b'), '🔔']);
       var z = document.querySelector('.zbar'); if (z) z.append(bl); else { bl.classList.add('fx'); document.body.append(bl); document.body.classList.add('pkt-fx'); }
