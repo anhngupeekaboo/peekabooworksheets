@@ -1,5 +1,5 @@
 /* 🗓 CHỌN CA TUẦN: nhân viên văn phòng tự chọn ca cho tuần tới. Bấm vào hàng của mình trong một ngày, chọn 1 trong 5 kiểu ca.
-   Ca được lưu riêng qua Apps Script (type: vc, vc_luu), chưa vào file lịch; admin nhập mật khẩu Tổng để chốt (vc_chot) thì mới ghi vào file.
+   Ca được lưu riêng qua Apps Script (type: vc, vc_luu), chưa vào file lịch; Dashboard hoặc nhân viên văn phòng bấm chốt (vc_chot) thì mới ghi vào file.
    PKChonCa.mount(root, EP, u, p) */
 (function () {
   var TH = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'], LO = 450, HI = 1275, BOO = new URL('../theme/boo/ta.png?v=1', document.currentScript.src).href;
@@ -172,19 +172,15 @@ css();
     }
 
     /* ---------- admin ---------- */
-    function vaoAdmin() {
-      var i = el('input', { type: 'password', placeholder: 'Mật khẩu Tổng', autocomplete: 'off' }), err = el('p', { class: 'lc-err', role: 'alert' }), ok = btn('Vào sửa', null, 'on', { type: 'submit' });
-      var f = el('form', { class: 'cc-p', onsubmit: function (e) { e.preventDefault(); if (!i.value.trim()) return; ok.disabled = true; err.textContent = ''; post({ type: 'vc', tuan: W, gv: 'Tổng', pw: i.value.trim() }).then(function (j) { ok.disabled = false; if (!j.ok) { err.textContent = j.error; return; } admin = true; dlg.close(); take(j); }).catch(function () { ok.disabled = false; err.textContent = 'Mất kết nối, thử lại nhé.'; }); } }, [i, err, el('div', { class: 'lc-a' }, [ok, btn('Huỷ', function () { dlg.close(); })])]);
-      paint(); open([el('h2', {}, ['Admin sửa lịch']), el('p', {}, ['Nhập mật khẩu tài khoản Tổng để sửa ca của mọi người.']), f]);
-    }
+    function vaoAdmin() { admin = true; paint(); }   /* Văn phòng (trừ trợ giảng), Dashboard: không hỏi mật khẩu; máy chủ ghi tên người sửa vào Nhật ký thao tác */
     function khungAdmin(xong) {
-      var i = el('input', { type: 'password', placeholder: 'Mật khẩu Tổng', 'aria-label': 'Mật khẩu Tổng', autocomplete: 'off' }), err = el('p', { class: 'lc-err', role: 'alert' }), chua = S.ten.filter(function (n) { return !S.c[n]; }), mien = ql && u !== 'Tổng', ok = btn(S.chot ? '🔓 Mở lại để sửa' : '🔒 Chốt lịch', null, 'on', { type: 'submit' });
+      var err = el('p', { class: 'lc-err', role: 'alert' }), chua = S.ten.filter(function (n) { return !S.c[n]; }), ok = btn(S.chot ? '🔓 Mở lại để sửa' : '🔒 Chốt lịch', null, 'on', { type: 'submit' });
       return el('div', { class: 'cc-ad' }, [S.chot ? 'Cần đổi lịch đã chốt thì mở lại, sửa xong chốt lần nữa, lịch TA cũng tự cập nhật.' : 'Chốt xong, ca được ghi vào file lịch văn phòng và nhân viên không sửa được nữa. TA cho các buổi test, phụ đạo trong tuần cũng tự chia luôn.' + (chua.length ? ' Chưa chọn: ' + chua.map(show).join(', ') + ', giữ nguyên lịch đang có trong file.' : '') + (S.mail ? ' Đã gửi mail báo lúc ' + S.mail.slice(11) + ' ngày ' + dm(S.mail.slice(0, 10)) + '.' : ''),
         el('form', { onsubmit: function (e) {
-          e.preventDefault(); if (Object.keys(dirty).length || dang) { err.textContent = 'Đợi lưu xong rồi bấm lại nhé.'; return; } if (!mien && !i.value.trim()) { err.textContent = 'Nhập mật khẩu Tổng.'; return; }
+          e.preventDefault(); if (Object.keys(dirty).length || dang) { err.textContent = 'Đợi lưu xong rồi bấm lại nhé.'; return; }
           ok.disabled = true; ok.textContent = 'Đang ghi…'; err.textContent = '';
-          post({ type: 'vc_chot', tuan: W, mk: i.value.trim(), mo: S.chot ? 1 : 0 }).then(function (j) { if (!j.ok) { ok.disabled = false; ok.textContent = 'Thử lại'; err.textContent = j.error; return; } tin = ''; take(j); var b = box.querySelector('.cc-ta'); if (b) b.scrollIntoView({ block: 'center' }); }).catch(function () { err.textContent = 'Mất kết nối, chưa biết đã ghi hay chưa. Tải lại trang để xem.'; });
-        } }, mien ? [ok] : [i, ok]), err]);
+          post({ type: 'vc_chot', tuan: W, mo: S.chot ? 1 : 0 }).then(function (j) { if (!j.ok) { ok.disabled = false; ok.textContent = 'Thử lại'; err.textContent = j.error; return; } tin = ''; take(j); var b = box.querySelector('.cc-ta'); if (b) b.scrollIntoView({ block: 'center' }); }).catch(function () { err.textContent = 'Mất kết nối, chưa biết đã ghi hay chưa. Tải lại trang để xem.'; });
+        } }, [ok]), err]);
     }
     load();
     return { reload: function () { if (!Object.keys(dirty).length) load(W); } };
