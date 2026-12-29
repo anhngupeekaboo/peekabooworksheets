@@ -53,7 +53,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)nhip()});d
 addEventListener('pagehide',()=>{if(toi)V.goi('xem',{ra:1}).catch(()=>{})});
 function khongVao(e){if(e.ma!=='ten'&&e.error){hop('Vườn Boo',`<div class="gi"><img class="hv" alt="" src="hinh/h2.svg"><p>${chu(e.error)}</p></div><button class="c" id="lai">Thử lại</button>`);$('lai').onclick=()=>location.reload();return}
  hop('Con tên gì nhỉ?',`<div class="gi"><img class="hv" alt="" src="hinh/h4.svg"><p>${chu(e.error||'Con chọn lớp và tên để Boo của con vào vườn nhé.')}</p></div><button class="c" id="lai">Chọn tên của con</button><a href="../giaovien/" style="text-align:center;font-weight:800;color:#32469D;padding:10px">Teacher đăng nhập</a>`);
- $('lai').onclick=()=>{try{localStorage.removeItem('pka-hs');localStorage.removeItem('pka-khach');localStorage.removeItem('pk-vuon')}catch(x){}const s=el('script');s.src='../assign/vao-web.js?v=11';document.head.append(s)}}
+ $('lai').onclick=()=>{try{localStorage.removeItem('pka-hs');localStorage.removeItem('pka-khach');localStorage.removeItem('pk-vuon')}catch(x){}const s=el('script');s.src='../assign/vao-web.js?v=12';document.head.append(s)}}
 document.addEventListener('pk:vao',()=>{if(PKMon.ai())location.reload()});
 /* ---- hộp ---- */
 let donHop=null,goc=null,khoaV=0;function dong(){if($('hop').hidden||khoaV)return;if(!toi)return;im();if(donHop)donHop();donHop=null;$('hop').hidden=true;if(goc&&goc.focus)goc.focus({preventScroll:true})}

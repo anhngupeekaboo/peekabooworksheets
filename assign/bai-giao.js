@@ -24,7 +24,8 @@
     var be = window.PKMon && PKMon.be(), B = (get('pk-mon-boo') || {})[be] || {}, M = get('pka-my') || [], ten = String(be || '').toLowerCase(), doi = 0;
     var ds = bai.map(function (x) {
       var thi = /^cambridge\/|^ielts/.test(x.u), gi = GV.indexOf(x.gv), p = x.u.split('#'), arr = [lop, gi >= 0 ? gi : x.gv]; if (thi) arr.push(x.t);
-      var href = location.origin + goc + p[0] + '?b=' + enc(arr) + (p[1] ? '#' + p[1] : ''), r = goc + p[0].replace(/[^\/]*$/, ''), o = { t: x.t, u: x.u, href: href, at: x.at, gv: x.gv, han: x.han || '', thi: thi, n: x.l.length };
+      var href = location.origin + goc + p[0] + '?b=' + enc(arr) + (x.lai ? '&bu=2' : '') + (p[1] ? '#' + p[1] : ''), r = goc + p[0].replace(/[^\/]*$/, ''), o = { t: x.t, u: x.u, href: href, at: x.at, gv: x.gv, han: x.han || '', thi: thi, n: x.l.length };
+      if (x.lai) { o.lai = 1; o.n = 1; o.xong = !!x.xong; o.x = o.xong ? 1 : 0; return o; }   /* cô giao lại bài dưới 80%: xong khi bé nộp lại sau lúc giao (máy chủ wgNop_) */
       if (thi) { o.xong = !!x.xong || !!lam(goc + x.u, B); o.x = o.xong ? 1 : 0; return o; }
       var cu = M.filter(function (y) { return y.r === r && gon(y.c) === gon(lop); })[0]; if (!cu) { cu = { k: r + '|' + lop, r: r, c: lop, t: x.t, first: x.at, at: x.at, tu: x.at, href: href, n: x.l.length, l: x.l, ai: [ten] }; M.push(cu); doi = 1; } else if (cu.bu) { delete cu.bu; cu.tu = x.at; cu.href = href; doi = 1; }
       var K = 'pka-prog:' + r + '|' + cu.c, P = get(K) || {}, them = 0; x.l.forEach(function (q) { if (!P[q] && lam(q, B)) { P[q] = Date.now(); them = 1; } }); if (them) put(K, P);

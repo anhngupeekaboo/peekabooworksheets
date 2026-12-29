@@ -938,7 +938,7 @@
     var h = hocSinh(), G = A || h && { c: h.cls, u: endpoint() }, who = A ? student : h;
     if (!G || !who || !G.u) return;
     var row = { id: st.id, name: who.name, nick: who.nick || '', cls: G.c || '', gv: G.g || '', task: G.t || pageTitle(), part: st.label,
-      first: st.first, latest: st.latest, total: st.total, url: cleanUrl(), tg: st.tg, lan: st.lan && st.lan.join(','),
+      first: st.first, latest: st.latest, total: st.total, url: cleanUrl(), tg: st.tg, lan: st.lan && st.lan.join(','), ct: st.ct,
       level: st.level || (st.level = levelOf()), ppart: st.ppart != null ? st.ppart : (st.ppart = partOf(st.label)) };
     var q = get(LS, 'pka-q') || [];
     q = q.filter(function (r) { return r.row.id !== row.id; });
@@ -1039,7 +1039,7 @@
       if (++t < 15) return; clearInterval(h); var m = get(LS, 'pka-ko') || {}; m[k] = 1; put(LS, 'pka-ko', m); markDone();
     }, 1000);
   }
-  function report(label, stage, score, total, fromDom, elKey, parts) {
+  function report(label, stage, score, total, fromDom, elKey, parts, ct) {
     score = +score; total = +total;
     if (!(total > 0) || !(score >= 0) || score > total) return;
     lastRes = { s: score, t: total };
@@ -1060,6 +1060,7 @@
     if (!st.lan) st.lan = [score]; if (st.tg == null) st.tg = Math.round((Date.now() - mocLam) / 1000); if (stage !== 'final') mocLam = Date.now();
     if (h) { if (h.tg == null) { h.tg = h.tries.length > 1 ? 86400 : st.tg; var all = get(LS, histKey()) || {}; all[norm(location.href)] = h; put(LS, histKey(), all); } st.tg = h.tg; st.lan = h.tries.slice(); }
     if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
+    if (ct || stage !== 'final') st.ct = ct || '';   /* từng câu bé trả lời, để cô xem lại (assign/bai-lam.js, office/be.js) */
     var du = xongTrang(stage, elKey, fromDom); if (du) markDone();
     if (A) ensureName(function () { send(st); }); else send(st);
     if (du) { put(LS, 'pk-noi-cho', Date.now()); if (stage !== 'first' || score === total) document.dispatchEvent(new CustomEvent('pk:xong')); }   /* assign/boo-noi.js đố 3 câu, assign/qua.js xem có lượt mở quà */
@@ -1070,7 +1071,7 @@
     if (d.full) ghiFull(d.full);
     var k = null;
     if (d.el) { if (!d.el.__pkaKey) d.el.__pkaKey = 'el' + (seq++); k = d.el.__pkaKey; }
-    report(labelFor(d), d.stage || 'first', d.score, d.total, false, k, d.parts);
+    report(labelFor(d), d.stage || 'first', d.score, d.total, false, k, d.parts, window.PKBaiLam && !isTeacher() ? PKBaiLam(d.el, +d.total, d.ct, d.items) : '');
   });
 
   /* ---- read scores from pages with their own scripts ---- */
@@ -1149,7 +1150,7 @@
   function opts(list, cur) { return list.map(function (o) { var v = typeof o === 'string' ? o : o[0], t = typeof o === 'string' ? o : o[1]; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join(''); }
   function coTeach(ok, loi) {
     if (window.PKTeach) return ok();
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=23'; sc.onload = ok; if (loi) sc.onerror = loi; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=24'; sc.onload = ok; if (loi) sc.onerror = loi; document.head.appendChild(sc);
   }
   function teacherDialog() {
     var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '';
@@ -1250,7 +1251,7 @@
   function teachMode() {
     var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
     if (!EXAM || !on || window.PKTeach) return;
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=23'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=24'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
   }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
@@ -1444,6 +1445,7 @@
     /* bài giao cho tên cô tự nhập: tên đã lưu trên máy không có trong danh sách thì hỏi lại */
     if (A && A.w && A.only && student && A.w.indexOf(student.name) < 0) student = null;
     booChay();
+    if (A || !isTeacher()) document.head.appendChild(el('script', { src: BASE + 'bai-lam.js?v=1' }));
     if (A) {
       document.documentElement.classList.add('pka-hw');   /* bài được giao: không có nút về trang chủ */
       if (lessonLinks().length && norm(location.href) === A.root) {
@@ -1474,11 +1476,11 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=11'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=12'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;
-      document.head.appendChild(el('script', { src: BASE + 'vao-web.js?v=11' }));   /* nhãn tên giáo viên, văn phòng ở trang chủ */
+      document.head.appendChild(el('script', { src: BASE + 'vao-web.js?v=12' }));   /* nhãn tên giáo viên, văn phòng ở trang chủ */
       try { sessionStorage.setItem(TK, TH); } catch (e) {}
       var bar = el('div', { class: 'pka-tbar' });
       var b = el('button', { type: 'button', class: 'pka-fab', title: 'Tạo link giao bài này cho học sinh' }, '📤 Giao bài');

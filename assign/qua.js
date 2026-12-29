@@ -211,6 +211,7 @@
     var moi = baiXong().some(function (x) { return !cu(x.r); }), cho = nhaBai() ? 6e5 : 36e5; if (!D || moi || Date.now() - D.at > cho) setTimeout(xem, 2500);
   }
   document.addEventListener('pk:vao', dau);
+  var CAM = /\/cambridge\//.test(location.pathname);   /* bài Cambridge: hỏi lại máy chủ để cập nhật gr của Boo */
   /* vừa nộp xong một bài: đợi kết quả gửi lên rồi hỏi máy chủ xem đã đủ lượt chưa */
   document.addEventListener('pk:xong', function () {
     var lan = 0; clearTimeout(cho2); (function kt() { var q = get('pka-q'); if (q && q.length && ++lan < 25) { cho2 = setTimeout(kt, 1000); return; } cho2 = setTimeout(function () { if (CAM || baiXong().some(function (x) { var c = cu(x.r); return !c || !c.co && !c.hong.length; })) xem(); }, 2500); })();

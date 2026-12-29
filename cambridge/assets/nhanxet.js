@@ -70,6 +70,15 @@ EX.loiSai=(part,items)=>{
   if(part.names){lay=lay?'Nối sai chỗ':'';dung=''}   /* chữ cái trên tranh không hiện cho bé, nên không ghi */
   return {code:part.code,part:part.name,no:q.no,hoi:hoi(part,q),lay,dung,loai:l,vi:(LOI[l]?LOI[l]+' ':'')+vi(q)}}).filter(Boolean)};
 
+/* bài làm từng câu cho giáo viên xem lại (assign/bai-lam.js), gọi trước khi hiện đáp án: [[câu hỏi, con trả lời, đúng 1 | sai 0, đáp án]…] */
+EX.baiLam=(part,items)=>{
+ const Q=cauCua(part,items),ds=Object.fromEntries((part.options||[]).filter(Array.isArray)),c=(s,n)=>ngan(chu(s),n);
+ return items.map((it,i)=>{const q=Q[i],ok=it.answered()&&it.correct()?1:0;let lay=layCua(it);if(!q)return ['Câu '+(i+1),c(lay,120),ok];
+  const key=q.colour&&!q.write?q.colour:q.write||q.answer;let dung=String([].concat(key)[0]==null?'':[].concat(key)[0]);
+  if(ds[dung])dung+=' – '+chu(ds[dung]);else if(q.keyText&&/^[A-H]$/.test(dung))dung+=' – '+chu(q.keyText);if(ds[lay])lay+=' – '+chu(ds[lay]);
+  if(q.colour&&!q.write&&key.length>=8&&Array.isArray(key))dung='màu nào cũng được';if(part.names){lay=lay?ok?'Nối đúng':'Nối sai chỗ':'';dung=''}
+  return [(q.no!=null?q.no+'. ':'')+(hoi(part,q)||''),c(lay,120),ok,c(dung,120)]})};
+
 /* ---------- mỗi Part: con làm tốt điều gì · luyện thế nào ---------- */
 const D={
  noi:['Nghe và nối đúng tên với người trong tranh','Nghe kĩ quần áo, hành động và chỗ đứng của từng người rồi mới nối.'],
