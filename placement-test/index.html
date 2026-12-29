@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../cambridge/assets/peek.css?v=2">
 <link rel="stylesheet" href="../cambridge/assets/exam.css?v=4">
-<link rel="stylesheet" href="../cambridge/assets/bank.css?v=10">
+<link rel="stylesheet" href="../cambridge/assets/bank.css?v=11">
 <style>
 .ptf{display:grid;gap:10px;max-width:520px;margin-left:auto;margin-right:auto}.ptf h3{margin:0}
 .ptf input{font:600 18px Nunito,sans-serif;padding:12px 14px;border:2px solid #F2E3A6;border-radius:14px}
@@ -18,10 +18,32 @@
 .ptm .ptools,.ptm .fbm,.ptm .fb{display:none!important}
 .endc .res{margin:10px 0}
 .ptc5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.ptc5 .card{margin:0;border-top:9px solid var(--c);display:grid;gap:8px;align-content:start}.ptc5 h2{color:var(--c);margin:0;font-size:28px}.ptc5 p{margin:0 0 6px}.ptc5 a{font-weight:800;text-align:center;text-decoration:none;color:#32469D;border:2px solid #32469D;border-radius:12px;padding:11px 8px}.ptc5 .b1{background:#32469D;color:#fff}.ptn{text-align:center;font-weight:700;margin:16px 0}
+/* xem cả bài của bé (xem=1) */
+body.ptx .page>.top,body.ptx .zbar,.ptx .fb,.ptx .fbm,.ptx .ptools,.ptx .tmr,.ptx .page main>p,.ptx .pbody>.wc,.ptx .t-colour .pens,.ptx .t-colour .cleft>.wc,.ptx .t-dialogue .wc{display:none!important}
+.ptx .wrap{padding-top:0}.ptx .card.part,.ptx .xdau{max-width:1180px}
+.xbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px 18px;background:#fff;border-bottom:3px solid #F2E3A6;padding:10px 16px;margin:0 calc(50% - 50vw) 18px}
+.xten{display:grid;line-height:1.25;color:#22264A;white-space:nowrap}.xten b{font:800 20px/1.15 "Baloo 2",Nunito,sans-serif}.xten span{font-weight:700;font-size:14.5px;color:#5B5F80}
+.xnav{display:flex;gap:6px;overflow-x:auto;flex:1;padding:2px}.xnav button{flex:none;display:grid;gap:1px;min-width:50px;min-height:44px;align-content:center;border:2px solid #BFE3CF;background:#fff;color:#125C38;border-radius:10px;font:800 15px/1.1 Nunito,sans-serif;padding:4px 8px;cursor:pointer}.xnav button.s{border-color:#E9A3AE;color:#A3172E}.xnav small{font-size:13px;font-weight:700}
+.xnut{display:flex;gap:8px}.xnut .btn{white-space:nowrap;margin:0}.xnut [aria-pressed=true]{background:#A3172E;color:#fff}
+.xdau{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between}.xdau h2{margin:0;font-size:30px}.xdau p{margin:4px 0 0}.xcg{font-weight:700}
+.xdiem{display:flex;flex-wrap:wrap;gap:8px 26px}.xdiem div{display:grid;justify-items:start}.xdiem b{font:800 32px/1 "Baloo 2",Nunito,sans-serif;color:#32469D}.xdiem .d b{color:#C4162F}.xdiem span{font-weight:700;font-size:15px;color:#4A4E6E}
+.kh{position:relative;white-space:nowrap;color:#A3172E}.ptx span.kh{display:inline-block;padding:1px 9px;margin:2px 5px}
+.kh::before{content:"";position:absolute;inset:-5px -6px;border:3px solid #D9152F;border-radius:52% 48% 55% 45%/58% 46% 54% 42%;transform:rotate(-2deg);pointer-events:none;z-index:2}
+.ptx .ch.col button.kh::before,.ptx .bub.drop.kh::before,.ptx .ntc .ch button.kh::before{inset:-5px;border-radius:26px 20px 28px 18px/24px 28px 20px 26px;transform:none}.ptx .gap[hidden]{display:none}
+.xk{color:#0E6B3C;font-weight:900}.xd{display:inline-flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-left:14px;font-weight:800}.xd i{font-style:normal;color:#A3172E}.psg .xd{margin:0 6px 0 4px}
+.ptx .ch{gap:12px}.ptx .ch.col{gap:10px}.ptx .ch button.wrong{background:#fff;color:#A3172E;border-color:#E3E6F2;overflow:visible}.ptx .ch.col button.kh{white-space:normal}.ptx .ch button.right{background:#E2F5EA;color:#0E6B3C;border-color:#1B8A50}.ptx .xo .ch button[aria-pressed=true]{background:#1B7F4F;border-color:#1B7F4F;color:#fff}
+.ptx .ch button.wrong::after{content:none!important}.ptx .qn.kh{display:inline-grid;place-items:center;white-space:normal;color:#fff;overflow:visible;padding:0;margin:4px 8px 4px 4px}.ptx .bub.drop.kh{white-space:normal}
+.ptx .xg{display:inline-block}.ptx .xg.tr .gap{border-style:dashed}.ptx .gap.ok,.ptx .gap:disabled{opacity:1;-webkit-text-fill-color:currentColor}.ptx .qa,.ptx .orow{overflow:visible}
+.xw{white-space:pre-wrap;font:600 18px/2.3 Nunito,sans-serif;background:#FFFDF3;border-radius:14px;padding:12px 20px}.xw .xk{margin-right:5px}.xsl{font-weight:800;margin:0 0 8px}.xtr{color:#A3172E}
+.chisai .part:not(.cosai),.chisai .qa.xo,.chisai .orow.xo,.chisai .qa.ex0{display:none!important}
+.xhet{text-align:center;font-weight:700;color:#5B5F80}
+@media screen and (max-width:900px){.xbar{flex-wrap:wrap}.xnav{order:3;flex-basis:100%}.xnut{margin-left:auto}}
+@media screen and (max-width:560px){.xnut{margin:0;width:100%}.xnut .btn{flex:1;padding-left:6px;padding-right:6px;font-size:15px}}
+@media print{@page{size:A4;margin:11mm}.ptx .page{zoom:.7}.ptx .sbank,.ptx .optbox,.ptx .txt{break-inside:avoid}.ptx .pic.r5pic{max-width:none}.ptx .xbar,.ptx .aud,.ptx .pm{display:none!important}.ptx .card{box-shadow:none;border:0;padding:0 0 5mm;margin:0}.ptx .page,.ptx .wrap{padding:0;margin:0;max-width:none}.ptx,.ptx .page{background:#fff!important}.ptx .qa,.ptx .orow,.ptx figure,.ptx .pic,.ptx .phead,.ptx .rub{break-inside:avoid}.ptx .phead,.ptx .rub,.ptx h3,.ptx h4{break-after:avoid}.ptx *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.ptx .pic.mid{max-width:130mm}.ptx .two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 </style>
 <script src="../cambridge/assets/peek.js?v=2"></script>
-<script src="../cambridge/assets/exam.js?v=4"></script>
-<script src="../cambridge/assets/bank.js?v=18"></script>
+<script src="../cambridge/assets/exam.js?v=35"></script>
+<script src="../cambridge/assets/bank.js?v=19"></script>
 <script src="tests.js?v=1"></script>
 <script src="../assign/print-lock.js?v=1"></script>
 </head>
@@ -44,7 +66,8 @@
     return;
   }
   if (!t) { app.innerHTML = '<section class="card">Không tìm thấy đề. Hỏi lại cô nhé.</section>'; return; }
-  function mo() { BANK.app({ vault: '../cambridge/bank/' + l + '/', test: t, title: 'Placement Test', pt: true, level: l, no: d, g: q.get('g') || '', inDe: q.get('in') === '1', assets: '../cambridge/assets/' }); }
+  var xem = q.get('xem') === '1'; if (xem && /^de-\d\d$/.test(q.get('t') || '')) t = q.get('t');   /* đề bé đã làm, kể cả khi danh sách đề đổi sau này */
+  function mo() { BANK.app({ xem: xem, vault: '../cambridge/bank/' + l + '/', test: t, title: 'Placement Test', pt: true, level: l, no: d, g: q.get('g') || '', inDe: q.get('in') === '1', assets: '../cambridge/assets/' }); }
   if (q.get('tu') !== '1' || /[#&]k=/.test(location.hash)) return mo();
   fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: '{"type":"pt_tu"}' }).then(function (r) { return r.json(); }).then(function (j) { if (!j.key) throw 0; history.replaceState(null, '', location.pathname + location.search + '#k=' + encodeURIComponent(j.key)); mo(); })
     .catch(function () { app.innerHTML = '<section class="card">Chưa mở được đề. Con tải lại trang sau ít phút nhé.</section>'; });
