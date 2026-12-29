@@ -47,7 +47,7 @@
     [].forEach.call(app.querySelectorAll('.loc button'), function (b, i) { b.onclick = function () { loc = i; ve(); }; });
     [].forEach.call(app.querySelectorAll('a[data-g]'), function (a) { a.onclick = function () { PKGiao.mo(a.href); }; });
     /* bé đã chọn tên ở bảng chào: trang Day không hỏi lại tên */
-    $('ds').onclick = function (e) { var a = e.target.closest('a[data-p]'); if (!a) return; var h = get('pka-hs'); try { sessionStorage.setItem('pka-okname', JSON.stringify(new URL(a.href).pathname + '|' + lop.lop)); localStorage.setItem('pka-student', JSON.stringify({ name: h.name, nick: h.nick || h.name, given: h.name, picked: 1 })); } catch (x) {} };
+    $('ds').onclick = function (e) { var a = e.target.closest('a[data-p]'), li = e.target.closest('li'); if (li) return li.closest('.day').querySelector('a').click(); if (!a) return; var h = get('pka-hs'); try { sessionStorage.setItem('pka-okname', JSON.stringify(new URL(a.href).pathname + '|' + lop.lop)); localStorage.setItem('pka-student', JSON.stringify({ name: h.name, nick: h.nick || h.name, given: h.name, picked: 1 })); } catch (x) {} };
   }
   function mo() {
     var h = get('pka-hs'), L = ++lan;
