@@ -167,6 +167,8 @@ https://anhngupeekaboo.github.io/peekabooteacher/ — giáo viên chọn tên + 
 
 **Video và tài liệu Drive:** `assign/drive-view.js` mở link Drive (và link YouTube có class `vid`, `vd`, `pka-vd`) trong khung nổi ngay trên trang, không sang Drive. `assign.js` tự nạp; trang không dùng `lookup.js` phải tự thêm thẻ script. Link thư mục phải khai các video trong `FOLDERS`. File mới trên Drive phải tắt quyền tải của người xem (Chia sẻ → bánh răng).
 
+**🎓 Assign from Peekaboo Cambridge** (`PKTeach.assign({ lop })`, `kho()` trong `assign/teach.js`): hộp giao bài Cambridge mở ngay trên trang quản lý, từ hộp Assign homework (Office, Dashboard) hoặc ô lớp (Teacher). Cùng một hộp với nút 📤 Giao bài trên web Cambridge: chọn nhiều part, nhiều đề, hoặc full đề (mỗi kĩ năng một link), tối đa 20 bài một lần; số ✓ là số bé đã làm. Danh mục đề ở `cambridge/giao.json`, do `python3 tools/search_index.py` tạo, chạy lại sau khi thêm bài.
+
 **Mini Test KET Compact** (`cambridge/bank/ket-compact/`): học sinh nhập mật khẩu lớp; tab đang đăng nhập Giáo viên, Văn phòng, Dashboard thì mở thẳng. Tài khoản đọc bản riêng ở `gv/`, chìa do Apps Script trả (`kho_key`, `khoKey_`). Sửa đề thì cập nhật cả hai: kho học sinh như cũ, rồi `python3 tools/kho_gv.py ket-compact`.
 
 **Mật khẩu in và tải:** `assign/print-lock.js` hỏi mật khẩu trước mọi lần in (nút in, Ctrl/⌘+P) và mọi link tải .pdf/.docx/.pptx, kể cả khi đã đăng nhập văn phòng. Mật khẩu là của tài khoản `Văn phòng` (đang đăng nhập `Tổng` thì dùng mật khẩu Tổng), đổi ở tab "🔐 Tài khoản GV". Nhập đúng dùng được tới khi đóng hoặc tải lại trang; nhập sai không bị khoá. `assign.js` tự nạp file này; trang mới không dùng `lookup.js` phải tự thêm thẻ script.
