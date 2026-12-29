@@ -179,7 +179,7 @@
     },
     mount: function (root, o) { addCss(); root.classList.add('ec'); roots.push([root, o || {}]); veDs(root, o || {}); },
     dai: function (root) { addCss(); root.classList.add('ec', 'ec-dai'); dais.push([root]); veDai(root); },
-    ngay: function (d, F) { return S ? S.items.filter(function (x) { return x.d === d && !F.lv && (!F.gv || x.gv === F.gv); }).sort(sap) : []; },   /* Club gộp nhiều cấp độ: đang lọc cấp độ thì không hiện */
+    ngay: function (d, F) { return S ? S.items.filter(function (x) { return x.d === d && !F.lv && (!F.gv || x.gv === F.gv) && (!F.tim || F.match(x.gv, 'english club')); }).sort(sap) : []; },   /* Club gộp nhiều cấp độ: đang lọc cấp độ thì không hiện */
     o: function (x) { return el('button', { type: 'button', class: 'ec-o', onclick: function () { hocSinh(x); } }, [el('h3', {}, '🎈 ENGLISH CLUB'), el('p', { style: 'font-weight:800' }, ms(x.gv)), el('p', {}, 'Chủ đề: ' + x.cd), el('p', {}, x.hs.length + ' bé đăng ký')]); },
     theo: function (cb) { addCss(); theo.push(cb); },
     tao: function () { form(); }, tinDk: tinDk, linkBt: linkBt

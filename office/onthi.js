@@ -73,7 +73,7 @@
     return el('button', { type: 'button', class: 'ot-o', title: 'Bấm để xem timeline và kết quả', onclick: function (e) { e.stopPropagation(); xem(g.id); } }, [el('b', {}, ten(g) + ' [' + g.si + ' bé]'), el('span', {}, co(g) + (g.p ? ' · ' + g.p : '')), el('span', {}, 'Còn ' + gap(d, c) + ' ngày là thi'), el('span', { class: 'k' }, kq(g))]);
   }
   /* mục Lớp học hôm nay (office/board.js, tong/dash.js): các buổi ôn của ngày d theo bộ lọc F (office/loc.js); trang giáo viên chỉ có nhóm cô đang hỗ trợ */
-  function ngay(d, F) { return L.filter(function (g) { return coBuoi(g, d) && (g.sua || g.ht) && (!F.lv || F.lv === g.cap) && (!F.gv || F.gv === g.gv); }); }
+  function ngay(d, F) { return L.filter(function (g) { return coBuoi(g, d) && (g.sua || g.ht) && (!F.lv || F.lv === g.cap) && (!F.gv || F.gv === g.gv) && (!F.tim || F.match(g.gv, g.cap)); }); }
   /* tên ca trong bảng keys của trang: trùng giờ bắt đầu thì nằm chung ca với các lớp */
   function gioCa(g, keys) { return keys.filter(function (k) { return phut(k) && phut(k) === phut(g.gio); })[0] || g.gio; }
   function the(g, d) {
