@@ -300,7 +300,7 @@ function pwChange_(d) {
    Nhóm: 'ad' = quản lý, chạy như tài khoản "Tổng" (vào Dashboard và Văn phòng, mỗi người một tên trong nhật ký); 'vp' = nhân viên văn phòng, đủ quyền Văn phòng; 'ta' = trợ giảng, chỉ các lệnh trong TK_TA. Thêm lệnh mới cho trợ giảng thì phải ghi vào TK_TA. */
 var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Mật khẩu', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
 var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { ad: 'Quản lý', vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
-var TK_TA = ['login', 'lp_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
+var TK_TA = ['login', 'lp_key', 'kho_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
   'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo'];
 function tkRows_() { var sh = secretTab_(TK_TAB), n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, TK_HEAD.length).getDisplayValues() : []; }
 function tkGhi_(i, o) { var sh = secretTab_(TK_TAB); Object.keys(o).forEach(function (k) { sh.getRange(i + 2, TK[k] + 1).setNumberFormat('@').setValue(o[k]); }); }
@@ -510,6 +510,14 @@ function lpKey_(d) {
   if (!duoc) return { ok: false, khong: 1, error: 'Lesson plan này không thuộc lớp của bạn. Nếu bạn dạy thay hoặc dạy phụ đạo, nhờ văn phòng ghi tên bạn vào lịch rồi mở lại nhé.' };
   if (!vai) try { if (pngKhoaCap_(gv, cap)) return { ok: false, khong: 1, error: 'Lớp này còn phiếu nhận xét trễ hạn nên đang khoá. Cô nộp phiếu, hoặc nhập lý do ở trang giáo viên để Dashboard mở lại nhé.' }; } catch (e) { console.error(e); }
   return { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature(s, goc)) };
+}
+/* Kho Mini Test (cambridge/bank/<kho>/gv/, tools/kho_gv.py): tài khoản nào đăng nhập đúng cũng mở được, không cần mật khẩu lớp */
+var KHO_GV = ['ket-compact'];
+function khoKey_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var k = String(d.kho || ''), goc = lpGoc_();
+  if (KHO_GV.indexOf(k) < 0 || !goc) return { ok: false, error: 'Không có kho đề này.' };
+  return { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature('kho:' + k, goc)) };
 }
 /* ===== Hạn phiếu nhận xét sau mỗi buổi TEST =====
    Mỗi buổi có chữ TEST trong Lịch dạy (giữa khoá và cuối khoá) → cô có 7 ngày hoàn thành phiếu nhận xét, bấm "Hoàn thành" trên trang giáo viên.
@@ -2300,6 +2308,7 @@ function traLoi_(e) {
   if (d.type === 'tk_chung') return json_(tkChungDat_(d));
   if (d.type === 'in_mk') return json_(inMk_(d));
   if (d.type === 'lp_key') return json_(lpKey_(d));
+  if (d.type === 'kho_key') return json_(khoKey_(d));
   if (d.type === 'lp_thay') return json_(lpThay_(d));
   if (d.type === 'photo') return json_(photoSave_(d));
   if (d.type === 'results') return json_(results_(d));

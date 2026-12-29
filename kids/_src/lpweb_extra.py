@@ -216,6 +216,8 @@ def slide_link(slug, v):
     if k in slides.DECKS and slides.count(k): return slides.link(k, page=(slide_page(v['unit']) if slug.startswith('grf-starters-') else int(part)) if part else 0)
     k = f'{slug}-{u.lower()}'  # lộ trình 24 buổi: mỗi phần B1, B2, B3 một bộ ảnh
     if k in slides.DECKS and slides.count(k): return slides.link(k, page=v.get('page', 0))
+    m = re.match(r'Test (\d) · Part (\d)', v['title']); k = f'{slug[:-1]}{u.lower()}-t{m[1]}' if m else ''  # GRF KET: mỗi đề một bộ slide, bìa ở trang 1, Part 1 ở trang 2, Part 2 ở trang 3
+    if k in slides.DECKS and slides.count(k): return slides.link(k, page=int(m[2]) + 1)
     return f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else ''
 
 
