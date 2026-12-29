@@ -53,7 +53,11 @@ class Vault{
    catch(e){if(e.status!==404)KHO_LOI++}
    finally{clearTimeout(hen)}}
   let loi;   // a local test server has its own folder first
-  for(const u of web?[dp,goc,kho]:[goc,kho,dp])if(u)try{return await lay(u,u===goc?undefined:{credentials:'omit'})}catch(e){loi=e}
+  for(const cho of [0,1500,5000]){   // both stores can refuse for a moment when many ask at once: wait and ask again
+   if(cho)await new Promise(r=>setTimeout(r,cho+Math.random()*1500));
+   let ban=0;
+   for(const u of web?[dp,goc,kho]:[goc,kho,dp])if(u&&!(cho&&u===goc))try{return await lay(u,u===goc?undefined:{credentials:'omit'})}catch(e){loi=e;if(e.status!==404)ban=1}
+   if(!ban)break}
   throw loi}
  async json(name){return prac(JSON.parse(new TextDecoder().decode(await this.raw(name))))}
  async url(name){
