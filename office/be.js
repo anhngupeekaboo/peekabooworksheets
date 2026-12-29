@@ -68,7 +68,7 @@
   function caus(c) {
     return el('ol', {}, c.map(function (x) {
       var hinh = function (u) { return u && /^[\w\-\/.% ()]+\.(png|jpe?g|webp|svg|gif)$/i.test(u) ? el('img', { src: ROOT + u, alt: '', loading: 'lazy' }) : null; }, o = [];
-      if (x[4]) o.push(hinh(x[4]), ' '); o.push(x[0] || '', el('br'), 'Bé trả lời: ', el('i', {}, [x[1] || (x[5] ? '' : 'Bỏ trống'), hinh(x[5])])); if (!x[2] && x[3]) o.push(el('br'), 'Đáp án: ', el('u', {}, x[3]));
+      if (x[4]) o.push(hinh(x[4]), ' '); o.push(x[0] || '', el('br'), 'Bé trả lời: ', el('i', {}, [x[1] || (x[5] ? '' : 'Bỏ trống'), hinh(x[5])])); if (!x[2] && x[3]) o.push(el('br'), 'Đáp án: ', el('u', {}, x[3])); if (!x[2] && x[6]) o.push(el('br'), 'Giải thích: ' + x[6]);
       return el('li', { class: x[2] ? null : 's' }, [el('b', { 'aria-label': x[2] ? 'Đúng' : 'Sai' }, x[2] ? '✓' : '✗'), el('div', {}, o)]);
     }));
   }

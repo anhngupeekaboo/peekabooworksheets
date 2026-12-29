@@ -1060,6 +1060,7 @@
     if (!st.lan) st.lan = [score]; if (st.tg == null) st.tg = Math.round((Date.now() - mocLam) / 1000); if (stage !== 'final') mocLam = Date.now();
     if (h) { if (h.tg == null) { h.tg = h.tries.length > 1 ? 86400 : st.tg; var all = get(LS, histKey()) || {}; all[norm(location.href)] = h; put(LS, histKey(), all); } st.tg = h.tg; st.lan = h.tries.slice(); }
     if (h) { st.id = h.id; st.first = h.tries[0]; st.latest = score; st.label = label + ' · ' + histText(h); }
+    if (ct) put(LS, 'pk-loi-moi', Date.now());
     if (ct || stage !== 'final') st.ct = ct || '';   /* từng câu bé trả lời, để cô xem lại (assign/bai-lam.js, office/be.js) */
     var du = xongTrang(stage, elKey, fromDom); if (du) markDone();
     if (A) ensureName(function () { send(st); }); else send(st);
@@ -1150,7 +1151,7 @@
   function opts(list, cur) { return list.map(function (o) { var v = typeof o === 'string' ? o : o[0], t = typeof o === 'string' ? o : o[1]; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join(''); }
   function coTeach(ok, loi) {
     if (window.PKTeach) return ok();
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=25'; sc.onload = ok; if (loi) sc.onerror = loi; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=26'; sc.onload = ok; if (loi) sc.onerror = loi; document.head.appendChild(sc);
   }
   function teacherDialog() {
     var cls = LS.getItem('pka-class') || '', gv = LS.getItem('pka-gvname') || '';
@@ -1251,7 +1252,7 @@
   function teachMode() {
     var on = false; try { on = !A && !!(SS.getItem(OF) || SS.getItem('pk-portal') || isTeacher()); } catch (e) {}
     if (!EXAM || !on || window.PKTeach) return;
-    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=25'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'teach.js?v=26'; sc.onload = function () { PKTeach.page(); }; document.head.appendChild(sc);
   }
   function isOffice() { try { return !A && !!SS.getItem(OF); } catch (e) { return false; } }
   function isTeacher() { try { return !A && SS.getItem(TK) === TH; } catch (e) { return false; } }
@@ -1448,7 +1449,7 @@
     /* bài giao cho tên cô tự nhập: tên đã lưu trên máy không có trong danh sách thì hỏi lại */
     if (A && A.w && A.only && student && A.w.indexOf(student.name) < 0) student = null;
     booChay();
-    if (A || !isTeacher()) document.head.appendChild(el('script', { src: BASE + 'bai-lam.js?v=1' }));
+    if (A || !isTeacher()) document.head.appendChild(el('script', { src: BASE + 'bai-lam.js?v=2' }));
     if (A) {
       document.documentElement.classList.add('pka-hw');   /* bài được giao: không có nút về trang chủ */
       if (lessonLinks().length && norm(location.href) === A.root) {
@@ -1479,11 +1480,11 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=13'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=14'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;
-      document.head.appendChild(el('script', { src: BASE + 'vao-web.js?v=13' }));   /* nhãn tên giáo viên, văn phòng ở trang chủ */
+      document.head.appendChild(el('script', { src: BASE + 'vao-web.js?v=14' }));   /* nhãn tên giáo viên, văn phòng ở trang chủ */
       try { sessionStorage.setItem(TK, TH); } catch (e) {}
       var bar = el('div', { class: 'pka-tbar' });
       var b = el('button', { type: 'button', class: 'pka-fab', title: 'Tạo link giao bài này cho học sinh' }, '📤 Giao bài');
