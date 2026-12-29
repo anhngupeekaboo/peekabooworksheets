@@ -88,5 +88,6 @@
       }).catch(function () { o.hidden = true; }); }
     });
   }
+  window.PKTopic = { dang: dang };   /* vuon-boo/vuon.js: nút Làm bài theo cấp độ */
   nay(); document.addEventListener('pk:vao', nay);
 })();
