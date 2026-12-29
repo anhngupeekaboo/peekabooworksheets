@@ -325,6 +325,23 @@ ok('link phụ đạo: chỉ bé có trong danh sách mới đăng ký được,
   var r = p({ type: 'ph_dk', ten: 'Bé Lạ', lop: 'FLYERS A41', chon: [ng[0].s] }); assert(!r.ok); assert.match(r.error, /danh sách/); assert(!p({ type: 'ph_dk', id: 'sai', chon: [ng[0].s] }).ok);
   r = p({ type: 'ph_dk', id: be[0].id, chon: [ng[0].s] }); assert(r.ok, r.error); assert.equal(r.toi.length, 1);
 });
+ok('phụ đạo: 1 bé chọn được nhiều buổi, phụ huynh và văn phòng; bỏ, đổi, học thêm không mất buổi vắng', function () {
+  var y = G.make(Date.parse('2026-12-22T09:00:00+07:00')), LB = '2025_FLYERS-30-Ms Lan-A41', ngay = ['2026-12-24', '2026-12-26', '2026-12-29', '2026-12-31']; G.month(y.lich, 'THANG 11', '2026-11-02', 37, []);
+  G.month(y.lich, 'THANG 12', '2026-11-30', 37, ngay.map(function (d) { return C(d, 21, 'PHỤ ĐẠO - MS LAN', ''); }).concat([C('2026-12-22', 40, '8_FLYERS A41 [10]\nMS LAN', 'F1')])); G.month(y.lich, 'THANG 1', '2026-01-01', 37, []);
+  G.dshs(y, [[LB, 'Ms Lan', 3500000, 0, 'NOT']], [['LÊ MINH (Leo)', '2016', 'Ba Minh', '0900 000 002', LB], ['TRẦN BẢO AN (Tom)', '2016', 'Ba An', '0900 000 003', LB]], []);
+  var p = function (o) { return y.post(o); }, vp = function (o) { return p(Object.assign({ gv: 'Văn phòng', pw: 'thu' }, o)); }, be = p({ type: 'ph_tim', q: 'leo' }).be[0], S = p({ type: 'ph_be' }).ngay.map(function (s) { return s.s; }), dk = function (a) { var r = p({ type: 'ph_dk', id: be.id, chon: a }); assert(r.ok, r.error); return r; };
+  assert.equal(S.length, 4); var ds = p({ type: 'dd_load', gv: 'Văn phòng', pw: 'thu', lop: 'FLYERS A41' }).ds, r = vp({ type: 'dd_save', lop: 'FLYERS A41', ngay: '2026-12-22', ds: ds.map(function (x) { return [x.t, 'v']; }) }); assert(r.ok, r.error);
+  var ro = function (n) { return vp({ type: 'pd' }).rows.filter(function (x) { return x.nick === (n || 'Leo'); }); }, gon = function (n) { return ro(n).map(function (x) { return [x.st, x.ngay, x.vang]; }).sort(); };
+  r = dk(S.slice(0, 3)); assert.deepEqual([r.toi.length, r.cho.length, r.nhieu], [3, 0, 12]); assert.deepEqual(gon(), [['dat', ngay[0], '2026-12-22'], ['dat', ngay[1], ''], ['dat', ngay[2], '']]);
+  r = dk([S[1], S[2], S[3]]); assert.deepEqual(gon(), [['dat', ngay[1], ''], ['dat', ngay[2], ''], ['dat', ngay[3], '2026-12-22']]);
+  r = dk([S[1]]); assert.deepEqual(gon(), [['dat', ngay[1], '2026-12-22']]);   /* bỏ buổi bù, còn buổi học thêm: buổi đó thành buổi bù */ r = dk([]); assert.deepEqual(gon(), [['cho', '', '2026-12-22']]);
+  var id = ro('Tom')[0].id, x = function (o) { return vp(Object.assign({ type: 'pd_xep', id: id }, o)); }; assert.equal(vp({ type: 'pd' }).nhieu, 12);
+  r = x({ them: [S[0], S[2], S[2]], bo: [] }); assert(r.ok, r.error); assert.deepEqual(gon('Tom'), [['dat', ngay[0], '2026-12-22'], ['dat', ngay[2], '']]);
+  r = x({ them: [S[3], S[2]], bo: [S[0]] }); assert(r.ok, r.error); assert.deepEqual(gon('Tom'), [['dat', ngay[2], ''], ['dat', ngay[3], '2026-12-22']]);
+  assert(!x({ them: ['2026-12-25|14:00|Ms. Lan'], bo: [] }).ok); assert(!p({ type: 'pd_xep', gv: 'Ms. Lan', pw: 'thu', id: id, them: [S[1]], bo: [] }).ok);
+  r = x({ them: [], bo: [S[2], S[3]] }); assert(r.ok, r.error); assert.deepEqual(gon('Tom'), [['cho', '', '2026-12-22']]); assert.deepEqual(gon(), [['cho', '', '2026-12-22']]);
+  r = x({ s: S[1] }); assert(r.ok, r.error); assert.deepEqual(gon('Tom'), [['dat', ngay[1], '2026-12-22']]);   /* trang bản cũ gửi 1 buổi */
+});
 ok('doanh thu: gửi từng khoản từ tháng 1 năm trước để so sánh hai năm; ứng lợi nhuận ghi riêng', function () {
   var y = file('2026-12-24T09:00:00+07:00'); G.dshs(y, [], [], [['5/3/2025', 'LEO', 'X', 1000000], ['5/12/2024', 'LEO', 'X', 2000000]]); var K = y.g.SpreadsheetApp.openById(y.g.DSHS_ID).insertSheet('KHOAN CHI'); K.dmy = 1;
   [['NGAY', 'NOI DUNG', 'SO TIEN'], ['3/3/2025', 'TIỀN SÁCH', '200.000 đ'], ['27/3/2025', 'ỨNG LỢI NHUẬN', '700.000 đ']].forEach(function (r, i) { K.getRange(i + 1, 1, 1, 3).setValues([r]); });

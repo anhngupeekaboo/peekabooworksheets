@@ -2783,6 +2783,7 @@ var PD_TAB = 'Phụ đạo', PD_HEAD = ['Mã', 'Họ tên', 'Nickname', 'Lớp',
 var PD = { id: 0, ten: 1, nick: 2, lop: 3, gv: 4, vang: 5, buoi: 6, st: 7, ngay: 8, gio: 9, gvpd: 10, nd: 11, ngnd: 12, sau: 13, log: 14, at: 15 };
 var PD_CHO = 'Chờ lịch', PD_DAT = 'Đã đặt lịch', PD_XONG = 'Đã phụ đạo', PD_TEN = 'Cần xác nhận tên', PD_BO = 'Không cần';
 var PDN_TAB = 'Nhật ký', PDN_HEAD = ['Lúc', 'Việc', 'Mã', 'Họ tên', 'Nickname', 'Lớp', 'Giáo viên chủ nhiệm', 'Ngày phụ đạo', 'Giờ', 'Giáo viên phụ đạo', 'Ngày cũ', 'Người làm'];
+var PD_NHIEU = 12;   /* 1 bé giữ cùng lúc tối đa 12 buổi phụ đạo sắp tới, kể cả khi vắng ít hơn */
 var PD_TRUOC = 28;   /* phụ huynh chọn được các buổi trong 4 tuần tới */
 function ddBook_(make) {
   var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('DD_BOOK');
@@ -2878,7 +2879,7 @@ function ddSave_(d) {
       var cu = mine.filter(function (y) { return y.r[PD.vang] === ngay && sameClass_(y.r[PD.lop], c.lop); })[0];
       if (v === 'v') {
         if (cu) { if (cu.r[PD.st] === PD_BO) { cu.r[PD.st] = PD_CHO; pdSet_(cu.r, ''); ddPut_(ps, cu.i, cu.r); } return; }
-        var truoc = mine.filter(function (y) { return !y.r[PD.vang] && y.r[PD.st] !== PD_BO; })[0];   /* phụ huynh đã đặt buổi trước khi lớp điểm danh */
+        var truoc = mine.filter(function (y) { return !y.r[PD.vang] && y.r[PD.st] !== PD_BO && (!y.r[PD.ngay] || y.r[PD.ngay] >= ngay); })[0];   /* phụ huynh đã đặt buổi trước khi lớp điểm danh; buổi học thêm trước ngày vắng thì không tính bù */
         if (btLa_(c.lop)) return;   /* vắng lớp bổ trợ: không xếp phụ đạo */
         if (truoc) { truoc.r[PD.vang] = ngay; truoc.r[PD.buoi] = String(ses[1] || ''); truoc.r[PD.at] = luc; ddPut_(ps, truoc.i, truoc.r); return; }
         padd.push(pdRow_({ ten: be[0], nick: be[2], lop: c.lop, gv: c.gv, vang: ngay, buoi: String(ses[1] || ''), st: PD_CHO }));
@@ -2943,7 +2944,7 @@ function pdLoad_(d) {
   });
   if (vp) rows.forEach(function (x) { if (x.st === 'ten') { be = be || pdBe_(L); x.goi = pdGoi_(x, be); } });
   var tu = lcAdd(nay, vp ? -14 : -7);
-  return { ok: true, nay: nay, vp: vp, rows: rows, sl: L.sl.filter(function (s) { return s.d >= tu && s.d <= lcAdd(nay, PD_TRUOC) && (vp || s.gv === me); }) };
+  return { ok: true, nay: nay, vp: vp, nhieu: PD_NHIEU, rows: rows, sl: L.sl.filter(function (s) { return s.d >= tu && s.d <= lcAdd(nay, PD_TRUOC) && (vp || s.gv === me); }) };
 }
 function pdLech_(a, b) {   /* số chữ khác nhau giữa 2 từ, tối đa đếm tới 3 */
   if (Math.abs(a.length - b.length) > 2) return 3;
@@ -2975,9 +2976,51 @@ function pdGhi_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err }; var me = clean_(d.gv, 60);
   return pdSua_(d.id, function (r) { if (!pdCuaToi_(r, me)) return PD_KHAC; r[PD.nd] = clean_(d.nd, 1000); r[PD.ngnd] = r[PD.nd] ? ai_(d) : ''; });
 }
+/* ghi lịch của 1 bé b: bo = các dòng bỏ buổi, cho = các dòng chờ lịch, them = các buổi thêm. Có bỏ có thêm thì tính là đổi ngày, cùng 1 dòng nên giữ ghi chú của cô.
+   Thêm nhiều hơn số buổi vắng: mỗi buổi dư là 1 dòng học thêm, không có ngày vắng.
+   con = các dòng vẫn giữ lịch: bỏ buổi bù mà bé còn buổi học thêm thì buổi học thêm đó thành buổi bù, bé không về danh sách chờ */
+function pdDat_(sh, b, bo, con, cho, them, ai) {
+  them = them.slice().sort(); cho = cho.slice(); bo = bo.filter(function (x) { return x.r[PD.vang]; }).concat(bo.filter(function (x) { return !x.r[PD.vang]; }));
+  var du = con.filter(function (x) { return !x.r[PD.vang] && !pdLog_(x.r).length && x.r[PD.ngay] >= ymd_(new Date()); }).sort(function (a, b) { return a.r[PD.ngay] < b.r[PD.ngay] ? -1 : 1; });
+  bo.forEach(function (x) {
+    var cu = x.r[PD.ngay], s = them.shift();
+    if (s) { pdSet_(x.r, s); x.r[PD.st] = PD_DAT; pdEv_('doi', x.r, cu, ai); } else { pdEv_('huy', x.r, cu, ai); x.r[PD.st] = x.r[PD.vang] ? PD_CHO : PD_BO; pdSet_(x.r, ''); }
+    var t = !s && x.r[PD.vang] && du.length ? du.shift() : null;
+    if (t) { x.r[PD.st] = PD_DAT; pdSet_(x.r, pdSlot_(t.r)); if (!x.r[PD.nd]) { x.r[PD.nd] = t.r[PD.nd]; x.r[PD.ngnd] = t.r[PD.ngnd]; } t.r[PD.st] = PD_BO; pdSet_(t.r, ''); ddPut_(sh, t.i, t.r); }
+    ddPut_(sh, x.i, x.r);
+  });
+  them.forEach(function (s) {
+    var x = cho.shift(), r = x ? x.r : pdRow_({ ten: b.ten, nick: b.nick, lop: b.lop, gv: b.gv });
+    r[PD.st] = PD_DAT; pdSet_(r, s); if (x) ddPut_(sh, x.i, r); else ddAdd_(sh, [r]);
+    pdEv_('dk', r, '', ai);
+  });
+}
+/* văn phòng chọn nhiều buổi cho 1 bé: d.them = các buổi thêm, d.bo = các buổi bỏ. Chỉ đụng các buổi có trong 2 danh sách, buổi phụ huynh vừa đặt vẫn còn */
+function pdXepNhieu_(d) {
+  var ds = function (a) { return (Array.isArray(a) ? a : []).map(String).filter(function (s, i, z) { return s && z.indexOf(s) === i; }); };
+  var them = ds(d.them), bo = ds(d.bo), nay = ymd_(new Date()), co = {}, ai = ai_(d);
+  pdLich_().sl.forEach(function (s) { if (!s.off && s.d >= nay) co[s.s] = 1; });
+  if (them.some(function (s) { return !co[s]; })) return { ok: false, error: 'Có buổi phụ đạo không còn trên lịch dạy. Tải lại trang rồi chọn lại nhé.' };
+  return pdKhoa_(function () {
+    var sh = ddTab_(PD_TAB, PD_HEAD), rows = ddRows_(sh, PD_HEAD), r0 = rows.filter(function (r) { return r[PD.id] === String(d.id); })[0];
+    if (!r0) return { ok: false, error: 'Không tìm thấy bé này. Tải lại trang rồi thử lại nhé.' };
+    if (r0[PD.st] === PD_TEN) return { ok: false, error: 'Bé này cần xác nhận tên trước.' };
+    var k = vnKey_(r0[PD.ten]), cua = rows.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) { return vnKey_(x.r[PD.ten]) === k && sameClass_(x.r[PD.lop], r0[PD.lop]); });
+    var dat = cua.filter(function (x) { return x.r[PD.st] === PD_DAT; }), dau = function (x) { return x.r === r0 ? 0 : 1; };
+    var boR = dat.filter(function (x) { return bo.indexOf(pdSlot_(x.r)) >= 0; }).sort(function (a, b) { return dau(a) - dau(b); });
+    var conR = dat.filter(function (x) { return boR.indexOf(x) < 0; }), con = conR.map(function (x) { return pdSlot_(x.r); });
+    var cho = cua.filter(function (x) { return x.r[PD.st] === PD_CHO; }).sort(function (a, b) { return dau(a) - dau(b) || (a.r[PD.vang] < b.r[PD.vang] ? -1 : 1); });
+    them = them.filter(function (s) { return con.indexOf(s) < 0; });
+    if (them.length && con.filter(function (s) { return s.slice(0, 10) >= nay; }).length + them.length > PD_NHIEU) return { ok: false, error: 'Mỗi bé giữ tối đa ' + PD_NHIEU + ' buổi phụ đạo sắp tới.' };
+    pdDat_(sh, { ten: r0[PD.ten], nick: r0[PD.nick], lop: r0[PD.lop], gv: r0[PD.gv] }, boR, conR, cho, them, ai);
+    nkVe_(r0[PD.ten], r0[PD.nick], r0[PD.lop]);
+    return { ok: true };
+  });
+}
 /* văn phòng xếp, đổi hoặc bỏ buổi phụ đạo (d.s rỗng = bỏ lịch, về danh sách chờ) */
 function pdXep_(d) {
   var err = lichRole_(d); if (err) return { ok: false, error: err };
+  if (d.them || d.bo) return pdXepNhieu_(d);
   var s = d.s ? pdLich_().sl.filter(function (x) { return x.s === d.s && !x.off; })[0] : null, ai = ai_(d);
   if (d.s && !s) return { ok: false, error: 'Buổi phụ đạo này không còn trên lịch dạy.' };
   return pdSua_(d.id, function (r) {
@@ -3067,13 +3110,14 @@ function phTinh_(rows, ten) {
   var k = vnKey_(ten), nay = ymd_(new Date()), o = { cho: pdCho_(rows, ten), toi: [], xong: [] };
   rows.forEach(function (r, i) { if (vnKey_(r[PD.ten]) !== k) return; if (r[PD.st] === PD_DAT && r[PD.ngay] >= nay) o.toi.push({ r: r, i: i, doi: r[PD.ngay] > nay }); else if (r[PD.st] === PD_XONG && r[PD.ngay] >= lcAdd(nay, -60)) o.xong.push({ r: r, i: i }); });
   var doi = o.toi.filter(function (x) { return x.doi; }).length;
-  o.max = o.cho.length + doi || (o.toi.length ? 0 : 1);   /* chưa ghi buổi vắng nào: vẫn đặt trước được 1 buổi */
+  o.can = o.cho.length + doi;   /* số buổi cần phụ đạo; phụ huynh đặt được nhiều hơn, tối đa PD_NHIEU */
+  o.max = o.can || (o.toi.length ? 0 : 1);   /* chỉ để trang bản cũ còn mở vẫn chạy */
   return o;
 }
 function phXem_(L, b, rows) {
   var o = phTinh_(rows, b.ten), c = pdTim_(L.test, b.lop), ph = {}, ra = function (x) { var r = x.r; return { s: pdSlot_(r), p: ph[pdSlot_(r)] || '', d: r[PD.ngay], gio: r[PD.gio], gv: r[PD.gvpd], vang: r[PD.vang], doi: !!x.doi }; }, xep = function (x, y) { return x.d < y.d ? -1 : 1; };
   L.sl.forEach(function (s) { ph[s.s] = s.p; });   /* phòng lấy từ Lịch dạy lúc xem, nên đổi phòng trên lịch thì vé đổi theo */
-  return { ok: true, be: { n: b.given, k: b.nick, lop: b.lop }, test: c, max: o.max, cho: o.cho.map(function (x) { return x.r[PD.vang]; }), toi: o.toi.map(ra).sort(xep), xong: o.xong.map(ra).sort(xep), ngay: phNgay_(L) };
+  return { ok: true, be: { n: b.given, k: b.nick, lop: b.lop }, test: c, max: o.max, nhieu: PD_NHIEU, cho: o.cho.map(function (x) { return x.r[PD.vang]; }), toi: o.toi.map(ra).sort(xep), xong: o.xong.map(ra).sort(xep), ngay: phNgay_(L) };
 }
 function phInfo_(d) {
   var L = pdLich_(); if (!d.id) return { ok: true, ngay: phNgay_(L), max: 4 };
@@ -3085,26 +3129,16 @@ function phDangKy_(d) {
   var cache = CacheService.getScriptCache(), kk = 'phdk-' + Math.floor(+new Date() / 6e4), n0 = +(cache.get(kk) || 0);
   if (n0 >= 40) return { ok: false, error: 'Đang có nhiều ba mẹ đăng ký cùng lúc. Ba mẹ thử lại sau 1 phút nhé.' }; cache.put(kk, String(n0 + 1), 120);
   var L = pdLich_(), co = {}; phNgay_(L).forEach(function (s) { if (!s.off) co[s.s] = 1; });
-  var chon = (Array.isArray(d.chon) ? d.chon : []).map(String).filter(function (s, i, a) { return a.indexOf(s) === i; }).slice(0, 12);
+  var chon = (Array.isArray(d.chon) ? d.chon : []).map(String).filter(function (s, i, a) { return a.indexOf(s) === i; }).slice(0, PD_NHIEU + 1);
   if (chon.some(function (s) { return !co[s]; })) return { ok: false, error: 'Có buổi vừa thay đổi trên lịch. Ba mẹ tải lại trang và chọn lại giúp Peekaboo nhé.' };
   /* chỉ nhận bé có trong danh sách lớp; phụ huynh không tự ghi tên được (trang cũ còn mở vẫn gửi d.ten thì báo lại) */
   if (!d.id) return { ok: false, error: 'Ba mẹ tải lại trang rồi chọn tên con trong danh sách nhé. Nếu chưa thấy tên con, ba mẹ nhắn Zalo Anh Ngữ Peekaboo 0888545159 để Boo hỗ trợ ba mẹ nhé!' };
   var b = phBe_(L, d.id); if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ nhập lại tên giúp Peekaboo nhé.' };
   return pdKhoa_(function () {
     var sh = ddTab_(PD_TAB, PD_HEAD, true), rows = ddRows_(sh, PD_HEAD), o = phTinh_(rows, b.ten), giu = {}, bo = [];
-    if (chon.length > o.max) return { ok: false, error: 'Con chỉ cần phụ đạo ' + o.max + ' buổi, ba mẹ chọn bớt lại nhé.' };
+    if (chon.length > PD_NHIEU) return { ok: false, error: 'Mỗi bé giữ tối đa ' + PD_NHIEU + ' buổi phụ đạo, ba mẹ chọn bớt lại nhé.' };
     o.toi.forEach(function (x) { if (!x.doi) return; var s = pdSlot_(x.r); if (chon.indexOf(s) >= 0) giu[s] = 1; else bo.push(x); });
-    var them = chon.filter(function (s) { return !giu[s]; }).sort(), cho = o.cho.slice();
-    bo.forEach(function (x) {   /* bỏ buổi cũ: có buổi mới thì tính là đổi ngày, cùng 1 dòng nên giữ nguyên ghi chú của cô */
-      var cu = x.r[PD.ngay], s = them.shift();
-      if (s) { pdSet_(x.r, s); pdEv_('doi', x.r, cu, 'Phụ huynh'); } else { pdEv_('huy', x.r, cu, 'Phụ huynh'); x.r[PD.st] = x.r[PD.vang] ? PD_CHO : PD_BO; pdSet_(x.r, ''); }
-      ddPut_(sh, x.i, x.r);
-    });
-    them.forEach(function (s) {
-      var x = cho.shift(), r = x ? x.r : pdRow_({ ten: b.ten, nick: b.nick, lop: b.lop, gv: b.gv });
-      r[PD.st] = PD_DAT; pdSet_(r, s); if (x) ddPut_(sh, x.i, r); else ddAdd_(sh, [r]);
-      pdEv_('dk', r, '', 'Phụ huynh');
-    });
+    pdDat_(sh, b, bo, o.toi.filter(function (x) { return bo.indexOf(x) < 0; }), o.cho, chon.filter(function (s) { return !giu[s]; }), 'Phụ huynh');
     SpreadsheetApp.flush(); return phXem_(L, b, ddRows_(sh, PD_HEAD));
   });
 }
