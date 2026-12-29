@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Báo điểm 9-10 · Peekaboo</title><link rel="icon" href="../superkids/assets/logo-icon.png">
+<meta property="og:title" content="Báo điểm 9-10 môn Tiếng Anh · Peekaboo"><meta property="og:description" content="Ba mẹ báo điểm để Peekaboo chuẩn bị quà cho con, hoặc gửi đề cương ôn thi">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#FFD84A;color:#22264A;font:600 17px/1.45 Nunito,system-ui,sans-serif}
+main{width:100%;max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:18px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+h1,h2,p{margin:0}h1{font:800 31px/1.16 "Baloo 2",Nunito,sans-serif;text-wrap:balance;outline:0}
+.lg{height:30px;width:auto;align-self:center}
+.hd{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.hd img{height:118px;width:auto}
+button,a.b{font:800 18px/1.3 Nunito,sans-serif;cursor:pointer;color:#22264A}:focus-visible{outline:3px solid #32469D;outline-offset:2px}h1:focus-visible{outline:0}
+.b{display:block;width:100%;border:0;border-radius:16px;min-height:54px;padding:13px 20px;background:#22264A;color:#fff!important;text-align:center;text-decoration:none}.b.w{background:#fff;color:#22264A!important}.b.t{background:none;color:#22264A!important;text-decoration:underline;font-size:16px;min-height:46px;padding:8px}.b:disabled{opacity:.6;cursor:default}
+.o{display:flex;align-items:center;gap:14px;border:0;border-radius:18px;padding:12px 16px;min-height:66px;background:#fff;text-align:left;width:100%}.o img{width:46px;height:46px;object-fit:contain;flex:none}.o small{display:block;font:600 15px/1.35 Nunito,sans-serif;color:#4A4F75}
+.the{background:#fff;border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+.nh{font-weight:800;display:block}.nh small,.ph{font-weight:600;font-size:15px;color:#4A4F75}
+input[type=text],textarea{width:100%;font:600 17px/1.45 Nunito,sans-serif;color:#22264A;border:2px solid #C9CEE8;border-radius:14px;padding:12px 14px;background:#fff}main>input[type=text]{border-color:#fff;border-radius:18px;padding:15px 18px}textarea{min-height:84px;resize:vertical}::placeholder{color:#5C6385}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{border:2px solid #C9CEE8;background:#fff;border-radius:14px;min-width:52px;min-height:48px;padding:6px 14px}.ch button[aria-pressed=true]{background:#22264A;border-color:#22264A;color:#fff}.ch.kh button{min-width:46px;padding:6px 8px;flex:1 1 13%}
+.up{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed #6B74A8;border-radius:16px;min-height:56px;padding:8px 14px;font-weight:800;cursor:pointer;text-align:center}.up:focus-within{outline:3px solid #32469D;outline-offset:2px}.up input{position:absolute;opacity:0;width:1px;height:1px}
+.tep{display:flex;align-items:center;gap:10px;font-size:15px;overflow-wrap:anywhere}.tep img{width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid #C9CEE8;flex:none}.tep span{flex:1;min-width:0}.tep button{border:0;background:none;font-size:15px;text-decoration:underline;min-height:44px;padding:4px 8px}
+.er{color:#9B1C10;font-weight:800;text-align:center}.er:empty{display:none}.sm a{white-space:nowrap}.sm{font-size:15.5px;text-align:center}a{color:#22264A;font-weight:800}
+@media(min-width:700px){main{padding-top:34px;gap:16px}}
+</style><script src="../assign/print-lock.js?v=1"></script></head><body><main id="m"></main>
+<script>
+/* Báo điểm 9-10 và gửi đề cương ôn thi (phụ huynh, không đăng nhập). Tìm tên con như trang English Club, rồi chọn 1 trong 2 phiếu.
+   Mở thẳng một phiếu: bao-diem/#diem, bao-diem/#de-cuong. Apps Script: ph_tim, bd_tep (từng tệp một), bd_gui. Văn phòng xem ở office/baodiem.js. */
+(function () {
+  var EP = window.PKA_ENDPOINT || 'https://script.google.com/macros/s/AKfycbx3U1ePwRFOORDPDPwh-o0MViBaleTfoJvGH0DkQTBb3haGXsyFfV82TfeV6XhihV9h/exec';
+  var M = document.getElementById('m'), BE = null, CHUNG = { khoi: '', truong: '' }, NHO = 3.5 * 1024 * 1024, TOI_DA = 8;
+  function el(t, a, k) { var e = document.createElement(t); for (var x in a || {}) if (x === 'on') e.onclick = a[x]; else if (a[x] !== false && a[x] != null) e.setAttribute(x, a[x]); [].concat(k == null ? [] : k).forEach(function (c) { if (c != null && c !== '') e.append(c); }); return e; }
+  function boo(n) { return el('img', { src: '../theme/boo/' + n + '.png', alt: '' }); }
+  function nut(t, f, c) { return el('button', { type: 'button', class: c == null ? 'b' : c, on: f }, t); }
+  function hd(n, t, p) { return el('div', { class: 'hd' }, [boo(n), el('h1', {}, t), p ? el('p', {}, p) : null]); }
+  function show() { M.replaceChildren.apply(M, [el('img', { class: 'lg', src: '../assets/home/logo.png', alt: 'Peekaboo English Center', width: 133, height: 30 })].concat([].slice.call(arguments).filter(Boolean))); scrollTo(0, 0); var h = M.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  function ma() { var a = new Uint8Array(12); crypto.getRandomValues(a); return [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function post(o) {
+    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { throw 'Chưa kết nối được. Ba mẹ thử lại sau ít phút nhé.'; })
+      .then(function (j) { if (!j.ok) throw j.error === 'missing name' ? 'Trang này sắp mở. Ba mẹ quay lại sau nhé.' : j.error || 'Chưa gửi được. Ba mẹ thử lại nhé.'; return j; });
+  }
+  var loi = function (e) { return typeof e === 'string' ? e : 'Có lỗi nhỏ. Ba mẹ tải lại trang giúp Peekaboo nhé.'; };
+  function zalo(t) { return el('p', { class: 'sm' }, [t, el('a', { href: 'https://zalo.me/0888545159', target: '_blank', rel: 'noopener' }, 'Zalo 0888 545 159'), '.']); }
+  function goi() { return BE.k || BE.n; }
+
+  /* 1. tên con */
+  function chon() {
+    var q = el('input', { type: 'text', 'aria-label': 'Tên hoặc nickname của con', placeholder: 'Tên hoặc nickname của con', autocomplete: 'off', maxlength: 50 }), ds = el('div', { style: 'display:contents', 'aria-live': 'polite' }), er = el('p', { class: 'er', role: 'alert' }), t = 0, so = 0;
+    var khong = function () { return nut('Không thấy tên con', function () { tuGhi(q.value.trim()); }, 'b t'); };
+    q.oninput = function () {
+      clearTimeout(t); er.textContent = ''; var s = q.value.trim(), n = ++so; if (s.replace(/\s/g, '').length < 2) { ds.replaceChildren(); return; }
+      t = setTimeout(function () {
+        ds.replaceChildren(el('p', { class: 'sm' }, 'Đang tìm…'));
+        post({ type: 'ph_tim', q: s }).then(function (j) {
+          if (n !== so) return;
+          ds.replaceChildren.apply(ds, j.be.map(function (k) { return el('button', { class: 'o', type: 'button', on: function () { BE = k; tiep(); } }, [boo('face'), el('span', {}, [k.k ? k.k + ' (' + k.n + ')' : k.n, el('small', {}, 'Lớp ' + k.lop)])]); }).concat(j.be.length ? [] : [el('p', { class: 'sm' }, 'Chưa thấy tên này. Ba mẹ thử nickname hoặc họ tên đầy đủ của con nhé.')], [khong()]));
+        }, function (e) { if (n === so) { ds.replaceChildren(khong()); er.textContent = loi(e); } });
+      }, 350);
+    };
+    show(hd('trophy', 'Báo điểm 9-10 môn Tiếng Anh', 'Con được 9-10, ba mẹ báo điểm để Peekaboo chuẩn bị quà. Ba mẹ có đề cương ôn thi cũng gửi ở đây nhé.'), el('p', { class: 'nh' }, 'Ba mẹ tìm tên con'), q, ds, er);
+  }
+  function tuGhi(s) {
+    var a = el('input', { type: 'text', id: 'ten', autocomplete: 'off', maxlength: 60 }), b = el('input', { type: 'text', id: 'lop', autocomplete: 'off', maxlength: 60, placeholder: 'Ví dụ: FLYERS A20' }), er = el('p', { class: 'er', role: 'alert' }); a.value = s;
+    show(hd('write', 'Ba mẹ ghi tên con'), el('div', { class: 'the' }, [el('label', { class: 'nh', for: 'ten' }, 'Họ tên và nickname'), a, el('label', { class: 'nh', for: 'lop' }, 'Lớp ở Peekaboo'), b]), er, nut('Tiếp tục', function () {
+      var t = a.value.trim(), l = b.value.trim(); if (t.length < 2 || !l) { er.textContent = 'Ba mẹ ghi tên và lớp của con nhé.'; (t.length < 2 ? a : b).focus(); return; } BE = { id: '', n: t, k: '', lop: l }; tiep();
+    }), nut('Quay lại', chon, 'b w'));
+  }
+
+  /* 2. chọn phiếu; link có #diem, #de-cuong thì vào thẳng */
+  function tiep() { location.hash === '#diem' ? phieu('diem') : location.hash === '#de-cuong' ? phieu('dc') : viec(); }
+  function viec() {
+    show(hd('cheer', 'Chào ba mẹ bé ' + goi(), 'Lớp ' + BE.lop),
+      el('button', { class: 'o', type: 'button', on: function () { phieu('diem'); } }, [boo('trophy'), el('span', {}, ['Báo điểm 9-10', el('small', {}, 'Để Peekaboo chuẩn bị quà cho con')])]),
+      el('button', { class: 'o', type: 'button', on: function () { phieu('dc'); } }, [boo('read'), el('span', {}, ['Gửi đề cương ôn thi', el('small', {}, 'Ảnh hoặc file, để Peekaboo soạn phần ôn tập')])]),
+      nut('Chọn tên khác', chon, 'b t'));
+  }
+
+  /* ảnh: thu nhỏ rồi đổi sang JPEG ngay trên máy; PDF, Word giữ nguyên */
+  function docAnh(f) {
+    return new Promise(function (ok, ko) { var u = URL.createObjectURL(f), i = new Image(); i.onload = function () {
+      var r = Math.min(1, 1800 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * r); c.height = Math.round(i.naturalHeight * r);
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      var d = c.toDataURL('image/jpeg', .82); if (d.length < 100) return ko(); ok({ loai: 'jpg', d: d.split(',')[1], xem: d });
+    }; i.onerror = function () { URL.revokeObjectURL(u); ko(); }; i.src = u; });
+  }
+  function docTep(f) { return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok({ loai: f.name.split('.').pop().toLowerCase(), d: r.result.split(',')[1] }); }; r.onerror = ko; r.readAsDataURL(f); }); }
+  function oTep(chu, nhan, max, er) {
+    var L = [], ban = 0, i = el('input', { type: 'file', multiple: max > 1 ? '' : null, accept: nhan }), ds = el('div', { style: 'display:contents' }), lb = el('label', { class: 'up' }, [i, chu]);
+    function ve() { ds.replaceChildren.apply(ds, L.map(function (x) { return el('div', { class: 'tep' }, [x.xem ? el('img', { src: x.xem, alt: '' }) : '📄', el('span', {}, x.ten), el('button', { type: 'button', 'aria-label': 'Bỏ ' + x.ten, on: function () { L.splice(L.indexOf(x), 1); ve(); } }, 'Bỏ')]); })); lb.hidden = L.length >= max; }
+    i.onchange = function () {
+      var F = [].slice.call(i.files), thua = F.length > max - L.length; F = F.slice(0, max - L.length); i.value = ''; er.textContent = thua ? 'Mỗi lần gửi tối đa ' + max + ' tệp.' : ''; ban++;
+      F.reduce(function (p, f) { return p.then(function () {
+        var file = /\.(pdf|docx?)$/i.test(f.name); if (file && f.size > NHO) { er.textContent = 'File ' + f.name + ' nặng quá 3,5 MB. Ba mẹ chụp ảnh từng trang giúp Peekaboo nhé.'; return; }
+        return (file ? docTep(f) : docAnh(f)).then(function (x) { x.k = ma(); x.ten = f.name; L.push(x); ve(); }, function () { er.textContent = 'Không mở được ' + f.name + '. Ba mẹ gửi ảnh, PDF hoặc Word nhé.'; });
+      }); }, Promise.resolve()).then(function () { ban--; });
+    };
+    return { L: L, ban: function () { return ban; }, k: [ds, lb] };
+  }
+
+  /* 3. phiếu */
+  function phieu(loai) {
+    var diem = loai === 'diem', id = ma(), v = { diem: '' }, er = el('p', { class: 'er', role: 'alert' }), k = [];
+    function chip(ds, get, set, c, nhan) { var B = ds.map(function (x) { return nut(x, function () { set(x); ve(); }, ''); }); function ve() { B.forEach(function (b, i) { b.setAttribute('aria-pressed', String(get() === ds[i])); }); } ve(); return el('div', { class: 'ch ' + (c || ''), role: 'group', 'aria-label': nhan }, B); }
+    if (diem) {
+      var kh = el('input', { type: 'text', inputmode: 'decimal', maxlength: 5, placeholder: 'Ví dụ: 9,3', 'aria-label': 'Điểm của con', hidden: '' });
+      k.push(el('div', { class: 'the' }, [el('p', { class: 'nh' }, 'Điểm Tiếng Anh của con'), chip(['10', '9,75', '9,5', '9,25', '9', 'Điểm khác'], function () { return v.diem; }, function (x) { v.diem = x; er.textContent = ''; kh.hidden = x !== 'Điểm khác'; if (!kh.hidden) kh.focus(); }, '', 'Điểm Tiếng Anh'), kh]));
+    }
+    var tr = el('input', { type: 'text', id: 'truong', autocomplete: 'off', maxlength: 80, placeholder: 'Ví dụ: Tiểu học Phú Hòa 1' }); tr.value = CHUNG.truong; tr.oninput = function () { CHUNG.truong = tr.value.trim(); };
+    k.push(el('div', { class: 'the' }, [el('p', { class: 'nh' }, 'Con học lớp mấy ở trường?'), chip(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'], function () { return CHUNG.khoi; }, function (x) { CHUNG.khoi = x; er.textContent = ''; }, 'kh', 'Lớp ở trường'), el('label', { class: 'nh', for: 'truong' }, 'Trường của con'), tr]));
+    var T = diem ? oTep('📷 Thêm ảnh bài thi hoặc bảng điểm', 'image/*', 2, er) : oTep('📎 Chọn ảnh hoặc file', 'image/*,.pdf,.doc,.docx', TOI_DA, er), gc = el('textarea', { id: 'gc', maxlength: 500, placeholder: 'Ví dụ: con thi ngày 10/5, phần đọc hiểu còn yếu' });
+    k.push(el('div', { class: 'the' }, [el('p', { class: 'nh' }, diem ? ['Ảnh điểm ', el('small', {}, '(không bắt buộc)')] : 'Đề cương ôn thi'), diem ? null : el('p', { class: 'ph' }, 'Tối đa ' + TOI_DA + ' ảnh hoặc file PDF, Word.')].concat(T.k, diem ? [] : [el('label', { class: 'nh', for: 'gc' }, ['Ghi chú ', el('small', {}, '(không bắt buộc)')]), gc])));
+    var ok = nut(diem ? 'Gửi điểm' : 'Gửi đề cương', function () {
+      var d = v.diem === 'Điểm khác' ? kh.value.trim().replace('.', ',') : v.diem, so = +d.replace(',', '.'); er.textContent = '';
+      if (diem && !d) return er.textContent = 'Ba mẹ chọn điểm của con nhé.';
+      if (diem && (!/^\d+(,\d+)?$/.test(d) || so > 10)) return er.textContent = 'Ba mẹ ghi điểm từ 9 đến 10 nhé.';
+      if (diem && so < 9) return er.textContent = 'Phần quà này dành cho điểm từ 9 đến 10. Học kì sau con cố gắng thêm một chút nữa nhé!';
+      if (!CHUNG.khoi) return er.textContent = 'Ba mẹ chọn lớp con đang học ở trường nhé.';
+      if (T.ban()) return er.textContent = 'Ảnh đang được chuẩn bị, ba mẹ đợi vài giây nhé.';
+      if (!diem && !T.L.length) return er.textContent = 'Ba mẹ chọn ít nhất một ảnh hoặc file đề cương nhé.';
+      M.querySelectorAll('button,input,textarea').forEach(function (x) { x.disabled = true; });
+      T.L.reduce(function (p, x, i) { return p.then(function () { if (x.xong) return; ok.textContent = 'Đang gửi tệp ' + (i + 1) + '/' + T.L.length + '…'; return post({ type: 'bd_tep', id: id, k: x.k, ten: x.ten, loai: x.loai, d: x.d }).then(function () { x.xong = 1; }); }); }, Promise.resolve())
+        .then(function () { ok.textContent = 'Đang gửi…'; return post({ type: 'bd_gui', loai: loai, id: id, be: BE.id, ten: BE.n, lop: BE.lop, khoi: CHUNG.khoi, truong: CHUNG.truong, diem: d, ghi: diem ? '' : gc.value.trim(), ds: T.L.map(function (x) { return x.k; }) }); })
+        .then(function () { xong(diem, d); }, function (e) { M.querySelectorAll('button,input,textarea').forEach(function (x) { x.disabled = false; }); ok.textContent = diem ? 'Gửi điểm' : 'Gửi đề cương'; er.textContent = loi(e); });
+    });
+    show.apply(null, [hd(diem ? 'trophy' : 'read', diem ? 'Báo điểm cho ' + goi() : 'Gửi đề cương của ' + goi(), 'Lớp ' + BE.lop)].concat(k, [er, ok, nut('Quay lại', viec, 'b t')]));
+  }
+  function xong(diem, d) {
+    history.replaceState(null, '', location.pathname + location.search);
+    show(hd(diem ? 'hearteyes' : 'love', diem ? 'Chúc mừng ' + goi() + ' được ' + d + ' điểm!' : 'Peekaboo đã nhận đề cương!', diem ? 'Peekaboo đã nhận điểm và sẽ chuẩn bị quà cho con.' : 'Peekaboo sẽ dùng đề cương này để soạn phần ôn tập cho con.'),
+      nut(diem ? 'Gửi thêm đề cương ôn thi' : 'Báo điểm 9-10', function () { phieu(diem ? 'dc' : 'diem'); }), nut('Báo cho bé khác', function () { CHUNG = { khoi: '', truong: '' }; chon(); }, 'b w'), zalo('Cần sửa thông tin đã gửi, ba mẹ nhắn '));
+  }
+  chon();
+})();
+</script></body></html>
