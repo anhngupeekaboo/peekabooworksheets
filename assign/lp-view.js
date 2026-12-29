@@ -61,7 +61,7 @@
     '.lpv-vb{font:800 15px/1 Nunito,system-ui,sans-serif;min-height:44px;padding:8px 18px;margin:3px;border-radius:99px;border:2px solid #33479C;background:#33479C;color:#fff;cursor:pointer}.lpv-vb.nh{background:#fff;color:#33479C}.lpv-vb:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.lpv-vd{border:0;border-radius:16px;padding:0;width:min(860px,96vw);max-height:92vh;overflow:auto;background:#fff}.lpv-vd::backdrop{background:rgba(20,26,60,.55)}.lpv-vd .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:4px;background:#fff;padding:8px 12px;border-bottom:1px solid #dfe3f0}.lpv-vd .khung{overflow-x:auto;padding:16px}.lpv-vd .vt{margin:0 auto 24px}' +
     '.vt{width:186mm;font:var(--f,11pt)/1.25 Nunito,"Be Vietnam Pro",Arial,sans-serif;color:#22264A;text-align:left}.vt .vdau{display:flex;align-items:center;gap:14px;border-bottom:2.5px solid #FFD204;padding-bottom:7px;margin-bottom:9px}.vt .vdau img{height:48px;flex:none}.vt .vdau div{flex:1;min-width:0}.vt .vdau b{display:block;font:800 15pt/1.2 Nunito,Arial,sans-serif;color:#33479C}.vt .vdau i{display:block;font:700 11.5pt/1.25 Nunito,Arial,sans-serif;color:#c2410c}.vt .vdau span{flex:none;font:800 11pt/1 Nunito,Arial,sans-serif;background:#FFF0B3;border-radius:99px;padding:8px 13px}' +
-    '.vt .vcot{display:flex;gap:5mm;align-items:flex-start}.vt .vcot table{flex:1 1 0;width:0;min-width:0;border-collapse:collapse;table-layout:fixed}.vt .vcot th,.vt .vcot td{border:0;border-bottom:.8px solid #d5d9e8;padding:var(--p,3px) 5px;text-align:left;vertical-align:middle;overflow-wrap:normal;word-break:normal;font-size:var(--f,11pt);line-height:1.25;background:none;color:inherit}.vt .vcot th{background:#33479C;color:#fff;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}.vt .vcot td.vso{color:#8a8fa3;padding-right:0}.vt .vcot td b{color:#33479C}.vt .vcot td small{font-size:.82em;color:#4a4f66}.vt.be .vcot td{overflow-wrap:break-word}.vt .vcot td.mot{white-space:nowrap}.vt .vcot td.vipa{font-family:"Segoe UI","Noto Sans",Arial,sans-serif;color:#4a4f66;font-size:calc(var(--f,11pt)*.92)}' +
+    '.vt .vcot{display:flex;gap:5mm;align-items:flex-start}.vt .vcot table{flex:1 1 0;width:0;min-width:0;border-collapse:collapse;table-layout:fixed}.vt .vcot th,.vt .vcot td{border:0;border-bottom:.8px solid #d5d9e8;padding:var(--p,3px) 5px;text-align:left;vertical-align:middle;overflow-wrap:normal;word-break:normal;font-size:var(--f,11pt);line-height:1.25;background:none;color:inherit}.vt .vcot th{background:#33479C;color:#fff;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}.vt .vcot td.vso{color:#8a8fa3;padding-right:0}.vt .vcot td.vnhom{background:#eef1fb;color:#33479C;font-weight:800;letter-spacing:.02em;-webkit-print-color-adjust:exact;print-color-adjust:exact}.vt .vcot td b{color:#33479C}.vt .vcot td small{font-size:.82em;color:#4a4f66;white-space:nowrap}.vt.be .vcot td{overflow-wrap:break-word}.vt .vcot td.mot{white-space:nowrap}.vt .vcot td.vipa{font-family:"Segoe UI","Noto Sans",Arial,sans-serif;color:#4a4f66;font-size:calc(var(--f,11pt)*.92)}' +
     '.vt .vchan{text-align:center;font:600 9pt/1 Nunito,Arial,sans-serif;color:#4a4f66;padding-top:8px}.lpv-pr .vt+.vt{break-before:page}.lpv-pr .vt tr{break-inside:avoid}' +
     '@media (max-width:640px){.lp .lpv-v table,.lpv-v table{display:table}.lpv-v tbody{display:table-row-group}.lpv-v tr{display:block;border-bottom:1px solid #9aa;padding:4px 0}.lpv-v td{display:block;border:0!important;width:auto!important}}' +
     /* điện thoại: Teaching aids xếp dọc từng phần; Course outline kéo ngang, cột Day đứng yên */
@@ -314,8 +314,10 @@
   }
 
   /* ---------- 1b. Vocabulary từng UNIT ---------- */
-  /* từ lấy từ flashcard của cấp độ (assign/vocab/<cấp độ>.json: [{d:[từ Day, đến Day], w:[[từ, loại, IPA, nghĩa]], cho: số từ chờ duyệt nghĩa}]), gom theo UNIT ghi trong lesson plan */
-  var VOCAB = ' fce-a flyers-a flyers-b flyers-c grf-flyers-a grf-flyers-b grf-flyers-c grf-ket-a grf-ket-b grf-ket-c grf-movers-a grf-movers-b grf-movers-b-24 grf-movers-c grf-starters-a grf-starters-b grf-starters-c ket-a ket-a-2026 ket-b ket-b-2026 ket-c ket-c-2026 movers-a movers-b movers-c pet-a-2026 pet-b-2026 pet-c pet-c-2026 pre-starters-a pre-starters-b smartkids-a smartkids-b smartkids-c starters-a starters-b starters-c superkids-a tinykids-a ';
+  /* assign/vocab/<cấp độ>.json, hai kiểu:
+     - có sách theo Unit: [{u: số Unit, w: […]}] (thêm d, t khi lesson plan không ghi rõ ngày, tên Unit) là Vocabulary list cuối sách của Unit đó, ['#', 'PHRASAL VERBS'] là dòng tiêu đề nhóm;
+     - cấp độ khác: [{d:[từ Day, đến Day], w:[[từ, loại, IPA, nghĩa]], cho: số từ chờ duyệt nghĩa}] lấy từ flashcard, gom theo UNIT ghi trong lesson plan */
+  var VOCAB = ' fce-a flyers-a flyers-b flyers-c grf-flyers-a grf-flyers-b grf-flyers-c grf-ket-a grf-ket-b grf-ket-c grf-movers-a grf-movers-b grf-movers-b-24 grf-movers-c grf-starters-a grf-starters-b grf-starters-c ket-a ket-a-2026 ket-b ket-b-2026 ket-c ket-c-2026 movers-a movers-b movers-c pet-a pet-a-2026 pet-b pet-b-2026 pet-c pet-c-2026 pre-starters-a pre-starters-b smartkids-a smartkids-b smartkids-c starters-a starters-b starters-c superkids-a tinykids-a ';
   function lpId() { return (location.pathname.match(/([\w-]+)(?:\.html)?\/?$/) || [])[1] || ''; }
   function unitDays(T) {
     function goc(s) { return s.replace(/\s*📖.*$/, '').replace(/\s*\((?:SB|WB|Words|tr)\b.*$/i, '').replace(/\s*(?:SB|WB)\s+tr\..*$/, '').trim(); }
@@ -346,40 +348,54 @@
   function vocabUnits(T, data) {
     var U = unitDays(T), out = [];
     data.forEach(function (e) {
+      if (e.u) {
+        var us = U.filter(function (x) { return x.key ? (',' + x.key + ',').indexOf(',' + e.u + ',') >= 0 : +(x.t.match(/^UNIT\s*(\d+)/i) || [])[1] === e.u; });
+        var ten = us.map(function (x) { return x.t.split(' · UNIT').map(function (y, i) { return i ? 'UNIT' + y : y; }).filter(function (y) { return +(y.match(/^UNIT\s*(\d+)/i) || [])[1] === e.u; })[0]; }).filter(Boolean)[0];
+        out.push({ k: 'u' + e.u, t: ten || 'UNIT ' + e.u + (e.t ? ': ' + e.t : ''), a: e.d ? e.d[0] : us.length ? Math.min.apply(0, us.map(function (x) { return x.a; })) : 0, b: e.d ? e.d[1] : us.length ? Math.max.apply(0, us.map(function (x) { return x.b; })) : 0, w: e.w, cho: e.cho || 0, has: {} });
+        return;
+      }
       var u = U.filter(function (x) { return x.a <= e.d[0] && e.d[0] <= x.b; })[0] || U.filter(function (x) { return x.a <= e.d[1] && e.d[0] <= x.b; })[0], k = u ? u.key || u.t : '', g = k && out.filter(function (x) { return x.k === k; })[0];
       if (!g) { g = { k: k, t: u ? u.t : '', a: e.d[0], b: e.d[1], w: [], cho: 0, has: {} }; out.push(g); }
       g.a = Math.min(g.a, e.d[0]); g.b = Math.max(g.b, e.d[1]); g.cho += e.cho || 0;
       e.w.forEach(function (w) { var c = w[0].toLowerCase(); if (!g.has[c]) { g.has[c] = 1; g.w.push(w); } });
     });
-    out.forEach(function (g) { g.day = 'DAY ' + g.a + (g.b > g.a ? ' – ' + g.b : ''); var m = g.t.match(/^(UNIT\s*\d+)\s*[:·]\s*(.+)$/i); g.un = m ? m[1].toUpperCase() : ''; g.ten = m && !/ · UNIT/.test(g.t) ? m[2] : g.t; if (/ · UNIT/.test(g.t)) g.un = ''; });
+    out.forEach(function (g) { g.n = g.w.filter(function (w) { return w[0] !== '#'; }).length; g.day = g.a ? 'DAY ' + g.a + (g.b > g.a ? ' – ' + g.b : '') : ''; var m = g.t.match(/^(UNIT\s*\d+)\s*[:·]?\s*(.*)$/i); g.un = m ? m[1].toUpperCase() : ''; g.ten = m && !/ · UNIT/.test(g.t) ? m[2] : g.t; if (/ · UNIT/.test(g.t)) g.un = ''; });
     return out;
   }
   /* tờ A4 của một UNIT: chữ to nhất mà vẫn vừa trang; nhiều từ thì chia 2 cột, quá nhiều mới sang tờ 2 */
   function vocabSheet(g, name, into) {
     var H = 1012, W = g.w, best = null;
-    function make(ws, off, cols, f, no) {
-      var v = el('div', 'vt'), d = el('div', 'vdau'), img = new Image(), o = el('div'), c = el('div', 'vcot'), n = Math.ceil(ws.length / cols);
+    var so = 0; W = W.map(function (w) { return w[0] === '#' ? w : w.concat(++so); });
+    function cat(ws, k) {   /* chia đều k phần, tiêu đề nhóm không đứng một mình ở cuối phần */
+      var a = [], i = 0, n = Math.ceil(ws.length / k);
+      while (k-- > 0) { var j = Math.min(ws.length, Math.max(i, k ? i + Math.min(n, Math.ceil((ws.length - i) / (k + 1))) : ws.length)); while (k && j > i && j < ws.length && ws[j - 1][0] === '#') j--; a.push(ws.slice(i, j)); i = j; }
+      return a;
+    }
+    function make(ws, cols, f, no) {
+      var v = el('div', 'vt'), d = el('div', 'vdau'), img = new Image(), o = el('div'), c = el('div', 'vcot');
       img.alt = 'Peekaboo English Center'; img.src = ROOT + 'superkids/assets/logo.png';
       o.appendChild(el('b', '', name + (g.un ? ' · ' + g.un : ' · Vocabulary') + (no || ''))); if (g.ten) o.appendChild(el('i', '', g.ten));
-      d.appendChild(img); d.appendChild(o); d.appendChild(el('span', '', g.day)); v.appendChild(d);
-      for (var k = 0; k < cols; k++) {
-        var tb = el('table'), cg = el('colgroup'); (cols > 1 ? [8, 31, 28, 33] : [7, 28, 22, 43]).forEach(function (x) { var q = el('col'); q.style.width = x + '%'; cg.appendChild(q); }); tb.appendChild(cg);
+      d.appendChild(img); d.appendChild(o); if (g.day) d.appendChild(el('span', '', g.day)); v.appendChild(d);
+      cat(ws, cols).forEach(function (cs) {
+        var tb = el('table'), cg = el('colgroup'); (cols > 1 ? [7, 31, 31, 31] : [7, 28, 22, 43]).forEach(function (x) { var q = el('col'); q.style.width = x + '%'; cg.appendChild(q); }); tb.appendChild(cg);
         var r = tb.createTHead().insertRow(); ['', 'Word', 'IPA', 'Meaning'].forEach(function (x) { r.appendChild(el('th', '', x)); });
         var by = el('tbody'); tb.appendChild(by);
-        ws.slice(k * n, (k + 1) * n).forEach(function (w, i) {
-          var r = by.insertRow(), b = el('td'); r.appendChild(el('td', 'vso', String(off + k * n + i + 1)));
+        cs.forEach(function (w) {
+          var r = by.insertRow(), b = el('td');
+          if (w[0] === '#') { b.colSpan = 4; b.className = 'vnhom'; b.textContent = w[1]; r.appendChild(b); return; }
+          r.appendChild(el('td', 'vso', String(w[4])));
           b.appendChild(el('b', '', w[0])); if (w[1]) b.appendChild(el('small', '', ' (' + w[1] + ')')); r.appendChild(b);
           r.appendChild(el('td', 'vipa' + (/ /.test(w[2]) ? '' : ' mot'), w[2] ? '/' + w[2] + '/' : '')); r.appendChild(el('td', '', w[3]));
         });
         c.appendChild(tb);
-      }
+      });
       v.appendChild(c); v.appendChild(el('div', 'vchan', 'Peekaboo English Center · Hotline 0888 545 159'));
       v.style.setProperty('--f', f + 'pt'); return v;
     }
-    function fit(ws, off, no, min) {
+    function fit(ws, no, min) {
       var r = null;
       (ws.length > 60 ? [2] : ws.length > 26 ? [1, 2] : [1]).forEach(function (cols) {
-        var v = make(ws, off, cols, 13, no); into.appendChild(v);
+        var v = make(ws, cols, 13, no); into.appendChild(v);
         for (var f = 13; f >= min && !(r && r.f >= f); f -= .5) {
           v.style.setProperty('--f', f + 'pt'); v.classList.toggle('be', f <= 9);
           if (v.offsetHeight + 60 <= H && ![].some.call(v.querySelectorAll('.vcot td'), function (x) { return x.scrollWidth > x.clientWidth + 1; })) { r = { f: f, v: v }; break; }
@@ -393,8 +409,8 @@
       return r && r.v;
     }
     for (var np = 1; np < 40 && !best; np++) {
-      var n = Math.ceil(W.length / np), a = [];
-      for (var i = 0; i < np; i++) { var x = fit(W.slice(i * n, (i + 1) * n), i * n, np > 1 ? ' (' + (i + 1) + '/' + np + ')' : '', np > 1 ? 8.5 : 8); if (!x) break; a.push(x); }
+      var tp = cat(W, np), a = [];
+      for (var i = 0; i < np; i++) { var x = fit(tp[i], np > 1 ? ' (' + (i + 1) + '/' + np + ')' : '', np > 1 ? 8.5 : 9); if (!x) break; a.push(x); }
       if (a.length === np) best = a;
     }
     (best || []).forEach(function (v) { into.appendChild(v); });
@@ -425,7 +441,7 @@
       function nut(td, s, cls, fn) { var b = el('button', 'lpv-vb' + cls, s); b.type = 'button'; b.onclick = fn; td.appendChild(b); return b; }
       gs.forEach(function (g) {
         var r = tb.insertRow(), a = r.insertCell(), b = r.insertCell(); a.className = 'vn'; b.className = 'vb';
-        a.textContent = g.t || g.day; a.appendChild(el('small', '', (g.t ? g.day + ' · ' : '') + (g.w.length + g.cho) + ' từ'));
+        a.textContent = g.t || g.day; a.appendChild(el('small', '', (g.t && g.day ? g.day + ' · ' : '') + (g.n + g.cho) + ' từ'));
         if (g.cho || !g.w.length) { b.textContent = 'Sắp có'; b.className = 'vb no'; return; }
         nut(b, 'Xem', ' nh', function () { vocabView(g, name); }).setAttribute('aria-label', 'Xem Vocabulary ' + (g.t || g.day));
         nut(b, 'In', '', function () { vocabPrint([g], name); }).setAttribute('aria-label', 'In Vocabulary ' + (g.t || g.day));
