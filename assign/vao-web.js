@@ -14,7 +14,7 @@
   if (SS.getItem('pk-office') || SS.getItem('pk-portal') || SS.getItem('pk-teacher') || LS.getItem('pk-gv') || SS.getItem('pka-assign') || /[?&](giao|b)=/.test(location.search)) return;
   var duong = new URL(location.href).pathname, goc = new URL(ROOT, location.href).pathname, con = duong.slice(goc.length).replace(/index\.html$/, '');
   var HOI = /^\/peekaboocambridge\/(index\.html)?$/.test(duong) ||   /* trang chủ có địa chỉ riêng, nạp lại index.html của repo này */
-    duong.indexOf(goc) === 0 && (con === '' || /^(goc-tu-hoc|cambridge)\//.test(con));
+    duong.indexOf(goc) === 0 && (con === '' || /^(goc-tu-hoc|cambridge|vuon-boo)\//.test(con));
   if (!HOI) return;
   var CAP = [['Kids', ['TinyKids', 'SmartKids', 'SuperKids']], ['Starters', ['Pre Starters', 'Starters', 'GRF Starters']], ['Movers', ['Movers', 'GRF Movers']], ['Flyers', ['Flyers', 'GRF Flyers']], ['KET', ['KET', 'GRF KET']], ['PET', ['PET', 'GRF PET']]];
   var css = '.vw .vw-gr{text-align:left;background:#fff;border-radius:16px;padding:12px;margin-top:12px}.vw .vw-gr>b{display:block;font:800 18px/1.25 "Baloo 2",Nunito,sans-serif;color:#32469D}.vw .vw-gr p{margin:2px 0 10px}.vw .vw-gl{padding:7px 0;border-top:2px solid #FFF1C2;line-height:1.3}.vw .vw-gl span{display:block;font-weight:800}.vw .vw-gl b{font:600 15px/1.35 Nunito,sans-serif;color:#A33509}' +
@@ -132,7 +132,7 @@
   /* 🍓 món vừa được và tổng điểm đồ ăn của Boo, ngay trên thẻ tên (assign/mon-boo.js) */
   var chayBoo = 0;
   function mon(ten) {
-    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=11' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
+    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=12' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
     var the = document.querySelector('.vw-k'), n = PKMon.tong(ten), cu = the && the.querySelector('.vw-m'); if (cu) cu.remove(); if (!the) return;
     if (!chayBoo) { chayBoo = 1; document.head.append(el('script', { src: BASE + 'boo-chay.js?v=9' })); }
     the.classList.add('co-m'); the.append(el('span', { class: 'vw-m', 'aria-label': PKMon.ke(n) }, [PKMon.boo(n, 1, PKMon.doi() && 'd'), el('b', {}, [n + 'gr'])]));

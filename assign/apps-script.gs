@@ -1301,6 +1301,33 @@ function booNuoi_(d) {
     return { ok: true, mon: cu, ten: ten2, an: an };
   } finally { lock.releaseLock(); }
 }
+/* 🧧 Vườn Boo (vuon-boo/, máy chủ riêng vuon-boo/may-chu/api.php). VUON_KHOA: khoá chung của hai máy chủ, để null trong kho.
+   vuon_ds: máy chủ vườn hỏi 3 phút một lần khi có người trong vườn, chỉ nhận mã băm, tên gọi, nickname, lớp, giáo viên, gr (không gửi họ tên). vuon_ve: vé vào vườn cho Teacher, Office, Dashboard */
+var VUON_KHOA = null;
+function hex_(b) { return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join(''); }
+function vuonDs_(d) {
+  if (!VUON_KHOA || d.khoa !== VUON_KHOA) return { ok: false };
+  var c = CacheService.getScriptCache().get('classes'), lops = {}, nang = {}, o = {}, L = [], ro = roster_();
+  try { (c ? JSON.parse(c) : classList_()).classes.forEach(function (x) { lops[fbKey_(x.lop)] = x; }); } catch (e) { console.error(e); }
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(BOO_TAB), n = sh ? sh.getLastRow() - 1 : 0;
+  if (n > 0) sh.getRange(2, 1, n, 5).getValues().forEach(function (r) { nang[vnKey_(r[0]) + '|' + vnKey_(r[1])] = [Math.max(0, Math.round(+r[3]) || 0), Math.floor((+new Date(r[4]) || 0) / 1000)]; });
+  Object.keys(ro).forEach(function (k) {
+    var x = lops[k] || lops['GRF' + k] || lops[k.replace(/^GRF/, '')];
+    ro[k].forEach(function (b) {
+      var key = vnKey_(b[0]) + '|' + vnKey_(b[2]), g = nang[key] || [0, 0], h = o[key];
+      if (!h) { h = o[key] = [hex_(Utilities.computeHmacSha256Signature(key, VUON_KHOA)).slice(0, 16), b[1], b[2], [], '', '', g[0], g[1]]; L.push(h); }
+      h[3].push(k); if (!h[4] || x && !h[5]) { h[4] = x ? x.lop : k; h[5] = x && x.gv || ''; }
+    });
+  });
+  return { ok: true, hs: L };
+}
+function vuonVe_(d) {
+  if (!VUON_KHOA) return { ok: false, error: 'Vườn Boo chưa mở.' };
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var gv = clean_(d.gv, 60), l = gv === 'Tổng' ? 'd' : gv === 'Văn phòng' ? 'o' : 't';
+  var p = Utilities.base64EncodeWebSafe(JSON.stringify({ l: l, id: TK_ ? TK_.id : gv, n: TK_ ? TK_.ten : l === 'd' ? 'Dashboard' : l === 'o' ? 'Office' : gv, han: Math.floor(Date.now() / 1000) + 600 }), Utilities.Charset.UTF_8).replace(/=+$/, '');
+  return { ok: true, ve: p + '.' + hex_(Utilities.computeHmacSha256Signature('ve' + p, VUON_KHOA)) };
+}
 
 /* ===== 🎁 Quay quà (assign/qua.js trên trang học sinh, office/qua.js ở Văn phòng và Dashboard) =====
    Kho: tab "🎁 Kho quà", mỗi món một dòng, cột File quà ghi các nhóm 1 đến 4. Lượt quay: tab "🎁 Lượt quay", mỗi lượt một dòng: Chờ quay → Chưa phát → Đã phát (hoặc Đã huỷ).
@@ -2350,6 +2377,8 @@ function traLoi_(e) {
   if (d.type === 'hs_lop') return json_(hsLop_(d));
   if (d.type === 'hs_vao') return json_(hsVao_(d));
   if (d.type === 'boo_nuoi') return json_(booNuoi_(d));
+  if (d.type === 'vuon_ds') return json_(vuonDs_(d));
+  if (d.type === 'vuon_ve') return json_(vuonVe_(d));
   if (d.type === 'qua_xem') return json_(quaXem_(d));
   if (d.type === 'qua_quay') return json_(quaQuay_(d));
   if (d.type === 'qua_ds') return json_(quaDs_(d));

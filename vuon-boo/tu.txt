@@ -1,0 +1,58 @@
+lantern|đèn lồng|@lantern|d|It gives light. It is red and round.|a light with a cover that you can carry or hang up|They hung a red ____ above the front door.
+fireworks|pháo hoa|@fireworks|e|You see them in the sky at night. They are loud.|bright lights that explode in the sky at a celebration|We watched the ____ in the sky at midnight.
+apricot blossom|hoa mai|@apricot|p|It is a yellow flower. You see it at Tet.|a yellow flower that families in the south of Vietnam buy for Tet|The yellow ____ opens in warm weather in the south.
+peach blossom|hoa đào|@peach|p|It is a pink flower. You see it at Tet.|a pink flower that families in the north of Vietnam buy for Tet|In Hanoi, my aunt always buys pink ____ for Tet.
+lucky money|tiền lì xì|@luckymoney|g|Children get this from their grandparents at Tet.|cash that adults give to children at New Year|My uncle gave me some ____ and I put it in my piggy bank.
+red envelope|bao lì xì|=1f9e7|g|It is small, red and made of paper. There is money in it.|a small paper cover for the money that you give at New Year|He opened the ____ and found some money inside.
+sticky rice cake|bánh chưng|@banhchung|f|It is food. It is square and green outside.|a square food made of beans, pork and white grains, cooked in green leaves|Grandma cooked the ____ in a big pot all night.
+watermelon|dưa hấu|=1f349|f|It is a big fruit. It is green outside and red inside.|a large, heavy fruit with a hard green skin and a lot of juice|Cut the ____ and give everyone a cold, red piece.
+kumquat tree|cây quất|@kumquat|p|It is a small plant in a pot. It has lots of orange fruit.|a small plant with many tiny orange fruits that people keep in a pot|Dad put the ____ in a pot and gave it some water.
+goat|con dê|=1f410|n|It is an animal. It has a beard and it eats grass.|a farm animal with horns that gives milk|2027 is the year of the ____, so I drew one eating grass.
+dragon|con rồng|=1f409|n|It is a big animal in stories. It can fly.|a large imaginary animal with wings that can breathe fire|In the story, a ____ with big wings flew over the village.
+lion|sư tử|=1f981|n|It is a big cat. It says "Roar!"|a large wild cat that lives in Africa|We heard the ____ roar at the zoo.
+drum|cái trống|=1f941|m|You hit it to make music.|a round musical instrument that you hit with sticks|Hit the ____ with these sticks to make a loud sound.
+candle|cây nến|=1f56f-fe0f|h|It gives light. You use fire to light it.|a stick of wax that gives light when it burns|The lights went out, so Mum lit a ____.
+flowers|hoa|=1f490|p|They grow in the garden. They smell nice.|the colourful parts of plants that often smell nice|We picked some ____ in the garden and put them in water.
+vase|bình hoa|=1f3fa|h|You put flowers and water in it.|a container that you use for cut flowers|Please put the roses in the ____ on the table.
+broom|cây chổi|=1f9f9|h|You clean the floor with it.|a brush with a long handle for cleaning floors|Take the ____ and clean the kitchen floor, please.
+sponge|miếng bọt biển|=1f9fd|h|It is soft. You wash the dishes with it.|a soft thing full of small holes that you use for washing|Wash the dirty plates with a wet ____.
+dress|váy đầm|=1f457|c|You wear it. It has a top and a skirt together.|a piece of clothing that covers your body and hangs down over your legs|She looks lovely in her long blue ____.
+shoe|chiếc giày|=1f45f|c|You wear it on your foot.|one of a pair of things that you wear on your feet outside|I can only find one ____. Where is the other one?
+hat|cái mũ|=1f452|c|You wear it on your head.|something that you wear on your head|It is sunny, so wear a ____ on your head.
+present|món quà|=1f381|g|You give it to a friend. It is in a box.|something nice that you give to a person on a special day|I gave my friend a birthday ____ in a pretty box.
+coin|đồng xu|=1fa99|g|It is money. It is small and round.|a small, round, flat piece of metal that you use as money|I found a gold ____ in the pocket of my old jeans.
+grandma|bà|=1f475|o|She is your mum's mum or your dad's mum.|the mother of one of your parents|My ____ is my father's mother and she tells great stories.
+grandpa|ông|=1f474|o|He is your mum's dad or your dad's dad.|the father of one of your parents|My ____ is 70 years old. He is my mother's father.
+family|gia đình|=1f46a|o|Your mum, dad, brothers and sisters are in it.|a group of people such as parents and their children|There are five people in my ____: my parents, my two sisters and me.
+baby|em bé|=1f476|o|This person is very small and cries a lot.|a very young child who cannot walk or talk yet|The ____ is only two months old and sleeps all day.
+rice|cơm, gạo|=1f35a|f|It is small and white. We eat it every day.|small white grains from a plant that grows in wet fields|Put some hot ____ in a bowl and eat it with fish.
+chicken|gà, thịt gà|=1f357|f|It is meat. It comes from a farm bird.|the meat of a common farm bird|We had roast ____ and vegetables for dinner.
+noodles|mì, bún|=1f35c|f|They are long and thin. We eat them in soup.|long, thin pieces of food that people often eat in soup|He ate a big bowl of hot ____ with chopsticks.
+soup|món súp, canh|=1f372|f|It is hot. You eat it with a spoon.|a hot liquid food made from meat, fish or vegetables|Eat your ____ with a spoon. Be careful, it is hot!
+sweet|viên kẹo|=1f36c|f|It is small and children love it. It is bad for your teeth.|a small piece of food made of sugar|Don't give the baby that ____. It has too much sugar in it.
+nuts|các loại hạt|=1f95c|f|They are small and hard. Monkeys and squirrels eat them.|dry fruits with a hard shell that you can eat|The squirrel hides ____ in the tree and eats them in winter.
+tea|trà|=1f375|f|It is a hot drink. Grandpa drinks it in a small cup.|a hot drink that you make with dry leaves and boiling water|Grandpa drinks a cup of hot ____ every morning.
+coconut|trái dừa|=1f965|f|It is a big brown fruit. There is water in it.|a large hard fruit with white flesh and sweet water inside|They opened the ____ and drank the sweet water inside.
+mango|trái xoài|=1f96d|f|It is a sweet yellow fruit.|a sweet tropical fruit with yellow flesh and one large flat seed|Take the big flat seed out of the ____ before you eat it.
+pineapple|trái thơm|=1f34d|f|It is a yellow fruit. It has green leaves on top.|a large tropical fruit with a rough skin and sharp leaves on top|Be careful with the sharp leaves when you cut the ____.
+banana|trái chuối|=1f34c|f|It is a long yellow fruit. Monkeys like it.|a long, curved fruit with a yellow skin|The monkey took the yellow skin off the ____ and ate it.
+grapes|chùm nho|=1f347|f|They are small, round fruit. They can be purple or green.|small green or purple fruits that grow together and are used to make wine|People make wine from these purple ____.
+fish|con cá|=1f41f|n|It lives in water. It can swim.|an animal that lives in water and cannot live on land|The little ____ swims round and round in its bowl of water.
+horse|con ngựa|=1f40e|n|It is a big animal. You can ride it.|a large animal with four legs that people ride|She rides her brown ____ in the field every weekend.
+kite|con diều|=1fa81|y|You fly it in the sky on a windy day.|a toy on a long string that flies in the wind|It is windy today, so let's fly the ____ on the beach.
+balloon|bong bóng|=1f388|y|It is round and full of air. It can go up in the sky.|a thin rubber bag full of air that children play with|The ____ flew up into the sky when he let go of the string.
+cake|bánh kem|=1f370|f|It is sweet. We eat it at birthday parties.|a sweet food made from flour, eggs, butter and sugar|She put ten candles on the birthday ____.
+camera|máy ảnh|=1f4f7|y|You take photos with it.|a piece of equipment that you use to take photos|Smile! Dad is taking a photo of us with his new ____.
+calendar|quyển lịch|=1f4c5|t|It shows the days and months.|something that shows all the days, weeks and months of a year|Look at the ____ on the wall. What date is it today?
+clock|đồng hồ treo tường|=1f550|t|It is on the wall. It tells you the time.|an object on a wall or table that shows the time|The ____ on the wall says it is five past twelve.
+moon|mặt trăng|=1f319|t|You see it in the sky at night.|the round object that moves around the Earth and shines at night|Astronauts walked on the ____ for the first time in 1969.
+sun|mặt trời|=1f31e|t|It is big, yellow and hot. You see it in the day.|the star that gives us light and heat during the day|The ____ goes down in the evening and then it gets dark.
+house|ngôi nhà|=1f3e0|l|You live in it. It has rooms and a door.|a building where a family lives|Our ____ has three bedrooms and a small garden.
+market|chợ|@market|l|You go there to buy food and flowers.|a place, often outside, where people buy and sell things|We went to the ____ to buy vegetables, fish and flowers.
+fried egg|trứng chiên|=1f373|f|It is food. It is white and yellow.|a breakfast food that comes from a hen and is cooked in hot oil|I had a ____ on toast for breakfast this morning.
+temple|ngôi chùa, đền|=1f6d5|l|It is a quiet place. People go there to pray.|a building where people go to pray|People were praying quietly in the old ____.
+train|tàu hỏa|=1f686|v|It is long and fast. It stops at a station.|a line of carriages that travels on a railway|The ____ to Hue leaves from the station at 7 o'clock.
+bus|xe buýt|=1f68c|v|Many people ride in it. It goes on the road in the city.|a large road vehicle that carries passengers around a city|Wait at the stop on this road and take the number 5 ____.
+suitcase|va li|=1f9f3|v|You put your clothes in it when you go on holiday.|a large case with a handle for carrying clothes when you travel|She packed her clothes in a ____ and went to the airport.
+chopsticks|đôi đũa|=1f962|h|You eat noodles with them. You need two.|a pair of thin sticks that you use for eating|In Vietnam, people hold ____ in one hand to eat rice.
+bamboo|cây tre|@bamboo|p|It is a tall, green plant. Pandas eat it.|a tall plant with hard, hollow stems that pandas like to eat|The panda sat down and ate the leaves of the tall ____.

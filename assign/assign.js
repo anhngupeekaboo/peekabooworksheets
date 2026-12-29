@@ -540,14 +540,14 @@
   }
   /* 🍓 món ăn cho Boo: assign/mon-boo.js (vao-web.js cũng nạp) */
   var monP = null;
-  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=11' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
+  function monSan() { return monP || (monP = window.PKMon ? Promise.resolve() : new Promise(function (ok, no) { var s = el('script', { src: BASE + 'mon-boo.js?v=12' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
   /* 🐻 Boo của bé chạy trên trang bài tập (assign/boo-chay.js); trang chủ, Góc tự học, Cambridge thì vao-web.js nạp */
   function booChay() {
     if (window.SK) { if (!isTeacher() && student && (A || hocSinh())) monSan().catch(function () {}); return; }   /* nạp sẵn để lúc bé nộp bài là đọc tên món được ngay */
     if (LP || isTeacher() || window !== window.top || !(A || hocSinh())) return;
     var con = location.pathname.slice(new URL(BASE + '../', location.href).pathname.length); if (/^(index\.html)?$|^(goc-tu-hoc|cambridge)\//.test(con) || /^\/peekaboocambridge\//.test(location.pathname)) return;
     window.PKBAI = 1;
-    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=9' })); }).catch(function () {});
+    monSan().then(function () { document.head.appendChild(el('script', { src: BASE + 'boo-chay.js?v=10' })); }).catch(function () {});
   }
   /* 🏆 nút Vinh danh ở mép phải các trang worksheets (vinh-danh/buc.js), chỉ khi bé mở từ link cô giao hoặc đã nhập tên học sinh. Trang chủ, Góc tự học nạp thẳng; lesson plan của cô, IELTS tự luyện, bài kiểm tra đầu vào: không có */
   function vinhDanh(nha) {
@@ -567,9 +567,14 @@
       M.roi([d]); setTimeout(function () { if (x.isConnected) M.noi(['mon-' + d]); }, 2200);   /* đợi sk.js khen xong */
     }).catch(function () {});
   }
+  /* giáo viên làm bài KET trở lên: gr cho Boo của cô trong vườn (vuon-boo/), mã bài như phiếu khen của học sinh */
+  function gvVuon(score, total, parts) {
+    if (!/\/cambridge\/(ket|pet|fce)\//.test(location.pathname)) return; var k = location.pathname + location.hash;
+    monSan().then(function () { PKMon.vuon.gvLam(parts && parts.length ? parts.map(function (p) { return [p[3] ? k.replace(/\/full\/.*$/, '/p/' + p[3]) : k, p[1], p[2]]; }) : [[k, score, total]]); }).catch(function () {});
+  }
   function remind(score, total, label, parts, stage) {
     if (window.SK) { if (stage === 'final') setTimeout(function () { monSK(score, total); }, 0); return; }
-    if (isTeacher()) return;
+    if (isTeacher()) { gvVuon(score, total, parts); return; }
     clearTimeout(remT);
     if (CAM.test(location.pathname) && student && (A || hocSinh())) { remT = setTimeout(function () { phieuKhen(score, total, label, parts); }, 500); return; }
     remT = setTimeout(function () {
@@ -1466,7 +1471,7 @@
       }
       khenSan();
       if (hocSinh()) { student = hocSinh(); fillName(); watch(); } else document.addEventListener('pk:vao', function f() { if (hocSinh()) { document.removeEventListener('pk:vao', f); watch(); } });
-      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=9'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
+      var vw = document.createElement('script'); vw.src = BASE + 'vao-web.js?v=10'; document.head.appendChild(vw); if (hocSinh()) vinhDanh(); else document.addEventListener('pk:vao', function () { if (hocSinh()) vinhDanh(); });   /* pop-up "Ai đang truy cập vậy nhỉ?" */
       flush();
     } else {
       if (document.querySelector('.pka-tbar')) return;

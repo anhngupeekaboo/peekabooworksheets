@@ -182,6 +182,7 @@
     })); s.append(p, L);
   }
   function choi(t, khac) {
+    if (PKMon.vuon) PKMon.vuon.trangThai('quay', 'Đang quay số');   /* hiện trên đầu Boo trong vườn (vuon-boo/) */
     var T = Object.keys(TRO), cuoi = get('pk-qua-tro'), ten = window.PKTRO || tron(T.filter(function (x) { return x !== (khac || cuoi); }))[0], s = el('div', { class: 'qg-s' }), loi = el('p', { class: 'qg-e', role: 'alert' }), doiTro = nut('Đổi trò khác', function () { choi(t, ten); }, 'l'); put('pk-qua-tro', ten);
     var lay = function () {
       ban = 1; doiTro.remove(); loi.textContent = ''; PKMon.im(); im();
