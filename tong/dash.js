@@ -256,7 +256,7 @@
       var gvs = {}; day.forEach(function (c) { if (c.gv) gvs[c.gv] = 1; });
       T.gv.querySelector('b').textContent = String(Object.keys(gvs).length);
       T.gv.querySelector('small').textContent = 'Giáo viên dạy ' + (isT ? 'hôm nay' : 'ngày ' + d.getDate() + '/' + (d.getMonth() + 1));
-      var dd = dds[ds], ca = {}, pds = (dd && dd.pd || []).filter(function (s) { return !F.lv && (!F.gv || s.gv === F.gv); });   /* lớp phụ đạo gộp nhiều cấp độ: đang lọc cấp độ thì không hiện */
+      var dd = dds[ds], ca = {}, pds = (dd && dd.pd || []).filter(function (s) { return !F.lv && F.match(s.gv, 'phụ đạo'); });   /* lớp phụ đạo gộp nhiều cấp độ: đang lọc cấp độ thì không hiện */
       day.forEach(function (c) { var g = gioOf(c, wd) || '—'; (ca[g] = ca[g] || []).push(c); });
       box1.textContent = '';
       pds.forEach(function (s) { ca[s.gio] = ca[s.gio] || []; });
