@@ -6,6 +6,7 @@ Ghi 2 file:
 Tên Day, tên bài tập, Góc tự học, IELTS được đọc thẳng từ trang lúc tìm nên không cần chạy lại."""
 import base64, collections, glob, hashlib, html, json, os, re, unicodedata
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from kho_bin import doc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = ['starters', 'movers', 'flyers', 'ket', 'pet']
@@ -35,7 +36,7 @@ def cambridge():
         key = AESGCM(hashlib.pbkdf2_hmac('sha256', pw.encode(), base64.b64decode(meta['salt']), meta['iter'], 32))
 
         def get(name):
-            b = open(os.path.join(base, 'v', meta['files'][name] + '.bin'), 'rb').read()
+            b = doc(base, meta['files'][name])
             return json.loads(key.decrypt(b[:12], b[12:], None))
         rows = []
         for t in get('index.json')['tests']:

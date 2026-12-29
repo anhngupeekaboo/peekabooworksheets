@@ -13,6 +13,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
+from kho_bin import doc
 
 ITER = 200_000
 
@@ -60,8 +61,8 @@ def main():
         name = p.relative_to(src).as_posix()
         data = enc(name, p.read_bytes()); fid = cu.get(name)
         # New content gets a new .bin name: Hostinger and the browsers keep a file for up to a year by its name.
-        f = vdir / f'{fid}.bin'
-        if fid is None or not f.exists() or f.read_bytes() != data:
+        # Files already moved out of this repo (see kho_bin.py) are compared with the stored copy and not written again.
+        if fid is None or doc(out, fid) != data:
             fid = hashlib.sha256(name.encode() + b'\0' + data).hexdigest()[:20]
             (vdir / (fid + '.bin')).write_bytes(data)
         mapping[name] = fid

@@ -13,6 +13,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
+from kho_bin import doc
 
 
 def main():
@@ -37,17 +38,18 @@ def main():
     for name, p in files.items():
         data, old = p.read_bytes(), meta['files'].get(name)
         if old:
-            b = (out / 'v' / f'{old}.bin').read_bytes()
+            b = doc(out, old)   # đã gỡ khỏi repo thì lấy ở Hostinger
             if g.decrypt(b[:12], b[12:], None) == data:
                 continue
         tag = name.encode() + b'\0' + data
         iv = hmac.new(key, tag, hashlib.sha256).digest()[:12]
         fid = hmac.new(key, b'id\0' + tag, hashlib.sha256).hexdigest()[:20]
+        (out / 'v').mkdir(exist_ok=True)
         (out / 'v' / f'{fid}.bin').write_bytes(iv + g.encrypt(iv, data, None))
         meta['files'][name] = fid
         changed += 1
         if old and old not in meta['files'].values():
-            (out / 'v' / f'{old}.bin').unlink()
+            (out / 'v' / f'{old}.bin').unlink(missing_ok=True)
     (out / 'vault.json').write_text(json.dumps(meta))
     print(f'replaced {changed} of {len(files)} files')
 
