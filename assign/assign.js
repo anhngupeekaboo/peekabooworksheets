@@ -1293,7 +1293,7 @@
     };
   }
   function logout() {
-    try { LS.removeItem(GV); [TK, OF, 'pk-portal', 'pkt-al'].forEach(function (k) { SS.removeItem(k); }); } catch (e) {}
+    try { LS.removeItem(GV); LS.removeItem('pk-giu'); [TK, OF, 'pk-portal', 'pkt-al'].forEach(function (k) { SS.removeItem(k); }); } catch (e) {}
     location.reload();
   }
 
