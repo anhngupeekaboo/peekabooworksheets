@@ -545,7 +545,7 @@ EX.app=async(opt)=>{
   const all=flat(test);const i=all.findIndex(x=>x.code===code);const part=all[i];if(!part)return testHome(test);
   root.append(crumb(link('🏠 '+index.level,'#/'),link(test.title,'#/t/'+test.id),part.paperName+' '+part.name));
   progCur={lv:index.level,t:test.id,code};
-  const r=await EX.renderPart(V,part,root,'practice');
+  const r=await EX.renderPart(V,part,root,'practice');if(r.items&&r.items[0])r.items[0].phan=part;
   r.card.querySelector('.rub').after(EX.printBar(V,part,index.level+' · '+test.title.split(' · ')[0]));
   const nav=h('nav',{class:'nav'});
   if(all[i-1])nav.append(link('← '+all[i-1].paperName+' '+all[i-1].name,'#/t/'+test.id+'/p/'+all[i-1].code));
@@ -580,11 +580,11 @@ EX.app=async(opt)=>{
    let done=false;
    const grade=()=>{if(done)return;done=true;clearInterval(iv);sub.remove();
     let tot=0,n=0;const rows=[],phan=[];
-    rendered.forEach(r=>{let s=0;try{r.loi=EX.loiSai?EX.loiSai(r.part,r.items):[]}catch(e){r.loi=[];console.error('nhanxet',e)}r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
+    rendered.forEach(r=>{let s=0;try{r.ct=EX.baiLam?EX.baiLam(r.part,r.items):[];r.loi=EX.loiSai?EX.loiSai(r.part,r.items):[]}catch(e){r.loi=[];console.error('nhanxet',e)}r.items.forEach(it=>{it.ok=it.answered()&&it.correct();it.mark(it.ok);it.lock(true);it.reveal();if(it.ok)s++});
      r.manual&&r.manual.show();r.showT&&r.showT();r.dung=s;tot+=s;n+=r.items.length;if(r.items.length)phan.push([r.part.name,s,r.items.length,r.part.code]);
      rows.push(h('tr',{},h('td',{},r.part.name),h('td',{},r.items.length?s+'/'+r.items.length:'Checked by teacher')))});
     const sh=EX.shields(tot,n);
-    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n,parts:phan,full:fullInfo(test,paper,rendered)}}))}catch(e){}
+    try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{label:'Thi thử '+paper.name+' – '+test.title,stage:'exam',score:tot,total:n,parts:phan,ct:rendered.flatMap(r=>(r.ct||[]).map((x,i)=>i?x:[r.part.name+' · '+x[0],...x.slice(1)])),full:fullInfo(test,paper,rendered)}}))}catch(e){}
     box.append(h('h2',{},'🎉 Your score: '+tot+'/'+n),h('p',{class:'shield'},'🛡️'.repeat(sh)+'▫️'.repeat(5-sh),' ',h('small',{},'(about '+sh+'/5 shields)')),
      h('table',{class:'res'},h('tr',{},h('th',{},'Part'),h('th',{},'Score')),...rows),
      h('p',{},'Read the answers and explanations above. Practise again: ',link(test.title,'#/t/'+test.id),'.'));

@@ -52,8 +52,8 @@
   /* các phần bài cô giao mà máy này đã làm xong hết (assign.js: pka-my, pka-prog) */
   function baiXong() {
     var a = PKMon.ai(), ko = get('pka-ko') || {}; return !a ? [] : (get('pka-my') || []).filter(function (x) {
-      if (!x.l || !x.l.length || lopK(x.c) !== lopK(a.lop) || Date.now() - (x.at || 0) > 45 * 864e5 || /\/(cambridge|ielts[a-z0-9-]*)\//.test(x.r)) return false;
-      var m = get('pka-prog:' + x.r + '|' + x.c) || {}; return x.l.every(function (p) { return m[p]; }) && x.l.some(function (p) { return !ko[p]; });
+      if (!x.l || !x.l.length || x.bu === 2 || lopK(x.c) !== lopK(a.lop) || Date.now() - (x.at || 0) > 45 * 864e5 || /\/(cambridge|ielts[a-z0-9-]*)\//.test(x.r)) return false;
+      var m = get('pka-prog:' + x.r + '|' + x.c) || {}; var G = (get('pk-mon-boo') || {})[PKMon.be()] || {}; return x.l.every(function (p) { return m[p] || x.bu && G[p]; }) && x.l.some(function (p) { return !ko[p]; });
     }).slice(0, 8).map(function (x) { return { r: x.r, t: x.t, l: x.l.filter(function (p) { return !ko[p]; }) }; });   /* pka-ko: trang chỉ để xem, không có điểm */
   }
   function cu(r) { return D && (D.bai || []).filter(function (b) { return b.r === String(r).toLowerCase(); })[0]; }
@@ -182,6 +182,7 @@
     })); s.append(p, L);
   }
   function choi(t, khac) {
+    if (PKMon.vuon) PKMon.vuon.trangThai('quay', 'Đang quay số');   /* hiện trên đầu Boo trong vườn (vuon-boo/) */
     var T = Object.keys(TRO), cuoi = get('pk-qua-tro'), ten = window.PKTRO || tron(T.filter(function (x) { return x !== (khac || cuoi); }))[0], s = el('div', { class: 'qg-s' }), loi = el('p', { class: 'qg-e', role: 'alert' }), doiTro = nut('Đổi trò khác', function () { choi(t, ten); }, 'l'); put('pk-qua-tro', ten);
     var lay = function () {
       ban = 1; doiTro.remove(); loi.textContent = ''; PKMon.im(); im();
@@ -210,6 +211,7 @@
     var moi = baiXong().some(function (x) { return !cu(x.r); }), cho = nhaBai() ? 6e5 : 36e5; if (!D || moi || Date.now() - D.at > cho) setTimeout(xem, 2500);
   }
   document.addEventListener('pk:vao', dau);
+  var CAM = /\/cambridge\//.test(location.pathname);   /* bài Cambridge: hỏi lại máy chủ để cập nhật gr của Boo */
   /* vừa nộp xong một bài: đợi kết quả gửi lên rồi hỏi máy chủ xem đã đủ lượt chưa */
   document.addEventListener('pk:xong', function () {
     var lan = 0; clearTimeout(cho2); (function kt() { var q = get('pka-q'); if (q && q.length && ++lan < 25) { cho2 = setTimeout(kt, 1000); return; } cho2 = setTimeout(function () { if (CAM || baiXong().some(function (x) { var c = cu(x.r); return !c || !c.co && !c.hong.length; })) xem(); }, 2500); })();

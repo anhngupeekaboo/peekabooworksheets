@@ -12,6 +12,7 @@
     '.kq-lop{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}.kq-l{display:flex;flex-direction:column;gap:6px;max-height:680px;overflow:auto;padding:12px}' +
     '.kq-l button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;border-radius:14px;padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:0 8px;color:#22264A}.kq-l button:hover{background:#FFF9DE}.kq-l button[aria-pressed=true]{background:#FFD204}' +
     '.kq-l b{font-size:16px}.kq-l small{color:#5B5F80;font-weight:700;font-size:13px}.kq-l button[aria-pressed=true] small{color:#22264A}.kq-l span{font-weight:800;font-size:15px;text-align:right}' +
+    '.kq .kq-xb{cursor:pointer}.kq button.kq-xb{border:0;font-family:Nunito,sans-serif;min-height:40px}.kq .kq-xb:hover{box-shadow:inset 0 0 0 2px #33479C}.kq .kq-xb:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.kq-vb{margin:0 0 10px}.kq-sc{overflow-x:auto}.kq table{border-collapse:separate;border-spacing:4px;width:100%}.kq th{font-weight:800;color:#33479C;font-size:14px;padding:6px 8px;text-align:center;vertical-align:bottom;max-width:150px}.kq th:first-child,.kq td:first-child{text-align:left;position:sticky;left:0;background:#fff}' +
     '.kq td{padding:7px 8px;text-align:center;font-weight:700;font-size:15px}.kq td small{display:block;color:#5B5F80;font-size:13px;font-weight:700}.kq-v{border-radius:10px;font-weight:800;font-size:16px;white-space:nowrap}' +
     '.kq .kg{background:#CDEBD9;color:#12512F}.kq .ky{background:#FFE88A;color:#4A3A00}.kq .kr{background:#FBD0CC;color:#8A1B12}.kq .kn{background:#fff;color:#6B6F88;box-shadow:inset 0 0 0 2px #D5D7E2}' +
@@ -79,9 +80,9 @@
       el('thead', {}, [el('tr', {}, [el('th', {}, ['Học sinh'])].concat(c.cols.map(function (d) { return el('th', {}, [d.t]); }), [el('th', {}, ['Đã làm']), el('th', {}, ['Điểm TB'])]))]),
       el('tbody', {}, c.s.map(function (s) {
         var t = stat(s);
-        return el('tr', {}, [el('td', {}, [s.nick || s.name, s.nick && s.nick !== s.name ? el('small', {}, [s.name]) : null])].concat(c.cols.map(function (d, i) {
+        return el('tr', {}, [el('td', {}, [el('button', { class: 'kq-be', type: 'button', onclick: xem(c, s) }, [el('b', {}, [s.nick || s.name]), s.nick && s.nick !== s.name ? el('small', {}, [s.name]) : null])])].concat(c.cols.map(function (d, i) {
           var v = s.v[i]; if (v === undefined) return el('td', {}, ['']);
-          return el('td', { class: 'kq-v ' + mau(v && v.b) }, [v ? (v.f < v.b ? ten(v.f) + ' → ' : '') + ten(v.b) : 'chưa']);
+          return el('td', { class: 'kq-v ' + mau(v && v.b) + (v ? ' kq-xb' : ''), onclick: v ? xem(c, s, d) : null, title: v ? 'Bấm để xem bài của bé' : null }, [v ? (v.f < v.b ? ten(v.f) + ' → ' : '') + ten(v.b) : 'chưa']);
         }), [el('td', {}, [t.done + '/' + t.n]), el('td', {}, [t.avg == null ? '–' : ten(t.avg)])]));
       }))])]);
     box.append(el('div', { class: 'kq-lop' }, [list, el('div', { class: 'kq-box' }, [el('h3', { style: 'font-size:24px' }, [c.lop]), el('p', { class: 'kq-m', style: 'margin-bottom:8px' }, [short(c.gv) + ' · ' + c.s.length + ' học sinh · 7 → 9: lần đầu 7, làm lại được 9']), tbl, legend()])]));
@@ -166,8 +167,8 @@
     function dong(x) {
       var s = x.s, t = x.t, ct = null;
       function xo() {
-        var o = x.c.cols.map(function (d, i) { var v = s.v[i]; return v === undefined ? null : el('span', { class: 'kq-v ' + mau(v && v.b) }, [d.t + ': ' + (v ? (v.f < v.b ? ten(v.f) + ' → ' : '') + ten(v.b) : 'chưa làm')]); });
-        return el('tr', {}, [el('td', { colspan: cot }, [el('div', { class: 'kq-ct' }, t.n ? o : ['Chưa có bài trong thời gian đang chọn.'])])]);
+        var o = x.c.cols.map(function (d, i) { var v = s.v[i]; return v === undefined ? null : el(v ? 'button' : 'span', { class: 'kq-v ' + mau(v && v.b) + (v ? ' kq-xb' : ''), type: v ? 'button' : null, onclick: v ? xem(x.c, s, d) : null }, [d.t + ': ' + (v ? (v.f < v.b ? ten(v.f) + ' → ' : '') + ten(v.b) : 'chưa làm')]); });
+        return el('tr', {}, [el('td', { colspan: cot }, [el('div', { class: 'kq-ct' }, [el('button', { class: 'kq-all', type: 'button', onclick: xem(x.c, s) }, ['Xem trang của bé'])].concat(t.n ? o : ['Chưa có bài trong thời gian đang chọn.']))])]);
       }
       var b = el('button', { class: 'kq-be', type: 'button', onclick: function () {
         if (ct) { ct.remove(); ct = null; mo.splice(mo.indexOf(x), 1); } else { ct = xo(); tr.after(ct); mo.push(x); }
@@ -219,7 +220,7 @@
       if (!chips.firstChild) LOC.slice(0, 4).forEach(function (l) { chips.append(el('button', { type: 'button', onclick: function () { S.loc = l[0]; ve(); } })); });
       LOC.slice(0, 4).forEach(function (l, i) { var b = chips.children[i]; b.textContent = l[1] + ' (' + hopLe.filter(l[2]).length + ')'; b.setAttribute('aria-pressed', String(S.loc === l[0])); });
       dau.forEach(function (f) { f(); }); xep.value = S.xep; bo.hidden = !(S.q || S.ql || S.loc !== 'all' || Object.keys(S.f).some(function (k) { return S.f[k]; }));
-      note.textContent = !a.length ? 'Không có bé nào khớp. Thử xoá bớt ô tìm hoặc chọn lại bộ lọc.' : Object.keys(dem).length + ' học sinh. Bấm tên bé để xem từng bài.';
+      note.textContent = !a.length ? 'Không có bé nào khớp. Thử xoá bớt ô tìm hoặc chọn lại bộ lọc.' : Object.keys(dem).length + ' học sinh. Bấm tên bé để xem từng bài, bấm vào điểm để xem bài làm và giao lại.';
       if (coTh) veVd(L);
     }
     if (coTh) box.append(vd, hop);
@@ -228,6 +229,8 @@
         coV ? el('th', { class: 'so' }, [dauCot('video', ['🎥', el('span', { class: 'ch' }, ['Video tháng ' + +th.slice(5)])], ['vid', 'kvid'], COT.video)]) : null, el('th', {}, [dauCot('tt', ['Tình trạng'], [], LOC.slice(1))])])]), body])])]));
     ve(); if (coTh) veNut();
   }
+  /* bấm điểm hoặc tên bé → trang của bé (office/be.js) */
+  function xem(c, s, d) { return function () { PKBe.mo({ lop: c.lop, n: s.name, k: s.nick !== s.name ? s.nick : '', day: d && d.k, u: d && d.u }); }; }
   function legend() { return el('div', { class: 'kq-leg' }, [['kg', 'Từ 8 điểm'], ['ky', '5 đến dưới 8'], ['kr', 'Dưới 5'], ['kn', 'Chưa làm']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); })); }
 
   function mount(root, o) {
