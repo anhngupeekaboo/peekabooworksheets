@@ -62,7 +62,7 @@
     fwrap.hidden = true; wk.hidden = true;
     /* thanh mục nằm ngay trên thanh trên cùng (cạnh logo), kèm nút Đăng xuất */
     var hd = document.querySelector('header.bar1 .wr'), bye = el('button', { class: 'pd-bye', type: 'button' }, ['Đăng xuất' + (PKVP.toi ? ' · ' + PKVP.toi.ten : '')]);
-    bye.onclick = function () { sessionStorage.removeItem('pk-office'); sessionStorage.removeItem('pk-teacher'); location.reload(); };
+    bye.onclick = function () { PKGiu.xoa('tong'); sessionStorage.removeItem('pk-office'); sessionStorage.removeItem('pk-teacher'); location.reload(); };
     if (hd) { hd.parentNode.classList.add('pd-top'); hd.append(back, bye); document.body.classList.add('pd-in'); }
     var C = PKCenter.mount(holder, EP, u, p, { onData: paintData,
       onThu: function (n, tre, cu) { var b = back.querySelector('[data-k="Thu học phí"]'); if (b) { [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); b.append(PKCenter.bubble(n, tre, cu)); nhomDem(); } },
@@ -256,7 +256,7 @@
       var gvs = {}; day.forEach(function (c) { if (c.gv) gvs[c.gv] = 1; });
       T.gv.querySelector('b').textContent = String(Object.keys(gvs).length);
       T.gv.querySelector('small').textContent = 'Giáo viên dạy ' + (isT ? 'hôm nay' : 'ngày ' + d.getDate() + '/' + (d.getMonth() + 1));
-      var dd = dds[ds], ca = {}, pds = (dd && dd.pd || []).filter(function (s) { return !F.lv && (!F.gv || s.gv === F.gv); });   /* lớp phụ đạo gộp nhiều cấp độ: đang lọc cấp độ thì không hiện */
+      var dd = dds[ds], ca = {}, pds = (dd && dd.pd || []).filter(function (s) { return !F.lv && F.match(s.gv, 'phụ đạo'); });   /* lớp phụ đạo gộp nhiều cấp độ: đang lọc cấp độ thì không hiện */
       day.forEach(function (c) { var g = gioOf(c, wd) || '—'; (ca[g] = ca[g] || []).push(c); });
       box1.textContent = '';
       pds.forEach(function (s) { ca[s.gio] = ca[s.gio] || []; });

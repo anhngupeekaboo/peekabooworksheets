@@ -39,11 +39,12 @@
   /* trả về '' nếu đúng, ngược lại là câu báo lỗi */
   function check(pw) {
     var off = null; try { off = JSON.parse(sessionStorage.getItem('pk-office')); } catch (e) {}
-    if (off && off.p) {
+    var may = off && /^pk1\./.test(off.p || '');   /* máy đang lưu tài khoản (giu.js): off.p là khoá máy, phải hỏi máy chủ mật khẩu của tài khoản đó */
+    if (off && off.p && !may) {
       if (pw === String(off.p).trim()) return Promise.resolve('');
       return Promise.resolve('Sai mật khẩu.');
     }
-    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'in_mk', pw: pw }) })
+    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(may ? { type: 'in_mk', tk: off.u, pw: pw } : { type: 'in_mk', pw: pw }) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (r && r.ok) return '';

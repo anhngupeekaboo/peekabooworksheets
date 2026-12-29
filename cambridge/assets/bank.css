@@ -73,7 +73,7 @@
 .ch.sws button.right{background:var(--okbg);color:var(--ok)}
 .ch.sws button.wrong{background:var(--badbg);color:var(--bad)}
 .cpart .pic{position:sticky;top:60px}
-@media(max-width:900px){.cpart .pic{position:static}}
+@media(max-width:900px){.cpart .pic{position:relative;top:0}}
 /* R1 + R3 word banks */
 .wbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--y4);border:2px dashed var(--y2);border-radius:16px;padding:10px;margin-bottom:12px}
 .wbank.box{border-style:solid}

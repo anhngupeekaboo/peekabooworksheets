@@ -91,6 +91,7 @@ function teacherOf_(t) {
   for (var i = 0; i < TEACHERS.length; i++) if (TEACHERS[i][1].test(t)) return TEACHERS[i][0];
   return '';
 }
+var BS_ = null;
 function parseSchedule_(values, year, month, map) {
   /* values: 1 tab tháng (hàng 1 = thứ, hàng 2 = "d -tháng m"); gộp vào map theo tên lớp */
   var head = values[0] || [], dates = values[1] || [], today = new Date(); today.setHours(0, 0, 0, 0);
@@ -120,6 +121,7 @@ function parseSchedule_(values, year, month, map) {
     o.days[wd] = 1;
     if (rowT[r] && (!o.gt[wd] || (when ? +when : 0) >= (o.gt[wd][1] || 0))) o.gt[wd] = [rowT[r], when ? +when : 0];
     if (when) { if (!o.d0 || +when < o.d0) o.d0 = +when; if (n === 1 && (!o.d1 || +when < o.d1)) o.d1 = +when; }   /* buổi sớm nhất thấy trên lịch, buổi [1] */
+    if (BS_ && when && n) BS_.push([name, +when, n]);   /* từng buổi có số, cho vgkDem_ */
     if (when && n > (o.nx || 0)) { o.nx = n; o.nd = +when; }   /* buổi lớn nhất trên lịch và ngày của buổi đó */
     if (when) { if (+when > o.last) o.last = +when; if (+when <= +today && n > o.buoi) o.buoi = n; }
     else if (n > o.buoi) o.buoi = n;
@@ -265,15 +267,33 @@ function xemMo_(d) {
   if (!lichGvs_().some(function (g) { return g.web === gv; })) return 'Không có giáo viên này.';
   d.gv = gv; delete d.pw; delete d.url; XEM_ = d; return '';   /* url: pnx_load sẽ ghi link Drive mới */
 }
+/* Giữ đăng nhập trên máy (web tick "Lưu tài khoản trên máy này", gửi login kèm giu: 1): máy chủ trả "khoá máy" (may) thay cho mật khẩu.
+   Khoá ký bằng mật khẩu hiện tại nên đổi mật khẩu là mọi máy đã lưu phải đăng nhập lại; hết hạn sau MAY_NGAY ngày không mở (mỗi lần mở web cấp khoá mới).
+   Khoá không thay được mật khẩu khi: đổi mật khẩu, mở khoá in (in_mk), mã Doanh thu, chốt lịch tuần (các chỗ đó gọi auth_ không có type). */
+var MAY_NGAY = 60;
+function mayGoc_() {
+  var P = PropertiesService.getScriptProperties(), k = P.getProperty('MAY_KHOA');
+  if (!k) { k = Utilities.getUuid() + Utilities.getUuid(); P.setProperty('MAY_KHOA', k); }
+  return k;
+}
+function mayKy_(id, mk, han) { return 'pk1.' + han + '.' + Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature([han, id, mk].join('|'), mayGoc_(), Utilities.Charset.UTF_8)).replace(/=+$/, ''); }
+function mayMoi_(id, mk) { return mayKy_(id, mk, Math.floor(Date.now() / 864e5) + MAY_NGAY); }
+/* pw người dùng gửi có đúng là mật khẩu mk, hoặc khoá máy còn hạn của tài khoản id không */
+function mkDung_(d, pw, id, mk) {
+  if (!pw || !mk) return false; if (pw === mk) return true;
+  var m = pw.match(/^pk1\.(\d{1,6})\.[\w-]{40,50}$/);
+  return !!m && !!d.type && d.type !== 'pw_change' && d.type !== 'in_mk' && +m[1] >= Math.floor(Date.now() / 864e5) && pw === mayKy_(id, mk, m[1]);
+}
 function auth_(d) {
   if (XEM_ && d === XEM_ || TK_ && d === TK_.d) return '';
   var gv = clean_(d.gv, 60), pw = String(d.pw || '').trim();
   var acc = secretTab_('🔐 Tài khoản GV');
   var rows = acc ? acc.getDataRange().getDisplayValues() : [], ok = false;
-  for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && rows[i][1].trim() !== '' && rows[i][1].trim() === pw) ok = true;
+  for (var i = 2; i < rows.length; i++) if (rows[i][0].trim() === gv && mkDung_(d, pw, gv, rows[i][1].trim())) ok = rows[i][1].trim();
   if (ok && gv === 'Văn phòng' && !d.inMk && !tkChung_()) return 'Tài khoản dùng chung đã khoá. Bạn đăng nhập bằng tài khoản của mình nhé.';
   if (ok && gv === 'Tổng' && d.type && !/^vc/.test(d.type) && !tkTong_()) return 'Tài khoản dùng chung đã khoá. Bạn đăng nhập bằng tài khoản của mình nhé.';
   if (!ok) { Utilities.sleep(1000); return 'Sai tên hoặc mật khẩu.'; }   /* nhập sai bao nhiêu lần cũng không khoá (mọi tài khoản), chỉ chờ 1 giây */
+  if (d.type === 'login' && +d.giu && !d.xem) d.may = mayMoi_(gv, ok);
   return '';
 }
 /* Cô tự đổi mật khẩu trên trang giáo viên (giaovien/doimk.js): phải nhập đúng mật khẩu đang dùng (nhập sai không bị khoá, xem auth_).
@@ -310,7 +330,7 @@ function ai_(d) { return TK_ ? TK_.ten : clean_(d.gv, 60); }
 /* trả về null để chạy tiếp, hoặc câu trả lời luôn */
 function tkMo_(d) {
   var ma = String(d.gv).slice(0, 60), pw = String(d.pw || '').trim(), rows = tkRows_(), i = -1; rows.forEach(function (r, j) { if (r[TK.id] === ma) i = j; });
-  var r = rows[i]; if (!r || !pw || r[TK.mk] !== pw) { Utilities.sleep(1000); return { ok: false, error: 'Sai tên hoặc mật khẩu.' }; }
+  var r = rows[i]; if (!r || !mkDung_(d, pw, ma, r[TK.mk])) { Utilities.sleep(1000); return { ok: false, error: 'Sai tên hoặc mật khẩu.' }; }
   if (r[TK.khoa]) return { ok: false, khoa: 1, error: 'Tài khoản này đã khoá. Bạn liên hệ quản lý nhé.' };
   if (d.type === 'pw_change') return tkDoi_(i, d);
   if (d.type === 'photo') return { ok: false, error: 'Tài khoản này không đổi ảnh được.' };
@@ -319,7 +339,7 @@ function tkMo_(d) {
   d.gv = TK_.nhom === 'ad' ? 'Tổng' : 'Văn phòng'; delete d.pw; d.ns = d.nhap = TK_.vp; d.nsTen = d.nhapTen = TK_.ten; if (TK_.nhom === 'ta') { delete d.pin; delete d.url; }
   if (d.type === 'nt_tat') d.ten = [ntCa_().ng.filter(tkLa_)[0] || TK_.vp];
   if (d.type === 'vc_luu' && laTa_() && !tkLa_(d.ten)) return { ok: false, error: 'Bạn chỉ chọn ca của mình nhé.' };
-  if (d.type === 'login') try { tkGhi_(i, { vao: pdLuc_() }); } catch (e) {}
+  if (d.type === 'login') { d.may = +d.giu ? mayMoi_(ma, r[TK.mk]) : ''; try { tkGhi_(i, { vao: pdLuc_() }); } catch (e) {} }
   return null;
 }
 function tkLa_(ten) { return !!TK_ && lvKhoa_(ten) === lvKhoa_(TK_.vp); }
@@ -399,13 +419,17 @@ function tkChungDat_(d) {
   PropertiesService.getScriptProperties().setProperty('VP_CHUNG', +d.mo ? '1' : '0'); return tkRa_();
 }
 /* mở khoá in, tải (assign/print-lock.js): vẫn là mật khẩu Văn phòng cũ, kể cả khi tài khoản chung đã khoá đăng nhập */
-function inMk_(d) { var err = auth_({ gv: 'Văn phòng', pw: d.pw, inMk: 1 }); return err ? { ok: false, error: err } : { ok: true }; }
+function inMk_(d) {
+  /* tk: máy đang giữ đăng nhập Văn phòng, Dashboard; người in gõ mật khẩu của chính tài khoản đó */
+  if (/^VP:/.test(String(d.tk || ''))) { var w = String(d.pw || '').trim(); if (tkRows_().some(function (r) { return r[TK.id] === d.tk && !r[TK.khoa] && w && r[TK.mk] === w; })) return { ok: true }; Utilities.sleep(1000); return { ok: false, error: 'Sai tên hoặc mật khẩu.' }; }
+  var err = auth_({ gv: d.tk === 'Tổng' ? 'Tổng' : 'Văn phòng', pw: d.pw, inMk: 1 }); return err ? { ok: false, error: err } : { ok: true };
+}
 /* ===== 🧾 Nhật ký thao tác =====
    Mỗi lần một tài khoản đăng nhập làm xong một việc có trong NK_VIEC (kết quả ok), máy chủ tự ghi một dòng: lúc nào, ai, việc gì, của bé hay lớp nào. Tên lấy từ tài khoản, không lấy từ web.
    Tab "🧾 Nhật ký thao tác" trong file bảo mật; chỉ tài khoản Tổng xem (nk_ds, tong/nhatky.js). Chỉ đưa vào NK_VIEC lệnh có kiểm mật khẩu; lệnh chỉ đọc và lệnh của phụ huynh, học sinh thì không. */
 var NK_TAB = '🧾 Nhật ký thao tác', NK_HEAD = ['Lúc', 'Người làm', 'Nhóm', 'Việc', 'Chi tiết'], NK_GIU = 5000, NK_XEM = 1500, NK_ = null, KQ_ = null;
 var NK_VIEC = { login: 'Đăng nhập', photo: 'Đổi ảnh', pw_change: 'Đổi mật khẩu',
-  hs_new: 'Thêm học sinh', hs_edit: 'Sửa thông tin học sinh', hs_move: 'Chuyển lớp', hs_up: 'Lên cấp độ mới', hs_off: 'Nghỉ học', hs_pay: 'Thu học phí', hs_fee: 'Sửa học phí, sách', hs_mode: 'Đổi cách thu học phí', hs_nhac: 'Nhắc học phí',
+  hs_new: 'Thêm học sinh', hs_vgk: 'Vào giữa khoá, phiếu học phí', hs_edit: 'Sửa thông tin học sinh', hs_xoa: 'Xoá học sinh nhập nhầm', hs_phuc: 'Khôi phục học sinh đã xoá', hs_move: 'Chuyển lớp', hs_up: 'Lên cấp độ mới', hs_off: 'Nghỉ học', hs_pay: 'Thu học phí', hs_fee: 'Sửa học phí, sách', hs_mode: 'Đổi cách thu học phí', hs_nhac: 'Nhắc học phí',
   bt_phi: 'Học phí lớp bổ trợ', bt_nhac: 'Cách nhắc phí lớp bổ trợ', bt_them: 'Thêm bé vào lớp bổ trợ', chi_save: 'Khoản chi', thu_save: 'Khoản thu', luong_luu: 'Lưu bảng lương',
   lich_save: 'Sửa lịch dạy', lich_undo: 'Hoàn tác lịch dạy', lich_gv: 'Thêm giáo viên', vp_save: 'Sửa lịch văn phòng', vp_undo: 'Hoàn tác lịch văn phòng', vc_luu: 'Chọn ca làm', vc_chot: 'Chốt lịch tuần',
   lop_end: 'Kết khoá lớp', lop_up: 'Mở khoá mới', phieu_luu: 'Lưu phiếu kết khoá', assign: 'Giao bài', dd_save: 'Điểm danh', ot_luu: 'Lưu nhóm ôn thi', ot_xoa: 'Xoá nhóm ôn thi', ec_luu: 'Lưu buổi English Club', ec_xoa: 'Xoá buổi English Club',
@@ -461,6 +485,7 @@ function nkDs_(d) {
   return { ok: true, nk: k > 0 ? sh.getRange(n - k + 2, 1, k, NK_HEAD.length).getDisplayValues().reverse() : [] };
 }
 function login_(d) {
+  if (!TK_) delete d.may;
   var err = auth_(d); if (err) return { ok: false, error: err };
   var gv = clean_(d.gv, 60);
   var lp = {}, t = secretTab_('📚 Lesson plan');
@@ -472,7 +497,7 @@ function login_(d) {
     return { lop: c.lop, days: c.days, buoi: c.buoi, last: c.last, test: c.test, lt: c.lt, level: lv, plan: own.plan || m.plan || '', ws: own.ws || m.ws || '', fb: fbFind_(fb, c.lop), cu: lopLien_(c.lop, ds).cu, ky: pnxCuaLop_(c, px, th, xin) };
   });
   var photo = ''; try { photo = photoOf_(gv); } catch (e) {}
-  return { ok: true, png: 1, gv: gv, classes: list, photo: photo, tk: TK_ ? { ten: TK_.ten, vp: TK_.vp, nhom: TK_.nhom } : undefined };
+  return { ok: true, png: 1, gv: gv, may: d.may || undefined, classes: list, photo: photo, tk: TK_ ? { ten: TK_.ten, vp: TK_.vp, nhom: TK_.nhom } : undefined };
 }
 /* ===== Khoá trang lesson plan =====
    Trang lesson-plan/ trên web là bản mã hoá (tools/lp_lock.py). Đăng nhập đúng thì trả chìa khoá của đúng trang đó:
@@ -2395,7 +2420,11 @@ function traLoi_(e) {
   if (d.type === 'bt_them') return json_(btThem_(d));
   if (d.type === 'hs_up') return json_(hsUp_(d));
   if (d.type === 'hs_new') return json_(hsNew_(d));
+  if (d.type === 'vgk_dem') return json_(vgkDem_(d));
+  if (d.type === 'hs_vgk') return json_(hsVgk_(d));
   if (d.type === 'hs_edit') return json_(hsEdit_(d));
+  if (d.type === 'hs_xoa') return json_(hsXoa_(d));
+  if (d.type === 'hs_phuc') return json_(hsPhuc_(d));
   if (d.type === 'phieu') return json_(phieu_(d));
   if (d.type === 'phieu_luu') return json_(phieuLuu_(d));
   if (d.type === 'gy_link') return json_(gyLink_(d));
@@ -3470,7 +3499,8 @@ function center_(d) {
     if (r[6]) gvs.push({ ten: r[6], buoi: admin ? money_(r[7]) : '' });
     if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
   });
-  var out = { ok: true, v: 10, vd: 1, bt: btMap_(), role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  var vgk = {}; try { vgk = vgkMap_(); } catch (e) {}
+  var out = { ok: true, v: 10, vd: 1, vgk: vgk, xoa: 1, bt: btMap_(), role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
   if (admin) {
     var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
     /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
@@ -3540,7 +3570,7 @@ function chiDoc_(ss, fin, role) {
   var tat = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_), A = tat.filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
   if (role !== 'admin') A.forEach(function (x) { x.thieu = x.tien ? 0 : 1; delete x.tien; });
   return { ok: true, role: role, fin: fin, nay: nay, tu: from, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
-    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), be: 1, thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
+    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), be: 1, suaHp: 1, thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
     vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
 }
 /* lương, thưởng cho sổ Thu - Chi của Dashboard khi chưa nhập mã: mỗi đợt trả gộp thành một dòng, không có tên người và không có số tiền (cô dặn ẩn).
@@ -3626,8 +3656,9 @@ function thuSave_(d) {
     var viec = d.viec, rows = thuRows_(ss), cu = null, m = d.moi || {}, at, sau = null;
     if (viec === 'sua' || viec === 'xoa') {
       var c = d.cu || {}, r = rows[Math.floor(+d.row || 0) - 2]; cu = r && thuRow_(r, +d.row - 2); at = +d.row;
-      if (!cu || !cu.khac || ['ngay', 'nd', 'tien', 'nguoi', 'note', 'hd'].some(function (k) { return cu[k] !== c[k]; })) return { ok: false, error: 'Khoản này vừa thay đổi trong file. Tải lại mục Thu - Chi rồi thử lại nhé.' };
+      if (!cu || ['ngay', 'nd', 'tien', 'nguoi', 'hd'].concat(cu.khac ? ['note'] : []).some(function (k) { return cu[k] !== c[k]; })) return { ok: false, error: 'Khoản này vừa thay đổi trong file. Tải lại mục Thu - Chi rồi thử lại nhé.' };
     } else if (viec !== 'them') return { ok: false, error: 'Không rõ việc cần làm.' };
+    if (cu && !cu.khac) return thuHpSua_(d, q, ss, sh, rows, cu, ng.ten);
     if (viec !== 'xoa') {
       var ngay = day_(m.ngay), tien = amount_(m.tien), nd = clean_(m.nd, 160).trim(), nguoi = clean_(m.nguoi, 80).trim(), note = clean_(m.note, 200).trim(), hd = String(m.hd == null ? '' : m.hd).trim(), nhom = THU_NHOM.filter(function (n) { return n.ten === m.nhom; })[0];
       if (!ngay || m.ngay < '2025-01-01' || m.ngay > ymd_(new Date())) return { ok: false, error: 'Ngày thu chưa đúng.' };
@@ -3660,6 +3691,36 @@ function thuSave_(d) {
    { k: 'ao', sz: [{ s, n, gia }] } áo đồng phục, size và giá tự nhập; { k: 'khac', nhom, nd, tien } khoản khác: hai loại này ghi như thu_save, không trừ vào học phí.
    Kiểm tra đủ mọi món rồi mới ghi. Cách nhận của học phí nằm ở cột "Cách nhận", cạnh cột "Người nhập". */
 var THU_CACH = 'Cách nhận';
+/* sửa, xoá một lần thu học phí: số tiền, ngày, số hoá đơn, người nộp, địa chỉ, cách nhận. Tên bé và mã lớp (cột C, D) giữ nguyên vì "Đã thu" trong DS HS cộng theo 2 cột đó.
+   dc chỉ gửi khi người dùng sửa ô địa chỉ; không gửi thì cột H giữ nguyên */
+function thuHpSua_(d, q, ss, sh, rows, cu, ai) {
+  var at = +d.row, m = d.moi || {}, r = rows[at - 2], xoa = d.viec === 'xoa', sau = null, cc = 0;
+  if (!xoa) {
+    var ngay = day_(m.ngay), tien = amount_(m.tien), nguoi = clean_(m.nguoi, 80).trim(), hd = String(m.hd == null ? '' : m.hd).trim(), cach = clean_(m.cach, 20).trim(), h = r[7].trim();
+    if (!ngay || m.ngay < '2025-01-01' || m.ngay > ymd_(new Date())) return { ok: false, error: 'Ngày thu chưa đúng.' };
+    if (!(tien > 0) || tien > 50000000) return { ok: false, error: 'Số tiền chưa đúng.' };
+    if (hd && !/^\d{1,6}$/.test(hd)) return { ok: false, error: 'Số hoá đơn chỉ gồm chữ số.' };
+    if (!d.force && hd && hd !== cu.hd && rows.some(function (x, i) { return x[6].trim() === hd && i + 2 !== at; })) return { ok: false, ask: 'Số HĐ ' + hd + ' đã dùng rồi. Vẫn ghi?' };
+    if (m.dc != null) h = (clean_(m.dc, 200).trim() + (h.indexOf('(thu theo tháng)') >= 0 ? ' (thu theo tháng)' : '')).trim();
+    sh.getRange(at, 1, 1, 2).setValues([[ngay, nguoi]]); sh.getRange(at, 6, 1, 2).setValues([[tien, hd ? +hd : '']]);
+    if (m.dc != null) sh.getRange(at, 8).setValue(h);
+    if (m.cach != null) { cc = thuCot_(sh, THU_CACH, !!cach); if (cc) sh.getRange(at, cc).setValue(cach); }
+    sau = { ngay: m.ngay, nd: cu.nd, tien: tien, nguoi: nguoi, note: [cach, hd ? 'HĐ ' + hd : ''].filter(Boolean).join(' · '), nhom: 'Học phí ' + cu.lop };
+  } else {
+    sh.getRange(at, 1, 1, 8).clearContent();
+    [thuWho_(sh, false), thuCot_(sh, THU_CACH, false)].forEach(function (c) { if (c) sh.getRange(at, c).clearContent(); });
+  }
+  cu.note = cu.hd ? 'HĐ ' + cu.hd : ''; cu.nhom = 'Học phí ' + cu.lop;
+  chiLog_(d, ai, xoa ? 'Xoá thu' : 'Sửa thu', 'KHOAN THU ' + at, cu, sau);
+  /* dòng của bé trong DS HS: trả về số Đã thu, Còn lại mới */
+  var ds = ss.getSheetByName('DS HS'), ten = r[2].trim(), ma = r[3].trim(), k = -1, a = ds.getRange(2, 3, Math.max(1, ds.getLastRow() - 1), 6).getDisplayValues(), hand = false;
+  a.forEach(function (x, i) { if (x[0].trim() === ten && x[5].trim() === ma) k = i + 2; });
+  if (k > 0) hand = daThu_(ds, k);
+  SpreadsheetApp.flush(); var o = chiDoc_(ss, q.fin, CENTER_ROLES[clean_(d.gv, 60)]);
+  if (k > 0) { o.hs = hsRow_(ds.getRange(k, 1, 1, 22).getDisplayValues()[0], k, lopStatus_(ss)); if (hand) o.luuY = 'Cột Đã thu của bé trong DS HS đang gõ tay nên không tự đổi. Cô sửa số đó trong file nhé.'; }
+  else o.luuY = 'Không thấy bé này trong DS HS với đúng mã lớp, nên chỉ đổi trong sổ KHOAN THU.';
+  return o;
+}
 function thuBe_(d) {
   var q = chiQuyen_(d); if (q.loi) return q.loi;
   var r = hsWrite_(d, 'Thu tiền', function (sh, row, old) {
@@ -4022,6 +4083,55 @@ function thuMoi_(ss) {
   var map = a.length ? dcMap_(ss) : {}; a.forEach(function (x) { x.nhap = who[x.row - 1] ? who[x.row - 1][0].trim() : ''; x.dc = dcThu_(x.h, x.ten, map).dc; delete x.h; delete x.row; });
   return a;
 }
+/* ===== 📥 Bé vào lớp giữa khoá =====
+   vgk_dem: đếm trên lịch dạy số buổi lớp đã học trước ngày bé vào. hs_vgk (và hs_new kèm vao): trừ học phí các buổi đó vào cột Giảm giá của DS HS,
+   lưu ngày vào, số buổi trừ và chữ của phiếu thông báo vào tab VGK_TAB; mỗi lần lưu thêm một dòng, dòng cuối là bản đang dùng. */
+var VGK_TAB = '📥 Vào giữa khoá', VGK_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Mã lớp', 'Ngày vào', 'Số buổi trừ', 'Tổng buổi', 'Học phí', 'Trừ học phí', 'Tài liệu', 'Phiếu đã sửa'];
+function vgkDem_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var ma = String(d.lop || '').trim(), ngay = day_(d.ngay), ten = dsLop_(ma); if (!ma || !ngay) return { ok: false, error: 'Chọn lớp và ngày vào trước nhé.' };
+  var book = SpreadsheetApp.openById(SCHED_ID), t0 = ngay.getFullYear() * 12 + ngay.getMonth(), D = []; BS_ = [];
+  try {
+    for (var k = -7; k <= 1; k++) { var y = Math.floor((t0 + k) / 12), m = (t0 + k) % 12 + 1, sh = book.getSheetByName(lichTabName_(y, m)); if (sh) parseSchedule_(sh.getDataRange().getDisplayValues(), y, m, {}); }
+    D = BS_.filter(function (x) { return sameClass_(x[0], ten); }).sort(function (a, b) { return a[1] - b[1]; });
+  } finally { BS_ = null; }
+  if (!D.length) return { ok: true, tru: null };
+  var sau = D.filter(function (x) { return x[1] >= +ngay; })[0], truoc = D.filter(function (x) { return x[1] < +ngay; }).pop(), kg = D.filter(function (x) { return x[2] === 1 && x[1] <= +ngay; }).pop();
+  return { ok: true, tru: sau ? sau[2] - 1 : truoc[2], kg: kg ? ymd_(new Date(kg[1])) : '', dau: sau ? ymd_(new Date(sau[1])) : '' };
+}
+function vgkO_(v) {
+  var n = function (x) { return amount_(x); }, o = { ngay: String(v.ngay || ''), tru: n(v.tru), tong: n(v.tong), hp: n(v.hp), giam: n(v.giam), tl: n(v.tl), nd: String(v.nd || '').replace(/\r/g, '').slice(0, 3000) };
+  if (!day_(o.ngay)) return { error: 'Ngày vào học chưa đúng.' };
+  if (!(o.tong > 0 && o.tong <= 200) || !(o.tru >= 0 && o.tru < o.tong)) return { error: 'Số buổi trừ chưa đúng.' };
+  if (!(o.hp >= 0 && o.hp <= 50000000) || !(o.giam >= 0 && o.giam <= o.hp) || !(o.tl >= 0 && o.tl <= 50000000)) return { error: 'Học phí, tiền trừ hoặc tài liệu chưa đúng.' };
+  return o;
+}
+function vgkLuu_(gv, ten, lop, o) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(VGK_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(VGK_TAB, ss.getNumSheets()); ['A:A', 'E:E', 'K:K'].forEach(function (c) { sh.getRange(c).setNumberFormat('@'); });
+    sh.getRange(1, 1, 1, VGK_HEAD.length).setValues([VGK_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1);
+  }
+  sh.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), gv, clean_(ten, 120), clean_(lop, 80), o.ngay, o.tru, o.tong, o.hp, o.giam, o.tl, /^[=+@-]/.test(o.nd) ? ' ' + o.nd : o.nd]);
+}
+function vgkMap_() {
+  var m = {}; rowsOf_(SpreadsheetApp.getActiveSpreadsheet(), VGK_TAB, 11, 2).forEach(function (r) { if (r[2]) m[r[2] + '|' + r[3]] = { ngay: r[4], tru: +r[5], tong: +r[6], hp: money_(r[7]), giam: money_(r[8]), tl: money_(r[9]), nd: r[10] }; });
+  return m;
+}
+/* phi: ghi số tiền trừ và tài liệu vào DS HS; không có phi thì chỉ lưu phiếu */
+function hsVgk_(d) {
+  var o = vgkO_(d.vao || {}); if (o.error) return { ok: false, error: o.error };
+  var r = hsWrite_(d, d.phi ? 'Vào giữa khoá' : 'Sửa phiếu thông báo học phí', function (sh, row, old) {
+    if (d.phi) vgkPhi_(sh, row, o);
+    vgkLuu_(clean_(d.gv, 60), old.ten, old.lop, o);
+    return { from: '', to: 'vào ' + o.ngay + ', trừ ' + o.tru + '/' + o.tong + ' buổi = ' + vnd_(o.giam) };
+  });
+  if (r.ok) r.vgk = o; return r;
+}
+function vgkPhi_(sh, row, o) {
+  var F = feeFormula_(row); sh.getRange(row, 11).setValue(o.giam); sh.getRange(row, 12).setValue(o.tl);
+  [13, 15].forEach(function (c) { var r = sh.getRange(row, c); if (!r.getFormula()) r.setFormula(F[c]); });
+}
 function thuHp_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
   var ss = SpreadsheetApp.openById(DSHS_ID), sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NHAC_TAB), n = sh ? sh.getLastRow() - 1 : 0, nhac = {};
@@ -4148,6 +4258,7 @@ function hsNew_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
   var o = hsO_(Object.assign({ ten: '' }, d.moi || {})), to = String(d.to || '').trim(); if (o.error) return { ok: false, error: o.error };
   if (!o.v.dk) return { ok: false, error: 'Ngày đăng ký chưa đúng.' };
+  var vao = d.vao ? vgkO_(d.vao) : null; if (vao && vao.error) return { ok: false, error: vao.error };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS HS'), ng = nguoiSua_(d, ss), st = lopStatus_(ss); if (ng.error) return { ok: false, error: ng.error };
@@ -4161,6 +4272,7 @@ function hsNew_(d) {
     }
     var row = hsDong_(sh, lastFilled_(all, [2, 7]), to, o.v.dk), log = hsLog_(true);
     Object.keys(o.v).forEach(function (k) { if (k !== 'dk') sh.getRange(row, HS_O[k]).setValue(o.v[k]); });
+    if (vao) { vgkPhi_(sh, row, vao); vgkLuu_(clean_(d.gv, 60), ten, to, vao); }
     SpreadsheetApp.flush();
     var now = hsRow_(sh.getRange(row, 1, 1, 22).getDisplayValues()[0], row, st);
     log.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), clean_(d.gv, 60), clean_(now.ten, 120), 'Thêm học sinh mới', '', to, '', now.phai, now.da, row, ng.ten, to]);
@@ -4190,6 +4302,57 @@ function hsEdit_(d) {
       note: loi.length ? 'Đã đổi tên trong danh sách và học phí, nhưng chưa đổi được ở: ' + loi.join(', ') + '.' : '' };
   });
 }
+/* ===== Xoá học sinh nhập nhầm (tài khoản "Tổng" và "Văn phòng") =====
+   hs_xoa:  xoá đúng 1 dòng DS HS (bé ở lớp đang xem; các khoá khác của bé giữ nguyên). Đã có tiền thu thì không cho xoá; đã có điểm danh thì hỏi lại.
+            Cả dòng được cất ở tab "🗑 Học sinh đã xoá" của file kết quả trước khi xoá.
+   hs_phuc: thêm lại đúng dòng đó vào cuối DS HS. */
+var XOA_TAB = '🗑 Học sinh đã xoá', XOA_HEAD = ['Mã', 'Lúc xoá', 'Tài khoản', 'Người xoá', 'Họ tên', 'Mã lớp', 'Khôi phục lúc', 'Dữ liệu (đừng sửa tay)'];
+function hsXoa_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.openById(DSHS_ID), sh = ss.getSheetByName('DS HS'), row = hsFind_(sh, d); if (!row) return { ok: false, error: 'Danh sách học sinh vừa thay đổi. Tải lại trang rồi thử lại nhé.' };
+    var ng = nguoiSua_(d, ss); if (ng.error) return { ok: false, error: ng.error };
+    var rg = sh.getRange(row, 1, 1, 22), old = hsRow_(rg.getDisplayValues()[0], row, lopStatus_(ss)), ten = old.ten.trim(), lop = old.lop.trim();
+    /* cùng tên, cùng lớp có 2 dòng: đang xoá dòng trùng, tiền và điểm danh vẫn thuộc dòng còn lại */
+    var trung = sh.getRange(2, 3, sh.getLastRow() - 1, 6).getDisplayValues().filter(function (r) { return hsKk_(r[0]) === hsKk_(ten) && r[5].trim() === lop; }).length > 1;
+    if (!trung) {
+      var thu = thuRows_(ss).filter(function (r) { return hsKk_(r[2]) === hsKk_(ten) && r[3].trim() === lop; }).length;
+      if (thu || old.da > 0) return { ok: false, error: 'Bé đã có tiền thu ở lớp này nên không xoá được, để sổ thu không bị lệch. Nếu bé không học nữa thì bấm Nghỉ học.' };
+      var k = vnKey_(titleVi_(hsBare_(ten))), dl = dsLop_(lop), n = ddRows_(ddTab_(DD_TAB, DD_HEAD), DD_HEAD).filter(function (r) { return vnKey_(r[DD.ten]) === k && sameClass_(r[DD.lop], dl); }).length;
+      if (n && !d.force) return { ok: false, ask: 'Bé đã có ' + n + ' lần điểm danh ở lớp này, có thể là bé học thật. Nếu bé nghỉ thì nên bấm Nghỉ học. Vẫn xoá?' };
+    }
+    var f = rg.getFormulas()[0], v = rg.getValues()[0].map(function (x, i) { return f[i] ? { f: f[i] } : x instanceof Date ? { d: Utilities.formatDate(x, TZ, 'yyyy-MM-dd') } : x; });
+    var kq = SpreadsheetApp.getActiveSpreadsheet(), xt = kq.getSheetByName(XOA_TAB), ma = Utilities.getUuid().slice(0, 8), luc = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+    if (!xt) { xt = kq.insertSheet(XOA_TAB, kq.getNumSheets()); xt.getRange(1, 1, xt.getMaxRows(), XOA_HEAD.length).setNumberFormat('@'); xt.getRange(1, 1, 1, XOA_HEAD.length).setValues([XOA_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); xt.setFrozenRows(1); }
+    xt.appendRow([ma, luc, clean_(d.gv, 60), ng.ten, clean_(ten, 120), clean_(lop, 80), '', JSON.stringify({ row: row, v: v })]); SpreadsheetApp.flush();
+    sh.deleteRow(row);
+    hsLog_(true).appendRow([luc, clean_(d.gv, 60), clean_(ten, 120), 'Xoá học sinh nhập nhầm', lop, '', old.phai, '', old.da, row, ng.ten, lop]);
+    SpreadsheetApp.flush(); CacheService.getScriptCache().removeAll(['roster2', 'xldue', 'classes']);
+    return { ok: true, id: ma, row: row };
+  } finally { lock.releaseLock(); }
+}
+function hsPhuc_(d) {
+  var err = thuStaff_(d); if (err) return { ok: false, error: err };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.openById(DSHS_ID), ng = nguoiSua_(d, ss); if (ng.error) return { ok: false, error: ng.error };
+    var kq = SpreadsheetApp.getActiveSpreadsheet(), xt = kq.getSheetByName(XOA_TAB), R = rowsOf_(kq, XOA_TAB, XOA_HEAD.length, 2), i = R.map(function (r) { return r[0]; }).indexOf(String(d.id || '')); if (i < 0 || !d.id) return { ok: false, error: 'Không tìm thấy bé đã xoá.' };
+    if (R[i][6]) return { ok: false, error: 'Bé này đã được khôi phục rồi.' };
+    var o = JSON.parse(R[i][7]), sh = ss.getSheetByName('DS HS'), all = sh.getRange(2, 1, sh.getLastRow() - 1, 8).getDisplayValues(), lop = String(o.v[7]).trim(), luc = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+    if (all.some(function (r) { return hsKk_(r[2]) === hsKk_(o.v[2]) && r[7].trim() === lop; })) return { ok: false, error: 'Bé đã có tên trong lớp này rồi.' };
+    var at = hsDong_(sh, lastFilled_(all, [2, 7]), o.v[7], o.v[1] && o.v[1].d ? day_(o.v[1].d) : o.v[1]);
+    o.v.forEach(function (x, c) {
+      if (c === 7 || (c === 1 && x && x.d)) return; var g = sh.getRange(at, c + 1);
+      if (x && x.f) g.setFormula(x.f.replace(/\b(\$?[A-Z]{1,2}\$?)(\d+)\b/g, function (m, a, n) { return +n === o.row ? a + at : m; })); else if (x && x.d) g.setValue(day_(x.d)); else if (typeof x === 'string' && x !== '') g.setValue("'" + x); else g.setValue(x);
+    });
+    xt.getRange(i + 2, 7).setValue(luc); SpreadsheetApp.flush();
+    var now = hsRow_(sh.getRange(at, 1, 1, 22).getDisplayValues()[0], at, lopStatus_(ss));
+    hsLog_(true).appendRow([luc, clean_(d.gv, 60), clean_(now.ten, 120), 'Khôi phục học sinh đã xoá', '', lop, '', now.phai, now.da, at, ng.ten, lop]);
+    CacheService.getScriptCache().removeAll(['roster2', 'xldue', 'classes']);
+    return { ok: true, hs: now };
+  } finally { lock.releaseLock(); }
+}
 /* đổi tên bé ở mọi nơi lưu theo tên. all: DS HS trước khi đổi, ds: các dòng của bé, ct: công thức "Đã thu" (có mã lớp cũ sau khi chuyển lớp). Trả về các nơi chưa đổi được */
 function hsDoiTen_(ss, all, ds, ct, cu, moi) {
   var loi = [], lam = function (ten, f) { try { f(); } catch (e) { loi.push(ten); } }, uniq = function (x, i, a) { return x && a.indexOf(x) === i; };
@@ -4199,7 +4362,7 @@ function hsDoiTen_(ss, all, ds, ct, cu, moi) {
   var k1 = kh(false), cua = function (lop) { return !k1.length || ids.indexOf(String(lop).trim()) >= 0; };
   var th = ss.getSheetByName('KHOAN THU'); thuRows_(ss).forEach(function (r, i) { if (hsKk_(r[2]) === hsKk_(cu) && cua(r[3])) th.getRange(i + 2, 3).setValue(moi); });
   var kq = SpreadsheetApp.getActiveSpreadsheet(), c0 = clean_(cu, 120), c1 = clean_(moi, 120);
-  [CHE_TAB, NHAC_TAB, NGHI_TAB, BT_TAB].forEach(function (t) { lam(t, function () { rowsOf_(kq, t, 4, 2).forEach(function (r, i) { if (hsKk_(r[2]) === hsKk_(c0) && cua(r[3])) kq.getSheetByName(t).getRange(i + 2, 3).setValue(c1); }); }); });
+  [CHE_TAB, NHAC_TAB, NGHI_TAB, BT_TAB, VGK_TAB].forEach(function (t) { lam(t, function () { rowsOf_(kq, t, 4, 2).forEach(function (r, i) { if (hsKk_(r[2]) === hsKk_(c0) && cua(r[3])) kq.getSheetByName(t).getRange(i + 2, 3).setValue(c1); }); }); });
   lam(LOG_TAB, function () { rowsOf_(kq, LOG_TAB, 6, 2).forEach(function (r, i) { if (hsKk_(r[2]) === hsKk_(c0) && r[3] === 'Chuyển lớp' && cua(r[5])) kq.getSheetByName(LOG_TAB).getRange(i + 2, 3).setValue(c1); }); });
   /* 2. theo họ tên (không kèm tên tiếng Anh) + tên lớp trên lịch dạy */
   var b0 = titleVi_(hsBare_(cu)), b1 = titleVi_(hsBare_(moi)), nk = (moi.match(/\(([^)]*)\)/) || ['', ''])[1], k0 = vnKey_(b0), k2 = kh(true).map(function (r) { return dsLop_(r[7]); }), my = ids.map(dsLop_);
@@ -6107,7 +6270,8 @@ function vcChot_(d) {
 /* ===== CHIA TRỢ GIẢNG (TA) =====
    Admin chốt lịch văn phòng của tuần nào thì các buổi TEST và PHỤ ĐẠO của tuần đó tự có TA. Mở lại, sửa rồi chốt lần nữa, hoặc
    sửa ca trong Lịch văn phòng của tuần đã chốt: chia lại những buổi do web chia mà nay trùng giờ trực; TA người ghi tay thì giữ nguyên.
-   Chia đều tổng số buổi trong tháng cho nhân viên có cột trong lịch văn phòng (trừ người tên bắt đầu bằng Ms). */
+   Chia đều tổng số buổi trong tháng cho nhân viên có cột trong lịch văn phòng (trừ người tên bắt đầu bằng Ms).
+   Chỉ chia cho người có ca làm trong đúng ngày đó (cô dặn 29/12/2026); không còn ai thì để trống, web báo "Chưa có TA". */
 function taGio_(s) { return (String(s).match(/\d{1,2}:\d\d/g) || []).slice(0, 2).map(lvPhut_); }
 function taDe_(a, b) { return a.length > 1 && b.length > 1 && a[0] < b[1] && b[0] < a[1]; }
 function taGhi_(t, ten) { var s = String(t).replace(/\s+$/, ''), pd = lcParse(s).k === 'pd'; return lcRestNoTa_(s) + (pd ? ' + ' : ' - ') + ten + ' TA'; }
@@ -6122,23 +6286,24 @@ function taXep_(cells, vp, ten, cu, w, homNay) {
   });
   ng = vpNg.filter(function (o) { return !o.ms; });
   var by = {}; ng.forEach(function (o) { by[o.k] = o; });
+  function coCa(o, x) { return (o.ca[x.d] || []).length > 0; }
   function truc(o, x) { return (o.ca[x.d] || []).some(function (a) { return taDe_(a, x.g); }); }
   cells.forEach(function (c) {
     var p = lcParse(c.t); if (p.off || !(p.test || p.k === 'pd')) return;
     var x = { id: lcId(c), d: c.d, gio: c.gio, g: taGio_(c.gio), lop: p.k === 'pd' ? 'Phụ đạo ' + p.gv : p.ten, c: c, ai: p.ta ? lvKhoa_(p.ta) : '', ta: p.ta }, trong = c.d >= tu && c.d <= den;
     p.tas.slice(0, -1).forEach(function (t) { ds.push({ id: x.id, d: x.d, gio: x.gio, g: x.g, lop: x.lop, c: c, ai: lvKhoa_(t), ta: t, tuan: c.d >= w && c.d <= den, them: true }); });
-    if (trong && x.ai && p.tas.length < 2 && cu[x.id] === x.ai && (!by[x.ai] || !by[x.ai].lam || by[x.ai].off[x.d] || truc(by[x.ai], x))) x.ai = '';
+    if (trong && x.ai && p.tas.length < 2 && cu[x.id] === x.ai && (!by[x.ai] || !coCa(by[x.ai], x) || by[x.ai].off[x.d] || truc(by[x.ai], x))) x.ai = '';
     ds.push(x); if (c.d >= w && c.d <= den) x.tuan = true; if (trong && !x.ai) mo.push(x);
   });
   function duoc(o, x) {
-    if (!o.lam || o.off[x.d] || ds.some(function (y) { return y !== x && y.ai === o.k && y.d === x.d && taDe_(x.g, y.g); })) return false;
+    if (!coCa(o, x) || o.off[x.d] || ds.some(function (y) { return y !== x && y.ai === o.k && y.d === x.d && taDe_(x.g, y.g); })) return false;
     /* đang trực thì chỉ rời được khi văn phòng còn người khác trực suốt buổi đó và không đi TA cùng lúc */
     return !truc(o, x) || vpNg.some(function (q) { return q !== o && (q.ca[x.d] || []).some(function (a) { return a[0] <= x.g[0] && a[1] >= x.g[1]; }) && !ds.some(function (y) { return y !== x && y.ai === q.k && y.d === x.d && taDe_(x.g, y.g); }); });
   }
-  /* giá: lệch số buổi trong tháng, trùng giờ trực, ngày không có ca, 2 buổi cùng ngày */
+  /* giá: lệch số buổi trong tháng, trùng giờ trực, 2 buổi cùng ngày */
   function gia(o, x) {
     var n = 0, m = 0; ds.forEach(function (y) { if (y === x || y.ai !== o.k) return; if (y.d.slice(0, 7) === x.d.slice(0, 7)) n++; if (y.d === x.d) m++; });
-    return 2 * n + (truc(o, x) ? 9 : 0) + ((o.ca[x.d] || []).length ? 0 : 2) + 2 * m;
+    return 2 * n + (truc(o, x) ? 9 : 0) + 2 * m;
   }
   function chon(x) { var b = null, g = 0; ng.forEach(function (o) { if (!duoc(o, x)) return; var v = gia(o, x) - (o.k === x.ai ? .5 : 0); if (!b || v < g) { b = o; g = v; } }); return b ? b.k : ''; }
   mo.sort(function (a, b) { function so(x) { return ng.filter(function (o) { return duoc(o, x) && !truc(o, x); }).length; } return so(a) - so(b) || lcCmp_(a.c, b.c); });
@@ -6146,7 +6311,7 @@ function taXep_(cells, vp, ten, cu, w, homNay) {
   for (var lan = 0, doi = true; doi && lan < 20; lan++) { doi = false; mo.forEach(function (x) { var k = chon(x); if (k !== x.ai) { x.ai = k; doi = true; } }); }
   ng.forEach(function (o) { [w.slice(0, 7), den.slice(0, 7)].forEach(function (ym) { (dem[ym] = dem[ym] || {})[o.ten] = ds.filter(function (y) { return y.ai === o.k && y.d.slice(0, 7) === ym; }).length; }); });
   return {
-    ch: mo.filter(function (x) { return x.ai && by[x.ai].ten !== x.ta; }).map(function (x) { return { d: x.d, r: x.c.r, cu: x.c.t, moi: taGhi_(x.c.t, by[x.ai].ten), p: x.c.p, p2: x.c.p }; }),
+    ch: mo.filter(function (x) { return x.ai ? by[x.ai].ten !== x.ta : x.ta; }).map(function (x) { return { d: x.d, r: x.c.r, cu: x.c.t, moi: x.ai ? taGhi_(x.c.t, by[x.ai].ten) : lcRestNoTa_(String(x.c.t).replace(/\s+$/, '')), p: x.c.p, p2: x.c.p }; }),
     auto: ds.filter(function (x) { return x.tuan && x.ai && !x.them && (mo.indexOf(x) >= 0 || cu[x.id] === x.ai); }).reduce(function (a, x) { a[x.id] = x.ai; return a; }, {}),
     ds: ds.filter(function (x) { return x.tuan; }).sort(function (a, b) { return lcCmp_(a.c, b.c); }).map(function (x) { var o = by[x.ai]; return { d: x.d, gio: x.gio, lop: x.lop, ta: o ? o.ten : x.ai ? x.ta : '', truc: !!o && truc(o, x) }; }),
     dem: dem };
