@@ -223,3 +223,8 @@ Hai mẫu Boo, học sinh tự đổi và nhớ trên máy (`pk-fc-boo`): **Boo 
 - Trang nội bộ chỉ hiện nút sau khi đăng nhập: gọi `PKSearch.staff({role: 'gv' | 'vp' | 'tong', classes})`. Giáo viên chỉ tìm được lớp, học sinh và cấp độ của mình. Học sinh, phụ huynh, SĐT lấy từ dữ liệu đã tải sau đăng nhập, không nằm trong file tĩnh.
 - Trang của học sinh không tìm ra bài tập theo Day, vì Day mở theo từng lớp. Nội dung lesson plan đã mã hoá nên chỉ tìm được chữ trong trang đang mở.
 - `search/cambridge.json` (tên bài) và `search/words.json` (tên Day và từ vựng trong bài) do `python3 tools/search_index.py` tạo. Chạy lại sau khi thêm Day hoặc bài Cambridge. Đổi `search.js` thì tăng `?v=` ở các trang nạp nó.
+
+## Báo điểm 9-10 và đề cương ôn thi (`bao-diem/`)
+
+Phụ huynh tìm tên con rồi báo điểm hoặc gửi ảnh, PDF, Word đề cương (`#diem`, `#de-cuong` mở thẳng một phiếu). Văn phòng và Dashboard xem ở mục 🏅 Điểm 9-10 (`office/baodiem.js`).
+Apps Script: `bd_tep`, `bd_gui`, `bd_ds`, `bd_mo`, `bd_dau`; dữ liệu ở tab "🏅 Điểm 9-10", "📄 Đề cương ôn thi", "📎 Tệp phụ huynh". PDF tải về được đóng logo bằng `assets/lib/pdf-lib.min.js`.

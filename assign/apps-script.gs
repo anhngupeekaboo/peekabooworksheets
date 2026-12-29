@@ -411,7 +411,7 @@ var NK_VIEC = { login: 'Đăng nhập', photo: 'Đổi ảnh', pw_change: 'Đổ
   lop_end: 'Kết khoá lớp', lop_up: 'Mở khoá mới', phieu_luu: 'Lưu phiếu kết khoá', assign: 'Giao bài', dd_save: 'Điểm danh', ot_luu: 'Lưu nhóm ôn thi', ot_xoa: 'Xoá nhóm ôn thi', ec_luu: 'Lưu buổi English Club', ec_xoa: 'Xoá buổi English Club',
   pd_ghi: 'Ghi nội dung phụ đạo', pd_xep: 'Xếp lịch phụ đạo', pd_ten: 'Xác nhận tên phụ đạo', pd_hoc: 'Điểm danh phụ đạo', pnx_save: 'Viết phiếu nhận xét', pnx_done: 'Báo xong phiếu nhận xét', pnx_confirm: 'Xác nhận phiếu nhận xét', pnx_in: 'Đánh dấu đã in phiếu', pnx_nhac: 'Nhắc giáo viên nộp phiếu', pnx_xin: 'Gửi lý do nộp trễ', pnx_duyet: 'Trả lời xin gia hạn',
   bv_luu: 'Chữa bài viết', pt_cham: 'Chấm Placement Test', xl_luu: 'Chọn kết quả cuối khoá', xl_nhac: 'Nhắc chọn kết quả cuối khoá', xl_xep: 'Xếp lớp cuối khoá', xl_ket: 'Kết khoá lớp đã xếp xong', mt_luu: 'Nhập điểm Mock Test', mt_nhan: 'Nhận điểm Mock Test', vid_save: 'Ghi video trả bài', vid_del: 'Xoá video trả bài', vd_luu: 'Lưu vinh danh', vd_xoa: 'Xoá vinh danh', vd_chup: 'Chụp ảnh vinh danh',
-  gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', kc_bam: 'Trả lời nhắc trong ca', kc_luu: 'Gửi kết ca', kc_bg: 'Bàn giao việc', kc_bg_tl: 'Nhận bàn giao', kc_ct: 'Đổi người phụ trách content', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', qua_phat: 'Phát quà', qua_kho: 'Sửa kho quà', qua_cho: 'Cho bé lượt quay quà', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
+  gy_gv: 'Gửi góp ý cho giáo viên', gy_nhan: 'Nhận góp ý', gy_link: 'Tạo link góp ý', bd_dau: 'Đánh dấu điểm 9-10, đề cương', bc_luu: 'Sửa báo cáo giáo viên', bc_ph: 'Phản hồi báo cáo', bc_tl: 'Trả lời phản hồi báo cáo', nt_luu: 'Ghi chú, nhắc việc', nt_xoa: 'Xoá ghi chú', kc_bam: 'Trả lời nhắc trong ca', kc_luu: 'Gửi kết ca', kc_bg: 'Bàn giao việc', kc_bg_tl: 'Nhận bàn giao', kc_ct: 'Đổi người phụ trách content', buc_luu: 'Đổi cách tính vinh danh', khoa_muc: 'Múc scoops vinh danh khóa học', qua_phat: 'Phát quà', qua_kho: 'Sửa kho quà', qua_cho: 'Cho bé lượt quay quà', tk_luu: 'Tài khoản Văn phòng', tk_gv: 'Đặt lại mật khẩu giáo viên', tk_chung: 'Tài khoản dùng chung' };
 /* web lưu liên tục trong lúc gõ: cùng người, cùng việc, cùng chi tiết thì 30 phút ghi một dòng */
 var NK_GOP = ['login', 'pnx_save', 'phieu_luu', 'pd_ghi', 'bv_luu', 'mt_luu', 'xl_luu', 'dd_save', 'pt_cham', 'nt_luu'];
 /* gọi trước xemMo_: ai = người đang giữ mật khẩu thật */
@@ -2404,6 +2404,11 @@ function traLoi_(e) {
   if (d.type === 'gy_tv') return json_(gyTv_(d));
   if (d.type === 'gy_gv') return json_(gyGv_(d));
   if (d.type === 'gy_nhan') return json_(gyNhan_(d));
+  if (d.type === 'bd_tep') return json_(bdTep_(d));
+  if (d.type === 'bd_gui') return json_(bdGui_(d));
+  if (d.type === 'bd_ds') return json_(bdDs_(d));
+  if (d.type === 'bd_mo') return json_(bdMo_(d));
+  if (d.type === 'bd_dau') return json_(bdDau_(d));
   if (d.type === 'mt') return json_(mt_(d));
   if (d.type === 'mt_luu') return json_(mtLuu_(d));
   if (d.type === 'mt_nhan') return json_(mtNhan_(d));
@@ -4496,6 +4501,75 @@ function gyNhan_(d) {
     var sh = gyTab_(GYG_TAB), rows = ddRows_(sh, GYG_HEAD), i = -1; rows.forEach(function (r, j) { if (r[0] === String(d.id)) i = j; });
     if (i < 0 || rows[i][3] !== me) return { ok: false, error: 'Không tìm thấy góp ý này.' };
     var r = rows[i]; r[9] = r[9] || pdLuc_(); if (d.tl) r[10] = clean_(d.tl, 800); ddPut_(sh, i, r); return { ok: true, gy: gyBao_(me, false) };
+  });
+}
+/* ===== 🏅 Báo điểm 9-10 và đề cương ôn thi (trang bao-diem/, phụ huynh không đăng nhập; Văn phòng, Tổng xem ở office/baodiem.js) =====
+   bd_tep: gửi từng tệp (ảnh JPEG, PDF, Word) trước, bd_gui: gửi phiếu kèm mã các tệp. bd_ds, bd_mo, bd_dau: chỉ Văn phòng, Tổng.
+   Hai tab cùng thứ tự cột. Mỗi bé mỗi học kì 1 dòng điểm, báo lại thì thay dòng cũ và giữ dấu đã tặng quà.
+   Tệp lưu thành chữ trong file Sheet riêng (không chia sẻ) vì script chỉ có quyền đọc Drive; tab "📎 Tệp phụ huynh" ghi tệp nằm ở file nào, trang phụ huynh không nhận được mã file. */
+var BD_TAB = { diem: '🏅 Điểm 9-10', dc: '📄 Đề cương ôn thi' }, BD_DAU = ['Mã', 'Thời gian', 'Học kì', 'Họ tên', 'Nickname', 'Lớp', 'Giáo viên', 'Lớp ở trường', 'Trường'];
+var BD_HEAD = { diem: BD_DAU.concat(['Điểm', 'Ảnh', 'Tặng quà lúc', 'Người tặng']), dc: BD_DAU.concat(['Ghi chú', 'Tệp', 'Đã soạn lúc', 'Người soạn']) };
+var BD = { id: 0, at: 1, hk: 2, ten: 3, nick: 4, lop: 5, gv: 6, khoi: 7, truong: 8, nd: 9, tep: 10, xong: 11, ai: 12 };
+var BDT_TAB = '📎 Tệp phụ huynh', BDT_HEAD = ['Mã tệp', 'Mã phiếu', 'Thời gian', 'Tên tệp', 'Loại', 'File lưu'], BD_LOAI = { jpg: '/9j/', pdf: 'JVBER', docx: 'UEsDB', doc: '0M8R4' }, BD_TEP = 8, BD_NGAY = 600;
+function bdMa_(x) { x = String(x || ''); return /^[a-f0-9]{24}$/.test(x) ? x : ''; }
+function bdDem_(ten, max, giay) { var ca = CacheService.getScriptCache(), n = +(ca.get(ten) || 0); if (n >= max) return false; ca.put(ten, String(n + 1), giay); return true; }
+/* học kì I báo từ tháng 11 đến tháng 3, học kì II từ tháng 4 đến tháng 10 */
+function bdHk_(ngay) { var y = +ngay.slice(0, 4), m = +ngay.slice(5, 7); return m >= 11 ? 'HK1 ' + y + '-' + (y + 1) : m <= 3 ? 'HK1 ' + (y - 1) + '-' + y : 'HK2 ' + (y - 1) + '-' + y; }
+function bdFile_() {
+  var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('BD_FILE'), ss = null;
+  if (id) try { ss = SpreadsheetApp.openById(id); } catch (e) {}
+  if (ss && ss.getSheets()[0].getLastRow() < 60) return ss;
+  ss = SpreadsheetApp.create('Peekaboo – Tệp phụ huynh gửi (' + pdLuc_().slice(0, 10) + ')', 2, 120);
+  ss.getSheets()[0].appendRow(['Mã tệp', 'Tên tệp', 'Dữ liệu (không sửa)']); pr.setProperty('BD_FILE', ss.getId()); return ss;
+}
+function bdTep_(d) {
+  var id = bdMa_(d.id), k = bdMa_(d.k), loai = String(d.loai || ''), s = String(d.d || ''), dau = Object.prototype.hasOwnProperty.call(BD_LOAI, loai) && BD_LOAI[loai];
+  if (!id || !k || !dau || s.indexOf(dau) !== 0 || !/^[A-Za-z0-9+\/]+=*$/.test(s)) return { ok: false, error: 'Peekaboo chỉ nhận ảnh, PDF hoặc Word. Ba mẹ chọn lại tệp nhé.' };
+  if (s.length > 4900000) return { ok: false, error: 'Tệp nặng quá. Ba mẹ chụp ảnh từng trang giúp Peekaboo nhé.' };
+  if (!bdDem_('bdt-' + Math.floor(+new Date() / 6e4), 40, 120) || !bdDem_('bdn-' + pdLuc_().slice(0, 10), BD_NGAY, 21600)) return { ok: false, error: 'Đang có nhiều ba mẹ gửi cùng lúc. Ba mẹ thử lại sau ít phút nhé.' };
+  var cu = ddRows_(gyTab_(BDT_TAB), BDT_HEAD).filter(function (r) { return r[1] === id; }), co = function (r) { return r[0] === k; };
+  if (cu.some(co)) return { ok: true };   /* mạng chậm, gửi 2 lần: chỉ lưu 1 */
+  if (cu.length >= BD_TEP * 2) return { ok: false, error: 'Mỗi lần gửi tối đa ' + BD_TEP + ' tệp.' };
+  var ss = gyKhoa_(bdFile_), ten = clean_(d.ten, 120), o = [k, ten]; for (var j = 0; j < s.length; j += 45000) o.push('x' + s.substr(j, 45000));   /* 1 ô tối đa 50.000 ký tự; chữ x để Sheet không hiểu là công thức */
+  ss.getSheets()[0].appendRow(o);   /* ghi tệp ngoài khoá vì lâu, không để bài làm của học sinh phải chờ */
+  return gyKhoa_(function () { var sh = gyTab_(BDT_TAB, BDT_HEAD); if (!ddRows_(sh, BDT_HEAD).some(co)) ddAdd_(sh, [[k, id, pdLuc_(), ten, loai, ss.getId()]]); return { ok: true }; });
+}
+function bdGui_(d) {
+  var loai = d.loai === 'dc' ? 'dc' : 'diem', id = bdMa_(d.id), so = Math.round(+String(d.diem || '').replace(',', '.') * 100) / 100, khoi = +d.khoi, b = null;
+  if (!id) return { ok: false, error: 'Ba mẹ tải lại trang rồi gửi lại nhé.' };
+  if (!(khoi >= 1 && khoi <= 12 && khoi % 1 === 0)) return { ok: false, error: 'Ba mẹ chọn lớp con đang học ở trường nhé.' };
+  if (loai === 'diem' && !(so >= 9 && so <= 10)) return { ok: false, error: 'Ba mẹ ghi điểm từ 9 đến 10 nhé.' };
+  if (!bdDem_('bdg-' + Math.floor(+new Date() / 6e4), 40, 120)) return { ok: false, error: 'Đang có nhiều ba mẹ gửi cùng lúc. Ba mẹ thử lại sau 1 phút nhé.' };
+  if (d.be) { b = phBe_(pdLich_(), d.be); if (!b) return { ok: false, error: 'Chưa tìm thấy tên con. Ba mẹ tải lại trang rồi chọn lại tên nhé.' }; }
+  else { var g = gyAi_({ ten: d.ten, lop: d.lop }); if (g.ten.length < 2 || !g.lop) return { ok: false, error: 'Ba mẹ ghi tên và lớp của con nhé.' }; b = g; }
+  return gyKhoa_(function () {
+    var H = BD_HEAD[loai], sh = gyTab_(BD_TAB[loai], H), rows = ddRows_(sh, H), luc = pdLuc_(), hk = bdHk_(luc), at = -1; if (rows.some(function (r) { return r[BD.id] === id; })) return { ok: true };
+    var can = (Array.isArray(d.ds) ? d.ds : []).slice(0, BD_TEP).map(bdMa_), tep = ddRows_(gyTab_(BDT_TAB), BDT_HEAD).filter(function (r) { return r[1] === id && can.indexOf(r[0]) >= 0; }).map(function (r) { return r[0]; });
+    if (loai === 'dc' && !tep.length) return { ok: false, error: 'Chưa nhận được đề cương. Ba mẹ chọn lại tệp rồi gửi nhé.' };
+    var o = [id, luc, hk, b.ten, b.nick || '', b.lop, b.gv || '', String(khoi), clean_(d.truong, 80), loai === 'diem' ? String(so).replace('.', ',') : clean_(d.ghi, 500), tep.join(','), '', ''];
+    if (loai === 'diem') rows.forEach(function (r, i) { if (r[BD.hk] === hk && vnKey_(r[BD.ten]) === vnKey_(b.ten) && fbKey_(r[BD.lop]) === fbKey_(b.lop)) at = i; });
+    if (at >= 0) { o[BD.xong] = rows[at][BD.xong]; o[BD.ai] = rows[at][BD.ai]; if (!tep.length) o[BD.tep] = rows[at][BD.tep]; ddPut_(sh, at, o); } else ddAdd_(sh, [o]);
+    return { ok: true };
+  });
+}
+function bdRa_() {
+  var T = {}, o = { ok: true }; ddRows_(gyTab_(BDT_TAB), BDT_HEAD).forEach(function (r) { T[r[0]] = { k: r[0], ten: r[3], loai: r[4] }; });
+  Object.keys(BD_TAB).forEach(function (l) { o[l] = ddRows_(gyTab_(BD_TAB[l]), BD_HEAD[l]).filter(function (r) { return r[BD.id]; }).slice(-600).reverse().map(function (r) { return { id: r[BD.id], at: r[BD.at], hk: r[BD.hk], ten: r[BD.ten], nick: r[BD.nick], lop: r[BD.lop], gv: r[BD.gv], khoi: r[BD.khoi], truong: r[BD.truong], nd: r[BD.nd], tep: r[BD.tep].split(',').map(function (k) { return T[k]; }).filter(Boolean), xong: r[BD.xong], ai: r[BD.ai] }; }); });
+  return o;
+}
+function bdDs_(d) { var err = thuStaff_(d); return err ? { ok: false, error: err } : bdRa_(); }
+function bdMo_(d) {
+  var err = thuStaff_(d), k = bdMa_(d.k); if (err) return { ok: false, error: err };
+  var t = k && ddRows_(gyTab_(BDT_TAB), BDT_HEAD).filter(function (r) { return r[0] === k; })[0]; if (!t) return { ok: false, error: 'Không tìm thấy tệp này.' };
+  var sh = SpreadsheetApp.openById(t[5]).getSheets()[0], c = sh.getRange('A:A').createTextFinder(k).matchEntireCell(true).findNext(); if (!c) return { ok: false, error: 'Không tìm thấy tệp này.' };
+  return { ok: true, ten: t[3], loai: t[4], d: sh.getRange(c.getRow(), 3, 1, sh.getLastColumn() - 2).getValues()[0].map(function (x) { return String(x).slice(1); }).join('') };
+}
+/* st 1: đã tặng quà / đã soạn, 0: bỏ dấu */
+function bdDau_(d) {
+  var err = thuStaff_(d), l = d.loai === 'dc' ? 'dc' : 'diem'; if (err) return { ok: false, error: err };
+  return gyKhoa_(function () {
+    var sh = gyTab_(BD_TAB[l]), rows = ddRows_(sh, BD_HEAD[l]), i = -1; rows.forEach(function (r, j) { if (r[BD.id] === String(d.id)) i = j; }); if (i < 0) return { ok: false, error: 'Không tìm thấy dòng này. Bấm Tải lại nhé.' };
+    sh.getRange(i + 2, BD.xong + 1, 1, 2).setValues([+d.st ? [pdLuc_(), ai_(d)] : ['', '']]); SpreadsheetApp.flush(); nkVe_(rows[i][BD.ten], rows[i][BD.nick], rows[i][BD.lop]); return bdRa_();
   });
 }
 /* ===== Điểm Mock test (office/mock.js) =====
