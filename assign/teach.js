@@ -281,7 +281,7 @@
   function bar() {
     var old = document.querySelector('.pkt-top'); if (old) old.remove(); addCss(); document.body.classList.add('pkt-on');
     var s = staff(), t = el('div', { class: 'pkt-top' }, [el('span', {}, '👩‍🏫 ' + (s ? s.ten || s.gv : 'Chế độ giáo viên')), el('button', { type: 'button', on: assign }, '📤 Giao bài'),
-      el('button', { type: 'button', class: 'l', on: function () { ['pk-office', 'pk-portal', 'pk-teacher', 'pkt-al'].forEach(function (k) { SS.removeItem(k); }); location.reload(); } }, 'Thoát')]);
+      el('button', { type: 'button', class: 'l', on: function () { ['pk-office', 'pk-portal', 'pk-teacher', 'pkt-al'].forEach(function (k) { SS.removeItem(k); }); try { LS.removeItem('pk-giu'); } catch (e) {} location.reload(); } }, 'Thoát')]);
     document.body.prepend(t);
   }
 

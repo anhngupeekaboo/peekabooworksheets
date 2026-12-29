@@ -62,7 +62,7 @@
     fwrap.hidden = true; wk.hidden = true;
     /* thanh mục nằm ngay trên thanh trên cùng (cạnh logo), kèm nút Đăng xuất */
     var hd = document.querySelector('header.bar1 .wr'), bye = el('button', { class: 'pd-bye', type: 'button' }, ['Đăng xuất' + (PKVP.toi ? ' · ' + PKVP.toi.ten : '')]);
-    bye.onclick = function () { sessionStorage.removeItem('pk-office'); sessionStorage.removeItem('pk-teacher'); location.reload(); };
+    bye.onclick = function () { PKGiu.xoa('tong'); sessionStorage.removeItem('pk-office'); sessionStorage.removeItem('pk-teacher'); location.reload(); };
     if (hd) { hd.parentNode.classList.add('pd-top'); hd.append(back, bye); document.body.classList.add('pd-in'); }
     var C = PKCenter.mount(holder, EP, u, p, { onData: paintData,
       onThu: function (n, tre, cu) { var b = back.querySelector('[data-k="Thu học phí"]'); if (b) { [].forEach.call(b.querySelectorAll('.pk-bub'), function (x) { x.remove(); }); b.append(PKCenter.bubble(n, tre, cu)); nhomDem(); } },

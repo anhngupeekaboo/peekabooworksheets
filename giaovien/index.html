@@ -23,7 +23,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
 </div></section>
 </div>
 <footer class="foot"><div class="wr"><b>Anh Ngữ Peekaboo</b><span>85 Hoàng Hoa Thám, P Phú Lợi, TP HCM · Hotline <a href="tel:0888545159">0888 545 159</a></span><small>Designed and compiled by Anhngupeekaboo</small></div></footer>
-<script src="../speaking-test/ketqua.js?v=1"></script><script src="../speaking-test/placement.js?v=6"></script><script src="../office/video.js?v=1"></script><script src="cls.js?v=39"></script><script src="../assign/teach.js?v=21"></script><script src="../office/pnx-han.js?v=2"></script><script src="../office/pnx-thanh.js?v=7"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=10"></script><script src="../office/ca.js?v=1"></script><script src="../office/board.js?v=7"></script><script src="../office/phudao.js?v=7"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/khoa-o.js?v=1"></script><script src="../office/mock.js?v=5"></script><script src="../office/xacnhan.js?v=3"></script><script src="../tro-ly/gan.js?v=1"></script><script src="../office/kq.js?v=5"></script><script src="../office/loc-cot.js?v=1"></script><script src="../office/baocao.js?v=3"></script><script src="../assign/viet.js?v=2"></script><script src="../office/baiviet.js?v=2"></script><script src="../office/onthi.js?v=4"></script><script src="lich.js?v=5"></script><script src="../office/crm.js?v=2"></script><script src="game.js?v=7"></script><script src="../office/club.js?v=2"></script><script src="../office/ghichu.js?v=8"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
+<script src="../speaking-test/ketqua.js?v=1"></script><script src="../speaking-test/placement.js?v=6"></script><script src="../office/video.js?v=1"></script><script src="../assign/giu.js?v=1"></script><script src="cls.js?v=39"></script><script src="../assign/teach.js?v=22"></script><script src="../office/pnx-han.js?v=2"></script><script src="../office/pnx-thanh.js?v=7"></script><script src="../search/search.js?v=1"></script><script src="../assign/shell.js?v=10"></script><script src="../office/ca.js?v=1"></script><script src="../office/board.js?v=7"></script><script src="../office/phudao.js?v=7"></script><script src="../office/vinhdanh.js?v=1"></script><script src="../office/khoa-o.js?v=1"></script><script src="../office/mock.js?v=5"></script><script src="../office/xacnhan.js?v=3"></script><script src="../tro-ly/gan.js?v=1"></script><script src="../office/kq.js?v=5"></script><script src="../office/loc-cot.js?v=1"></script><script src="../office/baocao.js?v=3"></script><script src="../assign/viet.js?v=2"></script><script src="../office/baiviet.js?v=2"></script><script src="../office/onthi.js?v=4"></script><script src="lich.js?v=5"></script><script src="../office/crm.js?v=2"></script><script src="game.js?v=7"></script><script src="../office/club.js?v=2"></script><script src="../office/ghichu.js?v=8"></script><script src="doimk.js?v=1"></script><script src="../theme/avatar.js?v=3"></script>
 <script src="../office/ten-vp.js?v=4"></script><script src="../office/ketca.js?v=1"></script>
 <script>
 (function () {
@@ -38,11 +38,12 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
   var el = PKC.el;
   function login(gv, p) {
     err.textContent = 'Checking…';
-    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: gv, pw: p }) })
+    return fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: gv, pw: p, giu: window.PK_XEM ? 0 : PKGiu.xin(p) }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) { err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : !j.error || /mật khẩu/.test(j.error) ? 'Wrong name or password.' : j.error; sessionStorage.removeItem('pk-portal'); return; }
+        if (!j.ok) { err.textContent = /quá 5 lần/.test(j.error) ? 'Too many wrong tries. Please wait 15 minutes and try again.' : !j.error || /mật khẩu/.test(j.error) ? (PKGiu.laKhoa(p) ? 'Please log in again.' : 'Wrong name or password.') : j.error; if (PKGiu.laKhoa(p) && /^Sai/.test(j.error)) PKGiu.xoa('gv'); sessionStorage.removeItem('pk-portal'); return; }
         if (window.PK_XEM && j.gv !== PK_XEM) { err.textContent = 'Chờ cập nhật Apps Script mới xem được màn hình giáo viên.'; return; }
+        if (!window.PK_XEM) p = PKGiu.luu('gv', gv, p, j);
         sessionStorage.setItem('pk-portal', JSON.stringify([gv, p])); show(j); if (window.PKBooGan) PKBooGan('giao-vien'); if (window.PKSearch) PKSearch.staff({ role: 'gv', classes: j.classes }); PKC.loadResults(EP, gv, p); PKTeach.bell(); PKNote.init(EP, gv, p); PKKC.init(EP, gv, p); PKOnThi.init(EP, gv, p); pnxThanh();
       })
       .catch(function () { err.textContent = 'Could not connect. Please try again in a few minutes.'; });
@@ -150,9 +151,14 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     LJ = j;
     app.innerHTML = '';
     var out = el('button', { class: 'pill', type: 'button' }, ['Log out']);
-    out.onclick = function () { sessionStorage.removeItem('pk-portal'); location.reload(); };
+    out.onclick = function () { PKGiu.xoa('gv'); sessionStorage.removeItem('pk-portal'); location.reload(); };
+    /* đổi mật khẩu xong: khoá cũ trên máy hết hiệu lực, xin khoá mới bằng mật khẩu mới nếu máy đang lưu tài khoản */
+    function doiMk(p) {
+      var co = PKGiu.doc('gv'); PKGiu.xoa('gv'); sessionStorage.setItem('pk-portal', JSON.stringify([j.gv, p])); if (!co) return;
+      fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', gv: j.gv, pw: p, giu: 1 }) }).then(function (r) { return r.json(); }).then(function (x) { if (x.ok) sessionStorage.setItem('pk-portal', JSON.stringify([j.gv, PKGiu.luu('gv', j.gv, p, x)])); }).catch(function () {});
+    }
     /* tự đổi mật khẩu: chỉ tài khoản giáo viên, không hiện khi mở từ Dashboard (phiên Tổng) */
-    var acc = el('div', { class: 'gv-acc' }, T.indexOf(j.gv) >= 0 && window.parent === window ? [PKPass(EP, j.gv, function (p) { sessionStorage.setItem('pk-portal', JSON.stringify([j.gv, p])); }), out] : window.PK_XEM ? [] : [out]);   /* PK_XEM: Dashboard đang xem màn hình giáo viên (xem.js) */
+    var acc = el('div', { class: 'gv-acc' }, T.indexOf(j.gv) >= 0 && window.parent === window ? [PKPass(EP, j.gv, doiMk), out] : window.PK_XEM ? [] : [out]);   /* PK_XEM: Dashboard đang xem màn hình giáo viên (xem.js) */
     var main = el('div', { class: 'wr body' }, [el('div', { class: 'hd2' }, [el('h2', {}, ['My classes']), acc])]);
     app.append(el('section', { class: 'hero s' }, [el('div', { class: 'wr ph' }, [photo(j),
       el('div', { class: 'txt' }, [el('span', { class: 'tag' }, ['Teacher portal']), el('h1', {}, ['Hello, ', el('span', {}, [j.gv])])]),
@@ -263,6 +269,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     }).catch(function () { lichBox.textContent = 'Could not load the schedule.'; });
     classV.append(PKC.study(false));
   }
+  if (!window.PK_XEM) PKGiu.ve(f);
   f.addEventListener('submit', function (e) { e.preventDefault(); login(sel.value, pw.value.trim()); });
 
   /* mở trong Peekaboo Dashboard: trang tổng gửi phiên Tổng (chỉ trong bộ nhớ) để vào thẳng, không hỏi mật khẩu */
@@ -274,7 +281,7 @@ if (window === window.top && /^\/peekabooworksheets\//.test(location.pathname)) 
     });
     window.parent.postMessage({ pkReady: 1 }, location.origin);
   }
-  if (window.parent === window) try { var s = JSON.parse(sessionStorage.getItem('pk-portal') || 'null'); if (s) { sel.value = s[0]; login(s[0], s[1]); } } catch (e) {}
+  if (window.parent === window) try { var s = JSON.parse(sessionStorage.getItem('pk-portal') || 'null') || PKGiu.doc('gv'); if (s) { sel.value = s[0]; login(s[0], s[1]); } } catch (e) {}
 })();
 </script>
 </body></html>
