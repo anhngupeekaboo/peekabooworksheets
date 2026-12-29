@@ -77,11 +77,11 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   function cham(n, k) { var d = el('div', { class: 'dots', 'aria-hidden': 'true' }); for (var i = 0; i < n; i++) d.append(el('i', { class: i < k ? 'on' : '' }, i < k ? boo('face') : null)); return d; }
   function test() { return I.test ? el('div', { class: 'bx y' }, [el('strong', {}, ten()), ' có lịch test speaking'].concat(I.test.cd ? [' chủ đề ', el('strong', {}, hoa(I.test.cd))] : [], [' vào ', el('strong', {}, thu(I.test.d).replace('Thứ', 'thứ') + ' ' + dm(I.test.d)), '. Ba mẹ chọn lịch phụ đạo sớm để Peekaboo hỗ trợ con nhé!'])) : null; }
   function giu() { return I.toi.filter(function (x) { return x.doi; }).map(function (x) { return x.s; }); }
-  /* 2. chọn ngày: vắng nhiều buổi thì chọn được bấy nhiêu ngày */
+  /* 2. chọn ngày: 1 bé chọn được nhiều buổi (I.nhieu = tối đa), kể cả khi vắng ít hơn. Apps Script bản cũ không có I.nhieu thì chỉ bằng số buổi vắng */
   function b2() {
-    if (!chon.length) chon = giu(); var max = I.max, dem = el('div', { class: 'bx' }), er = el('p', { class: 'er', role: 'alert' }), go = el('button', { class: 'b', type: 'button', on: b3 }, 'Xem vé của con'), G = el('div', { class: 'gd' });
+    if (!chon.length) chon = giu(); var max = I.nhieu || I.max, can = I.cho.length + giu().length, dem = el('div', { class: 'bx' }), er = el('p', { class: 'er', role: 'alert' }), go = el('button', { class: 'b', type: 'button', on: b3 }, 'Xem vé của con'), G = el('div', { class: 'gd' });
     function ve() {
-      if (max > 1) { dem.replaceChildren(el('strong', { role: 'status' }, ten() + ' cần phụ đạo ' + max + ' buổi, đã chọn ' + chon.length + '/' + max + ' ngày')); if (max <= 8) dem.append(cham(max, chon.length)); }
+      if (max > 1) { dem.replaceChildren(el('strong', { role: 'status' }, can ? ten() + ' cần phụ đạo ' + can + ' buổi, đã chọn ' + chon.length + ' ngày' : 'Đã chọn ' + chon.length + ' ngày')); if (can > 1 && can <= 8) dem.append(cham(can, Math.min(can, chon.length))); if (I.nhieu) dem.append(el('p', { style: 'margin-top:6px' }, 'Ba mẹ bấm chọn được nhiều ngày.')); }
       [].forEach.call(G.children, function (b) { b.setAttribute('aria-pressed', String(chon.indexOf(b.dataset.s) >= 0)); }); go.disabled = !chon.length && !giu().length;
     }
     I.ngay.forEach(function (s) {
@@ -91,7 +91,7 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
       }; G.append(b);
     });
     var trong = !I.ngay.some(function (s) { return !s.off; });
-    show(hd('plan', 'Chọn ngày cho ' + ten()), max > 1 ? dem : null, test(), max && !trong ? lich() : null, max ? G : null, trong || !max ? el('p', { class: 'bx' }, !max ? 'Con đã có đủ lịch phụ đạo.' : 'Chưa có lịch phụ đạo mới. Ba mẹ gọi 0888 545 159 để Peekaboo xếp lịch giúp nhé.') : null, er, trong || !max ? null : go, el('button', { class: 'b t', type: 'button', on: function () { chon = []; I.toi.length ? b4() : b1(); } }, 'Quay lại')); ve();
+    show(hd('plan', 'Chọn ngày cho ' + ten()), max > 1 && I.ngay.some(function (s) { return !s.off; }) ? dem : null, test(), max && !trong ? lich() : null, max ? G : null, trong || !max ? el('p', { class: 'bx' }, !max ? 'Con đã có đủ lịch phụ đạo.' : 'Chưa có lịch phụ đạo mới. Ba mẹ gọi 0888 545 159 để Peekaboo xếp lịch giúp nhé.') : null, er, trong || !max ? null : go, el('button', { class: 'b t', type: 'button', on: function () { chon = []; I.toi.length ? b4() : b1(); } }, 'Quay lại')); ve();
   }
   /* 3. vé: xem lại rồi xác nhận */
   function b3() {
@@ -109,13 +109,13 @@ button{font:800 18px/1.25 Nunito,sans-serif;cursor:pointer}button:focus-visible,
   /* 4. lịch của con: đổi, huỷ, chọn tiếp */
   function b4(t) {
     var n = I.cho.length + I.toi.length, doi = giu(), mv = function (x, kq) { return el('div', { class: 'mv' }, [el('div', {}, [el('h2', { style: 'font-size:22px' }, thu(x.d) + ' ' + dm(x.d)), el('strong', {}, x.gio), ' · ' + co(x.gv) + (x.p ? ' · ' + ph(x) : ''), x.vang ? el('br') : null, x.vang ? el('small', {}, 'Học bù ngày ' + dm(x.vang)) : null]), kq]); };
-    show(hd('cheer', t || 'Lịch phụ đạo của ' + ten()), n + I.xong.length > 1 ? el('div', { class: 'bx' }, [el('strong', {}, n ? 'Còn ' + n + ' buổi cần phụ đạo' : 'Con đã phụ đạo đủ các buổi'), n + I.xong.length <= 8 ? cham(n + I.xong.length, I.xong.length) : null]) : null);
+    show(hd('cheer', t || 'Lịch phụ đạo của ' + ten()), n + I.xong.length > 1 ? el('div', { class: 'bx' }, [el('strong', {}, n ? 'Còn ' + n + (I.nhieu ? ' buổi phụ đạo' : ' buổi cần phụ đạo') : 'Con đã phụ đạo đủ các buổi'), n + I.xong.length <= 8 ? cham(n + I.xong.length, I.xong.length) : null]) : null);
     I.xong.slice(-4).forEach(function (x) { V.append(mv(x, el('span', { class: 'ok' }, 'Đã học'))); });
     I.toi.forEach(function (x) { V.append(mv(x, x.doi ? el('button', { type: 'button', on: function () { chon = doi.filter(function (s) { return s !== x.s; }); if (!chon.length) chon = []; doiNgay(x); } }, 'Đổi') : el('span', { class: 'ok' }, 'Hôm nay'))); });
     I.cho.forEach(function (d) { V.append(el('div', { class: 'mv' }, [el('div', {}, [el('h2', { style: 'font-size:22px' }, 'Chưa chọn ngày'), el('small', {}, 'Buổi vắng ' + dm(d))]), el('button', { class: 'r', type: 'button', on: function () { chon = []; b2(); } }, 'Chọn')])); });
     var t0 = test(); if (t0) V.append(t0);
     V.append(el('p', { class: 'sm' }, (doi.length ? 'Ba mẹ đổi hoặc hủy được đến hết ngày trước buổi phụ đạo. ' : '') + 'Nếu con vắng buổi phụ đạo, buổi đó vẫn còn để ba mẹ chọn lại ngày.'));
-    if (!n) V.append(el('button', { class: 'b', type: 'button', on: function () { chon = []; b2(); } }, 'Đặt thêm một buổi'));
+    if (I.nhieu ? !I.cho.length && doi.length < I.nhieu : !n) V.append(el('button', { class: 'b', type: 'button', on: function () { chon = []; b2(); } }, I.nhieu ? 'Đặt thêm buổi' : 'Đặt thêm một buổi'));
     V.append(el('button', { class: 'b w', type: 'button', on: function () { b1(); } }, 'Đăng ký cho bé khác'));
   }
   /* đổi hoặc huỷ 1 buổi, các buổi khác giữ nguyên */

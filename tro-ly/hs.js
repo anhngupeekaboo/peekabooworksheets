@@ -18,6 +18,6 @@ window.PKHD_HS = [
   ]],
   ['Quà, phụ đạo', [
     ['love', 'Mở quà', ['Làm hết bài cô giao, bài nào cũng từ 90% trở lên.', 'Bấm nút **Quà** ở mép phải.', 'Bấm **Mở quà**, chơi trò chơi rồi nhận quà ở lớp.'], { moi: 1, tu: 'qua tang quay thuong phan thuong' }],
-    ['starters', 'Chọn lịch phụ đạo', ['Mở link phụ đạo trung tâm gửi, gõ tên con.', 'Chọn buổi, bấm **Xác nhận**.'], { tu: 'hoc bu nghi hoc dang ky buoi' }]
+    ['starters', 'Chọn lịch phụ đạo', ['Mở link phụ đạo trung tâm gửi, gõ tên con.', 'Chọn một hoặc nhiều buổi, bấm **Xác nhận**.'], { tu: 'hoc bu nghi hoc dang ky buoi' }]
   ]]
 ];

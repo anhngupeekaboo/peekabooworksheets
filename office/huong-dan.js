@@ -67,7 +67,7 @@
       ]],
       ['Điểm danh, phụ đạo', [
         ['day', 'Điểm danh', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Bấm **Điểm danh**, chọn bé **Vắng**.', 'Bấm **Lưu điểm danh**.'], { tu: 'vang co mat' }],
-        ['starters', 'Xếp lịch phụ đạo', ['Mở **🎟 Phụ đạo**.', 'Bấm **Copy link cho phụ huynh**, gửi Zalo.', 'Xếp giúp ba mẹ: **Nhập buổi**.']]
+        ['starters', 'Xếp lịch phụ đạo', ['Mở **🎟 Phụ đạo**.', 'Bấm **Copy link cho phụ huynh**, gửi Zalo.', 'Xếp giúp ba mẹ: **Nhập buổi**, chọn được nhiều buổi.', 'Tìm bé, lớp, cô, ngày: ô **🔍 Tìm kiếm**.']]
       ]],
       ['Học phí, thu chi', [
         ['love', 'Thu học phí', ['Mở **💰 Thu Học Phí**, bấm lớp.', 'Nhắc phụ huynh: **💬 Nhắc**.', 'Ghi tiền: **➕ Thu**.'], { tu: 'dong tien nhac hoc phi' }],
