@@ -1,4 +1,4 @@
-/* 🧾 Nhật ký thao tác (Dashboard, chỉ tài khoản Tổng): ai đã làm gì, lúc nào. Máy chủ tự ghi theo tài khoản đăng nhập: assign/apps-script.gs (NK_VIEC, type nk_ds).
+/* 🧾 Nhật ký thao tác (Dashboard, Admin và Quản lý): ai đã làm gì, lúc nào. Máy chủ tự ghi theo tài khoản đăng nhập: assign/apps-script.gs (NK_VIEC, type nk_ds).
    PKNhatKy.mount(root, { EP, u, p }): mỗi lần mở mục thì tải lại; lọc theo người, theo ngày, tìm theo chữ. */
 (function () {
   var BOO = new URL('../theme/boo/', document.currentScript.src).href, MOT = 100;

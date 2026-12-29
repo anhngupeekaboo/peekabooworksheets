@@ -59,6 +59,7 @@
   }
 
   function taiAnh(s, ten) {
+    if (window.PKPrintLock && PKPrintLock.gv()) return PKPrintLock.nhac();   /* giáo viên chỉ xem */
     var b = atob(s.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
     var f = new File([a], ten, { type: 'image/jpeg' });
     if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function () {}); return; }

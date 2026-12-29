@@ -78,7 +78,7 @@
   var VAI = { gv: ['Teacher', 'co-giao', 'giaovien/'], vp: ['Office', 'office', 'office/'], tong: ['Dashboard', 'laptop', 'tong/'] }, TH = 'b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc';
   var GV = ['Ms. Trang', 'Ms. Phương Anh', 'Ms. Trâm', 'Ms. Lan', 'Ms. Nguyệt', 'Ms. Phương', 'Ms. Giang'];
   function admin() { ve('office', 'Admin', [el('div', { class: 'vw-2' }, ['vp', 'tong'].map(function (v) { return el('button', { type: 'button', on: function () { nhanVien(v); } }, [boo(VAI[v][1]), VAI[v][0]]); })), nut('Quay lại', hoi, 'vw-l')]); }
-  function coGiu(f) { if (window.PKGiu) return f(); var s = el('script', { src: BASE + 'giu.js?v=1' }); s.onload = f; s.onerror = function () { f(); }; document.head.append(s); }
+  function coGiu(f) { if (window.PKGiu) return f(); var s = el('script', { src: BASE + 'giu.js?v=2' }); s.onload = f; s.onerror = function () { f(); }; document.head.append(s); }
   function nhanVien(v) { coGiu(function () {
     var luu = window.PKGiu && PKGiu.doc(v), sel = el('select', { id: 'vw-us', autocomplete: 'username' }, [el('option', { value: '' }, ['Chọn tên'])]), pw = el('input', { type: 'password', id: 'vw-pw', autocomplete: 'current-password' }), err = el('p', { class: 'vw-e err', role: 'alert' }), ok = el('button', { type: 'submit', class: 'vw-c' }, ['Đăng nhập']);
     var f = el('form', { class: 'vw-f' }, [el('label', { class: 'vw-n', for: 'vw-us' }, ['Tên']), sel, el('label', { class: 'vw-n', for: 'vw-pw' }, ['Mật khẩu']), pw, err, ok]);
@@ -88,13 +88,13 @@
     if (v === 'gv') GV.forEach(function (t) { sel.append(el('option', { value: t }, [t])); });
     else fetch(EP + '?tk=1').then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (j) {
       (j.ds || []).forEach(function (x) { if (v === 'vp' || x.ad) sel.append(el('option', { value: x.id }, [x.ten])); });
-      if (v === 'vp' && j.chung !== false) sel.append(el('option', { value: 'Văn phòng' }, ['Văn phòng'])); if (v === 'tong' && j.tong !== false) sel.append(el('option', { value: 'Tổng' }, ['Tổng']));
+      if (v === 'vp' && j.chung !== false) sel.append(el('option', { value: 'Văn phòng' }, ['Văn phòng'])); if (v === 'tong' && j.tong !== false) sel.append(el('option', { value: 'Tổng' }, ['Admin']));
       try { var c = LS.getItem(v === 'vp' ? 'pk-vp-ten' : 'pk-tong-ten'); if (c && [].some.call(sel.options, function (o) { return o.value === c; })) sel.value = c; } catch (e) {}
     });
     f.addEventListener('submit', function (e) { e.preventDefault(); if (!sel.value) { err.textContent = 'Cô chọn tên nhé.'; sel.focus(); return; } if (!pw.value.trim()) { err.textContent = 'Cô nhập mật khẩu nhé.'; pw.focus(); return; } vao(sel.value, pw.value.trim()); });
     function vao(u, p) {
       if (ok.disabled) return; ok.disabled = true; err.textContent = ''; ok.textContent = 'Đang kiểm tra';
-      goi({ type: 'login', gv: u, pw: p, giu: window.PKGiu ? PKGiu.xin(p) : 0 }).then(function (j) {
+      goi({ type: 'login', gv: u, pw: p, giu: window.PKGiu ? PKGiu.xin(p) : 0, mid: window.PKGiu && PKGiu.mid ? PKGiu.mid() : '', mten: window.PKGiu && PKGiu.mten ? PKGiu.mten() : '' }).then(function (j) {
         if (L !== LUOT) return; ok.disabled = false; ok.textContent = 'Đăng nhập';
         if (!j.ok) { if (window.PKGiu && PKGiu.laKhoa(p)) { PKGiu.xoa(v); if (nhanh) nhanh.remove(); err.textContent = 'Lần lưu trước đã hết hạn. Cô nhập mật khẩu lại nhé.'; } else err.textContent = j.error || 'Sai tên hoặc mật khẩu.'; return; }
         if (window.PKGiu) p = PKGiu.luu(v, u, p, j); var tk = j.tk;
@@ -106,7 +106,7 @@
   /* đang là giáo viên, văn phòng: nhãn tên góc trái, bấm để mở trang của mình hoặc đăng xuất */
   function nhanNv() {
     var o = null, t = null; try { o = JSON.parse(SS.getItem('pk-office')); t = JSON.parse(SS.getItem('pk-portal')); } catch (e) {}
-    if (!o && !t || /^cambridge\/|^vuon-boo\//.test(con)) return; var v = o ? SS.getItem('pk-vai') === 'tong' || o.u === 'Tổng' || o.nhom === 'ad' && SS.getItem('pk-vai') !== 'vp' ? 'tong' : 'vp' : 'gv', ten = o ? o.ten || VAI[v][0] : t[0];
+    if (!o && !t || /^cambridge\/|^vuon-boo\//.test(con)) return; var v = o ? SS.getItem('pk-vai') === 'tong' || o.u === 'Tổng' || o.nhom === 'ad' && SS.getItem('pk-vai') !== 'vp' ? 'tong' : 'vp' : 'gv', ten = o ? o.ten || (o.u === 'Tổng' ? 'Admin' : VAI[v][0]) : t[0];
     document.head.append(el('style', {}, ['.pka-tbar{display:none!important}']));   /* nhãn này có nút đăng xuất, trang chủ không có bài để giao */
     document.body.append(el('button', { type: 'button', class: 'vw-k', 'aria-label': VAI[v][0] + ': ' + ten + '. Bấm để đăng xuất', on: function () {
       ve(VAI[v][1], 'Hello, ' + ten + '!', [el('a', { class: 'vw-a vw-c', href: ROOT + VAI[v][2], style: 'display:grid;place-items:center' }, ['Mở trang ' + VAI[v][0]]), nut('Xem trang của bé', function () { man.remove(); man = null; document.documentElement.style.overflow = ''; if (window.PKBe) return PKBe.chon(); var s = el('script', { src: ROOT + 'office/be.js?v=1' }); s.onload = function () { PKBe.chon(); }; document.head.append(s); }, ''), nut('Đóng', function () { man.remove(); man = null; document.documentElement.style.overflow = ''; }, ''), nut('Đăng xuất', function () { coGiu(function () { if (window.PKGiu) PKGiu.xoa(v); ['pk-office', 'pk-portal', 'pk-teacher', 'pk-vai', 'pkt-al'].forEach(function (k) { SS.removeItem(k); }); LS.removeItem('pk-gv'); location.reload(); }); }, 'vw-l')]);

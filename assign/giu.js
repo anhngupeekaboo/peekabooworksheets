@@ -7,7 +7,11 @@
   function all() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
   function put(o) { try { if (Object.keys(o).length) localStorage.setItem(K, JSON.stringify(o)); else localStorage.removeItem(K); } catch (e) {} }
   var laKhoa = function (p) { return /^pk1\./.test(String(p || '')); };
+  /* máy này: mã ngẫu nhiên và loại máy, gửi kèm login để máy chủ báo khi có máy lạ (cbMay_) */
+  function mid() { try { var x = localStorage.getItem('pk-may'); if (!/^[\w-]{16,40}$/.test(x || '')) { var a = new Uint32Array(4); crypto.getRandomValues(a); x = [].map.call(a, function (n) { return ('0000000' + n.toString(16)).slice(-8); }).join(''); localStorage.setItem('pk-may', x); } return x; } catch (e) { return ''; } }
+  function mten() { var u = navigator.userAgent, m = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1 ? 'iPad' : /Android/.test(u) ? 'Điện thoại Android' : /Macintosh/.test(u) ? 'Máy Mac' : /Windows/.test(u) ? 'Máy Windows' : 'Máy khác'; return m + ', ' + (/Edg/.test(u) ? 'Edge' : /coc_coc/i.test(u) ? 'Cốc Cốc' : /CriOS|Chrome/.test(u) ? 'Chrome' : /FxiOS|Firefox/.test(u) ? 'Firefox' : /Safari/.test(u) ? 'Safari' : 'trình duyệt khác'); }
   window.PKGiu = {
+    mid: mid, mten: mten,
     laKhoa: laKhoa,
     /* thêm ô tick dưới ô mật khẩu */
     ve: function (form) {

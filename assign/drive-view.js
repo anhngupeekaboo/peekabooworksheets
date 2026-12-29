@@ -17,8 +17,11 @@
     '1R7kXi9X56Kuxf-lwqmFfrSVzB3XrYx1Q': [['Part 1', '1lMDA0-HefEMJW6zDc_wRay2OrBm8Crb3'], ['Part 2', '1eS6KxDOQAoIUKMr0E3f10aPRVPG8y1d-'], ['Part 3', '1gJ32qIs4qrjyjLsoutwwQeygTswTIfPt'], ['Part 4', '1A3vn9uHPL49dNloViULUOVq5kQOkCdh9']]   /* PET C2 */
   };
   function file(id) { return 'https://drive.google.com/file/d/' + id + '/preview'; }
+  /* sách, audio, thư mục tài liệu trong lesson plan: mở thẳng Drive ở thẻ mới, xem và tải được. Link ▶ (video) vẫn xem trong trang */
+  function sach(a) { return /\/(lesson-plan|peekaboolessonplan)\//.test(location.pathname) && /\/\/(drive|docs)\.google\.com\//.test(a.href) && !/[▶🎬]|video/iu.test(a.textContent || '') && !/(^| )(vid|vd|pka-vd)( |$)/.test(a.className); }
   /* danh sách [nhãn, địa chỉ khung xem]; rỗng = link này không mở trong trang */
   function list(a) {
+    if (sach(a)) return [];
     var h = a.href, m = /\/folders\/([\w-]+)/.exec(h);
     if (m) return (FOLDERS[m[1]] || []).map(function (x) { return [x[0], file(x[1])]; });
     if (/(^| )(vid|vd|pka-vd)( |$)/.test(a.className) && (m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(h))) return [['', 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0']];
@@ -79,11 +82,12 @@
     if (/\/noidung\/slides\/\?d=/.test(a.href) && window.HTMLDialogElement && !(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); e.stopImmediatePropagation(); slide(a); return; }
     /* web giáo viên: link Google Docs là phiếu nhận xét để cô nhập, vẫn mở bình thường */
     if (/\/giaovien\//.test(location.pathname) && /docs\.google\.com/.test(a.href)) return;
+    if (sach(a)) { a.target = '_blank'; a.rel = 'noopener'; return; }
     var L = list(a); if (!L.length) return;
     e.preventDefault(); e.stopImmediatePropagation();
     open(L, (a.textContent || '').replace(/^[\s▶🎬📄⬇]+/u, '').replace(/\s+/g, ' ').trim() || 'Peekaboo');
   }, true);
   /* chuột giữa mở tab mới: chặn */
   document.addEventListener('auxclick', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (e.button === 1 && a && list(a).length && !/\/giaovien\//.test(location.pathname)) e.preventDefault(); }, true);
-  window.PKDrive = { open: open, list: list };
+  window.PKDrive = { open: open, list: list, sach: sach };
 })();

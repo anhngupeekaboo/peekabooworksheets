@@ -23,11 +23,11 @@ function doPost(e) {
 function ra_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function loi_(s) { var e = new Error(s); e.vn = true; return e; }
 
-/* Vào: nhờ dự án chính kiểm mật khẩu Tổng và mã Doanh thu (có khoá 15 phút khi sai 5 lần).
+/* Vào: nhờ dự án chính kiểm tài khoản Admin (không cần mã) hoặc Quản lý (cần mã); hs: 1 để dự án chính chặn tài khoản Văn phòng.
    Gọi lệnh luong với tháng trống: qua hết các bước kiểm thì dự án chính trả đúng câu "Sai tháng."; mọi câu khác đều coi là không được vào. */
 function vao_(d) {
-  if (d.gv !== 'Tổng') return { ok: false, error: 'Tài khoản này không xem được hồ sơ.' };
-  var r = UrlFetchApp.fetch(CHINH, { method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify({ type: 'luong', gv: 'Tổng', pw: String(d.pw || ''), pin: String(d.pin || ''), thang: '' }), muteHttpExceptions: true });
+  if (d.gv !== 'Tổng' && !/^VP:/.test(String(d.gv))) return { ok: false, error: 'Tài khoản này không xem được hồ sơ.' };
+  var r = UrlFetchApp.fetch(CHINH, { method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify({ type: 'luong', gv: String(d.gv).slice(0, 60), pw: String(d.pw || ''), pin: String(d.pin || ''), thang: '', hs: 1 }), muteHttpExceptions: true });
   var j; try { j = JSON.parse(r.getContentText()); } catch (e) { throw loi_('Máy chủ bận. Thử lại sau ít phút.'); }
   if (j.pinError) return { ok: false, pinError: j.pinError };
   if (j.error !== 'Sai tháng.') return { ok: false, error: j.error || 'Không vào được.' };
