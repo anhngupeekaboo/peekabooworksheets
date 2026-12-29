@@ -127,6 +127,14 @@ Trang bài tập vẫn ở github.io, audio lấy từ `https://anhngupeekaboo.c
 - **Audio mới hoặc sửa:** commit `.mp3` vào đúng thư mục trong repo như trước. Máy chủ tự chép sang trong 30 phút (`~/audio-peekaboo/capnhat.sh`, chỉ thêm và thay, không xoá). File sửa mà giữ nguyên tên thì máy đã nghe bản cũ có thể nghe lại bản cũ tối đa 1 ngày; cần thay ngay thì đặt tên mới.
 - **File đã gỡ khỏi repo** vẫn còn ở Hostinger (`~/audio-peekaboo/phucvu`) và trong bản sao lưu mỗi đêm (`~/sao-luu-web`). Không thấy mp3 trong repo không có nghĩa là bài thiếu audio: kiểm tra bằng địa chỉ ở trên.
 
+## File đề Cambridge `.bin` nằm ở Hostinger và kho dự phòng
+
+`cambridge/assets/exam.js` lấy từng file theo thứ tự: Hostinger (`https://anhngupeekaboo.com/tailieu/cambridge/`), rồi kho dự phòng (`https://anhngupeekaboo.github.io/kho/`, repo `anhngupeekaboo.github.io`), rồi thư mục `v/` của trang. Cần kho dự phòng vì Hostinger trả 403 khi một mạng (cả lớp chung wifi) tải dồn.
+
+- **Đề mới hoặc sửa:** `build_vault.py` / `vault_replace.py` như cũ, commit `.bin` mới và `vault.json` vào repo này. Web chạy được ngay; máy chủ Hostinger tự chép sang trong khoảng 30 phút. Không thấy `.bin` cũ trong `v/` là bình thường, đừng chép lại vào repo.
+- **Khi repo nặng lên** (GitHub Pages chỉ nhận web dưới 10 GB): `python3 tools/kho_bin.py chep <clone kho phụ>`, commit và push kho phụ, đợi kho phụ lên web, rồi `python3 tools/kho_bin.py don <clone kho phụ>` và commit ở repo này. Kho phụ cũng có giới hạn 10 GB.
+- **Kiểm tra đủ file:** `python3 tools/kho_bin.py thieu`. Script Python đọc `.bin` thì dùng `kho_bin.doc()`.
+
 ## Địa chỉ riêng cho Giáo viên, Văn phòng, Dashboard
 
 | Trang | Địa chỉ | File |
