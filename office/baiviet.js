@@ -107,12 +107,12 @@
   function dem2(t, re) { var m = {}; (t.toLowerCase().match(re) || []).forEach(function (w) { m[w] = 1; }); return Object.keys(m).length; }
   var MAU = [
     ['Đặt tiêu đề', 'Viết xong, em đặt tiêu đề cho câu chuyện.', function (t) { return !coTua(t); }],
-    ['Câu đầu tả bối cảnh', 'Câu đầu tả bối cảnh, dùng thì quá khứ tiếp diễn: S + was/were + V-ing. Ví dụ: Tom was playing in the park.', function (t) { return !/\b(was|were)\s+(\w+\s+)?\w+ing\b/i.test(than0(t).split(/[.!?]/)[0]); }],
-    ['Đặt tên nhân vật chính', 'Em đặt tên cho nhân vật chính, ví dụ Tom, Anna.', function (t) { return !/[a-z,]\s+(?!I\b|English|Vietnam|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)[A-Z][a-z]+/.test(than0(t)) && !/(^|[.!?]\s+)(?!The|They|Then|There|This|That|He|She|It|We|One|Once|Last|First|Finally|Suddenly|After|Before|When|While|But|And|So|In|On|At|My|His|Her|Their|Yesterday|Next|Later|Now|You|Some|All|A|An)[A-Z][a-z]+\s+(was|were|is|and|had|went|saw|wanted|\w+ed)\b/.test(than0(t)); }],
-    ['First, Then, Finally', 'Em dùng First, Then, Finally để kể theo thứ tự.', function (t) { return dem2(t, /\b(first|then|next|after that|finally|in the end)\b/g) < 2; }],
-    ['and, but, or', 'Em dùng liên từ and, but, or để nối ý.', function (t) { return dem2(t, /\b(and|but|or|so|because)\b/g) < 2; }],
-    ['while, when', 'Em dùng while, when để nối các câu. Ví dụ: When it rained, they ran home.', function (t) { return !/\b(while|when)\b/i.test(t); }],
-    ['Kiểm tra động từ', 'Em kiểm tra lại các động từ trước khi nộp bài nhé.', function () { return true; }]
+    ['Câu đầu tả bối cảnh', 'Câu đầu tả bối cảnh, dùng thì quá khứ tiếp diễn: S + was/were + V-ing. Ví dụ: Tom was playing in the park.', function (t) { return !/\b(was|were)(n[’']t)?\s+(\w+\s+)?(?!(?:morning|evening|something|nothing|anything|everything|interesting|boring|exciting|amazing|surprising|king|ring|spring|string|thing|building|wedding|ceiling)\b)\w+ing\b/i.test(than0(t).split(/[.!?]/)[0]); }],
+    ['Đặt tên nhân vật chính', 'Em đặt tên cho nhân vật chính, ví dụ Tom, Anna.', function (t) { return !/[a-z,]\s+(?!(?:I|English|Vietnam|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)[A-Z][a-z]+/.test(than0(t)) && !/(^|[.!?]\s+)(?!(?:The|They|Then|There|This|That|He|She|It|We|One|Once|Last|First|Finally|Suddenly|After|Before|When|While|But|And|So|In|On|At|My|His|Her|Their|Yesterday|Next|Later|Now|You|Some|All|A|An)\b)[A-Z][a-z]+\s+(was|were|is|and|had|went|saw|wanted|\w+ed)\b/.test(than0(t)); }],
+    ['First, Then, Next, Finally, Suddenly', 'Em dùng First, Then, Next, Finally để kể theo thứ tự, dùng Suddenly khi có chuyện bất ngờ.', function (t) { return dem2(t, /\b(first|then|next|after that|suddenly|finally|in the end)\b/g) < 2; }],
+    ['and, but, or', 'Em dùng từ nối and, but, or để nối ý.', function (t) { return dem2(t, /\b(and|but|or|so|because)\b/g) < 2; }],
+    ['while, when', 'Em dùng while, when khi có 2 hành động. Ví dụ: Tom was playing when it started to rain.', function (t) { return !/\b(while|when)\b/i.test(t); }],
+    ['Kiểm tra độ chính xác', 'Em kiểm tra lại động từ, chính tả, dấu câu trước khi nộp bài nhé.', function () { return true; }]
   ];
   function nhanMau(x, nx) {
     var chon = MAU.map(function (m) { return x.txt.trim() ? m[2](x.txt) : false; }), xem = el('div', { class: 'bv-tn' }), o = el('div', { class: 'bv-r', style: 'margin-top:8px' });
