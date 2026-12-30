@@ -84,6 +84,7 @@
       ]],
       ['Bài tập, đề, tài liệu', [
         ['pet', 'Giao bài Cambridge', ['Ở ô lớp, bấm **Assign homework**, rồi **🎓 Assign from Peekaboo Cambridge**.', 'Chọn nhiều part, hoặc mở số đề rồi bấm **🏆 Giao full đề**. Số ✓ là số bé đã làm bài đó.', 'Bấm **📤 Giao bài**, rồi **📋 Copy tin nhắn** gửi Zalo.'], { moi: 1, tu: 'giao bai luyen thi cambridge full de tung part homework btvn' }],
+        ['read', 'Gửi lại bài chưa làm', ['Bấm ô lớp. Dưới tên bé, bấm **📋 bài chưa xong**, tick bài rồi **Copy tin nhắn**.', 'Chỉ một bài: bấm **🔗 Link** ở ô bài đó.', 'Cambridge quá hạn: mở **🔔**, bấm **⏰ Giao lại, gia hạn**, chọn bé và hạn mới.'], { moi: 1, tu: 'copy link bai chua lam gia han qua han giao lai homework btvn' }],
         ['laptop', 'Giao bài về nhà', ['Ở ô lớp, bấm **Assign homework**.', 'Chọn Day, bấm **Copy message**.', 'Dán vào Zalo của lớp.'], { tu: 'gui bai homework btvn' }],
         ['quiz', 'Placement Test', ['Mở **📝 Đề kiểm tra**, chọn cấp độ.', 'Speaking: bấm **Chấm Speaking**. Listening, Writing: bấm **Giao bài**, gửi link cho bé.', 'Xem điểm, lỗi sai, xếp lớp: bấm **Kết quả đã nộp**.'], { tu: 'test dau vao de kiem tra xep lop' }],
         ['write', 'Xếp lớp cuối khoá', ['Xem ô **⬆️ Lớp sắp kết khoá**. Giáo viên chưa gửi kết quả: bấm **Nhắc**.', 'Bấm **Xếp lớp**, chọn bé, chọn lớp mới rồi bấm **Thêm**.', 'Xếp hết các bé: bấm **Kết khoá lớp**.'], { moi: 1, tu: 'len lop len cap het khoa chuyen cap sap ket khoa' }],
@@ -122,6 +123,7 @@
         ['chat', 'Nhắc bé nộp bài', ['Bấm **🔔 Nhắc bé chưa nộp**.', 'Dán vào Zalo của lớp.'], { tu: 'chua nop chua lam' }],
         ['camera', 'Ghi video bé gửi qua Zalo', ['Ở ô lớp, bấm **📊 Xem kết quả**.', 'Bấm **🎥 Học sinh nộp video (Zalo)**.', 'Chọn tên bé, số video, loại, rồi bấm **Lưu**.'], { moi: 1, tu: 'quay video nop video thuyet trinh kids az' }],
         ['pet', 'Giao bài Cambridge', ['Ở ô lớp, bấm **🎓 Assign from Peekaboo Cambridge**.', 'Chọn nhiều part, hoặc mở số đề rồi bấm **🏆 Giao full đề**. Số ✓ là số bé đã làm bài đó.', 'Bấm **📤 Giao bài**, rồi **📋 Copy tin nhắn** gửi Zalo.'], { moi: 1, tu: 'giao bai luyen thi cambridge full de tung part homework btvn' }],
+        ['read', 'Gửi lại bài chưa làm', ['Bấm ô lớp. Dưới tên bé, bấm **📋 bài chưa xong**, tick bài rồi **Copy tin nhắn**.', 'Chỉ một bài: bấm **🔗 Link** ở ô bài đó.', 'Cambridge quá hạn: mở **🔔**, bấm **⏰ Giao lại, gia hạn**, chọn bé và hạn mới.'], { moi: 1, tu: 'copy link bai chua lam gia han qua han giao lai homework btvn' }],
         ['spell', 'Chữa bài viết', ['Mở **✍️ Bài viết**, chọn bài.', 'Bấm **Sửa ngay**, chạm chữ sai để sửa.', 'Bấm **Gửi học sinh**.'], { tu: 'cham writing essay sua bai viet' }],
         ['quiz', 'Placement Test', ['Mở **📝 Placement Test**, chọn cấp độ.', 'Speaking: bấm **Chấm Speaking**. Listening, Writing: bấm **Giao bài**, gửi link cho bé.', 'Xem điểm, lỗi sai, xếp lớp: bấm **Kết quả đã nộp**.'], { tu: 'test dau vao de kiem tra xep lop' }],
         ['write', 'Chọn kết quả cuối khoá', ['Lớp còn 2 buổi, không có Mock test: bấm **Chọn kết quả** ở khung đỏ.', 'Chọn cho từng bé, ghi chú nếu cần.', 'Bấm **Gửi văn phòng**.']],
