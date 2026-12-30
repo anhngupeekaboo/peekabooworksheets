@@ -209,10 +209,11 @@
   }
   if (/[?&]dau=\d+/.test(location.search) && /\/cambridge\//.test(location.pathname) && (be() || nhanVien())) { var sd = document.createElement('script'); sd.src = new URL('../vuon-boo/dau.js?v=2', document.currentScript.src).href; setTimeout(function () { document.head.append(sd); }, 0); }
   setTimeout(nhip, 6000); setInterval(nhip, 1e4);
-  /* giáo viên, TA, văn phòng làm bài Cambridge từ KET trở lên: cộng gr cho Boo của cô trong vườn. Không gửi lịch sử bài, không báo chuông. P như cong() */
+  /* giáo viên, TA, văn phòng làm bài Cambridge từ Movers trở lên: cộng gr cho Boo của cô trong vườn, đề càng khó càng nhiều gr (GV: gr của một Part đúng hết, giống GR_GV trong vuon-boo/may-chu/api.php). Không gửi lịch sử bài, không báo chuông. P như cong() */
+  var GV = { 3: 4, 4: 6, 5: 10, 6: 14, 7: 18 };
   function gvLam(P) {
     try { if (!sessionStorage.getItem('pk-portal') && !/^(VP:|Văn phòng)/.test((JSON.parse(sessionStorage.getItem('pk-office')) || {}).u || '')) return; } catch (e) { return; }
-    P.filter(function (p) { return p[2] > 0 && p[1] > 0 && cap(p[0]) >= 5 && cap(p[0]) < 99; }).reduce(function (x, p) { return x.then(function () { return goiV('gv_lam', { ma: p[0], gr: diem(p[1], p[2]) }); }); }, Promise.resolve()).catch(function () {});
+    P.filter(function (p) { return p[2] > 0 && p[1] > 0 && GV[cap(p[0])]; }).reduce(function (x, p) { return x.then(function () { return goiV('gv_lam', { ma: p[0], gr: Math.max(1, Math.min(GV[cap(p[0])], Math.round(p[1] / p[2] * GV[cap(p[0])]))) }); }); }, Promise.resolve()).catch(function () {});
   }
   /* món vừa được, cho thẻ tên */
   function cuoi(be) { try { var c = JSON.parse(localStorage.getItem(C)); return c && c[0] === be && c[1] || 5; } catch (e) { return 5; } }

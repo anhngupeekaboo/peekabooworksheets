@@ -581,9 +581,9 @@
       M.roi([d]); setTimeout(function () { if (x.isConnected) M.noi(['mon-' + d]); }, 2200);   /* đợi sk.js khen xong */
     }).catch(function () {});
   }
-  /* giáo viên làm bài KET trở lên: gr cho Boo của cô trong vườn (vuon-boo/), mã bài như phiếu khen của học sinh */
+  /* giáo viên làm bài Movers trở lên: gr cho Boo của cô trong vườn (vuon-boo/), mã bài như phiếu khen của học sinh */
   function gvVuon(score, total, parts) {
-    if (!/\/cambridge\/(ket|pet|fce)\//.test(location.pathname)) return; var k = location.pathname + location.hash;
+    if (!/\/cambridge\/(movers|flyers|ket|pet|fce)\//.test(location.pathname)) return; var k = location.pathname + location.hash;
     monSan().then(function () { PKMon.vuon.gvLam(parts && parts.length ? parts.map(function (p) { return [p[3] ? k.replace(/\/full\/.*$/, '/p/' + p[3]) : k, p[1], p[2]]; }) : [[k, score, total]]); }).catch(function () {});
   }
   function remind(score, total, label, parts, stage) {
