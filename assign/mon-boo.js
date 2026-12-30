@@ -227,7 +227,9 @@
   /* lần cuối Boo của bé được ăn: bài nào cũng tính (cô giao, Cambridge, Góc tự học), làm lại không thêm gr cũng tính. Máy lưu từ trước khi có pk-mon-anb thì lấy pk-mon-an */
   function anCuoi(b) { try { var N = JSON.parse(localStorage.getItem('pk-mon-anb')); return N ? +N[b] || 0 : +localStorage.getItem('pk-mon-an') || 0; } catch (e) { return 0; } }
   /* 🥺 Boo đói (hình 1d … 5d: xanh mặt, áo rách): bài cô giao trong 30 ngày qua chưa làm xong, và đã 3 ngày từ lúc nhận bài và từ lần cuối bé làm bài (bất kỳ bài nào, anCuoi).
+     Bé chưa từng làm bài nào (bé mới vào lớp): 3 ngày tính từ lần đầu bé mở web trên máy này (dauTien), không tính theo ngày cô giao cho lớp.
      → { t: tên bài, href } để Boo dẫn bé tới; không đói thì null. Đọc pka-my, pka-prog của assign.js trên máy này; bé làm xong một bài cô giao là hết đói ngay */
+  function dauTien(b) { try { var N = JSON.parse(localStorage.getItem('pk-mon-dau')) || {}; if (!N[b]) { N[b] = Date.now(); localStorage.setItem('pk-mon-dau', JSON.stringify(N)); } return N[b]; } catch (e) { return Date.now(); } }
   function doi() {
     try {
       var a = ai(), gon = function (s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }, nay = Date.now(), xong = anCuoi(be()); if (!a) return null;
@@ -235,6 +237,7 @@
         var m = JSON.parse(localStorage.getItem('pka-prog:' + x.r + '|' + x.c)) || {}; for (var k in m) if (m[k] > xong) xong = m[k];
         return { t: x.t || 'Bài cô giao', href: x.href, tu: x.tu || x.first || x.at || nay, con: x.l.some(function (p) { return !m[p]; }) };
       });
+      if (!xong) xong = dauTien(be());
       return L.filter(function (x) { return x.con && nay - x.tu < 30 * 864e5 && nay - Math.max(x.tu, xong) >= 3 * 864e5; }).sort(function (x, y) { return y.tu - x.tu; })[0] || null;
     } catch (e) { return null; }
   }
