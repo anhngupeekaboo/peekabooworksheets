@@ -317,7 +317,7 @@
   /* assign/vocab/<cấp độ>.json, hai kiểu:
      - có sách theo Unit: [{u: số Unit, w: […]}] (thêm d, t khi lesson plan không ghi rõ ngày, tên Unit) là Vocabulary list cuối sách của Unit đó, ['#', 'PHRASAL VERBS'] là dòng tiêu đề nhóm;
      - cấp độ khác: [{d:[từ Day, đến Day], w:[[từ, loại, IPA, nghĩa]], cho: số từ chờ duyệt nghĩa}] lấy từ flashcard, gom theo UNIT ghi trong lesson plan */
-  var VOCAB = ' fce-a flyers-a flyers-b flyers-c grf-flyers-a grf-flyers-b grf-flyers-c grf-ket-a grf-ket-b grf-ket-c grf-movers-a grf-movers-b grf-movers-b-24 grf-movers-c grf-starters-a grf-starters-b grf-starters-c ket-a ket-a-2026 ket-b ket-b-2026 ket-c ket-c-2026 movers-a movers-b movers-c pet-a pet-a-2026 pet-b pet-b-2026 pet-c pet-c-2026 pre-starters-a pre-starters-b smartkids-a smartkids-b smartkids-c starters-a starters-b starters-c superkids-a tinykids-a ';
+  var VOCAB = ' fce-a flyers-a flyers-b flyers-c grf-flyers-a grf-flyers-b grf-flyers-c grf-ket-a grf-ket-b grf-ket-c grf-movers-a grf-movers-b grf-movers-b-24 grf-movers-c grf-starters-a grf-starters-b grf-starters-c ket-a ket-a-2026 ket-b ket-b-2026 ket-c ket-c-2026 movers-a movers-b movers-c pet-a pet-a-2026 pet-b pet-b-2026 pet-c pet-c-2026 pre-starters-a pre-starters-b smartkids-a smartkids-b smartkids-c starters-a starters-b starters-c superkids-a superkids-b tinykids-a ';
   function lpId() { return (location.pathname.match(/([\w-]+)(?:\.html)?\/?$/) || [])[1] || ''; }
   function unitDays(T) {
     function goc(s) { return s.replace(/\s*📖.*$/, '').replace(/\s*\((?:SB|WB|Words|tr)\b.*$/i, '').replace(/\s*(?:SB|WB)\s+tr\..*$/, '').trim(); }
