@@ -58,6 +58,23 @@ function xepCho(): array {
   foreach ($L as $id) if (!isset($m[$id])) { while (isset($co[$i])) $i++; $m[$id] = $i; $co[$i] = 1; }
   if ($m != $cu) kv('cho', json_encode((object)$m)); $n = (string)max(3, intdiv(($m ? max($m) : 0) + 6, count(ghe())) + 1); if (kv('khu') !== $n) kv('khu', $n); return $m;
 }
+/* My class: giáo viên gọi lớp mình tụ lại một chỗ trên đường lớn trong 10 phút. kv "goi": {mã giáo viên: {ma, n, lop, x, y, luc, tl:{mã bé: 0 chờ một chút | số thứ tự chỗ đứng}}} */
+const HAN_GOI = 600;
+function cacGoi(): array { return array_filter(json_decode(kv('goi') ?? '{}', true) ?: [], fn($g) => $g['luc'] > time() - HAN_GOI); }
+function suaGoi(callable $f): array { q('SELECT GET_LOCK("vuon_goi",3)'); try { $G = $f(cacGoi()); kv('goi', json_encode((object)$G, JSON_UNESCAPED_UNICODE)); return $G; } finally { q('SELECT RELEASE_LOCK("vuon_goi")'); } }
+/* điều bé, giáo viên cần biết về lần gọi lớp đang mở */
+function goiRa(array $b): ?array {
+  $G = cacGoi(); if (!$G) return null;
+  if ($b['l'] === 'h') { foreach ($G as $id => $g) if ($g['lop'] === $b['lop']) return ['ma' => $g['ma'], 'gv' => $g['n'], 'g' => $g['g'], 'lop' => $g['lop'], 'x' => $g['x'], 'y' => $g['y'], 'tl' => $g['tl'][$b['id']] ?? null]; return null; }
+  $g = $G[$b['id']] ?? null; if (!$g) return null;
+  $L = q('SELECT b.id,b.n,b.vuon,b.ttl,b.tt_luc,EXISTS(SELECT 1 FROM tran t WHERE (t.a=b.id OR t.b=b.id) AND t.tt="choi" AND t.bat>?) dau FROM boo b WHERE b.l="h" AND b.hd=1 AND b.lop=? ORDER BY b.n', [time() - DAU_HAN, $g['lop']])->fetchAll(); $ds = [];
+  foreach ($L as $z) { $t = $g['tl'][$z['id']] ?? null; $on = $z['vuon'] > time() - TRONG_VUON; if ($on || $z['dau'] || $t !== null) $ds[] = [$z['id'], $z['n'], $t ? ($on ? 've' : 'roi') : ($t === 0 ? 'cho' : ($z['dau'] ? 'dau' : 'moi'))]; }
+  return ['ma' => $g['ma'], 'lop' => $g['lop'], 'x' => $g['x'], 'y' => $g['y'], 'ds' => $ds, 'con' => HAN_GOI - (time() - $g['luc'])];
+}
+/* thu hoạch từ vựng: mỗi ngày 5 từ khác nhau trong vườn, đủ 5 từ thì chơi game theo cấp độ. Từ làm sai phải thu và học lại. Không cộng gr.
+   kv "tv|mã bé": {ng: ngày, gio: từ trong giỏ, xong: đã chơi hôm nay, hoc: từ đã làm đúng, sai: từ cần học lại}. Giỏ chưa chơi thì để dành sang ngày sau */
+function giaTu(string $id): array { $t = (json_decode(kv('tv|' . $id) ?? '', true) ?: []) + ['ng' => '', 'gio' => [], 'xong' => 0, 'hoc' => [], 'sai' => []]; if ($t['ng'] !== date('Y-m-d')) { if ($t['xong']) { $t['gio'] = []; $t['xong'] = 0; } $t['ng'] = date('Y-m-d'); } return $t; }
+function cauTu(array $t, string $id): array { kv('tv|' . $id, json_encode($t, JSON_UNESCAPED_UNICODE)); return $t; }
 /* lấy danh sách bé và gr từ Apps Script, tối đa 3 phút một lần, chạy sau khi đã trả lời người dùng */
 function dongBo(): string {
   global $CH; if (!q('SELECT GET_LOCK("vuon_dongbo",0)')->fetchColumn()) return 'đang chạy';
@@ -174,7 +191,7 @@ try {
     case 've':   /* Teacher, Office, Dashboard: vé do Apps Script ký sau khi kiểm tra mật khẩu */
       $p = explode('.', is_string($d['ve'] ?? null) ? $d['ve'] : ''); if (count($p) !== 2 || !hash_equals(hash_hmac('sha256', 've' . $p[0], $CH['khoa']), $p[1])) loi('Vé không đúng.', 'vao');
       $v = json_decode((string)base64_decode(strtr($p[0], '-_', '+/')), true); if (!is_array($v) || ($v['han'] ?? 0) < time() || !in_array($v['l'] ?? '', ['t', 'o', 'd'], true)) loi('Vé hết hạn.', 'vao');
-      $id = substr(md5('nv|' . $v['l'] . '|' . $v['id']), 0, 16); q('INSERT INTO boo(id,l,n,goi,nick,khop,lop,gv,cap,nang,goc,thang,an,hd,luot) VALUES(?,?,?,"","","","",?,5,0,0,?,0,1,0) ON DUPLICATE KEY UPDATE n=VALUES(n),gv=VALUES(gv),hd=1', [$id, $v['l'], chu($v['n'], 24), $v['l'] === 't' ? chu($v['id'], 40) : '', date('Y-m')]);
+      $id = substr(md5('nv|' . $v['l'] . '|' . $v['id']), 0, 16); q('INSERT INTO boo(id,l,n,goi,nick,khop,lop,gv,cap,nang,goc,thang,an,hd,luot) VALUES(?,?,?,"","","","",?,5,0,0,?,0,1,0) ON DUPLICATE KEY UPDATE n=VALUES(n),gv=VALUES(gv),hd=1', [$id, $v['l'], $v['l'] === 'd' ? 'Peekaboo' : chu($v['n'], 24), $v['l'] === 't' ? chu($v['id'], 40) : '', date('Y-m')]);
       $b = q('SELECT * FROM boo WHERE id=?', [$id])->fetch(); ra(['ok' => true, 't' => phieu($id, 2), 'toi' => ve($b) + ['gv' => $b['gv']], 'them' => (int)$b['them']]);
     case 'tt':   /* báo trạng thái từ trang làm bài, vòng quay; lấy về gr của vườn */
       $b = toi($d); $l = ['lam' => 'lam', 'quay' => 'quay'][$d['l'] ?? ''] ?? ''; if (!empty($d['ws'])) q('UPDATE boo SET ws=? WHERE id=?', [date('Y-m-d'), $b['id']]); if (isset($d['l'])) q('UPDATE boo SET ttl=?, tt=?, tt_luc=? WHERE id=?', [$l, $l ? chu($d['c'] ?? '', 40) : '', time(), $b['id']]); ra(['ok' => true, 'them' => (int)$b['them'], 'g' => gr($b)]);
@@ -187,13 +204,13 @@ try {
       $dau = []; foreach (q('SELECT t.a,t.b,x.n na,y.n nb FROM tran t JOIN boo x ON x.id=t.a JOIN boo y ON y.id=t.b WHERE t.tt="choi" AND t.bat>?', [time() - DAU_HAN])->fetchAll() as $z) { $dau[$z['a']] = $z['nb']; $dau[$z['b']] = $z['na']; }
       if ($dau) { $co = array_column($L, 'id'); $th = array_values(array_diff(array_keys($dau), $co, [$b['id']])); if ($th) $L = array_merge($L, q('SELECT * FROM boo WHERE id IN (' . implode(',', array_fill(0, count($th), '?')) . ')', $th)->fetchAll()); }
       $B = json_decode(kv('bang') ?? '{}', true) ?: []; $con = max(1, NGHI_DONG_BO + 5 - (time() - (int)($B['luc'] ?? 0)));
-      ra(['ok' => true, 'khu' => $khu, 'toi' => ve($b) + ['x' => $x, 'y' => $y] + ($b['l'] === 't' ? ['gv' => $b['gv']] : []), 'them' => (int)$b['them'], 'con' => $con, 'top' => array_map(fn($z) => [$z['id'], $z['n'], $z['th']], array_slice($B['chung'] ?? [], 0, 3)), 'bo' => array_map(fn($z) => ve($z) + ($b['l'] !== 'h' ? veNv($z) : []) + ['x' => (int)$z['x'], 'y' => (int)$z['y'], 'on' => $z['vuon'] > time() - TRONG_VUON ? 1 : 0, 'ws' => $z['ws'] === date('Y-m-d') ? 1 : 0, 'tt' => isset($dau[$z['id']]) ? ['dau', 'Thách đấu với ' . $dau[$z['id']]] : ($z['ttl'] && $z['tt_luc'] > time() - HAN_TT ? [$z['ttl'], $z['tt']] : null)], $L),
+      ra(['ok' => true, 'khu' => $khu, 'goi' => goiRa($b), 'co' => array_map(fn($g) => [$g['ma'], $g['lop'], $g['x'], $g['y']], array_values(cacGoi())), 'toi' => ve($b) + ['x' => $x, 'y' => $y] + ($b['l'] === 't' ? ['gv' => $b['gv']] : []), 'them' => (int)$b['them'], 'con' => $con, 'top' => array_map(fn($z) => [$z['id'], $z['n'], $z['th']], array_slice($B['chung'] ?? [], 0, 3)), 'bo' => array_map(fn($z) => ve($z) + ($b['l'] !== 'h' ? veNv($z) : []) + ['x' => (int)$z['x'], 'y' => (int)$z['y'], 'on' => $z['vuon'] > time() - TRONG_VUON ? 1 : 0, 'ws' => $z['ws'] === date('Y-m-d') ? 1 : 0, 'tt' => isset($dau[$z['id']]) ? ['dau', 'Thách đấu với ' . $dau[$z['id']]] : ($z['ttl'] && $z['tt_luc'] > time() - HAN_TT ? [$z['ttl'], $z['tt']] : null)], $L),
         'ws' => $b['ws'] === date('Y-m-d') ? 1 : 0, 'tran' => $b['l'] === 'h' ? tranRa(tranCua($b['id']), $b['id']) : null, 'chat' => chatRa((int)($d['ch'] ?? 0), nv($b)), 'xoa' => array_map('intval', q('SELECT id FROM chat WHERE an=1 AND luc>?', [time() - 1800])->fetchAll(PDO::FETCH_COLUMN)), 'cam' => max(0, (int)$b['cam'] - time())]);
     case 'bang':   /* hai bảng xếp hạng của tháng */
       $b = toi($d); $B = json_decode(kv('bang') ?? '{}', true) ?: []; $hang = function (array $L) use ($b) { foreach ($L as $i => $z) if ($z['id'] === $b['id']) return $i + 1; return 0; };
       ra(['ok' => true, 'thang' => date('n/Y'), 'chung' => array_slice($B['chung'] ?? [], 0, 20), 'hs' => array_slice($B['hs'] ?? [], 0, 20), 'toi' => ve($b), 'h1' => $hang($B['chung'] ?? []), 'h2' => $hang($B['hs'] ?? [])]);
     case 'tatca':   /* mọi Boo có tài khoản. Nhân viên thấy thêm giáo viên và ngày nghỉ để lọc */
-      $b = toi($d); $la = $b['l'] !== 'h'; $cho = json_decode(kv('cho') ?? '{}', true) ?: xepCho(); ra(['ok' => true, 'cap' => CAP, 'bo' => array_map(fn($z) => ve($z) + (isset($cho[$z['id']]) ? ['nha' => nha((int)$cho[$z['id']])] : []) + ($la ? veNv($z) + ['gv' => $z['gv'], 'an' => (int)$z['an']] : []), q('SELECT * FROM boo WHERE hd=1 AND l IN ("h","t") ORDER BY nang+them DESC, id')->fetchAll())]);
+      $b = toi($d); $la = $b['l'] !== 'h'; $cho = json_decode(kv('cho') ?? '{}', true) ?: xepCho(); ra(['ok' => true, 'cap' => CAP, 'bo' => array_map(fn($z) => ve($z) + (isset($cho[$z['id']]) ? ['nha' => nha((int)$cho[$z['id']])] : []) + ($la ? veNv($z) + ['gv' => $z['gv'], 'an' => (int)$z['an']] : []), q('SELECT * FROM boo WHERE hd=1 AND l IN ("h","t") ORDER BY nang+them DESC, id')->fetchAll()), 'vp' => array_map(fn($z) => ve($z), q('SELECT * FROM boo WHERE hd=1 AND l IN ("o","d") ORDER BY l DESC, n')->fetchAll())]);
     case 'lx':
       $b = toi($d); if ($b['l'] !== 'h') loi('Lì xì dành cho học sinh.'); $L = lixi($b); ra(['ok' => true, 'cap' => CAP[(int)$b['cap']], 'cau' => array_map(fn($c) => cauRa($b, $c), $L)]);
     case 'lx_tl':
@@ -219,7 +236,30 @@ try {
       $b = toi($d); $id = (int)($d['id'] ?? 0); $s = (int)($d['s'] ?? -1); $n = (int)($d['n'] ?? 0); $r = q('SELECT * FROM tran WHERE id=? AND (a=? OR b=?)', [$id, $b['id'], $b['id']])->fetch(); if (!$r) loi('Không thấy trận này.'); if ($n < 3 || $n > 20 || $s < 0 || $s > $n) loi('Điểm không đúng.');
       if ($r['tt'] === 'choi' && time() - (int)$r['bat'] <= DAU_HAN + 10) { $c = $r['a'] === $b['id'] ? 'a' : 'b'; q("UPDATE tran SET d$c=?, t$c=? WHERE id=? AND tt=\"choi\" AND d$c IS NULL", [$s, $n, $id]); } chotTran($id);
       $b = q('SELECT * FROM boo WHERE id=?', [$b['id']])->fetch(); ra(['ok' => true, 'them' => (int)$b['them'], 'tran' => tranRa(q('SELECT * FROM tran WHERE id=?', [$id])->fetch(), $b['id'])]);
-    case 'dau_xem': $b = toi($d); $id = (int)($d['id'] ?? 0); chotTran($id); $r = q('SELECT * FROM tran WHERE id=? AND (a=? OR b=?)', [$id, $b['id'], $b['id']])->fetch(); if (!$r) loi('Không thấy trận này.'); if (!empty($d['da'])) q('UPDATE tran SET ' . ($r['a'] === $b['id'] ? 'xa' : 'xb') . '=1 WHERE id=?', [$id]); $b = q('SELECT * FROM boo WHERE id=?', [$b['id']])->fetch(); ra(['ok' => true, 'them' => (int)$b['them'], 'tran' => tranRa($r, $b['id'])]);
+    case 'dau_xem': $b = toi($d); $id = (int)($d['id'] ?? 0); chotTran($id); $r = q('SELECT * FROM tran WHERE id=? AND (a=? OR b=?)', [$id, $b['id'], $b['id']])->fetch(); if (!$r) loi('Không thấy trận này.'); if (!empty($d['da'])) q('UPDATE tran SET ' . ($r['a'] === $b['id'] ? 'xa' : 'xb') . '=1 WHERE id=?', [$id]); $b = q('SELECT * FROM boo WHERE id=?', [$b['id']])->fetch(); ra(['ok' => true, 'them' => (int)$b['them'], 'tran' => tranRa($r, $b['id']), 'goi' => goiRa($b)]);
+    case 'thu':   /* giỏ từ của bé; w: thu thêm một từ; moi: đã học hết từ trong vườn thì bắt đầu vòng mới; kq: {từ: 1 đúng, 0 sai} khi chơi xong */
+      $b = toi($d); if ($b['l'] !== 'h') loi('Giỏ từ dành cho học sinh.'); $t = giaTu($b['id']); $w = $d['w'] ?? null;
+      if (is_string($w) && !in_array($w, $t['gio'], true)) {
+        if (!in_array($w, array_column(kho()['tu'], 0), true)) loi('Không thấy từ này.'); if ($t['xong'] || count($t['gio']) >= 5) loi('Hôm nay con thu đủ 5 từ rồi.', 'du'); if (in_array($w, $t['hoc'], true)) loi('Từ này con học rồi. Con tìm từ khác nhé.', 'roi');
+        $t['gio'][] = $w; cauTu($t, $b['id']);
+      } elseif (!empty($d['moi']) && count($t['hoc']) >= 20) { $t['hoc'] = []; cauTu($t, $b['id']); }
+      elseif (is_array($d['kq'] ?? null) && !$t['xong'] && count($t['gio']) >= 5) {
+        foreach ($t['gio'] as $w) { $t['hoc'] = array_values(array_diff($t['hoc'], [$w])); $t['sai'] = array_values(array_diff($t['sai'], [$w])); $t[empty($d['kq'][$w]) ? 'sai' : 'hoc'][] = $w; } $t['xong'] = 1; cauTu($t, $b['id']);
+      }
+      ra(['ok' => true, 'thu' => $t]);
+    case 'lop_goi':   /* Teacher gọi một lớp của mình */
+      $b = toi($d); if ($b['l'] !== 't' || $b['gv'] === '') loi('Nút này dành cho giáo viên.'); $lop = chu($d['lop'] ?? '', 40);
+      $L = q('SELECT id FROM boo WHERE l="h" AND hd=1 AND gv=? AND lop=?', [$b['gv'], $lop])->fetchAll(PDO::FETCH_COLUMN); if (!$L) loi('Lớp này không có trong danh sách của Teacher.');
+      $m = json_decode(kv('cho') ?? '{}', true) ?: []; $X = []; foreach ($L as $id) if (isset($m[$id])) $X[] = nha((int)$m[$id])[0]; sort($X); $W = 1500 * max(1, (int)kv('khu')); $x0 = $X ? $X[intdiv(count($X), 2)] : 750;
+      suaGoi(function ($G) use ($b, $lop, $x0, $W) { $cu = $G[$b['id']] ?? null; unset($G[$b['id']]); if ($cu && $cu['lop'] === $lop) $x = $cu['x']; else { $x = max(500, min($W - 500, $x0)); for ($i = 1; $i < 12 && array_filter($G, fn($g) => abs($g['x'] - $x) < 850); $i++) $x = 500 + ($x - 500 + 900) % ($W - 999); }
+        /* gọi lại: bạn đã về thì giữ chỗ, bạn chưa về thì nhận thông báo lần nữa */
+        $G[$b['id']] = ['ma' => $b['id'] . time(), 'n' => $b['n'], 'g' => gr($b), 'lop' => $lop, 'x' => $x, 'y' => 890, 'luc' => time(), 'tl' => $cu && $cu['lop'] === $lop ? array_filter($cu['tl']) : []]; return $G; });
+      ra(['ok' => true, 'goi' => goiRa($b)]);
+    case 'lop_tl':   /* bé trả lời: về lớp, hoặc chờ một chút */
+      $b = toi($d); $ma = (string)($d['ma'] ?? ''); $co = !empty($d['ok']);
+      suaGoi(function ($G) use ($b, $ma, $co) { foreach ($G as &$g) if ($g['ma'] === $ma && $g['lop'] === $b['lop']) $g['tl'][$b['id']] = $co ? (($g['tl'][$b['id']] ?? 0) ?: 1 + max([0, ...array_values($g['tl'])])) : 0; unset($g); return $G; });
+      ra(['ok' => true, 'goi' => goiRa($b)]);
+    case 'lop_xong': $b = toi($d); suaGoi(function ($G) use ($b) { unset($G[$b['id']]); return $G; }); ra(['ok' => true]);
     case 'chat':
       $b = toi($d); $s = chu($d['s'] ?? '', 80); if ($s === '') loi('Con viết gì đó nhé.'); if ((int)$b['cam'] > time()) loi('Con tạm dừng chat đến ' . date('H:i, d/m', (int)$b['cam']) . '.', 'cam');
       if (q('SELECT 1 FROM chat WHERE boo=? AND luc>? LIMIT 1', [$b['id'], time() - 2])->fetchColumn()) loi('Con gửi chậm lại một chút nhé.');
