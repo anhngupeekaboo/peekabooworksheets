@@ -48,7 +48,8 @@ CSS = ('.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:
        '.clk{font:800 22px "Baloo 2",sans-serif;color:#33479e;margin-left:6px}.g0{font-weight:800;color:#33479e;white-space:nowrap}'
        '@media (max-width:620px){.gt thead{display:none}.gt,.gt tbody,.gt tr,.gt td{display:block;width:auto!important}.gt td+td{border-left:0}.gt td[data-h]:not([data-h=""])::before{content:attr(data-h);display:block;font-weight:800;color:#33479e;font-size:13px}.phs{grid-template-columns:1fr}}'
        '.wmk{display:none}@media print{.wmk{display:block;position:fixed;top:50%;left:50%;width:62%;transform:translate(-50%,-50%) rotate(-24deg);opacity:.1;z-index:999;pointer-events:none}.gt,.q,.spq,.warn,.note,.phs{break-inside:avoid}h2,.rub,.gh{break-after:avoid}#qa .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}#qa .opt{padding:4px 8px;min-height:0}.ctl,.clk{display:none}.gt *,.gt th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'
-       '@media print{#secb[hidden]{display:block!important}#lock{display:none!important}}')
+       '.wfp.ol8{line-height:1.5}.ol8 p{display:flex;gap:10px;align-items:flex-start;padding:4px 0}.ol8 .kk{flex:none;width:32px;text-align:center;padding:1px 0}'
+       '@media print{audio,.ctrl:has(>.fullaudio){display:none!important}.card{margin-bottom:8px}.ol8 p{padding:2px 0}#gb .q{margin:4px 0;padding-top:6px;padding-bottom:6px}#secb[hidden]{display:block!important}#lock{display:none!important}}')
 
 
 def slug(b): return 'fce-a-day' + '-'.join(str(d) for d in b['days'])
@@ -361,7 +362,7 @@ def bai6(b):
 
 
 # audio bài 6: mỗi lượt lời một file edge-tts, ghép thành s1.mp3, s2.mp3… (từng đoạn) và full.mp3 (cả bài)
-VOICE = {'W': 'en-GB-SoniaNeural', 'M': 'en-GB-RyanNeural', 'G': 'en-GB-LibbyNeural', 'B': 'en-GB-ThomasNeural', 'G2': 'en-GB-MaisieNeural'}
+VOICE = {'W': 'en-GB-SoniaNeural', 'M': 'en-GB-RyanNeural', 'G': 'en-GB-LibbyNeural', 'B': 'en-GB-ThomasNeural', 'G2': 'en-GB-MaisieNeural', 'I': 'en-IE-ConnorNeural', 'N': 'en-US-GuyNeural'}
 RATE = '-5%'
 PAUSE = (0.6, 1.2)     # giây im lặng giữa hai lượt lời, giữa hai đoạn
 SIGS = os.path.join(HERE, 'audio_a.json')     # dấu vân của lời thoại + giọng đã dùng để tạo audio đang có trong từng cụm
@@ -450,7 +451,21 @@ def m_sp12(b, n, m):
     return page(b, n, m['name'], e(m['sub']), body, script, m['boo'])
 
 
-KIND = {'gram': m_gram, 'p1': m_p1, 'sp12': m_sp12}
+def m_l3(b, n, m):
+    body = sec('Part 3', e(m['title']), '🎧 ' + e(m['about']) + ' You will hear the recording twice.',
+               '<div class="ctrl" style="margin:12px 0"><audio class="fullaudio" controls preload="none" src="audio/full.mp3"></audio></div>'
+               '<div class="wfp ol8">' + ''.join(f'<p><b class="kk">{"ABCDEFGH"[i]}</b><span>{e(o)}</span></p>' for i, o in enumerate(m['opts'])) + '</div>')
+    body += sec('Answers', 'Write one letter (A–H) for each speaker', '✍️ Type the letter only.',
+                en(PC.gaps_block('gb', [(f'Speaker {i+1}: [[{k}]]', x) for i, (k, x) in enumerate(m['key'])])) + '<div id="fb"></div>')
+    scr = ''.join(f'<div class="spq"><p><b>Speaker {i+1}</b></p><audio class="ctl" controls preload="none" src="audio/s{i+1}.mp3"></audio><div class="mod">{e(s[-1][1])}</div></div>' for i, s in enumerate(m['segs']))
+    body += '<div id="scr" hidden>' + sec('Script', 'Listen again and read', '👀 Find the words that give you each answer.', scr) + '</div>'
+    script = en(PC.gap_script('gb', 'fb')) + ("\n{const g=document.getElementById('gb'),o=new MutationObserver(()=>{if([...g.querySelectorAll('.fb')].some(x=>!x.hidden)){document.getElementById('scr').hidden=false;o.disconnect()}});"
+              "o.observe(g,{subtree:true,childList:true,attributes:true})}\n")
+    return page(b, n, m['name'], e(m['sub']), body, script, m['boo'])
+
+
+LISTENS = ('l3',)
+KIND = {'gram': m_gram, 'p1': m_p1, 'l3': m_l3, 'sp12': m_sp12}
 
 
 def more_check(b):
@@ -469,14 +484,17 @@ def more_check(b):
             if len(m['q']) != 8 or [int(x) for x in re.findall(r'\{(\d)\}', ' '.join(m['text']))] != list(range(1, 9)): bad.append(f'{t}: cần đủ 8 chỗ trống')
             pos = [q[1] for q in m['q']]
             if any(len(set(q[0])) != 4 for q in m['q']) or max(pos.count(x) for x in range(4)) > 3: bad.append(f'{t}: lựa chọn chưa ổn')
+        if m['kind'] == 'l3':
+            ks = [k for k, _ in m['key']]
+            if len(m['opts']) != 8 or len(m['segs']) != 5 or len(set(ks)) != 5 or not set(ks) <= set('ABCDEFGH'): bad.append(f'{t}: cần 5 người nói, 8 lựa chọn, đáp án không trùng')
     return bad
 
 
 def hub_more(b):
     M = [(N + 1 + i, m) for i, m in enumerate(more_a.MORE.get(tuple(b['days']), []))]; out = ''
-    for h, ks in (('Grammar', ('gram',)), ('Exam parts', ('p1', 'sp12'))):
-        R = [(n, m) for n, m in M if m['kind'] in ks]
-        if R: out += f'<h2 class="ws-h">{h}</h2>\n' + ''.join(f'<a class="ws-row" href="bai-{n}/"><b>{n}</b><img src="../theme/boo/{m["boo"]}.png" alt=""><span>{"Grammar – " if m["kind"] == "gram" else ""}{e(m["name"])}<small>{e(m["small"])}</small></span><i>›</i></a>\n' for n, m in R)
+    for d in b['days']:
+        R = [(n, m) for n, m in M if m['day'] == d]
+        if R: out += f'<h2 class="ws-h">Day {d} · {more_a.LESSON[d]}</h2>\n' + ''.join(f'<a class="ws-row" href="bai-{n}/"><b>{n}</b><img src="../theme/boo/{m["boo"]}.png" alt=""><span>{"Grammar – " if m["kind"] == "gram" else ""}{e(m["name"])}<small>{e(m["small"])}</small></span><i>›</i></a>\n' for n, m in R)
     return out
 
 
@@ -632,6 +650,12 @@ def build(b, audio=False):
         d = os.path.join(out, f'bai-{n}'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(no_vi(f'{slug(b)}/bai-{n}', KIND[m['kind']](b, n, m)))
     sigs = json.load(open(SIGS)) if os.path.exists(SIGS) else {}
+    for n, m in enumerate(more_a.MORE.get(tuple(b['days']), []), N + 1):      # audio của các bài nghe thêm
+        if m['kind'] not in LISTENS: continue
+        x, k = {'listen': m}, f'{slug(b)}/bai-{n}'; ad = os.path.join(out, f'bai-{n}', 'audio')
+        if sigs.get(k) != audio_sig(x) or not all(os.path.exists(os.path.join(ad, f)) for f in audio_files(x)):
+            build_audio(x, ad); sigs[k] = audio_sig(x)
+            json.dump(sigs, open(SIGS, 'w'), indent=1, sort_keys=True); open(SIGS, 'a').write('\n')
     adir = os.path.join(out, 'bai-6', 'audio')
     if audio:
         build_audio(b, adir); sigs[slug(b)] = audio_sig(b)
