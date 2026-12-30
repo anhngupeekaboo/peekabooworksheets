@@ -1,4 +1,4 @@
-"""🎵 5 bản nhạc nền Tết của Vườn Boo, soạn riêng cho Peekaboo (giai điệu tự viết, ngũ cung; tiếng đàn, sáo, chuông, trống do máy tổng hợp). Không dùng bài hát hay bản thu của ai.
+"""🎵 2 bản nhạc nền Tết của Vườn Boo, soạn riêng cho Peekaboo (giai điệu tự viết, ngũ cung; tiếng đàn, sáo, chuông, trống do máy tổng hợp). Không dùng bài hát hay bản thu của ai.
    Chạy: python3 soan.py <thư mục wav>, rồi ffmpeg đổi sang mp3."""
 import sys, wave
 import numpy as np
@@ -108,19 +108,6 @@ BAI = [
  ('2-cho-tet', 126, 62, '5:1 5:.5 6:.5 7:1 5:1 | 8:1 7:.5 6:.5 7:2 | 6:1 6:.5 7:.5 6:.5 5:.5 4:1 | 5:.5 4:.5 3:1 4:2 | 5:1 5:.5 6:.5 7:1 8:1 | 9:1 8:.5 7:.5 8:2 | 7:.5 6:.5 5:1 6:1 4:1 | 5:3 -:1',
   '3:.5 3:.5 4:.5 5:.5 3:1 5:1 | 6:1 5:.5 6:.5 7:2 | 8:.5 8:.5 7:.5 6:.5 5:1 7:1 | 6:3 -:1 | 4:.5 4:.5 5:.5 6:.5 4:1 6:1 | 7:1 6:.5 7:.5 8:2 | 9:.5 8:.5 7:.5 6:.5 5:.5 6:.5 4:1 | 5:3 -:1',
   'I iii vi V I vi V I'.split(), 'I iii I V vi iii V I'.split(), [('sao', None), ('sao', 'dan'), ('dan', 'chuong'), ('sao', 'dan')], 'cham', ['T-vvt-vv', 'T-vvtvtv'], ['m-nnm-nm', 'm-nnmnmm']),
- # 3 đến 5: bản soạn lại cùng kiểu với bài 1 và 2 (cô chọn): nhịp tươi, đàn tranh và sáo thay nhau, gõ mõ nhẹ
- # 3. Hội xuân: đàn tranh và sáo đối đáp
- ('3-hoi-xuan', 116, 65, '5:1 7:.5 6:.5 5:1 3:1 | 4:.5 5:.5 6:1 5:2 | 7:1 8:.5 7:.5 6:1 5:1 | 6:3 -:1 | 5:1 7:.5 6:.5 5:1 3:1 | 4:.5 5:.5 6:1 8:2 | 7:.5 6:.5 5:1 4:.5 3:.5 4:1 | 5:3 -:1',
-  '8:1 7:.5 8:.5 9:1 8:1 | 7:1.5 6:.5 5:2 | 6:1 5:.5 6:.5 7:1 6:1 | 4:3 -:1 | 8:1 7:.5 8:.5 9:1 10:1 | 9:1 8:.5 7:.5 8:2 | 7:1 6:.5 5:.5 6:.5 4:.5 3:1 | 5:3 -:1',
-  'I V I V I vi V I'.split(), 'iii I V vi iii vi V I'.split(), [('dan', None), ('sao', 'dan'), ('dan', 'chuong'), ('sao', 'dan')], 'cham', ['m-n-m-nn', 'T-n-tmn-'], ['T-v-t-vv', 'T-vvt-v-']),
- # 4. Hoa đào: tươi mà nhẹ, đàn tranh dẫn
- ('4-hoa-dao', 108, 69, '3:1 4:.5 5:.5 7:1 5:1 | 6:.5 5:.5 4:1 3:2 | 2:.5 3:.5 5:1 4:.5 3:.5 2:1 | 1:3 -:1 | 3:1 4:.5 5:.5 7:1 8:1 | 7:.5 6:.5 5:1 6:2 | 5:.5 4:.5 3:1 2:.5 1:.5 2:1 | 0:3 -:1',
-  '5:1.5 6:.5 7:1 5:1 | 8:1 7:.5 6:.5 7:2 | 6:1.5 5:.5 4:1 6:1 | 5:3 -:1 | 8:1.5 7:.5 6:1 5:1 | 6:1 5:.5 4:.5 3:2 | 2:1 3:.5 4:.5 5:.5 4:.5 2:1 | 3:3 -:1',
-  'I V I V I vi V I'.split(), 'I iii vi I vi V iii V'.split(), [('dan', None), ('dan', 'sao'), ('sao', 'dan'), ('dan', 'chuong')], 'cham', ['m---n-m-', 'm-n-mmn-'], ['T-v-t-v-', 'T-v-tvv-']),
- # 5. Rước Tết: rộn ràng, sáo dẫn
- ('5-ruoc-tet', 124, 60, '7:.5 7:.5 8:1 7:.5 6:.5 5:1 | 6:.5 6:.5 7:1 6:2 | 5:.5 5:.5 6:1 5:.5 4:.5 3:1 | 4:3 -:1 | 7:.5 7:.5 8:1 7:.5 8:.5 9:1 | 10:1 9:.5 8:.5 7:2 | 8:.5 7:.5 6:1 7:.5 6:.5 4:1 | 5:3 -:1',
-  '10:1 9:.5 8:.5 9:1 7:1 | 8:1 7:.5 6:.5 7:2 | 5:.5 6:.5 7:1 8:1 6:1 | 7:3 -:1 | 10:1 9:.5 8:.5 9:1 7:1 | 8:.5 7:.5 6:1 5:2 | 4:.5 5:.5 6:1 7:.5 6:.5 4:1 | 5:3 -:1',
-  'I V I V I I V I'.split(), 'vi iii I I iii vi V I'.split(), [('sao', None), ('dan', 'sao'), ('sao', 'chuong'), ('sao', 'dan')], 'cham', ['T-vvt-vv', 'T-vvtvt-'], ['m-nnm-nm', 'm-nnmnm-']),
 ]
 if __name__ == '__main__':
     for x in [x for x in BAI if len(sys.argv) < 3 or x[0][0] in sys.argv[2]]: print(x[0], round(bai(*x), 1), 'giây')
