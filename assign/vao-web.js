@@ -11,6 +11,7 @@
   function get(k) { try { return JSON.parse(LS.getItem(k)); } catch (e) { return null; } }
   function put(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} }
   /* bài mở từ link cô giao: không hỏi. Giáo viên, văn phòng đã đăng nhập: chỉ hiện nhãn tên ở trang chủ */
+  if (LS.getItem('pk-nuoi') && !SS.getItem('pk-office') && !SS.getItem('pk-portal')) return;   /* máy đang dùng tài khoản nuôi Boo */
   var NV = SS.getItem('pk-office') || SS.getItem('pk-portal') || SS.getItem('pk-teacher') || LS.getItem('pk-gv');
   if (!NV && SS.getItem('pka-assign') && !/\/(peekaboocambridge|bai-cua-khoa|vuon-boo)\//.test(location.pathname) || /[?&](giao|b)=/.test(location.search)) return;
   var duong = new URL(location.href).pathname, goc = new URL(ROOT, location.href).pathname, con = duong.slice(goc.length).replace(/index\.html$/, '');
@@ -177,7 +178,7 @@
   /* 🍓 món vừa được và tổng điểm đồ ăn của Boo, ngay trên thẻ tên (assign/mon-boo.js) */
   var chayBoo = 0;
   function mon(ten) {
-    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=13' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
+    if (!window.PKMon) { if (!mon.p) { mon.p = el('script', { src: BASE + 'mon-boo.js?v=14' }); mon.p.onload = function () { mon(ten); }; document.head.append(mon.p); } return; }
     var the = document.querySelector('.vw-k'), n = PKMon.tong(ten), cu = the && the.querySelector('.vw-m'); if (cu) cu.remove(); if (!the) return;
     if (!chayBoo) { chayBoo = 1; document.head.append(el('script', { src: BASE + 'boo-chay.js?v=12' })); if (/^(bai-cua-khoa\/)?$/.test(con) && !window.PKNha) document.head.append(el('script', { src: BASE + 'boo-nha.js?v=2' })); }
     the.classList.add('co-m'); the.append(el('span', { class: 'vw-m', 'aria-label': PKMon.ke(n) }, PKMon.chia(n).map(function (g) { return PKMon.boo(Math.min(g, PKMon.DAY - 1), 1, PKMon.doi() && 'd'); }).concat(PKMon.so(n) > 2 ? el('i', {}, ['×' + PKMon.so(n)]) : [], el('b', {}, [n + 'gr']))));
