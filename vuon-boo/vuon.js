@@ -114,7 +114,7 @@ function choiTu(){const K=CAU[CAP[toi.cap]],dung=new Set(),C=tron(THU.gio).map((
 const vaiTro=b=>b.l==='t'?'Teacher':nv(b)?'Peekaboo English Center':lopDep(b.lop);
 /* Giáo viên (bé lớp mình), Office, Dashboard bấm vào Boo của bé: mở thẳng trang của bé (office/be.js) để xem bài, xem Baby Boo, giao bài */
 const vaoDuoc=b=>b.l==='h'&&b.goi!=null&&(nv(toi)||toi.l==='t'&&b.gv&&b.gv===toi.gv);
-function vaoBe(b){const f=()=>PKBe.mo({lop:b.lop,n:b.goi,k:b.nick,g:b.g});for(const p in giu)delete giu[p];if(toi)toi.t=null;if(window.PKBe)return f();const s=el('script');s.src='../office/be.js?v=3';s.onload=f;document.head.append(s)}
+function vaoBe(b){const f=()=>PKBe.mo({lop:b.lop,n:b.goi,k:b.nick,g:b.g});for(const p in giu)delete giu[p];if(toi)toi.t=null;if(window.PKBe)return f();const s=el('script');s.src='../office/be.js?v=5';s.onload=f;document.head.append(s)}
 const bamBo=b=>vaoDuoc(b)?vaoBe(b):moBo(b);
 function moBo(b){const la=b===toi;hop(la?'Boo của con':b.l==='h'?'Boo của '+b.n:b.n,`<div class="gi">${cacAnh(b,130)}${nv(b)?'':`<b style="font-size:26px;color:#B23A08">${b.g}gr</b>${b.g>=2500?`<p>${cacG(b).length} Boo</p>`:''}`}<p>${chu(vaiTro(b))}${b.tt?', '+chu(b.tt[1].charAt(0).toLowerCase()+b.tt[1].slice(1)):b.nguu?', đang ngủ':''}</p>${nv(b)?'':`<p>Tháng này +${b.th}gr</p>`}</div>`);if(la&&b.l!=='h')$('hh').textContent=b.n;
  if(!la&&b.l==='h'&&toi.l==='h'&&b.cap>=toi.cap&&b.on){$('th').append(el('button','c','Thách đấu'));$('th').lastChild.onclick=()=>chonDau(b)}}
