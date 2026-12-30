@@ -57,6 +57,9 @@
   (function () { var a = document.createElement('script'); a.src = BASE + '../theme/ws-pin.js?v=1'; a.defer = true; (document.head || document.documentElement).appendChild(a); })();
   /* assignment mode (📤 Giao bài) – assign/assign.js */
   (function () { var a = document.createElement('script'); a.src = BASE + '../assign/assign.js'; a.defer = true; (document.head || document.documentElement).appendChild(a); })();
+  /* nộp bài trước, xem đáp án và bài mẫu sau – assign/nop-truoc.js */
+  (function () { var a = document.createElement('script'); a.src = BASE + '../assign/nop-truoc.js?v=1'; a.async = false; (document.head || document.documentElement).appendChild(a);
+    var d = document.createElement('script'); d.src = BASE + '../assign/lap-dan-y.js?v=1'; d.async = false; (document.head || document.documentElement).appendChild(d); })();   /* + Planning table cho bài Writing Story */
   /* IELTS: thanh exercise trên đầu bài – ielts/topnav.js */
   if (/\/ielts-(listening-dang-\d|reading|cambridge)\/[^\/]+\/(index\.html)?$/.test(location.pathname)) (function () { var t = document.createElement('script'); t.src = BASE + '../ielts/topnav.js?v=1'; t.defer = true; (document.head || document.documentElement).appendChild(t); })();
   var POS = { n: 'danh từ', v: 'động từ', a: 'tính từ', d: 'phó từ', e: 'giới từ', p: 'đại từ', c: 'liên từ', o: 'thán từ', idiom: 'thành ngữ', abbr: 'viết tắt' };

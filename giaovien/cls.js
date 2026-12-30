@@ -193,7 +193,7 @@
   }
   function nick(s) { return s[1] || s[0].split(' ').slice(-1)[0]; }
   function legend() {
-    return el('div', { class: 'leg' }, [['k3', '80% or more'], ['k2', 'Below 80% or not finished'], ['k0', 'Not done yet']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); }));
+    return el('div', { class: 'leg' }, [['k3', '80% or more'], ['k2', 'Below 80% or not finished'], ['k0', 'Not done yet']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); }).concat([el('span', {}, ['⚠ First try below 5, then full marks: please check with the student'])]));
   }
   /* 🎓 bài Cambridge cô giao thêm (nút 📤 Giao bài trên web Cambridge), lấy từ danh sách của chuông (assign/teach.js: PKTeach.items).
      Mỗi bài: { lop, t, u, at, due, s: [[tên gọi, lúc nộp, số câu đúng, số câu]…] } */
@@ -399,7 +399,7 @@
       if (a != null && a < 50) low++;
       return el('tr', {}, [xemO(el('th', { class: 'n', scope: 'row', title: s[0] }, [nick(s), el('small', {}, [s[1] ? s[0] : ''])]), c, s)].concat(r.d.map(function (x) {
         var v = x.m[i], k = mark(v, x.k);
-        var td = el('td', { class: col(v ? v[1] : null), title: k.w }, [k.f ? el('small', {}, [k.f + ' → ']) : '', v ? ten(v[1]) : '–', k.p ? el('em', {}, [k.p + ' exercises']) : '']), dir = v && v[1] < LAI && dayDir(x.k);
+        var td = el('td', { class: col(v ? v[1] : null), title: k.w }, [v && v[0] < 50 && v[1] >= 100 ? '⚠ ' : '', k.f ? el('small', {}, [k.f + ' → ']) : '', v ? ten(v[1]) : '–', k.p ? el('em', {}, [k.p + ' exercises']) : '']), dir = v && v[1] < LAI && dayDir(x.k);
         return dir ? oLai(td, c, s, { ten: x.t, sub: weekOf(x), p: v[1], dir: dir }) : v ? xemO(td, c, s, x.k) : dayDir(x.k) ? oChua(td, c, s, x.t, linkGiao(c, new URL(dayDir(x.k), WEB).href)) : td;
       }), [el('td', { class: col(a) + ' av' }, [a == null ? '–' : ten(a)])]));
     });

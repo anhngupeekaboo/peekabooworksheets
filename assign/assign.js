@@ -943,7 +943,7 @@
   function viet() {
     window.PKA = { A: A, ep: A.u, ten: function (f) { ensureName(function () { f(student); }); }, bai: function () { return A.t || pageTitle(); }, url: cleanUrl,
       xong: function () { markDone(); send({ id: newId(), label: 'Đã gửi bài viết', first: '', latest: '', total: '' }, true); document.dispatchEvent(new CustomEvent('pk:xong')); } };
-    var s = document.createElement('script'); s.src = BASE + 'viet.js?v=1'; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = BASE + 'viet.js?v=2'; document.head.appendChild(s);
   }
 
   /* queue so nothing is lost when the network blips */
