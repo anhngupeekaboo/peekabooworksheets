@@ -209,9 +209,9 @@
   }
   if (/[?&]dau=\d+/.test(location.search) && /\/cambridge\//.test(location.pathname) && be()) { var sd = document.createElement('script'); sd.src = new URL('../vuon-boo/dau.js?v=1', document.currentScript.src).href; setTimeout(function () { document.head.append(sd); }, 0); }
   setTimeout(nhip, 6000); setInterval(nhip, 1e4);
-  /* giáo viên, TA làm bài Cambridge từ KET trở lên: cộng gr cho Boo của cô trong vườn. Không gửi lịch sử bài, không báo chuông. P như cong() */
+  /* giáo viên, TA, văn phòng làm bài Cambridge từ KET trở lên: cộng gr cho Boo của cô trong vườn. Không gửi lịch sử bài, không báo chuông. P như cong() */
   function gvLam(P) {
-    try { if (!sessionStorage.getItem('pk-portal') && !/^VP:/.test((JSON.parse(sessionStorage.getItem('pk-office')) || {}).u || '')) return; } catch (e) { return; }
+    try { if (!sessionStorage.getItem('pk-portal') && !/^(VP:|Văn phòng)/.test((JSON.parse(sessionStorage.getItem('pk-office')) || {}).u || '')) return; } catch (e) { return; }
     P.filter(function (p) { return p[2] > 0 && p[1] > 0 && cap(p[0]) >= 5 && cap(p[0]) < 99; }).reduce(function (x, p) { return x.then(function () { return goiV('gv_lam', { ma: p[0], gr: diem(p[1], p[2]) }); }); }, Promise.resolve()).catch(function () {});
   }
   /* món vừa được, cho thẻ tên */

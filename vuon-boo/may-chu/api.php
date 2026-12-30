@@ -28,7 +28,7 @@ function toi(array $d): array {
 function gr(array $b): int { return max(0, (int)$b['nang'] + (int)$b['them']); }
 function thang(array $b): int { return $b['thang'] === date('Y-m') ? (int)$b['nang'] - (int)$b['goc'] + (int)$b['them_thang'] : 0; }
 function nv(array $b): bool { return $b['l'] === 'o' || $b['l'] === 'd'; }
-function ve(array $b): array { return ['id' => $b['id'], 'n' => $b['n'], 'l' => $b['l'], 'g' => nv($b) ? 0 : gr($b), 'th' => nv($b) ? 0 : thang($b), 'cap' => (int)$b['cap'], 'lop' => $b['lop']]; }
+function ve(array $b): array { return ['id' => $b['id'], 'n' => $b['n'], 'l' => $b['l'], 'g' => $b['l'] === 'd' ? 0 : gr($b), 'th' => $b['l'] === 'd' ? 0 : thang($b), 'cap' => (int)$b['cap'], 'lop' => $b['lop']]; }
 /* nhân viên bấm vào Boo để mở trang của bé (office/be.js): cần tên gọi, nickname, giáo viên. Học sinh không nhận các ô này */
 function veNv(array $b): array { return $b['l'] === 'h' ? ['goi' => $b['goi'], 'nick' => $b['nick'], 'gv' => $b['gv']] : []; }
 /* cộng, trừ gr vào sổ: mỗi (Boo, mã) chỉ ghi một lần. Không bao giờ để Boo âm gr */
@@ -45,7 +45,7 @@ function ghiGr(string $id, string $loai, string $ma, int $gr): int {
 /* sang tháng mới: mốc = cân nặng lúc đó */
 function sangThang(): void { $t = date('Y-m'); if (kv('thang') !== $t) { q('UPDATE boo SET goc=nang, them_thang=0, thang=? WHERE thang<>?', [$t, $t]); kv('thang', $t); } }
 function xepHang(): void {
-  $S = 'SELECT id,n,l,lop,cap,nang,them,goc,them_thang,thang FROM boo WHERE hd=1 AND l IN ("h","t") AND nang-goc+them_thang>0 ORDER BY nang-goc+them_thang DESC, nang+them DESC, id';
+  $S = 'SELECT id,n,l,lop,cap,nang,them,goc,them_thang,thang FROM boo WHERE hd=1 AND l IN ("h","t","o") AND nang-goc+them_thang>0 ORDER BY nang-goc+them_thang DESC, nang+them DESC, id';
   $L = array_map('ve', q($S)->fetchAll()); $hs = array_values(array_filter($L, fn($b) => $b['l'] === 'h'));
   kv('bang', json_encode(['luc' => time(), 'chung' => $L, 'hs' => $hs], JSON_UNESCAPED_UNICODE));
 }
@@ -60,7 +60,7 @@ function xepCho(): array {
 }
 /* My class: giáo viên gọi lớp mình tụ lại một chỗ trên đường lớn trong 10 phút. kv "goi": {mã giáo viên: {ma, n, lop, x, y, luc, tl:{mã bé: 0 chờ một chút | số thứ tự chỗ đứng}}} */
 const HAN_GOI = 600;
-const QUA_GV = 100;   /* quà cuối năm 2026: mỗi giáo viên, TA được tặng một Baby Boo 100gr, không tính vào gr trong tháng */
+const QUA_GV = 100;   /* quà cuối năm 2026: mỗi giáo viên, TA, văn phòng được tặng một Baby Boo 100gr, không tính vào gr trong tháng */
 function cacGoi(): array { return array_filter(json_decode(kv('goi') ?? '{}', true) ?: [], fn($g) => $g['luc'] > time() - HAN_GOI); }
 function suaGoi(callable $f): array { q('SELECT GET_LOCK("vuon_goi",3)'); try { $G = $f(cacGoi()); kv('goi', json_encode((object)$G, JSON_UNESCAPED_UNICODE)); return $G; } finally { q('SELECT RELEASE_LOCK("vuon_goi")'); } }
 /* điều bé, giáo viên cần biết về lần gọi lớp đang mở */
@@ -194,7 +194,7 @@ try {
     case 've':   /* Teacher, Office, Dashboard: vé do Apps Script ký sau khi kiểm tra mật khẩu */
       $p = explode('.', is_string($d['ve'] ?? null) ? $d['ve'] : ''); if (count($p) !== 2 || !hash_equals(hash_hmac('sha256', 've' . $p[0], $CH['khoa']), $p[1])) loi('Vé không đúng.', 'vao');
       $v = json_decode((string)base64_decode(strtr($p[0], '-_', '+/')), true); if (!is_array($v) || ($v['han'] ?? 0) < time() || !in_array($v['l'] ?? '', ['t', 'o', 'd'], true)) loi('Vé hết hạn.', 'vao');
-      $ta = $v['l'] === 't' && !empty($v['ta']); $qua = $v['l'] === 't' ? QUA_GV : 0;   /* trợ giảng (TA) có Boo như giáo viên nhưng không có lớp riêng để gọi về */
+      $ta = $v['l'] === 't' && !empty($v['ta']); $qua = $v['l'] === 'd' ? 0 : QUA_GV;   /* trợ giảng (TA) có Boo như giáo viên nhưng không có lớp riêng để gọi về */
       $id = substr(md5('nv|' . $v['l'] . '|' . $v['id']), 0, 16); q('INSERT INTO boo(id,l,n,goi,nick,khop,lop,gv,cap,nang,goc,thang,an,hd,luot) VALUES(?,?,?,"","","",?,?,5,?,?,?,0,1,0) ON DUPLICATE KEY UPDATE n=VALUES(n),lop=VALUES(lop),gv=VALUES(gv),hd=1', [$id, $v['l'], $v['l'] === 'd' ? 'Peekaboo' : chu($v['n'], 24), $ta ? 'TA' : '', $v['l'] === 't' && !$ta ? chu($v['id'], 40) : '', $qua, $qua, date('Y-m')]);
       $b = q('SELECT * FROM boo WHERE id=?', [$id])->fetch(); ra(['ok' => true, 't' => phieu($id, 2), 'toi' => ve($b) + ['gv' => $b['gv']], 'them' => (int)$b['them']]);
     case 'tt':   /* báo trạng thái từ trang làm bài, vòng quay; lấy về gr của vườn */
@@ -222,8 +222,8 @@ try {
       $i = (int)explode(':', $c['ma'])[1]; $dung = chamCau($b, $c, $d['dap'] ?? null); $gr = 0;
       if (q('UPDATE lx SET kq=? WHERE boo=? AND ngay=? AND stt=? AND kq IS NULL', [$dung ? 1 : 0, $b['id'], $ng, $c['stt']])->rowCount()) { if ($dung) $gr = ghiGr($b['id'], 'lixi', 'lx|' . $ng . '|' . $c['stt'], 1); } else $dung = (int)q('SELECT kq FROM lx WHERE boo=? AND ngay=? AND stt=?', [$b['id'], $ng, $c['stt']])->fetchColumn() === 1;
       $b = q('SELECT * FROM boo WHERE id=?', [$b['id']])->fetch(); ra(['ok' => true, 'dung' => $dung, 'i' => $i, 'gr' => $gr, 'g' => gr($b), 'them' => (int)$b['them']]);
-    case 'gv_lam':   /* giáo viên làm bài Cambridge từ KET trở lên: mỗi bài giữ lần cao nhất, như học sinh */
-      $b = toi($d); if ($b['l'] !== 't') loi('Dành cho giáo viên.'); $ma = is_string($d['ma'] ?? null) ? $d['ma'] : ''; $g = (int)($d['gr'] ?? 0);
+    case 'gv_lam':   /* giáo viên, TA, văn phòng làm bài Cambridge từ KET trở lên: mỗi bài giữ lần cao nhất, như học sinh */
+      $b = toi($d); if ($b['l'] !== 't' && $b['l'] !== 'o') loi('Dành cho giáo viên, văn phòng.'); $ma = is_string($d['ma'] ?? null) ? $d['ma'] : ''; $g = (int)($d['gr'] ?? 0);
       if (!preg_match('~^[\w/#.%-]{3,140}$~', $ma) || !preg_match('~/(ket|pet|fce)(?=[/\-\d#.]|$)~i', $ma) || $g < 1 || $g > 10) ra(['ok' => true, 'gr' => 0, 'g' => gr($b)]);
       db()->beginTransaction(); $cu = (int)q('SELECT gr FROM gv_bai WHERE boo=? AND ma=? FOR UPDATE', [$b['id'], $ma])->fetchColumn(); $them = max(0, $g - $cu);
       if ($them) { q('INSERT INTO gv_bai(boo,ma,gr) VALUES(?,?,?) ON DUPLICATE KEY UPDATE gr=VALUES(gr)', [$b['id'], $ma, $g]); q('UPDATE boo SET nang=nang+?, an=? WHERE id=?', [$them, time(), $b['id']]); } else q('UPDATE boo SET an=? WHERE id=?', [time(), $b['id']]);
