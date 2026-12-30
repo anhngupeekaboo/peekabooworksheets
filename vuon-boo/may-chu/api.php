@@ -60,6 +60,7 @@ function xepCho(): array {
 }
 /* My class: giáo viên gọi lớp mình tụ lại một chỗ trên đường lớn trong 10 phút. kv "goi": {mã giáo viên: {ma, n, lop, x, y, luc, tl:{mã bé: 0 chờ một chút | số thứ tự chỗ đứng}}} */
 const HAN_GOI = 600;
+const QUA_GV = 100;   /* quà cuối năm 2026: mỗi giáo viên, TA được tặng một Baby Boo 100gr, không tính vào gr trong tháng */
 function cacGoi(): array { return array_filter(json_decode(kv('goi') ?? '{}', true) ?: [], fn($g) => $g['luc'] > time() - HAN_GOI); }
 function suaGoi(callable $f): array { q('SELECT GET_LOCK("vuon_goi",3)'); try { $G = $f(cacGoi()); kv('goi', json_encode((object)$G, JSON_UNESCAPED_UNICODE)); return $G; } finally { q('SELECT RELEASE_LOCK("vuon_goi")'); } }
 /* điều bé, giáo viên cần biết về lần gọi lớp đang mở */
@@ -193,7 +194,8 @@ try {
     case 've':   /* Teacher, Office, Dashboard: vé do Apps Script ký sau khi kiểm tra mật khẩu */
       $p = explode('.', is_string($d['ve'] ?? null) ? $d['ve'] : ''); if (count($p) !== 2 || !hash_equals(hash_hmac('sha256', 've' . $p[0], $CH['khoa']), $p[1])) loi('Vé không đúng.', 'vao');
       $v = json_decode((string)base64_decode(strtr($p[0], '-_', '+/')), true); if (!is_array($v) || ($v['han'] ?? 0) < time() || !in_array($v['l'] ?? '', ['t', 'o', 'd'], true)) loi('Vé hết hạn.', 'vao');
-      $id = substr(md5('nv|' . $v['l'] . '|' . $v['id']), 0, 16); q('INSERT INTO boo(id,l,n,goi,nick,khop,lop,gv,cap,nang,goc,thang,an,hd,luot) VALUES(?,?,?,"","","","",?,5,0,0,?,0,1,0) ON DUPLICATE KEY UPDATE n=VALUES(n),gv=VALUES(gv),hd=1', [$id, $v['l'], $v['l'] === 'd' ? 'Peekaboo' : chu($v['n'], 24), $v['l'] === 't' ? chu($v['id'], 40) : '', date('Y-m')]);
+      $ta = $v['l'] === 't' && !empty($v['ta']); $qua = $v['l'] === 't' ? QUA_GV : 0;   /* trợ giảng (TA) có Boo như giáo viên nhưng không có lớp riêng để gọi về */
+      $id = substr(md5('nv|' . $v['l'] . '|' . $v['id']), 0, 16); q('INSERT INTO boo(id,l,n,goi,nick,khop,lop,gv,cap,nang,goc,thang,an,hd,luot) VALUES(?,?,?,"","","",?,?,5,?,?,?,0,1,0) ON DUPLICATE KEY UPDATE n=VALUES(n),lop=VALUES(lop),gv=VALUES(gv),hd=1', [$id, $v['l'], $v['l'] === 'd' ? 'Peekaboo' : chu($v['n'], 24), $ta ? 'TA' : '', $v['l'] === 't' && !$ta ? chu($v['id'], 40) : '', $qua, $qua, date('Y-m')]);
       $b = q('SELECT * FROM boo WHERE id=?', [$id])->fetch(); ra(['ok' => true, 't' => phieu($id, 2), 'toi' => ve($b) + ['gv' => $b['gv']], 'them' => (int)$b['them']]);
     case 'tt':   /* báo trạng thái từ trang làm bài, vòng quay; lấy về gr của vườn */
       $b = toi($d); $l = ['lam' => 'lam', 'quay' => 'quay'][$d['l'] ?? ''] ?? ''; if (!empty($d['ws'])) q('UPDATE boo SET ws=? WHERE id=?', [date('Y-m-d'), $b['id']]); if (isset($d['l'])) q('UPDATE boo SET ttl=?, tt=?, tt_luc=? WHERE id=?', [$l, $l ? chu($d['c'] ?? '', 40) : '', time(), $b['id']]); ra(['ok' => true, 'them' => (int)$b['them'], 'g' => gr($b)]);

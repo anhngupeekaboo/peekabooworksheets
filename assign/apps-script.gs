@@ -321,7 +321,7 @@ function pwChange_(d) {
 var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Mật khẩu', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
 var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { ad: 'Quản lý', vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
 var TK_TA = ['login', 'in_ghi', 'lp_key', 'kho_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'giao_han', 'ws_giao', 'hs_xem', 'btc', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
-  'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo'];
+  'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo', 'vuon_ve'];
 function tkRows_() { var sh = secretTab_(TK_TAB), n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, TK_HEAD.length).getDisplayValues() : []; }
 function tkGhi_(i, o) { var sh = secretTab_(TK_TAB); Object.keys(o).forEach(function (k) { sh.getRange(i + 2, TK[k] + 1).setNumberFormat('@').setValue(o[k]); }); }
 /* Admin = tài khoản Tổng, vào bằng chính mật khẩu Tổng (không phải tài khoản quản lý riêng): không hỏi mã ở mục nào, và là tài khoản duy nhất xem được Doanh thu. Chỉ gọi sau auth_ */
@@ -1469,8 +1469,8 @@ function vuonDs_(d) {
 function vuonVe_(d) {
   if (!VUON_KHOA) return { ok: false, error: 'Vườn Boo chưa mở.' };
   var err = auth_(d); if (err) return { ok: false, error: err };
-  var gv = clean_(d.gv, 60), l = gv === 'Tổng' ? 'd' : gv === 'Văn phòng' ? 'o' : 't';
-  var p = Utilities.base64EncodeWebSafe(JSON.stringify({ l: l, id: TK_ ? TK_.id : gv, n: TK_ ? TK_.ten : l === 'd' ? 'Dashboard' : l === 'o' ? 'Office' : gv, han: Math.floor(Date.now() / 1000) + 600 }), Utilities.Charset.UTF_8).replace(/=+$/, '');
+  var gv = clean_(d.gv, 60), l = laTa_() ? 't' : gv === 'Tổng' ? 'd' : gv === 'Văn phòng' ? 'o' : 't';   /* trợ giảng có Boo như giáo viên */
+  var p = Utilities.base64EncodeWebSafe(JSON.stringify({ l: l, ta: laTa_() ? 1 : undefined, id: TK_ ? TK_.id : gv, n: TK_ ? TK_.ten : l === 'd' ? 'Dashboard' : l === 'o' ? 'Office' : gv, han: Math.floor(Date.now() / 1000) + 600 }), Utilities.Charset.UTF_8).replace(/=+$/, '');
   return { ok: true, ve: p + '.' + hex_(Utilities.computeHmacSha256Signature('ve' + p, VUON_KHOA)) };
 }
 /* ===== Bài cô giao hiện trên trang của bé (assign/bai-giao.js), không cần mở link =====
