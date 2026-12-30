@@ -2,7 +2,7 @@
    assign.js nạp file này trên trang có ô viết; bai-viet/ (link giáo viên gửi) dùng chung phần vẽ bài chữa PKViet.bai.
    Mã bài lưu trên máy (localStorage pkv), Apps Script: bv_gui, bv_xem. */
 (function () {
-  var LSK = 'pkv', css = '.pkv{margin:12px 0;font:600 17px/1.55 Nunito,system-ui,sans-serif;color:#22264A}.pkv button{font:800 17px/1.2 Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:13px 20px;min-height:46px;cursor:pointer;background:#FFD204;color:#22264A}.pkv button:disabled{opacity:.6;cursor:default}' +
+  var GOC = document.currentScript.src, LSK = 'pkv', css = '.pkv{margin:12px 0;font:600 17px/1.55 Nunito,system-ui,sans-serif;color:#22264A}.pkv button{font:800 17px/1.2 Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:13px 20px;min-height:46px;cursor:pointer;background:#FFD204;color:#22264A}.pkv button:disabled{opacity:.6;cursor:default}' +
     '.pkv button:focus-visible{outline:3px solid #32469D;outline-offset:2px}.pkv .st{margin:8px 0 0;font-weight:800;color:#1f7a45}.pkv .st.x{color:#b3261e}.pkv .st:empty{display:none}' +
     '.pkv-bai{background:#fff;border:2px solid #F2E3A6;border-radius:20px;padding:16px 18px;margin:14px 0;font:600 17px/1.6 Nunito,system-ui,sans-serif;color:#22264A}.pkv-bai h3{margin:0 0 2px;font:800 21px/1.3 "Baloo 2",Nunito,sans-serif;color:#32469D}.pkv-bai small{color:#5B5F80;font-size:14.5px}' +
     '.pkv-tx{white-space:pre-wrap;overflow-wrap:anywhere;background:#FFFBEA;border-radius:14px;padding:12px 14px;margin:10px 0}.pkv-tx del{color:#b3261e;text-decoration-thickness:2px}.pkv-tx ins{color:#14663a;font-weight:800;text-decoration:none;background:#E3F5E8;border-radius:6px;padding:0 4px;margin-left:4px}' +
@@ -68,17 +68,16 @@
   var P = window.PKA; if (!P) return;   /* bai-viet/ và trang quản lý chỉ cần phần vẽ */
   function kho() { try { return JSON.parse(localStorage.getItem(LSK)) || {}; } catch (e) { return {}; } }
   function luu(k) { try { localStorage.setItem(LSK, JSON.stringify(k)); } catch (e) {} }
-  function key(ta) { return location.pathname.replace(/index\.html$/, '') + (/^#\//.test(location.hash) ? location.hash : '') + (ta.id && ta.id !== 'wr' ? '|' + ta.id : ''); }
   function ma() { var a = new Uint8Array(28); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return (b % 36).toString(36); }).join(''); }
   function de(ta) {
     var n = (ta.closest('section,.card') || ta.parentNode).cloneNode(true);
-    n.querySelectorAll('textarea,button,input,select,script,style,nav,[hidden],.model,.pr-model,.lines,.wc,.pkv,.pkv-bai,.noprint').forEach(function (e) { e.remove(); });
+    n.querySelectorAll('textarea,button,input,select,script,style,nav,[hidden],.model,.pr-model,.lines,.wc,.pkv,.pkv-bai,.pkd,.pkd-g>summary,.pkn,.noprint').forEach(function (e) { e.remove(); });
     n.querySelectorAll('p,li,h2,h3,h4,div,br').forEach(function (e) { e.append('\n'); });
     return n.textContent.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim().slice(0, 1500);
   }
   function gan(ta) {
     ta.dataset.pkv = '1'; addCss();
-    var K = key(ta), rec = kho()[K] || null, b = el('button', { type: 'button' }), st = el('p', { class: 'st', role: 'status' }), anh = [], CA = chonAnh(anh, 'Gửi ảnh bài làm', 'pkv-pic', function () { ve(); }, function (t) { noi(t, 1); }), box = el('div', { class: 'pkv' }, [CA.o, el('div', { class: 'pkv-n' }, [b, CA.nut]), CA.chon, st]), at = ta, A = P.A;
+    var N = window.PKNop, K = N.key(ta), so = /^#\//.test(location.hash) ? N.stt(ta) : 0, rec = kho()[K] || null, b = el('button', { type: 'button' }), st = el('p', { class: 'st', role: 'status' }), anh = [], CA = chonAnh(anh, 'Gửi ảnh bài làm', 'pkv-pic', function () { ve(); }, function (t) { noi(t, 1); }), box = el('div', { class: 'pkv' }, [CA.o, el('div', { class: 'pkv-n' }, [b, CA.nut]), CA.chon, st]), at = ta, A = P.A;
     CA.o.style.margin = '0 0 10px';
     var sau = at.nextElementSibling; while (sau && (sau.matches('.lines,.wc') || sau.querySelector('.wc,#wc,b') && sau.matches('p'))) { at = sau; sau = at.nextElementSibling; }
     at.after(box);
@@ -90,14 +89,17 @@
     }
     function gui() {
       var t = val(); if (dang || rec && rec.txt === t && !anh.length) return;
-      if (!anh.length && (t.match(/\S+/g) || []).length < 5) { noi('Em viết thêm vào ô trên, hoặc gửi ảnh bài làm trên giấy nhé.', 1); ta.focus(); return; }
+      var tu = N.dem(t), l1; if (!anh.length && tu && tu < N.TOI_THIEU) N.ghiLan1(K, tu); else if (rec && !rec.anh && N.dem(rec.txt) < N.TOI_THIEU) N.ghiLan1(K, N.dem(rec.txt));
+      l1 = anh.length ? null : N.nghi(K, tu);   /* lần đầu quá ngắn, lần này viết khá: báo cho giáo viên */
+      if (!anh.length && tu < 5) { noi('Em viết thêm vào ô trên, hoặc gửi ảnh bài làm trên giấy nhé.', 1); ta.focus(); return; }
       if (t.length > 6000) { noi('Bài dài quá, em viết ngắn lại nhé.', 1); return; }
       P.ten(function (hs) {
         dang = true; ve(); noi('');
-        var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }, r = { id: ma(), at: d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()), txt: t, anh: anh.length };
-        post(A.u, { type: 'bv_gui', id: r.id, name: hs.name, nick: hs.nick, cls: A.c || '', gv: A.g || '', task: P.bai(), url: P.url(), de: de(ta), txt: t, anh: anh.slice() }).then(function (j) {
+        var dan = window.PKDan ? PKDan.chu(ta) : '', d = new Date(), z = function (n) { return ('0' + n).slice(-2); }, r = { id: ma(), at: d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()), txt: t, anh: anh.length };
+        post(A.u, { type: 'bv_gui', id: r.id, name: hs.name, nick: hs.nick, cls: A.c || '', gv: A.g || '', task: P.bai(), url: P.url() + (so ? location.hash.slice(-1) === '/' ? 'w' + (so + 1) : '/w' + (so + 1) : ''), de: (l1 ? '[Lần 1: ' + l1.tu + ' từ, ' + l1.at + ']\n' : '') + (dan ? '[Planning: ' + dan + ']\n' : '') + de(ta), txt: t, anh: anh.slice() }).then(function (j) {
           dang = false; if (!j.ok) { ve(); noi(j.error || 'Chưa gửi được. Em bấm gửi lại nhé.', 1); return; }
-          rec = r; anh.length = 0; CA.ve(); var k = kho(); k[K] = r; luu(k); ve(); P.xong();
+          rec = r; anh.length = 0; CA.ve(); var k = kho(); k[K] = r; luu(k); ve(); P.xong(); document.dispatchEvent(new CustomEvent('pkv:gui'));
+          if (l1) noi(st.textContent + ' ' + N.loiNhac(l1, tu)); else if (!r.anh && tu < N.TOI_THIEU) noi('Đã gửi, nhưng bài mới có ' + tu + ' từ. Em viết tiếp rồi gửi lại nhé. Từ ' + N.TOI_THIEU + ' từ trở lên mới xem được bài mẫu.', 1);
         }, function () { dang = false; ve(); noi('Chưa gửi được. Em kiểm tra mạng rồi bấm gửi lại nhé.', 1); });
       });
     }
@@ -109,5 +111,6 @@
     }, function () {});
   }
   function tim() { document.querySelectorAll('textarea:not([data-pkv])').forEach(function (t) { if (!t.closest('.pka-box,.pkt-box,.pkt-pan') && !/^c[AB]$/.test(t.id)) gan(t); }); }
-  tim(); var h = null; new MutationObserver(function () { if (!h) h = setTimeout(function () { h = null; tim(); }, 200); }).observe(document.body, { childList: true, subtree: true });
+  function chay() { tim(); var h = null; new MutationObserver(function () { if (!h) h = setTimeout(function () { h = null; tim(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
+  if (window.PKNop) chay(); else { var s = document.createElement('script'); s.src = GOC.replace(/viet\.js.*$/, 'nop-truoc.js?v=1'); s.onload = chay; document.head.append(s); }
 })();
