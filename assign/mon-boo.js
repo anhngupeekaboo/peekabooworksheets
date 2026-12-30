@@ -210,10 +210,10 @@
   if (/[?&]dau=\d+/.test(location.search) && /\/cambridge\//.test(location.pathname) && (be() || nhanVien())) { var sd = document.createElement('script'); sd.src = new URL('../vuon-boo/dau.js?v=2', document.currentScript.src).href; setTimeout(function () { document.head.append(sd); }, 0); }
   setTimeout(nhip, 6000); setInterval(nhip, 1e4);
   /* giáo viên, TA, văn phòng làm bài Cambridge từ Movers trở lên: cộng gr cho Boo của cô trong vườn, đề càng khó càng nhiều gr (GV: gr của một Part đúng hết, giống GR_GV trong vuon-boo/may-chu/api.php). Không gửi lịch sử bài, không báo chuông. P như cong() */
-  var GV = { 3: 4, 4: 6, 5: 10, 6: 14, 7: 18 };
+  var GV = { 3: 4, 4: 6, 5: 10, 6: 14, 7: 18 }, GVF = { 3: 6, 4: 10, 5: 15, 6: 20, 7: 25 };   /* GVF: thưởng full một kỹ năng, đủ cả đề thì máy chủ tự thưởng thêm (GR_FULL) */
   function gvLam(P) {
     try { if (!sessionStorage.getItem('pk-portal') && !/^(VP:|Văn phòng)/.test((JSON.parse(sessionStorage.getItem('pk-office')) || {}).u || '')) return; } catch (e) { return; }
-    P.filter(function (p) { return p[2] > 0 && p[1] > 0 && GV[cap(p[0])]; }).reduce(function (x, p) { return x.then(function () { return goiV('gv_lam', { ma: p[0], gr: Math.max(1, Math.min(GV[cap(p[0])], Math.round(p[1] / p[2] * GV[cap(p[0])]))) }); }); }, Promise.resolve()).catch(function () {});
+    P.filter(function (p) { return p[2] > 0 && p[1] > 0 && GV[cap(p[0])]; }).reduce(function (x, p) { return x.then(function () { return goiV('gv_lam', { ma: p[0], gr: Math.max(1, Math.round(Math.min(1, p[1] / p[2]) * (/\/full\/(L|RW?)$/.test(p[0]) ? GVF : GV)[cap(p[0])])) }); }); }, Promise.resolve()).catch(function () {});
   }
   /* món vừa được, cho thẻ tên */
   function cuoi(be) { try { var c = JSON.parse(localStorage.getItem(C)); return c && c[0] === be && c[1] || 5; } catch (e) { return 5; } }
@@ -245,12 +245,13 @@
   /* món ăn to trong ô có data-gr (web Cambridge): bé thấy trước món và số gr nhận được. Toa tàu: ba món của các bài đầu; vòng tròn bài, vé đề, Part của đề: một món.
      Chưa ăn: +10; đã ăn: ✓ và số gr. Đợi đủ 100 món mới vẽ để món không đổi giữa chừng */
   function mon1(a) {
-    if (!du) return; var h = a.getAttribute('href'), k = trang() + h, b = be(), B = b && doc()[b] || {}, max = +a.dataset.gr, n = B[k] || 0, toa = a.classList.contains('hwa'), L = [], x, i;
+    if (!du) return; var h = a.getAttribute('href'), k = trang() + h, b = be(), B = b && doc()[b] || {}, max = +a.dataset.gr, n = B[k] || 0, toa = a.classList.contains('hwa'), L = [], x, i, nv = !b && nhanVien() ? GV[cap(location.pathname)] || 0 : 10;
+    if (!nv) return;   /* giáo viên: gr theo thang riêng, Starters không có gr */
     if (!/\/p\//.test(k)) for (x in B) if (x.indexOf(k + '/p/') === 0 && !/\/cao$/.test(x)) n += B[x];
     if (toa) for (i = 1; i <= Math.min(9, max / 10) && L.length < 3; i++) { x = chon(k + '/p/b' + i, 10); if (L.indexOf(x) < 0) L.push(x); } else L = [chon(k, max === 10 && n || 10)];
     [].forEach.call(a.querySelectorAll('.mb-to,.mb-gr'), function (e) { e.remove(); });
     var o = document.createElement('span'), g = document.createElement('span'); o.className = 'mb-to'; g.className = 'mb-gr' + (n ? ' da' : ''); L.forEach(function (m) { o.append(hinh(m)); });
-    g.textContent = !n ? '+' + max + (max > 10 || a.closest('.plist') ? 'gr' : '') : max === 10 && !a.closest('.plist') ? '✓' + n : toa ? n + '/' + max + 'gr' : '✓ ' + n + 'gr'; a.classList.add('mb-mo');
+    g.textContent = !n ? '+' + max * nv / 10 + (max > 10 || nv > 10 || a.closest('.plist') ? 'gr' : '') : max === 10 && !a.closest('.plist') ? '✓' + n : toa ? n + '/' + max + 'gr' : '✓ ' + n + 'gr'; a.classList.add('mb-mo');
     if (toa) { a.querySelector('.hvi').append(o); a.querySelector('.hbx').append(g); }
     else if (a.classList.contains('lst')) { o.append(g); a.querySelector('b').after(o); }
     else a.append(o, g);

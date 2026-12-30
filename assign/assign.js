@@ -584,7 +584,7 @@
   /* giáo viên làm bài Movers trở lên: gr cho Boo của cô trong vườn (vuon-boo/), mã bài như phiếu khen của học sinh */
   function gvVuon(score, total, parts) {
     if (!/\/cambridge\/(movers|flyers|ket|pet|fce)\//.test(location.pathname)) return; var k = location.pathname + location.hash;
-    monSan().then(function () { PKMon.vuon.gvLam(parts && parts.length ? parts.map(function (p) { return [p[3] ? k.replace(/\/full\/.*$/, '/p/' + p[3]) : k, p[1], p[2]]; }) : [[k, score, total]]); }).catch(function () {});
+    monSan().then(function () { PKMon.vuon.gvLam(parts && parts.length ? parts.map(function (p) { return [p[3] ? k.replace(/\/full\/.*$/, '/p/' + p[3]) : k, p[1], p[2]]; }).concat(/\/full\//.test(k) ? [[k, score, total]] : []) : [[k, score, total]]); }).catch(function () {});
   }
   function remind(score, total, label, parts, stage) {
     if (window.SK) { if (stage === 'final') setTimeout(function () { monSK(score, total); }, 0); return; }

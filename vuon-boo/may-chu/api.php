@@ -11,6 +11,8 @@ $CH = require (getenv('VUON_CH') ?: dirname(__DIR__, 2) . '/vuon-cauhinh.php');
 const NGHI_DONG_BO = 175, TRONG_VUON = 25, HAN_TT = 150, MOI_HAN = 45, DAU_HAN = 900, DAU_NGAY = 3;
 /* thang gr của giáo viên, TA, văn phòng cho một Part đúng hết: đề càng khó càng nhiều gr. Giống GV trong assign/mon-boo.js */
 const GR_GV = ['movers' => 4, 'flyers' => 6, 'ket' => 10, 'pet' => 14, 'fce' => 18];
+/* thưởng thêm khi làm full một kỹ năng (…/full/L, …/full/RW), và khi làm đủ cả đề: Listening và Reading của cùng một đề */
+const GR_FULL = ['movers' => [6, 12], 'flyers' => [10, 20], 'ket' => [15, 30], 'pet' => [20, 40], 'fce' => [25, 50]];
 const CAP = ['Kids', 'Starters', 'Movers', 'Flyers', 'KET', 'PET'];
 function ra(array $o): never { echo json_encode($o, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); xong(); exit; }
 function loi(string $s, string $ma = ''): never { ra(['ok' => false, 'error' => $s, 'ma' => $ma]); }
@@ -234,9 +236,10 @@ try {
       $b = q('SELECT * FROM boo WHERE id=?', [$b['id']])->fetch(); ra(['ok' => true, 'dung' => $dung, 'i' => $i, 'gr' => $gr, 'g' => gr($b), 'them' => (int)$b['them']]);
     case 'gv_lam':   /* giáo viên, TA, văn phòng làm bài Cambridge từ Movers trở lên: mỗi bài giữ lần cao nhất, như học sinh */
       $b = toi($d); if ($b['l'] !== 't' && $b['l'] !== 'o') loi('Dành cho giáo viên, văn phòng.'); $ma = is_string($d['ma'] ?? null) ? $d['ma'] : ''; $g = (int)($d['gr'] ?? 0);
-      if (!preg_match('~^[\w/#.%-]{3,140}$~', $ma) || !preg_match('~/(movers|flyers|ket|pet|fce)(?=[/\-\d#.]|$)~i', $ma, $m) || $g < 1 || $g > GR_GV[strtolower($m[1])]) ra(['ok' => true, 'gr' => 0, 'g' => gr($b)]);
+      if (!preg_match('~^[\w/#.%-]{3,140}$~', $ma) || !preg_match('~/(movers|flyers|ket|pet|fce)(?=[/\-\d#.]|$)~i', $ma, $m) || $g < 1 || $g > (preg_match('~^(.+/t/[\w-]+/full)/(L|RW?)$~', $ma, $fu) ? GR_FULL[strtolower($m[1])][0] : GR_GV[strtolower($m[1])])) ra(['ok' => true, 'gr' => 0, 'g' => gr($b)]);
       db()->beginTransaction(); $cu = (int)q('SELECT gr FROM gv_bai WHERE boo=? AND ma=? FOR UPDATE', [$b['id'], $ma])->fetchColumn(); $them = max(0, $g - $cu);
       if ($them) { q('INSERT INTO gv_bai(boo,ma,gr) VALUES(?,?,?) ON DUPLICATE KEY UPDATE gr=VALUES(gr)', [$b['id'], $ma, $g]); q('UPDATE boo SET nang=nang+?, an=? WHERE id=?', [$them, time(), $b['id']]); } else q('UPDATE boo SET an=? WHERE id=?', [time(), $b['id']]);
+      if ($fu) { $F = GR_FULL[strtolower($m[1])]; $S = q('SELECT gr FROM gv_bai WHERE boo=? AND ma IN (?,?,?)', [$b['id'], $fu[1] . '/L', $fu[1] . '/R', $fu[1] . '/RW'])->fetchAll(PDO::FETCH_COLUMN); if (count($S) === 2) { $g2 = (int)round(array_sum($S) / (2 * $F[0]) * $F[1]); $cu = (int)q('SELECT gr FROM gv_bai WHERE boo=? AND ma=? FOR UPDATE', [$b['id'], $fu[1] . '/de'])->fetchColumn(); if ($g2 > $cu) { q('INSERT INTO gv_bai(boo,ma,gr) VALUES(?,?,?) ON DUPLICATE KEY UPDATE gr=VALUES(gr)', [$b['id'], $fu[1] . '/de', $g2]); q('UPDATE boo SET nang=nang+? WHERE id=?', [$g2 - $cu, $b['id']]); $them += $g2 - $cu; } } }
       db()->commit(); ra(['ok' => true, 'gr' => $them, 'g' => gr($b) + $them]);
     case 'dau_moi':
       $b = toi($d); $nb = laNb($b); $z = q('SELECT * FROM boo WHERE id=? AND hd=1 AND l IN (' . ($nb ? '"t","o"' : '"h"') . ')', [chu($d['id'] ?? '', 16)])->fetch(); if (!$z || $z['id'] === $b['id']) loi($nb ? 'Bạn chọn một người nhé.' : 'Con chọn một bạn nhé.'); $cap = $nb ? max(2, min(5, (int)($d['cap'] ?? 4))) : max(1, (int)$z['cap']);   /* giáo viên, TA, văn phòng đấu với nhau, chọn Movers, Flyers, KET hoặc PET */ if (!$nb && (int)$z['cap'] < (int)$b['cap']) loi('Con thách đấu bạn cùng cấp độ hoặc cao hơn nhé.'); if ((int)$z['vuon'] < time() - TRONG_VUON) loi($z['n'] . ' vừa ra khỏi vườn.');
