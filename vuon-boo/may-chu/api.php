@@ -49,6 +49,15 @@ function xepHang(): void {
   $L = array_map('ve', q($S)->fetchAll()); $hs = array_values(array_filter($L, fn($b) => $b['l'] === 'h'));
   kv('bang', json_encode(['luc' => time(), 'chung' => $L, 'hs' => $hs], JSON_UNESCAPED_UNICODE));
 }
+/* chỗ của từng Boo trong vườn: bé nào đã nuôi Boo cũng có một chỗ cố định, bé không online thì Boo ngủ ở đó. Vườn gồm nhiều đoạn rộng 1500, đủ bé thì tự thêm đoạn.
+   GHE: chỗ trong một đoạn, tránh đồ vật của vuon-boo/canh.js (đổi một bên thì đổi cả bên kia) */
+function ghe(): array { static $G = null; if ($G) return $G; $G = []; foreach ([[430, [1, 2, 3, 5]], [612, [0, 1, 3, 4, 5, 7]], [794, [0, 1, 2, 4, 5, 6, 7]], [1130, [0, 2, 3, 4, 7]], [1312, [0, 1, 2, 4, 7]], [1494, [0, 1, 3, 4, 5, 6]]] as [$y, $C]) foreach ($C as $c) $G[] = [130 + $c * 178, $y]; return $G; }
+function nha(int $s): array { $G = ghe(); $n = count($G); [$x, $y] = $G[$s % $n]; $h = crc32('b' . $s); return [intdiv($s, $n) * 1500 + $x + $h % 37 - 18, $y + intdiv($h, 64) % 15 - 7]; }
+function xepCho(): array {
+  $cu = json_decode(kv('cho') ?? '{}', true) ?: []; $L = q('SELECT id FROM boo WHERE l="h" AND hd=1 AND nang+them>0 ORDER BY lop,n,id')->fetchAll(PDO::FETCH_COLUMN); $m = array_intersect_key($cu, array_flip($L)); $co = array_flip($m); $i = 0;
+  foreach ($L as $id) if (!isset($m[$id])) { while (isset($co[$i])) $i++; $m[$id] = $i; $co[$i] = 1; }
+  if ($m != $cu) kv('cho', json_encode((object)$m)); $n = (string)max(3, intdiv(($m ? max($m) : 0) + 6, count(ghe())) + 1); if (kv('khu') !== $n) kv('khu', $n); return $m;
+}
 /* lấy danh sách bé và gr từ Apps Script, tối đa 3 phút một lần, chạy sau khi đã trả lời người dùng */
 function dongBo(): string {
   global $CH; if (!q('SELECT GET_LOCK("vuon_dongbo",0)')->fetchColumn()) return 'đang chạy';
@@ -65,7 +74,7 @@ function dongBo(): string {
     }
     q('UPDATE boo SET hd=0 WHERE l="h" AND luot<>?', [$luot]); db()->commit(); kv('db_xong', date('c'));
     /* tháng 12/2026 là tháng đầu của vườn: bé đã nuôi Boo từ trước ngày mở vườn thì gr đó cũng tính vào tháng 12 (làm một lần) */
-    if ($t === '2026-12' && kv('goc12') === null) { q('UPDATE boo SET goc=0 WHERE thang="2026-12"'); kv('goc12', '1'); } xepHang(); return count($r['hs']) . ' bé';
+    if ($t === '2026-12' && kv('goc12') === null) { q('UPDATE boo SET goc=0 WHERE thang="2026-12"'); kv('goc12', '1'); } xepHang(); xepCho(); return count($r['hs']) . ' bé';
   } catch (Throwable $e) { if (db()->inTransaction()) db()->rollBack(); error_log('vuon: ' . $e->getMessage()); return 'lỗi'; }
   finally { q('SELECT RELEASE_LOCK("vuon_dongbo")'); }
 }
@@ -170,19 +179,21 @@ try {
     case 'tt':   /* báo trạng thái từ trang làm bài, vòng quay; lấy về gr của vườn */
       $b = toi($d); $l = ['lam' => 'lam', 'quay' => 'quay'][$d['l'] ?? ''] ?? ''; if (!empty($d['ws'])) q('UPDATE boo SET ws=? WHERE id=?', [date('Y-m-d'), $b['id']]); if (isset($d['l'])) q('UPDATE boo SET ttl=?, tt=?, tt_luc=? WHERE id=?', [$l, $l ? chu($d['c'] ?? '', 40) : '', time(), $b['id']]); ra(['ok' => true, 'them' => (int)$b['them'], 'g' => gr($b)]);
     case 'xem':   /* nhịp trong vườn: gửi chỗ đứng của mình, nhận mọi Boo đang có mặt */
-      $b = toi($d); $x = max(70, min(1430, (int)($d['x'] ?? 750))); $y = max(330, min(840, (int)($d['y'] ?? 600))); $l = ['lam' => 'lam', 'quay' => 'quay', 'hoi' => 'hoi'][$d['l'] ?? ''] ?? ''; if (!empty($d['ws']) && $b['ws'] !== date('Y-m-d')) { q('UPDATE boo SET ws=? WHERE id=?', [date('Y-m-d'), $b['id']]); $b['ws'] = date('Y-m-d'); }
+      $b = toi($d); $khu = (int)(kv('khu') ?? 0); if (!$khu) { xepCho(); $khu = (int)kv('khu'); }
+      if (!isset($d['x'])) { $s = json_decode(kv('cho') ?? '{}', true)[$b['id']] ?? null; [$d['x'], $d['y']] = $s === null ? [random_int(560, 940), random_int(560, 800)] : nha((int)$s); }
+      $x = max(70, min($khu * 1500 - 70, (int)$d['x'])); $y = max(330, min(1510, (int)($d['y'] ?? 600))); $l = ['lam' => 'lam', 'quay' => 'quay', 'hoi' => 'hoi'][$d['l'] ?? ''] ?? ''; if (!empty($d['ws']) && $b['ws'] !== date('Y-m-d')) { q('UPDATE boo SET ws=? WHERE id=?', [date('Y-m-d'), $b['id']]); $b['ws'] = date('Y-m-d'); }
       if (empty($d['ra'])) q('UPDATE boo SET x=?, y=?, vuon=?' . ($l || $b['ttl'] !== '' ? ', ttl=' . db()->quote($l) . ', tt=' . db()->quote($l ? chu($d['c'] ?? '', 40) : '') . ', tt_luc=' . time() : '') . ' WHERE id=?', [$x, $y, time(), $b['id']]); else { q('UPDATE boo SET vuon=0 WHERE id=?', [$b['id']]); ra(['ok' => true]); }
-      $L = q('SELECT * FROM boo WHERE hd=1 AND id<>? AND (vuon>? OR tt_luc>? AND ttl<>"") ORDER BY vuon DESC LIMIT 60', [$b['id'], time() - TRONG_VUON, time() - HAN_TT])->fetchAll();
+      $L = q('SELECT * FROM boo WHERE hd=1 AND id<>? AND (vuon>? OR tt_luc>? AND ttl<>"") ORDER BY vuon DESC LIMIT 250', [$b['id'], time() - TRONG_VUON, time() - HAN_TT])->fetchAll();
       $dau = []; foreach (q('SELECT t.a,t.b,x.n na,y.n nb FROM tran t JOIN boo x ON x.id=t.a JOIN boo y ON y.id=t.b WHERE t.tt="choi" AND t.bat>?', [time() - DAU_HAN])->fetchAll() as $z) { $dau[$z['a']] = $z['nb']; $dau[$z['b']] = $z['na']; }
       if ($dau) { $co = array_column($L, 'id'); $th = array_values(array_diff(array_keys($dau), $co, [$b['id']])); if ($th) $L = array_merge($L, q('SELECT * FROM boo WHERE id IN (' . implode(',', array_fill(0, count($th), '?')) . ')', $th)->fetchAll()); }
       $B = json_decode(kv('bang') ?? '{}', true) ?: []; $con = max(1, NGHI_DONG_BO + 5 - (time() - (int)($B['luc'] ?? 0)));
-      ra(['ok' => true, 'toi' => ve($b) + ($b['l'] === 't' ? ['gv' => $b['gv']] : []), 'them' => (int)$b['them'], 'con' => $con, 'top' => array_map(fn($z) => [$z['id'], $z['n'], $z['th']], array_slice($B['chung'] ?? [], 0, 3)), 'bo' => array_map(fn($z) => ve($z) + ($b['l'] !== 'h' ? veNv($z) : []) + ['x' => (int)$z['x'], 'y' => (int)$z['y'], 'on' => $z['vuon'] > time() - TRONG_VUON ? 1 : 0, 'ws' => $z['ws'] === date('Y-m-d') ? 1 : 0, 'tt' => isset($dau[$z['id']]) ? ['dau', 'Thách đấu với ' . $dau[$z['id']]] : ($z['ttl'] && $z['tt_luc'] > time() - HAN_TT ? [$z['ttl'], $z['tt']] : null)], $L),
+      ra(['ok' => true, 'khu' => $khu, 'toi' => ve($b) + ['x' => $x, 'y' => $y] + ($b['l'] === 't' ? ['gv' => $b['gv']] : []), 'them' => (int)$b['them'], 'con' => $con, 'top' => array_map(fn($z) => [$z['id'], $z['n'], $z['th']], array_slice($B['chung'] ?? [], 0, 3)), 'bo' => array_map(fn($z) => ve($z) + ($b['l'] !== 'h' ? veNv($z) : []) + ['x' => (int)$z['x'], 'y' => (int)$z['y'], 'on' => $z['vuon'] > time() - TRONG_VUON ? 1 : 0, 'ws' => $z['ws'] === date('Y-m-d') ? 1 : 0, 'tt' => isset($dau[$z['id']]) ? ['dau', 'Thách đấu với ' . $dau[$z['id']]] : ($z['ttl'] && $z['tt_luc'] > time() - HAN_TT ? [$z['ttl'], $z['tt']] : null)], $L),
         'ws' => $b['ws'] === date('Y-m-d') ? 1 : 0, 'tran' => $b['l'] === 'h' ? tranRa(tranCua($b['id']), $b['id']) : null, 'chat' => chatRa((int)($d['ch'] ?? 0), nv($b)), 'xoa' => array_map('intval', q('SELECT id FROM chat WHERE an=1 AND luc>?', [time() - 1800])->fetchAll(PDO::FETCH_COLUMN)), 'cam' => max(0, (int)$b['cam'] - time())]);
     case 'bang':   /* hai bảng xếp hạng của tháng */
       $b = toi($d); $B = json_decode(kv('bang') ?? '{}', true) ?: []; $hang = function (array $L) use ($b) { foreach ($L as $i => $z) if ($z['id'] === $b['id']) return $i + 1; return 0; };
       ra(['ok' => true, 'thang' => date('n/Y'), 'chung' => array_slice($B['chung'] ?? [], 0, 20), 'hs' => array_slice($B['hs'] ?? [], 0, 20), 'toi' => ve($b), 'h1' => $hang($B['chung'] ?? []), 'h2' => $hang($B['hs'] ?? [])]);
     case 'tatca':   /* mọi Boo có tài khoản. Nhân viên thấy thêm giáo viên và ngày nghỉ để lọc */
-      $b = toi($d); $la = $b['l'] !== 'h'; ra(['ok' => true, 'cap' => CAP, 'bo' => array_map(fn($z) => ve($z) + ($la ? veNv($z) + ['gv' => $z['gv'], 'an' => (int)$z['an']] : []), q('SELECT * FROM boo WHERE hd=1 AND l IN ("h","t") ORDER BY nang+them DESC, id')->fetchAll())]);
+      $b = toi($d); $la = $b['l'] !== 'h'; $cho = json_decode(kv('cho') ?? '{}', true) ?: xepCho(); ra(['ok' => true, 'cap' => CAP, 'bo' => array_map(fn($z) => ve($z) + (isset($cho[$z['id']]) ? ['nha' => nha((int)$cho[$z['id']])] : []) + ($la ? veNv($z) + ['gv' => $z['gv'], 'an' => (int)$z['an']] : []), q('SELECT * FROM boo WHERE hd=1 AND l IN ("h","t") ORDER BY nang+them DESC, id')->fetchAll())]);
     case 'lx':
       $b = toi($d); if ($b['l'] !== 'h') loi('Lì xì dành cho học sinh.'); $L = lixi($b); ra(['ok' => true, 'cap' => CAP[(int)$b['cap']], 'cau' => array_map(fn($c) => cauRa($b, $c), $L)]);
     case 'lx_tl':
