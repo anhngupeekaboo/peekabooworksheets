@@ -109,7 +109,7 @@
   function giaoCam(r, nut) {
     var s = ai(), mo = function () { nut.disabled = false; PKTeach.assign({ lop: r.lop, be: { ten: r.ten, k: r.nick } }); };
     if (!doc(sessionStorage, 'pk-office') && !doc(sessionStorage, 'pk-portal')) sessionStorage.setItem(s[2] ? 'pk-office' : 'pk-portal', JSON.stringify(s[2] ? { u: s[0], p: s[1] } : [s[0], s[1]]));
-    if (window.PKTeach) return mo(); nut.disabled = true; var c = el('script', { src: ROOT + 'assign/teach.js?v=28' }); c.onload = mo; c.onerror = function () { nut.disabled = false; }; document.head.append(c);
+    if (window.PKTeach) return mo(); nut.disabled = true; var c = el('script', { src: ROOT + 'assign/teach.js?v=29' }); c.onload = mo; c.onerror = function () { nut.disabled = false; }; document.head.append(c);
   }
 
   function mo(o) {
@@ -190,5 +190,5 @@
   }
   /* giao lại từ hộp "Link làm lại" ở ô lớp (giaovien/cls.js): L = [{ u, t }] → câu báo */
   function giao(o, L) { var n = 0, loi = ''; return L.reduce(function (p, x) { return p.then(function () { return goi({ type: 'ws_giao', lop: o.lop, u: x.u.replace(/\?[^#]*/, ''), t: x.t, be: { n: o.n, k: o.k || '' } }).then(function (j) { if (j.ok) n++; else loi = j.error; }); }); }, Promise.resolve()).then(function () { return loi ? 'Giao được ' + n + ' bài. ' + loi : '✓ ' + n + ' bài đã hiện trên trang của bé.'; }); }
-  window.PKBe = { mo: mo, chon: chon, giao: giao };
+  window.PKBe = { mo: mo, chon: chon, giao: giao, link: link };
 })();
