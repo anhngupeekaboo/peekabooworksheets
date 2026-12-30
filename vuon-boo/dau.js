@@ -14,8 +14,15 @@
     var b = r.kq === -1 ? r.ban : null, i = document.createElement('img'); i.alt = ''; i.src = VE + 'hinh/h' + (b ? muc(b) : PKMon.muc(PKMon.tong(PKMon.be()))) + '.svg'; o.className = 'dau k'; o.setAttribute('role', 'dialog');
     o.replaceChildren(i, the('b', r.kq === 1 ? 'You win!' : r.kq === 0 ? 'It’s a draw!' : r.ban.n + ' wins!'), the('span', 'Con ' + (r.d[0] || 0) + ' : ' + (r.d[1] || 0) + ' ' + r.ban.n), the('span', r.kq === 1 ? 'Boo của con được thêm ' + r.gr + 'gr' : r.kq === 0 ? 'Không ai mất gr.' : 'Boo của con bớt ' + r.gr + 'gr. Làm một bài là lớn lại nhé.'), a);
   }
-  function nhan(x) { if (!x.ok) { o.replaceChildren(the('span', x.error || 'Không thấy trận này.')); return; } r = x.tran; het = Date.now() + r.con * 1000; bai = (r.url.split('#')[1] || ''); if (r.d[0] != null) daNop = 1; ve(); }
-  function hoi() { clearTimeout(hen); if (document.hidden) { hen = setTimeout(hoi, 5000); return; } V.goi('dau_xem', { id: id }).then(function (x) { nhan(x); if (x.ok && r.tt === 'choi') hen = setTimeout(hoi, daNop ? 5000 : 15000); }).catch(function () { hen = setTimeout(hoi, 10000); }); }
+  /* giáo viên bấm My class trong vườn: bé đang đấu cũng nhận được, trận đấu vẫn giữ giờ */
+  var gm = ''; function goi(g) {
+    if (!g || g.tl !== null || gm === g.ma) return; gm = g.ma; var h = document.createElement('div'), y = the('a', 'Yes, con về lớp'), n = the('a', 'Đấu xong con về'), i = document.createElement('img'), tra = function (ok) { return V.goi('lop_tl', { ma: g.ma, ok: ok }); };
+    h.className = 'dau k'; h.setAttribute('role', 'dialog'); i.alt = ''; i.src = VE + 'hinh/t' + muc({ g: g.g }) + '.svg'; y.href = VE; n.href = '#'; n.style.cssText = 'background:#fff;color:#32469D;border:2px solid #32469D';
+    y.onclick = function (e) { e.preventDefault(); tra(1).then(function () { location.href = VE; }).catch(function () { y.textContent = 'Mạng đang chậm, con bấm lại'; }); }; n.onclick = function (e) { e.preventDefault(); h.remove(); tra(0).catch(function () {}); };
+    h.replaceChildren(i, the('b', g.gv + ' gọi con về lớp'), the('span', 'Trận đấu vẫn tính giờ. Con quay lại trước khi hết giờ thì vẫn làm tiếp được.'), y, n); document.body.append(h);
+  }
+  function nhan(x) { if (x.ok) goi(x.goi); if (!x.ok) { o.replaceChildren(the('span', x.error || 'Không thấy trận này.')); return; } r = x.tran; het = Date.now() + r.con * 1000; bai = (r.url.split('#')[1] || ''); if (r.d[0] != null) daNop = 1; ve(); }
+  function hoi() { clearTimeout(hen); if (document.hidden) { hen = setTimeout(hoi, 5000); return; } V.goi('dau_xem', { id: id }).then(function (x) { nhan(x); if (x.ok && r.tt === 'choi') hen = setTimeout(hoi, daNop ? 5000 : 10000); }).catch(function () { hen = setTimeout(hoi, 10000); }); }
   function nop() { if (!cho) return; V.goi('dau_nop', { id: id, s: cho[0], n: cho[1] }).then(function (x) { if (!x.ok) return nhan(x); cho = null; nhan(x); hen = setTimeout(hoi, 4000); }).catch(function () { setTimeout(nop, 4000); }); }
   document.addEventListener('pk:score', function (e) { var d = e.detail || {}; if (daNop || !r || r.tt !== 'choi' || location.hash !== '#' + bai.replace(/^#/, '') || !(d.total > 0)) return; daNop = 1; clearTimeout(hen); cho = [+d.score, +d.total]; nop(); }, true);
   var dh = setInterval(function () { if (r && r.tt === 'choi') { ve(); if (Date.now() > het + 3000 && het) { het = Date.now() + 6e4; hoi(); } } }, 1000); hoi();
