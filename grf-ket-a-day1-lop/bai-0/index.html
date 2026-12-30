@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 0 · Vocabulary – Flashcards · GRF KET A · Day 1 · Bài trên lớp · PEEKABOO</title>
+<link rel="icon" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/peek.css?v=1">
+<link rel="stylesheet" href="../assets/day6.css?v=1">
+<link rel="stylesheet" href="../assets/bank.css?v=1">
+<link rel="stylesheet" href="../assets/d1.css?v=1">
+<script src="../assets/peek.js?v=1"></script>
+<script src="../assets/day6.js?v=1"></script>
+<script src="../assets/bank.js?v=1"></script>
+<script src="../assets/d1.js?v=1"></script>
+<link rel="stylesheet" href="../../theme/flash.css?v=4"><script src="../../theme/flash.js?v=4"></script>
+</head>
+<body>
+<div class="zbar"><a class="home" href="../">🏠 GRF KET A · Day 1 · Bài trên lớp</a><div class="zoom" aria-label="Phóng to thu nhỏ"><button id="zout" type="button" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Phóng to">+</button><button id="zreset" type="button" aria-label="Về 100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 In bảng từ</button></div>
+<div class="page">
+<header class="top"><div class="hd"><div><span class="brand"><i>🐰</i>PEEKABOO · GRF KET A · DAY 1 · BÀI TRÊN LỚP</span><h1>Bài 0 · Vocabulary – Flashcards</h1><p class="sub">20 từ của bài đọc và bài nghe · có audio</p></div><div class="mascot" aria-hidden="true">📚</div></div></header>
+<main class="wrap">
+<section class="card">
+<h2><span class="tag">Phần 1</span> Flashcards 2 mặt</h2>
+<div class="rub"><p>👉 <b>Tự lật:</b> bấm vào thẻ để lật, nghe từ rồi nghe định nghĩa tiếng Anh. <b>Lật tự động:</b> thẻ tự đọc, tự lật và tự sang từ tiếp theo. Chọn <b>tốc độ đọc</b> ở phía trên thẻ.</p></div>
+<div id="pkfc"></div>
+</section>
+<section class="card">
+<h2><span class="tag">Phần 2</span> Bảng từ vựng – 20 từ</h2>
+<div class="rub"><p class="vi">🔊 Bấm vào <b>từ</b> để nghe phát âm, 📖 để nghe định nghĩa, 💬 để nghe câu ví dụ. Từ có nhãn <b>R1</b> nằm trong bài đọc, <b>L1</b> nằm trong bài nghe của bài trên lớp.</p><p class="vi"><button class="btn ghost" type="button" id="playall">▶ Tự động đọc cả 20 từ</button></p></div>
+<div class="tblwrap"><table class="tbl"><thead><tr><th class="n">#</th><th>Word</th><th>Loại từ</th><th>English definition</th><th>Nghĩa tiếng Việt</th><th>Câu ví dụ</th></tr></thead><tbody id="vt"></tbody></table></div>
+</section>
+<nav class="nav"><a href="../">← Danh sách bài</a><a href="../bai-1/">Bài 1 →</a></nav>
+<p style="text-align:center;color:#9a8a6a;font-size:14px;margin-top:14px">PEEKABOO ENGLISH CENTER · anhngupeekaboo.com · A2 Key (KET)</p>
+</main></div>
+<script>
+const V=[["gym", "noun", "a place where people go to do exercise", "phòng tập thể dục", "My dad goes to the gym twice a week.", "R1"], ["late", "adjective", "after the usual time or the right time", "muộn, trễ", "The bus was ten minutes late this morning.", "R1"], ["shopping", "noun", "the activity of buying things from shops", "việc mua sắm", "Mum does the shopping on Saturdays.", "R1"], ["adult", "noun", "a person who is not a child any more", "người lớn", "Children must sit next to an adult on the plane.", "R1"], ["alone", "adverb", "without any other people", "một mình", "My little sister cannot go to the park alone.", "R1"], ["jumper", "noun", "a warm piece of clothing for the top part of your body", "áo len", "Put on a jumper. It's cold outside.", "R1"], ["forget", "verb", "to not remember something", "quên", "Don't forget your keys!", "R1"], ["rubbish", "noun", "things that you throw away because you do not want them", "rác", "Please put your rubbish in the bin.", "R1"], ["collect", "verb", "to come and take something away", "thu gom, đến lấy", "They collect the old bottles every Friday.", "R1"], ["walk the dog", "phrase", "to take a dog outside so it can get some exercise", "dắt chó đi dạo", "I walk the dog every morning before school.", "R1"], ["post office", "noun", "a place where you can send letters and parcels", "bưu điện", "I sent a birthday card from the post office.", "L1"], ["chemist's", "noun", "a shop where you can buy medicine", "hiệu thuốc", "I bought some medicine at the chemist's.", "L1"], ["bank", "noun", "a place where people keep their money", "ngân hàng", "There is a cash machine outside the bank.", "L1"], ["platform", "noun", "the place in a station where you get on and off trains", "sân ga", "The London train leaves from platform three.", "L1"], ["repair", "verb", "to make something work again when it is broken", "sửa chữa", "A man is coming to repair the washing machine.", "L1"], ["bridge", "noun", "something built over a river or a road so that people can cross it", "cây cầu", "Walk over the bridge to get to the park.", "L1"], ["opposite", "preposition", "on the other side from something, facing it", "đối diện", "The bank is opposite the supermarket.", "L1"], ["hairdresser's", "noun", "a place where you go to have your hair cut", "tiệm cắt tóc", "She has an appointment at the hairdresser's at three.", "L1"], ["on foot", "phrase", "walking, not going by car, bus or bike", "đi bộ", "We went to school on foot today.", "L1"], ["airport", "noun", "a place where planes take off and land", "sân bay", "The train to the airport leaves every thirty minutes.", "L1"]];
+PK.vocabTable(document.getElementById('vt'),V,'audio/',document.getElementById('playall'));
+PKFlash.v('pkfc',V,'audio/','1f4aa,1f40c,1f6cd-fe0f,1f9d1,1f9cd,1f9f6,1f937,1f5d1-fe0f,1fa99,1f415,1f4ee,1f48a,1f3db-fe0f,1f686,1f528,1f309,2194-fe0f,1f487,1f6b6,2708-fe0f');
+window.VI_DICT=Object.fromEntries(V.map(v=>[v[0],v[3]]));
+</script>
+<script src="../../lookup/lookup.js" defer></script>
+</body>
+</html>

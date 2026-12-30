@@ -66,3 +66,30 @@ mark.hl,.tx mark,.tscript mark{background:#ffe14d;border-radius:4px;padding:0 2p
 /* tranh nền trắng bo góc để khi ô đổi màu (đã chọn, đúng, sai) tranh vẫn gọn; tên người nói cách lời một khoảng */
 .iopt img{background:#fff;border-radius:10px}
 .tscript .sp{margin-right:6px}
+
+/* ---- theo bảng cách xử lí từng dạng bài ---- */
+.sayq{flex:none;margin:0}
+.slot .lh{font:800 14px/1 Nunito,sans-serif;color:#a8305a;background:var(--pink);border-radius:8px;padding:2px 6px;letter-spacing:1px}
+.slot.filled .lh,.slot.shown .lh{display:none}
+.prt+.prt{margin-left:6px}
+/* điện thoại: thanh nộp bài dính cuối màn hình; chừa bên trái cho nút ← và 🔑 nổi của web */
+@media (max-width:640px){.stick{position:sticky;bottom:6px;z-index:6}.stick .sbar{box-shadow:0 -2px 14px rgba(120,90,0,.22);border:2px solid var(--y2);margin-top:8px;padding:8px 8px 8px 62px}.stick .sbar .btn{min-height:42px;padding:8px 14px;font-size:16px}.stick .msg{font-size:14px}}
+@media print{
+ .stick{position:static}
+ html.d1-de .fb,html.d1-de .hintbox,html.d1-de .mark,html.d1-de .tscript,html.d1-de .lh,html.d1-de .vi,html.d1-de .pkn{display:none!important}
+ html.d1-de .rub:not(:has(> :not(.vi))),html.d1-de .after{display:none!important}
+ html.d1-de .q{background:#fff!important;border-color:#d9d2b8!important;opacity:1!important}
+ html.d1-de .opt,html.d1-de .iopt{background:#fff!important;border-color:#d9d2b8!important}
+ html.d1-de .opt b,html.d1-de .iopt b{background:#fff!important;border-color:#bbb!important;color:#333!important}
+ html.d1-de .slot{background:#fff!important;border-color:#999!important;color:transparent!important}
+ html.d1-de .slot .sw{visibility:hidden}
+ html.d1-de .chip{opacity:1!important;text-decoration:none!important;background:#fff!important;border-color:#999!important;color:#222!important;box-shadow:none!important}
+ html.d1-de mark.hl{background:none!important;font-weight:inherit;color:inherit}
+ html.d1-key .wbank,html.d1-key .hintbox{display:none!important}
+ html.d1-key .q.lock{opacity:1!important}
+}
+
+.ph{display:inline-block;background:#fff3b0;border:2px solid var(--y2);border-radius:10px;padding:2px 10px;font-weight:800;color:var(--navy,#22264a)}
+.dsteps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dsteps span{font:800 13px/1.2 Nunito,sans-serif;padding:6px 10px;border-radius:999px;background:#fff;border:2px solid #eadfb8;color:#8a7a4a}
+.dsteps span.on{background:var(--y,#FFD204);border-color:var(--y2);color:#22264a}.dsteps span.done{background:#e9f8ee;border-color:#9bd3ad;color:#1f7a3f}
+@media print{.dsteps,.say{display:none!important}}

@@ -12,6 +12,10 @@ const script=(d,dir)=>{
  d.lines.forEach((l,i)=>{const p=h('p',{},h('b',{class:'sp'},l[0]+': '));const t=h('span',{});t.textContent=l[1];p.append(t);if(i===d.key[0])paint(t,[d.key[1]]);box.append(p)});
  const b=h('button',{class:'kbtn',type:'button'},'🔊 Nghe lại câu chứa đáp án');b.onclick=()=>PK.play(dir+d.keyAudio);box.append(b);return box};
 const D1=window.D1={paint,script};
+/* Giáo viên, văn phòng đã đăng nhập thì mở đáp án lúc nào cũng được. Máy chưa đăng nhập: lớp chọn một đáp án (hoặc đã nộp bài ở Chế độ thi) rồi mới mở,
+   đúng quy định "làm trước, xem đáp án sau" của web (assign/nop-truoc.js đọc cờ __pkn). */
+const STAFF=(()=>{try{const q=new URLSearchParams(location.search);return !q.has('b')&&!q.has('giao')&&!sessionStorage.getItem('pka-assign')&&!!(sessionStorage.getItem('pk-teacher')||sessionStorage.getItem('pk-office'))}catch(e){return false}})();
+
 /* nội dung một câu: Reading (thẻ văn bản + 3 lựa chọn chữ), Listening (câu hỏi + 3 tranh), hoặc câu chữ thường (có thể kèm 1 tranh) */
 D1.body=(d,dir)=>{
  let btns,el;
@@ -22,6 +26,7 @@ D1.body=(d,dir)=>{
   else if(d.img)el=h('div',{},d.q?h('div',{class:'stem',html:d.q}):null,h('div',{class:'pq'},h('img',{src:dir+d.img,alt:'Picture',loading:'lazy'}),h('div',{class:'opts'},btns)));
   else el=h('div',{},d.q?h('div',{class:'stem',html:d.q}):null,h('div',{class:'opts'},btns))}
  return {el,btns}};
+const sayBtn=(d,dir,n)=>d.say?h('button',{class:'say sayq',type:'button','aria-label':'Nghe câu hỏi '+n,onclick:()=>{document.querySelectorAll('audio').forEach(a=>a.pause());PK.play(dir+d.say)}},'🔊'):null;
 const answer=d=>'<span class="k">Đáp án: '+ABC[d.a]+(d.opts?'. '+d.opts[d.a]:d.pics?' ('+d.pics[d.a][1]+')':'')+'</span><br>'+d.ex;
 /* các câu trắc nghiệm cho PK.flow: Lần 1 không gợi ý · Retry có gợi ý · Final Review có giải thích */
 D1.mcq=(container,data,opt={})=>{
@@ -30,7 +35,8 @@ D1.mcq=(container,data,opt={})=>{
   const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true}),hint=h('div',{class:'hintbox',hidden:true});
   const {el,btns}=D1.body(d,dir);
   const pre=d.audio?h('div',{class:'aud'},h('span',{},'🎧 Câu '+(start+k)),h('audio',{controls:true,preload:'none',src:dir+d.audio})):null;
-  const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},start+k),h('div',{style:'flex:1'},pre,el),mark),hint,fb);
+  const say=sayBtn(d,dir,start+k);
+  const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},start+k),say,h('div',{style:'flex:1'},pre,el),mark),hint,fb);
   container.append(q);
   let sel=-1,undo=()=>{};
   const it={ok:false,locked:false,
@@ -44,6 +50,48 @@ D1.mcq=(container,data,opt={})=>{
    reset:()=>{sel=-1;it.ok=false;it.lock(false);q.className='q';mark.textContent='';fb.hidden=true;hint.hidden=true;undo();undo=()=>{};btns.forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('right','wrong')})}};
   btns.forEach((b,j)=>b.addEventListener('click',()=>{if(it.locked)return;sel=j;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===j)))}));
   return it})};
+/* PK.flow theo bảng "cách xử lí từng dạng bài": Lần 1 đúng hết thì hiện luôn đáp án và giải thích, không bắt bấm thêm.
+   Trên điện thoại thanh nộp bài dính cuối màn hình (lớp .stick). D1.ALL giữ mọi câu của trang để In đáp án. */
+D1.ALL=[];D1.BEFORE=[];
+D1.flow=(mount,items,opt={})=>{mount.classList.add('stick');D1.ALL.push(items);const user=opt.onCheck,N=items.length;
+ return PK.flow(mount,items,Object.assign({},opt,{onCheck:(st,sc)=>{user&&user(st,sc);if(sc!==N)return;
+  const b=[...mount.querySelectorAll('.btn')].find(x=>/Final Review/.test(x.textContent));if(!b)return;b.click();
+  const m=mount.querySelector('.msg');if(m)m.textContent='🎉 Đúng hết '+N+'/'+N+(st==='first'?' ngay Lần 1':'')+'! Đáp án và giải thích đã hiện ở từng câu.'}}))};
+/* Dictation theo lượt, như theme/dict.js của web nhưng cho ô kéo thả: Lần 1 tự điền → Lần 2 ô sai có chữ cái đầu → Lần 3 ô sai hiện 2–3 chữ cái → hiện đáp án.
+   opt.hint(i, mức): vẽ gợi ý cho ô thứ i (0 = xoá, 1 = chữ cái đầu, 2 = nhiều chữ hơn); opt.steps: dãy 4 bước để tô bước đang làm. */
+D1.mask=(w,lv)=>(lv===1?w[0]:w.slice(0,w.length<=5?2:3))+'…';
+D1.slotHint=(s,lv)=>{let x=s.querySelector('.lh');if(!lv){if(x)x.remove();return}if(!x){x=h('span',{class:'lh'});s.append(x)}const a=s.dataset.a.split('|')[0];x.textContent=D1.mask(a,lv)+' ('+a.length+' chữ)'};
+D1.rounds=(mount,items,opt={})=>{
+ mount.classList.add('stick');D1.ALL.push(items);
+ const N=items.length,NAME=['Lần 1 · tự điền, không gợi ý','Lần 2 · ô sai có gợi ý chữ cái đầu','Lần 3 · ô sai hiện nhiều chữ hơn'];
+ const stage=h('div',{class:'stage'}),scores=h('div',{class:'scores'}),msg=h('p',{class:'msg'});
+ const bC=h('button',{class:'btn',type:'button'}),bN=h('button',{class:'btn gold',type:'button',hidden:true}),bR=h('button',{class:'btn ghost',type:'button',hidden:true},'⟲ Làm lại từ đầu');
+ mount.append(h('div',{class:'sbar'},h('div',{},stage,scores),h('div',{class:'btns'},bC,bN,bR),msg));
+ let r=0,done=false;const hint=(i,lv)=>opt.hint&&opt.hint(i,lv);
+ const steps=()=>{if(opt.steps)[...opt.steps.children].forEach((e,k)=>{e.className=done?(k===3?'on':'done'):k===r?'on':k<r?'done':''})};
+ const show=()=>{stage.textContent='✍️ '+NAME[r];bC.textContent='✔ Kiểm tra Lần '+(r+1);bC.hidden=false;bN.hidden=true;bR.hidden=true;steps()};
+ const start=()=>{r=0;done=false;scores.innerHTML='';msg.textContent='';items.forEach((it,i)=>{it.reset();hint(i,0)});show();opt.onStage&&opt.onStage('first')};
+ const final=()=>{done=true;items.forEach((it,i)=>{it.lock(true);hint(i,0);it.reveal()});stage.textContent='👀 Đáp án';bC.hidden=true;bN.hidden=true;bR.hidden=false;steps();opt.onStage&&opt.onStage('final')};
+ bC.onclick=()=>{const act=items.filter(i=>!i.locked),blank=act.filter(i=>!i.answered());
+  if(blank.length){PK.toast('Bạn còn '+blank.length+' chỗ trống chưa điền nhé!');blank[0].focus();return}
+  act.forEach(i=>{i.ok=i.correct();i.mark(i.ok);i.lock(true)});items.forEach((it,i)=>{if(it.ok)hint(i,0)});
+  const sc=items.filter(i=>i.ok).length,end=sc===N||r===2;scores.append(h('span',{class:'pill'},'Lần '+(r+1)+': ',h('b',{},sc+'/'+N)));bC.hidden=true;
+  try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{el:mount,label:'Dictation',stage:end?'final':r===0?'first':'retry',score:sc,total:N}}))}catch(e){}
+  if(end){final();msg.textContent=sc===N?'🎉 Tuyệt vời! Đúng hết '+N+'/'+N+(r===0?' ngay Lần 1.':'.'):'Đúng '+sc+'/'+N+'. Ô màu vàng là đáp án vừa hiện. Nghe lại từng đoạn nhé! 🎧'}
+  else{bN.textContent=r===0?'🔤 Lần 2 – làm lại với gợi ý chữ cái đầu':'🔡 Lần 3 – làm lại với gợi ý nhiều chữ hơn';bN.hidden=false;msg.textContent='Đúng '+sc+'/'+N+'. Ô sai có viền đỏ, đáp án chưa hiện.'}
+  mount.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ bN.onclick=()=>{r++;items.forEach((it,i)=>{if(!it.ok){it.lock(false);it.retry();hint(i,r)}});msg.textContent='';show();opt.onStage&&opt.onStage('retry');const f=items.find(i=>!i.ok);f&&f.focus()};
+ bR.onclick=()=>{start();mount.parentElement.scrollIntoView({behavior:'smooth'})};
+ start()};
+/* In đề: bản sạch, không đáp án, không gợi ý tiếng Việt. In đáp án: mở đáp án, giải thích, lời nghe của mọi câu rồi in; chỉ giáo viên, văn phòng đã đăng nhập.
+   window.print() của web tự hỏi mật khẩu in và đóng logo chìm (assign/print-lock.js). */
+D1.print=key=>{
+ if(key&&!STAFF){PK.toast('Đăng nhập giáo viên (🔑) hoặc văn phòng để in đáp án nhé.');return}
+ const root=document.documentElement;D1.BEFORE.forEach(f=>f());
+ if(key){D1.ALL.forEach(items=>items.forEach(it=>{it.lock(true);it.reveal()}));root.classList.add('d1-key');window.addEventListener('afterprint',()=>location.reload(),{once:true})}
+ else{root.classList.add('d1-de');window.addEventListener('afterprint',()=>root.classList.remove('d1-de'),{once:true})}
+ window.print()};
+document.addEventListener('DOMContentLoaded',()=>{const a=document.getElementById('prt'),b=document.getElementById('prtk');if(a)a.addEventListener('click',()=>D1.print(false));if(b)b.addEventListener('click',()=>D1.print(true))});
 /* ---------------- luyện nhanh ---------------- */
 window.LOP={};
 LOP.instant=(box,data,start=1)=>{
@@ -56,9 +104,6 @@ LOP.instant=(box,data,start=1)=>{
   box.append(res,h('button',{class:'btn ghost',type:'button',onclick:draw},'⟲ Làm lại'))};
  draw()};
 /* ---------------- bài dạy trên lớp ---------------- */
-/* Giáo viên, văn phòng đã đăng nhập thì mở đáp án lúc nào cũng được. Máy chưa đăng nhập: lớp chọn một đáp án (hoặc đã nộp bài ở Chế độ thi) rồi mới mở,
-   đúng quy định "làm trước, xem đáp án sau" của web (assign/nop-truoc.js đọc cờ __pkn). */
-const STAFF=(()=>{try{const q=new URLSearchParams(location.search);return !q.has('b')&&!q.has('giao')&&!sessionStorage.getItem('pka-assign')&&!!(sessionStorage.getItem('pk-teacher')||sessionStorage.getItem('pk-office'))}catch(e){return false}})();
 LOP.run=(root,D)=>{
  const N=D.items.length,dir=D.dir||'',first=D.start||1;
  let ans=Array(N).fill(-1),shown=Array(N).fill(false),hinted=Array(N).fill(false),submitted=false,cur=0;
@@ -77,11 +122,15 @@ LOP.run=(root,D)=>{
  if(D.full)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'🎧 Cả bài (mỗi đoạn nghe 2 lần):'),h('audio',{controls:true,preload:'none',src:dir+D.full}));
  if(D.minutes)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'⏱ Thời gian:'),tm,bT);
  exam.append(bar);
- const rows=D.items.map((d,k)=>{const mark=h('span',{class:'mark'});const {el,btns}=D1.body(d,dir);const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},first+k),h('div',{style:'flex:1'},el),mark));exam.append(q);
-  btns.forEach((b,j)=>b.onclick=()=>{if(submitted)return;ans[k]=j;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===j)));warned=false;msg.textContent=''});return {q,btns,mark}});
- exam.append(h('div',{class:'sbar'},stage,h('div',{class:'btns'},bSub,bFix,bRe),msg));
+ const rows=D.items.map((d,k)=>{const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});const {el,btns}=D1.body(d,dir);const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},first+k),sayBtn(d,dir,first+k),h('div',{style:'flex:1'},el),mark),fb);exam.append(q);
+  btns.forEach((b,j)=>b.onclick=()=>{if(submitted)return;ans[k]=j;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===j)));warned=false;msg.textContent=''});return {q,btns,mark,fb}});
+ exam.append(h('div',{class:'stick'},h('div',{class:'sbar'},stage,h('div',{class:'btns'},bSub,bFix,bRe),msg)));
+ /* đáp án + giải thích ngay dưới một câu ở Chế độ thi: dùng khi cả lớp đúng hết ngay lần nộp đầu, và khi In đáp án */
+ const tell=k=>{const d=D.items[k],r=rows[k];r.btns.forEach((x,j)=>{x.disabled=true;x.classList.toggle('right',j===d.a);x.classList.toggle('wrong',j===ans[k]&&j!==d.a)});r.q.classList.add('final');
+  r.fb.innerHTML=answer(d);if(d.tense)r.fb.append(h('div',{class:'tense',html:'🕒 <b>Thì trong câu hỏi:</b> '+d.tense}));if(d.lines)r.fb.append(script(d,dir));r.fb.hidden=false;if(d.mark&&!r.undo)r.undo=paint(r.q.querySelector('.tx-b'),d.mark)};
+ D1.ALL.push(rows.map((r,k)=>({lock:()=>{},reveal:()=>tell(k)})));D1.BEFORE.push(()=>setMode('exam'));
  const startExam=()=>{ans=Array(N).fill(-1);shown=Array(N).fill(false);hinted=Array(N).fill(false);submitted=false;warned=false;cur=0;
-  rows.forEach(r=>{r.q.className='q';r.mark.textContent='';r.btns.forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false')})});
+  rows.forEach(r=>{r.q.className='q';r.mark.textContent='';r.fb.hidden=true;if(r.undo){r.undo();r.undo=null}r.btns.forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');x.setAttribute('aria-pressed','false')})});
   stage.textContent='📝 Chế độ thi: làm cả '+N+' câu rồi bấm Nộp bài';msg.textContent='';bSub.hidden=false;bFix.hidden=true;bRe.hidden=true;
   clearInterval(tick);tick=null;left=(D.minutes||0)*60;bT.hidden=false;bT.textContent='▶ Bắt đầu tính giờ';showT()};
  bSub.onclick=()=>{const blank=ans.filter(a=>a<0).length;
@@ -89,7 +138,8 @@ LOP.run=(root,D)=>{
   submitted=true;clearInterval(tick);tick=null;bT.hidden=true;let sc=0;
   rows.forEach((r,k)=>{const ok=ans[k]===D.items[k].a;if(ok)sc++;r.q.classList.add(ok?'ok':'bad');r.mark.className='mark '+(ok?'ok':'bad');r.mark.textContent=ok?'✓ Đúng':'✗ Sai';r.btns.forEach(x=>x.disabled=true)});
   stage.innerHTML='🎯 Kết quả: <b style="color:#e05a86">'+sc+'/'+N+'</b>';
-  msg.textContent=sc===N?'🎉 Đúng hết! Bấm Sửa từng câu để xem giải thích.':'Câu sai đã đánh dấu ✗, đáp án chưa hiện. Bấm Sửa từng câu để chữa bài.';
+  if(sc===N)rows.forEach((r,k)=>tell(k));
+  msg.textContent=sc===N?'🎉 Đúng hết '+N+'/'+N+' ngay lần nộp đầu! Đáp án và giải thích đã hiện ở từng câu.':'Câu sai đã đánh dấu ✗, đáp án chưa hiện. Bấm Sửa từng câu để chữa bài.';
   bSub.hidden=true;bFix.hidden=false;bRe.hidden=false};
  bFix.onclick=()=>{const w=ans.findIndex((a,k)=>a!==D.items[k].a);cur=w<0?0:w;setMode('fix');root.scrollIntoView({behavior:'smooth'})};
  bRe.onclick=()=>{startExam();root.scrollIntoView({behavior:'smooth'})};
@@ -103,7 +153,7 @@ LOP.run=(root,D)=>{
   const {el,btns}=D1.body(d,dir);
   const box=h('div',{class:'fixq'});
   if(d.audio)box.append(h('div',{class:'aud'},h('span',{},'🎧 Nghe câu '+(first+cur)),h('audio',{controls:true,preload:'none',src:dir+d.audio})));
-  box.append(h('div',{class:'qt'},h('span',{class:'qn big'},first+cur),h('div',{style:'flex:1'},el)));
+  box.append(h('div',{class:'qt'},h('span',{class:'qn big'},first+cur),sayBtn(d,dir,first+cur),h('div',{style:'flex:1'},el)));
   const cls=h('div',{}),hint=h('div',{class:'hintbox',hidden:!hinted[cur],html:'💡 <b>Gợi ý:</b> '+d.hint}),fb=h('div',{class:'fb',hidden:true});
   const need=h('p',{class:'msg',hidden:true},'👆 Lớp chọn A, B hoặc C trước, rồi bấm Hiện đáp án.');
   box.append(cls,hint,fb);
