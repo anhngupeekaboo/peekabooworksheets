@@ -582,7 +582,8 @@
     }).catch(function () {});
   }
   /* giáo viên làm bài Movers trở lên: gr cho Boo của cô trong vườn (vuon-boo/), mã bài như phiếu khen của học sinh */
-  function nuoiBoo() { try { return !!LS.getItem('pk-nuoi'); } catch (e) { return false; } }   /* tài khoản nuôi Boo: làm bài được gr như giáo viên, không có quyền giáo viên */
+  /* giáo viên (trang Teacher chỉ ghi pk-portal, không có pk-teacher), văn phòng, tài khoản nuôi Boo, hoặc máy đã lưu đăng nhập và không có bé nào: làm bài được gr cho Boo của mình. Không mở thêm quyền xem đáp án */
+  function nuoiBoo() { try { return !A && !!(SS.getItem('pk-portal') || SS.getItem('pk-office') || LS.getItem('pk-nuoi') || LS.getItem('pk-giu') && !LS.getItem('pka-hs')); } catch (e) { return false; } }
   function gvVuon(score, total, parts) {
     if (!/\/cambridge\/(movers|flyers|ket|pet|fce)\//.test(location.pathname)) return; var k = location.pathname + location.hash;
     monSan().then(function () { PKMon.vuon.gvLam(parts && parts.length ? parts.map(function (p) { return [p[3] ? k.replace(/\/full\/.*$/, '/p/' + p[3]) : k, p[1], p[2]]; }).concat(/\/full\//.test(k) ? [[k, score, total]] : []) : [[k, score, total]]); }).catch(function () {});

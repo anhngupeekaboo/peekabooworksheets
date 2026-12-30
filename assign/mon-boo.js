@@ -215,7 +215,7 @@
   /* giáo viên, TA, văn phòng làm bài Cambridge từ Movers trở lên: cộng gr cho Boo của cô trong vườn, đề càng khó càng nhiều gr (GV: gr của một Part đúng hết, giống GR_GV trong vuon-boo/may-chu/api.php). Không gửi lịch sử bài, không báo chuông. P như cong() */
   var GV = { 3: 4, 4: 6, 5: 10, 6: 14, 7: 18 }, GVF = { 3: 6, 4: 10, 5: 15, 6: 20, 7: 25 };   /* GVF: thưởng full một kỹ năng, đủ cả đề thì máy chủ tự thưởng thêm (GR_FULL) */
   function gvLam(P) {
-    try { if (!nuoi() && !sessionStorage.getItem('pk-portal') && !/^(VP:|Văn phòng)/.test((JSON.parse(sessionStorage.getItem('pk-office')) || {}).u || '')) return; } catch (e) { return; }
+    if (!nuoi() && !nhanVien()) return;   /* Admin không có Boo: máy chủ tự bỏ qua */
     P.filter(function (p) { return p[2] > 0 && p[1] > 0 && GV[cap(p[0])]; }).reduce(function (x, p) { return x.then(function () { return goiV('gv_lam', { ma: p[0], gr: Math.max(1, Math.round(Math.min(1, p[1] / p[2]) * (/\/full\/(L|RW?)$/.test(p[0]) ? GVF : GV)[cap(p[0])])) }); }); }, Promise.resolve()).catch(function () {});
   }
   /* món vừa được, cho thẻ tên */
