@@ -49,7 +49,7 @@ CSS = ('.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:
        '@media (max-width:620px){.gt thead{display:none}.gt,.gt tbody,.gt tr,.gt td{display:block;width:auto!important}.gt td+td{border-left:0}.gt td[data-h]:not([data-h=""])::before{content:attr(data-h);display:block;font-weight:800;color:#33479e;font-size:13px}.phs{grid-template-columns:1fr}}'
        '.wmk{display:none}@media print{.wmk{display:block;position:fixed;top:50%;left:50%;width:62%;transform:translate(-50%,-50%) rotate(-24deg);opacity:.1;z-index:999;pointer-events:none}.gt,.q,.spq,.warn,.note,.phs{break-inside:avoid}h2,.rub,.gh{break-after:avoid}#qa .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}#qa .opt{padding:4px 8px;min-height:0}.ctl,.clk{display:none}.gt *,.gt th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'
        '.wfp.ol8{line-height:1.5}.ol8 p{display:flex;gap:10px;align-items:flex-start;padding:4px 0}.ol8 .kk{flex:none;width:32px;text-align:center;padding:1px 0}'
-       '@media print{audio,.ctrl:has(>.fullaudio){display:none!important}.card{margin-bottom:8px}.ol8 p{padding:2px 0}#gb .q{margin:4px 0;padding-top:6px;padding-bottom:6px}#secb[hidden]{display:block!important}#lock{display:none!important}}')
+       '@media print{html,body{min-height:0!important}body,main,.wrap{padding-bottom:0!important}.nav~p{margin:2px 0 0!important;font-size:11px!important}.rub{margin:6px 0!important}audio,.ctrl:has(>.fullaudio){display:none!important}.card{margin-bottom:8px}.ol8 p{padding:2px 0}#gb .q{margin:4px 0;padding-top:6px;padding-bottom:6px}#secb[hidden]{display:block!important}#lock{display:none!important}}')
 
 
 def slug(b): return 'fce-a-day' + '-'.join(str(d) for d in b['days'])
