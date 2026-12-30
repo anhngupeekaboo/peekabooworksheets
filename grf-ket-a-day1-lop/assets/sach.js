@@ -36,6 +36,8 @@ S.crop=(c,text,big=2)=>{
  let live=false;S.on(()=>{const on=!!S.pdf;if(on===live&&on)return;live=on;pic.innerHTML='';box.classList.toggle('on',on);if(!on)return;
   list.forEach(r=>{const cv=h('canvas',{role:'img','aria-label':'Trang sách '+r[0]});pic.append(cv);draw(r).then(s=>{cv.width=s.width;cv.height=s.height;cv.getContext('2d').drawImage(s,0,0);cv.dataset.ok='1'}).catch(()=>{pic.innerHTML='';box.classList.remove('on')})})});
  return box};
+/* cả một trang sách, khoảng 216 dpi: dùng để in (in-bai/) */
+S.page=async p=>{const v=(await S.pdf.getPage(p)).getViewport({scale:1});return draw([p,0,0,v.width,v.height])};
 /* ---- nghe từng đoạn trong file của máy ---- */
 const A=new Audio();let end=0,btn=null,label='';
 const stop=S.stop=()=>{A.pause();if(btn){btn.textContent=label;btn.classList.remove('run')}btn=null};
@@ -56,7 +58,7 @@ S.script=(crop,trp)=>{const box=h('div',{class:'bks'});const b=h('button',{class
 /* ---- ô mở file ở đầu trang ---- */
 S.panel=(box,opt={})=>{
  const t=opt.track,inp=h('input',{type:'file',multiple:true,accept:'application/pdf,.pdf,audio/*,.mp3',hidden:true}),st=h('div',{class:'bkst'}),b=h('button',{class:'btn',type:'button'},'📂 Mở file trong máy'),q=h('button',{class:'btn ghost',type:'button'},'Quên file'),msg=h('p',{class:'msg'});
- box.classList.add('bkpanel','noprint');box.append(h('div',{class:'bkh'},h('b',{},'👩‍🏫 Hiện đề của sách trên màn hình'),h('span',{},'Giáo viên mở file '+BOOK.name+(t?' và file nghe Track '+t+'.mp3':'')+' có sẵn trong máy. File ở lại trong máy, không gửi lên web, và mỗi máy chỉ cần mở một lần.')),st,h('div',{class:'btns'},b,q,inp),msg);
+ box.classList.add('bkpanel','noprint');box.append(h('div',{class:'bkh'},h('b',{},opt.title||'👩‍🏫 Hiện đề của sách trên màn hình'),h('span',{},opt.note||'Giáo viên mở file '+BOOK.name+(t?' và file nghe Track '+t+'.mp3':'')+' có sẵn trong máy. File ở lại trong máy, không gửi lên web, và mỗi máy chỉ cần mở một lần.')),st,h('div',{class:'btns'},b,q,inp),msg);
  b.onclick=()=>inp.click();q.onclick=()=>{S.quen();msg.textContent='Đã xoá file khỏi trình duyệt này.'};
  inp.onchange=async()=>{msg.textContent='Đang mở file…';const bad=[];for(const f of inp.files){try{await S.open(f,true)}catch(e){bad.push(f.name)}}inp.value='';
   msg.textContent=bad.length?'Chưa nhận được: '+bad.join(', ')+'. Cần đúng file Exam Booster 136 trang'+(t?' và Track '+t+'.mp3 (đĩa đánh số lệch 2: sách ghi '+TR[t].book+').':'.'):''};
