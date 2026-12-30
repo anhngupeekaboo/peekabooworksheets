@@ -251,11 +251,12 @@
   /* ---------- 📤 Giao bài ---------- */
   var classP = null;
   function classes() { return classP || (classP = fetch(EP + '?list=1').then(function (r) { return r.json(); }).then(function (j) { return j.classes || []; }).catch(function (e) { classP = null; throw e; })); }
-  /* tu = { lop }: mở từ trang quản lý (Office, Dashboard, Teacher), không cần sang web Cambridge */
+  /* tu = { lop }: mở từ trang quản lý (Office, Dashboard, Teacher), không cần sang web Cambridge.
+     Thêm khi cần (office/bethi.js): be = { ten, k } chọn sẵn bé; ot = mã nhóm ôn thi, cô hỗ trợ giao cho bé lớp khác; kho = { cap, id, loai, ma } mở sẵn cấp độ, part hoặc đúng bài đó. Giao xong thì trang nhận sự kiện 'pkt:giao' */
   function assign(tu) {
     tu = tu && typeof tu.lop === 'string' ? tu : null; var s = staff(); if (!s) return login(function () { assign(tu); }); addCss();
     if (tu) { SS.removeItem('pkt-be'); SS.removeItem('pkt-ot'); }
-    var h = tu ? { kho: { cap: capCua(tu.lop) || 'starters' } } : here(), picked = {}, who = {}, kids = [], cls = null, chosen = null;
+    var h = tu ? { kho: tu.kho || { cap: capCua(tu.lop) || 'starters' } } : here(), picked = {}, who = {}, kids = [], cls = null, chosen = null;
     if (!h.kho && !h.one && !h.list.length) {
       var x = box([el('h3', {}, '📤 Giao bài'), el('p', {}, 'Cô chọn một part hoặc một đề trước, rồi bấm Giao bài nhé.'), el('div', { class: 'pkt-row' }, [el('button', { class: 'pkt-b', type: 'button', on: function () { x.close(); } }, 'Đã hiểu')])]); return;
     }
@@ -341,7 +342,7 @@
     }
     /* 🎓 mở từ bảng Bé sắp thi (office/onthi.js): chọn sẵn đúng bé đó. Không thấy bé trong danh sách thì không chọn ai, để không giao nhầm cả lớp */
     function chonSan() {
-      if (tu && tu.be) { var t = tu.be, m = kids.filter(function (y) { return (y.k || '') === (t.k || '') && (' ' + t.ten).slice(-(y.n || '').length - 1) === ' ' + y.n; }); if (cls.lop !== tu.lop) return; none = m.length !== 1; if (!none) who[m[0].n + '|' + m[0].k] = m[0]; return; }   /* mở từ Trang của bé: chọn sẵn bé đó */
+      if (tu && tu.be) { var t = tu.be, m = kids.filter(function (y) { return (y.k || '') === (t.k || '') && (' ' + t.ten).slice(-(y.n || '').length - 1) === ' ' + y.n; }); if (cls.ot ? cls.ot !== tu.ot : cls.lop !== tu.lop) return; if (cls.ot) m = kids.filter(function (y) { return y.n === t.ten && (y.k || '') === (t.k || ''); }); none = m.length !== 1; if (!none) who[m[0].n + '|' + m[0].k] = m[0]; return; }   /* mở từ Trang của bé: chọn sẵn bé đó */
       var x = get(SS, 'pkt-be'); if (!x || location.pathname.indexOf('/cambridge/' + String(x.cap).toLowerCase() + '/') < 0 || (cls.ot ? x.ot !== cls.ot : x.lop !== cls.lop)) return;
       var k = kids.filter(function (y) { return y.n === x.n && y.k === x.k; })[0]; none = !k; if (k) who[k.n + '|' + k.k] = k;
     }
@@ -350,7 +351,7 @@
       if (on) { cls = { lop: 'ÔN THI ' + on.cap, gv: on.gv, days: '', ot: on.id }; more.value = ''; mode(); kids = on.be.map(function (b) { return { n: b.n, k: b.k }; }); chonSan(); paintKids(); nhacBai(); return; }
       SS.removeItem('pkt-ot'); mode(); if (free()) { cls = null; own.focus(); return; }
       cls = (c._l || [])[+c.value] || null; if (c.value === '' || !cls) { cls = null; names.textContent = 'Chọn lớp trước nhé.'; return; }
-      if (KH && tu && capCua(cls.lop)) KH.cap(capCua(cls.lop));
+      if (KH && tu && !tu.kho && capCua(cls.lop)) KH.cap(capCua(cls.lop));
       var my = cls; names.textContent = 'Đang tải tên học sinh…'; put(LS, 'pkt-cls', cls.lop); muon = (get(LS, 'pkt-muon') || {})[cls.lop] || []; veMuon();
       fetch(EP + '?roster=' + encodeURIComponent(cls.lop)).then(function (r) { return r.json(); }).then(function (j) { if (my !== cls) return; kids = j.students || []; if (kids.length) { chonSan(); paintKids(); nhacBai(); } else { names.textContent = 'Lớp này chưa có danh sách trong DS HS. Cô chọn bé từ lớp bé đang học ở bên dưới nhé.'; muonMo = !muon.length; veMuon(); nhacBai(); } }, function () { if (my === cls) names.textContent = 'Chưa tải được tên học sinh. Cô chọn lại lớp nhé.'; });
     }
@@ -358,7 +359,7 @@
     var freeOpt = function () { return el('option', { value: '*' }, '✏️ Lớp khác (tự nhập)'); };
     var nhomP = post({ type: 'ot', nhe: 1 }).then(function (j) { var m = location.pathname.match(/\/cambridge\/([a-z]+)\//); return (j.ok && j.nhom || []).filter(function (g) { return g.giao && (tu || m && g.cap.toLowerCase() === m[1]); }); }).catch(function () { return []; });
     var them = function (N) { c._g = N; if (N.length) c.append(el('optgroup', { label: '🎓 Nhóm ôn thi' }, N.map(function (g) { return el('option', { value: 'ot:' + g.id }, 'ÔN THI ' + g.cap + ' · ' + g.be.length + ' bé · ' + g.gv); }))); };
-    var san = function (N) { var id = get(SS, 'pkt-ot'); if (!N.some(function (g) { return g.id === id; })) return false; c.value = 'ot:' + id; loadKids(); return true; };   /* mở từ nút Giao bài ôn của nhóm */
+    var san = function (N) { var id = tu ? tu.ot : get(SS, 'pkt-ot'); if (!N.some(function (g) { return g.id === id; })) return false; c.value = 'ot:' + id; loadKids(); return true; };   /* mở từ nút Giao bài ôn của nhóm */
     Promise.all([classes(), nhomP]).then(function (R) {
       var L = R[0], N = R[1]; c._t = L;
       L = L.filter(function (x) { return s.all || x.gv === s.gv; }).sort(function (a, q) { return (a.gv + a.lop).localeCompare(q.gv + q.lop, 'vi'); }); c._l = L; c.textContent = '';
@@ -379,7 +380,7 @@
       post({ type: 'assign', ot: nhom || undefined, lop: my.lop, items: its.map(function (x) { return { t: x.t, u: x.u }; }), who: sel.map(function (k) { return [k.n, k.k]; }), all: !!whole, extra: ex, due: dd }).then(function (j) {
         go.disabled = false; go.textContent = '📤 Giao bài';
         if (!j.ok) { err.textContent = j.error === 'missing name' ? 'Phần ghi thống kê chưa được bật, nên chưa giao được bài.' : j.error || 'Chưa giao được. Cô thử lại nhé.'; return; }
-        go.style.display = 'none'; bkNho = {}; try { SS.removeItem('pkt-al'); } catch (e) {} bell();
+        go.style.display = 'none'; bkNho = {}; try { SS.removeItem('pkt-al'); } catch (e) {} bell(); document.dispatchEvent(new Event('pkt:giao'));
         var link = function (x, my) { var gi = TEACHERS.indexOf(my.gv), lop = my.lop + (my.days ? ' · ' + my.days : ''), p = x.u.split('#'); return p[0] + '?b=' + enc([lop, gi >= 0 ? gi : my.gv, x.t].concat(ex.length ? [(j.extra || ex), !whole && !sel.length ? 1 : 0] : [])) + (p[1] ? '#' + p[1] : ''); };
         var msg = '📚 Bài luyện thi ' + (nhom ? '' : 'lớp ') + my.lop + (dd ? ' · hạn ' + +dd.slice(8) + '/' + +dd.slice(5, 7) : '') + (whole ? '' : '\nDành cho: ' + sel.map(function (k) { return k.k || k.n; }).concat(ex).join(', ')) + '\n\n' + (nhom && j.lop ? j.lop : [my]).map(function (l, i, a) { return (a.length > 1 ? '👉 ' + l.be.join(', ') + ' (' + l.lop + ')\n' : '') + its.map(function (x) { return x.t + ':\n' + link(x, l); }).join('\n\n'); }).join('\n\n') + (IELTS ? '' : '\n\n' + HD);
         var cp = el('button', { class: 'pkt-b y', type: 'button' }, '📋 Copy tin nhắn'); cp.onclick = function () { copy(msg, cp); };
@@ -663,7 +664,7 @@
   }
   function tell() { document.dispatchEvent(new CustomEvent('pkt:items')); }   /* ô lớp (giaovien/cls.js) vẽ lại checklist bài Cambridge */
   function bell() {
-    var s = staff(); if (!s || window.parent !== window && !window.PK_XEM) return; addCss(); if (!window.PKBe && !document.getElementById('xb-js')) document.head.append(el('script', { id: 'xb-js', src: ROOT + 'office/be.js?v=5' }));   /* PK_XEM: Dashboard xem màn hình giáo viên */
+    var s = staff(); if (!s || window.parent !== window && !window.PK_XEM) return; addCss(); if (!window.PKBe && !document.getElementById('xb-js')) document.head.append(el('script', { id: 'xb-js', src: ROOT + 'office/be.js?v=6' }));   /* PK_XEM: Dashboard xem màn hình giáo viên */
     if (!bl) {
       bl = el('button', { type: 'button', class: 'pkt-bell', 'aria-label': 'Thông báo', 'aria-expanded': 'false', on: open }, [el('b'), '🔔']);
       var z = document.querySelector('.zbar'); if (z) z.append(bl); else { bl.classList.add('fx'); document.body.append(bl); document.body.classList.add('pkt-fx'); }
