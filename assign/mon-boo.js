@@ -207,7 +207,7 @@
     if (window.PKBOO_LON || window.PKVUON || document.hidden || !be() || Date.now() < quayDen) return; var l = dangLam() ? 'lam' : '', v = docV();
     if (l ? l !== ttCu || Date.now() - ttLuc > 6e4 : ttCu || Date.now() - (v.be === be() && v.luc || 0) > 18e5 && Date.now() - ttLuc > 18e5) trangThai(l, l && tieuDe());
   }
-  if (/[?&]dau=\d+/.test(location.search) && /\/cambridge\//.test(location.pathname) && be()) { var sd = document.createElement('script'); sd.src = new URL('../vuon-boo/dau.js?v=1', document.currentScript.src).href; setTimeout(function () { document.head.append(sd); }, 0); }
+  if (/[?&]dau=\d+/.test(location.search) && /\/cambridge\//.test(location.pathname) && (be() || nhanVien())) { var sd = document.createElement('script'); sd.src = new URL('../vuon-boo/dau.js?v=2', document.currentScript.src).href; setTimeout(function () { document.head.append(sd); }, 0); }
   setTimeout(nhip, 6000); setInterval(nhip, 1e4);
   /* giáo viên, TA, văn phòng làm bài Cambridge từ KET trở lên: cộng gr cho Boo của cô trong vườn. Không gửi lịch sử bài, không báo chuông. P như cong() */
   function gvLam(P) {
