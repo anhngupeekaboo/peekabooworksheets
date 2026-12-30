@@ -1,0 +1,127 @@
+/* GRF KET A · Day 1 mẫu mới.
+   D1.mcq / D1.pmcq : câu trắc nghiệm cho PK.flow, lần làm lại có gợi ý, lần xem đáp án tô vàng câu chứa đáp án.
+   LOP.run          : bài dạy trên lớp, có Chế độ thi và Chế độ sửa từng câu.
+   LOP.instant      : luyện nhanh, bấm là biết đúng sai. */
+(function(){
+const PK=window.PK,h=PK.h,ABC='ABC';
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* tô vàng các cụm chữ trong một khối; trả về hàm gỡ */
+const paint=(box,marks)=>{if(!box||!marks||!marks.length)return()=>{};const old=box.innerHTML;let s=old;marks.forEach(m=>{s=s.replace(new RegExp(esc(m)),'<mark class="hl">$&</mark>')});box.innerHTML=s;return()=>{box.innerHTML=old}};
+const script=(d,dir)=>{
+ const box=h('div',{class:'tscript'});
+ d.lines.forEach((l,i)=>{const p=h('p',{},h('b',{class:'sp'},l[0]+': '));const t=h('span',{});t.textContent=l[1];p.append(t);if(i===d.key[0])paint(t,[d.key[1]]);box.append(p)});
+ const b=h('button',{class:'kbtn',type:'button'},'🔊 Nghe lại câu chứa đáp án');b.onclick=()=>PK.play(dir+d.keyAudio);box.append(b);return box};
+const D1=window.D1={paint,script};
+/* nội dung một câu: Reading (thẻ văn bản + 3 lựa chọn chữ), Listening (câu hỏi + 3 tranh), hoặc câu chữ thường (có thể kèm 1 tranh) */
+D1.body=(d,dir)=>{
+ let btns,el;
+ if(d.pics){btns=d.pics.map((p,j)=>h('button',{class:'iopt',type:'button','aria-pressed':'false','aria-label':'Picture '+ABC[j]},h('img',{src:dir+p[0],alt:'Picture '+ABC[j],loading:'lazy'}),h('b',{},ABC[j])));
+  el=h('div',{class:'d1l'},h('div',{class:'stem'},d.q),h('div',{class:'iopts'},btns))}
+ else{btns=d.opts.map((o,j)=>h('button',{class:'opt',type:'button','aria-pressed':'false'},h('b',{},ABC[j]),h('span',{html:o})));
+  if(d.card)el=h('div',{class:'rq'},h('div',{html:d.card}),h('div',{},d.q?h('div',{class:'stem'},d.q):null,h('div',{class:'opts'},btns)));
+  else if(d.img)el=h('div',{},d.q?h('div',{class:'stem',html:d.q}):null,h('div',{class:'pq'},h('img',{src:dir+d.img,alt:'Picture',loading:'lazy'}),h('div',{class:'opts'},btns)));
+  else el=h('div',{},d.q?h('div',{class:'stem',html:d.q}):null,h('div',{class:'opts'},btns))}
+ return {el,btns}};
+const answer=d=>'<span class="k">Đáp án: '+ABC[d.a]+(d.opts?'. '+d.opts[d.a]:d.pics?' ('+d.pics[d.a][1]+')':'')+'</span><br>'+d.ex;
+/* các câu trắc nghiệm cho PK.flow: Lần 1 không gợi ý · Retry có gợi ý · Final Review có giải thích */
+D1.mcq=(container,data,opt={})=>{
+ const dir=opt.dir||'',start=opt.start||1;
+ return data.map((d,k)=>{
+  const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true}),hint=h('div',{class:'hintbox',hidden:true});
+  const {el,btns}=D1.body(d,dir);
+  const pre=d.audio?h('div',{class:'aud'},h('span',{},'🎧 Câu '+(start+k)),h('audio',{controls:true,preload:'none',src:dir+d.audio})):null;
+  const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},start+k),h('div',{style:'flex:1'},pre,el),mark),hint,fb);
+  container.append(q);
+  let sel=-1,undo=()=>{};
+  const it={ok:false,locked:false,
+   answered:()=>sel>=0,correct:()=>sel===d.a,focus:()=>q.scrollIntoView({behavior:'smooth',block:'center'}),
+   mark:ok=>{q.classList.toggle('ok',ok);q.classList.toggle('bad',!ok);mark.className='mark '+(ok?'ok':'bad');mark.textContent=ok?'✓ Đúng':'✗ Sai'},
+   lock:b=>{it.locked=b;btns.forEach(x=>x.disabled=b);q.classList.toggle('lock',b&&it.ok)},
+   retry:()=>{sel=-1;btns.forEach(x=>x.setAttribute('aria-pressed','false'));q.classList.remove('bad');mark.textContent='';if(d.hint){hint.innerHTML='💡 <b>Gợi ý:</b> '+d.hint;hint.hidden=false}},
+   reveal:()=>{q.classList.add('final');btns.forEach((x,j)=>{x.classList.toggle('right',j===d.a);x.classList.toggle('wrong',j===sel&&j!==d.a)});hint.hidden=true;
+    fb.innerHTML=answer(d);if(d.tense)fb.append(h('div',{class:'tense',html:'🕒 <b>Thì trong câu hỏi:</b> '+d.tense}));if(d.lines)fb.append(script(d,dir));fb.hidden=false;
+    if(d.mark)undo=paint(q.querySelector('.tx-b'),d.mark)},
+   reset:()=>{sel=-1;it.ok=false;it.lock(false);q.className='q';mark.textContent='';fb.hidden=true;hint.hidden=true;undo();undo=()=>{};btns.forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('right','wrong')})}};
+  btns.forEach((b,j)=>b.addEventListener('click',()=>{if(it.locked)return;sel=j;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===j)))}));
+  return it})};
+/* ---------------- luyện nhanh ---------------- */
+window.LOP={};
+LOP.instant=(box,data,start=1)=>{
+ const draw=()=>{box.innerHTML='';let done=0,right=0;const res=h('p',{class:'msg',style:'font-weight:800'});
+  data.forEach((d,k)=>{const fb=h('div',{class:'fb',hidden:true});const {el,btns}=D1.body(d,'');
+   const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},start+k),h('div',{style:'flex:1'},el)),fb);box.append(q);
+   btns.forEach((b,j)=>b.onclick=()=>{btns.forEach(x=>x.disabled=true);const ok=j===d.a;btns[d.a].classList.add('right');if(!ok)b.classList.add('wrong');q.classList.add(ok?'ok':'bad');
+    fb.innerHTML=(ok?'<span class="k">✓ Đúng.</span> ':'<span style="font-weight:900;color:var(--bad)">✗ Chưa đúng.</span> ')+d.ex;fb.hidden=false;done++;if(ok)right++;
+    if(done===data.length){res.textContent='Đúng '+right+'/'+data.length+' câu.'}})});
+  box.append(res,h('button',{class:'btn ghost',type:'button',onclick:draw},'⟲ Làm lại'))};
+ draw()};
+/* ---------------- bài dạy trên lớp ---------------- */
+/* Giáo viên, văn phòng đã đăng nhập thì mở đáp án lúc nào cũng được. Máy chưa đăng nhập: lớp chọn một đáp án (hoặc đã nộp bài ở Chế độ thi) rồi mới mở,
+   đúng quy định "làm trước, xem đáp án sau" của web (assign/nop-truoc.js đọc cờ __pkn). */
+const STAFF=(()=>{try{const q=new URLSearchParams(location.search);return !q.has('b')&&!q.has('giao')&&!sessionStorage.getItem('pka-assign')&&!!(sessionStorage.getItem('pk-teacher')||sessionStorage.getItem('pk-office'))}catch(e){return false}})();
+LOP.run=(root,D)=>{
+ const N=D.items.length,dir=D.dir||'',first=D.start||1;
+ let ans=Array(N).fill(-1),shown=Array(N).fill(false),hinted=Array(N).fill(false),submitted=false,cur=0;
+ const tExam=h('button',{class:'mtab on',type:'button'},'📝 Chế độ thi',h('small',{},'Làm cả bài, có tính giờ, không gợi ý')),tFix=h('button',{class:'mtab',type:'button'},'🔍 Chế độ sửa từng câu',h('small',{},'Từng câu một: gợi ý, đáp án, giải thích'));
+ const exam=h('div',{class:'exam'}),fix=h('div',{class:'fix',hidden:true});
+ root.append(h('div',{class:'mtabs'},tExam,tFix),exam,fix);
+ const setMode=m=>{const e=m==='exam';tExam.classList.toggle('on',e);tFix.classList.toggle('on',!e);exam.hidden=!e;fix.hidden=e;document.querySelectorAll('audio').forEach(a=>a.pause());PK.player&&PK.player.pause();if(!e)drawFix()};
+ tExam.onclick=()=>setMode('exam');tFix.onclick=()=>setMode('fix');
+ /* ----- chế độ thi ----- */
+ const stage=h('div',{class:'stage'}),msg=h('p',{class:'msg'}),bSub=h('button',{class:'btn',type:'button'},'✔ Nộp bài'),bFix=h('button',{class:'btn gold',type:'button',hidden:true},'🔍 Sửa từng câu'),bRe=h('button',{class:'btn ghost',type:'button',hidden:true},'⟲ Làm lại');
+ let left=(D.minutes||0)*60,tick=null,warned=false;const tm=h('span',{class:'timer'}),bT=h('button',{class:'btn ghost',type:'button'},'▶ Bắt đầu tính giờ');
+ const showT=()=>{tm.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');tm.classList.toggle('end',left===0)};
+ const stopT=()=>{clearInterval(tick);tick=null;bT.textContent='▶ Tiếp tục'};
+ bT.onclick=()=>{if(tick){stopT();return}if(left===0)return;bT.textContent='⏸ Tạm dừng';tick=setInterval(()=>{left=Math.max(0,left-1);showT();if(left===0){stopT();bT.hidden=true;PK.toast('⏰ Hết giờ! Bấm Nộp bài nhé.')}},1000)};
+ const bar=h('div',{class:'tbar'});
+ if(D.full)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'🎧 Cả bài (mỗi đoạn nghe 2 lần):'),h('audio',{controls:true,preload:'none',src:dir+D.full}));
+ if(D.minutes)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'⏱ Thời gian:'),tm,bT);
+ exam.append(bar);
+ const rows=D.items.map((d,k)=>{const mark=h('span',{class:'mark'});const {el,btns}=D1.body(d,dir);const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},first+k),h('div',{style:'flex:1'},el),mark));exam.append(q);
+  btns.forEach((b,j)=>b.onclick=()=>{if(submitted)return;ans[k]=j;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===j)));warned=false;msg.textContent=''});return {q,btns,mark}});
+ exam.append(h('div',{class:'sbar'},stage,h('div',{class:'btns'},bSub,bFix,bRe),msg));
+ const startExam=()=>{ans=Array(N).fill(-1);shown=Array(N).fill(false);hinted=Array(N).fill(false);submitted=false;warned=false;cur=0;
+  rows.forEach(r=>{r.q.className='q';r.mark.textContent='';r.btns.forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false')})});
+  stage.textContent='📝 Chế độ thi: làm cả '+N+' câu rồi bấm Nộp bài';msg.textContent='';bSub.hidden=false;bFix.hidden=true;bRe.hidden=true;
+  clearInterval(tick);tick=null;left=(D.minutes||0)*60;bT.hidden=false;bT.textContent='▶ Bắt đầu tính giờ';showT()};
+ bSub.onclick=()=>{const blank=ans.filter(a=>a<0).length;
+  if(blank&&!warned){warned=true;msg.textContent='Còn '+blank+' câu chưa chọn. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.';return}
+  submitted=true;clearInterval(tick);tick=null;bT.hidden=true;let sc=0;
+  rows.forEach((r,k)=>{const ok=ans[k]===D.items[k].a;if(ok)sc++;r.q.classList.add(ok?'ok':'bad');r.mark.className='mark '+(ok?'ok':'bad');r.mark.textContent=ok?'✓ Đúng':'✗ Sai';r.btns.forEach(x=>x.disabled=true)});
+  stage.innerHTML='🎯 Kết quả: <b style="color:#e05a86">'+sc+'/'+N+'</b>';
+  msg.textContent=sc===N?'🎉 Đúng hết! Bấm Sửa từng câu để xem giải thích.':'Câu sai đã đánh dấu ✗, đáp án chưa hiện. Bấm Sửa từng câu để chữa bài.';
+  bSub.hidden=true;bFix.hidden=false;bRe.hidden=false};
+ bFix.onclick=()=>{const w=ans.findIndex((a,k)=>a!==D.items[k].a);cur=w<0?0:w;setMode('fix');root.scrollIntoView({behavior:'smooth'})};
+ bRe.onclick=()=>{startExam();root.scrollIntoView({behavior:'smooth'})};
+ /* ----- chế độ sửa từng câu ----- */
+ const drawFix=()=>{
+  document.querySelectorAll('audio').forEach(a=>a.pause());PK.player&&PK.player.pause();
+  fix.innerHTML='';const d=D.items[cur];
+  const nav=h('div',{class:'fixnav'});
+  D.items.forEach((x,k)=>{const c='dot'+(k===cur?' cur':'')+((submitted||shown[k])&&ans[k]>=0?(ans[k]===x.a?' ok':' bad'):'');nav.append(h('button',{class:c,type:'button','aria-label':'Câu '+(first+k),onclick:()=>{cur=k;drawFix()}},first+k))});
+  nav.append(h('span',{class:'cnt'},'Câu '+(cur+1)+' / '+N));
+  const {el,btns}=D1.body(d,dir);
+  const box=h('div',{class:'fixq'});
+  if(d.audio)box.append(h('div',{class:'aud'},h('span',{},'🎧 Nghe câu '+(first+cur)),h('audio',{controls:true,preload:'none',src:dir+d.audio})));
+  box.append(h('div',{class:'qt'},h('span',{class:'qn big'},first+cur),h('div',{style:'flex:1'},el)));
+  const cls=h('div',{}),hint=h('div',{class:'hintbox',hidden:!hinted[cur],html:'💡 <b>Gợi ý:</b> '+d.hint}),fb=h('div',{class:'fb',hidden:true});
+  const need=h('p',{class:'msg',hidden:true},'👆 Lớp chọn A, B hoặc C trước, rồi bấm Hiện đáp án.');
+  box.append(cls,hint,fb);
+  const bH=h('button',{class:'btn ghost',type:'button'},'💡 Gợi ý'),bA=h('button',{class:'btn',type:'button'}),bP=h('button',{class:'btn ghost',type:'button'},'← Câu trước'),bN=h('button',{class:'btn ghost',type:'button'},'Câu sau →');
+  let undo=()=>{};
+  const draw=()=>{const s=shown[cur],a=ans[cur];
+   btns.forEach((x,j)=>{x.setAttribute('aria-pressed',String(j===a&&!s));x.classList.toggle('right',s&&j===d.a);x.classList.toggle('wrong',s&&j===a&&j!==d.a);x.disabled=s||submitted});
+   cls.innerHTML=a<0?'':'<span class="cls'+(s?(a===d.a?' ok':' bad'):'')+'">Lớp chọn: '+ABC[a]+(s?(a===d.a?' ✓ Đúng':' ✗ Sai'):'')+'</span>';
+   const can=STAFF||submitted||a>=0||s;fix.__pkn=can?1:0;bA.disabled=!can;need.hidden=can;
+   bA.textContent=s?'🙈 Ẩn đáp án':'✅ Hiện đáp án';undo();undo=()=>{};fb.hidden=!s;hint.hidden=!hinted[cur];
+   if(s){fb.innerHTML=answer(d);if(d.tense)fb.append(h('div',{class:'tense',html:'🕒 <b>Thì trong câu hỏi:</b> '+d.tense}));if(d.lines)fb.append(script(d,dir));if(d.mark)undo=paint(box.querySelector('.tx-b'),d.mark)}};
+  btns.forEach((b,j)=>b.onclick=()=>{if(shown[cur]||submitted)return;ans[cur]=ans[cur]===j?-1:j;draw()});
+  bH.onclick=()=>{hinted[cur]=!hinted[cur];draw()};
+  bA.onclick=()=>{shown[cur]=!shown[cur];draw();const dot=nav.children[cur];if(dot&&ans[cur]>=0){dot.classList.toggle('ok',shown[cur]&&ans[cur]===d.a||submitted&&ans[cur]===d.a);dot.classList.toggle('bad',(shown[cur]||submitted)&&ans[cur]!==d.a)}};
+  bP.disabled=cur===0;bN.disabled=cur===N-1;bP.onclick=()=>{cur--;drawFix()};bN.onclick=()=>{cur++;drawFix()};
+  fix.append(nav,box,h('div',{class:'fixact'},bH,bA,h('span',{class:'sp'}),bP,bN),need);draw()};
+ document.addEventListener('keydown',e=>{if(fix.hidden||e.target.closest('input,select,textarea,audio'))return;if(e.key==='ArrowRight'&&cur<N-1){cur++;drawFix()}if(e.key==='ArrowLeft'&&cur>0){cur--;drawFix()}});
+ startExam();
+ return {setMode};
+};
+})();
