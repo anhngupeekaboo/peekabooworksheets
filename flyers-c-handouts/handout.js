@@ -36,3 +36,5 @@
     scr.textContent='Kết quả: '+ok+'/'+all+(ok>=all*.9?' 🌟 Xuất sắc!':ok>=all*.7?' 👍 Tốt lắm!':' 💪 Xem lại phần lý thuyết nhé!')});
   box.querySelector('.re').addEventListener('click',()=>{done=false;delete box.dataset.warn;scr.textContent='';sh.querySelectorAll('.sel,.ok,.no').forEach(x=>x.classList.remove('sel','ok','no'));sh.querySelectorAll('.fbk').forEach(x=>x.remove());inputs.forEach(x=>{x.n.value='';x.n.readOnly=false});sh.querySelector('h3').scrollIntoView()});
 })();
+/* học sinh không thấy nút mở, in đáp án – assign/nop-truoc.js */
+(function () { var s = document.createElement('script'); s.src = new URL('../assign/nop-truoc.js?v=1', document.currentScript.src).href; document.head.append(s); })();

@@ -82,7 +82,7 @@
         var t = stat(s);
         return el('tr', {}, [el('td', {}, [el('button', { class: 'kq-be', type: 'button', onclick: xem(c, s) }, [el('b', {}, [s.nick || s.name]), s.nick && s.nick !== s.name ? el('small', {}, [s.name]) : null])])].concat(c.cols.map(function (d, i) {
           var v = s.v[i]; if (v === undefined) return el('td', {}, ['']);
-          return el('td', { class: 'kq-v ' + mau(v && v.b) + (v ? ' kq-xb' : ''), onclick: v ? xem(c, s, d) : null, title: v ? 'Bấm để xem bài của bé' : null }, [v ? (v.f < v.b ? ten(v.f) + ' → ' : '') + ten(v.b) : 'chưa']);
+          return el('td', { class: 'kq-v ' + mau(v && v.b) + (v ? ' kq-xb' : ''), onclick: v ? xem(c, s, d) : null, title: v ? 'Bấm để xem bài của bé' : null }, [v ? (la(v) ? '⚠ ' : '') + (v.f < v.b ? ten(v.f) + ' → ' : '') + ten(v.b) : 'chưa']);
         }), [el('td', {}, [t.done + '/' + t.n]), el('td', {}, [t.avg == null ? '–' : ten(t.avg)])]));
       }))])]);
     box.append(el('div', { class: 'kq-lop' }, [list, el('div', { class: 'kq-box' }, [el('h3', { style: 'font-size:24px' }, [c.lop]), el('p', { class: 'kq-m', style: 'margin-bottom:8px' }, [short(c.gv) + ' · ' + c.s.length + ' học sinh · 7 → 9: lần đầu 7, làm lại được 9']), tbl, legend()])]));
@@ -167,7 +167,7 @@
     function dong(x) {
       var s = x.s, t = x.t, ct = null;
       function xo() {
-        var o = x.c.cols.map(function (d, i) { var v = s.v[i]; return v === undefined ? null : el(v ? 'button' : 'span', { class: 'kq-v ' + mau(v && v.b) + (v ? ' kq-xb' : ''), type: v ? 'button' : null, onclick: v ? xem(x.c, s, d) : null }, [d.t + ': ' + (v ? (v.f < v.b ? ten(v.f) + ' → ' : '') + ten(v.b) : 'chưa làm')]); });
+        var o = x.c.cols.map(function (d, i) { var v = s.v[i]; return v === undefined ? null : el(v ? 'button' : 'span', { class: 'kq-v ' + mau(v && v.b) + (v ? ' kq-xb' : ''), type: v ? 'button' : null, onclick: v ? xem(x.c, s, d) : null }, [d.t + ': ' + (v ? (la(v) ? '⚠ ' : '') + (v.f < v.b ? ten(v.f) + ' → ' : '') + ten(v.b) : 'chưa làm')]); });
         return el('tr', {}, [el('td', { colspan: cot }, [el('div', { class: 'kq-ct' }, [el('button', { class: 'kq-all', type: 'button', onclick: xem(x.c, s) }, ['Xem trang của bé'])].concat(t.n ? o : ['Chưa có bài trong thời gian đang chọn.']))])]);
       }
       var b = el('button', { class: 'kq-be', type: 'button', onclick: function () {
@@ -231,7 +231,8 @@
   }
   /* bấm điểm hoặc tên bé → trang của bé (office/be.js) */
   function xem(c, s, d) { return function () { PKBe.mo({ lop: c.lop, n: s.name, k: s.nick !== s.name ? s.nick : '', day: d && d.k, u: d && d.u }); }; }
-  function legend() { return el('div', { class: 'kq-leg' }, [['kg', 'Từ 8 điểm'], ['ky', '5 đến dưới 8'], ['kr', 'Dưới 5'], ['kn', 'Chưa làm']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); })); }
+  function la(v) { return v && v.f < 50 && v.b >= 100; }   /* giống bucNgo_: lần đầu dưới 50% mà làm lại đúng hết */
+  function legend() { return el('div', { class: 'kq-leg' }, [el('span', {}, ['⚠ Lần đầu dưới 5 điểm, làm lại đúng hết: nên hỏi lại bé'])].concat([['kg', 'Từ 8 điểm'], ['ky', '5 đến dưới 8'], ['kr', 'Dưới 5'], ['kn', 'Chưa làm']].map(function (x) { return el('span', {}, [el('i', { class: x[0] }), x[1]]); }))); }
 
   function mount(root, o) {
     if (!document.getElementById('kq-css')) document.head.append(el('style', { id: 'kq-css' }, [CSS]));
