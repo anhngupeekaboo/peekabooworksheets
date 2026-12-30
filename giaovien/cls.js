@@ -59,7 +59,7 @@
     var n = +c.buoi || 0, t = total(c), out = [];
     if (!t) { if (n) out.push(el('p', { class: 'ln' }, ['Lessons done: ', el('b', {}, [String(n)])])); return out; }
     if (n > t) t = n;
-    out.push(el('p', { class: 'ln' }, ['Lessons done: ', el('b', {}, [n + ' / ' + t])]));
+    out.push(el('p', { class: 'ln' }, ['Lessons done: ', el('b', {}, [n + ' / ' + t]), n ? ' · ' + weekOf('Day ' + n) : '']));
     out = out.concat(testBar(c, day0));
     if (old(c)) out.push(el('p', { class: 'old' }, ['Old course · 24 lessons']));
     return out;
@@ -258,10 +258,11 @@
     }
     box.append(row); if (cam) box.append(cam);
   }
-  /* tuần của khoá: mỗi tuần 2 buổi, nên Day 1-2 = Week 1, Day 3 = Week 2, Day 4-5 = Week 2 – 3. Bài không có số Day: '' */
+  /* tuần của khoá: mỗi tuần 2 buổi, nên Day 1-2 = Week 1, Day 3 = Week 2, Day 4-5 = Week 2 – 3, Day 19 = Week 10.
+     x: cột bài { t }, hoặc chữ "Day 19 · …", "KET C · Day 21 · Test 6". Không có số Day: '' */
   function weekOf(x) {
-    var n = String(x.t).match(/^Day (\d+)(?:-(\d+))?$/i); if (!n) return '';
-    var w = function (d) { return Math.ceil(d / 2); }, a = w(+n[1]), b = w(+(n[2] || n[1]));
+    var n = String(x && x.t != null ? x.t : x || '').match(/\bDay\s*(\d+)(?:\s*[-–]\s*(\d+)\b)?/i); if (!n || !+n[1]) return '';
+    var w = function (d) { return Math.ceil(d / 2); }, z = +n[2] > +n[1] && n[2] - n[1] < 4 ? +n[2] : +n[1], a = w(+n[1]), b = w(z);
     return 'Week ' + a + (b > a ? ' – ' + b : '');
   }
   function dayHead(x) {
@@ -470,5 +471,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { linkDay: linkDay, bang: bang, planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, road: road, roadTag: roadTag, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { linkDay: linkDay, bang: bang, week: weekOf, planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, road: road, roadTag: roadTag, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
 })();

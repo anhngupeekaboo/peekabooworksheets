@@ -9,7 +9,7 @@
     '.xb-d{position:sticky;top:0;z-index:2;background:#FFD204;display:flex;align-items:center;gap:12px;padding:12px 16px}.xb-d img{width:58px;height:58px;object-fit:contain;flex:none}.xb-d div{flex:1}.xb-d h2{font-size:25px;color:#22264A}.xb-d p{margin:0;font-size:15px}.xb-t{padding:14px 16px 24px}' +
     '.xb button,.xb a.n{font:800 15px/1.2 Nunito,system-ui,sans-serif;min-height:42px;border:2px solid #32469D;background:#fff;color:#32469D;border-radius:99px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.xb button:hover,.xb a.n:hover{background:#EEF1FB}.xb button.c{background:#C2410C;border-color:#C2410C;color:#fff}.xb button.c:hover{background:#A33509}.xb button[aria-pressed=true]{background:#32469D;color:#fff}.xb button:disabled{opacity:.6;cursor:default}.xb button:focus-visible,.xb a:focus-visible,.xb select:focus-visible{outline:3px solid #F7921D;outline-offset:2px}' +
     '.xb-l{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.xb-g{background:#fff;border:3px solid #F7921D;border-radius:18px;padding:12px 14px;margin:0 0 14px;display:grid;gap:8px}.xb-g p{margin:0}.xb .ok{color:#17633F;font-weight:800}.xb .er{color:#A3121F;font-weight:800}' +
-    '.xb-n{background:#fff;border:2px solid #F2E3A6;border-radius:18px;padding:12px 14px;margin:0 0 12px}.xb-n.tim{border-color:#32469D}.xb-n h3{font-size:21px}.xb-n h3 small{font:700 14.5px Nunito,sans-serif;color:#4A5078;margin-left:8px}' +
+    '.xb-n{background:#fff;border:2px solid #F2E3A6;border-radius:18px;padding:12px 14px;margin:0 0 12px}.xb-n.tim{border-color:#32469D}.xb-n h3{font-size:21px}.xb-n .xb-w{background:#33479C;color:#fff;border-radius:99px;padding:3px 11px;font:800 13.5px/1.4 Nunito,sans-serif;white-space:nowrap}.xb-n h3 small{font:700 14.5px Nunito,sans-serif;color:#4A5078;margin-left:8px}' +
     '.xb-o{width:24px;height:24px;margin:0;flex:none;accent-color:#32469D;cursor:pointer}.xb-s{position:sticky;bottom:0;z-index:2;background:#fff;border:3px solid #32469D;border-radius:18px;padding:10px 14px;display:grid;gap:8px;box-shadow:0 -4px 16px #0002}.xb-s[hidden]{display:none}.xb-s p{margin:0}.xb-s p:empty{display:none}.xb-b{border-top:1px solid #F2E3A6;padding:9px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 10px;align-items:center}.xb-b:first-of-type{margin-top:8px}.xb-b small{display:block;color:#4A5078;font-size:14px}.xb-p{font-weight:800;border-radius:10px;padding:5px 11px;white-space:nowrap;background:#fff;box-shadow:inset 0 0 0 2px #D5D7E2;color:#4A5078}.xb-p.xg{background:#CDEBD9;color:#12512F;box-shadow:none}.xb-p.xy{background:#FFE88A;color:#4A3A00;box-shadow:none}.xb-p.xr{background:#FBD0CC;color:#8A1B12;box-shadow:none}.xb-a{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.xb-a button{min-height:40px;padding:7px 12px;font-size:14.5px}' +
     '.xb-c{grid-column:1/-1;background:#F4F6FF;border-radius:14px;padding:10px 12px}.xb-c ol{list-style:none;margin:8px 0 0;padding:0}.xb-c li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 6px;padding:7px 0;border-top:1px solid #DCE2F6;overflow-wrap:anywhere}.xb-c li>b{color:#17633F}.xb-c li.s>b,.xb-c li.s i{color:#A3121F}.xb-c i{font-style:normal;font-weight:800}.xb-c li u{text-decoration:none;font-weight:800;color:#17633F}.xb-c img{height:54px;width:auto;border-radius:8px;vertical-align:middle;background:#fff}.xb-c p{margin:0 0 6px}' +
     '.xb select{font:800 16px Nunito,sans-serif;width:100%;min-height:46px;border:2px solid #32469D;border-radius:14px;padding:8px 12px;background:#fff;color:#22264A}.xb label{display:block;font-weight:800;margin:0 0 6px}.xb-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:14px}.xb-k button{border-radius:14px;flex-direction:column;align-items:flex-start;text-align:left}.xb-k small{font-weight:600;color:#4A5078}' +
@@ -46,7 +46,7 @@
   }
   function nap() {
     var a = D ? Promise.resolve() : fetch(ROOT + 'office/days.json').then(function (x) { return x.json(); }).then(function (j) { D = j; }, function () { D = {}; });
-    var b = window.PKC ? Promise.resolve() : new Promise(function (ok) { var s = el('script', { src: ROOT + 'giaovien/cls.js?v=41' }); s.onload = s.onerror = ok; document.head.append(s); });
+    var b = window.PKC ? Promise.resolve() : new Promise(function (ok) { var s = el('script', { src: ROOT + 'giaovien/cls.js?v=42' }); s.onload = s.onerror = ok; document.head.append(s); });
     return Promise.all([a, b]);
   }
   /* → [{ ten, cd, k, bai: [{ t, u, L: các lần nộp, f, b }] }] : các Day của khoá, mới nhất trước, rồi bài khác bé đã nộp */
@@ -66,6 +66,7 @@
     var cho = []; (r.cho || []).forEach(function (x) { if (da[x.u]) return; var b = bai(x.t, x.u); b.cho = 1; b.han = x.han; cho.push(b); });   /* Cambridge đã giao mà bé chưa làm */
     return { day: N, cam: cho.concat(cam) };
   }
+  function tuan(t) { return window.PKC && PKC.week ? PKC.week(t) : ''; }   /* Day 19 → Week 10 (giaovien/cls.js) */
   function mau(b) { return b == null ? '' : b >= .8 - 1e-9 ? 'xg' : b >= .5 ? 'xy' : 'xr'; }
   function caus(c) {
     return el('ol', {}, c.map(function (x) {
@@ -119,7 +120,7 @@
       N.day.forEach(function (n) { n.bai.forEach(function (b) { if (!n.khac) { tong++; if (b.L.length) xong++; } if (b.b != null && b.b < LAI / 100 - 1e-9) thap.push({ g: n.ten, b: b }); }); }); N.cam.forEach(function (b) { if (b.b != null && b.b < LAI / 100 - 1e-9) thap.push({ g: '', b: b }); });
       var than = el('div', { class: 'xb-t' }), nut = el('div', { class: 'xb-l', role: 'group', 'aria-label': 'Lọc bài' }), ds = el('div'), da = function (b) { var y = DG[b.u]; return b.cho || y && !y.nop; }, CH = {}, moiBai = [].concat.apply(N.cam, N.day.map(function (n) { return n.bai; }));
       N.day.forEach(function (n) { n.bai.forEach(function (b) { b.g = n.ten; }); });
-      d.replaceChildren(dau(d, thap.length ? 'read' : 'stars', r.nick || r.ten, [r.nick && r.nick !== r.ten ? r.ten : '', r.lop, String(r.gv || '').replace(/^Ms\. /, 'Ms '), r.buoi ? 'Day ' + r.buoi : ''].filter(Boolean).join(' · ')), than);
+      d.replaceChildren(dau(d, thap.length ? 'read' : 'stars', r.nick || r.ten, [r.nick && r.nick !== r.ten ? r.ten : '', r.lop, String(r.gv || '').replace(/^Ms\. /, 'Ms '), r.buoi ? 'Day ' + r.buoi + (tuan('Day ' + r.buoi) ? ' (' + tuan('Day ' + r.buoi) + ')' : '') : ''].filter(Boolean).join(' · ')), than);
       than.append(khungBoo(Math.max(+r.gr || 0, +o.g || 0)));
       if (r.co) { var cam = el('button', { type: 'button', on: function () { giaoCam(r, cam); } }, 'Giao bài Cambridge cho bé'); than.append(el('div', { class: 'xb-l' }, [cam])); }
       if (!r.co) than.append(el('p', { class: 'er' }, 'Bé chưa có trong danh sách lớp, nên chỉ lấy được link, chưa giao lại trên trang của bé được.'));
@@ -169,7 +170,7 @@
       function veDs() {
         var loai = { all: function () { return true; }, thap: function (b) { return b.b != null && b.b < LAI / 100 - 1e-9; }, da: function (b) { return b.L.length; }, chua: function (b) { return !b.L.length; } }[loc === 'cam' ? 'all' : loc], out = [];
         [].forEach.call(nut.children, function (n) { n.setAttribute('aria-pressed', String(n._l === loc)); });
-        if (loc !== 'cam') N.day.forEach(function (n) { var L = n.bai.filter(loai); if (!L.length) return; var e = el('section', { class: 'xb-n' }, [el('h3', {}, [oTick(L, 'Chọn các bài của ' + n.ten), n.ten, n.cd ? el('small', {}, n.cd) : null, giaoDay(n)])].concat(L.map(function (b) { var x = dong(b, n.ten); x._b = b; return x; }))); e._n = n; out.push(e); });
+        if (loc !== 'cam') N.day.forEach(function (n) { var L = n.bai.filter(loai); if (!L.length) return; var e = el('section', { class: 'xb-n' }, [el('h3', {}, [oTick(L, 'Chọn các bài của ' + n.ten), tuan(n.ten) ? el('span', { class: 'xb-w' }, tuan(n.ten)) : null, n.ten, n.cd ? el('small', {}, n.cd) : null, giaoDay(n)])].concat(L.map(function (b) { var x = dong(b, n.ten); x._b = b; return x; }))); e._n = n; out.push(e); });
         if (N.cam.length) { var C = N.cam.filter(loai); if (C.length) out[loc === 'cam' ? 'unshift' : 'push'](el('section', { class: 'xb-n' }, [el('h3', {}, 'Cambridge, IELTS')].concat(C.map(function (b) { var x = dong(b, ''); x._b = b; return x; })))); }
         ds.replaceChildren.apply(ds, out.length ? out : [el('p', {}, 'Chưa có bài nào ở mục này.')]); veChon();
       }
