@@ -210,7 +210,7 @@ try {
       $b = toi($d); $B = json_decode(kv('bang') ?? '{}', true) ?: []; $hang = function (array $L) use ($b) { foreach ($L as $i => $z) if ($z['id'] === $b['id']) return $i + 1; return 0; };
       ra(['ok' => true, 'thang' => date('n/Y'), 'chung' => array_slice($B['chung'] ?? [], 0, 20), 'hs' => array_slice($B['hs'] ?? [], 0, 20), 'toi' => ve($b), 'h1' => $hang($B['chung'] ?? []), 'h2' => $hang($B['hs'] ?? [])]);
     case 'tatca':   /* mọi Boo có tài khoản. Nhân viên thấy thêm giáo viên và ngày nghỉ để lọc */
-      $b = toi($d); $la = $b['l'] !== 'h'; $cho = json_decode(kv('cho') ?? '{}', true) ?: xepCho(); ra(['ok' => true, 'cap' => CAP, 'bo' => array_map(fn($z) => ve($z) + (isset($cho[$z['id']]) ? ['nha' => nha((int)$cho[$z['id']])] : []) + ($la ? veNv($z) + ['gv' => $z['gv'], 'an' => (int)$z['an']] : []), q('SELECT * FROM boo WHERE hd=1 AND l IN ("h","t") ORDER BY nang+them DESC, id')->fetchAll())]);
+      $b = toi($d); $la = $b['l'] !== 'h'; $cho = json_decode(kv('cho') ?? '{}', true) ?: xepCho(); ra(['ok' => true, 'cap' => CAP, 'bo' => array_map(fn($z) => ve($z) + (isset($cho[$z['id']]) ? ['nha' => nha((int)$cho[$z['id']])] : []) + ($la ? veNv($z) + ['gv' => $z['gv'], 'an' => (int)$z['an']] : []), q('SELECT * FROM boo WHERE hd=1 AND l IN ("h","t") ORDER BY nang+them DESC, id')->fetchAll()), 'vp' => array_map(fn($z) => ve($z), q('SELECT * FROM boo WHERE hd=1 AND l IN ("o","d") ORDER BY l DESC, n')->fetchAll())]);
     case 'lx':
       $b = toi($d); if ($b['l'] !== 'h') loi('Lì xì dành cho học sinh.'); $L = lixi($b); ra(['ok' => true, 'cap' => CAP[(int)$b['cap']], 'cau' => array_map(fn($c) => cauRa($b, $c), $L)]);
     case 'lx_tl':
