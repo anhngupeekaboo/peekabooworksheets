@@ -33,8 +33,11 @@ const draw=c=>{const k=c.join();if(!cache.has(k)){const [p,x0,y0,x1,y1]=c,z=3;ca
 S.crop=(c,text,big=2)=>{
  const list=Array.isArray(c[0])?c:[c],box=h('div',{class:'bk'}),ph=h('div',{class:'bkp',html:text}),pic=h('div',{class:'bkc'});box.append(ph,pic);
  let wid=0;list.forEach(r=>wid=Math.max(wid,r[3]-r[1]));pic.style.maxWidth=Math.round(wid*big)+'px';
+ /* box.mark([[x0,y0,x1,y1,lớp,chữ]…]): tô lên hình trang sách, cùng hệ toạ độ với khung cắt */
+ let hl=[];const layer=()=>{pic.querySelectorAll('.bkm').forEach(e=>e.remove());if(!live)return;const [,x0,y0,x1,y1]=list[0],X=v=>(v/(x1-x0)*100)+'%',Y=v=>(v/(y1-y0)*100)+'%';
+  hl.forEach(m=>pic.append(h('i',{class:'bkm '+m[4],style:`left:${X(m[0]-x0)};top:${Y(m[1]-y0)};width:${X(m[2]-m[0])};height:${Y(m[3]-m[1])}`}),m[5]?h('i',{class:'bkm no',style:`top:${Y((m[1]+m[3])/2-y0)}`},m[5]):''))};box.mark=a=>{hl=a;layer()};
  let live=false;S.on(()=>{const on=!!S.pdf;if(on===live&&on)return;live=on;pic.innerHTML='';box.classList.toggle('on',on);if(!on)return;
-  list.forEach(r=>{const cv=h('canvas',{role:'img','aria-label':'Trang sách '+r[0]});pic.append(cv);draw(r).then(s=>{cv.width=s.width;cv.height=s.height;cv.getContext('2d').drawImage(s,0,0);cv.dataset.ok='1'}).catch(()=>{pic.innerHTML='';box.classList.remove('on')})})});
+  list.forEach(r=>{const cv=h('canvas',{role:'img','aria-label':'Trang sách '+r[0]});pic.append(cv);draw(r).then(s=>{cv.width=s.width;cv.height=s.height;cv.getContext('2d').drawImage(s,0,0);cv.dataset.ok='1'}).catch(()=>{pic.innerHTML='';box.classList.remove('on')})});layer()});
  return box};
 /* cả một trang sách, khoảng 216 dpi: dùng để in (in-bai/) */
 S.page=async p=>{const v=(await S.pdf.getPage(p)).getViewport({scale:1});return draw([p,0,0,v.width,v.height])};

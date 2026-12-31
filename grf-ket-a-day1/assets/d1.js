@@ -126,6 +126,30 @@ LOP.instant=(box,data,start=1)=>{
   box.append(res,h('button',{class:'btn ghost',type:'button',onclick:draw},'⟲ Làm lại'))};
  draw()};
 /* ---------------- bài dạy trên lớp ---------------- */
+/* quiz từng câu, hai cột: hình trang sách bên trái, câu hỏi bên phải. Chọn xong hiện ngay đúng sai, vì sao A B C đúng hoặc sai, và tô chỗ đáp án trên trang sách.
+   item: {bk, ph, q, opts, a, hl:[[x0,y0,x1,y1]…], tr:{lựa chọn sai:[…]}, y:[3 lời giải thích], say} */
+LOP.quiz=(root,D)=>{
+ const it=D.items,N=it.length,dir=D.dir||'',crops=new Map();let ans=[],cur=0;
+ const box=h('div',{class:'qz'}),prn=h('div',{class:'qzp'});root.append(box,prn);
+ const hush=()=>{document.querySelectorAll('audio').forEach(a=>a.pause());PK.player&&PK.player.pause()};
+ const crop=d=>{const k=d.bk.join();if(!crops.has(k))crops.set(k,SACH.crop(d.bk,d.ph,3));return crops.get(k)};
+ const go=k=>{hush();cur=k;draw();if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'})};
+ const draw=()=>{box.innerHTML='';const score=ans.filter((a,k)=>a===it[k].a).length;
+  const bars=h('div',{class:'qzb'},it.map((d,k)=>h('button',{type:'button',class:(ans[k]===undefined?'':ans[k]===d.a?'ok':'bad')+(k===cur?' cur':''),'aria-label':'Câu '+(k+1),disabled:ans[k]===undefined&&k!==ans.length,onclick:()=>go(k)})));
+  box.append(h('div',{class:'qzt'},bars,h('span',{},cur<N?'Câu '+(cur+1)+'/'+N:'Xong')));
+  if(cur>=N){box.append(h('div',{class:'qze'},h('p',{},'Đúng '+score+'/'+N+' câu'),h('button',{class:'btn',type:'button',onclick:()=>{ans=[];go(0)}},'⟲ Làm lại')));
+   try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{el:root,label:'Pre-reading',stage:'final',score,total:N}}))}catch(e){}return}
+  const d=it[cur],p=ans[cur],on=p!==undefined,pic=crop(d);
+  pic.mark(on?[...d.hl.map((r,k)=>[...r,'hl',k===d.hl.length-1?ABC[d.a]:'']),...(p!==d.a&&d.tr&&d.tr[p]||[]).map(r=>[...r,'tr'])]:[]);
+  const ops=h('div',{class:'qzo'},d.opts.map((o,j)=>h('button',{type:'button',class:'qo'+(!on?'':j===d.a?' ok':j===p?' bad':''),disabled:on,onclick:()=>pick(j)},h('b',{},ABC[j]),h('span',{html:o}),on&&j===d.a?h('em',{},'✓ Đúng'):on&&j===p?h('em',{},'✗ Sai'):null,on?h('small',{html:d.y[j]}):null)));
+  const nx=h('button',{class:'btn qzn',type:'button',hidden:!on,onclick:()=>go(cur+1)},cur<N-1?'Câu tiếp →':'Xem điểm');
+  box.append(h('div',{class:'qz2'},h('div',{class:'qzl'},pic),h('div',{},h('div',{class:'qzq'},sayBtn(d,dir,cur+1),h('p',{},d.q)),ops,nx)))};
+ const pick=j=>{if(cur>=N||ans[cur]!==undefined)return;ans[cur]=j;draw();const n=box.querySelector('.qzn');n.scrollIntoView({behavior:'smooth',block:'nearest'});n.focus({preventScroll:true})};
+ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,audio'))return;const j=e.key.length===1?'abc'.indexOf(e.key.toLowerCase()):-1;
+  if(j>=0)pick(j);else if(e.key==='ArrowRight'&&ans[cur]!==undefined)go(cur+1);else if(e.key==='ArrowLeft'&&cur>0)go(cur-1)});
+ /* In đáp án: đủ mọi câu, chỉ hiện khi in */
+ D1.ALL.push(it.map((d,k)=>({lock:()=>{},reveal:()=>{if(prn.children[k])return;prn.append(h('div',{class:'q'},h('p',{},h('b',{},(k+1)+'. '),h('span',{html:d.q}),h('small',{},'  ('+d.ph.replace('📖 ','')+')')),d.opts.map((o,j)=>h('p',{class:j===d.a?'dung':''},h('b',{},ABC[j]+(j===d.a?' ✓ ':' ')),h('span',{html:o+' · '+d.y[j]})))))}})));
+ draw()};
 LOP.run=(root,D)=>{
  const N=D.items.length,dir=D.dir||'',first=D.start||1;
  let ans=Array(N).fill(-1),shown=Array(N).fill(false),hinted=Array(N).fill(false),submitted=false,cur=0;
