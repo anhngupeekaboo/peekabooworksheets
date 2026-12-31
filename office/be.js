@@ -46,7 +46,7 @@
   }
   function nap() {
     var a = D ? Promise.resolve() : fetch(ROOT + 'office/days.json').then(function (x) { return x.json(); }).then(function (j) { D = j; }, function () { D = {}; });
-    var b = window.PKC ? Promise.resolve() : new Promise(function (ok) { var s = el('script', { src: ROOT + 'giaovien/cls.js?v=44' }); s.onload = s.onerror = ok; document.head.append(s); });
+    var b = window.PKC ? Promise.resolve() : new Promise(function (ok) { var s = el('script', { src: ROOT + 'giaovien/cls.js?v=45' }); s.onload = s.onerror = ok; document.head.append(s); });
     return Promise.all([a, b]);
   }
   /* → [{ ten, cd, k, bai: [{ t, u, L: các lần nộp, f, b }] }] : các Day của khoá, mới nhất trước, rồi bài khác bé đã nộp */
@@ -109,7 +109,7 @@
   function giaoCam(r, nut) {
     var s = ai(), mo = function () { nut.disabled = false; PKTeach.assign({ lop: r.lop, be: { ten: r.ten, k: r.nick } }); };
     if (!doc(sessionStorage, 'pk-office') && !doc(sessionStorage, 'pk-portal')) sessionStorage.setItem(s[2] ? 'pk-office' : 'pk-portal', JSON.stringify(s[2] ? { u: s[0], p: s[1] } : [s[0], s[1]]));
-    if (window.PKTeach) return mo(); nut.disabled = true; var c = el('script', { src: ROOT + 'assign/teach.js?v=29' }); c.onload = mo; c.onerror = function () { nut.disabled = false; }; document.head.append(c);
+    if (window.PKTeach) return mo(); nut.disabled = true; var c = el('script', { src: ROOT + 'assign/teach.js?v=30' }); c.onload = mo; c.onerror = function () { nut.disabled = false; }; document.head.append(c);
   }
 
   function mo(o) {
