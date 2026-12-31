@@ -113,12 +113,10 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 
 - `assign/nop-truoc.js` (do `lookup/lookup.js` nạp trên mọi trang, phiếu handout nạp qua `flyers-c-handouts/handout.js`): nút xem bài mẫu ẩn tới khi bé nộp từ 10 từ (hoặc gửi ảnh), Speaking Cambridge ẩn tới khi thu âm, nút xem đáp án chỉ mở khi đã kiểm tra và làm ít nhất một nửa. Giáo viên, văn phòng đã đăng nhập thì không áp dụng.
 - `assign/lap-dan-y.js`: bảng Verbs, Place, Feeling và khung Lưu ý, tự hiện ở mọi bài story. Sửa câu Lưu ý ở biến `LUU_Y`.
-- `assign/viet.js` gắn lên đầu trường `de` hai dòng `[Lần 1: 6 từ, …]` và `[Planning: …]`; `office/baiviet.js` (`tachDe`) đọc lại để hiện cảnh báo và bảng cho giáo viên. Không cần đổi Apps Script.
+- `assign/viet.js` gắn lên đầu trường `de` hai dòng `[Lần 1: 6 từ, …]` và `[Planning: …]`; `office/baiviet.js` (`tachDe`) đọc lại để hiện cảnh báo và bảng cho giáo viên. Không cần đổi Apps Script. Mẫu tin nhắn nằm ở biến `MAU`.
 - Học sinh xem bài chữa (`PKViet.bai` trong `assign/viet.js`): lỗi gạch đỏ có số ngay trên bài, chữ đúng màu xanh, danh sách giải thích, nhận xét. Link gửi Zalo (`bai-viet/`) có thêm khung Đề bài (ảnh, chữ của đề, planning); chữ của đề lấy từ trường `de` của lệnh `bv_xem`, chưa có thì chỉ hiện ảnh.
 - Giáo viên bấm Gửi học sinh mà chưa gạch lỗi nào: web tìm lỗi trước, giáo viên xem lại rồi bấm gửi lần nữa.
 - Tìm lỗi bỏ qua tiếng Anh Mỹ (Mom, color…): danh sách `MY`, `laMy` trong `office/baiviet.js`. Bài đã gửi vẫn sửa và gửi lại được; bài gửi trong 24 giờ hiện dưới danh sách chưa chữa.
-- `office/nhanxet.js`: mẫu nhận xét KET Writing Part 7 và Flyers story (điểm mạnh, cần sửa, nâng cấp), soạn bằng luật theo chữ bé viết và lỗi đang gạch, không xem được tranh. Flyers ngắn hơn: tối đa 4 lỗi, 2 gợi ý chọn sẵn. Chủ đề, tiêu đề, câu when/while ở biến `CD`.
-- Nút Soạn tin gửi nhóm lớp (`tinNhom` trong `office/baiviet.js`): gom link bài đã chữa theo từng bé.
 - Bài viết thứ hai trong cùng một đề Cambridge gửi với đuôi `/w2` để không ghi đè bài đầu.
 
 ## Peekaboo Kids (bài chuyển từ Wordwall)

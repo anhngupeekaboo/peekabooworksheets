@@ -61,22 +61,26 @@
   var tachDe = function (t) { return PKViet.tachDe(t); }, vePlan = function (t) { return PKViet.vePlan(t); }, tranh = function (u) { return PKViet.tranh(u); };   /* dùng chung với trang của học sinh: assign/viet.js */
   function laStory(x) { var t = PKViet.tenBai(x.bai), d = tachDe(x.de).de; if (/three pictures/i.test(d) || /Part 7/i.test(t)) return true; return !/e-?mail/i.test(t) && /\bstory\b/i.test(t + ' ' + d); }
 
-  /* 📣 tin gửi nhóm lớp: gom link các bài đã chữa theo từng bé. L: các bài đã chữa của một lớp */
-  function tinNhom(L) {
-    var story = L.every(laStory), T = {}, thu = []; L.slice().reverse().forEach(function (x) { var k = x.ten; if (!T[k]) { T[k] = []; thu.push(k); } T[k].push(x); });
-    return '[SỬA BÀI WRITING' + (story ? ' PART 7' : '') + '] - Ms gửi bài của các con đã sửa kèm theo nhận xét và hướng dẫn cách phát triển câu, các con xem lại để các bài viết sau tốt hơn nữa nha. Còn các bạn chưa nộp bài cố gắng hoàn thành sớm nhé.\n\n' + thu.map(function (k) {
-      var a = T[k], n = a[0].nick || a[0].ten.split(' ').pop(); return n.toUpperCase() + '\n' + a.map(function (x) { return (a.length > 1 ? '- ' : '') + 'Bài viết "' + PKViet.tenBai(x.bai) + '" của ' + n + ' đã được chữa. Xem tại đây: ' + linkCua(x); }).join('\n');
-    }).join('\n\n');
-  }
-  function khungNhom(DS) {
-    var lops = {}, ngay = 0, chon = '', W = el('div', { class: 'bv-s', style: 'margin:0 0 14px' }), ta = el('textarea', { style: 'min-height:260px', 'aria-label': 'Tin gửi nhóm lớp' }), nut = {}, tin = el('small', { role: 'status' });
-    DS.forEach(function (x) { if (x.xong) lops[x.lop] = 1; }); lops = Object.keys(lops).sort(); if (lops.length === 1) chon = lops[0];
-    function nayNgay(x) { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }; d.setDate(d.getDate() - ngay); return x.xong.slice(0, 10) >= d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
-    function ve() { Object.keys(nut).forEach(function (k) { nut[k].setAttribute('aria-pressed', String(+k === ngay)); }); var a = DS.filter(function (x) { return x.xong && x.lop === chon && nayNgay(x); }); ta.value = a.length ? tinNhom(a) : ''; ta.hidden = cp.hidden = !a.length; tin.textContent = !chon ? 'Chọn lớp để web soạn tin.' : a.length ? a.length + ' bài đã chữa. Sửa thêm được trước khi copy.' : 'Lớp này chưa có bài nào được chữa trong khoảng này.'; }
-    var s = el('select', { 'aria-label': 'Chọn lớp' }, [el('option', { value: '' }, 'Chọn lớp')].concat(lops.map(function (l) { return el('option', { value: l }, l); }))); s.value = chon; s.onchange = function () { chon = s.value; ve(); };
-    [[0, 'Chữa hôm nay'], [6, '7 ngày qua']].forEach(function (n) { nut[n[0]] = el('button', { type: 'button', class: 'bv-b bv-m', onclick: function () { ngay = n[0]; ve(); } }, n[1]); });
-    var cp = el('button', { type: 'button', class: 'bv-b y', onclick: function () { copy(ta.value, this); } }, 'Copy tin');
-    W.append(el('b', {}, 'Tin gửi nhóm lớp'), el('div', { class: 'bv-r', style: 'margin:0' }, [s, nut[0], nut[6]]), tin, ta, el('div', {}, cp)); ve(); return W;
+  /* 💬 câu nhắn mẫu cho bài story: [tên ngắn, câu gửi học sinh, còn thiếu trong bài?]. Web đánh dấu sẵn điều bài chưa có, giáo viên bỏ hoặc chọn thêm */
+  function than0(t) { var a = t.trim().split(/\n+/); return coTua(t) ? a.slice(1).join(' ') : a.join(' '); }
+  function coTua(t) { var a = t.trim().split(/\n+/); return a.length > 1 && a[0].split(/\s+/).length <= 8 && !/[.!?]$/.test(a[0].trim()); }
+  function dem2(t, re) { var m = {}; (t.toLowerCase().match(re) || []).forEach(function (w) { m[w] = 1; }); return Object.keys(m).length; }
+  var MAU = [
+    ['Đặt tiêu đề', 'Viết xong, em đặt tiêu đề cho câu chuyện.', function (t) { return !coTua(t); }],
+    ['Câu đầu tả bối cảnh', 'Câu đầu tả bối cảnh, dùng thì quá khứ tiếp diễn: S + was/were + V-ing. Ví dụ: Tom was playing in the park.', function (t) { return !/\b(was|were)(n[’']t)?\s+(\w+\s+)?(?!(?:morning|evening|something|nothing|anything|everything|interesting|boring|exciting|amazing|surprising|king|ring|spring|string|thing|building|wedding|ceiling)\b)\w+ing\b/i.test(than0(t).split(/[.!?]/)[0]); }],
+    ['Đặt tên nhân vật chính', 'Em đặt tên cho nhân vật chính, ví dụ Tom, Anna.', function (t) { return !/[a-z,]\s+(?!(?:I|English|Vietnam|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)[A-Z][a-z]+/.test(than0(t)) && !/(^|[.!?]\s+)(?!(?:The|They|Then|There|This|That|He|She|It|We|One|Once|Last|First|Finally|Suddenly|After|Before|When|While|But|And|So|In|On|At|My|His|Her|Their|Yesterday|Next|Later|Now|You|Some|All|A|An)\b)[A-Z][a-z]+\s+(was|were|is|and|had|went|saw|wanted|\w+ed)\b/.test(than0(t)); }],
+    ['First, Then, Next, Finally, Suddenly', 'Em dùng First, Then, Next, Finally để kể theo thứ tự, dùng Suddenly khi có chuyện bất ngờ.', function (t) { return dem2(t, /\b(first|then|next|after that|suddenly|finally|in the end)\b/g) < 2; }],
+    ['and, but, or', 'Em dùng từ nối and, but, or để nối ý.', function (t) { return dem2(t, /\b(and|but|or|so|because)\b/g) < 2; }],
+    ['while, when', 'Em dùng while, when khi có 2 hành động. Ví dụ: Tom was playing when it started to rain.', function (t) { return !/\b(while|when)\b/i.test(t); }],
+    ['Kiểm tra độ chính xác', 'Em kiểm tra lại động từ, chính tả, dấu câu trước khi nộp bài nhé.', function () { return true; }]
+  ];
+  function nhanMau(x, nx) {
+    var chon = MAU.map(function (m) { return x.txt.trim() ? m[2](x.txt) : false; }), xem = el('div', { class: 'bv-tn' }), o = el('div', { class: 'bv-r', style: 'margin-top:8px' });
+    function tin() { var a = MAU.filter(function (m, i) { return chon[i]; }).map(function (m) { return '- ' + m[1]; }); return a.length ? 'Chào ' + (x.nick || x.ten.split(' ').pop()) + ', để câu chuyện hay hơn, em nhớ nhé:\n' + a.join('\n') : ''; }
+    function ve() { xem.textContent = tin() || 'Chọn ít nhất một ý ở trên.'; them.disabled = chep.disabled = !tin(); }
+    MAU.forEach(function (m, i) { var b = el('button', { type: 'button', class: 'bv-b bv-m', 'aria-pressed': String(chon[i]), onclick: function () { chon[i] = !chon[i]; b.setAttribute('aria-pressed', String(chon[i])); ve(); } }, m[0]); o.append(b); });
+    var them = el('button', { type: 'button', class: 'bv-b', onclick: function () { var t = tin(), c = nx.value.trim(); if (c.indexOf(t) >= 0) return; nx.value = (c ? c + '\n' : '') + t; if (nx.value.length > 1500) nx.value = nx.value.slice(0, 1500); nx.style.height = 'auto'; nx.style.height = nx.scrollHeight + 6 + 'px'; } }, 'Thêm vào nhận xét'), chep = el('button', { type: 'button', class: 'bv-b', onclick: function () { copy(tin(), this); } }, 'Copy tin nhắn');
+    ve(); return el('div', { class: 'bv-s' }, [el('b', {}, 'Mẫu tin nhắn cho bài story'), el('small', {}, x.txt.trim() ? 'Đã chọn sẵn những ý bài này còn thiếu. Bấm để bỏ hoặc chọn thêm.' : 'Bấm để chọn ý cần nhắn.'), o, xem, el('div', { class: 'bv-r', style: 'margin-top:4px' }, [them, chep])]);
   }
 
   /* bài sau khi sửa, kèm vị trí từng chỗ sửa trong bài mới: để kiểm tra chữ giáo viên sửa có đúng không */
@@ -105,7 +109,6 @@
       W.append(el('h2', {}, 'Bài viết của học sinh'), el('div', { class: 'bv-n', role: 'group', 'aria-label': 'Lọc bài' }, ['c', 'l', 'x'].map(function (k) {
         return el('button', { type: 'button', 'aria-pressed': String(loc === k), onclick: function () { loc = k; ds(); } }, [el('b', {}, String(L.filter(function (x) { return loaiCua(x) === k; }).length)), T[k]]); })));
       var f = el('div', { class: 'bv-f' }); if (gvs.length > 1) f.append(chon('Mọi giáo viên', gvs, gv, function (v) { gv = v; lop = ''; })); f.append(chon('Mọi lớp', duy('lop', DS.filter(function (x) { return !gv || x.gv === gv; })), lop, function (v) { lop = v; })); W.append(f);
-      if (DS.some(function (x) { return x.xong; })) { var oN = el('div'), bN = el('button', { type: 'button', class: 'bv-b', 'aria-expanded': 'false', onclick: function () { var m = !oN.firstChild; oN.textContent = ''; bN.setAttribute('aria-expanded', String(m)); if (m) oN.append(khungNhom(L)); } }, 'Soạn tin gửi nhóm lớp'); f.append(bN); W.append(oN); }
       var a = L.filter(function (x) { return loaiCua(x) === loc; });
       var nay = loc === 'x' ? [] : L.filter(function (x) { return x.xong && Date.now() - new Date(x.xong.replace(' ', 'T')) < 864e5; }).sort(function (p, q) { return p.xong < q.xong ? 1 : -1; });
       function gan() { if (nay.length) W.append(el('h3', { style: 'margin:20px 0 8px' }, 'Vừa gửi học sinh, cần sửa thì mở lại'), el('div', { class: 'bv-l' }, nay.map(the))); }
@@ -122,7 +125,7 @@
     }
 
     function chua(x) {
-      var cach = x.cach === 'Sửa trên lớp' ? 'lop' : x.cach ? 'ngay' : '', loi = x.loi.map(function (l) { return { i: l.i, s: l.s, d: l.d, g: l.g }; }), a = -1, b = -1, ban = false, daTim = false, NX = null, coChu = !!x.txt.trim(), anh = [];
+      var cach = x.cach === 'Sửa trên lớp' ? 'lop' : x.cach ? 'ngay' : '', loi = x.loi.map(function (l) { return { i: l.i, s: l.s, d: l.d, g: l.g }; }), a = -1, b = -1, ban = false, daTim = false, coChu = !!x.txt.trim(), anh = [];
       W.textContent = ''; scrollTo(0, 0);
       var tx = el('div', { class: 'bv-tx', lang: 'en' }), sua = el('div'), dsL = el('div'), nhac = el('div'), err = el('p', { class: 'bv-er', role: 'alert' }), ok = el('p', { class: 'bv-ok', role: 'status' }), than = el('div');
       var tu = [], re = /\S+/g, m; while ((m = re.exec(x.txt))) { var t = m[0], d0 = t.match(/^[("'“‘\[]*/)[0].length, d1 = t.slice(d0).match(/[)"'”’\],.!?;:]*$/)[0].length; if (d0 + d1 >= t.length) { d0 = d1 = 0; } tu.push([m.index + d0, m.index + t.length - d1]); }
@@ -146,7 +149,7 @@
           co ? el('button', { type: 'button', class: 'bv-b', onclick: function () { loi = loi.filter(function (l) { return l !== co; }); xong(); } }, 'Bỏ lỗi này') : null, el('button', { type: 'button', class: 'bv-b', onclick: xong }, 'Đóng')])]));
       }
       function veLoi() {
-        nhac.textContent = ''; dsL.textContent = ''; if (NX) NX.moi(); dsL.append(el('p', {}, el('b', {}, loi.length ? 'Đã đánh dấu ' + loi.length + ' lỗi' : 'Chưa có lỗi nào được đánh dấu')));
+        nhac.textContent = ''; dsL.textContent = ''; dsL.append(el('p', {}, el('b', {}, loi.length ? 'Đã đánh dấu ' + loi.length + ' lỗi' : 'Chưa có lỗi nào được đánh dấu')));
         loi.forEach(function (l) { dsL.append(el('div', { class: 'bv-e' }, [el('div', {}, [el('del', { lang: 'en' }, l.s), l.d ? ' → ' : '', l.d ? el('ins', { lang: 'en' }, l.d) : null, l.g ? el('div', {}, el('small', {}, l.g)) : null]), el('button', { type: 'button', onclick: function () { mo(l); sua.scrollIntoView({ block: 'center' }); } }, 'Sửa'), el('button', { type: 'button', 'aria-label': 'Bỏ lỗi ' + l.s, onclick: function () { loi = loi.filter(function (k) { return k !== l; }); a = b = -1; sua.textContent = ''; veBai(); veLoi(); } }, 'Bỏ')])); });
       }
       /* gạch thêm lỗi LanguageTool tìm được, trả về số lỗi mới */
@@ -198,8 +201,7 @@
       if (D.de.trim()) trai.append(el('details', {}, [el('summary', { style: 'cursor:pointer;font-weight:800;color:#33479C' }, 'Xem đề bài'), el('p', { class: 'bv-de' }, D.de)]));
       if (cach) {
         if (cach === 'lop') phai.append(el('label', {}, ['Ghi chú sửa trên lớp', note]), el('div', { class: 'bv-r', style: 'margin:8px 0 14px' }, el('button', { type: 'button', class: 'bv-b', onclick: function () { var t = this; luu({ cach: 'lop', note: note.value }, t).then(function (r) { if (r) { t.disabled = false; t.textContent = 'Lưu ghi chú'; ok.textContent = 'Đã lưu ghi chú.'; } }); } }, 'Lưu ghi chú')));
-        phai.append(el('label', {}, ['Nhận xét cho học sinh' + (cach === 'lop' ? ' (không bắt buộc)' : ''), nx])); if (laStory(x) && coChu && window.PKNX) { var cuTin = ''; NX = PKNX.hop({ x: x, pl: D.pl, loi: function () { return loi; }, vao: function (t) {
-          var c = nx.value.trim(); if (!t || c.indexOf(t) >= 0) return; nx.value = (cuTin && c.indexOf(cuTin) >= 0 ? c.replace(cuTin, function () { return t; }) : (c ? c + '\n\n' : '') + t).slice(0, 1500); cuTin = t; nx.style.height = 'auto'; nx.style.height = nx.scrollHeight + 6 + 'px'; nx.scrollIntoView({ block: 'center' }); } }); phai.append(NX.o); }
+        phai.append(el('label', {}, ['Nhận xét cho học sinh' + (cach === 'lop' ? ' (không bắt buộc)' : ''), nx])); if (laStory(x)) phai.append(nhanMau(x, nx));
         var CA = PKViet.chonAnh(anh, 'Up ảnh đã sửa', 'bv-b', function () {}, function (t) { err.textContent = t; });
         phai.append(el('div', { style: 'margin-top:14px' }, [el('b', {}, 'Ảnh đã sửa cho học sinh'), el('div', { class: 'bv-r', style: 'margin-top:6px' }, [CA.nut, el('small', {}, x.nGv ? 'Up ảnh mới thì thay ảnh cũ.' : 'Không bắt buộc, tối đa 3 ảnh.')]), CA.chon, CA.o]));
         if (x.nGv) phai.append(PKViet.hienAnh(o.EP, x.id, 'gv', x.nGv));
