@@ -55,11 +55,14 @@ for lv in ('ket', 'pet'):
         for i, (a, b) in enumerate([(1, 15), (16, 30)], 1): DECKS[f'{lv}-{x}-2026-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i} · 2026', 'slide', f'{lv}-{x}-2026', a, b)
 
 
-# GRF KET 30 Day: mỗi đề Speaking một bộ slide riêng (bìa, Part 1, Part 2, Questions, trang kết); Test 1 học Day 1–2, Test 2 Day 3–4, Test 3 Day 5–6 của từng phần
-KET_TESTS = 'a'
-for x in KET_TESTS:
-    for i in (1, 2, 3):
-        for j in (1, 2, 3): DECKS[f'grf-ket-{x}{i}-t{j}'] = (f'GRF KET {x.upper()}{i} · Speaking Test {j}', 'slide', f'grf-ket-{x}', 10 * i + 2 * j - 11, 10 * i + 2 * j - 10)
+# GRF KET 30 Day: cả khoá 3 đề Speaking, mỗi phần 10 Day một đề (bìa, Part 1, Part 2, Questions, trang kết).
+# {tên cấp trong file video: {phần: (bộ trong file video, đề số)}}; lpweb_extra.videos() chỉ giữ video của các đề này
+KET_PICK = {'GRF KET A': {'A1': ('A1', 1), 'A2': ('A2', 1), 'A3': ('A3', 1)}}
+KET_DECKS = set()
+for lv, P in KET_PICK.items():
+    for i, u in enumerate(P, 1):
+        k = lv.lower().replace(' ', '-')[:-1] + u.lower(); KET_DECKS.add(k)
+        DECKS[k] = (f'{lv[:-1]}{u} · Speaking', 'slide', lv.lower().replace(' ', '-'), 10 * i - 9, 10 * i)
 
 
 # Cấp chưa có ảnh slide, chỉ có video mẫu: mã: (tên, cấp độ, từ Day, tới Day, tiền tố thư mục Day hoặc '')
@@ -68,7 +71,8 @@ KET30 = 'abc'   # khoá GRF KET đã xếp lại 30 Day: mỗi phần 10 Day n�
 for x in 'abc':
     for lv in ('ket', 'pet'):
         for i, (a, b) in enumerate([(1, 14), (15, 30)], 1): VIDEOS[f'{lv}-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i}', f'{lv}-{x}', a, b, '')
-    for i in (1, 2, 3): VIDEOS[f'grf-ket-{x}{i}'] = (f'GRF KET {x.upper()}{i}', f'grf-ket-{x}') + ((10 * i - 9, 10 * i, '') if x in KET30 else (1, 30, f'grf-ket-{x}{i}'))
+    for i in (1, 2, 3):
+        if f'grf-ket-{x}{i}' not in DECKS: VIDEOS[f'grf-ket-{x}{i}'] = (f'GRF KET {x.upper()}{i}', f'grf-ket-{x}') + ((10 * i - 9, 10 * i, '') if x in KET30 else (1, 30, f'grf-ket-{x}{i}'))
 
 
 def count(key):
@@ -115,9 +119,7 @@ def build(videos=None):
     def vids(k, lv):
         if k.startswith('grf-movers-b-24-'): return [[x['title'], x['url']] for x in X.speaking24() if x['unit'].lower() == k[-2:]]
         if '-2026-' in k: return [[x['title'], x['url']] for x in X.speaking26(lv) if x['unit'].lower() == k[-2:]]
-        t = re.search(r'-t(\d)$', k)   # GRF KET: bộ slide của một đề chỉ kèm video của đề đó, nhãn bỏ chữ "Test n"
-        u = k.split('-')[-2 if t else -1].upper()
-        v = [[x['title'].partition(' · ')[2] if t else x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == u and (not t or x['title'].startswith(f'Test {t[1]} · '))] if videos is not None else []
+        v = [[x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == k.split('-')[-1].upper()] if videos is not None else []
         return sorted(v, key=lambda x: x[0] if re.match('Part|Test', x[0]) else '') or old.get(k, {}).get('v')
     for k, (t, kind, lv, a, b) in DECKS.items():
         if not count(k): continue
