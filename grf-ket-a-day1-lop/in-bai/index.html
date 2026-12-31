@@ -49,7 +49,7 @@ body{margin:0;background:#fff9de;font:600 17px/1.5 Nunito,system-ui,sans-serif;c
 </main>
 <div id="sheet" aria-hidden="true"></div>
 <script src="../assets/peek.js?v=1"></script>
-<script src="../assets/sach.js?v=3"></script>
+<script src="../assets/sach.js?v=4"></script>
 <script>
 const BO=[
  {id:'r1',ten:'While-reading',mo:'Lesson · Daily life',tr:[12,13]},
@@ -62,7 +62,7 @@ SACH.panel($('mo'));
 let ban=false;
 const logo=cls=>{const i=new Image();i.className=cls;i.alt='';i.src=LOGO;return i};
 async function inBo(bo,b){
- if(ban||!SACH.pdf||!(await PKPrintLock.ask()))return;ban=true;const t=b.textContent,s=$('sheet');s.textContent='';
+ if(ban||!bo.tr.every(SACH.co)||!(await PKPrintLock.ask()))return;ban=true;const t=b.textContent,s=$('sheet');s.textContent='';
  try{const cho=[];for(const p of bo.tr){b.textContent='Đang chuẩn bị trang '+p+'…';const c=await SACH.page(p),i=new Image();i.className='p';i.alt='';i.src=c.toDataURL('image/jpeg',.92);const w=logo('wm'),d=h('div',{class:'pg'});d.dataset.p=p;d.append(i,w);s.append(d);cho.push(i.decode(),w.decode())}
   await Promise.all(cho);   /* logo chưa tải được thì không in */
   const ten=document.title;document.title='GRF KET A Day 1 '+bo.mo.split(' ')[0]+' '+bo.ten;window.print();setTimeout(()=>document.title=ten,1500)}
@@ -73,7 +73,7 @@ window.addEventListener('afterprint',()=>$('sheet').textContent='');
 addEventListener('load',()=>{const e=location.hash&&$(location.hash.slice(1));if(e)e.scrollIntoView()});
 BO.forEach(bo=>{const b=h('button',{class:'btn',type:'button',id:'in-'+bo.id},'🖨 Print'),tr=h('div',{class:'tr'});b.onclick=()=>inBo(bo,b);
  $('ds').append(h('section',{class:'bo',id:bo.id},h('h2',{},bo.ten),h('p',{},bo.mo+' · Page '+bo.tr.join('–')),b,tr));
- let co=null;SACH.on(()=>{const on=!!SACH.pdf;b.disabled=!on||!!gv();if(on===co)return;co=on;tr.textContent='';if(on)bo.tr.forEach(p=>{const c=h('canvas',{role:'img','aria-label':'Page '+p}),f=h('figure',{},c,h('figcaption',{},'Page '+p));f.append(logo('l'));tr.append(f);SACH.page(p).then(s=>{c.width=s.width/3;c.height=s.height/3;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s,0,0,c.width,c.height);c.dataset.ok='1'}).catch(()=>f.remove())})})});
+ let co=null;SACH.on(()=>{const on=bo.tr.every(SACH.co);b.disabled=!on||!!gv();if(on===co)return;co=on;tr.textContent='';if(on)bo.tr.forEach(p=>{const c=h('canvas',{role:'img','aria-label':'Page '+p}),f=h('figure',{},c,h('figcaption',{},'Page '+p));f.append(logo('l'));tr.append(f);SACH.page(p).then(s=>{c.width=s.width/3;c.height=s.height/3;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s,0,0,c.width,c.height);c.dataset.ok='1'}).catch(()=>f.remove())})})});
 </script>
 </body>
 </html>
