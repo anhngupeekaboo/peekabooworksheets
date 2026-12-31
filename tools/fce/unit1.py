@@ -8,12 +8,13 @@ import build_ws as W, ws_a, data_a1 as D
 PC, ROOT, e, sec, en = W.PC, W.ROOT, html.escape, W.sec, W.en
 SITE = 'https://anhngupeekaboo.github.io/peekabooworksheets/'
 W.last = lambda b: 5
-CSS = ('<style>.opn{border-top:1px solid #ffe58a;padding:10px 0}.opn:first-child{border:0}.opn p{margin:0 0 6px}.opn textarea{width:100%;box-sizing:border-box;min-height:64px;border:3px solid #ffd84d;border-radius:12px;padding:8px 12px;font:700 17px/1.6 Nunito,sans-serif;color:#33479e;background:#fffdf3;resize:vertical}'
+CSS = ('<style>.zbar a.home,.zbar .zoom,.zbar .prt{flex:none}.zbar .prt{white-space:nowrap}'
+       '@media(max-width:560px){.zbar{gap:6px}.zbar a.home{font-size:14px;padding:7px 10px}#zreset,.zbar .prt span{display:none}.zoom span{min-width:44px!important}.zbar .prt{margin:0;padding:0;width:40px;height:38px;font-size:18px;background:#fff}}'
        '.ev{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:10px 14px;margin:0 0 12px}.ev p{margin:0 0 8px;font-weight:800}.sen{display:block;width:100%;text-align:left;border:0;background:none;font:700 17px/1.6 Nunito,sans-serif;color:#33304a;padding:6px 10px;border-radius:10px;cursor:pointer;min-height:44px}'
        '.sen:hover{background:#fff5cc}.sen[aria-pressed=true]{background:#dbe5ff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.ev.ok .sen[aria-pressed=true],.sen.right{background:#c9f4da}.ev.bad .sen[aria-pressed=true]:not(.right){background:#ffdada}'
        '.two .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.q .opts:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}'
-       '.hq{display:flex;gap:14px;align-items:center;justify-content:space-between}.hq svg{width:96px;height:96px;flex:none}.sbt{margin-top:8px}'
-       '@media print{.opn textarea{min-height:52px;border-width:1.5px;background:none;resize:none}.sen{min-height:0;padding:2px 6px}.opn,.ev{break-inside:avoid}.mod[hidden]{display:none!important}}</style>')
+       '.hq{display:flex;gap:14px;align-items:center;justify-content:space-between}.hq svg{width:96px;height:96px;flex:none}'
+       '@media print{.sen{min-height:0;padding:2px 6px}.ev{break-inside:avoid}}</style>')
 
 # ------------------------------------------------------------------ Day 1
 UNIT = ['anxiety', 'approach', 'at least', 'at once', 'celebrate', 'community', 'consequence', 'contribute', 'demanding', 'distinguish', 'energetic', 'enhance', 'expose', 'formal',
@@ -25,11 +26,12 @@ CARDS = [dict(ALL[w], vi=EXTRA_VI.get(w, ALL[w]['vi']), df=DEFS[w]) for w in UNI
 ROUNDS = [(['celebrate', 'tradition', 'community', 'energetic', 'thrilling', 'formal', 'support', 'participate', 'enhance', 'at least'], ['anxiety', 'function']),
           (['anxiety', 'consequence', 'obsession', 'relieved', 'rely', 'distinguish', 'informal', 'contribute', 'demanding'], ['community', 'approach']),
           (['approach', 'nature', 'at once', 'expose', 'highlight', 'function', 'involved', 'significant', 'make a comparison'], ['rely', 'formal'])]
-ME = [('I sometimes rely on … when …', 'I sometimes rely on my older sister when I don’t understand my homework.'),
-      ('One tradition in my family is …', 'One tradition in my family is making spring rolls together before New Year.'),
-      ('I felt relieved when …', 'I felt relieved when I found my phone under the sofa.'),
-      ('The most thrilling thing I’ve ever done is …', 'The most thrilling thing I’ve ever done is ride a roller coaster in Da Nang.'),
-      ('I would like to participate in … because …', 'I would like to participate in a singing contest because I love performing.')]
+ME_BOX = ['anxiety', 'participate', 'relieved', 'rely', 'support', 'thrilling', 'tradition']
+ME = [('I often [[rely]] on my older sister when I don’t understand my homework.', '<b>rely on</b> somebody'),
+      ('Making spring rolls together before New Year is a [[tradition]] in my family.', '<b>a tradition</b> = something a group of people has done for a long time'),
+      ('I felt so [[relieved]] when I found my phone under the sofa.', '<b>relieved</b> = happy because something bad did not happen'),
+      ('The roller coaster in Da Nang was the most [[thrilling]] ride of my life.', '<b>thrilling</b> = very exciting'),
+      ('More than fifty students [[participated]] in the singing contest last month.', 'last month → past simple: <b>participated in</b>')]
 
 UOE = {
  'a': [('It is hard to ___ the twins from each other.', ['distinguish', 'enhance'], 0, '<b>distinguish</b> A from B = see the difference.'),
@@ -69,6 +71,13 @@ DICT = [('Anita', 'G', 'About half an hour before midnight, we’d all [[had eno
         ('Speaker 1', 'B', 'I suddenly felt [[a strong curiosity]] about why we did all these things.'), ('Speaker 1', 'B', 'So over dinner, I [[got Grandma to explain]] what they meant.'),
         ('Speaker 2', 'W', 'Most people here [[let off fireworks]] at midnight.'), ('Speaker 2', 'W', 'The last one was [[special for my family]].'),
         ('Speaker 2', 'W', 'She [[did her best]] to cheer us up, and we had a lovely dinner.'), ('Speaker 2', 'W', 'It’s a custom that’s [[supposed to bring]] us good luck.')]
+
+TET_BOX = ['did her best', 'even closer', 'got Grandma to explain', 'had enough', 'let off fireworks', 'supposed to bring']
+TET = [('At midnight the city [[let off fireworks]], and we watched them from the balcony.', '<b>let off fireworks</b>'),
+       ('After three hours of card games, we’d all [[had enough]].', '<b>had enough</b> = didn’t want any more'),
+       ('We didn’t understand some of the old customs, so we [[got Grandma to explain]] them.', '<b>get somebody to do</b> something'),
+       ('My aunt was tired, but she [[did her best]] to cook everyone’s favourite dishes.', '<b>do your best</b> to do something'),
+       ('We talked until late. It made us feel [[even closer]] as a family.', '<b>even</b> + comparative')]
 
 # ------------------------------------------------------------------ Day 2
 HEAD = ['', 'Formula', 'We use it for', 'Signal words', 'Example', 'Common mistake']
@@ -139,17 +148,18 @@ WHO = [('This person has lived in three countries.', 2, '<b>Jonathan</b>: his mu
 TF = [('The writer has no close friends at all.', 1, 'False: “I’m lucky to have <b>the most amazing people</b> in my life”.'), ('Most of Lyla’s friends know each other.', 1, 'False: “they <b>don’t even know one another</b>”.'),
       ('Lyla’s brother often meets his old school friends.', 0, 'True: he “<b>regularly meets up</b>” with them.'), ('Jonathan sometimes feels jealous of people with one big group.', 0, 'True: “I do sometimes <b>envy</b> people”.'),
       ('Talking to classmates made the writer feel worse.', 1, 'False: their ideas have been “<b>extremely helpful</b>”.'), ('The writer thinks friendships are very important.', 0, 'True: they “play <b>a massive role</b> in our lives”.')]
-SUM = [('Lyla has lost some friends, but …', 'Lyla has lost some friends, but the friendships she has kept are stronger than ever.'), ('Jonathan has moved many times, so …', 'Jonathan has moved many times, so he has friends all over the place but not one big group.'),
-       ('The writer feels better now because …', 'The writer feels better now because other people have the same worries about friendship.')]
-OPIN = [('Is it better to have many friends or a few close friends? Write 40–60 words. Give your opinion, two reasons and an example.',
-         'In my opinion, it’s better to have a few close friends than a lot of friends. Firstly, close friends know you well, so they can give you better advice. Secondly, it’s easier to spend time together. For example, my two best friends always help me when I’m worried about an exam.')]
+SUM = [('Lyla has lost some friends, but ___.', ['the friendships she has kept are stronger than ever', 'she sees all of them together every week', 'she would like to have one big group instead'], 0, 'Lyla’s remaining friendships are <b>stronger than ever</b>.'),
+       ('Jonathan has moved many times, so ___.', ['he isn’t interested in making friends', 'he has only one close friend', 'his friends live in many different places'], 2, 'He has lived in <b>five cities and three countries</b>.'),
+       ('The writer feels better now because ___.', ['they have joined a new basketball team', 'other people have the same worries about friendship', 'they have found one big group of friends'], 1, 'Talking to classmates was <b>extremely helpful</b>.')]
+OP_BOX = ['For example', 'Firstly', 'However', 'In my opinion', 'Secondly', 'so']
+OP = ('<b>(1)</b> [[In my opinion]], it’s better to have a few close friends than a lot of friends. <b>(2)</b> [[Firstly]], close friends know you well, <b>(3)</b> [[so]] they can give you better advice. '
+      '<b>(4)</b> [[Secondly]], it’s easier to find time to meet. <b>(5)</b> [[For example]], my two best friends and I have lunch together every Saturday.')
+OPX = ['(1) <b>In my opinion</b> = you say what you think', '(2) <b>Firstly</b> = the first reason', '(3) <b>so</b> + the result', '(4) <b>Secondly</b> = the second reason', '(5) <b>For example</b> + an example', '<b>However</b> is extra. We use it for a different idea.']
 
 # ------------------------------------------------------------------ khối dùng chung
-def openb(key, items, rows=2):
-    return ''.join(f'<div class="opn"><p><b>{i+1}.</b> {e(q)}</p><textarea rows="{rows}" data-save="{key}-{i}" aria-label="Your answer {i+1}" spellcheck="false"></textarea>'
-                   f'<button class="btn ghost sbt ctl" type="button" data-show>👀 Sample answer</button><div class="mod" hidden>{e(a)}</div></div>' for i, (q, a) in enumerate(items))
-OPENJS = ("document.querySelectorAll('[data-show]').forEach(x=>x.onclick=()=>{const m=x.nextElementSibling;m.hidden=!m.hidden;x.textContent=m.hidden?'👀 Sample answer':'🙈 Hide the answer'});\n"
-          "document.querySelectorAll('[data-save]').forEach(t=>{const k=t.dataset.save;try{t.value=localStorage.getItem(k)||'';t.oninput=()=>{try{localStorage.setItem(k,t.value)}catch(e){}}}catch(e){}});\n")
+def box(ws): return '<div class="pvbox">' + ''.join(f'<span>{e(w)}</span>' for w in ws) + '</div>'
+def cloze(i, title, text, ex): return f'<div id="g{i}" class="wfp"><h3>{e(title)}</h3><p>' + en(PC.gap_html(text)) + f'</p></div><div class="note" id="ex{i}" hidden>' + '<br>'.join(ex) + f'</div><div id="fg{i}"></div>'
+def clozejs(i): return f"{{const it=[...document.querySelectorAll('#g{i} input.gap')].map(i=>PK.gapItem(i,{{a:i.dataset.a.split('|')}}));PK.flow(document.getElementById('fg{i}'),it,{{onStage:s=>document.getElementById('ex{i}').hidden=s!=='final'}});}}\n"
 def gaps(gid, items): return en(PC.gaps_block(gid, items)) + f'<div id="f{gid}"></div>'
 def gjs(gid): return en(PC.gap_script(gid, 'f' + gid))
 def kwt(gid, items):
@@ -166,7 +176,7 @@ def match(k, grp, extra, defs, tag, title, rub):
     j = (f"{{const b=PK.wordBank(document.getElementById('wb{k}'),{json.dumps(bank, ensure_ascii=False)});const it=[...document.querySelectorAll('.slot[data-k=\"{k}\"]')].map(s=>b.slot(s,[s.dataset.a],s.parentElement.querySelector('.fb')));"
          f"PK.flow(document.getElementById('fm{k}'),it,{{onStage:s=>{{if(s==='first')b.unpick()}}}});}}\n")
     return h, j
-def pg(b, n, title, sub, body, js, boo): return W.page(b, n, title, sub, CSS + body, js + OPENJS, boo)
+def pg(b, n, title, sub, body, js, boo): return W.page(b, n, title, sub, CSS + body, js, boo).replace('>🖨 Print</button>', ' aria-label="Print">🖨<span> Print</span></button>')
 
 # ------------------------------------------------------------------ trang Day 1
 def flash(b):
@@ -186,11 +196,11 @@ def flash(b):
         back = ''.join((f'<div><i>{e(c["vi"])}</i><span>{e(c["df"])}</span>' + ('<u>' + ' · '.join(f'{e(x[0])} ({sh[x[1]]})' for x in c['wf']) + '</u>' if c['wf'] else '') + f'<em>{e(c["e"])}</em></div>') if c else '<div></div>'
                        for j in range(0, 8, 2) for c in (g[j + 1], g[j]))      # mặt sau đảo cột để in 2 mặt khớp nhau
         pages += f'<section class="cut">{front}</section><section class="cut bk">{back}</section>'
-    css = ('<style>.cuts{display:none}@media print{body.pc>:not(.cuts):not(.wmk){display:none!important}body.pc .cuts{display:block}@page{margin:8mm}'
+    css = ('<style>.fx-zb a,.fx-zb button{white-space:nowrap;flex:none}@media(max-width:560px){.fx-zb{gap:6px}.fx-zb a,.fx-zb button{font-size:14px;padding-left:10px;padding-right:10px}.fx-zb button{text-transform:capitalize}.fx-zb button span{display:none}}.cuts{display:none}@media print{body.pc>:not(.cuts):not(.wmk){display:none!important}body.pc .cuts{display:block}@page{margin:8mm}'
            '.cut{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);height:276mm;break-after:page}.cut>div{border:1px dashed #8a93b8;padding:4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.5mm;color:#1f2d6e;font:700 10.5pt/1.3 Nunito,sans-serif}'
            '.cut b{font:800 25pt/1.1 "Baloo 2",sans-serif}.cut small{font-size:11pt}.cut i{font:800 14pt/1.2 Nunito,sans-serif;color:#c2410c}.cut u{text-decoration:none;color:#33479e}.cut em{font-weight:600;color:#333}}</style>')
     s = s.replace('</main>', '</main>\n' + css + f'<div class="cuts">{pages}</div>', 1)
-    s = s.replace('🖨 Print word list</button></div>', '🖨 Word list</button><button id="prc" type="button" style="margin-left:-2px">✂️ Print cards</button></div>')
+    s = s.replace('🖨 Print word list</button></div>', '🖨 <span>Word </span>list</button><button id="prc" type="button" style="margin-left:-2px">✂️ <span>Print </span>cards</button></div>')
     s = s.replace("document.getElementById('prt').addEventListener('click',()=>window.print());",
                   "document.getElementById('prt').addEventListener('click',()=>window.print());\ndocument.getElementById('prc').addEventListener('click',()=>{document.body.classList.add('pc');window.print()});addEventListener('afterprint',()=>document.body.classList.remove('pc'));")
     return s
@@ -198,8 +208,8 @@ def d1_match(b):
     H = J = ''
     for k, (g, x) in enumerate(ROUNDS):
         h, j = match(k, g, x, DEFS, f'Round {k+1}', f'{len(g)} definitions', '👉 Tap a word, then tap the box next to its definition. There are <b>two extra words</b>.'); H += h; J += j
-    H += sec('Your turn', 'Finish the sentences about you', '✍️ Use the Unit 1 words. Write true sentences.', openb('u1d1m', ME))
-    return pg(b, 2, 'Matching', 'Match 28 Unit 1 words with their definitions', H, J, 'match')
+    H += sec('Round 4', 'Complete the sentences', '✍️ Write one word from the box in each gap. Use the correct form. There are <b>two extra words</b>.', box(ME_BOX) + gaps('gm', ME))
+    return pg(b, 2, 'Matching', 'Match 28 Unit 1 words with their definitions, then use them', H, J + gjs('gm'), 'match')
 def d1_uoe(b):
     H = (sec('Part 1', 'Choose the correct word', '✅ Two words are similar. Look at the words around the gap.', mcq('qa')) + sec('Part 2', 'Write one preposition', '✍️ Write one word in each gap: in, to, of or from.', gaps('gb', UOE['b']))
          + sec('Part 3', 'Change the word', '✍️ Use the word in capitals to make a new word. The type of word is given.', gaps('gc', UOE['c']))
@@ -222,23 +232,53 @@ def d1_dict(b):
     segs = [{'audio': f'audio/s{i+1}.mp3', 'lines': [[n, t]]} for i, (n, _, t) in enumerate(DICT)]
     H = sec('Section A', 'Listen and write the missing words', '🎧 Tap ▶, listen, then write the whole phrase. Each gap has 2 to 4 words.',
             '<div class="ctrl" style="margin:12px 0"><label for="rate">Speed:</label><select id="rate"><option value="0.7">Slow</option><option value="0.85">Medium</option><option value="1" selected>Normal</option></select></div><div id="dc"></div><div id="fm"></div>')
-    H += sec('Section B', 'Write about your family', '✍️ Write 2 or 3 sentences about Tet in your family. Use <b>three</b> phrases from Section A.', openb('u1d1t', [('Tet in my family', 'We let off fireworks last year, but this year we stayed at home. I got Grandma to explain some old traditions. The evening was special for my family because everyone was there.')], 5))
-    return pg(b, 5, 'Dictation', 'Ten phrases from the New Year recordings', H, f"PK.dictation(document.getElementById('dc'),{json.dumps(segs, ensure_ascii=False)});\n", 'write')
+    H += sec('Section B', 'Tet in my family', '✍️ Complete the sentences with phrases from Section A. There is <b>one extra phrase</b>.', box(TET_BOX) + gaps('gt', TET))
+    return pg(b, 5, 'Dictation', 'Ten phrases from the New Year recordings', H, f"PK.dictation(document.getElementById('dc'),{json.dumps(segs, ensure_ascii=False)});\n" + gjs('gt'), 'write')
 
 # ------------------------------------------------------------------ trang Day 2
+CLASSCSS = """<style>
+@media screen{.ctabs{display:flex;gap:8px;max-width:1100px;margin:0 auto 12px}.ctabs button{flex:1;min-height:48px;border:2px solid #ffd84d;border-radius:14px;background:#fff;color:#33479e;font:800 17px/1.2 "Baloo 2",sans-serif;padding:6px 8px;cursor:pointer}.ctabs button[aria-pressed=true]{background:#33479e;border-color:#33479e;color:#fff}
+.ft,.fq{display:none}.ft.on,.fq.on{display:block}.cq .q{display:none;border:0;background:none;padding:0;margin:0}.cq .q.on{display:block}.cq .qt{display:flex;gap:12px;align-items:flex-start}.cq .qt p{margin:0;font:800 clamp(22px,3vw,34px)/1.45 Nunito,sans-serif;color:#1f2d6e}.cq .qn{flex:none}
+.fq .opts{gap:12px;margin:18px 0 0}.fq .opt{min-height:64px;font:800 clamp(19px,2.2vw,26px)/1.3 Nunito,sans-serif}.fq .opt.good{background:#c9f4da!important;border-color:#0c8a5b!important;color:#0b5c3e}.fq .opt.bad{background:#ffdada!important;border-color:#c92a50!important;color:#8c1836}.fq .opt:disabled{opacity:1;cursor:default}
+.why{margin:16px 0 0;background:#eefaf0;border-radius:14px;padding:12px 16px;font:700 clamp(18px,2vw,24px)/1.5 Nunito,sans-serif;color:#1f2d6e}.why b{color:#c2410c}.why strong{display:block}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto 14px}.cbar .btn{min-height:50px;font-size:18px}.cbar .btn:disabled{opacity:.4}#cst{font:800 17px Nunito,sans-serif;color:#33479e}#cfin{text-align:center}}
+@media(max-width:480px){.ctabs button{font-size:14.5px;padding:6px 4px}}
+@media print{.cq .qt{margin:0 0 2px;align-items:center}.cq .qt p{margin:0}.cq .qn{width:22px;height:22px;min-width:22px;font-size:12px}.ctabs,.cbar,#cfin,.why{display:none!important}.cq .opt.good,.cq .opt.bad{background:none!important}}
+</style>"""
+CLASSBAR = ('<section class="card" id="cfin" hidden><h2 style="justify-content:center">Well done!</h2><p id="cft" style="font:800 22px/1.5 Nunito,sans-serif"></p></section>'
+            '<div class="cbar ctl"><button class="btn ghost" id="cb" type="button">← Back</button><span id="cst" aria-live="polite"></span><button class="btn ghost" id="cf" type="button">See the formula</button><button class="btn" id="cn" type="button">Next →</button></div>')
+# Dạy trên lớp: bảng công thức trước, rồi hiện từng câu. Chọn đáp án là sửa ngay và có lý do. Bản in vẫn đủ 3 bảng và 9 câu.
+CLASSJS = """{const $=x=>document.getElementById(x),T=[...document.querySelectorAll('.ft')],F=[...document.querySelectorAll('.fq')],tabs=[...document.querySelectorAll('.ctabs button')],res={};
+let t=0,k=-1,see=false,end=false;const qs=i=>[...F[i].querySelectorAll('.q')],all=F.reduce((n,_,i)=>n+qs(i).length,0);
+const show=()=>{const Q=qs(t),done=res[t+'-'+k]!==undefined;tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(!end&&i===t)));
+T.forEach((x,i)=>x.classList.toggle('on',!end&&i===t&&(k<0||see)));F.forEach((x,i)=>x.classList.toggle('on',!end&&i===t&&k>=0));Q.forEach((q,i)=>q.classList.toggle('on',i===k));
+$('cfin').hidden=!end;$('cb').disabled=!end&&t===0&&k<0;$('cf').hidden=end||k<0;$('cf').textContent=see?'Hide the formula':'See the formula';
+$('cst').textContent=end?'':k<0?'Formula '+(t+1)+' of '+T.length:'Question '+(k+1)+' of '+Q.length;
+$('cn').textContent=end?'Start again':k<0?'Start the questions →':k<Q.length-1?'Next question →':t<T.length-1?'Next formula →':'Finish →';$('cn').disabled=!end&&k>=0&&!done;
+if(end){const g=Object.values(res).filter(Boolean).length,n=Object.keys(res).length;$('cft').textContent='Correct answers: '+g+' / '+n+(n<all?' ('+(all-n)+' not answered)':'')}};
+const clear=q=>{q.querySelectorAll('.opt').forEach(o=>{o.disabled=false;o.classList.remove('good','bad')});q.querySelector('.why').hidden=true};
+F.forEach((f,i)=>qs(i).forEach((q,j)=>{const O=[...q.querySelectorAll('.opt')],a=+q.dataset.a,w=q.querySelector('.why'),x=w.innerHTML;O.forEach((o,m)=>o.onclick=()=>{O.forEach(y=>y.disabled=true);O[a].classList.add('good');if(m!==a)o.classList.add('bad');
+w.innerHTML='<strong>'+(m===a?'✓ Correct':'✗ Not quite. The answer is '+'ABC'[a]+'.')+'</strong>'+x;w.hidden=false;res[i+'-'+j]=m===a;show()})}));
+const top=()=>document.querySelector('.ctabs').scrollIntoView({block:'start'});document.querySelector('.ctabs').style.scrollMarginTop='70px';
+const go=()=>{see=false;show();top()};
+$('cn').onclick=()=>{if(end){end=false;t=0;k=-1;for(const x in res)delete res[x];F.forEach((_,i)=>qs(i).forEach(clear))}else if(k<qs(t).length-1)k++;else if(t<T.length-1){t++;k=-1}else end=true;go()};
+$('cb').onclick=()=>{if(end)end=false;else if(k>=0)k--;else{t--;k=qs(t).length-1}go()};
+$('cf').onclick=()=>{see=!see;show()};tabs.forEach((b,i)=>b.onclick=()=>{end=false;t=i;k=-1;go()});show()}
+"""
 def handout(b):
     import segno, io
     buf = io.BytesIO(); segno.make(SITE + 'fce-a-day2/handout/', error='m').save(buf, kind='svg', xmldecl=False, svgns=True, border=1, dark='#1f2d6e', omitsize=True)
     qr = buf.getvalue().decode()
-    H = sec('Handout', 'Unit 1 grammar formulas', 'Read the formulas first. Then do the three questions under each table.', '').replace('<h2>', '<div class="hq"><div><h2>', 1).replace('</p></div></section>', f'</p></div></div>{qr}</div></section>', 1)
-    J = ''
+    H = sec('Handout', 'Unit 1 grammar formulas', 'Read the formulas first. Then answer the questions together, one at a time.', '').replace('<h2>', '<div class="hq"><div><h2>', 1).replace('</p></div></section>', f'</p></div></div>{qr}</div></section>', 1)
     T = Q = ''
     for i, (name, hd, rows, qs) in enumerate(BLOCKS):
         T = f'<section class="card ft"><h2><span class="tag">Formula {i+1}</span> {name}</h2>' + W.table(hd, rows) + '</section>'
-        Q = f'<section class="card fq"><h2><span class="tag">Quick check {i+1}</span> {name}</h2>' + mcq(f'q{i}') + '</section>'
-        H += T + Q; J += mjs(f'q{i}', qs)
-    H = '<style>@media(min-width:600px){.fq .opts{grid-template-columns:repeat(3,minmax(0,1fr))}}@media print{main.wrap{display:flex;flex-direction:column;align-items:stretch;max-width:none!important;padding:0 8mm!important}main.wrap>.card{margin:0 0 4px!important;width:auto}.fq .q{margin:3px 0!important;padding:4px 8px!important}.fq .opts{gap:6px!important}.fq .opt{min-height:0!important;padding:2px 8px!important}.rub{display:none}.ws-top p{display:none}.ft{order:1}.fq{order:2}.fq:has(#q0){break-before:page}.nav,.nav~p{order:3}main>.card:not(.ft):not(.fq){order:0}.gt{font-size:9pt;margin:3px 0}.gt td{padding:2px 6px;line-height:1.22}.gt th{padding:3px 6px;font-size:10pt}.card{padding:6px 10px!important;margin-bottom:5px!important}.card h2{font-size:14pt!important;margin:0 0 2px}.hq svg{width:70px;height:70px}.ws-top{padding:4px 10px!important}.ws-top .ws-boo{display:none}}</style>' + H
-    s = pg(b, 1, 'Grammar formulas', 'Present tenses, future forms, comparisons (SB pages 9, 81 and 82)', H, J, 'gram')
+        Q = f'<section class="card fq"><h2><span class="tag">Quick check {i+1}</span> {name}</h2>' + f'<div class="cq" id="q{i}">' + ''.join(f'<div class="q" data-a="{a}"><div class="qt"><span class="qn">{k+1}</span><p>{e(q)}</p></div><div class="opts">' + ''.join(f'<button class="opt" type="button"><b class="lt">{"ABC"[m]}</b> <span>{e(o)}</span></button>' for m, o in enumerate(ops)) + f'</div><div class="why" hidden>{x}</div></div>' for k, (q, ops, a, x) in enumerate(qs)) + '</div></section>'
+        H += T + Q
+    tabs = '<div class="ctabs ctl" role="group" aria-label="Topics">' + ''.join(f'<button type="button" data-t="{i}">{i+1}. {n}</button>' for i, n in enumerate(['Present', 'Future', 'Comparisons'])) + '</div>'
+    H = H.replace('<section class="card ft">', tabs + '<section class="card ft">', 1) + CLASSBAR
+    H = CLASSCSS + '<style>@media(min-width:600px){.fq .opts{grid-template-columns:repeat(3,minmax(0,1fr))}}@media print{main.wrap{display:flex;flex-direction:column;align-items:stretch;max-width:none!important;padding:0 8mm!important}main.wrap>.card{margin:0 0 4px!important;width:auto}.fq .q{margin:3px 0!important;padding:4px 8px!important}.fq .opts{gap:6px!important}.fq .opt{min-height:0!important;padding:2px 8px!important}.rub{display:none}.ws-top p{display:none}.ft{order:1}.fq{order:2}.fq:has(#q0){break-before:page}.nav,.nav~p{order:3}main>.card:not(.ft):not(.fq){order:0}.gt{font-size:9pt;margin:3px 0}.gt td{padding:2px 6px;line-height:1.22}.gt th{padding:3px 6px;font-size:10pt}.card{padding:6px 10px!important;margin-bottom:5px!important}.card h2{font-size:14pt!important;margin:0 0 2px}.hq svg{width:70px;height:70px}.ws-top{padding:4px 10px!important}.ws-top .ws-boo{display:none}}</style>' + H
+    s = pg(b, 1, 'Grammar formulas', 'Present tenses, future forms, comparisons (SB pages 9, 81 and 82)', H, CLASSJS, 'gram')
     return (s.replace('EXERCISE 1', 'CLASS HANDOUT').replace('Exercise 1 ·', 'Class handout ·').replace('← Exercise list', '← Day 2').replace('../bai-2/', '../bai-1/').replace('Exercise 2 →', 'Exercise 1 →'))
 def d2_vocab(b):
     h, j = match(0, [w for w, _ in SYN], ['relieved', 'tradition'], dict(SYN), 'Section A', 'Find the word in the text', '👉 Look at the first paragraph on SB page 10. Match each meaning with a word. There are <b>two extra words</b>.')
@@ -250,26 +290,25 @@ def d2_comp(b):
     n, hd, rows, _ = BLOCKS[2]
     ph = '<div class="phs"><img src="img/friends-1.jpg" alt="Two friends sitting on their bikes on a path in a park"><img src="img/friends-2.jpg" alt="Two teenagers playing a computer game on a sofa"></div>'
     return pg(b, 3, 'Grammar – Comparisons', 'Formula table first, then compare two photographs (SB page 9)', f'<section class="card"><h2><span class="tag">Formula</span> {n}</h2>{W.table(hd, rows)}</section>' + sec('Section A', 'Choose the correct answer', '✅ Look at the formula table, then choose.', mcq('qa'))
-              + sec('Section B', 'Compare the photographs', '✍️ Use the word in brackets in the correct form. You may need extra words. This helps you in Speaking Part 2.', ph + gaps('gb', C4)), mjs('qa', C6) + gjs('gb'), 'photo')
+              + sec('Section B', 'Compare the photographs', '✍️ Use the word in brackets in the correct form with <b>than</b> or <b>as</b> if you need it. Write one to three words. This helps you in Speaking Part 2.', ph + gaps('gb', C4)), mjs('qa', C6) + gjs('gb'), 'photo')
 def d2_uoe(b):
-    oc = ('<div id="go" class="wfp"><h3>A week in the countryside</h3><p>' + en(PC.gap_html(OC)) + '</p></div><div class="note" id="exo" hidden>' + '<br>'.join(OCX) + '</div><div id="fgo"></div>')
-    js = "{const it=[...document.querySelectorAll('#go input.gap')].map(i=>PK.gapItem(i,{a:i.dataset.a.split('|')}));PK.flow(document.getElementById('fgo'),it,{onStage:s=>document.getElementById('exo').hidden=s!=='final'});}\n"
+    oc, js = cloze('o', 'A week in the countryside', OC, OCX), clozejs('o')
     return pg(b, 4, 'Grammar in Use of English', 'Part 4 rewriting and Part 2 open cloze with the new formulas', sec('Part 4', 'Say it another way', '✍️ Complete the second sentence with <b>two to five words</b>. Use the word given and do not change it.', kwt('ga', K5)) + sec('Part 2', 'Write one word in each gap', '✍️ Read the whole text first. Write <b>one word</b> only.', oc), gjs('ga') + js, 'write')
 def d2_read(b):
     who = [(q, ['The writer', 'Lyla', 'Jonathan'], a, x) for q, a, x in WHO]; tf = [(q, ['True', 'False'], a, x) for q, a, x in TF]
     H = ('<div class="note">📖 Read <b>Having enough friends</b> in your Student’s Book, pages 10 and 11, before you start.</div>' + sec('Section A', 'Who is it?', '✅ Choose the writer, Lyla or Jonathan.', mcq('qa'))
-         + '<div class="two">' + sec('Section B', 'True or false?', '✅ Underline the proof in your book, then choose.', mcq('qb')) + '</div>' + sec('Section C', 'Say it in one sentence', '✍️ Finish each sentence in your own words.', openb('u1d2s', SUM)) + sec('Section D', 'What do you think?', '💬 Your ideas will help you with the essay in the next lesson.', openb('u1d2o', OPIN, 6)))
-    return pg(b, 5, 'After reading – Having enough friends', 'Understand the text and give your opinion (SB pages 10–11)', H, mjs('qa', who) + mjs('qb', tf), 'read')
+         + '<div class="two">' + sec('Section B', 'True or false?', '✅ Underline the proof in your book, then choose.', mcq('qb')) + '</div>' + sec('Section C', 'Choose the best ending', '✅ Think about the whole text, not only one word.', mcq('qc')) + sec('Section D', 'Build an opinion paragraph', '✍️ Complete the answer to the question <b>Is it better to have many friends or a few close friends?</b> Use the words in the box. There is <b>one extra</b>. This paragraph helps you with the essay in the next lesson.', box(OP_BOX) + cloze('p', 'A few close friends', OP, OPX)))
+    return pg(b, 5, 'After reading – Having enough friends', 'Understand the text and build an opinion paragraph (SB pages 10–11)', H, mjs('qa', who) + mjs('qb', tf) + mjs('qc', SUM) + clozejs('p'), 'read')
 
 DAYS = {1: {'title': 'Unit 1 – New Year celebrations', 'pages': 'Student’s Book pages 6–7 · Listening Part 3 · Use of English Part 1',
-            'ws': [(flash, 'Flashcards', '28 words · definitions · word forms', 'flash'), (d1_match, 'Matching', '3 rounds · 28 definitions · 5 sentences about you', 'match'), (d1_uoe, 'First steps in Use of English', 'Parts 1, 2, 3 and 4 · 20 questions', 'idea'),
-                   (d1_listen, 'Listening', '6 multiple-choice · find the proof', 'listen'), (d1_dict, 'Dictation', '10 phrases · writing about Tet', 'write')]},
+            'ws': [(flash, 'Flashcards', '28 words · definitions · word forms', 'flash'), (d1_match, 'Matching', '28 definitions · 5 sentences', 'match'), (d1_uoe, 'First steps in Use of English', 'Parts 1, 2, 3 and 4 · 20 questions', 'idea'),
+                   (d1_listen, 'Listening', '6 multiple-choice · find the proof', 'listen'), (d1_dict, 'Dictation', '10 phrases · 5 sentences about Tet', 'write')]},
         2: {'title': 'Unit 1 – Grammar and Reading', 'pages': 'Student’s Book pages 9–11 · Grammar · Reading Part 5',
             'ws': [(d2_vocab, 'Words from the text', '7 meanings · 6 multiple-choice', 'match'), (d2_tense, 'Grammar – Present, future and state verbs', 'Formula tables · 10 multiple-choice', 'gram'), (d2_comp, 'Grammar – Comparisons', 'Formula table · 6 multiple-choice · 2 photographs', 'photo'),
-                   (d2_uoe, 'Grammar in Use of English', '5 rewrites · 1 text with 5 gaps', 'write'), (d2_read, 'After reading – Having enough friends', '12 questions · summary · opinion', 'read')]}}
+                   (d2_uoe, 'Grammar in Use of English', '5 rewrites · 1 text with 5 gaps', 'write'), (d2_read, 'After reading – Having enough friends', '15 questions · opinion paragraph', 'read')]}}
 def hub(n):
     d = DAYS[n]; r = lambda h, k, boo, t, s: f'<a class="ws-row" href="{h}"><b>{k}</b><img src="../theme/boo/{boo}.png" alt=""><span>{e(t)}<small>{e(s)}</small></span><i>›</i></a>\n'
-    ho = '<h2 class="ws-h">In class</h2>\n' + r('handout/', '★', 'gram', 'Class handout – Grammar formulas', '3 formula tables · 9 quick questions') if n == 2 else ''
+    ho = '<h2 class="ws-h">In class</h2>\n' + r('handout/', '★', 'gram', 'Class handout – Grammar formulas', '3 formula tables · 9 questions, one at a time') if n == 2 else ''
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,7 +335,7 @@ def hub(n):
 
 def check():
     bad = []
-    sets = {'UOE': UOE['a'], 'LQ': LQ, 'V6': V6, 'G10': G10, 'C6': C6, **{b[0]: b[3] for b in BLOCKS}}
+    sets = {'UOE': UOE['a'], 'LQ': LQ, 'V6': V6, 'G10': G10, 'C6': C6, 'SUM': SUM, **{b[0]: b[3] for b in BLOCKS}}
     for k, qs in sets.items():
         pos = [q[2] for q in qs]
         if max(pos.count(x) for x in set(pos)) > len(qs) / 2 + 1 or any('___' not in q[0] and k != 'LQ' or len(set(q[1])) != len(q[1]) for q in qs): bad.append(k)
