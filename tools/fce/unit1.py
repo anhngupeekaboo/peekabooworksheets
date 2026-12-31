@@ -4,7 +4,7 @@ Câu hỏi, câu ví dụ tự soạn theo chủ đề bài trong sách; phần 
 Dùng: python3 tools/fce/unit1.py"""
 import os, json, re, html, shutil, asyncio, hashlib, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import build_ws as W, ws_a, data_a1 as D
+import build_ws as W, ws_a, data_a1 as D, unit1_day3 as T3
 PC, ROOT, e, sec, en = W.PC, W.ROOT, html.escape, W.sec, W.en
 SITE = 'https://anhngupeekaboo.github.io/peekabooworksheets/'
 W.last = lambda b: 5
@@ -23,6 +23,7 @@ DEFS = {k: v for b in ws_a.BLOCKS[:2] for k, v in b['defs'].items()}
 EXTRA_VI = {'involved': 'tham gia (involved in)', 'nature': 'thiên nhiên; bản tính'}
 ALL = {c['w']: c for n in (1, 2, 3, 4) for c in D.cards(n)}
 CARDS = [dict(ALL[w], vi=EXTRA_VI.get(w, ALL[w]['vi']), df=DEFS[w]) for w in UNIT]
+CARDS3 = [dict(ALL[w], df=T3.DEFS[w]) for w in T3.WORDS]
 ROUNDS = [(['celebrate', 'tradition', 'community', 'energetic', 'thrilling', 'formal', 'support', 'participate', 'enhance', 'at least'], ['anxiety', 'function']),
           (['anxiety', 'consequence', 'obsession', 'relieved', 'rely', 'distinguish', 'informal', 'contribute', 'demanding'], ['community', 'approach']),
           (['approach', 'nature', 'at once', 'expose', 'highlight', 'function', 'involved', 'significant', 'make a comparison'], ['rely', 'formal'])]
@@ -146,7 +147,8 @@ BLOCKS1 = [
    ('Moving house was a very ___ time for my parents. (STRESS)', ['stress', 'stressed', 'stressful'], 2, '<b>very</b> + adjective. <i>Stressed</i> describes people, <i>stressful</i> describes the time.')])]
 # {Day: (bảng + câu hỏi, tên trang, dòng phụ, tiêu đề thẻ đầu, tên các nút phần)}
 HAND = {1: (BLOCKS1, 'Listening and Use of English', 'Listening Part 3, word patterns, tenses, word formation', 'Unit 1 skills and formulas', ['Listening', 'Patterns', 'Tenses', 'Word form']),
-        2: (BLOCKS, 'Grammar formulas', 'Present tenses, future forms, comparisons', 'Unit 1 grammar formulas', ['Present', 'Future', 'Comparisons'])}
+        2: (BLOCKS, 'Grammar formulas', 'Present tenses, future forms, comparisons', 'Unit 1 grammar formulas', ['Present', 'Future', 'Comparisons']),
+        3: (T3.BLOCKS, 'Essay language and Use of English', 'The essay, linking words, although and despite, phrasal verbs', 'Essay and Use of English formulas', ['Essay', 'Linking', 'Although', 'Phrasal verbs'])}
 SYN = [('insecure', 'not confident'), ('consequence', 'something that happens because of something else'), ('nature', 'type of personality'), ('characters', 'people in a book or film'), ('circle', 'group of friends'), ('find yourself', 'become aware that you are doing something without planning to'), ('anxiety', 'a worry')]
 V6 = [('I can’t stop ___ myself to people I follow online.', ['separating', 'comparing', 'matching', 'joining'], 1, '<b>compare</b> A <b>to</b> B'),
       ('He was ___ to find out that he had passed the test.', ['relieved', 'insecure', 'demanding', 'obsessed'], 0, '<b>relieved</b> = happy because something bad did not happen'),
@@ -214,8 +216,8 @@ def kwt(gid, items):
             for i, (a, s, k, x) in enumerate(items)) + f'</div><div id="f{gid}"></div>')
 def mcq(i): return f'<div id="{i}"></div><div id="f{i}"></div>'
 def mjs(i, qs): return W.flow_mcq(i, 'f' + i, [q[:4] for q in qs])
-def match(k, grp, extra, defs, tag, title, rub):
-    order = PC.shuffled(grp, f'u1{k}'); vi = lambda w: f' (<i>{e(next((c["vi"] for c in CARDS if c["w"] == w), ""))}</i>)' if any(c['w'] == w for c in CARDS) else ''
+def match(k, grp, extra, defs, tag, title, rub, cards=CARDS):
+    order = PC.shuffled(grp, f'u1{k}'); vi = lambda w: f' (<i>{e(next((c["vi"] for c in cards if c["w"] == w), ""))}</i>)' if any(c['w'] == w for c in cards) else ''
     rows = ''.join(f'<div class="mrow"><span class="slot" data-k="{k}" data-a="{e(w)}"><span class="gno">{i+1}</span></span><div class="def">{e(defs[w])}</div>'
                    f'<div class="fb" hidden style="grid-column:1/-1"><span class="k">{i+1}. {e(w)}</span> – {e(defs[w])}{vi(w)}</div></div>' for i, w in enumerate(order))
     bank = PC.shuffled(grp + extra, f'u1b{k}')
@@ -226,20 +228,20 @@ def match(k, grp, extra, defs, tag, title, rub):
 def pg(b, n, title, sub, body, js, boo): return W.page(b, n, title, sub, CSS + body, js, boo).replace('>🖨 Print</button>', ' aria-label="Print">🖨<span> Print</span></button>')
 
 # ------------------------------------------------------------------ trang Day 1
-def flash(b):
-    s = W.bai1(dict(b, days=[1]))
+def flash(b, CARDS=CARDS, head='Unit 1 wordlist · 28 words · word forms on the back', pid='fce-a-day1'):
+    s = W.bai1(dict(b))
     s = s.replace(f'<p>{e(b["title"])} · {e(b["pages"])}</p>', f'<p>{e(b["title"])}</p>')
     s = s.replace('</head>', '<style>@media(max-width:560px){html body .pk-bk{left:1px;width:34px;height:34px}html body .pk-bk svg{width:18px;height:18px}}</style></head>', 1)
     data = json.dumps(CARDS, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     s = re.sub(r'const C=\[.*?\];\n', lambda m: f'const C={data};\n', s, count=1, flags=re.S)
-    s = re.sub(r'<p>[^<]* · \d+ words · \d+ phrasal verbs</p>', '<p>Unit 1 wordlist · 28 words · word forms on the back</p>', s)
-    s = re.sub(r'PKFlashFCE\(\'fx\',C,\{.*?\}\);', "PKFlashFCE('fx',C,{table:document.getElementById('fxt'),piles:'fce-a-day1'});", s, flags=re.S)
+    s = re.sub(r'<p>[^<]* · \d+ words · \d+ phrasal verbs</p>', f'<p>{head}</p>', s)
+    s = re.sub(r'PKFlashFCE\(\'fx\',C,\{.*?\}\);', "PKFlashFCE('fx',C,{table:document.getElementById('fxt'),piles:'" + pid + "'});", s, flags=re.S)
     s = s.replace('Look at the word, try to remember its meaning, then tap <b>Show meaning</b> to check. Flip the card to study word formation and phrasal verbs.',
                   'Look at the word and try to remember its meaning. Flip the card to see the definition and the word forms, then choose <b>I know it</b> or <b>Learn again</b>.')
     s = s.replace('flash-fce.js?v=4', 'flash-fce.js?v=5').replace('flash-fce.css?v=4', 'flash-fce.css?v=5')
     pages = ''
-    sh = {'noun': 'n', 'verb': 'v', 'adjective': 'adj', 'adverb': 'adv', 'expression': 'phr'}
-    for i in range(0, 28, 8):
+    sh = {'noun': 'n', 'verb': 'v', 'adjective': 'adj', 'adverb': 'adv', 'expression': 'phr', 'linking word': 'link', 'phrasal verb': 'phr v'}
+    for i in range(0, len(CARDS), 8):
         g = CARDS[i:i + 8]; g += [None] * (8 - len(g))
         front = ''.join(f'<div>{"<b>" + e(c["w"]) + "</b><small>" + sh[c["p"]] + "</small>" if c else ""}</div>' for c in g)
         back = ''.join((f'<div><i>{e(c["vi"])}</i><span>{e(c["df"])}</span>' + ('<u>' + ' · '.join(f'{e(x[0])} ({sh[x[1]]})' for x in c['wf']) + '</u>' if c['wf'] else '') + f'<em>{e(c["e"])}</em></div>') if c else '<div></div>'
@@ -388,12 +390,47 @@ def d2_read(b):
          "PK.flow(document.getElementById('fq'),it,{onStage:s=>document.querySelector('.sp').classList.toggle('show',s==='final')});}\n" + SPLIT_JS)
     return pg(b, 5, 'Reading – ' + T_TITLE, 'Read the text on this page, answer 15 questions and build an opinion paragraph', H, J + clozejs('p'), 'read')
 
+# ------------------------------------------------------------------ trang Day 3
+CSS3 = '<style>@media print,(min-width:700px){.card>div:not(.spb) .opts{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media print{.card:has(.wfp){break-inside:avoid}.q{margin:4px 0!important;padding:5px 9px!important}.opt{min-height:0!important;padding:3px 9px!important}.card{margin-bottom:8px!important}.wfp p{line-height:1.9!important}}</style>'
+def d3_flash(b): return flash(b, CARDS3, 'Linking words · friendship words · phrasal verbs · 24 cards', 'fce-a-day3')
+def d3_link(b):
+    h, j = match('a', T3.JOB, T3.JOBX, T3.JOBD, 'Section A', 'What does it do?', '👉 Tap a word, then tap the box next to its job. There are <b>two extra words</b>.', CARDS3)
+    H = CSS3 + h + sec('Section B', 'Choose the correct linking word', '✅ Read both ideas first. Are they similar, different, or a reason and a result?', mcq('qb'))
+    H += sec('Section C', 'My aunt and my uncle', '✍️ Complete the text with the words in the box. There is <b>one extra</b>.', box(T3.AU_BOX) + cloze('c', 'My aunt and my uncle', T3.AU, T3.AUX).replace('<h3>My aunt and my uncle</h3>', ''))
+    return pg(b, 2, 'Linking words', 'Join your ideas: add, contrast, result, sum up', H, j + mjs('qb', T3.L8) + clozejs('c'), 'idea')
+def d3_uoe(b):
+    txt = [re.sub(r'<b>\((\d)\)</b> ____', r'<button type="button" class="gp" data-g="\1"><b>(\1)</b> <span>…………</span></button>', p) for p in T3.P1]
+    css = '<style>.gp{border:0;border-bottom:3px solid #33479e;background:#eef1ff;border-radius:8px 8px 0 0;font:inherit;color:#1f2d6e;padding:0 8px;cursor:pointer}.gp.on{background:#fff0a8;font-weight:800}@media print{.gp{background:none;border-bottom:1px solid #333;padding:0 2px}}</style>'
+    H = (SPLIT_CSS + css + f'<p class="sph">📖 Part 1: choose the best word for each gap</p><section class="sp"><div class="spa" tabindex="0" aria-label="Text"><h3>{T3.P1_T}</h3>{passage(txt)}</div><div class="spg" role="separator" aria-label="Drag to resize"><i></i></div>'
+         '<div class="spb" tabindex="0" aria-label="Questions"><div id="qa"></div></div></section><div class="spbar"><div id="fq"></div></div>'
+         + sec('Part 2', T3.P2_T, '✍️ Read the whole text first. Write <b>one word</b> in each gap.', cloze('o', T3.P2_T, T3.P2, T3.P2X).replace(f'<h3>{e(T3.P2_T)}</h3>', '')))
+    # chọn A–D thì từ hiện ngay trong bài; bấm chỗ trống thì cuộn tới câu đó
+    J = (f"PK.flow(document.getElementById('fq'),PK.mcq(document.getElementById('qa'),{PC.mcq_json([x[:4] for x in T3.P1_Q])}),{{onStage:s=>document.querySelector('.sp').classList.toggle('show',s==='final')}});\n" + SPLIT_JS
+         + "{const qs=[...document.querySelectorAll('#qa .q')],gp=[...document.querySelectorAll('.gp')],O=" + json.dumps([q[1] for q in T3.P1_Q]) + ";"
+         "const show=()=>gp.forEach((g,i)=>{const k=[...qs[i].querySelectorAll('.opt')].findIndex(o=>o.getAttribute('aria-pressed')==='true'||o.classList.contains('sel'));g.classList.toggle('on',k>=0);g.lastElementChild.textContent=k<0?'…………':O[i][k]});"
+         "new MutationObserver(show).observe(document.getElementById('qa'),{subtree:true,attributes:true,attributeFilter:['class','aria-pressed']});"
+         "gp.forEach((g,i)=>g.addEventListener('click',()=>{const b=document.querySelector('.spb');b.scrollTo({top:qs[i].getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-8,behavior:'smooth'})}));}\n")
+    return pg(b, 3, 'Use of English – Parts 1 and 2', 'Two texts about living with other people', H, J + clozejs('o'), 'read')
+def d3_although(b):
+    H = CSS3 + f'<section class="card"><h2><span class="tag">Formula</span> although · despite · in spite of</h2>{W.table(T3.CONH, T3.CON)}</section>'
+    H += sec('Section A', 'Choose the correct answer', '✅ Look at the formula table, then choose.', mcq('qa'))
+    k = '✍️ Complete the second sentence with <b>two to five words</b>. Use the word given and do not change it.'
+    H += sec('Part 4', 'Say it another way', k, kwt('ga', T3.K5)) + sec('Review', 'Comparisons in Part 4', k, kwt('gb', T3.K3))
+    return pg(b, 4, 'Although, despite, in spite of', 'Formula table, multiple-choice and Part 4 rewriting', H, mjs('qa', T3.A6) + gjs('ga') + gjs('gb'), 'gram')
+def d3_words(b):
+    H = CSS3 + sec('Part 3', T3.WF_T, '✍️ Use the word in capitals to make a <b>noun</b> that fits each gap. Is it singular or plural?', cloze('w', T3.WF_T, T3.WF, T3.WFX).replace(f'<h3>{e(T3.WF_T)}</h3>', ''))
+    H += sec('Phrasal verbs', 'Choose the correct phrasal verb', '✅ Think about the meaning and the small words.', mcq('qb')) + sec('Part 2', 'Write one word in each gap', '✍️ These phrasal verbs come from Days 1 and 2.', gaps('gc', T3.PV4))
+    return pg(b, 5, 'Use of English – Word formation and phrasal verbs', 'Part 3 text and family and friends phrasal verbs', H, clozejs('w') + mjs('qb', T3.PV6) + gjs('gc'), 'write')
+
 DAYS = {1: {'title': 'Unit 1 – New Year celebrations', 'pages': 'Student’s Book pages 6–7 · Listening Part 3 · Use of English Part 1',
             'ws': [(flash, 'Flashcards', '28 words · definitions · word forms', 'flash'), (d1_match, 'Matching', '28 definitions · 5 sentences', 'match'), (d1_uoe, 'First steps in Use of English', 'Parts 1, 2, 3 and 4 · 20 questions', 'idea'),
                    (d1_listen, 'Listening', '6 multiple-choice · find the proof', 'listen'), (d1_dict, 'Dictation', '10 phrases · 5 sentences about Tet', 'write')]},
         2: {'title': 'Unit 1 – Grammar and Reading', 'pages': 'Student’s Book pages 9–11 · Grammar · Reading Part 5',
             'ws': [(d2_vocab, 'Words from the text', '7 meanings · 6 multiple-choice', 'match'), (d2_tense, 'Grammar – Present, future and state verbs', 'Formula tables · 10 multiple-choice', 'gram'), (d2_comp, 'Grammar – Comparisons', 'Formula table · 6 multiple-choice · 2 photographs', 'photo'),
-                   (d2_uoe, 'Grammar in Use of English', '5 rewrites · 1 text with 5 gaps', 'write'), (d2_read, 'Reading – Counting friends', '1 text · 15 questions · opinion paragraph', 'read')]}}
+                   (d2_uoe, 'Grammar in Use of English', '5 rewrites · 1 text with 5 gaps', 'write'), (d2_read, 'Reading – Counting friends', '1 text · 15 questions · opinion paragraph', 'read')]},
+        3: {'title': 'Unit 1 – Family and friends', 'pages': 'Student’s Book pages 12–13 · Writing Part 1 · Use of English',
+            'ws': [(d3_flash, 'Flashcards', '24 cards · linking words · phrasal verbs', 'flash'), (d3_link, 'Linking words', '7 jobs · 8 multiple-choice · 1 text', 'idea'), (d3_uoe, 'Use of English – Parts 1 and 2', '2 texts · 16 gaps', 'read'),
+                   (d3_although, 'Although, despite, in spite of', 'Formula table · 6 multiple-choice · 8 rewrites', 'gram'), (d3_words, 'Use of English – Word formation and phrasal verbs', 'Part 3 text · 10 phrasal verbs', 'write')]}}
 def hub(n):
     d = DAYS[n]; r = lambda h, k, boo, t, s: f'<a class="ws-row" href="{h}"><b>{k}</b><img src="../theme/boo/{boo}.png" alt=""><span>{e(t)}<small>{e(s)}</small></span><i>›</i></a>\n'
     ho = '<h2 class="ws-h">In class</h2>\n' + r('handout/', '★', 'gram', f'Class handout – {HAND[n][1]}', f'{len(HAND[n][0])} formula tables · {sum(len(x[3]) for x in HAND[n][0])} questions, one at a time')
@@ -423,14 +460,14 @@ def hub(n):
 
 def check():
     bad = []
-    sets = {'UOE': UOE['a'], 'LQ': LQ, 'V6': V6, 'G10': G10, 'C6': C6, 'SUM': SUM, **{b[0]: b[3] for b in BLOCKS + BLOCKS1}}
+    sets = {'UOE': UOE['a'], 'LQ': LQ, 'V6': V6, 'G10': G10, 'C6': C6, 'SUM': SUM, **{b[0]: b[3] for b in BLOCKS + BLOCKS1 + T3.BLOCKS}, 'L8': T3.L8, 'P1': T3.P1_Q, 'A6': T3.A6, 'PV6': T3.PV6}
     for k, qs in sets.items():
         pos = [q[2] for q in qs]
         if max(pos.count(x) for x in set(pos)) > len(qs) / 2 + 1 or any('___' not in q[0] and k != 'LQ' or len(set(q[1])) != len(q[1]) for q in qs): bad.append(k)
     if sorted(w for g, _ in ROUNDS for w in g) != sorted(UNIT): bad.append('Matching thiếu từ')
     for g, x in ROUNDS:
         if set(g) & set(x): bad.append('từ thừa trùng')
-    for a, s, k, _ in UOE['d'] + K5:
+    for a, s, k, _ in UOE['d'] + K5 + T3.K5 + T3.K3:
         for x in W.answers(s):
             if k.lower() not in x.lower() or not 2 <= W.nwords(x) <= 5: bad.append(f'KWT {x}')
     ev = sorted(int(n) for m in re.findall(r'\{([\d,]+)\|', ' '.join(TEXT)) for n in m.split(','))
@@ -459,8 +496,8 @@ def build():
             if rel and re.search(r'Student’s Book|\bSB\b|your book', s): raise SystemExit(f'day{n}/{rel}: còn yêu cầu mở sách')
             p = os.path.join(out, rel, 'index.html'); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(W.no_vi(f'day{n}/{rel}', s) if chk else s)
         put('', hub(n))
-        for i, w in enumerate(d['ws'], 1): put(f'bai-{i}', w[0](b), w[0] is not flash)
+        for i, w in enumerate(d['ws'], 1): put(f'bai-{i}', w[0](b), w[0] not in (flash, d3_flash))
         put('handout', handout(b, n))   # ảnh của bai-3 nằm sẵn trong fce-a-day2/bai-3/img
         if n == 1: audio(out)
-    print('built fce-a-day1, fce-a-day2')
+    print('built', *DAYS)
 if __name__ == '__main__': build()
