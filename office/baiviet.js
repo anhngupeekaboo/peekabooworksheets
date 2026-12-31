@@ -47,10 +47,10 @@
       if (!r.ok) throw new Error(r.status === 429 ? 'Công cụ tìm lỗi đang bận. Đợi 1 phút rồi bấm lại nhé.' : 'Chưa tìm lỗi được. Thử lại sau ít phút nhé.'); return r.json();
     }, function () { throw new Error('Chưa kết nối được công cụ tìm lỗi. Thử lại sau ít phút nhé.'); }).then(function (j) {
       return (j.matches || []).filter(function (m) { return m.length > 0 && !laMy(m, txt.substr(m.offset, m.length)); }).map(function (m) {
-        /* thiếu dấu cách sau dấu câu: ".First" → ". First", lấy cả dấu câu để thấy rõ chỗ sai */
-        if (i > 0 && /[.,!?;:]/.test(txt[i - 1]) && d === ' ' + txt.slice(i, k)) { a = --i; d = txt[i] + d; m.replacements = [{ value: d }]; }
         /* mở rộng ra cả từ: "do" trong "don't" → "don't" */
         var i = m.offset, k = i + m.length, d = m.replacements && m.replacements[0] ? m.replacements[0].value : '', chu = /[A-Za-z'’]/, a = i, b = k;
+        /* thiếu dấu cách sau dấu câu: ".First" → ". First", lấy cả dấu câu để thấy rõ chỗ sai */
+        if (i > 0 && /[.,!?;:]/.test(txt[i - 1]) && d === ' ' + txt.slice(i, k)) { a = --i; d = txt[i] + d; m.replacements = [{ value: d }]; }
         if (/[A-Za-z]/.test(txt[i])) while (a > 0 && chu.test(txt[a - 1])) a--; if (/[A-Za-z]/.test(txt[k - 1])) while (b < txt.length && chu.test(txt[b])) b++;
         if (a < i || b > k) m.replacements = m.replacements.map(function (r) { return { value: txt.slice(a, i) + r.value + txt.slice(k, b) }; });   /* gợi ý khác cũng ra cả từ */
         return { i: a, s: txt.slice(a, b), d: d ? txt.slice(a, i) + d + txt.slice(k, b) : '', g: ltGiai(m), t: m.rule && m.rule.category && m.rule.category.id === 'TYPOS' };
