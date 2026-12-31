@@ -181,6 +181,11 @@ def day_label(d):
     return t.replace('Day', 'DAY')
 
 
+# GRF KET B, C: mỗi phần 10 Day chỉ giữ 1 đề Speaking cho buổi Speaking Test (video test kết khóa của tháng, cô chốt 31/12/2026);
+# hai đề còn lại của phần đó không đưa lên lesson plan, Teaching aids và nút video mẫu. (cấp trong file video, phần): số đề giữ lại
+ONE_TEST = {('GRF KET B', 'B1'): 2, ('GRF KET B', 'B2'): 1, ('GRF KET B', 'B3'): 1, ('GRF KET C', 'C1'): 1, ('GRF KET C', 'C2'): 1, ('GRF KET C', 'C3'): 1}
+
+
 def videos(src):
     V = []
     for f in sorted(glob.glob(os.path.join(src, 'video-scripts-*.json'))):
@@ -194,7 +199,11 @@ def videos(src):
     seen, out = set(), []
     for v in V:
         k = (v['lv'], v['unit'], v['title'])
+        t = ONE_TEST.get(k[:2])
+        if t and not v['title'].startswith(f'Test {t} · '): continue
         if k not in seen: seen.add(k); out.append(v)
+    idx = [i for i, v in enumerate(out) if (v['lv'], v['unit']) in ONE_TEST]   # cấp chỉ còn 1 đề mỗi phần: Part 1 đứng trước Part 2
+    for i, v in zip(idx, sorted((out[i] for i in idx), key=lambda v: (v['lv'], v['unit'], v['title']))): out[i] = v
     return out
 
 
