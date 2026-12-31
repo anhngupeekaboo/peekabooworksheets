@@ -199,7 +199,7 @@
 😂 comedy;hilarious;funny;joke;laugh;sense of humour;ridiculous;laughing
 🦸 comics;superhero;brave;hero;a comic;comic;heroic
 💭 dream;a dream;imagination;dream come true;memory dream;idea bubble;dreaming
-🖥️ computer games;keyboard screen;monitor;computer room
+🖥️ computer games;keyboard screen;monitor
 🎮 games console;play computer games;video game;video games;player;console;game;interactive;level~màn;gaming
 ⌨️ keyboard;type~đánh;spell keyboard
 🎤 concert;singer;go to concerts;folk singer;sing;voice;karaoke;interview;a concert;rock star;pronunciation;reporter;stage;interviewer;entertainer;record~thu;say aloud;speaker;journalist
@@ -210,7 +210,7 @@
 🍃 fresh;cool~mát;nature;natural;grassy;herb;wind;breeze
 📄 copy;hard copy;paper;piece of paper;page paper;sheet;printed;file paper;section
 👑 crown;king;queen;royal;prince
-💳 credit card;payment card;student card
+💳 credit card;payment card
 🥔 crisps;potato;potatoes
 🚶 cross;walk;on foot;go for a walk;go past;go away;go out;go straight on;cross the road;pedestrian;path;walk home;go with;pass by;come along;follow;followed;get lost;pavement;queue;row;distant;come along queue
 🚢 cruise;ship;liner;harbour;port;by ship
@@ -494,7 +494,7 @@
 🧯 fire safety;put out
 🚽 toilet;toilets
 🚿 shower;have a shower;a shower
-🔧 fix~sửa;spanner;repair shop
+🔧 fix~sửa;spanner
 🪛 screwdriver
 🧱 wall;walls
 🧽 sponge;rubber
@@ -550,7 +550,7 @@
 💸 waste money;sell;spend money;half price;discount
 🏦 bank~money;savings;save~tiết kiệm tiền
 💾 save;save~lưu
-🏪 market stall;stall;corner shop;street market;market;shop;local shop;grocery;small shop;counter
+🏪 market stall;stall;corner shop;street market;market;shop;local shop;grocery;small shop
 🏷 tag
 🖐 high five
 ⏳ take time;spend time;still;for ages;temporary;since;until;wait~đợi;until further notice;prolong;last~kéo dài;stay until;take time off;remain;patience~kiên;ever;century~lâu;yet;hold on;in progress;stay longer;long time
@@ -610,7 +610,7 @@
 💌 stamp;stamp collecting;best wishes
 🥈 silver;competitor;second
 🧦 carpet pair;socks;sock;untidy;messy
-🛝 swing;playground;playtime;break~ra chơi
+🛝 swing;playground;playtime
 🧰 useful;convenient;easy to use
 🤹 skill;able to;be able to;manage to
 🔩 metal;by metal
