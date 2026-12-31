@@ -667,6 +667,8 @@ function khoLuu_(d) {
 var SACH_KHO = null;
 function sachMo_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
+  /* chìa mở các gói ảnh cắt sẵn, file nghe đã mã hoá trên web (goi.py ghi, sach.js mở) */
+  if (String(d.k) === 'khoa') { var goc = lpGoc_(); return goc ? { ok: true, key: Utilities.base64Encode(Utilities.computeHmacSha256Signature('sach:peekaboo', goc)) } : { ok: false, error: 'Chưa sẵn sàng.' }; }
   var k = String(d.k || ''), x = SACH_KHO && Object.prototype.hasOwnProperty.call(SACH_KHO, k) ? SACH_KHO[k] : null; if (!x) return { ok: false, error: 'Không có sách này.' };
   var b = DriveApp.getFileById(x[0]).getBlob();
   if (x[1]) { b.setContentType('application/zip'); b = Utilities.unzip(b).filter(function (f) { var n = f.getName(); return n.indexOf('__MACOSX') < 0 && n.split('/').pop() === x[1]; })[0]; if (!b) return { ok: false, error: 'Không thấy file nghe.' }; }
