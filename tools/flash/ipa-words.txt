@@ -507,7 +507,6 @@ cage keɪdʒ
 cake keɪk
 cakes keɪks
 calculate ˈkælkjuleɪt
-calculator ˈkælkjuleɪtə(r)
 calendar ˈkælɪndə(r)
 calf kɑːf
 call kɔːl
@@ -849,7 +848,6 @@ cottage ˈkɒtɪdʒ
 cotton ˈkɒtn
 cough kɒf
 count kaʊnt
-counter ˈkaʊntə(r)
 country ˈkʌntri
 countryside ˈkʌntrisaɪd
 couple ˈkʌpl

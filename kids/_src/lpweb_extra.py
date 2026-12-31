@@ -159,7 +159,6 @@ def days_of(prefixes):
         for d in glob.glob(os.path.join(ROOT, p + '-day*')):
             n = os.path.basename(d); f = os.path.join(d, 'index.html')
             if not os.path.exists(f) or n in SKIP or not re.match(re.escape(p) + r'-day\d', n): continue
-            if n.endswith('-lop') and p.startswith('grf-'): continue   # trang Bài học trên lớp (GRF): không phải bài giao về nhà, lpplan.py dẫn link ở cột Lesson
             h1, ex = read_day(n)
             m = re.match(r'.*-day(\d+)', n); unit = p.split('-')[-1].upper() if re.search(r'[abc]\d$', p) else ''
             out.append({'dir': n, 'n': int(m.group(1)), 'h1': h1, 'ex': ex, 'unit': unit, 'p': p})

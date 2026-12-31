@@ -68,8 +68,6 @@ def rows(slug, name, D, single, AFTER=()):
         if sb: body += ('<br>' if les[1:] else '') + (f'📖 {lines(sb)}' if les else lines(sb))
         if x.get('wb'): body += f'<br><span class=wbk>✏️ Homework:</span> {lines(x["wb"])}'
         if x.get('hd'): body += f'<br><span class=wbk>📄 Handout:</span> {lines(x["hd"])}'
-        lop = f'{slug}-day{n}-lop'   # trang Bài học trên lớp của buổi (GRF KET A Day 1: chế độ thi, sửa từng câu, PDF bài dạy và handout)
-        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', lop, 'index.html')): body += f'<a class=full style="margin:8px 0 0" href="../{lop}/" target=_blank rel=noopener>📖 Bài học trên lớp Day {n}</a>'
         if slug in MOCK_LESSON: body += ''.join(mock.links(slug, k) for k in range(n, x.get('to', n) + 1)).replace('margin:0 0 8px', 'margin:8px 0 0')
         bp = BOOKP.get(slug, {}).get('days', {}).get(str(n))  # trang sách của buổi
         if bp: body += f'<span class=bkp>📖 {E(bp)}</span>'

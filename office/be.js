@@ -46,7 +46,7 @@
   }
   function nap() {
     var a = D ? Promise.resolve() : fetch(ROOT + 'office/days.json').then(function (x) { return x.json(); }).then(function (j) { D = j; }, function () { D = {}; });
-    var b = window.PKC ? Promise.resolve() : new Promise(function (ok) { var s = el('script', { src: ROOT + 'giaovien/cls.js?v=43' }); s.onload = s.onerror = ok; document.head.append(s); });
+    var b = window.PKC ? Promise.resolve() : new Promise(function (ok) { var s = el('script', { src: ROOT + 'giaovien/cls.js?v=44' }); s.onload = s.onerror = ok; document.head.append(s); });
     return Promise.all([a, b]);
   }
   /* → [{ ten, cd, k, bai: [{ t, u, L: các lần nộp, f, b }] }] : các Day của khoá, mới nhất trước, rồi bài khác bé đã nộp */
