@@ -85,7 +85,7 @@ D1.mask=(w,lv)=>(lv===1?w[0]:w.slice(0,w.length<=5?2:3))+'…';
 D1.slotHint=(s,lv)=>{let x=s.querySelector('.lh');if(!lv){if(x)x.remove();return}if(!x){x=h('span',{class:'lh'});s.append(x)}const a=s.dataset.a.split('|')[0];x.textContent=D1.mask(a,lv)+' ('+a.length+' chữ)'};
 D1.rounds=(mount,items,opt={})=>{
  mount.classList.add('stick');D1.ALL.push(items);
- const N=items.length,NAME=['Lần 1 · tự điền, không gợi ý','Lần 2 · ô sai có gợi ý chữ cái đầu','Lần 3 · ô sai hiện nhiều chữ hơn'];
+ const N=items.length,NAME=['Lần 1','Lần 2 · gợi ý chữ cái đầu','Lần 3 · thêm gợi ý'];
  const stage=h('div',{class:'stage'}),scores=h('div',{class:'scores'}),msg=h('p',{class:'msg'});
  const bC=h('button',{class:'btn',type:'button'}),bN=h('button',{class:'btn gold',type:'button',hidden:true}),bR=h('button',{class:'btn ghost',type:'button',hidden:true},'⟲ Làm lại từ đầu');
  mount.append(h('div',{class:'sbar'},h('div',{},stage,scores),h('div',{class:'btns'},bC,bN,bR),msg));
@@ -99,8 +99,8 @@ D1.rounds=(mount,items,opt={})=>{
   act.forEach(i=>{i.ok=i.correct();i.mark(i.ok);i.lock(true)});items.forEach((it,i)=>{if(it.ok)hint(i,0)});
   const sc=items.filter(i=>i.ok).length,end=sc===N||r===2;scores.append(h('span',{class:'pill'},'Lần '+(r+1)+': ',h('b',{},sc+'/'+N)));bC.hidden=true;
   try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{el:mount,label:'Dictation',stage:end?'final':r===0?'first':'retry',score:sc,total:N}}))}catch(e){}
-  if(end){final();msg.textContent=sc===N?'🎉 Tuyệt vời! Đúng hết '+N+'/'+N+(r===0?' ngay Lần 1.':'.'):'Đúng '+sc+'/'+N+'. Ô màu vàng là đáp án vừa hiện. Nghe lại từng đoạn nhé! 🎧'}
-  else{bN.textContent=r===0?'🔤 Lần 2 – làm lại với gợi ý chữ cái đầu':'🔡 Lần 3 – làm lại với gợi ý nhiều chữ hơn';bN.hidden=false;msg.textContent='Đúng '+sc+'/'+N+'. Ô sai có viền đỏ, đáp án chưa hiện.'}
+  if(end){final();msg.textContent=sc===N?'🎉 Tuyệt vời! Đúng hết '+N+'/'+N+(r===0?' ngay Lần 1.':'.'):'Đúng '+sc+'/'+N+'.'}
+  else{bN.textContent=r===0?'🔤 Lần 2':'🔡 Lần 3';bN.hidden=false;msg.textContent='Đúng '+sc+'/'+N+'.'}
   mount.scrollIntoView({behavior:'smooth',block:'nearest'})};
  bN.onclick=()=>{r++;items.forEach((it,i)=>{if(!it.ok){it.lock(false);it.retry();hint(i,r)}});msg.textContent='';show();opt.onStage&&opt.onStage('retry');const f=items.find(i=>!i.ok);f&&f.focus()};
  bR.onclick=()=>{start();mount.parentElement.scrollIntoView({behavior:'smooth'})};
@@ -129,21 +129,21 @@ LOP.instant=(box,data,start=1)=>{
 LOP.run=(root,D)=>{
  const N=D.items.length,dir=D.dir||'',first=D.start||1;
  let ans=Array(N).fill(-1),shown=Array(N).fill(false),hinted=Array(N).fill(false),submitted=false,cur=0;
- const tExam=h('button',{class:'mtab on',type:'button'},'📝 Chế độ thi',h('small',{},D.minutes?'Làm cả bài, có tính giờ, không gợi ý':'Làm cả bài rồi nộp, không gợi ý')),tFix=h('button',{class:'mtab',type:'button'},'🔍 Chế độ sửa từng câu',h('small',{},'Từng câu một: gợi ý, đáp án, giải thích'));
+ const tExam=h('button',{class:'mtab on',type:'button'},'📝 Chế độ thi'),tFix=h('button',{class:'mtab',type:'button'},'🔍 Chế độ sửa từng câu');
  const exam=h('div',{class:'exam'}),fix=h('div',{class:'fix',hidden:true});
  root.append(h('div',{class:'mtabs'},tExam,tFix),exam,fix);
  const setMode=m=>{const e=m==='exam';tExam.classList.toggle('on',e);tFix.classList.toggle('on',!e);exam.hidden=!e;fix.hidden=e;document.querySelectorAll('audio').forEach(a=>a.pause());PK.player&&PK.player.pause();window.SACH&&SACH.stop();if(!e)drawFix()};
  tExam.onclick=()=>setMode('exam');tFix.onclick=()=>setMode('fix');
  /* ----- chế độ thi ----- */
  const stage=h('div',{class:'stage'}),msg=h('p',{class:'msg'}),bSub=h('button',{class:'btn',type:'button'},'✔ Nộp bài'),bFix=h('button',{class:'btn gold',type:'button',hidden:true},'🔍 Sửa từng câu'),bRe=h('button',{class:'btn ghost',type:'button',hidden:true},'⟲ Làm lại');
- let left=(D.minutes||0)*60,tick=null,warned=false;const tm=h('span',{class:'timer'}),bT=h('button',{class:'btn ghost',type:'button'},'▶ Bắt đầu tính giờ');
+ let left=(D.minutes||0)*60,tick=null,warned=false;const tm=h('span',{class:'timer'}),bT=h('button',{class:'btn ghost',type:'button'},'▶ Start');
  const showT=()=>{tm.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');tm.classList.toggle('end',left===0)};
  const stopT=()=>{clearInterval(tick);tick=null;bT.textContent='▶ Tiếp tục'};
  bT.onclick=()=>{if(tick){stopT();return}if(left===0)return;bT.textContent='⏸ Tạm dừng';tick=setInterval(()=>{left=Math.max(0,left-1);showT();if(left===0){stopT();bT.hidden=true;PK.toast('⏰ Hết giờ! Bấm Nộp bài nhé.')}},1000)};
  const bar=h('div',{class:'tbar'});
  if(D.full)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'🎧 Cả bài (mỗi đoạn nghe 2 lần):'),h('audio',{controls:true,preload:'none',src:dir+D.full}));
- if(D.track)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'🎧 Cả bài (sách ghi '+SACH.TR[D.track].book+', mỗi đoạn 2 lần):'),SACH.full(D.track));
- if(D.minutes)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'⏱ Thời gian:'),tm,bT);
+ if(D.track)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'🎧 Track '+D.track+':'),SACH.full(D.track));
+ if(D.minutes)bar.append(h('span',{style:'font-weight:900;color:#33479e'},'⏱'),tm,bT);
  exam.append(bar);
  const rows=D.items.map((d,k)=>{const mark=h('span',{class:'mark'}),fb=h('div',{class:'fb',hidden:true});const {el,btns}=D1.body(d,dir,d.once&&k>0&&String(D.items[k-1].bk)===String(d.bk));const q=h('div',{class:'q'},h('div',{class:'qt'},h('span',{class:'qn'},first+k),sayBtn(d,dir,first+k),h('div',{style:'flex:1'},el),mark),fb);exam.append(q);
   btns.forEach((b,j)=>b.onclick=()=>{if(submitted)return;ans[k]=j;btns.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===j)));warned=false;msg.textContent=''});return {q,btns,mark,fb}});
@@ -154,15 +154,15 @@ LOP.run=(root,D)=>{
  D1.ALL.push(rows.map((r,k)=>({lock:()=>{},reveal:()=>tell(k)})));D1.BEFORE.push(()=>setMode('exam'));
  const startExam=()=>{ans=Array(N).fill(-1);shown=Array(N).fill(false);hinted=Array(N).fill(false);submitted=false;warned=false;cur=0;
   rows.forEach(r=>{r.q.className='q';r.mark.textContent='';r.fb.hidden=true;if(r.undo){r.undo();r.undo=null}r.btns.forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');x.setAttribute('aria-pressed','false')})});
-  stage.textContent='📝 Chế độ thi: làm cả '+N+' câu rồi bấm Nộp bài';msg.textContent='';bSub.hidden=false;bFix.hidden=true;bRe.hidden=true;
-  clearInterval(tick);tick=null;left=(D.minutes||0)*60;bT.hidden=false;bT.textContent='▶ Bắt đầu tính giờ';showT()};
+  stage.textContent='📝 '+N+' câu';msg.textContent='';bSub.hidden=false;bFix.hidden=true;bRe.hidden=true;
+  clearInterval(tick);tick=null;left=(D.minutes||0)*60;bT.hidden=false;bT.textContent='▶ Start';showT()};
  bSub.onclick=()=>{const blank=ans.filter(a=>a<0).length;
   if(blank&&!warned){warned=true;msg.textContent='Còn '+blank+' câu chưa chọn. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.';return}
   submitted=true;clearInterval(tick);tick=null;bT.hidden=true;let sc=0;
   rows.forEach((r,k)=>{const ok=ans[k]===D.items[k].a;if(ok)sc++;r.q.classList.add(ok?'ok':'bad');r.mark.className='mark '+(ok?'ok':'bad');r.mark.textContent=ok?'✓ Đúng':'✗ Sai';r.btns.forEach(x=>x.disabled=true)});
   stage.innerHTML='🎯 Kết quả: <b style="color:#e05a86">'+sc+'/'+N+'</b>';
   if(sc===N)rows.forEach((r,k)=>tell(k));
-  msg.textContent=sc===N?'🎉 Đúng hết '+N+'/'+N+' ngay lần nộp đầu! Đáp án và giải thích đã hiện ở từng câu.':'Câu sai đã đánh dấu ✗, đáp án chưa hiện. Bấm Sửa từng câu để chữa bài.';
+  msg.textContent=sc===N?'🎉 Đúng hết '+N+'/'+N+' ngay lần nộp đầu! Đáp án và giải thích đã hiện ở từng câu.':'';
   bSub.hidden=true;bFix.hidden=false;bRe.hidden=false};
  bFix.onclick=()=>{const w=ans.findIndex((a,k)=>a!==D.items[k].a);cur=w<0?0:w;setMode('fix');root.scrollIntoView({behavior:'smooth'})};
  bRe.onclick=()=>{startExam();root.scrollIntoView({behavior:'smooth'})};

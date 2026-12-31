@@ -50,17 +50,17 @@ S.play=(k,a,b,el)=>{const same=btn===el;stop();if(same)return;PK.stopChain&&PK.s
  const go=()=>{A.currentTime=a;A.playbackRate=S.rate;A.play().catch(stop)};A.readyState?go():A.addEventListener('loadedmetadata',go,{once:true})};
 const nut=(k,a,b,t)=>{const x=h('button',{class:'kbtn seg',type:'button'},t);x.onclick=()=>S.play(k,a,b,x);return x};
 /* nút nghe của một câu; chưa mở file thì nhắc số Track */
-S.audio=(k,seg)=>{const box=h('div',{class:'bka'});S.on(()=>{box.innerHTML='';if(S.url[k])box.append(nut(k,seg[0],seg[2],'🎧 Nghe câu này (2 lần)'),nut(k,seg[0],seg[1],'▶ Nghe 1 lần'));else box.append(h('span',{class:'bkn'},'🎧 Nghe file Track '+k+' (sách ghi '+TR[k].book+')'))});return box};
+S.audio=(k,seg)=>{const box=h('div',{class:'bka'});S.on(()=>{box.innerHTML='';if(S.url[k])box.append(nut(k,seg[0],seg[2],'🎧 Nghe câu này (2 lần)'),nut(k,seg[0],seg[1],'▶ Nghe 1 lần'));else box.append()});return box};
 S.key=(k,key,t)=>{const box=h('div',{class:'bka'});S.on(()=>{box.innerHTML='';if(S.url[k])box.append(nut(k,key[0],key[1],t||'🔊 Nghe lại câu chứa đáp án'))});return box};
-S.full=k=>{const box=h('div',{class:'bkf'});S.on(()=>{box.innerHTML='';if(S.url[k]){const a=h('audio',{controls:true,preload:'metadata',src:S.url[k]});a.addEventListener('play',()=>{const t=a;stop();t.play()});box.append(a)}else box.append(h('span',{class:'bkn'},'Mở file Track '+k+' ở khung phía trên, hoặc phát từ máy nghe.'))});return box};
+S.full=k=>{const box=h('div',{class:'bkf'});S.on(()=>{box.innerHTML='';if(S.url[k]){const a=h('audio',{controls:true,preload:'metadata',src:S.url[k]});a.addEventListener('play',()=>{const t=a;stop();t.play()});box.append(a)}else box.append()});return box};
 S.script=(crop,trp)=>{const box=h('div',{class:'bks'});const b=h('button',{class:'kbtn',type:'button'},'📜 Xem lời nghe');const v=h('div',{hidden:true});v.append(S.crop(crop,'📜 Lời nghe in ở sách trang '+trp+'.'));
  b.onclick=()=>{v.hidden=!v.hidden;b.textContent=v.hidden?'📜 Xem lời nghe':'📜 Ẩn lời nghe'};box.append(b,v);return box};
 /* ---- ô mở file ở đầu trang ---- */
 S.panel=(box,opt={})=>{
- const t=opt.track,inp=h('input',{type:'file',multiple:true,accept:'application/pdf,.pdf,audio/*,.mp3',hidden:true}),st=h('div',{class:'bkst'}),b=h('button',{class:'btn',type:'button'},'📂 Mở file trong máy'),q=h('button',{class:'btn ghost',type:'button'},'Quên file'),msg=h('p',{class:'msg'});
- box.classList.add('bkpanel','noprint');box.append(h('div',{class:'bkh'},h('b',{},opt.title||'👩‍🏫 Hiện đề của sách trên màn hình'),h('span',{},opt.note||'Giáo viên mở file '+BOOK.name+(t?' và file nghe Track '+t+'.mp3':'')+' có sẵn trong máy. File ở lại trong máy, không gửi lên web, và mỗi máy chỉ cần mở một lần.')),st,h('div',{class:'btns'},b,q,inp),msg);
+ const t=opt.track,inp=h('input',{type:'file',multiple:true,accept:'application/pdf,.pdf,audio/*,.mp3',hidden:true}),st=h('div',{class:'bkst'}),b=h('button',{class:'btn',type:'button'},t?'📂 Open files':'📂 Open book'),q=h('button',{class:'btn ghost',type:'button'},'Close'),msg=h('p',{class:'msg'});
+ box.classList.add('bkpanel','noprint');box.append(st,h('div',{class:'btns'},b,q,inp),msg);
  b.onclick=()=>inp.click();q.onclick=()=>{S.quen();msg.textContent='Đã xoá file khỏi trình duyệt này.'};
  inp.onchange=async()=>{msg.textContent='Đang mở file…';const bad=[];for(const f of inp.files){try{await S.open(f,true)}catch(e){bad.push(f.name)}}inp.value='';
   msg.textContent=bad.length?'Chưa nhận được: '+bad.join(', ')+'. Cần đúng file Exam Booster 136 trang'+(t?' và Track '+t+'.mp3 (đĩa đánh số lệch 2: sách ghi '+TR[t].book+').':'.'):''};
- S.on(()=>{const has=!!S.pdf||Object.keys(S.url).length>0;st.innerHTML='';st.append(h('span',{class:S.pdf?'ok':''},(S.pdf?'✓ ':'○ ')+'Sách'));if(t)st.append(h('span',{class:S.url[t]?'ok':''},(S.url[t]?'✓ ':'○ ')+'Track '+t));q.hidden=!has;box.classList.toggle('full',!!S.pdf&&(!t||!!S.url[t]))})};
+ S.on(()=>{const has=!!S.pdf||Object.keys(S.url).length>0;st.innerHTML='';st.append(h('span',{class:S.pdf?'ok':''},(S.pdf?'✓ ':'○ ')+'Book'));if(t)st.append(h('span',{class:S.url[t]?'ok':''},(S.url[t]?'✓ ':'○ ')+'Track '+t));q.hidden=!has;box.classList.toggle('full',!!S.pdf&&(!t||!!S.url[t]))})};
 })();

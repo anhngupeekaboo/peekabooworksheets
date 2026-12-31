@@ -120,3 +120,13 @@ mark.hl,.tx mark,.tscript mark{background:#ffe14d;border-radius:4px;padding:0 2p
 @media print{.bk .bkc,.bkpanel,.bka,.bkf,.bks{display:none!important}.bk .bkp{display:block!important;border:1px solid #bbb;background:#fff}.bk .bkp small{display:none}}
 .tbar:empty{display:none}
 .bkq.once{grid-template-columns:1fr}
+
+/* ---- gọn cho điện thoại (góp ý 31/12): thanh trên một dòng, thanh nộp bài một dòng, ô mở sách một dòng ---- */
+.msg:empty{display:none}
+.bkpanel .bkst{align-content:center}
+a.prt{display:inline-block}
+@media (max-width:640px){
+ .zbar a.home{flex:1 1 0;min-width:130px}
+ .stick .sbar{flex-flow:row wrap;padding:6px 8px 6px 62px;gap:6px 8px}.stick .sbar>div:first-child{flex:1 1 0;min-width:0}.stick .sbar .btns{gap:6px;justify-content:flex-end}.stick .msg{flex:1 1 100%;margin:0}
+ .bkpanel{padding:8px 10px;gap:8px}
+}
