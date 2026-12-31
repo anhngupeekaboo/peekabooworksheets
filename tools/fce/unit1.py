@@ -189,6 +189,7 @@ def pg(b, n, title, sub, body, js, boo): return W.page(b, n, title, sub, CSS + b
 def flash(b):
     s = W.bai1(dict(b, days=[1]))
     s = s.replace(f'<p>{e(b["title"])} · {e(b["pages"])}</p>', f'<p>{e(b["title"])}</p>')
+    s = s.replace('</head>', '<style>@media(max-width:560px){html body .pk-bk{left:1px;width:34px;height:34px}html body .pk-bk svg{width:18px;height:18px}}</style></head>', 1)
     data = json.dumps(CARDS, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     s = re.sub(r'const C=\[.*?\];\n', lambda m: f'const C={data};\n', s, count=1, flags=re.S)
     s = re.sub(r'<p>[^<]* · \d+ words · \d+ phrasal verbs</p>', '<p>Unit 1 wordlist · 28 words · word forms on the back</p>', s)
