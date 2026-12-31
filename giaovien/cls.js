@@ -218,7 +218,10 @@
         return el('li', { class: a.du ? 'du' : a.tre ? 'tre' : '' }, [el('i', { 'aria-hidden': 'true' }, [a.du ? '✓' : '']), el('span', {}, [a.t]), el('em', {}, [a.done + '/' + a.x.s.length + ' bé']),
           el('small', {}, ['Giao ' + dmy(a.x.at) + (a.x.due ? (a.tre ? ' · quá hạn ' : ' · hạn ') + dmy(a.x.due) : '')])]);
       }))].concat(L.length > 3 ? [el('small', { style: 'color:#5B5F80' }, ['Còn ' + (L.length - 3) + ' bài nữa, bấm Xem kết quả để xem đủ.'])] : [], (function () {
-        var n = L.filter(function (a) { return a.tre; }).length, b = n && coHan() ? el('button', { class: 'mini han', type: 'button' }, ['⏰ Gia hạn ' + n + ' bài quá hạn']) : null; if (b) b.onclick = function () { PKTeach.han(c.lop); }; return b || [];
+        var n = L.filter(function (a) { return a.tre; }).length, N = [];
+        if (L.some(function (a) { return !a.du; })) { var g = el('button', { class: 'mini warm', type: 'button', 'aria-label': 'Copy tin nhắc bé chưa nộp bài Cambridge' }, ['🔔 Nhắc bé chưa nộp']); g.onclick = function () { copyText(tinCam(c, camOf(c)), g); }; N.push(g); }
+        if (n && coHan()) { var b = el('button', { class: 'mini han', type: 'button' }, ['⏰ Gia hạn ' + n + ' bài quá hạn']); b.onclick = function () { PKTeach.han(c.lop); }; N.push(b); }
+        return N.length ? el('div', { class: 'cgn' }, N) : [];
       })()));
   }
   function coHan() { return window.PKTeach && PKTeach.han && !window.PK_XEM; }
@@ -231,7 +234,8 @@
   function camCols(c, r, tb) {
     var L = camOf(c).reverse(), H = tb.tHead.rows[0], R = [].slice.call(tb.tBodies[0].rows); if (!L.length) return;
     var V = L.map(function (a) {
-      var sm = el('small'), nh = el('button', { class: 'lai-b', type: 'button', 'aria-label': 'Giao lại, gia hạn ' + a.t }, ['⏰ Gia hạn']), th = el('th', { scope: 'col', class: 'cg' }, ['🎓 ' + a.t, sm, nh]), O = []; H.append(th);
+      var sm = el('small'), nh = el('button', { class: 'lai-b', type: 'button', 'aria-label': 'Giao lại, gia hạn ' + a.t }, ['⏰ Gia hạn']), ng = el('button', { class: 'lai-b', type: 'button', 'aria-label': 'Copy tin nhắc bé chưa nộp ' + a.t }, ['🔔 Nhắc']), th = el('th', { scope: 'col', class: 'cg' }, ['🎓 ' + a.t, sm, ng, nh]), O = []; H.append(th);
+      ng.hidden = a.du; ng.onclick = function (e) { e.stopPropagation(); copyText(tinCam(c, camOf(c).filter(function (y) { return y.x.id === a.x.id; })), ng); };
       nh.onclick = function (e) { e.stopPropagation(); PKTeach.han(c.lop, a.x.id); };
       var K = camKhop(a, r), con = K.con;
       R.forEach(function (tr, i) {
@@ -259,6 +263,15 @@
     var ai = (chua.length > 1 ? 'các bạn ' : 'bạn ') + chua.join(', ');
     return '[NHẮC] - HOÀN THÀNH BÀI TẬP\n' + (nop.length ? 'Peekaboo đã nhận được bài của các bạn: ' + nop.join(', ') + '\nCòn ' + ai : ai[0].toUpperCase() + ai.slice(1)) +
       ' cố gắng hoàn thành sớm để tránh dồn bài và có thể học tiếp bài mới nhé.' + (u ? '\n=> ' + u : '');
+  }
+  /* tin nhắc chung mọi bài Cambridge còn bé chưa nộp, copy một lần; L: từ camOf */
+  function tinCam(c, L) {
+    var ten = function (a, nop) { return a.x.s.filter(function (y) { return !y[1] === !nop; }).map(function (y) { return y[0]; }); };
+    L = L.filter(function (a) { return !a.du; });
+    return '[NHẮC] - HOÀN THÀNH BÀI TẬP CAMBRIDGE\nLớp ' + c.lop + '\n\n' + L.map(function (a, i) {
+      var nop = ten(a, true), han = a.x.due ? ' (' + (a.tre ? 'đã quá hạn ' : 'hạn ') + dmy(a.x.due) + ')' : '';
+      return (L.length > 1 ? i + 1 + '. ' : '') + a.x.t + han + (nop.length ? '\nĐã nộp: ' + nop.join(', ') : '') + '\nChưa nộp: ' + ten(a, false).join(', ') + '\n=> ' + linkGiao(c, a.x.u, a.x.t);
+    }).join('\n\n') + '\n\nCác bạn chưa nộp cố gắng hoàn thành sớm để tránh dồn bài và có thể học tiếp bài mới nhé.';
   }
   /* ô lớp mẫu 2: nộp bài tuần này · điểm TB · bé chưa nộp (bài giao gần nhất) + Xem kết quả + Nhắc bé chưa nộp */
   function paintResults(box) {
@@ -486,7 +499,7 @@
       '.kq1 th small.wk{display:block;width:max-content;margin:0 auto 3px;background:#33479C;color:#fff;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:800;white-space:nowrap}' +
       '.kq1 td.lai-o{cursor:pointer}.lai-b{display:block;margin:4px auto 0;font:800 12.5px/1 Nunito,sans-serif;white-space:nowrap;background:#fff;color:#33479C;border:2px solid #33479C;border-radius:99px;padding:5px 9px;cursor:pointer}.lai-o:hover .lai-b{background:#33479C;color:#fff}.lai-b:focus-visible{outline:3px solid #F5931E;outline-offset:2px}' +
       '.lai .cta .btn.white{border:2px solid #33479C;box-shadow:none}.lai .sub{color:#5B5F80;font-weight:700;margin:0 0 10px}.lai ul{list-style:none;margin:0 0 12px;padding:0}.lai li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ECEBF3;font-weight:700}.lai li b{color:#A3121F}.lai .msg{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#FFFBE8;border:2px dashed #FFD36B;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0 0 12px}' +
-      '.lai-b[hidden]{display:none}.mini.han{margin-top:9px;min-height:40px;padding:8px 14px;font-size:14px;background:#33479C;color:#fff}.kq1 td em:empty{display:none}.kq1 th.n .lai-b{margin:5px 0 0}.chn li{grid-template-columns:minmax(0,1fr) auto auto}.chn li label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;overflow-wrap:anywhere}.chn input{width:24px;height:24px;flex:none;margin:0;accent-color:#33479C}.chn li b{white-space:nowrap;font-size:14px}.chn-l{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.chn-l .pill[aria-pressed=true]{background:#33479C;color:#fff}.chn .btn:disabled{opacity:.5;cursor:default}@media(max-width:560px){.chn li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.chn li label{grid-column:1/-1}.chn li b{padding-left:34px}}' +
+      '.lai-b[hidden]{display:none}.cgn{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.cgn .mini{min-height:40px;padding:8px 14px;font-size:14px}.mini.han{min-height:40px;padding:8px 14px;font-size:14px;background:#33479C;color:#fff}.kq1 td em:empty{display:none}.kq1 th.n .lai-b{margin:5px 0 0}.chn li{grid-template-columns:minmax(0,1fr) auto auto}.chn li label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;overflow-wrap:anywhere}.chn input{width:24px;height:24px;flex:none;margin:0;accent-color:#33479C}.chn li b{white-space:nowrap;font-size:14px}.chn-l{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.chn-l .pill[aria-pressed=true]{background:#33479C;color:#fff}.chn .btn:disabled{opacity:.5;cursor:default}@media(max-width:560px){.chn li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.chn li label{grid-column:1/-1}.chn li b{padding-left:34px}}' +
       '.cc:has(.res){cursor:pointer}.cc:has(.res.has-kq) h3:hover{text-decoration:underline}' +
       '.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}.st3>div{background:rgba(255,255,255,.75);border-radius:10px;padding:6px 4px;text-align:center}.st3 b{display:block;font-size:17px;color:#33304a}.st3 small{display:block;font-size:11px;color:#8a7d55;line-height:1.2}' +
       '.st3b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mini{font:800 12.5px/1 "Nunito",system-ui,sans-serif;border:2px solid #33479C;background:#fff;color:#33479C;border-radius:99px;padding:6px 10px;cursor:pointer}.mini.warm{background:#F5931E;border-color:#F5931E;color:#fff}' +
