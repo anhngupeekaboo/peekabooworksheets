@@ -5581,7 +5581,7 @@ function lgCalc_(sessions, rates, base, log, tests, rieng) {
     }).sort(function (a, b) { var h = function (x) { return String(x.ca || '').slice(0, 2) === s.gio.slice(0, 2) ? 0 : 1; }; return h(a) - h(b); })[0]; /* cùng lớp, cùng số buổi 2 ca trong ngày: ưu tiên đúng ca */
     if (l) used[l._i] = 1;
     var hs = l && l.ss ? l.ss : s.hs, gv = s.gv || (l ? lgName_(l.gv) : '');
-    var x = { ngay: s.ngay, thu: s.thu, gio: s.gio, phong: s.phong, lop: s.lop, cd: s.cd, buoi: s.buoi, hs: hs, test: s.test, cham: !!l, bonus: l ? l.bonus : 0, ct: l ? l.ct : 0 };
+    var x = { ngay: s.ngay, thu: s.thu, gio: s.gio, phong: s.phong, lop: s.lop, cd: s.cd, buoi: s.buoi, hs: hs, test: s.test, cham: !!l, bonus: l && s.cd !== LG_PD ? l.bonus : 0, ct: l ? l.ct : 0 };   /* phụ đạo: không có bonus, kể cả khi dòng chấm công lỡ ghi */
     var kt = gv + '|' + lgKey_(s.lop) + '|' + s.buoi;
     if (s.test && gv && !daTest[kt]) {
       daTest[kt] = 1; var tb = lgTestBonus_(s, tests || {});
