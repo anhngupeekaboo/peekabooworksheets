@@ -107,6 +107,46 @@ BLOCKS = [
   [('The second photo is ___ than the first one.', ['more interesting', 'most interesting', 'interestinger'], 0, 'long adjective → <b>more … than</b>.'),
    ('My room isn’t as big ___ yours.', ['than', 'so', 'as'], 2, 'not as + adj + <b>as</b>.'),
    ('Cycling is ___ cheaper than driving.', ['very', 'much', 'more'], 1, '<b>much / far</b> + comparative.')])]
+# Day 1, dạy trên lớp: đúng kỹ năng của trang 6–7 (Listening Part 3, Use of English Part 1) và 3 điểm ngữ pháp ghi ở lesson plan Day 1
+BLOCKS1 = [
+ ('Listening Part 3: same meaning, different words', ['', 'What to listen for', 'The speaker says', 'The statement says', 'Be careful'], [
+   ['Same idea', 'different words with <b>the same meaning</b>', '“We <b>found out so much</b> about each other.”', 'I <b>got to know</b> people <b>better</b>.', 'The answer hardly ever repeats the speaker’s words.'],
+   ['Feelings', 'what people <b>do</b> tells you how they <b>feel</b>', '“I <b>couldn’t stop smiling</b>.”', 'I was very <b>happy</b>.', 'The word <i>happy</i> may not be in the recording.'],
+   ['Trap word', '<b>the same word</b>, but a different idea', '“Nobody asked me about my <b>plans</b>.”', '<s>We talked about our plans.</s>', 'One matching word is not enough.'],
+   ['Change', '<b>but, however, in the end</b>', '“It started badly, <b>but in the end</b> we loved it.”', 'I <b>enjoyed</b> the evening.', 'Listen to the end. The answer often comes after <b>but</b>.']],
+  [('“It was the first time Grandad had cooked, so nobody expected much. The food was amazing!” The speaker was ___ the meal.', ['disappointed by', 'surprised by', 'too tired for'], 1, '<b>nobody expected much</b> + <b>amazing</b> = surprised.'),
+   ('“We wanted to watch the parade, but it was pouring with rain, so we played cards at home.” The speaker ___.', ['went to the parade', 'was too tired to go out', 'had to change the plan'], 2, '<b>but … so …</b> = a different plan. <i>Parade</i> is a trap word.'),
+   ('“I spent the evening in the kitchen with my aunt. Now I can make spring rolls on my own.” The speaker ___.', ['learnt to do something new', 'missed all the food', 'cooked without any help'], 0, '<b>now I can</b> make … = learnt to do something new.')]),
+ ('Use of English Part 1: verb patterns', ['', 'Pattern', 'Meaning', 'Example', 'Common mistake'], [
+   ['participate', '<b>participate in</b> = <b>take part in</b> + N / V-ing', 'join an activity', 'Fifty schools <b>took part in</b> the event.', '<s>participate to</s> → participate <b>in</b>'],
+   ['contribute', '<b>contribute</b> (sth) <b>to</b> + N / V-ing', 'help something to succeed', 'We all <b>contributed</b> ideas <b>to</b> the show.', '<s>contribute for</s> → contribute <b>to</b>'],
+   ['consist', '<b>consist of</b> + N', 'be made of', 'The band <b>consists of</b> four students.', '<s>is consisted of</s> → <b>consists of</b>'],
+   ['involve', '<b>be / get involved in</b> + N / V-ing', 'be part of', 'I’d like to <b>get involved in</b> helping people.', '<s>involved to help</s> → involved <b>in helping</b>'],
+   ['distinguish', '<b>distinguish</b> A <b>from</b> B · <b>between</b> A <b>and</b> B', 'see the difference', 'Can you <b>distinguish</b> gold <b>from</b> silver?', '<s>distinguish A with B</s> → A <b>from</b> B'],
+   ['highlight · expose · enhance', '<b>highlight</b> a problem · <b>expose</b> a secret · <b>enhance</b> a skill', 'show clearly · show something hidden · make better', 'The course <b>enhanced</b> my speaking skills.', '<s>expose a skill</s> → <b>enhance</b> a skill']],
+  [('The council wants more teenagers to get ___ in local life.', ['involved', 'participated', 'contributed'], 0, 'get <b>involved in</b> something.'),
+   ('The money from the concert will ___ to a new playground.', ['consist', 'contribute', 'support'], 1, '<b>contribute to</b>. We say <i>support a playground</i>, without <i>to</i>.'),
+   ('This poster ___ the problem of plastic on our beaches.', ['enhances', 'distinguishes', 'highlights'], 2, '<b>highlight</b> a problem = make people notice it.')]),
+ ('Part 4: present perfect or past simple?', HEAD, [
+   ['Past simple', '<b>V2 / V-ed</b><br>didn’t + V0', 'a finished time in the past', 'yesterday, last year, in 2024, ago', 'We <b>moved</b> here two years <b>ago</b>.', '<s>have moved two years ago</s> → <b>moved</b>'],
+   ['Present perfect', '<b>have / has + V3</b>', 'past to now, experiences', 'for, since, already, yet, just, ever, never', 'We<b>’ve lived</b> here <b>for</b> two years.', '<s>live here since 2024</s> → <b>have lived</b>'],
+   ['start … ago', 'started + V-ing … <b>ago</b><br>= <b>have / has + V3 + for</b> …', 'an action that is still true now', 'started, began', 'I started playing chess a year ago. = I<b>’ve played</b> chess <b>for</b> a year.', '<s>played for a year</s> → <b>have played</b>'],
+   ['the last time', 'The last time + V2<br>= <b>haven’t / hasn’t + V3 + since / for</b>', 'something that didn’t happen again', 'the last time', 'The last time I saw Nam was in May. = I <b>haven’t seen</b> Nam <b>since</b> May.', '<s>didn’t see since May</s> → <b>haven’t seen</b>'],
+   ['Part 4 rule', '<b>2 to 5 words</b> with the word given', 'the second sentence has the same meaning', 'haven’t = 2 words', 'SINCE: I <b>haven’t seen him since</b> May. (5 words)', '<s>changing the word given</s>']],
+  [('We ___ our cousins since the summer holidays.', ['didn’t see', 'haven’t seen', 'don’t see'], 1, '<b>since</b> → present perfect.'),
+   ('My dad ___ a prize for his photos in 2023.', ['has won', 'wins', 'won'], 2, '<b>in 2023</b> = a finished time → past simple.'),
+   ('The last time I ate sushi was a year ago. = I ___ sushi for a year.', ['haven’t eaten', 'didn’t eat', 'have eaten'], 0, '<b>the last time … ago</b> = <b>haven’t + V3 + for</b>.')]),
+ ('Part 3: word formation, 4 questions', ['', 'Look at the gap', 'What you need', 'Example', 'Common mistake'], [
+   ['1. Word class?', 'a / the / my + ___<br>be / very + ___', '<b>noun</b><br><b>adjective</b>', 'a big <b>celebration</b><br>very <b>supportive</b>', '<s>a big celebrate</s> → a big <b>celebration</b>'],
+   ['2. Singular or plural?', 'many / these / all + ___', '<b>noun + -s</b>', 'many <b>participants</b>', '<s>many participant</s> → many <b>participants</b>'],
+   ['3. Positive or negative?', 'read the whole sentence: but, so, because', '<b>un-, in-, im-, dis-, -less</b>', 'I was <b>unhappy</b> because we lost.', '<s>happy because we lost</s> → <b>unhappy</b>'],
+   ['4. Verb form?', 'to / can + ___<br>last year, now, every day', '<b>V0</b><br><b>V-ed, V-ing, V-s</b>', 'The trip <b>strengthened</b> our friendship last year. (STRONG)', '<s>strengthen last year</s> → <b>strengthened</b>']],
+  [('Thanks to all your ___, we collected 300 books. (CONTRIBUTE)', ['contribution', 'contributions', 'contributing'], 1, '<b>all your</b> + plural noun.'),
+   ('The queue was so long that the wait felt ___. (END)', ['endless', 'ending', 'ended'], 0, '<b>so long that</b> → without an end: <b>-less</b>.'),
+   ('Moving house was a very ___ time for my parents. (STRESS)', ['stress', 'stressed', 'stressful'], 2, '<b>very</b> + adjective. <i>Stressed</i> describes people, <i>stressful</i> describes the time.')])]
+# {Day: (bảng + câu hỏi, tên trang, dòng phụ, tiêu đề thẻ đầu, tên các nút phần)}
+HAND = {1: (BLOCKS1, 'Listening and Use of English', 'Listening Part 3, word patterns, tenses, word formation', 'Unit 1 skills and formulas', ['Listening', 'Patterns', 'Tenses', 'Word form']),
+        2: (BLOCKS, 'Grammar formulas', 'Present tenses, future forms, comparisons', 'Unit 1 grammar formulas', ['Present', 'Future', 'Comparisons'])}
 SYN = [('insecure', 'not confident'), ('consequence', 'something that happens because of something else'), ('nature', 'type of personality'), ('characters', 'people in a book or film'), ('circle', 'group of friends'), ('find yourself', 'become aware that you are doing something without planning to'), ('anxiety', 'a worry')]
 V6 = [('I can’t stop ___ myself to people I follow online.', ['separating', 'comparing', 'matching', 'joining'], 1, '<b>compare</b> A <b>to</b> B'),
       ('He was ___ to find out that he had passed the test.', ['relieved', 'insecure', 'demanding', 'obsessed'], 0, '<b>relieved</b> = happy because something bad did not happen'),
@@ -297,21 +337,30 @@ const fit=()=>box.style.setProperty('--off',(top.offsetHeight+hd.offsetHeight+ba
 document.querySelectorAll('.spb .q').forEach((q,i)=>q.querySelector('.qn').addEventListener('click',()=>{if(!box.classList.contains('show'))return;const v=[...box.querySelectorAll('.evd')];v.forEach(x=>x.classList.remove('now'));
 const t=v.find(x=>x.dataset.n.split(',').includes(String(i+1)));if(t){t.classList.add('now');const a=box.querySelector('.spa');a.scrollTo({top:t.getBoundingClientRect().top-a.getBoundingClientRect().top+a.scrollTop-40,behavior:'smooth'})}}));}
 """
-def handout(b):
+def handout(b, n):
     import segno, io
-    buf = io.BytesIO(); segno.make(SITE + 'fce-a-day2/handout/', error='m').save(buf, kind='svg', xmldecl=False, svgns=True, border=1, dark='#1f2d6e', omitsize=True)
+    BL, title, sub, h1, names = HAND[n]
+    buf = io.BytesIO(); segno.make(SITE + f'fce-a-day{n}/handout/', error='m').save(buf, kind='svg', xmldecl=False, svgns=True, border=1, dark='#1f2d6e', omitsize=True)
     qr = buf.getvalue().decode()
-    H = sec('Handout', 'Unit 1 grammar formulas', 'Read the formulas first. Then answer the questions together, one at a time.', '').replace('<h2>', '<div class="hq"><div><h2>', 1).replace('</p></div></section>', f'</p></div></div>{qr}</div></section>', 1)
+    H = sec('Handout', h1, 'Read the formulas first. Then answer the questions together, one at a time.', '').replace('<h2>', '<div class="hq"><div><h2>', 1).replace('</p></div></section>', f'</p></div></div>{qr}</div></section>', 1)
     T = Q = ''
-    for i, (name, hd, rows, qs) in enumerate(BLOCKS):
+    for i, (name, hd, rows, qs) in enumerate(BL):
         T = f'<section class="card ft"><h2><span class="tag">Formula {i+1}</span> {name}</h2>' + W.table(hd, rows) + '</section>'
         Q = f'<section class="card fq"><h2><span class="tag">Quick check {i+1}</span> {name}</h2>' + f'<div class="cq" id="q{i}">' + ''.join(f'<div class="q" data-a="{a}"><div class="qt"><span class="qn">{k+1}</span><p>{e(q)}</p></div><div class="opts">' + ''.join(f'<button class="opt" type="button"><b class="lt">{"ABC"[m]}</b> <span>{e(o)}</span></button>' for m, o in enumerate(ops)) + f'</div><div class="why" hidden>{x}</div></div>' for k, (q, ops, a, x) in enumerate(qs)) + '</div></section>'
         H += T + Q
-    tabs = '<div class="ctabs ctl" role="group" aria-label="Topics">' + ''.join(f'<button type="button" data-t="{i}">{i+1}. {n}</button>' for i, n in enumerate(['Present', 'Future', 'Comparisons'])) + '</div>'
+    tabs = '<div class="ctabs ctl" role="group" aria-label="Topics">' + ''.join(f'<button type="button" data-t="{i}">{i+1}. {nm}</button>' for i, nm in enumerate(names)) + '</div>'
     H = H.replace('<section class="card ft">', tabs + '<section class="card ft">', 1) + CLASSBAR
     H = CLASSCSS + '<style>@media(min-width:600px){.fq .opts{grid-template-columns:repeat(3,minmax(0,1fr))}}@media print{main.wrap{display:flex;flex-direction:column;align-items:stretch;max-width:none!important;padding:0 8mm!important}main.wrap>.card{margin:0 0 4px!important;width:auto}.fq .q{margin:3px 0!important;padding:4px 8px!important}.fq .opts{gap:6px!important}.fq .opt{min-height:0!important;padding:2px 8px!important}.rub{display:none}.ws-top p{display:none}.ft{order:1}.fq{order:2}.fq:has(#q0){break-before:page}.nav,.nav~p{order:3}main>.card:not(.ft):not(.fq){order:0}.gt{font-size:9pt;margin:3px 0}.gt td{padding:2px 6px;line-height:1.22}.gt th{padding:3px 6px;font-size:10pt}.card{padding:6px 10px!important;margin-bottom:5px!important}.card h2{font-size:14pt!important;margin:0 0 2px}.hq svg{width:70px;height:70px}.ws-top{padding:4px 10px!important}.ws-top .ws-boo{display:none}}</style>' + H
-    s = pg(b, 1, 'Grammar formulas', 'Present tenses, future forms, comparisons', H, CLASSJS, 'gram')
-    return (s.replace('EXERCISE 1', 'CLASS HANDOUT').replace('Exercise 1 ·', 'Class handout ·').replace('← Exercise list', '← Day 2').replace('../bai-2/', '../bai-1/').replace('Exercise 2 →', 'Exercise 1 →'))
+    if len(BL) > 3:   # 4 bảng: in 2 trang, mỗi trang 2 bảng công thức rồi tới câu hỏi của 2 bảng đó
+        od = lambda k, i: f'.f{k}:has(#x{k}{i}){{order:{(i // 2) * 2 + (1 if k == "t" else 2)}}}'
+        for k in 'tq':
+            for i in range(len(BL)): H = H.replace(f'<section class="card f{k}"><h2>', f'<section class="card f{k}"><h2 id="x{k}{i}">', 1)
+        css = ('<style>@media print{' + ''.join(od(k, i) for k in 'tq' for i in range(len(BL))) + 'main.wrap>.card.fq:has(#q0){break-before:auto}main.wrap>.card.ft:has(#xt2){break-before:page}.nav,.nav~p{order:9}'
+             'main.wrap>.card{margin:0 0 3px!important;padding:3px 9px!important;box-shadow:none!important}main .gt{font-size:8.5pt;margin:2px 0}main .gt td{padding:1px 6px;line-height:1.18}main .gt th{padding:2px 6px;font-size:9pt}main .hq svg{width:52px;height:52px}'
+             'main .fq .q{border:0!important;box-shadow:none!important;margin:0!important;padding:1px 4px!important}main .fq .cq .qt p{font-size:10.5pt!important;line-height:1.25!important}main .fq .opts{margin:0 0 0 30px!important}main .fq .opt{border:0!important;box-shadow:none!important;padding:0!important;font-size:10.5pt!important}main .fq .opt .lt{width:18px;height:18px;min-width:18px;font-size:9pt}}</style>')
+        H = H.replace('<section', css + '<section', 1)
+    s = pg(b, 1, title, sub, H, CLASSJS, 'gram')
+    return (s.replace('EXERCISE 1', 'CLASS HANDOUT').replace('Exercise 1 ·', 'Class handout ·').replace('← Exercise list', f'← Day {n}').replace('../bai-2/', '../bai-1/').replace('Exercise 2 →', 'Exercise 1 →'))
 def d2_vocab(b):
     h, j = match(0, [w for w, _ in SYN], ['relieved', 'tradition'], dict(SYN), 'Section A', 'Find the word in the text', '👉 Read the text. Then match each meaning with a word. There are <b>two extra words</b>.')
     h = h.replace('<div class="wbank"', f'<div class="wfp" style="line-height:1.7"><h3>{T_TITLE}</h3>{passage(TEXT[:1])}</div><div class="wbank"', 1)
@@ -347,7 +396,7 @@ DAYS = {1: {'title': 'Unit 1 – New Year celebrations', 'pages': 'Student’s B
                    (d2_uoe, 'Grammar in Use of English', '5 rewrites · 1 text with 5 gaps', 'write'), (d2_read, 'Reading – Counting friends', '1 text · 15 questions · opinion paragraph', 'read')]}}
 def hub(n):
     d = DAYS[n]; r = lambda h, k, boo, t, s: f'<a class="ws-row" href="{h}"><b>{k}</b><img src="../theme/boo/{boo}.png" alt=""><span>{e(t)}<small>{e(s)}</small></span><i>›</i></a>\n'
-    ho = '<h2 class="ws-h">In class</h2>\n' + r('handout/', '★', 'gram', 'Class handout – Grammar formulas', '3 formula tables · 9 questions, one at a time') if n == 2 else ''
+    ho = '<h2 class="ws-h">In class</h2>\n' + r('handout/', '★', 'gram', f'Class handout – {HAND[n][1]}', f'{len(HAND[n][0])} formula tables · {sum(len(x[3]) for x in HAND[n][0])} questions, one at a time')
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -374,7 +423,7 @@ def hub(n):
 
 def check():
     bad = []
-    sets = {'UOE': UOE['a'], 'LQ': LQ, 'V6': V6, 'G10': G10, 'C6': C6, 'SUM': SUM, **{b[0]: b[3] for b in BLOCKS}}
+    sets = {'UOE': UOE['a'], 'LQ': LQ, 'V6': V6, 'G10': G10, 'C6': C6, 'SUM': SUM, **{b[0]: b[3] for b in BLOCKS + BLOCKS1}}
     for k, qs in sets.items():
         pos = [q[2] for q in qs]
         if max(pos.count(x) for x in set(pos)) > len(qs) / 2 + 1 or any('___' not in q[0] and k != 'LQ' or len(set(q[1])) != len(q[1]) for q in qs): bad.append(k)
@@ -411,8 +460,7 @@ def build():
             p = os.path.join(out, rel, 'index.html'); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(W.no_vi(f'day{n}/{rel}', s) if chk else s)
         put('', hub(n))
         for i, w in enumerate(d['ws'], 1): put(f'bai-{i}', w[0](b), w[0] is not flash)
-        if n == 2:
-            put('handout', handout(b))   # ảnh của bai-3 nằm sẵn trong fce-a-day2/bai-3/img
-        else: audio(out)
+        put('handout', handout(b, n))   # ảnh của bai-3 nằm sẵn trong fce-a-day2/bai-3/img
+        if n == 1: audio(out)
     print('built fce-a-day1, fce-a-day2')
 if __name__ == '__main__': build()
