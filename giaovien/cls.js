@@ -267,7 +267,7 @@
     box.classList.add('has-kq');
     var d = r.d[r.d.length - 1];
     var b = el('button', { class: 'mini', type: 'button' }, ['📊 Xem kết quả']); b.onclick = function () { table(c, r); };
-    if (!d) { box.append(el('p', { class: 'nores' }, ['Chưa có bài tập được giao'])); if (r.v || cam) box.append(el('div', { class: 'st3b' }, [b])); if (cam) box.append(cam); return; }
+    if (!d) { box.append(el('p', { class: 'nores' }, ['Chưa bé nào nộp bài'])); if (r.v || cam) box.append(el('div', { class: 'st3b' }, [b])); if (cam) box.append(cam); return; }
     var idx = Object.keys(d.m), done = idx.length, tot = r.s.length, miss = r.s.filter(function (_, i) { return !d.m[i]; });
     var avg = done ? idx.reduce(function (t, i) { return t + (d.m[i][1] || 0); }, 0) / done / 10 : 0;
     var st = function (big, small, col) { return el('div', {}, [el('b', col ? { style: 'color:' + col } : {}, [big]), el('small', {}, [small])]); };
