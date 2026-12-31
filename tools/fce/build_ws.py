@@ -9,7 +9,7 @@ import os, sys, re, json, html, shutil, importlib.util, hashlib, subprocess, asy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-import data_a1 as D, data_a2, ws_a, listen_a
+import data_a1 as D, data_a2, ws_a, listen_a, more_a
 D.DAYS.update(data_a2.DAYS)
 _s = importlib.util.spec_from_file_location('petcompact_build', os.path.join(ROOT, 'tools', 'petcompact', 'build.py'))
 PC = importlib.util.module_from_spec(_s); _s.loader.exec_module(PC)
@@ -19,7 +19,7 @@ LV = 'FCE A'
 FOOT = 'B2 First for Schools'
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">')
-N = 6
+N = 6      # 6 bài cố định; bài 7 trở đi (ngữ pháp, part thi) lấy từ more_a.py
 BOO = {1: 'flash', 2: 'match', 3: 'quiz', 4: 'spell', 5: 'write', 6: 'listen'}
 CSS = ('.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer}'
        '.wfp{background:#fffdf3;border:2px solid #ffe58a;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:2.1}'
@@ -36,7 +36,20 @@ CSS = ('.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:
        '.kwb p{margin:0 0 6px;line-height:1.9}.kwb p:last-child{margin:0}.kwb input.gap{max-width:100%;box-sizing:border-box}'
        '@media (max-width:560px){.mrow{grid-template-columns:1fr}.mrow .slot{justify-self:start}}'
        '.dg{display:inline-flex;align-items:center;max-width:100%;vertical-align:middle}.dg .gap{min-width:0;flex:0 1 auto}'   # số thứ tự đi liền ô điền của nó
-       '@media print{#secb[hidden]{display:block!important}#lock{display:none!important}}')
+       # bảng công thức ngữ pháp: đứng trước mọi bài tập ngữ pháp
+       '.gt{width:100%;border-collapse:separate;border-spacing:0;border:2px solid #33479e;border-radius:14px;overflow:hidden;background:#fff;margin:10px 0}'
+       '.gt th{background:#33479e;color:#fff;font:800 16px/1.3 "Baloo 2",sans-serif;padding:8px 12px;text-align:left}'
+       '.gt td{padding:9px 12px;border-top:1px solid #d9e2f7;vertical-align:top;line-height:1.55}.gt td+td{border-left:1px solid #d9e2f7}'
+       '.gt td:first-child{background:#fff5cc;font-weight:800;color:#33479e;width:19%}.gt b{color:#c2410c}.gt s,.warn s{color:#b91c1c}'
+       '.warn{background:#fff1f0;border:2px solid #ffc9c4;border-radius:14px;padding:10px 14px;margin:10px 0}.warn p{margin:0 0 4px}.warn p:last-child{margin:0}'
+       '.gh{font:800 18px/1.3 "Baloo 2",sans-serif;color:#33479e;margin:14px 0 0}.wrong{margin:0 0 4px;color:#4a4e66}'
+       '.phs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.phs img{width:100%;border-radius:12px;display:block}'
+       '.spq{border-top:1px solid #ffe58a;padding:10px 0}.spq:first-child{border:0}.spq p{margin:0}.mod{background:#eefaf0;border-radius:12px;padding:10px 14px;margin-top:8px}.sbt{margin:8px 8px 0 0}'
+       '.clk{font:800 22px "Baloo 2",sans-serif;color:#33479e;margin-left:6px}.g0{font-weight:800;color:#33479e;white-space:nowrap}'
+       '@media (max-width:620px){.gt thead{display:none}.gt,.gt tbody,.gt tr,.gt td{display:block;width:auto!important}.gt td+td{border-left:0}.gt td[data-h]:not([data-h=""])::before{content:attr(data-h);display:block;font-weight:800;color:#33479e;font-size:13px}.phs{grid-template-columns:1fr}}'
+       '.wmk{display:none}@media print{.wmk{display:block;position:fixed;top:50%;left:50%;width:62%;transform:translate(-50%,-50%) rotate(-24deg);opacity:.1;z-index:999;pointer-events:none}.gt,.q,.spq,.warn,.note,.phs{break-inside:avoid}h2,.rub,.gh{break-after:avoid}#qa .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}#qa .opt{padding:4px 8px;min-height:0}.ctl,.clk{display:none}.gt *,.gt th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'
+       '.wfp.ol8{line-height:1.5}.ol8 p{display:flex;gap:10px;align-items:flex-start;padding:4px 0}.ol8 .kk{flex:none;width:32px;text-align:center;padding:1px 0}'
+       '@media print{html,body{min-height:0!important}body,main,.wrap{padding-bottom:0!important}.nav~p{margin:2px 0 0!important;font-size:11px!important}.rub{margin:6px 0!important}audio,.ctrl:has(>.fullaudio){display:none!important}.card{margin-bottom:8px}.ol8 p{padding:2px 0}#gb .q{margin:4px 0;padding-top:6px;padding-bottom:6px}#secb[hidden]{display:block!important}#lock{display:none!important}}')
 
 
 def slug(b): return 'fce-a-day' + '-'.join(str(d) for d in b['days'])
@@ -46,12 +59,15 @@ def words(b, n): return [c for c in D.cards(n) if c['p'] != 'phrasal verb']
 def pvs(b): return [c['w'] for c in cards(b) if c['p'] == 'phrasal verb']
 
 
-def page(b, n, title, sub, body, script):
+def last(b): return N + len(more_a.MORE.get(tuple(b['days']), []))
+
+
+def page(b, n, title, sub, body, script, boo=None):
     crumb = f'{LV} · {dl(b)}'
     prev = '../' if n == 1 else f'../bai-{n-1}/'
     prevt = '← Exercise list' if n == 1 else f'← Exercise {n-1}'
-    nxt = '../' if n == N else f'../bai-{n+1}/'
-    nxtt = 'Exercise list →' if n == N else f'Exercise {n+1} →'
+    nxt = '../' if n == last(b) else f'../bai-{n+1}/'
+    nxtt = 'Exercise list →' if n == last(b) else f'Exercise {n+1} →'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,9 +86,10 @@ def page(b, n, title, sub, body, script):
 <script src="../assets/bank.js?v={EV}"></script>
 </head>
 <body class="ws ws-ex">
+<img class="wmk" src="../../assets/home/logo.png" alt="">
 <div class="zbar"><a class="home" href="../">🏠 {crumb}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="Reset zoom" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button">🖨 Print</button></div>
 <div class="page">
-<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{e(LV)} · {e(dl(b).upper())} · EXERCISE {n}</span><h1>{e(title)}</h1><p>{sub}</p></div><img class="ws-boo" src="../../theme/boo/{BOO[n]}.png" alt=""></div></div></header>
+<header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{e(LV)} · {e(dl(b).upper())} · EXERCISE {n}</span><h1>{e(title)}</h1><p>{sub}</p></div><img class="ws-boo" src="../../theme/boo/{boo or BOO[n]}.png" alt=""></div></div></header>
 <main class="wrap">
 {body}
 <nav class="nav"><a href="{prev}">{prevt}</a><a href="{nxt}">{nxtt}</a></nav>
@@ -196,6 +213,7 @@ def bai1(b):
 <link rel="stylesheet" href="../../theme/flash-fce.css?v=4"><script src="../../theme/flash-fce.js?v=4"></script>
 </head>
 <body class="ws ws-ex">
+<style>.wmk{{display:none}}@media print{{.wmk{{display:block;position:fixed;top:50%;left:50%;width:62%;transform:translate(-50%,-50%) rotate(-24deg);opacity:.1;z-index:999}}}}</style><img class="wmk" src="../../assets/home/logo.png" alt="">
 <div class="fx-zb"><a href="../">🏠 {LV} · {dl(b)}</a><button id="prt" type="button">🖨 Print word list</button></div>
 <header class="ws-top ws-sm"><div class="ws-in"><div class="ws-hero"><div class="ws-txt"><span class="ws-pill">{LV} · {dl(b).upper()} · EXERCISE 1</span><h1>Flashcards</h1><p>{e(b["title"])} · {nw} words · {npv} phrasal verbs</p></div><img class="ws-boo" src="../../theme/boo/flash.png" alt=""></div></div></header>
 <main class="fx-wrap">
@@ -344,7 +362,7 @@ def bai6(b):
 
 
 # audio bài 6: mỗi lượt lời một file edge-tts, ghép thành s1.mp3, s2.mp3… (từng đoạn) và full.mp3 (cả bài)
-VOICE = {'W': 'en-GB-SoniaNeural', 'M': 'en-GB-RyanNeural', 'G': 'en-GB-LibbyNeural', 'B': 'en-GB-ThomasNeural', 'G2': 'en-GB-MaisieNeural'}
+VOICE = {'W': 'en-GB-SoniaNeural', 'M': 'en-GB-RyanNeural', 'G': 'en-GB-LibbyNeural', 'B': 'en-GB-ThomasNeural', 'G2': 'en-GB-MaisieNeural', 'I': 'en-IE-ConnorNeural', 'N': 'en-US-GuyNeural'}
 RATE = '-5%'
 PAUSE = (0.6, 1.2)     # giây im lặng giữa hai lượt lời, giữa hai đoạn
 SIGS = os.path.join(HERE, 'audio_a.json')     # dấu vân của lời thoại + giọng đã dùng để tạo audio đang có trong từng cụm
@@ -384,6 +402,102 @@ def build_audio(b, out):
         if f not in audio_files(b): os.remove(os.path.join(out, f))
 
 
+# ---------------------------------------------------------------- Bài 7 trở đi: ngữ pháp và part thi (more_a.py)
+def table(head, rows):
+    return ('<table class="gt"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr></thead><tbody>'
+            + ''.join('<tr>' + ''.join(f'<td data-h="{e(head[j]) if j else ""}">{c}</td>' for j, c in enumerate(r)) + '</tr>' for r in rows) + '</tbody></table>')
+
+
+def sec(tag, title, rub, inner): return f'<section class="card"><h2><span class="tag">{tag}</span> {title}</h2><div class="rub"><p>{rub}</p></div>{inner}</section>'
+
+
+def flow_mcq(box, mount, qs): return f"{{const it=PK.mcq(document.getElementById('{box}'),{PC.mcq_json(qs)});PK.flow(document.getElementById('{mount}'),it);}}\n"
+
+
+def m_gram(b, n, m):
+    body = ('<section class="card"><h2><span class="tag">Formula</span> ' + e(m['name']) + '</h2>' + table(m['head'], m['rows'])
+            + '<p class="gh">' + e(m.get('ptitle', 'Useful patterns')) + '</p>' + table(['Pattern', 'Formula', 'Example'], m['patterns'])
+            + '<div class="warn">' + ''.join(f'<p>⚠️ {w}</p>' for w in m['watch']) + '</div></section>')
+    body += sec('Section A', 'Choose the correct answer', '✅ Look at the formula table, then choose the correct answer.', '<div id="qa"></div><div id="fa"></div>')
+    body += sec('Section B', 'Complete the sentences', '✍️ ' + m.get('gaprub', 'Complete the sentences with the correct form of the verbs in brackets.'), en(PC.gaps_block('gb', m['gap'])) + '<div id="fb"></div>')
+    fx = '<div id="gc">' + ''.join(f'<div class="q"><div class="qt"><span class="qn">{i+1}</span><div class="kwb"><p class="wrong">{e(a)}</p><p>{en(PC.gap_html(s))}</p></div></div><div class="fb" hidden>{x}</div></div>'
+                                   for i, (a, s, x) in enumerate(m['fix'])) + '</div><div id="fc"></div>'
+    body += sec('Section C', e(m.get('fixtitle', 'Correct the mistakes')), '✏️ ' + m.get('fixrub', 'Each first sentence has one mistake. Complete the correct sentence.'), fx)
+    return page(b, n, 'Grammar – ' + m['name'], e(m['sub']), body, flow_mcq('qa', 'fa', m['mcq']) + en(PC.gap_script('gb', 'fb')) + en(PC.gap_script('gc', 'fc')), m['boo'])
+
+
+def m_p1(b, n, m):
+    t = ''.join('<p>' + re.sub(r'\{(\d)\}', r'<span class="wfn">\1</span> <span class="g0">______</span>', p) + '</p>' for p in m['text'])
+    o, a = m['ex0']
+    qs = [(f'Gap <b>{i+1}</b>', q[0], q[1], q[2]) for i, q in enumerate(m['q'])]
+    body = sec('Text', 'Reading and Use of English Part 1', 'Read the text and decide which answer (A, B, C or D) best fits each gap. There is an example at the beginning (0).',
+               f'<div class="wfp"><h3>{e(m["title"])}</h3>{t}</div><div class="note"><b>Example (0):</b> ' + ' · '.join(f'{"ABCD"[j]} {"<b class=kk>" + x + "</b>" if j == a else x}' for j, x in enumerate(o)) + '</div>')
+    body += sec('Questions', 'Choose A, B, C or D', '✅ Look at the words before and after the gap: preposition, collocation, phrasal verb.', '<div id="qa"></div><div id="fa"></div>')
+    return page(b, n, m['name'], e(m['sub']), body, flow_mcq('qa', 'fa', qs), m['boo'])
+
+
+def m_sp12(b, n, m):
+    ans = lambda t: f'<button class="btn ghost sbt ctl" type="button" data-show>👀 Sample answer</button><div class="mod" hidden>{e(t)}</div>'
+    tm = lambda s: f'<button class="btn sbt ctl" type="button" data-sec="{s}">⏱ {s // 60}:{s % 60:02d} Start</button><span class="clk"></span>'
+    body = '<section class="card"><h2><span class="tag">Formula</span> Compare two photographs</h2>' + table(['Step', 'Useful language'], m['phr']) + '</section>'
+    body += sec('Part 1', 'Interview · 2 minutes', '🎙️ Give a full answer: answer + reason + detail (why, when, how).',
+                ''.join(f'<div class="spq"><p><b>{i+1}.</b> {e(q)}</p>{ans(a)}</div>' for i, (q, a) in enumerate(m['p1'])))
+    body += sec('Part 2', 'Long turn · 1 minute', m['task'], '<div class="phs">' + ''.join(f'<img src="img/{f}" alt="{e(a)}">' for f, a in m['photos']) + f'</div>{tm(60)}<br>{ans(m["model"])}')
+    body += sec('Part 2', 'Follow-up question · 30 seconds', e(m['follow']), f'{tm(30)}<br>{ans(m["model2"])}')
+    script = ("document.querySelectorAll('[data-show]').forEach(x=>x.onclick=()=>{const m=x.nextElementSibling;m.hidden=!m.hidden;x.textContent=m.hidden?'👀 Sample answer':'🙈 Hide the answer'});\n"
+              "document.querySelectorAll('[data-sec]').forEach(x=>{let t=0;const c=x.nextElementSibling,l=x.textContent;const f=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');"
+              "x.onclick=()=>{if(t){clearInterval(t);t=0;x.textContent=l;c.textContent='';return}let n=+x.dataset.sec;x.textContent='⏹ Stop';c.textContent=f(n);"
+              "t=setInterval(()=>{n--;c.textContent=n>0?f(n):'Time is up!';if(n<=0){clearInterval(t);t=0;x.textContent=l}},1000)}});\n")
+    return page(b, n, m['name'], e(m['sub']), body, script, m['boo'])
+
+
+def m_l3(b, n, m):
+    body = sec('Part 3', e(m['title']), '🎧 ' + e(m['about']) + ' You will hear the recording twice.',
+               '<div class="ctrl" style="margin:12px 0"><audio class="fullaudio" controls preload="none" src="audio/full.mp3"></audio></div>'
+               '<div class="wfp ol8">' + ''.join(f'<p><b class="kk">{"ABCDEFGH"[i]}</b><span>{e(o)}</span></p>' for i, o in enumerate(m['opts'])) + '</div>')
+    body += sec('Answers', 'Write one letter (A–H) for each speaker', '✍️ Type the letter only.',
+                en(PC.gaps_block('gb', [(f'Speaker {i+1}: [[{k}]]', x) for i, (k, x) in enumerate(m['key'])])) + '<div id="fb"></div>')
+    scr = ''.join(f'<div class="spq"><p><b>Speaker {i+1}</b></p><audio class="ctl" controls preload="none" src="audio/s{i+1}.mp3"></audio><div class="mod">{e(s[-1][1])}</div></div>' for i, s in enumerate(m['segs']))
+    body += '<div id="scr" hidden>' + sec('Script', 'Listen again and read', '👀 Find the words that give you each answer.', scr) + '</div>'
+    script = en(PC.gap_script('gb', 'fb')) + ("\n{const g=document.getElementById('gb'),o=new MutationObserver(()=>{if([...g.querySelectorAll('.fb')].some(x=>!x.hidden)){document.getElementById('scr').hidden=false;o.disconnect()}});"
+              "o.observe(g,{subtree:true,childList:true,attributes:true})}\n")
+    return page(b, n, m['name'], e(m['sub']), body, script, m['boo'])
+
+
+LISTENS = ('l3',)
+KIND = {'gram': m_gram, 'p1': m_p1, 'l3': m_l3, 'sp12': m_sp12}
+
+
+def more_check(b):
+    bad = []
+    for m in more_a.MORE.get(tuple(b['days']), []):
+        t = m['name']
+        if m['kind'] == 'gram':
+            if len(m['rows']) < 2 or not m['patterns']: bad.append(f'{t}: thiếu bảng công thức')
+            pos = [q[2] for q in m['mcq']]
+            if max(pos.count(x) for x in set(pos)) > len(pos) / 2: bad.append(f'{t}: đáp án A dồn một vị trí')
+            for i, q in enumerate(m['mcq']):
+                if '___' not in q[0] or len(set(q[1])) != 3 or not 0 <= q[2] < 3 or not q[3]: bad.append(f'{t} A{i+1}: sai cấu trúc')
+            for i, x in enumerate(m['gap'] + [f[1:] for f in m['fix']]):
+                if x[0].count('[[') != 1 or not x[1]: bad.append(f'{t} B/C{i+1}: cần đúng 1 chỗ trống')
+        if m['kind'] == 'p1':
+            if len(m['q']) != 8 or [int(x) for x in re.findall(r'\{(\d)\}', ' '.join(m['text']))] != list(range(1, 9)): bad.append(f'{t}: cần đủ 8 chỗ trống')
+            pos = [q[1] for q in m['q']]
+            if any(len(set(q[0])) != 4 for q in m['q']) or max(pos.count(x) for x in range(4)) > 3: bad.append(f'{t}: lựa chọn chưa ổn')
+        if m['kind'] == 'l3':
+            ks = [k for k, _ in m['key']]
+            if len(m['opts']) != 8 or len(m['segs']) != 5 or len(set(ks)) != 5 or not set(ks) <= set('ABCDEFGH'): bad.append(f'{t}: cần 5 người nói, 8 lựa chọn, đáp án không trùng')
+    return bad
+
+
+def hub_more(b):
+    M = [(N + 1 + i, m) for i, m in enumerate(more_a.MORE.get(tuple(b['days']), []))]; out = ''
+    for d in b['days']:
+        R = [(n, m) for n, m in M if m['day'] == d]
+        if R: out += f'<h2 class="ws-h">Day {d} · {more_a.LESSON[d]}</h2>\n' + ''.join(f'<a class="ws-row" href="bai-{n}/"><b>{n}</b><img src="../theme/boo/{m["boo"]}.png" alt=""><span>{"Grammar – " if m["kind"] == "gram" else ""}{e(m["name"])}<small>{e(m["small"])}</small></span><i>›</i></a>\n' for n, m in R)
+    return out
+
+
 # ---------------------------------------------------------------- hub
 # dòng chữ nhỏ dưới tên bài viết tiếng Anh: lesson plan FCE (tiếng Anh) chép nguyên dòng này vào cột Worksheets
 # nút Start dùng href="./bai-1/": lesson plan (kids/_src/lpweb_extra.py read_day) lấy mọi link href="bai-N/" làm tên bài và chỉ biết bỏ nút có chữ "Bắt đầu"
@@ -418,7 +532,7 @@ def hub(b):
 <a class="ws-row" href="bai-5/"><b>5</b><img src="../theme/boo/{BOO[5]}.png" alt=""><span>{e(k["short"])}<small>{len(k["mcq"])} multiple-choice · {len(k["items"])} transformations</small></span><i>›</i></a>
 <h2 class="ws-h">Listening</h2>
 <a class="ws-row" href="bai-6/"><b>6</b><img src="../theme/boo/{BOO[6]}.png" alt=""><span>Listening<small>{e(L["kind"])} · {len(L["mcq"])} multiple-choice · {ngaps(L)} gaps</small></span><i>›</i></a>
-<p class="ws-foot">PEEKABOO ENGLISH CENTER · {FOOT}</p>
+{hub_more(b)}<p class="ws-foot">PEEKABOO ENGLISH CENTER · {FOOT}</p>
 </main>
 <script src="../lookup/lookup.js" defer></script>
 </body>
@@ -521,7 +635,7 @@ def check(b):
 
 def build(b, audio=False):
     b['listen'] = listen_a.LISTEN[b['days']]
-    bad = check(b)
+    bad = check(b) + more_check(b)
     if bad: raise SystemExit(f'{slug(b)}: ' + '; '.join(bad))
     out = os.path.join(ROOT, slug(b))
     os.makedirs(os.path.join(out, 'assets'), exist_ok=True)
@@ -532,7 +646,16 @@ def build(b, audio=False):
     for n, fn in enumerate([bai1, bai2, bai3, bai4, bai5, bai6], 1):
         d = os.path.join(out, f'bai-{n}'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(fn(b) if n == 1 else no_vi(f'{slug(b)}/bai-{n}', fn(b)))
+    for n, m in enumerate(more_a.MORE.get(tuple(b['days']), []), N + 1):
+        d = os.path.join(out, f'bai-{n}'); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(no_vi(f'{slug(b)}/bai-{n}', KIND[m['kind']](b, n, m)))
     sigs = json.load(open(SIGS)) if os.path.exists(SIGS) else {}
+    for n, m in enumerate(more_a.MORE.get(tuple(b['days']), []), N + 1):      # audio của các bài nghe thêm
+        if m['kind'] not in LISTENS: continue
+        x, k = {'listen': m}, f'{slug(b)}/bai-{n}'; ad = os.path.join(out, f'bai-{n}', 'audio')
+        if sigs.get(k) != audio_sig(x) or not all(os.path.exists(os.path.join(ad, f)) for f in audio_files(x)):
+            build_audio(x, ad); sigs[k] = audio_sig(x)
+            json.dump(sigs, open(SIGS, 'w'), indent=1, sort_keys=True); open(SIGS, 'a').write('\n')
     adir = os.path.join(out, 'bai-6', 'audio')
     if audio:
         build_audio(b, adir); sigs[slug(b)] = audio_sig(b)
@@ -541,7 +664,7 @@ def build(b, audio=False):
         raise SystemExit(f'{slug(b)}: lời thoại hoặc giọng bài 6 đã đổi so với audio đang có. Chạy lại với --audio')
     for n in b['days']:      # trang riêng từng Day (chỉ có Flashcards) đã gộp vào cụm này
         old = os.path.join(ROOT, f'fce-a-day{n}')
-        if len(b['days']) > 1 and os.path.isdir(old): shutil.rmtree(old)
+        if len(b['days']) > 1 and n not in (1, 2) and os.path.isdir(old): shutil.rmtree(old)   # Day 1, Day 2: trang riêng do unit1.py dựng
     print('built', slug(b), f'· {len(cards(b))} thẻ · {sum(len(g) for _, g in rounds(b))} từ Matching · {len(b["pv"]["mcq"]) + len(b["pv"]["gap"])} câu phrasal verbs · '
           f'{len(b["wf"]["mcq"]) + len(b["wf"]["ex"])} câu word formation · {len(b["kwt"]["mcq"]) + len(b["kwt"]["items"])} câu Part 4 · Listening {len(b["listen"]["mcq"])} câu + {ngaps(b["listen"])} chỗ trống')
 

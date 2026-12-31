@@ -2,6 +2,7 @@
    Mặt trước: từ vựng + nghĩa tiếng Việt ẩn (bấm "Show meaning" mới hiện).
    Mặt sau: word formation và phrasal verbs / cụm từ liên quan, mỗi dòng đều có nghĩa tiếng Việt, kèm câu ví dụ.
    PKFlashFCE(el, cards, {table: tbody, days: [1, 2], titles: {1: '…'}}); card = {w, p, vi, wf: [[từ, loại từ, nghĩa]], pv: [[cụm, nghĩa]], e, d}
+   card.df: định nghĩa tiếng Anh, hiện ở mặt sau. opt.piles = khoá lưu: thêm 2 nút I know it / Learn again và bộ lọc theo 2 ô đó.
    days (cụm 2 Day): thêm nút lọc theo Day và dòng tên Day trong bảng từ; thẻ có d = số Day.
    Chữ trên nút và hướng dẫn viết bằng tiếng Anh (trang FCE dùng tiếng Anh); chỉ nghĩa của từ là tiếng Việt.
    Chỉ đọc tiếng Anh, bằng giọng en-GB của máy. */
@@ -40,13 +41,17 @@
     var SETS = [['All', function () { return true }]];
     /* cụm 2 Day: lọc theo Day (thẻ có c.d); trang 1 Day: lọc Vocabulary */
     if (opt.days) opt.days.forEach(function (d) { SETS.push(['Day ' + d, function (c) { return c.d === d }]) });
-    else SETS.push(['Vocabulary', function (c) { return !isPv(c) }]);
-    SETS.push(['Phrasal verbs', isPv]);
+    else if (!opt.piles) SETS.push(['Vocabulary', function (c) { return !isPv(c) }]);
+    var known = {}, KEY = 'fx-' + opt.piles;
+    if (opt.piles) {
+      try { known = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) { }
+      SETS.push(['Learn again', function (c) { return known[c.w] === 0 }], ['I know', function (c) { return known[c.w] === 1 }]);
+    } else SETS.push(['Phrasal verbs', isPv]);
     var set = 0, deck = cards.slice(), at = 0, back = false, seen = false;
 
     root.className = 'fx'; root.textContent = '';
     var seg = el('div', 'fx-seg'), segs = SETS.map(function (s, i) {
-      var b = btn('', s[0] + ' ' + cards.filter(s[1]).length, null, function () { set = i; deck = cards.filter(s[1]); at = 0; back = false; draw(true) });
+      var b = btn('', s[0] + ' ' + cards.filter(s[1]).length, null, function () { if (!cards.some(s[1])) return; set = i; deck = cards.filter(s[1]); at = 0; back = false; draw(true) });
       seg.append(b); return b;
     });
     var mix = btn('fx-mix', '🔀 Shuffle', null, function () {
@@ -65,6 +70,13 @@
     nav.append(btn('', '‹', 'Previous card', function () { go(-1) }), btn('fx-turn', '↻ Flip', null, flip), btn('', '›', 'Next card', function () { go(1) }));
     var count = el('div', 'fx-n');
     root.append(top, bar, card, nav, count);
+    if (opt.piles) {
+      var put = function (v) {
+        known[deck[at].w] = v; try { localStorage.setItem(KEY, JSON.stringify(known)) } catch (e) { }
+        segs.forEach(function (b, i) { b.textContent = SETS[i][0] + ' ' + cards.filter(SETS[i][1]).length }); go(1);
+      };
+      var pile = el('div', 'fx-pile'); pile.append(btn('again', '↺ Learn again', null, function () { put(0) }), btn('know', '✓ I know it', null, function () { put(1) })); nav.after(pile);
+    }
 
     document.addEventListener('keydown', function (e) {
       if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test((e.target || {}).tagName || '')) return;
@@ -84,6 +96,7 @@
       var acts = el('div', 'fx-acts'); acts.append(btn('', '🔊 Listen', 'Listen to ' + c.w, function () { say(c.w) }), eye);
       F.append(el('span', 'fx-side', isPv(c) ? 'PHRASAL VERB' : 'VOCABULARY'), w, ipa(c.w, c.vi), el('span', 'fx-p', SHORT[c.p] || c.p), acts, vi, el('div', 'fx-hint', 'Tap the card to flip ↻'));
       var hd = el('div', 'fx-hd'); hd.append(el('b', '', c.w), ipa(c.w, c.vi), el('span', 'fx-side', SHORT[c.p] || c.p), el('em', '', c.vi)); B.append(hd);
+      if (c.df) B.append(el('p', 'fx-df', c.df));
       if (c.wf.length) { var s1 = el('div', 'fx-sec'); s1.append(el('h4', '', 'Word formation'), list(c.wf, true)); B.append(s1) }
       if (c.pv.length) { var s2 = el('div', 'fx-sec'); s2.append(el('h4', '', isPv(c) ? 'Related phrasal verbs' : 'Phrasal verbs · phrases'), list(c.pv, false)); B.append(s2) }
       var ex = el('div', 'fx-ex'); ex.append(el('span', '', c.e), btn('', '🔊', 'Listen to the example sentence', function () { say(c.e) })); B.append(ex);
