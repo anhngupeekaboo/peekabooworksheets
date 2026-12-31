@@ -55,6 +55,10 @@ for lv in ('ket', 'pet'):
         for i, (a, b) in enumerate([(1, 15), (16, 30)], 1): DECKS[f'{lv}-{x}-2026-{x}{i}'] = (f'{lv.upper()} {x.upper()}{i} · 2026', 'slide', f'{lv}-{x}-2026', a, b)
 
 
+# FCE A1 = Day 1–14 (Unit 1–2): bìa, Part 1, Part 2 (2 trang), Part 3, Part 4, trang kết; video mẫu mp4 nằm cùng thư mục
+DECKS['fce-a1'] = ('FCE A1 · Speaking', 'slide', 'fce-a', 1, 14)
+
+
 # GRF KET 30 Day: cả khoá 3 đề Speaking, mỗi phần 10 Day một đề (bìa, Part 1, Part 2, Questions, trang kết).
 # {tên cấp trong file video: {phần: (bộ trong file video, đề số)}}; lpweb_extra.videos() chỉ giữ video của các đề này
 KET_PICK = {'GRF KET A': {'A1': ('A1', 1), 'A2': ('A2', 1), 'A3': ('A3', 1)}}
@@ -118,6 +122,7 @@ def build(videos=None):
 
     def vids(k, lv):
         if k.startswith('grf-movers-b-24-'): return [[x['title'], x['url']] for x in X.speaking24() if x['unit'].lower() == k[-2:]]
+        if lv == 'fce-a': return [[x['title'], x['url']] for x in X.speakingfce() if x['unit'].lower() == k[-2:]]
         if '-2026-' in k: return [[x['title'], x['url']] for x in X.speaking26(lv) if x['unit'].lower() == k[-2:]]
         v = [[x['title'], x['url']] for x in videos if x['lv'] == names[lv] and x['unit'].split('.')[0] == k.split('-')[-1].upper()] if videos is not None else []
         return sorted(v, key=lambda x: x[0] if re.match('Part|Test', x[0]) else '') or old.get(k, {}).get('v')
