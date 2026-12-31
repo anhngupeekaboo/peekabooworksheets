@@ -320,7 +320,7 @@ function pwChange_(d) {
    Nhóm: 'ad' = quản lý, chạy như tài khoản "Tổng" (vào Dashboard và Văn phòng, mỗi người một tên trong nhật ký); 'vp' = nhân viên văn phòng, đủ quyền Văn phòng; 'ta' = trợ giảng, chỉ các lệnh trong TK_TA. Thêm lệnh mới cho trợ giảng thì phải ghi vào TK_TA. */
 var TK_TAB = '🔐 Tài khoản VP', TK_HEAD = ['Mã', 'Tên hiện trên web', 'Tên trong DS VP', 'Nhóm', 'Mật khẩu', 'Khoá lúc', 'Vào lần cuối', 'Tạo lúc'];
 var TK = { id: 0, ten: 1, vp: 2, nhom: 3, mk: 4, khoa: 5, vao: 6, tao: 7 }, TK_ = null, TK_NHOM = { ad: 'Quản lý', vp: 'Nhân viên văn phòng', ta: 'Trợ giảng' };
-var TK_TA = ['login', 'in_ghi', 'lp_key', 'kho_key', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'giao_han', 'ws_giao', 'hs_xem', 'btc', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
+var TK_TA = ['login', 'in_ghi', 'lp_key', 'kho_key', 'sach', 'lp_thay', 'results', 'vdnam', 'alerts', 'bai_kq', 'assign', 'giao_han', 'ws_giao', 'hs_xem', 'btc', 'lich', 'vp', 'vc', 'vc_luu', 'nt', 'nt_luu', 'nt_xoa', 'nt_tat', 'kc', 'kc_bam', 'kc_luu', 'kc_bg', 'kc_bg_tl', 'ec', 'ec_kq', 'ot', 'dd_load', 'dd_save', 'dd_day',
   'pd', 'pd_ghi', 'pd_xep', 'pd_ten', 'pd_hoc', 'pd_bai', 'pt_ds', 'mt', 'vd', 'vd_chup', 'bv_ds', 'bv_anh', 'pnx_list', 'pnx_load', 'pnx_in', 'pnx_cu', 'pnx_cu_mo', 'vuon_ve'];
 function tkRows_() { var sh = secretTab_(TK_TAB), n = sh ? sh.getLastRow() - 1 : 0; return n > 0 ? sh.getRange(2, 1, n, TK_HEAD.length).getDisplayValues() : []; }
 function tkGhi_(i, o) { var sh = secretTab_(TK_TAB); Object.keys(o).forEach(function (k) { sh.getRange(i + 2, TK[k] + 1).setNumberFormat('@').setValue(o[k]); }); }
@@ -661,6 +661,16 @@ function khoLuu_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
   if (!CENTER_ROLES[clean_(d.gv, 60)] || laTa_() || !KHO_BANK.test(String(d.kho)) || !/^[A-Za-z0-9+\/]{43}=$/.test(String(d.key))) return { ok: false, error: 'Không lưu được.' };
   PropertiesService.getScriptProperties().setProperty('KHO_' + d.kho, String(d.key)); return { ok: true };
+}
+/* Sách, file nghe của trung tâm trên Drive cho trang Bài giảng, Handout: tài khoản nào đăng nhập đúng cũng lấy được, người ngoài thì không.
+   SACH_KHO: tên → [mã file Drive, tên file trong zip nếu là zip]. Chỉ có trong bản dán, trong kho công khai phải để null */
+var SACH_KHO = null;
+function sachMo_(d) {
+  var err = auth_(d); if (err) return { ok: false, error: err };
+  var k = String(d.k || ''), x = SACH_KHO && Object.prototype.hasOwnProperty.call(SACH_KHO, k) ? SACH_KHO[k] : null; if (!x) return { ok: false, error: 'Không có sách này.' };
+  var b = DriveApp.getFileById(x[0]).getBlob();
+  if (x[1]) { b.setContentType('application/zip'); b = Utilities.unzip(b).filter(function (f) { var n = f.getName(); return n.indexOf('__MACOSX') < 0 && n.split('/').pop() === x[1]; })[0]; if (!b) return { ok: false, error: 'Không thấy file nghe.' }; }
+  return { ok: true, b64: Utilities.base64Encode(b.getBytes()) };
 }
 function khoKey_(d) {
   var err = auth_(d); if (err) return { ok: false, error: err };
@@ -2789,6 +2799,7 @@ function traLoi_(e) {
   if (d.type === 'in_mk') return json_(inMk_(d));
   if (d.type === 'lp_key') return json_(lpKey_(d));
   if (d.type === 'kho_key') return json_(khoKey_(d));
+  if (d.type === 'sach') return json_(sachMo_(d));
   if (d.type === 'kho_luu') return json_(khoLuu_(d));
   if (d.type === 'in_ghi') return json_(inGhi_(d));
   if (d.type === 'lp_thay') return json_(lpThay_(d));
