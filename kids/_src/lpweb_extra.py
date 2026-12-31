@@ -159,6 +159,7 @@ def days_of(prefixes):
         for d in glob.glob(os.path.join(ROOT, p + '-day*')):
             n = os.path.basename(d); f = os.path.join(d, 'index.html')
             if not os.path.exists(f) or n in SKIP or not re.match(re.escape(p) + r'-day\d', n): continue
+            if n.endswith(('-lop', '-handout')) and p.startswith('grf-'): continue   # Bài giảng và Handout trên lớp (GRF): không phải bài giao về nhà, dẫn link ở cột Lesson (ketaday1.py)
             h1, ex = read_day(n)
             m = re.match(r'.*-day(\d+)', n); unit = p.split('-')[-1].upper() if re.search(r'[abc]\d$', p) else ''
             out.append({'dir': n, 'n': int(m.group(1)), 'h1': h1, 'ex': ex, 'unit': unit, 'p': p})
@@ -195,7 +196,13 @@ def videos(src):
     for v in V:
         k = (v['lv'], v['unit'], v['title'])
         if k not in seen: seen.add(k); out.append(v)
-    return out
+    # GRF KET 30 Day (slides.KET_PICK): cả khoá 3 đề, mỗi phần một đề. Chỉ giữ video của đề đã chọn, xếp vào phần của nó, bỏ chữ "Test n" ở tên
+    pick = {(lv, u, t): p for lv, P in slides.KET_PICK.items() for p, (u, t) in P.items()}
+    rest, ket = [v for v in out if v['lv'] not in slides.KET_PICK], []
+    for v in out:
+        m = re.match(r'Test (\d) · (.+)', v['title']); p = pick.get((v['lv'], v['unit'], int(m[1]))) if m else None
+        if p: ket.append(dict(v, unit=p, title=m[2]))
+    return rest + sorted(ket, key=lambda v: (v['lv'], v['unit'], v['title']))
 
 
 def speaking24():
@@ -213,11 +220,11 @@ def speaking26(slug):
 def slide_link(slug, v):
     """poster / slide đặt trên web (slides.py); cấp chưa có thì dùng link Canva trong file video"""
     u, _, part = v['unit'].partition('.'); k = slug[:-1] + u.lower()  # C1.2 = ảnh thứ 2 của bộ C1
+    m = re.match(r'Part (\d)', v['title']) if k in slides.KET_DECKS else None  # GRF KET 30 Day: bộ slide một đề, bìa ở trang 1, Part 1 ở trang 2, Part 2 ở trang 3
+    if m and slides.count(k): return slides.link(k, page=int(m[1]) + 1)
     if k in slides.DECKS and slides.count(k): return slides.link(k, page=(slide_page(v['unit']) if slug.startswith('grf-starters-') else int(part)) if part else 0)
     k = f'{slug}-{u.lower()}'  # lộ trình 24 buổi: mỗi phần B1, B2, B3 một bộ ảnh
     if k in slides.DECKS and slides.count(k): return slides.link(k, page=v.get('page', 0))
-    m = re.match(r'Test (\d) · Part (\d)', v['title']); k = f'{slug[:-1]}{u.lower()}-t{m[1]}' if m else ''  # GRF KET: mỗi đề một bộ slide, bìa ở trang 1, Part 1 ở trang 2, Part 2 ở trang 3
-    if k in slides.DECKS and slides.count(k): return slides.link(k, page=int(m[2]) + 1)
     return f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else ''
 
 

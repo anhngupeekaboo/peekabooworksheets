@@ -238,6 +238,12 @@
       if (con.length) H.lastChild.append(el('small', {}, ['Ngoài danh sách: ' + con.map(function (y) { return y[0] + (y[1] ? ' ✓' : ' chưa'); }).join(', ')]));
     });
   }
+  /* tin nhắc bé chưa nộp: nop = tên bé đã nộp (rỗng thì bỏ dòng "đã nhận"), chua = tên bé chưa nộp, u = link bài */
+  function tinNhac(nop, chua, u) {
+    var ai = (chua.length > 1 ? 'các bạn ' : 'bạn ') + chua.join(', ');
+    return '[NHẮC] - HOÀN THÀNH BÀI TẬP\n' + (nop.length ? 'Peekaboo đã nhận được bài của các bạn: ' + nop.join(', ') + '\nCòn ' + ai : ai[0].toUpperCase() + ai.slice(1)) +
+      ' cố gắng hoàn thành sớm để tránh dồn bài và có thể học tiếp bài mới nhé.' + (u ? '\n=> ' + u : '');
+  }
   /* ô lớp mẫu 2: nộp bài tuần này · điểm TB · bé chưa nộp (bài giao gần nhất) + Xem kết quả + Nhắc bé chưa nộp */
   function paintResults(box) {
     var c = box._c, r = RES && RES[c.lop], cam = camBox(c); box.textContent = '';
@@ -253,7 +259,7 @@
     var row = el('div', { class: 'st3b' }, [b]);
     if (miss.length) {
       var n = el('button', { class: 'mini warm', type: 'button' }, ['🔔 Nhắc bé chưa nộp']);
-      n.onclick = function () { copyText('📣 ' + c.lop + ' · Bài "' + d.t + '": các con ' + miss.map(nick).join(', ') + ' chưa nộp bài, ba mẹ nhắc con làm giúp cô nhé! Cảm ơn ba mẹ ❤️' + (dayDir(d.k) ? '\nLink bài: ' + linkGiao(c, new URL(dayDir(d.k), WEB).href) : ''), n); };
+      n.onclick = function () { copyText(tinNhac(r.s.filter(function (_, i) { return d.m[i]; }).map(nick), miss.map(nick), dayDir(d.k) ? linkGiao(c, new URL(dayDir(d.k), WEB).href) : ''), n); };
       row.append(n);
     }
     box.append(row); if (cam) box.append(cam);

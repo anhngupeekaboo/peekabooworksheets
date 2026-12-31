@@ -45,7 +45,7 @@
     var m = document.createElement('div'), dau = dauTrang(), do1 = document.createElement('div'), K = [], tot = null;
     ds.forEach(function (d) { K = K.concat(khoi(phan(d))); }); m.className = 'pk-is do'; K.forEach(function (k) { do1.append(k); }); m.append(dau, do1); document.body.appendChild(m);
     var cho = CAO - 80;   /* đầu trang: logo 52px, kẻ vàng và khoảng cách */
-    for (var f = 13; f >= 10.5; f -= 0.5) [1, 2].forEach(function (c) {
+    for (var f = 13; f >= 10.5; f -= 0.5) (do1.querySelector('table') ? [1] : [1, 2]).forEach(function (c) {   /* script có bảng (AIME): luôn 1 cột */
       m.style.fontSize = f + 'pt'; do1.style.width = c === 1 ? '' : '89mm';
       var H = K.map(function (k) { return k.offsetHeight; }), cot = [[]], h = 0;
       K.forEach(function (k, i) { var can = H[i] + (k.dau ? (H[i + 1] || 0) + (H[i + 2] || 0) : 0); if (h && h + can > cho) { cot.push([]); h = 0; } cot[cot.length - 1].push(k); h += H[i]; });

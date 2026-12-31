@@ -1,0 +1,162 @@
+/* GRF KET A · Day 1 mẫu mới: thẻ văn bản Reading Part 1, gợi ý, chế độ thi và chế độ sửa từng câu */
+.prt{margin-left:8px;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;background:#ffd600;color:#33304a;cursor:pointer;text-decoration:none;white-space:nowrap}
+/* ---- thẻ văn bản ---- */
+.tx{border-radius:14px;padding:10px 14px;font-size:17px;line-height:1.5;max-width:460px;margin:0 auto;color:#2d2a3e}
+.tx-h{font-weight:900;margin:0 0 4px}
+.tx-f{text-align:right;font-weight:800;margin-top:4px}
+.tx.sign{background:#fff;border:4px solid #33479e;text-align:center;border-radius:10px}
+.tx.sign .tx-h{font:800 19px/1.2 "Baloo 2",sans-serif;color:#fff;background:#33479e;margin:-10px -14px 8px;padding:6px 10px;border-radius:5px 5px 0 0;letter-spacing:.5px}
+.tx.sms{background:#eaf6ff;border:3px solid #7dbbf2;border-radius:22px 22px 22px 6px}
+.tx.sms .tx-h{font-size:14px;color:#1b5fa8}
+.tx.memo{background:#fff7b8;border:2px solid #e9cf55;border-radius:4px;box-shadow:3px 4px 0 #e6dcc4;font-family:"Comic Sans MS","Segoe Print",Nunito,sans-serif;transform:rotate(-.6deg)}
+.tx.email{background:#fff;border:3px solid #cfc7dc;border-radius:10px}
+.tx.email .tx-h{font-size:14.5px;font-weight:700;background:#f3f0f8;margin:-10px -14px 8px;padding:6px 14px;border-radius:7px 7px 0 0;border-bottom:2px solid #cfc7dc}
+.tx.email .tx-h span{color:#7a7088;display:inline-block;min-width:62px}
+mark.hl,.tx mark,.tscript mark{background:#ffe14d;border-radius:4px;padding:0 2px;color:inherit}
+/* ---- Reading Part 1: văn bản bên trái, lựa chọn bên phải ---- */
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:center}
+.rq .opts{grid-template-columns:1fr}
+.rq .stem{font-weight:800;margin:0 0 6px}
+@media (max-width:760px){.rq{grid-template-columns:1fr}}
+.d1l .stem{font:800 18px/1.3 "Baloo 2",sans-serif;color:#33479e;margin:0 0 8px}
+.hintbox{margin-top:8px;background:#eef6ff;border:2px dashed #7dbbf2;border-radius:12px;padding:8px 12px;font-size:15.5px}
+.hintbox[hidden]{display:none}
+.kbtn{border:0;background:var(--pink);color:#a8305a;border-radius:999px;padding:5px 14px;font:800 14.5px Nunito,sans-serif;margin-top:6px}
+.tense{font-size:15px;background:#f3f0ff;border-radius:10px;padding:5px 10px;margin:6px 0 0}
+/* ---- bài dạy trên lớp ---- */
+.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.mtab{border:3px solid var(--y2);background:#fff;border-radius:16px;padding:10px 8px;font:800 18px/1.2 "Baloo 2",sans-serif;color:#33479e}
+.mtab.on{background:#33479e;border-color:#33479e;color:#fff}
+.mtab small{display:block;font:700 13px/1.3 Nunito,sans-serif;opacity:.85}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--y3);border-radius:14px;padding:8px 12px;margin:0 0 12px}
+.tbar audio{height:40px;flex:1;min-width:220px;max-width:520px}
+.timer{font:800 26px/1 "Baloo 2",sans-serif;color:#33479e;min-width:84px}
+.timer.end{color:var(--bad)}
+.exam .q{margin:0 0 12px}
+.fixnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.fixnav .dot{width:42px;height:42px;border-radius:50%;border:3px solid var(--y2);background:#fff;font:800 17px "Baloo 2",sans-serif;color:#33479e}
+.fixnav .dot.cur{background:#33479e;border-color:#33479e;color:#fff}
+.fixnav .dot.ok{border-color:var(--ok);background:var(--okbg)}
+.fixnav .dot.bad{border-color:var(--bad);background:var(--badbg)}
+.fixnav .dot.cur.ok,.fixnav .dot.cur.bad{color:#33479e;box-shadow:0 0 0 3px #33479e}
+.fixnav .cnt{margin-left:auto;font-weight:900;color:var(--mute)}
+.fixq{border:3px solid #fbe9b0;border-radius:20px;padding:14px;background:#fff}
+.fixq .tx{font-size:21px;max-width:560px}
+.fixq .opt{font-size:19px;min-height:54px}
+.fixq .stem{font-size:22px}
+.fixq .iopt img{height:210px}
+.fixq .fb,.fixq .hintbox,.fixq .tscript{font-size:17.5px}
+.fixact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.fixact .sp{flex:1}
+.cls{display:inline-block;background:#f3f0f8;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14.5px;margin:0 0 8px}
+.cls.ok{background:var(--okbg);color:var(--ok)}.cls.bad{background:var(--badbg);color:var(--bad)}
+@media (max-width:560px){.fixq .iopt img{height:100px}.fixq .tx{font-size:18px}.mtab{font-size:15.5px}}
+/* ---- luyện nhanh: bấm là biết đúng sai ---- */
+.inst .q{margin:0 0 10px}
+.inst .opts{grid-template-columns:1fr}
+.inst.row3 .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.inst.row3 .opts{grid-template-columns:1fr}}
+.story{background:#fffdf3;border:2px solid #ffe68a;border-radius:14px;padding:10px 14px;margin:10px 0}
+.after{background:#eef6ff;border:2px solid #9fbdf0;border-radius:14px;padding:8px 14px;margin:0 0 14px;font-weight:800}
+.dseg .wbank{position:static;margin:6px 0 8px;padding:8px 10px}
+@media print{.prt,.mtabs,.tbar,.fixact,.fixnav,.noprint,audio,.ctrl{display:none!important}.iopt img{height:38mm}}
+/* thanh trên cùng ở màn hình hẹp: tên trang một dòng riêng, cắt bớt nếu dài; nút phóng to và nút in ở dòng dưới */
+.zbar a.home{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.zbar{flex-wrap:wrap;justify-content:flex-start;row-gap:4px}.zbar a.home{flex:1 1 100%;font-size:13px;padding:6px 12px}.zbar .prt{margin-left:auto}}
+/* tranh nền trắng bo góc để khi ô đổi màu (đã chọn, đúng, sai) tranh vẫn gọn; tên người nói cách lời một khoảng */
+.iopt img{background:#fff;border-radius:10px}
+.tscript .sp{margin-right:6px}
+
+/* ---- theo bảng cách xử lí từng dạng bài ---- */
+.sayq{flex:none;margin:0}
+.slot .lh{font:800 14px/1 Nunito,sans-serif;color:#a8305a;background:var(--pink);border-radius:8px;padding:2px 6px;letter-spacing:1px}
+.slot.filled .lh,.slot.shown .lh{display:none}
+.prt+.prt{margin-left:6px}
+/* điện thoại: thanh nộp bài dính cuối màn hình; chừa bên trái cho nút ← và 🔑 nổi của web */
+@media (max-width:640px){.stick{position:sticky;bottom:6px;z-index:6}.stick .sbar{box-shadow:0 -2px 14px rgba(120,90,0,.22);border:2px solid var(--y2);margin-top:8px;padding:8px 8px 8px 62px}.stick .sbar .btn{min-height:42px;padding:8px 14px;font-size:16px}.stick .msg{font-size:14px}}
+@media print{
+ .stick{position:static}
+ html.d1-de .fb,html.d1-de .hintbox,html.d1-de .mark,html.d1-de .tscript,html.d1-de .lh,html.d1-de .vi,html.d1-de .pkn{display:none!important}
+ html.d1-de .rub:not(:has(> :not(.vi))),html.d1-de .after{display:none!important}
+ html.d1-de .q{background:#fff!important;border-color:#d9d2b8!important;opacity:1!important}
+ html.d1-de .opt,html.d1-de .iopt{background:#fff!important;border-color:#d9d2b8!important}
+ html.d1-de .opt b,html.d1-de .iopt b{background:#fff!important;border-color:#bbb!important;color:#333!important}
+ html.d1-de .slot{background:#fff!important;border-color:#999!important;color:transparent!important}
+ html.d1-de .slot .sw{visibility:hidden}
+ html.d1-de .chip{opacity:1!important;text-decoration:none!important;background:#fff!important;border-color:#999!important;color:#222!important;box-shadow:none!important}
+ html.d1-de mark.hl{background:none!important;font-weight:inherit;color:inherit}
+ html.d1-key .wbank,html.d1-key .hintbox{display:none!important}
+ html.d1-key .q.lock{opacity:1!important}
+}
+
+.ph{display:inline-block;background:#fff3b0;border:2px solid var(--y2);border-radius:10px;padding:2px 10px;font-weight:800;color:var(--navy,#22264a)}
+.dsteps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dsteps span{font:800 13px/1.2 Nunito,sans-serif;padding:6px 10px;border-radius:999px;background:#fff;border:2px solid #eadfb8;color:#8a7a4a}
+.dsteps span.on{background:var(--y,#FFD204);border-color:var(--y2);color:#22264a}.dsteps span.done{background:#e9f8ee;border-color:#9bd3ad;color:#1f7a3f}
+@media print{.dsteps,.say{display:none!important}}
+
+/* ---- trang đi kèm sách: khung đề, ô mở file, nút nghe từng câu ---- */
+.bk{min-width:0}.bk .bkp{background:#fffdf3;border:2px dashed #f0c64a;border-radius:14px;padding:12px 14px;font-weight:800;color:#5c4b14;text-align:center}
+.bk .bkp small{display:block;font-weight:700;color:#7a6a34;margin-top:2px}
+.bk .bkc{display:none;margin:0 auto;background:#fff;border:2px solid #d9d2b8;border-radius:10px;overflow:hidden}.bk .bkc canvas{display:block;width:100%;height:auto}
+.bk.on .bkp{display:none}.bk.on .bkc{display:block}
+.bkq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center}
+.bkq .opts{grid-template-columns:1fr}.bkq.abc .opts{grid-template-columns:repeat(3,minmax(0,1fr))}.bkq.abc .opt{justify-content:center;min-height:56px}
+.bkq.abc .opt b{margin:0}
+.wide .bkq{grid-template-columns:1fr}.fixq .bk .bkp{font-size:20px;padding:20px}
+@media (max-width:760px){.bkq{grid-template-columns:1fr}}
+.bkpanel{background:#eef6ff;border:2px solid #9fbdf0;border-radius:16px;padding:12px 14px;margin:0 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.bkpanel .bkh b{display:block;font:800 17px/1.3 "Baloo 2",sans-serif;color:#33479e}.bkpanel .bkh span{font-size:15px}
+.bkpanel .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.bkpanel .msg{grid-column:1/-1;margin:0}.bkpanel .msg:empty{display:none}
+.bkst{display:flex;flex-wrap:wrap;gap:6px}.bkst span{background:#fff;border:2px solid #c9d6ef;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14.5px}.bkst span.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.bkpanel .bkh{grid-column:1/-1}.bkpanel.full .bkh span{display:none}
+.bka{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.fb .bka{margin:8px 0 0}.bka .kbtn{margin:0}.kbtn.run{background:#e05a86;color:#fff}
+.bkn{font-weight:800;font-size:15px;color:#33479e}.bkf{flex:1;min-width:220px}.bkf audio{width:100%;max-width:520px;height:40px}
+.bks{margin-top:8px}.bks .bk{margin-top:8px}
+.fills{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-top:12px;align-items:start}.fills .q{margin:0}
+.fills select,.fills input{width:100%;max-width:260px;min-height:42px;font:800 16px Nunito,sans-serif;border:2px solid var(--y2);border-radius:12px;padding:6px 10px;background:#fff;color:#33304a}
+.abc3{display:grid;grid-template-columns:repeat(3,56px);gap:8px}.abc3 .opt{justify-content:center;padding:6px}.abc3 .opt b{margin:0}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.wchips span{background:#fff;border:2px solid #ffe68a;border-radius:999px;padding:3px 12px;font-size:15px}
+.pnum{font:800 20px/1.3 "Baloo 2",sans-serif;color:#33479e;background:#fff;border:2px solid var(--y2);border-radius:12px;padding:4px 14px;display:inline-block}
+@media print{.bk .bkc,.bkpanel,.bka,.bkf,.bks{display:none!important}.bk .bkp{display:block!important;border:1px solid #bbb;background:#fff}.bk .bkp small{display:none}}
+.tbar:empty{display:none}
+.bkq.once{grid-template-columns:1fr}
+
+/* ---- gọn cho điện thoại (góp ý 31/12): thanh trên một dòng, thanh nộp bài một dòng, ô mở sách một dòng ---- */
+.msg:empty{display:none}
+.bkpanel .bkst{align-content:center}
+a.prt{display:inline-block}
+@media (max-width:640px){
+ .zbar a.home{flex:1 1 0;min-width:130px}
+ .stick .sbar{flex-flow:row wrap;padding:6px 8px 6px 62px;gap:6px 8px}.stick .sbar>div:first-child{flex:1 1 0;min-width:0}.stick .sbar .btns{gap:6px;justify-content:flex-end}.stick .msg{flex:1 1 100%;margin:0}
+ .bkpanel{padding:8px 10px;gap:8px}
+}
+
+/* ---- Pre-reading từng câu, hai cột (LOP.quiz) ---- */
+.bk .bkc{position:relative}
+.bkm{position:absolute;pointer-events:none}
+.bkm.hl{background:#ffd400;border-radius:3px;transform-origin:left;animation:qzs .5s ease-out}
+.bkc:has(.bkm){overflow:visible}.bkc:has(.bkm)>canvas{position:relative;z-index:1;mix-blend-mode:multiply;border-radius:8px}
+.bkm.no{left:0;width:28px;height:28px;margin:-14px 0 0 -15px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font:800 16px/1 "Baloo 2",sans-serif;z-index:2;box-shadow:0 0 0 2px #fff}
+.bkm.tr{border-bottom:3px solid #d9405e;z-index:2}
+@keyframes qzs{from{transform:scaleX(0)}}
+.qzt{display:flex;align-items:center;gap:12px;margin:4px 0 14px;font:800 16px/1 "Baloo 2",sans-serif;color:var(--deep);white-space:nowrap}
+.qzb{display:flex;flex:1;gap:4px}.qzb button{flex:1;height:30px;padding:0;border:0;background:none;display:grid;align-items:center}
+.qzb button::before{content:"";height:10px;border-radius:9px;background:#e6dfc4}.qzb button.cur::before{background:var(--y);outline:2px solid var(--deep)}
+.qzb button.ok::before{background:#35b56f}.qzb button.bad::before{background:#ef6b87}.qzb button:disabled{cursor:default}
+.qz2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.qzl .bkp{font-size:20px;padding:44px 14px}
+.qzq{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}.qzq p{margin:0;font:800 clamp(20px,2.3vw,27px)/1.22 "Baloo 2",sans-serif;color:var(--deep);text-wrap:balance}
+.qzo{display:grid;gap:10px}
+.qo{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;background:#fff;border:3px solid var(--y2);border-radius:16px;padding:10px 14px;font:800 18px/1.3 Nunito,sans-serif;color:var(--ink)}
+.qo:disabled{cursor:default;opacity:1;color:var(--ink)}
+.qo b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--y);font:800 18px/1 "Baloo 2",sans-serif}
+.qo em{font-style:normal;font-size:15px}.qo small{grid-column:2/-1;font-size:16px;font-weight:700;line-height:1.45}
+.qo.ok{background:var(--okbg);border-color:#35b56f}.qo.ok b{background:var(--ok);color:#fff}.qo.ok em{color:var(--ok)}
+.qo.bad{background:var(--badbg);border-color:#ef8199}.qo.bad b{background:var(--bad);color:#fff}.qo.bad em{color:var(--bad)}
+.qo small b{all:unset;font-weight:900}.qo.ok small b,.qo.bad small b{all:unset;font-weight:900}
+.qzn{display:block;margin:14px 0 0 auto}.qzn[hidden]{display:none}
+.qze{text-align:center;padding:26px 0}.qze p{margin:0 0 14px;font:800 34px/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+.qzp{display:none}
+@media (max-width:760px){.qz2{grid-template-columns:minmax(0,1fr);gap:14px}.qzb{gap:2px}.qzl .bkp{padding:16px}.qzn{width:100%}}
+@media (prefers-reduced-motion:reduce){.bkm.hl{animation:none}}
+@media print{.qz{display:none!important}.qzp{display:block}.qzp p{margin:2px 0}.qzp .dung{font-weight:900}}

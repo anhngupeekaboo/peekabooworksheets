@@ -1,6 +1,6 @@
 """Bảng lesson plan đủ các buổi (GRF, Flyers C, KET, PET): nội dung dạy lấy từ plans.json, bài online và Mock Test lấy từ lpweb_extra / mock."""
 import html, json, os, re, glob
-import mock, slides
+import ketaday1, mock, slides
 E = html.escape
 SRC = os.environ.get('LP_SRC', '/mnt/project-files/lesson-plan-src')  # bản gốc lesson plan không để trong kho công khai (tools/lp_lock.py)
 PLANS = json.load(open(os.path.join(SRC, 'plans.json'), encoding='utf-8'))
@@ -15,6 +15,8 @@ _f = os.path.join(SRC, 'formulas.json'); FORMULAS = json.load(open(_f, encoding=
 # GRF KET B, C: bài online ở buổi mock test là bài ôn theo sách, không lấy từ đề, nên không cần dòng nhắc "gửi sau khi thi";
 # GRF KET A: bài online Day 7–8, 9–10… ôn lại đúng đề vừa thi (khai ở AFTER của lpweb_extra) nên có dòng nhắc ghi rõ đề và buổi thi
 MOCK_LESSON = {'grf-ket-a', 'grf-ket-b', 'grf-ket-c'}
+# Buổi có Bài giảng và Handout online: cột Lesson chỉ ghi kỹ năng + số trang kèm link từng bước, cột Worksheets theo cùng trình tự (cô chốt 31/12/2026)
+CELLS = {('grf-ket-a', 1): ketaday1}
 def spiral(slug): return any(x.get('uoe') for x in PLANS.get(slug, []))
 
 
@@ -37,13 +39,11 @@ def lines(L): return '<br>'.join(E(x) for x in L)
 
 
 def sp_lines(slug, L):
-    """dòng Speaking. GRF KET: 'Canva A1 · Test 1 · Part 1 …' kèm nút mở đúng trang của bộ slide đề đó trên web; 'Test 1–3' kèm nút của từng đề"""
+    """dòng Speaking. GRF KET 30 Day: 'Canva A1 · Part 1 …' kèm nút mở đúng trang bộ slide của phần đó (bìa 1, Part 1 trang 2, Part 2 Discussion trang 3, Part 2 Questions trang 4)"""
     out = []
     for s in L:
-        m = re.match(r'Canva ([A-C]\d) · Test (\d)(?:–(\d))?(?: · Part (\d))?', s); a = ''
-        for t in range(int(m[2]), int(m[3] or m[2]) + 1) if m else ():
-            k = f'{slug[:-1]}{m[1].lower()}-t{t}'
-            if k in slides.DECKS and slides.count(k): a += f' <a class="vd sld" href="../noidung/slides/?d={k}{"#" + str(int(m[4]) + 1) if m[4] else ""}" target=_blank rel=noopener>🎞 Slide{f" Test {t}" if m[3] else ""}</a>'
+        m = re.match(r'Canva ([A-C]\d)(?: · Part (\d)( Questions)?)?', s); k = slug[:-1] + m[1].lower() if m else ''
+        a = f' <a class="vd sld" href="../noidung/slides/?d={k}{"#" + str(int(m[2]) + (2 if m[3] else 1)) if m[2] else ""}" target=_blank rel=noopener>🎞 Slide</a>' if k in slides.KET_DECKS and slides.count(k) else ''
         out.append(E(s) + a)
     return '<br>'.join(out)
 
@@ -73,6 +73,8 @@ def rows(slug, name, D, single, AFTER=()):
         if bp: body += f'<span class=bkp>📖 {E(bp)}</span>'
         if not x.get('gr') and 'gr' in up and n <= up['gr'][0]: x = {**x, 'gr': [f"Same as Day {up['gr'][2]}"]}
         ln = lambda k: sp_lines(slug, x[k]) if k == 'sp' else lines(x[k])
+        own_cells = CELLS.get((slug, n))
+        if own_cells: body = own_cells.lesson()
         gv = '<br>'.join(f'<b>{t}</b><br>{ln(k)}' if x.get('voc') or x.get('sp') else ln(k) for k, t in (('voc', 'Vocabulary'), ('gr', 'Grammar'), ('sp', 'Speaking')) if x.get(k))
         own = ''.join(f'<b class=st>{t}</b><ul class=ls>' + ''.join(f'<li>{E(l)}</li>' for l in x[k]) + '</ul>' for k, t in OWN if x.get(k))
         cell = ''
@@ -99,6 +101,7 @@ def rows(slug, name, D, single, AFTER=()):
             if not here and n in note and not t: t = E(re.sub(r'^Day [\d–-]+ · ', '', note[n]))
             # đề của các buổi sau trong cùng cụm bài
             if slug not in MOCK_LESSON: t += ''.join(mock.links(slug, y['day']) for y in L[i + 1:i + size])
+            if own_cells: t = own_cells.worksheets()
             cell = f'<td rowspan={size}>{own + t or "–"}</td>'
         out += f'<tr><td class=day>DAY<br>{n}{f" – {x['to']}" if x.get('to') else ''}</td><td>{body or "–"}</td><td class=gv>{gv or "–"}</td>{cell}</tr>'
     return out
