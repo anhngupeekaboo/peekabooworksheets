@@ -38,13 +38,30 @@ def tidy(ex):
 def lines(L): return '<br>'.join(E(x) for x in L)
 
 
-def sp_lines(slug, L):
+def fce_part(n, p, vid=True):
+    """FCE A1 (Day 1–14): nút mở đúng trang slide và video mẫu của một phần Speaking"""
+    if n > 14 or not slides.count('fce-a1'): return ''
+    pg = {1: 2, 2: 3, 3: 5, 4: 6}[p]
+    return f'<br><a class="vd sld" href="../noidung/slides/?d=fce-a1#{pg}" target=_blank rel=noopener>🎞 Slide</a><a class=vd href="/peekabooworksheets/noidung/slides/fce-a1/part-{p}.mp4" target=_blank rel=noopener>▶ Video</a><a class=vd href="#v{p}">📄 Script</a>'
+
+
+def in_class(L):
+    """'cls' của một buổi: [[tên nút, link, [[bước, link], ...]], ...] = bài dạy trên lớp và handout"""
+    out = ''
+    for t, u, steps in L:
+        out += f'<a class=full style="display:block;margin:6px 0 2px" href="{u}" target=_blank rel=noopener>{E(t)}</a>'
+        if steps: out += '<ol class=ls>' + ''.join(f'<li><a href="{y}" target=_blank rel=noopener>{E(x)}</a></li>' for x, y in steps) + '</ol>'
+    return out
+
+
+def sp_lines(slug, L, n=0):
     """dòng Speaking. GRF KET 30 Day: 'Canva A1 · Part 1 …' kèm nút mở đúng trang bộ slide của phần đó (bìa 1, Part 1 trang 2, Part 2 Discussion trang 3, Part 2 Questions trang 4)"""
     out = []
     for s in L:
         m = re.match(r'Canva ([A-C]\d)(?: · Part (\d)( Questions)?)?', s); k = slug[:-1] + m[1].lower() if m else ''
         a = f' <a class="vd sld" href="../noidung/slides/?d={k}{"#" + str(int(m[2]) + (2 if m[3] else 1)) if m[2] else ""}" target=_blank rel=noopener>🎞 Slide</a>' if k in slides.KET_DECKS and slides.count(k) else ''
-        out.append(E(s) + a)
+        f = re.match(r'Speaking Part (\d)(?!–)', s) if slug == 'fce-a' else None
+        out.append(E(s) + (fce_part(n, int(f[1])) if f else a))
     return '<br>'.join(out)
 
 
@@ -66,13 +83,14 @@ def rows(slug, name, D, single, AFTER=()):
             out += f'<tr><td class=unit colspan=4>{E(" ".join(les))}</td></tr>'; les = []
         body = (f'<b class=st>{E(les[0])}</b>' + lines(les[1:]) if les else '')
         if sb: body += ('<br>' if les[1:] else '') + (f'📖 {lines(sb)}' if les else lines(sb))
-        if x.get('wb'): body += f'<br><span class=wbk>✏️ Homework:</span> {lines(x["wb"])}'
+        if x.get('cls'): body += in_class(x['cls'])
+        if x.get('wb'): body += f'{"" if x.get("cls") else "<br>"}<span class=wbk>✏️ Homework:</span> {lines(x["wb"])}'
         if x.get('hd'): body += f'<br><span class=wbk>📄 Handout:</span> {lines(x["hd"])}'
         if slug in MOCK_LESSON: body += ''.join(mock.links(slug, k) for k in range(n, x.get('to', n) + 1)).replace('margin:0 0 8px', 'margin:8px 0 0')
         bp = BOOKP.get(slug, {}).get('days', {}).get(str(n))  # trang sách của buổi
         if bp: body += f'<span class=bkp>📖 {E(bp)}</span>'
         if not x.get('gr') and 'gr' in up and n <= up['gr'][0]: x = {**x, 'gr': [f"Same as Day {up['gr'][2]}"]}
-        ln = lambda k: sp_lines(slug, x[k]) if k == 'sp' else lines(x[k])
+        ln = lambda k: sp_lines(slug, x[k], n) if k == 'sp' else lines(x[k])
         own_cells = CELLS.get((slug, n))
         if own_cells: body = own_cells.lesson()
         gv = '<br>'.join(f'<b>{t}</b><br>{ln(k)}' if x.get('voc') or x.get('sp') else ln(k) for k, t in (('voc', 'Vocabulary'), ('gr', 'Grammar'), ('sp', 'Speaking')) if x.get(k))

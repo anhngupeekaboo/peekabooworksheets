@@ -250,7 +250,8 @@ CLASSCSS = """<style>
 .ft,.fq{display:none}.ft.on,.fq.on{display:block}.cq .q{display:none;border:0;background:none;padding:0;margin:0}.cq .q.on{display:block}.cq .qt{display:flex;gap:12px;align-items:flex-start}.cq .qt p{margin:0;font:800 clamp(22px,3vw,34px)/1.45 Nunito,sans-serif;color:#1f2d6e}.cq .qn{flex:none}
 .fq .opts{gap:12px;margin:18px 0 0}.fq .opt{min-height:64px;font:800 clamp(19px,2.2vw,26px)/1.3 Nunito,sans-serif}.fq .opt.good{background:#c9f4da!important;border-color:#0c8a5b!important;color:#0b5c3e}.fq .opt.bad{background:#ffdada!important;border-color:#c92a50!important;color:#8c1836}.fq .opt:disabled{opacity:1;cursor:default}
 .why{margin:16px 0 0;background:#eefaf0;border-radius:14px;padding:12px 16px;font:700 clamp(18px,2vw,24px)/1.5 Nunito,sans-serif;color:#1f2d6e}.why b{color:#c2410c}.why strong{display:block}
-.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto 14px}.cbar .btn{min-height:50px;font-size:18px}.cbar .btn:disabled{opacity:.4}#cst{font:800 17px Nunito,sans-serif;color:#33479e}#cfin{text-align:center}}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto 14px}.cbar .btn{min-height:50px;font-size:18px}.cbar .btn:disabled{opacity:.4}#cst{font:800 17px Nunito,sans-serif;color:#33479e}#cfin{text-align:center}
+html.all .ft,html.all .fq,html.all .cq .q{display:block}html.all .cq .q{padding:10px 0}html.all .cq .qt p{font-size:19px}html.all .fq .opts{margin:8px 0 0}html.all .fq .opt{min-height:46px;font-size:17px}html.all .why{font-size:16px;margin:8px 0 0}html.all .ctabs,html.all .cbar,html.all #cfin{display:none}}
 @media(max-width:480px){.ctabs button{font-size:14.5px;padding:6px 4px}}
 @media print{.cq .qt{margin:0 0 2px;align-items:center}.cq .qt p{margin:0}.cq .qn{width:22px;height:22px;min-width:22px;font-size:12px}.ctabs,.cbar,#cfin,.why{display:none!important}.cq .opt.good,.cq .opt.bad{background:none!important}}
 </style>"""
@@ -272,7 +273,9 @@ const top=()=>document.querySelector('.ctabs').scrollIntoView({block:'start'});d
 const go=()=>{see=false;show();top()};
 $('cn').onclick=()=>{if(end){end=false;t=0;k=-1;for(const x in res)delete res[x];F.forEach((_,i)=>qs(i).forEach(clear))}else if(k<qs(t).length-1)k++;else if(t<T.length-1){t++;k=-1}else end=true;go()};
 $('cb').onclick=()=>{if(end)end=false;else if(k>=0)k--;else{t--;k=qs(t).length-1}go()};
-$('cf').onclick=()=>{see=!see;show()};tabs.forEach((b,i)=>b.onclick=()=>{end=false;t=i;k=-1;go()});show()}
+$('cf').onclick=()=>{see=!see;show()};tabs.forEach((b,i)=>b.onclick=()=>{end=false;t=i;k=-1;go()});show();
+/* #1, #2, #3: mở đúng phần để dạy; #handout: xem cả tờ handout (lesson plan dẫn link) */
+const at=()=>{const h=location.hash.slice(1);document.documentElement.classList.toggle('all',h==='handout');if(+h>0&&+h<=T.length){end=false;t=+h-1;k=-1;go()}};addEventListener('hashchange',at);at()}
 """
 def passage(ps): return ''.join('<p>' + re.sub(r'\{([\d,]+)\|(.*?)\}', r'<span class="evd" data-n="\1">\2</span>', x) + '</p>' for x in ps)
 # khung bài đọc và câu hỏi kéo riêng (mẫu KET Reading Part 3), thanh Submit luôn thấy

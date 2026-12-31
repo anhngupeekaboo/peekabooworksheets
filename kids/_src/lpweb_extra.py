@@ -217,12 +217,19 @@ def speaking26(slug):
     return [dict(x, slide='') for x in S if x['slug'] == slug]
 
 
+def speakingfce():
+    """FCE A1: video mẫu, bảng AIME + sample answer, lời thoại (speaking-aime-fce-a1/nguon/lp.py ghi ra, để ngoài kho công khai)"""
+    p = os.path.join(lpplan.SRC, 'speaking-fce-a.json')
+    return [dict(x, slide='') for x in json.load(open(p, encoding='utf-8'))] if os.path.exists(p) else []
+
+
 def slide_link(slug, v):
     """poster / slide đặt trên web (slides.py); cấp chưa có thì dùng link Canva trong file video"""
     u, _, part = v['unit'].partition('.'); k = slug[:-1] + u.lower()  # C1.2 = ảnh thứ 2 của bộ C1
     m = re.match(r'Part (\d)', v['title']) if k in slides.KET_DECKS else None  # GRF KET 30 Day: bộ slide một đề, bìa ở trang 1, Part 1 ở trang 2, Part 2 ở trang 3
     if m and slides.count(k): return slides.link(k, page=int(m[1]) + 1)
     if k in slides.DECKS and slides.count(k): return slides.link(k, page=(slide_page(v['unit']) if slug.startswith('grf-starters-') else int(part)) if part else 0)
+    if slug == 'fce-a' and slides.count(k): return slides.link(k, page=v.get('page', 0))
     k = f'{slug}-{u.lower()}'  # lộ trình 24 buổi: mỗi phần B1, B2, B3 một bộ ảnh
     if k in slides.DECKS and slides.count(k): return slides.link(k, page=v.get('page', 0))
     return f'<a class=vd href="{E(v["slide"])}" target=_blank rel=noopener>🎞 Slide</a>' if v['slide'] else ''
@@ -258,6 +265,9 @@ def page(slug, name, D, VV):
             vrows += f'<tr><td class=unit colspan=3>{E(name)} · {E(v["unit"])}</td></tr>'; lastu = v['unit']
         sc = ''.join(f'<li><b>{E(l.get("speaker", ""))}:</b> {E(l.get("text", ""))}</li>' for l in v['lines'])
         links = (f'<a class=vd href="{E(v["url"])}" target=_blank rel=noopener>▶ Video</a>' if v['url'] else '') + slide_link(slug, v)
+        if v.get('html'):   # FCE: bảng AIME + sample answer, rồi lời thoại trong video
+            vrows += (f'<tr id="v{i}"><td class=day>{E(v["unit"])}</td><td><b class=st>{E(v["title"])}</b>{links}</td>'
+                      f'<td><details><summary>📄 Script · AIME + Sample answer</summary>{v["html"]}</details><details data-ten="{E(v["unit"])} · {E(v["title"])} · Video"><summary>🎬 Script of the sample video</summary><ol class="sc rp">{sc}</ol></details></td></tr>'); continue
         vrows += (f'<tr id="v{i}"><td class=day>{E(v["unit"])}</td><td><b class=st>{E(v["title"])}</b>{links}</td>'
                   f'<td><details><summary>📄 Script ({len(v["lines"])} lines)</summary><ol class="sc rp">{sc}</ol></details></td></tr>')
     if not vrows: vrows = '<tr><td colspan=3><p>Sample videos for this level are being added.</p></td></tr>'
@@ -266,6 +276,7 @@ def page(slug, name, D, VV):
     head = head.replace('<title>FLYERS A – Lesson plan', f'<title>{E(name.upper())} – Lesson plan').replace('<h1>Flyers A</h1>', f'<h1>{E(name)}</h1>')
     head = re.sub(r'<a class="pill" href="../kids/flyers-a/">[^<]*</a>', '', head)
     head = head.replace('</style>', 'details summary{cursor:pointer;font-size:12pt;font-weight:700;color:#b85c00}</style>')
+    if any(v.get('html') for v in VV): head = head.replace('</head>', AIME + '</head>', 1)
     if plan: head = head.replace('</style>', lpplan.CSS + '</style>', 1)
     foot = tpl[tpl.index('</table></div></main>') + len('</table></div></main>'):]
     sub = f'{count(D)} Days online · Prepare · 30 lessons' + (f' · {len(VV)} sample videos' if VV else '') if is26(slug) else f'24 lessons · {count(D)} Days online · tests at lessons 8, 16, 24' if is24(slug) else (f'{total(slug)} lessons · ' if plan else f'{count(D)} Days online · ') + (f'{len(VV)} sample videos' if VV or not plan else 'sample videos coming soon')
@@ -282,6 +293,8 @@ def page(slug, name, D, VV):
     return books.put(top_media(out, slug, VV), slug)
 
 
+# Bảng AIME trong ô Script (cùng kiểu lesson plan KET A)
+AIME = '''<style id="aime">.aw{margin:0 0 14px;font-size:13pt;line-height:1.35;color:#000;break-inside:avoid}.aw p{margin:3px 0}.aw b,.aw u{color:#1d4f9c}.aw u{text-decoration:none;font-weight:700}.aw u.n{text-decoration:underline}.aw p.ah{font-weight:700;font-size:1.15em;color:#1d4f9c;margin:6px 0}.aw p.aq{font-weight:700}.aw table{min-width:0!important;width:100%;table-layout:fixed;border-collapse:collapse}.aw th,.aw td{border:1px solid #1d4f9c!important;padding:5px 8px!important;min-width:0!important;width:auto;text-align:left!important;vertical-align:top;background:#fff!important;color:#000}.aw th{background:#1d4f9c!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.aw.at{border:1px solid #1d4f9c;padding:8px 12px}.lpv-s details[open]>.aw{margin-right:-100px}.lpv-s details[open]>summary{min-height:24px}@media screen and (max-width:820px){.aw th{display:none!important}.aw td{display:block!important;width:auto!important}.aw td[data-l]::before{content:attr(data-l);display:block;font-weight:700;color:#1d4f9c}.aw tr{display:block!important}.aw tbody,.aw table{display:block!important}}.pk-is .aw{font-size:.92em;margin:0 0 .7em}.pk-is h2{color:#1d4f9c!important}.pk-is .dau{border-color:#1d4f9c!important}</style>'''
 FORMULAS_MARK = '<!--formulas-->'
 TOPCSS = '.pv{display:flex;flex-wrap:wrap;gap:14px;background:#FFFBEA}.pv>div{flex:1 1 230px;max-width:340px}.pv img{width:100%;height:auto;display:block;border:2px solid #FFDF5A;border-radius:10px;margin:0 0 4px}.pv b{display:block;color:#33479C}'
 PARTCSS = '.sp{margin:6px 0 10px;border:1px solid #cfdcf3;border-radius:12px;overflow:hidden}.sp h4{margin:0;padding:5px 12px;background:#2467d1;color:#fff;font-size:13pt}.sp.x h4{background:#eaf2ff;color:#33479C}.sp h4 a{float:right;color:#fff;font-size:11.5pt}.sp ol.sc{margin:6px 12px 8px}.sp .mr{color:#b85c00;font-size:11pt;font-weight:700}'
@@ -350,7 +363,7 @@ def build(src):
         D = add_mock(slug, level_days(slug, pre), pre)
         dup = {d['dir'] for d in D if d['dir'] and sum(e['dir'] == d['dir'] for e in D) > 1}
         if dup: raise SystemExit(f'{slug}: trùng {dup}')
-        VV = speaking24() if is24(slug) else speaking26(slug) if is26(slug) else [v for v in V if v['lv'] == lv]
+        VV = speaking24() if is24(slug) else speaking26(slug) if is26(slug) else speakingfce() if slug == 'fce-a' else [v for v in V if v['lv'] == lv]
         if old_road(slug):
             days[slug] = []
             for d in D:
@@ -374,7 +387,7 @@ def build(src):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--only']:   # chỉ một cấp Compact, ví dụ --only fce-a; không dựng lại trang danh sách
         slug, name, pre, lv, _ = next(x for x in LEVELS if x[0] == sys.argv[2]); D = add_mock(slug, level_days(slug, pre), pre)
-        VV = [v for v in videos('/mnt/project-files/kids-posters/scripts') if v['lv'] == lv]
+        VV = speakingfce() if slug == 'fce-a' else [v for v in videos('/mnt/project-files/kids-posters/scripts') if v['lv'] == lv]
         open(os.path.join(LP, slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV)); save_days({slug: homework(D)})
     elif sys.argv[1:] == ['--days']: save_days({x[0]: homework(level_days(x[0], x[2])) for x in LEVELS if not old_road(x[0])})
     else:
