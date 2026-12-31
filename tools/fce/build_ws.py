@@ -664,7 +664,7 @@ def build(b, audio=False):
         raise SystemExit(f'{slug(b)}: lời thoại hoặc giọng bài 6 đã đổi so với audio đang có. Chạy lại với --audio')
     for n in b['days']:      # trang riêng từng Day (chỉ có Flashcards) đã gộp vào cụm này
         old = os.path.join(ROOT, f'fce-a-day{n}')
-        if len(b['days']) > 1 and os.path.isdir(old): shutil.rmtree(old)
+        if len(b['days']) > 1 and n not in (1, 2) and os.path.isdir(old): shutil.rmtree(old)   # Day 1, Day 2: trang riêng do unit1.py dựng
     print('built', slug(b), f'· {len(cards(b))} thẻ · {sum(len(g) for _, g in rounds(b))} từ Matching · {len(b["pv"]["mcq"]) + len(b["pv"]["gap"])} câu phrasal verbs · '
           f'{len(b["wf"]["mcq"]) + len(b["wf"]["ex"])} câu word formation · {len(b["kwt"]["mcq"]) + len(b["kwt"]["items"])} câu Part 4 · Listening {len(b["listen"]["mcq"])} câu + {ngaps(b["listen"])} chỗ trống')
 

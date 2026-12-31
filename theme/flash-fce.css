@@ -108,3 +108,5 @@
   .fx-t th:nth-child(4),.fx-t th:nth-child(5){width:24%}
   .fx-t tr{break-inside:avoid}
 }
+.fx-df{margin:10px 16px 0;font-weight:700;color:var(--navy)}
+.fx-pile{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fx-pile button{min-height:48px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy)}.fx-pile .know{background:#c9f4da}.fx-pile .again{background:#ffe3ea}
