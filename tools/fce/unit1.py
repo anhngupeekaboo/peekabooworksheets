@@ -369,8 +369,7 @@ def build():
         put('', hub(n))
         for i, w in enumerate(d['ws'], 1): put(f'bai-{i}', w[0](b), w[0] is not flash)
         if n == 2:
-            put('handout', handout(b)); os.makedirs(os.path.join(out, 'bai-3', 'img'), exist_ok=True)
-            for f in ('friends-1.jpg', 'friends-2.jpg'): shutil.copy(os.path.join(ROOT, 'fce-a-day1-2/bai-10/img', f), os.path.join(out, 'bai-3', 'img', f))
+            put('handout', handout(b))   # ảnh của bai-3 nằm sẵn trong fce-a-day2/bai-3/img
         else: audio(out)
     print('built fce-a-day1, fce-a-day2')
 if __name__ == '__main__': build()
