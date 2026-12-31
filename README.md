@@ -116,6 +116,7 @@ Every page (through `lookup/lookup.js`) loads `assign/assign.js`:
 - `assign/viet.js` gắn lên đầu trường `de` hai dòng `[Lần 1: 6 từ, …]` và `[Planning: …]`; `office/baiviet.js` (`tachDe`) đọc lại để hiện cảnh báo và bảng cho giáo viên. Không cần đổi Apps Script. Mẫu tin nhắn nằm ở biến `MAU`.
 - Học sinh xem bài chữa (`PKViet.bai` trong `assign/viet.js`): lỗi gạch đỏ có số ngay trên bài, chữ đúng màu xanh, danh sách giải thích, nhận xét. Link gửi Zalo (`bai-viet/`) có thêm khung Đề bài (ảnh, chữ của đề, planning); chữ của đề lấy từ trường `de` của lệnh `bv_xem`, chưa có thì chỉ hiện ảnh.
 - Giáo viên bấm Gửi học sinh mà chưa gạch lỗi nào: web tìm lỗi trước, giáo viên xem lại rồi bấm gửi lần nữa.
+- Tìm lỗi bỏ qua tiếng Anh Mỹ (Mom, color…): danh sách `MY`, `laMy` trong `office/baiviet.js`. Bài đã gửi vẫn sửa và gửi lại được; bài gửi trong 24 giờ hiện dưới danh sách chưa chữa.
 - Bài viết thứ hai trong cùng một đề Cambridge gửi với đuôi `/w2` để không ghi đè bài đầu.
 
 ## Peekaboo Kids (bài chuyển từ Wordwall)

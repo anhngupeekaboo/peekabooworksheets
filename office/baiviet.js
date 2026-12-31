@@ -38,12 +38,17 @@
     if (/start with an uppercase/i.test(t)) return 'Đầu câu phải viết hoa.';
     return ({ TYPOS: 'Lỗi chính tả.', CASING: 'Lỗi viết hoa.', PUNCTUATION: 'Lỗi dấu câu.', TYPOGRAPHY: 'Lỗi dấu câu hoặc khoảng trắng.', GRAMMAR: 'Lỗi ngữ pháp.', CONFUSED_WORDS: 'Dùng nhầm từ.' }[c] || 'Nên xem lại chỗ này.') + (c === 'GRAMMAR' ? khac : '');
   }
+  /* tiếng Anh Mỹ (Mom, color, movie theater) cũng đúng: công cụ đang để Anh Anh nên không tính là lỗi */
+  var MY = /^(mom|mommy|mama|traveled|traveling|traveler|canceled|canceling|pajamas|gray)(s|['’]s)?$/i;
+  function laMy(m, w) { return /American English/i.test(m.message || '') || (m.rule && m.rule.category && m.rule.category.id) === 'AMERICAN_ENGLISH' || MY.test(w); }
   function ltTim(txt, ten) {   /* ten: tên học sinh và đề bài, không tính là lỗi chính tả */
     var bo = {}; boDau(ten).split(/[^a-z]+/).forEach(function (w) { bo[w] = 1; });
-    return fetch(LT, { method: 'POST', body: new URLSearchParams({ text: txt, language: 'en-GB', disabledCategories: 'STYLE' }) }).then(function (r) {
+    return fetch(LT, { method: 'POST', body: new URLSearchParams({ text: txt, language: 'en-GB', disabledCategories: 'STYLE', disabledRules: 'CONFUSION_RULE_TOOTH_TEETH' }) }).then(function (r) {
       if (!r.ok) throw new Error(r.status === 429 ? 'Công cụ tìm lỗi đang bận. Đợi 1 phút rồi bấm lại nhé.' : 'Chưa tìm lỗi được. Thử lại sau ít phút nhé.'); return r.json();
     }, function () { throw new Error('Chưa kết nối được công cụ tìm lỗi. Thử lại sau ít phút nhé.'); }).then(function (j) {
-      return (j.matches || []).filter(function (m) { return m.length > 0; }).map(function (m) {
+      return (j.matches || []).filter(function (m) { return m.length > 0 && !laMy(m, txt.substr(m.offset, m.length)); }).map(function (m) {
+        /* thiếu dấu cách sau dấu câu: ".First" → ". First", lấy cả dấu câu để thấy rõ chỗ sai */
+        if (i > 0 && /[.,!?;:]/.test(txt[i - 1]) && d === ' ' + txt.slice(i, k)) { a = --i; d = txt[i] + d; m.replacements = [{ value: d }]; }
         /* mở rộng ra cả từ: "do" trong "don't" → "don't" */
         var i = m.offset, k = i + m.length, d = m.replacements && m.replacements[0] ? m.replacements[0].value : '', chu = /[A-Za-z'’]/, a = i, b = k;
         if (/[A-Za-z]/.test(txt[i])) while (a > 0 && chu.test(txt[a - 1])) a--; if (/[A-Za-z]/.test(txt[k - 1])) while (b < txt.length && chu.test(txt[b])) b++;
@@ -105,15 +110,18 @@
         return el('button', { type: 'button', 'aria-pressed': String(loc === k), onclick: function () { loc = k; ds(); } }, [el('b', {}, String(L.filter(function (x) { return loaiCua(x) === k; }).length)), T[k]]); })));
       var f = el('div', { class: 'bv-f' }); if (gvs.length > 1) f.append(chon('Mọi giáo viên', gvs, gv, function (v) { gv = v; lop = ''; })); f.append(chon('Mọi lớp', duy('lop', DS.filter(function (x) { return !gv || x.gv === gv; })), lop, function (v) { lop = v; })); W.append(f);
       var a = L.filter(function (x) { return loaiCua(x) === loc; });
-      if (!a.length) { W.append(el('p', {}, loc === 'c' ? 'Không còn bài nào chờ chữa.' : loc === 'l' ? 'Chưa có bài nào chờ sửa trên lớp.' : 'Chưa có bài nào được chữa trong 60 ngày qua.')); return; }
-      W.append(el('div', { class: 'bv-l' }, a.map(function (x) {
+      var nay = loc === 'x' ? [] : L.filter(function (x) { return x.xong && Date.now() - new Date(x.xong.replace(' ', 'T')) < 864e5; }).sort(function (p, q) { return p.xong < q.xong ? 1 : -1; });
+      function gan() { if (nay.length) W.append(el('h3', { style: 'margin:20px 0 8px' }, 'Vừa gửi học sinh, cần sửa thì mở lại'), el('div', { class: 'bv-l' }, nay.map(the))); }
+      if (!a.length) { W.append(el('p', {}, loc === 'c' ? 'Không còn bài nào chờ chữa.' : loc === 'l' ? 'Chưa có bài nào chờ sửa trên lớp.' : 'Chưa có bài nào được chữa trong 60 ngày qua.')); gan(); return; }
+      W.append(el('div', { class: 'bv-l' }, a.map(the))); gan();
+      function the(x) {
         var tt = x.xong ? [el('p', { class: 'bv-x' }, 'Đã chữa: ' + x.cach), el('small', {}, x.ngSua + ', ' + luc(x.xong) + (x.xem ? '. Học sinh đã xem.' : '. Học sinh chưa xem.'))]
           : x.cach ? [el('p', { class: 'bv-w' }, x.cach), el('small', {}, x.ngChon + ' chọn lúc ' + luc(x.luc))] : [el('p', { class: 'bv-d' }, 'Chưa chọn cách sửa'), el('small', {}, cho(x))];
         var l1 = tachDe(x.de).l1; if (l1) tt.push(el('p', { class: 'bv-d' }, '⚠ Lần 1 chỉ ' + l1.tu + ' từ'));
         if (x.note) tt.push(el('p', {}, 'Ghi chú: ' + x.note));
         return el('div', { class: 'bv-i' }, [el('div', {}, [el('h3', {}, be(x)), el('p', {}, PKViet.tenBai(x.bai)), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.txt.trim() ? x.tu + ' từ' : '', x.nBe ? x.nBe + ' ảnh' : ''].filter(Boolean).join(' · '))]), el('div', {}, tt),
-          el('button', { type: 'button', class: 'bv-b' + (x.xong ? '' : ' y'), onclick: function () { chua(x); } }, x.xong ? 'Xem bài chữa' : 'Mở bài')]);
-      })));
+          el('button', { type: 'button', class: 'bv-b' + (x.xong ? '' : ' y'), onclick: function () { chua(x); } }, x.xong ? 'Xem, sửa lại' : 'Mở bài')]);
+      }
     }
 
     function chua(x) {
@@ -178,6 +186,7 @@
       W.append(el('button', { type: 'button', class: 'bv-b', onclick: ds }, '← Danh sách bài'), el('div', { style: 'margin-top:12px' }, [el('h2', { style: 'margin:0' }, be(x)), el('p', {}, PKViet.tenBai(x.bai)), el('small', {}, ['Lớp ' + x.lop, x.gv, 'nộp ' + luc(x.at), x.txt.trim() ? x.tu + ' từ' : '', x.nBe ? x.nBe + ' ảnh' : ''].filter(Boolean).join(' · '))]),
         el('div', { class: 'bv-r' }, [nutC.ngay = chonCach('ngay'), nutC.lop = chonCach('lop')]));
       if (x.cach) W.append(el('p', {}, el('small', {}, x.ngChon + ' chọn "' + x.cach + '" lúc ' + luc(x.luc) + (x.xong ? '. ' + x.ngSua + ' chữa xong lúc ' + luc(x.xong) + '.' : '.'))));
+      if (x.xong) W.append(el('div', { class: 'bv-s' }, [el('b', {}, 'Bài này đã gửi học sinh. Vẫn sửa và gửi lại được.'), el('small', {}, 'Bỏ hoặc sửa lỗi, sửa nhận xét, rồi bấm "Gửi lại học sinh". Học sinh mở lại link cũ là thấy bản mới.'), coChu ? el('div', { class: 'bv-r', style: 'margin:0' }, el('button', { type: 'button', class: 'bv-b y', onclick: function () { tx.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 'Sửa lại bài')) : null]));
       W.append(err, ok, than);
       var D = tachDe(x.de), trai = el('div', { class: 'bv-c' }), oTranh = el('div');
       if (D.l1) trai.append(el('p', { class: 'bv-cb', role: 'note' }, '⚠ Lần 1 (' + D.l1.at + ') học sinh chỉ viết ' + D.l1.tu + ' từ, lần này ' + x.tu + ' từ. Giáo viên hỏi lại học sinh vài câu về bài này nhé.'));
