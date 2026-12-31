@@ -73,7 +73,7 @@ AFTER = {'grf-movers-a-day18', 'grf-movers-a-day19', 'movers-day28', 'movers-day
     | {f'movers-c-day{n}' for n in range(21, 27)} | {f'starters-c-day{n}' for n in range(15, 25)} | {f'flyers-c-day{n}' for n in range(24, 30)} \
     | {f'grf-ket-a-day{n}-{n + 1}' for n in (7, 9, 17, 19, 27, 29)}   # GRF KET A: bài ôn lại đúng đề Mock Test vừa thi
 # trang Day của lộ trình cũ (Prepare) nằm cùng tiền tố với lộ trình Compact: không đưa vào lesson plan Compact
-SKIP = {f'ket-c-day{n}' for n in range(22, 28)}
+SKIP = {f'ket-c-day{n}' for n in range(22, 28)} | {'fce-a-day1-2'}   # FCE A Unit 1: worksheets theo từng Day thay cụm Day 1–2; trang cũ vẫn mở được
 BG = {'GRF': '#E6F4EA', 'KET': '#FDE7EF', 'PET': '#E3F2FB', 'FCE': '#FFF1D6'}
 GROUPS = [('GRF', 'GRF · Flyers C'), ('KET', 'KET'), ('PET', 'PET'), ('FCE', 'FCE')]
 
@@ -372,7 +372,11 @@ def build(src):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--days']: save_days({x[0]: homework(level_days(x[0], x[2])) for x in LEVELS if not old_road(x[0])})
+    if sys.argv[1:2] == ['--only']:   # chỉ một cấp Compact, ví dụ --only fce-a; không dựng lại trang danh sách
+        slug, name, pre, lv, _ = next(x for x in LEVELS if x[0] == sys.argv[2]); D = add_mock(slug, level_days(slug, pre), pre)
+        VV = [v for v in videos('/mnt/project-files/kids-posters/scripts') if v['lv'] == lv]
+        open(os.path.join(LP, slug + '.html'), 'w', encoding='utf-8').write(page(slug, name, D, VV)); save_days({slug: homework(D)})
+    elif sys.argv[1:] == ['--days']: save_days({x[0]: homework(level_days(x[0], x[2])) for x in LEVELS if not old_road(x[0])})
     else:
         build(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/kids-posters/scripts')
         import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'lp_lock.py')], check=True)
