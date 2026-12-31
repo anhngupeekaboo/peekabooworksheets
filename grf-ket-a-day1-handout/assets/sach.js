@@ -45,7 +45,9 @@ const xin=async(k,ten,loai)=>{const s=staff(),c=new AbortController(),hen=setTim
  try{const j=await(await fetch(EP,{method:'POST',signal:c.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'sach',gv:s.gv,pw:s.pw,k})})).json();
   if(!j.ok||!j.b64)throw Object.assign(new Error(j.error||'lỗi'),{mk:/mật khẩu|đăng nhập|khoá/i.test(j.error||'')});
   return new File([await(await fetch('data:'+loai+';base64,'+j.b64)).blob()],ten,{type:loai})}finally{clearTimeout(hen)}};
-let can=null,dang=false;
+let can=null,dang=false;const nghe=/-handout\//.test(location.pathname)?'06':'05';
+/* Vocab, Matching: chưa cần sách nhưng tải trước, để tới Pre-reading là có ảnh ngay */
+addEventListener('load',()=>{if(!can){can=[];tu()}});
 const tu=S.tu=async()=>{
  if(!can||dang)return;dang=true;const set=x=>{S.st=x;fire()};
  try{await S.ready;const thieu=()=>[!S.pdf&&['a-sach','booster','book.pdf','application/pdf'],...can.map(t=>!S.url[t]&&['a-t'+t,'booster-'+t,'Track '+t+'.mp3','audio/mpeg'])].filter(Boolean);
@@ -54,12 +56,13 @@ const tu=S.tu=async()=>{
   set('tai');const mot=async x=>{if(await doc(x[0]))return;const f=await xin(x[1],x[2],x[3]);await S.open(f,false);await giu(x[0],f)};   /* hai thẻ cùng mở: thẻ sau chờ rồi dùng bản đã tải */
   const L=thieu(),kq=await Promise.allSettled(L.map(x=>navigator.locks?navigator.locks.request('pk-'+x[0],()=>mot(x)):mot(x)));
   const sai=kq.filter(x=>x.status==='rejected').map(x=>x.reason);set(!sai.length?'':sai.some(e=>e.mk)?'login':'loi')
- }catch(e){set('loi')}finally{dang=false}};
+ }catch(e){set('loi')}finally{dang=false}
+ if(!S.st&&!can.length&&!/\/in-bai\//.test(location.pathname)){can=[nghe];tu()}};   /* có sách rồi thì tải trước file nghe, để tới phần Listening là có ngay */
 const lai=()=>{if(S.st==='login'&&staff())tu()};addEventListener('focus',lai);addEventListener('storage',lai);document.addEventListener('visibilitychange',lai);
 document.head.append(h('style',{},`.bkmw{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}.bkmw:empty{display:none}.bktai{font-weight:700;font-size:16px}.bkmo+.bkmo{background:#fff;color:#33479e;box-shadow:inset 0 0 0 2px #9fbdf0}.bkmo{display:block;text-decoration:none;background:#e05a86;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:800 16px/1.25 Nunito,sans-serif;cursor:pointer;max-width:100%}.bkmo:hover,.bkmo:focus-visible{filter:brightness(.92)}.bkf .bkmw{margin:0;flex-direction:row;flex-wrap:wrap}@media print{.bkmo{display:none!important}}`));
 /* chỗ bấm ngay ở khung trống: mở hộp chọn file của ô đầu trang */
 const moi=(ten,co)=>{const b=h('div',{class:'bkmw noprint'}),nut=(t,f)=>{const x=h('button',{class:'bkmo',type:'button'},t);x.onclick=f;return x};
- S.on(()=>{b.textContent='';if(co())return;if(S.st==='tai')return b.append(h('span',{class:'bktai'},'⏳ Loading the '+ten+'… First time on this computer: about 30 seconds.'));
+ S.on(()=>{b.textContent='';if(co())return;if(S.st==='tai')return b.append(h('span',{class:'bktai'},'⏳ Loading the '+ten+'… First time on this computer: about 1 minute.'));
   if(S.st==='login')b.append(h('a',{class:'bkmo',href:'/peekabooteacher/',target:'_blank',rel:'opener'},'🔐 Log in to show the '+ten));if(S.st==='loi')b.append(nut('🔄 Try again',tu));
   if(S.st)b.append(nut('📂 Open the '+ten+' from this computer',()=>S.pick&&S.pick()))});return b};
 /* ---- khung đề: phần của trang sách đang cần, vẽ từ file trong máy ---- */
