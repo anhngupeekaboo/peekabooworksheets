@@ -367,6 +367,17 @@ ok('video trả bài: ghi Zalo, cộng với Facebook, giáo viên chỉ ghi l�
   var del = function (id) { return y.post(Object.assign({ type: 'vid_del', lop: 'MOVERS B91', id: id }, L)); };
   assert(!del('fb1').ok); assert(del(a.id).ok); assert(!del(a.id).ok); assert.equal(res().v.length, 4);
 });
+ok('bài đã giao mà chưa bé nào nộp: vẫn có trong bảng điểm của lớp', function () {
+  var y = file('2026-12-24T09:00:00+07:00'), M = '2025_MOVERS-30-Ms Lan-B91', W = 'https://anhngupeekaboo.github.io/peekabooworksheets/';
+  G.dshs(y, [[M, 'Ms Lan', 1, 0, 'NOT']], [['TRAN VAN AN (Ken)', '2016', 'x', '0', M], ['LE THI BE (Amy)', '2016', 'x', '0', M]], []);
+  var res = function () { return y.post({ type: 'results', gv: 'Ms. Lan', pw: 'thu' }).res['MOVERS B91']; }, giao = function (u, o) { var j = call(y, Object.assign({ type: 'ws_giao', lop: 'MOVERS B91', u: W + u, t: 'Day' }, o)); assert(j.ok, j.error); };
+  assert.deepEqual(res().d, []);
+  giao('kids/movers-b/day13-14/'); var d = res().d; assert.equal(d.length, 1); assert.deepEqual([d[0].k, d[0].t, d[0].m], ['kids/movers-b/day13-14', 'Day 13-14', {}]); assert.equal(d[0].at, Date.parse('2026-12-24T09:00:00+07:00'));
+  giao('ket-unit3/bai-3/'); giao('kids/movers-b/day9/', { be: { n: 'Tran Van An', k: 'Ken' } }); assert.equal(res().d.length, 1);   /* không có số Day, giao lại cho một bé: không thêm cột */
+  y.setNow(Date.parse('2026-12-26T09:00:00+07:00')); giao('kids/movers-b/day15/'); giao('kids/movers-b/day13-14/bai-2/'); assert.deepEqual(res().d.map(function (x) { return x.t; }), ['Day 13-14', 'Day 15']);
+  var k = { 'MOVERS B91': { s: [], d: [{ k: 'kids/movers-b/day15', t: 'Day 15', at: Date.parse('2026-12-25T09:00:00+07:00'), m: { 0: [90, 90, 1] } }] } }; y.g.wgThem_(k); k = k['MOVERS B91'].d;
+  assert.deepEqual(k.map(function (x) { return x.t; }), ['Day 13-14', 'Day 15']); assert.equal(k[1].at, Date.parse('2026-12-25T09:00:00+07:00')); assert.deepEqual(k[1].m, { 0: [90, 90, 1] });
+});
 /* báo cáo giáo viên: sổ giả lập, folder chấm công giả lập */
 function bcFile(now, cells, files) {
   var y = G.make(Date.parse(now)); G.month(y.lich, 'THANG 12', '2026-11-30', 37, cells); G.month(y.lich, 'THANG 1.2027', '2026-12-28', 37, cells); G.month(y.lich, 'THANG 2.2027', '2027-02-01', 37, cells);
