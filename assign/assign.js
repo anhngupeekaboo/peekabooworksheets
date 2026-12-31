@@ -989,18 +989,23 @@
     return '';
   }
   function cleanUrl() { try { var u = new URL(location.href); u.searchParams.delete('giao'); u.searchParams.delete('b'); u.searchParams.delete('bu'); return u.toString(); } catch (e) { return location.href; } }
-  var flushing = false;
+  /* chỉ bỏ khỏi hàng chờ khi máy chủ trả lời đã nhận. Máy chủ bận hoặc mất mạng: bài xuống cuối hàng, tự gửi lại, lần sau chờ lâu hơn lần trước. Gửi trùng không sao: máy chủ nhận theo mã lượt làm */
+  var flushing = false, hong = 0;
   function flush() {
     if (flushing) return; var q = get(LS, 'pka-q') || []; if (!q.length) return;
     flushing = true;
     var item = q[0];
-    fetch(item.u, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item.row), keepalive: true })
-      .then(function () {
-        var q2 = (get(LS, 'pka-q') || []).filter(function (r) { return !(r.row.id === item.row.id && JSON.stringify(r.row) === JSON.stringify(item.row)); });
-        put(LS, 'pka-q', q2); flushing = false;
+    var bo = function (r) { return !(r.row.id === item.row.id && JSON.stringify(r.row) === JSON.stringify(item.row)); };
+    fetch(item.u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item.row), keepalive: true })
+      .then(function (r) { return r.json(); }).then(function () {
+        var q2 = (get(LS, 'pka-q') || []).filter(bo);
+        put(LS, 'pka-q', q2); flushing = false; hong = 0;
         if (A && item.row.type !== 'feedback') status('✓ Đã gửi cho cô: ' + (item.row.latest !== '' ? item.row.latest + '/' + item.row.total : 'em đã làm xong'));
         if (q2.length) flush();
-      }, function () { flushing = false; status('⚠️ Chưa gửi được – sẽ gửi lại khi có mạng'); setTimeout(flush, 15000); });
+      }).catch(function () {
+        var q3 = get(LS, 'pka-q') || [], cu = q3.filter(function (r) { return !bo(r); }); if (cu.length) put(LS, 'pka-q', q3.filter(bo).concat(cu));
+        flushing = false; status('⚠️ Chưa gửi được – máy sẽ tự gửi lại'); setTimeout(flush, Math.min(++hong, 6) * 10000 + Math.random() * 8000);
+      });
   }
   window.addEventListener('online', flush);
 
