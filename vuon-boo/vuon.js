@@ -114,7 +114,7 @@ function choiTu(){const K=CAU[CAP[toi.cap]],dung=new Set(),C=tron(THU.gio).map((
 const laTa=b=>b.l==='t'&&b.lop==='TA',laKh=b=>b.l==='t'&&b.lop==='Khách',vaiTro=b=>laKh(b)?'Bạn của Peekaboo':laTa(b)?'Teaching Assistant':b.l==='t'?'Teacher':nv(b)?'Peekaboo English Center':lopDep(b.lop);
 /* Giáo viên (bé lớp mình), Office, Dashboard bấm vào Boo của bé: mở thẳng trang của bé (office/be.js) để xem bài, xem Baby Boo, giao bài */
 const vaoDuoc=b=>b.l==='h'&&b.goi!=null&&(nv(toi)||laTa(toi)||toi.l==='t'&&b.gv&&b.gv===toi.gv);
-function vaoBe(b){const f=()=>PKBe.mo({lop:b.lop,n:b.goi,k:b.nick,g:b.g});for(const p in giu)delete giu[p];if(toi)toi.t=null;if(window.PKBe)return f();const s=el('script');s.src='../office/be.js?v=6';s.onload=f;document.head.append(s)}
+function vaoBe(b){const f=()=>PKBe.mo({lop:b.lop,n:b.goi,k:b.nick,g:b.g});for(const p in giu)delete giu[p];if(toi)toi.t=null;if(window.PKBe)return f();const s=el('script');s.src='../office/be.js?v=7';s.onload=f;document.head.append(s)}
 const bamBo=b=>vaoDuoc(b)?vaoBe(b):moBo(b);
 /* thang gr của giáo viên, TA, văn phòng (GR_GV trong may-chu/api.php) */
 const GVG={2:4,3:6,4:10,5:14,6:18},GVB=[['Movers',4,26,30,68],['Flyers',6,40,46,106],['KET',10,65,65,160],['PET',14,76,104,220],['FCE',18]];   /* [một Part, full Listening, full Reading, full đề]: các Part cộng thưởng full (GR_FULL) */
