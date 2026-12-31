@@ -3991,7 +3991,7 @@ function chiDoc_(ss, fin, role) {
   var tat = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_), A = tat.filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
   if (role !== 'admin') A.forEach(function (x) { x.thieu = x.tien ? 0 : 1; delete x.tien; });
   return { ok: true, role: role, fin: fin, nay: nay, tu: from, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
-    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), be: 1, suaHp: 1, thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
+    sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), be: 1, suaHp: 1, thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongTong: role === 'admin' && !fin ? luongTong_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
     vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
 }
 /* lương, thưởng cho sổ Thu - Chi của Dashboard khi chưa nhập mã: mỗi đợt trả gộp thành một dòng, không có tên người và không có số tiền (cô dặn ẩn).
@@ -4005,6 +4005,10 @@ function luongGop_(rows, from, nay) {
     (g[k] = g[k] || { ngay: x.ngay, nd: ten, n: 0, nhom: CHI_LUONG }).n++;
   });
   return Object.keys(g).map(function (k) { return g[k]; });
+}
+/* tổng lương, thưởng mỗi tháng { '2026-12': số tiền }, để ô Tổng chi của Admin, Quản lý gồm cả lương; danh sách vẫn ẩn số tiền (cô dặn 31/12/2026) */
+function luongTong_(rows, from, nay) {
+  var g = {}; rows.forEach(function (x) { var m = x.ngay.slice(0, 7); if (x.nhom === CHI_LUONG && x.tien && m >= from && x.ngay <= nay) g[m] = (g[m] || 0) + x.tien; }); return g;
 }
 function chi_(d) { var q = chiQuyen_(d); if (q.loi) return q.loi; return chiDoc_(SpreadsheetApp.openById(DSHS_ID), q.fin, CENTER_ROLES[clean_(d.gv, 60)]); }
 /* viec: them | sua | xoa. Sửa, xoá: dòng phải còn đúng như lúc người dùng nhìn thấy (d.cu), không thì không ghi */
