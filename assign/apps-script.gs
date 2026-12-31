@@ -998,8 +998,22 @@ function results_(d) {
   var classes = classList_().classes.filter(function (c) { return all || c.gv === gv; });
   var rows = weekRows_().filter(function (r) { return !isExam_(r[C.url]); });   /* thẻ lớp: chỉ bài lesson plan, bài luyện thi xem ở chuông thông báo */
   var res = resultsOf_(rows, classes, function (lop) { try { return rosterOf_(lop); } catch (e) { return []; } });
+  try { wgThem_(res); } catch (e) { console.error(e); }
   try { vidThem_(res); } catch (e) { console.error(e); }
   return { ok: true, res: res };
+}
+/* Day đã giao cho cả lớp mà chưa bé nào nộp: thêm vào bảng điểm của lớp, để ô lớp và chuông nhắc được. Chỉ nhận link có số Day.
+   Đứng theo ngày giao; Day đã có bé nộp thì giữ ngày sớm hơn, nên giao lại bài cũ không đẩy bài mới xuống */
+function wgThem_(res) {
+  var by = {}, tu = addDays_(ymd_(new Date()), -GIAO_DAYS), sua = {}; Object.keys(res).forEach(function (l) { by[fbKey_(l).replace(/^GRF/, '')] = (by[fbKey_(l).replace(/^GRF/, '')] || []).concat(l); });
+  ddRows_(gyTab_(WG_TAB), WG_HEAD).forEach(function (r) {
+    if (r[WG.ten] || !r[WG.u] || r[WG.at] < tu) return;
+    var L = by[fbKey_(r[WG.lop]).replace(/^GRF/, '')] || [], l = L.filter(function (x) { return fbKey_(x) === fbKey_(r[WG.lop]); })[0] || (L.length === 1 ? L[0] : ''), g = dayOf_(SITE_URL + r[WG.u], ''); if (!l || !/^Day \d/.test(g.t)) return;
+    var at = +Utilities.parseDate(r[WG.at].slice(0, 16), TZ, 'yyyy-MM-dd HH:mm'), d = res[l].d.filter(function (x) { return x.k === g.k; })[0];
+    if (!d) res[l].d.push({ k: g.k, t: g.t, at: at, m: {} }); else if (!d.at || at < d.at) d.at = at; else return;
+    sua[l] = 1;
+  });
+  Object.keys(sua).forEach(function (l) { res[l].d.sort(function (x, y) { return x.at - y.at; }); });
 }
 
 /* ===== 🏆 Bé làm nhiều bài nhất tháng + danh sách vinh danh cả năm (office/kq.js, type 'vdnam') =====
