@@ -70,7 +70,7 @@ const cache=new Map();let queue=Promise.resolve();
 const draw=c=>{const k=c.join();if(!cache.has(k)){const [p,x0,y0,x1,y1]=c,z=3;cache.set(k,queue=queue.catch(()=>{}).then(async()=>{const pg=await S.pdf.getPage(p),cv=document.createElement('canvas');cv.width=Math.round((x1-x0)*z);cv.height=Math.round((y1-y0)*z);
   const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:g,viewport:pg.getViewport({scale:z,offsetX:-x0*z,offsetY:-y0*z})}).promise;return cv}))}return cache.get(k)};
 S.crop=(c,text,big=2)=>{
- const list=Array.isArray(c[0])?c:[c],box=h('div',{class:'bk'}),ph=h('div',{class:'bkp',html:text}),mo=moi('book',()=>!!S.pdf),pic=h('div',{class:'bkc'});ph.append(mo);box.append(ph,pic);
+ const list=Array.isArray(c[0])?c:[c],box=h('div',{class:'bsach'})/* không dùng tên bk: vinh-danh/buc.js đã dùng cho khung ghim bên phải */,ph=h('div',{class:'bkp',html:text}),mo=moi('book',()=>!!S.pdf),pic=h('div',{class:'bkc'});ph.append(mo);box.append(ph,pic);
  let wid=0;list.forEach(r=>wid=Math.max(wid,r[3]-r[1]));pic.style.maxWidth=Math.round(wid*big)+'px';
  /* box.mark([[x0,y0,x1,y1,lớp,chữ]…]): tô lên hình trang sách, cùng hệ toạ độ với khung cắt */
  let hl=[];const layer=()=>{pic.querySelectorAll('.bkm').forEach(e=>e.remove());if(!live)return;const [,x0,y0,x1,y1]=list[0],X=v=>(v/(x1-x0)*100)+'%',Y=v=>(v/(y1-y0)*100)+'%';
