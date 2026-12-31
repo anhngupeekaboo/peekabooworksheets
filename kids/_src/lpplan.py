@@ -37,13 +37,11 @@ def lines(L): return '<br>'.join(E(x) for x in L)
 
 
 def sp_lines(slug, L):
-    """dòng Speaking. GRF KET: 'Canva A1 · Test 1 · Part 1 …' kèm nút mở đúng trang của bộ slide đề đó trên web; 'Test 1–3' kèm nút của từng đề"""
+    """dòng Speaking. GRF KET 30 Day: 'Canva A1 · Part 1 …' kèm nút mở đúng trang bộ slide của phần đó (bìa 1, Part 1 trang 2, Part 2 Discussion trang 3, Part 2 Questions trang 4)"""
     out = []
     for s in L:
-        m = re.match(r'Canva ([A-C]\d) · Test (\d)(?:–(\d))?(?: · Part (\d))?', s); a = ''
-        for t in range(int(m[2]), int(m[3] or m[2]) + 1) if m else ():
-            k = f'{slug[:-1]}{m[1].lower()}-t{t}'
-            if k in slides.DECKS and slides.count(k): a += f' <a class="vd sld" href="../noidung/slides/?d={k}{"#" + str(int(m[4]) + 1) if m[4] else ""}" target=_blank rel=noopener>🎞 Slide{f" Test {t}" if m[3] else ""}</a>'
+        m = re.match(r'Canva ([A-C]\d)(?: · Part (\d)( Questions)?)?', s); k = slug[:-1] + m[1].lower() if m else ''
+        a = f' <a class="vd sld" href="../noidung/slides/?d={k}{"#" + str(int(m[2]) + (2 if m[3] else 1)) if m[2] else ""}" target=_blank rel=noopener>🎞 Slide</a>' if k in slides.KET_DECKS and slides.count(k) else ''
         out.append(E(s) + a)
     return '<br>'.join(out)
 
