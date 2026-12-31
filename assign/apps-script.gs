@@ -2945,12 +2945,15 @@ function traLoi_(e) {
   /* học sinh chọn tên từ danh sách lớp: đổi sang họ tên đầy đủ trong DS HS */
   try { rosterOf_(d.cls || '').some(function (x) { if (x[1] === name && x[2] === nick) { name = clean_(x[0], 60); return true; } }); } catch (err) {}
   if (!name) return json_({ ok: false, error: 'missing name' });
-  var lock = LockService.getScriptLock();
+  /* máy bé gửi lại đúng bài đã ghi (bé qua trang khác khi máy chủ chưa kịp trả lời): báo đã nhận, không xếp hàng ghi nữa */
+  var CC = CacheService.getScriptCache(), nk = d.id ? 'nop_' + clean_(d.id, 80) : '', vet = nk && nopVet_(d); if (nk && CC.get(nk) === vet) return json_({ ok: true });
+  var lock = LockService.getScriptLock(), ss, sh, now;
   lock.waitLock(25000);
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var now = new Date();
-    if (d.type === 'feedback') { feedback_(ss, now, d, name, nick); return json_({ ok: true }); }
+    if (nk && CC.get(nk) === vet) return json_({ ok: true });
+    ss = SpreadsheetApp.getActiveSpreadsheet();
+    now = new Date();
+    if (d.type === 'feedback') { feedback_(ss, now, d, name, nick); SpreadsheetApp.flush(); if (nk) CC.put(nk, vet, 21600); return json_({ ok: true }); }
     var first = num_(d.first), last = num_(d.latest), total = num_(d.total);
     var row = [];
     row[C.name] = name; row[C.nick] = nick; row[C.cls] = clean_(d.cls, 60); row[C.gv] = clean_(d.gv, 60);
@@ -2960,17 +2963,24 @@ function traLoi_(e) {
     row[C.pct] = (total && last !== '') ? last / total : '';
     row[C.url] = clean_(d.url, 500); row[C.id] = clean_(d.id, 80);
     if (isExam_(row[C.url])) { ss = examBook_(true); try { giaoDone_(ss, row); } catch (err) {} }   /* bài luyện thi: file riêng */
-    var sh = weekSheet_(ss, now);
+    sh = weekSheet_(ss, now);
     upsert_(sh, row);
     try { ctGhi_(d); } catch (err) { console.error(err); }
     try { wgNop_(row); } catch (err) { console.error(err); }
     try { tgGhi_(SpreadsheetApp.getActiveSpreadsheet(), d); } catch (err) { console.error(err); }   /* phần phụ, lỗi thì bài vẫn được ghi */
-    summary_(sh);
-    yearSummary_(ss, +Utilities.formatDate(now, TZ, 'yyyy'));
-    return json_({ ok: true });
+    SpreadsheetApp.flush();   /* ghi xong hẳn rồi mới nhả khoá, để bài sau không ghi trùng dòng */
+    if (nk) CC.put(nk, vet, 21600);
   } finally {
     lock.releaseLock();
   }
+  tongKet_(ss, sh, now);
+  return json_({ ok: true });
+}
+function nopVet_(d) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(d), Utilities.Charset.UTF_8)); }
+/* bảng thống kê tuần và năm trong Sheet (web không đọc): tính lại cả bảng nên chậm, vì vậy làm sau khi đã nhả khoá và mỗi file nhiều nhất 10 phút một lần */
+function tongKet_(ss, sh, now) {
+  var CC = CacheService.getScriptCache(), k = 'tongket_' + ss.getId(); if (CC.get(k)) return; CC.put(k, '1', 600);
+  try { summary_(sh); yearSummary_(ss, +Utilities.formatDate(now, TZ, 'yyyy')); } catch (e) { console.error(e); }
 }
 
 function json_(o) { KQ_ = o; return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
