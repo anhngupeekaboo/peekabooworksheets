@@ -25,11 +25,11 @@ const quiz=(id,D,pane)=>{const box=$(id),st=D.map(()=>null);let k=0;
    k<D.length-1?h('button',{class:'btn',type:'button',onclick:()=>{k++;draw(1)}},'Next →'):h('button',{class:'btn',type:'button',disabled:!all,onclick:()=>{st.fill(null);k=0;draw(1)}},'Start again')));
   if(go)light()};draw();return{D}};
 /* bài trong sách dựng lại chữ to: khung HTML có .it[data-k] (một câu) nằm trong .ex (một bài), D[k] là dữ liệu câu đó.
-   D[k] = {n:số câu, q:câu có ___ (trong đoạn văn thì để trống), g hoặc o+a như quiz, e, hl, m:chữ sai cần tìm trong đoạn, ch:[từ để xếp câu], f:1 câu viết tự do}
+   D[k] = {n:số câu, q:câu có ___ (trong đoạn văn thì để trống), g hoặc o+a như quiz, e, hl, m:chữ sai cần tìm trong đoạn, ch:[từ để xếp câu], t:từ cần bấm tìm trong đoạn (nhìn như chữ thường), f:1 câu viết tự do, b:[từ trong khung bị gạch khi làm xong], u:nhóm câu không được viết trùng từ}
    Gõ xong nhấn Enter hoặc rời ô là sửa; sai thì gõ lại được; bấm số câu thì hiện đáp án. */
 const sheet=(id,D,pane)=>{const R=$(id);R.querySelectorAll('.ex').forEach(X=>{const C=[],sc=h('b',{class:'sco'}),W=X.querySelector('.whys');
  const diem=()=>{const k=C.filter(c=>c.tt).length,n=C.filter(c=>c.tt==='ok').length;sc.textContent=n?n+' / '+C.length+' ✓':''};
- const hop=()=>{const con=C.filter(c=>c.tt&&c.d.g).map(c=>norm(c.d.g[0][0]));X.querySelectorAll('.wb2 span').forEach(t=>{if(t.dataset.x)return;const i=con.indexOf(norm(t.textContent));t.classList.toggle('het',i>=0);if(i>=0)con.splice(i,1)})};
+ const hop=()=>{const con=C.filter(c=>c.tt&&(c.d.b||c.d.g)).flatMap(c=>(c.d.b||c.d.g.map(a=>a[0])).map(norm));X.querySelectorAll('.wb2 span').forEach(t=>{if(t.dataset.x)return;const i=con.indexOf(norm(t.textContent));t.classList.toggle('het',i>=0);if(i>=0)con.splice(i,1)})};
  X.querySelectorAll('.it').forEach(el=>{const d=D[+el.dataset.k],inl=el.tagName==='SPAN',c={d,tt:''},num=d.n===''?h('span'):d.n&&h('button',{type:'button',class:'sn','aria-label':'Question '+d.n+': show the answer',onclick:()=>!c.tt?c.hien():d.hl&&pane?soi(pane,d.hl):c.dat()},String(d.n)),why=h(inl?'p':'div',{class:'wy',hidden:true});
   const xong=t=>{c.tt=t;el.classList.toggle('dung',t==='ok');el.classList.toggle('mo',t==='mo');why.hidden=!d.e;why.innerHTML=(inl&&d.n?'<b class="k">'+d.n+'</b> ':'')+d.e;soi(pane,d.hl);diem();hop()};
   const xoa=()=>{c.tt='';el.classList.remove('dung','mo','sai');why.hidden=true;diem();hop()};
@@ -37,16 +37,18 @@ const sheet=(id,D,pane)=>{const R=$(id);R.querySelectorAll('.ex').forEach(X=>{co
      x.addEventListener('input',()=>{x.className=x.className.replace(/ ?\b(ok|bad)\b/g,'');s.hidden=true;if(c.tt)xoa()});x.addEventListener('change',()=>c.soat());
      x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();c.soat();if(!x.classList.contains('bad')){const A=[...R.querySelectorAll('.it input')].filter(y=>y.offsetParent),z=A[A.indexOf(x)+1];z&&z.focus()}});I.push(x);return G};
    const dau=(x,t)=>{x.classList.remove('ok','bad');t&&x.classList.add(t)};
-   c.soat=()=>{let du=true;I.forEach((x,j)=>{const v=norm(x.value),ok=v&&d.g[j].some(y=>norm(y)===v);dau(x,v?ok?'ok':'bad':'');if(!ok)du=false});if(du&&c.tt!=='mo')xong('ok')};
-   c.hien=()=>{if(c.tt)return;c.lo&&c.lo();I.forEach((x,j)=>{const v=x.value.trim(),ok=d.g[j].some(y=>norm(y)===norm(v));if(!ok){const s=x.nextSibling;if(v&&v!==d.m){s.textContent=v;s.hidden=false}x.value=cong(d.g[j][0])}dau(x,'ok')});xong('mo')};
+   c.v=()=>c.tt?norm(I[0].value):'';const trung=v=>d.u&&C.some(o=>o!==c&&o.d.u===d.u&&o.v&&o.v()===v);
+   c.soat=()=>{let du=true;I.forEach((x,j)=>{const v=norm(x.value),ok=v&&d.g[j].some(y=>norm(y)===v)&&!trung(v);dau(x,v?ok?'ok':'bad':'');if(!ok)du=false});if(du&&c.tt!=='mo')xong('ok')};
+   c.hien=()=>{if(c.tt)return;c.lo&&c.lo();I.forEach((x,j)=>{const v=x.value.trim(),ok=d.g[j].some(y=>norm(y)===norm(v));if(!ok){const s=x.nextSibling;if(v&&v!==d.m){s.textContent=v;s.hidden=false}x.value=cong(d.g[j].find(y=>!trung(norm(y)))||d.g[j][0])}dau(x,'ok')});xong('mo')};
    c.dat=()=>{I.forEach(x=>{x.value='';dau(x);x.nextSibling.hidden=true});c.an&&c.an();xoa()};
    if(d.m){const g=mk(0),b=h('button',{type:'button',class:'loi'},d.m);g.hidden=true;c.lo=()=>{g.hidden=false;b.hidden=true;I[0].value=d.m};c.an=()=>{g.hidden=true;b.hidden=false};b.onclick=()=>{c.lo();I[0].focus();I[0].select()};el.append(b,g)}
    else if(inl)el.append(num||'',mk(0));
    else{const p=h('p',{class:'cau'});d.q.split('___').forEach((t,i)=>{if(i)p.append(mk(i-1));p.append(h('span',{html:t}))});
     el.append(num||'',h('div',{},d.ch&&h('p',{class:'xep'},d.ch.map(w=>h('button',{type:'button',onclick:()=>{const x=I[0];if(c.tt)return;x.value=(x.value.trim()+' '+w).trim();x.classList.remove('bad');if(x.value.split(' ').length>=d.ch.join(' ').split(' ').length)c.soat()}},w))),p,why))}}
+  else if(d.t){const b=h('button',{type:'button',class:'tt',onclick:()=>{if(!c.tt){b.classList.add('on');xong('ok')}}},d.t);el.append(b);c.soat=()=>{};c.hien=()=>{if(!c.tt){b.classList.add('on');xong('mo')}};c.dat=()=>{b.classList.remove('on');xoa()}}
   else if(d.f){const v=h('input',{type:'text',class:'x',autocomplete:'off',spellcheck:'false','aria-label':'Your answer'});el.append(num||'',h('div',{},h('p',{class:'cau',html:d.q}),v));if(num){num.disabled=true}el.classList.add('tu');return}
-  else{const B=d.o.map((o,j)=>h('button',{type:'button',class:'ch',onclick:()=>{if(c.tt)return;if(j===d.a){B[j].classList.add('good');xong('ok')}else B[j].classList.add('no')}},d.o.length>2&&!d.ng&&h('b',{},'ABCDEFGH'[j]),h('span',{html:o})));
-   c.soat=()=>{};c.hien=()=>{if(c.tt)return;B[d.a].classList.add('good');xong('mo')};c.dat=()=>{B.forEach(b=>b.classList.remove('good','no'));xoa()};
+  else{const dg=[].concat(d.a),B=d.o.map((o,j)=>h('button',{type:'button',class:'ch',onclick:()=>{if(c.tt)return;if(dg.includes(j)){B[j].classList.add('good');xong('ok')}else B[j].classList.add('no')}},d.o.length>2&&!d.ng&&h('b',{},'ABCDEFGH'[j]),h('span',{html:o})));
+   c.soat=()=>{};c.hien=()=>{if(c.tt)return;dg.forEach(j=>B[j].classList.add('good'));xong('mo')};c.dat=()=>{B.forEach(b=>b.classList.remove('good','no'));xoa()};
    const O=h('span',{class:'chs'+(d.o.some(x=>x.length>24)?' lg':'')},B);
    if(inl)el.append(num||'',O);else{const p=h('p',{class:'cau'});if(d.q.includes('___')&&d.ng){const[a,b]=d.q.split('___');p.append(h('span',{html:a}),O,h('span',{html:b}));el.append(num||'',h('div',{},p,why))}else{p.innerHTML=d.q.replace(/___/g,'………');el.append(num||'',h('div',{},p,O,why))}}}
   if(inl)W.append(why);C.push(c)});
@@ -75,6 +77,11 @@ const aime=(id,Q)=>$(id).append(h('div',{class:'am mau'},h('p',{class:'mt'},h('b
 /* viết đoạn: đếm số từ, bài mẫu mở sau */
 const write=(id,o)=>{const c=h('span',{class:'wc'}),a=h('textarea',{rows:String(o.rows||5),spellcheck:'false','aria-label':'Write here',placeholder:'Write here'}),f=()=>{const n=(a.value.trim().match(/\S+/g)||[]).length;c.textContent=n+(n===1?' word':' words')+(o.min?n>=o.min?' ✓':' · '+o.min+' or more':'');c.classList.toggle('ok',!!o.min&&n>=o.min)};a.addEventListener('input',f);f();
  $(id).append(a,h('div',{class:'nav'},c),h('details',{},h('summary',{},'Sample answer'),h('p',{html:o.s})))};
+/* tìm từ trong bảng chữ: bấm chữ đầu rồi chữ cuối của từ. S = hàng chữ, V = {từ: [hàng, cột, 'n' ngang | 'd' dọc]} */
+const grid=(id,S,V)=>{const X=$(id),W=Object.keys(V),xong={},G=h('div',{class:'grd',style:'--n:'+S[0].length}),O=[],L=h('div',{class:'wb2'},W.map(w=>h('span',{},w))),sc=h('b',{class:'sco'}),msg=h('p',{class:'hd','aria-live':'polite'},'Tap the first letter, then the last letter of a word.');let a=null;
+ const o=w=>{const[r,c,k]=V[w];return[...w].map((_,i)=>O[k==='n'?r*S[0].length+c+i:(r+i)*S[0].length+c])},ve=w=>{xong[w]=1;o(w).forEach(b=>b.classList.add('on'));L.children[W.indexOf(w)].classList.add('het');sc.textContent=Object.keys(xong).length+' / '+W.length+' ✓'};
+ S.forEach((r,y)=>[...r].forEach((t,x)=>{const b=h('button',{type:'button','aria-label':t+', row '+(y+1)+', column '+(x+1),onclick:()=>{if(!a){a=b;b.classList.add('ba');return}const f=a;a=null;f.classList.remove('ba');if(f===b)return;const w=W.find(w=>{const q=o(w);return(q[0]===f&&q[q.length-1]===b)||(q[0]===b&&q[q.length-1]===f)});if(w){ve(w);msg.textContent='✓ '+w}else msg.textContent='✗ Try again.'}},t);O.push(b);G.append(b)}));
+ X.append(L,msg,G,h('div',{class:'exn'},h('button',{type:'button',class:'btn o',onclick:()=>W.forEach(ve)},'Show answers'),h('button',{type:'button',class:'btn o',onclick:()=>{W.forEach(w=>delete xong[w]);O.forEach(b=>b.className='');[...L.children].forEach(x=>x.classList.remove('het'));sc.textContent='';a=null}},'Start again'),sc))};
 /* ô công thức: ấn vào bảng thì mở bài ứng dụng của công thức đó; D = {f1:[…], f2:[…], fm:[…]} */
 const fx=D=>{document.querySelectorAll('.fx').forEach(x=>{const b=x.querySelector('.fxh'),q=x.querySelector('.fxq'),k=x.dataset.q;let ok=false;const go=v=>{q.hidden=!v;b.setAttribute('aria-expanded',v);x.classList.toggle('on',v);if(v&&!ok){ok=true;quiz(k,D[k])}if(v)q.scrollIntoView({block:'nearest',behavior:'smooth'})};
   b.onclick=()=>go(q.hidden);x.querySelector('.fxb').addEventListener('click',()=>{if(!String(getSelection()))go(q.hidden)})});if(D.fm)quiz('fm',D.fm)};
@@ -84,5 +91,5 @@ const order=(id,S,show)=>{const box=$(id),msg=h('p',{'aria-live':'polite',style:
 const start=()=>{const T=[...$('stp').children],S=[...document.querySelectorAll('.s')],go=(n,p)=>{S.forEach((x,i)=>x.classList.toggle('on',i===n-1));T.forEach((b,i)=>b.setAttribute('aria-pressed',i===n-1));T[n-1].scrollIntoView({block:'nearest',inline:'center'});scrollTo(0,0);if(p)try{history.replaceState(null,'','#step-'+n)}catch(e){}};
  T.forEach((b,i)=>b.onclick=()=>go(i+1,1));const at=()=>{const n=+location.hash.replace('#step-','');go(n>0&&n<=T.length?n:1)};at();addEventListener('hashchange',at);split()};
 const zoom=()=>{let z=1;const R=document.documentElement,s=v=>{z=Math.max(.7,Math.min(1.8,v));R.style.setProperty('--z',z)};document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>s(+b.dataset.z?z+ +b.dataset.z:1));const p=$('prt');if(p)p.onclick=()=>window.print()};
-window.LOP={quiz,sheet,cards,aime,write,fx,timer,order,start,zoom};zoom();
+window.LOP={quiz,sheet,grid,cards,aime,write,fx,timer,order,start,zoom};zoom();
 })();
