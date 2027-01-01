@@ -3970,7 +3970,7 @@ function center_(d) {
    A–E giữ đúng như file đang dùng (ngày, nội dung, số tiền, người nhận, ghi chú); thêm F = nhóm, G = người nhập cho khoản ghi trên web.
    H–J của tab có bảng lương tạm nên không bao giờ xoá cả dòng, chỉ xoá trắng A–G.
    Khoản cũ chưa có nhóm thì tự xếp theo nội dung. Nhóm có kin = 1 (lương, ứng lợi nhuận) chỉ trả về khi đúng mã Doanh thu.
-   Số tiền chi chỉ trả về cho tài khoản Tổng; Văn phòng thì mỗi khoản chỉ có thieu = 1 khi chưa ghi tiền. Khoản thu có số tiền ở cả hai nơi. */
+   Số tiền chi chỉ trả về cho tài khoản Tổng; Văn phòng thì mỗi khoản chỉ có thieu = 1 khi chưa ghi tiền, kèm tổng chi mỗi tháng không gồm lương (chiTong). Khoản thu có số tiền ở cả hai nơi. */
 var CHI_TAB = 'KHOAN CHI', CHI_LOG = '💸 Nhật ký chi phí', CHI_LUONG = 'Lương, thưởng', CHI_VON = 'Ứng lợi nhuận', CHI_KHAC = 'Khác';
 var CHI_NHOM = [
   { ten: CHI_LUONG, ic: '👛', kin: 1, re: '^luong\\b|\\bluong (thang|thoi gian|co|gv|giao vien|nhan vien|nv|ta|ms)\\b|\\btien luong\\b|\\b(tien|phi) thuong\\b|^thuong\\b|\\bthuong (tet|le|gv|giao vien|nhan vien)\\b' },
@@ -4013,8 +4013,10 @@ function chiQuyen_(d) {
 function chiDoc_(ss, fin, role) {
   var from = tuThang_(), nay = ymd_(new Date());
   var tat = rowsOf_(ss, CHI_TAB, 7, 2).map(chiRow_), A = tat.filter(function (x) { return (x.ngay || x.nd || x.tien) && (fin || !chiKin_(x.nhom)); });
+  /* chiTong: tổng chi mỗi tháng cho Văn phòng, KHÔNG gồm lương và ứng lợi nhuận; phải tính trước khi bỏ số tiền từng khoản (cô dặn 1/1/2027) */
+  var chiTong; if (role !== 'admin') { chiTong = {}; A.forEach(function (x) { var m = x.ngay.slice(0, 7); if (!chiKin_(x.nhom) && x.tien && m >= from && x.ngay <= nay) chiTong[m] = (chiTong[m] || 0) + x.tien; }); }
   if (role !== 'admin') A.forEach(function (x) { x.thieu = x.tien ? 0 : 1; delete x.tien; });
-  return { ok: true, role: role, fin: fin, nay: nay, tu: from, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
+  return { ok: true, role: role, fin: fin, nay: nay, tu: from, chiTong: chiTong, ds: A.filter(function (x) { return x.ngay.slice(0, 7) >= from && x.ngay <= nay; }),
     sai: A.filter(function (x) { return !x.ngay || x.ngay < '2025-01-01' || x.ngay > nay; }), nhom: CHI_NHOM.filter(function (n) { return fin || !n.kin; }), be: 1, suaHp: 1, thu: thuDs_(ss, from, nay), thuNhom: THU_NHOM, luong: role === 'admin' && !fin ? luongGop_(tat, from, nay) : undefined, luongTong: role === 'admin' && !fin ? luongTong_(tat, from, nay) : undefined, luongLoi: role === 'admin' && PropertiesService.getScriptProperties().getProperty('LUONG_LOI') || undefined,
     vp: rowsOf_(ss, 'SETTING', 10, 2).map(function (r) { return r[9].trim(); }).filter(Boolean) };
 }
