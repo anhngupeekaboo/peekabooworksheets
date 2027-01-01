@@ -83,3 +83,4 @@ details>summary:before{content:"▸";margin-right:8px}details[open]>summary:befo
 
 .dic .whys{display:none}
 .nt{width:100%;border-collapse:collapse}.nt td{padding:8px 6px;border-bottom:1px solid #d9e2f7;vertical-align:middle}.nt td:first-child{width:42%}
+@media(max-width:640px){.nt,.nt tbody,.nt tr,.nt td{display:block;width:auto}.nt td:first-child{width:auto;border-bottom:0;padding-bottom:0}}
