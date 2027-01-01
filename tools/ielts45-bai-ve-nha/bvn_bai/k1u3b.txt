@@ -1,0 +1,229 @@
+=== 19
+--- use
+The [[flight]] to Singapore takes two hours. (f…) :: <b>flight</b>: chuyến bay.
+The person who flies the plane is the [[pilot]]. (p…) :: <b>pilot</b>: phi công.
+A plane has two ___. :: wings|carriages|pavements :: <b>wing</b>: cánh.
+The plane takes [[off]] at 9.15. (= leaves the ground) :: <b>take off</b>: cất cánh.
+The city wants to ban cars. Drivers ___ in the centre. :: can’t drive|must drive|like to drive :: <b>ban</b>: cấm.
+A shopkeeper works in ___. :: a shop|a plane|a school :: <b>shopkeeper</b>: chủ cửa hàng.
+I can’t sleep. The street is too [[noisy]]. (noise) :: noise → <b>noisy</b>: ồn ào.
+The opposite of “heavy” is [[light]]. (l…) :: <b>light</b>: nhẹ.
+Small planes need less ___ than big ones. :: fuel|pilots’ wings|pedestrians :: <b>fuel</b>: nhiên liệu.
+Cars must stop for [[pedestrians]] (pedestrian) at the crossing. :: Nhiều người: <b>pedestrians</b>.
+To reduce noise means ___. :: to make less noise|to make more noise|to hear the noise :: <b>reduce</b>: giảm bớt.
+The plane was full. There were 180 [[passengers]] on board. (p…) :: <b>passenger</b>: hành khách.
+--- gram Most of, half of, fewer, less | Talking about parts of a group · 12 questions | Numbers look better in words. Choose the right word for the right noun!
+R 51–90% | **most** people · **most of the** passengers | **Most of the passengers** were asleep.
+R 50% | **half of the** + noun | **Half of the students** cycle.
+R Can count | **fewer** + plural noun | **Fewer people** walk now.
+R Cannot count | **less** + uncountable noun | New planes use **less fuel**.
+78% of passengers choose the train. = [[Most]] passengers choose the train. (M…) :: Hơn một nửa nhiều: <b>Most</b>.
+50% of the workers cycle. = ___ of the workers cycle. :: Half|Most|Third :: 50% = <b>half</b> of.
+There are ___ cars in the centre now than in 2010. :: fewer|less|little :: cars đếm được: <b>fewer</b>.
+Electric buses make ___ noise. :: less|fewer|few :: noise không đếm được: <b>less</b>.
+Most [[of]] the pilots live near the airport. :: most <b>of the</b> + danh từ.
+Find the mistake: “Most of people like travelling.” :: of|like|travelling :: Nói chung thì dùng <b>Most people</b>, không có of.
+Find the mistake: “Less tourists came this year.” :: Less|came|this :: tourists đếm được: <b>Fewer</b>.
+A light suitcase means [[less]] work for your arms! (l…) :: work không đếm được: <b>less</b>.
+34% of the group go by car. This is just over a ___. :: third|quarter|half :: Một phần ba là 33%.
+Which one is the biggest group? :: most of the students|half of the students|a few students :: most: phần lớn.
+[[None]] of the students travel by plane. (0%) :: 0%: <b>None of</b> the …
+If more people take the bus, there will be ___ traffic. :: less|fewer|many :: traffic không đếm được: <b>less</b>.
+--- build Build your writing – Body paragraphs for a table | Step 2: sentences · Step 3: two body paragraphs | You have the introduction and the overview. Now choose two rows for Body 1 and two rows for Body 2.
+C {"kind":"table","title":"How workers in three cities travel to work (%)","cols":["Arden","Bexton","Corley"],"rows":[["Car",21,38,61],["Metro",54,29,0],["Bus",17,24,31],["Bicycle",8,9,8]]}
+~Looking first at the car, it is the most common in Corley. :: Mở thân bài 1: Looking first at …
+~This is nearly three times the figure for Arden. :: 61 gần gấp ba 21.
+Turning [[to]] the bus, the figure is the highest in Corley. :: Mở thân bài 2: <b>Turning to</b> …
+54% of workers in Arden use the metro, compared [[with]] 29% in Bexton. :: <b>compared with</b>: so với.
+The figures for the bicycle are 8%, 9% and 8% ___. :: respectively|most|half :: <b>respectively</b>: lần lượt.
+In Corley, ___ of the workers use the metro. :: none|half|most :: 0%: none of.
+Which two rows fit together in Body 1? :: the two biggest: car and metro|the two smallest: bus and bicycle|metro and bicycle :: Đưa số lớn, khác biệt rõ vào thân bài 1.
+Find the mistake: “Looking first the car, it is common.” :: first the|it is|common :: Looking first <b>at</b> the car.
+Fewer than a [[tenth]] of workers cycle in all three cities. (10%) :: 8% và 9% đều dưới 10%: a <b>tenth</b>.
+~Fewer than a tenth of the workers go by bicycle. :: Fewer than + phân số + of.
+--- cloze Step 3 | Put two body paragraphs together · 14 gaps
+Looking [[first]] at the car, it is the [[most]] common choice in Corley, [[at]] 61%. This is nearly three [[times]] the figure for Arden. In [[contrast]], the metro is used by more than half [[of]] the workers in Arden, [[compared]] with 29% in Bexton and [[none]] in Corley.
+Turning [[to]] the other kinds of transport, the bus is used by 31% of people in Corley, [[which]] is higher [[than]] the figures for Bexton and Arden. The bicycle is the [[least]] popular way to travel. [[Fewer]] than a tenth of the workers cycle, perhaps because their bosses [[start]] early!
+--- lex
+fall in love with | phrase | to start to love something | yêu, mê | begin to love | You will [[fall in love with]] this city.
+get up | phrasal verb | to leave your bed in the morning | thức dậy | leave your bed | I [[get up]] at six on school days.
+wheel | noun | the round part under a car or a plane | bánh xe | a round part of a car | One [[wheel]] of my bike is broken.
+meal | noun | breakfast, lunch or dinner | bữa ăn | breakfast, lunch or dinner | On a long flight, you get a hot [[meal]].
+sunrise | noun | the time when the sun comes up | bình minh | early morning light | We got up early to see the [[sunrise]].
+bump | noun | a small part of a road that is not flat | chỗ xóc | a part that is not flat | The car jumped when it went over a [[bump]].
+per cent | noun | one part of a hundred (%) | phần trăm | part of a hundred | Ten [[per cent]] of the passengers were children.
+torch | noun | a small light that you hold in your hand | đèn pin | a small light | It was dark, so I used my [[torch]].
+advice | noun | what you tell someone to help them | lời khuyên | helpful words | My [[advice]] is simple: sleep more.
+colleague | noun | a person who works with you | đồng nghiệp | a person at your work | I had lunch with a [[colleague]] from my office.
+--- lmiss
+Question 2 – “What time did she get up today?” You may hear ___. :: the time of her flight, too|only one time|no times :: Có giờ bay và giờ dậy.
+Question 3 – “Why do the two pilots eat different meals?” You listen for ___. :: a reason|a place|a price :: Why: lý do.
+Gap 6 – “worked as a pilot for ___ years” :: a number|a year|a name :: for … years: con số.
+Gap 7 – “the wings and the ___” :: another part of the plane|a person|a time :: wings là bộ phận máy bay.
+Gap 8 – “use ___ per cent less fuel” :: a number|a noun|a verb :: … per cent: con số.
+Gap 9 – “a small ___ in her bag” :: a thing she can carry|a number|a place :: a small + đồ vật.
+--- lseg
+0-1 :: What changed Ada’s plans? :: a present from her uncle|a letter from a pilot|a film about planes :: bought me a flight for my birthday.
+4-5 :: What does her cat think? :: Ada gets up too early.|Ada eats too much.|Ada works too little. :: My cat thinks I’m crazy.
+6-7 :: What does Ada do with a colleague? :: They check the plane.|They cook a meal.|They buy fuel. :: We check the wings and the wheels.
+8-9 :: What happens if one meal is bad? :: One pilot can still fly.|The passengers must wait.|Both pilots feel ill. :: one of us will still be well enough to fly.
+10-11 :: What does Ada say about hotels? :: They are all similar.|They are very expensive.|They are near the sea. :: The hotels all look the same.
+12-13 :: What does Ada say about bumps? :: They are normal.|They are dangerous.|They only happen at night. :: They’re normal.
+14-15 :: Why do new planes need less fuel? :: They are not so heavy.|They fly lower.|They carry fewer people. :: The new ones are lighter.
+18-19 :: What is free? :: the view|the water|the meal :: look out of the window. It’s free!
+--- ldic
+Ada :: I fell in love with the [[sky]].
+Ada :: My flight was at five, so I got [[up]] at three.
+Ada :: We check the [[wings]] and the [[wheels]].
+Reporter :: The two pilots never eat the same [[meal]].
+Ada :: They don’t like it when the plane [[goes]] up and [[down]].
+Ada :: Bumps are like small [[holes]] in a road.
+Ada :: The new ones are [[lighter]] and use 20 per cent less [[fuel]].
+Ada :: Drink a lot of water, and look out of the [[window]].
+
+=== 20
+--- gram A grammar check for tables | as, than, at, with, by · 14 questions | This is your toolbox for the Unit 3 report. If all fourteen are right, you are ready!
+R Comparing | **higher than** · **as high as** | 48% is **higher than** 30%.
+R Numbers | **at** 48% · a figure **of** 48% | The plane is the highest, **at 48%**.
+R Groups | **among** students · **in** the student group | The coach is popular **among** retired people.
+R Two numbers | **compared with** · **while** | 48%, **compared with** 30% for families
+The plane is more popular among students [[than]] among families. :: more … <b>than</b>.
+The car is the highest among families, ___ 46%. :: at|in|with :: Trước số liệu cuối câu: <b>at</b>.
+29% of retired people go by coach, compared [[with]] 10% of students. :: <b>compared with</b>.
+The plane is the most popular [[among]] students. (a…) :: <b>among</b> + nhóm người.
+The train is not as popular ___ the plane. :: as|than|with :: not as … <b>as</b>.
+46% is more than twice as [[high]] as 20%. (h…) :: twice as <b>high</b> as.
+48% of students fly, ___ only 22% of retired people do. :: while|because|so :: Đối chiếu hai số: <b>while</b>.
+Find the mistake: “The coach is most popular among retired people than students.” :: most|among|people :: Có than thì dùng <b>more</b>.
+Find the mistake: “The figure for cars are 46%.” :: are|for|figure :: The figure số ít: <b>is</b>.
+The coach is used [[by]] 10% of families. :: Bị động + <b>by</b>.
+___ passengers choose the coach than the plane in the student group. :: Fewer|Less|Little :: passengers đếm được: <b>Fewer</b>.
+The figures for students and families are the [[same]], at 10%. (not different) :: <b>the same</b>: bằng nhau.
+Which sentence is correct? :: The train has the lowest figure among families after the coach.|The train have the lowest figure among families.|The train has lowest figure among families. :: the train số ít: has; so sánh nhất cần the.
+Students are ___ likely to fly than retired people. :: more|most|much :: <b>more likely to … than</b>: dễ … hơn.
+--- build Build your writing – Body 2 of the report | Step 2: sentences · Step 3: Body 2 | You wrote the introduction, the overview and Body 1 about holiday travel. Here is the last part: the train and the coach.
+C {"kind":"table","title":"How three groups of people travel on holiday (%)","cols":["Students","Families","Retired people"],"rows":[["Plane",48,30,22],["Car",20,46,31],["Train",22,14,18],["Coach",10,10,29]]}
+~Turning to the train, the figures are quite similar. :: Câu mở thân bài 2.
+The train is used by 22% of students, 14% of families and 18% of retired people [[respectively|, respectively]]. (r…) :: Ba con số theo thứ tự: <b>respectively</b>.
+~The coach is the most popular among retired people. :: So sánh nhất + among.
+29% is nearly ___ times as high as 10%. :: three|two|ten :: 10 x 3 = 30.
+In contrast, only a [[tenth]] of students and families travel by coach. (10%) :: 10% = a <b>tenth</b>.
+Which sentence joins two numbers well? :: 29% of retired people go by coach, compared with only 10% of students.|29% of retired people go by coach. 10% of students go by coach. Students go.|29% and 10% go by coach people. :: compared with giúp nối hai số trong một câu.
+Which detail should you leave out? :: why old people like coaches|the highest figure for the coach|the figures for the train :: Không đoán lý do trong Task 1.
+Find the mistake: “The coach is use by 29% of retired people.” :: use|by|of :: is + <b>used</b>.
+~Only a tenth of families choose the coach. :: a tenth of + danh từ số nhiều.
+How many words should your whole report have? :: at least 150|about 50|exactly 250 :: Task 1: ít nhất 150 từ.
+--- cloze Step 3 | Put Body 2 together · 11 gaps
+[[Turning]] to the train, the figures for the three groups are quite [[similar]]. It is [[used]] by 22% of students, [[while]] the figures for retired people and families are [[slightly]] lower, at 18% and 14% [[respectively]].
+The coach is a different story. It is the [[most]] popular among retired people, at 29%. This is nearly three [[times]] as high [[as]] the figure for the [[other]] two groups, because only a [[tenth]] of students and families travel in this way.
+--- para Your turn: a full report | 110
+C {"kind":"table","title":"Where three groups of people stay on holiday (%)","cols":["Students","Families","Retired people"],"rows":[["Hotel",12,34,57],["Campsite",25,31,9],["Hostel",51,4,3],["Friends’ home",12,31,31]]}
+T The table below shows where three groups of people stay when they go on holiday. Summarise the information and make comparisons where relevant.
+S Introduction | **The table compares** where … | 15
+S Overview | **Overall,** … **while** … | 20
+S Body 1 | The hotel and the hostel: **Looking first at** … **compared with** … | 40
+S Body 2 | The campsite and friends’ homes: **Turning to** … **respectively** | 35
+K No numbers in the overview
+K Every number has its group: students, families or retired people
+K You used <b>than</b>, <b>as … as</b> and <b>the most</b> or <b>the highest</b>
+M The table compares where students, families and retired people stay when they are on holiday. / Overall, hostels are the most popular among students, while hotels are the most popular in the other two groups. It is also clear that few retired people go camping. / Looking first at hotels, more than half of retired people choose them, at 57%, compared with 34% of families and only 12% of students. In contrast, just over half of students stay in hostels, but very few people in the other groups do this. / Turning to campsites, they are much more popular among families than among retired people, at 31% and 9% respectively. Nearly a third of families and retired people stay at a friend’s home, which is much higher than the figure for students (12%).
+--- lex
+coach | noun | a comfortable bus for long journeys | xe khách đường dài | a bus for long journeys | We took a [[coach]] from London to Wales.
+suitcase | noun | a large bag for your clothes when you travel | va li | a bag for travelling | My [[suitcase]] is too heavy. I packed ten pairs of shoes.
+leave from | phrase | to start a journey at a place | khởi hành từ | start at | The buses [[leave from]] the market every hour.
+square | noun | an open place in the middle of a town | quảng trường | an open place in a town | There is a clock in the middle of the [[square]].
+quarter past | phrase | fifteen minutes after the hour | … giờ mười lăm | fifteen minutes after | The film starts at [[quarter past]] eight.
+quarter to | phrase | fifteen minutes before the hour | kém mười lăm | fifteen minutes before | It’s [[quarter to]] nine. The shop opens in fifteen minutes.
+recommend | verb | to say that something is good | giới thiệu, khuyên | say that something is good | Can you [[recommend]] a good hotel?
+bus lane | noun | a part of the road only for buses | làn xe buýt | a road for buses only | Cars can’t drive in the [[bus lane]].
+miss | verb | to be too late for a bus or a plane | lỡ | be too late for | Hurry up, or we’ll [[miss]] the train!
+arrive | verb | to get to a place | tới nơi | get to a place | What time does the plane [[arrive]] in Hanoi?
+--- lmiss
+Look at the table. Which way will the speakers talk about it? :: row by row: taxi, train, coach|from the bottom to the top|in no order :: Bài thường đi theo từng hàng.
+Gap 1 – “about £___” :: a price|a time|a place :: £ + con số.
+Gap 3 – “platform ___” :: a number|a day|a price :: platform + số.
+Gap 5 – the price of the coach. The speaker says it is the cheapest. So it is ___ than £9. :: less|more|exactly the same :: Tàu £9, xe khách rẻ nhất nên phải dưới 9.
+Question 9 – “quarter past four” is ___. :: 4.15|4.45|3.45 :: past: sau giờ.
+Question 10 – “How does the woman decide to travel?” You listen to ___. :: the end of the talk|only the first sentence|the prices only :: Quyết định thường ở cuối bài.
+--- lseg
+0-1 :: What is good about a taxi? :: It comes to your hotel.|It is the cheapest.|It is never late. :: it comes to your hotel.
+6-7 :: What leaves from platform one? :: city trains|airport trains|coaches :: That’s for the city trains.
+8-9 :: What does Ben say about the coach? :: It is slow but cheap.|It is fast but expensive.|It is fast and cheap. :: The coach is slower … the cheapest.
+12-13 :: Why can the coach be faster than a taxi? :: It uses a special lane.|It has a better driver.|It leaves earlier. :: coaches use the bus lane.
+14-15 :: Why doesn’t Ben recommend the train today? :: It is not on time.|It is too expensive.|It is full of tourists. :: there are delays on that line.
+16 :: How long before the flight must Lena be at the airport? :: two hours|one hour|six hours :: two hours before.
+17 :: What time is it now? :: 2.50|3.10|3.50 :: It’s ten to three now.
+18-19 :: Where does Lena buy her ticket? :: from Ben|at the airport|on the coach :: Can I buy a ticket here? – Yes.
+--- ldic
+Ben :: A taxi takes about 25 minutes when the [[roads]] are [[empty]].
+Ben :: The train is much [[cheaper]].
+Ben :: There’s a train [[every]] 20 minutes.
+Ben :: The coach leaves from the market [[square]].
+Ben :: In a [[traffic]] jam, the taxi can take an hour.
+Ben :: Today there are [[delays]] on that line.
+Lena :: I don’t want to [[miss]] my [[plane]].
+Ben :: The next coach is at three o’clock, and it [[arrives]] at ten to four.
+--- rlex
+route | noun | a way from one place to another | tuyến đường | a way between two places | The [[route]] goes along the river.
+distance | noun | how far it is between two places | khoảng cách | how far it is | The [[distance]] between the two towns is 10 km.
+cabin crew | noun | the people who look after passengers on a plane | tiếp viên hàng không | people who help you on a plane | The [[cabin crew]] brought us water.
+resident | noun | a person who lives in a place | cư dân | a person who lives there | Every [[resident]] of the island knows the doctor.
+ferry | noun | a boat that carries people between two places | phà | a boat for passengers | We took the [[ferry]] to the island.
+harbour | noun | a safe place for ships near the land | bến cảng | a safe place for boats | The boats stay in the [[harbour]] when there is a storm.
+reliable | adjective | that works well and is on time | đáng tin cậy | that you can trust | This car is old but [[reliable]].
+direction | noun | the way that something moves or goes | hướng | the way you go | You’re driving in the wrong [[direction]]!
+government | noun | the people who control a country | chính phủ | the people who run a country | The [[government]] pays for new schools.
+be worth it | phrase | to be good enough for the money or time | đáng tiền, đáng công | be good enough for the price | The ticket is expensive, but the show will [[be worth it]].
+certificate | noun | a paper that says you did something | giấy chứng nhận | a paper that shows what you did | At the end of the course, you get a [[certificate]].
+in the air | phrase | flying, not on the ground | ở trên không | flying | The plane was [[in the air]] for two hours.
+--- rtrans
+Most passengers hope that their flight will be short. :: Phần lớn hành khách mong chuyến bay của mình sẽ ngắn.|Mọi hành khách mong chuyến bay của mình sẽ dài.|Ít hành khách biết chuyến bay của mình dài bao lâu. :: most: phần lớn · hope: mong, hy vọng.
+The distance is only three kilometres, and the plane is in the air for about two minutes. :: Khoảng cách chỉ ba cây số, và máy bay ở trên không khoảng hai phút.|Khoảng cách là ba mươi cây số, và máy bay bay khoảng hai giờ.|Máy bay chỉ bay cao ba cây số trong hai phút. :: only: chỉ · in the air: ở trên không.
+When the wind is behind the plane, the journey can take less than 60 seconds. :: Khi gió thổi từ phía sau máy bay, chuyến bay có thể chưa tới 60 giây.|Khi gió thổi ngược, chuyến bay mất hơn 60 giây.|Khi máy bay ở phía sau gió, nó không thể bay quá 60 giây. :: behind: phía sau · less than: chưa tới, ít hơn.
+It carries eight passengers and has one pilot, but no cabin crew. :: Máy bay chở tám hành khách và có một phi công, nhưng không có tiếp viên.|Máy bay chở tám phi công và một hành khách.|Máy bay chở tám hành khách, một phi công và một tiếp viên. :: cabin crew: tiếp viên.
+Passengers sit right behind the pilot, so they can watch everything that he or she does. :: Hành khách ngồi ngay sau phi công, nên họ xem được mọi việc phi công làm.|Hành khách ngồi bên phải phi công, nên họ không thấy gì.|Phi công ngồi ngay sau hành khách, nên phi công xem được mọi thứ. :: right behind: ngay phía sau, right ở đây không phải là bên phải.
+Heavy bags sometimes have to wait for the next flight. :: Hành lý nặng đôi khi phải đợi chuyến bay sau.|Hành lý nặng luôn được bay trước.|Khách có hành lý nặng không được lên máy bay. :: sometimes: đôi khi · the next flight: chuyến sau.
+Little Farsay has only 70 residents, and there is no bridge. :: Little Farsay chỉ có 70 cư dân, và không có cầu.|Little Farsay có 70 cây cầu, và không có cư dân.|Little Farsay có hơn 70 cư dân và một cây cầu. :: resident: cư dân.
+The ferry takes 25 minutes, but it cannot leave the harbour in bad weather, which is common in winter. :: Phà đi mất 25 phút, nhưng không rời bến được khi thời tiết xấu, điều thường gặp vào mùa đông.|Phà đi mất 25 phút, và vẫn rời bến khi thời tiết xấu vào mùa đông.|Mùa đông phà đi mất 25 phút, còn mùa hè thì không rời bến. :: harbour: bến cảng · common: thường gặp.
+The plane is more reliable: it flies on about 340 days a year. :: Máy bay đáng tin hơn: nó bay khoảng 340 ngày một năm.|Máy bay nguy hiểm hơn: nó chỉ bay 34 ngày một năm.|Máy bay đắt hơn: vé dùng được 340 ngày. :: reliable: đáng tin cậy.
+The island’s two teachers commute by plane every morning, because they live on Farsay. :: Hai giáo viên của đảo đi làm bằng máy bay mỗi sáng, vì họ sống ở Farsay.|Hai giáo viên của đảo dạy lái máy bay mỗi sáng ở Farsay.|Hai giáo viên sống trên máy bay, vì trường ở Farsay. :: commute: đi lại hằng ngày để đi làm.
+For residents, the fare is very low, because the government pays part of it. :: Với cư dân, giá vé rất thấp, vì chính phủ trả một phần.|Với cư dân, giá vé rất cao, vì họ phải trả cho chính phủ.|Cư dân được đi miễn phí, vì chính phủ trả hết. :: fare: tiền vé · part of it: một phần.
+Tourists pay the full fare, but many think that it is worth it. :: Khách du lịch trả đủ giá vé, nhưng nhiều người thấy đáng tiền.|Khách du lịch trả nửa giá vé, nhưng nhiều người vẫn chê đắt.|Khách du lịch trả đủ giá vé, nên nhiều người không đi. :: full: đủ, trọn · worth it: đáng.
+
+=== 21
+--- lex
+crossroads | noun | a place where two roads meet and cross | ngã tư | a place where two roads meet | Turn left at the [[crossroads]].
+go over | phrasal verb | to cross a road or a bridge | đi qua | cross | [[Go over]] the bridge and you will see the school.
+fountain | noun | a thing that sends water into the air, or gives water to drink | vòi nước, đài phun nước | a place with moving water | The children played near the water [[fountain]].
+space | noun | room for something | chỗ trống | room for something | There is [[space]] for ten more bikes here.
+fill | verb | to make something full | làm đầy | make full | Can you [[fill]] my bottle with water, please?
+mechanic | noun | a person who repairs cars or bikes | thợ máy | a person who repairs cars | The [[mechanic]] found the problem in the engine.
+open a shop | phrase | to start a new shop | mở tiệm | start a shop | She saved money for years to [[open a shop]].
+borrow | verb | to take something and give it back later | mượn | take for a short time | Can I [[borrow]] your bike this afternoon?
+snail | noun | a small, very slow animal with a shell | ốc sên | a very slow animal | A [[snail]] carries its house on its back.
+helmet | noun | a hard hat that keeps your head safe | nón bảo hiểm | a hard hat | Always wear a [[helmet]] when you ride a bike.
+--- lmiss
+The man says “Imagine that you’re at the station, at the bottom.” Put your finger ___. :: on the station|on the school|in the middle :: Đặt tay ở điểm xuất phát rồi đi theo lời nói.
+“Turn right into Park Road. The second building on your left …” You need to count ___. :: the buildings on the left|all the buildings|the roads :: Đếm bên trái thôi.
+“Just before the crossroads” means you ___. :: do not go over the crossroads yet|are after the crossroads|are in Park Road :: before: chưa qua ngã tư.
+Gap 7 – “It is painted ___.” You may hear two colours. You write ___. :: the colour that they chose|the colour that people wanted first|both colours :: Nghe chữ but it’ll be …
+Gap 9 – “Work starts in ___.” :: a month or a season|a number|a street :: in + tháng.
+Gap 10 – “free for one ___” :: a time word|a colour|a person :: for one hour, day, week.
+--- lseg
+0 :: What does the man think about Park Road? :: It is too slow in the rush hour.|It is too short.|It is good for snails. :: I saw a snail that was faster than my car.
+2 :: How many bikes can park there? :: 200|20|100 :: It has space for 200 bikes.
+3 :: What is the fountain for? :: drinking water|washing bikes|swimming :: so you can fill your bottle.
+4 :: Why is the bike path good for the school? :: Children can cycle there safely.|Teachers can park their cars.|The school can sell bikes. :: We want children to cycle there safely.
+6 :: Who will open the repair shop? :: a young mechanic|the man with the helmet|a bus driver :: A young mechanic is going to open it.
+7 :: Why will the path be green? :: Drivers can see it well.|Green paint is cheap.|Everybody asked for green. :: drivers see that colour better.
+8 :: What must car drivers do? :: drive slowly|use another road|buy a bike :: mustn’t go faster than 30 kilometres an hour.
+10 :: Who can borrow a bike? :: people who don’t have one|only children|only people with a helmet :: if you don’t have a bike, don’t worry.
+--- ldic
+Man :: Park Road is [[terrible]] in the rush [[hour]].
+Man :: You’re [[walking]] up Mill Street.
+Man :: Just [[before]] the crossroads, on your right, you’ll see the new bike park.
+Man :: Now go [[back]] to the [[crossroads]].
+Man :: The second [[building]] on your left is the primary school.
+Man :: There’ll be a [[stop]] for electric [[buses]].
+Man :: Cars can still [[use]] the road.
+Man :: We’ll start [[work]] in May, after the school [[holidays]].

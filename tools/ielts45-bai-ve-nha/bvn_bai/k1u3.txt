@@ -1,0 +1,319 @@
+=== 16
+--- use
+The [[journey]] from Hanoi to Hue takes thirteen hours by train. (j…) :: <b>journey</b>: hành trình, thường là xa.
+We went on a school [[trip]] to the zoo. (t…) :: <b>trip</b>: chuyến đi ngắn, có quay về.
+People who commute ___. :: travel to work every day|stay at home to work|travel abroad every summer :: <b>commute</b>: đi lại hằng ngày để đi làm, đi học.
+The bus driver is not a ___. :: passenger|person|worker :: <b>passenger</b>: hành khách, không phải người lái.
+Cars, buses and lorries are all [[vehicles]]. (v…) :: <b>vehicle</b>: phương tiện.
+We sat in a traffic [[jam]] for an hour. :: <b>traffic jam</b>: kẹt xe.
+The train will leave thirty minutes late. There is a ___. :: delay|fare|platform :: <b>delay</b>: sự chậm trễ.
+The bus [[fare]] is 7,000 dong. (the money for the ticket) :: <b>fare</b>: tiền vé xe.
+You wait for the train on the ___. :: platform|vehicle|fare :: <b>platform</b>: sân ga.
+The bus stop is in front of my house. It’s very [[convenient]]. (c…) :: <b>convenient</b>: thuận tiện.
+This bus is never late. It’s ___. :: reliable|comfortable|expensive :: <b>reliable</b>: đáng tin cậy.
+The seats are soft and wide, so the coach is [[comfortable]]. (comfort) :: comfort → <b>comfortable</b>.
+--- gram Longer, the longest | Comparatives and superlatives · 12 questions | A table asks one question again and again: which one is bigger? These forms give you the answer!
+R Short words | **-er than** · **the -est** | The bus is **slower than** the train. Walking is **the slowest**.
+R Words with -y | **-ier than** · **the -iest** | The roads are **busier than** before.
+R Long words | **more … than** · **the most …** | The taxi is **more comfortable than** the bus.
+R Special words | good: **better, best** · bad: **worse, worst** · far: **further, furthest** | The traffic is **worse** today.
+The train is [[faster]] (fast) than the coach. :: Tính từ ngắn: <b>faster than</b>.
+A taxi is ___ than a bus. :: more expensive|expensiver|most expensive :: Tính từ dài: <b>more</b> expensive.
+Hillside has the [[longest]] (long) journey of the five villages. :: So sánh nhất: the <b>longest</b>.
+The traffic is ___ on Friday than on Sunday. :: worse|bad|worst :: bad → <b>worse</b>.
+Of all the vehicles, the bicycle is the [[cheapest]] (cheap). :: So sánh nhất: the <b>cheapest</b>.
+The streets are [[busier]] (busy) in the morning than at noon. :: busy → <b>busier</b>.
+Find the mistake: “The plane is more faster than the train.” :: more|than|is :: faster đã là so sánh hơn, bỏ <b>more</b>.
+Find the mistake: “Newton has shortest journey.” :: shortest|journey|has :: Cần the: <b>the shortest</b>.
+The metro is the ___ way to travel in this city. :: most convenient|more convenient|convenientest :: So sánh nhất với tính từ dài: <b>the most</b>.
+My school is [[further]] (far) from home than yours. :: far → <b>further</b>.
+Walking is healthier [[than]] driving. :: So sánh hơn + <b>than</b>.
+Which sentence is correct? :: This is the best seat on the bus.|This is the most good seat on the bus.|This is best seat on the bus. :: good → <b>the best</b>.
+--- build Build your writing – Five ways to school | Step 2: sentences · Step 3: a paragraph | One class, five ways to school. Compare them, and show only the numbers that matter.
+C {"kind":"bar","unit":" min","title":"Average journey to Green Hill School (minutes)","data":[["Bus",35,"🚌"],["On foot",24,"🚶"],["Bicycle",12,"🚲"],["Car",17,"🚗"],["Motorbike",11,"🛵"]]}
+~The journey by bus is longer than the journey on foot. :: So sánh hơn: longer than.
+~The bus has the longest journey, at 35 minutes. :: So sánh nhất + at + số liệu.
+Motorbikes are the fastest, [[at]] 11 minutes. :: Trước số liệu: <b>at</b>.
+The journey on foot is twice [[as]] long as the journey by bicycle. :: <b>twice as … as</b>: gấp đôi.
+12 and 11 are ___ figures. :: similar|different|twice :: Gần bằng nhau: <b>similar</b>.
+The figures for bicycles and motorbikes are similar, at 12 and 11 minutes ___. :: respectively|especially|recently :: <b>respectively</b>: lần lượt, theo thứ tự.
+Join: “The bus takes 35 minutes. The car takes 17 minutes.” :: The bus takes 35 minutes, while the car takes only 17 minutes.|The bus takes 35 minutes, because the car takes 17 minutes.|The bus takes 35 minutes, which the car takes 17 minutes. :: Hai con số khác nhau: <b>while</b>.
+Find the mistake: “The bus is slowest way to get to school.” :: slowest|way|to :: Thiếu the: <b>the slowest</b>.
+Which sentence is an overview? :: Overall, the bus is the slowest way to travel, while the motorbike is the fastest.|The bus takes 35 minutes.|I go to school by bus. :: Câu tổng quan nêu cái nhất và cái kém nhất, không cần số.
+~Overall, the motorbike is the fastest way to get to school. :: Overall + so sánh nhất.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+The bar chart [[compares]] how long it takes to get to Green Hill School. Overall, the bus is the [[slowest]] way to travel, [[while]] the motorbike is the [[fastest]].
+The journey by bus takes 35 minutes, [[which]] is the [[longest]] in the chart. Walking is [[quicker]] than the bus, [[at]] 24 minutes, because walkers never sit in a traffic [[jam]]! It is twice [[as]] long as the journey by bicycle. The figures for the bicycle and the motorbike are [[similar]], at 12 and 11 minutes [[respectively]].
+--- lex
+ticket machine | noun | a machine that sells tickets | máy bán vé | a machine that sells tickets | The [[ticket machine]] takes cards and coins.
+locker | noun | a small cupboard where you can leave your things | tủ gửi đồ | a small cupboard for bags | I left my suitcase in a [[locker]] at the station.
+umbrella | noun | a thing that keeps you dry in the rain | cây dù | a thing for rainy days | Take an [[umbrella]]. It’s going to rain.
+waiting room | noun | a room where people sit before a train comes | phòng chờ | a room where people wait | There are free seats in the [[waiting room]].
+entrance | noun | the door where you go into a building | lối vào | the way in | Meet me at the [[entrance]] of the station.
+opposite | preposition | on the other side | đối diện | on the other side from | The café is [[opposite]] the bank, across the road.
+just before | phrase | a very short way before | ngay trước | right before | Stop [[just before]] the bridge.
+snow | noun | white ice that falls from the sky in winter | tuyết | white winter weather | The trains are slow because of the [[snow]].
+in a hurry | phrase | wanting to do something quickly | đang vội | needing to be quick | I can’t talk now. I’m [[in a hurry]].
+lost property | noun | things that people have lost in a public place | đồ thất lạc | things people lost | They keep my old hat in the [[lost property]] office.
+--- lmiss
+Before you listen, find ___ on the map. :: where you start|the longest word|the answer :: Luôn tìm điểm xuất phát trước.
+Your back is to the entrance. The platforms are ___. :: in front of you|behind you|under you :: Lưng quay về cửa nên sân ga ở phía trước.
+Gap 6 – “every ___ minutes” :: a number|a place|a name :: every … minutes: con số.
+Gap 7 – “The journey takes ___ minutes.” The man may talk about a bus and a train. You need ___. :: the time for the train|the time for the bus|both times :: Các câu hỏi đang nói về trains to the airport.
+Gap 9 – “a delay because of ___ on the line” :: a noun|a verb|a number :: because of + danh từ.
+Gap 10 – “a free ___” :: something you can get|a time|a person :: a free + danh từ.
+--- lseg
+1 :: Where does the man work? :: at the information desk|in the café|on platform 2 :: I’m at the information desk.
+2-3 :: What did the student do? :: She walked past the ticket machines.|She bought the wrong ticket.|She lost her ticket. :: You walked past them.
+6 :: Why does the student want a coffee? :: She got up early.|It is free.|It is cold outside. :: I got up at five.
+8-9 :: What is unusual in the lost property office? :: a wooden leg|a blue umbrella|a large suitcase :: two hundred umbrellas and one wooden leg.
+12-13 :: Why is the train better than the bus? :: It is faster.|It is cheaper.|It is newer. :: The bus takes 50 minutes, but the train takes only 25.
+16-17 :: Why is the train late? :: There are animals on the line.|There is a lot of snow.|The driver is ill. :: some sheep on the line.
+17 :: “They’re not in a hurry.” Who are “they”? :: the sheep|the passengers|the train drivers :: Ông đang đùa về mấy con cừu.
+18-19 :: How can the student get a free drink? :: She shows her ticket.|She calls the office.|She waits on the platform. :: Show your ticket in the café.
+--- ldic
+Man :: Stand with your [[back]] to the [[entrance]].
+Man :: The ticket [[machines]] are on your [[left]].
+Man :: There are lockers on the other side, [[opposite]] the ticket machines.
+Student :: I [[lost]] my [[umbrella]] here last week.
+Man :: It’s the most [[convenient]] way.
+Man :: I’m afraid there’s a [[delay]] this morning.
+Man :: There are some [[sheep]] on the line.
+Man :: [[Show]] your ticket in the café.
+
+=== 17
+--- use
+An electric bus does not use ___. :: petrol|electricity|a battery :: <b>electric</b>: chạy bằng điện.
+My phone is dead. The [[battery]] is empty. (b…) :: <b>battery</b>: pin.
+You need to [[charge]] your phone every night. (c…) :: <b>charge</b>: sạc.
+Petrol is a kind of ___. :: fuel|engine|crew :: <b>fuel</b>: nhiên liệu.
+The [[engine]] makes the car move. (e…) :: <b>engine</b>: động cơ.
+The crew are the people who ___. :: work on the ship|travel for fun|build ships :: <b>crew</b>: thủy thủ đoàn.
+We slept in a small [[cabin]] on the ship. (c…) :: <b>cabin</b>: buồng ngủ trên tàu.
+There are 200 people on ___. :: board|deck of|ship :: <b>on board</b>: trên tàu.
+A lorry is a [[vehicle]] that carries heavy things. (v…) :: <b>vehicle</b>: phương tiện.
+My old car stops every week. It is not [[reliable]]. (r…) :: <b>reliable</b>: đáng tin cậy.
+Every [[passenger]] must show a ticket. (p…) :: <b>passenger</b>: hành khách.
+Because of the storm, there is a two-hour ___. :: delay|battery|cabin :: <b>delay</b>: sự chậm trễ.
+--- gram Much faster, as fast as | Small and big differences · 12 questions | “Faster” is good, but how much faster? Show the size of the difference and your score goes up!
+R Big difference | **much / far** + comparative | Ships are **much slower than** planes.
+R Small difference | **slightly / a little** + comparative | The bus is **slightly cheaper than** the train.
+R The same | **as** + adjective + **as** | The new bus is **as fast as** the old one.
+R Not the same | **not as** + adjective + **as** | The ship is **not as fast as** the plane.
+45% and 46%: the second figure is ___ higher. :: slightly|much|twice :: Chênh 1%: <b>slightly</b>.
+3% and 38%: the second figure is ___ higher. :: much|slightly|as :: Chênh rất nhiều: <b>much</b>.
+The electric bus is as quiet [[as]] a bicycle. :: as + tính từ + <b>as</b>.
+A ship is not ___ fast as a plane. :: as|more|much :: <b>not as … as</b>: không bằng.
+Trains are [[much|far]] faster than ships. (a big difference, m…) :: <b>much</b> + so sánh hơn.
+The ticket costs £10 by bus and £5 by ferry. The bus is [[twice]] as expensive. :: Gấp đôi: <b>twice</b> as … as.
+Find the mistake: “The train is as fast than the car.” :: than|as|fast :: as … <b>as</b>.
+Find the mistake: “Electric cars are very quieter than petrol cars.” :: very|quieter|than :: Trước so sánh hơn dùng <b>much</b>, không dùng very.
+The plane is faster than the ship. = The ship is not as [[fast]] as the plane. :: not as <b>fast</b> as.
+Which sentence has the same meaning as “The bus is cheaper than the taxi”? :: The taxi is not as cheap as the bus.|The bus is not as cheap as the taxi.|The bus is as cheap as the taxi. :: Taxi không rẻ bằng xe buýt.
+20 minutes and 60 minutes: the second journey is three [[times]] as long. :: three <b>times</b> as long as: gấp ba.
+The two figures are exactly the same. The bus is as [[popular]] as the train. (p…) :: as <b>popular</b> as: được chuộng ngang nhau.
+--- build Build your writing – Three ports | Step 2: sentences · Step 3: a paragraph about a table | A table has columns and rows. Read it in two directions before you write!
+C {"kind":"table","title":"How passengers get to three ports (%)","cols":["Dunmore","Kelling","Port Ash"],"rows":[["By train",52,21,10],["By bus",26,47,24],["By car",22,32,66]]}
+~In Dunmore, the train is the most common choice, at 52%. :: Đọc theo cột: In Dunmore, …
+~The train is more common in Dunmore than in Kelling. :: Đọc theo hàng: more common in … than in …
+The bus is the most popular choice in [[Kelling]]. (name of a port) :: Cột Kelling: bus 47% là cao nhất.
+66% of passengers go to Port Ash by car. In [[contrast]], only 22% do this in Dunmore. :: <b>In contrast,</b>
+The figures for the bus are similar in Dunmore and Port Ash, at 26% and 24% [[respectively]]. :: <b>respectively</b>: lần lượt.
+The car is three ___ as common in Port Ash as in Dunmore. :: times|more|twice :: 22 x 3 = 66: <b>three times</b>.
+The train is ___ less common in Port Ash than in Dunmore. :: much|slightly|as :: 10% và 52%: chênh nhiều.
+Which sentence reads ONE column? :: In Port Ash, most passengers travel by car.|The car is more common in Port Ash than in Kelling.|The train is less common in Port Ash than in Dunmore. :: Một cột là một bến cảng.
+Only 10% of passengers go to Port Ash by train, which ___ the lowest figure in the table. :: is|are|has :: <b>which is</b> the lowest figure.
+~In contrast, only 10% go to Port Ash by train. :: In contrast + con số đối lập.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+The table [[compares]] how passengers [[get]] to three ports.
+In Dunmore, the train is the most [[common]] choice, [[at]] 52%. This is more than twice [[as]] high as the figure for Kelling (21%), and [[much]] higher than the figure for Port Ash, [[where]] only 10% take the train. In Kelling, nearly [[half]] of the passengers travel [[by]] bus.
+Port Ash is different. Two [[thirds]] of its passengers drive to the port, because the last bus leaves before the ship [[arrives]]! In [[contrast]], only 22% of people drive to Dunmore.
+--- para Your turn: three sentences about a table | 40
+C {"kind":"table","title":"Why people in three towns choose an electric bike (%)","cols":["Selby","Denton","Corby"],"rows":[["It is cheap",48,19,30],["It is fast",16,45,33],["It is good for the planet",36,36,37]]}
+T The table below shows why people in three towns choose an electric bike. Write three sentences. Use one column, one row and one comparison.
+S One column | **In** …, … **is the most common reason, at** … | 12
+S One row | … **is more common in** … **than in** … | 12
+S A comparison | **The figures for** … **are similar** … / … **twice as common** … | 16
+K You read the table in two directions
+K Each number is in the right town
+K You used <b>much</b>, <b>slightly</b> or <b>twice as … as</b> once
+M In Selby, a low price is the most common reason, at 48%. Speed is much more common in Denton than in Selby, at 45% and 16% respectively. The figures for the planet are similar in the three towns, at 36%, 36% and 37%.
+--- lnew Three days on a slow ship
+G Kelling Shipping – passenger information
+- Name of the ship | the Northern {1}
+- Leaves on | {2} evening
+- Passengers must be at the port by | {3} p.m.
+- Number of passengers | {4}
+- Each cabin has | a window and a {5}
+- Breakfast starts at | {6} a.m.
+- On the top deck you can | watch {7}
+- Passengers must not enter the | {8} room
+- On board there is no | {9}
+- Price for two people | £ {10}
+V Announcer: You have a place on a cargo ship. Listen to the captain’s assistant, and complete the notes.
+V Lena: Good afternoon, and welcome to Kelling Shipping. My name is Lena. Next week, you’re going to travel on a real cargo ship, so here is some useful information.
+V Lena: Your ship is called the Northern Star. Please don’t get on the Northern Light. That one is going to Iceland, and it’s full of fish.
+V Lena: The ship leaves on Thursday evening. It used to leave on Wednesdays, so some old websites have the wrong day.
+V Lena: We leave at nine o’clock, but you must be at the port by seven. The crew need two hours to check your documents.
+V Lena: There are forty people on the ship, but only twelve of them are passengers. The others are the crew. They’re friendly, but they work very hard.
+V Lena: Your cabin is small but comfortable. Each one has a window and a shower. There isn’t a television, because the best programme is outside.
+V Lena: Meals are at the same time every day. Breakfast starts at 7.30, lunch is at twelve, and dinner is at six. The cook doesn’t like it when people are late!
+V Lena: What can you do all day? Well, you can read, sleep and talk to the captain. If you go up to the top deck in the early morning, you can watch whales. Last week, passengers saw eleven of them.
+V Lena: You can walk almost everywhere, but please don’t enter the engine room. It’s very hot and noisy, and it’s dangerous.
+V Lena: One more thing. There’s no internet on board. For three days, nobody can send you an email. Most passengers hate it on the first day and love it on the third.
+V Lena: The price is £190 for one person. If you share a cabin, it’s £340 for two people, with all meals. Any questions?
+A Star :: the Northern <b>Star</b>; Northern Light là tàu đi Iceland.
+A Thursday :: leaves on <b>Thursday</b> evening; thứ Tư là lịch cũ.
+A 7|seven|7.00 :: you must be at the port by <b>seven</b>; chín giờ là lúc tàu chạy.
+A 12|twelve :: only <b>twelve</b> of them are passengers; bốn mươi là cả thủy thủ.
+A shower :: a window and a <b>shower</b>.
+A 7.30|7:30 :: Breakfast starts at <b>7.30</b>.
+A whales :: you can watch <b>whales</b>.
+A engine :: don’t enter the <b>engine</b> room.
+A internet :: There’s no <b>internet</b> on board.
+A 340 :: £<b>340</b> for two people; £190 là giá một người.
+O Would you like three days without the internet? What would you do on board?
+--- lex
+cargo ship | noun | a large ship that carries goods | tàu chở hàng | a ship that carries goods | The [[cargo ship]] carried two thousand cars to Japan.
+assistant | noun | a person who helps someone in their job | trợ lý | a helper at work | The captain’s [[assistant]] answered all our questions.
+document | noun | an important paper, such as a passport | giấy tờ | an important paper | Your passport is your most important [[document]].
+port | noun | a place where ships stop | cảng | a place for ships | The ship waited in the [[port]] for two days.
+share | verb | to use something together with another person | dùng chung | use together | I [[share]] a cabin with my sister.
+shower | noun | a place where you stand under water to wash | vòi sen, phòng tắm | a place where you wash | After the trip, I needed a hot [[shower]].
+deck | noun | one of the floors of a ship | boong tàu | a floor of a ship | We sat on the top [[deck]] and looked at the sea.
+whale | noun | a very large animal that lives in the sea | cá voi | a huge sea animal | The [[whale]] was longer than our boat.
+enter | verb | to go into a place | đi vào | go into | Please knock before you [[enter]] the room.
+noisy | adjective | making a lot of noise | ồn ào | loud | The engines are so [[noisy]] that you can’t talk.
+--- lmiss
+Gap 1 – “the Northern ___”. What kind of word is it? :: a part of the ship’s name|a number|a verb :: Tên tàu, viết hoa.
+Gap 2 – “Leaves on ___ evening” :: a day|a month|a time :: on + thứ + evening.
+Gap 3 – “must be at the port by ___ p.m.” You may hear two times. You need ___. :: the time to arrive at the port|the time when the ship leaves|the time of breakfast :: by: trễ nhất là.
+Gap 4 – “Number of passengers”. The speaker may also talk about ___. :: the crew|the cabins|the weather :: Cẩn thận: thủy thủ không phải hành khách.
+Gap 5 – “a window and a ___” :: a thing in a room|a person|an adjective :: a + danh từ số ít.
+Gap 7 – “you can watch ___” :: a plural noun|a time|a number :: Không có a hay the nên là danh từ số nhiều.
+Gap 9 – “On board there is no ___” :: something that people usually want|a day|a price :: there is no + danh từ.
+Gap 10 – “Price for two people”. You may hear two prices. Which one is right? :: the price for two people|the price for one person|the first price :: Đọc kỹ chữ two people.
+--- lseg
+2 :: Why must passengers read the ship’s name carefully? :: There is another ship with a similar name.|The name is very long.|The ship has no name. :: Please don’t get on the Northern Light.
+3 :: What is wrong on some websites? :: the day|the price|the name of the port :: some old websites have the wrong day.
+4 :: What happens between seven and nine? :: The crew check the documents.|The passengers have dinner.|The ship stops at another port. :: The crew need two hours to check your documents.
+5 :: How many crew are there? :: twenty-eight|forty|twelve :: 40 người trừ 12 hành khách.
+6 :: What is “the best programme”? :: the view of the sea|a film|the captain’s story :: the best programme is outside.
+7 :: What does the cook want? :: Passengers should be on time.|Passengers should help him.|Passengers should eat less. :: The cook doesn’t like it when people are late!
+9 :: Why can’t passengers go into the engine room? :: It is not safe.|It is too small.|It is the captain’s room. :: it’s dangerous.
+10 :: How do most passengers feel on the last day? :: happy to be offline|angry about the emails|tired of the food :: love it on the third.
+--- ldic
+Lena :: Your [[ship]] is called the Northern Star.
+Lena :: The ship [[leaves]] on [[Thursday]] evening.
+Lena :: The crew need two hours to check your [[documents]].
+Lena :: Your cabin is small but [[comfortable]].
+Lena :: [[Meals]] are at the same [[time]] every day.
+Lena :: You can read, [[sleep]] and talk to the [[captain]].
+Lena :: It’s very hot and [[noisy]], and it’s [[dangerous]].
+Lena :: There’s no internet on [[board]].
+
+=== 18
+--- use
+The streets are full at 7.30 a.m. This is the [[rush]] hour. :: <b>rush hour</b>: giờ cao điểm.
+A pedestrian is a person who is ___. :: walking|driving|cycling :: <b>pedestrian</b>: người đi bộ.
+Please walk on the [[pavement]], not on the road. (p…) :: <b>pavement</b>: vỉa hè.
+A new bridge is one [[solution]] to the problem. (s…) :: <b>solution to</b>: giải pháp cho.
+Too many cars ___ traffic jams. :: cause|reduce|commute :: <b>cause</b>: gây ra.
+We want to [[reduce]] the number of cars from 500 to 300. (r…) :: <b>reduce</b>: giảm bớt.
+A train has an engine and many [[carriages]]. (carriage) :: Số nhiều: <b>carriages</b>, toa tàu.
+Suitcases and bags are ___. :: luggage|fuel|pedestrians :: <b>luggage</b>: hành lý.
+My mother [[commutes]] (commute) to the city every day. :: My mother + động từ thêm <b>-s</b>.
+If all the cars stop moving, there is a ___. :: traffic jam|platform|solution :: <b>traffic jam</b>: kẹt xe.
+Luggage is uncountable. Which is correct? :: How much luggage have you got?|How many luggages have you got?|How many luggage have you got? :: luggage không đếm được: <b>how much</b>.
+The train to Hue leaves from [[platform]] 4. (p…) :: <b>platform</b>: sân ga.
+--- gram By bus, on foot, in a taxi | Transport words and the passive · 12 questions | Little words make big mistakes. Learn by, on and in, and then meet the passive!
+R No article | **by** + vehicle · **on foot** | I go to school **by bus**. She goes **on foot**.
+R Big vehicles | **on the / a** bus, train, plane, ship | We met **on the train**.
+R Small vehicles | **in a / the** car, taxi | She left her bag **in a taxi**.
+R Passive, present | **is / are** + past participle + **by** | The bus **is used by** most students.
+Most students travel [[by]] bus. :: <b>by</b> + phương tiện, không có a hay the.
+A few people go to work ___ foot. :: on|by|in :: <b>on foot</b>: đi bộ.
+I fell asleep ___ the train. :: on|in|by :: Tàu, xe buýt, máy bay: <b>on</b>.
+He left his phone ___ a taxi. :: in|on|by :: Xe nhỏ: <b>in</b> a taxi.
+Find the mistake: “She goes to school by the bike.” :: the|by|goes :: by + phương tiện không có <b>the</b>.
+The train [[is]] used by 52% of passengers. (be) :: Bị động hiện tại: <b>is</b> used.
+These buses are [[driven]] (drive) by women. :: drive → driven: quá khứ phân từ.
+Trains are ___ by thousands of people every day. :: used|use|using :: are + quá khứ phân từ.
+50% of students use the bus. = The bus is used [[by]] 50% of students. :: Người làm hành động: <b>by</b>.
+Find the mistake: “The roads is cleaned every night.” :: is|cleaned|every :: roads số nhiều: <b>are</b>.
+Which sentence is passive? :: The tickets are sold on the bus.|The driver sells tickets.|People buy tickets on the bus. :: are + sold.
+A lot of fuel [[is]] wasted in traffic jams. (be) :: fuel không đếm được: <b>is</b> wasted.
+--- build Build your writing – Introduction and overview | Step 2: sentences · Step 3: two short paragraphs | The overview is the most important paragraph in Task 1. No overview, no good band! No numbers in it, either.
+C {"kind":"table","title":"How workers in three cities travel to work (%)","cols":["Arden","Bexton","Corley"],"rows":[["Car",21,38,61],["Metro",54,29,0],["Bus",17,24,31],["Bicycle",8,9,8]]}
+~The table compares how workers in three cities travel to work. :: Mở bài: The table compares how …
+shows = [[compares]] (when there are two or more groups, c…) :: Bảng nhiều nhóm: <b>compares</b>.
+Find the biggest number in each column. In Arden, it is the ___. :: metro|car|bus :: Arden: metro 54%.
+~Overall, the metro is the most popular in Arden. :: Overall + điều nổi bật nhất.
+Which sentence can go in the overview? :: Overall, most workers in Corley drive, while the metro is the most popular in Arden.|54% of workers in Arden use the metro.|In Corley, 31% of workers go by bus. :: Câu tổng quan không có số.
+It is also [[clear]] that few people cycle in all three cities. :: <b>It is also clear that</b> …
+How many numbers do you write in the overview? :: none|three|all of them :: Không có con số nào.
+~It is also clear that the bicycle is not popular. :: Ý nổi bật thứ hai.
+In all three cities, the bicycle is used by ___ workers. :: few|little|much :: workers đếm được: <b>few</b>.
+Why is the figure for the metro in Corley zero? You ___. :: do not explain it, because the table does not say|write that people are poor|write that the metro is dangerous :: Task 1 chỉ tả số liệu, không đoán lý do.
+--- cloze Step 3 | Put the introduction and overview together · 11 gaps
+The table [[compares]] the kinds of [[transport]] that workers in three cities [[use]] to get to their jobs.
+[[Overall]], the metro is the most [[popular]] choice in Arden, [[while]] most people in Corley [[drive]] to work. It is [[also]] clear [[that]] the bicycle is used [[by]] very [[few]] workers in all three cities.
+--- rnew The city that gave its streets back
+P <<1:Twenty years ago, Lindholm was famous for its traffic jams.>> About 90,000 people lived there, and nearly every family had two cars. <<2:In the rush hour, a three-kilometre journey took 40 minutes.>> There were few places where children could play, and old people were afraid to cross the road.
+P In 2008, the city council had an idea. <<3:It closed the main street to cars for one Sunday.>> Shopkeepers were angry, because they thought that nobody would come. <<8:However, 12,000 people came>>, and some shops sold more in one day than in a normal week. The next year, the street was closed every Sunday. In 2011, it was closed to cars for ever.
+P Many people still needed to commute, so the council had to find other solutions. <<4:It bought 60 electric buses>>, and the fare was the same for every journey: one euro. <<9:The pavements were made wider>>, and trees were planted where cars used to park. <<5:People who sold their second car received a free bicycle.>>
+P Not everybody was happy. <<10:Workers who had to carry heavy tools could not travel by bus.>> For them, the city opened two roads that only vans can use. Delivery companies now carry most of their boxes by cargo bike, which is often faster than a van.
+P Today, <<6:the number of cars in the centre is 70% lower than in 2008>>, and the air is much cleaner. The old car park behind the town hall has changed the most. <<7:It is now a garden with a small lake>>, and pedestrians stop there to feed the ducks. “We didn’t lose our streets,” says the mayor. “We got them back.”
+G Lindholm: then and now
+N The problem
+- twenty years ago, the city was famous for its traffic {1}
+- rush hour: three kilometres took {2} minutes
+N The changes
+- first step: no cars in the main street for one {3}
+- bought 60 {4} buses
+- people who sold a second car got a free {5}
+N Today
+- cars in the centre: {6} % fewer than in 2008
+- the old car park is now a {7} with a lake
+F On the first Sunday, very few people came to the main street.
+F Pedestrians have more space now than they had before.
+F The buses were a good solution for every worker.
+F The mayor of Lindholm goes to work by bicycle.
+A jams :: famous for its traffic <b>jams</b>.
+A 40 :: a three-kilometre journey took <b>40</b> minutes.
+A Sunday :: closed the main street to cars for one <b>Sunday</b>.
+A electric :: It bought 60 <b>electric</b> buses.
+A bicycle|bike :: received a free <b>bicycle</b>.
+A 70 :: 70% lower than in 2008.
+A garden :: It is now a <b>garden</b> with a small lake.
+A FALSE :: 12,000 people came: rất đông, không phải ít.
+A TRUE :: The pavements were made wider: vỉa hè rộng hơn.
+A FALSE :: Thợ mang dụng cụ nặng không đi xe buýt được.
+A NOT GIVEN :: Bài không nói thị trưởng đi làm bằng gì.
+O Would this plan work in your city? Which street would you close to cars?
+--- rlex
+be famous for | phrase | to be known by many people because of something | nổi tiếng về | well known because of | Hanoi is [[famous for]] its street food.
+cross | verb | to go from one side to the other | băng qua | go to the other side | Look left and right before you [[cross]] the road.
+council | noun | the group of people who run a city | hội đồng thành phố | the people who run a city | The city [[council]] wants to build a new park.
+shopkeeper | noun | a person who owns a small shop | chủ tiệm | a person who owns a shop | The [[shopkeeper]] opens the door at eight every morning.
+for ever | phrase | for all time | mãi mãi | for all time | Nothing lasts [[for ever]].
+solution | noun | an answer to a problem | giải pháp | an answer to a problem | There is no easy [[solution]] to this problem.
+wide | adjective | large from one side to the other | rộng | not narrow | The road is [[wide]] enough for four cars.
+heavy | adjective | that weighs a lot | nặng | not light | The box is too [[heavy]]. I can’t lift it.
+delivery | noun | the act of taking things to people’s homes | sự giao hàng | taking things to homes | There is no [[delivery]] on Sundays, so your box will come on Monday.
+pedestrian | noun | a person who is walking | người đi bộ | a person on foot | Cars must stop for every [[pedestrian]].
+feed | verb | to give food to | cho ăn | give food to | Don’t [[feed]] the animals, please.
+mayor | noun | the leader of a city | thị trưởng | the leader of a city | The [[mayor]] opened the new bridge.
+--- rtrans
+Twenty years ago, Lindholm was famous for its traffic jams. :: Hai mươi năm trước, Lindholm nổi tiếng vì nạn kẹt xe.|Hai mươi năm nay, Lindholm không còn kẹt xe.|Hai mươi năm trước, Lindholm nổi tiếng vì có nhiều đèn giao thông. :: be famous for: nổi tiếng về · traffic jam: kẹt xe.
+In the rush hour, a three-kilometre journey took 40 minutes. :: Vào giờ cao điểm, đi ba cây số mất 40 phút.|Vào giờ cao điểm, người ta đi 40 cây số trong ba phút.|Sau giờ cao điểm, đi ba cây số chỉ mất 14 phút. :: take + thời gian: mất bao lâu.
+There were few places where children could play, and old people were afraid to cross the road. :: Có rất ít chỗ cho trẻ em chơi, và người già sợ băng qua đường.|Có vài chỗ đẹp cho trẻ em chơi, và người già thích đi dạo.|Trẻ em sợ băng qua đường, nên người già phải dẫn đi. :: few: rất ít · be afraid to: sợ làm gì.
+Shopkeepers were angry, because they thought that nobody would come. :: Các chủ tiệm tức giận, vì họ nghĩ sẽ không ai tới.|Các chủ tiệm vui mừng, vì họ nghĩ ai cũng sẽ tới.|Các chủ tiệm tức giận, vì có quá nhiều người tới. :: nobody would come: sẽ không ai tới.
+Some shops sold more in one day than in a normal week. :: Một số tiệm bán trong một ngày nhiều hơn cả một tuần bình thường.|Một số tiệm bán trong một tuần nhiều hơn cả một ngày.|Một số tiệm chỉ mở cửa một ngày trong tuần. :: more … than: nhiều hơn.
+Many people still needed to commute, so the council had to find other solutions. :: Nhiều người vẫn cần đi lại để đi làm, nên hội đồng thành phố phải tìm giải pháp khác.|Nhiều người không cần đi làm nữa, nên hội đồng thành phố không tìm giải pháp.|Hội đồng thành phố vẫn phải đi làm, nên người dân tìm giải pháp khác. :: commute: đi lại hằng ngày · had to: phải.
+The pavements were made wider, and trees were planted where cars used to park. :: Vỉa hè được mở rộng, và cây được trồng ở nơi trước đây xe đậu.|Lòng đường được mở rộng, và cây bị chặt để xe đậu.|Vỉa hè hẹp lại, và xe được đậu dưới gốc cây. :: were made wider: được mở rộng · used to: trước đây từng.
+People who sold their second car received a free bicycle. :: Ai bán chiếc xe hơi thứ hai thì được tặng một chiếc xe đạp.|Ai mua chiếc xe hơi thứ hai thì được tặng một chiếc xe đạp.|Ai bán xe đạp thì được tặng một chiếc xe hơi. :: second: thứ hai · receive: nhận.
+Workers who had to carry heavy tools could not travel by bus. :: Thợ phải mang dụng cụ nặng không thể đi xe buýt.|Thợ có dụng cụ nhẹ không được đi xe buýt.|Tài xế xe buýt không thể mang dụng cụ nặng. :: who had to carry: người phải mang.
+For them, the city opened two roads that only vans can use. :: Thành phố mở cho họ hai con đường chỉ dành cho xe tải nhỏ.|Thành phố mở cho họ hai bãi đậu xe tải nhỏ.|Thành phố cấm xe tải nhỏ trên hai con đường. :: only: chỉ · van: xe tải nhỏ.
+Delivery companies now carry most of their boxes by cargo bike, which is often faster than a van. :: Các công ty giao hàng nay chở phần lớn thùng hàng bằng xe đạp thồ, thường nhanh hơn xe tải nhỏ.|Các công ty giao hàng nay chở mọi thùng hàng bằng xe tải nhỏ, thường nhanh hơn xe đạp.|Các công ty giao hàng nay bán xe đạp thồ vì nó chậm hơn xe tải nhỏ. :: most of: phần lớn · faster than: nhanh hơn.
+The number of cars in the centre is 70% lower than in 2008. :: Số xe hơi ở trung tâm thấp hơn 70% so với năm 2008.|Số xe hơi ở trung tâm cao hơn 70% so với năm 2008.|Năm 2008, trung tâm có 70 chiếc xe hơi. :: lower than: thấp hơn.

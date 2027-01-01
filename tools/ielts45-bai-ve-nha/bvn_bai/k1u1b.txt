@@ -1,0 +1,86 @@
+=== 3
+--- build Build your writing – Lumera | Step 2: sentences · Step 3: an introduction and an overview · the Lumera bar chart | The introduction says what the chart is about. The overview says what is most important. No numbers yet!
+C bar | What people like most about Lumera | Free health care,44,🏥 ; Safe streets,23,🚶 ; The beaches,16,🏖️ ; Shopping,12,🛍️ ; The nightlife,5,🌙
+~The bar chart illustrates what people like most about Lumera. :: Công thức 8: The bar chart illustrates + what/why/how.
+The task says “the reason why people move”. You can write “[[why]] people move”. :: illustrates + <b>why</b> + chủ ngữ + động từ.
+~Overall, free health care is the most popular answer. :: Công thức 9: Overall, … the most …
+~It is also clear that few people choose the nightlife. :: <b>It is also clear that</b> + câu hoàn chỉnh.
+Overall, health care is the most popular answer, while the nightlife is the [[least]] popular. :: Trái với the most là <b>the least</b>.
+Which sentence can go in an overview? :: Overall, health care is the most popular answer.|Health care accounts for 44% of the answers.|44% of people like health care and 5% like the nightlife. :: Overview nói ý chính, không có con số.
+Which introduction is better? The task: “The bar chart below shows the percentage of people who give each reason.” :: The bar chart illustrates the reasons why people like Lumera.|The bar chart below shows the percentage of people who give each reason.|I think Lumera is a good place. :: Viết lại bằng từ của mình, không chép đề.
+Find the mistake: “The bar chart illustrate what people like about Lumera.” :: illustrate|people|about :: The bar chart = it: <b>illustrates</b>.
+the thing that most people choose = the most ___ answer :: popular|expensive|diverse :: Nhiều người chọn nhất: <b>the most popular</b>.
+~The nightlife is the least popular thing about the city. :: the least + tính từ: ít … nhất.
+--- cloze Step 3 | Put the introduction and overview together · 10 gaps
+The bar chart [[illustrates]] [[what]] the [[citizens]] of Lumera like [[most]] about their city.
+[[Overall]], free health care is the [[highest]] figure on the chart, [[while]] the nightlife has the [[lowest]]. It is also clear [[that]] people care about their health and their safety [[more]] than about shopping.
+--- para Your turn: introduction and overview | 30
+C bar | Why students choose Alderbay for their studies | Low rent,39,🏠 ; Good teachers,27,👩‍🏫 ; Safe streets,18,🚶 ; The beach,11,🏖️ ; Diverse food,5,🍲
+T The bar chart below shows the percentage of students who give each reason for choosing Alderbay. Write an introduction and an overview. Do not write any numbers.
+S Introduction | **The bar chart illustrates why** … | 12
+S Overview | **Overall,** … **while** … **It is also clear that** … | 20
+K You did not copy the task
+K You wrote about the highest and the lowest figure
+K There are no numbers
+M The bar chart illustrates why students choose to study in Alderbay. / Overall, low rent is the most common reason, while diverse food is the least common. It is also clear that good teachers are more important to students than the beach.
+
+=== 2
+--- rlex
+share | verb | to use or live in something with other people | dùng chung, ở chung | use together | I [[share]] a flat with two friends.
+newcomer | noun | a person who has just arrived in a place | người mới đến | a new person in town | She is a [[newcomer]], so she doesn’t know the streets.
+accommodation | noun | a place where you live or stay | chỗ ở | a place to live | The city has very little cheap [[accommodation]].
+stranger | noun | a person you do not know | người lạ | someone you don’t know | Never give your phone number to a [[stranger]].
+available | adjective | free for you to use | còn trống, có sẵn | free to use | Two rooms are [[available]] on the first floor.
+fully equipped | phrase | having all the things that you need | đầy đủ tiện nghi | with everything you need | The kitchen is [[fully equipped]]. You don’t need to buy anything.
+spend time | phrase | to use your time doing something | dành thời gian | be together for some time | They [[spend time]] together every evening.
+chore | noun | a small job at home | việc nhà | housework | Washing the dishes is my least favourite [[chore]].
+in return | phrase | as an exchange for something | đổi lại | to give something back | He fixed my bike, and [[in return]] I cooked him dinner.
+worried | adjective | not relaxed because you think of problems | lo lắng | not relaxed | My parents were [[worried]] when I came home late.
+--- rnew A spare room and a hot dinner
+P <<1:Three years ago, Ella Brandt was 78 years old>> and lived alone in a big house in the town of Norrby. Her children lived far away, and <<8:some days she did not speak to anyone>>. At the same time, hundreds of students were looking for accommodation near the university. There were <<2:only 200 rooms available for 900 students>>.
+P A young teacher called Sami Okoro had an idea. He started a project called “Two Doors”. <<3:Older people who have an empty bedroom>> can share their home with a student. <<9:The student does not pay any rent.>> In return, he or she must <<4:spend eight hours a week with the owner>>. They can cook together, go for a walk or do small chores.
+P Ella was one of the first owners. “My son was worried,” she remembers. “He said, ‘Mum, you can’t give your key to a stranger!’” So the project team made some rules. <<5:First, the owner and the student meet three times in a café.>> Then they live together for two weeks. After that, <<10:both of them decide: yes or no>>.
+P Ella’s student is Marek, a newcomer from Poland. His room is small, but the kitchen is fully equipped, and <<6:the garden is his favourite place in the house>>. Marek fixed Ella’s old radio, and he taught her to make video calls. Now she talks to her grandchildren every Sunday. Ella taught Marek to cook. “When I arrived, I could only make tea!” he laughs.
+P Today, <<7:64 students live in the homes of older people in Norrby>>. Life there is more relaxed than in a student hostel, they say, because nobody has a party on a Tuesday night. <<12:Two other towns will start the same project next year.>>
+G The “Two Doors” project
+N The start
+- Ella Brandt: lived alone at the age of {1}
+- not enough rooms: only {2} for 900 students
+N How it works
+- older people have an empty {3}
+- the student spends {4} hours a week with the owner
+- first meetings: three times, in a {5}
+N Marek and the project today
+- Marek’s favourite place: the {6}
+- number of students in the project: {7}
+F Before the project, Ella was sometimes alone for a whole day.
+F The student pays a low rent every month.
+F The student and the owner can both say no after two weeks.
+F Marek studies music at the university.
+F The project is growing.
+A 78 :: Ella Brandt was <b>78</b> years old.
+A 200 :: only <b>200</b> rooms available for 900 students.
+A bedroom :: Older people who have an empty <b>bedroom</b>.
+A eight|8 :: spend <b>eight</b> hours a week with the owner.
+A café|cafe :: meet three times in a <b>café</b>.
+A garden :: the <b>garden</b> is his favourite place.
+A 64 :: <b>64</b> students live in the homes of older people.
+A TRUE :: some days she did not speak to anyone = alone for a whole day.
+A FALSE :: The student does not pay any rent: không trả đồng nào.
+A TRUE :: both of them decide: yes or no = cả hai đều có thể nói không.
+A NOT GIVEN :: Bài không nói Marek học ngành gì.
+A TRUE :: Two other towns will start the same project = dự án đang lớn lên.
+O Would you like to live with an older person? What would you teach each other?
+--- rtrans
+Her children lived far away, and some days she did not speak to anyone. :: Các con bà sống xa, và có những ngày bà không nói chuyện với ai.|Các con bà sống gần, nhưng có những ngày bà không muốn nói chuyện.|Các con bà sống xa, và ngày nào bà cũng nói chuyện với họ. :: far away: ở xa · not … anyone: không ai cả.
+At the same time, hundreds of students were looking for accommodation near the university. :: Cùng lúc đó, hàng trăm sinh viên đang tìm chỗ ở gần trường đại học.|Cùng lúc đó, một trăm sinh viên đang tìm việc làm gần trường đại học.|Có lúc, hàng trăm sinh viên phải rời trường đại học. :: hundreds of: hàng trăm · look for: tìm.
+Older people who have an empty bedroom can share their home with a student. :: Người lớn tuổi có phòng ngủ trống có thể cho một sinh viên ở chung nhà.|Người lớn tuổi có thể bán phòng ngủ trống cho một sinh viên.|Sinh viên có phòng ngủ trống có thể mời người lớn tuổi tới ở. :: who have …: bổ nghĩa cho older people · share: ở chung.
+In return, he or she must spend eight hours a week with the owner. :: Đổi lại, bạn ấy phải dành tám giờ mỗi tuần cho chủ nhà.|Đổi lại, bạn ấy phải trả tiền tám tuần cho chủ nhà.|Sau khi trở về, bạn ấy có thể gặp chủ nhà tám giờ mỗi ngày. :: in return: đổi lại · spend time with: dành thời gian với.
+They can cook together, go for a walk or do small chores. :: Họ có thể nấu ăn cùng nhau, đi dạo hoặc làm vài việc nhà nhỏ.|Họ phải nấu ăn, đi bộ và làm hết việc nhà.|Họ có thể nấu ăn cùng nhau, đi chợ hoặc mua sắm vài món nhỏ. :: can: có thể, không bắt buộc · chores: việc nhà.
+He said, “Mum, you can’t give your key to a stranger!” :: Anh ấy nói: “Mẹ ơi, mẹ không thể đưa chìa khóa cho người lạ được!”|Anh ấy nói: “Mẹ ơi, mẹ đừng làm mất chìa khóa của người lạ!”|Anh ấy nói: “Mẹ ơi, mẹ nên đưa chìa khóa cho người lạ!” :: stranger: người lạ · can’t ở đây là “không được”.
+First, the owner and the student meet three times in a café. :: Đầu tiên, chủ nhà và sinh viên gặp nhau ba lần ở quán cà phê.|Đầu tiên, chủ nhà và ba sinh viên gặp nhau ở quán cà phê.|Chủ nhà gặp sinh viên lần đầu lúc ba giờ ở quán cà phê. :: three times: ba lần, không phải ba giờ.
+After that, both of them decide: yes or no. :: Sau đó, cả hai người cùng quyết định: có hoặc không.|Sau đó, chủ nhà quyết định một mình: có hoặc không.|Sau đó, một trong hai người phải nói có. :: both of them: cả hai người.
+His room is small, but the kitchen is fully equipped, and the garden is his favourite place in the house. :: Phòng cậu ấy nhỏ, nhưng bếp đầy đủ đồ dùng, và khu vườn là nơi cậu ấy thích nhất trong nhà.|Phòng cậu ấy nhỏ, bếp cũng không có gì, nhưng cậu ấy thích khu vườn.|Phòng cậu ấy lớn, bếp đầy đủ đồ dùng, và cậu ấy thích làm vườn. :: fully equipped: đầy đủ đồ dùng · favourite: yêu thích nhất.
+Marek fixed Ella’s old radio, and he taught her to make video calls. :: Marek sửa chiếc radio cũ của Ella và dạy bà gọi video.|Marek mua cho Ella một chiếc radio và dạy bà quay phim.|Ella sửa chiếc radio cũ của Marek và dạy cậu gọi video. :: fix: sửa · teach someone to do: dạy ai làm gì.
+Life there is more relaxed than in a student hostel, because nobody has a party on a Tuesday night. :: Cuộc sống ở đó thư thả hơn ở ký túc xá, vì không ai mở tiệc vào tối thứ ba.|Cuộc sống ở ký túc xá thư thả hơn, vì tối thứ ba nào cũng có tiệc.|Cuộc sống ở đó vui hơn ở ký túc xá, vì ai cũng mở tiệc vào tối thứ ba. :: more relaxed than: thư thả hơn · nobody: không ai.
+Two other towns will start the same project next year. :: Năm sau, hai thị trấn khác sẽ bắt đầu dự án giống như vậy.|Năm ngoái, hai thị trấn khác đã bắt đầu dự án giống như vậy.|Năm sau, thị trấn này sẽ bắt đầu hai dự án khác. :: two other towns: hai thị trấn khác · the same: giống vậy.

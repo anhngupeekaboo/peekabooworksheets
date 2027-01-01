@@ -1,0 +1,284 @@
+=== 28
+--- use
+Sales increased from 50 to 300. They went ___. :: up|down|away :: <b>increase</b>: tăng.
+The number [[rose]] (rise) from 20 to 45 last year. :: rise → <b>rose</b>: tăng lên.
+The opposite of “increase” is [[decrease]]. (d…) :: <b>decrease</b>: giảm.
+Sales [[fell]] (fall) in August because of the rain. :: fall → <b>fell</b>: giảm xuống.
+The number was 300 in March and 300 in April. It ___. :: remained stable|reached a peak|fell sharply :: <b>remain stable</b>: giữ nguyên.
+The highest point on a graph is the [[peak]]. (p…) :: <b>peak</b>: đỉnh.
+“Gradually” means ___. :: a little at a time|suddenly|never :: <b>gradually</b>: dần dần.
+The price went from £10 to £90 in one day. It rose [[sharply]]. (sharp) :: sharp → <b>sharply</b>: mạnh, đột ngột.
+Cars and vans are [[vehicles]] (vehicle). :: Số nhiều: <b>vehicles</b>.
+A reliable van ___. :: starts every morning|stops every week|is always new :: <b>reliable</b>: đáng tin cậy.
+The umbrella is a simple but useful [[invention]]. (invent) :: invent → <b>invention</b>.
+Farmers depend ___ the weather. :: on|of|in :: <b>depend on</b>: phụ thuộc vào.
+--- gram Two ways to say “it went up” | Trend verbs, nouns and adverbs · 12 questions | Verb + adverb, or adjective + noun? Learn to say one thing in two ways!
+R Verb + adverb | rose **sharply** · fell **gradually** | Sales **rose sharply** in May.
+R Adjective + noun | a **sharp rise** · a **gradual fall** | There was **a sharp rise in** sales.
+R How much | **by** 50 · **from** 50 **to** 100 | It rose **by** 50, **from** 50 **to** 100.
+R The top | **reached a peak of** / **at** | Sales **reached a peak of** 2,000.
+The number fell [[gradually]] (gradual) between 2010 and 2020. :: Sau động từ cần trạng từ: <b>gradually</b>.
+There was a ___ rise in the number of visitors. :: sharp|sharply|sharpness :: Trước danh từ cần tính từ: <b>sharp</b>.
+Sales rose [[by]] 20, from 80 to 100. :: Mức chênh lệch: <b>by</b>.
+Sales rose from 80 ___ 100. :: to|by|at :: from … <b>to</b> …
+There was a slight [[increase]] in the price. (the price increased slightly) :: a slight <b>increase</b> in …
+The number reached a peak [[of]] 240 in July. :: reach a peak <b>of</b> + số.
+Find the mistake: “The price was increased sharp.” :: sharp|price|The :: Sau động từ: <b>sharply</b>.
+Find the mistake: “There was a sharply fall in sales.” :: sharply|fall|in :: Trước danh từ: <b>sharp</b>.
+Sales decreased gradually. = There was a [[gradual]] decrease in sales. :: gradually → <b>gradual</b>.
+The figure was 40 every year. It [[remained]] (remain) stable. :: remain → <b>remained</b> stable.
+From 50 to 100 means that the number ___. :: doubled|fell|remained stable :: double: tăng gấp đôi.
+There was a fall [[in]] the number of old vans. :: a fall / rise <b>in</b> + danh từ.
+--- build Build your writing – A bike shop’s year | Step 2: sentences · Step 3: a paragraph | A line graph tells a story: it begins, something happens, and it ends. Find the three most important moments first.
+C {"kind":"line","unit":"","title":"Bikes sold at Mill Street bike shop","x":[2019,2020,2021,2022,2023,2024,2025],"series":[["Bikes",[200,210,400,520,520,380,300]]]}
+~The line graph shows how many bikes a shop sold. :: Mở bài: The line graph shows how many …
+Overall, the number of bikes [[rose]] (rise) between 2019 and 2025, although it fell at the end. :: 200 tới 300: nhìn chung là tăng.
+In 2020, the number rose ___. :: slightly|sharply|by 210 :: 200 tới 210: tăng nhẹ.
+~The number rose sharply from 210 to 400 in 2021. :: rose sharply from … to …
+The figure reached a [[peak]] of 520 in 2022. (p…) :: reach a <b>peak</b> of.
+In 2023, it ___ at 520. :: remained stable|fell gradually|doubled :: 520 và 520: giữ nguyên.
+~After that, the figure fell to 300 in 2025. :: fell to + con số cuối.
+Between 2023 and 2024, the number fell [[by]] 140. :: 520 trừ 380 = 140: <b>by</b>.
+Find the mistake: “There was a fall of the number of bikes.” :: of the|was|bikes :: a fall <b>in</b> the number.
+Which sentence has the right preposition? :: The number fell from 520 to 380.|The number fell at 520 in 380.|The number fell by 520 to 380. :: from … to …
+--- cloze Step 3 | Put the paragraph together · 13 gaps
+The line graph [[shows]] how [[many]] bikes a shop on Mill Street sold from 2019 to 2025. [[Overall]], the number increased, [[although]] it fell in the last two years.
+In 2020, the figure rose [[slightly]], [[from]] 200 to 210. A new bike path opened the next year, and there was a [[sharp]] rise [[in]] sales. The number reached a [[peak]] of 520 in 2022, and it [[remained]] stable in 2023. After that, sales [[fell]] [[by]] 220 in two years. The owner was not worried. Bikes last for years, he said, but they always need [[repairs]]!
+--- lex
+line graph | noun | a picture with a line that shows numbers over time | biểu đồ đường | a picture of numbers over time | The [[line graph]] shows the temperature for each month.
+playground | noun | a place where children can play outside | sân chơi | a place for children to play | The [[playground]] has a new slide.
+customer | noun | a person who buys something | khách hàng | a person who buys things | A [[customer]] bought twenty ice creams.
+sales | noun | the number of things that a shop sells | doanh số | how much you sell | Our [[sales]] are higher in summer.
+guess | verb | to give an answer when you are not sure | đoán | answer without knowing | Can you [[guess]] how old I am?
+go up | phrasal verb | to increase | tăng | increase | The prices will [[go up]] next month.
+hot chocolate | noun | a warm sweet drink | sô cô la nóng | a warm sweet drink | On cold days, I drink a cup of [[hot chocolate]].
+panic | verb | to become very worried and afraid | hoảng sợ | be very worried | Don’t [[panic]]! We still have ten minutes.
+van | noun | a small lorry | xe tải nhỏ | a small lorry | He sells flowers from a white [[van]].
+noise | noun | loud sounds | tiếng ồn | loud sounds | The children are making a lot of [[noise]].
+--- lmiss
+The notes say January, March, May, July, December. The speaker will also talk about ___. :: other months, such as April|only these five months|only summer :: Có tháng không hỏi, coi chừng ghi nhầm.
+Gap 1 – “January ___” :: a number|a name|a place :: Số kem bán được.
+Gap 4 – July may be the peak, so the number is probably ___. :: the highest|the lowest|zero :: Đỉnh là số cao nhất.
+Gap 6 – “a new ___ opened near the van” :: a place|a person|a number :: opened: nơi nào đó mở cửa.
+Gap 7 – “sales fell because of ___” :: a noun|a verb|a sentence :: because of + danh từ.
+Gap 8 – “sales decreased ___” :: an adverb|a noun|a number of people :: Sau động từ decreased là trạng từ.
+--- lseg
+0 :: Who made the line graph? :: Marco’s daughter|Marco’s mother|a customer :: so she made one about my van.
+1 :: What does Marco joke about January? :: His mother was his best customer.|He ate all the ice cream.|He slept all month. :: my mother bought half of them.
+3 :: What happened when the sun came out? :: Marco was too busy to eat.|Marco closed the van.|Sales fell. :: I didn’t have time to eat my lunch!
+4 :: What was strange about one man? :: He bought twenty ice creams for himself.|He paid too much.|He came every day. :: he was alone.
+5 :: Why did sales fall in August? :: The weather was bad.|The price was too high.|The van was broken. :: It rained for three weeks.
+6 :: How did sales change in autumn? :: slowly down|quickly up|not at all :: decreased gradually, a little less every week.
+7 :: Why did ice cream sales go up in December? :: People came for hot drinks.|It was sunny.|The price was lower. :: People came for a warm drink, and they often bought an ice cream …
+8 :: What is Marco’s lesson? :: Try something new when things go wrong.|Never sell ice cream in winter.|Stop when the line goes down. :: don’t panic. Change something!
+--- ldic
+Marco :: In January, I [[sold]] only 50 ice creams in the [[whole]] month.
+Marco :: A new [[playground]] opened next to my van.
+Marco :: In April, it remained [[stable]], at about 300.
+Marco :: Sales [[rose]] [[sharply]], and in May I sold 800.
+Marco :: I hoped that August would be [[even]] better.
+Marco :: It wasn’t the [[price]]. It was the rain.
+Marco :: So I had to [[think]] of something new.
+Marco :: The old one isn’t [[reliable]].
+
+=== 29
+--- gram Repair your test | Opinion essays · 14 questions | You have finished Mock test 2. Before you write again, find the mistakes that cost the most points.
+R agree | agree **with** + noun · agree **that** + sentence | I agree **with** this view.
+R reason | The reason is **that** … | The main reason is **that** streets are safer.
+R should | **should** + verb | Cities **should build** more paths.
+R Some people | always plural | Some people **think** that …
+Find the mistake: “I am completely agree with this view.” :: am|with|view :: agree là động từ: bỏ <b>am</b>.
+Find the mistake: “Some people thinks that cars are useful.” :: thinks|cars|useful :: Some people số nhiều: <b>think</b>.
+Find the mistake: “The main reason is because the air is dirty.” :: because|main|air :: The reason is <b>that</b> …
+Find the mistake: “Cities should to close some streets.” :: to|should|some :: should + nguyên mẫu, không có <b>to</b>.
+Find the mistake: “If there will be fewer cars, children can play outside.” :: will be|can|outside :: Sau If: <b>are</b>.
+Find the mistake: “Cars are more noisier than bicycles.” :: more|than|are :: noisier đã là so sánh hơn.
+I agree [[that]] city centres should be closed to cars. :: agree <b>that</b> + câu.
+There are ___ cars in the centre on Sundays. :: fewer|less|little :: cars đếm được: <b>fewer</b>.
+Instead of [[driving]] (drive), people can take the bus. :: instead of + <b>V-ing</b>.
+The air is dirty [[because]] of the traffic. (b…) :: because of + danh từ.
+In recent years, traffic [[has become]] (become) worse. :: In recent years: hiện tại hoàn thành.
+Streets are [[closed]] (close) to cars on Sundays. :: Bị động: are <b>closed</b>.
+Some people may say that buses are slow. ___, they can use a bus lane. :: However|Because|Although :: Trả lời ý bên kia: <b>However,</b>
+Which conclusion is correct? :: In conclusion, I agree that cars should stay outside the centre.|In conclusion, I agree cars stay outside should.|In conclusion, I am agree with cars. :: agree that + câu.
+--- build Build your writing – A stronger Body 2 | Step 2: sentences · Step 3: Body 2 and a conclusion | Many students lose points in Body 2 because they have no example and no answer to the other side. Practise both now!
+~Another reason is that cars make the air dirty. :: Mở thân bài 2.
+This is [[because]] most cars still use petrol. (b…) :: This is <b>because</b> …
+Which example fits “cars make the air dirty”? :: For example, my eyes hurt when I walk along the main road in the rush hour.|For example, my father’s car is red.|For example, my school has a big garden. :: Ví dụ về không khí bẩn mới khớp ý.
+~Some people may say that shops need customers with cars. :: Nêu ý bên kia.
+~However, pedestrians also buy things, and they walk past more shops. :: Trả lời ý bên kia.
+Old people who cannot walk far can take a small [[electric]] bus. (e…) :: <b>electric bus</b>: xe buýt điện.
+What does “the other side” mean in an essay? :: an opinion that is different from yours|the back of the paper|the end of the street :: Ý kiến ngược với ý mình.
+~City councils should build more paths for cyclists. :: Lời khuyên với should.
+In the conclusion, “I agree because it makes cities safer and [[cleaner]].” (clean) :: So sánh hơn: <b>cleaner</b>.
+Which one is a complete sentence? :: If cities close some streets, the air will be cleaner.|If cities close some streets.|Because the air is dirty. :: Câu If phải có vế chính.
+--- cloze Step 3 | Put Body 2 and the conclusion together · 14 gaps
+[[Another]] reason is [[that]] cars make the air dirty and the streets noisy. This is [[because]] most of them still use petrol. For example, I [[live]] near a main road, and we cannot [[open]] our windows during the rush [[hour]]. Some people [[may]] say that shops will [[lose]] customers. [[However]], people who walk see more shops than people who drive, [[so]] they often spend more.
+In [[conclusion]], I completely agree with this [[view]] because city centres without cars are safer and [[cleaner]]. Councils [[should]] close the busiest streets first.
+--- para Your turn: a better Body 2 | 60
+T Some people think that cars should not be allowed in city centres. To what extent do you agree or disagree?</p><p>Look at your test. Write <b>Body 2</b> again, and make it stronger.
+S Second reason | **Another reason is that** … **This is because** … | 20
+S Example | **For example,** … | 15
+S The other side and your answer | **Some people may say that** … **However,** … | 25
+K You gave a new example from your own life
+K “However” answers the other side
+K You checked <b>agree, should, fewer / less</b>
+M Another reason is that there is not enough space for cars. This is because most city centres were built a long time ago, when people used horses. For example, the streets near my school are so narrow that two cars cannot pass each other. Some people may say that they need their car to carry heavy shopping. However, many shops now bring heavy things to people’s homes, so nobody has to drive into the centre.
+--- rnew The bus that comes when you call
+P The village of Ashby Hill has 300 residents and one bus stop. <<1:For many years, a large bus came there twice a day>>, and it was nearly always empty. In 2017, the bus company decided to stop the service because it was losing money. People who did not drive had a problem. <<2:The nearest doctor was 14 kilometres away.>>
+P <<8:Martin Cole had driven the bus for 22 years, and he lost his job on the last day of the service.>> While he was having dinner that evening, his daughter Ivy asked a simple question. “When you need a taxi, you call it. Why can’t people call a bus?” Ivy was sixteen, and she liked computers.
+P In the following weeks, <<3:Ivy wrote a small computer program.>> People phoned a number or sent a message before nine o’clock in the evening, and they said where they wanted to go and when. During the night, the program put all the journeys together and <<4:planned the shortest route for the next day>>. Martin sold his car and <<9:bought a used minibus with sixteen seats>>.
+P At first, some residents were not sure. They had to plan their day in advance, and <<5:older people did not like talking to a machine>>. So Martin answered the phone himself. The service started with 15 passengers a week. <<10:After a year, there were 190.>> A journey cost £2, the same as on the old bus.
+P The minibus became more than a vehicle. <<6:Martin brought medicine to people who were ill>>, and he once carried a wedding cake on his knees while his brother was driving. Four other villages asked the Coles for help, and today <<11:the program plans journeys for 23 villages>>.
+P A large company wanted to buy the program in 2021. Ivy, who was studying engineering at university, said no. <<7:Instead of selling it, she gave it free to every village>> that wanted it. “We didn’t invent the bus,” she says. “We only taught it to listen.”
+G The bus that comes when you call
+N The problem
+- a large bus came to the village {1} a day
+- the nearest {2} was 14 kilometres away
+N The solution
+- Ivy wrote a computer {3}
+- at night, it planned the shortest {4}
+- some older people did not like talking to a {5}
+N The results
+- Martin also took {6} to people who were ill
+- Ivy gave the program {7} to other villages
+F Martin stopped working because he wanted to help his daughter.
+F The minibus was new when Martin bought it.
+F The number of passengers increased in the first year.
+F Today, more than twenty villages use the program.
+F Ivy works for a large bus company now.
+A twice :: a large bus came there <b>twice</b> a day.
+A doctor :: The nearest <b>doctor</b> was 14 kilometres away.
+A program :: Ivy wrote a small computer <b>program</b>.
+A route :: planned the shortest <b>route</b>.
+A machine :: did not like talking to a <b>machine</b>.
+A medicine :: Martin brought <b>medicine</b> to people who were ill.
+A free :: she gave it <b>free</b> to every village.
+A FALSE :: Ông mất việc vì hãng ngưng tuyến xe, không phải tự nghỉ.
+A FALSE :: a used minibus: xe đã qua sử dụng.
+A TRUE :: Từ 15 lên 190 khách một tuần.
+A TRUE :: 23 villages.
+A NOT GIVEN :: Bài chỉ nói cô từng học kỹ sư và từ chối bán, không nói cô đang làm ở đâu.
+O Would this kind of bus be useful where you live? Who would use it?
+--- rlex
+resident | noun | a person who lives in a place | cư dân | a person who lives there | Every [[resident]] of the street came to the party.
+service | noun | something that a company does for people, such as buses | dịch vụ | a bus or train that you can use | There is no bus [[service]] after eleven at night.
+lose money | phrase | to get less money than you pay | bị lỗ | the opposite of make a profit | If nobody buys tickets, the company will [[lose money]].
+message | noun | words that you send to someone | tin nhắn | words that you send | I sent you a [[message]], but you didn’t answer.
+in advance | phrase | before something happens | trước | before it happens | You have to book the ticket [[in advance]].
+route | noun | the way from one place to another | tuyến đường | the way to a place | The driver chose the shortest [[route]].
+used | adjective | not new; another person had it before | đã qua sử dụng | second-hand | He bought a [[used]] car because it was cheaper.
+minibus | noun | a small bus | xe buýt nhỏ | a small bus | Twelve of us travelled in one [[minibus]].
+medicine | noun | something that you take when you are ill | thuốc | what ill people take | Take this [[medicine]] after meals.
+ill | adjective | not well | bệnh | not well | She was [[ill]], so she stayed in bed.
+engineering | noun | the study of how to build machines, roads and so on | ngành kỹ thuật | the study of building things | My cousin studies [[engineering]] and wants to build bridges.
+teach | verb | to help someone to learn | dạy | help someone to learn | Can you [[teach]] me how to swim?
+--- rtrans
+For many years, a large bus came there twice a day, and it was nearly always empty. :: Suốt nhiều năm, một chiếc xe buýt lớn tới đó hai lần một ngày, và gần như lúc nào cũng trống.|Suốt nhiều năm, một chiếc xe buýt lớn tới đó hai ngày một lần, và lúc nào cũng đông.|Hai năm trước, một chiếc xe buýt lớn tới đó và không bao giờ trống. :: twice a day: hai lần một ngày · nearly always: gần như luôn luôn.
+In 2017, the bus company decided to stop the service because it was losing money. :: Năm 2017, hãng xe buýt quyết định ngưng tuyến này vì đang bị lỗ.|Năm 2017, hãng xe buýt quyết định mở tuyến này để kiếm tiền.|Năm 2017, hãng xe buýt bị mất trộm tiền nên phải dừng xe. :: lose money: bị lỗ.
+People who did not drive had a problem. :: Những người không lái xe gặp khó khăn.|Những người lái xe gặp khó khăn.|Người dân không muốn lái xe vì có vấn đề. :: who did not drive: những người không lái xe.
+While he was having dinner that evening, his daughter Ivy asked a simple question. :: Tối đó, trong lúc ông đang ăn tối, con gái Ivy hỏi một câu đơn giản.|Tối đó, trước khi ăn tối, ông hỏi con gái Ivy một câu đơn giản.|Tối đó, con gái Ivy nấu bữa tối và trả lời câu hỏi của ông. :: while he was having dinner: trong lúc ông đang ăn tối.
+“When you need a taxi, you call it. Why can’t people call a bus?” :: “Khi cần taxi, ba gọi nó. Sao người ta không thể gọi xe buýt?”|“Khi cần xe buýt, ba gọi taxi. Sao người ta không đi bộ?”|“Khi taxi cần ba, nó gọi. Sao xe buýt không gọi?” :: call: gọi.
+People phoned a number or sent a message before nine o’clock in the evening, and they said where they wanted to go and when. :: Mọi người gọi điện hoặc nhắn tin trước chín giờ tối, và nói họ muốn đi đâu, lúc nào.|Mọi người gọi điện hoặc nhắn tin sau chín giờ tối, và hỏi xe buýt đang ở đâu.|Mọi người phải tới bến trước chín giờ tối để nói muốn đi đâu. :: before: trước · where … and when: đi đâu và lúc nào.
+They had to plan their day in advance, and older people did not like talking to a machine. :: Họ phải lên kế hoạch trước cho cả ngày, và người lớn tuổi không thích nói chuyện với máy.|Họ không cần lên kế hoạch, vì người lớn tuổi thích nói chuyện với máy.|Họ phải trả tiền trước, và người lớn tuổi không thích đi xe. :: in advance: trước.
+A journey cost £2, the same as on the old bus. :: Một chuyến đi giá 2 bảng, bằng với xe buýt cũ.|Một chuyến đi giá 2 bảng, rẻ hơn xe buýt cũ.|Một chuyến đi đắt gấp 2 lần xe buýt cũ. :: the same as: bằng, giống như.
+The minibus became more than a vehicle. :: Chiếc xe buýt nhỏ không còn chỉ là một phương tiện đi lại.|Chiếc xe buýt nhỏ trở thành nhiều chiếc xe.|Chiếc xe buýt nhỏ lớn hơn các phương tiện khác. :: more than: hơn cả, không chỉ là.
+Instead of selling it, she gave it free to every village that wanted it. :: Thay vì bán, cô tặng miễn phí cho mọi ngôi làng muốn dùng.|Cô bán nó cho mọi ngôi làng rồi tặng thêm một chiếc xe.|Thay vì tặng, cô bán nó cho mọi ngôi làng với giá rẻ. :: instead of: thay vì · free: miễn phí.
+“We didn’t invent the bus,” she says. “We only taught it to listen.” :: “Chúng tôi không phát minh ra xe buýt,” cô nói. “Chúng tôi chỉ dạy nó biết lắng nghe.”|“Chúng tôi phát minh ra xe buýt,” cô nói, “và dạy mọi người lái nó.”|“Chúng tôi không mua xe buýt,” cô nói. “Chúng tôi chỉ nghe tiếng của nó.” :: invent: phát minh · teach … to listen: dạy … biết lắng nghe.
+
+=== 30
+--- gram The whole course in 14 questions | Grammar from Units 1–4 · 14 questions | One question for each big idea of this course. How many can you get without looking back?
+R Unit 1 | 40% **of people live** … · the number **who** … | **30% of residents live** there.
+R Unit 2 | One advantage **of living** … | In the past, people **had** little money.
+R Unit 3 | **twice as** high **as** · the **highest** | The bus is **the most** popular.
+R Unit 4 | **have become** · **was invented** · **If** … **will** | **If** you repair it, it **will** work.
+35% of residents [[live]] (live) near the harbour. :: 35% of + số nhiều: <b>live</b>.
+The percentage of people who cycle ___ 12%. :: is|are|have :: The percentage số ít: <b>is</b>.
+One advantage of [[working]] (work) at home is that you save time. :: of + <b>V-ing</b>.
+In the past, few families [[had]] (have) a car. :: In the past: <b>had</b>.
+She is not ___ rich as her brother, but she is happier. :: as|more|than :: not <b>as</b> … as.
+The metro is the [[fastest]] (fast) way to the airport. :: So sánh nhất: the <b>fastest</b>.
+There is [[less]] traffic on Sundays. (not as much) :: traffic không đếm được: <b>less</b>.
+The umbrella bag was [[invented]] (invent) by two students. :: Bị động quá khứ: was <b>invented</b>.
+Phones [[have become]] (become) cheaper in recent years. :: in recent years: hiện tại hoàn thành.
+If we repair more things, we ___ less rubbish. :: will have|had|having :: Vế chính: <b>will</b>.
+He was cleaning the lamp when it [[broke]] (break). :: Việc ngắn xen vào: <b>broke</b>.
+Sales rose ___ in May. :: sharply|sharp|a sharp :: Sau động từ: trạng từ <b>sharply</b>.
+Find the mistake: “Although it is old, but it works.” :: but|old|works :: Although không đi với <b>but</b>.
+Find the mistake: “People which live here are friendly.” :: which|live|friendly :: Người: <b>who</b>.
+--- build Build your writing – Check it like an examiner | Step 2: sentences · Step 3: repair an essay | You can write a whole essay now. The last skill is checking. An examiner looks at four things: ideas, order, words and grammar.
+Which question do you ask FIRST when you check an essay? :: Did I answer the question?|Is my handwriting nice?|Did I use long words? :: Trả lời đúng đề là quan trọng nhất.
+~I left three minutes at the end to check my essay. :: Để dành ba phút cuối để soát bài.
+“Repairing is good. Repairing is cheap. Repairing is good for nature.” What is the problem? :: The same word again and again|Too many examples|No verbs :: Cần thay từ: fixing things, it, this.
+Use [[this]] in place of “repairing things”: “Repairing things saves money. ___ is why I agree.” (T…) :: <b>This</b> thay cho ý vừa nói.
+~This is why I agree with this view. :: This is why … : đó là lý do.
+Your essay has 180 words, but you need 250. What is the best solution? :: Add an example and a result.|Write bigger letters.|Copy the question again. :: Thêm ví dụ và kết quả để bài có nội dung.
+Good essays have four paragraphs: introduction, Body 1, Body 2 and [[conclusion]]. (c…) :: Bốn đoạn rõ ràng.
+Find the mistake: “People should repairs old lamps.” :: repairs|should|lamps :: should + <b>repair</b>.
+Which sentence has the best order? :: Repairing is cheaper. For example, my father paid £5 for a new part.|For example, my father paid £5. Repairing is cheaper because for example.|My father. Repairing. £5. :: Ý chính trước, ví dụ sau.
+~My essay is clearer because every paragraph has one main idea. :: Mỗi đoạn một ý chính.
+--- cloze Step 3 | Repair the essay · 13 gaps
+Some people [[believe]] that we should repair old things [[instead]] of buying new ones. I completely agree [[with]] this view.
+The main [[reason]] is that repairing is [[cheaper]]. Last winter, our washing machine [[stopped]] working. A new one costs £400, but my father [[found]] a film on the internet, and he [[repaired]] it for £12. He also flooded the kitchen, [[so]] my mother says that the real price [[was]] higher!
+Another reason is that devices create a lot of waste. If people [[keep]] their things longer, there [[will]] be [[less]] rubbish in the sea and on the land.
+--- lex
+walking bus | noun | a group of children who walk to school together | nhóm học sinh đi bộ tới trường | children walking to school together | Our [[walking bus]] has twelve children and two parents.
+join | verb | to become part of a group | tham gia | become part of | Would you like to [[join]] our cycling group?
+route | noun | the way from one place to another | tuyến đường | the way you go | The red [[route]] is shorter than the green one.
+outside | preposition | not in a building, but near it | bên ngoài | in front of a building | Let’s meet [[outside]] the library, near the door.
+ten past eight | phrase | 8.10 | tám giờ mười | 8.10 | School starts at [[ten past eight]], so don’t be late.
+raincoat | noun | a coat that keeps you dry | áo mưa | a coat for rainy days | It’s raining. Put on your [[raincoat]].
+sunny | adjective | with a lot of sun | nắng | with a lot of sun | It’s [[sunny]] today. Let’s eat in the garden.
+jacket | noun | a short coat | áo khoác ngắn | a short coat | She wore a yellow [[jacket]] so that drivers could see her.
+I’m afraid | phrase | a polite way to say bad news | rất tiếc là | sorry, but | [[I’m afraid]] we have no more tickets.
+possible | adjective | that can happen | có thể được | that can happen | Is it [[possible]] to pay by card?
+--- lmiss
+Gap 1 – “Ella ___” :: a family name|a first name|a colour :: Ella là tên; cần họ.
+Gap 3 – “___ Garden Road” :: a house number|a name|a day :: Số nhà đứng trước tên đường.
+Gap 4 – “the ___ route”. You may hear about two routes. You write ___. :: the one that Ella will take|the shorter one|both routes :: Nghe câu chốt.
+Gap 5 – “meeting point: outside the ___” :: a building|a person|a number :: outside the + tòa nhà.
+Gap 7 – “Monday to ___”. The bus goes every school day, but the father ___. :: may want fewer days|always wants Friday|wants Sunday :: Nghe xem con có bận ngày nào không.
+Gap 10 – “cost for the year: £___”. The man hears “free” first. Is the answer 0? :: Maybe not. I must listen to the end.|Yes, free means 0.|There is no answer. :: Sau free thường có chữ but.
+--- lseg
+5-6 :: How old is Ella now? :: eight|seven|nine :: She had her birthday in March, so she’s eight.
+9 :: What is true about the red route? :: It is shorter.|It starts at the library.|Ella will use it. :: The red route is shorter.
+11 :: When does the group leave? :: 8.15|8.10|8.50 :: The group leaves at quarter past.
+13-14 :: Why doesn’t Ella walk on Fridays? :: She goes swimming.|The school is closed.|She helps her father. :: Ella has swimming on Fridays.
+15 :: Who gives the children a yellow jacket? :: the school|the parents|the library :: we give every child a yellow jacket.
+17-18 :: Why can the father help on Wednesdays? :: He works from home.|He has a day off.|He has swimming. :: I work from home on Wednesdays.
+20-21 :: What is the £5 for? :: the jackets|the raincoats|the driver :: for the yellow jackets.
+22-23 :: When does Ella start? :: next Monday|tomorrow|in March :: Next Monday.
+--- ldic
+Man :: I’d like my [[daughter]] to [[join]] the walking bus.
+Man :: She had her [[birthday]] in March.
+Mrs Green :: The red route is [[shorter]], but it starts at the station.
+Mrs Green :: We can’t [[wait]] for [[anyone]].
+Man :: Ella has swimming on [[Fridays]], and I take her by car.
+Mrs Green :: She must [[bring]] a raincoat every day, even when it’s [[sunny]].
+Mrs Green :: Could you [[walk]] with the group one morning a week?
+Man :: Is there [[anything]] to pay?
+--- rlex
+crew | noun | the people who work on a boat or plane | thủy thủ đoàn | people who work on a boat | The [[crew]] cleaned the deck.
+disappear | verb | to go where nobody can see it | biến mất | go out of sight | The cat can [[disappear]] in a second.
+engineer | noun | a person who designs machines, roads or bridges | kỹ sư | a person who designs machines | The [[engineer]] drew a plan of the new bridge.
+row | verb | to move a boat with long pieces of wood | chèo thuyền | move a boat with your arms | We can [[row]] to the other side of the lake.
+collect | verb | to bring things together from different places | thu gom | bring together | The children [[collect]] old bottles for the school.
+float | verb | to stay on top of the water | nổi | stay on the water | Wood can [[float]], but a brick can’t.
+basket | noun | a thing you carry food or other things in | cái giỏ | a thing to carry things in | She put the apples in a [[basket]].
+harbour | noun | a place where boats stay | bến cảng | a place for boats | The boats return to the [[harbour]] at night.
+by itself | phrase | without help from people | tự nó | without help | The door closes [[by itself]].
+test | verb | to try something to see if it works | thử nghiệm | try | We need to [[test]] the machine before we sell it.
+sort | verb | to put things into groups | phân loại | put into groups | Please [[sort]] the rubbish: paper here, glass there.
+count | verb | to find out how many there are | đếm | say how many | Can you [[count]] the birds in the tree?
+--- rtrans
+Every morning at six, a strange orange boat moves slowly along the river in the city of Kelby. :: Mỗi sáng lúc sáu giờ, một chiếc thuyền lạ màu cam chạy chậm dọc theo con sông ở thành phố Kelby.|Mỗi sáng, sáu chiếc thuyền màu cam chạy nhanh qua sông ở thành phố Kelby.|Một buổi sáng, một chiếc thuyền chở cam bị lạc trên sông ở Kelby. :: along: dọc theo · slowly: chậm.
+It has no crew, and its engine makes no noise. :: Thuyền không có thủy thủ, và động cơ không gây tiếng ồn.|Thuyền có thủy thủ, nhưng động cơ rất ồn.|Thuyền không có động cơ, nên thủy thủ phải chèo. :: crew: thủy thủ đoàn · noise: tiếng ồn.
+As a student, she rowed on the river every week, and the rubbish made her angry. :: Hồi còn là sinh viên, cô chèo thuyền trên sông mỗi tuần, và rác làm cô bực mình.|Hồi còn là sinh viên, cô vớt rác trên sông mỗi tuần để kiếm tiền.|Sinh viên của cô chèo thuyền mỗi tuần và xả rác xuống sông. :: as a student: hồi còn là sinh viên.
+It failed three times before it could even float. :: Nó thất bại ba lần rồi mới nổi được trên mặt nước.|Nó nổi được ba lần rồi chìm hẳn.|Nó thành công ngay từ lần thứ ba thả xuống nước và chạy rất nhanh. :: fail: thất bại · float: nổi.
+A camera finds the rubbish, and two arms push it into a large basket inside. :: Một camera tìm rác, và hai cánh tay đẩy rác vào cái giỏ lớn bên trong.|Hai người dùng camera tìm rác rồi bỏ vào giỏ.|Một camera chụp cái giỏ, và hai cánh tay ném rác ra ngoài. :: push … into: đẩy vào.
+When the basket is full, Gulp returns to the harbour by itself. :: Khi giỏ đầy, Gulp tự quay về bến.|Khi giỏ trống, người ta kéo Gulp về bến.|Khi bến đầy thuyền, Gulp tự đi ra sông. :: full: đầy · by itself: tự nó.
+“It looked like a toy, and it cost as much as a bus,” he says. :: “Nó trông như đồ chơi, mà giá bằng cả chiếc xe buýt,” ông nói.|“Nó trông như xe buýt, mà giá rẻ như đồ chơi,” ông nói.|“Nó là đồ chơi đặt trên xe buýt,” ông nói. :: look like: trông giống · as much as: bằng với.
+At the end of the test, the river was so clean that people started to swim in it again. :: Cuối đợt thử nghiệm, sông sạch tới mức người ta lại bắt đầu bơi ở đó.|Trước đợt thử nghiệm, sông sạch nên người ta vẫn bơi ở đó.|Cuối đợt thử nghiệm, sông vẫn bẩn nên không ai dám bơi. :: so … that: tới mức.
+The four workers did not lose their jobs: they now repair the boats and sort the rubbish. :: Bốn công nhân không mất việc: giờ họ sửa thuyền và phân loại rác.|Bốn công nhân bị mất việc vì chiếc thuyền đã thay họ.|Bốn công nhân không thích việc cũ: giờ họ lái thuyền. :: lose their jobs: mất việc · sort: phân loại.
+She has counted the fish in the river every year, and their number has doubled since Gulp arrived. :: Năm nào bà cũng đếm cá trong sông, và số cá đã tăng gấp đôi từ khi có Gulp.|Năm nào bà cũng câu cá trong sông, và số cá đã giảm một nửa từ khi có Gulp.|Bà đã đếm cá hai lần kể từ khi Gulp tới. :: double: tăng gấp đôi · since: từ khi.
+“We need fewer plastic bottles, not more boats.” :: “Chúng ta cần ít chai nhựa hơn, chứ không phải nhiều thuyền hơn.”|“Chúng ta cần nhiều thuyền hơn để chở chai nhựa.”|“Chúng ta cần thuyền làm bằng chai nhựa.” :: fewer: ít hơn · not more boats: không phải thêm thuyền.

@@ -1,0 +1,548 @@
+=== 22
+--- use
+The washing machine is a great [[invention]]. (invent) :: invent → <b>invention</b>: phát minh.
+The person who made the first one is the [[inventor]]. (invent) :: invent → <b>inventor</b>: nhà phát minh.
+A phone is a ___. :: device|material|household :: <b>device</b>: thiết bị.
+Cleaning, cooking and washing are ___ jobs. :: household|useful|lazy :: <b>household</b>: trong nhà, gia đình.
+This bag is made of a light [[material]]. (m…) :: <b>material</b>: chất liệu.
+An umbrella is very [[useful]] in the rain. (use) :: use → <b>useful</b>: hữu ích.
+Buying ten pairs of the same shoes is a ___ of money. :: waste|save|repair :: <b>a waste of money</b>: phí tiền.
+A dishwasher can [[save]] time. (s…) :: <b>save time</b>: tiết kiệm thời gian.
+Repair means ___. :: make something work again|buy something new|throw something away :: <b>repair</b>: sửa chữa.
+We need to [[replace]] the old battery with a new one. (r…) :: <b>replace … with</b>: thay bằng.
+Many people depend [[on]] their phones all day. :: <b>depend on</b>: phụ thuộc vào.
+He never helps at home. He’s so ___. :: lazy|useful|reliable :: <b>lazy</b>: lười.
+--- gram Have you ever …? | Present perfect · 12 questions | Your opinion essay needs facts about life until now. That is the job of the present perfect!
+R Form | **have / has** + past participle | Phones **have become** cheaper.
+R Until now | **since** 2010 · **for** ten years | I **have had** this lamp **for** ten years.
+R Experience | **ever · never · already · yet** | She **has never repaired** anything.
+R Finished time | past simple, not present perfect | I **bought** it **last year**.
+People [[have become]] (become) very interested in new devices. :: have + become: quá khứ phân từ của become là become.
+My aunt ___ the same toaster for twenty years. :: has had|has|have had :: Kéo dài tới nay: has + <b>had</b>.
+I have used this phone [[since]] 2024. :: Mốc thời gian: <b>since</b>.
+She has worked on her invention ___ three years. :: for|since|ago :: Khoảng thời gian: <b>for</b>.
+He [[invented]] (invent) the machine in 1905. :: in 1905: quá khứ đơn.
+Have you ever [[broken]] (break) a phone? :: break → <b>broken</b>.
+Find the mistake: “I have bought this lamp last week.” :: have bought|lamp|week :: last week: dùng <b>bought</b>.
+Find the mistake: “Prices has gone up.” :: has|gone|up :: Prices số nhiều: <b>have</b>.
+Technology [[has]] changed our lives. (have) :: Technology số ít: <b>has</b>.
+I haven’t repaired the chair ___. :: yet|already|ever :: Câu phủ định: <b>yet</b>.
+We have [[never]] seen such a small camera. (0 times) :: 0 lần: <b>never</b>.
+Which sentence is about now and the past? :: Old phones have created a lot of rubbish.|Old phones created rubbish in 2001.|Old phones will create rubbish. :: Hiện tại hoàn thành nối quá khứ với hiện tại.
+--- build Build your writing – Cheap clothes: ideas | Step 2: sentences · Step 3: reasons | Question: “Many people buy cheap clothes and wear them only a few times. Some people say that this is a waste of money. To what extent do you agree or disagree?” Five Days, one essay!
+“To what extent do you agree or disagree?” You must ___. :: give your opinion and reasons|write a story about clothes|describe a chart :: Dạng bài nêu ý kiến.
+~I completely agree that this is a waste of money. :: Câu nêu ý kiến rõ ràng.
+Which reason AGREES? :: Cheap clothes do not last, so people buy new ones again and again.|Cheap clothes help people who have little money.|Shopping is a nice hobby. :: Mua đi mua lại thì tốn tiền.
+Which reason DISAGREES? :: Cheap clothes help families with a low income.|Old clothes create a lot of rubbish.|People wear them only twice. :: Ý này ủng hộ quần áo rẻ.
+Clothes [[have become]] (become) much cheaper in the last twenty years. :: in the last twenty years: hiện tại hoàn thành.
+~Clothes have become much cheaper in recent years. :: in recent years + hiện tại hoàn thành.
+[[Because]] of low prices, people buy things that they do not need. :: Because <b>of</b> + danh từ.
+Join: “A T-shirt costs £2. People throw it away after a month.” :: A T-shirt costs only £2, so people throw it away after a month.|A T-shirt costs only £2, but because people throw it away.|A T-shirt costs only £2, who people throw it away. :: Kết quả: <b>so</b>.
+Find the mistake: “Old clothes has created a lot of rubbish.” :: has|created|lot :: clothes số nhiều: <b>have</b>.
+~Old clothes have created a lot of rubbish. :: have + quá khứ phân từ.
+--- cloze Step 3 | Put the ideas together · 12 gaps
+I completely [[agree]] that buying cheap clothes and wearing them only a few times is a [[waste]] of money.
+Clothes [[have]] become very cheap [[in]] recent years, [[so]] many people buy something new every week. [[Because]] of advertising, they think that they need it. However, a cheap shirt often loses its colour after three washes, and then they have to [[replace]] it. My sister has [[bought]] six black T-shirts [[since]] January, and she has [[never]] worn two of them! Old clothes have also [[created]] a lot of rubbish that is [[difficult]] to recycle.
+--- lex
+toaster | noun | a machine that makes bread hot and brown | máy nướng bánh mì | a machine for hot bread | Put the bread in the [[toaster]] for two minutes.
+go mad | phrase | to start doing crazy things | phát điên | become crazy | The dog will [[go mad]] if it sees another cat!
+wedding | noun | the day when two people get married | đám cưới | the day you get married | Two hundred guests came to their [[wedding]].
+label | noun | a small piece of paper with information on it | nhãn dán | a paper with a name on it | Write your name on the [[label]] and stick it on your bag.
+land | verb | to come down on something | rơi xuống, đáp xuống | come down | The ball will [[land]] on the roof if you throw it too high.
+wooden | adjective | made of wood | bằng gỗ | made from trees | We have an old [[wooden]] table in the kitchen.
+leg | noun | one of the long parts under a chair or table | chân (bàn, ghế) | a part of a chair | One [[leg]] of the table is shorter than the others.
+hate | verb | to not like something at all | ghét | really not like | I [[hate]] waste, so I repair everything.
+full | adjective | with no free places | kín chỗ | with no free places | The class is [[full]]. Please try next month.
+tool | noun | something you use to make or repair things | dụng cụ | a thing for repairing | The right [[tool]] makes the job easy.
+--- lmiss
+Gap 1 – “Mrs ___” :: a family name, and the woman will spell it|a first name|a job :: Họ thường được đánh vần.
+Gap 2 – “Age of the device: ___ years” :: a number|a colour|a day :: … years: con số.
+Gap 3 – “Colour”. Maybe the toaster had another colour before. You write ___. :: the colour now|the old colour|both colours :: Phiếu cần màu hiện tại.
+Gap 5 – “a wooden ___” :: a piece of furniture|a time|a person :: wooden + đồ vật bằng gỗ.
+Gap 6 – “Day”. One day may be full. You write ___. :: the day that is free|the day that is full|the first day :: Nghe tới khi hai người chốt ngày.
+Gap 10 – “bring a ___” :: a thing|a number|a name :: a + danh từ số ít.
+--- lseg
+0-1 :: What does the woman say about her toaster? :: It is doing crazy things.|It is too new.|It is lost. :: it’s gone mad.
+4-5 :: How did the woman get the toaster? :: It was a present.|She bought it last year.|She found it. :: It was a wedding present.
+7 :: Why is the toaster yellow? :: They painted it.|It was always yellow.|The dog did it. :: It used to be white, but we painted it.
+8-9 :: Who likes the problem? :: the dog|the son|the husband :: The dog loves it.
+11 :: What does the husband want to do? :: buy a new chair|repair the chair|paint the chair :: wants to replace it.
+12-14 :: What is the problem with Tuesday? :: There is no free time.|The woman is busy.|The café is closed. :: Tuesday’s full.
+17 :: Why does the woman choose the later time? :: She does not like early mornings.|She has to work.|She has to walk the dog. :: I’m not good in the early morning.
+20 :: What does the café do with the money? :: It buys tools.|It pays Lucy.|It buys tea. :: some money for new tools.
+--- ldic
+Woman :: I [[depend]] on my toaster.
+Man :: How [[old]] is the toaster?
+Woman :: It was a wedding [[present]].
+Man :: We put a [[label]] on every [[device]].
+Woman :: It throws the bread across the [[kitchen]].
+Woman :: One of the legs is [[broken]].
+Woman :: My husband wants to [[replace]] it, but I hate [[waste]].
+Man :: We always have tea [[while]] we work.
+
+=== 23
+--- use
+Water [[freezes]] (freeze) at 0 degrees. :: Sự thật chung: water <b>freezes</b>.
+Ice cream melts ___. :: in the sun|in the freezer|in the snow :: <b>melt</b>: tan chảy.
+The [[temperature]] today is 35 degrees. (t…) :: <b>temperature</b>: nhiệt độ.
+A merchant ___. :: buys and sells goods|builds houses|drives a train :: <b>merchant</b>: thương nhân.
+He bought the lamp for £10 and sold it for £15. His [[profit]] was £5. (p…) :: <b>profit</b>: lợi nhuận.
+We saw old machines at an [[exhibition]]. (e…) :: <b>exhibition</b>: triển lãm.
+Where can I store this milk? = Where can I ___? :: keep it|buy it|drink it :: <b>store</b>: cất giữ.
+His first idea [[failed]] (fail), but the second one worked. :: fail → <b>failed</b>: thất bại.
+Before this [[invention]], people kept food cold with ice. (invent) :: invent → <b>invention</b>.
+A fridge is a household ___. :: device|merchant|exhibition :: <b>device</b>: thiết bị.
+Wool is a warm [[material]]. (m…) :: <b>material</b>: chất liệu.
+The old fridge broke, so we ___ it. :: replaced|froze|stored :: <b>replace</b>: thay cái mới.
+--- gram If and instead of | First conditional · 12 questions | If you learn these two patterns, you will write much better reasons!
+R Real future | **If** + present, … **will / can** + verb | **If** ice **gets** warm, it **will melt**.
+R Two orders | **If** A, B · B **if** A (no comma) | It will melt **if** it gets warm.
+R Choice | **instead of** + V-ing / noun | **Instead of buying** a new one, repair it.
+If you put water in the freezer, it will [[freeze]] (freeze). :: will + động từ nguyên mẫu.
+If the milk [[gets]] (get) warm, it will go bad. :: Sau If: hiện tại đơn.
+If people buy fewer clothes, they ___ more money. :: will save|saved|saving :: Vế chính: <b>will</b> + động từ.
+Instead of [[throwing]] (throw) the food away, she froze it. :: instead of + <b>V-ing</b>.
+Find the mistake: “If it will rain, we will stay at home.” :: will rain|stay|home :: Sau If không dùng will: <b>rains</b>.
+Find the mistake: “Instead of to buy a fan, open the window.” :: to buy|open|window :: instead of + <b>buying</b>.
+You ___ save money if you repair your shoes. :: can|are|did :: Vế chính: can / will.
+He used ice instead [[of]] electricity. :: instead <b>of</b> + danh từ.
+If you don’t [[close]] (close) the fridge, the food will get warm. :: don’t + nguyên mẫu.
+Where do you need a comma? :: If you heat ice, it melts.|Ice melts if you heat it.|It melts in the sun. :: If đứng đầu câu thì có dấu phẩy.
+If a shirt is cheap, people ___ look after it well. :: won’t|don’t will|aren’t :: will not = <b>won’t</b>.
+What will you do if your phone [[breaks]] (break)? :: Sau if: hiện tại đơn.
+--- build Build your writing – Cheap clothes: long sentences | Step 2: sentences · Step 3: a paragraph | Short sentences are safe, but long ones bring a higher band. Use if, instead of, although and which.
+~If people buy better clothes, they will save money. :: If + hiện tại đơn, will + động từ.
+~Instead of buying ten cheap shirts, people can buy two good ones. :: Instead of + V-ing.
+Join: “Cheap shoes break quickly. This means that people need new ones.” :: Cheap shoes break quickly, which means that people need new ones.|Cheap shoes break quickly, who means that people need new ones.|Cheap shoes break quickly, although people need new ones. :: This → <b>, which</b>.
+[[Although]] good clothes cost more, they last much longer. (A…) :: Hai ý trái ngược: <b>Although</b>.
+~Although good clothes cost more, they last longer. :: Although A, B.
+Which sentence is the strongest? :: If you look after a good coat, you can wear it for ten years.|Coat good ten years.|A good coat is good. :: Có điều kiện và con số cụ thể.
+People can repair a coat [[instead]] of throwing it away. :: <b>instead of</b> + V-ing.
+Find the mistake: “If you will buy cheap shoes, they will break.” :: will buy|will break|shoes :: Sau If: <b>buy</b>.
+Some families have a low income, ___ means that they need low prices. :: which|who|so :: Thay cho cả ý trước: <b>which</b>.
+~People can repair their clothes instead of replacing them. :: instead of + V-ing.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+[[Although]] cheap clothes look like a good idea, they can be expensive in the end. [[If]] you buy a pair of shoes for £10, they [[will]] probably break after two months, [[which]] means that you need six pairs a year. That is £60!
+Instead of [[replacing]] your shoes all the time, you [[can]] buy one good pair. If you [[look]] after them, they will [[last]] for years. My grandfather has worn the same boots [[since]] 1998. He repairs them himself [[instead]] of buying new ones, [[so]] he has saved a lot of money. The only problem is the [[smell]].
+--- rnew A fridge without a plug
+P In the village of Tamru, the temperature often reaches 42 degrees, and <<1:there was no electricity until five years ago>>. Tomatoes went bad in two days, so farmers had to sell them quickly, and the merchants who came from the city paid very little. “They knew that we couldn’t wait,” says Sefa Dawit, a teacher in the village.
+P In 2009, Sefa was telling her pupils about water and heat. <<2:She put a wet towel around a bottle and left it in the wind.>> An hour later, the water in the bottle was cold. “If this works for a bottle,” one boy asked, “will it work for tomatoes?” Sefa did not know the answer, but she wanted to find out.
+P She used <<3:two clay pots, a large one and a small one>>. She put the small pot inside the large one, and she filled the space between them with sand. Then <<4:she poured water on the sand twice a day>>. When the water dries, it takes the heat away, and the small pot becomes cool. <<8:The first pots broke after a week, and the second ones were too heavy to carry.>> The third design worked. <<9:Tomatoes stayed fresh for twenty days instead of two.>>
+P Sefa did not want to make a profit. <<5:She taught the pot makers in Tamru how to build her fridge>>, and they sold it for the price of two chickens. <<10:In the first year, 700 families bought one.>> Now farmers could store their vegetables and wait for a better price.
+P The pots changed village life in another way. <<6:Girls used to sell vegetables at the market every morning>>, because the food had to be sold on the same day. When families had a fridge, the girls went to the market only once a week. <<11:The number of girls at Sefa’s school doubled.>>
+P Today, there is electricity in Tamru, and some families have bought a modern fridge. Most of them still use the pots, too. “When the electricity stops, and it often does,” says Sefa, “<<7:my fridge is the only one that doesn’t go off>>.”
+G A fridge without a plug
+N The idea
+- problem: no {1} in the village
+- Sefa put a wet {2} around a bottle
+N The fridge
+- two pots, made of {3}
+- between them: sand and {4}
+N The results
+- Sefa taught the local {5} makers
+- girls did not have to go to the {6} every morning
+- the fridge still works when the {7} stops
+F Sefa’s first design was successful.
+F In Sefa’s fridge, tomatoes stayed fresh ten times longer.
+F More than 1,000 families bought a pot in the first year.
+F More girls went to school because of the invention.
+F Sefa won a prize for her fridge.
+A electricity :: there was no <b>electricity</b> until five years ago.
+A towel :: a wet <b>towel</b> around a bottle.
+A clay :: two <b>clay</b> pots: bằng đất nung.
+A water :: she poured <b>water</b> on the sand twice a day.
+A pot :: She taught the <b>pot</b> makers.
+A market :: sell vegetables at the <b>market</b> every morning.
+A electricity :: When the <b>electricity</b> stops … Một chữ có thể là đáp án hai lần.
+A FALSE :: Hai kiểu đầu thất bại, kiểu thứ ba mới dùng được.
+A TRUE :: Hai mươi ngày thay vì hai ngày: gấp mười lần.
+A FALSE :: 700 families, chưa tới 1.000.
+A TRUE :: The number of girls at Sefa’s school doubled.
+A NOT GIVEN :: Bài không nhắc tới giải thưởng nào.
+O Which simple invention has changed life in your family?
+--- rlex
+plug | noun | the thing that joins a machine to the electricity | phích cắm | it joins a machine to the electricity | Put the [[plug]] in the wall, and the lamp will work.
+go bad | phrase | to become too old to eat | bị hư, bị thiu | become too old to eat | Put the fish in the fridge, or it will [[go bad]].
+merchant | noun | a person who buys and sells goods | thương nhân | a person who buys and sells | The [[merchant]] sold spices and silk.
+towel | noun | a piece of material that you use to dry yourself | khăn tắm | it makes you dry | Don’t forget your [[towel]] when you go to the pool.
+find out | phrasal verb | to learn something new | tìm hiểu, tìm ra | learn | I want to [[find out]] how this machine works.
+clay | noun | soft earth that becomes hard when it is hot | đất sét | earth for making pots | The children made small animals from [[clay]].
+pour | verb | to make water come out of a bottle or cup | đổ, rót | make water come out | Please [[pour]] some water into my glass.
+fresh | adjective | new and good to eat | tươi | not old | This bread is [[fresh]]. It is still warm.
+store | verb | to keep something for later | cất giữ | keep for later | You can [[store]] rice for a long time.
+double | verb | to become twice as many | tăng gấp đôi | become twice as many | The number of visitors will [[double]] from 50 to 100.
+modern | adjective | new, not old | hiện đại | new | They live in a [[modern]] flat with a lift.
+go off | phrasal verb | to stop working (a light, a machine) | tắt | stop working | The lights will [[go off]] at ten o’clock.
+--- rtrans
+Tomatoes went bad in two days, so farmers had to sell them quickly, and the merchants who came from the city paid very little. :: Cà chua hư sau hai ngày, nên nông dân phải bán nhanh, và thương nhân từ thành phố tới trả rất rẻ.|Cà chua chín sau hai ngày, nên nông dân bán được giá cao cho thương nhân thành phố.|Cà chua hư sau hai ngày, nên thương nhân thành phố không mua nữa. :: go bad: hư · pay very little: trả rất ít tiền.
+“They knew that we couldn’t wait,” says Sefa Dawit, a teacher in the village. :: “Họ biết chúng tôi không thể chờ,” Sefa Dawit, một giáo viên trong làng, nói.|“Họ biết chúng tôi đang chờ,” Sefa Dawit, giáo viên của thành phố, nói.|“Chúng tôi biết họ không thể chờ,” Sefa Dawit, một giáo viên trong làng, nói. :: they: các thương nhân · we: nông dân.
+She put a wet towel around a bottle and left it in the wind. :: Cô quấn một chiếc khăn ướt quanh cái chai rồi để ngoài gió.|Cô dùng khăn lau khô cái chai rồi cất vào nhà.|Cô đặt cái chai lên chiếc khăn khô rồi rời đi. :: wet: ướt · leave it in the wind: để ngoài gió.
+“If this works for a bottle,” one boy asked, “will it work for tomatoes?” :: “Nếu cách này hiệu quả với cái chai,” một cậu bé hỏi, “nó có hiệu quả với cà chua không?”|“Nếu cái chai bị vỡ,” một cậu bé hỏi, “mình dùng cà chua được không?”|“Nếu cô làm việc với cái chai,” một cậu bé hỏi, “ai sẽ trồng cà chua?” :: work ở đây là có hiệu quả.
+She put the small pot inside the large one, and she filled the space between them with sand. :: Cô đặt chậu nhỏ vào trong chậu lớn, và đổ cát đầy khoảng trống ở giữa.|Cô đặt chậu lớn lên chậu nhỏ, và đổ nước đầy cả hai.|Cô đặt hai chậu cạnh nhau, và đổ cát đầy chậu nhỏ. :: inside: bên trong · space between them: khoảng trống ở giữa.
+When the water dries, it takes the heat away, and the small pot becomes cool. :: Khi nước khô đi, nó mang hơi nóng theo, và chậu nhỏ trở nên mát.|Khi nước nóng lên, chậu nhỏ cũng nóng theo.|Khi chậu nhỏ khô, nước trở nên mát hơn. :: dry: khô đi · take away: mang đi.
+The first pots broke after a week, and the second ones were too heavy to carry. :: Những chậu đầu tiên vỡ sau một tuần, và những chậu thứ hai nặng quá không mang nổi.|Những chậu đầu tiên dùng được một tuần, và những chậu thứ hai rất nhẹ.|Những chậu đầu tiên quá nặng, và những chậu thứ hai vỡ sau một tuần. :: too heavy to carry: quá nặng nên không mang được.
+She taught the pot makers in Tamru how to build her fridge, and they sold it for the price of two chickens. :: Cô dạy thợ làm gốm ở Tamru cách làm tủ lạnh của cô, và họ bán nó với giá bằng hai con gà.|Thợ làm gốm ở Tamru dạy cô làm tủ lạnh, và cô trả họ hai con gà.|Cô bán tủ lạnh cho thợ làm gốm để mua hai con gà. :: pot maker: thợ làm gốm · the price of: giá bằng.
+Now farmers could store their vegetables and wait for a better price. :: Giờ đây nông dân có thể trữ rau và đợi giá tốt hơn.|Giờ đây nông dân phải bán rau ngay với giá rẻ hơn.|Giờ đây nông dân mở tiệm bán rau với giá tốt hơn. :: store ở đây là động từ: trữ.
+When families had a fridge, the girls went to the market only once a week. :: Khi gia đình có tủ lạnh, các bé gái chỉ đi chợ mỗi tuần một lần.|Khi gia đình có tủ lạnh, các bé gái đi chợ mỗi ngày một lần.|Khi gia đình bán tủ lạnh, các bé gái nghỉ học một tuần. :: once a week: mỗi tuần một lần.
+Most of them still use the pots, too. :: Phần lớn các gia đình đó vẫn dùng cả chậu gốm.|Phần lớn các gia đình đó đã bỏ chậu gốm.|Chỉ vài gia đình còn dùng chậu gốm. :: most of them: phần lớn trong số họ · still: vẫn.
+
+=== 24
+--- use
+A spring is a piece of ___. :: metal wire|paper|glass :: <b>spring</b>: lò xo.
+He found the answer [[by]] accident. :: <b>by accident</b>: tình cờ.
+She works for a small [[company]] that makes toys. (c…) :: <b>company</b>: công ty.
+A customer ___ things in a shop. :: buys|sells|makes :: <b>customer</b>: khách hàng.
+My sister [[designs]] (design) clothes for children. :: My sister + động từ thêm <b>-s</b>.
+Everybody wants this toy. It’s very [[popular]]. (p…) :: <b>popular</b>: được ưa chuộng.
+“What ___ are your shoes?” “They’re from Star Walk.” :: brand|feature|profit :: <b>brand</b>: thương hiệu.
+The best [[feature]] of this bag is its secret pocket. (f…) :: <b>feature</b>: tính năng, đặc điểm.
+The [[inventor]] of the game was a maths teacher. (invent) :: invent → <b>inventor</b>.
+The first model failed. This means that it ___. :: did not work|was expensive|was very popular :: <b>fail</b>: thất bại.
+The bear is made of a soft [[material]]. (m…) :: <b>material</b>: chất liệu.
+The company made a big [[profit]] last year: two million pounds! (p…) :: <b>make a profit</b>: có lãi.
+--- gram While he was working | Past continuous and past simple · 12 questions | Many inventions happened by accident. To tell such a story, you need two past tenses!
+R Long action | **was / were** + V-ing | He **was working** on a ship.
+R Short action | past simple | A spring **fell** from the table.
+R Together | **while** + long · **when** + short | **While** he **was working**, a spring **fell**.
+While she [[was cooking]] (cook), the phone rang. :: Việc đang diễn ra: <b>was cooking</b>.
+He was walking home when he [[saw]] (see) a strange light. :: Việc ngắn xen vào: quá khứ đơn.
+They ___ for a new glue when they made this one. :: were looking|looked|are looking :: Đang tìm thì có việc khác xảy ra.
+[[While]] the children were playing, their father had an idea. (W…) :: <b>While</b> + quá khứ tiếp diễn.
+What were you doing ___ the lights went off? :: when|while|for :: Việc ngắn: <b>when</b>.
+Find the mistake: “I was drop my phone while I was running.” :: was drop|running|while :: Việc ngắn: <b>dropped</b>.
+Find the mistake: “They was testing the machine.” :: was|testing|machine :: They <b>were</b>.
+The glass fell and [[broke]] (break). :: break → <b>broke</b>.
+Which action was longer? “The cat jumped on the table while we were eating.” :: eating|jumping|sitting on the floor :: were eating là hành động dài.
+We [[weren’t|were not]] working when the boss arrived. (not / be) :: Phủ định: <b>weren’t</b>.
+Inventions often happen in the present. In a story about 1950, you use the ___. :: past|present|future :: Chuyện năm 1950: thì quá khứ.
+He was cleaning his desk when he [[found]] (find) the old letter. :: find → <b>found</b>.
+--- build Build your writing – Cheap clothes: the introduction | Step 2: sentences · Step 3: an introduction | An introduction has two jobs: say the topic in new words, and give your answer. Two or three sentences are enough.
+buy cheap clothes = buy clothes at a low [[price]] (p…) :: Viết lại đề bằng từ khác.
+~Nowadays, many people buy clothes that they hardly ever wear. :: Câu nền với Nowadays.
+Which sentence is the best new version of “Some people say that this is a waste of money”? :: Some people believe that this is not a good way to spend money.|Some people say that this is a waste of money.|Some people waste. :: Cùng ý nhưng khác từ.
+~Some people believe that this is not a good way to spend money. :: Some people believe that …
+I completely agree [[with]] this view. :: agree <b>with</b> + danh từ.
+I agree with this view ___ two reasons. :: for|of|with :: <b>for two reasons</b>.
+~Although low prices are attractive, I completely agree with this view. :: Although + ý bên kia, ý của mình.
+Find the mistake: “I am agree with this view.” :: am|with|view :: agree là động từ, không cần <b>am</b>.
+What does NOT go into the introduction? :: a long example|your opinion|the topic in new words :: Ví dụ để dành cho thân bài.
+The best place for your opinion is ___. :: the last sentence of the introduction|the middle of Body 2|only the conclusion :: Nêu ý kiến ngay từ mở bài.
+--- cloze Step 3 | Put the introduction together · 10 gaps
+[[Nowadays]], many people [[buy]] clothes at a low [[price]], [[although]] they wear them only once or twice. Some people [[believe]] that this is not a good [[way]] to spend money. I completely agree [[with]] this [[view]] for two reasons: cheap clothes do not [[last]], and they [[create]] a lot of rubbish.
+--- para Your turn: a new introduction | 40
+T Many parents buy a lot of toys for their children. Some people say that this is a waste of money. To what extent do you agree or disagree?</p><p>Write the <b>introduction</b> only.
+S The topic in new words | **Nowadays, many parents** … | 15
+S The opinion in the question | **Some people believe that** … | 12
+S Your answer | **I completely agree / disagree with this view because** … | 15
+K You did not copy the question
+K Your opinion is clear
+K <b>agree with</b> + noun, no “am agree”
+M Nowadays, many parents buy new toys for their children nearly every month. Some people believe that this is not a good way to spend money. I completely agree with this view because children soon lose interest, and the toys end up in a box under the bed.
+--- lnew The toy that began as a mistake
+G Kelling Toy Museum – the Hopping Frog
+- The inventor’s name | Otto {1}
+- His job | he worked in a {2} factory
+- Year of the mistake | {3}
+- He was trying to make | a better {4}
+- The first frog was made of | {5}
+- Number of companies that said no | {6}
+- The toy became popular after | a {7} put it in the window
+- Frogs sold in the first year | {8}
+- The most popular colour | {9}
+- At the museum, children can | {10} their own frog
+V Announcer: You are visiting a toy museum. Listen to the guide, and complete the notes.
+V Anna: Hello, everyone, and welcome to the Kelling Toy Museum. My name’s Anna. Please come closer, and look at this small green frog. It looks simple, but it has a wonderful story.
+V Anna: The inventor was a man called Otto Brand. That’s B, R, A, N, D. He wasn’t a toy maker. He worked in a furniture factory, and his job was to make sofas and chairs.
+V Anna: In 1954, Otto was working on a new idea. No, he wasn’t thinking about toys at all. He was trying to make a better bed, one that was soft but strong.
+V Anna: While he was testing a small metal spring, it jumped off the table. It hopped across the floor, and it landed in his boss’s coffee!
+V Anna: His boss was angry, but Otto’s little daughter was visiting the factory that day, and she couldn’t stop laughing. So Otto took the spring home.
+V Anna: That evening, he made a frog for her. He didn’t have any plastic, so the first one was made of wood, with the spring under it. When you pushed the frog down, it waited for three seconds, and then it jumped.
+V Anna: Otto showed his frog to many toy companies. Eleven companies said no. One of them wrote, “Nobody will pay money for a frog.”
+V Anna: Then, one day, a bakery put ten frogs in its window, next to the bread. The frogs were jumping up and down, and a crowd of people stopped to watch. All ten were sold in an hour.
+V Anna: After that, everybody wanted one. In the first year, Otto sold 30,000 frogs. And he finally left the furniture factory.
+V Anna: Later, there were frogs in six colours. You’d think that green was the favourite, but no. Most children chose red. I don’t know why. I’ve never seen a red frog!
+V Anna: Now, if you come with me to the next room, you can paint your own frog and take it home. But please, keep it away from my coffee.
+A Brand :: B, R, A, N, D: Otto <b>Brand</b>.
+A furniture :: He worked in a <b>furniture</b> factory: làm sofa và ghế.
+A 1954 :: In <b>1954</b>, Otto was working on a new idea.
+A bed :: He was trying to make a better <b>bed</b>.
+A wood :: the first one was made of <b>wood</b>; ông không có nhựa.
+A 11|eleven :: <b>Eleven</b> companies said no.
+A bakery :: a <b>bakery</b> put ten frogs in its window.
+A 30,000|30000|30.000 :: Otto sold <b>30,000</b> frogs.
+A red :: Most children chose <b>red</b>, không phải green.
+A paint :: you can <b>paint</b> your own frog.
+O What was your favourite toy when you were a child? Who gave it to you?
+--- lex
+museum | noun | a building where you can see old or interesting things | bảo tàng | a place with old things | We saw a very old car in the [[museum]].
+frog | noun | a small green animal that jumps and lives near water | con ếch | a small jumping animal | A [[frog]] jumped into the water.
+hop | verb | to make small jumps | nhảy lò cò, nhảy nhỏ | make small jumps | Rabbits [[hop]] across the grass.
+factory | noun | a building where things are made by machines | nhà máy | a place where things are made | My uncle works in a car [[factory]].
+furniture | noun | tables, chairs, beds and so on | đồ nội thất | tables, chairs and beds | We bought new [[furniture]] for the living room.
+boss | noun | the person who tells workers what to do | sếp | the head of an office | My [[boss]] lets us go home early on Fridays.
+push | verb | to move something away with your hand | đẩy, ấn | move with your hand | [[Push]] the door to open it.
+crowd | noun | a large group of people | đám đông | a lot of people | There was a [[crowd]] outside the shop.
+bakery | noun | a shop that sells bread | tiệm bánh | a bread shop | The smell from the [[bakery]] made me hungry.
+away from | phrase | not near something | cách xa | not near | Please keep your phone [[away from]] water.
+--- lmiss
+Gap 1 – “Otto ___”. What will the guide do? :: spell his family name|say his age|say his job :: Tên riêng lạ thường được đánh vần.
+Gap 2 – “worked in a ___ factory” :: a word for what the factory makes|a number|a verb :: … factory: nhà máy làm gì.
+Gap 4 – “He was trying to make a better ___.” Is the answer “toy” or “frog”? :: Probably not. I have to listen.|Yes, because it is a toy museum.|Yes, the title says so. :: Không đoán theo tiêu đề, phải nghe.
+Gap 5 – “made of ___” :: a material|a person|a year :: made of + chất liệu.
+Gap 6 – “Number of companies that said no” :: a number|a name|a reason :: Number of …: con số.
+Gap 7 – “a ___ put it in the window” :: a shop or a person|a time|an adjective :: Chủ ngữ của put.
+Gap 9 – “The most popular colour”. The frog in the museum is green. The answer is ___. :: maybe another colour|green|always green :: Coi chừng bẫy: nghe tiếp mới biết.
+Gap 10 – “children can ___ their own frog” :: a verb|a noun|a number :: can + động từ nguyên mẫu.
+--- lseg
+2 :: What did Otto make at work? :: sofas and chairs|toys|coffee cups :: his job was to make sofas and chairs.
+4 :: Where did the spring stop? :: in a cup of coffee|on a chair|in a box :: it landed in his boss’s coffee!
+5 :: Why did Otto take the spring home? :: His daughter thought that it was funny.|His boss wanted him to.|It was broken. :: she couldn’t stop laughing.
+6 :: What happened after you pushed the frog? :: It waited, and then it jumped.|It jumped at once.|It made a sound. :: it waited for three seconds, and then it jumped.
+7 :: What did one company think? :: People would not buy the frog.|The frog was too expensive.|The frog was too big. :: Nobody will pay money for a frog.
+8 :: How many frogs did the bakery sell in an hour? :: ten|three|one hundred :: All ten were sold in an hour.
+9 :: What did Otto do after the first year? :: He stopped working at the factory.|He opened a bakery.|He made sofas again. :: he finally left the furniture factory.
+11 :: What does Anna joke about? :: her coffee|her frog|her boss :: keep it away from my coffee.
+--- ldic
+Anna :: It looks simple, but it has a wonderful [[story]].
+Anna :: He [[worked]] in a furniture [[factory]].
+Anna :: He was trying to make a better [[bed]].
+Anna :: While he was [[testing]] a small metal [[spring]], it jumped off the table.
+Anna :: That evening, he [[made]] a frog for her.
+Anna :: Nobody will [[pay]] money for a frog.
+Anna :: A [[crowd]] of people stopped to [[watch]].
+Anna :: Most children [[chose]] red.
+
+=== 25
+--- use
+The [[zip]] on my jacket is broken, so I can’t close it. (z…) :: <b>zip</b>: khóa kéo.
+Please fasten your seat belt. = Please ___ it. :: close|open|buy :: <b>fasten</b>: cài lại.
+I need some [[glue]] to repair this cup. (g…) :: <b>glue</b>: keo dán.
+The paper won’t stick ___ the wall. :: to|at|of :: <b>stick to</b>: dính vào.
+Her English has [[improved]] (improve) a lot this year. :: has + <b>improved</b>.
+The film was a great [[success]]. Millions of people saw it. (s…) :: <b>success</b>: thành công.
+This company has three new ___: a lamp, a clock and a chair. :: products|offices|customers :: <b>product</b>: sản phẩm.
+She works at a desk in a big [[office]]. (o…) :: <b>office</b>: văn phòng.
+He started his own [[company]] when he was twenty. (c…) :: <b>company</b>: công ty.
+The shop was empty. There was not one [[customer]]. (c…) :: <b>customer</b>: khách hàng.
+“By accident” means that it was ___. :: not planned|dangerous|expensive :: <b>by accident</b>: tình cờ.
+A useful thing ___. :: helps you|costs a lot|looks nice :: <b>useful</b>: hữu ích.
+--- gram It was invented by … | Past passive · 12 questions | Who did it? Sometimes we do not know, and sometimes it is not important. Then the passive is your friend!
+R Form | **was / were** + past participle | The zip **was invented** in America.
+R Who did it | + **by** + person | It **was designed by** an engineer.
+R No person | we do not know or do not care | Millions of phones **were sold** last year.
+R Active or passive? | subject does it / subject gets it | He **made** the clock. The clock **was made** of wood.
+The first zip [[was]] invented more than a hundred years ago. (be) :: The first zip số ít: <b>was</b>.
+Thousands of bags ___ sold in the first month. :: were|was|are :: bags số nhiều, quá khứ: <b>were</b>.
+The glue was [[made]] (make) by accident. :: make → <b>made</b>.
+The office was designed [[by]] two young women. :: Người làm: <b>by</b>.
+Find the mistake: “The telephone was invent in 1876.” :: invent|was|in :: was + <b>invented</b>.
+Find the mistake: “The products was tested by children.” :: was|tested|by :: products số nhiều: <b>were</b>.
+Somebody stole my bike. = My bike was [[stolen]] (steal). :: steal → <b>stolen</b>.
+Which sentence is active? :: The company sold ten thousand lamps.|Ten thousand lamps were sold.|The lamps were made in Hue. :: The company tự làm hành động.
+The letter was [[written]] (write) in 1920. :: write → <b>written</b>.
+The idea ___ by a lot of people, but he didn’t stop. :: was laughed at|laughed|were laughing :: Ý tưởng bị cười nhạo: bị động.
+These shoes [[were]] repaired yesterday. (be) :: shoes số nhiều: <b>were</b>.
+When was the first product sold? It was sold ___ 1999. :: in|at|by the :: in + năm.
+--- build Build your writing – Cheap clothes: body paragraphs | Step 2: sentences · Step 3: Body 1 and Body 2 | The reason comes first. Then explain it, give an example and show the result.
+~The main reason why I agree is that cheap clothes do not last. :: Mở thân bài 1.
+This is [[because]] they are made of poor materials. (b…) :: Giải thích: This is <b>because</b> …
+Main idea: “Cheap clothes do not last.” Which example is the best? :: My brother’s £5 shoes broke after three weeks.|My brother has a lot of shoes.|My brother likes running. :: Ví dụ phải cho thấy đồ rẻ mau hỏng.
+~As a result, he had to buy a new pair. :: Kết quả.
+~Another reason is that old clothes create a lot of rubbish. :: Mở thân bài 2.
+Millions of shirts [[are]] thrown away every year. (be) :: Bị động hiện tại, shirts số nhiều.
+~Some people may say that low prices help poor families. :: Nêu ý kiến bên kia.
+Which sentence answers “low prices help poor families”? :: However, these families have to buy new clothes more often.|However, poor families like clothes.|However, shops are open on Sundays. :: However + câu trả lời đúng vào ý bên kia.
+Find the mistake: “The main reason why I agree is because cheap clothes do not last.” :: because|why|last :: The reason is <b>that</b> …
+Cheap clothes are not [[designed]] (design) to last for years. :: are + <b>designed</b>.
+--- cloze Step 3 | Put Body 1 and Body 2 together · 15 gaps
+The [[main]] reason [[why]] I agree is [[that]] cheap clothes do not last. This is [[because]] they are [[made]] of poor materials. For [[example]], my brother bought running shoes for £5, and they broke in the middle of a race. As a [[result]], he finished in his socks, and he had to buy a new pair the next day.
+[[Another]] reason is that this habit is bad for the environment. Millions of shirts are [[thrown]] away every year, and most of them are not [[recycled]]. Some people [[may]] say that low prices [[help]] families with little money. [[However]], these families have to [[replace]] their clothes more often, [[so]] they spend more in the end.
+--- para Your turn: your own Body 1 | 60
+T Many parents buy a lot of toys for their children. Some people say that this is a waste of money. To what extent do you agree or disagree?</p><p>Write <b>Body 1</b> (your main reason). Use the introduction that you wrote on Day 24.
+S Main reason | **The main reason why I agree / disagree is that** … | 15
+S Explanation | **This is because** … | 15
+S Example | **For example,** … | 20
+S Result | **As a result,** … | 12
+K “The reason is <b>that</b> …”, not “is because”
+K Your example fits your main reason
+K You used the passive once (<b>are made, was broken, are thrown</b> …)
+M The main reason why I agree is that children lose interest in new toys very quickly. This is because most toys are made to do only one thing, so they soon become boring. For example, my little cousin got a talking robot for her birthday. She played with it for two days, and then it was left under her bed. She spent the rest of the week in the box that it came in. / As a result, her parents paid £40 for a robot, but the best toy was the cardboard box.
+--- lex
+invent | verb | to make something for the first time | phát minh | make for the first time | Who can [[invent]] a quiet alarm clock?
+stay dry | phrase | not to get wet | giữ khô | not get wet | Take an umbrella and you will [[stay dry]].
+by accident | phrase | without a plan | tình cờ | without a plan | I found this café [[by accident]] when I was lost.
+awful | adjective | very bad | tệ, dở | very bad | The weather was [[awful]]. It rained every day.
+brick | noun | a hard red block that you build houses with | viên gạch | a hard block for building | Each [[brick]] in this wall is a hundred years old.
+get through | phrasal verb | to pass from one side to the other | xuyên qua | pass to the other side | The hole is too small. The cat can’t [[get through]].
+tent | noun | a small house of cloth that you sleep in outside | cái lều | a house of cloth | We slept in a [[tent]] near the river.
+so far | phrase | until now | cho tới nay | until now | I have read fifty pages [[so far]].
+too much | phrase | more than is good | quá nhiều | more than is good | £90 for a T-shirt? That’s [[too much]]!
+later | adverb | not now, but after some time | sau này | not now | I’m busy now. I’ll call you [[later]].
+--- lmiss
+Question 2 – “How did Mai get the idea?” A is “from a film”. If you hear the word “film”, A is ___. :: not always right|always right|always wrong :: Nghe trúng từ chưa chắc đúng ý.
+Question 3 – “What was wrong with the first one?” You listen for ___. :: a problem|a price|a name :: wrong with: vấn đề gì.
+Question 4 – “What does the teacher like most?” You listen for words like ___. :: the best thing|cheap|small :: most = the best thing.
+Gap 6 – “Made of old ___” :: a plural noun|a number|a verb :: old + danh từ.
+Gap 7 – “Weight: ___ grams” :: a number|a colour|a material :: … grams: con số.
+Gap 9 – “Price: £___”. Tom may talk about two prices. You write ___. :: the real price now|the first price|the higher price :: Nghe chữ So it’s …
+--- lseg
+0-1 :: Where do people use the bag? :: on the bus|at home|in the sea :: and the bus stays dry.
+2-3 :: What happened to Mai on the bus? :: Her shoe got wet.|She lost her umbrella.|She watched a film. :: filled my shoe with water.
+4-6 :: How heavy was the first bag? :: as heavy as a brick|as light as paper|80 grams :: it was as heavy as a brick.
+7 :: Why are old tents good? :: They are light, and water can’t get in.|They are cheap and colourful.|They are easy to find. :: water can’t get through.
+8-9 :: Why don’t they use glue? :: It does not work with water.|It is too expensive.|It smells bad. :: the glue didn’t stick when it was wet.
+12-13 :: Why is the bag not £8? :: Their friends thought that it was too expensive.|The teacher wanted a low price.|The shops asked for £5. :: our friends said it was too much.
+14-15 :: Who bought most of the bags? :: friends of their parents|students at school|people at the station :: Most of them to our parents’ friends.
+17-18 :: Why will they go to shops near the station? :: People get wet there.|Mai’s parents work there.|The rent is low there. :: there are always wet customers there!
+--- ldic
+Mai :: It’s a bag for wet [[umbrellas]].
+Mai :: It happened by [[accident]].
+Mai :: I was [[sitting]] on the bus.
+Tom :: We made one that evening. The first one was [[awful]].
+Mai :: They’re [[light]], and water can’t get [[through]].
+Tom :: So now it has a [[zip]].
+Mai :: We’ve sold 34 so [[far]].
+Teacher :: Have you [[thought]] about making a short [[film]] for the internet?
+
+=== 26
+--- gram Four tenses, one essay | Which tense do you need? · 14 questions | An opinion essay moves between today, the past and the future. Choose the tense by its job!
+R Opinion, facts | present simple | Repairing **saves** money.
+R Change until now | present perfect | Devices **have become** cheaper.
+R Your example | past simple | Last year, I **repaired** my bike.
+R Advice, results | **should / will** + verb | Schools **should teach** children to repair things.
+Some people [[believe]] (believe) that new things are always better. :: Ý kiến chung: hiện tại đơn.
+In recent years, devices [[have become]] (become) cheaper. :: In recent years: hiện tại hoàn thành.
+Last month, my neighbour ___ his radio in ten minutes. :: repaired|has repaired|repairs :: Last month: quá khứ đơn.
+If people repair more, there [[will]] be less rubbish. :: Kết quả tương lai: <b>will</b>.
+Governments should ___ repair shops. :: help|helps|to help :: should + nguyên mẫu.
+Find the mistake: “For example, my father has replaced the battery yesterday.” :: has replaced|battery|For :: yesterday: <b>replaced</b>.
+Find the mistake: “Repairing things are cheaper.” :: are|Repairing|cheaper :: Chủ ngữ là V-ing: số ít, <b>is</b>.
+My lamp has worked well [[since]] I repaired it. (s…) :: since + mốc thời gian.
+Every year, millions of phones are [[thrown]] (throw) away. :: Bị động: are <b>thrown</b>.
+Companies ___ make devices that are easy to open. :: should|should to|are should :: should + nguyên mẫu, không có to.
+My brother [[has had]] (have) the same laptop for six years. :: Kéo dài tới nay: has <b>had</b>.
+While he [[was cleaning]] (clean) the fan, he found the problem. :: Việc đang diễn ra trong quá khứ.
+Which sentence is a good example for an essay? :: Last year, my uncle repaired his own fridge.|Last year, I go to the shop.|My uncle will repaired his fridge. :: Ví dụ trong quá khứ dùng quá khứ đơn.
+Learning to repair things [[takes]] (take) time. :: Chủ ngữ V-ing: số ít, thêm <b>-s</b>.
+--- build Build your writing – Cheap clothes: the conclusion | Step 2: sentences · Step 3: a conclusion | Say your opinion again, say your two reasons again, and finish with one piece of advice. No new ideas!
+~In conclusion, I completely agree that this is a waste of money. :: Câu đầu của kết bài.
+Cheap clothes do not last, ___ they create a lot of rubbish. :: and|but|because :: Hai lý do nối bằng <b>and</b>.
+~People should buy fewer clothes and look after them well. :: should + động từ nguyên mẫu.
+Which word is NOT a good start for a conclusion? :: Firstly|In conclusion|To conclude :: Firstly dùng để mở ý đầu tiên.
+fewer clothes = not [[as]] many clothes :: not <b>as</b> many as: ít hơn.
+Which conclusion is the best? :: In conclusion, I agree that this is a waste of money because cheap clothes break quickly and create rubbish.|In conclusion, my sister has six T-shirts.|In conclusion, clothes are nice. :: Nhắc lại ý kiến và hai lý do.
+Find the mistake: “In conclusion, I agree with cheap clothes are a waste.” :: with|are|waste :: agree <b>that</b> + câu.
+~Shops should sell clothes that last longer. :: should + that last longer.
+If you change your opinion in the conclusion, the reader will be ___. :: confused|happy|faster :: Ý kiến phải giống mở bài.
+A conclusion for Task 2 usually has [[two|2]] or three sentences. (a number) :: Hai hoặc ba câu là vừa.
+--- cloze Step 3 | Put the conclusion together · 10 gaps
+In [[conclusion]], I completely agree [[that]] buying cheap clothes and [[wearing]] them only a few times is a waste of money. These clothes [[do]] not last, [[and]] they create a [[lot]] of rubbish. People [[should]] buy [[fewer]] clothes, choose good ones and [[look]] [[after]] them.
+--- para Your turn: the rest of your toy essay | 90
+T Many parents buy a lot of toys for their children. Some people say that this is a waste of money. To what extent do you agree or disagree?</p><p>You wrote the introduction on Day 24 and Body 1 on Day 25. Now write <b>Body 2</b> and the <b>conclusion</b>.
+S Body 2: another reason | **Another reason is that** … **This is because** … **For example,** … | 40
+S Body 2: the other side | **Some people may say that** … **However,** … | 25
+S Conclusion | **In conclusion, I** … **because** … **Parents should** … | 30
+K The opinion is the same in the introduction and the conclusion
+K Right tense: past simple for your example
+K “However” answers the other side
+M Another reason is that too many toys create a lot of waste. This is because cheap toys are usually made of plastic, and they break after a few weeks. For example, my family threw away three big bags of old toys last summer. Some people may say that toys help children to learn. However, children can also learn from books, games with friends and simple things at home. / In conclusion, I completely agree that buying a lot of toys is a waste of money because children soon get bored and the toys create rubbish. Parents should buy fewer toys and spend more time with their children.
+--- lex
+kettle | noun | a device that makes water hot | ấm đun nước | a device for hot water | Put some water in the [[kettle]] and make tea.
+guarantee | noun | a promise to repair or replace a product | bảo hành | a promise from the shop | The phone has a two-year [[guarantee]].
+feature | noun | something special that a product has | tính năng | a special part | The best [[feature]] of this phone is its camera.
+made of | phrase | built from a material | làm bằng | built from | The table and chairs are [[made of]] wood.
+strong | adjective | that does not break easily | bền, chắc | hard to break | This bag is very [[strong]]. I’ve had it for ten years.
+choose | verb | to decide which one you want | chọn | decide | You can [[choose]] any colour you like.
+enough | pronoun | as much as you need | đủ | as much as you need | One lamp is [[enough]] for this small room.
+noisy | adjective | that makes a lot of noise | ồn | loud | The old fridge is so [[noisy]] that I can’t sleep.
+asleep | adjective | sleeping | đang ngủ | sleeping | Be quiet! The baby is [[asleep]].
+cash | noun | money in coins and notes | tiền mặt | coins and notes | I don’t have any [[cash]]. Can I pay by card?
+--- lmiss
+The table has an empty row for the Thermo. The speaker will talk about it ___. :: after the Basic and before the Crystal|at the very end|first :: Bài nói theo thứ tự các dòng của bảng.
+Gap 3 – “keeps water hot for ___ hours” :: a number|a material|a price :: for … hours: con số.
+Gap 4 – “Guarantee: ___ years”. The Basic has 1 year and the Crystal has 3 years. The answer is ___. :: a number|a material|a name :: Số năm bảo hành.
+Gap 5 – “you can choose the ___” :: a noun|a verb|a number :: choose the + danh từ.
+Question 8 – “Why does Nam NOT want the glass kettle?” He may say good things about it first. You wait for ___. :: the word “but”|the word “beautiful”|the price :: Lý do chê thường đứng sau <b>but</b>.
+Question 9 – “If the Thermo breaks in the first two years, the shop will …”. You listen for ___. :: what the shop does|what Nam does|how it breaks :: Chủ ngữ là the shop.
+--- lseg
+2 :: What is the Basic made of? :: plastic|metal|glass :: it’s made of plastic.
+4 :: What happened to the price of the Thermo? :: It went down.|It went up.|It stayed the same. :: It was 45 pounds, but this week it’s 38.
+6 :: Why is metal better than plastic? :: It is stronger.|It is lighter.|It is cheaper. :: it’s metal, so it’s stronger.
+10 :: What is special about the Crystal? :: You can set how hot the water is.|It makes green tea by itself.|It has the longest name. :: you can choose the temperature.
+12-13 :: What did Nam do last week? :: He tried to repair his kettle.|He bought a kettle.|He broke the Basic. :: I tried to repair it, but I failed.
+16-17 :: When does Nam use the kettle? :: early in the morning|late at night|in the afternoon :: I get up at five, and my family is still asleep.
+19-20 :: What will Nam get if the Thermo breaks? :: a new kettle|his money|a free repair :: We replace it with a new one.
+21-23 :: How does Nam want to pay first? :: with his phone|with cash|by card :: Can I pay with my phone?
+--- ldic
+Nam :: I’m [[looking]] for a [[kettle]].
+Woman :: It has a one-year [[guarantee]].
+Woman :: No, it’s [[metal]], so it’s stronger.
+Woman :: You can choose the [[temperature]].
+Nam :: I tried to [[repair]] it, but I [[failed]].
+Woman :: Customers say that it’s [[noisy]].
+Nam :: The [[design]] is beautiful.
+Nam :: What [[happens]] if it [[breaks]]?
+--- rlex
+wheel | noun | a round thing that helps something to move | bánh xe | a round thing that turns | One [[wheel]] of the old car fell off.
+moon landing | noun | the time when people arrived on the moon | cuộc đổ bộ mặt trăng | people arriving on the moon | My grandfather watched the first [[moon landing]] on television.
+luggage | noun | bags and suitcases | hành lý | bags and suitcases | Please don’t leave your [[luggage]] alone.
+effort | noun | the hard work that you put into something | sức lực, nỗ lực | hard work | It took a lot of [[effort]] to move the piano.
+fix | verb | to join one thing to another | gắn vào | join | Dad will [[fix]] the shelf to the wall.
+strap | noun | a long thin piece of material that you pull or hold | dây đeo, quai | a thin piece to hold or pull | The [[strap]] on my bag is broken.
+pull | verb | to move something behind you or to you | kéo | the opposite of push | The horse can [[pull]] a heavy cart.
+fall over | phrasal verb | to go down on the ground | ngã đổ | go down | The tall glass will [[fall over]] if you touch it.
+corner | noun | the place where two streets meet | góc đường | where two streets meet | The bank is on the [[corner]] of Park Road and Mill Street.
+handle | noun | the part that you hold | tay cầm | the part you hold | The [[handle]] of the cup is hot.
+improve | verb | to make something better | cải tiến | make better | We want to [[improve]] the design of this chair.
+several | determiner | more than two, but not many | vài | some, more than two | I’ve been to Hue [[several]] times.
+--- rtrans
+One year later, travellers were still carrying heavy suitcases by hand. :: Một năm sau, khách đi đường vẫn còn xách va li nặng bằng tay.|Một năm sau, khách đi đường không còn xách va li nặng nữa.|Một năm trước, khách đi đường gửi va li nặng bằng tàu. :: still: vẫn còn · by hand: bằng tay.
+It seems strange today, but the suitcase with wheels is younger than the first moon landing. :: Ngày nay nghe có vẻ lạ, nhưng va li có bánh xe ra đời sau lần đầu tiên người ta đáp xuống mặt trăng.|Ngày nay nghe có vẻ lạ, nhưng va li có bánh xe ra đời trước lần đầu đáp xuống mặt trăng.|Ngày nay người lạ mang va li có bánh xe lên mặt trăng. :: younger than: trẻ hơn, tức là ra đời sau.
+At the airport, he was carrying two heavy suitcases. :: Ở sân bay, ông đang xách hai chiếc va li nặng.|Ở sân bay, ông mua hai chiếc va li nhẹ.|Ở sân bay, ông làm mất hai chiếc va li nặng. :: was carrying: đang xách.
+Then he saw a worker who was moving a large machine on a board with wheels, without any effort. :: Rồi ông thấy một công nhân đang đẩy một cỗ máy lớn trên tấm ván có bánh xe, không tốn chút sức nào.|Rồi ông thấy một công nhân đang khiêng một cỗ máy lớn rất vất vả.|Rồi ông thấy một cỗ máy lớn đang đẩy tấm ván của một công nhân. :: without any effort: không tốn chút sức nào.
+“That is what luggage needs,” he told his wife. :: “Đó chính là thứ mà hành lý cần,” ông nói với vợ.|“Đó là hành lý của mình,” ông nói với vợ.|“Mình cần mua hành lý,” vợ ông nói. :: what luggage needs: thứ mà hành lý cần.
+At home, he took four wheels from a piece of furniture and fixed them under a suitcase. :: Về nhà, ông tháo bốn bánh xe từ một món đồ nội thất rồi gắn dưới một chiếc va li.|Về nhà, ông sửa bốn bánh xe của chiếc va li.|Về nhà, ông gắn bốn bánh xe dưới một món đồ nội thất. :: fix ở đây là gắn, không phải sửa.
+Then he added a strap, so that he could pull the suitcase behind him. :: Rồi ông thêm một sợi dây để kéo chiếc va li phía sau mình.|Rồi ông thêm một tay cầm để đẩy chiếc va li phía trước.|Rồi ông cắt sợi dây để xách va li nhẹ hơn. :: strap: dây · so that: để.
+Selling the idea was much harder. :: Bán được ý tưởng đó thì khó hơn nhiều.|Bán được ý tưởng đó thì dễ hơn nhiều.|Nghĩ ra ý tưởng đó thì khó hơn nhiều. :: much harder: khó hơn nhiều.
+Many managers believed that men would never pull a suitcase, because a strong man carried his luggage. :: Nhiều quản lý tin rằng đàn ông sẽ không bao giờ kéo va li, vì đàn ông khỏe thì xách hành lý.|Nhiều quản lý tin rằng đàn ông khỏe sẽ thích kéo va li.|Nhiều quản lý không tin rằng đàn ông xách được hành lý. :: would never: sẽ không bao giờ.
+After several months, one shop decided to try, and its customers loved the new product. :: Sau vài tháng, một cửa hàng quyết định thử, và khách hàng của họ rất thích sản phẩm mới.|Sau bảy tháng, một cửa hàng quyết định thôi bán, vì khách không thích.|Sau vài tháng, mọi cửa hàng đều muốn thử sản phẩm mới. :: several: vài, không phải seven.
+It often fell over when the traveller turned a corner. :: Nó thường bị đổ khi người đi rẽ vào góc đường.|Người đi thường bị ngã khi rẽ vào góc đường.|Nó thường đứng vững khi người đi rẽ vào góc đường. :: fall over: ngã, đổ · turn a corner: rẽ ở góc đường.
+When passengers saw the crews walking easily through the airports, they wanted the same. :: Khi hành khách thấy phi hành đoàn đi lại dễ dàng trong sân bay, họ cũng muốn có chiếc va li như vậy.|Khi phi hành đoàn thấy hành khách đi dễ dàng trong sân bay, họ cũng muốn như vậy.|Khi hành khách thấy phi hành đoàn, họ muốn đi cùng chuyến bay. :: the same: cái giống như vậy.
+
+=== 27
+--- lex
+plant | noun | a living thing that grows in the ground or in a pot | cây | a living green thing | This [[plant]] needs water twice a week.
+pot | noun | a round thing that you grow a plant in | chậu cây | a home for a plant | I put the flower in a bigger [[pot]].
+thirsty | adjective | wanting to drink | khát | needing a drink | I’m so [[thirsty]]. Is there any water?
+turn off | phrasal verb | to stop a light or a machine | tắt | stop a machine | Please [[turn off]] the lights when you go out.
+electricity bill | noun | a paper that says how much you must pay for electricity | hóa đơn tiền điện | the price of power at home | The air conditioner makes our [[electricity bill]] very high.
+enormous | adjective | very big | khổng lồ | very big | The machine is [[enormous]]. It fills the whole room.
+lift | verb | to move something up | nhấc lên | move up | The box is too heavy. I can’t [[lift]] it.
+win first prize | phrase | to be the best in a competition | giành giải nhất | be number one | Her cake was good enough to [[win first prize]].
+profit | noun | the money that is left after you pay for everything | tiền lời | the money you make | The school used the [[profit]] to buy books.
+complain | verb | to say that you are not happy about something | than phiền | say you’re not happy | The customers [[complain]] when the food is cold.
+--- lmiss
+In a matching task, the speaker uses ___. :: other words than the questions|the same words as the questions|only numbers :: Bài nghe diễn đạt lại bằng từ khác.
+“It keeps you fit.” The speaker may say ___. :: you get strong legs|you save money|it is heavy :: keep fit: khỏe người.
+“It is the heaviest one.” The speaker may say ___. :: I can’t lift it|it is very light|it is thirsty :: Không nhấc nổi thì rất nặng.
+Gap 6 – “in the school ___”. The reporter may say two places. You write ___. :: the place where it is this year|the place where it usually is|both places :: Nghe chữ This year, it isn’t …, it’s …
+Gap 8 – “Children under ___ do not pay.” :: an age|a price|a name :: under + tuổi.
+Gap 10 – “closes on ___” :: a day|a room|a price :: closes on + thứ.
+--- lseg
+0 :: Why is the fair in the library? :: There are a lot of inventions.|The hall is broken.|Lucy works there. :: because there are 45 inventions.
+1 :: When does the plant speak? :: when it needs water|when you leave|every morning :: When the plant is dry.
+2 :: What happened to the reporter’s plants? :: They died.|They won a prize.|They talked. :: I’ve killed ten plants.
+3-5 :: How does the lamp save money? :: It goes off when nobody is there.|It is very small.|It uses a battery. :: When you leave the room, it turns itself off.
+7 :: How long do you ride to wash your clothes? :: half an hour|three hours|thirteen minutes :: you ride for thirty minutes.
+10-11 :: Why did the plant win? :: It is simple, and it works.|It is the heaviest.|It is the cheapest. :: the design is simple and it really works.
+14-15 :: What is wrong with the school’s computers? :: They are very old.|They are too expensive.|They are too slow for Lucy’s games. :: Ours are older than I am.
+16-17 :: What happens on Saturday? :: The plants go home.|The fair opens.|The tickets are free. :: we have to take the plants home.
+--- ldic
+Reporter :: Young [[inventors]] are showing their [[ideas]].
+Lucy :: There’s a small [[device]] in the pot.
+Lucy :: When you leave the room, it [[turns]] itself [[off]].
+Lucy :: Your electricity [[bill]] will be much lower.
+Lucy :: You put your [[clothes]] in here.
+Lucy :: It’s [[heavier]] than our head teacher.
+Lucy :: The [[design]] is simple and it really [[works]].
+Lucy :: We’re going to buy new [[computers]] for the school.

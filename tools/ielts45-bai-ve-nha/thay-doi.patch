@@ -1,0 +1,203 @@
+diff --git a/tools/ielts45/bakhoa.py b/tools/ielts45/bakhoa.py
+index e3a4cd402..2faa14e15 100644
+--- a/tools/ielts45/bakhoa.py
++++ b/tools/ielts45/bakhoa.py
+@@ -331,6 +331,7 @@ def giu_tieng(root, DAYS, days, k):
+         if d.get('xl') or d.get('moi'): continue
+         o = DAYS[d['old'] - 1]
+         for part, suf in (('cls', ''), ('hw', '-ve-nha')):
++            if d.get('bv') and suf: continue   # bài về nhà theo trình tự mới (bvn.py): số trang đã đổi, thu tiếng riêng
+             sh = CHEN.get((k, d['day']), 0) if part == 'cls' else 0   # trang ôn chèn ở đầu buổi: các trang cũ lùi một số
+             for n, x in enumerate(d[part], 1):
+                 if n <= sh: continue
+diff --git a/tools/ielts45/build.py b/tools/ielts45/build.py
+index 268bfbaf5..61d43fa98 100644
+--- a/tools/ielts45/build.py
++++ b/tools/ielts45/build.py
+@@ -2,7 +2,7 @@
+ Mỗi buổi có hai thư mục: ielts-45-day<N>/ (trên lớp) và ielts-45-day<N>-ve-nha/ (giao bài).
+ Dùng: python3 tools/ielts45/build.py [--audio] [--pdf] [--only N]
+ Dữ liệu: mỗi Unit một file data_u<số>.py (UNIT = (số, tên), DAYS). Khung chung: tools/petcompact/build.py, theme/ws.css; phần riêng: i45.css, i45.js."""
+-import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu, haicach, dangcu, onviet, bando, chude, bakhoa
++import inprint, charts, extra, ontu, phatam, bank, nguphap, hotu, haicach, dangcu, onviet, bando, chude, bakhoa, bvn
+ import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+@@ -42,7 +42,8 @@ KH = int(sys.argv[sys.argv.index('--khoa') + 1]) if '--khoa' in sys.argv else 0
+ ONLY = int(sys.argv[sys.argv.index('--only') + 1]) if '--only' in sys.argv else 0
+ XL = '--xl' in sys.argv   # chỉ dựng bài kiểm tra xếp lớp của khóa (xeplop.py)
+ DAYS72 = DAYS
+-if KH: DAYS = bakhoa.course(DAYS, KH, ONLY, XL)
++if KH:
++    DAYS = bakhoa.course(DAYS, KH, ONLY, XL); bvn.apply(DAYS, KH)   # bvn: bài về nhà theo trình tự mới
+ TEN = bakhoa.KHOA[KH]['ten'] if KH else 'IELTS 4.0–5.5'; PRE = bakhoa.pre(KH) if KH else 'ielts-45-day'
+ OLD = lambda d: d.get('old', d['day'])   # Day tương ứng trong khóa 72 Day: tốc độ bài nghe và luật nghe một lần theo đó
+ 
+@@ -188,6 +189,9 @@ def block(b, i, ctx):
+         assert 10 <= len(Q) <= 20, title
+         return card(tag, title, rub('🔁 Read the grey sentence. Complete the new sentence so that it means the same. Use the word in CAPITALS and do not change it. Write 1–5 words.')
+                     + f'<div class="qs wy" id="{i}"></div><div id="{i}f"></div>'), f'I45.set("{i}",{J(Q)});\n'
++    if k in ('vt', 'mt', 'trans', 'seg', 'dic'):   # khối của bvn.py
++        h, js = bvn.vt(b, ctx, voice) if k == 'vt' else bvn.mt(b, i) if k == 'mt' else bvn.trans(b, i) if k == 'trans' else bvn.segb(b, i) if k == 'seg' else bvn.dic(b, i, PC.gap_html)
++        return card(tag, title, h), js
+     if k == 'chart': return card('', '', chart(b['chart'])), ''
+     if k == 'text': return card('', '', b['html']), ''
+     if k == 'write':     # đề đứng yên một bên, phần viết một bên; nộp bài sang trang của cô
+@@ -238,7 +242,7 @@ def block(b, i, ctx):
+                 f'(()=>{{const K="k3s:{KH}{b["key"]}";let o={{}};try{{o=JSON.parse(localStorage.getItem(K))||{{}}}}catch(x){{}}document.querySelectorAll("#{i} input").forEach(t=>{{t.value=o[t.name]||"";t.addEventListener("input",()=>{{o[t.name]=t.value;try{{localStorage.setItem(K,JSON.stringify(o))}}catch(x){{}}}})}})}})();\n')
+     if k == 'recap':     # bảng nhắc lại vài công thức đã học (không có câu hỏi; câu hỏi nằm ở khối set sau đó)
+         r = ''.join(f'<div class="fbr gr"><b>{j}</b><span class="h">{e(a)}</span><span class="f">{e(f)}</span><span class="e">{bold(x)}</span></div>' for j, (a, f, x) in enumerate(b['rows'], 1))
+-        return card('Formulas', title, rub('🔁 ' + e(b['tip'])) + f'<div class="fbl gl">{r}</div>'), ''
++        return card(b.get('tag', 'Formulas'), title, rub('🔁 ' + e(b['tip'])) + f'<div class="fbl gl">{r}</div>'), ''
+     if k == 'timer':
+         if b.get('mins'): bt, m = f'<button class="btn" type="button" data-s="{b["mins"]*60}">▶ Start {b["mins"]} minutes</button>', b['mins']
+         else: bt, m = '<button class="btn gold" type="button" data-s="60">📝 Prepare: 1 minute</button><button class="btn" type="button" data-s="120">🎤 Speak: 2 minutes</button>', 2
+@@ -283,6 +287,18 @@ def shows(*ids): return '{onStage:s=>{const f=s==="final";' + ''.join(f'document
+ def fam(ws):   # họ từ và collocation hiện ở mặt sau thẻ
+     f = hotu.of(ws); return f'window.PKFAM={J(f)};\n' if f else ''
+ 
++def stages(x, B, js, ctx, w):   # ba bước Pre · While · Post trên cùng một trang
++    if not x.get('postb'): return B, js
++    P = {}
++    for k in ('preb', 'postb'):
++        P[k] = ''
++        for n, b in enumerate(x[k]):
++            h, s = block(b, f'{k[:3]}{n}', ctx); P[k] += h; js += s
++    names = [f'Pre-{w}', f'While-{w}', f'Post-{w}']
++    tabs = '<nav class="sgn" id="sgn" aria-label="Three steps">' + ''.join(f'<button type="button" data-g="{j}" aria-pressed="{"true" if j == 0 else "false"}"><b>{j + 1}</b>{t}</button>' for j, t in enumerate(names)) + '</nav>'
++    nxt = lambda j: f'<p class="sgx"><button type="button" class="btn" data-g="{j}">Next: {names[j]} →</button></p>'
++    return tabs + ''.join(f'<div class="sgs" data-s="{j}">{h}{nxt(j + 1) if j < 2 else ""}</div>\n' for j, h in enumerate((P['preb'], B, P['postb']))), js + 'BV.stages();\n'
++
+ def body_of(x, d, part, ctx):
+     t = x['t']
+     if t == 'flash':
+@@ -317,7 +333,7 @@ def body_of(x, d, part, ctx):
+                        f'<div class="spb" tabindex="0" aria-label="Questions" id="r"><h3>{e(x["qtitle"])}</h3><p style="margin:0 0 8px">{e(x["rub"])}</p>{labels(inputs(x["qs"], x["ans"]))}{exs(x, "r")}{post(x, "r")}</div></div><div class="spbar" id="rf"></div>', ' wide')
+         js += 'I45.gaps("r",' + shows('rx', 'rt') + 'document.getElementById("sp").classList.toggle("fin",f)}});\n'
+         h, s = band_card(x, d, part); B += h; js += s
+-        return B, js
++        return stages(x, B, js, ctx, 'reading')
+     if t == 'listen':
+         A = ''.join(f'<p><b>{e(w)}:</b> {e(s)}</p>' for w, s in x['audio'])
+         for a in x['ans']:   # tô đáp án trong lời thoại (chỗ xuất hiện cuối cùng)
+@@ -329,7 +345,7 @@ def body_of(x, d, part, ctx):
+         B += f'<section class="card ts fin2" id="ts" hidden><h2><span class="tag">After</span> Transcript</h2>{A}</section>\n'
+         js += 'I45.gaps("r",' + shows('rx', 'rt', 'ts') + '}});\n'
+         h, s = band_card(x, d, part); B += h; js += s
+-        return B, js
++        return stages(x, B, js, ctx, 'listening')
+     if t == 'dict':
+         h = PC.bai5('a', dict(days='1', read=[], dict=dict(title=x['title'], short='', segs=x['segs'])))
+         ctx['meta'] = x['title'] + f' · {sum(l[1].count("[[") for s in x["segs"] for l in s)} gaps'
+@@ -353,21 +369,22 @@ HEAD = '''<!DOCTYPE html>
+ '''
+ 
+ K3CSS = '\n<link rel="stylesheet" href="../assets/k3.css?v=1">' if KH else ''
++BVC, BVJ = '<link rel="stylesheet" href="../assets/bv.css?v=1">', '<script src="../assets/bv.js?v=1"></script>'
+ def page(d, part, n, x, items, body, js, sub):
+     g, title, boo = info(x); N = len(items)
+     crumb = f'{TEN} · {LBL(d, part)}'
+     TAB = {'Vocabulary + Grammar': 'Vocabulary', 'Vocabulary + Reading': 'Vocabulary', 'Writing + Grammar': 'Writing', 'Writing Task 1': 'Writing', 'Writing Task 2': 'Writing', 'Speaking Part 1': 'Speaking', 'Speaking Part 2': 'Speaking', 'Extra practice': 'Extra listening'}
+     tab = lambda y: info(y)[1] if y['t'] in ('flash', 'match') else TAB.get(info(y)[0], info(y)[0])
+-    dots = ''.join(f'<li class="{"c" if i == n else "d" if i < n else ""}"><a href="../bai-{i}/" title="{e(info(y)[1])}"{" aria-current=page" if i == n else ""}><b>{i}</b>{e(tab(y))}</a></li>' for i, y in enumerate(items, 1))
+-    prev = ('../', '← All lessons') if n == 1 else (f'../bai-{n-1}/', f'← Part {n-1}')
+-    nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
++    dots = ''.join(f'<li class="{"c" if i == n else "d" if i < n else ""}"><a href="../bai-{y.get("no", i)}/" title="{e(info(y)[1])}"{" aria-current=page" if i == n else ""}><b>{i}</b>{e(tab(y))}</a></li>' for i, y in enumerate(items, 1))
++    prev = ('../', '← All lessons') if n == 1 else (f'../bai-{items[n-2].get("no", n-1)}/', f'← Part {n-1}')
++    nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{items[n].get("no", n+1)}/', f'Next: {e(info(items[n])[1])} →')
+     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
+     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
+-<link rel="stylesheet" href="../assets/i45.css?v=12">{K3CSS}
++<link rel="stylesheet" href="../assets/i45.css?v=12">{K3CSS}{BVC if d.get("bv") and part == "hw" else ""}
+ <script src="../assets/peek.js?v=3"></script>
+ <script src="../assets/day6.js?v=3"></script>
+ <script src="../assets/bank.js?v=3"></script>
+-<script src="../assets/i45.js?v=8"></script>
++<script src="../assets/i45.js?v=8"></script>{BVJ if d.get("bv") and part == "hw" else ""}
+ </head>
+ <body class="ws ws-ex">
+ <div class="zbar"><a class="home" href="../">← {e(LBL(d, part))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
+@@ -393,7 +410,7 @@ def hub(d, part, items, subs):
+     def row(u, n, t, small, right='', boo='', out=''):
+         im = f'<img src="../theme/boo/{boo}.png" alt="">' if boo else ''; tag = f'a href="{e(u)}"{out}' if u else 'div'
+         return f'<{tag} class="rw"><b>{n}</b>{im}<span>{e(t)}<small>{e(small)}</small></span>{f"<em>{right}</em>" if right else ""}{"<i>›</i>" if u else ""}</{"a" if u else "div"}>\n'
+-    on = ''.join(row(f'bai-{n}/', '🔁' if x['t'] == 'review' else n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1) if x is not d.get('lis') and x is not d.get('red'))
++    on = ''.join(row(f'bai-{x.get("no", n)}/', '🔁' if x['t'] == 'review' else n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1) if x is not d.get('lis') and x is not d.get('red') and not any(x is y for y in d.get('them', [])))
+     if home:
+         on += row('', '🎤', d['app'].replace('Speaking app: ', 'Speaking: '), 'Record and submit in the Speaking app')
+         bk = ''.join(row('', '✏️', t, 'Write in the book and bring it to the next lesson') for t in d['book'].split(' · '))
+@@ -471,12 +488,12 @@ def build(d, part, jobs, joins):
+     out = os.path.join(ROOT, folder(d, part)); shutil.rmtree(out, ignore_errors=True) if '--clean' in sys.argv else None
+     os.makedirs(out + '/assets', exist_ok=True)
+     for a in PC.ASSETS: (open(out + '/assets/' + a, 'w', encoding='utf-8').write(english_js(open(os.path.join(PC.SRC_ASSETS, a), encoding='utf-8').read())) if a.endswith('.js') else shutil.copy(os.path.join(PC.SRC_ASSETS, a), out + '/assets/' + a))
+-    for a in ('i45.css', 'i45.js', 'in45.css', 'in45.js') + (('k3.css',) if KH else ()): shutil.copy(os.path.join(HERE, a), out + '/assets/' + a)
++    for a in ('i45.css', 'i45.js', 'in45.css', 'in45.js') + (('k3.css',) if KH else ()) + (('bv.css', 'bv.js') if d.get('bv') and part == 'hw' else ()): shutil.copy(os.path.join(HERE, a), out + '/assets/' + a)
+     items, ctx, subs = d[part], {}, []
+     for n, x in enumerate(items, 1):
+         ctx['say'], ctx['meta'] = [], ''
+         body, js = body_of(x, d, part, ctx); sub = x.get('sub') or ctx['meta']; subs.append(sub)
+-        p = f'{out}/bai-{n}'; os.makedirs(p, exist_ok=True)
++        p = f'{out}/bai-{x.get("no", n)}'; os.makedirs(p, exist_ok=True)
+         open(p + '/index.html', 'w', encoding='utf-8').write(page(d, part, n, x, items, body, js, sub))
+         if x['t'] in ('flash', 'listen', 'dict') or ctx['say']: os.makedirs(p + '/audio', exist_ok=True)
+         if x['t'] == 'flash':
+@@ -485,6 +502,7 @@ def build(d, part, jobs, joins):
+             if 'audio/' + os.path.basename(old) not in [f for f, _ in ctx['say']]: os.remove(old)
+         jobs += [(t, F if k % 2 else M, f'{p}/{f}', '-10%') for k, (f, t) in enumerate(ctx['say'])]
+         if x['t'] == 'listen': lines_audio(jobs, joins, p + '/audio', 'full', x['audio'], .6, RATE(d, x))
++        for nm, L in bvn.clips(x): lines_audio(jobs, joins, p + '/audio', nm, L, .5, RATE(d, x))
+         if x['t'] == 'dict':
+             for i, s in enumerate(x['segs'], 1): lines_audio(jobs, joins, p + '/audio', f's{i}', s, .6)
+             joins.append(([f'{p}/audio/s{i}.mp3' for i in range(1, len(x['segs']) + 1)], p + '/audio/full.mp3', 1.5))
+diff --git a/tools/ielts45/en.py b/tools/ielts45/en.py
+index e5d24a6da..9590308fd 100644
+--- a/tools/ielts45/en.py
++++ b/tools/ielts45/en.py
+@@ -81,6 +81,7 @@ def check(dirs):
+     bad = []
+     for f in [f for d in dirs for f in glob.glob(f'{ROOT}/{d}/**/index.html', recursive=True)]:
+         s = open(f, encoding='utf-8').read()
++        s = re.sub(r'/\*vi\*/.*?/\*vi\*/', '', s)   # bước Post: học sinh chọn câu dịch tiếng Việt (cô yêu cầu)
+         s = re.sub(r'const V=\[\[.*?\]\];\n', '', s); s = re.sub(r'"vi": "(?:[^"\\]|\\.)*"', '', s)   # nghĩa trên flashcard
+         s = re.sub(r'window\.PKFAM=\{.*?\};\n', '', s); s = re.sub(r'<em lang="vi">.*?</em>', '', s)   # nghĩa tiếng Việt đứng cạnh họ từ, collocation, phrasal verb
+         s = re.sub(r'"ex": "(?:[^"\\]|\\.)*"', '', s); s = re.sub(r'<div class="fb" hidden.*?</div>', '', s, flags=re.S); s = re.sub(r'<div class="exs".*?</div>', '', s, flags=re.S)
+diff --git a/tools/ielts45/inprint.py b/tools/ielts45/inprint.py
+index 445be81d7..19389549d 100644
+--- a/tools/ielts45/inprint.py
++++ b/tools/ielts45/inprint.py
+@@ -85,6 +85,18 @@ def block(b, K):
+                 n += 1; a = re.search(r'\[\[(.+?)\]\]', tx)[1].split('|')[0]; key.append((n, a))
+                 out.append(B(f'<b class="n">{n}</b> <i>{e(o)}</i><br>' + re.sub(r'\[\[.+?\]\]', lambda m: line(max(22, len(a) * 2.4)), e(tx)) + f' <b>{kw}</b>', 'q'))
+         K.append((t, key)); return H(t) + note('Complete the new sentence so that it means the same as the sentence in italics. Use the word in CAPITALS and do not change it. Write 1–5 words.') + ''.join(out)
++    if k == 'vt': return H(t) + B(grid(['Word', 'Meaning', b['last']], [[f'<b>{e(w)}</b> <small>{e(p)}</small>', f'{e(d)}<br><em lang="vi">{e(v)}</em>', e(s)] for w, p, d, v, s in b['rows']], 'vo'), 'w')
++    if k == 'mt':
++        P = list(b['pairs']); random.Random(P[0][0]).shuffle(P); K.append((t, [(j, p[0]) for j, p in enumerate(P, 1)]))
++        return H(t) + B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted((p[0] for p in P), key=str.lower)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(p[1])}', 'q') for j, p in enumerate(P, 1))
++    if k == 'trans':
++        key = []; h = H(t) + note('Choose the correct Vietnamese translation.') + re.sub(r'(<b>[A-E]</b>) ([^<]+)', r'\1 <em lang="vi">\2</em>', qs(b['qs'], key)); K.append((t, key)); return h
++    if k == 'seg':
++        key = []; h = H(t) + note('Listen to each part online, then choose A, B or C.') + qs([r[1:] for r in b['rows']], key); K.append((t, key)); return h
++    if k == 'dic':
++        n = [0]; key = []
++        def g(m): n[0] += 1; key.append((n[0], m[1].split('|')[0])); return f'<b class="n">{n[0]}</b>{line(20)}'
++        h = H(t) + note('Listen to each sentence online and write the missing words.') + ''.join(B(re.sub(r'\[\[(.+?)\]\]', g, e(s)), 'q cz') for _, s in b['rows']); K.append((t, key)); return h
+     if k == 'chart': return B(chart(b['chart']), 'w')
+     if k == 'text': return B(b['html'], 'w')
+     if k == 'write':
+@@ -133,7 +145,7 @@ def part_html(d, part, title_of):
+             h = B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted(w[0] for w in V)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(w[2])}', 'q') for j, w in enumerate(W, 1))
+         elif t == 'page': h = ''.join(block(b, K) for b in x['blocks'])
+         elif t in ('read', 'listen'):
+-            h = ''
++            h = ''.join(block(b, K) for b in x.get('preb') or [])
+             if x.get('pre'):   # bài kiểm tra xếp lớp không có câu khởi động
+                 Q = [(q[0], '|'.join([q[1][q[2]]] + [o for m, o in enumerate(q[1]) if m != q[2]]), '') for q in x['pre']]; key = []; h = H('Warm-up') + qs(Q, key); K.append(('Warm-up', key))
+             if t == 'read':
+@@ -142,6 +154,7 @@ def part_html(d, part, title_of):
+                     if c.strip(): h += B(ins(c), 'q' if 'tfq' in c[:20] else '')
+             else: h += H('Listen and complete') + note(('Listen ONCE only. ' if x.get('once') or x['title'].startswith('Test – ') or (part == 'hw' and d.get('old', d['day']) >= 37 and not d.get('moi')) else '') + strip(x['rub'])) + (''.join(B(c) for c in re.split(r'(?=<p><b>)', ins(x['form'])) if c.strip()) if d.get('moi') and '<table' not in x['form'] else B(ins(x['form'])))   # Day mới: ghi chú dài được ngắt theo từng nhóm để không tràn trang
+             K.append((x.get('qtitle', 'Answers') if t == 'listen' else 'Answers', [(j, a[0]) for j, a in enumerate(x['ans'], 1)]))
++            h += ''.join(block(b, K) for b in x.get('postb') or [])
+         else:
+             n = [0]; key = []; h = note('Listen and write the missing words.')
+             def g(m): n[0] += 1; key.append((n[0], m[1].split('|')[0])); return f'<b class="n">{n[0]}</b>{line(22)}'

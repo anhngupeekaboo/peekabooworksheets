@@ -1,0 +1,376 @@
+=== 1
+--- use
+Our town has a good reputation ___ its seafood. :: for|of|with :: <b>a reputation for</b>: nổi tiếng về điều gì.
+They live [[on]] the outskirts of the city. :: <b>on the outskirts</b>: ở vùng ven.
+Which word is closest to “lively”? :: full of energy|very quiet|a little old :: <b>lively</b>: sôi động, nhộn nhịp.
+The opposite of “crowded” is ___. :: empty|busy|noisy :: <b>crowded</b>: đông đúc. Trái nghĩa là <b>empty</b>.
+The people who live here = the [[locals]] :: <b>locals</b>: người dân địa phương.
+I go to work by public [[transport]]. I take the number 8 bus. :: <b>public transport</b>: phương tiện công cộng.
+This area has many factories. It is ___. :: industrial|historic|spectacular :: <b>industrial</b>: thuộc công nghiệp, nhiều nhà máy.
+The castle is 600 years old, so tourists visit the [[historic]] centre. (h…) :: <b>historic</b>: có giá trị lịch sử.
+The police work hard, so the crime rate is ___. :: falling|growing|lively :: Công an làm tốt nên tỉ lệ tội phạm <b>giảm</b>.
+We stopped the car to take photos of the mountain [[scenery]]. (s…) :: <b>scenery</b>: phong cảnh, không đếm được.
+Which is a healthy lifestyle? :: walking every day and sleeping well|living on the outskirts|having a good reputation :: <b>lifestyle</b>: lối sống, cách mình sống mỗi ngày.
+“The view from the top is spectacular.” The speaker thinks the view is ___. :: amazing|boring|dangerous :: <b>spectacular</b>: đẹp ngoạn mục.
+--- gram The verb in a report | Present simple for charts · -s or no -s? · 12 questions | In a report, the verb must match the subject. Check it every time!
+R One thing or person | subject + verb-s/-es | The bus **stops** here. My town **has** two parks.
+R Two or more | subject + verb | Many people **live** on the outskirts.
+R X% of + plural noun | 40% of people + verb | 40% of residents **use** the bus.
+R The percentage of … | The percentage … is | The percentage of people who walk **is** 15%.
+Forty per cent of the locals [[live]] (live) in the old town. :: 40% of + danh từ số nhiều thì động từ không thêm s.
+The percentage of people who cycle ___ 10%. :: is|are|have :: The percentage là số ít: <b>is</b>.
+My neighbour [[goes]] (go) to the market every morning. :: Chủ ngữ số ít: go → <b>goes</b>.
+The old town ___ many historic buildings. :: has|have|is :: The old town = it, nên dùng <b>has</b>.
+A quarter of residents [[work]] (work) in the industrial area. :: A quarter of + số nhiều: động từ nguyên mẫu.
+The pie chart [[shows]] (show) where people live. :: The pie chart = it: <b>shows</b>.
+Which subject goes with “lives”? :: My best friend|My parents|Most people :: <b>lives</b> đi với chủ ngữ số ít.
+20% of visitors ___ the public transport in our town. :: do not like|does not like|not like :: 20% of visitors là số nhiều: <b>do not like</b>.
+___ the bus stop near your house? :: Does|Do|Is :: the bus + động từ thường: <b>Does</b>.
+Find the mistake: “The percentage of people who uses the park is 30%.” :: uses|is|percentage :: people là số nhiều: people who <b>use</b>.
+She [[studies]] (study) at a school on the outskirts. :: study → <b>studies</b>: y đổi thành i rồi thêm es.
+Nearly a third of people [[do not|don’t|don't]] (not) have a car. :: a third of people là số nhiều: <b>do not</b>.
+--- build Build your writing – Oakley | Step 2: sentences · Step 3: a paragraph · the Oakley pie chart | You have the words. Now put them into sentences, and the sentences into a paragraph.
+C pie | Where people in Oakley live | The old town,40,🏛️ ; The outskirts,30,🏡 ; The industrial area,20,🏭 ; The harbour,10,⛵
+~40% of people live in the old town. :: Công thức 1: X% of + số nhiều + động từ.
+~The percentage of people who live on the outskirts is 30%. :: Công thức 2: The percentage of … is X%.
+~Nearly a third of residents live on the outskirts. :: Công thức 3: nói con số bằng chữ.
+30% = ___ a third :: nearly|exactly|more than :: 30% gần bằng 33%: <b>nearly a third</b>.
+20% of residents = a ___ of residents :: fifth|quarter|half :: 20% = <b>a fifth</b>.
+25% of people walk. = A [[quarter]] of people walk. :: 25% = <b>a quarter</b>.
+Which sentence is correct? :: 10% of people live near the harbour.|10% people live near the harbour.|10% of people lives near the harbour. :: Cần <b>of</b>, và people đi với <b>live</b>.
+The percentage of people [[who]] live in the industrial area is 20%. :: people <b>who</b> + động từ.
+Make one sentence: “20% of residents live there. It is a lively area.” :: 20% of residents live in this lively area.|20% of residents live there it is a lively area.|20% of residents lively in this area. :: Đặt tính từ trước danh từ: <b>this lively area</b>.
+~The pie chart shows where the locals live. :: Câu mở đầu: The pie chart shows + where/what/how.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+The pie chart [[shows]] where people in Oakley live. The town is small, but it has four [[areas]]: the old town, the outskirts, the industrial area and the harbour.
+Forty per cent [[of]] people [[live]] in the old town. This area is lively and [[historic]], and it [[has]] many cafés. The [[percentage]] of people [[who]] live on the outskirts [[is]] 30%, which is nearly a [[third]]. A [[fifth]] of residents live in the industrial area. Only 10% live near the harbour, but the [[scenery]] there is spectacular.
+--- para Your turn: three sentences | 30
+C pie | How people in Oakley travel to the centre | By bus,45,🚌 ; By motorbike,30,🛵 ; On foot,15,🚶 ; By bike,10,🚲
+T The pie chart below shows how people in Oakley travel to the centre. Write three sentences about the chart. Use a different formula in each sentence.
+S Sentence 1 | **45% of** people … | 8
+S Sentence 2 | **The percentage of** people **who** … **is** … | 12
+S Sentence 3 | **Nearly a third** / **A tenth of** … | 10
+K The verb after “X% of people” has no -s
+K “The percentage of …” goes with <b>is</b>
+K Every number is the same as on the chart
+M 45% of people in Oakley travel to the centre by bus. The percentage of people who go by motorbike is 30%. Only a tenth of residents use a bike.
+--- lex
+surname | noun | the name that you share with your family | họ | family name | His first name is Tom, and his [[surname]] is Hill.
+spell | verb | to say the letters of a word one by one | đánh vần | say the letters | Can you [[spell]] your name, please?
+double | adjective | two of the same letter or number | hai (chữ, số) giống nhau | two | “Apple” has a [[double]] P.
+enough | determiner | as much or as many as you need | đủ | as many as we need | We have ten chairs for ten people. That’s [[enough]].
+bring | verb | to take something with you to a place | mang theo | take with you | Please [[bring]] some food to the party.
+stay with | phrase | to live in someone’s home for a short time | ở tạm nhà ai | live with for a short time | My cousins come to [[stay with]] us every summer.
+neighbour | noun | a person who lives near you | hàng xóm | a person next door | Our new [[neighbour]] lives at number 36.
+drums | noun | a musical instrument that you hit | trống | an instrument that you hit | He plays the [[drums]] very loudly.
+librarian | noun | a person who works in a library | thủ thư | a library worker | The [[librarian]] helped me find the book.
+last year | phrase | the year before this one | năm ngoái | the year before this | We moved here [[last year]], not this year.
+--- lmiss
+Gap 1 – “Emma ___”. What do you need? :: a surname, and she will spell it|a street name|a job :: Sau tên Emma là họ, thường được đánh vần.
+Gap 3 – “People in her family: ___”. What do you write? :: a number|a name|a day :: Hỏi có bao nhiêu người nên cần một con số.
+Gap 4 – “Day of the party”. The speaker may say two days. Why? :: One is the day of last year’s party.|There are two parties.|He does not know the day. :: Nghe kỹ last year và this time: chỉ lấy ngày của năm nay.
+Gap 5 – “Start time: ___ p.m.” :: a number|a day|a place :: p.m. đi sau giờ.
+Gap 7 – “ten ___” :: a plural noun|a verb|a price :: Sau ten là danh từ số nhiều.
+Gap 9 – “Place if it rains: the ___” :: a building|a kind of weather|a kind of food :: Trời mưa thì vào trong nhà: một tòa nhà.
+--- lseg
+0-1 :: Why is Emma calling? :: She wants to go to the party.|She wants to buy a house.|She has a problem with the noise. :: We’d love to come to the party.
+4-5 :: Which house does Emma live in? :: number 36|number 26|the house with the blue door :: 26 là nhà cửa xanh; nhà Emma là 36.
+6-7 :: Why are there five people now? :: Emma’s mother is staying with them.|Emma has a new baby.|A friend is visiting. :: my mother is staying with us, so five.
+8 :: What is different from last year? :: the day|the street|the food :: Năm ngoái chủ nhật, năm nay thứ bảy.
+9-10 :: Why does the party start at four? :: It is too hot at three.|People are at work at three.|It rains at three. :: It’s too hot at three.
+11-12 :: What does the street team need? :: more chairs|more tables|more cakes :: enough tables, but never enough chairs.
+13-14 :: How does the man feel about the drums at first? :: He is worried.|He is very happy.|He does not hear her. :: Oh dear: hơi lo, rồi mới nói wonderful.
+15-16 :: What is the librarian like? :: calm and friendly|always in a hurry|very loud :: relaxed = calm.
+--- ldic
+Woman :: We’re [[new]] here, and we’d love to come to the [[party]].
+Man :: How do you [[spell]] your [[surname]]?
+Woman :: My mother is [[staying]] with us, so [[five]].
+Man :: This time it’s on [[Saturday]].
+Man :: We’ve got [[enough]] tables, but we never have enough [[chairs]].
+Woman :: My son [[plays]] the [[drums]].
+Man :: The [[locals]] like [[lively]] music.
+Man :: Then we’ll all go into the [[library]].
+
+=== 2
+--- use
+We are looking ___ accommodation near the beach. :: for|at|after :: <b>look for</b>: tìm kiếm.
+The flat is fully [[equipped]]. It has a cooker, a fridge and a washing machine. :: <b>fully equipped</b>: đầy đủ tiện nghi.
+Sorry, I can’t talk now. I’m [[in]] a hurry. :: <b>in a hurry</b>: đang vội.
+Which word is the opposite of “relaxed”? :: worried|friendly|slow :: <b>relaxed</b>: thư thả; trái nghĩa: <b>worried</b>.
+“Is the room available?” means “Can I ___ it?” :: rent|sell|clean :: <b>available</b>: còn trống, thuê được.
+A newcomer is a person who has just ___. :: arrived|left|called :: <b>newcomer</b>: người mới đến.
+Do not open the door to a [[stranger]]. You don’t know who it is. (s…) :: <b>stranger</b>: người lạ.
+Which noun has no plural -s? :: accommodation|stranger|newcomer :: <b>accommodation</b> không đếm được.
+The building has a parking [[space]] for every flat. :: <b>parking space</b>: chỗ đậu xe.
+The hotel has a good reputation. = People say that the hotel is ___. :: good|new|cheap :: <b>a good reputation</b>: được tiếng tốt.
+The night market is very lively after nine o’clock. = It is ___ after nine. :: full of people and music|closed and dark|quiet and clean :: <b>lively</b>: sôi động.
+The people of the village eat fish every day. It is part of their [[lifestyle]]. (l…) :: <b>lifestyle</b>: lối sống.
+--- gram Who, which, where and while | How to join two short sentences · 12 questions | Two short sentences are good. One longer, clear sentence is better!
+R who = a person | a person + **who** + verb | I have a neighbour **who** speaks four languages.
+R which = a thing | a thing + **which** + verb | It is a flat **which** has two balconies.
+R where = a place | a place + **where** + subject + verb | This is the street **where** I grew up.
+R , which is … | X%, which is … | Hotels account for 52%, **which is** the highest figure.
+R while = two different facts | fact 1, **while** fact 2 | My sister likes the city, **while** I prefer the village.
+I met a newcomer [[who]] comes from Brazil. :: Nói về người: <b>who</b>.
+This is the café ___ we met for the first time. :: where|which|who :: Nơi chốn + chủ ngữ + động từ: <b>where</b>.
+She lives in a flat [[which|that]] has no kitchen. :: Nói về vật: <b>which</b> (hoặc that).
+The bus is cheap, ___ taxis are expensive. :: while|which|who :: Hai điều trái nhau: <b>while</b>.
+Hostels account for 8%, [[which]] is the lowest figure. :: Nói thêm về con số: <b>, which is</b>.
+The woman ___ owns the building lives downstairs. :: who|where|while :: Nói về người: <b>who</b>.
+Choose the correct sentence. :: The town where I live is quiet.|The town which I live is quiet.|The town where I live in is quiet. :: <b>where</b> đã có nghĩa “ở đó” nên không cần in.
+I like busy streets, [[while]] my parents prefer quiet ones. (w…) :: So sánh hai người: <b>while</b>.
+Find the mistake: “The man which helped me was a stranger.” :: which|helped|stranger :: Người thì dùng <b>who</b>.
+A landlord is a person ___ rents rooms to people. :: who|which|where :: Người: <b>who</b>.
+We stayed in a hostel [[where]] breakfast was free. :: Nơi chốn + chủ ngữ (breakfast): <b>where</b>.
+The flat has a parking space, ___ is very useful in the centre. :: which|who|where :: Nói thêm về vật: <b>, which is</b>.
+--- build Build your writing – The first month | Step 2: sentences · Step 3: a paragraph · the Elm Bay pie chart | Look at the formulas 4–7 again. Today you put two numbers into one sentence.
+C pie | Where newcomers in Elm Bay stay in the first month | Friends’ homes,42,👋 ; Rented rooms,33,🔑 ; Hotels,17,🏨 ; Hostels,8,🛏️
+~Friends’ homes account for 42% of the total. :: Công thức 4: … account for X%.
+Rented rooms have the second highest percentage, [[at]] 33%. :: Công thức 5: …, <b>at</b> X%.
+~Hotels account for 17%, while hostels account for only 8%. :: Công thức 6: while nối hai con số.
+Hostels account for 8%, which [[is]] the lowest figure. :: Công thức 7: <b>which is</b>.
+Join: “Friends’ homes account for 42%. This is the highest figure.” :: Friends’ homes account for 42%, which is the highest figure.|Friends’ homes account for 42%, who is the highest figure.|Friends’ homes account for 42%, is the highest figure. :: This → <b>, which is</b>.
+Join: “Hotels account for 17%. Hostels account for 8%.” :: Hotels account for 17%, while hostels account for 8%.|Hotels account for 17%, which hostels account for 8%.|Hotels account for 17% hostels account for 8%. :: Hai con số khác nhau: <b>while</b>.
+A rented room [[accounts for]] (account) 33% of the answers. :: Chủ ngữ số ít: <b>accounts for</b>.
+Find the mistake: “Friends’ homes have the highest percentage, in 42%.” :: in|have|highest :: Trước con số dùng <b>at</b>.
+~Friends’ homes have the highest percentage, at 42%. :: Công thức 5.
+Which sentence has two numbers? :: Hotels account for 17%, while hostels account for 8%.|Hotels account for 17%, which is quite low.|Hotels have a low percentage, at 17%. :: Một câu nối hai con số giúp bài viết gọn hơn.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+The pie chart shows [[where]] newcomers in Elm Bay stay in the first month.
+Friends’ homes have the [[highest]] percentage, [[at]] 42%. These are newcomers [[who]] already know someone in the town. Rented rooms [[account]] for 33%, [[which]] is a third of the total. Many of these rooms are on the outskirts, [[because]] the rent there is low.
+Hotels account [[for]] 17%, [[while]] hostels [[have]] the lowest [[percentage]], at only 8%. A hostel is cheap, but it is a place where six [[strangers]] sleep in one room!
+--- para Your turn: two long sentences | 35
+C pie | What newcomers in Elm Bay miss most | Family,46,👪 ; Food from home,29,🍜 ; Friends,18,👋 ; The weather,7,☀️
+T The pie chart below shows what newcomers in Elm Bay miss most. Write two or three sentences. Put two numbers in one of your sentences.
+S Sentence 1 | … **has the highest percentage, at** … | 10
+S Sentence 2 | … **accounts for** …, **while** … | 15
+S Sentence 3 | …, **which is the lowest figure** | 10
+K You used <b>while</b> or <b>which is</b> and a comma before it
+K Family, food and weather take <b>accounts for</b>; friends take <b>account for</b>
+K Every number is the same as on the chart
+M Family has the highest percentage, at 46%. Food from home accounts for 29%, while friends account for 18%. Only 7% of newcomers miss the weather, which is the lowest figure.
+
+=== 4
+--- use
+Rooms on the campus are ___ for most students, because they cost only £60 a week. :: affordable|cultural|available :: <b>affordable</b>: giá vừa túi tiền.
+The cost [[of]] living is high in the capital. :: <b>cost of living</b>: chi phí sinh hoạt.
+Are you satisfied ___ your new flat? :: with|of|for :: <b>satisfied with</b>: hài lòng với.
+Please [[fill]] in this questionnaire. It takes five minutes. :: <b>fill in</b>: điền vào.
+Hue is warm in winter and hot in summer. This sentence is about the ___. :: climate|campus|culture :: <b>climate</b>: khí hậu.
+Which is a cultural event? :: a traditional music festival|a football match on TV|a bus timetable :: <b>cultural</b>: thuộc văn hóa.
+I know all the people in my [[neighbourhood]], because I have lived here for ten years. (n…) :: <b>neighbourhood</b>: khu phố.
+“Affordable” is closest to ___. :: not too expensive|free|expensive :: <b>affordable</b> = not too expensive.
+The students live on the [[campus]], so they walk to their lessons. (c…) :: <b>on the campus</b>: trong khuôn viên trường.
+A questionnaire is a list of ___. :: questions|prices|names :: <b>questionnaire</b>: bảng câu hỏi.
+The opposite of “satisfied” is ___. :: unhappy|busy|cheap :: satisfied: hài lòng; trái nghĩa: không vui, không hài lòng.
+Is this seat [[available]]? No, sorry, my friend is sitting here. (a…) :: <b>available</b>: còn trống.
+--- gram The number, the amount, the percentage | Countable or uncountable? · 12 questions | Charts are full of numbers. Choose the right word for each kind of noun!
+R Things you can count | **the number of** + plural noun | **The number of** students is 9,000.
+R Things you cannot count | **the amount of** + uncountable noun | **The amount of** money they spend is small.
+R Part of 100 | **the percentage of** + plural noun | **The percentage of** students who cook is 60%.
+R More and less | **fewer** + plural noun · **less** + uncountable noun | The town has **fewer** cars and **less** noise.
+The [[number]] of students on the campus is 9,000. :: students đếm được: <b>the number of</b>.
+The ___ of water that we use every day is surprising. :: amount|number|many :: water không đếm được: <b>the amount of</b>.
+There is less ___ in the village. :: noise|cars|shops :: <b>less</b> + danh từ không đếm được.
+Small towns have [[fewer]] cinemas than big cities. (few) :: cinemas đếm được: <b>fewer</b>.
+How ___ money do students spend on food? :: much|many|few :: money không đếm được: <b>How much</b>.
+How [[many]] people answered the questionnaire? :: people đếm được: <b>How many</b>.
+Which noun can you count? :: a room|accommodation|money :: a room, two rooms. Accommodation và money không đếm được.
+The percentage of students who [[are]] (be) satisfied is 82%. :: students là số nhiều: <b>are</b>.
+Find the mistake: “The amount of visitors is small.” :: amount|is|small :: visitors đếm được: the <b>number</b> of visitors.
+Public transport is good, so there is ___ traffic. :: less|fewer|many :: traffic không đếm được: <b>less</b>.
+Students have very little free ___. :: time|hours|days :: <b>little</b> + danh từ không đếm được: time.
+The number of cafés near the campus ___ twelve. :: is|are|have :: The number of … là số ít: <b>is</b>.
+--- build Build your writing – Bridgeport | Step 2: sentences · Step 3: a body paragraph · the Bridgeport bar chart | A good body paragraph has an order: the biggest numbers first. Let’s build one!
+C bar | What students like most about Bridgeport | Affordable rooms,38,🏠 ; The campus,27,🎓 ; Cultural events,18,🎭 ; Public transport,12,🚌 ; The climate,5,☀️
+Looking first [[at]] the two highest figures, affordable rooms account for 38%. :: Công thức 12: <b>Looking first at</b> …
+~Affordable rooms account for 38%, followed by the campus at 27%. :: Công thức 10: <b>followed by</b> … at …
+~Cultural events account for 18%, compared with 12% for public transport. :: Công thức 11: <b>compared with</b> … for …
+[[Regarding]] the other answers, cultural events account for 18%. (R…) :: <b>Regarding</b>: về phần …, mở đoạn thân bài 2.
+The figure for the climate is 5%, ___ 38% for affordable rooms. :: compared with|followed by|which is :: So sánh với: <b>compared with</b>.
+Which sentence should come first in Body 1? :: Looking first at the most common answers, affordable rooms account for 38%.|The climate accounts for only 5%.|Regarding the other answers, cultural events account for 18%. :: Thân bài 1 nói số lớn nhất trước.
+Find the mistake: “Affordable rooms account for 38%, following by the campus at 27%.” :: following|account|at :: Cụm đúng là <b>followed by</b>.
+The figure [[for]] public transport is 12%. :: <b>the figure for</b> + thứ được nói tới.
+~The figure for the climate is only 5%. :: The figure for … is X%.
+Put the three parts in order: (1) Regarding the other answers, … (2) Looking first at … (3) Overall, … :: 3, 2, 1|1, 2, 3|2, 1, 3 :: Overall rồi Body 1 (Looking first at), rồi Body 2 (Regarding).
+--- cloze Step 3 | Put two body paragraphs together · 12 gaps
+[[Looking]] first at the two most common answers, [[affordable]] rooms [[account]] for 38% of the total, [[followed]] by the campus at 27%. Together, these two answers make up nearly two [[thirds]] of the total. This is not surprising, because the cost of [[living]] is important for every student.
+[[Regarding]] the other answers, [[cultural]] events account for 18%, [[compared]] with 12% for public transport. The [[climate]] has the [[lowest]] percentage, [[at]] only 5%. It rains a lot in Bridgeport!
+--- para Your turn: Body 1 | 40
+C bar | What students in Bridgeport want the city to improve | Bus times,41,🚌 ; Street lights,26,💡 ; Bike paths,19,🚲 ; Cheaper cafés,14,☕
+T The bar chart below shows what students in Bridgeport want the city to improve. Write <b>one body paragraph</b> about the two highest figures, then add one sentence that compares the two lowest.
+S The two highest | **Looking first at** … **account for** …, **followed by** … | 25
+S The two lowest | … **account for** …, **compared with** … | 15
+K You started with <b>Looking first at</b>
+K You used <b>followed by</b> and <b>compared with</b>
+K Every number is the same as on the chart
+M Looking first at the two most common answers, better bus times account for 41% of the total, followed by street lights at 26%. Bike paths account for 19%, compared with 14% for cheaper cafés.
+--- lex
+open day | noun | a day when visitors can see a school or university | ngày hội tham quan trường | a day for visitors | We visited the university on its [[open day]].
+main gate | noun | the biggest entrance of a place | cổng chính | the big entrance | I’ll wait for you at the [[main gate]], in front of the campus.
+path | noun | a small road for walking | lối đi bộ | a small road for walking | Follow the [[path]] to the lake.
+opposite | preposition | on the other side, facing something | đối diện | across from | The café is [[opposite]] the library, on the other side of the road.
+next to | preposition | beside something | bên cạnh | beside | Our house is [[next to]] the bakery. There is only a wall between them.
+go past | phrasal verb | to walk or drive by something and not stop | đi ngang qua | go by | [[Go past]] the lake. Don’t stop there.
+straight | adverb | in a line, without turning | thẳng | not left or right | Go [[straight]] on. Don’t turn.
+campus | noun | the land and buildings of a university | khuôn viên trường | university land | There are 9,000 students on the [[campus]].
+facts | noun | pieces of information that are true | thông tin, sự thật | true information | Here are three [[facts]] about our city.
+parents | noun | your mother and father | cha mẹ | mother and father | My [[parents]] came with me to see the university.
+--- lmiss
+Look at the map. Where does the tour start? :: at the main gate|at the lake|in the sports hall :: Trên bản đồ có chữ main gate: điểm bắt đầu.
+Questions 1–5: the speaker will talk about the places ___. :: in the order of the walk|in the order A, B, C|in any order :: Người dẫn đi tới đâu nói tới đó.
+Gap 7 – “A room costs £___ a week”. You may hear two prices. Which one do you need? :: the price on the campus|the price in the city|both prices :: Câu hỏi về phòng trong trường, không phải ngoài thành phố.
+Gap 8 – “Bus to the city centre: number ___”. What may the trap be? :: another bus that goes to a different place|a bus that is free|a bus that is late :: Hai số xe: chỉ lấy xe đi vào trung tâm.
+Gap 9 – “pizza or ___” :: a kind of food|a time|a building :: Sau or là một món ăn khác.
+Gap 10 – “The talk for parents starts at ___” :: a time|a day|a room :: starts at + giờ.
+--- lseg
+0 :: Where are the visitors at the start? :: at the main gate|next to the lake|in the library :: We’re standing at the main gate.
+1 :: What is special about the library? :: It is open all night.|It is only for parents.|It closes in June. :: It’s open all night.
+2 :: What happened last week? :: Someone left a bike in the lake.|Someone took a bike.|The bike park closed. :: somebody left a bike in the lake.
+3 :: Where is the student café? :: beside the water|behind the library|at the main gate :: next to the water = beside the water.
+4 :: Why does Anna like the student rooms? :: They are quiet and have a lovely view.|They are near the gate.|They are new. :: quiet, and the scenery is lovely.
+6 :: What does Anna say about a room on the campus? :: It is cheaper than a room in the city.|It is more expensive than a room in the city.|It costs £120 a week. :: 95 bảng so với 120 bảng.
+7 :: Which bus should you take to the airport? :: the 40|the 14|no bus goes there :: Xe 14 vào trung tâm, xe 40 ra sân bay.
+8-9 :: Where is the talk for parents? :: in the library|in the café|at the main gate :: a talk for parents at 11.30 in the library.
+--- ldic
+Woman :: We’re standing at the main [[gate]].
+Woman :: The first [[building]] on your [[left]] is the library.
+Woman :: [[Opposite]] the library is the bike park.
+Woman :: It’s the most [[popular]] place on the [[campus]].
+Woman :: They’re [[quiet]], and the [[scenery]] is lovely.
+Woman :: The [[cost]] of [[living]] is quite low.
+Woman :: The bus goes to the city [[centre|center]] every ten [[minutes]].
+Woman :: Finally, there’s a [[talk]] for [[parents]] in the library.
+
+=== 5
+--- gram A, an, the or nothing? | Articles in reports · 12 questions | Small words, many mistakes! Learn four short rules before you write about Mirel.
+R One of many, first time | **a / an** + singular noun | Brenmoor is **a** small town. She works in **an** office.
+R We know which one | **the** + noun | **The** town has one school. **The** school is near **the** harbour.
+R The highest, the most … | **the** + -est / most | Fishing is **the** second most common job.
+R Things in general | no article + plural / uncountable | **Tourists** like **fresh fish**.
+Mirel is [[a]] small village on a lake. :: Nhắc lần đầu, một trong nhiều: <b>a</b>.
+Work with tourists is ___ most common job. :: the|a|an :: So sánh nhất luôn có <b>the</b>.
+He works as [[an]] online teacher. :: online bắt đầu bằng nguyên âm: <b>an</b>.
+___ are important for the village. :: Tourists|The tourist|Tourist :: Nói chung về khách du lịch: số nhiều, không có mạo từ.
+There is one market in the village. ___ market opens every Thursday. :: The|A|An :: Đã nhắc tới rồi: <b>The</b>.
+The bar chart shows [[the]] percentage of adults who do each job. :: percentage có of … phía sau nên xác định: <b>the</b>.
+She is ___ nurse at the hospital. :: a|an|no article :: Nói nghề nghiệp của một người: <b>a</b>.
+Choose the correct sentence. :: I like fresh fish.|I like a fresh fishes.|I like the fresh fishes. :: fish ở đây nói chung, không đếm được: không cần mạo từ.
+Fishing has the second [[highest]] (high) percentage. :: the second + -est: cao thứ hai.
+Find the mistake: “The online work has a lowest percentage.” :: a lowest|has|percentage :: So sánh nhất: <b>the lowest</b>. Online work nói chung cũng không cần The.
+It takes ___ hour to get to the town by boat. :: an|a|the :: hour đọc là /aʊə/, bắt đầu bằng nguyên âm: <b>an</b>.
+Health care accounts for [[a]] tenth of the jobs. :: <b>a tenth</b>: một phần mười.
+--- build Build your writing – Jobs in a harbour town | Step 2: sentences · Step 3: an introduction, an overview and a body paragraph | This page is a small model of your next writing task. Finish it, then write about Mirel!
+C bar | Main job of adults in Brenmoor | Hotels,39,🏨 ; Shops,24,🛍️ ; Fishing,19,🎣 ; Building,11,🧱 ; Teaching,7,🏫
+~The bar chart illustrates what jobs adults in Brenmoor do. :: illustrates + what + chủ ngữ + động từ.
+~Overall, hotel work is the most common job in the town. :: Câu tổng quan: Overall, …
+It is also [[clear]] that few adults work in schools. :: <b>It is also clear that</b> …
+Which sentence can go in the overview? :: Hotel work is the most common job, while teaching is the least common.|Hotel work accounts for 39% of the total.|39% is higher than 24%. :: Overview không có con số.
+~Hotel work accounts for 39%, followed by shops at 24%. :: followed by … at …
+The task says “the percentage of adults who do each kind of job”. A good new way to say it is ___. :: what jobs adults do|the percentage of adults who do each job|jobs are good :: Đổi cách nói, không chép lại đề.
+Find the mistake: “Overall, hotel work is most common job.” :: most|hotel|Overall :: Cần mạo từ: <b>the most</b> common job.
+Fishing accounts for 19%, compared [[with]] 11% for building work. :: compared <b>with</b>.
+~Teaching has the lowest percentage, at only 7%. :: have the lowest percentage, at X%.
+Where do you put “Teaching accounts for 7%”? :: in Body 2|in the introduction|in the overview :: Con số nhỏ nhất để ở thân bài 2.
+--- cloze Step 3 | Put the report together · 13 gaps
+The bar chart [[illustrates]] what jobs adults in Brenmoor [[do]].
+[[Overall]], hotel work is [[the]] most common job in the town, [[while]] teaching is the [[least]] common. It is also [[clear]] that many people work with visitors.
+Looking [[first]] at the two most common jobs, hotel work [[accounts]] for 39% of adults, followed [[by]] shops at 24%. Together, they make up nearly [[two]] thirds of the jobs, [[because]] about 60,000 [[tourists]] visit the town every year.
+--- lex
+postcode | noun | letters and numbers at the end of an address | mã bưu chính | the code of your address | My [[postcode]] is KW4 2BD.
+details | noun | pieces of information about a person or thing | thông tin chi tiết | information | I need a few [[details]]: your name, address and phone number.
+borrow | verb | to take something and give it back later | mượn | take and give back | You can [[borrow]] four books for three weeks.
+free | adjective | that costs no money | miễn phí | with no cost | The card is [[free]]. You don’t pay anything.
+basic | adjective | simple, with no extra things | cơ bản | simple | The [[basic]] card is for books only.
+except | preposition | not including | ngoại trừ | but not | We are open every day [[except]] Monday.
+stay open | phrase | not to close | vẫn mở cửa | not close | The shops [[stay open]] until ten at night.
+bill | noun | a paper that shows how much you must pay | hóa đơn | a paper that asks for money | The electricity [[bill]] comes every month.
+outskirts | noun | the parts of a city that are far from the centre | vùng ven | the edge of the city | The factory is on the [[outskirts]], far from the centre.
+until | preposition | up to a time | cho tới khi | up to | The library is open [[until]] eight, then it closes.
+--- lmiss
+Gap 1 – “Surname: ___”. How will Marco help the librarian? :: He will spell it.|He will write it on the wall.|He will show a photo. :: Tên riêng khó thường được đánh vần.
+Gap 2 – “27 ___ Road” :: a name that the speaker spells|a number|a colour :: Tên đường: nghe đánh vần.
+Gap 5 – “___ card”. You hear about two cards. Which one do you write? :: the card that Marco chooses|the card that costs more|both cards :: Nghe câu Marco quyết định.
+Gap 8 – “Closed on ___”. Which word may you hear in place of “closed”? :: except|until|because :: every day except … = đóng cửa ngày đó.
+Gap 9 – “Open late on ___” :: a day|a time|a place :: on + ngày.
+Gap 10 – “Showed an electricity ___” :: a singular noun|a verb|a number :: Sau an electricity là danh từ số ít.
+--- lseg
+0-1 :: Why does Marco want a library card? :: He has just moved to the area.|He lost his old card.|He works at the library. :: I’ve just moved to this neighbourhood.
+4-5 :: Which part of Marco’s address is right? :: Flat 6, 27 Harley Road|Flat 27, 6 Harley Road|Flat 6, 27 Hartley Road :: Flat 6, số nhà 27, H-A-R-L-E-Y.
+6-7 :: Where is Marco’s flat? :: near the station|on the outskirts|next door to the library :: No, it’s near the station.
+10-11 :: What is true about Marco? :: He is a nurse now.|He is a student now.|He is looking for a job. :: Not any more: không còn là sinh viên.
+12-13 :: Why doesn’t Marco choose the gold card? :: He does not watch many films.|He reads too many books.|He does not like the colour. :: Thẻ vàng có phim, nhưng Marco ít xem phim.
+15-16 :: When does the library close on Tuesdays? :: at six|at eight|It is closed all day. :: We close at six; chỉ thứ năm mới mở tới tám giờ.
+18-19 :: What does Anna need to see? :: something with Marco’s address|Marco’s passport|Marco’s old card :: something with your address on it.
+--- ldic
+Anna :: I just need a few [[details]].
+Marco :: It’s near the [[station]], about five [[minutes]] from here.
+Anna :: With that card, you can [[borrow]] ten books.
+Marco :: The [[free]] one is [[fine]].
+Anna :: You can [[keep]] the books for [[three]] weeks.
+Anna :: Every day [[except]] [[Monday]].
+Anna :: On Thursdays we stay [[open]] [[until]] eight.
+Marco :: I have my [[electricity]] [[bill]] here.
+--- rlex
+harbour | noun | a place by the sea where boats stay | bến cảng | a place for boats | The fishing boats come back to the [[harbour]] at five.
+resident | noun | a person who lives in a place | cư dân | a person who lives there | Every [[resident]] of the street came to the meeting.
+empty | adjective | with nothing or nobody inside | trống | with nobody inside | Nobody lives there. The house is [[empty]].
+retired | adjective | no longer working because you are old | đã nghỉ hưu | no longer working | My grandfather is 70, and he is [[retired]].
+sailor | noun | a person who works on a ship | thủy thủ | a person who works on a ship | The [[sailor]] told us about life at sea.
+fog | noun | thick cloud near the ground | sương mù | thick cloud near the ground | We could not see the road in the [[fog]].
+council | noun | the group of people who make decisions for a town | hội đồng thị trấn | local government | The town [[council]] paid for the new park.
+offer | verb | to say that you will give something | đề nghị cho, tặng | say you will give | They [[offer]] free lessons to children.
+rule | noun | something that tells you what you can or cannot do | quy định | what you can or can’t do | The first [[rule]] is: no phones in class.
+narrow | adjective | not wide | hẹp | not wide | The street is so [[narrow]] that cars cannot pass.
+rise | verb | to go up | tăng lên | go up | Prices [[rise]] every summer.
+proud of | phrase | happy about something that you or your people did | tự hào về | very happy about | We are [[proud of]] our clean beaches.
+--- rtrans
+Its houses were grey, its harbour was grey, and young people were leaving to find work in the cities. :: Nhà cửa màu xám, bến cảng cũng màu xám, và người trẻ đang rời đi để tìm việc ở thành phố.|Nhà cửa màu xám, bến cảng cũng màu xám, và người trẻ đang từ thành phố về đây tìm việc.|Nhà cửa màu xanh, bến cảng màu xám, và người trẻ đang rời đi để học ở thành phố. :: leave: rời đi · find work: tìm việc.
+Only 3,000 residents were left, and half of the shops in the main street were empty. :: Chỉ còn lại 3.000 cư dân, và một nửa số cửa hàng trên phố chính bỏ trống.|Chỉ có 3.000 cư dân rời đi, và một nửa số cửa hàng trên phố chính bỏ trống.|Chỉ còn lại 3.000 cư dân, và tất cả cửa hàng trên phố chính đều bỏ trống. :: were left: còn lại, khác với left (rời đi) · half of: một nửa.
+In 2015, a retired sailor called Ivo Lang painted his house bright yellow. :: Năm 2015, một thủy thủ đã nghỉ hưu tên là Ivo Lang sơn nhà mình màu vàng tươi.|Năm 2015, một thủy thủ mệt mỏi gọi Ivo Lang tới sơn nhà màu vàng tươi.|Năm 2015, một thủy thủ đã nghỉ hưu tên là Ivo Lang mua một ngôi nhà màu vàng. :: retired: đã nghỉ hưu · called: tên là.
+His wife could not find it in the fog. :: Vợ ông không tìm ra ngôi nhà trong sương mù.|Vợ ông không thấy ông trong ngôi nhà.|Vợ ông không thích sương mù. :: it ở đây là ngôi nhà · fog: sương mù.
+Then one of them painted her house blue, and another chose pink. :: Rồi một người trong số họ sơn nhà màu xanh, và một người khác chọn màu hồng.|Rồi tất cả họ sơn nhà màu xanh và màu hồng.|Rồi một người trong số họ bán ngôi nhà màu xanh và mua ngôi nhà màu hồng. :: one of them: một người trong số họ · another: một người khác.
+It offered free paint to every family in the old harbour, with one rule. :: Hội đồng tặng sơn miễn phí cho mọi gia đình ở khu cảng cũ, với một quy định.|Hội đồng bán sơn cho mọi gia đình ở khu cảng cũ, với một mức giá.|Hội đồng xin sơn miễn phí từ mọi gia đình ở khu cảng cũ. :: offer: đề nghị cho · free: miễn phí · rule: quy định.
+Two houses next to each other could not have the same colour. :: Hai ngôi nhà cạnh nhau không được cùng màu.|Hai ngôi nhà cạnh nhau phải cùng màu.|Hai ngôi nhà đối diện nhau không được cùng màu. :: next to each other: cạnh nhau · the same: giống nhau.
+Photos of the colourful harbour appeared on the internet, and visitors followed. :: Ảnh bến cảng đầy màu sắc xuất hiện trên mạng, rồi du khách kéo tới.|Ảnh bến cảng đầy màu sắc xuất hiện trên mạng, rồi du khách theo dõi trang web.|Du khách chụp ảnh bến cảng rồi gửi cho người dân. :: appear: xuất hiện · followed ở đây là “theo sau đó”.
+Twelve new cafés and four small hotels opened in the main street, and there are jobs for young people again. :: Mười hai quán cà phê mới và bốn khách sạn nhỏ đã mở trên phố chính, và người trẻ lại có việc làm.|Mười hai quán cà phê và bốn khách sạn đã đóng cửa, và người trẻ lại mất việc.|Hai mươi quán cà phê mới và bốn khách sạn nhỏ đã mở, và người trẻ lại có việc làm. :: twelve: mười hai · again: lại, một lần nữa.
+In summer, the narrow streets are crowded, and the cost of living is rising. :: Mùa hè, những con phố hẹp đông nghẹt người, và chi phí sinh hoạt đang tăng.|Mùa hè, những con phố rộng đông nghẹt người, và chi phí sinh hoạt đang giảm.|Mùa hè, những con phố hẹp vắng người, và chi phí sinh hoạt đang tăng. :: narrow: hẹp · rise: tăng.
+Some residents complain that tourists take photos through their windows. :: Một số cư dân phàn nàn rằng du khách chụp ảnh qua cửa sổ nhà họ.|Một số cư dân thích thú khi du khách chụp ảnh họ bên cửa sổ.|Một số du khách phàn nàn rằng cư dân đóng cửa sổ. :: complain: phàn nàn · through: xuyên qua.
+Every May, Brenmoor holds a Colour Festival, when the children choose a new colour for the school. :: Tháng năm hằng năm, Brenmoor tổ chức Lễ hội Màu sắc, khi đó các em nhỏ chọn màu mới cho trường học.|Tháng ba hằng năm, Brenmoor tổ chức Lễ hội Màu sắc, khi đó các em nhỏ chọn trường mới.|Tháng năm hằng năm, Brenmoor giữ nguyên màu cũ cho trường học. :: hold a festival: tổ chức lễ hội · May: tháng năm.
+
+=== 6
+--- lex
+newcomer | noun | a person who has just arrived in a place | người mới đến | a new person in town | I’m a [[newcomer]]. I arrived last week.
+bakery | noun | a shop that makes and sells bread | tiệm bánh mì | a bread shop | The [[bakery]] sells fresh bread every morning.
+smell | noun | what you notice with your nose | mùi | what your nose notices | I love the [[smell]] of coffee.
+badly | adverb | not well | tệ, không tốt | not well | I slept [[badly]] because of the noise.
+wake up | phrasal verb | to stop sleeping | thức dậy | stop sleeping | We [[wake up]] at six o’clock every day.
+affordable | adjective | not too expensive for most people | giá phải chăng | not too expensive | Rooms here are [[affordable]], at only £200 a month.
+it takes | phrase | you need this much time | mất (thời gian) | you need … to get there | [[It takes]] me an hour to get to work.
+dream about | phrase | to think about something that you want | mơ về | want very much | I [[dream about]] my grandmother’s soup.
+knock | verb | to hit a door so that someone opens it | gõ cửa | hit a door | Please [[knock]] before you come in.
+guide | noun | a person who shows visitors a place | hướng dẫn viên | a person who shows you a place | The [[guide]] told us about the old paintings.
+--- lmiss
+Questions 1–6: how many people speak, and how often can you use A, B or C? :: three people, each letter more than once|six people, each letter once|three people, each letter once :: Có 6 câu, 3 người: mỗi người được chọn nhiều lần.
+Question 1 says “My home is small.” The speaker may say ___. :: I can touch both walls of my room|My home has a garden|My home is near the office :: Cùng ý, khác từ: tả căn phòng rất nhỏ.
+Question 4 says “too noisy”. Which words are about noise? :: The whole street wakes up|The rent is high|The people are kind :: Cả phố thức giấc vì tiếng ồn.
+Gap 7 – “Lucy lives above a ___” :: a shop or building|a person|a price :: above a + nơi chốn.
+Gap 8 – “Marco pays £___ a month” :: a number|a name|a day :: £ + con số.
+Gap 10 – “Nam goes to language classes on ___” :: a day|a month|a time :: on + ngày trong tuần.
+--- lseg
+1 :: What does Lucy like about her home? :: the smell of bread|the size of the kitchen|the front door :: The smell is wonderful, còn căn hộ thì không.
+2-3 :: Why does Lucy sleep badly? :: The vans come very early.|Her neighbours have parties.|She works at night. :: The bakery vans arrive at five o’clock.
+4-5 :: Why does Marco live on the outskirts? :: It is cheaper there.|It is near his office.|His family lives there. :: much more affordable = cheaper.
+6-7 :: What does Marco do on the bus? :: He reads.|He sleeps.|He cooks pasta. :: But I read a lot of books now.
+8-9 :: What did Nam’s neighbour do? :: She gave him some food.|She showed him the city.|She found him a job. :: gave me a big bowl of soup.
+10-11 :: Why isn’t Nam a guide yet? :: His English is not good enough.|He does not like museums.|He has no time. :: my English isn’t good enough.
+12-13 :: What does Nam want to do? :: stay in the city|go home next year|sell his flat :: I’d like to buy a flat here one day.
+--- ldic
+Lucy :: I live right in the [[centre|center]], above a [[bakery]].
+Lucy :: The [[whole]] street [[wakes]] up.
+Marco :: I live on the [[outskirts]], because it’s much more [[affordable]].
+Marco :: I pay only £450 a [[month]], and I have a [[garden]].
+Marco :: The [[hardest]] thing is [[dinner]].
+Nam :: The woman next [[door]] knocked and gave me a big bowl of [[soup]].
+Nam :: Now I know [[everybody]] on my [[floor]].
+Nam :: I go to [[language]] classes on [[Tuesdays]].
