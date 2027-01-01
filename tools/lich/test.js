@@ -235,9 +235,9 @@ ok('chi phí: Văn phòng không thấy, không sửa được khoản lương; 
 ok('chi phí: Văn phòng ghi được nhưng không bao giờ nhận số tiền; sửa để trống tiền thì giữ số cũ', function () {
   var y = file('2026-12-24T09:00:00+07:00'); G.dshs(y, [], [], []); var K = y.g.SpreadsheetApp.openById(y.g.DSHS_ID).insertSheet('KHOAN CHI'); K.dmy = 1;
   [['NGAY', 'NOI DUNG', 'SO TIEN'], ['3/12/2026', 'TIỀN SÁCH', '1.234.000 đ'], ['4/12/2026', 'QUÀ', ''], ['9/9/2029', 'TIỀN SIM', '1.234.000 đ']].forEach(function (r, i) { K.getRange(i + 1, 1, 1, 3).setValues([r]); });
-  var V = { gv: 'Văn phòng', ns: 'QUỲNH', nsTen: 'Quỳnh' }, g = function (a) { return call(y, Object.assign({}, V, a)); }, kin = function (r) { assert(r.ok, r.error); assert(!/1234000|765000|"tien"/.test(JSON.stringify(r))); return r; };
+  var V = { gv: 'Văn phòng', ns: 'QUỲNH', nsTen: 'Quỳnh' }, g = function (a) { return call(y, Object.assign({}, V, a)); }, kin = function (r) { assert(r.ok, r.error); assert(!/1234000|765000|"tien"/.test(JSON.stringify(Object.assign({}, r, { chiTong: 0 })))); return r; };
   assert.deepEqual(kin(g({ type: 'chi' })).ds.map(function (x) { return x.thieu; }), [0, 1]); assert.match(g({ type: 'chi', pin: 'thu' }).error, /Admin/);
-  kin(g({ type: 'chi_save', viec: 'them', moi: { ngay: '2026-12-24', nd: 'Giấy A4', tien: 765000, nhom: 'Khác' } })); assert.equal(K.get(5, 3), '765000');
+  kin(g({ type: 'chi_save', viec: 'them', moi: { ngay: '2026-12-24', nd: 'Giấy A4', tien: 765000, nhom: 'Khác' } })); assert.equal(K.get(5, 3), '765000'); assert.deepEqual(g({ type: 'chi' }).chiTong, { '2026-12': 1999000 });
   var S = function (row, ngay, nd, tien) { return g({ type: 'chi_save', viec: 'sua', row: row, cu: { ngay: ngay, nd: nd, nguoi: '', note: '' }, moi: { ngay: ngay, nd: nd + ' B', tien: tien, nhom: 'Khác' } }); };
   kin(S(2, '2026-12-03', 'TIỀN SÁCH', 0)); assert.deepEqual([K.get(2, 2), K.get(2, 3)], ['TIỀN SÁCH B', '1234000']); assert(!S(3, '2026-12-04', 'QUÀ', 0).ok); kin(S(3, '2026-12-04', 'QUÀ', 5000)); assert.equal(K.get(3, 3), '5000');
   assert.equal(call(y, { type: 'chi' }).ds[0].tien, 1234000); assert.equal(call(y, { type: 'chi', pin: 'thu' }).ds[0].tien, 1234000);   /* Dashboard thấy số tiền, không cần mã */
@@ -246,8 +246,8 @@ ok('thu - chi: lương gộp một dòng mỗi đợt ở Dashboard, không có 
   var y = file('2026-12-24T09:00:00+07:00'); G.dshs(y, [], [], []); var K = y.g.SpreadsheetApp.openById(y.g.DSHS_ID).insertSheet('KHOAN CHI'); K.dmy = 1;
   [['NGAY', 'NOI DUNG', 'SO TIEN'], ['10/12/2026', 'Nguyễn Thị An Bình', '9.000.000 đ'], ['10/12/2026', 'Võ Thị Tám', '4.000.000 đ'], ['20/11/2026', 'THƯỞNG 20/11', '700.000 đ'], ['10/1/2026', 'Võ Thị Tám', '1.000.000 đ'], ['10/3/2025', 'LUONG THANG 3 Ms Vy', '2.000.000 đ'], ['12/12/2026', 'ỨNG LỢI NHUẬN', '5.000.000 đ'], ['13/12/2026', 'QUÀ', '70.000 đ']].forEach(function (r, i) { K.getRange(i + 1, 1, 1, 3).setValues([r]); });
   var o = call(y, { type: 'chi' }); assert.deepEqual(o.luong.map(function (x) { return [x.ngay, x.nd, x.n]; }), [['2026-12-10', 'Lương tháng 11', 2], ['2026-11-20', 'Tiền thưởng', 1], ['2026-01-10', 'Lương tháng 12', 1], ['2025-03-10', 'Lương tháng 3', 1]]);
-  assert(!/An Bình|Võ Thị|Ms Vy|LỢI NHUẬN|9000000|5000000|13000000|4000000|700000/i.test(JSON.stringify(o))); assert.equal(o.ds.length, 1);
-  var v = call(y, { type: 'chi', gv: 'Văn phòng' }); assert(v.ok); assert(!('luong' in v)); assert(!/13000000|Lương tháng/.test(JSON.stringify(v))); assert(!('luong' in call(y, { type: 'chi', pin: 'thu' })));
+  assert(!/An Bình|Võ Thị|Ms Vy|LỢI NHUẬN|9000000|5000000|13000000|4000000|700000/i.test(JSON.stringify(Object.assign({}, o, { luongTong: 0 })))); assert.deepEqual(o.luongTong, { '2026-12': 13000000, '2026-11': 700000, '2026-01': 1000000, '2025-03': 2000000 }); assert.equal(o.ds.length, 1);
+  var v = call(y, { type: 'chi', gv: 'Văn phòng' }); assert(v.ok); assert(!('luong' in v)); assert(!/13000000|Lương tháng/.test(JSON.stringify(v))); assert.deepEqual(v.chiTong, { '2026-12': 70000 }); assert(!('luongTong' in v)); assert(!('chiTong' in o)); assert(!('luong' in call(y, { type: 'chi', pin: 'thu' })));
 });
 ok('thu - chi: khoản thu khác nằm trong KHOAN THU, không cộng vào học phí của bé; học phí chỉ xem', function () {
   var y = file('2026-12-24T09:00:00+07:00'), LB = '2025_FLYERS-30-Ms Lan-A41'; G.dshs(y, [[LB, 'Ms Lan', 3500000, 0, 'NOT']], [['LÊ MINH (Leo)', '2016', 'Ba Minh', '0900 000 002', LB]], [['1/12/2026', 'LÊ MINH (Leo)', LB, 1000000]]);
