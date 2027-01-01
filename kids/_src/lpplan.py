@@ -41,7 +41,7 @@ def lines(L): return '<br>'.join(E(x) for x in L)
 def fce_part(n, p, vid=True):
     """FCE A1 (Day 1–14): nút mở đúng trang slide và video mẫu của một phần Speaking"""
     if n > 14 or not slides.count('fce-a1'): return ''
-    pg = {1: 2, 2: 3, 3: 5, 4: 6}[p]
+    pg = {1: 2, 2: 3, 3: 5, 4: 7}[p]
     return f'<br><a class="vd sld" href="../noidung/slides/?d=fce-a1#{pg}" target=_blank rel=noopener>🎞 Slide</a><a class=vd href="/peekabooworksheets/noidung/slides/fce-a1/part-{p}.mp4" target=_blank rel=noopener>▶ Video</a><a class=vd href="#v{p}">📄 Script</a>'
 
 
