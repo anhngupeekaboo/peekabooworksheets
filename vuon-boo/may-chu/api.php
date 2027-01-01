@@ -129,8 +129,23 @@ function dongBo(): string {
   } catch (Throwable $e) { if (db()->inTransaction()) db()->rollBack(); error_log('vuon: ' . $e->getMessage()); return 'lỗi'; }
   finally { q('SELECT RELEASE_LOCK("vuon_dongbo")'); }
 }
+/* bảng Thống kê: số bài tập, luyện đề, video từng tháng của từng bé, lấy từ Apps Script (vuon_tk) khi có người mở bảng và số cũ hơn 10 phút */
+const NGHI_TK = 600;
+function layTk(): void {
+  global $CH; if (!q('SELECT GET_LOCK("vuon_tk",0)')->fetchColumn()) return;
+  try {
+    if (time() - (int)kv('tk_luc') < NGHI_TK) return;
+    $c = curl_init($CH['ep']); curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode(['type' => 'vuon_tk', 'khoa' => $CH['khoa']]), CURLOPT_HTTPHEADER => ['Content-Type: text/plain;charset=utf-8'], CURLOPT_FOLLOWLOCATION => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 100]);
+    $r = json_decode((string)curl_exec($c), true); if (empty($r['ok']) || !is_array($r['tk'] ?? null)) { error_log('vuon: vuon_tk lỗi'); return; }
+    $T = []; foreach ($r['tk'] as $id => $t) foreach ((array)$t as $m => $v) if (preg_match('/^[0-9a-f]{16}$/', (string)$id) && preg_match('/^\d{4}-\d\d$/', (string)$m) && is_array($v) && count($v) === 7) $T[$id][$m] = array_map('floatval', $v);
+    kv('tk', json_encode((object)$T)); kv('tk_luc', (string)time());
+  } catch (Throwable $e) { error_log('vuon: ' . $e->getMessage()); }
+  finally { q('SELECT RELEASE_LOCK("vuon_tk")'); }
+}
+$CAN_TK = false;
 function xong(): void {
-  global $CAN_DONG_BO; if (!$CAN_DONG_BO) return; $CAN_DONG_BO = false;
+  global $CAN_DONG_BO, $CAN_TK; if ($CAN_TK) { $CAN_TK = false; if (function_exists('litespeed_finish_request')) litespeed_finish_request(); elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); ignore_user_abort(true); set_time_limit(130); layTk(); return; }
+  if (!$CAN_DONG_BO) return; $CAN_DONG_BO = false;
   if (function_exists('litespeed_finish_request')) litespeed_finish_request(); elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); else return;
   ignore_user_abort(true); set_time_limit(120); dongBo();
 }
@@ -278,6 +293,9 @@ try {
       ra(['ok' => true, 'thang' => date('n/Y'), 'chung' => array_slice($B['chung'] ?? [], 0, 20), 'hs' => array_slice($B['hs'] ?? [], 0, 20), 'toi' => ve($b), 'h1' => $hang($B['chung'] ?? []), 'h2' => $hang($B['hs'] ?? [])]);
     case 'tatca':   /* mọi Boo có tài khoản. Nhân viên thấy thêm giáo viên và ngày nghỉ để lọc */
       $b = toi($d); $la = $b['l'] !== 'h' && !laKhach($b); $cho = json_decode(kv('cho') ?? '{}', true) ?: xepCho(); ra(['ok' => true, 'cap' => CAP, 'bo' => array_map(fn($z) => ve($z) + (isset($cho[$z['id']]) ? ['nha' => nha((int)$cho[$z['id']])] : []) + ($la ? veNv($z) + ['gv' => $z['gv'], 'an' => (int)$z['an']] : []), q('SELECT * FROM boo WHERE hd=1 AND l IN ("h","t") ORDER BY nang+them DESC, id')->fetchAll()), 'vp' => array_map(fn($z) => ve($z), q('SELECT * FROM boo WHERE hd=1 AND l IN ("o","d") ORDER BY l DESC, n')->fetchAll())]);
+    case 'tk':   /* bảng Thống kê bài tập, video: chỉ giáo viên, TA, văn phòng, Admin; học sinh và tài khoản nuôi Boo không xem được. Trả số đang có ngay, số cũ thì lấy lại phía sau (dang = 1, trang hỏi lại) */
+      $b = toi($d); if ($b['l'] === 'h' || laKhach($b)) loi('Phần này dành cho giáo viên và văn phòng.'); $luc = (int)kv('tk_luc'); $CAN_TK = time() - $luc >= NGHI_TK;
+      ra(['ok' => true, 'luc' => $luc, 'dang' => $CAN_TK ? 1 : 0, 'thang' => date('Y-m'), 'tk' => json_decode(kv('tk') ?? '{}')]);
     case 'lx':
       $b = toi($d); if ($b['l'] !== 'h') loi('Lì xì dành cho học sinh.'); xongWs($b, 'mở lì xì'); $L = lixi($b); ra(['ok' => true, 'cap' => CAP[(int)$b['cap']], 'cau' => array_map(fn($c) => cauRa($b, $c), $L)]);
     case 'lx_tl':

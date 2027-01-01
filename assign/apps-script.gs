@@ -1492,6 +1492,41 @@ function vuonDs_(d) {
   });
   return { ok: true, hs: L };
 }
+/* vuon_tk: bảng Thống kê trong vườn (giáo viên, TA, văn phòng, Admin). Máy chủ vườn hỏi nhiều nhất 10 phút một lần khi có người mở bảng.
+   → tk[mã băm của bé]['yyyy-mm'] = [số bài tập, điểm TB %, số bài luyện đề, điểm TB %, video Facebook, video Zalo, gr từ video], 20 tuần gần nhất.
+   Bài làm lại chỉ tính một lần, ở tháng nộp đầu, lấy điểm tốt nhất; bài 0 câu đúng chưa tính. Bé đổi lớp vẫn cộng bài ở lớp cũ. Không gửi họ tên */
+function vuonTk_(d) {
+  if (!VUON_KHOA || d.khoa !== VUON_KHOA) return { ok: false };
+  var ro = roster_(), be = {}, ten = {}, goi = {}, nick = {}, lk = function (x) { return fbKey_(x).replace(/^GRF/, ''); }, them = function (o, k, b) { if (k && (o[k] = o[k] || []).indexOf(b) < 0) o[k].push(b); };
+  Object.keys(ro).forEach(function (k) { ro[k].forEach(function (x) { var t = vnKey_(x[0]), n = vnKey_(x[2]), key = t + '|' + n, b = be[key] || (be[key] = { n: n, lop: {}, th: {} }); b.lop[lk(k)] = 1; them(ten, t, b); them(goi, vnKey_(x[1]), b); them(goi, vnKey_(givenOf_(x[0])), b); them(nick, n, b); }); });
+  /* đúng họ tên (trùng thì xem nickname, rồi lớp); không có thì tên gọi, nickname trong đúng lớp. Chỉ nhận khi còn đúng một bé */
+  var tim = function (t, n, lop) {
+    var l = lk(lop), trong = function (b) { return b.lop[l]; }; t = vnKey_(t); n = vnKey_(n);
+    var a = (ten[t] || []).slice(); if (a.length > 1 && n) { var c = a.filter(function (b) { return b.n === n; }); if (c.length) a = c; } if (a.length > 1) a = a.filter(trong);
+    if (!a.length && t) { a = (goi[t] || []).filter(trong); if (!a.length) a = (nick[t] || []).filter(trong); if (a.length > 1 && n) a = a.filter(function (b) { return b.n === n; }); }
+    if (!a.length && n) a = (nick[n] || []).filter(trong);
+    return a.length === 1 ? a[0] : null;
+  }, nay = ymd_(new Date()), tu = addDays_(nay, -RESULT_WEEKS * 7).slice(0, 7), o = function (b, m) { return b.th[m] || (b.th[m] = [0, 0, 0, 0, 0, 0, 0]); }, bai = {}, so = 0;
+  var doc = function (rows) { rows.forEach(function (r) {
+    if (!(r[C.date] instanceof Date) || !(+r[C.total] > 0) || r[C.last] === '' || !(+r[C.last] > 0 || +r[C.first] > 0) || /^Đã làm 0\//.test(r[C.sec])) return;
+    var b = tim(r[C.name], r[C.nick], r[C.cls]); if (!b) return; if (!b.i) b.i = ++so;
+    var u = String(r[C.url]), k = b.i + '|' + u.replace(/[?#].*$/, '') + '|' + (u.match(/#.*$/) || [''])[0] + '|' + (/\/bai-\d+\//.test(u) ? '' : String(r[C.sec]).replace(/ · (Lần|Sửa) .*$/, '')), di = Math.min(1, Math.max(+r[C.first] || 0, +r[C.last]) / +r[C.total]), q = bai[k], at = +r[C.date];
+    if (!q) bai[k] = { b: b, at: at, di: di, e: isExam_(u) ? 2 : 0 }; else { q.di = Math.max(q.di, di); q.at = Math.min(q.at, at); }
+  }); };
+  doc(weekRows_()); var ex = examBook_(false); if (ex) doc(weekRows_(ex));
+  Object.keys(bai).forEach(function (k) { var q = bai[k], c = o(q.b, ymd_(new Date(q.at)).slice(0, 7)); c[q.e]++; c[q.e + 1] += q.di; });
+  vidRows_().forEach(function (r) {
+    var v = +r[VD.v], m = r[VD.ngay].slice(0, 7); if (!(v > 0) || !/^\d{4}-\d\d$/.test(m) || m < tu) return;
+    var b = tim(r[VD.ten], r[VD.nick], r[VD.lop]); if (!b) return;
+    var c = o(b, m); c[r[VD.ng] === 'Zalo' ? 5 : 4] += v; if (r[VD.ngay] >= QUA_TU && r[VD.id]) c[6] += 10 * Math.min(5, Math.floor(v));
+  });
+  var tk = {}; Object.keys(be).forEach(function (key) {
+    var t = be[key].th; if (!Object.keys(t).length) return;
+    Object.keys(t).forEach(function (m) { [0, 2].forEach(function (i) { if (t[m][i]) t[m][i + 1] = Math.round(1000 * t[m][i + 1] / t[m][i]) / 10; }); });
+    tk[hex_(Utilities.computeHmacSha256Signature(key, VUON_KHOA)).slice(0, 16)] = t;
+  });
+  return { ok: true, tk: tk };
+}
 function vuonVe_(d) {
   if (!VUON_KHOA) return { ok: false, error: 'Vườn Boo chưa mở.' };
   var err = auth_(d); if (err) return { ok: false, error: err };
@@ -2788,6 +2823,7 @@ function traLoi_(e) {
   if (d.type === 'hs_vao') return json_(hsVao_(d));
   if (d.type === 'boo_nuoi') return json_(booNuoi_(d));
   if (d.type === 'vuon_ds') return json_(vuonDs_(d));
+  if (d.type === 'vuon_tk') return json_(vuonTk_(d));
   if (d.type === 'vuon_ve') return json_(vuonVe_(d));
   if (d.type === 'ws_giao') return json_(wsGiao_(d));
   if (d.type === 'hs_bai') return json_(hsBai_(d));
